@@ -1,0 +1,79 @@
+# Helium task queue
+
+Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is one; otherwise the first `todo` task whose prerequisites are all `done`.
+
+- **Tags:** `setup` tasks may run before the preregistration is posted. `checker` tasks must not read the lead task's notes or code. `needs-spark` tasks wait for the DGX Spark.
+- **Status values:** `todo`, `in progress`, `done`, `blocked`.
+
+## Setup phase (allowed before the preregistration is posted)
+
+### S1 — Pinned environment `setup`
+- Status: todo
+- Prerequisites: none
+- Do: install the packages in `requirements.in`; write `requirements.lock` with exact versions; add `tests/test_smoke.py` that imports each package; add a short "How to set up" section to `README.md`.
+- Done when: in a fresh virtual environment, `pip install -r requirements.lock && python -m pytest` passes.
+
+### S2 — Source inventory `setup`
+- Status: todo
+- Prerequisites: S1
+- Do: create `helium/targets/SOURCES.md`, listing every reference that supplies a number we will compare against or use as input, with links. For each, name the exact tables or equations that hold:
+  - (a) the mα⁷ contributions for 2³S and 2³P, term by term (claim T-002);
+  - (b) the lower-order contributions, mα⁴ to mα⁶ including the Bethe logarithm, for 2³S (claim T-003);
+  - (c) the all-order and Zα-expansion results for helium-like ions that H-B will use.
+- Done when: every needed value has a pinpointed source location.
+
+### S3 — Transcribe comparison targets `setup`
+- Status: todo
+- Prerequisites: S2
+- Do: transcribe the S2 (a) and (b) values into `helium/targets/reference_values.yaml`. For each value record the number, unit, stated uncertainty and how the authors obtained it, and the source with its table or equation. Mark claims T-002 and T-003 in `CLAIMS.md` as "transcribed, unchecked".
+- Done when: every S2 (a) and (b) value is in the file with its source location.
+
+### S4 — Blind re-transcription of targets `setup` `checker`
+- Status: todo
+- Prerequisites: S3
+- Do: without opening `reference_values.yaml` or S3's notes, transcribe the same values from the sources into `helium/targets/reference_values_check.yaml`. Write `helium/targets/compare_transcriptions.py` to compare the two files exactly. Resolve every mismatch by re-reading the source, and record each resolution.
+- Done when: the comparison script reports no differences, and `CLAIMS.md` records T-002 and T-003 as transcription-checked.
+
+### S5 — H-B input data `setup`
+- Status: todo
+- Prerequisites: S2
+- Do: transcribe the S2 (c) values into CSV files in `helium/allorder-crosscheck/data/`, with sources. Data only: no fitting or analysis.
+- Done when: every S2 (c) value is in a data file with its source location.
+
+### S6 — Blind re-transcription of H-B data `setup` `checker`
+- Status: todo
+- Prerequisites: S5
+- Do: as S4, for the S5 data files.
+- Done when: the comparison script reports no differences.
+
+### S7 — Exact two-electron integrals `setup`
+- Status: todo
+- Prerequisites: S1
+- Do: implement in `helium/wavefunctions/integrals.py` the Hylleraas-type integrals ∫ r₁^i r₂^j r₁₂^k e^(−α r₁ − β r₂) d³r₁ d³r₂, over the index ranges the Hamiltonian needs (including the 1/r₁, 1/r₂ and 1/r₁₂ terms), exact for rational α and β. Document the formula and its source.
+- Done when: unit tests pass against at least three independent checks: known closed forms, high-precision numerical quadrature (mpmath) at random rational parameters, and symmetry relations.
+
+### S8 — Variational solver and validation `setup`
+- Status: todo
+- Prerequisites: S7
+- Do: build Hamiltonian and overlap matrices for singlet and triplet S states (infinite nuclear mass) in a Hylleraas-type basis, and solve the generalized eigenproblem in extended precision (mpmath).
+- Done when: the code reproduces published nonrelativistic energies of helium's 1¹S and 2³S states to at least 10 significant digits, with a basis-size convergence table in `helium/wavefunctions/convergence.md` and the published values cited.
+
+### S9 — Exact Rayleigh quotient `setup`
+- Status: todo
+- Prerequisites: S8
+- Do: given a basis and a rational coefficient vector, compute ⟨ψ|H|ψ⟩ / ⟨ψ|ψ⟩ exactly in rational arithmetic, with the nuclear charge Z as a rational parameter.
+- Done when: tests show exact and floating-point results agree for small bases, and the runtime for a basis of about 100 functions is recorded. Do not compute the critical-charge bound itself; that is R1, after registration.
+
+## After the preregistration is posted (not yet allowed)
+
+### R1 — H-0 certified critical-charge bound
+- Status: blocked (preregistration)
+- Prerequisites: S9
+
+### R2 — H-B all-order cross-check analysis
+- Status: blocked (preregistration)
+- Prerequisites: S4, S6
+
+### R3 — W2 lower orders, the competence gate
+- Status: blocked (preregistration; expert collaborator)
+- Prerequisites: S4, S8

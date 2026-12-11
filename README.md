@@ -9,7 +9,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 | Item | State |
 |---|---|
 | Preregistration | Draft v0.2, not yet posted |
-| Helium | Not started. Next: H-B all-order cross-check, W1 wavefunctions and the H-0 warm-up |
+| Helium | Setup phase, worked by a scheduled cloud agent. Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
 | Expert collaborator | Not yet recruited (required before month-2 spending) |
 | AKLT | Withdrawn |
 
@@ -18,6 +18,8 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 | Path | What it holds |
 |---|---|
 | [PREREGISTRATION.md](PREREGISTRATION.md) | Questions, uncertainty and decision rules, methods, milestones, stop rules, budget |
+| [JOURNAL.md](JOURNAL.md) | Plain-language log of every agent session |
+| [CLAUDE.md](CLAUDE.md) | Operating rules for the agents |
 | [CLAIMS.md](CLAIMS.md) | Every claim, with its evidence and status |
 | [POLICIES.md](POLICIES.md) | AI use, responsible disclosure, negative results, deviations, licenses |
 | [DEVIATIONS.md](DEVIATIONS.md) | Changes to the preregistered plan |

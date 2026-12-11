@@ -1,0 +1,6 @@
+# Top-level dependencies. Exact versions are pinned in requirements.lock (task S1).
+mpmath
+sympy
+numpy
+python-flint
+pytest
