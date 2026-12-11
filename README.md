@@ -1,4 +1,4 @@
-# helium-aklt-open
+# helium-qed-open
 
 A verification-first physics project run with AI agents, done in the open: an independent, machine-checked recomputation of the mα⁷ QED correction behind the 9σ disagreement between theory and experiment for the ionization energy of metastable helium.
 
@@ -37,7 +37,7 @@ Code: MIT ([LICENSE](LICENSE)). Data, text and figures: CC BY 4.0 ([LICENSE-DATA
 ## Before going public
 
 - [ ] Fill in names, affiliations and ORCIDs in PREREGISTRATION.md, CITATION.cff and LICENSE
-- [x] Create the GitHub repository (private for now: github.com/erickkwangg/helium-aklt-open)
+- [x] Create the GitHub repository (private for now: github.com/erickkwangg/helium-qed-open)
 - [ ] Recruit the precision-QED expert collaborator
 - [ ] Make the repository public and connect it to Zenodo
 - [ ] Post PREREGISTRATION.md on OSF Registries and add its DOI here

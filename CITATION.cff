@@ -2,11 +2,11 @@
 # Add an orcid line for each author, e.g.  orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "helium-aklt-open: verification-first computational physics with AI agents"
+title: "helium-qed-open: verification-first computational physics with AI agents"
 authors:
   - family-names: "[FAMILY NAME]"
     given-names: "[GIVEN NAME]"
 version: 0.1.0
 date-released: "2026-12-11"
 license: MIT
-repository-code: "https://github.com/erickkwangg/helium-aklt-open"
+repository-code: "https://github.com/erickkwangg/helium-qed-open"
