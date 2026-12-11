@@ -1,145 +1,150 @@
-# Preregistration (draft v0.1)
+# Preregistration (draft v0.2)
 
-**Status:** draft, not yet registered (2026-12-11). Post this on OSF Registries before any milestone produces results. Setup and tool-building may start earlier. After registration, every change goes in [DEVIATIONS.md](DEVIATIONS.md) before it takes effect.
+**Status:** draft, not yet registered. Post this on OSF Registries before any milestone produces results. Setup and tool-building may start earlier. After registration, every change goes in [DEVIATIONS.md](DEVIATIONS.md) before it takes effect.
+
+**Draft history**
+
+- v0.1 (2026-12-11): two projects, helium and the spin-2 AKLT square-lattice gap.
+- v0.2 (2026-12-11): the AKLT target is withdrawn after a claimed proof was posted on 18 November 2026 (section 1). Helium is now the single project. The all-order cross-check moves first, the mα⁷ work is split into separate workstreams, an expert must be recruited before major spending, and uncertainties are defined explicitly.
 
 ## Title
 
-Verification-first computational physics with AI agents: (1) an independent, machine-checked recomputation of the mα⁷ QED correction behind helium's 9σ ionization-energy anomaly; (2) a computer-assisted attempt to prove that the spin-2 AKLT model on the square lattice is gapped.
+Verification-first computational physics with AI agents: an independent, machine-checked recomputation of the mα⁷ QED correction behind helium's 9σ ionization-energy anomaly.
 
 ## People
 
 | Role | Name |
 |---|---|
 | Principal investigator, responsible author | [NAME, AFFILIATION, ORCID] |
-| Expert collaborator, helium (precision QED) | [TBD] |
-| Expert collaborator, AKLT (finite-size criteria) | [TBD] |
+| Expert collaborator (precision QED) | [TBD, required before month-2 spending; see section 4] |
 
 AI systems are tools, not authors. See [POLICIES.md](POLICIES.md).
 
 ## 1. Background
 
-### Helium
+### The helium anomaly
 
 - Clausen et al. (2025) measured the ionization energy of metastable helium (2³S₁). It differs from the most precise QED prediction by 0.477(52) MHz, a 9σ disagreement, and the theory uncertainty dominates. A 2026 Rydberg-state theory paper confirms the disagreement.
-- The prediction rests on the first complete mα⁷ calculation for helium's triplet states (Patkóš, Yerokhin & Pachucki 2021). That calculation agrees with the measured 2³S–2³P transition (using the nuclear charge radius from muonic helium) but disagrees by more than 10σ for transitions to the 3D states.
+- The prediction rests on the first complete mα⁷ calculation for helium's triplet states, published in parts: the nonradiative contributions (Patkóš, Yerokhin & Pachucki 2020) and the complete result (2021). That calculation agrees with the measured 2³S–2³P transition (using the nuclear charge radius from muonic helium) but disagrees by more than 10σ for transitions to the 3D states.
 - The singlet 2¹S₀ ionization energy agrees with theory (Clausen et al. 2021). The 2³S₁ offset is nearly the same in ³He and ⁴He, which points away from nuclear effects.
 - Yerokhin, Patkóš & Pachucki (2022) found an inconsistency between Zα-expansion and all-order calculations of ionization energies of helium-like ions, which they suggest might be related to the helium discrepancy.
 - Cong et al. (Phys. Rev. D, 2026) find a single new boson strongly disfavored as the explanation, except possibly a light scalar. A 2026 review names an unidentified problem in the mα⁷ theory as the likeliest cause.
 - To our knowledge, no independent recomputation of the mα⁷ correction exists.
 
-### AKLT
+### Why the AKLT project was withdrawn
 
-- Affleck, Kennedy, Lieb & Tasaki (1987–88) conjectured spectral gaps for their two-dimensional valence-bond-solid models.
-- The spin-3/2 honeycomb model was proved gapped in 2019–20 (Lemm, Sandvik & Wang; Pomata & Wei) by combining a finite-size criterion with a certified gap for a finite cluster.
-- Guo, Pomata & Wei (Phys. Rev. Research, 2021) proved gaps for two other uniformly spin-2 lattices and gave a conditional criterion for the square lattice, but the finite cluster it requires needed more memory than they had. The square, kagome and diamond cases remain open.
-- Numerical evidence (tensor networks, 2013; boundary theory, 2020) indicates a gap. The problem is listed as open on Left to Solve, with no submissions as of 2026-12-11.
+- On 18 November 2026, Aronow & Lopatto posted *Uniform Spectral Gap for the AKLT Model on the Square Lattice* (Hexagon 2611.00580), claiming a proof of exactly the result v0.1 targeted. Their route differs from ours: a comparison with a classical block dynamics, a Martinelli–Olivieri–Schonmann coupling argument, and an expansion in bond-self-avoiding walks, with computer-assisted steps in exact integer and directed-rounding arithmetic.
+- The repository labels that text as primarily AI-generated, with no parts claimed to be understood by a human. A follow-up (Zhong, Hexagon 2611.00644, 19 November 2026) extends the result to free boundaries and stability. Independent assessment is pending.
+- A new attempt at the same theorem is no longer a good use of this budget. An independent audit of the claimed proof would be valuable, but it is not part of this registration. If started, it will be preregistered separately with its own budget cap.
 
 ## 2. Questions and decision rules
 
 These rules are fixed before any computation.
 
-### Helium
+### Questions
 
 - **H1 (primary).** Does an independent derivation reproduce the published mα⁷ contributions to the 2³S₁ and 2³P energies? Including 2³P tests whether errors cancel in the 2³S–2³P transition.
-- **H2.** Where does the 2022 inconsistency between Zα-expansion and all-order calculations come from?
+- **H2.** Where does the 2022 inconsistency between Zα-expansion and all-order calculations come from, and which contributions does it implicate?
 - **H3 (stretch).** How large are the leading mα⁸ terms compared with the uncertainty estimate used in the published theory?
 
-Decision rule for H1, applied to each term and to the total:
+### Uncertainties
 
-- **Agree:** |ours − reference| ≤ 2 × combined numerical uncertainty.
-- **Disagree:** > 3 × combined numerical uncertainty, confirmed by the independent checker and by a basis-convergence study.
-- **In between:** refine the numerics and claim nothing until it resolves.
+- Every computed quantity carries a numerical uncertainty *u*, recorded with how it was obtained:
+  - **Certified:** a guaranteed bound from exact or interval arithmetic.
+  - **Estimated:** from convergence with basis size. *u* is twice the change between the two largest bases, or the spread between extrapolation methods if that is larger.
+- Reference values carry the uncertainty their authors state, recorded with how the authors obtained it (bound or estimate).
+- These are numerical error estimates, not statistical standard deviations, so they are combined linearly: *U* = *u*(ours) + *u*(reference).
+
+### Decision rule for H1
+
+Applied to each term and to the total:
+
+- **Agree:** |ours − reference| ≤ *U*.
+- **Disagree:** |ours − reference| > 3*U*, confirmed by the independent checker and by the expert reviewer.
+- **In between:** refine until it resolves, and claim nothing meanwhile.
 - Any disagreement goes through private disclosure to the reference authors before publication ([POLICIES.md](POLICIES.md)).
-
-### AKLT
-
-- **A1 (primary).** Can a certified finite-cluster gap be shown to exceed the threshold of a proved finite-size criterion, which would prove the infinite square-lattice model is gapped?
-- **A2.** If not: what is the smallest cluster the best available criterion requires, and what certified gaps hold for clusters within reach?
-
-A proof claim requires all three of:
-
-1. The criterion's proof checked by the AKLT expert, with its key inequalities formalized in Lean 4 where practical.
-2. The cluster-gap certificate reproduced by an independent implementation.
-3. The certificate re-run on two different hardware architectures.
-
-Anything less is reported as conditional or partial.
 
 ## 3. Methods
 
-### Helium
+### Order of work
 
-**H-0, warm-up.** Certify an upper bound on the critical nuclear charge Z_c of two-electron atoms below 0.9111, per the Left to Solve contract. The Rayleigh quotient of a trial wavefunction, computed in exact rational arithmetic, is a rigorous upper bound on the energy. This builds and tests the two-electron toolkit. Z_c also governs the convergence of the 1/Z expansion that all-order methods use, which matters for H-B.
+1. **H-B first: all-order cross-check, published data only.** Fit the nuclear-charge dependence of published all-order results for helium-like ions, test it against the Zα-expansion coefficients, and test the extrapolation assumptions. The output is a ranked list of the contributions most likely to be responsible, which sets the order of the recalculation in H-A.
+2. **H-A: automated derivation, split into workstreams.** Each workstream produces testable intermediate results and has its own budget cap (section 5).
 
-**H-A, main track: automated derivation.**
+| Workstream | Responsibility | Checked against |
+|---|---|---|
+| W1 | High-precision two-electron wavefunctions (Hylleraas-type or exponential bases, extended precision) | Published nonrelativistic energies; the H-0 warm-up |
+| W2 | Lower-order QED, mα⁴ to mα⁶, including the Bethe logarithm | Published values (claim T-003) |
+| W3 | Relativistic correction to the Bethe logarithm | Published values |
+| W4 | Nonradiative mα⁷ | arXiv:2004.12728; Phys. Rev. A 103, 042809 |
+| W5 | Radiative mα⁷ | Phys. Rev. A 103, 042809 |
+| W6 | Pass 2: the total in a different gauge or regularization scheme | The Pass 1 total |
+| V | Independent mathematical and numerical verification of every workstream | — |
+
+The order of W3 to W5 follows H-B's ranking.
 
 - Every derivation step is code under version control (FORM or SymPy), never hand algebra.
-- **Pass 1** uses the reference calculation's conventions (gauge, regularization, operator basis), so each term can be compared with the published values.
-- **Pass 2** changes the gauge and/or regularization scheme. Different schemes split the work differently, so only the total and scheme-independent subsets are compared.
-- Expectation values use high-precision variational wavefunctions (Hylleraas-type or exponential bases) in extended-precision arithmetic (FLINT/Arb, mpmath). Every reported digit is backed by a basis-size convergence table.
-- Built-in checks: divergent pieces must cancel exactly in the computer-algebra output; one-electron limits must reproduce known hydrogen-like results; lower orders (mα⁴, mα⁵ including the Bethe logarithm, mα⁶) must reproduce published values before mα⁷ is attempted.
+- **Pass 1** (W2 to W5) uses the reference calculation's conventions (gauge, regularization, operator basis), so each term can be compared with the published values.
+- **Pass 2** (W6) changes the gauge and/or regularization scheme. Different schemes split the work differently, so only the total and scheme-independent subsets are compared.
+- Built-in checks: divergent pieces must cancel exactly in the computer-algebra output; one-electron limits must reproduce known hydrogen-like results; lower orders must reproduce published values before mα⁷ is attempted.
 
-**H-B, diagnostic: all-order cross-check.** Fit the nuclear-charge dependence of published all-order results for helium-like ions and test it against the Zα-expansion coefficients, to locate the 2022 inconsistency.
+### H-0 warm-up
 
-**H-C, stretch: leading mα⁸ terms,** built on the H-A pipeline.
+Certify an upper bound on the critical nuclear charge Z_c of two-electron atoms below 0.9111, per the Left to Solve contract, using a Rayleigh quotient computed in exact rational arithmetic. This validates W1's code only. It does not establish competence in higher-order QED; the competence gate is W2.
 
-### AKLT
+### H-C stretch: leading mα⁸ terms
 
-- **A-0, gate.** Reproduce the honeycomb spin-3/2 gap proof with our own code and certified bounds.
-- **A-1.** Sharpen the finite-size criterion for the square lattice to shrink the required cluster, starting from Knabe (1988), Gosset & Mozgunov (2016), Lemm & Mozgunov (2019) and Guo, Pomata & Wei (2021).
-- **A-2.** Certify gaps of finite clusters: symmetry reduction (SU(2) and lattice symmetries), matrix-free Lanczos, and rigorous eigenvalue bounds (Temple or Lehmann type) with residuals evaluated in interval arithmetic. Development runs on the DGX Spark, with an estimated limit of about 10⁹ states.
-- **A-3.** If A-2 shows the required cluster fits in a few terabytes, run it on a rented large-memory machine, reproduce the certificate independently, and submit to Left to Solve if the check fits their sandbox (Python, NumPy, mpmath; 10 minutes; 2 GB).
+Attempted only after W6. This may need new theoretical work, not only more computation.
 
 ## 4. Milestones and stop rules
 
-| Month | Helium | AKLT | Gate |
-|---|---|---|---|
-| 1 | H-0 warm-up; toolkit v0.1 | A-0 honeycomb reproduction | A-0 must pass for AKLT to continue |
-| 2 | Lower orders through mα⁶ for 2³S, via the pipeline | A-1 criterion | **Helium gate:** mα⁵ and mα⁶ for 2³S reproduced to published precision |
-| 3 | H-B cross-check; start Pass 1 at mα⁷ | A-2 cluster gaps and size estimate | **AKLT gate:** required cluster fits in a few terabytes |
-| 4–5 | Pass 1 mα⁷, term by term, for 2³S and 2³P | A-3 deciding run, if the gate passed | — |
-| 6 | Pass 2 total; outside replication; preprint | Outside replication; preprint | — |
+The six months below are an evaluation and budget window, not a promised completion date.
 
-- **Helium gate fails:** publish the toolkit and a negative report, and move helium's remaining budget to AKLT.
-- **AKLT gate fails:** publish the sharpened criterion and certified cluster gaps as the result, and move AKLT's remaining budget to helium.
-- **A milestone reaches twice its budget cap:** pause and re-plan in public (DEVIATIONS.md).
+| Month | Work | Gate |
+|---|---|---|
+| 1 | H-B cross-check; W1 and the H-0 warm-up; recruit the expert | **Expert gate:** a precision-QED theorist agrees to review the gates before more than $2,000 of API budget is spent |
+| 2 | H-B report; W2 lower orders | **Competence gate:** mα⁵ (with the Bethe logarithm) and mα⁶ for 2³S agree with published values under the section 2 rule |
+| 3–4 | W3, then the first of W4 and W5 in H-B's order | Each workstream's intermediate results pass V |
+| 5–6 | The remaining mα⁷ workstream; totals for 2³S and 2³P | — |
+| After month 6 | W6 Pass 2; H-C stretch; outside replication and expert review; preprint | — |
+
+- **Expert gate not met by the end of month 2:** publish H-B and the toolkit, then pause until an expert is found.
+- **Competence gate fails:** publish the toolkit, H-B and a negative report, and stop.
+- **A workstream reaches twice its budget cap:** pause and re-plan in public (DEVIATIONS.md).
 - The schedule may stretch. The stop rules do not.
 
 ## 5. Resources and budget caps
 
 - **Anthropic API:** $3,000 a month. Claude Fable 5.2 at "high" effort by default, "max" only for steps marked hard. Routine coding and bookkeeping on Claude Opus 5.5 or Sonnet 5.5.
-- **Cloud compute:** $2,000 a month, for AKLT large-memory runs, overflow and cross-hardware re-runs.
-- **Local:** NVIDIA DGX Spark (20-core Arm CPU, 128 GB unified memory), for helium numerics, AKLT development, agent hosting, local open-weight models for low-stakes tasks, and outside replication.
+- **Local:** NVIDIA DGX Spark (20-core Arm CPU, 128 GB unified memory), the main machine for W1 to W5 numerics, agent hosting and local open-weight models for low-stakes tasks.
+- **Cloud compute:** up to $2,000 a month, spent only as needed: overflow numerics and re-runs on a second hardware architecture.
 
-API caps over six months ($18,000 total):
+API caps over the six-month window ($18,000 total):
 
-| Milestone | Cap |
+| Item | Cap |
 |---|---|
-| H-0 warm-up | $500 |
-| Helium lower orders and gate | $3,300 |
-| H-B all-order cross-check | $900 |
-| H-A Pass 1 (mα⁷) | $4,300 |
-| H-A Pass 2 | $1,800 |
-| A-0 honeycomb reproduction | $1,000 |
-| A-1 criterion | $2,500 |
-| A-2 cluster gaps | $1,400 |
-| A-3 deciding run | $500 |
-| Independent checking, replication, write-up support | $1,800 |
-
-Cloud caps over six months: A-3 at most $3,000; cross-hardware re-runs at most $1,000; the rest for overflow.
+| H-B all-order cross-check | $1,500 |
+| W1 wavefunctions and H-0 warm-up | $1,500 |
+| W2 lower orders (competence gate) | $3,000 |
+| W3 relativistic Bethe logarithm | $2,000 |
+| W4 nonradiative mα⁷ | $3,000 |
+| W5 radiative mα⁷ | $3,000 |
+| W6 Pass 2 (likely after month 6) | $1,500 |
+| V verification, expert-review support, write-up | $2,500 |
 
 ## 6. Verification and evidence
 
 - **Claims ledger** ([CLAIMS.md](CLAIMS.md)): every claim carries evidence and a status (proposed, derived, reproduced, expert-checked). Only claims at "reproduced" or higher may appear in a paper.
 - **Independent checkers** work from the literature and the claim statement, never from the lead agent's notes.
 - **Numbers used as proof** are certified (exact or interval arithmetic) or formally checked (Lean 4). All others are labeled estimates.
-- **Outside replication:** in month 6, a fresh agent gets only the public repository and must reproduce every number, on hardware of a different architecture from the original runs.
+- **Outside replication and human review:** before any submission, a fresh agent given only the public repository must reproduce every number on hardware of a different architecture, and a named expert who took no part in the work must review the derivations and code.
 
 ## 7. Open-research commitments
 
 - Public repository. Code under MIT; data, text and figures under CC BY 4.0. Each milestone archived on Zenodo with a DOI.
 - Open tools with pinned versions. Any proprietary step is cross-checked in an open tool.
 - Every agent run is logged ([runs/README.md](runs/README.md)), and transcripts are released with secrets removed.
-- Failed gates and negative results are published.
+- Failed gates and negative results are released openly on Zenodo and arXiv. Journal publication of them is not assumed.
 - Suspected errors in others' work are disclosed privately first ([POLICIES.md](POLICIES.md)).
 - Preprints go on arXiv at submission, with a preference for venues that publish referee reports.
 
@@ -153,24 +158,17 @@ Planned uses: derivation, coding, numerics, literature checks and independent ch
 
 - Clausen et al., ionization energy of metastable triplet helium (2³S₁) (2025). arXiv:2501.02983
 - Clausen et al., ionization energy of the metastable 2¹S₀ state of ⁴He from Rydberg-series extrapolation, Phys. Rev. Lett. (2021)
+- Patkóš, Yerokhin & Pachucki, nonradiative α⁷m QED effects in the Lamb shift of helium triplet states (2020). arXiv:2004.12728
 - Patkóš, Yerokhin & Pachucki, complete α⁷m Lamb shift of helium triplet states, Phys. Rev. A 103, 042809 (2021)
 - Theory compared with the 2³S–2³P and 3D transitions (2021): arXiv:2103.01037, arXiv:2103.14365
 - Yerokhin, Patkóš & Pachucki, QED mα⁷ effects for triplet states of helium-like ions (2022). arXiv:2211.17062
 - Rydberg-state theory, n = 24: arXiv:2501.06096. Up to n = 102: arXiv:2606.00814
 - Cong, Ficek, Abdullin, Kozlov & Budker, testing exotic electron–electron interactions with the helium ionization-energy anomaly, Phys. Rev. D (2026). arXiv:2602.09743
-- Atomic spectroscopy probes of new physics (2026). arXiv:2602.20750
+- Reviews: testing fundamental interactions on the helium atom (2017), arXiv:1704.06902; Yerokhin, atomic structure calculations of helium with correlated exponential functions (2021), arXiv:2107.06134; atomic spectroscopy probes of new physics (2026), arXiv:2602.20750
 - Critical nuclear charge: Estienne, Busuttil, Moini & Drake, Phys. Rev. Lett. 112, 173001 (2014); arXiv:2101.02445; Left to Solve problem two-electron-atom-critical-nuclear-charge
 
-### AKLT
+### AKLT (withdrawal)
 
-- Affleck, Kennedy, Lieb & Tasaki (1987–88)
-- Kennedy, Lieb & Tasaki (1988); Knabe (1988)
-- Garcia-Saez, Murg & Wei (2013). arXiv:1308.3631
-- Wei & Raussendorf, Phys. Rev. A 92, 012310 (2015)
-- Gosset & Mozgunov (2016); Lemm & Mozgunov (2019)
-- Pomata & Wei, decorated square lattices. arXiv:1905.01275
-- Lemm, Sandvik & Wang. arXiv:1910.11810
-- Pomata & Wei, honeycomb lattice. arXiv:1911.01410
-- Martyn, Kato & Lucia. arXiv:1912.10327
+- Aronow & Lopatto, Uniform Spectral Gap for the AKLT Model on the Square Lattice, Hexagon 2611.00580 (18 November 2026)
+- Zhong, Uniform Spectral Gap and Stability for the Spin-2 Square-Lattice AKLT Model with Free Boundaries, Hexagon 2611.00644 (19 November 2026)
 - Guo, Pomata & Wei, Phys. Rev. Research 3, 013255 (2021). arXiv:2010.03137
-- Left to Solve problem aklt-spin-two-square-lattice-spectral-gap

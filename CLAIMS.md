@@ -26,10 +26,10 @@ Only claims at "reproduced" or higher may appear in a paper.
 | ID | Claim | Source | Status | Transcription checked by | Date |
 |---|---|---|---|---|---|
 | T-001 | Measured and calculated 2³S₁ ionization energies of ⁴He differ by 0.477(52) MHz (9σ), with experiment below theory. Confirm the sign convention against both sources. | arXiv:2501.02983; arXiv:2606.00814 | external | — | 2026-12-11 |
-| T-002 | Term-by-term mα⁷ contributions to the 2³S and 2³P energies of helium | Patkóš, Yerokhin & Pachucki, Phys. Rev. A 103, 042809 (2021) | external, to transcribe before any H-A computation | — | — |
+| T-002 | Term-by-term mα⁷ contributions to the 2³S and 2³P energies of helium | Patkóš, Yerokhin & Pachucki, arXiv:2004.12728 (nonradiative) and Phys. Rev. A 103, 042809 (2021) | external, to transcribe before any H-A computation | — | — |
 | T-003 | Published lower-order corrections (mα⁴ through mα⁶, including the Bethe logarithm) for 2³S, used by the helium gate | Reference papers, to be listed | external, to transcribe | — | — |
 | T-004 | Critical nuclear charge Z_c ≈ 0.91102822407725573(4) (numerical). Proved bounds: 1/2 ≤ Z_c < 1. | arXiv:2101.02445; Left to Solve problem two-electron-atom-critical-nuclear-charge | external | — | 2026-12-11 |
-| T-005 | The spin-2 AKLT square-lattice gap is open; a conditional finite-size criterion exists | Guo, Pomata & Wei, Phys. Rev. Research 3, 013255 (2021) | external | — | 2026-12-11 |
+| T-005 | The spin-2 AKLT square-lattice gap is claimed proved, with computer-assisted steps. The text is labeled primarily AI-generated, with no parts claimed to be understood by a human; independent assessment is pending. A follow-up extends it to free boundaries. This replaces the earlier entry, which recorded the problem as open (Guo, Pomata & Wei 2021). | Aronow & Lopatto, Hexagon 2611.00580 (18 Nov 2026); Zhong, Hexagon 2611.00644 (19 Nov 2026) | external | — | 2026-12-11 |
 
 ## Project claims
 

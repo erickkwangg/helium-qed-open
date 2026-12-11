@@ -47,7 +47,7 @@ def existing_file(value):
 def parse_args(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, choices=["helium", "aklt", "shared"])
-    parser.add_argument("--milestone", required=True, help="for example H-0, H-gate, A-1")
+    parser.add_argument("--milestone", required=True, help="for example H-B, H-0, W1, W2, V")
     parser.add_argument("--role", required=True, choices=["lead", "checker", "worker", "replicator"])
     parser.add_argument(
         "--model",

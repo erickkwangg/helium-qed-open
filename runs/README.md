@@ -9,7 +9,7 @@ Every agent session that changes this repository appends one record to `runs/log
 | `run_id` | Random ID, printed by the script |
 | `logged_at_utc` | When the record was written |
 | `project` | `helium`, `aklt` or `shared` |
-| `milestone` | For example `H-0`, `H-gate`, `H-A1`, `A-0`, `A-2` |
+| `milestone` | For example `H-B`, `H-0`, `W1`, `W2`, `V` |
 | `role` | `lead`, `checker`, `worker` or `replicator` |
 | `model` | Exact model ID (for example `claude-fable-5-2`), or an open-weight model's name, revision and quantization |
 | `effort` | Effort level, if the model has one |

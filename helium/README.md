@@ -2,17 +2,29 @@
 
 Independent, machine-checked recomputation of the mα⁷ QED correction to helium's 2³S₁ and 2³P energies. The full plan is in [PREREGISTRATION.md](../PREREGISTRATION.md).
 
-## Layout (created as each milestone starts)
+## Order of work
 
-| Folder | Milestone | Contents |
+1. **H-B, all-order cross-check** (published data only). Ranks which contributions to recompute first.
+2. **W1, wavefunctions,** with the **H-0 warm-up** as a code check.
+3. **W2, lower orders** through mα⁶. This is the competence gate.
+4. **W3 to W5:** relativistic Bethe logarithm, nonradiative and radiative mα⁷, in the order H-B sets.
+5. **W6, Pass 2:** the total in a different gauge or regularization scheme.
+6. **H-C, stretch:** leading mα⁸ terms.
+
+## Layout (created as each piece starts)
+
+| Folder | Work | Contents |
 |---|---|---|
-| `targets/` | before H-A | Transcribed reference values (claims T-001 to T-003), each checked by a second agent or person |
+| `targets/` | Before W2 | Transcribed reference values (claims T-001 to T-003), each checked by a second agent or person |
+| `allorder-crosscheck/` | H-B | Nuclear-charge fits of published all-order results for helium-like ions, and the ranking |
 | `warmup-critical-charge/` | H-0 | Certified upper bound on the critical nuclear charge, in exact rational arithmetic |
-| `toolkit/` | H-0 onward | Two-electron variational code in extended precision, with convergence tables |
-| `derivation/pass1/` | H-A Pass 1 | Computer-algebra derivation in the reference calculation's conventions |
-| `derivation/pass2/` | H-A Pass 2 | The same derivation in a different gauge or regularization scheme |
-| `allorder-crosscheck/` | H-B | Nuclear-charge fits of published all-order results for helium-like ions |
+| `wavefunctions/` | W1 | Two-electron variational code in extended precision, with convergence tables |
+| `derivation/lower-orders/` | W2 | mα⁴ to mα⁶ |
+| `derivation/bethe-log-relativistic/` | W3 | Relativistic correction to the Bethe logarithm |
+| `derivation/a7-nonradiative/` | W4 | Nonradiative mα⁷ |
+| `derivation/a7-radiative/` | W5 | Radiative mα⁷ |
+| `derivation/pass2/` | W6 | The same total in a different scheme |
 
-## Current milestone
+## Current step
 
-H-0, warm-up. Not started.
+H-B and W1. Not started.
