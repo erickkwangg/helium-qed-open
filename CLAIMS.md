@@ -1,0 +1,38 @@
+# Claims ledger
+
+Every result this project might report is recorded here first, with its evidence. A claim moves to a higher status only with new evidence. Rows are never deleted: a claim shown wrong is marked "refuted", with the evidence.
+
+## Statuses
+
+| Status | Meaning |
+|---|---|
+| external | A value taken from the literature as a comparison target. A second agent or person must check the transcription. |
+| proposed | Stated, with no evidence yet. |
+| derived | Produced by a logged run, with evidence in the repository. |
+| reproduced | Reproduced by an independent checker that did not see the lead's notes, using a different code path. |
+| expert-checked | Reviewed by a named human expert. |
+| refuted | Shown to be wrong, with the evidence attached. |
+
+Only claims at "reproduced" or higher may appear in a paper.
+
+## Evidence rules
+
+- Evidence is a path in this repository (a script, an output file with its SHA-256, a Lean file, a convergence table) or a DOI.
+- Every derived or reproduced claim lists its run IDs from `runs/log.jsonl`.
+- Numbers used as proof are exact or interval-certified. All other numbers are labeled estimates.
+
+## Comparison targets (external)
+
+| ID | Claim | Source | Status | Transcription checked by | Date |
+|---|---|---|---|---|---|
+| T-001 | Measured and calculated 2³S₁ ionization energies of ⁴He differ by 0.477(52) MHz (9σ), with experiment below theory. Confirm the sign convention against both sources. | arXiv:2501.02983; arXiv:2606.00814 | external | — | 2026-12-11 |
+| T-002 | Term-by-term mα⁷ contributions to the 2³S and 2³P energies of helium | Patkóš, Yerokhin & Pachucki, Phys. Rev. A 103, 042809 (2021) | external, to transcribe before any H-A computation | — | — |
+| T-003 | Published lower-order corrections (mα⁴ through mα⁶, including the Bethe logarithm) for 2³S, used by the helium gate | Reference papers, to be listed | external, to transcribe | — | — |
+| T-004 | Critical nuclear charge Z_c ≈ 0.91102822407725573(4) (numerical). Proved bounds: 1/2 ≤ Z_c < 1. | arXiv:2101.02445; Left to Solve problem two-electron-atom-critical-nuclear-charge | external | — | 2026-12-11 |
+| T-005 | The spin-2 AKLT square-lattice gap is open; a conditional finite-size criterion exists | Guo, Pomata & Wei, Phys. Rev. Research 3, 013255 (2021) | external | — | 2026-12-11 |
+
+## Project claims
+
+| ID | Claim | Evidence | Status | Runs | Checked by | Date |
+|---|---|---|---|---|---|---|
+| — | None yet | | | | | |
