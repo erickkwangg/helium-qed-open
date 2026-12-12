@@ -106,6 +106,9 @@ def test_plan_has_required_sections():
         "Gap-sized",
         "What R2 must not do",
         "Expected precision",
+        "Where R2 runs",
+        "| X7 |",
+        "Review record",
     ):
         assert needle in text, needle
 

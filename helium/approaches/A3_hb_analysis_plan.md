@@ -12,6 +12,7 @@ Only two kinds of numbers were computed while writing it:
 - YPP23 (arXiv:2211.17062v1, text after `eq:ma7nlogNRQED`) reports that its own polynomial extrapolation differs from the α-expansion at Z = 0 by "only slightly" more than the fit uncertainty, with the same sign and similar size for 2³S, 2³P₀ and 2³P₂. Its Figure 1 was not opened.
 - A1 worked out the value a 1/Z¹ error would need to carry the whole gap: ΔG ≈ −0.11 (A1 section 7 of its script output).
 - While checking the CSV format, the first rows of each file were printed, which shows a few Z = 10 values. While reading YPP22a, the author made one rough mental estimate of the two-photon part at Z = 10 for 2³S, to see how large the cancellation in equation R1 is. No G_2elQED, G⁽⁷⁺⁾ or G_nlog value was computed, and no fit was run.
+- A second session (Actions run 49036681786) finished the plan. From Tables 1 to 3 it printed only the `row`, `variant`, `column` and `uncertainty` fields, to word X6. It printed YPP23 Table 2's c₀, c₁ and c₂ rows and its Z = 2 and Z = 12 values of E⁽⁷,⁰⁾/Z⁶, to word X7; these are published α-expansion numbers, not all-order data. A helper agent then read the plan cold under the same restrictions and listed the choices it still left open. Section 11 records each point and how it was settled.
 
 **Sources.** YPP22a = Yerokhin, Patkóš & Pachucki, Phys. Rev. A **106**, 022815 (2022), arXiv:2206.14161v1. YPP23 = the same authors, Phys. Rev. A **107**, 012810 (2023), arXiv:2211.17062v1. Equations are cited by their LaTeX labels; tables by their printed numbers. Both sources were re-read from arXiv for this plan.
 
@@ -142,7 +143,7 @@ The **primary fit is A-F2**, the quadratic over all 12 points: Ĝ_nlog(0) = b₀
 
 All parts are added linearly.
 
-- **u_data** = Σᵢ |cᵢ| uᵢ, where b₀ = Σᵢ cᵢ yᵢ in the primary fit. This is the largest possible error if each point is off by up to its own uncertainty in either direction. The quadrature value √(Σᵢ cᵢ² uᵢ²), which assumes independent errors, is reported as secondary analysis X1.
+- **u_data** = Σᵢ |cᵢ| uᵢ, where b₀ = Σᵢ cᵢ yᵢ in the primary fit. This is the largest possible error if each point is off by up to its own uncertainty in either direction. Judgment: PREREGISTRATION.md section 2 states the linear rule for U = u(ours) + u(reference); this plan applies the same reasoning, that numerical error estimates are not independent random errors, to every combination of them, including the propagation through the fit. The quadrature value √(Σᵢ cᵢ² uᵢ²), which assumes independent errors, is reported as secondary analysis X1.
 - **u_coef** = Σₖ |Σᵢ cᵢ ∂yᵢ/∂pₖ| hₖ, over the published coefficients pₖ = a₂₀, a₄₀, a₅₁, a₅₀, a₆₀, c₁⁽⁷,²⁾, c₁⁽⁷,¹⁾ and δ₁. hₖ is the stated uncertainty if one is printed (c₁⁽⁷,¹⁾), otherwise half a unit in the last printed digit. The derivatives of y = G_nlog are −x⁻⁵ (a₂₀), −x⁻³ (a₄₀), −L x⁻² (a₅₁), −x⁻² (a₅₀), −x⁻¹ (a₆₀), −L² (c₁⁽⁷,²⁾), −L (c₁⁽⁷,¹⁾) and −(427/192 − ln 2) x L (δ₁). E_h and α are fixed constants and add nothing.
 - **u_model** = max(2 |b₀(A-F2) − b₀(A-F1)|, max over V of b₀ − min over V of b₀). This is the preregistration's rule (section 2: "twice the change between the two largest bases, or the spread between extrapolation methods if that is larger"), with the polynomial degree in place of the basis size.
 - **u_T** = u(c₁⁽⁷,⁰⁾) + h(B₅₀)(1 + δ_l0/8)/π², the uncertainty of the target.
@@ -177,7 +178,7 @@ What a verdict allows (PREREGISTRATION.md section 2 and POLICIES.md, "Responsibl
 - After that, the humans, never an agent, write privately to the authors of YPP22a and YPP23 with the evidence, and wait four weeks before posting (POLICIES.md steps 2 and 3).
 - "In between" claims nothing (PREREGISTRATION.md section 2) and needs no disclosure.
 
-Where R2 runs (proposal for the humans, to settle before registration). This repository is public, and every agent run here publishes its transcript. A "disagree" found by an agent run here would be public before the steps above. POLICIES.md asks for the affected files to stay private until the four weeks are over. So this plan proposes that R2 and R2c run where their output stays private until a human has read the outcome, for example on the DGX Spark or in a private copy of the repository. Outcomes O3 to O6 are then published at once. O1 and O2 are published after the disclosure steps. The full preregistered result is published in every case, whatever the authors reply. The humans may instead decide that R2 runs in public, because it uses only published numbers and YPP23 has itself published the inconsistency R2 measures. Either way, the choice changes only when the result is published, not the result.
+Where R2 runs (proposal for the humans, to settle before registration). This repository is public, and every agent run here publishes its transcript. A "disagree" found by an agent run here would be public before the steps above. POLICIES.md asks for the affected files to stay private until the four weeks are over. So this plan proposes that R2 and R2c run where their output stays private until a human has read the outcome, for example on the DGX Spark or in a private copy of the repository. If no verdict, joint or per-state, is "disagree", the result is then published at once. Otherwise it is published after the disclosure steps. The full preregistered result is published in every case, whatever the authors reply. The humans may instead decide that R2 runs in public, because it uses only published numbers and YPP23 has itself published the inconsistency R2 measures. Either way, the choice changes only when the result is published, not the result.
 
 ### 6.3 Gap-sized test
 
@@ -231,6 +232,7 @@ These are reported in full, labelled exploratory, and never change the outcome o
 | X4 | α⁻¹ = 137.035 999 177 (CODATA 2022) instead of CODATA 2018 | change of every b₀; expected below 10⁻⁶ |
 | X5 | Comparison with YPP23's description ("same sign", "only slightly larger than the estimated uncertainties of the fit") | two yes-or-no answers: do the three D_s have the same sign; is 1 < \|D_s\|/U_s ≤ 3 for all three states. No values from YPP23's figure |
 | X6 | Gauge. At Z = 20 only, G_sescr and ΔE_2ph and their uncertainties are taken from the `Coulomb gauge` rows of Tables 1 and 3 (one per state). G_vpscr is unchanged (Table 2 has no Coulomb-gauge row). u at Z = 20, and so the weights, are recomputed by section 4. | b₀(A-F2) and D for each state, and their change from the primary values |
+| X7 | Target check, from YPP23 Table 2 alone. For each state, take every printed Z (2 to 12 for 2³S, 2 to 10 for 2³P₀ and 2³P₂) and form yᵢ = Zᵢ [E⁽⁷,⁰⁾(Zᵢ)/Zᵢ⁶ − c₀⁽⁷,⁰⁾], with uncertainty Zᵢ times the printed one. Fit y = c₁ + Σₖ dₖ Z⁻ᵏ (k = 1 to K) by weighted least squares for K = 2, 3 and 4; the intercept is c₁. Whether this is an independent check depends on how YPP23 obtained c₁⁽⁷,⁰⁾: if it fitted these same values, X7 only repeats that extrapolation and tells whether u(c₁⁽⁷,⁰⁾) covers the spread between fit forms (see section 11). | for each K: the fitted c₁, its linear u_data and χ²; the spread of the three c₁; and whether each fitted c₁ ± u_data overlaps the printed c₁⁽⁷,⁰⁾ ± u(c₁⁽⁷,⁰⁾) |
 
 ## 8. Expected precision (design calculation, stated in advance)
 
@@ -263,7 +265,7 @@ R2 writes:
 - for each state, a table of G_2ph, G_2elQED, G⁽⁷⁺⁾, G_nlog and uᵢ at every Z;
 - the X3 table;
 - for the primary fit: b₀, each part of U, D, the per-state verdicts, the joint values and the outcome O1 to O6;
-- X1 to X6;
+- X1 to X7;
 - a figure of G_nlog against Z with the primary fit and T_s (for reading only).
 
 It records one new claim at status `derived`, stating the outcome, and proposes the checker task R2c. R2c gets this plan and the papers only, not R2's code or notes.
@@ -276,3 +278,17 @@ It records one new claim at status `derived`, stating the outcome, and proposes 
 - Scale uncertainties by χ², or pick a fit because its result looks better.
 - Tune anything to reproduce YPP23's description (X5 only reports it).
 - Run before the preregistration has an OSF DOI and S6 has passed.
+
+## 11. Review record
+
+The plan was finished in a second session, which made these changes to the first draft (Actions run 49034631683):
+
+- Section 5.3: the reason for the admissibility threshold, and V applied as a rule, recomputed without data values if S6 corrects a transcription.
+- Section 5.4: χ² defined; the linear propagation through the fit labelled a judgment.
+- Section 6.2: what each verdict allows, the disclosure steps, and where R2 runs (a proposal for the humans).
+- Section 8: the joint thresholds are now computed by a3_design.py (`admissible_set`, `joint_design`) and tested, not worked out by hand. Point 2 had a wrong step ("Ū ≤ 0.05" does not follow); it now uses the triangle inequality, and the margin (0.001) is stated.
+- Sections 1, 2.3 and 7: units of each G stated; how the CSV fields are parsed; X2, X6 and the new X7 written so they can be coded without a choice.
+
+A fresh helper agent then read the plan cold, as the person who must run R2, with the same restrictions (no all-order values, no fits). Its points and how each was settled:
+
+(The cold reading was still running when this checkpoint was committed; its points will be added here.)
