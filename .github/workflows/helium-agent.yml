@@ -35,6 +35,7 @@ jobs:
     timeout-minutes: 130
     env:
       MODEL: claude-opus-5-5
+      EFFORT: max
       SESSION_MINUTES: "80"
     steps:
       - name: Check out main
@@ -83,6 +84,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           claude_args: |
             --model ${{ env.MODEL }}
+            --effort ${{ env.EFFORT }}
             --max-turns 400
             --allowedTools "Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git pull:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(python -m pytest:*),Bash(pdftotext:*),WebFetch,WebSearch"
           prompt: |
@@ -92,7 +94,7 @@ jobs:
 
             This run:
             - Task: ${{ steps.preflight.outputs.task }} in helium/TASKS.md, picked by tools/agent_preflight.py with the rules in CLAUDE.md. Work only on this task. Your role: ${{ steps.preflight.outputs.role }}.
-            - Model ID: ${{ env.MODEL }}. Host: github-actions.
+            - Model ID: ${{ env.MODEL }}, effort ${{ env.EFFORT }}. Host: github-actions.
             - Time limit: start wrapping up by ${{ steps.preflight.outputs.deadline }} UTC (check with `date -u`). If the task is not done by then, write clear notes in its TASKS.md entry, leave it `in progress`, and finish properly; the next run continues it.
             - This workflow logs the run for you after you finish, with exact token counts, cost and a transcript. So instead of running tools/log_run.py, write `.agent/run-summary.json` (it is git-ignored) as your last step, with the keys "task_id", "role", "outcome" (progress, no-progress or failed), "claims" (a list of the claim IDs you created or changed) and "notes" (one sentence).
             - Commit as you go. To publish: `git pull --rebase origin main`, then `git push origin HEAD:main`. Never force-push.
