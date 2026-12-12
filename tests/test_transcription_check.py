@@ -56,3 +56,13 @@ def test_ypp22b_beta_parts_add_up():
             row = f"{st} Z={z}"
             s = sum(g("YPP22b", lab, row, c) for c in ("beta_L1", "beta_L2", "beta_L3"))
             assert abs(s - g("YPP22b", lab, row, "beta_L")) <= D("0.00003"), row
+
+
+def test_lead_and_checker_transcriptions_agree(capsys):
+    import importlib.util
+    p = Path(__file__).resolve().parents[1] / "helium/targets/compare_transcriptions.py"
+    spec = importlib.util.spec_from_file_location("compare_transcriptions", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main() == 0
+    assert "matched and compared: 322" in capsys.readouterr().out

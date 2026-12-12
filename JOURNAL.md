@@ -61,3 +61,11 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: nothing new.
 - Next: the owner adds the CLAUDE_CODE_OAUTH_TOKEN secret. The agent then takes S3b, S4 and S6.
 - Status: done
+
+## 2026-12-12 05:31 UTC — S4 Blind re-transcription of targets
+- Did: as the checker, re-read the comparison numbers from the papers' LaTeX sources with my own script, without opening the lead's file or code (helium/targets/check/). I took whole tables, 750 values, and committed them before looking at the lead's file. Then I wrote helium/targets/compare_transcriptions.py, which matches the two files cell by cell.
+- Found: all 322 lead values in scope agree exactly, value and uncertainty, with 0 differences. No number needed re-reading. The only fixes were to how the script lines up row names. T-002 and T-003 are now marked transcription-checked.
+- Found (gaps): the lead file leaves out some tables that SOURCES.md lists: Korobov 2019 Table 2, and Patkóš 2016 Tables 1 and 2. My copies of those are single, unchecked transcriptions. The 3 experiment values (C25, claim T-001) were out of scope. I saw the lead's numbers for them, so a later blind task should check them. Before starting I had read the S3 journal entry, which quotes one total (−1302.348); CLAUDE.md asks every session to read the journal.
+- Proposal: add a `checker` task to blind-check C25 Table 4 (T-001), and have S3 add the missing SOURCES.md (b) tables.
+- Next: S3b (the 2006 PDF tables) and S6 (blind re-check of the H-B data) are still open. After those, the project waits for the preregistration.
+- Status: done
