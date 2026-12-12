@@ -44,15 +44,16 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 - Done when: the comparison script reports no differences, and `CLAIMS.md` records T-002 and T-003 as transcription-checked.
 
 ### S5 — H-B input data `setup`
-- Status: todo
+- Status: done
 - Prerequisites: S2
+- Notes: done 2026-12-12: 692 values in 8 CSV files in `helium/allorder-crosscheck/data/` (see its README), produced from the arXiv LaTeX sources by `helium/allorder-crosscheck/lead/transcribe_hb.py`. YPP22a Table 5 and YPP23 Table 2 agree where they overlap (a₇₂ = c₁⁽⁷,²⁾ = 0.067 317 and a₇₁ = −0.4829 against c₁⁽⁷,¹⁾ = −0.482 89(4) for 2³S). Not transcribed: the secondary YS19 tables and Drake 1988, which is not on arXiv; its values quoted in YPP23 are in `YPP23_quoted_constants.csv`.
 - Do: transcribe the S2 (c) values into CSV files in `helium/allorder-crosscheck/data/`, with sources. Data only: no fitting or analysis.
 - Done when: every S2 (c) value is in a data file with its source location.
 
 ### S6 — Blind re-transcription of H-B data `setup` `checker`
 - Status: todo
 - Prerequisites: S5
-- Do: as S4, for the S5 data files.
+- Do: as S4, for the S5 data files: without opening `helium/allorder-crosscheck/data/`, `helium/allorder-crosscheck/lead/` or S5's notes, re-transcribe the tables listed in `helium/targets/SOURCES.md` (c) into `helium/allorder-crosscheck/check/`, then compare with a script.
 - Done when: the comparison script reports no differences.
 
 ### S7 — Exact two-electron integrals `setup`

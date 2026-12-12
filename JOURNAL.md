@@ -49,3 +49,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: the transcription checks out internally: the six α⁷ terms for 2³S add up exactly to the printed total (−1302.348 α⁷m), and the other columns agree within last-digit rounding. Pachucki's 2006 mα⁶ tables exist only as a PDF and were split off as a new task, S3b.
 - Next: S5, the all-order data for H-B. S4 and S6, the blind re-checks, are for the scheduled cloud agent, which has not seen this work.
 - Status: done
+
+## 2026-12-12 04:10 UTC — S5 H-B input data
+- Did: transcribed the all-order and Zα-expansion data for the cross-check H-B into 8 CSV files (692 numbers, helium/allorder-crosscheck/data/), straight from the LaTeX sources of the 2022 and 2023 papers. Data only, no analysis.
+- Found: the two papers agree where they overlap (the logarithmic coefficients for 2³S). As S2 found, the all-order remainder that H-B tests is printed nowhere, so it will be rebuilt from these tables in R2.
+- Next: the remaining setup tasks are S3b (reading a 2006 paper's PDF tables) and the two blind re-checks, S4 and S6. All three are for the scheduled cloud agent once the ANTHROPIC_API_KEY secret is added. After those, the project waits for the preregistration (OSF DOI) before any milestone results.
+- Status: done

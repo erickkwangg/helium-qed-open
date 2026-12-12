@@ -1,0 +1,4 @@
+key,arxiv,doi,table,row,variant,column,printed,value,uncertainty,unit
+YPP23,2211.17062v1,10.1103/PhysRevA.107.012810,"YPP23, Sec. on comparison with all-order results, text after the formula for c_1^(7,0)(2loop)",B_50 (two-loop hydrogenic coefficient),,,-21.554 47,-21.55447,,dimensionless
+YPP23,2211.17062v1,10.1103/PhysRevA.107.012810,"YPP23, same section, text after the formula for c_1^(8,1) (quoted from Drake, Can. J. Phys. 66, 586 (1988))","delta_1, 1/Z coefficient of the Dirac delta matrix element",,2^3S,-0.211 484,-0.211484,,dimensionless
+YPP23,2211.17062v1,10.1103/PhysRevA.107.012810,"YPP23, same section, text after the formula for c_1^(8,1) (quoted from Drake, Can. J. Phys. 66, 586 (1988))","delta_1, 1/Z coefficient of the Dirac delta matrix element",,2^3P,-0.085 951,-0.085951,,dimensionless

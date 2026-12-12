@@ -1,0 +1,16 @@
+key,arxiv,doi,table,row,variant,column,printed,value,uncertainty,unit
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),1^1S_0,,a20,-0.15766643,-0.15766643,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),1^1S_0,,a40,-0.6365069,-0.6365069,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^1S_0,,a20,-0.11451014,-0.11451014,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^1S_0,,a40,-0.2818586,-0.2818586,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3S_1,,a20,-0.04740930,-0.04740930,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3S_1,,a40,-0.0427755,-0.0427755,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^1P_1,,a20,-0.15702866,-0.15702866,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^1P_1,,a40,-0.0906322,-0.0906322,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3P_0,,a20,-0.07299898,-0.07299898,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3P_0,,a40,-0.3035234,-0.3035234,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3P_1,,a20,-0.07299898,-0.07299898,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3P_1,,a40,-0.1621294,-0.1621294,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3P_2,,a20,-0.07299898,-0.07299898,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),2^3P_2,,a40,-0.0473157,-0.0473157,,dimensionless
+YPP22a,2206.14161v1,10.1103/PhysRevA.106.022815,Table 4 (tab:coef:2ph:nonmix),"(2^1P_1,2^3P_1)",,a40,-0.0047185,-0.0047185,,dimensionless
