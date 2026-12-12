@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # lets a finished run start the next one
 
 concurrency:
   group: helium-agent
@@ -163,3 +164,19 @@ jobs:
           path: ${{ runner.temp }}/session/
           retention-days: 90
           if-no-files-found: ignore
+
+      # GitHub's cron is best effort and can skip runs entirely. So a run that
+      # succeeded starts the next one while eligible tasks remain; the cron above
+      # is the backup. A failed run (for example at a usage limit) does not chain.
+      - name: Start the next run
+        if: success() && steps.preflight.outputs.run == 'true' && steps.claude.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git pull --quiet --rebase origin main || true
+          if python3 tools/agent_preflight.py --has-key true --ignore-local-activity | grep -q '^run: true'; then
+            gh workflow run helium-agent.yml --repo "$GITHUB_REPOSITORY" --ref main -f force=true
+            echo "Started the next run."
+          else
+            echo "No eligible task left; not chaining."
+          fi
