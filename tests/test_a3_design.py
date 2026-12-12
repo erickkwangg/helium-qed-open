@@ -37,7 +37,7 @@ def load():
 def run(module):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        module.report()
+        module.main()
     return buf.getvalue()
 
 
@@ -108,3 +108,18 @@ def test_plan_has_required_sections():
         "Expected precision",
     ):
         assert needle in text, needle
+
+
+def test_admissible_set_and_joint_design():
+    module = load()
+    results = {state: module.design(state) for state in module.STATES}
+    admissible = [(rng.split(" ")[0], form.split(":")[0]) for rng, form in module.admissible_set(results)]
+    assert admissible == [("A", "F1"), ("A", "F2"), ("A", "G2"), ("B", "F1")]
+    linear = module.joint_design(results)
+    # Plan section 8: under the linear rule a gap-sized deviation cannot reach "disagree",
+    # and O5 is impossible even with u_model = 0.
+    assert linear["disagree_min"] > abs(linear["d_bar"])
+    assert linear["u_bar"] > linear["o5_needs_u_below"]
+    assert abs(linear["u_model_room"] - mp.mpf("0.0056")) < mp.mpf("0.0001")
+    quadrature = module.joint_design(results, quadrature=True)
+    assert quadrature["u_bar"] < quadrature["o5_needs_u_below"]

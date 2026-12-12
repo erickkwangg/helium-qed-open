@@ -34,7 +34,7 @@ and states that, if both calculations are right (`eq:ma7nlogNRQED`):
 
 **States.** 2³S₁ = (1s2s)₁, 2³P₀ = (1s2p₁/₂)₀ and 2³P₂ = (1s2p₃/₂)₂, the three states YPP23 compares. Not 2³P₁ (it mixes with 2¹P₁) and not the singlet states (their a₇₁ is unknown).
 
-**Units.** G is in units of mα²(Zα)⁵ = α⁷m·Z⁵. A change ΔG of the 1/Z¹ coefficient moves the Z = 2 level by 32 ΔG α⁷m.
+**Units.** G_2elQED, G_sescr, G_vpscr and G_2ph multiply mα²(Zα)³ (`eq3`); G⁽⁷⁺⁾, G_nlog, D and every uncertainty in sections 4 to 8 are in units of mα²(Zα)⁵ = α⁷m·Z⁵. A change ΔG of the 1/Z¹ coefficient moves the Z = 2 level by 32 ΔG α⁷m.
 
 **What the test covers.** G collects every one-loop two-electron QED effect at first order in 1/Z: screened self-energy, screened vacuum polarization and the QED part of two-photon exchange. So D_s tests the 1/Z¹ part of all one-loop α⁷ terms of PYP21 Table 5 (E_L, E_SE, E_VP and E_exch) at once. Two-loop effects are left out of the comparison: the all-order G has none, and their part c₁⁽⁷,⁰⁾(2loop) is subtracted from the α-expansion side. The test says nothing about the 1/Z² and higher parts of E⁽⁷⁾, which hold −8.3 α⁷m of the 2³S value (A1, section 8 of its script output), and nothing about α⁸. A2's top suspect, the Z Q₃ term of E_exch, scales as Z⁵ at leading order, so its 1/Z¹ part is inside what R2 tests; its higher parts are not. R2 also cannot tell which side is wrong: a nonzero D_s means either the α-expansion coefficient or the all-order data are off.
 
@@ -65,7 +65,7 @@ Not used: YPP22a Table 6 (its 1/Z¹ column mixes G⁽⁷⁺⁾ with other terms;
 
 ### 2.3 Arithmetic
 
-Every printed decimal is converted exactly from its string. All arithmetic is done in mpmath with 50 significant digits and repeated with 80 (gate I5). The cancellations are severe: in equation R1 the three terms cancel to about five digits at Z = 10, and R3 divides by x² ≈ 0.005. Double precision is not acceptable.
+Every number is read from the `value` and `uncertainty` fields of the CSV files as a decimal string and converted exactly (mpmath `mpf` of the string at the working precision, never through a float). The `printed` field is used only to count decimals for the half-unit h of section 4 (Table 2) and section 5.4 (coefficients without a stated uncertainty), as `half_unit` in a3_design.py does. All arithmetic is done in mpmath with 50 significant digits and repeated with 80 (gate I5). The cancellations are severe: in equation R1 the three terms cancel to about five digits at Z = 10, and R3 divides by x² ≈ 0.005. Double precision is not acceptable.
 
 ### 2.4 Gates before any G is computed
 
@@ -129,8 +129,12 @@ No point is ever dropped for any other reason. There is no outlier rejection.
 
 A variant (form, range) is **admissible** if, for every one of the three states, U_min = u_data + u_coef + u_T ≤ |D*_s|/2 (sections 5.4 and 6.3). U_min does not depend on the data values, so this choice was made from the design calculation alone. It gives:
 
-- **V = {A-F1, A-F2, A-G2, B-F1}**.
+- **V = {A-F1, A-F2, A-G2, B-F1}** (computed by `admissible_set` in a3_design.py; its output prints V).
 - B-G2 passes for 2³S (0.043) but not for 2³P₀ (0.069) or 2³P₂ (0.062). Every other variant fails for every state; for example A-F3 has U_min = 0.12 to 0.18.
+
+Why this threshold (judgment). R2 asks whether D_s is closer to 0 or to the gap-sized D*_s. If U_min > |D*_s|/2, the 1U intervals around 0 and around D*_s overlap before any model uncertainty is added, so that variant cannot answer the question whatever the data are. Letting it into u_model would only add its own noise to the primary result. The threshold uses U_min, not U, because U contains u_model, which needs the data.
+
+V is applied as a rule, not as a list. Before fitting, R2 re-runs a3_design.py on the S6-checked files. If a corrected transcription changes some U_min and so changes V, R2 uses the V the rule gives and reports the change. This needs no data values, so it opens no choice.
 
 The **primary fit is A-F2**, the quadratic over all 12 points: Ĝ_nlog(0) = b₀(A-F2). Why (judgment): it is the simplest form that allows curvature, which the higher-order terms make unavoidable at x up to 0.29. It is also the form closest to YPP23's "fitted by a polynomial".
 
@@ -144,7 +148,7 @@ All parts are added linearly.
 - **u_T** = u(c₁⁽⁷,⁰⁾) + h(B₅₀)(1 + δ_l0/8)/π², the uncertainty of the target.
 - **U = u_data + u_coef + u_model + u_T.**
 
-The χ² of every fit is reported (X3), but it is never used to scale an uncertainty or to choose a fit.
+The χ² of every fit is reported (X3), but it is never used to scale an uncertainty or to choose a fit. Definition: χ² = Σᵢ [(yᵢ − f(xᵢ; b̂))/uᵢ]² over the points of the range, where f is the fit form, b̂ its weighted least-squares parameters and uᵢ the section 4 uncertainty (the same uᵢ as in the weights). The degrees of freedom are the number of points minus the number of parameters. The uᵢ are linear sums of error estimates, not standard deviations, so χ² is not expected to follow a χ² distribution; no p-value is computed.
 
 ## 6. Decision rule
 
@@ -166,7 +170,14 @@ D_s = Ĝ_nlog,s(0) − T_s, compared with U_s by the H1 rule of PREREGISTRATION.
 - **disagree** if |D_s| > 3U_s;
 - **in between** otherwise. No claim is made.
 
-A "disagree" becomes a project claim only after an independent checker task (R2c) has re-run this plan with its own code and the expert reviewer agrees. Any disagreement with the published analysis goes through private disclosure first (POLICIES.md).
+What a verdict allows (PREREGISTRATION.md section 2 and POLICIES.md, "Responsible disclosure"):
+
+- R2 records its outcome as a claim at status `derived`, whatever it is. A "disagree" states only what the published data give under this plan. It does not say which published calculation is wrong (section 1).
+- A "disagree" is confirmed only when the checker task R2c, given this plan and the papers but not R2's code or notes, reaches the same verdict, and the expert reviewer agrees.
+- After that, the humans, never an agent, write privately to the authors of YPP22a and YPP23 with the evidence, and wait four weeks before posting (POLICIES.md steps 2 and 3).
+- "In between" claims nothing (PREREGISTRATION.md section 2) and needs no disclosure.
+
+Where R2 runs (proposal for the humans, to settle before registration). This repository is public, and every agent run here publishes its transcript. A "disagree" found by an agent run here would be public before the steps above. POLICIES.md asks for the affected files to stay private until the four weeks are over. So this plan proposes that R2 and R2c run where their output stays private until a human has read the outcome, for example on the DGX Spark or in a private copy of the repository. Outcomes O3 to O6 are then published at once. O1 and O2 are published after the disclosure steps. The full preregistered result is published in every case, whatever the authors reply. The humans may instead decide that R2 runs in public, because it uses only published numbers and YPP23 has itself published the inconsistency R2 measures. Either way, the choice changes only when the result is published, not the result.
 
 ### 6.3 Gap-sized test
 
@@ -193,7 +204,7 @@ The H-B ranking orders three classes of possible error:
 - (b) the 1/Z² and higher parts of E⁽⁷⁾;
 - (c) α⁸, and terms missing from E⁽⁷⁾.
 
-The joint classification picks exactly one outcome:
+The joint classification picks exactly one outcome. The per-state verdicts are reported next to it and do not change it.
 
 | Joint verdict (6.2) | Joint gap test (6.3) | Outcome | Ranking | Consequence for H-A |
 |---|---|---|---|---|
@@ -215,11 +226,11 @@ These are reported in full, labelled exploratory, and never change the outcome o
 | ID | Analysis | Reported |
 |---|---|---|
 | X1 | The primary procedure with u_data replaced by the quadrature value √(Σ cᵢ² uᵢ²). This assumes independent point errors. | U, D, verdicts and outcome under this rule |
-| X2 | Free single logarithm: fit G⁽⁷⁺⁾ − c₁⁽⁷,²⁾L² − c₁⁽⁸,¹⁾xL = b_L L + b₀ + b₁x (form S1a, range A) | b_L ± u_data(b_L), compared with c₁⁽⁷,¹⁾. This tests the logarithm subtraction. With a quadratic term (S1b) the data cannot fix b_L (u_data ≈ 0.14 to 0.20). |
+| X2 | Free single logarithm. Fit y′ᵢ = G⁽⁷⁺⁾ − c₁⁽⁷,²⁾L² − c₁⁽⁸,¹⁾xL (that is, G_nlog + c₁⁽⁷,¹⁾L) by b_L L + b₀ + b₁x over range A, with the section 4 uᵢ as weights. This tests the logarithm subtraction. | b_L, its linear u_data(b_L) and its quadrature value, and b_L − c₁⁽⁷,¹⁾. Described as "consistent" if \|b_L − c₁⁽⁷,¹⁾\| ≤ u_data(b_L) + u(c₁⁽⁷,¹⁾), otherwise "inconsistent". b₀ of this fit is not reported. The design gives u_data(b_L) = 0.027 to 0.041; with an added x² term it would be 0.14 to 0.20, too weak to fix b_L, so that form is not run. |
 | X3 | Every form of 5.1 on every range of 5.2 with at least one degree of freedom | b₀, u_data, the quadrature value, χ² and degrees of freedom: 18 rows per state |
 | X4 | α⁻¹ = 137.035 999 177 (CODATA 2022) instead of CODATA 2018 | change of every b₀; expected below 10⁻⁶ |
 | X5 | Comparison with YPP23's description ("same sign", "only slightly larger than the estimated uncertainties of the fit") | two yes-or-no answers: do the three D_s have the same sign; is 1 < \|D_s\|/U_s ≤ 3 for all three states. No values from YPP23's figure |
-| X6 | The Coulomb-gauge values replace the Feynman-gauge ones at Z = 20 | change of b₀(A-F2) for each state |
+| X6 | Gauge. At Z = 20 only, G_sescr and ΔE_2ph and their uncertainties are taken from the `Coulomb gauge` rows of Tables 1 and 3 (one per state). G_vpscr is unchanged (Table 2 has no Coulomb-gauge row). u at Z = 20, and so the weights, are recomputed by section 4. | b₀(A-F2) and D for each state, and their change from the primary values |
 
 ## 8. Expected precision (design calculation, stated in advance)
 
@@ -232,12 +243,12 @@ From [a3_design_output.txt](a3_design_output.txt), which uses no data values. U_
 | 2³P₂ | 0.0487 | 0.0018 | 0.0010 | 0.0515 | 2.2 | 0.0155 |
 | Joint | | | | Ū_min = 0.047 | 2.4 | |
 
-What follows, before any data are fitted:
+What follows, before any data are fitted. The joint numbers are computed by `joint_design` in a3_design.py (last section of its output): Ū_min = 0.0474, D̄* = −0.1126 and ū* = 0.0066, with u_model at its smallest possible value, 0.
 
-1. **R2 cannot confirm a gap-sized deviation at the 3U level.** "Disagree" needs |D̄| > 3Ū ≥ 0.14, more than the gap-sized −0.11. O1 is possible only for D̄ between about −0.17 and −0.14 with u_model near 0. A gap-sized deviation gives at best O3, a hint.
-2. **R2 cannot rule out the 1/Z¹ part (O5).** That needs |D̄ − D̄*| > 3(Ū + ū*) ≥ 0.16 while |D̄| ≤ Ū ≤ 0.05. Both cannot hold.
-3. **Even the weaker question, "is D̄ closer to 0 or to D*?", needs u_model ≲ 0.006.** Both 1U intervals are separate only if 2Ū + ū* < |D̄*| = 0.113, which needs Ū < 0.053. Unless the extrapolation is very stable, the likely outcomes are O4 or O6.
-4. **With independent errors (X1), the test is about three times stronger.** Ū_min would be about 0.017, and discrimination would need u_model ≲ 0.036. Under the preregistration's linear rule, this result is exploratory only.
+1. **R2 cannot confirm a gap-sized deviation at the 3U level.** "Disagree" needs |D̄| > 3Ū ≥ 0.142, more than the gap-sized 0.113. O1 is possible only for D̄ between −0.167 and −0.142, and only if u_model is near 0; the window closes as u_model grows. A gap-sized deviation gives at best O3, a hint.
+2. **R2 cannot rule out the 1/Z¹ part (O5).** O5 needs |D̄| ≤ Ū and |D̄ − D̄*| > 3(Ū + ū*). Since |D̄ − D̄*| ≤ |D̄| + |D̄*| ≤ Ū + |D̄*|, both hold only if Ū < (|D̄*| − 3ū*)/2 = 0.0464. But Ū ≥ Ū_min = 0.0474. The margin is small (0.001), so this conclusion depends on the published uncertainties as transcribed; if S6 changes them, a3_design.py says whether it still holds.
+3. **Even the weaker question, "is D̄ closer to 0 or to D*?", needs a mean u_model below 0.0056.** The 1U intervals around 0 and around D̄* are separate only if 2Ū + ū* < |D̄*|, that is Ū < 0.0530. Unless the extrapolation is very stable, the likely outcomes are O4 or O6.
+4. **With independent errors (X1), the test is about three times stronger.** Ū_min would be 0.0167; "disagree" would need |D̄| > 0.050, O1 would need D̄ between −0.136 and −0.089, O5 becomes possible, and the two hypotheses separate if the mean u_model is below 0.036. Under the preregistration's linear rule, this result is exploratory only.
 5. The precision is limited by the two-photon exchange at low Z and by the long extrapolation from x ≥ 0.07. The coefficient roundings matter little (u_coef ≈ 0.002).
 
 So, as A1 asked: with the published uncertainties added linearly, R2 cannot split the shortlist unless the extrapolation turns out very stable. A1's recommendation to start H-A with W4 does not depend on R2.

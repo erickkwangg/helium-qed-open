@@ -40,7 +40,7 @@ mp.mp.dps = 50
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "helium" / "allorder-crosscheck" / "data"
 
-# Constants fixed by the plan (A3 section 2.3).
+# Constants fixed by the plan (A3 section 2.2).
 ALPHA = 1 / mp.mpf("137.035999084")  # CODATA 2018
 E_H_EV = mp.mpf("27.211386245988")  # CODATA 2018 Hartree energy in eV, as YPP22a quotes it
 
@@ -174,7 +174,7 @@ def logL(x):
     return mp.log(1 / x**2)
 
 
-# Fit forms of A3 section 5.1 (F1-F4) and the log-aware variants of section 5.4 (G1, G2).
+# Fit forms of A3 section 5.1: polynomials F1-F4 and the log-aware variants G1, G2.
 FORMS = {
     "F1: b0 + b1 x": poly_basis(1),
     "F2: + b2 x^2": poly_basis(2),
@@ -183,11 +183,11 @@ FORMS = {
     "G1: b0 + b1 x + b2 x^2 L": [lambda x: 1, lambda x: x, lambda x: x**2 * logL(x)],
     "G2: b0 + b1 x + b2 x^2 L^2": [lambda x: 1, lambda x: x, lambda x: x**2 * logL(x) ** 2],
 }
-# Secondary analysis S1 (A3 section 7): free single-log coefficient, fitted to
+# Secondary analysis X2 (A3 section 7): free single-log coefficient, fitted to
 # G^(7+) - c1(7,2) L^2 - c1(8,1) x L = bL L + b0 + b1 x [+ b2 x^2]; index 0 is bL.
 FREE_LOG_FORMS = {
-    "S1a: bL L + b0 + b1 x": [logL, lambda x: 1, lambda x: x],
-    "S1b: bL L + b0 + b1 x + b2 x^2": [logL, lambda x: 1, lambda x: x, lambda x: x**2],
+    "X2 (primary form): bL L + b0 + b1 x": [logL, lambda x: 1, lambda x: x],
+    "X2 with a quadratic term: bL L + b0 + b1 x + b2 x^2": [logL, lambda x: 1, lambda x: x, lambda x: x**2],
 }
 
 
@@ -286,12 +286,93 @@ def report():
             print(f"| {r['range']} | {r['d']} | {r['n']} | {r['dof']} | {fmt(r['u_data'], 3)} | {fmt(r['sigma'], 3)} | "
                   f"{fmt(r['u_coef'], 3)} | {fmt(r['u_min'], 3)} | {fmt(r['ratio'], 3)} | {big} {fmt(r['per_coef'][big], 2)} |")
         print()
-        print("Secondary analysis S1 (free single-log coefficient bL, range A): data uncertainty of bL")
+        print("Secondary analysis X2 (free single-log coefficient bL, range A): data uncertainty of bL")
         print("| Fit form | u_data(bL) (linear) | sigma(bL) (quadrature) |")
         print("|---|---|---|")
         for fname, ul, sl in free:
             print(f"| {fname} | {fmt(ul, 3)} | {fmt(sl, 3)} |")
 
 
-if __name__ == "__main__":
+PRIMARY = ("A (Z 10-40, 12 points)", "F2: + b2 x^2")
+
+
+def admissible_set(all_results):
+    """A3 section 5.3: a variant (range, form) is admissible if U_min <= |D*_s|/2 for every
+    state. U_min = u_data + u_coef + u_T uses no data values, so neither does this set."""
+    keys = [(r["range"], r["d"]) for r in all_results[next(iter(STATES))][1]]
+    out = []
+    for key in keys:
+        ok = True
+        for state in STATES:
+            _, results, dstar, _, _ = all_results[state]
+            r = next(r for r in results if (r["range"], r["d"]) == key)
+            ok = ok and r["u_min"] <= abs(dstar) / 2
+        if ok:
+            out.append(key)
+    return out
+
+
+def joint_design(all_results, quadrature=False):
+    """Section 6.4 and 8 of the plan, primary fit, with u_model = 0 (its smallest value).
+    U_bar_min = mean over the three states of U_min (or of sigma + u_coef + u_T for X1);
+    D_bar* and u_bar* = means of D*_s and u(D*_s). Returns the thresholds of section 8."""
+    us, ds, uds = [], [], []
+    for state in STATES:
+        _, results, dstar, u_dstar, _ = all_results[state]
+        r = next(r for r in results if (r["range"], r["d"]) == PRIMARY)
+        data = r["sigma"] if quadrature else r["u_data"]
+        us.append(data + r["u_coef"] + r["u_t"])
+        ds.append(dstar)
+        uds.append(u_dstar)
+    u_bar = sum(us) / 3
+    d_bar = sum(ds) / 3
+    ud_bar = sum(uds) / 3
+    return dict(
+        u_bar=u_bar, d_bar=d_bar, ud_bar=ud_bar,
+        # "disagree" needs |D_bar| > 3 U_bar.
+        disagree_min=3 * u_bar,
+        # O1 (disagree and gap-compatible): D_bar < -3 U_bar and |D_bar - D_bar*| <= U_bar + u_bar*.
+        o1_low=d_bar - (u_bar + ud_bar), o1_high=min(-3 * u_bar, d_bar + u_bar + ud_bar),
+        # O5 (agree and gap-excluded): |D_bar| <= U_bar and |D_bar - D_bar*| > 3 (U_bar + u_bar*).
+        # By the triangle inequality this needs U_bar + |D_bar*| > 3 (U_bar + u_bar*), that is
+        # U_bar < (|D_bar*| - 3 u_bar*) / 2.
+        o5_needs_u_below=(abs(d_bar) - 3 * ud_bar) / 2,
+        # The 1U intervals around 0 and around D_bar* are disjoint only if
+        # 2 U_bar + u_bar* < |D_bar*|, i.e. U_bar < (|D_bar*| - u_bar*) / 2.
+        separate_needs_u_below=(abs(d_bar) - ud_bar) / 2,
+        u_model_room=(abs(d_bar) - ud_bar) / 2 - u_bar,
+    )
+
+
+def report_joint(all_results):
+    print()
+    print("## Admissible variants and joint design (plan sections 5.3, 6.4 and 8)")
+    print()
+    v = admissible_set(all_results)
+    print("Admissible set V (U_min <= |D*_s|/2 for all three states): "
+          + ", ".join(f"{rng.split(' ')[0]}-{form.split(':')[0]}" for rng, form in v))
+    for label, quad in (("Primary rule (u_data linear)", False), ("X1 (u_data in quadrature)", True)):
+        j = joint_design(all_results, quadrature=quad)
+        print()
+        print(f"{label}, primary fit A-F2, with u_model = 0:")
+        print(f"- U_bar_min = {fmt(j['u_bar'], 4)}; D_bar* = {fmt(j['d_bar'], 4)}; u_bar* = {fmt(j['ud_bar'], 3)}")
+        print(f"- 'disagree' needs |D_bar| > 3 U_bar >= {fmt(j['disagree_min'], 3)}")
+        if j["o1_low"] < j["o1_high"]:
+            print(f"- O1 needs D_bar between {fmt(j['o1_low'], 3)} and {fmt(j['o1_high'], 3)} (u_model = 0); "
+                  "the window shrinks as u_model grows")
+        else:
+            print("- O1 is impossible even with u_model = 0")
+        print(f"- O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = {fmt(j['o5_needs_u_below'], 4)}; "
+              f"U_bar >= {fmt(j['u_bar'], 4)}, so O5 is "
+              + ("possible only if u_model is small" if j["u_bar"] < j["o5_needs_u_below"] else "impossible"))
+        print(f"- 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = "
+              f"{fmt(j['separate_needs_u_below'], 4)}, i.e. mean u_model < {fmt(j['u_model_room'], 3)}")
+
+
+def main():
     report()
+    report_joint({state: design(state) for state in STATES})
+
+
+if __name__ == "__main__":
+    main()

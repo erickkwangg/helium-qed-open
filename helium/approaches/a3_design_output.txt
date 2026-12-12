@@ -47,11 +47,11 @@ Target T = c1(7,0) - c1(7,0)(2loop) = 0.3211 - (-2.456915) = 2.77801; u_T = 4.01
 | C (Z 10-20, 6 points) | G1: b0 + b1 x + b2 x^2 L | 6 | 3 | 0.64 | 0.279 | 0.0139 | 0.654 | 0.167 | a20 0.011 |
 | C (Z 10-20, 6 points) | G2: b0 + b1 x + b2 x^2 L^2 | 6 | 3 | 0.0932 | 0.0435 | 1.47e-3 | 0.0951 | 1.15 | a60 7.3e-4 |
 
-Secondary analysis S1 (free single-log coefficient bL, range A): data uncertainty of bL
+Secondary analysis X2 (free single-log coefficient bL, range A): data uncertainty of bL
 | Fit form | u_data(bL) (linear) | sigma(bL) (quadrature) |
 |---|---|---|
-| S1a: bL L + b0 + b1 x | 0.0274 | 8.45e-3 |
-| S1b: bL L + b0 + b1 x + b2 x^2 | 0.136 | 0.0442 |
+| X2 (primary form): bL L + b0 + b1 x | 0.0274 | 8.45e-3 |
+| X2 with a quadratic term: bL L + b0 + b1 x + b2 x^2 | 0.136 | 0.0442 |
 
 ## 2^3P_0
 
@@ -94,11 +94,11 @@ Target T = c1(7,0) - c1(7,0)(2loop) = -0.3888 - (-2.183924) = 1.79512; u_T = 4.0
 | C (Z 10-20, 6 points) | G1: b0 + b1 x + b2 x^2 L | 6 | 3 | 0.917 | 0.418 | 0.0156 | 0.933 | 0.122 | a20 0.013 |
 | C (Z 10-20, 6 points) | G2: b0 + b1 x + b2 x^2 L^2 | 6 | 3 | 0.156 | 0.0736 | 1.46e-3 | 0.158 | 0.723 | a60 7.3e-4 |
 
-Secondary analysis S1 (free single-log coefficient bL, range A): data uncertainty of bL
+Secondary analysis X2 (free single-log coefficient bL, range A): data uncertainty of bL
 | Fit form | u_data(bL) (linear) | sigma(bL) (quadrature) |
 |---|---|---|
-| S1a: bL L + b0 + b1 x | 0.0409 | 0.0126 |
-| S1b: bL L + b0 + b1 x + b2 x^2 | 0.197 | 0.0631 |
+| X2 (primary form): bL L + b0 + b1 x | 0.0409 | 0.0126 |
+| X2 with a quadratic term: bL L + b0 + b1 x + b2 x^2 | 0.197 | 0.0631 |
 
 ## 2^3P_2
 
@@ -141,8 +141,26 @@ Target T = c1(7,0) - c1(7,0)(2loop) = -0.7262 - (-2.183924) = 1.45772; u_T = 1.0
 | C (Z 10-20, 6 points) | G1: b0 + b1 x + b2 x^2 L | 6 | 3 | 0.819 | 0.368 | 0.0152 | 0.835 | 0.137 | a20 0.012 |
 | C (Z 10-20, 6 points) | G2: b0 + b1 x + b2 x^2 L^2 | 6 | 3 | 0.133 | 0.0612 | 1.43e-3 | 0.135 | 0.843 | a60 7.3e-4 |
 
-Secondary analysis S1 (free single-log coefficient bL, range A): data uncertainty of bL
+Secondary analysis X2 (free single-log coefficient bL, range A): data uncertainty of bL
 | Fit form | u_data(bL) (linear) | sigma(bL) (quadrature) |
 |---|---|---|
-| S1a: bL L + b0 + b1 x | 0.0375 | 0.0116 |
-| S1b: bL L + b0 + b1 x + b2 x^2 | 0.19 | 0.062 |
+| X2 (primary form): bL L + b0 + b1 x | 0.0375 | 0.0116 |
+| X2 with a quadratic term: bL L + b0 + b1 x + b2 x^2 | 0.19 | 0.062 |
+
+## Admissible variants and joint design (plan sections 5.3, 6.4 and 8)
+
+Admissible set V (U_min <= |D*_s|/2 for all three states): A-F1, A-F2, A-G2, B-F1
+
+Primary rule (u_data linear), primary fit A-F2, with u_model = 0:
+- U_bar_min = 0.04738; D_bar* = -0.1126; u_bar* = 6.6e-3
+- 'disagree' needs |D_bar| > 3 U_bar >= 0.142
+- O1 needs D_bar between -0.167 and -0.142 (u_model = 0); the window shrinks as u_model grows
+- O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = 0.04638; U_bar >= 0.04738, so O5 is impossible
+- 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = 0.05298, i.e. mean u_model < 5.6e-3
+
+X1 (u_data in quadrature), primary fit A-F2, with u_model = 0:
+- U_bar_min = 0.01665; D_bar* = -0.1126; u_bar* = 6.6e-3
+- 'disagree' needs |D_bar| > 3 U_bar >= 0.05
+- O1 needs D_bar between -0.136 and -0.0893 (u_model = 0); the window shrinks as u_model grows
+- O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = 0.04638; U_bar >= 0.01665, so O5 is possible only if u_model is small
+- 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = 0.05298, i.e. mean u_model < 0.0363
