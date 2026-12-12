@@ -25,15 +25,22 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 - Done when: every needed value has a pinpointed source location.
 
 ### S3 — Transcribe comparison targets `setup`
+- Status: done
+- Prerequisites: S2
+- Notes: done 2026-12-12. `helium/targets/reference_values.yaml` holds every (a) and (b) value except P06's (split off as S3b), each with its printed form, its uncertainty in the same units, the table, row and column, and how the authors obtained it. It was produced from the arXiv LaTeX sources by `helium/targets/lead/transcribe.py`. Claims T-001 to T-003 are "transcribed, unchecked" until S4.
+
+### S3b — Transcribe the mα⁶ operator tables of Pachucki 2006 `setup`
 - Status: todo
 - Prerequisites: S2
+- Do: P06 (Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122v3) is available only as a PDF. Read its tables of mα⁶ operator expectation values for 2³S and 2³P, and add them to `helium/targets/reference_values.yaml` in the same format, with printed table numbers.
+- Done when: every P06 value for 2³S and 2³P is in the file with its location.
 - Do: transcribe the S2 (a) and (b) values into `helium/targets/reference_values.yaml`. For each value record the number, unit, stated uncertainty and how the authors obtained it, and the source with its table or equation. Mark claims T-002 and T-003 in `CLAIMS.md` as "transcribed, unchecked".
 - Done when: every S2 (a) and (b) value is in the file with its source location.
 
 ### S4 — Blind re-transcription of targets `setup` `checker`
 - Status: todo
 - Prerequisites: S3
-- Do: without opening `reference_values.yaml` or S3's notes, transcribe the same values from the sources into `helium/targets/reference_values_check.yaml`. Write `helium/targets/compare_transcriptions.py` to compare the two files exactly. Resolve every mismatch by re-reading the source, and record each resolution.
+- Do: without opening `reference_values.yaml`, `helium/targets/lead/` or S3's notes, transcribe the same values from the sources into `helium/targets/reference_values_check.yaml`. Use `helium/targets/SOURCES.md` for the list of tables (from S2, not S3). Write `helium/targets/compare_transcriptions.py` to compare the two files exactly. Resolve every mismatch by re-reading the source, and record each resolution.
 - Done when: the comparison script reports no differences, and `CLAIMS.md` records T-002 and T-003 as transcription-checked.
 
 ### S5 — H-B input data `setup`

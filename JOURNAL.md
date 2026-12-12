@@ -43,3 +43,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: it is exact and fast: for about 100 basis functions, the exact matrices take 0.1 s and the quotient a few milliseconds. It agrees with the high-precision solver to better than 40 digits.
 - Next: S3 and S5, transcribing the comparison numbers. The blind re-checks S4 and S6 are left for the scheduled cloud agent, so they are done independently.
 - Status: done
+
+## 2026-12-12 04:07 UTC — S3 Transcribe comparison targets
+- Did: transcribed 325 published numbers (the term-by-term α⁷ values, the lower orders, the Bethe logarithms, operator expectation values, and the experiment) into helium/targets/reference_values.yaml. Each has its table, row and column, and the uncertainty converted to the same units. They were read straight from the papers' LaTeX sources by a script (helium/targets/lead/transcribe.py), so nothing was retyped by hand.
+- Found: the transcription checks out internally: the six α⁷ terms for 2³S add up exactly to the printed total (−1302.348 α⁷m), and the other columns agree within last-digit rounding. Pachucki's 2006 mα⁶ tables exist only as a PDF and were split off as a new task, S3b.
+- Next: S5, the all-order data for H-B. S4 and S6, the blind re-checks, are for the scheduled cloud agent, which has not seen this work.
+- Status: done
