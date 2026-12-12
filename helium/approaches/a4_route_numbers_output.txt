@@ -1,0 +1,87 @@
+# A4 route arithmetic and design numbers (no QED computed; no all-order value read)
+
+## 1. The 2^3S gap in each route's units
+
+Gap E_I(exp) - E_I(theory) = 0.4772 MHz (C25 Table 4, PYP21 Table 6).
+1 alpha^7 m = 2 R_inf c alpha^5 = 0.1361544 MHz; 1 alpha^8 m = 0.99357 kHz; 1 hartree = 6.5796839205e+9 MHz (PYP21 constants).
+Gap = 3.505 alpha^7 m = 480.0 alpha^8 m = 7.253e-11 hartree.
+Gap / |E_NR(2^3S)| = 3.33e-11 (relative precision of a total-energy calculation that resolves the gap once).
+Route (ii), variational all-order: 1 ppb of |E(2^3S)| = 14.31 MHz = 30.0 times the gap.
+  Resolving one fifth of the gap needs a relative precision of 6.67e-12, 150.0 times finer than 1 ppb.
+
+## 2. Routes (ii) and (iii): the one-loop 1/Z^1 remainder, all orders in Z alpha
+
+Units: G_nlog and D* in m alpha^2 (Z alpha)^5; G_2elQED in m alpha^2 (Z alpha)^3 (YPP22a eq3).
+A shift D in G_nlog is a shift D x^2 in G_2elQED at x = Z alpha.
+
+| State | D* (gap-sized) | as a shift of G_2elQED at Z = 2 | u(G_nlog) at Z = 10 (A3) | the same as an absolute u(G_2elQED) | A3 primary U_min | the same without the a20-a60 roundings |
+|---|---|---|---|---|---|---|
+| 2^3S_1 | -0.1095 | 2.33e-5 | 0.0571 | 3.04e-4 | 0.03761 | 0.03618 |
+| 2^3P_0 | -0.1141 | 2.43e-5 | 0.0636 | 3.39e-4 | 0.05306 | 0.05176 |
+| 2^3P_2 | -0.1141 | 2.43e-5 | 0.059 | 3.14e-4 | 0.05147 | 0.05003 |
+
+Joint (mean over the three states, as A3 section 6.4): |D*| mean = 0.1126, u(D*) mean = 0.0066.
+Goal 1, mean U_min <= |D*|/3 = 0.03752: a gap-sized deviation could reach 'disagree' (A3 section 6.2).
+Goal 2, mean U_min <= (|D*| - 3 u(D*))/2 = 0.04638: 'agree' and 'gap-excluded' (O5) can hold together
+(A3 section 8, item 2). Room = goal - mean U_min is what is left for u_model; negative means unreachable.
+A3 primary: mean U_min = 0.04738; without the a20-a60 roundings 0.04599.
+
+Design: the primary fit A-F2 of A3 (b0 + b1 x + b2 x^2) on A3's 12 points (Z = 10-40) plus new
+all-order points with a common uncertainty u_new in G_nlog. U_min = linear u_data + roundings of
+c1(7,2), c1(7,1), delta1 + u_T, as in A3, with no u_model. The lower-order coefficients a20, a40,
+a51, a50, a60 are assumed known to enough digits (last table of this section).
+
+| new points | u_new (G_nlog) | absolute u(G_2elQED) at the lowest new Z | ratio to the Z = 10 absolute u (mean) | mean U_min | room under goal 1 | room under goal 2 |
+|---|---|---|---|---|---|---|
+| Z = 2 only | 0.1 | 2.1e-5 | 0.067 | 0.0471 | -0.0095 | -6.9e-4 |
+| Z = 2 only | 0.03 | 6.4e-6 | 0.02 | 0.044 | -0.0065 | 0.0023 |
+| Z = 2 only | 0.01 | 2.1e-6 | 0.0067 | 0.025 | 0.012 | 0.021 |
+| Z = 2 only | 0.003 | 6.4e-7 | 0.002 | 0.00679 | 0.031 | 0.04 |
+| Z = 2 only | 0.001 | 2.1e-7 | 6.7e-4 | 0.00274 | 0.035 | 0.044 |
+| Z = 5-9 | 0.1 | 1.3e-4 | 0.42 | 0.0505 | -0.013 | -0.0041 |
+| Z = 5-9 | 0.03 | 4.0e-5 | 0.13 | 0.0463 | -0.0088 | 5.9e-5 |
+| Z = 5-9 | 0.01 | 1.3e-5 | 0.042 | 0.0227 | 0.015 | 0.024 |
+| Z = 5-9 | 0.003 | 4.0e-6 | 0.013 | 0.00773 | 0.03 | 0.039 |
+| Z = 5-9 | 0.001 | 1.3e-6 | 0.0042 | 0.00433 | 0.033 | 0.042 |
+| Z = 2-9 | 0.1 | 2.1e-5 | 0.067 | 0.0532 | -0.016 | -0.0068 |
+| Z = 2-9 | 0.03 | 6.4e-6 | 0.02 | 0.0439 | -0.0064 | 0.0025 |
+| Z = 2-9 | 0.01 | 2.1e-6 | 0.0067 | 0.0184 | 0.019 | 0.028 |
+| Z = 2-9 | 0.003 | 6.4e-7 | 0.002 | 0.0064 | 0.031 | 0.04 |
+| Z = 2-9 | 0.001 | 2.1e-7 | 6.7e-4 | 0.00333 | 0.034 | 0.043 |
+
+Same design, but the new points carry the Z = 10 absolute uncertainty of G_2elQED (YPP22a-level
+absolute precision extended to lower Z, so u_new = u_abs(Z = 10) / x^2 grows as Z falls):
+
+| new points | mean U_min | A3 primary, without the a20-a60 roundings |
+|---|---|---|
+| Z = 2 only | 0.0461 | 0.046 |
+| Z = 5-9 | 0.0499 | 0.046 |
+| Z = 2-9 | 0.0506 | 0.046 |
+
+Digits the lower-order coefficients would need, at the lowest new charge: the rounding d of a
+coefficient moves the point by |dG_nlog/d coefficient| d, so d <= u_new / |shape| keeps that
+below u_new. Shapes from A3 equations R1-R4 (a3_design.coefficient_shapes); u_new = 0.01 here.
+
+| lowest new Z | d(a20) | d(a40) | d(a51) | d(a50) | d(a60) |
+|---|---|---|---|---|---|
+| 2 | 6.6e-12 | 3.1e-8 | 2.5e-7 | 2.1e-6 | 1.5e-4 |
+| 5 | 6.5e-10 | 4.9e-7 | 2.0e-6 | 1.3e-5 | 3.6e-4 |
+
+## 3. Route (iv): the 1/Z^1 one-loop alpha^8 constant from the slope of the same fit
+
+In G_nlog = b0 + b1 x + b2 x^2, the slope b1 carries the non-logarithmic 1/Z^1 one-loop alpha^8
+constant (the alpha^8 1/Z^1 logarithm c1(8,1) x L is subtracted in G_nlog). Its contribution
+to the Z = 2 level is alpha^8 m Z^6 b1 = 64 b1 alpha^8 m. Design uncertainty of b1 (no data):
+
+| State | new points | u_data(b1), linear | quadrature | linear, at Z = 2 (kHz) | quadrature, at Z = 2 (kHz) | alpha^8 estimate's own u (kHz, PYP21 Table 6) |
+|---|---|---|---|---|---|---|
+| 2^3S_1 | none (A3 primary) | 0.295 | 0.0926 | 18.8 | 5.89 | 52.0 |
+| 2^3S_1 | Z = 2-9 at u_new = 0.01 | 0.157 | 0.0396 | 9.96 | 2.52 | 52.0 |
+| 2^3P_0 | none (A3 primary) | 0.419 | 0.133 | 26.7 | 8.43 | 16.0 |
+| 2^3P_0 | Z = 2-9 at u_new = 0.01 | 0.156 | 0.0415 | 9.94 | 2.64 | 16.0 |
+| 2^3P_2 | none (A3 primary) | 0.403 | 0.127 | 25.7 | 8.11 | 16.0 |
+| 2^3P_2 | Z = 2-9 at u_new = 0.01 | 0.163 | 0.0426 | 10.4 | 2.71 | 16.0 |
+
+Note: the alpha^8 estimate's u is for the whole alpha^8 term (one- and two-loop, all orders in
+1/Z, PYP21 eq:ma8a-ma8c); the slope fixes only its one-loop 1/Z^1 part. Units of the ionization
+energy and of the level differ only in the He+ part, which has no 1/Z^1 term.
