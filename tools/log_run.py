@@ -56,10 +56,12 @@ def parse_args(argv):
     )
     parser.add_argument("--effort", help="effort level, if the model has one")
     parser.add_argument("--host", required=True, help="machine, e.g. dgx-spark or a cloud instance type")
+    parser.add_argument("--run-url", help="link to the job that ran the session, e.g. a GitHub Actions run")
     parser.add_argument("--prompt-file", type=existing_file, help="file holding the task prompt")
     parser.add_argument("--input-tokens", type=int)
     parser.add_argument("--output-tokens", type=int)
     parser.add_argument("--cache-read-tokens", type=int)
+    parser.add_argument("--cache-write-tokens", type=int)
     parser.add_argument("--cost-usd", type=float)
     parser.add_argument("--commit-before", help="commit the run started from")
     parser.add_argument(
@@ -69,13 +71,22 @@ def parse_args(argv):
         "--outcome", required=True, choices=["progress", "no-progress", "failed", "verified", "refuted"]
     )
     parser.add_argument("--transcript", type=existing_file, help="saved transcript, secrets removed")
+    parser.add_argument(
+        "--worktree-dirty",
+        choices=["yes", "no"],
+        help="whether the session left uncommitted changes (default: read from git status)",
+    )
     parser.add_argument("--notes", default="", help="one or two sentences")
     parser.add_argument("--log", type=pathlib.Path, default=DEFAULT_LOG, help="log file to append to")
     return parser.parse_args(argv)
 
 
 def build_record(args):
-    status = git("status", "--porcelain")
+    if args.worktree_dirty:
+        dirty = args.worktree_dirty == "yes"
+    else:
+        status = git("status", "--porcelain")
+        dirty = bool(status) if status is not None else None
     return {
         "run_id": uuid.uuid4().hex,
         "logged_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -85,15 +96,17 @@ def build_record(args):
         "model": args.model,
         "effort": args.effort,
         "host": args.host,
+        "run_url": args.run_url,
         "prompt_file": str(args.prompt_file) if args.prompt_file else None,
         "prompt_sha256": sha256_of(args.prompt_file) if args.prompt_file else None,
         "input_tokens": args.input_tokens,
         "output_tokens": args.output_tokens,
         "cache_read_tokens": args.cache_read_tokens,
+        "cache_write_tokens": args.cache_write_tokens,
         "cost_usd": args.cost_usd,
         "commit_before": args.commit_before,
         "commit_after": git("rev-parse", "HEAD"),
-        "worktree_dirty": bool(status) if status is not None else None,
+        "worktree_dirty": dirty,
         "claims": args.claims,
         "outcome": args.outcome,
         "transcript": str(args.transcript) if args.transcript else None,

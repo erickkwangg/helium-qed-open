@@ -9,7 +9,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 | Item | State |
 |---|---|
 | Preregistration | Draft v0.2, not yet posted |
-| Helium | Setup phase, worked by a scheduled cloud agent. Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
+| Helium | Setup phase, worked by an agent that GitHub Actions starts every 6 hours ([Agent runs](#agent-runs)). Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
 | Expert collaborator | Not yet recruited (required before month-2 spending) |
 | AKLT | Withdrawn |
 
@@ -24,9 +24,20 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 | [POLICIES.md](POLICIES.md) | AI use, responsible disclosure, negative results, deviations, licenses |
 | [DEVIATIONS.md](DEVIATIONS.md) | Changes to the preregistered plan |
 | [runs/](runs/README.md) | Agent run log and transcripts |
-| [tools/log_run.py](tools/log_run.py) | Appends a run record |
+| [tools/](tools/) | `log_run.py` appends a run record; `agent_preflight.py` picks the next task; `record_actions_run.py` logs a GitHub Actions run |
+| [.github/workflows/helium-agent.yml](.github/workflows/helium-agent.yml) | The scheduled agent run |
 | [helium/](helium/README.md) | Project work |
 | [aklt/](aklt/README.md) | Why the AKLT project was withdrawn |
+
+## Agent runs
+
+[.github/workflows/helium-agent.yml](.github/workflows/helium-agent.yml) starts the research agent on GitHub's servers every 6 hours, so work continues while our computers are off. Each run:
+
+1. Checks, without calling a model, whether a task is eligible under [CLAUDE.md](CLAUDE.md) and whether the API spend logged so far is under the cap. The default cap is $2,000, the preregistration's expert gate. The repository variable `AGENT_SPEND_CAP_USD` changes it.
+2. Runs Claude Code ([claude-code-action](https://github.com/anthropics/claude-code-action), model `claude-opus-5-5`) on that one task for up to about 80 minutes.
+3. Commits a run record with exact token counts and cost to `runs/log.jsonl`, and a transcript with secrets removed to `runs/transcripts/`. The full session log stays with the workflow run for 90 days.
+
+It needs the repository secret `ANTHROPIC_API_KEY`. To run it now, open the Actions tab, choose helium-agent and select "Run workflow". To pause it, disable the workflow there.
 
 ## Reproducing results
 
@@ -41,5 +52,6 @@ Code: MIT ([LICENSE](LICENSE)). Data, text and figures: CC BY 4.0 ([LICENSE-DATA
 - [ ] Fill in names, affiliations and ORCIDs in PREREGISTRATION.md, CITATION.cff and LICENSE
 - [x] Create the GitHub repository (private for now: github.com/erickkwangg/helium-qed-open)
 - [ ] Recruit the precision-QED expert collaborator
+- [ ] Check that no transcript in `runs/transcripts/` contains a secret
 - [ ] Make the repository public and connect it to Zenodo
 - [ ] Post PREREGISTRATION.md on OSF Registries and add its DOI here

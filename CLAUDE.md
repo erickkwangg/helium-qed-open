@@ -13,6 +13,7 @@ This repository is **helium-qed-open**: an independent, machine-checked recomput
    - Record any new claim in `CLAIMS.md`, at status `derived` at most.
    - Append an entry to `JOURNAL.md` in the format below.
    - Commit your work. Then log the run with `tools/log_run.py`, using the model ID and host given in your instructions, so the log records that commit. Commit the log line and push to `main`.
+   - Exception: when your instructions say the run is logged for you, as in the scheduled GitHub Actions runs, do not call `tools/log_run.py`. Write the run summary your instructions describe, commit and push.
 
 ## Hard rules
 

@@ -1,0 +1,8 @@
+# Agent scratch files, such as the run summary the GitHub Actions workflow reads
+.agent/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
