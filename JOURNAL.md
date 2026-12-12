@@ -31,3 +31,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: all checks pass: closed forms (including the textbook 5Z/8 electron-repulsion integral), agreement with high-precision numerical integration to 22 digits at random exponents, and symmetry and scaling laws.
 - Next: S8, the variational solver for the 1¹S and 2³S energies.
 - Status: done
+
+## 2026-12-12 04:01 UTC — S8 Variational solver and validation
+- Did: built the helium solver (helium/wavefunctions/solver.py). The Hamiltonian matrices are exact fractions built from the S7 integrals, and the energy comes from a 512-bit eigenvalue solve. Wrote a convergence study (convergence.md) that regenerates with one command in about 2 minutes on a laptop.
+- Found: the solver reproduces the published nonrelativistic energies, 1¹S to 12 significant digits (−2.90372437703) and 2³S to 11 (−2.1752293782), beating the 10-digit target. The kinetic energy agrees exactly with an independent formula, and the simplest trial function gives the textbook −(27/16)².
+- Next: S9, the exact Rayleigh quotient. After that the setup phase waits for the preregistration (OSF DOI).
+- Status: done

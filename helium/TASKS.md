@@ -56,8 +56,9 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 - Done when: unit tests pass against at least three independent checks: known closed forms, high-precision numerical quadrature (mpmath) at random rational parameters, and symmetry relations.
 
 ### S8 — Variational solver and validation `setup`
-- Status: todo
+- Status: done
 - Prerequisites: S7
+- Notes: done 2026-12-12 in `helium/wavefunctions/solver.py`, with `run_convergence.py` and `convergence.md`. Against Aznabaev, Bekbaev and Korobov, Phys. Rev. A 98, 012510 (2018): 1¹S agrees to 12 significant digits (double basis, N = 504, off by 1.7×10⁻¹² hartree) and 2³S to 11 (N = 969, off by 7.7×10⁻¹²). Deviation from the task text: the eigenproblem is solved in python-flint's arbitrary-precision arb arithmetic (512 bits) rather than mpmath, because it is about 100 times faster; both are extended precision. Tests check the kinetic energy against an independent Laplacian form, exactly.
 - Do: build Hamiltonian and overlap matrices for singlet and triplet S states (infinite nuclear mass) in a Hylleraas-type basis, and solve the generalized eigenproblem in extended precision (mpmath).
 - Done when: the code reproduces published nonrelativistic energies of helium's 1¹S and 2³S states to at least 10 significant digits, with a basis-size convergence table in `helium/wavefunctions/convergence.md` and the published values cited.
 
