@@ -9,7 +9,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 | Item | State |
 |---|---|
 | Preregistration | Draft v0.2, not yet posted |
-| Helium | Setup phase, worked by an agent that GitHub Actions starts every 6 hours ([Agent runs](#agent-runs)). Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
+| Helium | Setup phase, worked by an agent that GitHub Actions starts every 4 hours ([Agent runs](#agent-runs)). Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
 | Expert collaborator | Not yet recruited (required before month-2 spending) |
 | AKLT | Withdrawn |
 
@@ -31,7 +31,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 
 ## Agent runs
 
-[.github/workflows/helium-agent.yml](.github/workflows/helium-agent.yml) starts the research agent on GitHub's servers every 6 hours, so work continues while our computers are off. Each run:
+[.github/workflows/helium-agent.yml](.github/workflows/helium-agent.yml) starts the research agent on GitHub's servers every 4 hours, so work continues while our computers are off. Each run:
 
 1. Checks, without calling a model, whether a task is eligible under [CLAUDE.md](CLAUDE.md) and whether the API spend logged so far is under the cap. The default cap is $2,000, the preregistration's expert gate. The repository variable `AGENT_SPEND_CAP_USD` changes it.
 2. Runs Claude Code ([claude-code-action](https://github.com/anthropics/claude-code-action), model `claude-opus-5-5`) on that one task for up to about 80 minutes.
