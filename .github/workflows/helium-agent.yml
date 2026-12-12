@@ -16,6 +16,11 @@ on:
   schedule:
     - cron: "17 */6 * * *" # every 6 hours: 00:17, 06:17, 12:17 and 18:17 UTC
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if someone pushed outside GitHub Actions in the last 90 minutes"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,7 +48,11 @@ jobs:
         env:
           HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
           AGENT_SPEND_CAP_USD: ${{ vars.AGENT_SPEND_CAP_USD }}
-        run: python3 tools/agent_preflight.py --has-key "$HAS_KEY" --session-minutes "$SESSION_MINUTES"
+          FORCE: ${{ inputs.force && 'true' || 'false' }}
+        run: |
+          EXTRA=""
+          if [ "$FORCE" = "true" ]; then EXTRA="--ignore-local-activity"; fi
+          python3 tools/agent_preflight.py --has-key "$HAS_KEY" --session-minutes "$SESSION_MINUTES" $EXTRA
 
       - name: Set up Python
         if: steps.preflight.outputs.run == 'true'

@@ -197,6 +197,8 @@ def parse_args(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--has-key", choices=["true", "false"], default="true",
                         help="whether a credential secret (CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY) is set")
+    parser.add_argument("--ignore-local-activity", action="store_true",
+                        help="run even if someone pushed outside GitHub Actions recently")
     parser.add_argument("--session-minutes", type=int, default=80,
                         help="minutes the agent has before it must wrap up")
     parser.add_argument("--cap-usd", type=float,
@@ -220,7 +222,8 @@ def main(argv=None):
     preregistered = is_preregistered(args.readme.read_text(encoding="utf-8"))
     spend = logged_spend(args.log)
     run, reason, task = decide(
-        tasks, preregistered, args.has_key == "true", spend, cap, minutes_since_local_commit()
+        tasks, preregistered, args.has_key == "true", spend, cap,
+        None if args.ignore_local_activity else minutes_since_local_commit(),
     )
 
     now = datetime.datetime.now(datetime.timezone.utc)
