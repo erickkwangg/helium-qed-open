@@ -1,0 +1,267 @@
+# A3 — H-B analysis plan, fixed before the analysis
+
+**What this is.** The exact procedure that task R2 will follow for the all-order cross-check H-B (PREREGISTRATION.md section 3, question H2). It was written in task A3 on 2026-12-12, before anyone in this project computed any of the quantities it describes. It is meant to be pasted into the preregistration as an appendix. Nothing here is a result.
+
+Only two kinds of numbers were computed while writing it:
+
+- arithmetic on published coefficients: the comparison targets (section 6.1) and the gap-equivalent values (section 6.3);
+- a design calculation that uses only the Z grid and the published *uncertainties* of the all-order tables, never their values ([a3_design.py](a3_design.py), output [a3_design_output.txt](a3_design_output.txt)). A least-squares intercept is linear in the data, b₀ = Σᵢ cᵢ yᵢ, and the weights cᵢ depend only on the Z grid and the uncertainties. So the precision of every fit can be known before the fit is run. `tests/test_a3_design.py` replaces every all-order value with random digits and checks that the design output does not change.
+
+**What the author knew when writing it.** A plan should say this.
+
+- YPP23 (arXiv:2211.17062v1, text after `eq:ma7nlogNRQED`) reports that its own polynomial extrapolation differs from the α-expansion at Z = 0 by "only slightly" more than the fit uncertainty, with the same sign and similar size for 2³S, 2³P₀ and 2³P₂. Its Figure 1 was not opened.
+- A1 worked out the value a 1/Z¹ error would need to carry the whole gap: ΔG ≈ −0.11 (A1 section 7 of its script output).
+- While checking the CSV format, the first rows of each file were printed, which shows a few Z = 10 values. While reading YPP22a, the author made one rough mental estimate of the two-photon part at Z = 10 for 2³S, to see how large the cancellation in equation R1 is. No G_2elQED, G⁽⁷⁺⁾ or G_nlog value was computed, and no fit was run.
+
+**Sources.** YPP22a = Yerokhin, Patkóš & Pachucki, Phys. Rev. A **106**, 022815 (2022), arXiv:2206.14161v1. YPP23 = the same authors, Phys. Rev. A **107**, 012810 (2023), arXiv:2211.17062v1. Equations are cited by their LaTeX labels; tables by their printed numbers. Both sources were re-read from arXiv for this plan.
+
+## 1. Question and estimand
+
+YPP22a computes the one-loop two-electron QED correction to all orders in Zα for Z ≥ 10, as a function G_2elQED(Zα) (equation `eq3`):
+
+- ΔE_2elQED = mα²(Zα)³ G_2elQED, with G_2elQED = G_sescr + G_vpscr + G_2ph.
+- Its Zα expansion (`eq4`): G_2elQED = L a₅₁ + a₅₀ + α L a₆₁ + (Zα) a₆₀ + (Zα)² G⁽⁷⁺⁾, with L = ln[(Zα)⁻²].
+
+YPP23 removes the known logarithms (`eq:ma7nlog`):
+
+- G_nlog = G⁽⁷⁺⁾ − c₁⁽⁷,²⁾ L² − c₁⁽⁷,¹⁾ L − c₁⁽⁸,¹⁾ (Zα) L, with c₁⁽⁸,¹⁾ = (427/192 − ln 2) δ₁.
+
+and states that, if both calculations are right (`eq:ma7nlogNRQED`):
+
+- G_nlog(Z → 0) = c₁⁽⁷,⁰⁾ − c₁⁽⁷,⁰⁾(2loop), with c₁⁽⁷,⁰⁾(2loop) = (B₅₀/π²)(1 + δ_l0/n³).
+
+**Estimand.** For each state s, the deviation D_s = Ĝ_nlog,s(0) − T_s, where Ĝ_nlog,s(0) is extrapolated from the all-order data by section 5, and T_s = c₁⁽⁷,⁰⁾ − c₁⁽⁷,⁰⁾(2loop) is the α-expansion value (section 6.1).
+
+**States.** 2³S₁ = (1s2s)₁, 2³P₀ = (1s2p₁/₂)₀ and 2³P₂ = (1s2p₃/₂)₂, the three states YPP23 compares. Not 2³P₁ (it mixes with 2¹P₁) and not the singlet states (their a₇₁ is unknown).
+
+**Units.** G is in units of mα²(Zα)⁵ = α⁷m·Z⁵. A change ΔG of the 1/Z¹ coefficient moves the Z = 2 level by 32 ΔG α⁷m.
+
+**What the test covers.** G collects every one-loop two-electron QED effect at first order in 1/Z: screened self-energy, screened vacuum polarization and the QED part of two-photon exchange. So D_s tests the 1/Z¹ part of all one-loop α⁷ terms of PYP21 Table 5 (E_L, E_SE, E_VP and E_exch) at once. Two-loop effects are left out of the comparison: the all-order G has none, and their part c₁⁽⁷,⁰⁾(2loop) is subtracted from the α-expansion side. The test says nothing about the 1/Z² and higher parts of E⁽⁷⁾, which hold −8.3 α⁷m of the 2³S value (A1, section 8 of its script output), and nothing about α⁸. A2's top suspect, the Z Q₃ term of E_exch, scales as Z⁵ at leading order, so its 1/Z¹ part is inside what R2 tests; its higher parts are not. R2 also cannot tell which side is wrong: a nonzero D_s means either the α-expansion coefficient or the all-order data are off.
+
+## 2. Inputs
+
+### 2.1 Data
+
+All from the S5 files in `helium/allorder-crosscheck/data/`. R2 may start only after the blind re-transcription S6 has passed (gate I1). Nothing else is used.
+
+| Input | File | Rows used |
+|---|---|---|
+| G_sescr and its uncertainty | `YPP22a_table1_screened_self_energy.csv` | `variant` empty (Feynman gauge); columns `(1s2s)_1 = 2^3S_1`, `(1s2p1/2)_0 = 2^3P_0`, `(1s2p3/2)_2 = 2^3P_2`; Z = 10, 12, 14, 16, 18, 20, 24, 28, 30, 32, 36, 40 |
+| G_vpscr (no uncertainty printed) | `YPP22a_table2_screened_vacuum_polarization.csv` | same |
+| ΔE_2ph in eV and its uncertainty | `YPP22a_table3_two_photon_exchange.csv` | same |
+| Coulomb-gauge values at Z = 20 | Tables 1 and 3, `variant` = `Coulomb gauge` | gate I4 and secondary X6 only |
+| a₂₀, a₄₀ | `YPP22a_table4_two_photon_coefficients.csv` | rows `2^3S_1`, `2^3P_0`, `2^3P_2` |
+| a₅₁, a₅₀, a₆₁, a₆₀ (and a₇₂, a₇₁ for gates I2, I3) | `YPP22a_table5_expansion_coefficients.csv` | rows `2^3S`, `2^3P_0`, `2^3P_2` |
+| c₁⁽⁷,²⁾, c₁⁽⁷,¹⁾, c₁⁽⁷,⁰⁾ with stated uncertainties | `YPP23_table2_malpha7_coefficients.csv` | row `c_1`. For c₁⁽⁷,²⁾ of 2³P₀ and 2³P₂, the `2^3P E(7,2)/Z^6` column (YPP23 prints one 2³P value; it does not depend on J) |
+| B₅₀ = −21.554 47; δ₁(2³S) = −0.211 484; δ₁(2³P) = −0.085 951 | `YPP23_quoted_constants.csv` | the δ₁(2³P) value for both 2³P₀ and 2³P₂ |
+
+Not used: YPP22a Table 6 (its 1/Z¹ column mixes G⁽⁷⁺⁾ with other terms; see SOURCES.md (c)), YPP23 Figure 1 (no values may be read off it), YS19, and the other states. All published values are taken as printed. YPP22a states that Tables 1 and 3 are for a point nucleus and the Feynman gauge (text after `eq:se:5`, and before Table 4). YPP22a leaves out the Wichmann–Kroll correction to the exchanged photon and bounds it below 10⁻⁵ in G_vpscr at Z = 40 for n = 2 (Sec. IV), which is at most 1.2 × 10⁻⁴ in G after equation R3. It is neglected.
+
+### 2.2 Constants
+
+- α⁻¹ = 137.035 999 084 (CODATA 2018). YPP22a does not print α. CODATA 2018 matches its Hartree energy.
+- E_h = 27.211 386 245 988 eV (CODATA 2018), the value YPP22a quotes in the caption of its ionization-energy table. The caption reads "1 eV = 27.211 386 245 988 a.u.", which can only mean 1 a.u. = 27.211 386 245 988 eV.
+- x = Zα. L = ln(x⁻²), natural logarithm.
+
+### 2.3 Arithmetic
+
+Every printed decimal is converted exactly from its string. All arithmetic is done in mpmath with 50 significant digits and repeated with 80 (gate I5). The cancellations are severe: in equation R1 the three terms cancel to about five digits at Z = 10, and R3 divides by x² ≈ 0.005. Double precision is not acceptable.
+
+### 2.4 Gates before any G is computed
+
+| Gate | Check | Pass when |
+|---|---|---|
+| I1 | S6, the blind re-transcription of the H-B data, has passed | 0 differences, and S6 covered YPP23 Table 2's c₁ row and the quoted constants |
+| I2 | The double logarithm agrees between the papers | a₇₂ (YPP22a Table 5) equals c₁⁽⁷,²⁾ (YPP23 Table 2) as printed, for each state; and \|−δ₁/π − c₁⁽⁷,²⁾\| ≤ 10⁻⁶ (YPP22a `eq6`) |
+| I3 | The single logarithm agrees between the papers | \|a₇₁ − c₁⁽⁷,¹⁾\| ≤ 0.000 05 + u(c₁⁽⁷,¹⁾), for each state (a₇₁ is printed to 4 decimals) |
+| I4 | Gauge check at Z = 20 | for each state, \|G_sescr(Feynman) − G_sescr(Coulomb)\| ≤ the sum of their uncertainties, and the same for ΔE_2ph |
+| I5 | Precision | every quantity in sections 3 to 6 agrees between 50 and 80 digits to 10⁻²⁰ |
+
+If any gate fails, R2 stops before computing G_nlog, records the failure in TASKS.md and the journal, and a human decides what to do.
+
+## 3. Reconstruction
+
+For each state and each of the 12 values of Z:
+
+- **R1** (YPP22a `eq1`): ε = ΔE_2ph / E_h, then G_2ph = (ε − a₂₀ − x² a₄₀) / x³.
+- **R2** (`eq3`): G_2elQED = G_sescr + G_vpscr + G_2ph.
+- **R3** (`eq4`): G⁽⁷⁺⁾ = (G_2elQED − a₅₁ L − a₅₀ − α a₆₁ L − x a₆₀) / x². Here a₆₁ = 0 for all three states (YPP22a Table 5), but the term stays in the code.
+- **R4** (YPP23 `eq:ma7nlog`): G_nlog = G⁽⁷⁺⁾ − c₁⁽⁷,²⁾ L² − c₁⁽⁷,¹⁾ L − c₁⁽⁸,¹⁾ x L, with c₁⁽⁸,¹⁾ = (427/192 − ln 2) δ₁.
+
+YPP22a writes the same coefficients as a₇₂, a₇₁ and a₈₁ = (427/192 − ln 2) c₁ (`eq4b`, `eq6`, `eq7`). R2 uses YPP23's values, as the task specifies; gates I2 and I3 check that the two papers agree.
+
+## 4. Uncertainty of each point
+
+uᵢ = [u(G_sescr) + h(G_vpscr)] / x² + u(ΔE_2ph) / (E_h x⁵),
+
+where u is the printed uncertainty and h is half a unit in the last printed digit (Table 2 prints no uncertainty). The three parts are added linearly, because PREREGISTRATION.md section 2 combines numerical error estimates linearly. Roundings of the coefficients a₂₀ … δ₁ are not included here. They are the same at every Z, so they are treated in section 5.4.
+
+The design calculation shows how strongly the reconstruction amplifies errors. For 2³S, uᵢ is 0.057 at Z = 10 and 0.0004 at Z = 40. At Z = 10, most of it comes from the two-photon exchange, whose uncertainty is divided by x⁵ ≈ 2 × 10⁻⁶ (a3_design_output.txt).
+
+## 5. Extrapolation to Z = 0
+
+### 5.1 Fit forms
+
+Every fit is a weighted linear least-squares fit of G_nlog(xᵢ) against x = Zα, with weights 1/uᵢ². The extrapolated value is the constant term b₀.
+
+| Form | Function |
+|---|---|
+| F1 | b₀ + b₁x |
+| F2 | b₀ + b₁x + b₂x² |
+| F3 | b₀ + b₁x + b₂x² + b₃x³ |
+| F4 | b₀ + b₁x + b₂x² + b₃x³ + b₄x⁴ |
+| G1 | b₀ + b₁x + b₂x²L |
+| G2 | b₀ + b₁x + b₂x²L² |
+
+Why these (judgment): once the known logarithms are removed, the remainder should behave like a₇₀ + a₈₀x + x²(…) + …, where the x² terms may carry powers of L whose coefficients are unknown. The F forms are polynomials, as in YPP23, which says only that the data "were fitted by a polynomial" (no degree or Z range is given). G1 and G2 test whether a logarithm in the x² term changes the answer.
+
+### 5.2 Z ranges
+
+| Range | Z values | Points |
+|---|---|---|
+| A | 10 to 40 | 12 |
+| B | 10 to 30 | 9 |
+| C | 10 to 20 | 6 |
+
+No point is ever dropped for any other reason. There is no outlier rejection.
+
+### 5.3 Admissible variants and the primary fit
+
+A variant (form, range) is **admissible** if, for every one of the three states, U_min = u_data + u_coef + u_T ≤ |D*_s|/2 (sections 5.4 and 6.3). U_min does not depend on the data values, so this choice was made from the design calculation alone. It gives:
+
+- **V = {A-F1, A-F2, A-G2, B-F1}**.
+- B-G2 passes for 2³S (0.043) but not for 2³P₀ (0.069) or 2³P₂ (0.062). Every other variant fails for every state; for example A-F3 has U_min = 0.12 to 0.18.
+
+The **primary fit is A-F2**, the quadratic over all 12 points: Ĝ_nlog(0) = b₀(A-F2). Why (judgment): it is the simplest form that allows curvature, which the higher-order terms make unavoidable at x up to 0.29. It is also the form closest to YPP23's "fitted by a polynomial".
+
+### 5.4 Uncertainty of the extrapolated value
+
+All parts are added linearly.
+
+- **u_data** = Σᵢ |cᵢ| uᵢ, where b₀ = Σᵢ cᵢ yᵢ in the primary fit. This is the largest possible error if each point is off by up to its own uncertainty in either direction. The quadrature value √(Σᵢ cᵢ² uᵢ²), which assumes independent errors, is reported as secondary analysis X1.
+- **u_coef** = Σₖ |Σᵢ cᵢ ∂yᵢ/∂pₖ| hₖ, over the published coefficients pₖ = a₂₀, a₄₀, a₅₁, a₅₀, a₆₀, c₁⁽⁷,²⁾, c₁⁽⁷,¹⁾ and δ₁. hₖ is the stated uncertainty if one is printed (c₁⁽⁷,¹⁾), otherwise half a unit in the last printed digit. The derivatives of y = G_nlog are −x⁻⁵ (a₂₀), −x⁻³ (a₄₀), −L x⁻² (a₅₁), −x⁻² (a₅₀), −x⁻¹ (a₆₀), −L² (c₁⁽⁷,²⁾), −L (c₁⁽⁷,¹⁾) and −(427/192 − ln 2) x L (δ₁). E_h and α are fixed constants and add nothing.
+- **u_model** = max(2 |b₀(A-F2) − b₀(A-F1)|, max over V of b₀ − min over V of b₀). This is the preregistration's rule (section 2: "twice the change between the two largest bases, or the spread between extrapolation methods if that is larger"), with the polynomial degree in place of the basis size.
+- **u_T** = u(c₁⁽⁷,⁰⁾) + h(B₅₀)(1 + δ_l0/8)/π², the uncertainty of the target.
+- **U = u_data + u_coef + u_model + u_T.**
+
+The χ² of every fit is reported (X3), but it is never used to scale an uncertainty or to choose a fit.
+
+## 6. Decision rule
+
+### 6.1 Targets
+
+T_s = c₁⁽⁷,⁰⁾ − (B₅₀/π²)(1 + δ_l0/n³), with n = 2 and the YPP23 Table 2 values. This is arithmetic on published numbers (a3_design_output.txt):
+
+| State | c₁⁽⁷,⁰⁾ | c₁⁽⁷,⁰⁾(2loop) | T_s | u_T |
+|---|---|---|---|---|
+| 2³S₁ | 0.3211(4) | −2.456 915 | 2.778 015 | 0.000 40 |
+| 2³P₀ | −0.3888(4) | −2.183 924 | 1.795 124 | 0.000 40 |
+| 2³P₂ | −0.7262(10) | −2.183 924 | 1.457 724 | 0.001 00 |
+
+### 6.2 Per-state verdict
+
+D_s = Ĝ_nlog,s(0) − T_s, compared with U_s by the H1 rule of PREREGISTRATION.md section 2:
+
+- **agree** if |D_s| ≤ U_s;
+- **disagree** if |D_s| > 3U_s;
+- **in between** otherwise. No claim is made.
+
+A "disagree" becomes a project claim only after an independent checker task (R2c) has re-run this plan with its own code and the expert reviewer agrees. Any disagreement with the published analysis goes through private disclosure first (POLICIES.md).
+
+### 6.3 Gap-sized test
+
+D* is the deviation that would carry the whole helium gap if the error sat entirely in the 1/Z¹ coefficient (A1):
+
+- 2³S₁: D* = −3.505/32 = **−0.1095 ± 0.0120**, from the 2³S₁ gap of 3.505(384) α⁷m (claim P-001).
+- 2³P₀ and 2³P₂: D* = −(0.497 MHz / 0.136 154 4 MHz)/32 = **−0.1141 ± 0.0039**, from the 2³P ionization energy, theory − experiment = −0.497(17) MHz (A1 section 6). The same value is used for both J, because the 2³P fine structure agrees with experiment, so the shift cannot depend much on J (judgment, from A1).
+
+For each state:
+
+- **gap-compatible** if |D_s − D*_s| ≤ U_s + u(D*_s);
+- **gap-excluded** if |D_s − D*_s| > 3[U_s + u(D*_s)];
+- **gap-undetermined** otherwise.
+
+### 6.4 Joint statement
+
+D̄ is the mean of the three D_s, and Ū the mean of the three U_s. This simple mean treats the three states' errors as fully correlated, which is the cautious choice: they come from the same codes. D̄* and ū* are the means of D*_s and u(D*_s). D̄ is classified by 6.2 and 6.3. R2 also reports whether all three D_s have the same sign, as a description only.
+
+### 6.5 Outcomes and the H-B ranking
+
+The H-B ranking orders three classes of possible error:
+
+- (a) the 1/Z¹ part of the one-loop α⁷ terms (what R2 tests);
+- (b) the 1/Z² and higher parts of E⁽⁷⁾;
+- (c) α⁸, and terms missing from E⁽⁷⁾.
+
+The joint classification picks exactly one outcome:
+
+| Joint verdict (6.2) | Joint gap test (6.3) | Outcome | Ranking | Consequence for H-A |
+|---|---|---|---|---|
+| disagree | gap-compatible | O1: the 1/Z¹ part is implicated | a, b, c | W4 and W5 each start with their 1/Z¹ coefficient |
+| disagree | gap-excluded or gap-undetermined | O2: a 1/Z¹ problem, but not of the gap's size | a and b tied, then c | as O1; the gap stays open, so W4 continues with its 1/Z² and higher parts |
+| in between | gap-compatible | O3: a hint at the 1/Z¹ part, no claim | a, b, c | as O1 |
+| in between | gap-excluded or gap-undetermined | O4: unresolved | b, a, c (default) | default order |
+| agree | gap-excluded | O5: the 1/Z¹ part is ruled out as the whole cause | b, c, a | W4 starts with its 1/Z² and higher parts and missing two-electron terms; the α⁸ estimate (H-C) moves up |
+| agree | gap-compatible or gap-undetermined | O6: the test cannot tell | b, a, c (default) | default order |
+
+The default ranking puts (b) before (a) because the 1/Z² and higher parts are checked by nothing, while the 1/Z¹ part is at least checked by YPP23's comparison (judgment, from A2). The default work order follows A1 and A2: W4 (E_exch) before W5, because E_exch is the only α⁷ term with the anomaly's 2³S/2³P pattern (A1) and its Z Q₃ term is the top weak point (A2, check C3). The preregistration's milestone table puts W3 first in months 3 and 4 in any case.
+
+Judgment: with these inputs, no outcome puts W5 before W4. What R2 decides is where each workstream starts: the 1/Z¹ coefficient (O1 to O3) or the higher orders (O5).
+
+## 7. Secondary analyses
+
+These are reported in full, labelled exploratory, and never change the outcome of section 6.
+
+| ID | Analysis | Reported |
+|---|---|---|
+| X1 | The primary procedure with u_data replaced by the quadrature value √(Σ cᵢ² uᵢ²). This assumes independent point errors. | U, D, verdicts and outcome under this rule |
+| X2 | Free single logarithm: fit G⁽⁷⁺⁾ − c₁⁽⁷,²⁾L² − c₁⁽⁸,¹⁾xL = b_L L + b₀ + b₁x (form S1a, range A) | b_L ± u_data(b_L), compared with c₁⁽⁷,¹⁾. This tests the logarithm subtraction. With a quadratic term (S1b) the data cannot fix b_L (u_data ≈ 0.14 to 0.20). |
+| X3 | Every form of 5.1 on every range of 5.2 with at least one degree of freedom | b₀, u_data, the quadrature value, χ² and degrees of freedom: 18 rows per state |
+| X4 | α⁻¹ = 137.035 999 177 (CODATA 2022) instead of CODATA 2018 | change of every b₀; expected below 10⁻⁶ |
+| X5 | Comparison with YPP23's description ("same sign", "only slightly larger than the estimated uncertainties of the fit") | two yes-or-no answers: do the three D_s have the same sign; is 1 < \|D_s\|/U_s ≤ 3 for all three states. No values from YPP23's figure |
+| X6 | The Coulomb-gauge values replace the Feynman-gauge ones at Z = 20 | change of b₀(A-F2) for each state |
+
+## 8. Expected precision (design calculation, stated in advance)
+
+From [a3_design_output.txt](a3_design_output.txt), which uses no data values. U_min = u_data + u_coef + u_T is the uncertainty before u_model, which can only grow it.
+
+| State | u_data (A-F2) | u_coef | u_T | U_min | \|D*\|/U_min | quadrature u_data (X1) |
+|---|---|---|---|---|---|---|
+| 2³S₁ | 0.0355 | 0.0017 | 0.0004 | 0.0376 | 2.9 | 0.0112 |
+| 2³P₀ | 0.0510 | 0.0016 | 0.0004 | 0.0531 | 2.2 | 0.0164 |
+| 2³P₂ | 0.0487 | 0.0018 | 0.0010 | 0.0515 | 2.2 | 0.0155 |
+| Joint | | | | Ū_min = 0.047 | 2.4 | |
+
+What follows, before any data are fitted:
+
+1. **R2 cannot confirm a gap-sized deviation at the 3U level.** "Disagree" needs |D̄| > 3Ū ≥ 0.14, more than the gap-sized −0.11. O1 is possible only for D̄ between about −0.17 and −0.14 with u_model near 0. A gap-sized deviation gives at best O3, a hint.
+2. **R2 cannot rule out the 1/Z¹ part (O5).** That needs |D̄ − D̄*| > 3(Ū + ū*) ≥ 0.16 while |D̄| ≤ Ū ≤ 0.05. Both cannot hold.
+3. **Even the weaker question, "is D̄ closer to 0 or to D*?", needs u_model ≲ 0.006.** Both 1U intervals are separate only if 2Ū + ū* < |D̄*| = 0.113, which needs Ū < 0.053. Unless the extrapolation is very stable, the likely outcomes are O4 or O6.
+4. **With independent errors (X1), the test is about three times stronger.** Ū_min would be about 0.017, and discrimination would need u_model ≲ 0.036. Under the preregistration's linear rule, this result is exploratory only.
+5. The precision is limited by the two-photon exchange at low Z and by the long extrapolation from x ≥ 0.07. The coefficient roundings matter little (u_coef ≈ 0.002).
+
+So, as A1 asked: with the published uncertainties added linearly, R2 cannot split the shortlist unless the extrapolation turns out very stable. A1's recommendation to start H-A with W4 does not depend on R2.
+
+**Proposal for the humans, to settle before registration:** either keep the linear rule for everything (this plan), or allow the quadrature rule (X1) for the *ranking only*, which sets work order and is not a claim. The linear rule stays for every claim either way. This plan uses the linear rule throughout until a human decides otherwise.
+
+## 9. Reporting
+
+R2 writes:
+
+- `helium/allorder-crosscheck/r2_analysis.py` and its committed output;
+- for each state, a table of G_2ph, G_2elQED, G⁽⁷⁺⁾, G_nlog and uᵢ at every Z;
+- the X3 table;
+- for the primary fit: b₀, each part of U, D, the per-state verdicts, the joint values and the outcome O1 to O6;
+- X1 to X6;
+- a figure of G_nlog against Z with the primary fit and T_s (for reading only).
+
+It records one new claim at status `derived`, stating the outcome, and proposes the checker task R2c. R2c gets this plan and the papers only, not R2's code or notes.
+
+## 10. What R2 must not do
+
+- Change any fit form, range, weight, uncertainty rule or threshold after seeing data. Any change goes in DEVIATIONS.md before it takes effect and is reported as a deviation next to the planned result.
+- Drop, down-weight or replace any of the 12 points, except in the labelled secondary analysis X6.
+- Read values off YPP23 Figure 1, or use YPP22a Table 6 or YS19 in place of the inputs in section 2.1.
+- Scale uncertainties by χ², or pick a fit because its result looks better.
+- Tune anything to reproduce YPP23's description (X5 only reports it).
+- Run before the preregistration has an OSF DOI and S6 has passed.
