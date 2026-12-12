@@ -7,6 +7,34 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 
 ## Setup phase (allowed before the preregistration is posted)
 
+### Approach tasks (thinking about how to solve the problem)
+
+These tasks produce written analysis in `helium/approaches/`, not new QED results. You may do arithmetic on published numbers (from `helium/targets/reference_values.yaml` and `helium/allorder-crosscheck/data/`) and small exploratory calculations, but do not compute any QED correction and compare it with a published value (that is milestone work, after registration). Label every judgment as a judgment and give its reasoning. Cite sources by table or equation.
+
+### A1 — Anatomy of the gap `setup` `planning`
+- Status: todo
+- Prerequisites: S2
+- Do: write `helium/approaches/A1_anatomy.md`. Express the 0.477(52) MHz gap in the paper's own units (α⁷m, and as a fraction of each α⁷ term and of the α⁸ estimate). List every hypothesis that could produce it: an error in one specific α⁷ term (E_L, E_SE, E_VP, E_rad2, E_rad3, E_exch), a missing α⁷ term, an underestimated α⁸ term, experiment-side effects (Rydberg-series extrapolation, quantum-defect model, Stark shifts), constants, and new physics. For each, state what it would predict elsewhere: the 2³P and 2¹S ionization energies, the 2³S–2³P interval, the ³He–⁴He isotope shift, and the Z-dependence in helium-like ions (YPP23). Use the known facts: the offset is the same in ³He and ⁴He, the 2¹S level agrees with theory, the 2³S–2³P interval agrees, and the He-like-ion inconsistency has the same sign for 2³S, 2³P₀ and 2³P₂. End with a ranked shortlist and the single most informative next calculation.
+- Done when: every hypothesis has a predicted signature and a verdict (favoured, possible, disfavoured) with reasons.
+
+### A2 — Map of the α⁷ derivation's weak points `setup` `planning`
+- Status: todo
+- Prerequisites: S2
+- Do: read the derivations in PYP20, PYP21r, PYP21 and YPP18 (sources in `helium/targets/SOURCES.md`). Write `helium/approaches/A2_audit_map.md`: a step-by-step map of how E⁽⁷⁾ is assembled, marking each step where an error could hide unnoticed (cancellations of divergences between the low-, middle- and high-energy parts, consistency of the regularization across parts, second-order terms with singular operators, the exchange term, operator identities, numerical extrapolations). For each, propose an independent check that our project can run (a different gauge or regularization, a sum rule, a known limit such as He⁺ or large Z, a numerical cross-check), and estimate its cost.
+- Done when: every step of E⁽⁷⁾ in PYP21 Table 5 has a row in the map, with a proposed check.
+
+### A3 — H-B analysis plan, written before the analysis `setup` `planning`
+- Status: todo
+- Prerequisites: S5
+- Do: write `helium/approaches/A3_hb_analysis_plan.md`: the exact procedure R2 will follow to rebuild G_2elQED⁽⁷⁺⁾(Z) from YPP22a Tables 1 to 3 and 5, subtract the known logarithms (YPP23 equation `eq:ma7nlog`), extrapolate to Z = 0 (fit forms, Z ranges, how the fit uncertainty is estimated) and compare with c₁⁽⁷,⁰⁾ − c₁⁽⁷,⁰⁾(2loop). Fix the decision rule in advance. Do not run the analysis. Write it so it can be pasted into the preregistration as an appendix.
+- Done when: a person could run R2 from this plan without making any choice that affects the result.
+
+### A4 — Independent routes to α⁷ and α⁸ `setup` `planning`
+- Status: todo
+- Prerequisites: S2
+- Do: write `helium/approaches/A4_routes.md`, comparing ways to check the theory independently: (i) re-deriving the NRQED α⁷ operators with automated algebra and a different regularization; (ii) all-order (in Zα) two-electron QED evaluated directly at Z = 2; (iii) extrapolating high-Z all-order results to Z = 2; (iv) a better α⁸ estimate, since it dominates the 52 kHz theory uncertainty; and any other route you find in the literature. For each: what it would establish, the main technical risk, the compute it needs (our budget: a DGX Spark, about $2,000 a month of cloud compute, and Claude agents), and the time to a first result. Recommend an order of work.
+- Done when: the recommendation is justified against the alternatives.
+
 ### S1 — Pinned environment `setup`
 - Status: done
 - Prerequisites: none
