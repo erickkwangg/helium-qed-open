@@ -25,3 +25,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: the 9σ gap checks out from the two primary tables: the measured ionization energy is 0.477 MHz larger than theory, and the theory error bar (52 kHz) is almost entirely the estimate of the next order, α⁸. The term-by-term α⁷ numbers are in one table (Table 5 of the 2021 paper). The all-order quantity behind the reported "inconsistency" for helium-like ions is not printed anywhere; our cross-check must rebuild it from the 2022 paper's tables.
 - Next: S7, exact two-electron integrals (the S3 transcription is left for the scheduled cloud agent).
 - Status: done
+
+## 2026-12-12 03:45 UTC — S7 Exact two-electron integrals
+- Did: wrote the exact Hylleraas integrals ∫ r₁^i r₂^j r₁₂^k e^(−αr₁−βr₂) for i, j, k ≥ −1 (helium/wavefunctions/integrals.py). Results are exact fractions (times π²), computed from a short closed formula.
+- Found: all checks pass: closed forms (including the textbook 5Z/8 electron-repulsion integral), agreement with high-precision numerical integration to 22 digits at random exponents, and symmetry and scaling laws.
+- Next: S8, the variational solver for the 1¹S and 2³S energies.
+- Status: done

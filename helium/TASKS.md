@@ -49,8 +49,9 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 - Done when: the comparison script reports no differences.
 
 ### S7 — Exact two-electron integrals `setup`
-- Status: todo
+- Status: done
 - Prerequisites: S1
+- Notes: done 2026-12-12 in `helium/wavefunctions/integrals.py`; derivation in its docstring (angular average from Sack, J. Math. Phys. 5, 245 (1964), then an exact recurrence for the ordered radial integrals). `tests/test_integrals.py`: closed forms, 2D quadrature agreeing to 10⁻²² at random rational exponents (including the singular -1 indices), a 3D quadrature that avoids the angular formula (agrees to 7×10⁻⁹, its own accuracy limit), and symmetry and scaling.
 - Do: implement in `helium/wavefunctions/integrals.py` the Hylleraas-type integrals ∫ r₁^i r₂^j r₁₂^k e^(−α r₁ − β r₂) d³r₁ d³r₂, over the index ranges the Hamiltonian needs (including the 1/r₁, 1/r₂ and 1/r₁₂ terms), exact for rational α and β. Document the formula and its source.
 - Done when: unit tests pass against at least three independent checks: known closed forms, high-precision numerical quadrature (mpmath) at random rational parameters, and symmetry relations.
 
