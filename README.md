@@ -39,6 +39,17 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 
 It needs the repository secret `ANTHROPIC_API_KEY`. To run it now, open the Actions tab, choose helium-agent and select "Run workflow". To pause it, disable the workflow there.
 
+## How to set up
+
+Use Python 3.12:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.lock
+python -m pytest
+```
+
 ## Reproducing results
 
 Each milestone release will include one command that rebuilds its tables from scratch with pinned tool versions. There are no releases yet.

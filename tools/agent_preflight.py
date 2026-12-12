@@ -25,12 +25,16 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS_FILE = REPO_ROOT / "helium" / "TASKS.md"
 README_FILE = REPO_ROOT / "README.md"
 LOG_FILE = REPO_ROOT / "runs" / "log.jsonl"
 DEFAULT_CAP_USD = 2000.0
+# A run waits while a local session is pushing work, so two agents don't take the same task.
+LOCAL_ACTIVE_MINUTES = 90
+BOT_AUTHORS = ("claude[bot]", "github-actions[bot]")
 
 TASK_HEADING = re.compile(r"^###\s+(?P<id>[A-Z]+\d+)\s+[—–-]\s+(?P<rest>.+?)\s*$")
 TAG = re.compile(r"`([a-z][a-z0-9-]*)`")
@@ -125,10 +129,33 @@ def head_commit():
         return ""
 
 
-def decide(tasks, preregistered, has_key, spend, cap):
+def minutes_since_local_commit(bots=BOT_AUTHORS):
+    """Minutes since the newest commit not made by GitHub Actions, or None if there is none."""
+    try:
+        log = subprocess.run(
+            ["git", "log", "-n", "200", "--format=%ct%x09%an"],
+            cwd=REPO_ROOT, capture_output=True, text=True, check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    for line in log.splitlines():
+        stamp, _, author = line.partition("\t")
+        if author not in bots and stamp.isdigit():
+            return (time.time() - int(stamp)) / 60
+    return None
+
+
+def decide(tasks, preregistered, has_key, spend, cap, local_minutes=None):
     """Return (run, reason, task)."""
     if not has_key:
         return False, "The ANTHROPIC_API_KEY repository secret is not set.", None
+    if local_minutes is not None and local_minutes < LOCAL_ACTIVE_MINUTES:
+        return (
+            False,
+            f"Someone pushed outside GitHub Actions {local_minutes:.0f} minutes ago. "
+            f"Waiting until {LOCAL_ACTIVE_MINUTES} minutes have passed, so two agents don't take the same task.",
+            None,
+        )
     if spend >= cap:
         return (
             False,
@@ -187,7 +214,9 @@ def main(argv=None):
     tasks = parse_tasks(args.tasks.read_text(encoding="utf-8"))
     preregistered = is_preregistered(args.readme.read_text(encoding="utf-8"))
     spend = logged_spend(args.log)
-    run, reason, task = decide(tasks, preregistered, args.has_key == "true", spend, cap)
+    run, reason, task = decide(
+        tasks, preregistered, args.has_key == "true", spend, cap, minutes_since_local_commit()
+    )
 
     now = datetime.datetime.now(datetime.timezone.utc)
     deadline = (now + datetime.timedelta(minutes=args.session_minutes)).strftime("%H:%M")

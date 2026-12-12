@@ -78,6 +78,10 @@ def test_decide():
     assert not run and "cap" in reason
     run, _, task = pf.decide(tasks, False, has_key=True, spend=10.0, cap=2000.0)
     assert run and task.id == "S3"
+    run, reason, _ = pf.decide(tasks, False, has_key=True, spend=0.0, cap=2000.0, local_minutes=20.0)
+    assert not run and "outside GitHub Actions" in reason
+    run, _, _ = pf.decide(tasks, False, has_key=True, spend=0.0, cap=2000.0, local_minutes=120.0)
+    assert run
     finished = pf.parse_tasks(SAMPLE_TASKS.replace("Status: todo", "Status: done").replace("Status: in progress", "Status: done"))
     run, reason, _ = pf.decide(finished, False, has_key=True, spend=0.0, cap=2000.0)
     assert not run and "preregistration" in reason
@@ -103,6 +107,7 @@ def test_main_writes_github_output(tmp_path, monkeypatch):
     output = tmp_path / "github_output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.setattr(pf, "minutes_since_local_commit", lambda: None)
     pf.main(["--tasks", str(tasks), "--readme", str(readme), "--log", str(tmp_path / "log.jsonl"), "--cap-usd", "100"])
     values = dict(line.split("=", 1) for line in output.read_text().splitlines())
     assert values["run"] == "true" and values["task"] == "S3" and values["role"] == "checker"

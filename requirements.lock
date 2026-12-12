@@ -1,0 +1,12 @@
+# Exact versions of the packages in requirements.in and their dependencies.
+# Resolved on 2026-12-12 with Python 3.12.16 (task S1). Install with:
+#   pip install -r requirements.lock
+iniconfig==2.3.1
+mpmath==1.3.0
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+pytest==9.2.0
+python-flint==0.9.0
+sympy==1.14.0

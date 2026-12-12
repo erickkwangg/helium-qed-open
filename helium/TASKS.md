@@ -8,8 +8,9 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 ## Setup phase (allowed before the preregistration is posted)
 
 ### S1 — Pinned environment `setup`
-- Status: todo
+- Status: done
 - Prerequisites: none
+- Notes: pinned with Python 3.12.16 (the version the GitHub Actions runs use). Checked on 2026-12-12: in a fresh virtual environment, `pip install -r requirements.lock && python -m pytest` passes (15 tests).
 - Do: install the packages in `requirements.in`; write `requirements.lock` with exact versions; add `tests/test_smoke.py` that imports each package; add a short "How to set up" section to `README.md`.
 - Done when: in a fresh virtual environment, `pip install -r requirements.lock && python -m pytest` passes.
 
