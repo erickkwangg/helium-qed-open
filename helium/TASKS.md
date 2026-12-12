@@ -15,8 +15,9 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 - Done when: in a fresh virtual environment, `pip install -r requirements.lock && python -m pytest` passes.
 
 ### S2 — Source inventory `setup`
-- Status: todo
+- Status: done
 - Prerequisites: S1
+- Notes: done 2026-12-12; see `helium/targets/SOURCES.md`. Gaps handed on: the all-order remainder G_2elQED⁽⁷⁺⁾ that H-B needs is not tabulated in any paper and must be rebuilt from YPP22a Tables 1 to 3 and 5 (R2); Drake 1988 is not on arXiv (use quoted values for now); P06's LaTeX source would not download, so S3 reads the PDF; two papers have errata to check in S3.
 - Do: create `helium/targets/SOURCES.md`, listing every reference that supplies a number we will compare against or use as input, with links. For each, name the exact tables or equations that hold:
   - (a) the mα⁷ contributions for 2³S and 2³P, term by term (claim T-002);
   - (b) the lower-order contributions, mα⁴ to mα⁶ including the Bethe logarithm, for 2³S (claim T-003);

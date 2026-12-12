@@ -19,3 +19,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: in a fresh environment, installing from requirements.lock and running the tests passes (15 tests).
 - Next: S2, the source inventory: pinpoint the exact tables and equations for every number we will compare against.
 - Status: done
+
+## 2026-12-12 03:41 UTC — S2 Source inventory
+- Did: listed every paper that supplies a number we compare against or use, and pinned each number to its table or equation (helium/targets/SOURCES.md). Read the LaTeX sources of 13 papers.
+- Found: the 9σ gap checks out from the two primary tables: the measured ionization energy is 0.477 MHz larger than theory, and the theory error bar (52 kHz) is almost entirely the estimate of the next order, α⁸. The term-by-term α⁷ numbers are in one table (Table 5 of the 2021 paper). The all-order quantity behind the reported "inconsistency" for helium-like ions is not printed anywhere; our cross-check must rebuild it from the 2022 paper's tables.
+- Next: S7, exact two-electron integrals (the S3 transcription is left for the scheduled cloud agent).
+- Status: done
