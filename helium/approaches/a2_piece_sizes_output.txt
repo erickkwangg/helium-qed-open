@@ -1,0 +1,127 @@
+A2: sizes of published pieces of E^(7) (alpha^7 m). Arithmetic on published numbers;
+the pieces are not summed and not compared with PYP21 Table 5.
+
+L = ln(alpha^-2/2) = 9.147340138   (1/alpha = 68517999603/500000000, PYP21 Table 6 caption)
+1 alpha^7 m = 0.1361544 MHz
+Fingerprint (A1, P-001): 2^3S needs -3.5048, 2^3P about -3.6503 alpha^7 m; P/S ratio 1.041
+
+piece                                                       2^3S        2^3P     P/S   gap/|S|  S/P pattern
+exch1 Q_3 (constant)                                    -2.38188     -2.2287   0.936    147.0%  fits
+exch1 Q_3 (ln part)                                     -13.2348    -12.3837   0.936     26.5%  fits
+exch1 Q_6T (constant)                                  0.0207129   0.0571461    2.76  1.69e+4%  no
+exch1 Q_6T (ln part)                                  -0.0172722  -0.0476532    2.76  2.03e+4%  no
+exch1 Q_10 (constant)                                -0.00602491 -0.00983054    1.63  5.82e+4%  no
+exch1 Q_10 (ln part)                                   -0.020628  -0.0336576    1.63   1.7e+4%  no
+exch1 Q_18 (constant)                                 0.00670369   0.0179167    2.67  5.23e+4%  no
+exch1 Q_18 (ln part)                                  0.00879796    0.023514    2.67  3.98e+4%  no
+exch1 Q_25 (constant)                                 0.00255041 -0.00248635  -0.975  1.37e+5%  no
+exch1 Q_52 (constant)                                     5.0582     4.67744   0.925     69.3%  fits
+exch1 Q_54 (constant)                                 0.00262814  0.00160819   0.612  1.33e+5%  no
+exch1 Q_55 (constant)                                 -0.0184664  -0.0286135    1.55   1.9e+4%  no
+exch1 Q_58 (constant)                                -0.00450133 -0.00658604    1.46  7.79e+4%  no
+exch1 Q_60 (constant)                                   -0.01624  -0.0209174    1.29  2.16e+4%  fits
+exch1 Q_61 (constant)                                  0.0196812   0.0210083    1.07  1.78e+4%  fits
+exch1 Q_62 (constant)                                  -0.001221 -0.00356857    2.92  2.87e+5%  no
+exch1 Q_62 (ln part)                                  0.00686693   0.0200697    2.92   5.1e+4%  no
+exch1 Q_63 (constant)                                -0.00387141 -0.00385325   0.995  9.05e+4%  fits
+EL E_L1 (PYP21 Table 1)                                 -45.1291    -41.7175   0.924     7.77%  fits
+EL E_L2 (PYP21 Table 1)                                  335.867      319.16    0.95     1.04%  fits
+EL E_L3 (PYP21 Table 1)                                 -1095.04    -1045.27   0.955     0.32%  fits
+exch2 2<H5exch G' H_R>                                 -0.061092    0.000118 -0.00193  5.74e+3%  no
+exch2 (7/6pi)[Q9(ZQ53-Q7)+Q10-ZQ59]                  0.000764764 -9.78629e-5  -0.128  4.58e+5%  no
+SE2 (1/pi)(5/9+2L/3)<H_R' G' H_R>                        430.055     404.104    0.94    0.815%  fits
+VP2 -(2/15pi)<H_R' G' H_R>                              -8.61775    -8.09773    0.94     40.7%  fits
+SE2 spin-dependent rows (sum as printed)               -0.005288    -0.04014    7.59  6.63e+4%  no
+SE1 ln^2 term -(1/2)L^2 Z^3 Q1/pi                       -1767.67    -1685.34   0.953    0.198%  fits
+SE1 Q51 terms (779/3600 + 11L/30) Z Q51/pi              0.022714      0.6159    27.1  1.54e+4%  no
+VP1 Q51 term -(13/210) Z Q51/pi                      -0.000393822  -0.0106786    27.1   8.9e+5%  no
+VP1 e-e term (52/63) Q6T/(4pi)                        0.00184563  0.00509201    2.76   1.9e+5%  no
+
+'gap/|S|': the fraction of the piece that would have to be wrong to move 2^3S by the gap.
+'fits': an error proportional to the piece has 0.75 <= P/S <= 1.33 (A1 section 3, F3).
+
+An extra term c * Z * Q_3 / pi moves 2^3S by the gap if c = -1.1843; it then moves 2^3P by -3.2794 alpha^7 m (fingerprint: about -3.65).
+
+PYP20's (88/45) Z delta^3(r_1)/r term mapped onto PYP21's coefficients of Z Q_3/pi and Z Q_52/pi:
+  constant -772/675 (PYP21: -772/675), ln 2 22/45 (PYP21: 22/45), L -22/45 (PYP21: -22/45), Q_52 44/45 (PYP21: 44/45)
+  -> all four agree exactly
+
+PYP21r e-e vacuum polarization: 4/35 + (4/15)(8/3) = 52/63 (printed 52/63); without the two
+(1<->2) doublings it would be 26/63. That change moves 2^3S by -0.000923 and 2^3P by -0.00255 alpha^7 m.
+Q_51 = 4pi p_1 delta^3(r_1) p_1 for 2^3S: printed 0.009993. The naive cusp value
+  Z^2 Q_1 = 66.3683 is 6641 times larger, so the printed value cannot contain the 1s cusp term.
+  Judgment: this matches PYP21r's hydrogenic rule <p pi Z delta^d(r) p> = 0 for S states (line 2786).
+
+YPP18 erratum (arXiv v2 -> v3), 2^3P column of Table 1 only; 2^3S unchanged:
+  D3_P                    1121.17671734 ->    1121.20287092   change +0.02615358
+  EL3_P                  -1045.21400000 ->   -1045.27100000   change -0.05700000
+  EL_transition_MHz         -4.97430000 ->      -4.96650000   change +0.00780000
+  E_L3(2^3P) change in MHz: -0.007761  (= -7.76 kHz)
+
+P/S ratio of every operator in PYP21 Table 4 (oprsQ1), as printed. '1e' marks operators of one
+electron only (they have a He+ counterpart, so an error in their coefficient would also act on
+He+ unless it sits in the two-electron part); A1's fingerprint wants about 0.75-1.33 and no He+ part.
+  Q_1    1e  2^3S    16.59207  2^3P    15.81931  P/S  0.9534
+  Q_2        2^3S         0.0  2^3P         0.0  P/S     n/a
+  Q_3        2^3S    4.648724  2^3P    4.349766  P/S  0.9357
+  Q_4        2^3S    2.095714  2^3P     4.79283  P/S   2.287
+  Q_5        2^3S         0.0  2^3P         0.0  P/S     n/a
+  Q_6T       2^3S    0.028099  2^3P    0.077524  P/S   2.759
+  Q_7        2^3S    0.268198  2^3P    0.266641  P/S  0.9942
+  Q_8        2^3S    0.088906  2^3P    0.094057  P/S   1.058
+  Q_9        2^3S    0.038861  2^3P    0.047927  P/S   1.233
+  Q_10       2^3S    0.026567  2^3P    0.043348  P/S   1.632
+  Q_11   1e  2^3S    4.170446  2^3P    4.014865  P/S  0.9627
+  Q_12       2^3S     0.56073  2^3P    0.550342  P/S  0.9815
+  Q_13       2^3S    0.322696  2^3P    0.317639  P/S  0.9843
+  Q_14       2^3S    0.186586  2^3P    0.198346  P/S   1.063
+  Q_15       2^3S    1.242704  2^3P    1.196631  P/S  0.9629
+  Q_16       2^3S    1.164599  2^3P    1.109463  P/S  0.9527
+  Q_17       2^3S     0.11236  2^3P    0.121112  P/S   1.078
+  Q_18       2^3S    0.011331  2^3P    0.030284  P/S   2.673
+  Q_19       2^3S    0.054635  2^3P    0.075373  P/S    1.38
+  Q_20       2^3S    0.027082  2^3P    0.090381  P/S   3.337
+  Q_21       2^3S    0.751913  2^3P    1.410228  P/S   1.876
+  Q_22   1e  2^3S    16.72048  2^3P    15.92567  P/S  0.9525
+  Q_23       2^3S    0.243754  2^3P    0.279229  P/S   1.146
+  Q_24       2^3S     0.00275  2^3P   -0.097364  P/S  -35.41
+  Q_25       2^3S    0.062031  2^3P   -0.060473  P/S -0.9749
+  Q_26       2^3S   -0.009102  2^3P      0.0716  P/S  -7.866
+  Q_27       2^3S    0.488198  2^3P    1.198492  P/S   2.455
+  Q_28       2^3S    1.597727  2^3P    3.883405  P/S   2.431
+  Q_29       2^3S    0.070535  2^3P    0.399306  P/S   5.661
+  Q_30       2^3S    -0.03478  2^3P   -0.187305  P/S   5.385
+  Q_31       2^3S    0.040294  2^3P   -0.457224  P/S  -11.35
+  Q_32       2^3S   -0.005797  2^3P   -0.032383  P/S   5.586
+  Q_33       2^3S    0.007442  2^3P   -0.064572  P/S  -8.677
+  Q_34       2^3S    4.974707  2^3P    4.730359  P/S  0.9509
+  Q_35       2^3S    1.232372  2^3P    1.127146  P/S  0.9146
+  Q_36       2^3S    17.50483  2^3P    16.97277  P/S  0.9696
+  Q_37       2^3S    2.489592  2^3P    2.291176  P/S  0.9203
+  Q_38       2^3S    1.454007  2^3P    1.350214  P/S  0.9286
+  Q_39       2^3S    0.438804  2^3P    0.413144  P/S  0.9415
+  Q_40       2^3S    10.32451  2^3P     24.5277  P/S   2.376
+  Q_41       2^3S    0.151748  2^3P    0.067201  P/S  0.4428
+  Q_42       2^3S    33.46171  2^3P    31.48983  P/S  0.9411
+  Q_43       2^3S    2.486269  2^3P     2.21731  P/S  0.8918
+  Q_44       2^3S    1.100915  2^3P    2.527505  P/S   2.296
+  Q_45       2^3S    0.540877  2^3P    0.467623  P/S  0.8646
+  Q_46       2^3S    0.006782  2^3P   -0.201826  P/S  -29.76
+  Q_47       2^3S   -0.008117  2^3P   -0.028621  P/S   3.526
+  Q_48       2^3S   -0.036861  2^3P   -0.057404  P/S   1.557
+  Q_49       2^3S   -0.089086  2^3P    -0.12678  P/S   1.423
+  Q_50       2^3S    0.005856  2^3P   -0.092036  P/S  -15.72
+  Q_51   1e  2^3S    0.009993  2^3P    0.270964  P/S   27.12
+  Q_52       2^3S    8.125982  2^3P     7.51429  P/S  0.9247
+  Q_53   1e  2^3S    1.154664  2^3P    1.133242  P/S  0.9814
+  Q_54       2^3S    0.015481  2^3P    0.009473  P/S  0.6119
+  Q_55       2^3S     0.01758  2^3P     0.02724  P/S   1.549
+  Q_56   1e  2^3S   -23.02253  2^3P   -21.88614  P/S  0.9506
+  Q_57   1e  2^3S    25.51184  2^3P    24.52575  P/S  0.9613
+  Q_58       2^3S    0.026515  2^3P    0.038795  P/S   1.463
+  Q_59       2^3S    0.051914  2^3P    0.069729  P/S   1.343
+  Q_60       2^3S    0.072885  2^3P    0.093877  P/S   1.288
+  Q_61       2^3S     0.21199  2^3P    0.226284  P/S   1.067
+  Q_62       2^3S   -0.017688  2^3P   -0.051696  P/S   2.923
+  Q_63       2^3S   -0.045609  2^3P   -0.045395  P/S  0.9953
+  Q_64       2^3S    0.002731  2^3P     0.02153  P/S   7.884
