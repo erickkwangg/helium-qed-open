@@ -126,3 +126,56 @@ def test_admissible_set_and_joint_design():
     assert abs(linear["u_model_room"] - mp.mpf("0.0056")) < mp.mpf("0.0001")
     quadrature = module.joint_design(results, quadrature=True)
     assert quadrature["u_bar"] < quadrature["o5_needs_u_below"]
+    # Cold-review point 1: X1 recomputes V with its own (quadrature) U_min.
+    admissible_x1 = [(rng.split(" ")[0], form.split(":")[0])
+                     for rng, form in module.admissible_set(results, quadrature=True)]
+    assert admissible_x1 == [("A", "F1"), ("A", "F2"), ("A", "G2"), ("B", "F1"),
+                             ("B", "F2"), ("B", "G2"), ("C", "F1")]
+    # Cold-review point 7: the O1 window stays open while the mean u_model is below 0.012.
+    assert abs(linear["o1_needs_u_below"] - mp.mpf("0.0596")) < mp.mpf("0.0001")
+    assert abs(linear["o1_u_model_room"] - mp.mpf("0.0122")) < mp.mpf("0.0001")
+    # Cold-review point 3: with the gap uncertainties added linearly, section 8's conclusions hold.
+    lin_gap = module.joint_design(results, d_star_table=module.D_STAR_LINEAR)
+    assert lin_gap["disagree_min"] > abs(lin_gap["d_bar"])
+    assert lin_gap["u_bar"] > lin_gap["o5_needs_u_below"]
+    assert abs(lin_gap["u_model_room"] - mp.mpf("0.0050")) < mp.mpf("0.0001")
+
+
+def test_wichmann_kroll_bound():
+    """Cold-review point 14: YPP22a's bound, 1e-5 in G_vpscr at Z = 40, is 1.17e-4 in G_nlog."""
+    module = load()
+    assert abs(module.wk_bound_in_g() - mp.mpf("1.17e-4")) < mp.mpf("0.01e-4")
+
+
+def test_review_record_is_complete():
+    text = PLAN.read_text()
+    assert "still running" not in text
+    assert "will be added here" not in text
+
+
+PLAN_STATES = {"2³S₁": "2^3S_1", "2³P₀": "2^3P_0", "2³P₂": "2^3P_2"}
+
+
+def _within_rounding(printed, value):
+    """True if the decimal string `printed` is `value` rounded to the digits shown."""
+    decimals = len(printed.split(".")[1]) if "." in printed else 0
+    return abs(mp.mpf(printed) - value) <= mp.mpf(5) * mp.mpf(10) ** -(decimals + 1) + mp.mpf(10) ** -12
+
+
+def test_plan_precision_table_matches_design():
+    """Every number in the plan's section 8 table is the design output, rounded as printed."""
+    module = load()
+    section = PLAN.read_text().split("## 8.")[1].split("## 9.")[0]
+    rows = {}
+    for line in section.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells and cells[0] in PLAN_STATES:
+            rows[cells[0]] = cells[1:]
+    assert set(rows) == set(PLAN_STATES)
+    for label, state in PLAN_STATES.items():
+        _, results, _, _, _ = module.design(state)
+        r = next(r for r in results if (r["range"], r["d"]) == module.PRIMARY)
+        # columns: u_data (A-F2), u_coef, u_T, U_min, |D*|/U_min, quadrature u_data (X1)
+        expected = [r["u_data"], r["u_coef"], r["u_t"], r["u_min"], r["ratio"], r["sigma"]]
+        for printed, value in zip(rows[label], expected):
+            assert _within_rounding(printed, value), (label, printed, mp.nstr(value, 6))

@@ -24,7 +24,11 @@ What it prints, for 2^3S_1, 2^3P_0 and 2^3P_2 (units of the function G, m alpha^
   3. u_T, the uncertainty of the comparison target c_1^(7,0) - c_1^(7,0)(2loop).
   4. The gap-equivalent deviation D* (from A1) divided by the smallest possible total
      uncertainty U_min = u_data + u_coef + u_T. The model (truncation) uncertainty of A3
-     section 5.3 can only be computed from the data, so the real U is larger than U_min.
+     section 5.4 can only be computed from the data, so the real U is larger than U_min.
+  5. The admissible set V of plan section 5.3 (and V for secondary analysis X1), the joint
+     thresholds of plan section 8, the same thresholds with the gap uncertainties added
+     linearly (plan section 6.3), and a bound on the Wichmann-Kroll term that YPP22a omits
+     (plan section 2.1).
 
 Run from the repository root:  python helium/approaches/a3_design.py
 Its output is committed as a3_design_output.txt and used in A3_hb_analysis_plan.md.
@@ -61,6 +65,16 @@ D_STAR = {
     "S": (-mp.mpf("3.505") / 32, mp.mpf("0.384") / 32),
     "P": (-(mp.mpf("0.497") / UNIT_MHZ) / 32, (mp.mpf("0.017") / UNIT_MHZ) / 32),
 }
+# Sensitivity check of plan section 6.3 only: the same D* with the gap uncertainties added
+# linearly instead of in quadrature (A1 script output section 2: 0.052 + 0.0060 = 0.0580 MHz for
+# 2^3S; 2^3P: theory 0.016 MHz + experiment 0.0062 MHz = 0.0222 MHz).
+D_STAR_LINEAR = {
+    "S": (D_STAR["S"][0], (mp.mpf("0.0580") / UNIT_MHZ) / 32),
+    "P": (D_STAR["P"][0], (mp.mpf("0.0222") / UNIT_MHZ) / 32),
+}
+# YPP22a Sec. IV (text before its Table 2): the omitted Wichmann-Kroll term is below 1e-5 in
+# G_vpscr for the n = 2 states at Z = 40 and "diminishes quickly" as Z decreases.
+WK_BOUND_VPSCR_Z40 = mp.mpf("1e-5")
 
 
 def half_unit(printed):
@@ -296,9 +310,10 @@ def report():
 PRIMARY = ("A (Z 10-40, 12 points)", "F2: + b2 x^2")
 
 
-def admissible_set(all_results):
+def admissible_set(all_results, quadrature=False):
     """A3 section 5.3: a variant (range, form) is admissible if U_min <= |D*_s|/2 for every
-    state. U_min = u_data + u_coef + u_T uses no data values, so neither does this set."""
+    state. U_min = u_data + u_coef + u_T uses no data values, so neither does this set.
+    With quadrature=True, u_data is the quadrature value (secondary analysis X1)."""
     keys = [(r["range"], r["d"]) for r in all_results[next(iter(STATES))][1]]
     out = []
     for key in keys:
@@ -306,19 +321,22 @@ def admissible_set(all_results):
         for state in STATES:
             _, results, dstar, _, _ = all_results[state]
             r = next(r for r in results if (r["range"], r["d"]) == key)
-            ok = ok and r["u_min"] <= abs(dstar) / 2
+            u_min = r["sigma"] + r["u_coef"] + r["u_t"] if quadrature else r["u_min"]
+            ok = ok and u_min <= abs(dstar) / 2
         if ok:
             out.append(key)
     return out
 
 
-def joint_design(all_results, quadrature=False):
+def joint_design(all_results, quadrature=False, d_star_table=None):
     """Section 6.4 and 8 of the plan, primary fit, with u_model = 0 (its smallest value).
     U_bar_min = mean over the three states of U_min (or of sigma + u_coef + u_T for X1);
     D_bar* and u_bar* = means of D*_s and u(D*_s). Returns the thresholds of section 8."""
     us, ds, uds = [], [], []
     for state in STATES:
         _, results, dstar, u_dstar, _ = all_results[state]
+        if d_star_table is not None:
+            dstar, u_dstar = d_star_table[STATES[state][3]]
         r = next(r for r in results if (r["range"], r["d"]) == PRIMARY)
         data = r["sigma"] if quadrature else r["u_data"]
         us.append(data + r["u_coef"] + r["u_t"])
@@ -333,6 +351,10 @@ def joint_design(all_results, quadrature=False):
         disagree_min=3 * u_bar,
         # O1 (disagree and gap-compatible): D_bar < -3 U_bar and |D_bar - D_bar*| <= U_bar + u_bar*.
         o1_low=d_bar - (u_bar + ud_bar), o1_high=min(-3 * u_bar, d_bar + u_bar + ud_bar),
+        # The O1 window is non-empty only if D_bar* - U_bar - u_bar* < -3 U_bar, that is
+        # U_bar < (|D_bar*| + u_bar*) / 2 (D_bar* < 0).
+        o1_needs_u_below=(abs(d_bar) + ud_bar) / 2,
+        o1_u_model_room=(abs(d_bar) + ud_bar) / 2 - u_bar,
         # O5 (agree and gap-excluded): |D_bar| <= U_bar and |D_bar - D_bar*| > 3 (U_bar + u_bar*).
         # By the triangle inequality this needs U_bar + |D_bar*| > 3 (U_bar + u_bar*), that is
         # U_bar < (|D_bar*| - 3 u_bar*) / 2.
@@ -351,8 +373,13 @@ def report_joint(all_results):
     v = admissible_set(all_results)
     print("Admissible set V (U_min <= |D*_s|/2 for all three states): "
           + ", ".join(f"{rng.split(' ')[0]}-{form.split(':')[0]}" for rng, form in v))
-    for label, quad in (("Primary rule (u_data linear)", False), ("X1 (u_data in quadrature)", True)):
-        j = joint_design(all_results, quadrature=quad)
+    v1 = admissible_set(all_results, quadrature=True)
+    print("Admissible set for X1 (the same rule with u_data in quadrature): "
+          + ", ".join(f"{rng.split(' ')[0]}-{form.split(':')[0]}" for rng, form in v1))
+    for label, quad, table in (("Primary rule (u_data linear)", False, None),
+                               ("X1 (u_data in quadrature)", True, None),
+                               ("Sensitivity (plan 6.3): primary rule, u(D*) added linearly", False, D_STAR_LINEAR)):
+        j = joint_design(all_results, quadrature=quad, d_star_table=table)
         print()
         print(f"{label}, primary fit A-F2, with u_model = 0:")
         print(f"- U_bar_min = {fmt(j['u_bar'], 4)}; D_bar* = {fmt(j['d_bar'], 4)}; u_bar* = {fmt(j['ud_bar'], 3)}")
@@ -362,11 +389,32 @@ def report_joint(all_results):
                   "the window shrinks as u_model grows")
         else:
             print("- O1 is impossible even with u_model = 0")
+        print(f"- O1 is possible only while U_bar < (|D_bar*| + u_bar*)/2 = {fmt(j['o1_needs_u_below'], 4)}, "
+              f"i.e. mean u_model < {fmt(j['o1_u_model_room'], 3)}")
         print(f"- O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = {fmt(j['o5_needs_u_below'], 4)}; "
               f"U_bar >= {fmt(j['u_bar'], 4)}, so O5 is "
               + ("possible only if u_model is small" if j["u_bar"] < j["o5_needs_u_below"] else "impossible"))
         print(f"- 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = "
               f"{fmt(j['separate_needs_u_below'], 4)}, i.e. mean u_model < {fmt(j['u_model_room'], 3)}")
+    print()
+    print("Wichmann-Kroll term omitted by YPP22a (plan section 2.1): bound at Z = 40, 1e-5 in G_vpscr, is "
+          f"{fmt(wk_bound_in_g(), 3)} in G_nlog. If every point were off by this amount in the direction that "
+          "hurts most (an envelope that assumes the term in G_vpscr falls at least as fast as x^2 toward low Z; YPP22a says it 'diminishes quickly'), b0 of the primary fit A-F2 would move by at most:")
+    for state in STATES:
+        _, results, _, _, _ = all_results[state]
+        r = next(r for r in results if (r["range"], r["d"]) == PRIMARY)
+        shift = sum(abs(ci) for ci in r["c"]) * wk_bound_in_g()
+        # A term that is smooth in x, B (x/x_40)^k with |B| at most the bound: its effect on b0 is
+        # B * sum_i c_i (x_i/x_40)^k (exactly B for k = 0, zero for k = 1, 2 because F2 fits them).
+        xs = [z * ALPHA for z in Z_ALL]
+        smooth = max(abs(sum(ci * (x / xs[-1]) ** k for ci, x in zip(r["c"], xs))) for k in range(5)) * wk_bound_in_g()
+        print(f"- {state}: {fmt(shift, 3)} ({fmt(100 * shift / r['u_min'], 2)}% of U_min); "
+              f"for a term B (x/x_40)^k with k = 0 to 4: at most {fmt(smooth, 3)}")
+
+
+def wk_bound_in_g():
+    """YPP22a's Wichmann-Kroll bound at Z = 40 in G_vpscr, divided by x^2 as in equation R3."""
+    return WK_BOUND_VPSCR_Z40 / (40 * ALPHA) ** 2
 
 
 def main():

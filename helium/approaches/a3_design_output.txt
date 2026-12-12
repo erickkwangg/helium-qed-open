@@ -150,11 +150,13 @@ Secondary analysis X2 (free single-log coefficient bL, range A): data uncertaint
 ## Admissible variants and joint design (plan sections 5.3, 6.4 and 8)
 
 Admissible set V (U_min <= |D*_s|/2 for all three states): A-F1, A-F2, A-G2, B-F1
+Admissible set for X1 (the same rule with u_data in quadrature): A-F1, A-F2, A-G2, B-F1, B-F2, B-G2, C-F1
 
 Primary rule (u_data linear), primary fit A-F2, with u_model = 0:
 - U_bar_min = 0.04738; D_bar* = -0.1126; u_bar* = 6.6e-3
 - 'disagree' needs |D_bar| > 3 U_bar >= 0.142
 - O1 needs D_bar between -0.167 and -0.142 (u_model = 0); the window shrinks as u_model grows
+- O1 is possible only while U_bar < (|D_bar*| + u_bar*)/2 = 0.05958, i.e. mean u_model < 0.0122
 - O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = 0.04638; U_bar >= 0.04738, so O5 is impossible
 - 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = 0.05298, i.e. mean u_model < 5.6e-3
 
@@ -162,5 +164,19 @@ X1 (u_data in quadrature), primary fit A-F2, with u_model = 0:
 - U_bar_min = 0.01665; D_bar* = -0.1126; u_bar* = 6.6e-3
 - 'disagree' needs |D_bar| > 3 U_bar >= 0.05
 - O1 needs D_bar between -0.136 and -0.0893 (u_model = 0); the window shrinks as u_model grows
+- O1 is possible only while U_bar < (|D_bar*| + u_bar*)/2 = 0.05958, i.e. mean u_model < 0.0429
 - O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = 0.04638; U_bar >= 0.01665, so O5 is possible only if u_model is small
 - 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = 0.05298, i.e. mean u_model < 0.0363
+
+Sensitivity (plan 6.3): primary rule, u(D*) added linearly, primary fit A-F2, with u_model = 0:
+- U_bar_min = 0.04738; D_bar* = -0.1126; u_bar* = 7.83e-3
+- 'disagree' needs |D_bar| > 3 U_bar >= 0.142
+- O1 needs D_bar between -0.168 and -0.142 (u_model = 0); the window shrinks as u_model grows
+- O1 is possible only while U_bar < (|D_bar*| + u_bar*)/2 = 0.0602, i.e. mean u_model < 0.0128
+- O5 needs U_bar < (|D_bar*| - 3 u_bar*)/2 = 0.04453; U_bar >= 0.04738, so O5 is impossible
+- 0 and D_bar* have disjoint 1U intervals only if U_bar < (|D_bar*| - u_bar*)/2 = 0.05236, i.e. mean u_model < 4.98e-3
+
+Wichmann-Kroll term omitted by YPP22a (plan section 2.1): bound at Z = 40, 1e-5 in G_vpscr, is 1.17e-4 in G_nlog. If every point were off by this amount in the direction that hurts most (an envelope that assumes the term in G_vpscr falls at least as fast as x^2 toward low Z; YPP22a says it 'diminishes quickly'), b0 of the primary fit A-F2 would move by at most:
+- 2^3S_1: 2.77e-3 (7.4% of U_min); for a term B (x/x_40)^k with k = 0 to 4: at most 1.17e-4
+- 2^3P_0: 3.57e-3 (6.7% of U_min); for a term B (x/x_40)^k with k = 0 to 4: at most 1.27e-4
+- 2^3P_2: 2.74e-3 (5.3% of U_min); for a term B (x/x_40)^k with k = 0 to 4: at most 1.17e-4
