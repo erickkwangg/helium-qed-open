@@ -63,8 +63,9 @@ Agents: follow [CLAUDE.md](../CLAUDE.md). Take an `in progress` task if there is
 - Done when: the code reproduces published nonrelativistic energies of helium's 1¹S and 2³S states to at least 10 significant digits, with a basis-size convergence table in `helium/wavefunctions/convergence.md` and the published values cited.
 
 ### S9 — Exact Rayleigh quotient `setup`
-- Status: todo
+- Status: done
 - Prerequisites: S8
+- Notes: done 2026-12-12 in `helium/wavefunctions/rayleigh.py`: R(Z) = (t − Z v + w)/s with exact rationals t, v, w, s, so the bound holds for any rational Z with no rounding. Tests: textbook ζ² − 2Zζ + 5ζ/8 exactly; agreement with the 256-bit eigenvalue to better than 10⁻⁴⁰. Runtime on an Apple-silicon laptop, Python 3.12: N = 95 (Ω = 8): exact matrices 0.09 s, exact quotient 0.003 s; N = 125: 0.17 s and 0.008 s. The critical-charge bound itself (R1) was not computed.
 - Do: given a basis and a rational coefficient vector, compute ⟨ψ|H|ψ⟩ / ⟨ψ|ψ⟩ exactly in rational arithmetic, with the nuclear charge Z as a rational parameter.
 - Done when: tests show exact and floating-point results agree for small bases, and the runtime for a basis of about 100 functions is recorded. Do not compute the critical-charge bound itself; that is R1, after registration.
 

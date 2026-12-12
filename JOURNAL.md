@@ -37,3 +37,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: the solver reproduces the published nonrelativistic energies, 1¹S to 12 significant digits (−2.90372437703) and 2³S to 11 (−2.1752293782), beating the 10-digit target. The kinetic energy agrees exactly with an independent formula, and the simplest trial function gives the textbook −(27/16)².
 - Next: S9, the exact Rayleigh quotient. After that the setup phase waits for the preregistration (OSF DOI).
 - Status: done
+
+## 2026-12-12 04:03 UTC — S9 Exact Rayleigh quotient
+- Did: added the exact energy expectation value of any trial wave function with rational coefficients, valid for any nuclear charge Z (helium/wavefunctions/rayleigh.py). This is the tool the critical-charge proof (R1) will use after registration.
+- Found: it is exact and fast: for about 100 basis functions, the exact matrices take 0.1 s and the quotient a few milliseconds. It agrees with the high-precision solver to better than 40 digits.
+- Next: S3 and S5, transcribing the comparison numbers. The blind re-checks S4 and S6 are left for the scheduled cloud agent, so they are done independently.
+- Status: done
