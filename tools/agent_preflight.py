@@ -36,9 +36,9 @@ DEFAULT_CAP_USD = 2000.0
 LOCAL_ACTIVE_MINUTES = 90
 BOT_AUTHORS = ("claude[bot]", "github-actions[bot]")
 
-TASK_HEADING = re.compile(r"^###\s+(?P<id>[A-Z]+\d+)\s+[—–-]\s+(?P<rest>.+?)\s*$")
+TASK_HEADING = re.compile(r"^###\s+(?P<id>[A-Z]+\d+[a-z]?)\s+[—–-]\s+(?P<rest>.+?)\s*$")
 TAG = re.compile(r"`([a-z][a-z0-9-]*)`")
-TASK_ID = re.compile(r"\b[A-Z]+\d+\b")
+TASK_ID = re.compile(r"\b[A-Z]+\d+[a-z]?\b")
 OSF_DOI = re.compile(r"10\.17605/OSF\.IO/[A-Z0-9]+", re.IGNORECASE)
 
 

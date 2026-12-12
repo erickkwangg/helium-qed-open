@@ -24,7 +24,7 @@ import log_run  # noqa: E402
 
 OUTCOMES = {"progress", "no-progress", "failed", "verified", "refuted"}
 ROLES = {"lead", "checker", "worker", "replicator"}
-TASK_ID = re.compile(r"^[A-Z]+\d+$")
+TASK_ID = re.compile(r"^[A-Z]+\d+[a-z]?$")
 CLAIM_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,19}$")
 SECRET_PATTERNS = [
     (re.compile(r"sk-ant-[A-Za-z0-9_\-]{8,}"), "[REDACTED]"),
