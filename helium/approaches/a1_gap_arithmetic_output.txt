@@ -1,0 +1,65 @@
+## 1. Units
+1 alpha^7 m = 2 R_inf c alpha^5 = 0.1361544 MHz (PYP21 Table 6 constants); PYP21 Table 5 ratio E7[MHz]/E7[alpha^7 m] for 2^3S = 0.1361541 MHz
+1 alpha^8 m = alpha x (1 alpha^7 m) = 0.9936 kHz
+
+## 2. The gap
+E_I(exp) - E_I(theory) = 0.4772 MHz; u(theory) = 0.052, u(exp) = 0.0060 (stat and sys in quadrature); combined 0.0523 (quadrature) or 0.0580 (linear)
+Gap in units of alpha^7 m: 3.505 +- 0.384. The theoretical 2^3S level must move DOWN by this amount: dE(2^3S) = -3.505 alpha^7 m
+Gap in units of alpha^8 m: 480
+Gap / theory uncertainty = 9.18
+
+## 3. Gap as a fraction of each published alpha^7 term (PYP21 Table 5, units alpha^7 m)
+| Term | He 2^3S | He+ 1s | He-He+ (alpha^7 m) | He-He+ (MHz) | gap/|He| | gap/|He-He+| |
+|---|---|---|---|---|---|---|
+| E_L | -804.306 | -785.107 | -19.199 | -2.614 | 0.44% | 18% |
+| E_SE | -379.061 | -367.554 | -11.507 | -1.567 | 0.92% | 30% |
+| E_VP | -36.094 | -34.716 | -1.378 | -0.188 | 9.71% | 254% |
+| E_rad2 | -72.471 | -69.885 | -2.586 | -0.352 | 4.84% | 136% |
+| E_rad3 | 0.223 | 0.215 | 0.008 | 0.001 | 1571.68% | 43811% |
+| E_exch | -10.639 | 0.000 | -10.639 | -1.449 | 32.94% | 33% |
+| E7 total | -1302.348 | -1257.046 | -45.302 | -6.168 | 0.27% | 8% |
+E_L(2^3S) = E_L1 + E_L2 + E_L3 (PYP21 Table 1): L1 = -45.1291 (gap = 7.77%), L2 = 335.8675 (gap = 1.04%), L3 = -1095.0439 (gap = 0.32%); sum = -804.3055
+Check: alpha^7 contribution to the 2^3S ionization-energy level in Table 6 = -6.168 MHz; sum of the He-He+ column x unit = -6.168 MHz
+
+## 4. Gap against the alpha^8 estimate (PYP21 Table 6, eq. ma8c)
+alpha^8 estimate (level energy, MHz): 2^3S 0.158(52), 2^3P -0.048(16)
+gap / |alpha^8(2^3S)| = 3.02; gap / u(alpha^8) = 9.18
+alpha^8(2^3S) needed to close the gap alone: -0.319 MHz (estimate x -2.02)
+If the missing amount has the estimate's own S:P shape (ratio P/S = -0.304): 2^3S moves -0.477 MHz, 2^3P moves 0.145 MHz, so the 2^3S-2^3P interval changes by 0.622 MHz
+<delta(r1)+delta(r2)> - Z^3/pi (from PYP21 Table 4 Q_1; floating point): 2^3S +0.09423, 2^3P -0.02876
+
+## 5. If one alpha^7 term carried the whole 2^3S gap, what happens to 2^3P?
+Model A: the error is a fixed fraction of the term's He value (same fraction for 2^3S and 2^3P).
+Model B: the error is a fixed fraction of the term's He-He+ difference (its contribution to the ionization energy).
+| Term | A: fraction | A: 2^3P shift (alpha^7 m) | A: change of 2^3S-2^3P (MHz) | B: fraction | B: 2^3P shift | B: change of 2^3S-2^3P (MHz) |
+|---|---|---|---|---|---|---|
+| E_L | +0.44% | -3.35 | 0.022 | +18.3% | 3.15 | 0.907 |
+| E_SE | +0.92% | -3.32 | 0.025 | +30.5% | 2.53 | 0.821 |
+| E_VP | +9.71% | -3.34 | 0.023 | +254.3% | 0.85 | 0.593 |
+| E_rad2 | +4.84% | -3.34 | 0.022 | +135.5% | 1.07 | 0.623 |
+| E_rad3 | -1571.68% | -3.35 | 0.021 | -43810.6% | 0.88 | 0.597 |
+| E_exch | +32.94% | -3.28 | 0.031 | +32.9% | -3.28 | 0.031 |
+| E7 total | +0.27% | -3.34 | 0.023 | +7.7% | 1.30 | 0.654 |
+Observed constraint: theory - experiment for 2^3P-2^3S = 0.020(54) MHz (PYP21 Table 7).
+
+## 6. Offsets of other levels and transitions (quoted, unchecked)
+2^3S-3^3D_1: 2^3S lower than theory by 0.462(76) MHz = 3.39 alpha^7 m (if the 3^3D_1 theory is right)
+2^3P_0-3^3D_1: 2^3P_0 lower than theory by 0.489(32) MHz = 3.59 alpha^7 m (if the 3^3D_1 theory is right)
+2^3P ionization energy: theory 876106246.611(16) - experiment 876106247.1082(62) = -0.497(17) MHz = -29 x its uncertainty; = -3.65 alpha^7 m
+3^3D_1 ionization energy, theory - experiment: via 2^3S-3^3D_1: -15(61) kHz; via 2^3S-2^3P and 2^3P_0-3^3D_1: -8(37) kHz (fine-structure theory, kHz-level, neglected)
+Isotopes: offset(3He) - offset(4He) = -5 kHz; experimental part of its uncertainty 10.1 kHz (theory uncertainties are mostly common to both isotopes; judgment)
+An error proportional to m/M would differ between the isotopes by a factor M(4He)/M(3He) ~ 4/3, i.e. by about 159 kHz
+
+## 7. Size of a 1/Z^1 error that would explain the gap (YPP23 eq. ma7nlog units)
+G is in units of m alpha^2 (Z alpha)^5 = alpha^7 m Z^5, so at Z = 2 a shift dG of the 1/Z^1 coefficient moves the level by 32 dG alpha^7 m.
+Gap carried entirely by the 1/Z^1 coefficient: dG = -0.1095 for 2^3S; for 2^3P_0 (from the 3^3D_1 offset): dG = -0.1122
+Ratio <1/r_12>(2^3P)/<1/r_12>(2^3S) (PYP21 Table 4 Q_7): 0.9942
+
+## 8. Two-electron part of E^(7) at Z = 2 (YPP23 Table 2; floating point)
+L = ln[(Z alpha)^-2] at Z = 2: 8.454193
+| State | E^(7) total | hydrogenic part Z^6 c0 | two-electron part | of which Z^5 c1 | rest (c2 and higher) | gap / two-electron part |
+|---|---|---|---|---|---|---|
+| 2^3S | -1302.351 | -1327.627 | 25.276 | 33.601 | -8.325 | 14% |
+| 2^3P_0 | -1239.732 | -1177.765 | -61.966 | -49.432 | -12.534 | 6% |
+| 2^3P_2 | -1240.320 | -1181.758 | -58.561 | -29.834 | -28.727 | 6% |
+(The 2^3S total should reproduce PYP21 Table 5, -1302.348.)
