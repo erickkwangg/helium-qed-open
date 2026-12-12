@@ -55,3 +55,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: the two papers agree where they overlap (the logarithmic coefficients for 2³S). As S2 found, the all-order remainder that H-B tests is printed nowhere, so it will be rebuilt from these tables in R2.
 - Next: the remaining setup tasks are S3b (reading a 2006 paper's PDF tables) and the two blind re-checks, S4 and S6. All three are for the scheduled cloud agent once the ANTHROPIC_API_KEY secret is added. After those, the project waits for the preregistration (OSF DOI) before any milestone results.
 - Status: done
+
+## 2026-12-12 04:54 UTC — Agent runs use the Claude subscription
+- Did: switched the scheduled workflow to the owner's Claude subscription. It now uses the CLAUDE_CODE_OAUTH_TOKEN secret, made with `claude setup-token`, instead of a separate API key. An API key still works as a fallback.
+- Found: nothing new.
+- Next: the owner adds the CLAUDE_CODE_OAUTH_TOKEN secret. The agent then takes S3b, S4 and S6.
+- Status: done

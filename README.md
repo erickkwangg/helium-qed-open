@@ -37,7 +37,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 2. Runs Claude Code ([claude-code-action](https://github.com/anthropics/claude-code-action), model `claude-opus-5-5`) on that one task for up to about 80 minutes.
 3. Commits a run record with exact token counts and cost to `runs/log.jsonl`, and a transcript with secrets removed to `runs/transcripts/`. The full session log stays with the workflow run for 90 days.
 
-It needs the repository secret `ANTHROPIC_API_KEY`. To run it now, open the Actions tab, choose helium-agent and select "Run workflow". To pause it, disable the workflow there.
+It runs on the owner's Claude subscription. That needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, made by running `claude setup-token` on a computer signed in to the subscription. An `ANTHROPIC_API_KEY` secret also works, billed to the API instead. With a subscription, the dollar cap counts API-equivalent cost, and runs share the plan's usage limits. To run it now, open the Actions tab, choose helium-agent and select "Run workflow". To pause it, disable the workflow there.
 
 ## How to set up
 

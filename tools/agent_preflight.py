@@ -148,7 +148,12 @@ def minutes_since_local_commit(bots=BOT_AUTHORS):
 def decide(tasks, preregistered, has_key, spend, cap, local_minutes=None):
     """Return (run, reason, task)."""
     if not has_key:
-        return False, "The ANTHROPIC_API_KEY repository secret is not set.", None
+        return (
+            False,
+            "No credentials: set the CLAUDE_CODE_OAUTH_TOKEN repository secret (from `claude setup-token`, "
+            "runs on the Claude subscription) or ANTHROPIC_API_KEY.",
+            None,
+        )
     if local_minutes is not None and local_minutes < LOCAL_ACTIVE_MINUTES:
         return (
             False,
@@ -191,7 +196,7 @@ def write_github_files(outputs, summary):
 def parse_args(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--has-key", choices=["true", "false"], default="true",
-                        help="whether the ANTHROPIC_API_KEY secret is set")
+                        help="whether a credential secret (CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY) is set")
     parser.add_argument("--session-minutes", type=int, default=80,
                         help="minutes the agent has before it must wrap up")
     parser.add_argument("--cap-usd", type=float,

@@ -2,8 +2,12 @@
 # owner's computers are off. Each run takes one task from helium/TASKS.md and
 # follows CLAUDE.md. See README.md, "Agent runs".
 #
-# Needs the repository secret ANTHROPIC_API_KEY. Optional repository variable:
-# AGENT_SPEND_CAP_USD (default 2000, the preregistration's expert gate).
+# Runs on the owner's Claude subscription: needs the repository secret
+# CLAUDE_CODE_OAUTH_TOKEN, made by running `claude setup-token`. (An
+# ANTHROPIC_API_KEY secret also works, billed to the API instead; the
+# subscription token wins if both are set.) Optional repository variable:
+# AGENT_SPEND_CAP_USD (default 2000, the preregistration's expert gate,
+# counted in API-equivalent dollars).
 # To pause: Actions tab -> helium-agent -> "..." -> Disable workflow.
 
 name: helium-agent
@@ -37,7 +41,7 @@ jobs:
       - name: Decide whether to run
         id: preflight
         env:
-          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
           AGENT_SPEND_CAP_USD: ${{ vars.AGENT_SPEND_CAP_USD }}
         run: python3 tools/agent_preflight.py --has-key "$HAS_KEY" --session-minutes "$SESSION_MINUTES"
 
@@ -65,7 +69,8 @@ jobs:
         timeout-minutes: 100
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN == '' && secrets.ANTHROPIC_API_KEY || '' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           claude_args: |
             --model ${{ env.MODEL }}
@@ -95,6 +100,7 @@ jobs:
           COMMIT_BEFORE: ${{ steps.preflight.outputs.commit_before }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
@@ -127,7 +133,7 @@ jobs:
             --task "$TASK" --role "$ROLE" --model "$MODEL" --host github-actions \
             --commit-before "$COMMIT_BEFORE" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL" \
             --worktree-dirty "$DIRTY" --extra-note "$EXTRA_NOTE" \
-            --redact-env ANTHROPIC_API_KEY,GH_TOKEN \
+            --redact-env ANTHROPIC_API_KEY,CLAUDE_CODE_OAUTH_TOKEN,GH_TOKEN \
             --raw-out "$SESSION/execution-log.json"
           git add runs/log.jsonl runs/transcripts
           git commit --quiet -m "Log agent run $GITHUB_RUN_ID ($TASK)" -- runs/log.jsonl runs/transcripts

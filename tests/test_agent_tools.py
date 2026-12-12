@@ -73,7 +73,7 @@ def test_eligibility_rules():
 def test_decide():
     tasks = pf.parse_tasks(SAMPLE_TASKS)
     run, reason, _ = pf.decide(tasks, False, has_key=False, spend=0.0, cap=2000.0)
-    assert not run and "ANTHROPIC_API_KEY" in reason
+    assert not run and "CLAUDE_CODE_OAUTH_TOKEN" in reason
     run, reason, _ = pf.decide(tasks, False, has_key=True, spend=2000.0, cap=2000.0)
     assert not run and "cap" in reason
     run, _, task = pf.decide(tasks, False, has_key=True, spend=10.0, cap=2000.0)
