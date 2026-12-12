@@ -69,3 +69,10 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Proposal: add a `checker` task to blind-check C25 Table 4 (T-001), and have S3 add the missing SOURCES.md (b) tables.
 - Next: S3b (the 2006 PDF tables) and S6 (blind re-check of the H-B data) are still open. After those, the project waits for the preregistration.
 - Status: done
+
+## 2026-12-12 05:40 UTC — S3b Transcribe the mα⁶ operator tables of Pachucki 2006
+- Did: added Pachucki's 2006 helium numbers for 2³S and 2³P to helium/targets/reference_values.yaml: 83 values from Tables I, II and III and the text. The paper was listed as PDF-only, but arXiv now serves its LaTeX source (v3), so the same script that read the other papers reads this one. No number was typed by hand.
+- Found: the 325 earlier values are unchanged. All 83 new values also appear in the PDF. The printed subtotals and totals add up within last-digit rounding. One oddity for a human: a paragraph correcting the author's 2002 paper gives numbers that do not add up as I read them (0.065095 against the printed 0.049702). The digits match the PDF, so this is about what the sentence includes, not about the transcription.
+- Proposal: add a `checker` task that blind-checks the P06 values. Until then they count as transcribed but unchecked (claim T-003 notes this). The S4 comparison now skips P06 explicitly.
+- Next: S6, the blind re-check of the H-B data. After that, the project waits for the preregistration (OSF DOI).
+- Status: done

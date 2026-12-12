@@ -53,7 +53,7 @@ Derivations behind the terms:
 - **PYP21**, Table 6 (`tab:5`): contributions to the 2³S and 2³P ionization energies of ⁴He in MHz, by order (α², α⁴, α⁵, α⁶, α⁷, α⁸, nuclear size, nuclear polarizability) and by powers of m/M, with the constants used: R∞c = 3.289 841 960 250 8(64) × 10¹⁵ Hz, M/m = 7294.299 541 42(24), 1/α = 137.035 999 206(11), nuclear radius 1.678 24(83) fm.
 - **PPY17**, Table 1 (`tab:energy`): the 2017 breakdown for 1¹S, 2¹S, 2³S, 2¹P and 2³P, with different constants (M/m = 7294.299 541 36(24), r = 1.6755(28) fm). Useful as a check on how the values changed.
 - **K19**, Table 1 (`tb:results`): the nonrelativistic Bethe logarithm ln k₀ for infinite nuclear mass; 2³S: 4.364 036 820 476(1). Table 2 (`tab:mass`): its mass dependence.
-- **P06**: the mα⁶ operators and their 2³S and 2³P expectation values. Its LaTeX source could not be downloaded (arXiv returned an empty file), so S3 must read the PDF and record the table numbers there.
+- **P06**: the mα⁶ operators and their 2³S and 2³P expectation values. Its LaTeX source could not be downloaded (arXiv returned an empty file), so S3 must read the PDF and record the table numbers there. *Update (S3b, 2026-12-12):* arXiv now serves the v3 LaTeX source (`h6hel.tex`). Table I (`TBL1`): mα⁶ operator expectation values for 2¹P₁ and the 2³P centroid (no 2³S column; P06 points to earlier work for 2³S). Table II (`TBL2`): contributions to ℰ⁽⁶⁾ for 2¹S, 2¹P, 2³S, 2³P. Table III (`TBL3`): contributions to the n = 2 ionization energies in MHz.
 - **PYP16**, Table 3 (`Es`): the α⁶m²/M recoil corrections for 2³S and 2³P. Tables 1 and 2 (`oprsQ`, `oprsQ2`): expectation values of the operators Q₁ to Q₅₀ and of the Breit Hamiltonian.
 
 ## (c) All-order and Zα-expansion data for the cross-check H-B
@@ -84,6 +84,6 @@ Supporting:
 
 1. G_2elQED⁽⁷⁺⁾(Z) is not tabulated anywhere (see (c)). S5 transcribes the parts it is built from, and the reconstruction itself belongs to R2.
 2. D88 is not on arXiv. For now, use the values quoted in YPP23 and YPP22a.
-3. P06's table numbers must be read from the PDF in S3.
+3. P06's table numbers must be read from the PDF in S3. (Resolved in S3b: the LaTeX source is now available; all 83 transcribed values were also found in the PDF text.)
 4. PYP20 and YPP18 have errata. S3 checks each transcribed value against the corrected versions.
 5. Constants: PYP21 used the constants listed in (b). Any new comparison should use CODATA 2022 and state which set it uses.

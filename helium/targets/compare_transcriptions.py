@@ -9,7 +9,8 @@ Exit code 0 only if every lead value in scope is matched and agrees.
 
 Values only the checker transcribed (it read whole tables) are counted and listed
 in the report as "checker only"; they are not differences.
-Out of scope for S4: C25 (claim T-001, not part of S2 (a) or (b)).
+Out of scope for S4: C25 (claim T-001, not part of S2 (a) or (b)), and P06, which the
+lead added later in task S3b and which needs its own blind checker task.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LEAD = HERE / "reference_values.yaml"
 CHECK = HERE / "reference_values_check.yaml"
-OUT_OF_SCOPE = {"C25"}
+OUT_OF_SCOPE = {"C25", "P06"}
 
 
 def read_lead(path: Path):

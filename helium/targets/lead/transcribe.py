@@ -30,6 +30,9 @@ PAPERS = {
     "K19": ("1905.08248v2", "10.1103/PhysRevA.100.012517"),
     "PYP16": ("1610.04060v1", "10.1103/PhysRevA.94.052508"),
     "C25": ("2501.02983v1", "10.1103/PhysRevA.111.012817"),
+    # S3b: SOURCES.md recorded P06 as PDF-only, but on 2026-12-12 arXiv served the v3 LaTeX
+    # source (h6hel.tex, dated 14 Nov 2007), so it is read like the others.
+    "P06": ("physics/0610122v3", "10.1103/PhysRevA.74.062510"),
 }
 
 NRQED = "NRQED expansion in α; expectation values with variational explicitly correlated wave functions (authors' numerical results)"
@@ -62,6 +65,17 @@ TABLES = [
      "Nonrelativistic Bethe logarithm, infinite nuclear mass, this-work rows only", {"only_row": "2"}),
     ("PYP16", "Es", 3, "T-003", {1: "2^3S", 2: "2^3P"}, "as printed (alpha^6 m^2/M terms; last row in kHz)",
      "Individual alpha^6 m^2/M recoil corrections to the ionization energy (authors)", {}),
+    # Task S3b: Pachucki 2006 (P06). Only the 2^3S and 2^3P columns are taken (the task's scope).
+    # Table I has no 2^3S column: the 2^3S operator values are in an earlier paper, not in P06.
+    ("P06", "TBL1", 1, "T-003", {2: "2^3P"}, "atomic units (expectation value)",
+     "Expectation value with the author's variational wave function (octuple precision; 2^3P centroid)", {}),
+    ("P06", "TBL2", 2, "T-003", {3: "2^3S", 4: "2^3P"}, "alpha^6 m (atomic units of E^(6))",
+     "Contributions to the ionization energy E^(6): first- and second-order matrix elements (authors)",
+     {"merged": {("$E_C$", 4): "$E_B + E_C + E_D$ (one merged entry for the 2^3P centroid; "
+                                 "caption: taken from K. Pachucki, J. Phys. B 35, 3087 (2002))"}}),
+    ("P06", "TBL3", 3, "T-003", {3: "2^3S", 4: "2^3P"}, "MHz",
+     "Contributions to the ionization energy (2006 CODATA-era constants in the caption); "
+     "m alpha^7 is an estimate from hydrogenic values (Eq. 17); E_exp is from experiment", {}),
 ]
 
 # Values in running text or special formats, entered by hand from the LaTeX source.
@@ -77,6 +91,43 @@ MANUAL = [
      "quantity": "E_I(2^3S_1)/h, earlier measurement", "state": "2^3S_1", "printed": "1 152 842 742.640(32)",
      "value": "1152842742.640", "uncertainty": "0.032", "unit": "MHz",
      "how_obtained": "Earlier experiment via the 2^1S_0 <- 2^3S_1 interval (table footnote)"},
+    # S3b: P06 running-text values for 2^3S and 2^3P (paragraphs after Table III).
+    {"key": "P06", "location": "Text after Table III, para. 'The value for the 2^1S_0 state ...'", "claim": "T-003",
+     "quantity": "E^(6), earlier result quoted from the author's previous work (ref. numstrip)", "state": "2^3S",
+     "printed": "3.49693(50)", "value": "3.49693", "uncertainty": "0.00050", "unit": "alpha^6 m",
+     "how_obtained": "Quoted earlier calculation"},
+    {"key": "P06", "location": "Text after Table III, erratum paragraph on Ref. plamb", "claim": "T-003",
+     "quantity": "<H'_EN> (notation of J. Phys. B 35, 3087 (2002)), corrected", "state": "2^3P",
+     "printed": "11.903751", "value": "11.903751", "uncertainty": "", "unit": "alpha^6 m",
+     "how_obtained": "Recomputed expectation value (author)"},
+    {"key": "P06", "location": "Text after Table III, erratum paragraph on Ref. plamb", "claim": "T-003",
+     "quantity": "second-order matrix element (notation of J. Phys. B 35, 3087 (2002))", "state": "2^3P",
+     "printed": "-15.838656(9)", "value": "-15.838656", "uncertainty": "0.000009", "unit": "alpha^6 m",
+     "how_obtained": "Second-order perturbation sum (author)"},
+    {"key": "P06", "location": "Text after Table III, erratum paragraph on Ref. plamb", "claim": "T-003",
+     "quantity": "<H'_EN> + second order - (-Z^6/16), corrected", "state": "2^3P",
+     "printed": "0.049702(9)", "value": "0.049702", "uncertainty": "0.000009", "unit": "alpha^6 m",
+     "how_obtained": "Sum of the two previous values plus Z^6/16 (author)"},
+    {"key": "P06", "location": "Text after Table III, erratum paragraph on Ref. plamb", "claim": "T-003",
+     "quantity": "same quantity, former (erroneous) result of J. Phys. B 35, 3087 (2002), Table II", "state": "2^3P",
+     "printed": "0.140689(9)", "value": "0.140689", "uncertainty": "0.000009", "unit": "alpha^6 m",
+     "how_obtained": "Quoted superseded value"},
+    {"key": "P06", "location": "Text after Table III, erratum paragraph on Ref. plamb", "claim": "T-003",
+     "quantity": "total m alpha^6 contribution, corrected 2002 calculation", "state": "2^3P",
+     "printed": "-1.170188(9)", "value": "-1.170188", "uncertainty": "0.000009", "unit": "alpha^6 m",
+     "how_obtained": "Corrected 2002 operator set (author); compare Table II total"},
+    {"key": "P06", "location": "Text after Table III, para. on experimental ionization energies", "claim": "T-003",
+     "quantity": "2^3S_1 - 3^3D_1 transition frequency, measured (Dorrer et al.)", "state": "2^3S",
+     "printed": "786 823 850.002(56)", "value": "786823850.002", "uncertainty": "0.056", "unit": "MHz",
+     "how_obtained": "Experiment, quoted"},
+    {"key": "P06", "location": "Text after Table III, para. on experimental ionization energies", "claim": "T-003",
+     "quantity": "3^3D_1 ionization energy, theory (Drake), used to get E_exp(2^3S)", "state": "2^3S",
+     "printed": "366 018 892.97(2)", "value": "366018892.97", "uncertainty": "0.02", "unit": "MHz",
+     "how_obtained": "Theory, quoted"},
+    {"key": "P06", "location": "Text after Table III, para. on experimental ionization energies", "claim": "T-003",
+     "quantity": "2^3S_1 - 2^3P transition frequency, measured (Cancio et al.)", "state": "2^3P",
+     "printed": "276 736 495.6246(24)", "value": "276736495.6246", "uncertainty": "0.0024", "unit": "MHz",
+     "how_obtained": "Experiment, quoted"},
 ]
 
 NUMBER = re.compile(r"^([+-]?)(\d*)(?:\.(\d*))?(?:\((\d+(?:\.\d*)?)\))?$")
@@ -106,8 +157,13 @@ def table_body(sources, label):
         for m in re.finditer(r"\\begin\{table\*?\}(.*?)\\end\{table\*?\}", text, re.S):
             if "\\label{" + label + "}" in m.group(1):
                 body = m.group(1)
-                start = body.find("\\begin{tabular}")
-                start = body.find("}", body.find("}", start) + 1) + 1  # skip \begin{tabular}{spec}
+                start = body.find("{", body.find("\\begin{tabular}") + len("\\begin{tabular}"))
+                depth = 0  # skip the column spec {...}, which may contain nested braces
+                for i in range(start, len(body)):
+                    depth += {"{": 1, "}": -1}.get(body[i], 0)
+                    if depth == 0:
+                        start = i + 1
+                        break
                 return body[start:body.find("\\end{tabular}")]
     raise KeyError(label)
 
@@ -163,7 +219,9 @@ def records_for(entry, sources):
         for col, col_name in columns.items():
             if col >= len(cells):
                 continue
-            parsed = clean_number(cells[col])
+            merged = options.get("merged", {}).get((row_label, col))
+            cell = cells[col].replace("\\Biggr\\}", "") if merged else cells[col]
+            parsed = clean_number(cell)
             if parsed is None:
                 continue
             value, uncertainty, printed = parsed
@@ -177,7 +235,7 @@ def records_for(entry, sources):
             where += f", column '{col_name}'"
             out.append({
                 "key": key, "arxiv": arxiv, "doi": doi, "location": where, "claim": claim,
-                "quantity": row_label, "state": state, "printed": printed, "value": value,
+                "quantity": merged or row_label, "state": state, "printed": printed, "value": value,
                 "uncertainty": uncertainty, "unit": row_unit, "how_obtained": how,
             })
     return out
@@ -209,7 +267,7 @@ def main():
         "# 'uncertainty' is the printed uncertainty converted to the same units as 'value' (empty if none printed).",
         "# Status: transcribed, unchecked. A value counts as checked only after the blind S4",
         "# re-transcription matches it (helium/targets/compare_transcriptions.py).",
-        "# Not yet transcribed: the mα⁶ operator tables of Pachucki 2006 (P06, PDF only) -> task S3b.",
+        "# P06 (Pachucki 2006) was added in task S3b (2^3S and 2^3P columns only).",
         f"# Records: {len(records)}",
         "",
         "values:",
