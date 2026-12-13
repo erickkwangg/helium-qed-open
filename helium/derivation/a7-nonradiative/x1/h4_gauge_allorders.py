@@ -61,7 +61,8 @@ F(r_1, r_2, u_+, u_-, v_+, v_-, w), so as an identity between differential opera
 Consequence (the standard gauge-invariance theorem, here in code; the last step is the linear
 algebra of item 3): the Rayleigh-Schroedinger energy of the reference state |psi, 0> is the same
 in Feynman gauge and in Coulomb gauge (V_ee in H), order by order in e, for every photon momentum
-and any set of transverse photons. At order e^4 this is the statement step 1 left as a judgment:
+(away from the resonant momenta of an excited level, where single terms have poles that cancel in
+the sum; NOTES.md 5j, limit 5) and any set of transverse photons (product over commuting pairs). At order e^4 this is the statement step 1 left as a judgment:
 the sum over all time orderings with one longitudinal or scalar photon and one transverse photon
 (single vertices on either electron, the seagull with a longitudinal leg, the reducible orderings
 with the reference state in between, and the second-order (wave-function) terms) is exactly what
