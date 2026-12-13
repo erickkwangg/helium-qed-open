@@ -46,6 +46,7 @@ def test_one_photon_identity_low_orders():
     rows = g.check_single_photon(nmax=2)
     assert len(rows) == 6
     assert all(ok for _, _, ok, _ in rows), rows
+    assert all(ng > 0 for _, _, _, ng in rows), rows  # an empty comparison would pass vacuously
     assert all(g.weights_cancel())
 
 

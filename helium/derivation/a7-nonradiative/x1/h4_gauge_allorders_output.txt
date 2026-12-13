@@ -1,0 +1,49 @@
+Task H4, item (iv), step 2: Feynman gauge = Coulomb gauge as one operator identity (h4_gauge_allorders.py)
+Exploratory (DEVIATIONS.md D-003). Exact (SymPy), differential operators on a generic test function F.
+
+1.-2. Physical model: two electrons in d = 3, gauge mode pair q = +k, -k (longitudinal + scalar, metric -1),
+      one transverse mode (k2, e2 generic), V(r1, r2) arbitrary, omega = kappa = |k|
+   Route A (piece by piece; U+ (XY) U = (U+ X U)(U+ Y U)):
+   kinetic momenta Pi_a^j = p_a^j - e A_T^j - e A_L^j, a = 1, 2, j = x, y, z (6 rows):
+      ad_Chi^2(Pi) F = 0 for all: True;  U+ Pi U F = (p - e A_T) F for all: True
+      so U+ sum_a (p_a - e A_T - e A_L)^2/2m U = sum_a (p_a - e A_T)^2/2m exactly (the seagull's (e^2/2m) A^2 included)
+   free fields: ad_Chi^3(H_rad) F = 0;  U+ H_rad U F + e sum_a A0 F - (nu a2+ a2 + H_null + V_C) F = 0
+   [Chi, V] F = 0;  [Chi, A0(r_a)] F = [0, 0]
+   => U+ H_F U = H_C + H_null exactly, with
+      V_C = 2*c**2*e**2*exp(I*kappa*z1)*exp(-I*kappa*z2)/kappa + 4*c**2*e**2/kappa + 2*c**2*e**2*exp(-I*kappa*z1)*exp(I*kappa*z2)/kappa
+   (194 s)
+   Route B (brute force on the whole H_F, one electron):
+      ad_Chi^3(H_F) F = 0;  U+ H_F U F - (H_C + H_null) F = 0
+   (147 s)
+
+3. The null mode b = a_L - a_S (one mode; beta = u - v, delta = (u + v)/2)
+   [b, b+] with the indefinite metric (Feynman gauge): 0
+   H_null beta^n delta^l = (n + l) omega beta^n delta^l - e c (rho l beta^n delta^(l-1) + rhob beta^(n+1) delta^l),
+   n, l = 0..3: True (16 monomials)
+   So the delta degree never rises, delta-independent functions stay delta-independent, and on them
+   H_null only creates (b+ = beta) or counts (n omega): U+ H_F U is block-triangular, its eigenvalues are
+   those of H_C + (n + l) omega, and the level that continues from E_0 is H_C's own, to all orders in e.
+
+4. Controls (each must give a nonzero residual or fail the null-mode test)
+   (a) half the seagull (route B, one electron): residual zero? False
+       residual = c*e**2*(-c*u_m**2*F(x1, y1, z1, u_p, u_m, v_p, v_m, w)*exp(I*k2x*x1)*exp(I*k2y*y1)*exp(I*k2z*z1)*exp(4*I*kappa*z1) + 2*c*u_m*u_p*F(x1, y1, z1, u_p, u_m, v_p, v_m, w)*exp(I*k2x*x1)*exp(I*k2y*y1)*exp(I*k2z*z1)*exp(2*I*kappa*z1) + 2*c*u_m*exp(I*k2x*x1)*exp(I*k2y*y1)*exp(I*k2z*z1)*exp(4*I*kappa*z1)*Derivative(F(x1, y1, z1, u_p, u_m, v_p, v_m, w), u_p) - 2*c*u_m*exp(I*k2x*x1)*exp(I*k2
+   (b) positive metric for the scalar photon: [b, b+] = 2; null-mode form holds for all monomials? False
+   (c) photon energy omega != |k| = kappa (free fields, one electron): residual zero? False
+       residual = -c*e*(kappa - omega)*(2*c*e*F(x1, y1, z1, u_p, u_m, v_p, v_m, w)*exp(I*kappa*z1) - kappa*u_m*F(x1, y1, z1, u_p, u_m, v_p, v_m, w)*exp(2*I*kappa*z1) - kappa*u_p*F(x1, y1, z1, u_p, u_m, v_p, v_m, w) - kappa*exp(2*I*kappa*z1)*Derivative(F(x1, y1, z1, u_p, u_m, v_p, v_m, w), u_p) - kappa*Derivative(F(x1, y1, z1, u_p, u_m, v_p, v_m, w), u_m))*exp(-I*kappa*z1)/kappa**2
+       ... and at omega = kappa: 0
+       route B with omega != kappa: residual zero? False; at omega = kappa: 0
+   (d) the mode +k alone, without -k (two electrons, kinetic momenta):
+       electron 1, z: ad_Chi^2(Pi) = g F with g = c**2*(exp(2*I*kappa*z1) + exp(2*I*kappa*z2) + 2*exp(I*kappa*(z1 + z2)))*exp(-I*kappa*(z1 + z2))/kappa; ad_Chi^3(Pi) F = 0
+          U+ Pi U F - (p - e A_T) F = c**2*e**2*(exp(2*I*kappa*z1) + exp(2*I*kappa*z2) + 2*exp(I*kappa*(z1 + z2)))*exp(-I*kappa*(z1 + z2))/(2*kappa) * F
+       electron 2, z: ad_Chi^2(Pi) = g F with g = c**2*(exp(2*I*kappa*z1) + exp(2*I*kappa*z2) + 2*exp(I*kappa*(z1 + z2)))*exp(-I*kappa*(z1 + z2))/kappa; ad_Chi^3(Pi) F = 0
+          U+ Pi U F - (p - e A_T) F = c**2*e**2*(exp(2*I*kappa*z1) + exp(2*I*kappa*z2) + 2*exp(I*kappa*(z1 + z2)))*exp(-I*kappa*(z1 + z2))/(2*kappa) * F
+       x, y components: residual zero? True
+       (one travelling wave: [Chi(r), Chi(r')] != 0, and U+ Pi U keeps an e^2 term that depends on z1 - z2)
+   (47 s)
+
+Conclusion: for the minimal-coupling NRQED Hamiltonian, Feynman gauge is unitarily equivalent to Coulomb
+gauge (V_ee in H) plus a decoupled null mode, exactly and for any transverse photons. So the reference-state
+energy agrees order by order in e: at e^4 every time ordering with one longitudinal or scalar photon and one
+transverse photon (seagull legs, reducible orderings and second-order terms included) adds up to what
+Coulomb gauge gets from V_ee in H. The controls show the identity needs the factor 2 of the seagull,
+the indefinite metric, omega = |k|, and the k, -k pairing.
