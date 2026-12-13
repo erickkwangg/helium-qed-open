@@ -146,8 +146,8 @@ def transfers(wd):
 
 
 def groups(o, select=lambda wd: True):
-    """{transfer key: (n_VN, kernel)} for the selected words of o, grouped by momentum transfers
-    and by the number of nuclear potentials."""
+    """{(transfer key, number of V_N): kernel} for the selected words of o, grouped by momentum
+    transfers and by the number of nuclear potentials."""
     gs = {}
     for c, wd in o:
         if not select(wd):
