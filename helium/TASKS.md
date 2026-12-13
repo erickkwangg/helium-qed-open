@@ -74,6 +74,13 @@ Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MH
 - Do: extend `helium/wavefunctions/` to ³P states (Hylleraas basis with the usual P-state angular factors; validate the 2³P energy against Aznabaev et al. 2018 or another cited reference to at least 10 digits). Then compute, for 2³S and 2³P, the expectation values PYP21 Table 4 gives for the operators in E_exch's final formula (PYP20 `eq:H7exch`), first ⟨Q₃⟩, ⟨Q₅₂⟩ and ⟨Q₁₈⟩, then the rest, each with a convergence table. Assemble E_exch from PYP20's operator (now checked by X1) and your values, and compare with Table 4 and with Table 5's E_exch (−10.639 and −9.950 α⁷m). Singular operators must use the definitions C4a documents. Code in `helium/wavefunctions/` and `helium/checks/h3/`; report `helium/checks/h3/REPORT.md`. May span runs.
 - Done when: every operator in E_exch has our value with a convergence estimate, compared with Table 4, and E_exch is assembled and compared with Table 5.
 
+### H5 — The rest of PYP21 Table 4, and E_SE, E_VP, E_rad2 from our own values `waived` `local`
+- Status: todo
+- Prerequisites: H3
+- Notes: added by the owner on 2026-12-13 after H3. With E_exch checked in its coefficients (X1) and its expectation values (H3), the remaining helium-specific inputs of the α⁷ correction are the other Table 4 values, the second-order sums of Tables 2–3, and E_L (the relativistic Bethe logarithm, not covered here).
+- Do: with H3's machinery, compute every remaining PYP21 Table 4 expectation value for 2³S and 2³P, each with a convergence table, using C4a's definitions for singular operators. Then re-assemble E_SE, E_VP, E_rad2 and E_rad3 with C0's checked formulas (`helium/checks/c0/formulas.py`, with M1 and M2 corrected and M3 read as C0 and C0c found) from our values in place of Table 4's, and compare with Table 5. If feasible, also recompute the second-order sums of Tables 2–3 (including S_EX), which need the reduced Green's function; otherwise write down what that needs. Look again at Q₆₃: H3 found it disagrees with Table 4 in both states (P-022). Try every reading of its definition the papers allow, and say which contributions use it. Code in `helium/checks/h5/`; report `helium/checks/h5/REPORT.md`. May span runs.
+- Done when: every Table 4 value has our number compared with the table, and E_SE, E_VP, E_rad2 and E_rad3 are re-assembled from our values and compared with Table 5.
+
 ### H4 — Finish the checks around X1 `waived`
 - Status: todo
 - Prerequisites: X1
