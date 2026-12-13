@@ -158,3 +158,37 @@ def test_per_point_two_photon_matches_r2(h1):
             assert abs(a["G"]["TOT"] - b["g2el"]) < mp.mpf("1e-40")
             assert abs(a["gnlog"]["TOT"] - b["gnlog"]) < mp.mpf("1e-38")
             assert abs(a["U"]["TOT"] / a["x"] ** 2 - b["u"]) < mp.mpf("1e-40")
+
+
+def test_d6_data_follow_the_plan(h1):
+    """PLAN.md section 3: y6 = (G - a51 L - a50)/x - x (c72 L^2 + c71 L), c71 only where known;
+    the c81-subtracted variant differs by exactly x^2 c81 L."""
+    state = "2^3P_0"
+    pts, P, alpha, eh = setup_state(h1, state)
+    rows, sp, _ = h1.points(state, pts, P, alpha, eh)
+    r = rows[3]
+    x, L = r["x"], r["L"]
+    for g in h1.GROUPS:
+        c = sp[g]
+        y = (r["G"][g] - c["a51"] * L - c["a50"]) / x - x * c["c72"] * L**2
+        if g in ("VP", "TOT"):
+            y -= x * c["c71"] * L
+        assert abs(r["y6"][g] - y) < mp.mpf("1e-40"), g
+        assert abs(r["y6"][g] - r["y6c"][g] - x**2 * c["c81"] * L) < mp.mpf("1e-40"), g
+
+
+def test_joint_fit_recovers_synthetic_parameters(h1):
+    """Exact synthetic data y_R = pR(x) - c L, y_N = pN(x) + c L: JF must return pR(0) + pN(0) and c."""
+    state = "2^3S_1"
+    pts, P, alpha, eh = setup_state(h1, state)
+    rows, _, _ = h1.points(state, pts, P, alpha, eh)
+    c = mp.mpf("-0.137")
+    pR, pN = (mp.mpf("2.1"), mp.mpf("-0.4"), mp.mpf("1.3")), (mp.mpf("0.35"), mp.mpf("0.9"), mp.mpf("-2.2"))
+    for r in rows:
+        x, L = r["x"], r["L"]
+        r["gnlog"] = dict(r["gnlog"], R=pR[0] + pR[1] * x + pR[2] * x**2 - c * L,
+                          N=pN[0] + pN[1] * x + pN[2] * x**2 + c * L)
+    j = h1.joint_fit(rows, "A", 2)
+    assert abs(j["b0"] - (pR[0] + pN[0])) < mp.mpf("1e-35")
+    assert abs(j["beta"] - c) < mp.mpf("1e-35")
+    assert abs(j["b0R"] - pR[0]) < mp.mpf("1e-35")

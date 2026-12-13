@@ -147,14 +147,17 @@ def points(state, pts, P, alpha, eh, conv="P-N", c71N=0):
         U = {"SE": p["u_se"], "VP": p["h_vp"], "N": p["u_2ph"] / (eh * x**3)}
         G["R"], U["R"] = G["SE"] + G["VP"], U["SE"] + U["VP"]
         G["TOT"], U["TOT"] = G["R"] + G["N"], U["R"] + U["N"]
-        row = dict(z=p["z"], x=x, L=L, G=G, U=U, y5={}, y6={}, g7={}, gnlog={})
+        row = dict(z=p["z"], x=x, L=L, G=G, U=U, y5={}, y6={}, y6c={}, g7={}, gnlog={})
         for g in GROUPS:
             c = sp_coef[g]
             row["y5"][g] = G[g] - c["a51"] * L                                  # D5 data
-            y6 = (G[g] - c["a51"] * L - c["a50"]) / x - x * c["c72"] * L**2 - x**2 * c["c81"] * L
+            # PLAN.md section 3: subtract the known alpha^7 logs x (c72 L^2 + c71 L) only.
+            y6 = (G[g] - c["a51"] * L - c["a50"]) / x - x * c["c72"] * L**2
             if C71_KNOWN[g]:
                 y6 -= x * c["c71"] * L
-            row["y6"][g] = y6                                                   # D6 data
+            row["y6"][g] = y6                                                   # D6 data (plan)
+            # Addition beyond the plan (labelled in the output): also subtract the alpha^8 log x^2 c81 L.
+            row["y6c"][g] = y6 - x**2 * c["c81"] * L
             g7 = (G[g] - c["a51"] * L - c["a50"] - x * c["a60"]) / x**2           # YPP22a eq4
             row["g7"][g] = g7
             row["gnlog"][g] = g7 - c["c72"] * L**2 - c["c71"] * L - c["c81"] * x * L   # YPP23 eq:ma7nlog
@@ -246,7 +249,8 @@ def joint_fit(rows, rng, deg):
 def run_test(state, pts, P, alpha, eh, kind, group, forms, conv="P-N", c71N=0):
     """kind: 'y5', 'y6' or 'gnlog'. Returns {(range, form): fit dict + u_coef}."""
     rows, coefs, _ = points(state, pts, P, alpha, eh, conv, c71N)
-    scale = {"y5": lambda r: 1, "y6": lambda r: 1 / r["x"], "gnlog": lambda r: 1 / r["x"] ** 2}[kind]
+    scale = {"y5": lambda r: 1, "y6": lambda r: 1 / r["x"], "y6c": lambda r: 1 / r["x"],
+             "gnlog": lambda r: 1 / r["x"] ** 2}[kind]
     base = {}
     for rng in RANGES:
         s = sel(rows, rng)
@@ -283,7 +287,7 @@ def run_test(state, pts, P, alpha, eh, kind, group, forms, conv="P-N", c71N=0):
 def target_of(kind, coefs, group):
     if kind == "y5":
         return coefs[group]["a50"]
-    if kind == "y6":
+    if kind in ("y6", "y6c"):
         return coefs[group]["a60"]
     return mp.mpf(0)                       # alpha^7: target handled separately (total only)
 
@@ -355,12 +359,13 @@ def analyse(dps):
             tgt = cf[g]["a50"]
             st["D5"][g] = dict(target=tgt, fits={k: dict(f, D=f["b0"] - tgt) for k, f in fits.items()},
                                rules=rule_values(fits, ("A", "F2"), fits[("A", "F2")]["b0"] - tgt))
-        for conv in (["P-N"] if sp == "S" else ["P-N", "P-R"]):
+        for conv, kind in ([("P-N", "y6"), ("P-N+c81", "y6c")] if sp == "S" else
+                           [("P-N", "y6"), ("P-R", "y6"), ("P-N+c81", "y6c")]):
             st["D6"][conv] = {}
             for g in GROUPS:
                 forms = FORMS6_KNOWN if C71_KNOWN[g] else FORMS6_FREE
                 prim = ("A", "F2") if C71_KNOWN[g] else ("A", "H2")
-                fits, cf = run_test(state, pts, P, alpha, eh, "y6", g, forms, conv)
+                fits, cf = run_test(state, pts, P, alpha, eh, kind, g, forms, conv.split("+")[0])
                 tgt = cf[g]["a60"]
                 st["D6"][conv][g] = dict(target=tgt, primary=prim,
                                          fits={k: dict(f, D=f["b0"] - tgt) for k, f in fits.items()},
@@ -391,6 +396,11 @@ def analyse(dps):
                 f["u_coef"] += abs(sum(ci * yi for ci, yi in zip(f["c"], y2)) - f["b0"])
             f["D"] = f["b0"] - T
         a7["JF"] = jf
+        if sp == "P":   # JF under convention P-R (reported; PLAN.md runs JF under the primary P-N)
+            rows_pr, _, _ = points(state, pts, P, alpha, eh, "P-R")
+            a7["JF_PR"] = {("A", f"JF-F{d}"): joint_fit(rows_pr, "A", d) for d in (1, 2, 3)}
+            for v in a7["JF_PR"].values():
+                v["D"] = v["b0"] - T
         a7["rules"]["JF-F2"] = rule_values(jf, ("A", "JF-F2"), jf[("A", "JF-F2")]["b0"] - T, uT)
         # decomposition of the total fit (same weights) into SE, VP, N, R
         dec = {}
@@ -479,6 +489,8 @@ def report(res, res80):
     w("3. Lower-order tests per group. D = b0 - target. Primary: range A, F2 (D5; D6 for VP, TOT) or H2 (D6 for SE, N, R).")
     w("   Rule R2: U = u_data + u_coef + 2|b0(primary) - b0(one degree lower)|.")
     w("   Rule ALT: U = sqrt(sigma^2 + |b0(one degree higher) - b0(primary)|^2) + u_coef.")
+    w("   D6 data as PLAN.md section 3 (known alpha^7 logs subtracted). [P-N+c81] is an ADDITION beyond the plan:")
+    w("   the alpha^8 log x^2 c1^(8,1) L (all assigned to SE) is subtracted as well.")
     for test in ("D5", "D6"):
         w(f"  {test}")
         for s in STATES:
@@ -512,7 +524,12 @@ def report(res, res80):
         for k, v in sorted(a7["JF"].items()):
             w(f"    {k[0]}-{k[1]:7s} b0 {fx(v['b0'])}  D {fx(v['D'])}  u_data {f(v['u_data'], 3)}  sigma {f(v['sigma'], 3)}"
               f"  u_coef {f(v['u_coef'], 2)}  chi2/dof {f(v['chi2'], 3)}/{v['dof']}  [b0_R {fx(v['b0R'])}, b0_N {fx(v['b0N'])},"
-              f" beta = c71_N {fx(v['beta'])} (u_data {f(v['beta_u'], 2)}, sigma {f(v['beta_sigma'], 2)})]")
+              f" c71_N {fx(v['beta'])} [= -beta of PLAN.md] (u_data {f(v['beta_u'], 2)}, sigma {f(v['beta_sigma'], 2)})]")
+    for s in STATES:
+        a7 = res["states"][s]["a7"]
+        if "JF_PR" in a7:
+            w(f"  {s} JF under convention P-R (fs6 -> SE): " + "  ".join(
+                f"A-{k[1]} D {fx(v['D'])} (c71_N {fx(v['beta'], 3)})" for k, v in sorted(a7["JF_PR"].items())))
     w("  Released coefficients: fitted extra term (CR1: extra x L coefficient on top of c1^(8,1); CR2: extra L")
     w("  coefficient on top of c1^(7,1)), with u_data (linear) and sigma (quadrature)")
     for s in STATES:
@@ -537,7 +554,7 @@ def report(res, res80):
     w("")
     w("6. Decomposition of the total fit's b0 (same weights as the total fit) into groups; K0 (c71_N = 0)")
     w("   d/dc71_N: change of b0_N per unit c71_N (b0_R changes by the opposite amount; the total is unchanged).")
-    w("   d/dfs6: change of b0_N if fs6 is moved from N to SE (P states).")
+    w("   d/dfs6: derivative of b0_N per unit of fs6 moved from N to SE, sum_i c_i/x_i (P states; not used for 2^3S, where fs6 = 0).")
     for s in STATES:
         dec = res["states"][s]["a7"]["decomp"]
         for (conv, rng, form), d in sorted(dec.items()):
@@ -572,8 +589,23 @@ def report(res, res80):
             for name, r in (("delta1-scaled", 1 / ratio), ("state-independent", mp.mpf(1))):
                 dev = DP - r * DS
                 w(f"  {s} [{rule}] {name:17s}: D_P - r D_S = {fx(dev)}  against U_P + r U_S = {fx(UP + r * US)}")
+    for s in ("2^3P_0", "2^3P_2"):
+        DS = aS["fits"][("A", "F2")]["D"]
+        DP = res["states"][s]["a7"]["fits"][("A", "F2")]["D"]
+        w(f"  observed ratio D(2^3S_1)/D({s}) = {f(DS / DP, 4)} (delta1-scaled: {f(ratio, 4)}; state-independent: 1)")
     w("")
-    w("9. Precision: 50 against 80 digits")
+    w("9. Descriptive, added after the results were seen (changes no verdict): convergence of the degree sequence")
+    w("   on range A, which rule ALT assumes, and rule ALT applied with F3 instead of F2 as primary")
+    for s in STATES:
+        a7 = res["states"][s]["a7"]
+        b = {F: a7["fits"][("A", F)]["b0"] for F in ("F1", "F2", "F3", "F4")}
+        f3, f4 = a7["fits"][("A", "F3")], a7["fits"][("A", "F4")]
+        D3 = f3["D"]
+        U3 = mp.sqrt(f3["sigma"] ** 2 + (f4["b0"] - f3["b0"]) ** 2) + f3["u_coef"] + a7["u_T"]
+        w(f"  {s}: steps F2-F1 {fx(b['F2'] - b['F1'])}, F3-F2 {fx(b['F3'] - b['F2'])}, F4-F3 {fx(b['F4'] - b['F3'])};"
+          f"  ALT with F3 primary: D {fx(D3)} U {fx(U3)} |D|/U {f(abs(D3) / U3, 3)} {R2.verdict(D3, U3)}")
+    w("")
+    w("10. Precision: 50 against 80 digits")
     a, b = flatten(res), flatten(res80)
     worst = max(abs(a[k] - b[k]) / max(1, abs(b[k])) for k in a)
     w(f"  {len(a)} numbers; largest relative difference {f(worst, 3)} (limit 1e-20): {'OK' if worst <= mp.mpf('1e-20') else 'FAIL'}")
