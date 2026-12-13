@@ -19,17 +19,19 @@ Identity: W_L + W_S - V_C = y X + X y + y B y, y = H - E', G = 1/(E' - H - kappa
    control: X without N/kappa: 8.0e-01
    control: potential not commuting with rho: 6.1e-02
 
-2. X1's engine, order by order in 1/kappa, as operators (every transfer group, at most one V_N)
+2. X1's engine, order by order in 1/kappa, as operators (every transfer group, at most one V_N;
+   each y with its own e-e transfer, numbered by position from the left)
    rows: order m, transfer groups, nonzero groups, Z-linear groups
    m = 1: 1 groups, 0 nonzero, 0 Z-linear
    m = 2: 3 groups, 0 nonzero, 1 Z-linear
-   m = 3: 5 groups, 0 nonzero, 2 Z-linear
-   m = 4: 7 groups, 0 nonzero, 3 Z-linear
-   m = 5: 9 groups, 0 nonzero, 4 Z-linear
-   m = 6: 11 groups, 0 nonzero, 5 Z-linear
-   controls (m = 1..3; nonzero groups must appear):
-   metric +1: nonzero groups per order [1, 3, 5]
-   X without N/kappa: nonzero groups per order [0, 3, 0]
+   m = 3: 7 groups, 0 nonzero, 3 Z-linear
+   m = 4: 15 groups, 0 nonzero, 7 Z-linear
+   m = 5: 31 groups, 0 nonzero, 15 Z-linear
+   m = 6: 63 groups, 0 nonzero, 31 Z-linear
+   controls (nonzero groups must appear):
+   metric +1: nonzero groups per order m = 1..3: [1, 3, 7]
+   X without N/kappa: nonzero groups per order m = 1..3: [0, 3, 0]
+   W_L's resolvent y's given positions 1..n: nonzero groups per order m = 1..5: [0, 0, 0, 2, 7]
 
 3. Z-linear (three-body) content of X, nucleus at electron 2
    rows: order 1/kappa^m, Z-linear words, P-free s-degrees, P-free s^2 parts
@@ -39,7 +41,9 @@ Identity: W_L + W_S - V_C = y X + X y + y B y, y = H - E', G = 1/(E' - H - kappa
       P-free s^2 part: -s.s/(2*kappa**4)
    m = 5: 54 words, P-free s-degrees [0, 1, 2, 4]
       P-free s^2 part: -(12*Ep*s.s - 3*k1.k1*s.s - s.k1**2)/(8*kappa**5)
-      P-free s^2 part: 3*s.s/(2*kappa**5)
+      P-free s^2 part: s.s/(2*kappa**5)
+      P-free s^2 part: s.s/(2*kappa**5)
+      P-free s^2 part: s.s/(2*kappa**5)
 
 4. The mixed class (photon 1 longitudinal or scalar, photon 2 transverse), every time ordering,
    by multilinear Rayleigh-Schroedinger perturbation theory on random matrices whose vertices obey

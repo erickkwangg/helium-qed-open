@@ -51,6 +51,14 @@ def test_engine_check_can_fail():
     assert all(r[2] > 0 for r in g.engine_identity(mmax=3, metric=+1))
     rows = g.engine_identity(mmax=3, n_over_kappa=False)
     assert [r[2] > 0 for r in rows] == [False, True, False]
+    # inconsistent position labels for W_L's resolvent y's are caught from 1/kappa^4 on
+    rows = g.engine_identity(mmax=4, labels="misplaced")
+    assert [r[2] > 0 for r in rows] == [False, False, False, True]
+
+
+def test_engine_identity_with_one_shared_transfer():
+    rows = g.engine_identity(mmax=4, labels="single")
+    assert all(r[1] > 0 and r[2] == 0 for r in rows), rows
 
 
 def test_three_body_content_of_x():
