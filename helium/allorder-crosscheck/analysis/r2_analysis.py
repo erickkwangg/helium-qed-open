@@ -22,7 +22,7 @@ Nothing here is certified.
 Run from the repository root:
     python helium/allorder-crosscheck/analysis/r2_analysis.py
 It prints the report (committed as r2_analysis_output.txt) and writes r2_results.json and
-r2_gnlog.svg next to this file.
+r2_gnlog.svg next to this file (or into the directory given by --outdir DIR).
 """
 
 import csv
@@ -537,11 +537,21 @@ def vname(key):
     return f"{key[0]}-{key[1]}"
 
 
+FIT_BLUE, TARGET_ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#222222", "#555555", "#d9d9d9"
+
+
 def svg_figure(r50, path):
-    """G_nlog against x = Z alpha with the primary fit and T_s (for reading only, section 9)."""
-    W, H, ml, mr, mt, mb = 330, 260, 62, 12, 28, 40
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{3 * W}" height="{H}" font-family="sans-serif" font-size="11">',
-             f'<rect width="{3 * W}" height="{H}" fill="white"/>']
+    """G_nlog against x = Z alpha with the primary fit, b0 +- U and T_s (for reading only, section 9).
+    Colours: categorical slots 1 and 2 of the dataviz reference palette (validated, light mode);
+    text stays in ink colours; every point carries a <title> tooltip; the table view is the output
+    file. Returns the list of plotted (x, y) pixel positions for the geometry check in the tests."""
+    W, H, ml, mr, mt, mb, legend_h = 330, 268, 64, 14, 30, 44, 28
+    placed = []
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{3 * W}" height="{H + legend_h}" '
+             f'font-family="sans-serif" font-size="11" role="img">',
+             "<title>R2 (exploratory): G_nlog against x = Z alpha, primary fit A-F2, extrapolated value and target</title>",
+             "<desc>For reading only. All values are in helium/allorder-crosscheck/analysis/r2_analysis_output.txt.</desc>",
+             f'<rect width="{3 * W}" height="{H + legend_h}" fill="white"/>']
     for j, s in enumerate(STATES):
         res = r50["res"][s]
         rows, fit, T = res["rows"], res["fits"][PRIMARY], res["T"]
@@ -549,41 +559,65 @@ def svg_figure(r50, path):
         ys = [float(r["gnlog"]) for r in rows]
         lo = min([y - float(r["u"]) for y, r in zip(ys, rows)] + [float(T - pr["U"]), float(fit["b0"] - pr["U"])])
         hi = max([y + float(r["u"]) for y, r in zip(ys, rows)] + [float(T + pr["U"]), float(fit["b0"] + pr["U"])])
-        pad = 0.05 * (hi - lo)
+        pad = 0.06 * (hi - lo)
         lo, hi = lo - pad, hi + pad
         x0 = j * W
+        left, right, top, bottom = x0 + ml, x0 + W - mr, mt, H - mb
 
         def X(x):
-            return x0 + ml + (x / 0.30) * (W - ml - mr)
+            return left + (x / 0.30) * (right - left)
 
         def Y(y):
-            return mt + (hi - y) / (hi - lo) * (H - mt - mb)
-        parts.append(f'<rect x="{x0 + ml}" y="{mt}" width="{W - ml - mr}" height="{H - mt - mb}" fill="none" stroke="#888"/>')
-        parts.append(f'<text x="{x0 + ml}" y="{mt - 10}" font-weight="bold">{s.replace("^3", "³").replace("_", "")}: G_nlog against x = Zα</text>')
-        for t in (0, 0.1, 0.2, 0.3):
-            parts.append(f'<line x1="{X(t):.1f}" y1="{H - mb}" x2="{X(t):.1f}" y2="{H - mb + 4}" stroke="#888"/>')
-            parts.append(f'<text x="{X(t):.1f}" y="{H - mb + 16}" text-anchor="middle">{t:.1f}</text>')
-        for k in range(5):
+            return top + (hi - y) / (hi - lo) * (bottom - top)
+        name = s.replace("^3", "\u00b3").replace("_0", "\u2080").replace("_1", "\u2081").replace("_2", "\u2082")
+        parts.append(f'<clipPath id="clip{j}"><rect x="{left}" y="{top}" width="{right - left}" height="{bottom - top}"/></clipPath>')
+        parts.append(f'<text x="{left}" y="{top - 12}" font-weight="bold" fill="{INK}">{name}</text>')
+        for k in range(5):  # recessive horizontal grid with labels
             yv = lo + (hi - lo) * k / 4
-            parts.append(f'<text x="{x0 + ml - 4}" y="{Y(yv) + 4:.1f}" text-anchor="end">{yv:.3f}</text>')
-        # primary fit curve from x = 0 to 0.3
+            parts.append(f'<line x1="{left}" y1="{Y(yv):.1f}" x2="{right}" y2="{Y(yv):.1f}" stroke="{GRID}" stroke-width="1"/>')
+            parts.append(f'<text x="{left - 5}" y="{Y(yv) + 4:.1f}" text-anchor="end" fill="{INK2}">{yv:.2f}</text>')
+        parts.append(f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="{INK2}"/>')
+        for t in (0, 0.1, 0.2, 0.3):
+            parts.append(f'<line x1="{X(t):.1f}" y1="{bottom}" x2="{X(t):.1f}" y2="{bottom + 4}" stroke="{INK2}"/>')
+            parts.append(f'<text x="{X(t):.1f}" y="{bottom + 16}" text-anchor="middle" fill="{INK2}">{t:.1f}</text>')
+        parts.append(f'<text x="{(left + right) / 2:.1f}" y="{bottom + 32}" text-anchor="middle" fill="{INK2}">x = Z\u03b1</text>')
+        parts.append(f'<text x="{x0 + 14}" y="{(top + bottom) / 2:.1f}" text-anchor="middle" fill="{INK2}" '
+                     f'transform="rotate(-90 {x0 + 14} {(top + bottom) / 2:.1f})">G_nlog [m\u03b1\u00b2(Z\u03b1)\u2075]</text>')
+        # Primary fit A-F2, drawn from x = 0 to 0.3 (2 px line, clipped to the plot area).
         b = [float(v) for v in fit["b"]]
         pts = " ".join(f"{X(t):.1f},{Y(b[0] + b[1] * t + b[2] * t * t):.1f}" for t in [i * 0.3 / 60 for i in range(61)])
-        parts.append(f'<polyline points="{pts}" fill="none" stroke="#2a6fdb" stroke-width="1.5"/>')
-        # data with error bars
+        parts.append(f'<polyline points="{pts}" fill="none" stroke="{FIT_BLUE}" stroke-width="2" clip-path="url(#clip{j})"/>')
+        # Data with error bars (neutral ink; 8 px markers with a 2 px white ring).
         for r, y in zip(rows, ys):
             xv, u = float(r["x"]), float(r["u"])
-            parts.append(f'<line x1="{X(xv):.1f}" y1="{Y(y - u):.1f}" x2="{X(xv):.1f}" y2="{Y(y + u):.1f}" stroke="#333"/>')
-            parts.append(f'<circle cx="{X(xv):.1f}" cy="{Y(y):.1f}" r="2.5" fill="#333"/>')
-        # extrapolated b0 +- U and target T +- u_T at x = 0
-        b0, U = float(fit["b0"]), float(pr["U"])
-        parts.append(f'<line x1="{X(0) + 4:.1f}" y1="{Y(b0 - U):.1f}" x2="{X(0) + 4:.1f}" y2="{Y(b0 + U):.1f}" stroke="#2a6fdb" stroke-width="2"/>')
-        parts.append(f'<circle cx="{X(0) + 4:.1f}" cy="{Y(b0):.1f}" r="3" fill="#2a6fdb"/>')
-        parts.append(f'<rect x="{X(0) + 9:.1f}" y="{Y(float(T)) - 3:.1f}" width="6" height="6" fill="#d9480f"/>')
-        parts.append(f'<text x="{X(0) + 20:.1f}" y="{Y(float(T)) + 4:.1f}" fill="#d9480f">T</text>')
-        parts.append(f'<text x="{x0 + ml + 4}" y="{H - 6}" fill="#555">blue: A-F2 fit, b0 ± U at x = 0; orange: target T</text>')
+            parts.append(f'<g><title>Z = {r["z"]}: G_nlog = {y:.4f} \u00b1 {u:.4f}</title>'
+                         f'<line x1="{X(xv):.1f}" y1="{Y(y - u):.1f}" x2="{X(xv):.1f}" y2="{Y(y + u):.1f}" stroke="{INK}" stroke-width="1.5"/>'
+                         f'<circle cx="{X(xv):.1f}" cy="{Y(y):.1f}" r="4" fill="{INK}" stroke="white" stroke-width="2"/></g>')
+            placed.append((X(xv), Y(y - u), Y(y + u)))
+        # Extrapolated b0 +- U and the target T +- u_T at x = 0, side by side.
+        b0, U, uT = float(fit["b0"]), float(pr["U"]), float(pr["uT"])
+        xb, xt = X(0) + 5, X(0) + 17
+        parts.append(f'<g><title>A-F2 at x = 0: b0 = {b0:.4f} \u00b1 U = {U:.3f}</title>'
+                     f'<line x1="{xb:.1f}" y1="{Y(b0 - U):.1f}" x2="{xb:.1f}" y2="{Y(b0 + U):.1f}" stroke="{FIT_BLUE}" stroke-width="2"/>'
+                     f'<circle cx="{xb:.1f}" cy="{Y(b0):.1f}" r="4.5" fill="{FIT_BLUE}" stroke="white" stroke-width="2"/></g>')
+        parts.append(f'<g><title>Target T = {float(T):.6f} \u00b1 {uT:.4f}</title>'
+                     f'<rect x="{xt - 4.5:.1f}" y="{Y(float(T)) - 4.5:.1f}" width="9" height="9" fill="{TARGET_ORANGE}" stroke="white" stroke-width="2"/></g>')
+        parts.append(f'<text x="{xt + 9:.1f}" y="{Y(float(T)) + 4:.1f}" fill="{INK}">T</text>')
+        # Annotation in the empty lower-left corner (the data fall from upper left to lower right).
+        parts.append(f'<text x="{left + 30}" y="{bottom - 8}" fill="{INK2}">D = {float(pr["D"]):.3f}, U = {U:.3f}</text>')
+        placed.extend([(xb, Y(b0 - U), Y(b0 + U)), (xt, Y(float(T)), Y(float(T)))])
+    # One legend row for the whole figure.
+    ly = H + legend_h / 2
+    parts.append(f'<circle cx="74" cy="{ly:.1f}" r="4" fill="{INK}"/>'
+                 f'<text x="84" y="{ly + 4:.1f}" fill="{INK}">YPP22a all-order data, G_nlog \u00b1 u_i</text>'
+                 f'<line x1="330" y1="{ly:.1f}" x2="350" y2="{ly:.1f}" stroke="{FIT_BLUE}" stroke-width="2"/>'
+                 f'<circle cx="340" cy="{ly:.1f}" r="4" fill="{FIT_BLUE}"/>'
+                 f'<text x="358" y="{ly + 4:.1f}" fill="{INK}">primary fit A-F2 and its value at x = 0 (\u00b1 U)</text>'
+                 f'<rect x="665.5" y="{ly - 4.5:.1f}" width="9" height="9" fill="{TARGET_ORANGE}"/>'
+                 f'<text x="680" y="{ly + 4:.1f}" fill="{INK}">target T (YPP23 \u03b1 expansion)</text>')
     parts.append("</svg>")
     path.write_text("\n".join(parts) + "\n")
+    return dict(width=3 * W, height=H + legend_h, plot_top=mt, plot_bottom=H - mb, placed=placed)
 
 
 def to_json(r, x7r):
@@ -613,7 +647,8 @@ def to_json(r, x7r):
     return out
 
 
-def main():
+def main(outdir=HERE):
+    outdir = pathlib.Path(outdir)
     print("# R2: H-B all-order cross-check (exploratory; run before registration under DEVIATIONS.md D-001)")
     print()
     print(f"Plan: helium/approaches/A3_hb_analysis_plan.md as committed in {PLAN_COMMIT}. Inputs: the S5 CSV files")
@@ -823,12 +858,14 @@ def main():
         print(f"- {s}: printed c1(7,0) = {f(xr['c1_printed'], 4)}({f(xr['u_c1_printed'], 1)}); spread of the three fitted c1 = "
               f"{f(xr['spread'], 3)}")
 
-    svg_figure(r50, HERE / "r2_gnlog.svg")
-    (HERE / "r2_results.json").write_text(json.dumps(to_json(r50, x7_50), indent=1) + "\n")
+    svg_figure(r50, outdir / "r2_gnlog.svg")
+    (outdir / "r2_results.json").write_text(json.dumps(to_json(r50, x7_50), indent=1) + "\n")
     print()
     print("Figure: r2_gnlog.svg (for reading only). Numbers at 25 digits: r2_results.json.")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Optional: --outdir DIR writes r2_results.json and r2_gnlog.svg there (the tests use it).
+    args = sys.argv[1:]
+    sys.exit(main(args[args.index("--outdir") + 1]) if "--outdir" in args else main())
