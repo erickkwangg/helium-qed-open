@@ -31,23 +31,33 @@ Method.
      middle_e1.f_d), exact in d. The b1 term is scaleless (zero). The b2 term is the e-e part of
      PYP20's [p^m,[V,p^n]] (the "kept" piece): compare with H_4,3's
         pi (-8/15 - 2/(3 eps) - (4/15) ln 2 + (8/3) ln q) q  (line 972).
-     The b3 term is the dropped piece. It needs b3 only at O(eps^0), because its s loop is finite.
+     The b3 term is the dropped piece. It needs b3 only at O(eps^0), because its s loop has no pole.
+     (In d = 3 both s loops are linearly divergent, but the divergence does not depend on Q: it is a
+     delta^3(r) term, scaleless in dimensional regularization and zero for triplet states, so the
+     coefficient of pi |Q| is the same in any scheme. A cold review checked this with a cutoff.)
   3. Normalization. X1 divides every loop by (4 pi)^eps Gamma(1 + eps) (NOTES.md section 3). The
      kept piece is a pole times O(eps) terms, so its constant depends on how the s loop is
      normalized. Both readings are computed: (A) the s loop divided by the same factor, (B) not.
      The dropped piece is finite, so it does not depend on this.
-  4. A second route to the same number (uses PYP20's printed coefficients). PYP20 rewrites the
-     two-photon term <[(P1 - P2).q]^2 f(q)> as -<[V, p1][p1, f]> + (1<->2) (lines 1701-1713). The
-     dropped term has exactly this form, so its e-e part must be the two-body image of that rewrite.
-     The map is computed here with the same s-loop integrals (f~(q) = c/q^2 and c ln q/q^2, d = 3).
-     Check of the map: PYP20's printed pi q total (lines 1725-1726) minus the pi q terms of H_L
-     (line 446), H_1 (line 673) and H_4,3 (line 972) must equal the image of X, the total
-     [(P1 - P2).q]^2/q^2 coefficient of H_L (line 443) and H_M^2ph (lines 1533-1545). E_H has no
-     pi q term (lines 1688-1696).
-  5. Coordinate space, with PYP20's Fourier transforms (lines 1855-1888), and the size of the dropped
+  4. Coordinate-space check of the dropped piece (independent of the s loop, and the only test of
+     the sign of s in q = Q + s for this odd structure, which the kept-piece match cannot test):
+     FT[q^j/q^2] = -i d^j F with F = 1/(4 pi r) (PYP20 lines 1810-1811), so the b3 structure is
+     b3 [p2^j, V] (-i d^j_r F) = b3 (d_r V).(d_r F) for V = V(r); with V = 1/r it is b3/(4 pi r^4)
+     per configuration, b3/(2 pi r^4) in all, and (1/r^4)_eps <-> -pi^2 q (lines 1855-1870).
+  5. Consistency of the map with PYP20 (not an independent computation of the dropped piece: it
+     uses the same s-loop integral J3 and the same factor 2 * 4 pi). PYP20 rewrites the two-photon
+     term <[(P1 - P2).q]^2 f(q)> as -<[V, p1][p1, f]> + (1<->2) (lines 1701-1713). The dropped term
+     with the full V has this form (by hand: the two configurations give -b3 (grad2 V.grad1 F +
+     grad1 V.grad2 F), i.e. Y = -b3), so its e-e part is the two-body image of that rewrite. The
+     map is computed with the same s-loop integrals (f~(q) = c/q^2 and c ln q/q^2, d = 3). Check:
+     PYP20's printed pi q total (lines 1725-1726) minus the pi q terms of H_L (line 446), H_1
+     (line 673) and H_4,3 (line 972) must equal the image of X, the total [(P1 - P2).q]^2/q^2
+     coefficient of H_L (line 443) and H_M^2ph (lines 1533-1545). E_H has no pi q term (lines
+     1688-1696). This tests the map's normalization and its ln q formula against printed numbers.
+  6. Coordinate space, with PYP20's Fourier transforms (lines 1855-1888), and the size of the dropped
      piece with PYP21's <1/r^4> = <Q10> (Table 4, transcription-checked, T-002). ESTIMATE.
 
-Run:  python3 h4_ee.py   (writes h4_ee_output.txt next to this file; about 1 minute)
+Run:  python3 h4_ee.py   (writes h4_ee_output.txt next to this file; about 20 seconds)
 """
 
 import importlib.util
@@ -183,6 +193,17 @@ def derived_integrand(kind, mode="right"):
     return total
 
 
+def pyp20_e4_form_integrand(kind):
+    """PYP20's intermediate form (E4) (lines 858-873), first term, as in
+    middle_e4.pyp20_e4_form_integrand: -(1/2) C_s/(4 K1 K2) <[[A, H], B] S>, with
+    C_s = 1/(K1^2 K2) + 1/(K1 K2^2) + (1/K1^2 + 1/K2^2)/(K1 + K2). Its second term contains
+    [H - E, S] = [T, S] (S commutes with both potentials), so it has no potential words."""
+    cs = 1 / (K1**2 * K2) + 1 / (K1 * K2**2) + 1 / (K1**2 * (K1 + K2)) + 1 / (K2**2 * (K1 + K2))
+    o = mul(comm(comm(A_OP, H_OP), B_OP), S_OP)
+    red = tensor_reduce(potential_kernel(o, kind))
+    return {k: sp.together(-sp.Rational(1, 2) * cs / (4 * K1 * K2) * v) for k, v in red.items()}
+
+
 def symmetrize(f):
     f = sp.sympify(f)
     return sp.together((f + f.subs({K1: K2, K2: K1}, simultaneous=True)) / 2)
@@ -193,7 +214,7 @@ def symmetrize(f):
 def f_d(a, b, dim):
     """int d^ds/(2pi)^d s^-a |s - p|^-b at |p| = 1 (PYP20 Eq. C4; the same formula as
     middle_e1.f_d); zero when a or b is a non-positive even integer (scaleless)."""
-    a, b = sp.sympify(a), sp.sympify(b)
+    a, b, dim = sp.sympify(a), sp.sympify(b), sp.sympify(dim)
     for x in (a, b):
         if x.is_number and x <= 0 and x % 2 == 0:
             return sp.Integer(0)
@@ -244,6 +265,34 @@ def with_lnq(c):
     """A two-loop result C(eps) Q^(1 - 4 eps), given at |Q| = 1, written with ln q (Q = q)."""
     pole = sp.expand(c).coeff(EPS, -1)
     return sp.expand(c - 4 * pole * lnq)
+
+
+# ------------------------------------------------------------------ coordinate-space check
+
+def coordinate_check():
+    """The b3 structure b3 [p2^j, V] q^j/q^2 in coordinate space, with explicit r1, r2:
+    [p2^j, V] = -i d V/d r2^j and FT[q^j/q^2] = i r^j/(4 pi r^3) = -i d F/d r1^j, F = 1/(4 pi r),
+    r = r1 - r2 (PYP20 lines 1810-1811; the transfer q goes to electron 1, as in the s loop).
+    Returns the e-e operator per configuration (V = 1/r) and, as a check of the sign convention,
+    the nuclear one (V = -Z/r2), whose (1<->2) partner must have the coefficient -b3/(4 pi) of
+    Z (r1.r)/(r1^3 r^3) that b3_size_estimate.py reads off eq:H7exch (lines 1926-1928)."""
+    x1v, x2v = sp.symbols("x1:4", real=True), sp.symbols("y1:4", real=True)
+    rv = [a - b for a, b in zip(x1v, x2v)]
+    r = sp.sqrt(sum(c**2 for c in rv))
+    r2 = sp.sqrt(sum(c**2 for c in x2v))
+    F = 1 / (4 * sp.pi * r)
+    Z = sp.Symbol("Z", positive=True)
+
+    def b3_operator(V):
+        return sp.simplify(sum((-sp.I * sp.diff(V, x2v[j])) * (-sp.I * sp.diff(F, x1v[j]))
+                               for j in range(3)))
+    ee = sp.simplify(b3_operator(1 / r) * r**4)              # times r^4
+    nuc = b3_operator(-Z / r2)
+    # nucleus at electron 2: expect Z (r2.r)/(4 pi r2^3 r^3); its (1<->2) partner is then
+    # -Z (r1.r)/(4 pi r1^3 r^3) (r -> -r), i.e. coefficient -1/(4 pi) per unit b3
+    r2dotr = sum(a * b for a, b in zip(x2v, rv))
+    nuc_ratio = sp.simplify(nuc / (Z * r2dotr / (r2**3 * r**3)))
+    return ee, nuc_ratio
 
 
 # ------------------------------------------------------------------ route 2: the rewrite's image
@@ -301,6 +350,12 @@ def main(path=None):
         d_rl = sp.simplify(symmetrize(vee_r.get(k, 0) - vee_l.get(k, 0)))
         same = same and d_ee_vn == 0 and d_rl == 0
         out(f"   {k}: e-e minus nuclear integrand: {d_ee_vn}; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): {d_rl}")
+    e4 = pyp20_e4_form_integrand("Vee")
+    d_e4 = {k: sp.simplify(symmetrize(vee_r.get(k, 0) - e4.get(k, 0))) for k in keys}
+    same = same and all(v == 0 for v in d_e4.values())
+    out(f"   e-e part of PYP20's own intermediate form (E4) (lines 858-873) minus derived: {d_e4}")
+    out("   (so (E4) contains the e-e s.q term too, as it does the nuclear one (X1 step 3); PYP20's")
+    out("   reduced E_4,3 (lines 954-961) does not)")
     F = sp.factor(symmetrize(vn_r["s.q"]).subs(QQ, 1))
     dF = sp.simplify(F - symmetrize(F_X1))
     out(f"   all identical: {same}. The s.q integrand at |q| = 1 minus X1's F (middle_e4_output.txt): {dF}")
@@ -332,7 +387,17 @@ def main(path=None):
     pred = sp.simplify(-B3_0 / 2)
     out(f"   = -b3(P-012)/2 = {pred}: difference {sp.simplify(dropA - pred)}")
     out("")
+    out("4b. Coordinate-space check (no s loop; the only test of the sign of s in q = Q + s here):")
+    ee_r4, nuc_ratio = coordinate_check()
+    out(f"   b3 [p2^j, 1/r] FT[q^j/q^2] = b3 ({ee_r4})/r^4 per configuration, so b3/(2 pi r^4) in all;")
+    coord = sp.simplify(2 * ee_r4 * (-sp.pi**2) * B3_0 / sp.pi)   # (1/r^4)_eps <-> -pi^2 q, units pi
+    out(f"   with (1/r^4)_eps <-> -pi^2 q (lines 1855-1870): {coord} pi q; minus section 4: {sp.simplify(coord - dropA)}")
+    out(f"   nuclear check: b3 [p2^j, -Z/r2] FT[q^j/q^2] = b3 Z (r2.r)/(r2^3 r^3) * ({nuc_ratio}); its (1<->2)")
+    out("   partner is then -b3/(4 pi) Z (r1.r)/(r1^3 r^3), the coefficient b3_size_estimate.py uses.")
+    out("")
     out("5. Route 2: the two-body image of PYP20's rewrite (lines 1701-1713), checked on PYP20's numbers.")
+    out("   (Not an independent computation of section 4: it uses the same s-loop integral and factor")
+    out("   2 * 4 pi. It checks the map's normalization and its ln q formula against printed numbers.)")
     X = sp.expand(sum(PYP20_X_PARTS.values()))
     out(f"   X = sum of the [(P1-P2).q]^2/q^2 coefficients {list(PYP20_X_PARTS)} = {X}")
     x1 = X.coeff(lnq)
@@ -350,6 +415,8 @@ def main(path=None):
     out("   The dropped term (with the full V) has the rewrite's form, so its nuclear and e-e parts are")
     out("   the images of one coefficient Y: nuclear -Y = b3(P-012), so Y = -b3, e-e (1/2) Y pi q =")
     out(f"   {sp.simplify(img_c * (-B3_0))} pi q; difference from section 4: {sp.simplify(img_c * (-B3_0) - dropA)}")
+    out("   (zero by construction once Y = -b3: the same J3. Y = -b3 is a hand argument: the two")
+    out("   configurations give -b3 (grad2 V.grad1 F + grad1 V.grad2 F), the rewrite's form.)")
     out("")
     out("6. Effect on PYP20's final pi q coefficient and on eq:H7exch's 1/r^4 term:")
     new_total = sp.expand(PYP20_PIQ_TOTAL + dropA)
@@ -380,6 +447,7 @@ def main(path=None):
     pathlib.Path(path).write_text(text)
     print(text, end="")
     return {"same": same, "dF": dF, "res": res, "dropped": dropA, "route2_check": chk,
+            "coord_ee_r4": ee_r4, "coord_nuc_ratio": nuc_ratio, "coord_dropped": coord,
             "route2_ee": sp.simplify(img_c * (-B3_0)), "new_total": new_total, "dE": dE}
 
 

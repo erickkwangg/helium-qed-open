@@ -7,6 +7,9 @@ PYP20 = arXiv:2004.12728v2 (heliuma7v13.tex), used for comparison only. Units al
    1: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
    s.q: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
    s.s: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
+   e-e part of PYP20's own intermediate form (E4) (lines 858-873) minus derived: {'(s.q)^2': 0, '1': 0, 's.q': 0, 's.s': 0}
+   (so (E4) contains the e-e s.q term too, as it does the nuclear one (X1 step 3); PYP20's
+   reduced E_4,3 (lines 954-961) does not)
    all identical: True. The s.q integrand at |q| = 1 minus X1's F (middle_e4_output.txt): 0
    d-dependence of the s.q integrand: 0 (none, so b3 is
    the d = 3 value at O(eps^0): F decays as K1^-5 and is IR finite for d near 3).
@@ -29,7 +32,15 @@ PYP20 = arXiv:2004.12728v2 (heliuma7v13.tex), used for comparison only. Units al
    (A): 16/15 - 4*log(2)/5;  (B): 16/15 - 4*log(2)/5  (finite, so the same; b3_1 drops out)
    = -b3(P-012)/2 = 16/15 - 4*log(2)/5: difference 0
 
+4b. Coordinate-space check (no s loop; the only test of the sign of s in q = Q + s here):
+   b3 [p2^j, 1/r] FT[q^j/q^2] = b3 (1/(4*pi))/r^4 per configuration, so b3/(2 pi r^4) in all;
+   with (1/r^4)_eps <-> -pi^2 q (lines 1855-1870): 16/15 - 4*log(2)/5 pi q; minus section 4: 0
+   nuclear check: b3 [p2^j, -Z/r2] FT[q^j/q^2] = b3 Z (r2.r)/(r2^3 r^3) * (1/(4*pi)); its (1<->2)
+   partner is then -b3/(4 pi) Z (r1.r)/(r1^3 r^3), the coefficient b3_size_estimate.py uses.
+
 5. Route 2: the two-body image of PYP20's rewrite (lines 1701-1713), checked on PYP20's numbers.
+   (Not an independent computation of section 4: it uses the same s-loop integral and factor
+   2 * 4 pi. It checks the map's normalization and its ln q formula against printed numbers.)
    X = sum of the [(P1-P2).q]^2/q^2 coefficients ['H_L (line 443)', 'H_M^2ph (lines 1533-1545)'] = 4*ln2lam/3 - 4*lnA/3 - 4*lnq/3 - 62/45 - 4*log(2)/15
    s-loop integrals (d = 3): int (s.q)/(s^2 q^2) = -1/16 Q; with ln q: Q (-1/16 ln Q + 1/32)
    image of X (coefficient of pi q): 2*ln2lam/3 - 2*lnA/3 - 2*lnq/3 - 16/45 - 2*log(2)/15
@@ -40,6 +51,8 @@ PYP20 = arXiv:2004.12728v2 (heliuma7v13.tex), used for comparison only. Units al
    The dropped term (with the full V) has the rewrite's form, so its nuclear and e-e parts are
    the images of one coefficient Y: nuclear -Y = b3(P-012), so Y = -b3, e-e (1/2) Y pi q =
    16/15 - 4*log(2)/5 pi q; difference from section 4: 0
+   (zero by construction once Y = -b3: the same J3. Y = -b3 is a hand argument: the two
+   configurations give -b3 (grad2 V.grad1 F + grad1 V.grad2 F), the rewrite's form.)
 
 6. Effect on PYP20's final pi q coefficient and on eq:H7exch's 1/r^4 term:
    printed -8*ln2lam/15 + 8*lnA/15 + 8*lnq/15 - 161/225 + 4*log(2)/5
