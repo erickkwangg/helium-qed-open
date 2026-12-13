@@ -118,9 +118,9 @@ These points describe the result. None of them is a verdict under the plan, and 
 
 ## 5. Limits
 
-1. **R2's outcome label was visible before the blind run.** The git log at the start of the session showed R2's commit subjects, which name "outcome O3". No R2 number was seen.
+1. **R2's outcome label was visible before the blind run.** My first command of the session listed the 20 most recent commits (`git log --oneline`). Among them were R2's commit subjects, which name "outcome O3". No R2 number was seen.
 2. **The design numbers were known in advance.** The plan prints them, and so do A3's task notes and claim P-003, which CLAUDE.md requires every session to read. My code recomputes them independently, but the recomputation was not blind.
-3. **R2's journal entry was skipped on purpose.** CLAUDE.md asks for the last few entries. I read the last four, which quote no R2 number. The fifth from the end, R2's own, quotes its headline numbers, so I skipped it. R2's task notes, claim P-006 and `tests/test_r2_analysis.py` were not opened at any time. Nor was `r2_analysis.py`.
+3. **R2's journal entry was skipped on purpose.** CLAUDE.md asks for the last few entries. I read the last four, which quote no R2 number. The fifth from the end, R2's own, quotes its headline numbers, so I skipped it. R2's task notes, claim P-006, `tests/test_r2_analysis.py`, `RESULT.md`, `r2_analysis.py`, `a3_design.py` and its output were not opened at any time. After the blind commit, I opened only `r2_results.json` and `r2_analysis_output.txt`, for the comparison.
 4. **Shared inputs.** Both runs implement the same plan on the same S6-checked files, and both use mpmath. My checks against the LaTeX sources cover the plan's formulas. But neither run can catch a choice in the plan that is faithfully implemented and wrong, or a transcription error that S4 and S6 both missed.
 5. **Two code paths.** Mine solves each fit two ways. R2's method is unknown to me, because I did not read its code. The agreement to 25 digits shows that both implement the same arithmetic.
 

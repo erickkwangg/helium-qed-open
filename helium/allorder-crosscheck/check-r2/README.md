@@ -22,11 +22,11 @@ Run: `python3 helium/allorder-crosscheck/check-r2/r2c_check.py`, then `compare_w
 
 ## What the checker did not open, and what it knew
 
-Not opened before the blind stage was committed: `../analysis/`, `../RESULT.md`, `helium/approaches/a3_design.py` and its output, R2's task notes in `helium/TASKS.md`, claim P-006 in `CLAIMS.md`, `tests/test_r2_analysis.py`, and R2's journal entry.
+Not opened before the blind stage was committed: `../analysis/`, `../RESULT.md`, `helium/approaches/a3_design.py` and its output, R2's task notes in `helium/TASKS.md`, claim P-006 in `CLAIMS.md`, `tests/test_r2_analysis.py`, and R2's journal entry. After the blind commit, only `../analysis/r2_results.json` and `../analysis/r2_analysis_output.txt` were opened, for the comparison. None of the others was ever opened.
 
 Limits on blindness:
 
-1. **R2's outcome label was visible.** The git log shown at the start of the session, and the checker's own first `git log`, include R2's commit subjects "R2: RESULT.md (outcome O3, exploratory) …" and "R2 done: … outcome O3 …". So the checker knew R2's outcome label (O3), but none of R2's numbers.
+1. **R2's outcome label was visible.** The checker's first command of the session listed the 20 most recent commits (`git log --oneline`). They include R2's commit subjects "R2: RESULT.md (outcome O3, exploratory) …" and "R2 done: … outcome O3 …". So the checker knew R2's outcome label (O3), but none of R2's numbers.
 2. **The design numbers were known.** The plan prints them (section 8, V, U_min, the thresholds), and so do A3's task notes and claim P-003, which the checker read as CLAUDE.md requires. The checker recomputed them with its own code, but not blind.
 3. **R2's journal entry was skipped on purpose.** CLAUDE.md asks every session to read the last few journal entries. The checker read the last four (X1 three times, C0c), which quote no R2 number, and skipped the fifth from the end (R2's own), which the task says quotes R2's headline numbers.
 4. Both runs use the same S6-checked CSV files and the same plan, so a transcription error or a plan error would affect both alike.
