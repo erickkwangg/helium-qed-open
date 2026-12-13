@@ -3,10 +3,11 @@
 They check current conservation for the engine's vertices (k.j = [T, rho] = [H, rho]), that X1's
 vertex words equal the symmetrized current for transverse polarizations, the seagull Ward
 identity (and that half the seagull fails it), the one-photon identity between the longitudinal
-photon at order n and the scalar photon at order n + 2 (fast orders here; all orders in the
+photon at order n and the scalar photon at order n + 2 (fast orders here; n up to 3 in the
 committed-output test), that the identity check can fail (a wrong sign or a wrong order is
-caught), the scalar photon's three-body content at low orders, and that the committed output is
-what the script prints (a few minutes).
+caught), the scalar photon's three-body content at low orders, the same identity with the full
+resolvent on random matrices (all orders at once; numeric), and that the committed output is
+what the script prints (about 4 minutes).
 """
 
 import importlib.util
@@ -73,6 +74,35 @@ def test_three_body_content_low_orders():
         for m in (1, 2, 3):
             nw, allzero, s2 = scalar[(m, o)]
             assert nw > 0 and allzero and not s2
+
+
+def test_exact_resolvent_identity_random_matrices():
+    """The all-orders form of the one-photon identity, with the full resolvent (no expansion in
+    (H - E)/k), checked numerically on random matrices (an algebraic identity; floating point):
+    with L1 = [H, rho1], L2 = -[H, rho2] and G = 1/(E - H - k), for an eigenstate phi,
+    <L1 G L2>/k^2 (longitudinal, metric +1) - <rho1 G rho2> (scalar, metric -1)
+    = <rho1 rho2>/k - <rho1 (H - E) rho2>/k^2, for any k, rho1, rho2."""
+    import numpy as np
+
+    rng = np.random.default_rng(7)
+    n = 7
+    for trial in range(5):
+        a = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+        H = (a + a.conj().T) / 2
+        evals, evecs = np.linalg.eigh(H)
+        E, phi = evals[trial % n], evecs[:, trial % n]
+        r1 = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+        r2 = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+        L1 = H @ r1 - r1 @ H
+        L2 = -(H @ r2 - r2 @ H)
+        x = H - E * np.eye(n)
+        for k in (0.37, 1.9, 13.0):
+            G = np.linalg.inv((E - k) * np.eye(n) - H)
+            lhs = phi.conj() @ L1 @ G @ L2 @ phi / k**2 - phi.conj() @ r1 @ G @ r2 @ phi
+            rhs = phi.conj() @ r1 @ r2 @ phi / k - phi.conj() @ r1 @ x @ r2 @ phi / k**2
+            assert abs(lhs - rhs) < 1e-10 * (1 + abs(rhs))
+            # without the scalar photon the identity fails (the check can fail)
+            assert abs(phi.conj() @ L1 @ G @ L2 @ phi / k**2 - rhs) > 1e-6
 
 
 def test_committed_output(tmp_path):

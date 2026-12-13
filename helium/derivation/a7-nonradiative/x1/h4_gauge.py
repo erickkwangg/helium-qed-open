@@ -55,7 +55,7 @@ Coulomb gauge, V_ee in H during a transverse photon's flight, and the seagull cl
 longitudinal legs). Item 2 is the identity those cancellations need; the time-ordered sums
 themselves are not built here.
 
-Run:  python3 h4_gauge.py   (writes h4_gauge_output.txt; about 1-3 minutes)
+Run:  python3 h4_gauge.py   (writes h4_gauge_output.txt; about 4 minutes)
 """
 
 import importlib.util
@@ -183,7 +183,7 @@ _CACHE = {}
 
 
 def cf_cached(key, A, B, n, hs):
-    """cf(A, B, n, hs), computed once per key (the order-5 forms take about a minute)."""
+    """cf(A, B, n, hs), computed once per key (the order-5 forms take a few minutes)."""
     if key not in _CACHE:
         _CACHE[key] = cf(A, B, n, hs)
     return _CACHE[key]
