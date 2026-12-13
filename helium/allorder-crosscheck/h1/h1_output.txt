@@ -1,0 +1,405 @@
+H1: per-contribution analysis of the 1/Z^1 all-order comparison (exploratory, D-003)
+Plan: helium/allorder-crosscheck/h1/PLAN.md (commit a28b8e5). Units: G in m alpha^2 (Z alpha)^3;
+alpha^5/alpha^6 coefficients in the same units; alpha^7 quantities in m alpha^2 (Z alpha)^5.
+Groups: SE (Table 1), VP (Table 2), N = two-photon exchange (Table 3 via eq1), R = SE + VP, TOT.
+Every number is an estimate (published error estimates propagated); mpmath 50 digits.
+
+1. Checks of the split (PLAN.md section 2)
+  2^3S_1
+    a51 - 4 delta1/(3 pi)                                              1.57e-7
+    rounding allowance for a51 check                                   2.17e-7
+    a72 + delta1/pi (YPP22a eq6)                                       -4.48e-7
+    (4/3)(19/30) - (10/9 - 4/15)                                       -1.34e-51
+    427/96 - (139/32 + 5/48)                                           0.0
+    c81/delta1 - (427/96 - 2 ln2)/2                                    0.0
+    l0 - l0 from YPP19 A40 (density-weighted hydrogenic Bethe logs)    -3.75e-9
+    sum of split a51 - total                                           0.0
+    sum of split a50 - total                                           0.0
+    sum of split a60 - total                                           0.0
+    sum of split c72 - total                                           0.0
+    sum of split c71 - total                                           0.0
+    sum of split c81 - total                                           0.0
+    TOT c71 - YPP23 c1(7,1)                                            0.0
+  2^3P_0
+    a51 - 4 delta1/(3 pi)                                              -2.26e-8
+    rounding allowance for a51 check                                   2.17e-7
+    a72 + delta1/pi (YPP22a eq6)                                       -5.3e-8
+    (4/3)(19/30) - (10/9 - 4/15)                                       -1.34e-51
+    427/96 - (139/32 + 5/48)                                           0.0
+    c81/delta1 - (427/96 - 2 ln2)/2                                    0.0
+    l0 - l0 from YPP19 A40 (density-weighted hydrogenic Bethe logs)    2.29e-9
+    sum over J of (2J+1) fs5 (must be 0)                               -4.18e-52
+    sum of split a51 - total                                           0.0
+    sum of split a50 - total                                           0.0
+    sum of split a60 - total                                           0.0
+    sum of split c72 - total                                           0.0
+    sum of split c71 - total                                           0.0
+    sum of split c81 - total                                           0.0
+    TOT c71 - YPP23 c1(7,1)                                            0.0
+  2^3P_2
+    a51 - 4 delta1/(3 pi)                                              -2.26e-8
+    rounding allowance for a51 check                                   2.17e-7
+    a72 + delta1/pi (YPP22a eq6)                                       -5.3e-8
+    (4/3)(19/30) - (10/9 - 4/15)                                       -1.34e-51
+    427/96 - (139/32 + 5/48)                                           0.0
+    c81/delta1 - (427/96 - 2 ln2)/2                                    0.0
+    l0 - l0 from YPP19 A40 (density-weighted hydrogenic Bethe logs)    2.29e-9
+    sum over J of (2J+1) fs5 (must be 0)                               -4.18e-52
+    sum of split a51 - total                                           0.0
+    sum of split a50 - total                                           0.0
+    sum of split a60 - total                                           0.0
+    sum of split c72 - total                                           0.0
+    sum of split c71 - total                                           0.0
+    sum of split c81 - total                                           0.0
+    TOT c71 - YPP23 c1(7,1)                                            0.0
+
+2. Split coefficients per group (convention K0: c71_N = 0; P states P-N and P-R)
+  2^3S_1   fs5 = 0.0   fs6 = 0.0
+    [P-N] group         a51         a50       a60       c72       c71       c81
+    [P-N] SE    -0.0897564  +0.1780750  -0.62545  +0.06732  -0.49187  -0.32374
+    [P-N] VP    +0.0000000  +0.0179513  -0.02203  +0.00000  +0.00898  +0.00000
+    [P-N] N     +0.0000000  -0.0048788  -0.00392  +0.00000  +0.00000  +0.00000
+    [P-N] R     -0.0897564  +0.1960263  -0.64748  +0.06732  -0.48289  -0.32374
+    [P-N] TOT   -0.0897564  +0.1911475  -0.65140  +0.06732  -0.48289  -0.32374
+  2^3P_0   fs5 = 0.0343156   fs6 = -0.38354
+    [P-N] group         a51         a50       a60       c72       c71       c81
+    [P-N] SE    -0.0364788  +0.1085508  -0.25420  +0.02736  -0.37168  -0.13157
+    [P-N] VP    +0.0000000  +0.0072957  -0.00895  +0.00000  +0.00365  +0.00000
+    [P-N] N     +0.0000000  -0.0096363  -0.41645  +0.00000  +0.00000  +0.00000
+    [P-N] R     -0.0364788  +0.1158465  -0.26315  +0.02736  -0.36803  -0.13157
+    [P-N] TOT   -0.0364788  +0.1062102  -0.67960  +0.02736  -0.36803  -0.13157
+    [P-R] group         a51         a50       a60       c72       c71       c81
+    [P-R] SE    -0.0364788  +0.1085508  -0.63774  +0.02736  -0.37168  -0.13157
+    [P-R] VP    +0.0000000  +0.0072957  -0.00895  +0.00000  +0.00365  +0.00000
+    [P-R] N     +0.0000000  -0.0096363  -0.03291  +0.00000  +0.00000  +0.00000
+    [P-R] R     -0.0364788  +0.1158465  -0.64669  +0.02736  -0.36803  -0.13157
+    [P-R] TOT   -0.0364788  +0.1062102  -0.67960  +0.02736  -0.36803  -0.13157
+  2^3P_2   fs5 = -0.0124421   fs6 = 0.084356
+    [P-N] group         a51         a50       a60       c72       c71       c81
+    [P-N] SE    -0.0364788  +0.0617931  -0.25420  +0.02736  -0.25933  -0.13157
+    [P-N] VP    +0.0000000  +0.0072957  -0.00895  +0.00000  +0.00365  +0.00000
+    [P-N] N     +0.0000000  -0.0096363  +0.05145  +0.00000  +0.00000  +0.00000
+    [P-N] R     -0.0364788  +0.0690888  -0.26315  +0.02736  -0.25568  -0.13157
+    [P-N] TOT   -0.0364788  +0.0594525  -0.21170  +0.02736  -0.25568  -0.13157
+    [P-R] group         a51         a50       a60       c72       c71       c81
+    [P-R] SE    -0.0364788  +0.0617931  -0.16984  +0.02736  -0.25933  -0.13157
+    [P-R] VP    +0.0000000  +0.0072957  -0.00895  +0.00000  +0.00365  +0.00000
+    [P-R] N     +0.0000000  -0.0096363  -0.03291  +0.00000  +0.00000  +0.00000
+    [P-R] R     -0.0364788  +0.0690888  -0.17879  +0.02736  -0.25568  -0.13157
+    [P-R] TOT   -0.0364788  +0.0594525  -0.21170  +0.02736  -0.25568  -0.13157
+
+3. Lower-order tests per group. D = b0 - target. Primary: range A, F2 (D5; D6 for VP, TOT) or H2 (D6 for SE, N, R).
+   Rule R2: U = u_data + u_coef + 2|b0(primary) - b0(one degree lower)|.
+   Rule ALT: U = sqrt(sigma^2 + |b0(one degree higher) - b0(primary)|^2) + u_coef.
+  D5
+    2^3S_1 SE  target +0.17807  b0 +0.17316  D -0.00491  | R2: U +0.01611 agree      | ALT: U +0.00316 in between
+    2^3S_1 VP  target +0.01795  b0 +0.01779  D -0.00016  | R2: U +0.00295 agree      | ALT: U +0.00003 disagree
+    2^3S_1 N   target -0.00488  b0 -0.00476  D +0.00012  | R2: U +0.00223 agree      | ALT: U +0.00017 agree
+    2^3S_1 R   target +0.19603  b0 +0.19109  D -0.00493  | R2: U +0.01932 agree      | ALT: U +0.00302 in between
+    2^3S_1 TOT target +0.19115  b0 +0.18626  D -0.00489  | R2: U +0.01906 agree      | ALT: U +0.00317 in between
+    2^3P_0 SE  target +0.10855  b0 +0.10684  D -0.00171  | R2: U +0.00293 agree      | ALT: U +0.00131 in between
+    2^3P_0 VP  target +0.00730  b0 +0.00735  D +0.00006  | R2: U +0.00259 agree      | ALT: U +0.00016 agree
+    2^3P_0 N   target -0.00964  b0 -0.01194  D -0.00230  | R2: U +0.02054 agree      | ALT: U +0.00378 agree
+    2^3P_0 R   target +0.11585  b0 +0.11430  D -0.00154  | R2: U +0.00129 in between | ALT: U +0.00096 in between
+    2^3P_0 TOT target +0.10621  b0 +0.10237  D -0.00384  | R2: U +0.01839 agree      | ALT: U +0.00479 agree
+    2^3P_2 SE  target +0.06179  b0 +0.05932  D -0.00247  | R2: U +0.00727 agree      | ALT: U +0.00082 in between
+    2^3P_2 VP  target +0.00730  b0 +0.00719  D -0.00010  | R2: U +0.00076 agree      | ALT: U +0.00005 in between
+    2^3P_2 N   target -0.00964  b0 -0.00813  D +0.00151  | R2: U +0.00322 agree      | ALT: U +0.00022 disagree
+    2^3P_2 R   target +0.06909  b0 +0.06652  D -0.00257  | R2: U +0.00811 agree      | ALT: U +0.00084 disagree
+    2^3P_2 TOT target +0.05945  b0 +0.05827  D -0.00118  | R2: U +0.00719 agree      | ALT: U +0.00078 in between
+    all variants (D by range and form):
+      2^3S_1 SE  A-F1 -0.0129(0.000064)  A-F2 -0.0049(0.00018)  A-F3 -0.0018(0.00061)  B-F1 -0.0098(0.000088)  B-F2 -0.0033(0.00036)  B-F3 -0.0015(0.0013)  C-F1 -0.0067(0.00017)  C-F2 -0.0020(0.0011)  C-F3 -0.0009(0.0053)
+      2^3S_1 VP  A-F1 -0.0016(0.000012)  A-F2 -0.0002(0.00003)  A-F3 -0.0001(0.000084)  B-F1 -0.0012(0.000014)  B-F2 -0.0001(0.000044)  B-F3 -0.0001(0.00015)  C-F1 -0.0008(0.000019)  C-F2 -0.0001(0.000094)  C-F3 +0.0001(0.00057)
+      2^3S_1 N   A-F1 +0.0010(0.00016)  A-F2 +0.0001(0.00047)  A-F3 +0.0002(0.0014)  B-F1 +0.0006(0.00023)  B-F2 +0.0001(0.00083)  B-F3 +0.0003(0.0028)  C-F1 +0.0004(0.00045)  C-F2 +0.0003(0.0022)  C-F3 +0.0005(0.011)
+      2^3S_1 R   A-F1 -0.0145(0.000081)  A-F2 -0.0049(0.00022)  A-F3 -0.0019(0.00075)  B-F1 -0.0110(0.00011)  B-F2 -0.0034(0.00043)  B-F3 -0.0016(0.0015)  C-F1 -0.0076(0.0002)  C-F2 -0.0021(0.0012)  C-F3 -0.0009(0.006)
+      2^3S_1 TOT A-F1 -0.0141(0.00025)  A-F2 -0.0049(0.00071)  A-F3 -0.0017(0.0021)  B-F1 -0.0105(0.00034)  B-F2 -0.0032(0.0013)  B-F3 -0.0013(0.0044)  C-F1 -0.0070(0.00066)  C-F2 -0.0018(0.0035)  C-F3 -0.0005(0.017)
+      2^3P_0 SE  A-F1 -0.0003(0.000063)  A-F2 -0.0017(0.00015)  A-F3 -0.0004(0.00045)  B-F1 -0.0009(0.000082)  B-F2 -0.0011(0.00026)  B-F3 -0.0007(0.00095)  C-F1 -0.0010(0.00013)  C-F2 -0.0009(0.00081)  C-F3 -0.0008(0.0042)
+      2^3P_0 VP  A-F1 -0.0012(0.000012)  A-F2 +0.0001(0.00003)  A-F3 -0.0001(0.000084)  B-F1 -0.0008(0.000014)  B-F2 -0.0000(0.000044)  B-F3 -0.0000(0.00015)  C-F1 -0.0005(0.000019)  C-F2 -0.0000(0.000094)  C-F3 -0.0001(0.00057)
+      2^3P_0 N   A-F1 +0.0075(0.00026)  A-F2 -0.0023(0.00085)  A-F3 +0.0014(0.0022)  B-F1 +0.0031(0.00044)  B-F2 -0.0003(0.0015)  B-F3 +0.0014(0.0045)  C-F1 +0.0015(0.00085)  C-F2 +0.0008(0.004)  C-F3 +0.0011(0.021)
+      2^3P_0 R   A-F1 -0.0021(0.000078)  A-F2 -0.0015(0.00019)  A-F3 -0.0006(0.00056)  B-F1 -0.0019(0.000098)  B-F2 -0.0011(0.00031)  B-F3 -0.0007(0.0012)  C-F1 -0.0015(0.00015)  C-F2 -0.0009(0.0009)  C-F3 -0.0008(0.0048)
+      2^3P_0 TOT A-F1 +0.0048(0.00036)  A-F2 -0.0038(0.0011)  A-F3 +0.0009(0.0028)  B-F1 +0.0011(0.00055)  B-F2 -0.0014(0.0018)  B-F3 +0.0007(0.0057)  C-F1 +0.0000(0.001)  C-F2 -0.0002(0.0049)  C-F3 +0.0001(0.026)
+      2^3P_2 SE  A-F1 -0.0059(0.00014)  A-F2 -0.0025(0.00042)  A-F3 -0.0017(0.0011)  B-F1 -0.0046(0.0002)  B-F2 -0.0020(0.00067)  B-F3 -0.0015(0.0024)  C-F1 -0.0034(0.00032)  C-F2 -0.0018(0.0017)  C-F3 -0.0010(0.009)
+      2^3P_2 VP  A-F1 -0.0005(0.000012)  A-F2 -0.0001(0.00003)  A-F3 -0.0001(0.000084)  B-F1 -0.0004(0.000014)  B-F2 -0.0001(0.000044)  B-F3 +0.0000(0.00015)  C-F1 -0.0002(0.000019)  C-F2 -0.0000(0.000094)  C-F3 -0.0002(0.00057)
+      2^3P_2 N   A-F1 +0.0029(0.00014)  A-F2 +0.0015(0.00047)  A-F3 +0.0014(0.0013)  B-F1 +0.0022(0.00024)  B-F2 +0.0014(0.00089)  B-F3 +0.0013(0.0028)  C-F1 +0.0018(0.00051)  C-F2 +0.0014(0.0025)  C-F3 +0.0018(0.012)
+      2^3P_2 R   A-F1 -0.0064(0.00015)  A-F2 -0.0026(0.00045)  A-F3 -0.0017(0.0012)  B-F1 -0.0050(0.00021)  B-F2 -0.0021(0.00072)  B-F3 -0.0014(0.0026)  C-F1 -0.0037(0.00034)  C-F2 -0.0018(0.0018)  C-F3 -0.0012(0.0096)
+      2^3P_2 TOT A-F1 -0.0043(0.00032)  A-F2 -0.0012(0.00096)  A-F3 -0.0005(0.0027)  B-F1 -0.0030(0.00048)  B-F2 -0.0008(0.0017)  B-F3 -0.0001(0.0055)  C-F1 -0.0019(0.00085)  C-F2 -0.0003(0.0043)  C-F3 +0.0005(0.022)
+  D6
+    2^3S_1 [P-N] SE  target -0.62545  b0 -0.62148  D +0.00397  | R2: U +0.15522 agree      | ALT: U +0.00675 agree
+    2^3S_1 [P-N] VP  target -0.02203  b0 -0.02126  D +0.00077  | R2: U +0.00148 agree      | ALT: U +0.00064 in between
+    2^3S_1 [P-N] N   target -0.00392  b0 -0.00737  D -0.00346  | R2: U +0.03265 agree      | ALT: U +0.01064 agree
+    2^3S_1 [P-N] R   target -0.64748  b0 -0.64473  D +0.00275  | R2: U +0.14795 agree      | ALT: U +0.00807 agree
+    2^3S_1 [P-N] TOT target -0.65140  b0 -0.63640  D +0.01500  | R2: U +0.23157 agree      | ALT: U +0.00655 in between
+    2^3P_0 [P-N] SE  target -0.25420  b0 -0.29153  D -0.03734  | R2: U +0.07579 agree      | ALT: U +0.01442 in between
+    2^3P_0 [P-N] VP  target -0.00895  b0 -0.00816  D +0.00080  | R2: U +0.00284 agree      | ALT: U +0.00069 in between
+    2^3P_0 [P-N] N   target -0.41645  b0 -0.37508  D +0.04137  | R2: U +0.12734 agree      | ALT: U +0.02121 in between
+    2^3P_0 [P-N] R   target -0.26315  b0 -0.30280  D -0.03965  | R2: U +0.06650 agree      | ALT: U +0.01178 disagree
+    2^3P_0 [P-N] TOT target -0.67960  b0 -0.66699  D +0.01261  | R2: U +0.22945 agree      | ALT: U +0.00433 in between
+    2^3P_0 [P-R] SE  target -0.63774  b0 -0.29153  D +0.34621  | R2: U +0.07588 disagree   | ALT: U +0.01451 disagree
+    2^3P_0 [P-R] VP  target -0.00895  b0 -0.00816  D +0.00080  | R2: U +0.00284 agree      | ALT: U +0.00069 in between
+    2^3P_0 [P-R] N   target -0.03291  b0 -0.37508  D -0.34218  | R2: U +0.12734 in between | ALT: U +0.02121 disagree
+    2^3P_0 [P-R] R   target -0.64669  b0 -0.30280  D +0.34389  | R2: U +0.06659 disagree   | ALT: U +0.01187 disagree
+    2^3P_0 [P-R] TOT target -0.67960  b0 -0.66699  D +0.01261  | R2: U +0.22945 agree      | ALT: U +0.00433 in between
+    2^3P_2 [P-N] SE  target -0.25420  b0 -0.29266  D -0.03847  | R2: U +0.04616 agree      | ALT: U +0.01254 disagree
+    2^3P_2 [P-N] VP  target -0.00895  b0 -0.00878  D +0.00017  | R2: U +0.00034 agree      | ALT: U +0.00033 agree
+    2^3P_2 [P-N] N   target +0.05145  b0 +0.08615  D +0.03470  | R2: U +0.05877 agree      | ALT: U +0.02121 in between
+    2^3P_2 [P-N] R   target -0.26315  b0 -0.30290  D -0.03975  | R2: U +0.04485 agree      | ALT: U +0.01087 disagree
+    2^3P_2 [P-N] TOT target -0.21170  b0 -0.19925  D +0.01245  | R2: U +0.12036 agree      | ALT: U +0.00631 in between
+    2^3P_2 [P-R] SE  target -0.16984  b0 -0.29266  D -0.12282  | R2: U +0.04621 in between | ALT: U +0.01259 disagree
+    2^3P_2 [P-R] VP  target -0.00895  b0 -0.00878  D +0.00017  | R2: U +0.00034 agree      | ALT: U +0.00033 agree
+    2^3P_2 [P-R] N   target -0.03291  b0 +0.08615  D +0.11906  | R2: U +0.05877 in between | ALT: U +0.02121 disagree
+    2^3P_2 [P-R] R   target -0.17879  b0 -0.30290  D -0.12411  | R2: U +0.04490 in between | ALT: U +0.01092 disagree
+    2^3P_2 [P-R] TOT target -0.21170  b0 -0.19925  D +0.01245  | R2: U +0.12036 agree      | ALT: U +0.00631 in between
+    all variants (D by range and form):
+      2^3S_1 [P-N] SE  A-H1 -0.0680(0.0024)  A-H2 +0.0040(0.011)  A-H3 +0.0096(0.045)  B-H1 -0.0409(0.0052)  B-H2 +0.0024(0.027)  B-H3 +0.0165(0.14)  C-H1 -0.0178(0.021)  C-H2 +0.0090(0.15)  C-H3 +0.0058(1.2)
+      2^3S_1 [P-N] VP  A-F1 +0.0002(0.000095)  A-F2 +0.0008(0.00026)  A-F3 +0.0001(0.00071)  B-F1 +0.0004(0.00013)  B-F2 +0.0005(0.00042)  B-F3 +0.0002(0.0014)  C-F1 +0.0004(0.00021)  C-F2 +0.0004(0.001)  C-F3 +0.0011(0.0055)
+      2^3S_1 [P-N] N   A-H1 -0.0060(0.0062)  A-H2 -0.0035(0.027)  A-H3 +0.0009(0.1)  B-H1 -0.0049(0.013)  B-H2 -0.0001(0.067)  B-H3 +0.0073(0.3)  C-H1 -0.0016(0.043)  C-H2 +0.0107(0.34)  C-H3 -0.0029(2.4)
+      2^3S_1 [P-N] R   A-H1 -0.0640(0.003)  A-H2 +0.0028(0.014)  A-H3 +0.0093(0.054)  B-H1 -0.0387(0.0064)  B-H2 +0.0015(0.035)  B-H3 +0.0167(0.16)  C-H1 -0.0177(0.023)  C-H2 +0.0068(0.17)  C-H3 +0.0718(1.3)
+      2^3S_1 [P-N] TOT A-F1 +0.1280(0.0014)  A-F2 +0.0150(0.0054)  A-F3 +0.0088(0.017)  B-F1 +0.0775(0.0026)  B-F2 +0.0120(0.011)  B-F3 +0.0081(0.037)  C-F1 +0.0447(0.0064)  C-F2 +0.0108(0.036)  C-F3 +0.0131(0.18)
+      2^3P_0 [P-N] SE  A-H1 -0.0708(0.0023)  A-H2 -0.0373(0.0089)  A-H3 -0.0514(0.033)  B-H1 -0.0581(0.0042)  B-H2 -0.0463(0.021)  B-H3 -0.0638(0.1)  C-H1 -0.0543(0.016)  C-H2 -0.0564(0.12)  C-H3 -0.0050(1.0)
+      2^3P_0 [P-N] VP  A-F1 -0.0005(0.000095)  A-F2 +0.0008(0.00026)  A-F3 +0.0001(0.00071)  B-F1 -0.0000(0.00013)  B-F2 +0.0004(0.00042)  B-F3 +0.0006(0.0014)  C-F1 +0.0002(0.00021)  C-F2 +0.0004(0.001)  C-F3 +0.0001(0.0055)
+      2^3P_0 [P-N] N   A-H1 +0.0004(0.011)  A-H2 +0.0414(0.045)  A-H3 +0.0556(0.16)  B-H1 +0.0179(0.024)  B-H2 +0.0522(0.11)  B-H3 +0.0755(0.48)  C-H1 +0.0386(0.078)  C-H2 +0.0640(0.62)  C-H3 -0.0395(5.0)
+      2^3P_0 [P-N] R   A-H1 -0.0673(0.0028)  A-H2 -0.0396(0.011)  A-H3 -0.0508(0.041)  B-H1 -0.0570(0.0051)  B-H2 -0.0450(0.027)  B-H3 -0.0694(0.12)  C-H1 -0.0537(0.018)  C-H2 -0.0568(0.14)  C-H3 -0.0278(1.1)
+      2^3P_0 [P-N] TOT A-F1 +0.1231(0.0018)  A-F2 +0.0126(0.0082)  A-F3 +0.0093(0.024)  B-F1 +0.0719(0.0041)  B-F2 +0.0105(0.017)  B-F3 +0.0098(0.052)  C-F1 +0.0390(0.011)  C-F2 +0.0105(0.051)  C-F3 +0.0088(0.27)
+      2^3P_0 [P-R] SE  A-H1 +0.3128(0.0023)  A-H2 +0.3462(0.0089)  A-H3 +0.3321(0.033)  B-H1 +0.3254(0.0042)  B-H2 +0.3373(0.021)  B-H3 +0.3197(0.1)  C-H1 +0.3292(0.016)  C-H2 +0.3271(0.12)  C-H3 +0.3785(1.0)
+      2^3P_0 [P-R] VP  A-F1 -0.0005(0.000095)  A-F2 +0.0008(0.00026)  A-F3 +0.0001(0.00071)  B-F1 -0.0000(0.00013)  B-F2 +0.0004(0.00042)  B-F3 +0.0006(0.0014)  C-F1 +0.0002(0.00021)  C-F2 +0.0004(0.001)  C-F3 +0.0001(0.0055)
+      2^3P_0 [P-R] N   A-H1 -0.3832(0.011)  A-H2 -0.3422(0.045)  A-H3 -0.3279(0.16)  B-H1 -0.3657(0.024)  B-H2 -0.3313(0.11)  B-H3 -0.3081(0.48)  C-H1 -0.3450(0.078)  C-H2 -0.3196(0.62)  C-H3 -0.4230(5.0)
+      2^3P_0 [P-R] R   A-H1 +0.3162(0.0028)  A-H2 +0.3439(0.011)  A-H3 +0.3328(0.041)  B-H1 +0.3266(0.0051)  B-H2 +0.3385(0.027)  B-H3 +0.3141(0.12)  C-H1 +0.3299(0.018)  C-H2 +0.3268(0.14)  C-H3 +0.3558(1.1)
+      2^3P_0 [P-R] TOT A-F1 +0.1231(0.0018)  A-F2 +0.0126(0.0082)  A-F3 +0.0093(0.024)  B-F1 +0.0719(0.0041)  B-F2 +0.0105(0.017)  B-F3 +0.0098(0.052)  C-F1 +0.0390(0.011)  C-F2 +0.0105(0.051)  C-F3 +0.0088(0.27)
+      2^3P_2 [P-N] SE  A-H1 -0.0493(0.0057)  A-H2 -0.0385(0.025)  A-H3 -0.0479(0.087)  B-H1 -0.0450(0.011)  B-H2 -0.0434(0.056)  B-H3 -0.0697(0.24)  C-H1 -0.0475(0.034)  C-H2 -0.0486(0.25)  C-H3 -0.0026(2.1)
+      2^3P_2 [P-N] VP  A-F1 +0.0002(0.000095)  A-F2 +0.0002(0.00026)  A-F3 -0.0002(0.00071)  B-F1 +0.0002(0.00013)  B-F2 +0.0000(0.00042)  B-F3 +0.0004(0.0014)  C-F1 +0.0001(0.00021)  C-F2 +0.0003(0.001)  C-F3 -0.0014(0.0055)
+      2^3P_2 [P-N] N   A-H1 +0.0181(0.0059)  A-H2 +0.0347(0.025)  A-H3 +0.0535(0.095)  B-H1 +0.0259(0.014)  B-H2 +0.0462(0.065)  B-H3 +0.0774(0.29)  C-H1 +0.0405(0.048)  C-H2 +0.0798(0.35)  C-H3 -0.0373(3.0)
+      2^3P_2 [P-N] R   A-H1 -0.0489(0.0063)  A-H2 -0.0398(0.027)  A-H3 -0.0460(0.095)  B-H1 -0.0453(0.012)  B-H2 -0.0426(0.061)  B-H3 -0.0673(0.25)  C-H1 -0.0467(0.036)  C-H2 -0.0524(0.27)  C-H3 -0.0319(2.2)
+      2^3P_2 [P-N] TOT A-F1 +0.0689(0.0018)  A-F2 +0.0125(0.0074)  A-F3 +0.0067(0.023)  B-F1 +0.0427(0.0036)  B-F2 +0.0093(0.015)  B-F3 +0.0083(0.048)  C-F1 +0.0258(0.0089)  C-F2 +0.0089(0.045)  C-F3 +0.0151(0.22)
+      2^3P_2 [P-R] SE  A-H1 -0.1336(0.0057)  A-H2 -0.1228(0.025)  A-H3 -0.1323(0.087)  B-H1 -0.1294(0.011)  B-H2 -0.1277(0.056)  B-H3 -0.1541(0.24)  C-H1 -0.1319(0.034)  C-H2 -0.1330(0.25)  C-H3 -0.0870(2.1)
+      2^3P_2 [P-R] VP  A-F1 +0.0002(0.000095)  A-F2 +0.0002(0.00026)  A-F3 -0.0002(0.00071)  B-F1 +0.0002(0.00013)  B-F2 +0.0000(0.00042)  B-F3 +0.0004(0.0014)  C-F1 +0.0001(0.00021)  C-F2 +0.0003(0.001)  C-F3 -0.0014(0.0055)
+      2^3P_2 [P-R] N   A-H1 +0.1024(0.0059)  A-H2 +0.1191(0.025)  A-H3 +0.1379(0.095)  B-H1 +0.1103(0.014)  B-H2 +0.1305(0.065)  B-H3 +0.1618(0.29)  C-H1 +0.1248(0.048)  C-H2 +0.1642(0.35)  C-H3 +0.0471(3.0)
+      2^3P_2 [P-R] R   A-H1 -0.1332(0.0063)  A-H2 -0.1241(0.027)  A-H3 -0.1303(0.095)  B-H1 -0.1297(0.012)  B-H2 -0.1269(0.061)  B-H3 -0.1516(0.25)  C-H1 -0.1311(0.036)  C-H2 -0.1368(0.27)  C-H3 -0.1162(2.2)
+      2^3P_2 [P-R] TOT A-F1 +0.0689(0.0018)  A-F2 +0.0125(0.0074)  A-F3 +0.0067(0.023)  B-F1 +0.0427(0.0036)  B-F2 +0.0093(0.015)  B-F3 +0.0083(0.048)  C-F1 +0.0258(0.0089)  C-F2 +0.0089(0.045)  C-F3 +0.0151(0.22)
+
+4. alpha^7, total, every known coefficient fixed (CR0 = R2's G_nlog) and released (CR1: c1^(8,1); CR2: c1^(7,1))
+  2^3S_1: T = +2.778015 (u_T 0.0004)
+    A-CR1-F1  b0 +2.6058  D -0.1722  u_data 0.0625  sigma 0.0196  u_coef 0.0025  chi2/dof 0.77/9
+    A-CR1-F2  b0 +2.6794  D -0.0986  u_data 0.299  sigma 0.0963  u_coef 0.0073  chi2/dof 0.159/8
+    A-CR1-F3  b0 +2.8198  D +0.0418  u_data 1.26  sigma 0.407  u_coef 0.021  chi2/dof 0.0333/7
+    A-CR2-F1  b0 +2.0491  D -0.7289  u_data 0.135  sigma 0.0414  u_coef 0.0032  chi2/dof 0.0918/9
+    A-CR2-F2  b0 +2.0849  D -0.6931  u_data 0.845  sigma 0.273  u_coef 0.015  chi2/dof 0.0742/8
+    A-CR2-F3  b0 +1.8143  D -0.9637  u_data 4.01  sigma 1.3  u_coef 0.053  chi2/dof 0.0292/7
+    A-F1      b0 +2.4280  D -0.3500  u_data 0.00648  sigma 0.00222  u_coef 0.00074  chi2/dof 84.1/10
+    A-F2      b0 +2.5271  D -0.2509  u_data 0.0355  sigma 0.0112  u_coef 0.0017  chi2/dof 2.7/9
+    A-F3      b0 +2.5826  D -0.1954  u_data 0.119  sigma 0.0381  u_coef 0.0036  chi2/dof 0.376/8
+    A-F4      b0 +2.6537  D -0.1243  u_data 0.393  sigma 0.131  u_coef 0.0084  chi2/dof 0.053/7
+    A-G1      b0 +2.5715  D -0.2065  u_data 0.163  sigma 0.0523  u_coef 0.0042  chi2/dof 76.5/9
+    A-G2      b0 +2.4946  D -0.2835  u_data 0.0241  sigma 0.00772  u_coef 0.0014  chi2/dof 3.11/9
+    B-CR1-F1  b0 +2.6453  D -0.1327  u_data 0.159  sigma 0.0564  u_coef 0.0049  chi2/dof 0.126/6
+    B-CR1-F2  b0 +2.7375  D -0.0405  u_data 0.85  sigma 0.319  u_coef 0.017  chi2/dof 0.0396/5
+    B-CR1-F3  b0 +2.9831  D +0.2050  u_data 3.79  sigma 1.48  u_coef 0.046  chi2/dof 0.0109/4
+    B-CR2-F1  b0 +2.0422  D -0.7358  u_data 0.393  sigma 0.142  u_coef 0.0085  chi2/dof 0.0266/6
+    B-CR2-F2  b0 +2.0193  D -0.7587  u_data 2.59  sigma 0.988  u_coef 0.041  chi2/dof 0.026/5
+    B-CR2-F3  b0 +1.3355  D -1.4426  u_data 14.0  sigma 5.26  u_coef 0.13  chi2/dof 0.00853/4
+    B-F1      b0 +2.4752  D -0.3028  u_data 0.0176  sigma 0.00657  u_coef 0.0012  chi2/dof 9.35/7
+    B-F2      b0 +2.5659  D -0.2121  u_data 0.0888  sigma 0.0309  u_coef 0.0031  chi2/dof 0.332/6
+    B-F3      b0 +2.6272  D -0.1508  u_data 0.342  sigma 0.123  u_coef 0.0078  chi2/dof 0.0688/5
+    B-F4      b0 +2.7225  D -0.0556  u_data 1.17  sigma 0.442  u_coef 0.018  chi2/dof 0.0184/4
+    B-G1      b0 +2.7014  D -0.0766  u_data 0.205  sigma 0.0748  u_coef 0.0065  chi2/dof 0.144/6
+    B-G2      b0 +2.5130  D -0.2651  u_data 0.0405  sigma 0.0143  u_coef 0.002  chi2/dof 0.504/6
+    C-CR1-F1  b0 +2.7333  D -0.0447  u_data 0.719  sigma 0.312  u_coef 0.015  chi2/dof 0.0157/3
+    C-CR1-F2  b0 +3.0055  D +0.2275  u_data 5.45  sigma 2.61  u_coef 0.055  chi2/dof 0.00461/2
+    C-CR1-F3  b0 +3.9687  D +1.1907  u_data 40.8  sigma 18.9  u_coef 0.15  chi2/dof 0.00195/1
+    C-CR2-F1  b0 +1.9326  D -0.8454  u_data 2.05  sigma 0.902  u_coef 0.034  chi2/dof 0.00853/3
+    C-CR2-F2  b0 +1.3178  D -1.4602  u_data 18.5  sigma 9.17  u_coef 0.16  chi2/dof 0.00399/2
+    C-CR2-F3  b0 -1.8839  D -4.6619  u_data 160.0  sigma 74.2  u_coef 0.48  chi2/dof 0.0021/1
+    C-F1      b0 +2.5293  D -0.2488  u_data 0.0614  sigma 0.0267  u_coef 0.0027  chi2/dof 0.446/4
+    C-F2      b0 +2.6371  D -0.1409  u_data 0.388  sigma 0.168  u_coef 0.0092  chi2/dof 0.0247/3
+    C-F3      b0 +2.7655  D -0.0125  u_data 2.09  sigma 0.955  u_coef 0.025  chi2/dof 0.00603/2
+    C-F4      b0 +3.1127  D +0.3346  u_data 11.4  sigma 5.26  u_coef 0.06  chi2/dof 0.00152/1
+    C-G1      b0 +2.7124  D -0.0656  u_data 0.64  sigma 0.279  u_coef 0.014  chi2/dof 0.0125/3
+    C-G2      b0 +2.5075  D -0.2706  u_data 0.0932  sigma 0.0435  u_coef 0.0015  chi2/dof 0.0442/3
+    A-JF-F1   b0 +2.4279  D -0.3501  u_data 0.00641  sigma 0.00163  u_coef 0.00074  chi2/dof 159.0/19  [b0_R +2.0501, b0_N +0.3778, beta = c71_N -0.0951 (u_data 0.011, sigma 0.0025)]
+    A-JF-F2   b0 +2.5268  D -0.2512  u_data 0.0349  sigma 0.00821  u_coef 0.0017  chi2/dof 5.63/17  [b0_R +2.0215, b0_N +0.5053, beta = c71_N -0.1031 (u_data 0.055, sigma 0.013)]
+    A-JF-F3   b0 +2.5830  D -0.1951  u_data 0.118  sigma 0.0281  u_coef 0.0036  chi2/dof 0.893/15  [b0_R +1.8390, b0_N +0.7440, beta = c71_N -0.1307 (u_data 0.23, sigma 0.056)]
+    B-JF-F1   b0 +2.4751  D -0.3029  u_data 0.0173  sigma 0.00483  u_coef 0.0012  chi2/dof 17.2/13  [b0_R +2.0177, b0_N +0.4574, beta = c71_N -0.1027 (u_data 0.027, sigma 0.0074)]
+    B-JF-F2   b0 +2.5662  D -0.2118  u_data 0.0872  sigma 0.0229  u_coef 0.0031  chi2/dof 0.635/11  [b0_R +2.0162, b0_N +0.5500, beta = c71_N -0.1055 (u_data 0.15, sigma 0.043)]
+    B-JF-F3   b0 +2.6278  D -0.1502  u_data 0.337  sigma 0.0922  u_coef 0.008  chi2/dof 0.133/9  [b0_R +1.6991, b0_N +0.9287, beta = c71_N -0.1493 (u_data 0.78, sigma 0.22)]
+    C-JF-F1   b0 +2.5294  D -0.2486  u_data 0.0605  sigma 0.02  u_coef 0.0028  chi2/dof 0.825/7  [b0_R +1.9929, b0_N +0.5365, beta = c71_N -0.1083 (u_data 0.14, sigma 0.045)]
+    C-JF-F2   b0 +2.6363  D -0.1417  u_data 0.385  sigma 0.124  u_coef 0.0092  chi2/dof 0.055/5  [b0_R +1.9486, b0_N +0.6877, beta = c71_N -0.1177 (u_data 1.0, sigma 0.38)]
+    C-JF-F3   b0 +2.7637  D -0.0144  u_data 2.06  sigma 0.698  u_coef 0.025  chi2/dof 0.0108/3  [b0_R -0.2991, b0_N +3.0628, beta = c71_N -0.3983 (u_data 8.4, sigma 2.9)]
+  2^3P_0: T = +1.795124 (u_T 0.0004)
+    A-CR1-F1  b0 +1.6174  D -0.1777  u_data 0.0929  sigma 0.029  u_coef 0.0024  chi2/dof 0.59/9
+    A-CR1-F2  b0 +1.7161  D -0.0790  u_data 0.443  sigma 0.14  u_coef 0.0073  chi2/dof 0.0724/8
+    A-CR1-F3  b0 +1.8372  D +0.0421  u_data 1.72  sigma 0.579  u_coef 0.022  chi2/dof 0.0259/7
+    A-CR2-F1  b0 +1.1703  D -0.6249  u_data 0.198  sigma 0.061  u_coef 0.003  chi2/dof 0.0711/9
+    A-CR2-F2  b0 +1.0966  D -0.6985  u_data 1.2  sigma 0.385  u_coef 0.015  chi2/dof 0.0335/8
+    A-CR2-F3  b0 +0.9062  D -0.8890  u_data 5.43  sigma 1.81  u_coef 0.057  chi2/dof 0.022/7
+    A-F1      b0 +1.4746  D -0.3205  u_data 0.00787  sigma 0.00278  u_coef 0.00075  chi2/dof 25.1/10
+    A-F2      b0 +1.5530  D -0.2421  u_data 0.051  sigma 0.0164  u_coef 0.0016  chi2/dof 1.44/9
+    A-F3      b0 +1.6146  D -0.1805  u_data 0.18  sigma 0.0571  u_coef 0.0036  chi2/dof 0.175/8
+    A-F4      b0 +1.6824  D -0.1127  u_data 0.58  sigma 0.194  u_coef 0.009  chi2/dof 0.0411/7
+    A-G1      b0 +1.4940  D -0.3012  u_data 0.22  sigma 0.0719  u_coef 0.0028  chi2/dof 25.0/9
+    A-G2      b0 +1.5282  D -0.2669  u_data 0.0355  sigma 0.0114  u_coef 0.0013  chi2/dof 1.58/9
+    B-CR1-F1  b0 +1.6616  D -0.1335  u_data 0.259  sigma 0.088  u_coef 0.0051  chi2/dof 0.127/6
+    B-CR1-F2  b0 +1.8152  D +0.0201  u_data 1.25  sigma 0.463  u_coef 0.018  chi2/dof 0.0132/5
+    B-CR1-F3  b0 +1.8863  D +0.0912  u_data 5.23  sigma 2.05  u_coef 0.049  chi2/dof 0.012/4
+    B-CR2-F1  b0 +1.1443  D -0.6508  u_data 0.612  sigma 0.216  u_coef 0.0089  chi2/dof 0.0392/6
+    B-CR2-F2  b0 +0.9124  D -0.8828  u_data 3.66  sigma 1.4  u_coef 0.044  chi2/dof 0.0112/5
+    B-CR2-F3  b0 +0.9083  D -0.8869  u_data 18.4  sigma 7.24  u_coef 0.14  chi2/dof 0.0112/4
+    B-F1      b0 +1.5138  D -0.2813  u_data 0.0269  sigma 0.01  u_coef 0.0012  chi2/dof 2.99/7
+    B-F2      b0 +1.5928  D -0.2024  u_data 0.144  sigma 0.0487  u_coef 0.0032  chi2/dof 0.247/6
+    B-F3      b0 +1.6774  D -0.1177  u_data 0.508  sigma 0.185  u_coef 0.0086  chi2/dof 0.0225/5
+    B-F4      b0 +1.7312  D -0.0639  u_data 1.59  sigma 0.622  u_coef 0.02  chi2/dof 0.0143/4
+    B-G1      b0 +1.7182  D -0.0769  u_data 0.337  sigma 0.119  u_coef 0.007  chi2/dof 0.018/6
+    B-G2      b0 +1.5485  D -0.2466  u_data 0.0669  sigma 0.0235  u_coef 0.0021  chi2/dof 0.329/6
+    C-CR1-F1  b0 +1.7736  D -0.0216  u_data 1.04  sigma 0.47  u_coef 0.017  chi2/dof 0.00615/3
+    C-CR1-F2  b0 +1.9444  D +0.1493  u_data 7.71  sigma 3.66  u_coef 0.059  chi2/dof 0.00393/2
+    C-CR1-F3  b0 +0.9596  D -0.8355  u_data 63.9  sigma 30.4  u_coef 0.16  chi2/dof 0.00287/1
+    C-CR2-F1  b0 +0.9734  D -0.8217  u_data 2.91  sigma 1.35  u_coef 0.038  chi2/dof 0.00443/3
+    C-CR2-F2  b0 +0.7418  D -1.0533  u_data 28.0  sigma 13.0  u_coef 0.16  chi2/dof 0.00411/2
+    C-CR2-F3  b0 +4.8882  D +3.0931  u_data 252.0  sigma 122.0  u_coef 0.49  chi2/dof 0.00294/1
+    C-F1      b0 +1.5686  D -0.2266  u_data 0.111  sigma 0.0463  u_coef 0.0031  chi2/dof 0.198/4
+    C-F2      b0 +1.6780  D -0.1171  u_data 0.572  sigma 0.256  u_coef 0.01  chi2/dof 0.00926/3
+    C-F3      b0 +1.7767  D -0.0184  u_data 2.69  sigma 1.34  u_coef 0.027  chi2/dof 0.00359/2
+    C-F4      b0 +1.5292  D -0.2659  u_data 17.7  sigma 8.2  u_coef 0.061  chi2/dof 0.00265/1
+    C-G1      b0 +1.7511  D -0.0440  u_data 0.917  sigma 0.418  u_coef 0.016  chi2/dof 0.00506/3
+    C-G2      b0 +1.5442  D -0.2509  u_data 0.156  sigma 0.0736  u_coef 0.0015  chi2/dof 0.0172/3
+    A-JF-F1   b0 +1.4751  D -0.3201  u_data 0.00768  sigma 0.00213  u_coef 0.00074  chi2/dof 140.0/19  [b0_R +1.4733, b0_N +0.0018, beta = c71_N +0.0233 (u_data 0.011, sigma 0.0027)]
+    A-JF-F2   b0 +1.5542  D -0.2409  u_data 0.0504  sigma 0.0128  u_coef 0.0016  chi2/dof 15.5/17  [b0_R +2.2690, b0_N -0.7148, beta = c71_N +0.1490 (u_data 0.047, sigma 0.013)]
+    A-JF-F3   b0 +1.6153  D -0.1798  u_data 0.179  sigma 0.0458  u_coef 0.0035  chi2/dof 2.14/15  [b0_R +3.4646, b0_N -1.8493, beta = c71_N +0.3167 (u_data 0.18, sigma 0.049)]
+    B-JF-F1   b0 +1.5135  D -0.2816  u_data 0.0263  sigma 0.00799  u_coef 0.0012  chi2/dof 25.9/13  [b0_R +1.7982, b0_N -0.2846, beta = c71_N +0.0810 (u_data 0.024, sigma 0.0072)]
+    B-JF-F2   b0 +1.5909  D -0.2042  u_data 0.142  sigma 0.0397  u_coef 0.0031  chi2/dof 2.74/11  [b0_R +2.9282, b0_N -1.3372, beta = c71_N +0.2468 (u_data 0.11, sigma 0.037)]
+    B-JF-F3   b0 +1.6777  D -0.1174  u_data 0.506  sigma 0.155  u_coef 0.0084  chi2/dof 0.081/9  [b0_R +5.1575, b0_N -3.4798, beta = c71_N +0.5415 (u_data 0.6, sigma 0.19)]
+    C-JF-F1   b0 +1.5693  D -0.2258  u_data 0.11  sigma 0.0388  u_coef 0.003  chi2/dof 1.11/7  [b0_R +2.5447, b0_N -0.9753, beta = c71_N +0.2008 (u_data 0.1, sigma 0.038)]
+    C-JF-F2   b0 +1.6777  D -0.1174  u_data 0.569  sigma 0.215  u_coef 0.01  chi2/dof 0.0295/5  [b0_R +4.7240, b0_N -3.0462, beta = c71_N +0.4934 (u_data 0.79, sigma 0.32)]
+    C-JF-F3   b0 +1.7747  D -0.0204  u_data 2.73  sigma 1.11  u_coef 0.027  chi2/dof 0.0185/3  [b0_R +5.9422, b0_N -4.1675, beta = c71_N +0.6420 (u_data 6.3, sigma 2.4)]
+  2^3P_2: T = +1.457724 (u_T 0.001)
+    A-CR1-F1  b0 +1.2921  D -0.1656  u_data 0.0857  sigma 0.027  u_coef 0.0026  chi2/dof 0.236/9
+    A-CR1-F2  b0 +1.3442  D -0.1135  u_data 0.42  sigma 0.136  u_coef 0.0079  chi2/dof 0.0839/8
+    A-CR1-F3  b0 +1.4701  D +0.0124  u_data 1.65  sigma 0.543  u_coef 0.023  chi2/dof 0.0265/7
+    A-CR2-F1  b0 +0.8299  D -0.6279  u_data 0.185  sigma 0.0565  u_coef 0.0033  chi2/dof 0.0703/9
+    A-CR2-F2  b0 +0.8872  D -0.5706  u_data 1.18  sigma 0.383  u_coef 0.017  chi2/dof 0.0475/8
+    A-CR2-F3  b0 +0.6167  D -0.8410  u_data 5.21  sigma 1.73  u_coef 0.059  chi2/dof 0.0218/7
+    A-F1      b0 +1.1435  D -0.3143  u_data 0.00873  sigma 0.00292  u_coef 0.00078  chi2/dof 30.9/10
+    A-F2      b0 +1.2270  D -0.2307  u_data 0.0487  sigma 0.0155  u_coef 0.0018  chi2/dof 0.836/9
+    A-F3      b0 +1.2695  D -0.1882  u_data 0.169  sigma 0.0542  u_coef 0.0039  chi2/dof 0.164/8
+    A-F4      b0 +1.3291  D -0.1287  u_data 0.528  sigma 0.178  u_coef 0.0092  chi2/dof 0.0415/7
+    A-G1      b0 +1.2568  D -0.2009  u_data 0.231  sigma 0.0742  u_coef 0.0045  chi2/dof 28.6/9
+    A-G2      b0 +1.1999  D -0.2578  u_data 0.0331  sigma 0.0107  u_coef 0.0014  chi2/dof 0.979/9
+    B-CR1-F1  b0 +1.3157  D -0.1420  u_data 0.227  sigma 0.08  u_coef 0.0052  chi2/dof 0.102/6
+    B-CR1-F2  b0 +1.4378  D -0.0200  u_data 1.1  sigma 0.421  u_coef 0.018  chi2/dof 0.0151/5
+    B-CR1-F3  b0 +1.5713  D +0.1136  u_data 4.96  sigma 1.94  u_coef 0.051  chi2/dof 0.0101/4
+    B-CR2-F1  b0 +0.8487  D -0.6090  u_data 0.558  sigma 0.2  u_coef 0.0093  chi2/dof 0.0283/6
+    B-CR2-F2  b0 +0.6774  D -0.7803  u_data 3.38  sigma 1.3  u_coef 0.044  chi2/dof 0.0105/5
+    B-CR2-F3  b0 +0.4012  D -1.0565  u_data 18.2  sigma 6.87  u_coef 0.14  chi2/dof 0.00881/4
+    B-F1      b0 +1.1840  D -0.2737  u_data 0.0243  sigma 0.00911  u_coef 0.0013  chi2/dof 2.85/7
+    B-F2      b0 +1.2540  D -0.2038  u_data 0.128  sigma 0.044  u_coef 0.0033  chi2/dof 0.208/6
+    B-F3      b0 +1.3218  D -0.1359  u_data 0.453  sigma 0.165  u_coef 0.0085  chi2/dof 0.0268/5
+    B-F4      b0 +1.3856  D -0.0722  u_data 1.49  sigma 0.583  u_coef 0.02  chi2/dof 0.0138/4
+    B-G1      b0 +1.3600  D -0.0977  u_data 0.289  sigma 0.105  u_coef 0.007  chi2/dof 0.0227/6
+    B-G2      b0 +1.2130  D -0.2447  u_data 0.0584  sigma 0.0203  u_coef 0.0021  chi2/dof 0.286/6
+    C-CR1-F1  b0 +1.3979  D -0.0599  u_data 0.927  sigma 0.413  u_coef 0.017  chi2/dof 0.0154/3
+    C-CR1-F2  b0 +1.7648  D +0.3070  u_data 6.17  sigma 3.13  u_coef 0.058  chi2/dof 0.00136/2
+    C-CR1-F3  b0 +1.1753  D -0.2824  u_data 55.1  sigma 25.9  u_coef 0.15  chi2/dof 0.000832/1
+    C-CR2-F1  b0 +0.7333  D -0.7244  u_data 2.59  sigma 1.19  u_coef 0.038  chi2/dof 0.00975/3
+    C-CR2-F2  b0 -0.2591  D -1.7168  u_data 22.4  sigma 11.1  u_coef 0.16  chi2/dof 0.00163/2
+    C-CR2-F3  b0 +2.6239  D +1.1661  u_data 217.0  sigma 104.0  u_coef 0.48  chi2/dof 0.00085/1
+    C-F1      b0 +1.2289  D -0.2289  u_data 0.0867  sigma 0.0369  u_coef 0.0029  chi2/dof 0.184/4
+    C-F2      b0 +1.3179  D -0.1398  u_data 0.509  sigma 0.224  u_coef 0.01  chi2/dof 0.0219/3
+    C-F3      b0 +1.4811  D +0.0234  u_data 2.35  sigma 1.15  u_coef 0.027  chi2/dof 0.000972/2
+    C-F4      b0 +1.3848  D -0.0729  u_data 15.2  sigma 6.98  u_coef 0.06  chi2/dof 0.000776/1
+    C-G1      b0 +1.3804  D -0.0773  u_data 0.819  sigma 0.368  u_coef 0.015  chi2/dof 0.0127/3
+    C-G2      b0 +1.2100  D -0.2478  u_data 0.133  sigma 0.0612  u_coef 0.0014  chi2/dof 0.0348/3
+    A-JF-F1   b0 +1.1449  D -0.3128  u_data 0.00867  sigma 0.00216  u_coef 0.00079  chi2/dof 74.5/19  [b0_R +1.3264, b0_N -0.1815, beta = c71_N +0.0257 (u_data 0.018, sigma 0.0039)]
+    A-JF-F2   b0 +1.2300  D -0.2277  u_data 0.0474  sigma 0.0111  u_coef 0.0018  chi2/dof 5.1/17  [b0_R +2.0825, b0_N -0.8525, beta = c71_N +0.1402 (u_data 0.088, sigma 0.02)]
+    A-JF-F3   b0 +1.2730  D -0.1848  u_data 0.169  sigma 0.0396  u_coef 0.0039  chi2/dof 0.862/15  [b0_R +3.2661, b0_N -1.9932, beta = c71_N +0.3052 (u_data 0.35, sigma 0.084)]
+    B-JF-F1   b0 +1.1855  D -0.2722  u_data 0.0236  sigma 0.00644  u_coef 0.0013  chi2/dof 9.86/13  [b0_R +1.6422, b0_N -0.4566, beta = c71_N +0.0790 (u_data 0.049, sigma 0.012)]
+    B-JF-F2   b0 +1.2563  D -0.2014  u_data 0.127  sigma 0.0316  u_coef 0.0033  chi2/dof 1.13/11  [b0_R +2.7645, b0_N -1.5082, beta = c71_N +0.2407 (u_data 0.26, sigma 0.067)]
+    B-JF-F3   b0 +1.3253  D -0.1324  u_data 0.446  sigma 0.118  u_coef 0.0085  chi2/dof 0.103/9  [b0_R +4.9810, b0_N -3.6557, beta = c71_N +0.5314 (u_data 1.2, sigma 0.32)]
+    C-JF-F1   b0 +1.2291  D -0.2286  u_data 0.0864  sigma 0.0264  u_coef 0.0029  chi2/dof 0.684/7  [b0_R +2.3714, b0_N -1.1423, beta = c71_N +0.1945 (u_data 0.2, sigma 0.064)]
+    C-JF-F2   b0 +1.3176  D -0.1401  u_data 0.509  sigma 0.161  u_coef 0.01  chi2/dof 0.0438/5  [b0_R +4.7252, b0_N -3.4076, beta = c71_N +0.5083 (u_data 1.4, sigma 0.51)]
+    C-JF-F3   b0 +1.4820  D +0.0242  u_data 2.36  sigma 0.824  u_coef 0.027  chi2/dof 0.00238/3  [b0_R +5.0347, b0_N -3.5527, beta = c71_N +0.5392 (u_data 12.0, sigma 4.3)]
+  Released coefficients: fitted extra term (CR1: extra x L coefficient on top of c1^(8,1); CR2: extra L
+  coefficient on top of c1^(7,1)), with u_data (linear) and sigma (quadrature)
+  2^3S_1: A-CR1-F1 -0.373 (0.13, 0.041)  A-CR1-F2 -0.729 (1.4, 0.46)  A-CR1-F3 -1.822 (9.7, 3.1)  A-CR2-F1 +0.077 (0.027, 0.0084)  A-CR2-F2 +0.072 (0.14, 0.044)  A-CR2-F3 +0.110 (0.57, 0.19)  B-CR1-F1 -0.485 (0.44, 0.16)  B-CR1-F2 -1.059 (5.1, 2.0)  B-CR1-F3 -3.503 (38.0, 15.0)  B-CR2-F1 +0.079 (0.071, 0.026)  B-CR2-F2 +0.082 (0.39, 0.15)  B-CR2-F3 +0.173 (1.9, 0.71)
+  2^3P_0: A-CR1-F1 -0.292 (0.19, 0.059)  A-CR1-F2 -0.753 (2.0, 0.64)  A-CR1-F3 -1.679 (13.0, 4.3)  A-CR2-F1 +0.063 (0.041, 0.013)  A-CR2-F2 +0.075 (0.2, 0.063)  A-CR2-F3 +0.102 (0.78, 0.26)  B-CR1-F1 -0.411 (0.7, 0.24)  B-CR1-F2 -1.355 (7.5, 2.8)  B-CR1-F3 -2.066 (52.0, 20.0)  B-CR2-F1 +0.068 (0.11, 0.039)  B-CR2-F2 +0.102 (0.55, 0.21)  B-CR2-F3 +0.103 (2.5, 0.97)
+  2^3P_2: A-CR1-F1 -0.309 (0.18, 0.056)  A-CR1-F2 -0.561 (2.0, 0.65)  A-CR1-F3 -1.547 (13.0, 4.2)  A-CR2-F1 +0.064 (0.038, 0.012)  A-CR2-F2 +0.055 (0.19, 0.062)  A-CR2-F3 +0.094 (0.74, 0.25)  B-CR1-F1 -0.376 (0.63, 0.23)  B-CR1-F2 -1.139 (6.7, 2.6)  B-CR1-F3 -2.482 (50.0, 19.0)  B-CR2-F1 +0.061 (0.1, 0.036)  B-CR2-F2 +0.086 (0.5, 0.19)  B-CR2-F3 +0.123 (2.4, 0.92)
+
+5. alpha^7 verdicts (primary range A). D, U and verdict under rule R2 and rule ALT
+  F2
+    2^3S_1: D -0.2509 | R2: u_data 0.0355 u_coef 0.0017 u_model 0.198 U +0.2359 in between | ALT: sigma 0.0112 u_model 0.0555 U +0.0587 disagree
+    2^3P_0: D -0.2421 | R2: u_data 0.051 u_coef 0.0016 u_model 0.157 U +0.2098 in between | ALT: sigma 0.0164 u_model 0.0615 U +0.0657 disagree
+    2^3P_2: D -0.2307 | R2: u_data 0.0487 u_coef 0.0018 u_model 0.167 U +0.2185 in between | ALT: sigma 0.0155 u_model 0.0425 U +0.0480 disagree
+    joint (R2): mean D -0.2412  mean U +0.2214  verdict in between
+    joint (ALT): mean D -0.2412  mean U +0.0575  verdict disagree
+  CR1-F2
+    2^3S_1: D -0.0986 | R2: u_data 0.299 u_coef 0.0073 u_model 0.147 U +0.4538 agree      | ALT: sigma 0.0963 u_model 0.14 U +0.1779 agree
+    2^3P_0: D -0.0790 | R2: u_data 0.443 u_coef 0.0073 u_model 0.197 U +0.6484 agree      | ALT: sigma 0.14 u_model 0.121 U +0.1931 agree
+    2^3P_2: D -0.1135 | R2: u_data 0.42 u_coef 0.0079 u_model 0.104 U +0.5330 agree      | ALT: sigma 0.136 u_model 0.126 U +0.1942 agree
+    joint (R2): mean D -0.0971  mean U +0.5451  verdict agree
+    joint (ALT): mean D -0.0971  mean U +0.1884  verdict agree
+  CR2-F2
+    2^3S_1: D -0.6931 | R2: u_data 0.845 u_coef 0.015 u_model 0.0716 U +0.9321 agree      | ALT: sigma 0.273 u_model 0.271 U +0.4001 in between
+    2^3P_0: D -0.6985 | R2: u_data 1.2 u_coef 0.015 u_model 0.147 U +1.3648 agree      | ALT: sigma 0.385 u_model 0.19 U +0.4450 in between
+    2^3P_2: D -0.5706 | R2: u_data 1.18 u_coef 0.017 u_model 0.115 U +1.3080 agree      | ALT: sigma 0.383 u_model 0.27 U +0.4866 in between
+    joint (R2): mean D -0.6541  mean U +1.2016  verdict agree
+    joint (ALT): mean D -0.6541  mean U +0.4439  verdict in between
+  JF-F2
+    2^3S_1: D -0.2512 | R2: u_data 0.0349 u_coef 0.0017 u_model 0.198 U +0.2348 in between | ALT: sigma 0.00821 u_model 0.0562 U +0.0589 disagree
+    2^3P_0: D -0.2409 | R2: u_data 0.0504 u_coef 0.0016 u_model 0.158 U +0.2106 in between | ALT: sigma 0.0128 u_model 0.0611 U +0.0644 disagree
+    2^3P_2: D -0.2277 | R2: u_data 0.0474 u_coef 0.0018 u_model 0.17 U +0.2204 in between | ALT: sigma 0.0111 u_model 0.043 U +0.0472 disagree
+    joint (R2): mean D -0.2400  mean U +0.2219  verdict in between
+    joint (ALT): mean D -0.2400  mean U +0.0568  verdict disagree
+
+6. Decomposition of the total fit's b0 (same weights as the total fit) into groups; K0 (c71_N = 0)
+   d/dc71_N: change of b0_N per unit c71_N (b0_R changes by the opposite amount; the total is unchanged).
+   d/dfs6: change of b0_N if fs6 is moved from N to SE (P states).
+  2^3S_1 [P-N] A-F1: SE +2.4684 VP +0.0472 N -0.0875 | R +2.5155 TOT +2.4280 | d/dc71_N -4.895 d/dfs6 +8.652
+  2^3S_1 [P-N] A-F2: SE +2.6031 VP +0.0543 N -0.1302 | R +2.6573 TOT +2.5271 | d/dc71_N -6.172 d/dfs6 +14.995
+  2^3S_1 [P-N] A-F3: SE +2.6950 VP +0.0543 N -0.1667 | R +2.7493 TOT +2.5826 | d/dc71_N -6.972 d/dfs6 +21.336
+    [P-N] step F2-F1: TOT +0.0991 = R +0.1418 (SE +0.1347, VP +0.0071) + N -0.0427;  d(step_N)/dc71_N -1.277  d(step_N)/dfs6 +6.342
+    [P-N] step F3-F2: TOT +0.0555 = R +0.0920 (SE +0.0920, VP +0.0000) + N -0.0365;  d(step_N)/dc71_N -0.800  d(step_N)/dfs6 +6.341
+  2^3P_0 [P-N] A-F1: SE +1.3266 VP +0.0327 N +0.1153 | R +1.3593 TOT +1.4746 | d/dc71_N -4.839 d/dfs6 +8.375
+  2^3P_0 [P-N] A-F2: SE +1.3176 VP +0.0407 N +0.1947 | R +1.3583 TOT +1.5530 | d/dc71_N -6.096 d/dfs6 +14.408
+  2^3P_0 [P-N] A-F3: SE +1.2258 VP +0.0400 N +0.3487 | R +1.2658 TOT +1.6146 | d/dc71_N -6.937 d/dfs6 +20.982
+  2^3P_0 [P-R] A-F1: SE +4.5389 VP +0.0327 N -3.0970 | R +4.5717 TOT +1.4746 | d/dc71_N -4.839 d/dfs6 +8.375
+  2^3P_0 [P-R] A-F2: SE +6.8439 VP +0.0407 N -5.3315 | R +6.8845 TOT +1.5530 | d/dc71_N -6.096 d/dfs6 +14.408
+  2^3P_0 [P-R] A-F3: SE +9.2732 VP +0.0400 N -7.6986 | R +9.3132 TOT +1.6146 | d/dc71_N -6.937 d/dfs6 +20.982
+    [P-N] step F2-F1: TOT +0.0784 = R -0.0010 (SE -0.0090, VP +0.0079) + N +0.0794;  d(step_N)/dc71_N -1.256  d(step_N)/dfs6 +6.033
+    [P-N] step F3-F2: TOT +0.0615 = R -0.0925 (SE -0.0918, VP -0.0007) + N +0.1540;  d(step_N)/dc71_N -0.841  d(step_N)/dfs6 +6.573
+    [P-R] step F2-F1: TOT +0.0784 = R +2.3129 (SE +2.3049, VP +0.0079) + N -2.2345;  d(step_N)/dc71_N -1.256  d(step_N)/dfs6 +6.033
+    [P-R] step F3-F2: TOT +0.0615 = R +2.4287 (SE +2.4294, VP -0.0007) + N -2.3672;  d(step_N)/dc71_N -0.841  d(step_N)/dfs6 +6.573
+  2^3P_2 [P-N] A-F1: SE +1.1840 VP +0.0138 N -0.0544 | R +1.1978 TOT +1.1435 | d/dc71_N -4.879 d/dfs6 +8.577
+  2^3P_2 [P-N] A-F2: SE +1.1984 VP +0.0164 N +0.0121 | R +1.2149 TOT +1.2270 | d/dc71_N -6.172 d/dfs6 +14.990
+  2^3P_2 [P-N] A-F3: SE +1.1182 VP +0.0127 N +0.1386 | R +1.1309 TOT +1.2695 | d/dc71_N -6.982 d/dfs6 +21.469
+  2^3P_2 [P-R] A-F1: SE +0.4605 VP +0.0138 N +0.6692 | R +0.4743 TOT +1.1435 | d/dc71_N -4.879 d/dfs6 +8.577
+  2^3P_2 [P-R] A-F2: SE -0.0660 VP +0.0164 N +1.2766 | R -0.0496 TOT +1.2270 | d/dc71_N -6.172 d/dfs6 +14.990
+  2^3P_2 [P-R] A-F3: SE -0.6928 VP +0.0127 N +1.9496 | R -0.6801 TOT +1.2695 | d/dc71_N -6.982 d/dfs6 +21.469
+    [P-N] step F2-F1: TOT +0.0835 = R +0.0171 (SE +0.0144, VP +0.0026) + N +0.0665;  d(step_N)/dc71_N -1.293  d(step_N)/dfs6 +6.412
+    [P-N] step F3-F2: TOT +0.0425 = R -0.0839 (SE -0.0802, VP -0.0037) + N +0.1264;  d(step_N)/dc71_N -0.810  d(step_N)/dfs6 +6.480
+    [P-R] step F2-F1: TOT +0.0835 = R -0.5239 (SE -0.5265, VP +0.0026) + N +0.6074;  d(step_N)/dc71_N -1.293  d(step_N)/dfs6 +6.412
+    [P-R] step F3-F2: TOT +0.0425 = R -0.6305 (SE -0.6268, VP -0.0037) + N +0.6730;  d(step_N)/dc71_N -0.810  d(step_N)/dfs6 +6.480
+
+7. Own-weight fits per group (secondary; K0, P-N): b0 (u_data) for A-F1, A-F2, A-F3
+  2^3S_1 SE A-F1 +2.4664 (0.00149) chi2 2230.0  A-F2 +2.6019 (0.00943) chi2 104.0  A-F3 +2.6928 (0.0297) chi2 9.17
+  2^3S_1 VP A-F1 +0.0485 (0.000624) chi2 95.5  A-F2 +0.0544 (0.00211) chi2 2.1  A-F3 +0.0552 (0.00605) chi2 1.94
+  2^3S_1 R  A-F1 +2.5180 (0.00223) chi2 1560.0  A-F2 +2.6614 (0.012) chi2 64.1  A-F3 +2.7523 (0.0386) chi2 6.15
+  2^3S_1 N  A-F1 -0.0873 (0.00424) chi2 37.7  A-F2 -0.1295 (0.0228) chi2 2.47  A-F3 -0.1661 (0.0794) chi2 0.16
+  2^3P_0 SE A-F1 +1.3264 (0.0015) chi2 244.0  A-F2 +1.3063 (0.0098) chi2 199.0  A-F3 +1.2008 (0.029) chi2 61.1
+  2^3P_0 VP A-F1 +0.0344 (0.000624) chi2 104.0  A-F2 +0.0405 (0.00211) chi2 2.96  A-F3 +0.0409 (0.00605) chi2 2.91
+  2^3P_0 R  A-F1 +1.3587 (0.00225) chi2 160.0  A-F2 +1.3408 (0.0124) chi2 138.0  A-F3 +1.2299 (0.0368) chi2 40.8
+  2^3P_0 N  A-F1 +0.1141 (0.00558) chi2 55.6  A-F2 +0.1885 (0.0374) chi2 16.5  A-F3 +0.3390 (0.139) chi2 3.58
+  2^3P_2 SE A-F1 +1.1846 (0.00489) chi2 22.1  A-F2 +1.1913 (0.0223) chi2 21.2  A-F3 +1.0986 (0.0785) chi2 7.03
+  2^3P_2 VP A-F1 +0.0142 (0.000624) chi2 8.67  A-F2 +0.0157 (0.00211) chi2 2.89  A-F3 +0.0138 (0.00605) chi2 1.92
+  2^3P_2 R  A-F1 +1.1986 (0.00554) chi2 20.1  A-F2 +1.2060 (0.0249) chi2 19.1  A-F3 +1.1085 (0.0851) chi2 5.9
+  2^3P_2 N  A-F1 -0.0585 (0.00273) chi2 98.7  A-F2 -0.0059 (0.0206) chi2 33.8  A-F3 +0.1111 (0.0767) chi2 8.08
+
+8. State pattern (PLAN.md 6.2c), primary CR0 A-F2: compare D(2^3P_J) with D(2^3S) x r
+  delta1-scaled hypothesis: r = delta1(P)/delta1(S) = 0.40642 (S/P = 2.461); state-independent: r = 1
+  2^3P_0 [R2] delta1-scaled    : D_P - r D_S = -0.1401  against U_P + r U_S = +0.3057
+  2^3P_0 [R2] state-independent: D_P - r D_S = +0.0088  against U_P + r U_S = +0.4457
+  2^3P_0 [ALT] delta1-scaled    : D_P - r D_S = -0.1401  against U_P + r U_S = +0.0896
+  2^3P_0 [ALT] state-independent: D_P - r D_S = +0.0088  against U_P + r U_S = +0.1244
+  2^3P_2 [R2] delta1-scaled    : D_P - r D_S = -0.1288  against U_P + r U_S = +0.3144
+  2^3P_2 [R2] state-independent: D_P - r D_S = +0.0201  against U_P + r U_S = +0.4544
+  2^3P_2 [ALT] delta1-scaled    : D_P - r D_S = -0.1288  against U_P + r U_S = +0.0719
+  2^3P_2 [ALT] state-independent: D_P - r D_S = +0.0201  against U_P + r U_S = +0.1067
+
+9. Precision: 50 against 80 digits
+  24704 numbers; largest relative difference 3.73e-41 (limit 1e-20): OK

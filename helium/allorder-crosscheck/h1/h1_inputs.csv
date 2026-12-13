@@ -1,0 +1,8 @@
+name,state,printed,value,source_id,col,note
+l0,2^3S,"2.964\,9x77\,59",2.96497759,YP10-bethelog-c0,3,"c0 of ln(k0/Z^2), column 2^3S (third of five)"
+l1,2^3S,"0.027\,7x59\,43",0.02775943,YP10-bethelog-c1,3,"c1 of ln(k0/Z^2), column 2^3S; a fit, uncertainty not stated"
+l0,2^3P,"2.980\,3x76\,47",2.98037647,YP10-bethelog-c0,5,"c0 of ln(k0/Z^2), column 2^3P (fifth of five)"
+l1,2^3P,"0.009\,6x27\,97",0.00962797,YP10-bethelog-c1,5,"c1 of ln(k0/Z^2), column 2^3P; a fit, uncertainty not stated"
+A40,1S,"$-2.867\,726\,964$",-2.867726964,YPP19-A40-num,1,"self-energy A40(1S); used only to check l0"
+A40,2S,"$-2.637\,915\,413$",-2.637915413,YPP19-A40-num,2,"self-energy A40(2S); used only to check l0"
+A40,2P1/2,"$-0.126\,644\,388\, (m/m_r)$",-0.126644388,YPP19-A40-num,3,"self-energy A40(2P1/2) times m/m_r = 1; used only to check l0"

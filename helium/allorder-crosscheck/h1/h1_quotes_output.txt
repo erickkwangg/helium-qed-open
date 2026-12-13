@@ -1,0 +1,38 @@
+YP10-E5log-ee        YP10    line   277  sha256 OK  quote OK
+YP10-E5log-en        YP10    line   279  sha256 OK  quote OK
+YP10-E5nlog-ee       YP10    line   284  sha256 OK  quote OK
+YP10-E5nlog-Q        YP10    line   285  sha256 OK  quote OK
+YP10-E5nlog-en       YP10    line   286  sha256 OK  quote OK
+YP10-E5nlog-fs       YP10    line   287  sha256 OK  quote OK
+YP10-Hfs5-amm        YP10    line   304  sha256 OK  quote OK
+YP10-Hfs5-avg        YP10    line   307  sha256 OK  quote OK
+YP10-E6              YP10    line   354  sha256 OK  quote OK
+YP10-E6-parts        YP10    line   357  sha256 OK  quote OK
+YP10-E6-fsavg        YP10    line   378  sha256 OK  quote OK
+YP10-HR1             YP10    line   444  sha256 OK  quote OK
+YP10-HR1-ee          YP10    line   447  sha256 OK  quote OK
+YP10-E6log-c0        YP10    line  1466  sha256 OK  quote OK
+YP10-E6log-c1        YP10    line  1467  sha256 OK  quote OK
+YP10-bethelog-c0     YP10    line  1259  sha256 OK  quote OK
+YP10-bethelog-c1     YP10    line  1260  sha256 OK  quote OK
+YPP19-A41            YPP19   line   305  sha256 OK  quote OK
+YPP19-A40            YPP19   line   306  sha256 OK  quote OK
+YPP19-A50            YPP19   line   310  sha256 OK  quote OK
+YPP19-VP             YPP19   line   257  sha256 OK  quote OK
+YPP19-VP-log         YPP19   line   261  sha256 OK  quote OK
+PYP21r-VP-pref       PYP21r  line  2283  sha256 OK  quote OK
+PYP21r-VP-log        PYP21r  line  2289  sha256 OK  quote OK
+YPP23-factor         YPP23   line   198  sha256 OK  quote OK
+YPP23-c81            YPP23   line   555  sha256 OK  quote OK
+YPP23-c81-formula    YPP23   line   559  sha256 OK  quote OK
+YPP22a-a72           YPP22a  line   971  sha256 OK  quote OK
+YPP22a-a60           YPP22a  line   967  sha256 OK  quote OK
+YPP19-A40-num        YPP19   line   309  sha256 OK  quote OK
+input l0(2^3S) = 2.96497759: printed string in YP10-bethelog-c0 column 3 OK; value equals printed digits OK
+input l1(2^3S) = 0.02775943: printed string in YP10-bethelog-c1 column 3 OK; value equals printed digits OK
+input l0(2^3P) = 2.98037647: printed string in YP10-bethelog-c0 column 5 OK; value equals printed digits OK
+input l1(2^3P) = 0.00962797: printed string in YP10-bethelog-c1 column 5 OK; value equals printed digits OK
+input A40(1S) = -2.867726964: printed string in YPP19-A40-num column 1 OK; value equals printed digits OK
+input A40(2S) = -2.637915413: printed string in YPP19-A40-num column 2 OK; value equals printed digits OK
+input A40(2P1/2) = -0.126644388: printed string in YPP19-A40-num column 3 OK; value equals printed digits OK
+30 source lines, 0 problems
