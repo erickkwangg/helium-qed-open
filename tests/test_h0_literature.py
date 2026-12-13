@@ -43,7 +43,7 @@ def _sets(out):
 def _item_rows(doc):
     rows = []
     for line in doc.splitlines():
-        m = re.match(r"^\| (E-[a-z]|[BCDF]\d+) \| (.*) \| ([A-Z, ]+) \| (.*) \|$", line)
+        m = re.match(r"^\| (L\d+) \| (.*) \| ([A-Z, ]+) \| (.*) \|$", line)
         if m:
             rows.append(m.groups())
     return rows
@@ -104,7 +104,7 @@ def test_found_by_marks_are_true():
         assert change.strip(), item_id
         ax = set(ARXIV_RE.findall(item))
         dois = {d.lower().rstrip(".") for d in DOI_RE.findall(item)}
-        if "A" in marks and item_id == "E-c":  # the version check, not a keyword hit
+        if "A" in marks and item_id == "L3":  # the version check, not a keyword hit
             assert len(out["arxiv_versions"]) == 9
         elif "A" in marks:
             assert ax and ax <= arxiv, (item_id, ax - arxiv)
@@ -114,7 +114,7 @@ def test_found_by_marks_are_true():
         if "I" in marks:
             assert (ax | dois) & inspire, item_id
         if "C" in marks:
-            assert (dois & crossref) or item_id == "E-c", item_id
+            assert (dois & crossref) or item_id == "L3", item_id
 
 
 def test_document_answers_the_question():
