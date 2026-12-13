@@ -1,0 +1,152 @@
+Check C0: PYP21 Table 5 re-assembled from the printed formulas and Tables 1-4
+(helium/checks/c0/c0_reassemble.py; arb ball arithmetic, 200 bits; units alpha^7 m unless MHz)
+
+Inputs not in PYP21 Tables 1-4:
+  E0 2^3S = -2.17522937823679130573897827820681125   [Aznabaev, Bekbaev & Korobov, Phys. Rev. A 98, 012510 (2018), arXiv:1810.11288 (file Helium_atom.tex), Table II (label energies), row 2^3S, N = 16000, line 259]
+  E0 2^3P = -2.13316419077928320514699276380   [same, Table II, row 2^3P, N = 18000, line 265; printed -2.13316 41907 79283 20514 69927 63806, the last two digits unconverged (N = 16000 gives ...63793), so cut to 30 decimals here]
+  E4 2^3S = -2.164477972   [Patkos, Yerokhin & Pachucki, Phys. Rev. A 94, 052508 (2016), arXiv:1610.04060v1 (file herecoil.tex), Table II (label oprsQ2), row E^(4), line 1993]
+  E4 2^3P = -1.967358377   [same, column 2^3P]
+  inv_alpha = 137.035999206   [PYP21 Table 6 (tab:5) caption, hea7lamb_v2.tex line 865]
+  Rinf_c_Hz = 3.2898419602508e15   [PYP21 Table 6 (tab:5) caption, line 864]
+  B50 = -21.55447   [PYP21 text after eq:QED2, line 414 (printed -21.554 47(13))]
+  beta = 27.25990948   [PYP21 text after the He+ formulas, line 686]
+
+Consistency of the external inputs with PYP21's own numbers:
+  2^3S: E0 (Aznabaev 2018) = -2.175229378236791;  virial -Z Q53 + Q7/2 from Table 4 = -2.1752290000000  (difference -3.7823679e-7; Table 4 rounding allows 1.25e-06)
+  2^3S: E4 (PYP16 Table II) = -2.164477972;  from PYP21 Table 6 alpha^4 (m/M)^0 -57629.312 MHz: -Z^4/8 + E/(2 R c alpha^2) = -2.164477973058280  (difference 1.0582798e-9)
+  2^3P: E0 (Aznabaev 2018) = -2.133164190779283;  virial -Z Q53 + Q7/2 from Table 4 = -2.1331635000000  (difference -6.9077928e-7; Table 4 rounding allows 1.25e-06)
+  2^3P: E4 (PYP16 Table II) = -1.967358377;  from PYP21 Table 6 alpha^4 (m/M)^0 11436.878 MHz: -Z^4/8 + E/(2 R c alpha^2) = -1.967358372913513  (difference -4.0864874e-9)
+
+Pass 1. Every formula as printed (beta = +27.25990948 in E_L(He+); E_VP(He+) from PYP21r line 2215 as printed, with no 1/pi):
+  Columns: entry | state | ours (midpoints of the printed inputs) | enclosure radius from input
+  rounding | printed Table 5 | ours - printed | reproduced (overlap) | rounds to the printed digits |
+  consistent with truncation (cutting toward zero) to the printed digits
+  E_L         2^3S       -804.305500000  +/-  0.00015    -804.306  0.00050000000  yes  yes  no
+  E_L         2^3P       -767.828400000  +/-  0.00060    -767.828  -0.00040000000  yes  yes  yes
+  E_L         He+(1S)     325.561497097  +/-   1.0e-7    -785.107   1110.6685  NO   no   no
+  E_SE        2^3S       -379.055683408  +/-  0.00030    -379.061  0.0053165923  NO   no   no
+  E_SE        2^3P       -359.217312260  +/-  0.00030    -359.257  0.039687740  NO   no   no
+  E_SE        He+(1S)    -367.553512208  +/-   9.6e-9    -367.554  0.00048779155  yes  yes  no
+  E_VP        2^3S       -36.0948172483  +/-   5.0e-6     -36.094  -0.00081724832  NO   no   yes
+  E_VP        2^3P       -34.3813128008  +/-   4.9e-6     -34.381  -0.00031280083  yes  yes  yes
+  E_VP        He+(1S)    -111.536445048  +/-  6.2e-11     -34.716  -76.820445  NO   no   no
+  E_rad2      2^3S       -72.4716578443  +/-   1.9e-5     -72.471  -0.00065784434  NO   no   yes
+  E_rad2      2^3P       -69.0963502496  +/-   1.8e-5     -69.096  -0.00035024958  yes  yes  yes
+  E_rad2      He+(1S)    -69.8855812219  +/-   1.6e-5     -69.885  -0.00058122186  NO   no   yes
+  E_rad3      2^3S       0.223414512457  +/-   6.7e-9       0.223  0.00041451246  yes  yes  yes
+  E_rad3      2^3P       0.213009166104  +/-   6.7e-9       0.213  9.1661039e-6  yes  yes  yes
+  E_rad3      He+(1S)    0.215442195210  +/-  5.1e-52       0.215  0.00044219521  yes  yes  yes
+  E_exch      2^3S       -10.6391302534  +/-   7.0e-6     -10.639  -0.00013025339  yes  yes  yes
+  E_exch      2^3P       -9.95085739860  +/-   7.0e-6      -9.950  -0.00085739860  NO   no   yes
+  E_exch      He+(1S)                 0  +/-        0       0.000           0  yes  yes  yes
+  E7          2^3S       -1302.34337424  +/-  0.00048   -1302.348  0.0046257587  NO   no   no
+  E7          2^3P       -1240.26122354  +/-  0.00093   -1240.301  0.039776457  NO   no   no
+  E7          He+(1S)    -223.198599186  +/-   1.6e-5   -1257.046   1033.8474  NO   no   no
+  E7_MHz      2^3S       -177.319779230  +/-   6.5e-5    -177.320  0.00022077019  yes  yes  no
+  E7_MHz      2^3P       -168.867021322  +/-  0.00013    -168.872  0.0049786784  NO   no   no
+  E7_MHz      He+(1S)    -30.3894710987  +/-   2.2e-6    -171.152   140.76253  NO   no   no
+  He-He+_MHz  2^3S       -146.930308131  +/-   6.7e-5      -6.168  -140.76231  NO   no   no
+  He-He+_MHz  2^3P       -138.477550223  +/-  0.00013       2.280  -140.75755  NO   no   no
+  26 entries; reproduced (overlap) 11; round to the printed digits 11; reproduced or consistent with truncation 15.
+  Not reproduced: E_L He+(1S), E_SE 2^3S, E_SE 2^3P, E_VP 2^3S (consistent with truncation), E_VP He+(1S), E_rad2 2^3S (consistent with truncation), E_rad2 He+(1S) (consistent with truncation), E_exch 2^3P (consistent with truncation), E7 2^3S, E7 2^3P, E7 He+(1S), E7_MHz 2^3P, E7_MHz He+(1S), He-He+_MHz 2^3S, He-He+_MHz 2^3P
+
+Pass 2. With the two typo corrections traced in REPORT.md (beta = -27.25990948; PYP21r line 2215 times 1/pi); nothing else changed:
+  Columns: entry | state | ours (midpoints of the printed inputs) | enclosure radius from input
+  rounding | printed Table 5 | ours - printed | reproduced (overlap) | rounds to the printed digits |
+  consistent with truncation (cutting toward zero) to the printed digits
+  E_L         2^3S       -804.305500000  +/-  0.00015    -804.306  0.00050000000  yes  yes  no
+  E_L         2^3P       -767.828400000  +/-  0.00060    -767.828  -0.00040000000  yes  yes  yes
+  E_L         He+(1S)    -785.107134449  +/-   1.0e-7    -785.107  -0.00013444937  yes  yes  yes
+  E_SE        2^3S       -379.055683408  +/-  0.00030    -379.061  0.0053165923  NO   no   no
+  E_SE        2^3P       -359.217312260  +/-  0.00030    -359.257  0.039687740  NO   no   no
+  E_SE        He+(1S)    -367.553512208  +/-   9.6e-9    -367.554  0.00048779155  yes  yes  no
+  E_VP        2^3S       -36.0948172483  +/-   5.0e-6     -36.094  -0.00081724832  NO   no   yes
+  E_VP        2^3P       -34.3813128008  +/-   4.9e-6     -34.381  -0.00031280083  yes  yes  yes
+  E_VP        He+(1S)    -34.7160039603  +/-  2.0e-11     -34.716  -3.9603045e-6  yes  yes  yes
+  E_rad2      2^3S       -72.4716578443  +/-   1.9e-5     -72.471  -0.00065784434  NO   no   yes
+  E_rad2      2^3P       -69.0963502496  +/-   1.8e-5     -69.096  -0.00035024958  yes  yes  yes
+  E_rad2      He+(1S)    -69.8855812219  +/-   1.6e-5     -69.885  -0.00058122186  NO   no   yes
+  E_rad3      2^3S       0.223414512457  +/-   6.7e-9       0.223  0.00041451246  yes  yes  yes
+  E_rad3      2^3P       0.213009166104  +/-   6.7e-9       0.213  9.1661039e-6  yes  yes  yes
+  E_rad3      He+(1S)    0.215442195210  +/-  5.1e-52       0.215  0.00044219521  yes  yes  yes
+  E_exch      2^3S       -10.6391302534  +/-   7.0e-6     -10.639  -0.00013025339  yes  yes  yes
+  E_exch      2^3P       -9.95085739860  +/-   7.0e-6      -9.950  -0.00085739860  NO   no   yes
+  E_exch      He+(1S)                 0  +/-        0       0.000           0  yes  yes  yes
+  E7          2^3S       -1302.34337424  +/-  0.00048   -1302.348  0.0046257587  NO   no   no
+  E7          2^3P       -1240.26122354  +/-  0.00093   -1240.301  0.039776457  NO   no   no
+  E7          He+(1S)    -1257.04678964  +/-   1.6e-5   -1257.046  -0.00078964478  NO   no   yes
+  E7_MHz      2^3S       -177.319779230  +/-   6.5e-5    -177.320  0.00022077019  yes  yes  no
+  E7_MHz      2^3P       -168.867021322  +/-  0.00013    -168.872  0.0049786784  NO   no   no
+  E7_MHz      He+(1S)    -171.152449984  +/-   2.2e-6    -171.152  -0.00044998363  yes  yes  yes
+  He-He+_MHz  2^3S       -6.16732924618  +/-   6.7e-5      -6.168  0.00067075382  NO   no   no
+  He-He+_MHz  2^3P        2.28542866207  +/-  0.00013       2.280  0.0054286621  NO   no   no
+  26 entries; reproduced (overlap) 14; round to the printed digits 14; reproduced or consistent with truncation 19.
+  Not reproduced: E_SE 2^3S, E_SE 2^3P, E_VP 2^3S (consistent with truncation), E_rad2 2^3S (consistent with truncation), E_rad2 He+(1S) (consistent with truncation), E_exch 2^3P (consistent with truncation), E7 2^3S, E7 2^3P, E7 He+(1S) (consistent with truncation), E7_MHz 2^3P, He-He+_MHz 2^3S, He-He+_MHz 2^3P
+
+Pass 3. As pass 2, but the spin-dependent rows of Tables 2-3 counted twice in E_SE^sec (the reading under which Table 5's E_SE follows; see REPORT.md):
+  Columns: entry | state | ours (midpoints of the printed inputs) | enclosure radius from input
+  rounding | printed Table 5 | ours - printed | reproduced (overlap) | rounds to the printed digits |
+  consistent with truncation (cutting toward zero) to the printed digits
+  E_L         2^3S       -804.305500000  +/-  0.00015    -804.306  0.00050000000  yes  yes  no
+  E_L         2^3P       -767.828400000  +/-  0.00060    -767.828  -0.00040000000  yes  yes  yes
+  E_L         He+(1S)    -785.107134449  +/-   1.0e-7    -785.107  -0.00013444937  yes  yes  yes
+  E_SE        2^3S       -379.060971408  +/-  0.00030    -379.061  2.8592258e-5  yes  yes  yes
+  E_SE        2^3P       -359.257452260  +/-  0.00030    -359.257  -0.00045226046  yes  yes  yes
+  E_SE        He+(1S)    -367.553512208  +/-   9.6e-9    -367.554  0.00048779155  yes  yes  no
+  E_VP        2^3S       -36.0948172483  +/-   5.0e-6     -36.094  -0.00081724832  NO   no   yes
+  E_VP        2^3P       -34.3813128008  +/-   4.9e-6     -34.381  -0.00031280083  yes  yes  yes
+  E_VP        He+(1S)    -34.7160039603  +/-  2.0e-11     -34.716  -3.9603045e-6  yes  yes  yes
+  E_rad2      2^3S       -72.4716578443  +/-   1.9e-5     -72.471  -0.00065784434  NO   no   yes
+  E_rad2      2^3P       -69.0963502496  +/-   1.8e-5     -69.096  -0.00035024958  yes  yes  yes
+  E_rad2      He+(1S)    -69.8855812219  +/-   1.6e-5     -69.885  -0.00058122186  NO   no   yes
+  E_rad3      2^3S       0.223414512457  +/-   6.7e-9       0.223  0.00041451246  yes  yes  yes
+  E_rad3      2^3P       0.213009166104  +/-   6.7e-9       0.213  9.1661039e-6  yes  yes  yes
+  E_rad3      He+(1S)    0.215442195210  +/-  5.1e-52       0.215  0.00044219521  yes  yes  yes
+  E_exch      2^3S       -10.6391302534  +/-   7.0e-6     -10.639  -0.00013025339  yes  yes  yes
+  E_exch      2^3P       -9.95085739860  +/-   7.0e-6      -9.950  -0.00085739860  NO   no   yes
+  E_exch      He+(1S)                 0  +/-        0       0.000           0  yes  yes  yes
+  E7          2^3S       -1302.34866224  +/-  0.00048   -1302.348  -0.00066224134  yes  no   yes
+  E7          2^3P       -1240.30136354  +/-  0.00093   -1240.301  -0.00036354337  yes  yes  yes
+  E7          He+(1S)    -1257.04678964  +/-   1.6e-5   -1257.046  -0.00078964478  NO   no   yes
+  E7_MHz      2^3S       -177.320499214  +/-   6.5e-5    -177.320  -0.00049921427  yes  yes  yes
+  E7_MHz      2^3P       -168.872486559  +/-  0.00013    -168.872  -0.00048655913  yes  yes  yes
+  E7_MHz      He+(1S)    -171.152449984  +/-   2.2e-6    -171.152  -0.00044998363  yes  yes  yes
+  He-He+_MHz  2^3S       -6.16804923064  +/-   6.8e-5      -6.168  -4.9230641e-5  yes  yes  yes
+  He-He+_MHz  2^3P        2.27996342450  +/-  0.00013       2.280  -3.6575499e-5  yes  yes  yes
+  26 entries; reproduced (overlap) 21; round to the printed digits 20; reproduced or consistent with truncation 26.
+  Not reproduced: E_VP 2^3S (consistent with truncation), E_rad2 2^3S (consistent with truncation), E_rad2 He+(1S) (consistent with truncation), E_exch 2^3P (consistent with truncation), E7 He+(1S) (consistent with truncation)
+
+Table 5's own arithmetic (printed entries only):
+  2^3S     sum of the six printed rows = -1302.34800  (printed E7 = -1302.348);  printed E7 x 2 R c alpha^5 = -177.3204090 MHz  (printed -177.320)
+  2^3P     sum of the six printed rows = -1240.29900  (printed E7 = -1240.301);  printed E7 x 2 R c alpha^5 = -168.8724371 MHz  (printed -168.872)
+  He+(1S)  sum of the six printed rows = -1257.04700  (printed E7 = -1257.046);  printed E7 x 2 R c alpha^5 = -171.1523425 MHz  (printed -171.152)
+  2^3S     printed E7[MHz](He) - E7[MHz](He+) = -6.16800000  (printed He - He+ = -6.168)
+  2^3P     printed E7[MHz](He) - E7[MHz](He+) = 2.28000000  (printed He - He+ = 2.280)
+  1 alpha^7 m = 2 R c alpha^5 = 0.1361543988605 MHz with the Table 6 constants
+
+Printed uncertainties: E_L = E_L1 + E_L2 + E_L3 with Table 1 uncertainties combined
+  2^3S: Table 1 uncertainties 0.0035, 0.0036, 0.0003; in quadrature 0.0050; linearly 0.0074; printed for E_L and E7: 0.005, 0.005
+  2^3P: Table 1 uncertainties 0.0040, 0.0036, 0.008; in quadrature 0.0096; linearly 0.0156; printed for E_L and E7: 0.010, 0.010
+
+Alternative readings (each changes one thing; reproduced = overlap with the printed value):
+  He+ E_L with beta = -27.25990948 (only change): He+(1S) E_L = -785.107134449 against printed -785.107: reproduced yes
+  He+ E_VP with PYP21r line 2215 times 1/pi (only change): He+(1S) E_VP = -34.7160039603 against printed -34.716: reproduced yes
+  E_exch with Table 2 row 2 read as the 1/r^3 sum (prefactor -7/(6 pi) applied): 2^3S E_exch = -10.5553510346 against printed -10.639: reproduced NO
+  E_exch with Table 3 row 2 read as the 1/r^3 sum (prefactor -7/(6 pi) applied): 2^3P E_exch = -9.95101921926 against printed -9.950: reproduced NO
+
+Pieces (from the midpoints):
+  2^3S: E_exch first order -10.5788030179, E_exch^sec -0.0603272355371; E_SE first order -809.105127415, E_SE^sec 430.049444007; E_VP first order -27.4770674893, E_VP^sec -8.61774975899
+  2^3P: E_exch first order -9.95087753572, E_exch^sec 2.01371229817e-5; E_SE first order -763.281061112, E_SE^sec 404.063748851; E_VP first order -26.2835849267, E_VP^sec -8.09772787409
+  three-loop bracket of eq:QED3 = 0.417503769580324247; a_4 = Li_4(1/2) = 0.517479061673899386
+  He+: E_L + E_SE = -1152.66064666 (Lambda-independent); E_L + E_SE + E_VP = -1187.37665062
+  He+: (E_L + E_SE)/(Z^6/pi) = -56.5810971815980; minus A62 L^2 + A61 L (A62 = -1, A61 = 28/3 ln2 - 21/20, L = ln (Z alpha)^-2) leaves A60 = -30.9241494643155
+
+B_50 values for which the printed E_rad2 entries are reproduced (enclosure overlap):
+  2^3S: printed -72.471 needs B_50 in [-21.554424, -21.554125]
+  2^3P: printed -69.096 needs B_50 in [-21.554517, -21.554204]
+  He+(1S): printed -69.885 needs B_50 in [-21.554445, -21.554136]
+  all three: [-21.554424, -21.554204]; printed B_50 = -21.55447(13)
+
+Summary (pass 1, as printed): 26 entries; reproduced (overlap) 11; round to the printed digits 11; reproduced or consistent with truncation 15. Not reproduced: E_L He+(1S), E_SE 2^3S, E_SE 2^3P, E_VP 2^3S, E_VP He+(1S), E_rad2 2^3S, E_rad2 He+(1S), E_exch 2^3P, E7 2^3S, E7 2^3P, E7 He+(1S), E7_MHz 2^3P, E7_MHz He+(1S), He-He+_MHz 2^3S, He-He+_MHz 2^3P
+Summary (pass 2, typos corrected): 26 entries; reproduced (overlap) 14; round to the printed digits 14; reproduced or consistent with truncation 19. Not reproduced: E_SE 2^3S, E_SE 2^3P, E_VP 2^3S, E_rad2 2^3S, E_rad2 He+(1S), E_exch 2^3P, E7 2^3S, E7 2^3P, E7 He+(1S), E7_MHz 2^3P, He-He+_MHz 2^3S, He-He+_MHz 2^3P
+Summary (pass 3, spin rows twice): 26 entries; reproduced (overlap) 21; round to the printed digits 20; reproduced or consistent with truncation 26. Not reproduced: E_VP 2^3S, E_rad2 2^3S, E_rad2 He+(1S), E_exch 2^3P, E7 He+(1S)
