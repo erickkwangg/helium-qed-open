@@ -25,11 +25,11 @@ loop integral. Spin operators commute with every spatial operator, so a spin ver
 spatial part times a c-number tensor (sigma^{ki} k^k e^{ik.r} -> e^{ik.r}).
 
   (H-E)^0 -> A B (a product of the vertices; no H)
-  (H-E)^1 -> [A,[H,B]]   (one photon, A on electron 1, B on electron 2; PYP20 lines 640-650, 690)
-  (H-E)^2 -> [A,H][H,B] and [B,H][H,A]   (double seagull, lines 793-819)
-  (H-E)^3 -> [[A,H],[H,[H,B]]]   (lines 629-650)
-  E_2     -> [A,[h,B]] with h a nuclear one-body term of H^(4) (lines 683-792, eq. 33; PYP20 moves
-             the wave-function and energy parts to the second-order term, lines 721-724)
+  (H-E)^1 -> [A,[H,B]]   (one photon, A on electron 1, B on electron 2; PYP20 lines 690-694, 1186-1200)
+  (H-E)^2 -> [A,H][H,B] and [B,H][H,A]   (double seagull, lines 793-819; equal weights)
+  (H-E)^3 -> [[A,H],[H,[H,B]]]   (lines 629-656)
+  E_2     -> [A,[h,B]] with h a nuclear one-body term of H^(4) (lines 683-714, eq. 33; PYP20 moves
+             the wave-function parts to the second-order term, lines 708-709)
 
 Both assignments of a class's two vertex types to the electrons are checked (nucleus always at
 electron 2), so the (1<->2) partner is covered. E_4's time-ordered terms carry different
