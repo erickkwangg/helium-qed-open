@@ -15,9 +15,9 @@ Normalization: coefficient (units alpha^2/m^4) = 16 pi^2 int d^dk1/(2pi)^d (inte
 2. Integrand checks after the d-dimensional tensor reduction of k1 (differences after
    symmetrizing in K1 <-> K2, exact in d; 0 = identical):
    structures that occur: derived ['(P2.q)^2/q^2', 'P2^2', 'q^2']; PYP20 ['(P2.q)^2/q^2', 'P2^2', 'q^2']
-   (P2.q)^2/q^2: <X[T,Y]> vs <[X,T]Y>: 0; derived vs PYP20 E_4,2 (lines 922-931) + E_4,4 = 0: 0
-   P2^2: <X[T,Y]> vs <[X,T]Y>: 0; derived vs PYP20 E_4,2 (lines 922-931) + E_4,4 = 0: 0
-   q^2: <X[T,Y]> vs <[X,T]Y>: 0; derived vs PYP20 E_4,2 (lines 922-931) + E_4,4 = 0: 0
+   (P2.q)^2/q^2: <X[T,Y]> vs <[X,T]Y>: 0; derived vs PYP20 E_4,2 (lines 926-936) + E_4,4 = 0: 0
+   P2^2: <X[T,Y]> vs <[X,T]Y>: 0; derived vs PYP20 E_4,2 (lines 926-936) + E_4,4 = 0: 0
+   q^2: <X[T,Y]> vs <[X,T]Y>: 0; derived vs PYP20 E_4,2 (lines 926-936) + E_4,4 = 0: 0
    all identical: True. (Before the reduction the kernels differ by terms whose k1 integral
    vanishes, e.g. P2.k1 - (k1.q)(P2.q)/q^2; no P1 structure survives, as E_4,4 = 0 requires.)
 
@@ -25,15 +25,16 @@ Normalization: coefficient (units alpha^2/m^4) = 16 pi^2 int d^dk1/(2pi)^d (inte
    basis (units alpha^2/m^4), |q| = 1:
    integrand in d dimensions G_d = (K1**2 + K2**2 - 1)*(K1**2 + K1*K2 + K2**2)*(K1**6*d - K1**4*K2**2*d - 3*K1**4*d + 4*K1**4 - K1**2*K2**4*d + 6*K1**2*K2**2*d - 16*K1**2*K2**2 + 3*K1**2*d - 8*K1**2 + K2**6*d - 3*K2**4*d + 4*K2**4 + 3*K2**2*d - 8*K2**2 - d + 4)/(64*K1**5*K2**5*(K1 + K2)*(d - 1))
    d = 3: leading powers K1 -> 0: K1^-2; K2 -> 0: K2^-2; K1 -> oo: K1^-3
-   UV tail g_d(c)/K1^3 with g_3(c) = 3*(3*c**2 - 1)/16: zero angular average in d = 3,
-   so no pole and no ln q; the integral converges angle first (IR powers > -3).
+   UV tail g_d(c)/K1^3 with g_d(c) = 3*(c**2*d - 1)/(8*(d - 1)), g_3(c) = 3*(3*c**2 - 1)/16;
+   its angular average in d dimensions is 0 (identically in d): no pole and no ln q;
+   the d = 3 integral converges angle first (IR powers > -3).
    d = 3, elliptic coordinates (t first): int d^3k1/(2pi)^3 G = (17 - log(16777216))/(240*pi**2) = 0.00015386789739730450305
    quadrature (mpmath, angle first, 20 digits): 0.00015386789739730450304
    dimensional-regularization correction: <g_d>_d = a1 eps + O(eps^2) with a1 = 0, so the
    correction a1/(4 pi^2) = 0 (<g_3>_3 = 0)
    f2 = 16 pi^2 (that + correction) = 17/15 - 8*log(2)/5 = 0.0242978444374208
-   PYP20 H_4,2 (lines 932-944): 17/15 - 8*log(2)/5; difference 0
-   value that would compensate P-012's b3 term through the rewrite (lines 1704-1713):
+   PYP20 H_4,2 (lines 940-949): 17/15 - 8*log(2)/5; difference 0
+   value that would compensate P-012's b3 term through the rewrite (lines 1701-1713):
    PYP20 + delta = 17/15 - 8*log(2)/5 + (-32/15 + 8*log(2)/5) = -1; derived - that = 32/15 - 8*log(2)/5 = 1.02429784443742
 
 4. Check of the correction method on T = int d^dk/(2pi)^d [(k.q)^2 - K1^2/3]/(K1^4 K2), |q| = 1

@@ -5,15 +5,17 @@ Derived from the same six time-ordered terms as middle_e4.py (X1 step 3); PYP20 
 heliuma7v13.tex) is used only for comparison, never as input. Exact computer algebra (SymPy); the
 one integral is done exactly (elliptic coordinates) and checked by mpmath quadrature.
 
-Why E_4,2 decides the question. PYP20 does not keep the two-photon structure [(P1 - P2).q]^2/q^2 in
-its final operator: the Schroedinger-equation rewrite (lines 1704-1713) turns it into b3-type
+Why E_4,2 matters for the question. PYP20 does not keep the two-photon structure [(P1 - P2).q]^2/q^2
+in its final operator: the Schroedinger-equation rewrite (lines 1701-1713) turns it into b3-type
 (three-body) terms. X1 (NOTES.md section 5d) showed by arithmetic on the printed coefficients that
 PYP20's b3 total (lines 1726-1729) equals b3(H_L) + b3(H_1) + 0 * b3(H_4) - X, where X is the total
-coefficient of [(P1 - P2).q]^2/q^2 in H_L and H_M^2ph. H_4,2 (lines 932-944) feeds X through its
+coefficient of [(P1 - P2).q]^2/q^2 in H_L and H_M^2ph. H_4,2 (lines 940-949) feeds X through its
 coefficient f2 = 17/15 - (8/5) ln 2 of [(P1.q)^2 + (P2.q)^2]/q^2. So the extra b3 term of P-012,
-delta = -32/15 + (8/5) ln 2, would be compensated in PYP20's total only if the true f2 differed from
-the printed one by +delta, i.e. f2 = 17/15 - 32/15 = -1 (the ln 2 terms cancel). If instead the
-kinetic part of E_4 gives the printed f2, nothing in E_4 compensates the term.
+delta = -32/15 + (8/5) ln 2, could be compensated through H_4,2 only if the true f2 differed from the
+printed one (by +delta with X1's sign of the rewrite, i.e. f2 = 17/15 - 32/15 = -1; the ln 2 terms
+cancel). This script tests E_4,2 only; other contributions to X and the evaluation of H_4,3 are
+outside it. PYP20's own scattering-amplitude cross-check cannot test [(P1 - P2).q]^2/q^2 terms
+(lines 1675-1685), so f2 had no independent check before.
 
 Method (same conventions as middle_e4.py: mirror configuration, seagull S = e^{iq.r1} on electron 1,
 p.A vertices a = (e1.p2) e^{-ik1.r2}, b = (e2.p2) e^{-ik2.r2} on electron 2, k2 = q - k1):
@@ -21,8 +23,8 @@ p.A vertices a = (e1.p2) e^{-ik1.r2}, b = (e2.p2) e^{-ik2.r2} on electron 2, k2 
      with T = (p1^2 + p2^2)/2 (the kinetic part of H; the nuclear part was X1 step 3, the e-e part
      is E_4,3's two-body term, not done here). Two-photon polarization sum. Terms of odd degree in
      P1, P2 dropped (real wave functions, kernels.drop_linear_P's argument); degree 0 and 2 kept.
-  2. Integrand comparison with PYP20's E_4,2 (lines 922-931, mirrored; its integrand is even in k)
-     and with E_4,4 = 0 (lines 987-1006), after symmetrizing in K1 <-> K2 (k1 -> q - k1).
+  2. Integrand comparison with PYP20's E_4,2 (lines 926-936, mirrored; its integrand is even in k)
+     and with E_4,4 = 0 (lines 975-1002), after symmetrizing in K1 <-> K2 (k1 -> q - k1).
   3. Tensor reduction of k1 (rank <= 2) in d dimensions, giving scalar integrands for the structures
      P2^2, (P2.q)^2/q^2, q^2 (and any P1 terms).
   4. f2, the coefficient of (P2.q)^2/q^2: its d = 3 integrand is checked to be finite (no pole, no
@@ -33,15 +35,26 @@ p.A vertices a = (e1.p2) e^{-ik1.r2}, b = (e2.p2) e^{-ik2.r2} on electron 2, k2 
 Run:  python3 h4_e42.py   (writes h4_e42_output.txt next to this file)
 """
 
+import importlib.util
 import pathlib
-import sys
 
 import sympy as sp
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import kernels as kn  # noqa: E402
-from kernels import comm, mul, op, vec  # noqa: E402
+
+
+def _private_kernels():
+    """A private instance of kernels.py. Its registry of scalar-product symbols is module state;
+    this file creates P1.P1, P1.P2 and P2.P2, which X1's kernels.drop_linear_P does not expect
+    (P1.P2 would appear twice in its generator list), so it must not share X1's instance."""
+    spec = importlib.util.spec_from_file_location("kernels_h4_e42", HERE / "kernels.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+kn = _private_kernels()
+comm, mul, op, vec = kn.comm, kn.mul, kn.op, kn.vec
 
 K1, K2 = sp.symbols("K1 K2", positive=True)
 dd = kn.d
@@ -62,7 +75,7 @@ DELTA1 = Q            # transferred to electron 1 (seagull)
 DELTA2 = Q.scale(-1)  # to electron 2 (the two photons), no nucleus
 
 LN2 = sp.log(2)
-# PYP20 H_4,2 (lines 932-944), regrouped with (P1-P2)^2 + 2 P1.P2 = P1^2 + P2^2 and
+# PYP20 H_4,2 (lines 940-949), regrouped with (P1-P2)^2 + 2 P1.P2 = P1^2 + P2^2 and
 # [(P1-P2).q]^2 + 2 (P1.q)(P2.q) = (P1.q)^2 + (P2.q)^2: coefficient of (P2.q)^2/q^2 (units alpha^2/m^4)
 PYP20_F2 = sp.Rational(17, 15) - sp.Rational(8, 5) * LN2
 DELTA_P012 = -sp.Rational(32, 15) + sp.Rational(8, 5) * LN2   # P-012's b3(H_4)
@@ -131,7 +144,7 @@ def derived_integrand(mode="right"):
 
 
 def pyp20_e42_integrand():
-    """PYP20 E_4,2, second form (lines 922-931), mirrored (vertices on electron 2; the bracket is
+    """PYP20 E_4,2, second form (lines 926-936), mirrored (vertices on electron 2; the bracket is
     even in k, so k -> -k changes nothing):
       -(e^4/8) int int 1/(k1^3 k2) (1/k2 + 1/(k1+k2))
          < p2'^m [ -2 k1.k2 D^{nm} - (k1-k2)^n k2^k D^{km} + (k1-k2)^m k1^k D^{nk} ] p2^n >,
@@ -363,7 +376,7 @@ def main(path=None):
         d_rl = sp.simplify(symmetrize(s_r.get(k, 0) - s_l.get(k, 0)))
         d_rp = sp.simplify(symmetrize(s_r.get(k, 0) - s_p.get(k, 0)))
         ok = ok and d_rl == 0 and d_rp == 0
-        out(f"   {k}: <X[T,Y]> vs <[X,T]Y>: {d_rl}; derived vs PYP20 E_4,2 (lines 922-931) + E_4,4 = 0: {d_rp}")
+        out(f"   {k}: <X[T,Y]> vs <[X,T]Y>: {d_rl}; derived vs PYP20 E_4,2 (lines 926-936) + E_4,4 = 0: {d_rp}")
     out(f"   all identical: {ok}. (Before the reduction the kernels differ by terms whose k1 integral")
     out("   vanishes, e.g. P2.k1 - (k1.q)(P2.q)/q^2; no P1 structure survives, as E_4,4 = 0 requires.)")
     out("")
@@ -375,8 +388,10 @@ def main(path=None):
     ir1, ir2, uv = powers(G)
     out(f"   d = 3: leading powers K1 -> 0: K1^{ir1}; K2 -> 0: K2^{ir2}; K1 -> oo: K1^{uv}")
     g, c = uv_leading(Gd)
-    out(f"   UV tail g_d(c)/K1^3 with g_3(c) = {sp.factor(g.subs(dd, 3))}: zero angular average in d = 3,")
-    out("   so no pole and no ln q; the integral converges angle first (IR powers > -3).")
+    avg_d = sp.simplify(angular_average_c(g, c, dd))
+    out(f"   UV tail g_d(c)/K1^3 with g_d(c) = {sp.factor(g)}, g_3(c) = {sp.factor(g.subs(dd, 3))};")
+    out(f"   its angular average in d dimensions is {avg_d} (identically in d): no pole and no ln q;")
+    out("   the d = 3 integral converges angle first (IR powers > -3).")
     J, _ = integral_exact(G)
     num = integral_numeric(G)
     a1, corr, avg0 = dimreg_correction(Gd)
@@ -386,8 +401,8 @@ def main(path=None):
     out(f"   correction a1/(4 pi^2) = {corr} (<g_3>_3 = {avg0})")
     f2 = sp.simplify(sp.expand_log(16 * sp.pi**2 * (J + corr), force=True))
     out(f"   f2 = 16 pi^2 (that + correction) = {f2} = {sp.N(f2, 15)}")
-    out(f"   PYP20 H_4,2 (lines 932-944): {PYP20_F2}; difference {sp.simplify(f2 - PYP20_F2)}")
-    out(f"   value that would compensate P-012's b3 term through the rewrite (lines 1704-1713):")
+    out(f"   PYP20 H_4,2 (lines 940-949): {PYP20_F2}; difference {sp.simplify(f2 - PYP20_F2)}")
+    out(f"   value that would compensate P-012's b3 term through the rewrite (lines 1701-1713):")
     out(f"   PYP20 + delta = {PYP20_F2} + ({DELTA_P012}) = {F2_IF_COMPENSATED}; derived - that = "
         f"{sp.simplify(f2 - F2_IF_COMPENSATED)} = {sp.N(f2 - F2_IF_COMPENSATED, 15)}")
     out("")
