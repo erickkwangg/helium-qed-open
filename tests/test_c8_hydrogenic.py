@@ -20,6 +20,7 @@ def test_main_without_sources(capsys):
     res = c8.main(["c8_hydrogenic.py"])
     assert res["B50"] and res["normalization"] and res["A6i"] and res["beta"] and res["VP"]
     assert res["VP1"] and res["centroid"]
+    assert res["MvR00_decimal_differs"] is True    # documented difference F3
     assert res["C40"] is None                      # the mechanical C40 readings need the sources
     assert res["second_reading"] is True           # agrees with C0's hand transcription
     assert "Source check SKIPPED" in capsys.readouterr().out

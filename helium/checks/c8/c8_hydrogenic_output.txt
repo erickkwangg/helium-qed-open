@@ -2,7 +2,7 @@ Check C8: PYP21's hydrogenic inputs against independent hydrogen references.
 No QED correction is computed; nothing is compared with a helium value or with PYP21 Table 5.
 
 Source files: 8, SHA-256 confirmed.
-Cited lines: 93 quotes, all found on their lines.
+Cited lines: 105 quotes, all found on their lines.
 
 1. B50 (two-loop, alpha^2 (Z alpha)^5, S states)
    PYP21 line 414: -21.55447(0.00013); CODATA22 line 1590: -21.55447(0.00013); identical: True
@@ -14,6 +14,8 @@ Cited lines: 93 quotes, all found on their lines.
      SESE + SEVP + VPVP (lines 516, 557, 580) = -21.55444900 +- 0.000131; central value minus PYP21's: 2.10e-5; within +-0.00013: True
      YPP19 SEVP + VPVP vs DMPC10 (vac) x pi: 2.7106110 vs 2.7106108, overlap: True
      YPP19 SESE vs DMPC10 (as) x pi: -24.265060 vs -24.265065, overlap: True
+   EGS01 line 2807 (older total, Pachucki 1994 and Eides-Shelyuto 1995): -6.862(1) x pi = -21.557609 +- 0.0031;
+     it lies 1.0 times its own uncertainty from PYP21's value (information only; DMPC10 improved on it)
    Verdict B50: MATCH
 
 2. Three-loop bracket of PYP21 eq:QED3 against C40 (alpha^3 (Z alpha)^4, S states)
@@ -23,13 +25,20 @@ Cited lines: 93 quotes, all found on their lines.
    mechanical reading of MvR00 lines 447-457 minus hand reading of CODATA22: 0
    terms per reading: {'PYP21': 10, 'CODATA22': 10, 'YPP19': 10, 'MvR00': 10}
    C40 = [0.417503769580324 +/- 2.48e-16]
-   MvR00 line 458 prints 'approx 0.417508'; exact value minus 0.417508 = [-4.23e-6 +/- 4.20e-10] (a documented
-     difference in MvR00's rounded decimal, not in the formula: it would round to 0.417504)
+   EGS01 line 1899 prints '0.417 504...': agrees with the closed form to its 6 digits: True
+   MvR00 line 458 prints 'approx 0.417508'; closed form minus 0.417508 = [-4.23e-6 +/- 4.20e-10]. Documented difference:
+     MvR00's decimal, not its formula (the closed form rounds to 0.417504, as EGS01 prints)
    Normalization: PYP21 eq:QED2 and eq:QED3 with Q1 -> half the contact density of one nS
      electron (4 Z^3/n^3) give Z^5 B50/(pi^2 n^3) and Z^4 C40/(pi^3 n^3), i.e. CODATA22's
      (alpha/pi)^2 (Z alpha)^5/n^3 B50 and (alpha/pi)^3 (Z alpha)^4/n^3 C40: True, True
+   l != 0 bracket of C40 (CODATA22 lines 1784-1794, hand reading) = [-1.181241456587 +/- 2.01e-13]; minus A_1^(6) of CODATA22
+     line 2962 (three-loop electron g-2, -1.181241456587): overlap True. So it is the anomalous-moment term.
+     mechanical reading of the same lines minus the hand reading: 0
    l != 0 part of C40 averaged over a fine-structure centroid: hydrogen sum_j (2j+1)/kappa = 0;
-     helium 2^3P sum_J (2J+1) <L.S>_J = 0. So the contact part alone is the centroid value.
+     helium 2^3P sum_J (2J+1) <L.S>_J = 0; rank-2 (spin-spin) term, sum_J (2J+1) (-1)^(L+S+J) {L S J; S L 2} = 0.
+     So for a centroid the contact part alone remains.
+   Anchor (PYP21 line 389, E_VP): per Z^3 Q1/pi, the pi^2 term -pi**2/54 = half of Wichmann-Kroll's -pi^2/27
+     and the ln alpha^-2 term -1/15 = half of V61 = -2/15: True. The same rule as used for E_rad2, E_rad3.
    Verdict C40: MATCH (exact)
 
 3-4. He+ E_SE + E_L (PYP21 lines 679-684) against A62, A61, A60, and beta against L(1S)
@@ -58,7 +67,7 @@ Cited lines: 93 quotes, all found on their lines.
    Without the 1/pi (line 2215 as printed) the L coefficient would be -2*pi/15, not -2/15.
    Verdict VP: MATCH (with the 1/pi)
 
-7. Uehling term at low momentum (A2 row VP1): PYP21r lines 2053-2073
+6. Uehling term at low momentum (A2 row VP1): PYP21r lines 2053-2073
    Moments of PYP21r's spectral function u (line 2061): I1 = 1/15, I2 = 1/140, I3 = 1/945
      so omega(q^2) = (alpha/pi)(q^2/15 + q^4/140 + ...), as printed at line 2066: True
    Coordinate space: delta V = -4*Z_c*alpha**2/15 delta^3(r) + -Z_c*alpha**2/35 grad^2 delta^3(r)
@@ -67,16 +76,19 @@ Cited lines: 93 quotes, all found on their lines.
      (the q^4 coefficient 1/140 rests on PYP21r's own spectral function, line 2061, the standard
       one-loop form; no second printed source for it among those read here)
 
-6. Second reading: C0's independent hand transcription of the same He+ lines
+7. Consistency with C0's hand transcription of the same He+ lines (helium/checks/c0/formulas.py).
+   Not an independent reading: I had read C0's file before writing mine. C0 checked its file
+   mechanically against the LaTeX; the physics cross-checks above are the independent tests.
    E_SE(He+): difference 0; E_L(He+): difference 0; E_VP(He+) at n = 1 with 1/pi: difference 0
 
 Summary:
   B50             match
   C40             match (exact)
+  MvR00_decimal   documented difference: MvR00 prints 0.417508, its formula gives 0.4175038
   normalization   match
-  centroid        spin-orbit part of C40 averages to zero
+  centroid        l != 0 part of C40 = -A_1^(6); its spin-orbit and spin-spin parts average to zero
   A6i             match
   beta            match in magnitude; PYP21's printed sign is a typo (beta = -27.25990948)
   VP              match, with the 1/pi missing from PYP21r line 2215
   VP1             match (q^2 and q^4 terms; leading term also EGS01)
-  second_reading  agrees
+  second_reading  agrees with C0 (not independent)

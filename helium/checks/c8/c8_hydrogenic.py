@@ -100,6 +100,18 @@ QUOTES = [
     ("PYP21", 686, r"where $\beta = \beta_1+\beta_2+\beta_3 = 27.25990948$ and $Z=2$"),
     ("PYP21", 677, r"Refs.~\cite{pachucki:93,jentschura:05:sese}"),
     ("PYP21", 754, r"$Q_1 $ & $4 \pi \delta^3 (r_1)$"),
+    ("PYP21", 389, r"E_\textrm{VP}^{(7)} &=& \frac{1}{\pi}\bigg\{\frac{8}{15} E_0 E^{(4)}  + \bigg(-\frac{E_0}{105} + \frac{137}{1050}Z^2 - \frac{\pi^2}{54} Z^2 - \frac{1}{15} Q_7-\frac{1}{15}Z^2\,\ln\alpha^{-2}\bigg) Z\, Q_1"),
+    ("PYP21r", 2203, r"\frac{2}{15\pi}"),
+    ("CODATA22", 1785, r"-{{100\,{a_4}}\over{3}}+{{215\,\zeta(5)}\over{24}}"),
+    ("CODATA22", 1795, r"\bigg] \frac{m_{\rm e}}{m_{\rm r}}\,"),
+    ("CODATA22", 1796, r"\frac{1 - \delta_{\ell0}}{\kappa(2\ell+1)}"),
+    ("CODATA22", 1799, r"where $a_4 = \sum_{n=1}^\infty 1/(2^n\,n^4) = 0.517\,479\,061\dots$."),
+    ("CODATA22", 2962, r"A_1^{(6)} &=&  1.181\,241\,456\,587\ldots\, ,  \label{eq:a16}"),
+    ("EGS01", 1899, r"+0.417~504\ldots\left(\frac{\alpha}{\pi}\right)^2\right\}"),
+    ("EGS01", 2789, r"\subsubsection{Total Correction of Order $\alpha^2(Z\alpha)^5\lowercase{m}$}"),
+    ("EGS01", 2807, r"=-6.862(1)\;\frac{\alpha^2\left(Z\alpha\right)^5}{\pi"),
+    ("YPP19", 252, r"in Table~\ref{tab:qed1:ho}. Results for $Z=0$ correspond to the coefficient $A_{60}$; they were"),
+    ("YPP19", 253, r"taken from Ref.~\cite{jentschura:05:sese}."),
     # PYP21r: hydrogenic vacuum polarization, nS
     ("PYP21r", 2215, r"E^{en}_{\textrm{Ue}}({\rm hydr},nS) =Z^6\bigg[\frac{19}{35\,n^5} - \frac{4}{15\,n^4} - \frac{1724}{1575\,n^3} + \frac{4}{15\,n^3}\bigg(\gamma + \Psi(n) - \ln\frac{n}{2}\bigg)-\frac{2}{15n^3}\ln\big[(Z\alpha)^{-2}\big]\bigg]"),
     ("PYP21r", 2224, r"E_{\textrm{WK}}^{en} = \bigg(\frac{19}{45}-\frac{\pi^2}{27}\bigg)\Big< Z^3\,\delta^3(r_1)+Z^3\,\delta^3(r_2)\Big>"),
@@ -197,9 +209,10 @@ C40_SPANS = {
     "YPP19": (648, 652),
     "MvR00": (447, 457),
 }
+C40_LNE0_SPAN = ("CODATA22", 1785, 1794)   # the l != 0 bracket (spin-orbit / magnetic-moment part)
 
 # ---------------------------------------------------------------------------------------------
-# Symbols. a4 = Li_4(1/2) (defined at PYP21 line 429 and CODATA22 line 1797).
+# Symbols. a4 = Li_4(1/2) (defined at PYP21 line 429 and CODATA22 line 1799).
 a4 = sp.Symbol("a4")
 ln2 = log(2)
 Lsym = sp.Symbol("L")          # L = ln[(Z alpha)^-2] (infinite nuclear mass)
@@ -229,6 +242,15 @@ C40_CODATA22_HAND = (
     + R(1591, 3240) * pi**4 - R(252251, 9720) * pi**2 + R(679441, 93312)
 )
 MVR00_C40_DECIMAL = "0.417508"       # MvR00 line 458, printed as "\approx 0.417508"
+EGS01_C40_DECIMAL = "0.417504"       # EGS01 line 1899, printed as "0.417 504..." (truncated or rounded)
+# CODATA22 lines 1784-1794: the l != 0 bracket of C40, read by hand.
+C40_LNE0_CODATA22_HAND = (
+    -R(100, 3) * a4 + R(215, 24) * zeta(5) - R(83, 72) * pi**2 * zeta(3) - R(139, 18) * zeta(3)
+    - R(25, 18) * ln2**4 + R(25, 18) * pi**2 * ln2**2 + R(298, 9) * pi**2 * ln2
+    + R(239, 2160) * pi**4 - R(17101, 810) * pi**2 - R(28259, 5184)
+)
+A16_CODATA22 = "1.181241456587"     # CODATA22 line 2962: three-loop electron g-2 coefficient A_1^(6)
+EGS01_B50_TOTAL = ("-6.862", "0.001")  # EGS01 line 2807, units alpha^2 (Z alpha)^5 / (pi n^3) m (older value)
 
 # PYP21 lines 679-684, He+ (1S). ln(Z alpha) = lnZa, ln(Lambda) = lnLam, ln(2 Lambda) = ln 2 + lnLam.
 Zs = sp.Symbol("Z")
@@ -390,7 +412,9 @@ def check_sources(srcdir, out):
     for key, (a, b) in C40_SPANS.items():
         text = "\n".join(lines[key][a - 1:b])
         brackets[key] = latex_bracket(text)
-    return brackets
+    key, a, b = C40_LNE0_SPAN
+    lne0 = latex_bracket("\n".join(lines[key][a - 1:b]))
+    return brackets, lne0
 
 
 def main(argv):
@@ -399,8 +423,9 @@ def main(argv):
     out.append("No QED correction is computed; nothing is compared with a helium value or with PYP21 Table 5.")
     out.append("")
     brackets = None
+    lines_c40_lne0 = None
     if len(argv) > 1:
-        brackets = check_sources(argv[1], out)
+        brackets, lines_c40_lne0 = check_sources(argv[1], out)
     else:
         out.append("Source check SKIPPED (no source directory given): comparisons use the transcriptions only.")
     out.append("")
@@ -442,7 +467,14 @@ def main(argv):
     out.append("     YPP19 SESE vs DMPC10 (as) x pi: %s vs %s, overlap: %s"
                % (fmt(ball(*YPP19_B50_SESE).mid(), 8), fmt((ball(*DMPC10_AS) * pi_).mid(), 8),
                   overlaps(ball(*YPP19_B50_SESE), ball(*DMPC10_AS) * pi_)))
+    egs = ball(*EGS01_B50_TOTAL) * pi_
+    sig = abs(egs.mid() - arb(B50_PYP21[0])) / arb(egs.rad())
+    out.append("   EGS01 line 2807 (older total, Pachucki 1994 and Eides-Shelyuto 1995): -6.862(1) x pi = %s +- %s;"
+               % (fmt(egs.mid(), 8), fmt(arb(egs.rad()), 2)))
+    out.append("     it lies %s times its own uncertainty from PYP21's value (information only; DMPC10 improved on it)"
+               % fmt(sig, 2))
     b50_ok = same and dm_round and rounds_to(tot_unc, "0.00013") and parts_ok and ysum_ok \
+        and rounds_to(vpvp, YPP19_B50_VPVP_PRINTED) \
         and overlaps(y_vac, ball(*DMPC10_VAC) * pi_) and overlaps(ball(*YPP19_B50_SESE), ball(*DMPC10_AS) * pi_)
     results["B50"] = b50_ok
     out.append("   Verdict B50: %s" % ("MATCH" if b50_ok else "DIFFERENCE"))
@@ -463,10 +495,15 @@ def main(argv):
         out.append("   (mechanical readings need the sources; skipped)")
     c40 = to_arb(C40_CODATA22_HAND)
     out.append("   C40 = %s" % c40.str(15))
+    egs_dec = arb(EGS01_C40_DECIMAL)
+    egs_dec_ok = bool(abs(c40 - egs_dec) < arb("1e-6"))
+    out.append("   EGS01 line 1899 prints '0.417 504...': agrees with the closed form to its 6 digits: %s" % egs_dec_ok)
     mvr = arb(MVR00_C40_DECIMAL)
-    out.append("   MvR00 line 458 prints 'approx 0.417508'; exact value minus 0.417508 = %s (a documented"
-               % (c40 - mvr).str(3))
-    out.append("     difference in MvR00's rounded decimal, not in the formula: it would round to %s)"
+    mvr_diff = c40 - mvr
+    mvr_differs = not bool(abs(mvr_diff) < arb("5e-7"))
+    out.append("   MvR00 line 458 prints 'approx 0.417508'; closed form minus 0.417508 = %s. Documented difference:"
+               % mvr_diff.str(3))
+    out.append("     MvR00's decimal, not its formula (the closed form rounds to %s, as EGS01 prints)"
                % c40.str(6, radius=False))
     # Normalization: the contact-density rule of PYP21 lines 406-410 applied to one nS electron.
     Q1sum = sp.Symbol("S4pd")     # sum_a <4 pi delta^3(r_a)>; helium: 2 Q1; one nS electron: 4 Z^3 / n^3
@@ -483,15 +520,46 @@ def main(argv):
     # term. PYP21 keeps only the contact (delta_l0) part, also for the 2^3P centroid. Over a fine-structure
     # centroid a spin-orbit term averages to zero: hydrogen sum_j (2j+1)/kappa, and helium 2^3P
     # sum_J (2J+1) <L.S>_J with L = S = 1.
+    lne0 = to_arb(C40_LNE0_CODATA22_HAND)
+    a16 = ball(A16_CODATA22)
+    lne0_ok = overlaps(lne0, -a16)
+    out.append("   l != 0 bracket of C40 (CODATA22 lines 1784-1794, hand reading) = %s; minus A_1^(6) of CODATA22"
+               % lne0.str(13))
+    out.append("     line 2962 (three-loop electron g-2, -1.181241456587): overlap %s. So it is the anomalous-moment term." % lne0_ok)
+    if lines_c40_lne0 is not None:
+        d_lne0 = sp.expand(lines_c40_lne0 - C40_LNE0_CODATA22_HAND)
+        out.append("     mechanical reading of the same lines minus the hand reading: %s" % d_lne0)
+        lne0_ok = lne0_ok and d_lne0 == 0
     ll = sp.Symbol("l", positive=True, integer=True)
     hyd_avg = sp.simplify((2 * ll + 2) / (-(ll + 1)) + (2 * ll) / ll)   # j = l + 1/2: kappa = -(l+1); j = l - 1/2: kappa = l
     he_avg = sum((2 * J + 1) * R(J * (J + 1) - 2 - 2, 2) for J in (0, 1, 2))
     out.append("   l != 0 part of C40 averaged over a fine-structure centroid: hydrogen sum_j (2j+1)/kappa = %s;"
                % hyd_avg)
-    out.append("     helium 2^3P sum_J (2J+1) <L.S>_J = %s. So the contact part alone is the centroid value." % he_avg)
+    # spin-spin (rank-2 tensor) term of the anomalous moment: <(L S) J | [L2 x S2]^0 | (L S) J> is proportional
+    # to (-1)^(L+S+J) {L S J; S L 2}; its (2J+1)-weighted sum over J vanishes.
+    from sympy.physics.wigner import wigner_6j
+    he_tensor = sum((2 * J + 1) * (-1)**(1 + 1 + J) * wigner_6j(1, 1, J, 1, 1, 2) for J in (0, 1, 2))
+    out.append("     helium 2^3P sum_J (2J+1) <L.S>_J = %s; rank-2 (spin-spin) term, sum_J (2J+1) (-1)^(L+S+J)"
+               " {L S J; S L 2} = %s." % (he_avg, sp.nsimplify(he_tensor)))
+    out.append("     So for a centroid the contact part alone remains.")
     results["C40"] = bool(c40_same) if c40_same is not None else None
-    results["centroid"] = hyd_avg == 0 and he_avg == 0
-    results["normalization"] = n2 and n3
+    results["centroid"] = hyd_avg == 0 and he_avg == 0 and sp.nsimplify(he_tensor) == 0 and lne0_ok
+    results["C40"] = results["C40"] and egs_dec_ok if results["C40"] is not None else None
+    results["MvR00_decimal_differs"] = mvr_differs
+    # Anchor for the rule "Q1 -> half the one-electron contact density" that does not rest on my algebra:
+    # PYP21 line 389 writes E_VP's contact terms as (1/pi)(... - pi^2/54 Z^2 - (1/15) Z^2 ln alpha^-2) Z Q1.
+    # A hydrogenic coefficient c (in alpha (Z alpha)^6/(pi n^3) m) becomes (c/2) Z^3 Q1/pi under the same rule.
+    La_ = sp.Symbol("La")
+    vp389 = (1 / pi) * (R(137, 1050) * Zs**2 - pi**2 / 54 * Zs**2 - R(1, 15) * Zs**2 * La_) * Zs * sp.Symbol("Q1")
+    per_q1 = sp.expand(vp389 / (Zs**3 * sp.Symbol("Q1") / pi))
+    wk_pi2 = per_q1.coeff(pi, 2)            # coefficient of pi^2: should be (-1/27)/2
+    lg = per_q1.coeff(La_)                  # coefficient of ln alpha^-2: should be V61/2
+    anchor = wk_pi2 == R(-1, 27) / 2 and lg == V61_CODATA22 / 2
+    out.append("   Anchor (PYP21 line 389, E_VP): per Z^3 Q1/pi, the pi^2 term %s = half of Wichmann-Kroll's -pi^2/27"
+               % (wk_pi2 * pi**2))
+    out.append("     and the ln alpha^-2 term %s = half of V61 = -2/15: %s. The same rule as used for E_rad2, E_rad3."
+               % (lg, anchor))
+    results["normalization"] = n2 and n3 and anchor
     out.append("   Verdict C40: %s" % ({True: "MATCH (exact)", False: "DIFFERENCE", None: "not checked"}[results["C40"]]))
     out.append("")
 
@@ -500,7 +568,7 @@ def main(argv):
     total = sp.expand((HEP_SE + HEP_L) * pi / Zs**6)
     lam_free = sp.expand(sp.diff(total, lnLam)) == 0
     out.append("   Sum independent of Lambda: %s" % lam_free)
-    tL = sp.expand(total.subs(lnZa, -Lsym / 2))       # ln(Z alpha) = -L/2
+    tL = sp.expand(total.subs(lnZa, -Lsym / 2).subs(lnLam, 0))   # ln(Z alpha) = -L/2; Lambda checked above
     poly = sp.Poly(tL, Lsym)
     A62_p = sp.nsimplify(poly.coeff_monomial(Lsym**2))
     A61_p = sp.simplify(poly.coeff_monomial(Lsym))
@@ -534,7 +602,8 @@ def main(argv):
         out.append("     vs %s, %s(%s): overlap %s" % (name, ref[0], ref[1][-1], o))
     out.append("   A60 with beta = +27.25990948 as printed in PYP21: %s; overlaps -30.92414946: %s"
                % (a60_print.str(10), overlaps(a60_print, ball(*A60_JCP05))))
-    results["A6i"] = a62_ok and a61_ok and all(ok60) and lam_free
+    results["A6i"] = a62_ok and a61_ok and all(ok60) and lam_free \
+        and rounds_to(a61_val, A61_YPP19_1S_PRINTED) and rounds_to(cH, JCP05_HCAL)
     results["beta"] = mag and overlaps(bsum, ball(*JCP05_LCAL)) and all(ok60) and not overlaps(a60_print, ball(*A60_JCP05))
     out.append("   Verdict A6i: %s" % ("MATCH" if results["A6i"] else "DIFFERENCE"))
     out.append("   Verdict beta: %s" % ("DIFFERENCE IN SIGN ONLY: beta = -27.25990948 (JCP05's L(1S)); "
@@ -566,8 +635,8 @@ def main(argv):
     out.append("   Verdict VP: %s" % ("MATCH (with the 1/pi)" if results["VP"] else "DIFFERENCE"))
     out.append("")
 
-    # ---------------------------------------------------------------- 7. Uehling low-momentum expansion (A2 row VP1)
-    out.append("7. Uehling term at low momentum (A2 row VP1): PYP21r lines 2053-2073")
+    # ---------------------------------------------------------------- 6. Uehling low-momentum expansion (A2 row VP1)
+    out.append("6. Uehling term at low momentum (A2 row VP1): PYP21r lines 2053-2073")
     v = sp.Symbol("v", positive=True)
     # omega(q^2) = (alpha/pi) sum_j q^(2j) I_j, I_j = int_4^oo u(t) t^(-j-1) dt (units m = 1); t = 4/(1 - v^2)
     tt = 4 / (1 - v**2)
@@ -594,7 +663,9 @@ def main(argv):
     out.append("")
 
     # ---------------------------------------------------------------- second reading of PYP21's He+ lines
-    out.append("6. Second reading: C0's independent hand transcription of the same He+ lines")
+    out.append("7. Consistency with C0's hand transcription of the same He+ lines (helium/checks/c0/formulas.py).")
+    out.append("   Not an independent reading: I had read C0's file before writing mine. C0 checked its file")
+    out.append("   mechanically against the LaTeX; the physics cross-checks above are the independent tests.")
     c0_path = pathlib.Path(__file__).resolve().parents[1] / "c0" / "formulas.py"
     try:
         # C0's formulas.py (helium/checks/c0), itself checked mechanically there; loaded by path
@@ -617,14 +688,18 @@ def main(argv):
     status = {
         "B50": "match" if results["B50"] else "DIFFERENCE",
         "C40": {True: "match (exact)", False: "DIFFERENCE", None: "not checked (no sources)"}[results["C40"]],
+        "MvR00_decimal": ("documented difference: MvR00 prints 0.417508, its formula gives 0.4175038"
+                          if results["MvR00_decimal_differs"] else "agrees"),
         "normalization": "match" if results["normalization"] else "DIFFERENCE",
-        "centroid": "spin-orbit part of C40 averages to zero" if results["centroid"] else "DOES NOT AVERAGE OUT",
+        "centroid": ("l != 0 part of C40 = -A_1^(6); its spin-orbit and spin-spin parts average to zero"
+                     if results["centroid"] else "DOES NOT AVERAGE OUT"),
         "A6i": "match" if results["A6i"] else "DIFFERENCE",
         "beta": ("match in magnitude; PYP21's printed sign is a typo (beta = -27.25990948)"
                  if results["beta"] else "UNRESOLVED"),
         "VP": "match, with the 1/pi missing from PYP21r line 2215" if results["VP"] else "DIFFERENCE",
         "VP1": "match (q^2 and q^4 terms; leading term also EGS01)" if results["VP1"] else "DIFFERENCE",
-        "second_reading": {True: "agrees", False: "DIFFERS", None: "skipped"}[results["second_reading"]],
+        "second_reading": {True: "agrees with C0 (not independent)", False: "DIFFERS",
+                           None: "skipped"}[results["second_reading"]],
     }
     out.append("Summary:")
     for k, v in status.items():
