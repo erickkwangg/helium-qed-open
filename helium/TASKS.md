@@ -39,6 +39,34 @@ These tasks produce written analysis in `helium/approaches/`, not new QED result
 - Do: write `helium/approaches/A4_routes.md`, comparing ways to check the theory independently: (i) re-deriving the NRQED α⁷ operators with automated algebra and a different regularization; (ii) all-order (in Zα) two-electron QED evaluated directly at Z = 2; (iii) extrapolating high-Z all-order results to Z = 2; (iv) a better α⁸ estimate, since it dominates the 52 kHz theory uncertainty; and any other route you find in the literature. For each: what it would establish, the main technical risk, the compute it needs (our budget: a DGX Spark, about $2,000 a month of cloud compute, and Claude agents), and the time to a first result. Recommend an order of work.
 - Done when: the recommendation is justified against the alternatives.
 
+### Pre-registration checks (from A2 section 7 and A4 section 4)
+
+The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-impact and that can run before registration, in A2's order. C0 compares with a published table; the owner approved it explicitly as setup work because it derives nothing new. Record any number these tasks produce as a project claim at status `derived` at most.
+
+### C0 — Re-assemble PYP21 Table 5 from the printed formulas `setup`
+- Status: todo
+- Prerequisites: A2
+- Do: following A2 section 7 (row C0), evaluate every entry of PYP21 Table 5 (E_L, E_SE, E_VP, E_rad2, E_rad3, E_exch, the total, the MHz row and He − He⁺, for 2³S, 2³P and He⁺) from the printed formulas (PYP21 lines 242–429 and 675–689 of the arXiv v2 source) and the printed Tables 1–4, which are transcription-checked in `helium/targets/reference_values.yaml`. Use exact or high-precision arithmetic in a script under `helium/checks/c0/`. Transcribe each formula from the LaTeX source and record its location. Report every entry that does not reproduce, to the printed number of digits, and trace each mismatch to its cause (a formula typo, a transcription slip, a sign, or a real inconsistency). Write `helium/checks/c0/REPORT.md`.
+- Done when: every Table 5 entry is either reproduced or has a traced, documented mismatch.
+
+### C1 — Divergence bookkeeping across the parts of E⁽⁷⁾ `setup`
+- Status: todo
+- Prerequisites: A2
+- Do: following A2 section 7 (row C1), use SymPy to transcribe every divergent term that each part drops or cancels: the λ², λ, √λ, ln λ, ln²λ and 1/ε terms of E_L (YPP18 appendices), E_exch (PYP20) and E_SE and E_VP (PYP21r). Bring them to one cutoff normalization (Λ = mα²λ, as fixed by PYP20's erratum) and one subtraction point, and check that every divergence cancels in the sum. Compare no finite value with any published number. Put the scripts in `helium/checks/c1/` and write `REPORT.md`: one table row per divergent structure, showing where it arises, where it cancels, and whether the cancellation is exact.
+- Done when: every divergent structure has a row, and any leftover term is traced to its operator.
+
+### C4a — Definitions of the regularized operators `setup`
+- Status: todo
+- Prerequisites: A2
+- Do: following A2 section 7 (row C4, the definitions half only), re-derive from the d-dimensional expressions the definitions of the regularized operators used in PYP21 (Q₅₁, Q₅₄ to Q₅₈, Q₆₂, Q₆₃, and the ln r + γ forms), and check that each matches the form the formulas assume. Do not evaluate any expectation value or compare with Table 4: that is W2 work. Output `helium/checks/c4a/REPORT.md`, with SymPy scripts.
+- Done when: every listed operator definition is re-derived, with either a match or a documented difference.
+
+### C8 — Hydrogenic constants from an independent reference `setup`
+- Status: todo
+- Prerequisites: A2
+- Do: following A2 section 7 (row C8), confirm each hydrogenic input that PYP21 uses (B₅₀, the three-loop bracket, the A₆ᵢ coefficients, β = 27.259 909 48, and the He⁺ formulas) against an independent hydrogen-theory reference, such as CODATA's hydrogen theory or Yerokhin, Pachucki and Patkóš, Ann. Phys. 531, 1800324 (2019), and record each source location. Write `helium/checks/c8/REPORT.md`.
+- Done when: every hydrogenic input has an independent source, with a match or a documented difference.
+
 ### S1 — Pinned environment `setup`
 - Status: done
 - Prerequisites: none
