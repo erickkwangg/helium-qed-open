@@ -7,7 +7,7 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
 - A task is eligible when its status is `todo` or `in progress` and all its
   prerequisites are `done`.
 - Until README.md records an OSF DOI for the preregistration, only tasks
-  tagged `setup` are eligible.
+  tagged `setup` or `waived` (a recorded deviation) are eligible.
 - Tasks tagged `needs-spark` wait for the DGX Spark.
 - An `in progress` task comes before any `todo` task; otherwise file order.
 
@@ -94,7 +94,7 @@ def eligible_tasks(tasks, preregistered):
         for task in tasks
         if task.status in ("todo", "in progress")
         and "needs-spark" not in task.tags
-        and (preregistered or "setup" in task.tags)
+        and (preregistered or "setup" in task.tags or "waived" in task.tags)
         and all(prereq in done for prereq in task.prereqs)
     ]
     eligible.sort(key=lambda task: (task.status != "in progress", task.order))

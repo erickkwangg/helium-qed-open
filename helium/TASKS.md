@@ -49,6 +49,18 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
 - Do: following A2 section 7 (row C0), evaluate every entry of PYP21 Table 5 (E_L, E_SE, E_VP, E_rad2, E_rad3, E_exch, the total, the MHz row and He − He⁺, for 2³S, 2³P and He⁺) from the printed formulas (PYP21 lines 242–429 and 675–689 of the arXiv v2 source) and the printed Tables 1–4, which are transcription-checked in `helium/targets/reference_values.yaml`. Use exact or high-precision arithmetic in a script under `helium/checks/c0/`. Transcribe each formula from the LaTeX source and record its location. Report every entry that does not reproduce, to the printed number of digits, and trace each mismatch to its cause (a formula typo, a transcription slip, a sign, or a real inconsistency). Write `helium/checks/c0/REPORT.md`.
 - Done when: every Table 5 entry is either reproduced or has a traced, documented mismatch.
 
+### R2 — H-B all-order cross-check, run before registration `waived`
+- Status: todo
+- Prerequisites: S5, S6, A3
+- Do: run the analysis exactly as fixed in `helium/approaches/A3_hb_analysis_plan.md`, as committed in 6c36296 (2026-12-12 23:31 UTC, before any data were fitted). Do not change the plan; anything outside it is labelled exploratory and reported separately. Put the code in `helium/allorder-crosscheck/analysis/` and the result in `helium/allorder-crosscheck/RESULT.md`, with each state's D, U and verdict and the outcome category of A3 section 6.5. Label the whole result exploratory, because the preregistration was not posted when it ran (DEVIATIONS.md D-001). Record it as a project claim at status `derived`.
+- Done when: RESULT.md gives each state's D, U and verdict and the joint outcome, as A3 prescribes.
+
+### X1 — Independent derivation of E_exch's three-body contact term `waived`
+- Status: todo
+- Prerequisites: A2, A4
+- Do: route (i-1) of A4 and check C3 of A2, for the term that carries almost all of E_exch: the coefficient of Z δ³(r₁)/r in PYP20's final operator (equation `eq:H7exch`: (88/45) Z δ³(r₁)/r (−193/165 + ln(2λ) + ln α + γ + ln r)), and its counterparts in E_SE and E_VP. Re-derive it from NRQED in computer algebra (SymPy, or FORM if needed). Do it first in the reference conventions (cutoff Λ = mα²λ and dimensional regularization, as in PYP20), then in a second regularization or gauge. Work in `helium/derivation/a7-nonradiative/x1/`, keep every step as code, and describe the derivation's structure in `NOTES.md`. The task spans many runs: at the end of each run, leave it `in progress` with precise notes. Comparing the final coefficient with PYP20's is the point of the task. Report the agreement or the difference as a project claim at status `derived`, labelled exploratory (DEVIATIONS.md D-001). An agreement is as valuable as a disagreement; do not tune the work toward either.
+- Done when: the coefficient is derived in both schemes, with a documented comparison to PYP20.
+
 ### C1 — Divergence bookkeeping across the parts of E⁽⁷⁾ `setup`
 - Status: todo
 - Prerequisites: A2
@@ -145,10 +157,6 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
 ### R1 — H-0 certified critical-charge bound
 - Status: blocked (preregistration)
 - Prerequisites: S9
-
-### R2 — H-B all-order cross-check analysis
-- Status: blocked (preregistration)
-- Prerequisites: S4, S6
 
 ### R3 — W2 lower orders, the competence gate
 - Status: blocked (preregistration; expert collaborator)
