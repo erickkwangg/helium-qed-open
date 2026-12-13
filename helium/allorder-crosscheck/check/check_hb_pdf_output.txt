@@ -1,0 +1,13 @@
+# Output of check_hb_pdf.py (task S6, checker), run 2026-12-13T00:24Z with pdftotext 26.01.0 -layout
+# arXiv:2206.14161v1 PDF sha256 9c1e191f81e085431f65040f8aac3fd10bd82fb9a2c53f9dcc4b94233ae2f4e6
+# arXiv:2211.17062v1 PDF sha256 f51c17abdcf31f66a3c1fe3a78e8c6ba08d77536ea4650e14bb31d616becb6d2
+values found in PDF text: 766; not checkable (stacked fractions): 7; missing: 0
+  not checkable: YPP22a tab:coef:nonmix 1^1S a_{61} = 1/16
+  not checkable: YPP22a tab:coef:nonmix 2^1S a_{61} = 1/81
+  not checkable: YPP22a tab:coef:nonmix 2^1P_1 a_{61} = 1/243
+  not checkable: YPP23 unlabelled eq. c_1^(8,1) = (427/192 - ln 2) delta_1 c_1^(8,1)/delta_1, rational part value = 427/192
+  not checkable: YPP22a text after eq7: a_81 = (427/192 - ln 2) c_1 a_81/c_1, rational part value = 427/192
+  not checkable: YPP23 Sec. Higher-order effects (outside SOURCES.md (c)) E_D^(8)(2s)=E_D^(8)(2p_1/2), coefficient of Z^8 value = -429/32768
+  not checkable: YPP23 Sec. Higher-order effects (outside SOURCES.md (c)) E_D^(8)(2p_3/2), coefficient of Z^8 value = -5/32768
+table rows found in column order: 124 of 124 (1 of them split by the PDF layout over two adjacent lines)
+  row split over PDF text lines 537-538, values in column order: ('YPP22a', 'tab:ho:nonmix', '1^1S Z=14', '')
