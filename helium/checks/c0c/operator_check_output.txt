@@ -1,0 +1,2 @@
+kappa-linear part of PYP21 H_fs (lines 341-353) minus PYP21r H''(5)_SE (lines 486-490): 0
+check passes

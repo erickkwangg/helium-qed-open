@@ -71,3 +71,28 @@ def test_he_plus_constants(res):
     # beta < 0 gives the hydrogenic 1S self-energy constant A60 = -30.924 149 46...
     assert abs(res["A60_implied"]["beta_negative"] + 30.92414946) < 1e-8
     assert abs(res["he_plus"]["E_VP (line 2215 with 1/pi)"] + 34.716) < 0.001
+
+
+def test_angular_prefactors():
+    """Printed B and C rows equal their part of PYP21 lines 369-381; Q_D rows are half of it."""
+    spec = importlib.util.spec_from_file_location(
+        "angular_check", ROOT / "helium" / "checks" / "c0c" / "angular_check.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    ratios = dict(m.rows())
+    assert len(ratios) == 10
+    for name, r in ratios.items():
+        expected = 0.5 if " D, " in name else 1.0
+        assert abs(r - expected) < 1e-12, name
+
+
+def test_operator_spot_check():
+    """PYP21r's H''(5)_SE equals the kappa-linear part of PYP21's H_fs (numerical spot check)."""
+    spec = importlib.util.spec_from_file_location(
+        "operator_check", ROOT / "helium" / "checks" / "c0c" / "operator_check.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.spot_check() < 1e-30
+    # and the compared operator is not trivially zero
+    vals = {v: m.sp.Rational(i + 3, 7) for i, v in enumerate(sorted(m.h5_pyp21r().free_symbols, key=str))}
+    assert abs(float(m.h5_pyp21r().diff(m.k).evalf(30, subs=vals))) > 1e-6

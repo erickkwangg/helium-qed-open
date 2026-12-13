@@ -1,0 +1,124 @@
+C0c vs C0: PYP21 Table 5 re-assembly, entry by entry
+C0 file: helium/checks/c0/c0_reassemble_output.txt; C0c file: helium/checks/c0c/c0c_results.json
+Columns: entry | state | C0c midpoint | C0 midpoint | difference | allowed (radii + inputs) | C0c verdict | C0 overlap | same verdict
+
+Pass 1 (C0) vs S0: every formula as printed, rows once (C0c): 26 C0 entries, 26 C0c entries
+  E_L                2^3S         -804.305500000     -804.305500000    0.0e+00  3.0e-04  match      yes  same
+  E_L                2^3P         -767.828400000     -767.828400000    0.0e+00  1.2e-03  match      yes  same
+  E_L                He+(1S)       325.561497097      325.561497097    4.2e-10  1.2e-06  DIFFERS    NO   same
+  E_SE               2^3S         -379.055683428     -379.055683408   -2.0e-08  6.0e-04  DIFFERS    NO   same
+  E_SE               2^3P         -359.217312182     -359.217312260    7.8e-08  6.0e-04  DIFFERS    NO   same
+  E_SE               He+(1S)      -367.553512208     -367.553512208   -4.5e-10  1.0e-06  match      yes  same
+  E_VP               2^3S          -36.094817248      -36.094817248    3.9e-10  1.1e-05  last-digit NO   same
+  E_VP               2^3P          -34.381312802      -34.381312801   -1.6e-09  1.1e-05  match      yes  same
+  E_VP               He+(1S)      -111.536445048     -111.536445048   -1.4e-10  1.0e-06  DIFFERS    NO   same
+  E_rad2             2^3S          -72.471657844      -72.471657844   -4.0e-11  3.9e-05  last-digit NO   same
+  E_rad2             2^3P          -69.096350250      -69.096350250    2.1e-11  3.7e-05  match      yes  same
+  E_rad2             He+(1S)       -69.885581222      -69.885581222    3.6e-11  3.3e-05  last-digit NO   same
+  E_rad3             2^3S            0.223414512        0.223414512    2.7e-13  1.0e-06  match      yes  same
+  E_rad3             2^3P            0.213009166        0.213009166   -1.5e-13  1.0e-06  match      yes  same
+  E_rad3             He+(1S)         0.215442195        0.215442195   -2.3e-13  1.0e-06  match      yes  same
+  E_exch             2^3S          -10.639130261      -10.639130253   -7.3e-09  1.5e-05  match      yes  same
+  E_exch             2^3P           -9.950857403       -9.950857399   -4.1e-09  1.9e-05  last-digit NO   same
+  E_exch             He+(1S)         0.000000000        0.000000000    0.0e+00  1.0e-06  match      yes  same
+  E7                 2^3S        -1302.343374269    -1302.343374240   -2.9e-08  9.6e-04  DIFFERS    NO   same
+  E7                 2^3P        -1240.261223471    -1240.261223540    6.9e-08  1.9e-03  DIFFERS    NO   same
+  E7                 He+(1S)      -223.198599186     -223.198599186    1.6e-10  3.3e-05  DIFFERS    NO   same
+  E7_MHz             2^3S         -177.319779234     -177.319779230   -3.6e-09  1.3e-04  match      yes  same
+  E7_MHz             2^3P         -168.867021312     -168.867021322    1.0e-08  2.6e-04  DIFFERS    NO   same
+  E7_MHz             He+(1S)       -30.389471099      -30.389471099    4.3e-11  5.4e-06  DIFFERS    NO   same
+  HeMinusHeplus_MHz  2^3S         -146.930308135     -146.930308131   -3.9e-09  1.4e-04  DIFFERS    NO   same
+  HeMinusHeplus_MHz  2^3P         -138.477550213     -138.477550223    1.0e-08  2.6e-04  DIFFERS    NO   same
+  -> 26 of 26 agree
+
+Pass 2 (C0) vs S1: beta negative, 1/pi restored, rows once (C0c): 26 C0 entries, 26 C0c entries
+  E_L                2^3S         -804.305500000     -804.305500000    0.0e+00  3.0e-04  match      yes  same
+  E_L                2^3P         -767.828400000     -767.828400000    0.0e+00  1.2e-03  match      yes  same
+  E_L                He+(1S)      -785.107134449     -785.107134449   -3.7e-10  1.2e-06  match      yes  same
+  E_SE               2^3S         -379.055683428     -379.055683408   -2.0e-08  6.0e-04  DIFFERS    NO   same
+  E_SE               2^3P         -359.217312182     -359.217312260    7.8e-08  6.0e-04  DIFFERS    NO   same
+  E_SE               He+(1S)      -367.553512208     -367.553512208   -4.5e-10  1.0e-06  match      yes  same
+  E_VP               2^3S          -36.094817248      -36.094817248    3.9e-10  1.1e-05  last-digit NO   same
+  E_VP               2^3P          -34.381312802      -34.381312801   -1.6e-09  1.1e-05  match      yes  same
+  E_VP               He+(1S)       -34.716003960      -34.716003960   -4.5e-12  1.0e-06  match      yes  same
+  E_rad2             2^3S          -72.471657844      -72.471657844   -4.0e-11  3.9e-05  last-digit NO   same
+  E_rad2             2^3P          -69.096350250      -69.096350250    2.1e-11  3.7e-05  match      yes  same
+  E_rad2             He+(1S)       -69.885581222      -69.885581222    3.6e-11  3.3e-05  last-digit NO   same
+  E_rad3             2^3S            0.223414512        0.223414512    2.7e-13  1.0e-06  match      yes  same
+  E_rad3             2^3P            0.213009166        0.213009166   -1.5e-13  1.0e-06  match      yes  same
+  E_rad3             He+(1S)         0.215442195        0.215442195   -2.3e-13  1.0e-06  match      yes  same
+  E_exch             2^3S          -10.639130261      -10.639130253   -7.3e-09  1.5e-05  match      yes  same
+  E_exch             2^3P           -9.950857403       -9.950857399   -4.1e-09  1.9e-05  last-digit NO   same
+  E_exch             He+(1S)         0.000000000        0.000000000    0.0e+00  1.0e-06  match      yes  same
+  E7                 2^3S        -1302.343374269    -1302.343374240   -2.9e-08  9.6e-04  DIFFERS    NO   same
+  E7                 2^3P        -1240.261223471    -1240.261223540    6.9e-08  1.9e-03  DIFFERS    NO   same
+  E7                 He+(1S)     -1257.046789645    -1257.046789640   -4.8e-09  3.3e-05  last-digit NO   same
+  E7_MHz             2^3S         -177.319779234     -177.319779230   -3.6e-09  1.3e-04  match      yes  same
+  E7_MHz             2^3P         -168.867021312     -168.867021322    1.0e-08  2.6e-04  DIFFERS    NO   same
+  E7_MHz             He+(1S)      -171.152449984     -171.152449984    3.7e-10  5.4e-06  match      yes  same
+  HeMinusHeplus_MHz  2^3S           -6.167329250       -6.167329246   -3.8e-09  1.4e-04  last-digit NO   same
+  HeMinusHeplus_MHz  2^3P            2.285428672        2.285428662    9.9e-09  2.6e-04  DIFFERS    NO   same
+  -> 26 of 26 agree
+
+Pass 3 (C0) vs S3: beta negative, 1/pi restored, all spin-dependent rows twice (C0c): 26 C0 entries, 26 C0c entries
+  E_L                2^3S         -804.305500000     -804.305500000    0.0e+00  3.0e-04  match      yes  same
+  E_L                2^3P         -767.828400000     -767.828400000    0.0e+00  1.2e-03  match      yes  same
+  E_L                He+(1S)      -785.107134449     -785.107134449   -3.7e-10  1.2e-06  match      yes  same
+  E_SE               2^3S         -379.060971428     -379.060971408   -2.0e-08  6.0e-04  match      yes  same
+  E_SE               2^3P         -359.257452182     -359.257452260    7.8e-08  6.1e-04  match      yes  same
+  E_SE               He+(1S)      -367.553512208     -367.553512208   -4.5e-10  1.0e-06  match      yes  same
+  E_VP               2^3S          -36.094817248      -36.094817248    3.9e-10  1.1e-05  last-digit NO   same
+  E_VP               2^3P          -34.381312802      -34.381312801   -1.6e-09  1.1e-05  match      yes  same
+  E_VP               He+(1S)       -34.716003960      -34.716003960   -4.5e-12  1.0e-06  match      yes  same
+  E_rad2             2^3S          -72.471657844      -72.471657844   -4.0e-11  3.9e-05  last-digit NO   same
+  E_rad2             2^3P          -69.096350250      -69.096350250    2.1e-11  3.7e-05  match      yes  same
+  E_rad2             He+(1S)       -69.885581222      -69.885581222    3.6e-11  3.3e-05  last-digit NO   same
+  E_rad3             2^3S            0.223414512        0.223414512    2.7e-13  1.0e-06  match      yes  same
+  E_rad3             2^3P            0.213009166        0.213009166   -1.5e-13  1.0e-06  match      yes  same
+  E_rad3             He+(1S)         0.215442195        0.215442195   -2.3e-13  1.0e-06  match      yes  same
+  E_exch             2^3S          -10.639130261      -10.639130253   -7.3e-09  1.5e-05  match      yes  same
+  E_exch             2^3P           -9.950857403       -9.950857399   -4.1e-09  1.9e-05  last-digit NO   same
+  E_exch             He+(1S)         0.000000000        0.000000000    0.0e+00  1.0e-06  match      yes  same
+  E7                 2^3S        -1302.348662269    -1302.348662240   -2.9e-08  9.6e-04  match      yes  same
+  E7                 2^3P        -1240.301363471    -1240.301363540    6.9e-08  1.9e-03  match      yes  same
+  E7                 He+(1S)     -1257.046789645    -1257.046789640   -4.8e-09  3.3e-05  last-digit NO   same
+  E7_MHz             2^3S         -177.320499218     -177.320499214   -4.0e-09  1.3e-04  match      yes  same
+  E7_MHz             2^3P         -168.872486549     -168.872486559    9.8e-09  2.6e-04  match      yes  same
+  E7_MHz             He+(1S)      -171.152449984     -171.152449984    3.7e-10  5.4e-06  match      yes  same
+  HeMinusHeplus_MHz  2^3S           -6.168049234       -6.168049231   -3.8e-09  1.4e-04  match      yes  same
+  HeMinusHeplus_MHz  2^3P            2.279963434        2.279963425    9.9e-09  2.6e-04  match      yes  same
+  -> 26 of 26 agree
+
+Largest |C0c - C0| over all 78 compared values: 7.80e-08
+
+Pieces (C0c reading 'rows once' for E_SE^sec, as in C0's 'Pieces' line):
+  2^3S E_exch first order            C0c       -10.5788030252  C0       -10.5788030179  diff  -7.3e-09  ok
+  2^3S E_exch^sec                    C0c        -0.0603272355  C0        -0.0603272355  diff  -1.3e-14  ok
+  2^3S E_SE first order              C0c      -809.1051274357  C0      -809.1051274150  diff  -2.1e-08  ok
+  2^3S E_SE^sec (rows once)          C0c       430.0494440073  C0       430.0494440070  diff   3.0e-10  ok
+  2^3S E_VP first order              C0c       -27.4770674889  C0       -27.4770674893  diff   3.8e-10  ok
+  2^3S E_VP^sec                      C0c        -8.6177497590  C0        -8.6177497590  diff  -4.8e-12  ok
+  2^3P E_exch first order            C0c        -9.9508775398  C0        -9.9508775357  diff  -4.1e-09  ok
+  2^3P E_exch^sec                    C0c         0.0000201371  C0         0.0000201371  diff  -4.7e-17  ok
+  2^3P E_SE first order              C0c      -763.2810610334  C0      -763.2810611120  diff   7.9e-08  ok
+  2^3P E_SE^sec (rows once)          C0c       404.0637488514  C0       404.0637488510  diff   4.4e-10  ok
+  2^3P E_VP first order              C0c       -26.2835849283  C0       -26.2835849267  diff  -1.6e-09  ok
+  2^3P E_VP^sec                      C0c        -8.0977278741  C0        -8.0977278741  diff   3.3e-12  ok
+  He+ A60 implied (beta < 0)         C0c       -30.9241494643  C0       -30.9241494643  diff  -1.4e-14  ok
+  2^3S E_SE, only Q_D rows twice     C0c      -379.0569084284  C0      -379.0569084080  diff  -2.0e-08  ok
+  2^3P E_SE, only Q_D rows twice     C0c      -359.2202511820  C0      -359.2202512600  diff   7.8e-08  ok
+  He+ E_L + E_SE (beta < 0)          C0c     -1152.6606466578  C0     -1152.6606466600  diff   2.2e-09
+
+Inputs that differ in origin:
+  2^3S: E0 C0c (PYP21 Table 6) -2.175229378237 vs C0 (Aznabaev 2018) -2.175229378237: diff 1.7e-14
+  2^3S: E4 C0c (PYP21 Table 6) -2.1644779731 vs C0 (PYP16 Table II) -2.1644779720: diff -1.1e-09
+  2^3P: E0 C0c (PYP21 Table 6) -2.133164190779 vs C0 (Aznabaev 2018) -2.133164190779: diff 8.9e-15
+  2^3P: E4 C0c (PYP21 Table 6) -1.9673583729 vs C0 (PYP16 Table II) -1.9673583770: diff 4.1e-09
+
+B_50 values for which each printed E_rad2 entry is met by the enclosure (C0c recomputation):
+  2^3S     C0c [-21.554424, -21.554125]   C0 [-21.554424, -21.554125]   ok
+  2^3P     C0c [-21.554517, -21.554204]   C0 [-21.554517, -21.554204]   ok
+  He+(1S)  C0c [-21.554445, -21.554137]   C0 [-21.554445, -21.554136]   ok
+  all three: [-21.554424, -21.554204]; printed B_50 = -21.55447(13), i.e. [-21.55460, -21.55434]
+
+OVERALL: agree

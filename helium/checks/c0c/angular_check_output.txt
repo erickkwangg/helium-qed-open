@@ -1,0 +1,21 @@
+Ratio (printed row) / (matching part of PYP21 lines 369-381, with Q'_D = 2 Q_D):
+  2^3S row B, 3P^e, 2/(3pi) <S|Q'^i_B|nP^i><nP^j|Q^j_B|S>            1.000000000000
+  2^3S row C, 1P^e, 1/(3pi) <S|Q'^i_C|nP^i><nP^j|Q^j_C|S>            1.000000000000
+  2^3S row D, 3D^e, 1/(3pi) <nD^ij|Q^ij_D|S>^2                       0.500000000000
+  2^3P row B, 3P^o, 1/(3pi) <P|i eps Q'_B|nP><nP|i eps Q_B|P>        1.000000000000
+  2^3P row B, 3D^o, 2/(3pi) <P^i|Q'^j_B|nD^ij><nD^lm|Q^l_B|P^m>      1.000000000000
+  2^3P row C, 1P^o, 1/(6pi) <P|i eps Q'_C|nP><nP|i eps Q_C|P>        1.000000000000
+  2^3P row C, 1D^o, 1/(3pi) <P^i|Q'^j_C|nD^ij><nD^lm|Q^l_C|P^m>      1.000000000000
+  2^3P row D, 3P^o, 1/(5pi) <nP^i|Q^ik_D|P^k>^2                      0.500000000000
+  2^3P row D, 3D^o, 2/(9pi) <nD^ij|i eps_ikl Q^jk_D|P^l>^2           0.500000000000
+  2^3P row D, 3F^o, 1/(3pi) <nF^ijk|Q^ij_D|P^k>^2                    0.500000000000
+A ratio of 1 means the row, as printed, is that part of the formula; 1/2 means the row is
+half of it (the formula has Q'_D = 2 Q_D where the row squares Q_D).
+
+Size of the spin-dependent rows as printed (sum over the rows of each kind):
+  2^3S: B + C rows = -0.004063 alpha^7 m = -0.553 kHz;  Q_D rows = -0.001225 alpha^7 m = -0.167 kHz
+  2^3P: B + C rows = -0.037201 alpha^7 m = -5.065 kHz;  Q_D rows = -0.002939 alpha^7 m = -0.400 kHz
+Formulas with the row labels as printed (B + C once, Q_D twice) minus Table 5's reading (all twice) = -(B + C):
+  2^3S: +0.553 kHz on the level
+  2^3P: +5.065 kHz on the level
+  2^3S-2^3P transition (E(2^3P) - E(2^3S)): +4.512 kHz

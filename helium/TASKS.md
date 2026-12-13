@@ -44,11 +44,18 @@ These tasks produce written analysis in `helium/approaches/`, not new QED result
 The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-impact and that can run before registration, in A2's order. C0 compares with a published table; the owner approved it explicitly as setup work because it derives nothing new. Record any number these tasks produce as a project claim at status `derived` at most.
 
 ### C0c — Blind re-assembly of PYP21 Table 5 `setup` `checker`
-- Status: todo
+- Status: done (2026-12-13, run 49088534008)
 - Prerequisites: C0
 - Notes: added by the owner on 2026-12-13, at C0's request (REPORT.md, "For the humans", item 1a). It runs ahead of C1, C4a and C8 because C0 found a suspected inconsistency in a published table (M3), which must be confirmed before anyone writes to the authors.
 - Do: without opening `helium/checks/c0/`, C0's task notes, claim P-005 or `tests/test_c0_reassemble.py`, re-assemble every entry of PYP21 Table 5 (E_L, E_SE, E_VP, E_rad2, E_rad3, E_exch, the total, the MHz row and He − He⁺, for 2³S, 2³P and He⁺) with your own code. Use only the papers' LaTeX sources (PYP21 lines 242–429 and 675–689 of the arXiv v2 source, and PYP21r for the He⁺ vacuum polarization), the transcription-checked tables in `helium/targets/reference_values.yaml`, and other published sources you cite yourself. Use interval or high-precision arithmetic, and transcribe each formula with its source line. CLAUDE.md asks every session to read the last journal entries, and C0's entry describes its findings (two typos and a factor of 2 in the spin-dependent second-order rows): record that as a limit, as S4 and S6 did, and decide every reading yourself from the sources. Put the code and output in `helium/checks/c0c/` and commit them. Only then open C0's `c0_reassemble_output.txt` and compare entry by entry with a script. Write `helium/checks/c0c/REPORT.md`.
 - Done when: every Table 5 entry is compared with C0's value, every difference is resolved or documented, and the report says whether the spin-dependent second-order rows must be counted twice to reproduce Table 5's E_SE.
+- Result (checker, 2026-12-13): `helium/checks/c0c/REPORT.md`; claim P-014 (derived).
+  - Blind re-assembly in arb interval arithmetic (`c0c_reassemble.py`), committed and pushed in 8e37e99 before C0's output was opened. E₀ and E⁽⁴⁾ come from PYP21 Table 6. A provenance check finds all 86 coefficient strings of the code on the cited lines of the two LaTeX sources.
+  - Table 5 is reproduced only with β = −27.2599 (He⁺), the 1/π in PYP21r line 2215, and all spin-dependent rows of Tables 2–3 counted twice. Then 21 entries match, 5 are within one last-digit unit (cut, not rounded) and none differ.
+  - Answer to the "Done when" question: yes, all of them, both states. The multiplier needed is 2.005 ± 0.15 (2³S) and 1.989 ± 0.020 (2³P); partial doublings fail.
+  - Comparison with C0 (`compare_with_c0.py`): all 78 values (26 entries × 3 readings) agree within 7.8 × 10⁻⁸, with the same verdicts. The pieces, A₆₀ and the B₅₀ windows also agree. No difference was left to resolve.
+  - New (`angular_check.py`, `operator_check.py`): the printed B and C row prefactors equal their parts of lines 369–381, and the Q_D rows are half of theirs (Q′_D = 2Q_D). So the open factor of 2 concerns only the B and C rows: 0.553 kHz for 2³S and 5.065 kHz for 2³P (4.5 kHz on the transition), not 0.7 and 5.5 kHz.
+  - Limit: C0's journal entry, read first as CLAUDE.md requires, named its findings.
 
 ### R2c — Blind re-run of the H-B analysis `waived` `checker`
 - Status: todo
