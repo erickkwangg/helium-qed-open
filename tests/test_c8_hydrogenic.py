@@ -19,6 +19,7 @@ R = sp.Rational
 def test_main_without_sources(capsys):
     res = c8.main(["c8_hydrogenic.py"])
     assert res["B50"] and res["normalization"] and res["A6i"] and res["beta"] and res["VP"]
+    assert res["VP1"] and res["centroid"]
     assert res["C40"] is None                      # the mechanical C40 readings need the sources
     assert res["second_reading"] is True           # agrees with C0's hand transcription
     assert "Source check SKIPPED" in capsys.readouterr().out
@@ -30,7 +31,8 @@ def test_committed_output_summary():
     assert "Cited lines: %d quotes, all found on their lines." % len(c8.QUOTES) in text
     assert text.count("minus hand reading of CODATA22: 0") == 4
     for line in ["  B50             match", "  C40             match (exact)", "  A6i             match",
-                 "  normalization   match", "  second_reading  agrees"]:
+                 "  normalization   match", "  second_reading  agrees",
+                 "  VP1             match (q^2 and q^4 terms; leading term also EGS01)"]:
         assert line in text
 
 

@@ -103,6 +103,15 @@ QUOTES = [
     # PYP21r: hydrogenic vacuum polarization, nS
     ("PYP21r", 2215, r"E^{en}_{\textrm{Ue}}({\rm hydr},nS) =Z^6\bigg[\frac{19}{35\,n^5} - \frac{4}{15\,n^4} - \frac{1724}{1575\,n^3} + \frac{4}{15\,n^3}\bigg(\gamma + \Psi(n) - \ln\frac{n}{2}\bigg)-\frac{2}{15n^3}\ln\big[(Z\alpha)^{-2}\big]\bigg]"),
     ("PYP21r", 2224, r"E_{\textrm{WK}}^{en} = \bigg(\frac{19}{45}-\frac{\pi^2}{27}\bigg)\Big< Z^3\,\delta^3(r_1)+Z^3\,\delta^3(r_2)\Big>"),
+    # PYP21r: the Uehling term in momentum space (A2 row VP1)
+    ("PYP21r", 2053, r"\frac{g_{\mu\nu}}{q_0^2-q^2}\to\frac{g_{\mu\nu}}{q_0^2-q^2}\,\big[1-\omega\big(q_0^2-q^2\big)\big]"),
+    ("PYP21r", 2057, r"\omega\big(q^2\big) &=& \frac{\alpha}{\pi}\, q^2\int_4^\infty d(k^2)\frac{1}{k^2(k^2-q^2)}u(k^2)"),
+    ("PYP21r", 2061, r"u(k^2)=\frac13\sqrt{1-\frac{4}{k^2}}\bigg(1+\frac{2}{k^2}\bigg)"),
+    ("PYP21r", 2066, r"\frac{\alpha}{15\pi}\,q^2+\frac{\alpha}{140\pi}\,q^4+\cdots"),
+    ("PYP21r", 2072, r"\delta V^{(1)} &=& -\frac{4\,\alpha^2}{15}Z\,\delta^d(r_1) + (1\leftrightarrow2)"),
+    ("PYP21r", 2073, r"\delta V^{(2)} &=& -\frac{\alpha^2}{35}\vec\nabla^2 Z\,\delta^d(r_1) + (1\leftrightarrow2)"),
+    ("EGS01", 981, r"\frac{\alpha}{15\pi m^2}\Delta V"),
+    ("EGS01", 982, r"=-\frac{4}{15}\frac{\alpha(Z\alpha)}{m^2}\delta({\bf r}),"),
     # CODATA 2022 (Sec. on the hydrogen theory)
     ("CODATA22", 1399, r"E_{\rm SE}^{(2)} = \frac{\alpha}{\rmpi}{(Z\alpha)^4\over n^3}"),
     ("CODATA22", 1409, r"+\left(Z\alpha\right)^2\!\big[A_{62}{\cal L}^2"),
@@ -557,6 +566,33 @@ def main(argv):
     out.append("   Verdict VP: %s" % ("MATCH (with the 1/pi)" if results["VP"] else "DIFFERENCE"))
     out.append("")
 
+    # ---------------------------------------------------------------- 7. Uehling low-momentum expansion (A2 row VP1)
+    out.append("7. Uehling term at low momentum (A2 row VP1): PYP21r lines 2053-2073")
+    v = sp.Symbol("v", positive=True)
+    # omega(q^2) = (alpha/pi) sum_j q^(2j) I_j, I_j = int_4^oo u(t) t^(-j-1) dt (units m = 1); t = 4/(1 - v^2)
+    tt = 4 / (1 - v**2)
+    u_v = R(1, 3) * v * (1 + 2 / tt)                       # u(k^2) with sqrt(1 - 4/t) = v
+    dt = sp.diff(tt, v)
+    moments = [sp.simplify(sp.integrate(sp.simplify(u_v * tt**(-j - 1) * dt), (v, 0, 1))) for j in (1, 2, 3)]
+    out.append("   Moments of PYP21r's spectral function u (line 2061): I1 = %s, I2 = %s, I3 = %s" % tuple(moments))
+    exp_ok = moments[0] == R(1, 15) and moments[1] == R(1, 140)
+    out.append("     so omega(q^2) = (alpha/pi)(q^2/15 + q^4/140 + ...), as printed at line 2066: %s" % exp_ok)
+    # Static Coulomb photon: q0 = 0, so the argument is -qv^2; V(qv) = -4 pi Z alpha / qv^2 times [1 - omega].
+    al, Zc, qv2 = sp.symbols("alpha Z_c qv2", positive=True)
+    omega = al / pi * (moments[0] * (-qv2) + moments[1] * qv2**2)
+    dV = sp.expand(-4 * pi * Zc * al / qv2 * (-omega))      # V (1 - omega) - V
+    c0, c2 = dV.coeff(qv2, 0), dV.coeff(qv2, 1)             # qv^0 -> delta^3(r), qv^2 -> -grad^2 delta^3(r)
+    dv1_ok = sp.simplify(c0 - (-R(4, 15) * al**2 * Zc)) == 0
+    dv2_ok = sp.simplify(-c2 - (-al**2 * Zc / 35)) == 0
+    out.append("   Coordinate space: delta V = %s delta^3(r) + %s grad^2 delta^3(r)" % (c0, -c2))
+    out.append("     = PYP21r's delta V^(1) (line 2072): %s; delta V^(2) (line 2073): %s" % (dv1_ok, dv2_ok))
+    egs_ok = sp.simplify(c0 - (-R(4, 15) * al * (Zc * al))) == 0
+    out.append("     delta V^(1) = EGS01's -(4/15) alpha (Z alpha)/m^2 delta(r) (lines 981-982): %s" % egs_ok)
+    out.append("     (the q^4 coefficient 1/140 rests on PYP21r's own spectral function, line 2061, the standard")
+    out.append("      one-loop form; no second printed source for it among those read here)")
+    results["VP1"] = exp_ok and dv1_ok and dv2_ok and egs_ok
+    out.append("")
+
     # ---------------------------------------------------------------- second reading of PYP21's He+ lines
     out.append("6. Second reading: C0's independent hand transcription of the same He+ lines")
     try:
@@ -583,6 +619,7 @@ def main(argv):
         "beta": ("match in magnitude; PYP21's printed sign is a typo (beta = -27.25990948)"
                  if results["beta"] else "UNRESOLVED"),
         "VP": "match, with the 1/pi missing from PYP21r line 2215" if results["VP"] else "DIFFERENCE",
+        "VP1": "match (q^2 and q^4 terms; leading term also EGS01)" if results["VP1"] else "DIFFERENCE",
         "second_reading": {True: "agrees", False: "DIFFERS", None: "skipped"}[results["second_reading"]],
     }
     out.append("Summary:")

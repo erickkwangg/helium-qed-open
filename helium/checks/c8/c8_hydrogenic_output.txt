@@ -2,7 +2,7 @@ Check C8: PYP21's hydrogenic inputs against independent hydrogen references.
 No QED correction is computed; nothing is compared with a helium value or with PYP21 Table 5.
 
 Source files: 8, SHA-256 confirmed.
-Cited lines: 85 quotes, all found on their lines.
+Cited lines: 93 quotes, all found on their lines.
 
 1. B50 (two-loop, alpha^2 (Z alpha)^5, S states)
    PYP21 line 414: -21.55447(0.00013); CODATA22 line 1590: -21.55447(0.00013); identical: True
@@ -58,6 +58,15 @@ Cited lines: 85 quotes, all found on their lines.
    Without the 1/pi (line 2215 as printed) the L coefficient would be -2*pi/15, not -2/15.
    Verdict VP: MATCH (with the 1/pi)
 
+7. Uehling term at low momentum (A2 row VP1): PYP21r lines 2053-2073
+   Moments of PYP21r's spectral function u (line 2061): I1 = 1/15, I2 = 1/140, I3 = 1/945
+     so omega(q^2) = (alpha/pi)(q^2/15 + q^4/140 + ...), as printed at line 2066: True
+   Coordinate space: delta V = -4*Z_c*alpha**2/15 delta^3(r) + -Z_c*alpha**2/35 grad^2 delta^3(r)
+     = PYP21r's delta V^(1) (line 2072): True; delta V^(2) (line 2073): True
+     delta V^(1) = EGS01's -(4/15) alpha (Z alpha)/m^2 delta(r) (lines 981-982): True
+     (the q^4 coefficient 1/140 rests on PYP21r's own spectral function, line 2061, the standard
+      one-loop form; no second printed source for it among those read here)
+
 6. Second reading: C0's independent hand transcription of the same He+ lines
    E_SE(He+): difference 0; E_L(He+): difference 0; E_VP(He+) at n = 1 with 1/pi: difference 0
 
@@ -69,4 +78,5 @@ Summary:
   A6i             match
   beta            match in magnitude; PYP21's printed sign is a typo (beta = -27.25990948)
   VP              match, with the 1/pi missing from PYP21r line 2215
+  VP1             match (q^2 and q^4 terms; leading term also EGS01)
   second_reading  agrees
