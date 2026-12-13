@@ -35,9 +35,12 @@ SymPy 1.14.0
 [D3] Electron-electron operators on triplet states (f(0) = f'(0) = 0)
     sphere average of a quadratic F minus (c + rho^2 tr A/6): 0
     OK  Q54 plain integral converges
-    OK  Q54: regularized limit (f0 = f1 = 0) equals the plain integral
+    OK  Q54: regularized limit finite for general f
+    OK  Q54: at f0 = f1 = 0 it equals the plain integral
     OK  Q55 finite with f2 (gamma + ln a)
-    OK  Q55 counterterm (2/3) pi grad^2 F(0) = f2
+    OK  sphere average of a quadratic F is c + rho^2 tr(A)/6
+    OK  Q55 counterterm: (2/3) pi grad^2 F(0) = f2 (general quadratic F)
+    OK  f2 = Q6T/3 for psi = r.(u + i w)
     OK  Q55: dropping gamma changes it by -f2 gamma = -(gamma/3) Q6T
 
 [D4] Electron-nucleus operators: d-dimensional operator minus cutoff definition

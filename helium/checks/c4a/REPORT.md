@@ -26,7 +26,7 @@ C4A_SOURCES=DIR python -m pytest tests/test_c4a_definitions.py
 
 - **[D1] Fourier transforms from the master formula.** PYP20 derives every coordinate-space operator from the d-dimensional transform of q^m (line 1799). The script re-derives each printed d = 3 transform (lines 1806–1822; repeated in PYP21r appendix G) for r ≠ 0. Terms with ln q come from differentiating the master formula in m; vectors and tensors come from gradients of the scalar transforms. Vector and tensor identities are checked exactly at three points with integer |r| (as C1 did); `tests` confirms the point check catches a wrong term.
 - **[D2] Regularized distributions.** PYP20 defines (1/r³)_ε, (1/r⁴)_ε, (ln r/r⁴)_ε and (1/r⁵)_ε as a cutoff integral over r > ε plus δ-function counterterms (lines 1836–1905). The script computes each Fourier transform exactly: the cutoff integral is continued analytically in the power of r (a Mellin-type continuation with no approximation), the counterterms are added, and every ε-dependent term must cancel (asserted). PYP21r's appendix E (lines 2749–2767) states the same definitions for a general angular average f(r) = ∫dΩ φ*ψ. The script checks that each limit is finite for f = f₀ + f₁r + f₂r² + f₃r³.
-- **[D3] Triplet states.** For the electron–electron operators, the spatial wave function is odd in r = r₁ − r₂ (PYP20 lines 1827–1829), so f(r) = f₂r² + f₃r³ + … The script finds which counterterms survive. It uses the exact sphere average of a quadratic function, f₂ = (2π/3)∇²F(0), and ψ ≈ r·A, so that f₂ = Q₆T/3.
+- **[D3] Triplet states.** For the electron–electron operators, the spatial wave function is odd in r = r₁ − r₂ (PYP20 lines 1827–1829), so f(r) = f₂r² + f₃r³ + … The script finds which counterterms survive. It computes the sphere average of a general quadratic F, which gives f₂ = (2π/3)∇²F(0), and, for ψ ≈ r·(u + iw), f₂ = Q₆T/3.
 - **[D4] Electron–nucleus operators in d = 3 − 2ε.** YPP18 and PYP21r work with powers of the d-dimensional Coulomb potential, [Z/r₁]³_ε and [Z²/r₁⁴]_ε = [∇(Z/r₁)]²_ε (YPP18 lines 697–699, PYP21r line 608). Ingredients: [1/r]_ε = c_d r^(2−d) from the master formula; the d-dimensional cusp ψ = ψ₀(1 + a r^(4−d)) with a = −Zc_d/(4 − d) (checked to remove the r^(2−d) term); Ω_d = 2π^(d/2)/Γ(d/2). In a small ball r₁ < R, the script integrates exactly each term of the angular-averaged density ρ₀(1 + 2a r^(4−d) + b₂r²) that can be singular or depend on R. It does the same with the 3D cutoff definitions (YPP18 lines 760–763 = PYP21r line 2755; PYP21r line 2760). The difference is P/ε + C (in units of Z³⟨πδ^d(r₁)⟩), and the script asserts that it does not depend on R.
 - **[D5] Q₅₁.** The gradient of the d-dimensional s-wave cusp at the nucleus.
 - **[D6] Bookkeeping.** Each "ln r + γ" operator of PYP20's eq:H7exch (lines 1914–1936) and PYP21r's eq:SE:coord (line 2029) maps onto its PYP21 coefficient (operator coefficients only, typed from the cited lines: a single transcription). The rules: PYP21's overall 1/π, "+(1↔2)" doubling for symmetric states, the 4π in Q's normalization, λ → 1, and ln α = −½[ln(α⁻²/2) + ln 2].
@@ -55,7 +55,7 @@ C4A_SOURCES=DIR python -m pytest tests/test_c4a_definitions.py
 
 - **G1. Every transform and regularized distribution that PYP20 prints is reproduced exactly.** That is 11 d = 3 transforms, derived from the d-dimensional master formula for r ≠ 0, and 4 regularized distributions, derived from the cutoff integral plus counterterms. In every ln q transform, γ and ln r enter only as (γ + ln r); that is why the ln r + γ forms of Table 4 are the natural coordinate-space images of ln q. The rational constants that come with them are now derived, not taken from the paper: 0 for Q₅₂, 1 for Q₅₈'s partner Q₁₈, −3/2 for Q₅₄, −11/9 for Q₅₅, and the (δⁱʲr² − 3rⁱrʲ)/(4r³) piece for Q₆₃.
 - **G2. YPP18's "+2" (line 759) assumes two factors (4π)^εΓ(1+ε) pulled out.** The exact constant is 2 + 2(ln 4π − γ) ≈ 5.91. Pulling out [(4π)^εΓ(1+ε)]² gives exactly 2; pulling out one gives 2 + ln 4π − γ ≈ 3.95.
-  - **Interpretation:** PYP21r states the convention as one factor "for each loop integration" (lines 341–342), and the cube of the Coulomb potential is a two-loop momentum integral. YPP18 states no convention near line 759.
+  - **Interpretation:** PYP21r states the convention as one factor "for each loop integration" (lines 341–342), and the cube of the Coulomb potential is a two-loop momentum integral. [Z²/r₁⁴]_ε on its own is a one-loop convolution, but the d-dimensional identity (PYP21r line 636) ties the two operators inside one matrix element, so they must share the factor. With two factors for both, the constants are 2 and 8. YPP18 states no convention near line 759.
   - The constant multiplies a pure electron–nucleus δ. In YPP18 it must combine with the high-energy parts D_iᴴ under the same convention. Whether they use the same one cannot be seen from the printed formulas. C1 found the printed final D₁, D₂ and (after F1) D₃ consistent with +2. A mismatch would show as a 1/k residual in E_L's large-k fit, which is check C5 (after registration).
 - **G3. PYP21r's 3D identity Z²/r₁⁴ = −2Z³/r₁³ − 2Y₁ − 12Z³πδ (line 2697) is re-derived.** It follows from the d-dimensional identity (line 636) and the two relations of [D4], and it holds whatever factor is pulled out. So app E's definitions of ⟨1/r₁³⟩ and ⟨1/r₁⁴⟩ are the ones that fit the d-dimensional operators, γ included (without the γ the constant would be −12 + 8γ). Part 1 of C1 used this identity as an input; it is now derived.
 - **G4. PYP20's counterterms for 1/r⁴ and ln r/r⁴ are complete only when f′(0) = 0.** That holds on triplet states for the electron–electron r, and for the plane wave used in the transforms, which are PYP20's only uses. For a general f the limit keeps f′(0) ln a or f′(0) ln²a/2. PYP21r's app E adds the f′(0) terms; its eq. E3 has the ln²a sign that makes the limit finite (A2 row SE14: the sign was corrected in v2). Not an error; a statement of scope.
@@ -64,11 +64,19 @@ C4A_SOURCES=DIR python -m pytest tests/test_c4a_definitions.py
   - Q₅₆ and Q₅₇: app E with γ. Lengths in atomic units, because ln a is not scale-free: PYP21r line 2199 attributes a ln α to rescaling (Zα)²/r₁⁴ into atomic units.
   - Q₅₁: the L = 0 rule.
   - Q₆₂ and Q₆₃: a spherical cutoff at r₁ = 0.
-  - A W2 evaluation must implement each of these. The checklist is in section 5.
+  - A W2 evaluation must implement each of these. The checklist is in section 6.
 - **G6. Q₅₆ is listed in Table 4 but used by no formula of PYP21** (its E_SE uses the identity of G3 to express Z³/r₁³ through Z²/r₁⁴). It enters E_L through YPP18's asymptotic coefficients.
 - **G7. C1's F6 is confirmed**: YPP18 line 758 needs Z³⟨1/r₁³⟩. The derived relation has Z³ on both terms.
 
-## 4. Limits
+## 4. Independent review
+
+A fresh helper agent reviewed the script cold, with its own code, and changed nothing in the repository.
+- It re-derived the constants of [D4] by a different route: whole-space model densities with the d-dimensional cusp, exact Gamma-function integrals, and the cutoff definitions checked by quadrature. It got P₃ = 1, C₃ = 2 + 2(ln 4π − γ), P₄ = −2, C₄ = 8 − 4(ln 4π − γ) and −2C₃ − C₄ = −12; numerics at ε = 10⁻³ to 10⁻⁶ converge to the same values.
+- As a side check, outside this task's deliverable and not committed, it confirmed the identity's −12 on hydrogen 1s, 2s and 3s states with the appendix E definitions.
+- It confirmed the four transforms of [D2] by brute-force quadrature at two values of q, and the Q₅₅ counterterm and f₂ = Q₆T/3 (including a momentum-space cross-check of Q₅₅'s γ).
+- It found no error in the physics or the constants. It flagged three self-checks that were weak or tautological (the Q₅₄ counterterm test, the Q₅₅ counterterm test, and f₂ = Q₆T/3 stated but not computed), and the G2 wording. All four are fixed: the checks now compute what they claim, and G2 states why both operators share one factor.
+
+## 5. Limits
 
 - **Local expansions.** The relations of [D4] use the local expansion of the density at the nucleus: the d-dimensional cusp, plus a generic r² term that drops out, plus angular terms that average to zero. [D3] uses the expansion at r = 0 for triplet states (odd in r; the electron–electron cusp only adds f₃r³). These are standard, but not proven here for d-dimensional helium eigenstates. C1 used the same expansion.
 - **The loop-factor reading in G2 is an interpretation.** The exact relations (unstripped) and the identity of G3 do not depend on it.
@@ -77,7 +85,7 @@ C4A_SOURCES=DIR python -m pytest tests/test_c4a_definitions.py
 - **Single reading by the lead.** No blind checker has re-derived these definitions. The provenance check confirms that each cited line contains the quoted LaTeX, not that a multi-line formula was read correctly.
 - **No expectation value is evaluated and nothing is compared with Table 4.** The ratio quoted for Q₅₁ is A2's, not recomputed.
 
-## 5. Checklist for the W2 evaluation of Table 4 (after registration)
+## 6. Checklist for the W2 evaluation of Table 4 (after registration)
 
 | Operator | What the evaluation must do |
 |---|---|

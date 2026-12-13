@@ -375,6 +375,15 @@ def sphere_average_quadratic():
     return sp.simplify(avg - (c + rho ** 2 * A.trace() / 6))
 
 
+def sphere_f2(F):
+    """F a polynomial in x, y, z.  Returns f2, the rho^2 coefficient of f(rho) = int dOmega F on
+    the sphere |r| = rho (computed by integrating over the angles)."""
+    th, ph, rho = sp.symbols("theta phi rho", positive=True)
+    sub = {x: rho * sp.sin(th) * sp.cos(ph), y: rho * sp.sin(th) * sp.sin(ph), z: rho * sp.cos(th)}
+    f = sp.integrate(sp.integrate(sp.expand(F.subs(sub)) * sp.sin(th), (ph, 0, 2 * pi)), (th, 0, pi))
+    return sp.expand(f).coeff(rho, 2)
+
+
 def triplet_forms():
     """Triplet states: the spatial wave function is odd in r (PYP20 lines 1827-1829), so for the
     electron-electron operators f(r) = f2 r^2 + f3 r^3 + ... (f0 = f1 = 0; f3 from the e-e cusp).
@@ -390,18 +399,32 @@ def triplet_forms():
     fr = f2 * r ** 2 + f3 * r ** 3
     q54 = sp.integrate(fr * (sp.log(r) + EG) / r ** 2, (r, 0, 1))
     out["Q54 plain integral converges"] = _finite(q54)
-    # appendix E counterterms of <ln r/r^4> + gamma <1/r^4> for a general f, then f0 = f1 = 0:
-    # the a -> 0 limit must equal the plain integral from 0
+    # appendix E counterterms of <ln r/r^4> + gamma <1/r^4>, limit taken for a general f (f0, f1
+    # kept): it must be finite; then at f0 = f1 = 0 it must equal the plain integral from 0
     ct54 = (-f0 * (1 + sp.log(aa)) / aa + f1 * sp.log(aa) ** 2 / 2
             + EG * (-f0 / aa + f1 * (EG + sp.log(aa))))
-    lim54 = sp.limit(sp.expand(sp.integrate((f0 + f1 * r + fr) * (sp.log(r) + EG) / r ** 2, (r, aa, 1)) + ct54)
-                     .subs({f0: 0, f1: 0}), aa, 0)
-    out["Q54: regularized limit (f0 = f1 = 0) equals the plain integral"] = sp.simplify(lim54 - q54) == 0
+    lim54 = sp.limit(sp.expand(sp.integrate((f0 + f1 * r + fr) * (sp.log(r) + EG) / r ** 2, (r, aa, 1)) + ct54),
+                     aa, 0)
+    out["Q54: regularized limit finite for general f"] = _finite(lim54)
+    out["Q54: at f0 = f1 = 0 it equals the plain integral"] = sp.simplify(lim54.subs({f0: 0, f1: 0}) - q54) == 0
     lim55 = sp.limit(sp.expand(sp.integrate(fr / r ** 3, (r, aa, 1)) + f2 * (EG + sp.log(aa))), aa, 0)
     out["Q55 finite with f2 (gamma + ln a)"] = _finite(lim55)
-    # counterterm in terms of grad^2 F(0): (2/3) pi (gamma + ln a) grad^2 F(0), grad^2 F(0) = 3 f2/(2 pi)
-    lap = 3 * f2 / (2 * pi)
-    out["Q55 counterterm (2/3) pi grad^2 F(0) = f2"] = sp.simplify(R(2, 3) * pi * lap - f2) == 0
+    out["sphere average of a quadratic F is c + rho^2 tr(A)/6"] = sphere_average_quadratic() == 0
+    # (2/3) pi grad^2 F(0) = f2, with f2 from the sphere average of a general quadratic F
+    c_ = sp.Symbol("c")
+    bv = sp.symbols("b1:4")
+    Am = sp.Matrix(3, 3, lambda i, j: sp.Symbol(f"A{min(i, j)}{max(i, j)}"))
+    xv = sp.Matrix(X)
+    Fq = c_ + sum(bv[i] * X[i] for i in range(3)) + (xv.T * Am * xv)[0] / 2
+    lapF0 = sum(sp.diff(Fq, v, 2) for v in X)
+    out["Q55 counterterm: (2/3) pi grad^2 F(0) = f2 (general quadratic F)"] = (
+        sp.simplify(R(2, 3) * pi * lapF0 - sphere_f2(Fq)) == 0)
+    # f2 = Q6T/3 for psi = r.(u + i w) near r = 0, with Q6T = 4 pi |grad psi|^2 at r = 0
+    u = sp.symbols("u1:4", real=True)
+    w = sp.symbols("w1:4", real=True)
+    Fpsi = sum(u[i] * X[i] for i in range(3)) ** 2 + sum(w[i] * X[i] for i in range(3)) ** 2   # |psi|^2
+    Q6T = 4 * pi * sum(u[i] ** 2 + w[i] ** 2 for i in range(3))
+    out["f2 = Q6T/3 for psi = r.(u + i w)"] = sp.simplify(sphere_f2(Fpsi) - Q6T / 3) == 0
     lim_nogamma = sp.limit(sp.expand(sp.integrate(fr / r ** 3, (r, aa, 1)) + f2 * sp.log(aa)), aa, 0)
     out["Q55: dropping gamma changes it by -f2 gamma = -(gamma/3) Q6T"] = sp.simplify(lim_nogamma - lim55 + f2 * EG) == 0
     return out
