@@ -1,0 +1,60 @@
+Task H4, item (iv), step 1: gauge identities for a Feynman-gauge variant (h4_gauge.py)
+Exploratory (DEVIATIONS.md D-003). Exact (SymPy), before any loop integral, any d.
+
+1. Current conservation in the engine (H = T + V_N(r2) + V_ee)
+   k.j_1(k) = [T, rho_1]: True
+   k.j_2(-k) = -[T, rho_2]: True
+   [H, rho_1] = [T, rho_1]: True
+   [H, rho_2] = [T, rho_2]: True
+   X1 word - j_1.e1 = +(k.e1)/2: True
+   X1 word - j_2.e2 = -(k.e2)/2: True
+
+2. Seagull Ward identity: c_S (k1.e2) e^{i(k1+k2).r} - [rho(k1), -j(k2).e2], kernel
+   c_S = 1 = (e^2/2m) x 2 / (e^2/m), X1's normalization: 0
+   c_S = 1/2 (seagull without the factor 2): -k1.e2/2
+
+3. Single photon: CF_n(k.j_1, k.j_2) = CF_(n+2)(rho_1, rho_2), every transfer group
+   n = 0 (scalar order 2), nucleus at inner (B) electron: True (7 groups)
+   n = 0 (scalar order 2), nucleus at outer (A) electron: True (7 groups)
+   n = 1 (scalar order 3), nucleus at inner (B) electron: True (15 groups)
+   n = 1 (scalar order 3), nucleus at outer (A) electron: True (15 groups)
+   n = 2 (scalar order 4), nucleus at inner (B) electron: True (31 groups)
+   n = 2 (scalar order 4), nucleus at outer (A) electron: True (31 groups)
+   n = 3 (scalar order 5), nucleus at inner (B) electron: True (63 groups)
+   n = 3 (scalar order 5), nucleus at outer (A) electron: True (63 groups)
+   weights (-1)^(n+1)/K^(n+3) + metric x (-1)^(n+3)/K^(n+3) cancel, n = 0..3: [True, True, True, True]
+   scalar order 0: 2 rho_1 rho_2 / K -> e^2 int d^dk/((2pi)^d K^2) e^{ik.r}: the Coulomb potential (in H in both gauges)
+   scalar order 1: [rho_1,[H,rho_2]] = 0 (operators on different electrons): True
+
+4. Three-body (Z-linear) content, nucleus at electron 2 (s = its transfer)
+   rows: photon, order, nucleus at the inner/outer vertex's electron, Z-linear words,
+         all Z-linear group kernels zero?, P-free s-degrees, P-free s^2 parts
+   scalar       order 0, inner: 0 words, all zero: True, P-free s-degrees []
+   scalar       order 0, outer: 0 words, all zero: True, P-free s-degrees []
+   scalar       order 1, inner: 4 words, all zero: True, P-free s-degrees []
+   scalar       order 1, outer: 4 words, all zero: True, P-free s-degrees []
+   scalar       order 2, inner: 32 words, all zero: True, P-free s-degrees []
+   scalar       order 2, outer: 32 words, all zero: True, P-free s-degrees []
+   scalar       order 3, inner: 192 words, all zero: True, P-free s-degrees []
+   scalar       order 3, outer: 192 words, all zero: True, P-free s-degrees []
+   scalar       order 4, inner: 1024 words, all zero: False, P-free s-degrees [1]
+   scalar       order 4, outer: 1024 words, all zero: False, P-free s-degrees [1]
+   scalar       order 5, inner: 5120 words, all zero: False, P-free s-degrees [1, 2]
+      P-free s^2 part: -k1.t*s.k1*s.t
+   scalar       order 5, outer: 5120 words, all zero: False, P-free s-degrees [1, 2]
+      P-free s^2 part: -k1.t2*s.k1*s.t2
+   longitudinal order 0, inner: 0 words, all zero: True, P-free s-degrees []
+   longitudinal order 0, outer: 0 words, all zero: True, P-free s-degrees []
+   longitudinal order 1, inner: 16 words, all zero: True, P-free s-degrees []
+   longitudinal order 1, outer: 16 words, all zero: True, P-free s-degrees []
+   longitudinal order 2, inner: 128 words, all zero: False, P-free s-degrees [1]
+   longitudinal order 2, outer: 128 words, all zero: False, P-free s-degrees [1]
+   longitudinal order 3, inner: 768 words, all zero: False, P-free s-degrees [1, 2]
+      P-free s^2 part: -k1.t*s.k1*s.t
+   longitudinal order 3, outer: 768 words, all zero: False, P-free s-degrees [1, 2]
+      P-free s^2 part: -k1.t2*s.k1*s.t2
+
+Conclusion: the longitudinal photon at order n and the scalar photon at order n + 2 cancel
+exactly, so one-photon exchange in Feynman gauge equals Coulomb gauge's to every order;
+the scalar photon's alpha^7 m term (order 5) has a P-free s^2 (b1/b2-type) part, which
+cancels against the longitudinal photon's (order 3). Two-photon diagrams are not covered.
