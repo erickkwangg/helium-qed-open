@@ -109,11 +109,11 @@ The 2³P/2³S ratio of the shortfall (7.5) matches that of the spin rows (7.6). 
 So Table 5 = the printed formula with the spin rows counted twice. Two explanations fit, and the printed material cannot tell them apart:
 
 - **(a)** Tables 2–3 print the spin-dependent rows at half the value that was used. For example, they might be ⟨H″⁽⁵⁾G′H″⁽⁴⁾⟩ without the 2, under labels that include it. Then Table 5 is right and only the tables' labels or values are off.
-- **(b)** Table 5 counts the factor 2 twice. Then E_SE and E⁽⁷⁾ in Table 5 are too negative by 0.005 29 α⁷m = 0.72 kHz for 2³S and by 0.040 14 α⁷m = 5.47 kHz for 2³P. The computed 2³S and 2³P levels would move up by those amounts (the ionization energies down), and the 2³S–2³P transition frequency would rise by 4.7 kHz. The published theory–experiment difference for that transition would go from 0.020(54) to 0.025(54) MHz.
+- **(b)** Table 5 counts the factor 2 twice. Then E_SE and E⁽⁷⁾ in Table 5 are too negative by 0.005 29 α⁷m = 0.72 kHz for 2³S and by 0.040 14 α⁷m = 5.47 kHz for 2³P. The computed 2³S and 2³P levels would move up by those amounts (the ionization energies down), and the 2³S–2³P transition frequency would rise by 4.7 kHz. The published theory–experiment difference for that transition, 0.020(54) MHz (PYP21 Table 7, label `tab:transition`, line 926), would become 0.025(54) MHz.
 
 This is the same factor of 2 that PYP21r prints inconsistently. It has the 2 in `Eseco:tot` (line 647) and `eq:setot:1` (line 1791), but not in `total2` (line 1955); this is A2's row SE15. A2 judged the missing 2 in `total2` "most likely a typo", because PYP21 has the 2. C0 adds that PYP21's own Table 5 is consistent with the spin rows counted twice, so that judgment no longer settles the question.
 
-**Size against the anomaly:** at most 0.72 kHz on 2³S, against 477 kHz. M3 cannot be the anomaly. For 2³P, 5.47 kHz is a third of the paper's own 16 kHz uncertainty for the 2³P ionization energy.
+**Size against the anomaly:** at most 0.72 kHz on 2³S, against the 477(52) kHz anomaly (PREREGISTRATION.md section 1). M3 cannot be the anomaly. For 2³P, 5.47 kHz is a third of the paper's own 16 kHz uncertainty for the 2³P ionization energy (PYP21 Table 6, label `tab:5`, line 905: −876 106 246.611(16) MHz).
 
 **Responsible disclosure.** Possibility (b) would be an error in a published calculation, so POLICIES.md ("Responsible disclosure") applies before any use outside this repository: confirm it first (an independent checker and an expert), then a human decides whether to write privately to the authors. See "For the humans" below.
 
