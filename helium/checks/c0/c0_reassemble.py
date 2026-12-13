@@ -123,6 +123,8 @@ def load_inputs(records):
                 inp[st]["S_EX"] = r["value"]
             else:
                 spin.append(r["value"])
+                if "_D" in r["quantity"]:  # rows with the spin-spin operator Q_D (Q'_D = 2 Q_D)
+                    inp[st].setdefault("spin_rows_D", []).append(r["value"])
         inp[st]["spin_rows"] = spin
     t5 = {}
     for r in pyp21(records, 5):
@@ -227,6 +229,9 @@ def evaluate_state(inp, st, rounded=True, variant=None, spin_factor=1):
     spin_factor: how many times the printed spin-dependent rows of Tables 2-3 enter E_SE^sec."""
     env = state_env(inp, st, rounded)
     env["S_SPIN"] = env["S_SPIN"] * spin_factor
+    if variant == "D_rows_twice":  # only the Q_D rows counted twice
+        for v in inp[st]["spin_rows_D"]:
+            env["S_SPIN"] += ball(v, rounded)
     e = {}
     e["E_L"] = sum((ball(inp[st][k], rounded) for k in ("EL1", "EL2", "EL3")), arb(0))
     e["E_SE"] = ev(fm.SE_FIRST, env) + ev(fm.SE_SEC, env)
@@ -404,6 +409,8 @@ def run():
          evaluate_heplus(True, variant="vp_only"), evaluate_heplus(False, variant="vp_only")),
     ]
     for st in STATES:
+        alt.append((f"E_SE with only the Q_D rows of Table {2 if st == '2^3S' else 3} counted twice",
+                    st, "E_SE", evaluate_state(inp, st, True, "D_rows_twice"), evaluate_state(inp, st, False, "D_rows_twice")))
         alt.append((f"E_exch with Table {2 if st == '2^3S' else 3} row 2 read as the 1/r^3 sum (prefactor -7/(6 pi) applied)",
                     st, "E_exch", evaluate_state(inp, st, True, "exch_reading_B"), evaluate_state(inp, st, False, "exch_reading_B")))
     for text, st, label, b_all, m_all in alt:

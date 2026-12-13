@@ -101,10 +101,10 @@ That does not give Table 5. The shortfall equals the sum of the spin rows, to wi
 
 | State | Printed − ours (pass 2) | Sum of the spin rows | Residual | Allowed by rounding |
 |---|---|---|---|---|
-| 2³S | −0.005 317 | −0.005 288 (Table 2, 3 rows) | −0.000 03 | ±0.000 8 |
-| 2³P | −0.039 688 | −0.040 140 (Table 3, 7 rows) | +0.000 45 | ±0.000 8 |
+| 2³S | −0.005 317 | −0.005 288 (3 rows of Table 2) | −0.000 03 | ±0.000 8 |
+| 2³P | −0.039 688 | −0.040 140 (7 rows of Table 3) | +0.000 45 | ±0.000 8 |
 
-The 2³P/2³S ratio of the shortfall (7.5) matches that of the spin rows (7.6). No other single term has that ratio (the H_R′G′H_R term has 0.94), so the match is not a coincidence (**Judgment**).
+The 2³P/2³S ratio of the shortfall (7.5) matches that of the spin rows (7.6). No other single term has that ratio (the H_R′G′H_R term has 0.94), so the match is not a coincidence (**Judgment**). A narrower reading also fails: Q′_D = 2Q_D (from the (1 + κ)² in H_D) makes the rows with Q_D look ambiguous, but doubling only those rows leaves E_SE off by 0.0041 (2³S) and 0.0367 (2³P), far outside rounding. All the spin rows have to be doubled.
 
 So Table 5 = the printed formula with the spin rows counted twice. Two explanations fit, and the printed material cannot tell them apart:
 
@@ -133,6 +133,24 @@ For E_rad2 there is a specific alternative. E_rad2 depends only on Q₁ and B₅
 
 **Effect:** below 0.001 α⁷m in every case. No physics consequence.
 
+## Independent recomputation (review record)
+
+A fresh helper agent, started in this run, recomputed E_SE for 2³S and 2³P and the He⁺ E_L. It read Tables 2–4 straight from the LaTeX with its own parser and wrote its own mpmath code (40 digits). It was told not to open `helium/checks/` and did not see this report. It was given E₀, E⁽⁴⁾ and 1/α, and was asked to decide itself how the rows of Tables 2–3 enter, and whether Table 5 is reproduced with the spin rows counted once, twice or neither. Its scripts stayed in its scratch directory and are not in the repository, so its result counts as a lead, not as an independent check under CLAUDE.md.
+
+| Quantity (α⁷m) | Helper | This check |
+|---|---|---|
+| E_SE first-order part, 2³S | −809.105 127 | −809.105 127 |
+| (1/π)(5/9 + (2/3)L)·⟨H_R′G′H_R⟩, 2³S | 430.054 732 | 430.054 732 |
+| Spin rows summed once, 2³S | −0.005 288 | −0.005 288 |
+| E_SE first-order part, 2³P | −763.281 061 | −763.281 061 |
+| (1/π)(5/9 + (2/3)L)·⟨H_R′G′H_R⟩, 2³P | 404.103 889 | 404.103 889 |
+| Spin rows summed once, 2³P | −0.040 140 | −0.040 140 |
+| E_SE with spin rows once / twice, 2³S | −379.055 683 / −379.060 971 | same |
+| E_SE with spin rows once / twice, 2³P | −359.217 312 / −359.257 452 | same |
+| E_L(He⁺) with β as printed / with −β | +325.561 497 / −785.107 134 | same |
+
+The helper reached the same conclusions independently. The printed rows, counted once as the traced formulas of lines 366–382 require, do not give Table 5. Counted twice they do. Doubling only the Q_D rows does not. The printed sign of β does not reproduce the He⁺ E_L. It read the products in the E_SE formula (E₀E⁽⁴⁾, Q₇·Q₁, E⁽⁴⁾Q₇, E₀²Q₅₃) as products of expectation values, as this check does. The operator reading is not available anyway: δ³(r₁)/r would be Q₃. It found no other ambiguous term.
+
 ## Other things this check settles
 
 - **Which reading of Table 2/3 row 2.** The row ⟨H_exch⁽⁵⁾G′H_R⟩ includes the prefactor −7/(6π) of H_exch⁽⁵⁾ = −(7/6π)/r³, as its label says. Reading it as the plain 1/r³ sum misses E_exch(2³S) by 0.084.
@@ -154,7 +172,7 @@ For E_rad2 there is a specific alternative. E_rad2 depends only on Q₁ and B₅
 
 - I wrote the formula transcriptions once, by hand. The mechanical second reading checks them against the same LaTeX lines, but it uses symbol mappings I chose. For example, ⟨H″⁽⁵⁾G′H″⁽⁴⁾⟩ is mapped to half the sum of the spin rows, which is the reading M3 tests.
 - E₀ is a single reading, protected by the virial cross-check. E⁽⁴⁾ has two readings and the Table 6 cross-check. α, R∞c, B₅₀ and β are single readings, but the entries they feed reproduce.
-- Before this task I had read A2, including row SE15 about the factor 2. So I was not blind to that hypothesis. The test itself is numerical: the residuals above.
+- Before this task I had read A2, including row SE15 about the factor 2. So I was not blind to that hypothesis. The test itself is numerical: the residuals above. The helper agent that recomputed E_SE was not blind to it either. Its brief asked whether Table 5 is reproduced with the spin rows counted once, twice or neither. But it computed every number itself and decided itself how the rows enter.
 - "Truncation" in M4 is a hypothesis that fits the numbers. It is not shown.
 
 ## For the humans

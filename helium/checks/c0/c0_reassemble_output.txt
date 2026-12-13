@@ -135,7 +135,9 @@ Printed uncertainties: E_L = E_L1 + E_L2 + E_L3 with Table 1 uncertainties combi
 Alternative readings (each changes one thing; reproduced = overlap with the printed value):
   He+ E_L with beta = -27.25990948 (only change): He+(1S) E_L = -785.107134449 against printed -785.107: reproduced yes
   He+ E_VP with PYP21r line 2215 times 1/pi (only change): He+(1S) E_VP = -34.7160039603 against printed -34.716: reproduced yes
+  E_SE with only the Q_D rows of Table 2 counted twice: 2^3S E_SE = -379.056908408 against printed -379.061: reproduced NO
   E_exch with Table 2 row 2 read as the 1/r^3 sum (prefactor -7/(6 pi) applied): 2^3S E_exch = -10.5553510346 against printed -10.639: reproduced NO
+  E_SE with only the Q_D rows of Table 3 counted twice: 2^3P E_SE = -359.220251260 against printed -359.257: reproduced NO
   E_exch with Table 3 row 2 read as the 1/r^3 sum (prefactor -7/(6 pi) applied): 2^3P E_exch = -9.95101921926 against printed -9.950: reproduced NO
 
 Pieces (from the midpoints):

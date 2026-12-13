@@ -149,3 +149,14 @@ def test_formula_transcription_second_reading():
         pytest.skip("arXiv LaTeX sources not on disk; see check_formula_transcription.py")
     chk = load("check_formula_transcription")
     assert chk.main(str(tex), str(texr)) == out
+
+
+def test_doubling_only_the_QD_rows_does_not_fit():
+    """Q'_D = 2 Q_D makes the D rows look ambiguous; doubling only them does not give Table 5."""
+    inp, t5, _ = c0.load_inputs(c0.load_records())
+    assert len(inp["2^3S"]["spin_rows_D"]) == 1 and len(inp["2^3P"]["spin_rows_D"]) == 3
+    for st in c0.STATES:
+        e = c0.evaluate_state(inp, st, True, "D_rows_twice")["E_SE"]
+        m = c0.evaluate_state(inp, st, False, "D_rows_twice")["E_SE"]
+        rep, _, trn = c0.compare(e, m, t5[(c0.T5_ROWS["E_SE"], st)]["value"])
+        assert not (rep or trn)
