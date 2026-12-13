@@ -1,0 +1,17 @@
+source,arxiv,table,label,row,variant,column,printed,value,uncertainty,unit,tex_line
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,1^1S_0,,a_{20},"-0.157\,666\,43",-0.15766643,,dimensionless,740
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,1^1S_0,,a_{40},"-0.636\,506\,9",-0.6365069,,dimensionless,740
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^1S_0,,a_{20},"-0.114\,510\,14",-0.11451014,,dimensionless,742
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^1S_0,,a_{40},"-0.281\,858\,6",-0.2818586,,dimensionless,742
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3S_1,,a_{20},"-0.047\,409\,30",-0.04740930,,dimensionless,744
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3S_1,,a_{40},"-0.042\,775\,5",-0.0427755,,dimensionless,744
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^1P_1,,a_{20},"-0.157\,028\,66",-0.15702866,,dimensionless,746
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^1P_1,,a_{40},"-0.090\,632\,2",-0.0906322,,dimensionless,746
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3P_0,,a_{20},"-0.072\,998\,98",-0.07299898,,dimensionless,748
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3P_0,,a_{40},"-0.303\,523\,4",-0.3035234,,dimensionless,748
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3P_1,,a_{20},"-0.072\,998\,98",-0.07299898,,dimensionless,750
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3P_1,,a_{40},"-0.162\,129\,4",-0.1621294,,dimensionless,750
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3P_2,,a_{20},"-0.072\,998\,98",-0.07299898,,dimensionless,752
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,2^3P_2,,a_{40},"-0.047\,315\,7",-0.0473157,,dimensionless,752
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,"(2^1P_1,2^3P_1)",,a_{20},\multicolumn{1}{c}{0},0,,dimensionless,754
+YPP22a,2206.14161v1,4,tab:coef:2ph:nonmix,"(2^1P_1,2^3P_1)",,a_{40},"-0.004\,718\,5",-0.0047185,,dimensionless,754

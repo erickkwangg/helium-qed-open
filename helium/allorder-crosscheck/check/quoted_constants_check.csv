@@ -1,0 +1,14 @@
+source,arxiv,table,label,row,variant,column,printed,value,uncertainty,unit,tex_line
+YPP23,2211.17062v1,text,"text after eq:4 (notations), Sec. on the alpha^7 formulas; cites yerokhin:18:hydr",B_50 (first printing),,value,"-21.554\,47",-21.55447,,dimensionless,312
+YPP23,2211.17062v1,text,text after eq:4 (notations); three-loop (Z alpha)^4 coefficient; cites yerokhin:18:hydr,C_40,,value,"0.417\,503\,770",0.417503770,,dimensionless,312
+YPP23,2211.17062v1,text,"text after the unlabelled eq. for c_1^(7,0)(2loop), Sec. Numerical results; cites yerokhin:22:helike (YPP22a)",B_50,,value,"-21.554\,47",-21.55447,,dimensionless,539
+YPP23,2211.17062v1,text,"text after the unlabelled eq. for c_1^(8,1); cites drake:88:cjp (D88)",delta_1(2^3S),,value,"-0.211\,484",-0.211484,,dimensionless,562
+YPP23,2211.17062v1,text,"text after the unlabelled eq. for c_1^(8,1); cites drake:88:cjp (D88)",delta_1(2^3P),,value,"-0.085\,951",-0.085951,,dimensionless,562
+YPP23,2211.17062v1,text,"unlabelled eq. c_1^(8,1) = (427/192 - ln 2) delta_1","c_1^(8,1)/delta_1, rational part",,value,"c^{(8,1)}_1 = \Big(\frac{427}{192} - \ln 2\Big)",427/192,,dimensionless,559
+YPP22a,2206.14161v1,text,text after eq7: a_81 = (427/192 - ln 2) c_1,"a_81/c_1, rational part",,value,a_{81} = (427/192 - \ln 2),427/192,,dimensionless,987
+YPP22a,2206.14161v1,text,text before eq6 (hydrogenic self-energy coefficient giving a_72 = -c_1/pi),A_62(ns),,value,-1,-1,,dimensionless,971
+YPP23,2211.17062v1,text,Sec. Higher-order effects (outside SOURCES.md (c)),"E_D^(8)(2s)=E_D^(8)(2p_1/2), coefficient of Z^8",,value,E^{(8)}_D(2s) =E^{(8)}_D(2p_{1/2}) = -\frac{429}{32768},-429/32768,,dimensionless,442
+YPP23,2211.17062v1,text,Sec. Higher-order effects (outside SOURCES.md (c)),"E_D^(8)(2p_3/2), coefficient of Z^8",,value,E^{(8)}_D(2p_{3/2}) = -\frac{5}{32768},-5/32768,,dimensionless,443
+YPP23,2211.17062v1,text,"Sec. Higher-order effects, cites mohr:85:pra (outside SOURCES.md (c))","E_1ph^(8)(2^3S), coefficient of Z^7",,value,0.0281,0.0281,,dimensionless,449
+YPP23,2211.17062v1,text,"Sec. Higher-order effects, cites mohr:85:pra (outside SOURCES.md (c))","E_1ph^(8)(2^3P_0), coefficient of Z^7",,value,0.1070,0.1070,,dimensionless,450
+YPP23,2211.17062v1,text,"Sec. Higher-order effects, cites mohr:85:pra (outside SOURCES.md (c))","E_1ph^(8)(2^3P_2), coefficient of Z^7",,value,0.0037,0.0037,,dimensionless,451
