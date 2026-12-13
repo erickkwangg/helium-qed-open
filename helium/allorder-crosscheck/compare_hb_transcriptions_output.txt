@@ -1,0 +1,24 @@
+# Output of compare_hb_transcriptions.py (task S6, checker), run 2026-12-13T00:28Z
+lead values: 692; checker values: 773
+values in both: 692; differences: 0
+lead only (not in the checker's files): 0
+checker only (not in the lead's files): 81
+  checker only, YPP22a table text, variant 'main': 2 values
+    ('YPP22a', 'text', 'A_62(ns)', 'main', 'value'): -1
+    ('YPP22a', 'text', 'a_81/c_1, rational part', 'main', 'value'): a_{81} = (427/192 - \ln 2)
+  checker only, YPP22a table 1, variant 'Ref. artemyev:05:pra': 16 values
+  checker only, YPP22a table 1, variant 'Ref. yerokhin:97:pla': 2 values
+    ('YPP22a', 1, 'Z=20', 'Ref. yerokhin:97:pla', '(1s1s)0'): -1.713\,4\,(3)
+    ('YPP22a', 1, 'Z=30', 'Ref. yerokhin:97:pla', '(1s1s)0'): -1.388\,9\,(3)
+  checker only, YPP22a table 2, variant 'Ref. artemyev:05:pra': 16 values
+  checker only, YPP22a table 3, variant 'Ref. artemyev:05:pra': 16 values
+  checker only, YPP22a table 3, variant 'Ref. kozhedub:19': 16 values
+  checker only, YPP22a table 3, variant 'Refs. lindgren:95:pra,asen:02': 3 values
+    ('YPP22a', 3, 'Z=30', 'Refs. lindgren:95:pra,asen:02', '(1s1s)0'): -5.081\,18
+    ('YPP22a', 3, 'Z=30', 'Refs. lindgren:95:pra,asen:02', '(1s2s)0'): -3.487\,164
+    ('YPP22a', 3, 'Z=30', 'Refs. lindgren:95:pra,asen:02', '(1s2s)1'): -1.348\,268
+  checker only, YPP22a table 4, variant 'main': 1 values
+    ('YPP22a', 4, '(2^1P_12^3P_1)', 'main', 'a20'): \multicolumn{1}{c}{0}
+  checker only, YPP22a table 5, variant 'main': 1 values
+    ('YPP22a', 5, '(2^1P_12^3P_1)', 'main', 'a51'): \multicolumn{1}{c}{0}
+  checker only, YPP23 table text, variant 'main': 8 values

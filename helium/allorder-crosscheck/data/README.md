@@ -13,4 +13,4 @@ Published numbers that the all-order cross-check (H-B, task R2) will use, transc
 | `YPP23_table2_malpha7_coefficients.csv` | E⁽⁷,ⁱ⁾/Z⁶ for Z = 2 to 12 and the 1/Z coefficients c₀, c₁, c₂ |
 | `YPP23_quoted_constants.csv` | B₅₀ and the δ-function coefficients δ₁(2³S), δ₁(2³P), as quoted in YPP23's text |
 
-Rows that quote other papers' values inside these tables (marked "Ref." in the papers) are not transcribed. Status: transcribed, unchecked until the blind re-transcription (S6) agrees.
+Rows that quote other papers' values inside these tables (marked "Ref." in the papers) are not transcribed. Status: transcription-checked in S6 (2026-12-13). A blind re-transcription in [`../check/`](../check/README.md) matches all 692 values exactly ([`../compare_hb_transcriptions.py`](../compare_hb_transcriptions.py), 0 differences). Two printed zeros in the (2¹P₁, 2³P₁) mixing row are not in these files: a₂₀ in Table 4 and a₅₁ in Table 5. H-B does not use that row.
