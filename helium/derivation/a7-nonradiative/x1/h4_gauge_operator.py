@@ -6,8 +6,9 @@ Coulomb potential in EIGENSTATE expectation values. Step 2 (h4_gauge_allorders.p
 exact energies agree in the two gauges. The explicit Feynman-gauge build of the two-photon classes
 needs more: inside a two-photon ordering the one-photon exchange acts between intermediate states
 that are not eigenstates (photon 2 in flight, or the reference state projected out). This script
-gives the exact operator form of the remainder and checks it in X1's kernel engine. Standard NRQED
-at minimal coupling; nothing is taken from PYP20 (arXiv:2004.12728v2).
+gives the exact operator form of the remainder, checks it in X1's kernel engine, and sums the mixed
+two-photon class over every time ordering exactly (item 4). Standard NRQED at minimal coupling;
+nothing is taken from PYP20 (arXiv:2004.12728v2).
 
 Notation (as in h4_gauge.py). Photon 1 has momentum k, |k| = kappa; rho_1 = e^{ik.r1} (absorbed at
 electron 1), rho2b = e^{-ik.r2} (emitted at electron 2). E' is the energy available to the
@@ -42,14 +43,15 @@ every place where photon 1 is exchanged while the electrons are off shell:
          d/dE' <phi| W_L + W_S |phi> at E' = E  =  -2 <X(E)>      (Coulomb gauge: 0).
 
 These are the contact terms the crossed and seagull orderings of the two-photon classes must
-cancel (the explicit build, next step). Item (b) also quantifies the caveat of steps 1 and 2: in
+cancel (item 4 sums every ordering exactly; their expansion in X1's engine is not done). Item (b)
+also quantifies the caveat of steps 1 and 2: in
 Feynman gauge the split between first-order operators and second-order terms differs from Coulomb
 gauge's by -<X W2 + W2 X> + 2<X><W2> (W2: photon 2's exchange operator).
 
 What is checked:
  1. Random matrices (numpy, floating point): two "electrons" (tensor product), random Hermitian
     one-body parts, a random diagonal (multiplicative) potential, diagonal unitary rho's; the
-    identity for several E' (agreement ~1e-13 relative), (a), (b) with a random Y and an exact
+    identity for several E' (agreement ~1e-15 relative), (a), (b) with a random Y and an exact
     eigenvector, (c) by a central difference, and step 1's eigenstate statement. Controls fail:
     scalar metric +1; V_C dropped; X without N/kappa; a potential that does not commute with the
     charge densities (non-diagonal V).
@@ -67,9 +69,11 @@ What is checked:
     perturbation theory, not typed. Fock space: the two-electron matrices of item 1 times one
     photon-1 longitudinal state, one photon-1 scalar state (indefinite metric: a_S|1> = -|0>)
     and one photon-2 state, each with 0 or 1 quanta. Each coupling gets its own parameter:
-    lambda_11, lambda_12 (photon 1 at electron 1, 2), lambda_21, lambda_22 (photon 2). The
-    vertices obey exactly the Ward identities of step 1 and nothing else: with chi_1 = -rho_1/
-    kappa, chi_2 = rho2b/kappa (the gauge function's charge-density factors), the longitudinal
+    lambda_11, lambda_12 (photon 1 at electron 1, 2), lambda_21, lambda_22 (photon 2). Besides
+    the two-electron structure of item 1 (operators of different electrons commute; potential and
+    rho's diagonal), the vertices obey the Ward identities of step 1 and are otherwise generic:
+    with chi_1 = -rho_1/kappa, chi_2 = rho2b/kappa (the gauge function's charge-density factors),
+    the longitudinal
     vertex is [H, chi_a] (current conservation) and the seagull with one longitudinal leg is
     [V_T,a, chi_a] (the seagull Ward identity); V_T,a (photon 2's vertex) is a random matrix on
     electron a. The scalar vertex is rho_a, the counterterm -V_C carries lambda_11 lambda_12.
@@ -78,10 +82,12 @@ What is checked:
     orderings on either electron, the double seagull, the counterterm inserted anywhere in photon
     2's exchange, the reducible orderings (reference state projected out) and the normalization
     terms. Coulomb gauge (V_ee in H, no photon 1) has no such term, so it must vanish. It does
-    (~1e-13 against parts of size ~10-100); the longitudinal, scalar and counterterm parts are
-    separately nonzero. Controls fail: half the seagull, no seagull, scalar metric +1, no
-    counterterm, reducible orderings dropped. The one-photon coefficient lambda_11 lambda_12 is
-    zero too (step 1, now with the exact resolvent and the normalization terms).
+    (relative to the largest part, 4e-16 to 1e-14 for three seeds and reference states); the
+    longitudinal, scalar and counterterm parts are separately nonzero (0.3 to 160). Controls
+    fail: half the seagull, no seagull, scalar metric +1, no counterterm, reducible orderings
+    dropped, a longitudinal vertex at electron 1 that is not [H, chi_1], a potential that does not
+    commute with the charge densities. The one-photon coefficient lambda_11 lambda_12 is zero too
+    (step 1, now with the exact resolvent and the normalization terms).
 
 Run:  python3 h4_gauge_operator.py   (writes h4_gauge_operator_output.txt; about 30 seconds)
 """
