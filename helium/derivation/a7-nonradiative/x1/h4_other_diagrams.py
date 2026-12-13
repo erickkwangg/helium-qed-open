@@ -188,6 +188,19 @@ def p_free_s_parts(expr):
     return {m[0]: sp.factor(c) for m, c in poly.terms()}
 
 
+def p_degree(expr):
+    """Highest degree in P1, P2 of a kernel (P1.P2, P2.P2 count 2)."""
+    degs = kn.p_degrees()
+    expr = sp.expand(expr)
+    if expr == 0:
+        return None
+    if not degs:
+        return 0
+    syms = list(degs)
+    poly = sp.Poly(expr, *syms)
+    return max(sum(degs[x] * m for x, m in zip(syms, mon)) for mon, c in poly.terms())
+
+
 def summarize(o):
     """(number of Z-linear words, all Z-linear group kernels zero?, P-free s-degrees present,
     P-free s^2 part zero?)"""
@@ -414,6 +427,15 @@ def main(path=None):
         results.setdefault(name, []).append((desc, nwords, allzero, degs, s2zero, groups))
         out(f"   {name:6s} {nwords:5d}           {str(allzero):5s}                      "
             f"{str(degs):16s}  {s2zero}    ({desc})")
+    maxdeg = {}
+    for name, rs in results.items():
+        for desc, nwords, allzero, degs, s2zero, groups in rs:
+            for nee, g in groups:
+                pd = p_degree(g)
+                if pd is not None:
+                    maxdeg[name] = max(maxdeg.get(name, 0), pd)
+    out(f"   highest P-degree of the nonzero Z-linear kernels: {maxdeg}")
+    out("   (no term with two or more P's, so no rewriting of such a term can feed b1 or b2)")
     out()
     out("3. Controls (must show a P-free s^2 part)")
     ctrl = {}
@@ -464,7 +486,7 @@ def main(path=None):
     out("   So, of Table I, only E_1 (orbital part) and E_4 (orbital part, nucleus at the p.A electron) can")
     out("   feed b1 and b2, as X1 assumed (NOTES.md 5d, limit 1).")
     pathlib.Path(path or HERE / "h4_other_diagrams_output.txt").write_text("\n".join(lines) + "\n")
-    return results, ctrl, e11_trans, (odd, tfree, s2)
+    return results, ctrl, e11_trans, (odd, tfree, s2), maxdeg
 
 
 if __name__ == "__main__":

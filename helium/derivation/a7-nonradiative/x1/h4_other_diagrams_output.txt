@@ -124,6 +124,8 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E10        4           False                      [1]               True    (E_10: (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2})
    E11        2           False                      [1]               True    (E_11: p.A on 1, E_par,N . E_perp on 2)
    E11        2           False                      [1]               True    (E_11: sigma.B on 1, E_par,N . E_perp on 2)
+   highest P-degree of the nonzero Z-linear kernels: {'E4s1': 0, 'E10': 0, 'E11': 1}
+   (no term with two or more P's, so no rewriting of such a term can feed b1 or b2)
 
 3. Controls (must show a P-free s^2 part)
    E1nn          words  192  zero: False  s-degrees [1, 2]  s^2 zero: False

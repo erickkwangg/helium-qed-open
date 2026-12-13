@@ -221,6 +221,8 @@ With Λ = mα²λ, ln(q/Λ) = ln q + ln[α⁻²] − ln(2λ) + ln 2. So the sum 
 | E_10 | e–e field at electron 1, nuclear field at electron 2 | −(s·u)(t·w): linear in s |
 | E_11 | p·A or σ·B at 1, E∥,N·E⊥ at 2 | p·A: −(i/2)(s·e₂)(2P₁·e₁ + k·e₁), which vanishes for a real wave function and a transverse polarization; σ·B: −i s·e₂, linear in σ₁ (fine structure only) and in s |
 
+The nonzero Z-linear kernels (E_4's σ·B–p·A terms, E_10, E_11) have at most one power of P₁, P₂. So no class has a Z-linear term with two or more P's (an operator like p₂ⁱ V_N p₂ʲ) that a rewriting could turn into b1 or b2.
+
 **Controls** (the check can fail): E_1's orbital part gives a P-free s² term, −(e₁·t)(s·e₂)(s·t), in the words with one e–e potential, as X1's b1 and b2 require. An n = 1 term with both vertices on electron 2 (not an exchange diagram) gives −(s·e₁)(s·e₂). A made-up vertex with a second derivative of V_N, [p₂·w, E∥,N·u] e^{−ik·r₂}, is caught (test); the Weyl-symmetric {p₂·w, E∥,N·u} stays linear in s.
 
 **So:** of Table I, only E_1's orbital part and E_4's orbital part with the nucleus at the p·A electron can feed b1 and b2, as X1 assumed (section 5d, limit 1). This holds before any loop integral, so it does not depend on the integration or the regularization.

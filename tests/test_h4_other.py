@@ -66,7 +66,8 @@ def test_second_derivative_vertex_would_be_caught():
 
 
 def test_e11_kernel_and_transversality(tmp_path):
-    results, ctrl, e11_trans, _ = h.main(tmp_path / "out.txt")
+    results, ctrl, e11_trans, _, maxdeg = h.main(tmp_path / "out.txt")
+    assert maxdeg == {"E4s1": 0, "E10": 0, "E11": 1}  # no Z-linear term with two P's
     (desc, nwords, allzero, degs, s2zero, groups), _ = results["E11"]
     assert len(groups) == 1
     kn = h.kn
