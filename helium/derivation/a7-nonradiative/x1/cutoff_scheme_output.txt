@@ -1,0 +1,61 @@
+Task X1, step 5: scheme 2 (d = 3, sharp photon-momentum cutoff mu between regions)
+Exploratory (D-001). Units alpha^3/m^3; structures b1, b2, b3 as in low_energy_output.txt;
+lnA = ln[alpha^-2], Lambda = m alpha^2 lambda (m = 1). Middle-energy parts: A ln(q/mu) + B.
+A and every rational number below are exact; B is a quadrature (two precisions), then its
+closed form is identified by PSLQ in the basis {1, ln 2} (residual shown).
+
+1. Low-energy part, d = 3 kernels (step 1 at d = 3), times 4 ln(mu/Lambda):
+   E_L2: b1 = -2/3, b2 = 2/3, b3 = 0
+   E_L3: b1 = 2/15, b2 = -8/15, b3 = -7/15
+   sum c_L(3): b1 = -8/15, b2 = 2/15, b3 = -7/15  -> low-energy part 4 c_L(3) (lnmu - lnLambda)
+
+2a. H_1: middle-energy part, d = 3, photon momenta > mu (structure-free remainder: 0)
+   b1: A = 8/15;  B = 0.0177777777777777777777777777778  (|40-digit - 60-digit run| = 5.59e-41)
+       B identified: 4/225  (residual -2.6e-54);  power terms: mu^-2 x 0, mu^-1 x 0
+   b2: A = -32/15;  B = -0.871111111111111111111111111111  (|40-digit - 60-digit run| = 1.92e-33)
+       B identified: -196/225  (residual -2.66e-52);  power terms: mu^-2 x 4/3, mu^-1 x 0
+   b3: A = -28/15;  B = -1.26222222222222222222222222222  (|40-digit - 60-digit run| = 1.14e-41)
+       B identified: -284/225  (residual -1.24e-51);  power terms: mu^-2 x 0, mu^-1 x 0
+
+2b. H_4: middle-energy part, d = 3, photon momenta > mu (structure-free remainder: 0)
+   b1: A = -8/3;  B = -0.476841570361005562132127029778  (|40-digit - 60-digit run| = 1.61e-40)
+       B identified: -88/45 + 32*log(2)/15  (residual -2.66e-52);  power terms: mu^-2 x 0, mu^-1 x 0
+   b2: A = 8/3;  B = -0.547456274076415276133634909222  (|40-digit - 60-digit run| = 1.69e-40)
+       B identified: -8*log(2)/15 - 8/45  (residual 4.56e-52);  power terms: mu^-2 x 0, mu^-1 x 0
+   b3: A = 0;  B = -1.024297844437420838265761939  (|40-digit - 60-digit run| = 2.15e-42)
+       B identified: -32/15 + 8*log(2)/5  (residual -4.78e-52);  power terms: mu^-2 x 0, mu^-1 x 0
+
+3. Sum over the parts, per structure:
+   b1: ln mu coefficient (must be 0): 0;  ln(q/Lambda) coefficient -32/15 (scheme 1: -32/15)
+       constant sum B = -0.459063792583227784354349252  closed form -436/225 + 32*log(2)/15
+       scheme 1 requires B = alpha_1 - beta_1 ln 2 = -436/225 + 32*log(2)/15 = -0.459063792583227784354349252000
+       difference: numerical -3.16e-52; closed forms 0
+   b2: ln mu coefficient (must be 0): 0;  ln(q/Lambda) coefficient 8/15 (scheme 1: 8/15)
+       constant sum B = -1.41856738518752638724474602033  closed form -236/225 - 8*log(2)/15
+       scheme 1 requires B = alpha_1 - beta_1 ln 2 = -236/225 - 8*log(2)/15 = -1.41856738518752638724474602033
+       difference: numerical 1.92e-52; closed forms 0
+   b3: ln mu coefficient (must be 0): 0;  ln(q/Lambda) coefficient -28/15 (scheme 1: -28/15)
+       constant sum B = -2.28652006665964306048798416122  closed form -764/225 + 8*log(2)/5
+       scheme 1 requires B = alpha_1 - beta_1 ln 2 = -764/225 + 8*log(2)/5 = -2.28652006665964306048798416122
+       difference: numerical -6.22e-61; closed forms 0
+
+4. Contact combination b1 + b2/3 (coefficient of Z delta^3(r2)/q^2 x 4 pi):
+   ln mu coefficient 0;  c(q) = -88/45 (lnq + lnA - lnlam) + B_c, B_c = -1544/675 + 88*log(2)/45 = -0.931919587645736580102597925445 (quadrature)
+   = -88/45 (lnA - ln(2 lambda) + lnq) + -1544/675
+   scheme 1 (steps 1-4, = PYP20): -88/45 (lnA - ln(2 lambda) + lnq) - 1544/675; differences: ln coefficient 0, constant 0
+   coordinate space (Fourier transforms and atomic units as in assemble.py):
+   88/45 * Z delta^3(r2)/r * (-193/165 + ln(2 lambda) + ln alpha + gamma + ln r)  [remainder 0]
+   PYP20 eq:H7exch: 88/45 * Z delta^3(r1)/r * (-193/165 + ln(2 lambda) + ln alpha + gamma + ln r) + (1<->2)
+   coefficient difference 0, constant difference 0
+
+5. Per-part check against scheme 1 (not needed for the total; it localizes agreement). A
+   middle-energy part whose infrared kernel in d dimensions is c(d)/(2k^3) has, in the cutoff
+   scheme, B = F_1 + a_1/2, where F_1 is its scheme-1 finite part (lnq = 0) and a_1 the order-eps
+   coefficient of 8 pi^2 c(d) Omega_d / ((2pi)^d (4pi)^eps Gamma(1+eps)). Pairing read off the
+   pole coefficients: H_1 <-> E_L3, H_4 <-> E_L2 (step-1 kernels as functions of d).
+   H_1 b1: scheme-1 F_1 = -4/5 + 8*log(2)/15; predicted B = 4/225; cutoff B (closed form) = 4/225; difference 0
+   H_1 b2: scheme-1 F_1 = 16/15 - 32*log(2)/15; predicted B = -196/225; cutoff B (closed form) = -196/225; difference 0
+   H_1 b3: scheme-1 F_1 = -28*log(2)/15 - 2/15; predicted B = -284/225; cutoff B (closed form) = -284/225; difference 0
+   H_4 b1: scheme-1 F_1 = 4/15 - 8*log(2)/15; predicted B = -88/45 + 32*log(2)/15; cutoff B (closed form) = -88/45 + 32*log(2)/15; difference 0
+   H_4 b2: scheme-1 F_1 = -12/5 + 32*log(2)/15; predicted B = -8*log(2)/15 - 8/45; cutoff B (closed form) = -8*log(2)/15 - 8/45; difference 0
+   H_4 b3: scheme-1 F_1 = -32/15 + 8*log(2)/5; predicted B = -32/15 + 8*log(2)/5; cutoff B (closed form) = -32/15 + 8*log(2)/5; difference 0
