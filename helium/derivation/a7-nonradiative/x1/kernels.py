@@ -288,16 +288,29 @@ def angular_average(expr):
     return sp.expand(out)
 
 
+def p_degrees():
+    """The scalar-product symbols that contain P1 or P2, each listed once, with their degree in
+    P1, P2: P1.Q counts 1, P1.P2 and P2.P2 count 2."""
+    out = {}
+    for (a, b), s in _DOT.items():
+        deg = (a in ("P1", "P2")) + (b in ("P1", "P2"))
+        if deg:
+            out[s] = deg
+    return out
+
+
 def drop_linear_P(expr):
-    """Drop terms linear in P1, P2; assert that no higher powers of them remain."""
-    psyms = symbols_with("P1") + symbols_with("P2")
+    """Drop terms linear in P1, P2; assert that no higher powers of them remain. The degree of a
+    monomial counts the P's inside each symbol (so P2.P2 or P1.P2 is degree 2, not 1)."""
+    degs = p_degrees()
     expr = sp.expand(expr)
-    if not psyms:
+    if not degs:
         return expr
+    psyms = list(degs)
     poly = sp.Poly(expr, *psyms)
     out = sp.Integer(0)
     for monom, coeff in poly.terms():
-        deg = sum(monom)
+        deg = sum(degs[s] * m for s, m in zip(psyms, monom))
         if deg == 0:
             out += coeff
         elif deg == 1:

@@ -13,6 +13,7 @@ import pathlib
 import sys
 
 import mpmath as mp
+import pytest
 import sympy as sp
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -29,6 +30,20 @@ def load(name):
 
 h = load("h4_ee")
 LN2 = sp.log(2)
+
+
+def test_engine_drop_linear_P_counts_degree_inside_symbols():
+    """Engine fix (H4 run 2): P1.P2 and P2.P2 count as degree 2, and P1.P2 is one generator."""
+    spec = importlib.util.spec_from_file_location("kernels_test_h4_ee", X1 / "kernels.py")
+    kn = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kn)
+    P2Q, QQ = kn.dot_symbol("P2", "Q"), kn.dot_symbol("Q", "Q")
+    P1P2, P2P2 = kn.dot_symbol("P1", "P2"), kn.dot_symbol("P2", "P2")
+    assert kn.p_degrees()[P1P2] == 2 and kn.p_degrees()[P2P2] == 2 and kn.p_degrees()[P2Q] == 1
+    assert sp.expand(kn.drop_linear_P(3 * P2Q + 5 * QQ) - 5 * QQ) == 0
+    for bad in (P2P2, P1P2, P2Q**2):
+        with pytest.raises(AssertionError):
+            kn.drop_linear_P(bad + QQ)
 
 
 def test_ee_integrands_equal_nuclear():
