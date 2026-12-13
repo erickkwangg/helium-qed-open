@@ -2,7 +2,7 @@ C1 part 2: 1/eps hidden in d-dimensional operators; second-order and vacuum-pola
 No finite value of E^(7) is computed or compared.  Exact SymPy arithmetic throughout.
 Pole unit below: Z^3 <pi delta^d(r_a)> / eps per electron, unless stated.
 
-[provenance] 48 of 48 cited LaTeX fragments found on their cited lines
+[provenance] 50 of 50 cited LaTeX fragments found on their cited lines
 
 [E1] I_eps, PYP21r line 426, expanded in eps (d = 3 - 2 eps)
     with (4 pi)^eps Gamma(1+eps) divided out: pole 1/6/eps, ln(alpha) coefficient -2/3, ln(lambda) coefficient -1/3

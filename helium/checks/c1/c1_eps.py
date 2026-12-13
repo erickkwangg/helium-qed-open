@@ -136,6 +136,8 @@ def second_order_prefactor_logs():
 # --------------------------------------------------------------------------------------------
 cite("PYP20", 1799, r"\int\frac{d^dq}{(2\pi)^d}\,q^m\,e^{i\vec{q}\cdot\vec{r}} &=&")
 cite("PYP20", 1800, r"\frac{\pi ^{-d/2} 2^m \left(r^2\right)^{\frac{1}{2} (-d-m)} \Gamma")
+cite("YPP18", 697, r"Here, $[Z/r_1]_\epsilon$ is the $d$-dimensional form of the Coulomb potential")
+cite("YPP18", 699, r"$[(Z/r_1)^3]_\epsilon$ and $[Z^2/r_1^4]_\epsilon$ contain singularities")
 cite("YPP18", 757, r"\biggl\langle\biggl[\frac{Z^3}{r_1^3}\biggr]_\epsilon\biggr\rangle = &\ ")
 cite("YPP18", 758, r"Z^3\langle\pi\delta^d(r_1)\rangle\,")
 cite("YPP18", 759, r"\biggl(\frac{1}{\epsilon}+2\biggr)")
