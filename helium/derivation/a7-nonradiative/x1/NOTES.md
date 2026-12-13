@@ -221,6 +221,8 @@ With Λ = mα²λ, ln(q/Λ) = ln q + ln[α⁻²] − ln(2λ) + ln 2. So the sum 
 | E_10 | e–e field at electron 1, nuclear field at electron 2 | −(s·u)(t·w): linear in s |
 | E_11 | p·A or σ·B at 1, E∥,N·E⊥ at 2 | p·A: −(i/2)(s·e₂)(2P₁·e₁ + k·e₁), which vanishes for a real wave function and a transverse polarization; σ·B: −i s·e₂, linear in σ₁ (fine structure only) and in s |
 
+**Comparison with PYP20's own reductions** (text used for comparison only, after the computation): in its reduced forms only the e–e potential survives in E_1's spin part ([p₁ⁿ,[[α/r]_ε,p₂ᵐ]], line 649), E_2′ (∇∇[α/r]_ε and δ^d(r), lines 726–756), E_7 and E_11 (V^{ij} = [p₁ⁱ,[V,p₂ʲ]], lines 1211 and 1336, where ∂₁∂₂ kills the one-body V_N) and E_8 (∇₁ᵐ∇₂ˡV, lines 1245–1254), and H_9 = 0 (line 1277). This agrees with the zeros above.
+
 The nonzero Z-linear kernels (E_4's σ·B–p·A terms, E_10, E_11) have at most one power of P₁, P₂. So no class has a Z-linear term with two or more P's (an operator like p₂ⁱ V_N p₂ʲ) that a rewriting could turn into b1 or b2.
 
 **Controls** (the check can fail): E_1's orbital part gives a P-free s² term, −(e₁·t)(s·e₂)(s·t), in the words with one e–e potential, as X1's b1 and b2 require. An n = 1 term with both vertices on electron 2 (not an exchange diagram) gives −(s·e₁)(s·e₂). A made-up vertex with a second derivative of V_N, [p₂·w, E∥,N·u] e^{−ik·r₂}, is caught (test); the Weyl-symmetric {p₂·w, E∥,N·u} stays linear in s.
