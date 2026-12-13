@@ -1,0 +1,54 @@
+Task H4, item (iii), second part: the e-e (two-body) partner of P-012's term (exploratory, D-003).
+PYP20 = arXiv:2004.12728v2 (heliuma7v13.tex), used for comparison only. Units alpha^3/m^3.
+
+1. Photon loop: six first-order seagull terms (middle_e4.py), words with one e-e potential
+   (shifts p2 by +s, p1 by -s) against words with one nuclear potential of electron 2.
+   (s.q)^2: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
+   1: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
+   s.q: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
+   s.s: e-e minus nuclear integrand: 0; e-e <X[H,Y]> minus <[X,H]Y> (symmetrized): 0
+   all identical: True. The s.q integrand at |q| = 1 minus X1's F (middle_e4_output.txt): 0
+   d-dependence of the s.q integrand: 0 (none, so b3 is
+   the d = 3 value at O(eps^0): F decays as K1^-5 and is IR finite for d near 3).
+   So the photon loop gives X1's b1, b2, b3 with V_N(s)/alpha -> 4 pi/s^2.
+
+2. The s loop, exact in d = 3 - 2 eps (|Q| = 1; q = |Q + s|, s.q = (q^2 + s^2 - Q^2)/2):
+   b1 term: int s.s/(s^2 q^(2+2eps)) = 0 (scaleless)
+   int (s.q)^2/(s^2 q^(4+2eps)) = -eps*log(2)/4 - eps*log(pi)/16 + EulerGamma*eps/16 + eps/16 - 1/16 + O(eps^2)
+   int (s.q)/(s^2 q^(2+2eps))   = -eps*log(2)/4 - eps*log(pi)/16 - eps/16 + EulerGamma*eps/16 - 1/16 + O(eps^2)   (finite: no pole)
+   (both without the (4 pi)^eps Gamma(1+eps) normalization of the s loop)
+
+3. Kept piece (the e-e part of PYP20's [p^m,[V,p^n]]), units pi alpha^3/m^3, coefficient of q:
+   (A) s loop / [(4 pi)^eps Gamma(1+eps)]: 8*lnq/3 - 8/15 - 4*log(2)/15 - 2/(3*eps)
+       minus PYP20 H_4,3 (line 972) 8*lnq/3 - 8/15 - 4*log(2)/15 - 2/(3*eps): 0
+   (B) s loop unnormalized: 8*lnq/3 - 8*log(2)/5 - 2*log(pi)/3 - 8/15 + 2*EulerGamma/3 - 2/(3*eps)
+       minus PYP20 H_4,3 (line 972) 8*lnq/3 - 8/15 - 4*log(2)/15 - 2/(3*eps): -4*log(2)/3 - 2*log(pi)/3 + 2*EulerGamma/3
+   b2's O(eps) term (b2_1) and b1 (b1_eps) do not appear: the result needs only X1's printed b2.
+
+4. Dropped piece i k1^m d^n(1/r) e^{iq.r} (the e-e partner of P-012), units pi alpha^3/m^3:
+   (A): 16/15 - 4*log(2)/5;  (B): 16/15 - 4*log(2)/5  (finite, so the same; b3_1 drops out)
+   = -b3(P-012)/2 = 16/15 - 4*log(2)/5: difference 0
+
+5. Route 2: the two-body image of PYP20's rewrite (lines 1701-1713), checked on PYP20's numbers.
+   X = sum of the [(P1-P2).q]^2/q^2 coefficients ['H_L (line 443)', 'H_M^2ph (lines 1533-1545)'] = 4*ln2lam/3 - 4*lnA/3 - 4*lnq/3 - 62/45 - 4*log(2)/15
+   s-loop integrals (d = 3): int (s.q)/(s^2 q^2) = -1/16 Q; with ln q: Q (-1/16 ln Q + 1/32)
+   image of X (coefficient of pi q): 2*ln2lam/3 - 2*lnA/3 - 2*lnq/3 - 16/45 - 2*log(2)/15
+   PYP20 total (lines 1725-1726) minus H_L + H_1 + H_4,3: 2*ln2lam/3 - 2*lnA/3 - 2*lnq/3 - 16/45 - 2*log(2)/15
+   difference: 0  -> the map reproduces PYP20's printed pi q total: True
+   map for a constant coefficient c: c [(P1-P2).q]^2/q^2 -> (1/2) c pi q (two-body),
+   and -c times the b3 structure (three-body; NOTES.md section 5d).
+   The dropped term (with the full V) has the rewrite's form, so its nuclear and e-e parts are
+   the images of one coefficient Y: nuclear -Y = b3(P-012), so Y = -b3, e-e (1/2) Y pi q =
+   16/15 - 4*log(2)/5 pi q; difference from section 4: 0
+
+6. Effect on PYP20's final pi q coefficient and on eq:H7exch's 1/r^4 term:
+   printed -8*ln2lam/15 + 8*lnA/15 + 8*lnq/15 - 161/225 + 4*log(2)/5
+   with the dropped piece -8*ln2lam/15 + 8*lnA/15 + 8*lnq/15 + 79/225   (no bare ln 2 left: True)
+   1/r^4 bracket of eq:H7exch (lines 1924-1925): -3*log(2)/2 - 19/120 -> -259/120
+   (change -2 + 3*log(2)/2; coefficient of 1/r^4 changes by -dropped/pi = 4*(-4 + 3*log(2))/(15*pi))
+
+7. Size (ESTIMATE: arithmetic on PYP21 Table 4 values, T-002; alpha^7 m c^2 from CODATA 2018
+   without recoil; good to about 3 digits as arithmetic; whether the term belongs is the question):
+   2^3S: <1/r^4> = 0.026567 -> e-e part -0.59 kHz; nuclear part (P-012, b3_size_estimate.py) 0.503 kHz; sum -0.0867 kHz
+   2^3P: <1/r^4> = 0.043348 -> e-e part -0.962 kHz; nuclear part (P-012, b3_size_estimate.py) 1.34 kHz; sum 0.382 kHz
+   2^3S ionization energy: 0.0867 kHz; 2^3S-2^3P transition: 0.469 kHz (estimates). Anomaly: 477(52) kHz (T-001).
