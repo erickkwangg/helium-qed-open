@@ -58,11 +58,18 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
   - Limit: C0's journal entry, read first as CLAUDE.md requires, named its findings.
 
 ### R2c — Blind re-run of the H-B analysis `waived` `checker`
-- Status: todo
+- Status: done (2026-12-13, run 49091851818)
 - Prerequisites: R2
 - Notes: added by the owner on 2026-12-13, as proposed in `helium/allorder-crosscheck/RESULT.md` ("Proposed checker task R2c"). **Exploratory**: allowed before registration by DEVIATIONS.md D-002.
 - Do: run `helium/approaches/A3_hb_analysis_plan.md` (as committed in 6c36296) with your own code, from the plan, the two papers (arXiv:2206.14161v1, arXiv:2211.17062v1) and the S6-checked CSV files in `helium/allorder-crosscheck/data/` only. Do not open `helium/allorder-crosscheck/analysis/`, `RESULT.md`, `helium/approaches/a3_design.py`, R2's task notes, claim P-006 or `tests/test_r2_analysis.py`. CLAUDE.md asks every session to read the last journal entries, and R2's entry quotes the headline numbers: record that as a limit, as S4 and S6 did. Recompute V and the design numbers yourself. Put the code and output in `helium/allorder-crosscheck/check-r2/` and commit them, then compare with `r2_results.json` with a script. Label the result exploratory.
 - Done when: every per-state D, U, verdict and gap test, the joint values and the outcome are compared, with each difference resolved.
+- Result (checker, 2026-12-13, **exploratory**): `helium/allorder-crosscheck/check-r2/REPORT.md`; claim P-015 (derived).
+  - Blind re-run with independent code (`r2c_check.py`, mpmath 50 and 80 digits, each fit solved by normal equations and by QR), committed and pushed in 860d766 before any R2 file was opened. The plan's formulas were checked against both arXiv LaTeX sources. Gates I1–I5 pass. V, V(X1) and the plan's section 8 design numbers and thresholds are reproduced.
+  - Blind result: D = −0.2509, −0.2421, −0.2307 and U = 0.236, 0.210, 0.219 (2³S₁, 2³P₀, 2³P₂); all "in between" and "gap-compatible"; joint D̄ = −0.2412, Ū = 0.221, in between, gap-compatible: **outcome O3**. X1 also gives O3.
+  - Comparison (`compare_with_r2.py`): all 581 numbers of `r2_results.json` agree to 4.8 × 10⁻²⁵, and all 97 classifications are identical (V, V(X1), per-state verdicts and gap tests, joint values, outcome O3, X1, X2, X7). From R2's text output, 73 more numbers and 9 classifications (gates, X4, X5, X6, Wichmann–Kroll) agree at R2's printed rounding. No difference, so nothing to resolve.
+  - Descriptive (`r2c_notes.py`): u_model is 75–84% of U, set by 2|b₀(A-F2) − b₀(A-F1)|, and A-F1 fits poorly (χ² 25–84 for 10 dof). Without it, |D|/U_min would be 4.5–6.7. D is about 2.1 times D*. X2 is "inconsistent" for all three states (b_L − c₁⁽⁷,¹⁾ ≈ +0.06 to +0.08). X4: 14 of 54 b₀ changes exceed the plan's expected 10⁻⁶ (largest 1.3 × 10⁻⁵); the primary D changes by at most 5.5 × 10⁻⁷.
+  - Limits: R2's commit subjects ("outcome O3") were visible in the git log at the start. The design numbers are printed in the plan. R2's journal entry was skipped on purpose (the last four entries were read instead). R2's notes, P-006, tests and `r2_analysis.py` were never opened. Both runs share the plan and the S6-checked inputs.
+  - For the humans: P-006 meets CLAUDE.md's conditions for `reproduced`, but it was not opened or changed (C0c precedent). Whether the preregistration keeps "twice the F1-to-F2 change" as u_model when F1 fits this badly: decide before registration, not for R2 (plan section 10).
 
 ### C0 — Re-assemble PYP21 Table 5 from the printed formulas `setup`
 - Status: done

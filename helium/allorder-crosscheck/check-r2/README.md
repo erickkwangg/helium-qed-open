@@ -13,8 +13,12 @@ This directory holds task R2c's independent re-run of the H-B analysis plan, `he
 | `r2c_check.py` | The whole plan: gates I1 to I5, reconstruction R1 to R4, point uncertainties, 18 fits per state, V and V(X1), design numbers, primary result, gap test, joint values and outcome, the Wichmann–Kroll check, X1 to X7. mpmath at 50 digits, repeated at 80 digits (gate I5). Every fit is solved twice, by the normal equations and by QR. Runs in about 2 s. |
 | `r2c_output.txt` | Its output |
 | `r2c_results.json` | The same numbers, 30 digits, for the comparison script |
+| `compare_with_r2.py` | Written after the blind commit (860d766): compares every entry of R2's `r2_results.json`, and the gates, X4, X5, X6 and Wichmann–Kroll lines of R2's text output |
+| `compare_with_r2_output.txt` | Its output: 581 + 73 numbers and 97 + 9 classifications compared, 0 differences |
+| `r2c_notes.py`, `r2c_notes_output.txt` | Descriptive arithmetic on the checker's own results, quoted in the report |
+| `REPORT.md` | The report |
 
-Run: `python3 helium/allorder-crosscheck/check-r2/r2c_check.py`.
+Run: `python3 helium/allorder-crosscheck/check-r2/r2c_check.py`, then `compare_with_r2.py` and `r2c_notes.py`. Tests: `tests/test_r2c_check.py`.
 
 ## What the checker did not open, and what it knew
 

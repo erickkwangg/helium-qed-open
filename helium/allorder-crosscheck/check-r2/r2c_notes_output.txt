@@ -1,0 +1,6 @@
+# Output of r2c_notes.py (task R2c, checker), EXPLORATORY (D-002). Descriptive arithmetic only.
+2^3S_1: u_model/U = 0.841; |D|/U = 1.06; |D|/U_min (U without u_model) = 6.67; |D - D*| = 0.1413 against U + u(D*) = 0.2479; D/D* = 2.29; chi2 of A-F1 = 84.1 for 10 dof, of A-F2 = 2.7 for 9 dof
+2^3P_0: u_model/U = 0.747; |D|/U = 1.15; |D|/U_min (U without u_model) = 4.56; |D - D*| = 0.128 against U + u(D*) = 0.2138; D/D* = 2.12; chi2 of A-F1 = 25.1 for 10 dof, of A-F2 = 1.44 for 9 dof
+2^3P_2: u_model/U = 0.764; |D|/U = 1.06; |D|/U_min (U without u_model) = 4.48; |D - D*| = 0.1167 against U + u(D*) = 0.2224; D/D* = 2.02; chi2 of A-F1 = 30.9 for 10 dof, of A-F2 = 0.836 for 9 dof
+joint: |Dbar|/Ubar = 1.09; |Dbar|/Ubar_min = 5.09; |Dbar - D*bar| = 0.1287 against Ubar + u*bar = 0.228; Dbar/D*bar = 2.14
+joint verdict would be 'disagree' if Ubar < |Dbar|/3 = 0.08041 and 'agree' if Ubar >= |Dbar| = 0.2412; the joint gap test would leave 'gap-compatible' if Ubar < |Dbar - D*bar| - u*bar = 0.1221

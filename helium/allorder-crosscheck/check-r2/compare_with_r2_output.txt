@@ -1,0 +1,63 @@
+# Output of compare_with_r2.py (task R2c, checker), EXPLORATORY (D-002)
+# ours: helium/allorder-crosscheck/check-r2/r2c_results.json (blind, committed in 860d766)
+# R2's: helium/allorder-crosscheck/analysis/r2_results.json (plan_commit 6c36296, dps 50)
+# numbers agree if |ours - R2| <= 1.0e-20 * max(1, |R2|); classifications must be identical
+
+V:     ours ['A-F1', 'A-F2', 'A-G2', 'B-F1']; R2 ['A-F1', 'A-F2', 'A-G2', 'B-F1']; same: True
+V(X1): ours ['A-F1', 'A-F2', 'A-G2', 'B-F1', 'B-F2', 'B-G2', 'C-F1']; R2 ['A-F1', 'A-F2', 'A-G2', 'B-F1', 'B-F2', 'B-G2', 'C-F1']; same: True
+
+## Primary result, per state (plan 6.2, 6.3)
+state   quantity                          ours                           R2    |diff|
+2^3S_1  b0        2.52714220601892835802436433   2.527142206018928358024364   3.4e-25
+2^3S_1  u_data    0.03551554477485204910604472 0.03551554477485204910604472   3.8e-27
+2^3S_1  u_coef    0.00169075623489676270807142 0.00169075623489676270807142   3.9e-28
+2^3S_1  u_model   0.19824849538064141932006969  0.1982484953806414193200697   2.7e-27
+2^3S_1  u_T       0.00040056993165798814996437 0.00040056993165798814996437   2.2e-29
+2^3S_1  U         0.23585536632204821928415021  0.2358553663220482192841502   1.9e-26
+2^3S_1  D         -0.2508727588122393944863368 -0.2508727588122393944863368   8.8e-27
+2^3S_1  verdict                     in between                   in between      same
+2^3S_1  gap                     gap-compatible               gap-compatible      same
+2^3P_0  b0        1.55302920304548331480976840   1.553029203045483314809768   4.0e-25
+2^3P_0  u_data    0.05103728186792765494553226 0.05103728186792765494553226   1.2e-28
+2^3P_0  u_coef    0.00161798809720901239303398 0.00161798809720901239303398   2.7e-28
+2^3P_0  u_model   0.15679294151261763638221872  0.1567929415126176363822187   2.8e-26
+2^3P_0  u_T       0.00040050660591821168885721 0.00040050660591821168885721   2.7e-30
+2^3P_0  U         0.20984871808367251540964218  0.2098487180836725154096422   1.0e-26
+2^3P_0  D         -0.2420952101377769096441881 -0.2420952101377769096441882   3.0e-26
+2^3P_0  verdict                     in between                   in between      same
+2^3P_0  gap                     gap-compatible               gap-compatible      same
+2^3P_2  b0        1.22699399055492440258910345   1.226993990554924402589103   4.5e-25
+2^3P_2  u_data    0.04870805788369565709173839 0.04870805788369565709173839   2.9e-27
+2^3P_2  u_coef    0.00176292583506794152519200 0.00176292583506794152519200   2.4e-28
+2^3P_2  u_model   0.16707323724369626624409256  0.1670732372436962662440926   3.9e-26
+2^3P_2  u_T       0.00100050660591821168885721 0.00100050660591821168885721   4.0e-28
+2^3P_2  U         0.21854472756837807654988017  0.2185447275683780765498802   2.4e-26
+2^3P_2  D         -0.2307304226283358218648531 -0.2307304226283358218648531   1.9e-26
+2^3P_2  verdict                     in between                   in between      same
+2^3P_2  gap                     gap-compatible               gap-compatible      same
+
+## X1 (quadrature u_data), per state
+2^3S_1: U ours 0.2115521261 R2 0.2115521261; D ours -0.250872758 R2 -0.250872758; verdicts in between / in between; gap gap-compatible / gap-compatible
+2^3P_0: U ours 0.1751826592 R2 0.1751826592; D ours -0.242095210 R2 -0.242095210; verdicts in between / in between; gap gap-compatible / gap-compatible
+2^3P_2: U ours 0.1853439364 R2 0.1853439364; D ours -0.230730422 R2 -0.230730422; verdicts in between / in between; gap gap-compatible / gap-compatible
+
+## Joint (primary): Dbar ours -0.24123279719 R2 -0.24123279719; Ubar ours 0.221416270658 R2 0.221416270658; D*bar ours -0.112557659 R2 -0.112557659; u*bar ours 0.0066012135 R2 0.0066012135
+   verdict in between / in between; gap test gap-compatible / gap-compatible; OUTCOME O3 / O3; same sign True / True
+## Joint (X1): Dbar ours -0.24123279719 R2 -0.24123279719; Ubar ours 0.190692907243 R2 0.190692907243; D*bar ours -0.112557659 R2 -0.112557659; u*bar ours 0.0066012135 R2 0.0066012135
+   verdict in between / in between; gap test gap-compatible / gap-compatible; OUTCOME O3 / O3; same sign True / True
+
+## Every other entry of r2_results.json
+Targets T, u_T, D*, u(D*); the 12 points (x, G_2ph, G_2elQED, G7+, G_nlog, u_i) per state;
+the 18 fits per state (b0, u_data, quadrature u_data, u_coef, chi2, dof); X2; X7; WK worst case.
+
+## Summary
+numbers compared: 581; classifications and counts compared: 97
+largest |ours - R2| / max(1, |R2|): 4.76e-25 (at 2^3S_1 Z=20 G_7plus)
+entries outside tolerance or different: 0
+R2 JSON keys not compared: none; also not compared: c1_70 and c1_70_2loop (inputs of T, which is compared), X2 chi2 (the plan does not ask for it)
+
+## Part 2: entries only in R2's text output (r2_analysis_output.txt), compared at R2's printed rounding
+(agree if |ours - printed| <= half a unit of the printed last digit, plus 1e-12 relative slack)
+gates I1-I5 pass/fail, X4 (54 + 3 changes, count above 1e-6), X5 (2 answers), X6 (4 numbers per state), WK (4 numbers, changed classifications): 73 numbers and 9 classifications compared
+entries outside the printed rounding or different: 0
+Not compared: R2's own I5 count (1838 numbers) and ours (1912) cover different sets of quantities; both pass. Design thresholds of plan section 8: R2 re-ran a3_design.py; ours are in r2c_output.txt and equal the plan's printed table.
