@@ -114,7 +114,7 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
   - **Not checkable from the printed formulas:** the power-law terms on the high-energy side; PYP20 and PYP21r print none.
   - **Next run (part 2, REPORT section 6):**
     1. Implicit 1/ε inside E_SE: the poles hidden in d-dimensional operators ([Z²/r₁⁴]_ε and others; PYP21r appendix from line 2744), and the second-order part (I_ε − 1/(6ε), lines 479–545). Also the VP poles (line 2175).
-    2. Implicit 1/ε inside E_exch: poles hidden in d-dimensional nuclear operators ([Z/r₂]_ε). Optional cross-check: rebuild H_M^2ph's poles from the individual H_i (PYP20 lines 660–1525).
+    2. Implicit 1/ε inside E_exch: poles hidden in d-dimensional nuclear operators ([Z/r₂]_ε). REPORT section 6 notes a shortcut for items 1 and 2: the explicit poles cancel per operator, so only each operator's hidden pole times its summed finite coefficient remains. Optional cross-check: rebuild H_M^2ph's poles from the individual H_i (PYP20 lines 660–1525).
     3. Optionally, the hydrogenic E_Bethe^λ (PYP21r lines 2720–2731) evaluated on 1S to reproduce eq. F2.
     4. A2's SE16, SE17 and X10 lists.
   - Extend `c1_lambda.py`'s symbol basis or add `c1_eps.py`; reuse `cite()` and `to_coordinate()`. Claim P-016 (derived).
