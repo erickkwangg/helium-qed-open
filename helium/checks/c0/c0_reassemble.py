@@ -376,6 +376,16 @@ def run():
     w(f"  1 alpha^7 m = 2 R c alpha^5 = {fmt(unit, 7)} MHz with the Table 6 constants")
     w("")
 
+    # The "Prev. theory" row is not a formula output: it quotes PPY17 (Pachucki, Patkos & Yerokhin,
+    # Phys. Rev. A 95, 062510 (2017), arXiv:1704.06902v4), Table 1, row alpha^7.
+    w("Prev. theory row against PPY17 Table 1 (tab:energy), row alpha^7, column (m/M)^0:")
+    for st in STATES:
+        prev = t5[("Prev. theory \\cite{pachucki:17:heSummary}", st)]["printed"]
+        ppy = [r["printed"] for r in records if r["key"] == "PPY17" and r["state"] == st
+               and r["location"] == f"Table 1 (tab:energy), row '$\\alpha^7$' in the {st} block, column '(m/M)^0'"]
+        w(f"  {st}: PYP21 Table 5 prints {prev}; PPY17 prints {ppy[0]}: {'same' if [prev] == ppy else 'DIFFERENT'}")
+    w("")
+
     # Uncertainties printed in Table 5 against those of Table 1.
     w("Printed uncertainties: E_L = E_L1 + E_L2 + E_L3 with Table 1 uncertainties combined")
     for st in STATES:

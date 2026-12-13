@@ -1,0 +1,19 @@
+Check C0: mechanical second reading of the transcribed formulas
+
+hea7lamb_v2.tex: SHA-256 df23ca822e693bfae9ecccf49bd80f2bc1f6a1d2e10a4680ffe38ed1b5ddf49e (matches the recorded SHA-256)
+hela7rad_corrected2.tex: SHA-256 818a6e37a35c5917e5b1de6cb6c4c75a13c01611925d6c368b3132b3509b59d4 (matches the recorded SHA-256)
+
+E_exch first order + sec           hea7lamb_v2.tex lines 245-258: difference 0 (agree)
+E_exch^sec                         hea7lamb_v2.tex lines 272-275: difference 0 (agree)
+E_SE first order + sec             hea7lamb_v2.tex lines 297-326: difference 0 (agree)
+E_SE^sec                           hea7lamb_v2.tex lines 332-334: difference 0 (agree)
+E_VP first order + sec             hea7lamb_v2.tex lines 389-396: difference 0 (agree)
+E_VP^sec                           hea7lamb_v2.tex lines 402-403: difference 0 (agree)
+E_rad2 (eq:QED2)                   hea7lamb_v2.tex lines 412-412: difference 0 (agree)
+E_rad3 (eq:QED3)                   hea7lamb_v2.tex lines 418-427: difference 0 (agree)
+E_SE(He+, 1S)                      hea7lamb_v2.tex lines 679-682: difference 0 (agree)
+E_L(He+, 1S)                       hea7lamb_v2.tex lines 683-684: difference 0 (agree)
+E_Ue(hydr, nS), n = 1 (PYP21r)     hela7rad_corrected2.tex lines 2215-2215: difference 0 (agree)
+E_WK coefficient (PYP21r)          hela7rad_corrected2.tex lines 2224-2224: difference 0 (agree)
+
+12 of 12 formulas agree exactly.

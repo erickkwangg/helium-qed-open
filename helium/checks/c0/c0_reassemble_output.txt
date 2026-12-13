@@ -124,6 +124,10 @@ Table 5's own arithmetic (printed entries only):
   2^3P     printed E7[MHz](He) - E7[MHz](He+) = 2.28000000  (printed He - He+ = 2.280)
   1 alpha^7 m = 2 R c alpha^5 = 0.1361543988605 MHz with the Table 6 constants
 
+Prev. theory row against PPY17 Table 1 (tab:energy), row alpha^7, column (m/M)^0:
+  2^3S: PYP21 Table 5 prints -5.2(1.3); PPY17 prints -5.2(1.3): same
+  2^3P: PYP21 Table 5 prints 2.9(0.7); PPY17 prints 2.9(0.7): same
+
 Printed uncertainties: E_L = E_L1 + E_L2 + E_L3 with Table 1 uncertainties combined
   2^3S: Table 1 uncertainties 0.0035, 0.0036, 0.0003; in quadrature 0.0050; linearly 0.0074; printed for E_L and E7: 0.005, 0.005
   2^3P: Table 1 uncertainties 0.0040, 0.0036, 0.008; in quadrature 0.0096; linearly 0.0156; printed for E_L and E7: 0.010, 0.010
