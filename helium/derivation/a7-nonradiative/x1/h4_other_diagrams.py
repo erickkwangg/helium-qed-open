@@ -11,8 +11,11 @@ operator only through b1 [p2^i,[V_N,p2^j]] delta^ij / q^2, b2 the same with q^i 
 [p2^j, V_N] q^j / q^2 (+ (1<->2)). In the kernel language of kernels.py (nucleus at electron 2,
 transfer s, V_N(s) left out), b1 and b2 are the terms of the Z-linear kernel that are quadratic
 in s and independent of the mean momenta P1, P2; b3 is linear in s. A term linear in P1, P2 has
-zero expectation value for a real wave function; terms quadratic in P are other operators. So a
-class can feed b1 or b2 only if its Z-linear kernel has a P-independent part quadratic in s.
+zero expectation value for a real wave function. Terms quadratic in P are other operators, but
+reordering them (e.g. p2^i V_N F p2^j against other orderings) produces s^2 terms; so the criterion
+is complete only together with the check that no nonzero Z-linear kernel has two or more P's
+(output section 2: the highest P-degree is 1). With that, a class can feed b1 or b2 only if its
+Z-linear kernel has a P-independent part quadratic in s.
 
 The check. For each class, the operator at its retardation order is built from the class's
 vertices with symbolic photon momentum k (vector k1), FREE polarization vectors e1, e2 (no
@@ -33,7 +36,9 @@ spatial part times a c-number tensor (sigma^{ki} k^k e^{ik.r} -> e^{ik.r}).
              the wave-function parts to the second-order term, lines 708-709; E^(4) is a number)
 
 Both assignments of a class's two vertex types to the electrons are checked (nucleus always at
-electron 2), so the (1<->2) partner is covered. E_4's time-ordered terms carry different
+electron 2), so the (1<->2) partner is covered. The nested commutators are symmetric under A <-> B
+only in expectation value, so both orientations are built: nucleus at the inner (B) vertex's
+electron and at the outer (A) vertex's electron. E_4's time-ordered terms carry different
 photon-energy weights, so each term X[H,Y] (every split of every ordering of the three vertices) is
 checked on its own; so are E_4's spin parts with the nucleus at the vertex electron.
 
@@ -243,17 +248,26 @@ def classes():
                 ret3(v_pA(1), v_sB(2))))
     out.append(("E1sn", "E_1 cross, sigma on 1, p on 2 (linear in sigma_1: fine structure)",
                 ret3(v_sB(1), v_pA(2))))
+    # [[A,H],[H,[H,B]]] is symmetric under A <-> B only in expectation value, so the orientation
+    # with the nucleus on the outer (A) vertex's electron is built too: A on electron 2, B on 1
+    out.append(("E1ss", "E_1 spin-spin, nucleus at the outer vertex: [[e^{-ikr2},H],[H,[H,e^{ikr1}]]]",
+                ret3(v_sB(2), v_sB(1))))
+    out.append(("E1ns", "E_1 cross, nucleus at the outer vertex: sigma on 2 (outer), p on 1",
+                ret3(v_sB(2), v_pA(1))))
+    out.append(("E1sn", "E_1 cross, nucleus at the outer vertex: p on 2 (outer), sigma on 1",
+                ret3(v_pA(2), v_sB(1))))
     # E_2: nuclear one-body terms of H^(4) at electron 2 (Darwin, spin-orbit type, and V_N itself)
     h_list = {
         "Darwin [p2.u,[V_N,p2.u]]": comm(word(P(2, u)), comm(word(VN), word(P(2, u)))),
         "spin-orbit type [p2.u,V_N] p2.w": mul(comm(word(P(2, u)), word(VN)), word(P(2, w))),
         "spin-orbit type p2.w [p2.u,V_N]": mul(word(P(2, w)), comm(word(P(2, u)), word(VN))),
-        "V_N(r2)": word(VN),
+        "V_N(r2) (an extra case, not an H^(4) term)": word(VN),
     }
     for hn, h in h_list.items():
         for A, ta in ((v_pA(1), "p.A"), (v_sB(1), "sigma.B")):
             for B, tb in ((v_pA(2), "p.A"), (v_sB(2), "sigma.B")):
                 out.append(("E2", f"E_2: {ta} on 1, {tb} on 2, h = {hn}", ret1(A, B, h)))
+                out.append(("E2", f"E_2: same, nucleus at the outer vertex, h = {hn}", ret1(B, A, h)))
     # E_3: double seagull, (H-E)^2, pair momentum Q
     out.append(("E3", "E_3: [A,H][H,B] + [B,H][H,A], A = e^{iQ.r1}, B = e^{-iQ.r2}",
                 ret2(word(X(1, Q)), word(X(2, -Q)))))
@@ -288,24 +302,32 @@ def classes():
                       (v_rel(1), v_pA(2), "{p^2,p.A} on 1, p.A on 2"),
                       (v_rel(1), v_sB(2), "{p^2,..} on 1, sigma.B on 2")):
         out.append(("E7", f"E_7: {tag}", ret1(A, B)))
+        out.append(("E7", f"E_7: {tag}, nucleus at the outer vertex", ret1(B, A)))
     for A, B, tag in ((v_sB(1), v_E9(2), "sigma.B on 1, E9 vertex on 2"),
                       (v_pA(1), v_E9(2), "p.A on 1, E9 vertex on 2"),
                       (v_E9(1), v_sB(2), "E9 vertex on 1, sigma.B on 2"),
                       (v_E9(1), v_pA(2), "E9 vertex on 1, p.A on 2")):
         out.append(("E9", f"E_9: {tag}", ret1(A, B)))
+        out.append(("E9", f"E_9: {tag}, nucleus at the outer vertex", ret1(B, A)))
     # E_8: (H-E)^1 with sigma E_par A; nuclear field at electron 2 (the other assignment puts the
     # nuclear field at electron 1, i.e. the mirror of this one)
     for A, tag in ((v_pA(1), "p.A on 1"), (v_sB(1), "sigma.B on 1")):
         out.append(("E8", f"E_8: {tag}, sigma E_par,N A on 2", ret1(A, v_sEA_N2())))
+        out.append(("E8", f"E_8: {tag}, sigma E_par,N A on 2 (outer)", ret1(v_sEA_N2(), A)))
     # e-e field in the vertex, V_N(r2) from H (Z-linear too): vertex on electron 2 or on electron 1
     sEA_ee2 = mul(scale(comm(word(P(2, u)), word(VEE)), -I), word(X(2, -k)))
     sEA_ee1 = mul(epar_ee1(u), word(X(1, k)))
     for A, tag in ((v_pA(1), "p.A on 1"), (v_sB(1), "sigma.B on 1")):
         out.append(("E8", f"E_8: {tag}, sigma E_par,ee A on 2, V_N from H", ret1(A, sEA_ee2)))
+        out.append(("E8", f"E_8: {tag}, sigma E_par,ee A on 2 (outer), V_N from H", ret1(sEA_ee2, A)))
     for B, tag in ((v_pA(2), "p.A on 2"), (v_sB(2), "sigma.B on 2")):
         out.append(("E8", f"E_8: sigma E_par,ee A on 1, {tag}, V_N from H", ret1(sEA_ee1, B)))
-    # E_10: (H-E)^0, sigma E_par A on both electrons: Z-linear = e-e field at 1, nuclear at 2
-    out.append(("E10", "E_10: (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2}",
+        out.append(("E8", f"E_8: sigma E_par,ee A on 1, {tag} (outer), V_N from H", ret1(B, sEA_ee1)))
+    # E_10-like product (an extra case, not PYP20's E_10): PYP20 joins the two sigma E_par A
+    # vertices by the Coulomb photon (lines 1279-1321), so its E_10 has no V_N. The product of the
+    # e-e field at 1 and the nuclear field at 2 is of higher order (reviewer's power count: m alpha^9).
+    out.append(("E10", "E_10-like product (not PYP20's E_10, higher order): "
+                "(E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2}",
                 mul(mul(epar_ee1(w), word(X(1, k))), v_sEA_N2())))
     # E_11: (H-E)^0, p.A (+ sigma.B) on 1, E_par . E_perp on 2 (nuclear field)
     for A, tag in ((v_pA(1), "p.A on 1"), (v_sB(1), "sigma.B on 1")):
@@ -318,6 +340,8 @@ def controls():
     return [
         ("E1nn", "E_1 orbital part [[p1.e1 e^{ikr1},H],[H,[H,p2.e2 e^{-ikr2}]]] (feeds b1, b2 in X1)",
          ret3(v_pA(1), v_pA(2))),
+        ("E1nn-outer", "E_1 orbital part, nucleus at the outer vertex's electron (also nonzero; X1 "
+         "averages the two orientations)", ret3(v_pA(2), v_pA(1))),
         ("same-electron", "(H-E)^1 with both vertices on electron 2 (not an exchange diagram)",
          ret1(word(P(2, e1), X(2, k)), v_pA(2))),
     ]
@@ -335,7 +359,8 @@ TABLE_I = [
     ("E7", "p.A+sB, {p^2, p.A+sB/4}", 1, "H in (H-E)", "here"),
     ("E8", "p.A+sB, sigma E_par A", 1, "H in (H-E), E_par vertex", "here"),
     ("E9", "p.A+sB, [sigma{A,p},p^2]", 1, "H in (H-E)", "here"),
-    ("E10", "sigma E_par A, sigma E_par A", 0, "E_par vertices", "here"),
+    ("E10", "sigma E_par A, sigma E_par A", 0, "none (Coulomb photon joins the vertices)",
+     "a higher-order E_par product: here"),
     ("E11", "p.A+sB, E_par.E_perp", 0, "E_par vertex", "here"),
     ("E12", "A^2, {p^2,A^2} and (A.p)^2", 0, "none", "-"),
     ("E13", "A^2, E_perp^2", 0, "none", "-"),

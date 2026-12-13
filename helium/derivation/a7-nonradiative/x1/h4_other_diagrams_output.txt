@@ -14,7 +14,7 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E7   n=1  vertices: p.A+sB, {p^2, p.A+sB/4}            V_N via: H in (H-E)                                 [here]
    E8   n=1  vertices: p.A+sB, sigma E_par A              V_N via: H in (H-E), E_par vertex                   [here]
    E9   n=1  vertices: p.A+sB, [sigma{A,p},p^2]           V_N via: H in (H-E)                                 [here]
-   E10  n=0  vertices: sigma E_par A, sigma E_par A       V_N via: E_par vertices                             [here]
+   E10  n=0  vertices: sigma E_par A, sigma E_par A       V_N via: none (Coulomb photon joins the vertices)   [a higher-order E_par product: here]
    E11  n=0  vertices: p.A+sB, E_par.E_perp               V_N via: E_par vertex                               [here]
    E12  n=0  vertices: A^2, {p^2,A^2} and (A.p)^2         V_N via: none                                       [-]
    E13  n=0  vertices: A^2, E_perp^2                      V_N via: none                                       [-]
@@ -34,22 +34,41 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E1ss     192           True                       []                True    (E_1 spin-spin: [[e^{ikr1},H],[H,[H,e^{-ikr2}]]])
    E1ns     192           True                       []                True    (E_1 cross, p on 1, sigma on 2 (linear in sigma_2: fine structure))
    E1sn     192           True                       []                True    (E_1 cross, sigma on 1, p on 2 (linear in sigma_1: fine structure))
+   E1ss     192           True                       []                True    (E_1 spin-spin, nucleus at the outer vertex: [[e^{-ikr2},H],[H,[H,e^{ikr1}]]])
+   E1ns     192           True                       []                True    (E_1 cross, nucleus at the outer vertex: sigma on 2 (outer), p on 1)
+   E1sn     192           True                       []                True    (E_1 cross, nucleus at the outer vertex: p on 2 (outer), sigma on 1)
    E2        16           True                       []                True    (E_2: p.A on 1, p.A on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: same, nucleus at the outer vertex, h = Darwin [p2.u,[V_N,p2.u]])
    E2        16           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: same, nucleus at the outer vertex, h = Darwin [p2.u,[V_N,p2.u]])
    E2        16           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: same, nucleus at the outer vertex, h = Darwin [p2.u,[V_N,p2.u]])
    E2        16           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: same, nucleus at the outer vertex, h = Darwin [p2.u,[V_N,p2.u]])
    E2         8           True                       []                True    (E_2: p.A on 1, p.A on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type [p2.u,V_N] p2.w)
    E2         8           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type [p2.u,V_N] p2.w)
    E2         8           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type [p2.u,V_N] p2.w)
    E2         8           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type [p2.u,V_N] p2.w)
    E2         8           True                       []                True    (E_2: p.A on 1, p.A on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type p2.w [p2.u,V_N])
    E2         8           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type p2.w [p2.u,V_N])
    E2         8           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type p2.w [p2.u,V_N])
    E2         8           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = spin-orbit type p2.w [p2.u,V_N])
-   E2         4           True                       []                True    (E_2: p.A on 1, p.A on 2, h = V_N(r2))
-   E2         4           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = V_N(r2))
-   E2         4           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = V_N(r2))
-   E2         4           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = V_N(r2))
+   E2         8           True                       []                True    (E_2: same, nucleus at the outer vertex, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         4           True                       []                True    (E_2: p.A on 1, p.A on 2, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: same, nucleus at the outer vertex, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: same, nucleus at the outer vertex, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: same, nucleus at the outer vertex, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = V_N(r2) (an extra case, not an H^(4) term))
+   E2         4           True                       []                True    (E_2: same, nucleus at the outer vertex, h = V_N(r2) (an extra case, not an H^(4) term))
    E3        32           True                       []                True    (E_3: [A,H][H,B] + [B,H][H,A], A = e^{iQ.r1}, B = e^{-iQ.r2})
    E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): S[H,ab])
    E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): Sa[H,b])
@@ -112,20 +131,34 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): b[H,aS])
    E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): ba[H,S])
    E7        16           True                       []                True    (E_7: p.A on 1, {p^2,p.A} on 2)
+   E7        16           True                       []                True    (E_7: p.A on 1, {p^2,p.A} on 2, nucleus at the outer vertex)
    E7        16           True                       []                True    (E_7: sigma.B on 1, {p^2,..} on 2)
+   E7        16           True                       []                True    (E_7: sigma.B on 1, {p^2,..} on 2, nucleus at the outer vertex)
    E7        16           True                       []                True    (E_7: {p^2,p.A} on 1, p.A on 2)
+   E7        16           True                       []                True    (E_7: {p^2,p.A} on 1, p.A on 2, nucleus at the outer vertex)
    E7        16           True                       []                True    (E_7: {p^2,..} on 1, sigma.B on 2)
+   E7        16           True                       []                True    (E_7: {p^2,..} on 1, sigma.B on 2, nucleus at the outer vertex)
    E9        16           True                       []                True    (E_9: sigma.B on 1, E9 vertex on 2)
+   E9        16           True                       []                True    (E_9: sigma.B on 1, E9 vertex on 2, nucleus at the outer vertex)
    E9        16           True                       []                True    (E_9: p.A on 1, E9 vertex on 2)
+   E9        16           True                       []                True    (E_9: p.A on 1, E9 vertex on 2, nucleus at the outer vertex)
    E9        16           True                       []                True    (E_9: E9 vertex on 1, sigma.B on 2)
+   E9        16           True                       []                True    (E_9: E9 vertex on 1, sigma.B on 2, nucleus at the outer vertex)
    E9        16           True                       []                True    (E_9: E9 vertex on 1, p.A on 2)
+   E9        16           True                       []                True    (E_9: E9 vertex on 1, p.A on 2, nucleus at the outer vertex)
    E8        16           True                       []                True    (E_8: p.A on 1, sigma E_par,N A on 2)
+   E8        16           True                       []                True    (E_8: p.A on 1, sigma E_par,N A on 2 (outer))
    E8        16           True                       []                True    (E_8: sigma.B on 1, sigma E_par,N A on 2)
+   E8        16           True                       []                True    (E_8: sigma.B on 1, sigma E_par,N A on 2 (outer))
    E8         8           True                       []                True    (E_8: p.A on 1, sigma E_par,ee A on 2, V_N from H)
+   E8         8           True                       []                True    (E_8: p.A on 1, sigma E_par,ee A on 2 (outer), V_N from H)
    E8         8           True                       []                True    (E_8: sigma.B on 1, sigma E_par,ee A on 2, V_N from H)
+   E8         8           True                       []                True    (E_8: sigma.B on 1, sigma E_par,ee A on 2 (outer), V_N from H)
    E8         8           True                       []                True    (E_8: sigma E_par,ee A on 1, p.A on 2, V_N from H)
+   E8         8           True                       []                True    (E_8: sigma E_par,ee A on 1, p.A on 2 (outer), V_N from H)
    E8         8           True                       []                True    (E_8: sigma E_par,ee A on 1, sigma.B on 2, V_N from H)
-   E10        4           False                      [1]               True    (E_10: (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2})
+   E8         8           True                       []                True    (E_8: sigma E_par,ee A on 1, sigma.B on 2 (outer), V_N from H)
+   E10        4           False                      [1]               True    (E_10-like product (not PYP20's E_10, higher order): (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2})
    E11        2           False                      [1]               True    (E_11: p.A on 1, E_par,N . E_perp on 2)
    E11        2           False                      [1]               True    (E_11: sigma.B on 1, E_par,N . E_perp on 2)
    highest P-degree of the nonzero Z-linear kernels: {'E4s1': 0, 'E10': 0, 'E11': 1}
@@ -135,12 +168,15 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E1nn          words  192  zero: False  s-degrees [1, 2]  s^2 zero: False
       (E_1 orbital part [[p1.e1 e^{ikr1},H],[H,[H,p2.e2 e^{-ikr2}]]] (feeds b1, b2 in X1))
       group with 1 e-e potential(s): P-free s^2 part = -e1.t*s.e2*s.t
+   E1nn-outer    words  192  zero: False  s-degrees [1, 2]  s^2 zero: False
+      (E_1 orbital part, nucleus at the outer vertex's electron (also nonzero; X1 averages the two orientations))
+      group with 1 e-e potential(s): P-free s^2 part = -e1.t3*s.e2*s.t3
    same-electron words    4  zero: False  s-degrees [1, 2]  s^2 zero: False
       ((H-E)^1 with both vertices on electron 2 (not an exchange diagram))
       group with 0 e-e potential(s): P-free s^2 part = -s.e1*s.e2
 
 4. E_10 and E_11: the nonzero Z-linear kernels
-   E_10: (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2}
+   E_10-like product (not PYP20's E_10, higher order): (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2}
       e-e potentials 1: full Z-linear kernel = -s.u*t.w
       e-e potentials 1: P-free part of degree 1 in s: -s.u*t.w
    E_11: p.A on 1, E_par,N . E_perp on 2
