@@ -248,6 +248,6 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: which piece carries it is not determined. It flips with the unpublished split of the single logarithm, and the data cannot fix that split. D is nearly the same in 2³S and 2³P (ratio 1.04 to 1.09). An error in a hydrogen-like, contact-scaled radiative term would give 2.46, which is mildly disfavoured. Nothing separates A1's radiative hypotheses (T1/T2) from the nonradiative ones (T6/M1).
 - Check: a fresh helper agent recomputed the key numbers with its own code before reading mine. All agree. It found one departure from the plan (an extra α⁸ log subtracted in the α⁶ test), the fragility above, a sign label, a missing ratio and weak tests. All are fixed or reported (REPORT.md, Review).
 - Tests: tests/test_h1_analysis.py and tests/test_agent_tools.py pass (23 passed, with the arXiv sources on disk). The full suite was not run.
-- Not logged with costs: token counts are unknown on this host; the run is logged with tools/log_run.py without them.
+- Run log: logged with tools/log_run.py (run bc3ed4f3) without token counts or cost, which are unknown on this host.
 - Next: H2 should start with the two-photon part. The most useful first numbers are the 1/Z¹ two-photon parts of the single logarithm and of the α⁷ target. Both are leading-order hydrogenic matrix elements, and with them a per-piece comparison becomes possible. For the humans: whether the α⁶ curiosity (2³P) deserves its own check.
 - Status: done
