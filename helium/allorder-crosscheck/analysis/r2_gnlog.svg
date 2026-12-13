@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="990" height="296" font-family="sans-serif" font-size="11" role="img">
-<title>R2 (exploratory): G_nlog against x = Z alpha, primary fit A-F2, extrapolated value and target</title>
+<title>R2 (exploratory): G_nlog against Z, primary fit A-F2, extrapolated value and target</title>
 <desc>For reading only. All values are in helium/allorder-crosscheck/analysis/r2_analysis_output.txt.</desc>
 <rect width="990" height="296" fill="white"/>
 <clipPath id="clip0"><rect x="64" y="30" width="252" height="194"/></clipPath>
@@ -16,29 +16,31 @@
 <text x="59" y="34.0" text-anchor="end" fill="#555555">3.09</text>
 <line x1="64" y1="224" x2="316" y2="224" stroke="#555555"/>
 <line x1="64.0" y1="224" x2="64.0" y2="228" stroke="#555555"/>
-<text x="64.0" y="240" text-anchor="middle" fill="#555555">0.0</text>
-<line x1="148.0" y1="224" x2="148.0" y2="228" stroke="#555555"/>
-<text x="148.0" y="240" text-anchor="middle" fill="#555555">0.1</text>
-<line x1="232.0" y1="224" x2="232.0" y2="228" stroke="#555555"/>
-<text x="232.0" y="240" text-anchor="middle" fill="#555555">0.2</text>
-<line x1="316.0" y1="224" x2="316.0" y2="228" stroke="#555555"/>
-<text x="316.0" y="240" text-anchor="middle" fill="#555555">0.3</text>
-<text x="190.0" y="256" text-anchor="middle" fill="#555555">x = Zα</text>
+<text x="64.0" y="240" text-anchor="middle" fill="#555555">0</text>
+<line x1="124.0" y1="224" x2="124.0" y2="228" stroke="#555555"/>
+<text x="124.0" y="240" text-anchor="middle" fill="#555555">10</text>
+<line x1="184.0" y1="224" x2="184.0" y2="228" stroke="#555555"/>
+<text x="184.0" y="240" text-anchor="middle" fill="#555555">20</text>
+<line x1="244.0" y1="224" x2="244.0" y2="228" stroke="#555555"/>
+<text x="244.0" y="240" text-anchor="middle" fill="#555555">30</text>
+<line x1="304.0" y1="224" x2="304.0" y2="228" stroke="#555555"/>
+<text x="304.0" y="240" text-anchor="middle" fill="#555555">40</text>
+<text x="190.0" y="256" text-anchor="middle" fill="#555555">Z (the fits use x = Zα)</text>
 <text x="14" y="127.0" text-anchor="middle" fill="#555555" transform="rotate(-90 14 127.0)">G_nlog [mα²(Zα)⁵]</text>
-<polyline points="64.0,104.7 68.2,106.9 72.4,109.1 76.6,111.3 80.8,113.4 85.0,115.6 89.2,117.7 93.4,119.8 97.6,121.9 101.8,124.0 106.0,126.1 110.2,128.2 114.4,130.2 118.6,132.3 122.8,134.3 127.0,136.4 131.2,138.4 135.4,140.4 139.6,142.4 143.8,144.4 148.0,146.3 152.2,148.3 156.4,150.2 160.6,152.2 164.8,154.1 169.0,156.0 173.2,157.9 177.4,159.8 181.6,161.7 185.8,163.6 190.0,165.4 194.2,167.3 198.4,169.1 202.6,171.0 206.8,172.8 211.0,174.6 215.2,176.4 219.4,178.1 223.6,179.9 227.8,181.7 232.0,183.4 236.2,185.2 240.4,186.9 244.6,188.6 248.8,190.3 253.0,192.0 257.2,193.7 261.4,195.3 265.6,197.0 269.8,198.6 274.0,200.3 278.2,201.9 282.4,203.5 286.6,205.1 290.8,206.7 295.0,208.3 299.2,209.9 303.4,211.4 307.6,213.0 311.8,214.5 316.0,216.0" fill="none" stroke="#257de0" stroke-width="2" clip-path="url(#clip0)"/>
-<g><title>Z = 10: G_nlog = 2.3267 ± 0.0571</title><line x1="125.3" y1="138.8" x2="125.3" y2="123.7" stroke="#222222" stroke-width="1.5"/><circle cx="125.3" cy="131.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 12: G_nlog = 2.2664 ± 0.0214</title><line x1="137.6" y1="142.0" x2="137.6" y2="136.4" stroke="#222222" stroke-width="1.5"/><circle cx="137.6" cy="139.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 14: G_nlog = 2.2137 ± 0.0133</title><line x1="149.8" y1="147.9" x2="149.8" y2="144.4" stroke="#222222" stroke-width="1.5"/><circle cx="149.8" cy="146.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 16: G_nlog = 2.1669 ± 0.0076</title><line x1="162.1" y1="153.4" x2="162.1" y2="151.3" stroke="#222222" stroke-width="1.5"/><circle cx="162.1" cy="152.4" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 18: G_nlog = 2.1218 ± 0.0064</title><line x1="174.3" y1="159.2" x2="174.3" y2="157.5" stroke="#222222" stroke-width="1.5"/><circle cx="174.3" cy="158.3" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 20: G_nlog = 2.0792 ± 0.0039</title><line x1="186.6" y1="164.5" x2="186.6" y2="163.4" stroke="#222222" stroke-width="1.5"/><circle cx="186.6" cy="164.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 24: G_nlog = 1.9974 ± 0.0022</title><line x1="211.1" y1="175.1" x2="211.1" y2="174.5" stroke="#222222" stroke-width="1.5"/><circle cx="211.1" cy="174.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 28: G_nlog = 1.9200 ± 0.0012</title><line x1="235.6" y1="185.2" x2="235.6" y2="184.9" stroke="#222222" stroke-width="1.5"/><circle cx="235.6" cy="185.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 30: G_nlog = 1.8826 ± 0.0010</title><line x1="247.9" y1="190.1" x2="247.9" y2="189.8" stroke="#222222" stroke-width="1.5"/><circle cx="247.9" cy="189.9" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 32: G_nlog = 1.8457 ± 0.0008</title><line x1="260.2" y1="194.9" x2="260.2" y2="194.7" stroke="#222222" stroke-width="1.5"/><circle cx="260.2" cy="194.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 36: G_nlog = 1.7738 ± 0.0006</title><line x1="284.7" y1="204.4" x2="284.7" y2="204.3" stroke="#222222" stroke-width="1.5"/><circle cx="284.7" cy="204.3" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 40: G_nlog = 1.7041 ± 0.0004</title><line x1="309.2" y1="213.6" x2="309.2" y2="213.5" stroke="#222222" stroke-width="1.5"/><circle cx="309.2" cy="213.6" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>A-F2 at x = 0: b0 = 2.5271 ± U = 0.236</title><line x1="69.0" y1="135.9" x2="69.0" y2="73.6" stroke="#257de0" stroke-width="2"/><circle cx="69.0" cy="104.7" r="4.5" fill="#257de0" stroke="white" stroke-width="2"/></g>
+<polyline points="64.0,104.7 67.0,106.3 70.0,107.9 73.0,109.5 76.0,111.1 79.0,112.7 82.0,114.2 85.0,115.8 88.0,117.3 91.0,118.9 94.0,120.4 97.0,122.0 100.0,123.5 103.0,125.0 106.0,126.5 109.0,128.1 112.0,129.6 115.0,131.1 118.0,132.6 121.0,134.1 124.0,135.5 127.0,137.0 130.0,138.5 133.0,139.9 136.0,141.4 139.0,142.9 142.0,144.3 145.0,145.7 148.0,147.2 151.0,148.6 154.0,150.0 157.0,151.4 160.0,152.9 163.0,154.3 166.0,155.7 169.0,157.1 172.0,158.4 175.0,159.8 178.0,161.2 181.0,162.6 184.0,163.9 187.0,165.3 190.0,166.6 193.0,168.0 196.0,169.3 199.0,170.7 202.0,172.0 205.0,173.3 208.0,174.6 211.0,175.9 214.0,177.2 217.0,178.5 220.0,179.8 223.0,181.1 226.0,182.4 229.0,183.7 232.0,184.9 235.0,186.2 238.0,187.4 241.0,188.7 244.0,189.9 247.0,191.2 250.0,192.4 253.0,193.6 256.0,194.8 259.0,196.1 262.0,197.3 265.0,198.5 268.0,199.7 271.0,200.8 274.0,202.0 277.0,203.2 280.0,204.4 283.0,205.5 286.0,206.7 289.0,207.9 292.0,209.0 295.0,210.1 298.0,211.3 301.0,212.4 304.0,213.5 307.0,214.7 310.0,215.8 313.0,216.9 316.0,218.0" fill="none" stroke="#257de0" stroke-width="2" clip-path="url(#clip0)"/>
+<g><title>Z = 10: G_nlog = 2.3267 ± 0.0571</title><line x1="124.0" y1="138.8" x2="124.0" y2="123.7" stroke="#222222" stroke-width="1.5"/><circle cx="124.0" cy="131.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 12: G_nlog = 2.2664 ± 0.0214</title><line x1="136.0" y1="142.0" x2="136.0" y2="136.4" stroke="#222222" stroke-width="1.5"/><circle cx="136.0" cy="139.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 14: G_nlog = 2.2137 ± 0.0133</title><line x1="148.0" y1="147.9" x2="148.0" y2="144.4" stroke="#222222" stroke-width="1.5"/><circle cx="148.0" cy="146.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 16: G_nlog = 2.1669 ± 0.0076</title><line x1="160.0" y1="153.4" x2="160.0" y2="151.3" stroke="#222222" stroke-width="1.5"/><circle cx="160.0" cy="152.4" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 18: G_nlog = 2.1218 ± 0.0064</title><line x1="172.0" y1="159.2" x2="172.0" y2="157.5" stroke="#222222" stroke-width="1.5"/><circle cx="172.0" cy="158.3" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 20: G_nlog = 2.0792 ± 0.0039</title><line x1="184.0" y1="164.5" x2="184.0" y2="163.4" stroke="#222222" stroke-width="1.5"/><circle cx="184.0" cy="164.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 24: G_nlog = 1.9974 ± 0.0022</title><line x1="208.0" y1="175.1" x2="208.0" y2="174.5" stroke="#222222" stroke-width="1.5"/><circle cx="208.0" cy="174.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 28: G_nlog = 1.9200 ± 0.0012</title><line x1="232.0" y1="185.2" x2="232.0" y2="184.9" stroke="#222222" stroke-width="1.5"/><circle cx="232.0" cy="185.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 30: G_nlog = 1.8826 ± 0.0010</title><line x1="244.0" y1="190.1" x2="244.0" y2="189.8" stroke="#222222" stroke-width="1.5"/><circle cx="244.0" cy="189.9" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 32: G_nlog = 1.8457 ± 0.0008</title><line x1="256.0" y1="194.9" x2="256.0" y2="194.7" stroke="#222222" stroke-width="1.5"/><circle cx="256.0" cy="194.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 36: G_nlog = 1.7738 ± 0.0006</title><line x1="280.0" y1="204.4" x2="280.0" y2="204.3" stroke="#222222" stroke-width="1.5"/><circle cx="280.0" cy="204.3" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 40: G_nlog = 1.7041 ± 0.0004</title><line x1="304.0" y1="213.6" x2="304.0" y2="213.5" stroke="#222222" stroke-width="1.5"/><circle cx="304.0" cy="213.6" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>A-F2 at Z = 0: b0 = 2.5271 ± U = 0.236</title><line x1="69.0" y1="135.9" x2="69.0" y2="73.6" stroke="#257de0" stroke-width="2"/><circle cx="69.0" cy="104.7" r="4.5" fill="#257de0" stroke="white" stroke-width="2"/></g>
 <g><title>Target T = 2.778015 ± 0.0004</title><rect x="76.5" y="67.1" width="9" height="9" fill="#f47230" stroke="white" stroke-width="2"/></g>
 <text x="90.0" y="75.6" fill="#222222">T</text>
 <text x="94" y="216" fill="#555555">D = -0.251, U = 0.236</text>
@@ -56,29 +58,31 @@
 <text x="389" y="34.0" text-anchor="end" fill="#555555">2.08</text>
 <line x1="394" y1="224" x2="646" y2="224" stroke="#555555"/>
 <line x1="394.0" y1="224" x2="394.0" y2="228" stroke="#555555"/>
-<text x="394.0" y="240" text-anchor="middle" fill="#555555">0.0</text>
-<line x1="478.0" y1="224" x2="478.0" y2="228" stroke="#555555"/>
-<text x="478.0" y="240" text-anchor="middle" fill="#555555">0.1</text>
-<line x1="562.0" y1="224" x2="562.0" y2="228" stroke="#555555"/>
-<text x="562.0" y="240" text-anchor="middle" fill="#555555">0.2</text>
-<line x1="646.0" y1="224" x2="646.0" y2="228" stroke="#555555"/>
-<text x="646.0" y="240" text-anchor="middle" fill="#555555">0.3</text>
-<text x="520.0" y="256" text-anchor="middle" fill="#555555">x = Zα</text>
+<text x="394.0" y="240" text-anchor="middle" fill="#555555">0</text>
+<line x1="454.0" y1="224" x2="454.0" y2="228" stroke="#555555"/>
+<text x="454.0" y="240" text-anchor="middle" fill="#555555">10</text>
+<line x1="514.0" y1="224" x2="514.0" y2="228" stroke="#555555"/>
+<text x="514.0" y="240" text-anchor="middle" fill="#555555">20</text>
+<line x1="574.0" y1="224" x2="574.0" y2="228" stroke="#555555"/>
+<text x="574.0" y="240" text-anchor="middle" fill="#555555">30</text>
+<line x1="634.0" y1="224" x2="634.0" y2="228" stroke="#555555"/>
+<text x="634.0" y="240" text-anchor="middle" fill="#555555">40</text>
+<text x="520.0" y="256" text-anchor="middle" fill="#555555">Z (the fits use x = Zα)</text>
 <text x="344" y="127.0" text-anchor="middle" fill="#555555" transform="rotate(-90 344 127.0)">G_nlog [mα²(Zα)⁵]</text>
-<polyline points="394.0,106.9 398.2,109.0 402.4,111.1 406.6,113.2 410.8,115.2 415.0,117.3 419.2,119.4 423.4,121.4 427.6,123.4 431.8,125.4 436.0,127.5 440.2,129.5 444.4,131.5 448.6,133.4 452.8,135.4 457.0,137.4 461.2,139.3 465.4,141.3 469.6,143.2 473.8,145.2 478.0,147.1 482.2,149.0 486.4,150.9 490.6,152.8 494.8,154.7 499.0,156.5 503.2,158.4 507.4,160.2 511.6,162.1 515.8,163.9 520.0,165.7 524.2,167.5 528.4,169.4 532.6,171.1 536.8,172.9 541.0,174.7 545.2,176.5 549.4,178.2 553.6,180.0 557.8,181.7 562.0,183.4 566.2,185.2 570.4,186.9 574.6,188.6 578.8,190.3 583.0,191.9 587.2,193.6 591.4,195.3 595.6,196.9 599.8,198.6 604.0,200.2 608.2,201.8 612.4,203.4 616.6,205.1 620.8,206.7 625.0,208.2 629.2,209.8 633.4,211.4 637.6,212.9 641.8,214.5 646.0,216.0" fill="none" stroke="#257de0" stroke-width="2" clip-path="url(#clip1)"/>
-<g><title>Z = 10: G_nlog = 1.3849 ± 0.0636</title><line x1="455.3" y1="141.0" x2="455.3" y2="122.3" stroke="#222222" stroke-width="1.5"/><circle cx="455.3" cy="131.7" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 12: G_nlog = 1.3316 ± 0.0402</title><line x1="467.6" y1="145.4" x2="467.6" y2="133.6" stroke="#222222" stroke-width="1.5"/><circle cx="467.6" cy="139.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 14: G_nlog = 1.2857 ± 0.0241</title><line x1="479.8" y1="149.8" x2="479.8" y2="142.7" stroke="#222222" stroke-width="1.5"/><circle cx="479.8" cy="146.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 16: G_nlog = 1.2412 ± 0.0152</title><line x1="492.1" y1="155.0" x2="492.1" y2="150.6" stroke="#222222" stroke-width="1.5"/><circle cx="492.1" cy="152.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 18: G_nlog = 1.2021 ± 0.0101</title><line x1="504.3" y1="160.0" x2="504.3" y2="157.1" stroke="#222222" stroke-width="1.5"/><circle cx="504.3" cy="158.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 20: G_nlog = 1.1640 ± 0.0062</title><line x1="516.6" y1="165.1" x2="516.6" y2="163.2" stroke="#222222" stroke-width="1.5"/><circle cx="516.6" cy="164.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 24: G_nlog = 1.0911 ± 0.0030</title><line x1="541.1" y1="175.3" x2="541.1" y2="174.4" stroke="#222222" stroke-width="1.5"/><circle cx="541.1" cy="174.9" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 28: G_nlog = 1.0223 ± 0.0015</title><line x1="565.6" y1="185.2" x2="565.6" y2="184.8" stroke="#222222" stroke-width="1.5"/><circle cx="565.6" cy="185.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 30: G_nlog = 0.9887 ± 0.0012</title><line x1="577.9" y1="190.1" x2="577.9" y2="189.8" stroke="#222222" stroke-width="1.5"/><circle cx="577.9" cy="190.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 32: G_nlog = 0.9559 ± 0.0010</title><line x1="590.2" y1="194.9" x2="590.2" y2="194.6" stroke="#222222" stroke-width="1.5"/><circle cx="590.2" cy="194.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 36: G_nlog = 0.8914 ± 0.0006</title><line x1="614.7" y1="204.4" x2="614.7" y2="204.2" stroke="#222222" stroke-width="1.5"/><circle cx="614.7" cy="204.3" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 40: G_nlog = 0.8284 ± 0.0005</title><line x1="639.2" y1="213.6" x2="639.2" y2="213.5" stroke="#222222" stroke-width="1.5"/><circle cx="639.2" cy="213.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>A-F2 at x = 0: b0 = 1.5530 ± U = 0.210</title><line x1="399.0" y1="137.8" x2="399.0" y2="76.0" stroke="#257de0" stroke-width="2"/><circle cx="399.0" cy="106.9" r="4.5" fill="#257de0" stroke="white" stroke-width="2"/></g>
+<polyline points="394.0,106.9 397.0,108.4 400.0,110.0 403.0,111.5 406.0,113.0 409.0,114.5 412.0,116.0 415.0,117.5 418.0,119.0 421.0,120.5 424.0,122.0 427.0,123.5 430.0,125.0 433.0,126.4 436.0,127.9 439.0,129.4 442.0,130.8 445.0,132.3 448.0,133.7 451.0,135.2 454.0,136.6 457.0,138.0 460.0,139.4 463.0,140.9 466.0,142.3 469.0,143.7 472.0,145.1 475.0,146.5 478.0,147.9 481.0,149.3 484.0,150.7 487.0,152.1 490.0,153.4 493.0,154.8 496.0,156.2 499.0,157.5 502.0,158.9 505.0,160.2 508.0,161.6 511.0,162.9 514.0,164.3 517.0,165.6 520.0,166.9 523.0,168.2 526.0,169.5 529.0,170.9 532.0,172.2 535.0,173.5 538.0,174.8 541.0,176.0 544.0,177.3 547.0,178.6 550.0,179.9 553.0,181.2 556.0,182.4 559.0,183.7 562.0,184.9 565.0,186.2 568.0,187.4 571.0,188.7 574.0,189.9 577.0,191.1 580.0,192.4 583.0,193.6 586.0,194.8 589.0,196.0 592.0,197.2 595.0,198.4 598.0,199.6 601.0,200.8 604.0,202.0 607.0,203.1 610.0,204.3 613.0,205.5 616.0,206.7 619.0,207.8 622.0,209.0 625.0,210.1 628.0,211.3 631.0,212.4 634.0,213.5 637.0,214.7 640.0,215.8 643.0,216.9 646.0,218.0" fill="none" stroke="#257de0" stroke-width="2" clip-path="url(#clip1)"/>
+<g><title>Z = 10: G_nlog = 1.3849 ± 0.0636</title><line x1="454.0" y1="141.0" x2="454.0" y2="122.3" stroke="#222222" stroke-width="1.5"/><circle cx="454.0" cy="131.7" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 12: G_nlog = 1.3316 ± 0.0402</title><line x1="466.0" y1="145.4" x2="466.0" y2="133.6" stroke="#222222" stroke-width="1.5"/><circle cx="466.0" cy="139.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 14: G_nlog = 1.2857 ± 0.0241</title><line x1="478.0" y1="149.8" x2="478.0" y2="142.7" stroke="#222222" stroke-width="1.5"/><circle cx="478.0" cy="146.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 16: G_nlog = 1.2412 ± 0.0152</title><line x1="490.0" y1="155.0" x2="490.0" y2="150.6" stroke="#222222" stroke-width="1.5"/><circle cx="490.0" cy="152.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 18: G_nlog = 1.2021 ± 0.0101</title><line x1="502.0" y1="160.0" x2="502.0" y2="157.1" stroke="#222222" stroke-width="1.5"/><circle cx="502.0" cy="158.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 20: G_nlog = 1.1640 ± 0.0062</title><line x1="514.0" y1="165.1" x2="514.0" y2="163.2" stroke="#222222" stroke-width="1.5"/><circle cx="514.0" cy="164.2" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 24: G_nlog = 1.0911 ± 0.0030</title><line x1="538.0" y1="175.3" x2="538.0" y2="174.4" stroke="#222222" stroke-width="1.5"/><circle cx="538.0" cy="174.9" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 28: G_nlog = 1.0223 ± 0.0015</title><line x1="562.0" y1="185.2" x2="562.0" y2="184.8" stroke="#222222" stroke-width="1.5"/><circle cx="562.0" cy="185.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 30: G_nlog = 0.9887 ± 0.0012</title><line x1="574.0" y1="190.1" x2="574.0" y2="189.8" stroke="#222222" stroke-width="1.5"/><circle cx="574.0" cy="190.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 32: G_nlog = 0.9559 ± 0.0010</title><line x1="586.0" y1="194.9" x2="586.0" y2="194.6" stroke="#222222" stroke-width="1.5"/><circle cx="586.0" cy="194.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 36: G_nlog = 0.8914 ± 0.0006</title><line x1="610.0" y1="204.4" x2="610.0" y2="204.2" stroke="#222222" stroke-width="1.5"/><circle cx="610.0" cy="204.3" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 40: G_nlog = 0.8284 ± 0.0005</title><line x1="634.0" y1="213.6" x2="634.0" y2="213.5" stroke="#222222" stroke-width="1.5"/><circle cx="634.0" cy="213.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>A-F2 at Z = 0: b0 = 1.5530 ± U = 0.210</title><line x1="399.0" y1="137.8" x2="399.0" y2="76.0" stroke="#257de0" stroke-width="2"/><circle cx="399.0" cy="106.9" r="4.5" fill="#257de0" stroke="white" stroke-width="2"/></g>
 <g><title>Target T = 1.795124 ± 0.0004</title><rect x="406.5" y="66.8" width="9" height="9" fill="#f47230" stroke="white" stroke-width="2"/></g>
 <text x="420.0" y="75.3" fill="#222222">T</text>
 <text x="424" y="216" fill="#555555">D = -0.242, U = 0.210</text>
@@ -96,31 +100,33 @@
 <text x="719" y="34.0" text-anchor="end" fill="#555555">1.73</text>
 <line x1="724" y1="224" x2="976" y2="224" stroke="#555555"/>
 <line x1="724.0" y1="224" x2="724.0" y2="228" stroke="#555555"/>
-<text x="724.0" y="240" text-anchor="middle" fill="#555555">0.0</text>
-<line x1="808.0" y1="224" x2="808.0" y2="228" stroke="#555555"/>
-<text x="808.0" y="240" text-anchor="middle" fill="#555555">0.1</text>
-<line x1="892.0" y1="224" x2="892.0" y2="228" stroke="#555555"/>
-<text x="892.0" y="240" text-anchor="middle" fill="#555555">0.2</text>
-<line x1="976.0" y1="224" x2="976.0" y2="228" stroke="#555555"/>
-<text x="976.0" y="240" text-anchor="middle" fill="#555555">0.3</text>
-<text x="850.0" y="256" text-anchor="middle" fill="#555555">x = Zα</text>
+<text x="724.0" y="240" text-anchor="middle" fill="#555555">0</text>
+<line x1="784.0" y1="224" x2="784.0" y2="228" stroke="#555555"/>
+<text x="784.0" y="240" text-anchor="middle" fill="#555555">10</text>
+<line x1="844.0" y1="224" x2="844.0" y2="228" stroke="#555555"/>
+<text x="844.0" y="240" text-anchor="middle" fill="#555555">20</text>
+<line x1="904.0" y1="224" x2="904.0" y2="228" stroke="#555555"/>
+<text x="904.0" y="240" text-anchor="middle" fill="#555555">30</text>
+<line x1="964.0" y1="224" x2="964.0" y2="228" stroke="#555555"/>
+<text x="964.0" y="240" text-anchor="middle" fill="#555555">40</text>
+<text x="850.0" y="256" text-anchor="middle" fill="#555555">Z (the fits use x = Zα)</text>
 <text x="674" y="127.0" text-anchor="middle" fill="#555555" transform="rotate(-90 674 127.0)">G_nlog [mα²(Zα)⁵]</text>
-<polyline points="724.0,125.9 728.2,127.7 732.4,129.6 736.6,131.5 740.8,133.3 745.0,135.2 749.2,137.0 753.4,138.8 757.6,140.6 761.8,142.4 766.0,144.1 770.2,145.9 774.4,147.6 778.6,149.3 782.8,151.1 787.0,152.8 791.2,154.4 795.4,156.1 799.6,157.8 803.8,159.4 808.0,161.1 812.2,162.7 816.4,164.3 820.6,165.9 824.8,167.4 829.0,169.0 833.2,170.6 837.4,172.1 841.6,173.6 845.8,175.1 850.0,176.6 854.2,178.1 858.4,179.6 862.6,181.0 866.8,182.5 871.0,183.9 875.2,185.3 879.4,186.7 883.6,188.1 887.8,189.5 892.0,190.9 896.2,192.2 900.4,193.6 904.6,194.9 908.8,196.2 913.0,197.5 917.2,198.8 921.4,200.0 925.6,201.3 929.8,202.5 934.0,203.8 938.2,205.0 942.4,206.2 946.6,207.4 950.8,208.5 955.0,209.7 959.2,210.8 963.4,212.0 967.6,213.1 971.8,214.2 976.0,215.3" fill="none" stroke="#257de0" stroke-width="2" clip-path="url(#clip2)"/>
-<g><title>Z = 10: G_nlog = 1.1158 ± 0.0590</title><line x1="785.3" y1="158.2" x2="785.3" y2="135.8" stroke="#222222" stroke-width="1.5"/><circle cx="785.3" cy="147.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 12: G_nlog = 1.0763 ± 0.0338</title><line x1="797.6" y1="160.9" x2="797.6" y2="148.1" stroke="#222222" stroke-width="1.5"/><circle cx="797.6" cy="154.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 14: G_nlog = 1.0444 ± 0.0171</title><line x1="809.8" y1="163.8" x2="809.8" y2="157.3" stroke="#222222" stroke-width="1.5"/><circle cx="809.8" cy="160.6" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 16: G_nlog = 1.0159 ± 0.0123</title><line x1="822.1" y1="168.4" x2="822.1" y2="163.7" stroke="#222222" stroke-width="1.5"/><circle cx="822.1" cy="166.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 18: G_nlog = 0.9909 ± 0.0090</title><line x1="834.3" y1="172.5" x2="834.3" y2="169.1" stroke="#222222" stroke-width="1.5"/><circle cx="834.3" cy="170.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 20: G_nlog = 0.9661 ± 0.0049</title><line x1="846.6" y1="176.4" x2="846.6" y2="174.6" stroke="#222222" stroke-width="1.5"/><circle cx="846.6" cy="175.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 24: G_nlog = 0.9207 ± 0.0031</title><line x1="871.1" y1="184.7" x2="871.1" y2="183.5" stroke="#222222" stroke-width="1.5"/><circle cx="871.1" cy="184.1" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 28: G_nlog = 0.8788 ± 0.0017</title><line x1="895.6" y1="192.4" x2="895.6" y2="191.8" stroke="#222222" stroke-width="1.5"/><circle cx="895.6" cy="192.1" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 30: G_nlog = 0.8586 ± 0.0014</title><line x1="907.9" y1="196.2" x2="907.9" y2="195.7" stroke="#222222" stroke-width="1.5"/><circle cx="907.9" cy="195.9" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 32: G_nlog = 0.8393 ± 0.0011</title><line x1="920.2" y1="199.8" x2="920.2" y2="199.4" stroke="#222222" stroke-width="1.5"/><circle cx="920.2" cy="199.6" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 36: G_nlog = 0.8018 ± 0.0009</title><line x1="944.7" y1="206.9" x2="944.7" y2="206.6" stroke="#222222" stroke-width="1.5"/><circle cx="944.7" cy="206.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>Z = 40: G_nlog = 0.7662 ± 0.0004</title><line x1="969.2" y1="213.6" x2="969.2" y2="213.4" stroke="#222222" stroke-width="1.5"/><circle cx="969.2" cy="213.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
-<g><title>A-F2 at x = 0: b0 = 1.2270 ± U = 0.219</title><line x1="729.0" y1="167.4" x2="729.0" y2="84.3" stroke="#257de0" stroke-width="2"/><circle cx="729.0" cy="125.9" r="4.5" fill="#257de0" stroke="white" stroke-width="2"/></g>
+<polyline points="724.0,125.9 727.0,127.2 730.0,128.6 733.0,130.0 736.0,131.3 739.0,132.7 742.0,134.0 745.0,135.4 748.0,136.7 751.0,138.0 754.0,139.3 757.0,140.6 760.0,141.9 763.0,143.2 766.0,144.5 769.0,145.8 772.0,147.1 775.0,148.3 778.0,149.6 781.0,150.8 784.0,152.1 787.0,153.3 790.0,154.5 793.0,155.8 796.0,157.0 799.0,158.2 802.0,159.4 805.0,160.6 808.0,161.8 811.0,162.9 814.0,164.1 817.0,165.3 820.0,166.4 823.0,167.6 826.0,168.7 829.0,169.8 832.0,171.0 835.0,172.1 838.0,173.2 841.0,174.3 844.0,175.4 847.0,176.5 850.0,177.6 853.0,178.7 856.0,179.7 859.0,180.8 862.0,181.9 865.0,182.9 868.0,184.0 871.0,185.0 874.0,186.0 877.0,187.0 880.0,188.1 883.0,189.1 886.0,190.1 889.0,191.0 892.0,192.0 895.0,193.0 898.0,194.0 901.0,194.9 904.0,195.9 907.0,196.8 910.0,197.8 913.0,198.7 916.0,199.7 919.0,200.6 922.0,201.5 925.0,202.4 928.0,203.3 931.0,204.2 934.0,205.1 937.0,205.9 940.0,206.8 943.0,207.7 946.0,208.5 949.0,209.4 952.0,210.2 955.0,211.1 958.0,211.9 961.0,212.7 964.0,213.5 967.0,214.3 970.0,215.1 973.0,215.9 976.0,216.7" fill="none" stroke="#257de0" stroke-width="2" clip-path="url(#clip2)"/>
+<g><title>Z = 10: G_nlog = 1.1158 ± 0.0590</title><line x1="784.0" y1="158.2" x2="784.0" y2="135.8" stroke="#222222" stroke-width="1.5"/><circle cx="784.0" cy="147.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 12: G_nlog = 1.0763 ± 0.0338</title><line x1="796.0" y1="160.9" x2="796.0" y2="148.1" stroke="#222222" stroke-width="1.5"/><circle cx="796.0" cy="154.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 14: G_nlog = 1.0444 ± 0.0171</title><line x1="808.0" y1="163.8" x2="808.0" y2="157.3" stroke="#222222" stroke-width="1.5"/><circle cx="808.0" cy="160.6" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 16: G_nlog = 1.0159 ± 0.0123</title><line x1="820.0" y1="168.4" x2="820.0" y2="163.7" stroke="#222222" stroke-width="1.5"/><circle cx="820.0" cy="166.0" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 18: G_nlog = 0.9909 ± 0.0090</title><line x1="832.0" y1="172.5" x2="832.0" y2="169.1" stroke="#222222" stroke-width="1.5"/><circle cx="832.0" cy="170.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 20: G_nlog = 0.9661 ± 0.0049</title><line x1="844.0" y1="176.4" x2="844.0" y2="174.6" stroke="#222222" stroke-width="1.5"/><circle cx="844.0" cy="175.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 24: G_nlog = 0.9207 ± 0.0031</title><line x1="868.0" y1="184.7" x2="868.0" y2="183.5" stroke="#222222" stroke-width="1.5"/><circle cx="868.0" cy="184.1" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 28: G_nlog = 0.8788 ± 0.0017</title><line x1="892.0" y1="192.4" x2="892.0" y2="191.8" stroke="#222222" stroke-width="1.5"/><circle cx="892.0" cy="192.1" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 30: G_nlog = 0.8586 ± 0.0014</title><line x1="904.0" y1="196.2" x2="904.0" y2="195.7" stroke="#222222" stroke-width="1.5"/><circle cx="904.0" cy="195.9" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 32: G_nlog = 0.8393 ± 0.0011</title><line x1="916.0" y1="199.8" x2="916.0" y2="199.4" stroke="#222222" stroke-width="1.5"/><circle cx="916.0" cy="199.6" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 36: G_nlog = 0.8018 ± 0.0009</title><line x1="940.0" y1="206.9" x2="940.0" y2="206.6" stroke="#222222" stroke-width="1.5"/><circle cx="940.0" cy="206.8" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>Z = 40: G_nlog = 0.7662 ± 0.0004</title><line x1="964.0" y1="213.6" x2="964.0" y2="213.4" stroke="#222222" stroke-width="1.5"/><circle cx="964.0" cy="213.5" r="4" fill="#222222" stroke="white" stroke-width="2"/></g>
+<g><title>A-F2 at Z = 0: b0 = 1.2270 ± U = 0.219</title><line x1="729.0" y1="167.4" x2="729.0" y2="84.3" stroke="#257de0" stroke-width="2"/><circle cx="729.0" cy="125.9" r="4.5" fill="#257de0" stroke="white" stroke-width="2"/></g>
 <g><title>Target T = 1.457724 ± 0.0010</title><rect x="736.5" y="77.5" width="9" height="9" fill="#f47230" stroke="white" stroke-width="2"/></g>
 <text x="750.0" y="86.0" fill="#222222">T</text>
 <text x="754" y="216" fill="#555555">D = -0.231, U = 0.219</text>
-<circle cx="74" cy="282.0" r="4" fill="#222222"/><text x="84" y="286.0" fill="#222222">YPP22a all-order data, G_nlog ± u_i</text><line x1="330" y1="282.0" x2="350" y2="282.0" stroke="#257de0" stroke-width="2"/><circle cx="340" cy="282.0" r="4" fill="#257de0"/><text x="358" y="286.0" fill="#222222">primary fit A-F2 and its value at x = 0 (± U)</text><rect x="665.5" y="277.5" width="9" height="9" fill="#f47230"/><text x="680" y="286.0" fill="#222222">target T (YPP23 α expansion)</text>
+<circle cx="74" cy="282.0" r="4" fill="#222222"/><text x="84" y="286.0" fill="#222222">YPP22a all-order data, G_nlog ± u_i</text><line x1="330" y1="282.0" x2="350" y2="282.0" stroke="#257de0" stroke-width="2"/><circle cx="340" cy="282.0" r="4" fill="#257de0"/><text x="358" y="286.0" fill="#222222">primary fit A-F2 and its value at Z = 0 (± U)</text><rect x="665.5" y="277.5" width="9" height="9" fill="#f47230"/><text x="680" y="286.0" fill="#222222">target T (YPP23 α expansion)</text>
 </svg>

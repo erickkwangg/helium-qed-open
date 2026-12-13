@@ -8,7 +8,7 @@
 - **The data fall below the target in all three states.** Extrapolated to Z = 0, the published all-order data lie below the α-expansion value. D = −0.251 (2³S₁), −0.242 (2³P₀) and −0.231 (2³P₂), in units of mα²(Zα)⁵.
 - **Every verdict is "in between", and every gap test is "gap-compatible".** The total uncertainties are U = 0.236, 0.210 and 0.219. Each |D| is just above its U (ratios 1.06, 1.15 and 1.06), so each verdict is "in between", which claims nothing. Each D also lies within U + u(D*) of the gap-sized value D* ≈ −0.11.
 - **Joint statement:** D̄ = −0.241, Ū = 0.221. Verdict "in between", gap test "gap-compatible", outcome O3.
-- **The extrapolation, not the data, sets the uncertainty.** About 80% of each U is the model term u_model: twice the difference between the quadratic and the linear extrapolation. The design calculation said in advance that the test separates "no deviation" from a gap-sized one only if the mean u_model is below 0.0056 (plan section 8, point 3). It is 0.174.
+- **The extrapolation, not the data, sets the uncertainty.** 75 to 84% of each U is the model term u_model: twice the difference between the quadratic and the linear extrapolation. The design calculation said in advance that the test separates "no deviation" from a gap-sized one only if the mean u_model is below 0.0056 (plan section 8, point 3). It is 0.174.
 - **The margin to O6 is thin.** The verdicts would become "agree" if each U were larger by 0.012 to 0.032 (6 to 15%). The outcome would then be O6, "the test cannot tell".
 - **This matches YPP23's own description** (secondary analysis X5): the same sign in all three states, and |D|/U between 1 and 3.
 - **For the work order,** O3 puts the 1/Z¹ part of the one-loop α⁷ terms first. W4 and W5 each start with their 1/Z¹ coefficient. Because O3 claims nothing, this is a choice of work order, not evidence of an error.
@@ -88,6 +88,27 @@ Full tables are in [analysis/r2_analysis_output.txt](analysis/r2_analysis_output
 - **W4 still comes before W5** (plan judgment: no outcome changes that).
 - **Task X1 fits this order.** It derives E_exch's three-body term, whose 1/Z¹ part this test covers.
 - **Not evidence of an error.** O3 claims nothing, so this is a choice of work order only.
+
+## Checks of this run (lead checks, not the blind check R2c)
+
+- **Equations against the sources.** The lead re-read the plan's equations in the arXiv v1 LaTeX sources: YPP22a `eq1`, `eq3`, `eq4` and `eq4b`, and the Table 3 caption (energies in eV); YPP23 `eq:ma7nlog`, the c₁⁽⁸,¹⁾ formula, `eq:ma7nlogNRQED` and the c₁⁽⁷,⁰⁾(2loop) formula. R1 to R4 and T match them.
+- **Helper review.** A fresh helper agent first recomputed everything from the plan and the CSV files with its own code (mpmath at 50 and 80 digits, and numpy for the fits), before it opened the analysis script. It recorded its numbers, then checked the script line by line against the plan.
+  - Its numbers agree with all 578 values in `r2_results.json` to 1.4 × 10⁻⁴³.
+  - It gets the same V and V(X1), the same verdicts and gap tests, and the same outcome, O3.
+  - It found no departure that changes any number or classification.
+  - It was briefed by the lead and saw the lead's code afterwards, so its review is a lead check, not the blind reproduction R2c.
+- **Changed after the review.** No number changed, and `r2_results.json` is byte-identical.
+  - The re-run of a3_design.py now happens before any fit, as plan section 5.3 says. V never depended on the order, because it uses no data values.
+  - Every quantity is now computed at 50 digits. The X4 and X6 differences and the X5 ratios had been formed at mpmath's default 15 digits.
+  - X4 now states that 14 of its 54 b₀ changes exceed the 10⁻⁶ the plan expected.
+  - X4 and X6 are repeated at 80 digits; they agree to 6 × 10⁻⁴⁴.
+  - The figure now uses Z on its horizontal axis, as section 9 says.
+- **Kept, with the reason.**
+  - The Wichmann–Kroll increments and D* come from their formulas, not the plan's rounded values. The helper checked that the rounded values change no classification.
+  - The code is in `analysis/`, as the task asks; plan section 9 names `allorder-crosscheck/r2_analysis.py`.
+  - X4 changes only α; E_h stays the value YPP22a quotes.
+  - X7's overlap test uses closed intervals. No value lies on a boundary.
+  - Additions beyond the plan are labelled: X2's χ², the u_coef and "in V" columns of X3, and X4's outcome check.
 
 ## Limits
 

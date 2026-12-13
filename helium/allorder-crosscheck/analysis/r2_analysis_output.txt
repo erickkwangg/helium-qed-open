@@ -28,7 +28,7 @@ All numbers are estimates (PREREGISTRATION.md section 2), propagated linearly; n
 
 ## Admissible set and design re-run (section 5.3)
 
-- a3_design.py re-run on the S6-checked files: output identical to the committed a3_design_output.txt: True
+- a3_design.py re-run on the S6-checked files, before any fit: output identical to the committed a3_design_output.txt: True
 - this script's u_data, sigma, u_coef and U_min for all 54 variants agree with a3_design.design() to 0.0
 - V by the rule (this script): A-F1, A-F2, A-G2, B-F1; a3_design.admissible_set: A-F1, A-F2, A-G2, B-F1; the plan's V = A-F1, A-F2, A-G2, B-F1: True
 - u_model runs over V' = V U {A-F1, A-F2} = A-F1, A-F2, A-G2, B-F1
@@ -235,6 +235,7 @@ Change of b0 (CODATA 2022 minus CODATA 2018) for every X3 variant:
 - 2^3S_1: largest |change of b0| over the 18 variants = 1.68e-6; change of D (primary) = -7.28e-8
 - 2^3P_0: largest |change of b0| over the 18 variants = 1.31e-5; change of D (primary) = -5.5e-7
 - 2^3P_2: largest |change of b0| over the 18 variants = 1.98e-6; change of D (primary) = -8.97e-8
+- the plan expected changes below 1e-6: 14 of the 54 b0 changes exceed it; the change of D of the primary fit is below 1e-6 for every state: True
 - outcome with CODATA 2022: O3; V unchanged: True
 
 ### X5: YPP23's description
@@ -247,6 +248,8 @@ Change of b0 (CODATA 2022 minus CODATA 2018) for every X3 variant:
 - 2^3S_1: b0(A-F2) = 2.52719 (change 4.74e-5); D = -0.25083 (change 4.74e-5)
 - 2^3P_0: b0(A-F2) = 1.552917 (change -1.13e-4); D = -0.24221 (change -1.13e-4)
 - 2^3P_2: b0(A-F2) = 1.226852 (change -1.42e-4); D = -0.23087 (change -1.42e-4)
+
+X4 and X6 repeated at 80 digits: largest |q - q'|/max(1,|q'|) over every b0 and D = 6.23e-44
 
 ### X7: target check from YPP23 Table 2 alone, y = Z [E(7,0)/Z^6 - c0] = c1 + sum_k d_k Z^-k
 

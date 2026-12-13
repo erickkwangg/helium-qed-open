@@ -73,9 +73,9 @@ def test_gate_i5_50_against_80_digits(r50):
 
 
 def test_design_rerun_and_weights_agree_with_a3_design(r50):
-    same_output, worst, v_design = R2.design_rerun(r50)
+    same_output, design, v_design = R2.design_rerun()
     assert same_output
-    assert worst < mp.mpf("1e-40")
+    assert R2.design_weights_check(r50, design) < mp.mpf("1e-40")
     assert [R2.vname(k) for k in v_design] == [R2.vname(k) for k in r50["V"]]
 
 

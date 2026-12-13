@@ -501,28 +501,38 @@ def gate_i5(r50, r80):
 # Design re-run (section 5.3): a3_design.py on the S6-checked files, and this script's U_min
 
 
-def design_rerun(r50):
+def design_rerun():
+    """Section 5.3, run before any fit: re-run a3_design.py on the S6-checked files, check that its
+    output equals the committed a3_design_output.txt, and take its admissible set V. Uses no data
+    values. Returns (same_output, {state: a3_design.design(state)}, V_design)."""
     p = subprocess.run([sys.executable, "-I", str(DESIGN)], capture_output=True, text=True, cwd=ROOT)
     same_output = p.returncode == 0 and p.stdout == DESIGN_OUTPUT.read_text()
-    # This script's own weights must give the design's U_min: compare with a3_design.design().
     import importlib.util
     spec = importlib.util.spec_from_file_location("a3_design", DESIGN)
     saved = mp.mp.dps
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    spec.loader.exec_module(mod)  # sets mp.mp.dps = 50 on import
+    with mp.workdps(50):
+        design = {s: mod.design(s) for s in STATES}
+        V_design = [(k[0].split(" ")[0], k[1].split(":")[0]) for k in mod.admissible_set(design)]
+    mp.mp.dps = saved
+    return same_output, design, V_design
+
+
+def design_weights_check(r50, design):
+    """After the fits: this script's own weights must give a3_design's u_data, sigma, u_coef and
+    U_min for every variant. Returns the largest absolute difference."""
+    names = {"A": "A (Z 10-40, 12 points)", "B": "B (Z 10-30, 9 points)", "C": "C (Z 10-20, 6 points)"}
     worst = mp.mpf(0)
     with mp.workdps(50):
-        names = {"A": "A (Z 10-40, 12 points)", "B": "B (Z 10-30, 9 points)", "C": "C (Z 10-20, 6 points)"}
         for s in STATES:
-            _, results, _, _, _ = mod.design(s)
+            _, results, _, _, _ = design[s]
             for (rng, form), f in r50["res"][s]["fits"].items():
                 d = next(r for r in results if r["range"] == names[rng] and r["d"].startswith(form + ":"))
                 for mine, theirs in ((f["u_data"], d["u_data"]), (f["sigma"], d["sigma"]),
                                      (f["u_coef"], d["u_coef"]), (f["u_data"] + f["u_coef"] + r50["res"][s]["uT"], d["u_min"])):
                     worst = max(worst, abs(mine - theirs))
-        V_design = [(k[0].split(" ")[0], k[1].split(":")[0]) for k in mod.admissible_set({s: mod.design(s) for s in STATES})]
-    mp.mp.dps = saved
-    return same_output, worst, V_design
+    return worst
 
 
 # ---------------------------------------------------------------------------------------------
@@ -541,7 +551,7 @@ FIT_BLUE, TARGET_ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#222222", "#55
 
 
 def svg_figure(r50, path):
-    """G_nlog against x = Z alpha with the primary fit, b0 +- U and T_s (for reading only, section 9).
+    """G_nlog against Z with the primary fit, b0 +- U and T_s (for reading only, section 9).
     Colours: categorical slots 1 and 2 of the dataviz reference palette (validated, light mode);
     text stays in ink colours; every point carries a <title> tooltip; the table view is the output
     file. Returns the list of plotted (x, y) pixel positions for the geometry check in the tests."""
@@ -549,7 +559,7 @@ def svg_figure(r50, path):
     placed = []
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{3 * W}" height="{H + legend_h}" '
              f'font-family="sans-serif" font-size="11" role="img">',
-             "<title>R2 (exploratory): G_nlog against x = Z alpha, primary fit A-F2, extrapolated value and target</title>",
+             "<title>R2 (exploratory): G_nlog against Z, primary fit A-F2, extrapolated value and target</title>",
              "<desc>For reading only. All values are in helium/allorder-crosscheck/analysis/r2_analysis_output.txt.</desc>",
              f'<rect width="{3 * W}" height="{H + legend_h}" fill="white"/>']
     for j, s in enumerate(STATES):
@@ -564,8 +574,8 @@ def svg_figure(r50, path):
         x0 = j * W
         left, right, top, bottom = x0 + ml, x0 + W - mr, mt, H - mb
 
-        def X(x):
-            return left + (x / 0.30) * (right - left)
+        def X(z):  # horizontal position of nuclear charge z (one axis, in Z; the fits use x = Z alpha)
+            return left + (z / 42) * (right - left)
 
         def Y(y):
             return top + (hi - y) / (hi - lo) * (bottom - top)
@@ -577,27 +587,28 @@ def svg_figure(r50, path):
             parts.append(f'<line x1="{left}" y1="{Y(yv):.1f}" x2="{right}" y2="{Y(yv):.1f}" stroke="{GRID}" stroke-width="1"/>')
             parts.append(f'<text x="{left - 5}" y="{Y(yv) + 4:.1f}" text-anchor="end" fill="{INK2}">{yv:.2f}</text>')
         parts.append(f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="{INK2}"/>')
-        for t in (0, 0.1, 0.2, 0.3):
+        for t in (0, 10, 20, 30, 40):
             parts.append(f'<line x1="{X(t):.1f}" y1="{bottom}" x2="{X(t):.1f}" y2="{bottom + 4}" stroke="{INK2}"/>')
-            parts.append(f'<text x="{X(t):.1f}" y="{bottom + 16}" text-anchor="middle" fill="{INK2}">{t:.1f}</text>')
-        parts.append(f'<text x="{(left + right) / 2:.1f}" y="{bottom + 32}" text-anchor="middle" fill="{INK2}">x = Z\u03b1</text>')
+            parts.append(f'<text x="{X(t):.1f}" y="{bottom + 16}" text-anchor="middle" fill="{INK2}">{t}</text>')
+        parts.append(f'<text x="{(left + right) / 2:.1f}" y="{bottom + 32}" text-anchor="middle" fill="{INK2}">Z (the fits use x = Z\u03b1)</text>')
         parts.append(f'<text x="{x0 + 14}" y="{(top + bottom) / 2:.1f}" text-anchor="middle" fill="{INK2}" '
                      f'transform="rotate(-90 {x0 + 14} {(top + bottom) / 2:.1f})">G_nlog [m\u03b1\u00b2(Z\u03b1)\u2075]</text>')
-        # Primary fit A-F2, drawn from x = 0 to 0.3 (2 px line, clipped to the plot area).
+        # Primary fit A-F2, drawn from Z = 0 to 42 (2 px line, clipped to the plot area).
         b = [float(v) for v in fit["b"]]
-        pts = " ".join(f"{X(t):.1f},{Y(b[0] + b[1] * t + b[2] * t * t):.1f}" for t in [i * 0.3 / 60 for i in range(61)])
+        a = 1 / float(ALPHA_INV["CODATA 2018"])
+        pts = " ".join(f"{X(z):.1f},{Y(b[0] + b[1] * (z * a) + b[2] * (z * a) ** 2):.1f}" for z in [i * 42 / 84 for i in range(85)])
         parts.append(f'<polyline points="{pts}" fill="none" stroke="{FIT_BLUE}" stroke-width="2" clip-path="url(#clip{j})"/>')
         # Data with error bars (neutral ink; 8 px markers with a 2 px white ring).
         for r, y in zip(rows, ys):
-            xv, u = float(r["x"]), float(r["u"])
-            parts.append(f'<g><title>Z = {r["z"]}: G_nlog = {y:.4f} \u00b1 {u:.4f}</title>'
-                         f'<line x1="{X(xv):.1f}" y1="{Y(y - u):.1f}" x2="{X(xv):.1f}" y2="{Y(y + u):.1f}" stroke="{INK}" stroke-width="1.5"/>'
-                         f'<circle cx="{X(xv):.1f}" cy="{Y(y):.1f}" r="4" fill="{INK}" stroke="white" stroke-width="2"/></g>')
-            placed.append((X(xv), Y(y - u), Y(y + u)))
-        # Extrapolated b0 +- U and the target T +- u_T at x = 0, side by side.
+            zv, u = r["z"], float(r["u"])
+            parts.append(f'<g><title>Z = {zv}: G_nlog = {y:.4f} \u00b1 {u:.4f}</title>'
+                         f'<line x1="{X(zv):.1f}" y1="{Y(y - u):.1f}" x2="{X(zv):.1f}" y2="{Y(y + u):.1f}" stroke="{INK}" stroke-width="1.5"/>'
+                         f'<circle cx="{X(zv):.1f}" cy="{Y(y):.1f}" r="4" fill="{INK}" stroke="white" stroke-width="2"/></g>')
+            placed.append((X(zv), Y(y - u), Y(y + u)))
+        # Extrapolated b0 +- U and the target T +- u_T at Z = 0, side by side.
         b0, U, uT = float(fit["b0"]), float(pr["U"]), float(pr["uT"])
         xb, xt = X(0) + 5, X(0) + 17
-        parts.append(f'<g><title>A-F2 at x = 0: b0 = {b0:.4f} \u00b1 U = {U:.3f}</title>'
+        parts.append(f'<g><title>A-F2 at Z = 0: b0 = {b0:.4f} \u00b1 U = {U:.3f}</title>'
                      f'<line x1="{xb:.1f}" y1="{Y(b0 - U):.1f}" x2="{xb:.1f}" y2="{Y(b0 + U):.1f}" stroke="{FIT_BLUE}" stroke-width="2"/>'
                      f'<circle cx="{xb:.1f}" cy="{Y(b0):.1f}" r="4.5" fill="{FIT_BLUE}" stroke="white" stroke-width="2"/></g>')
         parts.append(f'<g><title>Target T = {float(T):.6f} \u00b1 {uT:.4f}</title>'
@@ -612,7 +623,7 @@ def svg_figure(r50, path):
                  f'<text x="84" y="{ly + 4:.1f}" fill="{INK}">YPP22a all-order data, G_nlog \u00b1 u_i</text>'
                  f'<line x1="330" y1="{ly:.1f}" x2="350" y2="{ly:.1f}" stroke="{FIT_BLUE}" stroke-width="2"/>'
                  f'<circle cx="340" cy="{ly:.1f}" r="4" fill="{FIT_BLUE}"/>'
-                 f'<text x="358" y="{ly + 4:.1f}" fill="{INK}">primary fit A-F2 and its value at x = 0 (\u00b1 U)</text>'
+                 f'<text x="358" y="{ly + 4:.1f}" fill="{INK}">primary fit A-F2 and its value at Z = 0 (\u00b1 U)</text>'
                  f'<rect x="665.5" y="{ly - 4.5:.1f}" width="9" height="9" fill="{TARGET_ORANGE}"/>'
                  f'<text x="680" y="{ly + 4:.1f}" fill="{INK}">target T (YPP23 \u03b1 expansion)</text>')
     parts.append("</svg>")
@@ -649,6 +660,7 @@ def to_json(r, x7r):
 
 def main(outdir=HERE):
     outdir = pathlib.Path(outdir)
+    mp.mp.dps = DPS_MAIN  # section 2.3: every quantity at 50 digits, also those computed in main()
     print("# R2: H-B all-order cross-check (exploratory; run before registration under DEVIATIONS.md D-001)")
     print()
     print(f"Plan: helium/approaches/A3_hb_analysis_plan.md as committed in {PLAN_COMMIT}. Inputs: the S5 CSV files")
@@ -673,6 +685,8 @@ def main(outdir=HERE):
         print("A gate failed: R2 stops here, before computing G_nlog (section 2.4).")
         return 1
 
+    # Section 5.3: re-run the design calculation before any fit (it uses no data values).
+    same_output, design, V_design = design_rerun()
     r50 = analyse(DPS_MAIN)
     r80 = analyse(DPS_CHECK)
     x7_50, x7_80 = x7(DPS_MAIN), x7(DPS_CHECK)
@@ -692,11 +706,11 @@ def main(outdir=HERE):
         return 1
 
     # Section 5.3: V by the rule, and the design re-run.
-    same_output, worst_d, V_design = design_rerun(r50)
+    worst_d = design_weights_check(r50, design)
     print()
     print("## Admissible set and design re-run (section 5.3)")
     print()
-    print(f"- a3_design.py re-run on the S6-checked files: output identical to the committed a3_design_output.txt: {same_output}")
+    print(f"- a3_design.py re-run on the S6-checked files, before any fit: output identical to the committed a3_design_output.txt: {same_output}")
     print(f"- this script's u_data, sigma, u_coef and U_min for all 54 variants agree with a3_design.design() to {mp.nstr(worst_d, 3)}")
     print(f"- V by the rule (this script): {', '.join(vname(k) for k in r50['V'])}; a3_design.admissible_set: "
           f"{', '.join(vname(k) for k in V_design)}; the plan's V = A-F1, A-F2, A-G2, B-F1: "
@@ -818,6 +832,11 @@ def main(outdir=HERE):
         db = max(abs(r22["res"][s]["fits"][k]["b0"] - r50["res"][s]["fits"][k]["b0"]) for k in variants())
         dD = r22["primary"][s]["D"] - r50["primary"][s]["D"]
         print(f"- {s}: largest |change of b0| over the 18 variants = {f(db, 3)}; change of D (primary) = {f(dD, 3)}")
+    n_big = sum(1 for s in STATES for k in variants()
+                if abs(r22["res"][s]["fits"][k]["b0"] - r50["res"][s]["fits"][k]["b0"]) > mp.mpf("1e-6"))
+    prim_small = all(abs(r22["primary"][s]["D"] - r50["primary"][s]["D"]) < mp.mpf("1e-6") for s in STATES)
+    print(f"- the plan expected changes below 1e-6: {n_big} of the 54 b0 changes exceed it; "
+          f"the change of D of the primary fit is below 1e-6 for every state: {prim_small}")
     print(f"- outcome with CODATA 2022: {r22['cls']['joint']['outcome']}; V unchanged: {r22['V'] == r50['V']}")
 
     # X5.
@@ -840,6 +859,17 @@ def main(outdir=HERE):
         b0, D = r6["primary"][s]["b0"], r6["primary"][s]["D"]
         print(f"- {s}: b0(A-F2) = {f(b0, 7)} (change {f(b0 - r50['primary'][s]['b0'], 3)}); "
               f"D = {f(D, 5)} (change {f(D - r50['primary'][s]['D'], 3)})")
+    # X4 and X6 repeated at 80 digits (not part of gate I5, which covers sections 3 to 6).
+    worst46 = mp.mpf(0)
+    for r_50, r_80 in ((r22, analyse(DPS_CHECK, alpha_label="CODATA 2022")), (r6, analyse(DPS_CHECK, coulomb_z20=True))):
+        with mp.workdps(DPS_CHECK):
+            for s in STATES:
+                pairs = [(r_50["res"][s]["fits"][k]["b0"], r_80["res"][s]["fits"][k]["b0"]) for k in variants()]
+                pairs.append((r_50["primary"][s]["D"], r_80["primary"][s]["D"]))
+                for q, q2 in pairs:
+                    worst46 = max(worst46, abs(mp.mpf(q) - q2) / max(1, abs(q2)))
+    print()
+    print(f"X4 and X6 repeated at 80 digits: largest |q - q'|/max(1,|q'|) over every b0 and D = {mp.nstr(worst46, 3)}")
 
     # X7.
     print()
