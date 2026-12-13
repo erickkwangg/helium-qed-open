@@ -17,7 +17,7 @@ This repository is **helium-qed-open**: an independent, machine-checked recomput
 
 ## Hard rules
 
-- **Preregistration boundary.** Until `README.md` records an OSF DOI for the preregistration, work only on tasks tagged `setup`, or tagged `waived` (allowed early by a recorded deviation in DEVIATIONS.md; label their results exploratory). Never produce milestone results before then: no H-B ranking, no H-0 bound, no comparison of computed QED terms with published values. If only non-`setup` tasks remain, write a journal entry saying the project is waiting for the preregistration, and stop.
+- **Preregistration boundary.** Until `README.md` records an OSF DOI for the preregistration, work only on tasks tagged `setup`, or tagged `waived` (allowed early by a recorded deviation in DEVIATIONS.md; label their results exploratory). Outside `waived` tasks, never produce milestone results before then: no H-B ranking, no H-0 bound, no comparison of computed QED terms with published values. If only non-`setup` tasks remain, write a journal entry saying the project is waiting for the preregistration, and stop.
 - **Gates belong to humans.** Never mark a gate passed. Never set a claim to `reproduced` unless your task is tagged `checker` and you used an independent code path without reading the lead task's notes or code. Never set `expert-checked`.
 - **No hand algebra.** Derivations are code (SymPy or FORM) under version control.
 - **Rigor labels.** Anything used as proof is computed in exact or interval arithmetic. Every other number is labeled an estimate, with how its uncertainty was obtained (PREREGISTRATION.md section 2).
