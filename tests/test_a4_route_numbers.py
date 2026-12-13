@@ -116,5 +116,17 @@ def test_document_covers_every_route_and_recommends():
     assert "**Why this order and not another.**" in text
     # Every number quoted from the design table must be in the script output.
     out = OUTPUT.read_text()
-    for number in ("0.0227", "0.0184", "0.025", "0.0506", "0.295", "0.419", "0.403", "6.67e-12", "14.31"):
+    for number in ("0.0227", "0.0184", "0.025", "0.0506", "0.295", "0.419", "0.403", "6.67e-12", "14.31",
+                   "90.0 times", "1/8.2", "1/36.0", "1/83.0", "| 3 | 0.0273 | 0.0287 |", "| 3.51 | 223.0 |"):
         assert number in out, number
+
+
+def test_two_photon_alternative_and_slope_sensitivity():
+    module = load()
+    out = run(module)
+    # Dividing the two-photon-exchange part of every point's uncertainty by 3 brings the mean
+    # U_min (with the a20-a60 roundings) below goal 1 = |mean D*|/3.
+    assert "| 3 | 0.0273 | 0.0287 | 0.0088 |" in out
+    # The slope is much more sensitive to an unrepresented x^2 L^2 term than the intercept.
+    assert "| 2^3S_1 | x^2 L^2 | -0.093 | 3.51 | 223.0 |" in out
+

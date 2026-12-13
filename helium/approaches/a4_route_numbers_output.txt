@@ -7,6 +7,7 @@ Gap E_I(exp) - E_I(theory) = 0.4772 MHz (C25 Table 4, PYP21 Table 6).
 Gap = 3.505 alpha^7 m = 480.0 alpha^8 m = 7.253e-11 hartree.
 Gap / |E_NR(2^3S)| = 3.33e-11 (relative precision of a total-energy calculation that resolves the gap once).
 Route (ii), variational all-order: 1 ppb of |E(2^3S)| = 14.31 MHz = 30.0 times the gap.
+  'Disagree' for a gap-sized error needs U <= gap/3 = 1.17 alpha^7 m = 0.159 MHz, a relative 1.11e-11, 90.0 times finer than 1 ppb.
   Resolving one fifth of the gap needs a relative precision of 6.67e-12, 150.0 times finer than 1 ppb.
 
 ## 2. Routes (ii) and (iii): the one-loop 1/Z^1 remainder, all orders in Z alpha
@@ -58,6 +59,28 @@ absolute precision extended to lower Z, so u_new = u_abs(Z = 10) / x^2 grows as 
 | Z = 5-9 | 0.0499 | 0.046 |
 | Z = 2-9 | 0.0506 | 0.046 |
 
+Thresholds for the new points, as a fraction of the mean Z = 10 absolute u(G_2elQED): the largest
+u_new at which the mean U_min (no a20-a60 roundings) is still at most the no-new-points value
+(0.04599, break-even) or at most goal 1 (0.03752), with u_model = 0.
+
+| new points | break-even u_new | as a fraction | goal-1 u_new | as a fraction |
+|---|---|---|---|---|
+| Z = 2 only | 0.041 | 1/36.0 | 0.018 | 1/83.0 |
+| Z = 5-9 | 0.029 | 1/8.2 | 0.019 | 1/13.0 |
+| Z = 2-9 | 0.033 | 1/45.0 | 0.023 | 1/65.0 |
+
+Alternative to new points: a more precise two-photon exchange at the existing points (Z = 10-40).
+The two-photon-exchange part of each point's uncertainty (A3 section 4) is divided by f; the
+other parts are unchanged. Mean over the three states:
+
+| f | mean U_min without the a20-a60 roundings | with them | room under goal 1 | room under goal 2 |
+|---|---|---|---|---|
+| 1 | 0.046 | 0.0474 | -0.0099 | -0.001 |
+| 2 | 0.0321 | 0.0335 | 0.004 | 0.013 |
+| 3 | 0.0273 | 0.0287 | 0.0088 | 0.018 |
+| 5 | 0.0234 | 0.0249 | 0.013 | 0.021 |
+| 10 | 0.0204 | 0.022 | 0.016 | 0.024 |
+
 Digits the lower-order coefficients would need, at the lowest new charge: the rounding d of a
 coefficient moves the point by |dG_nlog/d coefficient| d, so d <= u_new / |shape| keeps that
 below u_new. Shapes from A3 equations R1-R4 (a3_design.coefficient_shapes); u_new = 0.01 here.
@@ -81,6 +104,21 @@ to the Z = 2 level is alpha^8 m Z^6 b1 = 64 b1 alpha^8 m. Design uncertainty of 
 | 2^3P_0 | Z = 2-9 at u_new = 0.01 | 0.156 | 0.0415 | 9.94 | 2.64 | 16.0 |
 | 2^3P_2 | none (A3 primary) | 0.403 | 0.127 | 25.7 | 8.11 | 16.0 |
 | 2^3P_2 | Z = 2-9 at u_new = 0.01 | 0.163 | 0.0426 | 10.4 | 2.71 | 16.0 |
+
+Model sensitivity: the shift of b0 and b1 of the same fit (A3's 12 points) if the data contained an
+extra term t(x) with unit coefficient that the quadratic form cannot represent (L = ln[(Z alpha)^-2]):
+
+| State | t(x) | shift of b0 | shift of b1 | b1 shift at Z = 2 (kHz) |
+|---|---|---|---|---|
+| 2^3S_1 | x^2 L | -0.0452 | 0.868 | 55.2 |
+| 2^3S_1 | x^2 L^2 | -0.093 | 3.51 | 223.0 |
+| 2^3S_1 | x^2 L^3 | 0.383 | 8.38 | 533.0 |
+| 2^3P_0 | x^2 L | -0.0485 | 0.894 | 56.8 |
+| 2^3P_0 | x^2 L^2 | -0.0937 | 3.52 | 224.0 |
+| 2^3P_0 | x^2 L^3 | 0.431 | 7.99 | 508.0 |
+| 2^3P_2 | x^2 L | -0.0452 | 0.868 | 55.2 |
+| 2^3P_2 | x^2 L^2 | -0.093 | 3.51 | 224.0 |
+| 2^3P_2 | x^2 L^3 | 0.383 | 8.37 | 532.0 |
 
 Note: the alpha^8 estimate's u is for the whole alpha^8 term (one- and two-loop, all orders in
 1/Z, PYP21 eq:ma8a-ma8c); the slope fixes only its one-loop 1/Z^1 part. Units of the ionization

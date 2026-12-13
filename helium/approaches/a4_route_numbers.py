@@ -84,6 +84,45 @@ def u_total(state, new_z, u_new):
     return u_lin + u_logcoef + a3.target_uncertainty(state)
 
 
+def u_parts(state, xs, us, index=0):
+    """(linear u_data, log-coefficient roundings, lower-order a20-a60 roundings) for parameter
+    `index` of the A-F2 fit on points xs with uncertainties us."""
+    c = a3.parameter_weights(xs, us, a3.poly_basis(2), index=index)
+    u_lin = sum(abs(ci) * ui for ci, ui in zip(c, us))
+    rnd = a3.coefficient_roundings(state)
+
+    def rounding(names):
+        return sum(abs(sum(ci * a3.coefficient_shapes(x)[n] for ci, x in zip(c, xs))) * rnd[n] for n in names)
+
+    return u_lin, rounding(LOG_COEFFICIENTS), rounding(LOWER_ORDER_COEFFICIENTS)
+
+
+def mean_u_with_new(new_z, u_new):
+    """Mean over the three states of U_min (no a20-a60 roundings) with new points at u_new."""
+    return sum(u_total(state, new_z, u_new) for state in a3.STATES) / len(a3.STATES)
+
+
+def first_crossing(new_z, level):
+    """Smallest-u crossing of mean U_min = level, scanning u_new upward from 1e-6 (the curve rises
+    from ~0, can overshoot the no-new-points value, and returns to it as u_new -> infinity)."""
+    grid = [mp.mpf(10) ** (-6 + k * mp.mpf(6) / 60) for k in range(61)]
+    prev = grid[0]
+    if mean_u_with_new(new_z, prev) > level:
+        return None
+    for u in grid[1:]:
+        if mean_u_with_new(new_z, u) > level:
+            lo, hi = prev, u
+            for _ in range(30):
+                mid = mp.sqrt(lo * hi)
+                if mean_u_with_new(new_z, mid) > level:
+                    hi = mid
+                else:
+                    lo = mid
+            return lo
+        prev = u
+    return None
+
+
 def main():
     g = gap_units()
     print("# A4 route arithmetic and design numbers (no QED computed; no all-order value read)")
@@ -98,6 +137,8 @@ def main():
           f" resolves the gap once).")
     print(f"Route (ii), variational all-order: 1 ppb of |E(2^3S)| = {fmt(g['ppb_mhz'], 4)} MHz ="
           f" {fmt(g['ppb_mhz'] / g['gap'], 3)} times the gap.")
+    print(f"  'Disagree' for a gap-sized error needs U <= gap/3 = {fmt(g['gap7'] / 3, 3)} alpha^7 m = {fmt(g['gap'] / 3, 3)} MHz,"
+          f" a relative {fmt(g['rel'] / 3, 3)}, {fmt(PPB / (g['rel'] / 3), 3)} times finer than 1 ppb.")
     print(f"  Resolving one fifth of the gap needs a relative precision of {fmt(g['rel'] / 5, 3)},"
           f" {fmt(PPB / (g['rel'] / 5), 3)} times finer than 1 ppb.")
     print()
@@ -167,6 +208,39 @@ def main():
             tot += u_lin + u_logcoef + a3.target_uncertainty(state)
         print(f"| {label} | {fmt(tot / n, 3)} | {fmt(mean_u0, 3)} |")
     print()
+    print("Thresholds for the new points, as a fraction of the mean Z = 10 absolute u(G_2elQED): the largest")
+    print("u_new at which the mean U_min (no a20-a60 roundings) is still at most the no-new-points value")
+    print(f"({fmt(mean_u0, 4)}, break-even) or at most goal 1 ({fmt(goal1, 4)}), with u_model = 0.")
+    print()
+    print("| new points | break-even u_new | as a fraction | goal-1 u_new | as a fraction |")
+    print("|---|---|---|---|---|")
+    for label, new_z in NEW_POINT_SETS.items():
+        xmin = min(new_z) * a3.ALPHA
+        row = [label]
+        for level in (mean_u0, goal1):
+            u = first_crossing(new_z, level)
+            row += ["none", "-"] if u is None else [fmt(u, 2), "1/" + fmt(mean_abs10 / (u * xmin**2), 2)]
+        print("| " + " | ".join(row) + " |")
+    print()
+    print("Alternative to new points: a more precise two-photon exchange at the existing points (Z = 10-40).")
+    print("The two-photon-exchange part of each point's uncertainty (A3 section 4) is divided by f; the")
+    print("other parts are unchanged. Mean over the three states:")
+    print()
+    print("| f | mean U_min without the a20-a60 roundings | with them | room under goal 1 | room under goal 2 |")
+    print("|---|---|---|---|---|")
+    for f in (1, 2, 3, 5, 10):
+        without = with_r = mp.mpf(0)
+        for state in a3.STATES:
+            pts = a3.point_uncertainties(state)
+            xs = [p[1] for p in pts]
+            us = [p[2][0] + p[2][1] + p[2][2] / f for p in pts]
+            u_lin, u_log, u_low = u_parts(state, xs, us)
+            u_t = a3.target_uncertainty(state)
+            without += u_lin + u_log + u_t
+            with_r += u_lin + u_log + u_low + u_t
+        without, with_r = without / n, with_r / n
+        print(f"| {f} | {fmt(without, 3)} | {fmt(with_r, 3)} | {fmt(goal1 - with_r, 2)} | {fmt(goal2 - with_r, 2)} |")
+    print()
     print("Digits the lower-order coefficients would need, at the lowest new charge: the rounding d of a")
     print("coefficient moves the point by |dG_nlog/d coefficient| d, so d <= u_new / |shape| keeps that")
     print("below u_new. Shapes from A3 equations R1-R4 (a3_design.coefficient_shapes); u_new = 0.01 here.")
@@ -196,6 +270,24 @@ def main():
             k_quad = 64 * u_quad * g["unit8"] * 1000
             print(f"| {state} | {label} | {fmt(u_lin, 3)} | {fmt(u_quad, 3)} | {fmt(k_lin, 3)} | {fmt(k_quad, 3)} |"
                   f" {fmt(U_ALPHA8[sp] * 1000, 2)} |")
+    print()
+    print("Model sensitivity: the shift of b0 and b1 of the same fit (A3's 12 points) if the data contained an")
+    print("extra term t(x) with unit coefficient that the quadratic form cannot represent (L = ln[(Z alpha)^-2]):")
+    print()
+    print("| State | t(x) | shift of b0 | shift of b1 | b1 shift at Z = 2 (kHz) |")
+    print("|---|---|---|---|---|")
+    terms = {"x^2 L": lambda x: x**2 * a3.logL(x), "x^2 L^2": lambda x: x**2 * a3.logL(x) ** 2,
+             "x^2 L^3": lambda x: x**2 * a3.logL(x) ** 3}
+    for state in a3.STATES:
+        pts = a3.point_uncertainties(state)
+        xs = [p[1] for p in pts]
+        us = [p[3] for p in pts]
+        c0 = a3.parameter_weights(xs, us, a3.poly_basis(2), index=0)
+        c1 = a3.parameter_weights(xs, us, a3.poly_basis(2), index=1)
+        for name, t in terms.items():
+            d0 = sum(ci * t(x) for ci, x in zip(c0, xs))
+            d1 = sum(ci * t(x) for ci, x in zip(c1, xs))
+            print(f"| {state} | {name} | {fmt(d0, 3)} | {fmt(d1, 3)} | {fmt(64 * d1 * g['unit8'] * 1000, 3)} |")
     print()
     print("Note: the alpha^8 estimate's u is for the whole alpha^8 term (one- and two-loop, all orders in")
     print("1/Z, PYP21 eq:ma8a-ma8c); the slope fixes only its one-loop 1/Z^1 part. Units of the ionization")
