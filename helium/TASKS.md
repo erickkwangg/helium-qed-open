@@ -93,7 +93,7 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
 - Done when: the coefficient is derived in both schemes, with a documented comparison to PYP20.
 
 ### C1 — Divergence bookkeeping across the parts of E⁽⁷⁾ `setup`
-- Status: in progress
+- Status: done
 - Prerequisites: A2
 - Notes: **Run 1 (2026-12-13, lead, github-actions): part 1 done, part 2 open.** Files: `helium/checks/c1/REPORT.md` (14-row table, one row per divergent structure, plus Table B with the ln λ coefficient of each operator in each part), `c1_lambda.py` → `c1_lambda_output.txt` (exact SymPy, about 5 s), `tests/test_c1_lambda.py` (13 tests). Sources: arXiv LaTeX of YPP18 v3, PYP20 v2, PYP21r v2 and PYP21 v2, with the same e-print SHA-256 as A2. 151 `cite(source, line, fragment)` entries are checked against the files (`--sources DIR`, or `C1_SOURCES=DIR` for the test).
   - **Done (exact):**
@@ -112,12 +112,14 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
     - (F4) PYP21 line 191 lists the dropped terms without λ³ and √λ.
     - (F5) PYP20's H_M^3ph (lines 1547–1555) prints its q term without π and its nuclear terms without "+(1↔2)". Its poles equal those of H_1 + H_4,3 exactly, and both of those carry π and (1↔2). Eq. 2phM prints α²/m³ for α²/m⁴. These are print slips; no finite part was compared.
   - **Not checkable from the printed formulas:** the power-law terms on the high-energy side; PYP20 and PYP21r print none.
-  - **Next run (part 2, REPORT section 6):**
-    1. Implicit 1/ε inside E_SE: the poles hidden in d-dimensional operators ([Z²/r₁⁴]_ε and others; PYP21r appendix from line 2744), and the second-order part (I_ε − 1/(6ε), lines 479–545). Also the VP poles (line 2175).
-    2. Implicit 1/ε inside E_exch: poles hidden in d-dimensional nuclear operators ([Z/r₂]_ε). REPORT section 6 notes a shortcut for items 1 and 2: the explicit poles cancel per operator, so only each operator's hidden pole times its summed finite coefficient remains. Optional cross-check: rebuild H_M^2ph's poles from the individual H_i (PYP20 lines 660–1525).
-    3. Optionally, the hydrogenic E_Bethe^λ (PYP21r lines 2720–2731) evaluated on 1S to reproduce eq. F2.
-    4. A2's SE16, SE17 and X10 lists.
-  - Extend `c1_lambda.py`'s symbol basis or add `c1_eps.py`; reuse `cite()` and `to_coordinate()`. Claim P-016 (derived).
+  - **Run 2 (2026-12-13, lead, github-actions): part 2 done.** Files: `c1_eps.py` → `c1_eps_output.txt` (exact SymPy, about 8 s; imports `c1_lambda.py`), `tests/test_c1_eps.py` (7 tests), REPORT rows 12–18 and section 6. 48 more `cite()` entries, all found (`--sources DIR`, or `C1_SOURCES=DIR` for the tests). Sources re-downloaded; e-print SHA-256 matched.
+    - [E1] I_ε (PYP21r line 426): pole exactly 1/(6ε), ln α and ln λ as in (1/6) ln Λ_ε. So the second-order prefactor I_ε − 1/(6ε) is pole-free, and line 649's logs follow.
+    - [E2] Hidden poles, derived in d = 3 − 2ε from the d-dimensional Coulomb potential and cusp: [Z/r]³_ε → +1, [∇(Z/r)]²_ε = [Z²/r⁴]_ε → −2 (units Z³π⟨δ⟩/ε); [Z/r]_ε, [Z/r]²_ε → none. +1 is YPP18 line 759, which part 1 had used as an input; −2 matches PYP21r's identity (lines 635–641) and YPP18's A11.
+    - [E3] X₂ + X₃ leave −1/4 [Z²/r₁⁴]_ε per electron (line 661; VP line 2124). The 1/ε² terms (explicit pole × hidden pole) cancel between regions.
+    - [E4] VP poles cancel exactly: E_sec^en −1/15 + E_H2 +1/15 (lines 2117, 2122, 2175). Line 2122's pole is the hidden pole of −(1/4)[Z²/r₁⁴]_ε; the ln α at line 2188 is −4 × that pole, the same pairing as ln Λ_ε.
+    - [E5] Mechanical inventory of every `[…]_ε` operator: PYP21r 63 occurrences (18 distinct), PYP20 28 (7), YPP18 15 (8). Only [Z/r_a]³_ε and [Z²/r_a⁴]_ε carry a pole. **Every hidden pole is a pure electron–nucleus δ.** E_SE drops these and matches δ to hydrogen, so their cancellation is not visible there. E_exch has none on triplet states (power counting; a judgment for the nuclear commutators and mixed operators).
+    - F6 (reading): YPP18 line 758 prints ⟨1/r₁³⟩ where Z³⟨1/r₁³⟩ is needed; the pole is unaffected (for C4a).
+  - **Not done (outside the Done-when; REPORT section 6):** (1) hydrogenic E_Bethe^λ on 1S against eq. F2; (2) rebuilding H_M^2ph's poles from the individual H_i; (3) A2's SE16, SE17 and X10 lists (finite-part bookkeeping; proposed in the journal as a separate task). Claims P-016 (part 1) and P-017 (part 2), both derived.
 - Do: following A2 section 7 (row C1), use SymPy to transcribe every divergent term that each part drops or cancels: the λ², λ, √λ, ln λ, ln²λ and 1/ε terms of E_L (YPP18 appendices), E_exch (PYP20) and E_SE and E_VP (PYP21r). Bring them to one cutoff normalization (Λ = mα²λ, as fixed by PYP20's erratum) and one subtraction point, and check that every divergence cancels in the sum. Compare no finite value with any published number. Put the scripts in `helium/checks/c1/` and write `REPORT.md`: one table row per divergent structure, showing where it arises, where it cancels, and whether the cancellation is exact.
 - Done when: every divergent structure has a row, and any leftover term is traced to its operator.
 
