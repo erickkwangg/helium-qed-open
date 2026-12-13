@@ -390,8 +390,13 @@ def triplet_forms():
     fr = f2 * r ** 2 + f3 * r ** 3
     q54 = sp.integrate(fr * (sp.log(r) + EG) / r ** 2, (r, 0, 1))
     out["Q54 plain integral converges"] = _finite(q54)
-    ct54 = (-4 * pi * (1 + sp.log(aa)) / aa - EG * 4 * pi / aa) * 0   # proportional to F(0) = f0/(4 pi) = 0
-    out["Q54 counterterms vanish (proportional to f(0) = 0)"] = ct54 == 0
+    # appendix E counterterms of <ln r/r^4> + gamma <1/r^4> for a general f, then f0 = f1 = 0:
+    # the a -> 0 limit must equal the plain integral from 0
+    ct54 = (-f0 * (1 + sp.log(aa)) / aa + f1 * sp.log(aa) ** 2 / 2
+            + EG * (-f0 / aa + f1 * (EG + sp.log(aa))))
+    lim54 = sp.limit(sp.expand(sp.integrate((f0 + f1 * r + fr) * (sp.log(r) + EG) / r ** 2, (r, aa, 1)) + ct54)
+                     .subs({f0: 0, f1: 0}), aa, 0)
+    out["Q54: regularized limit (f0 = f1 = 0) equals the plain integral"] = sp.simplify(lim54 - q54) == 0
     lim55 = sp.limit(sp.expand(sp.integrate(fr / r ** 3, (r, aa, 1)) + f2 * (EG + sp.log(aa))), aa, 0)
     out["Q55 finite with f2 (gamma + ln a)"] = _finite(lim55)
     # counterterm in terms of grad^2 F(0): (2/3) pi (gamma + ln a) grad^2 F(0), grad^2 F(0) = 3 f2/(2 pi)
