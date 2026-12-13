@@ -1,7 +1,8 @@
 """Tests for task H4, item (ii) (helium/derivation/a7-nonradiative/x1/h4_other_diagrams.py).
 
 They check that the Z-linear kernels of E_1's spin parts, E_2's nuclear one-body H^(4) terms, E_3,
-E_4 with the nucleus on the seagull electron, E_7, E_8 and E_9 vanish identically; that E_10 and
+E_4 with the nucleus on the seagull electron (term by term), E_4's sigma.B-sigma.B part, E_7, E_8
+and E_9 vanish identically; that E_4's sigma.B-p.A part is at most linear in s; that E_10 and
 E_11 have a Z-linear kernel only linear in s (no b1/b2 part); that the two controls do show a
 P-independent s^2 part, so the check can fail; that a vertex with a second derivative of V_N would
 be caught; that E_11's P-independent part vanishes for transverse polarizations; and that the
@@ -27,7 +28,7 @@ def load(name):
 
 h = load("h4_other_diagrams")
 
-ZERO_CLASSES = {"E1ss", "E1ns", "E1sn", "E2", "E3", "E4N1", "E7", "E8", "E9"}
+ZERO_CLASSES = {"E1ss", "E1ns", "E1sn", "E2", "E3", "E4N1", "E4s2", "E7", "E8", "E9"}
 
 
 def test_classes_have_no_b1_b2_part():
@@ -39,10 +40,12 @@ def test_classes_have_no_b1_b2_part():
         assert s2zero, desc
         if name in ZERO_CLASSES:
             assert allzero and degs == [], desc
+        elif name == "E4s1":  # one sigma.B and one p.A vertex: linear in sigma_2 and in s, or zero
+            assert degs in ([], [1]), desc
         else:
             assert name in ("E10", "E11"), desc
             assert not allzero and degs == [1], desc
-    assert seen == ZERO_CLASSES | {"E10", "E11"}
+    assert seen == ZERO_CLASSES | {"E4s1", "E10", "E11"}
 
 
 def test_controls_find_s2_part():

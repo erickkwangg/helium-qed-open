@@ -32,7 +32,9 @@ spatial part times a c-number tensor (sigma^{ki} k^k e^{ik.r} -> e^{ik.r}).
              the wave-function and energy parts to the second-order term, lines 721-724)
 
 Both assignments of a class's two vertex types to the electrons are checked (nucleus always at
-electron 2), so the (1<->2) partner is covered.
+electron 2), so the (1<->2) partner is covered. E_4's time-ordered terms carry different
+photon-energy weights, so each term X[H,Y] (every split of every ordering of the three vertices) is
+checked on its own; so are E_4's spin parts with the nucleus at the vertex electron.
 
 Controls (the check can fail): E_1's orbital part (the diagram that does feed b1, b2 in X1) gives
 a nonzero P-independent s^2 kernel with the same code; and putting both vertices of an (H-E)^1
@@ -239,15 +241,31 @@ def classes():
     # E_3: double seagull, (H-E)^2, pair momentum Q
     out.append(("E3", "E_3: [A,H][H,B] + [B,H][H,A], A = e^{iQ.r1}, B = e^{-iQ.r2}",
                 ret2(word(X(1, Q)), word(X(2, -Q)))))
-    # E_4 with the nucleus on the seagull electron (seagull at electron 2, p.A vertices at 1);
-    # X(H-E)Y -> X [H, Y] for every split of every ordering of the three vertices
+    # E_4 with the nucleus on the seagull electron (seagull at electron 2, p.A or sigma.B vertices
+    # at electron 1). The time-ordered terms carry different photon-energy weights, so every term
+    # X(H-E)Y -> X [H, Y] (every split of every ordering of the three vertices, a superset of the six
+    # first-order terms) is checked on its own.
     S2 = word(X(2, -Q))
-    a1 = word(P(1, e1), X(1, k))
-    b1 = word(P(1, e2), X(1, Q - k))
-    e4 = []
-    for c1, c2, c3 in permutations((S2, a1, b1)):
-        e4 = add(e4, mul(c1, comm(H, mul(c2, c3))), mul(mul(c1, c2), comm(H, c3)))
-    out.append(("E4N1", "E_4, nucleus on the seagull electron: X[H,Y], all orderings", e4))
+    for va, vb, vtag in ((word(P(1, e1), X(1, k)), word(P(1, e2), X(1, Q - k)), "p.A, p.A"),
+                         (word(X(1, k)), word(P(1, e2), X(1, Q - k)), "sigma.B, p.A"),
+                         (word(X(1, k)), word(X(1, Q - k)), "sigma.B, sigma.B")):
+        for perm in permutations((("S", S2), ("a", va), ("b", vb))):
+            (n1, c1), (n2, c2), (n3, c3) = perm
+            out.append(("E4N1", f"E_4, nucleus on the seagull electron ({vtag} at 1): "
+                        f"{n1}[H,{n2}{n3}]", mul(c1, comm(H, mul(c2, c3)))))
+            out.append(("E4N1", f"E_4, nucleus on the seagull electron ({vtag} at 1): "
+                        f"{n1}{n2}[H,{n3}]", mul(mul(c1, c2), comm(H, c3))))
+    # E_4's spin parts with the nucleus at the vertex electron (seagull at electron 1, vertices and
+    # nucleus at electron 2): sigma.B replaces one or both p.A vertices (X1 did the p.A, p.A part)
+    S1 = word(X(1, Q))
+    for va, vb, vtag, nm in ((word(X(2, -k)), word(P(2, e2), X(2, k - Q)), "sigma.B, p.A", "E4s1"),
+                             (word(X(2, -k)), word(X(2, k - Q)), "sigma.B, sigma.B", "E4s2")):
+        for perm in permutations((("S", S1), ("a", va), ("b", vb))):
+            (n1, c1), (n2, c2), (n3, c3) = perm
+            out.append((nm, f"E_4 spin part ({vtag} at 2, nucleus at 2): {n1}[H,{n2}{n3}]",
+                        mul(c1, comm(H, mul(c2, c3)))))
+            out.append((nm, f"E_4 spin part ({vtag} at 2, nucleus at 2): {n1}{n2}[H,{n3}]",
+                        mul(mul(c1, c2), comm(H, c3))))
     # E_7, E_9: (H-E)^1 with a relativistic vertex; both assignments
     for A, B, tag in ((v_pA(1), v_rel(2), "p.A on 1, {p^2,p.A} on 2"),
                       (v_sB(1), v_rel(2), "sigma.B on 1, {p^2,..} on 2"),
@@ -294,8 +312,8 @@ TABLE_I = [
     ("E1", "p.A+sB, p.A+sB", 3, "H in (H-E)^3", "orbital part: X1 step 2; spin parts: here"),
     ("E2", "p.A+sB, p.A+sB, H^(4)", 1, "H^(4) one-body terms", "here"),
     ("E3", "A^2, A^2", 2, "H in (H-E)^2", "here"),
-    ("E4", "A^2, p.A+sB, p.A+sB", 1, "H in (H-E)", "nucleus at the p.A electron: X1 step 3; "
-                                                     "at the seagull electron: here"),
+    ("E4", "A^2, p.A+sB, p.A+sB", 1, "H in (H-E)", "nucleus at the p.A electron: X1 step 3, "
+                                                     "spin parts here; at the seagull electron: here"),
     ("E5", "p.A+sB x2 (reducible)", 0, "none (no H at order 0, no E_par vertex)", "excluded by PYP20"),
     ("E6", "p.A+sB x2 (irreducible)", 0, "none", "-"),
     ("E7", "p.A+sB, {p^2, p.A+sB/4}", 1, "H in (H-E)", "here"),
@@ -427,7 +445,7 @@ def main(path=None):
     out(f"   E_11 P-free part with transverse polarizations (k1.e1 = k1.e2 = 0): {e11_trans}")
     out()
 
-    names_zero = ["E1ss", "E2", "E3", "E4N1", "E7", "E8", "E9"]
+    names_zero = ["E1ss", "E1ns", "E1sn", "E2", "E3", "E4N1", "E4s2", "E7", "E8", "E9"]
     ok_zero = all(r[2] for nm in names_zero for r in results[nm])
     ok_s2 = all(r[4] for rs in results.values() for r in rs)
     ok_ctrl = all(not c[3] for c in ctrl.values())
@@ -441,9 +459,9 @@ def main(path=None):
     out()
     out("6. Result")
     out(f"   Z-linear kernels identically zero in {', '.join(names_zero)}: {ok_zero}")
-    out(f"   no P-free s^2 term in any class checked (incl. E1ns, E1sn, E10, E11): {ok_s2}")
+    out(f"   no P-free s^2 term in any term checked (incl. E4s1, E10, E11): {ok_s2}")
     out(f"   controls find a P-free s^2 term: {ok_ctrl}")
-    out("   So, of Table I, only E_1 (orbital part) and E_4 (nucleus at the p.A electron) can")
+    out("   So, of Table I, only E_1 (orbital part) and E_4 (orbital part, nucleus at the p.A electron) can")
     out("   feed b1 and b2, as X1 assumed (NOTES.md 5d, limit 1).")
     pathlib.Path(path or HERE / "h4_other_diagrams_output.txt").write_text("\n".join(lines) + "\n")
     return results, ctrl, e11_trans, (odd, tfree, s2)

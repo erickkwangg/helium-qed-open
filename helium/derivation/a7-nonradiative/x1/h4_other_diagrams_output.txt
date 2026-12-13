@@ -8,7 +8,7 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E1   n=3  vertices: p.A+sB, p.A+sB                     V_N via: H in (H-E)^3                               [orbital part: X1 step 2; spin parts: here]
    E2   n=1  vertices: p.A+sB, p.A+sB, H^(4)              V_N via: H^(4) one-body terms                       [here]
    E3   n=2  vertices: A^2, A^2                           V_N via: H in (H-E)^2                               [here]
-   E4   n=1  vertices: A^2, p.A+sB, p.A+sB                V_N via: H in (H-E)                                 [nucleus at the p.A electron: X1 step 3; at the seagull electron: here]
+   E4   n=1  vertices: A^2, p.A+sB, p.A+sB                V_N via: H in (H-E)                                 [nucleus at the p.A electron: X1 step 3, spin parts here; at the seagull electron: here]
    E5   n=0  vertices: p.A+sB x2 (reducible)              V_N via: none (no H at order 0, no E_par vertex)    [excluded by PYP20]
    E6   n=0  vertices: p.A+sB x2 (irreducible)            V_N via: none                                       [-]
    E7   n=1  vertices: p.A+sB, {p^2, p.A+sB/4}            V_N via: H in (H-E)                                 [here]
@@ -47,7 +47,66 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    E2         4           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = V_N(r2))
    E2         4           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = V_N(r2))
    E3        32           True                       []                True    (E_3: [A,H][H,B] + [B,H][H,A], A = e^{iQ.r1}, B = e^{-iQ.r2})
-   E4N1      24           True                       []                True    (E_4, nucleus on the seagull electron: X[H,Y], all orderings)
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): S[H,ab])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): Sa[H,b])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): S[H,ba])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): Sb[H,a])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): a[H,Sb])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): aS[H,b])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): a[H,bS])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): ab[H,S])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): b[H,Sa])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): bS[H,a])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): b[H,aS])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (p.A, p.A at 1): ba[H,S])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): S[H,ab])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): Sa[H,b])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): S[H,ba])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): Sb[H,a])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): a[H,Sb])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): aS[H,b])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): a[H,bS])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): ab[H,S])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): b[H,Sa])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): bS[H,a])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): b[H,aS])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, p.A at 1): ba[H,S])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): S[H,ab])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): Sa[H,b])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): S[H,ba])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): Sb[H,a])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): a[H,Sb])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): aS[H,b])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): a[H,bS])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): ab[H,S])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): b[H,Sa])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): bS[H,a])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): b[H,aS])
+   E4N1       2           True                       []                True    (E_4, nucleus on the seagull electron (sigma.B, sigma.B at 1): ba[H,S])
+   E4s1       2           False                      [1]               True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): S[H,ab])
+   E4s1       2           False                      [1]               True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): Sa[H,b])
+   E4s1       2           False                      [1]               True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): S[H,ba])
+   E4s1       2           True                       []                True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): Sb[H,a])
+   E4s1       2           False                      [1]               True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): a[H,Sb])
+   E4s1       2           False                      [1]               True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): aS[H,b])
+   E4s1       2           False                      [1]               True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): a[H,bS])
+   E4s1       2           True                       []                True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): ab[H,S])
+   E4s1       2           True                       []                True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): b[H,Sa])
+   E4s1       2           True                       []                True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): bS[H,a])
+   E4s1       2           True                       []                True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): b[H,aS])
+   E4s1       2           True                       []                True    (E_4 spin part (sigma.B, p.A at 2, nucleus at 2): ba[H,S])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): S[H,ab])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): Sa[H,b])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): S[H,ba])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): Sb[H,a])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): a[H,Sb])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): aS[H,b])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): a[H,bS])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): ab[H,S])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): b[H,Sa])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): bS[H,a])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): b[H,aS])
+   E4s2       2           True                       []                True    (E_4 spin part (sigma.B, sigma.B at 2, nucleus at 2): ba[H,S])
    E7        16           True                       []                True    (E_7: p.A on 1, {p^2,p.A} on 2)
    E7        16           True                       []                True    (E_7: sigma.B on 1, {p^2,..} on 2)
    E7        16           True                       []                True    (E_7: {p^2,p.A} on 1, p.A on 2)
@@ -94,8 +153,8 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
    that contains V_N can, and must be checked case by case.
 
 6. Result
-   Z-linear kernels identically zero in E1ss, E2, E3, E4N1, E7, E8, E9: True
-   no P-free s^2 term in any class checked (incl. E1ns, E1sn, E10, E11): True
+   Z-linear kernels identically zero in E1ss, E1ns, E1sn, E2, E3, E4N1, E4s2, E7, E8, E9: True
+   no P-free s^2 term in any term checked (incl. E4s1, E10, E11): True
    controls find a P-free s^2 term: True
-   So, of Table I, only E_1 (orbital part) and E_4 (nucleus at the p.A electron) can
+   So, of Table I, only E_1 (orbital part) and E_4 (orbital part, nucleus at the p.A electron) can
    feed b1 and b2, as X1 assumed (NOTES.md 5d, limit 1).
