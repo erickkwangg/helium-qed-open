@@ -277,3 +277,19 @@ def expectation_values(state, n=16, rmax=90.0, q6t=None, chunk=20000):
                        + q6t_used * EULER_GAMMA)
     res["npoints"] = int(r1.size)
     return res
+
+
+def symmetric_rule(n=12, rmax=90.0, power=4):
+    """A rule that resolves singularities at r1 = 0 and at r2 = 0 alike (task H5).
+
+    triangle_rule integrates r2 innermost, which resolves r1 → 0 well but r2 → 0 poorly. The
+    mirrored rule (labels r1 and r2 exchanged; the measure 8π² r1 r2 r12 is symmetric) does the
+    opposite. With the smooth partition χ = r2^p/(r1^p + r2^p), which vanishes like r2^p at r2 = 0,
+    ∫ f = Σ_std w f χ + Σ_mirrored w f (1 − χ), and each part is integrated by the ordering that
+    resolves its singularity. Returns r1, r2, r12, w, outer_index, ro, wo like triangle_rule.
+    """
+    r1, r2, r12, w, idx, ro, wo = triangle_rule(n, rmax)
+    chi = r2**power / (r1**power + r2**power)
+    # mirrored point P' = (r2, r1, r12) carries w(P)(1 − χ(P')) = w(P) χ(P)
+    return (np.concatenate([r1, r2]), np.concatenate([r2, r1]), np.concatenate([r12, r12]),
+            np.concatenate([w * chi, w * chi]), np.concatenate([idx, idx]), ro, wo)

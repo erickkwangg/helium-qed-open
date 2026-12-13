@@ -240,3 +240,26 @@ def solve_state(name, omega, prec=512, sets=None):
     finally:
         flint.ctx.prec = old
     return st
+
+
+def load_cached_state(path, prec=512):
+    """Rebuild a TripletState from a cache file written by helium/checks/h5/solve_cache.py."""
+    import json
+
+    data = json.loads(open(path).read())
+    setup = STATE_SETUPS[data["state"]]
+    sets = [(Fraction(a), Fraction(b)) for a, b in data["sets"]]
+    basis = build_basis(setup["sym"], sets, data["omega"])
+    st = TripletState.__new__(TripletState)
+    st.name, st.sym, st.basis, st.prec = data["state"], setup["sym"], basis, prec
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        st.x = [flint.arb(v) for v in data["x"]]
+        st.s = flint.arb(data["s"])
+        st.energy = flint.arb(data["E"])
+        st.exact = {k: flint.arb(v) for k, v in data["exact"].items()}
+    finally:
+        flint.ctx.prec = old
+    st.omega, st.sets = data["omega"], sets
+    return st

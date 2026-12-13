@@ -1,0 +1,33 @@
+PYP21 printed integral formulas versus direct quadrature (relative difference)
+line  607 1/(r1 r2 r)            α=1.7 β=0.9 δ=0.6: formula 0.111482720178  numeric 0.111482720178  rel 5.0e-16
+line  607 1/(r1 r2 r)            α=0.9 β=1.7 δ=0.6: formula 0.111482720178  numeric 0.111482720178  rel 2.5e-16
+line  607 1/(r1 r2 r)            α=2.5 β=0.5 δ=1.3: formula 0.048732943470  numeric 0.048732943470  rel 2.8e-16
+line  619 1/(r1 r2 r²)           α=1.7 β=0.9 δ=0.6: formula 0.205501930205  numeric 0.205501930205  rel 0.0e+00
+line  619 1/(r1 r2 r²)           α=0.9 β=1.7 δ=0.6: formula 0.205501930205  numeric 0.205501930205  rel 2.7e-16
+line  619 1/(r1 r2 r²)           α=2.5 β=0.5 δ=1.3: formula 0.124535733638  numeric 0.124535733638  rel 4.5e-16
+line  621 1/(r1² r2 r²)          α=1.7 β=0.9 δ=0.6: formula 0.799899271343  numeric 0.799892309328  rel 8.7e-06
+line  621 1/(r1² r2 r²)          α=0.9 β=1.7 δ=0.6: formula 0.739823368150  numeric 0.739816406134  rel 9.4e-06
+line  621 1/(r1² r2 r²)          α=2.5 β=0.5 δ=1.3: formula 0.626358756570  numeric 0.626351794576  rel 1.1e-05
+line  638 (ln r+γ)/(r1 r2 r)     α=1.7 β=0.9 δ=0.6: formula 0.044146312117  numeric 0.044146312117  rel 1.6e-16
+line  638 (ln r+γ)/(r1 r2 r)     α=0.9 β=1.7 δ=0.6: formula 0.044146312117  numeric 0.044146312117  rel 0.0e+00
+line  638 (ln r+γ)/(r1 r2 r)     α=2.5 β=0.5 δ=1.3: formula 0.004127987171  numeric 0.004127987171  rel 3.4e-15
+line  640 (ln r+γ)/(r1 r2 r²)    α=1.7 β=0.9 δ=0.6: formula -0.127244147398  numeric -0.127244147397  rel 7.9e-12
+line  640 (ln r+γ)/(r1 r2 r²)    α=0.9 β=1.7 δ=0.6: formula -0.127244147398  numeric -0.127244147397  rel 7.9e-12
+line  640 (ln r+γ)/(r1 r2 r²)    α=2.5 β=0.5 δ=1.3: formula -0.119727890395  numeric -0.119727890394  rel 7.2e-12
+line  642 (ln r+γ)/(r1² r2 r²)   α=1.7 β=0.9 δ=0.6: formula -1.077754018752  numeric -1.077665205236  rel 8.2e-05
+line  642 (ln r+γ)/(r1² r2 r²)   α=0.9 β=1.7 δ=0.6: formula -1.089075690632  numeric -1.088986877115  rel 8.2e-05
+line  642 (ln r+γ)/(r1² r2 r²)   α=2.5 β=0.5 δ=1.3: formula -1.013272076136  numeric -1.013183262856  rel 8.8e-05
+
+1/(r1 r2 r)            worst relative difference 5.0e-16
+1/(r1 r2 r²)           worst relative difference 4.5e-16
+1/(r1² r2 r²)          worst relative difference 1.1e-05
+(ln r+γ)/(r1 r2 r)     worst relative difference 3.4e-15
+(ln r+γ)/(r1 r2 r²)    worst relative difference 7.9e-12
+(ln r+γ)/(r1² r2 r²)   worst relative difference 8.8e-05
+
+line  607 1/(r1 r2 r)            difference between parameter sets: formula − numeric = +4.2e-17; constant offset at n = 16, 22: -5.551e-17, +5.551e-17
+line  619 1/(r1 r2 r²)           difference between parameter sets: formula − numeric = +5.6e-17; constant offset at n = 16, 22: +0.000e+00, +8.327e-17
+line  621 1/(r1² r2 r²)          difference between parameter sets: formula − numeric = +6.2e-12; constant offset at n = 16, 22: +6.962e-06, +3.743e-06
+line  638 (ln r+γ)/(r1 r2 r)     difference between parameter sets: formula − numeric = +2.8e-17; constant offset at n = 16, 22: +6.939e-18, +3.469e-17
+line  640 (ln r+γ)/(r1 r2 r²)    difference between parameter sets: formula − numeric = -6.4e-14; constant offset at n = 16, 22: -1.001e-12, -4.797e-13
+line  642 (ln r+γ)/(r1² r2 r²)   difference between parameter sets: formula − numeric = -7.2e-11; constant offset at n = 16, 22: -8.881e-05, -5.007e-05
