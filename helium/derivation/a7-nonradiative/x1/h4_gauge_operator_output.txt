@@ -1,0 +1,66 @@
+Task H4, item (iv), step 3: the one-photon gauge remainder as an operator (h4_gauge_operator.py)
+Exploratory (DEVIATIONS.md D-003). Standard NRQED at minimal coupling; no PYP20 input.
+
+Identity: W_L + W_S - V_C = y X + X y + y B y, y = H - E', G = 1/(E' - H - kappa),
+          X = (M + N/kappa)/kappa, B = M/kappa^2, M = rho_1 G rho2b + rho2b G rho_1, N = rho_1 rho2b
+
+1. Random matrices (16 x 16, floating point; relative residuals)
+   identity, E' = -0.3: 5.8e-16
+   identity, E' = 1.1: 4.6e-16
+   identity, E' = 2.5: 1.1e-15
+   (a) G2 (W - V_C) G2 = B - X G2 - G2 X: 9.8e-16
+   (b) <(W - V_C) R0 Y> = -<X Q Y>: 5.4e-15
+   (b) mirror: <Y R0 (W - V_C)> = -<Y Q X>: 1.4e-14
+   (b) -<X Q Y> = -<X Y> + <X><Y>: 6.4e-16
+   (c) d<W_L + W_S>/dE' = -2<X>: 1.5e-08
+   step 1: <phi|W_L + W_S - V_C|phi> (absolute): 9.9e-17
+   control: metric +1: 2.2e-01
+   control: V_C dropped: 1.7e-01
+   control: X without N/kappa: 8.0e-01
+   control: potential not commuting with rho: 6.1e-02
+
+2. X1's engine, order by order in 1/kappa, as operators (every transfer group, at most one V_N)
+   rows: order m, transfer groups, nonzero groups, Z-linear groups
+   m = 1: 1 groups, 0 nonzero, 0 Z-linear
+   m = 2: 3 groups, 0 nonzero, 1 Z-linear
+   m = 3: 5 groups, 0 nonzero, 2 Z-linear
+   m = 4: 7 groups, 0 nonzero, 3 Z-linear
+   m = 5: 9 groups, 0 nonzero, 4 Z-linear
+   controls (m = 1..3; nonzero groups must appear):
+   metric +1: nonzero groups per order [1, 3, 5]
+   X without N/kappa: nonzero groups per order [0, 3, 0]
+
+3. Z-linear (three-body) content of X, nucleus at electron 2
+   rows: order 1/kappa^m, Z-linear words, P-free s-degrees, P-free s^2 parts
+   m = 2: 0 words, P-free s-degrees []
+   m = 3: 2 words, P-free s-degrees [0]
+   m = 4: 12 words, P-free s-degrees [0, 2]
+      P-free s^2 part: -s.s/(2*kappa**4)
+   m = 5: 54 words, P-free s-degrees [0, 1, 2, 4]
+      P-free s^2 part: -(12*Ep*s.s - 3*k1.k1*s.s - s.k1**2)/(8*kappa**5)
+      P-free s^2 part: 3*s.s/(2*kappa**5)
+
+4. The mixed class (photon 1 longitudinal or scalar, photon 2 transverse), every time ordering,
+   by multilinear Rayleigh-Schroedinger perturbation theory on random matrices whose vertices obey
+   only the Ward identities (coefficient of lambda_11 lambda_12 lambda_21 lambda_22; Coulomb gauge: 0)
+   seed 1, state 2: one photon (lambda_11 lambda_12), |E|: 1.4e-15
+   seed 1, state 2: mixed class, |E| / largest part: 4.1e-16
+   seed 1, state 2: parts L, S, counterterm: -88.2656+7.0169j, 1.8998-45.7109j, 86.3658+38.6940j
+   seed 2, state 0: one photon (lambda_11 lambda_12), |E|: 1.1e-15
+   seed 2, state 0: mixed class, |E| / largest part: 5.4e-15
+   seed 2, state 0: parts L, S, counterterm: -0.2984+0.0167j, -5.6779-2.8481j, 5.9763+2.8314j
+   seed 3, state 5: one photon (lambda_11 lambda_12), |E|: 1.5e-15
+   seed 3, state 5: mixed class, |E| / largest part: 1.0e-14
+   seed 3, state 5: parts L, S, counterterm: -36.3625+156.9497j, 65.2842-133.8850j, -28.9217-23.0647j
+   control, half the seagull: |E|: 2.8e+00
+   control, no seagull: |E|: 5.5e+00
+   control, scalar metric +1: |E|: 9.2e+01
+   control, no counterterm: |E|: 9.5e+01
+   control, reducible orderings dropped: |E|: 1.5e+01
+   control, longitudinal vertex at electron 1 not [H, chi_1]: |E|: 9.9e+00
+   control, potential not commuting with the charge densities: |E|: 1.1e+01
+
+Consequences (exact; item 1 checks them on random matrices):
+ (a) nested: G2 (W - V_C) G2 = B - X G2 - G2 X (photon 2 in flight, E' = E - nu)
+ (b) reducible: <(W - V_C) R0 Y> = -<X Q Y> = -<X Y> + <X><Y> (E' = E)
+ (c) d<W_L + W_S>/dE' at E' = E is -2<X> (Coulomb gauge: 0)
