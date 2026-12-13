@@ -1,0 +1,72 @@
+Check C8: PYP21's hydrogenic inputs against independent hydrogen references.
+No QED correction is computed; nothing is compared with a helium value or with PYP21 Table 5.
+
+Source files: 8, SHA-256 confirmed.
+Cited lines: 85 quotes, all found on their lines.
+
+1. B50 (two-loop, alpha^2 (Z alpha)^5, S states)
+   PYP21 line 414: -21.55447(0.00013); CODATA22 line 1590: -21.55447(0.00013); identical: True
+   DMPC10 eq. (total), line 279: -6.86100(4) x pi = -21.55446720, uncertainty x pi = 0.000126
+     rounds to PYP21's -21.55447: True; uncertainty rounds to 0.00013: True
+   DMPC10 eqs. (vac) + (as), lines 264, 266: (0.86281422(3) - 7.72381(4)) x pi = -21.55445394 +- 0.000126
+     central value minus PYP21's: 1.61e-5; within PYP21's +-0.00013: True
+   YPP19 Table tab:twoloop: VPVP closed form (line 579) = 1.405240753; printed 1.405241 (line 580): True
+     SESE + SEVP + VPVP (lines 516, 557, 580) = -21.55444900 +- 0.000131; central value minus PYP21's: 2.10e-5; within +-0.00013: True
+     YPP19 SEVP + VPVP vs DMPC10 (vac) x pi: 2.7106110 vs 2.7106108, overlap: True
+     YPP19 SESE vs DMPC10 (as) x pi: -24.265060 vs -24.265065, overlap: True
+   Verdict B50: MATCH
+
+2. Three-loop bracket of PYP21 eq:QED3 against C40 (alpha^3 (Z alpha)^4, S states)
+   mechanical reading of PYP21 lines 419-427 minus hand reading of CODATA22: 0
+   mechanical reading of CODATA22 lines 1771-1781 minus hand reading of CODATA22: 0
+   mechanical reading of YPP19 lines 648-652 minus hand reading of CODATA22: 0
+   mechanical reading of MvR00 lines 447-457 minus hand reading of CODATA22: 0
+   terms per reading: {'PYP21': 10, 'CODATA22': 10, 'YPP19': 10, 'MvR00': 10}
+   C40 = [0.417503769580324 +/- 2.48e-16]
+   MvR00 line 458 prints 'approx 0.417508'; exact value minus 0.417508 = [-4.23e-6 +/- 4.20e-10] (a documented
+     difference in MvR00's rounded decimal, not in the formula: it would round to 0.417504)
+   Normalization: PYP21 eq:QED2 and eq:QED3 with Q1 -> half the contact density of one nS
+     electron (4 Z^3/n^3) give Z^5 B50/(pi^2 n^3) and Z^4 C40/(pi^3 n^3), i.e. CODATA22's
+     (alpha/pi)^2 (Z alpha)^5/n^3 B50 and (alpha/pi)^3 (Z alpha)^4/n^3 C40: True, True
+   l != 0 part of C40 averaged over a fine-structure centroid: hydrogen sum_j (2j+1)/kappa = 0;
+     helium 2^3P sum_J (2J+1) <L.S>_J = 0. So the contact part alone is the centroid value.
+   Verdict C40: MATCH (exact)
+
+3-4. He+ E_SE + E_L (PYP21 lines 679-684) against A62, A61, A60, and beta against L(1S)
+   Sum independent of Lambda: True
+   From PYP21: A62 = -1, A61 = -21/20 + 28*log(2)/3, A60 = beta - 5*pi**2/18 - 121/60 - 3*log(2)**2 - 61*log(2)/90 + 5*zeta(3)/2
+   A62: CODATA22 line 1425 and YPP19 line 312 give -1: True
+   A61(1S): CODATA22 lines 1427-1430 at n = 1 give -21/20 + 28*log(2)/3; YPP19 lines 314-315 give -21/20 + 28*log(2)/3; equal to PYP21's: True
+     value 5.41937368523; YPP19 line 316 prints 5.419373685: True
+   Constant of E_SE(He+) (PYP21 line 680-681): -3.66423998432; JCP05 line 1244 prints H(1S) = -3.66423998: True
+   JCP05 line 1244: beta_1 + beta_2 + beta_3 = [-27.2599095 +/- 6.01e-8]; printed L(1S) = -27.25990948(1); consistent: True
+   |beta| as printed in PYP21 (27.25990948) equals |L(1S)| of JCP05 to every printed digit: True
+   A60 = beta + H with beta = L(1S) = -27.25990948(1): [-30.9241495 +/- 4.57e-8]
+     vs JCP05 line 1244, -30.92414946(1): overlap True
+     vs YPP19 line 338, -30.92414946(1): overlap True
+     vs EGS01 line 3206, -30.92415(1): overlap True
+   A60 with beta = +27.25990948 as printed in PYP21: [23.5956695 +/- 9.32e-9]; overlaps -30.92414946: False
+   Verdict A6i: MATCH
+   Verdict beta: DIFFERENCE IN SIGN ONLY: beta = -27.25990948 (JCP05's L(1S)); PYP21's printed + sign is a typo (C0's M1)
+
+5. He+ E_VP: PYP21r line 2215 (Uehling, nS) + line 2224 (Wichmann-Kroll)
+   With the 1/pi (C0's M2), in units alpha (Z alpha)^6/(pi n^3) m:
+     coefficient of L: -2/15 (CODATA22 V61 line 1501, YPP19 line 261, EGS01 line 3442: -2/15): True
+     n = 1 constant: -1289/1575 + 4*log(2)/15; YPP19 line 273 and EGS01 lines 3461-3463: True
+     n = 2 constant: -743/900; YPP19 line 274 and EGS01 lines 3466-3468: True
+     Wichmann-Kroll: 19/45 - pi**2/27 (CODATA22 lines 1506-1507, YPP19 line 276, EGS01 lines 3530-3531): True
+   Without the 1/pi (line 2215 as printed) the L coefficient would be -2*pi/15, not -2/15.
+   Verdict VP: MATCH (with the 1/pi)
+
+6. Second reading: C0's independent hand transcription of the same He+ lines
+   E_SE(He+): difference 0; E_L(He+): difference 0; E_VP(He+) at n = 1 with 1/pi: difference 0
+
+Summary:
+  B50             match
+  C40             match (exact)
+  normalization   match
+  centroid        spin-orbit part of C40 averages to zero
+  A6i             match
+  beta            match in magnitude; PYP21's printed sign is a typo (beta = -27.25990948)
+  VP              match, with the 1/pi missing from PYP21r line 2215
+  second_reading  agrees
