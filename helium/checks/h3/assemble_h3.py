@@ -9,8 +9,8 @@ Inputs
 ------
 - Our values: helium/checks/h3/results_23S.json and results_23P.json (run_h3.py). The value of
   each operator is the one at the largest basis size Ω_max. Its uncertainty is an **estimate**:
-  u = |v(Ω_max) − v(Ω_max − 2)| + |v(n) − v(n')|, the last change with basis size plus the
-  change between two quadrature orders at Ω_max (zero for the exact operators).
+  u = (basis-tail estimate from the last two changes with Ω, see basis_uncertainty) + |v(n) − v(n')|,
+  the change between two quadrature orders at Ω_max (zero for the exact operators).
 - PYP21 = Patkos, Yerokhin & Pachucki, Phys. Rev. A 103, 042809 (2021), arXiv:2103.01037v2:
   Table 4 (Q_i), Tables 2-3 row 2 (the second-order sum S_EX), Table 5 (E_exch), all from the
   transcription-checked helium/targets/reference_values.yaml (claim T-002), read with C0's reader.
@@ -53,7 +53,7 @@ def our_values(state):
         src = "exact" if op in EXACT_OPS else "quadrature"
         series = [(r["omega"], r["N"], float(r[src][op])) for r in runs]
         v = float(last[src][op])
-        u = abs(v - float(prev[src][op]))
+        u = basis_uncertainty([x for _, _, x in series])
         if src == "quadrature" and op in qcheck:
             u += abs(v - float(qcheck[op]))
         vals[op], unc[op], table[op] = v, u, series
@@ -62,8 +62,23 @@ def our_values(state):
     return vals, unc, table, meta
 
 
+def basis_uncertainty(values):
+    """Estimate of the basis-truncation error of the last value of a sequence (Ω step 2).
+
+    With d2 the last change and d1 the one before, and q = |d2/d1|: if q < 0.8, the geometric
+    tail |d2| q/(1 − q); otherwise (irregular or slow convergence) 3|d2|. Never less than |d2|.
+    This is an estimate, not a bound.
+    """
+    d2 = abs(values[-1] - values[-2])
+    d1 = abs(values[-2] - values[-3]) if len(values) >= 3 else 0.0
+    if d1 > 0 and d2 / d1 < 0.8:
+        q = d2 / d1
+        return max(d2, d2 * q / (1 - q))
+    return 3 * d2
+
+
 def digits_agreeing(ours, printed):
-    """Number of decimal places (as printed) to which our value rounds to the printed one."""
+    """True if our value, rounded to the printed number of decimals, equals the printed value."""
     d = -Decimal(printed).as_tuple().exponent
     q = Decimal(1).scaleb(-d)
     return Decimal(repr(ours)).quantize(q) == Decimal(printed)
@@ -82,7 +97,7 @@ def main():
     first, sec = fm.EXCH_FIRST, fm.EXCH_SEC
     out = {}
     print("Task H3: our expectation values versus PYP21 Table 4, and E_exch (exploratory, DEVIATIONS.md D-003)")
-    print("Estimates unless marked exact; u = |v(Ω_max) − v(Ω_max−2)| + |v(n=14) − v(n=18)| (an estimate).")
+    print("Estimates unless marked exact; u = basis-tail estimate (basis_uncertainty) + |v(n=14) − v(n=18)| (an estimate).")
     print()
     for st in STATES:
         vals, unc, table, meta = our_values(st)

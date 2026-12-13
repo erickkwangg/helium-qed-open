@@ -53,28 +53,36 @@ def _composite(lo, hi, breaks, n):
     return np.concatenate(nodes), np.concatenate(weights)
 
 
-OUTER_BREAKS = (1e-6, 1e-5, 1e-4, 1e-3, 0.01, 0.03, 0.1, 0.4, 1.0, 2.0, 4.0, 7.0, 12.0, 20.0, 32.0, 50.0)
+OUTER_BREAKS = (1e-3, 0.01, 0.03, 0.1, 0.4, 1.0, 2.0, 4.0, 7.0, 12.0, 20.0, 32.0, 50.0)
 OFFSET_BREAKS = (0.1, 0.4, 1.0, 2.0, 4.0, 8.0, 15.0, 25.0, 40.0)
 
 
-def triangle_rule(n=16, rmax=90.0):
+def triangle_rule(n=16, rmax=90.0, rmin=0.0):
     """Points (r1, r2, r) and weights (including 8π² r1 r2 r) on the triangle region.
 
     Returns arrays r1, r2, r, w and `outer_index`, the index of each point's outer r node,
     plus the outer nodes and weights (for operators that need the shell function h(r)).
+    rmin > 0 restricts the outer variable to r12 > rmin (used by the tests for cutoff definitions).
     """
-    ro, wo = _composite(0.0, rmax, OUTER_BREAKS, n)
+    ro, wo = _composite(rmin, rmax, [b for b in OUTER_BREAKS if b > rmin], n)
     R1, R2, R, W, IDX = [], [], [], [], []
     for io, (r, wr) in enumerate(zip(ro, wo)):
         # middle variable r1 on (0, r) and (r, r + rmax)
-        m_in, w_in = _composite(0.0, r, [r * f for f in (1e-4, 1e-3, 0.01, 0.05, 0.3, 0.7)], n)
-        m_out, w_out = _composite(r, r + rmax, [r + b for b in OFFSET_BREAKS], n)
+        # (breaks approach r1 = r from both sides, where the inner interval starts at r2 = 0)
+        near = (0.003, 0.01, 0.03, 0.1, 0.4, 1.0, 2.0, 4.0)
+        m_in, w_in = _composite(0.0, r, sorted({r * f for f in (1e-3, 0.01, 0.05, 0.3, 0.7)}
+                                               | {r - d for d in near if d < r}), n)
+        m_out, w_out = _composite(r, r + rmax, sorted({r + d for d in near} | {r + b for b in OFFSET_BREAKS}), n)
         mids = np.concatenate([m_in, m_out])
         mw = np.concatenate([w_in, w_out])
         for r1, w1 in zip(mids, mw):
             lo, hi = abs(r1 - r), r1 + r
-            # breakpoints near the low end resolve the 1s-like inner electron
-            nodes, wi = _composite(lo, hi, [lo + b for b in OFFSET_BREAKS], n)
+            # breakpoints near the low end resolve the 1s-like inner electron; when the interval
+            # starts close to r2 = 0, geometric breaks resolve the 1/r2 behaviour of r̂1·r̂2
+            breaks = [lo + b for b in OFFSET_BREAKS]
+            if lo < 0.05:
+                breaks += [lo * f for f in (2.0, 4.0, 8.0, 16.0, 32.0, 64.0) if lo * f < 0.1]
+            nodes, wi = _composite(lo, hi, sorted(breaks), n)
             R1.append(np.full(nodes.shape, r1))
             R2.append(nodes)
             R.append(np.full(nodes.shape, r))
@@ -130,6 +138,30 @@ class Evaluator:
         return out
 
 
+def frame(r1, r2, r12):
+    """Vectors r⃗1 = r1 ẑ, r⃗2 in the xz plane (y = 0, x ≥ 0) and r⃗ = r⃗1 − r⃗2, from the three lengths.
+
+    The x component r2 sin θ = 2·area/r1 comes from Heron's formula with the differences of the
+    sides formed first, and the z components from factored differences of squares, so that the
+    vectors stay accurate when r12 (or r1) is very small; sqrt(1 − cos²θ) would lose half the digits.
+    """
+    n = r1.size
+    area4 = np.sqrt(np.maximum(0.0, (r1 + r2 + r12) * (r2 + r12 - r1) * (r1 + r12 - r2) * (r1 + r2 - r12)))
+    x2 = area4 / (2 * r1)                                  # r2 sin θ  (4·area / (2 r1))
+    z2 = (r1**2 + (r2 - r12) * (r2 + r12)) / (2 * r1)      # r2 cos θ
+    zr = (r1**2 + (r12 - r2) * (r12 + r2)) / (2 * r1)      # z component of r⃗1 − r⃗2
+    zero = np.zeros(n)
+    v1 = np.stack([zero, zero, r1], axis=1)
+    v2 = np.stack([x2, zero, z2], axis=1)
+    vr = np.stack([-x2, zero, zr], axis=1)
+    return v1, v2, vr
+
+
+def cos_r1_r(r1, r2, r):
+    """cos of the angle between r⃗1 and r⃗ = r⃗1 − r⃗2: (r1² + r² − r2²)/(2 r1 r), with the difference factored."""
+    return (r1**2 + (r - r2) * (r + r2)) / (2 * r1 * r)
+
+
 def local_quantities(ev, sym, r1, r2, r12):
     """Densities at the points, averaged over m for P states.
 
@@ -141,11 +173,7 @@ def local_quantities(ev, sym, r1, r2, r12):
     F, F1, F2, F12 = Fd.T
     G, G1, G2, G12 = Fs[:, 0], Fs[:, 2], Fs[:, 1], Fs[:, 3]  # G(r1,r2,r12) = F(r2,r1,r12)
     n = r1.size
-    cos = np.clip((r1**2 + r2**2 - r12**2) / (2 * r1 * r2), -1.0, 1.0)
-    sin = np.sqrt(np.maximum(0.0, 1.0 - cos**2))
-    v1 = np.stack([np.zeros(n), np.zeros(n), r1], axis=1)
-    v2 = np.stack([r2 * sin, np.zeros(n), r2 * cos], axis=1)
-    vr = v1 - v2
+    v1, v2, vr = frame(r1, r2, r12)
     u1 = v1 / r1[:, None]
     u2 = v2 / r2[:, None]
     ur = vr / r12[:, None]
@@ -184,14 +212,13 @@ def _integrands(loc, r1, r2, r):
     """Operator integrands (to be weighted and summed) at the points."""
     rho, gr2, gR2, rgR2 = loc["rho"], loc["grad_r2"], loc["grad_R2"], loc["rgrad_R2"]
     lnr = np.log(r) + EULER_GAMMA
-    x = (r1**2 + r**2 - r2**2) / (2 * r1 * r)  # cos of the angle between r⃗1 and r⃗ = r⃗1 − r⃗2
+    x = cos_r1_r(r1, r2, r)  # cos of the angle between r⃗1 and r⃗ = r⃗1 − r⃗2
     return {
         "norm": rho,
         "Q7": rho / r,
         "Q53": rho / r1,
         "Q9": rho / r**3,
         "Q10": rho / r**4,
-        "Q54": rho * lnr / r**4,
         "Q59": rho / (r1 * r**3),
         "Q18": rho * x / (r1**2 * r**2),
         "Q58": rho * x * lnr / (r1**2 * r**2),
@@ -233,13 +260,18 @@ def expectation_values(state, n=16, rmax=90.0, q6t=None, chunk=20000):
     h_rho = h_rho / wo / norm
     h_gr = h_gr / wo / norm
     # C4a [D3] and checklist: f2 = lim h/r⁴ = Q6T/3; lim h_g/r² = Q6T (h_g from |∇_r Ψ|²).
-    res["f2_from_density"] = float(np.polyfit(ro[:8], h_rho[:8] / ro[:8] ** 4, 3)[-1])
-    res["Q6T_from_gradient"] = float(np.polyfit(ro[:8], h_gr[:8] / ro[:8] ** 2, 3)[-1])
+    win = (ro > 1e-3) & (ro < 0.1)
+    res["f2_from_density"] = float(np.polyfit(ro[win], h_rho[win] / ro[win] ** 4, 3)[-1])
+    res["Q6T_from_gradient"] = float(np.polyfit(ro[win], h_gr[win] / ro[win] ** 2, 3)[-1])
     q6t_used = q6t if q6t is not None else res["Q6T_from_gradient"]
+    f2 = q6t_used / 3
     inner = ro < 1.0
+    lnr = np.log(ro) + EULER_GAMMA
+    # Q54 = ∫ h (ln r + γ)/r⁴ dr: convergent; the ln r endpoint behaviour is subtracted on (0, 1),
+    # using ∫₀¹ (ln r + γ) dr = γ − 1.
+    res["Q54"] = float(np.sum(wo * (h_rho / ro**4 - np.where(inner, f2, 0.0)) * lnr) + f2 * (EULER_GAMMA - 1))
     # Q55 = lim_a [∫_a h/r⁵ dr + (Q6T/3)(γ + ln a)]   (C4a checklist, PYP20 lines 1891-1905)
-    res["Q55"] = float(np.sum(wo * (h_rho / ro**5 - np.where(inner, (q6t_used / 3) / ro, 0.0)))
-                       + (q6t_used / 3) * EULER_GAMMA)
+    res["Q55"] = float(np.sum(wo * (h_rho / ro**5 - np.where(inner, f2 / ro, 0.0))) + f2 * EULER_GAMMA)
     # Q60 = lim_a [∫_a h_g/r³ dr + Q6T (γ + ln a)]   (C4a: as Q56 with f -> angular average of ∇ψ*·∇ψ)
     res["Q60"] = float(np.sum(wo * (h_gr / ro**3 - np.where(inner, q6t_used / ro, 0.0)))
                        + q6t_used * EULER_GAMMA)

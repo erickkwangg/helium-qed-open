@@ -34,10 +34,11 @@ With A(R) = F(R, R, 0) and B(R) = ½(∂1 − ∂2)(F − F_swapped) at (R, R, 0
 - S:  ∇_r Ψ = B(R) R̂, so Q6T = 8 ∫ R² B² dR / s
 - P:  ∇_r Ψ_m = e_m A + R_m R̂ B, Σ_m |·|² = 3A² + 2R A B + R² B², so Q6T = 8 ∫ R² (3A² + 2RAB + R²B²)/3 dR / s
 For one primitive, (∂1 − ∂2)φ at (R, R, 0) is ((a − b)/R − α + β) φ. These reductions are checked
-against finite differences of the Cartesian wave function in tests/test_h3_states.py, and Q6T
+against finite differences of the Cartesian wave function in tests/test_h3_operators.py, and Q6T
 also against the r → 0 limit of the quadrature density (C4a: f₂ = Q6T/3).
 """
 
+import math
 from collections import defaultdict
 from fractions import Fraction
 
@@ -81,6 +82,10 @@ class RadialSum:
         if n < 0:
             raise ValueError("negative power in a radial sum")
         self.terms[(n, to_fmpq(lam))] += coeff
+
+    def value(self, r):
+        """g(r) in double precision (for tests)."""
+        return sum(float(c.mid()) * r**n * math.exp(-float(lam) * r) for (n, lam), c in self.terms.items())
 
     def square_moment(self, other, extra_power, log=False):
         """∫₀^∞ r^extra g(r) h(r) dr [times (ln r + γ) if log], exactly up to arb rounding."""
@@ -156,22 +161,26 @@ class TripletState:
     def Q52(self):
         return self._delta_moment(1, log=True)
 
+    def q6t_radial(self):
+        """Radial sums (A, B): A(R) = F(R, R, 0), B(R) = ½(∂1 − ∂2)(F − F_swapped) at (R, R, 0)."""
+        A, B = RadialSum(), RadialSum()
+        for c, f in zip(self.x, self.basis):
+            if f.c != 0:
+                continue
+            lam = f.alpha + f.beta
+            n = f.a + f.b
+            A.add(c, n, lam)
+            # (∂1 − ∂2)φ = ((a − b)/R − α + β) φ at (R, R, 0); the swapped term gives the negative.
+            if f.a != f.b:
+                B.add(c * (f.a - f.b), n - 1, lam)
+            B.add(c * flint.arb(f.beta - f.alpha), n, lam)
+        return A, B
+
     def Q6T(self):
         old = flint.ctx.prec
         flint.ctx.prec = self.prec
         try:
-            A, B = RadialSum(), RadialSum()
-            for c, f in zip(self.x, self.basis):
-                if f.c != 0:
-                    continue
-                lam = f.alpha + f.beta
-                n = f.a + f.b
-                A.add(c, n, lam)
-                # B = ½(∂1 − ∂2)(φ − φ_swapped) at (R, R, 0); for the S state F − F_swapped = Ψ.
-                # (∂1 − ∂2)φ = ((a − b)/R − α + β) φ and the swapped term gives the negative of it.
-                if f.a != f.b:
-                    B.add(c * (f.a - f.b), n - 1, lam)
-                B.add(c * flint.arb(f.beta - f.alpha), n, lam)
+            A, B = self.q6t_radial()
             if self.sym == "S":
                 val = B.square_moment(B, 2)
             else:
