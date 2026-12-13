@@ -419,7 +419,7 @@ def main(path=None):
     out("2. X1's engine, order by order in 1/kappa, as operators (every transfer group, at most one "
         "V_N)")
     out("   rows: order m, transfer groups, nonzero groups, Z-linear groups")
-    for m, ng, nbad, nz in engine_identity():
+    for m, ng, nbad, nz in engine_identity(mmax=6):
         out(f"   m = {m}: {ng} groups, {nbad} nonzero, {nz} Z-linear")
     out("   controls (m = 1..3; nonzero groups must appear):")
     for tag, kw in (("metric +1", dict(metric=+1)), ("X without N/kappa", dict(n_over_kappa=False))):
