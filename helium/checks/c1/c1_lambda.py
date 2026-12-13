@@ -468,19 +468,53 @@ cite("PYP21r", 656, r"\bigg(2E_0+\bigg\langle\frac{\alpha}{r}\bigg\rangle\bigg)\
 cite("PYP21r", 663, r"- 2\pi Z\alpha^2")
 
 
+def letot2_lnLambda_coefficient():
+    """Coefficient of ln Lambda_eps in PYP21r LEtot2 (lines 1050-1075), the k > Lambda
+    low-energy part of the self-energy.  delta^d(r1)[Z/r1]_eps = 0 (PYP21r line 585), so
+    pi Z delta(r1)(E0 - V - p2^2/2) -> pi Z delta(r1)(E0 + (Z - 1)/r2 - p2^2/2)."""
+    coord = brace(
+        -R(11, 15) * (dE + (Z - 1) * dr2 - R(1, 2) * dp22)
+        + R(1, 3) * Z2r14 - R(2, 3) * Zr1r + R(11, 30) * p1dp1)
+    return sp.expand(coord / pi - R(4, 3) * pi * qabs + R(4, 3) * PP + R(8, 15) * q2 + R(1, 9) * sq2)
+
+
+cite("PYP21r", 1204, r"H_M = \pi\alpha^3\,\bigg(\frac19+\frac{2}{3\epsilon}+\frac43\ln2-\frac83\ln q\bigg)\,q")
+cite("PYP21r", 1742, r"+ \frac{1}{\epsilon}\bigg(-\frac{1}{3}\bigg[\frac{(Z\alpha)^2}{r_1^4}\bigg]_\epsilon")
+cite("PYP21r", 1744, r"&&+\frac23\bigg[\frac{Z\alpha\,\vec r_1}{r_1^3}\bigg]_\epsilon\cdot\bigg[\frac{\alpha\,\vec r}{r^3}\bigg]_\epsilon")
+cite("PYP21r", 1745, r"-\frac{11}{30}\vec p_1\,\pi Z\alpha\,\delta^d(r_1)\,\vec p_1\bigg)")
+cite("PYP21r", 1747, r"+\frac{11}{15\epsilon}\bigg(E_0-V-\frac{p_2^2}{2}\bigg)\bigg]")
+cite("PYP21r", 1749, r"+\frac{2}{3\epsilon} + \frac43\ln2-\frac43\ln q\bigg\}q")
+cite("PYP21r", 1751, r"+\frac1\epsilon\bigg(-\frac43\vec P_1\cdot\vec P_2-\frac{8}{15}q^2\bigg)")
+cite("PYP21r", 1755, r"\bigg(-\frac{13}{216}-\frac{1}{9\epsilon}\bigg) q^2")
+
+
+def se_explicit_poles():
+    """Explicit 1/eps poles of the three photon-momentum regions of the one-loop self-energy
+    (PYP21r).  E_L^Lambda: LEtot2 carries its cutoff and its pole only through
+    ln Lambda_eps = 1/eps + ... (line 432), so its pole is the ln Lambda_eps coefficient.
+    E_M: eq. EM (line 1204), pole (2/3) pi q.  E_H: eq. EH (lines 1736-1760), the explicit 1/eps
+    terms.  Returns the three pole coefficients (each times 1/eps) and their sum.
+    Not included: implicit poles hidden in d-dimensional operators such as [Z^2/r1^4]_eps (pure
+    electron-nucleus delta terms, which PYP21r drops and restores by hydrogenic matching), and
+    the second-order part, whose singularities PYP21r moves into such first-order operators
+    (lines 527-545)."""
+    low = letot2_lnLambda_coefficient()
+    mid = R(2, 3) * pi * qabs
+    high = (brace(-R(1, 3) * Z2r14 + R(2, 3) * Zr1r - R(11, 30) * p1dp1
+                  + R(11, 15) * (dE + (Z - 1) * dr2 - R(1, 2) * dp22)) / pi
+            + R(2, 3) * pi * qabs - R(4, 3) * PP - R(8, 15) * q2 - R(1, 9) * sq2)
+    return low, mid, sp.expand(high), sp.expand(low + mid + high)
+
+
 def E_rad_lambda_from_sources():
     """ln(lambda) part of the radiative correction rebuilt from (a) PYP21r LEtot2 (lines
     1050-1072), the k > Lambda low-energy part, whose cutoff enters only through
     ln Lambda_eps = 1/eps + 2 ln[alpha^-2] - 2 ln(2 lambda) (PYP20 line 343; PYP21r uses the same
     symbol), so d/d ln(lambda) = -2 x (coefficient of ln Lambda_eps); and (b) PYP21r Eseco:tot
     (lines 644-670), whose ln(lambda) coefficient is -2/(3 pi) times its bracket.
-    In (a), delta^d(r1) [Z/r1]_eps = 0 in dimensional regularization (PYP21r line 579), so
+    In (a), delta^d(r1) [Z/r1]_eps = 0 in dimensional regularization (PYP21r line 585), so
     pi Z delta(r1) (E0 - V - p2^2/2) -> pi Z delta(r1) (E0 + (Z - 1)/r2 - p2^2/2)."""
-    letot2 = brace(
-        -R(11, 15) * (dE + (Z - 1) * dr2 - R(1, 2) * dp22)
-        + R(1, 3) * Z2r14 - R(2, 3) * Zr1r + R(11, 30) * p1dp1)
-    letot2 = letot2 / pi - R(4, 3) * pi * qabs + R(4, 3) * PP + R(8, 15) * q2 + R(1, 9) * sq2
-    part_a = -2 * letot2
+    part_a = -2 * letot2_lnLambda_coefficient()
     bracket = (SO + 2 * E4ir - 4 * E0E4
                + brace((2 * dE + dir_) + W2Zr1 + 2 * WZ2r12 - Y1 - R(1, 2) * p1Zp2
                        - R(1, 4) * Z2r14 - 2 * dr2 + p1Zrp2))
@@ -625,6 +659,39 @@ def E_exch_lambda_PYP20():
                      - R(8, 15) * pi * qabs + R(8, 15) * B3 + R(8, 15) * B12)
 
 
+NAMES = [
+    (SO, "<H_R' G' H_R> (second order)"), (E0E4, "E0 E^(4)"), (E4ir, "E^(4) <1/r>"),
+    (dE, "pi Z delta(r1) E0"), (dr2, "pi Z delta(r1)/r2"), (dp22, "pi Z delta(r1) p2^2"),
+    (dir_, "pi Z delta(r1) <1/r>"), (p1dp1, "p1 pi Z delta(r1) p1"), (Z2r14, "Z^2/r1^4"),
+    (Z3r13, "Z^3/r1^3"), (W2Zr1, "W^2 Z/r1 (W = E0 + Z/r2 - 1/r)"), (WZ2r12, "W Z^2/r1^2"),
+    (p22Z2, "p2^2 Z^2/r1^2"), (p1Z2p1, "p1 Z^2/r1^2 p1"), (p1Zp2, "p1^2 (Z/r1) p2^2"),
+    (p1Zrp2, "p1^i Z/(r1 r)(d^ij + r^i r^j/r^2) p2^j"), (Zr1r, "Z r1.r/(r1^3 r^3)"),
+    (T, "Z (d^ij/r1^3 - 3 r1^i r1^j/r1^5) r^i r^j/r^3"), (pdp, "p delta^3(r) p"), (r4, "1/r^4"),
+    (PP, "[P1.P2] (momentum space)"), (sq2, "[sigma1.sigma2 q^2] (momentum space)"),
+]
+
+
+def lambda_table():
+    """ln(lambda) coefficient of every operator, part by part (coordinate space, triplet rules,
+    pure electron-nucleus delta terms dropped), before the Z^2/r1^4 identity.  Rows: operators;
+    columns: E_L (YPP18), E_SE (PYP21r LEtot2 + Eseco:tot), E_exch (PYP20), identity, sum."""
+    parts = {
+        "E_L": drop_pure_delta(E_bethe_lambda_from_YPP18()),
+        "E_SE": to_coordinate(E_rad_lambda_from_sources()),
+        "E_exch": to_coordinate(E_exch_lambda_PYP20()),
+    }
+    total = sp.expand(sum(parts.values()))
+    ident = sp.expand(apply_Z2r14_identity(total) - total)   # what the identity adds
+    rows = []
+    for sym, name in NAMES:
+        cs = [sp.nsimplify(parts[k].coeff(sym)) for k in ("E_L", "E_SE", "E_exch")]
+        idc = ident.coeff(sym)
+        rows.append((name, *cs, idc, sp.simplify(sum(cs) + idc)))
+    syms = [sym for sym, _ in NAMES]
+    leftover = {k: sp.expand(v - sum(v.coeff(x) * x for x in syms)) for k, v in parts.items()}
+    return rows, leftover
+
+
 # ============================================================================================
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -713,6 +780,22 @@ def main(argv=None):
     w("")
     w("[8] end to end: LEtot2 + Eseco:tot (PYP21r) + PYP20 momentum-space total + (2/3pi)(D1+2D2+D3) (YPP18)")
     w(f"    ln(lambda) coefficient, pure delta dropped, Z^2/r1^4 identity applied: {drop_pure_delta(full)}")
+    w("")
+    lo, mi, hi, tot = se_explicit_poles()
+    w("[10] 1/eps inside E_SE: explicit poles of E_L^Lambda (LEtot2), E_M (eq. EM), E_H (eq. EH), PYP21r")
+    for sym, name in ((Z2r14, "[Z^2/r1^4]_eps"), (Zr1r, "[Z r1/r1^3].[r/r^3]"), (p1dp1, "p1 pi Z delta p1"),
+                      (dE, "pi Z delta(r1) E0"), (dr2, "pi Z delta(r1)/r2"), (dp22, "pi Z delta(r1) p2^2"),
+                      (qabs, "[q]"), (PP, "[P1.P2]"), (q2, "[q^2]"), (sq2, "[sigma1.sigma2 q^2]")):
+        w(f"    {name}: low {sp.factor(lo.coeff(sym))}, middle {sp.factor(mi.coeff(sym))}, high {sp.factor(hi.coeff(sym))}")
+    w(f"    sum of explicit poles: {tot}")
+    w("")
+    w("[9] table: ln(lambda) coefficient per operator and part (pure electron-nucleus delta dropped)")
+    w("    | operator | E_L (YPP18) | E_SE (PYP21r) | E_exch (PYP20) | Z^2/r1^4 identity | sum |")
+    w("    |---|---|---|---|---|---|")
+    rows, leftover = lambda_table()
+    for row in rows:
+        w("    | " + " | ".join(str(x) for x in row) + " |")
+    w(f"    terms outside the table: {leftover}")
     text = "\n".join(out)
     print(text)
     return text

@@ -1,6 +1,7 @@
 """Tests for check C1, part 1 (helium/checks/c1/c1_lambda.py): lambda and 1/eps bookkeeping."""
 import importlib.util
 import os
+import re
 
 import pytest
 import sympy as sp
@@ -68,6 +69,15 @@ def test_rad_and_exch_chain():
     assert sp.expand(lhs - c1.E_lambda_sum_PYP21r()) == 0
 
 
+def test_se_explicit_poles_cancel():
+    low, mid, high, total = c1.se_explicit_poles()
+    assert total == 0
+    assert low != 0 and mid != 0 and high != 0
+    # the q structure needs all three regions: -4/3 + 2/3 + 2/3 (times pi)
+    assert (low.coeff(c1.qabs), mid.coeff(c1.qabs), high.coeff(c1.qabs)) == (
+        -R(4, 3) * sp.pi, R(2, 3) * sp.pi, R(2, 3) * sp.pi)
+
+
 def end_to_end(exch):
     full = c1.to_coordinate(c1.E_rad_lambda_from_sources() + exch) + c1.drop_pure_delta(c1.E_bethe_lambda_from_YPP18())
     return c1.drop_pure_delta(c1.apply_Z2r14_identity(full))
@@ -87,7 +97,8 @@ def test_end_to_end_zero_and_sensitive():
 def test_output_file_matches_script():
     out = os.path.join(HERE, "..", "helium", "checks", "c1", "c1_lambda_output.txt")
     text = open(out, encoding="utf-8").read()
-    assert "100 of 100 cited LaTeX fragments found" in text
+    m = re.search(r"\[provenance\] (\d+) of (\d+) cited LaTeX fragments found", text)
+    assert m and m.group(1) == m.group(2) == str(len(c1.CITES))
     body = c1.main([])
     # the committed output was made with --sources; compare the parts that do not need them
     assert body.split("[1] ", 1)[1] == text.split("[1] ", 1)[1].rstrip("\n")
