@@ -19,7 +19,8 @@ vertices with symbolic photon momentum k (vector k1), FREE polarization vectors 
 polarization sum) and free c-number vectors u, w for the spin tensors and for p^2 = sum over a
 basis of (p.u)^2 (each result is a polynomial in u, w that vanishes identically, so it vanishes
 for every contraction). H = T + V_N(r2) + V_ee, with the e-e potential as a word with its own
-transfer t (kernel 4 pi alpha / t^2 left out). The words with exactly one V_N are kept and
+transfer t (kernel 4 pi alpha / t^2 left out); in (H-E)^3 each of the three H's has its own
+transfer (t, t2, t3), so words with two e-e potentials are checked for independent transfers. The words with exactly one V_N are kept and
 grouped by their momentum transfers; each group's kernel is computed exactly (SymPy) before any
 loop integral. Spin operators commute with every spatial operator, so a spin vertex is its
 spatial part times a c-number tensor (sigma^{ki} k^k e^{ik.r} -> e^{ik.r}).
@@ -59,12 +60,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 
 def _private_kernels():
-    """A private instance of kernels.py with three more basis vectors: t (e-e transfer), u, w (free
+    """A private instance of kernels.py with more basis vectors: t, t2, t3 (e-e transfers), u, w (free
     c-number vectors). A private instance, so X1's symbol registry is not touched (NOTES.md 5f)."""
     spec = importlib.util.spec_from_file_location("kernels_h4_other", HERE / "kernels.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.BASIS = mod.BASIS + ("t", "u", "w")
+    mod.BASIS = mod.BASIS + ("t", "t2", "t3", "u", "w")
     return mod
 
 
@@ -88,7 +89,9 @@ VN = ("VN2",)
 VEE = ("VeeNoFactor", t)
 TT = ("T",)
 H = op((TT,), (VN,), (VEE,))
-H_noVN = op((TT,), (VEE,))
+# for (H-E)^3: each H gets its own e-e transfer, so words with two e-e potentials are checked for
+# independent transfers (not only on the slice where they are equal)
+H_A, H_B, H_C = (op((TT,), (VN,), (("VeeNoFactor", vec(tn)),)) for tn in ("t", "t2", "t3"))
 
 
 def word(*elems):
@@ -228,7 +231,7 @@ def ret2(A, B):
 
 
 def ret3(A, B):
-    return comm(comm(A, H), comm(H, comm(H, B)))
+    return comm(comm(A, H_A), comm(H_B, comm(H_C, B)))
 
 
 def classes():
