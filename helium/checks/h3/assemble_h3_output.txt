@@ -1,0 +1,93 @@
+Task H3: our expectation values versus PYP21 Table 4, and E_exch (exploratory, DEVIATIONS.md D-003)
+Estimates unless marked exact; u = basis-tail estimate (basis_uncertainty) + |v(n=14) − v(n=18)| (an estimate).
+
+== 2^3S: Ω_max = 18, N = 1945, E = -2.175229378236791303320819
+op                ours  u (est.)      Table 4     ours−T4 agree
+Q1       16.5920713147   6.5e-11    16.592071    3.15e-07   yes exact
+Q3        4.6487244067   1.3e-10     4.648724    4.07e-07   yes exact
+Q52       8.1259816468   4.4e-11     8.125982   -3.53e-07   yes exact
+Q6T       0.0280990750   1.6e-10     0.028099    7.50e-08   yes exact
+Q7        0.2681978554   0.0e+00     0.268198   -1.45e-07   yes exact
+Q53       1.1546641530   0.0e+00     1.154664    1.53e-07   yes exact
+Q9        0.0388614857   3.5e-10     0.038861    4.86e-07   yes 
+Q10       0.0265667830   2.4e-10     0.026567   -2.17e-07   yes 
+Q18       0.0113311232   8.7e-11     0.011331    1.23e-07   yes 
+Q25       0.0620314704   5.2e-10     0.062031    4.70e-07   yes 
+Q54       0.0154805092   1.8e-10     0.015481   -4.91e-07   yes 
+Q55       0.0175804383   2.1e-07     0.017580    4.38e-07   yes 
+Q58       0.0265154229   2.3e-10     0.026515    4.23e-07   yes 
+Q59       0.0519142032   4.8e-10     0.051914    2.03e-07   yes 
+Q60       0.0728854240   5.7e-09     0.072885    4.24e-07   yes 
+Q61       0.2119901276   2.0e-09     0.211990    1.28e-07   yes 
+Q62      -0.0176879504   1.1e-08    -0.017688    4.96e-08   yes 
+Q63      -0.0345937960   3.2e-08    -0.045609    1.10e-02    NO 
+
+E_exch first order:  ours -10.577870   from Table 4 -10.578803
+E_exch^sec:          ours -0.060327   from Table 4 -0.060327   (S_EX = -0.030546 from PYP21 Table 2, not recomputed)
+E_exch total:        ours -10.638197 ± 2.2e-07 (estimate)   from Table 4 -10.639130   PYP21 Table 5 -10.639
+ours − Table 5 = +0.000803 α⁷m; ours − (Table 4 assembled) = +0.000933 α⁷m
+Contribution of each operator's difference (ours − Table 4) to E_exch, in α⁷m:
+   Q3    dE/dQ =   -3.35936   ΔE = -1.37e-06   u_E = 4.3e-10
+   Q6T   dE/dQ =   +0.12245   ΔE = +9.18e-09   u_E = 1.9e-11
+   Q10   dE/dQ =   -0.63187   ΔE = +1.37e-07   u_E = 1.5e-10
+   Q18   dE/dQ =   +1.36807   ΔE = +1.68e-07   u_E = 1.2e-10
+   Q25   dE/dQ =   +0.04112   ΔE = +1.93e-08   u_E = 2.1e-11
+   Q52   dE/dQ =   +0.62247   ΔE = -2.20e-07   u_E = 2.8e-11
+   Q54   dE/dQ =   +0.16977   ΔE = -8.33e-08   u_E = 3.1e-11
+   Q55   dE/dQ =   -1.05042   ΔE = -4.60e-07   u_E = 2.2e-07
+   Q58   dE/dQ =   -0.16977   ΔE = -7.18e-08   u_E = 3.9e-11
+   Q60   dE/dQ =   -0.22282   ΔE = -9.45e-08   u_E = 1.3e-09
+   Q61   dE/dQ =   +0.09284   ΔE = +1.18e-08   u_E = 1.8e-10
+   Q62   dE/dQ =   -0.31920   ΔE = -1.58e-08   u_E = 3.6e-09
+   Q63   dE/dQ =   +0.08488   ΔE = +9.35e-04   u_E = 2.7e-09
+   Q7    dE/dQ =   -0.01443   ΔE = +2.09e-09   u_E = 0.0e+00
+   Q9    dE/dQ =   +0.75800   ΔE = +3.68e-07   u_E = 2.7e-10
+   Q10   dE/dQ =   -0.63187   ΔE = +1.37e-07   u_E = 1.5e-10
+   Q53   dE/dQ =   +0.02886   ΔE = +4.42e-09   u_E = 0.0e+00
+   Q59   dE/dQ =   -0.74272   ΔE = -1.51e-07   u_E = 3.6e-10
+
+== 2^3P: Ω_max = 18, N = 2660, E = -2.133164190779251305774325
+op                ours  u (est.)      Table 4     ours−T4 agree
+Q1       15.8193089077   2.8e-08    15.819309   -9.23e-08   yes exact
+Q3        4.3497662082   1.4e-07     4.349766    2.08e-07   yes exact
+Q52       7.5142903702   6.7e-08     7.514290    3.70e-07   yes exact
+Q6T       0.0775252323   7.8e-07     0.077524    1.23e-06    NO exact
+Q7        0.2666413084   1.7e-13     0.266641    3.08e-07   yes exact
+Q53       1.1332424225   1.7e-13     1.133242    4.22e-07   yes exact
+Q9        0.0479271062   3.1e-10     0.047927    1.06e-07   yes 
+Q10       0.0433481593   9.9e-09     0.043348    1.59e-07   yes 
+Q18       0.0302835370   3.5e-09     0.030284   -4.63e-07   yes 
+Q25      -0.0604727175   4.3e-09    -0.060473    2.82e-07   yes 
+Q54       0.0094733664   3.3e-08     0.009473    3.66e-07   yes 
+Q55       0.0272390992   5.3e-07     0.027240   -9.01e-07    NO 
+Q58       0.0387952325   3.5e-09     0.038795    2.32e-07   yes 
+Q59       0.0697285890   2.2e-09     0.069729   -4.11e-07   yes 
+Q60       0.0938727168   2.8e-06     0.093877   -4.28e-06    NO 
+Q61       0.2262837281   1.7e-08     0.226284   -2.72e-07   yes 
+Q62      -0.0516955924   2.3e-07    -0.051696    4.08e-07   yes 
+Q63      -0.0657316316   5.9e-07    -0.045395   -2.03e-02    NO 
+
+E_exch first order:  ours -9.952603   from Table 4 -9.950878
+E_exch^sec:          ours 0.000021   from Table 4 0.000020   (S_EX = 0.000059 from PYP21 Table 3, not recomputed)
+E_exch total:        ours -9.952583 ± 1.9e-06 (estimate)   from Table 4 -9.950857   PYP21 Table 5 -9.950
+ours − Table 5 = -0.002583 α⁷m; ours − (Table 4 assembled) = -0.001725 α⁷m
+Contribution of each operator's difference (ours − Table 4) to E_exch, in α⁷m:
+   Q3    dE/dQ =   -3.35936   ΔE = -6.99e-07   u_E = 4.9e-07
+   Q6T   dE/dQ =   +0.12245   ΔE = +1.51e-07   u_E = 9.6e-08
+   Q10   dE/dQ =   -0.63187   ΔE = -1.01e-07   u_E = 6.3e-09
+   Q18   dE/dQ =   +1.36807   ΔE = -6.33e-07   u_E = 4.8e-09
+   Q25   dE/dQ =   +0.04112   ΔE = +1.16e-08   u_E = 1.8e-10
+   Q52   dE/dQ =   +0.62247   ΔE = +2.30e-07   u_E = 4.2e-08
+   Q54   dE/dQ =   +0.16977   ΔE = +6.22e-08   u_E = 5.6e-09
+   Q55   dE/dQ =   -1.05042   ΔE = +9.46e-07   u_E = 5.6e-07
+   Q58   dE/dQ =   -0.16977   ΔE = -3.95e-08   u_E = 5.9e-10
+   Q60   dE/dQ =   -0.22282   ΔE = +9.54e-07   u_E = 6.2e-07
+   Q61   dE/dQ =   +0.09284   ΔE = -2.52e-08   u_E = 1.6e-09
+   Q62   dE/dQ =   -0.31920   ΔE = -1.30e-07   u_E = 7.3e-08
+   Q63   dE/dQ =   +0.08488   ΔE = -1.73e-03   u_E = 5.0e-08
+   Q7    dE/dQ =   -0.01780   ΔE = -5.49e-09   u_E = 3.0e-15
+   Q9    dE/dQ =   +0.74266   ΔE = +7.88e-08   u_E = 2.3e-10
+   Q10   dE/dQ =   -0.63187   ΔE = -1.01e-07   u_E = 6.3e-09
+   Q53   dE/dQ =   +0.03560   ΔE = +1.50e-08   u_E = 6.1e-15
+   Q59   dE/dQ =   -0.74272   ΔE = +3.05e-07   u_E = 1.6e-09
+
