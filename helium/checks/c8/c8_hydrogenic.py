@@ -595,16 +595,20 @@ def main(argv):
 
     # ---------------------------------------------------------------- second reading of PYP21's He+ lines
     out.append("6. Second reading: C0's independent hand transcription of the same He+ lines")
+    c0_path = pathlib.Path(__file__).resolve().parents[1] / "c0" / "formulas.py"
     try:
-        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "c0"))
-        import formulas as c0f  # C0's formulas.py (helium/checks/c0), itself checked mechanically there
+        # C0's formulas.py (helium/checks/c0), itself checked mechanically there; loaded by path
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("c0_formulas", c0_path)
+        c0f = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(c0f)
         d_se = sp.expand(HEP_SE - c0f.HEP_SE)
         d_l = sp.expand(HEP_L - c0f.HEP_L)
         d_vp = sp.simplify(sp.expand_func((UE_PYP21R_PRINTED / pi + WK_PYP21R).subs({n: 1, Lsym: -2 * lnZa}) - c0f.HEP_VP))
         second = d_se == 0 and d_l == 0 and d_vp == 0
         out.append("   E_SE(He+): difference %s; E_L(He+): difference %s; E_VP(He+) at n = 1 with 1/pi: difference %s"
                    % (d_se, d_l, d_vp))
-    except ImportError:
+    except (ImportError, FileNotFoundError):
         second = None
         out.append("   C0's formulas.py not found; skipped")
     results["second_reading"] = second

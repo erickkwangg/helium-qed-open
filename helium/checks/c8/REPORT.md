@@ -40,7 +40,7 @@ The task named CODATA's hydrogen theory or YPP19 as references. YPP19 is the rev
 
 ## Result
 
-Every hydrogenic input has an independent source. All agree, apart from two typos in the papers' text that C0 had already found (M1, M2). C8 confirms both from the original hydrogen sources. Neither changes a published number.
+Every hydrogenic input has a source in the hydrogen literature. For all of them except A₆₀ and β, that includes a source by authors other than PYP21's; A₆₀ and β trace back to Pachucki's own calculations (see "What this does not establish"). All agree, apart from two typos in the papers' text that C0 had already found (M1, M2). C8 confirms both from the original hydrogen sources. Neither changes a published number.
 
 | Input | In PYP21 | Independent sources (line in the LaTeX source) | Outcome |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Second readings:
 
 **F2. The 1/π in PYP21r line 2215 (confirms C0's M2).** As printed, the hydrogenic Uehling formula has no 1/π. It would then give the logarithm a coefficient −2π/15. The coefficient −2/15 is standard (CODATA22's V₆₁ = −2/15; EGS01 line 3442 derives it). With the 1/π restored, the formula reproduces the published constants exactly: Mohr's (4/15)(ln 2 − 1289/420) for 1S and −743/900 for 2S (YPP19, EGS01). The Wichmann–Kroll term (line 2224) needs no change.
 
-**F3. A slip in a rounded decimal of the original C₄₀ paper (no effect).** MvR00 prints C₄₀ ≈ 0.417 508 (line 458). The closed form above it is identical to PYP21's bracket. That closed form evaluates to 0.417 503 77, which rounds to 0.417 504. The 4.2 × 10⁻⁶ difference is a slip in MvR00's rounded decimal, not in the formula. CODATA22, YPP19 and PYP21 print only the closed form. Even a C₄₀ off by that much would change E_rad3(He⁺) by about 2 × 10⁻⁶ α⁷m (Z⁴/π³ × 4.2 × 10⁻⁶).
+**F3. A slip in a rounded decimal of the original C₄₀ paper (no effect).** MvR00 prints C₄₀ ≈ 0.417 508 (line 458). The closed form above it is identical to PYP21's bracket. That closed form evaluates to 0.417 503 77, which rounds to 0.417 504. So the 4.2 × 10⁻⁶ difference is in MvR00's decimal, not in its formula (why, the paper does not say). CODATA22, YPP19 and PYP21 print only the closed form. Even a C₄₀ off by that much would change E_rad3(He⁺) by about 2 × 10⁻⁶ α⁷m (Z⁴/π³ × 4.2 × 10⁻⁶).
 
 **F4. B₅₀'s last digits.** PYP21 and CODATA22 print −21.554 47(13). That is DMPC10's rounded total, −6.861 00(4), times π, which gives −21.554 467. DMPC10's two printed parts, vacuum-polarization diagrams 0.862 814 22(3) and diagrams a–s −7.723 81(4), add up to −21.554 454 after multiplying by π. YPP19's three diagram classes (SESE −24.265 06(13), SEVP 1.305 370, VPVP 1.405 241) add up to −21.554 449. The class totals match DMPC10's parts. All these values differ by at most 2.1 × 10⁻⁵, a sixth of the quoted ±0.000 13. *Remark on C0's M4:* C0 noted that all three E_rad2 entries of Table 5 would round as printed if B₅₀ lay in [−21.554 424, −21.554 204]. The unrounded sums above lie outside that window. So a more precise B₅₀ does not explain those last digits, and C0's truncation reading remains the simpler explanation. (This compares only literature values of B₅₀ with C0's window. No Table 5 entry was recomputed.)
 
