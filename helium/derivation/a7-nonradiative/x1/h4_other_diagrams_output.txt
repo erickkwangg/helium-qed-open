@@ -86,7 +86,14 @@ vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integra
       e-e potentials 0: P-free part of degree 1 in s: -I*s.e2
    E_11 P-free part with transverse polarizations (k1.e1 = k1.e2 = 0): [0, -I*s.e2]
 
-5. Result
+5. A lead for item (iv) (rewrites <[H, O]> = 0; a check, not used above)
+   O without V_N (6 cases): Z-linear part of [H, O] odd in s: [True, True, True, True, True, True]
+   [T, O] has no P-free part: [True, True, True, True, True, True]
+   O containing V_N: P-free s^2 part of [V_ee, O]: [e1.t*s.u*s.w/4]
+   So rewrites with an O free of V_N cannot move weight into b1 or b2; rewrites with an O
+   that contains V_N can, and must be checked case by case.
+
+6. Result
    Z-linear kernels identically zero in E1ss, E2, E3, E4N1, E7, E8, E9: True
    no P-free s^2 term in any class checked (incl. E1ns, E1sn, E10, E11): True
    controls find a P-free s^2 term: True

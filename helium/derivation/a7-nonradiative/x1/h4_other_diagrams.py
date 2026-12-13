@@ -38,7 +38,13 @@ Controls (the check can fail): E_1's orbital part (the diagram that does feed b1
 a nonzero P-independent s^2 kernel with the same code; and putting both vertices of an (H-E)^1
 term on the nucleus's electron (not an exchange diagram) also does.
 
-Run:  python3 h4_other_diagrams.py   (writes h4_other_diagrams_output.txt; about 1 minute)
+A lead for item (iv), not used above (output section 5): for an operator O without V_N, the
+Z-linear part of [H, O] is [V_N(r2), O], whose kernel V_N(s)[O_W(P2 - s/2) - O_W(P2 + s/2)] is odd in
+s, and [T, O] has kernel (P1.Delta1 + P2.Delta2) O_W, with no P-free part; checked on six O's. So a
+rewrite <[H, O]> = 0 with such an O cannot move weight into b1 or b2. For an O that already
+contains V_N, [V_ee, O] can have a P-free s^2 part (one example), so such rewrites are not covered.
+
+Run:  python3 h4_other_diagrams.py   (writes h4_other_diagrams_output.txt; about 3 seconds)
 """
 
 import importlib.util
@@ -306,6 +312,63 @@ TABLE_I = [
 ]
 
 
+# ------------------------------------------------------------------ a lead for item (iv)
+
+def kernel_groups(o, select=lambda wd: True):
+    """Kernels of the selected words of o, grouped by momentum transfers: list of kernels."""
+    groups = {}
+    for c, wd in o:
+        if not select(wd):
+            continue
+        key, d1, d2 = transfers(wd)
+        groups.setdefault(key, (d1, d2, []))[2].append((c, wd))
+    return [sp.expand(kn.kernel(ws, d1, d2)) for key, (d1, d2, ws) in
+            sorted(groups.items(), key=lambda kv: str(kv[0]))]
+
+
+def flip_s(expr):
+    """expr with s -> -s (s.s unchanged)."""
+    sub = {sym: -sym for (a, b), sym in kn._DOT.items() if (a == "s") != (b == "s")}
+    return sp.expand(sp.sympify(expr).subs(sub, simultaneous=True))
+
+
+def p_free(expr):
+    psyms = {sym: 0 for (a, b), sym in kn._DOT.items() if "P1" in (a, b) or "P2" in (a, b)}
+    return sp.expand(sp.sympify(expr).subs(psyms))
+
+
+def rewrite_cases():
+    """Operators O without V_N (momenta of both electrons up to degree 3 on electron 2,
+    exponentials, an e-e potential), and one O that contains V_N."""
+    free = [
+        word(P(2, u), X(2, -k)),
+        word(P(2, u), P(2, w), X(2, -k), X(1, k)),
+        word(P(2, u), P(2, w), P(2, e2), X(2, -k)),
+        word(P(1, e1), X(1, k), P(2, u), P(2, w), X(2, -k)),
+        word(P(2, u), VEE, P(2, w), X(2, -k), P(1, e1)),
+        word(P(1, e1), P(2, u), VEE, P(2, w), P(2, e2)),
+    ]
+    with_vn = word(P(2, u), VN, P(2, w), X(2, -k), P(1, e1), X(1, k))
+    return free, with_vn
+
+
+def rewrite_checks():
+    """(a) for O without V_N, the Z-linear part of [H, O] is [V_N(r2), O]; its kernel is odd in s;
+    (b) [T, O] has no P-free part; (c) for an O that contains V_N, [V_ee, O] can have a P-free s^2
+    part (so (a) does not cover such rewrites)."""
+    free, with_vn = rewrite_cases()
+    odd = []
+    tfree = []
+    for O in free:
+        zl = [g for g in kernel_groups(comm(H, O), lambda wd: kn.count(wd, "VN2") == 1)]
+        odd.append(bool(zl) and all(sp.expand(g + flip_s(g)) == 0 for g in zl))
+        tk = kernel_groups(comm(word(TT), O))
+        tfree.append(all(p_free(g) == 0 for g in tk))
+    cz = kernel_groups(comm(word(VEE), with_vn))
+    s2 = [p_free_s_parts(g).get(2, 0) for g in cz]
+    return odd, tfree, s2
+
+
 def main(path=None):
     lines = []
 
@@ -368,14 +431,22 @@ def main(path=None):
     ok_zero = all(r[2] for nm in names_zero for r in results[nm])
     ok_s2 = all(r[4] for rs in results.values() for r in rs)
     ok_ctrl = all(not c[3] for c in ctrl.values())
-    out("5. Result")
+    out("5. A lead for item (iv) (rewrites <[H, O]> = 0; a check, not used above)")
+    odd, tfree, s2 = rewrite_checks()
+    out(f"   O without V_N ({len(odd)} cases): Z-linear part of [H, O] odd in s: {odd}")
+    out(f"   [T, O] has no P-free part: {tfree}")
+    out(f"   O containing V_N: P-free s^2 part of [V_ee, O]: {s2}")
+    out("   So rewrites with an O free of V_N cannot move weight into b1 or b2; rewrites with an O")
+    out("   that contains V_N can, and must be checked case by case.")
+    out()
+    out("6. Result")
     out(f"   Z-linear kernels identically zero in {', '.join(names_zero)}: {ok_zero}")
     out(f"   no P-free s^2 term in any class checked (incl. E1ns, E1sn, E10, E11): {ok_s2}")
     out(f"   controls find a P-free s^2 term: {ok_ctrl}")
     out("   So, of Table I, only E_1 (orbital part) and E_4 (nucleus at the p.A electron) can")
     out("   feed b1 and b2, as X1 assumed (NOTES.md 5d, limit 1).")
     pathlib.Path(path or HERE / "h4_other_diagrams_output.txt").write_text("\n".join(lines) + "\n")
-    return results, ctrl, e11_trans
+    return results, ctrl, e11_trans, (odd, tfree, s2)
 
 
 if __name__ == "__main__":

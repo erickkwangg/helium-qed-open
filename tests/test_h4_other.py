@@ -5,7 +5,8 @@ E_4 with the nucleus on the seagull electron, E_7, E_8 and E_9 vanish identicall
 E_11 have a Z-linear kernel only linear in s (no b1/b2 part); that the two controls do show a
 P-independent s^2 part, so the check can fail; that a vertex with a second derivative of V_N would
 be caught; that E_11's P-independent part vanishes for transverse polarizations; and that the
-committed output is what the script prints (a few seconds).
+check behind the lead for item (iv) holds; and that the committed output is what the script
+prints (a few seconds).
 """
 
 import importlib.util
@@ -62,7 +63,7 @@ def test_second_derivative_vertex_would_be_caught():
 
 
 def test_e11_kernel_and_transversality(tmp_path):
-    results, ctrl, e11_trans = h.main(tmp_path / "out.txt")
+    results, ctrl, e11_trans, _ = h.main(tmp_path / "out.txt")
     (desc, nwords, allzero, degs, s2zero, groups), _ = results["E11"]
     assert len(groups) == 1
     kn = h.kn
@@ -70,6 +71,16 @@ def test_e11_kernel_and_transversality(tmp_path):
     assert sp.expand(groups[0][1] - (-sp.I * se2 * (2 * P1e1 + k1e1) / 2)) == 0
     assert e11_trans[0] == 0  # p.A on electron 1: zero once k1.e1 = 0
     assert e11_trans[1] != 0  # sigma.B on electron 1: linear in sigma_1, fine structure only
+
+
+def test_rewrite_lead_for_item_iv():
+    """O without V_N: the Z-linear part of [H, O] is odd in s and [T, O] has no P-free part; for an
+    O that contains V_N, [V_ee, O] has a P-free s^2 part (the limit of the first statement)."""
+    odd, tfree, s2 = h.rewrite_checks()
+    assert len(odd) == 6 and all(odd) and all(tfree)
+    kn = h.kn
+    e1t, su, sw = kn.dot_symbol("e1", "t"), kn.dot_symbol("s", "u"), kn.dot_symbol("s", "w")
+    assert len(s2) == 1 and sp.expand(s2[0] - e1t * su * sw / 4) == 0
 
 
 def test_committed_output(tmp_path):
