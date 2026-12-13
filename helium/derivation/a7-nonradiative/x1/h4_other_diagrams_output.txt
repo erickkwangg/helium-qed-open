@@ -1,0 +1,94 @@
+H4 item (ii): which PYP20 Table I classes can feed b1 or b2 (exploratory, D-003)
+PYP20 = arXiv:2004.12728v2, used for the list of classes and vertices only.
+Criterion: a P-independent part, quadratic in the nuclear transfer s, of the Z-linear
+kernel (b1, b2); b3 is linear in s. Free polarization vectors, free spin/contraction
+vectors u, w, photon momentum k1, e-e transfer t; exact, before any loop integral.
+
+1. Table I bookkeeping: where can V_N enter at order alpha^7 m?
+   E1   n=3  vertices: p.A+sB, p.A+sB                     V_N via: H in (H-E)^3                               [orbital part: X1 step 2; spin parts: here]
+   E2   n=1  vertices: p.A+sB, p.A+sB, H^(4)              V_N via: H^(4) one-body terms                       [here]
+   E3   n=2  vertices: A^2, A^2                           V_N via: H in (H-E)^2                               [here]
+   E4   n=1  vertices: A^2, p.A+sB, p.A+sB                V_N via: H in (H-E)                                 [nucleus at the p.A electron: X1 step 3; at the seagull electron: here]
+   E5   n=0  vertices: p.A+sB x2 (reducible)              V_N via: none (no H at order 0, no E_par vertex)    [excluded by PYP20]
+   E6   n=0  vertices: p.A+sB x2 (irreducible)            V_N via: none                                       [-]
+   E7   n=1  vertices: p.A+sB, {p^2, p.A+sB/4}            V_N via: H in (H-E)                                 [here]
+   E8   n=1  vertices: p.A+sB, sigma E_par A              V_N via: H in (H-E), E_par vertex                   [here]
+   E9   n=1  vertices: p.A+sB, [sigma{A,p},p^2]           V_N via: H in (H-E)                                 [here]
+   E10  n=0  vertices: sigma E_par A, sigma E_par A       V_N via: E_par vertices                             [here]
+   E11  n=0  vertices: p.A+sB, E_par.E_perp               V_N via: E_par vertex                               [here]
+   E12  n=0  vertices: A^2, {p^2,A^2} and (A.p)^2         V_N via: none                                       [-]
+   E13  n=0  vertices: A^2, E_perp^2                      V_N via: none                                       [-]
+   E14  n=0  vertices: A^2, B^ij B^ij                     V_N via: none                                       [-]
+   E15  n=0  vertices: sigma E_perp A, sigma E_perp A     V_N via: none                                       [-]
+   E16  n=0  vertices: sigma E_perp A, p.A+sB, p.A+sB     V_N via: none                                       [-]
+   E17  n=0  vertices: A^2, A^i grad^j B^ij               V_N via: none                                       [-]
+   Classes with n = 0 and no E_par vertex contain no V_N: no H and no potential in any
+   vertex (E5, E6, E12-E17). They cannot feed b1, b2, b3.
+
+2. Classes through which V_N can enter (kernel check)
+   class  Z-linear words  all Z-linear kernels zero  P-free s-degrees  P-free s^2 zero
+   E1ss     192           True                       []                True    (E_1 spin-spin: [[e^{ikr1},H],[H,[H,e^{-ikr2}]]])
+   E1ns     192           True                       []                True    (E_1 cross, p on 1, sigma on 2 (linear in sigma_2: fine structure))
+   E1sn     192           True                       []                True    (E_1 cross, sigma on 1, p on 2 (linear in sigma_1: fine structure))
+   E2        16           True                       []                True    (E_2: p.A on 1, p.A on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2        16           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = Darwin [p2.u,[V_N,p2.u]])
+   E2         8           True                       []                True    (E_2: p.A on 1, p.A on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = spin-orbit type [p2.u,V_N] p2.w)
+   E2         8           True                       []                True    (E_2: p.A on 1, p.A on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         8           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         8           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         8           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = spin-orbit type p2.w [p2.u,V_N])
+   E2         4           True                       []                True    (E_2: p.A on 1, p.A on 2, h = V_N(r2))
+   E2         4           True                       []                True    (E_2: p.A on 1, sigma.B on 2, h = V_N(r2))
+   E2         4           True                       []                True    (E_2: sigma.B on 1, p.A on 2, h = V_N(r2))
+   E2         4           True                       []                True    (E_2: sigma.B on 1, sigma.B on 2, h = V_N(r2))
+   E3        32           True                       []                True    (E_3: [A,H][H,B] + [B,H][H,A], A = e^{iQ.r1}, B = e^{-iQ.r2})
+   E4N1      24           True                       []                True    (E_4, nucleus on the seagull electron: X[H,Y], all orderings)
+   E7        16           True                       []                True    (E_7: p.A on 1, {p^2,p.A} on 2)
+   E7        16           True                       []                True    (E_7: sigma.B on 1, {p^2,..} on 2)
+   E7        16           True                       []                True    (E_7: {p^2,p.A} on 1, p.A on 2)
+   E7        16           True                       []                True    (E_7: {p^2,..} on 1, sigma.B on 2)
+   E9        16           True                       []                True    (E_9: sigma.B on 1, E9 vertex on 2)
+   E9        16           True                       []                True    (E_9: p.A on 1, E9 vertex on 2)
+   E9        16           True                       []                True    (E_9: E9 vertex on 1, sigma.B on 2)
+   E9        16           True                       []                True    (E_9: E9 vertex on 1, p.A on 2)
+   E8        16           True                       []                True    (E_8: p.A on 1, sigma E_par,N A on 2)
+   E8        16           True                       []                True    (E_8: sigma.B on 1, sigma E_par,N A on 2)
+   E8         8           True                       []                True    (E_8: p.A on 1, sigma E_par,ee A on 2, V_N from H)
+   E8         8           True                       []                True    (E_8: sigma.B on 1, sigma E_par,ee A on 2, V_N from H)
+   E8         8           True                       []                True    (E_8: sigma E_par,ee A on 1, p.A on 2, V_N from H)
+   E8         8           True                       []                True    (E_8: sigma E_par,ee A on 1, sigma.B on 2, V_N from H)
+   E10        4           False                      [1]               True    (E_10: (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2})
+   E11        2           False                      [1]               True    (E_11: p.A on 1, E_par,N . E_perp on 2)
+   E11        2           False                      [1]               True    (E_11: sigma.B on 1, E_par,N . E_perp on 2)
+
+3. Controls (must show a P-free s^2 part)
+   E1nn          words  192  zero: False  s-degrees [1, 2]  s^2 zero: False
+      (E_1 orbital part [[p1.e1 e^{ikr1},H],[H,[H,p2.e2 e^{-ikr2}]]] (feeds b1, b2 in X1))
+      group with 1 e-e potential(s): P-free s^2 part = -e1.t*s.e2*s.t
+   same-electron words    4  zero: False  s-degrees [1, 2]  s^2 zero: False
+      ((H-E)^1 with both vertices on electron 2 (not an exchange diagram))
+      group with 0 e-e potential(s): P-free s^2 part = -s.e1*s.e2
+
+4. E_10 and E_11: the nonzero Z-linear kernels
+   E_10: (E_par,ee . w) e^{ikr1} x (E_par,N . u) e^{-ikr2}
+      e-e potentials 1: full Z-linear kernel = -s.u*t.w
+      e-e potentials 1: P-free part of degree 1 in s: -s.u*t.w
+   E_11: p.A on 1, E_par,N . E_perp on 2
+      e-e potentials 0: full Z-linear kernel = -I*s.e2*(2*P1.e1 + k1.e1)/2
+      e-e potentials 0: P-free part of degree 1 in s: -I*k1.e1*s.e2/2
+   E_11: sigma.B on 1, E_par,N . E_perp on 2
+      e-e potentials 0: full Z-linear kernel = -I*s.e2
+      e-e potentials 0: P-free part of degree 1 in s: -I*s.e2
+   E_11 P-free part with transverse polarizations (k1.e1 = k1.e2 = 0): [0, -I*s.e2]
+
+5. Result
+   Z-linear kernels identically zero in E1ss, E2, E3, E4N1, E7, E8, E9: True
+   no P-free s^2 term in any class checked (incl. E1ns, E1sn, E10, E11): True
+   controls find a P-free s^2 term: True
+   So, of Table I, only E_1 (orbital part) and E_4 (nucleus at the p.A electron) can
+   feed b1 and b2, as X1 assumed (NOTES.md 5d, limit 1).
