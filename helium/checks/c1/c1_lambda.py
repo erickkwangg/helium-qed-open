@@ -740,6 +740,32 @@ def E_exch_lambda_PYP20():
                      - R(8, 15) * pi * qabs + R(8, 15) * B3 + R(8, 15) * B12)
 
 
+cite("PYP20", 1718, r"+\bigg(-\frac{527}{450}-\frac{4}{5}\ln[\alpha^{-2}]")
+cite("PYP20", 1720, r"&&+\bigg(-\frac{151}{450}-\frac{16}{15}\ln[\alpha^{-2}]")
+cite("PYP20", 1722, r"&&+\bigg(-\frac{109}{45}-\frac{8}{3}\ln[\alpha^{-2}]")
+cite("PYP20", 1725, r"&&+ \frac{\pi\alpha^3}{m^3}\bigg(-\frac{161}{225}+\frac{8}{15}\ln[\alpha^{-2}]")
+cite("PYP20", 1728, r"-\frac{8}{15}\ln[\alpha^{-2}]")
+cite("PYP20", 1731, r"\bigg(-\frac{436}{225}-\frac{32}{15}\ln[\alpha^{-2}]")
+cite("PYP20", 1733, r"+\frac{q^i q^j}{q^2}\bigg(-\frac{236}{225}+\frac{8}{15}\ln[\alpha^{-2}]")
+
+
+def exch_total_cutoff_pairing():
+    """One cutoff normalization in PYP20's momentum-space total (lines 1714-1736): for each
+    structure, the coefficients of ln[alpha^-2] and ln(2 lambda) as printed.  With
+    Lambda = m alpha^2 lambda (PYP20 line 286, as fixed by the erratum) the k > Lambda parts
+    depend on lambda only through ln[alpha^-2] - ln(2 lambda) = -ln(2 Lambda/m), so each pair
+    must sum to 0.  Returns (dict structure -> (ln alpha^-2 coeff, ln 2lambda coeff), and the
+    ln(2 lambda) part rebuilt in the B12 basis minus E_exch_lambda_PYP20(), which must be 0)."""
+    pairs = {sq2: (-R(2, 9), R(2, 9)), PmP2: (-R(4, 5), R(4, 5)), q2: (-R(16, 15), R(16, 15)),
+             PP: (-R(8, 3), R(8, 3)), qabs: (R(8, 15) * pi, -R(8, 15) * pi),
+             B3: (-R(8, 15), R(8, 15)), B1: (-R(32, 15), R(32, 15)), B2: (R(8, 15), -R(8, 15))}
+    Xd, Xq = sp.symbols("Xd Xq")   # B1 = -[p,[Z/r,p]] d/q^2 = -Xd, B2 = -Xq, B12 = -4 Xd + Xq
+    lam_part = sum(v[1] * k for k, v in pairs.items())
+    diff = sp.expand(lam_part.subs({B1: -Xd, B2: -Xq})
+                     - E_exch_lambda_PYP20().subs(B12, -4 * Xd + Xq))
+    return pairs, diff
+
+
 NAMES = [
     (SO, "<H_R' G' H_R> (second order)"), (E0E4, "E0 E^(4)"), (E4ir, "E^(4) <1/r>"),
     (dE, "pi Z delta(r1) E0"), (dr2, "pi Z delta(r1)/r2"), (dp22, "pi Z delta(r1) p2^2"),
@@ -882,6 +908,14 @@ def main(argv=None):
     w(f"    H_1 + H_43 poles minus H_M^3ph poles (read with pi and (1<->2)): {sp.expand(h3 - three_ph)}")
     w(f"    scattering-amplitude H_M poles minus eq. 2phM poles: {sp.expand(scat - (exch_explicit_poles()[1] - three_ph))}")
     w("    prefactor of eq. 2phM as printed: alpha^2/m^3 (line 1534); H_L, H_H, the scattering-amplitude H_M: alpha^2/m^4")
+    w("")
+    w("[12] one cutoff normalization in PYP20's total: coefficient of ln[alpha^-2] + coefficient of ln(2 lambda)")
+    pairs, diff = exch_total_cutoff_pairing()
+    names = dict(EXCH_STRUCTS)
+    for sym, (ca, cl) in pairs.items():
+        w(f"    {names[sym]}: ln[alpha^-2] {ca}, ln(2 lambda) {cl}, sum {sp.simplify(ca + cl)}")
+    w(f"    ln(2 lambda) part minus the one used in [6]-[9]: {diff}")
+    w("    PYP21r: Eseco:tot has 2/3 ln(alpha^-2) - 2/3 ln(2 lambda) (line 649); LEtot2 and PYP20's H_L enter through ln Lambda_eps (lines 432, 343)")
     w("")
     w("[9] table: ln(lambda) coefficient per operator and part (pure electron-nucleus delta dropped)")
     w("    | operator | E_L (YPP18) | E_SE (PYP21r) | E_exch (PYP20) | Z^2/r1^4 identity | sum |")

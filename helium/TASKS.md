@@ -95,7 +95,7 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
 ### C1 — Divergence bookkeeping across the parts of E⁽⁷⁾ `setup`
 - Status: in progress
 - Prerequisites: A2
-- Notes: **Run 1 (2026-12-13, lead, github-actions): part 1 done, part 2 open.** Files: `helium/checks/c1/REPORT.md` (14-row table, one row per divergent structure, plus Table B with the ln λ coefficient of each operator in each part), `c1_lambda.py` → `c1_lambda_output.txt` (exact SymPy, about 5 s), `tests/test_c1_lambda.py` (12 tests). Sources: arXiv LaTeX of YPP18 v3, PYP20 v2, PYP21r v2 and PYP21 v2, with the same e-print SHA-256 as A2. 144 `cite(source, line, fragment)` entries are checked against the files (`--sources DIR`, or `C1_SOURCES=DIR` for the test).
+- Notes: **Run 1 (2026-12-13, lead, github-actions): part 1 done, part 2 open.** Files: `helium/checks/c1/REPORT.md` (14-row table, one row per divergent structure, plus Table B with the ln λ coefficient of each operator in each part), `c1_lambda.py` → `c1_lambda_output.txt` (exact SymPy, about 5 s), `tests/test_c1_lambda.py` (13 tests). Sources: arXiv LaTeX of YPP18 v3, PYP20 v2, PYP21r v2 and PYP21 v2, with the same e-print SHA-256 as A2. 151 `cite(source, line, fragment)` entries are checked against the files (`--sources DIR`, or `C1_SOURCES=DIR` for the test).
   - **Done (exact):**
     - YPP18's subtraction bracket (λ³, λ², λ, √λ, ln²λ, ln λ) equals SymPy's integral of the asymptotic form.
     - ln²λ = −(1/π)Z³⟨π[δ³(r₁) + δ³(r₂)]⟩ from C₁, C₂, C₃. With Λ = α²λ it cancels F_H for He⁺ at every Z, and PYP21's own He⁺ E_SE + E_L is Λ-independent.
@@ -103,6 +103,7 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
     - 1/ε of D₁ and D₂ cancels.
     - The explicit 1/ε poles of E_SE's three regions cancel for all 10 structures: E_L^Λ through ln Λ_ε in LEtot2, E_M (eq. EM, line 1204), E_H (eq. EH, lines 1736–1760).
     - The explicit 1/ε poles of E_exch's three regions cancel for all 10 structures (six two-body, q, nuclear b1, b2, b3): H_L (PYP20 lines 430–446), H_M^2ph + H_M^3ph (lines 1533–1555), H_H (lines 1689–1694). H_M^3ph must be read as the sum of H_1 and H_4,3 (F5).
+    - One cutoff normalization: in PYP20's momentum-space total every structure has opposite ln[α⁻²] and ln(2λ) coefficients (8 structures), i.e. Λ = mα²λ throughout.
     - E_VP has no cutoff terms.
   - **Findings:**
     - (F1) YPP18's printed D₃ᴴ (lines 1092–1094) leaves −(4/3)Z³πδ(r_a)/ε per electron. With a factor 3/2, the prefactor of eq. L3a, the poles cancel, C₃ = −2 × (high-energy pole) as for D₁ and D₂, and the printed final D₃ is reproduced exactly. So it is a typo in an intermediate formula, with no effect on the final D₃.

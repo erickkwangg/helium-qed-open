@@ -97,6 +97,13 @@ def test_exch_explicit_poles_cancel():
     assert sp.expand(scat - two_ph) == -R(2, 3) * c1.PmPq
 
 
+def test_exch_total_one_cutoff_normalization():
+    pairs, diff = c1.exch_total_cutoff_pairing()
+    assert len(pairs) == 8
+    assert all(sp.simplify(a + b) == 0 for a, b in pairs.values())
+    assert diff == 0
+
+
 def end_to_end(exch):
     full = c1.to_coordinate(c1.E_rad_lambda_from_sources() + exch) + c1.drop_pure_delta(c1.E_bethe_lambda_from_YPP18())
     return c1.drop_pure_delta(c1.apply_Z2r14_identity(full))

@@ -4,7 +4,7 @@ Task C1 in [../../TASKS.md](../../TASKS.md) (`setup`), following A2 section 7, r
 
 **What this is.** A bookkeeping check of published formulas, in exact computer algebra (SymPy). Each paper builds its part of E⁽⁷⁾ as a remainder after dropping terms that diverge with the photon-momentum cutoff Λ = mα²λ or with the dimensional regulator ε (d = 3 − 2ε). The dropped terms must cancel between the parts. This check transcribes them from the three source papers and checks that they cancel. **It compares no finite value of E⁽⁷⁾ with any published number.** Every coefficient checked multiplies ln λ, ln²λ, a power of λ or 1/ε.
 
-Script: [c1_lambda.py](c1_lambda.py). Output: [c1_lambda_output.txt](c1_lambda_output.txt). Tests: `tests/test_c1_lambda.py` (12 tests; one of them, the provenance test, runs only when the LaTeX sources are on disk). Runtime: about 5 seconds.
+Script: [c1_lambda.py](c1_lambda.py). Output: [c1_lambda_output.txt](c1_lambda_output.txt). Tests: `tests/test_c1_lambda.py` (13 tests; one of them, the provenance test, runs only when the LaTeX sources are on disk). Runtime: about 5 seconds.
 
 ```
 python helium/checks/c1/c1_lambda.py --sources DIR > helium/checks/c1/c1_lambda_output.txt
@@ -20,11 +20,11 @@ C1_SOURCES=DIR python -m pytest tests/test_c1_lambda.py
 | PYP21r (E_SE, E_VP) | 2012.00503v2 | `hela7rad_corrected2.tex` | `8d76171048e39e2f…` | `818a6e37…59d4` |
 | PYP21 (assembly, He⁺) | 2103.01037v2 | `hea7lamb_v2.tex` | `baae273ad400cb3a…` | `df23ca82…f49e` |
 
-The full hashes are in the output file. **Provenance:** every transcribed formula is tied to its source line by a `cite(source, line, fragment)` entry. With `--sources`, the script checks that each cited line contains its LaTeX fragment: 144 of 144 found.
+The full hashes are in the output file. **Provenance:** every transcribed formula is tied to its source line by a `cite(source, line, fragment)` entry. With `--sources`, the script checks that each cited line contains its LaTeX fragment: 151 of 151 found.
 
 ## 1. Conventions
 
-- **One cutoff normalization.** All three parts use Λ = mα²λ: PYP20 line 286 (as fixed by its erratum, A2 section 6), PYP21r eq. `eq:23` (line 393), PYP21 line 689 for He⁺. YPP18 measures k in atomic units (mα²), so ln Λ = ln λ there. PYP20 and PYP21r carry the cutoff of their k > Λ low-energy parts only through ln Λ_ε = 1/ε + 2 ln α⁻² − 2 ln(2λ) (PYP20 line 343, PYP21r line 432). So d/d ln λ of those parts is −2 times the coefficient of ln Λ_ε.
+- **One cutoff normalization.** All three parts use Λ = mα²λ: PYP20 line 286 (as fixed by its erratum, A2 section 6), PYP21r eq. `eq:23` (line 393), PYP21 line 689 for He⁺. YPP18 measures k in atomic units (mα²), so ln Λ = ln λ there. PYP20 and PYP21r carry the cutoff of their k > Λ low-energy parts only through ln Λ_ε = 1/ε + 2 ln α⁻² − 2 ln(2λ) (PYP20 line 343, PYP21r line 432). So d/d ln λ of those parts is −2 times the coefficient of ln Λ_ε. In PYP20's momentum-space total (lines 1714–1736), every structure carries ln[α⁻²] and ln(2λ) with opposite coefficients, so λ enters only as −ln(2Λ/m) with Λ = mα²λ (8 structures, [12]); PYP21r's Eseco:tot does the same (line 649).
 - **One subtraction point.** YPP18 subtracts the ln k/k and 1/k tails with θ(k − 1) (lines 239, 280, 334), so its dropped terms are in ln λ. PYP20 and PYP21r write ln(2λ). The ln 2 that separates the two is a finite constant of each part's own scheme. It does not change any ln λ coefficient and is not compared here (that would be a finite-value check, C3/C9).
 - **Operators.** Expectation values are symbols. For an operator with an electron label, the symbol means X(1) + X(2), the papers' "+(1↔2)". A symmetric term written inside the papers' "{… + (1↔2)}" braces therefore counts twice. Atomic units; the overall α⁷m is dropped.
 - **Momentum to coordinate space** (triplet states, d = 3), all done by the script:
