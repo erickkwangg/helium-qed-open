@@ -1,0 +1,31 @@
+Task X1, step 1: three-body terms of the low-energy part E_L^Lambda (exploratory, D-001)
+Coefficients of b1 = [p2^i,[-Z/r2,p2^j]] delta^ij/q^2, b2 = [p2^i,[-Z/r2,p2^j]] q^i q^j/q^4,
+b3 = [p2^j,-Z/r2] q^j/q^2, in units of alpha^3/m^3; L = ln Lambda_eps = 1/eps + 2 ln[alpha^-2]
+- 2 ln(2 lambda). Derived here; PYP20's printed values shown for comparison.
+
+E_L2: coefficients before the k integral (functions of d):
+  b1: -(d - 1)/d
+  b2: (d - 1)/d
+  b3: 0
+E_L2: after the k integral, to O(eps^0):
+  b1: derived -4*lnLambda_eps/3 - 20/9   PYP20 -4*lnLambda_eps/3 - 20/9   difference 0
+  b2: derived 4*lnLambda_eps/3 + 20/9   PYP20 4*lnLambda_eps/3 + 20/9   difference 0
+  b3: derived 0   PYP20 0   difference 0
+
+E_L3: coefficients before the k integral (functions of d):
+  b1: 2/(d*(d + 2))
+  b2: -(d**2 - d + 2)/(d*(d + 2))
+  b3: -(d - 1)*(3*d - 2)/(2*d*(d + 2))
+E_L3: after the k integral, to O(eps^0):
+  b1: derived 4*lnLambda_eps/15 + 184/225   PYP20 4*lnLambda_eps/15 + 184/225   difference 0
+  b2: derived -16*lnLambda_eps/15 - 436/225   PYP20 -16*lnLambda_eps/15 - 436/225   difference 0
+  b3: derived -14*lnLambda_eps/15 - 254/225   PYP20 -14*lnLambda_eps/15 - 254/225   difference 0
+
+Sum E_L2 + E_L3 (= the three-body part of PYP20's H_L, lines 431-436):
+  b1: derived -16*lnLambda_eps/15 - 316/225   PYP20 H_L -16*lnLambda_eps/15 - 316/225   difference 0
+  b2: derived 4*lnLambda_eps/15 + 64/225   PYP20 H_L 4*lnLambda_eps/15 + 64/225   difference 0
+  b3: derived -14*lnLambda_eps/15 - 254/225   PYP20 H_L -14*lnLambda_eps/15 - 254/225   difference 0
+
+Low-energy part of the Z delta^3(r2)/r combination (b1 + b2/3, d = 3): -44*lnLambda_eps/45 - 884/675
+  its L coefficient -44/45; the target's ln(2 lambda) coefficient
+  is -2 times this, i.e. 88/45
