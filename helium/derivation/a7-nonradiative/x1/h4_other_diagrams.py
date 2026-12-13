@@ -327,7 +327,7 @@ TABLE_I = [
     ("E3", "A^2, A^2", 2, "H in (H-E)^2", "here"),
     ("E4", "A^2, p.A+sB, p.A+sB", 1, "H in (H-E)", "nucleus at the p.A electron: X1 step 3, "
                                                      "spin parts here; at the seagull electron: here"),
-    ("E5", "p.A+sB x2 (reducible)", 0, "none (no H at order 0, no E_par vertex)", "excluded by PYP20"),
+    ("E5", "p.A+sB x2 (reducible)", 0, "none in its first-order part (*)", "-"),
     ("E6", "p.A+sB x2 (irreducible)", 0, "none", "-"),
     ("E7", "p.A+sB, {p^2, p.A+sB/4}", 1, "H in (H-E)", "here"),
     ("E8", "p.A+sB, sigma E_par A", 1, "H in (H-E), E_par vertex", "here"),
@@ -417,7 +417,11 @@ def main(path=None):
     for name, verts, n, src, where in TABLE_I:
         out(f"   {name:4s} n={n}  vertices: {verts:34s} V_N via: {src:42s} [{where}]")
     out("   Classes with n = 0 and no E_par vertex contain no V_N: no H and no potential in any")
-    out("   vertex (E5, E6, E12-E17). They cannot feed b1, b2, b3.")
+    out("   vertex (E6, E12-E17). They cannot feed b1, b2, b3.")
+    out("   (*) E5: PYP20 moves its terms with the reduced resolvent 1/(E-H)' and [j,[H-E,j]] to the")
+    out("   second-order term <H4 G H5> (lines 1063-1065); its first-order part is a product of four")
+    out("   vertices (eq. ee5, lines 1076-1080), with no V_N. (The nuclear part of [j1,[H,j2]] is zero")
+    out("   anyway, the n = 1 rule checked below.)")
     out()
     out("2. Classes through which V_N can enter (kernel check)")
     out("   class  Z-linear words  all Z-linear kernels zero  P-free s-degrees  P-free s^2 zero")
