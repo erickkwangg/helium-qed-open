@@ -43,6 +43,40 @@ These tasks produce written analysis in `helium/approaches/`, not new QED result
 
 The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-impact and that can run before registration, in A2's order. C0 compares with a published table; the owner approved it explicitly as setup work because it derives nothing new. Record any number these tasks produce as a project claim at status `derived` at most.
 
+### Discrepancy hunt (owner decision 2026-12-13, DEVIATIONS.md D-003)
+
+Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MHz (3.5 α⁷m) too high. What is already settled: A1's fingerprint (an additive, nearly state-independent two-electron shift, the same in both isotopes); X1 (E_exch's dominant three-body term has exactly the published coefficient, in two schemes); P-012 (a possibly missing seagull b3 term, but worth only about 0.5 kHz); C0, C0c, C1, C4a and C8 (no bookkeeping, divergence, definition or hydrogenic-input error large enough); R2 and R2c (the 1/Z¹ part of the all-order data lies below the α-expansion in all three states, outcome O3; the verdict rests on the plan's model-uncertainty rule, and higher-degree fits move toward zero). Every result in this section is **exploratory** (D-003). An agreement is as valuable as a disagreement: never tune the work toward finding the gap. If a task finds a candidate explanation, say how big it is for 2³S and 2³P in α⁷m and in MHz, check it against every fact in A1 section 2, and record it as a claim at status `derived`.
+
+### H0 — What is new since the sources were collected `waived` `planning`
+- Status: todo
+- Prerequisites: A1
+- Do: search arXiv and journal listings (2024 to now) for new work on the helium n = 2 triplet ionization energies: new measurements, new or corrected α⁷ or α⁸ calculations, errata to YPP18, PYP20, PYP21, PYP21r, YPP22a or YPP23, singlet α⁷ results, and proposed explanations. Record each item in `helium/approaches/H0_literature.md` with its arXiv ID or DOI and one line on what it changes for A1's hypothesis table. Do not transcribe numbers into `reference_values.yaml`; list values that later tasks need, for a transcription task.
+- Done when: the file lists every relevant item found, with search terms and dates, and states whether any published work already resolves the discrepancy.
+
+### H1 — Where in the 1/Z¹ part is R2's deviation? `waived`
+- Status: todo
+- Prerequisites: R2, R2c, H0
+- Do: R2 compares the sum of three all-order contributions (YPP22a: screened self-energy, Table 1; screened vacuum polarization, Table 2; two-photon exchange, Table 3) with the α-expansion's 1/Z¹ coefficient. Split the comparison by contribution. For each, build the α-expansion counterpart of its 1/Z¹ coefficient from the published formulas (YPP23, PYP21, PYP21r, PYP20 and YPP22a's Zα-expansion coefficients, Tables 4 and 5), with every formula traced to its line, and extrapolate the all-order data to Z → 0. Constrain the fits with every coefficient that is known analytically (the logarithms, and any published α⁸ 1/Z¹ coefficients); state which are used. Report D and its uncertainty per contribution and state, under R2's model-uncertainty rule and under at least one other stated rule, and say which contribution, if any, carries the deviation. R2's preregistered result stands unchanged: this is a separate exploratory analysis. Code and output in `helium/allorder-crosscheck/h1/`; report `helium/allorder-crosscheck/h1/REPORT.md`.
+- Done when: every contribution has D and U per state with the fit choices stated, and the report says whether the 1/Z¹ hint survives the known-coefficient constraints and where it sits.
+
+### H2 — Independent 1/Z¹ coefficient of the α⁷ correction `waived`
+- Status: todo
+- Prerequisites: H1
+- Do: compute independently the 1/Z¹ coefficient c₁⁽⁷,⁰⁾ of the α⁷ correction for 2³S and 2³P (YPP23 Table 2 prints the published values), starting with the contribution that H1 points to; if H1 points nowhere, start with the two-photon exchange and nonradiative part. At first order in 1/Z, the needed matrix elements involve hydrogenic orbitals, so use exact methods (closed-form hydrogenic integrals, Dalgarno–Lewis or Sturmian sums) in SymPy or mpmath, with every operator and coefficient traced to its source line. Compare with the published c₁ and with H1's extrapolation. Code in `helium/derivation/c1-coefficient/`, notes in `NOTES.md`. The task may span many runs: at the end of each run leave it `in progress` with precise notes.
+- Done when: c₁⁽⁷,⁰⁾ or the contribution H1 identifies is computed for 2³S and 2³P, with a documented comparison to YPP23 and to H1.
+
+### H3 — E_exch and its key expectation values from our own wavefunctions `waived`
+- Status: todo
+- Prerequisites: S8, X1
+- Do: extend `helium/wavefunctions/` to ³P states (Hylleraas basis with the usual P-state angular factors; validate the 2³P energy against Aznabaev et al. 2018 or another cited reference to at least 10 digits). Then compute, for 2³S and 2³P, the expectation values PYP21 Table 4 gives for the operators in E_exch's final formula (PYP20 `eq:H7exch`), first ⟨Q₃⟩, ⟨Q₅₂⟩ and ⟨Q₁₈⟩, then the rest, each with a convergence table. Assemble E_exch from PYP20's operator (now checked by X1) and your values, and compare with Table 4 and with Table 5's E_exch (−10.639 and −9.950 α⁷m). Singular operators must use the definitions C4a documents. Code in `helium/wavefunctions/` and `helium/checks/h3/`; report `helium/checks/h3/REPORT.md`. May span runs.
+- Done when: every operator in E_exch has our value with a convergence estimate, compared with Table 4, and E_exch is assembled and compared with Table 5.
+
+### H4 — Finish the checks around X1 `waived`
+- Status: todo
+- Prerequisites: X1
+- Do: X1's open items (NOTES.md section 6, items ii to iv): (ii) a code check that no other diagram of PYP20 Table I contributes to the b1 or b2 structures; (iii) the two-body part E_4,2 in X1's representation, to settle whether P-012's b3 term is compensated; (iv) the middle-energy part in Feynman gauge, the variant that also tests the integrands. Work in `helium/derivation/a7-nonradiative/x1/` and add to NOTES.md. May span runs.
+- Done when: items (ii) to (iv) each have a result, with claims for any new number.
+
 ### C0c — Blind re-assembly of PYP21 Table 5 `setup` `checker`
 - Status: done (2026-12-13, run 49088534008)
 - Prerequisites: C0
