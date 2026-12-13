@@ -1,0 +1,1074 @@
+{
+ "A60_implied": {
+  "beta_as_printed": 23.595669495684486,
+  "beta_negative": -30.924149464315516
+ },
+ "detail": {
+  "2^3P": {
+   "EL": -767.8284,
+   "EL_u_lin": 0.0156,
+   "EL_u_quad": 0.009641576634555159,
+   "SB": -0.00858,
+   "SC": -0.028621,
+   "SD": -0.002939,
+   "X": -0.04014,
+   "exch1": -9.950877539813519,
+   "exch2": 2.013712298165311e-05,
+   "need": 1.9887366276234388,
+   "need_rad": 0.020072776824235916,
+   "r2": -69.09635024957933,
+   "r3": 0.21300916610385112,
+   "readings": {
+    "B and C rows twice, Q_D rows once": -359.2545131819896,
+    "all spin-dependent rows twice": -359.25745218198955,
+    "only Q_D rows twice (Q'_D = 2 Q_D)": -359.22025118198957,
+    "rows once (as printed)": -359.2173121819896
+   },
+   "se1": -763.2810610334323,
+   "se_si": 404.10388885144266,
+   "vp1": -26.28358492831893,
+   "vp2": -8.097727874086678
+  },
+  "2^3S": {
+   "EL": -804.3055,
+   "EL_u_lin": 0.0074,
+   "EL_u_quad": 0.005029910535983717,
+   "SB": -0.003868,
+   "SC": -0.000195,
+   "SD": -0.001225,
+   "X": -0.005288,
+   "exch1": -10.578803025186062,
+   "exch2": -0.06032723553711269,
+   "need": 2.005445947870612,
+   "need_rad": 0.15107026509940624,
+   "r2": -72.47165784433997,
+   "r3": 0.2234145124572692,
+   "readings": {
+    "B and C rows twice, Q_D rows once": -379.0597464284455,
+    "all spin-dependent rows twice": -379.06097142844555,
+    "only Q_D rows twice (Q'_D = 2 Q_D)": -379.0569084284455,
+    "rows once (as printed)": -379.05568342844555
+   },
+   "se1": -809.1051274357455,
+   "se_si": 430.0547320073,
+   "vp1": -27.47706748891528,
+   "vp2": -8.617749758994819
+  }
+ },
+ "he_plus": {
+  "E_L (beta as printed, +)": 325.561497097415,
+  "E_L (beta negative)": -785.1071344493673,
+  "E_SE": -367.5535122084534,
+  "E_VP (line 2215 as printed)": -111.53644504814358,
+  "E_VP (line 2215 with 1/pi)": -34.71600396030449,
+  "E_exch": 0.0,
+  "E_rad2": -69.88558122186433,
+  "E_rad3": 0.2154421952097666
+ },
+ "inputs": {
+  "2^3P": {
+   "E0": -2.1331641907792744,
+   "E4": -1.9673583729135127
+  },
+  "2^3S": {
+   "E0": -2.1752293782367746,
+   "E4": -2.16447797305828
+  }
+ },
+ "readings": {},
+ "scenarios": {
+  "S0: every formula as printed, rows once": {
+   "choices": {
+    "beta": 1,
+    "se": "rows once (as printed)",
+    "vp_pi": false
+   },
+   "counts": {
+    "differs": 11,
+    "last-digit": 4,
+    "match": 11
+   },
+   "entries": [
+    {
+     "computed_mid": -804.3055,
+     "computed_rad": 0.00015000000075815478,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3S",
+     "table5": "-804.306(5)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -767.8284,
+     "computed_rad": 0.0006000000030326191,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3P",
+     "table5": "-767.828(10)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 325.561497097415,
+     "computed_rad": 1.0469044020577911e-07,
+     "distance_units": 1110668.4969927245,
+     "row": "E_L",
+     "state": "He+(1S)",
+     "table5": "-785.107",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -379.05568342844555,
+     "computed_rad": 0.00029735135422015446,
+     "distance_units": 5.01922020023,
+     "row": "E_SE",
+     "state": "2^3S",
+     "table5": "-379.061",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -359.2173121819896,
+     "computed_rad": 0.0003022603182216699,
+     "distance_units": 39.3855576922,
+     "row": "E_SE",
+     "state": "2^3P",
+     "table5": "-359.257",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -367.5535122084534,
+     "computed_rad": 9.566513456404913e-09,
+     "distance_units": 0.0,
+     "row": "E_SE",
+     "state": "He+(1S)",
+     "table5": "-367.554",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -36.0948172479101,
+     "computed_rad": 5.0134025428860696e-06,
+     "distance_units": 0.81223450756,
+     "row": "E_VP",
+     "state": "2^3S",
+     "table5": "-36.094",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -34.38131280240561,
+     "computed_rad": 5.0720571636020395e-06,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "2^3P",
+     "table5": "-34.381",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -111.53644504814358,
+     "computed_rad": 6.227264537361776e-11,
+     "distance_units": 76820.4450480813,
+     "row": "E_VP",
+     "state": "He+(1S)",
+     "table5": "-34.716",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -72.47165784433997,
+     "computed_rad": 1.899520779602426e-05,
+     "distance_units": 0.63884913218,
+     "row": "E_rad2",
+     "state": "2^3S",
+     "table5": "-72.471",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -69.09635024957933,
+     "computed_rad": 1.821223617071155e-05,
+     "distance_units": 0.0,
+     "row": "E_rad2",
+     "state": "2^3P",
+     "table5": "-69.096",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -69.88558122186433,
+     "computed_rad": 1.621138954988055e-05,
+     "distance_units": 0.56501047478,
+     "row": "E_rad2",
+     "state": "He+(1S)",
+     "table5": "-69.885",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.2234145124572692,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3S",
+     "table5": "0.223",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.21300916610385112,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3P",
+     "table5": "0.213",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.2154421952097666,
+     "computed_rad": 1.4049933019739573e-68,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "He+(1S)",
+     "table5": "0.215",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -10.639130260723174,
+     "computed_rad": 7.001731489708618e-06,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "2^3S",
+     "table5": "-10.639",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -9.950857402690536,
+     "computed_rad": 1.0984214299014639e-05,
+     "distance_units": 0.846418476237,
+     "row": "E_exch",
+     "state": "2^3P",
+     "table5": "-9.950",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.0,
+     "computed_rad": 0.0,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "He+(1S)",
+     "table5": "0.000",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -1302.3433742689615,
+     "computed_rad": 0.00047836843214099645,
+     "distance_units": 4.1473626064,
+     "row": "E7",
+     "state": "2^3S",
+     "table5": "-1302.348(5)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -1240.2612234705612,
+     "computed_rad": 0.0009365355672343867,
+     "distance_units": 38.8399938716,
+     "row": "E7",
+     "state": "2^3P",
+     "table5": "-1240.301(10)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -223.19859918583657,
+     "computed_rad": 1.632570885590212e-05,
+     "distance_units": 1033847.3844884546,
+     "row": "E7",
+     "state": "He+(1S)",
+     "table5": "-1257.046",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -177.3197792335671,
+     "computed_rad": 6.513520440876164e-05,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "2^3S",
+     "table5": "-177.320(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -168.86702131164296,
+     "computed_rad": 0.0001275165213883156,
+     "distance_units": 4.85117183565,
+     "row": "E7_MHz",
+     "state": "2^3P",
+     "table5": "-168.872(1)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -30.389471098656944,
+     "computed_rad": 2.2233719718656175e-06,
+     "distance_units": 140762.5266779711,
+     "row": "E7_MHz",
+     "state": "He+(1S)",
+     "table5": "-171.152",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -146.93030813491015,
+     "computed_rad": 6.735746683261823e-05,
+     "distance_units": 140762.2407774433,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3S",
+     "table5": "-6.168(1)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -138.47755021298602,
+     "computed_rad": 0.00012973878369848535,
+     "distance_units": 140757.4204742023,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3P",
+     "table5": "2.280(1)",
+     "verdict": "DIFFERS"
+    }
+   ]
+  },
+  "S1: beta negative, 1/pi restored, rows once": {
+   "choices": {
+    "beta": -1,
+    "se": "rows once (as printed)",
+    "vp_pi": true
+   },
+   "counts": {
+    "differs": 6,
+    "last-digit": 6,
+    "match": 14
+   },
+   "entries": [
+    {
+     "computed_mid": -804.3055,
+     "computed_rad": 0.00015000000075815478,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3S",
+     "table5": "-804.306(5)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -767.8284,
+     "computed_rad": 0.0006000000030326191,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3P",
+     "table5": "-767.828(10)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -785.1071344493673,
+     "computed_rad": 1.0469044020577911e-07,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "He+(1S)",
+     "table5": "-785.107",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -379.05568342844555,
+     "computed_rad": 0.00029735135422015446,
+     "distance_units": 5.01922020023,
+     "row": "E_SE",
+     "state": "2^3S",
+     "table5": "-379.061",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -359.2173121819896,
+     "computed_rad": 0.0003022603182216699,
+     "distance_units": 39.3855576922,
+     "row": "E_SE",
+     "state": "2^3P",
+     "table5": "-359.257",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -367.5535122084534,
+     "computed_rad": 9.566513456404913e-09,
+     "distance_units": 0.0,
+     "row": "E_SE",
+     "state": "He+(1S)",
+     "table5": "-367.554",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -36.0948172479101,
+     "computed_rad": 5.0134025428860696e-06,
+     "distance_units": 0.81223450756,
+     "row": "E_VP",
+     "state": "2^3S",
+     "table5": "-36.094",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -34.38131280240561,
+     "computed_rad": 5.0720571636020395e-06,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "2^3P",
+     "table5": "-34.381",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -34.71600396030449,
+     "computed_rad": 1.9822301298207806e-11,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "He+(1S)",
+     "table5": "-34.716",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -72.47165784433997,
+     "computed_rad": 1.899520779602426e-05,
+     "distance_units": 0.63884913218,
+     "row": "E_rad2",
+     "state": "2^3S",
+     "table5": "-72.471",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -69.09635024957933,
+     "computed_rad": 1.821223617071155e-05,
+     "distance_units": 0.0,
+     "row": "E_rad2",
+     "state": "2^3P",
+     "table5": "-69.096",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -69.88558122186433,
+     "computed_rad": 1.621138954988055e-05,
+     "distance_units": 0.56501047478,
+     "row": "E_rad2",
+     "state": "He+(1S)",
+     "table5": "-69.885",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.2234145124572692,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3S",
+     "table5": "0.223",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.21300916610385112,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3P",
+     "table5": "0.213",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.2154421952097666,
+     "computed_rad": 1.4049933019739573e-68,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "He+(1S)",
+     "table5": "0.215",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -10.639130260723174,
+     "computed_rad": 7.001731489708618e-06,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "2^3S",
+     "table5": "-10.639",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -9.950857402690536,
+     "computed_rad": 1.0984214299014639e-05,
+     "distance_units": 0.846418476237,
+     "row": "E_exch",
+     "state": "2^3P",
+     "table5": "-9.950",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.0,
+     "computed_rad": 0.0,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "He+(1S)",
+     "table5": "0.000",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -1302.3433742689615,
+     "computed_rad": 0.00047836843214099645,
+     "distance_units": 4.1473626064,
+     "row": "E7",
+     "state": "2^3S",
+     "table5": "-1302.348(5)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -1240.2612234705612,
+     "computed_rad": 0.0009365355672343867,
+     "distance_units": 38.8399938716,
+     "row": "E7",
+     "state": "2^3P",
+     "table5": "-1240.301(10)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -1257.0467896447797,
+     "computed_rad": 1.632566642228994e-05,
+     "distance_units": 0.7733191133,
+     "row": "E7",
+     "state": "He+(1S)",
+     "table5": "-1257.046",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -177.3197792335671,
+     "computed_rad": 6.513520440876164e-05,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "2^3S",
+     "table5": "-177.320(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -168.86702131164296,
+     "computed_rad": 0.0001275165213883156,
+     "distance_units": 4.85117183565,
+     "row": "E7_MHz",
+     "state": "2^3P",
+     "table5": "-168.872(1)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -171.1524499836271,
+     "computed_rad": 2.22593636323154e-06,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "He+(1S)",
+     "table5": "-171.152",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -6.167329249939986,
+     "computed_rad": 6.735489091624913e-05,
+     "distance_units": 0.603395169098,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3S",
+     "table5": "-6.168(1)",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 2.285428671984145,
+     "computed_rad": 0.00012973629122825514,
+     "distance_units": 5.2989356929165,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3P",
+     "table5": "2.280(1)",
+     "verdict": "DIFFERS"
+    }
+   ]
+  },
+  "S2: beta negative, 1/pi restored, only Q_D rows twice": {
+   "choices": {
+    "beta": -1,
+    "se": "only Q_D rows twice (Q'_D = 2 Q_D)",
+    "vp_pi": true
+   },
+   "counts": {
+    "differs": 6,
+    "last-digit": 5,
+    "match": 15
+   },
+   "entries": [
+    {
+     "computed_mid": -804.3055,
+     "computed_rad": 0.00015000000075815478,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3S",
+     "table5": "-804.306(5)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -767.8284,
+     "computed_rad": 0.0006000000030326191,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3P",
+     "table5": "-767.828(10)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -785.1071344493673,
+     "computed_rad": 1.0469044020577911e-07,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "He+(1S)",
+     "table5": "-785.107",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -379.0569084284455,
+     "computed_rad": 0.0002978513557536644,
+     "distance_units": 3.7937201987,
+     "row": "E_SE",
+     "state": "2^3S",
+     "table5": "-379.061",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -359.22025118198957,
+     "computed_rad": 0.0003037603196389682,
+     "distance_units": 36.4450576908,
+     "row": "E_SE",
+     "state": "2^3P",
+     "table5": "-359.257",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -367.5535122084534,
+     "computed_rad": 9.566513456404913e-09,
+     "distance_units": 0.0,
+     "row": "E_SE",
+     "state": "He+(1S)",
+     "table5": "-367.554",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -36.0948172479101,
+     "computed_rad": 5.0134025428860696e-06,
+     "distance_units": 0.81223450756,
+     "row": "E_VP",
+     "state": "2^3S",
+     "table5": "-36.094",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -34.38131280240561,
+     "computed_rad": 5.0720571636020395e-06,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "2^3P",
+     "table5": "-34.381",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -34.71600396030449,
+     "computed_rad": 1.9822301298207806e-11,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "He+(1S)",
+     "table5": "-34.716",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -72.47165784433997,
+     "computed_rad": 1.899520779602426e-05,
+     "distance_units": 0.63884913218,
+     "row": "E_rad2",
+     "state": "2^3S",
+     "table5": "-72.471",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -69.09635024957933,
+     "computed_rad": 1.821223617071155e-05,
+     "distance_units": 0.0,
+     "row": "E_rad2",
+     "state": "2^3P",
+     "table5": "-69.096",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -69.88558122186433,
+     "computed_rad": 1.621138954988055e-05,
+     "distance_units": 0.56501047478,
+     "row": "E_rad2",
+     "state": "He+(1S)",
+     "table5": "-69.885",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.2234145124572692,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3S",
+     "table5": "0.223",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.21300916610385112,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3P",
+     "table5": "0.213",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.2154421952097666,
+     "computed_rad": 1.4049933019739573e-68,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "He+(1S)",
+     "table5": "0.215",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -10.639130260723174,
+     "computed_rad": 7.001731489708618e-06,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "2^3S",
+     "table5": "-10.639",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -9.950857402690536,
+     "computed_rad": 1.0984214299014639e-05,
+     "distance_units": 0.846418476237,
+     "row": "E_exch",
+     "state": "2^3P",
+     "table5": "-9.950",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.0,
+     "computed_rad": 0.0,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "He+(1S)",
+     "table5": "0.000",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -1302.3445992689615,
+     "computed_rad": 0.00047886843412925373,
+     "distance_units": 2.9218626044,
+     "row": "E7",
+     "state": "2^3S",
+     "table5": "-1302.348(5)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -1240.2641624705611,
+     "computed_rad": 0.000938035568651685,
+     "distance_units": 35.8994938702,
+     "row": "E7",
+     "state": "2^3P",
+     "table5": "-1240.301(10)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -1257.0467896447797,
+     "computed_rad": 1.632566642228994e-05,
+     "distance_units": 0.7733191133,
+     "row": "E7",
+     "state": "He+(1S)",
+     "table5": "-1257.046",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -177.3199460227057,
+     "computed_rad": 6.520328179249191e-05,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "2^3S",
+     "table5": "-177.320(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -168.8674214694212,
+     "computed_rad": 0.0001277207531984459,
+     "distance_units": 4.4508098256,
+     "row": "E7_MHz",
+     "state": "2^3P",
+     "table5": "-168.872(1)",
+     "verdict": "DIFFERS"
+    },
+    {
+     "computed_mid": -171.1524499836271,
+     "computed_rad": 2.22593636323154e-06,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "He+(1S)",
+     "table5": "-171.152",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -6.167496039078589,
+     "computed_rad": 6.742296841366624e-05,
+     "distance_units": 0.0,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3S",
+     "table5": "-6.168(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 2.285028514205894,
+     "computed_rad": 0.00012994052303838544,
+     "distance_units": 4.8985736828555,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3P",
+     "table5": "2.280(1)",
+     "verdict": "DIFFERS"
+    }
+   ]
+  },
+  "S3: beta negative, 1/pi restored, all spin-dependent rows twice": {
+   "choices": {
+    "beta": -1,
+    "se": "all spin-dependent rows twice",
+    "vp_pi": true
+   },
+   "counts": {
+    "differs": 0,
+    "last-digit": 5,
+    "match": 21
+   },
+   "entries": [
+    {
+     "computed_mid": -804.3055,
+     "computed_rad": 0.00015000000075815478,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3S",
+     "table5": "-804.306(5)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -767.8284,
+     "computed_rad": 0.0006000000030326191,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "2^3P",
+     "table5": "-767.828(10)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -785.1071344493673,
+     "computed_rad": 1.0469044020577911e-07,
+     "distance_units": 0.0,
+     "row": "E_L",
+     "state": "He+(1S)",
+     "table5": "-785.107",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -379.06097142844555,
+     "computed_rad": 0.00029885135427321075,
+     "distance_units": 0.0,
+     "row": "E_SE",
+     "state": "2^3S",
+     "table5": "-379.061",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -359.25745218198955,
+     "computed_rad": 0.00030576031804230297,
+     "distance_units": 0.0,
+     "row": "E_SE",
+     "state": "2^3P",
+     "table5": "-359.257",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -367.5535122084534,
+     "computed_rad": 9.566513456404913e-09,
+     "distance_units": 0.0,
+     "row": "E_SE",
+     "state": "He+(1S)",
+     "table5": "-367.554",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -36.0948172479101,
+     "computed_rad": 5.0134025428860696e-06,
+     "distance_units": 0.81223450756,
+     "row": "E_VP",
+     "state": "2^3S",
+     "table5": "-36.094",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -34.38131280240561,
+     "computed_rad": 5.0720571636020395e-06,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "2^3P",
+     "table5": "-34.381",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -34.71600396030449,
+     "computed_rad": 1.9822301298207806e-11,
+     "distance_units": 0.0,
+     "row": "E_VP",
+     "state": "He+(1S)",
+     "table5": "-34.716",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -72.47165784433997,
+     "computed_rad": 1.899520779602426e-05,
+     "distance_units": 0.63884913218,
+     "row": "E_rad2",
+     "state": "2^3S",
+     "table5": "-72.471",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -69.09635024957933,
+     "computed_rad": 1.821223617071155e-05,
+     "distance_units": 0.0,
+     "row": "E_rad2",
+     "state": "2^3P",
+     "table5": "-69.096",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -69.88558122186433,
+     "computed_rad": 1.621138954988055e-05,
+     "distance_units": 0.56501047478,
+     "row": "E_rad2",
+     "state": "He+(1S)",
+     "table5": "-69.885",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.2234145124572692,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3S",
+     "table5": "0.223",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.21300916610385112,
+     "computed_rad": 6.73256872474326e-09,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "2^3P",
+     "table5": "0.213",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 0.2154421952097666,
+     "computed_rad": 1.4049933019739573e-68,
+     "distance_units": 0.0,
+     "row": "E_rad3",
+     "state": "He+(1S)",
+     "table5": "0.215",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -10.639130260723174,
+     "computed_rad": 7.001731489708618e-06,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "2^3S",
+     "table5": "-10.639",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -9.950857402690536,
+     "computed_rad": 1.0984214299014639e-05,
+     "distance_units": 0.846418476237,
+     "row": "E_exch",
+     "state": "2^3P",
+     "table5": "-9.950",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": 0.0,
+     "computed_rad": 0.0,
+     "distance_units": 0.0,
+     "row": "E_exch",
+     "state": "He+(1S)",
+     "table5": "0.000",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -1302.3486622689616,
+     "computed_rad": 0.00047986843219405273,
+     "distance_units": 0.0,
+     "row": "E7",
+     "state": "2^3S",
+     "table5": "-1302.348(5)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -1240.3013634705612,
+     "computed_rad": 0.0009400355675097671,
+     "distance_units": 0.0,
+     "row": "E7",
+     "state": "2^3P",
+     "table5": "-1240.301(10)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -1257.0467896447797,
+     "computed_rad": 1.632566642228994e-05,
+     "distance_units": 0.7733191133,
+     "row": "E7",
+     "state": "He+(1S)",
+     "table5": "-1257.046",
+     "verdict": "last-digit"
+    },
+    {
+     "computed_mid": -177.32049921802826,
+     "computed_rad": 6.533943599151826e-05,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "2^3S",
+     "table5": "-177.320(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -168.87248654921322,
+     "computed_rad": 0.00012799306205124594,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "2^3P",
+     "table5": "-168.872(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -171.1524499836271,
+     "computed_rad": 2.22593636323154e-06,
+     "distance_units": 0.0,
+     "row": "E7_MHz",
+     "state": "He+(1S)",
+     "table5": "-171.152",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": -6.16804923440116,
+     "computed_rad": 6.755912249900575e-05,
+     "distance_units": 0.0,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3S",
+     "table5": "-6.168(1)",
+     "verdict": "match"
+    },
+    {
+     "computed_mid": 2.2799634344138835,
+     "computed_rad": 0.0001302128316638118,
+     "distance_units": 0.0,
+     "row": "HeMinusHeplus_MHz",
+     "state": "2^3P",
+     "table5": "2.280(1)",
+     "verdict": "match"
+    }
+   ]
+  }
+ },
+ "states": {}
+}
