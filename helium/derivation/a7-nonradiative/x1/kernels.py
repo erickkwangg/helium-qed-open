@@ -37,7 +37,9 @@ import sympy as sp
 K = sp.Symbol("K", positive=True)  # |k|, the photon momentum
 d = sp.Symbol("d", positive=True)  # number of space dimensions, d = 3 - 2 eps
 
-BASIS = ("P1", "P2", "Q", "s", "n", "e1", "e2")
+# "k1" is the first photon's momentum in the two-photon (seagull) terms of step 3 (middle_e4.py);
+# adding it leaves every scalar-product symbol of steps 1 and 2 unchanged.
+BASIS = ("P1", "P2", "Q", "s", "n", "k1", "e1", "e2")
 
 
 class Vec:
@@ -209,6 +211,34 @@ def polarization_sum(expr):
             y = _other(s2, "e2")
             out += c * (dot_symbol(x, y) - dot_symbol("n", x) * dot_symbol("n", y))
     # check bilinearity: nothing left without e1 or e2
+    rest = expr.subs({s: 0 for s in e1s})
+    assert sp.expand(rest) == 0, "terms without e1"
+    return sp.expand(out)
+
+
+def polarization_sum_two(expr, k1, k2, K1, K2):
+    """Two transverse photons joined at a seagull: replace e1^n e2^m by
+    [dperp(k1) dperp(k2)]^{nm} = delta^{nm} - k1^n k1^m/K1^2 - k2^n k2^m/K2^2
+                                  + k1^n (k1.k2) k2^m/(K1^2 K2^2)
+    (sum over the polarizations of photon 1 (e1) and photon 2 (e2), with e1.e2 at the seagull).
+    k1, k2 are Vec objects, K1, K2 their magnitudes (symbols). expr must be bilinear in e1, e2."""
+    e1s = [s for (a, b), s in _DOT.items() if "e1" in (a, b) and "e2" not in (a, b)]
+    e2s = [s for (a, b), s in _DOT.items() if "e2" in (a, b) and "e1" not in (a, b)]
+    if ("e1", "e2") in _DOT:
+        raise ValueError("e1.e2 should not appear before the polarization sum")
+    expr = sp.expand(expr)
+    k1k2 = dot(k1, k2)
+    out = sp.Integer(0)
+    for s1 in e1s:
+        for s2 in e2s:
+            c = expr.coeff(s1, 1).coeff(s2, 1)
+            if c == 0:
+                continue
+            x = vec(_other(s1, "e1"))
+            y = vec(_other(s2, "e2"))
+            t = (dot(x, y) - dot(x, k1) * dot(k1, y) / K1**2 - dot(x, k2) * dot(k2, y) / K2**2
+                 + dot(x, k1) * k1k2 * dot(k2, y) / (K1**2 * K2**2))
+            out += c * t
     rest = expr.subs({s: 0 for s in e1s})
     assert sp.expand(rest) == 0, "terms without e1"
     return sp.expand(out)

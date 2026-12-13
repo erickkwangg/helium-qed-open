@@ -1,0 +1,45 @@
+Task X1, step 3: three-body part of the single-seagull retardation E_4 (exploratory, D-001)
+Derived from the three time-ordered diagrams (module docstring); PYP20 = arXiv:2004.12728v2,
+used for comparison only. Structures b1, b2, b3 as in low_energy_output.txt; units alpha^3/m^3.
+
+1. The six first-order terms coefficient * <X (H-E) Y>, nuclear (VN2) part, after the
+   polarization sum, dropping P-linear terms and tensor reduction (scalar integrands):
+   (b)i: a(H-E)Sb: nonzero, equal to the common integrand I below
+   (b)ii: aS(H-E)b: nonzero, equal to the common integrand I below
+   (c)i: a(H-E)bS: nonzero, equal to the common integrand I below
+   (c)ii: ab(H-E)S: zero
+   (a)i: S(H-E)ab: zero
+   (a)ii: Sa(H-E)b: nonzero, equal to the common integrand I below
+   I[s.s] = -(K1**6 - K1**4*K2**2 - K1**4*Q.Q - K1**2*K2**4 + 8*K1**2*K2**2*Q.Q*d - 14*K1**2*K2**2*Q.Q - K1**2*Q.Q**2 + K2**6 - K2**4*Q.Q - K2**2*Q.Q**2 + Q.Q**3)/(16*K1**2*K2**2*Q.Q*(d - 1))
+   I[(s.q)^2] = (K1**6*d - K1**4*K2**2*d - 3*K1**4*Q.Q*d + 2*K1**4*Q.Q - K1**2*K2**4*d + 6*K1**2*K2**2*Q.Q*d - 12*K1**2*K2**2*Q.Q + 3*K1**2*Q.Q**2*d - 4*K1**2*Q.Q**2 + K2**6*d - 3*K2**4*Q.Q*d + 2*K2**4*Q.Q + 3*K2**2*Q.Q**2*d - 4*K2**2*Q.Q**2 - Q.Q**3*d + 2*Q.Q**3)/(16*K1**2*K2**2*Q.Q**2*(d - 1))
+   I[s.q] = -(K1**2 + K2**2 - Q.Q)*(K1**2 - 2*K1*K2 + K2**2 - Q.Q)*(K1**2 + 2*K1*K2 + K2**2 - Q.Q)/(16*K1**2*K2**2*Q.Q)
+   sum of the six terms = -C_s/(4 K1 K2) * I with C_s = 1/(K1^2 K2) + 1/(K1 K2^2)
+   + (1/K1^2 + 1/K2^2)/(K1+K2): True
+
+2. Checks of the integrand (differences after symmetrizing in K1 <-> K2; 0 = identical):
+   s.s: <X[H,Y]> vs <[X,H]Y>: 0; vs PYP20 form (E4), lines 858-873: 0;
+        vs PYP20 reduced E_4,3, lines 954-961: 0
+   (s.q)^2: <X[H,Y]> vs <[X,H]Y>: 0; vs PYP20 form (E4), lines 858-873: 0;
+        vs PYP20 reduced E_4,3, lines 954-961: 0
+   s.q: <X[H,Y]> vs <[X,H]Y>: 0; vs PYP20 form (E4), lines 858-873: 0;
+        vs PYP20 reduced E_4,3, lines 954-961: (K1**2 + K2**2 - Q.Q)*(K1**2 + K1*K2 + K2**2)*(K1**2 - 2*K1*K2 + K2**2 - Q.Q)*(K1**2 + 2*K1*K2 + K2**2 - Q.Q)/(32*K1**5*K2**5*Q.Q*(K1 + K2))
+   1: <X[H,Y]> vs <[X,H]Y>: 0; vs PYP20 form (E4), lines 858-873: 0;
+        vs PYP20 reduced E_4,3, lines 954-961: 0
+
+3. b1, b2: the derived integrand is identical to PYP20's reduced E_4,3 integrand (section 2),
+   so its integrals are those computed exactly in seagull_integrals.py:
+   b1 = -8*lnq/3 - 8*log(2)/15 + 4/15 + 4/(3*eps)
+        PYP20 H_4,3 (lines 966-970): -8*lnq/3 - 8*log(2)/15 + 4/15 + 4/(3*eps); difference 0
+   b2 = 8*lnq/3 - 12/5 + 32*log(2)/15 - 4/(3*eps)
+        PYP20 H_4,3 (lines 966-970): 8*lnq/3 - 12/5 + 32*log(2)/15 - 4/(3*eps); difference 0
+   contact combination b1 + b2/3 = -16*lnq/9 - 8/15 + 8*log(2)/45 + 8/(9*eps)
+   its 1/eps pole: 8/9 (steps 1-2 require +8/9: True)
+
+4. b3 (one derivative of V_N; not part of the target): the s.q integrand, |q| = 1:
+   F = (K1 - K2 - 1)*(K1 - K2 + 1)*(K1 + K2 - 1)*(K1 + K2 + 1)*(K1**2 + K2**2 - 1)*(K1**2 + K1*K2 + K2**2)/(32*K1**5*K2**5*(K1 + K2))
+   leading power at K1 -> 0: K1^-2; symmetric in K1 <-> K2 (so the same at K2 -> 0): True;
+   at K1 -> oo: K1^-5. Finite in d = 3 (needs > -3 and > 3): True
+   int d^3k1/(2pi)^3 F = (-4 + log(8))/(30*pi**2) = -0.0064864418750434152183
+   quadrature (mpmath, elliptic coordinates, 15 digits): -0.00648644187504342
+   b3 = 16 pi^2 * that = -32/15 + 8*log(2)/5 = -1.02429784443742   (no pole, no ln q)
+   PYP20 H_4,3 (lines 966-970) shows no b3 term (0).

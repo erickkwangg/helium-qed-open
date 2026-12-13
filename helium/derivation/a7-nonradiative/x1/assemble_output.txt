@@ -1,0 +1,35 @@
+Task X1, step 4: assembly of the three-body contact term (exploratory, D-001)
+Units alpha^3/m^3; lnA = ln[alpha^-2], ln2lam = ln(2 lambda), lnq = ln q.
+
+H_L (step 1):
+  b1: 32*ln2lam/15 - 32*lnA/15 - 316/225 - 16/(15*eps)
+  b2: -8*ln2lam/15 + 8*lnA/15 + 64/225 + 4/(15*eps)
+  b3: 28*ln2lam/15 - 28*lnA/15 - 254/225 - 14/(15*eps)
+H_1 (step 2):
+  b1: 8*lnq/15 - 4/5 + 8*log(2)/15 - 4/(15*eps)
+  b2: -32*lnq/15 - 32*log(2)/15 + 16/15 + 16/(15*eps)
+  b3: -28*lnq/15 - 28*log(2)/15 - 2/15 + 14/(15*eps)
+H_4 (step 3):
+  b1: -8*lnq/3 - 8*log(2)/15 + 4/15 + 4/(3*eps)
+  b2: 8*lnq/3 - 12/5 + 32*log(2)/15 - 4/(3*eps)
+  b3: -32/15 + 8*log(2)/5
+
+Sum of the three parts:
+  b1: 32*ln2lam/15 - 32*lnA/15 - 32*lnq/15 - 436/225   (1/eps pole: 0)
+      PYP20 total (lines 1730-1733): 32*ln2lam/15 - 32*lnA/15 - 32*lnq/15 - 436/225; difference 0
+  b2: -8*ln2lam/15 + 8*lnA/15 + 8*lnq/15 - 236/225   (1/eps pole: 0)
+      PYP20 total (lines 1730-1733): -8*ln2lam/15 + 8*lnA/15 + 8*lnq/15 - 236/225; difference 0
+  b3 (partial: the Schrodinger-equation rewrite of PYP20 lines 1699-1713, which also
+      feeds b3, is not derived here): 28*ln2lam/15 - 28*lnA/15 - 28*lnq/15 - 764/225 - 4*log(2)/15
+      PYP20 total b3 (lines 1726-1729), for reference: 8*ln2lam/15 - 8*lnA/15 - 8*lnq/15 - 8*log(2)/5 + 26/225
+
+Contact combination c(q) = b1 + b2/3 = 88*ln2lam/45 - 88*lnA/45 - 88*lnq/45 - 1544/675
+  1/eps pole: 0  (cancels: True)
+  c(q) = A + B ln q with A = 88*ln2lam/45 - 88*lnA/45 - 1544/675, B = -88/45
+
+Fourier transforms (d = 3): 1/q^2 -> 1/(4*pi*r);  ln q/q^2 -> (-lnr - EulerGamma)/(4*pi*r)
+Coordinate space (natural units): (alpha^3/m^3) Z delta^3(r2)/r * [88*ln2lam/45 - 88*lnA/45 + 88*lnr/45 - 1544/675 + 88*EulerGamma/45]
+Atomic units (alpha^7 m pulled out): Z delta^3(r2)/r * [88*ln2lam/45 + 88*lnalpha/45 + 88*lnr/45 - 1544/675 + 88*EulerGamma/45]
+  = 88/45 * Z delta^3(r2)/r * (-193/165 + ln(2 lambda) + ln alpha + gamma + ln r)   [remainder 0]
+PYP20 eq:H7exch (lines 1937-1939): 88/45 * Z delta^3(r1)/r * (-193/165 + ln(2 lambda) + ln alpha + gamma + ln r) + (1<->2)
+  coefficient difference: 0; constant difference: 0
