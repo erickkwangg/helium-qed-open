@@ -3,10 +3,12 @@
 Scheme 2: everything in d = 3, with a sharp cutoff mu on the transverse-photon momentum between
 the low-energy region (Lambda < |k| < mu) and the middle-energy region (|k| > mu), instead of
 dimensional regularization (scheme 1, steps 1-4). Nothing below uses d = 3 - 2 eps, the
-(4 pi)^eps Gamma(1 + eps) normalization, the massless one-loop Gamma-function formula, the
-d-dimensional tensor reduction or any eps x 1/eps term: the integrands derived in steps 1-3 are
-taken at d = 3 (polarization sum delta - n n, d = 3 angular average and tensor reduction) and
-integrated directly over the cut regions.
+(4 pi)^eps Gamma(1 + eps) normalization, the massless one-loop Gamma-function formula or any
+eps x 1/eps term: the integrands derived in steps 1-3 are taken at d = 3 (polarization sum
+delta - n n; angular average and tensor reduction at d = 3, where H_4's integrand and the
+low-energy kernels come from the general-d formulas of middle_e4.tensor_reduce and
+kernels.angular_average evaluated at d = 3, which are the d = 3 formulas) and integrated directly
+over the cut regions.
 
 Why the totals must agree: both schemes compute the same quantity, the integral over |k| > Lambda
 of the full d = 3 integrand, split into regions. Scheme 1 regulates the region boundary
@@ -38,7 +40,7 @@ integral of h minus its singular terms, computed by mpmath quadrature at two wor
 is then identified by an integer-relation search (PSLQ) in the basis {1, ln 2} and checked to the
 working precision.
 
-Run: python3 cutoff_scheme.py  (about 1 minute) -> cutoff_scheme_output.txt
+Run: python3 cutoff_scheme.py  (about 35-60 seconds) -> cutoff_scheme_output.txt
 """
 
 import pathlib
@@ -165,6 +167,8 @@ def laurent_at_zero(h0):
     singular, and no ln K1, appears)."""
     ser = sp.expand(sp.series(h0, K1, 0, 1).removeO())
     assert not ser.has(sp.log(K1)), ser
+    powers = {sp.Poly(sp.expand(t * K1**12), K1).degree() - 12 for t in sp.Add.make_args(ser) if t != 0}
+    assert not powers or min(powers) >= -5, powers  # anything more singular would be missed below
     coeffs = {n: sp.nsimplify(sp.simplify(ser.coeff(K1, n))) for n in (-5, -4, -3, -2, -1)}
     assert coeffs[-5] == 0 and coeffs[-4] == 0, coeffs
     return coeffs
@@ -184,7 +188,7 @@ def finite_constant(branches, sing, dps, guard=120, delta=sp.Rational(1, 32), ta
     the integrand evaluated at dps + guard digits; the middle intervals use tanh-sinh (which
     handles the integrable ln|1 - K1| endpoint of H_1) at dps + guard/2 digits."""
     mp.mp.dps = dps
-    hm3, hm2, hm1 = (_mpq(sing[n]) for n in (-3, -2, -1))
+    hm3, hm2, hm1 = (_mpq(sing[n]) for n in (-3, -2, -1))  # base precision: boundary terms only
     a0, b0, h0 = branches[0]
     b0m, dm = _mpq(b0), _mpq(delta)
 
@@ -197,7 +201,11 @@ def finite_constant(branches, sing, dps, guard=120, delta=sp.Rational(1, 32), ta
     f0 = sp.lambdify(K1, h0, "mpmath")
 
     def reg(k):
-        return f0(k) - hm3 / k**3 - hm2 / k**2 - hm1 / k
+        # the subtraction runs at the raised working precision of lift(), with the exact rational
+        # pole coefficients converted there (converting them at base precision and dividing by
+        # k^3 near k = 0 would magnify their rounding error)
+        c3, c2, c1 = (_mpq(sing[n]) for n in (-3, -2, -1))
+        return f0(k) - c3 / k**3 - c2 / k**2 - c1 / k
     val = mp.quad(lift(reg, guard), [0, dm / 2, dm], method="gauss-legendre")
     val += mp.quad(lift(reg, guard // 2), [dm, b0m / 2, b0m])
     val += -hm3 / (2 * b0m**2) - hm2 / b0m + hm1 * mp.log(b0m)
@@ -281,8 +289,10 @@ def _run(path=None):
     out("Task X1, step 5: scheme 2 (d = 3, sharp photon-momentum cutoff mu between regions)")
     out("Exploratory (D-001). Units alpha^3/m^3; structures b1, b2, b3 as in low_energy_output.txt;")
     out("lnA = ln[alpha^-2], Lambda = m alpha^2 lambda (m = 1). Middle-energy parts: A ln(q/mu) + B.")
-    out("A and every rational number below are exact; B is a quadrature (two precisions), then its")
-    out("closed form is identified by PSLQ in the basis {1, ln 2} (residual shown).")
+    out("Exact: A, the low-energy kernels, the ln mu and ln q coefficients, scheme 1's values and the")
+    out("per-part predictions of section 5. B is a quadrature (two precisions); its closed form is an")
+    out("identification by PSLQ in the basis {1, ln 2}, checked to the residual shown. 'closed forms 0'")
+    out("and 'difference 0' compare these identified forms; 'numerical' compares the quadrature itself.")
     out("")
     hp = 60
     low = low_energy_d3()
