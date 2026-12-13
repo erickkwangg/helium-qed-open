@@ -1,10 +1,10 @@
 # C1 — Divergence bookkeeping across the parts of E⁽⁷⁾ (part 1 of 2)
 
-Task C1 in [../../TASKS.md](../../TASKS.md) (`setup`), following A2 section 7, row C1. Lead run, 2026-12-13, claude-opus-5-5 (effort max), GitHub Actions. **Status: in progress.** This part covers every cutoff (λ) divergence, the 1/ε poles of E_L's asymptotic coefficients, and the explicit 1/ε poles of E_SE's three photon-momentum regions. The implicit poles of E_SE's d-dimensional operators and the two-body 1/ε terms inside E_exch (PYP20) are left for the next run (section 6).
+Task C1 in [../../TASKS.md](../../TASKS.md) (`setup`), following A2 section 7, row C1. Lead run, 2026-12-13, claude-opus-5-5 (effort max), GitHub Actions. **Status: in progress.** This part covers every cutoff (λ) divergence, the 1/ε poles of E_L's asymptotic coefficients, and the explicit 1/ε poles of the three photon-momentum regions of both E_SE (PYP21r) and E_exch (PYP20). The implicit poles, hidden in d-dimensional operators, are left for the next run (section 6).
 
 **What this is.** A bookkeeping check of published formulas, in exact computer algebra (SymPy). Each paper builds its part of E⁽⁷⁾ as a remainder after dropping terms that diverge with the photon-momentum cutoff Λ = mα²λ or with the dimensional regulator ε (d = 3 − 2ε). The dropped terms must cancel between the parts. This check transcribes them from the three source papers and checks that they cancel. **It compares no finite value of E⁽⁷⁾ with any published number.** Every coefficient checked multiplies ln λ, ln²λ, a power of λ or 1/ε.
 
-Script: [c1_lambda.py](c1_lambda.py). Output: [c1_lambda_output.txt](c1_lambda_output.txt). Tests: `tests/test_c1_lambda.py` (11 tests; one of them, the provenance test, runs only when the LaTeX sources are on disk). Runtime: about 5 seconds.
+Script: [c1_lambda.py](c1_lambda.py). Output: [c1_lambda_output.txt](c1_lambda_output.txt). Tests: `tests/test_c1_lambda.py` (12 tests; one of them, the provenance test, runs only when the LaTeX sources are on disk). Runtime: about 5 seconds.
 
 ```
 python helium/checks/c1/c1_lambda.py --sources DIR > helium/checks/c1/c1_lambda_output.txt
@@ -20,7 +20,7 @@ C1_SOURCES=DIR python -m pytest tests/test_c1_lambda.py
 | PYP21r (E_SE, E_VP) | 2012.00503v2 | `hela7rad_corrected2.tex` | `8d76171048e39e2f…` | `818a6e37…59d4` |
 | PYP21 (assembly, He⁺) | 2103.01037v2 | `hea7lamb_v2.tex` | `baae273ad400cb3a…` | `df23ca82…f49e` |
 
-The full hashes are in the output file. **Provenance:** every transcribed formula is tied to its source line by a `cite(source, line, fragment)` entry. With `--sources`, the script checks that each cited line contains its LaTeX fragment: 108 of 108 found.
+The full hashes are in the output file. **Provenance:** every transcribed formula is tied to its source line by a `cite(source, line, fragment)` entry. With `--sources`, the script checks that each cited line contains its LaTeX fragment: 144 of 144 found.
 
 ## 1. Conventions
 
@@ -52,7 +52,7 @@ The full hashes are in the output file. **Provenance:** every transcribed formul
 | 11 | 1/ε in D₃ (E_L3) | D₃ᴸ (line 1070), equal to D₃ₐᴸ (line 953), since the T_m terms of D₃ᵦᴸ are finite: −4 Z³πδ(r_a)/ε | D₃ᴴ (lines 1092–1094): +8/3 | **Not as printed: −4/3 Z³πδ(r_a)/ε per electron is left over.** The leftover is a pure electron–nucleus δ, Z³δ³(r_a). It is traced to the printed D₃ᴴ (finding F1): with D₃ᴴ multiplied by 3/2, the poles cancel exactly, C₃ = −2 × (high-energy pole) holds as for D₁ and D₂, and the δ coefficient of YPP18's printed final D₃ (line 1115) is reproduced exactly. With D₃ᴴ as printed, the final D₃'s δ coefficient differs from that of D₃ᴸ + D₃ᴴ by −73/90 + (2/3) ln 2, in units of 4πZ³δ³(r_a) ([2]) |
 | 12 | E_VP | — | — | **No cutoff terms**: PYP21r's vacuum-polarization sections (lines 2041–2330) contain no λ or Λ (checked by the script). VP has no low-energy photon region. Its 1/ε terms are part of section 6 |
 | 13 | 1/ε inside E_SE: E_sec + E_L^Λ + E_M + E_H | Explicit poles: E_L^Λ through ln Λ_ε in LEtot2 (lines 1050–1075; ln Λ_ε = 1/ε + …, line 432); E_M, eq. `EM` (line 1204); E_H, eq. `EH` (lines 1736–1760). Implicit poles: d-dimensional operators such as [Z²/r₁⁴]_ε, into which PYP21r moves the second-order singularities (lines 527–545) | Among the three regions; PYP21r says all cancel (line 1780) | **Explicit poles: exact**, for all 10 structures ([10]: e.g. the q term −4/3 + 2/3 + 2/3, in units of π/ε). **Implicit poles: not yet checked** (section 6). Judgment, from reading: they sit in pure electron–nucleus δ terms, as for [Z³/r₁³]_ε in YPP18 |
-| 14 | 1/ε inside E_exch: E_L^Λ + E_M + E_H | PYP20, Table I diagrams | PYP20 lines 192–194, 1699–1713 | **Three-body b1 and b2 checked in X1** (every 1/ε pole cancels; claim P-011, exploratory). b3 only in part: X1 derived its H_L, H_1 and H_4 pieces (TASKS.md X1 notes; P-012). The two-body part: **not yet checked** (section 6) |
+| 14 | 1/ε inside E_exch: E_L^Λ + E_M + E_H | Explicit poles: H_L through ln Λ_ε (PYP20 lines 430–446; ln Λ_ε at line 343); H_M = H_M^2ph (eq. `2phM`, lines 1533–1545) + H_M^3ph (lines 1547–1555); H_H (lines 1689–1694; "no three-photon high-energy part", line 1696). Implicit poles: d-dimensional operators such as [Z/r₂]_ε in the nuclear terms | Among the three regions | **Explicit poles: exact**, for all 10 structures: 6 two-body, the q term and the nuclear b1, b2, b3 ([11]). Example: σ₁·σ₂q² gives −1/9 − 1/24 + 11/72 = 0. This needs H_M^3ph read as the sum of its pieces H_1 and H_4,3, which fixes two print slips (finding F5). X1 also derived the b1 and b2 poles independently (claim P-011, exploratory). **Implicit poles: not yet checked** (section 6) |
 
 ### Table B: ln λ coefficient of each operator, by part
 
@@ -93,10 +93,14 @@ No term of any part falls outside the table (checked by the script).
 - **F2. PYP21r prints T with r₁³ where r₁⁵ is needed** (lines 2657 and 2685: (δⁱʲr₁² − 3r₁ⁱr₁ʲ)/r₁³ · rⁱrʲ/r³). As printed, that term has two fewer powers of inverse length than every other operator in the same bracket. The Fourier transform of E_exch's b1/b2 structure (section 1) and YPP18's D₂ and D₃ (lines 843–844, 1110–1111) give the r₁⁵ form, and only with it does E^λ + E_Bethe^λ cancel. A typo, with no effect on any number.
 - **F3. The ln λ coefficient of E_exch's main operator is fixed by the cancellation, not its constant.** E_exch supplies exactly (88/45) Z δ³(r₁)/r₂ ln λ (Table B), which E_L and E_SE require. This is the ln(2λ) coefficient of PYP20's `eq:H7exch` term (88/45) Z δ³(r₁)/r (−193/165 + ln(2λ) + …), which X1 re-derived. The λ cancellation therefore protects 88/45 but says nothing about −193/165, as A2 noted (rows X6, X11).
 - **F4. Description slip** (PYP21 line 191): the dropped terms are listed as "∼λ², λ, ln λ, and ln²λ", while YPP18's subtraction (row 5) also drops λ³ (G₃) and √λ (B_i). No formula is affected.
+- **F5. Two print slips in PYP20's middle-energy totals.**
+  - (a) Eq. `2phM` (line 1534) has the prefactor α²/m³. The same structures have α²/m⁴ in H_L, H_H, the scattering-amplitude form of the same H_M (line 1668) and the total (line 1714).
+  - (b) H_M^3ph (lines 1547–1555) prints its q term without π and its nuclear terms without "+(1↔2)". Its pole coefficients are exactly the sums of those of H_1 (lines 672–680) and H_4,3 (lines 965–972) ([11]). Both of those carry π on the q term and "+(1↔2)" on the nuclear terms. Read that way, every explicit pole of E_exch cancels. Read as printed, the poles leave (3/5)(π − 1)·q/ε plus half of H_L's nuclear poles.
+  - **Interpretation:** typos in intermediate formulas. The momentum-space total (lines 1714–1736) is written with α²/m⁴, π and "+(1↔2)", and X1 rebuilt its b1 and b2 coefficients from the diagrams (P-011). So the slips look confined to the intermediate print. This check compares no finite part.
 
 ## 4. What this check establishes, and what it cannot see
 
-- **Establishes.** The three parts are joined with one cutoff normalization (Λ = mα²λ) and one consistent set of ln λ coefficients. Every ln λ and ln²λ term cancels exactly, operator by operator. This is the class of error that PYP20's erratum fixed (the cutoff normalization), and A2 ranked C1 for it. Under the same transcriptions, a normalization mismatch such as Λ = m(Zα)²λ in one part would leave ln Z times the ln λ coefficients. The tests show that changing one transcribed coefficient leaves a remainder (`test_end_to_end_zero_and_sensitive`).
+- **Establishes.** The three parts are joined with one cutoff normalization (Λ = mα²λ) and one consistent set of ln λ coefficients. Every ln λ and ln²λ term cancels exactly, operator by operator. So does every explicit 1/ε pole of the three photon-momentum regions of E_SE and of E_exch. This is the class of error that PYP20's erratum fixed (the cutoff normalization), and A2 ranked C1 for it. Under the same transcriptions, a normalization mismatch such as Λ = m(Zα)²λ in one part would leave ln Z times the ln λ coefficients. The tests show that changing one transcribed coefficient leaves a remainder (`test_end_to_end_zero_and_sensitive`).
 - **Cannot see.**
   - Finite constants: the ln 2 from the different subtraction points (θ(k − 1) against ln(2λ)), −193/165, the 5/9 of Eseco:tot.
   - Any error that does not depend on λ or ε.
@@ -114,6 +118,6 @@ No term of any part falls outside the table (checked by the script).
 ## 6. Left for the next run (part 2)
 
 1. **Implicit 1/ε inside E_SE (row 13).** The explicit poles are done ([10]). Still open: the poles hidden in d-dimensional operators ([Z²/r₁⁴]_ε, [Z r₁/r₁³]_ε·[r/r³]_ε, δ^d terms), using PYP21r's appendix on singular operators (from line 2744). Also the second-order part's poles, written as I_ε − 1/(6ε) at lines 479–538 and moved into first-order operators at lines 527–545. Also the VP poles (line 2175 and the section from line 2041).
-2. **Two-body 1/ε inside E_exch (row 14).** PYP20's Table I diagrams, E_L^Λ + E_M + E_H, two-body structures (σ₁·σ₂q², (P₁ − P₂)², q², P₁·P₂, q). X1 already covers b1 and b2 (P-011) and the H_L, H_1 and H_4 pieces of b3; the rest of b3 (for instance the Schrödinger-equation rewrite) belongs here.
+2. **Implicit 1/ε inside E_exch (row 14).** The explicit poles are done ([11]). Still open: poles hidden in the d-dimensional nuclear operators ([Z/r₂]_ε). A further cross-check would rebuild H_M^2ph's poles from the individual H_i (lines 660–1525).
 3. **Hydrogenic ln λ (row 7).** Evaluate PYP21r's hydrogenic E_Bethe^λ (lines 2720–2731) on the 1S state, to reproduce eq. F2 (5/3 + (22/3) ln 2). This needs hydrogenic matrix elements, including the second-order term. If done, label it a hydrogen-theory check.
 4. **A2 extensions** (SE16, SE17, X10): list every place where an O(ε) factor meets a pole; make a table of which part holds each (operator, momentum region) pair; list the pieces set aside as "included in the second-order term".

@@ -95,23 +95,25 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
 ### C1 — Divergence bookkeeping across the parts of E⁽⁷⁾ `setup`
 - Status: in progress
 - Prerequisites: A2
-- Notes: **Run 1 (2026-12-13, lead, github-actions): part 1 done, part 2 open.** Files: `helium/checks/c1/REPORT.md` (14-row table, one row per divergent structure, plus Table B with the ln λ coefficient of each operator in each part), `c1_lambda.py` → `c1_lambda_output.txt` (exact SymPy, about 5 s), `tests/test_c1_lambda.py` (11 tests). Sources: arXiv LaTeX of YPP18 v3, PYP20 v2, PYP21r v2 and PYP21 v2, with the same e-print SHA-256 as A2. 108 `cite(source, line, fragment)` entries are checked against the files (`--sources DIR`, or `C1_SOURCES=DIR` for the test).
+- Notes: **Run 1 (2026-12-13, lead, github-actions): part 1 done, part 2 open.** Files: `helium/checks/c1/REPORT.md` (14-row table, one row per divergent structure, plus Table B with the ln λ coefficient of each operator in each part), `c1_lambda.py` → `c1_lambda_output.txt` (exact SymPy, about 5 s), `tests/test_c1_lambda.py` (12 tests). Sources: arXiv LaTeX of YPP18 v3, PYP20 v2, PYP21r v2 and PYP21 v2, with the same e-print SHA-256 as A2. 144 `cite(source, line, fragment)` entries are checked against the files (`--sources DIR`, or `C1_SOURCES=DIR` for the test).
   - **Done (exact):**
     - YPP18's subtraction bracket (λ³, λ², λ, √λ, ln²λ, ln λ) equals SymPy's integral of the asymptotic form.
     - ln²λ = −(1/π)Z³⟨π[δ³(r₁) + δ³(r₂)]⟩ from C₁, C₂, C₃. With Λ = α²λ it cancels F_H for He⁺ at every Z, and PYP21's own He⁺ E_SE + E_L is Λ-independent.
     - **ln λ cancels exactly, operator by operator** (20 operators, 2 momentum-space structures, nothing left over) in E_L (YPP18's final D₁, D₂, D₃) + E_SE (PYP21r LEtot2 and Eseco:tot) + E_exch (PYP20's momentum-space total). It needs the Schrödinger-equation rewrite, d = 3 Fourier transforms, the triplet rules ⟨q²⟩ = −2⟨pδp⟩ and ⟨(P₁ − P₂)²⟩ = 2⟨pδp⟩, and PYP21r's identity for Z²/r₁⁴, all done in the script. Every intermediate step of PYP21r's appendix `app:lambda` is reproduced from the primary sources. The pure-δ ln λ coefficient matches PYP21r line 2726.
     - 1/ε of D₁ and D₂ cancels.
     - The explicit 1/ε poles of E_SE's three regions cancel for all 10 structures: E_L^Λ through ln Λ_ε in LEtot2, E_M (eq. EM, line 1204), E_H (eq. EH, lines 1736–1760).
+    - The explicit 1/ε poles of E_exch's three regions cancel for all 10 structures (six two-body, q, nuclear b1, b2, b3): H_L (PYP20 lines 430–446), H_M^2ph + H_M^3ph (lines 1533–1555), H_H (lines 1689–1694). H_M^3ph must be read as the sum of H_1 and H_4,3 (F5).
     - E_VP has no cutoff terms.
   - **Findings:**
     - (F1) YPP18's printed D₃ᴴ (lines 1092–1094) leaves −(4/3)Z³πδ(r_a)/ε per electron. With a factor 3/2, the prefactor of eq. L3a, the poles cancel, C₃ = −2 × (high-energy pole) as for D₁ and D₂, and the printed final D₃ is reproduced exactly. So it is a typo in an intermediate formula, with no effect on the final D₃.
     - (F2) PYP21r lines 2657 and 2685 print r₁³ where r₁⁵ is needed (dimension; the Fourier transform and YPP18's D₂, D₃ give r₁⁵).
     - (F3) E_exch's (88/45) Zδ³(r₁)/r₂ ln λ is exactly what E_L and E_SE require. The λ cancellation protects 88/45, not −193/165.
     - (F4) PYP21 line 191 lists the dropped terms without λ³ and √λ.
+    - (F5) PYP20's H_M^3ph (lines 1547–1555) prints its q term without π and its nuclear terms without "+(1↔2)". Its poles equal those of H_1 + H_4,3 exactly, and both of those carry π and (1↔2). Eq. 2phM prints α²/m³ for α²/m⁴. These are print slips; no finite part was compared.
   - **Not checkable from the printed formulas:** the power-law terms on the high-energy side; PYP20 and PYP21r print none.
   - **Next run (part 2, REPORT section 6):**
     1. Implicit 1/ε inside E_SE: the poles hidden in d-dimensional operators ([Z²/r₁⁴]_ε and others; PYP21r appendix from line 2744), and the second-order part (I_ε − 1/(6ε), lines 479–545). Also the VP poles (line 2175).
-    2. Two-body 1/ε inside E_exch (PYP20 Table I). X1 covered b1 and b2 (P-011) and the H_L, H_1, H_4 pieces of b3.
+    2. Implicit 1/ε inside E_exch: poles hidden in d-dimensional nuclear operators ([Z/r₂]_ε). Optional cross-check: rebuild H_M^2ph's poles from the individual H_i (PYP20 lines 660–1525).
     3. Optionally, the hydrogenic E_Bethe^λ (PYP21r lines 2720–2731) evaluated on 1S to reproduce eq. F2.
     4. A2's SE16, SE17 and X10 lists.
   - Extend `c1_lambda.py`'s symbol basis or add `c1_eps.py`; reuse `cite()` and `to_coordinate()`. Claim P-016 (derived).

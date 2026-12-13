@@ -1,7 +1,7 @@
 C1 part 1: lambda and 1/eps bookkeeping (E_L of YPP18; E_SE of PYP21r; E_exch of PYP20)
 No finite value of E^(7) is computed or compared.  Exact SymPy arithmetic throughout.
 
-[provenance] 108 of 108 cited LaTeX fragments found on their cited lines
+[provenance] 144 of 144 cited LaTeX fragments found on their cited lines
    YPP18: ypp18/bethe_rel_v4.tex sha256 9c93d82693827812f745c5a27e3281fd07b9c165db6d60fdc0f92930cb63943c
    PYP20: pyp20/heliuma7v13.tex sha256 f3514c2ef866db06129fbbf2c95ac78ef1bb1693307a1df9c542c38fed294b04
    PYP21r: pyp21r/hela7rad_corrected2.tex sha256 818a6e37a35c5917e5b1de6cb6c4c75a13c01611925d6c368b3132b3509b59d4
@@ -62,6 +62,23 @@ No finite value of E^(7) is computed or compared.  Exact SymPy arithmetic throug
     [q^2]: low 8/15, middle 0, high -8/15
     [sigma1.sigma2 q^2]: low 1/9, middle 0, high -1/9
     sum of explicit poles: 0
+
+[11] 1/eps inside E_exch: explicit poles of H_L, H_M = H_M^2ph + H_M^3ph, H_H, PYP20
+    [(P1-P2)^2]: low -2/5, middle 7/30, high 1/6
+    [q^2]: low -8/15, middle 23/15, high -1
+    [P1.P2]: low -4/3, middle 7/3, high -1
+    [((P1-P2).q)^2/q^2]: low -2/3, middle 2/3, high 0
+    [(P1.q)(P2.q)/q^2]: low 0, middle 0, high 0
+    [sigma1.sigma2 q^2]: low -1/9, middle -1/24, high 11/72
+    [q]: low 3*pi/5, middle -3*pi/5, high 0
+    b1 [p2^i,[-Z/r2,p2^j]] d^ij/q^2: low -16/15, middle 16/15, high 0
+    b2 [p2^i,[-Z/r2,p2^j]] q^i q^j/q^4: low 4/15, middle -4/15, high 0
+    b3 [p2^j,-Z/r2] q^j/q^2: low -14/15, middle 14/15, high 0
+    sum of explicit poles: 0
+    as printed (H_M^3ph without pi on q, without (1<->2)): sum -8*[[p2^i,[-Z/r2,p2^j]] d^ij/q^2]/15 + 2*[[p2^i,[-Z/r2,p2^j]] q^i q^j/q^4]/15 - 7*[[p2^j,-Z/r2] q^j/q^2]/15 - 3*[q]/5 + 3*pi*[q]/5
+    H_1 + H_43 poles minus H_M^3ph poles (read with pi and (1<->2)): 0
+    scattering-amplitude H_M poles minus eq. 2phM poles: -2*[((P1-P2).q)^2/q^2]/3
+    prefactor of eq. 2phM as printed: alpha^2/m^3 (line 1534); H_L, H_H, the scattering-amplitude H_M: alpha^2/m^4
 
 [9] table: ln(lambda) coefficient per operator and part (pure electron-nucleus delta dropped)
     | operator | E_L (YPP18) | E_SE (PYP21r) | E_exch (PYP20) | Z^2/r1^4 identity | sum |

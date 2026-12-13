@@ -113,6 +113,9 @@ PmP2 = S("[(P1-P2)^2]")
 qabs = S("[q]")
 B12 = S("[[p1^i,[Z/r1,p1^j]](-4d^ij+q^i q^j/q^2)/q^2]")  # + (1<->2)
 B3 = S("[[p2^j,-Z/r2] q^j/q^2]")                          # + (1<->2), PYP20 form
+B1 = S("[[p2^i,[-Z/r2,p2^j]] d^ij/q^2]")                   # + (1<->2), PYP20 form
+B2 = S("[[p2^i,[-Z/r2,p2^j]] q^i q^j/q^4]")               # + (1<->2), PYP20 form
+P1qP2q = S("[(P1.q)(P2.q)/q^2]")
 
 Y1 = WZ2r12 - sp.Rational(1, 2) * p22Z2 - sp.Rational(1, 2) * p1Z2p1   # PYP21r line 641
 X1 = Z3r13 + Y1        # YPP18 lines 765-767: X1 = Z^2/r1^2 (E - V - p2^2/2) - p1 Z^2/r1^2 p1 / 2
@@ -506,6 +509,84 @@ def se_explicit_poles():
     return low, mid, sp.expand(high), sp.expand(low + mid + high)
 
 
+# --- 1/eps inside E_exch: explicit poles of PYP20's three photon-momentum regions ------------
+cite("PYP20", 433, r"\bigg[\delta^{ij}\bigg(-\frac{316}{225}-\frac{16}{15}\ln{\Lambda_\epsilon}\bigg)")
+cite("PYP20", 434, r"+\frac{q^i q^j}{q^2}\bigg(\frac{64}{225}+\frac{4}{15}\ln{\Lambda_\epsilon}\bigg)\bigg]\frac{1}{q^2}")
+cite("PYP20", 435, r"&&+\bigg(-\frac{254}{225}-\frac{14}{15}\ln{\Lambda_\epsilon}\bigg)")
+cite("PYP20", 439, r"\bigg(-\frac{14}{25}-\frac25\ln{\Lambda_\epsilon}\bigg)(\vec P_1-\vec P_2)^2")
+cite("PYP20", 440, r"&&+\bigg(-\frac{188}{225}-\frac{8}{15}\ln{\Lambda_\epsilon}\bigg)q^2")
+cite("PYP20", 441, r"+\bigg(-\frac{64}{45}-\frac43\ln{\Lambda_\epsilon}\bigg)\vec P_1\cdot\vec P_2")
+cite("PYP20", 443, r"&&+\bigg(-\frac{10}{9}-\frac23\ln{\Lambda_\epsilon}\bigg)")
+cite("PYP20", 445, r"+\sigma_1\cdot\sigma_2\bigg(-\frac{7}{27}-\frac19\ln{\Lambda_\epsilon}\bigg)\,q^2\bigg]")
+cite("PYP20", 446, r"&&+\pi\frac{\alpha^3}{m^3}\bigg(\frac{43}{75}+\frac35\ln{\Lambda_\epsilon}+\frac{6}{5}\ln2-\frac{6}{5}\ln q\bigg)q")
+cite("PYP20", 1534, r"H^{\rm 2ph}_M &=&\frac{\alpha^2}{m^3}\bigg\{")
+cite("PYP20", 1539, r"&&+\,\frac{1}{\epsilon}\biggl[")
+cite("PYP20", 1540, r"\frac{7}{30}(\vec{P}_1-\vec{P}_2)^2 + \frac73\vec{P}_1\cdot\vec{P}_2 + \frac{23}{15}q^2")
+cite("PYP20", 1541, r"+\frac23 \frac{\bigl((\vec{P}_1-\vec{P}_2)\cdot\vec{q}\,\bigr)^2}{q^2}\biggr]")
+cite("PYP20", 1544, r"-\frac{q^2}{24\epsilon} + \frac{q^2}{12}\ln q\biggr)\,\sigma_1\cdot\sigma_2\bigg\}")
+cite("PYP20", 1548, r"H_M^{\rm 3ph} &=&\frac{\alpha^3}{m^3}\bigg\{")
+cite("PYP20", 1549, r"\bigg(-\frac{14}{15}-\frac{3}{5\epsilon}-\frac{4}{15}\ln2+\frac{12}{5}\ln q\bigg)\,q")
+cite("PYP20", 1550, r"&&+\bigg[p_2^i,-\frac{Z}{r_2}\bigg]_\epsilon\,\bigg(-\frac{2}{15}+\frac{14}{15\epsilon}")
+cite("PYP20", 1553, r"\bigg(\delta^{ij}\bigg(-\frac{8}{15}+\frac{16}{15\epsilon}-\frac{32}{15}\ln q\bigg)")
+cite("PYP20", 1554, r"+\frac{q^i q^j}{q^2}\bigg(-\frac43-\frac{4}{15\epsilon}+\frac{8}{15}\ln q\bigg)\bigg)\frac{1}{q^2}\bigg\}")
+cite("PYP20", 673, r"\frac{\pi \alpha^3}{m^3}\bigg(-\frac{2}{5}+\frac{1}{15\epsilon}-\frac{4}{15}\ln q\bigg)\,q")
+cite("PYP20", 676, r"\,\bigg(-\frac{2}{15}+\frac{14}{15\epsilon}-\frac{28}{15}\ln2-\frac{28}{15}\ln q\bigg)\frac{q^j}{q^2}")
+cite("PYP20", 677, r"\bigg[\delta^{ij}\bigg(-\frac{4}{5}-\frac{4}{15\epsilon}+\frac{8}{15}\ln2+\frac{8}{15}\ln q\bigg)")
+cite("PYP20", 678, r"+\frac{q^i q^j}{q^2}\bigg(\frac{16}{15}+\frac{16}{15\epsilon}-\frac{32}{15}\ln2-\frac{32}{15}\ln q\bigg)\bigg]\frac{1}{q^2}")
+cite("PYP20", 679, r"&&+(1\leftrightarrow2)")
+cite("PYP20", 969, r"\bigg[\delta^{mn}\bigg(\frac{4}{15}+\frac{4}{3\epsilon}-\frac{8}{15}\ln2-\frac{8}{3}\ln q\bigg)")
+cite("PYP20", 970, r"+\frac{q^m q^n}{q^2}\bigg(-\frac{12}{5}-\frac{4}{3\epsilon}+\frac{32}{15}\ln2+\frac{8}{3}\ln q\bigg)\bigg]\frac{1}{q^2}")
+cite("PYP20", 971, r"\nonumber\\ &&+ (1\leftrightarrow2)\bigg\}+")
+cite("PYP20", 972, r"\pi\frac{\alpha^3}{m^3}\bigg(-\frac{8}{15}-\frac{2}{3\epsilon}-\frac{4}{15}\ln2+\frac83\ln q\bigg)\,q")
+cite("PYP20", 1668, r"H_M &=& \frac{\alpha^2}{m^4}\bigg\{\biggl(-\frac{7q^2}{36}-\frac{q^2}{24\epsilon}")
+cite("PYP20", 1671, r"&&+\biggl(-\frac{7}{15}(\vec{P}_1-\vec{P}_2)^2 - \frac{14}{3}\vec{P}_1\cdot\vec{P}_2 -\frac{46}{15}q^2")
+cite("PYP20", 1672, r"\biggr)\bigg(-\frac{1}{2\epsilon}+\ln q\bigg)\bigg\}")
+cite("PYP20", 1689, r"H_H &=&\frac{\alpha^2}{m^4}\bigg\{")
+cite("PYP20", 1691, r"+\frac{1}{\epsilon}\biggl[\frac{1}{6}(\vec{P}_1-\vec{P}_2)^2 - \vec{P}_1\cdot\vec{P}_2 -q^2\biggr]")
+cite("PYP20", 1693, r"\frac12\vec{P}_1\cdot\vec{P}_2 + \frac{7}{36}q^2 + \frac{11}{72\epsilon}q^2\biggr)\,\sigma_1\cdot\sigma_2\bigg\}")
+cite("PYP20", 1696, r"and there is no three-photon high-energy part.")
+cite("PYP20", 1680, r"contribution cannot be derived from the two-photon amplitude.")
+
+EXCH_STRUCTS = ((PmP2, "[(P1-P2)^2]"), (q2, "[q^2]"), (PP, "[P1.P2]"), (PmPq, "[((P1-P2).q)^2/q^2]"),
+                (P1qP2q, "[(P1.q)(P2.q)/q^2]"), (sq2, "[sigma1.sigma2 q^2]"), (qabs, "[q]"),
+                (B1, "b1 [p2^i,[-Z/r2,p2^j]] d^ij/q^2"), (B2, "b2 [p2^i,[-Z/r2,p2^j]] q^i q^j/q^4"),
+                (B3, "b3 [p2^j,-Z/r2] q^j/q^2"))
+
+
+def exch_explicit_poles(as_printed=False):
+    """Explicit 1/eps poles of PYP20's three photon-momentum regions of E_exch.  Units: two-body
+    terms alpha^2/m^4, nuclear (three-body) terms alpha^3/m^3, [q] terms with pi alpha^3/m^3 (so the
+    coefficient of qabs below includes the pi).  One symbol = the operator + (1<->2).
+    Low: H_L (lines 430-446) carries its cutoff and pole only through ln Lambda_eps = 1/eps + ...
+    (line 343), so its pole is its ln Lambda_eps coefficient.
+    Middle: H_M = H_M^2ph (eq. 2phM, lines 1533-1545) + H_M^3ph (lines 1547-1555).
+    High: H_H (lines 1689-1694); "there is no three-photon high-energy part" (line 1696).
+    As printed, H_M^3ph's q term has no pi and its nuclear terms have no '+(1<->2)' (for an
+    exchange-symmetric state, X alone = half the symbol); as_printed=True keeps both slips.
+    Returns (low, middle, high, sum)."""
+    low = (-R(2, 5) * PmP2 - R(8, 15) * q2 - R(4, 3) * PP - R(2, 3) * PmPq - R(1, 9) * sq2
+           + R(3, 5) * pi * qabs - R(16, 15) * B1 + R(4, 15) * B2 - R(14, 15) * B3)
+    two_ph = R(7, 30) * PmP2 + R(7, 3) * PP + R(23, 15) * q2 + R(2, 3) * PmPq - R(1, 24) * sq2
+    q_pi = 1 if as_printed else pi
+    nuc = R(1, 2) if as_printed else 1
+    three_ph = -R(3, 5) * q_pi * qabs + nuc * (R(14, 15) * B3 + R(16, 15) * B1 - R(4, 15) * B2)
+    mid = two_ph + three_ph
+    high = R(1, 6) * PmP2 - PP - q2 + R(11, 72) * sq2
+    return low, sp.expand(mid), high, sp.expand(low + mid + high)
+
+
+def exch_middle_pieces_poles():
+    """Poles of the three-photon pieces of PYP20's middle region as printed: H_1 (lines 672-680)
+    and H_{4,3} (lines 964-972), each with pi on its q term and '+(1<->2)' on its nuclear terms.
+    Their sum is H_M^3ph's pole part read with pi and (1<->2).  Also the scattering-amplitude form
+    of H_M (lines 1668-1673, prefactor alpha^2/m^4): its poles equal those of eq. 2phM except the
+    ((P1-P2).q)^2/q^2 term, which that form cannot give (lines 1675-1680)."""
+    h1 = R(1, 15) * pi * qabs + R(14, 15) * B3 - R(4, 15) * B1 + R(16, 15) * B2
+    h43 = R(4, 3) * B1 - R(4, 3) * B2 - R(2, 3) * pi * qabs
+    scat = R(-1, 24) * sq2 - R(1, 2) * (-R(7, 15) * PmP2 - R(14, 3) * PP - R(46, 15) * q2)
+    return sp.expand(h1 + h43), sp.expand(scat)
+
+
 def E_rad_lambda_from_sources():
     """ln(lambda) part of the radiative correction rebuilt from (a) PYP21r LEtot2 (lines
     1050-1072), the k > Lambda low-energy part, whose cutoff enters only through
@@ -788,6 +869,19 @@ def main(argv=None):
                       (qabs, "[q]"), (PP, "[P1.P2]"), (q2, "[q^2]"), (sq2, "[sigma1.sigma2 q^2]")):
         w(f"    {name}: low {sp.factor(lo.coeff(sym))}, middle {sp.factor(mi.coeff(sym))}, high {sp.factor(hi.coeff(sym))}")
     w(f"    sum of explicit poles: {tot}")
+    w("")
+    w("[11] 1/eps inside E_exch: explicit poles of H_L, H_M = H_M^2ph + H_M^3ph, H_H, PYP20")
+    lo, mi, hi, tot = exch_explicit_poles()
+    for sym, name in EXCH_STRUCTS:
+        w(f"    {name}: low {sp.factor(lo.coeff(sym))}, middle {sp.factor(mi.coeff(sym))}, high {sp.factor(hi.coeff(sym))}")
+    w(f"    sum of explicit poles: {tot}")
+    w(f"    as printed (H_M^3ph without pi on q, without (1<->2)): sum {exch_explicit_poles(as_printed=True)[3]}")
+    h3, scat = exch_middle_pieces_poles()
+    three_ph = sp.expand(exch_explicit_poles()[1] - (R(7, 30) * PmP2 + R(7, 3) * PP + R(23, 15) * q2
+                                                     + R(2, 3) * PmPq - R(1, 24) * sq2))
+    w(f"    H_1 + H_43 poles minus H_M^3ph poles (read with pi and (1<->2)): {sp.expand(h3 - three_ph)}")
+    w(f"    scattering-amplitude H_M poles minus eq. 2phM poles: {sp.expand(scat - (exch_explicit_poles()[1] - three_ph))}")
+    w("    prefactor of eq. 2phM as printed: alpha^2/m^3 (line 1534); H_L, H_H, the scattering-amplitude H_M: alpha^2/m^4")
     w("")
     w("[9] table: ln(lambda) coefficient per operator and part (pure electron-nucleus delta dropped)")
     w("    | operator | E_L (YPP18) | E_SE (PYP21r) | E_exch (PYP20) | Z^2/r1^4 identity | sum |")

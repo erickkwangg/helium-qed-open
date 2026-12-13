@@ -78,6 +78,25 @@ def test_se_explicit_poles_cancel():
         -R(4, 3) * sp.pi, R(2, 3) * sp.pi, R(2, 3) * sp.pi)
 
 
+def test_exch_explicit_poles_cancel():
+    low, mid, high, total = c1.exch_explicit_poles()
+    assert total == 0
+    # every structure that has a pole somewhere is cancelled, and each region contributes
+    for sym, _ in c1.EXCH_STRUCTS:
+        assert low.coeff(sym) + mid.coeff(sym) + high.coeff(sym) == 0
+    assert high.coeff(c1.sq2) == R(11, 72) and mid.coeff(c1.sq2) == -R(1, 24)
+    # as printed, H_M^3ph lacks pi on q and (1<->2) on the nuclear terms: a remainder is left
+    printed = c1.exch_explicit_poles(as_printed=True)[3]
+    assert printed.coeff(c1.qabs) == R(3, 5) * sp.pi - R(3, 5)
+    assert printed.coeff(c1.B1) == -R(8, 15) and printed.coeff(c1.B3) == -R(7, 15)
+    # H_1 + H_{4,3} (each with pi and (1<->2)) give H_M^3ph's poles; the scattering form of H_M
+    # differs from eq. 2phM only by the ((P1-P2).q)^2/q^2 term
+    h3, scat = c1.exch_middle_pieces_poles()
+    two_ph = mid - (R(-3, 5) * sp.pi * c1.qabs + R(14, 15) * c1.B3 + R(16, 15) * c1.B1 - R(4, 15) * c1.B2)
+    assert sp.expand(h3 - (mid - two_ph)) == 0
+    assert sp.expand(scat - two_ph) == -R(2, 3) * c1.PmPq
+
+
 def end_to_end(exch):
     full = c1.to_coordinate(c1.E_rad_lambda_from_sources() + exch) + c1.drop_pure_delta(c1.E_bethe_lambda_from_YPP18())
     return c1.drop_pure_delta(c1.apply_Z2r14_identity(full))
