@@ -6,7 +6,7 @@ two electrons (route A: kinetic momenta, free fields, V and A0) and on the whole
 electron (route B), with the series ending (ad_Chi^2(Pi) = 0, ad_Chi^3 = 0); that b = a_L - a_S is
 a null mode and H_null is block-triangular in the (beta, delta) variables; that each control fails
 (half the seagull, positive metric, omega != |k|, a single mode without its partner, which leaves
-a two-body term); the Coulomb term of the mode pair; and that the committed output is what the
+an e^2 one-body plus two-body term); the Coulomb term of the mode pair; and that the committed output is what the
 script prints.
 """
 
@@ -41,16 +41,21 @@ def test_route_a_one_row_two_electrons():
     assert pot == 0 and all(x == 0 for x in a0)
 
 
-def test_single_mode_leaves_a_two_body_term():
+def test_single_mode_leaves_an_e2_term():
+    # without the partner -k, ad_Chi^2(Pi_a^z) = (c^2/kappa)(2 + 2 cos kappa(z1 - z2)) for both
+    # electrons: a constant one-body part (b = a) plus a two-body part (b != a)
     single = g.Model(modes=(+1,))
     rows = g.check_kinetic_momenta(single)
+    z1, z2 = g.R[0][2], g.R[1][2]
+    expected = (g.c**2 / g.kap * (2 + 2 * sp.cos(g.kap * (z1 - z2)))).rewrite(sp.exp)
     z_rows = [r for r in rows if r[1] == 2]
     assert len(z_rows) == 2
     for a, j, res, ad2, ad3 in z_rows:
-        assert ad2 != 0 and ad3 == 0 and res != 0
-        gfun = sp.simplify(g.canon(ad2 / single.F))
-        assert not gfun.has(sp.Derivative)
-        assert gfun.has(g.R[0][2]) and gfun.has(g.R[1][2])   # depends on z1 - z2: two-body
+        assert ad3 == 0
+        assert sp.simplify(g.canon(ad2 / single.F) - expected) == 0
+        # U+ Pi U - (p - e A_T) = -ie[Chi, Pi] - (e^2/2) ad^2(Pi) - e A_L ... = +(e^2/2) g, because
+        # ad(Pi) also holds -e[Chi, grad Chi] = -i e g (it is zero for the pair)
+        assert sp.simplify(g.canon(res / single.F) - g.e**2 / 2 * expected) == 0
     assert all(r[2] == 0 for r in rows if r[1] != 2)
 
 

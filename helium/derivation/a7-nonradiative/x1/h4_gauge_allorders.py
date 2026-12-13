@@ -54,8 +54,9 @@ F(r_1, r_2, u_+, u_-, v_+, v_-, w), so as an identity between differential opera
  4. Controls (each must fail): (a) half the seagull (e^2/4m instead of e^2/2m in front of A^2);
     (b) a scalar photon with the positive metric (b is then not null and H_null mixes the
     sectors); (c) omega != kappa (the photon energy must equal |k|); (d) only the mode +k, without
-    its partner -k (then [Chi(r), Chi(r')] != 0: ad_Chi^2(Pi) is a nonzero function of z1 - z2,
-    and U+ Pi U keeps an e^2 term).
+    its partner -k (then [Chi(r), grad Chi(r')] != 0: ad_Chi^2(Pi_a^z) = (c^2/kappa)(2 + 2 cos
+    kappa(z1 - z2)), and U+ Pi U keeps an e^2 term, a constant one-body shift plus a two-body
+    term).
 
 Consequence (the standard gauge-invariance theorem, here in code; the last step is the linear
 algebra of item 3): the Rayleigh-Schroedinger energy of the reference state |psi, 0> is the same
@@ -429,21 +430,25 @@ def main(path=None):
             out(f"       electron {a + 1}, z: ad_Chi^2(Pi) = g F with g = {g_d}; ad_Chi^3(Pi) F = {ad3_d}")
             out(f"          U+ Pi U F - (p - e A_T) F = {sp.simplify(res_d / single.F)} * F")
     out(f"       x, y components: residual zero? {all(r[2] == 0 for r in rows_d if r[1] != 2)}")
-    out("       (one travelling wave: [Chi(r), Chi(r')] != 0, and U+ Pi U keeps an e^2 term that depends "
-        "on z1 - z2)")
+    out("       (one travelling wave: [Chi(r), grad Chi(r')] != 0, so U+ Pi_a U keeps the e^2 term "
+        "(e^2 c^2/kappa) z^ sum_b cos k.(r_a - r_b):")
+    out("        a constant one-body shift (b = a) plus a two-body term (b != a); the pair +k, -k "
+        "cancels both)")
     out(f"   ({time.time() - t1:.0f} s)")
     out()
     out("Conclusion: for the minimal-coupling NRQED Hamiltonian, Feynman gauge is unitarily "
         "equivalent to Coulomb")
-    out("gauge (V_ee in H) plus a decoupled null mode, exactly and for any transverse photons. So "
-        "the reference-state")
-    out("energy agrees order by order in e: at e^4 every time ordering with one longitudinal or "
-        "scalar photon and one")
-    out("transverse photon (seagull legs, reducible orderings and second-order terms included) adds "
-        "up to what")
-    out("Coulomb gauge gets from V_ee in H. The controls show the identity needs the factor 2 of "
-        "the seagull,")
-    out("the indefinite metric, omega = |k|, and the k, -k pairing.")
+    out("gauge (V_ee in H) plus a decoupled null mode, exactly (one transverse mode here; any set "
+        "by the same argument).")
+    out("So the exact reference-state energy agrees order by order in e: at e^4 the time orderings "
+        "with one longitudinal")
+    out("or scalar photon and one transverse photon (seagull legs, reducible orderings, "
+        "second-order terms and the")
+    out("counterterm -V_ee included) add up to zero, as in Coulomb gauge. The controls show that the "
+        "identity needs the")
+    out("factor 2 of the seagull, the indefinite metric, omega = |k|, and the k, -k pairing. This is "
+        "a statement about")
+    out("exact energies, not about any implementation's time orderings.")
     text = "\n".join(lines) + "\n"
     if path is None:
         path = HERE / "h4_gauge_allorders_output.txt"

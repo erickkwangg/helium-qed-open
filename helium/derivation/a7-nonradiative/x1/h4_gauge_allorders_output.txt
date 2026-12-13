@@ -11,10 +11,10 @@ Exploratory (DEVIATIONS.md D-003). Exact (SymPy), differential operators on a ge
    [Chi, V] F = 0;  [Chi, A0(r_a)] F = [0, 0]
    => U+ H_F U = H_C + H_null exactly, with
       V_C = 2*c**2*e**2*exp(I*kappa*z1)*exp(-I*kappa*z2)/kappa + 4*c**2*e**2/kappa + 2*c**2*e**2*exp(-I*kappa*z1)*exp(I*kappa*z2)/kappa
-   (194 s)
+   (92 s)
    Route B (brute force on the whole H_F, one electron):
       ad_Chi^3(H_F) F = 0;  U+ H_F U F - (H_C + H_null) F = 0
-   (147 s)
+   (78 s)
 
 3. The null mode b = a_L - a_S (one mode; beta = u - v, delta = (u + v)/2)
    [b, b+] with the indefinite metric (Feynman gauge): 0
@@ -38,12 +38,14 @@ Exploratory (DEVIATIONS.md D-003). Exact (SymPy), differential operators on a ge
        electron 2, z: ad_Chi^2(Pi) = g F with g = c**2*(exp(2*I*kappa*z1) + exp(2*I*kappa*z2) + 2*exp(I*kappa*(z1 + z2)))*exp(-I*kappa*(z1 + z2))/kappa; ad_Chi^3(Pi) F = 0
           U+ Pi U F - (p - e A_T) F = c**2*e**2*(exp(2*I*kappa*z1) + exp(2*I*kappa*z2) + 2*exp(I*kappa*(z1 + z2)))*exp(-I*kappa*(z1 + z2))/(2*kappa) * F
        x, y components: residual zero? True
-       (one travelling wave: [Chi(r), Chi(r')] != 0, and U+ Pi U keeps an e^2 term that depends on z1 - z2)
-   (47 s)
+       (one travelling wave: [Chi(r), grad Chi(r')] != 0, so U+ Pi_a U keeps the e^2 term (e^2 c^2/kappa) z^ sum_b cos k.(r_a - r_b):
+        a constant one-body shift (b = a) plus a two-body term (b != a); the pair +k, -k cancels both)
+   (26 s)
 
 Conclusion: for the minimal-coupling NRQED Hamiltonian, Feynman gauge is unitarily equivalent to Coulomb
-gauge (V_ee in H) plus a decoupled null mode, exactly and for any transverse photons. So the reference-state
-energy agrees order by order in e: at e^4 every time ordering with one longitudinal or scalar photon and one
-transverse photon (seagull legs, reducible orderings and second-order terms included) adds up to what
-Coulomb gauge gets from V_ee in H. The controls show the identity needs the factor 2 of the seagull,
-the indefinite metric, omega = |k|, and the k, -k pairing.
+gauge (V_ee in H) plus a decoupled null mode, exactly (one transverse mode here; any set by the same argument).
+So the exact reference-state energy agrees order by order in e: at e^4 the time orderings with one longitudinal
+or scalar photon and one transverse photon (seagull legs, reducible orderings, second-order terms and the
+counterterm -V_ee included) add up to zero, as in Coulomb gauge. The controls show that the identity needs the
+factor 2 of the seagull, the indefinite metric, omega = |k|, and the k, -k pairing. This is a statement about
+exact energies, not about any implementation's time orderings.
