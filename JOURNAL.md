@@ -149,3 +149,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found (minor): one sentence of the paper (line 952) calls a term "spin-dependent" that its own definition calls spin-independent. A typo with no effect on any number.
 - Next: step 2, the middle-energy "triple retardation" piece (one-loop integrals in d dimensions); then the seagull piece, the assembly and comparison with the paper's final formula, and a second scheme. Claim P-007 (derived, exploratory). The setup phase is not complete: X1 continues, and C1, C4a and C8 are queued.
 - Status: in progress
+
+## 2026-12-13 06:58 UTC — X1 Independent derivation of E_exch's three-body contact term (run 1, continued)
+- Did: step 2 of 5, the middle-energy "triple retardation" piece (H₁), with the same engine plus one-loop integrals in d dimensions. Tests check the integral formula against a known value and numerical integration.
+- Found: all three of its nucleus-dependent coefficients agree exactly with the paper (lines 675–678). Its small-photon-momentum limit matches step 1 term by term, so the divergences of the two regions cancel as they should.
+- Found (my own slip, fixed): my first version took the photon from one electron only. That changed one coefficient (b3, not part of the target) by (2/15)(1/ε − 2 ln q − 2 ln 2 − 3). The paper, and my step 1, symmetrize over the two electrons; with that, the coefficient agrees. This is now built in and written up in NOTES.md.
+- Found: steps 1 and 2 leave a 1/ε pole of −8/9 in the target's combination, so the last piece (H₄, the "seagull" diagram) must supply +8/9. That is a built-in check for step 3.
+- Did (groundwork for step 3): the seagull integrals have a new denominator, 1/(k₁ + k₂). I split each into a standard integral plus a finite remainder that SymPy integrates exactly; numerical integration agrees to about 13 digits.
+- Found: applied to the paper's own reduced seagull expression (lines 954–961), this reproduces the paper's nucleus-dependent seagull coefficients exactly (lines 966–970), pole +8/9 included. This checks the paper's integration, not yet its reduction from the diagrams; that reduction is what step 3 still has to derive. Claim P-009.
+- Found (to settle in step 3): reducing the seagull's potential term directly gives an extra term with one derivative of the nuclear potential, which the paper's expression does not show. It cannot touch the target (wrong structure), but step 3 must find out where it goes.
+- Next: step 3, derive the seagull piece from its three time orderings (extend the engine to two photons), then the assembly and the comparison with the paper's −193/165, then a second scheme. Claims P-008 and P-009 (derived, exploratory). The setup phase is not complete: X1 continues, and C1, C4a and C8 are queued.
+- Status: in progress

@@ -1,0 +1,15 @@
+X1 step 3 groundwork: integrals with the seagull denominator 1/(k1+k2) (exploratory, D-001).
+Technique check on PYP20's reduced E_4,3 (arXiv:2004.12728v2 lines 954-961); NOT the derivation.
+
+split identity residual: 0
+finite remainder, |q| = 1, d = 3: trace = (1 - log(4194304))/(15*pi**2), qq = (1 - log(4))/(5*pi**2)
+
+Coefficients of [p1^m,[-Z/r1,p1^n]] (units alpha^3/m^3), lnq = ln q:
+  delta^{mn}/q^2: -8*lnq/3 - 8*log(2)/15 + 4/15 + 4/(3*eps)
+    PYP20 lines 966-970: -8*lnq/3 - 8*log(2)/15 + 4/15 + 4/(3*eps)
+    difference 0
+  q^m q^n/q^4: 8*lnq/3 - 12/5 + 32*log(2)/15 - 4/(3*eps)
+    PYP20 lines 966-970: 8*lnq/3 - 12/5 + 32*log(2)/15 - 4/(3*eps)
+    difference 0
+
+contact combination delta + qq/3: -16*lnq/9 - 8/15 + 8*log(2)/45 + 8/(9*eps)  (pole 8/(9 eps), the value section 5b requires)
