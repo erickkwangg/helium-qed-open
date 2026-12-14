@@ -33,6 +33,8 @@ N2 run 2: the large-k constant of E_L's cross terms. Exploratory (D-007). Exact 
    Q3*Z  : D_cross needed = 3 pi c_L = -22/15;  D_2b,cross = -4/3;  so D_3,cross = -2/15 (vertex label) or -22/15 (momentum label)
    Q62*Z : D_cross needed = 3 pi c_L = -1/5;  D_2b,cross = -1;  so D_3,cross = 4/5 (vertex label) or -1/5 (momentum label)
    Q18*Z : D_cross needed = 3 pi c_L = 2/5;  D_2b,cross = 0;  so D_3,cross = 2/5 (vertex label) or 2/5 (momentum label)
+   Assumes E_L1's and the one-body current's cross parts add no Z Q3, Z Q62, Z Q18 after reduction to PYP21's basis
+   (raw forms have no Z; identities can create Z Q18-type terms). Only the Z Q3 row is firm.
    Share of the three-body log (Z Q3) carried by the two-body current (vertex label): 10/11  (RV1's P-037: 80/88 = 10/11)
 
 5. Sizes for 2^3S at leading order (Z^5 coefficients; H2's exact leading values):

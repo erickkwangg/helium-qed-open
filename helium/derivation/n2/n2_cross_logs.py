@@ -28,7 +28,9 @@ cancel the ln Z terms that E_exch leaves (n2_groups.py section 2). Which terms o
    - E_L1's cross part: <[p_1, [H_Breit, p_2]]> + 2 <H_Breit G' [p_1, [V, p_2]]>; the second term is
      8 pi <H_Breit G' delta^3(r12)> = 0 for a triplet, and the first has no Z (every Z-dependent part of H_Breit is a
      function of r_a alone, which commutes with p_b).
-   So among E_L1 and E_L2 the only Z-dependent cross constant is the two-body current's: -Z Q62 - (4/3) Z Q3. This is
+   So among E_L1 and E_L2 the only Z-dependent cross constant in raw commutator form is the two-body current's
+   (eigenstate identities can still turn e-e operators into Z-dependent ones, e.g. YPP18's identity for
+   p (delta/r^3 - 3 r r/r^5) p gives a Z Q18-type term): -Z Q62 - (4/3) Z Q3. This is
    twice YPP18's D_2b^L (arXiv:1808.00806v3, bethe_rel_v4.tex lines 808-812, transcribed below): all of D_2b^L is
    cross under the vertex label. Its partner with p_a, -(1/2) <O_ab p_b G p_a>, gives +2 Q10 and no Z, which is why
    the total D_2b^L of YPP18 (with P = p_1 + p_2) has no Q10.
@@ -46,7 +48,9 @@ cancel the ln Z terms that E_exch leaves (n2_groups.py section 2). Which terms o
    So E_L3's cross constant must be
        vertex label:   D_3,cross = -(2/15) Z Q3 + (4/5) Z Q62 + (2/5) Z Q18 + (Q6T, Q10 terms)
        momentum label: D_3,cross = -(22/15) Z Q3 - (1/5) Z Q62 + (2/5) Z Q18 + (...)
-   The Z Q3 coefficient (-2/15 against -22/15) decides between the labels. Under the vertex label the two-body current
+   The Z Q3 coefficient (-2/15 against -22/15) decides between the labels. Assumption: after reduction to PYP21's
+   operator basis, E_L1's and the one-body current's cross parts add no Z Q3, Z Q62 or Z Q18; only the Z Q3 row is
+   firm (PYP20's split, RV1 claim P-037: the H1 + E_L3 chain carries 8/45 of 88/45, i.e. the vertex label). Under the vertex label the two-body current
    carries 20/22 = 10/11 of the three-body logarithm; this is RV1's "80/88" (claim P-037), now derived.
 
 Run: python helium/derivation/n2/n2_cross_logs.py   (about 1 minute)
@@ -218,6 +222,8 @@ def main():
         need = sp.nsimplify(D_needed[k])
         w(f"   {k:6s}: D_cross needed = 3 pi c_L = {need};  D_2b,cross = {D2b[k]};  so D_3,cross = {need - D2b[k]} "
           f"(vertex label) or {need} (momentum label)")
+    w("   Assumes E_L1's and the one-body current's cross parts add no Z Q3, Z Q62, Z Q18 after reduction to PYP21's basis")
+    w("   (raw forms have no Z; identities can create Z Q18-type terms). Only the Z Q3 row is firm.")
     w(f"   Share of the three-body log (Z Q3) carried by the two-body current (vertex label): "
       f"{sp.nsimplify(D2b['Q3*Z'] / D_needed['Q3*Z'])}  (RV1's P-037: 80/88 = {R(80, 88)})")
     assert sp.nsimplify(D2b["Q3*Z"] / D_needed["Q3*Z"]) == R(10, 11)
