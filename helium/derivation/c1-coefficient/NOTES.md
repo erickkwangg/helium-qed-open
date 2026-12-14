@@ -4,7 +4,7 @@ Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under
 
 ## 0. Status after run 6 (2026-12-14, GitHub Actions, lead)
 
-- **S_R3 at leading order**, the tenth and last new Z⁵ value of eq:4 (section 4f): S_R3,₀ = ⟨r⁻³ R₀ h_R⁰⟩₀ = 0.008 606 015 625 (2³S) and 0.011 279 139 914 (2³P). These are estimates (u = 10⁻¹³). The r₁₂ integral is done in closed form by SymPy, then a 2D quadrature runs over (r₁, r₂). The same pipeline reproduces run 5's ⟨1/r³⟩ to 10⁻¹⁶. A second code path converges to these values, to within 3 × 10⁻⁸.
+- **S_R3 at leading order**, the tenth and last new Z⁵ value of eq:4 (section 4f): S_R3,₀ = ⟨r⁻³ R₀ h_R⁰⟩₀ = 0.008 606 015 625 (2³S) and 0.011 279 139 914 (2³P). These are estimates (u = 10⁻¹³). The r₁₂ integral is done in closed form by SymPy, then a 2D quadrature runs over (r₁, r₂). The same pipeline reproduces run 5's ⟨1/r³⟩ to 10⁻¹⁶. A second code path converges to these values, to within 3 × 10⁻⁸. A cold review by a helper agent, with its own code and without our numbers, agrees to about 10⁻²² and gave ⟨1/r₁₂³⟩ in closed form (section 4f; scripts in cold_review_run6/).
 - **c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ assembled** from runs 1–6, with the relativistic Bethe logarithm β_L(Z) = β_L,₀ + β_L,₁/Z + … and S_FS kept as symbols (section 4f). For 2³S, S_FS = O(Z⁴), so it does not enter c₀ or c₁ (a judgment from power counting; its key step, that the one-body spin–orbit operator annihilates s waves, is checked in SymPy):
   - c₀⁽⁷,⁰⁾(2³S) = −1.519 429 598 + (9/(8π)) β_L,₀ (every input exact);
   - c₁⁽⁷,⁰⁾(2³S) = −1.948 447 (u = 7 × 10⁻⁶) − 0.067 317 β_L,₀ + 0.358 099 β_L,₁.
@@ -402,7 +402,7 @@ Values: estimates, with u ≤ 1 × 10⁻¹¹ from the two quadrature orders.
   - Its S_R3,₀ agrees with ours to 5 × 10⁻²³ (2³S) and 1.3 × 10⁻²² (2³P), comparing our 30-digit values; our double-precision values differ from it by 4 × 10⁻¹⁵ and 3 × 10⁻¹⁵. The comparison is in code: [compare_with_lead.py](cold_review_run6/compare_with_lead.py).
   - It gave ⟨1/r₁₂³⟩ exactly: −3926/405 + (376/27) ln 2 + (4/81) ln 3 for 2³S and −1654/1215 + (160/81) ln 2 + (4/243) ln 3 for 2³P. Run 5's Q₉ agrees to 8 × 10⁻¹⁷ and 3 × 10⁻¹⁶.
   - PSLQ at 120 digits identified closed forms for S_R3,₀ in π², ln 2, ln 3 and (2³P only) Li₂(1/3). That is an identification, not a derivation (cold_review_run6/README.md).
-  - It flagged a sign slip in the hint we gave it (∇²φ = 2(ε + 1/r)φ; correct is −2). It used the correct sign; our code does not depend on the hint. It also notes that χ goes like ln r at the nucleus, so basis sets built on r^l behaviour converge slowly for it.
+  - It flagged a sign slip in the hint we gave it (∇²φ = 2(ε + 1/r)φ; correct is −2). It used the correct sign; our code does not depend on the hint. It also notes that χ is singular at the nucleus (its s parts go like ln r), so basis sets built on r^l behaviour converge slowly for it.
 
 **Assembly ([c1_70_assembly.py](c1_70_assembly.py), output [c1_70_assembly_output.txt](c1_70_assembly_output.txt), about 40 s).**
 - E⁽⁷,⁰⁾ is eq:4 with E_sec inserted (e70_parts.py). Each factor is expanded as X(Z) = Z^k(X₀ + X₁/Z), and β_L(Z) = β_L,₀ + β_L,₁/Z. SymPy takes the Z⁶ and Z⁵ coefficients.
