@@ -1,0 +1,20 @@
+H2 run 3: leading-order S_HR (Z^6 coefficient S0) in the state's channel, and c0^(7,1). Exploratory (D-003).
+== 3S ==
+  c0^(7,1) = 1.142855127 + 2/(3*pi) * S_HR_0  (exact leading values)
+  YPP23 Table 2 c0^(7,1) = 1.913246 requires S_HR_0 = 3.630381 (a target, not a result)
+    basis (8, 0): 64 functions, S_HR_0 = 3.4289963846  [0 s]
+    basis (12, 0): 144 functions, S_HR_0 = 3.4994498937  [2 s]
+    basis (16, 0): 256 functions, S_HR_0 = 3.5333584700  [7 s]
+    basis (20, 0): 400 functions, S_HR_0 = 3.5533100718  [26 s]
+    basis (20, 10): 445 functions, S_HR_0 = 3.5542045021  [31 s]
+  S_HR_0 (largest basis) = 3.55420450; c0^(7,1) with it = 1.897081
+  extrapolation (estimate) from n = [12, 16, 20]: S_inf = 3.63016 (c/n + d/n^2 model); 3.63312 (c/n model, last two); c0^(7,1) = 1.91320
+== 3P ==
+  c0^(7,1) = 1.067641887 + 2/(3*pi) * S_HR_0  (exact leading values)
+  YPP23 Table 2 c0^(7,1) centroid (c0(3P_0) + 2 c0(3P_2))/3 = 1.698736 requires S_HR_0 = 2.973959 (a target, not a result)
+    basis (8, 4): 80 functions, S_HR_0 = 2.7568095427  [0 s]
+    basis (12, 6): 180 functions, S_HR_0 = 2.8334529971  [2 s]
+    basis (16, 8): 320 functions, S_HR_0 = 2.8702511601  [9 s]
+    basis (20, 10): 500 functions, S_HR_0 = 2.8918010420  [19 s]
+  S_HR_0 (largest basis) = 2.89180104; c0^(7,1) with it = 1.681301
+  extrapolation (estimate) from n = [12, 16, 20]: S_inf = 2.97403 (c/n + d/n^2 model); 2.97800 (c/n model, last two); c0^(7,1) = 1.69875
