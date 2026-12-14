@@ -46,6 +46,16 @@ def test_s_wave_angular_average_of_the_q24_kernel_vanishes():
         assert abs(ang(a, b)) < 1e-12
 
 
+def test_s_wave_angular_average_vanishes_exactly():
+    # exact form of the same statement: with r^2 = a^2 + b^2 - 2 a b c (dc = -r dr/(a b)) the angle integral of
+    # r1hat.K.r2hat, K = (r r + delta r^2)/r^3, is an integral over r from |a - b| to a + b; it is zero for a > b and a < b
+    a, b, r = sp.symbols("a b r", positive=True)
+    c = (a**2 + b**2 - r**2) / (2 * a * b)
+    F = sp.integrate(sp.expand(((a - b * c) * (a * c - b) + r**2 * c) / r**3 * r / (a * b)), r)
+    for lo in (a - b, b - a):
+        assert sp.simplify(F.subs(r, a + b) - F.subs(r, lo)) == 0
+
+
 def test_committed_output():
     text = (H2 / "gradient_pair_lo_output.txt").read_text()
     assert "Q24_0 = 0 = 0" in text
