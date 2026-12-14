@@ -31,7 +31,7 @@ import sys
 
 import numpy as np
 import sympy as sp
-from sympy import Rational as R, exp, log, sqrt
+from sympy import Rational as R, exp, log
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
