@@ -436,5 +436,5 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - (e1) the same 1/Z coefficient for 2³P (target 0.009 627 97). It is harder because the two electrons' gradients overlap there.
   - (e2) β_L for 2³S in the source paper's convention (RBL22, arXiv:2207.04722v1): first its hydrogen-like limit, then its 1/Z coefficient. If the published β_L is right, the target is 1.1905(11).
 
-  H2 is still eligible (preflight picks it), so the setup phase is not complete. Claim P-035 (derived).
+  H2 is still eligible: preflight picks it once the 90-minute guard after the owner's push at about 07:47 has passed (with `--ignore-local-activity` it picks H2 now). So the setup phase is not complete. Claim P-035 (derived).
 - Status: in progress (the Bethe-logarithm tool is built and tested on 2³S; β_L itself remains; the notes say exactly where to resume)
