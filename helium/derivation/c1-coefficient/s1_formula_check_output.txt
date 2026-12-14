@@ -1,0 +1,6 @@
+H2 run 4: code checks of the S_HR,1 formula and of chi = R0 O psi0. Exploratory (D-003).
+1. random matrices (3 seeds x sizes 6, 9, 14; Richardson-extrapolated central differences, h = 2e-3 and 1e-3): worst relative difference of the formula from the finite difference 4.0e-09; with the T4b projector term dropped the smallest difference is 1.8e-02 (must be large)
+2. 3S chi_hp: max |(E0 - H0) chi - (O - <O>) psi0| / max |O psi0| = 4.59e-41 over 4 combined terms; <psi0|chi>/N0 = -5.51e-40
+2. 3S chi_hr: max |(E0 - H0) chi - (O - <O>) psi0| / max |O psi0| = 0.0 over 0 combined terms; <psi0|chi>/N0 = 9.18e-41
+2. 3P chi_hp: max |(E0 - H0) chi - (O - <O>) psi0| / max |O psi0| = 4.59e-41 over 1 combined terms; <psi0|chi>/N0 = 0.0
+2. 3P chi_hr: max |(E0 - H0) chi - (O - <O>) psi0| / max |O psi0| = 5.74e-42 over 1 combined terms; <psi0|chi>/N0 = 0.0

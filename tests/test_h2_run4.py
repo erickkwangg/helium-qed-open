@@ -112,3 +112,15 @@ def test_orbit_orbit_t3_3p_quadrature():
     assert abs(oo.integrate(Ft, 12, oo.EDGES) / nrm - 0.018060857886) < 1e-10
     txt = (H2 / "oo_t3_3p_output.txt").read_text()
     assert "RESULT 3P T3_OO -0.009034054840" in txt
+
+
+def test_s1_formula_on_random_matrices_and_chi_equation():
+    fc = _load("s1_formula_check")
+    worst, wrong = fc.matrix_check()
+    assert worst < 1e-7  # the formula of s_hr_first_order.py against finite differences of exact S(lambda)
+    assert wrong > 1e-3  # a formula with one projector term dropped is caught
+    mp.mp.dps = 40
+    for state in ("3S", "3P"):
+        for which in ("hp", "hr"):
+            r, _n, o = fc.residual(state, which)
+            assert r < mp.mpf(10) ** -35 and abs(o) < mp.mpf(10) ** -35
