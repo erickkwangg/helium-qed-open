@@ -17,7 +17,7 @@ Independent, machine-checked recomputation of the mα⁷ QED correction to heliu
 |---|---|---|
 | `targets/` | Before W2 | Transcribed reference values (claims T-001 to T-003), each checked by a second agent or person |
 | `allorder-crosscheck/` | H-B | Nuclear-charge fits of published all-order results for helium-like ions, and the ranking |
-| `warmup-critical-charge/` | H-0 | Certified upper bound on the critical nuclear charge, in exact rational arithmetic |
+| `h0/` | H-0 | Certified upper bound on the critical nuclear charge, in exact rational arithmetic (task R1; the certificate, its checker and NOTES.md) |
 | `wavefunctions/` | W1 | Two-electron variational code in extended precision, with convergence tables |
 | `derivation/lower-orders/` | W2 | mα⁴ to mα⁶ |
 | `derivation/bethe-log-relativistic/` | W3 | Relativistic correction to the Bethe logarithm |

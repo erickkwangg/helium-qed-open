@@ -48,11 +48,44 @@ The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-i
 These tasks run only once README.md records the OSF DOI. Their results are confirmatory: follow the plan's section 2 rules exactly, and record any change in DEVIATIONS.md before it takes effect. Budget caps are in PREREGISTRATION.md section 5 (W1 and H-0 together $1,500; W2 $3,000).
 
 ### R1 — H-0 certified critical-charge bound
-- Status: todo
+- Status: done (2026-12-14, lead runs 49238844362 and 49348810540)
 - Prerequisites: S9
 - Notes: added in full by the owner on 2026-12-14 (the entry was a stub). Preregistered (PREREGISTRATION.md sections 2 and 3, "H-0"). Context, not a target to tune toward: the numerical value is Z_c ≈ 0.911 028 224 077 255 73 (T-004), so a valid certificate must have Z* between that and 0.9111; that is a narrow window, and near threshold the outer electron is very diffuse.
 - Do: find a rational nuclear charge Z* < 0.9111 and a trial wavefunction for the two-electron ground state (1¹S symmetry, infinite nuclear mass) with rational exponents and rational coefficients, such that the exact Rayleigh quotient from S9 satisfies R(Z*) < −Z*²/2, the one-electron threshold (the bottom of the essential spectrum, by the HVZ theorem). By the variational principle that proves a bound state exists at Z*, so Z_c ≤ Z*. Optimize in floating point or arb first (a basis with two length scales, for the tight inner and diffuse outer electron, will likely be needed), then rationalize and certify the inequality in exact arithmetic only. Record Z*, the basis, the exact margin −Z*²/2 − R(Z*), runtimes, and a script that re-checks the certificate from a stored file of rationals. Write down the argument (variational principle, HVZ threshold, why the trial function is admissible) in the notes, citing sources. Code in `helium/h0/`.
 - Done when: a stored certificate with Z* < 0.9111 and a positive exact margin is checked by a script and a test; claim at `derived`; and a blind checker task R1c, tagged `checker` and `high` (it runs at high effort, DEVIATIONS.md D-006), is added to this file (re-check the certificate with an independent integral code, without reading R1's notes). If no certificate below 0.9111 is found within the budget cap, report the best certified Z* and stop: that is the preregistered negative outcome.
+- Result (lead, 2026-12-14, **preregistered**): **Z_c ≤ Z\* = 455514113/500000000 = 0.911 028 226 < 0.9111**, so H-0 is answered yes. Claim P-036 (derived); notes in `helium/h0/NOTES.md`.
+  - **Certificate.** `helium/h0/certificate.json` holds a singlet trial function of 355 symmetrized Hylleraas functions: six rational exponent pairs, from (19/20, 1/2) to (19/20, 1/30), plus (2, 2) and (5, 5); 40-digit coefficients. Its exact Rayleigh quotient lies below −Z\*²/2 by 1.806 325 986 85 × 10⁻¹⁰ hartree, an exact rational stored in `certificate_margin_exact.txt`.
+  - **Runtimes.** `certify.py` 45 s (exact matrices 6.6 s); `check_certificate.py` 7.5 s (15 s with the test suite running alongside).
+  - **Argument** (NOTES.md section 2): Kato, HVZ (σ_ess = [−Z²/2, ∞)) and min-max, from Teschl, GSM 99 (2009), Theorems 11.1, 11.2 (eq. 11.19) and 4.10, applied on the exchange-symmetric, rotation-invariant subspace. Admissibility (ψ ∈ H²(R⁶)) is argued in words. A scaling identity shows that binding at Z\* implies binding at every larger Z. The algebra is checked in `argument_checks.py` (SymPy, plus an exact check of the scaling law for the S7–S9 integrals).
+  - **Run 1** (Actions run 49238844362) built the certificate, the standalone checker and 13 tests, then hit a usage limit before its notes, claim and journal entry. Its scratch basis exploration was lost; run 2 restored it as `explore_basis.py`, which reproduces run 1's transcript numbers.
+  - **Run 2** (Actions run 49348810540) re-ran the check (holds; same exact margin) and wrote the notes, the argument checks (8 tests), the claim and R1c.
+  - **Context, not used in the search:** Z\* lies 1.9 × 10⁻⁹ above T-004's numerical Z_c.
+  - **Not done here:** an independent integral code. That is R1c.
+
+### R1c — Blind re-check of the H-0 certificate `checker` `high`
+- Status: todo
+- Prerequisites: R1
+- Notes: added by R1's lead (run 2, 2026-12-14), as R1's "Done when" asks. Preregistered (PREREGISTRATION.md sections 2 and 3, H-0). Runs at high effort (DEVIATIONS.md D-006). Its result decides whether claim P-036 becomes `reproduced`.
+- Do: decide, with your own code, whether `helium/h0/certificate.json` proves that the critical nuclear charge of two-electron atoms is at most its Z\*, and that Z\* < 0.9111.
+  - **You may read:** that file and `helium/h0/certificate_margin_exact.txt` (the certificate states its own format under the key "format"); the Claim column of P-036 in CLAIMS.md; PREREGISTRATION.md; the literature.
+  - **Do not open:**
+    - any other file in `helium/h0/` (R1's notes, scripts and outputs);
+    - `helium/wavefunctions/` (the S7–S9 integral code);
+    - `tests/test_h0_*.py`, `tests/test_integrals.py`, `tests/test_solver.py`, `tests/test_rayleigh.py`;
+    - R1's notes and result above;
+    - R1's run transcripts (`runs/transcripts/gha-49238844362.md`, `gha-49348810540.md`).
+  - **Known limit:** CLAUDE.md asks every session to read the last journal entries, and R1's entry quotes the headline numbers. Record that as a limit, as S4, S6 and R2c did.
+  - **Compute:** write your own exact two-electron integral code from the literature. For the stored ψ, evaluate ⟨ψ|ψ⟩, the kinetic energy, ⟨ψ|1/r₁ + 1/r₂|ψ⟩ and ⟨ψ|1/r₁₂|ψ⟩ as exact rationals (a common factor such as π² may be dropped). Routes that differ from the obvious one are welcome, for example the kinetic energy as ⟨ψ, −½Δψ⟩ instead of ½∫|∇ψ|², or a different reduction of the integrals; say which you used. Then:
+    - compute the margin −Z\*²/2 − R(Z\*) exactly and check that it is positive;
+    - check that Z\* < 9111/10000, with the contract value typed in yourself;
+    - compare your margin with the stored exact rational by a script.
+  - **Argument:** write down independently why a positive margin proves Z_c ≤ Z\*, with sources. Cover the threshold of the essential spectrum, the variational principle, why this trial function is admissible, and why binding at Z\* implies binding at every larger charge. Say whether you find a gap. Derivations are code (CLAUDE.md).
+  - **Where and how long:** put code, outputs and `REPORT.md` in `helium/h0/check-r1c/`. Keep each computation under 30 minutes. With python-flint, exact matrices for 355 functions take seconds to minutes.
+- Done when:
+  - the exact margin is recomputed with independent code and compared with the stored one by a script (equal as rationals, or the difference explained);
+  - the argument is checked;
+  - REPORT.md records both;
+  - P-036 is set to `reproduced` if both hold. Otherwise the finding goes in P-036's row and the journal, for the humans.
 
 ### R3 — W2 lower orders, the competence gate `fable`
 - Status: todo

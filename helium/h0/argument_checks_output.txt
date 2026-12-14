@@ -1,0 +1,5 @@
+PASS  1 units: H(Z) = ½ H⁽²⁾(γ_ne = 2Z, γ_ee = 2); threshold −Z²/2
+PASS  2 binding window: margin = −(sZ² − 2vZ + 2(t+w))/(2s); roots
+PASS  3 monotonicity: −Z²/2 − R_Z(ψ_λ) = λ² m* + λ(λ−1) w/s at Z = λZ*
+PASS  4 scaling law holds exactly for the S7–S9 integrals (λ = 11/10, 3/2)
+ALL CHECKS PASS
