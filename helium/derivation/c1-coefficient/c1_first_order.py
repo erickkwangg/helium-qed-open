@@ -11,7 +11,10 @@ Known (this script's inputs):
       for Q24 the exact value of gradient_pair_lo.py (0 for 2^3S, (128 ln 2 - 176)/2187 for 2^3P).
   X1: E0 -> E1 = <1/r12>_0 (exact); Q53 -> -E1/2 (exact, Hellmann-Feynman); Q1, Q3, Q11, Q12, Q15, Q21,
       Q22, Q4, Q28 -> the estimates (with uncertainties) printed in pair_function_output.txt.
-Not known yet (kept as symbols): X1 of Qt57, Q51, E4 and S_HR.
+  E4 -> E4_1 (run 3, breit_first_order.py: route B estimate, checked against route A and YP10's c_1);
+  Q51 -> Q51_1 (run 3, q51_first_order.py: exactly 0 for 2^3S, an estimate for 2^3P; C4a's L = 0 rule);
+  Qt57 -> Qt57_1 (run 3, qt57_first_order.py: cutoff-regularized 1/r1^4 without YPP23's ln Z part).
+Not known yet (kept as a symbol): S_HR_1.
 So the printed number is a PARTIAL sum. It is not comparable with YPP23 Table 2 until the symbols are known.
 """
 
@@ -51,6 +54,31 @@ def read_pair_function_output():
     return out
 
 
+def read_breit_output():
+    """{state: (E4_1 estimate, u)} from the committed breit_first_order_output.txt (run 3)."""
+    text = (HERE / "breit_first_order_output.txt").read_text()
+    out = {}
+    for state, st in (("3S", "S"), ("3P", "P")):
+        m = re.search(rf"  {state}: E4_1 = (-?\d+\.\d+) \(u = ([\d.e+-]+)\)", text)
+        out[st] = (float(m.group(1)), float(m.group(2)))
+    return out
+
+
+def read_estimate(fname, tag):
+    """{state: (estimate, u)} from a run-3 output file; Q51_1 of 2^3S is exactly 0 ('all zero as rationals')."""
+    text = (HERE / fname).read_text()
+    out = {}
+    for state, st in (("3S", "S"), ("3P", "P")):
+        block = text.split(f"== {state} ")[1].split("\n== ")[0]
+        m = re.search(rf"{tag} estimate (-?\d+\.\d+) \(u = ([\d.e+-]+)\)", block)
+        if m:
+            out[st] = (float(m.group(1)), float(m.group(2)))
+        else:
+            assert tag == "Q51_1" and state == "3S" and "all zero as rationals: True" in block, (fname, state)
+            out[st] = (0, 0.0)
+    return out
+
+
 def z5_coefficient_symbolic():
     """Z^5 coefficient of E71 with X -> Z^k (X0 + X1/Z): a polynomial in the symbols X0, X1."""
     x0 = {s: sp.Symbol(f"{s}_0") for s in cp.SYMS}
@@ -67,7 +95,7 @@ def z5_coefficient_symbolic():
 
 
 def main():
-    print("H2 run 2: c1^(7,1) (YPP23 eq:3) from leading-order values and first-order 1/Z coefficients.")
+    print("H2 runs 2-3: c1^(7,1) (YPP23 eq:3) from leading-order values and first-order 1/Z coefficients.")
     print("Exploratory (D-003). PARTIAL: symbols are pieces not computed yet. Units: E^(7,1) = Z^6 (c0 + c1/Z + ...).")
     c1, x0, x1 = z5_coefficient_symbolic()
     pf_vals = read_pair_function_output()
@@ -85,6 +113,17 @@ def main():
             vals0[x0[sym]] = a0
             vals1[x1[sym]] = sp.Float(est, 15)
             unc[x1[sym]] = u
+        # run 3: E4_1, the 1/Z coefficient of the Breit energy (breit_first_order.py, route B; an estimate)
+        e41, u41 = read_breit_output()[st]
+        vals1[x1[cp.E4]] = sp.Float(e41, 15)
+        unc[x1[cp.E4]] = u41
+        # run 3: Q51_1 (q51_first_order.py; exactly 0 for 2^3S) and Qt57_1 (qt57_first_order.py); estimates
+        for sym, fname, tag in ((cp.Q51, "q51_first_order_output.txt", "Q51_1"),
+                                (cp.Qt57, "qt57_first_order_output.txt", "Qt57_1")):
+            v, u = read_estimate(fname, tag)[st]
+            vals1[x1[sym]] = sp.Float(v, 15) if v != 0 else sp.Integer(0)
+            if u:
+                unc[x1[sym]] = u
         expr = sp.expand(c1.subs(vals0).subs(vals1))
         free = sorted(expr.free_symbols, key=str)
         const = expr.subs({f: 0 for f in free})
@@ -102,10 +141,8 @@ def main():
         rest = sp.expand(expr - const - sum(expr.coeff(f, 1).subs({g: 0 for g in free}) * f for f in free))
         assert rest == 0, rest
     print()
-    print("Q24_0 is included (gradient_pair_lo.py, exact). Missing pieces (NOTES.md section 6): Qt57_1 (regularized")
-    print("1/r1^4 with YPP23's ln Z split), Q51_1 (4 pi p1 delta^3(r1) p1), E4_1 (the 1/Z coefficient of the Breit")
-    print("energy E^(4) = <H^(4)>; it needs the two-body Breit terms at leading order and the first order of p^4 and")
-    print("delta^3), S_HR_1 (first-order change of the second-order sum). Then the J-dependent terms for 2^3P_0, 2^3P_2.")
+    print("Included: Q24_0 (gradient_pair_lo.py, exact); E4_1, Q51_1, Qt57_1 (run 3). Missing (NOTES.md section 6):")
+    print("S_HR_1 (first-order change of the second-order sum). Then the J-dependent terms for 2^3P_0, 2^3P_2.")
 
 
 if __name__ == "__main__":

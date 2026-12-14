@@ -1,0 +1,15 @@
+H2 run 3: Q~57 (ln Z-free regularized <1/r1^4>, YPP23 lines 302-303) at leading and first order in 1/Z.
+Exploratory (D-003). Z-scaled: Q~57(Z) = Z^4 (Qt57_0 + Qt57_1/Z + ...), per electron.
+Check of the closed forms of the cutoff functional on r^n e^(-gam r) (mpmath quadrature, cutoff 1e-12):
+  n = 0..3, gam = 1, 3/2, 2: largest |quadrature - closed form| = 2.0e-12
+Check of the scaling (hydrogenic 1s at charge Z; cutoff functional directly vs Z^4 (R - f_s'(0) ln Z)):
+  Z = 2: direct 49.44567822309, scaling formula 49.445678223346
+  Z = 5: direct 6512.92546494523, scaling formula 6512.92546497023
+== 3S (bases (12, 0):144, (16, 0):256, (20, 0):400, (20, 10):445, (24, 12):642 functions) ==
+  Qt57_0 = -67/16 + 4*log(2) = -1.41491127776022 (same at every basis: True); quadrature on the orbital densities: -1.41491127776466
+  Qt57_1 by basis: 0.332466414463, 0.332503107161, 0.332505529860, 0.332549422701, 0.332533760711
+  Qt57_1 estimate 0.3325337607 (u = 2.8e-05)
+== 3P (bases (16, 8):320, (20, 10):500, (24, 12):720, (28, 14):980 functions) ==
+  Qt57_0 = -191/48 + 4*log(2) = -1.20657794442689 (same at every basis: True); quadrature on the orbital densities: -1.20657794443091
+  Qt57_1 by basis: 0.075616730432, 0.075611712155, 0.075611094961, 0.075611007924
+  Qt57_1 estimate 0.0756110079 (u = 7.0e-07)
