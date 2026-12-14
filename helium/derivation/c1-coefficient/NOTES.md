@@ -255,7 +255,15 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
   So our extra block (the 445-function basis) moved T1 and T2 by about 2 × 10⁻⁶ each, in opposite directions; the 400-function sum is within 3 × 10⁻⁸ of the reviewer's. This changes c₁⁽⁷,¹⁾ by less than 10⁻⁷.
 - Its own derivation of the first-order formula matches a 5-point finite difference on a random 9 × 9 model to 10⁻¹¹. It found the orbit–orbit contribution zero for 2³S by the transverse-kernel argument, plus a numerical angular average (10⁻³¹).
 - A cruder independent route (everything in one basis, H(λ) diagonalized, finite difference in λ, extrapolated in 1/M) gave S₀ ≈ 3.630 38 and S₁ ≈ −1.173 11 to −1.173 21.
-- Not reviewed: S_HR,₁ for 2³P, T3_OO, and the fs_log_compare step.
+- Follow-up, 2³P (same helper, same rules, asked after its first report; it had still seen none of our numbers):
+  - **S_HR,₁(2³P centroid) = −0.248 536 594** (spread 3 × 10⁻⁹ over basis sizes 50–100, exponents and grids). Ours: −0.248 536 884 (u = 9.3 × 10⁻⁶); difference 2.9 × 10⁻⁷.
+  - **Orbit–orbit part −0.009 034 138 0**, semi-analytic: only the s↔p exchange currents survive; the angular reduction gives the Legendre-1 kernel 2/r_> − (2/5)r_<²/r_>³, checked by direct and 3-D angular quadrature, and by 160/6561 for OO₀. Ours, by quadrature: −0.009 034 055 (u = 1.7 × 10⁻⁷); difference 8 × 10⁻⁸.
+  - Its parts against ours:
+    - T4a −0.010 497 419 750, T4b 0.800 052 643 677, T4c 0.019 548 344 738, and T3 without orbit–orbit −0.091 818 790 292: all equal to ours to about 10⁻¹².
+    - T1 −0.911 315 121 (ours −0.911 314 023) and T2 −0.045 472 113 (ours −0.045 473 585): basis differences of about 10⁻⁶, inside our u.
+  - Its crude all-in-one-basis finite difference gave −0.248 56 to −0.248 58, and S₀ = 2.973 952–2.973 956.
+  - With its values our c₁⁽⁷,¹⁾(2³P centroid) is unchanged at −0.288 632.
+- Not reviewed: the fs_log_compare step (published input).
 
 **What the 2³S agreement means** (*judgment*):
 - (i) It checks together every first-order input of eq:3 from runs 1–4: the transcription of eq:3, the Breit coefficient E₄,₁, Q₅₁ with C4a's rule, Q̃₅₇, the seven pair-function coefficients, Q₂₄, and S_HR,₁. An error in any one would have to be cancelled by another to about 10⁻⁵.
