@@ -165,11 +165,13 @@ The contract needs only Z\* < 0.9111. Even the one-set basis (19/20, 3/10, 8) wi
 - The kinetic-energy form agrees with the Laplacian form.
 - The helium ground-state energies approach the Aznabaev–Bekbaev–Korobov reference from above (`helium/wavefunctions/convergence.md`).
 
+**Independent recomputation by the RV1 review** (added late in run 2). The review task RV1 (run 4, Claude Fable 5.2, a different model) re-evaluated the 355-function quotient with the reviewer's own exact integral code: `reviews/RV1/G_wavefunctions/r1_independent_check.py`, output `r1_independent_check_output.txt`, findings in `FINDINGS.md` there. Its exact margin equals the stored 650/659-digit rational exactly, in 13 s. Its decimal printout of R(Z\*) and −Z\*²/2 differs from ours in the 17th digit, which is a printing artifact, since the exact margins are equal. This is strong evidence that the S7 integrals are right for every power and exponent the certificate uses. It is not the preregistered blind check: RV1 is a review, not a `checker` task, and changes no claim status. So P-036 stays `derived`, and R1c stays.
+
 **Consistency with the literature** (context, not proof). Z_low and Z\* lie 1.19 × 10⁻⁹ and 1.92 × 10⁻⁹ above the numerical Z_c of T-004. An integral error that lowered the energies could have put them below it; they are not below it.
 
 ## 5. Limits and open points
 
-- **Same code.** The certificate was built and re-checked with the same integral code (S7–S9). An independent integral code is R1c's job (blind checker, tagged `checker` and `high`).
+- **Same code.** The certificate was built and re-checked with the same integral code (S7–S9). The RV1 reviewer's own code agrees exactly (section 4), but the preregistered blind check is R1c's job (tagged `checker` and `high`).
 - **Cited theorems.** The argument relies on Kato's theorem, the HVZ theorem and the min-max principle as stated in a textbook. They are cited, not re-proved.
 - **Regularity in words.** The regularity statement of section 2.4 is argued in words (a judgment).
 - **Margin size.** The margin is small in relative terms (4 × 10⁻¹⁰), but it is exact. Its size does not matter for the proof.

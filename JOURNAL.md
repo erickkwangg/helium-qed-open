@@ -464,5 +464,6 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The new tests/test_h0_argument.py: 8 passed.
 
   The failure is tests/test_h4_gauge_operator.py::test_committed_output, which compares printed round-off residuals byte for byte. Run alone, it fails the same way. Every differing line is a residual between 10⁻¹⁴ and 10⁻¹⁷. H2 runs 4 and 7 saw the same failure on other runners. This run did not touch H4's files, and the test file has not changed since before H2 run 7. The proposal from those runs still stands: compare those residuals against a threshold.
+- Check (added later in this run): the RV1 review, running at the same time on another model (Fable 5.2), recomputed the certificate with its own integral code. It got exactly the same margin, digit for digit (reviews/RV1/G_wavefunctions/). That is a review, not the planned blind check, so the claim stays derived and R1c stays. R1c is told not to open RV1's scripts, so that it is a third independent code.
 - Next: preflight now picks R1c, which sits right after R1 and before R3; the humans can reorder. Then R3, the W2 competence gate. Claim P-036 (derived).
 - Status: done

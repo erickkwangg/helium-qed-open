@@ -60,7 +60,8 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
   - **Run 1** (Actions run 49238844362) built the certificate, the standalone checker and 13 tests, then hit a usage limit before its notes, claim and journal entry. Its scratch basis exploration was lost; run 2 restored it as `explore_basis.py`, which reproduces run 1's transcript numbers.
   - **Run 2** (Actions run 49348810540) re-ran the check (holds; same exact margin) and wrote the notes, the argument checks (8 tests), the claim and R1c.
   - **Context, not used in the search:** Z\* lies 1.9 × 10⁻⁹ above T-004's numerical Z_c.
-  - **Not done here:** an independent integral code. That is R1c.
+  - **Independent recomputation (RV1, added late in run 2):** the RV1 review (run 4, Claude Fable 5.2) re-evaluated the quotient with its own exact integral code and got the identical exact margin (`reviews/RV1/G_wavefunctions/r1_independent_check_output.txt`). RV1 is a review, not a `checker` task, so P-036 stays `derived` and R1c stays.
+  - **Not done here:** the preregistered blind check with an independent integral code. That is R1c.
 
 ### R1c — Blind re-check of the H-0 certificate `checker` `high`
 - Status: todo
@@ -73,7 +74,8 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
     - `helium/wavefunctions/` (the S7–S9 integral code);
     - `tests/test_h0_*.py`, `tests/test_integrals.py`, `tests/test_solver.py`, `tests/test_rayleigh.py`;
     - R1's notes and result above;
-    - R1's run transcripts (`runs/transcripts/gha-49238844362.md`, `gha-49348810540.md`).
+    - R1's run transcripts (`runs/transcripts/gha-49238844362.md`, `gha-49348810540.md`);
+    - the RV1 reviewer's R1 scripts in `reviews/RV1/G_wavefunctions/`, so that your code is a third independent one. Their result, an identical exact margin, is quoted in P-036.
   - **Known limit:** CLAUDE.md asks every session to read the last journal entries, and R1's entry quotes the headline numbers. R1's result also sits just above this entry, so finding this task may show it. Record what you saw as a limit, as S4, S6 and R2c did.
   - **Compute:** write your own exact two-electron integral code from the literature. For the stored ψ, evaluate ⟨ψ|ψ⟩, the kinetic energy, ⟨ψ|1/r₁ + 1/r₂|ψ⟩ and ⟨ψ|1/r₁₂|ψ⟩ as exact rationals (a common factor such as π² may be dropped). Routes that differ from the obvious one are welcome, for example the kinetic energy as ⟨ψ, −½Δψ⟩ instead of ½∫|∇ψ|², or a different reduction of the integrals; say which you used. Then:
     - compute the margin −Z\*²/2 − R(Z\*) exactly and check that it is positive;
