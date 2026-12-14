@@ -1,0 +1,12 @@
+line 621 alpha=1.7 beta=0.9 delta=0.6: by 1D integration 0.79989927134311 | printed formula (my transcription) 0.79989927134311 | H5 formula 0.799899271343 | H5 quadrature 0.799892309328
+      mine - printed = 9.86e-32 ; mine - H5 formula = 1.1e-13 ; mine - H5 quadrature = 6.96e-6
+line 621 alpha=0.9 beta=1.7 delta=0.6: by 1D integration 0.739823368149543 | printed formula (my transcription) 0.739823368149543 | H5 formula 0.739823368150 | H5 quadrature 0.739816406134
+      mine - printed = 3.16e-27 ; mine - H5 formula = -4.57e-13 ; mine - H5 quadrature = 6.96e-6
+line 621 alpha=2.5 beta=0.5 delta=1.3: by 1D integration 0.626358756569584 | printed formula (my transcription) 0.626358756569584 | H5 formula 0.626358756570 | H5 quadrature 0.626351794576
+      mine - printed = 1.97e-31 ; mine - H5 formula = -4.16e-13 ; mine - H5 quadrature = 6.96e-6
+line 642 alpha=1.7 beta=0.9 delta=0.6: by 1D integration -1.07775401875228 | printed formula (my transcription) -1.07775401875228 | H5 formula -1.077754018752 | H5 quadrature -1.077665205236
+      mine - printed = 0.0 ; mine - H5 formula = -2.77e-13 ; mine - H5 quadrature = -8.88e-5
+line 642 alpha=0.9 beta=1.7 delta=0.6: by 1D integration -1.08907569063155 | printed formula (my transcription) -1.08907569063155 | H5 formula -1.089075690632 | H5 quadrature -1.088986877115
+      mine - printed = 5.28e-28 ; mine - H5 formula = 4.55e-13 ; mine - H5 quadrature = -8.88e-5
+line 642 alpha=2.5 beta=0.5 delta=1.3: by 1D integration -1.0132720761356 | printed formula (my transcription) -1.0132720761356 | H5 formula -1.013272076136 | H5 quadrature -1.013183262856
+      mine - printed = 1.97e-31 ; mine - H5 formula = 3.99e-13 ; mine - H5 quadrature = -8.88e-5

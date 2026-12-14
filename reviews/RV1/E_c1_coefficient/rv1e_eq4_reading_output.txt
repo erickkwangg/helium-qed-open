@@ -1,0 +1,7 @@
+eq:4 at lines 235-290; E_sec at lines 316-322
+symbols in the reviewer's reading of eq:4: B50, C40, E0, E4, Esec, Q1, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q21, Q22, Q24, Q25, Q28, Q3, Q4, Q51, Q53, Q59, Q61, Q62, Q6T, Q7, Q9, Qt52, Qt54, Qt55, Qt57, Qt58, Qt60, Qt63, Z, betaL
+symbols in the reviewer's reading of E_sec: S_FS, S_HR, S_R3
+eq:4:  reviewer's mechanical reading minus the project's transcription = 0
+E_sec: reviewer's mechanical reading minus the project's transcription = 0
+coefficient of Z^2 Qt57 in E^(7,0) (the weight of Qt57_1 in c1^(7,0)): -log(2)/pi + 57/(40*pi) = 0.2329559877
+  => the reviewer's Qt57_1 (0.3325057, against the project's 0.332534) moves c1^(7,0) by -6.59e-6

@@ -1,0 +1,49 @@
+eq:3 found at lines 212-233 of the LaTeX file
+Mechanical reading of eq:3 (reviewer's converter), symbols found:
+   E0, E4, Q1, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q21, Q22, Q24, Q28, Q3, Q4, Q51, Q53, Q62, Q6T, Q7, Qt57, SHR, Z
+   number of monomials in 3 pi E^(7,1): 28
+
+c0^(7,1)(2^3S) from eq:3 with the project's exact leading values:
+    value: 1.91324564799894
+    hydrogen theory (1/pi)[A61(1s) + A61(2s)/8] = 1.91324564799894 ; difference: 0
+    YPP23 Table 2 prints 1.913246
+
+first-order inputs the Z^5 coefficient needs: E0_1, E4_1, Q11_1, Q12_1, Q15_1, Q1_1, Q21_1, Q22_1, Q28_1, Q3_1, Q4_1, Q51_1, Q53_1, Qt57_1, SHR_1
+leading-order symbols left in the Z^5 coefficient after substitution (must be none): []
+
+c1^(7,1)(2^3S), reviewer's reading of eq:3 + project's inputs: -0.482877049
+project (c1_71_result_output.txt): -0.482877 ; YPP23 Table 2 (a fit over Z = 2..12): -0.48289(4)
+
+Breakdown of c1^(7,1)(2^3S) (contribution of each input; ESTIMATES where first order):
+   first order of Q1      coefficient +0.720991 x value -0.422966942 = -0.304955240
+   first order of SHR     coefficient +0.212207 x value -1.173118338 = -0.248943443
+   first order of Q15     coefficient +0.848826 x value -0.175623830 = -0.149074137
+   first order of Qt57    coefficient +0.318310 x value +0.332534000 = +0.105848860
+   first order of E0      coefficient +0.412353 x value +0.187928669 = +0.077492922
+   first order of Q3      coefficient -0.233427 x value -0.331790025 = +0.077448833
+   first order of Q12     coefficient -0.530516 x value -0.123254706 = +0.065388652
+   first order of Q22     coefficient +0.212207 x value -0.275238090 = -0.058407337
+   first order of Q11     coefficient -0.265258 x value -0.190907494 = +0.050639786
+   first order of E4      coefficient +0.530516 x value +0.076935310 = +0.040815450
+   first order of Q28     coefficient -0.212207 x value -0.169762013 = +0.036024618
+   first order of Q21     coefficient +0.212207 x value -0.149293501 = -0.031681065
+   first order of Q4      coefficient +0.116714 x value -0.212346694 = -0.024783752
+   first order of Q53     coefficient +0.165786 x value -0.093964335 = -0.015578009
+   first order of Q51     coefficient +0.116714 x value +0.000000000 = +0.000000000
+   all leading-order (p = 5) terms                                    = -0.103113187
+   sum = -0.482877049
+
+Same formula with the reviewer's first-order values (rv1e_first_order_pair.py) where available:
+   E4    reviewer +0.0769352310  project +0.0769353100  shift of c1 -4.19e-08
+   Q1    reviewer -0.4229672609  project -0.4229669419  shift of c1 -2.30e-07
+   Q11   reviewer -0.1909074987  project -0.1909074942  shift of c1 +1.19e-09
+   Q12   reviewer -0.1232547054  project -0.1232547057  shift of c1 -1.59e-10
+   Q15   reviewer -0.1756238288  project -0.1756238298  shift of c1 +8.49e-10
+   Q21   reviewer -0.1492934978  project -0.1492935006  shift of c1 +5.94e-10
+   Q22   reviewer -0.2752384050  project -0.2752380901  shift of c1 -6.68e-08
+   Q3    reviewer -0.3317900556  project -0.3317900253  shift of c1 +7.07e-09
+   Q4    reviewer -0.2123466883  project -0.2123466940  shift of c1 +6.65e-10
+   Qt57  reviewer +0.3325057000  project +0.3325340000  shift of c1 -9.01e-06
+   c1^(7,1)(2^3S) with the reviewer's values: -0.4828864   (project inputs: -0.4828770; total shift -9.34e-06)
+   ... and with S_HR_1 = -1.17311797 (the project's helper-agent value): -0.4828863
+   YPP23 Table 2: -0.48289(4).  Largest single shift: Qt57_1 (the project's 0.332534, u 2.8e-5, is 1.0 u high).

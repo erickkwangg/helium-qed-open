@@ -1,0 +1,133 @@
+# indep_q63.py: reviewer's own quadrature on reviewer's own 2^3S wave functions (indep_hyl.py). PYP21 Table 4: Q9=0.038861 Q10=0.026567 Q18=0.011331 Q58=0.026515 Q62=-0.017688 Q63=-0.045609. Project H3 (Omega=18): Q62=-0.0176879504 Q63=-0.0345937960
+file=rvG_wfB_om6.json omega=6 N=84 a=2 b=17/20 grid 40x40x24 geo
+  exact (matrix) controls from indep_hyl.py: Q53=1.15466405830821 Q7=0.268197807429312 E=-2.1752293596718127264
+  Q53                                                   1.154664058308
+  Q7                                                    0.268197807429
+  Q9                                                    0.038861723159
+  Q10                                                   0.026568510830
+  Q18                                                   0.011330404978
+  Q58                                                   0.026516310748
+  Q62                                                  -0.017684313281
+  Q62*ln r                                             -0.024388212919
+  Q62*ln r1                                            -0.005997753629
+  Q62*ln r2                                             0.008346291272
+  abs(Q62 integrand)                                    16.607138205210
+  Q63 = Q62*(ln r + gamma)                             -0.034595875568
+  variant (ln r1 + gamma)                              -0.016205416278
+  variant (ln r2 + gamma)                              -0.001861371377
+  norm_quadrature/norm_exact                            1.000000000000
+  cancellation: sum|c phi|^2 / psi^2 (norm integral)    412.018539284311
+
+real	0m0.670s
+user	0m0.632s
+sys	0m0.035s
+file=rvG_wfB_om6.json omega=6 N=84 a=2 b=17/20 grid 40x40x24 lin
+  exact (matrix) controls from indep_hyl.py: Q53=1.15466405830821 Q7=0.268197807429312 E=-2.1752293596718127264
+  Q53                                                   1.154664058308
+  Q7                                                    0.268197807429
+  Q9                                                    0.038861661849
+  Q10                                                   0.026561738345
+  Q18                                                   0.011330404998
+  Q58                                                   0.026516310659
+  Q62                                                  -0.017684313241
+  Q62*ln r                                             -0.024388213121
+  Q62*ln r1                                            -0.005997753626
+  Q62*ln r2                                             0.008346291275
+  abs(Q62 integrand)                                    16.601219641787
+  Q63 = Q62*(ln r + gamma)                             -0.034595875746
+  variant (ln r1 + gamma)                              -0.016205416252
+  variant (ln r2 + gamma)                              -0.001861371350
+  norm_quadrature/norm_exact                            1.000000000000
+  cancellation: sum|c phi|^2 / psi^2 (norm integral)    412.018539284311
+
+real	0m0.669s
+user	0m0.633s
+sys	0m0.025s
+file=rvG_wfB_om8.json omega=8 N=165 a=2 b=17/20 grid 56x56x32 geo
+  exact (matrix) controls from indep_hyl.py: Q53=1.15466413829945 Q7=0.268197849668101 E=-2.1752293744540310672
+  Q53                                                   1.154664138299
+  Q7                                                    0.268197849668
+  Q9                                                    0.038861540426
+  Q10                                                   0.026567325301
+  Q18                                                   0.011330902361
+  Q58                                                   0.026515766512
+  Q62                                                  -0.017687316537
+  Q62*ln r                                             -0.024385877712
+  Q62*ln r1                                            -0.005993703487
+  Q62*ln r2                                             0.008349074312
+  abs(Q62 integrand)                                    17.737535832831
+  Q63 = Q62*(ln r + gamma)                             -0.034595273888
+  variant (ln r1 + gamma)                              -0.016203099663
+  variant (ln r2 + gamma)                              -0.001860321864
+  norm_quadrature/norm_exact                            1.000000000000
+  cancellation: sum|c phi|^2 / psi^2 (norm integral)    15880.081635729448
+
+real	0m2.447s
+user	0m2.419s
+sys	0m0.059s
+file=rvG_wfB_om8.json omega=8 N=165 a=2 b=17/20 grid 72x72x40 geo
+  exact (matrix) controls from indep_hyl.py: Q53=1.15466413829945 Q7=0.268197849668101 E=-2.1752293744540310672
+  Q53                                                   1.154664138299
+  Q7                                                    0.268197849668
+  Q9                                                    0.038861543155
+  Q10                                                   0.026567324830
+  Q18                                                   0.011330902499
+  Q58                                                   0.026515763251
+  Q62                                                  -0.017687314753
+  Q62*ln r                                             -0.024385888299
+  Q62*ln r1                                            -0.005993750146
+  Q62*ln r2                                             0.008349075709
+  abs(Q62 integrand)                                    18.682397163744
+  Q63 = Q62*(ln r + gamma)                             -0.034595283444
+  variant (ln r1 + gamma)                              -0.016203145292
+  variant (ln r2 + gamma)                              -0.001860319437
+  norm_quadrature/norm_exact                            1.000000000001
+  cancellation: sum|c phi|^2 / psi^2 (norm integral)    15880.081635729553
+
+real	0m5.258s
+user	0m5.158s
+sys	0m0.112s
+file=rvG_wfB_om8.json omega=8 N=165 a=2 b=17/20 grid 56x56x32 lin
+  exact (matrix) controls from indep_hyl.py: Q53=1.15466413829945 Q7=0.268197849668101 E=-2.1752293744540310672
+  Q53                                                   1.154664138299
+  Q7                                                    0.268197849668
+  Q9                                                    0.038861527466
+  Q10                                                   0.026565154417
+  Q18                                                   0.011330902363
+  Q58                                                   0.026515766503
+  Q62                                                  -0.017687316534
+  Q62*ln r                                             -0.024385877732
+  Q62*ln r1                                            -0.005993703487
+  Q62*ln r2                                             0.008349074312
+  abs(Q62 integrand)                                    17.740908544329
+  Q63 = Q62*(ln r + gamma)                             -0.034595273906
+  variant (ln r1 + gamma)                              -0.016203099660
+  variant (ln r2 + gamma)                              -0.001860321861
+  norm_quadrature/norm_exact                            1.000000000000
+  cancellation: sum|c phi|^2 / psi^2 (norm integral)    15880.081635729444
+
+real	0m2.507s
+user	0m2.481s
+sys	0m0.058s
+file=rvG_wfB_om10.json omega=10 N=286 a=2 b=17/20 grid 64x64x32 geo
+  exact (matrix) controls from indep_hyl.py: Q53=1.154664150446 Q7=0.268197854631626 E=-2.1752293775253150997
+  Q53                                                   1.154664150446
+  Q7                                                    0.268197854632
+  Q9                                                    0.038861499414
+  Q10                                                   0.026566995338
+  Q18                                                   0.011331052317
+  Q58                                                   0.026515544961
+  Q62                                                  -0.017687820842
+  Q62*ln r                                             -0.024384690529
+  Q62*ln r1                                            -0.005993103818
+  Q62*ln r2                                             0.008350424350
+  abs(Q62 integrand)                                    18.210746378468
+  Q63 = Q62*(ln r + gamma)                             -0.034594377796
+  variant (ln r1 + gamma)                              -0.016202791086
+  variant (ln r2 + gamma)                              -0.001859262918
+  norm_quadrature/norm_exact                            1.000000000000
+  cancellation: sum|c phi|^2 / psi^2 (norm integral)    5310095.698294749483
+
+real	0m5.184s
+user	0m5.067s
+sys	0m0.103s

@@ -1,0 +1,33 @@
+RV1 area D check 1: Thomson chain of the three-body contact term, Euclidean coordinate-space route
+(exploratory; SymPy results exact, quadrature results are estimates)
+
+A. Int dw/(2pi) a/((a^2+w^2)(k^2+w^2)(k'^2+w^2)) - [three time orderings]/(2k 2k') = 0
+   order a^0 of the orderings is 2/(k k'): True
+   order a^1 of the orderings is -C_s (PYP20 eq. E4, lines 858-862): True
+B. lap H + G = 0 (transversality);  (lap - w^2) G = 0 ;  G + w^2 H - 1/(4 pi r) = 0
+   static limit: alpha -> 1/(8*pi*r) , beta -> 1/(8*pi*r)   (Breit: both 1/(8 pi r))
+   radial decomposition of d_i d_j H, largest error over the 6 components at a test point: 0
+   angular averages at k = 2.3: errors -2.12e-22, 4.24e-22
+   defining k integral of D^{xx}, D^{zz} at w = 0.7, R = 1 (quadrature): 0.0142138056468, 0.0506063944716
+   closed form:                                                         0.0142138056468, 0.0506063944716
+C. tau(u) = R^2 Tr D(iu/R;R)^2 = exp(-2*u)/(8*pi**2) + exp(-2*u)/(4*pi**2*u) - exp(-u)/(4*pi**2*u**2) + 5*exp(-2*u)/(8*pi**2*u**2) - 3*exp(-u)/(4*pi**2*u**3) + 3*exp(-2*u)/(4*pi**2*u**3) + 3/(8*pi**2*u**4) - 3*exp(-u)/(4*pi**2*u**4) + 3*exp(-2*u)/(8*pi**2*u**4)
+   tau(0)  = 3/(32*pi**2)  (alpha^6 check: E_6 = (e^4/(3 m^3 R^2)) <p^2> tau(0)/2 = alpha^2 <p^2>/(4 m^3 R^2): True )
+   tau'(0) = -1/(6*pi**2)
+   Mellin transform near s = 0: pole coefficient -1/(6*pi**2) (must equal tau'(0))
+   K = FP Int_0^oo (tau - tau0)/u^2 du (Mellin, exact) = (-34 + 30*EulerGamma + log(8589934592))/(180*pi**2) = 0.003484506940004000255357117
+   K by quadrature of the split definition (estimate; series below u = 0.02 truncated at u^8): 0.003484506940004000298
+   difference from the exact value: 4.26e-20
+D. exact model g(beta) = (1/pi) Int_0^oo du beta/(beta^2+u^2) tau(u) against
+   tau0/2 + (beta/pi)(-tau1 ln beta + K);  beta = a R.  (quadrature, estimates)
+   beta = 1e-2: exact 0.004512182408476778  expansion 0.004512982338602478  (exact - expansion)/beta^2 = -0.0079993
+   beta = 1e-3: exact 0.004713400531508865  expansion 0.004713408685036028  (exact - expansion)/beta^2 = -0.00815353
+   beta = 1e-4: exact 0.004744590523279536  expansion 0.004744590605041193  (exact - expansion)/beta^2 = -0.00817617
+   beta = 1e-5: exact 0.004748822724759975  expansion 0.004748822725577891  (exact - expansion)/beta^2 = -0.00817915
+E. PYP20 printed H_L2 (lines 374-376) + H_4,3 (lines 966-970), contact combination b1 + b2/3,
+   with ln(2 Lambda) -> ln(2a): 16*ln2a/9 - 16*lnq/9 - 272/135 + 8*log(2)/45   (pole: 0 )
+   Fourier transforms from the master formula: 1/q^2 -> 1/(4*pi*r) ; ln q/q^2 -> (-lnr - EulerGamma)/(4*pi*r)
+   PYP20/X1 prediction: E_7 = (alpha^2/(2 pi m^3 R)) sum_n |p_n|^2 a_n * [ 16*lnaR/9 - 272/135 + 16*EulerGamma/9 + 88*log(2)/45 ]
+   this script:         E_7 = (alpha^2/(2 pi m^3 R)) sum_n |p_n|^2 a_n * [ 16*lnaR/9 - 272/135 + 16*EulerGamma/9 + 88*log(2)/45 ]
+   DIFFERENCE (this script - PYP20/X1): 0 = 0
+   log coefficient: script 16/9  PYP20/X1 16/9
+   constant: script -272/135 + 16*EulerGamma/9 + 88*log(2)/45 = 0.366834186994026   PYP20/X1 -272/135 + 16*EulerGamma/9 + 88*log(2)/45 = 0.366834186994026

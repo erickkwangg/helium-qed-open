@@ -1,0 +1,95 @@
+YPP23 Table 2, 2^3S, read mechanically: Z, E(7,2)/Z^6, E(7,1)/Z^6
+   2  -0.330089   1.725409
+   3  -0.338059   1.775871
+   4  -0.342592   1.805773
+   5  -0.345472   1.825149
+   6  -0.347456   1.838657
+   7  -0.348903   1.848593
+   8  -0.350005   1.856203
+   9  -0.350872   1.862214
+  10  -0.351571   1.867082
+  11  -0.352148   1.871104
+  12  -0.352630   1.874482
+
+analytic c0^(7,1) = 1.913245648, c0^(7,2) = -0.358098622
+
+=== E^(7,1)/Z^6: fits with c0 fixed; table rounding is 5e-7 (rms of a uniform +-5e-7 error: 2.9e-7)
+  c1 FREE:   zmin  n_free  c1            rms residual  max residual  points
+               2     4    -0.4829354   3.06e-07      5.10e-07     11
+               2     5    -0.4828823   1.70e-07      3.22e-07     11
+               2     6    -0.4828541   1.65e-07      3.66e-07     11
+               2     7    -0.4827025   1.57e-07      3.75e-07     11
+               3     4    -0.4829021   1.89e-07      3.04e-07     10
+               3     5    -0.4828658   1.75e-07      3.59e-07     10
+               3     6    -0.4827480   1.65e-07      3.80e-07     10
+               3     7    -0.4825686   1.64e-07      3.58e-07     10
+               4     4    -0.4828860   1.89e-07      3.38e-07     9
+               4     5    -0.4828007   1.75e-07      3.87e-07     9
+               4     6    -0.4826744   1.74e-07      3.67e-07     9
+               4     7    -0.4804465   1.63e-07      3.02e-07     9
+  spread of free-c1 fits: -0.482935 ... -0.480446; median -0.482827
+  c1 FIXED at the direct value -0.482877:  zmin  n_free  c2          rms residual  max residual
+               2     3     0.21377   8.58e-07      1.49e-06
+               2     4     0.21335   1.71e-07      3.37e-07
+               2     5     0.21330   1.68e-07      3.28e-07
+               2     6     0.21339   1.67e-07      3.47e-07
+               3     3     0.21351   2.56e-07      3.94e-07
+               3     4     0.21331   1.76e-07      3.33e-07
+               3     5     0.21334   1.76e-07      3.40e-07
+               3     6     0.21430   1.67e-07      3.90e-07
+               4     3     0.21342   1.91e-07      3.70e-07
+               4     4     0.21331   1.85e-07      3.31e-07
+               4     5     0.21389   1.77e-07      3.92e-07
+               4     6     0.21507   1.75e-07      3.79e-07
+
+=== E^(7,2)/Z^6: fits with c0 fixed; table rounding is 5e-7 (rms of a uniform +-5e-7 error: 2.9e-7)
+  c1 FREE:   zmin  n_free  c1            rms residual  max residual  points
+               2     4     0.0673344   2.53e-07      6.41e-07     11
+               2     5     0.0673195   2.42e-07      5.81e-07     11
+               2     6     0.0672660   2.31e-07      5.50e-07     11
+               2     7     0.0673113   2.30e-07      5.47e-07     11
+               3     4     0.0673262   2.57e-07      5.95e-07     10
+               3     5     0.0672827   2.42e-07      5.49e-07     10
+               3     6     0.0672771   2.42e-07      5.49e-07     10
+               3     7     0.0686231   2.03e-07      4.39e-07     10
+               4     4     0.0673047   2.57e-07      5.53e-07     9
+               4     5     0.0672577   2.54e-07      5.49e-07     9
+               4     6     0.0680793   2.16e-07      4.60e-07     9
+               4     7     0.0696666   2.12e-07      4.39e-07     9
+  spread of free-c1 fits: 0.067258 ... 0.069667; median 0.067315
+  c1 FIXED at the direct value 0.067317:  zmin  n_free  c2          rms residual  max residual
+               2     3    -0.02007   3.43e-07      5.26e-07
+               2     4    -0.01995   2.42e-07      5.70e-07
+               2     5    -0.01991   2.40e-07      6.01e-07
+               2     6    -0.02031   2.30e-07      5.47e-07
+               3     3    -0.02000   2.64e-07      5.20e-07
+               3     4    -0.01991   2.51e-07      6.06e-07
+               3     5    -0.02017   2.43e-07      5.52e-07
+               3     6    -0.02098   2.38e-07      5.38e-07
+               4     3    -0.01995   2.61e-07      5.97e-07
+               4     4    -0.02003   2.59e-07      5.65e-07
+               4     5    -0.02079   2.48e-07      5.31e-07
+               4     6    -0.01468   2.21e-07      4.92e-07
+
+=== 2^3P_0 and 2^3P_2, E^(7,1)/Z^6, Z = 2..10 (YPP23 Table 2), c0 fixed at the hydrogenic value
+    (A61(2p1/2) = 103/180, A61(2p3/2) = 29/90: reviewer's recollection of the hydrogen literature, confirmed
+     here only by reproducing Table 2's printed c0 = 1.705367 and 1.695420)
+  2^3P_0: c0 = 1.7053669; table Z = 2..10
+     zmin 2 n_free 4: c1 free -0.367321 (rms 2.4e-06);  c1 fixed at the project's -0.36802: rms 8.5e-06
+     zmin 2 n_free 5: c1 free -0.368022 (rms 2.2e-07);  c1 fixed at the project's -0.36802: rms 2.2e-07
+     zmin 2 n_free 6: c1 free -0.368229 (rms 1.3e-07);  c1 fixed at the project's -0.36802: rms 2.1e-07
+     zmin 3 n_free 4: c1 free -0.367757 (rms 5.1e-07);  c1 fixed at the project's -0.36802: rms 1.5e-06
+     zmin 3 n_free 5: c1 free -0.368153 (rms 1.5e-07);  c1 fixed at the project's -0.36802: rms 2.2e-07
+     zmin 3 n_free 6: c1 free -0.368717 (rms 8.0e-08);  c1 fixed at the project's -0.36802: rms 1.8e-07
+     free-c1 fits: -0.368717 ... -0.367321; project -0.36802; YPP23 prints -0.36803(5)
+  2^3P_2: c0 = 1.6954197; table Z = 2..10
+     zmin 2 n_free 4: c1 free -0.255089 (rms 2.1e-06);  c1 fixed at the project's -0.255674: rms 7.1e-06
+     zmin 2 n_free 5: c1 free -0.255687 (rms 3.1e-07);  c1 fixed at the project's -0.255674: rms 3.1e-07
+     zmin 2 n_free 6: c1 free -0.255569 (rms 2.9e-07);  c1 fixed at the project's -0.255674: rms 3.0e-07
+     zmin 3 n_free 4: c1 free -0.255466 (rms 3.7e-07);  c1 fixed at the project's -0.255674: rms 1.2e-06
+     zmin 3 n_free 5: c1 free -0.255624 (rms 3.2e-07);  c1 fixed at the project's -0.255674: rms 3.2e-07
+     zmin 3 n_free 6: c1 free -0.254587 (rms 2.0e-07);  c1 fixed at the project's -0.255674: rms 3.2e-07
+     free-c1 fits: -0.255687 ... -0.254587; project -0.255674; YPP23 prints -0.25568(5)
+
+Reading: if fits with c1 fixed at the direct value leave residuals at the rounding level (about 3e-7 rms),
+the table is consistent with the direct value; the spread of the free fits shows how well the table alone pins c1.

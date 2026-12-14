@@ -1,0 +1,39 @@
+coefficients (alpha^7 m per unit of Q):
+   Q3   -3.3593564074
+   Q6T   0.1224512753
+   Q10  -1.0032322217
+   Q18   1.3680740511
+   Q62  -0.3191951961
+   Q25   0.0411150270
+   Q52   0.6224726663
+   Q54   0.1697652726
+   Q55  -1.0504226244
+   Q58  -0.1697652726
+   Q60  -0.2228169203
+   Q61   0.0928403835
+   Q63   0.0848826363
+   Q63 coefficient 2Z/(15 pi) = 0.08488264
+
+2^3S
+   Table 4 values:   first -10.578803  sec -0.060327  E_exch -10.639130
+   project values:   first -10.577870  sec -0.060327  E_exch -10.638197   (project prints -10.638197)
+   PYP21 Table 5:    -10.639
+   Table-4 assembly - Table 5 = -0.000130 ;  project - Table 5 = +0.000803 ; project - Table-4 assembly = +0.000933
+   Q63: project - Table 4 = +0.011015  -> effect +0.000935 alpha^7 m
+   part of E_exch NOT recomputed by the project (2 x S_EX from PYP21): -0.061092 = 0.57% of E_exch
+   largest terms: Q3 -15.6167, Q52 +5.0582, Q10 -0.0267, Q61 +0.0197, Q55 -0.0185, Q60 -0.0162
+   Q63 that would reproduce Table 5's central value with all other Table 4 entries: -0.0441 (+-0.0059 for +-0.0005)
+
+2^3P
+   Table 4 values:   first -9.950878  sec 0.000020  E_exch -9.950857
+   project values:   first -9.952603  sec 0.000021  E_exch -9.952583   (project prints -9.952583)
+   PYP21 Table 5:    -9.950
+   Table-4 assembly - Table 5 = -0.000857 ;  project - Table 5 = -0.002583 ; project - Table-4 assembly = -0.001725
+   Q63: project - Table 4 = -0.020337  -> effect -0.001726 alpha^7 m
+   part of E_exch NOT recomputed by the project (2 x S_EX from PYP21): +0.000118 = -0.00% of E_exch
+   largest terms: Q3 -14.6124, Q52 +4.6774, Q10 -0.0435, Q18 +0.0414, Q55 -0.0286, Q61 +0.0210
+   Q63 that would reproduce Table 5's central value with all other Table 4 entries: -0.0353 (+-0.0059 for +-0.0005)
+
+2^3S hybrid: reviewer's own Q3,Q52,Q7,Q53,Q9,Q10,Q18,Q58,Q62,Q63; Table 4 for Q6T,Q25,Q54,Q55,Q59,Q60,Q61; S_EX from Table 2
+   first -10.577868  sec -0.060327  E_exch -10.638195
+   reviewer's own share of the first-order sum: -10.571462 of -10.577868

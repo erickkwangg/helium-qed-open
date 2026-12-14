@@ -1,0 +1,12 @@
+functions: 355 ; exponent-sum tables: 31 ; time 13.1 s
+Z* = 455514113/500000000 ; Z* < 9111/10000: True
+norm S > 0: True
+T/S = 0.41498621205651681221  V/S = 1.15621728560881908976  W/S = 0.22337415605723487388
+R(Z*)   = -0.4149862144649861250833567
+-Z*^2/2 = -0.4149862142843535606218097
+margin (exact rational, my integrals) = 1.806325986850679e-10 ; positive: True
+my exact margin == the project's stored exact margin (certificate_margin_exact.txt): True
+
+real	0m13.239s
+user	0m8.288s
+sys	0m0.037s

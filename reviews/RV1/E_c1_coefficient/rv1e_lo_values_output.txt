@@ -1,0 +1,18 @@
+Reviewer's leading-order values for 1s2s 3S (Z = 1), own route (ESTIMATES, double-precision quadrature)
+  operator                                               reviewer      project (exact)  difference  grid change
+  Q7  = 1/r                                      0.18792866941015     0.18792866941015     2.8e-17      0.0e+00    kernel: 4*r1**4*t**2
+  Q11 = 1/r1^2                                   1.12500000000000     1.12500000000000     2.2e-16      2.2e-16    kernel: 2*r1**3*(t**2 + 1)
+  Q12 = 1/(r1 r2)                                0.20610425240055     0.20610425240055     0.0e+00      0.0e+00    kernel: 4*r1**3*t
+  Q13 = 1/(r1 r)                                 0.12362825788752     0.12362825788752     0.0e+00      1.4e-17    kernel: 2*r1**3*t*(t + 1)
+  Q14 = 1/(r1 r2 r)                              0.04732510288066     0.04732510288066     0.0e+00      0.0e+00    kernel: 4*r1**2*t
+  Q15 = 1/(r1^2 r2)                              0.24331275720165     0.24331275720165     2.8e-17      2.8e-17    kernel: 2*r1**2*(t + 1)
+  Q16 = 1/(r1^2 r)                               0.22498658056443     0.22498658056443     2.8e-17      5.6e-17    kernel: 2*r1**2*(t**2 + 1)
+  Q18 = (r1.r)/(r1^3 r^3)                        0.00167292940613     0.00167292940613    -2.2e-19      0.0e+00    kernel: 2*r1*t**2
+  Q53 = 1/r1                                     0.62500000000000     0.62500000000000     0.0e+00      0.0e+00    kernel: 2*r1**4*t*(t + 1)
+  Q62 = (r^2 r1^2 - 3 (r.r1)^2)/(r1^5 r^3)      -0.00277672097254    -0.00277672097254     0.0e+00      8.7e-19    kernel: 4*r1*t**2*(t**2 - 1)
+  Q1  = 4 pi delta(r1)     exact (SymPy, 1D): 9/4    project 9/4
+  Q3  = 4 pi delta(r1)/r2  exact (SymPy, 1D): 49/108    project 49/108
+  Q6T = 4 pi p delta(r) p  exact (SymPy, 1D): 1/162    project 1/162
+
+p = 5 part of c1^(7,1)(2^3S) from the reviewer's values (Q24_0 = 0 taken from the project): -0.103113186796
+project (c1_parts_output.txt 3b, sum of the computed p = 5 terms):                      -0.103113186796

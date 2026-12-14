@@ -1,0 +1,72 @@
+(A) beta_L(2^3S), arXiv:2207.04722v1 Table tab:S, read mechanically:
+    Z=2: -26.96937(2e-05), Z=3: -27.06348(2e-05), Z=4: -27.12756(2e-05), Z=5: -27.17105(2e-05), Z=6: -27.20208(2e-05), Z=7: -27.22524(2e-05), Z=8: -27.24314(2e-05), Z=9: -27.25738(3e-05), Z=10: -27.26898(4e-05), Z=11: -27.27859(4e-05), Z=12: -27.28677(5e-05)
+    beta_L0 = -27.381138 (analytic, same table, last row)
+    fits beta_L = beta_L0 + b1/Z + ... + bK/Z^K   (w = weighted by the printed uncertainties)
+      Zmin  K   b1 (unweighted)  rms        b1 (weighted)   chi2/dof
+        2   2   1.20041        4.6e-04    1.20159          498.47
+        2   3   1.18896        4.4e-05    1.18862            5.12
+        2   4   1.19153        2.3e-05    1.19224            0.49  <- acceptable (chi2/dof < 2, dof >= 4)
+        2   5   1.18856        1.8e-05    1.19003            0.34  <- acceptable (chi2/dof < 2, dof >= 4)
+        3   2   1.19467        9.8e-05    1.19527           17.23
+        3   3   1.19055        2.1e-05    1.19078            0.33  <- acceptable (chi2/dof < 2, dof >= 4)
+        3   4   1.18982        2.0e-05    1.19093            0.38  <- acceptable (chi2/dof < 2, dof >= 4)
+        3   5   1.18368        1.6e-05    1.18685            0.30  <- acceptable (chi2/dof < 2, dof >= 4)
+        4   2   1.19320        4.5e-05    1.19367            2.28
+        4   3   1.19039        2.2e-05    1.19097            0.37  <- acceptable (chi2/dof < 2, dof >= 4)
+        4   4   1.18706        1.8e-05    1.18898            0.34  <- acceptable (chi2/dof < 2, dof >= 4)
+        4   5   1.17346        1.4e-05    1.18100            0.31  <- acceptable (chi2/dof < 2, dof >= 4)
+    acceptable weighted fits: b1 = 1.1810 ... 1.1922 (n = 8); all 12 unweighted fits: project's 1.1735 ... 1.2004
+    project's assembly (c1_70_assembly_output.txt): c1^(7,0) = K1 + C1B0*beta_L0 + C1B1*beta_L1 with
+      K1 = -1.948447418, C1B0*beta_L0 = +1.843224, so the part that does not need the beta_L table is -0.105224
+      beta_L1 = 1.1810: beta_L1 term = +0.42291; c1^(7,0) = +0.31769   (YPP23 Table 2: 0.3211(4))
+      beta_L1 = 1.1904: beta_L1 term = +0.42628; c1^(7,0) = +0.32106   (YPP23 Table 2: 0.3211(4))
+      beta_L1 = 1.1922: beta_L1 term = +0.42694; c1^(7,0) = +0.32172   (YPP23 Table 2: 0.3211(4))
+      beta_L1 = 1.1901: beta_L1 term = +0.42617; c1^(7,0) = +0.32095   (YPP23 Table 2: 0.3211(4))
+    YPP23's 0.3211(4) minus the non-table part needs beta_L1 = 1.1905 +- 0.0011
+
+(B) ln(k0/Z^2)(2^3S), arXiv:1001.0406v2 Table tab:bethelog, read mechanically (first row of each Z):
+    Z= 2: 2.97774245929 (2e-11)
+    Z= 3: 2.97385170992 (4e-11)
+    Z= 4: 2.97173557890 (7e-11)
+    Z= 5: 2.97042496490 (8e-11)
+    Z= 6: 2.96953707190 (3e-10)
+    Z= 7: 2.96889681400 (1e-09)
+    Z= 8: 2.96841364500 (2e-09)
+    Z= 9: 2.96803622700 (5e-09)
+    Z=10: 2.96773334100 (9e-09)
+    Z=11: 2.96748493000 (2e-08)
+    Z=12: 2.96727754000 (3e-08)
+  (1) printed expansion c0 + c1/Z + ... + c4/Z^4 minus the printed table value, in units of the printed uncertainty:
+      Z= 2: model - table = +2.03e-05  = +1014254.3 sigma
+      Z= 3: model - table = +1.23e-06  =  +30745.8 sigma
+      Z= 4: model - table = +8.15e-08  =   +1164.7 sigma
+      Z= 5: model - table = -3.46e-09  =     -43.2 sigma
+      Z= 6: model - table = -4.07e-09  =     -13.6 sigma
+      Z= 7: model - table = -2.44e-09  =      -2.4 sigma
+      Z= 8: model - table = -3.53e-09  =      -1.8 sigma
+      Z= 9: model - table = -4.56e-09  =      -0.9 sigma
+      Z=10: model - table = -4.06e-09  =      -0.5 sigma
+      Z=11: model - table = +2.89e-10  =      +0.0 sigma
+      Z=12: model - table = -9.51e-10  =      -0.0 sigma
+      (c0 is printed to 8 decimals, so an offset below 5e-9 is rounding of c0)
+  (2) weighted fits, c0 FREE (so that its 9th decimal does not bias c1): c1, c0, chi2/dof
+      Zmin=2 K=5: c1 = 0.02776391  c0 = 2.964977437  chi2/dof =       0.03
+      Zmin=2 K=6: c1 = 0.02776610  c0 = 2.964977361  chi2/dof =       0.02
+      Zmin=2 K=7: c1 = 0.02778710  c0 = 2.964976804  chi2/dof =       0.01
+      Zmin=3 K=5: c1 = 0.02776536  c0 = 2.964977382  chi2/dof =       0.02
+      Zmin=3 K=6: c1 = 0.02778176  c0 = 2.964976922  chi2/dof =       0.01
+      Zmin=3 K=7: c1 = 0.02771851  c0 = 2.964978334  chi2/dof =       0.01
+      Zmin=4 K=5: c1 = 0.02777550  c0 = 2.964977070  chi2/dof =       0.01
+      Zmin=4 K=6: c1 = 0.02774298  c0 = 2.964977852  chi2/dof =       0.01
+      Zmin=4 K=7: c1 = 0.02737170  c0 = 2.964985073  chi2/dof =       0.01
+  (3) unweighted fits with c0 = 2.96497759 fixed (the printed value): rms residual with c1 free / fixed at YP10 / fixed at project
+      Zmin  n   c1 free      rms free   rms c1=0.02775943   rms c1=0.0277583
+        2   4   0.02776593   3.1e-08    9.4e-08             1.1e-07
+        2   5   0.02775954   2.3e-09    2.3e-09             6.1e-09
+        2   6   0.02775804   1.0e-09    2.1e-09             1.1e-09
+        3   4   0.02776189   6.7e-09    1.8e-08             2.5e-08
+        3   5   0.02775855   1.2e-09    2.1e-09             1.3e-09
+        3   6   0.02775675   8.5e-10    1.5e-09             1.1e-09
+        4   4   0.02776020   2.4e-09    3.6e-09             7.0e-09
+        4   5   0.02775752   9.0e-10    1.8e-09             1.1e-09
+        4   6   0.02775706   8.9e-10    9.7e-10             9.2e-10

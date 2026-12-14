@@ -1,0 +1,74 @@
+(a) published numbers and fitting calls in the c1^(7,1) pipeline scripts
+  c1_parts.py: 2 hit(s)
+     line 217 [print/doc] ['48289']: print("    Published total for comparison only when complete: c1^(7,1) = -0.48289(4) (2^3S),")
+     line 218 [print/doc] ['36803', '25568']: print("    -0.36803(5) (2^3P_0), -0.25568(5) (2^3P_2) (Table 2; the J dependence is not in eq:3).")
+  hydrogenic_lo.py: 0 hit(s)
+  first_order_delta.py: 2 hit(s)
+     line 9 [CODE] ['211484', '085951']: of <delta^3(r1) + delta^3(r2)> as delta_1 = -0.211484 (2^3S) and -0.085951 (2^3P), in units Z^3/pi
+     line 228 [CODE] ['211484', '085951']: for st, label, drake, c172 in (("S", "2^3S", "-0.211484", "0.067317"), ("P", "2^3P", "-0.085951", "0.027359")):
+  pair_function.py: 0 hit(s)
+  gradient_pair_lo.py: 0 hit(s)
+  c1_first_order.py: 0 hit(s)
+  breit_first_order.py: 0 hit(s)
+  q51_first_order.py: 0 hit(s)
+  qt57_first_order.py: 0 hit(s)
+  s_hr_lo.py: 3 hit(s)
+     line 23 [CODE] ['1.913246']: pair_function.py's A_0, Q24_0, and run 3's Q51_0 and Qt57_0) and S0, against YPP23 Table 2's c0^(7,1) = 1.913246
+     line 49 [print/doc] ['1.913246', '1.705367', '1.695420']: # YPP23 Table 2 c0^(7,1) (checked transcription, S5/S6): 2^3S 1.913246; 2^3P_0 1.705367; 2^3P_2 1.695420.
+     line 54 [CODE] ['1.913246', '1.705367', '1.695420']: C0_TABLE2 = {"3S": 1.913246, "3P": (1.705367 + 2 * 1.695420) / 3}
+  s_hr_dl.py: 2 hit(s)
+     line 22 [CODE] ['3.630381', '2.973959']: Check: YPP23 Table 2's c0^(7,1) (analytic in YPP23, eq:27) needs S0 = 3.630381 (2^3S) and 2.973959 (2^3P centroid);
+     line 213 [CODE] ['3.630381', '2.973959']: TARGET_S0 = {"3S": 3.630381, "3P": 2.973959}  # implied by YPP23 Table 2 c0^(7,1) (s_hr_lo.py output, run 3)
+  s_hr_first_order.py: 0 hit(s)
+  oo_t3_3p.py: 0 hit(s)
+  c1_71_result.py: 1 hit(s)
+     line 7 [CODE] ['48289']: `tab:ma7`, row c_1, column 2^3S E^(7,1)/Z^6: -0.48289(4)).
+  fs_log_terms.py: 1 hit(s)
+     line 283 [CODE] []: coef, *_ = np.linalg.lstsq(A, np.array(y) - a0, rcond=None)
+  fs_log_d1.py: 0 hit(s)
+  fs_log_t3.py: 0 hit(s)
+  fs_log_result.py: 0 hit(s)
+
+(b) conclusion sentences in the project's documents (file:line, excerpt)
+  JOURNAL.md:381 [is right for 2] ...- Found (what it means, a judgment): the coefficient that R2 and H1 subtract from the all-order data is right for 2³S. So their 1/Z¹ deviation cannot come from an error in c₁⁽⁷,¹⁾ for 2³S. Still open: the non-log coefficient c₁⁽⁷,⁰⁾ (for 2³P, see the next point)....
+
+  JOURNAL.md:381 [cannot come from] ...- Found (what it means, a judgment): the coefficient that R2 and H1 subtract from the all-order data is right for 2³S. So their 1/Z¹ deviation cannot come from an error in c₁⁽⁷,¹⁾ for 2³S. Still open: the non-log coefficient c₁⁽⁷,⁰⁾ (for 2³P, see the next point)....
+
+  JOURNAL.md:394 [cannot come from] ..., and now without any published fine-structure number as input. So the single-log 1/Z coefficient is confirmed by a direct calculation in all three levels YPP23 prints (2³S in run 4). For R2 and H1 this means their 1/Z¹ deviation cannot come from this coefficient (a judgment)....
+
+  JOURNAL.md:394 [is confirmed by a direct] ...r 2³P₀ and −0.255 674 for 2³P₂ (uncertainties below 10⁻⁵, estimates). YPP23 Table 2 prints −0.368 03(5) and −0.255 68(5). They agree, and now without any published fine-structure number as input. So the single-log 1/Z coefficient is confirmed by a direct calculation in all three levels YPP23 prints (2³S in run 4). For R2 and H1 this means their 1/Z¹ deviation cannot come from this coefficient (a judgment)....
+
+  JOURNAL.md:394 [confirmed by a direct calculation] ...³P₀ and −0.255 674 for 2³P₂ (uncertainties below 10⁻⁵, estimates). YPP23 Table 2 prints −0.368 03(5) and −0.255 68(5). They agree, and now without any published fine-structure number as input. So the single-log 1/Z coefficient is confirmed by a direct calculation in all three levels YPP23 prints (2³S in run 4). For R2 and H1 this means their 1/Z¹ deviation cannot come from this coefficient (a judgment)....
+
+  JOURNAL.md:416 [cannot come from] ...- What it means (judgment): YPP23's fitted c₁⁽⁷,⁰⁾ for 2³S is what its own formula gives, if the published β_L is right. R2's 1/Z¹ deviation for 2³S (−0.25) is about 25 times larger than this check's uncertainty. So it cannot come from YPP23's fit of this coefficient. This is not yet the fully independent check H2 asks for: that needs our own β_L, which is the hard part....
+
+  helium/TASKS.md:87 [cannot come from] ...−0.050 94, −0.112 22…−0.112 37). Levels = run 4's centroid −0.288 632 + our offsets: the comparison above. Judgment: YPP23's fitted c₁⁽⁷,¹⁾ is confirmed by a direct calculation in all three levels, so R2's and H1's 1/Z¹ deviation cannot come from it; run 4's conditional route (fs_log_compare.py) is superseded. Against H1: its variant CR2 (c₁⁽⁷,¹⁾ released; D = −0.69, −0.70, −0.57, U = 0.93, 1.36, 1.31) need not b...
+
+  helium/TASKS.md:87 [cannot come from] ...4) (S5/S6-checked CSV): difference +1.3 × 10⁻⁵, they agree.** This checks every first-order input of eq:3 from runs 1–4 together, and confirms the fitted c₁⁽⁷,¹⁾ that R2 and H1 subtract, for 2³S (judgment: so their 1/Z¹ deviation cannot come from this coefficient for 2³S). Against H1: its variant CR2 released c₁⁽⁷,¹⁾ and fitted an extra single log of +0.07 ± 0.14 (2³S); the direct value fixes it at +1.3 × 10⁻⁵ ± ...
+
+  helium/TASKS.md:87 [is confirmed by a direct] ... (0,2) −0.112 346, inside the spread of fits of the paper's own Z = 2…10 table (−0.050 85…−0.050 94, −0.112 22…−0.112 37). Levels = run 4's centroid −0.288 632 + our offsets: the comparison above. Judgment: YPP23's fitted c₁⁽⁷,¹⁾ is confirmed by a direct calculation in all three levels, so R2's and H1's 1/Z¹ deviation cannot come from it; run 4's conditional route (fs_log_compare.py) is superseded. Against H1: its varian...
+
+  helium/TASKS.md:87 [confirmed by a direct calculation] ...,2) −0.112 346, inside the spread of fits of the paper's own Z = 2…10 table (−0.050 85…−0.050 94, −0.112 22…−0.112 37). Levels = run 4's centroid −0.288 632 + our offsets: the comparison above. Judgment: YPP23's fitted c₁⁽⁷,¹⁾ is confirmed by a direct calculation in all three levels, so R2's and H1's 1/Z¹ deviation cannot come from it; run 4's conditional route (fs_log_compare.py) is superseded. Against H1: its variant CR2 (c₁⁽⁷,...
+
+  helium/TASKS.md:87 [fixes it at] ...⁾ that R2 and H1 subtract, for 2³S (judgment: so their 1/Z¹ deviation cannot come from this coefficient for 2³S). Against H1: its variant CR2 released c₁⁽⁷,¹⁾ and fitted an extra single log of +0.07 ± 0.14 (2³S); the direct value fixes it at +1.3 × 10⁻⁵ ± 4 × 10⁻⁵, consistent and 10⁴ times tighter; H1's radiative/two-photon split c₇₁,N is not settled by the total (NOTES 4d, 5). **2³P centroid: c₁⁽⁷,¹⁾ = −0.2...
+
+  helium/TASKS.md:87 [need not be weighed] ... in all three levels, so R2's and H1's 1/Z¹ deviation cannot come from it; run 4's conditional route (fs_log_compare.py) is superseded. Against H1: its variant CR2 (c₁⁽⁷,¹⁾ released; D = −0.69, −0.70, −0.57, U = 0.93, 1.36, 1.31) need not be weighed in any state now; the extra single log it fitted is fixed at ≤ 1.3 × 10⁻⁵ by the direct values (NOTES 4e). (d) `e70_parts.py`: first step to c₁⁽⁷,⁰⁾. YPP23 eq:4 (lines 2...
+
+  helium/TASKS.md:87 [is fixed at] ...m it; run 4's conditional route (fs_log_compare.py) is superseded. Against H1: its variant CR2 (c₁⁽⁷,¹⁾ released; D = −0.69, −0.70, −0.57, U = 0.93, 1.36, 1.31) need not be weighed in any state now; the extra single log it fitted is fixed at ≤ 1.3 × 10⁻⁵ by the direct values (NOTES 4e). (d) `e70_parts.py`: first step to c₁⁽⁷,⁰⁾. YPP23 eq:4 (lines 236–289) and E_sec (lines 315–321) are transcribed, and a mech...
+
+  helium/TASKS.md:87 [10⁴ times tighter] ...eir 1/Z¹ deviation cannot come from this coefficient for 2³S). Against H1: its variant CR2 released c₁⁽⁷,¹⁾ and fitted an extra single log of +0.07 ± 0.14 (2³S); the direct value fixes it at +1.3 × 10⁻⁵ ± 4 × 10⁻⁵, consistent and 10⁴ times tighter; H1's radiative/two-photon split c₇₁,N is not settled by the total (NOTES 4d, 5). **2³P centroid: c₁⁽⁷,¹⁾ = −0.288 632 (u = 4 × 10⁻⁶)**. Table 2 prints 2³P₀ and 2³P₂ onl...
+
+  helium/TASKS.md:131 [correct for 2³S] ...ustified uncertainty estimates, circular checks (a "check" that shares the thing it checks), overclaims, and breaks of CLAUDE.md's rules. Then judge the hunt as a whole: are the conclusions drawn so far (E_exch ruled out; c₁⁽⁷,¹⁾ correct for 2³S; P-012 too small) justified, what has been missed, and what should the next tasks be, ranked by how likely they are to find the 3.5 α⁷m discrepancy. Do not change other ...
+
+  helium/derivation/c1-coefficient/NOTES.md:307 [is confirmed by a direct] ...- (ii) YPP23's c₁⁽⁷,¹⁾, which their text suggests comes from a fit over Z = 2 to 12 (section 1), is confirmed by a direct perturbative calculation for 2³S at the 3 × 10⁻⁵ level....
+
+  helium/derivation/c1-coefficient/NOTES.md:308 [cannot come from] ...- (iii) For R2 and H1 this closes one route. Their 1/Z¹ deviation in the all-order comparison cannot come from an error in the subtracted c₁⁽⁷,¹⁾ for 2³S. What remains for the all-order comparison is c₁⁽⁷,⁰⁾ (eq:4, with β_L's 1/Z coefficient) and the all-order data themselves....
+
+  helium/derivation/c1-coefficient/NOTES.md:349 [cannot come from] ... borrowed numbers) is no longer needed. It also confirms that the fine-structure part YPP23 added is the PRL's `E7log` read literally. For R2 and H1: the c₁⁽⁷,¹⁾ they subtract is right in all three states, so their 1/Z¹ deviation cannot come from it....
+
+  helium/derivation/c1-coefficient/NOTES.md:349 [is confirmed by a direct] ...- What it checks (*judgment*): run 4's centroid c₁⁽⁷,¹⁾ (−0.288 632) together with our own fine-structure log terms reproduces both printed 2³P levels. So YPP23's fitted c₁⁽⁷,¹⁾ is confirmed by a direct calculation for all three levels, and run 4's conditional route (fs_log_compare.py, borrowed numbers) is no longer needed. It also confirms that the fine-structure part ...
+
+  helium/derivation/c1-coefficient/NOTES.md:349 [confirmed by a direct calculation] ...- What it checks (*judgment*): run 4's centroid c₁⁽⁷,¹⁾ (−0.288 632) together with our own fine-structure log terms reproduces both printed 2³P levels. So YPP23's fitted c₁⁽⁷,¹⁾ is confirmed by a direct calculation for all three levels, and run 4's conditional route (fs_log_compare.py, borrowed numbers) is no longer needed. It also confirms that the fine-structure part YPP23 added ...
+
+  helium/derivation/c1-coefficient/NOTES.md:350 [need not be weighed] ...le log only for 2³S (+0.07 ± 0.14; run 4 fixed it at +1.3 × 10⁻⁵ ± 4 × 10⁻⁵). For 2³P₀ and 2³P₂ the direct values now fix it at +1.0 × 10⁻⁵ and +5.7 × 10⁻⁶ (ours minus YPP23's, each within about 6 × 10⁻⁵ combined). So variant CR2 need not be weighed in any of the three states, and fixing c₁⁽⁷,¹⁾ as R2 and H1's primary fits do is justified (*judgment*). H1's radiative/two-photon split of c₁⁽⁷,¹⁾ (c₇₁,N) is still not ...
+
