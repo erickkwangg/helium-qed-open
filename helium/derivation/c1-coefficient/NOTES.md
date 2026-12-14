@@ -355,6 +355,8 @@ Checks:
 - At quadrature orders 8 and 12, Q₇, Q₅₃, Q₁₈ and Q₆₂ agree with run 1's exact values to 5 × 10⁻¹¹ or better. The norms agree to 6 × 10⁻¹¹.
 - Exact values: Q₃ = 49/108 and 1/2, as in run 1. Q̃₅₂ = 1 − (59/108) ln 2 + (8/27) ln 3 = 0.946 851 015 for 2³S, and 11/12 for 2³P. Q̃₅₂ comes from the closed form ∫rⁿe^(−λr)(ln r + γ)dr = n!/λⁿ⁺¹(Hₙ − ln λ).
 
+- A second code path checks Q₉, Q₅₉ and Q̃₅₈ ([e70_lo_check.py](e70_lo_check.py), output [e70_lo_check_output.txt](e70_lo_check_output.txt)). It is run 4's (r₁, r₂, r₁₂) quadrature with the densities written out directly. It converges monotonically to H3's values: at 16, 24, 32 nodes it differs by −5.5, −1.2, −0.37 × 10⁻⁷ for Q₉ (both states) and by −2.8 (−3.1), −0.6, −0.2 × 10⁻⁷ for Q₅₉. For Q̃₅₈ it ends 3 × 10⁻¹² away. Its control Q₁₈ is 6 × 10⁻¹³ from run 1's exact value.
+
 Values: estimates, with u ≤ 1 × 10⁻¹¹ from the two quadrature orders.
 
 | | Q₉ | Q₅₉ | Q₆₁ | Q₂₅ | Q̃₅₅ | Q̃₅₈ | Q̃₆₀ | Q̃₆₃ |
@@ -433,6 +435,7 @@ Run 3's list, kept for reference (item 1 is done for 2³S):
 | [fs_log_t3.py](fs_log_t3.py), [fs_log_t3_output.txt](fs_log_t3_output.txt) | Run 5: two-body part (spin–other-orbit κ_SOO, spin–spin τ) by quadrature, triplet spin algebra and J factors (about 30 s) |
 | [e70_parts.py](e70_parts.py), [e70_parts_output.txt](e70_parts_output.txt) | Run 5: YPP23 eq:4 and E_sec transcribed, mechanical reading (`--source helike_ma7_4.tex`), power counting for c₁⁽⁷,⁰⁾ |
 | [e70_lo_quadrature.py](e70_lo_quadrature.py), [e70_lo_quadrature_output.txt](e70_lo_quadrature_output.txt) | Run 5: leading-order values of nine of the ten new p = 5 terms (H3's quadrature on the hydrogenic states, Q̃₅₂ exact) and their coefficient × value (about 1 minute) |
+| [e70_lo_check.py](e70_lo_check.py), [e70_lo_check_output.txt](e70_lo_check_output.txt) | Run 5: Q₉, Q₅₉, Q̃₅₈ by a second code path (run 4's quadrature), converging to e70_lo_quadrature's values (about 1 minute) |
 | [cold_review_run5/](cold_review_run5/) | Run 5: the helper agent's cold-review scripts (copied unchanged; README) and the comparison with our values ([compare_with_lead.py](cold_review_run5/compare_with_lead.py)) |
 | [fs_log_result.py](fs_log_result.py), [fs_log_result_output.txt](fs_log_result_output.txt) | Run 5: assembly; intervals against the table fits; c₁⁽⁷,¹⁾ for 2³P₀ and 2³P₂ against YPP23 Table 2 (reads the committed outputs) |
 | [s1_formula_check.py](s1_formula_check.py), [s1_formula_check_output.txt](s1_formula_check_output.txt) | Run 4: code checks of the S_HR,₁ formula (random matrices) and of χ = R₀Oψ₀ (two-electron equation on the term dicts; about 10 s) |

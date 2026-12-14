@@ -1,0 +1,9 @@
+H2 run 5: Q9, Q59, Qt58 at leading order by run 4's quadrature (a second code path; estimates).
+  2^3S control Q18 = 1.6729294066421e-03 (run 1 exact 1.6729294061271e-03; diff 5.1e-13)
+  2^3S Q9    = 1.3141553130973e-02; e70_lo_quadrature 1.3141590448034e-02; this minus that at nodes (16, 24, 32): -5.5e-07, -1.2e-07, -3.7e-08
+  2^3S Q59   = 9.6299030739890e-03; e70_lo_quadrature 9.6299217339966e-03; this minus that at nodes (16, 24, 32): -2.8e-07, -5.8e-08, -1.9e-08
+  2^3S Qt58  = 4.9059664334946e-03; e70_lo_quadrature 4.9059664361256e-03; this minus that at nodes (16, 24, 32): -4.7e-10, -2.4e-11, -2.6e-12
+  2^3P control Q18 = 1.0743843747652e-02 (run 1 exact 1.0743843747067e-02; diff 5.9e-13)
+  2^3P Q9    = 2.5946859073812e-02; e70_lo_quadrature 2.5946896392783e-02; this minus that at nodes (16, 24, 32): -5.5e-07, -1.2e-07, -3.7e-08
+  2^3P Q59   = 2.2331972897970e-02; e70_lo_quadrature 2.2331994047262e-02; this minus that at nodes (16, 24, 32): -3.1e-07, -6.5e-08, -2.1e-08
+  2^3P Qt58  = 1.6808031937256e-02; e70_lo_quadrature 1.6808031940282e-02; this minus that at nodes (16, 24, 32): -5.6e-10, -2.8e-11, -3.0e-12
