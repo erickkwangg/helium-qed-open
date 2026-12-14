@@ -134,6 +134,11 @@ def test_dalgarno_lewis_functions_closed_forms():
     assert sp.simplify(sp.expand(sp.expand_log(sp.expand(e1), force=True))) == 0
     assert sp.simplify(sp.expand(sp.expand_log(sp.expand(e2), force=True))) == 0
     assert (ab1, ab2) == (2, R(1, 4))
+    # general solver, a = 1/r: s and p waves (u_2p is the first p-wave function used)
+    v1, _ = fo.dl_function(1, 0, h.R10, R(-1, 2), 1 / r)
+    v2, _ = fo.dl_function(2, 1, h.R21, R(-1, 8), 1 / r)
+    assert sp.simplify(v1 * sp.exp(r) - (3 - 2 * r)) == 0
+    assert sp.simplify(v2 * sp.exp(r / 2) - sp.sqrt(6) * (5 * r - r**2) / 24) == 0
 
 
 def test_first_order_delta_regenerates_output_and_matches_drake():
@@ -146,3 +151,9 @@ def test_first_order_delta_regenerates_output_and_matches_drake():
     d1 = [float(line.split("=")[1].split("(")[0]) for line in buf.getvalue().splitlines() if "delta_1 = -" in line]
     assert len(d1) == 2
     assert abs(d1[0] - (-0.211484)) < 5e-7 and abs(d1[1] - (-0.085951)) < 5e-7
+    # a = 1/r: the first-order coefficient equals the exact Hellmann-Feynman value -e1/2
+    hf = [line for line in buf.getvalue().splitlines() if "-e1/2 = -" in line]
+    assert len(hf) == 2
+    for line in hf:
+        a56 = float(line.split("(40 nodes),")[1].split("(56)")[0])
+        assert abs(a56 - float(line.rsplit("=", 1)[1])) < 1e-13

@@ -1,6 +1,8 @@
 """H2: first-order 1/Z correction of the contact density, delta_1, by exact Dalgarno-Lewis functions.
 
 Run 1 result: delta_1 = -0.2114836 (2^3S) and -0.0859509 (2^3P), Drake's printed values to all six digits.
+Also (dl_function, first_order_one_body): smooth one-body operators a(r), s and p waves; a = 1/r reproduces
+the exact Hellmann-Feynman value, and a = 1/r^2 gives the first-order coefficient of Q11.
 
 Exploratory (D-003). Target: Q1 = 4 pi <delta^3(r1)> = Z^3 (q0 + q1/Z + ...). YPP23 (arXiv:2211.17062v1,
 helike_ma7_4.tex line 562, quoting Drake, Can. J. Phys. 66, 586 (1988)) gives the 1/Z coefficient
@@ -101,6 +103,40 @@ def dl_function_s(n, Rn, eps):
     return U, abar
 
 
+def dl_function(n, l, Rn, eps, a):
+    """Exact radial DL function U for (h_l - eps) U = (a - <a>_n) Rn, U orthogonal to Rn, a = a(r) smooth for r > 0.
+
+    Same reduction of order as dl_function_s, now with a general source and angular momentum l:
+    (W1^2 v')' = -2 (a - abar) W1^2, so v' = 2 (int_r^inf (a - abar) W1^2) / W1^2. It is regular at r = 0
+    because int_0^inf (a - abar) W1^2 = 0 by the definition of abar = <a>_n. Requires (a - abar) W1^2 to be a
+    polynomial times exp(-2r/n) (true for a = r^k with k >= -2l - 2). Verified exactly: the radial equation
+    and orthogonality. Returns (U, abar).
+    """
+    Rn_r = Rn(r)
+    beta = sp.Rational(2, n)
+    P = sp.expand(sp.powsimp((r * Rn_r) ** 2 * exp(beta * r)))
+    abar = _laplace(sp.expand(a * P), beta)
+    S = sp.expand((a - abar) * P)
+    if not S.is_polynomial(r):
+        raise ValueError(f"(a - <a>) W1^2 is not a polynomial times exp: {S}")
+    tail = 0
+    for k in range(sp.degree(S, r) + 1):
+        sk = S.coeff(r, k)
+        tail += sk * sum(sp.factorial(k) / sp.factorial(j) * r**j / beta ** (k - j + 1) for j in range(k + 1))
+    v = sp.integrate(sp.apart(sp.cancel(2 * tail / P), r), r)
+    c, lg = sp.Symbol("c"), sp.Symbol("lg")
+    rad = sp.expand(Rn_r * exp(r / n))
+    upoly = sp.expand(sp.cancel(sp.expand(rad * v).subs(log(r), lg))).subs(lg, log(r)) + c * rad
+    ortho = _laplace(sp.expand(upoly * rad * r**2), beta)
+    upoly = sp.expand(upoly.subs(c, sp.solve(ortho, c)[0]))
+    U = upoly * exp(-r / n)
+    res = sp.expand((-R(1, 2) * (sp.diff(U, r, 2) + 2 / r * sp.diff(U, r)) + R(l * (l + 1), 2) / r**2 * U
+                     - U / r - eps * U - (a - abar) * Rn_r) * exp(r / n))
+    assert sp.simplify(sp.expand(sp.expand_log(res, force=True))) == 0, res
+    assert sp.simplify(_laplace(sp.expand(U * Rn_r * r**2 * exp(beta * r)), beta)) == 0
+    return U, abar
+
+
 PANELS = [0.0, 0.25, 1.0, 2.5, 5.0, 10.0, 20.0, 35.0, 60.0]
 
 
@@ -158,6 +194,21 @@ def delta1(state, nodes=32):
     return q1, (u_a, u_b)
 
 
+def first_order_one_body(state, a, nodes=40):
+    """1/Z coefficient of <a(r1) + a(r2)> (Z-scaled) for a smooth one-body a(r); u_2p is nonzero here."""
+    u_a, _ = dl_function(1, 0, h.R10, R(-1, 2), a)
+    if state == "S":
+        b, (u_b, _), lx, ang = h.R20, dl_function(2, 0, h.R20, R(-1, 8), a), 0, 1.0
+    else:
+        b, (u_b, _), lx, ang = h.R21, dl_function(2, 1, h.R21, R(-1, 8), a), 1, 1 / 3
+    A, Bf = h.R10(r), b(r)
+    T1 = slater(u_a * A, Bf * Bf, 0, nodes)
+    T2 = slater(u_a * Bf, Bf * A, lx, nodes) * ang
+    T3 = slater(A * A, u_b * Bf, 0, nodes)
+    T4 = slater(A * Bf, u_b * A, lx, nodes) * ang
+    return -2 * (T1 - T2 + T3 - T4)
+
+
 def main():
     print("H2: first-order 1/Z coefficient of Q1 = 4 pi <delta^3(r1)> by Dalgarno-Lewis (exploratory, D-003)")
     print("Exact DL functions (U(r) times exp(+r/n); the radial equation, the source R_n(0)/r and orthogonality")
@@ -181,6 +232,18 @@ def main():
         print(f"  {label}: q1 = {qs[0]:.12f}, {qs[1]:.12f}, {qs[2]:.12f}")
         print(f"        delta_1 = {d1:.10f} (u = {u:.1e});  YPP23 line 562 (Drake 1988): {drake}")
         print(f"        c1^(7,2) = -delta_1/pi = {-d1 / np.pi:.10f};  YPP23 Table 2: {c172}")
+    print()
+    print("Other one-body operators, per electron: <a(r1)> = Z^k (a0 + a1/Z + ...), a1 = half the 1/Z coefficient")
+    print("of <a(r1) + a(r2)>; p-wave DL functions are used here (u_2p is not zero). Same quadrature (estimate).")
+    print("  a = 1/r (Q53): Hellmann-Feynman (dE/dZ = -<1/r1 + 1/r2>) gives a1 = -e1/2 exactly, e1 = <1/r12>_0.")
+    for st, label, e1 in (("S", "2^3S", R(137, 729)), ("P", "2^3P", R(1481, 6561))):
+        a1 = [first_order_one_body(st, 1 / r, n) / 2 for n in (40, 56)]
+        print(f"    {label}: a1 = {a1[0]:.14f} (40 nodes), {a1[1]:.14f} (56);  -e1/2 = {sp.sstr(-e1 / 2)}"
+              f" = {float(-e1 / 2):.14f}")
+    print("  a = 1/r^2 (Q11): new; no independent check beyond the exact DL checks and the two lines above.")
+    for st, label in (("S", "2^3S"), ("P", "2^3P")):
+        a1 = [first_order_one_body(st, 1 / r**2, n) / 2 for n in (40, 56)]
+        print(f"    {label}: a1 = {a1[0]:.12f} (40 nodes), {a1[1]:.12f} (56 nodes)")
 
 
 if __name__ == "__main__":

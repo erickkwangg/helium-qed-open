@@ -4,7 +4,7 @@ Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under
 
 ## 0. Status after run 1 (2026-12-14, GitHub Actions, lead)
 
-- Done: the published c₁ values located and their origin read (a fit, section 1); YPP23's eq:3 for E⁽⁷,¹⁾ transcribed and checked two ways (section 2); power counting of every term of eq:3 (section 3); exact leading-order (hydrogenic) values of 13 operators for 1s2s ³S and 1s2p ³P, checked by independent routes (section 4); first exact pieces and one structural finding (sections 4–5); the first-order 1/Z correction of the contact density, δ₁, from exact Dalgarno–Lewis functions: it matches Drake's printed values to all six digits, so the first-order method works and c₁⁽⁷,²⁾ is reproduced (section 4, end).
+- Done: the published c₁ values located and their origin read (a fit, section 1); YPP23's eq:3 for E⁽⁷,¹⁾ transcribed and checked two ways (section 2); power counting of every term of eq:3 (section 3); exact leading-order (hydrogenic) values of 13 operators for 1s2s ³S and 1s2p ³P, checked by independent routes (section 4); first exact pieces and one structural finding (sections 4–5); the first-order 1/Z correction of the contact density, δ₁, from exact Dalgarno–Lewis functions: it matches Drake's printed values to all six digits, so the first-order method works and c₁⁽⁷,²⁾ is reproduced; the same method for general one-body operators, including p waves, passes an exact Hellmann–Feynman check and gives the first-order coefficient of Q₁₁ (section 4).
 - Not done: Q₂₄ at leading order; the first-order 1/Z corrections of the other p = 6 operators (section 6); the second-order sum S_HR; the transcription of eq:4 (E⁽⁷,⁰⁾); β_L's 1/Z coefficient; the J-dependent terms for 2³P₀ and 2³P₂. So **neither c₁⁽⁷,¹⁾ nor c₁⁽⁷,⁰⁾ is complete yet**; the only finished c₁ is the double-log one, c₁⁽⁷,²⁾, which is a check of method, not the target.
 - Next steps, in order: section 6.
 
@@ -79,7 +79,7 @@ How they were checked:
 - u₂ₛ(r) = (e^(−r/2)/√2)[1/r + 3/2 − 2γ − 2 ln r + r(γ − 13/4 + ln r) + r²/4];
 - u₂ₚ = 0, since δ³ vanishes on p orbitals.
 
-The Slater integrals are done by composite Gauss–Legendre quadrature, so δ₁ is an **estimate**. The same routine reproduces ⟨1/r₁₂⟩ = 137/729 and 1481/6561 to 10⁻¹⁶, and the uncertainty below is the change from 40 to 56 nodes per panel (the changes 24 → 40 and 40 → 56 shrink by a factor of about 23, as for N⁻⁶ convergence, so this overstates the remaining error):
+The Slater integrals are done by composite Gauss–Legendre quadrature, so δ₁ is an **estimate**. The same routine reproduces ⟨1/r₁₂⟩ = 137/729 and 1481/6561 to all 14 printed decimals, and the uncertainty below is the change from 40 to 56 nodes per panel (the changes 24 → 40 and 40 → 56 shrink by a factor of about 23, as for N⁻⁶ convergence, so this overstates the remaining error):
 
 | | δ₁ (this work) | Drake 1988, quoted in YPP23 line 562 | c₁⁽⁷,²⁾ = −δ₁/π | YPP23 Table 2 |
 |---|---|---|---|---|
@@ -87,6 +87,10 @@ The Slater integrals are done by composite Gauss–Legendre quadrature, so δ₁
 | 2³P (M-averaged) | −0.085 950 904 0 (2 × 10⁻¹²) | −0.085 951 | 0.027 359 023 | 0.027359 |
 
 Both agree to every printed digit. Since E⁽⁷,²⁾ = −Z³Q₁/(2π) (YPP23 line 209), this reproduces c₁⁽⁷,²⁾; but Table 2's c₁⁽⁷,²⁾ was presumably obtained from the same δ₁ (*judgment*), so the comparison tests our δ₁, and with it the first-order machinery that the p = 6 terms of c₁⁽⁷,¹⁾ need, not anything new about the QED.
+
+**General one-body operators (same script, `dl_function`, `first_order_one_body`).** For a smooth a(r) the reduction of order gives v′ = 2(∫ᵣ^∞ (a − ⟨a⟩)W₁²)/W₁², now also for p waves, so u₂ₚ ≠ 0. Per electron, ⟨a(r₁)⟩ = Z^k(a₀ + a₁/Z + …):
+- a = 1/r (Q₅₃): the Hellmann–Feynman theorem (dE/dZ = −⟨1/r₁ + 1/r₂⟩) gives a₁ = −e₁/2 exactly, with e₁ = ⟨1/r₁₂⟩₀; the code gives −137/1458 and −1481/13122 to all 14 printed decimals (difference ≈ 2 × 10⁻¹⁶). This checks the p-wave functions and the u₂ₚ terms that δ₁ did not use. Exact DL functions: u₁ₛ = e^(−r)(3 − 2r), u₂ₚ = e^(−r/2)√6(5r − r²)/24.
+- a = 1/r² (Q₁₁, needed for the Z⁶ term E₀Z²Q₁₁): a₁ = −0.190 907 499 (2³S) and −0.131 008 807 (2³P), estimate (quadrature; change from 40 to 56 nodes 8 × 10⁻¹⁰ and 2 × 10⁻¹²). Plausibility only: at Z = 2, Z²a₀ + Za₁ = 4.118 and 3.905 against PYP21 Table 4's correlated 4.170 and 4.015 (leading order alone: 4.500 and 4.167).
 
 **E_exch's Z⁵ coefficient of ln(α⁻²/2) (output section 3c):** (1/π)[−(22/45)q₃ − (19/90)q₆T + (2/15)q₁₈ − (1/15)q₆₂] =
 - 2³S: −90943/(14580π) − 1072 ln 2/(81π) + 553 ln 3/(40π) = **−0.070 889 420 484**;
@@ -107,7 +111,7 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 
 ## 6. Next steps (for the next run)
 
-1. **First-order 1/Z corrections of the other p = 6 operators.** The method of [first_order_delta.py](first_order_delta.py) works (δ₁ reproduced, section 4). For one-body operators a(r₁) + a(r₂) (E₄'s pieces, Q₁₁, Q₅₃, …) generalize `dl_function_s` to other a(r) and add p-wave DL functions (needed whenever a does not vanish on the 2p orbital); reduction of order still applies, with the source no longer proportional to the state. Products such as Q₁₂ = 1/(r₁r₂) and Q₁₅, and genuine two-body operators, are not sums of one-body terms: for them compute the first-order pair function ψ₁ (from (H₀ − E₀)ψ₁ = −(1/r₁₂ − E₁)ψ₀) once, in a Sturmian (Laguerre) basis per partial wave with exact rational matrix elements, and use A₁ = 2⟨ψ₁|A − A₀|ψ₀⟩. Check that route first on δ₁ and on the second-order energy E₂ of 2³S and 2³P (known values, to be cited).
+1. **First-order 1/Z corrections of the other p = 6 operators.** The method of [first_order_delta.py](first_order_delta.py) works (δ₁ reproduced, section 4). For one-body operators a(r₁) + a(r₂) (E₄'s pieces, Q₁₁, Q₅₃, …) generalize `dl_function_s` to other a(r) and add p-wave DL functions (needed whenever a does not vanish on the 2p orbital); reduction of order still applies, with the source no longer proportional to the state. Products such as Q₁₂ = 1/(r₁r₂) and Q₁₅, and genuine two-body operators, are not sums of one-body terms: for them compute the first-order pair function ψ₁ (from (H₀ − E₀)ψ₁ = −(1/r₁₂ − E₁)ψ₀) once, in a Sturmian (Laguerre) basis per partial wave with exact rational matrix elements, and use A₁ = 2⟨ψ₁|A − A₀|ψ₀⟩. Check that route first on δ₁ and on the second-order energy E₂ of 2³S and 2³P (known values, to be cited). Already available: δ₁ (Q₁), Q₅₃ (exact, = −e₁/2), Q₁₁ (section 4), and E₀ = −(5/8)Z² + e₁Z + O(1) with e₁ = ⟨1/r₁₂⟩₀. Still to do with the one-body solver: the one-body parts of E₄ (p⁴ needs a rewrite, e.g. p⁴ = 4(ε + 1/r)² on hydrogenic states, to be derived in code).
 2. **Q₂₄** at leading order (gradient operator; for 2³S it reduces to a multiplicative kernel with radial derivatives; for 2³P the M-averaged vector algebra is needed).
 3. **S_HR at leading order and its first-order correction**: the hydrogenic reduced Green's function (Sturmian sums), for H_R and H_R′ of YPP23 lines 328–336.
 4. Then c₁⁽⁷,¹⁾ for 2³S and the centroid of 2³P, compared with Table 2. Locate YPP23's J-dependent log terms for 2³P₀ and 2³P₂.
@@ -120,7 +124,7 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 | [hydrogenic_lo.py](hydrogenic_lo.py) | Exact leading-order expectation values (two routes for 1/r₁₂-type operators) |
 | [check_lo_numeric.py](check_lo_numeric.py), [check_lo_numeric_output.txt](check_lo_numeric_output.txt) | Floating-point check by product quadrature (about 10 s) |
 | [c1_parts.py](c1_parts.py), [c1_parts_output.txt](c1_parts_output.txt) | Transcription and checks of eq:3, power counting, exact pieces (about 10 s; `--source helike_ma7_4.tex` adds the mechanical reading) |
-| [first_order_delta.py](first_order_delta.py), [first_order_delta_output.txt](first_order_delta_output.txt) | First-order 1/Z correction δ₁ of the contact density: exact Dalgarno–Lewis functions, Slater integrals by quadrature (about 15 s) |
+| [first_order_delta.py](first_order_delta.py), [first_order_delta_output.txt](first_order_delta_output.txt) | First-order 1/Z corrections of one-body operators (δ³, 1/r, 1/r²): exact Dalgarno–Lewis functions, Slater integrals by quadrature (about 30 s) |
 | [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py) | Tests |
 
 The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), downloaded 2026-12-14 from https://arxiv.org/e-print/.

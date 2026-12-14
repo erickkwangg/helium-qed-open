@@ -13,3 +13,12 @@ Gauss-Legendre with 24, 40 and 56 nodes per panel; u = |q1(56) - q1(40)|/2 is it
   2^3P: q1 = -0.171901807915, -0.171901808007, -0.171901808011
         delta_1 = -0.0859509040 (u = 2.0e-12);  YPP23 line 562 (Drake 1988): -0.085951
         c1^(7,2) = -delta_1/pi = 0.0273590225;  YPP23 Table 2: 0.027359
+
+Other one-body operators, per electron: <a(r1)> = Z^k (a0 + a1/Z + ...), a1 = half the 1/Z coefficient
+of <a(r1) + a(r2)>; p-wave DL functions are used here (u_2p is not zero). Same quadrature (estimate).
+  a = 1/r (Q53): Hellmann-Feynman (dE/dZ = -<1/r1 + 1/r2>) gives a1 = -e1/2 exactly, e1 = <1/r12>_0.
+    2^3S: a1 = -0.09396433470508 (40 nodes), -0.09396433470508 (56);  -e1/2 = -137/1458 = -0.09396433470508
+    2^3P: a1 = -0.11286389269928 (40 nodes), -0.11286389269928 (56);  -e1/2 = -1481/13122 = -0.11286389269928
+  a = 1/r^2 (Q11): new; no independent check beyond the exact DL checks and the two lines above.
+    2^3S: a1 = -0.190907497813 (40 nodes), -0.190907498569 (56 nodes)
+    2^3P: a1 = -0.131008806709 (40 nodes), -0.131008806711 (56 nodes)
