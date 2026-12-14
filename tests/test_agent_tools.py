@@ -216,3 +216,11 @@ def test_redaction_patterns():
     assert "sk-ant-" not in redact("key sk-ant-abcdefghijkl")
     assert "ghp_" not in redact("token ghp_" + "a" * 36)
     assert redact("AUTHORIZATION: basic dXNlcjpwYXNz") == "AUTHORIZATION: basic [REDACTED]"
+
+
+def test_review_tasks_are_skipped_by_the_chain():
+    review = pf.Task("RV1", "Review", ["waived", "review"], 0)
+    review.status = "todo"
+    nxt = pf.Task("H9", "Next", ["waived"], 1)
+    nxt.status = "todo"
+    assert [t.id for t in pf.eligible_tasks([review, nxt], False)] == ["H9"]

@@ -10,6 +10,8 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
   tagged `setup` or `waived` (a recorded deviation) are eligible.
 - Tasks tagged `needs-spark` wait for the DGX Spark.
 - Tasks tagged `local` are being worked on a local machine; cloud runs skip them.
+- Tasks tagged `review` run only in the separate review workflow
+  (.github/workflows/helium-review.yml); the task chain skips them.
 - An `in progress` task comes before any `todo` task; otherwise file order.
 
 It also stops runs once the API spend logged in runs/log.jsonl reaches a cap
@@ -96,6 +98,7 @@ def eligible_tasks(tasks, preregistered):
         if task.status in ("todo", "in progress")
         and "needs-spark" not in task.tags
         and "local" not in task.tags
+        and "review" not in task.tags
         and (preregistered or "setup" in task.tags or "waived" in task.tags)
         and all(prereq in done for prereq in task.prereqs)
     ]

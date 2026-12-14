@@ -101,6 +101,13 @@ Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MH
 - Do: X1's open items (NOTES.md section 6, items ii to iv): (ii) a code check that no other diagram of PYP20 Table I contributes to the b1 or b2 structures; (iii) the two-body part E_4,2 in X1's representation, to settle whether P-012's b3 term is compensated; (iv) the middle-energy part in Feynman gauge, the variant that also tests the integrands. Work in `helium/derivation/a7-nonradiative/x1/` and add to NOTES.md. May span runs.
 - Done when: items (ii) to (iv) each have a result, with claims for any new number.
 
+### RV1 — Independent review of every result so far, by a different model `waived` `review`
+- Status: todo
+- Prerequisites: none
+- Notes: added by the owner on 2026-12-14 (DEVIATIONS.md D-004). Run only by `.github/workflows/helium-review.yml` with claude-fable-5-2 at max effort; the task chain skips tasks tagged `review`. Exploratory. This is a review, not a blind `checker` task: it may read every lead task's notes and code, so it cannot set any claim to `reproduced`.
+- Do: check, as a skeptical expert referee, whether the project is doing the physics, the mathematics and the method right. Cover every finished or partial result: C0/C0c, C1, C4a, C8, S-tasks that feed results (S3–S9), R2/R2c and A3's analysis plan, X1, H0, H1, H2 (all runs so far), H3, H4, and H5's partial work, plus CLAIMS.md and the conclusions drawn in JOURNAL.md. For each: re-derive or re-run the decisive steps with your own code where you can (in `reviews/RV1/`), check the source citations against arXiv LaTeX, and look for wrong physics, sign or factor errors, misread definitions, unjustified uncertainty estimates, circular checks (a "check" that shares the thing it checks), overclaims, and breaks of CLAUDE.md's rules. Then judge the hunt as a whole: are the conclusions drawn so far (E_exch ruled out; c₁⁽⁷,¹⁾ correct for 2³S; P-012 too small) justified, what has been missed, and what should the next tasks be, ranked by how likely they are to find the 3.5 α⁷m discrepancy. Do not change other tasks' code, results, claims or statuses; write proposed task changes in the report instead.
+- Done when: `reviews/RV1/REPORT.md` lists findings ranked by severity (each with file and line, what is wrong, how it was checked, and what it changes), a verdict per task, a section on what the hunt has missed, and a ranked list of proposed next tasks; and a journal entry summarizes it.
+
 ### C0c — Blind re-assembly of PYP21 Table 5 `setup` `checker`
 - Status: done (2026-12-13, run 49088534008)
 - Prerequisites: C0
