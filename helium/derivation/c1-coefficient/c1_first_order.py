@@ -6,11 +6,12 @@ is expanded as X(Z) = Z^k (X0 + X1/Z + ...). The Z^5 coefficient of E^(7,1) is c
 It needs X0 of every factor and X1 of every factor of a Z^6 (p = 6) monomial.
 
 Known (this script's inputs):
-  X0: exact, from c1_parts.leading_values() (hydrogenic_lo.py) and, for Q4, Q21, Q22, Q28, the exact
-      leading-order values of pair_function.py (checked there by SymPy integration of the orbitals).
+  X0: exact, from c1_parts.leading_values() (hydrogenic_lo.py); for Q4, Q21, Q22, Q28 the exact
+      leading-order values of pair_function.py (checked there by SymPy integration of the orbitals);
+      for Q24 the exact value of gradient_pair_lo.py (0 for 2^3S, (128 ln 2 - 176)/2187 for 2^3P).
   X1: E0 -> E1 = <1/r12>_0 (exact); Q53 -> -E1/2 (exact, Hellmann-Feynman); Q1, Q3, Q11, Q12, Q15, Q21,
       Q22, Q4, Q28 -> the estimates (with uncertainties) printed in pair_function_output.txt.
-Not known yet (kept as symbols): X1 of Qt57, Q51, E4 and S_HR, and X0 of Q24.
+Not known yet (kept as symbols): X1 of Qt57, Q51, E4 and S_HR.
 So the printed number is a PARTIAL sum. It is not comparable with YPP23 Table 2 until the symbols are known.
 """
 
@@ -24,6 +25,7 @@ from sympy import Rational as R
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import c1_parts as cp  # noqa: E402
+import gradient_pair_lo as gp  # noqa: E402
 
 Z = cp.Z
 NAMES = {"Q1 = 4 pi delta(r1)": cp.Q1, "Q11 = 1/r1^2": cp.Q11, "Q3 = 4 pi delta(r1)/r2": cp.Q3,
@@ -72,6 +74,7 @@ def main():
     lo = cp.leading_values()
     for st, label in (("S", "2^3S"), ("P", "2^3P centroid")):
         vals0 = {x0[s]: v for s, v in lo[st].items()}
+        vals0[x0[cp.Q24]] = gp.expectation("3S" if st == "S" else "3P", gp.k_q24)  # exact
         unc = {}
         vals1 = {x1[cp.E0]: E1[st], x1[cp.q["Q53"]]: -E1[st] / 2}
         for (st_, sym), (a0, est, u) in pf_vals.items():
@@ -99,10 +102,10 @@ def main():
         rest = sp.expand(expr - const - sum(expr.coeff(f, 1).subs({g: 0 for g in free}) * f for f in free))
         assert rest == 0, rest
     print()
-    print("Missing pieces (NOTES.md section 6): Qt57_1 (regularized 1/r1^4 with YPP23's ln Z split), Q51_1")
-    print("(4 pi p1 delta^3(r1) p1), E4_1 (the 1/Z coefficient of the Breit energy E^(4) = <H^(4)>; it needs the")
-    print("two-body Breit terms at leading order and the first order of p^4 and delta^3), S_HR_1 (first-order change")
-    print("of the second-order sum), Q24_0 (leading order). Then the J-dependent terms for 2^3P_0 and 2^3P_2.")
+    print("Q24_0 is included (gradient_pair_lo.py, exact). Missing pieces (NOTES.md section 6): Qt57_1 (regularized")
+    print("1/r1^4 with YPP23's ln Z split), Q51_1 (4 pi p1 delta^3(r1) p1), E4_1 (the 1/Z coefficient of the Breit")
+    print("energy E^(4) = <H^(4)>; it needs the two-body Breit terms at leading order and the first order of p^4 and")
+    print("delta^3), S_HR_1 (first-order change of the second-order sum). Then the J-dependent terms for 2^3P_0, 2^3P_2.")
 
 
 if __name__ == "__main__":

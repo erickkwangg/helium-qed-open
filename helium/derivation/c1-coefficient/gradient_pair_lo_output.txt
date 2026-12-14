@@ -1,0 +1,16 @@
+H2: leading-order values of p1^i K^ij p2^j for 1s2s 3S and 1s2p 3P (M-averaged), exact. Exploratory (D-003).
+Q24 = p1^i (r^i r^j + delta^ij r^2)/(r1 r^3) p2^j (PYP21 Table 4); <Q24>(Z) = Z^4 Q24_0 + O(Z^3).
+== 3S ==
+  <1> through the same pipeline (normalization): 1
+  <p1.p2> (K = delta): 0;  one-electron route: 0;  equal: True
+  Q24_0 = 0 = 0
+    floating-point quadrature, 32 nodes per panel (estimate): 0.000000018730
+    floating-point quadrature, 48 nodes per panel (estimate): 0.000000003786
+== 3P ==
+  <1> through the same pipeline (normalization): 1
+  <p1.p2> (K = delta): -512/6561;  one-electron route: -512/6561;  equal: True
+  Q24_0 = -176/2187 + 16*log(256)/2187 = -0.0399072523494865
+    floating-point quadrature, 32 nodes per panel (estimate): -0.039907231062
+    floating-point quadrature, 48 nodes per panel (estimate): -0.039907248047
+For 3S, Q24_0 = 0 because the angular average of r1hat^i K^ij r2hat^j over the angle between r1 and r2
+vanishes at every r1, r2 for two s electrons (gradients of s waves are radial); NOTES.md section 4b.

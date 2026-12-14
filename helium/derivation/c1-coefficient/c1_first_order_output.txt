@@ -6,22 +6,20 @@ Exploratory (D-003). PARTIAL: symbols are pieces not computed yet. Units: E^(7,1
                are exact; pi is kept exact until this float)
   plus the unknown pieces, with their exact coefficients:
                         5/(3*pi) * E4_1   (= +0.530516477 * E4_1)
-                        4/(3*pi) * Q24_0   (= +0.424413182 * Q24_0)
                       11/(30*pi) * Q51_1   (= +0.116713625 * Q51_1)
                             1/pi * Qt57_1   (= +0.318309886 * Qt57_1)
                         2/(3*pi) * S_HR_1   (= +0.212206591 * S_HR_1)
 
 2^3P centroid:
-  known part = -0.272299733  (u = 1.8e-06 from the first-order estimates; the exact parts
+  known part = -0.289236897  (u = 1.8e-06 from the first-order estimates; the exact parts
                are exact; pi is kept exact until this float)
   plus the unknown pieces, with their exact coefficients:
                         5/(3*pi) * E4_1   (= +0.530516477 * E4_1)
-                        4/(3*pi) * Q24_0   (= +0.424413182 * Q24_0)
                       11/(30*pi) * Q51_1   (= +0.116713625 * Q51_1)
                             1/pi * Qt57_1   (= +0.318309886 * Qt57_1)
                         2/(3*pi) * S_HR_1   (= +0.212206591 * S_HR_1)
 
-Missing pieces (NOTES.md section 6): Qt57_1 (regularized 1/r1^4 with YPP23's ln Z split), Q51_1
-(4 pi p1 delta^3(r1) p1), E4_1 (the 1/Z coefficient of the Breit energy E^(4) = <H^(4)>; it needs the
-two-body Breit terms at leading order and the first order of p^4 and delta^3), S_HR_1 (first-order change
-of the second-order sum), Q24_0 (leading order). Then the J-dependent terms for 2^3P_0 and 2^3P_2.
+Q24_0 is included (gradient_pair_lo.py, exact). Missing pieces (NOTES.md section 6): Qt57_1 (regularized
+1/r1^4 with YPP23's ln Z split), Q51_1 (4 pi p1 delta^3(r1) p1), E4_1 (the 1/Z coefficient of the Breit
+energy E^(4) = <H^(4)>; it needs the two-body Breit terms at leading order and the first order of p^4 and
+delta^3), S_HR_1 (first-order change of the second-order sum). Then the J-dependent terms for 2^3P_0, 2^3P_2.
