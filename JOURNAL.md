@@ -509,3 +509,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   Further proposals are in REPORT.md section 6: W3 with the two-electron part of E_L reported separately, plus a limit test of the cutoff pairing; H5's second-order sums; a completeness list of the α⁷ terms. Rewording that costs nothing is listed there too. Claims P-037 to P-040 (derived, exploratory).
 - Status: done
+
+## 2026-12-14 19:21 UTC — R1c Blind re-check of the H-0 certificate
+- Did: re-checked R1's certificate for H-0 with my own code, written from scratch. I did not open R1's notes, code or outputs, nor the RV1 reviewer's scripts. The code:
+  - computes every integral the trial function needs as an exact fraction. The route differs from the usual recursions: the angle part in closed form, then a split of the radial plane at r₁ = r₂;
+  - computes the kinetic energy two ways (by applying the Laplacian, and as ½∫|∇ψ|²);
+  - recomputes the margin;
+  - compares the margin with the stored fraction by script.
+
+  Files are in helium/h0/check-r1c/; the summary is REPORT.md.
+- Found: the certificate holds.
+  - My margin is 1.806 325 986 85 × 10⁻¹⁰ hartree. It is the same fraction as the stored one, all 650 digits of the numerator; the exact difference is 0.
+  - The two kinetic-energy routes agree exactly.
+  - Z\* = 0.911 028 226 < 0.9111, checked with the contract value typed in by hand.
+  - So the critical charge is at most 0.911 028 226. H-0's answer is yes, now from three independent codes (R1, RV1, R1c).
+- The argument: I checked it myself against the theorem statements in Teschl's textbook (2009):
+  - Kato 11.1;
+  - HVZ 11.2 with eq. 11.19, converted to our units in code;
+  - the variational theorem 4.12(i);
+  - the definition of the essential spectrum;
+  - the exchange-symmetric (singlet) subspace;
+  - a scaling step showing that every larger charge also binds.
+
+  No gap found. One step, that the trial function is mathematically admissible, is argued in words. The exact agreement of the two kinetic-energy routes supports it.
+- Caught in my own work: my first formula for the scaling step had a wrong factor. The SymPy check caught it, and the corrected identity is recorded. The certificate was never affected.
+- Limit: before starting I had seen R1's headline numbers and the outline of its argument (in the journal and in R1's TASKS.md entry). So the comparison was not blind to the target value. My code does not use that value until the final comparison.
+- Claim: P-036 set to reproduced (my task is tagged checker, and I used an independent code path). This is the first reproduced claim in the ledger.
+- Tests: full suite run in two halves on the two cores (test_a1 … test_h2_run7, and test_h3_results onward). 437 passed, 6 skipped, none failed (248 + 6 skipped in 14.5 min; 189 in 33 min). That includes the new tests/test_r1c_check.py (6 tests) and, on this runner, tests/test_h4_gauge_operator.py, which failed byte-for-byte on some earlier runners.
+- Next: preflight with --ignore-local-activity now picks N2, the two-photon-exchange constant at 1/Z. The RV1 review queued it ahead of R3 (DEVIATIONS.md D-007). Without that flag, preflight waits 90 minutes after the latest push from outside Actions. So the setup phase is not complete.
+- Status: done
