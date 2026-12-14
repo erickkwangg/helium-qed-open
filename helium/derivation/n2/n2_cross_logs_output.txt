@@ -1,0 +1,43 @@
+N2 run 2: the large-k constant of E_L's cross terms. Exploratory (D-007). Exact (SymPy).
+
+1. Operator algebra (generic V, test function f; p = -i grad):
+   [O^ij p_2^j, [V, p_2^i]] = O^ij d_2^i d_2^j V : True
+   d^i O^ij = 0 (so O^ij p_b^j is Hermitian and the delta j_a ... p_b terms are real and symmetric): True
+   contact term: int [d_z^2 (1/r)] exp(-r^2) d^3r = -4*pi/3 (expected -4 pi/3); angular integral of the
+   regular part (3 cos^2 - 1) = 0. So d^i d^j (1/r) = (3 r^i r^j - delta^ij r^2)/r^5 - (4 pi/3) delta^ij delta^3(r).
+
+2. Two-body current, cross pair (a, b) = (1, 2): -(1/2) O^ij d_2^i d_2^j V
+   nuclear V = -Z/r2, regular part + (Z/2) Q62op(2) = 0  (so regular part = -(Z/2) Q62op(2))
+   trace O^ii = 4/sqrt((x1 - x2)**2 + (y1 - y2)**2 + (z1 - z2)**2); contact part -(1/2)(-Z)(-(4 pi/3)) O^ii delta^3(r2) = -(2/3) Z [4 pi delta^3(r2)/r1]
+   e-e V = 1/r, regular part + 1/r^4 = 0; contact part (8 pi/3) delta^3(r)/r: 0 for a triplet
+   D_2b,cross (RBL22 normalisation, both pairs) = -2*Q10 - 4*Q3*Z/3 - Q62*Z
+   YPP18's D_2b^L (lines 808-812) in Q's = -2*Q3*Z/3 - Q62*Z/2; times 2 (RBL22's P_L2 is twice YPP18's) = -4*Q3*Z/3 - Q62*Z
+   nuclear part of D_2b,cross - 2 x YPP18's D_2b^L = 0  (all of D_2b^L is cross)
+   Direct partner -(1/2)<O_ab p_b G p_a>: O^ij d_b^j d_a^i V = -O^ij d^i d^j (1/r) -> +2 Q10, no Z (cancels the -2 Q10).
+
+3. E_exch (PYP21 lines 245-258): c_L = coefficient of L = ln(alpha^-2/2):
+   c_L = -4*Q10/(15*pi) + 2*Q18*Z/(15*pi) - 22*Q3*Z/(45*pi) - Q62*Z/(15*pi) - 19*Q6T/(90*pi)
+   lnZ leftover after L -> Lz + 2 lnZ - ln2 and the YPP23 operators (n2_groups.py) = 2*(-24*Q10 + 12*Q18*Z - 44*Q3*Z - 6*Q62*Z + 31*Q6T)/(45*pi)
+   implicit part (leftover - 2 c_L)                                        = (-24*Q10 + 12*Q18*Z - 44*Q3*Z - 6*Q62*Z + 81*Q6T)/(45*pi)
+   Q3*Z  : c_L = -22/45/pi, implicit = -44/45/pi, implicit = 2 c_L: True
+   Q10   : c_L = -4/15/pi, implicit = -8/15/pi, implicit = 2 c_L: True
+   Q18*Z : c_L = 2/15/pi, implicit = 4/15/pi, implicit = 2 c_L: True
+   Q62*Z : c_L = -1/15/pi, implicit = -2/15/pi, implicit = 2 c_L: True
+   Q6T   : c_L = -19/90/pi, implicit = 9/5/pi, implicit = 2 c_L: False
+   Reading: for Z Q3, Q10, Z Q18, Z Q62 the implicit lnZ is exactly 2 c_L, i.e. E_exch contains
+   c_L [L - 2 ln(Z-scaled length)] = c_L ln(1/(alpha r)^2): a logarithm cut off at k ~ 1/(alpha r). With
+   D_cross = 3 pi c_L, E_L,cross's -(4/(3 pi)) D_cross lnZ = -4 c_L lnZ cancels E_exch's 2 c_L + 2 c_L. Q6T does
+   not follow this pattern (contact term; its log is not of this kind) and is left open.
+
+4. The test (D_cross = D_2b,cross + D_3,cross for the Z-dependent operators):
+   Q3*Z  : D_cross needed = 3 pi c_L = -22/15;  D_2b,cross = -4/3;  so D_3,cross = -2/15 (vertex label) or -22/15 (momentum label)
+   Q62*Z : D_cross needed = 3 pi c_L = -1/5;  D_2b,cross = -1;  so D_3,cross = 4/5 (vertex label) or -1/5 (momentum label)
+   Q18*Z : D_cross needed = 3 pi c_L = 2/5;  D_2b,cross = 0;  so D_3,cross = 2/5 (vertex label) or 2/5 (momentum label)
+   Share of the three-body log (Z Q3) carried by the two-body current (vertex label): 10/11  (RV1's P-037: 80/88 = 10/11)
+
+5. Sizes for 2^3S at leading order (Z^5 coefficients; H2's exact leading values):
+   Q3_0 = 49/108 = 0.453704; Q62_0 = -2.777e-03; Q18_0 = 1.673e-03; Q6T_0 = 1/162
+   c_L(E_exch) at Z^5 = -0.0708894 (n2_groups.py: -0.0708894); Z Q3 share -0.0706045
+   D_2b,cross at Z^5 = -0.602162; 3 pi c_L (Z Q3, Q62, Q18 part) = -0.664208
+   D_3,cross needed (vertex label, same operators) = -0.062046
+   These fix only logarithms; T_N needs the finite part beta_L1,cross (not computed here).
