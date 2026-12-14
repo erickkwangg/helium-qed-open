@@ -43,6 +43,26 @@ These tasks produce written analysis in `helium/approaches/`, not new QED result
 
 The owner decided on 2026-12-13 to run every check that A2 and A4 rank as high-impact and that can run before registration, in A2's order. C0 compares with a published table; the owner approved it explicitly as setup work because it derives nothing new. Record any number these tasks produce as a project claim at status `derived` at most.
 
+## Preregistered work (PREREGISTRATION.md v1.0, registered on OSF 2026-12-14)
+
+These tasks run only once README.md records the OSF DOI. Their results are confirmatory: follow the plan's section 2 rules exactly, and record any change in DEVIATIONS.md before it takes effect. Budget caps are in PREREGISTRATION.md section 5 (W1 and H-0 together $1,500; W2 $3,000).
+
+### R1 — H-0 certified critical-charge bound
+- Status: todo
+- Prerequisites: S9
+- Notes: added in full by the owner on 2026-12-14 (the entry was a stub). Preregistered (PREREGISTRATION.md sections 2 and 3, "H-0"). Context, not a target to tune toward: the numerical value is Z_c ≈ 0.911 028 224 077 255 73 (T-004), so a valid certificate must have Z* between that and 0.9111; that is a narrow window, and near threshold the outer electron is very diffuse.
+- Do: find a rational nuclear charge Z* < 0.9111 and a trial wavefunction for the two-electron ground state (1¹S symmetry, infinite nuclear mass) with rational exponents and rational coefficients, such that the exact Rayleigh quotient from S9 satisfies R(Z*) < −Z*²/2, the one-electron threshold (the bottom of the essential spectrum, by the HVZ theorem). By the variational principle that proves a bound state exists at Z*, so Z_c ≤ Z*. Optimize in floating point or arb first (a basis with two length scales, for the tight inner and diffuse outer electron, will likely be needed), then rationalize and certify the inequality in exact arithmetic only. Record Z*, the basis, the exact margin −Z*²/2 − R(Z*), runtimes, and a script that re-checks the certificate from a stored file of rationals. Write down the argument (variational principle, HVZ threshold, why the trial function is admissible) in the notes, citing sources. Code in `helium/h0/`.
+- Done when: a stored certificate with Z* < 0.9111 and a positive exact margin is checked by a script and a test; claim at `derived`; and a blind checker task R1c is added to this file (re-check the certificate with an independent integral code, without reading R1's notes). If no certificate below 0.9111 is found within the budget cap, report the best certified Z* and stop: that is the preregistered negative outcome.
+
+### R3 — W2 lower orders, the competence gate
+- Status: todo
+- Prerequisites: S4, S8
+- Notes: added in full by the owner on 2026-12-14 (the entry was a stub). Preregistered (PREREGISTRATION.md section 4, "Competence gate"). Agents compute and compare; only humans (with the expert collaborator) mark the gate passed. The expert gate (an expert agrees to review before $2,000 of logged spend) is separate and is the owner's job. May span many runs; split into sub-tasks R3a, R3b, … in this file if useful, each with its own "Done when".
+- Do: compute, with our own code, the mα⁵ correction including the Bethe logarithm ln k₀, and the mα⁶ correction, for the 2³S state of helium (infinite nuclear mass first; recoil terms as the reference includes them). Use Pass 1 conventions: the operator forms of the reference (Pachucki 2006, arXiv:physics/0610122v3, transcribed in S3b, and the sources listed in T-003), so each term can be compared. Build on S7–S9 and the expectation-value code of H3/H5 where it fits, with every singular operator defined as in C4a. Each value carries u, certified or estimated per PREREGISTRATION.md section 2. Then compare each term and the totals with the published values in T-003 (`helium/targets/reference_values.yaml`) under the section 2 rule (agree ≤ U; disagree > 3U; otherwise refine). Code in `helium/w2/`, notes in `helium/w2/NOTES.md`.
+- Done when: our mα⁵ (with ln k₀) and mα⁶ totals for 2³S, each with u, are compared with the published values under the section 2 rule, with a per-term table; claims at `derived`; a blind checker task R3c is added to this file; and the journal states the outcome for the humans to judge the gate.
+
+## Exploratory work (labelled exploratory whether run before or after registration)
+
 ### Discrepancy hunt (owner decision 2026-12-13, DEVIATIONS.md D-003)
 
 Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MHz (3.5 α⁷m) too high. What is already settled: A1's fingerprint (an additive, nearly state-independent two-electron shift, the same in both isotopes); X1 (E_exch's dominant three-body term has exactly the published coefficient, in two schemes); P-012 (a possibly missing seagull b3 term, but worth only about 0.5 kHz); C0, C0c, C1, C4a and C8 (no bookkeeping, divergence, definition or hydrogenic-input error large enough); R2 and R2c (the 1/Z¹ part of the all-order data lies below the α-expansion in all three states, outcome O3; the verdict rests on the plan's model-uncertainty rule, and higher-degree fits move toward zero). Every result in this section is **exploratory** (D-003). An agreement is as valuable as a disagreement: never tune the work toward finding the gap. If a task finds a candidate explanation, say how big it is for 2³S and 2³P in α⁷m and in MHz, check it against every fact in A1 section 2, and record it as a claim at status `derived`.
@@ -282,13 +302,3 @@ Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MH
 - Notes: done 2026-12-12 in `helium/wavefunctions/rayleigh.py`: R(Z) = (t − Z v + w)/s with exact rationals t, v, w, s, so the bound holds for any rational Z with no rounding. Tests: textbook ζ² − 2Zζ + 5ζ/8 exactly; agreement with the 256-bit eigenvalue to better than 10⁻⁴⁰. Runtime on an Apple-silicon laptop, Python 3.12: N = 95 (Ω = 8): exact matrices 0.09 s, exact quotient 0.003 s; N = 125: 0.17 s and 0.008 s. The critical-charge bound itself (R1) was not computed.
 - Do: given a basis and a rational coefficient vector, compute ⟨ψ|H|ψ⟩ / ⟨ψ|ψ⟩ exactly in rational arithmetic, with the nuclear charge Z as a rational parameter.
 - Done when: tests show exact and floating-point results agree for small bases, and the runtime for a basis of about 100 functions is recorded. Do not compute the critical-charge bound itself; that is R1, after registration.
-
-## After the preregistration is posted (not yet allowed)
-
-### R1 — H-0 certified critical-charge bound
-- Status: blocked (preregistration)
-- Prerequisites: S9
-
-### R3 — W2 lower orders, the competence gate
-- Status: blocked (preregistration; expert collaborator)
-- Prerequisites: S4, S8
