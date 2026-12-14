@@ -283,6 +283,7 @@ Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
    - From RBL22 eq:a:4 with ⟨L²⟩ = 0: P_L3 = (k²/10)[3⟨Q G Q⟩ − 2⟨M G P⟩], with Q = Σ_a (r_a p_a)⁽²⁾ (rank 2) and Mʲ = Σ_a p_aⁱ(2δⁱʲr_a² − r_aⁱr_aʲ).
    - The cross parts are Q₁GQ₂ (needs the quadrupole exchange term of 1/r₁₂, d-channel pseudo-states, and ψ₁'s d–d part) and M₁Gp₂ (dipole type, as in run 1's code).
    - First check the large-k structure of the cross part, k P = G k² + F k + A + B/√k + C ln k/k + D/k. With pseudo-states the moments Σ c Δⁿ show whether B and C vanish for the cross part.
+   - A constraint on C (*judgment*, from the group structure): E_L's only ln²Z term, −2Q₁Z³/π, is cancelled by E_SE alone, and E_exch has no ln²Z term (n2_groups_output.txt sections 1 and 2). Since C terms give ln²Z, the total C of all cross parts must be 0. The group structure says nothing about B/√k, which gives no ln Z.
    - Its D must reproduce run 3's −(2/15)ZQ₃ + (4/5)ZQ₆₂ + (7/5)ZQ₁₈ at Z⁵ (−0.060 373) plus the e–e operators.
 2. **E_L2's one-body current at first order.** −2⟨p₁p₁²Gp₂⟩ + (1 ↔ 2). The source p p²|s⟩ ∝ (ε + 1/r)R′ − R/r² is not square-integrable at r = 0. Rewrite p² = 2(h + Z/r) so that every source stays in the span of the basis (H2 run 7's lesson).
 3. **E_L1's one-body terms at first order.** Use RBL22's regularised H′_B and H″_B (eq:r:1–r:6), to avoid p⁴ and δ³(r_a) sources.
