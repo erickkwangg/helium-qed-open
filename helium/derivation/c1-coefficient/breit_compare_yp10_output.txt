@@ -1,0 +1,13 @@
+H2 run 3: E4_1 against YP10 (arXiv:1001.0406v1) Table tab:E4, c_1 of E^(4)_inf. Exploratory (D-003).
+YP10 values: unchecked hand transcription (no blind checker yet).
+  mechanical reading c_0 2^3S: '-21/128'  equal to the hand transcription: True
+  mechanical reading c_0 2^3P_0: '-21/128'  equal to the hand transcription: True
+  mechanical reading c_0 2^3P_1: '-59/384'  equal to the hand transcription: True
+  mechanical reading c_0 2^3P_2: '-17/128'  equal to the hand transcription: True
+  mechanical reading c_1 2^3S: '0.07693523'  equal to the hand transcription: True
+  mechanical reading c_1 2^3P_0: '0.21976822'  equal to the hand transcription: True
+  mechanical reading c_1 2^3P_1: '0.13042876'  equal to the hand transcription: True
+  mechanical reading c_1 2^3P_2: '0.04063872'  equal to the hand transcription: True
+  2^3P centroid c_0 = -55/384 (our E4_0 = -55/384: True)
+  2^3S: ours E4_1 = 0.0769353061 (u = 1.5e-07);  YP10 c_1 = 0.0769352300 (rounding 5e-09);  difference +7.61e-08 = 0.51 u
+  2^3P centroid: ours E4_1 = 0.0904720074 (u = 4.1e-09);  YP10 c_1 = 0.0904720111 (rounding 5e-09);  difference -3.71e-09 = 0.91 u

@@ -1,0 +1,55 @@
+H2 run 3: 1/Z coefficient E4_1 of the Breit energy E^(4) = <H^(4)> (spin-independent part; 2^3P J-centroid).
+Exploratory (D-003). Z-scaled: E^(4)(Z) = Z^4 (E4_0 + E4_1/Z + ...); per-electron operators as in pair_function.py.
+Route A: H^(4) of PYP20 eq. breit. Route B: H_R of PYP21 eq. (13). Same first-order pair function.
+
+== 3S (bases (12, 0):144, (16, 0):256, (20, 0):400, (20, 10):445, (24, 12):642 functions) ==
+  orbit-orbit at leading order: OO_0 = -(1/2)<p1^i (delta^ij r^2 + r^i r^j)/r^3 p2^j>_0 = 0 = 0.000000000000000
+    floating-point quadrature, 32 nodes per panel (estimate): -0.000000018693
+    floating-point quadrature, 48 nodes per panel (estimate): -0.000000003778
+  P4 = <p1^2 psi|p1^2 psi>: A_0 = 93/32 (SymPy integration of the orbitals: 93/32, equal);
+    A_1 by basis: -0.730710476534, -0.730708287798, -0.730708188559, -0.730706902810, -0.730707546282
+  Q1 = 4 pi delta(r1): A_0 = 9/4 (SymPy integration of the orbitals: 9/4, equal);
+    A_1 by basis: -0.422968406991, -0.422967312623, -0.422967263004, -0.422966620129, -0.422966941865
+  Q53 = 1/r1: A_0 = 5/8 (SymPy integration of the orbitals: 5/8, equal);
+    A_1 by basis: -0.093964334705, -0.093964334705, -0.093964334705, -0.093964334705, -0.093964334705
+  Q11 = 1/r1^2: A_0 = 9/8 (SymPy integration of the orbitals: 9/8, equal);
+    A_1 by basis: -0.190907529565, -0.190907499777, -0.190907498725, -0.190907487947, -0.190907494237
+  Q12 = 1/(r1 r2): A_0 = 601/2916 (SymPy integration of the orbitals: 601/2916, equal);
+    A_1 by basis: -0.123254725926, -0.123254708862, -0.123254706269, -0.123254706268, -0.123254705697
+  D = r1^-2 d/dr1 (on the ket): A_0 = -9/8 (SymPy integration of the orbitals: -9/8, equal);
+    A_1 by basis: 0.211484203496, 0.211483656312, 0.211483631502, 0.211483310065, 0.211483470933
+  PP = p1^2 p2^2 (on the ket): A_0 = 217/2916 (SymPy integration of the orbitals: 217/2916, equal);
+    A_1 by basis: -0.105501756929, -0.105501688671, -0.105501678300, -0.105501678297, -0.105501676011
+  E4_0: route A -21/128, route B -21/128, one-electron Dirac sum -21/128; all equal: True
+  route B explicit-lambda bracket -(5/4) E1 + 2 Q13_0 = 1/81 (exact)
+  E4_1 route A by basis: 0.076935517386, 0.076935243794, 0.076935231389, 0.076935070670, 0.076935151104
+  E4_1 route B by basis: 0.076934975142, 0.076935218947, 0.076935230299, 0.076935380240, 0.076935306096
+  E4_1 route A estimate 0.0769351511 (u = 8.0e-08); route B estimate 0.0769353061 (u = 7.6e-08); A - B = -1.5e-07
+
+== 3P (bases (16, 8):320, (20, 10):500, (24, 12):720, (28, 14):980 functions) ==
+  orbit-orbit at leading order: OO_0 = -(1/2)<p1^i (delta^ij r^2 + r^i r^j)/r^3 p2^j>_0 = 160/6561 = 0.024386526444140
+    floating-point quadrature, 32 nodes per panel (estimate): 0.024386507726
+    floating-point quadrature, 48 nodes per panel (estimate): 0.024386522661
+  P4 = <p1^2 psi|p1^2 psi>: A_0 = 247/96 (SymPy integration of the orbitals: 247/96, equal);
+    A_1 by basis: -0.436243361942, -0.436243695771, -0.436243727768, -0.436243731234
+  Q1 = 4 pi delta(r1): A_0 = 2 (SymPy integration of the orbitals: 2, equal);
+    A_1 by basis: -0.171901619437, -0.171901789558, -0.171901806033, -0.171901807810
+  Q53 = 1/r1: A_0 = 5/8 (SymPy integration of the orbitals: 5/8, equal);
+    A_1 by basis: -0.112863892699, -0.112863892699, -0.112863892699, -0.112863892699
+  Q11 = 1/r1^2: A_0 = 25/24 (SymPy integration of the orbitals: 25/24, equal);
+    A_1 by basis: -0.131008801542, -0.131008806280, -0.131008806672, -0.131008806708
+  Q12 = 1/(r1 r2): A_0 = 1/4 (SymPy integration of the orbitals: 1/4, equal);
+    A_1 by basis: -0.198087649049, -0.198087759932, -0.198087782744, -0.198087787934
+  D = r1^-2 d/dr1 (on the ket): A_0 = -1 (SymPy integration of the orbitals: -1, equal);
+    A_1 by basis: 0.085950809719, 0.085950894779, 0.085950903017, 0.085950903905
+  PP = p1^2 p2^2 (on the ket): A_0 = 1/4 (SymPy integration of the orbitals: 1/4, equal);
+    A_1 by basis: -0.410320417871, -0.410320861400, -0.410320952651, -0.410320973411
+  E4_0: route A -55/384, route B -55/384, one-electron Dirac sum -55/384; all equal: True
+  route B explicit-lambda bracket -(5/4) E1 + 2 Q13_0 = 155/6561 (exact)
+  E4_1 route A by basis: 0.090471962070, 0.090472002998, 0.090472006878, 0.090472007300
+  E4_1 route B by basis: 0.090472049327, 0.090472011535, 0.090472007808, 0.090472007400
+  E4_1 route A estimate 0.0904720073 (u = 4.3e-09); route B estimate 0.0904720074 (u = 4.1e-09); A - B = -9.9e-11
+
+Use: route B (less singular operators) as the value, u = max(u_B, |A - B|) (a judgment); c1_first_order.py.
+  3S: E4_1 = 0.0769353061 (u = 1.5e-07)
+  3P: E4_1 = 0.0904720074 (u = 4.1e-09)

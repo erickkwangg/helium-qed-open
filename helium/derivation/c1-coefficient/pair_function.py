@@ -118,6 +118,15 @@ def _fac_int(fac, nP, mP, nQ, mQ, l):
     'pow' k: int f g r^k r^2 dr; 'delta': 4 pi delta^3(r) = f(0) g(0) on s waves, zero on p waves;
     'p2' k: int f r^k (p^2 g) r^2 dr (p^2 acts on the ket); 'p2L' k: int (p^2 f) r^k g r^2 dr (on the bra);
     'pkp' k: <f| p r^k p |g> = int (f' g' + l(l+1) f g / r^2) r^k r^2 dr (the form, so no delta from div).
+    'p4' k: <p^2 f| r^k |p^2 g> = int (p^2 f) r^k (p^2 g) r^2 dr (the quadratic form of p^4, run 3);
+    'rdr' k: int f r^k (d g/dr) r^2 dr (r.grad acting on the ket; not symmetric, run 3).
+    'pdp': 4 pi p delta^3(r) p (Q51's one-electron factor) with C4a's rule [D5] (the gradient of the s-wave
+    cusp is dropped, YPP18 lines 1119-1122, PYP21r line 2786): 0 on s waves; on p waves
+    4 pi grad(f Y1m)(0) . grad(g Y1m)(0) = 3 f'(0) g'(0) (run 3).
+    'r4reg' part: the cutoff-regularized <1/r^4> (PYP21r appendix E line 2760, C4a [D4]) of the product
+    F = f g = r^n e^(-gam r): lim_b [int_b^inf F/r^2 dr - F(0)/b + F'(0)(gamma_E + ln b)] =
+    gam (ln gam - 1) (n = 0), -ln gam (n = 1), (n-2)!/gam^(n-1) (n >= 2). gam = m/2 is 1, 3/2 or 2, so
+    ln gam = a ln 2 + b ln 3; part 'rat', 'ln2' or 'ln3' returns that coefficient (run 3).
     """
     kind, n, m = fac[0], nP + nQ, mP + mQ
     if kind == "pow":
@@ -128,6 +137,32 @@ def _fac_int(fac, nP, mP, nQ, mQ, l):
         return _sum_int(_p2_terms(nQ, mQ, l), nP + nQ + 2 + fac[1], m)
     if kind == "p2L":
         return _sum_int(_p2_terms(nP, mP, l), nP + nQ + 2 + fac[1], m)
+    if kind == "p4":
+        tot = fmpq(0)
+        for c1, s1 in _p2_terms(nP, mP, l):
+            for c2, s2 in _p2_terms(nQ, mQ, l):
+                if c1 != 0 and c2 != 0:
+                    tot += c1 * c2 * I1(nP + nQ + 2 + fac[1] + s1 + s2, m)
+        return tot
+    if kind == "r4reg":
+        gam = fmpq(m, 2)
+        lnc = {2: (0, 0), 3: (-1, 1), 4: (1, 0)}[m]  # ln gam = lnc[0] ln 2 + lnc[1] ln 3
+        part = fac[1]
+        if n >= 2:
+            return fmpq(_fact(n - 2)) / gam ** (n - 1) if part == "rat" else fmpq(0)
+        if n == 1:
+            return fmpq(0) if part == "rat" else -fmpq(lnc[0] if part == "ln2" else lnc[1])
+        # n == 0
+        return -gam if part == "rat" else gam * (lnc[0] if part == "ln2" else lnc[1])
+    if kind == "pdp":
+        if l != 1:
+            return fmpq(0)
+        # f = r^nP e^(-gP r): f'(0) = 1 if nP == 1 (p-wave basis terms have nP >= 1)
+        assert nP >= 1 and nQ >= 1
+        return fmpq(3) if (nP == 1 and nQ == 1) else fmpq(0)
+    if kind == "rdr":
+        terms = [(fmpq(nQ), -1), (-fmpq(mQ, 2), 0)]
+        return _sum_int(terms, n + 2 + fac[1], m)
     if kind == "pkp":
         a, b, al, be = nP, nQ, fmpq(mP, 2), fmpq(mQ, 2)
         terms = [(fmpq(a * b + l * (l + 1)), -2), (-(a * be + b * al), -1), (al * be, 0)]
@@ -329,6 +364,12 @@ def leading_order_sympy(state, op):
             integrand = p2(f, l) * x ** fac[1] * g * x**2
         elif kind == "pkp":
             integrand = (sp.diff(f, x) * sp.diff(g, x) + l * (l + 1) * f * g / x**2) * x ** fac[1] * x**2
+        elif kind == "p4":
+            integrand = p2(f, l) * x ** fac[1] * p2(g, l) * x**2
+        elif kind == "rdr":
+            integrand = f * x ** fac[1] * sp.diff(g, x) * x**2
+        elif kind == "pdp":
+            return 3 * sp.diff(f, x).subs(x, 0) * sp.diff(g, x).subs(x, 0) if l == 1 else sp.Integer(0)
         else:
             raise ValueError(fac)
         return sp.integrate(sp.expand(integrand), (x, 0, sp.oo))

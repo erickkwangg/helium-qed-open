@@ -1,0 +1,10 @@
+H2 run 3: Q51 = 4 pi p1 delta^3(r1) p1 (C4a's L = 0 rule) at leading and first order in 1/Z. Exploratory (D-003).
+Z-scaled: <Q51>(Z) = Z^5 (Q51_0 + Q51_1/Z + ...), per electron.
+== 3S (bases (12, 0):144, (16, 0):256, (20, 0):400, (20, 10):445, (24, 12):642 functions) ==
+  Q51_0 = 0 (SymPy integration of the orbitals: 0; equal at every basis: True)
+  Q51_1 by basis: 0.000000000000, 0.000000000000, 0.000000000000, 0.000000000000, 0.000000000000
+  all zero as rationals: True (exact; see the docstring for why this is not only the channel's doing)
+== 3P (bases (16, 8):320, (20, 10):500, (24, 12):720, (28, 14):980 functions) ==
+  Q51_0 = 1/16 (SymPy integration of the orbitals: 1/16; equal at every basis: True)
+  Q51_1 by basis: -0.160382396213, -0.160382873540, -0.160382700955, -0.160382667021
+  Q51_1 estimate -0.1603826670 (u = 2.1e-07)
