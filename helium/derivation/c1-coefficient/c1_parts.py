@@ -3,7 +3,7 @@
 Source: YPP23 = Yerokhin, Patkos & Pachucki, Phys. Rev. A 107, 012810 (2023), arXiv:2211.17062v1,
 file helike_ma7_4.tex (SHA-256 961cd108...70b4; e-print 7c735565...2df8, the file R2c and H1 read).
 YPP23 writes E^(7) = E^(7,2) ln^2[(Z alpha)^-2] + E^(7,1) ln[(Z alpha)^-2] + E^(7,0) (eq:1, line 204),
-gives E^(7,2) (line 209), E^(7,1) (eq:3, lines 213-232) and E^(7,0) (eq:4, lines 236-288), and expands
+gives E^(7,2) (line 209), E^(7,1) (eq:3, lines 213-232) and E^(7,0) (eq:4, lines 236-289), and expands
 E^(7,i) = Z^6 (c0 + c1/Z + c2/Z^2 + ...) (eq:18, line 506). Its Table 2 (tab:ma7) prints c0, c1, c2;
 c1 and c2 come from a fit to Z = 2...12 (lines 515-520), so a direct computation is an independent check.
 
@@ -249,6 +249,17 @@ def main(source=None):
         kind = "ln[(Z alpha)^-2]" if sp.simplify(b_ + 2 * a_) == 0 else (
             "ln(alpha^-2 Z^2)" if sp.simplify(b_ - 2 * a_) == 0 else "neither")
         print(f"    {sp.sstr(op_):4s}: a = {sp.sstr(a_):7s} b = {sp.sstr(b_):6s} -> {kind}")
+    # b ln Z + a ln(alpha^-2) = a ln[(Z alpha)^-2] + (b + 2a) ln Z: the leftover (b + 2a) ln Z, summed at Z^5
+    rem = sp.expand(b_part + 2 * a_part)
+    print("    Leftover ln Z coefficient, sum over the Z^5 terms (ZQ3, Q6T, ZQ18, ZQ62) at leading order, exact:")
+    for st, label in (("S", "2^3S"), ("P", "2^3P")):
+        tot = 0
+        for op_ in (Q3, Q6T, Q18, Q62):
+            c_ = rem.coeff(op_, 1)
+            assert sp.degree(c_, Z) + DIM[op_] == 5
+            tot += c_.subs(Z, 1) * vals[st][op_]
+        tot = sp.expand(tot / pi)
+        print(f"    {label}: sum of (b + 2a) q / pi = {sp.N(tot, 12)}  (not zero, so no cancellation in the sum)")
     print("    So E_exch alone is not a ln(Z alpha)-consistent subset: the compensating ln Z terms come from")
     print("    other parts of E^(7) (YPP23 states that the total factorizes, line 196-199). See NOTES.md 5.")
     print()

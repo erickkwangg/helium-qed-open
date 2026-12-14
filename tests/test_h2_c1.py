@@ -107,6 +107,7 @@ def test_c1_parts_regenerates_committed_output_and_key_numbers():
     assert "26 monomials have the same coefficient in both papers." in out
     assert "other differences: 0" in out
     assert "= -0.0708894204839716" in out and "= -0.0787709954018111" in out
+    assert "= -0.279191291179 " in out and "= -0.296162954994 " in out  # leftover ln Z, NOTES.md 5
 
 
 def test_power_counting_classes():
@@ -119,3 +120,29 @@ def test_power_counting_classes():
     # c0^(7,2) = -Q1_0/(2 pi), Table 2: -0.358099 and -0.318310
     assert abs(float(-R(9, 4) / (2 * sp.pi)) + 0.358099) < 5e-7
     assert abs(float(-2 / (2 * sp.pi)) + 0.318310) < 5e-7
+
+
+def test_dalgarno_lewis_functions_closed_forms():
+    # dl_function_s itself asserts the radial equation, the R(0)/r source and orthogonality exactly;
+    # here: the closed forms recorded in NOTES.md section 4
+    fo = _load("first_order_delta")
+    r, g, ln = fo.r, sp.EulerGamma, sp.log
+    u1, ab1 = fo.dl_function_s(1, h.R10, R(-1, 2))
+    u2, ab2 = fo.dl_function_s(2, h.R20, R(-1, 8))
+    e1 = u1 * sp.exp(r) - (2 / r + 10 - 4 * g - 4 * ln(2) - 4 * r - 4 * ln(r))
+    e2 = u2 * sp.exp(r / 2) - (1 / r + R(3, 2) - 2 * g - 2 * ln(r) + r * (g - R(13, 4) + ln(r)) + r**2 / 4) / sp.sqrt(2)
+    assert sp.simplify(sp.expand(sp.expand_log(sp.expand(e1), force=True))) == 0
+    assert sp.simplify(sp.expand(sp.expand_log(sp.expand(e2), force=True))) == 0
+    assert (ab1, ab2) == (2, R(1, 4))
+
+
+def test_first_order_delta_regenerates_output_and_matches_drake():
+    fo = _load("first_order_delta")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        fo.main()
+    assert buf.getvalue() == (H2 / "first_order_delta_output.txt").read_text()
+    # Drake 1988 via YPP23 line 562: -0.211484 (2^3S), -0.085951 (2^3P), printed to six decimals
+    d1 = [float(line.split("=")[1].split("(")[0]) for line in buf.getvalue().splitlines() if "delta_1 = -" in line]
+    assert len(d1) == 2
+    assert abs(d1[0] - (-0.211484)) < 5e-7 and abs(d1[1] - (-0.085951)) < 5e-7

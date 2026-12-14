@@ -4,8 +4,8 @@ Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under
 
 ## 0. Status after run 1 (2026-12-14, GitHub Actions, lead)
 
-- Done: the published c₁ values located and their origin read (a fit, section 1); YPP23's eq:3 for E⁽⁷,¹⁾ transcribed and checked two ways (section 2); power counting of every term of eq:3 (section 3); exact leading-order (hydrogenic) values of 13 operators for 1s2s ³S and 1s2p ³P, checked by independent routes (section 4); first exact pieces and one structural finding (sections 4–5).
-- Not done: Q₂₄ at leading order; any first-order 1/Z correction (the Dalgarno–Lewis solver works for 1s but not yet for 2s; section 6); the second-order sum S_HR; the transcription of eq:4 (E⁽⁷,⁰⁾); β_L's 1/Z coefficient; the J-dependent terms for 2³P₀ and 2³P₂. So **no c₁ value is complete yet**, and nothing below is a comparison of a finished c₁ with YPP23.
+- Done: the published c₁ values located and their origin read (a fit, section 1); YPP23's eq:3 for E⁽⁷,¹⁾ transcribed and checked two ways (section 2); power counting of every term of eq:3 (section 3); exact leading-order (hydrogenic) values of 13 operators for 1s2s ³S and 1s2p ³P, checked by independent routes (section 4); first exact pieces and one structural finding (sections 4–5); the first-order 1/Z correction of the contact density, δ₁, from exact Dalgarno–Lewis functions: it matches Drake's printed values to all six digits, so the first-order method works and c₁⁽⁷,²⁾ is reproduced (section 4, end).
+- Not done: Q₂₄ at leading order; the first-order 1/Z corrections of the other p = 6 operators (section 6); the second-order sum S_HR; the transcription of eq:4 (E⁽⁷,⁰⁾); β_L's 1/Z coefficient; the J-dependent terms for 2³P₀ and 2³P₂. So **neither c₁⁽⁷,¹⁾ nor c₁⁽⁷,⁰⁾ is complete yet**; the only finished c₁ is the double-log one, c₁⁽⁷,²⁾, which is a check of method, not the target.
 - Next steps, in order: section 6.
 
 ## 1. What c₁ is, and where the published values come from
@@ -25,7 +25,7 @@ Source: YPP23 = Yerokhin, Patkóš & Pachucki, Phys. Rev. A 107, 012810 (2023), 
 - **E⁽⁷,¹⁾** (eq:3, lines 213–232): hand transcription in [c1_parts.py](c1_parts.py). Checks:
   - a mechanical reading of the same lines with C0's LaTeX converter (`helium/checks/c0/check_formula_transcription.py`) gives the same expression (difference 0; output section 1a);
   - term by term against the ln(α⁻²/2) coefficients of PYP21's E_exch, E_SE and E_VP (C0's checked transcription, `helium/checks/c0/formulas.py`; PYP21 lines 245–258, 297–326, 332–334, 389–396): **26 of 27 monomials agree exactly**. The remaining one, Z³Q₁, differs by exactly ln 2·Z³Q₁/π, the cross term of PYP21's −½ ln²(α⁻²/2) Z³Q₁/π (line 326) when ln(α⁻²/2) = ln[(Zα)⁻²] + ln Z² − ln 2 (output section 1b). So eq:3 is PYP21's log coefficients rewritten, and the relativistic Bethe-log term E_L adds no single-log term outside Z³Q₁.
-- **E⁽⁷,⁰⁾** (eq:4, lines 236–288; Q̃ definitions lines 298–307; E_sec lines 315–321; H_R and H_R′ lines 327–337): not transcribed yet.
+- **E⁽⁷,⁰⁾** (eq:4, lines 236–289; Q̃ definitions lines 298–307; E_sec lines 315–321; H_R and H_R′ lines 328–336): not transcribed yet.
 - Operators Q_i: PYP21 Table 4 (`oprsQ1`, arXiv:2103.01037v2, `hea7lamb_v2.tex`), with p = (p₁ − p₂)/2, r = r₁ − r₂, P = p₁ + p₂; regularized ones as C4a found.
 
 ## 3. Power counting of E⁽⁷,¹⁾ (output section 2)
@@ -70,9 +70,23 @@ How they were checked:
 - plausibility against PYP21 Table 4 at Z = 2 (correlated values): ratios 0.09 (Q₆T, 2³P) to 0.99 (Q₁, 2³P), smaller for operators that weight the outer electron near the nucleus, as screening predicts. Not a precision test.
 - Q₆₂ is computed with the angle between r₁ and r₂ integrated first, the spherical prescription C4a requires for its traceless kernel.
 
-**Exact checks of conventions against YPP23 (output section 3a).** c₀⁽⁷,²⁾ = −Q₁,₀/(2π) = −9/(8π) = −0.358 099 and −1/π = −0.318 310, as printed. The Z⁵ part of E_rad2 = Z²B₅₀Q₁/(2π²) equals YPP23's c₁⁽⁷,⁰⁾(2loop) = (B₅₀/π²)(1 + δ_l0/n³) (line 537) exactly. Also: c₁⁽⁷,²⁾/c₀⁽⁷,²⁾ = −0.187 98 (2³S) and −0.085 95 (2³P) from Table 2 equal δ₁/δ₀ with Drake's δ₁ (YPP23 line 563) and δ₀ = 9/8, 1, so δ₁ is the 1/Z coefficient of ⟨δ³(r₁) + δ³(r₂)⟩ in units of Z³/π.
+**Exact checks of conventions against YPP23 (output section 3a).** c₀⁽⁷,²⁾ = −Q₁,₀/(2π) = −9/(8π) = −0.358 099 and −1/π = −0.318 310, as printed. The Z⁵ part of E_rad2 = Z²B₅₀Q₁/(2π²) equals YPP23's c₁⁽⁷,⁰⁾(2loop) = (B₅₀/π²)(1 + δ_l0/n³) (line 537) exactly. Also: c₁⁽⁷,²⁾/c₀⁽⁷,²⁾ = −0.187 98 (2³S) and −0.085 95 (2³P) from Table 2 equal δ₁/δ₀ with Drake's δ₁ (YPP23 line 562) and δ₀ = 9/8, 1, so δ₁ is the 1/Z coefficient of ⟨δ³(r₁) + δ³(r₂)⟩ in units of Z³/π.
 
 **The p = 5 part of c₁⁽⁷,¹⁾ (output section 3b; incomplete, Q₂₄ missing):** −0.103 113 (2³S), −0.144 938 (2³P). This is one piece of c₁⁽⁷,¹⁾ and cannot be compared with anything until the p = 6 corrections and Q₂₄ are in.
+
+**First-order 1/Z correction of the contact density ([first_order_delta.py](first_order_delta.py), output [first_order_delta_output.txt](first_order_delta_output.txt); about 15 s).** Write Q₁ = 4π⟨δ³(r₁)⟩ = 2Z³(δ₀ + δ₁/Z + …). First-order perturbation theory in λ = 1/Z for the one-body operator A = 2π[δ³(r₁) + δ³(r₂)] gives δ₁ = −(T1 − T2 + T3 − T4), four Slater integrals of the one-electron Dalgarno–Lewis functions u_n against the hydrogenic orbitals (formula in the script's docstring). The u_n are exact (SymPy, by reduction of order; the radial equation, the R_n(0)/r source term and orthogonality to φ_n are verified exactly):
+- u₁ₛ(r) = e^(−r)[2/r + 10 − 4γ − 4 ln 2 − 4r − 4 ln r];
+- u₂ₛ(r) = (e^(−r/2)/√2)[1/r + 3/2 − 2γ − 2 ln r + r(γ − 13/4 + ln r) + r²/4];
+- u₂ₚ = 0, since δ³ vanishes on p orbitals.
+
+The Slater integrals are done by composite Gauss–Legendre quadrature, so δ₁ is an **estimate**. The same routine reproduces ⟨1/r₁₂⟩ = 137/729 and 1481/6561 to 10⁻¹⁶, and the uncertainty below is the change from 40 to 56 nodes per panel (the changes 24 → 40 and 40 → 56 shrink by a factor of about 23, as for N⁻⁶ convergence, so this overstates the remaining error):
+
+| | δ₁ (this work) | Drake 1988, quoted in YPP23 line 562 | c₁⁽⁷,²⁾ = −δ₁/π | YPP23 Table 2 |
+|---|---|---|---|---|
+| 2³S | −0.211 483 630 3 (8 × 10⁻¹⁰) | −0.211 484 | 0.067 317 330 | 0.067317 |
+| 2³P (M-averaged) | −0.085 950 904 0 (2 × 10⁻¹²) | −0.085 951 | 0.027 359 023 | 0.027359 |
+
+Both agree to every printed digit. Since E⁽⁷,²⁾ = −Z³Q₁/(2π) (YPP23 line 209), this reproduces c₁⁽⁷,²⁾; but Table 2's c₁⁽⁷,²⁾ was presumably obtained from the same δ₁ (*judgment*), so the comparison tests our δ₁, and with it the first-order machinery that the p = 6 terms of c₁⁽⁷,¹⁾ need, not anything new about the QED.
 
 **E_exch's Z⁵ coefficient of ln(α⁻²/2) (output section 3c):** (1/π)[−(22/45)q₃ − (19/90)q₆T + (2/15)q₁₈ − (1/15)q₆₂] =
 - 2³S: −90943/(14580π) − 1072 ln 2/(81π) + 553 ln 3/(40π) = **−0.070 889 420 484**;
@@ -86,14 +100,16 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 
 - In E_exch, each logarithmic operator pairs with a ln(α⁻²/2) term: (Q₅₂ ↔ ZQ₃), (Q₅₄ ↔ Q₁₀), (Q₅₈ ↔ ZQ₁₈), (Q₆₃ ↔ ZQ₆₂), and the regularized Q₅₅, Q₆₀ ↔ Q₆T. With YPP23's split Q = Q̃ + (ln Z terms) (lines 298–307), the coefficients a (of ln α⁻²) and b (of ln Z) are: Q₃: a = −22/45, b = −44/45; Q₁₀: −4/15, −8/15; Q₁₈: 2/15, 4/15; Q₆₂: −1/15, −2/15; Q₆T: −19/90, 9/5.
 - A ln[(Zα)⁻²] structure needs b = −2a. For Q₃, Q₁₀, Q₁₈ and Q₆₂ it is b = +2a, so E_exch's logarithms combine as ln(α⁻²Z²); for Q₆T neither.
-- So **E_exch alone is not a ln(Zα)-consistent subset.** The total is (YPP23 lines 196–199, and our check 1b for the log coefficients), so the compensating ln Z terms must sit in other parts, most likely the low-energy (relativistic Bethe-log) part E_L, whose two-electron pieces (one electron emits the soft photon, the other absorbs it) are two-photon exchange in the all-order language. H1's reviewer raised the same point for the α⁵ Bethe logarithm.
+- The mismatch does not cancel in the sum either. Since b ln Z + a ln α⁻² = a ln[(Zα)⁻²] + (b + 2a) ln Z, the leftover is (b + 2a) ln Z. Summed over the Z⁵ terms (ZQ₃, Q₆T, ZQ₁₈, ZQ₆₂) at leading order, its coefficient is −0.279 191 291 179 (2³S) and −0.296 162 954 994 (2³P centroid), in units α⁷m Z⁵ (exact SymPy sum, output section 3d).
+- So **E_exch alone is not a ln(Zα)-consistent subset.** The total is (YPP23 lines 196–199; our check 1b covers the log coefficients), so the compensating ln Z terms must sit in other parts of E⁽⁷⁾. *Judgment, not checked:* most likely in the low-energy (relativistic Bethe-log) part E_L, which YPP23 writes as Z³β_L Q₁/(2π) (eq:4, line 288), with β_L defined as in its Ref. yerokhin:22:bethe (line 311). Whether those E_L pieces count as "two-photon" or "radiative" in the all-order language is a further judgment: a soft photon emitted by one electron and absorbed by the other, together with the electrons' Coulomb interaction, is a two-photon diagram there. H1's reviewer raised the same point for the α⁵ Bethe logarithm.
+- Cold review (run 1; a helper agent of the lead's run with its own code, which did not read these files; not a `checker` task): it agreed with Q₃, Q₆T, Q₁₈ and Q₆₂ (exact Legendre projection), with every a and b, with the summed leftover (its −0.877 and −0.930 are ours times π, i.e. in the units of the printed a, b), and with the power counting. It added two points. (i) PYP21's second-order E_exch part cannot supply the missing ln Z: its only ln α multiplies δ³(r), which vanishes on triplet states (*the reviewer's argument; not checked here*). (ii) For Q₃, Q₁₀, Q₁₈, Q₆₂ the ln Z comes from an explicit (ln r + γ) and its sign is fixed; for Q₆T it comes from the regularization of Q₅₅ and Q₆₀, whose convention (cut-off at r = ε plus a (ln ε + γ) counterterm) is stated in earlier papers, not in YPP23 or PYP21. That is the one place where a sign in the table above could differ; to be checked against those papers.
 - Consequence: the number in section 4 is the two-photon log coefficient only if the all-order N group corresponds to E_exch alone. Whether it does, and where the compensating ln Z terms and with them part of T_N belong, is not settled here. **It is not yet a determination of c₇₁,N**; it is the E_exch share of c₁⁽⁷,¹⁾, exact.
 
 ## 6. Next steps (for the next run)
 
-1. **First-order 1/Z corrections.** [first_order_delta.py](first_order_delta.py) sets up first-order perturbation theory for one-body operators: A₁ = −2⟨f|1/r₁₂|ψ₀⟩, with f built from one-body Dalgarno–Lewis functions u_n, (h − ε_n)u_n = (a − ⟨a⟩_n)φ_n, u_n ⊥ φ_n, and four Slater integrals T1–T4 (formula in its docstring). For a = 2πδ³(r) the 1s function is solved and verified exactly in run 1: u₁ₛ(r) = e^(−r)[2/r − 4r − 4 ln r − 4 ln 2 + 10 − 4γ] (the ODE, the 1/r source term R(0)/r and orthogonality checked). The 2s function did not come out: the run-1 ansatz e^(−r/2)[R(0)/r + (b₀ + b₁r + b₂r²) ln r + polynomial] made SymPy too slow (stopped after 4 minutes, twice). Next: solve the radial equation by reduction of order (one homogeneous solution is r·R₂₀), or with a Sturmian (Laguerre) basis, then check δ₁ against Drake's −0.211 484 and −0.085 951 (YPP23 line 563), which also reproduces c₁⁽⁷,²⁾. The same machinery then gives the first-order corrections of E₄, Q₄, Q₁₁, Q₁₂, Q₁₅, Q₂₁, Q₂₂, Q₂₈, Q₅₁, Q₅₃, Q̃₅₇ (one-body or products of one-body operators; products need the two-electron f with both electrons' DL functions).
+1. **First-order 1/Z corrections of the other p = 6 operators.** The method of [first_order_delta.py](first_order_delta.py) works (δ₁ reproduced, section 4). For one-body operators a(r₁) + a(r₂) (E₄'s pieces, Q₁₁, Q₅₃, …) generalize `dl_function_s` to other a(r) and add p-wave DL functions (needed whenever a does not vanish on the 2p orbital); reduction of order still applies, with the source no longer proportional to the state. Products such as Q₁₂ = 1/(r₁r₂) and Q₁₅, and genuine two-body operators, are not sums of one-body terms: for them compute the first-order pair function ψ₁ (from (H₀ − E₀)ψ₁ = −(1/r₁₂ − E₁)ψ₀) once, in a Sturmian (Laguerre) basis per partial wave with exact rational matrix elements, and use A₁ = 2⟨ψ₁|A − A₀|ψ₀⟩. Check that route first on δ₁ and on the second-order energy E₂ of 2³S and 2³P (known values, to be cited).
 2. **Q₂₄** at leading order (gradient operator; for 2³S it reduces to a multiplicative kernel with radial derivatives; for 2³P the M-averaged vector algebra is needed).
-3. **S_HR at leading order and its first-order correction**: the hydrogenic reduced Green's function (Sturmian sums), for H_R and H_R′ of YPP23 lines 327–337.
+3. **S_HR at leading order and its first-order correction**: the hydrogenic reduced Green's function (Sturmian sums), for H_R and H_R′ of YPP23 lines 328–336.
 4. Then c₁⁽⁷,¹⁾ for 2³S and the centroid of 2³P, compared with Table 2. Locate YPP23's J-dependent log terms for 2³P₀ and 2³P₂.
 5. Then E⁽⁷,⁰⁾: transcribe eq:4 (with a mechanical reading), its p = 5 operators (Q₂₅, Q₅₉, Q₆₁, Q̃₅₂, Q̃₅₅, Q̃₅₈, Q̃₆₀, Q̃₆₃, Q₉Q₅₃), E_sec, and β_L's 1/Z coefficient (relativistic Bethe log; a separate, large piece; consider a `needs-spark` task).
 
@@ -104,7 +120,7 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 | [hydrogenic_lo.py](hydrogenic_lo.py) | Exact leading-order expectation values (two routes for 1/r₁₂-type operators) |
 | [check_lo_numeric.py](check_lo_numeric.py), [check_lo_numeric_output.txt](check_lo_numeric_output.txt) | Floating-point check by product quadrature (about 10 s) |
 | [c1_parts.py](c1_parts.py), [c1_parts_output.txt](c1_parts_output.txt) | Transcription and checks of eq:3, power counting, exact pieces (about 10 s; `--source helike_ma7_4.tex` adds the mechanical reading) |
-| [first_order_delta.py](first_order_delta.py) | Work in progress: Dalgarno–Lewis first-order corrections (1s solved; 2s not yet). Not run to completion; no output committed |
+| [first_order_delta.py](first_order_delta.py), [first_order_delta_output.txt](first_order_delta_output.txt) | First-order 1/Z correction δ₁ of the contact density: exact Dalgarno–Lewis functions, Slater integrals by quadrature (about 15 s) |
 | [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py) | Tests |
 
 The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), downloaded 2026-12-14 from https://arxiv.org/e-print/.

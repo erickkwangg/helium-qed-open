@@ -1,0 +1,15 @@
+H2: first-order 1/Z coefficient of Q1 = 4 pi <delta^3(r1)> by Dalgarno-Lewis (exploratory, D-003)
+Exact DL functions (U(r) times exp(+r/n); the radial equation, the source R_n(0)/r and orthogonality
+are verified exactly in dl_function_s):
+  u_1s: -4*r - 4*log(r) - 4*log(2) - 4*EulerGamma + 10 + 2/r   (abar = 2)
+  u_2s: sqrt(2)*r**2/8 + r*(sqrt(2)*log(r)/2 - 13*sqrt(2)/8 + sqrt(2)*EulerGamma/2) - sqrt(2)*log(r) - sqrt(2)*EulerGamma + 3*sqrt(2)/4 + sqrt(2)/(2*r)   (abar = 1/4)
+Quadrature check: <1/r12> = 0.18792866941015 (exact 137/729 = 0.18792866941015), 0.22572778539857 (exact 1481/6561 = 0.22572778539857)
+
+delta_1 = q1/2 (1/Z coefficient of <delta(r1) + delta(r2)> in units Z^3/pi); estimate from composite
+Gauss-Legendre with 24, 40 and 56 nodes per panel; u = |q1(56) - q1(40)|/2 is its quadrature uncertainty.
+  2^3S: q1 = -0.422967224063, -0.422967259000, -0.422967260512
+        delta_1 = -0.2114836303 (u = 7.6e-10);  YPP23 line 562 (Drake 1988): -0.211484
+        c1^(7,2) = -delta_1/pi = 0.0673173303;  YPP23 Table 2: 0.067317
+  2^3P: q1 = -0.171901807915, -0.171901808007, -0.171901808011
+        delta_1 = -0.0859509040 (u = 2.0e-12);  YPP23 line 562 (Drake 1988): -0.085951
+        c1^(7,2) = -delta_1/pi = 0.0273590225;  YPP23 Table 2: 0.027359

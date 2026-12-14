@@ -88,6 +88,9 @@ H2 run 1: bookkeeping for c1 of E^(7) (YPP23 eq:3) and first exact pieces. Explo
     Q10 : a = -4/15   b = -8/15  -> ln(alpha^-2 Z^2)
     Q18 : a = 2/15    b = 4/15   -> ln(alpha^-2 Z^2)
     Q62 : a = -1/15   b = -2/15  -> ln(alpha^-2 Z^2)
+    Leftover ln Z coefficient, sum over the Z^5 terms (ZQ3, Q6T, ZQ18, ZQ62) at leading order, exact:
+    2^3S: sum of (b + 2a) q / pi = -0.279191291179  (not zero, so no cancellation in the sum)
+    2^3P: sum of (b + 2a) q / pi = -0.296162954994  (not zero, so no cancellation in the sum)
     So E_exch alone is not a ln(Z alpha)-consistent subset: the compensating ln Z terms come from
     other parts of E^(7) (YPP23 states that the total factorizes, line 196-199). See NOTES.md 5.
 
