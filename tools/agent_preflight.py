@@ -16,6 +16,8 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
   even when they are `in progress`.
 - A task tagged `fable` runs on Claude Fable 5.2 instead of the workflow's
   default model (output `model`; empty means the default).
+- A task tagged `high` runs at "high" effort instead of the workflow's
+  default (output `effort`; empty means the default).
 - An `in progress` task comes before any `todo` task; otherwise file order.
 
 It also stops runs once the API spend logged in runs/log.jsonl reaches a cap
@@ -202,6 +204,17 @@ def task_model(task):
     return ""
 
 
+EFFORT_TAGS = ("high",)
+
+
+def task_effort(task):
+    """Effort a task's tags ask for, or "" for the workflow default."""
+    for tag in EFFORT_TAGS:
+        if task is not None and tag in task.tags:
+            return tag
+    return ""
+
+
 def write_github_files(outputs, summary):
     output_path = os.environ.get("GITHUB_OUTPUT")
     if output_path:
@@ -255,6 +268,7 @@ def main(argv=None):
         "task": task.id if task else "",
         "role": task.role if task else "",
         "model": task_model(task) if run else "",
+        "effort": task_effort(task) if run else "",
         "deadline": deadline,
         "commit_before": head_commit(),
         "spend_usd": f"{spend:.2f}",

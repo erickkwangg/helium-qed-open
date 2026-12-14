@@ -240,3 +240,10 @@ def test_fable_tag_selects_fable_model():
     assert pf.task_model(r3) == "claude-fable-5-2"
     assert pf.task_model(r1) == ""
     assert pf.task_model(None) == ""
+
+
+def test_high_tag_selects_high_effort():
+    h5 = pf.Task("H5", "Routine", ["waived", "high"], 0)
+    r3 = pf.Task("R3", "Gate", ["fable"], 1)
+    assert pf.task_effort(h5) == "high"
+    assert pf.task_effort(r3) == ""
