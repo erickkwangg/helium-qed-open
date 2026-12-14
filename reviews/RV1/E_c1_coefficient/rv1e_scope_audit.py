@@ -52,3 +52,15 @@ for rel in ("JOURNAL.md", "helium/TASKS.md", "CLAIMS.md", "helium/derivation/c1-
                     continue
                 print(f"  {rel}:{i} [{ph}] ...{ctx}...")
                 print()
+
+# (c) scale: how large an error in the single-log 1/Z coefficient would matter for helium?
+import math
+alpha = 1 / 137.035999
+Zh = 2
+log_term = math.log((Zh * alpha) ** -2)
+print("(c) scale of a hypothetical error d in c1^(7,1) for helium (Z = 2), E^(7) in units of m alpha^7:")
+print(f"    dE = Z^5 * ln[(Z alpha)^-2] * d = {Zh**5} * {log_term:.4f} * d = {Zh**5 * log_term:.1f} * d")
+print(f"    the 3.5 m alpha^7 anomaly would need d = {3.5 / (Zh**5 * log_term):.4f} if it sat in this one coefficient")
+print("    H1's variant CR2 (c1^(7,1) released, all-order data) constrains an extra single log to +0.07 +- 0.14 (2^3S;")
+print("    helium/allorder-crosscheck/h1/REPORT.md line 88): about ten times too weak to see d = 0.013.")
+print("    H2's 1.3e-5 is the difference between two evaluations of the SAME formula (eq:3); it is not a bound on d.")

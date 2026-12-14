@@ -4,4 +4,4 @@ symbols in the reviewer's reading of E_sec: S_FS, S_HR, S_R3
 eq:4:  reviewer's mechanical reading minus the project's transcription = 0
 E_sec: reviewer's mechanical reading minus the project's transcription = 0
 coefficient of Z^2 Qt57 in E^(7,0) (the weight of Qt57_1 in c1^(7,0)): -log(2)/pi + 57/(40*pi) = 0.2329559877
-  => the reviewer's Qt57_1 (0.3325057, against the project's 0.332534) moves c1^(7,0) by -6.59e-6
+  => the reviewer's Qt57_1 (0.332505678, against the project's 0.332534) moves c1^(7,0) by -6.60e-6

@@ -156,10 +156,10 @@ print(f"   {'all leading-order (p = 5) terms':22s} {'':34s} = {lo_part:+.9f}")
 print(f"   sum = {lo_part + sum(r[3] for r in rows):+.9f}")
 
 # ---- the same assembly with the REVIEWER's first-order values where the reviewer computed them ------------
-# (rv1e_first_order_pair_output.txt, pseudo-state sum, values at N = 60; ESTIMATES). Not recomputed by the reviewer and kept
+# (rv1e_first_order_pair_output.txt, pseudo-state sum, values at N = 80; ESTIMATES). Not recomputed by the reviewer and kept
 # from the project: Q28_1, S_HR_1 (variant: the project's helper-agent value -1.17311797, NOTES 4d), Q51_1 = 0.
-REV = dict(V1, Q1=-0.4229672609, Q3=-0.3317900556, Q4=-0.2123466883, Q11=-0.1909074987, Q12=-0.1232547054,
-           Q15=-0.1756238288, Q21=-0.1492934978, Q22=-0.275238405, Qt57=0.3325057, E4=0.076935231)
+REV = dict(V1, Q1=-0.4229672607, Q3=-0.3317900564, Q4=-0.2123466902, Q11=-0.1909074987, Q12=-0.1232547054,
+           Q15=-0.1756238289, Q21=-0.1492934979, Q22=-0.275238404, Qt57=0.332505678, E4=0.076935231)
 print()
 print("Same formula with the reviewer's first-order values (rv1e_first_order_pair.py) where available:")
 tot = 0.0
@@ -174,3 +174,10 @@ print(f"   c1^(7,1)(2^3S) with the reviewer's values: {c1_rev:.7f}   (project in
 REV2 = dict(REV, SHR=-1.17311797)
 print(f"   ... and with S_HR_1 = -1.17311797 (the project's helper-agent value): {float(c1_sub.subs({x1[n]: REV2[n] for n in REV2})):.7f}")
 print("   YPP23 Table 2: -0.48289(4).  Largest single shift: Qt57_1 (the project's 0.332534, u 2.8e-5, is 1.0 u high).")
+
+# ---- S_HR_1 implied by YPP23's fitted c1, given every other input (reviewer's values where available) ------
+rest = float(c1_sub.subs({x1[n]: REV[n] for n in REV if n != "SHR"}).subs(x1["SHR"], 0))
+coef_shr = float(sp.diff(c1_sub, x1["SHR"]))
+print()
+print(f"S_HR_1 implied by YPP23's c1 = -0.48289(4) and all other inputs: {(-0.48289 - rest) / coef_shr:.5f} +- {4e-5 / coef_shr:.5f}")
+print("   project: -1.173118338 (u 6.9e-7); the project's helper agent: -1.17311797.  (S_HR_1 was NOT recomputed by the reviewer.)")

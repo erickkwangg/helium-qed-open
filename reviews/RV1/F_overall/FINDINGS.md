@@ -21,9 +21,12 @@ helium and must not be quoted as one.
   reproduces the published α⁷ constant of that mechanism to 17 digits. Its remainder beyond α⁷ is
   **−2.8 to −3.1 α⁷m for a 2s outer electron and −3.1 to −3.2 for 2p**. The anomaly is
   −3.5(4) α⁷m (2³S) and about −3.65 (2³P).
-- The same remainder, computed at 1/Z¹ with no free parameter, is about half of the published
-  all-order remainder at Z = 10 and has its sign. With it subtracted, the Z → 0 limit of the
-  all-order data agrees with the α⁷ coefficient for every fit degree tried (section 3.5).
+- **Strongest evidence (section 3.5, run 4).** The mechanism is a two-photon exchange. For 2³S
+  the model's remainder at 1/Z¹, with no free parameter, reproduces the whole Z-dependence of the
+  published all-order two-photon-exchange data from Z = 10 to 40: data minus 1.1 × model is
+  constant, 0.5366(2), with χ² = 4.0 for 11 degrees of freedom. With that, the 2³S deviation of
+  the all-order cross-check (R2: −0.25) becomes −0.06 to +0.02. For 2³P₀ and 2³P₂ the same test
+  is not clean (a J-dependent piece is left), so this is evidence, not proof.
 - The model's weak point: it also predicts that the 3³D₁ level lies 0.10 MHz lower than published
   theory, and the two 3D measurements say −0.008(37) and −0.015(61) MHz. That is a 1.4σ and a
   2.5σ tension. So the model in this form is a lead to test, not an explanation.
@@ -190,6 +193,50 @@ next to the published all-order remainder G − T (reviewer's reconstruction, ar
 - Caution: these fits are flexible (area C, finding M1), and the data's remainder contains every
   other higher-order term. Agreement in sign, size and shape is weak evidence, not a test.
 
+**The sharper test: the two-photon-exchange group alone** (`thomson_group_N.py`, run 4). The
+all-order data come in three groups: self-energy, vacuum polarization and two-photon exchange
+(H1's split, imported read-only from `helium/work/H1/h1_analysis.py`). The model's mechanism is
+a two-photon exchange, so it should show up in that group and nowhere else. Let y_N(Z) be that
+group's remainder with its α⁷ logarithm removed (coefficient −0.07089 for 2³S, from H2 run 1).
+Its Z → 0 limit is the group's α⁷ constant, T_N.
+
+| Z | 10 | 14 | 20 | 28 | 40 |
+|---|---|---|---|---|---|
+| y_N, 2³S (published errors) | 0.260(36) | 0.230(10) | 0.199(3) | 0.1655(8) | 0.1259(2) |
+| model remainder, 2s | −0.244 | −0.273 | −0.305 | −0.337 | −0.373 |
+| y_N − model | 0.504 | 0.503 | 0.504 | 0.503 | 0.499 |
+| y_N − 1.1 × model | 0.529 | 0.530 | 0.534 | 0.536 | 0.537 |
+
+- **2³S: the model accounts for the whole Z-dependence.** The data fall by 0.134 between Z = 10
+  and 40; the model falls by 0.129. With the factor 1.1 (= 88/80, the whole three-body
+  logarithm) the difference is constant within the published errors: 0.5366(2), χ² = 4.0 for 11
+  degrees of freedom; a slope, if allowed, is +0.007 x; a leftover logarithm, if allowed, is
+  −0.0010(6) L. No number was adjusted.
+- Without the model the same data need a quadratic in x (χ² = 0.8/9), and a fit with a free
+  logarithm "finds" an extra logarithm of +0.055(1) L, which would look like a wrong α⁷
+  logarithm coefficient. With the model that extra logarithm is +0.004(1) (factor 1) or
+  −0.001(1) (factor 1.1).
+- **What it changes for the cross-check H-B.** The polynomial fits put T_N at 0.307(7)
+  (quadratic) or 0.33(3) (cubic). With the model it is 0.50 to 0.54. Adding the polynomial
+  intercepts of the other two groups (self-energy 2.165 or 2.200, vacuum polarization 0.054 or
+  0.055; `halfpower_by_group_output.txt`) gives 2.72 to 2.79. The α-expansion value is
+  T = 2.778. So the deviation D(2³S) = −0.25 of R2 becomes **−0.06 to +0.01**: no inconsistency
+  for 2³S.
+- **2³P₀ and 2³P₂: not clean.** y_N − model falls from 0.90 to 0.54 (2³P₀) and from 0.74 to 0.54
+  (2³P₂). A free logarithm repairs 2³P₀ (χ² = 9/10, coefficient +0.094(1)) but not 2³P₂
+  (χ² = 145/10). Only the centroid's α⁷ logarithm coefficient was available (−0.07877); the
+  J-dependent logarithms of the fine structure are not removed and could be what is left. For the
+  P states the test is open.
+- **How strong is this?** One parameter-free curve removes 96 to 100% of the Z-dependence for one
+  state out of three; a quadratic with three free numbers also fits. It is the strongest evidence
+  for the model, and it is not a proof. It becomes a clean test once T_N is computed from the
+  α expansion itself (task N2 in section 5): the model says 0.50 to 0.54, polynomial
+  extrapolation says 0.31 to 0.33, and neither the helium wave function nor any measurement
+  enters.
+- Curiosity, not used: the model's own α⁷ constant at 1/Z¹ (one mechanism, no exchange) is
+  0.484 for 2³S, close to the 0.50 found. The true T_N also contains exchange and the other
+  operators of E_exch, so this may be a coincidence.
+
 ### 3.6 What does not fit, and what is assumed
 
 - **The 3³D₁ level.** Published 3D theory has the order-α⁶ retardation term and no two-electron
@@ -237,9 +284,20 @@ next to the published all-order remainder G − T (reviewer's reconstruction, ar
   far zone 11/(4π). Then evaluate with the project's 2³S, 2³P and 3³D wave functions (operators
   of the form δ³(r₁)g(r₂) need only ψ(0, r₂)). Compare with the anomaly and with the 3³D₁ level.
   Start from `thomson_model.py`. Exploratory; needs a deviation entry, since it is outside W3–W5.
-- **N2. The same function at 1/Z¹ against the all-order data.** With N1's complete function, the
-  1/Z¹ remainder is a parameter-free prediction for Z = 10–40. Subtract it and redo R2's fits.
-  This turns the all-order cross-check from a fit-form question into a test.
+- **N2. The α⁷ constant of the two-photon-exchange group, T_N, from the α expansion.** Cheap
+  and decisive at 1/Z¹. Split the 1/Z¹ coefficient T of the published α⁷ formulas into the
+  three groups of the all-order data. E_exch belongs to the two-photon-exchange group whole;
+  E_VP to vacuum polarization; E_SE to self-energy; E_L has to be split into its one-electron
+  terms (self-energy group) and its cross terms between the two electrons (two-photon
+  exchange), which needs W3's operators with hydrogenic functions only. Then compare T_N for
+  2³S with 0.50 to 0.54 (this model) and 0.31 to 0.33 (polynomial extrapolation of the
+  all-order data). Also compare the vacuum-polarization group, where no half-power term is
+  expected and polynomial extrapolation should simply work (0.054 to 0.055 for 2³S).
+- **N2b. The complete function at 1/Z¹ against the all-order data.** With N1's function (all
+  diagrams, exchange included), the 1/Z¹ remainder is a parameter-free prediction for
+  Z = 10–40 and for each J. Subtract it and redo R2's fits. This turns the all-order
+  cross-check from a fit-form question into a test, and it settles the open P-state result of
+  section 3.5.
 - **N3. A blind checker for N1's model** before anything is built on it: the kernel, the function
   f, T_ex(s) at five values of s, and the 2s, 2p, 3d averages, from the model statement only.
 - **N4. W3 as planned** (the relativistic Bethe logarithm), with the two-electron part of E_L2
@@ -258,5 +316,5 @@ next to the published all-order remainder G − T (reviewer's reconstruction, ar
 `noncontact_decomposition.py`, `frozen_core_test.py`, `halfpower_fits.py`,
 `halfpower_by_group.py` (run 1); `thomson_model.py`, `thomson_remainder.py`,
 `thomson_allorder_test.py` (run 3); `thomson_model_output.txt`, `farzone_check.py`,
-`c3_quadosc_artifact.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
+`c3_quadosc_artifact.py`, `thomson_group_N.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
 arXiv:2006.05115v1.

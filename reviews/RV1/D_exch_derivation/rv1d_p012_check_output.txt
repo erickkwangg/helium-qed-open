@@ -1,0 +1,6 @@
+1. [[p^n e^{ik1.r}, V], p^m e^{ik2.r}] - (d^m d^n V + i k1^m d^n V) e^{i(k1+k2).r}, all 9 components: 0
+2. j = 0.0129728837500868  8 pi^2 j = 1.02429784443742
+   X1's b3(H_4) = -32/15 + (8/5) ln 2 = -1.02429784443742   |mine| - |X1| = -5.93e-20
+3. 2^3S: |Delta E| = |b3| Z <Q18>/(2 pi) = 0.003694 alpha^7 m = 0.503 kHz (estimate)
+3. 2^3P: |Delta E| = |b3| Z <Q18>/(2 pi) = 0.009874 alpha^7 m = 1.34 kHz (estimate)
+   coefficient needed to move 2^3S by the 3.5 alpha^7 m anomaly: |b3| = 970.4

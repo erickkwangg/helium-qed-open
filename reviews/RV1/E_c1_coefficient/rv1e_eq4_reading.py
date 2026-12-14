@@ -95,6 +95,7 @@ mine_sec = to_sympy(convert(texs, r"E_{\rm sec}"))
 print("symbols in the reviewer's reading of eq:4:", ", ".join(sorted(str(x) for x in mine70.free_symbols)))
 print("symbols in the reviewer's reading of E_sec:", ", ".join(sorted(str(x) for x in mine_sec.free_symbols)))
 
+sys.dont_write_bytecode = True      # read-only import: leave no cache files in the project's directories
 sys.path.insert(0, str(root / "helium" / "derivation" / "c1-coefficient"))
 import e70_parts as ep  # noqa: E402  (project's transcription)
 
@@ -108,5 +109,5 @@ Z, Qt57, Q22, E0, E4 = sp.symbols("Z Qt57 Q22 E0 E4")
 e = sp.expand(mine70)
 cq = e.coeff(Qt57, 1).coeff(Z, 2)
 print("coefficient of Z^2 Qt57 in E^(7,0) (the weight of Qt57_1 in c1^(7,0)):", cq, "=", sp.N(cq, 10))
-print("  => the reviewer's Qt57_1 (0.3325057, against the project's 0.332534) moves c1^(7,0) by",
-      sp.N(cq * (0.3325057 - 0.332534), 3))
+print("  => the reviewer's Qt57_1 (0.332505678, against the project's 0.332534) moves c1^(7,0) by",
+      sp.N(cq * (0.332505678 - 0.332534), 3))
