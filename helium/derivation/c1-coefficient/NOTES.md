@@ -245,6 +245,18 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
 - First order: our centroid c₁⁽⁷,¹⁾ = −0.288 632 plus a₁, the 1/Z coefficient of a fit of the PRL table (y = a₀ + a₁/Z + … + a_K/Z^K, a₀ fixed to the exact value; an *estimate*). With K = 4, 5, 6: P₀ −0.367 93, −0.367 97, −0.368 04 against Table 2's **−0.368 03(5)**; P₂ −0.255 71, −0.255 70, −0.255 67 against **−0.255 68(5)**. K = 3 is off by 1.3 × 10⁻³ and 3 × 10⁻⁴, so the fit model matters at that level.
 - So **our 2³P centroid is consistent with Table 2's 2³P₀ and 2³P₂ to about 10⁻⁴**, the spread of the fits. This is conditional on the published J-dependent input. It is not an independent check of that input; computing it ourselves from eq. `E7log` is section 6(b).
 
+**Cold review (this run).** A helper agent of this run recomputed S_HR,₀ and S_HR,₁(2³S) with its own code and method. It did not read this directory, and it did not see these numbers: it reports that the only lead material in its context was the session's starting commit subjects (run 3), which contain no values of these quantities. This was not a blind `checker` task, so claim P-032 stays `derived`. Its scripts stayed in its scratch directory, so this is a recorded cross-check, not rerunnable evidence.
+- S_HR,₀ = **169379/46656** (2³S) and **571/192** (2³P), exactly (SymPy). It got each from two expressions (the Green's function on the h′ side and on the h_R side), plus a float quadrature to 1.5 × 10⁻¹³. Its own reduction: h_R⁰φ₀ = [−17/128 + Σₐ Oₐ]φ₀ with O = −½r⁻² − ¼r⁻²∂_r − ε_orb/r. That is our one-body form up to constants absorbed by the projection.
+- S_HR,₁(2³S) = **−1.173 117 972 9** (its estimate; spread 10⁻⁹ over Laguerre exponents, basis sizes 40–100 per electron and grid parameters). It used the same structure as here: closed-form χ′, χ_R, and only the smooth ψ₁ expanded, but with its own basis and integration on a log-mapped grid. Ours: −1.173 118 34 (u = 7 × 10⁻⁷); difference 3.7 × 10⁻⁷, inside u. Its terms against ours (largest basis; in brackets the 400-function basis):
+  - T1 −1.896 640 859 (ours −1.896 638 7 [−1.896 640 857]);
+  - T2 −0.882 388 299 (ours −0.882 390 8 [−0.882 388 274]);
+  - T3 −0.322 815 997 615, T4a −0.121 488 473 036 and T4b 1.435 119 279 907, all equal to ours to about 10⁻¹²;
+  - T4c 0.615 096 375 478 (ours 0.615 096 375 483).
+  So our extra block (the 445-function basis) moved T1 and T2 by about 2 × 10⁻⁶ each, in opposite directions; the 400-function sum is within 3 × 10⁻⁸ of the reviewer's. This changes c₁⁽⁷,¹⁾ by less than 10⁻⁷.
+- Its own derivation of the first-order formula matches a 5-point finite difference on a random 9 × 9 model to 10⁻¹¹. It found the orbit–orbit contribution zero for 2³S by the transverse-kernel argument, plus a numerical angular average (10⁻³¹).
+- A cruder independent route (everything in one basis, H(λ) diagonalized, finite difference in λ, extrapolated in 1/M) gave S₀ ≈ 3.630 38 and S₁ ≈ −1.173 11 to −1.173 21.
+- Not reviewed: S_HR,₁ for 2³P, T3_OO, and the fs_log_compare step.
+
 **What the 2³S agreement means** (*judgment*):
 - (i) It checks together every first-order input of eq:3 from runs 1–4: the transcription of eq:3, the Breit coefficient E₄,₁, Q₅₁ with C4a's rule, Q̃₅₇, the seven pair-function coefficients, Q₂₄, and S_HR,₁. An error in any one would have to be cancelled by another to about 10⁻⁵.
 - (ii) YPP23's c₁⁽⁷,¹⁾, which their text suggests comes from a fit over Z = 2 to 12 (section 1), is confirmed by a direct perturbative calculation for 2³S at the 3 × 10⁻⁵ level.
