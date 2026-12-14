@@ -144,3 +144,36 @@ def test_e70_power_counting_and_committed_output():
     committed = (H2 / "e70_parts_output.txt").read_text()
     assert "eq:4 0; E_sec 0" in committed
     assert out.split("\n", 2)[2] == committed.split("\n", 2)[2]
+
+
+def test_e70_lo_exact_contact_terms():
+    """Leading-order Q3 (run 1's values) and Qt52 = <4 pi delta^3(r1)(ln r2 + gamma)/r2>, exact closed form."""
+    lo = _load("e70_lo_quadrature")
+    ex = lo.exact_values()
+    assert ex["S"]["Q3"] == sp.Rational(49, 108) and ex["P"]["Q3"] == sp.Rational(1, 2)
+    want_s = 1 - sp.Rational(59, 108) * sp.log(2) + sp.Rational(8, 27) * sp.log(3)
+    assert sp.simplify(ex["S"]["Qt52"] - want_s) == 0
+    assert ex["P"]["Qt52"] == sp.Rational(11, 12)
+    coefs = lo.coefficients()
+    assert coefs["Qt52"][1] == sp.Rational(44, 45) / PI and coefs["Q25"][1] == sp.Rational(7, 48) / PI
+
+
+def test_e70_lo_quadrature_low_order_matches_committed():
+    """H3's quadrature at order 8 on the 2^3S leading-order state: exact checks and the committed order-12 values."""
+    lo = _load("e70_lo_quadrature")
+    res = lo.expectation_values(lo.LeadingState("S"), n=8, q6t=1 / 162)
+    assert abs(res["Q7"] - 137 / 729) < 1e-10 and abs(res["Q53"] - 0.625) < 1e-9
+    txt = (H2 / "e70_lo_quadrature_output.txt").read_text()
+    for key, name in (("Q9", "Q9"), ("Q59", "Q59"), ("Q61", "Q61"), ("Q25", "Q25"), ("Q55", "Qt55"), ("Q60", "Qt60")):
+        committed = float(re.search(rf"2\^3S {name}\s+=\s+(\S+)", txt).group(1))
+        assert abs(res[key] - committed) < 1e-9, (key, res[key], committed)
+
+
+def test_cold_review_comparison_output():
+    """The run 5 cold review: A, B, C identical; kappa_1 within our stated uncertainty (computed by the script)."""
+    out = subprocess.run([sys.executable, str(H2 / "cold_review_run5" / "compare_with_lead.py")],
+                         capture_output=True, text=True, check=True).stdout
+    assert out.count("identical (exact): [True, True, True]") == 3
+    assert out == (H2 / "cold_review_run5" / "compare_with_lead_output.txt").read_text()
+    m = re.search(r"lead - review = (\S+) = (\S+) u", out)
+    assert abs(float(m.group(2))) < 1

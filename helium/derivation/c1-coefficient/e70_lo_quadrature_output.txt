@@ -1,0 +1,68 @@
+H2 run 5: leading-order values of the singular Z^5 operators of YPP23 eq:4. Exploratory (D-003).
+Z-scaled units (Z = 1). Q3 and Qt52 exact; all other values are estimates (H3 quadrature,
+double precision; u = |n=12 - n=8|).
+
+1. Exact contact terms <4 pi delta^3(r1) g(r2)> (closed form)
+   2^3S Q3   = 49/108  (run 1: 49/108; same: True)
+   2^3S Qt52 = -59*log(2)/108 + 8*log(3)/27 + 1  = 0.9468510146698402
+   2^3P Q3   = 1/2  (run 1: 1/2; same: True)
+   2^3P Qt52 = 11/12  = 0.9166666666666667
+
+2. Quadrature (H3), with the exact Q6T in the counterterms of Q55 and Q60
+   2^3S n = 8: 1047216 points, 7 s; norm/exact - 1 = -5.8e-11
+   2^3S n = 12: 3534156 points, 14 s; norm/exact - 1 = -5.6e-16
+   2^3S check Q7   exact  1.879286694101509e-01  largest |quadrature - exact| 6.9e-12
+   2^3S check Q53  exact  6.250000000000000e-01  largest |quadrature - exact| 5.3e-11
+   2^3S check Q18  exact  1.672929406127133e-03  largest |quadrature - exact| 1.1e-13
+   2^3S check Q62  exact -2.776720972541440e-03  largest |quadrature - exact| 2.4e-12
+   2^3S Q9    =  1.3141590448034e-02  u 7.5e-13
+   2^3S Q59   =  9.6299217339966e-03  u 5.6e-13
+   2^3S Q61   =  2.1655608795375e-02  u 1.2e-12
+   2^3S Q25   =  8.9998202000911e-03  u 4.1e-13
+   2^3S Qt55  =  3.2038264037546e-03  u 1.1e-12
+   2^3S Qt58  =  4.9059664361256e-03  u 3.3e-13
+   2^3S Qt60  =  1.0099893528339e-02  u 3.6e-12
+   2^3S Qt63  = -6.4195636184568e-03  u 2.2e-12
+   2^3P n = 8: 1047216 points, 4 s; norm/exact - 1 = -2.7e-11
+   2^3P n = 12: 3534156 points, 12 s; norm/exact - 1 = 0.0e+00
+   2^3P check Q7   exact  2.257277853985673e-01  largest |quadrature - exact| 4.3e-12
+   2^3P check Q53  exact  6.250000000000000e-01  largest |quadrature - exact| 2.5e-11
+   2^3P check Q18  exact  1.074384374706675e-02  largest |quadrature - exact| 3.0e-13
+   2^3P check Q62  exact -1.788834756407180e-02  largest |quadrature - exact| 2.1e-12
+   2^3P Q9    =  2.5946896392783e-02  u 7.0e-13
+   2^3P Q59   =  2.2331994047262e-02  u 6.0e-13
+   2^3P Q61   =  3.6134730172100e-02  u 9.8e-13
+   2^3P Q25   = -1.1885492706754e-02  u 4.5e-13
+   2^3P Qt55  =  9.3322649217501e-03  u 3.3e-12
+   2^3P Qt58  =  1.6808031940282e-02  u 4.7e-13
+   2^3P Qt60  =  2.5119480742990e-02  u 1.0e-11
+   2^3P Qt63  = -2.9289130492807e-02  u 2.5e-13
+   largest deviation of the exact checks: 5.3e-11
+
+3. Contributions coefficient x value to c1^(7,0) (estimates; S_R3 and the p = 5 terms with
+   known values are not included, so these do not add up to c1^(7,0))
+   2^3S
+     Q25       coefficient 7/(48*pi)                    x  8.999820200091e-03 =  4.177733792700e-04
+     Q61       coefficient 7/(24*pi)                    x  2.165560879538e-02 =  2.010515024845e-03
+     Q59*Z     coefficient -7/(6*pi)                    x  9.629921733997e-03 = -3.576182506292e-03
+     Q53*Q9*Z  coefficient 7/(6*pi)                     x  8.213494030021e-03 =  3.050175741512e-03
+     Qt52*Z    coefficient 44/(45*pi)                   x  9.468510146698e-01 =  2.946944378523e-01
+     Qt55      coefficient -33/(10*pi)                  x  3.203826403755e-03 = -3.365371739175e-03
+     Qt58*Z    coefficient -4/(15*pi)                   x  4.905966436126e-03 = -4.164313647746e-04
+     Qt60      coefficient -7/(10*pi)                   x  1.009989352834e-02 = -2.250427171632e-03
+     Qt63*Z    coefficient 2/(15*pi)                    x -6.419563618457e-03 = -2.724547419654e-04
+     sum of these nine:  2.902920344741e-01  (u 2.6e-12, linear sum of the quadrature u)
+   2^3P (spin-independent part, same for every J)
+     Q25       coefficient 7/(48*pi)                    x -1.188549270675e-02 = -5.517268503141e-04
+     Q61       coefficient 7/(24*pi)                    x  3.613473017210e-02 =  3.354762205773e-03
+     Q59*Z     coefficient -7/(6*pi)                    x  2.233199404726e-02 = -8.293243564014e-03
+     Q53*Q9*Z  coefficient 7/(6*pi)                     x  1.621681024549e-02 =  6.022299527423e-03
+     Qt52*Z    coefficient 44/(45*pi)                   x  9.166666666667e-01 =  2.852999720610e-01
+     Qt55      coefficient -33/(10*pi)                  x  9.332264921750e-03 = -9.802822210762e-03
+     Qt58*Z    coefficient -4/(15*pi)                   x  1.680803194028e-02 = -1.426710062369e-03
+     Qt60      coefficient -7/(10*pi)                   x  2.511948074299e-02 = -5.597045339408e-03
+     Qt63*Z    coefficient 2/(15*pi)                    x -2.928913049281e-02 = -1.243069305812e-03
+     sum of these nine:  2.677624164615e-01  (u 6.4e-12, linear sum of the quadrature u)
+
+4. Note: <1/r^3> etc. here are for the antisymmetric (triplet) states, where the density vanishes
+   like r^2 at r = 0, so Q9 and Q59 need no regularization.

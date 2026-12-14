@@ -6,7 +6,15 @@ Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under
 
 - **c₁⁽⁷,¹⁾ is now complete and agrees with YPP23 Table 2 for all three levels it prints**, with no published fine-structure number used: 2³P₀ −0.368 020 (u = 8 × 10⁻⁶) against −0.368 03(5), and 2³P₂ −0.255 674 (u = 6 × 10⁻⁶) against −0.255 68(5) (section 4e). 2³S (run 4): −0.482 877 against −0.482 89(4).
 - Run 5 computed the J-dependent ln[(Zα)⁻²] terms of the 2³P fine structure itself: arXiv:1001.5116v2 eq. `E7log`, transcribed (mechanical reading of the LaTeX agrees), at leading order exactly and at first order in 1/Z. At leading order it reproduces that paper's exact Z → ∞ values (1/(96π) and 1/(32π) for the (0,1) and (0,2) intervals). At first order the intervals are −0.050 921 and −0.112 346; fits of that paper's own Z = 2…10 table give −0.050 85 … −0.050 94 and −0.112 22 … −0.112 37.
-- Still not done: c₁⁽⁷,⁰⁾ (YPP23 eq:4, with β_L's 1/Z coefficient). That is the remaining part of H2 (section 6).
+- A cold review by a helper agent, with its own code and method, gave the same exact A₀, B₀, C₀ for every J. Its κ₁ agrees with ours to 1.45 × 10⁻⁸, 0.04 of our uncertainty (section 4e; scripts in cold_review_run5/). It was not a blind `checker` task.
+- Started c₁⁽⁷,⁰⁾:
+  - YPP23 eq:4 is transcribed, with the mechanical reading agreeing (difference 0), and power-counted.
+  - Nine of its ten new leading-order values are computed: H3's quadrature on the hydrogenic states (estimates, u ≤ 10⁻¹¹), and Q̃₅₂ exact.
+- Still not done for c₁⁽⁷,⁰⁾, the remaining part of H2 (section 6):
+  - S_R3 at leading order;
+  - the p = 5 assembly;
+  - S_FS;
+  - β_L's 1/Z coefficient.
 
 Status after run 4:
 
@@ -325,7 +333,37 @@ H⁽⁴⁾_fs is "Eq. (3) of Ref. pachucki:09:hefs" = arXiv:0905.3046 (`fine_yer
 - p = 4 (5 terms): not in c₁.
 So c₁⁽⁷,⁰⁾ needs three kinds of new work. First, β_L to first order in 1/Z, the relativistic Bethe logarithm and the hard part. Second, S_FS, a spin-dependent second-order term. Z⁶ is its generic power; for 2³S the one-body spin–orbit part vanishes on the leading 1s2s function, so its true leading power there may be lower (not worked out; the two-body parts reach ³P and ³D intermediate states). Third, ten leading-order values, several of them singular two-body kernels (1/r³, 1/r⁵, p r⁻³ p) with YPP23's ln Z-free definitions (lines 298–307), where C4a's rules apply.
 
-**Cold review.** See below (added when the helper's report came in).
+**Cold review (this run).** A helper agent of this run recomputed A₀, B₀, C₀ for J = 0, 1, 2 and κ₁ with its own code and method. It was given the operators and conventions, not our numbers. It did not read this directory, JOURNAL, CLAIMS or TASKS. This was not a blind `checker` task, so claim P-033 stays `derived`. Its scripts are in [cold_review_run5/](cold_review_run5/), copied unchanged. The comparison is computed in code ([compare_with_lead.py](cold_review_run5/compare_with_lead.py)):
+- A₀, B₀, C₀ are identical for every J. It found them two ways: explicit 9 × 9 (M_L × M_S) matrices with Clebsch–Gordan projection, and a reduction near coalescence.
+- It found the same structure: A₀ = −⟨L·S⟩/(64π), C₀ = −⟨L·S⟩/(162π), B₀ = 13/(2916π) + (31/(1458π)) × {−2, 1, −1/5}.
+- It read term C as acting on electron 1 only, as we do; both electrons would double C₀.
+- κ₁: its value is 0.004 261 582 977 3, an estimate. It came from 140-digit semi-analytic integrals and agrees with a separate 12-digit nested quadrature. It used no basis: closed-form one-electron DL functions, plus separability of H₀, which sums the two pair-function terms to ⟨Vφ₀|α⊗β⟩. PSLQ also identified a closed form; that is an identification, not a derivation.
+- Ours minus its value is +1.45 × 10⁻⁸, which is 0.04 of our u. All of the difference is in the pair-function part: its third-order piece equals our closed-form T4a to 4 × 10⁻¹⁸.
+- So our 500-function value is slightly high, even though our basis sequence increases monotonically. Our u, six times the last basis step, was conservative.
+- Using its κ₁ would move c₁(J) by at most 8 × 10⁻⁸. No value is changed: the results above remain our own computation.
+
+**Also in run 5: nine of the ten new p = 5 leading-order values ([e70_lo_quadrature.py](e70_lo_quadrature.py), output [e70_lo_quadrature_output.txt](e70_lo_quadrature_output.txt), about 1 minute).**
+
+Method:
+- H3's quadrature (helium/wavefunctions/quadrature.py) takes the leading-order 1s2s and 1s2p triplet functions as they are: each is a one-term Hylleraas function.
+- It handles the 1/r³ kernels and the counterterms of Q₅₅ and Q₆₀.
+- Its integrands match YPP23's Table `oprsQ` (lines 376–420, read this run).
+- Scaling its definitions reproduces YPP23's Q → Q̃ split (lines 297–308) exactly. So the leading-order Q̃ values are H3's values for the Z = 1 states.
+- The regularization convention is PYP20's (see section 6).
+
+Checks:
+- At quadrature orders 8 and 12, Q₇, Q₅₃, Q₁₈ and Q₆₂ agree with run 1's exact values to 5 × 10⁻¹¹ or better. The norms agree to 6 × 10⁻¹¹.
+- Exact values: Q₃ = 49/108 and 1/2, as in run 1. Q̃₅₂ = 1 − (59/108) ln 2 + (8/27) ln 3 = 0.946 851 015 for 2³S, and 11/12 for 2³P. Q̃₅₂ comes from the closed form ∫rⁿe^(−λr)(ln r + γ)dr = n!/λⁿ⁺¹(Hₙ − ln λ).
+
+Values: estimates, with u ≤ 1 × 10⁻¹¹ from the two quadrature orders.
+
+| | Q₉ | Q₅₉ | Q₆₁ | Q₂₅ | Q̃₅₅ | Q̃₅₈ | Q̃₆₀ | Q̃₆₃ |
+|---|---|---|---|---|---|---|---|---|
+| 2³S | 0.013 141 590 | 0.009 629 922 | 0.021 655 609 | 0.008 999 820 | 0.003 203 826 | 0.004 905 966 | 0.010 099 894 | −0.006 419 564 |
+| 2³P | 0.025 946 896 | 0.022 331 994 | 0.036 134 730 | −0.011 885 493 | 0.009 332 265 | 0.016 808 032 | 0.025 119 481 | −0.029 289 130 |
+
+- The nine terms, coefficient × value, sum to 0.290 292 for 2³S and 0.267 762 for 2³P. ZQ̃₅₂ dominates both.
+- These sums are not a result. The p = 5 part still needs S_R3 at leading order, a second-order term with a 1/r³ vertex, and the eleven terms whose values are already known (assembly).
 
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
@@ -341,7 +379,13 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 ## 6. Next steps (for the next run)
 
 Status after run 5: item (b) is done (section 4e); c₁⁽⁷,¹⁾ is complete for all three levels. Next, in order:
-- (c) **c₁⁽⁷,⁰⁾**, the remaining part of H2. The transcription of eq:4 and its power counting are done (run 5, section 4e, e70_parts.py). Next come its new pieces: the ten p = 5 leading-order values, S_FS, and β_L's first two 1/Z coefficients. Note from a run 5 trial (not committed): hydrogenic_lo.triangle_integral returns NaN for ⟨1/r³⟩ and ⟨1/(r₁r³)⟩, because its two half-planes diverge separately at r₁ = r₂ and cancel only together. Use instead the antisymmetrized density in relative coordinates, or fs_log_t3.py's quadrature pipeline (which handles 1/r³ kernels between triplet functions) as a floating-point check with the existing tools: pair_function.py for first-order values, the DL method of s_hr_dl.py and fs_log_d1.py for E_sec, and oo_t3_3p.py or fs_log_t3.py for two-body singular kernels. β_L's 1/Z coefficient (relativistic Bethe log) is the hard piece; it may need its own task (`needs-spark` if it exceeds 30 minutes).
+- (c) **c₁⁽⁷,⁰⁾**, the remaining part of H2. Run 5 did three things (section 4e): the transcription of eq:4 and its power counting (e70_parts.py); nine of the ten new p = 5 leading-order values, as quadrature estimates with Q̃₅₂ exact (e70_lo_quadrature.py). Next come:
+  - S_R3 at leading order;
+  - the p = 5 assembly, which adds the eleven known-value terms;
+  - S_FS;
+  - β_L's first two 1/Z coefficients.
+
+  If exact values are wanted for the nine, the quadrature values are the targets. Note from a run 5 trial (not committed): hydrogenic_lo.triangle_integral returns NaN for ⟨1/r³⟩ and ⟨1/(r₁r³)⟩, because its two half-planes diverge separately at r₁ = r₂ and cancel only together. Use instead the antisymmetrized density in relative coordinates, or fs_log_t3.py's quadrature pipeline (which handles 1/r³ kernels between triplet functions) as a floating-point check with the existing tools: pair_function.py for first-order values, the DL method of s_hr_dl.py and fs_log_d1.py for E_sec, and oo_t3_3p.py or fs_log_t3.py for two-body singular kernels. β_L's 1/Z coefficient (relativistic Bethe log) is the hard piece; it may need its own task (`needs-spark` if it exceeds 30 minutes).
 - (c′) For 2³P₀ and 2³P₂, c₁⁽⁷,⁰⁾ also needs the non-log J-dependent terms of arXiv:1001.5116v2 (ℰ_first, ℰ_sec, ℰ_L of eq. `ma7`, its Table `tab:E7` columns 5–7). This is a large piece of work, so do the centroid first.
 - (d) For `checker` tasks (the humans' choice): a blind re-transcription of eq. `E7log` and of H⁽⁴⁾_fs; a blind recomputation of B₀, C₀ and κ₁, κ_SOO, τ (section 4e); S_HR,₀ and S_HR,₁ (section 4d).
 
@@ -388,6 +432,8 @@ Run 3's list, kept for reference (item 1 is done for 2³S):
 | [fs_log_d1.py](fs_log_d1.py), [fs_log_d1_output.txt](fs_log_d1_output.txt) | Run 5: one-body spin–orbit part κ₁ of the second-order term's first-order coefficient (closed-form DL functions and ψ₁; about 15 s) |
 | [fs_log_t3.py](fs_log_t3.py), [fs_log_t3_output.txt](fs_log_t3_output.txt) | Run 5: two-body part (spin–other-orbit κ_SOO, spin–spin τ) by quadrature, triplet spin algebra and J factors (about 30 s) |
 | [e70_parts.py](e70_parts.py), [e70_parts_output.txt](e70_parts_output.txt) | Run 5: YPP23 eq:4 and E_sec transcribed, mechanical reading (`--source helike_ma7_4.tex`), power counting for c₁⁽⁷,⁰⁾ |
+| [e70_lo_quadrature.py](e70_lo_quadrature.py), [e70_lo_quadrature_output.txt](e70_lo_quadrature_output.txt) | Run 5: leading-order values of nine of the ten new p = 5 terms (H3's quadrature on the hydrogenic states, Q̃₅₂ exact) and their coefficient × value (about 1 minute) |
+| [cold_review_run5/](cold_review_run5/) | Run 5: the helper agent's cold-review scripts (copied unchanged; README) and the comparison with our values ([compare_with_lead.py](cold_review_run5/compare_with_lead.py)) |
 | [fs_log_result.py](fs_log_result.py), [fs_log_result_output.txt](fs_log_result_output.txt) | Run 5: assembly; intervals against the table fits; c₁⁽⁷,¹⁾ for 2³P₀ and 2³P₂ against YPP23 Table 2 (reads the committed outputs) |
 | [s1_formula_check.py](s1_formula_check.py), [s1_formula_check_output.txt](s1_formula_check_output.txt) | Run 4: code checks of the S_HR,₁ formula (random matrices) and of χ = R₀Oψ₀ (two-electron equation on the term dicts; about 10 s) |
 | [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py), [../../../tests/test_h2_run5.py](../../../tests/test_h2_run5.py) | Tests |

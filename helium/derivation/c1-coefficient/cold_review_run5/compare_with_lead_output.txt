@@ -1,0 +1,11 @@
+Run 5 cold review against the lead's committed values (differences computed here).
+  J = 0: A, B, C identical (exact): [True, True, True]
+  J = 1: A, B, C identical (exact): [True, True, True]
+  J = 2: A, B, C identical (exact): [True, True, True]
+  kappa_1: lead 0.00426159751094000 (u 3.3e-07), review 0.004261582977311666; lead - review = 1.45e-08 = 0.04 u
+  third-order piece: lead T4a 0.00179931825565268000, review 0.00179931825565267607; difference 3.9e-18
+  pair-function part: lead T1+T2+T4b+T4c 0.0024622792553, review 0.0024622647217; difference 1.45e-08
+  effect on c1(J) if the review's kappa_1 were used, (8/3) <L.S>_J (review - lead):
+    J = 0: +7.8e-08
+    J = 1: +3.9e-08
+    J = 2: -3.9e-08
