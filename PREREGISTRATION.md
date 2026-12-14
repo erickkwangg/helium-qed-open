@@ -1,11 +1,31 @@
-# Preregistration (draft v0.2)
+# Preregistration (draft v0.3)
 
-**Status:** draft, not yet registered. Post this on OSF Registries before any milestone produces results. Setup and tool-building may start earlier. After registration, every change goes in [DEVIATIONS.md](DEVIATIONS.md) before it takes effect.
+**Status:** draft, not yet registered. Some work this plan once reserved for after registration has already been done and its results seen; section 0 lists it. After registration, every change goes in [DEVIATIONS.md](DEVIATIONS.md) before it takes effect.
 
 **Draft history**
 
 - v0.1 (2026-12-11): two projects, helium and the spin-2 AKLT square-lattice gap.
 - v0.2 (2026-12-11): the AKLT target is withdrawn after a claimed proof was posted on 18 November 2026 (section 1). Helium is now the single project. The all-order cross-check moves first, the mα⁷ work is split into separate workstreams, an expert must be recruited before major spending, and uncertainties are defined explicitly.
+- v0.3 (2026-12-14): written after exploratory work under deviations D-001 to D-004. New section 0 discloses everything done and seen before registration. H-B is no longer a preregistered test (its result is known). The question about the 2022 inconsistency becomes exploratory. H1 is restricted to comparisons not yet seen at registration. The order of W3 to W5 is fixed here instead of by H-B's ranking. Section 5 describes how agents actually run. The decision rules of section 2 are unchanged.
+
+## 0. Work done before registration (read first)
+
+This plan was first drafted on 2026-12-11, before any result existed. Before it was registered, the owner approved four deviations ([DEVIATIONS.md](DEVIATIONS.md), D-001 to D-004). They let agents run some work early, as **exploratory** work: R2 and X1 (D-001), R2's blind check (D-002), a hunt for the cause of the anomaly (D-003), and H5 plus an independent review (D-004). The authors have seen all of these results. None of them is a preregistered test, and none will be reported as one.
+
+**What counts as seen.** The registration records a git commit hash of this repository. Every comparison between our own computation and a published value that appears in `CLAIMS.md` or `helium/TASKS.md` at that commit counts as seen, including work still in progress then. The summary below is as of 2026-12-14 and will be refreshed to that commit.
+
+| Area | Seen before registration (all exploratory) | Effect on this plan |
+|---|---|---|
+| H-B, the all-order cross-check (R2, R2c, H1) | Fit of the published all-order data for 2³S, 2³P₀ and 2³P₂ against the Zα-expansion. R2 found a 1/Z¹ deviation of about −0.24 (in units of mα²(Zα)⁵), "in between" under its fixed rule; the blind re-run reproduced it. An independent review (RV1) found the value depends mainly on the assumed fit form, and that the same rules with a cubic fit would say "agree". | H-B is reported as exploratory only. It no longer ranks W3 to W5 (section 3). |
+| Parts of W4, nonradiative mα⁷ (X1, H3, H4) | E_exch's three-body contact coefficient derived independently: it equals the published −193/165 exactly. E_exch's expectation values recomputed from our own wavefunctions: 12 of 13 agree with PYP21 Table 4; Q₆₃ does not, but it changes E_exch by at most 0.002 α⁷m. One possible omitted term (P-012 with its partner), worth under 0.4 kHz. | These comparisons are excluded from H1's confirmatory test. |
+| Assembly of the published total (C0, C0c, C1, C4a, C8) | PYP21 Table 5 re-assembled from the paper's own printed formulas and Table 4 values. Two typos, and a factor-of-2 question worth about 0.1% of the anomaly. These checks use the paper's inputs, not our own computation. | Setup checks; not tests of H1. |
+| Radiative inputs (H5, in progress) | Our own values of the remaining PYP21 Table 4 expectation values, and second-order sums. Comparison with the paper may be complete by registration. | Whatever H5 has compared by the registration commit is excluded from H1's confirmatory test. |
+| 1/Z expansion of the mα⁷ correction (H2, in progress) | The 1/Z¹ coefficients of the logarithmic part for 2³S, 2³P₀ and 2³P₂ agree with YPP23 Table 2. The non-logarithmic 1/Z¹ coefficient for 2³S agrees if the published relativistic Bethe logarithm β_L is used. Our own β_L is being computed; that overlaps W3. | Exploratory. If our own β_L is compared with the published one before registration, that comparison is excluded from W3's confirmatory test. |
+| Lower orders | H1 compared published lower-order coefficients with the all-order data. H2 computed the 1/Z¹ coefficient of the Breit energy (agrees with a 2010 paper). No mα⁵ or mα⁶ energy of 2³S or 2³P was computed. | The competence gate (W2) is untouched. |
+| H-0, critical charge | The exact Rayleigh-quotient code (S9) exists. The bound itself has not been computed. | Untouched; preregistered. |
+| Literature (H0) | Search of work from 2024-01-01 on: no published resolution; a 2025 remeasurement changes the 2³P comparison by about 0.06 MHz. | Background only. |
+
+**Still preregistered:** the H-0 bound; the W2 competence gate; and H1 for every contribution whose own-computation-versus-published comparison had not been seen at the registration commit, which includes the total of each of W3, W4 and W5 as computed by our own derivation; and H3.
 
 ## Title
 
@@ -39,13 +59,14 @@ AI systems are tools, not authors. See [POLICIES.md](POLICIES.md).
 
 ## 2. Questions and decision rules
 
-These rules are fixed before any computation.
+These rules were fixed in v0.2, before any computation, and are unchanged. Section 0 says which questions they still apply to.
 
 ### Questions
 
-- **H1 (primary).** Does an independent derivation reproduce the published mα⁷ contributions to the 2³S₁ and 2³P energies? Including 2³P tests whether errors cancel in the 2³S–2³P transition.
-- **H2.** Where does the 2022 inconsistency between Zα-expansion and all-order calculations come from, and which contributions does it implicate?
+- **H1 (primary).** Does an independent derivation reproduce the published mα⁷ contributions to the 2³S₁ and 2³P energies? Including 2³P tests whether errors cancel in the 2³S–2³P transition. Confirmatory only for comparisons not seen at the registration commit (section 0); the others are reported as exploratory.
+- **H2 (exploratory).** Where does the 2022 inconsistency between Zα-expansion and all-order calculations come from, and which contributions does it implicate? Already worked on before registration (section 0); no confirmatory test.
 - **H3 (stretch).** How large are the leading mα⁸ terms compared with the uncertainty estimate used in the published theory?
+- **H-0.** Is the critical nuclear charge of two-electron atoms below 0.9111, by a certified bound (section 3)? This validates the wavefunction code only.
 
 ### Uncertainties
 
@@ -68,7 +89,7 @@ Applied to each term and to the total:
 
 ### Order of work
 
-1. **H-B first: all-order cross-check, published data only.** Fit the nuclear-charge dependence of published all-order results for helium-like ions, test it against the Zα-expansion coefficients, and test the extrapolation assumptions. The output is a ranked list of the contributions most likely to be responsible, which sets the order of the recalculation in H-A.
+1. **H-B: all-order cross-check, published data only.** Done before registration as exploratory work (section 0). Its result depends mainly on the assumed fit form, so it does not set the order of H-A.
 2. **H-A: automated derivation, split into workstreams.** Each workstream produces testable intermediate results and has its own budget cap (section 5).
 
 | Workstream | Responsibility | Checked against |
@@ -81,7 +102,7 @@ Applied to each term and to the total:
 | W6 | Pass 2: the total in a different gauge or regularization scheme | The Pass 1 total |
 | V | Independent mathematical and numerical verification of every workstream | — |
 
-The order of W3 to W5 follows H-B's ranking.
+The order is W3, then W5, then W4. This is a judgment made from the exploratory work in section 0, not a test: W3 (the relativistic Bethe logarithm) is the largest input nobody has checked independently, and W4's key pieces were already checked in part.
 
 - Every derivation step is code under version control (FORM or SymPy), never hand algebra.
 - **Pass 1** (W2 to W5) uses the reference calculation's conventions (gauge, regularization, operator basis), so each term can be compared with the published values.
@@ -98,14 +119,14 @@ Attempted only after W6. This may need new theoretical work, not only more compu
 
 ## 4. Milestones and stop rules
 
-The six months below are an evaluation and budget window, not a promised completion date.
+The six months below are an evaluation and budget window, not a promised completion date. Month 1 starts on the registration date.
 
 | Month | Work | Gate |
 |---|---|---|
-| 1 | H-B cross-check; W1 and the H-0 warm-up; recruit the expert | **Expert gate:** a precision-QED theorist agrees to review the gates before more than $2,000 of API budget is spent |
-| 2 | H-B report; W2 lower orders | **Competence gate:** mα⁵ (with the Bethe logarithm) and mα⁶ for 2³S agree with published values under the section 2 rule |
-| 3–4 | W3, then the first of W4 and W5 in H-B's order | Each workstream's intermediate results pass V |
-| 5–6 | The remaining mα⁷ workstream; totals for 2³S and 2³P | — |
+| 1 | W1 and the H-0 warm-up; recruit the expert (H-B was done before registration) | **Expert gate:** a precision-QED theorist agrees to review the gates before more than $2,000 of API budget is spent |
+| 2 | W2 lower orders | **Competence gate:** mα⁵ (with the Bethe logarithm) and mα⁶ for 2³S agree with published values under the section 2 rule |
+| 3–4 | W3, then W5 | Each workstream's intermediate results pass V |
+| 5–6 | W4; totals for 2³S and 2³P | — |
 | After month 6 | W6 Pass 2; H-C stretch; outside replication and expert review; preprint | — |
 
 - **Expert gate not met by the end of month 2:** publish H-B and the toolkit, then pause until an expert is found.
@@ -115,7 +136,7 @@ The six months below are an evaluation and budget window, not a promised complet
 
 ## 5. Resources and budget caps
 
-- **Anthropic API:** $3,000 a month. Claude Fable 5.2 at "high" effort by default, "max" only for steps marked hard. Routine coding and bookkeeping on Claude Opus 5.5 or Sonnet 5.5.
+- **Claude models:** agents run unattended in GitHub Actions (and sometimes on a local machine) on the owner's Claude subscription. Research tasks use Claude Opus 5.5 at "max" effort; independent reviews use Claude Fable 5.2 at "max" effort. Spending is counted in API-equivalent dollars from each run's logged token use (`runs/log.jsonl`), and the caps below apply to that count; runs on a local machine are logged without token counts. About $400 was logged before registration, plus some unlogged runs, mostly the exploratory work of section 0. Budget: up to $3,000 a month in API-equivalent dollars.
 - **Local:** NVIDIA DGX Spark (20-core Arm CPU, 128 GB unified memory), the main machine for W1 to W5 numerics, agent hosting and local open-weight models for low-stakes tasks.
 - **Cloud compute:** up to $2,000 a month, spent only as needed: overflow numerics and re-runs on a second hardware architecture.
 
