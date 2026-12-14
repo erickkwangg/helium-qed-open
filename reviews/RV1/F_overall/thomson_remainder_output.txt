@@ -1,0 +1,91 @@
+RV1 reviewer's model estimate, part 2: remainder of the alpha^7 truncation (exploratory, D-004)
+Model and checks: thomson_model.py.  Every number is an estimate within the model.
+
+accuracy: f(x) double vs 25-digit: max abs diff 4.44e-16;  W1 table vs 25-digit: max rel diff 9.53e-13
+C_f = 0.432166345105 ;  ln(k0/2) = 2.290981375206
+
+1. T_ex(s), its alpha^7 truncation Phi_7(s), and the remainder Phi = T_ex - Phi_7
+   (unit of each: (4 Z^4/(3 pi^2 rho)) alpha^7 m;  one unit of the logarithm is 4 pi/3 = 4.18879)
+   s = Z^2 alpha rho     T_ex        Phi_7       Phi      Phi/(4pi/3)   Phi/sqrt(s)   T_ex (2x panels)
+   0.0005      -21.945928   -21.377813  -0.568115   -0.13563    -25.40689     -21.945928
+   0.001       -19.260449   -18.474365  -0.786084   -0.18766    -24.85816     -19.260449
+   0.002       -16.652410   -15.570916  -1.081494   -0.25819    -24.18294     -16.652410
+   0.005       -13.363890   -11.732767  -1.631123   -0.38940    -23.06756     -13.363890
+   0.01        -11.033124    -8.829319  -2.203806   -0.52612    -22.03806     -11.033124
+   0.02         -8.873194    -5.925871  -2.947323   -0.70362    -20.84072      -8.873194
+   0.03         -7.702477    -4.227462  -3.475014   -0.82960    -20.06300      -7.702477
+   0.05         -6.337535    -2.087721  -4.249814   -1.01457    -19.00575      -6.337535
+   0.0823       -5.134806    -0.000245  -5.134560   -1.22579    -17.89795      -5.134806
+   0.1          -4.701368     0.815727  -5.517095   -1.31711    -17.44659      -4.701368
+   0.15         -3.867975     2.514135  -6.382110   -1.52362    -16.47854      -3.867974
+   0.2          -3.334190     3.719175  -7.053365   -1.68387    -15.77180      -3.334190
+   0.3          -2.663808     5.417584  -8.081391   -1.92929    -14.75453      -2.663807
+   0.5          -1.954348     7.557325  -9.511672   -2.27074    -13.45154      -1.954347
+   0.8          -1.429342     9.526072 -10.955414   -2.61541    -12.24852      -1.429342
+   1.2          -1.067557    11.224480 -12.292037   -2.93451    -11.22104      -1.067557
+   2            -0.718429    13.364221 -14.082650   -3.36199     -9.95794      -0.718429
+   4            -0.400808    16.267669 -16.668478   -3.97931     -8.33424      -0.400808
+
+2. Leading term of the remainder at small s: W1 - 2/t -> -4 sqrt(2)/t^(3/2), so
+   Phi(s) -> -4 sqrt(2) C_B sqrt(s),  C_B = Int_0^inf dx x^(-3/2) [f(x) - f(0)] = 4.83760647
+   coefficient -4 sqrt(2) C_B = -27.365635 ;  numerical Phi/sqrt(s) at s = 0.0005, 0.001, 0.002: -25.4069, -24.8582, -24.1829
+   (the next terms are of relative order sqrt(s) ln s, so the approach is slow)
+   In energy: dE^(7.5) = -(16 sqrt(2)/(3 pi^2)) C_B Z^5 alpha^(1/2) <rho^(-1/2)> alpha^7 m: a term of order
+   m alpha^7.5 (m alpha^2 (Z alpha)^5.5 in the 1/Z expansion), from electron momenta of order sqrt(2 m k).
+
+3. Helium (Z = 2): average over a hydrogenic outer orbital, dE = (4 Z^4/(3 pi^2)) <T(Z^2 alpha rho)/rho>  [alpha^7 m]
+   zeff = 1: full screening.  zeff matched to PYP21 Table 4's Q3 (frozen core: Q3 = 2 Z^3 <1/rho>):
+   2^3S: <1/rho> = 4.648724/16 = 0.290545 -> zeff = 1.16218 (2s);  2^3P: 4.349766/16 = 0.271860 -> zeff = 1.08744 (2p)
+   outer orbital            <1/rho>  <ln rho>_1/rho   alpha^7 term   exact (model)   remainder    remainder/'unit'
+   2s, zeff = 1            0.25000     0.9228        -0.2577        -3.1072      -2.8495      -1.2589
+   2s, zeff = 1.16218      0.29054     0.7725        -0.6948        -3.8308      -3.1359      -1.1921
+   2p, zeff = 1            0.25000     1.2561         0.4968        -2.5541      -3.0509      -1.3479
+   2p, zeff = 1.08744      0.27186     1.1723         0.3339        -2.8844      -3.2184      -1.3075
+   3d, zeff = 1            0.11111     2.1116         1.0814        -0.7363      -1.8177      -1.8068
+   For scale: the helium anomaly is -3.505(384) alpha^7 m for 2^3S and about -3.2 to -3.7 for 2^3P;
+   the 3^3D_1 level agrees with a theory that has no two-electron alpha^7 term to about 0.06(27) alpha^7 m (A1).
+   PYP21 Table 4: <ln r2> weighted by delta(r1)/r2 is Q52/Q3 - gamma = 1.1708 (2^3S), 1.1503 (2^3P).
+
+4. The 1/Z limit (core 1s and outer 2s or 2p, both hydrogenic with charge Z; no exchange):
+   remainder in the units of the all-order cross-check, DeltaG(x) = (4/(3 pi^2)) <Phi(x rho')/rho'>, x = Z alpha
+   next to the reviewer's reconstruction of the published all-order remainder G_nlog(Z) - T
+   (reviews/RV1/C_allorder/rv1c_reconstruct.json; T = the alpha-expansion's 1/Z^1 coefficient).
+   Z     x=Z*alpha   model 2s    model 2p   sqrt-term 2s  sqrt-term 2p
+   2      0.01459     -0.1377     -0.1473     -0.2041     -0.2165
+   4      0.02919     -0.1781     -0.1907     -0.2886     -0.3061
+   6      0.04378     -0.2056     -0.2202     -0.3535     -0.3749
+   8      0.05838     -0.2269     -0.2430     -0.4082     -0.4329
+   10     0.07297     -0.2444     -0.2618     -0.4564     -0.4840
+   12     0.08757     -0.2595     -0.2779     -0.4999     -0.5302
+   14     0.10216     -0.2726     -0.2920     -0.5400     -0.5727
+   16     0.11676     -0.2844     -0.3046     -0.5773     -0.6122
+   18     0.13135     -0.2950     -0.3160     -0.6123     -0.6494
+   20     0.14595     -0.3047     -0.3264     -0.6454     -0.6845
+   24     0.17514     -0.3220     -0.3448     -0.7070     -0.7498
+   28     0.20433     -0.3371     -0.3609     -0.7636     -0.8099
+   30     0.21892     -0.3439     -0.3682     -0.7904     -0.8383
+   32     0.23352     -0.3504     -0.3751     -0.8164     -0.8658
+   36     0.26270     -0.3625     -0.3880     -0.8659     -0.9184
+   40     0.29189     -0.3734     -0.3996     -0.9127     -0.9680
+   leading-term coefficients h (DeltaG -> h sqrt(x)): 2s -1.6894, 2p -1.7918
+   (area C's fits of the all-order data with 1 + sqrt(x) + x gave h = -1.37(15), -1.09(22), -1.14(21)
+    for 2^3S, 2^3P_0, 2^3P_2, with the intercept then consistent with T; rv1c_halfpower_output.txt)
+
+   Published all-order remainder G_nlog(Z) - T (reviewer's reconstruction; u = published point
+   uncertainties added linearly), next to the model (2s for 2^3S, 2p for 2^3P):
+   Z     2^3S: data (u)      model 2s  |  2^3P_0: data (u)    2^3P_2: data (u)    model 2p
+   10     -0.4513 (0.0573)   -0.2444  |   -0.4103 (0.0639)   -0.3419 (0.0593)   -0.2618
+   12     -0.5116 (0.0216)   -0.2595  |   -0.4635 (0.0405)   -0.3814 (0.0340)   -0.2779
+   14     -0.5643 (0.0134)   -0.2726  |   -0.5094 (0.0244)   -0.4133 (0.0173)   -0.2920
+   16     -0.6111 (0.0078)   -0.2844  |   -0.5539 (0.0154)   -0.4418 (0.0125)   -0.3046
+   18     -0.6562 (0.0065)   -0.2950  |   -0.5930 (0.0103)   -0.4668 (0.0092)   -0.3160
+   20     -0.6988 (0.0041)   -0.3047  |   -0.6311 (0.0064)   -0.4917 (0.0051)   -0.3264
+   24     -0.7807 (0.0023)   -0.3220  |   -0.7041 (0.0032)   -0.5370 (0.0033)   -0.3448
+   28     -0.8580 (0.0013)   -0.3371  |   -0.7728 (0.0017)   -0.5789 (0.0019)   -0.3609
+   30     -0.8954 (0.0011)   -0.3439  |   -0.8064 (0.0013)   -0.5991 (0.0015)   -0.3682
+   32     -0.9323 (0.0009)   -0.3504  |   -0.8392 (0.0011)   -0.6184 (0.0013)   -0.3751
+   36     -1.0042 (0.0007)   -0.3625  |   -0.9037 (0.0008)   -0.6560 (0.0010)   -0.3880
+   40     -1.0740 (0.0005)   -0.3734  |   -0.9667 (0.0006)   -0.6916 (0.0005)   -0.3996
+   The data's remainder contains every higher-order term of the 1/Z^1 coefficient (all of alpha^8 and
+   beyond, radiative and nonradiative); the model contains one mechanism, without exchange. Only the
+   sign, the size and the shape can be compared.
