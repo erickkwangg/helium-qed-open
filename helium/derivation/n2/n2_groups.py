@@ -243,7 +243,10 @@ def main():
     for lo, hi, what in ((0.50, 0.54, "RV1 model + all-order data"), (0.31, 0.33, "polynomial extrapolation")):
         b_lo, b_hi = (lo - t_ex) / c_b1, (hi - t_ex) / c_b1
         w(f"   T_N in [{lo}, {hi}] ({what}) needs beta_L1,cross in [{b_lo:+.4f}, {b_hi:+.4f}],"
-          f" i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [{lo - t_ex:+.4f}, {hi - t_ex:+.4f}]")
+          f" i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [{lo - t_ex:+.4f}, {hi - t_ex:+.4f}];"
+          f" then T_SE = T - T_VP - T_N in [{t_pub - t_vp - hi:.4f}, {t_pub - t_vp - lo:.4f}]")
+    w("   (all-order SE group, RV1 halfpower_by_group_output.txt: polynomial intercepts 2.165 (quadratic), 2.200 (cubic),")
+    w("    with all of c1^(8,1) subtracted in SE; n2_vp_data_output.txt gives them with the VP share moved out)")
     w("")
     w("5. Context numbers for NOTES.md section 3 (not results):")
     q3_0 = sp.Rational(49, 108)  # Q3 at leading order, 2^3S (H2 run 1, exact)

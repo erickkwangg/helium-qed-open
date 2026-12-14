@@ -1,0 +1,35 @@
+N2 step 3: cross part of l1 (nonrelativistic Bethe log, 2^3S); exploratory (D-007); ESTIMATES
+split identity on random matrices (direct and cross): max error 0.0
+
+kmin=-5 kmax=16 sub=2: p basis 44, s basis 44 (19 s)
+  l0 = 2.96496674106; l1 = 0.0282117220217 (run 7's total; YP10 fit 0.02775943)
+  checks: N0_cross = 0.0 (1s2s: 0); D1_cross = 4.38e-49 (4 pi <delta(r12)> = 0 for a triplet)
+  N1_cross = 0.000384984530133 (psi1 part -0.004823835003, vertex 0.005208819534)
+  l1_cross = 0.000171104235614;  l1_direct = 0.028040617786
+  RESULT sub 2 l1 0.028211722021655 l1_cross 0.000171104235614478 D1_cross 4.38e-49
+
+kmin=-5 kmax=16 sub=3: p basis 65, s basis 65 (50 s)
+  l0 = 2.96496960312; l1 = 0.0277578585907 (run 7's total; YP10 fit 0.02775943)
+  checks: N0_cross = 0.0 (1s2s: 0); D1_cross = 1.82e-47 (4 pi <delta(r12)> = 0 for a triplet)
+  N1_cross = 0.000384984341876 (psi1 part -0.004823835151, vertex 0.005208819493)
+  l1_cross = 0.000171104151945;  l1_direct = 0.0275867544388
+  RESULT sub 3 l1 0.0277578585907034 l1_cross 0.000171104151944833 D1_cross 1.82e-47
+
+kmin=-5 kmax=16 sub=4: p basis 86, s basis 86 (111 s)
+  l0 = 2.96497129306; l1 = 0.0277579648518 (run 7's total; YP10 fit 0.02775943)
+  checks: N0_cross = 0.0 (1s2s: 0); D1_cross = -2.69e-45 (4 pi <delta(r12)> = 0 for a triplet)
+  N1_cross = 0.000384984341871 (psi1 part -0.004823835151, vertex 0.005208819493)
+  l1_cross = 0.000171104151943;  l1_direct = 0.0275868606999
+  RESULT sub 4 l1 0.0277579648518436 l1_cross 0.000171104151942811 D1_cross -2.69e-45
+
+last change of l1_cross with the basis: -2.02e-15; u (estimate) = 2 x |change| = 4.04e-15
+shift of a50(N) if l1_cross moves from SE to N: -(4/(3 pi)) delta_0 l1_cross = -8.16962e-5 (H1's 2^3S D5(N) = +0.0001, U = 0.002)
+
+# Range check (python helium/derivation/n2/n2_bethe_cross.py --kmin -6 --kmax 22 --subs 3), as H2 run 7's range check:
+
+kmin=-6 kmax=22 sub=3: p basis 86, s basis 86 (113 s)
+  l0 = 2.9649774684; l1 = 0.0277582833222 (run 7's total; YP10 fit 0.02775943)
+  checks: N0_cross = 0.0 (1s2s: 0); D1_cross = 1.61e-46 (4 pi <delta(r12)> = 0 for a triplet)
+  N1_cross = 0.000384984341875 (psi1 part -0.004823835151, vertex 0.005208819493)
+  l1_cross = 0.000171104151945;  l1_direct = 0.0275871791702
+  RESULT sub 3 l1 0.0277582833221881 l1_cross 0.000171104151944648 D1_cross 1.61e-46

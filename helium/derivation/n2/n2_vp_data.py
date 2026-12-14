@@ -60,6 +60,24 @@ def vp_points(H1, state):
     return x, zz, L, y, u, {k: float(v) for k, v in c.items() if k in ("c72", "c71", "c81")}
 
 
+def se_points(H1, state, c71_n=-0.0708894205):
+    """SE-group remainder as RV1's halfpower_by_group.py builds it (c71_SE = total - VP - assumed c71_N)."""
+    R2 = H1.R2
+    mp.mp.dps = 30
+    alpha = 1 / mp.mpf(R2.ALPHA_INV["CODATA 2018"])
+    eh = mp.mpf(R2.E_H_EV)
+    pts, P = H1.params(state)
+    rows, coefs, _ = H1.points(state, pts, P, alpha, eh, "P-N", 0)
+    x = np.array([float(r["x"]) for r in rows])
+    L = np.log(1 / x**2)
+    c = coefs["SE"]
+    c71 = float(coefs["TOT"]["c71"]) - float(coefs["VP"]["c71"]) - c71_n
+    g7 = np.array([float(r["g7"]["SE"]) for r in rows])
+    u = np.array([float(r["U"]["SE"] / r["x"] ** 2) for r in rows])
+    y = g7 - float(c["c72"]) * L**2 - c71 * L - float(c["c81"]) * x * L
+    return (x, L, y, u), coefs
+
+
 def main():
     H1 = load_h1()
     out = []
@@ -120,7 +138,16 @@ def main():
             cf, sg, chi2 = wls(A, ye - tvp, u)
             w(f"   {name:30s} intercept {tvp:+.5f} (fixed)  chi2 {chi2:6.2f}/{len(x) - A.shape[1]}  "
               + "  ".join(f"{a:+.4f}+-{b:.4f}" for a, b in zip(cf, sg)))
-    w("Reading (judgment): see NOTES.md section 3.")
+        # The SE group mirrors this: H1 subtracted all of c1^(8,1) there, so the VP share must be added back.
+        rows, _ = se_points(H1, state)
+        xs, Ls, ys, us = rows
+        assert np.allclose(xs, x)
+        for lab, yy in (("SE as H1/RV1 (all of c1^(8,1) in SE)", ys),
+                        ("SE with the VP share moved out", ys + c81_vp * xs * Ls)):
+            for name, A in (("F2", np.array([one, xx, x2]).T), ("F3", np.array([one, xx, x2, x3]).T)):
+                cf, sg, chi2 = wls(A, yy, us)
+                w(f"   {lab:38s} {name} intercept {cf[0]:+.5f} +- {sg[0]:.5f}  chi2 {chi2:6.2f}/{len(x) - A.shape[1]}")
+    w("Reading (judgment): see NOTES.md section 1.")
     print("\n".join(out))
 
 

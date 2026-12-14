@@ -49,8 +49,10 @@ Bookkeeping exact (SymPy); numbers use H2's inputs and are ESTIMATES with u prop
    Published total T = c1^(7,0) - c1(2loop) = 0.3211(4) - (-2.456915) = 2.7780
    SE formula part T_SE(E_SE) = +0.229330 (u 6.1e-06)
    => T_L (all of E_L at Z^5, implied by the published total) = T - T_VP - T_N(E_exch) - T_SE(E_SE) = +2.26955
-   T_N in [0.5, 0.54] (RV1 model + all-order data) needs beta_L1,cross in [+0.7771, +0.8888], i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [+0.2783, +0.3183]
-   T_N in [0.31, 0.33] (polynomial extrapolation) needs beta_L1,cross in [+0.2466, +0.3024], i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [+0.0883, +0.1083]
+   T_N in [0.5, 0.54] (RV1 model + all-order data) needs beta_L1,cross in [+0.7771, +0.8888], i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [+0.2783, +0.3183]; then T_SE = T - T_VP - T_N in [2.1806, 2.2206]
+   T_N in [0.31, 0.33] (polynomial extrapolation) needs beta_L1,cross in [+0.2466, +0.3024], i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [+0.0883, +0.1083]; then T_SE = T - T_VP - T_N in [2.3906, 2.4106]
+   (all-order SE group, RV1 halfpower_by_group_output.txt: polynomial intercepts 2.165 (quadratic), 2.200 (cubic),
+    with all of c1^(8,1) subtracted in SE; n2_vp_data_output.txt gives them with the VP share moved out)
 
 5. Context numbers for NOTES.md section 3 (not results):
    RV1's frozen-core E_L2 seagull partner (P-037), lnZ dropped: (8/(9 pi)) Q3_0 (ln k0(1S) - ln 2) = 0.2941

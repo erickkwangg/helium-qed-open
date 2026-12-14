@@ -91,3 +91,16 @@ def test_vp_data_fit_reproduces():
     cf, sg, chi2 = vd.wls(np.array([np.ones_like(x), x, x**2, x**3]).T, ye, u)
     assert cf[0] == pytest.approx(0.05646, abs=1e-5)
     assert abs(cf[0] - 0.057431660) < sg[0]  # within one formal error of T_VP
+
+
+def test_bethe_cross_split():
+    """n2_bethe_cross.py at basis sub = 2 (about 20 s): run 7's total l1 is reproduced, the cross part of the
+    denominator vanishes (4 pi <delta(r12)> = 0 for a triplet), and l1_cross has its converged value."""
+    import mpmath as mp
+    bc = load("n2_bethe_cross_t", N2 / "n2_bethe_cross.py")
+    assert bc.check_split() < mp.mpf(10) ** -40
+    r = bc.run(-5, 16, 2)
+    assert abs(r["l1"] - mp.mpf("0.0282117220217")) < mp.mpf(10) ** -12  # bethe_log_1z_output.txt, sub = 2
+    assert abs(r["N0_cross"]) < mp.mpf(10) ** -40 and abs(r["D1_cross"]) < mp.mpf(10) ** -40
+    assert abs(r["l1_cross"] - mp.mpf("0.000171104235614")) < mp.mpf(10) ** -14  # output, sub = 2
+    assert abs(r["l1_cross"] - mp.mpf("0.000171104151945")) < mp.mpf(10) ** -10  # converged (sub 3, 4, wide range)
