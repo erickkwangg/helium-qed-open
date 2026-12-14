@@ -204,7 +204,7 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
   - So **c₀⁽⁷,¹⁾ agrees in both states** (differences 5 × 10⁻⁵ and 1.4 × 10⁻⁵), well inside the spread of the two extrapolation models (6 × 10⁻⁴ and 8 × 10⁻⁴). This checks, at leading order, every input of eq:3's Z⁶ part together: the exact leading values of runs 1–3 (including Q₅₁,₀ = 0 and 1/16, Q̃₅₇,₀, Q₂₄,₀, E₄,₀), the transcription of eq:3, and the reading of S_HR. It does not check the first-order coefficients, and the extrapolation is an estimate.
   - For S_HR,₁ this convergence is not good enough: see section 6, item 1.
 
-## 4d. Run 4: S_HR from closed-form Dalgarno–Lewis functions; c₁⁽⁷,¹⁾ for 2³S complete
+## 4d. Run 4: S_HR from closed-form Dalgarno–Lewis functions; c₁⁽⁷,¹⁾ complete for 2³S (agrees with YPP23) and the 2³P centroid
 
 **Method ([s_hr_dl.py](s_hr_dl.py), [s_hr_first_order.py](s_hr_first_order.py)).** Run 3's basis value of S_HR,₀ converged like 1/n because h′ψ₀ and h_Rψ₀ behave like 1/r² at the nucleus, so the resolvent turns them into functions with ln r, which r^i e^(−γr) bases cannot represent. Run 4 removes the resolvent from the basis altogether.
 - At leading order ψ₀ = A[u(1)v(2)] (u = 1s, v = 2s or 2p), H₀ is separable, and both operators act on ψ₀ as sums of **one-body** operators: h′ = −2Σₐ rₐ⁻²∂ₐ, and h_R⁰[u v] = [o_u(1) + o_v(2)] u v with o_x = −½(ε_x + 1/r)² − ¼ r⁻²∂_r. The second holds because ¼∇₁²∇₂² u v = (ε_u + 1/r₁)(ε_v + 1/r₂) u v and −½(a + b)² + ab = −½(a² + b²) with a = ε_u + 1/r₁, b = ε_v + 1/r₂ (run 3's operator h_R⁰; the code checks ⟨h_R⁰⟩ = E₄,₀ = −21/128 and the one-electron means are the Dirac values −1/8, −5/128, −7/384).
