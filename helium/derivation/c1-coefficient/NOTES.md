@@ -2,7 +2,19 @@
 
 Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under DEVIATIONS.md D-003 (run before the preregistration was posted). Every number here is either exact (SymPy) or labelled as an estimate with how its error was judged. Nothing is certified.
 
-## 0. Status after run 5 (2026-12-14, GitHub Actions, lead)
+## 0. Status after run 6 (2026-12-14, GitHub Actions, lead)
+
+- **S_R3 at leading order**, the tenth and last new Z⁵ value of eq:4 (section 4f): S_R3,₀ = ⟨r⁻³ R₀ h_R⁰⟩₀ = 0.008 606 015 625 (2³S) and 0.011 279 139 914 (2³P). These are estimates (u = 10⁻¹³). The r₁₂ integral is done in closed form by SymPy, then a 2D quadrature runs over (r₁, r₂). The same pipeline reproduces run 5's ⟨1/r³⟩ to 10⁻¹⁶. A second code path converges to these values, to within 3 × 10⁻⁸.
+- **c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ assembled** from runs 1–6, with the relativistic Bethe logarithm β_L(Z) = β_L,₀ + β_L,₁/Z + … and S_FS kept as symbols (section 4f). For 2³S, S_FS = O(Z⁴), so it does not enter c₀ or c₁ (a judgment from power counting; its key step, that the one-body spin–orbit operator annihilates s waves, is checked in SymPy):
+  - c₀⁽⁷,⁰⁾(2³S) = −1.519 429 598 + (9/(8π)) β_L,₀ (every input exact);
+  - c₁⁽⁷,⁰⁾(2³S) = −1.948 447 (u = 7 × 10⁻⁶) − 0.067 317 β_L,₀ + 0.358 099 β_L,₁.
+- **Conditional check against YPP23 Table 2**, using the published β_L of arXiv:2207.04722v1 (the paper YPP23 cites for β_L; its Table `tab:S`, transcribed, with a mechanical reading that agrees):
+  - c₀ = −11.324 577 4 against −11.324 577 (YPP23 eq:27, analytic), with the analytic hydrogenic β_L,₀ = −27.381 138. This checks every exact leading-order input of eq:4 at once.
+  - c₁ = 0.3210 (u = 0.0097) against 0.3211(4). Here β_L,₁ comes from fits of the published β_L(Z), Z = 2…12, and their spread sets u.
+  - Read the other way, YPP23's c₀ and c₁ need β_L,₀ = −27.381 137 and β_L,₁ = 1.1905(11). Both are targets for our own β_L calculation, not results.
+- Still missing for an independent c₁⁽⁷,⁰⁾: β_L,₀ and β_L,₁ from our own calculation, for both states. For the 2³P centroid also S_FS,₁; for 2³P₀ and 2³P₂ also the non-log J-dependent terms (section 6).
+
+Status after run 5:
 
 - **c₁⁽⁷,¹⁾ is now complete and agrees with YPP23 Table 2 for all three levels it prints**, with no published fine-structure number used: 2³P₀ −0.368 020 (u = 8 × 10⁻⁶) against −0.368 03(5), and 2³P₂ −0.255 674 (u = 6 × 10⁻⁶) against −0.255 68(5) (section 4e). 2³S (run 4): −0.482 877 against −0.482 89(4).
 - Run 5 computed the J-dependent ln[(Zα)⁻²] terms of the 2³P fine structure itself: arXiv:1001.5116v2 eq. `E7log`, transcribed (mechanical reading of the LaTeX agrees), at leading order exactly and at first order in 1/Z. At leading order it reproduces that paper's exact Z → ∞ values (1/(96π) and 1/(32π) for the (0,1) and (0,2) intervals). At first order the intervals are −0.050 921 and −0.112 346; fits of that paper's own Z = 2…10 table give −0.050 85 … −0.050 94 and −0.112 22 … −0.112 37.
@@ -367,6 +379,64 @@ Values: estimates, with u ≤ 1 × 10⁻¹¹ from the two quadrature orders.
 - The nine terms, coefficient × value, sum to 0.290 292 for 2³S and 0.267 762 for 2³P. ZQ̃₅₂ dominates both.
 - These sums are not a result. The p = 5 part still needs S_R3 at leading order, a second-order term with a 1/r³ vertex, and the eleven terms whose values are already known (assembly).
 
+## 4f. Run 6: S_R3 at leading order; c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ assembled; conditional check with the published β_L
+
+**S_R3 ([s_r3_lo.py](s_r3_lo.py), output [s_r3_lo_output.txt](s_r3_lo_output.txt), about 30 s).**
+- Definition: S_R3 = ⟨r⁻³ (E₀ − H₀)′⁻¹ H_R⟩ (YPP23 E_sec, lines 315–321), with r = |r₁ − r₂| and H_R acting on the ket eigenstate. Its coefficient in E⁽⁷,⁰⁾ is −7/(3π). It is a Z⁵ term, so c₁ needs only its leading value S_R3,₀.
+- Method: at leading order χ_R = R₀h_R⁰ψ₀ = A[w_u v + u w_v], with run 4's closed-form Dalgarno–Lewis functions (s_hr_dl.py). There, ⟨h′ψ₀|χ_R⟩ reproduced YPP23's c₀⁽⁷,¹⁾ exactly, which fixes the sign and the reading of R₀. S_R3,₀ = Σ_M⟨ψ₀,M|r⁻³|χ_M⟩/Σ_M⟨ψ₀,M|ψ₀,M⟩ needs no regularization, because both functions are antisymmetric and smooth at r₁ = r₂.
+  - Angular reduction: Σ_M ψ_Mχ_M = P + Q cos θ₁₂ for 2³P (P = AC + BD, Q = −(AD + BC)); for 2³S it is (A − B)(C − D). It is checked against the Cartesian functions at 20 random points (10⁻¹⁶).
+  - The r₁₂ integral is done in closed form by SymPy. SymPy also checks the cancellation-free form used numerically: 2m[r₁r₂(A − B)(C − D)/|r₁² − r₂²| − mQ/(r₁ + r₂)], with m = min(r₁, r₂).
+  - What remains is a 2D Gauss–Legendre quadrature with the diagonal r₁ = r₂ as a panel edge and panels graded towards r = 0.
+- Checks:
+  - The norms equal the exact 16π² and 3 × 64π².
+  - The same pipeline with χ → ψ₀ gives ⟨1/r³⟩ = Q₉,₀. It agrees with run 5's value from task H3's quadrature (a different code) to 8 × 10⁻¹⁷ (2³S) and 3 × 10⁻¹⁶ (2³P).
+  - Second code path: run 4's (r₁, r₂, r₁₂) triangle quadrature of Σψχ/r₁₂³, built from the Cartesian functions. At 16, 24, 32 nodes it approaches our value monotonically from below: −3.6, −0.76, −0.25 × 10⁻⁷ (2³S) and −9.6, −2.0, −0.65 × 10⁻⁸ (2³P).
+  - Round-off check ([s_r3_lo_mp_output.txt](s_r3_lo_mp_output.txt), `python s_r3_lo.py --mp 16 24`, about 4 minutes): route 1 redone in mpmath at 30 digits (nodes, weights, panel edges and functions all in mpmath). It gives S_R3,₀ = 0.008 606 015 625 345 823 69 (2³S) and 0.011 279 139 913 827 356 18 (2³P). 16 and 24 nodes per panel agree to 2 × 10⁻²¹, and the norms equal the exact values to 3 × 10⁻²². The double-precision values agree with these to the 14 decimals printed (4 × 10⁻¹⁵ and 3 × 10⁻¹⁵).
+- Values (estimates): route 1 is unchanged from 16 to 32 nodes per panel (changes ~10⁻¹⁷). u = 10⁻¹³ is a stated floor for double-precision round-off (judgment). The 30-digit check shows the floor is conservative.
+  - **S_R3,₀(2³S) = 0.008 606 015 625**
+  - **S_R3,₀(2³P) = 0.011 279 139 914**
+  - Contributions −7/(3π) × S_R3,₀ to c₁⁽⁷,⁰⁾: −0.006 391 886 and −0.008 377 277.
+- Cold review: a helper agent of this run is recomputing S_R3,₀ and ⟨1/r³⟩ with its own code, from the definition only (still running when this was written).
+
+**Assembly ([c1_70_assembly.py](c1_70_assembly.py), output [c1_70_assembly_output.txt](c1_70_assembly_output.txt), about 40 s).**
+- E⁽⁷,⁰⁾ is eq:4 with E_sec inserted (e70_parts.py). Each factor is expanded as X(Z) = Z^k(X₀ + X₁/Z), and β_L(Z) = β_L,₀ + β_L,₁/Z. SymPy takes the Z⁶ and Z⁵ coefficients.
+- Inputs are read from the committed outputs of runs 1–6 or recomputed with their exact functions (list in the docstring).
+- Regression check of the input collection: the same inputs put into eq:3 give c₁⁽⁷,¹⁾ = −0.482 877 (2³S) and −0.288 632 (2³P centroid), exactly run 4's values (c1_71_result_output.txt).
+- B₅₀ = −21.554 47 (YPP23 line 310) enters c₁ through Z²B₅₀Q₁/(2π²). Run 1 checked that this term equals YPP23's c₁⁽⁷,⁰⁾(2loop).
+- S_FS for 2³S (judgment):
+  - H_fs's one-body spin–orbit part annihilates the leading 1s2s function (SymPy: (r × p)f(r) = 0). So it acts only on the first-order wave function, which costs one power of 1/Z.
+  - The two-body parts are one power of Z below the one-body part.
+  - So every product in ⟨H_fs⁽⁵⁾RH_fs⁽⁴⁾⟩ is O(Z⁴), and S_FS,₀ = S_FS,₁ = 0 for 2³S.
+  - For 2³P the one-body part acts at leading order, so S_FS,₁ is needed there. The 2¹P₁ state is degenerate with 2³P₁ at leading order and couples to it through the (σ₁ − σ₂) part of the one-body spin–orbit term. So S_FS for the centroid needs care with the reduced resolvent (not worked out).
+  - Power counting of that term (judgment): numerator Z⁴ × Z⁴, energy denominator E(2³P₁) − E(2¹P₁) ~ Z (the exchange splitting), so it grows like Z⁷, faster than the Z⁶ of eq:18. YPP23 must therefore exclude 2¹P₁ from the centroid's resolvent or treat it separately ("it mixes with the 2¹P₁ state and thus requires a separate treatment", lines 496–498). Read how YPP23 and PYP21 define the 2³P centroid's S_FS before computing S_FS,₁.
+  - No such state exists for 2³S. H_fs keeps J and parity, and the only other even-parity state at E₀, 1s2s ¹S₀, has J = 0. So the reduced resolvent stays of order Z⁻² there.
+- Results: c₀'s known part is exact. c₁'s known part is an estimate, its u the linear sum over the estimated inputs.
+
+| | c₀⁽⁷,⁰⁾ | c₁⁽⁷,⁰⁾ |
+|---|---|---|
+| 2³S | −1.519 429 598 + (9/(8π))β_L,₀ | −1.948 447 (u = 7 × 10⁻⁶) − 0.067 317 β_L,₀ + 0.358 099 β_L,₁ |
+| 2³P centroid | −1.347 256 118 + (1/π)β_L,₀ + 2S_FS,₀ | −1.869 324 (u = 9 × 10⁻⁷) − 0.027 359 β_L,₀ + 0.318 310 β_L,₁ + 2S_FS,₁ |
+
+Inside c₁(2³S), the 21 Z⁵ terms sum to −2.278 083 and the first-order parts of the Z⁶ terms to +0.329 635.
+
+**Conditional comparison ([c1_70_compare.py](c1_70_compare.py), output [c1_70_compare_output.txt](c1_70_compare_output.txt); `--source bethelog_helike3.tex` adds the mechanical reading).**
+- The β_L source: YPP23 line 311 cites yerokhin:22:bethe = Eur. Phys. J. D 76 (2022). That is arXiv:2207.04722 (v1, `bethelog_helike3.tex`).
+  - Its definition (lines 709–716), β_L = [E_L + log terms]/(Z³⟨Σₐδ³(rₐ)⟩), matches YPP23's Z³β_LQ₁/(2π).
+  - Tables `tab:S` and `tab:P` (lines 624–690) list β_L for Z = 2…12, the fitted Z → ∞ value, and the analytic hydrogenic limit. That limit is −27.381 138 for 2³S and −27.341 771 for 2³P, from its Refs. jentschura:03:prl and jentschura:05:sese.
+  - The hand transcription of the β_L column agrees with a mechanical reading of the LaTeX rows. No blind checker yet.
+- **c₀(2³S)** with the analytic β_L,₀ = −27.381 138 is −11.324 577 4. YPP23 Table 2 prints −11.324 577 (analytic, eq:27). The difference, −3.8 × 10⁻⁷, is below the printed precision.
+  - This checks every exact leading-order input of eq:4 at once: the Z⁶ terms E₀E₄, Q₁, Q₃, Q₄, Q₁₁, Q₁₂, Q₁₅, Q₂₁, Q₂₂, Q₂₈, Q₅₁, Q̃₅₇, Q₅₃ and S_HR,₀, and our transcription of eq:4. It is the analogue of run 4's c₀⁽⁷,¹⁾ check.
+  - It is conditional only on the hydrogenic β_L,₀.
+- **c₁(2³S)**: β_L,₁ comes from 12 polynomial fits in 1/Z of the published β_L(Z), with β_L,₀ fixed (2 to 5 terms; Z from 2, 3 or 4 up to 12).
+  - The fits give 1.173 to 1.200, median 1.190 1 (an estimate).
+  - So **c₁⁽⁷,⁰⁾(2³S) = 0.320 95**, u = 0.0097. That u is the full spread of the fits plus our 7 × 10⁻⁶, which is conservative.
+  - YPP23 Table 2 prints 0.3211(4). The difference is −1.5 × 10⁻⁴: **they agree**.
+  - The value YPP23's c₁ needs, β_L,₁ = 1.1905(11), lies inside the fitted range, next to its median.
+- What this means (judgment):
+  - YPP23's fitted c₁⁽⁷,⁰⁾(2³S) is consistent with a direct 1/Z expansion of its own formula. All the inputs other than β_L are ours, including the ten new Z⁵ values and S_R3.
+  - The check is conditional on the published β_L(Z), which we have not computed. It is also limited to about 10⁻² by the β_L fit. So it is not yet the independent check H2 asks for; that needs our own β_L,₁ (section 6).
+  - For R2 and H1: R2's 1/Z¹ deviation for 2³S is D = −0.251 (U = 0.236; claim P-006), about 25 times the u here. So, if the published β_L is right, an error in YPP23's fit of c₁⁽⁷,⁰⁾(2³S) cannot explain it.
+
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
 H1 split the all-order data into radiative (R) and two-photon (N) groups, and its c₇₁,N is the ln[(Zα)⁻²] coefficient of the N group. The natural NRQED counterpart of N is PYP21's E_exch (the photon-exchange contribution, PYP20). *That identification is a judgment.* One computed fact bears on it:
@@ -379,6 +449,15 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 - Consequence: the number in section 4 is the two-photon log coefficient only if the all-order N group corresponds to E_exch alone. Whether it does, and where the compensating ln Z terms and with them part of T_N belong, is not settled here. **It is not yet a determination of c₇₁,N**; it is the E_exch share of c₁⁽⁷,¹⁾, exact.
 
 ## 6. Next steps (for the next run)
+
+Status after run 6: S_R3,₀ is done, and c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ are assembled with β_L and S_FS as symbols (section 4f). For 2³S, the conditional check with the published β_L(Z) agrees with YPP23 Table 2 (c₀ to 4 × 10⁻⁷; c₁ 0.3210(97) against 0.3211(4)). Next, in order:
+- (e) **β_L ourselves**, the last input of c₁⁽⁷,⁰⁾(2³S). Targets implied by YPP23's c₀ and c₁ (c1_70_assembly_output.txt): β_L,₀ = −27.381 137 (the hydrogenic value is −27.381 138) and β_L,₁ = 1.1905(11).
+  - β_L,₀ is a one-electron quantity: arXiv:2207.04722v1 lines 722–727 give β₀(1snl) = (1 + δ_l0/n³)⁻¹[ℒ(1s) + ℒ(nl)/n³], with the hydrogenic low-energy parts ℒ from its Refs. jentschura:03:prl and jentschura:05:sese. It quotes ℒ(1s) = −27.259 909 (line 733, from jentschura:05:sese). Computing ℒ(1s) and ℒ(2s) ourselves is a well-defined first step, a one-electron calculation. Its finite-part convention is eqs. `eq:15`–`eq:17`, and the β_L definition at lines 709–716 (cutoff E_h → m(Zα)²) must be matched.
+  - β_L,₁ needs the 1/Z expansion of the relativistic Bethe logarithm itself: its three parts β_L1, β_L2, β_L3 (arXiv:2207.04722v1, labels `eq:11` to `eq:17`, lines 282–345, with δj in `eq:10`: photon-momentum integrals over resolvents of the full H) with first-order perturbed states. This is the hard part and probably needs its own task, `needs-spark` if any single computation exceeds 30 minutes. A suggested warm-up (judgment): first reproduce the 1/Z coefficient of the *nonrelativistic* Bethe logarithm. That is the same photon-momentum integral (eqs. `eq:3`–`eq:5`) with a first-order perturbed state, and its published values ℓ₀, ℓ₁ (YP10, arXiv:1001.0406v2 lines 1259–1260, used by H1) are a test of the machinery before β_L,₁.
+  - Before that, a blind `checker` re-transcription of `tab:S` (β_L column) and of the analytic limits.
+- (f) For the 2³P centroid: S_FS,₁. Mind the 2¹P₁ state, which is degenerate with 2³P₁ at leading order and couples through (σ₁ − σ₂). Then β_L for 2³P (targets would need YPP23's centroid c₀, c₁, which Table 2 does not print).
+- (c′) is unchanged: the non-log J-dependent terms for 2³P₀ and 2³P₂.
+- (d) For `checker` tasks (the humans' choice), add: S_R3,₀ (section 4f), and the ten Z⁵ values of section 4e.
 
 Status after run 5: item (b) is done (section 4e); c₁⁽⁷,¹⁾ is complete for all three levels. Next, in order:
 - (c) **c₁⁽⁷,⁰⁾**, the remaining part of H2. Run 5 did three things (section 4e): the transcription of eq:4 and its power counting (e70_parts.py); nine of the ten new p = 5 leading-order values, as quadrature estimates with Q̃₅₂ exact (e70_lo_quadrature.py). Next come:
@@ -436,9 +515,12 @@ Run 3's list, kept for reference (item 1 is done for 2³S):
 | [e70_parts.py](e70_parts.py), [e70_parts_output.txt](e70_parts_output.txt) | Run 5: YPP23 eq:4 and E_sec transcribed, mechanical reading (`--source helike_ma7_4.tex`), power counting for c₁⁽⁷,⁰⁾ |
 | [e70_lo_quadrature.py](e70_lo_quadrature.py), [e70_lo_quadrature_output.txt](e70_lo_quadrature_output.txt) | Run 5: leading-order values of nine of the ten new p = 5 terms (H3's quadrature on the hydrogenic states, Q̃₅₂ exact) and their coefficient × value (about 1 minute) |
 | [e70_lo_check.py](e70_lo_check.py), [e70_lo_check_output.txt](e70_lo_check_output.txt) | Run 5: Q₉, Q₅₉, Q̃₅₈ by a second code path (run 4's quadrature), converging to e70_lo_quadrature's values (about 1 minute) |
+| [s_r3_lo.py](s_r3_lo.py), [s_r3_lo_output.txt](s_r3_lo_output.txt), [s_r3_lo_mp_output.txt](s_r3_lo_mp_output.txt) | Run 6: S_R3,₀ (exact r₁₂ integral by SymPy, 2D quadrature; Q₉ pipeline check; the triangle quadrature as a second code path; about 30 s). `--mp 16 24`: route 1 in mpmath at 30 digits (about 4 minutes) |
+| [c1_70_assembly.py](c1_70_assembly.py), [c1_70_assembly_output.txt](c1_70_assembly_output.txt) | Run 6: c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ of eq:4 from runs 1–6, with β_L and S_FS as symbols; implied β_L targets for 2³S (about 40 s) |
+| [c1_70_compare.py](c1_70_compare.py), [c1_70_compare_output.txt](c1_70_compare_output.txt) | Run 6: 2³S against YPP23 Table 2, conditional on the published β_L(Z) of arXiv:2207.04722v1 (`--source bethelog_helike3.tex` adds the mechanical reading) |
 | [cold_review_run5/](cold_review_run5/) | Run 5: the helper agent's cold-review scripts (copied unchanged; README) and the comparison with our values ([compare_with_lead.py](cold_review_run5/compare_with_lead.py)) |
 | [fs_log_result.py](fs_log_result.py), [fs_log_result_output.txt](fs_log_result_output.txt) | Run 5: assembly; intervals against the table fits; c₁⁽⁷,¹⁾ for 2³P₀ and 2³P₂ against YPP23 Table 2 (reads the committed outputs) |
 | [s1_formula_check.py](s1_formula_check.py), [s1_formula_check_output.txt](s1_formula_check_output.txt) | Run 4: code checks of the S_HR,₁ formula (random matrices) and of χ = R₀Oψ₀ (two-electron equation on the term dicts; about 10 s) |
-| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py), [../../../tests/test_h2_run5.py](../../../tests/test_h2_run5.py) | Tests |
+| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py), [../../../tests/test_h2_run5.py](../../../tests/test_h2_run5.py), [../../../tests/test_h2_run6.py](../../../tests/test_h2_run6.py) | Tests |
 
-The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), PY10 1001.5116v2 (4d453203…8971a4, runs 4–5), PY09 0905.3046 (eadb5de5…d47167b, run 5), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).
+The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), PY10 1001.5116v2 (4d453203…8971a4, runs 4–5), PY09 0905.3046 (eadb5de5…d47167b, run 5), RBL22 2207.04722v1 (e-print 49f75019…1d69096, `bethelog_helike3.tex` 324cd37b…beca45, run 6), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).
