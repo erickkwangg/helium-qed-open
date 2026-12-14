@@ -429,7 +429,7 @@ Inside c₁(2³S), the 21 Z⁵ terms sum to −2.278 083 and the first-order par
   - It is conditional only on the hydrogenic β_L,₀.
 - **c₁(2³S)**: β_L,₁ comes from 12 polynomial fits in 1/Z of the published β_L(Z), with β_L,₀ fixed (2 to 5 terms; Z from 2, 3 or 4 up to 12).
   - The fits give 1.173 to 1.200, median 1.190 1 (an estimate).
-  - So **c₁⁽⁷,⁰⁾(2³S) = 0.320 95**, u = 0.0097. That u is the full spread of the fits plus our 7 × 10⁻⁶, which is conservative.
+  - So **c₁⁽⁷,⁰⁾(2³S) = 0.320 95**, u = 0.0097. That u is 0.358 (β_L,₁'s coefficient) times the full spread of the fitted β_L,₁ (0.027), plus our 7 × 10⁻⁶. It is conservative: it includes 2-term fits whose residuals are much larger than the table's printed uncertainties.
   - YPP23 Table 2 prints 0.3211(4). The difference is −1.5 × 10⁻⁴: **they agree**.
   - The value YPP23's c₁ needs, β_L,₁ = 1.1905(11), lies inside the fitted range, next to its median.
 - What this means (judgment):
