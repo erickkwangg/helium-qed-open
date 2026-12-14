@@ -2,7 +2,13 @@
 
 Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under DEVIATIONS.md D-003 (run before the preregistration was posted). Every number here is either exact (SymPy) or labelled as an estimate with how its error was judged. Nothing is certified.
 
-## 0. Status after run 4 (2026-12-14, GitHub Actions, lead)
+## 0. Status after run 5 (2026-12-14, GitHub Actions, lead)
+
+- **c₁⁽⁷,¹⁾ is now complete and agrees with YPP23 Table 2 for all three levels it prints**, with no published fine-structure number used: 2³P₀ −0.368 020 (u = 8 × 10⁻⁶) against −0.368 03(5), and 2³P₂ −0.255 674 (u = 6 × 10⁻⁶) against −0.255 68(5) (section 4e). 2³S (run 4): −0.482 877 against −0.482 89(4).
+- Run 5 computed the J-dependent ln[(Zα)⁻²] terms of the 2³P fine structure itself: arXiv:1001.5116v2 eq. `E7log`, transcribed (mechanical reading of the LaTeX agrees), at leading order exactly and at first order in 1/Z. At leading order it reproduces that paper's exact Z → ∞ values (1/(96π) and 1/(32π) for the (0,1) and (0,2) intervals). At first order the intervals are −0.050 921 and −0.112 346; fits of that paper's own Z = 2…10 table give −0.050 85 … −0.050 94 and −0.112 22 … −0.112 37.
+- Still not done: c₁⁽⁷,⁰⁾ (YPP23 eq:4, with β_L's 1/Z coefficient). That is the remaining part of H2 (section 6).
+
+Status after run 4:
 
 - **c₁⁽⁷,¹⁾ for 2³S is complete and agrees with YPP23 Table 2**: −0.482 877 (u = 9.4 × 10⁻⁶; an estimate) against −0.482 89(4), a difference of 1.3 × 10⁻⁵ (section 4d).
 - The last piece, S_HR,₁, uses closed-form one-electron Dalgarno–Lewis functions, so no resolvent is expanded in a basis. The leading value S_HR,₀ is now exact: 169379/46656 (2³S) and 571/192 (2³P centroid). It reproduces Table 2's analytic c₀⁽⁷,¹⁾ to all printed digits in both states, which replaces run 3's extrapolation.
@@ -277,6 +283,43 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
 - Not settled: H1's split of c₁⁽⁷,¹⁾ into radiative and two-photon parts (c₇₁,N). The total says nothing about the split; section 5 explains why E_exch's share (−0.0709 for 2³S, run 1) is a convention-dependent stand-in.
 - 2³P₀ and 2³P₂ are not compared yet (J-dependent terms).
 
+## 4e. Run 5: our own J-dependent log terms; c₁⁽⁷,¹⁾ for 2³P₀ and 2³P₂
+
+**Source and transcription ([fs_log_terms.py](fs_log_terms.py)).** YPP23 builds its 2³P₀,₂ values as the centroid plus "the corresponding corrections to the fine structure from Ref. pachucki:10:hefs" (lines 494–499). That is Pachucki & Yerokhin, PRL 104, 070403 (2010), arXiv:1001.5116v2 (`main.tex`, e-print SHA-256 4d453203…8971a4, re-downloaded this run, hash as recorded in run 4). Its eq. `E7log` (lines 240–256):
+
+ℰ⁽⁷⁾_log = ln[(Zα)⁻²] [ (2Z/3)⟨i p₁×δ³(r₁)p₁·σ₁⟩ − ¼⟨(σ₁·∇)(σ₂·∇)δ³(r)⟩ − (3/2)⟨i p₁×δ³(r)p₁·σ₁⟩ + (8Z/3)⟨H⁽⁴⁾_fs (E₀ − H₀)′⁻¹ [δ³(r₁) + δ³(r₂)]⟩ ].
+
+H⁽⁴⁾_fs is "Eq. (3) of Ref. pachucki:09:hefs" = arXiv:0905.3046 (`fine_yer_submitted.tex`, e-print SHA-256 eadb5de5…d47167b). In that arXiv version, eq. (3) (label `fs2`, line 183) is the split H_fs = H⁽⁴⁾_fs + H⁽⁵⁾_fs + …, so H⁽⁴⁾_fs is its eq. (1) (lines 152–170) with a_e = 0: spin–spin (¼)[σ₁·σ₂/r³ − 3σ₁·r σ₂·r/r⁵], spin–orbit (Z/4)Σₐ rₐ×pₐ·σₐ/rₐ³, spin–other-orbit (1/(4r³))[(σ₂ + 2σ₁)·r×p₂ − (σ₁ + 2σ₂)·r×p₁]. A mechanical reading (`--source main.tex fine_yer_submitted.tex`) parses the four terms of `E7log` (signs, coefficients, operators) and agrees with the transcription used, and finds all four pieces of H_fs verbatim. Not yet re-transcribed blind by a `checker` task.
+
+**Reading (judgment, then checked).** The operators are taken literally: electron 1 only where the formula writes p₁, σ₁, with no implied sum over electrons. At leading order only the first term survives, and the literal reading reproduces the paper's exact Z → ∞ values. A sum over electrons would double them.
+
+**Method.** Z-scaled units. The leading-order ³P_J states are built explicitly (Cartesian hydrogenic 1s and 2p, Clebsch–Gordan coupling to the triplet, spinors as 4-vectors). Each operator is evaluated for every M_J (they agree). Angular integrals use exact sphere moments, radial integrals are exact (SymPy). The four terms:
+- A = ⟨i p₁×δ³(r₁)p₁·σ₁⟩ (Z⁵; enters as (2Z/3)A, so Z⁶). Exact: A₀ = 1/(32π), 1/(64π), −1/(64π) for J = 0, 1, 2. That is A₀ = −(Q₅₁,₀/(4π))⟨L·S⟩_J with run 3's Q₅₁,₀ = 1/16 (checked in code). First order: in a pure triplet with L = 1 only the (l₁, l₂) = (1, 0) part of the slope at r₁ = 0 enters the cross term, and it has the leading spin–angle structure, so A₁ = −(Q₅₁,₁/(4π))⟨L·S⟩_J with run 3's Q₅₁,₁ = −0.160 382 67 (the argument is in the script's docstring; the leading-order identity is checked in code, the first-order one is not checked separately).
+- B = ⟨(σ₁·∇)(σ₂·∇)δ³(r)⟩ (Z⁵, leading order only). Exact: B₀ = −37/(972π), 25/(972π), 1/(4860π). Its J-centroid 13/(2916π) is not zero (the scalar part (1/3)σ₁·σ₂∇²δ³(r)), and the rest has the spin–spin pattern (5/3, −5/6, 1/6) (test).
+- C = ⟨i p₁×δ³(r)p₁·σ₁⟩ (Z⁵, leading order only). Exact: C₀ = 1/(81π), 1/(162π), −1/(162π) = −⟨L·S⟩_J/(162π).
+- D = ⟨H⁽⁴⁾_fs R₀ [δ³(r₁) + δ³(r₂)]⟩. Its one-body spin–orbit part scales as Z⁴, so (8Z/3)D could reach Z⁶. But D₀ = 0: R₀δψ₀ = A[w_δ(1) 2p(2)] with w_δ orthogonal to 1s, spin–orbit gives zero on s waves, and ⟨1s|SO|2p⟩ = 0 (code: S_D,0 = −5 × 10⁻³³). So D contributes only at first order: D₁.
+
+**D₁, the one-body spin–orbit part ([fs_log_d1.py](fs_log_d1.py)).** Only triplet intermediate states occur, because δ, R₀ and H₀ are spin-independent and both states are triplets. So σₐ → S, the 2¹P₁ level is never reached, and every piece equals κ⟨L·S⟩_J with κ the M_L = 1, z-component matrix element (projection theorem). In the (0,1) channel, X_z = (1/4)r_p⁻³. Run 4's first-order formula (checked in code by s1_formula_check.py) is used with h′ → B = δ³(r₁) + δ³(r₂) on the bra and h_R → (1/4)r⁻³ on the ket. Closed-form DL functions:
+- w_SO(2p) = e^(−r/2)[−1/4 + (γ_E/12 − 31/144)r + r²/48 + (r/12) ln r], mean 1/96;
+- w_δ(1s) = e^(−r)[−1/(2πr) + (2γ_E + ln 4 − 5)/(2π) + r/π + (ln r)/π], mean ⟨δ³⟩ = 1/π. The ODE holds identically for r > 0, the 1/r coefficient is fixed by ∇²(1/r) = −4πδ³, and ⟨1s|w_δ⟩ = 0.
+- T4a (closed form) = 0.001 799 318; T1, T2, T4b, T4c use run 2's ψ₁. **κ₁ = 0.004 261 60 (u = 3.3 × 10⁻⁷; bases 20–500 functions; an estimate).**
+
+**D₁, the two-body part T3 ([fs_log_t3.py](fs_log_t3.py)).** The spin–other-orbit and spin–spin terms of H⁽⁴⁾_fs are one order down (λ¹), so they enter at leading order: T3 = ⟨χ_δ|H_fs,2-body|ψ₀⟩. Projected onto the triplet (checked numerically to 10⁻¹⁵): SOO → S·Y with Y = −(3/(4r³)) r×(p₁ − p₂), and SS → −(3/2)Σᵢⱼ ½{Sⁱ,Sʲ}Qⁱʲ/r⁵. The reduced spatial elements come from rotationally invariant contractions over the Cartesian p multiplets (κ_SOO for ⟨L·S⟩, τ for the rank-2 part, with Σᵢⱼ Tr TⁱʲTⁱʲ = 5). They are integrated by run 4's (r₁, r₂, r₁₂) quadrature pipeline, which reproduces ⟨ψ₀|ψ₀⟩ = 64π² per M to all printed digits. The 1/r³ kernels are integrable because both functions vanish linearly at r₁ = r₂. J factors come from explicit 9 × 9 matrices: ⟨L·S⟩ = −2, −1, 1 and ⟨Σ Tⁱʲ{Sⁱ,Sʲ}/2⟩ = 5/3, −5/6, 1/6. **κ_SOO = 0.004 222 610 (u = 4 × 10⁻⁸), τ = 0.002 191 635 (u = 2 × 10⁻⁸)**, both estimates from 16, 24, 32 nodes.
+
+**Assembly ([fs_log_result.py](fs_log_result.py), output [fs_log_result_output.txt](fs_log_result_output.txt)).** ℰ⁽⁷⁾_log/[Z⁶ ln(Zα)⁻²] = c₀(J) + c₁(J)/Z + …, with c₀(J) = (2/3)A₀ and c₁(J) = (2/3)A₁ − B₀/4 − (3/2)C₀ + (8/3)[κ₁⟨L·S⟩_J + T3(J)]:
+
+| Level | c₀ | c₁ (u) |
+|---|---|---|
+| P₀ | 1/(48π) = 0.006 631 5 | −0.079 742 6 (2 × 10⁻⁶) |
+| P₁ | 1/(96π) = 0.003 315 7 | −0.028 821 7 (1 × 10⁻⁶) |
+| P₂ | −1/(96π) = −0.003 315 7 | +0.032 603 0 (1 × 10⁻⁶) |
+
+- **(i) Against the published table.** Leading-order intervals: (0,1) = 1/(96π) = 0.003 315 7 and (0,2) = 1/(32π) = 0.009 947 2, against Table `tab:E7`'s exact Z → ∞ values 0.003 316 and 0.009 947. First-order intervals: (0,1) −0.050 921 and (0,2) −0.112 346 (u ≈ 3 × 10⁻⁶). The 1/Z coefficients of fits of that table (Z = 2…10, a₀ fixed, K = 4, 5, 6 terms; estimates) are −0.050 854, −0.050 884, −0.050 941 and −0.112 222, −0.112 270, −0.112 370. Ours lie inside the fits' spread, 2 × 10⁻⁵ from the K = 6 fit. Each of the four pieces is needed: without D₁ the first-order intervals would be −0.006 and −0.031.
+- **(ii) c₁⁽⁷,¹⁾ for the levels.** As YPP23 does, level = centroid + fine-structure offset. The offset is c₁(J) minus the J-centroid of c₁ (−0.000 354 8, the scalar part of term B, which belongs to the centroid formula). **2³P₀: −0.288 632 − 0.079 388 = −0.368 020 (u = 8 × 10⁻⁶) against Table 2's −0.368 03(5); 2³P₂: −0.288 632 + 0.032 958 = −0.255 674 (u = 6 × 10⁻⁶) against −0.255 68(5). They agree** (0.18 and 0.10 combined uncertainties). Leading order: 1.705 366 9 and 1.695 419 7 against 1.705 367 and 1.695 420. Uncertainties are linear sums, with the offset's doubled (conservative).
+- What it checks (*judgment*): run 4's centroid c₁⁽⁷,¹⁾ (−0.288 632) together with our own fine-structure log terms reproduces both printed 2³P levels. So YPP23's fitted c₁⁽⁷,¹⁾ is confirmed by a direct calculation for all three levels, and run 4's conditional route (fs_log_compare.py, borrowed numbers) is no longer needed. It also confirms that the fine-structure part YPP23 added is the PRL's `E7log` read literally. For R2 and H1: the c₁⁽⁷,¹⁾ they subtract is right in all three states, so their 1/Z¹ deviation cannot come from it.
+
+**Cold review.** See below (added when the helper's report came in).
+
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
 H1 split the all-order data into radiative (R) and two-photon (N) groups, and its c₇₁,N is the ln[(Zα)⁻²] coefficient of the N group. The natural NRQED counterpart of N is PYP21's E_exch (the photon-exchange contribution, PYP20). *That identification is a judgment.* One computed fact bears on it:
@@ -289,6 +332,11 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 - Consequence: the number in section 4 is the two-photon log coefficient only if the all-order N group corresponds to E_exch alone. Whether it does, and where the compensating ln Z terms and with them part of T_N belong, is not settled here. **It is not yet a determination of c₇₁,N**; it is the E_exch share of c₁⁽⁷,¹⁾, exact.
 
 ## 6. Next steps (for the next run)
+
+Status after run 5: item (b) is done (section 4e); c₁⁽⁷,¹⁾ is complete for all three levels. Next, in order:
+- (c) **c₁⁽⁷,⁰⁾**, the remaining part of H2. First transcribe YPP23 eq:4 (lines 236–289, with the Q̃ definitions on lines 298–307, E_sec on lines 315–321 and H_R, H_R′ on lines 328–336), with a mechanical reading. Then its power counting (as for eq:3, section 3). Then its p = 6 and p = 5 pieces with the existing tools: pair_function.py for first-order values, the DL method of s_hr_dl.py and fs_log_d1.py for E_sec, and oo_t3_3p.py or fs_log_t3.py for two-body singular kernels. β_L's 1/Z coefficient (relativistic Bethe log) is the hard piece; it may need its own task (`needs-spark` if it exceeds 30 minutes).
+- (c′) For 2³P₀ and 2³P₂, c₁⁽⁷,⁰⁾ also needs the non-log J-dependent terms of arXiv:1001.5116v2 (ℰ_first, ℰ_sec, ℰ_L of eq. `ma7`, its Table `tab:E7` columns 5–7). This is a large piece of work, so do the centroid first.
+- (d) For `checker` tasks (the humans' choice): a blind re-transcription of eq. `E7log` and of H⁽⁴⁾_fs; a blind recomputation of B₀, C₀ and κ₁, κ_SOO, τ (section 4e); S_HR,₀ and S_HR,₁ (section 4d).
 
 Status after run 4: item 1 below is done (section 4d). c₁⁽⁷,¹⁾ is complete for 2³S, where it agrees with Table 2, and for the 2³P centroid. Next, in order:
 - (a) Done in run 4: the orbit–orbit part of T3 for 2³P, by quadrature (oo_t3_3p.py). An exact route, if wanted: only exchange terms survive (the kernel is transverse and s–s currents are radial), so a multipole expansion of the transverse kernel with s_hr_first_order.J's radial integrals.
@@ -329,7 +377,11 @@ Run 3's list, kept for reference (item 1 is done for 2³S):
 | [c1_71_result.py](c1_71_result.py), [c1_71_result_output.txt](c1_71_result_output.txt) | Run 4: c₁⁽⁷,¹⁾ assembled and compared with YPP23 Table 2 (reads the committed outputs) |
 | [oo_t3_3p.py](oo_t3_3p.py), [oo_t3_3p_output.txt](oo_t3_3p_output.txt) | Run 4: orbit–orbit part of S_HR,₁ for 2³P by quadrature, with norm and OO₀ checks (about 1.5 minutes) |
 | [fs_log_compare.py](fs_log_compare.py), [fs_log_compare_output.txt](fs_log_compare_output.txt) | Run 4: 2³P₀, 2³P₂ = our centroid + the published J-dependent log terms (arXiv:1001.5116v2 Table `tab:E7`; `--source main.tex` adds the mechanical reading) |
+| [fs_log_terms.py](fs_log_terms.py), [fs_log_terms_output.txt](fs_log_terms_output.txt) | Run 5: eq. `E7log` transcribed; exact leading-order A₀, B₀, C₀ per J and the check against the exact Z → ∞ values (`--source main.tex fine_yer_submitted.tex` adds the mechanical reading; about 20 s) |
+| [fs_log_d1.py](fs_log_d1.py), [fs_log_d1_output.txt](fs_log_d1_output.txt) | Run 5: one-body spin–orbit part κ₁ of the second-order term's first-order coefficient (closed-form DL functions and ψ₁; about 15 s) |
+| [fs_log_t3.py](fs_log_t3.py), [fs_log_t3_output.txt](fs_log_t3_output.txt) | Run 5: two-body part (spin–other-orbit κ_SOO, spin–spin τ) by quadrature, triplet spin algebra and J factors (about 30 s) |
+| [fs_log_result.py](fs_log_result.py), [fs_log_result_output.txt](fs_log_result_output.txt) | Run 5: assembly; intervals against the table fits; c₁⁽⁷,¹⁾ for 2³P₀ and 2³P₂ against YPP23 Table 2 (reads the committed outputs) |
 | [s1_formula_check.py](s1_formula_check.py), [s1_formula_check_output.txt](s1_formula_check_output.txt) | Run 4: code checks of the S_HR,₁ formula (random matrices) and of χ = R₀Oψ₀ (two-electron equation on the term dicts; about 10 s) |
-| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py) | Tests |
+| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py), [../../../tests/test_h2_run5.py](../../../tests/test_h2_run5.py) | Tests |
 
-The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).
+The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), PY10 1001.5116v2 (4d453203…8971a4, runs 4–5), PY09 0905.3046 (eadb5de5…d47167b, run 5), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).
