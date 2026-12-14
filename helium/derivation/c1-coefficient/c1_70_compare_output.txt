@@ -1,0 +1,38 @@
+H2 run 6: c0, c1 of E^(7,0) for 2^3S against YPP23 Table 2, CONDITIONAL on the published beta_L(Z)
+(arXiv:2207.04722v1 Tables tab:S, tab:P). Exploratory (D-003). Fitted numbers are ESTIMATES.
+1. mechanical reading of tab:S (beta_L column, Z = 2...12 and the two Z -> inf values) equals the hand transcription: True
+1. mechanical reading of tab:P (beta_L column, Z = 2...12 and the two Z -> inf values) equals the hand transcription: True
+2. 3S: beta_L1 from 12 fits (beta_L0 = -27.381138 fixed):
+     K = 2, Z = 2..12: beta_L1 = 1.20041 (rms residual 4.6e-04)
+     K = 2, Z = 3..12: beta_L1 = 1.19467 (rms residual 9.8e-05)
+     K = 2, Z = 4..12: beta_L1 = 1.19320 (rms residual 4.5e-05)
+     K = 3, Z = 2..12: beta_L1 = 1.18896 (rms residual 4.4e-05)
+     K = 3, Z = 3..12: beta_L1 = 1.19055 (rms residual 2.1e-05)
+     K = 3, Z = 4..12: beta_L1 = 1.19039 (rms residual 2.2e-05)
+     K = 4, Z = 2..12: beta_L1 = 1.19153 (rms residual 2.3e-05)
+     K = 4, Z = 3..12: beta_L1 = 1.18982 (rms residual 2.0e-05)
+     K = 4, Z = 4..12: beta_L1 = 1.18706 (rms residual 1.8e-05)
+     K = 5, Z = 2..12: beta_L1 = 1.18856 (rms residual 1.8e-05)
+     K = 5, Z = 3..12: beta_L1 = 1.18368 (rms residual 1.6e-05)
+     K = 5, Z = 4..12: beta_L1 = 1.17346 (rms residual 1.4e-05)
+   beta_L1 = 1.1901, spread of the fits 0.0269 (an ESTIMATE; median and full spread)
+3. 2^3S c0^(7,0) = K0 + (9/(8 pi)) beta_L0 = -11.3245774; YPP23 Table 2 (analytic, eq:27): -11.324577; difference -3.8e-07 (the printed precision is 1e-6)
+4. 2^3S c1^(7,0) = 0.32095 (u = 9.7e-03: our known part 7e-06 + the beta_L1 fit spread); YPP23 Table 2: 0.3211(4); difference -1.5e-04; |d| <= u + u_pub = 1.0e-02: True
+   CONDITIONAL on the published beta_L(Z); S_FS = 0 for 2^3S (judgment, c1_70_assembly.py).
+  RESULT 3S c0_cond -11.3245773836 c1_cond 0.32095197 u 9.656e-03 betaL1 1.190107 ubetaL1 2.695e-02
+2. 3P: beta_L1 from 12 fits (beta_L0 = -27.341771 fixed):
+     K = 2, Z = 2..12: beta_L1 = 1.38848 (rms residual 2.1e-03)
+     K = 2, Z = 3..12: beta_L1 = 1.41383 (rms residual 6.2e-04)
+     K = 2, Z = 4..12: beta_L1 = 1.42334 (rms residual 2.5e-04)
+     K = 3, Z = 2..12: beta_L1 = 1.44034 (rms residual 2.2e-05)
+     K = 3, Z = 3..12: beta_L1 = 1.44045 (rms residual 2.3e-05)
+     K = 3, Z = 4..12: beta_L1 = 1.44136 (rms residual 2.0e-05)
+     K = 4, Z = 2..12: beta_L1 = 1.44072 (rms residual 2.2e-05)
+     K = 4, Z = 3..12: beta_L1 = 1.44259 (rms residual 1.7e-05)
+     K = 4, Z = 4..12: beta_L1 = 1.44352 (rms residual 1.8e-05)
+     K = 5, Z = 2..12: beta_L1 = 1.44369 (rms residual 1.6e-05)
+     K = 5, Z = 3..12: beta_L1 = 1.44446 (rms residual 1.7e-05)
+     K = 5, Z = 4..12: beta_L1 = 1.44537 (rms residual 1.8e-05)
+   beta_L1 = 1.4410, spread of the fits 0.0569 (an ESTIMATE; median and full spread)
+3'. 2^3P centroid: c0^(7,0) = -10.0504121 + 2 S_FS_0; c1^(7,0) = -0.66258 (u = 1.8e-02) + 2 S_FS_1 (not compared: S_FS and the J-dependent non-log terms are missing)
+  RESULT 3P c0_cond -10.0504121326 c1_cond -0.66258209 u 1.811e-02 betaL1 1.441040 ubetaL1 5.689e-02

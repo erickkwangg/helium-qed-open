@@ -1,0 +1,23 @@
+H2 run 6: c0^(7,0) and c1^(7,0) (YPP23 eq:4) from runs 1-6; beta_L and S_FS kept as symbols.
+Exploratory (D-003). Our numbers are exact or ESTIMATES (labelled); implied values are TARGETS.
+1. One-body spin-orbit annihilates s waves ((r x p) f(r) = 0, SymPy): True
+   => for 2^3S, S_FS = O(Z^4) (judgment, module docstring): S_FS_0 = S_FS_1 = 0 there.
+
+2. 2^3S
+   c0^(7,0) = -1.51942959822 (known part; every input exact) + (9/(8*pi)) betaL_0 + (2) S_FS_0
+   c1^(7,0) = -1.948447418 (known part, u = 6.7e-06, an ESTIMATE) + (-0.06731727957) betaL_0 + (0.3580986220) betaL_1 + (2.000000000) S_FS_1
+   of which the Z^5 terms (leading-order values, 21 terms incl. S_R3): -2.278082612; the first-order part of the Z^6 terms: 0.329635195
+  RESULT 3S K0 -1.51942959821908 CB0 0.35809862195676 K1 -1.948447417740 U1 6.716e-06 C1B0 -0.06731727956785 C1B1 0.35809862195676 C1FS 2.00000000000000
+   YPP23 Table 2: c0 = -11.324577 (analytic, eq:27), c1 = 0.3211(4) (fit). With S_FS = 0 (judgment above):
+     beta_L0 implied by c0: -27.381137   (TARGET; coefficient Q1_0/(2 pi), Q1_0 = 9/4)
+     beta_L1 implied by c1 and that beta_L0: 1.1905 (+- 0.0011 from the published 4e-4 and our u; TARGET; Q1_1 = -0.422966942)
+     i.e. the beta_L part of c1 must be +2.26955 for agreement
+
+2. 2^3P centroid
+   c0^(7,0) = -1.34725611750 (known part; every input exact) + (1/pi) betaL_0 + (2) S_FS_0
+   c1^(7,0) = -1.869323576 (known part, u = 8.5e-07, an ESTIMATE) + (-0.02735902244) betaL_0 + (0.3183098862) betaL_1 + (2.000000000) S_FS_1
+   of which the Z^5 terms (leading-order values, 21 terms incl. S_R3): -2.024623542; the first-order part of the Z^6 terms: 0.155299966
+  RESULT 3P K0 -1.34725611750346 CB0 0.31830988618379 K1 -1.869323576077 U1 8.507e-07 C1B0 -0.02735902243780 C1B1 0.31830988618379 C1FS 2.00000000000000
+
+Still needed for c1^(7,0): beta_L0 and beta_L1 (relativistic Bethe logarithm, both states); S_FS_1 (2^3P);
+for 2^3P_0 and 2^3P_2 the non-log J-dependent terms (arXiv:1001.5116v2; NOTES 6 (c')).
