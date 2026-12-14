@@ -602,3 +602,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   2³P is still open. Claim P-042 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
 - Status: in progress (the largest cross piece is computed and checked; two kinds of cross piece remain; NOTES.md section 4.6 says where to resume)
+
+## 2026-12-14 23:05 UTC — N2 The α⁷ constant of the two-photon-exchange group at 1/Z¹ (run 3)
+- Did: continued N2 with item 1 of run 2's plan.
+  - The question: run 2 had to choose how to label the "cross" terms of the relativistic Bethe logarithm E_L. Under the vertex label, the photon leaves one electron and is absorbed by the other. Under the alternative momentum label, the momenta at the two ends belong to different electrons.
+  - The test: run 2 found an exact condition that tells the labels apart. A known three-body logarithm (88/45) must cancel between E_exch and E_L's cross part. That fixes how much of it the retardation term E_L3 must carry: −2/15 under the vertex label, −22/15 under the momentum label.
+  - This run derived E_L3's cross constant from its definition in SymPy, in the 2018 paper's conventions (YPP18). Code: helium/derivation/n2/n2_l3_cross.py; notes in NOTES.md section 5; 5 new tests. Exploratory (D-007).
+- Found:
+  - **E_L3's cross part gives −2/15. So the vertex label passes the exact test and the momentum label fails it.** A second operator row (ZQ₆₂) passes as well.
+  - So the three-body logarithm splits 10/11 to 1/11 between two cross terms, and both parts are now computed from their definitions. The 1/11 equals what RV1 found in a 2020 paper's diagrams (claim P-037).
+  - Full result: the Z part is −(2/15)ZQ₃ + (4/5)ZQ₆₂ + (7/5)ZQ₁₈ (exact; P-043).
+  - The third row (ZQ₁₈) is off by +1. Run 2 had already marked this row as not firm. Other electron–electron operators can turn into this one through exact identities, so it can only be judged once those terms are reduced too. That gives the next run a check on its next piece.
+  - Check against the literature: our intermediate terms agree exactly with the 2018 paper's printed ones (appendix C), at seven test configurations.
+  - How the result was made exact:
+    - the configurations have whole-number distances, so no square roots remain and every value is an exact fraction;
+    - the fitted operator coefficients leave residuals of exactly 0.
+  - This fixes logarithms only. T_N is unchanged: 0.511 plus pieces not yet computed.
+  - Nothing in the papers asked me to act outside the rules.
+  - My first fast version used a SymPy routine (nsimplify) that mangled some exact fractions. All seven check points also had the same electron-1 position. I fixed both before relying on the result. The committed output has exact zeros at seven varied points.
+- Tests: 5 new tests pass (4 min). The full suite ran in two parallel processes, started before my edits:
+  - group 1 (test_a1 … test_h2_run7): 227 passed, 6 skipped;
+  - group 2 (test_h3 … test_x1): one failure, test_h4_gauge_operator.py::test_committed_output.
+  - I re-ran that script and compared its output with the committed file. Only floating-point round-off residuals differ (values near 10⁻¹⁵, printed to two digits), so the result depends on the machine. This runner has 4 cores; run 2's had 2. No physics line differs, and this run touched no H4 file. I left it alone.
+  - *Proposal for the owner:* make that test skip the round-off lines, or compare them against a bound.
+  - The ledger test file (test_agent_tools.py) was re-run after the edits to CLAIMS.md, TASKS.md and this journal.
+- Next:
+  1. E_L1's leading-order cross term with the electron–electron Breit operators. Its log constant must bring the ZQ₁₈ row to +2/5 once all electron–electron operators are reduced.
+  2. The first-order corrections of the one-body cross terms.
+  3. T_N with u, and the comparison. 2³P is still open.
+
+  Claim P-043 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
+- Status: in progress (E_L3's cross constant is done and the label is settled for the three-body log; the finite cross pieces remain; NOTES.md section 5.5 says where to resume)

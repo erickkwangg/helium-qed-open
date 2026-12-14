@@ -101,7 +101,7 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
 The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) proposes that the anomaly comes from the two-electron retardation (three-body) effect beyond α⁷: the α expansion of that effect may converge poorly for n = 2 states. A frozen-core model of it, exact in α·r₂, leaves −3.43 α⁷m beyond α⁷ for 2³S (anomaly −3.505(384)) and accounts for the 2³S Z-dependence of the all-order data, but predicts a 3³D₁ shift of −0.10 MHz that the measurements disfavour (1.4σ and 2.5σ). The tasks below test that lead, in the review's order. All are **exploratory**: they run before R3 by owner decision and are not part of the registered confirmatory tests. They may compare with the anomaly and with published values. Treat the model as a lead, not a result: report whatever comes out, including that it fails.
 
 ### N2 — The α⁷ constant of the two-photon-exchange group at 1/Z¹ `waived`
-- Status: in progress (run 1, 2026-12-14, GitHub Actions run 49371574615; run 2, 2026-12-14, GitHub Actions run 49385659280; both claude-opus-5-5; claims P-041, P-042)
+- Status: in progress (run 1, 2026-12-14, GitHub Actions run 49371574615; run 2, 2026-12-14, GitHub Actions run 49385659280; run 3, 2026-12-14, GitHub Actions run 49407856184; all claude-opus-5-5; claims P-041, P-042, P-043)
 - Prerequisites: none
 - Notes: proposed by RV1 (FINDINGS.md section 5, N2), described there as cheap and decisive at 1/Z¹.
 - Run 1 (exploratory, D-007). Code, outputs and notes in `helium/derivation/n2/` (NOTES.md); tests in `tests/test_n2_groups.py`.
@@ -135,6 +135,21 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     2. E_L1's leading-order e–e cross term, in a product basis of one-electron pseudo-states;
     3. the 1/Z corrections of the one-body cross terms, extending `n2_bethe_cross.py`;
     4. T_N with u, and the comparison. 2³P is still open.
+- Run 3 (exploratory, D-007). NOTES.md section 5; code `n2_l3_cross.py` (exact SymPy); tests `tests/test_n2_l3_cross.py` (5).
+  - **E_L3's cross constant, Z part, from its definition:** D₃,cross = −(2/15)ZQ₃ + (4/5)ZQ₆₂ + (7/5)ZQ₁₈ (raw commutator form).
+    - Source of the definition: YPP18 eq:L3a and eq:C12, the a ≠ b part. RBL22's P_L3 (eq:14) has the same normalisation. In E_L3 the vertex label and the momentum label give the same cross part.
+    - Only T₂ and T₄ carry Z. The code checks that the other terms vanish with V → V_N.
+    - The contact term, −(4/45)[4πZδ³(r₁)/r₂ + (1↔2)], comes from T₄ alone.
+    - The regular parts were fitted to Q₁₈ and Q₆₂ exactly, at integer configurations where no square roots remain. Residuals are exactly 0.
+    - Our T₂ and T₄ agree exactly with YPP18's printed T₂ and T₄ (appendix C).
+  - **Label test, ZQ₃ row (the firm one): the vertex label passes** (−4/3 − 2/15 = −22/15) **and the momentum label fails** (−2/15). The ZQ₆₂ row also passes in raw form.
+    - The ZQ₁₈ row is off by +1 in raw form under both labels. It needs all the e–e operators of E_L1, E_L2 and E_L3 reduced to PYP21's basis together, through YPP18's identity for p(δ/r³ − 3rr/r⁵)p and the like.
+    - So the three-body log splits 10/11 (two-body current) to 1/11 (E_L3), both parts now computed from definitions.
+  - For 2³S at leading order the Z part of D₃,cross is −0.060 373. E_L3's cross part at Z⁵ comes entirely from one e–e interaction. T_N is unchanged: 0.511 plus the uncomputed pieces.
+  - **Next run, in order:**
+    1. E_L1's leading-order cross term with the e–e Breit operators. Its log constant, reduced together with the e–e operators of E_L2 and E_L3, must bring the ZQ₁₈ row to +2/5 (a check);
+    2. the first-order corrections of the one-body cross terms (E_L1, E_L2's one-body current, E_L3), extending `n2_bethe_cross.py`;
+    3. T_N with u, and the comparison. 2³P is still open.
 - Do: split the 1/Z¹ coefficient of the published α⁷ correction for 2³S (and 2³P₀, 2³P₂ where feasible) into the three groups of the all-order data of YPP22a (arXiv:2206.14161): self-energy, vacuum polarization and two-photon exchange. E_exch belongs to the two-photon-exchange group whole; E_VP to vacuum polarization; E_SE to self-energy; E_L must be split into its one-electron terms (self-energy group) and its cross terms between the electrons (two-photon exchange), using hydrogenic functions only. Reuse H2's machinery (`helium/derivation/c1-coefficient/`) where it applies. Then compare the two-photon-exchange constant T_N for 2³S with 0.50–0.54 (RV1's model) and 0.31–0.33 (polynomial extrapolation of the all-order data), and the vacuum-polarization group with 0.054–0.055, where polynomial extrapolation should simply work. Code and notes in `helium/derivation/n2/`.
 - Done when: T_N and the vacuum-polarization constant for 2³S (and 2³P where feasible) are computed with u and compared with both numbers above; claim at `derived`; journal entry saying which picture the result supports.
 
