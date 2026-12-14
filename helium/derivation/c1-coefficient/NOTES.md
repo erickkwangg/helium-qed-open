@@ -396,7 +396,13 @@ Values: estimates, with u ≤ 1 × 10⁻¹¹ from the two quadrature orders.
   - **S_R3,₀(2³S) = 0.008 606 015 625**
   - **S_R3,₀(2³P) = 0.011 279 139 914**
   - Contributions −7/(3π) × S_R3,₀ to c₁⁽⁷,⁰⁾: −0.006 391 886 and −0.008 377 277.
-- Cold review: a helper agent of this run is recomputing S_R3,₀ and ⟨1/r³⟩ with its own code, from the definition only (still running when this was written).
+- Cold review (a helper agent of this run, with its own code; not a blind `checker` task, so the claim stays `derived`). It was given the definition of S_R3,₀, not our code or our numbers, and it reports that it read nothing in the repository. Its scripts are copied unchanged into [cold_review_run6/](cold_review_run6/README.md).
+  - It built its own Dalgarno–Lewis functions in closed form (SymPy) and checked exactly that χ solves its defining equation; a deliberately corrupted input fails that check.
+  - Two integration routes: the angular integral exactly and one radial integral analytically, the last one in mpmath at 40 to 120 digits; and a separate double-precision (r₁, r₂, r₁₂) quadrature.
+  - Its S_R3,₀ agrees with ours to 5 × 10⁻²³ (2³S) and 1.3 × 10⁻²² (2³P), comparing our 30-digit values; our double-precision values differ from it by 4 × 10⁻¹⁵ and 3 × 10⁻¹⁵. The comparison is in code: [compare_with_lead.py](cold_review_run6/compare_with_lead.py).
+  - It gave ⟨1/r₁₂³⟩ exactly: −3926/405 + (376/27) ln 2 + (4/81) ln 3 for 2³S and −1654/1215 + (160/81) ln 2 + (4/243) ln 3 for 2³P. Run 5's Q₉ agrees to 8 × 10⁻¹⁷ and 3 × 10⁻¹⁶.
+  - PSLQ at 120 digits identified closed forms for S_R3,₀ in π², ln 2, ln 3 and (2³P only) Li₂(1/3). That is an identification, not a derivation (cold_review_run6/README.md).
+  - It flagged a sign slip in the hint we gave it (∇²φ = 2(ε + 1/r)φ; correct is −2). It used the correct sign; our code does not depend on the hint. It also notes that χ goes like ln r at the nucleus, so basis sets built on r^l behaviour converge slowly for it.
 
 **Assembly ([c1_70_assembly.py](c1_70_assembly.py), output [c1_70_assembly_output.txt](c1_70_assembly_output.txt), about 40 s).**
 - E⁽⁷,⁰⁾ is eq:4 with E_sec inserted (e70_parts.py). Each factor is expanded as X(Z) = Z^k(X₀ + X₁/Z), and β_L(Z) = β_L,₀ + β_L,₁/Z. SymPy takes the Z⁶ and Z⁵ coefficients.

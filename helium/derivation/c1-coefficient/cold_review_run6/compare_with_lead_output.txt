@@ -1,0 +1,16 @@
+Run 6 cold review of S_R3,0 = <psi0| r12^-3 R0 h_R0 |psi0>/<psi0|psi0> (leading order): lead against review
+(differences are lead - review; 'agree' means |difference| <= the sum of the two error estimates,
+ where the lead's 30-digit error estimate is twice its 16 -> 24 node change plus twice its norm deficit
+ times the value; see the docstring; the review's <1/r12^3> is exact, error estimate 0)
+  3S: review S_R3,0 = 0.00860601562534582369384042228 (u 1e-26); its PSLQ closed form minus this decimal: +1.9e-30
+      review <1/r12^3> (exact closed form) = 0.0131415904480339233113433821297934766389396764
+      S_R3,0 lead float64 0.00860601562535 (u 1e-13): difference +4.18e-15, agree: True
+      S_R3,0 lead 30 digits (24 nodes) 0.00860601562534582369379030372192: difference -5.01e-23, lead's u 1.5e-21, agree: True
+      <1/r12^3> lead float64 (run 5, Q9) 0.013141590448034 (u 8e-13): difference +7.67e-17, agree: True
+      <1/r12^3> lead 30 digits (24 nodes) 0.013141590448033923311347805447: difference +4.42e-24, lead's u 1.3e-23, agree: True
+  3P: review S_R3,0 = 0.01127913991382735617727837520 (u 1e-26); its PSLQ closed form minus this decimal: -1.0e-30
+      review <1/r12^3> (exact closed form) = 0.0259468963927826637277876512247524917482717149
+      S_R3,0 lead float64 0.01127913991383 (u 1e-13): difference +2.64e-15, agree: True
+      S_R3,0 lead 30 digits (24 nodes) 0.0112791399138273561771514631653: difference -1.27e-22, lead's u 3.6e-21, agree: True
+      <1/r12^3> lead float64 (run 5, Q9) 0.025946896392783 (u 7e-13): difference +3.36e-16, agree: True
+      <1/r12^3> lead 30 digits (24 nodes) 0.0259468963927826637277907504206: difference +3.10e-24, lead's u 7.2e-24, agree: True

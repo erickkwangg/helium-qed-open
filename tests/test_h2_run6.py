@@ -159,3 +159,15 @@ def test_assembly_eq3_selfcheck_in_output():
     assert len(lines) == 2
     for ln, want in zip(lines, ("-0.482877", "-0.288632")):
         assert ln.count(want) == 2
+
+
+def test_cold_review_comparison_output():
+    """The run 6 cold review of S_R3,0: every comparison agrees within the stated error estimates (computed by the
+    script), and the script reproduces its committed output."""
+    out = subprocess.run([sys.executable, str(H2 / "cold_review_run6" / "compare_with_lead.py")],
+                         capture_output=True, text=True, check=True).stdout
+    assert out == (H2 / "cold_review_run6" / "compare_with_lead_output.txt").read_text()
+    verdicts = re.findall(r"agree: (True|False)", out)
+    assert verdicts == ["True"] * 8
+    closed = [abs(float(x)) for x in re.findall(r"closed form minus this decimal: (\S+)", out)]
+    assert len(closed) == 2 and max(closed) < 1e-28
