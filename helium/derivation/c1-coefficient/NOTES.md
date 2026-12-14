@@ -2,7 +2,13 @@
 
 Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under DEVIATIONS.md D-003 (run before the preregistration was posted). Every number here is either exact (SymPy) or labelled as an estimate with how its error was judged. Nothing is certified.
 
-## 0. Status after run 3 (2026-12-14, GitHub Actions, lead)
+## 0. Status after run 4 (2026-12-14, GitHub Actions, lead)
+
+- **c₁⁽⁷,¹⁾ for 2³S is complete and agrees with YPP23 Table 2**: −0.482 877 (u = 9.4 × 10⁻⁶; an estimate) against −0.482 89(4), a difference of 1.3 × 10⁻⁵ (section 4d).
+- The last piece, S_HR,₁, uses closed-form one-electron Dalgarno–Lewis functions, so no resolvent is expanded in a basis. The leading value S_HR,₀ is now exact: 169379/46656 (2³S) and 571/192 (2³P centroid). It reproduces Table 2's analytic c₀⁽⁷,¹⁾ to all printed digits in both states, which replaces run 3's extrapolation.
+- 2³P is not complete. S_HR,₁ lacks the orbit–orbit part of T3, and the comparison needs the J-dependent terms for 2³P₀ and 2³P₂ (section 6).
+
+Status after run 3:
 
 - Run 3 done (section 4c): E₄,₁, the 1/Z coefficient of the Breit energy, by two routes that agree, and it **agrees with the published value** (YP10, arXiv:1001.0406v1, Table `tab:E4`): 0.076 935 31 against 0.076 935 23 (2³S), 0.090 472 007 against 0.090 472 011 (2³P centroid). The orbit–orbit term at leading order exactly (0 for 2³S, 160/6561 for 2³P). Q₅₁,₁ with C4a's rule (exactly 0 for 2³S; −0.160 382 67 for 2³P). Q̃₅₇ at leading order exactly and at first order.
 - c₁⁽⁷,¹⁾ is now complete **except one piece**, the first-order change S_HR,₁ of the second-order term ⟨H_R′ (E₀ − H₀)′⁻¹ H_R⟩: c₁⁽⁷,¹⁾ = −0.233 934 (2³S), −0.235 891 (2³P centroid) + (2/3π) S_HR,₁. Not comparable with Table 2 yet.
@@ -198,6 +204,45 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
   - So **c₀⁽⁷,¹⁾ agrees in both states** (differences 5 × 10⁻⁵ and 1.4 × 10⁻⁵), well inside the spread of the two extrapolation models (6 × 10⁻⁴ and 8 × 10⁻⁴). This checks, at leading order, every input of eq:3's Z⁶ part together: the exact leading values of runs 1–3 (including Q₅₁,₀ = 0 and 1/16, Q̃₅₇,₀, Q₂₄,₀, E₄,₀), the transcription of eq:3, and the reading of S_HR. It does not check the first-order coefficients, and the extrapolation is an estimate.
   - For S_HR,₁ this convergence is not good enough: see section 6, item 1.
 
+## 4d. Run 4: S_HR from closed-form Dalgarno–Lewis functions; c₁⁽⁷,¹⁾ for 2³S complete
+
+**Method ([s_hr_dl.py](s_hr_dl.py), [s_hr_first_order.py](s_hr_first_order.py)).** Run 3's basis value of S_HR,₀ converged like 1/n because h′ψ₀ and h_Rψ₀ behave like 1/r² at the nucleus, so the resolvent turns them into functions with ln r, which r^i e^(−γr) bases cannot represent. Run 4 removes the resolvent from the basis altogether.
+- At leading order ψ₀ = A[u(1)v(2)] (u = 1s, v = 2s or 2p), H₀ is separable, and both operators act on ψ₀ as sums of **one-body** operators: h′ = −2Σₐ rₐ⁻²∂ₐ, and h_R⁰[u v] = [o_u(1) + o_v(2)] u v with o_x = −½(ε_x + 1/r)² − ¼ r⁻²∂_r. The second holds because ¼∇₁²∇₂² u v = (ε_u + 1/r₁)(ε_v + 1/r₂) u v and −½(a + b)² + ab = −½(a² + b²) with a = ε_u + 1/r₁, b = ε_v + 1/r₂ (run 3's operator h_R⁰; the code checks ⟨h_R⁰⟩ = E₄,₀ = −21/128 and the one-electron means are the Dirac values −1/8, −5/128, −7/384).
+- Then R₀(Oψ₀) = A[w_u(1)v(2) + u(1)w_v(2)] exactly, with the one-electron Dalgarno–Lewis (DL) function w_x = (ε_x − h)′⁻¹(O − ⟨O⟩_x)x. Reason: (E₀ − H₀)[w_u(1)v(2)] = [(ε_u − h)w_u](1)v(2); the sum is orthogonal to ψ₀; and 1s2s ³S and 1s2p ³P are the only states at E₀ in their symmetry, so the reduced resolvent is unique.
+- The four DL functions per state (w′_x for h′, w^R_x for o_x) are solved **exactly** by an ansatz e^(−γr)[P(r) + ln r Q(r)] (SymPy, rational coefficients plus γ_E and ln 2 from the orthogonality condition). The ODE residual is checked to be identically zero and ⟨x|w_x⟩ = 0 exactly. They are printed in [s_hr_dl_output.txt](s_hr_dl_output.txt); for example w^R_1s = e^(−r)[3/4 − (γ_E + ln 2)/2 − ½ ln r].
+
+**S_HR,₀, exact.** S₀ = ⟨h′ψ₀|χ_R⟩ with χ_R = R₀h_R⁰ψ₀; all integrals are one-electron, ∫rⁿ lnᵏr e^(−γr) dr in closed form. γ_E, ln 2 and ln 3 cancel:
+- **2³S: S_HR,₀ = 169379/46656 = 3.630 379 801**; YPP23 Table 2's c₀⁽⁷,¹⁾ = 1.913 246 needs 3.630 381 (run 3). Difference −1.2 × 10⁻⁶, inside the rounding of the printed c₀ (±5 × 10⁻⁷ in c₀ is ±2.4 × 10⁻⁶ in S₀).
+- **2³P centroid: S_HR,₀ = 571/192 = 2.973 958 333**; the centroid (c₀(P₀) + 2c₀(P₂))/3 = 1.698 736 needs 2.973 959. Difference −6.7 × 10⁻⁷, inside the rounding.
+- So c₀⁽⁷,¹⁾ = 1.913 245 6 (2³S) and 1.698 735 4 (2³P centroid) with every input exact. Both agree with Table 2 to all printed digits. This replaces run 3's extrapolated check (section 4c). It confirms the reading of S_HR (both operators act on the eigenstate) and run 3's centroid judgment (P₀ + 2P₂)/3 for c₀.
+
+**S_HR,₁: the formula.** S(λ) = ⟨h′φ_λ|R_λ|h_R(λ)φ_λ⟩ with R_λ = (E_λ − H_λ)′⁻¹. Differentiating R(E − H) = Q = 1 − |φ⟩⟨φ| (with Rφ = 0) gives dR/dλ = R(V − E₁)R − |ψ₀⟩⟨ψ₁|R − R|ψ₁⟩⟨ψ₀| at λ = 0 (ψ₁ = dφ/dλ, ⟨ψ₀|ψ₁⟩ = 0). This was derived in prose here and checked in effect by the 2³S agreement below; a symbolic derivation in code was not done. Hence S₁ = T1 + T2 + T3 + T4a + T4b + T4c:
+- T1 = ⟨h′ψ₁|χ_R⟩, T2 = ⟨χ′|h_R⁰ψ₁⟩ (χ′ = R₀h′ψ₀; h_R⁰ in its operator form on ψ₁), T3 = ⟨χ′|h_R¹ψ₀⟩ with h_R¹ = −(ε₀ + 1/r₁ + 1/r₂)(E₁ − 1/r₁₂) + orbit–orbit, T4a = ⟨χ′|(V − E₁)|χ_R⟩, T4b = −⟨h′ψ₀|ψ₀⟩⟨ψ₁|χ_R⟩, T4c = −⟨χ′|ψ₁⟩⟨h_R⁰⟩₀.
+- No resolvent is expanded in a basis. T3 and T4a use only closed forms. Their two-electron integrals with r_<^k/r_>^(k+1) and ln r factors use ∫₀^∞dx x^p e^(−ax)∫₀^x dy y^q e^(−by) = Γ(p+q+2)/((q+1)(a+b)^(p+q+2)) ₂F₁(1, p+q+2; q+2; b/(a+b)), with the logarithms as derivatives in p, q (mpmath, 40 digits). Self-tests: the log-free cases agree with pair_function.K's exact rationals to 10⁻³¹, and a log case agrees with direct quadrature to 10⁻²⁹. T1, T2, T4b and T4c use ψ₁ from pair_function.py (the state's own channel, exact rational solve per basis).
+- The orbit–orbit part of T3 vanishes for 2³S. χ′ and ψ₀ are both s–s functions, and the angular average of the kernel between two radial gradients vanishes at every r₁, r₂, for any radial functions. Run 2 checked this exactly in code for the kernel (rⁱrʲ + δⁱʲr²)/r³ (tests/test_h2_gradient_lo.py, `test_s_wave_angular_average_vanishes_exactly`). That is the orbit–orbit kernel itself; Q₂₄'s kernel is it times 1/r₁. For 2³P it does not vanish and is **not computed yet**.
+
+**S_HR,₁, results ([s_hr_first_order_output.txt](s_hr_first_order_output.txt), about 1 minute).** Values are estimates; u = largest difference between the largest basis and the two next-largest.
+
+| Basis (functions) | 2³S S₁ | 2³P S₁ without orbit–orbit |
+|---|---|---|
+| 64 / 80 | −1.173 220 56 | −0.239 445 15 |
+| 144 / 180 | −1.173 115 06 | −0.239 493 74 |
+| 256 / 320 | −1.173 117 64 | −0.239 500 84 |
+| 400 / 500 | −1.173 117 95 | −0.239 502 83 |
+| 445 | −1.173 118 34 | — |
+
+- **2³S: S_HR,₁ = −1.173 118 3 (u = 7 × 10⁻⁷).** The parts: T1 = −1.896 639, T2 = −0.882 391, T3 = −0.322 816 0, T4a = −0.121 488 5, T4b = 1.435 119, T4c = 0.615 096. T1 and T2 each moved by about 2 × 10⁻⁶ in the last step and mostly cancel.
+- **2³P: S_HR,₁ without the orbit–orbit part of T3 = −0.239 503 (u = 9 × 10⁻⁶).** Incomplete.
+
+**c₁⁽⁷,¹⁾ ([c1_71_result.py](c1_71_result.py), output [c1_71_result_output.txt](c1_71_result_output.txt)).** It adds (2/3π)S_HR,₁ to run 3's known part:
+- **2³S: c₁⁽⁷,¹⁾ = −0.482 877 (u = 9.4 × 10⁻⁶).** YPP23 Table 2 (S5/S6-checked transcription): **−0.482 89(4)**. Difference +1.3 × 10⁻⁵, 0.3 combined uncertainties: **they agree.** The S_HR,₁ the published value implies is −1.173 18; ours is −1.173 118.
+- 2³P centroid: −0.286 715 + (2/3π)·T3_OO (partial; not compared). Table 2 prints 2³P₀ and 2³P₂ only, and at first order in 1/Z the combination (P₀ + 2P₂)/3 need not be the centroid, because two-body spin terms enter. So the J-dependent terms (section 6) are needed before any 2³P comparison.
+
+**What the 2³S agreement means** (*judgment*):
+- (i) It checks together every first-order input of eq:3 from runs 1–4: the transcription of eq:3, the Breit coefficient E₄,₁, Q₅₁ with C4a's rule, Q̃₅₇, the seven pair-function coefficients, Q₂₄, and S_HR,₁. An error in any one would have to be cancelled by another to about 10⁻⁵.
+- (ii) YPP23's c₁⁽⁷,¹⁾, which their text suggests comes from a fit over Z = 2 to 12 (section 1), is confirmed by a direct perturbative calculation for 2³S at the 3 × 10⁻⁵ level.
+- (iii) For R2 and H1 this closes one route. Their 1/Z¹ deviation in the all-order comparison cannot come from an error in the subtracted c₁⁽⁷,¹⁾ for 2³S. What remains for the all-order comparison is c₁⁽⁷,⁰⁾ (eq:4, with β_L's 1/Z coefficient) and the all-order data themselves.
+
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
 H1 split the all-order data into radiative (R) and two-photon (N) groups, and its c₇₁,N is the ln[(Zα)⁻²] coefficient of the N group. The natural NRQED counterpart of N is PYP21's E_exch (the photon-exchange contribution, PYP20). *That identification is a judgment.* One computed fact bears on it:
@@ -211,7 +256,13 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 
 ## 6. Next steps (for the next run)
 
-Status after run 3: run 2's items 1 (E₄,₁), 3 (Q₅₁,₁) and 4 (Q̃₅₇,₁) are done (section 4c); item 5 (S_HR) is started. In order:
+Status after run 4: item 1 below is done for 2³S (section 4d). The c₁⁽⁷,¹⁾ comparison for 2³S is done and agrees. Next, in order:
+- (a) 2³P: the orbit–orbit part of T3, ⟨χ′|OO|ψ₀⟩ with χ′ from s_hr_dl.py. Only exchange terms survive: the kernel is transverse and s–s currents are radial. A route that works with ln r functions: the multipole expansion of the transverse kernel with the radial integrals of s_hr_first_order.J, checked first on OO₀ = 160/6561.
+- (b) The J-dependent terms for 2³P₀ and 2³P₂ (item 2 below), then the comparison with Table 2's −0.368 03(5) and −0.255 68(5).
+- (c) E⁽⁷,⁰⁾ (item 3 below). The DL machinery of run 4 should also serve the second-order term E_sec of eq:4.
+- (d) A blind `checker` task for S_HR,₀ = 169379/46656 and 571/192 and for S_HR,₁ (the humans' choice).
+
+Run 3's list, kept for reference (item 1 is done for 2³S):
 
 1. **S_HR,₁**, the last missing piece of c₁⁽⁷,¹⁾ (coefficient 2/(3π) = 0.212). Use the reading of section 4c (both operators act on the eigenstate). In Z-scaled units S(λ) = ⟨h′φ_λ| R_λ |h_R(λ)φ_λ⟩, with h′ = −2Σ r⁻²∂_r (no λ) and h_R(λ)φ = [h_R⁰ + λh_R¹]φ, h_R¹ = −(ε₀ + 1/r₁ + 1/r₂)(E₁ − 1/r) + orbit–orbit. Its λ¹ coefficient: S₁ = ⟨h′ψ₁|R₀|h_R⁰ψ₀⟩ + ⟨h′ψ₀|R₀|h_R⁰ψ₁⟩ + ⟨h′ψ₀|R₀|h_R¹ψ₀⟩ + ⟨h′ψ₀|R₀(V − E₁)R₀|h_R⁰ψ₀⟩ − ⟨h′ψ₀|ψ₁⟩⟨ψ₀|… (the two projector terms of dR/dλ = R(V − E₁)R − |ψ₀⟩⟨ψ₁|R − R|ψ₁⟩⟨ψ₀|; derive them in code, not by hand). Every operator keeps the channel except the orbit–orbit term. For 2³S its channel block vanishes (the s–s angular cancellation of section 4b holds for any two s–s functions). For 2³P it needs the (0,1)→(0,1) block of p₁ⁱKⁱʲp₂ʲ. The middle V needs only its channel block (monopole; plus the dipole exchange for ³P), as in pair_function.t_v. 1/r₁ × 1/r_> needs a variant of t_v with a shifted power.
    **Convergence is the problem.** S_HR,₀ converges like 1/n in the present basis (section 4c), and S₁ needs about 2 × 10⁻⁴ for Table 2's precision. Options: add functions with the nucleus singularity (r^i ln r e^(−γr); exact rationals are then lost, so use arb/mpmath with interval or high-precision floats); or remove the singular parts analytically with one-electron Dalgarno–Lewis functions in closed form, as run 1 did for δ³; or extrapolate in n with a stated model (weakest). Check the method on S_HR,₀ first: c₀⁽⁷,¹⁾ = 1.913 246 (2³S) needs S_HR,₀ = 3.630 381.
@@ -235,6 +286,9 @@ Status after run 3: run 2's items 1 (E₄,₁), 3 (Q₅₁,₁) and 4 (Q̃₅₇
 | [q51_first_order.py](q51_first_order.py), [q51_first_order_output.txt](q51_first_order_output.txt) | Run 3: Q₅₁ with C4a's rule, leading and first order (about 2 minutes) |
 | [qt57_first_order.py](qt57_first_order.py), [qt57_first_order_output.txt](qt57_first_order_output.txt) | Run 3: Q̃₅₇ (cutoff-regularized 1/r₁⁴ without the ln Z part), leading and first order (about 2.5 minutes) |
 | [s_hr_lo.py](s_hr_lo.py), [s_hr_lo_output.txt](s_hr_lo_output.txt) | Run 3: leading-order S_HR in the channel basis and the c₀⁽⁷,¹⁾ check (about 2 minutes) |
-| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py) | Tests |
+| [s_hr_dl.py](s_hr_dl.py), [s_hr_dl_output.txt](s_hr_dl_output.txt) | Run 4: closed-form one-electron DL functions and the exact S_HR,₀ (about 5 s) |
+| [s_hr_first_order.py](s_hr_first_order.py), [s_hr_first_order_output.txt](s_hr_first_order_output.txt) | Run 4: S_HR,₁ (closed-form parts and ψ₁ from pair_function.py; about 1 minute) |
+| [c1_71_result.py](c1_71_result.py), [c1_71_result_output.txt](c1_71_result_output.txt) | Run 4: c₁⁽⁷,¹⁾ assembled and compared with YPP23 Table 2 (reads the committed outputs) |
+| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py) | Tests |
 
 The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).

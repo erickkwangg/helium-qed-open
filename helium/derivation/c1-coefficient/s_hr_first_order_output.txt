@@ -1,0 +1,27 @@
+H2 run 4: S_HR,1 with closed-form Dalgarno-Lewis functions and psi1 from pair_function. Exploratory (D-003).
+self-test: log-free 2D integrals vs exact rationals, worst rel. diff 1.21e-31; a log case vs quadrature, diff 1.26e-29
+== 3S ==  [closed-form parts 3 s]
+  N0 = 1.0, E1 = 0.187928669410151, <h_R>_0 = -0.1640625, <h'>_0 = 4.5
+  <psi0|chi'>, <psi0|chi_R> = -5.51e-40, 9.18e-41 (must be 0)
+  S0 = 3.63037980109739369 (exact value from s_hr_dl.py)
+  T3 = -0.322815997614677
+  T4a = -0.121488473035643
+    basis (8, 8): 64 functions: T1 = -1.89644400733, T2 = -0.882687765581, T4b = 1.43511930197, T4c = 0.615096381914; S1 = -1.17322055967  [0 s]
+    basis (12, 12): 144 functions: T1 = -1.89664199159, T2 = -0.882384248394, T4b = 1.4351192798, T4c = 0.615096375448; S1 = -1.17311505538  [1 s]
+    basis (16, 16): 256 functions: T1 = -1.89664104047, T2 = -0.882387788105, T4b = 1.43511927991, T4c = 0.615096375478; S1 = -1.17311764384  [3 s]
+    basis (20, 20): 400 functions: T1 = -1.89664085748, T2 = -0.882388273744, T4b = 1.43511927991, T4c = 0.615096375478; S1 = -1.17311794648  [9 s]
+    basis (20, 20, 10): 445 functions: T1 = -1.8966387384, T2 = -0.882390784497, T4b = 1.43511927992, T4c = 0.615096375483; S1 = -1.17311833814  [10 s]
+  S_HR_1 = -1.173118338 (u = 6.9e-7; ESTIMATE: u = largest difference between the largest basis and the two next-largest, a judgment)
+  RESULT 3S S_HR_1 -1.17311833814 6.94e-7
+== 3P ==  [closed-form parts 2 s]
+  N0 = 6.0, E1 = 0.225727785398567, <h_R>_0 = -0.143229166666667, <h'>_0 = 4.0
+  <psi0|chi'>, <psi0|chi_R> = 0.0, 0.0 (must be 0)
+  S0 = 2.9739583333333333333 (exact value from s_hr_dl.py)
+  T3 = -0.0918187902920717  (orbit-orbit part NOT included)
+  T4a = -0.010497419750457
+    basis (8, 8, 4): 80 functions: T1 = -0.911452502608, T2 = -0.0452773736021, T4b = 0.800052594749, T4c = 0.0195483461243; S1 = -0.23944514538  [0 s]
+    basis (12, 12, 6): 180 functions: T1 = -0.911293946821, T2 = -0.0454845696665, T4b = 0.800052642759, T4c = 0.0195483449421; S1 = -0.239493738829  [0 s]
+    basis (16, 16, 8): 320 functions: T1 = -0.91131107517, T2 = -0.0454745418512, T4b = 0.800052643651, T4c = 0.0195483447453; S1 = -0.239500838667  [2 s]
+    basis (20, 20, 10): 500 functions: T1 = -0.911314022683, T2 = -0.0454735850284, T4b = 0.800052643675, T4c = 0.0195483447387; S1 = -0.239502829341  [5 s]
+  S_HR_1 without the orbit-orbit part of T3 = -0.2395028293 (u = 9.1e-6; ESTIMATE: u = largest difference between the largest basis and the two next-largest, a judgment)
+  RESULT 3P S_HR_1 -0.239502829341 9.09e-6 INCOMPLETE (orbit-orbit part of T3 missing)

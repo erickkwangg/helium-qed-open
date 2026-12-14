@@ -1,0 +1,15 @@
+H2 run 4: S_HR from closed-form one-electron Dalgarno-Lewis functions. Exploratory (D-003).
+== 3S ==
+  DL ('hp', '1s'): <O>_x = 4; w = (-12 + 4*EulerGamma + 4*log(2)) r^0 e^(-1 r) + (4) r^1 e^(-1 r) + (4) r^0 ln^1 r e^(-1 r)
+  DL ('hr', '1s'): <O>_x = -1/8; w = (-log(2)/2 - EulerGamma/2 + 3/4) r^0 e^(-1 r) + (-1/2) r^0 ln^1 r e^(-1 r)
+  DL ('hp', '2s'): <O>_x = 1/2; w = (-9/2 + 4*EulerGamma) r^0 e^(-1/2 r) + (27/4 - 2*EulerGamma) r^1 e^(-1/2 r) + (-1/2) r^2 e^(-1/2 r) + (4) r^0 ln^1 r e^(-1/2 r) + (-2) r^1 ln^1 r e^(-1/2 r)
+  DL ('hr', '2s'): <O>_x = -5/128; w = (3/4 - EulerGamma/2) r^0 e^(-1/2 r) + (-11/16 + EulerGamma/4) r^1 e^(-1/2 r) + (1/32) r^2 e^(-1/2 r) + (-1/2) r^0 ln^1 r e^(-1/2 r) + (1/4) r^1 ln^1 r e^(-1/2 r)
+  S0 (exact) = 169379/46656 = 3.63037980109739
+  target from YPP23 Table 2 c0^(7,1): 3.630381 (difference -1.20e-06)
+== 3P ==
+  DL ('hp', '1s'): <O>_x = 4; w = (-12 + 4*EulerGamma + 4*log(2)) r^0 e^(-1 r) + (4) r^1 e^(-1 r) + (4) r^0 ln^1 r e^(-1 r)
+  DL ('hr', '1s'): <O>_x = -1/8; w = (-log(2)/2 - EulerGamma/2 + 3/4) r^0 e^(-1 r) + (-1/2) r^0 ln^1 r e^(-1 r)
+  DL ('hp', '2p'): <O>_x = 0; w = (2) r^0 e^(-1/2 r) + (-1/2) r^1 e^(-1/2 r)
+  DL ('hr', '2p'): <O>_x = -7/384; w = (1/4) r^0 e^(-1/2 r) + (53/72 - EulerGamma/3) r^1 e^(-1/2 r) + (-1/48) r^2 e^(-1/2 r) + (-1/3) r^1 ln^1 r e^(-1/2 r)
+  S0 (exact) = 571/192 = 2.97395833333333
+  target from YPP23 Table 2 c0^(7,1): 2.973959 (difference -6.67e-07)

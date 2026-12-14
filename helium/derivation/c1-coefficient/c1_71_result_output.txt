@@ -1,0 +1,5 @@
+H2 run 4: c1^(7,1) = known part + (2/(3 pi)) S_HR_1. Exploratory (D-003). Our values are ESTIMATES.
+2^3S: known part -0.233933684 (u 9.3e-06); S_HR_1 = -1.173118338 (u 6.9e-07); c1^(7,1) = -0.482877 (u = 9.4e-06)
+  YPP23 Table 2 (checked transcription): -0.48289(4); difference ours - published = +1.29e-05, 0.31 combined standard uncertainties (ours 9e-06, published 4e-05)
+  S_HR_1 implied by the published value: -1.17318 (ours -1.173118)
+2^3P centroid: known part -0.235891118 (u 2.0e-06); S_HR_1 = -0.239502829 (u 9.1e-06); c1^(7,1) = -0.286715 (u = 3.9e-06)  PARTIAL: orbit-orbit part of S_HR_1 missing
