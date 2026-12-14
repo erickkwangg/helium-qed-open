@@ -245,6 +245,12 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
 - (ii) YPP23's c₁⁽⁷,¹⁾, which their text suggests comes from a fit over Z = 2 to 12 (section 1), is confirmed by a direct perturbative calculation for 2³S at the 3 × 10⁻⁵ level.
 - (iii) For R2 and H1 this closes one route. Their 1/Z¹ deviation in the all-order comparison cannot come from an error in the subtracted c₁⁽⁷,¹⁾ for 2³S. What remains for the all-order comparison is c₁⁽⁷,⁰⁾ (eq:4, with β_L's 1/Z coefficient) and the all-order data themselves.
 
+**Comparison with H1** (helium/allorder-crosscheck/h1/REPORT.md):
+- H1's robustness variant CR2 released c₁⁽⁷,¹⁾ in the all-order fit. The fitted extra single log was +0.07 ± 0.14 for 2³S (REPORT.md, the paragraph after its robustness table; R2's X2 found the same). The direct value now fixes that extra log at +1.3 × 10⁻⁵ ± 4 × 10⁻⁵ (ours minus YPP23's). That is consistent with H1's fit and 10⁴ times tighter.
+- So fixing c₁⁽⁷,¹⁾ at YPP23's value, as R2 and H1's primary fit do (CR0), is justified for 2³S. For 2³S, variant CR2 (D = −0.69, U = 0.93) no longer needs to be weighed: the coefficient it released is now known directly (*judgment*).
+- Not settled: H1's split of c₁⁽⁷,¹⁾ into radiative and two-photon parts (c₇₁,N). The total says nothing about the split; section 5 explains why E_exch's share (−0.0709 for 2³S, run 1) is a convention-dependent stand-in.
+- 2³P₀ and 2³P₂ are not compared yet (J-dependent terms).
+
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
 H1 split the all-order data into radiative (R) and two-photon (N) groups, and its c₇₁,N is the ln[(Zα)⁻²] coefficient of the N group. The natural NRQED counterpart of N is PYP21's E_exch (the photon-exchange contribution, PYP20). *That identification is a judgment.* One computed fact bears on it:
@@ -260,7 +266,7 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 
 Status after run 4: item 1 below is done (section 4d). c₁⁽⁷,¹⁾ is complete for 2³S, where it agrees with Table 2, and for the 2³P centroid. Next, in order:
 - (a) Done in run 4: the orbit–orbit part of T3 for 2³P, by quadrature (oo_t3_3p.py). An exact route, if wanted: only exchange terms survive (the kernel is transverse and s–s currents are radial), so a multipole expansion of the transverse kernel with s_hr_first_order.J's radial integrals.
-- (b) The J-dependent terms for 2³P₀ and 2³P₂ (item 2 below), then the comparison with Table 2's −0.368 03(5) and −0.255 68(5).
+- (b) The J-dependent terms for 2³P₀ and 2³P₂ (item 2 below), then the comparison with Table 2's −0.368 03(5) and −0.255 68(5). Pointer, read in run 4 (YPP23 e-print re-downloaded, SHA-256 7c735565…2df8 as recorded): lines 494–499 say the 2³P₀,₂ values combine "the mα⁷ correction for the 2³P centroid energy calculated in this work and the corresponding corrections to the fine structure from Ref. pachucki:10:hefs". That bibitem (line 825) is K. Pachucki and V. A. Yerokhin, Phys. Rev. Lett. 104, 070403 (2010); its arXiv ID is not located yet. 2³P₁ is left out there because it mixes with 2¹P₁ (yerokhin:22:helike). So the next step is the 1/Z¹ coefficient of the ln-α part of the α⁷ fine-structure correction: its operator formula from that paper (or the earlier full derivation it cites), then first-order 1/Z values of those spin-dependent operators with pair_function.py and the run-4 DL tools.
 - (c) E⁽⁷,⁰⁾ (item 3 below). The DL machinery of run 4 should also serve the second-order term E_sec of eq:4.
 - (d) A blind `checker` task for S_HR,₀ = 169379/46656 and 571/192 and for S_HR,₁ (the humans' choice).
 
