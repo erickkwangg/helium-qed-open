@@ -89,6 +89,48 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
   - REPORT.md records both;
   - P-036 is set to `reproduced` if both hold. Otherwise the finding goes in P-036's row and the journal, for the humans.
 
+### Retardation lead (owner decision 2026-12-14, DEVIATIONS.md D-007)
+
+The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) proposes that the anomaly comes from the two-electron retardation (three-body) effect beyond α⁷: the α expansion of that effect may converge poorly for n = 2 states. A frozen-core model of it, exact in α·r₂, leaves −3.43 α⁷m beyond α⁷ for 2³S (anomaly −3.505(384)) and accounts for the 2³S Z-dependence of the all-order data, but predicts a 3³D₁ shift of −0.10 MHz that the measurements disfavour (1.4σ and 2.5σ). The tasks below test that lead, in the review's order. All are **exploratory**: they run before R3 by owner decision and are not part of the registered confirmatory tests. They may compare with the anomaly and with published values. Treat the model as a lead, not a result: report whatever comes out, including that it fails.
+
+### N2 — The α⁷ constant of the two-photon-exchange group at 1/Z¹ `waived`
+- Status: todo
+- Prerequisites: none
+- Notes: proposed by RV1 (FINDINGS.md section 5, N2), described there as cheap and decisive at 1/Z¹.
+- Do: split the 1/Z¹ coefficient of the published α⁷ correction for 2³S (and 2³P₀, 2³P₂ where feasible) into the three groups of the all-order data of YPP22a (arXiv:2206.14161): self-energy, vacuum polarization and two-photon exchange. E_exch belongs to the two-photon-exchange group whole; E_VP to vacuum polarization; E_SE to self-energy; E_L must be split into its one-electron terms (self-energy group) and its cross terms between the electrons (two-photon exchange), using hydrogenic functions only. Reuse H2's machinery (`helium/derivation/c1-coefficient/`) where it applies. Then compare the two-photon-exchange constant T_N for 2³S with 0.50–0.54 (RV1's model) and 0.31–0.33 (polynomial extrapolation of the all-order data), and the vacuum-polarization group with 0.054–0.055, where polynomial extrapolation should simply work. Code and notes in `helium/derivation/n2/`.
+- Done when: T_N and the vacuum-polarization constant for 2³S (and 2³P where feasible) are computed with u and compared with both numbers above; claim at `derived`; journal entry saying which picture the result supports.
+
+### N3 — Blind check of the review's retardation model `waived` `checker`
+- Status: todo
+- Prerequisites: none
+- Notes: proposed by RV1 (N3): the model must be checked blind before anything is built on it. This is a blind `checker` task.
+- Do: from the model statement only, recompute the model's key quantities with your own code.
+  - **You may read:** section 3.1 ("What is modelled") of `reviews/RV1/F_overall/FINDINGS.md`, and only that section; PREREGISTRATION.md; the literature (PYP20 arXiv:2004.12728, YPP18 and the hydrogen dipole-response literature).
+  - **Do not open:** any other part of `reviews/RV1/`, its scripts or outputs, or the notes of N1, N2 or N2b.
+  - Compute: the kernel W (the exact dipole response of the hydrogenic 1s electron), the closed function f, T_ex(s) at s = 0.1, 0.3, 1, 3 and 10, the α⁷ truncation Φ₇(s) and its large-s agreement with T_ex, and the averages of the remainder over hydrogenic 2s, 2p and 3d outer orbitals of charge Z − 1 for Z = 2. Record your numbers in `helium/derivation/n3/results.json` before comparing anything; then a script compares them with the numbers in RV1's `thomson_*_output.txt` files.
+- Done when: every quantity above is recomputed and compared by script, with agreements and disagreements listed; journal entry.
+
+### N5 — How Rydberg-helium theory treats retardation `waived` `planning` `high`
+- Status: todo
+- Prerequisites: none
+- Notes: proposed by RV1 (N5). Literature task; no computation needed beyond checking printed formulas.
+- Do: find how the theory of high-n helium states treats the retarded electron–electron interaction without expanding it in α (for example Au, Feinberg and Sucher; Babb and Spruch; Drake; Kelsey and Spruch for the far zone 11/(4π)). Record whether its near-zone expansion is known to contain half-integer powers or terms like those in RV1's model, and what it predicts for 3D states. Cite arXiv IDs or DOIs with exact equations. Notes in `helium/approaches/N5_retardation_literature.md`.
+- Done when: the note answers both questions with citations, and says what the literature implies for RV1's 3³D₁ tension.
+
+### N1 — The three-body retardation energy without the α expansion `waived`
+- Status: todo
+- Prerequisites: N3
+- Notes: proposed by RV1 (N1), its top-ranked task. Starts only after N3 has checked the model. May span many runs; leave precise notes at the end of each run.
+- Do: derive, in code, the two-photon exchange between a bound core electron and an outer electron with the exact nonrelativistic response of the core and the exact retardation phase: all time orderings, both couplings of the outer electron (seagull and p·A), and the Coulomb–transverse exchange. Check three limits in code: the α⁶ term; the published α⁷ three-body term with −193/165 (X1); the Kelsey–Spruch far zone 11/(4π). Then evaluate with the project's 2³S, 2³P and 3³D wave functions (operators of the form δ³(r₁)g(r₂) need only ψ(0, r₂)). Compare with the anomaly (2³S and 2³P) and with the 3³D₁ level. Start from RV1's `reviews/RV1/F_overall/thomson_model.py`. Code in `helium/derivation/n1/`, notes in `NOTES.md` there.
+- Done when: the three limits pass in code, the remainder beyond α⁷ is computed with u for 2³S, 2³P and 3³D₁, and it is compared with the anomaly and the 3D measurements; claim at `derived`; a blind checker task N1c is added to this file.
+
+### N2b — The complete 1/Z¹ function against the all-order data `waived`
+- Status: todo
+- Prerequisites: N1
+- Notes: proposed by RV1 (N2b).
+- Do: with N1's complete function (all diagrams, exchange included), compute the parameter-free 1/Z¹ remainder for Z = 10–40 and each state (2³S, 2³P₀, 2³P₂), subtract it from the all-order data, and redo R2's fits with R2's code paths. Say whether this turns R2's deviation into agreement and settles the open P-state result of RV1 section 3.5.
+- Done when: R2's analysis is rerun with the remainder subtracted for all three states, with the outcome under R2's own rules; claim at `derived`; journal entry.
+
 ### R3 — W2 lower orders, the competence gate `fable`
 - Status: todo
 - Prerequisites: S4, S8
