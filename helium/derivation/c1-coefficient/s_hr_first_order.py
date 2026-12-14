@@ -2,7 +2,7 @@
 
 S(lambda) = <h' phi| R |h_R(lambda) phi> (Z-scaled, lambda = 1/Z; reading of run 3: both operators act on the
 eigenstate phi). With psi1 = d phi/d lambda (<psi0|psi1> = 0), E1 = <1/r12>_0 and
-dR/dlambda = R (V - E1) R - |psi0><psi1| R - R |psi1><psi0| (derived in NOTES.md section 4d), the first-order
+dR/dlambda = R (V - E1) R - |psi0><psi1| R - R |psi1><psi0| (checked in code: s1_formula_check.py), the first-order
 coefficient is S1 = T1 + T2 + T3 + T4a + T4b + T4c:
   T1  = <h' psi1 | chi_R>                    chi_R = R0 h_R0 psi0   (closed form, s_hr_dl.py)
   T2  = <chi' | h_R0 psi1>                   chi'  = R0 h' psi0     (closed form, s_hr_dl.py)
@@ -16,7 +16,8 @@ the operator form -(1/2)(E0 + 1/r1 + 1/r2)^2 - (1/4) sum_a r_a^-2 d/dr_a + (1/4)
 psi1 comes from pair_function.py (the state's own channel, exact rational Galerkin solve per basis); only that
 channel enters, because chi', chi_R, h' and h_R0 keep each electron's l, and V's channel block is the monopole
 (3S) or monopole and exchange dipole (3P). The orbit-orbit part of T3 vanishes for 3S (the s-s angular
-cancellation, sections 4b and 4c); for 3P it is NOT included yet (flagged in the output).
+cancellation, sections 4b and 4c); for 3P it is not included here (flagged in the output) but computed by
+oo_t3_3p.py and added in c1_71_result.py.
 
 Arithmetic: mpmath at 40 digits. One-electron integrals int r^n ln^k r e^(-g r) in closed form (digamma);
 two-electron integrals int int (...) r<^k/r>^(k+1) by the closed form
