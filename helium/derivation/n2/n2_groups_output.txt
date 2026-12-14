@@ -1,0 +1,57 @@
+N2 step 1: the alpha^7 m formulas split by all-order group and expanded in 1/Z. Exploratory (D-007).
+Bookkeeping exact (SymPy); numbers use H2's inputs and are ESTIMATES with u propagated linearly.
+
+1. YPP23 eq:2-4 (Lz^2, Lz, non-log) minus PYP21's E_SE + E_VP + E_exch + E_rad2 + E_rad3, in YPP23 variables:
+   C40 check: PYP21's E_rad3 bracket = 0.417503770 (YPP23 C40 = 0.417503770)
+   powers of Lz in the difference D: [0] (must be [0]: E_L has no alpha)
+   D - (Z^3/2pi) betaL Q1 = (what PYP21's numerical E_L contains besides YPP23's beta_L term):
+     lnZ^1: (-120*E0**2*Q53*Z + 240*E0*E4 + 6*E0*Q1*Z - 120*E0*Q11*Z**2 - 240*E0*Q12*Z**2 + 240*E0*Q13*Z - 120*E4*Q7 - 30*Q1*Q7*Z - 162*Q1*Z**3 - Q1*Z**3*log(1427247692705959881058285969449495136382746624) - 192*Q10 + 240*Q14*Z**2 - 240*Q15*Z**3 + 120*Q16*Z**2 - 120*Q17*Z + 216*Q18*Z - 60*Q21*Z**2 - 60*Q22*Z**2 - 120*Q24*Z + 60*Q28*Z + 66*Q3*Z**2 + 82*Q3*Z - 33*Q4*Z - 33*Q51*Z + 12*Q62*Z + 36*Q6T - 90*Qt57*Z**2 - 60*S_HR)/(45*pi)
+     lnZ^2: -2*Q1*Z**3/pi
+
+2. Explicit lnZ terms of each group after the substitution (an all-order group must be lnZ-free):
+   SE   : lnZ^1 x [(120*E0**2*Q53*Z - 240*E0*E4 - 6*E0*Q1*Z + 120*E0*Q11*Z**2 + 240*E0*Q12*Z**2 - 240*E0*Q13*Z + 120*E4*Q7 + 30*Q1*Q7*Z + Q1*Z**3*log(1427247692705959881058285969449495136382746624) + 162*Q1*Z**3 + 240*Q10 - 240*Q14*Z**2 + 240*Q15*Z**3 - 120*Q16*Z**2 + 120*Q17*Z - 240*Q18*Z + 60*Q21*Z**2 + 60*Q22*Z**2 + 120*Q24*Z - 60*Q28*Z - 66*Q3*Z**2 + 6*Q3*Z + 33*Q4*Z + 33*Q51*Z - 98*Q6T + 90*Qt57*Z**2 + 60*S_HR)/(45*pi)]
+   SE   : lnZ^2 x [2*Q1*Z**3/pi]
+   VP   : none
+   exch : lnZ^1 x [2*(-24*Q10 + 12*Q18*Z - 44*Q3*Z - 6*Q62*Z + 31*Q6T)/(45*pi)]
+   rad2 : none
+   rad3 : none
+   Reading: VP is lnZ-free by itself (as an all-order group must be). E_exch is not: its lnZ terms must be
+   cancelled by the cross terms of E_L (the N group is E_exch + E_L,cross), and E_SE's by E_L's one-electron
+   terms. The sum of all lnZ terms of D cancels the sum over groups (identity 1).
+   check: lnZ terms of D = - (sum of the groups' lnZ terms): True
+
+3. 2^3S: Z^6 and Z^5 coefficients per group (lnZ -> 0 after the substitution; Lz kept)
+   SE    Z5 Lz^0: +0.229329888 (u 6.1e-06); Z5 Lz^1: -0.420963344 (u 9.5e-06); Z5 Lz^2: +0.067317280 (u 5.1e-08); Z6 Lz^0: -1.305206596 (u 0.0e+00); Z6 Lz^1: +1.960992131 (u 0.0e+00); Z6 Lz^2: -0.358098622 (u 0.0e+00)
+   VP    Z5 Lz^0: +0.057431660 (u 6.6e-07); Z5 Lz^1: +0.008975637 (u 6.8e-09); Z6 Lz^0: -0.214223003 (u 0.0e+00); Z6 Lz^1: -0.047746483 (u 0.0e+00)
+   exch  Z5 Lz^0: +0.221706000 (u 2.7e-12); Z5 Lz^1: -0.070889420 (u 0.0e+00); Z6 Lz^0: +0.000000000 (u 0.0e+00)
+   rad2  Z5 Lz^0: -2.456914965 (u 0.0e+00); Z6 Lz^0: +0.000000000 (u 0.0e+00)
+   rad3  Z5 Lz^0: +0.000000000 (u 0.0e+00); Z6 Lz^0: +0.000000000 (u 0.0e+00)
+   beta_L term at Z^5: (-0.067317280) beta_L0 + (+0.358098622) beta_L1
+   check: sum of the groups' Z^5 Lz coefficients = -0.482877; H2 run 4's c1^(7,1) = -0.482877 (E_L has no Lz, so they must agree)
+
+3. 2^3P centroid: Z^6 and Z^5 coefficients per group (lnZ -> 0 after the substitution; Lz kept)
+   SE    Z5 Lz^0: +0.082224214 (u 8.7e-07); Z5 Lz^1: -0.213509157 (u 4.0e-06); Z5 Lz^2: +0.027359022 (u 2.9e-09); Z6 Lz^0: -1.162394093 (u 0.0e+00); Z6 Lz^1: +1.741176764 (u 0.0e+00); Z6 Lz^2: -0.318309886 (u 0.0e+00)
+   VP    Z5 Lz^0: +0.024142980 (u 7.4e-07); Z5 Lz^1: +0.003647870 (u 3.8e-10); Z6 Lz^0: -0.184862025 (u 0.0e+00); Z6 Lz^1: -0.042441318 (u 0.0e+00)
+   exch  Z5 Lz^0: +0.208233643 (u 6.3e-12); Z5 Lz^1: -0.078770995 (u 0.0e+00); Z6 Lz^0: +0.000000000 (u 0.0e+00)
+   rad2  Z5 Lz^0: -2.183924413 (u 0.0e+00); Z6 Lz^0: +0.000000000 (u 0.0e+00)
+   rad3  Z5 Lz^0: +0.000000000 (u 0.0e+00); Z6 Lz^0: +0.000000000 (u 0.0e+00)
+   beta_L term at Z^5: (-0.027359022) beta_L0 + (+0.318309886) beta_L1
+   check: sum of the groups' Z^5 Lz coefficients = -0.288632; H2 run 4's c1^(7,1) = -0.288632 (E_L has no Lz, so they must agree)
+
+4. 2^3S: the group constants
+   VP: c71_VP = +0.008976 (H1 / RV1 use +0.00898);  T_VP = +0.057432 (u 6.6e-07)
+       all-order VP remainder (RV1 halfpower_by_group_output.txt): +0.0518 at Z = 10, +0.0483 at Z = 40;
+       polynomial intercepts 0.054-0.055 (RV1 FINDINGS 3.5).
+   N, E_exch part: c71 = -0.0708894 (RV1's assumed c71_N = -0.0708894, from H2 run 1);
+       T_N(E_exch) = +0.221706 (u 2.7e-12)
+   N = E_exch + E_L,cross. E_L,cross has no Z^6 term (E_exch starts at Z^5; the N group is order alpha^2),
+   so beta_L0,cross = 0 and T_N = T_N(E_exch) + (Q1_0/2pi) beta_L1,cross with Q1_0/2pi = 0.358098622.
+   Published total T = c1^(7,0) - c1(2loop) = 0.3211(4) - (-2.456915) = 2.7780
+   SE formula part T_SE(E_SE) = +0.229330 (u 6.1e-06)
+   => T_L (all of E_L at Z^5, implied by the published total) = T - T_VP - T_N(E_exch) - T_SE(E_SE) = +2.26955
+   T_N in [0.5, 0.54] (RV1 model + all-order data) needs beta_L1,cross in [+0.7771, +0.8888], i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [+0.2783, +0.3183]
+   T_N in [0.31, 0.33] (polynomial extrapolation) needs beta_L1,cross in [+0.2466, +0.3024], i.e. T_L,cross = (Q1_0/2pi) beta_L1,cross in [+0.0883, +0.1083]
+
+5. Context numbers for NOTES.md section 3 (not results):
+   RV1's frozen-core E_L2 seagull partner (P-037), lnZ dropped: (8/(9 pi)) Q3_0 (ln k0(1S) - ln 2) = 0.2941
+   alpha^5 test: moving a cross part l1x of l1 from SE to N shifts a50(N) by (4/(3 pi)) delta_0 l1x = 0.47746 l1x; H1's 2^3S D5(N) U = 0.002 is reached at l1x = 0.0042

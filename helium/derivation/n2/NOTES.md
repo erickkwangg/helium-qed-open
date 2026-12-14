@@ -1,0 +1,80 @@
+# N2 — the α⁷ constant of the two-photon-exchange group at 1/Z¹
+
+> **Exploratory** (DEVIATIONS.md D-007). Task N2 in [helium/TASKS.md](../../TASKS.md). Lead run 1: 2026-12-14, Claude Opus 5.5 (claude-opus-5-5, max effort), GitHub Actions. The bookkeeping is exact computer algebra (SymPy). The numbers use task H2's inputs (exact, or estimates as labelled there). So every constant below is an **estimate**, with u propagated linearly from H2's stated input uncertainties. Fits to the all-order data are estimates too, with formal errors from H1's per-point uncertainties.
+
+## 1. What is asked, and the answer so far
+
+The all-order data of YPP22a (arXiv:2206.14161) come in three groups: screened self-energy (SE), screened vacuum polarization (VP) and two-photon exchange (N). At 1/Z¹ each group's α⁷ part is mα²(Zα)⁵ [c₇₂ L² + c₇₁ L + T_g], with L = ln(Zα)⁻². The sum T = T_SE + T_VP + T_N is YPP23's c₁⁽⁷'⁰⁾ minus its two-loop part: 0.3211(4) + 2.456 915 = 2.7780 for 2³S.
+
+RV1 (reviews/RV1/F_overall/FINDINGS.md 3.5) found two readings of the all-order data for T_N(2³S):
+- 0.50–0.54 if RV1's retardation model is subtracted;
+- 0.31–0.33 from plain polynomial extrapolation.
+
+The VP group should extrapolate simply; its polynomial intercepts are 0.054–0.055.
+
+**Results of run 1** ([n2_groups.py](n2_groups.py) → [n2_groups_output.txt](n2_groups_output.txt); [n2_vp_data.py](n2_vp_data.py) → [n2_vp_data_output.txt](n2_vp_data_output.txt)):
+
+| 2³S | value | how |
+|---|---|---|
+| c₇₁ of VP | +0.008 976 | E_VP's ln α term; equals H1's VP share |
+| **T_VP** | **+0.057 432** (u 7 × 10⁻⁷) | E_VP of PYP21 at Z⁵ with H2's inputs |
+| c₇₁ of E_exch | −0.070 889 42 | equals the value RV1 assumed (H2 run 1) |
+| **T_N, E_exch part** | **+0.221 706** (u 3 × 10⁻¹²) | E_exch of PYP21 at Z⁵ (ln Z dropped; see section 2) |
+| T_N, E_L cross part | **not computed** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross |
+| T_SE, E_SE formula part | +0.229 330 (u 6 × 10⁻⁶) | E_SE of PYP21 at Z⁵ |
+| T_L (all of E_L at Z⁵) | +2.269 55 | implied by the published total, not computed |
+
+2³P centroid (same scripts): T_VP = +0.024 143, c₇₁,VP = +0.003 648; E_exch part of T_N = +0.208 234, c₇₁ = −0.078 771; coefficient of β_L1,cross 0.318 310.
+
+**So T_N(2³S) = 0.2217 + 0.3581 β_L1,cross.** Which picture the α expansion supports depends on one number not yet computed: the 1/Z¹ coefficient of the cross terms between the electrons in the relativistic Bethe logarithm.
+- RV1's model picture (T_N = 0.50–0.54) needs T_L,cross = +0.28 to +0.32, that is β_L1,cross = +0.78 to +0.89.
+- The polynomial picture (T_N = 0.31–0.33) needs T_L,cross = +0.09 to +0.11, that is β_L1,cross = +0.25 to +0.30.
+
+The two windows are 0.17 apart in T_L,cross. That is far larger than any uncertainty here, so a computation of the cross part to about ±0.05 decides between them.
+
+**VP test (passes once the VP group's own α⁸ logarithm is subtracted).** H1's construction of the group remainders puts all of the α⁸ log c₁⁽⁸'¹⁾ into SE, so the VP remainder still carries the VP share. YPP23 (lines 553–563) gives c₁⁽⁸'¹⁾ = (427/192 − ln 2)δ₁ "from the one-loop self-energy and vacuum-polarization" α(Zα)⁶ ln terms of hydrogen. *Judgment:* 427/192 − ln 2 = 2[(139/128 − ½ ln 2) + 5/192], the hydrogenic A₇₁ of the self-energy and of the vacuum polarization (5π/192). So the VP share is (5/96)δ₁ = −0.011 015 for 2³S. This identification is not a transcription; Karshenboim 1997 and Mohr 1975, cited there, should confirm it. Results:
+- The same rule is exact for H1's α⁶ split: the total c₁⁽⁸'¹⁾ coefficient is half the total a₆₀ coefficient, (427/192 − ln 2) = (139/32 − 2 ln 2 + 5/48)/2, and the VP share used here is half of H1's VP a₆₀ share, (5/96) = (5/48)/2 (SymPy check in n2_vp_data.py). This matches A₇₁ = A₅₀/4 in hydrogen for both loops.
+- With that share subtracted, the polynomial intercepts are +0.056 48(64) (quadratic) and +0.056 46(202) (cubic). They are stable between the two degrees, against our 0.057 43. The differences are 0.000 95 and 0.000 97, that is 1.5 and 0.5 formal errors.
+- With T_VP fixed at our value, the same forms fit with χ² = 4.1/10 and 2.1/9 (H1's linear uncertainties, so χ² only ranks forms).
+- Without the subtraction, the intercepts are 0.0544 and 0.0552 (RV1's numbers). A free x L term instead gives coefficient −0.016(3) to −0.021 and an intercept consistent with ours.
+- Reading (*judgment*): the α expansion's T_VP agrees with the all-order VP data. The polynomial intercept 0.054–0.055 was biased low by the unsubtracted α⁸ log. This checks the bookkeeping of section 2 (formulas, log conventions, ln Z-free operators, H2's inputs) on the one group where nothing else is in question.
+- For 2³P the VP data depend on J (2³P₀ about 0.039, 2³P₂ about 0.013), and PYP21's E_VP is a centroid formula. The J-dependent α⁷ VP terms are not in hand, so no P-state VP test was made.
+
+## 2. The bookkeeping (n2_groups.py)
+
+- **Formulas.** E_SE, E_VP, E_exch, E_rad2 and E_rad3 are C0's transcriptions of PYP21 (helium/checks/c0/formulas.py). Each was checked against the LaTeX by a mechanical second reading (12 of 12 agree). PYP21 writes L = ln(α⁻²/2) and La = ln α⁻², and some operators carry ln Z implicitly.
+- **Variables.** YPP23 (arXiv:2211.17062v1, helike_ma7_4.tex, SHA-256 961cd108…70b4, lines 297–308) defines ln Z-free operators: Q₅₂ = Q̃₅₂ − ln Z·Q₃, Q₅₄ = Q̃₅₄ − ln Z·Q₁₀, Q₅₅ = Q̃₅₅ − (1/3) ln Z·Q₆T, Q₅₇ = Q̃₅₇ + 2Z ln Z·Q₁, Q₅₈ = Q̃₅₈ − ln Z·Q₁₈, Q₆₀ = Q̃₆₀ − ln Z·Q₆T, Q₆₃ = Q̃₆₃ − ln Z·Q₆₂. The script substitutes these, together with L = L_z + 2 ln Z − ln 2 and La = L_z + 2 ln Z, where L_z = ln(Zα)⁻².
+- **Second-order symbols.** The second-order symbols map as C0's reading A has them: S_EX = −(7/(6π)) S_R3 and S_SPIN = 2S_FS.
+- **Identity with YPP23 (exact).** YPP23's eq:2–4 (H2's transcriptions, mechanically checked) minus the five PYP21 groups leaves a difference D. D contains **no L_z**, as it must: in PYP21, E_L is a number without α dependence. D equals (Z³/2π)β_L Q₁ plus explicit ln Z and ln² Z terms. So PYP21's E_L and YPP23's β_L differ only by ln Z terms, and nothing else in the formulas is unaccounted for.
+- **ln Z by group.** An all-order group is a function of Zα alone at fixed 1/Z order, so its α expansion can contain ln Z only inside ln(Zα).
+  - E_VP is ln Z-free by itself.
+  - E_exch is not. Its leftover is (2/(45π)) ln Z·(−44ZQ₃ + 12ZQ₁₈ − 6ZQ₆₂ + 31Q₆T − 24Q₁₀), two-body operators only. The ZQ₃ term is the three-body logarithm (88/45 of PYP20).
+  - E_SE has its own ln Z leftover.
+  - D's ln Z terms are exactly minus the sum of these (checked).
+  - So the N group E_exch + E_L,cross is ln Z-free only if E_L's cross terms carry exactly minus E_exch's ln Z terms. That fixes how E_L's ln Z terms split between the groups. Dropping ln Z in each part after the substitution is therefore an exact split of the ln Z-free sum T_N. This is the convention of the E_exch row above, and β_L,cross must be defined in the same convention (Z-scaled photon energies, as YPP23's β_L).
+- **Checks in the output.**
+  - PYP21's E_rad3 bracket equals YPP23's C₄₀ = 0.417 503 770.
+  - The groups' Z⁵ L_z coefficients add up to H2 run 4's c₁⁽⁷'¹⁾ (−0.482 877 for 2³S, −0.288 632 for the 2³P centroid).
+  - E_exch's L_z coefficient is the −0.070 889 4 that RV1 assumed for c₇₁,N.
+- **No Z⁶ term in the N group.** E_exch has no Z⁶ term; all its operators enter at Z⁵ with leading-order values. The two-photon exchange is order α², so it starts at mα²(Zα)⁵. Hence E_L,cross also starts at Z⁵, β_L0,cross = 0, and T_N = T_N(E_exch) + (Q₁,₀/2π)β_L1,cross. This is a structural argument (*judgment*), not a computation of E_L's cross terms at leading order.
+- **Inputs.** All inputs are H2's, collected by `c1_70_assembly.values()` (exact values, or estimates with u). E_exch at Z⁵ needs only leading-order values: Q₃, Q₆T, Q₁₈, Q₆₂, Q₂₅, Q₆₁, ZQ₅₉, Q₉Q₅₃, Q̃₅₂, Q̃₅₅, Q̃₅₈, Q̃₆₀, Q̃₆₃ and S_R3. Its u (3 × 10⁻¹²) is H2's quadrature floor.
+
+## 3. What remains for N2
+
+1. **The cross part of E_L at 1/Z¹, T_L,cross = (Q₁,₀/2π)β_L1,cross, for 2³S.** This is the only missing number. It is the two-electron (current of electron 1 × current of electron 2) part of the relativistic Bethe logarithm at first order in 1/Z. The 1/Z perturbation theory starts from hydrogenic functions, in YPP23's β_L convention (RBL22, arXiv:2207.04722v1), with the photon energy Z-scaled.
+   - At leading order the cross terms vanish for 1s2s (dipole currents between s states; structural argument above).
+   - At 1/Z¹ they come from one e–e Coulomb interaction: in the wave function, in the energy, or inside the resolvent.
+   - Tools: H2 run 7's tested 1/Z Bethe-log machinery (helium/derivation/c1-coefficient/bethe_log_1z.py and bethe_log_ps.py) does this for the nonrelativistic Bethe log. Restricting its current to p₁ ⊗ p₂ gives the nonrelativistic cross part. The relativistic parts follow RBL22's decomposition (E_L1: H⁽⁴⁾ perturbations; E_L2: current corrections; E_L3: retardation of the dipole approximation).
+   - Its ln Z part is fixed by section 2. It must cancel E_exch's, which is a check on the result.
+2. **A cheaper first test of the group assignment at α⁵.** H1 put all of ℓ₁, the Bethe log's 1/Z coefficient, into SE, and found the 2³S two-photon data at α⁵ agree to +0.0001(20). The assignment used here puts ℓ₁'s cross part into N. Computing that cross part with H2 run 7's code shows whether the α⁵ data accept it. Moving a cross part ℓ₁ₓ from SE to N shifts a₅₀(N) by (4/(3π))δ₀ℓ₁ₓ = 0.477ℓ₁ₓ (δ₀ = 9/8 in H1's normalization), so a cross part above about 0.004 would exceed H1's U of 0.002 (n2_groups_output.txt, section 5). This is a cheap check of the convention before the relativistic work.
+3. **2³P₀ and 2³P₂.** These need the J-dependent α⁷ terms of each group (fine-structure VP and SE; arXiv:1001.5116v2), plus S_FS. This run gives only the centroid's E_exch part and VP.
+
+Context only, not evidence (*judgment*). The largest expected cross piece is the partner of the seagull term in E_L2. In RV1's frozen-core form (claim P-037: (8Z/(9π)) Q₃ ln(Z²k₀/2), 80/88 of the logarithm) it gives (8/(9π))Q₃,₀(ln k₀(1S) − ln 2) = 0.294 with ln k₀(1S) = 2.984 128 556. That lies inside the model window above, as it must, since it is the same model. It is not the α expansion's cross term for overlapping 1s2s electrons, and it has not passed N3's blind check. So it says nothing about which picture is right.
+
+## 4. Files
+
+| File | What |
+|---|---|
+| [n2_groups.py](n2_groups.py), [n2_groups_output.txt](n2_groups_output.txt) | Sections 1–2: identity with YPP23, ln Z by group, group constants for 2³S and the 2³P centroid (about 40 s) |
+| [n2_vp_data.py](n2_vp_data.py), [n2_vp_data_output.txt](n2_vp_data_output.txt) | The all-order VP group against T_VP (seconds); imports H1's h1_analysis.py read-only, as RV1 did |
+| tests/test_n2_groups.py | Identity, ln Z structure, a deliberately wrong substitution that must fail, the 2³S numbers |
