@@ -180,7 +180,7 @@ The Z-dependent part of the large-k constant D of E_L3's cross terms, derived fr
   - RBL22's P_L3 (eq:14) has the same normalisation as YPP18's. RBL22's factor 2 (line 601) concerns P_L2 only. So D₃ needs no conversion, unlike D₂.
   - In E_L3 the photon couples to p_a e^{ik·r_a}. The electron at a vertex is the electron whose momentum appears there. So the vertex label and the momentum label give the same E_L3 cross part: the a ≠ b terms.
 - **Which terms carry Z (checked in code).** H = K + V_N + V_ee, with V_N = −Z/r₁ − Z/r₂. Expanding the three slots gives YPP18's eight terms T₁…T₈.
-  - With V replaced by V_N, every term except the mixed parts of T₂ and T₄ is a commutator of an electron-1 operator with an electron-2 operator, so it vanishes. The code confirms this at a test point: below 10⁻¹⁶⁹, with 40-digit arithmetic.
+  - T₁ and T₃ vanish for any V, because [V, [V, B]] = 0. T₈ has no V. In T₅–T₇, and in the V_N V_N parts of T₂ and T₄, replacing V by V_N leaves a commutator of an electron-1 operator with an electron-2 operator, so they vanish too. The code confirms all of this at a test point: below 10⁻¹⁶⁹, with 40-digit arithmetic.
   - So the Z part of D₃,cross is (3/4)(T₂ + T₄), each with one V_N slot and one V_ee slot.
   - T₂ and T₄ are multiplication operators. T₄ = ∇L·∇R, with L = [A, V] and R = [V, B]; the identity [f, [K, g]] = ∇f·∇g was checked on generic functions.
 - **Contact term.** Only T₄ has one. It comes from ∂∂(Z/r_a) = regular part − (4π/3)Zδ^{ij}δ³(r_a). It gives −(4/45)[4πZδ³(r₁)/r₂ + (1↔2)].

@@ -622,7 +622,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - My first fast version used a SymPy routine (nsimplify) that mangled some exact fractions. All seven check points also had the same electron-1 position. I fixed both before relying on the result. The committed output has exact zeros at seven varied points.
 - Tests: 5 new tests pass (4 min). The full suite ran in two parallel processes, started before my edits:
   - group 1 (test_a1 … test_h2_run7): 227 passed, 6 skipped;
-  - group 2 (test_h3 … test_x1): one failure, test_h4_gauge_operator.py::test_committed_output.
+  - group 2 (test_h3 … test_x1, without the new file): 222 passed, 1 failed (41 min). The failure is test_h4_gauge_operator.py::test_committed_output.
   - I re-ran that script and compared its output with the committed file. Only floating-point round-off residuals differ (values near 10⁻¹⁵, printed to two digits), so the result depends on the machine. This runner has 4 cores; run 2's had 2. No physics line differs, and this run touched no H4 file. I left it alone.
   - *Proposal for the owner:* make that test skip the round-off lines, or compare them against a bound.
   - The ledger test file (test_agent_tools.py) was re-run after the edits to CLAIMS.md, TASKS.md and this journal.
