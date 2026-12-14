@@ -123,8 +123,8 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
 - Notes: proposed by RV1 (N3): the model must be checked blind before anything is built on it. This is a blind `checker` task.
 - Do: from the model statement only, recompute the model's key quantities with your own code.
   - **You may read:** section 3.1 ("What is modelled") of `reviews/RV1/F_overall/FINDINGS.md`, and only that section; PREREGISTRATION.md; the literature (PYP20 arXiv:2004.12728, YPP18 and the hydrogen dipole-response literature).
-  - **Do not open:** any other part of `reviews/RV1/`, its scripts or outputs, or the notes of N1, N2 or N2b.
-  - Compute: the kernel W (the exact dipole response of the hydrogenic 1s electron), the closed function f, T_ex(s) at s = 0.1, 0.3, 1, 3 and 10, the α⁷ truncation Φ₇(s) and its large-s agreement with T_ex, and the averages of the remainder over hydrogenic 2s, 2p and 3d outer orbitals of charge Z − 1 for Z = 2. Record your numbers in `helium/derivation/n3/results.json` before comparing anything; then a script compares them with the numbers in RV1's `thomson_*_output.txt` files.
+  - **Do not open:** any other part of `reviews/RV1/`, its scripts or outputs, the notes of N1, N2 or N2b, or anything under `external-checks/`.
+  - Compute: the kernel W (the exact dipole response of the hydrogenic 1s electron), the closed function f, T_ex(s) at s = 0.1, 0.3, 1, 3 and 10, the α⁷ truncation Φ₇(s) and its small-s agreement with T_ex (Φ₇ is the small-s form; the α expansion is the expansion in s), the large-s (far-zone) series of T_ex, and the averages of the remainder over hydrogenic 2s, 2p and 3d outer orbitals of charge Z − 1 for Z = 2. Record your numbers in `helium/derivation/n3/results.json` before comparing anything; then a script compares them with the numbers in RV1's `thomson_*_output.txt` files.
 - Done when: every quantity above is recomputed and compared by script, with agreements and disagreements listed; journal entry.
 
 ### N5 — How Rydberg-helium theory treats retardation `waived` `planning` `high`
