@@ -1,0 +1,26 @@
+RV1 area A spot checks (exploratory, D-004)
+
+1. e-print hashes: project's pinned SHA-256 (c1_lambda.EPRINT_SHA256) against reviews/RV1/sources.sha256
+   YPP18   970ec38b552e33b1...  same
+   PYP20   e5d6fb59bac8f92b...  same
+   PYP21r  8d76171048e39e2f...  same
+   PYP21   baae273ad400cb3a...  same
+
+2. citations found on their cited lines in the reviewer's copies (spaces ignored)
+   C1 part 1 (c1_lambda.py)     151 of 151 found
+   C1 part 2 (c1_eps.py)        50 of 50 found
+   C4a (c4a_definitions.py)     92 of 92 found
+
+3. He+ (1S) from the printed hydrogenic formulas, Z = 2, in alpha^7 m
+   PYP21 main.tex lines 679-686; the text says beta = +27.25990948 and Lambda -> alpha^2
+   beta = +27.25990948:  E_L(He+) = 325.561497   (Table 5 prints -785.107)
+   beta = -27.25990948:  E_L(He+) = -785.107134   (Table 5 prints -785.107)
+   E_SE(He+) with Lambda = alpha^2: -367.5535118
+   constant of E_SE(He+): -3.664239984   (JCP05's H(1S), as C8 quotes it: -3.66423998)
+   (E_SE + E_L) pi/Z^6 - [-ln^2 + ((28/3) ln 2 - 21/20) ln] with ln = ln (Z alpha)^-2:  A60 = -30.924149464
+   hydrogen theory: A60(1S) = -30.92414946(1), A61 = (28/3) ln 2 - 21/20, A62 = -1 (standard values; C8 cites them)
+   JCP05 beta_1 + beta_2 + beta_3 = -3.26821321 - 40.64702669 + 16.65533043 = -27.25990947
+   => beta must be negative (C0's M1, C8's F1): confirmed.
+   PYP21r main.tex line 2215 (Uehling, n = 1) as printed: -112.69115 ; Wichmann-Kroll (line 2224): 1.1547
+   E_VP(He+) as printed: -111.5364 ;  with a factor 1/pi on the Uehling part: -34.716004   (Table 5 prints -34.716)
+   the log coefficient is then (Z^6/pi)(-2/15), the standard V61 = -2/15: the 1/pi is needed (C0's M2): confirmed.

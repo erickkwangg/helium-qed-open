@@ -1,0 +1,10 @@
+RV1 area B: presence of every transcribed 'printed' value in the LaTeX source (exploratory, D-004)
+records in reference_values.yaml: 408
+  1610.04060v1    20 records: 20 found, 0 not found
+  1704.06902v4    40 records: 40 found, 0 not found
+  1808.00806v3    24 records: 24 found, 0 not found
+  1905.08248v2     4 records: source not on the reviewer's disk, not checked
+  2103.01037v2   226 records: 226 found, 0 not found
+  2207.04722v1     8 records: 8 found, 0 not found
+  2501.02983v1     3 records: 3 found, 0 not found
+  physics/0610122v3  83 records: source not on the reviewer's disk, not checked
