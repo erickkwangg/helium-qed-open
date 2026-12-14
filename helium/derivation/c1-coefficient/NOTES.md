@@ -142,7 +142,7 @@ Conventions (judgments, stated so they can be checked): Q₂₂ is the quadratic
 - The reviewer read Q₂₂ as ∫|∇₁ψ|²/r₁² (as we do) and noted that the radial-only form ∫(∂_r P)² with P = r f gives a different answer, so the reading matters. Its code stayed in its scratch directory and is not in the repository. This is therefore a recorded cross-check, not evidence anyone can rerun.
 
 **Q₂₄ at leading order ([gradient_pair_lo.py](gradient_pair_lo.py), output [gradient_pair_lo_output.txt](gradient_pair_lo_output.txt), about 1 minute).** Q₂₄ = p₁ⁱ(rⁱrʲ + δⁱʲr²)/(r₁r³)p₂ʲ (PYP21 Table 4) has scaling dimension 4, and c₁⁽⁷,¹⁾ needs only its leading value. For a real state, ⟨p₁ⁱKⁱʲp₂ʲ⟩ = ∫(∂₁ᵢψ)Kⁱʲ(∂₂ⱼψ). The script builds this integrand from Cartesian orbitals (M-averaged for 2³P). It is rotationally invariant, so it is evaluated at one configuration and written in r₁, r₂ and r. hydrogenic_lo.triangle_integral then integrates it exactly. Results:
-- 2³S: **Q₂₄,₀ = 0**, exactly. This is structural: for two s electrons the gradients are radial, and the average of r̂₁ⁱKⁱʲr̂₂ʲ over the angle between r₁ and r₂ vanishes at every pair of radii (checked numerically to 10⁻¹⁷ at three radius pairs). A judgment from the formula's form: the same then holds for any kernel of this shape times a function of r₁ and r₂.
+- 2³S: **Q₂₄,₀ = 0**, exactly. This is structural: for two s electrons the gradients are radial, and the average of r̂₁ⁱKⁱʲr̂₂ʲ over the angle between r₁ and r₂ vanishes at every pair of radii (checked numerically to 10⁻¹⁷ at three radius pairs). Since the vanishing happens at fixed radii, it holds for this kernel times any function of r₁ and r₂. In particular the orbit–orbit Breit kernel (δⁱʲr² + rⁱrʲ)/r³ (the same kernel without 1/r₁) then also has zero leading-order expectation value in 2³S; next run's E₄ work should confirm this in code, not assume it.
 - 2³P: **Q₂₄,₀ = (128 ln 2 − 176)/2187 = −0.039 907 252 349**.
 - Checks:
   - Through the same pipeline, ⟨1⟩ = 1, and K = δⁱʲ gives ⟨p₁·p₂⟩ = 0 (2³S) and −512/6561 (2³P). These equal a one-electron route, −(1/3)(∫R₂₁R₁₀′r²dr)² per M state, which tests the gradient and M-average algebra.
@@ -154,7 +154,7 @@ Conventions (judgments, stated so they can be checked): Q₂₂ is the quadratic
 - 2³P centroid: c₁⁽⁷,¹⁾ = −0.289 236 9 (u = 2 × 10⁻⁶) + the same four terms with the 2³P values.
 - Q₂₄,₀ (coefficient 4/(3π)) is included: it adds 0 (2³S) and −0.016 937 2 (2³P). Before it was computed, the 2³P known part was −0.272 299 7.
 
-Here X₀ and X₁ are the leading and first-order coefficients of X in Z-scaled units (X(Z) = Z^k(X₀ + X₁/Z)). The known part is not comparable with Table 2: the missing terms are not small (for example, E₄,₁ is of order 0.1 for such states, judging from the size of the leading E₄ terms; a judgment, not computed). A test checks that with every X₁ set to zero the same code gives run 1's p = 5 sum (−0.103113, −0.144938), so the Z⁵ extraction agrees with c1_parts.py's power counting.
+Here X₀ and X₁ are the leading and first-order coefficients of X in Z-scaled units (X(Z) = Z^k(X₀ + X₁/Z)). The known part is not comparable with Table 2: the missing terms need not be small. Their coefficients are 0.12 to 0.53, and the first-order coefficients computed so far range from 0.09 to 0.82 in size. A test checks that with every X₁ set to zero the same code gives run 1's p = 5 sum (−0.103113, −0.144938), so the Z⁵ extraction agrees with c1_parts.py's power counting.
 
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
