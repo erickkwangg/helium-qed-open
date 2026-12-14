@@ -155,7 +155,7 @@ T_N = 0.2217 + T_L,cross, with T_L,cross = E_L2,B + (the rest).
 - **Size of the rest, by the log constants only** (*judgment*, a heuristic and not a computation):
   - At Z⁵ the computed piece holds 91% of the cross log constant D_cross for the operators of section 4.3. E_L3 must hold the other 9%: D = −0.062, under the vertex label.
   - If E_L3's cross part had the same effective logarithm as E_L2,B (ln k_eff = 2.264), it would add +0.030, so T_N ≈ 0.54.
-  - The other pieces have small or zero log constants for 2³S. E_L1's e–e cross term has only contact- and Q₁₈-type operators, and Q₆T,₀ = 1/162. But a small log constant does not bound a finite part.
+  - The other pieces have small or zero log constants for 2³S. By the argument of section 4.2, E_L1's e–e cross term has only e–e operators in its log constant: contact terms like Q₆T, and Q₁₈-type terms through identities. For 2³S these are small (Q₆T,₀ = 1/162, Q₁₈,₀ = 0.0017); this was not computed term by term. A small log constant does not bound a finite part.
   - So the polynomial window (0.31–0.33) would need the uncomputed pieces to add about −0.19. Nothing in the log constants points to that.
 - *Reading (judgment)*: the cross piece that carries 10/11 of the three-body logarithm is now computed, and it sits where RV1's model put it. Whether the rest is small decides between the two pictures. So far this leans towards RV1's reading, but it is not yet evidence for the model.
 
