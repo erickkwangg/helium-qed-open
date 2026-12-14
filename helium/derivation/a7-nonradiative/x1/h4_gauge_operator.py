@@ -42,9 +42,9 @@ every place where photon 1 is exchanged while the electrons are off shell:
  (c) the Rayleigh-Schroedinger normalization terms need the energy slope:
          d/dE' <phi| W_L + W_S |phi> at E' = E  =  -2 <X(E)>      (Coulomb gauge: 0).
 
-These are the contact terms the crossed and seagull orderings of the two-photon classes must
-cancel (item 4 sums every ordering exactly; their expansion in X1's engine is not done). Items (b)
-and (c) also quantify the caveat of steps 1 and 2 (item 5, added in run 7). In the mixed class the
+These contact terms enter the two-photon classes. Item 4 sums every ordering exactly (only the
+total; which ordering absorbs which term is not shown, and the expansion of the orderings in X1's
+engine is not done), and item 5 shows where the sum sits. Items (b) and (c) also quantify the caveat of steps 1 and 2 (item 5, added in run 7). In the mixed class the
 reducible orderings give -<X W2 + W2 X> + 2<X><W2> (W2: photon 2's exchange operator), a local
 term plus a product of expectation values; the normalization terms give -2<X><W2> (photon 2's
 energy shift <W2> times the slope (c)); so the orderings with a photon in flight add up to the
