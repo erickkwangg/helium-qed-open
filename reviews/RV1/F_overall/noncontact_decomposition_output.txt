@@ -1,0 +1,29 @@
+1. Non-contact parts X_nc = X(He) - X(He+) * 2 Q1 / 32   [alpha^7 m]
+term           2^3S       2^3P
+E_L          +9.853     +8.413
+E_SE         +2.094     +4.146
+E_VP         -0.093     -0.057
+E_rad2       +0.000     -0.000
+E_rad3       +0.000     +0.000
+E_exch      -10.639     -9.950
+rad sum     +11.854    +12.502   (E_L + E_SE + E_VP + E_rad2 + E_rad3, non-contact)
+total        +1.215     +2.552   (all non-contact two-electron parts, incl. E_exch)
+   density ratios 2Q1/32: +1.0370044 +0.9887068
+   check: contact part + non-contact total = He - He+ of Table 5:
+   2^3S: contact -46.516 + non-contact +1.215 = -45.301; Table 5 He - He+ = -45.302
+   2^3P: contact +14.196 + non-contact +2.552 = +16.748; Table 5 He - He+ = +16.745
+
+2. The anomaly against these parts (2^3S gap = -3.505 alpha^7 m, A1):
+   2^3S: E_exch -10.639, radiative non-contact +11.854, net +1.215;  gap/net = -2.88
+   2^3P: E_exch -9.950, radiative non-contact +12.502, net +2.552;  gap/net = -1.37
+
+3. Scale of the logarithm in the three-body term of E_exch (PYP21 lines 244-256):
+   (1/pi)[ -(22/45) ln(alpha^-2/2) + (-772/675 + (22/45) ln 2) ] Z Q3 + (44/45)(1/pi) Z Q52
+   2^3S: log part -13.235, constant -2.382, ln r part +5.058, sum -10.559 alpha^7 m
+        = 2.8937 * [ln(2 alpha) + gamma - 193/165 + <ln r2>], <ln r2> = 1.1708 (r_eff = 3.225 a.u.)
+        radiative non-contact part / unit = +4.097; net / unit = +0.420; gap / unit = -1.211
+        alpha * r_eff = 0.02353; photon energy with k = 1/r_eff: 42.5 a.u. = 21.2 x the He+ 1s binding energy; Coulomb parameter pi Z / sqrt(2 omega) there: 0.68
+   2^3P: log part -12.384, constant -2.229, ln r part +4.677, sum -9.935 alpha^7 m
+        = 2.7076 * [ln(2 alpha) + gamma - 193/165 + <ln r2>], <ln r2> = 1.1503 (r_eff = 3.159 a.u.)
+        radiative non-contact part / unit = +4.617; net / unit = +0.943; gap / unit = -1.294
+        alpha * r_eff = 0.02305; photon energy with k = 1/r_eff: 43.4 a.u. = 21.7 x the He+ 1s binding energy; Coulomb parameter pi Z / sqrt(2 omega) there: 0.67
