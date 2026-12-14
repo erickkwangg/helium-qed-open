@@ -648,7 +648,10 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - An exact test. The piece's log constant must be −1/324 here, all from the contact (δ) term, while the two Breit parts cancel. The sums give exactly that, to 38 digits.
     - That test checks the two halves of the calculation (vertex and perturbed wave function) against each other, and the contact term against H2's independent code.
     - The same formulas, with the ordinary Coulomb repulsion in place of the Breit operators, reproduce run 1's lower-order (α⁵) cross term to 14 digits, and both of its parts. Run 1 had computed it with H2's code, in a different formulation.
-  - For the next run: the self-energy group alone carries E_L's ln²Z term. So the cross parts can have no net ln k/k term at large photon energy. That simplifies the subtractions in the remaining pieces.
+  - For the next run (*judgment*, NOTES.md 6.5): the cross parts should have no k^(−1/2) and no ln k/k terms at large photon energy.
+    - The self-energy group alone carries E_L's ln²Z term.
+    - The 2018 paper derives both kinds of term from one electron scattering off the nucleus, which is a direct term.
+    - So the remaining pieces need only the simple subtractions used here.
   - Housekeeping: claim P-043's table row had unescaped "|" characters that broke its columns; fixed.
   - Nothing in the papers asked me to act outside the rules.
 - Tests: 461 passed, 6 skipped, none failed. The suite ran in two parallel processes, started before my edits:
