@@ -1,0 +1,35 @@
+H2 run 7: fits of YP10's ln(k0/Z^2) for 2^3S (Table tab:bethelog), c0 fixed, against our l1 (D-003)
+mechanical reading of /tmp/run7/src_yp10/helike8.tex: 11 rows; rows differing from the hand transcription: none
+free c1 (Zmin, number of terms n, c1, rms residual):
+  Zmin=2 n=3: c1 = 0.02774430  rms = 3.2e-07
+  Zmin=2 n=4: c1 = 0.02776593  rms = 3.1e-08
+  Zmin=2 n=5: c1 = 0.02775954  rms = 2.3e-09
+  Zmin=2 n=6: c1 = 0.02775804  rms = 1.0e-09
+  Zmin=2 n=7: c1 = 0.02775627  rms = 8.2e-10
+  Zmin=3 n=3: c1 = 0.02775706  rms = 3.6e-08
+  Zmin=3 n=4: c1 = 0.02776189  rms = 6.7e-09
+  Zmin=3 n=5: c1 = 0.02775855  rms = 1.2e-09
+  Zmin=3 n=6: c1 = 0.02775675  rms = 8.5e-10
+  Zmin=3 n=7: c1 = 0.02775781  rms = 8.4e-10
+  Zmin=4 n=3: c1 = 0.02775935  rms = 3.9e-09
+  Zmin=4 n=4: c1 = 0.02776020  rms = 2.4e-09
+  Zmin=4 n=5: c1 = 0.02775752  rms = 9.0e-10
+  Zmin=4 n=6: c1 = 0.02775706  rms = 8.9e-10
+  Zmin=4 n=7: c1 = 0.02777819  rms = 6.8e-10
+spread of the fitted c1: 0.02774430 .. 0.02777819 (median 0.02775804); YP10 prints 0.02775943; ours 0.0277583
+c1 fixed at ours (same fits otherwise): rms residual, and the free fit's for comparison:
+  Zmin=2 n=3: rms fixed 6.0e-07  free 3.2e-07
+  Zmin=2 n=4: rms fixed 1.1e-07  free 3.1e-08
+  Zmin=2 n=5: rms fixed 6.1e-09  free 2.3e-09
+  Zmin=2 n=6: rms fixed 1.1e-09  free 1.0e-09
+  Zmin=2 n=7: rms fixed 1.1e-09  free 8.2e-10
+  Zmin=3 n=3: rms fixed 4.5e-08  free 3.6e-08
+  Zmin=3 n=4: rms fixed 2.5e-08  free 6.7e-09
+  Zmin=3 n=5: rms fixed 1.3e-09  free 1.2e-09
+  Zmin=3 n=6: rms fixed 1.1e-09  free 8.5e-10
+  Zmin=3 n=7: rms fixed 8.4e-10  free 8.4e-10
+  Zmin=4 n=3: rms fixed 1.4e-08  free 3.9e-09
+  Zmin=4 n=4: rms fixed 7.0e-09  free 2.4e-09
+  Zmin=4 n=5: rms fixed 1.1e-09  free 9.0e-10
+  Zmin=4 n=6: rms fixed 9.2e-10  free 8.9e-10
+  Zmin=4 n=7: rms fixed 8.7e-10  free 6.8e-10

@@ -1,0 +1,39 @@
+H2 run 7: nonrelativistic Bethe logarithm from pseudo-states, leading order (exploratory, D-003)
+Basis per channel: r^n e^(-zeta r), zeta = 2^(k/sub), k/sub in [kmin, kmax], plus extras so the sources
+are in the span. Columns: p2err = sum_m w_m - <D|D>; D = sum_m w_m x_m (exact: 2, 1/4, 0); ln k0.
+
+kmin=-5 kmax=16 sub=1 (p-channel size 23; 3 s)
+  1s: p2err  -4.4e-50  D                      2.0  ln k0 2.98406325877
+  2s: p2err  -8.4e-51  D                     0.25  ln k0 2.81166396536
+  2p: p2err  -2.0e-51  D 2.4405618624825368248e-46  ln k0 -0.030250970203
+
+kmin=-5 kmax=16 sub=2 (p-channel size 44; 19 s)
+  1s: p2err  -9.1e-48  D                      2.0  ln k0 2.9841177036
+  2s: p2err   9.2e-49  D                     0.25  ln k0 2.81175904075
+  2p: p2err  -3.6e-49  D -2.1157992458837730796e-49  ln k0 -0.0300167118406
+
+kmin=-5 kmax=16 sub=3 (p-channel size 65; 59 s)
+  1s: p2err   4.8e-45  D                      2.0  ln k0 2.98412056564
+  2s: p2err   4.8e-46  D                     0.25  ln k0 2.81176190299
+  2p: p2err   1.8e-47  D -7.1394320470183690851e-48  ln k0 -0.0300167086302
+
+kmin=-6 kmax=22 sub=2 (p-channel size 58; 41 s)
+  1s: p2err   8.7e-48  D                      2.0  ln k0 2.98412838611
+  2s: p2err   2.6e-49  D                     0.25  ln k0 2.81176972329
+  2p: p2err   1.6e-49  D 1.1839575392049777916e-46  ln k0 -0.0300167114701
+
+kmin=-6 kmax=22 sub=3 (p-channel size 86; 121 s)
+  1s: p2err  -1.2e-44  D                      2.0  ln k0 2.98412843092
+  2s: p2err  -2.0e-45  D                     0.25  ln k0 2.81176976827
+  2p: p2err  -1.6e-46  D -1.6568188983941540047e-46  ln k0 -0.0300167086302
+
+Final values ([-6, 22], sub = 3) with u = |sub 2 -> 3 change| + |range change at sub = 3|:
+  1s: ln k0 = 2.98412843092  (spacing change 4.5e-8, range change 7.9e-6, u = 7.9e-6)
+  2s: ln k0 = 2.81176976827  (spacing change 4.5e-8, range change 7.9e-6, u = 7.9e-6)
+  2p: ln k0 = -0.0300167086302  (spacing change 2.8e-9, range change 3.5e-15, u = 2.8e-9)
+
+Helium-like leading order l0 = ln(k0/Z^2) at Z -> infinity, from these hydrogenic values:
+  2^3S: l0 = (2 ln k0(1s) + ln k0(2s)/4)/(9/4) = 2.964977468 (u = 7.9e-6);  YP10 c_0: 2.96497759
+  2^3P: l0 = ln k0(1s) + ln k0(2p)/8         = 2.980376342 (u = 7.9e-6);  YP10 c_0: 2.98037647
+  1s:   ln k0(1s) = 2.984128431;  YP10 c_0 (1^1S column): 2.98412856
+Targets for the next step (first order in 1/Z; 2^3S in bethe_log_1z.py): YP10 c_1 = {'2^3S': '0.02775943', '2^3P': '0.00962797'}

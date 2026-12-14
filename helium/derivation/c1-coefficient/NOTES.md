@@ -2,7 +2,17 @@
 
 Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under DEVIATIONS.md D-003 (run before the preregistration was posted). Every number here is either exact (SymPy) or labelled as an estimate with how its error was judged. Nothing is certified.
 
-## 0. Status after run 6 (2026-12-14, GitHub Actions, lead)
+## 0. Status after run 7 (2026-12-14, GitHub Actions, lead)
+
+- **Bethe-logarithm machinery built and tested on a published number** (section 4g). It is the warm-up for β_L that section 6 (e) suggested: the 1/Z coefficient of the nonrelativistic Bethe logarithm for 2³S, by first-order perturbation theory on one-electron pseudo-states (the spectral form of the photon-momentum integral).
+  - **ℓ₁(2³S) = 0.027 758 3, u = 2 × 10⁻⁷** (an estimate, from the grid-spacing and basis-range changes). YP10 Table `tab:bethelog` (arXiv:1001.0406v2) prints 0.027 759 43, from fits over Z = 2…12. The difference is 1.1 × 10⁻⁶: agreement to 5 significant digits.
+  - Fits of YP10's own Z = 2…12 values give c₁ from 0.027 744 to 0.027 778, median 0.027 758 0. With c₁ fixed at our value, the fits are as good as with c₁ free. So the published Bethe logarithms agree with our direct value; the small difference is in the printed fitted c₁ (judgment).
+  - Built-in check: the same first-order code with F(x) = x gives D₁ = 2π × (1/Z coefficient of ⟨δ³(r₁) + δ³(r₂)⟩) = −0.422 967 260 35. Run 1's Dalgarno–Lewis value is −0.422 967 260 6: agreement to 2.5 × 10⁻¹⁰.
+  - The first-order formula (Daleckii–Krein) and every angular factor are checked in code (bethe_log_dk_check.py).
+  - A basis lesson: the source functions must lie exactly in the span, or the spectral sums diverge (section 4g).
+- Still missing for an independent c₁⁽⁷,⁰⁾: β_L,₀ and β_L,₁ (the same first-order structure with V → H_Breit, plus the current and retardation parts and RBL22's finite-part convention); for 2³P also ℓ₁ as the next warm-up, S_FS,₁ and the non-log J-dependent terms (section 6).
+
+Status after run 6:
 
 - **S_R3 at leading order**, the tenth and last new Z⁵ value of eq:4 (section 4f): S_R3,₀ = ⟨r⁻³ R₀ h_R⁰⟩₀ = 0.008 606 015 625 (2³S) and 0.011 279 139 914 (2³P). These are estimates (u = 10⁻¹³). The r₁₂ integral is done in closed form by SymPy, then a 2D quadrature runs over (r₁, r₂). The same pipeline reproduces run 5's ⟨1/r³⟩ to 10⁻¹⁶. A second code path converges to these values, to within 3 × 10⁻⁸. A cold review by a helper agent, with its own code and without our numbers, agrees to about 10⁻²² and gave ⟨1/r₁₂³⟩ in closed form (section 4f; scripts in cold_review_run6/).
 - **c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ assembled** from runs 1–6, with the relativistic Bethe logarithm β_L(Z) = β_L,₀ + β_L,₁/Z + … and S_FS kept as symbols (section 4f). For 2³S, S_FS = O(Z⁴), so it does not enter c₀ or c₁ (a judgment from power counting; its key step, that the one-body spin–orbit operator annihilates s waves, is checked in SymPy):
@@ -443,6 +453,54 @@ Inside c₁(2³S), the 21 Z⁵ terms sum to −2.278 083 and the first-order par
   - The check is conditional on the published β_L(Z), which we have not computed. It is also limited to about 10⁻² by the β_L fit. So it is not yet the independent check H2 asks for; that needs our own β_L,₁ (section 6).
   - For R2 and H1: R2's 1/Z¹ deviation for 2³S is D = −0.251 (U = 0.236; claim P-006), about 25 times the u here. So, if the published β_L is right, an error in YPP23's fit of c₁⁽⁷,⁰⁾(2³S) cannot explain it.
 
+## 4g. Run 7: Bethe-logarithm machinery; the 1/Z coefficient of the nonrelativistic Bethe logarithm for 2³S
+
+**Why.** β_L, the relativistic Bethe logarithm, is the last missing input of c₁⁽⁷,⁰⁾(2³S) (section 4f). Computing it needs photon-momentum integrals over resolvents of the full two-electron H, at first order in 1/Z. Section 6 (e) suggested a warm-up that uses exactly that machinery on a simpler quantity with published targets: the nonrelativistic Bethe logarithm ln(k₀/Z²) = ℓ₀ + ℓ₁/Z + …. Targets: YP10 = arXiv:1001.0406v2 (helike8.tex), Table `tab:bethelog` (lines 1220–1262). Its row c₀ comes from hydrogen theory: 2.964 977 59 (2³S), 2.980 376 47 (2³P). Its row c₁ comes from fits of their Z = 2…12 values: 0.027 759 43 (2³S), 0.009 627 97 (2³P). YP10's text (lines 621–636) says these c₁ agree with Drake and Goldman's "up to about 4–5 digits for S states and about 3–4 digits for P states". In the LaTeX the printed numbers carry a stray "x" between digit groups (e.g. `2.984\,1x28\,56`), which is not a digit. Hand transcription; no blind checker yet.
+
+**Method ([bethe_log_ps.py](bethe_log_ps.py), [bethe_log_1z.py](bethe_log_1z.py)).**
+- Spectral form of RBL22 eq:5 (arXiv:2207.04722v1, first line; YP10 eq. `bethe`): ln(k₀/Z²) = N/D, with N = ⟨v|F(H − E)|v⟩, F(x) = x ln(2x), D = ⟨v|(H − E)|v⟩ = 2π⟨δ³(r₁) + δ³(r₂)⟩ and v = (∇₁ + ∇₂)ψ, in Z-scaled atomic units (H = h₁ + h₂ + λ/r₁₂, λ = 1/Z). So ℓ₀ = N₀/D₀ and ℓ₁ = (N₁ − ℓ₀D₁)/D₀.
+- One-electron pseudo-states: Rayleigh–Ritz for h = p²/2 − 1/r in each angular channel, in Slater bases r^n e^(−ζr) with even-tempered ζ = 2^(k/sub), k/sub ∈ [−5, 16]. All integrals are exact (k!/s^(k+1)); mpmath, 50 digits.
+- **A basis lesson, found in this run** (trials not committed; recorded in bethe_log_ps.py's docstring). The source functions, the radial parts of ∇φ, must lie *exactly* in the span. Otherwise the L² projection error spreads over every pseudo-state, up to energies ~ζ_max². Then Σw_m x_m does not converge to ⟨D|h − ε|D⟩ = 2/n³; it grows without bound as the range grows (1s: 2.0 → 2.4 → 122 as ζ_max went 10⁴ → 10⁶ → 10⁸, with functions r e^(−ζr)). The p channel therefore uses r⁰e^(−ζr), because ∇ of an s state is finite at the nucleus. The grid ζ = 2^(k/sub) contains ζ = 1 and 1/2, and r e^(−r/2) is added, so every source (and 1s, 2s, 2p) is in the span. Then Σw_m = ⟨D|D⟩ and Σw_m x_m = 2/n³ hold to 10⁻⁴⁰ for every basis (printed).
+- First order: the Daleckii–Krein formula. With A = H − E = A₀ + λA₁, A₀ diagonal on the pseudo-state products and A₁ = V − E₁: N₁ = 2Σ_n v₁ₙF(xₙ)v₀ₙ + Σ_{n,n′} v₀ₙv₀ₙ′ F[xₙ, xₙ′](A₁)ₙₙ′, with F[x, y] the divided difference. Only states in the support of v₀ enter. The same formula with F(x) = x gives D₁, a check.
+- 2³S (a = 1s, b = 2s): v₀ = Σ_m [c^a_m Φ_{m,b} − c^b_m Φ_{m,a}], where Φ_{m,c} = A[P_m Y₁ ⊗ φ_c] are antisymmetrized products of p-wave pseudo-states and an orbital, and c^c_m = ⟨P_m|R_c′⟩.
+  - The A₁ block is the direct monopole minus (1/3) times the exchange dipole.
+  - The ψ₁ term uses v₁ = −⟨div Φ|ψ₁⟩/√3, with ψ₁ = R₀′(V − E₁)ψ₀, in two channels. The (0,0) channel uses the s-wave reduced Green function at the other orbital's energy (s pseudo-states; the basis contains 1s and 2s exactly). The (1,1)₀ channel uses a double sum over p pseudo-states.
+  - Slater integrals of Slater functions come from exact finite sums (function K; checked against F⁰(1s,1s) = 5/8, E₁ = 137/729 and a direct double integral).
+- Checks in code ([bethe_log_dk_check.py](bethe_log_dk_check.py), output [bethe_log_dk_check_output.txt](bethe_log_dk_check_output.txt)):
+  - The first-order formula agrees with a central finite difference of the exact matrix function to 10⁻²² for random spectra spread over six decades, also with v₀ on a subspace. A deliberately wrong variant (no divided differences) is off by 1.3.
+  - The angular factors (divergence √3(P′ + 2P/r)Y₀₀, the (1,1)₀ coefficient 1, ⟨(1,1)₀|cos θ₁₂|(0,0)⟩ = 1/√3, the exchange factor 1/3, direct monopole only) agree with quadrature on the sphere to 10⁻¹¹ or better.
+  - In bethe_log_1z.py: D₀ = 9/4 exactly; the identity ⟨div Φ_{m,b}|ψ₀⟩ = −√3 c^a_m to 10⁻⁴¹.
+
+**Leading order ([bethe_log_ps_output.txt](bethe_log_ps_output.txt), about 6 minutes).**
+- Hydrogenic ln k₀(nl) converge to the literature values.
+  - The range of ζ, not the spacing, limits the s states, because their high-energy tail goes like x^(−3/2). From k/sub ∈ [−5, 16] to [−6, 22] at sub = 3, ln k₀(1s) moves by 7.9 × 10⁻⁶; from sub = 2 to 3 at [−6, 22], by 4.5 × 10⁻⁸.
+  - Final values ([−6, 22], sub = 3; u is the sum of those two changes, a stated rule): ln k₀(1s) = 2.984 128 43 against 2.984 128 56 (YP10's c₀ for 1¹S). ln k₀(2p) converges fast: −0.030 016 71 against −0.030 016 709 (Drake and Swainson 1990, as quoted in the H2 tests; not a transcribed target).
+- Helium c₀: ℓ₀ = (2 ln k₀(1s) + ln k₀(2s)/4)/(9/4) for 2³S and ln k₀(1s) + ln k₀(2p)/8 for 2³P. This gives 2.964 977 47 and 2.980 376 34 (u = 8 × 10⁻⁶), against YP10's 2.964 977 59 and 2.980 376 47. bethe_log_1z.py at [−6, 28] gives ℓ₀(2³S) = 2.964 977 591 directly.
+- Why 2³P is the hydrogenic combination: the exchange cross terms remove the Pauli-forbidden 1s1s intermediate state and a third of the 2p2p one, and their x ln|2x| contributions cancel exactly (±3/8 with equal weight; derivation in the bethe_log_ps.py comment). That is why YP10's c₀ is the hydrogenic combination.
+
+**First order, 2³S ([bethe_log_1z_output.txt](bethe_log_1z_output.txt)).**
+
+| sub (range [−5, 16] unless stated) | p, s basis | D₁ − 2δ₁ (run 1) | N₁ | ℓ₁ |
+|---|---|---|---|---|
+| 1 | 23, 23 | −2.1 × 10⁻² | −1.767 197 | −0.200 232 |
+| 2 | 44, 44 | 4.5 × 10⁻⁵ | −1.190 475 | 0.028 211 7 |
+| 3 | 65, 65 | −9.9 × 10⁻⁹ | −1.191 629 92 | 0.027 757 86 |
+| 4 | 86, 86 | 2.5 × 10⁻¹⁰ | −1.191 630 36 | 0.027 757 96 |
+| 3, range [−6, 22] | 86, 86 | 2.3 × 10⁻⁸ | −1.191 632 19 | 0.027 758 28 |
+| 3, range [−6, 28] | 104, 104 | 2.0 × 10⁻⁸ | −1.191 632 15 | 0.027 758 33 |
+
+- **D₁ = −0.422 967 260 35** at sub = 4. Run 1's 2δ₁ (Dalgarno–Lewis, a different method) is −0.422 967 260 6 (u = 1.5 × 10⁻⁹). They agree to 2.5 × 10⁻¹⁰. This checks the ψ₁ term and the vertex term together: D₁ uses the same v₁ and A₁ block as N₁, with F(x) = x.
+- **ℓ₁(2³S) = 0.027 758 3, u = 2 × 10⁻⁷** (an estimate). The value is the widest range ([−6, 28], sub = 3; [bethe_log_1z_range_output.txt](bethe_log_1z_range_output.txt), about 4 minutes). u is the sum of the last spacing change (sub 3 → 4 at [−5, 16]: 1.1 × 10⁻⁷) and the last range change ([−6, 22] → [−6, 28]: 4.5 × 10⁻⁸), rounded up; a stated rule.
+- YP10's printed c₁ is 0.027 759 43. The difference, −1.1 × 10⁻⁶, is about 5u, so the printed value is slightly off. **Its own table agrees with our value** ([bethe_log_fit_compare.py](bethe_log_fit_compare.py), output [bethe_log_fit_compare_output.txt](bethe_log_fit_compare_output.txt)):
+  - YP10's column of ln(k₀/Z²) for 2³S, Z = 2…12, was transcribed by hand; a mechanical reading of the LaTeX agrees on all 11 rows (no blind checker yet).
+  - Fits with c₀ fixed, 3 to 7 terms and Z from 2, 3 or 4, give c₁ between 0.027 744 and 0.027 778, median 0.027 758 0. The printed 0.027 759 43 matches the 5-term fit from Z = 2 (0.027 759 54).
+  - With c₁ fixed at our value, the fits with 5 or more terms have the same rms residual as the free fits (about 1 × 10⁻⁹, the table's last digit).
+  - So the published Bethe logarithms are consistent with our direct ℓ₁, and the 1.1 × 10⁻⁶ difference is fit uncertainty in the printed c₁ (judgment). YP10 says its c₁ agree with Drake and Goldman's to "about 4–5 digits" for S states.
+- ℓ₁ converges much faster than ℓ₀ (at [−5, 16], ℓ₀ is still 6 × 10⁻⁶ low at sub = 4, while ℓ₁ moves by 1 × 10⁻⁷). A likely reason (judgment, consistent with the numbers): the slowly converging high-energy tail is set by the density at the nucleus, so its discretisation error in N(λ) is close to e·D(λ) for one constant e. That error then cancels in ℓ₁ = (N₁ − ℓ₀D₁)/D₀.
+- Parts at sub = 4: the ψ₁ term of N₁ is −1.215 642, the vertex term +0.024 011; for D₁, −0.441 257 and +0.018 290.
+
+**What it means (judgment).** The first-order spectral machinery reproduces the 1/Z coefficient of the nonrelativistic Bethe logarithm for 2³S. It matches the published fitted c₁ to 1.1 × 10⁻⁶ and the median of fits of the published table to 3 × 10⁻⁷. That machinery is: pseudo-states, v₀ in antisymmetrized products, the ψ₁ term through R₀′ in two channels, and the Daleckii–Krein vertex term. It is a direct calculation; YP10's value is a fit over Z = 2…12. The relativistic Bethe logarithm's first part, P_L1 (RBL22 eq:12), has the same structure, with V replaced by H_Breit. So this is the tool for β_L,₁. Not done: ℓ₁ for 2³P; anything relativistic.
+
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
 H1 split the all-order data into radiative (R) and two-photon (N) groups, and its c₇₁,N is the ln[(Zα)⁻²] coefficient of the N group. The natural NRQED counterpart of N is PYP21's E_exch (the photon-exchange contribution, PYP20). *That identification is a judgment.* One computed fact bears on it:
@@ -455,6 +513,20 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 - Consequence: the number in section 4 is the two-photon log coefficient only if the all-order N group corresponds to E_exch alone. Whether it does, and where the compensating ln Z terms and with them part of T_N belong, is not settled here. **It is not yet a determination of c₇₁,N**; it is the E_exch share of c₁⁽⁷,¹⁾, exact.
 
 ## 6. Next steps (for the next run)
+
+Status after run 7: the Bethe-logarithm machinery reproduces ℓ₁(2³S) (section 4g). Next, in order:
+- (e1) **ℓ₁ for 2³P** with the same code (target YP10: 0.009 627 97; c₀ 2.980 376 47).
+  - Gradient of 2p: s and d channels, with the source functions of bethe_log_ps.STATES.
+  - v₀ now has exchange cross terms. With 1s's gradient, the intermediate 2p ⊗ 2p appears; with 2p's gradient, 1s ⊗ 1s, which antisymmetrization removes. So the support needs the M-resolved 2p orbital: work in Cartesian components, or in coupled ³S, ³P^e, ³D intermediate symmetries (RBL22 eq. `eq:a:2`).
+  - ψ₁ is needed in the (0,1), (1,0), (1,2) and (2,1) channels, through R₀′ as in 4g.
+  - The degenerate 1s2s ³S intermediate state has x = 0 at leading order and zero weight (⟨2s|∇|2p⟩ = 0). Keep it out of the support, as the 2p state is kept out for 2³S.
+- (e2) **β_L for 2³S**, in RBL22's convention (arXiv:2207.04722v1 eqs. `eq:11`–`eq:17`, regularized operators `eq:r:1`–`eq:r:6`; β_L defined at lines 709–716 with the cutoff m(Zα)²).
+  - P_L1 is the first-order structure of 4g with V → H_Breit (and E₁ → ⟨H_Breit⟩).
+  - P_L2 (current correction δj) and P_L3 (retardation; quadrupole-type operators, ³D intermediate states for 2³S) are new matrix elements.
+  - The finite parts need the photon-momentum cutoff in spectral form: per pseudo-state, ∫₀^K dk k/(x + k) = K − x ln(1 + K/x). The large-k coefficients A, B, C, D (RBL22 eq:15) are subtracted analytically. In the 1/Z expansion, the ln Z, ln²Z terms of β_L's definition must cancel.
+  - First test: β_L,₀ = the hydrogenic ℒ(1s), ℒ(2s) (targets −27.259 909 for 1s; β_L,₀(2³S) = −27.381 138, RBL22 line 733 and Table `tab:S`). Then β_L,₁ against the implied 1.1905(11) (section 4f).
+  - The computing cost is modest: sub = 4 took about 2 minutes for ℓ₁. So no `needs-spark` task is expected, but split the work over runs.
+- (f), (c′), (d) are unchanged (below).
 
 Status after run 6: S_R3,₀ is done, and c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ are assembled with β_L and S_FS as symbols (section 4f). For 2³S, the conditional check with the published β_L(Z) agrees with YPP23 Table 2 (c₀ to 4 × 10⁻⁷; c₁ 0.3210(97) against 0.3211(4)). Next, in order:
 - (e) **β_L ourselves**, the last input of c₁⁽⁷,⁰⁾(2³S). Targets implied by YPP23's c₀ and c₁ (c1_70_assembly_output.txt): β_L,₀ = −27.381 137 (the hydrogenic value is −27.381 138) and β_L,₁ = 1.1905(11).
@@ -524,9 +596,12 @@ Run 3's list, kept for reference (item 1 is done for 2³S):
 | [s_r3_lo.py](s_r3_lo.py), [s_r3_lo_output.txt](s_r3_lo_output.txt), [s_r3_lo_mp_output.txt](s_r3_lo_mp_output.txt) | Run 6: S_R3,₀ (exact r₁₂ integral by SymPy, 2D quadrature; Q₉ pipeline check; the triangle quadrature as a second code path; about 30 s). `--mp 16 24`: route 1 in mpmath at 30 digits (about 4 minutes) |
 | [c1_70_assembly.py](c1_70_assembly.py), [c1_70_assembly_output.txt](c1_70_assembly_output.txt) | Run 6: c₀⁽⁷,⁰⁾ and c₁⁽⁷,⁰⁾ of eq:4 from runs 1–6, with β_L and S_FS as symbols; implied β_L targets for 2³S (about 40 s) |
 | [c1_70_compare.py](c1_70_compare.py), [c1_70_compare_output.txt](c1_70_compare_output.txt) | Run 6: 2³S against YPP23 Table 2, conditional on the published β_L(Z) of arXiv:2207.04722v1 (`--source bethelog_helike3.tex` adds the mechanical reading) |
+| [bethe_log_ps.py](bethe_log_ps.py), [bethe_log_ps_output.txt](bethe_log_ps_output.txt) | Run 7: pseudo-state machinery; hydrogenic ln k₀(1s, 2s, 2p) with sum-rule checks and convergence in the grid spacing; helium c₀ (about 3 minutes) |
+| [bethe_log_1z.py](bethe_log_1z.py), [bethe_log_1z_output.txt](bethe_log_1z_output.txt) | Run 7: ℓ₁ of the nonrelativistic Bethe logarithm for 2³S (first-order spectral formula; D₁ check against run 1; `--subs 1 2 3 4 --range-check`, about 8 minutes on one core) |
+| [bethe_log_dk_check.py](bethe_log_dk_check.py), [bethe_log_dk_check_output.txt](bethe_log_dk_check_output.txt) | Run 7: code checks of the first-order (Daleckii–Krein) formula and of the angular factors (seconds) |
 | [cold_review_run5/](cold_review_run5/) | Run 5: the helper agent's cold-review scripts (copied unchanged; README) and the comparison with our values ([compare_with_lead.py](cold_review_run5/compare_with_lead.py)) |
 | [fs_log_result.py](fs_log_result.py), [fs_log_result_output.txt](fs_log_result_output.txt) | Run 5: assembly; intervals against the table fits; c₁⁽⁷,¹⁾ for 2³P₀ and 2³P₂ against YPP23 Table 2 (reads the committed outputs) |
 | [s1_formula_check.py](s1_formula_check.py), [s1_formula_check_output.txt](s1_formula_check_output.txt) | Run 4: code checks of the S_HR,₁ formula (random matrices) and of χ = R₀Oψ₀ (two-electron equation on the term dicts; about 10 s) |
-| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py), [../../../tests/test_h2_run5.py](../../../tests/test_h2_run5.py), [../../../tests/test_h2_run6.py](../../../tests/test_h2_run6.py) | Tests |
+| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py), [../../../tests/test_h2_run5.py](../../../tests/test_h2_run5.py), [../../../tests/test_h2_run6.py](../../../tests/test_h2_run6.py), [../../../tests/test_h2_run7.py](../../../tests/test_h2_run7.py) | Tests |
 
-The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), PY10 1001.5116v2 (4d453203…8971a4, runs 4–5), PY09 0905.3046 (eadb5de5…d47167b, run 5), RBL22 2207.04722v1 (e-print 49f75019…1d69096, `bethelog_helike3.tex` 324cd37b…beca45, run 6), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).
+The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), YP10 1001.0406v1 (45b3aa18…7365, run 3), PY10 1001.5116v2 (4d453203…8971a4, runs 4–5), PY09 0905.3046 (eadb5de5…d47167b, run 5), RBL22 2207.04722v1 (e-print 49f75019…1d69096, `bethelog_helike3.tex` 324cd37b…beca45, run 6; re-downloaded in run 7, same hash), YP10 1001.0406v2 (e-print 49b846ec…867858b99, `helike8.tex`, run 7), downloaded 2026-12-14 from https://arxiv.org/e-print/ (run 3 re-downloaded and re-hashed YPP23, PYP21 and PYP20; the hashes match).

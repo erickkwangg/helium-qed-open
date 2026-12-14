@@ -1,0 +1,8 @@
+H2 run 7: l1 of the nonrelativistic Bethe logarithm, 2^3S, pseudo-states (exploratory, D-003)
+
+kmin=-6 kmax=28 sub=3: p basis 104, s basis 104 (240 s)
+  E1 = 0.18792866941015089163 (137/729 = 0.18792866941015089163); identity check 1.43e-44
+  D0 = 2.25 (exact 9/4); <P^2>_0 = 1.25; l0 = 2.9649775913
+  D1 = -0.422967240157 (psi1 part -0.44125713499, vertex 0.0182898948331); 2 delta_1 (run 1) = -0.4229672606; difference 2.04e-8
+  N1 = -1.19163215057 (psi1 part -1.2156436092, vertex 0.024011458637); d<P^2>/dlambda = -0.353984724039
+  l1 = 0.0277583281573;  YP10 c_1 = 0.02775943; difference -1.1e-6
