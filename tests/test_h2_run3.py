@@ -106,3 +106,27 @@ def test_c1_first_order_has_only_s_hr_left():
     for sym in ("E4_1", "Q51_1", "Qt57_1"):
         assert f"* {sym}" not in out
     assert out == (H2 / "c1_first_order_output.txt").read_text()
+
+
+def test_s_hr_leading_order_small_basis_and_reading():
+    sh = _load("s_hr_lo")
+    v, m = sh.s0_for_basis("3S", 4, 0)
+    assert m == 16 and abs(float(v) - 3.1943843078) < 1e-9
+    # the other reading (H_R' acting on the intermediate state) gives a different, basis-growing number
+    ch = pf.Channel("3S")
+    B = ch.basis(4, 4, 0)
+    other = [ch.form("op", ch.psi0, b, sh.HP) for b in B]
+    mine = [ch.form("op", b, ch.psi0, sh.HP) for b in B]
+    assert other != mine
+
+
+def test_c0_check_against_ypp23():
+    sh = _load("s_hr_lo")
+    known, coef = sh.c0_known("3S")
+    assert abs(float(known) - 1.142855127) < 1e-8
+    assert sp.simplify(coef - sp.Rational(2, 3) / sp.pi) == 0
+    text = (H2 / "s_hr_lo_output.txt").read_text()
+    got = [float(x) for x in re.findall(r"c/n \+ d/n\^2 model\);.*c0\^\(7,1\) = (-?\d+\.\d+)", text)]
+    assert len(got) == 2
+    assert abs(got[0] - 1.913246) < 1e-3  # 2^3S, YPP23 Table 2
+    assert abs(got[1] - (1.705367 + 2 * 1.695420) / 3) < 1e-3  # 2^3P centroid (judgment, see s_hr_lo.py)
