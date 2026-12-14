@@ -116,7 +116,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     3. **Compare.** Compare T_N with 0.50–0.54 and 0.31–0.33. Then 2³P₀ and 2³P₂ need the J-dependent α⁷ terms per group (arXiv:1001.5116v2) and S_FS. NOTES.md section 3 has the details.
 - Run 2 (exploratory, D-007). NOTES.md section 4; code `n2_cross_logs.py` (exact) and `n2_l2b_cross.py` (estimate); tests `tests/test_n2_cross_logs.py` (4) and `tests/test_n2_l2b_cross.py` (2).
   - **Convention, from PYP21's text.** PYP21 (lines 221–223) defines E_exch by excluding "all diagrams with photons emitted and absorbed by the same electron". So E_L is split by the electrons that emit and absorb the soft photon (the "vertex label"). Electron a's current is i[H, r_a] = −½p_a p_a² − ½O_ab p_b (RBL22 eq:10). The two-body current paired with p_b is therefore cross, although both momenta act on electron b. This settles run 1's open question about that term, subject to the test below.
-  - **Log constants of the cross terms (exact).** E_L1's cross part and E_L2's one-body-current cross part contain no Z-dependent operator. The two-body current gives D_2b,cross = −ZQ₆₂ − (4/3)ZQ₃ − 2Q₁₀. Its Z part is exactly twice YPP18's D_2b^L (lines 808–812): all of it is cross.
+  - **Log constants of the cross terms (exact).** E_L1's cross part and E_L2's one-body-current cross part contain no Z-dependent operator in raw commutator form. The two-body current gives D_2b,cross = −ZQ₆₂ − (4/3)ZQ₃ − 2Q₁₀. Its Z part is exactly twice YPP18's D_2b^L (lines 808–812): all of it is cross.
   - **The test (exact pattern plus a judgment).** For ZQ₃, Q₁₀, ZQ₁₈ and ZQ₆₂, E_exch's implicit ln Z is exactly twice its log coefficient c_L. These are logs cut off at k ~ 1/(αr). So D_cross = 3πc_L, which is exactly what cancels E_exch's ln Z leftover.
     - Hence the two-body current carries 10/11 of the three-body log (RV1's 80/88, derived here).
     - E_L3's cross constant must then be −(2/15)ZQ₃ + (4/5)ZQ₆₂ + (2/5)ZQ₁₈ under the vertex label, or −(22/15)ZQ₃ − (1/5)ZQ₆₂ + (2/5)ZQ₁₈ under the alternative.
@@ -124,7 +124,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - Only the ZQ₃ part is a firm test. The ZQ₆₂ and ZQ₁₈ targets assume that E_L1's and the one-body current's cross parts add none of those operators after reduction to PYP21's basis. Their raw forms have no Z, but eigenstate identities can create ZQ₁₈-type terms.
   - **Largest cross piece (estimate).** The two-body-current cross term of E_L2 at leading order, for 2³S: **E_L2,B = +0.289 268 (u 8 × 10⁻⁶)** in units of mα²(Zα)⁵.
     - Method: a one-electron problem with the longitudinal averaged Breit tensor W = 2Φ − Ψ″, summed over H2 run 7's p-channel pseudo-states.
-    - Check: the sum rule reproduces the exact D_2b,cross = −0.602 162 to 6 × 10⁻⁸.
+    - Check: the sum rule reproduces the exact D_2b,cross = −0.602 162 to 5 × 10⁻⁸ (exponent spacing 2^(1/3)) and 1 × 10⁻¹⁰ (2^(1/4)).
     - RV1's frozen-core estimate of this piece was 0.294.
     - With this piece alone, T_N = 0.2217 + 0.2893 = 0.511, inside RV1's model window (0.50–0.54).
   - **T_N is still not decided.** Not computed:
