@@ -1,0 +1,14 @@
+H2 run 5: T3 of E7log's second-order term (two-body H_fs^(4) at leading order) by quadrature. ESTIMATE; D-003.
+  spin algebra in the triplet (SS identity, sigma_a -> S): largest deviation 1.3e-15
+  J = 0: <L.S> = -2.000000, <sum_ij T^ij {S^i,S^j}/2> = +1.666667
+  J = 1: <L.S> = -1.000000, <sum_ij T^ij {S^i,S^j}/2> = -0.833333
+  J = 2: <L.S> = +1.000000, <sum_ij T^ij {S^i,S^j}/2> = +0.166667
+  integrands built [2 s]; sum_ij Tr(T^ij T^ij) = 5
+  nodes 16: sum_a <psi0,a|psi0,a> = 1894.9640450092 (exact 3 x 64 pi^2 = 1894.9640450092); kappa_SOO = 0.0042223537; tau = 0.0021915134  [4 s]
+  nodes 24: sum_a <psi0,a|psi0,a> = 1894.9640450092 (exact 3 x 64 pi^2 = 1894.9640450092); kappa_SOO = 0.0042225714; tau = 0.0021916166  [9 s]
+  nodes 32: sum_a <psi0,a|psi0,a> = 1894.9640450092 (exact 3 x 64 pi^2 = 1894.9640450092); kappa_SOO = 0.0042226100; tau = 0.0021916350  [16 s]
+  kappa_SOO = 0.004222610 (u = 3.9e-08); tau = 0.002191635 (u = 1.8e-08); ESTIMATES (difference of node counts)
+  T3(P_0) = kappa_SOO <L.S> - (3/2) tau <T.SS> = -0.013924307
+  T3(P_1) = kappa_SOO <L.S> - (3/2) tau <T.SS> = -0.001483066
+  T3(P_2) = kappa_SOO <L.S> - (3/2) tau <T.SS> = +0.003674701
+  RESULT kappa_SOO 0.004222609993 3.856e-08 tau 0.002191634959 1.840e-08

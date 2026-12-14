@@ -1,0 +1,16 @@
+H2 run 5: J-dependent log terms (eq. E7log) at first order in 1/Z, assembled. Exploratory (D-003); ESTIMATES.
+  P_0: c0 = +0.0066315; c1 = known -0.019882573 + (8/3)[kappa_1 <L.S> -0.008523195 + T3 -0.013924308] = -0.0797426 (u = 2.1e-06)
+  P_1: c0 = +0.0033157; c1 = known -0.013502624 + (8/3)[kappa_1 <L.S> -0.004261598 + T3 -0.001483067] = -0.0288217 (u = 1.1e-06)
+  P_2: c0 = -0.0033157; c1 = known +0.011439505 + (8/3)[kappa_1 <L.S> +0.004261598 + T3 +0.003674700] = +0.0326030 (u = 1.0e-06)
+  J-centroid of c1: -0.0003548 (the J-independent part of the (sigma1.grad)(sigma2.grad) delta term); of c0: +1.1e-08
+
+(i) intervals (J, J') = E(P_J) - E(P_J'), 1/Z coefficient: ours against fits of Table tab:E7
+  (0,1): ours -0.050921 (u = 3.2e-06); fits K = 4, 5, 6: -0.050854, -0.050884, -0.050941 (spread 8.7e-05); ours - K=6 fit +2.0e-05
+  (0,2): ours -0.112346 (u = 3.1e-06); fits K = 4, 5, 6: -0.112222, -0.112270, -0.112370 (spread 1.5e-04); ours - K=6 fit +2.4e-05
+
+(ii) c^(7,1) for 2^3P_0 and 2^3P_2 = our centroid + our fine-structure offset; YPP23 Table 2 (checked CSV)
+  P_0: c1^(7,1) = -0.288632 -0.0793878 = -0.368020 (u = 8.2e-06); Table 2 -0.36803(5); difference +1.0e-05 (0.18 combined u)
+        c0^(7,1) = 1.6987354 +0.0066315 = 1.7053669; Table 2 1.705367; difference -1.1e-07
+  P_2: c1^(7,1) = -0.288632 +0.0329577 = -0.255674 (u = 6.0e-06); Table 2 -0.25568(5); difference +5.7e-06 (0.10 combined u)
+        c0^(7,1) = 1.6987354 -0.0033157 = 1.6954197; Table 2 1.695420; difference -3.1e-07
+  Our 2^3P_0 and 2^3P_2 values now use no published fine-structure number (the run 4 route borrowed them).

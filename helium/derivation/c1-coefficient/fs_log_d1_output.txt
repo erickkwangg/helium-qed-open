@@ -1,0 +1,25 @@
+H2 run 5: S_D,1 of eq. E7log's second-order term, one-body spin-orbit part, 1s2p 3P (M_L = 1, z-component).
+Exploratory (D-003). Per unit <L.S>_J; Z-scaled.
+
+1. Closed-form pieces
+  w_SO (2p, (1/4) r^-3): (-1/4) r^0 e^(-1/2 r) + (-31/144 + EulerGamma/12) r^1 e^(-1/2 r) + (1/48) r^2 e^(-1/2 r) + (1/12) r^1 ln^1 r e^(-1/2 r)
+     <(1/4) r^-3>_2p = 1/96 (expected 1/96)
+  w_delta (1s, delta^3): (-1/(2*pi)) r^-1 e^(-1 r) + ((-5 + 2*EulerGamma + log(4))/(2*pi)) r^0 e^(-1 r) + (1/pi) r^1 e^(-1 r) + (1/pi) r^0 ln^1 r e^(-1 r)
+     <delta^3>_1s = 1/pi (expected 1/pi)
+  N0 = 6.0, E1 = 0.225727785398567 (1481/6561 = 0.225727785398567)
+  <B>_0 = 0.318309886183791 (1/pi = 0.318309886183791), <A0>_0 = 0.0104166666666667 (1/96)
+  <psi0|chi_A>, <psi0|chi_B> = -1.64e-32, 0.0 (must be 0)
+  S_D,0 = <B psi0|chi_A> = -5.23e-33 (must be 0: leading coefficient of term D vanishes)
+  T4a = 0.00179931825565268 (closed form)
+  basis (8, 8, 4) (80 functions): T1 0.0313348949259, T2 0.0010465164725, T4b -0.0296194296848, T4c -0.000300248107719; kappa_1 = 0.00426105186153
+  basis (12, 12, 6) (180 functions): T1 0.0313360980117, T2 0.00104552995105, T4b -0.029619430722, T4c -0.000300248100876; kappa_1 = 0.00426126739553
+  basis (16, 16, 8) (320 functions): T1 0.0313365335553, T2 0.00104536966846, T4b -0.0296194307534, T4c -0.000300248099738; kappa_1 = 0.00426154262623
+  basis (20, 20, 10) (500 functions): T1 0.0313366475135, T2 0.00104531059582, T4b -0.0296194307544, T4c -0.000300248099699; kappa_1 = 0.00426159751094
+
+2. kappa_1 (one-body part of S_D,1 per unit <L.S>_J) = 0.004261597511 (u = 3.3e-7; estimate)
+   contribution (8/3) kappa_1 <L.S>_J to the Z^5 coefficient of E7_log/[Z^6 ln]:
+     P_0: -0.02272852006
+     P_1: -0.01136426003
+     P_2: 0.01136426003
+   intervals: (0,1) -0.01136426003, (0,2) -0.03409278009
+   Not included: T3, the two-body part of H_fs^(4) (spin-other-orbit and spin-spin) at leading order.

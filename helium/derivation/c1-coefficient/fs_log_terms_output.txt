@@ -1,0 +1,34 @@
+H2 run 5: J-dependent ln[(Z alpha)^-2] terms of arXiv:1001.5116v2 eq. E7log for 1s2p 3P_J. Exploratory (D-003).
+Per level J, in units m alpha^7 Z^k ln[(Z alpha)^-2]; Z-scaled; <L.S>_J = -2, -1, 1 for J = 0, 1, 2.
+  J = 0 (M_J = 0 agree): <Psi|Psi> = 1; A0 = 1/(32*pi); Q51_0 = 1/16; B0 = -37/(972*pi); C0 = 1/(81*pi)
+  J = 1 (M_J = -1, 0, 1 agree): <Psi|Psi> = 1; A0 = 1/(64*pi); Q51_0 = 1/16; B0 = 25/(972*pi); C0 = 1/(162*pi)
+  J = 2 (M_J = -2, -1, 0, 1, 2 agree): <Psi|Psi> = 1; A0 = -1/(64*pi); Q51_0 = 1/16; B0 = 1/(4860*pi); C0 = -1/(162*pi)
+
+1. Checks of the leading-order building blocks
+  A0 = -(Q51_0/(4 pi)) <L.S>_J for every J: True; Q51_0 = 1/16 (run 3: 1/16)
+  J-centroid (sum (2J+1) X_J / 9): A0 0, B0 13/(2916*pi), C0 0
+  D0 = 0: R0 [delta^3(r1) + delta^3(r2)] psi0 = A[w(1) 2p(2)] with w the s-wave DL function, orthogonal to 1s;
+     the one-body spin-orbit operator gives zero on s waves and <1s|SO|2p> = 0, so every term of
+     <SO psi0 | A[w 2p]> carries <1s|w> = 0 or a vanishing angular factor (s_hr_dl.solve_dl imposes <1s|w> = 0).
+
+2. Leading order (Z^6 coefficient): (2/3) A0 per level; intervals (J, J') = E(P_J) - E(P_J')
+  P_0: (2/3) A0 = 1/(48*pi) = 0.0066315
+  P_1: (2/3) A0 = 1/(96*pi) = 0.0033157
+  P_2: (2/3) A0 = -1/(96*pi) = -0.0033157
+  (0,1): 1/(96*pi) = 0.0033157; Table tab:E7 exact Z -> inf: 0.003316 (difference -2.7e-07, printed to 6 decimals)
+  (0,2): 1/(32*pi) = 0.0099472; Table tab:E7 exact Z -> inf: 0.009947 (difference +1.8e-07, printed to 6 decimals)
+  (a sum over both electrons in the first term would give twice these values)
+
+3. First order (Z^5 coefficient): (2/3) A1 - (1/4) B0 - (3/2) C0 + (8/3) D1 per level
+  A1 = -(Q51_1/(4 pi)) <L.S>_J with Q51_1 = -0.1603826670 (u = 2e-07; q51_first_order_output.txt)
+  P_0: (2/3)A1 = -0.017017129, -(1/4)B0 = +0.003029184, -(3/2)C0 = -0.005894628; sum = -0.019882573 + (8/3) D1(J)
+  P_1: (2/3)A1 = -0.008508565, -(1/4)B0 = -0.002046746, -(3/2)C0 = -0.002947314; sum = -0.013502624 + (8/3) D1(J)
+  P_2: (2/3)A1 = +0.008508565, -(1/4)B0 = -0.000016374, -(3/2)C0 = +0.002947314; sum = +0.011439505 + (8/3) D1(J)
+  intervals, known part (D1 missing):
+    (0,1): -0.0063799 + (8/3)[D1(0) - D1(1)]
+    (0,2): -0.0313221 + (8/3)[D1(0) - D1(2)]
+  TARGET (not a result): the 1/Z coefficient a1 of a fit of Table tab:E7 (a0 fixed to the exact value), and
+  the D1 interval it implies; fs_log_compare.py prints the same fits
+    K = 4: a1(01) = -0.050854, a1(02) = -0.112222; implied D1(0) - D1(1) = -0.016678, D1(0) - D1(2) = -0.030337
+    K = 5: a1(01) = -0.050884, a1(02) = -0.112270; implied D1(0) - D1(1) = -0.016689, D1(0) - D1(2) = -0.030356
+    K = 6: a1(01) = -0.050941, a1(02) = -0.112370; implied D1(0) - D1(1) = -0.016710, D1(0) - D1(2) = -0.030393
