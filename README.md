@@ -8,7 +8,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 
 | Item | State |
 |---|---|
-| Preregistration | Draft v0.2, not yet posted |
+| Preregistration | v1.0, being registered on OSF (2026-12-14); DOI pending |
 | Helium | Setup phase, worked by an agent that GitHub Actions starts every 4 hours ([Agent runs](#agent-runs)). Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
 | Expert collaborator | Not yet recruited (required before month-2 spending) |
 | AKLT | Withdrawn |
@@ -60,7 +60,7 @@ Code: MIT ([LICENSE](LICENSE)). Data, text and figures: CC BY 4.0 ([LICENSE-DATA
 
 ## Before going public
 
-- [ ] Fill in names, affiliations and ORCIDs in PREREGISTRATION.md, CITATION.cff and LICENSE
+- [x] Fill in names, affiliations and ORCIDs in PREREGISTRATION.md, CITATION.cff and LICENSE
 - [x] Create the GitHub repository (private for now: github.com/erickkwangg/helium-qed-open)
 - [ ] Recruit the precision-QED expert collaborator
 - [ ] Check that no transcript in `runs/transcripts/` contains a secret

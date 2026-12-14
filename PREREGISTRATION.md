@@ -1,18 +1,18 @@
-# Preregistration (draft v0.3)
+# Preregistration (v1.0, registered version)
 
-**Status:** draft, not yet registered. Some work this plan once reserved for after registration has already been done and its results seen; section 0 lists it. After registration, every change goes in [DEVIATIONS.md](DEVIATIONS.md) before it takes effect.
+**Status:** v1.0, the version submitted to OSF Registries on 2026-12-14; the DOI is recorded in README.md once issued. Some work this plan once reserved for after registration had already been done and its results seen; section 0 lists it. After registration, every change goes in [DEVIATIONS.md](DEVIATIONS.md) before it takes effect.
 
 **Draft history**
 
 - v0.1 (2026-12-11): two projects, helium and the spin-2 AKLT square-lattice gap.
 - v0.2 (2026-12-11): the AKLT target is withdrawn after a claimed proof was posted on 18 November 2026 (section 1). Helium is now the single project. The all-order cross-check moves first, the mα⁷ work is split into separate workstreams, an expert must be recruited before major spending, and uncertainties are defined explicitly.
-- v0.3 (2026-12-14): written after exploratory work under deviations D-001 to D-004. New section 0 discloses everything done and seen before registration. H-B is no longer a preregistered test (its result is known). The question about the 2022 inconsistency becomes exploratory. H1 is restricted to comparisons not yet seen at registration. The order of W3 to W5 is fixed here instead of by H-B's ranking. Section 5 describes how agents actually run. The decision rules of section 2 are unchanged.
+- v0.3 and v1.0 (2026-12-14): v0.3 written after exploratory work under deviations D-001 to D-004. New section 0 discloses everything done and seen before registration. H-B is no longer a preregistered test (its result is known). The question about the 2022 inconsistency becomes exploratory. H1 is restricted to comparisons not yet seen at registration. The order of W3 to W5 is fixed here instead of by H-B's ranking. Section 5 describes how agents actually run. The decision rules of section 2 are unchanged. v1.0 adds the principal investigator's details and is the registered text.
 
 ## 0. Work done before registration (read first)
 
 This plan was first drafted on 2026-12-11, before any result existed. Before it was registered, the owner approved four deviations ([DEVIATIONS.md](DEVIATIONS.md), D-001 to D-004). They let agents run some work early, as **exploratory** work: R2 and X1 (D-001), R2's blind check (D-002), a hunt for the cause of the anomaly (D-003), and H5 plus an independent review (D-004). The authors have seen all of these results. None of them is a preregistered test, and none will be reported as one.
 
-**What counts as seen.** The registration records a git commit hash of this repository. Every comparison between our own computation and a published value that appears in `CLAIMS.md` or `helium/TASKS.md` at that commit counts as seen, including work still in progress then. The summary below is as of 2026-12-14 and will be refreshed to that commit.
+**What counts as seen.** The registration records a git commit hash of this repository. Every comparison between our own computation and a published value that appears in `CLAIMS.md` or `helium/TASKS.md` at that commit counts as seen, including work still in progress then. The summary below is as of 2026-12-14; where it and `CLAIMS.md` at the registration commit differ, the ledger is the complete list.
 
 | Area | Seen before registration (all exploratory) | Effect on this plan |
 |---|---|---|
@@ -35,7 +35,7 @@ Verification-first computational physics with AI agents: an independent, machine
 
 | Role | Name |
 |---|---|
-| Principal investigator, responsible author | [NAME, AFFILIATION, ORCID] |
+| Principal investigator, responsible author | Eric Wang, independent researcher, ORCID [0009-0008-5174-2166](https://orcid.org/0009-0008-5174-2166) |
 | Expert collaborator (precision QED) | [TBD, required before month-2 spending; see section 4] |
 
 AI systems are tools, not authors. See [POLICIES.md](POLICIES.md).
