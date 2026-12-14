@@ -14,8 +14,8 @@ What this script does:
      the Q~ are ln Z-free; beta_L ~ Z^0; E_sec's three parts as stated below), so every monomial of E^(7,0) scales as
      Z^p. p = 6 terms need first-order 1/Z corrections for c1^(7,0); p = 5 terms need leading-order values only;
      p <= 4 terms do not enter c1.
-Second-order symbols: S_HR = <H_R' R H_R> (as in eq:3; runs 3-4), S_FS = <H_fs^(5) R H_fs^(4)> (spin-dependent;
-scales as Z^6), S_R3 = <r^-3 R H_R> (Z^3 Z^4 Z^-2 = Z^5).
+Second-order symbols: S_HR = <H_R' R H_R> (as in eq:3; runs 3-4), S_FS = <H_fs^(5) R H_fs^(4)> (spin-dependent; generic
+power Z^6, an upper bound: for 2^3S the one-body spin-orbit part vanishes on 1s2s), S_R3 = <r^-3 R H_R> (Z^5).
 Nothing here is a numerical result; the output is a map of what c1^(7,0) needs.
 """
 
