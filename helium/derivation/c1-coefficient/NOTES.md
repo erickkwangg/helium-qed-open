@@ -7,6 +7,7 @@ Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under
 - **c₁⁽⁷,¹⁾ for 2³S is complete and agrees with YPP23 Table 2**: −0.482 877 (u = 9.4 × 10⁻⁶; an estimate) against −0.482 89(4), a difference of 1.3 × 10⁻⁵ (section 4d).
 - The last piece, S_HR,₁, uses closed-form one-electron Dalgarno–Lewis functions, so no resolvent is expanded in a basis. The leading value S_HR,₀ is now exact: 169379/46656 (2³S) and 571/192 (2³P centroid). It reproduces Table 2's analytic c₀⁽⁷,¹⁾ to all printed digits in both states, which replaces run 3's extrapolation.
 - 2³P centroid: c₁⁽⁷,¹⁾ = −0.288 632 (u = 4 × 10⁻⁶), complete; the orbit–orbit part of S_HR,₁ is by quadrature. Table 2 prints only 2³P₀ and 2³P₂. Adding the published J-dependent log terms (arXiv:1001.5116v2, Table `tab:E7`, 1/Z coefficient by a fit) gives −0.367 9…−0.368 0 and −0.255 67…−0.255 71, against −0.368 03(5) and −0.255 68(5): consistent at about 10⁻⁴, conditional on that published input (section 4d). Computing the J-dependent terms ourselves is next (section 6).
+- A cold review by a helper agent, with its own code and method and without our numbers, reproduced S_HR,₀ exactly and S_HR,₁ for 2³S and the 2³P centroid within our uncertainties. That included the orbit–orbit part, which it did semi-analytically. It was not a blind `checker` task (section 4d).
 
 Status after run 3:
 
