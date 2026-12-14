@@ -34,7 +34,7 @@ how their findings reached this file.
    the expansion parameter of this effect is of order one there.
 5. **A model of that effect, kept exact in α·r₂, gives a remainder beyond α⁷ of −3.43 α⁷m for
    2³S** (−0.47 MHz; with a real wave function and no adjustable number). The anomaly is
-   −3.505(384) α⁷m. For 2³P the model gives −3.1 to −3.2 (anomaly about −3.3 to −3.65). The same
+   −3.505(384) α⁷m. For 2³P the model gives −3.1 to −3.2 (anomaly −3.25 to −3.65). The same
    model, with no free number, accounts for the whole Z-dependence of the published all-order
    two-photon-exchange data for 2³S between Z = 10 and 40.
 6. **The model is a lead, not a result.** It is one mechanism in a frozen-core picture. It has
@@ -66,7 +66,7 @@ for this effect.**
 - How checked: `F_overall/noncontact_decomposition.py` (the two large terms cancel to 10%:
   −10.639 + 9.853 for 2³S); `F_overall/thomson_model.py` and `thomson_remainder.py` (the
   mechanism exact in α·r₂: at the helium distance the α⁷ truncation is near zero and the exact
-  value is −5 in units of the logarithm's coefficient); `thomson_real_wavefunction.py`
+  value is −1.2 times the coefficient of the logarithm); `thomson_real_wavefunction.py`
   (−3.43 α⁷m for 2³S); `thomson_group_N.py` (all-order data). Details in section 4.
 - What it changes: the ranking of next tasks (section 6), and the reading of every "the formula
   is right" result: such results do not shorten the list of suspects by much.
@@ -132,12 +132,14 @@ H1's "disagree under ALT" should be dropped.**
   logarithm for 2³S, three times E_exch's; a 9% error there equals the anomaly
   (`D_exch_derivation/rv1d_sizes_output.txt`).
 - Why the risk is smaller than that: the lead's frozen-core test
-  (`F_overall/frozen_core_test.py`, run 1) shows that the printed Q₃ coefficients of E_SE and
-  E_VP are tied to the other coefficients by an identity in Z that the printed formulas satisfy
-  exactly: a distant outer electron shifts the core's potential by a constant, and the printed
-  E_SE and E_VP do not respond to it. Changing any one of the Q₃ coefficients alone breaks the
-  identity (the output lists eight cases). The coefficients they are tied to are fixed by the
-  hydrogen limit, which C0 and C8 confirm.
+  (`F_overall/frozen_core_test.py`, run 1). A distant outer electron shifts the core's potential
+  by a constant, so a radiative correction of the core must not respond to it. The printed E_SE
+  and E_VP satisfy this exactly: with a 1s core and an outer electron in a distant orbit, the
+  1/n² part of each vanishes identically in Z. Changing any one Q₃ coefficient alone breaks it
+  (the output lists eight cases) and would give a distant electron a spurious long-range
+  energy, which is the kind of error the anomaly would need. The core coefficients in that
+  identity are fixed by the hydrogen limit, which C0 and C8 confirm. What the test cannot see
+  is an error that vanishes for a distant electron.
 - What it changes: X1's entry should say what was left out. A separate derivation of those
   counterparts is low priority.
 
@@ -319,7 +321,7 @@ all-order data and nowhere else. At 1/Z¹ the model has no free number.
 | F1: 2³S theory too high by 0.477(52) MHz | level moves by −0.466 MHz (−0.51 with the factor 1.1) | fits |
 | F2: 2³P too high by 0.497(17) MHz (0.442 after H0) | −0.42 to −0.44 MHz (−0.46 to −0.48) | fits |
 | F3: the 2³S–2³P interval agrees to 0.020(54) MHz | interval moves by +0.03 to +0.05 MHz | fits |
-| F4: the 3³D₁ level is right to −0.008(37) and −0.015(61) MHz | level moves by −0.10 MHz (−0.11) | **tension: 2.5σ and 1.5σ** |
+| F4: the 3³D₁ level is right to −0.008(37) and −0.015(61) MHz | level moves by −0.10 MHz (−0.11) | **tension: 2.5σ and 1.4σ** (2.8σ and 1.6σ with the factor 1.1) |
 | F5: Rydberg levels are right | the effect falls faster than 1/n³ | fits |
 | F6: same offset in ³He and ⁴He | no dependence on the nuclear mass | fits |
 | F7: 2¹S | theory there is good only to ±1.9 MHz | no test |
@@ -341,15 +343,17 @@ than at 3 a.u.
 2. **Whether the numerical E_L pairs with the exchange formula in its finite part.** E_L and
    E_exch each drop a logarithm of the photon cutoff. C1 checks that the coefficients cancel.
    Nobody outside the authors has checked that the two finite parts use the same cutoff.
-   - Sizes for the three-body term: a factor 2 inside the logarithm is 2.01 α⁷m for 2³S; a
-     factor 4 is 4.01 (2³S) and 3.75 (2³P), against anomalies of 3.505(384) and 3.65(13).
-     PYP20's erratum moved this very cutoff by a factor Z² = 4 (A2 section 6). YPP18 uses two
-     conventions in one paper (line 168 drops ln 2Λ for the Bethe logarithm; lines 200–203 drop
-     ln Λ for its relativistic corrections).
+   - Sizes and signs for the three-body term. YPP18 uses two conventions in one paper: line
+     168 drops ln 2Λ for the Bethe logarithm, lines 200–203 drop ln Λ for its relativistic
+     corrections. If E_L's numbers had dropped ln 2Λ where the exchange formula assumes ln Λ,
+     the published levels would be too high by 2.01 α⁷m (2³S) and 1.88 (2³P): the anomaly's
+     sign, and a little over half its size. A cutoff scaled with Z² in E_L, the kind of mismatch
+     that PYP20's erratum repaired (A2 section 6), would be 4.01 and 3.75 α⁷m in the wrong
+     direction.
    - Against it: the printed definitions pair correctly (check C5 and the area D reviewer's
-     reading); the natural form of such a slip (Z-scaled units in E_L) would move the levels
-     the wrong way; the model's low-energy partner for 2³S, 9.67, is close to the published
-     non-contact E_L, 9.85 (a plausibility check good to about 1 α⁷m only).
+     reading); the model's low-energy partner for 2³S, 9.67, is close to the published
+     non-contact E_L, 9.85 (a plausibility check good to about 1 α⁷m only, because the rest of
+     E_L's two-electron part is not known).
    - Only a recomputation of E_L settles it. E_L's two-electron part is the largest
      two-electron number in the theory and rests on one calculation.
 3. **The 3³D₁ level as a quantitative test** of any long-range candidate (A1 uses it only as a

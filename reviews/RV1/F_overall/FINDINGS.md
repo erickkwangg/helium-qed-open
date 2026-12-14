@@ -293,10 +293,12 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
 4. **Whether the numerical E_L pairs with the exchange formula in its finite part.** E_L and
    E_exch each drop a logarithm of the photon cutoff. C1 checks that the coefficients of those
    logarithms cancel; nobody outside the authors has checked that the two finite parts use the
-   same cutoff. A slip by a factor 2 inside the logarithm of the three-body term is 2.01 α⁷m
-   for 2³S; a factor 4 is 4.01 (2³S) and 3.75 (2³P), against anomalies of 3.505(384) and
-   3.65(13). Such a slip would not touch the 3³D₁ theory, which has no such term. What speaks
-   against it: check C5 shows the *printed* definitions pair correctly for 80/88 of the
+   same cutoff. YPP18 drops ln 2Λ for the Bethe logarithm (line 168) and ln Λ for its
+   relativistic corrections (lines 200–203). If E_L's numbers had dropped ln 2Λ where the
+   exchange formula assumes ln Λ, the published levels would be too high by 2.01 α⁷m (2³S) and
+   1.88 (2³P): the anomaly's sign and a little over half its size. A cutoff scaled with Z² in
+   E_L would be 4.01 and 3.75 α⁷m in the wrong direction. Neither would touch the 3³D₁ theory,
+   which has no such term. What speaks against it: check C5 shows the *printed* definitions pair correctly for 80/88 of the
    logarithm; the model's low-energy partner for 2³S is 9.67 against the published non-contact
    E_L of 9.85 (`thomson_real_wavefunction_output.txt`; the rest of E_L's two-electron part is
    not known, so this is a plausibility check within about 1 α⁷m, enough to disfavour a factor 4
