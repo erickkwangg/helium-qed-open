@@ -43,16 +43,22 @@ every place where photon 1 is exchanged while the electrons are off shell:
          d/dE' <phi| W_L + W_S |phi> at E' = E  =  -2 <X(E)>      (Coulomb gauge: 0).
 
 These are the contact terms the crossed and seagull orderings of the two-photon classes must
-cancel (item 4 sums every ordering exactly; their expansion in X1's engine is not done). Item (b)
-also quantifies the caveat of steps 1 and 2: in
-Feynman gauge the split between first-order operators and second-order terms differs from Coulomb
-gauge's by -<X W2 + W2 X> + 2<X><W2> (W2: photon 2's exchange operator).
+cancel (item 4 sums every ordering exactly; their expansion in X1's engine is not done). Items (b)
+and (c) also quantify the caveat of steps 1 and 2 (item 5, added in run 7). In the mixed class the
+reducible orderings give -<X W2 + W2 X> + 2<X><W2> (W2: photon 2's exchange operator), a local
+term plus a product of expectation values; the normalization terms give -2<X><W2> (photon 2's
+energy shift <W2> times the slope (c)); so the orderings with a photon in flight add up to the
+local term +<X W2 + W2 X>. So in a Feynman-gauge build the first-order terms (the orderings with
+a photon in flight) contain the extra local operator X W2 + W2 X, and the reducible orderings plus
+the normalization terms contain its negative; Coulomb gauge has neither. (If the normalization
+terms are counted as first-order terms, the extra first-order part is +<X W2 + W2 X> - 2<X><W2>.)
 
 What is checked:
  1. Random matrices (numpy, floating point): two "electrons" (tensor product), random Hermitian
     one-body parts, a random diagonal (multiplicative) potential, diagonal unitary rho's; the
     identity for several E' (agreement ~1e-15 relative), (a), (b) with a random Y and an exact
-    eigenvector, (c) by a central difference, and step 1's eigenstate statement. Controls fail:
+    eigenvector, (c) by a central difference and with the exact derivative dG/dE' = -G^2, and
+    step 1's eigenstate statement. Controls fail:
     scalar metric +1; V_C dropped; X without N/kappa; a potential that does not commute with the
     charge densities (non-diagonal V).
  2. X1's kernel engine (SymPy, exact, words on plane waves with symbolic vectors, any d), order by
@@ -87,9 +93,17 @@ What is checked:
     fail: half the seagull, no seagull, scalar metric +1, no counterterm, reducible orderings
     dropped, a longitudinal vertex at electron 1 that is not [H, chi_1], a potential that does not
     commute with the charge densities. The one-photon coefficient lambda_11 lambda_12 is zero too
-    (step 1, now with the exact resolvent and the normalization terms).
+    (step 1, now with the exact resolvent; at that order there are no normalization terms, since
+    E_11 = E_12 = 0).
+ 5. (Run 7.) The split of item 4's mixed class into I (orderings with at least one photon in
+    flight), R (reducible orderings: no photon in flight, reference state projected out) and N
+    (the normalization terms -E_T psi_(S-T)), by switching R0's no-photon states or the
+    normalization terms off: R = -<X W2 + W2 X> + 2<X><W2>, N = -2<X><W2>, I = +<X W2 + W2 X>,
+    with W2 = V_T1 G_nu V_T2 + V_T2 G_nu V_T1 and X at E' = E (three seeds and reference states,
+    relative residuals <= 2e-14; I, R, N separately 1.5 to 124; the product term 2<X><W2> is 0.2
+    to 0.96 of the largest part). Control: with the scalar metric +1 the form of R fails.
 
-Run:  python3 h4_gauge_operator.py   (writes h4_gauge_operator_output.txt; about 30 seconds)
+Run:  python3 h4_gauge_operator.py   (writes h4_gauge_operator_output.txt; about 40 seconds)
 """
 
 import importlib.util
@@ -196,7 +210,14 @@ def matrix_checks(seed=1, kap=0.7, nu=0.45):
         return ev(lhs_ + 2 * r1 @ r2b / kap)  # <W_L + W_S>
 
     slope = (wexp(E + h) - wexp(E - h)) / (2 * h)
-    out["(c) d<W_L + W_S>/dE' = -2<X>"] = abs(slope + 2 * ev(X0)) / abs(2 * ev(X0))
+    out["(c) d<W_L + W_S>/dE' = -2<X>, central difference"] = abs(slope + 2 * ev(X0)) / abs(2 * ev(X0))
+    # the same with the exact derivative dG/dE' = -G^2 (A, B and the rho's do not depend on E')
+    G0 = _pieces(H, r1, r2b, kap, E)[4]
+    A0, B0 = (H @ r1 - r1 @ H) / kap, -(H @ r2b - r2b @ H) / kap
+    G0sq = G0 @ G0
+    exact = ev(-(A0 @ G0sq @ B0 + B0 @ G0sq @ A0) + r1 @ G0sq @ r2b + r2b @ G0sq @ r1)
+    out["(c) d<W_L + W_S>/dE' = -2<X>, exact derivative dG/dE' = -G^2"] = (
+        abs(exact + 2 * ev(X0)) / abs(2 * ev(X0)))
     out["step 1: <phi|W_L + W_S - V_C|phi> (absolute)"] = abs(ev(lhs0)) / np.abs(lhs0).max()
     # controls
     out["control: metric +1"] = _rel(*_pieces(H, r1, r2b, kap, 0.4, metric=+1.0)[:2])
@@ -210,6 +231,13 @@ def matrix_checks(seed=1, kap=0.7, nu=0.45):
 # ------------------------------------------------------------------ 2. the engine, order by order
 
 TLAB = ("t", "t2", "t3", "t4", "t5")   # e-e transfers, one per position (left to right)
+
+
+def _tlab(start, stop):
+    """TLAB[start:stop], refusing to run past the available labels (no silent truncation)."""
+    if stop > len(TLAB):
+        raise ValueError(f"position {stop} needs more than the {len(TLAB)} e-e transfer labels")
+    return TLAB[start:stop]
 
 
 def y_op(name="t"):
@@ -239,7 +267,7 @@ def M_order(n, names=None):
 
 def _labels(k, labels):
     """The e-e transfers of k y's: one shared transfer, or one per position (left to right)."""
-    return ("t",) * k if labels == "single" else TLAB[:k]   # "position" and "misplaced"
+    return ("t",) * k if labels == "single" else _tlab(0, k)   # "position" and "misplaced"
 
 
 def lhs_order(m, metric=-1, labels="position"):
@@ -251,9 +279,9 @@ def lhs_order(m, metric=-1, labels="position"):
     n = m - 3                       # W_L = (1/kappa^2)(L1 G L2 + L2 G L1): y^n at 1/kappa^(n+3)
     if n >= 0:
         if labels == "position":
-            yn = ypow(TLAB[1:n + 1])
+            yn = ypow(_tlab(1, n + 1))
         elif labels == "misplaced":             # control: positions 1 .. n instead
-            yn = ypow(TLAB[:n])
+            yn = ypow(_tlab(0, n))
         else:
             yn = ypow(_labels(n, labels))
         parts.append(scale(add(ml(ml(L1, yn), L2), ml(ml(L2, yn), L1)), g_coeff(n) / KAP**2))
@@ -288,7 +316,10 @@ def rhs_order(m, n_over_kappa=True, labels="position"):
 
 
 def engine_identity(mmax=5, metric=-1, n_over_kappa=True, labels="position"):
-    """Rows (m, number of transfer groups, number of nonzero groups, Z-linear groups)."""
+    """Rows (m, number of transfer groups, number of nonzero groups, Z-linear groups). Order m
+    needs m - 1 position labels, so with labels per position mmax is at most len(TLAB) + 1."""
+    if labels != "single" and mmax > len(TLAB) + 1:
+        raise ValueError(f"mmax = {mmax} needs more than the {len(TLAB)} e-e transfer labels")
     rows = []
     for m in range(1, mmax + 1):
         diff = add(lhs_order(m, metric, labels), scale(rhs_order(m, n_over_kappa, labels), -1))
@@ -306,7 +337,7 @@ def x_order(m):
     parts = []
     n = m - 2
     if n >= 0:
-        parts.append(scale(M_order(n, TLAB[:n]), 1 / KAP))
+        parts.append(scale(M_order(n, _tlab(0, n)), 1 / KAP))
     if m == 2:
         parts.append(scale(ml(RHO1, RHO2B), 1 / KAP**2))
     return add(*parts) if parts else []
@@ -314,7 +345,9 @@ def x_order(m):
 
 def x_three_body(mmax=5):
     """Rows (m, number of Z-linear words, P-free s-degrees of the Z-linear group kernels, the
-    E'-free P-free s^2 parts)."""
+    P-free s^2 parts, E' allowed). Order m needs m - 2 position labels: mmax <= len(TLAB) + 2."""
+    if mmax > len(TLAB) + 2:
+        raise ValueError(f"mmax = {mmax} needs more than the {len(TLAB)} e-e transfer labels")
     rows = []
     for m in range(2, mmax + 1):
         o = prune(x_order(m))
@@ -338,9 +371,11 @@ FULL = frozenset(LABELS)
 
 def mixed_sector(seed=1, kap=0.7, nu=0.45, n=3, jstate=2, seagull=1.0, metric=-1.0,
                  counterterm=1.0, use_L=1.0, use_S=1.0, reducible=True, random_L=False,
-                 commuting_potential=True):
+                 commuting_potential=True, normalization=True, ops=False):
     """Multilinear Rayleigh-Schroedinger energies {subset of LABELS: E_S} for the reference
-    state |phi_j> x |no photons>. The keyword arguments switch parts off or on the controls."""
+    state |phi_j> x |no photons>. The keyword arguments switch parts off or on the controls;
+    normalization=False drops the -E_T psi_(S-T) terms (used by split_checks only). With ops=True
+    the electron-space operators are returned too: (E, {name: matrix})."""
     H, r1, r2b = _model(seed, n=n, commuting_potential=commuting_potential)
     D = H.shape[0]
     rng = np.random.default_rng(seed + 7)
@@ -394,10 +429,13 @@ def mixed_sector(seed=1, kap=0.7, nu=0.45, n=3, jstate=2, seagull=1.0, metric=-1
                 es += phi0.conj() @ w
                 rhs = rhs + w
         E[S] = es
-        for T in subsets:
-            if T < S:
-                rhs = rhs - E[T] * psi[S - T]
+        if normalization:
+            for T in subsets:
+                if T < S:
+                    rhs = rhs - E[T] * psi[S - T]
         psi[S] = R0 @ rhs
+    if ops:
+        return E, dict(H=H, r1=r1, r2b=r2b, VT1=VT1, VT2=VT2, E0=E0, phi=U[:, jstate])
     return E
 
 
@@ -424,6 +462,51 @@ def mixed_checks():
                     ("potential not commuting with the charge densities",
                      dict(commuting_potential=False))):
         rows.append((f"control, {tag}: |E|", abs(mixed_sector(**kw)[FULL])))
+    return rows
+
+
+def split_checks(kap=0.7, nu=0.45):
+    """Item 5. The mixed class split into I (orderings with at least one photon in flight), R
+    (reducible orderings: no photon in flight, reference state projected out) and N (the
+    normalization terms -E_T psi_(S-T)), each obtained by switching R0's no-photon states or the
+    normalization terms off, compared with the operator forms: R = -<X W2 + W2 X> + 2<X><W2>
+    (consequence (b) with Y = W2), N = -2<X><W2> (consequence (c): photon 2's energy shift <W2>
+    times the slope of photon 1's exchange), I = +<X W2 + W2 X>. Here W2 = V_T1 G_nu V_T2 +
+    V_T2 G_nu V_T1 with G_nu = 1/(E - H - nu), and X at E' = E. Rows (name, value)."""
+    rows = []
+    for seed, j in ((1, 2), (2, 0), (3, 5)):
+        kw = dict(seed=seed, jstate=j, kap=kap, nu=nu)
+        energies, o = mixed_sector(ops=True, **kw)
+        full = energies[FULL]
+        no_r = mixed_sector(reducible=False, **kw)[FULL]
+        no_n = mixed_sector(normalization=False, **kw)[FULL]
+        i_only = mixed_sector(reducible=False, normalization=False, **kw)[FULL]
+        R, N, I = full - no_r, full - no_n, i_only
+        H, phi, E0 = o["H"], o["phi"], o["E0"]
+        Id = np.eye(H.shape[0])
+        _, _, X, _, _ = _pieces(H, o["r1"], o["r2b"], kap, E0)
+        Gnu = np.linalg.inv((E0 - nu) * Id - H)
+        W2 = o["VT1"] @ Gnu @ o["VT2"] + o["VT2"] @ Gnu @ o["VT1"]
+        ev = lambda O: phi.conj() @ O @ phi  # noqa: E731
+        xw, x_w = ev(X @ W2 + W2 @ X), ev(X) * ev(W2)
+        sc = max(abs(I), abs(R), abs(N))
+        tag = f"seed {seed}, state {j}"
+        rows.append((f"{tag}: I, R, N", ", ".join(f"{complex(v):.4f}" for v in (I, R, N))))
+        rows.append((f"{tag}: R = -<X W2 + W2 X> + 2<X><W2>", abs(R + xw - 2 * x_w) / sc))
+        rows.append((f"{tag}: N = -2<X><W2>", abs(N + 2 * x_w) / sc))
+        rows.append((f"{tag}: I = +<X W2 + W2 X>", abs(I - xw) / sc))
+        rows.append((f"{tag}: the two switches do not overlap (full - no R - no N + I)",
+                     abs(full - no_r - no_n + i_only) / sc))
+        rows.append((f"{tag}: E_(21,22) = <W2>", abs(energies[frozenset({"21", "22"})] - ev(W2))
+                     / abs(ev(W2))))
+        rows.append((f"{tag}: product term |2<X><W2>| / largest part (not small)", abs(2 * x_w) / sc))
+        if seed == 1:     # control: with the scalar metric +1 the operator forms must fail
+            kc = dict(kw, metric=1.0)
+            fc = mixed_sector(**kc)[FULL]
+            Rc = fc - mixed_sector(reducible=False, **kc)[FULL]
+            Nc = fc - mixed_sector(normalization=False, **kc)[FULL]
+            rows.append((f"control, {tag}, scalar metric +1: R = -<X W2 + W2 X> + 2<X><W2> fails by",
+                         abs(Rc + xw - 2 * x_w) / max(abs(Rc), abs(Nc))))
     return rows
 
 
@@ -477,9 +560,17 @@ def main(path=None):
     for name, val in mixed_checks():
         out(f"   {name}: {val if isinstance(val, str) else format(val, '.1e')}")
     out()
+    out("5. Where the mixed class sits in a split into first- and second-order terms (same model;")
+    out("   I = orderings with a photon in flight, R = reducible orderings, N = normalization terms;")
+    out("   X and W2 = photon 2's exchange operator at E' = E; residuals relative to the largest part)")
+    for name, val in split_checks():
+        out(f"   {name}: {val if isinstance(val, str) else format(val, '.1e')}")
+    out()
     out("Consequences (exact; item 1 checks them on random matrices):")
     out(" (a) nested: G2 (W - V_C) G2 = B - X G2 - G2 X (photon 2 in flight, E' = E - nu)")
-    out(" (b) reducible: <(W - V_C) R0 Y> = -<X Q Y> = -<X Y> + <X><Y> (E' = E)")
+    out(" (b) reducible: <(W - V_C) R0 Y> = -<X Q Y> = -<X Y> + <X><Y> (E' = E); in the mixed class")
+    out("     the product term cancels against the normalization terms: R + N = -<X W2 + W2 X>, "
+        "I = +<X W2 + W2 X>")
     out(" (c) d<W_L + W_S>/dE' at E' = E is -2<X> (Coulomb gauge: 0)")
     pathlib.Path(path or HERE / "h4_gauge_operator_output.txt").write_text("\n".join(lines) + "\n")
     return lines

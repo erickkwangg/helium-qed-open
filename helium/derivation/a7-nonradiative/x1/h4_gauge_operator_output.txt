@@ -12,7 +12,8 @@ Identity: W_L + W_S - V_C = y X + X y + y B y, y = H - E', G = 1/(E' - H - kappa
    (b) <(W - V_C) R0 Y> = -<X Q Y>: 5.4e-15
    (b) mirror: <Y R0 (W - V_C)> = -<Y Q X>: 1.4e-14
    (b) -<X Q Y> = -<X Y> + <X><Y>: 6.4e-16
-   (c) d<W_L + W_S>/dE' = -2<X>: 1.5e-08
+   (c) d<W_L + W_S>/dE' = -2<X>, central difference: 1.5e-08
+   (c) d<W_L + W_S>/dE' = -2<X>, exact derivative dG/dE' = -G^2: 2.1e-14
    step 1: <phi|W_L + W_S - V_C|phi> (absolute): 9.9e-17
    control: metric +1: 2.2e-01
    control: V_C dropped: 1.7e-01
@@ -65,7 +66,34 @@ Identity: W_L + W_S - V_C = y X + X y + y B y, y = H - E', G = 1/(E' - H - kappa
    control, longitudinal vertex at electron 1 not [H, chi_1]: |E|: 9.9e+00
    control, potential not commuting with the charge densities: |E|: 1.1e+01
 
+5. Where the mixed class sits in a split into first- and second-order terms (same model;
+   I = orderings with a photon in flight, R = reducible orderings, N = normalization terms;
+   X and W2 = photon 2's exchange operator at E' = E; residuals relative to the largest part)
+   seed 1, state 2: I, R, N: -24.9890+16.1371j, 13.9546-5.7219j, 11.0344-10.4152j
+   seed 1, state 2: R = -<X W2 + W2 X> + 2<X><W2>: 8.6e-15
+   seed 1, state 2: N = -2<X><W2>: 4.7e-15
+   seed 1, state 2: I = +<X W2 + W2 X>: 1.3e-14
+   seed 1, state 2: the two switches do not overlap (full - no R - no N + I): 4.3e-16
+   seed 1, state 2: E_(21,22) = <W2>: 4.7e-15
+   seed 1, state 2: product term |2<X><W2>| / largest part (not small): 5.1e-01
+   control, seed 1, state 2, scalar metric +1: R = -<X W2 + W2 X> + 2<X><W2> fails by: 1.4e-01
+   seed 2, state 0: I, R, N: -32.4443+4.8653j, 1.3617+0.6188j, 31.0826-5.4841j
+   seed 2, state 0: R = -<X W2 + W2 X> + 2<X><W2>: 1.5e-15
+   seed 2, state 0: N = -2<X><W2>: 1.6e-14
+   seed 2, state 0: I = +<X W2 + W2 X>: 1.7e-14
+   seed 2, state 0: the two switches do not overlap (full - no R - no N + I): 5.4e-17
+   seed 2, state 0: E_(21,22) = <W2>: 7.2e-15
+   seed 2, state 0: product term |2<X><W2>| / largest part (not small): 9.6e-01
+   seed 3, state 5: I, R, N: 8.5568+123.6487j, -12.4429-99.2607j, 3.8861-24.3880j
+   seed 3, state 5: R = -<X W2 + W2 X> + 2<X><W2>: 3.6e-15
+   seed 3, state 5: N = -2<X><W2>: 1.9e-15
+   seed 3, state 5: I = +<X W2 + W2 X>: 6.8e-15
+   seed 3, state 5: the two switches do not overlap (full - no R - no N + I): 1.4e-15
+   seed 3, state 5: E_(21,22) = <W2>: 7.7e-15
+   seed 3, state 5: product term |2<X><W2>| / largest part (not small): 2.0e-01
+
 Consequences (exact; item 1 checks them on random matrices):
  (a) nested: G2 (W - V_C) G2 = B - X G2 - G2 X (photon 2 in flight, E' = E - nu)
- (b) reducible: <(W - V_C) R0 Y> = -<X Q Y> = -<X Y> + <X><Y> (E' = E)
+ (b) reducible: <(W - V_C) R0 Y> = -<X Q Y> = -<X Y> + <X><Y> (E' = E); in the mixed class
+     the product term cancels against the normalization terms: R + N = -<X W2 + W2 X>, I = +<X W2 + W2 X>
  (c) d<W_L + W_S>/dE' at E' = E is -2<X> (Coulomb gauge: 0)
