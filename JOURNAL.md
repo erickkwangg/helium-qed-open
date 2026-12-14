@@ -538,3 +538,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: full suite run in two halves on the two cores (test_a1 … test_h2_run7, and test_h3_results onward). 437 passed, 6 skipped, none failed (248 + 6 skipped in 14.5 min; 189 in 33 min). That includes the new tests/test_r1c_check.py (6 tests) and, on this runner, tests/test_h4_gauge_operator.py, which failed byte-for-byte on some earlier runners.
 - Next: preflight with --ignore-local-activity now picks N2, the two-photon-exchange constant at 1/Z. The RV1 review queued it ahead of R3 (DEVIATIONS.md D-007). Without that flag, preflight waits 90 minutes after the latest push from outside Actions. So the setup phase is not complete.
 - Status: done
+
+## 2026-12-14 20:30 UTC — N2 The α⁷ constant of the two-photon-exchange group at 1/Z¹ (run 1)
+- Did: started N2, the test that the RV1 review called cheap and decisive. The published α⁷ correction at first order in 1/Z (the constant T = 2.778 for 2³S) was split into the three groups of the all-order data: self-energy (SE), vacuum polarization (VP) and two-photon exchange (N). Code and notes are in helium/derivation/n2/; tests are in tests/test_n2_groups.py (7). Exploratory (D-007).
+  - The 2021 paper's separate formulas (PYP21, as transcribed in C0) were rewritten in the variables of the 2023 paper (YPP23). Subtracting them from YPP23's total leaves only the Bethe-logarithm term E_L, with no stray dependence on α. The groups' log coefficients add up to the published one (−0.482 877).
+  - H2's inputs were then inserted to get each group's constant.
+- Found:
+  - **Vacuum polarization: T_VP = 0.0574 for 2³S.** The all-order VP data first seemed to say 0.054–0.055. Earlier tasks had booked a known next-order log term (α⁸) entirely under self-energy. Giving the VP group its share back (a judgment, using a hydrogen relation) moves the data to 0.0565, with a fit error of 0.0006 to 0.002. That agrees with 0.0574. So the bookkeeping passes the one clean test available.
+  - **Two-photon exchange: the part from the E_exch formula is 0.2217.** Its log coefficient is −0.0709, the value the review assumed.
+  - **The answer now hinges on one number not yet computed:** the cross part of E_L, where a low-energy photon leaves one electron and is absorbed by the other.
+    - If it is about +0.30, then T_N is about 0.52. The review's model is supported, and the self-energy data match as well (2.16–2.20 against the implied 2.18–2.22).
+    - If it is about +0.10, then T_N is about 0.32, and the deficit sits in the self-energy group instead.
+    - The two cases are 0.2 apart, far more than any error here.
+  - A built-in check exists. E_exch alone carries a stray ln Z term, which includes the 88/45 three-body log. Only the cross part of E_L can cancel it. So the cross part must exist, and its log part is known exactly in advance.
+  - The same split was tested at the lower order α⁵. There the cross part of the ordinary Bethe logarithm's 1/Z coefficient is 0.000 171: tiny, and converged. It was computed by running H2's tested code in both electron-exchange symmetries. Two checks pass: a quantity that must vanish comes out at 10⁻⁴⁵, and H2's earlier numbers are reproduced digit for digit. So the α⁵ data accept the split but cannot test it. At α⁷ the cross part must come from the relativistic terms.
+- Tests: 427 passed, 6 skipped, none failed; 17 not run. The suite ran in three parts on the two cores:
+  - test_a1 … test_h4_gauge (one process, in order): 272 passed, 6 skipped. It was stopped at the wrap-up time inside test_h4_gauge.py;
+  - test_h4_other … test_n2_groups: 60 passed, including the 7 new N2 tests;
+  - test_p06_lead … test_x1_time_orderings: 95 passed.
+
+  Not run this time: test_h4_gauge.py::test_committed_output, test_h4_gauge_allorders.py and test_h4_gauge_operator.py (17 tests). This run did not touch H4's files.
+- Next:
+  - Compute the cross part of E_L at 1/Z¹ for 2³S, in the convention of the paper that defines β_L (RBL22, arXiv:2207.04722v1; its equations are now listed in the notes).
+  - Do the analytic step first: the cross part's log constants must cancel E_exch's stray ln Z. That also fixes how to treat one ambiguous two-electron term.
+  - Then extend n2_bethe_cross.py to the relativistic pieces.
+  - 2³P₀ and 2³P₂ come after that; they need the J-dependent terms.
+
+  Claim P-041 (derived, exploratory). Preflight still finds eligible tasks (N2 itself, then N3, N5 and R3), so the setup phase is not complete.
+- Status: in progress (T_VP done and checked against the data; T_N reduced to one missing number, the cross part of E_L; the notes say where to resume)
