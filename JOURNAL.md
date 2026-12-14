@@ -566,3 +566,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   Claim P-041 (derived, exploratory). Preflight still finds eligible tasks (N2 itself, then N3, N5 and R3), so the setup phase is not complete.
 - Status: in progress (T_VP done and checked against the data; T_N reduced to one missing number, the cross part of E_L; the notes say where to resume)
+
+## 2026-12-14 21:10 UTC — N2 The α⁷ constant of the two-photon-exchange group at 1/Z¹ (run 2)
+- Did: continued N2. Run 1 had reduced the two-photon-exchange constant T_N to one missing number: the "cross" part of the relativistic Bethe logarithm E_L, where a soft photon leaves one electron and is absorbed by the other. This run:
+  - settled which terms count as cross, from the 2021 paper's own definition of its exchange term (PYP21 lines 221–223). It excludes every diagram in which the same electron emits and absorbs a photon. So a term is cross when the emitting and absorbing electrons differ;
+  - derived in SymPy the large-k "log constants" of the cross terms of E_L1 and E_L2;
+  - found an exact pattern in the exchange formula that turns these constants into a test;
+  - computed the largest cross piece numerically.
+
+  Code and notes are in helium/derivation/n2/ (NOTES.md section 4); 6 new tests. Exploratory (D-007).
+- Found:
+  - **The three-body logarithm splits 10/11 to 1/11.** The two-body (Breit-type) part of the electron current carries exactly 10/11 of the 88/45 three-body logarithm. That is the review's "80/88", now derived from the α expansion. The retardation part E_L3 must carry the other 1/11. The review's recomputation of an earlier paper's diagrams (P-037) gives exactly that 1/11, which supports the convention. Our own E_L3 cross constant is not computed yet.
+  - **The largest cross piece is +0.289 268** (units of mα²(Zα)⁵; estimate, u 8 × 10⁻⁶). It is a one-electron sum over pseudo-states, checked against an exact sum rule (agreement to 10⁻¹⁰ in the finest basis). The review's frozen-core model had estimated this same piece at 0.294, 1.7% higher.
+  - **With only this piece, T_N = 0.511.** That is inside the model's window (0.50–0.54) and well above the plain polynomial reading (0.31–0.33).
+  - **But T_N is not decided.** Two kinds of cross piece are still missing:
+    - the electron–electron Breit operator inside E_L1;
+    - the first 1/Z corrections of the one-electron cross terms, including E_L3.
+
+    Judged only by their log constants, they look small (+0.03 if E_L3 behaves like the computed piece). A small log constant does not bound a finite part, though. So this leans towards the model's reading, but it is not yet evidence for it.
+  - Caught in my own work: my first version of the test treated all three operator rows as firm. Eigenstate identities can create one of those operators from E_L1's electron–electron terms, so only the three-body (ZQ₃) row is firm. The notes, the claim and the script now say so.
+  - Housekeeping:
+    - YPP18's LaTeX file is bethe_rel_v4.tex, not main.tex as run 1 wrote (same SHA-256).
+    - Claim P-041's table row had unescaped "|" characters that broke its columns; fixed.
+    - Rows P-013, P-015, P-021, P-035 and P-036 have the same rendering problem. I left them alone, because they belong to other tasks; the owner may want them escaped.
+  - Nothing in the papers asked me to act outside the rules.
+- Tests: 450 passed, 6 skipped, none failed. The suite ran in parts on the two cores:
+  - every file except the N2 and H4-gauge files, in one process: 413 passed, 6 skipped (29 min). It started before my edits, and my edits touch no file those tests read; the ledger and smoke tests were run again after the last edits to CLAIMS.md and TASKS.md (19 passed);
+  - the three H4 gauge files, which run 1 had no time for: 24 passed (10 min);
+  - test_n2_groups.py (7) and the 6 new N2 tests, after the last change to each script.
+- Next:
+  1. E_L3's cross log constant for the three-body operator (−2/15 expected). This confirms the convention.
+  2. E_L1's leading-order cross term with the electron–electron Breit operators.
+  3. The 1/Z corrections of the one-electron cross terms, extending run 1's n2_bethe_cross.py.
+  4. T_N with u, then the comparison.
+
+  2³P is still open. Claim P-042 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
+- Status: in progress (the largest cross piece is computed and checked; two kinds of cross piece remain; NOTES.md section 4.6 says where to resume)

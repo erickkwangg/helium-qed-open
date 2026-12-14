@@ -94,7 +94,9 @@ def run(kmin, kmax, sub, Wf):
         ovL[(L, wname)] = vals
     terms = ((+1, "2s", "1s", "2s"), (-1, "2s", "ex", "1s"), (-1, "1s", "ex", "2s"), (+1, "1s", "2s", "1s"))
     EL = D = A = mp.mpf(0)
+    per_term = []
     for (s_t, L, wname, R) in terms:
+        el_t = d_t = mp.mpf(0)
         for m in range(len(E)):
             left = mp.fsum(C[i, m] * ovL[(L, wname)][i] for i in range(len(basis)))
             right = mp.fsum(C[i, m] * ovR[R][i] for i in range(len(basis)))
@@ -102,8 +104,12 @@ def run(kmin, kmax, sub, Wf):
             dlt = E[m] - eps[R]
             A += s_t * c  # A_B = -(-sum s_t c) ... sign handled below
             D += -s_t * c * dlt
+            d_t += -s_t * c * dlt
             if abs(dlt) > mp.mpf(10) ** -25:
                 EL += s_t * c * dlt * mp.log(dlt)
+                el_t += s_t * c * dlt * mp.log(dlt)
+        per_term.append((f"{s_t:+d} M({L}; W_{wname}; {R})", 2 / (3 * mp.pi) * el_t, d_t))
+    run.per_term = per_term
     return 2 / (3 * mp.pi) * EL, D, A, len(basis)
 
 
@@ -134,6 +140,8 @@ def main():
     for (kmin, kmax, sub) in grid:
         EL, D, A, nb = run(kmin, kmax, sub, Wf)
         res.append(EL)
+        if (kmin, kmax, sub) == (-2, 14, 3):
+            terms_14_3 = list(run.per_term)
         w(f"basis zeta = 2^(k/{sub}), k/{sub} in [{kmin}, {kmax}] ({nb} functions): E_L2,B = {mp.nstr(EL, 12)}; "
           f"D_B = {mp.nstr(D, 12)} (exact {d_exact:.12f}, diff {mp.nstr(D - d_exact, 3)}); sum s_t c = {mp.nstr(A, 8)}"
           f"  [{time.time() - t0:.0f} s]")
@@ -149,6 +157,9 @@ def main():
         u = abs(einf - e14s3) + abs(e12s4 - e12s3)
         w(f"central (sub = 3, range-extrapolated): E_L2,B = {mp.nstr(einf, 8)}, u = {mp.nstr(u, 2)} (ESTIMATE); "
           f"sub 3 -> 4 at kmax 12: {mp.nstr(e12s4 - e12s3, 3)}; range shift {mp.nstr(einf - e14s3, 3)}")
+        w("per term at zeta = 2^(k/3), k/3 in [-2, 14] (sign s_t; absorber state R; W from the other electron's density):")
+        for lab, el_t, d_t in terms_14_3:
+            w(f"   {lab:24s}: E part {mp.nstr(el_t, 8):>12s}; D part {mp.nstr(d_t, 8):>12s}")
     text = "\n".join(out) + "\n"
     if not args.quick:
         (HERE / "n2_l2b_cross_output.txt").write_text(text)
