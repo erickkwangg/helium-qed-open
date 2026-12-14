@@ -1,0 +1,6 @@
+H2 run 4: orbit-orbit part of T3 for 2^3P by quadrature (an ESTIMATE). Exploratory (D-003).
+  integrands built [13 s]
+  nodes 24: <psi0|psi0> = 631.654681669717 (exact 64 pi^2 = 631.654681669719); <p1 K p2>_0/N = -0.048772937723 (exact -320/6561 = -0.048773052888); <chi'|p1 K p2|psi0>/N = 0.018067762692  [23 s]
+  nodes 32: <psi0|psi0> = 631.654681669720 (exact 64 pi^2 = 631.654681669719); <p1 K p2>_0/N = -0.048773015570 (exact -320/6561 = -0.048773052888); <chi'|p1 K p2|psi0>/N = 0.018068109679  [44 s]
+  T3_OO = -(1/2) <chi'|p1 K p2|psi0>/N = -0.0090340548 (u = 1.7e-07, difference of the two node counts; an ESTIMATE)
+  RESULT 3P T3_OO -0.009034054840 1.735e-07

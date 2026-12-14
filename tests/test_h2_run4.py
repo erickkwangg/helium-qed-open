@@ -98,3 +98,17 @@ def test_committed_outputs():
     assert out == (H2 / "c1_71_result_output.txt").read_text()
     txt = (H2 / "s_hr_first_order_output.txt").read_text()
     assert "RESULT 3S S_HR_1 -1.17311833" in txt
+
+
+def test_orbit_orbit_t3_3p_quadrature():
+    # same pipeline: the exact norm 64 pi^2 and the exact leading-order <p1 K p2>_0 = -320/6561 (run 3), then the
+    # 12-node value of <chi'|p1 K p2|psi0>/N from the committed run (reproducibility)
+    import numpy as np
+    oo = _load("oo_t3_3p")
+    Fn, Fo, Ft = oo.integrand("norm"), oo.integrand("oo0"), oo.integrand("t3")
+    nrm = oo.integrate(Fn, 12, oo.EDGES)
+    assert abs(nrm / (64 * np.pi**2) - 1) < 1e-12
+    assert abs(oo.integrate(Fo, 12, oo.EDGES) / nrm + 320 / 6561) < 2e-6
+    assert abs(oo.integrate(Ft, 12, oo.EDGES) / nrm - 0.018060857886) < 1e-10
+    txt = (H2 / "oo_t3_3p_output.txt").read_text()
+    assert "RESULT 3P T3_OO -0.009034054840" in txt

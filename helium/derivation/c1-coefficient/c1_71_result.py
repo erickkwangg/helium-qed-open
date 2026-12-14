@@ -8,8 +8,10 @@ script does no physics of its own. The published value is read from the checked 
 
 Uncertainty of our value (an ESTIMATE): the known part's u (linear sum over its first-order estimates, as printed by
 c1_first_order.py) plus (2/(3 pi)) times S_HR_1's u, added linearly (conservative).
-2^3P: S_HR_1 lacks the orbit-orbit part of T3 and Table 2 prints 2^3P_0 and 2^3P_2, not the centroid, so the
-centroid value printed here is PARTIAL and is not compared.
+2^3P: s_hr_first_order.py's S_HR_1 lacks the orbit-orbit part of T3; it is added here from oo_t3_3p.py (quadrature,
+an estimate; u added linearly). Table 2 prints 2^3P_0 and 2^3P_2, not the centroid, and at first order in 1/Z the
+combination (P_0 + 2 P_2)/3 need not be the centroid (two-body spin terms), so the 2^3P centroid value is NOT
+compared; that needs the J-dependent terms (NOTES.md section 6).
 """
 
 import csv
@@ -42,6 +44,14 @@ def s_hr_1():
     return out
 
 
+def t3_oo():
+    for line in (HERE / "oo_t3_3p_output.txt").read_text().splitlines():
+        if line.startswith("  RESULT 3P T3_OO"):
+            parts = line.split()
+            return float(parts[3]), float(parts[4])
+    raise KeyError("T3_OO")
+
+
 def published():
     with open(CSV, newline="") as fh:
         for row in csv.DictReader(fh):
@@ -56,11 +66,15 @@ def main():
     for st, label in (("3S", "2^3S"), ("3P", "2^3P centroid")):
         k, uk = kn[st]
         s, us, incomplete = sh[st]
+        if incomplete:
+            t, ut = t3_oo()
+            print(f"{label}: S_HR_1 without orbit-orbit {s:.9f} (u {us:.1e}) + T3_OO {t:.9f} (u {ut:.1e}, oo_t3_3p.py)")
+            s, us = s + t, us + ut
         c1 = k + COEF * s
         u = uk + COEF * us
         print(f"{label}: known part {k:.9f} (u {uk:.1e}); S_HR_1 = {s:.9f} (u {us:.1e});"
-              f" c1^(7,1) = {c1:.6f} (u = {u:.1e})" + ("  PARTIAL: orbit-orbit part of S_HR_1 missing" if incomplete
-                                                    else ""))
+              f" c1^(7,1) = {c1:.6f} (u = {u:.1e})" + ("" if st == "3S" else
+                                                    "  (centroid; not compared: J-dependent terms needed)"))
         if st == "3S":
             v, uv, printed = published()
             d = c1 - v
