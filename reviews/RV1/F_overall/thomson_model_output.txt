@@ -1,0 +1,29 @@
+RV1 reviewer's model estimate: the 'Thomson' part of the three-body term, exact in alpha*rho
+(exploratory, D-004; a model with stated assumptions M1-M4; every number is an estimate)
+
+C1. three time orderings reduce to 2[k'P(k) - kP(k')]/(k^2 - k'^2): residual = 0
+C2. angular integral A(x, x'): closed form against 2D quadrature
+    largest difference at 4 points: 7.75e-26
+C3. principal-value transforms J0, Ja, Jb: closed form against quadrature
+    largest difference (3 transforms x 4 points): 0.706
+    f(0) = -2.0943951023932 ;  -2 pi/3 = -2.0943951023932
+C4. Int_0^inf f(x) dx = -1.8505508252 ;  -3 pi^2/16 = -1.8505508252
+    => leading term (2 alpha^6/(3 pi^2)) * (-2 <p^2>/(alpha rho)^2) * Int f = alpha^4 <p^2>/(4 rho^2) a.u.,
+       the square of the Breit vector potential (alpha^2 <p^2>/(4 R^2) in natural units): normalization correct.
+C6. hydrogenic P(k), 1s, Z = 1
+    P(0) = -1.5 (sum rule: -3/2)
+    k = 0.3   closed form -0.95640659292439   basis-set solve -0.95640659292439   diff 1.13e-26
+    k = 2.0   closed form -0.33903295529435   basis-set solve -0.33903295529435   diff 2.38e-26
+    k = 15.0  closed form -0.061338174025346   basis-set solve -0.061338174022582   diff 2.76e-12
+    Bethe logarithm from this P(k): 2.98412855577   (literature 2.984128555765)
+    t = 1.0e+3   (W - 2/t) t^(3/2) = -4.902086   (-4 sqrt2 = -5.6568542)
+    t = 1.0e+5   (W - 2/t) t^(3/2) = -5.5246907   (-4 sqrt2 = -5.6568542)
+    t = 1.0e+7   (W - 2/t) t^(3/2) = -5.6378298   (-4 sqrt2 = -5.6568542)
+C5. the constant of the alpha^7 term.
+    Model: dE_7 = (16 Z^4/(9 pi rho)) [ln(alpha rho) + ln(k0/2) + 3 C_f/(2 pi)],  C_f = 0.432166345105
+    PYP20/X1 (H_4 contact part  -(16/9) ln q + (8/45) ln 2 - 8/15 + (8/9)/eps  plus E_L2's
+    -40/27 - (8/9)(1/eps + 2 ln alpha^-2 - 2 ln 2 lambda), Fourier transformed, plus YPP18's finite
+    E_L2 cross term (16/9) ln(k0/2)):  (16/9)[ln(2 alpha rho) + gamma] - 272/135 + (8/45) ln 2 + (16/9) ln(k0/2)
+    => requires 3 C_f/(2 pi) = (11/10) ln 2 + gamma - 17/15 = 0.206344230184
+       model gives 3 C_f/(2 pi)                           = 0.206344230184
+       difference = 9.93e-18

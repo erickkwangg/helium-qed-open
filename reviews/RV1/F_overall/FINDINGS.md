@@ -1,0 +1,262 @@
+# RV1 area F — the hunt as a whole, and the reviewer's own checks
+
+Lead reviewer (claude-fable-5-2). Exploratory (DEVIATIONS.md D-004). Scripts and outputs are in
+this directory; each `.py` has a matching `_output.txt`. Everything numerical here is an
+**estimate**. Section 3 is a **model**, with its assumptions listed; it is not a result about
+helium and must not be quoted as one.
+
+## 0. Bottom line
+
+- The hunt has tested whether the published α⁷ **formulas** were derived and evaluated correctly.
+  Where it has looked, they were. It has not tested whether an α⁷ formula is **enough**, that is,
+  whether the series in α converges fast enough for the n = 2 states.
+- The two largest two-electron pieces of the α⁷ correction are one physical effect split in two:
+  the photon-exchange term E_exch (−10.6 α⁷m for 2³S) and the two-electron part of the
+  Bethe-logarithm term E_L (+9.9). They cancel to about 10% because the logarithm they share,
+  ln(α · r₂ · k₀), is nearly zero for n = 2: the outer electron sits about one reduced wavelength
+  of the core's typical photon away from the core. That logarithm is the expansion parameter of
+  this piece, and it is of order one.
+- A frozen-core model of the dominant mechanism (a photon emitted and re-absorbed by the 1s
+  electron and scattered once by the outer electron), kept exact in α·r₂ instead of expanded,
+  reproduces the published α⁷ constant of that mechanism to 17 digits. Its remainder beyond α⁷ is
+  **−2.8 to −3.1 α⁷m for a 2s outer electron and −3.1 to −3.2 for 2p**. The anomaly is
+  −3.5(4) α⁷m (2³S) and about −3.65 (2³P).
+- The same remainder, computed at 1/Z¹ with no free parameter, is about half of the published
+  all-order remainder at Z = 10 and has its sign. With it subtracted, the Z → 0 limit of the
+  all-order data agrees with the α⁷ coefficient for every fit degree tried (section 3.5).
+- The model's weak point: it also predicts that the 3³D₁ level lies 0.10 MHz lower than published
+  theory, and the two 3D measurements say −0.008(37) and −0.015(61) MHz. That is a 1.4σ and a
+  2.5σ tension. So the model in this form is a lead to test, not an explanation.
+- Most likely cause of the anomaly, in the reviewer's judgment: higher-order terms of the
+  two-electron retardation effect, not an error in any α⁷ coefficient. The decisive test is a
+  calculation of that effect without the α expansion (section 5, task N1).
+
+## 1. The three conclusions of the hunt
+
+| Conclusion in JOURNAL.md / TASKS.md | What the evidence shows | Verdict |
+|---|---|---|
+| "E_exch is ruled out as the cause" (X1, H3, H4) | The coefficient of E_exch's three-body term in the published α⁷ operator is right (X1; and, independently, check C5 below for 80/88 of it), and its expectation values are right (H3). | **Too strong.** What is ruled out is an error in that coefficient or in those expectation values. The physical effect behind E_exch is the leading suspect, through the terms the α⁷ operator leaves out. |
+| "c₁⁽⁷,¹⁾ is correct for 2³S" (H2) | The project and YPP23 evaluate the same published formula; the two evaluations agree at 1/Z¹. | **Right, with its scope stated:** the published numbers follow from the published formula. It says nothing about a missing term or about higher orders. See area E. |
+| "P-012 is too small to matter" (X1, H4) | A possibly omitted term worth under 0.4 kHz. | **Right** as far as the size goes (area D checks the estimate). |
+
+One more conclusion needs a correction, in A1 (`helium/approaches/A1_anatomy.md`:76): "the
+mechanism must be short-ranged ... not on a 3d electron". The data say only that the 3³D₁ level is
+shifted by less than about 0.08 MHz (2σ). A long-range effect that falls with distance faster than
+1/r is allowed; A1's own estimate at line 205 assumed a pure 1/r₁₂ form.
+
+## 2. Two structural checks of the published formulas (run 1)
+
+**2a. Non-contact parts** (`noncontact_decomposition.py`). Each row of PYP21 Table 5 minus the
+He⁺ value scaled by the electron density at the nucleus, in α⁷m:
+
+| Term | 2³S | 2³P |
+|---|---|---|
+| E_L | +9.853 | +8.413 |
+| E_SE | +2.094 | +4.146 |
+| E_VP | −0.093 | −0.057 |
+| E_exch | −10.639 | −9.950 |
+| Sum | +1.215 | +2.552 |
+
+The anomaly, −3.5 α⁷m, is three times the sum for 2³S. The three-body term of E_exch is
+2.894 · [ln(2α) + γ − 193/165 + ⟨ln r₂⟩] with ⟨ln r₂⟩ = 1.171, so the effective distance is
+3.2 a.u. A photon of that reduced wavelength has 42 a.u. of energy, 21 times the binding energy
+of He⁺(1s), and close to the Bethe-logarithm energy of He⁺(1s), 39.5 a.u.
+
+**2b. A distant outer electron** (`frozen_core_test.py`). Put the outer electron in a hydrogenic
+orbital of charge Z − 1 far from a 1s core and expand PYP21's printed formulas in 1/n². The
+coefficient of 1/n² vanishes identically for E_SE and E_VP (a real test: changing any one printed
+coefficient breaks it; the output lists eight cases). For E_exch it is
+(88/45) Z⁴ (Z − 1) [ln(2α) + λ + γ − 193/165]/π: only the three-body term acts on a distant
+electron, like a potential (1/r)(ln r + c). This is the long-range retardation effect of
+section 3. It confirms that the printed E_SE and E_VP formulas contain no spurious long-range
+piece.
+
+## 3. The reviewer's model of the three-body term, exact in α·r₂
+
+Files: `thomson_model.py`, `thomson_remainder.py`, `thomson_allorder_test.py`,
+`farzone_check.py`, `c3_quadosc_artifact.py`, with outputs.
+
+### 3.1 What is modelled
+
+- **M1.** Frozen core: electron 1 in the hydrogenic 1s state of charge Z, electron 2 at a fixed
+  distance ρ, averaged afterwards over a hydrogenic outer orbital. No exchange, no penetration.
+- **M2.** One mechanism only: the core electron emits and re-absorbs a transverse photon (dipole
+  coupling), and the outer electron scatters it once through the seagull term e²A²/2m. In the
+  α expansion this is PYP20's single-seagull diagram plus the cross term of YPP18's current
+  correction E_L2. It carries 80/88 of the three-body logarithm.
+- **M3.** The outer electron is a free, static scatterer.
+- **M4.** Dipole approximation for the core electron.
+
+The energy beyond the order-α⁶ term is (4Z⁴/(3π²ρ)) · T_ex(Z²αρ) in α⁷m, with
+T_ex(s) = ∫₀^∞ W(t) f(st) dt. W is the exact dipole response of the 1s electron and f a closed
+function from the photon angular integrals. The α⁷ truncation is
+Φ₇(s) = (4π/3)[ln s + ln(k₀/2) + 0.2063]: a logarithm and a constant.
+
+The lead reviewer of run 4 re-derived the starting formula independently from third-order
+perturbation theory (the three time orderings, the photon normalization and the Thomson angular
+factor) and obtained the same prefactor. That re-derivation is not code; the code checks are in
+3.2.
+
+### 3.2 Checks, all in code
+
+| Check | Result |
+|---|---|
+| C1. Three time orderings reduce to one kernel (SymPy) | residual 0 |
+| C2. Angular integral, closed form against 2D quadrature | 8 × 10⁻²⁶ |
+| C4. Order α⁶: ∫f = −3π²/16, giving α⁴⟨p²⟩/(4ρ²), the square of the Breit vector potential | −1.8505508252 both |
+| C5. Order α⁷: the model's constant against PYP20's single-seagull constant plus E_L2's, as assembled in X1's table: (11/10) ln 2 + γ − 17/15 | 0.206344230184 both; difference 1 × 10⁻¹⁷ |
+| C6. 1s dipole response: closed form against a basis-set solve; sum rule; Bethe logarithm | 1 × 10⁻²⁶; −3/2; 2.98412855577 |
+| Far zone (`farzone_check.py`): moments of f | −3π²/16, −π/4, 0, 5π/8 |
+
+- **C5 is an independent confirmation of a published constant.** It is done in three dimensions
+  and coordinate space, with no dimensional regularization, and shares no code with X1. It covers
+  the largest part of the three-body term. This supports X1's result (P-010, P-011).
+- **C3 printed a mismatch of 0.7.** That is an artefact of the test's own integrator: mpmath's
+  `quadosc` fails on the tail of an integrand with a pole factor. With the tail done by an
+  absolutely convergent form, quadrature and closed form agree (−0.2409191 at x = 7.7;
+  `c3_quadosc_artifact_output.txt`). The closed forms are also confirmed by C4, C5 and the four
+  far-zone moments. The check in `thomson_model.py` should be rewritten; the model does not
+  depend on it.
+- **Far zone.** At large distance the model cancels the order-α⁶ term exactly and leaves
+  α³/(2πρ³) − (5/(4π)) α α_d/ρ⁵. The complete far-zone potential of a charge and a polarizable ion
+  is Kelsey and Spruch's +(11/(4π)) α α_d/ρ⁵, which also contains the Coulomb–transverse exchange
+  that the model omits (quoted from memory, not re-read). So the far zone is well behaved, and it
+  shows the model is one part of a known effect: the retarded (Casimir–Polder-type) interaction
+  of an electron with a polarizable core.
+- **Not done:** T_ex(s) was not recomputed with a second, independent integration code. Its
+  quadrature was checked by doubling the panels (7 digits).
+
+### 3.3 The remainder beyond α⁷
+
+Φ(s) = T_ex(s) − Φ₇(s), in units where the logarithm's coefficient is 4π/3 = 4.19:
+
+| s = Z²αρ | 0.001 | 0.01 | 0.05 | 0.0823 | 0.15 | 0.3 | 1.2 |
+|---|---|---|---|---|---|---|---|
+| exact T_ex | −19.26 | −11.03 | −6.34 | −5.13 | −3.87 | −2.66 | −1.07 |
+| α⁷ truncation Φ₇ | −18.47 | −8.83 | −2.09 | 0.00 | +2.51 | +5.42 | +11.22 |
+| remainder Φ | −0.79 | −2.20 | −4.25 | −5.13 | −6.38 | −8.08 | −12.29 |
+
+- For helium n = 2, s is about 0.09. There the α⁷ truncation is close to zero and the exact value
+  is −5. The truncation is not a usable approximation at this distance.
+- At small s the remainder goes as −27.4 √s. In energy that is a term of order **mα⁷·⁵**
+  (mα²(Zα)⁵·⁵ in the 1/Z expansion), which no integer-power expansion contains. It comes from
+  photon energies near 1/(αρ), where the core electron recoils with momentum of order m√α and
+  feels the nucleus with strength Z√α. The series in √s converges slowly: at s = 0.08 the leading
+  term gives −7.9 against the exact −5.1.
+
+Averaged over the outer orbital, for helium (Z = 2), in α⁷m:
+
+| Outer orbital | α⁷ term | exact | remainder |
+|---|---|---|---|
+| 2s, full screening | −0.26 | −3.11 | **−2.85** |
+| 2s, charge matched to the published Q₃ | −0.69 | −3.83 | **−3.14** |
+| 2p, full screening | +0.50 | −2.55 | **−3.05** |
+| 2p, charge matched to Q₃ | +0.33 | −2.88 | **−3.22** |
+| 3d, full screening | +1.08 | −0.74 | −1.82 |
+
+For scale: the anomaly is −3.505(384) α⁷m for 2³S and −3.65(13) for 2³P (A1). If the missing
+8/88 of the logarithm behaves alike, the remainders grow by 10%.
+
+### 3.4 What fits
+
+- Size and sign for 2³S and 2³P, with no adjustable number.
+- Nearly the same for 2s and 2p, so the 2³S–2³P interval moves by about 0.1 α⁷m or less (measured
+  agreement: 0.020(54) MHz = 0.15(40) α⁷m).
+- No dependence on the nuclear mass (³He and ⁴He offsets agree) and none on spin.
+- Rydberg levels are untouched: the effect falls faster than 1/n³.
+- PYP21's estimate of the α⁸ terms scales one-electron terms with the density at the nucleus. It
+  cannot contain this effect.
+
+### 3.5 The all-order data at 1/Z¹ (`thomson_remainder_output.txt` section 4, `thomson_allorder_test_output.txt`)
+
+At 1/Z¹ the model has no free parameter (both electrons hydrogenic with charge Z). Its remainder
+next to the published all-order remainder G − T (reviewer's reconstruction, area C):
+
+| Z | 2³S data | model 2s | 2³P₀ data | 2³P₂ data | model 2p |
+|---|---|---|---|---|---|
+| 10 | −0.451(57) | −0.244 | −0.410(64) | −0.342(59) | −0.262 |
+| 20 | −0.699(4) | −0.305 | −0.631(6) | −0.492(5) | −0.326 |
+| 40 | −1.074(1) | −0.373 | −0.967(1) | −0.692(1) | −0.400 |
+
+- At Z = 2 the model's 1/Z¹ remainder is −0.138 (2s) and −0.147 (2p). The size needed to explain
+  the helium anomaly is −0.110(12) and −0.114(4) (A3's D*).
+- Subtracting λ times the model from the data and fitting polynomials: with λ = 0 (R2's case)
+  the 2³S intercept is −0.35, −0.25, −0.19, −0.12 for degrees 1 to 4. With λ = 1.1 it is −0.07,
+  −0.03, −0.01, +0.04. The intercept is zero at λ = 1.27(6), 1.13(8), 1.09(8) (2³S, 2³P₀, 2³P₂,
+  quadratic). The value 88/80 = 1.1 would be the whole three-body logarithm.
+- Reading: the "inconsistency" of YPP22a and YPP23 can be what a non-polynomial term does to a
+  polynomial extrapolation. Area C found the same from the data alone: with a √x term the
+  intercept agrees with the α⁷ value, and the fitted coefficient is −1.2(1).
+- Caution: these fits are flexible (area C, finding M1), and the data's remainder contains every
+  other higher-order term. Agreement in sign, size and shape is weak evidence, not a test.
+
+### 3.6 What does not fit, and what is assumed
+
+- **The 3³D₁ level.** Published 3D theory has the order-α⁶ retardation term and no two-electron
+  α⁷ term (arXiv:2006.05115v1, `main.tex` lines 224–227: α⁷ "estimated by scaling the hydrogenic
+  results"; SHA-256 fc1c72c9…). The model then shifts the 3³D₁ level by −0.74 α⁷m = −0.10 MHz
+  (−0.11 with the 88/80 factor). A1 finds theory minus experiment for that level of
+  −0.008(37) MHz and −0.015(61) MHz from two independent transitions
+  (`helium/approaches/A1_anatomy.md`:68). The model misses by 2.5σ and 1.4σ. Either the model
+  over-predicts at 10 a.u., where the Coulomb–transverse exchange it omits matters more, or the
+  3D comparison has an unlisted error (A1 notes a line-shape caveat, line 186), or the model is
+  wrong.
+- For 3d the α⁷ truncation alone would be +1.1 α⁷m = +0.15 MHz, 4σ from the data on the other
+  side. So if the published α⁷ three-body term were applied to 3³D₁ as it stands, that level
+  would disagree too. The α expansion of this effect is not usable at 3d distances either way.
+- One mechanism, 80/88 of the logarithm. The other three-body diagrams and the
+  Coulomb–transverse exchange are not modelled.
+- Frozen core. For 2s and 2p the outer electron penetrates the core; the spread between "full
+  screening" and "matched to Q₃" (0.2–0.3 α⁷m) is only a rough measure of that.
+- Nothing here is certified. The model was written by the reviewer in one run and has had no
+  independent check beyond section 3.2.
+
+## 4. What the hunt has missed
+
+1. **Convergence of the α expansion for the two-electron retardation effect** (sections 2a, 3).
+   Every task so far assumes that if the α⁷ operators are right, the remaining error is PYP21's
+   α⁸ estimate. That estimate cannot see this effect.
+2. **The two-electron part of E_L** (+9.9 α⁷m for 2³S, the largest two-electron number in the
+   theory, from one numerical calculation, YPP18). A2 ranked it; no task has touched it. It is
+   the partner of E_exch in the cancellation and is planned as W3.
+3. **The 3³D₁ level as a test.** A1 uses it only to call the mechanism "short-ranged". It is a
+   quantitative test of any long-range candidate, including the published three-body α⁷ term
+   itself, which the 3D theory omits.
+4. **The second-order terms** (S_EX and the radiative second-order sums) are still taken from the
+   papers. H5 is working on them.
+5. **A blind checker for X1.** The derivation of −193/165 has no `checker` task. Check C5 here
+   covers 80/88 of the logarithm and its constant, but it is a review, not a blind check.
+
+## 5. Proposed next tasks, ranked by the chance of finding the 3.5 α⁷m
+
+- **N1. The three-body retardation energy without the α expansion.** Derive, in code, the
+  two-photon exchange between a bound core electron and an outer electron with the exact
+  nonrelativistic response of the core and the exact retardation phase: all time orderings, both
+  couplings of the outer electron (seagull and p·A), and the Coulomb–transverse exchange. Check
+  three limits: the α⁶ term; the published α⁷ three-body term with −193/165; the Kelsey–Spruch
+  far zone 11/(4π). Then evaluate with the project's 2³S, 2³P and 3³D wave functions (operators
+  of the form δ³(r₁)g(r₂) need only ψ(0, r₂)). Compare with the anomaly and with the 3³D₁ level.
+  Start from `thomson_model.py`. Exploratory; needs a deviation entry, since it is outside W3–W5.
+- **N2. The same function at 1/Z¹ against the all-order data.** With N1's complete function, the
+  1/Z¹ remainder is a parameter-free prediction for Z = 10–40. Subtract it and redo R2's fits.
+  This turns the all-order cross-check from a fit-form question into a test.
+- **N3. A blind checker for N1's model** before anything is built on it: the kernel, the function
+  f, T_ex(s) at five values of s, and the 2s, 2p, 3d averages, from the model statement only.
+- **N4. W3 as planned** (the relativistic Bethe logarithm), with the two-electron part of E_L2
+  reported separately so that it can be compared with N1's low-energy region.
+- **N5. Literature task:** how Rydberg-helium theory treats retardation (Au, Feinberg and Sucher;
+  Babb and Spruch; Drake). There the retarded potential is used whole, not expanded. Check
+  whether its near-zone expansion is known to contain half-integer powers, and what it gives for
+  3D states.
+- **N6. X1c**, the blind check of −193/165, at lower priority: C5 and X1 now agree by two routes
+  on the main part.
+- Lower: further work on H1/R2 fit forms (no power, area C); Feynman-gauge redo (H4's own
+  conclusion); Q₆₃ (0.002 α⁷m).
+
+## 6. Files
+
+`noncontact_decomposition.py`, `frozen_core_test.py`, `halfpower_fits.py`,
+`halfpower_by_group.py` (run 1); `thomson_model.py`, `thomson_remainder.py`,
+`thomson_allorder_test.py` (run 3); `thomson_model_output.txt`, `farzone_check.py`,
+`c3_quadosc_artifact.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
+arXiv:2006.05115v1.

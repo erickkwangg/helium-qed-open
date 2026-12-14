@@ -1,0 +1,7 @@
+RV1 far-zone check of the reviewer's retardation model (exploratory, D-004; estimates)
+f(x) -> -2*pi/3 as x -> 0   (-2 pi/3 expected)
+M_0(eps = 1e-3, 1e-4, 1e-5) = -1.84976542737, -1.85047228539, -1.85054297122   closed form identified: -3*pi**2/16 = -1.8505508252
+M_1(eps = 1e-3, 1e-4, 1e-5) = -0.785397182883, -0.785398153581, -0.785398163299   closed form identified: -pi/4 = -0.785398163397
+M_2(eps = 1e-3, 1e-4, 1e-5) = -0.00195979699029, -0.000196312532516, -1.96345839775e-5   closed form identified: 0 = 0.0
+M_3(eps = 1e-3, 1e-4, 1e-5) = 1.95610125552, 1.96275526867, 1.96342138727   closed form identified: 5*pi/8 = 1.96349540849
+=> far zone of the model: dE -> -dE_6 + alpha^3/(2 pi rho^3) - (5/(4 pi)) alpha alpha_d / rho^5 + ...
