@@ -121,6 +121,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - Hence the two-body current carries 10/11 of the three-body log (RV1's 80/88, derived here).
     - E_L3's cross constant must then be −(2/15)ZQ₃ + (4/5)ZQ₆₂ + (2/5)ZQ₁₈ under the vertex label, or −(22/15)ZQ₃ − (1/5)ZQ₆₂ + (2/5)ZQ₁₈ under the alternative.
     - RV1's recomputation of PYP20's H₁ + E_L3 chain (8/45 of the 88/45 logarithm, claim P-037) matches the vertex label. Our own E_L3 cross constant is not computed yet.
+    - Only the ZQ₃ part is a firm test. The ZQ₆₂ and ZQ₁₈ targets assume that E_L1's and the one-body current's cross parts add none of those operators after reduction to PYP21's basis. Their raw forms have no Z, but eigenstate identities can create ZQ₁₈-type terms.
   - **Largest cross piece (estimate).** The two-body-current cross term of E_L2 at leading order, for 2³S: **E_L2,B = +0.289 268 (u 8 × 10⁻⁶)** in units of mα²(Zα)⁵.
     - Method: a one-electron problem with the longitudinal averaged Breit tensor W = 2Φ − Ψ″, summed over H2 run 7's p-channel pseudo-states.
     - Check: the sum rule reproduces the exact D_2b,cross = −0.602 162 to 6 × 10⁻⁸.

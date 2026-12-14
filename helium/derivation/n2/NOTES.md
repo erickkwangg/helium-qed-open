@@ -114,7 +114,7 @@ D_cross is the 1/k coefficient of k P(k) for the cross terms, in RBL22's normali
 - the contact term of ∂^i∂^j(1/r), −(4π/3)δ^ij δ³(r), was checked by a Gaussian test integral.
 
 Results:
-- **E_L1's cross part has no Z-dependent operator.** The Z-dependent parts of H_Breit are functions of r_a alone, so they commute with p_b. The second-order part is 8π⟨H_B G′ δ³(r₁₂)⟩, which is 0 for a triplet.
+- **E_L1's cross part has no Z-dependent operator.** The Z-dependent parts of H_Breit are functions of r_a alone, so they commute with p_b. The second-order part is 8π⟨H_B G′ δ³(r₁₂)⟩, which is 0 for a triplet. This holds for the raw commutator form. Eigenstate identities can turn e–e operators into combinations that contain Z, for example YPP18's identity for p(δ/r³ − 3rr/r⁵)p, which produces (Zr₁/r₁³ − Zr₂/r₂³)·r/r³, a ZQ₁₈-type operator.
 - **E_L2's one-body current** p_a p_a² meets only the e–e potential in [V, p_b], so it carries no Z either.
 - **E_L2's two-body current:** D_2b,cross = −ZQ₆₂ − (4/3)ZQ₃ − 2Q₁₀. Q₁₀ scales as Z⁴, so it does not reach 1/Z¹. The Z-dependent part is exactly twice YPP18's D_2b^L (arXiv:1808.00806v3, `bethe_rel_v4.tex`, SHA-256 9c93d826…cb63943c, lines 808–812; the file name differs from the `main.tex` that run 1's note gave, but the hash is the same). So under the vertex label all of YPP18's D_2b^L is cross. Its partner paired with p_a has +2Q₁₀ and no Z; that is why YPP18's total has no Q₁₀.
 
@@ -131,6 +131,7 @@ Results:
 | ZQ₆₂ | −1/5 | −1 | +4/5 | −1/5 |
 | ZQ₁₈ | +2/5 | 0 | +2/5 | +2/5 |
 
+- **Assumption behind the table.** After reduction to PYP21's operator basis, E_L1's cross part and the one-body current's cross part add nothing to ZQ₃, ZQ₆₂ or ZQ₁₈. For ZQ₃ PYP20's split of the diagrams supports this (see below). For ZQ₆₂ and ZQ₁₈ it is not checked, because of the identities noted in section 4.2. So only the ZQ₃ row is a firm test.
 - So the two-body current carries 10/11 of the three-body logarithm. That is RV1's "80/88" (P-037), now derived from the α expansion.
 - The ZQ₃ coefficient of E_L3's cross constant decides the label: −2/15 under the vertex label, −22/15 under the momentum label. It is not computed yet. It needs ⟨T_a (H − E)³ T_b⟩ and ⟨W_a (H − E)³ p_b⟩ (YPP18 eq:PL3c and appendix C) for a ≠ b, to first order in the e–e interaction.
 - **Support from the literature, not our own computation.** RV1 recomputed PYP20's chain "H₁ + E_L3" from PYP20's starting formula (claim P-037). That chain carries 8/45 of the 88/45 three-body logarithm, which is exactly the 1/11 (−2/15 of −22/15) that the vertex label leaves to E_L3. Under the momentum label E_L3 would have to carry all of it. So PYP20's own split of the diagrams agrees with the vertex label.
