@@ -26,7 +26,9 @@ Judgment (power counting, stated in the output): for 2^3S, S_FS = O(Z^4), so S_F
   function (both electrons are s waves; checked symbolically below), so it acts only on the first-order part of the
   wave function (one power of 1/Z), and the two-body spin-spin and spin-other-orbit parts are one power of Z lower
   than the one-body part (1/r^3 ~ Z^3 against Z/r_a^3 x p ~ Z^4). Every product in S_FS therefore carries at least
-  Z^4 x Z^4 / Z^2 x Z^-2 or Z^4 x Z^3 / Z^2 x Z^-1 or Z^3 x Z^3 / Z^2 = Z^4.
+  Z^4 x Z^4 / Z^2 x Z^-2 or Z^4 x Z^3 / Z^2 x Z^-1 or Z^3 x Z^3 / Z^2 = Z^4. The resolvent stays O(Z^-2): H_fs keeps J
+  and parity, and the only other even-parity state at E0, 1s2s 1S0, has J = 0, so no intermediate state is degenerate.
+  (For 2^3P this fails: 1s2p 1P1 is degenerate with 2^3P1 at leading order; NOTES.md section 4f.)
 For 2^3P the centroid needs S_FS_1, and Table 2 prints 2^3P_0 and 2^3P_2 only (they also need the non-log
   J-dependent terms of arXiv:1001.5116v2, NOTES 6 (c')), so 2^3P is assembled but not compared.
 Comparison (2^3S only): YPP23 Table 2 (S5/S6-checked CSV) prints c0^(7,0) = -11.324577 (analytic, YPP23 eq:27) and
