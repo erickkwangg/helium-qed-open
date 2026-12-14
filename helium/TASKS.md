@@ -150,7 +150,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     1. E_L1's leading-order cross term with the e–e Breit operators. Its log constant, reduced together with the e–e operators of E_L2 and E_L3, must bring the ZQ₁₈ row to +2/5 (a check);
     2. the first-order corrections of the one-body cross terms (E_L1, E_L2's one-body current, E_L3), extending `n2_bethe_cross.py`;
     3. T_N with u, and the comparison. 2³P is still open.
-- Run 4 (exploratory, D-007). NOTES.md section 6; code `n2_l1ee_cross.py` (estimate; the kernel and identities exact SymPy); tests `tests/test_n2_l1ee_cross.py` (5).
+- Run 4 (exploratory, D-007). NOTES.md section 6; code `n2_l1ee_cross.py` (estimate; the kernel and identities exact SymPy); tests `tests/test_n2_l1ee_cross.py` (6).
   - **E_L1's cross term with the e–e Breit operators, at leading order, 2³S: E_L1,ee,cross = +0.001 148 (u 3 × 10⁻¹¹, estimate)**, in units of mα²(Zα)⁵. Vertex part +0.000 545, perturbed-wave-function part +0.000 604. That is 250 times smaller than E_L2,B, so it does not move T_N.
     - Only H_ee = πδ³(r₁₂) − ½p₁Op₂ contributes at this order. The one-body Breit terms keep each electron's l, so they make no cross term.
     - Method: O is divergence-free, so every matrix element uses currents that never differentiate a pseudo-state. The angular kernel is Ω = (32π²/3)/r_> − (32π²/15)r_<²/r_>³ (exact SymPy).
@@ -158,6 +158,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - Ω against angular quadrature, and against a second derivation (divergence form with multipoles) for test functions.
     - The vertex sum rule to 10⁻³⁷.
     - The log constant must be ⟨[p₁,[H_ee,p₂]]⟩. Its Breit-tensor part vanishes for s-orbital products and its δ part is −Q6T/2 = −1/324. The sums give exactly that: the δ part is −1/324 (H2's independent Q6T), and the Breit parts of vertex and pwf (∓0.007 422) cancel to 10⁻⁴⁰. This checks the relative sign of the two Breit forms.
+    - With 1/r₁₂ in place of H_ee, the same vertex + pwf formulas reproduce run 1's α⁵ cross term ℓ₁,cross (1.711 041 52 × 10⁻⁴) to 10⁻¹⁴, and its two parts to all printed digits. Run 1 used H2's machinery in a different formulation.
   - **T_N = 0.2217 + 0.2893 + 0.0011 = 0.512 + (the rest).** The rest is the first-order (1/Z) corrections of the cross terms with one-body operators. Only E_L3's has a sizeable log constant (Z part −0.0604, run 3). T_N is still not decided.
   - Housekeeping: claim P-043's row had unescaped "|" characters (run 3); escaped.
   - **Next run, in order** (NOTES.md section 6.5 has formulas):

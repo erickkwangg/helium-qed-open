@@ -639,7 +639,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The question: the two-photon-exchange constant T_N still lacks some "cross" pieces of the relativistic Bethe logarithm. In a cross piece, a soft photon leaves one electron and is absorbed by the other.
   - This run computed the cross piece in which the two electrons also exchange a Breit photon (their relativistic magnetic interaction), at leading order. It belongs to E_L1.
   - How: a sum over one-electron pseudo-states, as in run 2. The Breit interaction is "transverse", so every matrix element can be written without differentiating a pseudo-state. The angular part then collapses to one simple kernel, derived exactly in SymPy.
-  - Code: helium/derivation/n2/n2_l1ee_cross.py; notes in NOTES.md section 6; 5 new tests. Exploratory (D-007).
+  - Code: helium/derivation/n2/n2_l1ee_cross.py; notes in NOTES.md section 6; 6 new tests. Exploratory (D-007).
 - Found:
   - **The piece is tiny: +0.001 148** (units of mα²(Zα)⁵; estimate, basis error 3 × 10⁻¹¹). It is 250 times smaller than run 2's main piece (+0.289), so it does not move T_N.
   - **T_N = 0.512 plus pieces not yet computed.** That is still inside RV1's model window (0.50–0.54). The polynomial window (0.31–0.33) would need the missing pieces to add about −0.19. T_N is not decided.
@@ -647,13 +647,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - The angular kernel agrees with direct numerical integration, and with a second derivation done a different way.
     - An exact test. The piece's log constant must be −1/324 here, all from the contact (δ) term, while the two Breit parts cancel. The sums give exactly that, to 38 digits.
     - That test checks the two halves of the calculation (vertex and perturbed wave function) against each other, and the contact term against H2's independent code.
+    - The same formulas, with the ordinary Coulomb repulsion in place of the Breit operators, reproduce run 1's lower-order (α⁵) cross term to 14 digits, and both of its parts. Run 1 had computed it with H2's code, in a different formulation.
   - For the next run: the self-energy group alone carries E_L's ln²Z term. So the cross parts can have no net ln k/k term at large photon energy. That simplifies the subtractions in the remaining pieces.
   - Housekeeping: claim P-043's table row had unescaped "|" characters that broke its columns; fixed.
   - Nothing in the papers asked me to act outside the rules.
-- Tests: 460 passed, 6 skipped, none failed. The suite ran in two parallel processes, started before my edits:
+- Tests: 461 passed, 6 skipped, none failed. The suite ran in two parallel processes, started before my edits:
   - group 1 (test_a1 … test_h2_run7): 227 passed, 6 skipped (4 min);
   - group 2 (test_h3 … test_x1): 228 passed (30 min). This includes test_h4_gauge_operator.py, which failed on run 3's runner and passes on this one;
-  - the new tests/test_n2_l1ee_cross.py: 5 passed, after the last change to the script.
+  - the new tests/test_n2_l1ee_cross.py: 6 passed, after the last change to the script.
 
   The ledger tests were run again after the edits to CLAIMS.md, TASKS.md and this journal.
 - Next:

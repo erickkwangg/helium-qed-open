@@ -36,7 +36,11 @@ Method.
                 Gamma_nm = e_n + e_m - E0,  subtracted integral c Delta ln Delta.
   * Checks: (i) Omega against direct angular quadrature; (ii) Omega against the divergence form; (iii) the radial
     formula against quadrature; (iv) sum rule: the vertex D (coefficient of 1/k) from the pseudo-state sums equals the
-    same expression evaluated directly with the source functions R_s' (completeness); (v) convergence over bases.
+    same expression evaluated directly with the source functions R_s' (completeness); (v) convergence over bases;
+    (vii) the total log constant equals <[p1^k, [H_ee, p2^k]]> = -Q6T_0/2 (delta part), with the Breit-tensor parts of
+    vertex and pwf cancelling (SymPy identities for the double commutator and for laplacian O);
+    (vi) the same vertex + pwf formulas with H_ee -> 1/r12 reproduce run 1's alpha^5 cross term l1_cross and its split
+    (n2_bethe_cross_output.txt, from H2 run 7's machinery in a different formulation).
 
 Run: python helium/derivation/n2/n2_l1ee_cross.py [--quick]
 """
@@ -289,6 +293,66 @@ def run(kmin, kmax, sub, mono):
                 EB=pre * parts["vertex B"], Edelta=pre * parts["vertex delta"])
 
 
+def coulomb_l1_cross(kmin, kmax, sub):
+    """Check (vi): the same vertex + pwf formulas with H_ee -> 1/r12 give the cross part of the first-order
+    nonrelativistic Bethe-log numerator, N1_cross = -(I_ver + I_pwf), and l1_cross = N1_cross/D0 with D0 = 9/4.
+    Run 1 (n2_bethe_cross_output.txt) found l1_cross = 1.711 041 52e-4 with H2 run 7's machinery (a different
+    formulation: Daleckii-Krein divided differences, both exchange symmetries), split into psi1 part
+    -0.004 823 835 151 and vertex part +0.005 208 819 493 (N1 = -(our I)).
+    Coulomb matrix elements: sum_k <(n,k) b|1/r12|a (m,k)> = int int r1^2 r2^2 (F_n R_a)(r1) (F_m R_b)(r2) r</r>^2
+    (angular factor (3/(16 pi^2)) (4 pi)^2/3 = 1); the same for <(n,k)(m,k)|1/r12|a b>."""
+    basis = bl.channel_basis(1, kmin, kmax, sub)
+    E, C = bl.pseudo_states(basis, 1)
+    nb = len(basis)
+    F = [[(mp.mpf(1), n0, mp.mpf(z))] for (n0, z) in basis]
+    mono1 = [(1, mp.mpf(1))]  # Omega_C = r< / r>^2
+    wv = {}
+    for s in ("1s", "2s"):
+        ov = bl.overlaps(basis, DRS[s])
+        wv[s] = [mp.fsum(C[i, m] * ov[i] for i in range(nb)) for m in range(nb)]
+
+    def plain(Fi, R):
+        return [(cf * cr, jf + jr, af + ar) for (cf, jf, af) in Fi for (cr, jr, ar) in R]
+    Cps = {}
+    for sa in ("1s", "2s"):
+        for sb in ("1s", "2s"):
+            M = mp.matrix(nb, nb)
+            Aa = [plain(F[i], RS[sa]) for i in range(nb)]
+            Ab = [plain(F[i], RS[sb]) for i in range(nb)]
+            for i in range(nb):
+                for j in range(nb):
+                    M[i, j] = kfun(Aa[i], Ab[j], mono1)
+            Cps[(sa, sb)] = C.T * M * C
+    dl = {s: [E[m] - EPS[s] for m in range(nb)] for s in EPS}
+    tiny = mp.mpf(10) ** -25
+
+    def Lfun(x, y):
+        if abs(x - y) < mp.mpf(10) ** -20:
+            return -(mp.log(x) + 1)
+        return -(x * mp.log(x) - y * mp.log(y)) / (x - y)
+    Iver = Ipwf = Dv = Dp = mp.mpf(0)
+    for (s1p, s2p, sgp) in PAIRS:
+        for (s1, s2, sg) in PAIRS:
+            for n in range(nb):
+                for m in range(nb):
+                    dn, dm = dl[s1p][n], dl[s2][m]
+                    cv = sgp * sg * wv[s1p][n] * wv[s2][m] * Cps[(s1, s2p)][n, m] / 3
+                    Dv += cv
+                    if abs(dn) > tiny and abs(dm) > tiny:
+                        Iver += cv * Lfun(dn, dm)
+                    gam = E[n] + E[m] - E0
+                    cp_ = 2 * sgp * sg * Cps[(s1p, s2p)][n, m] * (-1 / gam) * wv[s1][n] * wv[s2][m] / 3
+                    Dp += -cp_ * dm
+                    if abs(dm) > tiny:
+                        Ipwf += cp_ * dm * mp.log(dm)
+    n1 = -(Iver + Ipwf)
+    # Run 1's split uses F(x) = x ln(2x), i.e. the log cutoff theta(k - 1/2) instead of theta(k - 1). Moving the
+    # cutoff from 1 to 1/2 changes each subtracted integral by -ln2 x (its log constant), so N = -I changes by
+    # +ln2 x D: run 1's vertex part is ours + ln2 D_ver, its psi1 part ours + ln2 D_pwf; the total D is 0.
+    return dict(nb=nb, N1=n1, l1=n1 / (mp.mpf(9) / 4), psi1=-Ipwf, vertex=-Iver, D=Dv + Dp, Dv=Dv, Dp=Dp,
+                vertex_run1conv=-Iver + mp.log(2) * Dv, psi1_run1conv=-Ipwf + mp.log(2) * Dp)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
@@ -337,6 +401,16 @@ def main():
     ok = check_double_commutator()
     w(f"   [p1^k, [f(r1 - r2), p2^k]] = -laplacian f on a test function (SymPy): {ok}")
     ok2 = check_laplacian_O()
+    cc = coulomb_l1_cross(-2, 10, 3)
+    run1 = (HERE / "n2_bethe_cross_output.txt").read_text()
+    import re
+    m4 = re.search(r"RESULT sub 4 l1 \S+ l1_cross (\S+)", run1)
+    msp = re.search(r"kmin=-5 kmax=16 sub=4.*?psi1 part (\S+), vertex (\S+)\)", run1, re.S)
+    w(f"check (vi), the same vertex + pwf formulas with H_ee -> 1/r12 (alpha^5 analogue; basis 2^(k/3), [-2, 10], "
+      f"{cc['nb']} functions): l1_cross = {mp.nstr(cc['l1'], 13)} against run 1's {m4.group(1)} (H2 run 7's machinery);"
+      f" in run 1's log convention (cutoff 1/2) psi1 part {mp.nstr(cc['psi1_run1conv'], 12)} (run 1: {msp.group(1)}),"
+      f" vertex {mp.nstr(cc['vertex_run1conv'], 12)} (run 1: {msp.group(2)}); log constants {mp.nstr(cc['Dv'], 10)}"
+      f" + {mp.nstr(cc['Dp'], 10)} = {mp.nstr(cc['D'], 3)} (4 pi <delta(r12)> = 0)")
     w(f"   laplacian O^ij = (2/r^5)(delta^ij r^2 - 3 r^i r^j) - (16 pi/3) delta^ij delta^3(r) (regular part and trace,"
       f" SymPy): {ok2}")
     w("   so the raw log constant is <[p1^k, [H_ee, p2^k]]> = -pi <lap delta^3(r12)> + <(delta^ij/r^3 - 3 r^i r^j/r^5)"

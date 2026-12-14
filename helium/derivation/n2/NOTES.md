@@ -259,6 +259,11 @@ Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
   - **The pseudo-state sums agree.** The δ part comes out −1/324 = −Q6T,₀/2, to 2 × 10⁻³⁸. The Breit-tensor parts of the vertex (−0.007 422) and of the pwf (+0.007 422) cancel to 10⁻⁴⁰.
   - This checks the relative sign and normalisation of the vertex and pwf Breit forms, which are derived differently, and the δ term's angular factor against H2's independent code.
 - **Convergence.** Five bases (22 to 44 functions, spacings 2^(1/2) and 2^(1/3)) agree to 3 × 10⁻¹¹.
+- **The framework against run 1 (α⁵ analogue).** With H_ee replaced by the Coulomb 1/r₁₂, the same vertex and pwf formulas give the cross part of the first-order nonrelativistic Bethe logarithm.
+  - Result: ℓ₁,cross = 1.711 041 519 5 × 10⁻⁴, against run 1's 1.711 041 519 4 × 10⁻⁴ (difference 10⁻¹⁴).
+  - Run 1 used H2 run 7's machinery in a different formulation (divided differences of x ln 2x, both exchange symmetries).
+  - The split also agrees to all printed digits: ψ₁ part −0.004 823 835 151 and vertex +0.005 208 819 493. To compare, our parts are converted to run 1's log cutoff (k = ½ instead of 1), which shifts each part by ln 2 times its log constant (±0.006 401). The total log constant is 0.
+  - This checks the factors of 2, the exchange signs, the two-resolvent k-integral and the pwf normalisation of this run's framework. It does not check the Breit kernel itself; the kernel checks above do that.
 
 ### 6.3 Result
 
@@ -304,4 +309,4 @@ Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
 | [n2_l3_cross.py](n2_l3_cross.py), [n2_l3_cross_output.txt](n2_l3_cross_output.txt) | Run 3, section 5: the Z part of E_L3's cross constant from its definition, the comparison with YPP18's printed T₂ and T₄, and the label test (about 4 minutes) |
 | tests/test_n2_l3_cross.py | Run 3: the commutator identity, the contact term, T₂ and T₄ against YPP18 with the exact fit, the label rows, the vanishing Z-free terms, the committed result lines (5 tests, about 4 minutes) |
 | [n2_l1ee_cross.py](n2_l1ee_cross.py), [n2_l1ee_cross_output.txt](n2_l1ee_cross_output.txt) | Run 4, section 6: E_L1's cross term with the e–e Breit operators at leading order, by pseudo-state sums; the kernel Ω, its checks, the log-constant split (five bases, about 6 minutes; `--quick` runs two) |
-| tests/test_n2_l1ee_cross.py | Run 4: Ω in closed form and its three routes, the ₂F₁ formula against quadrature, the SymPy identities, the sum rule and log constant (−Q6T,₀/2, Breit parts cancelling) in a small basis, the committed central value and sum rules (5 tests, about 1 minute) |
+| tests/test_n2_l1ee_cross.py | Run 4: Ω in closed form and its three routes, the ₂F₁ formula against quadrature, the SymPy identities, the sum rule and log constant (−Q6T,₀/2, Breit parts cancelling) in a small basis, the Coulomb analogue against run 1's ℓ₁,cross and split, the committed central value and sum rules (6 tests, about 2 minutes) |

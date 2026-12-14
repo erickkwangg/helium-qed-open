@@ -6,20 +6,21 @@ checks of the kernel (25 digits):
    Omega(2.5, 0.9): closed form 41.0188128213893, quadrature 41.0188128213893, diff 0.0
    K[r e^-r, (1+r) e^-2r]: via Omega (quadrature) 110.183230060569; divergence form with multipoles (quadrature) 110.183230060569; via Omega and the 2F1 formula 110.183230060569
    multipole K_1 of r12 at (0.6, 1.9): formula -0.58803324099723, quadrature -0.58803324099723
-basis zeta = 2^(k/2), k/2 in [-2, 8] (22 functions): E_ver = 0.000544644263911 (B 0.0009714340759, delta -0.000426789812); E_pwf = 0.000603690885859; total E_L1,ee,cross = 0.00114833514977  [55 s]
+basis zeta = 2^(k/2), k/2 in [-2, 8] (22 functions): E_ver = 0.000544644263911 (B 0.0009714340759, delta -0.000426789812); E_pwf = 0.000603690885859; total E_L1,ee,cross = 0.00114833514977  [54 s]
    sum rule: D_ver = -0.0105081633445204, direct -0.0105081633445204, diff -5.83e-40; pwf A = -0.0188147946499, D_pwf = 0.00742174359143; D_ver + D_pwf = -0.00308641975309
-basis zeta = 2^(k/2), k/2 in [-2, 10] (26 functions): E_ver = 0.000544644261456 (B 0.0009714340722, delta -0.0004267898107); E_pwf = 0.000603690889907; total E_L1,ee,cross = 0.00114833515136  [83 s]
+basis zeta = 2^(k/2), k/2 in [-2, 10] (26 functions): E_ver = 0.000544644261456 (B 0.0009714340722, delta -0.0004267898107); E_pwf = 0.000603690889907; total E_L1,ee,cross = 0.00114833515136  [81 s]
    sum rule: D_ver = -0.0105081633445204, direct -0.0105081633445204, diff -5.64e-40; pwf A = -0.0188147946485, D_pwf = 0.00742174359143; D_ver + D_pwf = -0.00308641975309
-basis zeta = 2^(k/2), k/2 in [-2, 12] (30 functions): E_ver = 0.000544644261478 (B 0.0009714340721, delta -0.0004267898107); E_pwf = 0.000603690890025; total E_L1,ee,cross = 0.0011483351515  [120 s]
+basis zeta = 2^(k/2), k/2 in [-2, 12] (30 functions): E_ver = 0.000544644261478 (B 0.0009714340721, delta -0.0004267898107); E_pwf = 0.000603690890025; total E_L1,ee,cross = 0.0011483351515  [118 s]
    sum rule: D_ver = -0.0105081633445204, direct -0.0105081633445204, diff -1.25e-40; pwf A = -0.0188147946481, D_pwf = 0.00742174359143; D_ver + D_pwf = -0.00308641975309
-basis zeta = 2^(k/3), k/3 in [-2, 10] (38 functions): E_ver = 0.000544644269834 (B 0.000971434078, delta -0.0004267898082); E_pwf = 0.000603690908063; total E_L1,ee,cross = 0.0011483351779  [181 s]
+basis zeta = 2^(k/3), k/3 in [-2, 10] (38 functions): E_ver = 0.000544644269834 (B 0.000971434078, delta -0.0004267898082); E_pwf = 0.000603690908063; total E_L1,ee,cross = 0.0011483351779  [179 s]
    sum rule: D_ver = -0.0105081633445204, direct -0.0105081633445204, diff 1.08e-37; pwf A = -0.0188147945668, D_pwf = 0.00742174359143; D_ver + D_pwf = -0.00308641975309
-basis zeta = 2^(k/3), k/3 in [-2, 12] (44 functions): E_ver = 0.000544644269808 (B 0.000971434078, delta -0.0004267898082); E_pwf = 0.000603690908088; total E_L1,ee,cross = 0.0011483351779  [262 s]
+basis zeta = 2^(k/3), k/3 in [-2, 12] (44 functions): E_ver = 0.000544644269808 (B 0.000971434078, delta -0.0004267898082); E_pwf = 0.000603690908088; total E_L1,ee,cross = 0.0011483351779  [260 s]
    sum rule: D_ver = -0.0105081633445204, direct -0.0105081633445204, diff 3.41e-38; pwf A = -0.0188147945668, D_pwf = 0.00742174359143; D_ver + D_pwf = -0.00308641975309
 spread of the total over the bases: 2.81e-11
 central (largest basis): E_L1,ee,cross = 0.001148335178, u = 2.8e-11 (ESTIMATE: spread over the bases)
 log constant D_ver + D_pwf = -0.00308641975308642; expected <[p1^k, [H_ee, p2^k]]> = -Q6T_0/2 = -0.00308641975308642 (Q6T_0 = 1/162 from H2's hydrogenic_lo.q6t); diff 1.55e-38
    split: delta part (vertex only) -0.00308641975308642 (expected -Q6T_0/2, diff 1.55e-38); Breit-tensor parts vertex -0.00742174359143393 + pwf 0.00742174359143393 = 1.44e-41 (expected 0)
    [p1^k, [f(r1 - r2), p2^k]] = -laplacian f on a test function (SymPy): True
+check (vi), the same vertex + pwf formulas with H_ee -> 1/r12 (alpha^5 analogue; basis 2^(k/3), [-2, 10], 38 functions): l1_cross = 0.000171104151953 against run 1's 0.000171104151942811 (H2 run 7's machinery); in run 1's log convention (cutoff 1/2) psi1 part -0.00482383515125 (run 1: -0.004823835151), vertex 0.00520881949314 (run 1: 0.005208819493); log constants -0.006401463192 + 0.006401463192 = 1.43e-37 (4 pi <delta(r12)> = 0)
    laplacian O^ij = (2/r^5)(delta^ij r^2 - 3 r^i r^j) - (16 pi/3) delta^ij delta^3(r) (regular part and trace, SymPy): True
    so the raw log constant is <[p1^k, [H_ee, p2^k]]> = -pi <lap delta^3(r12)> + <(delta^ij/r^3 - 3 r^i r^j/r^5) p1^i p2^j> - (8 pi/3) <delta^3(r12) p1.p2>; for s-orbital products at leading order the last two vanish (transverse kernel, gradient currents; psi(r, r) = 0)

@@ -68,6 +68,19 @@ def test_small_basis_sum_rule_value_and_log_constant():
     assert abs(float(r["Ever"] + r["Epwf"]) - central) < 1e-8
 
 
+def test_coulomb_analogue_reproduces_run1():
+    """With H_ee -> 1/r12 the same vertex + pwf formulas give run 1's l1_cross and its split (H2 run 7's machinery)."""
+    run1 = (ROOT / "helium" / "derivation" / "n2" / "n2_bethe_cross_output.txt").read_text()
+    l1 = mp.mpf(re.search(r"RESULT sub 4 l1 \S+ l1_cross (\S+)", run1).group(1))
+    m = re.search(r"kmin=-5 kmax=16 sub=4.*?psi1 part (\S+), vertex (\S+)\)", run1, re.S)
+    psi1, vert = mp.mpf(m.group(1)), mp.mpf(m.group(2))
+    r = le.coulomb_l1_cross(-2, 10, 3)  # 38 functions; the 22-function basis agrees only to 3e-10
+    assert abs(r["l1"] - l1) < 1e-12
+    assert abs(r["psi1_run1conv"] - psi1) < 1e-11
+    assert abs(r["vertex_run1conv"] - vert) < 1e-11
+    assert abs(r["D"]) < mp.mpf(10) ** -30
+
+
 def test_committed_output_sum_rules():
     """Every basis line in the committed output has its sum rule at working precision."""
     out = OUT.read_text()
