@@ -4,3 +4,5 @@
 3. 2^3S: |Delta E| = |b3| Z <Q18>/(2 pi) = 0.003694 alpha^7 m = 0.503 kHz (estimate)
 3. 2^3P: |Delta E| = |b3| Z <Q18>/(2 pi) = 0.009874 alpha^7 m = 1.34 kHz (estimate)
    coefficient needed to move 2^3S by the 3.5 alpha^7 m anomaly: |b3| = 970.4
+4. 2^3S: nuclear part 0.503 kHz, e-e partner 0.59 kHz, opposite signs (project: P-012 and P-024), net |0.087| kHz
+4. 2^3P: nuclear part 1.34 kHz, e-e partner 0.962 kHz, opposite signs (project: P-012 and P-024), net |0.38| kHz

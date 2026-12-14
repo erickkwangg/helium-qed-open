@@ -1,0 +1,29 @@
+RV1 reviewer's model averaged over a real 2^3S wave function (exploratory, D-004; estimates)
+
+Wave function: ../G_wavefunctions/indep_hyl.py, exponents (2, 17/20), two basis sizes.
+Radial weight w(r) = 2 r^2 psi(0,r,r)^2 / <psi|psi>;  <4 pi delta^3(r1) g(r2)> = Int w g dr.
+
+  omega   N     E                        Q1          Q3          Q52        <ln r2>_w
+  8      165   -2.1752293744540310672  16.592083    4.648720    8.125983   1.17079
+  10     286   -2.1752293775253150997  16.592075    4.648724    8.125983   1.17079
+  PYP21 Table 4 (2^3S):                  16.592071    4.648724    8.125982   1.17079
+
+Model energies, E = (2Z/(3 pi^2)) <4 pi delta^3(r1) T(Z^2 alpha r2)/r2>, in alpha^7 m
+(one mechanism, 80/88 of the three-body logarithm; multiply by 1.1 if the rest behaves alike):
+  omega   alpha^7 term   (closed form in Q3, Q52)   exact (model)   remainder   remainder x 1.1
+  8            0.3529         0.3529                  -3.0729     -3.4259     -3.7685
+  10           0.3529         0.3529                  -3.0729     -3.4259     -3.7685
+  hydrogenic stand-ins (thomson_remainder_output.txt): 2s zeff=1: -0.26, -3.11, -2.85;  2s matched to Q3: -0.69, -3.83, -3.14
+
+Where the remainder comes from (omega = 10), by r2 in a.u.:
+  0-1: -0.023   1-2: -0.360   2-4: -1.687   4-8: -1.286   beyond 8: -0.071   sum -3.426
+
+For scale: the 2^3S anomaly is -3.505(384) alpha^7 m (A1).
+The published two-electron numbers for the same physics (PYP21 Table 5, non-contact parts,
+noncontact_decomposition_output.txt): E_exch = -10.639, E_L = +9.853, sum -0.786.
+  three-body term of E_exch, (88/45) Z delta(r1)/r2 [ln(2 alpha r2) + gamma - 193/165]: -10.5585
+  the part of it that belongs to this mechanism (16/9 of the logarithm, constant -272/135 + (8/45) ln 2): -9.3207
+  so the finite low-energy partner the model implies in E_L is  alpha^7 term - that part = 9.6736
+  = (8Z/(9 pi)) Q3 ln(Z^2 k0/2) = 9.6736, with Z^2 k0/2 = 39.54 a.u., the Bethe-logarithm energy of He+(1s).
+  Published non-contact E_L: +9.853.  A cutoff-convention slip by a factor 2 (4) inside the logarithm
+  of the three-body term would move it by 2.01 (4.01).

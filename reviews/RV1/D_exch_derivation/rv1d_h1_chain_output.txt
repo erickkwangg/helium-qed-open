@@ -1,0 +1,9 @@
+RV1 area D check 3: the H_1 + E_L3 chain of the contact term, own plane-wave algebra, d = 3
+numerator, orientation 1 (photon to electron 1), times 1/(1 - 2Kc + K^2): -(c - 1)*(c + 1)/3
+numerator, orientation 2 (photon to electron 2), times 1/(1 + 2Kc + K^2): -(c - 1)*(c + 1)/3
+F0 = 4/9  F1 = 0  F2 = -4/45
+low-energy kernel, contact combination c_L3 = F2/2 = -2/45  (X1/PYP20: 2/15 - 8/45 = -2/45)
+A = 2 F2 = -8/45  (X1/PYP20: -8/45)
+power term: 2 Int_mu K^-3 F0 = F0/mu^2 with F0 = 4/9  (X1: only b2 has one, (4/3)/mu^2, i.e. 4/9 in b1 + b2/3)
+B (estimate) = -0.272592592592593   X1/PYP20: -184/675 = -0.272592592592593   difference 1.64e-20
+(series below K = 1/20 truncated at K^13; its neglected remainder is of order (1/20)^11)

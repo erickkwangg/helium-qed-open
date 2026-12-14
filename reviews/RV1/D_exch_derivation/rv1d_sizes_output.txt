@@ -1,0 +1,17 @@
+L = ln(alpha^-2/2) = 9.147340138
+2^3S: Z Q3/pi = 2.95947
+   E_exch three-body contact term (Q3 const, Q3 log, Q52): -2.38188 + -13.23485 + 5.0582 = -10.55852 alpha^7 m
+   the 11 other first-order operators (project table): sum -0.02028, largest single entry 0.0207129
+   second-order terms (project table): -0.060327236;  total -10.63913  (PYP21 Table 5: -10.639)
+   the anomaly needs -3.5048 alpha^7 m, i.e. a change of the coefficient of Z Q3/pi by -1.1843
+   a factor 2 in the argument of the Q3 logarithm, (44/45) ln 2 * Z Q3/pi = 2.0058 alpha^7 m
+   Z Q3 terms elsewhere: E_SE constant -2.481, E_SE log -37.8998, E_VP 0.761 alpha^7 m
+   relative change of E_SE's log coefficient (1-11Z)/15 that equals the anomaly: 0.0925
+2^3P: Z Q3/pi = 2.769147
+   E_exch three-body contact term (Q3 const, Q3 log, Q52): -2.2287 + -12.38372 + 4.67744 = -9.934974 alpha^7 m
+   the 11 other first-order operators (project table): sum -0.0159, largest single entry 0.0571461
+   second-order terms (project table): 2.0137099999999994e-05;  total -9.950857  (PYP21 Table 5: -9.95)
+   the anomaly needs -3.6503 alpha^7 m, i.e. a change of the coefficient of Z Q3/pi by -1.3182
+   a factor 2 in the argument of the Q3 logarithm, (44/45) ln 2 * Z Q3/pi = 1.8768 alpha^7 m
+   Z Q3 terms elsewhere: E_SE constant -2.3215, E_SE log -35.4625, E_VP 0.7121 alpha^7 m
+   relative change of E_SE's log coefficient (1-11Z)/15 that equals the anomaly: 0.103

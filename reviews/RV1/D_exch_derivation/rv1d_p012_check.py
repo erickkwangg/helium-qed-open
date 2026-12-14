@@ -2,7 +2,7 @@
 
 Claim P-012: the exact double commutator of PYP20's eq. (E4) (arXiv:2004.12728v2, heliuma7v13.tex
 lines 858-873) with H0 -> V contains, besides d^m d^n V, a term i k1^m d^n V that PYP20's E_4,3
-(lines 944-950) does not show, and its loop integral is b3(H_4) = -32/15 + (8/5) ln 2.
+(lines 954-961) does not show, and its loop integral is b3(H_4) = -32/15 + (8/5) ln 2.
 
 This script checks three things:
  1. (SymPy, on a test function, 3 dimensions) the operator identity
@@ -70,3 +70,14 @@ for name, q18 in (("2^3S", mp.mpf("0.011331")), ("2^3P", mp.mpf("0.030284"))):
     dE = abs(x1) * 2 * q18 / (2 * mp.pi)
     print("3. %s: |Delta E| = |b3| Z <Q18>/(2 pi) = %s alpha^7 m = %s kHz (estimate)" % (name, mp.nstr(dE, 4), mp.nstr(dE * alpha7_kHz, 3)))
 print("   coefficient needed to move 2^3S by the 3.5 alpha^7 m anomaly: |b3| =", mp.nstr(mp.mpf("3.5") * 2 * mp.pi / (2 * mp.mpf("0.011331")), 4))
+
+# 4. the electron-electron partner (claim P-024), by a coordinate-space argument: the dropped term
+#    with V -> V_ee = 1/r is grad_1 V_ee . grad_1 G + grad_2 V_ee . grad_2 G with G = b3/(4 pi r)
+#    (the Fourier transform of b3 q^j/q^2 contracted with the gradient), i.e. 2 (1/r^2)(b3/(4 pi r^2))
+#    = b3/(2 pi r^4);  <1/r^4> = Q_10 (PYP21 Table 4: 0.026567 (2^3S), 0.043348 (2^3P), as listed in
+#    helium/approaches/a2_piece_sizes_output.txt).  Magnitudes only; ESTIMATE.
+for name, q18, q10 in (("2^3S", mp.mpf("0.011331"), mp.mpf("0.026567")), ("2^3P", mp.mpf("0.030284"), mp.mpf("0.043348"))):
+    nuc = abs(x1) * 2 * q18 / (2 * mp.pi) * alpha7_kHz
+    ee = abs(x1) * q10 / (2 * mp.pi) * alpha7_kHz
+    print("4. %s: nuclear part %s kHz, e-e partner %s kHz, opposite signs (project: P-012 and P-024), net |%s| kHz"
+          % (name, mp.nstr(nuc, 3), mp.nstr(ee, 3), mp.nstr(abs(nuc - ee), 2)))

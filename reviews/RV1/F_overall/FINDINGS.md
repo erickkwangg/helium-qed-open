@@ -18,9 +18,10 @@ helium and must not be quoted as one.
   this piece, and it is of order one.
 - A frozen-core model of the dominant mechanism (a photon emitted and re-absorbed by the 1s
   electron and scattered once by the outer electron), kept exact in α·r₂ instead of expanded,
-  reproduces the published α⁷ constant of that mechanism to 17 digits. Its remainder beyond α⁷ is
-  **−2.8 to −3.1 α⁷m for a 2s outer electron and −3.1 to −3.2 for 2p**. The anomaly is
-  −3.5(4) α⁷m (2³S) and about −3.65 (2³P).
+  reproduces the published α⁷ constant of that mechanism to 17 digits. Its remainder beyond α⁷,
+  averaged over a real 2³S wave function, is **−3.43 α⁷m** (−3.77 if the 8/88 of the logarithm
+  that the model leaves out behaves alike). For 2³P, with a hydrogenic 2p orbital, it is −3.1 to
+  −3.2 (−3.4 to −3.5). The anomaly is −3.505(384) α⁷m (2³S) and about −3.65(13) (2³P).
 - **Strongest evidence (section 3.5, run 4).** The mechanism is a two-photon exchange. For 2³S
   the model's remainder at 1/Z¹, with no free parameter, reproduces the whole Z-dependence of the
   published all-order two-photon-exchange data from Z = 10 to 40: data minus 1.1 × model is
@@ -151,14 +152,28 @@ Averaged over the outer orbital, for helium (Z = 2), in α⁷m:
 
 | Outer orbital | α⁷ term | exact | remainder |
 |---|---|---|---|
-| 2s, full screening | −0.26 | −3.11 | **−2.85** |
-| 2s, charge matched to the published Q₃ | −0.69 | −3.83 | **−3.14** |
+| **2³S, real wave function** (`thomson_real_wavefunction.py`) | +0.353 | −3.073 | **−3.426** |
+| 2s, full screening | −0.26 | −3.11 | −2.85 |
+| 2s, charge matched to the published Q₃ | −0.69 | −3.83 | −3.14 |
 | 2p, full screening | +0.50 | −2.55 | **−3.05** |
 | 2p, charge matched to Q₃ | +0.33 | −2.88 | **−3.22** |
 | 3d, full screening | +1.08 | −0.74 | −1.82 |
 
 For scale: the anomaly is −3.505(384) α⁷m for 2³S and −3.65(13) for 2³P (A1). If the missing
 8/88 of the logarithm behaves alike, the remainders grow by 10%.
+
+- **The 2³S row with a real wave function (run 4).** The model needs only ψ(r₁ = 0, r₂). The
+  script takes it from the area-G reviewer's independent Hylleraas code at two basis sizes (165
+  and 286 functions; same result to four decimals). The same radial weight reproduces PYP21
+  Table 4: Q₁ = 16.592075, Q₃ = 4.648724, Q₅₂ = 8.125983. The α⁷ term equals its closed form
+  in Q₃ and Q₅₂.
+- The hydrogenic 2s rows are poor stand-ins and should not be used: they put the outer electron
+  too close (mean ln r₂, weighted by 1/r₂: 0.77 and 0.92, against the true 1.171). The remainder
+  comes from r₂ between 2 and 8 a.u. (−2.97 of the −3.43).
+- For 2p the hydrogenic orbital is adequate (mean ln r₂ 1.17 to 1.26, true 1.150). A real 2³P
+  wave function was not used.
+- The 2³S–2³P interval would move by about 0.2 to 0.3 α⁷m = 0.03 to 0.04 MHz (measured agreement:
+  0.020(54) MHz).
 
 ### 3.4 What fits
 
@@ -269,9 +284,22 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
 3. **The 3³D₁ level as a test.** A1 uses it only to call the mechanism "short-ranged". It is a
    quantitative test of any long-range candidate, including the published three-body α⁷ term
    itself, which the 3D theory omits.
-4. **The second-order terms** (S_EX and the radiative second-order sums) are still taken from the
+4. **Whether the numerical E_L pairs with the exchange formula in its finite part.** E_L and
+   E_exch each drop a logarithm of the photon cutoff. C1 checks that the coefficients of those
+   logarithms cancel; nobody outside the authors has checked that the two finite parts use the
+   same cutoff. A slip by a factor 2 inside the logarithm of the three-body term is 2.01 α⁷m
+   for 2³S; a factor 4 is 4.01 (2³S) and 3.75 (2³P), against anomalies of 3.505(384) and
+   3.65(13). Such a slip would not touch the 3³D₁ theory, which has no such term. What speaks
+   against it: check C5 shows the *printed* definitions pair correctly for 80/88 of the
+   logarithm; the model's low-energy partner for 2³S is 9.67 against the published non-contact
+   E_L of 9.85 (`thomson_real_wavefunction_output.txt`; the rest of E_L's two-electron part is
+   not known, so this is a plausibility check within about 1 α⁷m, enough to disfavour a factor 4
+   and not a factor 2); PYP20's erratum already moved this cutoff from m(Zα)²λ to mα²λ, a
+   factor Z² = 4. Only a recomputation of E_L settles it (W3, with the frozen-core limit as a
+   test: proposed task N4).
+5. **The second-order terms** (S_EX and the radiative second-order sums) are still taken from the
    papers. H5 is working on them.
-5. **A blind checker for X1.** The derivation of −193/165 has no `checker` task. Check C5 here
+6. **A blind checker for X1.** The derivation of −193/165 has no `checker` task. Check C5 here
    covers 80/88 of the logarithm and its constant, but it is a review, not a blind check.
 
 ## 5. Proposed next tasks, ranked by the chance of finding the 3.5 α⁷m
@@ -301,7 +329,11 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
 - **N3. A blind checker for N1's model** before anything is built on it: the kernel, the function
   f, T_ex(s) at five values of s, and the 2s, 2p, 3d averages, from the model statement only.
 - **N4. W3 as planned** (the relativistic Bethe logarithm), with the two-electron part of E_L2
-  reported separately so that it can be compared with N1's low-energy region.
+  reported separately so that it can be compared with N1's low-energy region. Add one limit
+  test to W3: for a 1s core and a distant outer electron (hydrogenic 1s·nd or 1s·nf product),
+  the finite two-electron part of E_L2 must equal (8Z/(9π)) Q₃ ln(Z²k₀/2), with k₀ the
+  hydrogen Bethe-logarithm energy in Rydberg. This is parameter-free and tests the cutoff
+  convention (section 4, item 4).
 - **N5. Literature task:** how Rydberg-helium theory treats retardation (Au, Feinberg and Sucher;
   Babb and Spruch; Drake). There the retarded potential is used whole, not expanded. Check
   whether its near-zone expansion is known to contain half-integer powers, and what it gives for
@@ -316,5 +348,5 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
 `noncontact_decomposition.py`, `frozen_core_test.py`, `halfpower_fits.py`,
 `halfpower_by_group.py` (run 1); `thomson_model.py`, `thomson_remainder.py`,
 `thomson_allorder_test.py` (run 3); `thomson_model_output.txt`, `farzone_check.py`,
-`c3_quadosc_artifact.py`, `thomson_group_N.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
+`c3_quadosc_artifact.py`, `thomson_group_N.py`, `thomson_real_wavefunction.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
 arXiv:2006.05115v1.

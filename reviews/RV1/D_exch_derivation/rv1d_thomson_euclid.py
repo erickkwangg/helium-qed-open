@@ -32,7 +32,7 @@ PYP20's operator (and X1's derivation) predicts, for the same model,
 Parts:
  A. (SymPy) the frequency integral of a/((a^2+w^2)(k^2+w^2)(k'^2+w^2)) equals the sum of the three
     time-ordered diagrams with their energy denominators, times 1/(2k 2k'); its first order in a
-    is -C_s/(4kk') with C_s the weight PYP20 prints in eq. (E4) (lines 858-862).  So the Euclidean
+    is -C_s/(4kk') with C_s the weight PYP20 prints in eq. (E4) (lines 859-866).  So the Euclidean
     formula and third-order time-ordered perturbation theory are the same thing.
  B. (SymPy) closed form of D(iw;R); checks: transverse, Helmholtz equation, static limit = Breit.
  C. (SymPy, exact) tau(u) = R^2 Tr D^2 at u = wR; tau(0), tau'(0); K = finite part of
@@ -80,7 +80,7 @@ def part_a():
     c1 = sp.diff(f, a).subs(a, 0)
     Cs = 1 / (k**2 * kp) + 1 / (k * kp**2) + (1 / k**2 + 1 / kp**2) / (k + kp)
     out("   order a^0 of the orderings is 2/(k k'):", sp.cancel(sp.together(c0 - 2 / (k * kp))) == 0)
-    out("   order a^1 of the orderings is -C_s (PYP20 eq. E4, lines 858-862):",
+    out("   order a^1 of the orderings is -C_s (PYP20 eq. E4, lines 859-866):",
         sp.cancel(sp.together(c1 + Cs)) == 0)
     return d
 
@@ -161,6 +161,14 @@ def part_c(u, Dxx, Dzz):
     out("C. tau(u) = R^2 Tr D(iu/R;R)^2 =", tau)
     out("   tau(0)  =", tau0, " (alpha^6 check: E_6 = (e^4/(3 m^3 R^2)) <p^2> tau(0)/2 = alpha^2 <p^2>/(4 m^3 R^2):",
         sp.simplify(16 * sp.pi**2 * tau0 / 6 - sp.Rational(1, 4)) == 0, ")")
+    # the alpha^6 term must be the seagull with the Breit vector potential of the moving charge:
+    # (e^2/2m) <A^i A^i>, A^i = (e/(8 pi m R)) (delta^ij + Rhat^i Rhat^j) p^j, <p^j p^l> = delta^jl <p^2>/3
+    Rh = sp.Matrix([0, 0, 1])
+    Mb = sp.eye(3) + Rh * Rh.T
+    e2 = 4 * sp.pi          # e^2 in units of alpha
+    breit = sp.Rational(1, 2) * e2 * (e2 / (8 * sp.pi) ** 2) * (Mb.T * Mb).trace() / 3   # coefficient of alpha^2 <p^2>/(m^3 R^2)
+    out("   (e^2/2m) <A_Breit^2> = %s alpha^2 <p^2>/(m^3 R^2); from tau(0): %s alpha^2 <p^2>/(m^3 R^2)"
+        % (sp.nsimplify(breit), sp.nsimplify(16 * sp.pi**2 * tau0 / 6)))
     out("   tau'(0) =", tau1)
     # Mellin: M(s) = Int_0^oo u^(s-2) (tau(u) - tau0) du, 0 < s < 1; K = lim_{s->0} [M(s) - tau1/s]
     s = sp.Symbol("s")
