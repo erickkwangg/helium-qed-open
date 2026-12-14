@@ -131,3 +131,16 @@ def test_committed_terms_output_is_current():
     for J, (a, b, c) in EXPECTED.items():
         line = re.search(rf"J = {J} \(M_J = .*? agree\): (.*)", txt).group(1)
         assert f"A0 = {a};" in line and f"B0 = {b};" in line and f"C0 = {c}" in line
+
+
+def test_e70_power_counting_and_committed_output():
+    """YPP23 eq:4: 17 Z^6, 21 Z^5 and 5 Z^4 monomials; the output (after the mechanical-reading line) reproduces."""
+    e70 = _load("e70_parts")
+    tb = e70.terms_by_power(sp.expand(e70.E70.subs(e70.Esec, e70.ESEC)))
+    assert {p: len(v) for p, v in tb.items()} == {6: 17, 5: 21, 4: 5}
+    six = {str(m) for m, _ in tb[6]}
+    assert "Q1*Z**3*betaL" in six and "S_FS" in six and "S_HR" in six
+    out = subprocess.run([sys.executable, str(H2 / "e70_parts.py")], capture_output=True, text=True, check=True).stdout
+    committed = (H2 / "e70_parts_output.txt").read_text()
+    assert "eq:4 0; E_sec 0" in committed
+    assert out.split("\n", 2)[2] == committed.split("\n", 2)[2]
