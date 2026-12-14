@@ -61,7 +61,7 @@ Code: MIT ([LICENSE](LICENSE)). Data, text and figures: CC BY 4.0 ([LICENSE-DATA
 ## Before going public
 
 - [x] Fill in names, affiliations and ORCIDs in PREREGISTRATION.md, CITATION.cff and LICENSE
-- [x] Create the GitHub repository (private for now: github.com/erickkwangg/helium-qed-open)
+- [x] Create the GitHub repository (public since 2026-12-14: github.com/erickkwangg/helium-qed-open)
 - [ ] Recruit the precision-QED expert collaborator
 - [ ] Check that no transcript in `runs/transcripts/` contains a secret
 - [ ] Make the repository public and connect it to Zenodo
