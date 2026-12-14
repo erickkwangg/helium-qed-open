@@ -2,6 +2,7 @@ H2 run 6: c0^(7,0) and c1^(7,0) (YPP23 eq:4) from runs 1-6; beta_L and S_FS kept
 Exploratory (D-003). Our numbers are exact or ESTIMATES (labelled); implied values are TARGETS.
 1. One-body spin-orbit annihilates s waves ((r x p) f(r) = 0, SymPy): True
    => for 2^3S, S_FS = O(Z^4) (judgment, module docstring): S_FS_0 = S_FS_1 = 0 there.
+   self-check: the same inputs in eq:3 give c1^(7,1) = -0.482877; run 4/5 (c1_71_result_output.txt): -0.482877
 
 2. 2^3S
    c0^(7,0) = -1.51942959822 (known part; every input exact) + (9/(8*pi)) betaL_0 + (2) S_FS_0
@@ -12,6 +13,7 @@ Exploratory (D-003). Our numbers are exact or ESTIMATES (labelled); implied valu
      beta_L0 implied by c0: -27.381137   (TARGET; coefficient Q1_0/(2 pi), Q1_0 = 9/4)
      beta_L1 implied by c1 and that beta_L0: 1.1905 (+- 0.0011 from the published 4e-4 and our u; TARGET; Q1_1 = -0.422966942)
      i.e. the beta_L part of c1 must be +2.26955 for agreement
+   self-check: the same inputs in eq:3 give c1^(7,1) = -0.288632; run 4/5 (c1_71_result_output.txt): -0.288632
 
 2. 2^3P centroid
    c0^(7,0) = -1.34725611750 (known part; every input exact) + (1/pi) betaL_0 + (2) S_FS_0

@@ -25,6 +25,8 @@ Pipeline checks: the norms against the exact 16 pi^2 (S) and 3 x 64 pi^2 (P, M-s
 Rigor: floating point; every value is an ESTIMATE. Its u is twice the change between the two largest node counts,
 but at least 1e-13 (a judgment: the round-off floor of double precision; the node change itself is ~1e-17).
 Run: python s_r3_lo.py   (about 1 minute)
+     python s_r3_lo.py --mp 16 24   (route 1 in mpmath at 30 digits, a round-off check of the float64 values;
+     about 6 minutes; output s_r3_lo_mp_output.txt)
 """
 
 import argparse
@@ -177,6 +179,66 @@ def q9_run5():
     return out
 
 
+# ------------------------------------------------------------------ optional: route 1 in mpmath (round-off check)
+def mp_gauss_legendre(n, mp):
+    """Gauss-Legendre nodes and weights on [0, 1] at mp.dps: numpy's nodes polished by Newton's method."""
+    out = []
+    for x0 in np.polynomial.legendre.leggauss(n)[0]:
+        x = mp.mpf(x0)
+        for _ in range(8):
+            p, p1 = mp.legendre(n, x), mp.legendre(n - 1, x)
+            dp = n * (x * p - p1) / (x * x - 1)
+            x -= p / dp
+        p, p1 = mp.legendre(n, x), mp.legendre(n - 1, x)
+        dp = n * (x * p - p1) / (x * x - 1)
+        out.append(((x + 1) / 2, 1 / ((1 - x * x) * dp * dp)))
+    return out
+
+
+def route1_mp(state, D, nodes, dps=30):
+    """Route 1 at dps digits (mpmath; nodes, weights, panel edges and functions all in mp): S_R3,0 and Q9_0."""
+    import mpmath as mp
+    mp.mp.dps = dps
+    v = "2s" if state == "3S" else "2p"
+
+    def fn(f):
+        terms = [(n, k, mp.mpf(sp.Rational(g).p) / sp.Rational(g).q, mp.mpf(str(sp.N(c, dps + 10))))
+                 for (n, k, g), c in f.items()]
+
+        def ev(r):
+            lr = mp.log(r)
+            return sum(c * r**n * lr**k * mp.exp(-g * r) for n, k, g, c in terms)
+        return ev
+    u, vv = fn(dl.ORB["1s"][0]), fn(dl.ORB[v][0])
+    wu, wv = fn(D[("hr", "1s")][0]), fn(D[("hr", v)][0])
+    gl = mp_gauss_legendre(nodes, mp.mp)
+    edges = [mp.mpf(0), mp.mpf("1e-4"), mp.mpf("1e-3"), mp.mpf("1e-2"), mp.mpf("0.05"), mp.mpf("0.2"), mp.mpf("0.5"),
+             mp.mpf(1), mp.mpf(2), mp.mpf(4), mp.mpf(8), mp.mpf(16), mp.mpf(32), mp.mpf(64)]
+
+    def pts(ed):
+        return [(a + (b - a) * x, (b - a) * w) for a, b in zip(ed[:-1], ed[1:]) for x, w in gl]
+    tot = tq = nrm = mp.mpf(0)
+    for r1, w1 in pts(edges):
+        u1, v1, wu1, wv1 = u(r1), vv(r1), wu(r1), wv(r1)
+        for r2, w2 in pts(sorted(set(edges + [r1]))):
+            u2, v2, wu2, wv2 = u(r2), vv(r2), wu(r2), wv(r2)
+            A, B = u1 * v2, v1 * u2
+            C, Dd = wu1 * v2 + u1 * wv2, v1 * wu2 + wv1 * u2
+            m = min(r1, r2)
+            den = abs(r1 * r1 - r2 * r2)
+            g = 2 * m * r1 * r2 * (A - B) * (C - Dd) / den
+            gq = 2 * m * r1 * r2 * (A - B) ** 2 / den
+            if state == "3P":
+                g -= 2 * m * m * (-(A * Dd + B * C)) / (r1 + r2)
+                gq -= 2 * m * m * (-(2 * A * B)) / (r1 + r2)
+            nn = (A - B) ** 2 if state == "3S" else A * A + B * B
+            tot += w1 * w2 * g
+            tq += w1 * w2 * gq
+            nrm += w1 * w2 * r1 * r1 * r2 * r2 * nn
+    N = 16 * mp.pi**2 * nrm
+    return 8 * mp.pi**2 * tot / N, 8 * mp.pi**2 * tq / N, N
+
+
 EXACT_NORM = {"3S": 16 * np.pi**2, "3P": 3 * 64 * np.pi**2}
 U_FLOOR = 1e-13
 
@@ -185,7 +247,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nodes", type=int, nargs="+", default=[16, 24, 32])
     ap.add_argument("--nodes2", type=int, nargs="+", default=[16, 24, 32])
+    ap.add_argument("--mp", type=int, nargs="*", default=None,
+                    help="only run route 1 in mpmath (30 digits) at these node counts (round-off check)")
     args = ap.parse_args()
+    if args.mp is not None:
+        import mpmath as mpm
+        print("H2 run 6: route 1 of S_R3,0 (and Q9_0) in mpmath at 30 digits, a round-off check of the float64 values")
+        for state in ("3S", "3P"):
+            _, D = orbitals(state)
+            for n in args.mp or [16]:
+                t0 = time.time()
+                s0, q9, N = route1_mp(state, D, n)
+                print(f"  {state}, {n} nodes/panel: S_R3,0 = {s0}  Q9_0 = {q9}  "
+                      f"norm/exact - 1 = {float(N / ((16 if state == '3S' else 192) * mpm.pi**2) - 1):.1e}"
+                      f"  [{time.time() - t0:.0f} s]")
+                sys.stdout.flush()
+        return
     print("H2 run 6: S_R3 = <r^-3 R0 H_R> at leading order (YPP23 E_sec, lines 315-321). ESTIMATES; exploratory (D-003).")
     d1, d2 = r12_reduction_check()
     print(f"1. SymPy: closed-form r12 integral minus the cancellation-free form: 2^3P {d1}; 2^3S {d2}")

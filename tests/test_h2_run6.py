@@ -138,3 +138,24 @@ def test_compare_committed_output():
     for st in ("3S", "3P"):
         line = [ln for ln in out.splitlines() if ln.startswith(f"  RESULT {st}")][0]
         assert line.split() == res[st]
+
+
+def test_mp_round_off_check_output():
+    """s_r3_lo.py --mp: 30-digit route 1 agrees with the float64 RESULT values to the printed 14 decimals."""
+    text = (H2 / "s_r3_lo_mp_output.txt").read_text()
+    res = _committed_result("s_r3_lo_output.txt")
+    for st in ("3S", "3P"):
+        rows = re.findall(rf"{st}, (\d+) nodes/panel: S_R3,0 = (\S+)  Q9_0 = (\S+)  norm/exact - 1 = (\S+)", text)
+        assert [r[0] for r in rows] == ["16", "24"]
+        s16, s24 = float(rows[0][1]), float(rows[1][1])
+        assert abs(s16 - s24) < 1e-20 and all(abs(float(r[3])) < 1e-20 for r in rows)
+        assert abs(s24 - float(res[st][3])) < 6e-15  # float64 value printed with 14 decimals
+        assert abs(float(rows[1][2]) - sr3.q9_run5()[st]) < 1e-13  # Q9 against run 5 (H3's quadrature)
+
+
+def test_assembly_eq3_selfcheck_in_output():
+    text = (H2 / "c1_70_assembly_output.txt").read_text()
+    lines = [ln for ln in text.splitlines() if "self-check" in ln]
+    assert len(lines) == 2
+    for ln, want in zip(lines, ("-0.482877", "-0.288632")):
+        assert ln.count(want) == 2

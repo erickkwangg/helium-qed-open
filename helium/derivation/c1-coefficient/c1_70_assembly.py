@@ -175,6 +175,25 @@ def values(st, x0, x1):
     return vals0, vals1, unc
 
 
+def eq3_selfcheck(vals0, vals1, x0, x1):
+    """Regression check of the input collection: the same X_0, X_1 inserted into YPP23 eq:3 (c1_parts.E71) must give
+    run 4's c1^(7,1) (c1_71_result_output.txt: 2^3S, 2^3P centroid)."""
+    assert all(s in x0 for s in cp.SYMS), [s for s in cp.SYMS if s not in x0]
+    sub = {s: Z ** cp.DIM[s] * (x0[s] + x1[s] / Z) for s in cp.SYMS}
+    e = sp.expand(cp.E71.subs(sub, simultaneous=True))
+    c1 = sp.expand(e.coeff(Z, 5)).subs({**vals0, **vals1})
+    return float(c1)
+
+
+def run4_c1_71():
+    text = (HERE / "c1_71_result_output.txt").read_text()
+    out = {}
+    for label, st in (("2^3S:", "S"), ("2^3P centroid:", "P")):
+        m = re.findall(rf"{re.escape(label)} known part .*?c1\^\(7,1\) = (-?[0-9.]+)", text)
+        out[st] = float(m[-1])
+    return out
+
+
 def split(expr, unknown):
     """expr = const + sum coef_i * unknown_i (checked); returns (const, {unknown: coef})."""
     expr = sp.expand(expr)
@@ -203,6 +222,10 @@ def main():
         left = (e0.free_symbols | e1.free_symbols) - set(unknown_syms)
         assert not left, left
         k0, co0 = split(e0, unknown_syms)
+        chk = eq3_selfcheck(vals0, vals1, x0, x1)
+        print(f"   self-check: the same inputs in eq:3 give c1^(7,1) = {chk:.6f}; run 4/5 (c1_71_result_output.txt):"
+              f" {run4_c1_71()[st]:.6f}")
+        assert abs(chk - run4_c1_71()[st]) < 1e-6
         k1, co1 = split(e1, unknown_syms)
         # uncertainty of the known part of c1 (linear): only estimated inputs carry u
         base = sp.expand(c1.subs(S["B50"], B50_VALUE))
