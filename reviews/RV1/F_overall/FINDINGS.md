@@ -127,8 +127,13 @@ factor) and obtained the same prefactor. That re-derivation is not code; the cod
   that the model omits (quoted from memory, not re-read). So the far zone is well behaved, and it
   shows the model is one part of a known effect: the retarded (Casimir–Polder-type) interaction
   of an electron with a polarizable core.
-- **Not done:** T_ex(s) was not recomputed with a second, independent integration code. Its
-  quadrature was checked by doubling the panels (7 digits).
+- **Second route for T_ex(s)** (run 4, `thomson_crosscheck_euclid.py`). The function was
+  recomputed with the Euclidean photon propagator in coordinate space (the area D reviewer's
+  formalism; the kernel is re-derived in the script) and an explicit sum over the hydrogen
+  spectrum, discrete lines plus continuum. That spectrum reproduces the sum rules 1, 2/3 and 4/3
+  and the Bethe logarithm 2.9841286. The two codes agree at nine values of s from 0.001 to 4 to
+  1.5 × 10⁻⁷ relative or better (at s = 0.0823: −5.1348059 and −5.1348057). What the two routes
+  share is the model itself, not a formula or a code path.
 
 ### 3.3 The remainder beyond α⁷
 
@@ -270,8 +275,9 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
   Coulomb–transverse exchange are not modelled.
 - Frozen core. For 2s and 2p the outer electron penetrates the core; the spread between "full
   screening" and "matched to Q₃" (0.2–0.3 α⁷m) is only a rough measure of that.
-- Nothing here is certified. The model was written by the reviewer in one run and has had no
-  independent check beyond section 3.2.
+- Nothing here is certified. The model was written by the reviewer and has had no blind check.
+  Its function T_ex(s) agrees between two formalisms (section 3.2), and the area D reviewer
+  derived the α⁷ limit of the same mechanism separately.
 
 ## 4. What the hunt has missed
 
@@ -348,5 +354,6 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
 `noncontact_decomposition.py`, `frozen_core_test.py`, `halfpower_fits.py`,
 `halfpower_by_group.py` (run 1); `thomson_model.py`, `thomson_remainder.py`,
 `thomson_allorder_test.py` (run 3); `thomson_model_output.txt`, `farzone_check.py`,
-`c3_quadosc_artifact.py`, `thomson_group_N.py`, `thomson_real_wavefunction.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
+`c3_quadosc_artifact.py`, `thomson_group_N.py`, `thomson_real_wavefunction.py`,
+`thomson_crosscheck_euclid.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
 arXiv:2006.05115v1.

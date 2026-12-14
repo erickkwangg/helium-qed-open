@@ -1,0 +1,22 @@
+RV1 area F: T_ex(s) by a second route (Euclidean propagator + explicit hydrogen spectrum)
+kernel: tau(0) = 3/(32*pi**2), tau'(0) = -1/(6*pi**2)   (expected 3/(32 pi^2) and -1/(6 pi^2) from the alpha^6 and alpha^7 terms)
+g(0.01) = 0.004512182408476778   (area D output: 0.004512182408476778)
+g(0.0001) = 0.004744590523279536   (area D output: 0.004744590523279536)
+interpolation of g: largest relative error at 5 test points 3.9e-07
+sum rules of the spectrum: S(0) = 1.00000000 (1), S(1) = 0.66666667 (2/3 = 0.66666667), S(2) = 1.3333333 (4/3 = 1.3333333)
+Bethe logarithm from the same spectrum: ln k0 = 2.9841286   (2.9841286)
+
+   s          T_ex, this script     T_ex, thomson_remainder.py    difference    relative
+   0.001         -19.2604460              -19.2604488           2.81e-06      1.5e-07
+   0.01          -11.0331241              -11.0331245           3.34e-07      3.0e-08
+   0.03           -7.7024768               -7.7024767          -1.28e-07     -1.7e-08
+   0.0823         -5.1348059               -5.1348057          -2.43e-07     -4.7e-08
+   0.15           -3.8679747               -3.8679745          -2.08e-07     -5.4e-08
+   0.3            -2.6638076               -2.6638075          -1.07e-07     -4.0e-08
+   0.6            -1.7366011               -1.7366011          -6.83e-09     -3.9e-09
+   1.2            -1.0675571               -1.0675571           4.93e-08      4.6e-08
+   4              -0.4008082               -0.4008083           5.94e-08      1.5e-07
+
+largest relative difference: 1.5e-07
+Reading: two formalisms (time-ordered with a closed-form response; Euclidean with an explicit
+spectrum) and two codes give the same function.  What they share is the model itself.

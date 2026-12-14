@@ -271,9 +271,10 @@ quoted as a result about helium.
 | 1s dipole response: closed form against a basis-set solve; sum rule; Bethe logarithm 2.984 128 556 | 1 × 10⁻²⁶ |
 | Far zone: the α⁶ term is cancelled, leaving α³/(2πr₂³) | moments −3π²/16, −π/4, 0, 5π/8 |
 | Wave-function input: Q₁, Q₃, Q₅₂ from the same radial weight | 16.592075, 4.648724, 8.125983 (Table 4: 16.592071, 4.648724, 8.125982) |
+| The whole function T(s) by a second route: Euclidean propagator plus an explicit sum over the hydrogen spectrum (`thomson_crosscheck_euclid.py`) | nine values of s from 0.001 to 4 agree to 1.5 × 10⁻⁷ |
 
-Not done: the function T(s) itself was computed by one code only (quadrature checked by
-doubling the grid).
+The two routes for T(s) share the model, not a formula or a code path. No blind check has been
+done.
 
 ### 4.3 What it gives for helium
 
@@ -420,8 +421,8 @@ Not covered, or covered lightly:
 - A2 and A4 (planning documents) were read for context, not audited.
 - The full test suite was not run by the area reviewers; the lead ran the tests listed in the
   journal entry.
-- The reviewer's own model: one code for T(s); no blind check; the Kelsey–Spruch coefficient
-  was quoted from memory, not re-read.
+- The reviewer's own model: no blind check; no real 2³P wave function; the Kelsey–Spruch
+  coefficient was quoted from memory, not re-read.
 
 ## 8. How the area findings reached this file
 
