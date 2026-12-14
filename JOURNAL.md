@@ -438,3 +438,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   H2 is still eligible: preflight picks it once the 90-minute guard after the owner's push at about 07:47 has passed (with `--ignore-local-activity` it picks H2 now). So the setup phase is not complete. Claim P-035 (derived).
 - Status: in progress (the Bethe-logarithm tool is built and tested on 2³S; β_L itself remains; the notes say exactly where to resume)
+
+## 2026-12-14 18:20 UTC — R1 H-0 certified critical-charge bound (run 2, done)
+- Did: finished R1. Run 1 (Actions run 49238844362) built the certificate, a standalone checker and 13 tests and committed them. It then hit a usage limit before writing notes, the claim or a journal entry. This run:
+  - re-checked that certificate;
+  - wrote the proof argument in helium/h0/NOTES.md;
+  - checked the argument's algebra by code (argument_checks.py, SymPy and exact arithmetic; 8 tests, including wrong versions that must fail);
+  - restored run 1's lost basis search as a script (explore_basis.py), which reproduces run 1's numbers;
+  - recorded claim P-036 and added the blind checker task R1c.
+- Found: the critical nuclear charge of two-electron atoms is at most 0.911 028 226. That is below the preregistered 0.9111, so the answer to H-0 is yes.
+  - This is a proof, not an estimate. A trial wavefunction of 355 terms has an energy below the level at which the atom would lose an electron. The gap is 1.8 × 10⁻¹⁰ hartree. It is computed exactly with fractions, so no rounding is involved.
+  - The argument has four steps:
+    1. the atom can lose an electron at any energy above −Z²/2 (the HVZ theorem);
+    2. any trial energy below that proves a bound state (the variational principle);
+    3. our trial function is a legitimate one;
+    4. if the atom binds at Z*, it binds at every larger Z (a scaling argument).
+
+    Steps 1 and 2 cite a textbook (Teschl 2009, Theorems 11.2 and 4.10). Step 4 is checked by code. Step 3 is argued in words.
+  - Context only: the best numerical value is 0.911 028 224 077 (T-004). Our bound is 1.9 × 10⁻⁹ above it, as an upper bound must be. That value was not used in the search.
+- Limit: the certificate was made and re-checked with the same integral code (S7–S9). R1c will re-check it blind, with its own code.
+- Tests: 430 passed, 6 skipped and 1 failed. The suite ran in three parts on the two cores.
+  - test_a1 to test_h2_run7, including test_h0_certificate.py: 219 passed, 6 skipped.
+  - test_h3_operators to test_h4_gauge_operator: 61 passed, 1 failed. This part was stopped once it reached the files of the third part.
+  - test_h4_other to test_x1_time_orderings: 142 passed.
+  - The new tests/test_h0_argument.py: 8 passed.
+
+  The failure is tests/test_h4_gauge_operator.py::test_committed_output, which compares printed round-off residuals byte for byte. Run alone, it fails the same way. Every differing line is a residual between 10⁻¹⁴ and 10⁻¹⁷. H2 runs 4 and 7 saw the same failure on other runners. This run did not touch H4's files, and the test file has not changed since before H2 run 7. The proposal from those runs still stands: compare those residuals against a threshold.
+- Next: preflight now picks R1c, which sits right after R1 and before R3; the humans can reorder. Then R3, the W2 competence gate. Claim P-036 (derived).
+- Status: done

@@ -74,7 +74,7 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
     - `tests/test_h0_*.py`, `tests/test_integrals.py`, `tests/test_solver.py`, `tests/test_rayleigh.py`;
     - R1's notes and result above;
     - R1's run transcripts (`runs/transcripts/gha-49238844362.md`, `gha-49348810540.md`).
-  - **Known limit:** CLAUDE.md asks every session to read the last journal entries, and R1's entry quotes the headline numbers. Record that as a limit, as S4, S6 and R2c did.
+  - **Known limit:** CLAUDE.md asks every session to read the last journal entries, and R1's entry quotes the headline numbers. R1's result also sits just above this entry, so finding this task may show it. Record what you saw as a limit, as S4, S6 and R2c did.
   - **Compute:** write your own exact two-electron integral code from the literature. For the stored ψ, evaluate ⟨ψ|ψ⟩, the kinetic energy, ⟨ψ|1/r₁ + 1/r₂|ψ⟩ and ⟨ψ|1/r₁₂|ψ⟩ as exact rationals (a common factor such as π² may be dropped). Routes that differ from the obvious one are welcome, for example the kinetic energy as ⟨ψ, −½Δψ⟩ instead of ½∫|∇ψ|², or a different reduction of the integrals; say which you used. Then:
     - compute the margin −Z\*²/2 − R(Z\*) exactly and check that it is positive;
     - check that Z\* < 9111/10000, with the contract value typed in yourself;

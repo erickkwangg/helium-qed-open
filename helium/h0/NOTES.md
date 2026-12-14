@@ -28,7 +28,7 @@ Teschl writes the helium-like Hamiltonian as H⁽²⁾ = −Δ₁ − Δ₂ − 
 
 ### 2.1 The operator
 
-H(Z) is self-adjoint on the domain H²(R⁶), and C₀^∞(R⁶) is a core. This is Kato's theorem (Teschl Theorem 11.1): each Coulomb term is bounded relative to −Δ with relative bound 0.
+H(Z) is self-adjoint on the domain H²(R⁶), and C₀^∞(R⁶) is a core. This is Kato's theorem (Teschl Theorem 11.1): each Coulomb term is bounded relative to −Δ with relative bound 0. H(Z) is also bounded below (Teschl Theorem 11.2), which the min-max theorem of section 2.3 needs.
 
 ### 2.2 The threshold
 
