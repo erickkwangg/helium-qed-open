@@ -20,7 +20,7 @@ The VP group should extrapolate simply; its polynomial intercepts are 0.054–0.
 | **T_VP** | **+0.057 432** (u 7 × 10⁻⁷) | E_VP of PYP21 at Z⁵ with H2's inputs |
 | c₇₁ of E_exch | −0.070 889 42 | equals the value RV1 assumed (H2 run 1) |
 | **T_N, E_exch part** | **+0.221 706** (u 3 × 10⁻¹²) | E_exch of PYP21 at Z⁵ (ln Z dropped; see section 2) |
-| T_N, E_L cross part | **partly computed (run 2)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4 |
+| T_N, E_L cross part | **partly computed (runs 2 and 4)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4, the e–e Breit piece of E_L1 in section 6 |
 | T_SE, E_SE formula part | +0.229 330 (u 6 × 10⁻⁶) | E_SE of PYP21 at Z⁵ |
 | T_L (all of E_L at Z⁵) | +2.269 55 | implied by the published total, not computed |
 
@@ -217,11 +217,78 @@ For 2³S at leading order (H2's exact leading values) this is −0.060 373, of w
 
 ### 5.5 Next run, in order
 
+> Run 4 did item 1 (section 6). Section 6.5 has the current plan.
+
 1. E_L1's leading-order cross term with the e–e Breit operators (product basis of one-electron pseudo-states). Its log constant, reduced together with the e–e operators of E_L2 and E_L3, must bring the ZQ₁₈ row to +2/5. That is a check on it.
 2. The first-order (1/Z) corrections of the one-body cross terms (E_L1, E_L2's one-body current, E_L3) for 2³S, extending n2_bethe_cross.py.
 3. T_N with u, and the comparison with 0.50–0.54 and 0.31–0.33. 2³P is still open.
 
-## 6. Files
+## 6. Run 4: E_L1's cross term with the e–e Breit operators
+
+> Run 4: 2026-12-14, GitHub Actions run 49415770730, Claude Opus 5.5 (claude-opus-5-5, max effort). The kernel and the identities are exact SymPy; the value is an **estimate** (pseudo-state sums).
+
+### 6.1 What was computed ([n2_l1ee_cross.py](n2_l1ee_cross.py) → [output](n2_l1ee_cross_output.txt))
+
+Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
+- **Definition.** RBL22 eq:12: P_L1 = 2⟨H_B G′ P G P⟩ + ⟨P G (H_B − ⟨H_B⟩) G P⟩, with H_B of eq:7. The cross part has p₁ at one photon vertex and p₂ at the other (vertex label, section 4.1). Leading order means hydrogenic 1s2s and resolvents without the e–e interaction.
+- **Only the e–e Breit operators contribute.** They are H_ee = πδ³(r₁₂) − ½p₁ⁱOⁱʲp₂ʲ.
+  - The one-body terms (−p⁴/8 and (πZ/2)δ³(r_a)) keep each electron's angular momentum. So p₁ … p₂ cannot bring both electrons back to s states.
+  - The −⟨H_B⟩ term multiplies ⟨p₁G²p₂⟩, which is 0 at leading order.
+- **Two parts.**
+  - Vertex: H_ee sits between the two photon resolvents.
+  - Perturbed wave function (pwf): H_ee changes ψ, and the change needs a component with both electrons in p states.
+  - In the pwf part πδ³(r₁₂) drops out, because ψ(r, r) = 0 for a triplet.
+- **Method.**
+  - O is divergence-free, so each electron's momentum may act on the bra or on the ket, with one sign per move. Every matrix element is written with transition currents that never differentiate a pseudo-state.
+  - The angular integral then gives one kernel: **Ω(r₁, r₂) = (32π²/3)/r_> − (32π²/15) r_<²/r_>³**. It is exact SymPy, from the definition of O.
+  - The radial double integrals have a closed form (a ₂F₁).
+  - The intermediate states are H2 run 7's p-channel pseudo-states, as in run 2.
+
+### 6.2 Checks
+
+- **Kernel.**
+  - Ω agrees with direct angular quadrature to 8 × 10⁻²⁵.
+  - A second derivation gives the same K for test functions, to 15 digits. It uses the divergence form ∫∫J₁OJ₂ = 2∫∫J₁·J₂/r₁₂ + ∫∫(∇·J₁) r₁₂ (∇·J₂) with multipole expansions.
+  - The ₂F₁ radial formula agrees with quadrature, including a negative outer power (tests).
+- **Vertex sum rule (completeness).** The pseudo-state sum of the log constant equals the direct evaluation with the source functions, to 10⁻³⁷.
+- **The log constant against an exact value.** This is the strongest check.
+  - The total log constant of this piece is ⟨[p₁ᵏ, [H_ee, p₂ᵏ]]⟩. The extra term 8π⟨H_B G′δ³(r₁₂)⟩ vanishes for a triplet (run 2).
+  - With [p₁ᵏ, [f(r₁ − r₂), p₂ᵏ]] = −∇²f and ∇²Oⁱʲ = (2/r⁵)(δⁱʲr² − 3rⁱrʲ) − (16π/3)δⁱʲδ³(r) (both SymPy), this is −π⟨∇²δ³(r₁₂)⟩ + ⟨(δⁱʲ/r³ − 3rⁱrʲ/r⁵)p₁ⁱp₂ʲ⟩ − (8π/3)⟨δ³(r₁₂)p₁·p₂⟩.
+  - For s-orbital products at leading order, the last two terms vanish (*judgment*, argued in words): O is transverse, the currents φ_c∇φ_a of s orbitals are gradients, and ψ(r, r) = 0.
+  - The first term is −Q6T/2, with Q6T = 4π⟨p δ³(r) p⟩, p = (p₁ − p₂)/2 (H2's hydrogenic_lo.q6t gives Q6T,₀ = 1/162).
+  - **The pseudo-state sums agree.** The δ part comes out −1/324 = −Q6T,₀/2, to 2 × 10⁻³⁸. The Breit-tensor parts of the vertex (−0.007 422) and of the pwf (+0.007 422) cancel to 10⁻⁴⁰.
+  - This checks the relative sign and normalisation of the vertex and pwf Breit forms, which are derived differently, and the δ term's angular factor against H2's independent code.
+- **Convergence.** Five bases (22 to 44 functions, spacings 2^(1/2) and 2^(1/3)) agree to 3 × 10⁻¹¹.
+
+### 6.3 Result
+
+**E_L1,ee,cross = +0.001 148 335 (u 3 × 10⁻¹¹; estimate, the spread over the bases)**, in units of mα²(Zα)⁵, in RBL22's β_L convention (as E_L2,B).
+- Vertex +0.000 545 (Breit tensor +0.000 971, δ term −0.000 427); pwf +0.000 604.
+- So this piece is 250 times smaller than E_L2,B. It cannot move T_N.
+- Its log constant at leading order is the contact value −Q6T,₀/2 for 2³S. In raw operator form it also contains p₁ⁱ(δⁱʲ/r³ − 3rⁱrʲ/r⁵)p₂ʲ, the type that YPP18's identity turns into ZQ₁₈ terms (section 5.3). So this operator belongs in run 3's ZQ₁₈ bookkeeping, although its value vanishes here. That bookkeeping is still open.
+
+### 6.4 Where T_N stands
+
+- T_N = 0.2217 (E_exch) + 0.2893 (E_L2,B) + 0.0011 (E_L1,ee) + (the rest) = **0.512 + (the rest)**.
+- The rest is item 2 of section 5.5: the first-order (1/Z) corrections of the cross terms with one-body operators. That is, one e–e Coulomb interaction in ψ, in E or in a resolvent, combined with:
+  - E_L1's one-body Breit terms (p⁴, Zδ);
+  - E_L2's one-body current p_a p_a²;
+  - E_L3's retardation terms. Their log constant has Z part −0.0604 (run 3), the only sizeable one left.
+- *Heuristic, not a computation* (as in sections 4.5 and 5.4): with E_L2,B's effective logarithm, E_L3's cross part would add about +0.03. The α⁵ analogue of the one-body cross terms (ℓ₁,cross, run 1) was 1.7 × 10⁻⁴.
+- The polynomial window (0.31–0.33) still needs the rest to be about −0.19. Nothing computed so far points that way. But the rest is not computed, so T_N is still not decided.
+
+### 6.5 Next run, in order
+
+1. **E_L3's cross part at first order in the e–e interaction (2³S).**
+   - From RBL22 eq:a:4 with ⟨L²⟩ = 0: P_L3 = (k²/10)[3⟨Q G Q⟩ − 2⟨M G P⟩], with Q = Σ_a (r_a p_a)⁽²⁾ (rank 2) and Mʲ = Σ_a p_aⁱ(2δⁱʲr_a² − r_aⁱr_aʲ).
+   - The cross parts are Q₁GQ₂ (needs the quadrupole exchange term of 1/r₁₂, d-channel pseudo-states, and ψ₁'s d–d part) and M₁Gp₂ (dipole type, as in run 1's code).
+   - First check the large-k structure of the cross part, k P = G k² + F k + A + B/√k + C ln k/k + D/k. With pseudo-states the moments Σ c Δⁿ show whether B and C vanish for the cross part.
+   - Its D must reproduce run 3's −(2/15)ZQ₃ + (4/5)ZQ₆₂ + (7/5)ZQ₁₈ at Z⁵ (−0.060 373) plus the e–e operators.
+2. **E_L2's one-body current at first order.** −2⟨p₁p₁²Gp₂⟩ + (1 ↔ 2). The source p p²|s⟩ ∝ (ε + 1/r)R′ − R/r² is not square-integrable at r = 0. Rewrite p² = 2(h + Z/r) so that every source stays in the span of the basis (H2 run 7's lesson).
+3. **E_L1's one-body terms at first order.** Use RBL22's regularised H′_B and H″_B (eq:r:1–r:6), to avoid p⁴ and δ³(r_a) sources.
+4. Then T_N with u, and the comparison. 2³P is still open.
+
+## 7. Files
 
 | File | What |
 |---|---|
@@ -234,3 +301,5 @@ For 2³S at leading order (H2's exact leading values) this is −0.060 373, of w
 | tests/test_n2_cross_logs.py | Run 2: operator algebra, contact term, D_2b = 2 × YPP18's D_2b^L, the E_exch log pattern, the E_L3 targets (4 tests, about 30 s) |
 | [n2_l3_cross.py](n2_l3_cross.py), [n2_l3_cross_output.txt](n2_l3_cross_output.txt) | Run 3, section 5: the Z part of E_L3's cross constant from its definition, the comparison with YPP18's printed T₂ and T₄, and the label test (about 4 minutes) |
 | tests/test_n2_l3_cross.py | Run 3: the commutator identity, the contact term, T₂ and T₄ against YPP18 with the exact fit, the label rows, the vanishing Z-free terms, the committed result lines (5 tests, about 4 minutes) |
+| [n2_l1ee_cross.py](n2_l1ee_cross.py), [n2_l1ee_cross_output.txt](n2_l1ee_cross_output.txt) | Run 4, section 6: E_L1's cross term with the e–e Breit operators at leading order, by pseudo-state sums; the kernel Ω, its checks, the log-constant split (five bases, about 6 minutes; `--quick` runs two) |
+| tests/test_n2_l1ee_cross.py | Run 4: Ω in closed form and its three routes, the ₂F₁ formula against quadrature, the SymPy identities, the sum rule and log constant (−Q6T,₀/2, Breit parts cancelling) in a small basis, the committed central value and sum rules (5 tests, about 1 minute) |
