@@ -1,0 +1,46 @@
+N2 run 3: the Z-dependent part of E_L3's cross constant D_3,cross. Exploratory (D-007). Exact (SymPy).
+
+1. Structure checks
+   [f, [K, g]] = grad f . grad g (generic f, g, h): True
+   T1 (V,V,V)         with V -> V_N, max |value| over (i,j) at a test point: 8.3e-171
+   T2 (V_N,V_N,K2)    with V -> V_N, max |value| over (i,j) at a test point: 1.7e-170
+   T3 (K1,V,V)        with V -> V_N, max |value| over (i,j) at a test point: 8.3e-171
+   T4 (V_N,K,V_N)     with V -> V_N, max |value| over (i,j) at a test point: 1.7e-170
+   T5 (K1,V,K2)       with V -> V_N, max |value| over (i,j) at a test point: 1.3e-172
+   T6 (V,K2,K2)       with V -> V_N, max |value| over (i,j) at a test point: 0.0e+00
+   T7 (K1,K,V)        with V -> V_N, max |value| over (i,j) at a test point: 5.2e-172
+   (T_8 has no V. So the Z part of D_3,cross is (3/4)(T_2 + T_4) with one V_N slot and one V_ee slot.)
+
+2. Exact check points (integer |r1|, |r2|, |r1 - r2|): r1=(-12, -12, -6), r2=(6, 2, -3); r1=(-12, -8, -9), r2=(12, -8, 9); r1=(-12, -4, -6), r2=(12, -12, 6); r1=(-12, -1, 12), r2=(-8, 4, -8); r1=(-12, 1, 12), r2=(12, 9, 0); r1=(-12, 5, 0), r2=(0, -9, 12); r1=(-12, 9, -8), r2=(12, 6, 4)
+
+3. T_2 and T_4, regular parts (both orientations), against YPP18's printed T_2, T_4 (appendix C),
+   exact values at the check points (Z = 1):
+   T2 Z  : ours = [29285/6084643698, 1/1105425, 103/85766121] ...;  ours - YPP18 = [0]
+   T4 Z  : ours = [-49623755/1341663935409, -1354/319467825, -980998/189114296805] ...;  ours - YPP18 = [0]
+   T2 ee : ours = [-4/4197615, -1/3037500, -1/2304960] ...;  ours - YPP18 = [0]
+   T4 ee : ours = [8/4197615, 1/1518750, 1/1152480] ...;  ours - YPP18 = [0]
+
+4. Z parts in PYP21's operators (fit at 2 points, exact residuals at the other 5):
+   T_2: 2/15 Z[Q18(1)+Q18(2)] + 0 Z[Q62(1)+Q62(2)]   residuals [0]
+   T_4: 4/5 Z[Q18(1)+Q18(2)] + 8/15 Z[Q62(1)+Q62(2)]   residuals [0]
+
+5. T_4 contact term (from d_1 d_1 (-Z/r1) and d_2 d_2 (-Z/r2)):
+   orientation (1,2), electron-1 gradient: coefficient of 4 pi Z delta^3(r1) = -2/(45*sqrt(x2**2 + y2**2 + z2**2))
+   T_4 contact = -4/45 [4 pi Z delta^3(r1)/r2 + (1<->2)];  YPP18 printed: -4/45  (agree: True)
+
+6. Result: Z part of D_3,cross = (3/4)(T_2 + T_4), <op(1) + op(2)> = 2 <op(1)>:
+   D_3,cross = -2/15 Z Q3 + 4/5 Z Q62 + 7/5 Z Q18   (raw form; plus Z-free e-e operators)
+
+7. Run 2's test (n2_cross_logs.py section 4; D_cross needed = 3 pi c_L(E_exch)):
+   Z Q3 : needed -22/15;  vertex label: two-body current -4/3 + E_L3 -2/15 = -22/15 (equal);  momentum label: -2/15 (differs by 4/3)
+   Z Q62: needed -1/5;  vertex label: two-body current -1 + E_L3 4/5 = -1/5 (equal);  momentum label: 4/5 (differs by 1)
+   Z Q18: needed 2/5;  vertex label: two-body current 0 + E_L3 7/5 = 7/5 (differs by 1);  momentum label: 7/5 (differs by 1)
+   The Z Q3 row is the firm one (run 2): it passes for the vertex label and fails for the momentum label.
+   Z Q62 also agrees under the vertex label in raw form. Z Q18 differs by +1 in raw form; E_L1's e-e
+   Breit terms and the e-e operator p (delta/r^3 - 3 r r/r^5) p (which YPP18's identity turns into Z Q18
+   terms) must still be reduced to PYP21's basis before that row can be judged (NOTES.md section 5).
+
+8. Size for 2^3S at leading order (Z^5 coefficient; H2's exact leading values Q3_0 = 49/108, Q62_0 = -2.776721e-03, Q18_0 = 1.672929e-03):
+   Z part of D_3,cross = -0.060373  (Z Q3 alone -0.060494); run 2's target with the
+   vertex-label rows (-2/15, 4/5, 2/5) = -0.062046. The Z Q18 difference is +0.001673.
+   These are log constants only; E_L3's cross finite part is not computed here.

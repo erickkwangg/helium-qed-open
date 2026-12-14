@@ -162,12 +162,66 @@ T_N = 0.2217 + T_L,cross, with T_L,cross = E_L2,B + (the rest).
 
 ### 4.6 Next run, in order
 
+> Run 3 did item 1 (section 5). Section 5.5 has the current plan.
+
 1. E_L3's cross D constant for ZQ₃, to first order in the e–e interaction. It decides the label (−2/15 under the vertex label).
 2. E_L1's leading-order cross term with the e–e Breit operators. This needs two-electron intermediate states: a product basis of one-electron pseudo-states, as in n2_bethe_cross.py.
 3. The 1/Z corrections of the one-body cross terms (E_L1, E_L2, E_L3), extending n2_bethe_cross.py (run 1) to the relativistic operators.
 4. Then T_N with u, and the comparison with 0.50–0.54 and 0.31–0.33.
 
-## 5. Files
+## 5. Run 3: E_L3's cross constant, and the label test
+
+> Run 3: 2026-12-14, GitHub Actions, Claude Opus 5.5 (claude-opus-5-5, max effort). Everything in this section is exact SymPy, apart from the labelled judgments. No new estimate.
+
+### 5.1 What was computed ([n2_l3_cross.py](n2_l3_cross.py) → [output](n2_l3_cross_output.txt))
+
+The Z-dependent part of the large-k constant D of E_L3's cross terms, derived from its definition.
+- **Definition.** D₃ is the 1/k coefficient of k P_L3(k). Its a ≠ b part is (3/4)⟨[[A, H], [H, [H, B]]]⟩ + (1↔2), with A = p₁ⁱe^{−ik·r₁} and B = p₂ʲe^{ik·r₂}, angular-averaged with the transverse projector (YPP18 eq:L3a and eq:C12).
+  - RBL22's P_L3 (eq:14) has the same normalisation as YPP18's. RBL22's factor 2 (line 601) concerns P_L2 only. So D₃ needs no conversion, unlike D₂.
+  - In E_L3 the photon couples to p_a e^{ik·r_a}. The electron at a vertex is the electron whose momentum appears there. So the vertex label and the momentum label give the same E_L3 cross part: the a ≠ b terms.
+- **Which terms carry Z (checked in code).** H = K + V_N + V_ee, with V_N = −Z/r₁ − Z/r₂. Expanding the three slots gives YPP18's eight terms T₁…T₈.
+  - With V replaced by V_N, every term except the mixed parts of T₂ and T₄ is a commutator of an electron-1 operator with an electron-2 operator, so it vanishes. The code confirms this at a test point: below 10⁻¹⁶⁹, with 40-digit arithmetic.
+  - So the Z part of D₃,cross is (3/4)(T₂ + T₄), each with one V_N slot and one V_ee slot.
+  - T₂ and T₄ are multiplication operators. T₄ = ∇L·∇R, with L = [A, V] and R = [V, B]; the identity [f, [K, g]] = ∇f·∇g was checked on generic functions.
+- **Contact term.** Only T₄ has one. It comes from ∂∂(Z/r_a) = regular part − (4π/3)Zδ^{ij}δ³(r_a). It gives −(4/45)[4πZδ³(r₁)/r₂ + (1↔2)].
+  - The regular parts are spherical principal values, which is how PYP21's Q₆₂ is defined.
+  - Contact terms at r₁₂ = 0 multiply functions that are regular there, so they vanish for triplet states and were dropped.
+- **Exactness.** The exponentials are truncated after k², which is exact for the k² coefficient. The regular parts were evaluated exactly at seven configurations with integer |r₁|, |r₂| and |r₁ − r₂|, so no square roots remain, and with r₁ different at each point. They were fitted to PYP21's operators Q₁₈ = r₁·r/(r₁³r³) and Q₆₂ = rⁱrʲ(δⁱʲr₁² − 3r₁ⁱr₁ʲ)/(r₁⁵r³) at two points. The residuals at the other five points are exactly 0.
+- **Check against the literature.** Our T₂ and T₄ agree exactly with YPP18's printed T₂ and T₄ (arXiv:1808.00806v3, `bethe_rel_v4.tex`, appendix C, after eq:C12): the Z parts, the contact term, and the e–e 1/r⁴ parts, at all seven points. YPP18's equations were read by this run and not re-transcribed blind. They serve only as a comparison, not as an input.
+
+### 5.2 Result
+
+**Z part of D₃,cross = −(2/15) ZQ₃ + (4/5) ZQ₆₂ + (7/5) ZQ₁₈** (raw commutator form; the Z-free e–e operators are not included).
+
+For 2³S at leading order (H2's exact leading values) this is −0.060 373, of which ZQ₃ alone gives −0.060 494.
+
+### 5.3 The label test
+
+| operator | needed (3πc_L) | two-body current, vertex label | E_L3 cross (this run) | total, vertex label | total, momentum label |
+|---|---|---|---|---|---|
+| ZQ₃ | −22/15 | −4/3 | −2/15 | **−22/15, passes** | −2/15, fails by 4/3 |
+| ZQ₆₂ | −1/5 | −1 | +4/5 | **−1/5, passes** | +4/5, fails by 1 |
+| ZQ₁₈ | +2/5 | 0 | +7/5 | +7/5, off by +1 | +7/5, off by +1 |
+
+- **The ZQ₃ row is the firm test (section 4.3), and the vertex label passes it.** Under the momentum label the three-body log would not cancel between E_exch and E_L,cross. So, given run 2's judgment D_cross = 3πc_L, the cross part of E_L is fixed: the two-body current paired with p_b is cross.
+- **The three-body logarithm splits 10/11 to 1/11, both parts now computed.** The two-body current carries −4/3 = 10/11 of −22/15. E_L3's cross part carries −2/15 = 1/11. That is the same 1/11 as RV1's recomputation of PYP20's H₁ + E_L3 chain (8/45 of 88/45, P-037), now from E_L3's definition.
+- **ZQ₆₂ passes too**, in raw form.
+- **ZQ₁₈ is off by +1** in raw form, under both labels. This row was never firm. Eigenstate identities turn e–e operators into ZQ₁₈ terms, and E_L3 itself carries one: YPP18's T₅–T₇ give p(δ/r³ − 3rr/r⁵)p with coefficient 1 in D₃,cross (YPP18's printed terms; not computed here). YPP18's identity turns that operator into (1/4)(Zr₁/r₁³ − Zr₂/r₂³)·r/r³ plus e–e terms, which is +½ZQ₁₈. E_L1's e–e Breit terms can do the same. So the ZQ₁₈ row can only be judged once all the e–e operators of E_L1, E_L2 and E_L3 are reduced to PYP21's basis together. That gives the next run a check: after the reduction, the cross parts must bring ZQ₁₈ to +2/5.
+
+### 5.4 Where T_N stands
+
+- Unchanged: T_N = 0.2217 + 0.2893 + (the rest) = 0.511 + (the rest).
+- E_L3's cross part at Z⁵ is entirely a first-order effect of the e–e interaction. At leading order its P(k) vanishes for 1s2s (section 4.3). Its D at Z⁵ (−0.0604) comes from operators with one V_N and one V_ee.
+- *Heuristic, not a computation:* run 2 put E_L3's cross finite part at about +0.03 by giving it E_L2,B's effective logarithm, with D = −0.062. With this run's D = −0.0604 that heuristic moves by less than 0.001.
+- So the open pieces are as in section 4.5: E_L1's e–e cross term at leading order, and the first-order corrections of the one-body cross terms (E_L1, E_L2's one-body current, E_L3).
+
+### 5.5 Next run, in order
+
+1. E_L1's leading-order cross term with the e–e Breit operators (product basis of one-electron pseudo-states). Its log constant, reduced together with the e–e operators of E_L2 and E_L3, must bring the ZQ₁₈ row to +2/5. That is a check on it.
+2. The first-order (1/Z) corrections of the one-body cross terms (E_L1, E_L2's one-body current, E_L3) for 2³S, extending n2_bethe_cross.py.
+3. T_N with u, and the comparison with 0.50–0.54 and 0.31–0.33. 2³P is still open.
+
+## 6. Files
 
 | File | What |
 |---|---|
@@ -178,3 +232,5 @@ T_N = 0.2217 + T_L,cross, with T_L,cross = E_L2,B + (the rest).
 | [n2_cross_logs.py](n2_cross_logs.py), [n2_cross_logs_output.txt](n2_cross_logs_output.txt) | Run 2, sections 4.1–4.3: the cross constants D of E_L1 and E_L2 (vertex label), E_exch's log pattern, and the target for E_L3 (about 25 s) |
 | [n2_l2b_cross.py](n2_l2b_cross.py), [n2_l2b_cross_output.txt](n2_l2b_cross_output.txt) | Run 2, section 4.4: the two-body-current cross term at leading order by pseudo-state sums (five bases; `--quick` runs two) |
 | tests/test_n2_cross_logs.py | Run 2: operator algebra, contact term, D_2b = 2 × YPP18's D_2b^L, the E_exch log pattern, the E_L3 targets (4 tests, about 30 s) |
+| [n2_l3_cross.py](n2_l3_cross.py), [n2_l3_cross_output.txt](n2_l3_cross_output.txt) | Run 3, section 5: the Z part of E_L3's cross constant from its definition, the comparison with YPP18's printed T₂ and T₄, and the label test (about 4 minutes) |
+| tests/test_n2_l3_cross.py | Run 3: the commutator identity, the contact term, T₂ and T₄ against YPP18 with the exact fit, the label rows, the vanishing Z-free terms, the committed result lines (5 tests, about 4 minutes) |
