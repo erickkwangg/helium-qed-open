@@ -1,0 +1,31 @@
+certificate: ../certificate.json
+functions: 355; primitive terms after exchange-symmetrization and merging: 692 in 10 exponent groups
+Z* = 455514113/500000000 = 0.911028226
+exact integrals (common factor 8 pi^2 dropped): digits num/den
+  S       616/624 digits; = 1.49719564375743356846044674898e-8
+  V1      583/591 digits; = 8.65541741625284191543085382035e-9
+  V2      583/591 digits; = 8.65541741625284191543085382035e-9
+  W       628/637 digits; = 3.34434813376885200795974742493e-9
+  T_lap   618/626 digits; = 6.21315548910415517554314911802e-9
+  T_grad  618/626 digits; = 6.21315548910415517554314911802e-9
+t = T/S = 0.414986212056516804927987436297
+v = <1/r1 + 1/r2>/S = 1.15621728560881912647392826441
+w = <1/r12>/S = 0.223374156057234877133357122206
+R(Z*) = -0.414986214464986136685067943473
+-Z*^2/2 = -0.414986214284353538000000000000
+margin = -Z*^2/2 - R(Z*) = 1.806325986850679434732772e-10 hartree (650/659 digits)
+stored margin              = 1.806325986850679434732772e-10
+margin - stored (exact)    = 0
+checks:
+  [PASS] S > 0
+  [PASS] T_lap == T_grad (exact)
+  [PASS] T_lap_1 == T_lap_2 (exact)
+  [PASS] T_grad_1 == T_grad_2 (exact)
+  [PASS] V1 == V2 (exact)
+  [PASS] margin > 0
+  [PASS] Z* < 9111/10000
+  [PASS] t, v, w > 0
+  [PASS] stored margin text matches the certificate's margin_exact_sha256
+  [PASS] margin == stored exact rational
+ALL PASS: True
+time: integrals 33.0 s

@@ -1,0 +1,41 @@
+[PASS] D1 angular formula C=-1 
+[PASS] D1 angular formula C=-1 
+[PASS] D1 angular formula C=0 
+[PASS] D1 angular formula C=0 
+[PASS] D1 angular formula C=1 
+[PASS] D1 angular formula C=1 
+[PASS] D1 angular formula C=2 
+[PASS] D1 angular formula C=2 
+[PASS] D1 angular formula C=3 
+[PASS] D1 angular formula C=3 
+[PASS] D1 angular formula C=4 
+[PASS] D1 angular formula C=4 
+[PASS] D1 angular formula C=5 
+[PASS] D1 angular formula C=5 
+[PASS] D1 angular formula C=6 
+[PASS] D1 angular formula C=6 
+[PASS] D1 angular formula C=7 
+[PASS] D1 angular formula C=7 
+[PASS] D1 angular formula C=8 
+[PASS] D1 angular formula C=8 
+[PASS] D1 angular formula C=9 
+[PASS] D1 angular formula C=9 
+[PASS] D3 Laplacian rules vs Cartesian Laplacian (48 comparisons, worst rel. diff 4.72E-51)
+[PASS] D3 gradient-route cross factor (electron 1) (worst abs diff 0)
+[PASS] D3 CROSS1 == (r1^2 - r2^2 + r12^2)/(r1 r12) 
+[PASS] D3 CROSS2 == (r2^2 - r1^2 + r12^2)/(r2 r12) 
+[PASS] D4 exact dilation laws S~eta^-6, T~eta^-4, V,W~eta^-5 
+[PASS] D4 T_lap == T_grad on the test function 
+[PASS] D4 margin identity for Z >= Z* 
+[PASS] D5 Teschl eq. 11.19 in hartree units: threshold = -Z^2/2 
+[PASS] D5 -Delta - gamma/r on e^(-gamma r/2) gives -gamma^2/4 
+[PASS] D2 J(0, 0, -1, '2', '2') exact=7.812500000000000e-02 quadrature=7.812499999997816e-02 rel=2.8e-13
+[PASS] D2 J(1, 0, 1, '19/20', '1/2') exact=1.764115163836758e+03 quadrature=1.764115163837070e+03 rel=1.8e-13
+[PASS] D2 J(-1, 2, 3, '3/2', '1/5') exact=1.758904688330768e+09 quadrature=1.758904688331180e+09 rel=2.3e-13
+[PASS] D2 J(2, -1, -1, '7/3', '1/12') exact=7.634363357615327e+00 quadrature=7.634363357615446e+00 rel=1.6e-14
+[PASS] D2 J(-1, -1, 2, '1', '5/4') exact=1.259520000000000e+01 quadrature=1.259520000000159e+01 rel=1.3e-13
+[PASS] D2 J(3, 1, 5, '2', '19/20') exact=5.148701030017654e+05 quadrature=5.148701030018504e+05 rel=1.7e-13
+[PASS] D2 J(0, 4, 0, '10', '1/30') exact=6.298560000000000e+10 quadrature=6.298560000001508e+10 rel=2.4e-13
+[PASS] D2 J(6, 6, -1, '19/10', '1/15') exact=3.227964267079782e+15 quadrature=3.227964267080566e+15 rel=2.4e-13
+[PASS] D2 J(1, 6, 7, '19/10', '2/5') exact=2.915982590601379e+18 quadrature=2.915982590602011e+18 rel=2.2e-13
+ALL PASS: True

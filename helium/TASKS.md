@@ -64,7 +64,7 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
   - **Not done here:** the preregistered blind check with an independent integral code. That is R1c.
 
 ### R1c — Blind re-check of the H-0 certificate `checker` `high`
-- Status: todo
+- Status: done (2026-12-14, GitHub Actions run 49359254265, claude-opus-5-5)
 - Prerequisites: R1
 - Notes: added by R1's lead (run 2, 2026-12-14), as R1's "Done when" asks. Preregistered (PREREGISTRATION.md sections 2 and 3, H-0). Runs at high effort (DEVIATIONS.md D-006). Its result decides whether claim P-036 becomes `reproduced`.
 - Do: decide, with your own code, whether `helium/h0/certificate.json` proves that the critical nuclear charge of two-electron atoms is at most its Z\*, and that Z\* < 0.9111.
@@ -88,6 +88,13 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
   - the argument is checked;
   - REPORT.md records both;
   - P-036 is set to `reproduced` if both hold. Otherwise the finding goes in P-036's row and the journal, for the humans.
+- Result (checker, 2026-12-14, **preregistered**): **the certificate holds; P-036 set to `reproduced`.** Report: `helium/h0/check-r1c/REPORT.md`.
+  - **Margin.** My own exact integral code gives −Z\*²/2 − R(Z\*) = 1.806 325 986 85 × 10⁻¹⁰ hartree, **equal as a rational to the stored one** (exact difference 0). Z\* < 9111/10000 is checked with the contract value typed into the script. Runtime about 20–35 s.
+  - **Route.** The angular integral is done in closed form, and the radial plane is split at r₁ = r₂ with the substitution r₂ = r₁ + t, so each integral is a finite sum of positive terms. The kinetic energy is computed two ways, as ⟨ψ, −½Δψ⟩ and as ½∫|∇ψ|²; the two are exactly equal.
+  - **Code checks** (`r1c_derivations.py`, about 7 s; derivations as code): D1 angular formula (SymPy); D2 integrals against numerical quadrature; D3 Laplacian and gradient rules against SymPy's Cartesian derivatives; D4 dilation laws and the scaling identity; D5 Teschl's threshold in hartree units.
+  - **Argument.** Checked against the theorem statements in Teschl, GSM 99 (2009): Theorems 11.1, 11.2 (eq. 11.19), 4.12(i) with 4.10, 6.24, and eqs. 6.27–6.28. Steps: the symmetric subspace, admissibility, and the dilation for Z ≥ Z\*. No gap found. Admissibility (ψ ∈ H²) is argued in words and supported by the exact equality of the two kinetic routes.
+  - **Limit.** Before starting I saw R1's headline numbers and argument outline, in the journal and in R1's entry here, which my first command printed. The same outline is in P-036's Claim column, which I was allowed to read. I did not open R1's notes, code or outputs, or RV1's scripts.
+  - **Files.** Code `r1c_integrals.py`, `r1c_check.py` and `r1c_derivations.py`, with their outputs; tests in `tests/test_r1c_check.py`.
 
 ### Retardation lead (owner decision 2026-12-14, DEVIATIONS.md D-007)
 
