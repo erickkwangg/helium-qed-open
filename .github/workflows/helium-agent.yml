@@ -14,7 +14,7 @@ name: helium-agent
 
 on:
   schedule:
-    - cron: "17 */4 * * *" # every 4 hours: 00:17, 04:17, 08:17, 12:17, 16:17 and 20:17 UTC
+    - cron: "17 * * * *" # hourly backup: GitHub often skips scheduled runs, and a run that fails (for example at a usage limit) does not chain. A run that finds another already active queues behind it.
   workflow_dispatch:
     inputs:
       force:
