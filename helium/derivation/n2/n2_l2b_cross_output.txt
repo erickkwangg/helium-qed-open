@@ -1,0 +1,18 @@
+N2 run 2: two-body-current cross term of E_L2 at leading order, 2^3S. Exploratory (D-007); ESTIMATE.
+identity O^ij = 2 delta^ij/r - d^i d^j r: True; laplacian(Psi_1s) - 2 Phi_1s = 0
+W_1s(r) = 2*(r**2*exp(2*r) + r**2 + 2*r - exp(2*r) + 1)*exp(-2*r)/r**3
+   W_1s(0) = 4/3;  large r: 2/r
+W_2s(r) = (r**4 + 6*r**3 + 4*r**2*exp(r) + 24*r**2 + 56*r - 56*exp(r) + 56)*exp(-r)/(2*r**3)
+   W_2s(0) = 1/3;  large r: 2/r
+W_ex(r) = 16*sqrt(2)*(-27*r**3*exp(3*r) - 72*r**2*exp(3*r) - 96*r*exp(3*r) + 64*exp(9*r/2) - 64*exp(3*r))*exp(-9*r/2)/(729*r**3)
+   W_ex(0) = 16*sqrt(2)/81;  large r: 0/r
+exact D_2b,cross(LO) = -(4/3) Q3_0 - Q62_0 = -0.602161550632
+basis zeta = 2^(k/2), k/2 in [-2, 8] (22 functions): E_L2,B = 0.288858529806; D_B = -0.602143940156 (exact -0.602161550632, diff 1.76e-5); sum s_t c = 0.35514263  [34 s]
+basis zeta = 2^(k/2), k/2 in [-2, 10] (26 functions): E_L2,B = 0.289119239669; D_B = -0.602144932367 (exact -0.602161550632, diff 1.66e-5); sum s_t c = 0.35514263  [53 s]
+basis zeta = 2^(k/2), k/2 in [-2, 12] (30 functions): E_L2,B = 0.289179939348; D_B = -0.602145797215 (exact -0.602161550632, diff 1.58e-5); sum s_t c = 0.35514263  [74 s]
+basis zeta = 2^(k/2), k/2 in [-2, 14] (34 functions): E_L2,B = 0.28919121589; D_B = -0.602146601715 (exact -0.602161550632, diff 1.49e-5); sum s_t c = 0.35514263  [99 s]
+basis zeta = 2^(k/3), k/3 in [-2, 12] (44 functions): E_L2,B = 0.289251270067; D_B = -0.602161495188 (exact -0.602161550632, diff 5.54e-8); sum s_t c = 0.35514263  [134 s]
+basis zeta = 2^(k/3), k/3 in [-2, 14] (50 functions): E_L2,B = 0.289263555681; D_B = -0.602161497128 (exact -0.602161550632, diff 5.35e-8); sum s_t c = 0.35514263  [173 s]
+basis zeta = 2^(k/4), k/4 in [-2, 12] (58 functions): E_L2,B = 0.289254979936; D_B = -0.602161550751 (exact -0.602161550632, diff -1.18e-10); sum s_t c = 0.35514263  [221 s]
+spread of E_L2,B over the bases: 0.000405
+central (sub = 3, range-extrapolated): E_L2,B = 0.28926765, u = 7.8e-6 (ESTIMATE); sub 3 -> 4 at kmax 12: 3.71e-6; range shift 4.1e-6

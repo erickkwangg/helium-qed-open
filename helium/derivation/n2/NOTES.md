@@ -20,7 +20,7 @@ The VP group should extrapolate simply; its polynomial intercepts are 0.054–0.
 | **T_VP** | **+0.057 432** (u 7 × 10⁻⁷) | E_VP of PYP21 at Z⁵ with H2's inputs |
 | c₇₁ of E_exch | −0.070 889 42 | equals the value RV1 assumed (H2 run 1) |
 | **T_N, E_exch part** | **+0.221 706** (u 3 × 10⁻¹²) | E_exch of PYP21 at Z⁵ (ln Z dropped; see section 2) |
-| T_N, E_L cross part | **not computed** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross |
+| T_N, E_L cross part | **partly computed (run 2)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4 |
 | T_SE, E_SE formula part | +0.229 330 (u 6 × 10⁻⁶) | E_SE of PYP21 at Z⁵ |
 | T_L (all of E_L at Z⁵) | +2.269 55 | implied by the published total, not computed |
 
@@ -92,7 +92,72 @@ So either the deficit sits in the two-photon-exchange group's extrapolation (RV1
 
 Context only, not evidence (*judgment*). The largest expected cross piece is the partner of the seagull term in E_L2. In RV1's frozen-core form (claim P-037: (8Z/(9π)) Q₃ ln(Z²k₀/2), 80/88 of the logarithm) it gives (8/(9π))Q₃,₀(ln k₀(1S) − ln 2) = 0.294 with ln k₀(1S) = 2.984 128 556. That lies inside the model window above, as it must, since it is the same model. It is not the α expansion's cross term for overlapping 1s2s electrons, and it has not passed N3's blind check. So it says nothing about which picture is right.
 
-## 4. Files
+## 4. Run 2: which E_L terms are cross, and the largest cross piece
+
+> Run 2: 2026-12-14, GitHub Actions run 49385659280, Claude Opus 5.5 (claude-opus-5-5, max effort). Sections 4.1–4.3 are exact SymPy, apart from the labelled judgments. Section 4.4 is an **estimate**.
+
+### 4.1 Convention, from PYP21's own definition
+
+PYP21 (arXiv:2103.01037v2, `hea7lamb_v2.tex` lines 221–223) defines E_exch by excluding "all diagrams with photons emitted and absorbed by the same electron". So E_L is split by the electrons at which the soft photon is emitted and absorbed. Call this the **vertex label**.
+- Electron a's current is i[H, r_a] (RBL22 eq:10): δj_a = −½ p_a p_a² − ½ O_ab p_b, with O^ij = δ^ij/r + r^i r^j/r³.
+- A term is cross when the emitting electron a and the absorbing electron b differ.
+- So the two-body current paired with p_b, −½⟨O_ab p_b G p_b⟩, is **cross**, although both momenta act on electron b.
+- *Judgment*: PYP21's class of diagrams is taken to match the all-order N group, as in run 1.
+- The alternative **momentum label** would count that term as direct (SE group). Section 4.3 gives a test that separates the two labels.
+
+### 4.2 The large-k log constants of the cross terms ([n2_cross_logs.py](n2_cross_logs.py) → [output](n2_cross_logs_output.txt))
+
+D_cross is the 1/k coefficient of k P(k) for the cross terms, in RBL22's normalisation (P_L2 = 2⟨δj G P⟩). How it was derived:
+- the operator algebra was done in SymPy on a generic potential and a test function;
+- the contact term of ∂^i∂^j(1/r), −(4π/3)δ^ij δ³(r), was checked by a Gaussian test integral.
+
+Results:
+- **E_L1's cross part has no Z-dependent operator.** The Z-dependent parts of H_Breit are functions of r_a alone, so they commute with p_b. The second-order part is 8π⟨H_B G′ δ³(r₁₂)⟩, which is 0 for a triplet.
+- **E_L2's one-body current** p_a p_a² meets only the e–e potential in [V, p_b], so it carries no Z either.
+- **E_L2's two-body current:** D_2b,cross = −ZQ₆₂ − (4/3)ZQ₃ − 2Q₁₀. Q₁₀ scales as Z⁴, so it does not reach 1/Z¹. The Z-dependent part is exactly twice YPP18's D_2b^L (arXiv:1808.00806v3, `bethe_rel_v4.tex`, SHA-256 9c93d826…cb63943c, lines 808–812; the file name differs from the `main.tex` that run 1's note gave, but the hash is the same). So under the vertex label all of YPP18's D_2b^L is cross. Its partner paired with p_a has +2Q₁₀ and no Z; that is why YPP18's total has no Q₁₀.
+
+### 4.3 The test that decides the label
+
+1. **An exact pattern in E_exch.** Take E_exch's log coefficient c_L (the coefficient of L) and its implicit ln Z (inside Q₅₂, Q₅₄, Q₅₈, Q₆₃). For ZQ₃, Q₁₀, ZQ₁₈ and ZQ₆₂, the implicit ln Z equals 2c_L exactly; for Q₆T it does not.
+2. **What the pattern means.** For those four operators, E_exch contains c_L ln(1/(αr)²). That is a logarithm cut off at k ~ 1/(αr), where the dipole approximation fails for a photon passing between the electrons.
+3. **The condition** (*judgment*). Then D_cross = 3π c_L for these four operators. The same condition is exactly what cancels E_exch's ln Z leftover: −(4/(3π)) D_cross ln Z = −4 c_L ln Z.
+4. **What E_L3 must supply.** The table gives, for each operator, the required D_cross, the two-body current's share, and E_L3's cross constant under each label.
+
+| operator | D_cross needed | two-body current | E_L3 cross, vertex label | E_L3 cross, momentum label |
+|---|---|---|---|---|
+| ZQ₃ | −22/15 | −4/3 | **−2/15** | **−22/15** |
+| ZQ₆₂ | −1/5 | −1 | +4/5 | −1/5 |
+| ZQ₁₈ | +2/5 | 0 | +2/5 | +2/5 |
+
+- So the two-body current carries 10/11 of the three-body logarithm. That is RV1's "80/88" (P-037), now derived from the α expansion.
+- The ZQ₃ coefficient of E_L3's cross constant decides the label: −2/15 under the vertex label, −22/15 under the momentum label. It is not computed yet. It needs ⟨T_a (H − E)³ T_b⟩ and ⟨W_a (H − E)³ p_b⟩ (YPP18 eq:PL3c and appendix C) for a ≠ b, to first order in the e–e interaction.
+- At leading order, with no e–e interaction in H, E_L3's cross part is 0 for 1s2s: the operators are of rank 1 and 2 between s states. Its Z⁵ part comes from one e–e interaction, as ℓ₁,cross did at α⁵.
+
+### 4.4 The two-body-current cross term at leading order ([n2_l2b_cross.py](n2_l2b_cross.py) → [output](n2_l2b_cross_output.txt))
+
+- **A one-electron problem.** At leading order (hydrogenic 1s2s, G₀ without the e–e interaction), electron a enters only through the averaged tensor Ō(r) = ∫ρ(r₁) O(r₁ − r) d³r₁. Only its longitudinal part W(r) = 2Φ − Ψ″ acts, because the absorbing electron goes s → p → s. Here Φ = ∫ρ/|r₁ − r| and Ψ = ∫ρ |r₁ − r|, using O^ij = 2δ^ij/r − ∂^i∂^j r (checked in SymPy). The densities are |1s|², |2s|² and the exchange density 1s·2s. W is in closed form; W_1s(0) = 4/3, W_1s → 2/r at large r.
+- **Method.** The p-channel pseudo-states of H2 run 7 (bethe_log_ps.py, sources in the span) give E_L2,B = (2/(3π)) Σ_t s_t Σ_m c_m Δ_m ln Δ_m, with c_m = ⟨χ_m|W R_L′⟩⟨χ_m|R_R′⟩ over the four direct and exchange terms. The left overlaps are computed by quadrature.
+- **Check (sum rule).** −Σ_t s_t Σ_m c_m Δ_m must equal the exact D_2b,cross at leading order, −(4/3)Q₃,₀ − Q₆₂,₀ = −0.602 162 (section 4.2, with H2's exact Q₃,₀ = 49/108). Result: the sum rule misses by 1.5 × 10⁻⁵ with the coarse bases (zeta spacing 2^(1/2)), by 5 × 10⁻⁸ at spacing 2^(1/3), and by 1 × 10⁻¹⁰ at 2^(1/4). The value of E_L2,B moves with the spacing accordingly (table in the output file).
+- **Result (estimate): E_L2,B = +0.289 268**, in units of mα²(Zα)⁵. How u was obtained: u = 8 × 10⁻⁶. It is the sum of two parts: the shift from extrapolating in the basis range (k P_B − A − D/k falls as k^(−3/2), so the truncation error goes as 1/ζ_max; spacing 2^(1/3), ζ_max = 2¹² and 2¹⁴), and the change from spacing 2^(1/3) to 2^(1/4) at ζ_max = 2¹². The seven bases span 0.288 86 to 0.289 26.
+- **Comparison with RV1.** RV1's frozen-core estimate of this piece (P-037; section 3 above) was 0.294. The exact leading-order value is 0.005 (1.7%) lower. In effective-log form: E_L2,B = −(2/(3π)) D_2b,cross ln k_eff gives ln k_eff = 2.264, against RV1's ln k₀(1S) − ln 2 = 2.291.
+
+### 4.5 Where T_N stands
+
+T_N = 0.2217 + T_L,cross, with T_L,cross = E_L2,B + (the rest).
+- **With E_L2,B alone, T_N = 0.2217 + 0.2893 = 0.511.** That is inside RV1's model window (0.50–0.54) and about 0.18 above the polynomial window (0.31–0.33).
+- **The rest is not computed:**
+  - E_L1's cross part at leading order with the e–e Breit operators (the O term and πδ(r₁₂)) in H_B. It is nonzero for 1s2s, because an e–e operator can move both electrons between s and p;
+  - the corrections with one e–e interaction (order 1/Z) to the cross terms with one-body operators: E_L1 (p⁴, Zδ), E_L2 (p_a p_a²) and E_L3 (retardation). Under the vertex label, E_L3 must carry −2/15 of the ZQ₃ logarithm. The α⁵ analogue ℓ₁,cross was tiny (1.7 × 10⁻⁴), but these are different operators.
+- *Reading (judgment)*: the cross piece that carries 10/11 of the three-body logarithm is now computed, and it sits where RV1's model put it. Whether the rest is small decides between the two pictures. So far this is not evidence for the model.
+
+### 4.6 Next run, in order
+
+1. E_L3's cross D constant for ZQ₃, to first order in the e–e interaction. It decides the label (−2/15 under the vertex label).
+2. E_L1's leading-order cross term with the e–e Breit operators. This needs two-electron intermediate states: a product basis of one-electron pseudo-states, as in n2_bethe_cross.py.
+3. The 1/Z corrections of the one-body cross terms (E_L1, E_L2, E_L3), extending n2_bethe_cross.py (run 1) to the relativistic operators.
+4. Then T_N with u, and the comparison with 0.50–0.54 and 0.31–0.33.
+
+## 5. Files
 
 | File | What |
 |---|---|
@@ -100,3 +165,6 @@ Context only, not evidence (*judgment*). The largest expected cross piece is the
 | [n2_vp_data.py](n2_vp_data.py), [n2_vp_data_output.txt](n2_vp_data_output.txt) | The all-order VP group against T_VP (seconds); imports H1's h1_analysis.py read-only, as RV1 did |
 | [n2_bethe_cross.py](n2_bethe_cross.py), [n2_bethe_cross_output.txt](n2_bethe_cross_output.txt) | Section 3 item 2: direct and cross parts of ℓ₁ (2³S), reusing H2 run 7's code in both exchange symmetries (sub 2, 3, 4 in about 3 minutes; range check about 2 minutes) |
 | tests/test_n2_groups.py | Identity, ln Z structure, a deliberately wrong substitution that must fail, the 2³S numbers, the VP fit, the cross split (7 tests, about 1 minute) |
+| [n2_cross_logs.py](n2_cross_logs.py), [n2_cross_logs_output.txt](n2_cross_logs_output.txt) | Run 2, sections 4.1–4.3: the cross constants D of E_L1 and E_L2 (vertex label), E_exch's log pattern, and the target for E_L3 (about 25 s) |
+| [n2_l2b_cross.py](n2_l2b_cross.py), [n2_l2b_cross_output.txt](n2_l2b_cross_output.txt) | Run 2, section 4.4: the two-body-current cross term at leading order by pseudo-state sums (five bases; `--quick` runs two) |
+| tests/test_n2_cross_logs.py | Run 2: operator algebra, contact term, D_2b = 2 × YPP18's D_2b^L, the E_exch log pattern, the E_L3 targets (4 tests, about 30 s) |
