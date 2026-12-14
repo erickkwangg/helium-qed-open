@@ -518,6 +518,11 @@ Status after run 7: the Bethe-logarithm machinery reproduces ℓ₁(2³S) (secti
 - (e1) **ℓ₁ for 2³P** with the same code (target YP10: 0.009 627 97; c₀ 2.980 376 47).
   - Gradient of 2p: s and d channels, with the source functions of bethe_log_ps.STATES.
   - v₀ now has exchange cross terms. With 1s's gradient, the intermediate 2p ⊗ 2p appears; with 2p's gradient, 1s ⊗ 1s, which antisymmetrization removes. So the support needs the M-resolved 2p orbital: work in Cartesian components, or in coupled ³S, ³P^e, ³D intermediate symmetries (RBL22 eq. `eq:a:2`).
+  - A simplification (worked out in this run, not yet in code): take ψ₀ = A[1s ⊗ 2p_z]. Its gradient component i is A[(R′_1s/√3) Y_1i ⊗ 2p_z] + A[1s ⊗ ∂_i 2p_z]. Here ∂_i 2p_z = δ_iz (R′ + 2R/r)/√3 Y₀₀ + √(3/4π)(R′ − R/r)(x_i z/r² − δ_iz/3).
+    - Expand in antisymmetrized products Φ = A[u ⊗ w] of pseudo-states. The p basis contains 2p exactly and the s basis contains 1s exactly, so their Gram matrix is diagonal.
+    - The Pauli-forbidden states have zero norm: A[2p_z ⊗ 2p_z] (i = z) and A[1s ⊗ 1s]. Simply drop them. This is the "cross term" bookkeeping: a third of the 2p ⊗ 2p weight and all of the 1s ⊗ 1s weight go.
+    - Their x ln|2x| contributions cancel (±3/8), as section 4g says.
+    - Check first that this reproduces c₀(2³P) = 2.980 376 47 from the two-electron sums, not just the hydrogenic combination.
   - ψ₁ is needed in the (0,1), (1,0), (1,2) and (2,1) channels, through R₀′ as in 4g.
   - The degenerate 1s2s ³S intermediate state has x = 0 at leading order and zero weight (⟨2s|∇|2p⟩ = 0). Keep it out of the support, as the 2p state is kept out for 2³S.
 - (e2) **β_L for 2³S**, in RBL22's convention (arXiv:2207.04722v1 eqs. `eq:11`–`eq:17`, regularized operators `eq:r:1`–`eq:r:6`; β_L defined at lines 709–716 with the cutoff m(Zα)²).
