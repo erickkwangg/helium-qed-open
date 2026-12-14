@@ -67,6 +67,8 @@ So either the deficit sits in the two-photon-exchange group's extrapolation (RV1
 
 ## 3. What remains for N2
 
+> Written by run 1. Run 2 did part of item 1; section 4 has the current state and the plan.
+
 1. **The cross part of E_L at 1/Z¹, T_L,cross = (Q₁,₀/2π)β_L1,cross, for 2³S.** This is the only missing number. It is the two-electron (current of electron 1 × current of electron 2) part of the relativistic Bethe logarithm at first order in 1/Z. The 1/Z perturbation theory starts from hydrogenic functions, in YPP23's β_L convention (RBL22, arXiv:2207.04722v1), with the photon energy Z-scaled.
    - At leading order the cross terms vanish for 1s2s (dipole currents between s states; structural argument above).
    - At 1/Z¹ they come from one e–e Coulomb interaction: in the wave function, in the energy, or inside the resolvent.
@@ -131,6 +133,7 @@ Results:
 
 - So the two-body current carries 10/11 of the three-body logarithm. That is RV1's "80/88" (P-037), now derived from the α expansion.
 - The ZQ₃ coefficient of E_L3's cross constant decides the label: −2/15 under the vertex label, −22/15 under the momentum label. It is not computed yet. It needs ⟨T_a (H − E)³ T_b⟩ and ⟨W_a (H − E)³ p_b⟩ (YPP18 eq:PL3c and appendix C) for a ≠ b, to first order in the e–e interaction.
+- **Support from the literature, not our own computation.** RV1 recomputed PYP20's chain "H₁ + E_L3" from PYP20's starting formula (claim P-037). That chain carries 8/45 of the 88/45 three-body logarithm, which is exactly the 1/11 (−2/15 of −22/15) that the vertex label leaves to E_L3. Under the momentum label E_L3 would have to carry all of it. So PYP20's own split of the diagrams agrees with the vertex label.
 - At leading order, with no e–e interaction in H, E_L3's cross part is 0 for 1s2s: the operators are of rank 1 and 2 between s states. Its Z⁵ part comes from one e–e interaction, as ℓ₁,cross did at α⁵.
 
 ### 4.4 The two-body-current cross term at leading order ([n2_l2b_cross.py](n2_l2b_cross.py) → [output](n2_l2b_cross_output.txt))
