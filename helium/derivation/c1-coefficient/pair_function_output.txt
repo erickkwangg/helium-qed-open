@@ -1,0 +1,115 @@
+H2: first-order 1/Z coefficients from the first-order pair function in the state's own partial wave
+(exploratory, D-003). Z-scaled units: <A>(Z) = Z^k (A_0 + A_1/Z + ...). Exact Galerkin solve over the
+rationals for each basis; basis (n, e) = n x n functions e^-r times e^(-r/2) (antisymmetrized for 3S),
+plus an e x e block with the other exponent pairing. Uncertainty rule (judgment): u = largest difference
+between the largest basis and the two next-largest ones.
+
+== 3S (E1 = 137/729; bases (12, 0):144, (16, 0):256, (20, 0):400, (20, 10):445, (24, 12):642 functions) ==
+  Q53 = 1/r1
+    A_0 = 5/8  (SymPy integration of the orbitals: 5/8, equal)
+    A_1 by basis: -0.093964334705, -0.093964334705, -0.093964334705, -0.093964334705, -0.093964334705
+    exact value -137/1458 = -0.093964334705 (Hellmann-Feynman); equal as rationals at every basis: True
+  p1^2
+    A_0 = 5/8  (SymPy integration of the orbitals: 5/8, equal)
+    A_1 by basis: -0.187928669410, -0.187928669410, -0.187928669410, -0.187928669410, -0.187928669410
+    exact value -137/729 = -0.187928669410 (virial theorem); equal as rationals at every basis: True
+  Q1 = 4 pi delta(r1)
+    A_0 = 9/4  (SymPy integration of the orbitals: 9/4, equal)
+    A_1 by basis: -0.422968406991, -0.422967312623, -0.422967263004, -0.422966620129, -0.422966941865
+    estimate -0.4229669419 (u = 3.2e-07);  run 1 (DL functions): -0.4229672605; difference 3.2e-07
+  Q11 = 1/r1^2
+    A_0 = 9/8  (SymPy integration of the orbitals: 9/8, equal)
+    A_1 by basis: -0.190907529565, -0.190907499777, -0.190907498725, -0.190907487947, -0.190907494237
+    estimate -0.1909074942 (u = 6.3e-09);  run 1 (DL functions): -0.1909074986; difference 4.3e-09
+  Q3 = 4 pi delta(r1)/r2
+    A_0 = 49/108  (SymPy integration of the orbitals: 49/108, equal)
+    A_1 by basis: -0.331789962916, -0.331790078068, -0.331790063917, -0.331789983620, -0.331790025329
+    estimate -0.3317900253 (u = 4.2e-08)
+  Q12 = 1/(r1 r2)
+    A_0 = 601/2916  (SymPy integration of the orbitals: 601/2916, equal)
+    A_1 by basis: -0.123254725926, -0.123254708862, -0.123254706269, -0.123254706268, -0.123254705697
+    estimate -0.1232547057 (u = 5.7e-10)
+  Q15 = 1/(r1^2 r2)
+    A_0 = 473/1944  (SymPy integration of the orbitals: 473/1944, equal)
+    A_1 by basis: -0.175623890338, -0.175623842469, -0.175623832758, -0.175623831408, -0.175623829767
+    estimate -0.1756238298 (u = 3.0e-09)
+  Q21 = p2^2/r1^2
+    A_0 = 217/1944  (SymPy integration of the orbitals: 217/1944, equal)
+    A_1 by basis: -0.149293590507, -0.149293524069, -0.149293505614, -0.149293504674, -0.149293500585
+    estimate -0.1492935006 (u = 5.0e-09)
+  Q22 = p1 (1/r1^2) p1
+    A_0 = 37/32  (SymPy integration of the orbitals: 37/32, equal)
+    A_1 by basis: -0.275239527344, -0.275238455479, -0.275238406677, -0.275237774893, -0.275238090083
+    estimate -0.2752380901 (u = 3.2e-07)
+  Q4 = 4 pi delta(r1) p2^2
+    A_0 = 17/108  (SymPy integration of the orbitals: 17/108, equal)
+    A_1 by basis: -0.212345342840, -0.212346685954, -0.212346703147, -0.212346647300, -0.212346693982
+    estimate -0.2123466940 (u = 4.7e-08)
+  Q28 = p1^2 (1/r1) p2^2
+    A_0 = 2843/23328  (SymPy integration of the orbitals: 2843/23328, equal)
+    A_1 by basis: -0.169761407166, -0.169762029347, -0.169762022081, -0.169761993218, -0.169762013042
+    estimate -0.1697620130 (u = 2.0e-08)
+  p1^2 as <p f|p g>
+    A_1 by basis: -0.187928669410, -0.187928669410, -0.187928669410, -0.187928669410, -0.187928669410
+    exact value -137/729 = -0.187928669410 (virial theorem); equal as rationals at every basis: True
+  p1^2 acting on the bra
+    A_1 by basis: -0.187928669410, -0.187928669410, -0.187928669410, -0.187928669410, -0.187928669410
+    exact value -137/729 = -0.187928669410 (virial theorem); equal as rationals at every basis: True
+  E2 (channel)
+    E2's part from this channel (not the full E2) by basis: -0.045320444555, -0.045320655394, -0.045320723794, -0.045320723818, -0.045320751690
+    estimate -0.0453207517 (u = 2.8e-08)
+
+== 3P (E1 = 1481/6561; bases (16, 8):320, (20, 10):500, (24, 12):720, (28, 14):980 functions) ==
+  Q53 = 1/r1
+    A_0 = 5/8  (SymPy integration of the orbitals: 5/8, equal)
+    A_1 by basis: -0.112863892699, -0.112863892699, -0.112863892699, -0.112863892699
+    exact value -1481/13122 = -0.112863892699 (Hellmann-Feynman); equal as rationals at every basis: True
+  p1^2
+    A_0 = 5/8  (SymPy integration of the orbitals: 5/8, equal)
+    A_1 by basis: -0.225727785399, -0.225727785399, -0.225727785399, -0.225727785399
+    exact value -1481/6561 = -0.225727785399 (virial theorem); equal as rationals at every basis: True
+  Q1 = 4 pi delta(r1)
+    A_0 = 2  (SymPy integration of the orbitals: 2, equal)
+    A_1 by basis: -0.171901619437, -0.171901789558, -0.171901806033, -0.171901807810
+    estimate -0.1719018078 (u = 1.8e-08);  run 1 (DL functions): -0.1719018080; difference 2.0e-10
+  Q11 = 1/r1^2
+    A_0 = 25/24  (SymPy integration of the orbitals: 25/24, equal)
+    A_1 by basis: -0.131008801542, -0.131008806280, -0.131008806672, -0.131008806708
+    estimate -0.1310088067 (u = 4.3e-10);  run 1 (DL functions): -0.1310088067; difference 3.5e-12
+  Q3 = 4 pi delta(r1)/r2
+    A_0 = 1/2  (SymPy integration of the orbitals: 1/2, equal)
+    A_1 by basis: -0.430450394459, -0.430456066020, -0.430457774979, -0.430458355951
+    estimate -0.4304583560 (u = 2.3e-06)
+  Q12 = 1/(r1 r2)
+    A_0 = 1/4  (SymPy integration of the orbitals: 1/4, equal)
+    A_1 by basis: -0.198087649049, -0.198087759932, -0.198087782744, -0.198087787934
+    estimate -0.1980877879 (u = 2.8e-08)
+  Q15 = 1/(r1^2 r2)
+    A_0 = 7/24  (SymPy integration of the orbitals: 7/24, equal)
+    A_1 by basis: -0.271845359994, -0.271846231958, -0.271846436646, -0.271846486973
+    estimate -0.2718464870 (u = 2.6e-07)
+  Q21 = p2^2/r1^2
+    A_0 = 7/24  (SymPy integration of the orbitals: 7/24, equal)
+    A_1 by basis: -0.468114456672, -0.468116199723, -0.468116609020, -0.468116709666
+    estimate -0.4681167097 (u = 5.1e-07)
+  Q22 = p1 (1/r1^2) p1
+    A_0 = 101/96  (SymPy integration of the orbitals: 101/96, equal)
+    A_1 by basis: -0.221438700411, -0.221438881895, -0.221438890800, -0.221438891420
+    estimate -0.2214388914 (u = 9.5e-09)
+  Q4 = 4 pi delta(r1) p2^2
+    A_0 = 1/2  (SymPy integration of the orbitals: 1/2, equal)
+    A_1 by basis: -0.817925384058, -0.817936684650, -0.817940098449, -0.817941259949
+    estimate -0.8179412599 (u = 4.6e-06)
+  Q28 = p1^2 (1/r1) p2^2
+    A_0 = 41/96  (SymPy integration of the orbitals: 41/96, equal)
+    A_1 by basis: -0.738893969074, -0.738900747227, -0.738902197362, -0.738902408709
+    estimate -0.7389024087 (u = 1.7e-06)
+  p1^2 as <p f|p g>
+    A_1 by basis: -0.225727785399, -0.225727785399, -0.225727785399, -0.225727785399
+    exact value -1481/6561 = -0.225727785399 (virial theorem); equal as rationals at every basis: True
+  p1^2 acting on the bra
+    A_1 by basis: -0.225727785399, -0.225727785399, -0.225727785399, -0.225727785399
+    exact value -1481/6561 = -0.225727785399 (virial theorem); equal as rationals at every basis: True
+  E2 (channel)
+    E2's part from this channel (not the full E2) by basis: -0.070524308125, -0.070524761283, -0.070524937004, -0.070525016827
+    estimate -0.0705250168 (u = 2.6e-07)

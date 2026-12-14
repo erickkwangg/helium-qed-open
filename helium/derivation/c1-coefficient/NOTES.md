@@ -2,8 +2,12 @@
 
 Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under DEVIATIONS.md D-003 (run before the preregistration was posted). Every number here is either exact (SymPy) or labelled as an estimate with how its error was judged. Nothing is certified.
 
-## 0. Status after run 1 (2026-12-14, GitHub Actions, lead)
+## 0. Status after run 2 (2026-12-14, GitHub Actions, lead)
 
+- Run 2 done: the first-order pair function in each state's own partial wave, solved exactly over the rationals for each basis size ([pair_function.py](pair_function.py)); two exact identities hold at every basis size, the one-body values reproduce run 1's independent Dalgarno–Lewis numbers within the stated uncertainties, and it gives first-order 1/Z coefficients of seven more operators that c₁⁽⁷,¹⁾ needs: Q₃, Q₁₂, Q₁₅, Q₂₁, Q₂₂, Q₄, Q₂₈ (section 4b). With them, c₁⁽⁷,¹⁾ is known except for five pieces, kept as symbols ([c1_first_order.py](c1_first_order.py), section 4b). **c₁⁽⁷,¹⁾ is still not complete.**
+- Still missing for c₁⁽⁷,¹⁾: first-order coefficients of Q̃₅₇, Q₅₁, E₄ (the Breit energy) and S_HR; Q₂₄ at leading order; the J-dependent terms (section 6).
+
+Status after run 1:
 - Done: the published c₁ values located and their origin read (a fit, section 1); YPP23's eq:3 for E⁽⁷,¹⁾ transcribed and checked two ways (section 2); power counting of every term of eq:3 (section 3); exact leading-order (hydrogenic) values of 13 operators for 1s2s ³S and 1s2p ³P, checked by independent routes (section 4); first exact pieces and one structural finding (sections 4–5); the first-order 1/Z correction of the contact density, δ₁, from exact Dalgarno–Lewis functions: it matches Drake's printed values to all six digits, so the first-order method works and c₁⁽⁷,²⁾ is reproduced; the same method for general one-body operators, including p waves, passes an exact Hellmann–Feynman check and gives the first-order coefficient of Q₁₁ (section 4).
 - Not done: Q₂₄ at leading order; the first-order 1/Z corrections of the other p = 6 operators (section 6); the second-order sum S_HR; the transcription of eq:4 (E⁽⁷,⁰⁾); β_L's 1/Z coefficient; the J-dependent terms for 2³P₀ and 2³P₂. So **neither c₁⁽⁷,¹⁾ nor c₁⁽⁷,⁰⁾ is complete yet**; the only finished c₁ is the double-log one, c₁⁽⁷,²⁾, which is a check of method, not the target.
 - Next steps, in order: section 6.
@@ -98,6 +102,43 @@ Both agree to every printed digit. Since E⁽⁷,²⁾ = −Z³Q₁/(2π) (YPP23
 
 Since eq:3's log coefficients are exactly PYP21's (section 2), this is the E_exch share of c₁⁽⁷,¹⁾, and under the convention "two-photon part = PYP21's E_exch" it is H1's c₇₁,N. H1's joint fit estimated c₇₁,N = −0.10 ± 0.06 (2³S; consistent), +0.15 ± 0.05 (2³P₀) and +0.14 ± 0.09 (2³P₂) (not consistent; H1 found these depend on the fit form). Read with section 5 before using it.
 
+## 4b. Run 2: first-order coefficients from the first-order pair function
+
+Script [pair_function.py](pair_function.py), output [pair_function_output.txt](pair_function_output.txt) (about 4 minutes); tests `tests/test_h2_pair_function.py`.
+
+**Why one partial wave is enough.** H₀ = h₁ + h₂ keeps each electron's orbital angular momentum. So does every operator treated here: radial functions, contact terms 4πδ³(r₁), and rotationally invariant derivative operators (p², p r^k p). Then A ψ₀ stays in ψ₀'s own channel, (l₁, l₂) = (0, 0) for 1s2s ³S and (0, 1) for 1s2p ³P, and only that channel of ψ₁ enters A₁ = 2⟨ψ₁|A − A₀|ψ₀⟩. In the channel, the source (V − E₁)ψ₀ reduces to the monopole 1/r_> (³S), or the monopole plus the dipole exchange term r_</r_>² with Gaunt factor 1/3 (³P). E₀ = −5/8 is the only level of H₀ in either channel at that energy, and it lies below the −1/2 continuum, so there is no degeneracy. (Operators that change l, such as the orbit–orbit Breit term or p₁·p₂, need other channels; none is used here.)
+
+**Method.** Basis: products of r^i e^(−r) and r^j e^(−r/2) (³S: antisymmetrized; ³P: s electron e^(−r), p electron r^(j+1) e^(−r/2)), plus optionally a block with the other exponent pairing. These exponents are the slowest decays that energy balance at E₀ allows (e^(−r/2) only when the partner is in 1s). Every matrix element is a rational number: one-electron integrals n!/g^(n+1), and two-electron integrals with r_<^k/r_>^(k+1) in closed form (two-region sums). The linear system is solved exactly over the rationals (python-flint `fmpq_mat`). So for each basis the Galerkin value of A₁ is exact; only the finite basis is an approximation, and the limit values are **estimates**. ψ₀ lies in the span, so H₀ − E₀ is exactly singular there; the solve adds |ψ₀⟩⟨ψ₀|, and ⟨ψ₀|ψ₁⟩ = 0 is asserted exactly.
+
+**Checks (all in the output).**
+- Two exact identities hold as rational equalities at every basis size: Hellmann–Feynman (A₁ of ⟨1/r₁⟩ = −E₁/2) and the virial theorem (A₁ of ⟨p₁²⟩ = −E₁, since ⟨T⟩ = −E for Coulomb forces). The virial check is passed by three separate implementations of p² (acting on the ket, on the bra, and as the form ⟨∇f|∇g⟩), so it tests the derivative code. These two operators are not a test of convergence: their Dalgarno–Lewis functions are polynomials times exponentials, so they lie in the basis.
+- Every leading-order value A₀ (exact rational) equals a separate SymPy integration of the explicit orbitals, and for the multiplicative operators also run 1's hydrogenic_lo.py.
+- The one-body first-order values agree with run 1's independent Dalgarno–Lewis values (section 4): 4πδ³: differences 3.2 × 10⁻⁷ (³S) and 2 × 10⁻¹⁰ (³P); 1/r²: 4.3 × 10⁻⁹ and 3.5 × 10⁻¹². Each lies within the uncertainty u given by the rule below.
+- Control (test): giving the ³P exchange term the wrong sign changes E₁ (to the singlet's J + K) and Q₁'s A₁.
+
+**Results.** Per electron, Z-scaled: ⟨A⟩(Z) = Z^k (A₀ + A₁/Z + …). A₀ exact; A₁ estimates with u = the largest difference between the largest basis and the two next-largest ones (a judgment; bases up to 642 functions for ³S and 980 for ³P, listed in the output).
+
+| Operator (PYP21 Table 4) | k | 2³S A₀ | 2³S A₁ (u) | 2³P A₀ | 2³P A₁ (u) |
+|---|---|---|---|---|---|
+| Q₃ = 4πδ³(r₁)/r₂ | 4 | 49/108 | −0.331 790 03 (4 × 10⁻⁸) | 1/2 | −0.430 458 4 (2.3 × 10⁻⁶) |
+| Q₁₂ = 1/(r₁r₂) | 2 | 601/2916 | −0.123 254 706 (6 × 10⁻¹⁰) | 1/4 | −0.198 087 79 (3 × 10⁻⁸) |
+| Q₁₅ = 1/(r₁²r₂) | 3 | 473/1944 | −0.175 623 830 (3 × 10⁻⁹) | 7/24 | −0.271 846 5 (2.6 × 10⁻⁷) |
+| Q₂₁ = p₂²/r₁² | 4 | 217/1944 | −0.149 293 501 (5 × 10⁻⁹) | 7/24 | −0.468 116 7 (5 × 10⁻⁷) |
+| Q₂₂ = p₁(1/r₁²)p₁ | 4 | 37/32 | −0.275 238 1 (3.2 × 10⁻⁷) | 101/96 | −0.221 438 891 (1 × 10⁻⁸) |
+| Q₄ = 4πδ³(r₁)p₂² | 5 | 17/108 | −0.212 346 69 (5 × 10⁻⁸) | 1/2 | −0.817 941 (5 × 10⁻⁶) |
+| Q₂₈ = p₁²(1/r₁)p₂² | 5 | 2843/23328 | −0.169 762 01 (2 × 10⁻⁸) | 41/96 | −0.738 902 (2 × 10⁻⁶) |
+
+Also printed: the part of the second-order energy E₂ that comes from ψ₀'s own channel, −0.045 320 75 (³S) and −0.070 525 0 (³P). This is not the full E₂ (other partial waves add to it) and is not used.
+
+Conventions (judgments, stated so they can be checked): Q₂₂ is the quadratic form ∫|∇₁ψ|²/r₁² (applying p(1/r²)p to an s wave as a differential operator would also produce a δ-function term from ∇·(r̂/r²)); Q₂₈, printed "p₁² /r₁ p₂²" in PYP21 Table 4, is read as p₁² (1/r₁) p₂², i.e. ⟨p₁²ψ|1/r₁|p₂²ψ⟩, and since that form is not symmetric, A₁ uses both orders. Precision needed: these A₁ enter c₁⁽⁷,¹⁾ with coefficients of order 1/π, so the largest u here (5 × 10⁻⁶) moves c₁ by about 10⁻⁶, well below Table 2's 4–5 × 10⁻⁵.
+
+**Partial c₁⁽⁷,¹⁾ ([c1_first_order.py](c1_first_order.py), output [c1_first_order_output.txt](c1_first_order_output.txt)).** Every factor X of each monomial of eq:3 is expanded as Z^k(X₀ + X₁/Z), and the Z⁵ coefficient is taken symbolically. The known X₀ and X₁ (exact ones from run 1 and above, estimates from the table) are inserted; the five unknown pieces stay as symbols with exact coefficients:
+
+- 2³S: c₁⁽⁷,¹⁾ = −0.380 597 9 (u = 3 × 10⁻⁷) + (5/3π) E₄,₁ + (4/3π) Q₂₄,₀ + (11/30π) Q₅₁,₁ + (1/π) Q̃₅₇,₁ + (2/3π) S_HR,₁;
+- 2³P centroid: c₁⁽⁷,¹⁾ = −0.272 299 7 (u = 2 × 10⁻⁶) + the same five terms with the 2³P values.
+
+Here X₀ and X₁ are the leading and first-order coefficients of X in Z-scaled units (X(Z) = Z^k(X₀ + X₁/Z)). The known part is not comparable with Table 2: the missing terms are not small (for example, E₄,₁ is of order 0.1 for such states, judging from the size of the leading E₄ terms; a judgment, not computed). A test checks that with every X₁ set to zero the same code gives run 1's p = 5 sum (−0.103113, −0.144938), so the Z⁵ extraction agrees with c1_parts.py's power counting.
+
 ## 5. Is PYP21's E_exch the all-order "two-photon" part? (output section 3d)
 
 H1 split the all-order data into radiative (R) and two-photon (N) groups, and its c₇₁,N is the ln[(Zα)⁻²] coefficient of the N group. The natural NRQED counterpart of N is PYP21's E_exch (the photon-exchange contribution, PYP20). *That identification is a judgment.* One computed fact bears on it:
@@ -111,11 +152,15 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 
 ## 6. Next steps (for the next run)
 
-1. **First-order 1/Z corrections of the other p = 6 operators.** The method of [first_order_delta.py](first_order_delta.py) works (δ₁ reproduced, section 4). For one-body operators a(r₁) + a(r₂) with smooth a(r) this is done, s and p waves (`dl_function`; Q₅₃ and Q₁₁ in section 4). Products such as Q₁₂ = 1/(r₁r₂) and Q₁₅, and genuine two-body operators, are not sums of one-body terms: for them compute the first-order pair function ψ₁ (from (H₀ − E₀)ψ₁ = −(1/r₁₂ − E₁)ψ₀) once, in a Sturmian (Laguerre) basis per partial wave with exact rational matrix elements, and use A₁ = 2⟨ψ₁|A − A₀|ψ₀⟩. Check that route first on δ₁ and on the second-order energy E₂ of 2³S and 2³P (known values, to be cited). Already available: δ₁ (Q₁), Q₅₃ (exact, = −e₁/2), Q₁₁ (section 4), and E₀ = −(5/8)Z² + e₁Z + O(1) with e₁ = ⟨1/r₁₂⟩₀. Still to do with the one-body solver: the one-body parts of E₄ (p⁴ needs a rewrite, e.g. p⁴ = 4(ε + 1/r)² on hydrogenic states, to be derived in code).
-2. **Q₂₄** at leading order (gradient operator; for 2³S it reduces to a multiplicative kernel with radial derivatives; for 2³P the M-averaged vector algebra is needed).
-3. **S_HR at leading order and its first-order correction**: the hydrogenic reduced Green's function (Sturmian sums), for H_R and H_R′ of YPP23 lines 328–336.
-4. Then c₁⁽⁷,¹⁾ for 2³S and the centroid of 2³P, compared with Table 2. Locate YPP23's J-dependent log terms for 2³P₀ and 2³P₂.
-5. Then E⁽⁷,⁰⁾: transcribe eq:4 (with a mechanical reading), its p = 5 operators (Q₂₅, Q₅₉, Q₆₁, Q̃₅₂, Q̃₅₅, Q̃₅₈, Q̃₆₀, Q̃₆₃, Q₉Q₅₃), E_sec, and β_L's 1/Z coefficient (relativistic Bethe log; a separate, large piece; consider a `needs-spark` task).
+Status of run 1's list: item 1 is done except for the operators below (section 4b); items 2–5 are open. In order:
+
+1. **E₄'s 1/Z coefficient** (coefficient 5/(3π) in c₁⁽⁷,¹⁾). E₄ = E⁽⁴⁾ = ⟨H⁽⁴⁾⟩, the Breit energy (PYP21 line 328; C0's formulas.py). Its Z³ term needs (a) the first-order coefficients of the one-body terms −p⁴/8 and (πZ/2)δ³(r): δ³ is done, p⁴ is channel-preserving, so add a p²·p² factor (⟨p²f|p²g⟩) to pair_function.py and check it with the exact hydrogenic ⟨p⁴⟩ = 4⟨(ε + 1/r)²⟩; (b) the two-body Breit terms of H⁽⁴⁾ at leading order (exact hydrogenic integrals; the orbit–orbit term p₁ⁱ(δⁱʲ/r + rⁱrʲ/r³)p₂ʲ/2 needs its angular algebra; contact terms in δ³(r) vanish on triplets). For the J-centroid the spin–orbit and spin–spin terms average to zero; for 2³P₀ and 2³P₂ they do not. Find H⁽⁴⁾'s exact form in the source first (PYP21 or PYP20), and look for a published 1/Z coefficient of the triplet Breit energy to check against (cite it).
+2. **Q₂₄ at leading order** (coefficient 4/(3π)): read its definition in PYP21 Table 4 (a gradient operator).
+3. **Q₅₁ = 4π p₁δ³(r₁)p₁** (coefficient 11/(30π)): first check how PYP21 defines and evaluates it (helium/approaches/a2_piece_sizes.py notes that the printed value is far below the naive cusp value Z²Q₁, so a regularization or a different reading may apply). For s waves it is |∇ψ(0)|²-like; the pair function gives ψ₁ near r₁ = 0, but convergence at a point needs checking.
+4. **Q̃₅₇** (regularized 1/r₁⁴ with YPP23's ln Z split, lines 298–307; coefficient 1/π): its first order needs the regularized form; C4a's definition. The divergent part of ⟨1/r⁴⟩ comes from s waves at r → 0, so the channel solution may work with the regularized radial integral.
+5. **S_HR** (coefficient 2/(3π)): leading order and first-order change of the second-order sum ⟨H_R′ (E₀ − H₀)′⁻¹ H_R⟩ (YPP23 lines 328–336). The exact-rational channel basis can represent the reduced resolvent if H_R and H_R′ keep the channel; check their angular structure first.
+6. Then c₁⁽⁷,¹⁾ for 2³S and the 2³P centroid, compared with Table 2 (−0.48289(4) for 2³S); locate YPP23's J-dependent log terms for 2³P₀ and 2³P₂.
+7. Then E⁽⁷,⁰⁾: transcribe eq:4 (with a mechanical reading), its p = 5 operators (Q₂₅, Q₅₉, Q₆₁, Q̃₅₂, Q̃₅₅, Q̃₅₈, Q̃₆₀, Q̃₆₃, Q₉Q₅₃), E_sec, and β_L's 1/Z coefficient (relativistic Bethe log; a separate, large piece; consider a `needs-spark` task).
 
 ## 7. Files
 
@@ -125,6 +170,8 @@ H1 split the all-order data into radiative (R) and two-photon (N) groups, and it
 | [check_lo_numeric.py](check_lo_numeric.py), [check_lo_numeric_output.txt](check_lo_numeric_output.txt) | Floating-point check by product quadrature (about 10 s) |
 | [c1_parts.py](c1_parts.py), [c1_parts_output.txt](c1_parts_output.txt) | Transcription and checks of eq:3, power counting, exact pieces (about 10 s; `--source helike_ma7_4.tex` adds the mechanical reading) |
 | [first_order_delta.py](first_order_delta.py), [first_order_delta_output.txt](first_order_delta_output.txt) | First-order 1/Z corrections of one-body operators (δ³, 1/r, 1/r²): exact Dalgarno–Lewis functions, Slater integrals by quadrature (about 30 s) |
-| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py) | Tests |
+| [pair_function.py](pair_function.py), [pair_function_output.txt](pair_function_output.txt) | Run 2: first-order pair function in the state's own channel, exact rational Galerkin solve; first-order coefficients of 11 operators with convergence tables (about 4 minutes) |
+| [c1_first_order.py](c1_first_order.py), [c1_first_order_output.txt](c1_first_order_output.txt) | Run 2: the Z⁵ coefficient of eq:3 with the known pieces inserted and the unknown ones as symbols (about 10 s) |
+| [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py) | Tests |
 
 The arXiv sources are not stored in the repository: YPP23 2211.17062v1 (e-print SHA-256 7c735565…2df8), PYP21 2103.01037v2 (baae273a…), PYP20 2004.12728v2 (e5d6fb59…2cbe4c53), downloaded 2026-12-14 from https://arxiv.org/e-print/.
