@@ -14,6 +14,8 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
   (.github/workflows/helium-review.yml); the task chain skips them.
 - Tasks tagged `paused` were set aside by the owner; the chain skips them
   even when they are `in progress`.
+- A task tagged `fable` runs on Claude Fable 5.2 instead of the workflow's
+  default model (output `model`; empty means the default).
 - An `in progress` task comes before any `todo` task; otherwise file order.
 
 It also stops runs once the API spend logged in runs/log.jsonl reaches a cap
@@ -189,6 +191,17 @@ def decide(tasks, preregistered, has_key, spend, cap, local_minutes=None):
     return True, f"Next eligible task: {task.id} ({task.status}).", task
 
 
+MODEL_TAGS = {"fable": "claude-fable-5-2"}
+
+
+def task_model(task):
+    """Model ID a task's tags ask for, or "" for the workflow default."""
+    for tag, model in MODEL_TAGS.items():
+        if task is not None and tag in task.tags:
+            return model
+    return ""
+
+
 def write_github_files(outputs, summary):
     output_path = os.environ.get("GITHUB_OUTPUT")
     if output_path:
@@ -241,6 +254,7 @@ def main(argv=None):
         "reason": reason,
         "task": task.id if task else "",
         "role": task.role if task else "",
+        "model": task_model(task) if run else "",
         "deadline": deadline,
         "commit_before": head_commit(),
         "spend_usd": f"{spend:.2f}",

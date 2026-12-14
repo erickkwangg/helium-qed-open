@@ -232,3 +232,11 @@ def test_paused_in_progress_task_is_skipped():
     nxt = pf.Task("R1", "Next", [], 1)
     nxt.status = "todo"
     assert [t.id for t in pf.eligible_tasks([paused, nxt], True)] == ["R1"]
+
+
+def test_fable_tag_selects_fable_model():
+    r3 = pf.Task("R3", "Gate", ["fable"], 0)
+    r1 = pf.Task("R1", "Bound", [], 1)
+    assert pf.task_model(r3) == "claude-fable-5-2"
+    assert pf.task_model(r1) == ""
+    assert pf.task_model(None) == ""
