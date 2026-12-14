@@ -1,0 +1,37 @@
+B40(nS) = 0.5389413052 ; two-loop a_e coefficient = -0.3284789656
+
+2^3S_1: YP10 printed c1 = 3.4875483, c2 = -0.59, c3 = 0.1557, c4 = 0.0539
+   (a) c2 - two-loop = -0.651432 ; YPP22a a60 = -0.6514 ; difference = -3.19e-5
+   printed c0..c4 reproduce the table to 0.000496 (table uncertainty 1.0e-7)
+   (b) refits of YP10's table (unweighted and weighted agree to the digits shown; weights 1/u^2):
+      Z >= 2, c1 fixed: K=3: c2 = -0.59841 (chi2/dof 2.6e+6/9)  K=4: c2 = -0.58934 (chi2/dof 1.9e+3/8)  K=5: c2 = -0.59004 (chi2/dof 3.0/7)  K=6: c2 = -0.58995 (chi2/dof 0.84/6)  K=7: c2 = -0.58994 (chi2/dof 0.84/5)  
+      Z >= 2, c1 free : K=3: c2 = -0.60716 (chi2/dof 3.8e+5/8)  K=4: c2 = -0.58805 (chi2/dof 2.0e+2/7)  K=5: c2 = -0.59027 (chi2/dof 0.95/6)  K=6: c2 = -0.59001 (chi2/dof 0.83/5)  K=7: c2 = -0.59167 (chi2/dof 0.71/4)  
+      Z >= 3, c1 fixed: K=3: c2 = -0.59351 (chi2/dof 1.2e+5/8)  K=4: c2 = -0.58977 (chi2/dof 25.0/7)  K=5: c2 = -0.58998 (chi2/dof 0.88/6)  K=6: c2 = -0.58995 (chi2/dof 0.84/5)  K=7: c2 = -0.58965 (chi2/dof 0.75/4)  
+      Z >= 3, c1 free : K=3: c2 = -0.59847 (chi2/dof 9.1e+3/7)  K=4: c2 = -0.58932 (chi2/dof 3.7/6)  K=5: c2 = -0.5901 (chi2/dof 0.81/5)  K=6: c2 = -0.59114 (chi2/dof 0.72/4)  K=7: c2 = -0.59811 (chi2/dof 0.66/3)  
+      Z >= 4, c1 fixed: K=3: c2 = -0.59189 (chi2/dof 8.7e+3/7)  K=4: c2 = -0.58987 (chi2/dof 1.8/6)  K=5: c2 = -0.58996 (chi2/dof 0.85/5)  K=6: c2 = -0.58977 (chi2/dof 0.76/4)  K=7: c2 = -0.58881 (chi2/dof 0.7/3)  
+      Z >= 4, c1 free : K=3: c2 = -0.59526 (chi2/dof 6.1e+2/6)  K=4: c2 = -0.58966 (chi2/dof 0.97/5)  K=5: c2 = -0.59064 (chi2/dof 0.73/4)  K=6: c2 = -0.5947 (chi2/dof 0.67/3)  K=7: c2 = -0.61147 (chi2/dof 0.64/2)  
+   (c) bias of the H-B intercept for a shift d of a60: A-F1 8.65 d, A-F2 15.0 d, A-F3 21.3 d  (so d = -0.0167 gives -0.25 in A-F2)
+
+2^3P_0: YP10 printed c1 = 3.2045132, c2 = -0.6236, c3 = 0.8334, c4 = -0.2105
+   (a) c2 - two-loop = -0.679593 ; YPP22a a60 = -0.6796 ; difference = 7.08e-6
+   printed c0..c4 reproduce the table to 0.00509 (table uncertainty 1.0e-6)
+   (b) refits of YP10's table (unweighted and weighted agree to the digits shown; weights 1/u^2):
+      Z >= 2, c1 fixed: K=3: c2 = -0.60851 (chi2/dof 1.1e+5/9)  K=4: c2 = -0.6258 (chi2/dof 7.5e+2/8)  K=5: c2 = -0.62124 (chi2/dof 14.0/7)  K=6: c2 = -0.62332 (chi2/dof 1.0/6)  K=7: c2 = -0.62173 (chi2/dof 0.53/5)  
+      Z >= 2, c1 free : K=3: c2 = -0.59049 (chi2/dof 1.9e+4/8)  K=4: c2 = -0.63364 (chi2/dof 1.4e+2/7)  K=5: c2 = -0.61626 (chi2/dof 3.0/6)  K=6: c2 = -0.62729 (chi2/dof 0.72/5)  K=7: c2 = -0.60189 (chi2/dof 0.25/4)  
+      Z >= 3, c1 fixed: K=3: c2 = -0.61775 (chi2/dof 2.2e+3/8)  K=4: c2 = -0.62298 (chi2/dof 1.2/7)  K=5: c2 = -0.62264 (chi2/dof 0.56/6)  K=6: c2 = -0.62215 (chi2/dof 0.48/5)  K=7: c2 = -0.62473 (chi2/dof 0.35/4)  
+      Z >= 3, c1 free : K=3: c2 = -0.61077 (chi2/dof 2.1e+2/7)  K=4: c2 = -0.62374 (chi2/dof 0.53/6)  K=5: c2 = -0.6235 (chi2/dof 0.53/5)  K=6: c2 = -0.61075 (chi2/dof 0.29/4)  K=7: c2 = -0.55911 (chi2/dof 0.17/3)  
+      Z >= 4, c1 fixed: K=3: c2 = -0.61984 (chi2/dof 1.8e+2/7)  K=4: c2 = -0.62283 (chi2/dof 0.71/6)  K=5: c2 = -0.62233 (chi2/dof 0.45/5)  K=6: c2 = -0.62347 (chi2/dof 0.39/4)  K=7: c2 = -0.63305 (chi2/dof 0.21/3)  
+      Z >= 4, c1 free : K=3: c2 = -0.6153 (chi2/dof 14.0/6)  K=4: c2 = -0.62381 (chi2/dof 0.53/5)  K=5: c2 = -0.61752 (chi2/dof 0.33/4)  K=6: c2 = -0.58302 (chi2/dof 0.18/3)  K=7: c2 = -0.45257 (chi2/dof 0.14/2)  
+   (c) bias of the H-B intercept for a shift d of a60: A-F1 8.65 d, A-F2 15.0 d, A-F3 21.3 d  (so d = -0.0167 gives -0.25 in A-F2)
+
+2^3P_2: YP10 printed c1 = 3.0597402, c2 = -0.1578, c3 = 0.2714, c4 = 0.101
+   (a) c2 - two-loop = -0.211713 ; YPP22a a60 = -0.2117 ; difference = -1.28e-5
+   printed c0..c4 reproduce the table to 0.00093 (table uncertainty 1.0e-6)
+   (b) refits of YP10's table (unweighted and weighted agree to the digits shown; weights 1/u^2):
+      Z >= 2, c1 fixed: K=3: c2 = -0.16429 (chi2/dof 2.9e+3/9)  K=4: c2 = -0.16255 (chi2/dof 1.7e+3/8)  K=5: c2 = -0.15637 (chi2/dof 9.8/7)  K=6: c2 = -0.15779 (chi2/dof 0.93/6)  K=7: c2 = -0.15733 (chi2/dof 0.86/5)  
+      Z >= 2, c1 free : K=3: c2 = -0.16686 (chi2/dof 7.8e+2/8)  K=4: c2 = -0.17297 (chi2/dof 2.7e+2/7)  K=5: c2 = -0.15289 (chi2/dof 2.0/6)  K=6: c2 = -0.1591 (chi2/dof 0.88/5)  K=7: c2 = -0.15329 (chi2/dof 0.84/4)  
+      Z >= 3, c1 fixed: K=3: c2 = -0.16364 (chi2/dof 2.3e+3/8)  K=4: c2 = -0.15871 (chi2/dof 17.0/7)  K=5: c2 = -0.15733 (chi2/dof 0.86/6)  K=6: c2 = -0.15745 (chi2/dof 0.85/5)  K=7: c2 = -0.15814 (chi2/dof 0.84/4)  
+      Z >= 3, c1 free : K=3: c2 = -0.17014 (chi2/dof 1.4e+2/7)  K=4: c2 = -0.16159 (chi2/dof 2.4/6)  K=5: c2 = -0.15684 (chi2/dof 0.84/5)  K=6: c2 = -0.1551 (chi2/dof 0.84/4)  K=7: c2 = -0.16284 (chi2/dof 0.83/3)  
+      Z >= 4, c1 fixed: K=3: c2 = -0.16168 (chi2/dof 3.6e+2/7)  K=4: c2 = -0.15803 (chi2/dof 1.6/6)  K=5: c2 = -0.15738 (chi2/dof 0.86/5)  K=6: c2 = -0.15797 (chi2/dof 0.83/4)  K=7: c2 = -0.15342 (chi2/dof 0.76/3)  
+      Z >= 4, c1 free : K=3: c2 = -0.1672 (chi2/dof 18.0/6)  K=4: c2 = -0.15952 (chi2/dof 0.95/5)  K=5: c2 = -0.15573 (chi2/dof 0.83/4)  K=6: c2 = -0.16581 (chi2/dof 0.81/3)  K=7: c2 = 0.30593 (chi2/dof 0.048/2)  
+   (c) bias of the H-B intercept for a shift d of a60: A-F1 8.65 d, A-F2 15.0 d, A-F3 21.3 d  (so d = -0.0167 gives -0.25 in A-F2)

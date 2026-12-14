@@ -1,0 +1,52 @@
+(1) 2^3S split.  YP10 Bethe-log coefficients as I read them: c0 = ['2.98412856', '2.96497759', '2.96497759', '2.98037647', '2.98037647'] ; c1 = ['-0.01229928', '0.04078809', '0.02775943', '0.01200383', '0.00962797']
+    H1 used l0(2^3S) = 2.96497759, l1(2^3S) = 0.02775943, l0(2^3P) = 2.98037647, l1(2^3P) = 0.00962797 ; differences from my reading: 0.0 0.0 0.0 0.0
+    a51: 4 delta1/(3 pi) = -0.089756597 (Table 5: -0.08975644)
+    a50: SE 0.178075  VP 0.01795132  2ph -0.0048788     [H1: +0.1780750  +0.0179513  -0.00488]
+    a60: SE -0.625455  VP -0.02203  2ph -0.003916     [H1: -0.62545  -0.02203 ; plan: 2ph about -0.004]
+    c71(VP) = -2 delta1/(15 pi) = 0.0089757   [H1: +0.00898]
+    l0(2^3S) - [ln k0(1s) + ln k0(2s)/8]/(9/8) = -3.4e-9 ; l0(2^3P) - [ln k0(1s) + ln k0(2p)/8] = 2.6e-9
+
+(2) alpha^5 tests for 2^3S with my own fit code: y = G_g - a51_g L, quadratic in x on Z = 10..40
+    SE  target 0.178075 : F1 D5 = -0.0129 (u_data 6.4e-5/2.0e-5)  F2 D5 = -0.00491 (u_data 0.00018/5.9e-5)  F3 D5 = -0.00175 (u_data 0.00061/0.0002)    [H1 F2: -0.00491]
+    VP  target 0.0179513 : F1 D5 = -0.00162 (u_data 1.2e-5/3.9e-6)  F2 D5 = -0.000162 (u_data 3.0e-5/1.0e-5)  F3 D5 = -0.000139 (u_data 8.4e-5/2.8e-5)    [H1 F2: -0.00016]
+    2ph target -0.0048788 : F1 D5 = 0.000989 (u_data 0.00016/4.9e-5)  F2 D5 = 0.000119 (u_data 0.00047/0.00015)  F3 D5 = 0.000177 (u_data 0.0014/0.00046)    [H1 F2: +0.00012]
+
+(3) Do the two model-uncertainty rules cover the TRUE error where it is known?  (closure function: hydrogenic
+    toy (delta1/pi)[g_1s + g_val/8], units of D; primary A-F2; sigma_data = quadrature data error of the real fit)
+    2^3S_1: true error of F2 = -0.0331 ; R2 rule u_model = 0.0698 (|error|/u = 0.474) ; ALT step = 0.0152 (|error|/step = 2.18 ; with sigma_data 0.011 in quadrature: 1.75)
+        with F3 as primary: true error -0.0179 ; ALT step F4 - F3 = 0.00701 (|error|/step = 2.56)
+    2^3P_0: true error of F2 = -0.0126 ; R2 rule u_model = 0.0253 (|error|/u = 0.497) ; ALT step = 0.00589 (|error|/step = 2.14 ; with sigma_data 0.016 in quadrature: 0.723)
+        with F3 as primary: true error -0.00669 ; ALT step F4 - F3 = 0.00268 (|error|/step = 2.5)
+    2^3P_2: true error of F2 = -0.012 ; R2 rule u_model = 0.0256 (|error|/u = 0.469) ; ALT step = 0.00551 (|error|/step = 2.18 ; with sigma_data 0.016 in quadrature: 0.73)
+        with F3 as primary: true error -0.00651 ; ALT step F4 - F3 = 0.00258 (|error|/step = 2.52)
+    one-electron 1s remainder itself: errors F1..F4 = 0.889, 0.434, 0.236, 0.144 -> |error(F2)|/ALT step = 2.19 ; ratio of successive errors 0.488, 0.544, 0.61
+    the same ratios in the helium-like data, IF the truth were T (errors = D): 2^3S: 0.717, 0.779, 0.636 ; IF the truth were T + D*: 0.588, 0.607, 0.172
+
+(3b) HEURISTIC, not a result: if the degree sequence of the helium-like fits converged geometrically with the
+     control's ratio r (error_{k+1} = r error_k), the limit would be (b_{k+1} - r b_k)/(1 - r).  D from each pair:
+     control (1s) error ratios F2/F1, F3/F2, F4/F3, F5/F4: 0.489, 0.544, 0.609, 0.667
+     2^3S_1: (F1,F2): D = -0.156 (data error of the higher fit alone, quadrature: 0.011 -> x1/(1-r) = 0.022) ; (F2,F3): D = -0.129 (data error of the higher fit alone, quadrature: 0.038 -> x1/(1-r) = 0.084) ; (F3,F4): D = -0.0134 (data error of the higher fit alone, quadrature: 0.13 -> x1/(1-r) = 0.33) ; 
+     2^3P_0: (F1,F2): D = -0.167 (data error of the higher fit alone, quadrature: 0.016 -> x1/(1-r) = 0.032) ; (F2,F3): D = -0.107 (data error of the higher fit alone, quadrature: 0.057 -> x1/(1-r) = 0.13) ; (F3,F4): D = -0.00691 (data error of the higher fit alone, quadrature: 0.19 -> x1/(1-r) = 0.5) ; 
+     2^3P_2: (F1,F2): D = -0.151 (data error of the higher fit alone, quadrature: 0.016 -> x1/(1-r) = 0.03) ; (F2,F3): D = -0.137 (data error of the higher fit alone, quadrature: 0.054 -> x1/(1-r) = 0.12) ; (F3,F4): D = -0.0358 (data error of the higher fit alone, quadrature: 0.18 -> x1/(1-r) = 0.46) ; 
+     The (F1,F2) and (F2,F3) pairs agree with each other within the data error; the (F3,F4) pair is too noisy to say anything.
+     The assumption that the helium-like remainder has the control's shape cannot be tested with these data.
+     Reported to show what that assumption would imply, NOT as an estimate of D.
+
+(3c) H1's sensitivity of the per-contribution attribution to the unpublished two-photon part of c71:
+     moving beta*L from one part to the other changes that part's extrapolation step by beta x [I_F2(L) - I_F1(L)] etc.,
+     where I_F(L) = sum_i c_i L(x_i) is the intercept of form F applied to the function L (weights of the total fit)
+     2^3S_1: I_F1(L) = 4.895, I_F2(L) = 6.172, I_F3(L) = 6.972 ; step F2-F1 per unit c71_N: 1.28 ; step F3-F2: 0.8   [H1 REPORT: -1.28/-0.80, -1.26/-0.84, -1.29/-0.81 with its sign convention]
+     2^3P_0: I_F1(L) = 4.839, I_F2(L) = 6.096, I_F3(L) = 6.937 ; step F2-F1 per unit c71_N: 1.26 ; step F3-F2: 0.841   [H1 REPORT: -1.28/-0.80, -1.26/-0.84, -1.29/-0.81 with its sign convention]
+     2^3P_2: I_F1(L) = 4.879, I_F2(L) = 6.172, I_F3(L) = 6.982 ; step F2-F1 per unit c71_N: 1.29 ; step F3-F2: 0.81   [H1 REPORT: -1.28/-0.80, -1.26/-0.84, -1.29/-0.81 with its sign convention]
+
+(4) H0's point: the 2^3P_0 offset 0.497(17) MHz -> 0.442 MHz (2025 measurement; H0_literature.md item 4)
+    alpha^7 m c^2 / h = 0.136154 MHz ; the 2^3S gap 0.4772 MHz = 3.5048 alpha^7 m -> D* = -0.1095 (plan: -0.1095)
+    old 2^3P (0.497 MHz): D* = -0.1141 ; admissibility threshold |D*|/2 = 0.05704
+    new 2^3P_0 (0.442 MHz): D* = -0.1014 ; admissibility threshold |D*|/2 = 0.05072
+    U_min(A-F2) from the plan's design table: 0.0376, 0.0531, 0.0515.  With the new target the primary fit A-F2 FAILS the plan's own
+    admissibility test for 2^3P_0 (0.0531 > 0.05072) and, if the same shift applies to 2^3P_2, for 2^3P_2 (0.0515 vs 0.05072).
+    Plan section 5.3 keeps A-F2 as the primary fit whatever V is and takes the u_model spread over V U {A-F1, A-F2},
+    so D, u_model and U do not change.  Labels with the new D* (R2's D and U as published):
+    only 2^3P_0 changed: 2^3S_1: in between, |D - D*| = 0.141 vs U = 0.236 -> gap-compatible ; 2^3P_0: in between, |D - D*| = 0.141 vs U = 0.21 -> gap-compatible ; 2^3P_2: in between, |D - D*| = 0.117 vs U = 0.219 -> gap-compatible ; joint: D = -0.2412, U = 0.2214, D* = -0.1083, |D - D*| = 0.133 -> gap-compatible, outcome O3 unchanged
+    both 2^3P changed: 2^3S_1: in between, |D - D*| = 0.141 vs U = 0.236 -> gap-compatible ; 2^3P_0: in between, |D - D*| = 0.141 vs U = 0.21 -> gap-compatible ; 2^3P_2: in between, |D - D*| = 0.129 vs U = 0.219 -> gap-compatible ; joint: D = -0.2412, U = 0.2214, D* = -0.1041, |D - D*| = 0.137 -> gap-compatible, outcome O3 unchanged
+    D/D* for 2^3P_0 rises from 2.12 to 2.39.

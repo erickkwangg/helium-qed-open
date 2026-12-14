@@ -1,0 +1,7 @@
+true error of the extrapolated toy value (units of D; gap-sized value 0.11); tabulated F_SE has 6 decimals, so the toy
+values at Z < 5 carry a rounding error of up to 0.00016 (Z = 2) and are used as they are
+   existing grid Z = 10..40   F1: -0.068 (u_data 0.0065)  F2: -0.0331 (u_data 0.036)  F3: -0.0179 (u_data 0.12)  F4: -0.0109 (u_data 0.39)  H3: -0.0205 (u_data 0.047)  
+   + Z = 5..9                 F1: -0.0626 (u_data 0.0073)  F2: -0.0219 (u_data 0.022)  F3: -0.0112 (u_data 0.033)  F4: -0.00701 (u_data 0.073)  H3: -0.017 (u_data 0.023)  
+   + Z = 2..9                 F1: -0.058 (u_data 0.0076)  F2: -0.0167 (u_data 0.018)  F3: -0.00809 (u_data 0.023)  F4: -0.00442 (u_data 0.037)  H3: -0.0141 (u_data 0.018)  
+   + Z = 2 only               F1: -0.0656 (u_data 0.0067)  F2: -0.0204 (u_data 0.024)  F3: -0.00625 (u_data 0.023)  F4: -0.00373 (u_data 0.027)  H3: -0.0131 (u_data 0.024)  
+   Z = 2..20 only             F1: -0.0171 (u_data 0.016)  F2: -0.00594 (u_data 0.03)  F3: -0.00284 (u_data 0.046)  F4: -0.0016 (u_data 0.091)  H3: -0.0107 (u_data 0.02)  

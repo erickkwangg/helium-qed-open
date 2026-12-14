@@ -1,0 +1,7 @@
+form L + 1 + x (X2) and L + 1 + x + x2: fitted log coefficient b_L and intercept error
+  2^3S_1  L+1+x         DATA: b_L = 0.0774, D = -0.729, chi2 = 0.092  |  CONTROL (true b_L = 0): b_L = 0.027, intercept error = -0.2  |  ratio data/control of b_L = 2.87, of the F2 bias = 7.58
+  2^3S_1  L+1+x+x2      DATA: b_L = 0.0716, D = -0.693, chi2 = 0.074  |  CONTROL (true b_L = 0): b_L = 0.0185, intercept error = -0.147  |  ratio data/control of b_L = 3.88, of the F2 bias = 7.58
+  2^3P_0  L+1+x         DATA: b_L = 0.0629, D = -0.625, chi2 = 0.071  |  CONTROL (true b_L = 0): b_L = 0.00995, intercept error = -0.0734  |  ratio data/control of b_L = 6.32, of the F2 bias = 19.3
+  2^3P_0  L+1+x+x2      DATA: b_L = 0.0749, D = -0.699, chi2 = 0.034  |  CONTROL (true b_L = 0): b_L = 0.00682, intercept error = -0.0541  |  ratio data/control of b_L = 11.0, of the F2 bias = 19.3
+  2^3P_2  L+1+x         DATA: b_L = 0.0643, D = -0.628, chi2 = 0.07  |  CONTROL (true b_L = 0): b_L = 0.00979, intercept error = -0.0726  |  ratio data/control of b_L = 6.57, of the F2 bias = 19.2
+  2^3P_2  L+1+x+x2      DATA: b_L = 0.0551, D = -0.571, chi2 = 0.047  |  CONTROL (true b_L = 0): b_L = 0.00661, intercept error = -0.0528  |  ratio data/control of b_L = 8.32, of the F2 bias = 19.2

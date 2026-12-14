@@ -1,0 +1,169 @@
+glyph map (from the Z-axis labels 0,5,10,...): {'01': '0', '02': '5', '03': '1', '04': '2', '05': '3', '06': '4', '07': '.', '08': '6', '09': '8'}
+
+================================================================================================
+PANEL 2^3S_1 (frame x = 723..1743)
+  Z axis: 10 major ticks from x = 723 (Z = 0) to x = 1689 (Z = 45): 21.4667 device units per unit of Z
+  G axis: labelled ticks 807:2.8, 956:2.6, 1105:2.4, 1254:2.2, 1402:2.0, 1551:1.8, 1700:1.6 ; 744.167 device units per unit of G ; one device unit = 0.00134
+  filled dots: 12 ; open dots at Z = 0: 1 ; diamonds at Z = 0: 1
+  data points:  Z(read)  G(read)   my G_nlog   read - mine   (reading resolution +-0.0013)
+       9.99    2.3209     2.32672    -0.0058   (table Z = 10)
+      11.95    2.2645     2.26641    -0.0019   (table Z = 12)
+      13.95    2.2148     2.21369    +0.0011   (table Z = 14)
+      15.95    2.1677     2.16692    +0.0008   (table Z = 16)
+      17.96    2.1221     2.12182    +0.0002   (table Z = 18)
+      19.96    2.0804     2.07922    +0.0012   (table Z = 20)
+      23.97    1.9984     1.99736    +0.0011   (table Z = 24)
+      27.97    1.9205     1.91997    +0.0005   (table Z = 28)
+      29.98    1.8829     1.88264    +0.0002   (table Z = 30)
+      31.98    1.8466     1.84571    +0.0009   (table Z = 32)
+      35.99    1.7740     1.77381    +0.0002   (table Z = 36)
+      39.99    1.7055     1.70406    +0.0014   (table Z = 40)
+  largest |read - mine| = 0.0058 = 4.3 device units
+  authors' fitted value at Z = 0 (open dot): centre y = 940.5 -> G = 2.6206 ; error bar y = 874..1008 -> 2.6199 +- 0.0900
+  authors' alpha-expansion value (diamond): G = 2.7772 ; my T = 2.778015
+  ==> authors' own deviation at Z = 0:  D_auth = -0.158 +- 0.090 (their fit uncertainty; reading +-0.001) ; |D|/u = 1.76
+      R2 primary (A-F2): D = -0.2509 ; my F3: -0.1954 ; my F4: -0.1243
+  authors' fit curve: 20 vertices from Z = 0.00 to Z = 42.53 ; value at Z = 0: 2.6293
+     polynomial of degree 1 in Z through the curve vertices: max residual 0.07285 (= 54.22 device units)
+     polynomial of degree 2 in Z through the curve vertices: max residual 0.01535 (= 11.42 device units)
+     polynomial of degree 3 in Z through the curve vertices: max residual 0.00073 (= 0.54 device units)
+     polynomial of degree 4 in Z through the curve vertices: max residual 0.00072 (= 0.53 device units)
+     polynomial of degree 5 in Z through the curve vertices: max residual 0.00080 (= 0.60 device units)
+     polynomial of degree 6 in Z through the curve vertices: max residual 0.00064 (= 0.47 device units)
+     my F2 fit (range A, plan weights) minus the authors' curve: at Z = 0: -0.1022 ; max over Z >= 10: 0.0188
+     my F3 fit (range A, plan weights) minus the authors' curve: at Z = 0: -0.0467 ; max over Z >= 10: 0.0069
+     my F4 fit (range A, plan weights) minus the authors' curve: at Z = 0: +0.0244 ; max over Z >= 10: 0.0036
+     my F5 fit (range A, plan weights) minus the authors' curve: at Z = 0: +0.0740 ; max over Z >= 10: 0.0031
+     my F2 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: -0.0434 ; max over Z >= 10: 0.0135
+     my F3 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: +0.0291 ; max over Z >= 10: 0.0040
+     my F4 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: +0.1107 ; max over Z >= 10: 0.0076
+  error bars drawn on the data points (half of the full span) against the per-point uncertainties used by the plan:
+      Z    authors' bar   plan u_i (linear sum)   quadrature   bar / linear
+     10    0.0228         0.0571                  0.0411       0.40
+     12    0.0121         0.0214                  0.0157       0.56
+     14    0.0121         0.0133                  0.0103       0.91
+     16    0.0121         0.0076                  0.0055       1.58
+     18    0.0121         0.0064                  0.0044       1.90
+     20    0.0121         0.0039                  0.0029       3.06
+     24    0.0121         0.0022                  0.0015       5.62
+     28    0.0121         0.0012                  0.0009       10.21
+     30    0.0121         0.0010                  0.0007       12.46
+     32    0.0060         0.0008                  0.0006       7.52
+     36    0.0121         0.0006                  0.0004       21.23
+     40    0.0060         0.0004                  0.0003       14.44
+  fits of the points as READ FROM THE FIGURE (plan weights); reading noise = sum|c_i| x half a device unit
+     F2: D(figure points) = -0.2415 (reading noise +-0.016) ; D(printed tables) = -0.2509 ; authors' curve at Z = 0 gives -0.1487 ; their open dot -0.1581
+     F3: D(figure points) = -0.2165 (reading noise +-0.05) ; D(printed tables) = -0.1954 ; authors' curve at Z = 0 gives -0.1487 ; their open dot -0.1581
+     F4: D(figure points) = -0.1068 (reading noise +-0.14) ; D(printed tables) = -0.1243 ; authors' curve at Z = 0 gives -0.1487 ; their open dot -0.1581
+
+================================================================================================
+PANEL 2^3P_0 (frame x = 1906..2926)
+  Z axis: 10 major ticks from x = 1906 (Z = 0) to x = 2872 (Z = 45): 21.4667 device units per unit of Z
+  G axis: labelled ticks 765:1.8, 934:1.6, 1103:1.4, 1272:1.2, 1441:1.0, 1610:0.8 ; 845.000 device units per unit of G ; one device unit = 0.00118
+  filled dots: 12 ; open dots at Z = 0: 1 ; diamonds at Z = 0: 1
+  data points:  Z(read)  G(read)   my G_nlog   read - mine   (reading resolution +-0.0012)
+       9.99    1.3793     1.38485    -0.0056   (table Z = 10)
+      11.95    1.3296     1.33165    -0.0021   (table Z = 12)
+      13.95    1.2846     1.28569    -0.0011   (table Z = 14)
+      15.95    1.2420     1.24117    +0.0008   (table Z = 16)
+      17.96    1.2018     1.20213    -0.0004   (table Z = 18)
+      19.96    1.1639     1.16399    -0.0001   (table Z = 20)
+      23.97    1.0917     1.09107    +0.0006   (table Z = 24)
+      27.97    1.0231     1.02234    +0.0007   (table Z = 28)
+      29.98    0.9888     0.98869    +0.0001   (table Z = 30)
+      31.98    0.9556     0.95591    -0.0003   (table Z = 32)
+      35.99    0.8917     0.89140    +0.0003   (table Z = 36)
+      39.99    0.8290     0.82841    +0.0006   (table Z = 40)
+  largest |read - mine| = 0.0056 = 4.7 device units
+  authors' fitted value at Z = 0 (open dot): centre y = 886.5 -> G = 1.6562 ; error bar y = 805..969 -> 1.6556 +- 0.0970
+  authors' alpha-expansion value (diamond): G = 1.7941 ; my T = 1.795124
+  ==> authors' own deviation at Z = 0:  D_auth = -0.140 +- 0.097 (their fit uncertainty; reading +-0.001) ; |D|/u = 1.44
+      R2 primary (A-F2): D = -0.2421 ; my F3: -0.1805 ; my F4: -0.1127
+  authors' fit curve: 20 vertices from Z = 0.00 to Z = 42.53 ; value at Z = 0: 1.6627
+     polynomial of degree 1 in Z through the curve vertices: max residual 0.07189 (= 60.75 device units)
+     polynomial of degree 2 in Z through the curve vertices: max residual 0.01785 (= 15.08 device units)
+     polynomial of degree 3 in Z through the curve vertices: max residual 0.00241 (= 2.04 device units)
+     polynomial of degree 4 in Z through the curve vertices: max residual 0.00062 (= 0.52 device units)
+     polynomial of degree 5 in Z through the curve vertices: max residual 0.00065 (= 0.55 device units)
+     polynomial of degree 6 in Z through the curve vertices: max residual 0.00071 (= 0.60 device units)
+     my F2 fit (range A, plan weights) minus the authors' curve: at Z = 0: -0.1097 ; max over Z >= 10: 0.0184
+     my F3 fit (range A, plan weights) minus the authors' curve: at Z = 0: -0.0481 ; max over Z >= 10: 0.0039
+     my F4 fit (range A, plan weights) minus the authors' curve: at Z = 0: +0.0197 ; max over Z >= 10: 0.0031
+     my F5 fit (range A, plan weights) minus the authors' curve: at Z = 0: +0.0931 ; max over Z >= 10: 0.0054
+     my F2 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: -0.0466 ; max over Z >= 10: 0.0100
+     my F3 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: +0.0213 ; max over Z >= 10: 0.0064
+     my F4 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: +0.0863 ; max over Z >= 10: 0.0064
+  error bars drawn on the data points (half of the full span) against the per-point uncertainties used by the plan:
+      Z    authors' bar   plan u_i (linear sum)   quadrature   bar / linear
+     10    0.0414         0.0636                  0.0541       0.65
+     12    0.0231         0.0402                  0.0359       0.57
+     14    0.0130         0.0241                  0.0202       0.54
+     16    0.0107         0.0152                  0.0122       0.70
+     18    0.0107         0.0101                  0.0079       1.05
+     20    0.0107         0.0062                  0.0051       1.73
+     24    0.0107         0.0030                  0.0023       3.50
+     28    0.0053         0.0015                  0.0012       3.56
+     30    0.0107         0.0012                  0.0009       8.95
+     32    0.0107         0.0010                  0.0007       11.06
+     36    0.0053         0.0006                  0.0004       8.47
+     40    0.0053         0.0005                  0.0003       11.74
+  fits of the points as READ FROM THE FIGURE (plan weights); reading noise = sum|c_i| x half a device unit
+     F2: D(figure points) = -0.2369 (reading noise +-0.018) ; D(printed tables) = -0.2421 ; authors' curve at Z = 0 gives -0.1324 ; their open dot -0.1395
+     F3: D(figure points) = -0.1883 (reading noise +-0.054) ; D(printed tables) = -0.1805 ; authors' curve at Z = 0 gives -0.1324 ; their open dot -0.1395
+     F4: D(figure points) = -0.1768 (reading noise +-0.14) ; D(printed tables) = -0.1127 ; authors' curve at Z = 0 gives -0.1324 ; their open dot -0.1395
+
+================================================================================================
+PANEL 2^3P_2 (frame x = 3122..4142)
+  Z axis: 10 major ticks from x = 3122 (Z = 0) to x = 4088 (Z = 45): 21.4667 device units per unit of Z
+  G axis: labelled ticks 765:1.8, 934:1.6, 1103:1.4, 1272:1.2, 1441:1.0, 1610:0.8 ; 845.000 device units per unit of G ; one device unit = 0.00118
+  filled dots: 12 ; open dots at Z = 0: 1 ; diamonds at Z = 0: 1
+  data points:  Z(read)  G(read)   my G_nlog   read - mine   (reading resolution +-0.0012)
+       9.99    1.1130     1.11584    -0.0028   (table Z = 10)
+      11.95    1.0763     1.07635    -0.0000   (table Z = 12)
+      13.95    1.0456     1.04442    +0.0011   (table Z = 14)
+      15.95    1.0172     1.01589    +0.0013   (table Z = 16)
+      17.96    0.9911     0.99090    +0.0002   (table Z = 18)
+      19.96    0.9663     0.96606    +0.0002   (table Z = 20)
+      23.97    0.9213     0.92075    +0.0006   (table Z = 24)
+      27.97    0.8787     0.87881    -0.0001   (table Z = 28)
+      29.98    0.8586     0.85859    -0.0000   (table Z = 30)
+      31.98    0.8396     0.83928    +0.0004   (table Z = 32)
+      35.99    0.8018     0.80175    +0.0000   (table Z = 36)
+      39.99    0.7663     0.76616    +0.0001   (table Z = 40)
+  largest |read - mine| = 0.0028 = 2.4 device units
+  authors' fitted value at Z = 0 (open dot): centre y = 1176.5 -> G = 1.3130 ; error bar y = 1100..1253 -> 1.3130 +- 0.0905
+  authors' alpha-expansion value (diamond): G = 1.4568 ; my T = 1.457724
+  ==> authors' own deviation at Z = 0:  D_auth = -0.145 +- 0.091 (their fit uncertainty; reading +-0.001) ; |D|/u = 1.60
+      R2 primary (A-F2): D = -0.2307 ; my F3: -0.1882 ; my F4: -0.1287
+  authors' fit curve: 20 vertices from Z = 0.00 to Z = 42.53 ; value at Z = 0: 1.3254
+     polynomial of degree 1 in Z through the curve vertices: max residual 0.07020 (= 59.32 device units)
+     polynomial of degree 2 in Z through the curve vertices: max residual 0.01775 (= 15.00 device units)
+     polynomial of degree 3 in Z through the curve vertices: max residual 0.00275 (= 2.32 device units)
+     polynomial of degree 4 in Z through the curve vertices: max residual 0.00035 (= 0.29 device units)
+     polynomial of degree 5 in Z through the curve vertices: max residual 0.00034 (= 0.28 device units)
+     polynomial of degree 6 in Z through the curve vertices: max residual 0.00034 (= 0.29 device units)
+     my F2 fit (range A, plan weights) minus the authors' curve: at Z = 0: -0.0984 ; max over Z >= 10: 0.0148
+     my F3 fit (range A, plan weights) minus the authors' curve: at Z = 0: -0.0559 ; max over Z >= 10: 0.0057
+     my F4 fit (range A, plan weights) minus the authors' curve: at Z = 0: +0.0036 ; max over Z >= 10: 0.0007
+     my F5 fit (range A, plan weights) minus the authors' curve: at Z = 0: +0.0716 ; max over Z >= 10: 0.0018
+     my F2 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: -0.0510 ; max over Z >= 10: 0.0085
+     my F3 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: +0.0094 ; max over Z >= 10: 0.0049
+     my F4 fit (range A, UNIT weights) minus the authors' curve: at Z = 0: +0.0829 ; max over Z >= 10: 0.0043
+  error bars drawn on the data points (half of the full span) against the per-point uncertainties used by the plan:
+      Z    authors' bar   plan u_i (linear sum)   quadrature   bar / linear
+     10    0.0231         0.0590                  0.0421       0.39
+     12    0.0142         0.0338                  0.0244       0.42
+     14    0.0107         0.0171                  0.0120       0.62
+     16    0.0107         0.0123                  0.0085       0.87
+     18    0.0107         0.0090                  0.0062       1.18
+     20    0.0107         0.0049                  0.0034       2.18
+     24    0.0107         0.0031                  0.0021       3.40
+     28    0.0107         0.0017                  0.0011       6.28
+     30    0.0107         0.0014                  0.0009       7.73
+     32    0.0053         0.0011                  0.0008       4.66
+     36    0.0107         0.0009                  0.0006       12.42
+     40    0.0053         0.0004                  0.0003       12.84
+  fits of the points as READ FROM THE FIGURE (plan weights); reading noise = sum|c_i| x half a device unit
+     F2: D(figure points) = -0.2294 (reading noise +-0.014) ; D(printed tables) = -0.2307 ; authors' curve at Z = 0 gives -0.1323 ; their open dot -0.1447
+     F3: D(figure points) = -0.1856 (reading noise +-0.043) ; D(printed tables) = -0.1882 ; authors' curve at Z = 0 gives -0.1323 ; their open dot -0.1447
+     F4: D(figure points) = -0.1235 (reading noise +-0.11) ; D(printed tables) = -0.1287 ; authors' curve at Z = 0 gives -0.1323 ; their open dot -0.1447

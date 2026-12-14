@@ -1,0 +1,273 @@
+====================================================================================================
+STATE 2^3S_1   T = 2.778015   D* = -0.1095
+====================================================================================================
+
+1. Plan variants (independent refit).  b0, D = b0 - T, u_data (linear / quadrature), chi2/dof
+   A-F1  b0 = 2.42802  D = -0.35  u_data = 0.00648 / 0.00222  chi2/dof = 84.1/10
+   A-F2  b0 = 2.52714  D = -0.2509  u_data = 0.0355 / 0.0112  chi2/dof = 2.7/9
+   A-F3  b0 = 2.5826  D = -0.1954  u_data = 0.119 / 0.0381  chi2/dof = 0.376/8
+   A-F4  b0 = 2.65375  D = -0.1243  u_data = 0.393 / 0.131  chi2/dof = 0.053/7
+   A-G1  b0 = 2.57148  D = -0.2065  u_data = 0.163 / 0.0523  chi2/dof = 76.5/9
+   A-G2  b0 = 2.49455  D = -0.2835  u_data = 0.0241 / 0.00772  chi2/dof = 3.11/9
+   B-F1  b0 = 2.47518  D = -0.3028  u_data = 0.0176 / 0.00657  chi2/dof = 9.35/7
+   B-F2  b0 = 2.5659  D = -0.2121  u_data = 0.0888 / 0.0309  chi2/dof = 0.332/6
+   B-F3  b0 = 2.62725  D = -0.1508  u_data = 0.342 / 0.123  chi2/dof = 0.0688/5
+   B-F4  b0 = 2.72246  D = -0.05555  u_data = 1.17 / 0.442  chi2/dof = 0.0184/4
+   B-G1  b0 = 2.7014  D = -0.07661  u_data = 0.205 / 0.0748  chi2/dof = 0.144/6
+   B-G2  b0 = 2.51295  D = -0.2651  u_data = 0.0405 / 0.0143  chi2/dof = 0.504/6
+   C-F1  b0 = 2.52926  D = -0.2488  u_data = 0.0614 / 0.0267  chi2/dof = 0.446/4
+   C-F2  b0 = 2.63714  D = -0.1409  u_data = 0.388 / 0.168  chi2/dof = 0.0247/3
+   C-F3  b0 = 2.76553  D = -0.01248  u_data = 2.09 / 0.955  chi2/dof = 0.00603/2
+   C-F4  b0 = 3.11265  D = 0.3346  u_data = 11.4 / 5.26  chi2/dof = 0.00152/1
+   C-G1  b0 = 2.71243  D = -0.06558  u_data = 0.64 / 0.279  chi2/dof = 0.0125/3
+   C-G2  b0 = 2.50746  D = -0.2706  u_data = 0.0932 / 0.0435  chi2/dof = 0.0442/3
+   primary A-F2: D = -0.2509 ; u_model(plan rule) = 0.1982 ; u_data = 0.03552 ; U (without u_coef, u_T) = 0.2338 ; |D|/U = 1.073
+
+2. Degree sequence on range A (all 12 points): D = b0 - T, step from previous degree, u_data lin/quad, chi2
+   F1  D = -0.35  step = -  u_data = 0.00648 / 0.00222   chi2 = 84.1 (dof 10)   sqrt(chi2/dof) = 2.9
+   F2  D = -0.2509  step = 0.09912  u_data = 0.0355 / 0.0112   chi2 = 2.7 (dof 9)   sqrt(chi2/dof) = 0.547
+   F3  D = -0.1954  step = 0.05546  u_data = 0.119 / 0.0381   chi2 = 0.376 (dof 8)   sqrt(chi2/dof) = 0.217
+   F4  D = -0.1243  step = 0.07115  u_data = 0.393 / 0.131   chi2 = 0.053 (dof 7)   sqrt(chi2/dof) = 0.087
+   F5  D = -0.07472  step = 0.04955  u_data = 1.25 / 0.421   chi2 = 0.0377 (dof 6)   sqrt(chi2/dof) = 0.0792
+   F6  D = 0.07178  step = 0.1465  u_data = 4.05 / 1.36   chi2 = 0.0248 (dof 5)   sqrt(chi2/dof) = 0.0705
+
+3. Bias of the intercept per unit coefficient of a term the form does not contain (range A)
+   (exact: b0 is linear in the data; bias = sum_i c_i g(x_i); the true limit of each term at x = 0 is 0,
+    except for the pole terms, which stand for an error in a60, a50, a40)
+   F1: x2L3: 1.448   x2L2: 0.1914   x2L: -0.04655   xL: 0.4769   x3L2: -0.06314   x3: -0.02898   1/x: 8.652   1/x2: 58.53   1/x3: 372.3   
+   F2: x2L3: 0.3833   x2L2: -0.09298   x2L: -0.04525   xL: 0.2089   x3L2: -0.04948   x3: 0.0101   1/x: 14.99   1/x2: 157.8   1/x3: 1468.0   
+   F3: x2L3: -0.08414   x2L2: -0.08335   x2L: -0.01317   xL: 0.1302   x3L2: 0.001173   1/x: 21.34   1/x2: 298.2   1/x3: 3514.0   
+   G2: x2L3: 0.7327   x2L: -0.04575   xL: 0.2968   x3L2: -0.05405   x3: -0.002662   1/x: 12.9   1/x2: 124.9   1/x3: 1103.0   
+
+4. Forms with the expected x^2 L^k terms (range A) and with a free x L term
+   H3     1+x+x2L3                     D = -0.2145  u_data = 0.0475 / 0.015  chi2 = 0.418 (dof 9)   coef = 2.564, -2.536, -0.09356
+   H32    1+x+x2L3+x2L2                D = -0.1948  u_data = 0.166 / 0.0532  chi2 = 0.269 (dof 8)   coef = 2.583, -2.67, -0.1209, 0.1045
+   H3p    1+x+x2+x2L3                  D = -0.2047  u_data = 0.0991 / 0.0319  chi2 = 0.296 (dof 8)   coef = 2.573, -2.306, -0.5017, -0.1205
+   H2p    1+x+x2+x2L2                  D = 0.1051  u_data = 0.682 / 0.242  chi2 = 0.53 (dof 8)   coef = 2.883, -16.77, 20.4, 3.829
+   H1p    1+x+x2+x2L                   D = -0.171  u_data = 0.163 / 0.0525  chi2 = 0.265 (dof 8)   coef = 2.607, -4.848, 1.663, 1.766
+   H321   1+x+x2L3+x2L2+x2L            D = -0.1877  u_data = 0.167 / 0.0553  chi2 = 0.0506 (dof 7)   coef = 2.59, 3.274, -0.7697, 2.487, -10.23
+   Hfull  1+x+x2L3+x2L2+x2L+x2         D = 0.1131  u_data = 6.38 / 2.13  chi2 = 0.0306 (dof 6)   coef = 2.891, -23.23, 0.6902, 1.198, 11.43, 19.92
+   K1     1+x+xL                       D = -0.1722  u_data = 0.0625 / 0.0196  chi2 = 0.77 (dof 9)   coef = 2.606, -2.171, -0.3727
+   K2     1+x+x2+xL                    D = -0.09861  u_data = 0.299 / 0.0963  chi2 = 0.159 (dof 8)   coef = 2.679, -1.064, -1.652, -0.7289
+
+5. Range dependence: D for F2 / F3 / G2 on Z in [zmin, zmax]
+   Z = 10..40 (12 pts): F2 D = -0.2509 (u 0.036/0.011)   F3 D = -0.1954 (u 0.12/0.038)   G2 D = -0.2835 (u 0.024/0.0077)   
+   Z = 12..40 (11 pts): F2 D = -0.2515 (u 0.035/0.011)   F3 D = -0.1978 (u 0.12/0.039)   G2 D = -0.2839 (u 0.024/0.0078)   
+   Z = 14..40 (10 pts): F2 D = -0.2535 (u 0.034/0.012)   F3 D = -0.2032 (u 0.12/0.042)   G2 D = -0.2854 (u 0.023/0.0079)   
+   Z = 16..40 ( 9 pts): F2 D = -0.2558 (u 0.033/0.012)   F3 D = -0.2072 (u 0.12/0.047)   G2 D = -0.2871 (u 0.022/0.0083)   
+   Z = 20..40 ( 7 pts): F2 D = -0.2633 (u 0.035/0.015)   F3 D = -0.2188 (u 0.16/0.072)   G2 D = -0.2926 (u 0.023/0.01)   
+   Z = 10..36 (11 pts): F2 D = -0.2394 (u 0.047/0.015)   F3 D = -0.1725 (u 0.18/0.061)   G2 D = -0.277 (u 0.029/0.0096)   
+   Z = 10..32 (10 pts): F2 D = -0.2245 (u 0.068/0.023)   F3 D = -0.1535 (u 0.26/0.093)   G2 D = -0.27 (u 0.035/0.012)   
+   Z = 10..30 ( 9 pts): F2 D = -0.2121 (u 0.089/0.031)   F3 D = -0.1508 (u 0.34/0.12)   G2 D = -0.2651 (u 0.04/0.014)   
+   Z = 10..28 ( 8 pts): F2 D = -0.2026 (u 0.1/0.041)   F3 D = -0.1269 (u 0.46/0.19)   G2 D = -0.2617 (u 0.041/0.016)   
+   Z = 10..24 ( 7 pts): F2 D = -0.1787 (u 0.19/0.08)   F3 D = -0.061 (u 0.95/0.42)   G2 D = -0.2583 (u 0.043/0.018)   
+   Z = 10..20 ( 6 pts): F2 D = -0.1409 (u 0.39/0.17)   F3 D = -0.01248 (u 2.1/0.96)   G2 D = -0.2706 (u 0.093/0.044)   
+   leave-one-out, A-F2: -10: -0.251, -12: -0.253, -14: -0.253, -16: -0.253, -18: -0.252, -20: -0.251, -24: -0.248, -28: -0.25, -30: -0.251, -32: -0.25, -36: -0.247, -40: -0.239
+
+6. Intercept fixed: chi2 (linear-sum u_i as weights) and chi2 with quadrature u_i, for H0: b0 = T and Hgap: b0 = T + D*
+   (a form 'fits' if chi2 <~ dof; the u_i are error estimates, so chi2 is descriptive only)
+   F2     free: chi2 = 2.7 [quad 5.21] (dof 9);  b0=T: chi2 = 503.0 [quad 996.0] (dof 10);  b0=T+D*: chi2 = 162.0 [quad 322.0] (dof 10);  b0=T+2D*: chi2 = 10.8 [quad 22.0] (dof 10);  
+   F3     free: chi2 = 0.376 [quad 0.735] (dof 8);  b0=T: chi2 = 26.7 [quad 51.8] (dof 9);  b0=T+D*: chi2 = 5.46 [quad 10.7] (dof 9);  b0=T+2D*: chi2 = 0.759 [quad 1.42] (dof 9);  
+   F4     free: chi2 = 0.053 [quad 0.101] (dof 7);  b0=T: chi2 = 0.956 [quad 1.81] (dof 8);  b0=T+D*: chi2 = 0.0657 [quad 0.124] (dof 8);  b0=T+2D*: chi2 = 0.577 [quad 1.11] (dof 8);  
+   H3p    free: chi2 = 0.296 [quad 0.579] (dof 8);  b0=T: chi2 = 41.6 [quad 79.7] (dof 9);  b0=T+D*: chi2 = 9.22 [quad 17.8] (dof 9);  b0=T+2D*: chi2 = 0.498 [quad 0.936] (dof 9);  
+   H2p    free: chi2 = 0.53 [quad 1.07] (dof 8);  b0=T: chi2 = 0.718 [quad 1.45] (dof 9);  b0=T+D*: chi2 = 1.32 [quad 2.58] (dof 9);  b0=T+2D*: chi2 = 2.32 [quad 4.49] (dof 9);  
+   Hfull  free: chi2 = 0.0306 [quad 0.0563] (dof 6);  b0=T: chi2 = 0.0335 [quad 0.0619] (dof 7);  b0=T+D*: chi2 = 0.0416 [quad 0.0778] (dof 7);  b0=T+2D*: chi2 = 0.055 [quad 0.104] (dof 7);  
+   b0 = T imposed, F3   coefficients ['x', 'x2', 'x3'] = -6.822, 17.52, -23.16
+   b0 = T + D* imposed, F3   coefficients ['x', 'x2', 'x3'] = -5.305, 10.72, -13.26
+   b0 = T imposed, F4   coefficients ['x', 'x2', 'x3', 'x4'] = -8.079, 34.36, -96.64, 104.7
+   b0 = T + D* imposed, F4   coefficients ['x', 'x2', 'x3', 'x4'] = -5.881, 18.44, -46.91, 47.93
+   b0 = T imposed, H3p  coefficients ['x', 'x2', 'x2L3'] = 1.406, -8.638, -0.5883
+   b0 = T + D* imposed, H3p  coefficients ['x', 'x2', 'x2L3'] = -0.5801, -4.285, -0.338
+   b0 = T imposed, H2p  coefficients ['x', 'x2', 'x2L2'] = -12.81, 14.89, 2.701
+   b0 = T + D* imposed, H2p  coefficients ['x', 'x2', 'x2L2'] = -8.673, 9.144, 1.525
+
+7. Free logarithm coefficients (excess over the subtracted ones); range A
+   L+1+x                   L excess = 0.0774 (u_data 0.0274 / 0.00845);  D = -0.7289 (u 0.135 / 0.0414);  chi2 = 0.0918 (dof 9)
+   L+1+x+x2                L excess = 0.07165 (u_data 0.136 / 0.0442);  D = -0.6931 (u 0.845 / 0.273);  chi2 = 0.0742 (dof 8)
+   L+1+x+x2+x3             L excess = 0.1102 (u_data 0.573 / 0.187);  D = -0.9637 (u 4.01 / 1.3);  chi2 = 0.0292 (dof 7)
+   xL+1+x+x2               xL excess = -0.7289 (u_data 1.4 / 0.458);  D = -0.09861 (u 0.299 / 0.0963);  chi2 = 0.159 (dof 8)
+   L2+L+1+x                L2 excess = -0.001783 (u_data 0.0581 / 0.0189);  D = -0.7839 (u 1.8 / 0.585);  chi2 = 0.0829 (dof 8)
+   L+1+x+x2L3              L excess = 0.07188 (u_data 0.375 / 0.125);  D = -0.6922 (u 2.5 / 0.834);  chi2 = 0.0898 (dof 8)
+
+====================================================================================================
+STATE 2^3P_0   T = 1.795124   D* = -0.1141
+====================================================================================================
+
+1. Plan variants (independent refit).  b0, D = b0 - T, u_data (linear / quadrature), chi2/dof
+   A-F1  b0 = 1.47463  D = -0.3205  u_data = 0.00787 / 0.00278  chi2/dof = 25.1/10
+   A-F2  b0 = 1.55303  D = -0.2421  u_data = 0.051 / 0.0164  chi2/dof = 1.44/9
+   A-F3  b0 = 1.61458  D = -0.1805  u_data = 0.18 / 0.0571  chi2/dof = 0.175/8
+   A-F4  b0 = 1.68243  D = -0.1127  u_data = 0.58 / 0.194  chi2/dof = 0.0411/7
+   A-G1  b0 = 1.49397  D = -0.3012  u_data = 0.22 / 0.0719  chi2/dof = 25.0/9
+   A-G2  b0 = 1.52818  D = -0.2669  u_data = 0.0355 / 0.0114  chi2/dof = 1.58/9
+   B-F1  b0 = 1.51385  D = -0.2813  u_data = 0.0269 / 0.01  chi2/dof = 2.99/7
+   B-F2  b0 = 1.59277  D = -0.2024  u_data = 0.144 / 0.0487  chi2/dof = 0.247/6
+   B-F3  b0 = 1.67738  D = -0.1177  u_data = 0.508 / 0.185  chi2/dof = 0.0225/5
+   B-F4  b0 = 1.73125  D = -0.06387  u_data = 1.59 / 0.622  chi2/dof = 0.0143/4
+   B-G1  b0 = 1.71821  D = -0.07691  u_data = 0.337 / 0.119  chi2/dof = 0.018/6
+   B-G2  b0 = 1.54854  D = -0.2466  u_data = 0.0669 / 0.0235  chi2/dof = 0.329/6
+   C-F1  b0 = 1.56855  D = -0.2266  u_data = 0.111 / 0.0463  chi2/dof = 0.198/4
+   C-F2  b0 = 1.67801  D = -0.1171  u_data = 0.572 / 0.256  chi2/dof = 0.00926/3
+   C-F3  b0 = 1.77671  D = -0.01842  u_data = 2.69 / 1.34  chi2/dof = 0.00359/2
+   C-F4  b0 = 1.52922  D = -0.2659  u_data = 17.7 / 8.2  chi2/dof = 0.00265/1
+   C-G1  b0 = 1.7511  D = -0.04402  u_data = 0.917 / 0.418  chi2/dof = 0.00506/3
+   C-G2  b0 = 1.54424  D = -0.2509  u_data = 0.156 / 0.0736  chi2/dof = 0.0172/3
+   primary A-F2: D = -0.2421 ; u_model(plan rule) = 0.1568 ; u_data = 0.05104 ; U (without u_coef, u_T) = 0.2078 ; |D|/U = 1.165
+
+2. Degree sequence on range A (all 12 points): D = b0 - T, step from previous degree, u_data lin/quad, chi2
+   F1  D = -0.3205  step = -  u_data = 0.00787 / 0.00278   chi2 = 25.1 (dof 10)   sqrt(chi2/dof) = 1.58
+   F2  D = -0.2421  step = 0.0784  u_data = 0.051 / 0.0164   chi2 = 1.44 (dof 9)   sqrt(chi2/dof) = 0.4
+   F3  D = -0.1805  step = 0.06155  u_data = 0.18 / 0.0571   chi2 = 0.175 (dof 8)   sqrt(chi2/dof) = 0.148
+   F4  D = -0.1127  step = 0.06785  u_data = 0.58 / 0.194   chi2 = 0.0411 (dof 7)   sqrt(chi2/dof) = 0.0766
+   F5  D = -0.03929  step = 0.0734  u_data = 1.63 / 0.582   chi2 = 0.0232 (dof 6)   sqrt(chi2/dof) = 0.0622
+   F6  D = 0.07657  step = 0.1159  u_data = 5.25 / 1.83   chi2 = 0.0187 (dof 5)   sqrt(chi2/dof) = 0.0612
+
+3. Bias of the intercept per unit coefficient of a term the form does not contain (range A)
+   (exact: b0 is linear in the data; bias = sum_i c_i g(x_i); the true limit of each term at x = 0 is 0,
+    except for the pole terms, which stand for an error in a60, a50, a40)
+   F1: x2L3: 1.495   x2L2: 0.2038   x2L: -0.04662   xL: 0.4887   x3L2: -0.06375   x3: -0.03069   1/x: 8.375   1/x2: 54.24   1/x3: 325.7   
+   F2: x2L3: 0.4306   x2L2: -0.09373   x2L: -0.04847   xL: 0.2167   x3L2: -0.05463   x3: 0.01113   1/x: 14.41   1/x2: 145.4   1/x3: 1302.0   
+   F3: x2L3: -0.07816   x2L2: -0.08543   x2L: -0.01365   xL: 0.1326   x3L2: 0.0008706   1/x: 20.98   1/x2: 289.4   1/x3: 3388.0   
+   G2: x2L3: 0.7669   x2L: -0.04795   xL: 0.3025   x3L2: -0.0576   x3: -0.002028   1/x: 12.49   1/x2: 116.3   1/x3: 987.6   
+
+4. Forms with the expected x^2 L^k terms (range A) and with a free x L term
+   H3     1+x+x2L3                     D = -0.209  u_data = 0.0723 / 0.0226  chi2 = 0.342 (dof 9)   coef = 1.586, -2.271, -0.07461
+   H32    1+x+x2L3+x2L2                D = -0.1735  u_data = 0.247 / 0.0782  chi2 = 0.117 (dof 8)   coef = 1.622, -2.492, -0.1218, 0.1725
+   H3p    1+x+x2+x2L3                  D = -0.1893  u_data = 0.153 / 0.049  chi2 = 0.138 (dof 8)   coef = 1.606, -1.879, -0.8572, -0.1226
+   H2p    1+x+x2+x2L2                  D = 0.1273  u_data = 1.03 / 0.374  chi2 = 0.466 (dof 8)   coef = 1.922, -16.73, 20.58, 3.941
+   H1p    1+x+x2+x2L                   D = -0.1549  u_data = 0.246 / 0.0777  chi2 = 0.122 (dof 8)   coef = 1.64, -4.468, 1.345, 1.8
+   H321   1+x+x2L3+x2L2+x2L            D = -0.163  u_data = 0.26 / 0.0866  chi2 = 0.0381 (dof 7)   coef = 1.632, 2.326, -0.6576, 2.141, -8.35
+   Hfull  1+x+x2L3+x2L2+x2L+x2         D = 0.2203  u_data = 8.45 / 2.85  chi2 = 0.0199 (dof 6)   coef = 2.015, -31.47, 1.201, 0.5284, 19.18, 25.49
+   K1     1+x+xL                       D = -0.1777  u_data = 0.0929 / 0.029  chi2 = 0.59 (dof 9)   coef = 1.617, -1.983, -0.2921
+   K2     1+x+x2+xL                    D = -0.07904  u_data = 0.443 / 0.14  chi2 = 0.0724 (dof 8)   coef = 1.716, -0.5811, -2.078, -0.7526
+
+5. Range dependence: D for F2 / F3 / G2 on Z in [zmin, zmax]
+   Z = 10..40 (12 pts): F2 D = -0.2421 (u 0.051/0.016)   F3 D = -0.1805 (u 0.18/0.057)   G2 D = -0.2669 (u 0.036/0.011)   
+   Z = 12..40 (11 pts): F2 D = -0.2432 (u 0.05/0.017)   F3 D = -0.1848 (u 0.18/0.059)   G2 D = -0.2677 (u 0.035/0.011)   
+   Z = 14..40 (10 pts): F2 D = -0.2446 (u 0.048/0.017)   F3 D = -0.1889 (u 0.18/0.063)   G2 D = -0.2687 (u 0.034/0.012)   
+   Z = 16..40 ( 9 pts): F2 D = -0.2468 (u 0.047/0.017)   F3 D = -0.1943 (u 0.18/0.069)   G2 D = -0.2703 (u 0.033/0.012)   
+   Z = 20..40 ( 7 pts): F2 D = -0.2522 (u 0.046/0.02)   F3 D = -0.2004 (u 0.23/0.097)   G2 D = -0.2742 (u 0.032/0.014)   
+   Z = 10..36 (11 pts): F2 D = -0.2273 (u 0.072/0.023)   F3 D = -0.1589 (u 0.27/0.093)   G2 D = -0.2583 (u 0.045/0.015)   
+   Z = 10..32 (10 pts): F2 D = -0.2114 (u 0.11/0.036)   F3 D = -0.1413 (u 0.4/0.14)   G2 D = -0.2505 (u 0.059/0.02)   
+   Z = 10..30 ( 9 pts): F2 D = -0.2024 (u 0.14/0.049)   F3 D = -0.1177 (u 0.51/0.19)   G2 D = -0.2466 (u 0.067/0.024)   
+   Z = 10..28 ( 8 pts): F2 D = -0.1848 (u 0.17/0.067)   F3 D = -0.1065 (u 0.67/0.28)   G2 D = -0.2403 (u 0.073/0.028)   
+   Z = 10..24 ( 7 pts): F2 D = -0.1583 (u 0.31/0.13)   F3 D = -0.03712 (u 1.4/0.62)   G2 D = -0.236 (u 0.075/0.031)   
+   Z = 10..20 ( 6 pts): F2 D = -0.1171 (u 0.57/0.26)   F3 D = -0.01842 (u 2.7/1.3)   G2 D = -0.2509 (u 0.16/0.074)   
+   leave-one-out, A-F2: -10: -0.243, -12: -0.243, -14: -0.244, -16: -0.244, -18: -0.244, -20: -0.243, -24: -0.24, -28: -0.241, -30: -0.242, -32: -0.242, -36: -0.235, -40: -0.227
+
+6. Intercept fixed: chi2 (linear-sum u_i as weights) and chi2 with quadrature u_i, for H0: b0 = T and Hgap: b0 = T + D*
+   (a form 'fits' if chi2 <~ dof; the u_i are error estimates, so chi2 is descriptive only)
+   F2     free: chi2 = 1.44 [quad 2.26] (dof 9);  b0=T: chi2 = 220.0 [quad 377.0] (dof 10);  b0=T+D*: chi2 = 62.6 [quad 109.0] (dof 10);  b0=T+2D*: chi2 = 2.16 [quad 3.85] (dof 10);  
+   F3     free: chi2 = 0.175 [quad 0.263] (dof 8);  b0=T: chi2 = 10.2 [quad 16.6] (dof 9);  b0=T+D*: chi2 = 1.53 [quad 2.57] (dof 9);  b0=T+2D*: chi2 = 0.872 [quad 1.28] (dof 9);  
+   F4     free: chi2 = 0.0411 [quad 0.0639] (dof 7);  b0=T: chi2 = 0.379 [quad 0.594] (dof 8);  b0=T+D*: chi2 = 0.0411 [quad 0.0639] (dof 8);  b0=T+2D*: chi2 = 0.396 [quad 0.576] (dof 8);  
+   H3p    free: chi2 = 0.138 [quad 0.207] (dof 8);  b0=T: chi2 = 15.0 [quad 24.0] (dof 9);  b0=T+D*: chi2 = 2.49 [quad 4.06] (dof 9);  b0=T+2D*: chi2 = 0.767 [quad 1.11] (dof 9);  
+   H2p    free: chi2 = 0.466 [quad 0.843] (dof 8);  b0=T: chi2 = 0.581 [quad 1.01] (dof 9);  b0=T+D*: chi2 = 0.882 [quad 1.44] (dof 9);  b0=T+2D*: chi2 = 1.37 [quad 2.14] (dof 9);  
+   Hfull  free: chi2 = 0.0199 [quad 0.0327] (dof 6);  b0=T: chi2 = 0.0259 [quad 0.0412] (dof 7);  b0=T+D*: chi2 = 0.0337 [quad 0.0528] (dof 7);  b0=T+2D*: chi2 = 0.0447 [quad 0.0694] (dof 7);  
+   b0 = T imposed, F3   coefficients ['x', 'x2', 'x3'] = -6.119, 15.57, -20.42
+   b0 = T + D* imposed, F3   coefficients ['x', 'x2', 'x3'] = -4.596, 8.95, -11.01
+   b0 = T imposed, F4   coefficients ['x', 'x2', 'x3', 'x4'] = -7.296, 30.85, -85.33, 90.42
+   b0 = T + D* imposed, F4   coefficients ['x', 'x2', 'x3', 'x4'] = -5.055, 14.91, -36.31, 35.25
+   b0 = T imposed, H3p  coefficients ['x', 'x2', 'x2L3'] = 1.074, -7.361, -0.5132
+   b0 = T + D* imposed, H3p  coefficients ['x', 'x2', 'x2L3'] = -0.7058, -3.441, -0.2778
+   b0 = T imposed, H2p  coefficients ['x', 'x2', 'x2L2'] = -11.96, 13.94, 2.585
+   b0 = T + D* imposed, H2p  coefficients ['x', 'x2', 'x2L2'] = -7.68, 7.992, 1.37
+
+7. Free logarithm coefficients (excess over the subtracted ones); range A
+   L+1+x                   L excess = 0.0629 (u_data 0.0409 / 0.0126);  D = -0.6249 (u 0.198 / 0.061);  chi2 = 0.0711 (dof 9)
+   L+1+x+x2                L excess = 0.07488 (u_data 0.197 / 0.0631);  D = -0.6985 (u 1.2 / 0.385);  chi2 = 0.0335 (dof 8)
+   L+1+x+x2+x3             L excess = 0.1021 (u_data 0.778 / 0.261);  D = -0.889 (u 5.43 / 1.81);  chi2 = 0.022 (dof 7)
+   xL+1+x+x2               xL excess = -0.7526 (u_data 2.02 / 0.643);  D = -0.07904 (u 0.443 / 0.14);  chi2 = 0.0724 (dof 8)
+   L2+L+1+x                L2 excess = 0.005512 (u_data 0.0802 / 0.0261);  D = -0.458 (u 2.44 / 0.794);  chi2 = 0.0266 (dof 8)
+   L+1+x+x2L3              L excess = 0.1034 (u_data 0.546 / 0.183);  D = -0.8932 (u 3.62 / 1.21);  chi2 = 0.0218 (dof 8)
+
+====================================================================================================
+STATE 2^3P_2   T = 1.457724   D* = -0.1141
+====================================================================================================
+
+1. Plan variants (independent refit).  b0, D = b0 - T, u_data (linear / quadrature), chi2/dof
+   A-F1  b0 = 1.14346  D = -0.3143  u_data = 0.00873 / 0.00292  chi2/dof = 30.9/10
+   A-F2  b0 = 1.22699  D = -0.2307  u_data = 0.0487 / 0.0155  chi2/dof = 0.836/9
+   A-F3  b0 = 1.26951  D = -0.1882  u_data = 0.169 / 0.0542  chi2/dof = 0.164/8
+   A-F4  b0 = 1.32906  D = -0.1287  u_data = 0.528 / 0.178  chi2/dof = 0.0415/7
+   A-G1  b0 = 1.25685  D = -0.2009  u_data = 0.231 / 0.0742  chi2/dof = 28.6/9
+   A-G2  b0 = 1.19993  D = -0.2578  u_data = 0.0331 / 0.0107  chi2/dof = 0.979/9
+   B-F1  b0 = 1.18404  D = -0.2737  u_data = 0.0243 / 0.00911  chi2/dof = 2.85/7
+   B-F2  b0 = 1.25396  D = -0.2038  u_data = 0.128 / 0.044  chi2/dof = 0.208/6
+   B-F3  b0 = 1.32181  D = -0.1359  u_data = 0.453 / 0.165  chi2/dof = 0.0268/5
+   B-F4  b0 = 1.38557  D = -0.07215  u_data = 1.49 / 0.583  chi2/dof = 0.0138/4
+   B-G1  b0 = 1.36  D = -0.09772  u_data = 0.289 / 0.105  chi2/dof = 0.0227/6
+   B-G2  b0 = 1.21301  D = -0.2447  u_data = 0.0584 / 0.0203  chi2/dof = 0.286/6
+   C-F1  b0 = 1.22886  D = -0.2289  u_data = 0.0867 / 0.0369  chi2/dof = 0.184/4
+   C-F2  b0 = 1.31793  D = -0.1398  u_data = 0.509 / 0.224  chi2/dof = 0.0219/3
+   C-F3  b0 = 1.4811  D = 0.02338  u_data = 2.35 / 1.15  chi2/dof = 0.000972/2
+   C-F4  b0 = 1.38479  D = -0.07293  u_data = 15.2 / 6.98  chi2/dof = 0.000776/1
+   C-G1  b0 = 1.38044  D = -0.07729  u_data = 0.819 / 0.368  chi2/dof = 0.0127/3
+   C-G2  b0 = 1.20996  D = -0.2478  u_data = 0.133 / 0.0612  chi2/dof = 0.0348/3
+   primary A-F2: D = -0.2307 ; u_model(plan rule) = 0.1671 ; u_data = 0.04871 ; U (without u_coef, u_T) = 0.2158 ; |D|/U = 1.069
+
+2. Degree sequence on range A (all 12 points): D = b0 - T, step from previous degree, u_data lin/quad, chi2
+   F1  D = -0.3143  step = -  u_data = 0.00873 / 0.00292   chi2 = 30.9 (dof 10)   sqrt(chi2/dof) = 1.76
+   F2  D = -0.2307  step = 0.08354  u_data = 0.0487 / 0.0155   chi2 = 0.836 (dof 9)   sqrt(chi2/dof) = 0.305
+   F3  D = -0.1882  step = 0.04252  u_data = 0.169 / 0.0542   chi2 = 0.164 (dof 8)   sqrt(chi2/dof) = 0.143
+   F4  D = -0.1287  step = 0.05955  u_data = 0.528 / 0.178   chi2 = 0.0415 (dof 7)   sqrt(chi2/dof) = 0.077
+   F5  D = -0.06066  step = 0.06801  u_data = 1.62 / 0.553   chi2 = 0.0246 (dof 6)   sqrt(chi2/dof) = 0.064
+   F6  D = 0.1052  step = 0.1658  u_data = 4.99 / 1.73   chi2 = 0.0143 (dof 5)   sqrt(chi2/dof) = 0.0534
+
+3. Bias of the intercept per unit coefficient of a term the form does not contain (range A)
+   (exact: b0 is linear in the data; bias = sum_i c_i g(x_i); the true limit of each term at x = 0 is 0,
+    except for the pole terms, which stand for an error in a60, a50, a40)
+   F1: x2L3: 1.462   x2L2: 0.1957   x2L: -0.04645   xL: 0.4807   x3L2: -0.06315   x3: -0.0296   1/x: 8.577   1/x2: 57.46   1/x3: 361.6   
+   F2: x2L3: 0.3833   x2L2: -0.09304   x2L: -0.04525   xL: 0.2089   x3L2: -0.04946   x3: 0.0101   1/x: 14.99   1/x2: 157.7   1/x3: 1470.0   
+   F3: x2L3: -0.08472   x2L2: -0.08292   x2L: -0.01309   xL: 0.1297   x3L2: 0.001191   1/x: 21.47   1/x2: 302.9   1/x3: 3621.0   
+   G2: x2L3: 0.7323   x2L: -0.04571   xL: 0.2967   x3L2: -0.05398   x3: -0.002684   1/x: 12.9   1/x2: 124.9   1/x3: 1105.0   
+
+4. Forms with the expected x^2 L^k terms (range A) and with a free x L term
+   H3     1+x+x2L3                     D = -0.2007  u_data = 0.0652 / 0.0207  chi2 = 0.155 (dof 9)   coef = 1.257, -1.343, -0.07765
+   H32    1+x+x2L3+x2L2                D = -0.1891  u_data = 0.234 / 0.0753  chi2 = 0.13 (dof 8)   coef = 1.269, -1.421, -0.0938, 0.06144
+   H3p    1+x+x2+x2L3                  D = -0.1953  u_data = 0.14 / 0.0452  chi2 = 0.137 (dof 8)   coef = 1.262, -1.216, -0.2765, -0.09255
+   H2p    1+x+x2+x2L2                  D = 0.04017  u_data = 0.908 / 0.327  chi2 = 0.146 (dof 8)   coef = 1.498, -12.23, 15.64, 2.912
+   H1p    1+x+x2+x2L                   D = -0.1693  u_data = 0.232 / 0.0745  chi2 = 0.124 (dof 8)   coef = 1.288, -3.17, 1.386, 1.357
+   H321   1+x+x2L3+x2L2+x2L            D = -0.1838  u_data = 0.233 / 0.0773  chi2 = 0.0398 (dof 7)   coef = 1.274, 3.817, -0.6633, 2.153, -9.008
+   Hfull  1+x+x2L3+x2L2+x2L+x2         D = 0.2228  u_data = 8.19 / 2.78  chi2 = 0.0184 (dof 6)   coef = 1.681, -32.42, 1.351, 0.2788, 20.89, 27.01
+   K1     1+x+xL                       D = -0.1656  u_data = 0.0857 / 0.027  chi2 = 0.236 (dof 9)   coef = 1.292, -1.04, -0.3093
+   K2     1+x+x2+xL                    D = -0.1135  u_data = 0.42 / 0.136  chi2 = 0.0839 (dof 8)   coef = 1.344, -0.2589, -1.165, -0.5609
+
+5. Range dependence: D for F2 / F3 / G2 on Z in [zmin, zmax]
+   Z = 10..40 (12 pts): F2 D = -0.2307 (u 0.049/0.016)   F3 D = -0.1882 (u 0.17/0.054)   G2 D = -0.2578 (u 0.033/0.011)   
+   Z = 12..40 (11 pts): F2 D = -0.2316 (u 0.047/0.016)   F3 D = -0.1922 (u 0.17/0.056)   G2 D = -0.2585 (u 0.032/0.011)   
+   Z = 14..40 (10 pts): F2 D = -0.2329 (u 0.046/0.016)   F3 D = -0.196 (u 0.17/0.06)   G2 D = -0.2593 (u 0.031/0.011)   
+   Z = 16..40 ( 9 pts): F2 D = -0.2351 (u 0.046/0.017)   F3 D = -0.2012 (u 0.18/0.068)   G2 D = -0.261 (u 0.031/0.012)   
+   Z = 20..40 ( 7 pts): F2 D = -0.2395 (u 0.045/0.02)   F3 D = -0.2094 (u 0.21/0.096)   G2 D = -0.2643 (u 0.031/0.014)   
+   Z = 10..36 (11 pts): F2 D = -0.2222 (u 0.067/0.021)   F3 D = -0.1693 (u 0.25/0.086)   G2 D = -0.2531 (u 0.04/0.013)   
+   Z = 10..32 (10 pts): F2 D = -0.2103 (u 0.098/0.033)   F3 D = -0.1563 (u 0.36/0.13)   G2 D = -0.2475 (u 0.05/0.017)   
+   Z = 10..30 ( 9 pts): F2 D = -0.2038 (u 0.13/0.044)   F3 D = -0.1359 (u 0.45/0.17)   G2 D = -0.2447 (u 0.058/0.02)   
+   Z = 10..28 ( 8 pts): F2 D = -0.1912 (u 0.15/0.059)   F3 D = -0.1229 (u 0.61/0.24)   G2 D = -0.2404 (u 0.06/0.023)   
+   Z = 10..24 ( 7 pts): F2 D = -0.17 (u 0.25/0.11)   F3 D = -0.0696 (u 1.2/0.54)   G2 D = -0.2376 (u 0.06/0.025)   
+   Z = 10..20 ( 6 pts): F2 D = -0.1398 (u 0.51/0.22)   F3 D = 0.02338 (u 2.3/1.1)   G2 D = -0.2478 (u 0.13/0.061)   
+   leave-one-out, A-F2: -10: -0.232, -12: -0.232, -14: -0.233, -16: -0.232, -18: -0.231, -20: -0.23, -24: -0.229, -28: -0.23, -30: -0.231, -32: -0.23, -36: -0.228, -40: -0.222
+
+6. Intercept fixed: chi2 (linear-sum u_i as weights) and chi2 with quadrature u_i, for H0: b0 = T and Hgap: b0 = T + D*
+   (a form 'fits' if chi2 <~ dof; the u_i are error estimates, so chi2 is descriptive only)
+   F2     free: chi2 = 0.836 [quad 1.68] (dof 9);  b0=T: chi2 = 222.0 [quad 462.0] (dof 10);  b0=T+D*: chi2 = 57.4 [quad 119.0] (dof 10);  b0=T+2D*: chi2 = 0.862 [quad 1.74] (dof 10);  
+   F3     free: chi2 = 0.164 [quad 0.328] (dof 8);  b0=T: chi2 = 12.2 [quad 25.0] (dof 9);  b0=T+D*: chi2 = 2.04 [quad 4.16] (dof 9);  b0=T+2D*: chi2 = 0.71 [quad 1.42] (dof 9);  
+   F4     free: chi2 = 0.0415 [quad 0.0851] (dof 7);  b0=T: chi2 = 0.562 [quad 1.15] (dof 8);  b0=T+D*: chi2 = 0.0481 [quad 0.1] (dof 8);  b0=T+2D*: chi2 = 0.353 [quad 0.704] (dof 8);  
+   H3p    free: chi2 = 0.137 [quad 0.274] (dof 8);  b0=T: chi2 = 18.8 [quad 38.4] (dof 9);  b0=T+D*: chi2 = 3.36 [quad 6.88] (dof 9);  b0=T+2D*: chi2 = 0.669 [quad 1.34] (dof 9);  
+   H2p    free: chi2 = 0.146 [quad 0.297] (dof 8);  b0=T: chi2 = 0.161 [quad 0.326] (dof 9);  b0=T+D*: chi2 = 0.369 [quad 0.742] (dof 9);  b0=T+2D*: chi2 = 0.821 [quad 1.65] (dof 9);  
+   Hfull  free: chi2 = 0.0184 [quad 0.0383] (dof 6);  b0=T: chi2 = 0.0249 [quad 0.0513] (dof 7);  b0=T+D*: chi2 = 0.0331 [quad 0.0681] (dof 7);  b0=T+2D*: chi2 = 0.0447 [quad 0.0916] (dof 7);  
+   b0 = T imposed, F3   coefficients ['x', 'x2', 'x3'] = -5.22, 15.99, -21.33
+   b0 = T + D* imposed, F3   coefficients ['x', 'x2', 'x3'] = -3.634, 8.868, -10.95
+   b0 = T imposed, F4   coefficients ['x', 'x2', 'x3', 'x4'] = -6.418, 32.12, -91.91, 100.7
+   b0 = T + D* imposed, F4   coefficients ['x', 'x2', 'x3', 'x4'] = -4.128, 15.52, -40.08, 41.57
+   b0 = T imposed, H3p  coefficients ['x', 'x2', 'x2L3'] = 2.359, -8.106, -0.5419
+   b0 = T + D* imposed, H3p  coefficients ['x', 'x2', 'x2L3'] = 0.2699, -3.531, -0.2793
+   b0 = T imposed, H2p  coefficients ['x', 'x2', 'x2L2'] = -10.71, 13.53, 2.481
+   b0 = T + D* imposed, H2p  coefficients ['x', 'x2', 'x2L2'] = -6.407, 7.549, 1.257
+
+7. Free logarithm coefficients (excess over the subtracted ones); range A
+   L+1+x                   L excess = 0.06428 (u_data 0.0375 / 0.0116);  D = -0.6279 (u 0.185 / 0.0565);  chi2 = 0.0703 (dof 9)
+   L+1+x+x2                L excess = 0.05506 (u_data 0.19 / 0.062);  D = -0.5706 (u 1.18 / 0.383);  chi2 = 0.0475 (dof 8)
+   L+1+x+x2+x3             L excess = 0.0935 (u_data 0.741 / 0.248);  D = -0.841 (u 5.21 / 1.73);  chi2 = 0.0218 (dof 7)
+   xL+1+x+x2               xL excess = -0.5609 (u_data 1.96 / 0.647);  D = -0.1135 (u 0.42 / 0.136);  chi2 = 0.0839 (dof 8)
+   L2+L+1+x                L2 excess = -0.003074 (u_data 0.0788 / 0.0259);  D = -0.7226 (u 2.43 / 0.801);  chi2 = 0.0563 (dof 8)
+   L+1+x+x2L3              L excess = 0.05104 (u_data 0.496 / 0.169);  D = -0.5398 (u 3.31 / 1.12);  chi2 = 0.0642 (dof 8)
+

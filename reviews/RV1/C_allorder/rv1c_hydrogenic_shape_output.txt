@@ -1,0 +1,61 @@
+basis functions h_s(x) = G_SE,s - A71 x L - A60 at Z = 10, 20, 40:  1s: 2.545, 4.709, 8.652 ;  2s: 2.749, 5.095, 9.364 ;  2p1/2: 0.2199, 0.3985, 0.7116
+
+PART 1. Helium-like data with the hydrogenic shape as a basis function (range A, plan weights)
+        D = b0 - T ; u_data linear / quadrature ; chi2 (dof) ; k = fitted coefficient of h ; k / (delta1/pi) = size relative
+        to the 'hydrogenic approximation' (delta1/pi) [h_1s + h_val/8] (value 1 would mean exactly that approximation)
+   state 2^3S_1   T = 2.778015   (for comparison: F2 D = -0.2509, F3 D = -0.1954)
+     1 + h_1s                 D =  -0.2668 (u 0.00729 / 0.0025)  chi2 = 27.9 (dof 10)   k = -0.09337 (u 0.000891 / 0.000316)   k/(delta1/pi) = 1.39
+     1 + x + h_1s             D =  -0.1551 (u 0.0681 / 0.0214)  chi2 = 0.324 (dof 9)   k = -0.2192 (u 0.0771 / 0.024)   k/(delta1/pi) = 3.26
+     1 + x + x2 + h_1s        D =  -0.1252 (u 0.248 / 0.0799)  chi2 = 0.173 (dof 8)   k = -0.2894 (u 0.558 / 0.182)   k/(delta1/pi) = 4.3
+     1 + x + x2 + x3 + h_1s   D = -0.01093 (u 0.98 / 0.318)  chi2 = 0.0354 (dof 7)   k = -0.7803 (u 4.16 / 1.34)   k/(delta1/pi) = 11.6
+     1 + x + h_toy            D =  -0.1558 (u 0.0679 / 0.0213)  chi2 = 0.327 (dof 9)   k = -0.1923 (u 0.0676 / 0.021)   k/(delta1/pi) = 2.86
+     1 + x + x2 + h_toy       D =  -0.1258 (u 0.247 / 0.0795)  chi2 = 0.174 (dof 8)   k = -0.2545 (u 0.491 / 0.16)   k/(delta1/pi) = 3.78
+     1 + x + h_val            D =  -0.1607 (u 0.0662 / 0.0208)  chi2 = 0.352 (dof 9)   k = -0.1964 (u 0.0691 / 0.0215)   k/(delta1/pi) = 2.92
+     1 + x + h_1s + h_val     D = -0.04716 (u 0.649 / 0.211)  chi2 = 0.0601 (dof 8)   k = -4.445 (u 25.6 / 8.22)   k/(delta1/pi) = 66.0
+   state 2^3P_0   T = 1.795124   (for comparison: F2 D = -0.2421, F3 D = -0.1805)
+     1 + h_1s                 D =  -0.2445 (u 0.00889 / 0.00314)  chi2 = 7.05 (dof 10)   k = -0.08351 (u 0.00108 / 0.000391)   k/(delta1/pi) = 3.05
+     1 + x + h_1s             D =  -0.1618 (u 0.103 / 0.032)  chi2 = 0.318 (dof 9)   k = -0.1746 (u 0.114 / 0.0351)   k/(delta1/pi) = 6.38
+     1 + x + x2 + h_1s        D =  -0.1066 (u 0.371 / 0.117)  chi2 = 0.0791 (dof 8)   k = -0.2983 (u 0.8 / 0.256)   k/(delta1/pi) = 10.9
+     1 + x + x2 + x3 + h_1s   D = -0.007002 (u 1.34 / 0.456)  chi2 = 0.0279 (dof 7)   k = -0.7171 (u 5.66 / 1.87)   k/(delta1/pi) = 26.2
+     1 + x + h_toy            D =   -0.162 (u 0.103 / 0.032)  chi2 = 0.319 (dof 9)   k = -0.1718 (u 0.112 / 0.0345)   k/(delta1/pi) = 6.28
+     1 + x + x2 + h_toy       D =  -0.1071 (u 0.37 / 0.117)  chi2 = 0.0803 (dof 8)   k = -0.2937 (u 0.788 / 0.252)   k/(delta1/pi) = 10.7
+     1 + x + h_val            D =  -0.1804 (u 0.0908 / 0.0283)  chi2 = 0.411 (dof 9)   k = -1.343 (u 0.873 / 0.271)   k/(delta1/pi) = 49.1
+     1 + x + h_1s + h_val     D = -0.08053 (u 0.507 / 0.192)  chi2 = 0.134 (dof 8)   k = -0.9453 (u 4.62 / 1.8)   k/(delta1/pi) = 34.6
+   state 2^3P_2   T = 1.457724   (for comparison: F2 D = -0.2307, F3 D = -0.1882)
+     1 + h_1s                 D =  -0.2705 (u 0.00982 / 0.00328)  chi2 = 16.6 (dof 10)   k = -0.04871 (u 0.00118 / 0.000401)   k/(delta1/pi) = 1.78
+     1 + x + h_1s             D =  -0.1514 (u 0.0935 / 0.0295)  chi2 = 0.115 (dof 9)   k = -0.1819 (u 0.105 / 0.0328)   k/(delta1/pi) = 6.65
+     1 + x + x2 + h_1s        D =   -0.134 (u 0.35 / 0.113)  chi2 = 0.0892 (dof 8)   k = -0.2227 (u 0.783 / 0.258)   k/(delta1/pi) = 8.14
+     1 + x + x2 + x3 + h_1s   D = -0.03264 (u 1.29 / 0.425)  chi2 = 0.0281 (dof 7)   k = -0.6612 (u 5.48 / 1.79)   k/(delta1/pi) = 24.2
+     1 + x + h_toy            D =  -0.1517 (u 0.0933 / 0.0294)  chi2 = 0.116 (dof 9)   k = -0.1791 (u 0.104 / 0.0323)   k/(delta1/pi) = 6.55
+     1 + x + x2 + h_toy       D =   -0.134 (u 0.35 / 0.113)  chi2 = 0.0894 (dof 8)   k = -0.2203 (u 0.774 / 0.255)   k/(delta1/pi) = 8.05
+     1 + x + h_val            D =  -0.1743 (u 0.0806 / 0.0254)  chi2 = 0.234 (dof 9)   k = -1.466 (u 0.846 / 0.265)   k/(delta1/pi) = 53.6
+     1 + x + h_1s + h_val     D =  -0.1334 (u 0.334 / 0.109)  chi2 = 0.0855 (dof 8)   k = -0.3264 (u 2.49 / 0.846)   k/(delta1/pi) = 11.9
+
+PART 2. Controls: the same forms on one-electron remainders whose limit (0 for h) is known and whose shape differs from h_1s
+        (intercept error in the units of h; for the scale: h(Z=10) and F2's error are given)
+   target h_2s (h(Z=10) = 2.749; F2 error 0.456, F3 error 0.239): 1 + x + h_1s: error -0.0285 (k = 1.116) ; 1 + x + x2 + h_1s: error -0.01951 (k = 1.095) ; 
+   target h_2p1/2 (h(Z=10) = 0.2199; F2 error 0.04268, F3 error 0.01866): 1 + x + h_1s: error -0.01348 (k = 0.1295) ; 1 + x + x2 + h_1s: error -0.009095 (k = 0.1192) ; 
+   target h_2p3/2 (h(Z=10) = 0.1318; F2 error 0.03808, F3 error 0.02048): 1 + x + h_1s: error -0.01543 (k = 0.1238) ; 1 + x + x2 + h_1s: error -0.0004438 (k = 0.08868) ; 
+   the same in the units of D for the valence part of the toy, (delta1/pi) h_val / 8:
+   2^3S_1 valence part: F2: error -0.00384 ; 1 + x + h_1s: error 0.00024 ; 1 + x + x2 + h_1s: error 0.000164 ; 
+   2^3P_0 valence part: F2: error -0.000154 ; 1 + x + h_1s: error 4.67e-5 ; 1 + x + x2 + h_1s: error 3.51e-5 ; 
+   2^3P_2 valence part: F2: error -0.00013 ; 1 + x + h_1s: error 5.25e-5 ; 1 + x + x2 + h_1s: error 4.23e-7 ; 
+
+PART 3. Does ONE pair (D0, k) explain the intercepts of all the other fit forms?  Model: G_nlog = T + D0 + k h_1s + polynomial.
+        (D0, k) taken from the fit '1 + x + h_1s' above; prediction for form F = D0 + k * [intercept of F applied to h_1s]
+        CAUTION (reviewer): this is NOT independent evidence for the hydrogenic shape.  For any form F that contains 1 and x,
+        observed - predicted = (intercept of F applied to the residuals of the reference fit), which is small whenever the
+        reference fit describes the points well.  The same table built on the '1 + sqrt(x) + x' fit (D0 near 0) would
+        match equally well.  The table only shows that the form dependence of D is one feature of the curve, not many.
+   2^3S_1: D0 = -0.1551, k = -0.2192
+      observed D : F1 -0.35 | F2 -0.251 | F3 -0.195 | F4 -0.124 | F5 -0.0747 | G1 -0.207 | G2 -0.283 | H3 -0.215 | H2p 0.105 | H321 -0.188 | K1 -0.172 | 1+s+x -0.0169 | 1+s+x+x2 0.0451 | L+1+x -0.729 | 1+x+x2+1/x -0.383 | 
+      predicted D: F1 -0.35 | F2 -0.25 | F3 -0.207 | F4 -0.187 | F5 -0.176 | G1 -0.225 | G2 -0.283 | H3 -0.214 | H2p -0.0233 | H321 -0.213 | K1 -0.172 | 1+s+x -0.0171 | 1+s+x+x2 -0.0291 | L+1+x -0.728 | 1+x+x2+1/x -0.346 | 
+      u_data quad: F1 0.0022 | F2 0.011 | F3 0.038 | F4 0.13 | F5 0.42 | G1 0.052 | G2 0.0077 | H3 0.015 | H2p 0.24 | H321 0.055 | K1 0.02 | 1+s+x 0.036 | 1+s+x+x2 0.18 | L+1+x 0.041 | 1+x+x2+1/x 0.082 | 
+   2^3P_0: D0 = -0.1618, k = -0.1746
+      observed D : F1 -0.32 | F2 -0.242 | F3 -0.181 | F4 -0.113 | F5 -0.0393 | G1 -0.301 | G2 -0.267 | H3 -0.209 | H2p 0.127 | H321 -0.163 | K1 -0.178 | 1+s+x -0.0512 | 1+s+x+x2 0.0713 | L+1+x -0.625 | 1+x+x2+1/x -0.376 | 
+      predicted D: F1 -0.32 | F2 -0.241 | F3 -0.204 | F4 -0.187 | F5 -0.178 | G1 -0.335 | G2 -0.266 | H3 -0.209 | H2p -0.06 | H321 -0.207 | K1 -0.177 | 1+s+x -0.0514 | 1+s+x+x2 -0.0598 | L+1+x -0.623 | 1+x+x2+1/x -0.316 | 
+      u_data quad: F1 0.0028 | F2 0.016 | F3 0.057 | F4 0.19 | F5 0.58 | G1 0.072 | G2 0.011 | H3 0.023 | H2p 0.37 | H321 0.087 | K1 0.029 | 1+s+x 0.054 | 1+s+x+x2 0.27 | L+1+x 0.061 | 1+x+x2+1/x 0.11 | 
+   2^3P_2: D0 = -0.1514, k = -0.1819
+      observed D : F1 -0.314 | F2 -0.231 | F3 -0.188 | F4 -0.129 | F5 -0.0607 | G1 -0.201 | G2 -0.258 | H3 -0.201 | H2p 0.0402 | H321 -0.184 | K1 -0.166 | 1+s+x -0.0366 | 1+s+x+x2 -0.003 | L+1+x -0.628 | 1+x+x2+1/x -0.332 | 
+      predicted D: F1 -0.314 | F2 -0.23 | F3 -0.194 | F4 -0.177 | F5 -0.169 | G1 -0.211 | G2 -0.258 | H3 -0.201 | H2p -0.0504 | H321 -0.199 | K1 -0.165 | 1+s+x -0.0368 | 1+s+x+x2 -0.0477 | L+1+x -0.627 | 1+x+x2+1/x -0.308 | 
+      u_data quad: F1 0.0029 | F2 0.016 | F3 0.054 | F4 0.18 | F5 0.55 | G1 0.074 | G2 0.011 | H3 0.021 | H2p 0.33 | H321 0.077 | K1 0.027 | 1+s+x 0.05 | 1+s+x+x2 0.26 | L+1+x 0.057 | 1+x+x2+1/x 0.11 | 

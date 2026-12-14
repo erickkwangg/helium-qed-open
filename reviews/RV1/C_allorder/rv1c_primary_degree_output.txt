@@ -1,0 +1,24 @@
+primary degree 2 (range A):
+   2^3S_1: D = -0.2509, u_data = 0.0355, u_model = 0.198, U = 0.236, |D|/U = 1.06 -> in between ; gap-compatible
+        with a realistic a60 uncertainty (+0.0003 x 15.0): U = 0.24, |D|/U = 1.044 -> in between
+   2^3P_0: D = -0.2421, u_data = 0.051, u_model = 0.157, U = 0.21, |D|/U = 1.15 -> in between ; gap-compatible
+        with a realistic a60 uncertainty (+0.0015 x 15.0): U = 0.232, |D|/U = 1.042 -> in between
+   2^3P_2: D = -0.2307, u_data = 0.0487, u_model = 0.167, U = 0.219, |D|/U = 1.06 -> in between ; gap-compatible
+        with a realistic a60 uncertainty (+0.0007 x 15.0): U = 0.229, |D|/U = 1.007 -> in between
+   joint: D = -0.2412, U = 0.221, |D|/U = 1.09 -> in between ; gap-compatible   => plan outcome: O3 (a hint, no claim)
+   joint with the realistic a60 uncertainty: U = 0.2339, |D|/U = 1.031 -> in between (margin to 'agree': 0.00731)
+primary degree 3 (range A):
+   2^3S_1: D = -0.1954, u_data = 0.119, u_model = 0.111, U = 0.232, |D|/U = 0.842 -> agree ; gap-compatible
+   2^3P_0: D = -0.1805, u_data = 0.18, u_model = 0.123, U = 0.305, |D|/U = 0.593 -> agree ; gap-compatible
+   2^3P_2: D = -0.1882, u_data = 0.169, u_model = 0.085, U = 0.256, |D|/U = 0.734 -> agree ; gap-compatible
+   joint: D = -0.1881, U = 0.264, |D|/U = 0.711 -> agree ; gap-compatible   => plan outcome: O6 (the test cannot tell)
+primary degree 4 (range A):
+   2^3S_1: D = -0.1243, u_data = 0.393, u_model = 0.142, U = 0.537, |D|/U = 0.231 -> agree ; gap-compatible
+   2^3P_0: D = -0.1127, u_data = 0.58, u_model = 0.136, U = 0.718, |D|/U = 0.157 -> agree ; gap-compatible
+   2^3P_2: D = -0.1287, u_data = 0.528, u_model = 0.119, U = 0.649, |D|/U = 0.198 -> agree ; gap-compatible
+   joint: D = -0.1219, U = 0.635, |D|/U = 0.192 -> agree ; gap-compatible   => plan outcome: O6 (the test cannot tell)
+
+the authors' own extrapolation (read from YPP23 Figure 1, rv1c_figure_output.txt), with their error bar as U:
+   2^3S_1: D = -0.158, U = 0.09, |D|/U = 1.76 -> in between ; |D - D*| = 0.0485 (gap-compatible) ; D/D* = 1.44 ; face-value shift of the helium level 32 |D| alpha^7 m = 0.688 MHz +- 0.392
+   2^3P_0: D = -0.14, U = 0.097, |D|/U = 1.44 -> in between ; |D - D*| = 0.0259 (gap-compatible) ; D/D* = 1.23 ; face-value shift of the helium level 32 |D| alpha^7 m = 0.61 MHz +- 0.423
+   2^3P_2: D = -0.145, U = 0.091, |D|/U = 1.59 -> in between ; |D - D*| = 0.0309 (gap-compatible) ; D/D* = 1.27 ; face-value shift of the helium level 32 |D| alpha^7 m = 0.632 MHz +- 0.396
