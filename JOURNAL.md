@@ -467,3 +467,45 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Check (added later in this run): the RV1 review, running at the same time on another model (Fable 5.2), recomputed the certificate with its own integral code. It got exactly the same margin, digit for digit (reviews/RV1/G_wavefunctions/). That is a review, not the planned blind check, so the claim stays derived and R1c stays. R1c is told not to open RV1's scripts, so that it is a third independent code.
 - Next: preflight now picks R1c, which sits right after R1 and before R3; the humans can reorder. Then R3, the W2 competence gate. Claim P-036 (derived).
 - Status: done
+
+## 2026-12-14 19:18 UTC — RV1 Independent review of every result so far, by a different model (review run 4, done)
+- Did: finished the review. A different model (Fable 5.2) read every finished or partial result as a skeptical referee and re-ran the decisive steps with its own code, kept in reviews/RV1/. The report is reviews/RV1/REPORT.md. It has findings ranked by severity, a verdict for each task, a section on what the hunt has missed, and ranked next tasks. Nothing belonging to another task was changed.
+- Found:
+  - **No computed number was found wrong.** Recomputed with separate code:
+    - the 2³S wave function and its operator values;
+    - R1's certificate margin (the identical exact fraction);
+    - the coefficient c₁ for 2³S (−0.482 886, against the project's −0.482 877(9));
+    - the −193/165 term's main part, by two further routes;
+    - the He⁺ column of the published table, including both typos that C0 found.
+
+    A third mechanical pass found all 321 checkable transcribed values in the papers' LaTeX.
+  - **Several conclusions say more than their evidence.** Nine major findings, none critical. The pattern: the project re-evaluates a published formula, gets the published number, and writes "confirmed" or "ruled out". That checks the paper's arithmetic, not whether the formula is complete.
+    - "E_exch is ruled out" is too strong. X1 starts from the paper's own formulas, and its two schemes share their integrands. The half of X1's assignment about E_SE and E_VP was never done.
+    - "c₁ is right" (H2) lacks its scope. H2 and the paper evaluate the same formula, so their agreement cannot show that the formula is complete. H1's variant CR2, which could see a missing logarithm, was dismissed for the wrong reason and stays open. H2 run 6's comparison is circular in β_L.
+    - The all-order comparison (R2, H1) cannot decide anything at the size of the anomaly. Its answer follows the assumed fit form: from −0.35 to +0.07 as the polynomial degree goes from 1 to 6.
+    - H5's partial E_SE is spoiled by noise in one operator (Q₅₇). H3's "reproduces Table 5" is too strong for 2³P.
+  - **What the hunt has missed.** Every check so far asks whether the α⁷ formula is right. None asks whether stopping at α⁷ is good enough. The two largest two-electron terms (−10.6 and +9.9 α⁷m) are one effect: a photon passing between the inner and the outer electron, with its travel time. For n = 2 the expansion of that effect in α converges poorly.
+  - **A lead, not a result.** The reviewer built a simple model of that effect and kept it exact instead of expanding it. Beyond α⁷ it leaves −3.43 α⁷m (−0.47 MHz) for 2³S. The anomaly is −3.5(4) α⁷m. For 2³P it leaves −3.1 to −3.2 (anomaly −3.25 to −3.65). The model has no adjustable number. It also accounts for nearly all of the way the published all-order data for 2³S change with Z. Its central function was computed by two different methods, which agree to better than one part in a million.
+  - **Why it is only a lead.**
+    - It contains one mechanism, with a frozen inner electron.
+    - It moves the 3³D₁ level by −0.10 MHz. The two measurements say −0.008(37) and −0.015(61) MHz: a tension of 2.5σ and 1.4σ.
+    - Its test on the 2³P all-order data is not clean.
+    - Nobody has checked it blind.
+  - **Also untested:** whether the Bethe-logarithm term E_L and the exchange formula use the same photon cutoff in their finite parts. A factor 2 there would be 2.0 α⁷m, in the anomaly's direction. The printed definitions pair correctly; only a recomputation of E_L settles it.
+- Not covered: H4's gauge work (iv); two inputs of H2 (S_HR,₁, Q₂₈,₁) and everything 2³P in H2; an independent 2³P wave function; C4a and C8 beyond spot checks; 87 transcribed values whose papers were not on the reviewer's disk.
+- Process:
+  - Run 3 died on the usage limit with six reviewers in parallel. This run used fewer and committed the report in stages.
+  - The harness refused the report files of two area reviewers (D and E). Each then asked the lead reviewer to write its file for it. The lead declined, as its instructions require. Their findings are in REPORT.md in the lead's words, after the decisive numbers were compared with their output files. Their scripts and outputs are in the repository. The area G reviewer returned its findings as text, and the lead saved them as a file early in the run, as run 1 did for area C. Whether to store the D and E texts the same way is the owner's decision.
+  - Nothing in the papers or files asked the reviewer to act outside the rules.
+- Tests: 431 passed, 6 skipped, none failed. The suite ran in three parts on the two cores, next to the reviewer's own calculations:
+  - test_a1 to test_h2_run7: 227 passed, 6 skipped;
+  - test_h3_operators to test_h4_gauge_operator: 62 passed. This part ran on into the files of the third part (191 passed in all) and was stopped there by its 29-minute limit;
+  - test_h4_other to test_x1_time_orderings: 142 passed.
+
+  tests/test_h4_gauge_operator.py::test_committed_output, which failed on other runners, passed on this one. The smoke and agent-tool tests were run again after the last edits to CLAIMS.md and TASKS.md (19 passed). The reviewer's scripts are not part of the test suite.
+- Next: the owner has already queued the report's first tasks (N2, N3, N5, N1 and N2b; DEVIATIONS.md D-007). Two notes for N3, the blind check of the model:
+  - Its text says the α⁷ form agrees with the exact function at large s. In the model that holds at small s.
+  - The reviewer's outputs lacked three of N3's five points. They are now in reviews/RV1/F_overall/thomson_n3_reference_output.txt, by two methods. The one section N3 may read (FINDINGS.md 3.1) now states its units and that limit. No result changed.
+
+  Further proposals are in REPORT.md section 6: W3 with the two-electron part of E_L reported separately, plus a limit test of the cutoff pairing; H5's second-order sums; a completeness list of the α⁷ terms. Rewording that costs nothing is listed there too. Claims P-037 to P-040 (derived, exploratory).
+- Status: done

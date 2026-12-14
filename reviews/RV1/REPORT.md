@@ -35,8 +35,9 @@ how their findings reached this file.
 5. **A model of that effect, kept exact in α·r₂, gives a remainder beyond α⁷ of −3.43 α⁷m for
    2³S** (−0.47 MHz; with a real wave function and no adjustable number). The anomaly is
    −3.505(384) α⁷m. For 2³P the model gives −3.1 to −3.2 (anomaly −3.25 to −3.65). The same
-   model, with no free number, accounts for the whole Z-dependence of the published all-order
-   two-photon-exchange data for 2³S between Z = 10 and 40.
+   model, with no free number, accounts for the Z-dependence of the published all-order
+   two-photon-exchange data for 2³S between Z = 10 and 40: all of it with the factor 1.1 of
+   section 4.3, and all but 4 to 6% of the change without it.
 6. **The model is a lead, not a result.** It is one mechanism in a frozen-core picture. It has
    one clear tension: it moves the 3³D₁ level by −0.10 MHz, and the data say −0.008(37) MHz.
    Its test for the 2³P states against the all-order data is not clean. It has not been
