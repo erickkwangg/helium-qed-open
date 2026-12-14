@@ -124,3 +124,12 @@ def test_s1_formula_on_random_matrices_and_chi_equation():
         for which in ("hp", "hr"):
             r, _n, o = fc.residual(state, which)
             assert r < mp.mpf(10) ** -35 and abs(o) < mp.mpf(10) ** -35
+
+
+def test_fs_log_compare_committed_output():
+    out = subprocess.run([sys.executable, str(H2 / "fs_log_compare.py")], capture_output=True, text=True,
+                         check=True).stdout
+    assert out == (H2 / "fs_log_compare_output.txt").read_text()
+    fc = _load("fs_log_compare")
+    # the leading-order identity behind run 3's centroid judgment: v02 = 3 v01 at Z -> infinity (to the printed digits)
+    assert abs(fc.LOG_INF_EXACT["02"] - 3 * fc.LOG_INF_EXACT["01"]) < 2e-6

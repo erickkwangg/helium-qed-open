@@ -1,0 +1,9 @@
+H2 run 4: 2^3P_0, 2^3P_2 = our centroid + PRL 104, 070403 (arXiv:1001.5116v2) log terms. Exploratory (D-003).
+  leading order: c0(P_J) = our exact centroid c0 + exact Z -> inf fine-structure log terms
+    P_0: 1.6987354 + +0.0066314 = 1.7053668; YPP23 Table 2 1.705367; difference -1.6e-07 (printed values have 6-7 digits)
+    P_2: 1.6987354 + -0.0033156 = 1.6954198; YPP23 Table 2 1.695420; difference -1.6e-07 (printed values have 6-7 digits)
+  first order: our centroid c1^(7,1) = -0.288632 (c1_71_result.py) + a1 from fits of the PRL table
+    K = 3 terms: P_0: -0.36936 (Table 2 -0.36803(5); diff -0.00133); P_2: -0.25534 (Table 2 -0.25568(5); diff +0.00034)
+    K = 4 terms: P_0: -0.36793 (Table 2 -0.36803(5); diff +0.00010); P_2: -0.25571 (Table 2 -0.25568(5); diff -0.00003)
+    K = 5 terms: P_0: -0.36797 (Table 2 -0.36803(5); diff +0.00006); P_2: -0.25570 (Table 2 -0.25568(5); diff -0.00002)
+    K = 6 terms: P_0: -0.36804 (Table 2 -0.36803(5); diff -0.00001); P_2: -0.25567 (Table 2 -0.25568(5); diff +0.00001)

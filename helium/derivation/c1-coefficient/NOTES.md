@@ -6,7 +6,7 @@ Task H2 in [../../TASKS.md](../../TASKS.md), tag `waived`. **Exploratory** under
 
 - **c₁⁽⁷,¹⁾ for 2³S is complete and agrees with YPP23 Table 2**: −0.482 877 (u = 9.4 × 10⁻⁶; an estimate) against −0.482 89(4), a difference of 1.3 × 10⁻⁵ (section 4d).
 - The last piece, S_HR,₁, uses closed-form one-electron Dalgarno–Lewis functions, so no resolvent is expanded in a basis. The leading value S_HR,₀ is now exact: 169379/46656 (2³S) and 571/192 (2³P centroid). It reproduces Table 2's analytic c₀⁽⁷,¹⁾ to all printed digits in both states, which replaces run 3's extrapolation.
-- 2³P centroid: c₁⁽⁷,¹⁾ = −0.288 632 (u = 4 × 10⁻⁶), complete; the orbit–orbit part of S_HR,₁ is by quadrature. It cannot be compared yet: Table 2 prints 2³P₀ and 2³P₂, so the J-dependent terms are needed (section 6).
+- 2³P centroid: c₁⁽⁷,¹⁾ = −0.288 632 (u = 4 × 10⁻⁶), complete; the orbit–orbit part of S_HR,₁ is by quadrature. Table 2 prints only 2³P₀ and 2³P₂. Adding the published J-dependent log terms (arXiv:1001.5116v2, Table `tab:E7`, 1/Z coefficient by a fit) gives −0.367 9…−0.368 0 and −0.255 67…−0.255 71, against −0.368 03(5) and −0.255 68(5): consistent at about 10⁻⁴, conditional on that published input (section 4d). Computing the J-dependent terms ourselves is next (section 6).
 
 Status after run 3:
 
@@ -240,6 +240,11 @@ Agreement with YPP23 Table 2's −0.482 89(4) (2³S) would need S_HR,₁ = −1.
 - **2³S: c₁⁽⁷,¹⁾ = −0.482 877 (u = 9.4 × 10⁻⁶).** YPP23 Table 2 (S5/S6-checked transcription): **−0.482 89(4)**. Difference +1.3 × 10⁻⁵, 0.3 combined uncertainties: **they agree.** The S_HR,₁ the published value implies is −1.173 18; ours is −1.173 118.
 - **2³P centroid: c₁⁽⁷,¹⁾ = −0.288 632 (u = 4 × 10⁻⁶)**, complete but **not compared**. Table 2 prints 2³P₀ and 2³P₂ only, and at first order in 1/Z the combination (P₀ + 2P₂)/3 = −0.293 13 need not be the centroid, because two-body spin terms enter. So the J-dependent terms (section 6) are needed before any 2³P comparison.
 
+**2³P₀ and 2³P₂, conditional on published J-dependent terms ([fs_log_compare.py](fs_log_compare.py), output [fs_log_compare_output.txt](fs_log_compare_output.txt)).** YPP23 builds its 2³P₀,₂ values as centroid + "the corresponding corrections to the fine structure from Ref. pachucki:10:hefs" (lines 494–499). That reference is arXiv:1001.5116v2. Its Table `tab:E7` lists the ln[(Zα)⁻²] coefficient ℰ⁽⁷⁾_log/Z⁶ for the intervals (0,1) and (0,2) at Z = 2…10, plus the exact Z → ∞ value. This is a hand transcription; a mechanical reading of the LaTeX rows (`--source`) agrees, but no blind checker has re-transcribed it. Levels: E₀ − E_c = (3ν₀₁ + 5ν₀₂)/9 and E₂ − E_c = −(ν₀₂ + 3ν₁₂)/9, taking interval (J, J′) = E(P_J) − E(P_J′) (*judgment* from the caption).
+- Leading order: our exact centroid c₀ plus the exact Z → ∞ values gives 1.705 366 8 (P₀) and 1.695 419 8 (P₂). Table 2 prints 1.705 367 and 1.695 420 (differences −1.6 × 10⁻⁷, rounding). The printed values satisfy ν₀₂ = 3ν₀₁ (0.009 947 against 3 × 0.003 316), which is exactly why run 3's (P₀ + 2P₂)/3 equals the centroid at leading order.
+- First order: our centroid c₁⁽⁷,¹⁾ = −0.288 632 plus a₁, the 1/Z coefficient of a fit of the PRL table (y = a₀ + a₁/Z + … + a_K/Z^K, a₀ fixed to the exact value; an *estimate*). With K = 4, 5, 6: P₀ −0.367 93, −0.367 97, −0.368 04 against Table 2's **−0.368 03(5)**; P₂ −0.255 71, −0.255 70, −0.255 67 against **−0.255 68(5)**. K = 3 is off by 1.3 × 10⁻³ and 3 × 10⁻⁴, so the fit model matters at that level.
+- So **our 2³P centroid is consistent with Table 2's 2³P₀ and 2³P₂ to about 10⁻⁴**, the spread of the fits. This is conditional on the published J-dependent input. It is not an independent check of that input; computing it ourselves from eq. `E7log` is section 6(b).
+
 **What the 2³S agreement means** (*judgment*):
 - (i) It checks together every first-order input of eq:3 from runs 1–4: the transcription of eq:3, the Breit coefficient E₄,₁, Q₅₁ with C4a's rule, Q̃₅₇, the seven pair-function coefficients, Q₂₄, and S_HR,₁. An error in any one would have to be cancelled by another to about 10⁻⁵.
 - (ii) YPP23's c₁⁽⁷,¹⁾, which their text suggests comes from a fit over Z = 2 to 12 (section 1), is confirmed by a direct perturbative calculation for 2³S at the 3 × 10⁻⁵ level.
@@ -302,6 +307,7 @@ Run 3's list, kept for reference (item 1 is done for 2³S):
 | [s_hr_first_order.py](s_hr_first_order.py), [s_hr_first_order_output.txt](s_hr_first_order_output.txt) | Run 4: S_HR,₁ (closed-form parts and ψ₁ from pair_function.py; about 1 minute) |
 | [c1_71_result.py](c1_71_result.py), [c1_71_result_output.txt](c1_71_result_output.txt) | Run 4: c₁⁽⁷,¹⁾ assembled and compared with YPP23 Table 2 (reads the committed outputs) |
 | [oo_t3_3p.py](oo_t3_3p.py), [oo_t3_3p_output.txt](oo_t3_3p_output.txt) | Run 4: orbit–orbit part of S_HR,₁ for 2³P by quadrature, with norm and OO₀ checks (about 1.5 minutes) |
+| [fs_log_compare.py](fs_log_compare.py), [fs_log_compare_output.txt](fs_log_compare_output.txt) | Run 4: 2³P₀, 2³P₂ = our centroid + the published J-dependent log terms (arXiv:1001.5116v2 Table `tab:E7`; `--source main.tex` adds the mechanical reading) |
 | [s1_formula_check.py](s1_formula_check.py), [s1_formula_check_output.txt](s1_formula_check_output.txt) | Run 4: code checks of the S_HR,₁ formula (random matrices) and of χ = R₀Oψ₀ (two-electron equation on the term dicts; about 10 s) |
 | [../../../tests/test_h2_c1.py](../../../tests/test_h2_c1.py), [../../../tests/test_h2_pair_function.py](../../../tests/test_h2_pair_function.py), [../../../tests/test_h2_gradient_lo.py](../../../tests/test_h2_gradient_lo.py), [../../../tests/test_h2_run3.py](../../../tests/test_h2_run3.py), [../../../tests/test_h2_run4.py](../../../tests/test_h2_run4.py) | Tests |
 
