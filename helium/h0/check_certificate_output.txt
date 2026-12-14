@@ -1,0 +1,9 @@
+certificate: /home/runner/work/helium-qed-open/helium-qed-open/helium/h0/certificate.json
+functions: 355
+Z* = 455514113/500000000 = 0.911028226; below 9111/10000: True
+R(Z*)     = -0.414986214464986136685067943473
+-Z*^2/2   = -0.414986214284353538000000000000
+margin    = 1.80632598685068e-10 (exact rational, positive: True)
+exact margin equals the stored one: True
+timings: exact matrices 6.6 s, exact quotient 0.72 s
+CERTIFICATE HOLDS

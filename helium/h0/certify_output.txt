@@ -1,0 +1,7 @@
+basis: 355 functions; exact matrices in 6.6 s
+  Z = 0.911100000000: E = -0.4150692096445183966446, margin 1.76046e-5, Z_low(ψ) = 0.9110282612402979
+  Z = 0.911028261240: E = -0.4149862552100855051504, margin 8.82110e-9, Z_low(ψ) = 0.9110282252633017
+  Z = 0.911028225263: E = -0.4149862136128539971914, margin -7.17385e-14, Z_low(ψ) = 0.9110282252632926
+Z* = 455514113/500000000 (0.911028226); exact margin 1.80632598685e-10; certificate PASSES
+total 44.9 s
+wrote certificate.json and certificate_margin_exact.txt
