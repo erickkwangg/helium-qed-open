@@ -8,7 +8,7 @@ A second project, a proof that the spin-2 AKLT model on the square lattice is ga
 
 | Item | State |
 |---|---|
-| Preregistration | v1.0, registered on OSF Registries 2026-12-14: https://osf.io/fwq37/, DOI 10.17605/OSF.IO/FWQ37 (the DOI resolves once the registration is public) |
+| Preregistration | v1.0, registered on OSF Registries 2026-12-14: https://osf.io/fwq37/, DOI 10.17605/OSF.IO/FWQ37; under embargo until 2027-01-31, when the registration and DOI become public |
 | Helium | Setup phase, worked by an agent that GitHub Actions starts every 4 hours ([Agent runs](#agent-runs)). Progress: [JOURNAL.md](JOURNAL.md); queue: [helium/TASKS.md](helium/TASKS.md) |
 | Expert collaborator | Not yet recruited (required before month-2 spending) |
 | AKLT | Withdrawn |
