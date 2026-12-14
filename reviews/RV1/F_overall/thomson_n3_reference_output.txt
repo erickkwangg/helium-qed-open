@@ -1,0 +1,50 @@
+RV1 area F: reference numbers for the blind check N3 (exploratory, D-004)
+Definitions: see the head of thomson_n3_reference.py.  Every number is an estimate within the model.
+
+constants: alpha = 0.007297352569284 ;  ln k0 = 2.984128555765 ;  ln(k0/2) = 2.290981375206
+           3 C_f/(2 pi) = 0.206344230184 ;  (11/10) ln 2 + gamma - 17/15 = 0.206344230184
+route 2: sum rule S(1) of the spectrum = 0.66666667 (2/3 = 0.66666667)
+
+1. T_ex(s) at the points named in task N3, by two routes; Phi_7(s); remainder Phi = T_ex - Phi_7
+   s        T_ex route 1      (2x panels)      T_ex route 2     rel. diff      Phi_7(s)        Phi(s)
+   0.1        -4.7013677       -4.7013677       -4.7013679     -5.0e-08      0.8157272     -5.5170948
+   0.3        -2.6638075       -2.6638075       -2.6638076     -4.0e-08      5.4175835     -8.0813910
+   1          -1.2203236       -1.2203236       -1.2203235      3.6e-08     10.4607730    -11.6810966
+   3          -0.5136938       -0.5136938       -0.5136938      1.2e-07     15.0626294    -15.5763233
+   10         -0.1738972       -0.1738971       -0.1738971      4.0e-07     20.1058189    -20.2797161
+   largest relative difference between routes and between panel counts: 4.0e-07
+
+1b. Large s: T_ex against the far-zone series of farzone_check.py,
+    F3(s) = -(3 pi^2/16)/s + (3 pi/8)/s^2 - (135 pi/32)/s^4   (no 1/s^3 term; the series is asymptotic)
+   s        T_ex route 1     T_ex route 2          F3(s)        (T_ex[route 2] - F3) s^5
+   10       -0.173897150     -0.173897136     -0.174599469              70.23
+   20       -0.089636951     -0.089636934     -0.089665133              90.24
+   40       -0.045531647     -0.045531624     -0.045532637             103.74
+   80       -0.022948127     -0.022948097     -0.022948131             111.06
+   160      -0.011519981     -0.011519942     -0.011519943             112.38
+   Reading: a wrong 1/s^4 coefficient would make the last column grow in proportion to s; it
+   flattens instead, so the three terms of F3 are confirmed numerically (the 1/s^4 one to
+   about 1%).  Limits: route 1 carries an error of about 1e-7 absolute at large s, from its
+   oscillating tail, so only route 2 is used in the last column; at s = 160 the difference
+   T_ex - F3 is 1e-9, near the accuracy of route 2, so that entry is rough.
+
+2. Which limit: Phi_7 is the small-s form of T_ex (task N3's text says 'large-s'; it is small s)
+   s          T_ex          Phi_7        Phi = T_ex - Phi_7     Phi/sqrt(s)
+   1e-05      -37.849632   -37.764456      -0.085175           -26.9348
+   0.0001     -28.382331   -28.119410      -0.262921           -26.2921
+   0.001      -19.260449   -18.474365      -0.786084           -24.8582
+   0.01       -11.033124    -8.829319      -2.203806           -22.0381
+   (the difference vanishes as s -> 0, like -27.37 sqrt(s); at s = 10 it is -20.3)
+
+3. Helium, Z = 2: averages over hydrogenic outer orbitals of charge 1 (full screening)
+   dE = (4 Z^4/(3 pi^2)) Int u(rho)^2 X(Z^2 alpha rho)/rho d rho, X = Phi_7, T_ex, Phi   [alpha^7 m c^2]
+   orbital   radial nodes    norm        <1/rho>      alpha^7 term     exact (model)    remainder
+   2s           2000   1.0000000000   0.25000000      -0.257680        -3.107206      -2.849527
+   2s           4000   1.0000000000   0.25000000      -0.257680        -3.107206      -2.849527
+   2p           2000   1.0000000000   0.25000000       0.496833        -2.554086      -3.050918
+   2p           4000   1.0000000000   0.25000000       0.496833        -2.554086      -3.050918
+   3d           2000   1.0000000000   0.11111111       1.081427        -0.736255      -1.817682
+   3d           4000   1.0000000000   0.11111111       1.081427        -0.736255      -1.817682
+   largest change of a remainder between the two radial meshes: 8.3e-13
+   thomson_remainder_output.txt (interpolation table, four decimals): remainders -2.8495, -3.0509, -1.8177
+   in MHz (1 alpha^7 m c^2 = 0.1361544 MHz): remainders -0.3880, -0.4154, -0.2475; exact 3d value -0.1002

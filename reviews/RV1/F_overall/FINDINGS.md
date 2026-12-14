@@ -96,6 +96,16 @@ T_ex(s) = ∫₀^∞ W(t) f(st) dt. W is the exact dipole response of the 1s ele
 function from the photon angular integrals. The α⁷ truncation is
 Φ₇(s) = (4π/3)[ln s + ln(k₀/2) + 0.2063]: a logarithm and a constant.
 
+Units and conventions (added after the owner queued the blind check N3; no result changed):
+
+- ρ is in Bohr radii and s = Z²αρ. "α⁷m" stands for α⁷mc², which is α⁵ hartree.
+- k₀ is the 1s Bethe-logarithm energy in units of Z² Ry (ln k₀ = 2.984 13), and
+  0.2063 = (11/10) ln 2 + γ − 17/15.
+- The α expansion is the expansion in small s: Φ₇ is the form of T_ex as s → 0, not at large s.
+- For an outer orbital with radial function u(ρ), ∫u² dρ = 1, the energy is
+  (4Z⁴/(3π²)) ∫ u(ρ)² T_ex(Z²αρ)/ρ dρ in α⁷m, and likewise with Φ₇ or with the remainder
+  T_ex − Φ₇ in place of T_ex.
+
 The lead reviewer of run 4 re-derived the starting formula independently from third-order
 perturbation theory (the three time orderings, the photon normalization and the Thomson angular
 factor) and obtained the same prefactor. That re-derivation is not code; the code checks are in
@@ -134,6 +144,11 @@ factor) and obtained the same prefactor. That re-derivation is not code; the cod
   and the Bethe logarithm 2.9841286. The two codes agree at nine values of s from 0.001 to 4 to
   1.5 × 10⁻⁷ relative or better (at s = 0.0823: −5.1348059 and −5.1348057). What the two routes
   share is the model itself, not a formula or a code path.
+- **Reference numbers for the blind check** (run 4, `thomson_n3_reference.py`). At s = 0.1, 0.3,
+  1, 3 and 10 the two routes agree to 4 × 10⁻⁷ relative. From s = 10 to 160 the second route
+  follows the far-zone series −(3π²/16)/s + (3π/8)/s² − (135π/32)/s⁴, with a remainder that
+  scales as 1/s⁵. That confirms numerically the three far-zone terms quoted above, which until
+  then rested on the moments of f alone.
 
 ### 3.3 The remainder beyond α⁷
 
@@ -346,7 +361,8 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
   Babb and Spruch; Drake). There the retarded potential is used whole, not expanded. Check
   whether its near-zone expansion is known to contain half-integer powers, and what it gives for
   3D states.
-- **N6. X1c**, the blind check of −193/165, at lower priority: C5 and X1 now agree by two routes
+- **X1c**, the blind check of −193/165, at lower priority (REPORT.md proposes an enumeration
+  of the α⁷ terms in its place, N7 there): C5 and X1 now agree by two routes
   on the main part.
 - Lower: further work on H1/R2 fit forms (no power, area C); Feynman-gauge redo (H4's own
   conclusion); Q₆₃ (0.002 α⁷m).
@@ -357,5 +373,9 @@ Its Z → 0 limit is the group's α⁷ constant, T_N.
 `halfpower_by_group.py` (run 1); `thomson_model.py`, `thomson_remainder.py`,
 `thomson_allorder_test.py` (run 3); `thomson_model_output.txt`, `farzone_check.py`,
 `c3_quadosc_artifact.py`, `thomson_group_N.py`, `thomson_real_wavefunction.py`,
-`thomson_crosscheck_euclid.py` (run 4). Sources: arXiv e-prints listed in `../sources.sha256`, plus
-arXiv:2006.05115v1.
+`thomson_crosscheck_euclid.py`, `thomson_n3_reference.py` (run 4). Sources: arXiv e-prints listed
+in `../sources.sha256`, plus arXiv:2006.05115v1.
+
+`thomson_n3_reference_output.txt` holds the reference numbers for the blind check N3 that the
+owner queued after the report: T_ex(s) at s = 0.1, 0.3, 1, 3 and 10 by both routes, Φ₇ and the
+remainder there, the large-s behaviour, and the 2s, 2p and 3d averages for Z = 2 to six decimals.

@@ -274,6 +274,7 @@ quoted as a result about helium.
 | Far zone: the α⁶ term is cancelled, leaving α³/(2πr₂³) | moments −3π²/16, −π/4, 0, 5π/8 |
 | Wave-function input: Q₁, Q₃, Q₅₂ from the same radial weight | 16.592075, 4.648724, 8.125983 (Table 4: 16.592071, 4.648724, 8.125982) |
 | The whole function T(s) by a second route: Euclidean propagator plus an explicit sum over the hydrogen spectrum (`thomson_crosscheck_euclid.py`) | nine values of s from 0.001 to 4 agree to 1.5 × 10⁻⁷ |
+| The same at the five points of the queued blind check N3, s = 0.1 to 10, and the far-zone series at s = 10 to 160 (`thomson_n3_reference.py`) | the two routes agree to 4 × 10⁻⁷; the three far-zone terms are confirmed numerically |
 
 The two routes for T(s) share the model, not a formula or a code path. No blind check has been
 done.
@@ -369,7 +370,10 @@ than at 3 a.u.
 
 ## 6. Proposed next tasks, ranked by the chance of finding the 3.5 α⁷m
 
-No task entry was changed; these are proposals for the owner.
+No task entry was changed; these are proposals for the owner. The labels are those of
+`F_overall/FINDINGS.md` section 5, under which the owner queued N2, N3, N5, N1 and N2b in
+`helium/TASKS.md` on 2026-12-14 (DEVIATIONS.md D-007). An earlier version of this list had the
+labels N3 and N4 the other way round; the content and the ranking are unchanged.
 
 1. **N1. The two-electron retardation energy without the α expansion.** In code: two-photon
    exchange between a bound core electron and an outer electron, with the exact
@@ -385,14 +389,19 @@ No task entry was changed; these are proposals for the owner.
    (E_exch whole, plus the cross terms of E_L between the two electrons, with hydrogenic
    functions). The model says 0.50 to 0.54 for 2³S; polynomial extrapolation of the data says
    0.31 to 0.33. A value near 0.3 refutes the model. A value near 0.5 leaves two readings: the
-   model, or an error of −0.2 in that published constant.
-3. **N3. W3 (our own relativistic Bethe logarithm), with the two-electron part reported
+   model, or an error of −0.2 in that published constant. Its follow-up **N2b**, after N1:
+   subtract N1's parameter-free 1/Z¹ remainder from the all-order data and redo R2's fits,
+   for all three states.
+3. **N4. W3 (our own relativistic Bethe logarithm), with the two-electron part reported
    separately, plus one limit test:** for a 1s core and a distant hydrogenic outer electron the
    finite two-electron part of E_L2 must equal (8Z/(9π)) Q₃ ln(Z²k₀/2), k₀ = 19.77 Ry. This is
    parameter-free and tests the cutoff pairing (section 5, item 2).
-4. **N4. The model's kernel, blind.** A `checker` task that derives T(s) at five values and
+4. **N3. The model's kernel, blind.** A `checker` task that derives T(s) at five values and
    the 2s, 2p, 3d averages from the model statement only. Needed before anything is built on
-   N1; it finds nothing by itself.
+   N1; it finds nothing by itself, but it can refute the model's arithmetic. Reference numbers
+   at the points of the queued task are in `F_overall/thomson_n3_reference_output.txt`. One
+   correction to the queued text: the α⁷ truncation Φ₇ agrees with T_ex at small s, not at
+   large s.
 5. **N5. Literature task** on retardation in two-electron atoms: is the near-zone expansion
    known to contain half-integer powers, and what does the retarded potential give for 3D
    states? Could shorten N1.
