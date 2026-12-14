@@ -224,3 +224,11 @@ def test_review_tasks_are_skipped_by_the_chain():
     nxt = pf.Task("H9", "Next", ["waived"], 1)
     nxt.status = "todo"
     assert [t.id for t in pf.eligible_tasks([review, nxt], False)] == ["H9"]
+
+
+def test_paused_in_progress_task_is_skipped():
+    paused = pf.Task("H2", "Paused", ["waived", "paused"], 0)
+    paused.status = "in progress"
+    nxt = pf.Task("R1", "Next", [], 1)
+    nxt.status = "todo"
+    assert [t.id for t in pf.eligible_tasks([paused, nxt], True)] == ["R1"]

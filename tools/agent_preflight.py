@@ -12,6 +12,8 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
 - Tasks tagged `local` are being worked on a local machine; cloud runs skip them.
 - Tasks tagged `review` run only in the separate review workflow
   (.github/workflows/helium-review.yml); the task chain skips them.
+- Tasks tagged `paused` were set aside by the owner; the chain skips them
+  even when they are `in progress`.
 - An `in progress` task comes before any `todo` task; otherwise file order.
 
 It also stops runs once the API spend logged in runs/log.jsonl reaches a cap
@@ -99,6 +101,7 @@ def eligible_tasks(tasks, preregistered):
         and "needs-spark" not in task.tags
         and "local" not in task.tags
         and "review" not in task.tags
+        and "paused" not in task.tags
         and (preregistered or "setup" in task.tags or "waived" in task.tags)
         and all(prereq in done for prereq in task.prereqs)
     ]
