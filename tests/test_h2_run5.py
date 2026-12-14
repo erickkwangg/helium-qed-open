@@ -154,6 +154,15 @@ def test_e70_lo_exact_contact_terms():
     want_s = 1 - sp.Rational(59, 108) * sp.log(2) + sp.Rational(8, 27) * sp.log(3)
     assert sp.simplify(ex["S"]["Qt52"] - want_s) == 0
     assert ex["P"]["Qt52"] == sp.Rational(11, 12)
+    # independent route: direct numerical integration of the contact density with (ln r + gamma)/r (mpmath)
+    r10 = lambda r: 2 * mp.e ** (-r)  # noqa: E731  (Z = 1 hydrogen radial functions)
+    r20 = lambda r: (1 - r / 2) * mp.e ** (-r / 2) / mp.sqrt(2)  # noqa: E731
+    r21 = lambda r: r * mp.e ** (-r / 2) / mp.sqrt(24)  # noqa: E731
+    g = lambda r: (mp.log(r) + mp.euler) / r  # noqa: E731
+    with mp.workdps(30):
+        num_s = mp.quad(lambda r: r**2 * (r10(0) * r20(r) - r20(0) * r10(r)) ** 2 * g(r) / 2, [0, 1, 5, 20, mp.inf])
+        num_p = mp.quad(lambda r: r**2 * r10(0) ** 2 * r21(r) ** 2 * g(r) / 2, [0, 1, 5, 20, mp.inf])
+        assert abs(num_s - mp.mpf(str(sp.N(want_s, 35)))) < 1e-25 and abs(num_p - mp.mpf(11) / 12) < 1e-25
     coefs = lo.coefficients()
     assert coefs["Qt52"][1] == sp.Rational(44, 45) / PI and coefs["Q25"][1] == sp.Rational(7, 48) / PI
 
