@@ -1318,3 +1318,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then E_Q, E′_A, E_B, E_C, E_D, the recoil rows and the totals.
   - R3c (blind checker) waits for R3.
 - Status: in progress
+
+## 2026-12-15 20:19 UTC — R3 W2 lower orders, the competence gate (addendum)
+- Did: used the minutes left after the entry above to test why the long helium ladder overshoots. Four more bases with the new solver: ladders of 12 and 16 steps, with smaller and bigger sets of functions per step. Convergence data only (preregistered work, estimates).
+- Found:
+  - With the smaller sets, the sum rule D goes from 2 × 10⁻⁴ too low (12 steps) to 4 × 10⁻⁵ too high (16) to 4 × 10⁻⁴ too high (20). Too low is plain truncation; too high is the overshoot.
+  - With the bigger sets at 16 steps it is back below, by 1 × 10⁻⁵, the size of plain truncation. **So bigger sets per step cure the overshoot**, and the sets must grow with the ladder.
+  - The sets themselves are not converged: at 12 steps the bigger set moves ln k₀ by 5 × 10⁻⁴.
+  - No helium value is claimed. The table is in `helium/w2/NOTES.md` section 6; claim P-072 and the R3 notes in TASKS.md say the same.
+- Tests: `tests/test_w2_r3.py` (10 tests) passes after the change to the convergence file. No solver code changed since the fast set ran.
+- Next: as in the entry above, starting from this table.
+- Status: in progress
