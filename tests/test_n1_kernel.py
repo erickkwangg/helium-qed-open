@@ -71,3 +71,26 @@ def test_one_point_recomputed():
     assert abs(Tt - float(d["T_total"])) < 1e-12
     assert abs(TT - float(d["T_RV1_mechanism"])) < 1e-12
     assert abs(TT + 2.6638074578439306) < 1e-12        # N3's blind value (results.json)
+
+
+def test_grid_consistent_with_part2_and_n3():
+    """Part 3: the grid (same code path) agrees with part 2's table and with N3's blind value at s = 1."""
+    g = {r["k"]: r for r in json.load(open(os.path.join(N1, "n1_tgrid.json")))["grid"]}
+    assert sorted(g) == list(range(-32, 9))
+    t = json.load(open(os.path.join(N1, "n1_kernel_numerics.json")))["T_table"]
+    for k, key in ((-24, "0.001"), (-16, "0.01"), (8, "10.0")):
+        assert abs(float(g[k]["T_total"]) - float(t[key]["T_total"])) < 1e-11
+        assert abs(float(g[k]["T_RV1_mechanism"]) - float(t[key]["T_RV1_mechanism"])) < 1e-11
+    assert abs(float(g[0]["T_RV1_mechanism"]) + 1.2203235532461700) < 1e-12    # N3 results.json, s = 1
+    for r in g.values():
+        assert abs(float(r["T_total"]) - float(r["Phi7_total"]) - float(r["remainder_total"])) < 1e-12
+
+
+def test_averages_committed():
+    """Part 4: hydrogenic averages reproduce RV2's table; the project's 2^3S weight reproduces its own Q3."""
+    a = json.load(open(os.path.join(N1, "n1_averages.json")))
+    assert abs(float(a["3d"]["beyond_alpha6"]) + 0.8661) < 2e-3
+    assert abs(float(a["3d"]["remainder_beyond_alpha7"]) + 1.9387) < 2e-3
+    for key, v in a.items():
+        if key.startswith("2^3"):
+            assert abs(float(v["Q3_quad"]) / float(v["Q3_exact"]) - 1) < 1e-10

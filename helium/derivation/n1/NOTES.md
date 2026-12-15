@@ -72,7 +72,7 @@ T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = 
 | 10 | −0.224 614 507 | −0.224 614 693 | −0.173 897 137 | −0.050 717 |
 
 - Against **N3's blind code** (its results.json, 20 digits) for RV1's mechanism at seven values of s: largest relative difference **2 × 10⁻¹⁵** (the printing limit of stored values). Two independent codes, two formalisms (N3: velocity form; here: length form minus the SS term).
-- Against **RV2** (real frequency, oscillator strengths, oscillatory I(x)): largest relative difference **1.1 × 10⁻⁶**, growing with s from 10⁻¹⁰ at s = 0.001. It is in RV2's numbers: mine agree with N3's to 10⁻¹⁵ at the same s. RV2 stated 2 × 10⁻⁷ between its own two routes; its third-to-sixth digits at s ≥ 3 are therefore slightly worse than stated. This changes none of RV2's conclusions (its orbital averages are good to 2 × 10⁻⁴ by its own statement).
+- Against **RV2** (real frequency, oscillator strengths, oscillatory I(x)): largest relative difference **1.1 × 10⁻⁶**, growing with s from 10⁻¹⁰ at s = 0.001. It is in RV2's numbers: mine agree with N3's to 10⁻¹⁵ at the same s. RV2 stated 2 × 10⁻⁷ between its own two routes, so its tabulated T at s ≥ 3 is good to about 10⁻⁶ rather than 2 × 10⁻⁷. This changes none of RV2's conclusions (its orbital averages are good to 2 × 10⁻⁴ by its own statement).
 - The Coulomb–transverse exchange is 11–23% of the total beyond α⁶, with the same sign at every s (11% at s = 0.001, 14% at s = 0.08, 23% at s = 10). It adds to RV1's mechanism; it does not cancel it.
 - **Orbital averages by class, from RV2's table (arithmetic on RV2 REPORT 2.3 and 2.6, not recomputed here).** Since SS has nothing beyond its own α⁵ term, RV2's "complete − model" is exactly the Coulomb–transverse exchange (beyond its own α⁶ term, or beyond its own α⁷ term), in α⁷m, Z = 2 core, hydrogenic outer orbital of charge 1:
 
@@ -87,7 +87,7 @@ T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = 
 
 ## 5. What this means (*judgment*)
 
-- The function RV2 transcribed is now derived from QED diagrams in code, by a route that shares nothing with the literature's (time-ordered Coulomb-gauge perturbation theory, then Wick rotation, against dispersion theory and Babb–Spruch's diagrams). The literature potential, RV1's model and N3's check are all special cases of one formula, `E = −(1/2π)∫dξ α_A α_B Tr[G² − G_L²]` with α_B = 1/ξ².
+- The function RV2 transcribed is now derived from QED diagrams in code. The route is of the same kind as Babb and Spruch's (Coulomb-gauge time-ordered diagrams; N5 found AFS used dispersion theory), but the code is my own and their paper is not open, so I could not compare step by step. The literature potential, RV1's model and N3's check are all special cases of one formula, `E = −(1/2π)∫dξ α_A α_B Tr[G² − G_L²]` with α_B = 1/ξ².
 - Nothing in the derivation is specific to large distances except the two physical assumptions: a dipole core and a static outer electron that does not overlap the core. That is the frozen-core long-range picture. For 3D (ρ = 4–13 a.u.) it is good to a few per cent (RV2 section 2.7, and Y20's α⁶ numbers). For n = 2, where half of the 2³S remainder comes from r₂ < 4 a.u. (RV2 2.6), it is not derived, and the next run must say what replaces it there.
 
 ## 6. Where to resume (next run)

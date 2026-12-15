@@ -1,0 +1,104 @@
+{
+ "3d": {
+  "beyond_alpha6": "-0.86602157",
+  "alpha7_term": "1.0726236",
+  "remainder_beyond_alpha7": "-1.9386451",
+  "interp_4pt_minus_6pt": "-2.1e-6"
+ },
+ "2p": {
+  "beyond_alpha6": "-2.9647541",
+  "alpha7_term": "0.28338846",
+  "remainder_beyond_alpha7": "-3.2481425",
+  "interp_4pt_minus_6pt": "-3.3e-6"
+ },
+ "2s": {
+  "beyond_alpha6": "-3.5805389",
+  "alpha7_term": "-0.5465751",
+  "remainder_beyond_alpha7": "-3.0339638",
+  "interp_4pt_minus_6pt": "-2.8e-6"
+ },
+ "2^3S_omega6": {
+  "N": 118,
+  "Q3_quad": "4.64871759873",
+  "Q3_exact": "4.64871759873",
+  "beyond_alpha6": "-3.564066725",
+  "alpha7_term": "0.08240812415",
+  "remainder_beyond_alpha7": "-3.646474849",
+  "remainder_4pt": "-3.646478517",
+  "remainder_regions_lt2_2to4_gt4": [
+   "-0.40534085",
+   "-1.7924954",
+   "-1.4486386"
+  ]
+ },
+ "2^3S_omega8": {
+  "N": 235,
+  "Q3_quad": "4.64872638512",
+  "Q3_exact": "4.64872638512",
+  "beyond_alpha6": "-3.564062057",
+  "alpha7_term": "0.08242575536",
+  "remainder_beyond_alpha7": "-3.646487812",
+  "remainder_4pt": "-3.64649148",
+  "remainder_regions_lt2_2to4_gt4": [
+   "-0.40535029",
+   "-1.7925186",
+   "-1.4486189"
+  ]
+ },
+ "2^3S_omega10": {
+  "N": 411,
+  "Q3_quad": "4.64872435902",
+  "Q3_exact": "4.64872435902",
+  "beyond_alpha6": "-3.564060128",
+  "alpha7_term": "0.08242639092",
+  "remainder_beyond_alpha7": "-3.646486519",
+  "remainder_4pt": "-3.646490187",
+  "remainder_regions_lt2_2to4_gt4": [
+   "-0.40534981",
+   "-1.7925175",
+   "-1.4486192"
+  ]
+ },
+ "2^3P_omega6": {
+  "N": 168,
+  "Q3_quad": "4.34984652867",
+  "Q3_exact": "4.34984652867",
+  "beyond_alpha6": "-3.380999662",
+  "alpha7_term": "0.02158849015",
+  "remainder_beyond_alpha7": "-3.402588152",
+  "remainder_4pt": "-3.402591539",
+  "remainder_regions_lt2_2to4_gt4": [
+   "-0.47514477",
+   "-1.4530029",
+   "-1.4744405"
+  ]
+ },
+ "2^3P_omega8": {
+  "N": 330,
+  "Q3_quad": "4.34977911101",
+  "Q3_exact": "4.34977911101",
+  "beyond_alpha6": "-3.380908703",
+  "alpha7_term": "0.02164695012",
+  "remainder_beyond_alpha7": "-3.402555653",
+  "remainder_4pt": "-3.40255904",
+  "remainder_regions_lt2_2to4_gt4": [
+   "-0.47511764",
+   "-1.4530071",
+   "-1.4744309"
+  ]
+ },
+ "2^3P_omega10": {
+  "N": 572,
+  "Q3_quad": "4.34976807908",
+  "Q3_exact": "4.34976807908",
+  "beyond_alpha6": "-3.380894548",
+  "alpha7_term": "0.02165548722",
+  "remainder_beyond_alpha7": "-3.402550035",
+  "remainder_4pt": "-3.402553422",
+  "remainder_regions_lt2_2to4_gt4": [
+   "-0.47511293",
+   "-1.4530077",
+   "-1.4744294"
+  ]
+ }
+}

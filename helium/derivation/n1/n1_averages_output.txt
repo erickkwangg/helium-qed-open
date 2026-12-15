@@ -1,0 +1,29 @@
+N1 part 4: averages over outer-electron weights (estimates; first pass)
+==========================================================================================
+grid: 41 points, s = 0.0001 ... 10.0, step ln 10/8
+
+  3d (hydrogenic, charge 1): beyond alpha^6 -0.8660216, alpha^7 term 1.072624, remainder -1.938645  [RV2: -0.8661, 1.0726, -1.9387];  4-pt - 6-pt interpolation: -2.1e-6
+  2p (hydrogenic, charge 1): beyond alpha^6 -2.964754, alpha^7 term 0.2833885, remainder -3.248143  [RV2: -2.965, 0.283, -3.248];  4-pt - 6-pt interpolation: -3.3e-6
+  2s (hydrogenic, charge 1): beyond alpha^6 -3.580539, alpha^7 term -0.5465751, remainder -3.033964  [RV2: -3.58, -0.547, -3.034];  4-pt - 6-pt interpolation: -2.8e-6
+  3d in MHz: beyond alpha^6 -0.11791
+
+Project wave functions: E = (2Z/(3 pi^2)) * 8 Int r D(r) F(Z^2 alpha r) dr / s,  D = g^2 (S) or r^2 g^2/3 (P)
+  2^3S, Omega = 6 (N = 118, E = -2.17522937258, Q3 = 4.648717599 [exact 4.648717599]; 18 s):
+      beyond alpha^6 -3.564067, alpha^7 term 0.08240812, remainder beyond alpha^7 -3.646475 (4-pt interpolation: -3.646479)
+      remainder by region of r2: < 2 a.u. -0.40534, 2-4 a.u. -1.7925, > 4 a.u. -1.4486
+  2^3S, Omega = 8 (N = 235, E = -2.17522937823, Q3 = 4.648726385 [exact 4.648726385]; 26 s):
+      beyond alpha^6 -3.564062, alpha^7 term 0.08242576, remainder beyond alpha^7 -3.646488 (4-pt interpolation: -3.646491)
+      remainder by region of r2: < 2 a.u. -0.40535, 2-4 a.u. -1.7925, > 4 a.u. -1.4486
+  2^3S, Omega = 10 (N = 411, E = -2.17522937824, Q3 = 4.648724359 [exact 4.648724359]; 45 s):
+      beyond alpha^6 -3.56406, alpha^7 term 0.08242639, remainder beyond alpha^7 -3.646487 (4-pt interpolation: -3.64649)
+      remainder by region of r2: < 2 a.u. -0.40535, 2-4 a.u. -1.7925, > 4 a.u. -1.4486
+  2^3P, Omega = 6 (N = 168, E = -2.13316418358, Q3 = 4.349846529 [exact 4.349846529]; 23 s):
+      beyond alpha^6 -3.381, alpha^7 term 0.02158849, remainder beyond alpha^7 -3.402588 (4-pt interpolation: -3.402592)
+      remainder by region of r2: < 2 a.u. -0.47514, 2-4 a.u. -1.453, > 4 a.u. -1.4744
+  2^3P, Omega = 8 (N = 330, E = -2.13316419051, Q3 = 4.349779111 [exact 4.349779111]; 51 s):
+      beyond alpha^6 -3.380909, alpha^7 term 0.02164695, remainder beyond alpha^7 -3.402556 (4-pt interpolation: -3.402559)
+      remainder by region of r2: < 2 a.u. -0.47512, 2-4 a.u. -1.453, > 4 a.u. -1.4744
+  2^3P, Omega = 10 (N = 572, E = -2.13316419076, Q3 = 4.349768079 [exact 4.349768079]; 129 s):
+      beyond alpha^6 -3.380895, alpha^7 term 0.02165549, remainder beyond alpha^7 -3.40255 (4-pt interpolation: -3.402553)
+      remainder by region of r2: < 2 a.u. -0.47511, 2-4 a.u. -1.453, > 4 a.u. -1.4744
+runtime 328 s
