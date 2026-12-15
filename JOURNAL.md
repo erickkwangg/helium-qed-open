@@ -1263,3 +1263,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - For the owner: a blind checker of P-067(b), and the J-dependent α⁷ logarithms per part for the 2³P test (NOTES.md section 5).
   - The next eligible task is R3 (`tools/agent_preflight.py`).
 - Status: done
+
+## 2026-12-15 19:36 UTC — RV4 The photon-recoil shift of LU16's intermodulated-fluorescence line
+- Did: second run of this review (reviewer, claude-fable-5-2; exploratory, D-011). The first run (49490291071) had derived the signal and modelled LU16's procedure, then stopped at a usage limit before its report. This run:
+  - re-checked the first run's decisive steps with new code: rate equations on a velocity grid, and the whole density matrix on a ladder of momentum states from a generic master equation (also for beams polarized at right angles);
+  - recomputed the finite-power tables at half the recoil scaling, and added collision choices the first run had left out;
+  - had the collision data re-transcribed blind, and the recoil treatment of every other one-photon input read from its source (two subagents; I re-read the quotes I rely on);
+  - wrote `reviews/RV4/REPORT.md`, tests, claims P-068 to P-070.
+- Found (estimates unless marked exact):
+  - **The line is three unresolved Lorentzians** (exact): a hole in the lower level at ν₀ + δ, a peak in the upper level at ν₀ − δ, and atoms that fell back, at ν₀. δ is the recoil frequency, 144.3 kHz. The hole wins because 2³P₀ lives seven times longer than 3³D₁, so the measured centre is above the true frequency. Three codes agree on this; the two numerical ones agree to 16 digits at strong light.
+  - **LU16's printed frequency is too high by 177 ± 29 kHz** under its own procedure (range 149 to 206; central model 170). Corrected: 510 059 755.175(40) MHz. The ± is the spread over model choices, mostly how the collisions divide between the two levels. For any split it is between 120 and 210 kHz.
+  - **The 3D conflict goes away.** The 3¹D₂–3³D₁ interval's conflict falls from +0.142(31) MHz to −0.036(42): from 3.7σ to 0.7σ, with the theory's own 0.023 counted. The three measurements then agree on a common shift of +0.095(12) MHz (χ² 22.3 → 2.8): 3.6σ from published theory, within 1σ of the lead's +0.100 and +0.118.
+  - **Verdict (my reading; the owner judges).** The 3D data no longer contradict the lead. With the C25 anchor they support it. The support is narrow:
+    - 86% of the weight is HU18 alone; without it the shift is +0.091(33), 2.3σ from zero;
+    - with the CL21 + RE18 anchor every value is 0.058 MHz lower and the data decide nothing;
+    - the one theory-free test, (LU16 + H24) − DO97, prefers a smaller correction (62 ± 63 kHz), 1.7σ below mine.
+  - **Other lines.** No other input is a one-photon saturation line without a recoil correction. H24, C25, CL21 and RE18 subtract one recoil; the Florence line applies a modelled recoil shift; DO97, HU18 and WW25 are two-photon lines.
+  - **Wrong or too tight in the first run** (same model as me): the finite-power factor (1.006–1.031, now 1.006–1.058); the explanation of a 2% residual in one check (it is a too-coarse velocity sum, harmless here); "one collision rate per level, adding up" treated as measured; a withdrawn preprint used without saying so. Net change: 174 ± 18 → 177 ± 29 kHz.
+  - Caught in my own work: my master-equation check first disagreed with the formula by 11%. The cause was my velocity average, too coarse for the long-lived level; with a fine average it agrees to 1.5 × 10⁻⁴. The same effect explains the first run's 2% residual.
+  - Limits: LU16 is not open; all I know of it is the owner's reading and the open precursor paper. LU16's polarizations (parallel in the precursor; crossed would give about 288 kHz), powers and fit weights are not known. One collision number comes from a preprint its authors withdrew. Hall, Bordé and Uehara 1976 was not read. Both runs are the same model: a specialist should read REPORT sections 1 and 2.
+  - Nothing in the papers or files asked me to act outside the rules.
+- Tests: `tests/test_rv4_review.py` (16 tests, 10 s) and `tests/test_rv4_review_slow.py` (8 tests, 7 min) pass in full. The fast set (`python -m pytest -m "not slow"`) on the final code: 425 passed, 6 skipped, none failed (5 min). `tests/test_agent_tools.py` passes after the TASKS.md edit. This run's instructions did not report CI's latest result, so I had nothing to fix first.
+- Next: for the owner: (1) read from LU16 the other ⁴He line frequencies, if any; the model predicts different displacements per line, which the known 2³P intervals would test; (2) decide whether the corrected 3D comparison counts for or against the lead, given HU18's weight and the anchor; (3) an expert read of REPORT sections 1 and 2. Proposed measurements are in REPORT section 6.
+- Status: done
