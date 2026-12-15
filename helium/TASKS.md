@@ -406,7 +406,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - Proposed follow-ups (owner's decision; no entry added): compute the two 0.03 budget entries (the outer electron's motion at high excitations; relativistic corrections to the core response), which now dominate the model uncertainty; evaluate the three other terms of δH_A with the real wave functions.
 
 ### N6c — Blind check of the overlap-region results for the retardation energy `waived` `checker`
-- Status: in progress (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; run 2, 2026-12-15, GitHub Actions, claude-opus-5-5, not blind: step 2 done and compared, step 3's hydrogenic test and step 4's class T done and compared; the two-electron D₃ and δH_A by distance open)
+- Status: in progress (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; run 2, 2026-12-15, GitHub Actions, claude-opus-5-5, not blind: step 2 done and compared, step 3's hydrogenic test and step 4 (class T and the first term of δH_A by distance) done and compared; the two-electron D₃ open)
 - Prerequisites: N6
 - Notes: added by N6's lead, as N6's Done-when requires. Run 3 outlined it, but the outline was lost when that run stopped at the Fable usage limit; run 4 wrote it out from the outline in run 3's transcript. Exploratory (D-010). May span several runs; leave precise notes at the end of each. N6's runs 1 to 3 were claude-fable-5-2; run 4 (claude-opus-5-5) added only the sum-rule derivation, which this task does not need to recheck.
   - Blind: do not read `helium/derivation/n6/` (code, outputs, NOTES.md), `tests/test_n6_*.py`, the transcripts of N6's runs in `runs/transcripts/`, N6's entry above beyond this task, or N6's journal entries.
@@ -467,6 +467,11 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - (a) the two-electron D₃ for 2³S and 2³P, after deriving in code which sum rule applies;
     - (b) the first term of δH_A by distance, and PYP21 Table 4 read by the checker for Q9, Q19, Q20, Q23;
     - (c) the "Checked by" cells of P-065 and P-066.
+  - Run 2, addendum (NOTES.md section 8f): with time left, the first term of δH_A by distance, with the same quadrature.
+    - Whole term +0.031 378 (2³S) and +0.018 200 (2³P) α⁴ hartree. Q19, Q20, Q9 follow from its pieces.
+    - Over the model: 0.697 → 0.9955 (2³S) and −0.195 → 0.9964 (2³P) from R = 1 to 10 a.u.
+    - Comparison with P-066(b) and P-065(g): 28 of 28 rows agree.
+    - So item (b) is done except for reading PYP21 Table 4 myself. Left: (a), the two-electron D₃.
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo

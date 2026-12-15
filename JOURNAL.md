@@ -1200,3 +1200,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: the fast set (`python -m pytest -m "not slow"`), run once mid-run, after the quadrupole files: 390 passed, 6 skipped, none failed (5 min). My five N6c test files (20 tests, four of them new this run) pass after the last change, together with `tests/test_smoke.py` and `tests/test_agent_tools.py` (40 passed). CI's last full run (d951ca4) was cancelled, not failed, so there was nothing to fix first.
 - Next: N6c run 3: the two-electron low-excitation correction, deriving first which sum rule applies; then the first term of the retardation operator by distance, with PYP21 Table 4 read myself. Then the claim cells of P-065 and P-066. Proposal for the owner: since this run was not blind, a fresh checker that has not seen N6's notes would be needed before any N6 claim can be `reproduced`. The setup phase is not complete.
 - Status: in progress
+
+## 2026-12-15 18:08 UTC — N6c Blind check of the overlap-region results for the retardation energy (run 2, addendum)
+- Did: with time left after the entry above, I evaluated the first term of the published retardation operator (label `69`) by distance, with this run's own quadrature (`n6c_alpha6_A.py`). I committed the numbers, then compared them with P-066 and P-065(g) (`n6c_compare_A.py`). Not blind, as above.
+- Found (estimates):
+  - **28 of 28 items agree.** The whole term is +0.031 378 (2³S) and +0.018 200 (2³P) α⁴ hartree.
+  - Its pieces give the tabulated Q19, Q20 and Q9 as P-066 quotes them, to 5 × 10⁻⁸.
+  - Against N1's simple model, the term is 0.697 of it at 1 a.u. and 0.9955 at 10 a.u. (2³S), and −0.195 and 0.9964 (2³P). So the large-distance part matches N1's potential for this diagram class too.
+  - Still nothing contradicts N6's result or its budget.
+- Tests: `tests/test_n6c_alpha6_T.py` (now 3 tests) passes. At the end all five N6c test files (21 tests) and `tests/test_smoke.py` and `tests/test_agent_tools.py` were run again: 41 passed.
+- Next: N6c run 3: the two-electron low-excitation correction (step 3), and PYP21 Table 4 read by the checker. Then the claim cells. The setup phase is not complete.
+- Status: in progress

@@ -170,6 +170,20 @@ Tests: `tests/test_n6c_kernel.py`, and from run 2 `tests/test_n6c_quadrupole.py`
   - The ratio at R = 1: mine 1.093 47, printed 1.094, which is 3 × 10⁻⁵ below the rounding edge.
   - Neither matters for the result.
 
+### 8f. Addendum: the first term of δH_A by distance (`n6c_alpha6_A.py`, `n6c_compare_A.py`)
+
+- Same rule as `n6c_alpha6_T.py`; the operator is multiplicative, so only |Ψ|² is needed. Pieces (α⁴ hartree, Ω = 8):
+  - 2³S: nuclear×pair +0.038 203 (nearer) and +0.016 432 (farther), nuclear×nuclear −0.013 541, pair×pair −0.009 715; whole **+0.031 378**.
+  - 2³P: +0.053 226, +0.022 147, −0.045 191, −0.011 982; whole **+0.018 200**.
+  - Ω 8 → 10 changes ≤ 4 × 10⁻⁷.
+- The pieces give Q19, Q20, Q9 = 0.054 634 9, 0.027 082 4, 0.038 861 5 (2³S) and 0.075 372 7, 0.090 381 0, 0.047 927 1 (2³P). I have not read PYP21's table myself.
+- Whole term over the model W(R)/(24ZR²) at R = 1, 1.5, 2, 3, 4, 6, 10 a.u.:
+  - 2³S 0.6970, 0.8767, 0.9472, 0.9782, 0.9820, 0.9883, 0.9955;
+  - 2³P −0.1954, 0.2372, 0.5621, 0.8599, 0.9489, 0.9872, 0.9964.
+  - **The large-distance part matches N1's class-CT term.**
+- Comparison with P-066(b) and P-065(g): 28 of 28 rows agree.
+- So section 9's item 2 is done, apart from reading PYP21 Table 4 myself.
+
 ## 9. Open (for the next run), replacing section 6 items 1–3 and 5
 
 1. **Step 3, two-electron D₃** for 2³S and 2³P. First derive in code which sum rule the two-electron atom needs. P-065(b) uses each electron's own dipole: Σ_a⟨|∇_aV|²⟩, which brings in the e–e force terms 2⟨r₁₂⁻⁴⟩ − 4Z⟨r̂₁·r̂₁₂/(r₁²r₁₂²)⟩; the total dipole would cancel them.
