@@ -499,3 +499,23 @@ def test_run4_family_steps():
     # so run 3's number 4.364 036 81 (reference point minus a borrowed offset) was not converged: the
     # larger S state alone moves the reference point by more than 100 times its distance from K19's value
     assert abs(s[K]) > 100 * mpmath.mpf("1e-8")
+
+
+def test_spectator_function_of_the_s_state():
+    """NOTES.md 10d: the spectator powers b <= B of a rung miss a fraction eps(B) of g0(r) = psi(0, r, r),
+    which falls by about 100 per power; the stored table regenerates (Omega_S = 8 row recomputed here)."""
+    import spectator_function as sf
+
+    rows, text = sf.table(omegas=(8,), prec=256)
+    stored = (W2 / "spectator_function_output.txt").read_text().splitlines()
+    assert text.splitlines() == stored[:5]
+    eps = rows[8]["eps"]
+    assert rows[8]["degree"] == 8 and len(eps) == 9
+    assert all(a > 30 * b > 0 for a, b in zip(eps[:7], eps[1:8]))  # falls fast and stays positive
+    assert abs(eps[3] / mpmath.mpf("1.35e-6") - 1) < 0.01 and abs(eps[4] / mpmath.mpf("1.25e-8") - 1) < 0.01
+    assert abs(eps[8]) < mpmath.mpf(10) ** -60                     # b <= Omega_S holds g0 exactly
+    # a function outside the span is seen as such, and one inside gives zero (the least-squares code)
+    mpmath.mp.dps = 100
+    inside = {(2, Fraction(4, 5)): mpmath.mpf(3), (0, Fraction(4)): mpmath.mpf(-1)}
+    assert abs(sf.missing_fraction(inside, 2)) < mpmath.mpf(10) ** -60
+    assert sf.missing_fraction(inside, 1) > mpmath.mpf("1e-3")

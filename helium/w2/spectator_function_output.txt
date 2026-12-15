@@ -1,0 +1,7 @@
+Helium 2^3S: the part of the spectator function g0(r) = psi(0, r, r) that the spectator powers
+r^b exp(-beta r), b <= B, beta = 4/5, 5/2, 4, of a rung cannot hold (estimates; a diagnostic of
+the basis, NOT a result). eps(B) is the missing fraction of || g0 ||^2 = <delta^3(r1)> (unnormalized).
+Omega_S  degree of g0   B = 0       B = 1       B = 2       B = 3       B = 4       B = 5       B = 6       B = 7       B = 8     
+      8             8   0.308       0.00795     0.000123    1.35e-6     1.25e-8     1.07e-10    6.05e-13    5.48e-16    0         
+     12            12   0.308       0.00795     0.000123    1.35e-6     1.27e-8     1.05e-10    7.99e-13    5.75e-15    4.26e-17  
+         B = 9 ... 12:   3.33e-19  1.28e-21  7.14e-25  0
