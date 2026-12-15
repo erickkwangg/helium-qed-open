@@ -240,6 +240,10 @@ lists none for n = 3). The 3³D fine-structure intervals cannot test a spin-inde
 LU16's abstract names one absolute ⁴He frequency, 2³P₀–3³D₁, and three ³He hyperfine
 components. The paper itself I could not read.
 
+One D-level measurement outside a gas cell exists: 2³P₂–5³D_J in ultracold helium
+(arXiv:2006.06146v2, tab:results). Its uncertainty is 7 MHz, set by a wavemeter. The
+potential's shift at 5d is −29 kHz (section 2.6), so it tests nothing here.
+
 ### 1.9 Differences from A1 and RV1, explained
 
 | Statement | Where | Finding |
@@ -486,9 +490,9 @@ Added after the rest of the report. Code: `rv2_n10_check.py` (estimates).
   tested against published numbers where 3d sits, to about 1 part in 1000.
 - What it does not show: that the potential is right physics for helium. Not blind and not a
   second transcription: I read the two papers and compared.
-- **What it means for 3D.** Published n = 10 theory (Drake 1989; Drake and Yan 1992) includes
-  ΔV″_ret as a whole. Published 3D theory (Y20) has its first term, the α⁶ term, and nothing
-  beyond. At n = 10 the rest cancels 16% to 45% of that first term. For 3d the same potential
+- **What it means for 3D.** Published n = 10 theory includes ΔV″_ret as a whole (Drake and
+  Yan 1992, Table XXIII; Drake 1989 left it out and gave its size). Published 3D theory (Y20)
+  has its first term, the α⁶ term, and nothing beyond. At n = 10 the rest cancels 16% to 45% of that first term. For 3d the same potential
   gives +0.369 MHz for the α⁶ term and −0.118 MHz for the rest: 32% cancelled. So the shift
   under test is not a new effect. It is the standard Casimir–Polder correction of the Rydberg
   literature, applied at n = 3. Y20 does not include it. Neither do the older 3D values of
@@ -578,6 +582,9 @@ it. It does not favour the published 3D theory either: the singlet route exclude
   humans may want to say so in any write-up.
 - Reading LU16 in the original: pressure range, number of cells, power extrapolation, and
   whether the 28 kHz includes the extrapolation model.
+- A pointer: the authors of arXiv:2006.06146v2 (ultracold helium, no discharge) write that
+  their method could be turned to the 2³P–3D intervals, and that a comb reference would bring
+  kHz accuracy. That is the kind of measurement that would decide between LU16 and HU18.
 - On the theory side: an independent value of the potential's energy for real 3D wave
   functions (N1), and N5's reading of the original papers. Neither can change the size by the
   100% that the triplet route needs (section 2.7).

@@ -290,6 +290,8 @@ chk("With the 2021\n   measurement of the singlet ionization energy instead, the
 chk("With the 2021\n   measurement of the singlet ionization energy instead, the two numbers are 0.7σ and 2.3σ", 2.3, s2["nsig_complete"], 0.05)
 chk("4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value)", 4.0, -s1["nsig_published"], 0.05)
 
+chk("potential's shift at 5d is −29 kHz (section 2.6)", -29, H["5d"]["complete_beyond_alpha6"] * A7M * 1e3, 0.5)
+
 bad = [r for r in rows if not (r[4] and r[5])]
 lines = [f"RV2: {len(rows)} numbers quoted in REPORT.md checked against the output files; {len(bad)} problem(s)"]
 for text, quoted_v, comp, tol, found, ok in rows:

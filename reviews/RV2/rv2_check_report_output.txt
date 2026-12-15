@@ -1,4 +1,4 @@
-RV2: 273 numbers quoted in REPORT.md checked against the output files; 0 problem(s)
+RV2: 274 numbers quoted in REPORT.md checked against the output files; 0 problem(s)
   ok    quoted      -0.0152  computed        -0.0152  tol 5e-05   in: | **−0.0152** | 0.0608 |
   ok    quoted       0.0608  computed    0.060835845  tol 5e-05   in: | **−0.0152** | 0.0608 |
   ok    quoted       0.0473  computed        0.04725  tol 5e-05   in: | **+0.0473** | 0.0367 |
@@ -272,3 +272,4 @@ RV2: 273 numbers quoted in REPORT.md checked against the output files; 0 problem
   ok    quoted          0.7  computed     0.68491749  tol 5e-02   in: With the 2021
   ok    quoted          2.3  computed       2.306313  tol 5e-02   in: With the 2021
   ok    quoted            4  computed      4.0131819  tol 5e-02   in: 4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value)
+  ok    quoted          -29  computed     -28.590896  tol 5e-01   in: potential's shift at 5d is −29 kHz (section 2.6)
