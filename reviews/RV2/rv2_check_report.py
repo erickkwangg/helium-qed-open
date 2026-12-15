@@ -239,6 +239,45 @@ ser = -(3 * math.pi**2 / 16) / 10 + (3 * math.pi / 8) / 100 - (135 * math.pi / 3
 chk("(−0.17390 against −0.17460 from three terms)", -0.17390, Tt[10.0][0], 6e-6)
 chk("(−0.17390 against −0.17460 from three terms)", -0.17460, ser, 6e-6)
 
+# ---- section 2.9 (rv2_n10_check.json) and the note on the interpolation in section 2.3
+N10 = json.load(open(HERE / "rv2_n10_check.json"))
+LV, TR, BS = N10["levels_kHz"], N10["transitions"], N10["babb_spruch_levels"]
+for lev, pub, mine, a6, bey in (("10G", 62.686, 62.6857, 5.528, -3.076), ("10H", 20.486, 20.4863, 4.523, -2.784)):
+    line = f"| whole potential, {lev} | {pub:.3f} | {mine:.4f} | {a6:+.3f} / {bey:+.3f} |".replace("-", "−")
+    chk(line, pub, BS[lev]["published_kHz"], 1e-9)
+    chk(line, mine, BS[lev]["this_work_kHz"], 6e-5)
+    chk(line, pub, BS[lev]["this_work_kHz"], 5e-4)          # agreement to the last printed digit
+    chk(line, a6, LV[lev]["a6"], 6e-4)
+    chk(line, bey, LV[lev]["beyond"], 6e-4)
+for tr, pub, mine, a6, bey in (("D-F", -2.397, -2.3973, -2.843, 0.446), ("F-G", -1.223, -1.2234, -1.580, 0.356),
+                               ("G-H", -0.714, -0.7135, -1.005, 0.292), ("H-I", -0.453, -0.4525, -0.696, 0.243),
+                               ("I-K", -0.304, -0.3042, -0.510, 0.206), ("K-L", -0.213, -0.2134, -0.390, 0.177)):
+    line = f"| ΔV″_ret, {tr.replace('-', '–')} | {pub:.3f} | {mine:.4f} | {a6:+.3f} / {bey:+.3f} |".replace("-", "−")
+    chk(line, pub, TR[tr]["published_kHz"], 1e-9)
+    chk(line, mine, TR[tr]["this_work_kHz"], 6e-5)
+    chk(line, pub, TR[tr]["this_work_kHz"], 5e-4)           # agreement to the last printed digit
+    chk(line, a6, TR[tr]["alpha6_kHz"], 6e-4)
+    chk(line, bey, TR[tr]["beyond_alpha6_kHz"], 6e-4)
+for tr, hz in (("D-F", 331), ("F-G", 736), ("G-H", 635)):
+    chk("That window alone gives +331, +736 and +635 Hz", hz, TR[tr]["beyond_alpha6_from_3_to_15_au_kHz"] * 1e3, 0.5)
+chk("An n = 10 orbital has only 1% of its weight at ρ = 3–15 a.u.", 0.01, max(LV[k]["weight_3_to_15_au"] for k in ("10D", "10F", "10G")), 5e-3)
+two_GH = (LV["10H"]["a4"] + LV["10H"]["a5"]) - (LV["10G"]["a4"] + LV["10G"]["a5"])
+chk("(the two above; −41.49 kHz for\n  G–H)", -41.49, two_GH, 6e-3)
+chk("(1.7% of the\n  total for 10G–H)", 1.7, 100 * TR["G-H"]["this_work_kHz"] / (LV["10H"]["total"] - LV["10G"]["total"]), 0.05)
+bz = [TR[k]["beyond_alpha6_kHz"] for k in TR]
+chk("change these\n  intervals by 0.18–0.45 kHz", 0.18, min(bz), 5e-3)
+chk("change these\n  intervals by 0.18–0.45 kHz", 0.45, max(bz), 5e-3)
+for tr, v, u in (("F-G", -14.3, 2.3), ("G-H", -2.28, 0.49), ("H-I", -0.82, 0.23), ("I-K", -0.52, 0.20), ("K-L", -0.99, 0.52)):
+    chk("experiment − theory = −14.3(2.3), −2.28(49), −0.82(23),\n  −0.52(20) and −0.99(52) kHz", v, TR[tr]["exp_minus_theory_1992_kHz"][0], 1e-9)
+    chk("experiment − theory = −14.3(2.3), −2.28(49), −0.82(23),\n  −0.52(20) and −0.99(52) kHz", u, TR[tr]["exp_minus_theory_1992_kHz"][1], 1e-9)
+BI = N10["orbital_average_linear_vs_6point_alpha7m"]
+chk("biases them by −3 × 10⁻⁵ (3d) to −6 × 10⁻⁵ α⁷m (2p, 2s)", -3e-5, BI["3d"][0] - BI["3d"][1], 5e-6)
+chk("biases them by −3 × 10⁻⁵ (3d) to −6 × 10⁻⁵ α⁷m (2p, 2s)", -6e-5, BI["2p"][0] - BI["2p"][1], 5e-6)
+chk("biases them by −3 × 10⁻⁵ (3d) to −6 × 10⁻⁵ α⁷m (2p, 2s)", -6e-5, BI["2s"][0] - BI["2s"][1], 5e-6)
+chk("interpolation the 3d value is −0.86602", -0.86602, BI["3d"][1], 6e-6)
+chk("**All eight agree to the last printed digit (1 Hz).**", 0.0, max([abs(TR[k]["this_work_kHz"] - TR[k]["published_kHz"]) for k in TR]
+    + [abs(BS[k]["this_work_kHz"] - BS[k]["published_kHz"]) for k in BS]), 5e-4)
+
 bad = [r for r in rows if not (r[4] and r[5])]
 lines = [f"RV2: {len(rows)} numbers quoted in REPORT.md checked against the output files; {len(bad)} problem(s)"]
 for text, quoted_v, comp, tol, found, ok in rows:

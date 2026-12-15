@@ -163,15 +163,20 @@ def main():
         bey = ALPHA**5 * (4 * Z**4 / (3 * np.pi**2)) * float(np.sum(ww * d * T_c(Z**2 * ALPHA * rr) / rr)) * kHz
         bey4 = ALPHA**5 * (4 * Z**4 / (3 * np.pi**2)) * float(np.sum(ww * d * T_c(Z**2 * ALPHA * rr, 4) / rr)) * kHz
         assert abs(bey - bey4) < 1e-6
+        win = (rr >= 3.0) & (rr < 15.0)       # the distances that carry 93% of the 3d value (REPORT section 2.5)
+        bey_win = ALPHA**5 * (4 * Z**4 / (3 * np.pi**2)) * float(np.sum((ww * d * T_c(Z**2 * ALPHA * rr) / rr)[win])) * kHz
+        wt_win = float(np.sum((ww * d)[win]))
         far = (11 / (4 * np.pi)) * ALPHA * (9 / (2 * Z**4)) * m5 * kHz
         a4 = (ALPHA**2 / Z**2) * e4 * kHz
-        res[L] = dict(a4=a4, a5=a5, a6=a6, beyond=bey, vpp=a6 + bey, far=far, xmean=xmean, total=a4 + a5 + a6 + bey)
+        res[L] = dict(a4=a4, a5=a5, a6=a6, beyond=bey, vpp=a6 + bey, far=far, xmean=xmean, total=a4 + a5 + a6 + bey,
+                      beyond_from_3_to_15_au=bey_win, weight_3_to_15_au=wt_win)
         w(f"   {str(N) + LETTER[L]:>5s} {xmean:7.1f} {Z**2*ALPHA*xmean:8.2f} {a5:10.4f} {a6:10.4f} {bey:10.4f} {a6 + bey:18.4f} {far:13.4f}")
     w("   (radial quadrature: norm and <x^-2>, <x^-3>, <x^-4> agree with the closed forms to 1e-10)")
 
     w()
     w("2. Transition frequencies nu(L -> L+1) = E(L+1) - E(L): the retardation correction beyond eq. (120), kHz")
-    w(f"   {'':>5s} {'published':>10s} {'this work':>10s} {'diff (Hz)':>10s} | {'a6 alone':>9s} {'beyond a6':>10s} | {'eq.(120) a5 part':>16s} | {'1992 exp - theory':>18s}")
+    w("   'from 3-15 a.u.': the part of 'beyond a6' that comes from rho = 3 ... 15 a.u. (s = 0.09 ... 0.44), where 3d sits")
+    w(f"   {'':>5s} {'published':>10s} {'this work':>10s} {'diff (Hz)':>10s} | {'a6 alone':>9s} {'beyond a6':>10s} {'from 3-15 a.u.':>14s} | {'eq.(120) a5 part':>16s} | {'1992 exp - theory':>18s}")
     worst_hz = 0.0
     rows = {}
     for (L1, L2), pub in PUBLISHED.items():
@@ -179,17 +184,25 @@ def main():
         a6 = res[L2]["a6"] - res[L1]["a6"]
         bey = res[L2]["beyond"] - res[L1]["beyond"]
         a5 = res[L2]["a5"] - res[L1]["a5"]
+        bwin = res[L2]["beyond_from_3_to_15_au"] - res[L1]["beyond_from_3_to_15_au"]
         dif = (mine - pub * 1e3) * 1e3
         worst_hz = max(worst_hz, abs(dif))
         dv, du = DIFFERENCE_1992[(L1, L2)]
         rows[LETTER[L1] + "-" + LETTER[L2]] = dict(published_kHz=pub * 1e3, this_work_kHz=mine, alpha6_kHz=a6, beyond_alpha6_kHz=bey,
+                                                   beyond_alpha6_from_3_to_15_au_kHz=bwin,
                                                    alpha5_kHz=a5, exp_minus_theory_1992_kHz=[dv * 1e3, du * 1e3])
-        w(f"   {LETTER[L1] + '-' + LETTER[L2]:>5s} {pub*1e3:10.3f} {mine:10.4f} {dif:10.2f} | {a6:9.4f} {bey:10.4f} | {a5:16.3f} | {dv*1e3:+9.2f} +- {du*1e3:.2f}")
+        w(f"   {LETTER[L1] + '-' + LETTER[L2]:>5s} {pub*1e3:10.3f} {mine:10.4f} {dif:10.2f} | {a6:9.4f} {bey:10.4f} {bwin:8.4f} ({100*bwin/bey:3.0f}%) | {a5:16.3f} | {dv*1e3:+9.2f} +- {du*1e3:.2f}")
     w(f"   worst difference from the published column: {worst_hz:.2f} Hz (the column is printed to 1 Hz)")
     assert worst_hz < 1.0, worst_hz
     w("   So the potential as transcribed from arXiv:1007.1440v1 and reduced in rv2_kernel_exact.py reproduces the")
-    w("   published Au-Mesa values at s = 1 ... 8, where 16% to 45% of the alpha^6 term is cancelled by the terms beyond it.")
-    w("   This is a test of the FUNCTION, independent of the six limits.  It is not a test at 3d distances (s = 0.1 ... 0.4).")
+    w("   published Au-Mesa values; the terms beyond alpha^6 cancel 16% to 45% of the alpha^6 term in them.")
+    w("   This is a test of the FUNCTION, independent of the six limits.  The n = 10 orbitals have about 1% of their weight")
+    w("   at rho = 3 ... 15 a.u., but the potential is so much stronger there that this window alone gives")
+    w("   " + ", ".join(f"{1e3*rows[k]['beyond_alpha6_from_3_to_15_au_kHz']:+.0f} Hz ({k})" for k in ("D-F", "F-G", "G-H"))
+      + " of the 'beyond alpha^6' part (above 100% of the net value where the outer region enters with the other sign).")
+    w("   Each value is matched to better than 0.5 Hz, so the published numbers test T_c where 3d sits, to about 1e-3.")
+    w("   Level by level, the share of 'beyond a6' from 3-15 a.u.: " + ", ".join(
+        f"{N}{LETTER[L]} {100*res[L]['beyond_from_3_to_15_au']/res[L]['beyond']:.0f}%" for L in range(2, 9)))
     w()
     w("2b. The whole potential for 10G and 10H against Babb and Spruch's fully retarded values (as quoted by Drake 1989), kHz")
     w("    a4 = (alpha^2/Z^2) <x^-4>;  whole = a4 + a5 + a6 + beyond.  Two unit conventions: 2 R_infinity c, and the")

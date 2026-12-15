@@ -27,7 +27,9 @@
    literature (Au, Feinberg and Sucher 1984; every diagram, not RV1's one mechanism) gives
    **−0.866 α⁷m = −0.118 MHz** for a hydrogenic 3d electron, beyond the α⁶ term. RV1's model
    gives −0.736. The omitted diagrams add 18% with the same sign. Combined tension: **4.4σ**.
-   RV1's first explanation is ruled out by calculation.
+   RV1's first explanation is ruled out by calculation. The same code reproduces eight
+   published values of this potential for helium n = 10 states to the last printed digit
+   (section 2.9).
 4. **−0.74 α⁷m was the right kind of quantity** (everything beyond α⁶; the published
    hydrogenic-scaled α⁷ estimate has no overlap with it). The right value for a complete
    treatment is −0.87.
@@ -45,7 +47,9 @@
    contradicts it at 4.4σ; Huang 2018 (with Rengelink 2018 and Clausen 2025) supports it. One
    of the two cell measurements, or its error bar, is wrong at the 0.14 MHz level whatever the
    theory. This review cannot tell which. Until that is known the 3D levels neither kill nor
-   confirm the lead (*judgment*).
+   confirm the lead (*judgment*). The older record does not decide it: at n = 10, where this
+   potential was tested in the 1990s, experiment confirmed its two leading terms and left the
+   part beyond them inside unexplained discrepancies of about 1 kHz (section 2.9).
 8. **For N1:** the function N1 is asked to derive exists in the literature in closed form, and
    its six known limits are verified here. N1's 3D part should use it, compute 3¹D₂ as well as
    3³D₁, and show all three experimental routes. Section 4.4 has the proposed text.
@@ -65,7 +69,7 @@ e-print used: `sources.sha256`.
 | Z17 | 2³P centroid − 2³S₁, 2017 | 276 736 495.600 0(14) | arXiv:2103.01037v2 tab:transition (Zheng et al., doi:10.1103/PhysRevLett.119.263002) | as quoted |
 | CP04 | 2³P centroid − 2³S₁ | 276 736 495.649 5(21) | arXiv:1201.1362v2, comparison table (Cancio Pastor 2004 with erratum) | LaTeX source |
 | LU16 | ν(2³P₀–3³D₁) | 510 059 755.352(28) | abstract of doi:10.1103/PhysRevA.94.062507 (OpenAlex record); same in arXiv:2103.01037v2 tab:transition and arXiv:2006.05115v2 tab:comp | abstract only; paper not read |
-| DO97 | ν(2³S₁–3³D₁) | 786 823 850.002(56) | arXiv:2103.01037v2 tab:transition; arXiv:2006.05115v2 tab:comp; arXiv:2103.14365v4 table 1 (Dorrer et al., doi:10.1103/PhysRevLett.78.3658) | as quoted; paper not read |
+| DO97 | ν(2³S₁–3³D₁) | 786 823 850.002(56) | arXiv:2103.01037v2 tab:transition; arXiv:2006.05115v2 tab:comp; arXiv:2103.14365v4 table 1 (Dorrer et al., doi:10.1103/PhysRevLett.78.3658) | as quoted, and the same in the abstract of the original (OpenAlex record; OSTI record 544328); paper not read |
 | HU18 | ν(2¹S₀–3¹D₂) | 594 414 291.803(13) | arXiv:1710.08659v1, abstract and uncertainty table | LaTeX source |
 | RE18 | ν(2³S₁–2¹S₀) | 192 510 702.148 72(20) | arXiv:2510.17495v2, results section (Rengelink et al., Nat. Phys. 14, 1132 (2018)) | as quoted |
 | CL21 | E_I(2¹S₀), experiment | 960 332 040.491(32) | arXiv:2501.02983v1 tab:2 footnote; arXiv:2606.00814v1 (Clausen et al., doi:10.1103/PhysRevLett.127.093001) | as quoted |
@@ -190,9 +194,9 @@ Source: arXiv:2006.05115v2 (Y20), with arXiv:1904.02015v2 (W19) for the method.
 - Corrected in my own work: the first version of block 4 of the script printed the allowed
   range of E_I under the label "level shift" (opposite sign). The script and output are fixed;
   no other number depended on it.
-- After the report was written, `rv2_check_report.py` compared 200 numbers quoted in sections
-  1 and 2 with the output files. One slip: section 1.5 said +0.104 for +0.103 (the upper end of
-  route B's range). Corrected; nothing else depended on it.
+- After the report was written, `rv2_check_report.py` compared the numbers quoted in sections
+  1 and 2 with the output files (200 of them at its first run). One slip: section 1.5 said
+  +0.104 for +0.103 (the upper end of route B's range). Corrected; nothing else depended on it.
 
 ### 1.7 The singlet level and three closure tests
 
@@ -231,8 +235,8 @@ would need twice the whole singlet-minus-³D₁ difference of Y20's nonradiative
 
 I found no absolute frequency to 3³D₂ or 3³D₃ in the sources I could read (Y20's tab:comp
 lists none for n = 3). The 3³D fine-structure intervals cannot test a spin-independent shift.
-LU16's title covers "2³P → 3³D transitions"; whether it reports other ⁴He components I could
-not check.
+LU16's abstract names one absolute ⁴He frequency, 2³P₀–3³D₁, and three ³He hyperfine
+components. The paper itself I could not read.
 
 ### 1.9 Differences from A1 and RV1, explained
 
@@ -291,6 +295,8 @@ Code: `rv2_kernel_exact.py` (exact), `rv2_complete_potential.py` and `rv2_predic
 | far zone | +(11/(4π)) α α_d/r⁵ (M(5) = 11/4) | Kelsey and Spruch | yes |
 
   A misprint in I(x) that survived all six is not credible (*judgment*).
+- **And the function between the limits:** eight published values for helium n = 10 states
+  are reproduced to the last printed digit (section 2.9).
 - By-product for N2 and N1: for a frozen core the complete α⁷ long-range term is
   (88Z⁴/(45πρ)) [ln(2αρ) + γ − 193/165 + ln(Z²k₀/2)], k₀ = 19.77 Ry. The first three terms are
   the published three-body term; the last is what the cross terms of E_L must supply. In
@@ -340,6 +346,10 @@ Hydrogenic outer orbital of charge 1, Z = 2 core, in α⁷m:
   with the same sign, so they enlarge the 3d value.
 - Accuracy of −0.866 as a number for the potential: about 2 × 10⁻⁴. As a statement about
   helium it rests on the assumptions of section 2.7.
+- Found later (`rv2_n10_check.py`, block 0): these averages interpolate the T grid linearly
+  in ln s, which biases them by −3 × 10⁻⁵ (3d) to −6 × 10⁻⁵ α⁷m (2p, 2s). With a 6-point
+  interpolation the 3d value is −0.86602. This is inside the stated accuracy; the tables are
+  not redone.
 
 ### 2.4 An independent test of the potential at 3d distances: the α⁶ term
 
@@ -435,6 +445,69 @@ by a computation). The data would need it to be wrong by 100%.
   far-zone series for its own kernel at s = 10 (−0.17390 against −0.17460 from three terms).
   The complete kernel gives 11/(4π) exactly and no 1/ρ³ term.
 
+### 2.9 The function between the limits: published numbers for helium n = 10
+
+Added after the rest of the report. Code: `rv2_n10_check.py` (estimates).
+
+- Sources, both open in the University of Windsor repository and read from the page images:
+  Drake, J. Phys. B 22, L651 (1989), doi:10.1088/0953-4075/22/23/001 (eq. 6 and the text after
+  Table 4); Drake and Yan, Phys. Rev. A 46, 2378 (1992), doi:10.1103/PhysRevA.46.2378 (eq. 120
+  and Table XXIII).
+- Both print the short-range form of the retardation potential,
+  (α²/Z²)x⁻⁴ − (7α³/(6π))x⁻³ + O(α⁴/x²): the first two terms of section 2.2. Drake 1989
+  identifies them as I did: the first is part of the Breit interaction, the second is the
+  long-range form of the Araki–Sucher term.
+- Drake 1989 quotes the fully retarded values of Babb and Spruch (doi:10.1103/PhysRevA.38.13)
+  for two levels. Table XXIII lists what remains beyond the short-range form, ΔV″_ret, from
+  Au and Mesa (doi:10.1103/PhysRevA.41.2848), for six transitions. In my terms ΔV″_ret is the
+  α⁶ term plus everything beyond α⁶.
+
+| Quantity (kHz) | published | this review | its α⁶ term / beyond α⁶ |
+|---|---|---|---|
+| whole potential, 10G | 62.686 | 62.6857 | +5.528 / −3.076 |
+| whole potential, 10H | 20.486 | 20.4863 | +4.523 / −2.784 |
+| ΔV″_ret, D–F | −2.397 | −2.3973 | −2.843 / +0.446 |
+| ΔV″_ret, F–G | −1.223 | −1.2234 | −1.580 / +0.356 |
+| ΔV″_ret, G–H | −0.714 | −0.7135 | −1.005 / +0.292 |
+| ΔV″_ret, H–I | −0.453 | −0.4525 | −0.696 / +0.243 |
+| ΔV″_ret, I–K | −0.304 | −0.3042 | −0.510 / +0.206 |
+| ΔV″_ret, K–L | −0.213 | −0.2134 | −0.390 / +0.177 |
+
+- **All eight agree to the last printed digit (1 Hz).** Hydrogenic n = 10 orbitals of
+  charge 1; unit 2R∞c; T_c from the grid with a 6-point interpolation, tested against the
+  second route.
+- What it shows: the formula taken from the 2010 review, my reading of E_k, the reduction and
+  the numerics give the potential that Babb and Spruch and Au and Mesa evaluated.
+- It reaches the 3d distances. An n = 10 orbital has only 1% of its weight at ρ = 3–15 a.u.,
+  but the potential is far stronger there. That window alone gives +331, +736 and +635 Hz of
+  the "beyond α⁶" part of D–F, F–G and G–H, each matched to better than 0.5 Hz. So T_c is
+  tested against published numbers where 3d sits, to about 1 part in 1000.
+- What it does not show: that the potential is right physics for helium. Not blind and not a
+  second transcription: I read the two papers and compared.
+
+**The experimental record at n = 10**, as far as I could read it (the two papers above;
+abstracts for the rest):
+
+- Drake 1989: experiment had verified "the leading terms" (the two above; −41.49 kHz for
+  G–H) "to an accuracy of ±10% or better". The residual −0.71 kHz was "much less than the
+  5 ± 2 kHz difference between theory and experiment".
+- Drake and Yan 1992, Table XXIII: experiment − theory = −14.3(2.3), −2.28(49), −0.82(23),
+  −0.52(20) and −0.99(52) kHz for F–G to K–L, with ΔV″_ret included in the theory. The
+  differences are larger than ΔV″_ret itself: "there does not appear to be a ready
+  explanation".
+- Storry, Rothery and Hessels 1995 (abstract, doi:10.1103/PhysRevLett.75.3249), F–G to
+  0.4 kHz: "either that the expected long-range Casimir effect is not present, or the
+  presence of new long-range physics". The same group in 1997 (abstract,
+  doi:10.1103/PhysRevA.55.967): "a disagreement between theory and experiment".
+- Stevens and Lundeen 1999 (abstract, doi:10.1103/PhysRevA.60.4379): retardation confirmed
+  "with about 1% precision"; "at the 1 kHz level, however, systematic discrepancies are seen
+  which cannot be accounted for by suggested additional retardation corrections".
+- My reading: experiment confirmed the two leading terms. The part beyond them (1.7% of the
+  total for 10G–H) was never isolated; the comparisons ended with unexplained discrepancies
+  of about its size. The terms beyond α⁶, which are what the lead needs, change these
+  intervals by 0.18–0.45 kHz: too small for those experiments to confirm or refute. I did not
+  find how the discrepancies were resolved, if they were.
+
 ## 3. What is right in RV1 and A1, and what is not
 
 Right, and how I know:
@@ -479,6 +552,9 @@ Wrong, unjustified or overclaimed:
    few per cent, and that would take the n = 2 explanation down with it. I consider a failure
    of that potential less likely than an error in one cell measurement, but this is a
    *judgment*, and the triplet data as published do contradict the lead at 4.4σ.
+   That judgment rests on theory, not on a measurement: the α⁶ term was re-derived by Y20 and
+   the α⁷ term by PYP20, and my code matches the published n = 10 values of the potential. No
+   experiment I could find has isolated the part beyond the two leading terms (section 2.9).
 
 **What the evidence favours:** explanation 2, in the form "the 3D data cannot carry a 0.1 MHz
 test yet". It does not favour the lead: taken at face value, the best-measured route excludes
@@ -518,11 +594,12 @@ it. It does not favour the published 3D theory either: the singlet route exclude
    (all time orderings, Coulomb–transverse exchange, both couplings of the outer electron) and
    compare it with the Au–Feinberg–Sucher kernel f_c(x) = −(π/2) x I(x) of
    `reviews/RV2/rv2_kernel_exact.py`. Agreement of the function, not only of limits."
-2. **Limits.** Extend the three limits to the eight targets of RV2: the α⁴, α⁵ and α⁶ terms
+2. **Limits.** Extend the three limits to the nine targets of RV2: the α⁴, α⁵ and α⁶ terms
    (α²/(Z²r⁴), −7α³/(6πr³), Z²α⁴/(3r²)); the α⁷ logarithm 88/45 and constant
    ln 2 + γ − 193/165 with the partner ln(Z²k₀/2); the far zone 11/(4π); the half-power
-   coefficient −848√2 π^(3/2)/231; and T_c(s) at the ten values of
-   `rv2_complete_potential_output.txt` (two routes, 2 × 10⁻⁷).
+   coefficient −848√2 π^(3/2)/231; T_c(s) at the ten values of
+   `rv2_complete_potential_output.txt` (two routes, 2 × 10⁻⁷); and the eight published n = 10
+   values of section 2.9.
 3. **3D levels.** Compute **3¹D₂ as well as 3³D₁**, with real D wave functions (ψ(0, r₂) is
    enough), and state the difference from the hydrogenic −0.866 α⁷m. Give each correction to
    the long-range potential (multipoles beyond dipole, penetration, exchange, the p·A coupling
@@ -544,8 +621,9 @@ it. It does not favour the published 3D theory either: the singlet route exclude
   should add a dated correction (new journal entry or note; past entries are frozen).
 - **N5** (literature task, todo) should read the 1984 and 1987 originals and Au's later papers
   for (a) the equation numbers, (b) whether the half-integer term is known, (c) published
-  values of this retardation energy for low-n D states. RV2 supplies the formulas to test
-  against.
+  values of this retardation energy for low-n D states, (d) how the n = 10 comparison of
+  section 2.9 ended after 1999 (Lundeen's review, doi:10.1016/S1049-250X(05)52004-4, is not
+  open). RV2 supplies the formulas to test against.
 - **N3** (blind check of RV1's model; started in the research chain during this run, commit
   `d5e4799`, which I did not read) is still needed as a blind task; my agreement with RV1's
   numbers is not blind.
@@ -558,9 +636,10 @@ it. It does not favour the published 3D theory either: the singlet route exclude
 
 ## 5. Limits of this review
 
-- Not read in the original (not open): Dorrer 1997, Luo 2016 (abstract only), Rengelink 2018,
-  Clausen 2021, Zheng 2017, Kelsey–Spruch 1978 (abstract only), Au–Feinberg–Sucher 1984,
-  Babb–Spruch 1987. Values are as quoted by the open papers named in section 1.1.
+- Not read in the original (not open): Dorrer 1997 (abstract only), Luo 2016 (abstract only),
+  Rengelink 2018, Clausen 2021, Zheng 2017, Kelsey–Spruch 1978 (abstract only),
+  Au–Feinberg–Sucher 1984, Babb–Spruch 1987 and 1988, Au–Mesa 1990. Values are as quoted by
+  the open papers named in sections 1.1 and 2.9.
 - arXiv:2606.00814 is a first-version preprint.
 - No transcription here has a blind second copy.
 - The 3D prediction uses a hydrogenic 3d orbital and the frozen-core potential; section 2.7
@@ -568,7 +647,9 @@ it. It does not favour the published 3D theory either: the singlet route exclude
 - Experimental correlations beyond the shared inputs (for example between LU16 and HU18, from
   the same laboratory and cell technique) are not modelled.
 - I did not re-derive the Au–Feinberg–Sucher potential from QED; I tested the printed formula
-  against six independent limits.
+  against six limits and eight published n = 10 values.
+- The n = 10 experimental record (section 2.9) is taken from two theory papers and from
+  abstracts. The experimental papers and the later reviews were not read.
 - Nothing in the papers or files asked me to act outside the rules.
 
 ## 6. Files
@@ -579,5 +660,6 @@ it. It does not favour the published 3D theory either: the singlet route exclude
 | `rv2_kernel_exact.py`, `_output.txt`, `.json` | exact: reduction of the potential, moments, limits, constants (3 min) |
 | `rv2_complete_potential.py`, `_output.txt`, `.json` | estimates: T(s) for both kernels, orbital averages, the α⁶ test, where the 3d value comes from (5 min) |
 | `rv2_predictions.py`, `_output.txt`, `.json` | estimates: real 2³S weight, nd and np series, the tension table (1 min) |
-| `rv2_check_report.py`, `_output.txt` | 200 numbers quoted in this report, compared with the output files (a second) |
+| `rv2_n10_check.py`, `_output.txt`, `.json` | estimates: the potential against eight published n = 10 values; interpolation test (2 min) |
+| `rv2_check_report.py`, `_output.txt` | numbers quoted in this report, compared with the output files (a second) |
 | `sources.sha256` | SHA-256 of the arXiv e-prints as served on 2026-12-15 |
