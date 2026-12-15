@@ -82,3 +82,18 @@ def test_results_json_and_spot_recompute():
     # far zone: series matches within the size of the first omitted term (s^-8 scale)
     for s, row in res["large_s"]["table"].items():
         assert abs(row["difference"]) < 1e5 / float(s) ** 8   # first omitted term ~ 5e4/s^8
+
+
+def test_comparison_with_rv1_recorded():
+    """n3_compare.py's committed result: every compared RV1 number agrees under the stated rule."""
+    with open(os.path.join(N3, "comparison.json")) as fh:
+        cmp = json.load(fh)
+    assert cmp["n_compared"] >= 190
+    assert cmp["n_agree"] == cmp["n_compared"]
+    names = " ".join(r["quantity"] for r in cmp["rows"])
+    for key in ("T_ex(0.1)", "T_ex(10)", "Phi_7(1)", "E_rem(2s)", "E_rem(2p)", "E_rem(3d)",
+                "small-s coefficient", "F3(10)", "constant of Phi_7"):
+        assert key in names
+    # the stricter first rule is kept and flagged exactly 4 numbers, all at the 6th decimal
+    strict = open(os.path.join(N3, "n3_compare_output_strict_rule.txt")).read()
+    assert "193 of 197 compared numbers agree" in strict
