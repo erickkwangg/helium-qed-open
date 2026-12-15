@@ -237,15 +237,23 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
 | δ = 144 kHz | −0.003(31) | +0.097(28) | **+0.092(12)** | 2.0 |
 | model at the precursor's pressure = 86 kHz | +0.056(31) | +0.039(28) | +0.083(12) | 4.9 |
 | model, no collisions = 210 kHz | −0.068(31) | +0.163(28) | +0.103(12) | 7.3 |
+| model, extrapolated linearly from 50–300 mTorr to zero pressure: 160 kHz | −0.018(31) | +0.113(28) | +0.095(12) | 2.4 |
 | δ already subtracted by LU16, model at the precursor's pressure: −58 kHz | +0.200(31) | −0.106(28) | +0.058(12) | 42.9 |
 | δ already subtracted by LU16, model without collisions: +65 kHz | +0.076(31) | +0.018(28) | +0.079(12) | 7.6 |
+| δ already subtracted by LU16, model extrapolated to zero pressure: +16 kHz | +0.126(31) | −0.031(28) | +0.071(12) | 17.9 |
 
-- **It cuts both ways.** The last two rows are the case that LU16 did subtract one full δ.
+- **A pressure extrapolation does not remove it.** In the model the displacement falls with
+  pressure, from 210 kHz at zero pressure to 86 kHz at 200 mTorr, and not linearly. A
+  straight line through 50–300 mTorr (illustrative pressures; LU16's are unknown) ends at
+  160 kHz, 1.11 δ. The measured "pressure shift" of the dip would contain −0.34 MHz/Torr
+  that is not a collisional shift.
+- **It cuts both ways.** The last three rows are the case that LU16 did subtract one full δ.
   Then the printed value is off by the difference between the dip centre and δ, and that
   difference can have either sign. At the precursor's pressure it would make the conflict
-  larger. So the recoil structure is a systematic of 0.05–0.2 MHz whatever was done, unless
-  the doublet was modelled with the collision rates. It removes the conflict only if little
-  or no correction was applied. LU16's total uncertainty is 0.028.
+  larger; after a pressure extrapolation it would be small and LU16 would be right. So the
+  recoil structure is a systematic of up to 0.2 MHz unless the doublet was modelled with the
+  collision rates. It removes the conflict only if no correction, or a partial one, was
+  applied. LU16's total uncertainty is 0.028.
 
 - **A second test, inside LU16's own line list** (`rv3_recoil.py` section 5). In the model
   the displacement depends on the line, through the fraction of upper-level decays that

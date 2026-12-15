@@ -173,6 +173,21 @@ for gc in (0.0, 3e7, 1e8):
     assert abs(cn - centre(gc)) < 0.03 * abs(centre(gc)) + 2.0, (gc, cn, centre(gc))
 out("   The formula is what the rate equations give.  What the rate equations leave out is listed in the report.")
 
+# ---------------------------------------------------------------- 3c. what a pressure extrapolation would do
+out("")
+out("3c. The displacement falls with pressure, so a linear extrapolation to zero pressure does not remove it")
+RATE_PER_MTORR = 3e7 / 200.0                   # /s per mTorr: 10 MHz of broadening at 200 mTorr (precursor), all taken as loss
+P_EXT = (50.0, 100.0, 150.0, 200.0, 250.0, 300.0)     # mTorr; illustrative, LU16's pressures are not known to this review
+c_p = [centre(RATE_PER_MTORR * q) for q in P_EXT]
+slope_ext, c_ext = np.polyfit(P_EXT, c_p, 1)
+out("   pressure (mTorr):       " + "  ".join(f"{q:6.0f}" for q in P_EXT))
+out("   dip centre - nu0 (kHz): " + "  ".join(f"{c:+6.1f}" for c in c_p))
+out(f"   straight line through these: {c_ext:+.1f} kHz at zero pressure, slope {slope_ext:+.3f} kHz/mTorr "
+    f"(the model's true zero-pressure value is {centre(0.0):+.1f}).")
+out("   So in this model a measured 'pressure shift' of the dip contains about "
+    f"{1e3 * slope_ext / 1e3:+.2f} MHz/Torr that is not a collisional shift,")
+out(f"   and the extrapolated frequency is still {c_ext:.0f} kHz above nu0, {c_ext / delta:.2f} delta.")
+
 # ---------------------------------------------------------------- 4. consequences
 out("")
 out("4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b")
@@ -187,12 +202,14 @@ u_do0 = math.sqrt(max(u_do**2 - u_c25**2, 0.0))
 u_hu0 = math.sqrt(max(u_hu**2 - u_c25**2, 0.0))
 iv = float(AN["interval"]["th_minus_exp"])
 u_iv = float(AN["interval"]["u"])
-out(f"   {'b (kHz)':>34s} {'interval th-exp (MHz)':>24s} {'x(LU16) (MHz)':>18s} {'common x, 3 meas.':>22s} {'chi^2 (2 dof)':>14s}")
+out(f"   {'b (kHz)':>44s} {'interval th-exp (MHz)':>24s} {'x(LU16) (MHz)':>18s} {'common x, 3 meas.':>22s} {'chi^2 (2 dof)':>14s}")
 CONS = {}
 for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("delta", delta),
                  ("model, gamma_c = 3e7", centre(3e7)), ("model, gamma_c = 0", centre(0.0)),
+                 ("extrapolated in pressure", c_ext),
                  ("delta already taken off, 3e7", centre(3e7) - delta),
-                 ("delta already taken off, 0", centre(0.0) - delta)):
+                 ("delta already taken off, 0", centre(0.0) - delta),
+                 ("delta already taken off, extrapolated", c_ext - delta)):
     bm = b / 1e3
     xl = x_lu + bm
     w = [1 / u_lu0**2, 1 / u_do0**2, 1 / u_hu0**2]
@@ -201,14 +218,15 @@ for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("del
     chi2 = sum((a - xb) ** 2 * c for a, c in zip(xs, w))
     CONS[label] = {"b_kHz": b, "interval_th_minus_exp": iv - bm, "x_LU16": xl, "x_common": xb,
                    "u_common": math.sqrt(1 / sum(w)), "chi2": chi2}
-    out(f"   {label + f' = {b:.0f}':>34s} {iv - bm:+12.3f} ({u_iv:.3f})     {xl:+.3f} ({u_lu0:.3f})   "
+    out(f"   {label + f' = {b:.0f}':>44s} {iv - bm:+12.3f} ({u_iv:.3f})     {xl:+.3f} ({u_lu0:.3f})   "
         f"{xb:+.3f} ({math.sqrt(1 / sum(w)):.3f})     {chi2:8.2f}")
 out("   (x is the common shift of the 3D theory asked for by the data; published theory x = 0(0.023),")
 out("    the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)")
-out("   The last two rows: if LU16 did subtract one full delta, the model says the printed value is off by the")
+out("   The last three rows: if LU16 did subtract one full delta, the model says the printed value is off by the")
 out("   difference between the dip centre and delta, which can have either sign.  At the precursor's pressure it")
-out("   makes the conflict larger.  So the recoil structure is a systematic of 0.05 to 0.2 MHz whatever was done,")
-out("   unless the doublet was modelled; it removes the conflict only if little or no correction was applied.")
+out("   makes the conflict larger; after an extrapolation to zero pressure it is small.  So the recoil structure is a")
+out("   systematic of up to 0.2 MHz unless the doublet was modelled; it removes the conflict only if no correction,")
+out("   or a partial one, was applied.")
 out("   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.")
 
 # ---------------------------------------------------------------- 5. a test inside LU16's own line list
@@ -264,5 +282,7 @@ if __name__ == "__main__":
         "delta_kHz": delta, "delta_scaled_from_H24_kHz": delta_a, "branching_3D1_to_2P0": str(branch[0]),
         "tau_lower_ns": TAU_A * 1e9, "tau_upper_ns": TAU_B * 1e9, "model_centre_kHz_by_gamma_c": MODEL,
         "numerical_centre_kHz_by_gamma_c": NUM,
-        "what_if": CONS, "lines": LINES5, "interval_errors_kHz_by_gamma_c": INTERVALS5,
+        "what_if": CONS, "pressure_extrapolation": {"pressures_mTorr": list(P_EXT), "centres_kHz": c_p,
+                                                    "intercept_kHz": float(c_ext), "slope_kHz_per_mTorr": float(slope_ext)},
+        "lines": LINES5, "interval_errors_kHz_by_gamma_c": INTERVALS5,
         "gamma_c_values": list(GC)}, indent=1))

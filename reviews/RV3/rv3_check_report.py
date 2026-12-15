@@ -147,9 +147,11 @@ small = sum(ivr[k] for k in ("E(7,0) m alpha^7 estimate", "E(4,1)", "E(2,2+)", "
 add("interval small rows", f"{m(small, 3)} together")
 
 # ---- recoil: the two rows for the case that LU16 already subtracted delta
-for key, lab in (("delta already taken off, 3e7", "model at the precursor's pressure: "), ("delta already taken off, 0", "model without collisions: ")):
+for key, lab in (("delta already taken off, 3e7", "model at the precursor's pressure: "), ("delta already taken off, 0", "model without collisions: "),
+                 ("extrapolated in pressure", "to zero pressure: "), ("delta already taken off, extrapolated", "model extrapolated to zero pressure: ")):
     w = RC["what_if"][key]
-    add(f"recoil what-if, {key}", f"{lab}{m(w['b_kHz'], 0)} kHz | {pu(w['interval_th_minus_exp'], u_iv)} | "
+    bb = f"{w['b_kHz']:.0f}" if key == "extrapolated in pressure" else m(w["b_kHz"], 0)
+    add(f"recoil what-if, {key}", f"{lab}{bb} kHz | {pu(w['interval_th_minus_exp'], u_iv)} | "
         f"{pu(w['x_LU16'], 0.028)} | {pu(w['x_common'], w['u_common'])} | {w['chi2']:.1f} |")
 
 gcv = RC["gamma_c_values"]
@@ -161,6 +163,9 @@ e3 = [abs(v[i3]) for v in RC["interval_errors_kHz_by_gamma_c"].values()]
 add("recoil, six lines at the precursor's pressure", f"sit {min(c3):.0f} to {max(c3):.0f} kHz above the true frequencies")
 add("recoil, six lines without collisions", f"collisions {min(c0):.0f} to {max(c0):.0f} kHz")
 add("recoil, interval errors", f"{min(e3):.0f} to {max(e3):.0f} kHz at the precursor's pressure and by {min(e0):.0f} to {max(e0):.0f} kHz without collisions")
+pe = RC["pressure_extrapolation"]
+add("recoil, extrapolated displacement", f"{pe['intercept_kHz']:.0f} kHz, {pe['intercept_kHz'] / RC['delta_kHz']:.2f} δ. The measured")
+add("recoil, apparent pressure shift", f"contain {m(pe['slope_kHz_per_mTorr'], 2)} MHz/Torr")
 add("recoil, branching fractions", "5/9, 5/12, 1/36" if [v["beta"] for v in RC["lines"].values()] == ["5/9", "5/12", "1/36", "3/4", "1/4", "1"] else "<branching changed>")
 
 # ---- HU18 re-fit
