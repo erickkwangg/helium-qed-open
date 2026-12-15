@@ -1350,3 +1350,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Cheap: the unused columns of the ion table (the 2³P centre and 2¹S₀), published numbers only.
   - An independent measurement of a line to 3D at 20 kHz would settle the one conflict.
 - Status: done
+
+## 2026-12-15 21:37 UTC — R3 W2 lower orders, the competence gate (run 2)
+- Did:
+  - CI first. The failure named in my instructions (commit 637f203) was already fixed by run 1's last commits: the latest full run on main (49637884381) passed. Nothing to fix.
+  - Wrote the formula for E_Q (Pachucki 2006, eq. (8), 24 terms) as code. Tested it with published numbers only: it returns the printed E_Q of two other helium states to 2 × 10⁻⁶, inside the rounding of the inputs.
+  - Computed E_Q and the mα⁴ term of the 2³S state from the project's own wave functions. One new expectation value was needed (the orbit–orbit term).
+  - Bethe logarithm: found why run 1 overshot, and a way around the very long ladder. A new kind of basis ("product rungs"), plus a correction for the part of the sum that the basis cuts off. The correction comes from the hydrogen-like ion, where the exact answer is known.
+  - Pushed each number of ours before running the comparison script on it (order in `helium/w2/NOTES.md` 8f).
+  - Tests: the fast set on the final tree (450 passed, 6 skipped, 8 minutes), which includes my changed file `tests/test_w2_r3.py` in full (14 tests, 17 s). The slow suite was left to CI.
+- Found (all estimates; preregistered work):
+  - Six rows are now compared with published values. All six "agree" by the preregistered rule: ln k₀, mα⁵, mα⁴, E_Q, and run 1's E_R1 and E_R2.
+  - ln k₀ = 4.364 038, u 0.000 039. Published: 4.364 036 820. Ours is 0.000 001 higher.
+  - mα⁵ = 3999.41 MHz, u 0.71. Published: 3999.431.
+  - mα⁴ = −57 629.323 MHz, u 0.022. Published: −57 629.312.
+  - E_Q = 13.052 109 15, u 0.000 000 17. Published: 13.052 109.
+  - **The ln k₀ agreement is weak evidence.** Our u is about 700 times too wide for the gate. One part of the basis is not converged: making it larger moved the value by +0.000 004, then by −0.000 014. Cause unknown. One guess (missing wide functions) was tested and ruled out.
+  - The cut-off correction itself works: ladders of 14, 18 and 22 rungs give the same value to 4 × 10⁻⁸. Without it they differ by 0.003.
+  - The largest wave function (Ω = 18) gives noisier E_Q and mα⁴ than Ω = 16. Stored integrals in ordinary double precision lose digits there; their own checks show it.
+  - For the owner to judge:
+    - Not blind. I knew the published values all along; they are in the repository and in the papers. The blind check is R3c.
+    - I set the rule for ln k₀'s value and u after seeing two of its rows. I enlarged u once (0.000 019 to 0.000 039) after a run moved more than expected. Both happened before any comparison; the value did not change.
+    - I saw that the Ω = 16 row is closer to the printed values and did not switch to it: the rule says largest basis. Please decide how a later run treats the noisy row (NOTES.md 8b).
+    - Still to confirm from run 1: u(ref) is half the last printed digit where a paper prints no uncertainty.
+    - The idea of the correction is Schwartz's (1961), cited from memory. One check column (2¹P₁) is a single reading by script.
+  - My own mistakes, caught by tests or checks: a formula coefficient that turned into a float; a cleanup command that stopped my own shell (restarted, nothing lost); a mixed basis that overshot worse than either pure one.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the gate cannot be judged yet. Not started: E′_A, E_B, E_C, E_D, the recoil rows and the mα⁶ total. The next run starts at NOTES.md section 8e: first the unconverged part of ln k₀ (larger "bulk" sets), then one consistent large basis, then E′_A.
+- Status: in progress
