@@ -120,9 +120,11 @@ chk("| D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6
 chk("| D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6σ |", 1.0, s3["nsig_model"], 0.05)
 chk("| D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6σ |", 1.6, s3["nsig_complete"], 0.05)
 nuB = X["nu_2S3_2P0_H24"][0] + X["nu_2P0_3D1_LU16"][0]
-chk("DO97 direct 850.002(56) against H24 + LU16 = 850.0644(28): −0.062(63), 1.0σ", -0.062, X["nu_2S3_3D1_DO97"][0] - nuB, 6e-4)
+chk("DO97 direct 850.002(56) against H24 + LU16 = 850.064(28): −0.062(63), 1.0σ", -0.062, X["nu_2S3_3D1_DO97"][0] - nuB, 6e-4)
+chk("DO97 direct 850.002(56) against H24 + LU16 = 850.064(28): −0.062(63), 1.0σ", 850.064, nuB - 786823000, 6e-4)
+chk("DO97 direct 850.002(56) against H24 + LU16 = 850.064(28): −0.062(63), 1.0σ", 0.028, q(X["nu_2S3_2P0_H24"][1], X["nu_2P0_3D1_LU16"][1]), 6e-4)
 u_cl = q(X["nu_2S3_3D1_DO97"][1], q(X["nu_2S3_2P0_H24"][1], X["nu_2P0_3D1_LU16"][1]))
-chk("DO97 direct 850.002(56) against H24 + LU16 = 850.0644(28): −0.062(63), 1.0σ", 0.063, u_cl, 6e-4)
+chk("DO97 direct 850.002(56) against H24 + LU16 = 850.064(28): −0.062(63), 1.0σ", 0.063, u_cl, 6e-4)
 sp = CMP["split_3D"]
 d_int = float(sp["theory"]) - float(sp["exp_H24_LU16"])
 u_int = q(float(sp["u_exp"]), X["split_3D_th"][1])
@@ -277,6 +279,16 @@ chk("biases them by −3 × 10⁻⁵ (3d) to −6 × 10⁻⁵ α⁷m (2p, 2s)", 
 chk("interpolation the 3d value is −0.86602", -0.86602, BI["3d"][1], 6e-6)
 chk("**All eight agree to the last printed digit (1 Hz).**", 0.0, max([abs(TR[k]["this_work_kHz"] - TR[k]["published_kHz"]) for k in TR]
     + [abs(BS[k]["this_work_kHz"] - BS[k]["published_kHz"]) for k in BS]), 5e-4)
+
+chk("At n = 10 the rest cancels 16% to 45% of that first term", 16, min(-100 * TR[k]["beyond_alpha6_kHz"] / TR[k]["alpha6_kHz"] for k in TR), 0.5)
+chk("At n = 10 the rest cancels 16% to 45% of that first term", 45, max(-100 * TR[k]["beyond_alpha6_kHz"] / TR[k]["alpha6_kHz"] for k in TR), 0.5)
+a6_3d_MHz = 4 / 3 * (2 / 135) * 18.658054
+chk("gives +0.369 MHz for the α⁶ term and −0.118 MHz for the rest: 32% cancelled", 0.369, a6_3d_MHz, 6e-4)
+chk("gives +0.369 MHz for the α⁶ term and −0.118 MHz for the rest: 32% cancelled", -0.118, c3[1] * A7M, 6e-4)
+chk("gives +0.369 MHz for the α⁶ term and −0.118 MHz for the rest: 32% cancelled", 32, -100 * c3[1] * A7M / a6_3d_MHz, 0.5)
+chk("With the 2021\n   measurement of the singlet ionization energy instead, the two numbers are 0.7σ and 2.3σ", 0.7, -s2["nsig_published"], 0.05)
+chk("With the 2021\n   measurement of the singlet ionization energy instead, the two numbers are 0.7σ and 2.3σ", 2.3, s2["nsig_complete"], 0.05)
+chk("4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value)", 4.0, -s1["nsig_published"], 0.05)
 
 bad = [r for r in rows if not (r[4] and r[5])]
 lines = [f"RV2: {len(rows)} numbers quoted in REPORT.md checked against the output files; {len(bad)} problem(s)"]

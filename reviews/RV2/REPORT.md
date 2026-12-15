@@ -40,7 +40,9 @@
    The 3¹D₂–3³D₁ interval, which no spin-independent shift can change, is off by
    **+0.142(39) MHz (3.7σ)** between theory and the current data. The singlet level 3¹D₂,
    reached through Huang 2018, disagrees with the *published* theory by 4.0σ and agrees with
-   theory plus the −0.118 MHz shift (0.9σ). The triplet says no; the singlet says yes.
+   theory plus the −0.118 MHz shift (0.9σ). The triplet says no; the singlet says yes. The
+   singlet's yes is the weaker of the two: it needs Clausen 2025 as the anchor. With the 2021
+   measurement of the singlet ionization energy instead, the two numbers are 0.7σ and 2.3σ.
 7. **Verdict.** Not explanation 1. The 3D comparison did have an unlisted error (item 1), but
    it goes against the lead. What remains is a clean conflict: a standard QED potential
    predicts −0.12 MHz for both 3D levels; Luo 2016 (with Hefei 2024 and Clausen 2025)
@@ -210,7 +212,7 @@ The model and the complete potential are spin-independent, so they shift 3¹D₂
 
 Closure tests that need no ionization energy:
 
-- 2³S₁–3³D₁: DO97 direct 850.002(56) against H24 + LU16 = 850.0644(28): −0.062(63), 1.0σ.
+- 2³S₁–3³D₁: DO97 direct 850.002(56) against H24 + LU16 = 850.064(28): −0.062(63), 1.0σ.
 - **3¹D₂–3³D₁ interval:** theory 101 144.029(23); experiment HU18 + RE18 − H24 − LU16
   = 101 143.887(31). **Theory − experiment = +0.142(39) MHz, 3.7σ.** Y20 printed this
   comparison with Z17 as 0.086(37), 2.3σ; the corrected 2³S–2³P frequency makes it worse. With
@@ -455,8 +457,8 @@ Added after the rest of the report. Code: `rv2_n10_check.py` (estimates).
   and Table XXIII).
 - Both print the short-range form of the retardation potential,
   (α²/Z²)x⁻⁴ − (7α³/(6π))x⁻³ + O(α⁴/x²): the first two terms of section 2.2. Drake 1989
-  identifies them as I did: the first is part of the Breit interaction, the second is the
-  long-range form of the Araki–Sucher term.
+  says where they sit in standard theory: the first is the long-range form of the orbit–orbit
+  term of the Breit interaction, the second of the Araki–Sucher term (as in section 2.2).
 - Drake 1989 quotes the fully retarded values of Babb and Spruch (doi:10.1103/PhysRevA.38.13)
   for two levels. Table XXIII lists what remains beyond the short-range form, ΔV″_ret, from
   Au and Mesa (doi:10.1103/PhysRevA.41.2848), for six transitions. In my terms ΔV″_ret is the
@@ -484,6 +486,14 @@ Added after the rest of the report. Code: `rv2_n10_check.py` (estimates).
   tested against published numbers where 3d sits, to about 1 part in 1000.
 - What it does not show: that the potential is right physics for helium. Not blind and not a
   second transcription: I read the two papers and compared.
+- **What it means for 3D.** Published n = 10 theory (Drake 1989; Drake and Yan 1992) includes
+  ΔV″_ret as a whole. Published 3D theory (Y20) has its first term, the α⁶ term, and nothing
+  beyond. At n = 10 the rest cancels 16% to 45% of that first term. For 3d the same potential
+  gives +0.369 MHz for the α⁶ term and −0.118 MHz for the rest: 32% cancelled. So the shift
+  under test is not a new effect. It is the standard Casimir–Polder correction of the Rydberg
+  literature, applied at n = 3. Y20 does not include it. Neither do the older 3D values of
+  Morton, Wu and Drake that Y20 compares with: they differ from Y20 by the nonradiative α⁶
+  term alone (section 4.5).
 
 **The experimental record at n = 10**, as far as I could read it (the two papers above;
 abstracts for the rest):
@@ -559,7 +569,7 @@ Wrong, unjustified or overclaimed:
 **What the evidence favours:** explanation 2, in the form "the 3D data cannot carry a 0.1 MHz
 test yet". It does not favour the lead: taken at face value, the best-measured route excludes
 it. It does not favour the published 3D theory either: the singlet route excludes that at
-4.0σ. The honest status of the 3³D₁ test is **open, and worse for the lead than RV1 reported**.
+4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value). The honest status of the 3³D₁ test is **open, and worse for the lead than RV1 reported**.
 
 ### 4.2 What would settle it
 
