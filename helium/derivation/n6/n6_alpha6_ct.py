@@ -110,10 +110,12 @@ def part_a():
     # the zeroth order is <f_a> . K(R) . grad_b V: zero by the vanishing mean force.  So there is no 1/R^3 term:
     # the first correction comes from third derivatives (and the core's distortion), relative order 1/R^2.
     res["leading_large_R"] = "Z^2/(12 R^2)"
-    say("A2. Large distance, core in a spherical state: the mean force on the core electron is zero, so the zeroth")
-    say("    order of the whole term vanishes; the first order is -(1/8) (Z/3)<1/r_a> d_i^(a)[K^ij grad_b^j V] at r_a = 0")
+    say("A2. Large distance, core in a spherical state: with zero mean force on the core electron the zeroth order of")
+    say("    the whole term vanishes; the first order is -(1/8) (Z/3)<1/r_a> d_i^(a)[K^ij grad_b^j V] at r_a = 0")
     say("    = Z^2/(12 R^2) for a 1s core (<1/r_a> = Z): N1's class-CT term, with no 1/R^3 term (SymPy).")
-    say("    Run 2 found 1/R^3 tails in single pieces; in the whole term they cancel, as zero mean force requires.")
+    say("    (The mean force is zero exactly on average; at a fixed position of the outer electron it is zero up to")
+    say("    terms with the outer electron's motion.  Part B tests the result: no 1/R^3 term is seen.)")
+    say("    Run 2 found 1/R^3 tails in single pieces; in the whole term they cancel.")
     # the divergence comes only from the pair part of grad_b V: d_i K^ij = 0 and K^ij d_i d_j (1/r) = -2/r^2
     divK = [sp.simplify(sum(sp.diff(Kx[i, j], x[i]) for i in range(3))) for j in range(3)]
     assert divK == [0, 0, 0]
@@ -145,7 +147,8 @@ def part_a():
     say("    terms 3 and 4 contain [K^ij, p_a^2/(2m)], which is zero when K is taken at the core's centre (dipole form);")
     say("    terms 2 and 4 contain [p_b^2/(2 m_b), K^ij], proportional to 1/m_b: zero for a static outer electron.")
     say("    So in the model only the first term survives.  In the real atom the three are corrections for the core's")
-    say("    size and the outer electron's motion at alpha^6; they are NOT evaluated here.")
+    say("    size and the outer electron's motion at alpha^6; they are NOT evaluated here (term 4 needs second")
+    say("    derivatives of the wave function and has contact terms).")
     return res
 
 

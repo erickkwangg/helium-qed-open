@@ -3,17 +3,20 @@ N6 step 2, key check at alpha^6 for class CT, completed: the whole first term of
 A1. -(1/8) grad_a V . K . grad_b V = (Z/4)(r_a/r_a^3 - r_b/r_b^3).r/r^2 - (Z^2/8) r_a^i r_b^j K^ij/(r_a^3 r_b^3)
     - 1/(4 r^3), for V = -Z/r_a - Z/r_b + 1/r: checked with SymPy's own gradients at 3 rational points
     (exact, general Z).  The three operators are (Z/2) Q19 (both labelings), -(Z^2/8) Q20 and -(1/4) Q9.
-A2. Large distance, core in a spherical state: the mean force on the core electron is zero, so the zeroth
-    order of the whole term vanishes; the first order is -(1/8) (Z/3)<1/r_a> d_i^(a)[K^ij grad_b^j V] at r_a = 0
+A2. Large distance, core in a spherical state: with zero mean force on the core electron the zeroth order of
+    the whole term vanishes; the first order is -(1/8) (Z/3)<1/r_a> d_i^(a)[K^ij grad_b^j V] at r_a = 0
     = Z^2/(12 R^2) for a 1s core (<1/r_a> = Z): N1's class-CT term, with no 1/R^3 term (SymPy).
-    Run 2 found 1/R^3 tails in single pieces; in the whole term they cancel, as zero mean force requires.
+    (The mean force is zero exactly on average; at a fixed position of the outer electron it is zero up to
+    terms with the outer electron's motion.  Part B tests the result: no 1/R^3 term is seen.)
+    Run 2 found 1/R^3 tails in single pieces; in the whole term they cancel.
     (d_i K^ij = 0, so the nuclear force on the outer electron drops out at this order; the pair part gives
     K^ij d_i d_j (1/r) = -2/r^2.)
 A3. The three other terms of delta H_A in N1's two approximations (SymPy, by structure):
     terms 3 and 4 contain [K^ij, p_a^2/(2m)], which is zero when K is taken at the core's centre (dipole form);
     terms 2 and 4 contain [p_b^2/(2 m_b), K^ij], proportional to 1/m_b: zero for a static outer electron.
     So in the model only the first term survives.  In the real atom the three are corrections for the core's
-    size and the outer electron's motion at alpha^6; they are NOT evaluated here.
+    size and the outer electron's motion at alpha^6; they are NOT evaluated here (term 4 needs second
+    derivatives of the wave function and has contact terms).
 
 B. The four pieces as densities in R, the distance of the farther electron from the nucleus (estimates)
    2^3S Omega = 8 (N = 235): norm -5.6e-16
