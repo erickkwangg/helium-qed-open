@@ -322,7 +322,7 @@ Item 1 of section 6.5: E_L3's cross part at first order in 1/Z, for 2³S.
   - **target D = −0.063 638.**
   - Fits of k R(k) with D free (form D + E/√k + E₂/k) give −0.0626, −0.0629 and −0.0632 as the fit window moves up (2⁴–2⁹, 2⁵–2⁹, 2⁶–2¹⁰). They approach the target from above, within 1%.
 - **No ln k/k term.** A fit with an added C ln k term has larger residuals, and its C (−0.0021, −0.0017, −0.0011 over the same windows) shrinks towards 0 as the window moves up. So the data support run 4's judgment (NOTES 6.5) that the cross parts carry no C ln k/k term, for this piece.
-- **Convergence.** At fixed k ≤ 512, the bases with spacings 2^(1/3) and 2^(1/4) agree to 5 × 10⁻⁵ in k R(k). Larger ranges (ζ up to 2¹² instead of 2⁸) change nothing visible.
+- **Convergence.** At fixed k ≤ 512, the bases with spacings 2^(1/3) and 2^(1/4) agree to 5 × 10⁻⁵ in k R(k). A larger range (ζ up to 2¹² instead of 2⁸) changes k R(512) by 10⁻⁶.
 - **Caught in my own work.**
   - The equal-pole limit (a = b, every diagonal term) of R(k) and of its integral first had the wrong sign. The moments do not use that branch, so the exact F check passed anyway. The bug showed up as a 30% change of the Q term between basis spacings. It is fixed, and a test now checks both formulas against brute force.
   - Before that fix, a coarse basis (spacing 2^(1/2)) also suggested a ln k/k term in the M term. Finer spacing and the fix removed it.

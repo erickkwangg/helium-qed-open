@@ -667,3 +667,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   Claim P-044 (derived, exploratory). Preflight (with --ignore-local-activity) still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
 - Status: in progress (E_L1's e–e cross piece is done and checked; the first-order corrections of the one-body cross terms remain; NOTES.md section 6.5 says where to resume)
+
+## 2026-12-15 00:45 UTC — N2 The α⁷ constant of the two-photon-exchange group at 1/Z¹ (run 5)
+- Did: continued N2 with item 1 of run 4's plan.
+  - The question: the two-photon-exchange constant T_N still lacks some "cross" pieces of the relativistic Bethe logarithm E_L. In a cross piece, a soft photon leaves one electron and is absorbed by the other.
+  - This run computed the cross part of E_L3, the retardation term, to first order in the repulsion between the electrons. It was the last missing piece with a sizeable log constant.
+  - How: from the 2022 paper's formula for ³S states (RBL22 eq:a:4), as sums over one-electron pseudo-states in the p and d channels.
+  - Code: helium/derivation/n2/n2_l3first_cross.py; notes in NOTES.md section 7; 6 new tests. Exploratory (D-007).
+- Found:
+  - **The piece is +0.0292** (units of mα²(Zα)⁵; estimate, u 0.0013). Run 2's rough guess was +0.03.
+  - **T_N = 0.541 plus pieces not yet computed.** That is at the upper edge of RV1's model window (0.50–0.54). The polynomial window (0.31–0.33) would need the missing pieces to add about −0.22. T_N is not decided.
+  - Checks:
+    - **Exact test.** One coefficient of the large-photon-energy expansion must equal −(1/5)⟨1/r₁₂⟩ = −137/3645. The sums give it to 10⁻⁴² in every basis. The formula behind the test is derived in SymPy. The test checks the two halves of the formula against each other, with all their factors.
+    - **Lower order.** The same code reproduces run 1's α⁵ cross term to 14 digits.
+    - **Log constant.** The 1/k constant must be −0.0636. That is run 3's result plus electron–electron terms printed in the 2018 paper (read, not re-derived). Fits with it left free give −0.0626 to −0.0632 and close in on it.
+  - A method problem, and how it was handled:
+    - The usual pseudo-state shortcut for that constant does not converge here. The momentum of an s electron is not smooth at the nucleus, so high powers of the energy blow up in a finite basis.
+    - So the run evaluated the integrand at fixed photon energies, where it converges, and used the exact constant for the tail. The spread over bases, fit windows, fit forms and cutoffs gives u.
+  - The data show no ln k/k term in this piece, as run 4 expected.
+  - Caught in my own work: a sign error in one limit of the integrand (two equal energies). It showed up as a 30% change between bases. Together with a coarse basis, it also gave a false ln k/k signal. It is fixed, and a test now checks that limit.
+  - Nothing in the papers asked me to act outside the rules.
+- Tests: 466 passed, 6 skipped, none failed. The suite ran in four parallel groups, started before my last edits:
+  - test_a1 … test_h2_run7: 227 passed, 6 skipped (7 min);
+  - test_h3_operators … test_h4_gauge: 46 passed (16 min);
+  - test_h4_gauge_allorders … the N2 files: 98 passed (18 min). This includes test_h4_gauge_operator.py, which failed on run 3's runner, and an earlier version of the new test file;
+  - test_p06_lead … test_x1_time_orderings: 95 passed (13 min).
+
+  After the last change to the script, the final new test file (6 tests) and the ledger and smoke tests were run again: 25 passed.
+- Next:
+  1. E_L2's one-body current at first order;
+  2. E_L1's one-body terms at first order;
+  3. T_N with u, and the comparison. 2³P is still open.
+
+  Claim P-045 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
+- Status: in progress (E_L3's cross part is done and checked; the first-order cross terms of E_L1's and E_L2's one-body operators remain; NOTES.md section 7.6 says where to resume)
