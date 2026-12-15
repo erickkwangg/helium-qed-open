@@ -490,9 +490,33 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - three items need the lead: the P-058(c) shares, P-059(d)'s 2s value, and P-065(d)'s 2³P cusp term.
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
-- Status: todo
+- Status: done (run 1, 2026-12-15, GitHub Actions run 49620092120, claude-opus-5-5, lead; claim P-067)
 - Prerequisites: N1
 - Notes: proposed by RV1 (N2b).
+- Run 1 (lead, **exploratory**, D-007). Code, outputs and notes in `helium/derivation/n2b/` (NOTES.md); tests in `tests/test_n2b_subtract.py` (5, 2 s). Estimates. The subtraction was chosen after R2's data, RV1's fits and N2's T_N were known. R2's own result (O3, P-006) is unchanged.
+  - **The function at 1/Z¹** (`n2b_subtract.py`). N1's remainder beyond α⁷, averaged with the antisymmetrized hydrogenic product of charge Z. Nothing is fitted.
+    - 2³S includes electron exchange in ψ(0, r₂), which adds 4–5%. 2³P has no exchange term, and J = 0 and 2 get the same value.
+    - ΔG = −0.275 → −0.416 (2³S) and −0.279 → −0.428 (2³P) mα²(Zα)⁵ from Z = 10 to 40. The CT class is 6–7% of it.
+    - Checks: N1's helium averages and RV1's 1/Z¹ model numbers are reproduced to the printed digits; λ = 0 reproduces R2.
+  - **R2's analysis with ΔG subtracted** (R2's functions, imported unchanged; primary fit A-F2):
+    - D = −0.028, −0.014, −0.005 (was −0.251, −0.242, −0.231); U = 0.119, 0.090, 0.096; **"agree" in all three states**.
+    - u_model falls from 0.16–0.20 to 0.04–0.08, because the linear and quadratic extrapolations now nearly agree.
+    - Joint: "agree", gap test "gap-compatible", so **outcome O6, "the test cannot tell"** (R2: O3). The test still cannot exclude a gap-sized error in the published constant.
+    - X1 gives the same verdicts. X2's extra logarithm falls from +0.06–0.08 to +0.015 and +0.017 (P states, consistent) and +0.032 (2³S, u 0.027: marginally inconsistent).
+    - Beyond the plan: D = 0 at λ = 1.12, 1.06, 1.02. A 3% or 17% error on ΔG, the direct term alone, or RV1's mechanism alone all leave every verdict at "agree".
+  - **RV1's group-N test** (`n2b_group_N.py`, H1's split):
+    - **2³S:** data minus ΔG is flat (χ² 2.5/11) at **0.5418, against N2's α-expansion T_N = 0.5424(13) (P-047)**. With λ free, λ = 0.994(12) (formal). The direct term alone gives 0.526, 0.017 off.
+    - **2³P₀, 2³P₂:** not flat. After the subtraction the group still falls by 0.343 and 0.194 from Z = 10 to 40. That leftover depends on J, so it is not from this spin-independent function. The group's J-dependent α⁷ logs are not published, so RV1's group-level P test stays open.
+    - For the total, which R2 tests, the P states are clean: a straight line fits after the subtraction (χ² 1.6 and 2.2 for 10 dof).
+  - **Answers.** (1) Yes, the subtraction turns R2's deviation into agreement under R2's own rules (O3 → O6). (2) The P-state question is settled for R2's quantity but not for RV1's group-N split (NOTES.md section 4).
+  - **Limits** (NOTES.md section 5):
+    - post hoc;
+    - N1's long-range model is used at 1/Z¹, where the unscreened orbitals overlap the core (N6's ±3% helium budget is carried over as a judgment);
+    - the data contain every other higher-order term;
+    - no blind check.
+  - **For the owner** (no entry added, since a `waived` task needs a deviation):
+    - a blind checker could redo part (b) from R2's plan, N1's claim P-054 and the CSV files;
+    - the J-dependent α⁷ logs per group (arXiv:1001.5116v2, as N2's notes say) would close the group-level P test.
 - Do: with N1's complete function (all diagrams, exchange included), compute the parameter-free 1/Z¹ remainder for Z = 10–40 and each state (2³S, 2³P₀, 2³P₂), subtract it from the all-order data, and redo R2's fits with R2's code paths. Say whether this turns R2's deviation into agreement and settles the open P-state result of RV1 section 3.5.
 - Done when: R2's analysis is rerun with the remainder subtracted for all three states, with the outcome under R2's own rules; claim at `derived`; journal entry.
 

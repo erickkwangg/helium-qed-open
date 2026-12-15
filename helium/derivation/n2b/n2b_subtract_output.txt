@@ -13,6 +13,7 @@ Part 1. Checks of the interpolation and of the normalization
       Z = 20: 2s -0.3047 [RV1 -0.305],  2p -0.3264 [RV1 -0.326]
       Z = 40: 2s -0.3734 [RV1 -0.373],  2p -0.3996 [RV1 -0.400]
       Z = 2: 2s -0.1377 [RV1 -0.138],  2p -0.1473 [RV1 -0.147]
+  (d) 1/Z^1 weights with F/r2 -> 1/r2: <4 pi delta^3(r1)/r2>/Z^4 = 0.453703703704 (2^3S; exact 3/4 - 8/27 = 0.453703703704), direct part 0.500000000000 (exact 1/2), 2^3P 0.500000000000 (exact 2 <1/x>_2p = 1/2)
 
 Part 2. N1's complete function at 1/Z^1: remainder beyond alpha^7, dG(Z alpha), in m alpha^2 (Z alpha)^5
 ----------------------------------------------------------------------------------------------------

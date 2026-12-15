@@ -1238,3 +1238,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Three items for the lead: the P-058(c) shares, P-059(d)'s 2s value, and P-065(d)'s 2³P cusp term.
   - `tools/agent_preflight.py` printed "run: false" (a push from outside 80 minutes earlier), so it named no next task. TASKS.md still has N2b, R3, H5, RV4 and RV5 at `todo`.
 - Status: done
+
+## 2026-12-15 19:08 UTC — N2b The complete 1/Z¹ function against the all-order data
+- Did: lead run 1 (claude-opus-5-5, max effort; exploratory, D-007). Code and notes in `helium/derivation/n2b/` (NOTES.md); claim P-067 (`derived`); 5 tests.
+  - Took N1's complete retardation function and evaluated it for helium-like ions at the first order of the 1/Z expansion. There both electrons sit in plain hydrogen-like orbitals, so nothing is fitted.
+  - Subtracted it from the published all-order data for Z = 10–40 and redid R2's fits with R2's own code, imported unchanged.
+  - Also redid the reviewer RV1's test on the two-photon-exchange part of the data alone.
+- Found (estimates):
+  - **Checks.** The code reproduces N1's helium numbers and RV1's own 1/Z¹ numbers to the printed digits. Without the subtraction it gives exactly R2's result.
+  - **R2's deviation turns into agreement under R2's rules.**
+    - The gap between data and theory, D, goes from −0.25 to −0.028, −0.014 and −0.005 (2³S₁, 2³P₀, 2³P₂). The error bars are 0.12, 0.09 and 0.10.
+    - Every verdict changes from "in between" to "agree". The outcome changes from O3 ("a hint at the 1/Z¹ part") to O6 ("the test cannot tell").
+    - Why "cannot tell": the error bars are still as large as an error of the anomaly's size would be.
+  - **The two-photon-exchange part of the 2³S data now closes exactly.** After the subtraction it is flat in Z, at 0.5418. N2 had computed this constant from the α expansion as 0.5424 ± 0.0013. RV1 needed a hand factor of 1.1; that factor is now accounted for by the diagram class RV1 left out plus the antisymmetry of the wave function.
+  - **For the P states, RV1's open question is half settled.**
+    - In the total, which is what R2 tests, both P states agree, as 2³S does.
+    - In the two-photon-exchange part alone, a leftover remains that differs between J = 0 and J = 2. A spin-independent effect cannot cause that. Settling it needs J-dependent logarithm terms that are not published per part.
+  - Limits:
+    - The subtraction was chosen after the data were seen, so this is exploratory; R2's own result stays O3.
+    - The function is a long-range model used where the electrons overlap. Even a 17% error in it would change no verdict.
+  - Nothing in the files asked me to act outside the rules.
+- Tests: the fast set (`python -m pytest -m "not slow"`, including the new file): 409 passed, 6 skipped, none failed (4 min). The new file `tests/test_n2b_subtract.py` (5 tests, 2 s) passes again after my last change to the script, a normalization check. CI's last full run (a1802ae) passed, so there was nothing to fix first.
+- Next:
+  - For the owner: a blind checker of P-067(b), and the J-dependent α⁷ logarithms per part for the 2³P test (NOTES.md section 5).
+  - The next eligible task is R3 (`tools/agent_preflight.py`).
+- Status: done

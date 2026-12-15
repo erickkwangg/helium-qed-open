@@ -164,6 +164,13 @@ def part1_checks():
         assert abs(a - r2s) < 1.5e-3 and abs(b - r2p) < 1.5e-3
     for xa, nm in ((2 * alpha, "Z = 2"),):
         say(f"      {nm}: 2s {dG(xa, 'S_direct', 'rv1'):+.4f} [RV1 -0.138],  2p {dG(xa, 'P', 'rv1'):+.4f} [RV1 -0.147]")
+    # (d) normalization of the 1/Z^1 weights: with F/r2 -> 1/r2, <4 pi delta^3(x1)/x2>_0 = (3 pi^2/2) Int w dx
+    q_s = 1.5 * np.pi**2 * integrate(WEIGHTS["S_antisym"], 1.0)
+    q_d = 1.5 * np.pi**2 * integrate(WEIGHTS["S_direct"], 1.0)
+    q_p = 1.5 * np.pi**2 * integrate(WEIGHTS["P"], 1.0)
+    say(f"  (d) 1/Z^1 weights with F/r2 -> 1/r2: <4 pi delta^3(r1)/r2>/Z^4 = {q_s:.12f} (2^3S; exact 3/4 - 8/27 = {0.75 - 8 / 27:.12f}),"
+        f" direct part {q_d:.12f} (exact 1/2), 2^3P {q_p:.12f} (exact 2 <1/x>_2p = 1/2)")
+    assert abs(q_s - (0.75 - 8 / 27)) < 1e-12 and abs(q_d - 0.5) < 1e-12 and abs(q_p - 0.5) < 1e-12
     say()
     return out
 
