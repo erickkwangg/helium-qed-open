@@ -51,8 +51,9 @@ jobs:
           HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
           AGENT_SPEND_CAP_USD: ${{ vars.AGENT_SPEND_CAP_USD }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
-          # Fable's usage limit was reached; tasks tagged `fable` wait until it resets (DEVIATIONS.md D-012).
-          FABLE_UNAVAILABLE_UNTIL: "2026-12-19T22:00:00Z"
+          # While Fable is at its usage limit, set this to the reset time (ISO 8601, UTC) and
+          # tasks tagged `fable` wait (DEVIATIONS.md D-012). Empty: Fable is available (D-013).
+          FABLE_UNAVAILABLE_UNTIL: ""
         run: |
           EXTRA=""
           if [ "$FORCE" = "true" ]; then EXTRA="--ignore-local-activity"; fi
@@ -211,7 +212,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git pull --quiet --rebase origin main || true
-          if FABLE_UNAVAILABLE_UNTIL="2026-12-19T22:00:00Z" python3 tools/agent_preflight.py --has-key true --ignore-local-activity | grep -q '^run: true'; then
+          if FABLE_UNAVAILABLE_UNTIL="" python3 tools/agent_preflight.py --has-key true --ignore-local-activity | grep -q '^run: true'; then
             gh workflow run helium-agent.yml --repo "$GITHUB_REPOSITORY" --ref main -f force=true
             echo "Started the next run."
           else
