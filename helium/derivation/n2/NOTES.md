@@ -20,11 +20,13 @@ The VP group should extrapolate simply; its polynomial intercepts are 0.054–0.
 | **T_VP** | **+0.057 432** (u 7 × 10⁻⁷) | E_VP of PYP21 at Z⁵ with H2's inputs |
 | c₇₁ of E_exch | −0.070 889 42 | equals the value RV1 assumed (H2 run 1) |
 | **T_N, E_exch part** | **+0.221 706** (u 3 × 10⁻¹²) | E_exch of PYP21 at Z⁵ (ln Z dropped; see section 2) |
-| T_N, E_L cross part | **partly computed (runs 2, 4, 5 and 6)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4, the e–e Breit piece of E_L1 in section 6, E_L3's cross part in section 7, the one-body-current piece of E_L2 in section 8; E_L1's one-body piece is still missing |
+| T_N, E_L cross part | **+0.3207 (u 0.0013), computed (runs 2 and 4–7)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross, so β_L1,cross = 0.8955. The pieces: two-body current (section 4), E_L1's e–e Breit part (section 6), E_L3's cross part (section 7), E_L2's one-body current (section 8), E_L1's one-body part (section 9); the sum is in section 9.4 |
 | T_SE, E_SE formula part | +0.229 330 (u 6 × 10⁻⁶) | E_SE of PYP21 at Z⁵ |
 | T_L (all of E_L at Z⁵) | +2.269 55 | implied by the published total, not computed |
 
 2³P centroid (same scripts): T_VP = +0.024 143, c₇₁,VP = +0.003 648; E_exch part of T_N = +0.208 234, c₇₁ = −0.078 771; coefficient of β_L1,cross 0.318 310.
+
+**Answer (run 7, section 9.4): T_N(2³S) = 0.5424 (u 0.0013; estimate).** It is 0.21 above the polynomial window and 0.0024 above the model window's upper edge. So it supports the model picture below (*judgment*; section 9.4 says what it does not show). The rest of this section is run 1's set-up of the question.
 
 **So T_N(2³S) = 0.2217 + 0.3581 β_L1,cross.** Which picture the α expansion supports depends on one number not yet computed: the 1/Z¹ coefficient of the cross terms between the electrons in the relativistic Bethe logarithm.
 - RV1's model picture (T_N = 0.50–0.54) needs T_L,cross = +0.28 to +0.32, that is β_L1,cross = +0.78 to +0.89.
@@ -428,6 +430,8 @@ Item 1 of section 7.6: the cross term of E_L2's one-body current at first order 
 
 ### 8.6 Next run, in order
 
+> Run 7 did items 1 and 2 (section 9). It did not need RBL22's eq:r:1–r:6 for the main method; it used and checked their one-electron form in check (vii).
+
 1. **E_L1's one-body terms at first order (the last missing piece).**
    - Definition: RBL22 eq:12, P_L1 = 2⟨H_B G′ P G P⟩ + ⟨P G (H_B − ⟨H_B⟩) G P⟩, with the one-body part of H_B (eq:7).
    - The cross part (p₁ at one photon vertex, p₂ at the other) at first order in 1/r₁₂ is second order in two perturbations, H_B and V. H_B and V can each sit in the bra or ket wave function, between the resolvents, or in the energy (⟨H_B⟩ and E₁).
@@ -450,7 +454,94 @@ Item 3 of section 7.6. Run 5 reduced ⟨p₁Tp₁⟩₀ to two radial integrals 
 - **F1 = 176/81 + ln(16√3/243) = Q₁₈,₀ exactly** (H2's exact leading value), and **F2 = −1/486 exactly**.
 - So run 5's e–e part of the target D, −(7/15)Q6T₀ + Q₁₈,₀ − 1/486, is exact, given run 5's reduction (by parts and the angular average, derived in its docstring) and YPP18's printed T₅–T₇ (read, not re-derived).
 
-## 9. Files
+## 9. Run 7: E_L1's one-body cross term, and T_N
+
+> Run 7: 2026-12-15, GitHub Actions run 49440308919, Claude Opus 5.5 (claude-opus-5-5, max effort). The values are **estimates** (pseudo-state sums). The one-electron shifts, the Z-scaling test and the identity of check (vii) are exact.
+
+### 9.1 What was computed ([n2_l1b_cross.py](n2_l1b_cross.py) → [output](n2_l1b_cross_output.txt))
+
+Item 1 of section 8.6: the cross term of E_L1's one-body Breit operators, b = −p⁴/8 + (πZ/2)δ³(r) on each electron, at first order in 1/Z, for 2³S.
+- **Idea.** RBL22's P_L1 (eq:12) is exactly d/dλ of the nonrelativistic P(k) = ⟨PGP⟩ under H → H + λH_B. The one-body part of H_B only changes the one-electron Hamiltonian, h → h + λb, in every channel.
+  - So the cross part at first order in V = 1/r₁₂ is run 6's α⁵ analogue (vertex and both wave-function parts, dipole part of V), evaluated with λ-dependent one-electron data.
+  - E_L1,1b,cross = (2/(3π)) dI/dλ at λ = 0, with I the method-(I) finite part. The derivative is a central difference (λ = 10⁻¹⁵, 50 digits).
+  - The λ-dependent data: the 1s and 2s energies and orbitals (first order, from the s-channel pseudo-states), the p-channel pseudo-states of h + λb, and V's dipole matrix elements with the changed orbitals.
+  - D_L1,cross = 0 (section 8.5), and the pseudo-state D stays 0 at every λ. So the finite part subtracts only A.
+  - Spin–orbit terms drop out: they are rank 1 in the orbital space, and the dipole sum of an S state is a scalar.
+- **The p channel.** The p basis contains e^(−ζr), so that R′ is in the span, and ⟨p⁴⟩ diverges on those functions.
+  - On the true intermediate states (regular p waves) p⁴/4 = (h + 1/r)², and δ³ gives 0.
+  - So b is −½(h_Gal + 1/r)² there: the basis matrix −½[HS⁻¹H + HS⁻¹W + WS⁻¹H + W2], with W = ⟨1/r⟩ and the finite W2 = ⟨1/r²⟩.
+  - *Judgment:* this converges to the true matrix elements. For Galerkin resolvent images h_Gal u_N → hu, and u_N/r → u/r by Hardy's inequality.
+- **The s channel.** True matrix elements of b: finite on Slater s functions φ_i, with the δ³ term φ_i(0)φ_j(0)/8.
+- RBL22's regularised operators (eq:r:1–r:6) are not needed for the main method. Section 8.6 asked to check eq:r:2 before using it. Only its one-electron form is used, in check (vii), and it is checked there.
+- **Radial double integrals:** run 4's formula, with a finite-sum form (a Frullani integral for r⁻¹) at 110 digits in place of the ₂F₁. It is about 40 times faster and agrees with the ₂F₁ form to 10⁻⁴⁰ (test).
+
+### 9.2 Checks
+
+- **Z-scaling, the strongest test of the machinery.** With b = 1/r the one-electron Hamiltonian is p²/2 − (1 − λ)/r.
+  - The first-order cross integral scales as Z′³ (Z′⁴ from the k integral, 1/Z′ from V; D = 0, so no log). So dI/dλ = −3I(0) exactly, and A = −2⟨p₁·p₂⟩ scales as Z′.
+  - The code gives dI/dλ + 3I(0) = 1 × 10⁻⁸ (spacing 2^(1/2)), 2 × 10⁻¹³ (2^(1/3)) and 5 × 10⁻¹⁶ to 5 × 10⁻¹⁹ (2^(1/4)); dA/dλ + A(0) = 2 × 10⁻¹⁶ to 2 × 10⁻¹⁸ (2^(1/4)).
+  - This checks every part of the λ machinery (orbital changes, energy shifts, p-state perturbation, V matrices), except the (h + 1/r)² form of the p channel.
+- **One-electron shifts, exact:** ⟨b⟩ = −1/8 (1s) and −5/128 (2s), the Dirac values without spin–orbit; ⟨2p|b|2p⟩ = −7/384.
+- **λ = 0** reproduces run 1's ℓ₁,cross (1.711 041 52 × 10⁻⁴).
+- **D stays 0:** dD/dλ is below 10⁻²⁹ in every basis.
+- **The singular orbital, two ways (check vii).** The true first-order orbital is singular at the nucleus.
+  - With q = −1/(4r): bR = b′R + (h − ε)(qR), where b′ = −½(ε + 1/r)² − ¼(r/r³)·∇. This is RBL22's eq:r:1–r:2 for one electron: the δ³ term and the singular part of p⁴ cancel against (h − ε)(qR).
+  - The identity was verified on every s basis function, both sides as exact integrals: error below 4 × 10⁻³⁵.
+  - Hence δR = g′b′R − (q − ⟨q⟩)R, because g′(h − ε) = −(1 − |s⟩⟨s|). The singular +R/(4r) part is exact, and only g′b′R goes through the basis.
+  - The main method instead builds +R/(4r) from the even-tempered e^(−ζr) functions (an exponential-sum approximation of 1/r down to r ~ 1/ζ_max).
+  - The two agree. In the bases (−2, 8, 2), (−2, 8, 3), (−2, 12, 3), (−2, 8, 4) and (−2, 12, 4) (notation (kmin, kmax, sub) for ζ = 2^(k/sub)), the regularised form gives −0.000 250 643, −0.000 250 146, −0.000 250 149, −0.000 250 140 and −0.000 250 140, against the main method's −0.000 243 630, −0.000 250 191, −0.000 250 189, −0.000 250 141 and −0.000 250 140. In (−2, 12, 4) they differ by 1 × 10⁻¹⁰. The regularised form converges faster: its coarsest basis is off by 5 × 10⁻⁷, the main method's by 7 × 10⁻⁶.
+  - Caught in my own work: my first version of this check had the sign of the explicit part wrong (I wrote +(q − ⟨q⟩)R). It gave +0.000 71. With the sign fixed, the two methods agree.
+- **Second discretisation of p⁴ (check vi):** −½(H + W)S⁻¹(H + W) gives the same value to 10 digits. This check is weak: in a one-off look at basis (−2, 8, 2) (not in the committed output) the two matrices differed by at most 2.5 × 10⁻⁴, against entries up to 10³.
+- **Large k:** k[kP_L1 − A_L1] falls like 1/k from k = 64 to 16 384 in every basis. So there is no 1/k, k^(−1/2) or ln k/k term, as section 6.5 expected for cross parts.
+- **Split** (a one-off run in basis (−2, 8, 2), not in the committed output): the p-channel part is −0.001 83 and the s-channel part +0.001 59; they cancel to −0.000 24. The energy shifts alone give +1.0 × 10⁻⁵.
+
+### 9.3 Result
+
+**E_L1,1b,cross = −0.000 250 14 (u 9.8 × 10⁻⁸; estimate)**, in units of mα²(Zα)⁵, RBL22's β_L convention, as the other pieces.
+- Central value: the largest basis (ζ = 2^(k/4), k/4 from −3 to 12; 65 p and 62 s functions).
+- Over the bases: −0.000 243 630 (spacing 2^(1/2)); −0.000 250 191, −0.000 250 189 and −0.000 250 189 (2^(1/3), kmax 8, 10, 12); −0.000 250 141, −0.000 250 140, −0.000 250 140 and −0.000 250 140 (2^(1/4), kmax 8, 10, 12, and kmin −3).
+- u is the largest of: twice the largest change among the largest bases (range at both ends, and spacing), the spread between the two p⁴ forms, and the difference from the regularised s channel (9.8 × 10⁻⁸, from the spacing change 2^(1/3) → 2^(1/4) at kmax 12; 3 × 10⁻¹⁶; 1.6 × 10⁻¹¹).
+- So the last piece is tiny, like the other first-order pieces (0.001 to 0.03 in size).
+
+### 9.4 T_N for 2³S ([n2_tn_assembly.py](n2_tn_assembly.py) → [output](n2_tn_assembly_output.txt))
+
+The assembly script reads each piece from its committed output file, so the sum cannot drift from them.
+
+| Piece | Run | Value | u |
+|---|---|---|---|
+| T_N(E_exch): PYP21's E_exch at Z⁵ | 1 | +0.221 706 | 3 × 10⁻¹² |
+| E_L2,B: two-body current, leading order | 2 | +0.289 268 | 8 × 10⁻⁶ |
+| E_L1,ee: e–e Breit operators, leading order | 4 | +0.001 148 | 3 × 10⁻¹¹ |
+| E_L3,cross: retardation, first order | 5 | +0.029 197 | 0.0013 |
+| E_L2,1b: one-body current, first order | 6 | +0.001 317 | 1.3 × 10⁻⁵ |
+| E_L1,1b: one-body Breit terms, first order | 7 | −0.000 250 | 1 × 10⁻⁷ |
+| **T_N** | | **0.5424** | **0.0013** |
+
+- T_L,cross = +0.3207, that is β_L1,cross = 0.8955.
+- **Comparison with the two windows** (RV1 FINDINGS.md 3.5, read, not recomputed):
+  - Polynomial window 0.31–0.33: T_N is 0.212 above its upper edge, about 160 u.
+  - RV1's model window 0.50–0.54: T_N is 0.0024 above its upper edge (1.8 u). Against the model scaled to the whole three-body logarithm, 0.5366(2), T_N is 0.0058 above it (3.8 U, U = u + 0.0002).
+- **The mirror check.** T_SE = T − T_VP − T_N = 2.1782 (u 0.0017). It lies between the all-order SE data's polynomial intercepts with the VP share of the α⁸ log moved out: quadratic 2.1627(30), cubic 2.1982(98). In the polynomial picture T_SE would be 2.39–2.41, about 0.2 above both.
+- **Reading (judgment).** The α expansion's T_N is far from the polynomial window and close to the top of RV1's model window.
+  - So the result supports the model picture. The all-order two-photon-exchange data agree with the α expansion only if they contain a non-polynomial 1/Z¹ remainder of the size RV1's retardation model gives. The self-energy group, in turn, extrapolates normally.
+  - It does not test the model's size beyond that. T_N is 0.0058 above the model scaled to the whole three-body logarithm, 3.8 times the combined numerical U (0.0015). But U leaves out the model's own approximations (frozen core; not yet blind-checked, task N3), which are probably larger (*judgment*).
+  - The comparison is not a preregistered test (D-007). Neither window is a published value, so PREREGISTRATION.md section 2's decision rule does not apply.
+- **What T_N rests on.**
+  - PYP21's E_exch formula (C0's transcriptions) with H2's inputs.
+  - RBL22's β_L convention.
+  - The vertex label for splitting E_L (section 4.1, tested by the ZQ₃ row, section 5.3).
+  - The judgment that the cross parts have no k^(−1/2) or ln k/k terms. The data of runs 5–7 support it piece by piece.
+
+### 9.5 What is not done
+
+- **2³P₀ and 2³P₂.** Not feasible inside N2. They need the J-dependent α⁷ terms of each group (arXiv:1001.5116v2) and S_FS (section 3, item 3), plus the cross terms of the relativistic Bethe logarithm for a P state. That means a new set of runs like runs 2–7. *Proposal for the owner:* a separate task, if the 2³P comparison is wanted.
+- **A global log check, not yet made.** The five computed log constants add up to D_cross = −0.666 06 at Z⁵ (n2_tn_assembly_output.txt, last block):
+  - D_2b,cross −0.602 162 (run 2), D_L1,ee −1/324 (run 4), D_L3,cross −0.063 638 (run 5), D_L2,1b +0.002 827 (run 6), D_L1,1b 0 (run 7).
+  - Run 2's pattern needs 3πc_L = −0.664 208 for the ZQ₃, ZQ₆₂ and ZQ₁₈ part. The remaining −0.001 85 should be accounted for by the e–e operators (Q₆T, Q₁₀), whose log pattern run 2 left open.
+  - A future run, or a checker, could close this.
+- **An independent check.** Nothing in N2 is reproduced yet. *Proposal for the owner:* a blind checker task for T_N(2³S), from the definitions (RBL22 eq:11–16, PYP21's E_exch), without this file.
+
+## 10. Files
 
 | File | What |
 |---|---|
@@ -471,3 +562,7 @@ Item 3 of section 7.6. Run 5 reduced ⟨p₁Tp₁⟩₀ to two radial integrals 
 | tests/test_n2_l2a_cross.py | Run 6: the source and a₁, the exact D target, the pole formulas against brute force (zero and equal poles), a small basis (Galerkin weights, degenerate 2p, A, D, the α⁵ analogue), the committed result (5 tests, about 40 s) |
 | [n2_ptp_exact.py](n2_ptp_exact.py), [n2_ptp_exact_output.txt](n2_ptp_exact_output.txt) | Run 6, section 8.7: run 5's radial integrals for ⟨p₁Tp₁⟩₀ in exact arithmetic (about 30 s) |
 | tests/test_n2_ptp_exact.py | Run 6: F1 = Q₁₈,₀ and F2 = −1/486 exactly; the committed output (2 tests, about 25 s) |
+| [n2_l1b_cross.py](n2_l1b_cross.py), [n2_l1b_cross_output.txt](n2_l1b_cross_output.txt) | Run 7, section 9: E_L1's one-body Breit cross term at first order as a λ-derivative; the Z-scaling check; the second p⁴ form; the regularised s channel; large-k data (eight bases plus the checks, about 15 minutes on a 4-core runner; `--quick` runs two) |
+| tests/test_n2_l1b_cross.py | Run 7: the finite-sum radial integrals against the ₂F₁ form, the exact one-electron shifts, the Z-scaling check and the α⁵ limit, the smallest committed Breit value and its large-k fall-off, the regularised s channel (identity and agreement), the committed result (6 tests, about 1 minute) |
+| [n2_tn_assembly.py](n2_tn_assembly.py), [n2_tn_assembly_output.txt](n2_tn_assembly_output.txt) | Run 7, section 9.4: T_N(2³S) summed from the committed outputs of runs 1–7, the comparison with both windows, the mirror T_SE, and the sum of the log constants (seconds) |
+| tests/test_n2_tn_assembly.py | Run 7: the six pieces as read from the outputs, the committed sum and its reading (2 tests, seconds) |

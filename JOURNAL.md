@@ -736,3 +736,47 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   Claim P-046 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
 - Status: in progress (E_L2's one-body cross piece is done and checked; E_L1's one-body piece remains; NOTES.md section 8.6 says where to resume)
+
+## 2026-12-15 02:28 UTC — N2 The α⁷ constant of the two-photon-exchange group at 1/Z¹ (run 7)
+- Did: finished N2 for the 2³S state.
+  - The question: RV1 found two readings of the all-order data for the two-photon-exchange constant T_N.
+    - 0.50–0.54 if RV1's retardation model is real.
+    - 0.31–0.33 if the data simply extrapolate as polynomials.
+    - The α expansion's own T_N decides between them.
+  - This run computed the last missing piece of T_N. It is the "cross" term from the one-body relativistic corrections inside E_L1 (−p⁴/8 and the nuclear contact term), to first order in the repulsion between the electrons.
+  - How: E_L1 is the change of the ordinary Bethe-log integral when each electron's Hamiltonian changes by a small amount λb. So the run recomputed run 6's lower-order (α⁵) cross term with the changed one-electron states, and took the derivative in λ.
+  - Then a short script added up all six pieces of T_N, reading each from its committed output file.
+  - Code: helium/derivation/n2/n2_l1b_cross.py and n2_tn_assembly.py; notes in NOTES.md section 9; 8 new tests. Exploratory (D-007).
+- Found:
+  - **The last piece is tiny: −0.000 250 14** (u 9.8 × 10⁻⁸; estimate).
+  - **T_N = 0.5424 (u 0.0013).**
+    - That is 0.21 above the polynomial window, more than 100 times u.
+    - It is 0.0024 above the top of RV1's model window.
+  - **So the α expansion supports the model picture** (*judgment*).
+    - The all-order two-photon-exchange data match the α expansion only if they contain a remainder that is not a polynomial in Zα, of about the size RV1's retardation model gives.
+    - The self-energy group then needs T_SE = 2.1782. That sits between its own all-order data's two fits (2.163 and 2.198). The polynomial picture would need 2.39–2.41.
+  - What this does not show:
+    - It does not confirm the model's size. T_N is 0.0058 above the model's value scaled to the whole three-body logarithm (0.5366). That is 3.8 times our combined numerical uncertainty, but that uncertainty leaves out the model's own approximations (frozen core), which N3 has not checked yet.
+    - Neither window is a published value, so this is not a preregistered test.
+  - Checks:
+    - **Z-scaling.** If the relativistic term is replaced by 1/r, the change is just a change of the nuclear charge. The answer must then be exactly −3 times the α⁵ value. The code gives that to better than 10⁻¹⁵, which tests the whole derivative machinery.
+    - The one-electron relativistic shifts come out exactly (−1/8, −5/128, −7/384).
+    - The hard part is how the 1s and 2s orbitals change, which blows up like 1/r at the nucleus. It was done two ways: through the basis, and with the singular part put in exactly using the 2022 paper's identity (checked on every basis function). They agree (to 1 × 10⁻¹⁰ in the largest common basis).
+    - At large photon energy the integrand falls off fast, with no slow tails (no k^(−1/2) or ln k/k terms).
+  - Caught in my own work: my first version of the second method had a sign error. It gave +0.000 71 instead of −0.000 25; I fixed it before relying on it, and a test now checks the agreement.
+  - 2³P is not done. It needs the J-dependent α⁷ terms and a P-state version of runs 2–7, a project of its own.
+  - Nothing in the papers asked me to act outside the rules.
+- Tests: 474 passed, 6 skipped, none failed, for the full suite before my edits. It ran in three parallel groups:
+  - test_a1 … test_x1 without the h3, h4, h5 and N2 files: 362 passed, 6 skipped (19 min);
+  - test_h3_operators … test_h4_gauge: 46 passed (16 min);
+  - test_h4_gauge_allorders … the N2 files: 66 passed (18 min). This includes test_h4_gauge_operator.py, which passed on this runner.
+
+  After the last change to each new file, its tests were run again: test_n2_l1b_cross.py (6) and test_n2_tn_assembly.py (2) passed.
+  - Caught on the way: the assembly script first set mpmath's global precision to 30 digits when imported, which made 5 tests collected after it fail. It now uses a local precision, and the new tests pin 50 digits. The ledger and smoke tests were run again after the edits to CLAIMS.md, TASKS.md and this journal.
+- Next:
+  - N2 is done for 2³S. Proposals for the owner (NOTES.md 9.5):
+    1. a blind checker task for T_N(2³S);
+    2. 2³P as its own task, if wanted;
+    3. a global check that the cross pieces' log constants cancel E_exch's ln Z terms, including the e–e operators run 2 left open (their sum is in n2_tn_assembly_output.txt).
+  - Claim P-047 (derived, exploratory). Preflight (with --ignore-local-activity) now picks N3 (todo); N5 and R3 also remain, so the setup phase is not complete.
+- Status: done (2³S; 2³P is not feasible inside N2, NOTES.md 9.5)
