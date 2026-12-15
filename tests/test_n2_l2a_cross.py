@@ -65,7 +65,7 @@ def test_pole_formulas_against_brute_force():
 def test_small_basis():
     """A 21-function p basis: direct and Galerkin weights of p p^2 agree; <2p|p|2s> = 0 and the doubly degenerate
     vertex term vanishes; A is converged to 1e-9; the pseudo-state D approaches the exact target; the alpha^5 analogue
-    reproduces run 1's l1_cross."""
+    reproduces run 1's l1_cross; moving the singular source to the other vertex gives the same k P(k)."""
     r = l2a.compute(-2, 6, 2, mp.mpf(1) / 3)
     ch, mo = r["ch"], r["mo"]
     assert ch["gal_err"] < mp.mpf(10) ** -30
@@ -73,6 +73,15 @@ def test_small_basis():
     assert abs(mo["A"] - mp.mpf("0.0164636548912")) < mp.mpf(10) ** -9
     assert abs(mo["D"] - mp.mpf("0.0028269806939185744")) < mp.mpf(2) * mp.mpf(10) ** -6
     assert abs(r["l1"] - mp.mpf("1.711041519428e-4")) < mp.mpf(10) ** -10
+    # exchange/Hermiticity: <p1 p1^2 G p2> = <p1 G p2 p2^2>; with the singular source moved to the other vertex the
+    # pseudo-state function k P(k) is the same (A, D, I equal; pwf_L and pwf_R swap)
+    V2, P2 = l2a.poles1(ch, "p", "P3", mp.mpf(1) / 3, mp.mpf(-2))
+    mo2 = l2a.moments(V2, P2)
+    for key in ("A", "D", "I", "Iv"):
+        assert abs(mo[key] - mo2[key]) < mp.mpf(10) ** -35
+    assert abs(mo["Il"] - mo2["Ir"]) < mp.mpf(10) ** -35 and abs(mo["Ir"] - mo2["Il"]) < mp.mpf(10) ** -35
+    for k in (mp.mpf(1), mp.mpf(37)):
+        assert abs(l2a.Rk1(r["V"], r["P"], k) - l2a.Rk1(V2, P2, k)) < mp.mpf(10) ** -40
 
 
 def test_committed_output():
