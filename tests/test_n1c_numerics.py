@@ -20,8 +20,8 @@ def _load():
 
 @pytest.fixture(scope="module")
 def setup():
+    old = mp.mp.dps          # restore the caller's precision (importing the module sets 50)
     N = _load()
-    old = mp.mp.dps
     mp.mp.dps = 40
     resp = N.Response(n_disc=80, n_mom=12, h_c=mp.mpf("0.2"), x_c=(-70, 130))
     TF = N.TFunction(resp, h=mp.mpf("0.2"), x_range=(-45, 40))

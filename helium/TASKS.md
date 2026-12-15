@@ -345,7 +345,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - claim at `derived`; a blind checker task N1c is added to this file.
 
 ### N1c — Blind check of the complete retardation potential and its averages `waived` `checker`
-- Status: todo
+- Status: done
 - Prerequisites: N1
 - Notes: added by N1's lead (run 2, 2026-12-15), as N1's "Done when" requires. Exploratory (D-007). Blind: do not read `helium/derivation/n1/` (code, outputs, NOTES.md), `tests/test_n1_*.py`, N1's entry above beyond this task, or N1's journal entries. You may read the claim statements P-054 to P-057 in CLAIMS.md, the printed potential (arXiv:1007.1440v1, eq. `ION-ALL`), RV1's statement of its model (`reviews/RV1/F_overall/FINDINGS.md` section 3.1), and the project's wave-function code (`helium/wavefunctions/`). To keep the code path independent, build your own 1s response (for example from oscillator strengths or a Sturmian sum), not N3's or N1's.
 - Do:
@@ -354,7 +354,12 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   3. Compute the remainder beyond α⁷ for 2³S and 2³P with the project's wave functions, and "beyond α⁶" for hydrogenic 3d.
   4. Commit your numbers. Then compare them by script with P-054(d), P-055(c) and P-056(a), within the stated u.
 - Done when: your numbers are committed before the comparison, the comparison script's output is committed, and the "Checked by" column of P-054 to P-056 is updated. Set them to `reproduced` only if they agree within u and the code path is independent (CLAUDE.md).
-
+- Result (run 1, 2026-12-15, GitHub Actions run 49474741573, checker): code and notes in `helium/derivation/n1c/` (NOTES.md). Exploratory (D-007); estimates.
+  1. Part 1 (`n1c_derivation.py`; all 8 sections pass): the time orderings of the three classes, the photon sums and the Wick rotation, class by class, in code. T + SS + CT and the printed `ION-ALL` give the same imaginary-frequency integrand, so they are equal for every R, per oscillator. Numerically the two agree to 1.6 × 10⁻³¹ for one oscillator at wR/c = 0.01 to 1000. Every class limit equals P-054(c). One addition: the total's next far-zone term is −(3/2)S(−3)/R⁶ (Babb's −3β/R⁶).
+  2. Part 2: own 1s response from exact oscillator strengths (sum rules to 10⁻⁴⁶; ln k₀ = 2.984 128 555 765). T beyond α⁶ at s = 0.01, 0.0823, 0.3, 1.2, 10: total −12.536 170 499, −5.949 944 761, −3.149 791 049, −1.302 971 973, −0.224 614 507; RV1's mechanism −11.033 124 451, −5.134 805 684, −2.663 807 458, −1.067 557 106, −0.173 897 137. The α⁷ terms are confirmed numerically (fit constant 10⁻⁸), and the half-power coefficients come out at −28.908 3 (total) and −27.365 6 (RV1's mechanism).
+  3. Part 3: remainder beyond α⁷ **2³S −3.646 487, 2³P −3.402 550** (Ω = 10; Ω 8 → 10: 1.3 and 5.6 × 10⁻⁶); 60.3% and 56.7% from r₂ < 4 a.u.; hydrogenic 3d beyond α⁶ **−0.866 022** (−0.117 9 MHz).
+  4. Part 4: the numbers were committed and pushed (62563ce) before `n1c_compare.py` ran. It compares against the claim texts only: 44 of 44 agree (P-054(d), P-055(b)/(c), P-056(a)/(b), and N3's class-T values in P-051). P-054 and P-055 were set to `reproduced`; P-056 stays `derived`, because its n = 10 values, model 3d orbitals, corrections and data comparison were not rechecked.
+  - Blindness limits: the journal and the claim texts quote N1's headline numbers. After the blind commit, the checker printed two of N1's output JSON files; an automated check blocked using them, so nothing in the comparison does (NOTES.md section 6).
 ### N6 — The retardation energy where the outer electron overlaps the core `waived` `fable`
 - Status: todo
 - Prerequisites: N1

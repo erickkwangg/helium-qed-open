@@ -1,0 +1,158 @@
+{
+ "time_orderings": {
+  "CT_sum_phases": "-2/(omega + w)",
+  "CT_mode_factor": "-f/(w*(omega + w))",
+  "CT_ok": true,
+  "T_bracket": "f*w*(omega + omega_p + w)/((omega + omega_p)*(omega + w)*(omega_p + w))",
+  "T_ok": true,
+  "SS_sum": "-1/(omega + omega_p)",
+  "T_plus_SS": "-f*omega*omega_p/((omega + omega_p)*(omega + w)*(omega_p + w))",
+  "T_plus_SS_ok": true,
+  "n_orderings": {
+   "CT": 6,
+   "T": 3,
+   "SS": 2
+  }
+ },
+ "photon_sums": {
+  "polarization": true,
+  "M_tensor": true,
+  "contraction": true,
+  "CT_contraction": true,
+  "CT_angular": true,
+  "CT_prefactor": true,
+  "TSS_prefactor": true,
+  "M_xx_numeric_dev": 7.395570986446986e-32
+ },
+ "xi_identities": {
+  "three_factor": true,
+  "two_factor": true,
+  "numeric_dev": 4.930380657631324e-32
+ },
+ "radial": {
+  "A0": true,
+  "A2": true,
+  "max_rel_dev_numeric": 4.930380657631324e-30
+ },
+ "CT_rotation": {
+  "h2_real_part": true,
+  "axis": true,
+  "Re_beta": true,
+  "arc": true,
+  "S_m3_subtraction": true,
+  "laurent_cm2": "-3*I/b**3",
+  "laurent_cm1": "0",
+  "max_rel_dev_numeric": 7.360703334436217e-26
+ },
+ "combination": {
+  "TSS_prefactor": true,
+  "TSS_kernel": true,
+  "J_SS": "3/2",
+  "E_SS": "-alpha^3/(2 pi R^3)",
+  "integrand_identity": true
+ },
+ "printed": {
+  "I_is_Im": true,
+  "at_iy": true,
+  "laurent": true,
+  "arc": true,
+  "Re_F": true,
+  "axis": true,
+  "S_m3_subtraction": true,
+  "numeric_rows": [
+   {
+    "wR_over_c": "0.01",
+    "printed_real_k": "49633427.5190636018234178",
+    "imaginary_form": "49633427.5190636018234178",
+    "classes_sum": "49633427.5190636018234178"
+   },
+   {
+    "wR_over_c": "0.1",
+    "printed_real_k": "4667.773850980454887734486",
+    "imaginary_form": "4667.773850980454887734486",
+    "classes_sum": "4667.773850980454887734486"
+   },
+   {
+    "wR_over_c": "1",
+    "printed_real_k": "0.3077328443793496566915872",
+    "imaginary_form": "0.3077328443793496566915872",
+    "classes_sum": "0.3077328443793496566915872"
+   },
+   {
+    "wR_over_c": "10",
+    "printed_real_k": "0.000007431850489338919290858779",
+    "imaginary_form": "0.000007431850489338919290858779",
+    "classes_sum": "0.000007431850489338919290858779"
+   },
+   {
+    "wR_over_c": "100",
+    "printed_real_k": "8.605351639132653748525445e-11",
+    "imaginary_form": "8.605351639132653748525445e-11",
+    "classes_sum": "8.605351639132653748525445e-11"
+   },
+   {
+    "wR_over_c": "1000",
+    "printed_real_k": "8.738540172821372074595548e-16",
+    "imaginary_form": "8.738540172821372074595548e-16",
+    "classes_sum": "8.738540172821372074595548e-16"
+   }
+  ],
+  "max_rel_dev_printed": 1.5588422509813944e-31,
+  "max_rel_dev_classes": 4.331765559402248e-37
+ },
+ "limits": {
+  "CT": {
+   "K0": "-1/2",
+   "K1": "0",
+   "K2": "1/8",
+   "K3": "-1/15",
+   "Ktilde(-1)": "1/3",
+   "Ktilde(1)": "-2",
+   "alpha2_R4_per_S(-1)": "1/2",
+   "alpha3_R3": "-2/(3*pi)",
+   "alpha4_R2_per_S(1)": "1/8",
+   "far_alpha_alphad_R5": "4/pi",
+   "log_weight_pK3": "-2/15"
+  },
+  "TSS": {
+   "K0": "0",
+   "K1": "0",
+   "K2": "3/4",
+   "K3": "-4/3",
+   "Ktilde(-1)": "1/2",
+   "Ktilde(1)": "5/4",
+   "alpha2_R4_per_S(-1)": "0",
+   "alpha3_R3": "-1/(2*pi)",
+   "alpha4_R2_per_S(1)": "3/8",
+   "far_alpha_alphad_R5": "-5/(4*pi)",
+   "log_weight_pK3": "-4/3"
+  },
+  "TOT": {
+   "K0": "-1",
+   "K1": "0",
+   "K2": "1",
+   "K3": "-22/15",
+   "Ktilde(-1)": "7/6",
+   "Ktilde(1)": "-11/4",
+   "alpha2_R4_per_S(-1)": "1/2",
+   "alpha3_R3": "-7/(6*pi)",
+   "alpha4_R2_per_S(1)": "1/2",
+   "far_alpha_alphad_R5": "11/(4*pi)",
+   "log_weight_pK3": "-22/15"
+  },
+  "T_alpha3_R3_near": "0",
+  "SS_alpha3_R3": "-1/(2*pi)",
+  "total_alpha3_R3": "-7/(6*pi)"
+ },
+ "status": {
+  "1_time_orderings": true,
+  "2_photon_sums": true,
+  "3_xi_identities": true,
+  "4_radial": true,
+  "5_CT_rotation": true,
+  "6_combination": true,
+  "7_printed": true,
+  "8_limits": true
+ },
+ "all_pass": true
+}

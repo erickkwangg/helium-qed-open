@@ -1,0 +1,158 @@
+Task N1c, part 1 (checker, blind): derivation of T + SS + CT and identity with arXiv:1007.1440v1 eq. (ION-ALL).
+Exploratory (DEVIATIONS.md D-007). Exact steps in SymPy 1.14.0; numerics in mpmath 1.3.0.
+
+====================================================================================================
+1. Time orderings (code walks every ordering; per ordered photon pair / per photon mode)
+====================================================================================================
+CT class: vertices C (Coulomb dipole), P (core p.A), O (outer p.A)
+  CPO: E1, E2 = w, omega; phase_P*phase_O/(E1 E2) = -1/(2*omega)
+  COP: E1, E2 = w, omega + w; phase_P*phase_O/(E1 E2) = -1/(2*omega + 2*w)
+  PCO: E1, E2 = omega + w, omega; phase_P*phase_O/(E1 E2) = w/(2*omega*(omega + w))
+  POC: E1, E2 = omega + w, w; phase_P*phase_O/(E1 E2) = -1/(2*omega + 2*w)
+  OCP: E1, E2 = omega, omega + w; phase_P*phase_O/(E1 E2) = w/(2*omega*(omega + w))
+  OPC: E1, E2 = omega, w; phase_P*phase_O/(E1 E2) = -1/(2*omega)
+  sum = -2/(omega + w)
+  times d^2/3 = f/(2w): -f/(w*(omega + w))   [expected -f/(w(w+omega))]: True
+T class: core p.A twice, outer seagull (A^2/2 matrix element (1/c^2) N N' (eps.eps') e^{...})
+  PPS: E1, E2 = omega + w, omega + omega_p; (core phase)/(E1 E2) = w**2/((omega + omega_p)*(omega + w))
+  PSP: E1, E2 = omega + w, omega_p + w; (core phase)/(E1 E2) = w**2/((omega + w)*(omega_p + w))
+  SPP: E1, E2 = omega + omega_p, omega_p + w; (core phase)/(E1 E2) = w**2/((omega + omega_p)*(omega_p + w))
+  sum x d^2/3 = f*w*(omega + omega_p + w)/((omega + omega_p)*(omega + w)*(omega_p + w)); equals f w (w+om+om')/((w+om)(w+om')(om+om')): True
+SS class: core seagull e^2 A(0)^2/2, outer seagull e^2 A(R)^2/2
+  S1S2: E = omega + omega_p; (1/2) x 1/(E0 - E) = -1/(2*(omega + omega_p))
+  S2S1: E = omega + omega_p; (1/2) x 1/(E0 - E) = -1/(2*(omega + omega_p))
+  sum = -1/(omega + omega_p) per electron; assigned to the oscillators with weight f (TRK sum f = 1)
+  T + SS = -f*omega*omega_p/((omega + omega_p)*(omega + w)*(omega_p + w)); equals -f om om'/((w+om)(w+om')(om+om')) (length form): True
+--> section 1_time_orderings: PASS
+
+====================================================================================================
+2. Photon sums: polarizations and angles
+====================================================================================================
+sum_{lam,lam'} (eps.eps')^2 = 3 - |k|^2 - |q|^2 + (k.q)^2 -> 1 + (k^.q^)^2 for unit vectors: True
+M_ab = (4 pi/3)[2 j0 delta_ab + j2 (3 n_a n_b - delta_ab)] (xx and zz components, exact): True
+  numerical M_xx(2.7) by 2D quadrature: 0.15783756252055222798 vs 0.15783756252055222798
+sum_ab M_ab(kR) M_ab(k'R) = (32 pi^2/3)[2 j0 j0' + j2 j2']: True
+(delta_ab - k_a k_b) d_b E_a = -(1 - 3 (k^.R^)^2)/R^3 (E = x/|x|^3, |k| = 1): True
+int_-1^1 (1 - 3 mu^2) e^(i x mu) dmu = 4 j2(x)  -> angular factor 8 pi j2(kR): True
+E_CT = (2f/(pi w c^3 R^3)) int_0^inf domega omega j2(omega R/c)/(w + omega): True
+E_T+SS = -(2f/(3 pi^2)) int int dk dk' k^2 k'^2 [2 j0 j0' + j2 j2'] / ((w+ck)(w+ck')(ck+ck')): True
+E_SS   = -(2/(3 pi^2 c^3 R^3)) int int dx dx' x x' [2 j0 j0' + j2 j2'] / (x + x')  (same, f -> 1, w -> 0 bracket)
+--> section 2_photon_sums: PASS
+
+====================================================================================================
+3. Imaginary-frequency identities (partial fractions in xi^2; no sympy.integrate)
+====================================================================================================
+(2/pi) int dxi xi^2/((w^2+xi^2)(om^2+xi^2)(om'^2+xi^2)) = 1/((omega + omega_p)*(omega + w)*(omega_p + w))  [partial fractions ok: True]
+   = 1/((w+om)(w+om')(om+om')): True
+(2/pi) int dxi 1/((om^2+xi^2)(om'^2+xi^2)) = 1/(omega*omega_p*(omega + omega_p)) = 1/(om om' (om+om')): True  [pf ok: True]
+(2/pi) int dxi w om om'/((w^2+xi^2)(om^2+xi^2)(om'^2+xi^2)) = (omega + omega_p + w)/((omega + omega_p)*(omega + w)*(omega_p + w))  (the T bracket / w), check: True
+  numeric check (w, om, om') = (0.37, 1.9, 0.21): 0.3599678332744185979540868 vs 0.3599678332744185979540868
+Hence, per oscillator, 1/((w+ck)(w+ck')(ck+ck')) = (2/pi) int dxi [xi^2/(w^2+xi^2)] / ((c^2k^2+xi^2)(c^2k'^2+xi^2)),
+and summing f xi^2/(w^2+xi^2) over oscillators gives xi^2 alpha(i xi), alpha(i xi) = sum f/(w^2 + xi^2).
+--> section 3_xi_identities: PASS
+
+====================================================================================================
+4. Radial integrals A_l = int_0^inf dk k^2 j_l(kR)/(c^2 k^2 + xi^2) = (1/(c^2 R)) int dx x^2 j_l(x)/(x^2 + y^2)
+====================================================================================================
+standard integrals (SymPy): int x sin x/(x^2+y^2) = sqrt(pi)*(-sqrt(pi)*sinh(y) + sqrt(pi)*cosh(y))/2; int sin x/(x(x^2+y^2)) = sqrt(pi)*(sqrt(pi)*(1 - cosh(y)) + sqrt(pi)*sinh(y))/(2*y**2); int cos x/(x^2+y^2) = sqrt(pi)*(-sqrt(pi)*sinh(y) + sqrt(pi)*cosh(y))/(2*y)
+int x^2 j0/(x^2+y^2) = (pi/2) e^-y: True;  int x^2 j2/(x^2+y^2) = (pi/2)[3/y^2 - e^-y(1+3/y+3/y^2)]: True
+  y = 0.3: quadosc 1.163674539869573538471, 0.7703062922787937688179; closed form 1.163674539869573538471, 0.7703062922787937688179
+  y = 2: quadosc 0.2125841657938181642196, 0.4871987062662634307099; closed form 0.2125841657938181642196, 0.4871987062662634307099
+  y = 7: quadosc 0.001432380841963544503796, 0.09403724854941532875341; closed form 0.001432380841963544503796, 0.09403724854941532875341
+  max relative deviation 4.93e-30
+--> section 4_radial: PASS
+
+====================================================================================================
+5. CT class: rotation of the omega integral to imaginary frequency
+====================================================================================================
+Re h2^(1)(x) = j2(x) for real x: True
+omega h2^(1)(omega b) = (-3*I/b**3)/omega^2 + (0)/omega + O(1)
+omega = i xi: omega h(omega b) d(omega) = -(1/b) e^-y (1+3/y+3/y^2) dxi (y = xi b): True
+beta(omega) = f/(w(w+omega)) [= F(k) of the printed formula]: Re beta(i xi) = alpha(i xi): True
+Re(small arc) = 3*f*(-pi*epsilon + 2*w)/(2*b**3*epsilon*w**3)
+   = 3 alpha(0)/(b^3 eps) - (3 pi/(2 b^3)) S(-3): True  (the 1/eps cancels the axis divergence -int_eps 3 alpha(0)/(b^3 xi^2))
+int_0^inf [alpha(0) - alpha(i xi)]/xi^2 dxi = pi*f/(2*w**3) = (pi/2) S(-3): True
+Hence int_0^inf domega omega j2(omega b) beta(omega) = -(1/b) int_0^inf dxi alpha(i xi) [e^-y(1+3/y+3/y^2) - 3/y^2]:
+the S(-3) arc term and the alpha(0) subtraction cancel exactly, and
+E_CT = -(2/(pi c^2 R^4)) int_0^inf dxi alpha(i xi) K_CT(xi R/c),  K_CT(y) = e^-y(1+3/y+3/y^2) - 3/y^2.
+  wR/c =  0.01: real-omega form 49789019.78572691952778   imaginary form 49789019.78572691952778
+  wR/c =   0.1: real-omega form 4798.89073055735156797   imaginary form 4798.89073055735156797
+  wR/c =     1: real-omega form 0.3569171529068789774409   imaginary form 0.3569171529068789774409
+  wR/c =    10: real-omega form 0.00001021630654488718256896   imaginary form 0.00001021630654488718256896
+  wR/c =   100: real-omega form 1.243748535705315483444e-10   imaginary form 1.243748535705315483444e-10
+  max relative deviation 7.36e-26
+--> section 5_CT_rotation: PASS
+
+====================================================================================================
+6. T + SS and the sum of all classes in the imaginary-frequency form
+====================================================================================================
+E_T+SS = -f/(3*pi*R**2*c**4) * int dxi [xi^2/(w^2+xi^2)] (2 a0^2 + a2^2),  a0 = e^-y, a2 = 3/y^2 - e^-y(1+3/y+3/y^2)
+   = -(1/(3 pi c^4 R^2)) int dxi xi^2 alpha(i xi)[...] = -(1/(pi c^2 R^4)) int dxi alpha(i xi) K_TSS(y): True
+SS: int_0^inf dy [2 e^-2y + (3/y^2 - e^-y(1+3/y+3/y^2))^2] = 1 + 1/2 = 3/2  (exact)
+   E_SS = -(1/(3 pi c^3 R^3)) * 3/2 = -alpha^3/(2 pi R^3) at every R: True
+K_TSS + 2 K_CT - [e^-2y P(y) - 3]/y^2 = 0  -> the one-photon e^-y terms cancel: True
+So E_T + E_SS + E_CT = -(1/(pi c^2 R^4)) int dxi alpha(i xi) [e^-2y P(y) - 3]/y^2
+                     = -(1/(pi R^6)) int_0^inf dxi alpha(i xi) xi^-2 [e^-2u P(u) - 3],  u = xi R/c.
+--> section 6_combination: PASS
+
+====================================================================================================
+7. The printed potential, arXiv:1007.1440v1 eq. (ION-ALL), rotated to imaginary k
+====================================================================================================
+I(x) = Im[e^(2ix)(A + iB)] for real x, A = x^-2 - 5x^-4 + 3x^-6, B = 2x^-3 - 6x^-5: True
+at x = i y: e^(2ix)(A + iB) = -e^(-2y) P(y)/y^6, P = y^4+2y^3+5y^2+6y+3: True
+Phi(k) = k^4 F(k) e^(2ikR)(A+iB)(kR) = (3*f/(R**6*w**2))/k^2 + (-3*c*f/(R**6*w**3))/k + O(1): = 3F(0)/(R^6 k^2) + 3F'(0)/(R^6 k): True
+Im(small arc eps -> i eps) = 3*f*(-pi*c*epsilon + 2*w)/(2*R**6*epsilon*w**3) = 3F(0)/(R^6 eps) - (3 pi/2) c S(-3)/R^6: True
+Re F(i kappa) = alpha(i c kappa): True
+Im[Phi(i kappa) i] = -alpha(i c kappa) e^(-2 kappa R) P(kappa R)/(kappa^2 R^6) on the axis: True
+int_0^inf [alpha(i c kappa) - alpha(0)]/kappa^2 dkappa = -pi*c*f/(2*w**3) = -(pi c/2) S(-3): True
+Axis + arc: -(1/R^6) int dkappa kappa^-2 [alpha(i c kappa) e^-2kR P - 3 alpha(0)] - (3 pi/2) c S(-3)/R^6
+          = -(1/R^6) int dkappa alpha(i c kappa) kappa^-2 [e^-2kR P - 3]  (the S(-3) terms cancel).
+With e^(-mu k) the big arc in the first quadrant vanishes (Jordan), so the Abel limit equals the rotated integral.
+V(R) = (1/(pi c)) x that, and with xi = c kappa: V(R) = -(1/(pi R^6)) int_0^inf dxi alpha(i xi) xi^-2 [e^-2u P(u) - 3],
+exactly the T + SS + CT of section 6, for every R and every oscillator (hence for any core).
+  wR/c =   0.01: printed (real k, Abel) 49633427.519063601823  imaginary form 49633427.519063601823  T+SS (xi) + CT (real omega) 49633427.519063601823   [17.6 s]
+  wR/c =    0.1: printed (real k, Abel) 4667.7738509804548877  imaginary form 4667.7738509804548877  T+SS (xi) + CT (real omega) 4667.7738509804548877   [9.4 s]
+  wR/c =      1: printed (real k, Abel) 0.30773284437934965669  imaginary form 0.30773284437934965669  T+SS (xi) + CT (real omega) 0.30773284437934965669   [9.9 s]
+  wR/c =     10: printed (real k, Abel) 7.4318504893389192909e-6  imaginary form 7.4318504893389192909e-6  T+SS (xi) + CT (real omega) 7.4318504893389192909e-6   [13.4 s]
+  wR/c =    100: printed (real k, Abel) 8.6053516391326537485e-11  imaginary form 8.6053516391326537485e-11  T+SS (xi) + CT (real omega) 8.6053516391326537485e-11   [18.5 s]
+  wR/c =   1000: printed (real k, Abel) 8.7385401728213720746e-16  imaginary form 8.7385401728213720746e-16  T+SS (xi) + CT (real omega) 8.7385401728213720746e-16   [118.0 s]
+  max |printed/imaginary - 1| = 1.56e-31;  max |classes/imaginary - 1| = 4.33e-37
+--> section 7_printed: PASS
+
+====================================================================================================
+8. Limits by class (Mellin: J(b) = int dxi alpha(i xi) K(xi b), b = R/c)
+====================================================================================================
+Near zone (b -> 0): J = (pi/2) K0 S(-1) + Ktilde(-1) b S(0) - (pi/2) K2 S(1) b^2 + O(b^3 ln b),
+  Ktilde(-1) = int_0^inf [K(y) - K0]/y^2 dy (K has no y^1 term); far zone (b -> inf): J = alpha(0) Ktilde(1)/b + ...,
+  Ktilde(1) = int_0^inf K dy. E_class = -(p/(pi c^2 R^4)) J with p = 2 (CT), 1 (T+SS, total).
+  CT: K0=-1/2, K1=0, K2=1/8, K3=-1/15; Ktilde(-1)=1/3, Ktilde(1)=-2
+      alpha^2/R^4: 1/2 S(-1);  alpha^3/R^3: -2/(3*pi);  alpha^4/R^2: 1/8 S(1);  far zone alpha alpha_d/R^5: 4/pi
+ TSS: K0=0, K1=0, K2=3/4, K3=-4/3; Ktilde(-1)=1/2, Ktilde(1)=5/4
+      alpha^2/R^4: 0 S(-1);  alpha^3/R^3: -1/(2*pi);  alpha^4/R^2: 3/8 S(1);  far zone alpha alpha_d/R^5: -5/(4*pi)
+ TOT: K0=-1, K1=0, K2=1, K3=-22/15; Ktilde(-1)=7/6, Ktilde(1)=-11/4
+      alpha^2/R^4: 1/2 S(-1);  alpha^3/R^3: -7/(6*pi);  alpha^4/R^2: 1/2 S(1);  far zone alpha alpha_d/R^5: 11/(4*pi)
+SS (exact at all R): alpha^3/R^3 coefficient -1/(2 pi); no other term.
+T = (T+SS) - SS: alpha^3/R^3 near zone 0; alpha^4/R^2 3/8 S(1); far zone alpha alpha_d/R^5 -5/(4*pi), plus the far-zone tail +alpha^3/(2 pi R^3)
+      (T+SS has no 1/R^3 term in the far zone: J has only b^-1, b^-2, ... there).
+Total alpha^3/R^3: -7/(6*pi); split T / SS / CT = 0 / -1/(2*pi) / -2/(3*pi)
+alpha^7 log (double pole at s = -3, weight p K3 x the core's S(2)-type moment): CT -2/15, T+SS -4/3, shares CT 1/11 = 8/88, T 10/11 = 80/88 (SS has no log)
+For the hydrogenic 1s core: S(-1) = 2/Z^2, S(0) = 1, S(1) = 2Z^2/3. Hence total near zone
+  alpha^2/(Z^2 R^4) + (-7/(6*pi)) alpha^3/R^3 + Z^2 alpha^4/(3 R^2) + ...; T gets 3/4 and CT 1/4 of the alpha^4 term.
+Far-zone tail of the total beyond 1/R^5 (pole of Ktilde at s = 2, K -> -3/y^2): -(3/2) S(-3)/R^6 (no c).
+  numeric CT, wR/c = 1e-4: E rho^4 = 0.49997878059 (exact 1/2); (E - 1/(2 rho^4)) rho^3 = -0.2121940951 (expected -0.2122065908 + O(rho))
+  numeric T+SS, wR/c = 1e-4: E rho^3 = -0.1591174813 (expected -0.1591549431 + O(rho))
+  numeric far zone wR/c = 1e4: CT rho^5 = 1.272939596 (4/pi = 1.273239545); T+SS rho^5 = -0.3977373904 (-5/(4pi) = -0.3978873577); total rho^5 = 0.8752022053 (11/(4pi) = 0.875352187)
+--> section 8_limits: PASS
+
+====================================================================================================
+Summary
+====================================================================================================
+  1_time_orderings: PASS
+  2_photon_sums: PASS
+  3_xi_identities: PASS
+  4_radial: PASS
+  5_CT_rotation: PASS
+  6_combination: PASS
+  7_printed: PASS
+  8_limits: PASS
+  all: PASS   (316 s)
