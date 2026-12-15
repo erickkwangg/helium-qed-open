@@ -1,0 +1,59 @@
+RV2 item 2, part 3: predictions with the complete potential, and the 3D tension redone (estimates)
+====================================================================================================
+1 alpha^7 m = 0.136154 MHz;  T(s) grids from rv2_complete_potential.json (260 points, s = 2e-04 to 60)
+interpolation test: the grid reproduces the ten directly computed values of T_model and T_complete to 3e-4
+
+A. The 2^3S level with a real (explicitly correlated) wave function: E = (2Z/(3 pi^2)) <4 pi delta^3(r1) T(Z^2 alpha r2)/r2>
+   radial weight from RV1's thomson_real_wavefunction.wavefunction_weight (Hylleraas, two basis sizes)
+   omega         Q1         Q3        Q52 | model: a7 term  beyond a6  remainder | complete: a7 term  beyond a6  remainder
+       8  16.592083   4.648720   8.125983 |         0.3529    -3.0730    -3.4259 |            0.0824    -3.5641    -3.6466
+      10  16.592075   4.648724   8.125983 |         0.3529    -3.0730    -3.4259 |            0.0824    -3.5641    -3.6466
+   PYP21 (arXiv:2103.01037v2) Table 4, 2^3S: Q1 = 16.592071, Q3 = 4.648724, Q52 = 8.125982
+   RV1's printed model row (thomson_real_wavefunction_output.txt): +0.3529, -3.0729, -3.4259
+   complete alpha^7 term in closed form, (88 Z/(90 pi)) [(ln(Z^2 alpha) + ln(k0/2) + c - gamma) Q3 + Q52] = 0.0824
+     = three-body term of E_exch, (88 Z/(90 pi)) [(ln(2 alpha) - 193/165) Q3 + Q52] = -10.5585
+       + its low-energy partner (88 Z/(90 pi)) Q3 ln(Z^2 k0/2) = 10.6409;  sum 0.0824
+   where the complete remainder comes from (omega = 10), by r2 in a.u.:
+     0-1: -0.024   1-2: -0.381   2-4: -1.796   4-8: -1.369   beyond 8: -0.076   sum -3.647
+   2^3S remainder beyond alpha^7: model -3.426, complete -3.647 alpha^7 m = -0.4965 MHz; ratio 1.064 (RV1 guessed 1.1)
+   the 2^3S anomaly in the same units: -3.505(384) alpha^7 m (E_I: experiment - theory = +0.477(52) MHz)
+   CAUTION: about half of this comes from r2 < 4 a.u., where the outer electron overlaps the core's
+   tail and exchange is not small; the long-range potential is not derived for that region.
+
+B. Hydrogenic outer orbitals (zeff = 1), energy beyond alpha^6 with the complete potential
+    orbital  beyond a6 [a7m]     x n^3     [kHz] |  a7 term alone     x n^3 | model beyond a6
+         3d          -0.8661    -23.38   -117.92 |         1.0726     28.96 |         -0.7363
+         4d          -0.3925    -25.12    -53.45 |         0.8862     56.71 |         -0.3319
+         5d          -0.2100    -26.25    -28.59 |         0.7130     89.12 |         -0.1768
+         6d          -0.1251    -27.02    -17.03 |         0.5801    125.31 |         -0.1049
+         8d          -0.0546    -27.96     -7.43 |         0.4039    206.82 |         -0.0456
+        10d          -0.0285    -28.48     -3.88 |         0.2981    298.10 |         -0.0237
+         2p          -2.9648    -23.72   -403.67 |         0.2834      2.27 |         -2.5541
+         3p          -1.0003    -27.01   -136.20 |         0.8513     22.99 |         -0.8559
+         4p          -0.4528    -28.98    -61.65 |         0.7824     50.08 |         -0.3854
+         6p          -0.1440    -31.10    -19.60 |         0.5455    117.84 |         -0.1217
+        10p          -0.0327    -32.73     -4.46 |         0.2898    289.80 |         -0.0275
+        24p          -0.0024    -33.78     -0.33 |         0.0792   1095.08 |         -0.0020
+   (3d row agrees with rv2_complete_potential.py to 2e-4: an independent radial quadrature and density)
+   The all-order energy falls as 1/n^3 (a quantum-defect-like shift); the alpha^7 term alone does not:
+   its n^3-scaled value grows with n, because (1/rho) ln rho is not a short-range potential.
+   8d: -7.4 kHz, so the 2^3S_1 - 8^3D_1 route to E_I(2^3S_1) is untouched at its 54 kHz.
+   24p: -0.33 kHz (arXiv:2501.06096v1 expects long-range Casimir-Polder effects 'well below 1 kHz' there).
+
+C. The 3D comparison with three versions of the theory (E_I, MHz; 'th-exp' from rv2_3d_comparison.py)
+   what is added to the published E_I(3D): model (RV1) +0.1002; complete potential +0.1179; complete alpha^7 term alone -0.1460
+   comparison                                                   th-exp   sigma | published   +model +complete  +a7 only   (in sigma)
+   3^3D_1 route A: C25 - DO97                                  -0.0152  0.0608 |     -0.25    +1.40     +1.69     -2.65
+   3^3D_1 route B: C25 - H24 - LU16                            +0.0473  0.0367 |     +1.29    +4.01     +4.50     -2.69
+   3^3D_1 route B0 (superseded Z17; A1's number)               -0.0080  0.0368 |     -0.22    +2.51     +2.99     -4.19
+   3^3D_1 A and B combined (correlation 0.25)                  +0.0348  0.0345 |     +1.01    +3.91     +4.42     -3.22
+   3^3D_1 A and B0 combined (superseded Z17)                   -0.0094  0.0345 |     -0.27    +2.63     +3.14     -4.50
+   3^1D_2: C25 - RE18 - HU18                                   -0.0955  0.0238 |     -4.01    +0.20     +0.94    -10.15
+   3^1D_2: CL21 - HU18                                         -0.0270  0.0394 |     -0.68    +1.86     +2.31     -4.39
+   3^1D_2: D26 E_I(2^1S_0) - HU18                              -0.0680  0.0312 |     -2.18    +1.03     +1.60     -6.87
+   sigma = experiment (+) the published theory uncertainty (23 kHz triplet, 19 kHz singlet), in quadrature.
+   A spin-independent shift cannot change the 3^1D_2 - 3^3D_1 interval, where theory - experiment is
+   +0.1417 (0.0385) MHz = 3.7 sigma (HU18 + RE18 - H24 - LU16 against Y20's 101 144.029(23)).
+   So no single common shift fits both the triplet and the singlet 3D data:
+     best common E_I shift (theory uncertainties uncorrelated): +0.0546 (0.0200) MHz, chi2 = 10.1 for 1 dof; complete potential: +0.1179
+     best common E_I shift (theory uncertainties fully correlated): +0.0806 (0.0236) MHz, chi2 = 20.9 for 1 dof; complete potential: +0.1179
