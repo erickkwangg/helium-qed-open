@@ -1,0 +1,30 @@
+N6c run 2: the first term of delta H_A against P-066(a)-(b) and P-065(g); tolerance = half a unit of the printed digit + 1e-7 (quadrature and the checker's Omega change)
+  P-066(b) 2^3S Q19 from the nuclear x pair pieces            claim +0.0546349  checker +0.054634852  |diff| 4.8e-08  tol 1.5e-07  AGREE
+  P-066(b) 2^3S Q20 from the nuclear x nuclear piece          claim +0.0270824  checker +0.027082361  |diff| 3.9e-08  tol 1.5e-07  AGREE
+  P-066(b) 2^3S Q9 from the pair x pair piece                 claim +0.0388615  checker +0.038861487  |diff| 1.3e-08  tol 1.5e-07  AGREE
+  P-066(b) 2^3S nuclear x pair, nearer electron               claim +0.0382  checker +0.038203345  |diff| 3.3e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3S nuclear x pair, farther electron              claim +0.01643  checker +0.016431507  |diff| 1.5e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3S nuclear x nuclear                             claim -0.01354  checker -0.013541181  |diff| 1.2e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3S pair x pair                                   claim -0.00972  checker -0.0097153719  |diff| 4.6e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3S whole first term                              claim +0.03138  checker +0.031378299  |diff| 1.7e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3S model <4 pi delta(r1)/r2^2>/(24Z)             claim +0.03364  checker +0.033644189  |diff| 4.2e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3S whole over model at R = 1.0                   claim +0.697  checker +0.69697215  |diff| 2.8e-05  tol 5.0e-04  AGREE
+  P-066(b) 2^3S whole over model at R = 2.0                   claim +0.947  checker +0.94724656  |diff| 2.5e-04  tol 5.0e-04  AGREE
+  P-066(b) 2^3S whole over model at R = 4.0                   claim +0.982  checker +0.98203971  |diff| 4.0e-05  tol 5.0e-04  AGREE
+  P-066(b) 2^3S whole over model at R = 10.0                  claim +0.9955  checker +0.99554041  |diff| 4.0e-05  tol 5.1e-05  AGREE
+  P-066(b) 2^3P Q19 from the nuclear x pair pieces            claim +0.0753727  checker +0.075372688  |diff| 1.2e-08  tol 1.5e-07  AGREE
+  P-066(b) 2^3P Q20 from the nuclear x nuclear piece          claim +0.090381  checker +0.090381041  |diff| 4.1e-08  tol 1.5e-07  AGREE
+  P-066(b) 2^3P Q9 from the pair x pair piece                 claim +0.0479271  checker +0.047927133  |diff| 3.3e-08  tol 1.5e-07  AGREE
+  P-066(b) 2^3P nuclear x pair, nearer electron               claim +0.05323  checker +0.053225658  |diff| 4.3e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3P nuclear x pair, farther electron              claim +0.02215  checker +0.02214703  |diff| 3.0e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3P nuclear x nuclear                             claim -0.04519  checker -0.045190521  |diff| 5.2e-07  tol 5.1e-06  AGREE
+  P-066(b) 2^3P pair x pair                                   claim -0.01198  checker -0.011981783  |diff| 1.8e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3P whole first term                              claim +0.0182  checker +0.018200385  |diff| 3.8e-07  tol 5.1e-06  AGREE
+  P-066(b) 2^3P model <4 pi delta(r1)/r2^2>/(24Z)             claim +0.03406  checker +0.034057818  |diff| 2.2e-06  tol 5.1e-06  AGREE
+  P-066(b) 2^3P whole over model at R = 1.0                   claim -0.195  checker -0.19542052  |diff| 4.2e-04  tol 5.0e-04  AGREE
+  P-066(b) 2^3P whole over model at R = 2.0                   claim +0.562  checker +0.56209092  |diff| 9.1e-05  tol 5.0e-04  AGREE
+  P-066(b) 2^3P whole over model at R = 4.0                   claim +0.949  checker +0.94893267  |diff| 6.7e-05  tol 5.0e-04  AGREE
+  P-066(b) 2^3P whole over model at R = 10.0                  claim +0.9964  checker +0.99641965  |diff| 2.0e-05  tol 5.1e-05  AGREE
+  P-065(g) 2^3S nuclear x pair, nearer + farther (0.03820 + 0.01643) claim +0.05463  checker +0.054634852  |diff| 4.9e-06  tol 1.0e-05  AGREE
+  P-065(g) 2^3P nuclear x pair, nearer + farther (0.05323 + 0.02215) claim +0.07538  checker +0.075372688  |diff| 7.3e-06  tol 1.0e-05  AGREE
+Summary: 28 of 28 rows agree.

@@ -22,3 +22,14 @@ def test_committed_comparison_with_p065e():
     assert len(rows) == 26 and sum(r["agree"] for r in rows) == 24
     assert {r["item"] for r in rows if not r["agree"]} == {
         "2^3P <p1 r12^-2 p1> (PYP21 Table 4 as quoted)", "2^3P nearer current over model at R = 1.0"}
+
+
+def test_committed_first_term_of_dHA_and_comparison():
+    res = json.loads((D / "n6c_alpha6_A.json").read_text())
+    for key in ("2^3S_Omega8", "2^3S_Omega10", "2^3P_Omega8", "2^3P_Omega10"):
+        assert abs(res[key]["norm_rel"]) < 1e-12
+        assert abs(sum(res[key]["parts"]) - res[key]["total"]) < 1e-12
+    assert abs(res["2^3S_Omega8"]["total"] - 0.0313783) < 1e-6
+    assert abs(res["2^3P_Omega8"]["total"] - 0.0182004) < 1e-6
+    rows = json.loads((D / "n6c_compare_A.json").read_text())["rows"]
+    assert len(rows) == 28 and all(r["agree"] for r in rows)

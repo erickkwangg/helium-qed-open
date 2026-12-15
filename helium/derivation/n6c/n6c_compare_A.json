@@ -1,0 +1,228 @@
+{
+ "rows": [
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S Q19 from the nuclear x pair pieces",
+   "claim_value": 0.0546349,
+   "checker_value": 0.05463485171771574,
+   "tol": 1.5e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S Q20 from the nuclear x nuclear piece",
+   "claim_value": 0.0270824,
+   "checker_value": 0.027082361255111733,
+   "tol": 1.5e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S Q9 from the pair x pair piece",
+   "claim_value": 0.0388615,
+   "checker_value": 0.03886148740451046,
+   "tol": 1.5e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S nuclear x pair, nearer electron",
+   "claim_value": 0.0382,
+   "checker_value": 0.038203345145570576,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S nuclear x pair, farther electron",
+   "claim_value": 0.01643,
+   "checker_value": 0.016431506572145163,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S nuclear x nuclear",
+   "claim_value": -0.01354,
+   "checker_value": -0.013541180627555867,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S pair x pair",
+   "claim_value": -0.00972,
+   "checker_value": -0.009715371851127615,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S whole first term",
+   "claim_value": 0.03138,
+   "checker_value": 0.03137829923903226,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S model <4 pi delta(r1)/r2^2>/(24Z)",
+   "claim_value": 0.03364,
+   "checker_value": 0.03364418933861473,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S whole over model at R = 1.0",
+   "claim_value": 0.697,
+   "checker_value": 0.6969721463624718,
+   "tol": 0.000501,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S whole over model at R = 2.0",
+   "claim_value": 0.947,
+   "checker_value": 0.9472465611526466,
+   "tol": 0.000501,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S whole over model at R = 4.0",
+   "claim_value": 0.982,
+   "checker_value": 0.9820397122623384,
+   "tol": 0.000501,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3S whole over model at R = 10.0",
+   "claim_value": 0.9955,
+   "checker_value": 0.9955404115008358,
+   "tol": 5.1e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P Q19 from the nuclear x pair pieces",
+   "claim_value": 0.0753727,
+   "checker_value": 0.07537268817685451,
+   "tol": 1.5e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P Q20 from the nuclear x nuclear piece",
+   "claim_value": 0.090381,
+   "checker_value": 0.0903810410151424,
+   "tol": 1.5e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P Q9 from the pair x pair piece",
+   "claim_value": 0.0479271,
+   "checker_value": 0.04792713260275922,
+   "tol": 1.5e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P nuclear x pair, nearer electron",
+   "claim_value": 0.05323,
+   "checker_value": 0.05322565845663181,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P nuclear x pair, farther electron",
+   "claim_value": 0.02215,
+   "checker_value": 0.0221470297202227,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P nuclear x nuclear",
+   "claim_value": -0.04519,
+   "checker_value": -0.0451905205075712,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P pair x pair",
+   "claim_value": -0.01198,
+   "checker_value": -0.011981783150689805,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P whole first term",
+   "claim_value": 0.0182,
+   "checker_value": 0.01820038451859351,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P model <4 pi delta(r1)/r2^2>/(24Z)",
+   "claim_value": 0.03406,
+   "checker_value": 0.034057817645792014,
+   "tol": 5.1e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P whole over model at R = 1.0",
+   "claim_value": -0.195,
+   "checker_value": -0.19542052484762695,
+   "tol": 0.000501,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P whole over model at R = 2.0",
+   "claim_value": 0.562,
+   "checker_value": 0.5620909178443728,
+   "tol": 0.000501,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P whole over model at R = 4.0",
+   "claim_value": 0.949,
+   "checker_value": 0.9489326734073411,
+   "tol": 0.000501,
+   "agree": true
+  },
+  {
+   "claim": "P-066(b)",
+   "item": "2^3P whole over model at R = 10.0",
+   "claim_value": 0.9964,
+   "checker_value": 0.9964196546373365,
+   "tol": 5.1e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065(g)",
+   "item": "2^3S nuclear x pair, nearer + farther (0.03820 + 0.01643)",
+   "claim_value": 0.05463,
+   "checker_value": 0.05463485171771574,
+   "tol": 1e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065(g)",
+   "item": "2^3P nuclear x pair, nearer + farther (0.05323 + 0.02215)",
+   "claim_value": 0.07538,
+   "checker_value": 0.07537268817685451,
+   "tol": 1e-05,
+   "agree": true
+  }
+ ]
+}
