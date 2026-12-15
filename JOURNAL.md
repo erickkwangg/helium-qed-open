@@ -1111,3 +1111,19 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - CI: my instructions gave no completed result for the full suite (null), so there was nothing to fix first.
 - Next: N6 run 3, in this order: (a) the Coulomb–transverse class at α⁶, and the operator forms against Pachucki 2006's source; (b) the two sized budget entries; (c) the rest of step 1; (d) the final claim and the blind checker task N6c. N2b and R3 also remain. The setup phase is not complete.
 - Status: in progress
+
+## 2026-12-15 09:05 UTC — N6 The retardation energy where the outer electron overlaps the core (run 2, addendum)
+- Did: There was time left after the entry above, so I started its next step (a): the third diagram class (Coulomb–transverse) at order α⁶.
+  - In the published operator for the delay in one-photon exchange (arXiv:physics/0411168v1, LaTeX label `69`) I picked out, in code, the piece that becomes N1's term when the core is frozen: the nuclear force on one electron times the pair's Coulomb force on the other.
+  - That piece is a term of the published helium formula (arXiv:physics/0610122v3, label `08`) and a tabulated expectation value, Q19.
+  - I evaluated it by distance with the project's wave functions (`n6_alpha6.py`, same run time) and added a test.
+- Found (exploratory, D-010; numbers are estimates):
+  - For a frozen core the piece equals N1's class term exactly (SymPy). The quadrature reproduces Q19: 0.054 634 9 (2³S) and 0.075 372 7 (2³P), as in H5 and in PYP21 Table 4.
+  - With the real wave functions it approaches N1's term only slowly at large distance, like 1 + 3/(4R). The cause: the outer electron pulls the core slightly off centre.
+  - SymPy predicts this tail and the numbers follow it: 0.77 to 0.82 at 6 to 14 atomic units, against 0.75 in the limit.
+  - SymPy also shows that the tail cancels against two other pieces of the same published term. I did not evaluate those two. So for this class the limit is confirmed, but the comparison by distance is not finished.
+  - The result and its budget do not change. Claim P-065 has a new part (g) and new file hashes.
+  - Decision: the instructions ask to wrap up by 09:15 UTC, so I stopped here and did not start the two missing pieces.
+- Tests: the fast set again, on the final code: 362 passed, 6 skipped, 1 failed, 181 slow tests left out (7 min). The failure is the same machine-dependent H4 test as above. `tests/test_n6_alpha6.py` now has 4 tests; it, the other new N6 file and the ledger tests pass.
+- Next: this narrows item (a) of the entry above. Evaluate the two remaining pieces by distance: (nuclear force)×(nuclear force), and (pair force)×(pair force), which is −1/(4r³) and needs its regularized form. Then settle in code what the three other terms of label `69` correspond to in N1's model. The source for this comparison is arXiv:physics/0411168v1, not Pachucki 2006 as the entry above said. Items (b) to (d) stand. N2b and R3 also remain; the setup phase is not complete.
+- Status: in progress

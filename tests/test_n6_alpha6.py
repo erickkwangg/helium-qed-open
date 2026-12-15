@@ -1,4 +1,4 @@
-"""Tests for N6 step 2, the alpha^6 class-T comparison (helium/derivation/n6/n6_alpha6.py).
+"""Tests for N6 step 2, the alpha^6 comparison for classes T and CT (helium/derivation/n6/n6_alpha6.py).
 
 Exploratory (DEVIATIONS.md D-010).  They check the kernel algebra again, the committed numbers for
 consistency, and recompute one point of the radial profile (2^3S, Omega = 6) by a finer quadrature.
@@ -50,6 +50,30 @@ def test_committed_numbers(data):
         assert prof[1.0]["core_current"] / prof[1.0]["model"] > 1.05
     assert abs(data["2^3S"]["T6_core_current"] - 0.10988) < 2e-5
     assert abs(data["2^3S"]["T6_model_exact"] - 0.10093) < 2e-5
+
+
+def test_class_ct_numbers(data):
+    """Class CT at alpha^6: the operator (Z/4)(r1/r1^3 - r2/r2^3).r/r^2 = (Z/2) Q19 against N1's model, by distance."""
+    Z = 2
+    for name in ("2^3S", "2^3P"):
+        rec = data[name]
+        # the radial quadrature reproduces Q19: H5's value (larger basis) and PYP21's printed one
+        assert abs(rec["Q19_from_CT"] - rec["Q19_reference"]["h5"]) < 5e-6
+        assert abs(rec["Q19_from_CT"] - float(rec["Q19_reference"]["pyp21"])) < 5e-6
+        assert abs(rec["CT6_core_force"] + rec["CT6_outer_force"] - Z / 2 * rec["Q19_from_CT"]) < 1e-12
+        # N1's class CT is a third of its class T
+        assert abs(rec["CT6_model_exact"] - rec["T6_model_exact"] / 3) < 1e-12
+        # large distance: nearer/model -> 1 + 3/(Z^2 R) and farther/model -> 3/(Z R) (kernel_check derives both)
+        for row in rec["profile"]:
+            R = row["R"]
+            if R < 6.0:
+                continue
+            near = (row["ct_core_force"] / row["ct_model"] - 1) * R
+            far = row["ct_outer_force"] / row["ct_model"] * R
+            assert abs(near - 3 / Z**2) < 0.09, (name, R, near)
+            assert abs(far - 3 / Z) < 0.12, (name, R, far)
+    assert abs(data["2^3S"]["CT6_core_force"] - 0.03820) < 2e-5
+    assert abs(data["2^3S"]["CT6_model_exact"] - 0.03364) < 2e-5
 
 
 def test_recompute_profile_point():

@@ -1,6 +1,13 @@
 N6 step 2, key check at alpha^6 for class T: two-electron operator against N1's potential (exploratory, D-010)
 ====================================================================================================
    ordering: d_j [(delta^ij + r^i r^j/r^2)/r] = 0 (SymPy), so A.A = p^j (X X)^jk p^k with X the field kernel;
+   class CT: K^ij r^j/r^3 = -2 r^i/r^2 and d_i K^ij = 0 for K^ij = (r^i r^j - 3 delta^ij r^2)/r (SymPy); so the piece of
+   delta H_A with the nuclear force on one electron and the Coulomb force of the pair on the other is
+   (Z/4)(r1/r1^3 - r2/r2^3).r/r^2, and for a frozen 1s core it is (Z/4)(Z/3)/R^2 = Z^2/(12 R^2): N1's class-CT share (1/4).
+   beyond the frozen core (SymPy; uses the exact zero mean force on the core electron, Z<r_a/r_a^3> = <r/r^3> -> -R/R^3):
+   the two evaluated pieces carry +1/(4R^3) (force on the nearer electron) and +Z/(4R^3) (on the farther one); the two
+   pieces not evaluated, (nuclear force)x(nuclear force) and (pair force)x(pair force), carry -Z/(4R^3) and -1/(4R^3):
+   the four cancel.  Against the model Z^2/(12R^2): nearer/model -> 1 + 3/(Z^2 R), farther/model -> 3/(Z R).
    kernel: (delta + n n)^2 = delta + (2 + n.n) n n = delta + 3 n n for a unit vector (SymPy);
    frozen 1s core at distance R: (1/8)(Z^2/3)(3 + 3)/R^2 = Z^2/(4 R^2), N1's class-T share (3/4) of Z^2 alpha^4/(3 R^2).
    2^3S Omega = 8 (N = 235, 2045970 points): norm -3.5e-12; Q23 = <p1 r^-2 p1> = 0.2437536 (H5: 0.2437536; PYP21 Table 4: 0.243754)
@@ -22,6 +29,22 @@ N6 step 2, key check at alpha^6 for class T: two-electron operator against N1's 
           8.00 | 0.000474 | 0.000056 | 0.000472 | 1.0030 | 1.1215
          10.00 | 0.000064 | 0.000008 | 0.000064 | 1.0019 | 1.1327
          14.00 | 0.000001 | 0.000000 | 0.000001 | 1.0010 | 1.1452
+      class CT, <(Z/4)(r1/r1^3 - r2/r2^3).r/r^2>: nuclear force on the nearer electron 0.03820 + on the farther one 0.01643 = 0.05463;  as Q19 = <r1.r/(r1^3 r^2)>: 0.0546349 (H5: 0.0546349; PYP21 Table 4: 0.054635)
+      N1's class CT in contact-weight form, <4 pi delta^3(r1)/r2^2>/(24Z): 0.03364
+         R (a.u.) | force on nearer | force on farther | N1 model | nearer/model
+          0.50 | 0.000310 | 0.000274 | 0.000830 | 0.3729
+          0.75 | 0.001539 | 0.001231 | 0.002505 | 0.6145
+          1.00 | 0.003867 | 0.002809 | 0.004763 | 0.8119
+          1.50 | 0.009517 | 0.005766 | 0.008971 | 1.0609
+          2.00 | 0.012787 | 0.006557 | 0.010914 | 1.1717
+          2.50 | 0.012799 | 0.005644 | 0.010579 | 1.2098
+          3.00 | 0.010877 | 0.004191 | 0.008956 | 1.2145
+          4.00 | 0.006036 | 0.001852 | 0.005070 | 1.1906
+          5.00 | 0.002783 | 0.000710 | 0.002398 | 1.1605
+          6.00 | 0.001163 | 0.000254 | 0.001025 | 1.1354
+          8.00 | 0.000173 | 0.000029 | 0.000157 | 1.1010
+         10.00 | 0.000023 | 0.000003 | 0.000021 | 1.0799
+         14.00 | 0.000000 | 0.000000 | 0.000000 | 1.0559
    2^3P Omega = 8 (N = 330, 2045970 points): norm -1.2e-11; Q23 = <p1 r^-2 p1> = 0.2792305 (H5: 0.2792295; PYP21 Table 4: 0.279229)
       two-electron operator (1/8) Sum_a <p_a (delta + 3 r^r^)/r^2 p_a>: core current 0.10677 + outer current 0.02224 = 0.12902   (units alpha^4 hartree)
       second quadrature (R outermost): norm -4.9e-15, core current 0.10677, outer current 0.02224
@@ -41,10 +64,26 @@ N6 step 2, key check at alpha^6 for class T: two-electron operator against N1's 
           8.00 | 0.000700 | 0.000059 | 0.000698 | 1.0030 | 1.0875
          10.00 | 0.000133 | 0.000012 | 0.000133 | 1.0019 | 1.0943
          14.00 | 0.000004 | 0.000000 | 0.000004 | 1.0009 | 1.1034
+      class CT, <(Z/4)(r1/r1^3 - r2/r2^3).r/r^2>: nuclear force on the nearer electron 0.05323 + on the farther one 0.02215 = 0.07537;  as Q19 = <r1.r/(r1^3 r^2)>: 0.0753727 (H5: 0.0753727; PYP21 Table 4: 0.075373)
+      N1's class CT in contact-weight form, <4 pi delta^3(r1)/r2^2>/(24Z): 0.03406
+         R (a.u.) | force on nearer | force on farther | N1 model | nearer/model
+          0.50 | 0.006710 | 0.003956 | 0.004068 | 1.6494
+          0.75 | 0.013479 | 0.007470 | 0.006538 | 2.0615
+          1.00 | 0.017944 | 0.009364 | 0.008394 | 2.1377
+          1.50 | 0.019371 | 0.009071 | 0.010110 | 1.9159
+          2.00 | 0.016339 | 0.006969 | 0.009880 | 1.6536
+          2.50 | 0.012717 | 0.004970 | 0.008649 | 1.4704
+          3.00 | 0.009570 | 0.003425 | 0.007072 | 1.3532
+          4.00 | 0.005117 | 0.001533 | 0.004165 | 1.2285
+          5.00 | 0.002578 | 0.000653 | 0.002204 | 1.1698
+          6.00 | 0.001237 | 0.000270 | 0.001089 | 1.1368
+          8.00 | 0.000256 | 0.000043 | 0.000233 | 1.1000
+         10.00 | 0.000048 | 0.000007 | 0.000044 | 1.0790
+         14.00 | 0.000001 | 0.000000 | 0.000001 | 1.0550
 
    Sizing for the remainder beyond alpha^7 (judgment): Sum over regions of |remainder| x (share of excitations
    below 5 Z^2 hartree) x (alpha^6 mismatch of the core current), regions r2 < 2 / 2-4 / > 4 a.u.:
       2^3S: 0.0036 + 0.0036 + 0.0007 = 0.0079 alpha^7 m   (run 1's computed order-r1^2 terms: about +0.010)
       2^3P: 0.0009 + 0.0017 + 0.0007 = 0.0033 alpha^7 m   (run 1's computed order-r1^2 terms: about +0.010)
 
-total time 135 s
+total time 99 s

@@ -18,6 +18,12 @@ reproduces as a check of the quadrature.
 N1's model gives for the same class Z^2 alpha^4/(4 R^2) per unit outer density (3/4 of the alpha^6 term, P-054(c)),
 which in N1's contact-weight form is (alpha^4/(8Z)) <4 pi delta^3(r1)/r2^2>.
 
+Class CT at alpha^6 is treated the same way (added late in run 2): the piece of the retardation correction to
+one-photon exchange (delta H_A of the same paper, label 69) with the nuclear force on one electron and the Coulomb
+force of the pair on the other is (Z/4)(r1/r1^3 - r2/r2^3).r/r^2, a term of the published formula
+(arXiv:physics/0610122v3, label 08) whose expectation value is (Z/2) Q19.  Its frozen-core limit is N1's class-CT
+share Z^2 alpha^4/(12 R^2).  The other pieces of delta H_A are not analysed here.
+
 This script compares the two as functions of the distance of the farther electron from the nucleus (the model's
 r2), with the project's wave functions; the operator keeps its full kernel in r12.  The true operator is split by which electron carries the current: the one nearer the nucleus
 ("core current", the class N1 computed) or the farther one ("outer current", the mirrored class that N1 sized).
@@ -40,6 +46,7 @@ sys.path.insert(0, os.path.join(ROOT, "helium", "wavefunctions"))
 
 ZC = 2
 OUT = []
+PYP19 = {"2^3S": "0.054635", "2^3P": "0.075373"}   # helium/targets/reference_values.yaml, PYP21 Table 4, Q19
 
 
 def say(*a):
@@ -69,6 +76,43 @@ def kernel_check():
     div = [sp.simplify(sum(sp.diff(X[i, j], xs[j]) for j in range(3))) for i in range(3)]
     assert div == [0, 0, 0]
     say("   ordering: d_j [(delta^ij + r^i r^j/r^2)/r] = 0 (SymPy), so A.A = p^j (X X)^jk p^k with X the field kernel;")
+    # class CT: the retardation kernel K^ij = (r^i r^j - 3 delta^ij r^2)/r of the one-photon exchange (delta H_A,
+    # arXiv:physics/0411168v1, label 69), first term [p_a^i, V] K^ij [V, p_b^j] = grad_a^i V K^ij grad_b^j V.
+    # Take the nuclear force on a, Z r_a/r_a^3, and the Coulomb force between the electrons on b, +r/r^3 (r = r_a - r_b).
+    K = sp.Matrix(3, 3, lambda i, j: (xs[i] * xs[j] - 3 * sp.KroneckerDelta(i, j) * rr**2) / rr)
+    rv = sp.Matrix(xs)
+    contr = (K * rv / rr**3).applyfunc(sp.simplify)                       # K^ij r^j/r^3
+    assert (contr + 2 * rv / rr**2).applyfunc(sp.simplify) == sp.zeros(3, 1)
+    divK = [sp.simplify(sum(sp.diff(K[i, j], xs[i]) for i in range(3))) for j in range(3)]
+    assert divK == [0, 0, 0]
+    # so -(1/8) Z (r_a/r_a^3) . K . (r/r^3) = (Z/4) r_a.r/(r_a^3 r^2); with a <-> b: (Z/4)(r1/r1^3 - r2/r2^3).r/r^2,
+    # a term of the published formula (arXiv:physics/0610122v3, label 08).  Frozen 1s core at the origin, outer
+    # electron at -R: <r_a^i r_a^l/r_a^3> = delta^il Z/3, times d_l (r^i/r^2) at r = R  ->  (Z/4)(Z/3)(1/R^2)
+    f = rv / rr**2
+    div_f = sp.simplify(sum(sp.diff(f[i], xs[i]) for i in range(3)))
+    assert sp.simplify(div_f - 1 / rr**2) == 0
+    Zs2 = sp.symbols("Z", positive=True)
+    assert sp.simplify(Zs2 / 4 * Zs2 / 3 - Zs2**2 / 12) == 0
+    # beyond the frozen core, at large distance: the mean force on the core electron vanishes (<grad_a V> = 0 holds
+    # exactly in a bound state), so Z <r_a/r_a^3> = <r/r^3> -> -R/R^3 with the outer electron at R (r = r_a - r_b -> -R).
+    # 1/R^3 terms of the four pieces of -(1/8) grad_a V . K . grad_b V (xs stands for R here; K is even in r):
+    Rv, Rn = rv, rr
+    P = -Rv / (Zs2 * Rn**3)                                             # <r_a/r_a^3>, the polarized core
+    rm = -Rv                                                            # r = -R
+    near3 = sp.simplify(Zs2 / 4 * P.dot(rm) / Rn**2)                    # (Z/4) <r_a/r_a^3> . r/r^2
+    far3 = sp.simplify(-Zs2 / 4 * (Rv / Rn**3).dot(rm) / Rn**2)         # -(Z/4) (r_b/r_b^3) . r/r^2
+    nn3 = sp.simplify(-sp.Rational(1, 8) * (Zs2 * P.T * K * (Zs2 * Rv / Rn**3))[0, 0])
+    ee3 = sp.simplify(-sp.Rational(1, 8) * ((-rm / Rn**3).T * K * (rm / Rn**3))[0, 0])
+    assert sp.simplify(near3 - 1 / (4 * Rn**3)) == 0 and sp.simplify(far3 - Zs2 / (4 * Rn**3)) == 0
+    assert sp.simplify(nn3 + Zs2 / (4 * Rn**3)) == 0 and sp.simplify(ee3 + 1 / (4 * Rn**3)) == 0
+    assert sp.simplify(near3 + far3 + nn3 + ee3) == 0
+    say("   class CT: K^ij r^j/r^3 = -2 r^i/r^2 and d_i K^ij = 0 for K^ij = (r^i r^j - 3 delta^ij r^2)/r (SymPy); so the piece of")
+    say("   delta H_A with the nuclear force on one electron and the Coulomb force of the pair on the other is")
+    say("   (Z/4)(r1/r1^3 - r2/r2^3).r/r^2, and for a frozen 1s core it is (Z/4)(Z/3)/R^2 = Z^2/(12 R^2): N1's class-CT share (1/4).")
+    say("   beyond the frozen core (SymPy; uses the exact zero mean force on the core electron, Z<r_a/r_a^3> = <r/r^3> -> -R/R^3):")
+    say("   the two evaluated pieces carry +1/(4R^3) (force on the nearer electron) and +Z/(4R^3) (on the farther one); the two")
+    say("   pieces not evaluated, (nuclear force)x(nuclear force) and (pair force)x(pair force), carry -Z/(4R^3) and -1/(4R^3):")
+    say("   the four cancel.  Against the model Z^2/(12R^2): nearer/model -> 1 + 3/(Z^2 R), farther/model -> 3/(Z R).")
     say("   kernel: (delta + n n)^2 = delta + (2 + n.n) n n = delta + 3 n n for a unit vector (SymPy);")
     say("   frozen 1s core at distance R: (1/8)(Z^2/3)(3 + 3)/R^2 = Z^2/(4 R^2), N1's class-T share (3/4) of Z^2 alpha^4/(3 R^2).")
     del diff
@@ -145,15 +189,20 @@ def radial_profile(ev, sym, R, n1=10, n12=10):
     rho, _, a1, a2 = local_terms(ev, sym, r1a, r2a, r12a)
     pref = 2 * 8 * math.pi**2 * R
     base = wt * r1a * r12a
+    # class CT: (Z/4) (r1/r1^3 - r2/r2^3).r/r^2 with r = r1 - r2, split into the term with the nuclear force on the
+    # nearer electron (r1.r = (r1^2 + r^2 - R^2)/2) and on the farther one (r2.r = (r1^2 - R^2 - r^2)/2)
+    ct_core = ZC / 4 * (r1a**2 + r12a**2 - R**2) / (2 * r1a**3 * r12a**2)
+    ct_outer = -ZC / 4 * (r1a**2 - R**2 - r12a**2) / (2 * R**3 * r12a**2)
     return (pref * float(np.sum(base * a1 / (8 * r12a**2))), pref * float(np.sum(base * a2 / (8 * r12a**2))),
-            pref * float(np.sum(base * rho)))
+            pref * float(np.sum(base * rho)), pref * float(np.sum(base * rho * ct_core)),
+            pref * float(np.sum(base * rho * ct_outer)))
 
 
 R_SHOW = [0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 14.0]
 R_EDGES = [0, 0.05, 0.15, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 11, 15, 20, 28, 40, 60, 90]
 
 
-def run_state(name, omega, nquad, q23_ref):
+def run_state(name, omega, nquad, q23_ref, q19_ref):
     from quadrature import Evaluator, triangle_rule
     from states import solve_state
     t0 = time.time()
@@ -186,15 +235,18 @@ def run_state(name, omega, nquad, q23_ref):
     # (iii) the same operator as a density in R, by a second quadrature with R as the outer variable
     Rn, Rw = composite(R_EDGES, 8)
     prof = np.array([radial_profile(ev, st.sym, R) for R in Rn]) / norm_exact
-    tin2, tout2, norm2 = (float(np.sum(Rw * prof[:, k])) for k in range(3))
+    tin2, tout2, norm2, ctc, cto = (float(np.sum(Rw * prof[:, k])) for k in range(5))
     rows = []
     for R in R_SHOW:
-        c, o, _ = (v / norm_exact for v in radial_profile(ev, st.sym, R))
-        rows.append({"R": R, "core_current": c, "outer_current": o, "model": model(R)})
+        c, o, _, cc, co = (v / norm_exact for v in radial_profile(ev, st.sym, R))
+        rows.append({"R": R, "core_current": c, "outer_current": o, "model": model(R),
+                     "ct_core_force": cc, "ct_outer_force": co, "ct_model": model(R) / 3})
     rec = {"state": name, "omega": omega, "N": len(st.basis), "quadrature_n": nquad, "npoints": int(r1.size),
            "norm_rel_err": norm / norm_exact - 1, "Q23": q23, "Q23_reference": q23_ref,
            "T6_core_current": tin, "T6_outer_current": tout, "T6_model_exact": model_exact,
            "second_quadrature": {"norm": norm2, "T6_core_current": tin2, "T6_outer_current": tout2},
+           "CT6_core_force": ctc, "CT6_outer_force": cto, "CT6_model_exact": model_exact / 3,
+           "Q19_from_CT": (ctc + cto) * 2 / ZC, "Q19_reference": q19_ref,
            "profile": rows, "seconds": time.time() - t0}
     say(f"   {name} Omega = {omega} (N = {rec['N']}, {rec['npoints']} points): norm {rec['norm_rel_err']:+.1e};"
         f" Q23 = <p1 r^-2 p1> = {q23:.7f} (H5: {q23_ref['h5']:.7f}; PYP21 Table 4: {q23_ref['pyp21']})")
@@ -207,6 +259,13 @@ def run_state(name, omega, nquad, q23_ref):
     for rw in rows:
         say(f"         {rw['R']:5.2f} | {rw['core_current']:.6f} | {rw['outer_current']:.6f} | {rw['model']:.6f} |"
             f" {rw['core_current'] / rw['model']:.4f} | {(rw['core_current'] + rw['outer_current']) / rw['model']:.4f}")
+    say(f"      class CT, <(Z/4)(r1/r1^3 - r2/r2^3).r/r^2>: nuclear force on the nearer electron {ctc:.5f} + on the farther one {cto:.5f}"
+        f" = {ctc + cto:.5f};  as Q19 = <r1.r/(r1^3 r^2)>: {(ctc + cto) * 2 / ZC:.7f} (H5: {q19_ref['h5']:.7f}; PYP21 Table 4: {q19_ref['pyp21']})")
+    say(f"      N1's class CT in contact-weight form, <4 pi delta^3(r1)/r2^2>/(24Z): {model_exact / 3:.5f}")
+    say("         R (a.u.) | force on nearer | force on farther | N1 model | nearer/model")
+    for rw in rows:
+        say(f"         {rw['R']:5.2f} | {rw['ct_core_force']:.6f} | {rw['ct_outer_force']:.6f} | {rw['ct_model']:.6f} |"
+            f" {rw['ct_core_force'] / rw['ct_model']:.4f}")
     return rec
 
 
@@ -215,14 +274,16 @@ def main():
     say("N6 step 2, key check at alpha^6 for class T: two-electron operator against N1's potential (exploratory, D-010)")
     say("=" * 100)
     kernel_check()
-    h5 = {}
+    h5, h5q19 = {}, {}
     for name, fn in (("2^3S", "results_h5_23S.json"), ("2^3P", "results_h5_23P.json")):
         runs = json.load(open(os.path.join(ROOT, "helium", "checks", "h5", fn)))["runs"]
         h5[name] = runs[-1]["values"]["Q23"]
+        h5q19[name] = runs[-1]["values"]["Q19"]
     pyp = {"2^3S": "0.243754", "2^3P": "0.279229"}     # helium/targets/reference_values.yaml, PYP21 Table 4, Q23
+    pyp19 = PYP19                                        # same table, Q19
     res = {}
     for name in ("2^3S", "2^3P"):
-        res[name] = run_state(name, 8, 10, {"h5": h5[name], "pyp21": pyp[name]})
+        res[name] = run_state(name, 8, 10, {"h5": h5[name], "pyp21": pyp[name]}, {"h5": h5q19[name], "pyp21": pyp19[name]})
     # What the alpha^6 mismatch means for the remainder beyond alpha^7: a sizing (judgment), not a computation.
     # Only core-sized excitations feel the alpha^6-level mismatch in full.  Take all excitations below 5 Z^2 hartree
     # as core-sized (run 1's shares at fixed r2, n6_spectral.json) and weight the mismatch with the remainder by region.
