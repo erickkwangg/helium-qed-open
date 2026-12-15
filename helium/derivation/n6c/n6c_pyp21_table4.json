@@ -1,0 +1,15 @@
+{
+ "source": "K. Pachucki, V. Patkos, V. A. Yerokhin (PYP21), arXiv:2103.01037v2, LaTeX source hea7lamb_v2.tex (e-print downloaded 2026-12-15; gzip header: last modified 2021-04-07), Table 4 (label oprsQ1), 'Expectation values of various operators for the 2^3S and 2^3P states'",
+ "transcribed_by": "N6c run 3 (checker, claude-opus-5-5), read from the LaTeX table rows; the '\\,' digit separators removed. Before this transcription the run had not opened helium/targets/reference_values*.yaml; it had seen the values P-065 and P-066 quote (runs 1-2).",
+ "rows": {
+  "Q1":  {"operator": "4 pi delta^3(r_1)", "2^3S": "16.592071", "2^3P": "15.819309"},
+  "Q8":  {"operator": "1/r^2", "2^3S": "0.088906", "2^3P": "0.094057"},
+  "Q9":  {"operator": "1/r^3", "2^3S": "0.038861", "2^3P": "0.047927"},
+  "Q10": {"operator": "1/r^4", "2^3S": "0.026567", "2^3P": "0.043348"},
+  "Q11": {"operator": "1/r_1^2", "2^3S": "4.170446", "2^3P": "4.014865"},
+  "Q19": {"operator": "(r_1 . r)/(r_1^3 r^2)", "2^3S": "0.054635", "2^3P": "0.075373"},
+  "Q20": {"operator": "r_1^i r_2^j (r^i r^j - 3 delta^ij r^2)/(r_1^3 r_2^3 r)", "2^3S": "0.027082", "2^3P": "0.090381"},
+  "Q23": {"operator": "p_1 (1/r^2) p_1", "2^3S": "0.243754", "2^3P": "0.279229"}
+ },
+ "note": "r = r_1 - r_2 (PYP21's notation). The 2^3P column is the centroid; expectation values in atomic units."
+}

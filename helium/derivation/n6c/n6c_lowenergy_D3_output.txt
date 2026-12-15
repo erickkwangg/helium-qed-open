@@ -1,0 +1,57 @@
+Part A (exact, SymPy)
+  A1: [H,[H,x1]] psi - (dV/dx1) psi = 0 for a generic psi(r1, r2): True
+  A2: d(1/r12)/dx1 + d(1/r12)/dx2 = 0, so the total dipole's double commutator has no e-e force: True
+  A3: sum_a |grad_a V|^2 = Z^2 (r1^-4 + r2^-4) + 2 r12^-4 - 2Z [c1/(r1^2 r12^2) + c2/(r2^2 r12^2)]; |grad_1 V + grad_2 V|^2 = Z^2 (r1^-4 + r2^-4) + 2 Z^2 c12/(r1^2 r2^2): max error at 5 random points 4.3e-165
+      direct numerical integral (2/3) x -0.0681471805600495 = -0.0454314537066997
+  A4: g(r) = r^2 x integrand near 0: -r**2/8 (no r^0, r^1 terms: the cusps match)
+      (2/3) 4 pi int [n_2s - n_2s(0) e^(-2r)]/r^2 dr = 5/12 - 2*log(2)/3; equals (1/3)(5/4 - 2 ln 2): True (-0.045431453706630; run 2's sum over the two spectra: -0.045431453706630
+
+Part B (numerics; H3's states, my own quadrature)
+2^3S Omega = 8, 12 nodes per piece (28 s):
+  norm (quadrature) / exact - 1 = -1.2e-15; <V> = -4.3504587566 (2E = -4.3504587565)
+  n(0) = Q1/(4 pi) = 1.3203553558; n'(0) = -5.28142813; cusp Z' = -n'(0)/(2 n(0)) = 2.00000254 (exact: 2); kappa = 4 pi (n'(0) + 2 Z n(0)) = -8.42e-05; <r1^-2> = 4 pi int n dr = 4.17044561
+  I_nuc = 4 pi int [n - n(0) e^(-2Zr) (- kappa term)] r^-2 dr = -0.12576827; D3 nuclear part (4/3) Z^2 I = -0.67076413
+  <r12^-4> = 0.02656680; <c1/(r1^2 r12^2) + c2/(r2^2 r12^2)> = 0.02266223; <r12^-2> = 0.08890601; <c12/(r1^2 r2^2)> = -0.00579650
+  e-e part (own dipoles, variant A) (2/3)[2 <r12^-4> - 2Z <...>] = -0.02501022; total-dipole part (variant B) = -0.03091465
+  D3 (variant A) = -0.69577435; per unit model weight 1.037005: -0.67094621; D3 (variant B) = -0.70167878
+  delta E = -(2/3) alpha D3: variant A +0.0033849, nuclear part alone +0.0032632, variant B +0.0034136 alpha^7 m
+2^3S Omega = 8, 16 nodes per piece (96 s):
+  norm (quadrature) / exact - 1 = -3.3e-16; <V> = -4.3504587566 (2E = -4.3504587565)
+  n(0) = Q1/(4 pi) = 1.3203553558; n'(0) = -5.28142813; cusp Z' = -n'(0)/(2 n(0)) = 2.00000254 (exact: 2); kappa = 4 pi (n'(0) + 2 Z n(0)) = -8.42e-05; <r1^-2> = 4 pi int n dr = 4.17044561
+  I_nuc = 4 pi int [n - n(0) e^(-2Zr) (- kappa term)] r^-2 dr = -0.12576828; D3 nuclear part (4/3) Z^2 I = -0.67076416
+  <r12^-4> = 0.02656680; <c1/(r1^2 r12^2) + c2/(r2^2 r12^2)> = 0.02266223; <r12^-2> = 0.08890601; <c12/(r1^2 r2^2)> = -0.00579650
+  e-e part (own dipoles, variant A) (2/3)[2 <r12^-4> - 2Z <...>] = -0.02501022; total-dipole part (variant B) = -0.03091465
+  D3 (variant A) = -0.69577438; per unit model weight 1.037005: -0.67094623; D3 (variant B) = -0.70167880
+  delta E = -(2/3) alpha D3: variant A +0.0033849, nuclear part alone +0.0032632, variant B +0.0034136 alpha^7 m
+2^3S Omega = 10, 12 nodes per piece (142 s):
+  norm (quadrature) / exact - 1 = 3.8e-15; <V> = -4.3504587565 (2E = -4.3504587565)
+  n(0) = Q1/(4 pi) = 1.3203550765; n'(0) = -5.28142020; cusp Z' = -n'(0)/(2 n(0)) = 1.99999996 (exact: 2); kappa = 4 pi (n'(0) + 2 Z n(0)) = 1.37e-06; <r1^-2> = 4 pi int n dr = 4.17044555
+  I_nuc = 4 pi int [n - n(0) e^(-2Zr) (- kappa term)] r^-2 dr = -0.12585745; D3 nuclear part (4/3) Z^2 I = -0.67123973
+  <r12^-4> = 0.02656678; <c1/(r1^2 r12^2) + c2/(r2^2 r12^2)> = 0.02266225; <r12^-2> = 0.08890600; <c12/(r1^2 r2^2)> = -0.00579651
+  e-e part (own dipoles, variant A) (2/3)[2 <r12^-4> - 2Z <...>] = -0.02501028; total-dipole part (variant B) = -0.03091471
+  D3 (variant A) = -0.69625001; per unit model weight 1.037004: -0.67140504; D3 (variant B) = -0.70215444
+  delta E = -(2/3) alpha D3: variant A +0.0033872, nuclear part alone +0.0032655, variant B +0.0034159 alpha^7 m
+2^3P Omega = 8, 12 nodes per piece (178 s):
+  norm (quadrature) / exact - 1 = -1.6e-15; <V> = -4.2663283839 (2E = -4.2663283810)
+  n(0) = Q1/(4 pi) = 1.2588626210; n'(0) = -5.03549286; cusp Z' = -n'(0)/(2 n(0)) = 2.00001683 (exact: 2); kappa = 4 pi (n'(0) + 2 Z n(0)) = -5.32e-04; <r1^-2> = 4 pi int n dr = 4.01486582
+  I_nuc = 4 pi int [n - n(0) e^(-2Zr) (- kappa term)] r^-2 dr = 0.08264160; D3 nuclear part (4/3) Z^2 I = 0.44075519
+  <r12^-4> = 0.04334868; <c1/(r1^2 r12^2) + c2/(r2^2 r12^2)> = 0.06056736; <r12^-2> = 0.09405686; <c12/(r1^2 r2^2)> = -0.03238314
+  e-e part (own dipoles, variant A) (2/3)[2 <r12^-4> - 2Z <...>] = -0.10371472; total-dipole part (variant B) = -0.17271007
+  D3 (variant A) = 0.33704046; per unit model weight 0.988708: 0.34088966; D3 (variant B) = 0.26804512
+  delta E = -(2/3) alpha D3: variant A -0.0016397, nuclear part alone -0.0021442, variant B -0.0013040 alpha^7 m
+2^3P Omega = 8, 16 nodes per piece (261 s):
+  norm (quadrature) / exact - 1 = -2.8e-15; <V> = -4.2663283839 (2E = -4.2663283810)
+  n(0) = Q1/(4 pi) = 1.2588626210; n'(0) = -5.03549286; cusp Z' = -n'(0)/(2 n(0)) = 2.00001683 (exact: 2); kappa = 4 pi (n'(0) + 2 Z n(0)) = -5.32e-04; <r1^-2> = 4 pi int n dr = 4.01486582
+  I_nuc = 4 pi int [n - n(0) e^(-2Zr) (- kappa term)] r^-2 dr = 0.08264158; D3 nuclear part (4/3) Z^2 I = 0.44075510
+  <r12^-4> = 0.04334868; <c1/(r1^2 r12^2) + c2/(r2^2 r12^2)> = 0.06056736; <r12^-2> = 0.09405686; <c12/(r1^2 r2^2)> = -0.03238314
+  e-e part (own dipoles, variant A) (2/3)[2 <r12^-4> - 2Z <...>] = -0.10371472; total-dipole part (variant B) = -0.17271007
+  D3 (variant A) = 0.33704038; per unit model weight 0.988708: 0.34088957; D3 (variant B) = 0.26804504
+  delta E = -(2/3) alpha D3: variant A -0.0016397, nuclear part alone -0.0021442, variant B -0.0013040 alpha^7 m
+2^3P Omega = 10, 12 nodes per piece (318 s):
+  norm (quadrature) / exact - 1 = 8.5e-14; <V> = -4.2663283816 (2E = -4.2663283815)
+  n(0) = Q1/(4 pi) = 1.2588610300; n'(0) = -5.03545465; cusp Z' = -n'(0)/(2 n(0)) = 2.00000418 (exact: 2); kappa = 4 pi (n'(0) + 2 Z n(0)) = -1.32e-04; <r1^-2> = 4 pi int n dr = 4.01486533
+  I_nuc = 4 pi int [n - n(0) e^(-2Zr) (- kappa term)] r^-2 dr = 0.08225646; D3 nuclear part (4/3) Z^2 I = 0.43870114
+  <r12^-4> = 0.04334835; <c1/(r1^2 r12^2) + c2/(r2^2 r12^2)> = 0.06056718; <r12^-2> = 0.09405686; <c12/(r1^2 r2^2)> = -0.03238304
+  e-e part (own dipoles, variant A) (2/3)[2 <r12^-4> - 2Z <...>] = -0.10371467; total-dipole part (variant B) = -0.17270955
+  D3 (variant A) = 0.33498647; per unit model weight 0.988707: 0.33881263; D3 (variant B) = 0.26599159
+  delta E = -(2/3) alpha D3: variant A -0.0016297, nuclear part alone -0.0021342, variant B -0.0012940 alpha^7 m

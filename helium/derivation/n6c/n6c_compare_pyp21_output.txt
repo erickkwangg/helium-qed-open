@@ -1,0 +1,37 @@
+(1) my transcription of PYP21 Table 4 against helium/targets/reference_values.yaml (128 Table-4 rows there)
+  Q1   2^3S: mine  16.592071, project  16.592071  agree
+  Q1   2^3P: mine  15.819309, project  15.819309  agree
+  Q8   2^3S: mine   0.088906, project   0.088906  agree
+  Q8   2^3P: mine   0.094057, project   0.094057  agree
+  Q9   2^3S: mine   0.038861, project   0.038861  agree
+  Q9   2^3P: mine   0.047927, project   0.047927  agree
+  Q10  2^3S: mine   0.026567, project   0.026567  agree
+  Q10  2^3P: mine   0.043348, project   0.043348  agree
+  Q11  2^3S: mine   4.170446, project   4.170446  agree
+  Q11  2^3P: mine   4.014865, project   4.014865  agree
+  Q19  2^3S: mine   0.054635, project   0.054635  agree
+  Q19  2^3P: mine   0.075373, project   0.075373  agree
+  Q20  2^3S: mine   0.027082, project   0.027082  agree
+  Q20  2^3P: mine   0.090381, project   0.090381  agree
+  Q23  2^3S: mine   0.243754, project   0.243754  agree
+  Q23  2^3P: mine   0.279229, project   0.279229  agree
+
+(2) my computed values (Omega = 10; Omega = 8 in brackets) against the printed ones; tolerance = 0.5e-6 (half the last digit; 0.5e-6 also for Q1) + |Omega 8 - 10|
+  Q1   2^3S: printed 16.592071, mine 16.592071233 (16.592074744); diff +2.33e-07, tol 4.01e-06  agree
+  Q8   2^3S: printed 0.088906, mine 0.088906005 (0.088906005); diff +4.94e-09, tol 5.00e-07  agree
+  Q9   2^3S: printed 0.038861, mine 0.038861486 (0.038861487); diff +4.86e-07, tol 5.02e-07  agree
+  Q10  2^3S: printed 0.026567, mine 0.026566783 (0.026566800); diff -2.17e-07, tol 5.17e-07  agree
+  Q11  2^3S: printed 4.170446, mine 4.170445550 (4.170445614); diff -4.50e-07, tol 5.65e-07  agree
+  Q19  2^3S: printed 0.054635, mine 0.054634860 (0.054634852); diff -1.40e-07, tol 5.08e-07  agree
+  Q20  2^3S: printed 0.027082, mine 0.027082393 (0.027082361); diff +3.93e-07, tol 5.32e-07  agree
+  Q23  2^3S: printed 0.243754, mine 0.243753573 (0.243753605); diff -4.27e-07, tol 5.32e-07  agree
+  Q1   2^3P: printed 15.819309, mine 15.819314254 (15.819334248); diff +5.25e-06, tol 2.05e-05  agree
+  Q8   2^3P: printed 0.094057, mine 0.094056859 (0.094056861); diff -1.41e-07, tol 5.02e-07  agree
+  Q9   2^3P: printed 0.047927, mine 0.047927114 (0.047927133); diff +1.14e-07, tol 5.18e-07  agree
+  Q10  2^3P: printed 0.043348, mine 0.043348353 (0.043348678); diff +3.53e-07, tol 8.25e-07  agree
+  Q11  2^3P: printed 4.014865, mine 4.014865329 (4.014865817); diff +3.29e-07, tol 9.87e-07  agree
+  Q19  2^3P: printed 0.075373, mine 0.075372679 (0.075372688); diff -3.21e-07, tol 5.10e-07  agree
+  Q20  2^3P: printed 0.090381, mine 0.090381085 (0.090381041); diff +8.50e-08, tol 5.44e-07  agree
+  Q23  2^3P: printed 0.279229, mine 0.279229870 (0.279230530); diff +8.70e-07, tol 1.16e-06  agree
+
+summary: transcription 16 of 16 rows agree with the project's; computed 16 of 16 rows agree with the printed values
