@@ -113,3 +113,18 @@ def test_master_equation_case_1_reproduces():
         x = dm.cross_term(lad, row["D"], pr["delta"], pr["M"], pr["g"])
         assert abs(x / row["master"] - 1) < 1e-6
         assert abs(x / row["formula"] - 1) < 5e-4
+
+
+def test_crossed_polarizations_reproduce():
+    """Case 2 of rv4_recheck_crossed.py (three detunings), recomputed, against the committed rows."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rv4_recheck_crossed", DIR / "rv4_recheck_crossed.py")
+    cr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cr)
+    com = json.loads((DIR / "rv4_recheck_crossed.json").read_text())["with_zx_decay"]
+    pr = com["params"]
+    lad = cr.VLadder(pr["N"], pr["Ga"], pr["Gb"], pr["gphi"], pr["beta_gb"], pr["gzx"])
+    for row in com["rows"]:
+        x = cr.cross_term(lad, row["D"], pr["delta"], pr["M"], pr["g"])
+        assert abs(x - row["master"]) < 1e-6 * com["peak"]
+        assert abs(x - row["hole_and_return"]) < 5e-4 * com["peak"]

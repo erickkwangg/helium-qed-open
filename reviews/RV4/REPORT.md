@@ -114,7 +114,7 @@ How much of the lower level's collisions removes the atom from its velocity clas
 - **Rates that do not add** (second run): (c_a, c_b) = (25.0, 35.6), (25.0, 48.2), (24.4, 35.6) MHz/Torr.
 - **Kernel shape** (second run): a Gaussian instead of a Lorentzian kernel moves single rows by −0.3 to +7.4 kHz.
 - **Weights of LU16's pressure fit** (not known): doubling the uncertainty of the lowest or the highest pressure moves the intercept by −1.8 or +1.6 kHz.
-- Things that do not matter: the fit window (40 to 200 MHz: 10⁻⁴); whether LU16's excess width is homogeneous or inhomogeneous (+0.5 kHz); the 5% pressure uncertainty (only rate × pressure enters, and the rate is fitted to the same pressures); the upper level's width at 11.35 instead of 11.26 MHz (+0.8 kHz).
+- Things that do not matter: the fit window (40 to 200 MHz: 10⁻⁴); whether LU16's excess width is homogeneous or inhomogeneous (+0.5 kHz); the 5% pressure uncertainty (only rate × pressure enters, and the rate is fitted to the same pressures); the upper level's width at 11.35 instead of 11.26 MHz (+0.8 kHz); the transit through the beam (3.5 mm at 1.1 km/s takes 3 μs, about 30 lifetimes of 2³P₀, so an atom sees a steady local intensity; the Gaussian profile enters in section 2.5).
 
 | Choice | b₀ before the power factor (kHz) |
 |---|---|
@@ -140,7 +140,7 @@ For orientation, outside the set: no collisions at all 210 kHz; all the loss in 
 ### 2.7 What the ± does not cover
 
 - **LU16's text.** One transcription, by the owner. If LU16 did apply a recoil correction somewhere, or fitted something other than one Lorentzian, this report does not apply.
-- **Polarizations.** The precursor says both beams were vertically polarized. With crossed linear polarizations the second beam cannot probe the upper level's peak, only the lower level's hole survives, and b would be about 288 kHz.
+- **Polarizations.** The precursor says both beams were vertically polarized. With crossed linear polarizations each beam drives its own upper sublevel, so the second beam cannot probe the peak the first one makes: only the lower level's hole and the returned atoms remain, and b = δΓ_b/(Γ_b − βγ_b). A three-level master equation confirms this to 2·10⁻⁴ of the signal (`rv4_recheck_crossed.py`; the coherence the two beams create between the upper sublevels averages out over the velocities, whatever its decay rate). Under LU16's procedure b would then be about 288 kHz, or less if collisions mix the upper sublevels.
 - **Powers and weights.** One example power is known. Powers far above 30 mW would raise the factor beyond 1.058.
 - **Collision physics.** The models are two-level models with one or two rates per level. The withdrawn preprint supplies the 25.0 MHz/Torr; without it the calculated 24.4 would take its place, with the same result. The gas temperature is taken as 300 K.
 - **No measurement confirms the size.** Section 3.4 is the nearest thing.
@@ -171,7 +171,7 @@ For orientation, outside the set: no collisions at all 210 kHz; all the loss in 
 | `rv4_recheck_dm.py` (second run) | the whole density matrix on a momentum ladder from a generic master equation, dense algebra, velocity average over 16 to 28 offsets; nothing assumed about where resonances sit | closed form to 1.5·10⁻⁴ for a resolved doublet with return and dephasing, to 1.4·10⁻³ with helium's rate ratios; the stronger component is at +δ and belongs to the longer-lived lower level |
 | `rv4_recheck.py` (second run) | rate equations on a velocity grid, numerical convolutions, own fit routine | three components with areas 1 : 0.2414 : −0.4500 (formula 0.2414, −0.4500) at +0.996 δ, −0.996 δ and 0; helium without collisions +1.4533 δ (formula 1.4537); the loss model at five shares within 0.02 kHz of the first run; 22 kernel rows within 0.17 kHz |
 
-The third is the one that tests the sign: the positions come out of kinetic energies alone. It also shows that the first run's solver and my code solve the same equations at any light power, so the finite-power tables rest on two implementations, not one.
+The third is the one that tests the sign: the positions come out of kinetic energies alone. It also shows that the first run's solver and my code solve the same equations at any light power, so the finite-power tables rest on two implementations, not one. A three-level version of the same code (`rv4_recheck_crossed.py`) covers beams polarized at right angles (section 2.7).
 
 ### 3.4 What the data themselves ask of b (no line-shape model; `rv4_3d_table.py` section 3)
 
@@ -256,9 +256,9 @@ A subagent read the sources (list in `sources.sha256` and section 8); I re-read 
 ## 7. Limits of this review
 
 - LU16 is not open. Everything about it comes from the owner's reading (one transcription) and the open precursor.
-- Both runs are the same model. The second run's line-shape codes (`rv4_recheck.py`, `rv4_recheck_power.py`, `rv4_recheck_dm.py`) use no function of the first run's, but a shared blind spot in the physics is possible. A specialist in saturation spectroscopy should read sections 1 and 2.
+- Both runs are the same model. The second run's line-shape codes (`rv4_recheck.py`, `rv4_recheck_power.py`, `rv4_recheck_dm.py`, `rv4_recheck_crossed.py`) use no function of the first run's, but a shared blind spot in the physics is possible. A specialist in saturation spectroscopy should read sections 1 and 2.
 - The collision model is the weak part. It rests on three measured broadenings (one from a withdrawn preprint, one read in a thesis reprint), one set of calculated cross sections, and two-level models.
-- Hall, Bordé and Uehara 1976 was not read. Bordé's 1976 note was read once. DO97's and WW25's own texts, Z17 and the 2013 singlet papers were not read.
+- Hall, Bordé and Uehara 1976 was not read. Bordé's 1976 note was read once. DO97's and WW25's own texts, Z17 and the 2013 singlet papers were not read. A comment in the first run's `rv4_lu16.py` names "Borde 1977" for the crossed-polarization case; that source was not read and nothing is taken from it (the case rests on `rv4_recheck_crossed.py`).
 - The sources asked nothing of the reviewer: no instruction-like text was found in any downloaded file.
 - Subagents (same model) did the blind re-transcription and collected item 5; their quotes were re-read where marked "checked".
 
@@ -271,7 +271,7 @@ A subagent read the sources (list in `sources.sha256` and section 8); I re-read 
 | `rv4_lu16.py`, `_output.txt`, `.json` | item 2: LU16's procedure, all model choices, b ± u |
 | `rv4_checks.py`, `_output.txt` | item 3: limits and published formulas |
 | `rv4_3d_table.py`, `_output.txt`, `.json` | item 4: the table, the data's own b, the anchors |
-| `rv4_recheck.py`, `rv4_recheck_power.py`, `rv4_recheck_dm.py`, `rv4_recheck_sampling.py`, `rv4_recheck_convergence.py` (+ outputs) | second run: rate equations on a grid; rate equations at finite power; full master equation; the first solver's velocity sum; its convergence in coherence order and ladder length |
+| `rv4_recheck.py`, `rv4_recheck_power.py`, `rv4_recheck_dm.py`, `rv4_recheck_sampling.py`, `rv4_recheck_convergence.py`, `rv4_recheck_crossed.py` (+ outputs) | second run: rate equations on a grid; rate equations at finite power; full master equation; the first solver's velocity sum; its convergence in coherence order and ladder length; beams polarized at right angles |
 | `rv4_fetch_sources.py`, `sources.sha256` | open sources and their hashes; the papers are not in the repository |
 | `LU16_reading.md` | the owner's reading |
 | `tests/test_rv4_review.py`, `tests/test_rv4_review_slow.py` | tests, including that the numbers in this report are the ones in the outputs |

@@ -61,6 +61,14 @@ def test_recoil_frequency(rc):
     assert abs(_json("rv4_lu16.json")["delta_kHz"] - 1e3 * rc.DELTA) < 1e-6
 
 
+def test_transit_through_the_beam_is_slow(rc):
+    """REPORT section 2.4: at the most probable speed (300 K) an atom crosses the 3.5 mm beam in about 3 microseconds,
+    some 30 lifetimes of 2 3P0 (98 ns), so the steady-state treatment at the local intensity holds."""
+    v = math.sqrt(2 * 1.380649e-23 * 300.0 / rc.M_HE4)
+    t = 3.5e-3 / v
+    assert 1100 < v < 1130 and 3.0e-6 < t < 3.3e-6 and 30 < t / 98e-9 < 34
+
+
 def test_three_components_on_the_grid(rc):
     """Rate equations with the recoil put in by hand: hole at +delta (weight 1/Ga), peak at -delta (1/Gb),
     returned atoms centred at 0 (weight -beta gb/(Ga Gb)).  Nothing is taken from the first run's formula."""
@@ -226,6 +234,28 @@ def test_committed_master_equation_and_solver_checks():
     assert s["strong_field_worst"] < 1e-9                            # the two solvers agree at any light power
     c = _json("rv4_recheck_convergence.json")
     assert c["worst_change"] < 1e-3
+
+
+def test_crossed_polarizations_on_a_small_ladder():
+    """Beams polarized at right angles (three-level master equation, second run): the lower level's hole and the
+    returned atoms only; the upper level's peak at -delta, present for parallel beams, is absent."""
+    cr = _load("rv4_recheck_crossed")
+    delta, Ga, Gb, gphi, bg = 1.5, 0.6, 1.1, 0.15, 0.5
+    gab = 0.5 * (Ga + Gb) + gphi
+    lad = cr.VLadder(4, Ga, Gb, gphi, bg)
+    peak = abs(cr.formula(delta, delta, Ga, Gb, gab, bg))
+    for D in (-delta, +delta):
+        x = cr.cross_term(lad, D, delta, 12, 0.004)
+        assert abs(x - cr.formula(D, delta, Ga, Gb, gab, bg)) < 2e-3 * peak, (D, x)
+        if D < 0:
+            assert x > 0 > cr.formula(D, delta, Ga, Gb, gab, bg, peak=1.0)      # no dip at -delta
+    c = _json("rv4_recheck_crossed.json")
+    assert c["resolved"]["worst"] < 5e-4 and c["with_zx_decay"]["worst"] < 5e-4
+    assert c["resolved"]["worst_against_parallel_form"] > 0.3
+    assert c["agrees_with_hole_and_return"] is True
+    # the centre of gravity of hole and return, and the number the LU16 model quotes for this case
+    assert abs(c["b_perp_over_delta_radiative"] - 2.25) < 2e-3
+    assert abs(_json("rv4_lu16.json")["b_perpendicular_kHz"] - 288) < 1.0
 
 
 def test_recoil_of_the_2013_singlet_lines(rc):
