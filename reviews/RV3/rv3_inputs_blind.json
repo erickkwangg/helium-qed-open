@@ -1,0 +1,125 @@
+{
+  "_about": "RV3 item 1. Blind re-transcription of the inputs of RV2's 3D comparison (the list of quantities of RV2 REPORT section 1.1, seen only with every digit masked: rv3_blind_list_output.txt). Written and committed before RV2's section 1.1, RV2's scripts/outputs, RV2's journal entries or RV2's claim rows were opened. All values in MHz. 'u' is the standard uncertainty as printed by the source.",
+  "_seen_before": "Through required reading (helium/TASKS.md entries RV2, RV3, N1 and the journal entries N1, N3, N5) I had seen RV2's derived results: theory minus experiment +0.047(37) and -0.015(61) MHz, the interval offset +0.142(39) MHz, the 55 kHz correction, the 4.0 sigma singlet tension. None of these is an input value.",
+  "inputs": {
+    "C25_EI_2_3S1_exp": {
+      "quantity": "E_I(2 3S1), experiment",
+      "value": "1152842742.7082", "u_stat": "0.0055", "u_sys": "0.0025",
+      "source": "arXiv:2501.02983v1 (Clausen et al.)",
+      "where": "abstract; text after the fit (line 268 of the LaTeX source); tab:4 (fit parameters) and tab:2 (comparison): 1 152 842 742.7082(55)stat(25)sys MHz",
+      "how": "LaTeX source"
+    },
+    "H24_nu_2_3S1_2_3P0": {
+      "quantity": "nu(2 3S1 - 2 3P0)",
+      "value": "276764094.71245", "u": "0.00086",
+      "source": "arXiv:2411.09958v1 (Wen et al.)",
+      "where": "abstract and the uncertainty table (label errbar), row Total: 276 764 094 712.45, 0.86 kHz. The appendix text prints 276 764 094 712.73(86) kHz, 0.28 kHz higher; I use the abstract and table value.",
+      "how": "LaTeX source"
+    },
+    "H24_centroid_2_3S_2_3P": {
+      "quantity": "2 3P centroid - 2 3S1 (2024, used only for the offset below)",
+      "value": "276736495.65521", "u": "0.00087",
+      "source": "arXiv:2411.09958v1",
+      "where": "main text and table (label centroid), row This work: 655.21, 0.87 kHz above 276 736 495 000 kHz. The appendix text prints 655.48(87).",
+      "how": "LaTeX source"
+    },
+    "Z17_centroid_2_3S_2_3P": {
+      "quantity": "2 3P centroid - 2 3S1, 2017 (Zheng et al., doi:10.1103/PhysRevLett.119.263002)",
+      "value": "276736495.6000", "u": "0.0014",
+      "source": "arXiv:2103.01037v2 tab:transition and text: 276 736 495.600 0(14) MHz",
+      "where": "as quoted there. arXiv:2411.09958v1 table (label centroid) quotes the same value with uncertainty 1.6 kHz, not 1.4.",
+      "how": "as quoted; original not read"
+    },
+    "CP12_centroid_2_3S_2_3P": {
+      "quantity": "2 3P centroid - 2 3S1 (Cancio Pastor 2004 with erratum)",
+      "value": "276736495.6495", "u": "0.0021",
+      "source": "arXiv:1201.1362v2 (Cancio Pastor et al. 2012), comparison table: 276 736 495 649.5(2.1) kHz",
+      "where": "also arXiv:2411.09958v1 table (label centroid): 649.5, 2.1",
+      "how": "LaTeX source"
+    },
+    "LU16_nu_2_3P0_3_3D1": {
+      "quantity": "nu(2 3P0 - 3 3D1)",
+      "value": "510059755.352", "u": "0.028",
+      "source": "abstract of doi:10.1103/PhysRevA.94.062507 (OpenAlex record)",
+      "where": "same value in arXiv:2103.01037v2 tab:transition and arXiv:2006.05115v2 tab:comp",
+      "how": "abstract only; paper not read"
+    },
+    "DO97_nu_2_3S1_3_3D1": {
+      "quantity": "nu(2 3S1 - 3 3D1)",
+      "value": "786823850.002", "u": "0.056",
+      "source": "abstract of doi:10.1103/PhysRevLett.78.3658 (OpenAlex record)",
+      "where": "same value in arXiv:2103.01037v2 tab:transition, arXiv:2006.05115v2 tab:comp and arXiv:2103.14365v4 (text and table)",
+      "how": "abstract only; paper not read"
+    },
+    "HU18_nu_2_1S0_3_1D2": {
+      "quantity": "nu(2 1S0 - 3 1D2)",
+      "value": "594414291.803", "u": "0.013",
+      "source": "arXiv:1710.08659v1 (Huang et al.)",
+      "where": "abstract, text and tab:table2: 594 414 291 803(13) kHz; uncertainty table tab:table1: statistical 12.8, second-order Doppler 1, Zeeman <1, comb 4, overall 13 kHz",
+      "how": "LaTeX source"
+    },
+    "RE18_nu_2_3S1_2_1S0": {
+      "quantity": "nu(2 3S1 - 2 1S0)",
+      "value": "192510702.14872", "u": "0.00020",
+      "source": "arXiv:1804.06693v1 (Rengelink et al., Nat. Phys. 14, 1132 (2018))",
+      "where": "uncertainty table, row Total: 192 510 702 148.72, 0.20 kHz; text. arXiv:2510.17495v2 (footnote of its table 'results') quotes 192 510 702.14872 MHz without uncertainty.",
+      "how": "LaTeX source of the original"
+    },
+    "CL21_EI_2_1S0_exp": {
+      "quantity": "E_I(2 1S0), experiment",
+      "value": "960332040.491", "u": "0.032",
+      "source": "abstract of doi:10.1103/PhysRevLett.127.093001 (OpenAlex record): 960 332 040.491(32) MHz",
+      "where": "consistent with arXiv:2501.02983v1 tab:2 footnote (1 152 842 742.640(32) = this + RE18). arXiv:2606.00814v1 table:results_singlet prints the 'QDT Extrap.' value as 960 332 040.501(32), 10 kHz higher, and arXiv:2510.17495v2 prints the matching 1152 842 742.650(32)stat(20)sys; I use the original abstract.",
+      "how": "abstract of the original; the two later papers as quoted"
+    },
+    "Y20_EI_3_3D1_theory": {
+      "quantity": "E_I(3 3D1), theory",
+      "value": "366018892.691", "u": "0.023",
+      "source": "arXiv:2006.05115v2 tab:energylist (printed as a negative energy)",
+      "where": "also arXiv:2103.01037v2 tab:transition footnote a",
+      "how": "LaTeX source"
+    },
+    "Y20_EI_3_1D2_theory": {
+      "quantity": "E_I(3 1D2), theory",
+      "value": "365917748.661", "u": "0.019",
+      "source": "arXiv:2006.05115v2 tab:energylist",
+      "where": "same table",
+      "how": "LaTeX source"
+    },
+    "Y20_interval_3_1D2_3_3D1_theory": {
+      "quantity": "3 1D2 - 3 3D1 interval, theory",
+      "value": "101144.029", "u": "0.023",
+      "source": "arXiv:2006.05115v2 tab:comp",
+      "where": "column Present theory. The same row prints experiment 101 143.943(31) and Morton 2006 101 143.95(3).",
+      "how": "LaTeX source"
+    },
+    "PYP21_EI_2_3S1_theory": {
+      "quantity": "E_I(2 3S1), theory",
+      "value": "1152842742.231", "u": "0.052",
+      "source": "arXiv:2103.01037v2 tab:5, row Total of the 2 3S block (printed negative)",
+      "where": "also quoted in arXiv:2501.02983v1 and arXiv:2606.00814v1",
+      "how": "LaTeX source"
+    },
+    "offset_2_3P0_minus_centroid": {
+      "quantity": "2 3P0 - centroid offset (difference of H24's own two numbers)",
+      "value": "27599.05724", "u": null,
+      "source": "arXiv:2411.09958v1: 276 764 094 712.45 kHz - 276 736 495 655.21 kHz",
+      "where": "derived",
+      "how": "arithmetic on two transcribed numbers"
+    }
+  },
+  "D26_other_values": {
+    "_source": "arXiv:2606.00814v1, table:results_singlet and table:results_triplet (LaTeX source)",
+    "EI_2_1S0_weighted_average": {"value": "960332040.532", "u": "0.021"},
+    "EI_2_1S0_QDT_extrap": {"value": "960332040.501", "u": "0.032"},
+    "EI_2_1S0_theory_2017": {"value": "960332038.0", "u": "2.0"},
+    "nu_2_1S0_2_3S1_used": {"value": "192510702.148649", "u": null},
+    "EI_2_3S1_weighted_average_triplets": {"value": "1152842742.727", "u": "0.011"},
+    "EI_2_3S1_from_singlet": {"value": "1152842742.680", "u": "0.021"},
+    "EI_2_3S1_grand_average": {"value": "1152842742.705", "u": "0.016"},
+    "EI_2_3S1_QDT_extrap": {"value": "1152842742.708", "u": "0.006"},
+    "EI_2_3S1_from_2_3S1_8_3D1": {"value": "1152842742.652", "u": "0.054"},
+    "EI_2_3S1_theory": {"value": "1152842742.231", "u": "0.052"},
+    "_note": "The text of the same paper gives the singlet-derived value as 742.690(21) and says it lies 47(34) kHz below the triplet average 742.727(11); 742.727 - 0.047 = 742.680, so the table value is the consistent one and the text has a slip."
+  }
+}

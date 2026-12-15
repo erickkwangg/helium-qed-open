@@ -1,0 +1,25 @@
+### #.# Inputs
+
+| Key | Quantity | Value (MHz) | Where it is printed | How I read it |
+|---|---|---|---|---|
+| C## | E_I(#³S₁), experiment | # ### ### ###.####(##) | arXiv:2501.02983v1, tab:# and tab:#: (##)stat(##)sys kHz | LaTeX source |
+| H## | ν(#³S₁–#³P₀) | ### ### ###.### ##(##) | arXiv:2411.09958v1, abstract and uncertainty table; published as doi:10.1126/sciadv.adu9796 (same value in its abstract, OpenAlex record) | LaTeX source |
+| Z## | #³P centroid − #³S₁, #### | ### ### ###.### #(##) | arXiv:2103.01037v2 tab:transition (Zheng et al., doi:10.1103/PhysRevLett.119.263002) | as quoted |
+| CP## | #³P centroid − #³S₁ | ### ### ###.### #(##) | arXiv:1201.1362v2, comparison table (Cancio Pastor #### with erratum) | LaTeX source |
+| LU## | ν(#³P₀–#³D₁) | ### ### ###.###(##) | abstract of doi:10.1103/PhysRevA.94.062507 (OpenAlex record); same in arXiv:2103.01037v2 tab:transition and arXiv:2006.05115v2 tab:comp | abstract only; paper not read |
+| DO## | ν(#³S₁–#³D₁) | ### ### ###.###(##) | arXiv:2103.01037v2 tab:transition; arXiv:2006.05115v2 tab:comp; arXiv:2103.14365v4 table # (Dorrer et al., doi:10.1103/PhysRevLett.78.3658) | as quoted, and the same in the abstract of the original (OpenAlex record; OSTI record ######); paper not read |
+| HU## | ν(#¹S₀–#¹D₂) | ### ### ###.###(##) | arXiv:1710.08659v1, abstract and uncertainty table | LaTeX source |
+| RE## | ν(#³S₁–#¹S₀) | ### ### ###.### ##(##) | arXiv:2510.17495v2, results section (Rengelink et al., Nat. Phys. ##, #### (####)) | as quoted |
+| CL## | E_I(#¹S₀), experiment | ### ### ###.###(##) | arXiv:2501.02983v1 tab:# footnote; arXiv:2606.00814v1 (Clausen et al., doi:10.1103/PhysRevLett.127.093001) | as quoted |
+| Y## | E_I(#³D₁), theory | ### ### ###.###(##) | arXiv:2006.05115v2 tab:energylist | LaTeX source |
+| Y## | E_I(#¹D₂), theory | ### ### ###.###(##) | same table | LaTeX source |
+| Y## | #¹D₂–#³D₁ interval, theory | ### ###.###(##) | arXiv:2006.05115v2 tab:comp | LaTeX source |
+| PYP## | E_I(#³S₁), theory | # ### ### ###.###(##) | arXiv:2103.01037v2 tab:# | LaTeX source |
+| D## | other values of E_I(#³S₁), E_I(#¹S₀) | see #.# | arXiv:2606.00814v1 table:results_triplet, table:results_singlet | LaTeX source |
+
+- The #³P₀-to-centroid offset, ## ###.### ## MHz, is the difference of H##'s own two numbers;
+  it converts the centroid values (Z##, CP##) to #³S₁–#³P₀.
+- H## prints its two results twice with a #.## kHz difference (###.## and ###.##; ###.## and
+  ###.## kHz). I use the abstract and table values. The difference is irrelevant here.
+- None of these transcriptions has had a blind second transcription.
+
