@@ -1,0 +1,27 @@
+N2 run 7: T_N(2^3S) assembled from the committed outputs. Exploratory (D-007); ESTIMATE (u = linear sum).
+Units: m alpha^2 (Z alpha)^5, the Z^5 (1/Z^1) coefficient; RBL22's beta_L convention.
+
+   T_N(E_exch), PYP21's E_exch at Z^5 (run 1)                         0.221706   u 2.7e-12
+   E_L2,B, two-body current, leading order (run 2)                  0.28926765   u 7.8e-6
+   E_L1,ee, e-e Breit operators, leading order (run 4)          0.001148335178   u 2.8e-11
+   E_L3,cross, retardation, first order (run 5)                      0.0291969   u 0.0013
+   E_L2,1b, one-body current, first order (run 6)                    0.0013172   u 1.3e-5
+   E_L1,1b, one-body Breit terms, first order (run 7)              -0.00025014   u 9.8e-8
+
+T_L,cross = 0.32067995  (beta_L1,cross = T_L,cross/(Q1_0/2pi) = 0.895507)
+T_N = 0.54238595  (u 0.0013; the largest input u is E_L3,cross's)
+
+Comparison (windows from RV1 FINDINGS.md 3.5, read):
+   model window 0.5..0.54: T_N - upper edge = 0.00239 = 1.81 u; against the model scaled to the whole three-body log, 0.5366(2): 0.00579 (U = 0.0015, 3.8 U)
+   polynomial window 0.31..0.33: T_N - upper edge = 0.212 = 160.8 u
+
+Mirror: T_SE = T - T_VP - T_N = 2.778015 - 0.057432 - 0.542386 = 2.1782 (u 0.0017); all-order SE polynomial intercepts (VP share moved out): quadratic 2.16271(0.003), cubic 2.19817(0.01).
+   T_SE lies between them: True. In the polynomial picture T_SE would be 2.391..2.411.
+
+Log constants D of the cross pieces at Z^5 (RBL22 normalisation), for a later global check (not a test here):
+   D_2b,cross (run 2, exact)             -0.6021615506
+   D_L1,ee (run 4, -Q6T_0/2)           -0.003086419753
+   D_L3,cross (run 5, target)           -0.06363844497
+   D_L2,1b (run 6, exact)               0.002826980694
+   D_L1,1b (runs 6-7, 0 exactly)                   0.0
+   sum = -0.66605943; run 2's 3 pi c_L for the Z Q3, Z Q62, Z Q18 part = -0.664208; remainder -0.001851, to be accounted for by the e-e operators (Q6T, Q10), whose log pattern run 2 left open.

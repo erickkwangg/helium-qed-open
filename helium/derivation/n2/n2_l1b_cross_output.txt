@@ -1,0 +1,156 @@
+N2 run 7: E_L1's one-body Breit cross term at first order in the e-e interaction, 2^3S. Exploratory (D-007);
+ESTIMATE. Units: m alpha^2 (Z alpha)^5 (Z^5 coefficient), RBL22's beta_L convention (Z-scaled k, theta(k - 1)).
+E_L1,1b,cross = (2/(3 pi)) dI/dlambda, central difference, lambda = 1.0e-15, 50 digits.
+
+A. Check (iii), b = 1/r (Z-scaling: dI/dlambda must equal -3 I(0)):
+basis zeta = 2^(k/2), k/2 in [-2, 8] (p: 25, s: 22 functions; 6 s):
+   (i) lambda = 0: I = -0.00038498434449499, l1_cross = -I/(9/4) = 0.000171104153109 (run 1: 0.00017110415194); A = -0.0218726147611, D = 1.97e-48
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 2.87e-49
+   dI/dlambda = 0.0011549644584131 (vertex 0.01613495374, pwf_L -0.00748999464, pwf_R -0.00748999464); dA/dlambda = 0.0218725450138; dD/dlambda = -2.6e-32
+   -3 I(0) = 0.001154953033485; dI/dlambda + 3 I(0) = 1.14e-8; dA/dlambda + A(0) = -6.97e-8 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/3), k/3 in [-2, 8] (p: 35, s: 32 functions; 15 s):
+   (i) lambda = 0: I = -0.00038498434188116, l1_cross = -I/(9/4) = 0.000171104151947 (run 1: 0.00017110415194); A = -0.021872614781, D = -6.49e-45
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 5.65e-46
+   dI/dlambda = 0.0011549530258517 (vertex 0.01613500058, pwf_L -0.007490023778, pwf_R -0.007490023778); dA/dlambda = 0.0218726147743; dD/dlambda = 1.65e-30
+   -3 I(0) = 0.0011549530256435; dI/dlambda + 3 I(0) = 2.08e-13; dA/dlambda + A(0) = -6.73e-12 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/3), k/3 in [-2, 10] (p: 41, s: 38 functions; 18 s):
+   (i) lambda = 0: I = -0.00038498434187237, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -5.42e-45
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 9.25e-46
+   dI/dlambda = 0.0011549530256113 (vertex 0.01613500058, pwf_L -0.007490023778, pwf_R -0.007490023778); dA/dlambda = 0.0218726147744; dD/dlambda = 3.82e-32
+   -3 I(0) = 0.0011549530256171; dI/dlambda + 3 I(0) = -5.82e-15; dA/dlambda + A(0) = -6.63e-12 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/3), k/3 in [-2, 12] (p: 47, s: 44 functions; 25 s):
+   (i) lambda = 0: I = -0.00038498434187184, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-45
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 8.95e-46
+   dI/dlambda = 0.0011549530255952 (vertex 0.01613500058, pwf_L -0.007490023778, pwf_R -0.007490023778); dA/dlambda = 0.0218726147744; dD/dlambda = 2.78e-31
+   -3 I(0) = 0.0011549530256155; dI/dlambda + 3 I(0) = -2.03e-14; dA/dlambda + A(0) = -6.61e-12 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/4), k/4 in [-2, 8] (p: 45, s: 42 functions; 30 s):
+   (i) lambda = 0: I = -0.00038498434187153, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -9.1e-44
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 7.07e-41
+   dI/dlambda = 0.0011549530256141 (vertex 0.01613500058, pwf_L -0.007490023779, pwf_R -0.007490023779); dA/dlambda = 0.021872614781; dD/dlambda = 6.4e-28
+   -3 I(0) = 0.0011549530256146; dI/dlambda + 3 I(0) = -4.74e-16; dA/dlambda + A(0) = -2.45e-16 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/4), k/4 in [-2, 10] (p: 53, s: 50 functions; 37 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.29e-43
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 3.49e-41
+   dI/dlambda = 0.0011549530256139 (vertex 0.01613500058, pwf_L -0.007490023779, pwf_R -0.007490023779); dA/dlambda = 0.021872614781; dD/dlambda = 6.32e-28
+   -3 I(0) = 0.001154953025614; dI/dlambda + 3 I(0) = -8.41e-17; dA/dlambda + A(0) = -2.39e-16 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/4), k/4 in [-2, 12] (p: 61, s: 58 functions; 51 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-42
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 1.07e-40
+   dI/dlambda = 0.001154953025614 (vertex 0.01613500058, pwf_L -0.007490023779, pwf_R -0.007490023779); dA/dlambda = 0.021872614781; dD/dlambda = 6.03e-28
+   -3 I(0) = 0.001154953025614; dI/dlambda + 3 I(0) = -5.85e-18; dA/dlambda + A(0) = -2.38e-16 (A = -2<p1.p2> at first order scales as Z')
+basis zeta = 2^(k/4), k/4 in [-3, 12] (p: 65, s: 62 functions; 55 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = 3.32e-42
+   (ii) <1s|b|1s> = 1.0, <2s|b|2s> = 0.25, <2p|B_p|2p> = 0.25; s-orbital identification error 9.18e-41
+   dI/dlambda = 0.001154953025614 (vertex 0.01613500058, pwf_L -0.007490023779, pwf_R -0.007490023779); dA/dlambda = 0.021872614781; dD/dlambda = 2.99e-27
+   -3 I(0) = 0.001154953025614; dI/dlambda + 3 I(0) = -4.59e-19; dA/dlambda + A(0) = -1.83e-18 (A = -2<p1.p2> at first order scales as Z')
+
+B. b = -p^4/8 + (pi/2) delta^3 (s channel, true matrix elements); p channel -(1/2)(h_Gal + 1/r)^2 with the true <1/r^2>:
+basis zeta = 2^(k/2), k/2 in [-2, 8] (p: 25, s: 22 functions; 4 s):
+   (i) lambda = 0: I = -0.00038498434449499, l1_cross = -I/(9/4) = 0.000171104153109 (run 1: 0.00017110415194); A = -0.0218726147611, D = 1.97e-48
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 2.87e-49
+   dI/dlambda = -0.0011480810475773 (vertex -0.0114980384, pwf_L 0.005174978676, pwf_R 0.005174978676); dA/dlambda = -0.0203306205489; dD/dlambda = -1.52e-33
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000243630365056
+basis zeta = 2^(k/3), k/3 in [-2, 8] (p: 35, s: 32 functions; 10 s):
+   (i) lambda = 0: I = -0.00038498434188116, l1_cross = -I/(9/4) = 0.000171104151947 (run 1: 0.00017110415194); A = -0.021872614781, D = -6.49e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 5.65e-46
+   dI/dlambda = -0.0011789996164256 (vertex -0.01150347205, pwf_L 0.005162236216, pwf_R 0.005162236216); dA/dlambda = -0.0202530732191; dD/dlambda = 6.75e-32
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250191489143
+basis zeta = 2^(k/3), k/3 in [-2, 10] (p: 41, s: 38 functions; 14 s):
+   (i) lambda = 0: I = -0.00038498434187237, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -5.42e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 9.25e-46
+   dI/dlambda = -0.0011789892826254 (vertex -0.01150346988, pwf_L 0.005162240297, pwf_R 0.005162240297); dA/dlambda = -0.020253063515; dD/dlambda = 2.66e-31
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250189296243
+basis zeta = 2^(k/3), k/3 in [-2, 12] (p: 47, s: 44 functions; 20 s):
+   (i) lambda = 0: I = -0.00038498434187184, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 8.95e-46
+   dI/dlambda = -0.0011789867900994 (vertex -0.01150347001, pwf_L 0.005162241612, pwf_R 0.005162241612); dA/dlambda = -0.0202530571405; dD/dlambda = 1.98e-31
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250188767312
+basis zeta = 2^(k/4), k/4 in [-2, 8] (p: 45, s: 42 functions; 19 s):
+   (i) lambda = 0: I = -0.00038498434187153, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -9.1e-44
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 7.07e-41
+   dI/dlambda = -0.0011787607751654 (vertex -0.01150338115, pwf_L 0.00516231019, pwf_R 0.00516231019); dA/dlambda = -0.0202528969513; dD/dlambda = 7.24e-28
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250140805454
+basis zeta = 2^(k/4), k/4 in [-2, 10] (p: 53, s: 50 functions; 29 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.29e-43
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 3.49e-41
+   dI/dlambda = -0.0011787557700314 (vertex -0.01150337914, pwf_L 0.005162311686, pwf_R 0.005162311686); dA/dlambda = -0.0202528970219; dD/dlambda = 7.67e-28
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250139743331
+basis zeta = 2^(k/4), k/4 in [-2, 12] (p: 61, s: 58 functions; 42 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-42
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 1.07e-40
+   dI/dlambda = -0.0011787554473493 (vertex -0.01150337901, pwf_L 0.005162311784, pwf_R 0.005162311784); dA/dlambda = -0.0202528970601; dD/dlambda = 1.98e-28
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250139674856
+basis zeta = 2^(k/4), k/4 in [-3, 12] (p: 65, s: 62 functions; 51 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = 3.32e-42
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 9.18e-41
+   dI/dlambda = -0.0011787559815349 (vertex -0.01150337945, pwf_L 0.005162311732, pwf_R 0.005162311732); dA/dlambda = -0.0202528978312; dD/dlambda = -1.68e-28
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250139788214
+
+C. E_L1,1b,cross over the bases: -0.0002436303651, -0.0002501914891, -0.0002501892962, -0.0002501887673, -0.0002501408055, -0.0002501397433, -0.0002501396749, -0.0002501397882
+
+D. Large-k behaviour: k R_L1(k) = k [k P_L1(k) - A_L1] at fixed k (D_L1,cross = 0, so it must vanish as k grows):
+   k                (-2, 8, 2)          (-2, 8, 3)         (-2, 10, 3)         (-2, 12, 3)          (-2, 8, 4)         (-2, 10, 4)         (-2, 12, 4)         (-3, 12, 4)
+       1      -0.001071857356     -0.001078907377      -0.00107890083     -0.001078896931     -0.001078804394     -0.001078804424     -0.001078804439     -0.001078804622
+       2      -0.001192799028     -0.001195044102     -0.001195041746     -0.001195040469     -0.001195011843     -0.001195011854     -0.001195011859      -0.00119501191
+       4     -0.0009344627549    -0.0009343651017    -0.0009343647008    -0.0009343645133    -0.0009343607296    -0.0009343607311    -0.0009343607318     -0.000934360744
+       8     -0.0005983485672    -0.0005978631911    -0.0005978632141    -0.0005978632234    -0.0005978633437    -0.0005978633443    -0.0005978633446    -0.0005978633568
+      16     -0.0003417410684     -0.000341360183    -0.0003413602487    -0.0003413602574    -0.0003413600084    -0.0003413600092    -0.0003413600096     -0.000341360023
+      32     -0.0001834777164    -0.0001832043158    -0.0001832043797    -0.0001832043724    -0.0001832035368    -0.0001832035378    -0.0001832035383    -0.0001832035527
+      64      -9.535412698e-5      -9.51388536e-5     -9.513891631e-5     -9.513889721e-5     -9.513762617e-5     -9.513762727e-5     -9.513762781e-5      -9.51376431e-5
+     128      -4.873375236e-5     -4.854385805e-5     -4.854392179e-5     -4.854389468e-5       -4.8542314e-5      -4.85423152e-5     -4.854231578e-5     -4.854233185e-5
+     256      -2.471690537e-5     -2.453509699e-5     -2.453516252e-5     -2.453512993e-5     -2.453332847e-5     -2.453332974e-5     -2.453333035e-5     -2.453334706e-5
+     512      -1.251867417e-5     -1.233771032e-5     -1.233777766e-5     -1.233774129e-5     -1.233578254e-5     -1.233578386e-5     -1.233578449e-5     -1.233580169e-5
+    1024      -6.370888819e-6      -6.18782311e-6      -6.18789201e-6     -6.187853019e-6     -6.185782605e-6     -6.185783957e-6     -6.185784601e-6     -6.185802178e-6
+    2048      -3.285326684e-6     -3.099575362e-6     -3.099645443e-6     -3.099604617e-6     -3.097455269e-6     -3.097456646e-6       -3.0974573e-6     -3.097475152e-6
+    4096      -1.740369482e-6     -1.552051998e-6     -1.552122861e-6     -1.552080741e-6     -1.549875854e-6     -1.549877248e-6      -1.54987791e-6     -1.549895959e-6
+    8192      -9.678242611e-7     -7.774350713e-7     -7.775063808e-7     -7.774633493e-7     -7.752195481e-7      -7.75220956e-7     -7.752216235e-7     -7.752398133e-7
+   16384      -5.819412477e-7     -3.899160144e-7     -3.899875727e-7     -3.899438962e-7     -3.876729159e-7     -3.876743341e-7     -3.876750055e-7     -3.876932952e-7
+
+E. Check (vi), second discretisation of p^4 in the p channel, -(1/2)(H + W) S^-1 (H + W) (1/r^2 through the basis; same limit):
+basis zeta = 2^(k/3), k/3 in [-2, 8] (p: 35, s: 32 functions; 10 s):
+   (i) lambda = 0: I = -0.00038498434188116, l1_cross = -I/(9/4) = 0.000171104151947 (run 1: 0.00017110415194); A = -0.021872614781, D = -6.49e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 5.65e-46
+   dI/dlambda = -0.0011789996164269 (vertex -0.01150347205, pwf_L 0.005162236216, pwf_R 0.005162236216); dA/dlambda = -0.0202530732191; dD/dlambda = 1.65e-30
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250191489144
+basis zeta = 2^(k/3), k/3 in [-2, 12] (p: 47, s: 44 functions; 22 s):
+   (i) lambda = 0: I = -0.00038498434187184, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 8.95e-46
+   dI/dlambda = -0.0011789867900994 (vertex -0.01150347001, pwf_L 0.005162241612, pwf_R 0.005162241612); dA/dlambda = -0.0202530571405; dD/dlambda = -7.9e-31
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250188767312
+basis zeta = 2^(k/4), k/4 in [-2, 10] (p: 53, s: 50 functions; 30 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.29e-43
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 3.49e-41
+   dI/dlambda = -0.0011787557700314 (vertex -0.01150337914, pwf_L 0.005162311686, pwf_R 0.005162311686); dA/dlambda = -0.0202528970219; dD/dlambda = 1.08e-28
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250139743331
+
+H. Check (vii), the s channel with the singular part exact: dR_s = g' b' R_s - (q - <q>) R_s, q = -1/(4r) (RBL22 eq:r:1-r:2 for one electron); b R = b' R + (h - eps)(q R) is verified on every s basis function ('identity'):
+basis zeta = 2^(k/2), k/2 in [-2, 8] (p: 25, s: 22 functions; 5 s):
+   (i) lambda = 0: I = -0.00038498434449499, l1_cross = -I/(9/4) = 0.000171104153109 (run 1: 0.00017110415194); A = -0.0218726147611, D = 1.97e-48
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 2.87e-49; identity b R = b'R + (h - eps)(qR) on the basis: max error 7.31e-46
+   dI/dlambda = -0.0011811265711875 (vertex -0.01150280349, pwf_L 0.005160838457, pwf_R 0.005160838457); dA/dlambda = -0.0202529607796; dD/dlambda = 1.98e-7
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250642842962
+basis zeta = 2^(k/3), k/3 in [-2, 8] (p: 35, s: 32 functions; 11 s):
+   (i) lambda = 0: I = -0.00038498434188116, l1_cross = -I/(9/4) = 0.000171104151947 (run 1: 0.00017110415194); A = -0.021872614781, D = -6.49e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 5.65e-46; identity b R = b'R + (h - eps)(qR) on the basis: max error 2.83e-42
+   dI/dlambda = -0.0011787843719532 (vertex -0.01150339399, pwf_L 0.005162304807, pwf_R 0.005162304807); dA/dlambda = -0.0202528983272; dD/dlambda = 2.29e-9
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250145812848
+basis zeta = 2^(k/3), k/3 in [-2, 12] (p: 47, s: 44 functions; 23 s):
+   (i) lambda = 0: I = -0.00038498434187184, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-45
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 8.95e-46; identity b R = b'R + (h - eps)(qR) on the basis: max error 7.03e-41
+   dI/dlambda = -0.0011787984744613 (vertex -0.01150340133, pwf_L 0.005162301428, pwf_R 0.005162301428); dA/dlambda = -0.0202528982062; dD/dlambda = 2.31e-9
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250148805493
+basis zeta = 2^(k/4), k/4 in [-2, 8] (p: 45, s: 42 functions; 21 s):
+   (i) lambda = 0: I = -0.00038498434187153, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -9.1e-44
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 7.07e-41; identity b R = b'R + (h - eps)(qR) on the basis: max error 3.82e-37
+   dI/dlambda = -0.001178755184108 (vertex -0.01150337858, pwf_L 0.0051623117, pwf_R 0.0051623117); dA/dlambda = -0.0202528981992; dD/dlambda = -2.02e-11
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250139618995
+basis zeta = 2^(k/4), k/4 in [-2, 12] (p: 61, s: 58 functions; 46 s):
+   (i) lambda = 0: I = -0.00038498434187132, l1_cross = -I/(9/4) = 0.000171104151943 (run 1: 0.00017110415194); A = -0.021872614781, D = -1.0e-42
+   (ii) <1s|b|1s> = -0.125, <2s|b|2s> = -0.0390625, <2p|B_p|2p> = -0.0182291666666667; s-orbital identification error 1.07e-40; identity b R = b'R + (h - eps)(qR) on the basis: max error 3.68e-35
+   dI/dlambda = -0.0011787559039276 (vertex -0.01150337935, pwf_L 0.005162311723, pwf_R 0.005162311723); dA/dlambda = -0.0202528981999; dD/dlambda = -1.81e-11
+   E_L1,1b,cross = (2/(3 pi)) dI/dlambda = -0.000250139771745
+
+F. The two discretisations side by side: (-2, 8, 3): -0.00025019149 vs -0.00025019149 (diff -2.9e-16); (-2, 12, 3): -0.00025018877 vs -0.00025018877 (diff -1.3e-18); (-2, 10, 4): -0.00025013974 vs -0.00025013974 (diff 3.1e-20)
+   The two s-channel treatments side by side: (-2, 8, 2): -0.00024363037 vs -0.00025064284 (diff -7.0e-6); (-2, 8, 3): -0.00025019149 vs -0.00025014581 (diff 4.6e-8); (-2, 12, 3): -0.00025018877 vs -0.00025014881 (diff 4.0e-8); (-2, 8, 4): -0.00025014081 vs -0.00025013962 (diff 1.2e-9); (-2, 12, 4): -0.00025013967 vs -0.00025013977 (diff -9.7e-11)
+
+G. Result (ESTIMATE): E_L1,1b,cross = -0.00025014 (u 9.8e-8), basis (-3, 12, 4); u = max(twice the largest change among the largest bases (kmin -3 vs -2 at (12, 4); kmax 12 vs 10 at sub 4; spacing sub 4 vs 3 at kmax 12) = 9.8e-8, spread between the two p^4 discretisations = 2.9e-16, difference from the regularised s channel in its largest basis (-2, 12, 4) = 1.6e-11).
