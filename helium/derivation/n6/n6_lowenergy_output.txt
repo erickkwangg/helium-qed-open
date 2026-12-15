@@ -1,0 +1,72 @@
+N6 step 2, low-excitation part: the regularized third moment of the two-electron response (exploratory, D-010)
+====================================================================================================
+A. Exact ingredients (SymPy)
+   b(u) has u^6 coefficient 4/3; finite part of Int xi^4/(w^2+xi^2) = (pi/2) w^3;
+   so each excitation gives the R-independent energy (-2/3) alpha^6 f w^3 hartree  [rho(x) = -(2 pi/3) x + ...]
+   hydrogenic 2s: Int_0^inf [(1 - r/2)^2 e^-r - e^-2r]/r^2 dr = 5/4 - log(4) = -0.136294361120
+   (numerical quadrature of the same integral: difference -4.37e-26)
+   so D3(2s) = (2/3) 4 pi (1/(8 pi)) (5/4 - log(4)) = 5/12 - 2*log(2)/3 = -0.0454314537066; per unit 1s contact density, 8 D3 = -0.363451629653
+   |grad_1 V|^2 = Z^2/r1^4 + 1/r12^4 - 2Z r1^.r12^/(r1^2 r12^2);  grad_1 V . grad_2 V = Z^2 r1^.r2^/(r1^2 r2^2)
+      + Z r1^.r12^/(r1^2 r12^2) - Z r2^.r12^/(r2^2 r12^2) - 1/r12^4   (r12 = r1 - r2; SymPy gradients against these forms at five rational points: largest difference 1.4E-160)
+   With <r2^.r12^/(r2^2 r12^2)> = -<r1^.r12^/(r1^2 r12^2)> = -Q18 (label exchange) and <1/r12^4> = Q10:
+      Sum over both electrons of <|grad_i V|^2> = Z^2 <1/r1^4 + 1/r2^4> + 2 Q10 - 4Z Q18
+
+B. Validation on a hydrogenic 2s core (exact oscillator strengths from n6_spectral.py; estimates)
+   Sum[8 f(2s) - f(1s)] w^3 up to w = 1e3: -0.331839082333   (each sum alone: 60.126623)
+   Sum[8 f(2s) - f(1s)] w^3 up to w = 1e4: -0.353112546597   (each sum alone: 218.32098)
+   Sum[8 f(2s) - f(1s)] w^3 up to w = 1e5: -0.360146672175   (each sum alone: 731.36503)
+   Sum[8 f(2s) - f(1s)] w^3 up to w = 1e6: -0.362402925205   (each sum alone: 2366.8725)
+   Sum[8 f(2s) - f(1s)] w^3 up to w = 1e7: -0.3631196404   (each sum alone: 7552.0281)
+   extrapolated to infinite w: -0.363451629652;  density integral (part A): -0.363451629653;  difference 6.94e-13
+   So the difference of the two divergent third moments is the regularized density integral, as claimed.
+   How good is the leading-order form at n = 2 distances?  Run 1's 2s test, [8 (T-Phi7)_2s - (T-Phi7)_1s],
+   against the leading-order form -(pi^2/2) s 8 D3(2s):
+      s | r2 for He+ (a.u.) | full difference | leading order | ratio c(s)
+       0.001 |   0.03 | +0.001571 | +0.001794 | 0.876
+       0.010 |   0.34 | +0.012720 | +0.017936 | 0.709
+       0.030 |   1.03 | +0.031836 | +0.053807 | 0.592
+       0.060 |   2.06 | +0.054638 | +0.107614 | 0.508
+       0.100 |   3.43 | +0.079483 | +0.179356 | 0.443
+       0.200 |   6.85 | +0.127436 | +0.358712 | 0.355
+       0.400 |  13.70 | +0.194703 | +0.717425 | 0.271
+   The leading-order form has the right sign and overestimates the size: the difference of the spectra has a
+   slowly falling tail (w^(-9/2) against w^(-7/2)), which the full function cuts off above w = c/r2.
+
+C. Helium: the regularized third moment with the project's wave functions (estimates; double precision)
+   2^3S Omega = 6 (N = 118): norm -1.0e-15, <1/r1> +0.0e+00 (relative, against exact); n(0) = 2.640700; cusp error -2.1e-05
+      core-spectrum term Z^2 4 pi Int (n - n(0) e^-2Zr)/r^2 = -0.93310   [r < 0.1 / 0.1-0.5 / 0.5-1.5 / 1.5-4 / > 4 a.u.: -0.2405 / -0.5728 / -0.1605 / +0.0375 / +0.0032]
+      e-e force terms 2 <1/r12^4> - 4Z <r1^.r12^/(r1^2 r12^2)> = -0.03751   (Q10 = 0.026567, Q18 = 0.011331, H3's quadrature)
+      D3 = -0.64708 hartree^3;   Delta E (leading order) = -(2/3) alpha D3 = +0.003148 alpha^7 m
+      cross term of the two currents (another diagram class; per seagull electron, the class is twice this): (4/3)[Z^2 <cos/(r1^2 r2^2)> + 2Z Q18 - Q10] = -0.00590  (<cos/(r1^2 r2^2)> = -0.005796);  -(2/3) alpha x = +0.000029
+   2^3S Omega = 8 (N = 235): norm -5.6e-16, <1/r1> +2.2e-16 (relative, against exact); n(0) = 2.640711; cusp error -3.1e-06
+      core-spectrum term Z^2 4 pi Int (n - n(0) e^-2Zr)/r^2 = -1.01234   [r < 0.1 / 0.1-0.5 / 0.5-1.5 / 1.5-4 / > 4 a.u.: -0.3174 / -0.5750 / -0.1605 / +0.0375 / +0.0032]
+      e-e force terms 2 <1/r12^4> - 4Z <r1^.r12^/(r1^2 r12^2)> = -0.03752   (Q10 = 0.026567, Q18 = 0.011331, H3's quadrature)
+      D3 = -0.69990 hartree^3;   Delta E (leading order) = -(2/3) alpha D3 = +0.003405 alpha^7 m
+      cross term of the two currents (another diagram class; per seagull electron, the class is twice this): (4/3)[Z^2 <cos/(r1^2 r2^2)> + 2Z Q18 - Q10] = -0.00590  (<cos/(r1^2 r2^2)> = -0.005796);  -(2/3) alpha x = +0.000029
+   2^3S Omega = 10 (N = 411): norm +3.6e-15, <1/r1> +8.9e-16 (relative, against exact); n(0) = 2.640710; cusp error -4.4e-06
+      core-spectrum term Z^2 4 pi Int (n - n(0) e^-2Zr)/r^2 = -1.00676   [r < 0.1 / 0.1-0.5 / 0.5-1.5 / 1.5-4 / > 4 a.u.: -0.3119 / -0.5749 / -0.1605 / +0.0375 / +0.0032]
+      e-e force terms 2 <1/r12^4> - 4Z <r1^.r12^/(r1^2 r12^2)> = -0.03752   (Q10 = 0.026567, Q18 = 0.011331, H3's quadrature)
+      D3 = -0.69618 hartree^3;   Delta E (leading order) = -(2/3) alpha D3 = +0.003387 alpha^7 m
+      cross term of the two currents (another diagram class; per seagull electron, the class is twice this): (4/3)[Z^2 <cos/(r1^2 r2^2)> + 2Z Q18 - Q10] = -0.00590  (<cos/(r1^2 r2^2)> = -0.005797);  -(2/3) alpha x = +0.000029
+   2^3P Omega = 6 (N = 168): norm -1.1e-16, <1/r1> +0.0e+00 (relative, against exact); n(0) = 2.517744; cusp error +3.3e-05
+      core-spectrum term Z^2 4 pi Int (n - n(0) e^-2Zr)/r^2 = +0.50075   [r < 0.1 / 0.1-0.5 / 0.5-1.5 / 1.5-4 / > 4 a.u.: -0.0165 / +0.2892 / +0.1785 / +0.0467 / +0.0029]
+      e-e force terms 2 <1/r12^4> - 4Z <r1^.r12^/(r1^2 r12^2)> = -0.15558   (Q10 = 0.043350, Q18 = 0.030284, H3's quadrature)
+      D3 = +0.23012 hartree^3;   Delta E (leading order) = -(2/3) alpha D3 = -0.001119 alpha^7 m
+      cross term of the two currents (another diagram class; per seagull electron, the class is twice this): (4/3)[Z^2 <cos/(r1^2 r2^2)> + 2Z Q18 - Q10] = -0.06900  (<cos/(r1^2 r2^2)> = -0.032384);  -(2/3) alpha x = +0.000336
+   2^3P Omega = 8 (N = 330): norm -1.6e-15, <1/r1> +1.1e-15 (relative, against exact); n(0) = 2.517725; cusp error +4.0e-06
+      core-spectrum term Z^2 4 pi Int (n - n(0) e^-2Zr)/r^2 = +0.62197   [r < 0.1 / 0.1-0.5 / 0.5-1.5 / 1.5-4 / > 4 a.u.: +0.1009 / +0.2929 / +0.1785 / +0.0467 / +0.0029]
+      e-e force terms 2 <1/r12^4> - 4Z <r1^.r12^/(r1^2 r12^2)> = -0.15557   (Q10 = 0.043349, Q18 = 0.030284, H3's quadrature)
+      D3 = +0.31093 hartree^3;   Delta E (leading order) = -(2/3) alpha D3 = -0.001513 alpha^7 m
+      cross term of the two currents (another diagram class; per seagull electron, the class is twice this): (4/3)[Z^2 <cos/(r1^2 r2^2)> + 2Z Q18 - Q10] = -0.06900  (<cos/(r1^2 r2^2)> = -0.032383);  -(2/3) alpha x = +0.000336
+   2^3P Omega = 10 (N = 572): norm +1.2e-13, <1/r1> -1.1e-14 (relative, against exact); n(0) = 2.517722; cusp error -2.3e-06
+      core-spectrum term Z^2 4 pi Int (n - n(0) e^-2Zr)/r^2 = +0.64832   [r < 0.1 / 0.1-0.5 / 0.5-1.5 / 1.5-4 / > 4 a.u.: +0.1266 / +0.2936 / +0.1786 / +0.0467 / +0.0029]
+      e-e force terms 2 <1/r12^4> - 4Z <r1^.r12^/(r1^2 r12^2)> = -0.15557   (Q10 = 0.043348, Q18 = 0.030284, H3's quadrature)
+      D3 = +0.32850 hartree^3;   Delta E (leading order) = -(2/3) alpha D3 = -0.001598 alpha^7 m
+      cross term of the two currents (another diagram class; per seagull electron, the class is twice this): (4/3)[Z^2 <cos/(r1^2 r2^2)> + 2Z Q18 - Q10] = -0.06899  (<cos/(r1^2 r2^2)> = -0.032383);  -(2/3) alpha x = +0.000336
+
+   Summary (alpha^7 m).  'leading order' is the two-electron number; 'scaled' multiplies it by the ratio c(s)
+   measured on the 2s test at s = 0.03 to 0.2 (r2 = 1 to 7 a.u.), c = 0.59 to 0.36 (a judgment that the shape carries over):
+      2^3S: leading order +0.00339 (Omega 8 -> 10: -1.8e-05); scaled +0.00120 to +0.00200; cross term of the currents +0.00003
+      2^3P: leading order -0.00160 (Omega 8 -> 10: -8.5e-05); scaled -0.00057 to -0.00095; cross term of the currents +0.00034
+
+total time 135 s

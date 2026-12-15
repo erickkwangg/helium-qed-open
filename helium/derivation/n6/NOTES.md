@@ -2,6 +2,8 @@
 
 Lead task. Run 1 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Everything here is **exploratory** (DEVIATIONS.md D-010). Results marked *exact* are SymPy identities checked in code. Numbers are **estimates**, with the uncertainty stated. *Judgment* marks my opinions.
 
+**Status after run 2: in progress.** Run 2 added section 10: the low-excitation end computed from the two-electron wave functions (+0.003 and −0.002 α⁷m at leading order). The α⁶ part of the key check is still open. The rest of this paragraph is run 1's status.
+
 **Status after run 1: in progress.** Done: a new way to look at N1's number (section 2), where it comes from (section 3), step 1 for the quadrupole (section 4), step 3 (section 5), and a formulation for step 2 with reasons (section 6). **Not done: the two-electron evaluation of step 2 and its α-expansion check.** So the uncertainty in section 7 is still a judgment, now with computed numbers behind most of it. Section 8 says where to resume.
 
 ## 1. The question, and the short answer so far
@@ -191,3 +193,75 @@ Averaged with the outer electron's density when the core electron is at the nucl
 | `n6_sizes.py`, `_output.txt` | two sizes quoted in section 6: how far a static outer electron moves the He⁺ 1s level (seconds) |
 | `n6_quadrupole_farzone.py`, `_output.txt`, `.json` | the far zone of the quadrupole term (exact), with the dipole's Kelsey–Spruch term as a check (seconds) |
 | `tests/test_n6_spectral.py`, `tests/test_n6_quadrupole.py` | check the committed numbers and recompute a few |
+
+## 10. Run 2: step 2, first part — the low-excitation end, from the two-electron wave functions (`n6_lowenergy.py`)
+
+Run 2 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Exploratory (D-010). This section adds to sections 6–8; where it gives a newer number, it says so.
+
+**What was open.** Section 6 split the problem by excitation energy. High core excitations need only the density at the nucleus. For low ones (13% of the remainder, of which core-sized ones 3%) the true two-electron response can differ from the frozen-core model. Section 7 carried two sized entries for that: "core spectrum" ±0.01 and "exchange inside the response" ±0.03.
+
+**The idea.** Per excitation, the part beyond α⁷ starts with a term that does not depend on the distance: ρ(x) = −(2π/3)x + …, which is the energy −(2/3)α⁶ f w³ hartree = −(2/3)α f w³ α⁷m (*exact*, part A: the u⁶ coefficient 4/3 of b and the finite part (π/2)w³ of the frequency integral). It comes from photons of wavelength c/w, far longer than the atom. For such photons no multipole expansion, no static outer electron and no frozen core is needed: the sum over the spectrum is a ground-state expectation value,
+
+Σ f w³ = (2/3)⟨p(H − E)²p⟩ = (2/3)⟨|∇V|²⟩.
+
+- This sum diverges at the nucleus (⟨r⁻⁴⟩; that is the half-integer term of section 5). N1's model has the same divergence with the same coefficient, because it is weighted with the true density at the nucleus, and the next term of the tail is fixed by the nuclear cusp. So the **difference** between the true atom and the model is finite:
+
+  D₃ = (2/3)[ Z²·4π∫₀^∞ dr (n(r) − n(0)e^{−2Zr})/r² + 2⟨r₁₂⁻⁴⟩ − 4Z⟨r̂₁·r̂₁₂/(r₁²r₁₂²)⟩ ], and ΔE = −(2/3) α D₃ (α⁷m).
+
+  Here n(r) is the spherically averaged density of both electrons, from the correlated, antisymmetrized wave function.
+- The first term is the change of the response by everything the model leaves out near the core: the outer electron's own density there (the model treats it as 1s-like), penetration and polarization. The last two are the electron–electron force inside the response; they are H3's Q10 and Q18. Exchange and correlation are in the wave function. The outer electron's own current (N1's "outer p·A twice") is included: the sum runs over both electrons.
+- The closure identity Σ f w³ = (2/3)⟨|∇V|²⟩ is the standard one ([H, p] = i∇V); it is not derived in code, but part B checks its consequence numerically. The gradient algebra for V = −Z/r₁ − Z/r₂ + 1/r₁₂ is checked with SymPy (part A).
+
+**Check on a solvable case** (part B; *exact* value, *estimate* for the sums). For a hydrogenic 2s orbital against 1s, the density integral is (1/3)(5/4 − 2 ln 2) (SymPy), so 8D₃ = −0.363 451 629 653 per unit 1s density at the nucleus. The exact oscillator strengths of run 1 give for Σ[8f(2s) − f(1s)]w³ the partial sums −0.3318, −0.3531, −0.3601, −0.3624, −0.3631 up to w = 10³ … 10⁷, and −0.363 451 629 652 extrapolated: agreement to 7 × 10⁻¹³. Each sum alone is 7552 at w = 10⁷.
+
+**How good is the leading order at n = 2 distances?** Run 1's 2s stress test (section 6) is the full fold for the same pair of spectra. Full difference over leading-order form:
+
+| s | 0.001 | 0.01 | 0.03 | 0.06 | 0.1 | 0.2 | 0.4 |
+|---|---|---|---|---|---|---|---|
+| ratio | 0.88 | 0.71 | 0.59 | 0.51 | 0.44 | 0.36 | 0.27 |
+
+So the leading order has the right sign and overestimates the size, by a factor 1.7 to 2.8 for r₂ = 1–7 a.u. The reason: the difference of two spectra falls off slowly (w^{−9/2} against w^{−7/2}), and the full function cuts it off above w = c/r₂.
+
+**Helium** (part C; *estimates*, double precision; Ω = 10, with Ω = 6 and 8 for convergence):
+
+| | 2³S | 2³P |
+|---|---|---|
+| density of both electrons at the nucleus, n(0) | 2.640 710 | 2.517 722 |
+| core term Z²·4π∫(n − n(0)e^{−2Zr})/r² | −1.0068 | +0.6483 |
+| … from r < 0.1 / 0.1–0.5 / 0.5–1.5 / 1.5–4 / > 4 a.u. | −0.312 / −0.575 / −0.161 / +0.038 / +0.003 | +0.127 / +0.294 / +0.179 / +0.047 / +0.003 |
+| electron–electron force terms 2Q10 − 4Z·Q18 | −0.0375 | −0.1556 |
+| D₃ (hartree³) | −0.6962 | +0.3285 |
+| **ΔE at leading order, −(2/3)αD₃ (α⁷m)** | **+0.0034** | **−0.0016** |
+| change Ω 8 → 10 | −2 × 10⁻⁵ | −9 × 10⁻⁵ |
+| scaled by the 2s ratio at s = 0.03–0.2 (*judgment*) | +0.0012 to +0.0020 | −0.0006 to −0.0010 |
+
+- Quadrature checks: the same grid reproduces the exact norm and ⟨1/r₁⟩ to 10⁻¹³ or better. The variational wave functions miss the nuclear cusp by 2–4 × 10⁻⁶; that leaves a spurious logarithm worth about 10⁻⁵ α⁷m.
+- What the signs mean. In 2³S the outer electron has density at the nucleus (0.094 of the 2.641). The model gives it the response of a 1s electron; in truth it is a loosely bound 2s-like electron. A He⁺-like 2s orbital with that density would give −1.29 for the core term (computed in the test); the wave function gives −1.01. In 2³P the outer electron has no density at the nucleus, and its density near the core adds a positive term.
+- Another diagram class, for information: one current from each electron, the seagull on either one (a radiative correction to one-photon exchange, not part of T, SS or CT). At the same order it gives +0.000 03 (2³S) and +0.000 34 (2³P) per seagull electron. Adding it to the T-class terms gives the total-momentum form, where the electron–electron force cancels: a check of the algebra.
+
+**What this settles, and what it does not.**
+- The two sized entries of section 7 are replaced by a computed number: **+0.003 (2³S) and −0.002 (2³P) α⁷m at leading order, and about half of that after the cut-off** (*judgment* for the half). N1's size for exchange inside the potential was 0.21 and 0.11.
+- It is the leading term in x = w r₁₂/c only. The next terms weight the difference of the spectra with w⁴r₁₂ ln and higher. Since the full fold is below the leading order for every excitation, I take the leading-order size as the uncertainty of this entry: ±0.004 (*judgment*; not a bound, because the difference of the spectra could change sign).
+- **The α-expansion key check of step 2 is still open at α⁶.**
+  - At α⁷ it holds by construction: per excitation the α⁷ term is (22/15) f w²[ln 2x + γ − 193/165], and Σ f w² over the true two-electron spectrum is (1/3)⟨∇₁²V⟩ = (4π/3)⟨Zδ³(r₁) − δ³(r₁₂)⟩. The second delta vanishes on triplet states, so the operator is the contact operator that N1 and N1c evaluated with these wave functions (Q3 and Q52), and that X1 identified with the published three-body term. This is the standard double-commutator sum rule; it is not derived in code here.
+  - At α⁶ the model's own terms, in the contact-weight form, are not the published two-electron operators, and they need not be: only the remainder beyond α⁷ is taken from the model. A real check needs the three classes with full couplings expanded to α⁶ and matched to the operators of Pachucki 2006 (task S3b). Not done.
+
+**Result after run 2** (α⁷m; this replaces the table rows of section 7 that it repeats):
+
+| | 2³S | 2³P |
+|---|---|---|
+| N1's form | −3.6465 | −3.4026 |
+| + order-r₁² terms (section 4) | +0.010 | +0.010 |
+| + low-excitation two-electron correction (this section; half the leading order) | +0.002 | −0.001 |
+| **remainder beyond α⁷** | **−3.63** | **−3.39** |
+| anomaly (A1, RV2; not re-derived) | −3.505(384) | −3.25 to −3.65 |
+
+Budget (*judgment*): multipoles ±0.01; low excitations, two-electron ±0.004 (was ±0.01 and ±0.03); the outer electron's motion at high excitations ±0.03 (N1's laws; at low excitations it is now computed); relativistic corrections to the core response ±0.03. Sum of magnitudes 0.074. I keep **±0.10** as the stated model uncertainty until a blind checker has repeated runs 1 and 2. So 2³S is −3.63 ± 0.10 against −3.505 ± 0.384 (0.3σ), and the comparison stays limited by the anomaly's own error bar. No step so far shows that the lead cannot hold.
+
+**Next, in this order.**
+1. The α⁶ part of the key check (above). This is the one item of the task's "Done when" that is still open.
+2. The two sized entries that now dominate the budget: the outer electron's motion at high excitations, and the relativistic correction to the core response near w ≈ c/r₂.
+3. The rest of step 1, as in section 8, item 3.
+4. Then the final claim and the blind checker task N6c. Suggested content: section 8, item 4, plus this section's density integral and its 2s check, from the wave functions alone.
+
+**Files added in run 2.** `n6_lowenergy.py` with `_output.txt` and `.json` (about 2 minutes); `tests/test_n6_lowenergy.py` (exact parts, committed numbers, one recomputation at Ω = 6).
