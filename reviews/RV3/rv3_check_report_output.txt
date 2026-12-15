@@ -89,4 +89,33 @@ PASS  HU18 saturation error, upper             with 4.9 kHz
 PASS  HU18 broadening needed                   would need the line to be 15 MHz wider
 PASS  HU18 correction sizes                    lie 0.15–0.34 MHz below
 PASS  HU18 pressure shift sizes                the zero-power values 0.03–0.18 MHz above
-91 of 91 numbers of REPORT.md match the script outputs.
+PASS  LU16 procedure, centres                  121.4, 100.3 and 85.5 kHz above the true frequency
+PASS  LU16 procedure, intercept                **156 kHz above it** (1.08 δ)
+PASS  LU16 procedure, bottom line              **too high by 0.156 MHz**
+PASS  LU16 procedure, half and twice           | 186 kHz; 116 kHz |
+PASS  LU16 procedure, all lower; all upper     | 120 kHz; 193 kHz |
+PASS  LU16 procedure, no loss                  | 210 kHz |
+PASS  LU16 procedure, four times               | 52 kHz |
+PASS  LU16 procedure, range within the bound   the displacement is 120 to 210 kHz
+PASS  LU16 procedure, range in the bottom line (0.12 to 0.21 for
+PASS  LU16 procedure, apparent slope           In the model 0.36 MHz/Torr
+PASS  LU16 procedure, slope ratio              That is 0.57 of the size
+PASS  LU16 procedure, curvature                lies 3.1 kHz off
+PASS  LU16 budget, intercept                   intercept uncertainty of 26.9 kHz
+PASS  LU16 budget, correction                  is 63 to 127 kHz, 2.3 to 4.5 times
+PASS  LU16 budget, excess width                7.3 MHz of the width
+PASS  LU16 budget, excess width in percent     (65% above natural)
+PASS  recoil doublet width                     0.29 MHz wide
+PASS  section 8 table, LU16's procedure (owner's reading) | 156 kHz (model, LU16's procedure) | −0.015(31) | +0.109(28) | **+0.094(12)** | 2.3 |
+PASS  section 8 table, same, twice the loss rate | 116 kHz (twice the loss rate) | +0.026(31) | +0.069(28) | +0.088(12) | 2.5 |
+PASS  section 8 table, same, half the loss rate | 186 kHz (half the loss rate) | −0.044(31) | +0.138(28) | +0.099(12) | 4.3 |
+PASS  section 8, sigma, published              published theory is off by 3.7σ (8.2σ)
+PASS  section 8, sigma, RV1                    RV1's +0.100 by 0.2σ (0.5σ)
+PASS  section 8, sigma, complete potential     potential's +0.118 by 0.9σ (1.8σ)
+PASS  section 8, sigma, other rows             published theory is off by 3.4σ and 3.9σ
+PASS  section 8, complete potential, range     is 0.7σ to 1.1σ high (1.4σ to 2.3σ
+PASS  section 8, published, range              That is 3.4σ to 3.9σ from published theory
+PASS  section 8, chi2 range                    (χ² 2.3 to 4.3 for 2
+PASS  bottom line, common x                    **x = +0.094(12)**
+PASS  bottom line, sigmas                      3.7σ from published theory, 0.2σ from RV1's +0.100, 0.9σ from +0.118
+120 of 120 numbers of REPORT.md match the script outputs.

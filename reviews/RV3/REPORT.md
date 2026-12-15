@@ -5,6 +5,10 @@
   in an earlier run with no shared memory; item 1 was done blind for that reason.
 - Task: `helium/TASKS.md`, RV3. **Exploratory** (DEVIATIONS.md D-009). A review, not a blind
   `checker` task: no claim status of another task is changed, no other task's file is edited.
+- **Update at the end of the run.** While this review ran, the project owner read LU16 and
+  recorded what it says (`reviews/RV4/LU16_reading.md`, commit `e029917`): it applies no
+  recoil correction. Sections 1 to 7 were written before that and stand as written, with
+  pointers. **Section 8 and the bottom line give the state after it.**
 - Units and signs, as in RV2. Frequencies in MHz unless kHz is written. E_I is an ionization
   energy (positive). "th − exp" is E_I(theory) − E_I(experiment). The lead lowers both 3D
   levels, which adds **x = +0.118** (complete long-range potential, claim P-056) or +0.100
@@ -34,15 +38,16 @@
 4. **So LU16 or HU18 is off by five or more of its own σ.** Published theory asks HU18 to be
    0.095 too low (7σ). The lead asks LU16 to be 0.165 too high (6σ) and DO97 0.103 too high
    (1.8σ).
-5. **A concrete candidate for LU16.** LU16 is the only one-photon saturation measurement in
-   the chain. Such a line carries the photon recoil, **0.144 MHz** at 588 nm. The conflict is
-   0.142(31). The open precursor paper of the same experiment never mentions recoil, and
-   LU16's reference list has no recoil paper. I could not read LU16 itself (not open), so I
-   do not know whether it corrects for this. If it does not, subtracting one recoil frequency
-   removes the interval conflict (−0.003(31)) and all three 3D measurements then ask for the
-   same shift, **x = +0.092(12)**: 3.5σ from published theory, within 1–2σ of the lead. This
-   is a what-if, not a finding. It cuts both ways: if LU16 did subtract a full recoil, my
-   model says the printed value could be off in either direction (section 2.4).
+5. **A concrete cause for LU16.** LU16 is the only one-photon saturation measurement in the
+   chain. Such a line carries the photon recoil, **0.144 MHz** at 588 nm. The conflict is
+   0.142(31). I could not read LU16 (not open). The project owner did, while this review ran:
+   **LU16 applies no recoil correction** (`reviews/RV4/LU16_reading.md`; one reading, which I
+   cannot verify). In my rate-equation model of the line, evaluated for the procedure the
+   owner describes, LU16's printed frequency is **too high by 0.156 MHz** (0.12 to 0.21 for
+   other assumptions about collisions). With that taken off, the conflict is gone
+   (−0.015(31)) and all three 3D measurements ask for the same shift, **x = +0.094(12)**:
+   3.7σ from published theory, 0.2σ from RV1's +0.100, 0.9σ from +0.118. The model is crude.
+   Task RV4 is to replace it (sections 2.4 and 8).
 6. **HU18's analysis holds up.** Its two figures of extrapolations are vector graphics in
    the arXiv source, so I could read all 20 data points exactly and fit them again. The
    central value is reproduced to 2 kHz. Its statistical error (13 kHz) lies inside what I
@@ -54,12 +59,13 @@
 8. **Anchors.** Use C25 for E_I(2³S₁), and C25 − RE18 for E_I(2¹S₀). The direct singlet
    values are 13–58 kHz lower and noisier. The triplet verdicts barely move with the anchor.
    The singlet verdict does: −4.0σ to −0.9σ against published theory (section 4).
-9. **Verdict** (*judgment*, section 5). LU16 is the more likely one to be off: about 65%
-   (anywhere from 50% to 85% can be argued). HU18: about 20%. Both, or neither cleanly: about
-   15%. Confidence is low, because the one
-   document that would decide it is closed. Reading LU16's analysis for a recoil correction
-   costs nothing and comes first. The measurement that would settle it: 2³S₁–3³D₁ by
-   two-photon excitation in a beam or trap, to 15 kHz.
+9. **Verdict** (*judgment*, sections 5 and 8). **LU16 is the one that is off: about 85%**
+   (65% before the owner's reading). HU18: about 5% (was 20%). Both, or neither cleanly:
+   about 10% (was 15%). That LU16 needs a correction is now close to certain. Its size
+   rests on my crude model until RV4 is done. If the size holds, the 3D levels sit about
+   0.09 MHz below published theory, and **the lead passes its first test outside n = 2**.
+   That is exploratory and conditional, not a result. The measurement that would settle
+   it: 2³S₁–3³D₁ by two-photon excitation in a beam or trap, to 15 kHz.
 
 ## 1. Item 1 — the inputs, blind
 
@@ -203,7 +209,9 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
 
 ### 2.4 A candidate error in LU16: the photon recoil
 
-`rv3_recoil.py`. This is the one new lead of item 2.
+`rv3_recoil.py`. This is the one new lead of item 2. *Written before the owner's reading of
+LU16. Section 8 has what changed: no recoil correction is applied, and LU16's pressures are
+now known.*
 
 - **The effect.** A one-photon absorption costs the recoil energy. The resonance of an atom
   at rest is at ν₀ + δ, with δ = hν²/(2Mc²). For LU16's line **δ = 144.3 kHz** (computed two
@@ -224,7 +232,7 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
   that rate. The bare limits are 0 (symmetric doublet) and +δ (lower-level hole alone). A
   direct numerical solution of the rate equations on a velocity grid, with the recoil kicks
   put in explicitly, gives the same three centres to 0.2 kHz.
-- **What LU16 did about it: unknown.** The precursor paper does not contain the word
+- **What LU16 did about it: unknown to me when this was written** (section 8: nothing). The precursor paper does not contain the word
   "recoil", in the text or in its anticipated budget. LU16's 20 references (Crossref) contain
   no paper on recoil. Both are weak evidence. The group is experienced.
 - **What it would do.** If LU16's printed frequency is the dip centre without a recoil
@@ -368,7 +376,7 @@ common to all three and is not in these numbers.
   Both, or an anchor problem that leaves no clean answer: about 15%. Before I found the
   recoil candidate I had this the other way round, near 35:45; the re-fit of HU18 moved
   another 5 points. My confidence is low. The 65% would move above 90% or below 30% on
-  reading one paragraph of LU16.
+  reading one paragraph of LU16. *That paragraph has now been read by the owner: section 8.*
 
 ## 3. Item 3 — the spin-dependent 3D theory
 
@@ -566,7 +574,9 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
    of the 3D levels, where LU16 says x = −0.047(29), HU18 says x = +0.095(14) and DO97 says
    x = +0.015(56). The lead is x = +0.118 or +0.100.
 
-**Resolutions, with rough probabilities** (*judgment*; they are mine, and soft):
+**Resolutions, with rough probabilities** (*judgment*; they are mine, and soft; as they stood
+before the owner's reading of LU16; section 8 has the update: R1 about 85%, R2 about 5%, R3
+about 10%):
 
 | resolution | probability | what it implies for the lead |
 |---|---|---|
@@ -588,6 +598,7 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
    error budget; and whether its own lines reproduce the known 2³P intervals on every route
    (section 2.4). A person with library access can do this in minutes. If no recoil correction
    is applied, resolution R1 is close to certain and the 3D data support a shift of 0.09 MHz.
+   *Done by the owner during this run: no recoil correction is applied (section 8).*
 2. **The measurement:** the 2³S₁–3³D₁ two-photon line (DO97's line) in a metastable beam or
    trap, without a discharge, to 15 kHz or better, referred to C25. It gives x directly with
    an error of about 0.027 (theory included), which separates 0 from +0.118 by more than 4σ.
@@ -612,13 +623,15 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 | CL21's correction; Chi 2026 and Drake 2025 values | read in the dissertation text and the arXiv LaTeX tables |
 | recoil frequency | two independent evaluations in `rv3_recoil.py` |
 | recoil doublet, sign and size | my rate-equation model; closed formula against a numerical solution on a velocity grid (0.2 kHz) |
+| what LU16 says (section 8) | **not checked by me.** Taken from the owner's reading, `reviews/RV4/LU16_reading.md`; one check of mine is consistent with it (the 26 kHz line of its budget) |
 | spin structure | `rv3_spin_structure.py`; ingredient checks in section 3.2 |
 | numbers in this report | `rv3_check_report.py` compares them with the script outputs |
 
 **Not done, or not possible.**
 
-- LU16's full text was not read. Everything about LU16's handling of pressure and recoil is
-  inference.
+- LU16's full text was not read by me. In sections 1 to 7 everything about LU16's handling of
+  pressure and recoil is inference. Section 8 uses the owner's reading, which no agent can
+  re-read blind.
 - The re-fit of HU18 uses the points as plotted. It cannot see what is not plotted: the 12
   spectra behind each point, the fit of each spectrum, the frequency chain. The saturation
   model is local (no transit dynamics) and is checked only in its no-saturation limit.
@@ -646,6 +659,124 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 | `rv3_fetch_sources.py`, `rv3_openalex.py`, `sources.sha256` | downloads and their SHA-256 |
 | `rv3_spin_structure.py`, `.json`, `_output.txt` | item 3: the long-range model |
 | `rv3_anchors.py`, `.json`, `_output.txt` | items 2, 4, 5: anchors, interval, fits |
-| `rv3_recoil.py`, `.json`, `_output.txt` | item 2: the recoil candidate for LU16 |
+| `rv3_recoil.py`, `.json`, `_output.txt` | item 2: the recoil candidate for LU16; section 3d is the model for LU16's own procedure (section 8) |
 | `rv3_hu18_refit.py`, `.json`, `_output.txt`, `rv3_hu18_figdata.json` | item 2: HU18's extrapolations re-fitted; the points read from its figures |
 | `rv3_check_report.py`, `_output.txt` | the numbers of this report against the outputs |
+
+## 8. Update at the end of the run: the owner's reading of LU16
+
+**What arrived.** At 07:42 UTC (commit time), while this review ran, the project owner pushed commit
+`e029917`: the file `reviews/RV4/LU16_reading.md`, deviation D-011 and a new task RV4. The
+owner obtained LU16 and wrote down what it says. This is the step this report asks for in
+sections 2.4 and 5. I did not edit those files. The paper is not in the repository, so I
+cannot check the reading. It is one transcription by one person, and is used here as such.
+
+**What the reading says** (all from that file):
+
+- LU16 applies **no recoil correction**. The word "recoil" does not occur in the paper. Its
+  budget has one shift, 4(1) kHz for the second-order Doppler effect.
+- Cells of ⁴He at 100, 150 and 200 mTorr. At each pressure the centre is extrapolated to
+  zero light power. Then a straight line is drawn to zero pressure.
+- Pressure shift 633(173) kHz/Torr. Pressure broadening 48.2(4.8) MHz/Torr. Width at zero
+  power and pressure 18.5(8) MHz; the natural width is 11.2 MHz. Each spectrum is fitted
+  with a single Lorentzian.
+- Budget: statistical 26 kHz, comb 2, locking 2, second-order Doppler 1, Zeeman under 1.
+  Total 28 kHz.
+
+**What that settles for item 2 of the task** (`rv3_recoil.py` section 3d).
+
+- *Are the extrapolations in the quoted uncertainty?* Only their statistical part. A
+  straight line through three points at these pressures, with a slope known to
+  173 kHz/Torr, has an intercept uncertainty of 26.9 kHz. LU16's statistical line is 26. So
+  that line is the pressure extrapolation. The correction it carries is 63 to 127 kHz, 2.3
+  to 4.5 times the total uncertainty. Nothing is budgeted for the straight-line model, for
+  the power extrapolation, or for the line shape.
+- *The line shape is not understood at the level needed.* 7.3 MHz of the width at zero
+  power and pressure (65% above natural) has no stated cause. The recoil doublet is
+  0.29 MHz wide and is not that cause. The centre is quoted to about 1/660 of the width.
+
+**What my model gives for LU16's own procedure.** The model is that of section 2.4: three
+components, rate equations, no free parameter fitted to the conflict. The collision loss
+rate is taken from LU16's own broadening. The dip centres at the three pressures are then
+121.4, 100.3 and 85.5 kHz above the true frequency, and the straight line ends at zero pressure
+**156 kHz above it** (1.08 δ).
+
+| assumption about collisions | printed frequency too high by |
+|---|---|
+| all broadening is loss, shared equally by the two levels | **156 kHz** |
+| half that loss rate; twice that rate | 186 kHz; 116 kHz |
+| all the loss in the lower level; all in the upper level | 120 kHz; 193 kHz |
+| no loss at all (broadening is pure dephasing) | 210 kHz |
+| four times the loss, all in the lower level (beyond what the broadening allows) | 52 kHz |
+
+Within what the measured broadening allows, the displacement is 120 to 210 kHz. **The
+conflict asks for 142(31) kHz.** The sign is robust: the lower level lives seven times
+longer than the upper one, so the hole it carries dominates the dip. Collisions that empty
+the lower level reduce the displacement. In the model 0.36 MHz/Torr of the dip's motion with
+pressure is not a collisional shift. That is 0.57 of the size LU16 measured (the reading
+gives no sign for the 633 kHz/Torr). Three pressures cannot show the model's curvature: the
+middle point lies 3.1 kHz off the straight line through the outer two.
+
+**The 3D data after that correction** (`rv3_recoil.py` section 4; estimates):
+
+| LU16 lowered by | interval, th − exp | x asked by LU16 | common x of the three | χ² (2 dof) |
+|---|---|---|---|---|
+| 0 (as published) | +0.142(31) | −0.047(28) | +0.068(12) | 22.3 |
+| 156 kHz (model, LU16's procedure) | −0.015(31) | +0.109(28) | **+0.094(12)** | 2.3 |
+| 116 kHz (twice the loss rate) | +0.026(31) | +0.069(28) | +0.088(12) | 2.5 |
+| 186 kHz (half the loss rate) | −0.044(31) | +0.138(28) | +0.099(12) | 4.3 |
+
+Against the three theories, for the 156 kHz row, with Y20's own 0.023 included (left out):
+published theory is off by 3.7σ (8.2σ); RV1's +0.100 by 0.2σ (0.5σ); the complete
+potential's +0.118 by 0.9σ (1.8σ). For the other two rows published theory is off by 3.4σ
+and 3.9σ.
+
+**Updated judgment** (*judgment*; the numbers of section 5 are kept there as they stood):
+
+| resolution | before the reading | now | why |
+|---|---|---|---|
+| R1. LU16 is too high by 0.1–0.2 MHz, HU18 is right | 65% | **about 85%** | A one-photon saturation line with no recoil correction is displaced unless the doublet is symmetric. Here it cannot be: the two lifetimes differ by a factor seven. The model's size matches the conflict with nothing tuned. |
+| R2. HU18 is too low by 0.1 MHz, LU16 is right | 20% | about 5% | Needs the recoil displacement to be under about 40 kHz, which no row within the broadening bound gives, and a 6σ error in HU18, whose analysis I re-fitted. |
+| R3. Both are off, or an anchor is | 15% | about 10% | A partial displacement (the 52 kHz row) would leave half the conflict. The anchor question of section 4 is untouched. |
+| R4. The interval's theory is wrong | under 2% | under 1% | Section 3. |
+
+Section 2.6 said the 65% would move above 90% on such a reading. I stop at 85% for two
+reasons. The reading is one transcription that I cannot check. And the size of the
+displacement comes from a rate-equation model without coherences, detection geometry or
+separate collision rates for the two levels. That LU16 needs a correction of the order of
+the recoil frequency I hold at about 95%. That the correction is between 0.10 and 0.20 MHz I
+hold at about 85%.
+
+**What it implies for the lead** (exploratory; conditional on the size of the correction).
+
+- The 3D conflict was the reason RV2 could not read the 3D test. If LU16 is lowered by 0.12
+  to 0.19 MHz, there is no conflict: the three measurements agree (χ² 2.3 to 4.3 for 2
+  degrees of freedom) on **x = +0.09 to +0.10**.
+- That is 3.4σ to 3.9σ from published theory, with Y20's own uncertainty included. The 3D
+  levels would then show the same kind of discrepancy as n = 2, in levels where the
+  short-range terms are small.
+- RV1's +0.100 fits. The complete potential's +0.118(7) is 0.7σ to 1.1σ high (1.4σ to 2.3σ
+  if Y20's uncertainty is left out). The data cannot tell the two apart.
+- This does not rest on LU16. Without LU16 at all, HU18 and DO97 give x = +0.091(13)
+  (section 2.6). What the reading changes is that LU16 no longer contradicts it.
+- It is still not a confirmation. One model stands between the reading and the number, the
+  anchor question (section 4) can move every x by up to 0.058, and HU18 carries most of the
+  weight. The owner decides what it means.
+
+**What comes next.** RV4 (added by the owner; not started by me, and not mine to start in
+this run) derives the intermodulated-fluorescence signal properly and computes the
+displacement with an uncertainty. Three things from this review may save it time:
+
+1. The closed formula and the velocity-grid solution in `rv3_recoil.py` sections 3 and 3b
+   agree to 0.2 kHz, so the rate-equation level is done; what is missing is everything
+   beyond rate equations.
+2. The answer depends on how the collision loss is shared between the two levels (120 to
+   193 kHz). The measured broadening fixes only the sum. Cross sections for 2³P and 3³D
+   atoms in helium would narrow it.
+3. LU16 measured other 2³P_J–3³D_J' lines. In the model their displacements differ
+   (section 2.4, last bullet but one), so the paper's own 2³P intervals test the model. The
+   owner's reading does not list those lines.
+
+The measurement that would settle it is unchanged: 2³S₁–3³D₁ by two-photon excitation in a
+beam or trap, to 15 kHz. A new one-photon measurement of LU16's line would not do, unless it
+resolves or models the doublet.

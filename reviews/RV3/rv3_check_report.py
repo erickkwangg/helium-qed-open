@@ -35,8 +35,12 @@ def pu(x, u, nd=3, sign=True):
     return f"{m(x, nd, sign)}({round(abs(u) * 10**nd):d})"
 
 
+REPORT_N = " ".join(REPORT.split())             # line breaks and indentation of the report do not matter
+
+
 def add(label, text):
-    checks.append((label, text, text in REPORT))
+    text = " ".join(text.split())
+    checks.append((label, text, text in REPORT_N))
 
 
 # ---- item 1
@@ -194,6 +198,53 @@ add("HU18 saturation error, upper", f"with {e_all:.1f} kHz")
 add("HU18 broadening needed", f"would need the line to be {sat['open_broadening_for_conflict_MHz']:.0f} MHz wider")
 add("HU18 correction sizes", f"lie {abs(HU['light_shift_range_kHz'][0]) / 1e3:.2f}–{abs(HU['light_shift_range_kHz'][1]) / 1e3:.2f} MHz below")
 add("HU18 pressure shift sizes", f"the zero-power values {HU['pressure_shift_range_kHz'][0] / 1e3:.2f}–{HU['pressure_shift_range_kHz'][1] / 1e3:.2f} MHz above")
+
+# ---- section 8: the model for LU16's own procedure (owner's reading of LU16)
+LP, SPL, LB, SG = (RC["LU16_procedure_owner_reading"], RC["LU16_procedure_split"], RC["LU16_budget_check"],
+                   RC["LU16_procedure_significance"])
+mid, half, twice = LP["all of the broadening"], LP["half of that"], LP["twice that"]
+add("LU16 procedure, centres", "{:.1f}, {:.1f} and {:.1f} kHz above the true frequency".format(*mid["centres_kHz"]))
+add("LU16 procedure, intercept", f"**{mid['b_kHz']:.0f} kHz above it** ({mid['b_kHz'] / RC['delta_kHz']:.2f} δ)")
+add("LU16 procedure, bottom line", f"**too high by {mid['b_kHz'] / 1e3:.3f} MHz**")
+add("LU16 procedure, half and twice", f"| {half['b_kHz']:.0f} kHz; {twice['b_kHz']:.0f} kHz |")
+add("LU16 procedure, all lower; all upper", f"| {SPL['2,0']['b_kHz']:.0f} kHz; {SPL['0,2']['b_kHz']:.0f} kHz |")
+add("LU16 procedure, no loss", f"| {SPL['0,0']['b_kHz']:.0f} kHz |")
+add("LU16 procedure, four times", f"| {SPL['4,0']['b_kHz']:.0f} kHz |")
+inb = [v["b_kHz"] for k, v in SPL.items() if sum(float(t) for t in k.split(",")) <= 2.0]
+add("LU16 procedure, range within the bound", f"the displacement is {min(inb):.0f} to {max(inb):.0f} kHz")
+add("LU16 procedure, range in the bottom line", f"({min(inb) / 1e3:.2f} to {max(inb) / 1e3:.2f} for")
+add("LU16 procedure, apparent slope", f"In the model {abs(mid['slope_MHz_per_Torr']):.2f} MHz/Torr")
+add("LU16 procedure, slope ratio", f"That is {LB['apparent_slope_over_measured']:.2f} of the size")
+add("LU16 procedure, curvature", f"lies {abs(LB['curvature_mid_kHz']):.1f} kHz off")
+add("LU16 budget, intercept", f"intercept uncertainty of {LB['u_intercept_from_slope_kHz']:.1f} kHz")
+pc = LB["pressure_correction_kHz"]
+add("LU16 budget, correction", f"is {pc[0]:.0f} to {pc[1]:.0f} kHz, {pc[0] / LB['total_kHz']:.1f}\nto {pc[1] / LB['total_kHz']:.1f} times")
+add("LU16 budget, excess width", f"{LB['width_zero_MHz'][0] - LB['natural_width_MHz']:.1f} MHz of the width")
+add("LU16 budget, excess width in percent", f"({100 * (LB['width_zero_MHz'][0] / LB['natural_width_MHz'] - 1):.0f}% above natural)")
+add("recoil doublet width", f"{2 * RC['delta_kHz'] / 1e3:.2f} MHz wide")
+for key, lab in (("LU16's procedure (owner's reading)", "(model, LU16's procedure)"),
+                 ("same, twice the loss rate", "(twice the loss rate)"), ("same, half the loss rate", "(half the loss rate)")):
+    w = W[key]
+    xc = f"**{pu(w['x_common'], w['u_common'])}**" if "owner" in key else pu(w["x_common"], w["u_common"])
+    add(f"section 8 table, {key}", f"| {w['b_kHz']:.0f} kHz {lab} | {pu(w['interval_th_minus_exp'], u_iv)} | "
+        f"{pu(w['x_LU16'], 0.028)} | {xc} | {w['chi2']:.1f} |")
+s0 = SG["LU16's procedure (owner's reading)"]
+s2, sh = SG["same, twice the loss rate"], SG["same, half the loss rate"]
+pub, rv1, cpl = "published, x = 0", "RV1 model (P-038)", "complete potential (P-056)"
+add("section 8, sigma, published", f"published theory is off by {s0[pub]['sigma_with_theory']:.1f}σ ({s0[pub]['sigma_without_theory']:.1f}σ)")
+add("section 8, sigma, RV1", f"RV1's +0.100 by {abs(s0[rv1]['sigma_with_theory']):.1f}σ ({abs(s0[rv1]['sigma_without_theory']):.1f}σ)")
+add("section 8, sigma, complete potential", f"potential's +0.118 by {abs(s0[cpl]['sigma_with_theory']):.1f}σ ({abs(s0[cpl]['sigma_without_theory']):.1f}σ)")
+add("section 8, sigma, other rows", f"published theory is off by {s2[pub]['sigma_with_theory']:.1f}σ\nand {sh[pub]['sigma_with_theory']:.1f}σ")
+lo_w = min(abs(v[cpl]["sigma_with_theory"]) for v in SG.values()); hi_w = max(abs(v[cpl]["sigma_with_theory"]) for v in SG.values())
+lo_o = min(abs(v[cpl]["sigma_without_theory"]) for v in SG.values()); hi_o = max(abs(v[cpl]["sigma_without_theory"]) for v in SG.values())
+add("section 8, complete potential, range", f"is {lo_w:.1f}σ to {hi_w:.1f}σ high ({lo_o:.1f}σ to {hi_o:.1f}σ")
+lo_p = min(v[pub]["sigma_with_theory"] for v in SG.values()); hi_p = max(v[pub]["sigma_with_theory"] for v in SG.values())
+add("section 8, published, range", f"That is {lo_p:.1f}σ to {hi_p:.1f}σ from published theory")
+chis = [W[k]["chi2"] for k in SG]
+add("section 8, chi2 range", f"(χ² {min(chis):.1f} to {max(chis):.1f} for 2")
+add("bottom line, common x", f"**x = {pu(W[chr(76) + 'U16' + chr(39) + 's procedure (owner' + chr(39) + 's reading)']['x_common'], 0.012)}**")
+add("bottom line, sigmas", f"{s0[pub]['sigma_with_theory']:.1f}σ from published theory, {abs(s0[rv1]['sigma_with_theory']):.1f}σ from RV1's +0.100, "
+    f"{abs(s0[cpl]['sigma_with_theory']):.1f}σ from +0.118")
 
 lines = []
 bad = 0

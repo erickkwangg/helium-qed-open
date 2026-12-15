@@ -100,6 +100,28 @@ def test_recoil_what_if_cuts_both_ways():
     assert abs(rec.CONS["delta"]["interval_th_minus_exp"]) < 0.01
 
 
+def test_recoil_model_for_lu16_procedure():
+    """Owner's reading of LU16: cells at 100, 150, 200 mTorr, straight line to zero pressure, no recoil correction.
+
+    The model then puts the printed frequency 0.12 to 0.21 MHz too high, which removes the 3D conflict."""
+    rec = _load("rv3_recoil")
+    mid = rec.LU16_PROC["all of the broadening"]["b_kHz"]
+    assert 150 < mid < 162
+    # equal split at a common rate is the same function as the one-rate model
+    assert abs(rec.centre2(3e7, 3e7) - rec.centre(3e7)) < 1e-9
+    # within the bound set by the measured broadening the displacement stays positive and of the order of delta
+    inside = [v["b_kHz"] for k, v in rec.SPLIT.items() if sum(float(t) for t in k.split(",")) <= 2.0]
+    assert 0.8 * rec.delta < min(inside) and max(inside) < 1.5 * rec.delta
+    # no loss at all is the collisionless centre, whatever the pressures
+    assert abs(rec.SPLIT["0,0"]["b_kHz"] - rec.centre(0.0)) < 1e-6
+    row = rec.CONS["LU16's procedure (owner's reading)"]
+    assert abs(row["interval_th_minus_exp"]) < 0.031           # conflict gone within its uncertainty
+    assert row["chi2"] < 3 and 0.08 < row["x_common"] < 0.11
+    assert rec.SIG["LU16's procedure (owner's reading)"]["published, x = 0"]["sigma_with_theory"] > 3
+    # LU16's 26 kHz statistical line is the intercept uncertainty of the three-point pressure fit
+    assert abs(rec.u_int_lu16 - 26.0) < 1.5
+
+
 def test_hu18_extrapolations_refit():
     """Item 2: HU18's extrapolations fitted again from the points of its figures (the read-out checks are
     assertions inside the script)."""

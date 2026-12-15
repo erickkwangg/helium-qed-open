@@ -18,8 +18,11 @@ What is computed.
     coherences, the detection geometry and the discharge): where its centre of gravity lies.
  4. What subtracting such a shift from LU16 would do to the 3D comparison.
 
-Whether LU16 already corrects for this is NOT known to this review: its text is not open.  The
-open precursor of the same experiment (arXiv:1504.04968v1) does not contain the word "recoil".
+Whether LU16 corrects for this was NOT known to this review when it was written: its text is not
+open.  The open precursor of the same experiment (arXiv:1504.04968v1) does not contain the word
+"recoil".  At the end of the run the project owner recorded a reading of LU16
+(reviews/RV4/LU16_reading.md): no recoil correction.  Section 3d evaluates the model for the
+procedure described there.  Task RV4 is the proper calculation.
 
 Usage:  python reviews/RV3/rv3_recoil.py
 Output: rv3_recoil_output.txt, rv3_recoil.json
@@ -188,6 +191,79 @@ out("   So in this model a measured 'pressure shift' of the dip contains about "
     f"{1e3 * slope_ext / 1e3:+.2f} MHz/Torr that is not a collisional shift,")
 out(f"   and the extrapolated frequency is still {c_ext:.0f} kHz above nu0, {c_ext / delta:.2f} delta.")
 
+# ---------------------------------------------------------------- 3d. LU16's own procedure, as read by the owner
+# Added at the end of the run.  While this review ran, the project owner read LU16 and recorded what it says in
+# reviews/RV4/LU16_reading.md (commit e029917): cells at 100, 150 and 200 mTorr; line centre extrapolated to zero
+# light power, then linearly to zero pressure; pressure broadening 48.2(4.8) MHz/Torr; pressure shift of the dip
+# 633(173) kHz/Torr; no recoil correction.  That file is a single transcription by the owner; this review cannot
+# verify it (the paper is not open).  Task RV4 will compute the shift properly; here the model above is only
+# evaluated for those pressures.
+out("")
+out("3d. The model evaluated for LU16's procedure as the owner read it (reviews/RV4/LU16_reading.md; not verified here)")
+P_LU16 = (100.0, 150.0, 200.0)                  # mTorr
+BROAD_LU16 = 48.2e3                             # Hz of width (FWHM) per mTorr
+RATE_LU16 = math.pi * BROAD_LU16                # loss rate per mTorr if all of the broadening is loss from the velocity class
+SHIFT_LU16 = (0.633, 0.173)                     # MHz/Torr, measured pressure shift of the dip centre (the reading gives no sign)
+LU16_PROC = {}
+out(f"   cells at {', '.join(f'{q:.0f}' for q in P_LU16)} mTorr; loss rate {RATE_LU16:.3g} /s per mTorr from the broadening of 48.2 MHz/Torr")
+out("   loss rate taken as      centres at the three pressures (kHz)    straight line to zero pressure    apparent shift (MHz/Torr)")
+for label, fac in (("half of that", 0.5), ("all of the broadening", 1.0), ("twice that", 2.0)):
+    cs = [centre(fac * RATE_LU16 * q) for q in P_LU16]
+    sl, b0 = np.polyfit(P_LU16, cs, 1)
+    LU16_PROC[label] = {"factor": fac, "centres_kHz": cs, "b_kHz": float(b0), "slope_MHz_per_Torr": float(sl)}
+    out(f"   {label:22s}  " + "  ".join(f"{c:+7.1f}" for c in cs) + f"          {b0:+7.1f} kHz ({b0 / delta:.2f} delta)          {sl:+.2f}")
+b_lu16 = LU16_PROC["all of the broadening"]["b_kHz"]
+b_lo, b_hi = LU16_PROC["twice that"]["b_kHz"], LU16_PROC["half of that"]["b_kHz"]
+sl_mid = LU16_PROC["all of the broadening"]["slope_MHz_per_Torr"]
+out(f"   So in this model LU16's printed frequency is high by b = {b_lu16:.0f} kHz ({b_lo:.0f} to {b_hi:.0f} for a loss rate twice or half as large).")
+cs_mid = LU16_PROC["all of the broadening"]["centres_kHz"]
+curv_mid = cs_mid[1] - 0.5 * (cs_mid[0] + cs_mid[2])
+out(f"   LU16's measured pressure shift is {SHIFT_LU16[0]:.3f}({1e3 * SHIFT_LU16[1]:.0f}) MHz/Torr; the reading gives no sign.  The model says {sl_mid:+.2f} MHz/Torr")
+out(f"   of the dip's motion with pressure is not a collisional shift ({abs(sl_mid) / SHIFT_LU16[0]:.2f} of the measured size).  The collisional")
+out(f"   shift would then be {SHIFT_LU16[0] - sl_mid:+.2f}({SHIFT_LU16[1]:.2f}) MHz/Torr if the measured centre rises with pressure, {-SHIFT_LU16[0] - sl_mid:+.2f}({SHIFT_LU16[1]:.2f}) if it falls.")
+out("   For comparison, the two-photon 3D lines have +0.927(92) (HU18, singlet) and 0.4(3) (DO97) MHz/Torr; other")
+out(f"   lower levels, so no test.  Three pressures cannot show the model's curvature: the middle point lies {abs(curv_mid):.1f} kHz")
+out("   off the straight line through the outer two.")
+out("   The model has no coherences and no detection geometry, and treats all broadening as loss.  RV4 does this properly.")
+# The same with the loss shared unequally between the two levels.  The measured broadening only fixes the sum of
+# the two loss rates plus dephasing: f_a + f_b <= 2 in units of the equal-share rate.  Velocity-changing collisions
+# are not bounded by it.
+def centre2(gc_a, gc_b):
+    ga, gb = 1 / TAU_A, 1 / TAU_B
+    hole, upper = 1 / (ga + gc_a), 1 / (gb + gc_b)
+    refill = beta * gb / ((gb + gc_b) * (ga + gc_a))
+    return delta * (hole - upper) / (hole - refill + upper)
+assert abs(centre2(3e7, 3e7) - centre(3e7)) < 1e-9
+SPLIT = {}
+out("   The same with the loss shared unequally (f_a for the lower level, f_b for the upper; equal share = 1, 1):")
+out("      f_a   f_b     straight line to zero pressure (kHz)    apparent shift (MHz/Torr)")
+for fa, fb in ((1.0, 1.0), (2.0, 0.0), (1.5, 0.5), (0.5, 1.5), (0.0, 2.0), (0.5, 0.5), (0.0, 0.0), (2.0, 2.0), (4.0, 0.0)):
+    cs = [centre2(fa * RATE_LU16 * q, fb * RATE_LU16 * q) for q in P_LU16]
+    sl, b0 = np.polyfit(P_LU16, cs, 1)
+    SPLIT[f"{fa:g},{fb:g}"] = {"b_kHz": float(b0), "slope_MHz_per_Torr": float(sl), "centres_kHz": cs}
+    out(f"      {fa:3.1f}   {fb:3.1f}        {b0:+7.1f}   ({b0 / delta:.2f} delta)                    {sl:+.2f}")
+in_bound = [v["b_kHz"] for k, v in SPLIT.items() if sum(float(t) for t in k.split(",")) <= 2.0]
+out(f"   Within the bound set by the measured broadening (f_a + f_b <= 2) the straight line ends between {min(in_bound):.0f} and {max(in_bound):.0f} kHz.")
+out(f"   It stays above {min(v['b_kHz'] for v in SPLIT.values()):.0f} kHz in every row.  The displacement is positive (printed frequency too high) because the lower")
+out("   level lives seven times longer than the upper one; collisions that empty the lower level reduce it.")
+
+# What the owner's reading says about the budget: one 26 kHz "statistical" line, no line for the pressure extrapolation.
+# A straight line through three equally weighted points at 100, 150, 200 mTorr has
+# u(intercept) = u(slope) * sqrt(mean(p^2)); with u(slope) = 173 kHz/Torr this is what the intercept alone costs.
+p_arr = np.array(P_LU16)
+u_int_lu16 = 1e3 * SHIFT_LU16[1] * 1e-3 * math.sqrt(float(np.mean(p_arr**2)))      # kHz
+corr_lu16 = [1e3 * SHIFT_LU16[0] * 1e-3 * q for q in (P_LU16[0], P_LU16[-1])]       # kHz, size of the pressure correction
+LU16_BUDGET = {"curvature_mid_kHz": curv_mid, "apparent_slope_over_measured": abs(sl_mid) / SHIFT_LU16[0],
+               "u_intercept_from_slope_kHz": u_int_lu16, "pressure_correction_kHz": corr_lu16,
+               "statistical_line_kHz": 26.0, "total_kHz": 28.0, "width_zero_MHz": (18.5, 0.8), "natural_width_MHz": 11.2}
+out(f"   Budget check.  A straight line through three equal-weight points at these pressures with a slope known to")
+out(f"   {1e3 * SHIFT_LU16[1]:.0f} kHz/Torr has an intercept uncertainty of {u_int_lu16:.1f} kHz.  LU16's 'statistical' line is 26 kHz.  So that line")
+out(f"   is the statistical error of the pressure extrapolation (the owner reads it the same way).  The correction it")
+out(f"   carries is {corr_lu16[0]:.0f} to {corr_lu16[1]:.0f} kHz, {corr_lu16[0] / 28:.1f} to {corr_lu16[1] / 28:.1f} times the total uncertainty of 28 kHz; nothing is budgeted")
+out(f"   for the straight-line model, for the power extrapolation or for the line shape.  The width at zero power and")
+out(f"   pressure is 18.5(8) MHz against a natural 11.2: {18.5 - 11.2:.1f} MHz ({100 * (18.5 / 11.2 - 1):.0f}%) of the width has no stated cause.")
+out(f"   The recoil doublet is {2 * delta / 1e3:.2f} MHz wide and cannot be that cause.  The centre is quoted to about 1/{round(18.5e3 / 28, -1):.0f} of the width.")
+
 # ---------------------------------------------------------------- 4. consequences
 out("")
 out("4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b")
@@ -209,7 +285,10 @@ for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("del
                  ("extrapolated in pressure", c_ext),
                  ("delta already taken off, 3e7", centre(3e7) - delta),
                  ("delta already taken off, 0", centre(0.0) - delta),
-                 ("delta already taken off, extrapolated", c_ext - delta)):
+                 ("delta already taken off, extrapolated", c_ext - delta),
+                 ("LU16's procedure (owner's reading)", b_lu16),
+                 ("same, twice the loss rate", b_lo),
+                 ("same, half the loss rate", b_hi)):
     bm = b / 1e3
     xl = x_lu + bm
     w = [1 / u_lu0**2, 1 / u_do0**2, 1 / u_hu0**2]
@@ -222,12 +301,29 @@ for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("del
         f"{xb:+.3f} ({math.sqrt(1 / sum(w)):.3f})     {chi2:8.2f}")
 out("   (x is the common shift of the 3D theory asked for by the data; published theory x = 0(0.023),")
 out("    the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)")
-out("   The last three rows: if LU16 did subtract one full delta, the model says the printed value is off by the")
+out("   The three rows 'delta already taken off': if LU16 did subtract one full delta, the model says the printed value is off by the")
 out("   difference between the dip centre and delta, which can have either sign.  At the precursor's pressure it")
 out("   makes the conflict larger; after an extrapolation to zero pressure it is small.  So the recoil structure is a")
 out("   systematic of up to 0.2 MHz unless the doublet was modelled; it removes the conflict only if no correction,")
 out("   or a partial one, was applied.")
-out("   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.")
+U_Y20 = 0.023                                    # Y20's own uncertainty of the 3D levels, common to the three
+LEAD = {"RV1 model (P-038)": (0.100, 0.0), "complete potential (P-056)": (0.118, 0.007)}
+SIG = {}
+out("   The model's rows for LU16's own procedure, against the three theories (sigma; theory's 0.023 included / left out):")
+for label in ("LU16's procedure (owner's reading)", "same, twice the loss rate", "same, half the loss rate"):
+    c = CONS[label]
+    row = {}
+    txt = []
+    for name, (xv, ux) in (("published, x = 0", (0.0, 0.0)),) + tuple(LEAD.items()):
+        d = c["x_common"] - xv
+        s_with = d / math.sqrt(c["u_common"] ** 2 + ux**2 + U_Y20**2)
+        s_wo = d / math.sqrt(c["u_common"] ** 2 + ux**2)
+        row[name] = {"x": xv, "sigma_with_theory": s_with, "sigma_without_theory": s_wo}
+        txt.append(f"x = {xv:+.3f}: {s_with:+.1f} / {s_wo:+.1f}")
+    SIG[label] = row
+    out(f"     {label:36s} common x {c['x_common']:+.3f}({c['u_common']:.3f}), chi^2 {c['chi2']:.1f}:   " + ";   ".join(txt))
+out("   This was a what-if when the table was first written.  The owner has since read LU16: it applies no recoil")
+out("   correction (reviews/RV4/LU16_reading.md).  The last three rows of the table are the model for LU16's own procedure.")
 
 # ---------------------------------------------------------------- 5. a test inside LU16's own line list
 out("")
@@ -284,5 +380,7 @@ if __name__ == "__main__":
         "numerical_centre_kHz_by_gamma_c": NUM,
         "what_if": CONS, "pressure_extrapolation": {"pressures_mTorr": list(P_EXT), "centres_kHz": c_p,
                                                     "intercept_kHz": float(c_ext), "slope_kHz_per_mTorr": float(slope_ext)},
+        "LU16_procedure_owner_reading": LU16_PROC, "LU16_procedure_split": SPLIT, "LU16_budget_check": LU16_BUDGET,
+        "LU16_procedure_significance": SIG,
         "lines": LINES5, "interval_errors_kHz_by_gamma_c": INTERVALS5,
         "gamma_c_values": list(GC)}, indent=1))

@@ -103,6 +103,30 @@
    "x_common": 0.07072423809510764,
    "u_common": 0.011515147383632757,
    "chi2": 17.859296097524687
+  },
+  "LU16's procedure (owner's reading)": {
+   "b_kHz": 156.38485972308754,
+   "interval_th_minus_exp": -0.014654859723087554,
+   "x_LU16": 0.10913485972308755,
+   "x_common": 0.09438256465177296,
+   "u_common": 0.011515147383632757,
+   "chi2": 2.2847315237651995
+  },
+  "same, twice the loss rate": {
+   "b_kHz": 116.05214602993189,
+   "interval_th_minus_exp": 0.02567785397006811,
+   "x_LU16": 0.06880214602993188,
+   "x_common": 0.08758885901169725,
+   "u_common": 0.011515147383632757,
+   "chi2": 2.4914353934149003
+  },
+  "same, half the loss rate": {
+   "b_kHz": 185.57520786115774,
+   "interval_th_minus_exp": -0.04384520786115775,
+   "x_LU16": 0.13832520786115776,
+   "x_common": 0.09929943273781582,
+   "u_common": 0.011515147383632757,
+   "chi2": 4.278867499925518
   }
  },
  "pressure_extrapolation": {
@@ -124,6 +148,190 @@
   ],
   "intercept_kHz": 160.22028105008454,
   "slope_kHz_per_mTorr": -0.3401554325817183
+ },
+ "LU16_procedure_owner_reading": {
+  "half of that": {
+   "factor": 0.5,
+   "centres_kHz": [
+    153.8280039402152,
+    135.73231334398662,
+    121.44591755191341
+   ],
+   "b_kHz": 185.57520786115774,
+   "slope_MHz_per_Torr": -0.32382086388301784
+  },
+  "all of the broadening": {
+   "factor": 1.0,
+   "centres_kHz": [
+    121.44591755191341,
+    100.32637356407416,
+    85.46409740866717
+   ],
+   "b_kHz": 156.38485972308754,
+   "slope_MHz_per_Torr": -0.3598182014324621
+  },
+  "twice that": {
+   "factor": 2.0,
+   "centres_kHz": [
+    85.46409740866717,
+    65.93034924785567,
+    53.664699115922645
+   ],
+   "b_kHz": 116.05214602993189,
+   "slope_MHz_per_Torr": -0.317993982927445
+  }
+ },
+ "LU16_procedure_split": {
+  "1,1": {
+   "b_kHz": 156.38485972308754,
+   "slope_MHz_per_Torr": -0.3598182014324621,
+   "centres_kHz": [
+    121.44591755191341,
+    100.32637356407416,
+    85.46409740866717
+   ]
+  },
+  "2,0": {
+   "b_kHz": 119.67060704705365,
+   "slope_MHz_per_Torr": -0.6073330621057906,
+   "centres_kHz": [
+    60.69756274001278,
+    25.05012392410868,
+    -0.03574347056628318
+   ]
+  },
+  "1.5,0.5": {
+   "b_kHz": 138.0277333850706,
+   "slope_MHz_per_Torr": -0.4835756317691264,
+   "centres_kHz": [
+    91.07174014596308,
+    62.68824874409142,
+    42.71417696905043
+   ]
+  },
+  "0.5,1.5": {
+   "b_kHz": 174.74198606110454,
+   "slope_MHz_per_Torr": -0.2360607710957981,
+   "centres_kHz": [
+    151.82009495786374,
+    137.96449838405692,
+    128.2140178482839
+   ]
+  },
+  "0,2": {
+   "b_kHz": 193.0991123991215,
+   "slope_MHz_per_Torr": -0.11230334075913356,
+   "centres_kHz": [
+    182.19427236381404,
+    175.60262320403965,
+    170.96393828790067
+   ]
+  },
+  "0.5,0.5": {
+   "b_kHz": 185.57520786115774,
+   "slope_MHz_per_Torr": -0.32382086388301784,
+   "centres_kHz": [
+    153.8280039402152,
+    135.73231334398662,
+    121.44591755191341
+   ]
+  },
+  "0,0": {
+   "b_kHz": 209.75723635086,
+   "slope_MHz_per_Torr": 4.1203521253413703e-16,
+   "centres_kHz": [
+    209.75723635086013,
+    209.75723635086013,
+    209.75723635086013
+   ]
+  },
+  "2,2": {
+   "b_kHz": 116.05214602993189,
+   "slope_MHz_per_Torr": -0.317993982927445,
+   "centres_kHz": [
+    85.46409740866717,
+    65.93034924785567,
+    53.664699115922645
+   ]
+  },
+  "4,0": {
+   "b_kHz": 51.59347694973668,
+   "slope_MHz_per_Torr": -0.5367384379491764,
+   "centres_kHz": [
+    -0.03574347056628318,
+    -33.00653549186921,
+    -53.70958726548388
+   ]
+  }
+ },
+ "LU16_budget_check": {
+  "curvature_mid_kHz": -3.128633916216131,
+  "apparent_slope_over_measured": 0.5684331776184236,
+  "u_intercept_from_slope_kHz": 26.893942936406088,
+  "pressure_correction_kHz": [
+   63.3,
+   126.6
+  ],
+  "statistical_line_kHz": 26.0,
+  "total_kHz": 28.0,
+  "width_zero_MHz": [
+   18.5,
+   0.8
+  ],
+  "natural_width_MHz": 11.2
+ },
+ "LU16_procedure_significance": {
+  "LU16's procedure (owner's reading)": {
+   "published, x = 0": {
+    "x": 0.0,
+    "sigma_with_theory": 3.669395120698334,
+    "sigma_without_theory": 8.196383555274782
+   },
+   "RV1 model (P-038)": {
+    "x": 0.1,
+    "sigma_with_theory": -0.21839404273102123,
+    "sigma_without_theory": -0.48783008684817025
+   },
+   "complete potential (P-056)": {
+    "x": 0.118,
+    "sigma_with_theory": -0.8859731398253587,
+    "sigma_without_theory": -1.75257440184256
+   }
+  },
+  "same, twice the loss rate": {
+   "published, x = 0": {
+    "x": 0.0,
+    "sigma_with_theory": 3.4052701690281815,
+    "sigma_without_theory": 7.60640364327365
+   },
+   "RV1 model (P-038)": {
+    "x": 0.1,
+    "sigma_with_theory": -0.4825189944011737,
+    "sigma_without_theory": -1.0778099988493015
+   },
+   "complete potential (P-056)": {
+    "x": 0.118,
+    "sigma_with_theory": -1.1408289541099939,
+    "sigma_without_theory": -2.2567135864278134
+   }
+  },
+  "same, half the loss rate": {
+   "published, x = 0": {
+    "x": 0.0,
+    "sigma_with_theory": 3.8605525853276244,
+    "sigma_without_theory": 8.623374884368104
+   },
+   "RV1 model (P-038)": {
+    "x": 0.1,
+    "sigma_with_theory": -0.027236578101730663,
+    "sigma_without_theory": -0.060838757754846706
+   },
+   "complete potential (P-056)": {
+    "x": 0.118,
+    "sigma_with_theory": -0.7015241091804832,
+    "sigma_without_theory": -1.387709334244006
+   }
+  }
  },
  "lines": {
   "2 3P0 - 3 3D1": {
