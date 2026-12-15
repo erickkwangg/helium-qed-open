@@ -1,4 +1,12 @@
 {
+ "allowed_level_shift_2sigma_H24_MHz": [
+  -0.03431962790129546,
+  0.10382077920448325
+ ],
+ "allowed_level_shift_2sigma_Z17_MHz": [
+  -0.07850369513609681,
+  0.05968190603064954
+ ],
  "alpha7m_MHz": 0.13615439886051647,
  "combined_H24_exp_only": {
   "chi2_AB": 0.994710921378201,

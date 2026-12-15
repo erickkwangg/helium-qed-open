@@ -213,12 +213,16 @@ for label, Bsel, name in (("with H24 (current 2^3S_1-2^3P_0)", "B  C25 - H24 - L
 p()
 
 # ------------------------------------------------------------------ 4. shift that the data allow
-p("4. What shift of the 3^3D_1 level do the data allow?  (delta = E_level(true) - E_level(published theory) = th-exp in E_I)")
+p("4. What correction to the published 3^3D_1 theory do the data allow?")
+p("   (to agree with experiment, E_I(theory) must change by -(th-exp); the LEVEL energy, E = -E_I, by +(th-exp).")
+p("    The model moves the level by -0.1008 MHz = -0.74 alpha^7 m, i.e. E_I by +0.1008.)")
+p("   [Corrected on 2026-12-15 after stage 1: the first version of this block printed the E_I range under the label 'level shift'.]")
 for name in ("H24", "Z17"):
     r = results[f"combined_{name}_with_th"]
     lo, hi = r["mean"] - 2 * r["sigma"], r["mean"] + 2 * r["sigma"]
-    p(f"   {name}: best delta(level) = {-r['mean']:+.4f} ... i.e. E_I shift {(-r['mean']):+.4f}; "
-      f"2-sigma range for the level shift: [{-hi:+.4f}, {-lo:+.4f}] MHz = [{-hi/float(A7M):+.2f}, {-lo/float(A7M):+.2f}] alpha^7 m")
+    p(f"   {name}: level shift asked for by the data: {r['mean']:+.4f} MHz; 2-sigma range [{lo:+.4f}, {hi:+.4f}] MHz"
+      f" = [{lo/float(A7M):+.2f}, {hi/float(A7M):+.2f}] alpha^7 m   (as a change of E_I: [{-hi:+.4f}, {-lo:+.4f}] MHz)")
+    results[f"allowed_level_shift_2sigma_{name}_MHz"] = [lo, hi]
 p()
 
 # ------------------------------------------------------------------ 5. singlet 3^1D_2

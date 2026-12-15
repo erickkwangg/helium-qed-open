@@ -41,9 +41,12 @@ model shift of the 3^3D_1 level (RV1): -0.74 alpha^7 m = -0.1008 MHz; on the ion
    with Z17 (superseded value, for comparison); exp (+) theory: correlation rho = 0.253; weights A 0.200, B 0.800
       combined th-exp = -0.0094 (0.0345) MHz; A-B consistency chi2 = 0.01 (1 dof); with model: +0.0913 -> 2.64 sigma; published theory alone: 0.27 sigma
 
-4. What shift of the 3^3D_1 level do the data allow?  (delta = E_level(true) - E_level(published theory) = th-exp in E_I)
-   H24: best delta(level) = -0.0348 ... i.e. E_I shift -0.0348; 2-sigma range for the level shift: [-0.1038, +0.0343] MHz = [-0.76, +0.25] alpha^7 m
-   Z17: best delta(level) = +0.0094 ... i.e. E_I shift +0.0094; 2-sigma range for the level shift: [-0.0597, +0.0785] MHz = [-0.44, +0.58] alpha^7 m
+4. What correction to the published 3^3D_1 theory do the data allow?
+   (to agree with experiment, E_I(theory) must change by -(th-exp); the LEVEL energy, E = -E_I, by +(th-exp).
+    The model moves the level by -0.1008 MHz = -0.74 alpha^7 m, i.e. E_I by +0.1008.)
+   [Corrected on 2026-12-15 after stage 1: the first version of this block printed the E_I range under the label 'level shift'.]
+   H24: level shift asked for by the data: +0.0348 MHz; 2-sigma range [-0.0343, +0.1038] MHz = [-0.25, +0.76] alpha^7 m   (as a change of E_I: [-0.1038, +0.0343] MHz)
+   Z17: level shift asked for by the data: -0.0094 MHz; 2-sigma range [-0.0785, +0.0597] MHz = [-0.58, +0.44] alpha^7 m   (as a change of E_I: [-0.0597, +0.0785] MHz)
 
 5. The singlet 3^1D_2 level (theory Y20: 365917748.661 (19 kHz); alpha^7 estimate 0.019(19) MHz)
    route                                            E_I,exp(3^1D_2)   u_exp   th-exp     sig n_sig(th)  th+0.10-exp  n_sig
