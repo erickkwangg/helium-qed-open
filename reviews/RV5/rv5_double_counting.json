@@ -16,5 +16,19 @@
    "sum": "0.021656"
   }
  },
+ "published_EL_test": {
+  "2^3S": {
+   "contact_ratio": "1.0370044",
+   "EL_excess_over_contact_scaled_He+": "9.8534",
+   "model_cross_term": "10.6409",
+   "Eexch_minus_three_body": "-0.0805"
+  },
+  "2^3P": {
+   "contact_ratio": "0.98870681",
+   "EL_excess_over_contact_scaled_He+": "8.4126",
+   "model_cross_term": "9.95663",
+   "Eexch_minus_three_body": "-0.015"
+  }
+ },
  "fails": []
 }

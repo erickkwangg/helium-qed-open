@@ -229,10 +229,39 @@ def part_c():
     check("2^3S: the two alpha^7 pieces cancel to 1% (-10.56 + 10.64 = +0.08)", abs(float(rows["2^3S"]["sum"])) < 0.1)
 
 
+def part_d():
+    """Is the cross term in the published number?  Published values only (arXiv:2103.01037v2, table `tab:ma7`, main.tex lines 846-851)."""
+    print("D. The published E_L of helium against the hydrogenic one (estimates; a rough test)")
+    import mpmath as mp
+    mp.mp.dps = 20
+    EL = {"2^3S": mp.mpf("-804.306"), "2^3P": mp.mpf("-767.828"), "He+": mp.mpf("-785.107")}
+    rad2 = {"2^3S": mp.mpf("-72.471"), "2^3P": mp.mpf("-69.096"), "He+": mp.mpf("-69.885")}      # a pure contact term
+    exch = {"2^3S": mp.mpf("-10.639"), "2^3P": mp.mpf("-9.950")}
+    Q1 = {"2^3S": mp.mpf("16.592071"), "2^3P": mp.mpf("15.819309")}                              # table `oprsQ1`
+    rows = {}
+    for st in ("2^3S", "2^3P"):
+        ratio = 2 * Q1[st] / 32                       # sum of both electrons' contact densities over He+'s 4 Z^3
+        ratio_rad2 = rad2[st] / rad2["He+"]
+        excess = EL[st] - ratio * EL["He+"]
+        model = mp.mpf(OUT["alpha7_numbers"][st]["low_energy_partner_model"])
+        three = mp.mpf(OUT["alpha7_numbers"][st]["three_body_exchange"])
+        rows[st] = {"contact_ratio": mp.nstr(ratio, 8), "EL_excess_over_contact_scaled_He+": mp.nstr(excess, 5),
+                    "model_cross_term": mp.nstr(model, 6), "Eexch_minus_three_body": mp.nstr(exch[st] - three, 3)}
+        print(f"    {st}: contact ratio {mp.nstr(ratio, 7)} (E_rad2 ratio {mp.nstr(ratio_rad2, 7)}); E_L - ratio x E_L(He+) = {mp.nstr(excess, 5)} alpha^7 m; "
+              f"the model's cross term {mp.nstr(model, 6)}; difference {mp.nstr(excess - model, 3)}")
+        print(f"          published E_exch {exch[st]} against its three-body term alone {mp.nstr(three, 6)}: the other operators add {mp.nstr(exch[st] - three, 3)}")
+        check(f"{st}: the contact ratio from Q1 equals the ratio of the pure contact term E_rad2", abs(ratio - ratio_rad2) < 2e-5)
+        check(f"{st}: published E_L exceeds the contact-scaled He+ value by the model's cross term to 20%", abs(excess / model - 1) < 0.2)
+    print("    (scaling E_L by the contact density is not exact: the outer electron's own relativistic Bethe logarithm and the")
+    print("     core's change are not computed here.  The differences, -0.8 and -1.5, are 0.1-0.2% of E_L.)")
+    OUT["published_EL_test"] = rows
+
+
 def main():
     part_a()
     part_b()
     part_c()
+    part_d()
     OUT["fails"] = FAILS
     json.dump(OUT, open(os.path.join(HERE, "rv5_double_counting.json"), "w"), indent=1)
     print(f"failed checks: {len(FAILS)}")

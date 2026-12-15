@@ -19,4 +19,15 @@ C. The contact sum rule for a 1s core, and the size of each alpha^7 piece (numbe
     2^3S: three-body exchange term -10.558519, model low-energy partner 10.640946, sum 0.0824271 alpha^7 m
     2^3P: three-body exchange term -9.9349741, model low-energy partner 9.9566302, sum 0.021656 alpha^7 m
   [ok] 2^3S: the two alpha^7 pieces cancel to 1% (-10.56 + 10.64 = +0.08)
+D. The published E_L of helium against the hydrogenic one (estimates; a rough test)
+    2^3S: contact ratio 1.037004 (E_rad2 ratio 1.037004); E_L - ratio x E_L(He+) = 9.8534 alpha^7 m; the model's cross term 10.6409; difference -0.788
+          published E_exch -10.639 against its three-body term alone -10.5585: the other operators add -0.0805
+  [ok] 2^3S: the contact ratio from Q1 equals the ratio of the pure contact term E_rad2
+  [ok] 2^3S: published E_L exceeds the contact-scaled He+ value by the model's cross term to 20%
+    2^3P: contact ratio 0.9887068 (E_rad2 ratio 0.98871); E_L - ratio x E_L(He+) = 8.4126 alpha^7 m; the model's cross term 9.95663; difference -1.54
+          published E_exch -9.95 against its three-body term alone -9.93497: the other operators add -0.015
+  [ok] 2^3P: the contact ratio from Q1 equals the ratio of the pure contact term E_rad2
+  [ok] 2^3P: published E_L exceeds the contact-scaled He+ value by the model's cross term to 20%
+    (scaling E_L by the contact density is not exact: the outer electron's own relativistic Bethe logarithm and the
+     core's change are not computed here.  The differences, -0.8 and -1.5, are 0.1-0.2% of E_L.)
 failed checks: 0

@@ -192,7 +192,61 @@ def implied_tn():
     json.dump(rec, open(os.path.join(HERE, "rv5_ions.json"), "w"), indent=1)
 
 
+def model_alpha7_constant():
+    """The model's own alpha^7 term at first order in 1/Z, against N2's T_N (a check of T_N that uses no N2 code).
+
+    Per excitation the alpha^7 term is (22/15) f w^2 [ln 2x + gamma - 193/165]; summed over the 1s spectrum,
+    (88/45)[ln s + gamma - 193/165 + ln k0], s = (Z alpha) x, x = Z r_2.  With the hydrogenic 1s2s 3S weight this is,
+    in units m alpha^2 (Z alpha)^5,
+        (88/(90 pi)) { [ln(Z alpha) + gamma - 193/165 + ln k0] W0 + W1 },  W0 = Int x u^2 dx,  W1 = Int x u^2 ln x dx.
+    The ln(Z alpha) part is the logarithm; the rest is the constant.  It is the three-body term of E_exch plus the
+    cross part of E_L in the long-range form, with fully overlapping orbitals.  N2's T_N is the published formulas
+    evaluated at the same order (all operators of E_exch, and the true cross part).
+    """
+    lnk0 = mp.mpf("2.984128555765498")
+    br = [0, 1, 4, 10, 30, mp.inf]
+    W0 = mp.quad(lambda x: x * u_s(x)**2, br)
+    W1 = mp.quad(lambda x: x * u_s(x)**2 * mp.log(x), br)
+    pref = mp.mpf(88) / (90 * mp.pi)
+    const = pref * (W0 * (mp.euler - mp.mpf(193) / 165 + lnk0) + W1)
+    logc = -pref * W0 / 2
+    print("\nThe model's own alpha^7 term at 1/Z^1 for 2^3S (units m alpha^2 (Z alpha)^5):")
+    print(f"  W0 = {mp.nstr(W0, 12)} (exact 49/108), W1 = {mp.nstr(W1, 12)}")
+    print(f"  constant {mp.nstr(const, 8)}   against N2's T_N = 0.5424(13) and the data's 0.5417(2): difference {mp.nstr(const - mp.mpf('0.5424'), 3)} ({mp.nstr((const / mp.mpf('0.5424') - 1) * 100, 2)}%)")
+    print(f"  coefficient of ln (Z alpha)^-2: {mp.nstr(logc, 8)}   against the group's -0.0708894 (N2b, from H2): difference {mp.nstr(logc + mp.mpf('0.0708894205'), 3)}")
+    print("  (the differences are what the two-body operators of E_exch and the overlap of the orbitals add; not separated here)")
+    rec = json.load(open(os.path.join(HERE, "rv5_ions.json")))
+    rec["model_alpha7_constant_2^3S"] = {"constant": mp.nstr(const, 12), "log_coefficient": mp.nstr(logc, 12), "W1": mp.nstr(W1, 15)}
+    json.dump(rec, open(os.path.join(HERE, "rv5_ions.json"), "w"), indent=1)
+
+
+def singlet_prediction():
+    """The same function with the singlet weight: a prediction for the (1s2s)_0 column of the all-order table.
+
+    YPP22a Table 3 (helium/allorder-crosscheck/data/YPP22a_table3_two_photon_exchange.csv) also lists 2^1S_0.  The
+    project has not analysed it (the alpha^7 constant of a singlet is not published).  If the lead is right, the
+    part of that column beyond alpha^7 contains this function; the weight is u = (1 - x/2) e^{-x/2} + e^{-x}.
+    """
+    Rem, _, _ = load_grid()
+    print("\nPrediction, not a test: the remainder for 2^1S_0 at 1/Z^1 (units m alpha^2 (Z alpha)^5), next to 2^3S_1")
+    print("   Z    2^1S_0      2^3S_1")
+    rows = []
+    for Z in (2, 10, 20, 30, 40):
+        za = Z * ALPHA
+        ds = mp.fsum(w * x * ((1 - x / 2) * mp.exp(-x / 2) + mp.exp(-x))**2 * Rem(za * x) for x, w in NODES) / (2 * mp.pi)
+        dt = dG(Z, Rem)
+        rows.append({"Z": Z, "singlet": mp.nstr(ds, 8), "triplet": mp.nstr(dt, 8)})
+        print(f"  {Z:3d}   {mp.nstr(ds, 6):>9}   {mp.nstr(dt, 6):>9}")
+    W0 = mp.quad(lambda x: x * ((1 - x / 2) * mp.exp(-x / 2) + mp.exp(-x))**2, [0, 1, 4, 10, 30, mp.inf])
+    print(f"  singlet weight Int x u^2 dx = {mp.nstr(W0, 10)} (exact 1/2 + 8/27 + 1/4 = 113/108 = 1.046296)")
+    rec = json.load(open(os.path.join(HERE, "rv5_ions.json")))
+    rec["singlet_prediction"] = rows
+    json.dump(rec, open(os.path.join(HERE, "rv5_ions.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     main()
     degree_scan()
     implied_tn()
+    model_alpha7_constant()
+    singlet_prediction()

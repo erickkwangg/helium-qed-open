@@ -9,10 +9,10 @@ The lead under review (N1, N6; claims P-054 to P-066): the retarded two-photon i
 
 My job was to find the reason the lead is wrong. **I did not find one.** I found one experimental conflict that the lead survives only if a repository-internal correction to one measurement is right, several places where the lead's support is thinner than its notes suggest, and one error bar I would widen.
 
-1. **Double counting: none found.** With my own code, the expansion of the retarded interaction through α⁷ equals, term by term and excitation by excitation, the published operators in the frozen-core limit: Breit orbit–orbit (α⁴), Araki–Sucher (α⁵), the 𝒜² operator of the α⁶ Hamiltonian (three quarters of the α⁶ term; the other quarter I did not re-derive), and at α⁷ the three-body term of PYP21's E_exch plus the cross terms of E_L2 and E_L3, with no ln 2 left over. This is a statement about printed formulas. The published E_L *number* was not recomputed.
+1. **Double counting: none found.** With my own code, the expansion of the retarded interaction through α⁷ equals, term by term and excitation by excitation, the published operators in the frozen-core limit: Breit orbit–orbit (α⁴), Araki–Sucher (α⁵), the 𝒜² operator of the α⁶ Hamiltonian (three quarters of the α⁶ term; the other quarter I did not re-derive), and at α⁷ the three-body term of PYP21's E_exch plus the cross terms of E_L2 and E_L3, with no ln 2 left over. This is a statement about printed formulas. The published E_L *number* was not recomputed; a rough test with printed values only finds it above the density-scaled He⁺ value by +9.85 α⁷m for 2³S, where the model's cross term is +10.64.
 2. **Power counting: the lead breaks a stated assumption, not a theorem.** PYP21 calls the power series in α "the basic assumption". The assumption that fails is that the sum over core excitations converges at every order. It does through α⁷ and diverges at the next order, because the core's absorption strength falls only as w^(−7/2). The retardation of the photon cuts the sum off at w ≈ c/r₂, and a cut-off at an energy of order mα on a sum that diverges as √w gives √α. I found no theorem against it, a published precedent for the same three-scale structure in QCD (arXiv:hep-ph/0307159), and no published atomic example. The same unexpanded function is standard for Rydberg helium.
 3. **What the remainder is, in plain terms** (new in this review, section 4): three quarters of it comes from core excitations with w r₂/c > 3, where the true retarded interaction is nil (+0.001 α⁷m in total). There the remainder is simply the published α⁷ term taken away again (+2.65 α⁷m of it for 2³S). Half of the remainder comes from excitation energies above 19 keV. So the lead's main claim is: *the α⁷ formula counts an exchange through core excitations up to infinite energy; the real interaction stops near c/r₂; the excess has to come off.* That is a much narrower claim than "a model of the overlap region", and it is the reason the model error is small.
-4. **Kill tests.** No measured quantity that agrees with theory today is pushed into disagreement, with one exception. The exception is the 3³D₁ level through Luo et al.'s 2³P₀–3³D₁ line (LU16): 1.0σ today, 4.6σ with the lead. It goes away if LU16 is lowered by 177 ± 29 kHz for photon recoil (claim P-069, RV4: the repository's own estimate, not the experimenters'). The singlets, the fine structure, the isotope shifts and the Li⁺, Be²⁺, B³⁺ lines cannot test the lead today. Outside helium, the all-order calculations for helium-like ions do test it, and it passes: a free strength for my own version of the function comes out at 0.996 ± 0.011.
+4. **Kill tests.** No measured quantity that agrees with theory today is pushed into disagreement, with one exception. The exception is the 3³D₁ level through Luo et al.'s 2³P₀–3³D₁ line (LU16): 1.0σ today, 4.6σ with the lead. It goes away if LU16 is lowered by 177 ± 29 kHz for photon recoil (claim P-069, RV4: the repository's own estimate, not the experimenters'). The singlets, the fine structure, the isotope shifts and the Li⁺, Be²⁺, B³⁺ lines cannot test the lead today. Outside helium, the all-order calculations for helium-like ions do test it, and it passes: a free strength for my own version of the function comes out at 0.996 ± 0.011, and the α⁷ constant this needs (N2's 0.5424) is confirmed by two routes that do not use N2 (0.5509; 0.557(8)).
 5. **Error bar.** ±0.10 α⁷m is credible for what it covers. I would state ±0.15. It does not cover other mα⁸ physics, which is in the anomaly's own error bar.
 6. **Verdict.** No fatal objection. Two serious ones stay open: there is no first-principles two-electron derivation, and the LU16 line. My judgment is that the lead has about a 60% chance of surviving an expert's reading. The most useful next computation is in section 5.3.
 
@@ -32,8 +32,8 @@ g(x) = π/(2x³) − 7/(6x²) + π/(2x) + (22/15)[ln 2x + γ − 193/165] + ρ(x
 
 ρ(x) = −(2π/3)x + x²[−(92/105)(ln 2x + γ) + 17662/11025] + …, and g → (11/4)/x⁴ for large x.
 
-- Exact (SymPy): the printed oscillatory integral equals the Casimir–Polder form after rotating the contour; the four leading terms and the constant −193/165; the x and x² terms of ρ; the large-x terms 11/4, −3π/2, 23/4; the half-power coefficient a_c = −848√2 π^(3/2)/231.
-- Numerical: a closed form in sine and cosine integrals agrees with quadrature to 8 × 10⁻³⁸ and with the printed oscillatory integral to 3 × 10⁻²⁴.
+- Exact (SymPy): the printed oscillatory integral equals the Casimir–Polder form after rotating the contour; the four leading terms and the constant −193/165; the x and x² terms of ρ; the large-x terms 11/4, −3π/2, 23/4.
+- Numerical: a closed form in sine and cosine integrals agrees with quadrature to 8 × 10⁻³⁸ and with the printed oscillatory integral to 3 × 10⁻²⁴. The half-power coefficient computed from the absorption tail, −28.908 375 0, agrees with N1's exact a_c = −848√2 π^(3/2)/231 to 9 × 10⁻¹⁰.
 - By diagram class (exact, from the dipole field tensor): the α⁷ logarithm is 20/15 from two transverse photons (class T) and 2/15 from one Coulomb and one transverse photon (class CT); the α⁶ term is 3/4 and 1/4; the α⁴ term is all CT; the first term beyond α⁷ is 31/32 and 1/32.
 
 These agree with N1's and N6's statements. They were obtained by a different route (per excitation in closed form; N1 integrates over imaginary frequency).
@@ -81,6 +81,7 @@ My Rem agrees with N1's stored grid to 8 × 10⁻¹² at nine points. This is a 
 
 - **No mismatch.** No double counting and no missing subtraction at the level of printed formulas, in the frozen-core limit.
 - **Limit 1.** The check is of formulas. PYP21's printed E_L value was not recomputed, so "the published number contains +10.64 α⁷m of cross term for 2³S" is an inference from its definition. The project's task W3 is the place to confirm it.
+- **A rough test of limit 1 from published numbers only** (`rv5_double_counting.py`, part D; PYP21 table `tab:ma7`). If helium's E_L were just the He⁺ value scaled by the electron density at the nucleus, it would be 1.037 004 × (−785.107) for 2³S. The printed value is higher by **+9.85 α⁷m**; for 2³P by **+8.41**. The model's cross term is +10.64 and +9.96. So a cross term of about the right size is in the published number. The differences, −0.8 and −1.5, are 0.1–0.2% of E_L, which is as well as scaling by the density can be trusted; this does not test the high-excitation part separately. The same table shows that E_exch is its three-body term to 1% (−10.639 against −10.5585; −9.950 against −9.9350).
 - **Limit 2.** E_L1's cross term is zero in the dipole model by parity. That is an argument, not code.
 - **Limit 3.** Class CT at α⁶ (a quarter of that order's term) was not re-derived here.
 - **Limit 4.** The identity is shown where it can be shown simply: a core that the outer electron does not overlap. Section 4 argues, with numbers, why that is enough for most of the remainder.
@@ -100,7 +101,7 @@ Standard counting treats two photon regions: energies of order mα² (the Bethe-
 | α⁷ | Σ f w² ln w | w^(−3/2) ln w | yes, slowly |
 | next | Σ f w³ | w^(−1/2) | **no** |
 
-Σ f w³ = (2/3)⟨|∇V|²⟩ is ⟨r⁻⁴⟩ for a Coulomb potential. So the expansion parameter is not α. It is x = w r₂ α, which is small only for excitations below c/r₂ = 46 hartree at r₂ = 3 a.u. The mean excitation energy that enters the α⁷ term is the Bethe-logarithm energy of He⁺, 39.5 hartree. The two are the same size: x ≈ 1 for the typical excitation (`rv5_kernel.py`: ρ is already 45% below its leading term at x = 1).
+Σ f w³ = (2/3)⟨|∇V|²⟩ (a standard sum rule, quoted, not derived here) is ⟨r⁻⁴⟩ for a Coulomb potential; the w^(−1/2) tail is in `rv5_spectrum.py`. So the expansion parameter is not α. It is x = w r₂ α, which is small only for excitations below c/r₂ = 46 hartree at r₂ = 3 a.u. The mean excitation energy that enters the α⁷ term is the Bethe-logarithm energy of He⁺, 39.5 hartree. The two are the same size: x ≈ 1 for the typical excitation (`rv5_kernel.py`: ρ is already 45% below its leading term at x = 1).
 
 What cuts the divergent sum off is retardation, at w ≈ c/r₂. That is an energy of order mα, not m. A sum growing as √w cut off at mα/r₂ gives a term of relative size √(α r₂ Z²) = √s: a half-integer power of α. The missing region in the standard bookkeeping is: photon energy of order mα, fixed by the distance between the electrons, absorbed by the core electron close to the nucleus, where its momentum is of order m√α (kinetic energy equal to the photon energy). In dimensional regularization the divergent Σ f w³ is set to zero, so nothing in an order-by-order calculation signals the missing piece.
 
@@ -108,7 +109,7 @@ Why this needs three bodies. The nucleus supplies the momentum m√α while the 
 
 ### 2.2 Published theorem or counterexample
 
-I searched (a helper agent did the search; I re-opened the two sources marked "re-read").
+I searched (a helper agent did the search; I re-opened the sources marked "re-read").
 
 - **No theorem** that bound-state energies are series in integer powers of α and ln α. PYP21 states it as an assumption: "The basic assumption in bound-state quantum electrodynamics is the possibility of the expansion of the bound state energy E in a power series of the fine-structure constant α" (arXiv:2103.01037v2, main.tex lines 108–109, re-read). The method of regions has no general proof that a given list of regions is complete (arXiv:hep-ph/9711391; arXiv:1111.2589; from the search, not re-read).
 - **Precedent for the mechanism**: Brambilla, Pineda, Soto and Vairo, arXiv:hep-ph/0307159. With three scales m ≫ Λ ≫ mv², a scale √(mΛ) appears and the potential gets terms in half-integer powers of 1/m: "non-analytical terms arise due to the three momentum scale … scale as half-integer powers of 1/m" (source lines 82–84, re-read). The helium case has the same structure with Λ replaced by the inverse distance 1/r₂ ≈ mα.
@@ -133,10 +134,11 @@ For helium-like ions the two-photon exchange between the electrons has been comp
 
 - With the function's strength free, it comes out 1 to 1%. The constant then agrees with N2's T_N (0.5402(44) against 0.5424(13)).
 - A polynomial fits the data equally well, with a constant 0.235 lower. **So the data alone do not prove the function.** What decides is the α-expansion constant.
-- A check of T_N that does not use N2: the published constant of the total (2.7780) minus the polynomial intercept of the two radiative groups gives 0.557(8) (quadratic) and 0.524(28) (cubic). Consistent with N2's 0.5424 and not with 0.307.
+- Two checks of T_N that do not use N2. (a) The model's own α⁷ term at this order, which is the three-body term plus the cross part of E_L in the long-range form, is **0.5509** in the same units (a one-line integral over the 1s2s weight; `rv5_ions.py`, last block but one). That is 1.6% above N2's 0.5424, which took seven runs of a quite different calculation. The difference, 0.0085, is what the two-body operators of E_exch and the overlap of the orbitals add; I did not separate them. The model's logarithm is −0.070 60 against the group's −0.070 89. (b) The published constant of the total (2.7780) minus the polynomial intercept of the two radiative groups gives 0.557(8) (quadratic) and 0.524(28) (cubic). All three say 0.52 to 0.56; none says 0.307.
 - At the level of the published total (no group split, no T_N): the constant extrapolated from the all-order data minus the published one is −0.250(11) with a quadratic and −0.196(39) with a cubic. With my dG subtracted first it is −0.027(11) and −0.005(39). A polynomial fitted to dG alone has intercepts −0.223 and −0.191: the function predicts the size of the published mismatch and how it changes with the degree of the fit, with no fitted number.
 - The lower-order coefficients of this group are small (−0.0049 at α⁵ and −0.0039 at α⁶ in the same units; `helium/allorder-crosscheck/h1/h1_analysis.py`, coefficients a50 and a60 of group N), so the flatness of "data minus dG" (b₁ = 0.001(5)) is not suspicious.
-- **Open**: for 2³P₀ and 2³P₂ the group's remainder is *not* flat after subtracting dG (it changes by −0.34 and −0.19 from Z = 10 to 40; N2b output). N2b attributes this to J-dependent logarithms that are not published per group. Until those are computed this is an untested region, and it could hide a failure. At the level of the total the three states behave alike (N2b: −0.251, −0.242, −0.231 become −0.028, −0.014, −0.005).
+- **Open, 1**: for 2³P₀ and 2³P₂ the group's remainder is *not* flat after subtracting dG (it changes by −0.34 and −0.19 from Z = 10 to 40; N2b output). N2b attributes this to J-dependent logarithms that are not published per group. Until those are computed this is an untested region, and it could hide a failure. At the level of the total the three states behave alike (N2b: −0.251, −0.242, −0.231 become −0.028, −0.014, −0.005).
+- **Open, 2**: the same published table has columns the project has not used: (1s2s)₀ = 2¹S₀, the two J = 1 states of 1s2p with their mixing, and the ground state. The lead predicts the function in the 2¹S₀ column too, with the singlet weight: −0.412, −0.523, −0.597, −0.654 at Z = 10, 20, 30, 40, about 1.5 times the triplet's (`rv5_ions.py`, last block; a prediction, not a test). Testing it needs the lower-order coefficients of that column. With the J = 1 columns the 2³P centroid could be formed, and the J-dependent logarithms would drop out.
 
 In the ions the orbitals overlap completely (no screening at this order), and s = Z²αr₂ is 0.4 to 1.8, above helium's 0.06 to 0.2. So this tests the function with overlapping electrons, at leading order in 1/Z.
 
@@ -148,9 +150,9 @@ In the ions the orbitals overlap completely (no screening at this order), and s 
 
 ## 3. Kill tests
 
-Code: `rv5_killtests.py` (2 min; output `rv5_killtests_output.txt`). Inputs: `killtest_inputs.md` (theory and experiment with source lines; compiled by a helper agent in one pass, no blind second transcription; I re-opened PYP21 Table 5 and the transition table, C25, H24, Y20 and YPP22 at the cited lines).
+Code: `rv5_killtests.py` (under a minute; output `rv5_killtests_output.txt`). Inputs: `killtest_inputs.md` (theory and experiment with source lines; compiled by a helper agent in one pass, no blind second transcription; I re-opened PYP21 Table 5 and the transition table, C25, H24, Y20 and YPP22 at the cited lines).
 
-**Which code.** For 2³S and 2³P the changes are N6's final values (−3.63 and −3.39 α⁷m, each ± 0.10); for 3D it is N1's −0.1179 MHz beyond α⁶ (P-056). Other states have no project wave function. For them I used a product of hydrogenic orbitals (1s of charge Z, n l of charge Z − 1, antisymmetrized or symmetrized for S states). That model reproduces N1's hydrogenic numbers exactly (2p: −3.2481; 3d: −0.8660, +1.0726, −1.9386) but is rough for penetrating states: for helium it gives 0.76 (2³S) and 0.96 (2³P) of the correlated values. Model numbers below are sizes, not predictions.
+**Which code.** For 2³S and 2³P the changes are N6's final values (−3.63 and −3.39 α⁷m, each ± 0.10); for 3D it is N1's −0.1179 MHz beyond α⁶ (P-056). Other states have no project wave function. For them I used a product of hydrogenic orbitals (1s of charge Z, n l of charge Z − 1, antisymmetrized or symmetrized for S states). That model reproduces N1's hydrogenic numbers to the printed digits (2p: −3.2481; 3d: −0.8660, +1.0726, −1.9386) but is rough for penetrating states: for helium it gives 0.76 (2³S) and 0.96 (2³P) of the correlated values. Model numbers below are sizes, not predictions.
 
 Sign: the lead lowers the levels, so ionization energies go up. d = theory − experiment.
 
@@ -183,6 +185,9 @@ No power today (theory uncertainty far above the change; MHz; changes are model 
 | E_I(2¹S₀) (Clausen 2021) | −2.49(1.90) | +0.90 | −1.59 | α⁷ of 2¹S is an estimate |
 | ν(2³S₁–2¹S₀) (ST26, measured to 48 Hz) | +1.25(80) | −0.62 | +0.63 | both α⁷ terms estimated in that theory value |
 | ν(2¹S₀–2¹P₁) (Luo 2013) | −1.4(2.3) | +0.49 | −0.9 | same |
+| ν(2¹S₀–3¹D₂) (HU18) | −2.5(1.9) | +0.78 | −1.7 | α⁷ of 2¹S is an estimate |
+| ν(2³S₁–2¹P₁) (NO14) | +0.5(1.5) | −0.12 | +0.4 | both α⁷ terms estimated |
+| ν(2¹P₁–3¹D₂) (Luo 2013) | −1.3(0.5) | +0.29 | −1.0 | α⁷ of 2¹P is an estimate (0.4 of the 0.5) |
 | ν(2³S₁–3³P₀) (Pavone 1994) | −0.1(1.0) | +0.36 | +0.3 | 3³P theory without α⁷ |
 | Li⁺ 2³S₁–2³P₀, 2³P₂ (Riis 1994) | −1.3(3.0), −1.0(3.0) | −0.8 (range −0.8 to +0.3) | −2.0, −1.8 | theory ± 3.0 |
 | Be²⁺ 2³S₁–2³P₀, 2³P₂ (Scholl 1993) | −44(20), −98(19) | −3.6 (range −3.6 to +1.6) | −48, −102 | the existing conflict is 30 times the change; YPP22 doubts the measurement |
@@ -207,7 +212,7 @@ The singlet rows all move toward agreement. That is not evidence: the errors are
 
 - One conditional refutation (LU16), no unconditional one.
 - The support from helium itself is the two numbers the lead was found from, plus DO97 and the 8³D₁ line, which test the same 2³S shift again. The agreement is 0.3σ and 0.9σ with no free parameter, which is not nothing, but it is not a prediction.
-- The first genuine prediction available is for the singlets: when a complete α⁷ theory of 2¹S₀ exists, the lead says its ionization energy will come out below experiment by roughly 0.5 to 0.65 MHz (model: −3.61 α⁷m = −0.49 MHz beyond α⁷; divided by a penetration factor like 2³S's 0.76 it is −0.65). The 2³S₁–2¹S₀ line is measured to 48 Hz. That number should be computed with a real singlet wave function and written down before the theory appears.
+- The first genuine prediction available is for the singlets: when a complete α⁷ theory of 2¹S₀ exists, the lead says its ionization energy will come out below experiment by roughly 0.5 to 0.7 MHz (screened-orbital model: −3.61 α⁷m = −0.49 MHz beyond α⁷; divided by a penetration factor like 2³S's 0.76 it is −0.65; the unscreened first-order value times the triplet's ratio 0.73 gives −0.71). The 2³S₁–2¹S₀ line is measured to 48 Hz. That number should be computed with a real singlet wave function and written down before the theory appears.
 
 ## 4. The size of the overlap-region error
 
@@ -254,6 +259,7 @@ Sum of magnitudes 0.10; in quadrature 0.06. N6 has 0.077 and 0.087 and states 0.
 Why I would still not state 0.10:
 
 - N6's two largest entries (0.03 each) and all of mine are scaling arguments with a factor "a few" in them. Doubling the two sized entries gives 0.14.
+- With fully overlapping hydrogenic orbitals, the long-range form gets the α⁷ constant of the exchange group right to 1.6% (0.5509 against 0.5424, section 2.3). That is the first direct measure of the overlap error, and it is for the α⁷ term, which leans on core-sized excitations far more than the remainder does. If the remainder were off by the same 1.6% it would be 0.06 α⁷m.
 - No two-electron calculation of the part with x < 3 exists for helium. The ion test covers it at leading order in 1/Z to about 1% of the function (λ = 0.996(11), which carried to helium would be ±0.04), but helium is not at leading order: the unscreened first-order value is −4.99 and the correlated one −3.65.
 - The linear sum is the honest figure when the entries are bounds of unknown sign, not standard deviations.
 
@@ -270,7 +276,7 @@ What neither number covers, and the notes should say so each time the comparison
 
 | # | Objection | Grade | Evidence |
 |---|---|---|---|
-| 1 | The remainder double counts what the α⁶ and α⁷ calculations contain | **answered** (formulas); minor residue | section 1: exact identity per excitation, no ln 2. Residue: the published E_L number not recomputed; class CT at α⁶ not re-derived here |
+| 1 | The remainder double counts what the α⁶ and α⁷ calculations contain | **answered** (formulas); minor residue | section 1: exact identity per excitation, no ln 2; the printed E_L exceeds the density-scaled He⁺ value by +9.85 and +8.41 against the model's +10.64 and +9.96. Residue: the published E_L number not recomputed; class CT at α⁶ not re-derived here |
 | 2 | Energies are series in integer powers of α and ln α; α^(7.5) cannot occur | **answered as stated**: it is an assumption, not a theorem | section 2.1–2.2: the divergent Σ f w³; the hep-ph/0307159 precedent; Rydberg practice |
 | 3 | There is no derivation from two-electron QED, only a long-range model | **serious, open** | N6 labels its two-electron statement a judgment. An expert will not accept the number before a derivation or a model-free numerical check exists (section 5.3) |
 | 4 | The result rests on keV and MeV excitations in a non-relativistic dipole model | **answered** | section 4.1: that part is the α⁷ term being removed; the true interaction there is +0.001 |
@@ -279,7 +285,7 @@ What neither number covers, and the notes should say so each time the comparison
 | 7 | The match is a postdiction; two numbers | **minor** | no free parameter; the function is the 1984–1988 literature potential; N6's changes to N1 are +0.012 and +0.009. But there is no prediction yet (section 3.4) |
 | 8 | Other mα⁸ terms could be as large | **minor**, already in the anomaly's error bar; must be said with every comparison | section 4.2 |
 | 9 | Singlets, fine structure, isotope shifts, ions would be spoiled | **answered** | section 3: none is touched or testable today |
-| 10 | The ion evidence depends on numbers made inside this project (T_N; the split of the data) | **minor, open** | section 2.3: an independent route gives T_N = 0.557(8), 0.524(28); the total-level test needs no T_N. The 2³P group data are not explained |
+| 10 | The ion evidence depends on numbers made inside this project (T_N; the split of the data) | **mostly answered** | section 2.3: two routes that do not use N2 give T_N = 0.5509 and 0.557(8), 0.524(28); the total-level test needs no T_N. Still open: the split of the data (not rebuilt by me) and the 2³P group data, which are not explained |
 | 11 | Nobody in the field has seen this in forty years | not an argument; noted | the Rydberg literature has the function; the low-state literature has the expansion; the two were not joined |
 
 No objection is fatal on the evidence I have.
@@ -295,13 +301,13 @@ Where the other 40% sits, roughly:
 - 10%: LU16 is right, P-069 is wrong, and the 3D conflict is real.
 - 5%: an error inside this project's chain (T_N, the data split, the wave-function weights I shared) that I did not catch.
 
-What moves me up from a low prior for any after-the-fact explanation: the function is established physics at long range; the excess is identified as a specific, nameable piece of the α⁷ term; two helium numbers match at the 4–10% level with nothing fitted; and independent all-order ion calculations show the same function at 1%.
+What moves me up from a low prior for any after-the-fact explanation: the function is established physics at long range; the excess is identified as a specific, nameable piece of the α⁷ term; two helium numbers match to 4%, inside errors of 11% and 4%, with nothing fitted; and independent all-order ion calculations show the same function at 1%.
 
 ### 5.3 The single most useful next computation
 
-**The cross part of the low-energy α⁷ integrand for helium 2³S, resolved in photon energy, with the project's correlated wave functions.**
+**The cross part of the low-energy α⁷ term E_L for helium 2³S, split by the energy of the intermediate state, with the project's correlated wave functions.**
 
-That is: the part of P_L2(k) and P_L3(k) (arXiv:1808.00806v3) where the photon is emitted by one electron and absorbed by the other, as a function of k from 1 to about 10⁴ hartree, by the pseudostate method R3 is building for the Bethe logarithm.
+That is: the part of P_L2(k) and P_L3(k) (arXiv:1808.00806v3) where the photon is emitted by one electron and absorbed by the other, as a sum over pseudostates reaching about 10⁴ hartree, by the method R3 is building for the Bethe logarithm.
 
 Why this one:
 
@@ -309,7 +315,7 @@ Why this one:
 - The prediction is sharp. Split by the energy of the intermediate state, the model's cross term for 2³S is +3.16 α⁷m above 172 Z² hartree, +4.74 above 50 and +7.29 above 10 (`rv5_overlap_output.txt`, "cross part of E_L in the model"; 2³P: +2.96, +4.43, +6.82). A pseudostate sum gives the same split directly. At large k the cross integrand must show the B/√k tail with the weight ⟨4πδ³(r₁) …/r₂⟩.
 - N2 has already done the hydrogenic version at first order in 1/Z, and W3 needs E_L anyway.
 
-Runners-up: the J-dependent α⁷ logarithm of the two-photon-exchange group for 2³P₀ and 2³P₂, which would turn the unexplained ion data of section 2.3 into a pass or a fail; and the singlet prediction of section 3.4.
+Runners-up: the unused columns of the all-order table (section 2.3, "Open, 2": the 2³P centroid from the J = 1 states, and 2¹S₀), which would turn the unexplained ion data into a pass or a fail with published numbers only; and the singlet prediction of section 3.4.
 
 Not a computation, but worth more than any: an independent measurement of a 2³P–3³D or 2³S–3³D frequency at 20 kHz.
 
@@ -327,11 +333,11 @@ Not a computation, but worth more than any: an independent measurement of a 2³P
 | Numbers | Script | Output |
 |---|---|---|
 | g, ρ, class splits, a_c (sections 1.1, 2.1) | `rv5_kernel.py` | `rv5_kernel_output.txt`, `rv5_kernel.json` |
-| order-by-order identities; −10.5585, +10.6409 (1.2) | `rv5_double_counting.py` | `rv5_double_counting_output.txt`, `.json` |
+| order-by-order identities; −10.5585, +10.6409 (1.2); the published-E_L test (1.4) | `rv5_double_counting.py` | `rv5_double_counting_output.txt`, `.json` |
 | −3.646 487, −3.402 550 and the rows of 1.3 | `rv5_spectrum.py` (`--grid`, `--weights`, then no flag) | `rv5_grid_output.txt`, `rv5_spectrum_output.txt`, `rv5_grid.json`, `rv5_weights.json`, `rv5_spectrum.json` |
 | ion fits, degree scan, implied T_N (2.3) | `rv5_ions.py` | `rv5_ions_output.txt`, `rv5_ions.json` |
 | kill-test tables, fine structure, isotope shift, 3D three ways (3) | `rv5_killtests.py` | `rv5_killtests_output.txt`, `rv5_killtests.json` |
 | shares by x, w, r₂; stress numbers (4) | `rv5_overlap.py` | `rv5_overlap_output.txt`, `rv5_overlap.json` |
 | theory and experiment inputs (3) | — | `killtest_inputs.md` |
 
-Tests: `tests/test_rv5_review.py`.
+Tests: `tests/test_rv5_review.py` (11, fast) and `tests/test_rv5_review_slow.py` (6: the exact kernel derivation and re-runs of the scripts against their committed outputs).

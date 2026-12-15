@@ -13,7 +13,7 @@ product of hydrogenic orbitals: 1s of charge Z and n l of charge Z - 1, symmetri
 off the two states where both exist: the model/true ratio is printed.  The model numbers are sizes for the
 kill-test table, not results.
 
-Run:  python3 reviews/RV5/rv5_killtests.py    (about 2 min)
+Run:  python3 reviews/RV5/rv5_killtests.py    (under a minute)
 """
 import json
 import os
@@ -211,6 +211,9 @@ def table(res, out):
         ("E_I(2^1S_0), CL21", -2.49, 1.90, -m[("He", "2^1S")][1], "alpha^7 of 2^1S is an estimate; change = model, beyond alpha^6"),
         ("nu(2^3S_1 - 2^1S_0), ST26 (48 Hz)", +1.25, 0.80, m[("He", "2^1S")][1] - m[("He", "2^3S")][1], "both alpha^7 terms estimated in PPY17; model, beyond alpha^6"),
         ("nu(2^1S_0 - 2^1P_1), Luo 2013", -1.4, 2.3, m[("He", "2^3P/2^1P")][1] - m[("He", "2^1S")][1], "model, beyond alpha^6"),
+        ("nu(2^1S_0 - 3^1D_2), HU18", -2.5, 1.9, m[("He", "3D")][1] - m[("He", "2^1S")][1], "2^1S alpha^7 estimated; model, beyond alpha^6"),
+        ("nu(2^3S_1 - 2^1P_1), NO14", +0.5, 1.5, m[("He", "2^3P/2^1P")][1] - m[("He", "2^3S")][1], "both alpha^7 terms estimated; model, beyond alpha^6"),
+        ("nu(2^1P_1 - 3^1D_2), Luo 2013", -1.3, 0.5, m[("He", "3D")][1] - m[("He", "2^3P/2^1P")][1], "2^1P alpha^7 estimated (0.4 of the 0.5); model, beyond alpha^6"),
         ("nu(2^3S_1 - 3^3P_0), Pavone 1994", -0.1, 1.0, S - (-m[("He", "3P")][1]), "3P theory without alpha^7 (DB25); 2^3S beyond alpha^7, 3P model beyond alpha^6"),
         ("Li+ 2^3S_1 - 2^3P_0, Riis 1994", -1.26, 3.03, m[("Li+", "2^3P")][0] - m[("Li+", "2^3S")][0], "model; helium-scaled +0.25"),
         ("Li+ 2^3S_1 - 2^3P_2", -0.99, 3.03, m[("Li+", "2^3P")][0] - m[("Li+", "2^3S")][0], "model"),

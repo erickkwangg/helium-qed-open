@@ -42,3 +42,18 @@ Implied T_N(2^3S) = T - (intercept of the radiative groups' remainder), T = 2.77
     2      2.2212 (0.0084)    +0.5568 (0.0084)    1.85/9
     3      2.2537 (0.0284)    +0.5243 (0.0284)    0.42/8
     4      2.3121 (0.0976)    +0.4659 (0.0976)    0.03/7
+
+The model's own alpha^7 term at 1/Z^1 for 2^3S (units m alpha^2 (Z alpha)^5):
+  W0 = 0.453703703704 (exact 49/108), W1 = 0.684966129668
+  constant 0.55090865   against N2's T_N = 0.5424(13) and the data's 0.5417(2): difference 0.00851 (1.6%)
+  coefficient of ln (Z alpha)^-2: -0.070604539   against the group's -0.0708894 (N2b, from H2): difference 0.000285
+  (the differences are what the two-body operators of E_exch and the overlap of the orbitals add; not separated here)
+
+Prediction, not a test: the remainder for 2^1S_0 at 1/Z^1 (units m alpha^2 (Z alpha)^5), next to 2^3S_1
+   Z    2^1S_0      2^3S_1
+    2   -0.223764   -0.155776
+   10   -0.411885    -0.27459
+   20   -0.523104   -0.340933
+   30   -0.597266   -0.383753
+   40   -0.653985   -0.415788
+  singlet weight Int x u^2 dx = 1.046296296 (exact 1/2 + 8/27 + 1/4 = 113/108 = 1.046296)
