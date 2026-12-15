@@ -69,3 +69,15 @@ def test_committed_pyp21_comparison():
     cmp_ = json.loads((D / "n6c_compare_pyp21.json").read_text())
     assert len(cmp_["transcription"]) == 16 and all(r["agree"] for r in cmp_["transcription"])
     assert len(cmp_["computed"]) == 16 and all(r["agree"] for r in cmp_["computed"])
+
+
+def test_committed_comparison_with_p065():
+    cmp_ = json.loads((D / "n6c_compare_D3.json").read_text())
+    rows = {r["item"]: r for r in cmp_["rows"]}
+    assert len(rows) == 15 and sum(r["agree"] for r in rows.values()) == 10
+    assert rows["(d) 2^3S dE"]["agree"] and rows["(d) 2^3P dE within the claim's Omega change"]["agree"]
+    assert not rows["(d) 2^3P core"]["agree"]
+    hyp = cmp_["cusp_hypothesis"]["predictions"]
+    assert abs(hyp["2^3S Omega 8 -> 10 change of dE"]["predicted"] + 1.8e-5) < 0.1e-5
+    assert abs(hyp["2^3P Omega 8 -> 10 change of dE"]["predicted"] + 8.5e-5) < 0.2e-5
+    assert abs(hyp["2^3S core term, Omega = 10"]["predicted"] + 1.0068) < 1e-4
