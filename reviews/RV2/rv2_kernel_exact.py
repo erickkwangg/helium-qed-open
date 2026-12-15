@@ -29,7 +29,11 @@ So everything beyond the order-alpha^6 term has exactly the form of RV1's model,
       and the far zone);
   (b) f_c(0) and the constant of the alpha^7 term;
   (c) the same numbers for RV1's kernel f, for comparison.
-Exploratory (DEVIATIONS.md D-008).  Exact arithmetic throughout this file.
+  (d) the coefficient of the first term beyond alpha^7, a half-integer power (exact), with one
+      numerical cross-check of the Mellin continuation (mpmath, 30 digits; the only non-exact step).
+Exploratory (DEVIATIONS.md D-008).  Exact arithmetic throughout this file, except that cross-check.
+
+Run:  python3 reviews/RV2/rv2_kernel_exact.py     (about 3 minutes, nearly all in the cross-check)
 """
 import sympy as sp
 
@@ -154,6 +158,38 @@ w("  In energy the complete series removes, at large distance, exactly the three
 w("  (alpha^2/(Z^2 r^4), -7 alpha^3/(6 pi r^3), Z^2 alpha^4/(3 r^2)) and leaves +(11/(4 pi)) alpha alpha_d/r^5.")
 w("  RV1's kernel removes its own alpha^6 term (Z^2 alpha^4/(4 r^2)) and leaves alpha^3/(2 pi r^3) - (5/(4 pi)) alpha alpha_d/r^5.")
 
+# ---- the first term beyond alpha^7: a half-integer power
+# High-energy tail of the 1s oscillator strength (Bethe-Salpeter closed form, eps = (1 + k^2)/2 hartree):
+kk, tt, ee = sp.symbols("k t e", positive=True)
+dfde = sp.Rational(256, 3) * sp.exp(-4 * sp.atan(kk) / kk) / ((1 + kk**2)**4 * (1 - sp.exp(-2 * sp.pi / kk)))
+Ctail = sp.limit(dfde * ((1 + kk**2) / 2)**sp.Rational(7, 2), kk, sp.oo)
+assert sp.simplify(Ctail - 8 * sp.sqrt(2) / (3 * sp.pi)) == 0
+# W1(t) - 2/t = -(3/2)(1/t) Int df eps^3/(eps + t)  ->  -(3/2) Ctail (1/t) Int_0^inf e^(-1/2)/(e + t) de  at large t
+tail_int = sp.integrate(ee**sp.Rational(-1, 2) / (ee + tt), (ee, 0, sp.oo))
+w3 = sp.simplify(-sp.Rational(3, 2) * Ctail * tail_int / tt * tt**sp.Rational(3, 2))
+assert sp.simplify(w3 + 4 * sp.sqrt(2)) == 0
+# remainder at small s: Int dt (w3 t^(-3/2)) [f_c(s t) - f_c(0)] = sqrt(s) * w3 * (-(pi/2)) * M(1/2)
+Mhalf = sp.simplify(M.subs(z, sp.Rational(1, 2)))
+a_c = sp.simplify(w3 * (-sp.pi / 2) * Mhalf)
+import mpmath as _mp
+_mp.mp.dps = 30
+_xI = lambda xx: _mp.sin(2 * xx) * (1 / xx - 5 / xx**3 + 3 / xx**5) + _mp.cos(2 * xx) * (2 / xx**2 - 6 / xx**4)
+_ser = lambda xx: sum(_mp.mpf(sp.Rational(str(c)).p) / sp.Rational(str(c)).q * xx**(2 * i) for i, c in enumerate(
+    [sp.nsimplify(sp.series(x * I, x, 0, 22).removeO().coeff(x, 2 * i)) for i in range(11)]))
+_num = (_mp.quad(lambda xx: xx**-1.5 * (_ser(xx) - _mp.mpf(22) / 15), [0, 0.25, 0.5])
+        + _mp.quad(lambda xx: xx**-1.5 * (_xI(xx) - _mp.mpf(22) / 15), _mp.linspace(0.5, 40, 80))
+        - (_mp.mpf(22) / 15) * 2 / _mp.sqrt(40)
+        + _mp.quadosc(lambda xx: xx**-1.5 * _mp.sin(2 * xx) * (1 / xx - 5 / xx**3 + 3 / xx**5), [40, _mp.inf], omega=2)
+        + _mp.quadosc(lambda xx: xx**-1.5 * _mp.cos(2 * xx) * (2 / xx**2 - 6 / xx**4), [40, _mp.inf], omega=2))
+assert abs(_num - _mp.mpf(sp.N(Mhalf, 30))) < _mp.mpf(10)**-12, (_num, sp.N(Mhalf, 20))
+w()
+w("The first term beyond alpha^7 is a half-integer power (exact):")
+w(f"  df/d(eps) -> ({Ctail}) eps^(-7/2) at high energy, so W1(t) = 2/t - 4 sqrt(2) t^(-3/2) + ...   [checked: {w3}]")
+w(f"  M(1/2) = {Mhalf} = {sp.N(Mhalf, 15)}   (direct numerical integral of x^(-3/2) [x I(x) - 22/15]: {_mp.nstr(_num, 15)})")
+w(f"  T_c(s) - Phi_7(s) -> a_c sqrt(s),  a_c = 2 sqrt(2) pi M(1/2) = {a_c} = {sp.N(a_c, 12)}")
+w("  (rv2_complete_potential.py finds (T_c - Phi_7)/sqrt(s) = -27.80, -26.31, -23.37 at s = 1e-4, 1e-3, 1e-2, approaching it;")
+w("   RV1's kernel: -27.4, FINDINGS 3.3.)  In energy: (4 Z^5 a_c/(3 pi^2)) alpha^(1/2) rho^(-1/2) alpha^7 m, an order m alpha^7.5 term.")
+
 # series coefficients of x I(x) for the numerical code (part 2)
 ser2 = sp.series(x * I, x, 0, 22).removeO()
 coeffs = [sp.nsimplify(ser2.coeff(x, 2 * k)) for k in range(0, 11)]
@@ -163,6 +199,7 @@ w("Series of x I(x) = Sum c_k x^(2k):  " + ", ".join(str(c) for c in coeffs[:6])
 import json, os
 here = os.path.dirname(os.path.abspath(__file__))
 json.dump({"xI_series_even_coeffs": [str(c) for c in coeffs], "y3": str(sp.N(y3, 30)), "c_complete": str(sp.N(c_complete, 30)),
+           "a_c_half_power": str(sp.N(a_c, 30)), "M_half": str(sp.N(Mhalf, 30)),
            "c_model": str(sp.N(c_model, 30)), "moments": {str(k): str(v) for k, v in mom.items()}},
           open(os.path.join(here, "rv2_kernel_exact.json"), "w"), indent=1)
 open(os.path.join(here, "rv2_kernel_exact_output.txt"), "w").write("\n".join(out) + "\n")

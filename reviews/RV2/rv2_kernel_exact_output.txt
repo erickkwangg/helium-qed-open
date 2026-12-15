@@ -43,4 +43,11 @@ Far-zone series of T_c(s) = Sum_j w_j s^(-j-1) Int x^j f_c(x) dx, with W1(t) = 1
   (alpha^2/(Z^2 r^4), -7 alpha^3/(6 pi r^3), Z^2 alpha^4/(3 r^2)) and leaves +(11/(4 pi)) alpha alpha_d/r^5.
   RV1's kernel removes its own alpha^6 term (Z^2 alpha^4/(4 r^2)) and leaves alpha^3/(2 pi r^3) - (5/(4 pi)) alpha alpha_d/r^5.
 
+The first term beyond alpha^7 is a half-integer power (exact):
+  df/d(eps) -> (8*sqrt(2)/(3*pi)) eps^(-7/2) at high energy, so W1(t) = 2/t - 4 sqrt(2) t^(-3/2) + ...   [checked: -4*sqrt(2)]
+  M(1/2) = -424*sqrt(pi)/231 = -3.25333520685688   (direct numerical integral of x^(-3/2) [x I(x) - 22/15]: -3.25333520685688)
+  T_c(s) - Phi_7(s) -> a_c sqrt(s),  a_c = 2 sqrt(2) pi M(1/2) = -848*sqrt(2)*pi**(3/2)/231 = -28.9083749653
+  (rv2_complete_potential.py finds (T_c - Phi_7)/sqrt(s) = -27.80, -26.31, -23.37 at s = 1e-4, 1e-3, 1e-2, approaching it;
+   RV1's kernel: -27.4, FINDINGS 3.3.)  In energy: (4 Z^5 a_c/(3 pi^2)) alpha^(1/2) rho^(-1/2) alpha^7 m, an order m alpha^7.5 term.
+
 Series of x I(x) = Sum c_k x^(2k):  22/15, -92/105, 172/945, -568/31185, 428/405405, -1208/30405375, ...
