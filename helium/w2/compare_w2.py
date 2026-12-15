@@ -63,6 +63,8 @@ ROWS = [
     # (label, unit, reference key, location part, our file, our key)
     ("ln k0", "", "K19", "row '2', column 'n^3S'", "bethe_log_23S.json", "lnk0"),
     ("E^(5), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^0'", "e5_23S.json", "E5_MHz"),
+    ("E^(4), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^4$' in the 2^3S block, column '(m/M)^0'", "eq_23S.json", "E4_ion_MHz"),
+    ("E_Q", "alpha^6 m", "P06", "row '$E_Q$'", "eq_23S.json", "E_Q"),
     ("E_R1", "alpha^6 m", "P06", "row '$E_{R1}$'", "first_order_23S.json", "E_R1"),
     ("E_R2", "alpha^6 m", "P06", "row '$E_{R2}$'", "first_order_23S.json", "E_R2"),
 ]

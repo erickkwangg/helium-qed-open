@@ -47,6 +47,27 @@ def add_runs(paths):
     RUNS.write_text(json.dumps(data, indent=1) + "\n")
 
 
+def own_hydrogen():
+    """This project's hydrogen-like ln k0(1s): the six-power long ladders if present, else run 1's."""
+    long = HERE / "hydrogen_1s_long.json"
+    return json.loads((long if long.exists() else HERE / "hydrogen_1s.json").read_text())
+
+
+def corrected_runs():
+    """[(run, corrected value as mpf)] for the stored common-ladder runs that have a reference row."""
+    mpmath.mp.dps = 40
+    data = json.loads(RUNS.read_text())
+    ref = {(r["steps"], r["powers"], r["alpha0"]): r
+           for r in json.loads((HERE / "ladder_reference.json").read_text())["rows"]}
+    l_inf = own_hydrogen()["values"]["lnk0_1s"]
+    out = []
+    for r in data.get("product_runs", []):
+        key = (r["steps"], r["amax"] + 1, r["common_ladder"])
+        if r["common_ladder"] is not None and r["product_from"] == 0 and key in ref and r["ratio"] == 2:
+            out.append((r, corrected(r["lnk0"], ref[key], l_inf)[0]))
+    return out
+
+
 def q1_of(omega_s):
     first = json.loads((HERE / "first_order_23S.json").read_text())
     for r in first["runs"]:
@@ -60,7 +81,7 @@ def table():
     data = json.loads(RUNS.read_text())
     ref = {(r["steps"], r["powers"], r["alpha0"]): r
            for r in json.loads((HERE / "ladder_reference.json").read_text())["rows"]}
-    own = json.loads((HERE / "hydrogen_1s.json").read_text())
+    own = own_hydrogen()
     l_inf = own["values"]["lnk0_1s"]
     lines = ["Helium 2^3S Bethe logarithm, product rungs (estimates; convergence data, NOT a result)",
              f"hydrogen value used for the tail correction: ln k0(1s) = {l_inf} (own, u = {own['u']['lnk0_1s']})",

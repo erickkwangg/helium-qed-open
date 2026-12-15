@@ -399,6 +399,74 @@
  "lanczos_label": "Runs with --solver lanczos (lanczos.py), added at the end of run 1: convergence data, NOT a result. Command: python helium/w2/run_bethe_log.py --case helium --steps S --ratio R --omega-s OS --omega-sec SEC --omega-bulk B --prec P --solver lanczos",
  "product_runs": [
   {
+   "lnk0": "4.3610931062863663324",
+   "N": "144.69577096169679936",
+   "D": "33.178785097048903125",
+   "P2": "4.3653416408598287639",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 630,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": 1.9082848994177725e-87,
+    "trace2_rel": 3.496957269627416e-75,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.603486882666526e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 332,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2"
+  },
+  {
+   "lnk0": "4.3637955831293244995",
+   "N": "144.80701682593770102",
+   "D": "33.183730554604723261",
+   "P2": "4.3653416408619574901",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 790,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -1.3271961834626827e-87,
+    "trace2_rel": -5.8624372818371e-76,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.663206047349743e-32,
+    "nodes": [
+     638,
+     1249
+    ]
+   },
+   "steps": 18,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 520,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2"
+  },
+  {
    "lnk0": "4.3637802073142957658",
    "N": "144.80644879040960825",
    "D": "33.183717307231488253",

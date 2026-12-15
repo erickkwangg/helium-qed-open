@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Task R3 (W2), run 2: this project's helium 2^3S Bethe logarithm from the stored product-rung runs
+(bethe_helium_runs.json, 'product_runs') with the hydrogen-like tail correction
+(ladder_reference.py), and its uncertainty.
+
+    python helium/w2/bethe_log_23S.py        # writes helium/w2/bethe_log_23S.json
+
+The rule below was written down before any of the convergence runs it uses had finished
+(NOTES.md section 8), and uses no published helium value:
+- family: common ladder alpha = 2^j / 2 for both spectator exponents (4/5 and 2), five powers of
+  r1 per rung (a <= 4), spectator powers b <= B, r12 powers c <= C, bulk sets Omega_bulk,
+  S state at Omega_S; n rungs;
+- value: the tail-corrected ln k0 of the largest basis of the main line (n = 18, the largest B run,
+  C = 0, Omega_bulk = 4, Omega_S = 8);
+- u (PREREGISTRATION.md section 2, estimate): twice the change at the last step of every
+  direction that was varied, added linearly, plus the u of the hydrogen value used:
+    B:        (n = 18)  B_max against B_max - 1
+    n:        (B = 3)   22 rungs against 18
+    C:        (n = 14, B = 3)  C = 1 against C = 0
+    Omega_bulk: (n = 14, B = 3)  6 against 4
+    Omega_S:  (n = 14, B = 3)  12 against 8
+  A direction with a single step counts with twice its whole effect.
+All numbers are **estimates**.
+"""
+
+import json
+import pathlib
+import sys
+
+import mpmath
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import tail_corrected as tc  # noqa: E402
+
+BASE = {"common_ladder": "1/2", "ratio": 2, "product_from": 0, "amax": 4, "cmax": 0, "omega_bulk": 4, "omega_s": 8}
+
+
+def pick(runs, **want):
+    spec = dict(BASE, **want)
+    hits = [(r, v) for r, v in runs if all(r[k] == x for k, x in spec.items())]
+    if len(hits) != 1:
+        raise LookupError(f"{want}: {len(hits)} runs")
+    return hits[0]
+
+
+def main():
+    mpmath.mp.dps = 40
+    runs = tc.corrected_runs()
+    b_values = sorted(r["bmax"] for r, _ in runs if all(r[k] == x for k, x in dict(BASE, steps=18).items()))
+    b_max = b_values[-1]
+    main_run, value = pick(runs, steps=18, bmax=b_max)
+    steps = {
+        "B": (pick(runs, steps=18, bmax=b_max)[1], pick(runs, steps=18, bmax=b_max - 1)[1],
+              f"n = 18: b <= {b_max} against b <= {b_max - 1}"),
+        "n": (pick(runs, steps=22, bmax=3)[1], pick(runs, steps=18, bmax=3)[1], "b <= 3: 22 rungs against 18"),
+        "C": (pick(runs, steps=14, bmax=3, cmax=1)[1], pick(runs, steps=14, bmax=3)[1], "n = 14, b <= 3: c <= 1 against c = 0"),
+        "Omega_bulk": (pick(runs, steps=14, bmax=3, omega_bulk=6)[1], pick(runs, steps=14, bmax=3)[1],
+                       "n = 14, b <= 3: Omega_bulk 6 against 4"),
+        "Omega_S": (pick(runs, steps=14, bmax=3, omega_s=12)[1], pick(runs, steps=14, bmax=3)[1],
+                    "n = 14, b <= 3: Omega_S 12 against 8"),
+    }
+    own = tc.own_hydrogen()
+    budget = {k: {"change": mpmath.nstr(a - b, 6), "what": what} for k, (a, b, what) in steps.items()}
+    u = sum(2 * abs(a - b) for a, b, _ in steps.values()) + mpmath.mpf(own["u"]["lnk0_1s"])
+    out = {"state": "2^3S",
+           "label": "estimate; tail-corrected pseudostate sum; u = twice the last change in every varied direction, added linearly, plus u of the hydrogen value",
+           "values": {"lnk0": mpmath.nstr(value, 16)}, "u": {"lnk0": mpmath.nstr(u, 3)},
+           "main_run": {k: main_run[k] for k in ("steps", "amax", "bmax", "cmax", "omega_bulk", "omega_s", "n_p", "lnk0")},
+           "hydrogen_lnk0_1s": own["values"]["lnk0_1s"], "u_hydrogen": own["u"]["lnk0_1s"],
+           "changes": budget}
+    (HERE / "bethe_log_23S.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

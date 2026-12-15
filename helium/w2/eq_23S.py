@@ -91,9 +91,14 @@ def main():
     u["orbit_orbit"] += quad
     u["E4"] += abs(slope_e4) * quad
     u["E_Q"] += abs(slope_eq) * quad
+    # the m alpha^4 row as the reference prints it: ionization energy (helium minus He+(1s)) in MHz
+    mhz4 = sp.N(fm.mhz_per_unit(4), 20)
+    e4_ion_mhz = (sp.Float(last["E4"], 17) - fm.dirac_1s_coefficient(4).subs(fm.Z, 2)) * mhz4
+    last["E4_ion_MHz"] = str(sp.N(e4_ion_mhz, 17))
+    u["E4_ion_MHz"] = u["E4"] * mhz4
     result = {"state": "2^3S",
               "label": "estimates; u = twice the change between the two largest bases + quadrature-order change of the orbit-orbit term",
-              "rows": rows, "values": {k: last[k] for k in ("E4", "E_Q", "orbit_orbit")},
+              "rows": rows, "values": {k: last[k] for k in ("E4", "E4_ion_MHz", "E_Q", "orbit_orbit")},
               "u": {k: str(sp.N(v, 3)) for k, v in u.items()},
               "dE_Q_dE4": str(sp.N(sp.diff(fm.eq_first_order(Q, E, e4s, sigma=1, charge=2), e4s), 12))}
     (HERE / "eq_23S.json").write_text(json.dumps(result, indent=1) + "\n")
