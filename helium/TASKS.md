@@ -349,6 +349,23 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   3. **Verdict.** Which explanation the evidence favours, and what N1 must compute for 3³D₁ to settle it (which diagrams matter at 3d distances, the precision needed). Propose changes to N1's 3D part in the report; do not edit N1's entry.
 - Done when: `reviews/RV2/REPORT.md` has the re-derived comparison table with sources, the combined tension, the answers to items 2 and 3 with how each was checked, and proposed changes to N1; a journal entry summarizes it.
 
+### RV3 — The 3D data conflict: which measurement, or which theory term, is off `waived` `review`
+- Status: todo
+- Prerequisites: RV2
+- Notes: added by the owner on 2026-12-15 (DEVIATIONS.md D-009). Run only by `.github/workflows/helium-review.yml` with claude-fable-5-2 at max effort; the task chain skips tasks tagged `review`. Exploratory. A review, not a blind `checker` task. Read `reviews/RV2/REPORT.md` first (sections 0, 1 and 4), except for item 1 below, which is done before opening RV2's section 1.1. Code and outputs in `reviews/RV3/`. Do not edit N1's entry or any other task's results; N1 runs at the same time.
+- Background: RV2 found that the corrected 2024 2³S₁–2³P₀ frequency turns the 3³D₁ test against the lead: 4.4σ through LU16 (2³P₀–3³D₁), 1.7σ through DO97. But the singlet 3¹D₂, reached through HU18 (2¹S₀–3¹D₂), supports the lead (0.9σ) and disagrees with published theory at 4.0σ. The 3¹D₂–3³D₁ interval, which no spin-independent shift can change, is off by +0.142(39) MHz (3.7σ). So either LU16 or HU18 (or both; same laboratory and cell technique) is off by about 0.14 MHz, or the spin-dependent part of the 3D theory (Y20, arXiv:2006.05115) is. RV2 could not read LU16, DO97 or several other originals.
+- Do:
+  1. **Inputs, blind.** Before opening RV2 section 1.1, re-transcribe from the sources every input RV2 used for the 3D comparison (its section 1.1 list of quantities, not its values), then compare with a script. Report any difference.
+  2. **The measurements.** Using every open source you can reach (arXiv versions, precursor papers, theses, conference proceedings, later papers that re-analyse or quote the data, errata), establish for LU16, HU18 and DO97:
+     - the error budgets, especially the pressure and power extrapolations in discharge cells and whether they are in the quoted uncertainty;
+     - whether the "post-selection" bias that made the same group correct its 2017 2³S–2³P frequency by −55 kHz in 2024 (arXiv:2411.09958v1) could affect LU16 or HU18 (same group? same setup, lock scheme or analysis?);
+     - any later re-measurement, re-analysis or comment on these lines, and any other measurement of a helium n = 3–5 D level, or D-level fine-structure or singlet–triplet interval, precise enough to test a shift of 0.05–0.12 MHz (the potential scales roughly as 1/n³).
+     Say which measurement is more likely off, with reasons, and how confident you are.
+  3. **The spin-dependent 3D theory.** Check, with your own code where possible, the part of Y20 that differs between 3¹D₂ and 3³D₁. That includes singlet–triplet mixing of 3¹D₂ with 3³D₂, the spin-dependent mα⁴ and mα⁶ terms, and the uncertainty Y20 assigns. Follow up RV2's unfollowed lead: Morton 2006's interval agrees with the data where Y20's does not, and the difference is Y20's nonradiative mα⁶ term, whose spin dependence has no independent check. Say whether a 0.14 MHz error in the interval's theory is plausible.
+  4. **The anchors.** E_I(2³S₁) and E_I(2¹S₀) differ between determinations by up to 0.07 MHz (RV2 section 1.5). Say which values a careful reader should use and how the 3D tensions change across them.
+  5. **Verdict.** Combine items 2–4 into an assessment of the lead at 3D, with rough probabilities for each resolution and what each one implies for the lead. Also name the single measurement or calculation that would settle it.
+- Done when: `reviews/RV3/REPORT.md` has the blind input comparison, a section per item with sources and how each claim was checked, and the verdict; a journal entry summarizes it.
+
 ### R3 — W2 lower orders, the competence gate `fable`
 - Status: todo
 - Prerequisites: S4, S8
