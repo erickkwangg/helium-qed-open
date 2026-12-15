@@ -247,6 +247,17 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
   the doublet was modelled with the collision rates. It removes the conflict only if little
   or no correction was applied. LU16's total uncertainty is 0.028.
 
+- **A second test, inside LU16's own line list** (`rv3_recoil.py` section 5). In the model
+  the displacement depends on the line, through the fraction of upper-level decays that
+  return to the same lower level: 5/9, 5/12, 1/36 for the three lines to 3³D₁, 3/4 and 1/4
+  for the two to 3³D₂, 1 for the line to 3³D₃ (exact LS algebra). At the precursor's
+  pressure the six dip centres sit 63 to 124 kHz above the true frequencies; without
+  collisions 111 to 856 kHz. Intervals formed from LU16's own lines would be off by
+  8 to 29 kHz at the precursor's pressure and by 27 to 175 kHz without collisions,
+  and two routes to the same interval would disagree. The 2³P intervals are known from other
+  experiments to better than 1 kHz (references 9–11 of the precursor paper; not re-read). If
+  LU16 lists its other ⁴He lines, their differences show whether its dip centres carry a
+  recoil structure, whatever the text says.
 - **Reading.** The conflict (0.142(31)) equals one recoil frequency (0.144) within its error.
   That can be a coincidence. *Judgment*: a chance match within ±31 kHz has a probability of
   about one in ten for an error of unknown size. It is the best single candidate I found, and
@@ -564,9 +575,10 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 
 **The single step that would settle it.**
 
-1. **Free, first:** read LU16 (PRA 94, 062507, paywalled) for three things: whether a recoil
+1. **Free, first:** read LU16 (PRA 94, 062507, paywalled) for four things: whether a recoil
    correction is applied and how large; the pressures used and the pressure coefficient; the
-   error budget. A person with library access can do this in minutes. If no recoil correction
+   error budget; and whether its own lines reproduce the known 2³P intervals on every route
+   (section 2.4). A person with library access can do this in minutes. If no recoil correction
    is applied, resolution R1 is close to certain and the 3D data support a shift of 0.09 MHz.
 2. **The measurement:** the 2³S₁–3³D₁ two-photon line (DO97's line) in a metastable beam or
    trap, without a discharge, to 15 kHz or better, referred to C25. It gives x directly with

@@ -211,10 +211,58 @@ out("   makes the conflict larger.  So the recoil structure is a systematic of 0
 out("   unless the doublet was modelled; it removes the conflict only if little or no correction was applied.")
 out("   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.")
 
+# ---------------------------------------------------------------- 5. a test inside LU16's own line list
+out("")
+out("5. The same model for the other 2 3P_J - 3 3D_J' lines of LU16: the displacement depends on the line")
+out("   The refilling term is proportional to the fraction beta of upper-level decays that return to the same lower level")
+out("   (exact LS algebra).  So the dip centres of different lines are displaced by different amounts, and intervals")
+out("   formed from LU16's own lines would be off by the differences.  The 2 3P intervals are known to about 1 kHz from")
+out("   other experiments, the 3 3D intervals to a few kHz from theory.  This can be checked by anyone who has the paper.")
+
+
+def branching(J, Jp):
+    """Fraction of 3 3D_J decays that go to 2 3P_Jp (LS coupling, exact)."""
+    tot = sum((2 * q + 1) * wigner_6j(2, J, 1, q, 1, 1) ** 2 for q in (0, 1, 2) if abs(J - q) <= 1)
+    return sp.nsimplify((2 * Jp + 1) * wigner_6j(2, J, 1, Jp, 1, 1) ** 2 / tot)
+
+
+def centre_beta(b, gamma_c):
+    ga, gb = 1 / TAU_A, 1 / TAU_B
+    hole, upper = 1 / (ga + gamma_c), 1 / (gb + gamma_c)
+    refill = float(b) * gb / ((gb + gamma_c) * (ga + gamma_c))
+    return delta * (hole - upper) / (hole - refill + upper)
+
+
+LINE_LIST = [(0, 1), (1, 1), (2, 1), (1, 2), (2, 2), (2, 3)]         # (J of 2 3P, J of 3 3D)
+BETA = {ln: branching(ln[1], ln[0]) for ln in LINE_LIST}
+assert BETA[(0, 1)] == branch[0] and BETA[(1, 2)] == sp.Rational(3, 4) and BETA[(2, 3)] == 1
+assert abs(centre_beta(BETA[(0, 1)], 3e7) - centre(3e7)) < 1e-9
+GC = (0.0, 1e7, 3e7, 1e8)
+out("   line 2 3P_J - 3 3D_J'    beta     displacement of the dip centre (kHz) for gamma_c = " + ", ".join(f"{g:.0e}" for g in GC) + " /s")
+LINES5 = {}
+for ln in LINE_LIST:
+    cs = [centre_beta(BETA[ln], g) for g in GC]
+    LINES5[f"2 3P{ln[0]} - 3 3D{ln[1]}"] = {"beta": str(BETA[ln]), "centre_kHz": cs}
+    out(f"        P{ln[0]} - D{ln[1]}           {str(BETA[ln]):>5s}      " + "   ".join(f"{c:+8.1f}" for c in cs))
+out("   errors that follow for intervals built from these lines (kHz, same four values of gamma_c):")
+INTERVALS5 = {}
+for name, la, lb in (("2 3P0 - 2 3P1 from (P0-D1) - (P1-D1)", (0, 1), (1, 1)),
+                     ("2 3P1 - 2 3P2 from (P1-D1) - (P2-D1)", (1, 1), (2, 1)),
+                     ("2 3P1 - 2 3P2 from (P1-D2) - (P2-D2)", (1, 2), (2, 2)),
+                     ("3 3D1 - 3 3D2 from (P1-D1) - (P1-D2)", (1, 1), (1, 2)),
+                     ("3 3D1 - 3 3D2 from (P2-D1) - (P2-D2)", (2, 1), (2, 2))):
+    ds = [centre_beta(BETA[la], g) - centre_beta(BETA[lb], g) for g in GC]
+    INTERVALS5[name] = ds
+    out(f"        {name}:   " + "   ".join(f"{d:+7.1f}" for d in ds))
+out("   The numbers are model estimates.  The pattern is the point: the two routes to the same interval disagree with")
+out("   each other, and the closed line P2 - D3 is displaced most.  If LU16's line list reproduces the known intervals")
+out("   to its 28 kHz on every route, the recoil structure was either handled or is smaller than this model says.")
+
 if __name__ == "__main__":
     (HERE / "rv3_recoil_output.txt").write_text("\n".join(lines) + "\n")
     (HERE / "rv3_recoil.json").write_text(json.dumps({
         "delta_kHz": delta, "delta_scaled_from_H24_kHz": delta_a, "branching_3D1_to_2P0": str(branch[0]),
         "tau_lower_ns": TAU_A * 1e9, "tau_upper_ns": TAU_B * 1e9, "model_centre_kHz_by_gamma_c": MODEL,
         "numerical_centre_kHz_by_gamma_c": NUM,
-        "what_if": CONS}, indent=1))
+        "what_if": CONS, "lines": LINES5, "interval_errors_kHz_by_gamma_c": INTERVALS5,
+        "gamma_c_values": list(GC)}, indent=1))

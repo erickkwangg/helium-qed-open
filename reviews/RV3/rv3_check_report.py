@@ -152,6 +152,17 @@ for key, lab in (("delta already taken off, 3e7", "model at the precursor's pres
     add(f"recoil what-if, {key}", f"{lab}{m(w['b_kHz'], 0)} kHz | {pu(w['interval_th_minus_exp'], u_iv)} | "
         f"{pu(w['x_LU16'], 0.028)} | {pu(w['x_common'], w['u_common'])} | {w['chi2']:.1f} |")
 
+gcv = RC["gamma_c_values"]
+i0, i3 = gcv.index(0.0), gcv.index(3e7)
+c0 = [v["centre_kHz"][i0] for v in RC["lines"].values()]
+c3 = [v["centre_kHz"][i3] for v in RC["lines"].values()]
+e0 = [abs(v[i0]) for v in RC["interval_errors_kHz_by_gamma_c"].values()]
+e3 = [abs(v[i3]) for v in RC["interval_errors_kHz_by_gamma_c"].values()]
+add("recoil, six lines at the precursor's pressure", f"sit {min(c3):.0f} to {max(c3):.0f} kHz above the true frequencies")
+add("recoil, six lines without collisions", f"collisions {min(c0):.0f} to {max(c0):.0f} kHz")
+add("recoil, interval errors", f"{min(e3):.0f} to {max(e3):.0f} kHz at the precursor's pressure and by {min(e0):.0f} to {max(e0):.0f} kHz without collisions")
+add("recoil, branching fractions", "5/9, 5/12, 1/36" if [v["beta"] for v in RC["lines"].values()] == ["5/9", "5/12", "1/36", "3/4", "1/4", "1"] else "<branching changed>")
+
 # ---- HU18 re-fit
 pa, pb, gl = HU["pressure_fit_paper_points"], HU["pressure_fit_my_intercepts"], HU["global"]
 pub0 = HU["published_minus_f0_before_SOD"]

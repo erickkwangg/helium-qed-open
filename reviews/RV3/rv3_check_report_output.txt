@@ -62,6 +62,10 @@ PASS  interval row E_MIX                       +24.967(5)
 PASS  interval small rows                      +0.375 together
 PASS  recoil what-if, delta already taken off, 3e7 model at the precursor's pressure: −58 kHz | +0.200(31) | −0.106(28) | +0.058(12) | 42.9 |
 PASS  recoil what-if, delta already taken off, 0 model without collisions: +65 kHz | +0.076(31) | +0.018(28) | +0.079(12) | 7.6 |
+PASS  recoil, six lines at the precursor's pressure sit 63 to 124 kHz above the true frequencies
+PASS  recoil, six lines without collisions     collisions 111 to 856 kHz
+PASS  recoil, interval errors                  8 to 29 kHz at the precursor's pressure and by 27 to 175 kHz without collisions
+PASS  recoil, branching fractions              5/9, 5/12, 1/36
 PASS  HU18 printed before Doppler              | +15.8(13) | |
 PASS  HU18 last step again                     | +14.1(9.2) | −1.7 |
 PASS  HU18 two steps                           | +14.0(15.7) | −1.8 |
@@ -81,4 +85,4 @@ PASS  HU18 saturation error, upper             with 4.9 kHz
 PASS  HU18 broadening needed                   would need the line to be 15 MHz wider
 PASS  HU18 correction sizes                    lie 0.15–0.34 MHz below
 PASS  HU18 pressure shift sizes                the zero-power values 0.03–0.18 MHz above
-83 of 83 numbers of REPORT.md match the script outputs.
+87 of 87 numbers of REPORT.md match the script outputs.

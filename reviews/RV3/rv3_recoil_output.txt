@@ -45,3 +45,25 @@ RV3 item 2: photon recoil in LU16's one-photon saturation line (kHz unless said 
    makes the conflict larger.  So the recoil structure is a systematic of 0.05 to 0.2 MHz whatever was done,
    unless the doublet was modelled; it removes the conflict only if little or no correction was applied.
    This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.
+
+5. The same model for the other 2 3P_J - 3 3D_J' lines of LU16: the displacement depends on the line
+   The refilling term is proportional to the fraction beta of upper-level decays that return to the same lower level
+   (exact LS algebra).  So the dip centres of different lines are displaced by different amounts, and intervals
+   formed from LU16's own lines would be off by the differences.  The 2 3P intervals are known to about 1 kHz from
+   other experiments, the 3 3D intervals to a few kHz from theory.  This can be checked by anyone who has the paper.
+   line 2 3P_J - 3 3D_J'    beta     displacement of the dip centre (kHz) for gamma_c = 0e+00, 1e+07, 3e+07, 1e+08 /s
+        P0 - D1             5/9        +209.8     +141.7      +85.9      +36.2
+        P1 - D1            5/12        +169.7     +122.2      +78.4      +34.7
+        P2 - D1            1/36        +110.6      +88.3      +62.9      +31.3
+        P1 - D2             3/4        +313.2     +182.4      +99.4      +38.3
+        P2 - D2             1/4        +138.1     +104.9      +70.9      +33.2
+        P2 - D3               1        +856.1     +289.2     +124.4      +41.6
+   errors that follow for intervals built from these lines (kHz, same four values of gamma_c):
+        2 3P0 - 2 3P1 from (P0-D1) - (P1-D1):     +40.0     +19.5      +7.6      +1.4
+        2 3P1 - 2 3P2 from (P1-D1) - (P2-D1):     +59.1     +34.0     +15.5      +3.4
+        2 3P1 - 2 3P2 from (P1-D2) - (P2-D2):    +175.1     +77.5     +28.5      +5.2
+        3 3D1 - 3 3D2 from (P1-D1) - (P1-D2):    -143.5     -60.2     -21.0      -3.6
+        3 3D1 - 3 3D2 from (P2-D1) - (P2-D2):     -27.5     -16.7      -8.0      -1.9
+   The numbers are model estimates.  The pattern is the point: the two routes to the same interval disagree with
+   each other, and the closed line P2 - D3 is displaced most.  If LU16's line list reproduces the known intervals
+   to its 28 kHz on every route, the recoil structure was either handled or is smaller than this model says.
