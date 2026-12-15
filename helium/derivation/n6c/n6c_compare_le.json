@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "claim": "P-065",
+   "item": "(a) (8/3)(5/4 - 2 ln 2) = 8 x D3(2s vs 1s), exact",
+   "claim_value": -0.363451629653,
+   "checker_value": -0.36345162965304123,
+   "tol": 5e-13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-065",
+   "item": "(c) the same from the exact spectra (claim: extrapolated)",
+   "claim_value": -0.363451629652,
+   "checker_value": -0.3634516296530415,
+   "tol": 1.2000000000000001e-12,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-065",
+   "item": "(c) partial sum of [8 f(2s) - f(1s)] w^3 to w = 1e3",
+   "claim_value": -0.3318,
+   "checker_value": -0.33183908233260173,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-065",
+   "item": "(c) partial sum of [8 f(2s) - f(1s)] w^3 to w = 1e7",
+   "claim_value": -0.3631,
+   "checker_value": -0.3631196404003002,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-065",
+   "item": "(c) 'each sum alone' at w = 1e7 (7552): 1s",
+   "claim_value": 7552,
+   "checker_value": 7552.028141878979,
+   "tol": 0.5,
+   "agree": true,
+   "note": "(reading: the 1s sum to w = 1e7)"
+  },
+  {
+   "claim": "P-065",
+   "item": "(c) 'each sum alone' at w = 1e7 (7552): 8 x 2s",
+   "claim_value": 7552,
+   "checker_value": 7551.665022238579,
+   "tol": 0.5,
+   "agree": true,
+   "note": ""
+  }
+ ],
+ "partial_sums": {
+  "1000": [
+   59.794783764558694,
+   60.1266228468913
+  ],
+  "10000000": [
+   7551.665022238579,
+   7552.028141878979
+  ]
+ }
+}

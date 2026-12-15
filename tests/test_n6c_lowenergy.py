@@ -33,3 +33,9 @@ def test_committed_spectral_value():
     res = json.loads((D / "n6c_lowenergy_test.json").read_text())
     assert abs(res["D3_spectra"] - (5 / 12 - 2 / 3 * 0.6931471805599453)) < 1e-14
     assert abs(res["D3_diff"]) < 1e-14
+
+
+def test_committed_comparison_with_p065():
+    cmp_ = json.loads((D / "n6c_compare_le.json").read_text())
+    assert len(cmp_["rows"]) == 6 and all(r["agree"] for r in cmp_["rows"])
+    assert abs(cmp_["partial_sums"]["10000000"][1] - 7552.03) < 0.01

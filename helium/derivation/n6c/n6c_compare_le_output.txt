@@ -1,0 +1,8 @@
+N6c run 2: comparison of the hydrogenic low-excitation test with claim P-065
+  P-065 (a) (8/3)(5/4 - 2 ln 2) = 8 x D3(2s vs 1s), exact            claim -0.363451629653  checker -0.363451629653  |diff| 4.1e-14  tol 5.0e-13  AGREE 
+  P-065 (c) the same from the exact spectra (claim: extrapolated)    claim -0.363451629652  checker -0.363451629653  |diff| 1.0e-12  tol 1.2e-12  AGREE 
+  P-065 (c) partial sum of [8 f(2s) - f(1s)] w^3 to w = 1e3          claim -0.3318  checker -0.3318390823326  |diff| 3.9e-05  tol 5.0e-05  AGREE 
+  P-065 (c) partial sum of [8 f(2s) - f(1s)] w^3 to w = 1e7          claim -0.3631  checker -0.3631196404003  |diff| 2.0e-05  tol 5.0e-05  AGREE 
+  P-065 (c) 'each sum alone' at w = 1e7 (7552): 1s                   claim +7552  checker +7552.028141879  |diff| 2.8e-02  tol 5.0e-01  AGREE (reading: the 1s sum to w = 1e7)
+  P-065 (c) 'each sum alone' at w = 1e7 (7552): 8 x 2s               claim +7552  checker +7551.665022239  |diff| 3.3e-01  tol 5.0e-01  AGREE 
+Summary: 6 of 6 rows agree.
