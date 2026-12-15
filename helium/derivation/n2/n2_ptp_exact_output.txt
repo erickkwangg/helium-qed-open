@@ -1,0 +1,6 @@
+N2 run 6: exact values of run 5's radial integrals for <p1 T p1>_0 (2^3S). Exploratory (D-007). Exact (SymPy).
+F1 = log(16*sqrt(3)/243) + 176/81 = 0.00167292940612713256316442585418
+Q18_0 (H2, c1_parts.leading_values) = log(16*sqrt(3)/243) + 176/81 = 0.00167292940612713256316442585418
+F1 - Q18_0 = 0
+F2 = -1/486;  F2 + 1/486 = 0
+So <p1 T p1>_0 = F1 + F2 = Q18_0 - 1/486 exactly (given run 5's reduction): True

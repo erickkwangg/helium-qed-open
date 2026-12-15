@@ -184,7 +184,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     1. E_L2's one-body current at first order (fixed-k method, or rewrite p² = 2(h + Z/r));
     2. E_L1's one-body terms at first order (RBL22 eq:r:1–r:6);
     3. T_N with u, and the comparison. 2³P is still open.
-- Run 6 (exploratory, D-007). NOTES.md section 8; code `n2_l2a_cross.py` (estimate; the target D exact SymPy); tests `tests/test_n2_l2a_cross.py` (5).
+- Run 6 (exploratory, D-007). NOTES.md section 8; code `n2_l2a_cross.py` (estimate; the target D exact SymPy) and `n2_ptp_exact.py` (exact); tests `tests/test_n2_l2a_cross.py` (5) and `tests/test_n2_ptp_exact.py` (2).
   - **E_L2's one-body-current cross term at first order in the e–e interaction, 2³S: E_L2,1b,cross = +0.001 317 2 (u 1.3 × 10⁻⁵, estimate)**, in units of mα²(Zα)⁵, RBL22's β_L convention.
     - Definition: RBL22 eq:13 with eq:10 (re-read from the arXiv source this run). In total, k P_1b,cross = −2k⟨p₁ⁱp₁²Gp₂ⁱ⟩. Run 5's plan wrote "−2⟨…⟩ + (1↔2)", which double counts; only the wording was wrong.
     - Same three first-order parts as run 5's M term, with the source p p²|s⟩ = −iφ′x̂Y₀₀ (φ = p²R ~ 1/r² at the nucleus: not square-integrable, but finite against the basis). Weights two ways: direct overlaps, and the Galerkin identity 2(e_n⟨χ_n|R′⟩ + ⟨χ_n|R′/r⟩). They agree to 10⁻³⁵.
@@ -195,6 +195,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - No ln k/k term: an added C ln k fits worse, and its C shrinks as the window moves up (3.4, 2.3, 1.1 × 10⁻⁵).
     - Run 5's fixed-k method (D = target, fitted tail) agrees with the direct sums within 3 × 10⁻⁷ with the better tail form. u is set by the poorer tail form.
   - **T_N = 0.2217 + 0.2893 + 0.0011 + 0.0292 + 0.0013 = 0.5426 + (the rest)**, u 0.0013 for the computed part. That is 0.003 above RV1's model window (0.50–0.54; its upper end, the model with the whole three-body logarithm, is 0.5366(2)) and 0.21 above the polynomial window (0.31–0.33). The rest is E_L1's one-body Breit terms at first order. Their log constant is 0 at Z⁵ (NOTES.md 8.5). T_N is not decided until that piece is computed.
+  - Also (item 3 of run 5's plan): run 5's ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486 is now exact. Its two radial integrals equal Q₁₈,₀ = 176/81 + ln(16√3/243) and −1/486 in exact arithmetic (`n2_ptp_exact.py`, 2 tests; NOTES.md 8.7).
   - **Next run, in order** (NOTES.md section 8.6):
     1. E_L1's one-body terms (−p⁴/8, (πZ/2)δ³) at first order, the last missing piece: second order in H_B and 1/r₁₂ together; A = −4⟨H_B G′ p₁·p₂⟩, D = 0; RBL22's regularised operators (eq:r:1–r:6);
     2. T_N with u, the comparison and the journal statement. 2³P is still open.

@@ -318,7 +318,7 @@ Item 1 of section 6.5: E_L3's cross part at first order in 1/Z, for 2³S.
 - **The 1/k constant D, against an independent target.** D_cross at Z⁵ = (3/4)(T₂ + T₄ + T₅ + T₆ + T₇) of YPP18 (eq:C12):
   - run 3's Z part (T₂, T₄): −0.060 373;
   - plus the e–e part (T₅–T₇, printed by YPP18 and read here, not re-derived): −(7/15)Q6T + (1/4)⟨PTP⟩ + ⟨pTp⟩ = −(7/15)Q6T₀ + ½⟨p₁Tp₁ + p₂Tp₂⟩₀, with T = δⁱʲ/r³ − 3rⁱrʲ/r⁵ (principal value);
-  - ⟨p₁Tp₁⟩₀ by a 2D quadrature (script, 30 digits) = Q₁₈,₀ − 1/486 = −0.000 385. The two pieces match Q₁₈,₀ and −1/486 to 10⁻³³, so they are probably exact identities (not proved);
+  - ⟨p₁Tp₁⟩₀ by a 2D quadrature (script, 30 digits) = Q₁₈,₀ − 1/486 = −0.000 385. The two pieces match Q₁₈,₀ and −1/486 to 10⁻³³ (proved exactly in run 6, section 8.7);
   - **target D = −0.063 638.**
   - Fits of k R(k) with D free (form D + E/√k + E₂/k) give −0.0626, −0.0629 and −0.0632 as the fit window moves up (2⁴–2⁹, 2⁵–2⁹, 2⁶–2¹⁰). They approach the target from above, within 1%.
 - **No ln k/k term.** A fit with an added C ln k term has larger residuals, and its C (−0.0021, −0.0017, −0.0011 over the same windows) shrinks towards 0 as the window moves up. So the data support run 4's judgment (NOTES 6.5) that the cross parts carry no C ln k/k term, for this piece.
@@ -440,7 +440,14 @@ Item 1 of section 7.6: the cross term of E_L2's one-body current at first order 
      - The E_V and first-order ⟨B⟩ shifts multiply terms with no flip, so they vanish.
    - **A pitfall for the basis.** The p-channel basis of runs 1–6 uses e^(−ζr) functions, which do not vanish at r = 0, so that R′ is in the span. On those functions ⟨χ|p⁴|χ⟩ diverges (p²χ ~ 1/r²). So b = −p⁴/8 must not be applied to p-channel pseudo-states directly. Either use the regularised form, or a regular p basis (r e^(−ζr)) for the states that b acts on. The true intermediate state G₀(k)p₂ψ₀ is regular (it goes as r at the origin), so the quantity itself is finite.
 2. **Then T_N with u,** the comparison with 0.50–0.54 and 0.31–0.33, and the journal statement. 2³P is still open.
-3. Optional: prove ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486 (section 7.2).
+3. Done in this run: the identity ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486 of section 7.2 (section 8.7).
+
+### 8.7 Run 5's ⟨p₁Tp₁⟩₀ identity, now exact ([n2_ptp_exact.py](n2_ptp_exact.py) → [output](n2_ptp_exact_output.txt))
+
+Item 3 of section 7.6. Run 5 reduced ⟨p₁Tp₁⟩₀ to two radial integrals F1 + F2 and found F1 = Q₁₈,₀ and F2 = −1/486 to 10⁻³³ by quadrature.
+- This run evaluates both in exact arithmetic (SymPy): F2 directly, and F1 with the order of integration swapped (elementary inner integral; regulated Γ sums for the outer one, as for D in section 8.2).
+- **F1 = 176/81 + ln(16√3/243) = Q₁₈,₀ exactly** (H2's exact leading value), and **F2 = −1/486 exactly**.
+- So run 5's e–e part of the target D, −(7/15)Q6T₀ + Q₁₈,₀ − 1/486, is exact, given run 5's reduction (by parts and the angular average, derived in its docstring) and YPP18's printed T₅–T₇ (read, not re-derived).
 
 ## 9. Files
 
@@ -461,3 +468,5 @@ Item 1 of section 7.6: the cross term of E_L2's one-body current at first order 
 | tests/test_n2_l3first_cross.py | Run 5: the angular algebra, the SymPy derivation of the F target, the pole formulas against brute force (including the equal-pole limit), the exact F and the α⁵ analogue in a small basis, the e–e part of the target D, the committed result (6 tests, about 1 minute) |
 | [n2_l2a_cross.py](n2_l2a_cross.py), [n2_l2a_cross_output.txt](n2_l2a_cross_output.txt) | Run 6, section 8: E_L2's one-body-current cross term at first order, by pseudo-state sums (method I) and at fixed k (method II); the singular source two ways; the exact target D; tail fits (five bases, about 11 minutes on a loaded 4-core runner; `--quick` runs two) |
 | tests/test_n2_l2a_cross.py | Run 6: the source and a₁, the exact D target, the pole formulas against brute force (zero and equal poles), a small basis (Galerkin weights, degenerate 2p, A, D, the α⁵ analogue), the committed result (5 tests, about 40 s) |
+| [n2_ptp_exact.py](n2_ptp_exact.py), [n2_ptp_exact_output.txt](n2_ptp_exact_output.txt) | Run 6, section 8.7: run 5's radial integrals for ⟨p₁Tp₁⟩₀ in exact arithmetic (about 30 s) |
+| tests/test_n2_ptp_exact.py | Run 6: F1 = Q₁₈,₀ and F2 = −1/486 exactly; the committed output (2 tests, about 25 s) |
