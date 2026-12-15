@@ -6,7 +6,7 @@ that need only <delta^3(r1)> and <1/r12^3> (infinite nuclear mass).
 
 For each basis size: Q1 = <4 pi delta^3(r1)> (exact reduction, arb; helium/wavefunctions/states.py)
 and Q9 = <1/r12^3> (double-precision quadrature, helium/wavefunctions/quadrature.py). Then, with
-formulas.py (D = Q1/(2 pi)):
+w2_formulas.py (D = Q1/(2 pi)):
   E5 = c_const - c_log * ln k0     (m alpha^5; ln k0 is computed separately, run_bethe_log.py)
   E_R1, E_R2                       (m alpha^6 radiative terms)
 each as the contribution to the ionization energy (helium minus He+(1s)), like the reference.
@@ -25,7 +25,7 @@ import sympy as sp
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[0] / "wavefunctions"))
-import formulas as fm  # noqa: E402
+import w2_formulas as fm  # noqa: E402
 from quadrature import expectation_values  # noqa: E402
 from states import solve_state  # noqa: E402
 

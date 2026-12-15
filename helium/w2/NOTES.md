@@ -15,7 +15,7 @@ arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
 | K19 | 1905.08248v2 (`Bethe_log.tex`) | dd178915…72fdb6fb | Table 1 (line 265): ln k₀(2³S) = 4.364 036 820 476(1) |
 | PYP21 | 2103.01037v2 (`hea7lamb_v2.tex`) | baae273a…ca81488d | Table 6 caption (lines 864 to 865): R∞c = 3.289 841 960 250 8(64) × 10¹⁵ Hz, 1/α = 137.035 999 206(11), used for MHz |
 
-The formulas are code in `formulas.py` (SymPy). For a triplet state ⟨δ³(r₁₂)⟩ = 0, so with D = ⟨δ³(r₁) + δ³(r₂)⟩ = Q₁/(2π):
+The formulas are code in `w2_formulas.py` (SymPy). For a triplet state ⟨δ³(r₁₂)⟩ = 0, so with D = ⟨δ³(r₁) + δ³(r₂)⟩ = Q₁/(2π):
 
 - ℰ⁽⁵⁾ = (4Z/3)(19/30 + ln α⁻² − ln k₀) D − (7/6π)⟨1/r₁₂³⟩ (the Araki–Sucher counterterm is ∝ δ³(r₁₂) and drops out);
 - E_R1 = Z²(427/96 − 2 ln 2) π D; E_R2 = Z(−9ζ(3)/(4π²) − 2179/(648π²) + (3/2) ln 2 − 10/27) π D;
@@ -34,7 +34,7 @@ The formulas are code in `formulas.py` (SymPy). For a triplet state ⟨δ³(r₁
 | E_Q (α⁶m) | 13.052 109 | not started | open (step 3 below) |
 | E′_A | −17.189 809(10) | not started | open (step 4) |
 | E_B, E_C, E_D | −0.018 722, −0.001 108, −0.003 848 | not started | open (step 5) |
-| −E_Dirac(He⁺) | 4 | 4 (exact, `formulas.dirac_1s_coefficient`) | exact |
+| −E_Dirac(He⁺) | 4 | 4 (exact, `w2_formulas.dirac_1s_coefficient`) | exact |
 | mα⁶ total (α⁶m; MHz) | 3.496 351(10); 65.235 | — | open |
 | mα⁴, (m/M)⁰ (MHz) | −57 629.312 | not started (it is ⟨H′_A⟩, a by-product of step 4) | open |
 | recoil rows (m/M)¹ | −0.800, −0.030 MHz | not started | open (step 6) |
@@ -57,7 +57,7 @@ Values at Ω = 14, u = twice the change from Ω = 12: Q₁ = 16.592 071 316(13 �
 - ℰ⁽⁵⁾(He) = 73.741 100 799(57 × 10⁻⁹) − 7.041 893 776(5) × ln k₀; ℰ⁽⁵⁾(He⁺) = 71.123 640 738 − 6.790 610 905 × (ln k₀(1s) + ln 4).
 - E_R1 = 3.625 397 494(79 × 10⁻⁹), E_R2 = 0.032 330 747 5(7), both helium minus He⁺.
 - Comparison (`compare_w2_output.txt`): E_R1 − P06 = +4.9 × 10⁻⁷ against U = 5.8 × 10⁻⁷: agree. E_R2 − P06 = −2.5 × 10⁻⁷ against U = 5.0 × 10⁻⁷: agree. Both round to the printed digits.
-- Disclosure: before `first_order_23S.json` was committed (24b35bf), a one-line sanity call of `formulas.py` with H3's stored Q₁ had already printed 3.625 397 49 and 0.032 330 75. The comparison script itself ran after the commit.
+- Disclosure: before `first_order_23S.json` was committed (24b35bf), a one-line sanity call of `w2_formulas.py` with H3's stored Q₁ had already printed 3.625 397 49 and 0.032 330 75. The comparison script itself ran after the commit.
 
 ## 4. Formula check of the mα⁵ assembly (not the gate comparison)
 
@@ -107,7 +107,7 @@ Run times on the Actions machine (4 cores, several jobs at once): 107 s at N_P =
 
 1. **Bethe logarithm, production.** (a) Replace the general QR by a symmetric tridiagonalization done with flint matrix products (Lanczos with full reorthogonalization in the S inner product, or Householder), then nodes and weights from the tridiagonal matrix; the present QR costs 5 min at N = 470 and grows as N³, and the target basis has N of 1500 to 3000. Keep any single computation under 30 minutes; if the full basis cannot meet that, write the `needs-spark` task. (b) Basis: ratio 2 with at least five powers of r₁ per rung (a ≤ 4), or ratio 3 with seven; Ω_sec ≥ 3 for the spectator (the extra r₁ powers can be added with b = c = 0 to keep the rungs small), ladder from ≤ Z/2 to α_top ≥ 10⁹, Ω_bulk ≥ 6, S state at Ω ≥ 12. (c) Diagnostics on every run: D against Z·Q₁ = 33.184 142 6 (must agree to better than the target accuracy), ⟨P²⟩ against 2⟨T⟩·2 + 2⟨p⃗₁·p⃗₂⟩, the two sum-rule checks, and the same ladder run on hydrogen-like Z = 2. (d) Convergence table in rungs, Ω_sec, Ω_bulk, Ω_S; u from it. Target u(ln k₀) ≤ 5 × 10⁻⁸ (0.001 MHz). (e) Only then run `assemble_e5.py` and `compare_w2.py` for the ln k₀ and mα⁵ rows: write `bethe_log_23S.json` with keys `values.lnk0`, `u.lnk0`, commit it, then compare.
 2. **Alternative if 1 stalls:** Schwartz's integral over the photon energy k with the response computed by linear solves in a k-dependent basis, and the known large-k expansion for the tail.
-3. **E_Q.** P06 eq. (8) with σ⃗₁·σ⃗₂ = 1 and δ³(r₁₂) terms dropped is a linear combination of Q₁, Q₃, Q₄, Q₆T, Q₇ to Q₉, Q₁₁ to Q₃₀ (PYP21 Table 4 numbering), plus −ℰ³/2 and the terms with ℰ and ℰ⁽⁴⁾. Encode the coefficients in `formulas.py` from the equation (SymPy, with the (1 ↔ 2) terms written out), evaluate with the operator code of `helium/checks/h5/table4_ops.py` and `helium/wavefunctions/quadrature.py`, with convergence in Ω.
+3. **E_Q.** P06 eq. (8) with σ⃗₁·σ⃗₂ = 1 and δ³(r₁₂) terms dropped is a linear combination of Q₁, Q₃, Q₄, Q₆T, Q₇ to Q₉, Q₁₁ to Q₃₀ (PYP21 Table 4 numbering), plus −ℰ³/2 and the terms with ℰ and ℰ⁽⁴⁾. Encode the coefficients in `w2_formulas.py` from the equation (SymPy, with the (1 ↔ 2) terms written out), evaluate with the operator code of `helium/checks/h5/table4_ops.py` and `helium/wavefunctions/quadrature.py`, with convergence in Ω.
 4. **E′_A = ⟨H′_A (ℰ − H)⁻¹′ H′_A⟩** with H′_A of P06 eq. (11) (PYP21's H_R): `helium/checks/h5/second_order.py` already builds b_n = ⟨Φ_n|H_R ψ⟩ and solves for the perturbed function; E′_A is cᵀb/s. Its ⟨H_R⟩ is ℰ⁽⁴⁾, the mα⁴ row. Expect slow convergence (the perturbed function has logarithmic behaviour at the nucleus); add sectors with large exponents and watch the convergence table. Reference precision is 10⁻⁵.
 5. **E_B, E_C, E_D:** second order with ³Pᵉ, ¹Pᵉ and ³Dᵉ intermediate states (P06 equation before Table II: weights 2/3, 1/3, 1/3). New angular bases are needed: (r⃗₁ × r⃗₂) φ and the traceless tensors of r⃗₁, r⃗₂; matrix elements by the same SymPy route as `pstate.py`. Sizes are 10⁻² to 10⁻³, so modest relative accuracy suffices.
 6. **Recoil rows** as the reference includes them (PPY17 eqs. for δ_M H⁽⁵⁾; PYP16 for α⁶m²/M), after the infinite-mass rows.

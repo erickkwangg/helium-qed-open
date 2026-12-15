@@ -7,7 +7,7 @@ With first_order_23S.json (E5 = c_const - c_log ln k0 for helium and for He+(1s)
 project's hydrogen-like ln k0(1s) (hydrogen_1s.json; He+ has ln k0(1s) + ln 4):
 
     E5_ion = [c_const - c_log ln k0(He)] - [c_const_ion - c_log_ion (ln k0(1s) + ln 4)],
-    in MHz: times 2 R_inf c alpha^3 (formulas.mhz_per_unit(5)).
+    in MHz: times 2 R_inf c alpha^3 (w2_formulas.mhz_per_unit(5)).
 
 Two outputs:
 1. A formula check, labelled as such: the same assembly with the *published* helium ln k0
@@ -27,7 +27,7 @@ import sympy as sp
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import compare_w2 as cw  # noqa: E402
-import formulas as fm  # noqa: E402
+import w2_formulas as fm  # noqa: E402
 
 getcontext().prec = 40
 

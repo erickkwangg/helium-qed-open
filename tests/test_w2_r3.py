@@ -1,4 +1,4 @@
-"""Tests for task R3 (W2), run 1: the published formulas as code (helium/w2/formulas.py), the
+"""Tests for task R3 (W2), run 1: the published formulas as code (helium/w2/w2_formulas.py), the
 pseudostate Bethe logarithm (bethe_log.py, hydrogen_bethe.py, run_bethe_log.py), the first-order
 pieces (first_order.py) and the comparison rule (compare_w2.py). All physics numbers are estimates.
 """
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "helium" / "wavefunctions"))
 import bethe_log as bl  # noqa: E402
 import compare_w2 as cw  # noqa: E402
 import first_order as fo  # noqa: E402
-import formulas as fm  # noqa: E402
+import w2_formulas as fm  # noqa: E402
 import hydrogen_bethe as hb  # noqa: E402
 import run_bethe_log as rb  # noqa: E402
 
