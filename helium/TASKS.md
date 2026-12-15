@@ -477,7 +477,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - **Step 3, the two-electron D₃ (done):**
     - The photon couples at the core's end to the core electron's own dipole r_a. SymPy: [H,[H,x_a]] = ∂V/∂x_a for the two-electron H. So Σf^(a)w³ = (2/3)⟨|∇_aV|²⟩, including the e–e force. The total dipole would cancel that force; it is reported for comparison. The choice is a judgment.
     - The r-space subtraction gives the hydrogenic (1/3)(5/4 − 2 ln 2) exactly (SymPy), as run 2's two spectra did.
-    - The variational cusp error (≤ 8 × 10⁻⁶) leaves a log divergence; it is removed.
+    - The variational cusp error (up to 8.4 × 10⁻⁶) leaves a log divergence; it is removed.
     - **ΔE = −(2/3)αD₃ = +0.003 387 (2³S) and −0.001 630 (2³P) α⁷m** (estimates, Ω = 10; Ω 8 → 10 changes 2 × 10⁻⁶ and 10⁻⁵; NQ 12 → 16 ≤ 3 × 10⁻⁸ in D₃). With the total dipole: +0.003 416 and −0.001 294.
   - **PYP21 Table 4 read by the checker** (arXiv:2103.01037v2, hea7lamb_v2.tex): Q1, Q8, Q9, Q10, Q11, Q19, Q20, Q23. 16 of 16 agree with the project's transcription, and 16 of 16 with my computed values.
   - **Comparison with P-065(b), (d): 10 of 15 rows agree.** That includes the formula and every 2³S value.

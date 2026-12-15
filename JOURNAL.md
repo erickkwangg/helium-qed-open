@@ -1221,7 +1221,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Not blind, again.** To read the last journal entries I printed a range that held N6's own entries, which the task forbids; they quote N6's D₃ values to one digit. So this run is independent code but not blind.
   - **Which sum rule (exact).** The photon couples to the core electron's own dipole. SymPy confirms the identity behind the sum rule for the two-electron atom. The resulting sum includes the force between the electrons; the total dipole would cancel it. Which dipole applies is my judgment.
   - **The method checks out (exact).** My way of cancelling the infinities gives the hydrogen test value (1/3)(5/4 − 2 ln 2), as run 2's spectra did.
-  - **D₃:** +0.003 387 α⁷m (2³S) and −0.001 630 (2³P), stable to 10⁻⁵.
+  - **The correction it gives** (−(2/3)α × D₃): +0.003 387 α⁷m (2³S) and −0.001 630 (2³P), stable to 10⁻⁵.
   - **PYP21 Table 4:** all 16 numbers I read match the project's earlier transcription and my own computed values.
   - **Against P-065: 10 of 15 items agree, including every 2³S number.**
     - For 2³P, one intermediate term differs by 1.5%, and the final value by 3 × 10⁻⁵ α⁷m (−0.001 630 against −0.001 60).
