@@ -59,9 +59,16 @@ Source: J. F. Babb, arXiv:1007.1440v1, LaTeX label `ION-ALL`: V(r) = (e²/π)ƛ_
   - My cuts are exact (Gauss–Legendre on each side of each cut, pieces summing to the total to 10⁻¹³), so I trust my shares to many digits. Every total agrees; only partial sums at energy cuts differ. A guess, not checked (I may not read N6's code): the size, 0.09 points at 2 Z², is what a cut placed about 0.025 off in ln k would give, for example a half-step binning offset on a grid with step 0.05.
   - Effect on the result: none. The shares are descriptive. The 2.8% enters P-059(f) only as the size of a budget entry, and 2.89% does not change that entry.
 
+## 5b. Step 2 started (`n6c_quadrupole_kernel.py`; written after reading the claims)
+
+- The outer electron acts as a fluctuating dipole; the core's quadrupole couples to the symmetric part S_ijk of the gradient of the dipole propagator at imaginary frequency. On the z axis, R⁸Σ S_ijk² = e^{−2u}(u⁶ + 6u⁵ + 27u⁴ + 84u³ + 162u² + 180u + 90), exactly P-059(a)'s polynomial (SymPy, from my own G_jk).
+- The static (Coulomb) value is 90. With b_Q = e^{−2u}P_Q(u) − 90, ∫₀^∞ b_Q u⁻² du = −273/4 (exact), so the far zone is (91/(16π))αα_q/R⁷ if the prefactor is P-059(a)'s −1/(12πR⁸). The small-u series is −18u² + 3u⁴ − u⁶ + (18/35)u⁷.
+- The antisymmetric (curl) part of the gradient, u⁴(1 + u)²e^{−2u}, belongs to the magnetic dipole and is left out, as in P-059(a).
+- Not done: the prefactor (the quadrupole coupling convention, or a class-by-class derivation; P-059(a) says it has none either), my own 1s quadrupole response, the expansion coefficients, the remainder and the 2³S and 2³P averages.
+
 ## 6. Open (for the next run)
 
-1. **Step 2, quadrupole**: derive the quadrupole Casimir–Polder form myself (the field of a quadrupole at imaginary frequency; Coulomb part removed) with my own 1s quadrupole response. Then its static limit, far zone, first remainder term and the 2³S, 2³P averages with the contact weight.
+1. **Step 2, quadrupole**: the kernel is done (section 5b). Still needed: fix the prefactor from the coupling convention (static limit −α_q/(2R⁶)); build my own 1s quadrupole response (1s → d oscillator strengths, discrete and continuum, or a Sturmian solution; S_Q sum rules as checks); then the expansion, the first remainder term and the 2³S, 2³P averages with the contact weight.
 2. **Step 3, D₃**: derive Σ f w³ = (2/3)⟨|∇₁V|²⟩ in code. Set up the regularized difference (true atom minus contact-weighted model) for 2³S and 2³P from the wave functions. Test it on a hydrogenic 2s orbital against 1s: the exact sum over both spectra, against the closed form. The 2s oscillator strengths are needed; my 1s code is the template.
 3. **Step 4, α⁶ by distance**: transcribe labels `52`, `57`, `69` of arXiv:physics/0411168v1 myself. Write my own quadrature of the operators by the distance R of the farther electron, with ratios to N1's model at R = 1, 2, 4, 10. Reproduce Q9, Q19, Q20, Q23 (PYP21 Table 4, arXiv:2103.01037v2).
 4. The lead (or the owner) may want to find why the splits by energy differ (section 5); the checker cannot read N6's code.

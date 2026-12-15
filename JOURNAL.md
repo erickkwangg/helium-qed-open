@@ -1162,3 +1162,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - My new test file `tests/test_n6c_kernel.py` (6 tests, 4 s) passes.
 - Next: N6c run 2: step 2 (the quadrupole term, derived myself), step 3 (the low-excitation correction D₃, with its sum rule derived in code and the 2s-against-1s test), step 4 (my own transcription of labels `52`, `57`, `69` of arXiv:physics/0411168v1 and my own quadrature by distance; Q9, Q19, Q20, Q23). Then the claims' "Checked by" column; P-058 and P-066 stay `derived` until all is checked. Details in `helium/derivation/n6c/NOTES.md` section 6. N2b and R3 also remain; the setup phase is not complete.
 - Status: in progress
+
+## 2026-12-15 17:25 UTC — N6c Blind check of the overlap-region results for the retardation energy (run 1, addendum)
+- Did: with time left after the entry above, I started step 2 (the quadrupole term). I derived its distance kernel myself in SymPy (`n6c_quadrupole_kernel.py`, test added). This was after reading the claims, so it is an independent check but not blind.
+- Found (exact):
+  - The kernel equals the one N6 used (P-059(a)) term by term. Its far-zone integral is −273/4, as P-059 states, which gives N6's far-zone coefficient 91/(16π).
+  - The overall prefactor, the core's quadrupole response and the averages for 2³S and 2³P are not done yet. So P-059's numbers are not checked.
+- Tests: `tests/test_n6c_kernel.py` (now 7 tests) passes. The fast set was run once for this run (entry above).
+- Next: as in the entry above. Step 2 continues from `helium/derivation/n6c/NOTES.md` sections 5b and 6.
+- Status: in progress

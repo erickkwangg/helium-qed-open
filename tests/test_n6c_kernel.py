@@ -99,3 +99,12 @@ def test_committed_class_ct_and_comparison():
     assert all("share" in it or "half is reached" in it or "below" in it for it in differ)
     spl = ct["results"]["split"]
     assert abs(spl["2^3S"]["below"]["10"] + 0.0179115) < 2e-7 and abs(spl["2^3P"]["below"]["10"] + 0.0169314) < 2e-7
+
+
+def test_quadrupole_kernel_committed():
+    q = json.loads((D / "n6c_quadrupole_kernel.json").read_text())
+    u = sp.Symbol("u", positive=True)
+    poly = sp.sympify(q["poly"]).subs(sp.Symbol("u"), u)
+    assert sp.expand(poly - (u**6 + 6 * u**5 + 27 * u**4 + 84 * u**3 + 162 * u**2 + 180 * u + 90)) == 0
+    assert q["ratio_to_P059_poly"] == "1"
+    assert q["far_integral"] == "-273/4"

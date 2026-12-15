@@ -435,13 +435,14 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - CT per excitation: (π/2)/x⁴ − (2/3)/x³ + (π/8)/x² + (2/15)[ln x + γ − 23/15]/x − π/48; far zone 4/x⁵.
     - Folded: −0.220 625 0 (2³S) and −0.205 982 2 (2³P), 6.05% of the totals. Below 2, 10, 100 Z² hartree: 1.63, 8.12, 32.58% (2³S); below 10 Z²: −0.017 911 and −0.016 931.
     - P-058(d)'s integral is πĨ(1/2) = −424π^{3/2}/231 exactly, so a_c = −848√2π^{3/2}/231.
+    - Step 2 started: my own symmetric field-gradient kernel is exactly P-059(a)'s polynomial, and ∫b_Q u⁻²du = −273/4 (`n6c_quadrupole_kernel.py`). Prefactor, 1s quadrupole response and averages are open.
   - **Comparison** (`n6c_compare.py`): 36 of 50 rows agree. All exact coefficients and all remainders (total and CT) agree.
     - **Differ:** P-058(c)'s cumulative shares by core excitation energy, by up to 0.2 points. Claim against mine: 2.8 against 2.894% below 2 Z² (also quoted in P-059(f)); 32.7 against 32.489% below 50 Z²; 87.5 against 87.339% below 10⁴ Z². Half is reached at 173.3 Z² hartree, against the claim's 172.
     - Class CT's split (P-066(c)) differs the same way: below 10 Z² hartree −0.017 95 and −0.016 97 against my −0.017 911 and −0.016 931; 32% below 100 Z² against 32.58%.
     - My cuts are exact, and the pieces add up to the total to 10⁻¹³. Every total agrees; only partial sums at energy cuts differ. The shares are descriptive, so the result and its budget are not affected.
     - Nothing found so far contradicts the N6 result or its budget (P-066(f)).
   - **Limits.** I saw N6 run 2's journal summary, the task text and P-055's remainders before my numbers existed; I did not open N6's code, notes, tests or transcripts.
-  - **Next run:** step 2 (quadrupole, own derivation), step 3 (D₃ with Σfw³ = (2/3)⟨|∇₁V|²⟩ derived in code, and the 2s-against-1s test over both exact spectra), step 4 (own transcription of labels `52`, `57` and `69`, own quadrature by distance; Q9, Q19, Q20, Q23). Then extend the comparison and update P-059 and P-065. The cause of the split mismatch is for the lead or the owner (the checker may not read N6's code). Details in NOTES.md section 6.
+  - **Next run:** step 2 (the prefactor, own 1s quadrupole response, expansion, remainder, averages), step 3 (D₃ with Σfw³ = (2/3)⟨|∇₁V|²⟩ derived in code, and the 2s-against-1s test over both exact spectra), step 4 (own transcription of labels `52`, `57` and `69`, own quadrature by distance; Q9, Q19, Q20, Q23). Then extend the comparison and update P-059 and P-065. The cause of the split mismatch is for the lead or the owner (the checker may not read N6's code). Details in NOTES.md section 6.
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo
