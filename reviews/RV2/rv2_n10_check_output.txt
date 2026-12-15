@@ -1,0 +1,61 @@
+RV2 extra check: the complete potential against published n = 10 helium numbers (estimates)
+  source: Drake and Yan, Phys. Rev. A 46, 2378 (1992), eq. (120) and Table XXIII (column Delta V''_ret, from Au and Mesa)
+
+0. Interpolation of the T_c grid, tested off the grid points against the imaginary-frequency route
+   s =   0.37: T_c = -2.7955094240 (imaginary route); grid, 6-point -4.4e-08, 4-point -5.6e-08, linear -1.9e-04
+   s =   1.30: T_c = -1.2297156915 (imaginary route); grid, 6-point -7.8e-08, 4-point -8.5e-08, linear -1.3e-04
+   s =   3.30: T_c = -0.5945336835 (imaginary route); grid, 6-point -1.2e-07, 4-point -1.2e-07, linear -1.0e-04
+   s =   4.70: T_c = -0.4406963593 (imaginary route); grid, 6-point -1.4e-07, 4-point -1.3e-07, linear -7.3e-05
+   s =   9.10: T_c = -0.2448845473 (imaginary route); grid, 6-point -1.8e-07, 4-point -1.7e-07, linear -4.4e-05
+   s =  23.00: T_c = -0.1026022884 (imaginary route); grid, 6-point -2.6e-07, 4-point -2.5e-07, linear -2.3e-05
+   s =  47.00: T_c = -0.0513192977 (imaginary route); grid, 6-point -3.3e-07, 4-point -3.3e-07, linear -1.2e-06
+   worst 6-point difference 3.3e-07: that is the real-frequency quadrature, not the interpolation (4- and 6-point agree).
+   The linear interpolation used by rv2_complete_potential.py and rv2_predictions.py is off by up to 2e-4 in T, with one sign.
+   Its effect on the orbital averages quoted there (complete potential, everything beyond alpha^6, alpha^7 m):
+      3d: linear -0.86605, 6-point -0.86602, difference -3.0e-05
+      2p: linear -2.96482, 6-point -2.96475, difference -6.4e-05
+      2s: linear -3.57982, 6-point -3.57976, difference -6.0e-05
+   All below 1e-4: inside the 2e-4 accuracy stated for those numbers.  The 3d value to five digits is the 6-point one.
+
+1. Hydrogenic n = 10 orbitals of charge 1 around a Z = 2 core: <V''> by parts, kHz
+   a5 = -(7 alpha^3/(6 pi)) <x^-3> (in eq. (120), NOT part of V''); a6 = (Z^2 alpha^4/3) <x^-2>;
+   beyond = alpha^5 (4 Z^4/(3 pi^2)) <T_c(Z^2 alpha x)/x>;  V'' = a6 + beyond;  far = (11/(4 pi)) alpha alpha_d <x^-5>
+   state     <x> s at <x>         a5         a6  beyond a6 V_ret double prime far-zone form
+     10D   147.0     4.29   -63.3004     9.9510    -3.8777             6.0733    90625.8671
+     10F   144.0     4.20   -22.6073     7.1078    -3.4319             3.6760     5816.5686
+     10G   140.0     4.09   -10.5501     5.5283    -3.0758             2.4525      835.8119
+     10H   135.0     3.94    -5.7546     4.5232    -2.7842             1.7390      179.7586
+     10I   129.0     3.77    -3.4780     3.8273    -2.5408             1.2865       49.2040
+     10K   122.0     3.56    -2.2607     3.3170    -2.3347             0.9823       15.7067
+     10L   114.0     3.33    -1.5515     2.9268    -2.1579             0.7689        5.5186
+   (radial quadrature: norm and <x^-2>, <x^-3>, <x^-4> agree with the closed forms to 1e-10)
+
+2. Transition frequencies nu(L -> L+1) = E(L+1) - E(L): the retardation correction beyond eq. (120), kHz
+          published  this work  diff (Hz) |  a6 alone  beyond a6 | eq.(120) a5 part |  1992 exp - theory
+     D-F     -2.397    -2.3973      -0.30 |   -2.8431     0.4458 |           40.693 |     +1.00 +- 35.00
+     F-G     -1.223    -1.2234      -0.44 |   -1.5795     0.3561 |           12.057 |    -14.30 +- 2.30
+     G-H     -0.714    -0.7135       0.46 |   -1.0051     0.2916 |            4.795 |     -2.28 +- 0.49
+     H-I     -0.453    -0.4525       0.48 |   -0.6959     0.2434 |            2.277 |     -0.82 +- 0.23
+     I-K     -0.304    -0.3042      -0.16 |   -0.5103     0.2061 |            1.217 |     -0.52 +- 0.20
+     K-L     -0.213    -0.2134      -0.44 |   -0.3902     0.1768 |            0.709 |     -0.99 +- 0.52
+   worst difference from the published column: 0.48 Hz (the column is printed to 1 Hz)
+   So the potential as transcribed from arXiv:1007.1440v1 and reduced in rv2_kernel_exact.py reproduces the
+   published Au-Mesa values at s = 1 ... 8, where 16% to 45% of the alpha^6 term is cancelled by the terms beyond it.
+   This is a test of the FUNCTION, independent of the six limits.  It is not a test at 3d distances (s = 0.1 ... 0.4).
+
+2b. The whole potential for 10G and 10H against Babb and Spruch's fully retarded values (as quoted by Drake 1989), kHz
+    a4 = (alpha^2/Z^2) <x^-4>;  whole = a4 + a5 + a6 + beyond.  Two unit conventions: 2 R_infinity c, and the
+    reduced-mass Rydberg 2 R_M that Drake 1989 uses (smaller by 1.37e-4); the source does not say which applies.
+     10G: a4   70.7832  a5  -10.5501  a6   5.5283  beyond  -3.0758  whole  62.6857 ( 62.6771 with R_M)   published 62.686   difference -0.3 Hz (-8.9 Hz)
+     10H: a4   24.5019  a5   -5.7546  a6   4.5232  beyond  -2.7842  whole  20.4863 ( 20.4835 with R_M)   published 20.486   difference +0.3 Hz (-2.5 Hz)
+    With 2 R_infinity c the whole potential agrees with both published values to the last printed digit (1 Hz, 1.5e-5).
+    G-H, whole: -42.1994 (-42.1936)   published 20.486 - 62.686 = -42.20
+    G-H, the two terms of eq. (6): -41.486 (-41.480)   published -41.49
+    F-G, the two terms of eq. (6): -184.113 (-184.088)   published -184.1
+
+3. For the record (Table XXIII, as printed in 1992): experiment minus theory was larger than the whole
+   Delta V''_ret for F-G, G-H, H-I, I-K and K-L (last column above), and of the same sign as Delta V''_ret.
+   Drake 1989 already says of G-H that the -0.71 kHz 'cannot account for the discrepancy' of 5 +- 2 kHz then seen, and
+   that what experiment had verified 'to +-10% or better' were 'the leading terms' (eq. (6)), not this residual.
+   Later abstracts (doi:10.1103/PhysRevLett.75.3249, doi:10.1103/PhysRevA.52.165, doi:10.1103/PhysRevA.55.967)
+   report a remaining F-G disagreement.  RV2 did not read those papers; how that ended is a question for N5.
