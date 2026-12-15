@@ -77,3 +77,15 @@ def test_committed_results():
     assert abs(res["2^3S"]["E_rem"] - 0.0052717) < 2e-7 and res["2^3S"]["u_Omega"] < 1e-6
     assert abs(res["2^3P"]["E_rem"] - 0.0055246) < 2e-7 and res["2^3P"]["u_Omega"] < 1e-6
     assert abs(res["hyd_2s"]["E_rem"] - 0.0182596) < 2e-7
+
+
+def test_committed_comparison_with_p059():
+    cmp_ = json.loads((D / "n6c_compare_q.json").read_text())
+    rows = cmp_["rows"]
+    assert len(rows) == 33 and sum(r["agree"] for r in rows) == 32
+    differ = [r for r in rows if not r["agree"]]
+    assert differ[0]["item"].startswith("(d) hydrogenic 2s")
+    assert abs(cmp_["T_Q_at_R"]["1.0"] - 0.0642447) < 1e-6
+    # the 2^3S and 2^3P averages get almost nothing from R < 0.5, unlike the hydrogenic 2s test
+    diag = cmp_["post_diagnostic"]
+    assert diag["2^3S"]["share_below_0.5"] < 0.01 and diag["hydrogenic 2s"]["share_below_0.5"] > 0.6

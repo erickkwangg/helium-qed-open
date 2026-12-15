@@ -1,0 +1,343 @@
+{
+ "rows": [
+  {
+   "claim": "P-059",
+   "item": "(a) kernel polynomial / checker's symmetric gradient (ratio 1)",
+   "claim_value": 1,
+   "checker_value": 1.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(a) prefactor 1/(12 pi), from the coupling convention",
+   "claim_value": 0.026525823848649224,
+   "checker_value": 0.026525823848649224,
+   "tol": 0,
+   "agree": true,
+   "note": "(n6c_quadrupole.py A1: chi = alpha_2/6)"
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) S_Q(-2) for H(1s)",
+   "claim_value": 15,
+   "checker_value": 15.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) S_Q(-1) for H(1s)",
+   "claim_value": 9,
+   "checker_value": 9.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) S_Q(+0) for H(1s)",
+   "claim_value": 6,
+   "checker_value": 6.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) S_Q(+1) for H(1s)",
+   "claim_value": 4.8,
+   "checker_value": 4.8,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) S_Q(+2) for H(1s)",
+   "claim_value": 5.6,
+   "checker_value": 5.6,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) S_Q(+3) for H(1s)",
+   "claim_value": 20.8,
+   "checker_value": 20.8,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(b) int alpha_q(i xi) d xi = 9 pi/2 (H; = (pi/2) S_Q(-1))",
+   "claim_value": 14.137166941154069,
+   "checker_value": 14.137166941154069,
+   "tol": 1e-15,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) alpha^4 m term (ratio checker/claim)",
+   "claim_value": 1.0,
+   "checker_value": 1.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) alpha^5 m term (ratio checker/claim)",
+   "claim_value": 1.0,
+   "checker_value": 1.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) alpha^6 m term (ratio checker/claim)",
+   "claim_value": 1.0,
+   "checker_value": 1.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) alpha^7 m term (ratio checker/claim)",
+   "claim_value": 1.0,
+   "checker_value": 1.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) alpha^8 m term (ratio checker/claim)",
+   "claim_value": 1.0,
+   "checker_value": 1.0,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) remainder over s^6 at s -> 0: -52 pi/5 = c_6 S_Q(3)",
+   "claim_value": -32.67256359733385,
+   "checker_value": -32.67256359733385,
+   "tol": 1e-14,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) far zone: int b_Q u^-2 du = -273/4",
+   "claim_value": -68.25,
+   "checker_value": -68.25,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) far zone R^-7 coefficient over alpha alpha_q: 91/(16 pi)",
+   "claim_value": 1.8103874776703095,
+   "checker_value": 1.8103874776703095,
+   "tol": 1e-15,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(c) far zone R^-8 coefficient of S_Q(-3): -15/4",
+   "claim_value": -3.75,
+   "checker_value": -3.75,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole remainder at r2 = 1 a.u. (alpha^7 m per unit density)",
+   "claim_value": 0.0642,
+   "checker_value": 0.06424474218380011,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole remainder at r2 = 2 a.u. (alpha^7 m per unit density)",
+   "claim_value": 0.0139,
+   "checker_value": 0.013903064333542247,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole remainder at r2 = 3 a.u. (alpha^7 m per unit density)",
+   "claim_value": 0.0056,
+   "checker_value": 0.005578496364545975,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole remainder at r2 = 4 a.u. (alpha^7 m per unit density)",
+   "claim_value": 0.0029,
+   "checker_value": 0.002891846026373919,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole remainder at r2 = 6 a.u. (alpha^7 m per unit density)",
+   "claim_value": 0.0011,
+   "checker_value": 0.0011294324415014822,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole remainder at r2 = 10 a.u. (alpha^7 m per unit density)",
+   "claim_value": 0.0003,
+   "checker_value": 0.000336611011601976,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole / dipole remainder at r2 = 1 (-0.81%)",
+   "claim_value": -0.81,
+   "checker_value": -0.8142798487672853,
+   "tol": 0.005,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) quadrupole / dipole remainder at r2 = 10 (-0.02%)",
+   "claim_value": -0.02,
+   "checker_value": -0.018226014134888766,
+   "tol": 0.005,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) 2^3S average with the contact weight (+0.0053)",
+   "claim_value": 0.0053,
+   "checker_value": 0.005271703043471775,
+   "tol": 5.0100000000000005e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) 2^3P average with the contact weight (+0.0055)",
+   "claim_value": 0.0055,
+   "checker_value": 0.00552463497169495,
+   "tol": 5.0100000000000005e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) Omega 8 -> 10 change, 2^3P (order 1e-7)",
+   "claim_value": 1e-07,
+   "checker_value": 8.194600290955395e-08,
+   "tol": 1e-07,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) hydrogenic 2p (+0.0044)",
+   "claim_value": 0.0044,
+   "checker_value": 0.004359911780870165,
+   "tol": 5e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(d) hydrogenic 2s (+0.0186)",
+   "claim_value": 0.0186,
+   "checker_value": 0.01825962319469024,
+   "tol": 5e-05,
+   "agree": false,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(e) quadrupole alpha^5 piece in units of <r1^2> alpha^3/(pi R^5): -15/8",
+   "claim_value": -1.875,
+   "checker_value": -1.875,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "(e) kappa from -7/6 = -15/8 - 5/24 + 55 kappa/6 (arithmetic only)",
+   "claim_value": 0.1,
+   "checker_value": 0.1,
+   "tol": 0,
+   "agree": true,
+   "note": "(-5/24 and 55 kappa/6 not derived by the checker)"
+  }
+ ],
+ "T_Q_at_R": {
+  "1.0": 0.06424474218380011,
+  "2.0": 0.013903064333542247,
+  "3.0": 0.005578496364545975,
+  "4.0": 0.002891846026373919,
+  "6.0": 0.0011294324415014822,
+  "10.0": 0.000336611011601976
+ },
+ "T_dipole_at_R": {
+  "1.0": -7.889762012538855,
+  "2.0": -5.183297191371592,
+  "3.0": -4.028073408425699,
+  "4.0": -3.3578888552363924,
+  "6.0": -2.5864501744964703,
+  "10.0": -1.8468712309271476
+ },
+ "post_diagnostic": {
+  "hydrogenic 2s": {
+   "total": 0.01825962319469024,
+   "share_below_0.1": 0.22230901281606072,
+   "share_below_0.5": 0.6959829983197743,
+   "first_term_below_0.1": 0.01875950207887598
+  },
+  "hydrogenic 2p": {
+   "total": 0.004359911780870165,
+   "share_below_0.1": 0.000253421534056094,
+   "share_below_0.5": 0.02096458958627971,
+   "first_term_below_0.1": 0.004360089959509906
+  },
+  "2^3S": {
+   "total": 0.005271703043471775,
+   "share_below_0.1": 3.0761255834207084e-06,
+   "share_below_0.5": 0.0043046721045514,
+   "first_term_below_0.1": 0.005271705814180271
+  },
+  "2^3P": {
+   "total": 0.00552463497169495,
+   "share_below_0.1": 0.0004618544211648783,
+   "share_below_0.5": 0.033753711952815804,
+   "first_term_below_0.1": 0.005525045898185087
+  }
+ }
+}
