@@ -6,7 +6,7 @@
 # CLAUDE_CODE_OAUTH_TOKEN, made by running `claude setup-token`. (An
 # ANTHROPIC_API_KEY secret also works, billed to the API instead; the
 # subscription token wins if both are set.) Optional repository variable:
-# AGENT_SPEND_CAP_USD (default 2000, the preregistration's expert gate,
+# AGENT_SPEND_CAP_USD (default 18000, the registered six-month API total, DEVIATIONS.md D-015;
 # counted in API-equivalent dollars).
 # To pause: Actions tab -> helium-agent -> "..." -> Disable workflow.
 

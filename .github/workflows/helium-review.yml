@@ -18,6 +18,10 @@ on:
         description: "Model ID"
         type: string
         default: claude-fable-5-2
+      effort:
+        description: "Effort (xhigh since DEVIATIONS.md D-014; max for reviews started before it)"
+        type: string
+        default: xhigh
 
 permissions:
   contents: write
@@ -33,7 +37,7 @@ jobs:
     timeout-minutes: 340
     env:
       MODEL: ${{ inputs.model }}
-      EFFORT: max
+      EFFORT: ${{ inputs.effort }}
       TASK: ${{ inputs.task }}
       SESSION_MINUTES: "270"
     steps:
@@ -59,7 +63,7 @@ jobs:
               sys.exit(f"{task_id} is not a task tagged `review` in helium/TASKS.md.")
           if task.status == "done":
               sys.exit(f"{task_id} is already done.")
-          cap = float(os.environ.get("AGENT_SPEND_CAP_USD") or 2000)
+          cap = float(os.environ.get("AGENT_SPEND_CAP_USD") or pf.DEFAULT_CAP_USD)
           spend = pf.logged_spend(pathlib.Path("runs/log.jsonl"))
           if spend >= cap:
               sys.exit(f"Logged spend ${spend:,.2f} has reached the ${cap:,.0f} cap.")

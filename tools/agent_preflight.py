@@ -24,7 +24,8 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
 - An `in progress` task comes before any `todo` task; otherwise file order.
 
 It also stops runs once the API spend logged in runs/log.jsonl reaches a cap
-(default $2,000, the preregistration's expert gate).
+(default $18,000, the registered six-month API total; it was $2,000, the
+expert gate, until DEVIATIONS.md D-015).
 
 Results go to stdout, and to $GITHUB_OUTPUT and $GITHUB_STEP_SUMMARY when set.
 """
@@ -43,7 +44,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS_FILE = REPO_ROOT / "helium" / "TASKS.md"
 README_FILE = REPO_ROOT / "README.md"
 LOG_FILE = REPO_ROOT / "runs" / "log.jsonl"
-DEFAULT_CAP_USD = 2000.0
+DEFAULT_CAP_USD = 18000.0  # D-015: the registered six-month total (PREREGISTRATION.md section 5); was 2000, the expert gate
 # A run waits while a local session is pushing work, so two agents don't take the same task.
 LOCAL_ACTIVE_MINUTES = 90
 BOT_AUTHORS = ("claude[bot]", "github-actions[bot]")
@@ -255,7 +256,7 @@ def parse_args(argv):
     parser.add_argument("--session-minutes", type=int, default=80,
                         help="minutes the agent has before it must wrap up")
     parser.add_argument("--cap-usd", type=float,
-                        help="spend cap; default $AGENT_SPEND_CAP_USD, else 2000")
+                        help="spend cap; default $AGENT_SPEND_CAP_USD, else 18000")
     parser.add_argument("--tasks", type=pathlib.Path, default=TASKS_FILE)
     parser.add_argument("--readme", type=pathlib.Path, default=README_FILE)
     parser.add_argument("--log", type=pathlib.Path, default=LOG_FILE)

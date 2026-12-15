@@ -1127,3 +1127,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: the fast set again, on the final code: 362 passed, 6 skipped, 1 failed, 181 slow tests left out (7 min). The failure is the same machine-dependent H4 test as above. `tests/test_n6_alpha6.py` now has 4 tests; it, the other new N6 file and the ledger tests pass.
 - Next: this narrows item (a) of the entry above. Evaluate the two remaining pieces by distance: (nuclear force)×(nuclear force), and (pair force)×(pair force), which is −1/(4r³) and needs its regularized form. Then settle in code what the three other terms of label `69` correspond to in N1's model. The source for this comparison is arXiv:physics/0411168v1, not Pachucki 2006 as the entry above said. Items (b) to (d) stand. N2b and R3 also remain; the setup phase is not complete.
 - Status: in progress
+
+## 2026-12-15 17:15 UTC — owner Owner changes on 2026-12-15 (setup, not a task)
+- Did: The owner's changes today, all recorded in DEVIATIONS.md and the commit history, gathered in one place:
+  - Faster agent runs (commits 331662a, 7bcc4bb): agents run the fast tests only; the full suite runs in CI (`.github/workflows/tests.yml`), and each run is told CI's latest result. New writing rule in CLAUDE.md: notes written once, no reword-only commits.
+  - CI fix (18bc045): pushes made with GitHub's own token never started the test workflow. Agent and review runs now start it after they push. The full suite passes as of runs 49589786342 and 49590121727.
+  - D-012 (18bc045): Fable hit its usage limit at 09:38 UTC (run 49557894984 failed with that message). N6 continued on Opus 5.5; tasks tagged `fable` waited.
+  - D-013 (8ea3baa): the owner reset the Fable limit; the wait ended, RV4 restarted (run 49598494183, at max effort) and the hostile review RV5 was added.
+  - D-014: reviews from RV5 on run at "xhigh" effort instead of "max".
+  - D-015: the default spend cap rises from $2,000 (the expert gate) to $18,000 (the registered six-month total), because the owner will bring in the outside expert only after the work is done. Logged spend at the change: $1,059.54. The month-2 stop rule (2027-02-14) and all other rules stay.
+- Found: The 9σ measurement (Clausen et al. 2025, arXiv:2501.02983) is published as Phys. Rev. A 111, 012817 (2025), doi:10.1103/PhysRevA.111.012817 (Crossref record, checked 2026-12-15); PREREGISTRATION.md cites only the arXiv ID. Its 2021 singlet companion is in Phys. Rev. Lett.
+- Next: N6c, then N2b, R3 (Fable, max) and H5 in the research chain; RV4 then RV5 in the review lane.
+- Status: done
