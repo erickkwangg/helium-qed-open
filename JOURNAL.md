@@ -1329,3 +1329,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: `tests/test_w2_r3.py` (10 tests) passes after the change to the convergence file. No solver code changed since the fast set ran.
 - Next: as in the entry above, starting from this table.
 - Status: in progress
+
+## 2026-12-15 20:52 UTC — RV5 Hostile review of the retardation lead, as a precision-QED theorist would read it
+- Did: read the lead as a sceptical expert would and tried to break it. Own code for every number, in `reviews/RV5/`; report in `reviews/RV5/REPORT.md`. Exploratory (D-013). A review by a different model (claude-fable-5-2) from the one that did the research; nothing of another task was changed. Claims P-073 to P-076, all `derived`.
+- Found:
+  - **No reason found why the lead is wrong.** No objection is fatal. Two are serious and stay open (below). My judgment: about a 60% chance that it survives an expert's reading.
+  - **Double counting: none.** The published calculations already contain the first four terms of the retarded interaction. I typed the interaction from the source paper, expanded it with computer algebra, and compared it with the published formulas term by term. They agree exactly, with no stray ln 2. So the lead adds only what is left over. I got the same left-over numbers with my own code: −3.646 (2³S) and −3.403 (2³P), in units of α⁷m.
+  - Limit of that check: it compares formulas. I did not recompute the published number for the largest term. A rough test with printed numbers says the piece in question is there (+9.85 against an expected +10.64).
+  - **Power counting.** The usual rule (each order is about 1/137 of the one before) is an assumption; the paper behind the anomaly says so itself. Here it fails for a clear reason: a sum over the excited states of the inner electron stops converging one order after α⁷, and the finite speed of light cuts it off. That gives a square root of α. I found no theorem against this, and the same thing is published for heavy quark pairs (arXiv:hep-ph/0307159). No published atomic example.
+  - **A plainer picture of the lead (new).** Three quarters of the correction comes from very high excitation energies, where the true interaction is practically zero. There the correction just removes what the α⁷ formula counted and should not have. That is a narrower and safer claim than "a model of the region where the electrons overlap".
+  - **Outside check.** Independent calculations for helium-like ions (charge 10 to 40) follow my own version of the function with a strength of 0.996 ± 0.011, where 1 is the prediction. The constant this needs was confirmed two ways without the earlier task's code. Two of the ion data sets (2³P₀, 2³P₂) are still unexplained.
+  - **Kill tests.** One conflict: with the lead, one measured line to the 3D level (Luo et al. 2016) is off by 4σ, and the 3D level by 4.6σ. It goes away only if that measurement is 177 kHz too high, which is this project's own estimate (RV4, P-069), not the experimenters'. First serious open point.
+  - Everything else either moves toward agreement (the two n = 2 levels: 9σ and 26σ down to under 1σ) or cannot test the lead today (singlet lines, fine structure, isotope shifts, Li⁺ and heavier ions).
+  - **Error bar.** The lead states ±0.10. I would state ±0.15. It does not cover other effects of the next order.
+  - Second serious open point: there is still no derivation from the full two-electron theory. An expert will ask for it.
+  - No text in any paper or file asked for an action outside the rules.
+- Tests: `tests/test_rv5_review.py` (11) and `tests/test_rv5_review_slow.py` (6) pass. Fast set: 446 passed, 6 skipped.
+- Next (for the owner to decide; I added no tasks):
+  - Best next computation: the same α⁷ piece with the project's real two-electron wave functions, split by the energy of the intermediate state. The lead predicts the split (+3.16, +4.74, +7.29 of +10.64). This tests the lead with no long-range model.
+  - Cheap: the unused columns of the ion table (the 2³P centre and 2¹S₀), published numbers only.
+  - An independent measurement of a line to 3D at 20 kHz would settle the one conflict.
+- Status: done

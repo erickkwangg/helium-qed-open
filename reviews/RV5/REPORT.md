@@ -57,7 +57,7 @@ The α⁷ line in detail, because it is where a convention can go wrong:
 - The sum is (22/(15πR)) f w² [ln(2αRw) + γ − 193/165] **exactly**, for each excitation. A different reference point would show as a multiple of ln 2: dropping ln 2Λ instead of ln Λ, or ln(2λ) → 0, each leaves −(22/15) ln 2 per excitation (printed in the output as the two "if instead" lines).
 - So the reference point of the Bethe-logarithm-type sum is: energies in hartree, with Σf w² ln w = (4Z⁴/3)[ln k₀ − ln 2 + 2 ln Z] for a 1s core, ln k₀ = 2.984 128 56.
 
-Sizes (part C; my quadrature of the project's wave functions reproduces PYP21 Table 4's Q₁, Q₃, Q₅₂ to every printed digit): for 2³S the three-body term is −10.5585 α⁷m, its low-energy partner in the model is +10.6409, and they sum to +0.0824. For 2³P: −9.9350 + 9.9566 = +0.0217. The remainder the lead adds, −3.65, is a third of either piece.
+Sizes (part C; my quadrature of the project's wave functions reproduces PYP21 Table 4's Q₁, Q₃, Q₅₂ to every printed digit for 2³S and to 5 × 10⁻⁶ for 2³P, where the basis is less converged): for 2³S the three-body term is −10.5585 α⁷m, its low-energy partner in the model is +10.6409, and they sum to +0.0824. For 2³P: −9.9350 + 9.9566 = +0.0217. The remainder the lead adds, −3.65, is a third of either piece.
 
 ### 1.3 The lead subtracts that and nothing else
 
