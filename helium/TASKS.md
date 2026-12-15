@@ -220,9 +220,46 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
 - Done when: T_N and the vacuum-polarization constant for 2³S (and 2³P where feasible) are computed with u and compared with both numbers above; claim at `derived`; journal entry saying which picture the result supports.
 
 ### N3 — Blind check of the review's retardation model `waived` `checker`
-- Status: todo
+- Status: done (2026-12-15, GitHub Actions run 49448931342, claude-opus-5-5; claim P-051)
 - Prerequisites: none
 - Notes: proposed by RV1 (N3): the model must be checked blind before anything is built on it. This is a blind `checker` task.
+- Result (checker, **exploratory**, D-007). Code, outputs and notes in `helium/derivation/n3/` (NOTES.md); tests in `tests/test_n3_model.py` (5).
+  - **Blindness.**
+    - Read: FINDINGS.md section 3.1 only, extracted by a script.
+    - Committed `results.json` and the code (7e68c53, pushed as d5e4799) before opening any RV1 output file.
+    - Seen earlier through CLAUDE.md's required reading: the journal's N2 entries and TASKS.md's lead and RV2 text, with the 2³S −3.43, the 3³D₁ −0.74 α⁷m and the 0.5366. All are listed in NOTES.md section 1.
+    - Not read: N1/N2 notes, RV1's scripts, the P-038/P-039 rows before the comparison, `external-checks/`.
+  - **Derivation** (SymPy, *exact*):
+    - Three time orderings, the Thomson polarization sum 1 + (k̂·k̂′)², and a Wick rotation lead to ΔE = (16πα²/3)∫dξ S(ξ)Tr[D(ξ,ρ)²], with D the Coulomb-gauge transverse propagator.
+    - τ(x) = 64π²ρ²Tr D² = 8e^{−2x}(x⁴+2x³+5x²+6x+3)/x⁴ − 16e^{−x}(x²+3x+3)/x⁴ + 24/x⁴.
+    - The α⁶ limit equals the Breit seagull operator α²⟨p²⟩/(4ρ²).
+    - The prefactor is the model's 4Z⁴/(3π²ρ), with W(t) = t·Re J(it) and f(x) = (π/16)(τ − 6)/x.
+    - **The model's Φ₇ follows exactly**: log coefficient 4π/3, and constant (11/10) ln 2 + γ − 17/15 from a Mellin transform.
+  - **Kernel W.** Exact 1s velocity-form response from the Coulomb-Sturmian Green's function, in closed form with a Lerch function.
+    - Checks: TRK 3/2; α_d = 9/2; ∫S = π/2; the Bethe logarithm 2.984 128 555 765 498 recomputed to 4 × 10⁻¹⁶.
+    - The large-t tail −4t^{−3/2} is *exact*.
+  - **Numbers** (estimates, quadrature u ≤ 1.2 × 10⁻¹⁶):
+
+    | s | T_ex | remainder T_ex − Φ₇ |
+    |---|---|---|
+    | 0.1 | −4.701 367 658 | −5.517 095 |
+    | 0.3 | −2.663 807 458 | −8.081 391 |
+    | 1 | −1.220 323 553 | −11.681 097 |
+    | 3 | −0.513 693 801 | −15.576 323 |
+    | 10 | −0.173 897 137 | −20.279 716 |
+
+    - **Small s:** T_ex − Φ₇ → c√s, with **c = 16π^{3/2}(4 − 53√2)/231 = −27.3656** (*exact*, a half-integer power).
+    - **Far zone:** an asymptotic series −(3π²/16)/s + (3π/8)/s² − (135π/32)/s⁴ + (387π²/32)/s⁵ − (13079π/64)/s⁶ + O(s⁻⁸), checked numerically to s = 1000.
+    - **Remainder averages** (Z = 2, hydrogenic outer orbital of charge 1): **2s −2.849 527, 2p −3.050 918, 3d −1.817 681 α⁷m** (−0.388, −0.415, −0.247 MHz).
+  - **Comparison** (`n3_compare.py`): **all 197 numbers in RV1's `thomson_*_output.txt` files that fall in N3's list agree.** RV1's own stated spread is about 4 × 10⁻⁷ relative.
+    - My W and f use imaginary frequency, RV1's real frequency. So they are compared through invariants (f(0), the α⁶ normalization, the response J(k) at real k, the sum rules, the tail coefficient), all equal.
+    - RV1's far-zone series had c₁, c₂, c₄; c₅ and c₆ are new.
+    - A first, stricter rule (RV1's spread not applied to the orbital averages) flagged 4 of 197, all at RV1's sixth decimal. That output is kept as `n3_compare_output_strict_rule.txt`.
+    - Not compared (outside N3's list): the real 2³S wave function average (P-038's −3.426), the charge-matched orbitals, the 1/Z table, and the all-order and group-N files.
+  - **For N1 and RV2** (*judgment*, NOTES.md 6):
+    - The model's far zone is dominated by +α³/(2πρ³) hartree, from the velocity-form TRK constant. Its 1/ρ⁵ term is −(5/4π)αα_d/ρ⁵, not Kelsey–Spruch's +(11/4π). Diagrams the model omits must cancel the 1/ρ³ term.
+    - The √s term alone overshoots the remainder by 60–80% at helium distances.
+  - **Claim status.** P-038 stays `derived`. Its headline 2³S number uses a real wave function that N3 did not recompute. Its "Checked by" column records what N3 reproduced.
 - Do: from the model statement only, recompute the model's key quantities with your own code.
   - **You may read:** section 3.1 ("What is modelled") of `reviews/RV1/F_overall/FINDINGS.md`, and only that section; PREREGISTRATION.md; the literature (PYP20 arXiv:2004.12728, YPP18 and the hydrogen dipole-response literature).
   - **Do not open:** any other part of `reviews/RV1/`, its scripts or outputs, the notes of N1, N2 or N2b, or anything under `external-checks/`.
