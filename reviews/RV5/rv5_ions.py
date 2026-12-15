@@ -155,6 +155,44 @@ def degree_scan():
     json.dump(rec, open(os.path.join(HERE, "rv5_ions.json"), "w"), indent=1)
 
 
+def implied_tn():
+    """A check of N2's T_N that does not use N2: the published total constant minus the radiative groups' own intercept.
+
+    y_R(Z) = y_TOT(Z) - y_N(Z) is the remainder of the two radiative groups (screened self-energy and vacuum
+    polarization; no two-photon exchange, so no retardation function in the lead's picture).  If a polynomial
+    describes it, its intercept is T - T_N, with T = 2.7780 the published constant of the total.
+    Uncertainties: u_R^2 = u_TOT^2 - u_N^2 (the groups' errors taken as independent; an estimate).
+    """
+    txt = open(os.path.join(ROOT, "helium", "derivation", "n2b", "n2b_group_N_output.txt")).read()
+
+    def block(title):
+        rows = []
+        for line in txt.split(title)[1].split("===")[0].splitlines():
+            m = re.match(r"\s+(\d+)\s+([\d.]+)\s+([+-][\d.]+)\s+\(([\d.]+)\)\s+([+-][\d.]+)", line)
+            if m:
+                rows.append((int(m.group(1)), float(m.group(3)), float(m.group(4))))
+        return np.array(rows)
+    n_ = block("=== 2^3S_1, group N")
+    t_ = block("=== 2^3S_1, total of the three groups")
+    x = n_[:, 0] * float(ALPHA)
+    yR = t_[:, 1] - n_[:, 1]
+    uR = np.sqrt(np.maximum(t_[:, 2]**2 - n_[:, 2]**2, 1e-10))
+    T = 2.7780
+    print("\nImplied T_N(2^3S) = T - (intercept of the radiative groups' remainder), T = 2.7780 published; N2's direct value 0.5424(13);")
+    print("  the polynomial intercept of the group-N data themselves is 0.307(7) (quadratic)")
+    print("  degree   intercept of y_R     implied T_N        chi2/dof")
+    res = []
+    for deg in range(1, 5):
+        A = np.vander(x, deg + 1, increasing=True)
+        c, e, chi = wls(A, yR, uR)
+        res.append({"degree": deg, "intercept_R": c[0], "err": e[0], "implied_TN": T - c[0], "chi2": chi})
+        print(f"    {deg}      {c[0]:.4f} ({e[0]:.4f})    {T - c[0]:+.4f} ({e[0]:.4f})    {chi:.2f}/{len(x) - deg - 1}")
+    rec = json.load(open(os.path.join(HERE, "rv5_ions.json")))
+    rec["implied_TN_2^3S"] = res
+    json.dump(rec, open(os.path.join(HERE, "rv5_ions.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     main()
     degree_scan()
+    implied_tn()

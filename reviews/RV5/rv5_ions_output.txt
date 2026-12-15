@@ -34,3 +34,11 @@ Degree scan, 2^3S_1 total (constant minus the alpha-expansion value T = 2.7780; 
     4      -0.125 (0.132) chi2    0.05    +0.043 (0.132) chi2    0.04       -0.168
     5      -0.067 (0.422) chi2    0.03    +0.084 (0.422) chi2    0.02       -0.152
     6      +0.078 (1.364) chi2    0.01    +0.217 (1.364) chi2    0.01       -0.139
+
+Implied T_N(2^3S) = T - (intercept of the radiative groups' remainder), T = 2.7780 published; N2's direct value 0.5424(13);
+  the polynomial intercept of the group-N data themselves is 0.307(7) (quadratic)
+  degree   intercept of y_R     implied T_N        chi2/dof
+    1      2.1688 (0.0017)    +0.6092 (0.0017)    42.27/10
+    2      2.2212 (0.0084)    +0.5568 (0.0084)    1.85/9
+    3      2.2537 (0.0284)    +0.5243 (0.0284)    0.42/8
+    4      2.3121 (0.0976)    +0.4659 (0.0976)    0.03/7

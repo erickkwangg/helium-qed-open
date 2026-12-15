@@ -194,6 +194,16 @@ def table(res, out):
     print(f"  E_I(3^3D_1), weighted mean of routes A and B: today {wm:+.4f}({um:.4f}) = {abs(wm) / um:.1f} sigma; "
           f"with the lead {wm + D3:+.4f}({q(um, uD):.4f}) = {abs(wm + D3) / q(um, uD):.1f} sigma")
     out["3D_mean"] = {"today": wm, "unc": um, "with_lead": wm + D3, "sigma_with_lead": abs(wm + D3) / q(um, uD)}
+    # 3D three ways: the published theory has no two-electron alpha^7 term.  The strict alpha^7 term of the model and the
+    # lead's resummed value move E_I(3D) in opposite directions.
+    a7_3d = res[("He", "3D")][2] * A7M_MHZ            # level shift of the alpha^7 term alone, MHz (positive: E_I goes down)
+    print(f"  3D three ways (MHz): the model's alpha^7 term alone moves the level by {a7_3d:+.4f} (E_I down); the lead by {-D3:+.4f} (E_I up).")
+    print("    theory - experiment for E_I(3^3D_1):        as published      + alpha^7 term only      + the lead")
+    for nm, d0, u0 in (("route A (C25 - DO97)", a, ua), ("route B (C25 - H24 - LU16)", b, ub), ("weighted mean", wm, um),
+                       ("route B, LU16 lowered by 0.177(29)", b - 0.177, q(0.006, 0.040, 0.023))):
+        cells = [(d0, u0), (d0 - a7_3d, q(u0, uD)), (d0 + D3, q(u0, uD))]
+        print(f"    {nm:36} " + "   ".join(f"{d:+.3f}({u_:.3f}) {abs(d) / u_:3.1f} sig" for d, u_ in cells))
+    out["3D_three_ways"] = {"alpha7_term_MHz": a7_3d, "lead_MHz": -D3}
     # rows without discriminating power: the lead's change against the theory uncertainty
     print("\nNo discriminating power today (theory uncertainty far above the predicted change); MHz:")
     m = {k: (v[1] * A7M_MHZ, (v[1] + v[2]) * A7M_MHZ) for k, v in res.items()}

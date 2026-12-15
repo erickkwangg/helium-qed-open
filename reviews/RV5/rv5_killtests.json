@@ -380,6 +380,10 @@
   "with_lead": 0.14850918523335838,
   "sigma_with_lead": 4.613512954491306
  },
+ "3D_three_ways": {
+  "alpha7_term_MHz": 0.14604241862487963,
+  "lead_MHz": -0.1179
+ },
  "table_no_power": [
   {
    "quantity": "E_I(2^1S_0), CL21",

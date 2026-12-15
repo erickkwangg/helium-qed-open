@@ -66,6 +66,12 @@ nu(2^3S_1 - 8^3D_1), Wu and Wang 2025                  -0.4210(0.0750)    5.6   
 isotope shift 2^3S - 2^1S (vs muonic), PPY25           +0.9200(0.7200)    1.3   +0.0000   +0.9200(0.7203)    1.3  kHz; no change (< 0.02 kHz)
 isotope shift 2^3S - 2^3P (vs muonic), H24            +11.8000(4.5000)    2.6   +0.0000  +11.8000(4.5000)    2.6  kHz; no change
   E_I(3^3D_1), weighted mean of routes A and B: today +0.0306(0.0314) = 1.0 sigma; with the lead +0.1485(0.0322) = 4.6 sigma
+  3D three ways (MHz): the model's alpha^7 term alone moves the level by +0.1460 (E_I down); the lead by -0.1179 (E_I up).
+    theory - experiment for E_I(3^3D_1):        as published      + alpha^7 term only      + the lead
+    route A (C25 - DO97)                 -0.015(0.061) 0.2 sig   -0.161(0.061) 2.6 sig   +0.103(0.061) 1.7 sig
+    route B (C25 - H24 - LU16)           +0.047(0.037) 1.3 sig   -0.099(0.037) 2.6 sig   +0.165(0.037) 4.4 sig
+    weighted mean                        +0.031(0.031) 1.0 sig   -0.115(0.032) 3.6 sig   +0.149(0.032) 4.6 sig
+    route B, LU16 lowered by 0.177(29)   -0.130(0.047) 2.8 sig   -0.276(0.047) 5.9 sig   -0.012(0.047) 0.3 sig
 
 No discriminating power today (theory uncertainty far above the predicted change); MHz:
 E_I(2^1S_0), CL21                        today    -2.49(1.90) =  1.3 sigma; change   +0.90; then    -1.59 =  0.8 sigma;  alpha^7 of 2^1S is an estimate; change = model, beyond alpha^6
