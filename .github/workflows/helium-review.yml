@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # starts tests.yml after the run
 
 concurrency:
   group: helium-review
@@ -165,6 +166,13 @@ jobs:
           done
           echo "::error::Could not push the run record."
           exit 1
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows.
+      - name: Start the full tests
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run tests.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "::warning::Could not start tests.yml."
 
       - name: Keep the full session log
         if: always()

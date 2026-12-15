@@ -16,6 +16,9 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
   even when they are `in progress`.
 - A task tagged `fable` runs on Claude Fable 5.2 instead of the workflow's
   default model (output `model`; empty means the default).
+- While the time in $FABLE_UNAVAILABLE_UNTIL (ISO 8601, UTC) is in the future,
+  tasks tagged `fable` are skipped: Fable's usage limit is reached and a run
+  would fail at once. The chain moves on to the next eligible task.
 - A task tagged `high` runs at "high" effort instead of the workflow's
   default (output `effort`; empty means the default).
 - An `in progress` task comes before any `todo` task; otherwise file order.
@@ -96,7 +99,22 @@ def parse_tasks(text):
     return tasks
 
 
-def eligible_tasks(tasks, preregistered):
+def fable_unavailable(now=None):
+    """True while $FABLE_UNAVAILABLE_UNTIL (ISO 8601) is in the future."""
+    until = os.environ.get("FABLE_UNAVAILABLE_UNTIL", "").strip()
+    if not until:
+        return False
+    try:
+        until_dt = datetime.datetime.fromisoformat(until.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if until_dt.tzinfo is None:
+        until_dt = until_dt.replace(tzinfo=datetime.timezone.utc)
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return now < until_dt
+
+
+def eligible_tasks(tasks, preregistered, skip_tags=()):
     done = {task.id for task in tasks if task.status == "done"}
     eligible = [
         task
@@ -106,6 +124,7 @@ def eligible_tasks(tasks, preregistered):
         and "local" not in task.tags
         and "review" not in task.tags
         and "paused" not in task.tags
+        and not any(tag in task.tags for tag in skip_tags)
         and (preregistered or "setup" in task.tags or "waived" in task.tags)
         and all(prereq in done for prereq in task.prereqs)
     ]
@@ -180,7 +199,7 @@ def decide(tasks, preregistered, has_key, spend, cap, local_minutes=None):
             "A person must review before more spending (raise AGENT_SPEND_CAP_USD to continue).",
             None,
         )
-    eligible = eligible_tasks(tasks, preregistered)
+    eligible = eligible_tasks(tasks, preregistered, ("fable",) if fable_unavailable() else ())
     if not eligible:
         if preregistered:
             return False, "No eligible task in helium/TASKS.md.", None

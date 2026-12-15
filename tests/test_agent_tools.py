@@ -247,3 +247,19 @@ def test_high_tag_selects_high_effort():
     r3 = pf.Task("R3", "Gate", ["fable"], 1)
     assert pf.task_effort(h5) == "high"
     assert pf.task_effort(r3) == ""
+
+
+def test_fable_tasks_wait_while_fable_is_unavailable(monkeypatch):
+    fable = pf.Task("R9", "Fable task", ["waived", "fable"], 0)
+    fable.status = "todo"
+    other = pf.Task("H9", "Other task", ["waived"], 1)
+    other.status = "todo"
+    monkeypatch.setenv("FABLE_UNAVAILABLE_UNTIL", "2999-01-01T00:00:00Z")
+    _, _, task = pf.decide([fable, other], False, has_key=True, spend=0.0, cap=2000.0)
+    assert task.id == "H9"
+    monkeypatch.setenv("FABLE_UNAVAILABLE_UNTIL", "2000-01-01T00:00:00Z")
+    _, _, task = pf.decide([fable, other], False, has_key=True, spend=0.0, cap=2000.0)
+    assert task.id == "R9"
+    monkeypatch.setenv("FABLE_UNAVAILABLE_UNTIL", "")
+    _, _, task = pf.decide([fable, other], False, has_key=True, spend=0.0, cap=2000.0)
+    assert task.id == "R9"
