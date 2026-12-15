@@ -2,6 +2,8 @@
 
 Lead task. Run 1 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Everything here is **exploratory** (DEVIATIONS.md D-010). Results marked *exact* are SymPy identities checked in code. Numbers are **estimates**, with the uncertainty stated. *Judgment* marks my opinions.
 
+**Status after run 3: done, with the limits listed at the end of section 11.** Run 3 added section 11: class CT of the key check at α⁶ is complete for the model (the whole first term of the published operator, by distance), and the final result with its budget. The blind checker task N6c is in TASKS.md. The two paragraphs below are the earlier status lines.
+
 **Status after run 2: in progress.** Run 2 added section 10: the low-excitation end computed from the two-electron wave functions (+0.003 and −0.002 α⁷m at leading order), and the key check at α⁶ for class T (matches N1's potential at large distance). Class CT of the key check is still open. The rest of this paragraph is run 1's status.
 
 **Status after run 1: in progress.** Done: a new way to look at N1's number (section 2), where it comes from (section 3), step 1 for the quadrupole (section 4), step 3 (section 5), and a formulation for step 2 with reasons (section 6). **Not done: the two-electron evaluation of step 2 and its α-expansion check.** So the uncertainty in section 7 is still a judgment, now with computed numbers behind most of it. Section 8 says where to resume.
@@ -278,7 +280,7 @@ So the leading order has the right sign and overestimates the size, by a factor 
   | N1's class CT, ⟨4πδ³(r₁)/r₂²⟩/(24Z) | 0.033 64 | 0.034 06 |
   | nearer over model at R = 1, 2, 4, 6, 10, 14 a.u. | 0.81, 1.17, 1.19, 1.14, 1.08, 1.056 | 2.14, 1.65, 1.23, 1.14, 1.08, 1.055 |
 
-  The approach to the model is slow, like 1 + 3/(4R), because the outer electron polarizes the core. SymPy derives this from zero mean force on the core electron at a fixed position of the outer one: nearer/model → 1 + 3/(Z²R), farther/model → 3/(ZR). The numbers follow: (ratio − 1)·R = 0.77–0.82 at R = 6–14 a.u. (limit 0.75), and 1.487–1.498 (limit 1.5). The same SymPy block shows that these 1/R³ terms cancel against the two pieces of that term **not evaluated here**: (nuclear force)×(nuclear force) and (pair force)×(pair force), the second being −1/(4r³), which needs its regularized form. So a comparison by distance as clean as class T's needs those two pieces. The three other terms of δH_A are not analysed.
+  The approach to the model is slow, like 1 + 3/(4R), because the outer electron polarizes the core. SymPy derives this from zero mean force on the core electron at a fixed position of the outer one: nearer/model → 1 + 3/(Z²R), farther/model → 3/(ZR). The numbers follow: (ratio − 1)·R = 0.77–0.82 at R = 6–14 a.u. (limit 0.75), and 1.487–1.498 (limit 1.5). The same SymPy block shows that these 1/R³ terms cancel against the two pieces of that term **not evaluated here**: (nuclear force)×(nuclear force) and (pair force)×(pair force), the second being −1/(4r³), which needs its regularized form. (Run 3: that last clause was wrong for triplet states. Their wave functions vanish where the electrons meet, so ⟨1/r³⟩ is an ordinary integral; section 11.) So a comparison by distance as clean as class T's needs those two pieces. The three other terms of δH_A are not analysed.
 - **At α⁷ the check holds by construction:** per excitation the α⁷ term is (22/15) f w²[ln 2x + γ − 193/165], and Σ f w² over the true two-electron spectrum is (1/3)⟨∇₁²V⟩ = (4π/3)⟨Zδ³(r₁) − δ³(r₁₂)⟩. The second delta vanishes on triplet states, so the operator is the contact operator that N1 and N1c evaluated with these wave functions (Q3 and Q52), and that X1 identified with the published three-body term. This is the standard double-commutator sum rule; it is not derived in code here.
 - So the key check is **partly done**: class T at α⁶ behaves as it must (match at large distance, a multipole-sized difference in the overlap region), and the α⁷ term is exact. It is not the check the task describes, because run 1 chose a matched formulation and not one two-electron expression valid at every excitation energy. What replaces the all-orders expression is: the contact form for high excitations, D₃ for the low end, and the multipole terms in between.
 
@@ -301,3 +303,99 @@ Budget (*judgment*): multipoles ±0.01; low excitations, two-electron ±0.004 (w
 4. Then the final claim and the blind checker task N6c. Suggested content: section 8, item 4, plus this section's density integral with its 2s check, and the α⁶ class-T profile, from the wave functions alone.
 
 **Files added in run 2.** `n6_lowenergy.py` with `_output.txt` and `.json` (about 2 minutes); `n6_alpha6.py` with `_output.txt` and `.json` (about 2 minutes); `tests/test_n6_lowenergy.py` and `tests/test_n6_alpha6.py` (exact parts, committed numbers, one recomputation each).
+
+## 11. Run 3: class CT at α⁶ completed (`n6_alpha6_ct.py`), the state of the key check, and the final result
+
+Run 3 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Exploratory (D-010). Numbers are estimates.
+
+**What was open.** Section 10 compared one piece of the published class-CT operator with N1's model and found that it approaches the model only slowly, like 1 + 3/(4R). Two pieces of the same term were missing, and the three other terms of the operator had not been looked at.
+
+**The whole first term.** The published operator is δH_A of arXiv:physics/0411168v1 (LaTeX label `69`). It has four terms. The first is −(1/8)∇_aV·K·∇_bV with K^{ij} = (r^i r^j − 3δ^{ij}r²)/r. With V = −Z/r₁ − Z/r₂ + 1/r it is a sum of four pieces (*exact*: checked against SymPy's own gradients at three rational points), and all of them are tabulated expectation values. In α⁴ hartree, Ω = 8:
+
+| Piece | Operator | Tabulated as | 2³S | 2³P |
+|---|---|---|---|---|
+| nuclear force on the nearer electron × pair force | (Z/4) r⃗₁·r⃗/(r₁³r²), electron 1 nearer | part of (Z/2)·Q19 | +0.038 20 | +0.053 23 |
+| nuclear force on the farther electron × pair force | the same, electron 1 farther | part of (Z/2)·Q19 | +0.016 43 | +0.022 15 |
+| nuclear force × nuclear force | −(Z²/8) r₁^i r₂^j K^{ij}/(r₁³r₂³) | −(Z²/8)·Q20 | −0.013 54 | −0.045 19 |
+| pair force × pair force | −1/(4r³) | −(1/4)·Q9 | −0.009 72 | −0.011 98 |
+| **whole first term** | | | **+0.031 38** | **+0.018 20** |
+| N1's class CT, ⟨4πδ³(r₁)/r₂²⟩/(24Z) | | | 0.033 64 | 0.034 06 |
+
+- The quadrature gives Q19, Q20 and Q9 as 0.054 634 9, 0.027 082 4, 0.038 861 5 (2³S) and 0.075 372 7, 0.090 381 0, 0.047 927 1 (2³P). PYP21 Table 4 prints 0.054 635, 0.027 082, 0.038 861 and 0.075 373, 0.090 381, 0.047 927; our own larger-basis values (H5 for Q19 and Q20, H3 for Q9) agree to the digits shown.
+- A correction to section 10: it said −1/(4r³) "needs its regularized form". Not for triplet states. Their wave functions vanish where the electrons meet, so ⟨1/r³⟩ is an ordinary integral; it is Q9 of the published table.
+
+**Exact statement** (SymPy, part A2). Take a core in a spherical state and the other electron far away, at R. Then the whole term is Z²/(12R²), N1's class-CT term, with no 1/R³ term. Reason: the mean force on the core electron is zero. What survives is the correlation of the nuclear force with the change of K·∇_bV across the core, −(1/8)(Z/3)⟨1/r_a⟩ ∂_i[K^{ij}∇_b^jV] = Z²/(12R²) for a 1s core. So the 1/R³ tails that section 10 found in single pieces cancel in the sum. (The mean force is zero exactly on average. At a fixed position of the outer electron it is zero up to terms with the outer electron's motion; the numbers below show no 1/R³ term.)
+
+**By distance.** Whole first term over N1's model, as densities in the distance R of the farther electron from the nucleus:
+
+| R (a.u.) | 1 | 1.5 | 2 | 3 | 4 | 6 | 8 | 10 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2³S | 0.697 | 0.877 | 0.947 | 0.978 | 0.982 | 0.988 | 0.993 | 0.9955 | 0.998 |
+| 2³P | −0.195 | 0.237 | 0.562 | 0.860 | 0.949 | 0.987 | 0.994 | 0.9964 | 0.999 |
+
+- **The large-distance part matches N1's potential**, to 0.5% at 10 a.u. The difference falls like −0.4/R²: (ratio − 1)·R² is −0.42, −0.45, −0.45 for 2³S and −0.46, −0.39, −0.36 for 2³P at 6, 8, 10 a.u. That is the size of a multipole correction, as for class T (+0.19/R², section 10).
+- **In the overlap region the two differ, far more for 2³P.** At 2 a.u. the published term is 5% (2³S) and 44% (2³P) below the model. For 2³P it is negative inside about 1.3 a.u. In total it is 0.93 (2³S) and 0.53 (2³P) of the model's value. The cause is the three pieces the model does not have: the nucleus pulling on the farther electron, and the pair force acting twice. For 2³P the nuclear × nuclear piece alone is −0.045.
+- This concerns α⁶, where the published theory has the exact operator. It changes no published number.
+
+**What it means for the remainder beyond α⁷** (*judgment*; two sizings and one computed number).
+- The pieces outside the model come from the motion of the farther electron and from the core as a whole, so from excitation energies of a few hartree. Per excitation, class CT's first term beyond α⁷ is x²/6 times its α⁶ term, with x = wRα (*exact* kernel split of section 10: CT has 1/4 of the α⁶ term and 1/32 of the next one). Weighting the α⁶ mismatch at each R with that factor gives 0.0002 to 0.003 α⁷m for 2³S and 0.001 to 0.013 for 2³P, for w between 4 and 16 hartree.
+- Second sizing. Class CT carries about 6% of the remainder (−0.22 α⁷m for the 2³S weight, N1's NOTES section 3). For the whole remainder, 13% comes from excitations below 10 Z² hartree (section 3). If the same share holds for CT (assumed, not computed), the part that could differ is 0.03 α⁷m; half of it is 0.015.
+- Computed in run 2: the cross term of the two electrons' currents at the same order is 0.000 03 (2³S) and 0.000 34 (2³P) α⁷m (section 10).
+- New budget entry, "class-CT pieces outside the model": ±0.003 (2³S) and ±0.013 (2³P).
+
+**The three other terms of δH_A** (part A3, by structure).
+- Terms 3 and 4 contain [K, p_a²/2m]. That is zero when K is taken at the core's centre, which is the dipole form.
+- Terms 2 and 4 contain [p_b²/2m_b, K], proportional to 1/m_b. That is zero for a static outer electron.
+- So in N1's model only the first term exists, and the comparison above is complete for the model.
+- In the real atom the three terms are corrections at α⁶ for the core's size and the outer electron's motion. **They are not evaluated here.** Term 4 needs second derivatives of the wave function and has contact terms. Expected size at α⁶ (*judgment*): the ratio of the outer electron's energies to the core's, several percent at any distance. In the remainder the same ratio is taken at w ≈ c/r₂ and is below 0.5% (N1's "binding" and "recoil" entries).
+
+**State of the key check.**
+
+| Order | Class | Compared with | Result |
+|---|---|---|---|
+| α⁶ | T (3/4 of N1's term) | orbital part of δH₆ (label `57`) | matches at large R (+0.19/R²); 9% (2³S) and 3% (2³P) above at 2 a.u. |
+| α⁶ | CT (1/4) | first term of δH_A (label `69`), all four pieces | matches at large R (−0.4/R²); 5% and 44% below at 2 a.u. |
+| α⁶ | CT | the three other terms of δH_A | zero in the model; not evaluated in the real atom |
+| α⁷ | all | the three-body term with −193/165 | exact per excitation in code (section 2); summed over the spectrum by the sum rule Σfw² = (1/3)⟨∇²V⟩ (standard; not derived in code) |
+
+- The check passes in the form "the large-distance part matches N1's potential".
+- In the overlap region the model is not the two-electron operator at α⁶. It does not need to be: the published α⁶ theory has the exact operators, and the remainder is carried by excitations that see only the density at the nucleus (sections 3 and 10).
+- It is still not the check the task describes, because there is no single two-electron expression here (section 10).
+
+**Final result of N6** (α⁷m):
+
+| | 2³S | 2³P |
+|---|---|---|
+| N1's form (three code paths) | −3.6465 | −3.4026 |
+| + order-r₁² terms (section 4) | +0.010 | +0.010 |
+| + low-excitation two-electron correction (section 10) | +0.002 | −0.001 |
+| **remainder beyond α⁷** | **−3.63 ± 0.10** | **−3.39 ± 0.10** |
+| anomaly (A1, RV2; not re-derived) | −3.505(384) | −3.25 to −3.65 |
+
+Budget (*judgment* unless marked):
+
+| Source | 2³S | 2³P | Basis |
+|---|---|---|---|
+| multipoles beyond dipole | 0.01 | 0.01 | shift computed (section 4) |
+| low excitations, two-electron | 0.004 | 0.004 | computed at leading order (section 10) |
+| class-CT pieces outside the model | 0.003 | 0.013 | sized (this section) |
+| the outer electron's motion at high excitations | 0.03 | 0.03 | N1's scaling laws |
+| relativistic corrections to the core response | 0.03 | 0.03 | sized (section 7) |
+| numerical | 10⁻⁵ | 10⁻⁵ | three code paths |
+| **sum** | **0.077** | **0.087** | stated as ±0.10 |
+
+- 2³S is 0.13 from the anomaly's central value: 0.3σ of the anomaly's own error bar. The model uncertainty is a quarter of that error bar, so the comparison is limited by the anomaly, not by the model. The task's aim (below 0.25) is met as a judgment, not as a bound.
+- No step shows that the lead cannot hold.
+- As before, this does not cover QED effects outside this mechanism, or the 3D conflict (section 7).
+
+**What the result rests on, and what was not done.**
+1. There is no single two-electron expression valid at every excitation energy. The result is matched: the contact form for high excitations, D₃ at leading order for the low end, and multipole terms in between.
+2. The two largest budget entries (0.03 + 0.03) are sized, not computed.
+3. The three other terms of δH_A are not evaluated with the real wave functions.
+4. Step 1: the quadrupole formula is not re-derived class by class; κ = 1/10 is assumed at every frequency; the octupole is sized. FARZONE_PLACEHOLDER
+5. Two sum rules (Σfw² and Σfw³) are used as standard results. One is checked numerically (section 10).
+6. The operators of arXiv:physics/0411168v1 (labels `52`, `57`, `69`) are my own transcription, with no blind check. The totals reproduce five published expectation values (Q9, Q19, Q20, Q23 and, in run 2, Q10 and Q18 through H3). That checks the pieces, not the paper's coefficients.
+7. Step 3's statement about NRQED is a judgment.
+8. No blind check yet. Task N6c (TASKS.md) asks for one.
+
+**Files added in run 3.** `n6_alpha6_ct.py` with `_output.txt` and `.json` (about 1 minute); `tests/test_n6_alpha6_ct.py` (5 tests: the exact part, the totals against the tabulated values, the same pieces as run 2, the approach to the model, one recomputed point).

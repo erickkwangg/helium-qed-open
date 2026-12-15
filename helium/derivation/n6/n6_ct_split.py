@@ -41,7 +41,6 @@ import n6_spectral as ns  # noqa: E402  (run 1: exact H(1s) oscillator strengths
 
 ZC = 2
 OUT = []
-C_CT = mp.euler - mp.mpf(23) / 15
 
 
 def say(*a):
@@ -57,7 +56,8 @@ def g_ct(x):
 
 def sub_ct(x):
     """The alpha^4 to alpha^7 terms of g_CT."""
-    return mp.pi / (2 * x**3) - mp.mpf(2) / 3 / x**2 + mp.pi / (8 * x) + mp.mpf(2) / 15 * (mp.log(x) + C_CT)
+    return (mp.pi / (2 * x**3) - mp.mpf(2) / 3 / x**2 + mp.pi / (8 * x)
+            + mp.mpf(2) / 15 * (mp.log(x) + mp.euler - mp.mpf(23) / 15))       # constants at the working precision
 
 
 def rho_ct(x):
@@ -159,7 +159,7 @@ class Table:
 def part_b():
     say()
     say("B. Class CT's part of the n = 2 remainders, split by core excitation energy (estimates)")
-    c_ct, c7 = float(C_CT), float(ns.C7)
+    c_ct, c7 = float(mp.euler - mp.mpf(23) / 15), float(ns.C7)
     t_ct = Table(rho_ct, lambda v: -np.pi / 48 * v,
                  lambda v: 4 / v**4 - (np.pi / (2 * v**3) - 2 / (3 * v**2) + np.pi / (8 * v) + 2 / 15 * (np.log(v) + c_ct)))
     t_all = Table(ns.rho, lambda v: -2 * np.pi / 3 * v,
