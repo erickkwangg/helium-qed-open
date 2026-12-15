@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """RV3: check that the numbers printed in REPORT.md are the numbers the scripts produced.
 
-Each check recomputes a value from the JSON outputs of rv3_spin_structure.py, rv3_anchors.py and
-rv3_recoil.py (or from rv3_compare_inputs_output.txt), formats it the way the report prints it,
+Each check recomputes a value from the JSON outputs of rv3_spin_structure.py, rv3_anchors.py,
+rv3_recoil.py and rv3_hu18_refit.py (or from rv3_compare_inputs_output.txt), formats it the way the report prints it,
 and looks for that exact string in REPORT.md.  It does not check the reasoning.
 
-Usage:  python reviews/RV3/rv3_check_report.py     (run the three scripts first)
+Usage:  python reviews/RV3/rv3_check_report.py     (run the four scripts first)
 Output: rv3_check_report_output.txt; exit status 1 if any check fails.
 """
 import json
@@ -18,6 +18,7 @@ REPORT = (HERE / "REPORT.md").read_text()
 SP = json.loads((HERE / "rv3_spin_structure.json").read_text())["results"]
 AN = json.loads((HERE / "rv3_anchors.json").read_text())
 RC = json.loads((HERE / "rv3_recoil.json").read_text())
+HU = json.loads((HERE / "rv3_hu18_refit.json").read_text())
 CMP = (HERE / "rv3_compare_inputs_output.txt").read_text()
 
 checks = []
@@ -144,6 +145,39 @@ add("interval row E(4,0)", "−1 110.434" if abs(ivr["E(4,0) m alpha^4"] + 1110.
 add("interval row E_MIX", "+24.967(5)" if abs(ivr["E_MIX"] - 24.967) < 5e-4 else "<changed>")
 small = sum(ivr[k] for k in ("E(7,0) m alpha^7 estimate", "E(4,1)", "E(2,2+)", "E(5,1)", "E_FNS"))
 add("interval small rows", f"{m(small, 3)} together")
+
+# ---- recoil: the two rows for the case that LU16 already subtracted delta
+for key, lab in (("delta already taken off, 3e7", "model at the precursor's pressure: "), ("delta already taken off, 0", "model without collisions: ")):
+    w = RC["what_if"][key]
+    add(f"recoil what-if, {key}", f"{lab}{m(w['b_kHz'], 0)} kHz | {pu(w['interval_th_minus_exp'], u_iv)} | "
+        f"{pu(w['x_LU16'], 0.028)} | {pu(w['x_common'], w['u_common'])} | {w['chi2']:.1f} |")
+
+# ---- HU18 re-fit
+pa, pb, gl = HU["pressure_fit_paper_points"], HU["pressure_fit_my_intercepts"], HU["global"]
+pub0 = HU["published_minus_f0_before_SOD"]
+add("HU18 printed before Doppler", f"| {m(pub0, 1)}(13) | |")
+add("HU18 last step again", f"| {m(pa['F'], 1)}({pa['u_F']:.1f}) | {m(pa['F'] - pub0, 1)} |")
+add("HU18 two steps", f"| {m(pb['F'], 1)}({pb['u_F']:.1f}) | {m(pb['F'] - pub0, 1)} |")
+add("HU18 one fit", f"| {m(gl['C']['F'], 1)}({gl['C']['u_F']:.1f}) | {m(gl['C']['F'] - pub0, 1)} |")
+add("HU18 pressure coefficient", f"{pa['slope']:.3f}({round(1e3 * pa['u_slope'])}) kHz/mTorr")
+add("HU18 intercept uncertainties", f"an uncertainty of {min(HU['my_u_intercepts']):.0f} to {max(HU['my_u_intercepts']):.0f} kHz")
+add("HU18 bars", f"are {min(HU['fig4_bars']):.1f} to {max(HU['fig4_bars']):.1f} kHz, smaller by a factor {min(HU['u_ratio']):.1f} to {max(HU['u_ratio']):.1f}")
+add("HU18 chi2 of model C", f"χ² = {gl['C']['chi2']:.1f} for {gl['C']['dof']} degrees of freedom")
+add("HU18 rescaled uncertainty", f"it is {HU['birge_ratio_model_C'] * gl['C']['u_F']:.1f} kHz")
+add("HU18 curvature", f"c = {m(gl['C1']['c'], 2)}({round(100 * gl['C1']['u_c'])}) kHz/W² ({abs(gl['C1']['c']) / gl['C1']['u_c']:.1f}σ from")
+add("HU18 curvature moves F", f"**{m(gl['C1']['F'] - gl['C']['F'], 0)} kHz, with an uncertainty of {gl['C1']['u_F']:.0f} kHz**")
+add("HU18 pressure curvature", f"({abs(gl['C2']['d']) / gl['C2']['u_d']:.1f}σ; uncertainty {gl['C2']['u_F']:.0f} kHz)")
+add("HU18 width at 15 W", f"of {HU['width_15W_MHz'][0]:.2f}({round(100 * HU['width_15W_MHz'][1])}) MHz")
+add("HU18 broadening", f"at 15 W is {HU['power_broadening_MHz'][0]:.2f}({round(100 * HU['power_broadening_MHz'][1])}) MHz wider, "
+    f"{100 * HU['power_broadening_MHz'][0] / HU['width_zero_power_142mTorr_MHz']:.1f}%")
+sat = HU["saturation_model"]
+e_obs = max(abs(sat["closed_error_at_observed_broadening_kHz"]), abs(sat["open_error_at_observed_broadening_kHz"]))
+e_all = max(abs(sat["closed_error_at_allowed_broadening_kHz"]), abs(sat["open_error_at_allowed_broadening_kHz"]))
+add("HU18 saturation error", f"**{e_obs:.1f} kHz too low**")
+add("HU18 saturation error, upper", f"with {e_all:.1f} kHz")
+add("HU18 broadening needed", f"would need the line to be {sat['open_broadening_for_conflict_MHz']:.0f} MHz wider")
+add("HU18 correction sizes", f"lie {abs(HU['light_shift_range_kHz'][0]) / 1e3:.2f}–{abs(HU['light_shift_range_kHz'][1]) / 1e3:.2f} MHz below")
+add("HU18 pressure shift sizes", f"the zero-power values {HU['pressure_shift_range_kHz'][0] / 1e3:.2f}–{HU['pressure_shift_range_kHz'][1] / 1e3:.2f} MHz above")
 
 lines = []
 bad = 0

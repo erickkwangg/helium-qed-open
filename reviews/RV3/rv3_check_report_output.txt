@@ -60,4 +60,25 @@ PASS  Morton residuals                         +4.6, +2.9, +4.6, −2.0 kHz
 PASS  interval row E(4,0)                      −1 110.434
 PASS  interval row E_MIX                       +24.967(5)
 PASS  interval small rows                      +0.375 together
-62 of 62 numbers of REPORT.md match the script outputs.
+PASS  recoil what-if, delta already taken off, 3e7 model at the precursor's pressure: −58 kHz | +0.200(31) | −0.106(28) | +0.058(12) | 42.9 |
+PASS  recoil what-if, delta already taken off, 0 model without collisions: +65 kHz | +0.076(31) | +0.018(28) | +0.079(12) | 7.6 |
+PASS  HU18 printed before Doppler              | +15.8(13) | |
+PASS  HU18 last step again                     | +14.1(9.2) | −1.7 |
+PASS  HU18 two steps                           | +14.0(15.7) | −1.8 |
+PASS  HU18 one fit                             | +14.0(15.7) | −1.8 |
+PASS  HU18 pressure coefficient                0.927(92) kHz/mTorr
+PASS  HU18 intercept uncertainties             an uncertainty of 15 to 27 kHz
+PASS  HU18 bars                                are 8.8 to 15.7 kHz, smaller by a factor 1.5 to 1.7
+PASS  HU18 chi2 of model C                     χ² = 5.6 for 13 degrees of freedom
+PASS  HU18 rescaled uncertainty                it is 10.3 kHz
+PASS  HU18 curvature                           c = +0.42(33) kHz/W² (1.3σ from
+PASS  HU18 curvature moves F                   **+66 kHz, with an uncertainty of 54 kHz**
+PASS  HU18 pressure curvature                  (0.0σ; uncertainty 28 kHz)
+PASS  HU18 width at 15 W                       of 17.82(4) MHz
+PASS  HU18 broadening                          at 15 W is 0.46(6) MHz wider, 2.6%
+PASS  HU18 saturation error                    **3.8 kHz too low**
+PASS  HU18 saturation error, upper             with 4.9 kHz
+PASS  HU18 broadening needed                   would need the line to be 15 MHz wider
+PASS  HU18 correction sizes                    lie 0.15–0.34 MHz below
+PASS  HU18 pressure shift sizes                the zero-power values 0.03–0.18 MHz above
+83 of 83 numbers of REPORT.md match the script outputs.

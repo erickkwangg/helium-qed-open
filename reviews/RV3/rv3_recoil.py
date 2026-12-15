@@ -187,10 +187,12 @@ u_do0 = math.sqrt(max(u_do**2 - u_c25**2, 0.0))
 u_hu0 = math.sqrt(max(u_hu**2 - u_c25**2, 0.0))
 iv = float(AN["interval"]["th_minus_exp"])
 u_iv = float(AN["interval"]["u"])
-out(f"   {'b (kHz)':>24s} {'interval th-exp (MHz)':>24s} {'x(LU16) (MHz)':>18s} {'common x, 3 meas.':>22s} {'chi^2 (2 dof)':>14s}")
+out(f"   {'b (kHz)':>34s} {'interval th-exp (MHz)':>24s} {'x(LU16) (MHz)':>18s} {'common x, 3 meas.':>22s} {'chi^2 (2 dof)':>14s}")
 CONS = {}
 for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("delta", delta),
-                 ("model, gamma_c = 3e7", centre(3e7)), ("model, gamma_c = 0", centre(0.0))):
+                 ("model, gamma_c = 3e7", centre(3e7)), ("model, gamma_c = 0", centre(0.0)),
+                 ("delta already taken off, 3e7", centre(3e7) - delta),
+                 ("delta already taken off, 0", centre(0.0) - delta)):
     bm = b / 1e3
     xl = x_lu + bm
     w = [1 / u_lu0**2, 1 / u_do0**2, 1 / u_hu0**2]
@@ -199,10 +201,14 @@ for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("del
     chi2 = sum((a - xb) ** 2 * c for a, c in zip(xs, w))
     CONS[label] = {"b_kHz": b, "interval_th_minus_exp": iv - bm, "x_LU16": xl, "x_common": xb,
                    "u_common": math.sqrt(1 / sum(w)), "chi2": chi2}
-    out(f"   {label + f' = {b:.0f}':>24s} {iv - bm:+12.3f} ({u_iv:.3f})     {xl:+.3f} ({u_lu0:.3f})   "
+    out(f"   {label + f' = {b:.0f}':>34s} {iv - bm:+12.3f} ({u_iv:.3f})     {xl:+.3f} ({u_lu0:.3f})   "
         f"{xb:+.3f} ({math.sqrt(1 / sum(w)):.3f})     {chi2:8.2f}")
 out("   (x is the common shift of the 3D theory asked for by the data; published theory x = 0(0.023),")
 out("    the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)")
+out("   The last two rows: if LU16 did subtract one full delta, the model says the printed value is off by the")
+out("   difference between the dip centre and delta, which can have either sign.  At the precursor's pressure it")
+out("   makes the conflict larger.  So the recoil structure is a systematic of 0.05 to 0.2 MHz whatever was done,")
+out("   unless the doublet was modelled; it removes the conflict only if little or no correction was applied.")
 out("   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.")
 
 if __name__ == "__main__":

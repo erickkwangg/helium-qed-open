@@ -41,14 +41,21 @@
    do not know whether it corrects for this. If it does not, subtracting one recoil frequency
    removes the interval conflict (−0.003(31)) and all three 3D measurements then ask for the
    same shift, **x = +0.092(12)**: 3.5σ from published theory, within 1–2σ of the lead. This
-   is a what-if, not a finding (section 2.4).
-6. **Post-selection cannot be the cause.** It needs an atomic beam and a slit in front of the
+   is a what-if, not a finding. It cuts both ways: if LU16 did subtract a full recoil, my
+   model says the printed value could be off in either direction (section 2.4).
+6. **HU18's analysis holds up.** Its two figures of extrapolations are vector graphics in
+   the arXiv source, so I could read all 20 data points exactly and fit them again. The
+   central value is reproduced to 2 kHz. Its statistical error (13 kHz) lies inside what I
+   find (10–16 kHz). The data alone would allow a curved light shift that moves the result
+   by +66(54) kHz; the line width at 15 W rules that out for saturation, the one mechanism I
+   know (at most 5 kHz). HU18 would have to be 95 kHz too low: 6σ (section 2.5).
+7. **Post-selection cannot be the cause.** It needs an atomic beam and a slit in front of the
    detector. LU16 and HU18 are cell measurements from another laboratory.
-7. **Anchors.** Use C25 for E_I(2³S₁), and C25 − RE18 for E_I(2¹S₀). The direct singlet
+8. **Anchors.** Use C25 for E_I(2³S₁), and C25 − RE18 for E_I(2¹S₀). The direct singlet
    values are 13–58 kHz lower and noisier. The triplet verdicts barely move with the anchor.
    The singlet verdict does: −4.0σ to −0.9σ against published theory (section 4).
-8. **Verdict** (*judgment*, section 5). LU16 is the more likely one to be off: about 60%
-   (anywhere from 50% to 85% can be argued). HU18: about 25%. Both, or neither cleanly: about
+9. **Verdict** (*judgment*, section 5). LU16 is the more likely one to be off: about 65%
+   (anywhere from 50% to 85% can be argued). HU18: about 20%. Both, or neither cleanly: about
    15%. Confidence is low, because the one
    document that would decide it is closed. Reading LU16's analysis for a recoil correction
    costs nothing and comes first. The measurement that would settle it: 2³S₁–3³D₁ by
@@ -85,6 +92,7 @@ RV2's printed table agree too. The 2³P₀–centroid offset is the same, 27 599
 
 Open sources only. Three literature subagents (same model) collected them. I re-read every
 quote I rely on in the downloaded text myself; what I did not re-read is marked (subagent).
+HU18's extrapolations are re-fitted in section 2.5.
 
 ### 2.1 What each paper says about its uncertainty
 
@@ -98,15 +106,16 @@ detection after the discharge is switched off, light enhanced in a cavity.
 - Budget (its Table I): statistical 12.8, second-order Doppler 1, Zeeman < 1, comb 4, overall
   13 kHz. **Both extrapolations sit inside "statistical".** There is no entry for the
   extrapolation model or the line shape.
-- The raw line centres lie about 0.13–0.33 MHz below the zero-power value and 0.03–0.18 MHz
-  above the zero-pressure value (subagent, read from the figures). The corrections are 10 to
-  25 times the final uncertainty.
+- The measured line centres lie 0.15–0.34 MHz below the zero-power values (light shift) and
+  the zero-power values 0.03–0.18 MHz above the zero-pressure value (pressure shift): read
+  from the figures' vector data, section 2.5. The corrections are 2 to 26 times the final
+  uncertainty.
 - Line width at zero pressure and power 11.21(12) MHz: the centre is found to 1/862 of the
   width.
 - *Judgment.* The conditions are clean: no discharge during detection, a gauge on the cell,
   the line at its natural width, linear dependences over a factor 7 in pressure. The weak
-  point is the size of the extrapolations against a purely statistical error bar. I found no
-  mechanism that would give 0.1 MHz.
+  point is the size of the extrapolations against a purely statistical error bar. Section 2.5
+  tests that point with the paper's own data. I found no mechanism that would give 0.1 MHz.
 
 **DO97** (PRL 78, 3658; full text read in a habilitation thesis that reproduces it, HAL
 tel-00204773). Two-photon, 762 nm, Paris. A 6 cm cell, discharge pulsed at 10 kHz, detection
@@ -127,7 +136,9 @@ comb).
   toward the lead by 0.2 to 0.5σ.
 
 **LU16** (PRA 94, 062507). **The full text is not open** (publisher 403, no arXiv version,
-closed in OpenAlex and Semantic Scholar, nothing in CORE). I have the abstract only:
+closed in OpenAlex and Semantic Scholar, nothing in CORE; the one repository record, at a
+co-author's institute, says "There are no files associated with this item", archived copy of
+2020-06-13). I have the abstract only:
 510 059 755.352(28) MHz, "in an rf discharged sealed-off helium cell using intermodulated
 fluorescence spectroscopy". **I could not establish LU16's error budget, its pressures, its
 pressure-shift coefficient, or any power or discharge dependence.** This is the largest gap of
@@ -144,6 +155,11 @@ What the open precursor of the same experiment says (arXiv:1504.04968v1, Appl. P
 - *Anticipated* budget for 2³P–3³D: statistical 30, comb 2, lock 2, Zeeman < 1, pressure
   shift 10, total 44 kHz. No measured pressure coefficient is given.
 - The word "recoil" does not occur in the paper (section 2.4).
+
+LU16's reference list (Crossref, 20 entries, titles looked up) shows that its analysis goes
+beyond the precursor's: it cites two papers on quantum-interference shifts in saturated
+fluorescence spectroscopy of helium (Marsman, Horbatsch and Hessels, PRA 89, 043403 and PRA
+91, 062506). So LU16 did think about line-shape systematics. What it concluded I cannot see.
 
 Sizes, for scale (`rv3_anchors.py` section 8). The two measured pressure coefficients of 3D
 lines are 0.4(3) and 0.927(92) MHz/Torr. At 200 mTorr these are shifts of 0.08 and 0.19 MHz:
@@ -221,6 +237,15 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
 | δ = 144 kHz | −0.003(31) | +0.097(28) | **+0.092(12)** | 2.0 |
 | model at the precursor's pressure = 86 kHz | +0.056(31) | +0.039(28) | +0.083(12) | 4.9 |
 | model, no collisions = 210 kHz | −0.068(31) | +0.163(28) | +0.103(12) | 7.3 |
+| δ already subtracted by LU16, model at the precursor's pressure: −58 kHz | +0.200(31) | −0.106(28) | +0.058(12) | 42.9 |
+| δ already subtracted by LU16, model without collisions: +65 kHz | +0.076(31) | +0.018(28) | +0.079(12) | 7.6 |
+
+- **It cuts both ways.** The last two rows are the case that LU16 did subtract one full δ.
+  Then the printed value is off by the difference between the dip centre and δ, and that
+  difference can have either sign. At the precursor's pressure it would make the conflict
+  larger. So the recoil structure is a systematic of 0.05–0.2 MHz whatever was done, unless
+  the doublet was modelled with the collision rates. It removes the conflict only if little
+  or no correction was applied. LU16's total uncertainty is 0.028.
 
 - **Reading.** The conflict (0.142(31)) equals one recoil frequency (0.144) within its error.
   That can be a coincidence. *Judgment*: a chance match within ±31 kHz has a probability of
@@ -228,7 +253,73 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
   it is cheap to test: **read LU16's analysis section and see whether a recoil correction is
   applied, and of what size.**
 
-### 2.5 Which measurement is more likely off
+### 2.5 HU18's extrapolations, re-fitted from its own figures
+
+`rv3_hu18_refit.py`; output `rv3_hu18_refit_output.txt`. All numbers here are estimates from
+weighted least squares, with the plotted error bars taken as 1σ.
+
+**The data.** HU18's Fig. 3 (frequency against light power at five pressures) and Fig. 4
+(zero-power frequency against pressure) are vector graphics in the arXiv source
+(arXiv:1710.08659v1, `fig_3.eps`, `fig_4.eps`). The script reads the 20 points, their error
+bars and the paper's fitted lines from the drawing commands. One drawing unit is 0.24 kHz in
+Fig. 3 and 0.11 kHz in Fig. 4, so nothing is digitized by eye. The read-out reproduces what
+the text prints: pressures 28.2 to 192.2 mTorr (142.6 against the 142.5 of a caption), light
+shift slopes of 15.9 and 20.7 kHz/W at the two ends (text: 15.9(1.5) and 20.6(2.2)), and a
+pressure coefficient of 0.927(92) kHz/mTorr (text: 927(92) kHz/Torr).
+
+**Result 1: the central value is reproduced.**
+
+| fit | f − 594 414 291 780 kHz, before the +7.2 kHz Doppler correction | minus printed |
+|---|---|---|
+| printed, 803(13) − 780 − 7.2 | +15.8(13) | |
+| the paper's last step again (its five points, its bars) | +14.1(9.2) | −1.7 |
+| my two steps, uncertainties propagated from the bars of Fig. 3 | +14.0(15.7) | −1.8 |
+| one fit of all 20 points, a light-shift slope per pressure | +14.0(15.7) | −1.8 |
+
+**Result 2: the error bar is fair, though I cannot reproduce it.**
+
+- My straight-line fits of the five power series are the paper's lines (intercepts to
+  0.6 kHz, slopes to 0.04 kHz/W), and my slope uncertainties are the two the paper prints.
+  So the paper weighted as I do.
+- The same fits give the five zero-power intercepts an uncertainty of 15 to 27 kHz. The bars
+  the paper carries into Fig. 4 are 8.8 to 15.7 kHz, smaller by a factor 1.5 to 1.7. I could
+  not find what they are.
+- The paper's last fit gives 9.2 kHz with those bars. The paper prints 12.8 kHz. I could not
+  reproduce that number either.
+- With the uncertainties the plotted bars imply, the result is 15.7 kHz. But the 20 points
+  scatter less than their bars say (χ² = 5.6 for 13 degrees of freedom). Rescaled to the
+  scatter it is 10.3 kHz. **The printed 13 kHz lies between the two.**
+
+**Result 3: the data do not prove the light shift is linear, but the line width does.**
+
+- The powers run from 7.9 to 16.7 W. The extrapolation to zero covers twice the span of the
+  data. If one curvature term c·P² is added to the fit, c = +0.42(33) kHz/W² (1.3σ from
+  zero) and the result moves by **+66 kHz, with an uncertainty of 54 kHz**. That is the
+  direction and nearly the size the 3D conflict asks for (95 kHz). A curvature in pressure
+  is not seen (0.0σ; uncertainty 28 kHz).
+- So linearity in power has to come from physics. The mechanism that bends a light shift is
+  saturation: where the light is strongest the atoms are used up, so the strongly shifted
+  atoms count less as the power grows. Saturation also widens the line. HU18's Fig. 2 is one
+  spectrum at 15 W and 142.5 mTorr (50 points, vector data). My Lorentzian fit gives a width
+  of 17.82(4) MHz. Fig. 5 gives 17.36(5) MHz for zero power at the same pressure. **The line
+  at 15 W is 0.46(6) MHz wider, 2.6%.**
+- In a model of a saturating two-photon line in a Gaussian beam (mine, two variants, an
+  estimate) a broadening of 0.46 MHz goes with an intercept that is **3.8 kHz too low**; a
+  broadening of 0.58 MHz (two standard errors more) with 4.9 kHz. An intercept 95 kHz too
+  low would need the line to be 15 MHz wider (85%) in one variant and is not reached at any
+  saturation in the other.
+- **So saturation can make HU18 too low by about 4 kHz, not by 95.** This rests on one
+  published spectrum and one mechanism. I know no other mechanism that bends a light shift
+  of 0.3 MHz on a line 11 MHz wide.
+
+Two side remarks. The light-shift slope differs from pressure to pressure by more than a
+smooth law allows (a fit with one slope, or a slope linear in pressure, has χ² = 68–69 for
+16–17 degrees of freedom). A light shift per watt should not depend on pressure; a power
+calibration that drifts between series would do this, and it does not move the intercepts.
+Fitting a slope per series, as the paper does, is right. And the text says the slope falls
+from 20.6 to 15.9 kHz/W "as pressure increases"; in the figure it rises.
+
+### 2.6 Which measurement is more likely off
 
 The shift each measurement asks for (`rv3_anchors.py` sections 2, 4, 5; C25 anchor):
 
@@ -250,12 +341,15 @@ common to all three and is not in these numbers.
   error).
 - **For "LU16 is off".** Its conditions are the worst of the three: a running discharge, a
   sealed cell, a line nearly three times its natural width in the precursor, a pressure shift that
-  could be as large as the conflict, and a recoil shift that is exactly as large as the
-  conflict. Its analysis cannot be examined. HU18's can, and I found nothing in it.
-- ***Judgment.*** **LU16 is more likely the one that is off: about 60%.** HU18: about 25%.
+  could be as large as the conflict, and a recoil structure that is as large as the
+  conflict. Its analysis cannot be examined. HU18's can: its two extrapolations are
+  reproduced, its error bar is fair, and the one loophole in its data is closed by its own
+  line widths (section 2.5).
+- ***Judgment.*** **LU16 is more likely the one that is off: about 65%.** HU18: about 20%.
   Both, or an anchor problem that leaves no clean answer: about 15%. Before I found the
-  recoil candidate I had this the other way round, near 35:45. My confidence is low. The
-  60% would move above 90% or below 30% on reading one paragraph of LU16.
+  recoil candidate I had this the other way round, near 35:45; the re-fit of HU18 moved
+  another 5 points. My confidence is low. The 65% would move above 90% or below 30% on
+  reading one paragraph of LU16.
 
 ## 3. Item 3 — the spin-dependent 3D theory
 
@@ -457,14 +551,14 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 
 | resolution | probability | what it implies for the lead |
 |---|---|---|
-| **R1. LU16 is too high by 0.1–0.17 MHz** (recoil, pressure, or else). HU18 is right. | **about 60%** | The 3D levels sit about 0.09 below published theory: x = +0.091(13) from HU18 and DO97. That is 3.4σ from published theory and 1–2σ from the lead. **The lead would pass its first test outside n = 2.** The remaining gap to +0.118 is 1.7σ of the data; RV1's +0.100 fits better. |
-| **R2. HU18 is too low by about 0.1 MHz.** LU16 is right. | **about 25%** | x = −0.035(25) from LU16 and DO97. Published theory holds at 3D. The lead, applied as a shift on top of Y20, is wrong at 3D by 4σ, and its success at n = 2 would then be in doubt too. |
+| **R1. LU16 is too high by 0.1–0.17 MHz** (recoil, pressure, or else). HU18 is right. | **about 65%** | The 3D levels sit about 0.09 below published theory: x = +0.091(13) from HU18 and DO97. That is 3.4σ from published theory and 1–2σ from the lead. **The lead would pass its first test outside n = 2.** The remaining gap to +0.118 is 1.7σ of the data; RV1's +0.100 fits better. |
+| **R2. HU18 is too low by about 0.1 MHz.** LU16 is right. | **about 20%** | x = −0.035(25) from LU16 and DO97. Published theory holds at 3D. The lead, applied as a shift on top of Y20, is wrong at 3D by 4σ, and its success at n = 2 would then be in doubt too. |
 | **R3. Both are off, or an anchor is.** | about 15% | No information. One example: C25 is 0.058 too high, as the singlet data and WW25 hint at 2σ combined. Then x moves down by 0.058 for all three and the lead is disfavoured, but LU16 and HU18 still disagree. |
 | R4. The theory of the interval is wrong by 0.14 MHz. | under 2% | Excluded by section 3 for the term that RV2 asked about. |
 
 - The split between R1 and R2 rests on documents more than on data. The 3D numbers alone
-  lean 2 to 1 toward R2 (section 2.5). The state of LU16's documentation and the recoil
-  coincidence lean further the other way.
+  lean 2 to 1 toward R2 (section 2.6). The state of LU16's documentation, the recoil
+  coincidence and the re-fit of HU18 (section 2.5) lean further the other way.
 - **Under none of these is the lead confirmed or refuted today.** RV2's statement that the
   3D test "cannot be read as a verdict" stands. What changes is where to look: at LU16.
 
@@ -490,7 +584,9 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 | inputs agree with RV2 | blind transcription committed first; Decimal comparison by script |
 | interval conflict, x per measurement, anchor table, fits | `rv3_anchors.py`, exact sums of the blind inputs; uncertainties in quadrature |
 | DO97's budget and conditions | read in the PRL text reproduced in HAL tel-00204773 |
-| HU18's budget and conditions | read in the arXiv LaTeX; figure readings are a subagent's |
+| HU18's budget and conditions | read in the arXiv LaTeX |
+| HU18's extrapolations | all 20 points, bars and lines read from the vector figures of the arXiv source and fitted again; read-out checked against five numbers printed in the text (`rv3_hu18_refit.py`) |
+| HU18's light shift is linear | line width at 15 W against zero power, from the paper's Figs. 2 and 5, and my saturation model (two variants) |
 | LU16's precursor | read in arXiv:1504.04968v1; searched for "recoil" and "pressure" |
 | post-selection mechanism | read in arXiv:2411.09958v1 |
 | CL21's correction; Chi 2026 and Drake 2025 values | read in the dissertation text and the arXiv LaTeX tables |
@@ -503,6 +599,9 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 
 - LU16's full text was not read. Everything about LU16's handling of pressure and recoil is
   inference.
+- The re-fit of HU18 uses the points as plotted. It cannot see what is not plotted: the 12
+  spectra behind each point, the fit of each spectrum, the frequency chain. The saturation
+  model is local (no transit dynamics) and is checked only in its no-saturation limit.
 - The recoil-doublet model is a rate-equation model, solved two ways. It leaves out optical
   coherences, the random recoil of the spontaneous photon, radiation trapping and the
   detection geometry. A full line-shape calculation for intermodulated fluorescence was not
@@ -528,4 +627,5 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 | `rv3_spin_structure.py`, `.json`, `_output.txt` | item 3: the long-range model |
 | `rv3_anchors.py`, `.json`, `_output.txt` | items 2, 4, 5: anchors, interval, fits |
 | `rv3_recoil.py`, `.json`, `_output.txt` | item 2: the recoil candidate for LU16 |
+| `rv3_hu18_refit.py`, `.json`, `_output.txt`, `rv3_hu18_figdata.json` | item 2: HU18's extrapolations re-fitted; the points read from its figures |
 | `rv3_check_report.py`, `_output.txt` | the numbers of this report against the outputs |

@@ -83,7 +83,7 @@ def read_figure(path):
         tx, ty = int(m.group(1)), -int(m.group(2))
         if (tx, ty) == (0, 0):
             continue                                    # pieces of the rotated axis title
-        if ty > y_bottom:
+        if ty > y_bottom + 60:                          # the row of labels under the axis
             xl.append((tx, int(t.group(1))))
         elif tx < x_left:
             yl.append((ty, int(t.group(1))))
@@ -162,11 +162,49 @@ def read_figure(path):
     return res
 
 
+def read_spectrum(path):
+    """The spectrum of HU18's Fig. 2 (file Fig_2.eps): 50 points and the paper's fitted curve at the same abscissas.
+    x in the units of the figure's frequency axis (MHz); y in drawing units, signal upward."""
+    body = _body(path)
+    first_block = next(i for i, l in enumerate(body) if l.startswith("pathproc"))
+    head, data = body[:first_block], body[first_block:]
+    segs = _segments(head)
+    y_axis = max(s[1] for s in segs if s[1] == s[3] and abs(s[2] - s[0]) > 1000)        # bottom of the main panel
+    xt = sorted({s[0] for s in segs if s[0] == s[2] and s[1] == y_axis and abs(s[3] - s[1]) == 34})
+    xl = []
+    for a, b in zip(body, body[1:]):                       # these labels are drawn after the residual panel
+        m = re.match(r"/\S+ \d+ self (-?\d+) (-?\d+) m", a)
+        t = re.fullmatch(r"\((-?\d+)\)\[[\d ]+\] xs", b)
+        if m and t and -int(m.group(2)) > y_axis + 300:                                 # the frequency labels, below both panels
+            xl.append((int(m.group(1)), int(t.group(1))))
+    xv = [v for _, v in sorted(xl)]
+    assert len(xv) == len(xt) == 7, (xv, xt)
+    ax, bx = np.polyfit(xt, xv, 1)
+    assert max(abs(np.polyval([ax, bx], xt) - xv)) < 0.6 * abs(ax)
+    blocks, cur = [], []
+    for l in data:
+        if l.startswith("pathproc"):
+            if cur:
+                blocks.append(cur)
+            cur = []
+        else:
+            cur.append(l)
+    blocks.append(cur)
+    pts = [(int(m.group(1)), int(m.group(2))) for l in blocks[0] for m in [re.fullmatch(r"(-?\d+) (-?\d+) 14 0 360\s+a", l)] if m]
+    curve = [(int(m.group(1)), int(m.group(2))) for l in blocks[1] for m in [re.fullmatch(r"(-?\d+) (-?\d+) [ml]", l)] if m]
+    assert len(pts) == 50 and len(curve) == 50
+    return {"file": pathlib.Path(path).name, "x_per_unit": ax,
+            "points": [[ax * x + bx, float(y_axis - y)] for x, y in pts],
+            "paper_curve": [[ax * x + bx, float(y_axis - y)] for x, y in curve]}
+
+
 def extract(directory):
     d = pathlib.Path(directory)
     data = {"_source": "arXiv:1710.08659v1, files fig_3.eps (power) and fig_4.eps (pressure); "
-                       "x in W or mTorr, y = f - f0 in kHz with f0 = 594 414 291 780 kHz, third number = half error bar",
-            "fig3_power": read_figure(d / "fig_3.eps"), "fig4_pressure": read_figure(d / "fig_4.eps")}
+                       "x in W or mTorr, y = f - f0 in kHz with f0 = 594 414 291 780 kHz, third number = half error bar; "
+                       "fig_5.eps: line width (MHz) against pressure; Fig_2.eps: one spectrum (15 W, 142.5 mTorr), signal in drawing units",
+            "fig3_power": read_figure(d / "fig_3.eps"), "fig4_pressure": read_figure(d / "fig_4.eps"),
+            "fig5_width": read_figure(d / "fig_5.eps"), "fig2_spectrum": read_spectrum(d / "Fig_2.eps")}
     (HERE / "rv3_hu18_figdata.json").write_text(json.dumps(data, indent=1))
     return data
 
@@ -252,6 +290,8 @@ out(f"   are {P4[:, 2].min():.1f} to {P4[:, 2].max():.1f} kHz: smaller by a fact
 out("   (The extrapolation runs from 8-17 W down to 0, about twice the span of the data, so an intercept is")
 out("   much less certain than a point.)")
 out(f"   Sum of chi2: {chi_tot:.2f} for {dof_tot} degrees of freedom.  The points lie closer to the lines than their bars say.")
+LS = np.concatenate([m[2] * s_[:, 0] for m, s_ in zip(MINE, S3)])          # light shift at each measured point, kHz
+out(f"   Size of the corrections: the light shift at the measured powers is {LS.max():.0f} to {LS.min():.0f} kHz;")
 
 # ------------------------------------------------------------------ 3. the pressure extrapolation
 out("")
@@ -265,6 +305,7 @@ c_b, u_b, s_b, us_b, chi_b = line_fit(P4[:, 0], MINE[:, 0], MINE[:, 1])
 out(f"   (b) my intercepts with their propagated uncertainties: f - f0 = {c_b:+6.1f} ({u_b:4.1f}),  slope {s_b:.3f} ({us_b:.3f}) kHz/mTorr,"
     f"  chi2 = {chi_b:.2f}/3")
 assert abs(s_a - 0.927) < 0.002 and abs(us_a - 0.092) < 0.002
+out(f"   Size of the corrections: the pressure shift at the five pressures is +{s_a * P4[0, 0]:.0f} to +{s_a * P4[-1, 0]:.0f} kHz.")
 out("   Fit (a) is the paper's fit: slope and slope uncertainty are the printed 927(92).  Its intercept uncertainty is")
 out(f"   {u_a:.1f} kHz.  The paper prints 12.8 kHz as its statistical uncertainty; I could not reproduce that number.")
 out(f"   With the intercept uncertainties that the plotted bars imply, fit (b), it is {u_b:.1f} kHz.")
@@ -330,10 +371,134 @@ dmax = max(abs(c_a - pub), abs(c_b - pub), abs(gC["F"] - pub))
 out(f"   The central value is reproduced to {dmax:.1f} kHz.  (3b) and (4C) are the same fit done two ways.")
 out(f"   The printed 13 kHz lies inside the range {birge * gC['u_F']:.0f}-{gC['u_F']:.0f} kHz found here.  HU18's number and its error bar stand,")
 out("   as far as the two extrapolations go.")
-need = 1e3 * 0.0955
+need = 1e3 * float(json.loads((HERE / "rv3_anchors.json").read_text())["anchors"]["C25 (direct, QDT extrapolation)"]["x_HU18"][0])
 out(f"   The 3D conflict would need HU18 to be {need:.0f} kHz too low: {need / 13:.1f} printed sigma, {need / gC['u_F']:.1f} sigma with {gC['u_F']:.1f} kHz.")
 out(f"   The one curvature that the data hint at (C1, {abs(gC1['c']) / gC1['u_c']:.1f} sigma) would move HU18 {'down' if gC1['F'] < gC['F'] else 'up'} by {abs(gC1['F'] - gC['F']):.0f} kHz: "
     f"{'the wrong way' if gC1['F'] < gC['F'] else 'the way the conflict asks'}.")
+
+# ------------------------------------------------------------------ 6. is the light shift linear?  a test by the line width
+out("")
+out("6. Can the light shift be curved between 0 and 8 W?  A test with the line widths (HU18's Figs. 2 and 5)")
+out("   The only mechanism I know that bends a light shift at these powers is saturation: where the light is strongest")
+out("   the atoms are used up, so the strongly shifted atoms count less as the power grows.  Saturation also widens the")
+out("   line.  So the width at high power, against the width at zero power, bounds the bending.")
+
+
+def lorentz_fit(x, y):
+    """Least-squares fit of A (w/2)^2 / ((x-x0)^2 + (w/2)^2) + c0 + c1 x (the paper's line shape).  Damped Gauss-Newton."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    th = np.array([y.max() - y.min(), x[np.argmax(y)], 15.0, y.min(), 0.0])
+
+    def model(t):
+        return t[0] * (t[2] / 2) ** 2 / ((x - t[1]) ** 2 + (t[2] / 2) ** 2) + t[3] + t[4] * x
+
+    lam = 1e-3
+    cost = ((model(th) - y) ** 2).sum()
+    for _ in range(200):
+        J = np.empty((len(x), 5))
+        for k in range(5):
+            h = 1e-6 * max(1.0, abs(th[k]))
+            tp, tm = th.copy(), th.copy()
+            tp[k] += h
+            tm[k] -= h
+            J[:, k] = (model(tp) - model(tm)) / (2 * h)
+        r = y - model(th)
+        H = J.T @ J
+        step = np.linalg.solve(H + lam * np.diag(np.diag(H)), J.T @ r)
+        new_cost = ((model(th + step) - y) ** 2).sum()
+        if new_cost < cost:
+            done = cost - new_cost < 1e-14 * cost
+            th, cost, lam = th + step, new_cost, lam / 3
+            if done:
+                break
+        else:
+            lam *= 5
+    cov = np.linalg.inv(J.T @ J) * cost / (len(x) - 5)
+    return th, np.sqrt(np.diag(cov))
+
+
+SP = np.array(DATA["fig2_spectrum"]["points"])
+CU = np.array(DATA["fig2_spectrum"]["paper_curve"])
+th_d, u_d = lorentz_fit(SP[:, 0], SP[:, 1])
+th_c, _ = lorentz_fit(CU[:, 0], CU[:, 1])
+W5 = np.array(DATA["fig5_width"]["series"][0])
+W5 = W5[np.argsort(W5[:, 0])]
+l5 = DATA["fig5_width"]["lines"][0]
+c5, u5, s5, us5, chi5 = line_fit(W5[:, 0], W5[:, 1], W5[:, 2])
+c5u, _, s5u, _, _ = line_fit(W5[:, 0], W5[:, 1], np.ones(5))
+w0_142 = float(W5[3, 1])
+out(f"   Fig. 5, widths at zero power (MHz): {', '.join(f'{v:.2f}' for v in W5[:, 1])} at the five pressures;")
+out(f"      its line: {l5['intercept']:.2f} + {1e3 * l5['slope']:.1f} p/Torr.  My fits: unweighted {c5u:.2f} + {1e3 * s5u:.1f} p/Torr; weighted {c5:.2f} + {1e3 * s5:.1f} p/Torr (chi2 {chi5:.0f}/3).")
+out(f"      The paper prints 11.21(12) MHz for zero pressure; the line in its own figure gives {l5['intercept']:.2f}.  (A side remark;")
+out("      it does not touch the frequency.)")
+out(f"   Fig. 2, one spectrum at 15 W and 142.5 mTorr, 50 points: my Lorentzian fit gives a width of {abs(th_d[2]):.2f} ({u_d[2]:.2f}) MHz")
+out(f"      on the figure's frequency axis; the paper's own curve has {abs(th_c[2]):.2f}.  (The axis must be the atomic frequency:")
+out("      read as laser frequency the width would be twice the Fig. 5 value.)")
+broad = abs(th_d[2]) - w0_142
+u_broad = math.hypot(u_d[2], float(W5[3, 2]))
+out(f"   Width at 15 W minus width at zero power, same pressure: {abs(th_d[2]):.2f} - {w0_142:.2f} = {broad:+.2f} ({u_broad:.2f}) MHz, {100 * broad / w0_142:+.1f}%.")
+out("   The line at 15 W is wider by half a MHz, no more.")
+
+
+def sat_model(s15, form, gamma=w0_142, slope=18.3, powers=(8.0, 10.0, 12.0, 14.0, 16.0)):
+    """Fitted centre (kHz) and width (MHz) of a two-photon line in a Gaussian beam with local saturation.
+
+    Radial variable q = r^2/w^2.  Intensity ~ exp(-2q); two-photon saturation parameter s = s0 exp(-4q) with
+    s0 = s15 (P/15)^2; light shift = -1.5 slope P exp(-2q) (so that the unsaturated line moves by -slope P);
+    local signal g(s L): 'closed' s L / (1 + s L), 'open' 1 - exp(-s L), L a Lorentzian of width gamma.
+    A model for an estimate: no transit dynamics, no standing-wave structure."""
+    q = np.linspace(0.0, 7.0, 1401)
+    det = np.linspace(-33.0, 33.0, 133)                    # MHz, the span of the paper's spectrum
+    res = []
+    for P in powers + (15.0,):
+        s0 = s15 * (P / 15.0) ** 2
+        shift = -1.5 * slope * 1e-3 * P * np.exp(-2 * q)   # MHz
+        sig = np.empty_like(det)
+        for i, d in enumerate(det):
+            u = s0 * np.exp(-4 * q) * (gamma / 2) ** 2 / ((d - shift) ** 2 + (gamma / 2) ** 2)
+            g = u / (1 + u) if form == "closed" else 1 - np.exp(-u)
+            sig[i] = np.trapezoid(g, q)
+        th, _ = lorentz_fit(det, sig / sig.max())
+        res.append((P, 1e3 * th[1], abs(th[2])))
+    res = np.array(res)
+    fit = np.polyfit(res[:-1, 0], res[:-1, 1], 1)          # straight line through 8-16 W, as in the experiment
+    return fit[1], fit[0], res[-1, 2] - gamma              # intercept error (kHz), apparent slope, broadening at 15 W (MHz)
+
+
+out("   Model of a saturating two-photon line in a Gaussian beam (mine, an estimate; see the function sat_model):")
+out("      s(15 W)    closed system: intercept error, broadening at 15 W     open system: intercept error, broadening at 15 W")
+SAT = {}
+S_GRID = (0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0)
+e0, _, b0 = sat_model(1e-6, "closed")
+assert abs(e0) < 0.5 and abs(b0) < 0.05                    # no saturation: no error, no broadening
+for s15 in S_GRID:
+    ec, _, bc = sat_model(s15, "closed")
+    eo, _, bo = sat_model(s15, "open")
+    SAT[str(s15)] = {"closed": [float(ec), float(bc)], "open": [float(eo), float(bo)]}
+    out(f"      {s15:6.2f}        {ec:+8.1f} kHz    {bc:+6.2f} MHz ({100 * bc / w0_142:+5.1f}%)               {eo:+8.1f} kHz    {bo:+6.2f} MHz ({100 * bo / w0_142:+5.1f}%)")
+out("   (negative intercept error: the straight line through 8-16 W ends below the true frequency, HU18 too low.)")
+allowed = broad + 2 * u_broad
+for form in ("closed", "open"):
+    e = np.array([0.0] + [SAT[str(k)][form][0] for k in S_GRID])
+    bq = np.array([0.0] + [SAT[str(k)][form][1] for k in S_GRID])
+    e_obs = float(np.interp(broad, bq, e))
+    e_allowed = float(np.interp(allowed, bq, e))
+    SAT[form + "_error_at_observed_broadening_kHz"] = e_obs
+    SAT[form + "_error_at_allowed_broadening_kHz"] = e_allowed
+    if e.min() <= -need:
+        b_need = float(np.interp(-need, e[::-1], bq[::-1]))
+        txt = f"goes with a line {b_need:.0f} MHz ({100 * b_need / w0_142:.0f}%) wider at 15 W than at zero power"
+    else:
+        b_need = float(bq[-1])
+        txt = (f"is not reached: at s = {S_GRID[-1]:.0f} the error is {e[-1]:+.0f} kHz and the line is {bq[-1]:.0f} MHz "
+               f"({100 * bq[-1] / w0_142:.0f}%) wider")
+    SAT[form + "_broadening_for_conflict_MHz"] = b_need
+    out(f"   {form:6s} system: the observed broadening, {broad:.2f} MHz, goes with an intercept error of {e_obs:+.1f} kHz;"
+        f" {allowed:.2f} MHz (plus twice its error) with {e_allowed:+.1f} kHz.")
+    out(f"            An intercept {need:.0f} kHz too low {txt}.")
+out(f"   Reading: saturation strong enough to make HU18 {need:.0f} kHz too low would have widened the 15 W line by many MHz.")
+out("   The published spectrum is 0.5 MHz wider.  Saturation can account for a few kHz, in the direction 'HU18 too low'.")
+out("   This closes the curvature of fit C1 as far as saturation goes.  It rests on one spectrum and one mechanism.")
 
 RESULT = {"pressures_mTorr": [float(v) for v in P4[:, 0]], "fig4_points": P4[:, 1].tolist(), "fig4_bars": P4[:, 2].tolist(),
           "my_intercepts": MINE[:, 0].tolist(), "my_u_intercepts": MINE[:, 1].tolist(), "u_ratio": ratio.tolist(),
@@ -342,7 +507,13 @@ RESULT = {"pressures_mTorr": [float(v) for v in P4[:, 0]], "fig4_points": P4[:, 
           "pressure_fit_paper_points": {"F": c_a, "u_F": u_a, "slope": s_a, "u_slope": us_a, "chi2": chi_a},
           "pressure_fit_my_intercepts": {"F": c_b, "u_F": u_b, "slope": s_b, "u_slope": us_b, "chi2": chi_b},
           "global": GLOBAL, "published_minus_f0_before_SOD": pub, "birge_ratio_model_C": birge,
-          "max_difference_from_printed": dmax}
+          "light_shift_range_kHz": [float(LS.max()), float(LS.min())],
+          "pressure_shift_range_kHz": [float(s_a * P4[0, 0]), float(s_a * P4[-1, 0])],
+          "max_difference_from_printed": dmax,
+          "width_15W_MHz": [float(abs(th_d[2])), float(u_d[2])], "width_paper_curve_MHz": float(abs(th_c[2])),
+          "width_zero_power_142mTorr_MHz": w0_142, "power_broadening_MHz": [float(broad), float(u_broad)],
+          "fig5_line": l5, "fig5_fit_weighted": [c5, s5], "fig5_fit_unweighted": [float(c5u), float(s5u)],
+          "saturation_model": SAT}
 
 if __name__ == "__main__":
     (HERE / "rv3_hu18_refit_output.txt").write_text("\n".join(lines) + "\n")

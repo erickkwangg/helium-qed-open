@@ -93,6 +93,31 @@ def test_recoil_frequency_and_dip_centre():
         assert abs(num - rec.centre(float(gc))) < 0.5
 
 
+def test_recoil_what_if_cuts_both_ways():
+    """If LU16 already subtracted one recoil, the model's residual error can have either sign."""
+    rec = _load("rv3_recoil")
+    assert rec.CONS["delta already taken off, 3e7"]["b_kHz"] < -50 < 50 < rec.CONS["delta already taken off, 0"]["b_kHz"]
+    assert abs(rec.CONS["delta"]["interval_th_minus_exp"]) < 0.01
+
+
+def test_hu18_extrapolations_refit():
+    """Item 2: HU18's extrapolations fitted again from the points of its figures (the read-out checks are
+    assertions inside the script)."""
+    hu = _load("rv3_hu18_refit")
+    pub = hu.RESULT["published_minus_f0_before_SOD"]
+    assert abs(pub - 15.8) < 1e-9
+    assert abs(hu.c_a - pub) < 2.5 and abs(hu.c_b - pub) < 2.5 and abs(hu.GLOBAL["C"]["F"] - pub) < 2.5
+    assert abs(hu.s_a - 0.927) < 0.002 and abs(hu.us_a - 0.092) < 0.002          # the paper's 927(92) kHz/Torr
+    assert 15.0 < hu.GLOBAL["C"]["u_F"] < 16.5 and 9.5 < hu.birge * hu.GLOBAL["C"]["u_F"] < 11.0
+    assert abs(hu.c_b - hu.GLOBAL["C"]["F"]) < 0.05                              # two steps = one fit
+    assert 1.4 < min(hu.ratio) and max(hu.ratio) < 1.8                           # the bars of its Fig. 4 are too short
+    assert hu.GLOBAL["A"]["chi2"] > 60 and hu.GLOBAL["C"]["chi2"] < 8
+    assert 0.3 < hu.broad < 0.6                                                  # MHz: the line at 15 W is hardly wider
+    sat = hu.SAT
+    assert abs(sat["closed_error_at_allowed_broadening_kHz"]) < 6 and abs(sat["open_error_at_allowed_broadening_kHz"]) < 6
+    assert sat["open_broadening_for_conflict_MHz"] > 10
+
+
 def test_report_numbers_match_outputs():
     """Every number of REPORT.md that the check knows about is the number the scripts produced."""
     chk = _load("rv3_check_report")

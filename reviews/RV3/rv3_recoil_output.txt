@@ -30,12 +30,18 @@ RV3 item 2: photon recoil in LU16's one-photon saturation line (kHz unless said 
    The formula is what the rate equations give.  What the rate equations leave out is listed in the report.
 
 4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b
-                    b (kHz)    interval th-exp (MHz)      x(LU16) (MHz)      common x, 3 meas.  chi^2 (2 dof)
-    none (as published) = 0       +0.142 (0.031)     -0.047 (0.028)   +0.068 (0.012)        22.26
-             0.5 delta = 72       +0.070 (0.031)     +0.025 (0.028)   +0.080 (0.012)         6.62
-                delta = 144       -0.003 (0.031)     +0.097 (0.028)   +0.092 (0.012)         1.99
-   model, gamma_c = 3e7 = 86       +0.056 (0.031)     +0.039 (0.028)   +0.083 (0.012)         4.89
-   model, gamma_c = 0 = 210       -0.068 (0.031)     +0.163 (0.028)   +0.103 (0.012)         7.29
+                              b (kHz)    interval th-exp (MHz)      x(LU16) (MHz)      common x, 3 meas.  chi^2 (2 dof)
+              none (as published) = 0       +0.142 (0.031)     -0.047 (0.028)   +0.068 (0.012)        22.26
+                       0.5 delta = 72       +0.070 (0.031)     +0.025 (0.028)   +0.080 (0.012)         6.62
+                          delta = 144       -0.003 (0.031)     +0.097 (0.028)   +0.092 (0.012)         1.99
+            model, gamma_c = 3e7 = 86       +0.056 (0.031)     +0.039 (0.028)   +0.083 (0.012)         4.89
+             model, gamma_c = 0 = 210       -0.068 (0.031)     +0.163 (0.028)   +0.103 (0.012)         7.29
+   delta already taken off, 3e7 = -58       +0.200 (0.031)     -0.106 (0.028)   +0.058 (0.012)        42.94
+      delta already taken off, 0 = 65       +0.076 (0.031)     +0.018 (0.028)   +0.079 (0.012)         7.61
    (x is the common shift of the 3D theory asked for by the data; published theory x = 0(0.023),
     the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)
+   The last two rows: if LU16 did subtract one full delta, the model says the printed value is off by the
+   difference between the dip centre and delta, which can have either sign.  At the precursor's pressure it
+   makes the conflict larger.  So the recoil structure is a systematic of 0.05 to 0.2 MHz whatever was done,
+   unless the doublet was modelled; it removes the conflict only if little or no correction was applied.
    This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.
