@@ -2,7 +2,7 @@
 
 Lead task. Run 1 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Everything here is **exploratory** (DEVIATIONS.md D-010). Results marked *exact* are SymPy identities checked in code. Numbers are **estimates**, with the uncertainty stated. *Judgment* marks my opinions.
 
-**Status after run 2: in progress.** Run 2 added section 10: the low-excitation end computed from the two-electron wave functions (+0.003 and −0.002 α⁷m at leading order). The α⁶ part of the key check is still open. The rest of this paragraph is run 1's status.
+**Status after run 2: in progress.** Run 2 added section 10: the low-excitation end computed from the two-electron wave functions (+0.003 and −0.002 α⁷m at leading order), and the key check at α⁶ for class T (matches N1's potential at large distance). Class CT of the key check is still open. The rest of this paragraph is run 1's status.
 
 **Status after run 1: in progress.** Done: a new way to look at N1's number (section 2), where it comes from (section 3), step 1 for the quadrupole (section 4), step 3 (section 5), and a formulation for step 2 with reasons (section 6). **Not done: the two-electron evaluation of step 2 and its α-expansion check.** So the uncertainty in section 7 is still a judgment, now with computed numbers behind most of it. Section 8 says where to resume.
 
@@ -210,6 +210,7 @@ Run 2 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Explorat
 
   Here n(r) is the spherically averaged density of both electrons, from the correlated, antisymmetrized wave function.
 - The first term is the change of the response by everything the model leaves out near the core: the outer electron's own density there (the model treats it as 1s-like), penetration and polarization. The last two are the electron–electron force inside the response; they are H3's Q10 and Q18. Exchange and correlation are in the wave function. The outer electron's own current (N1's "outer p·A twice") is included: the sum runs over both electrons.
+- Class split (*exact*, part A): of the distance-independent term, class T carries 31/32 and class CT 1/32. The same split of the kernel gives N1's 1/4 at α⁶ and 8/88 of the α⁷ logarithm. The two-electron form above is class T's (one electron's current twice, the other's seagull, both labelings). For the CT part the same operator is used; with 1/32 of a 0.003 effect, that is an error below 10⁻⁴ α⁷m.
 - The closure identity Σ f w³ = (2/3)⟨|∇V|²⟩ is the standard one ([H, p] = i∇V); it is not derived in code, but part B checks its consequence numerically. The gradient algebra for V = −Z/r₁ − Z/r₂ + 1/r₁₂ is checked with SymPy (part A).
 
 **Check on a solvable case** (part B; *exact* value, *estimate* for the sums). For a hydrogenic 2s orbital against 1s, the density integral is (1/3)(5/4 − 2 ln 2) (SymPy), so 8D₃ = −0.363 451 629 653 per unit 1s density at the nucleus. The exact oscillator strengths of run 1 give for Σ[8f(2s) − f(1s)]w³ the partial sums −0.3318, −0.3531, −0.3601, −0.3624, −0.3631 up to w = 10³ … 10⁷, and −0.363 451 629 652 extrapolated: agreement to 7 × 10⁻¹³. Each sum alone is 7552 at w = 10⁷.
@@ -242,9 +243,32 @@ So the leading order has the right sign and overestimates the size, by a factor 
 **What this settles, and what it does not.**
 - The two sized entries of section 7 are replaced by a computed number: **+0.003 (2³S) and −0.002 (2³P) α⁷m at leading order, and about half of that after the cut-off** (*judgment* for the half). N1's size for exchange inside the potential was 0.21 and 0.11.
 - It is the leading term in x = w r₁₂/c only. The next terms weight the difference of the spectra with w⁴r₁₂ ln and higher. Since the full fold is below the leading order for every excitation, I take the leading-order size as the uncertainty of this entry: ±0.004 (*judgment*; not a bound, because the difference of the spectra could change sign).
-- **The α-expansion key check of step 2 is still open at α⁶.**
-  - At α⁷ it holds by construction: per excitation the α⁷ term is (22/15) f w²[ln 2x + γ − 193/165], and Σ f w² over the true two-electron spectrum is (1/3)⟨∇₁²V⟩ = (4π/3)⟨Zδ³(r₁) − δ³(r₁₂)⟩. The second delta vanishes on triplet states, so the operator is the contact operator that N1 and N1c evaluated with these wave functions (Q3 and Q52), and that X1 identified with the published three-body term. This is the standard double-commutator sum rule; it is not derived in code here.
-  - At α⁶ the model's own terms, in the contact-weight form, are not the published two-electron operators, and they need not be: only the remainder beyond α⁷ is taken from the model. A real check needs the three classes with full couplings expanded to α⁶ and matched to the operators of Pachucki 2006 (task S3b). Not done.
+- The α-expansion key check of step 2: see the next block.
+
+**The key check at α⁶ for class T** (`n6_alpha6.py`; *estimates*, Ω = 8). The task asks that the two-electron expression, expanded in α, give the published operators with the same wave functions, and that its large-distance part match N1's potential.
+
+- With full couplings, class T at order α⁶ is the energy of one electron in the instantaneous transverse field of the other's current: H = (α⁴/8) Σ_{a≠b} p_a^i [(δ^{ij} + 3 r̂^i r̂^j)/r₁₂²] p_a^j hartree. The kernel algebra is checked with SymPy. Its frozen-core limit is Z²α⁴/(4R²), which is N1's class-T share (3/4) of the α⁶ term (P-054(c)).
+- From memory, not checked against the source: that this is the seagull term of the published mα⁶ Hamiltonian (Pachucki 2006, arXiv:physics/0610122). Its first part is the tabulated operator Q23 = p₁ r₁₂⁻² p₁. The script gives 0.243 753 6 (2³S) and 0.279 230 5 (2³P), against PYP21's Table 4 values 0.243 754 and 0.279 229 and H5's 0.243 753 6 and 0.279 229 5.
+- The expectation value is split by which electron carries the current: the one nearer the nucleus ("core current", the class N1 computed) or the farther one ("outer current", the mirrored class, which N1 sized). Two independent quadratures agree to five digits. In units of α⁴ hartree:
+
+| | 2³S | 2³P |
+|---|---|---|
+| two-electron operator, core current | 0.109 88 | 0.106 77 |
+| two-electron operator, outer current | 0.015 38 | 0.022 24 |
+| N1's class T in the contact-weight form, ⟨4πδ³(r₁)/r₂²⟩/(8Z) | 0.100 93 | 0.102 17 |
+
+- By distance R of the farther electron from the nucleus, core current over N1's model:
+
+| R (a.u.) | 1 | 1.5 | 2 | 3 | 4 | 6 | 10 |
+|---|---|---|---|---|---|---|---|
+| 2³S | 1.376 | 1.186 | 1.092 | 1.029 | 1.013 | 1.005 | 1.002 |
+| 2³P | 1.094 | 1.038 | 1.026 | 1.017 | 1.011 | 1.005 | 1.002 |
+
+- **The large-distance part matches N1's potential.** The excess falls off as 0.19/R² for both states at 6–10 a.u. That is the size of a multipole correction (⟨r₁²⟩/4 = 0.1875 for He⁺; the coefficient is read off the numbers, not derived).
+- **In the overlap region the α⁶ operator and the model differ by 9% at 2 a.u. and 38% at 1 a.u. (2³S).** At α⁶ every excitation that matters is core-sized, so this is the full multipole and penetration error of the dipole form. In the remainder beyond α⁷ only a few percent of the weight is core-sized (section 3), which is why the computed quadrupole term is 0.1–0.8% there (section 4): between 1/14 and 1/46 of the α⁶ numbers at the same distance. The two are consistent. A sizing with these numbers (*judgment*: every excitation below 5 Z² hartree taken as core-sized, weighted with the remainder by region) gives 0.008 (2³S) and 0.003 (2³P) α⁷m, against the computed order-r₁² terms of about +0.010. It supports ±0.01 for multipoles; it does not by itself prove it.
+- The outer current adds 5–14% at α⁶ (the outer electron's own kinetic energy). In the remainder this class is weighted with w³ and the outer electron's excitation energies are small; at leading order it is inside D₃ above.
+- **Still open in the key check:** class CT at α⁶ (a quarter of N1's α⁶ term), and a source check of the operator form. At α⁷ the check holds by construction: per excitation the α⁷ term is (22/15) f w²[ln 2x + γ − 193/165], and Σ f w² over the true two-electron spectrum is (1/3)⟨∇₁²V⟩ = (4π/3)⟨Zδ³(r₁) − δ³(r₁₂)⟩. The second delta vanishes on triplet states, so the operator is the contact operator that N1 and N1c evaluated with these wave functions (Q3 and Q52), and that X1 identified with the published three-body term. This is the standard double-commutator sum rule; it is not derived in code here.
+- So the key check is **partly done**: class T at α⁶ behaves as it must (match at large distance, a multipole-sized difference in the overlap region), and the α⁷ term is exact. It is not the check the task describes, because run 1 chose a matched formulation and not one two-electron expression valid at every excitation energy. What replaces the all-orders expression is: the contact form for high excitations, D₃ for the low end, and the multipole terms in between.
 
 **Result after run 2** (α⁷m; this replaces the table rows of section 7 that it repeats):
 
@@ -259,9 +283,9 @@ So the leading order has the right sign and overestimates the size, by a factor 
 Budget (*judgment*): multipoles ±0.01; low excitations, two-electron ±0.004 (was ±0.01 and ±0.03); the outer electron's motion at high excitations ±0.03 (N1's laws; at low excitations it is now computed); relativistic corrections to the core response ±0.03. Sum of magnitudes 0.074. I keep **±0.10** as the stated model uncertainty until a blind checker has repeated runs 1 and 2. So 2³S is −3.63 ± 0.10 against −3.505 ± 0.384 (0.3σ), and the comparison stays limited by the anomaly's own error bar. No step so far shows that the lead cannot hold.
 
 **Next, in this order.**
-1. The α⁶ part of the key check (above). This is the one item of the task's "Done when" that is still open.
+1. Finish the key check: class CT at α⁶ in two-electron form against N1's quarter of the α⁶ term, as done here for class T; and check the operator forms against Pachucki 2006's Hamiltonian (source: arXiv:physics/0610122, LaTeX).
 2. The two sized entries that now dominate the budget: the outer electron's motion at high excitations, and the relativistic correction to the core response near w ≈ c/r₂.
 3. The rest of step 1, as in section 8, item 3.
-4. Then the final claim and the blind checker task N6c. Suggested content: section 8, item 4, plus this section's density integral and its 2s check, from the wave functions alone.
+4. Then the final claim and the blind checker task N6c. Suggested content: section 8, item 4, plus this section's density integral with its 2s check, and the α⁶ class-T profile, from the wave functions alone.
 
-**Files added in run 2.** `n6_lowenergy.py` with `_output.txt` and `.json` (about 2 minutes); `tests/test_n6_lowenergy.py` (exact parts, committed numbers, one recomputation at Ω = 6).
+**Files added in run 2.** `n6_lowenergy.py` with `_output.txt` and `.json` (about 2 minutes); `n6_alpha6.py` with `_output.txt` and `.json` (about 2 minutes); `tests/test_n6_lowenergy.py` and `tests/test_n6_alpha6.py` (exact parts, committed numbers, one recomputation each).

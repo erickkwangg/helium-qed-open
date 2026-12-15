@@ -17,6 +17,8 @@ DIFFERENCE between the true atom and the model is finite:
 
 n(r) the spherically averaged density of both electrons, and the correction to the model at leading order in x is
     Delta E = -(2/3) alpha D3   (alpha^7 m).
+(31/32 of the R-independent term is class T, for which this two-electron form holds; 1/32 is class CT, whose
+two-electron form is not derived here and is taken with the same operator: part A.)
 The first term is the change of the core's spectrum by the outer electron (and the outer electron's own density
 near the nucleus, which the model treats as 1s-like).  The last two are the electron-electron force inside the
 response (class T with both labelings: one electron's current twice, the other's seagull).  Exchange and
@@ -77,6 +79,24 @@ def part_A():
     say(f"   b(u) has u^6 coefficient {c6}; finite part of Int xi^4/(w^2+xi^2) = ({fp}) w^3;")
     say(f"   so each excitation gives the R-independent energy ({coeff}) alpha^6 f w^3 hartree  [rho(x) = -(2 pi/3) x + ...]")
     assert coeff == sp.Rational(-2, 3)
+    # Which class carries it?  b = (R^6/2)(Tr G^2 - Tr G_L^2), G = G_L + G_T (Coulomb and transverse parts of the
+    # dipole field at imaginary frequency): (R^6/2) Tr G_T^2 is classes T + SS, R^6 Tr G_L G_T is class CT.
+    n1, n2, n3 = sp.symbols("n1 n2 n3", real=True)
+    nv = sp.Matrix([n1, n2, n3])
+    unit = {n3**2: 1 - n1**2 - n2**2}
+    Pl = 3 * nv * nv.T - sp.eye(3)                 # G_L R^3
+    Gf = sp.exp(-u) * ((1 + u) * Pl + u**2 * (nv * nv.T - sp.eye(3)))     # G R^3
+    Gt = Gf - Pl
+    tr = lambda M: sp.simplify(sp.expand((M).trace()).subs(unit))
+    b_tot = sp.simplify(tr(Gf * Gf) / 2 - tr(Pl * Pl) / 2)
+    b_ct = sp.simplify(tr(Pl * Gt))
+    b_tt = sp.simplify(tr(Gt * Gt) / 2)
+    assert sp.simplify(b_tot - b) == 0 and sp.simplify(b_tt + b_ct - b) == 0
+    ser_ct = sp.series(b_ct, u, 0, 7).removeO()
+    shares = {k: sp.nsimplify(ser_ct.coeff(u, k) / sp.series(b, u, 0, 7).removeO().coeff(u, k)) for k in (2, 4, 5, 6)}
+    say(f"   class CT's share of the u^2, u^4, u^5, u^6 coefficients of b: {shares[2]}, {shares[4]}, {shares[5]}, {shares[6]}")
+    say("   (alpha^4 all, alpha^6 1/4, alpha^7 logarithm 8/88: N1's split, P-054(c); so the R-independent term is 31/32 class T)")
+    assert shares[2] == 1 and shares[4] == sp.Rational(1, 4) and shares[5] == sp.Rational(1, 11) and shares[6] == sp.Rational(1, 32)
     # hydrogenic 2s (Z = 1): n(r) = (1/(8 pi)) (1 - r/2)^2 e^-r, n(0) e^{-2r} = (1/(8 pi)) e^{-2r}
     # Int_0^inf r^(z-1) [(1 - r/2)^2 e^-r - e^-2r] dr as a function of z, continued to z = -1 (the integrand is O(r^2))
     mell = sp.gamma(z) - sp.gamma(z + 1) + sp.gamma(z + 2) / 4 - sp.gamma(z) / 2**z
@@ -120,7 +140,8 @@ def part_A():
     say(f"      + Z r1^.r12^/(r1^2 r12^2) - Z r2^.r12^/(r2^2 r12^2) - 1/r12^4   (r12 = r1 - r2; SymPy gradients against these forms at five rational points: largest difference {sp.N(worst, 2)})")
     say("   With <r2^.r12^/(r2^2 r12^2)> = -<r1^.r12^/(r1^2 r12^2)> = -Q18 (label exchange) and <1/r12^4> = Q10:")
     say("      Sum over both electrons of <|grad_i V|^2> = Z^2 <1/r1^4 + 1/r2^4> + 2 Q10 - 4Z Q18")
-    return {"R_independent_coefficient": str(coeff), "D3_2s_exact": str(sp.simplify(d3_2s)), "D3_2s_times_8": float(8 * d3_2s)}
+    return {"R_independent_coefficient": str(coeff), "CT_share_of_R_independent_term": str(shares[6]),
+            "D3_2s_exact": str(sp.simplify(d3_2s)), "D3_2s_times_8": float(8 * d3_2s)}
 
 
 # ----------------------------------------------------------------------------------------------------------

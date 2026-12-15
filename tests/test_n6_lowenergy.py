@@ -39,6 +39,7 @@ def test_exact_ingredients(low):
     finally:
         mp.mp.dps = old
     assert res["R_independent_coefficient"] == "-2/3"
+    assert res["CT_share_of_R_independent_term"] == "1/32"
     assert abs(res["D3_2s_times_8"] - (8 / 3) * (5 / 4 - 2 * math.log(2))) < 1e-14
 
 

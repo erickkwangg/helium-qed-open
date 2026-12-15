@@ -1,0 +1,49 @@
+N6 step 2, key check at alpha^6 for class T: two-electron operator against N1's potential (exploratory, D-010)
+====================================================================================================
+   kernel: (delta + n n)^2 = delta + (2 + n.n) n n = delta + 3 n n for a unit vector (SymPy);
+   frozen 1s core at distance R: (1/8)(Z^2/3)(3 + 3)/R^2 = Z^2/(4 R^2), N1's class-T share (3/4) of Z^2 alpha^4/(3 R^2).
+   2^3S Omega = 8 (N = 235, 2045970 points): norm -3.5e-12; Q23 = <p1 r^-2 p1> = 0.2437536 (H5: 0.2437536; PYP21 Table 4: 0.243754)
+      two-electron operator (1/8) Sum_a <p_a (delta + 3 r^r^)/r^2 p_a>: core current 0.10988 + outer current 0.01538 = 0.12526   (units alpha^4 hartree)
+      second quadrature (R outermost): norm -8.9e-16, core current 0.10988, outer current 0.01538
+      N1's class T in contact-weight form, <4 pi delta^3(r1)/r2^2>/(8Z): 0.10093
+      densities in R, the distance of the farther electron from the nucleus:
+         R (a.u.) | core current | outer current | N1 model | core/model | (core+outer)/model
+          0.50 | 0.003869 | 0.005278 | 0.002490 | 1.5537 | 3.6732
+          0.75 | 0.011245 | 0.010935 | 0.007514 | 1.4965 | 2.9516
+          1.00 | 0.019663 | 0.012497 | 0.014290 | 1.3761 | 2.2506
+          1.50 | 0.031928 | 0.006546 | 0.026914 | 1.1863 | 1.4295
+          2.00 | 0.035739 | 0.001537 | 0.032741 | 1.0916 | 1.1385
+          2.50 | 0.033284 | 0.000324 | 0.031737 | 1.0488 | 1.0590
+          3.00 | 0.027643 | 0.000510 | 0.026868 | 1.0288 | 1.0478
+          4.00 | 0.015413 | 0.000818 | 0.015210 | 1.0133 | 1.0671
+          5.00 | 0.007252 | 0.000574 | 0.007195 | 1.0079 | 1.0877
+          6.00 | 0.003091 | 0.000299 | 0.003074 | 1.0054 | 1.1027
+          8.00 | 0.000474 | 0.000056 | 0.000472 | 1.0030 | 1.1215
+         10.00 | 0.000064 | 0.000008 | 0.000064 | 1.0019 | 1.1327
+         14.00 | 0.000001 | 0.000000 | 0.000001 | 1.0010 | 1.1452
+   2^3P Omega = 8 (N = 330, 2045970 points): norm -1.2e-11; Q23 = <p1 r^-2 p1> = 0.2792305 (H5: 0.2792295; PYP21 Table 4: 0.279229)
+      two-electron operator (1/8) Sum_a <p_a (delta + 3 r^r^)/r^2 p_a>: core current 0.10677 + outer current 0.02224 = 0.12902   (units alpha^4 hartree)
+      second quadrature (R outermost): norm -4.9e-15, core current 0.10677, outer current 0.02224
+      N1's class T in contact-weight form, <4 pi delta^3(r1)/r2^2>/(8Z): 0.10217
+      densities in R, the distance of the farther electron from the nucleus:
+         R (a.u.) | core current | outer current | N1 model | core/model | (core+outer)/model
+          0.50 | 0.015934 | 0.014033 | 0.012204 | 1.3057 | 2.4556
+          0.75 | 0.023067 | 0.016239 | 0.019615 | 1.1760 | 2.0039
+          1.00 | 0.027536 | 0.013901 | 0.025182 | 1.0935 | 1.6455
+          1.50 | 0.031484 | 0.006954 | 0.030331 | 1.0380 | 1.2673
+          2.00 | 0.030420 | 0.003093 | 0.029641 | 1.0263 | 1.1306
+          2.50 | 0.026488 | 0.001674 | 0.025946 | 1.0209 | 1.0854
+          3.00 | 0.021573 | 0.001170 | 0.021217 | 1.0168 | 1.0719
+          4.00 | 0.012632 | 0.000733 | 0.012495 | 1.0109 | 1.0696
+          5.00 | 0.006660 | 0.000439 | 0.006611 | 1.0074 | 1.0738
+          6.00 | 0.003283 | 0.000240 | 0.003266 | 1.0053 | 1.0787
+          8.00 | 0.000700 | 0.000059 | 0.000698 | 1.0030 | 1.0875
+         10.00 | 0.000133 | 0.000012 | 0.000133 | 1.0019 | 1.0943
+         14.00 | 0.000004 | 0.000000 | 0.000004 | 1.0009 | 1.1034
+
+   Sizing for the remainder beyond alpha^7 (judgment): Sum over regions of |remainder| x (share of excitations
+   below 5 Z^2 hartree) x (alpha^6 mismatch of the core current), regions r2 < 2 / 2-4 / > 4 a.u.:
+      2^3S: 0.0036 + 0.0036 + 0.0007 = 0.0079 alpha^7 m   (run 1's computed order-r1^2 terms: about +0.010)
+      2^3P: 0.0009 + 0.0017 + 0.0007 = 0.0033 alpha^7 m   (run 1's computed order-r1^2 terms: about +0.010)
+
+total time 100 s

@@ -3,6 +3,8 @@ N6 step 2, low-excitation part: the regularized third moment of the two-electron
 A. Exact ingredients (SymPy)
    b(u) has u^6 coefficient 4/3; finite part of Int xi^4/(w^2+xi^2) = (pi/2) w^3;
    so each excitation gives the R-independent energy (-2/3) alpha^6 f w^3 hartree  [rho(x) = -(2 pi/3) x + ...]
+   class CT's share of the u^2, u^4, u^5, u^6 coefficients of b: 1, 1/4, 1/11, 1/32
+   (alpha^4 all, alpha^6 1/4, alpha^7 logarithm 8/88: N1's split, P-054(c); so the R-independent term is 31/32 class T)
    hydrogenic 2s: Int_0^inf [(1 - r/2)^2 e^-r - e^-2r]/r^2 dr = 5/4 - log(4) = -0.136294361120
    (numerical quadrature of the same integral: difference -4.37e-26)
    so D3(2s) = (2/3) 4 pi (1/(8 pi)) (5/4 - log(4)) = 5/12 - 2*log(2)/3 = -0.0454314537066; per unit 1s contact density, 8 D3 = -0.363451629653
@@ -69,4 +71,4 @@ C. Helium: the regularized third moment with the project's wave functions (estim
       2^3S: leading order +0.00339 (Omega 8 -> 10: -1.8e-05); scaled +0.00120 to +0.00200; cross term of the currents +0.00003
       2^3P: leading order -0.00160 (Omega 8 -> 10: -8.5e-05); scaled -0.00057 to -0.00095; cross term of the currents +0.00034
 
-total time 135 s
+total time 154 s
