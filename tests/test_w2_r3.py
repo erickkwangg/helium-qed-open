@@ -177,7 +177,8 @@ def test_committed_text_outputs_regenerate(capsys):
         finally:
             (W2 / name).write_text(committed)
     capsys.readouterr()
-    # run 1 left two rows open (ln k0 and m alpha^5); run 2 filled them and added E^(4) and E_Q
+    # run 1 left two rows open (ln k0 and m alpha^5); run 2 filled them and added E^(4) and E_Q;
+    # run 3 enlarged u of ln k0 by run 2's rule (one more Omega_bulk step), verdicts unchanged
     assert committed.count("not computed yet") == 0
     assert committed.count(" agree ") == 6 and "disagree" not in committed and "inconclusive" not in committed
 
@@ -305,3 +306,113 @@ def test_run2_result_files_are_consistent():
     # own hydrogen value (six powers, long ladders): inside its u of the literature value, and u < 1e-9
     h = json.loads((W2 / "hydrogen_1s_long.json").read_text())
     assert abs(float(h["values"]["lnk0_1s"]) - float(hb.REFERENCE["1s"])) < float(h["u"]["lnk0_1s"]) < 1e-9
+
+
+# ------------------------------------------------------------------------------------------------
+# run 3: the exact <(p1 + p2)^2> of the S state, the response J(k) of a basis and the sum-rule deficits
+
+def test_exact_p2_and_the_cut_integral():
+    import flint
+    import response as rs
+
+    # the solvable case (Z = 2, no repulsion, exact 1s2s product): <P^2> = Z^2 (1 + 1/4) = 5
+    basis, xs, s, energy = rb.solve_s_state([(2, 1)], 1, 2, False, Fraction(-2501, 1000), 256)
+    p2, norm = rs.p2_exact(basis, xs, prec=256)
+    old = flint.ctx.prec
+    flint.ctx.prec = 256
+    try:
+        assert abs(float((p2 - 5).mid())) < 1e-20
+        assert abs(float(((norm - s) / s).mid())) < 1e-60          # the same norm as the solver's x^T S x
+    finally:
+        flint.ctx.prec = old
+    # Gauss-Legendre nodes, and the cut integral of a single state against its closed form
+    mpmath.mp.dps = 40
+    nodes, weights = rs._gauss_legendre(rs.NODES)
+    assert len(set(mpmath.nstr(x, 20) for x in nodes)) == rs.NODES
+    assert abs(sum(weights) - 2) < mpmath.mpf(10) ** -35
+    assert abs(sum(w * x**22 for x, w in zip(nodes, weights)) - mpmath.mpf(2) / 23) < mpmath.mpf(10) ** -35
+    omega, cuts = mpmath.mpf(3) / 2, [mpmath.mpf(10) ** e for e in (0, 3, 6)]
+    got = rs.cut_integrals(([omega], [], mpmath.mpf(1)), [(omega, mpmath.mpf(1))], cuts)[0]
+    for K in cuts:
+        assert abs(got[K] - omega * (mpmath.log(1 + K) - mpmath.log((omega + K) / omega))) < mpmath.mpf(10) ** -20
+
+
+def test_response_grows_with_the_basis(tmp_path):
+    """J_b(k) = b^T (K + k S)^-1 b is variational: a basis that contains another gives a larger J at
+    every k >= 0, and sum w = P2_b stays below the exact <P^2> of the S state. Small bases, real code."""
+    import response as rs
+
+    small = rb.helium_basis_product(2, 2, 3, 2, 0, 2, 1, 0, common="1/2")
+    large = rb.dedupe(small + rb.pstate_set(2, 4, 4))
+    assert len(small) == 20 + 2 * 2 * 6 and len(large) == len(small) + 10
+    tris = []
+    for name, p_basis in (("small", small), ("large", large)):
+        res = rb.bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], 2, p_basis, prec=256, log=lambda *_: None,
+                                 solver="lanczos", dump=tmp_path / f"{name}.json")
+        assert abs(res["checks"]["trace_rel"]) < 1e-40
+        tris.append(rs.load_tridiagonal(tmp_path / f"{name}.json"))
+    mpmath.mp.dps = 40
+    for k in (mpmath.mpf(10) ** e for e in (-3, -1, 0, 1, 3, 6)):
+        assert rs.resolvent(tris[1], k) > rs.resolvent(tris[0], k) > 0
+    basis, xs, s, energy = rb.solve_s_state([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], 2, 2, True,
+                                            Fraction(-2175, 1000), 256)
+    p2 = mpmath.mpf(rs.p2_exact(basis, xs, prec=256)[0].str(30, radius=False))
+    assert tris[0][2] < tris[1][2] < p2                              # closure from below
+
+
+def test_run3_committed_files():
+    import response as rs
+
+    mpmath.mp.dps = 40
+    # exact P2 of the S state: the code's norm equals the solver's, and the value is stable in Omega_S
+    p2 = {r["omega_s"]: r for r in json.loads((W2 / "p2_exact_23S.json").read_text())["rows"]}
+    assert set(p2) == {8, 12, 14}
+    assert all(abs(r["norm_check"]) < 1e-60 for r in p2.values())
+    assert abs(mpmath.mpf(p2[14]["P2"]) - mpmath.mpf(p2[12]["P2"])) < 1e-10 > abs(mpmath.mpf(p2[12]["P2"]) - mpmath.mpf(p2[8]["P2"])) / 10
+    # the table regenerates, and every stored basis obeys sum w = P2_b < P2 (a strict inequality)
+    rows, text = rs.closure_table()
+    assert text == (W2 / "closure_output.txt").read_text()
+    assert len(rows) >= 15 and all(dp > 0 for _, dp, _, _, _ in rows)
+    # run 2's main-line bases miss the same 1.377e-6 of <P^2> at 14, 18 and 22 rungs: not a ladder effect
+    main = {r["steps"]: dp for r, dp, _, _, _ in rows
+            if (r["bmax"], r["cmax"], r["omega_bulk"], r["omega_s"], r["common_ladder"]) == (3, 0, 4, 8, "1/2")
+            and not r.get("extra_sets")}
+    assert set(main) == {14, 18, 22}
+    assert all(abs(v - mpmath.mpf("1.3773e-6")) < 2e-10 for v in main.values())
+    # the response file: nested bases, J grows at every grid point
+    resp = json.loads((W2 / "response_23S.json").read_text())["rows"]
+    assert len(resp) >= 3
+    for lo, hi in zip(resp, resp[1:]):
+        assert lo["run"]["n_p"] < hi["run"]["n_p"] and lo["k"] == hi["k"]
+        assert all(mpmath.mpf(b) > mpmath.mpf(a) for a, b in zip(lo["J"], hi["J"]))
+
+
+def test_run3_top_replaced_table():
+    """The stored table of response.top_replaced (it needs the tridiagonal matrices, which are not
+    committed): what the notes say about it follows from its rows."""
+    import bethe_log_23S as b23
+    import tail_corrected as tc
+
+    mpmath.mp.dps = 30
+    rows = json.loads((W2 / "top_replaced_23S.json").read_text())["rows"]
+    val = {(r["name"], r["K"]): mpmath.mpf(r["lnk0_K"]) for r in rows}
+    left = {(r["name"], r["K"]): mpmath.mpf(r["unaccounted_D"]) for r in rows}
+    bulk = [val[(f"n14_b3_c0_bulk{o}_s8", "1.0e+5")] for o in (4, 6, 8, 10)]
+    steps = [b - a for a, b in zip(bulk, bulk[1:])]
+    assert all(0 < s < 5e-7 for s in steps)                        # monotonic, a few 1e-7
+    runs = tc.corrected_runs()
+    old = [b23.pick(runs, steps=14, bmax=3, omega_bulk=o)[1] for o in (4, 6, 8, 10)]
+    assert min(abs(b - a) for a, b in zip(old, old[1:])) > 3e-6    # run 2's formula: 1e-5 scatter
+    # 22 rungs: the K dependence dies out, and the limit is run 2's value for the same basis
+    k22 = [val[("n22_b3_c0_bulk4_s8", f"1.0e+{e}")] for e in (7, 8, 9, 10)]
+    d = [b - a for a, b in zip(k22, k22[1:])]
+    assert d[0] < d[1] < d[2] < 0 and abs(d[2]) < 5e-9
+    assert abs(k22[-1] - b23.pick(runs, steps=22, bmax=3)[1]) < 5e-9
+    # below the ladder's top the 14-, 18- and 22-rung ladders give the same number
+    assert abs(val[("n14_b3_c0_bulk4_s8", "1.0e+4")] - val[("n22_b3_c0_bulk4_s8", "1.0e+4")]) < 1e-8
+    assert abs(val[("n18_b3_c0_bulk4_s8", "1.0e+6")] - val[("n22_b3_c0_bulk4_s8", "1.0e+6")]) < 1e-9
+    # the sectors with the S basis' own exponents and the matched spectators close the sum rule for D
+    assert abs(left[("sp3_img7", "1.0e+5")]) < abs(left[("sp3_img6", "1.0e+5")]) < abs(left[("xall_6", "1.0e+5")]) \
+        < abs(left[("n14_b3_c0_bulk10_s8", "1.0e+5")]) < abs(left[("n14_b3_c0_bulk4_s8", "1.0e+5")])
+    assert abs(left[("sp3_img7", "1.0e+5")]) < 2e-6
+    assert abs(val[("sp3_img7", "1.0e+5")] - val[("sp3_img6", "1.0e+5")]) < 2e-7

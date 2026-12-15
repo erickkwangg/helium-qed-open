@@ -1,0 +1,182 @@
+{
+ "label": "helium 2^3S, run 3: product-rung bases with extra sectors or other spectator exponents (estimates; convergence data, NOT a result); each row is reproduced by run_bethe_log.py --case helium --solver lanczos with its parameters",
+ "rows": [
+  {
+   "lnk0": "4.3610940356135169794",
+   "N": "144.69603954744669156",
+   "D": "33.178839613599597630",
+   "P2": "4.3653427166692219642",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 714,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": 1.0130341746512926e-87,
+    "trace2_rel": -1.6931852913981027e-72,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.603477829832228e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 533,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,6"
+  },
+  {
+   "lnk0": "4.3610938143593267723",
+   "N": "144.69600117862810022",
+   "D": "33.178832498902546523",
+   "P2": "4.3653428586207581042",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 798,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -1.9183024989997667e-79,
+    "trace2_rel": 7.527035775547087e-64,
+    "last_residual_rel": 9.769708005442761e-291,
+    "trapezoid_rel": 5.606111900675004e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 694,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "5/2,4/5,6;4/5,5/2,6"
+  },
+  {
+   "lnk0": "4.3610942977954367553",
+   "N": "144.69608893221339865",
+   "D": "33.178848942880751174",
+   "P2": "4.3653429555199501075",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 882,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -4.854562021821616e-79,
+    "trace2_rel": 1.524548363049185e-64,
+    "last_residual_rel": 1.8169146889276058e-290,
+    "trapezoid_rel": 5.60603282310427e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 841,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,6;5/2,4/5,6;4/5,5/2,6"
+  },
+  {
+   "lnk0": "4.3610947167650241972",
+   "N": "144.69613772879527880",
+   "D": "33.178856944461889188",
+   "P2": "4.3653429479037092917",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 1143,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -1.4764149837956905e-79,
+    "trace2_rel": 8.265714659604981e-64,
+    "last_residual_rel": 6.205863184145105e-284,
+    "trapezoid_rel": 5.605514395705718e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 1260,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,6;5/2,4/5,6;4/5,5/2,6",
+   "spectators": "4/5,5/2,4"
+  },
+  {
+   "lnk0": "4.3610947095181209864",
+   "N": "144.69615518456369333",
+   "D": "33.178861002207376996",
+   "P2": "4.3653429778040250002",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 1250,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": 1.2068268366051783e-76,
+    "trace2_rel": 1.1028727029594036e-61,
+    "last_residual_rel": 4.826155895269021e-275,
+    "trapezoid_rel": 5.608114670137527e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 1461,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,7;5/2,4/5,7;4/5,5/2,7",
+   "spectators": "4/5,5/2,4"
+  }
+ ]
+}

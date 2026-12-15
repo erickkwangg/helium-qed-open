@@ -1,0 +1,26 @@
+{
+ "label": "helium 2^3S: exact <(p1 + p2)^2> of the variational S state at each Omega_S (rational matrix elements; the eigenvector is an estimate)",
+ "rows": [
+  {
+   "omega_s": 8,
+   "n_s": 235,
+   "E0": "-2.175229378228621536779458",
+   "P2": "4.365343018145470621207094",
+   "norm_check": 0.0
+  },
+  {
+   "omega_s": 12,
+   "n_s": 658,
+   "E0": "-2.175229378236790649823721",
+   "P2": "4.365343017885618594656480",
+   "norm_check": 0.0
+  },
+  {
+   "omega_s": 14,
+   "n_s": 988,
+   "E0": "-2.175229378236791261727724",
+   "P2": "4.365343017885629659904458",
+   "norm_check": 0.0
+  }
+ ]
+}

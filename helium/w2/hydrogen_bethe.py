@@ -69,18 +69,20 @@ def hydrogen_bethe(state, Z, alpha0, ratio, steps, powers, prec=512, solver="qr"
         b = flint.arb_mat([[sum((c * _G(ni + 2 + p, ai + lam) for c, p, lam in dpsi), flint.fmpq(0))]
                            for ni, ai in basis]) * flint.arb(norm2).sqrt()
         K = H - E0 * S
+        tridiagonal = None
         if solver == "lanczos":
             alphas, betas, norm2, checks = lanczos_tridiagonal(K, S, b, prec=prec)
             Nsum, D, P2, more = bethe_sums_tridiagonal(alphas, betas, norm2, prec=prec)
             checks.update(more)
             omega_max = None
+            tridiagonal = (alphas, betas, norm2)          # for response.py (run 3): J(k) of this ladder
         else:
             omegas, weights, checks = spectral_weights(K, S, b, prec=prec)
             Nsum, D, P2 = bethe_sums(omegas, weights, prec=prec)
             omega_max = max(float(o) for o in omegas)
         lnk0 = Nsum / D - flint.arb(Z * Z).log()
         return {"lnk0": lnk0, "D": D, "D_exact": flint.arb(D_exact), "P2": P2, "n": n,
-                "omega_max": omega_max, "checks": checks}
+                "omega_max": omega_max, "checks": checks, "tridiagonal": tridiagonal}
     finally:
         flint.ctx.prec = old
 

@@ -87,10 +87,12 @@ def solve_s_state(sets, omega, Z, repulsion, shift, prec):
 
 
 def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fraction(-2175, 1000), prec=512,
-                    log=print, solver="qr"):
+                    log=print, solver="qr", dump=None):
     """solver "qr": eigen-decomposition (bethe_log.spectral_weights). solver "lanczos": tridiagonal
     reduction and the integral over k (lanczos.py); needs every omega_n > 0, so not the test case,
-    whose lowest P state is degenerate with the S state."""
+    whose lowest P state is degenerate with the S state.
+    dump (lanczos only): a path; the tridiagonal matrix is written there (60 digits), so that
+    J(k) = sum_n w_n/(omega_n + k) of this basis can be evaluated later (response.py, run 3)."""
     t0 = time.time()
     s_basis, x, s, E0 = solve_s_state(s_sets, omega_s, Z, repulsion, shift, prec)
     log(f"  S state: N = {len(s_basis)}, E0 = {E0.str(22, radius=False)}  ({time.time() - t0:.0f} s)")
@@ -110,6 +112,11 @@ def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fractio
             alphas, betas, norm2, checks = lanczos_tridiagonal(K, flint.arb_mat(Sp), b, prec=prec)
             N, D, P2, more = bethe_sums_tridiagonal(alphas, betas, (3 * norm2 / s).mid(), prec=prec)
             checks.update(more)
+            if dump:
+                pathlib.Path(dump).write_text(json.dumps({
+                    "norm2": (3 * norm2 / s).mid().str(60, radius=False),
+                    "alphas": [a.str(60, radius=False) for a in alphas],
+                    "betas": [x.str(60, radius=False) for x in betas]}) + "\n")
             om = [None]
         else:
             omegas, weights, checks = spectral_weights(K, flint.arb_mat(Sp), b, prec=prec)
@@ -142,16 +149,24 @@ def helium_basis(steps, ratio, omega_sec, omega_bulk):
     return dedupe(out)
 
 
-def helium_basis_product(steps, ratio, omega_sec, omega_bulk, product_from, amax, bmax, cmax, common=None):
+def helium_basis_product(steps, ratio, omega_sec, omega_bulk, product_from, amax, bmax, cmax, common=None,
+                          spectators=None):
     """As helium_basis, but the rungs j >= product_from carry product sets in place of full sets:
     r1^a r2^b r12^c with a <= amax, b <= bmax, c <= cmax (independent ranges), so every spectator
     power b comes with all amax + 1 powers of the excited electron's r1 (run 2; NOTES.md section 8).
     common: if given, both spectator exponents (4/5 and 2) use the same ladder alpha = common *
-    ratio^j, so the one-electron ladder is the one of hydrogen_bethe(alpha0=common, powers=amax+1)."""
+    ratio^j, so the one-electron ladder is the one of hydrogen_bethe(alpha0=common, powers=amax+1).
+    spectators (run 3; needs common): the spectator exponents, in place of (4/5, 2). The S basis has
+    the exponent pairs (5/2, 4/5) and (4, 4), so the part of (p1 + p2) Psi that is singular at a
+    nucleus comes with the spectator exponents 4/5, 5/2 and 4."""
     out = pstate_set(omega_bulk, Fraction(3, 5), 2) + pstate_set(omega_bulk, 2, Fraction(3, 5))
     starts = (Fraction(2), Fraction(1, 2)) if common is None else (Fraction(common), Fraction(common))
     for j in range(steps):
-        for alpha, beta in ((starts[0] * Fraction(ratio) ** j, Fraction(4, 5)), (starts[1] * Fraction(ratio) ** j, 2)):
+        if spectators is None:
+            pairs = ((starts[0] * Fraction(ratio) ** j, Fraction(4, 5)), (starts[1] * Fraction(ratio) ** j, 2))
+        else:
+            pairs = tuple((Fraction(common) * Fraction(ratio) ** j, Fraction(b)) for b in spectators)
+        for alpha, beta in pairs:
             if j < product_from:
                 out += pstate_set(omega_sec, alpha, beta)
             else:
@@ -178,7 +193,14 @@ def main():
     ap.add_argument("--cmax", type=int, default=0)
     ap.add_argument("--common-ladder", default=None,
                     help="with --product-from: one ladder alpha = this * ratio^j for both spectator exponents")
+    ap.add_argument("--spectators", default=None,
+                    help="with --common-ladder: spectator exponents 'b1,b2,...' in place of 4/5,2 (run 3)")
+    ap.add_argument("--extra-sets", default=None,
+                    help="more full sets, 'alpha,beta,omega;...' (run 3: sectors with the S basis' own "
+                         "exponent pairs, to close the sum rule for P^2)")
     ap.add_argument("--out")
+    ap.add_argument("--dump-tridiagonal", default=None,
+                    help="with --solver lanczos: write the tridiagonal matrix to this file (run 3)")
     args = ap.parse_args()
     if args.case == "test":
         res = test_case(args.steps, args.prec)
@@ -188,16 +210,26 @@ def main():
         else:
             p_basis = helium_basis_product(args.steps, args.ratio, args.omega_sec, args.omega_bulk,
                                            args.product_from, args.amax, args.bmax, args.cmax,
-                                           common=args.common_ladder)
+                                           common=args.common_ladder,
+                                           spectators=args.spectators.split(",") if args.spectators else None)
+        if args.extra_sets:
+            for item in args.extra_sets.split(";"):
+                al, be, om = item.split(",")
+                p_basis += pstate_set(int(om), Fraction(al), Fraction(be))
+            p_basis = dedupe(p_basis)
         t0 = time.time()
         res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec,
-                              solver=args.solver)
+                              solver=args.solver, dump=args.dump_tridiagonal)
         res.update({"steps": args.steps, "ratio": args.ratio, "omega_sec": args.omega_sec,
                     "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec,
                     "solver": args.solver, "seconds_total": round(time.time() - t0)})
         if args.product_from is not None:
             res.update({"product_from": args.product_from, "amax": args.amax, "bmax": args.bmax,
                         "cmax": args.cmax, "common_ladder": args.common_ladder})
+        if args.extra_sets:
+            res["extra_sets"] = args.extra_sets
+        if args.spectators:
+            res["spectators"] = args.spectators
     print(json.dumps(res, indent=1))
     if args.out:
         pathlib.Path(args.out).write_text(json.dumps(res, indent=1) + "\n")

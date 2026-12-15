@@ -1,0 +1,69 @@
+n14_b3_c0_bulk4_s8 -> n14_b3_c0_bulk6_s8: N_P 630 -> 728
+  change of P2_b 1.04896e-6, of D_b 4.25595e-5, of sum w omega ln omega 0.000275288, of ln k0 (basis) 3.59212e-6
+  smallest relative change of J on the grid: 1.205e-7 at k = 17.78 (must be >= 0)
+  'D below K' is K (dP2_b - K dJ(K)) = sum of d(w omega) K/(omega + K): the change of D_b carried by
+  pseudostates well below K. 'N below K' is the change of int_0^K [D_b/(1 + k) - P2_b + k J_b] dk, which
+  tends to the change of sum w omega ln omega.
+  K        D below K       N below K
+  0.01     1.0292e-8       4.1308e-7
+  0.1      1.7266e-9       3.9942e-6
+  1.0      -1.0643e-6      3.05248e-5
+  10.0     5.9818e-6       0.000100714
+  100.0    2.6778e-5       0.000156688
+  1.0e+3   3.417e-5        0.000181675
+  1.0e+4   3.512e-5        0.000199481
+  1.0e+5   3.522e-5        0.000216454
+  1.0e+6   3.5247e-5       0.000233326
+  1.0e+7   3.5409e-5       0.000250042
+  1.0e+8   3.6911e-5       0.000265347
+  1.0e+9   4.0984e-5       0.000273545
+  split of the change of ln k0 (basis): from pseudostates below K, and from those above K
+  K = 1.0e+4   below: 6.457e-8     above: 3.528e-6     (D above K changes by 7.439e-6)
+  K = 1.0e+5   below: 8.34e-8      above: 3.509e-6     (D above K changes by 7.34e-6)
+  K = 1.0e+6   below: 9.074e-8     above: 3.501e-6     (D above K changes by 7.313e-6)
+n14_b3_c0_bulk6_s8 -> n14_b3_c0_bulk8_s8: N_P 728 -> 890
+  change of P2_b 2.02774e-7, of D_b -1.24442e-5, of sum w omega ln omega -0.00049766, of ln k0 (basis) -1.36236e-5
+  smallest relative change of J on the grid: 1.322e-8 at k = 31.62 (must be >= 0)
+  'D below K' is K (dP2_b - K dJ(K)) = sum of d(w omega) K/(omega + K): the change of D_b carried by
+  pseudostates well below K. 'N below K' is the change of int_0^K [D_b/(1 + k) - P2_b + k J_b] dk, which
+  tends to the change of sum w omega ln omega.
+  K        D below K       N below K
+  0.01     2.0083e-9       -1.25844e-7
+  0.1      7.4141e-9       -1.20102e-6
+  1.0      -1.3497e-7      -8.53371e-6
+  10.0     1.2807e-6       -3.02487e-5
+  100.0    1.0072e-5       -6.96378e-5
+  1.0e+3   1.5789e-5       -0.000129535
+  1.0e+4   1.6672e-5       -0.000195895
+  1.0e+5   1.6761e-5       -0.000263078
+  1.0e+6   1.6712e-5       -0.000330297
+  1.0e+7   1.6092e-5       -0.000396975
+  1.0e+8   1.0099e-5       -0.00045807
+  1.0e+9   -6.1808e-6      -0.000490739
+  split of the change of ln k0 (basis): from pseudostates below K, and from those above K
+  K = 1.0e+4   below: 3.353e-7     above: -1.396e-5    (D above K changes by -2.912e-5)
+  K = 1.0e+5   below: 3.52e-7      above: -1.398e-5    (D above K changes by -2.92e-5)
+  K = 1.0e+6   below: 3.379e-7     above: -1.396e-5    (D above K changes by -2.916e-5)
+n14_b3_c0_bulk8_s8 -> n14_b3_c0_bulk10_s8: N_P 890 -> 1132
+  change of P2_b 6.60115e-8, of D_b 5.21071e-5, of sum w omega ln omega 0.000877751, of ln k0 (basis) 2.06947e-5
+  smallest relative change of J on the grid: 3.128e-9 at k = 0.0003162 (must be >= 0)
+  'D below K' is K (dP2_b - K dJ(K)) = sum of d(w omega) K/(omega + K): the change of D_b carried by
+  pseudostates well below K. 'N below K' is the change of int_0^K [D_b/(1 + k) - P2_b + k J_b] dk, which
+  tends to the change of sum w omega ln omega.
+  K        D below K       N below K
+  0.01     6.5686e-10      5.17824e-7
+  0.1      4.4057e-9       4.96065e-6
+  1.0      4.2917e-9       3.61037e-5
+  10.0     4.4371e-7       0.00012465
+  100.0    4.3089e-6       0.000235746
+  1.0e+3   8.5092e-6       0.000339613
+  1.0e+4   9.3129e-6       0.000438727
+  1.0e+5   9.4317e-6       0.000537096
+  1.0e+6   9.5979e-6       0.000635214
+  1.0e+7   1.0682e-5       0.000732246
+  1.0e+8   1.9589e-5       0.00082065
+  1.0e+9   4.3068e-5       0.000867758
+  split of the change of ln k0 (basis): from pseudostates below K, and from those above K
+  K = 1.0e+4   below: 3.139e-7     above: 2.038e-5     (D above K changes by 4.279e-5)
+  K = 1.0e+5   below: 3.37e-7      above: 2.036e-5     (D above K changes by 4.268e-5)
+  K = 1.0e+6   below: 3.835e-7     above: 2.031e-5     (D above K changes by 4.251e-5)

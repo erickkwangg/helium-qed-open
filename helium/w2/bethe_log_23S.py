@@ -27,6 +27,12 @@ opposite sign: the low-energy part of the basis is not converged. The value stay
 line's (at Omega_bulk = 4, Omega_S = 8), so for these two directions u now takes twice the
 LARGEST measured step instead of the first one. This can only enlarge u (here from 1.94e-5 to
 3.94e-5). The first version of bethe_log_23S.json (commit 3cdf12b) had the smaller u.
+Run 3 (2026-12-15): one more run of the Omega_bulk direction (Omega_bulk = 10, N_P = 1132) was
+added. Its step, 8 -> 10, is +2.07e-5, the largest so far, so by the amended rule above u grows
+again (from 3.94e-5 to 5.36e-5); the value does not change. This was applied, committed and
+pushed before compare_w2.py was run again. Run 3 also found what these steps are (NOTES.md
+section 9): the weight that a basis puts on its highest pseudostates changes from basis to basis,
+and the logarithm amplifies it; the low-energy part itself moves by a few 1e-7 per step.
 All numbers are **estimates**.
 """
 
@@ -76,7 +82,7 @@ def main():
               f"n = 18: b <= {b_max} against b <= {b_max - 1}"),
         "n": (pick(runs, steps=22, bmax=3)[1], pick(runs, steps=18, bmax=3)[1], "b <= 3: 22 rungs against 18"),
         "C": (pick(runs, steps=14, bmax=3, cmax=1)[1], pick(runs, steps=14, bmax=3)[1], "n = 14, b <= 3: c <= 1 against c = 0"),
-        "Omega_bulk": largest_step(runs, "omega_bulk", (4, 6, 8)),
+        "Omega_bulk": largest_step(runs, "omega_bulk", (4, 6, 8, 10)),
         "Omega_S": largest_step(runs, "omega_s", (8, 12, 14)),
     }
     own = tc.own_hydrogen()
