@@ -701,3 +701,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   Claim P-045 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
 - Status: in progress (E_L3's cross part is done and checked; the first-order cross terms of E_L1's and E_L2's one-body operators remain; NOTES.md section 7.6 says where to resume)
+
+## 2026-12-15 01:39 UTC — N2 The α⁷ constant of the two-photon-exchange group at 1/Z¹ (run 6)
+- Did: continued N2 with item 1 of run 5's plan.
+  - The question: the two-photon-exchange constant T_N still lacks two "cross" pieces of the relativistic Bethe logarithm E_L. In a cross piece, a soft photon leaves one electron and is absorbed by the other.
+  - This run computed one of them: the piece from the one-body part of the electron's relativistic current (in E_L2), to first order in the repulsion between the electrons.
+  - How: the same sums over one-electron pseudo-states as run 5. The new difficulty is the current p·p² acting on an s orbital. It is singular at the nucleus (like 1/r²), so it is not in any finite basis. Its overlaps with the basis functions are still finite. They were computed two ways.
+  - Code: helium/derivation/n2/n2_l2a_cross.py; notes in NOTES.md section 8; 5 new tests. Exploratory (D-007).
+- Found:
+  - **The piece is tiny: +0.001 317** (units of mα²(Zα)⁵; estimate, u 1.3 × 10⁻⁵).
+  - **T_N = 0.543 plus one piece not yet computed** (u 0.0013 for the computed part). That is 0.003 above RV1's model window (0.50–0.54) and 0.21 above the polynomial window (0.31–0.33). The window's upper end, RV1's model scaled to the whole three-body logarithm, is 0.5366(2); we are 0.006 above it, which is not yet a test (the missing piece and the model's approximations are larger than our u).
+  - The missing piece is the one-body relativistic correction inside E_L1, at first order in the repulsion. Its large-photon-energy log constant is exactly 0. For the polynomial window it would have to be about −0.22. Every first-order cross piece computed so far is between 0.001 and 0.03 in size. Still, T_N is not decided until that piece is computed.
+  - Checks:
+    - **Exact test.** The 1/k coefficient at large photon energy must equal an expectation value that I derived and evaluated in closed form: −703/162 + ln(3⁹/2⁸) = 0.002 826 980 694 (SymPy; a 30-digit quadrature agrees). The pseudo-state sums converge to it: off by 7 × 10⁻¹¹ in the finest basis. So the sums are checked against a number computed without any of their ingredients.
+    - The singular overlaps agree two ways (directly, and by an exact identity that avoids the singular function) to 10⁻³⁵.
+    - The same code reproduces run 1's lower-order (α⁵) cross term to about 14 digits.
+    - The data show no ln k/k term, as run 4 expected.
+    - Run 5's fixed-photon-energy method, with a fitted tail, agrees to 3 × 10⁻⁷.
+    - Moving the singular operator to the other photon vertex gives the same function of the photon energy, to 10⁻⁴⁵.
+  - **Also proved:** run 5's identity ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486, seen there only numerically, now holds in exact arithmetic (SymPy; helium/derivation/n2/n2_ptp_exact.py, 2 tests). So the electron–electron part of run 5's target constant is exact, given run 5's reduction and the 2018 paper's printed terms.
+  - A wording error in run 5's plan: it wrote the definition as "−2⟨…⟩ + (1↔2)", which counts the exchange partner twice. RBL22's eq:13 gives −2⟨…⟩ in total, and the code uses that. No computed number was affected.
+  - Caught in my own work: one new test first failed because its own reference integral lost digits to cancellation at large k. The code was right; the test now uses cancellation-free integrands.
+  - For the next run: the p-wave basis used since run 1 makes p⁴ diverge on single basis functions. E_L1's one-body piece needs RBL22's regularised operators or a regular basis (NOTES.md 8.6 lists the terms).
+  - Nothing in the papers asked me to act outside the rules.
+- Tests: 473 passed, 6 skipped, 1 failed. The suite ran in three parallel groups, started before my edits (the new script's computation ran alongside):
+  - test_a1 … test_h2_run7 and test_p06_lead … test_x1_time_orderings: 322 passed, 6 skipped (35 min);
+  - test_h3_operators … test_h4_gauge: 46 passed (35 min);
+  - test_h4_gauge_allorders … the older N2 files: 98 passed, 1 failed (37 min). The failure is test_h4_gauge_operator.py::test_committed_output, the machine-dependent one run 3 reported. Only round-off residuals differ (for example 5.8e-16 against 5.6e-16, printed to two digits). This runner has 4 cores, like run 3's. This run touched no H4 file, so I left it; run 3's proposal stands (skip those lines or compare them against a bound).
+
+  After the last change to each new file, its tests were run again: test_n2_l2a_cross.py (5) and test_n2_ptp_exact.py (2) passed. The ledger and smoke tests (19) were run again after the edits to CLAIMS.md, TASKS.md and this journal.
+- Next:
+  1. E_L1's one-body terms at first order: the last missing piece of T_N;
+  2. T_N with u, and the comparison. 2³P is still open.
+
+  Claim P-046 (derived, exploratory). Preflight still picks N2 (in progress), and N3, N5 and R3 remain, so the setup phase is not complete.
+- Status: in progress (E_L2's one-body cross piece is done and checked; E_L1's one-body piece remains; NOTES.md section 8.6 says where to resume)
