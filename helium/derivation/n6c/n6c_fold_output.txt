@@ -1,0 +1,24 @@
+float64 J_rem against 60-digit values at 97 points, x = 2e-6 .. 5e3: max abs error 8.88e-16
+discrete: f_2 = 0.416196717979983 (0.416 2...), n <= 80: 0.564883538366333; tail 1.206123e-04 at w = 1.9998456882 (spread 8.9e-05)
+sum rules of the checker's He+ 1s spectrum (Z = 2):
+  S(-2) = 0.2812499999997   exact 0.2812500000000   diff -3.1e-13
+  S(-1) = 0.4999999999996   exact 0.5000000000000   diff -3.8e-13
+  S(+0) = 0.9999999999995   exact 1.0000000000000   diff -5.2e-13
+  S(+1) = 2.6666666666656   exact 2.6666666666667   diff -1.1e-12
+  S(+2) = 21.3333333333300   exact 21.3333333333333   diff -3.3e-12
+  Bethe log: ln k0 = 3.677275736326 (hartree, Z = 2); as ln(k0/Ry) for H: 2.984128555766 (literature 2.984128555765)
+T(R) on 1106 radial nodes x 1281 spectral nodes: 0.8 s
+
+Test: frozen 1s(Z=2) core x hydrogenic outer orbital (charge 1); remainder beyond alpha^7 in alpha^7 m
+  2s: norm 1.000000000000, E_rem = -3.0339638
+  2p: norm 1.000000000000, E_rem = -3.2481425
+  3d: norm 1.000000000000, E_rem = -1.9386451
+
+2^3S Omega = 8: quadrature Q1 16.592074743721 (exact 16.592074743721), Q3 4.648726385119 (exact 4.648726385119); E_rem = -3.6464878 alpha^7 m
+2^3S Omega = 10: quadrature Q1 16.592071233454 (exact 16.592071233454), Q3 4.648724359015 (exact 4.648724359015); E_rem = -3.6464865 alpha^7 m
+  split by core excitation energy w (Omega = 10): discrete -0.0109340; continuum w < 2Z^2 -0.0946017, 2-10 Z^2 -0.3670518, 10-172 Z^2 -1.3467954, > 172 Z^2 -1.8271035; sum -3.6464865 (trapezoid total -3.6464865, diff -8.4e-14)
+  cumulative share of the remainder from w < 2, 10, 172 Z^2 hartree: 2.89%, 12.96%, 49.89% (discrete alone 0.30%)
+2^3P Omega = 8: quadrature Q1 15.819334247546 (exact 15.819334247546), Q3 4.349779111015 (exact 4.349779111015); E_rem = -3.4025556 alpha^7 m
+2^3P Omega = 10: quadrature Q1 15.819314254477 (exact 15.819314254476), Q3 4.349768079079 (exact 4.349768079079); E_rem = -3.4025500 alpha^7 m
+  split by core excitation energy w (Omega = 10): discrete -0.0103830; continuum w < 2Z^2 -0.0894960, 2-10 Z^2 -0.3446548, 10-172 Z^2 -1.2548613, > 172 Z^2 -1.7031549; sum -3.4025500 (trapezoid total -3.4025500, diff -7.9e-14)
+  cumulative share of the remainder from w < 2, 10, 172 Z^2 hartree: 2.94%, 13.06%, 49.94% (discrete alone 0.31%)

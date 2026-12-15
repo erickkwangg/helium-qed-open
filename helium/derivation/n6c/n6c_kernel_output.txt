@@ -1,0 +1,64 @@
+N6c step 1a: per-excitation function from arXiv:1007.1440v1 eq. ION-ALL (checker's transcription)
+I(y) = sin(2*y)/y**2 + 2*cos(2*y)/y**3 - 5*sin(2*y)/y**4 - 6*cos(2*y)/y**5 + 3*sin(2*y)/y**6
+Substitution k = w*alpha*t: (alpha/pi) k^4 f/(w(w+k/alpha)) dk = (f w^3 alpha^6/pi) t^4/(1+t) dt  [SymPy: exact]
+and kR = (w alpha R) t = x t, so V_w(R) = (f w^3 alpha^6/pi) J(x), J(x) = Abel-lim int t^4 I(xt)/(1+t) dt
+I(y) small-y series: 428*y**7/405405 - 568*y**5/31185 + 172*y**3/945 - 92*y/105 + 22/(15*y)
+  -> I(y) = (22/15)/y + odd powers of y: Itil(s) has simple poles at s = 1, -1, -3, ... only
+Itil(s) = Gamma(s-6) 2^-s * [ (-4*s**4 + 56*s**3 - 316*s**2 + 872*s - 960)*sin(pi*s/2) ]
+Itil(2) = pi/2  = 1.5707963267948966192
+Itil(3) = 7/6  = 1.1666666666666666667
+Itil(4) = pi/2  = 1.5707963267948966192
+Itil(5) = 11/4  = 2.7500000000000000000
+Itil(6) = 3*pi/2  = 4.7123889803846898577
+Itil(7) = 23/4  = 5.7500000000000000000
+Near zone (exact): J(x) = (pi/2)/x^4 - (7/6)/x^3 + (pi/2)/x^2 - L(x)
+  alpha^4 term: V = (f w^3 a^6/pi)(pi/2)/x^4 = f alpha^2/(2 w R^4); summed with S(-1) = 2/Z^2: alpha^2/(Z^2 R^4)
+  alpha^5 term: -(7/6)(f/pi) alpha^3/R^3; summed with S(0) = 1: -(7/(6 pi)) alpha^3/R^3
+  alpha^6 term: (f w alpha^4)/(2 R^2); summed with S(1) = 2Z^2/3: Z^2 alpha^4/(3 R^2)
+Itil(s) near s = 1: (22/15)/(s-1) + -22*log(2)/15 - 22*EulerGamma/15 + 386/225 + O(s-1)
+alpha^7 term per excitation: J ⊃ [(22/15) ln x - Itil_reg(1)]/x, i.e.
+  V_w ⊃ (22/15) (f w^2 alpha^5/(pi R)) [ln(w alpha R) + c7],  c7 = -(15/22) Itil_reg(1) = -193/165 + EulerGamma + log(2)
+  c7 - ln 2 - gamma = -193/165  (task quotes -193/165)
+  -> after the sum over the spectrum: (88 Z^4/(45 pi R)) [ln(2 alpha R) + gamma - 193/165 + ln k0] alpha^7 m
+     with S(2) = 4Z^4/3 and ln k0 = sum f w^2 ln w / S(2) (w in hartree). [exact; S(2) checked in n6c_fold.py]
+Far zone (exact): J(x) ~ + (11/4)/x^5 + (-3*pi/2)/x^6 + (23/4)/x^7
+  V_w far zone: (f alpha/(pi w^2 R^5)) Itil(5) - (f/(pi w^3 R^6)) Itil(6) + (f/(pi alpha w^4 R^7)) Itil(7)
+   =  11/(4*pi) alpha f/(w^2 R^5) -3/2 f/(w^3 R^6) + 23/(4*pi) f c/(w^4 R^7)
+  first term: (11/(4 pi)) alpha alpha_d/R^5 per excitation (alpha_d = f/w^2), as printed (label ION-LONG)
+
+Beyond-alpha^7 part per excitation, J_rem(x) = sum_m x^m (P_m + Q_m ln x), small x:
+  m = 0: P = -2.0943951023931954923, Q = 0.0
+  m = 1: P = 0.48891563835302683697, Q = -0.87619047619047619048
+  m = 2: P = 0.69813170079773183077, Q = 0.0
+  m = 3: P = -0.1798026069804219795, Q = 0.18201058201058201058
+  leading constant P_0 = Itil(0) = -2*pi/3 = -2.0943951023931954923
+  x ln x coefficient Q_1 = a_1 (coefficient of y in I(y)) = -92/105
+
+Check: small-x series against far-zone series (both at 60 digits)
+  x = 12: series 0.000009631001930906222745986436  far 0.000009631002013115688837944913  diff -8.22e-14
+  x = 15: series 0.00000324094255584215912092842  far 0.000003240942555730378904494125  diff 1.12e-16
+  x = 20: series 0.0000007902053613030501032285466  far 0.0000007902053613030537229333711  diff -3.62e-21
+Check: Itil(s) against direct quadrature of int y^(s-1) I(y) dy
+  s = 1.5: Mellin 2.91470188815574  quadrature 2.91470188815574
+  s = 2.25: Mellin 1.3444953605967  quadrature 1.3444953605967
+Check: J(x) against the printed integral int_0^oo e^{-mu t} t^4 I(xt)/(1+t) dt, mu -> 0
+  x = 0.5: Abel mu = 0.08, 0.04, 0.02, 0.01: ['14.10462862', '16.34757488', '17.59420864', '18.25062275'] -> 18.92979007; Mellin 18.9297829007; rel diff 3.8e-7
+  x = 2.0: Abel mu = 0.08, 0.04, 0.02, 0.01: ['0.04148504918', '0.04305848577', '0.04386427014', '0.04427197435'] -> 0.0446829039; Mellin 0.0446829035815; rel diff 7.1e-9
+Check: J(x) against P-054(a)'s form E = -(1/(pi R^6)) int dxi alpha_A(i xi) xi^-2 [e^-2u P(u) - 3], u = xi R/c
+  x = 0.01: imaginary-axis form 155928011.266371689  Mellin 155928011.266371689  rel 2.0e-41
+  x = 0.3: imaginary-axis form 161.195080178585342  Mellin 161.195080178585342  rel 1.8e-41
+  x = 3.0: imaginary-axis form 0.0070202387851202937  Mellin 0.0070202387851202937  rel 1.3e-38
+  x = 30.0: imaginary-axis form 1.06966648703513422e-7  Mellin 1.06966648703513422e-7  rel -1.6e-23
+
+J_rem(x) (beyond alpha^7, per excitation, in units of f w^3 alpha^6/pi):
+  x = 1e-4: -2.09353920259826
+  x = 1e-3: -2.087852980673028
+  x = 0.01: -2.04908708921653
+  x = 0.1: -1.837379917020597
+  x = 0.3: -1.579863257884385
+  x = 1: -1.155798028207283
+  x = 3: -0.7300091263936531
+  x = 10: -0.3671518371383165
+  x = 30: -0.1729061553599415
+  x = 100: -0.06917485730933579
+  x = 1000: -0.01028058732485659
