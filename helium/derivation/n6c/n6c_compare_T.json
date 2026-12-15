@@ -1,0 +1,212 @@
+{
+ "rows": [
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer-electron current",
+   "claim_value": 0.10988,
+   "checker_value": 0.10988393687395238,
+   "tol": 1.5100000000000003e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S farther-electron current",
+   "claim_value": 0.01538,
+   "checker_value": 0.015377381480004488,
+   "tol": 1.5100000000000003e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S model <4 pi delta(r1)/r2^2>/(8Z)",
+   "claim_value": 0.10093,
+   "checker_value": 0.10093256801584419,
+   "tol": 5e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S <p1 r12^-2 p1> (the claim's script)",
+   "claim_value": 0.2437536,
+   "checker_value": 0.24375360531809487,
+   "tol": 1.005e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S <p1 r12^-2 p1> (PYP21 Table 4 as quoted)",
+   "claim_value": 0.243754,
+   "checker_value": 0.24375360531809487,
+   "tol": 1.500048673454156e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S same at Omega = 10, u = 2 x Omega change (added)",
+   "claim_value": 0.243754,
+   "checker_value": 0.24375357347722187,
+   "tol": 5.636817459875871e-07,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 1.0",
+   "claim_value": 1.376,
+   "checker_value": 1.3760641338931843,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 1.5",
+   "claim_value": 1.186,
+   "checker_value": 1.1863077031511096,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 2.0",
+   "claim_value": 1.092,
+   "checker_value": 1.091580853598086,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 3.0",
+   "claim_value": 1.029,
+   "checker_value": 1.0288323964865422,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 4.0",
+   "claim_value": 1.013,
+   "checker_value": 1.0133460206232032,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 6.0",
+   "claim_value": 1.005,
+   "checker_value": 1.0053636576687444,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3S nearer current over model at R = 10.0",
+   "claim_value": 1.002,
+   "checker_value": 1.001929354465235,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer-electron current",
+   "claim_value": 0.10677,
+   "checker_value": 0.10677377603076832,
+   "tol": 1.5100000000000003e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P farther-electron current",
+   "claim_value": 0.02224,
+   "checker_value": 0.022241587960790288,
+   "tol": 1.5100000000000003e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P model <4 pi delta(r1)/r2^2>/(8Z)",
+   "claim_value": 0.10217,
+   "checker_value": 0.10217345293737605,
+   "tol": 5e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P <p1 r12^-2 p1> (the claim's script)",
+   "claim_value": 0.2792305,
+   "checker_value": 0.2792305297120727,
+   "tol": 1.005e-05,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P <p1 r12^-2 p1> (PYP21 Table 4 as quoted)",
+   "claim_value": 0.279229,
+   "checker_value": 0.2792305297120727,
+   "tol": 1.500048673454156e-06,
+   "agree": false
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P same at Omega = 10, u = 2 x Omega change (added)",
+   "claim_value": 0.279229,
+   "checker_value": 0.2792298699496501,
+   "tol": 1.8195248451669527e-06,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 1.0",
+   "claim_value": 1.094,
+   "checker_value": 1.0934666325241955,
+   "tol": 0.0005000003551445804,
+   "agree": false
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 1.5",
+   "claim_value": 1.038,
+   "checker_value": 1.0379937477779597,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 2.0",
+   "claim_value": 1.026,
+   "checker_value": 1.0262849204731392,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 3.0",
+   "claim_value": 1.017,
+   "checker_value": 1.016788784450631,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 4.0",
+   "claim_value": 1.011,
+   "checker_value": 1.010940887438903,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 6.0",
+   "claim_value": 1.005,
+   "checker_value": 1.00525082088773,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  },
+  {
+   "claim": "P-065",
+   "item": "2^3P nearer current over model at R = 10.0",
+   "claim_value": 1.002,
+   "checker_value": 1.001924420386503,
+   "tol": 0.0005000003551445804,
+   "agree": true
+  }
+ ]
+}

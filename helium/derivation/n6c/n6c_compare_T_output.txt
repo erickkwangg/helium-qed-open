@@ -1,0 +1,28 @@
+N6c run 2: class T at alpha^6 against claim P-065(e); tolerance = half a unit of the printed digit + 1e-5 (the claim's two quadratures) + the checker's 12 -> 16 node change
+  P-065 2^3S nearer-electron current                         claim +0.10988  checker +0.1098839  |diff| 3.9e-06  tol 1.5e-05  AGREE
+  P-065 2^3S farther-electron current                        claim +0.01538  checker +0.01537738  |diff| 2.6e-06  tol 1.5e-05  AGREE
+  P-065 2^3S model <4 pi delta(r1)/r2^2>/(8Z)                claim +0.10093  checker +0.1009326  |diff| 2.6e-06  tol 5.0e-06  AGREE
+  P-065 2^3S <p1 r12^-2 p1> (the claim's script)             claim +0.2437536  checker +0.2437536  |diff| 5.3e-09  tol 1.0e-05  AGREE
+  P-065 2^3S <p1 r12^-2 p1> (PYP21 Table 4 as quoted)        claim +0.243754  checker +0.2437536  |diff| 3.9e-07  tol 1.5e-06  AGREE
+  P-065 2^3S same at Omega = 10, u = 2 x Omega change (added) claim +0.243754  checker +0.2437536  |diff| 4.3e-07  tol 5.6e-07  AGREE
+  P-065 2^3S nearer current over model at R = 1.0            claim +1.376  checker +1.376064  |diff| 6.4e-05  tol 5.0e-04  AGREE
+  P-065 2^3S nearer current over model at R = 1.5            claim +1.186  checker +1.186308  |diff| 3.1e-04  tol 5.0e-04  AGREE
+  P-065 2^3S nearer current over model at R = 2.0            claim +1.092  checker +1.091581  |diff| 4.2e-04  tol 5.0e-04  AGREE
+  P-065 2^3S nearer current over model at R = 3.0            claim +1.029  checker +1.028832  |diff| 1.7e-04  tol 5.0e-04  AGREE
+  P-065 2^3S nearer current over model at R = 4.0            claim +1.013  checker +1.013346  |diff| 3.5e-04  tol 5.0e-04  AGREE
+  P-065 2^3S nearer current over model at R = 6.0            claim +1.005  checker +1.005364  |diff| 3.6e-04  tol 5.0e-04  AGREE
+  P-065 2^3S nearer current over model at R = 10.0           claim +1.002  checker +1.001929  |diff| 7.1e-05  tol 5.0e-04  AGREE
+  P-065 2^3P nearer-electron current                         claim +0.10677  checker +0.1067738  |diff| 3.8e-06  tol 1.5e-05  AGREE
+  P-065 2^3P farther-electron current                        claim +0.02224  checker +0.02224159  |diff| 1.6e-06  tol 1.5e-05  AGREE
+  P-065 2^3P model <4 pi delta(r1)/r2^2>/(8Z)                claim +0.10217  checker +0.1021735  |diff| 3.5e-06  tol 5.0e-06  AGREE
+  P-065 2^3P <p1 r12^-2 p1> (the claim's script)             claim +0.2792305  checker +0.2792305  |diff| 3.0e-08  tol 1.0e-05  AGREE
+  P-065 2^3P <p1 r12^-2 p1> (PYP21 Table 4 as quoted)        claim +0.279229  checker +0.2792305  |diff| 1.5e-06  tol 1.5e-06  DIFFER
+  P-065 2^3P same at Omega = 10, u = 2 x Omega change (added) claim +0.279229  checker +0.2792299  |diff| 8.7e-07  tol 1.8e-06  AGREE
+  P-065 2^3P nearer current over model at R = 1.0            claim +1.094  checker +1.093467  |diff| 5.3e-04  tol 5.0e-04  DIFFER
+  P-065 2^3P nearer current over model at R = 1.5            claim +1.038  checker +1.037994  |diff| 6.3e-06  tol 5.0e-04  AGREE
+  P-065 2^3P nearer current over model at R = 2.0            claim +1.026  checker +1.026285  |diff| 2.8e-04  tol 5.0e-04  AGREE
+  P-065 2^3P nearer current over model at R = 3.0            claim +1.017  checker +1.016789  |diff| 2.1e-04  tol 5.0e-04  AGREE
+  P-065 2^3P nearer current over model at R = 4.0            claim +1.011  checker +1.010941  |diff| 5.9e-05  tol 5.0e-04  AGREE
+  P-065 2^3P nearer current over model at R = 6.0            claim +1.005  checker +1.005251  |diff| 2.5e-04  tol 5.0e-04  AGREE
+  P-065 2^3P nearer current over model at R = 10.0           claim +1.002  checker +1.001924  |diff| 7.6e-05  tol 5.0e-04  AGREE
+Summary: 24 of 26 rows agree.
