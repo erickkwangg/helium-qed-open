@@ -18,7 +18,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DIR = ROOT / "reviews" / "RV3"
 
 
+_LOADED = {}
+
+
 def _load(name):
+    if name in _LOADED:                  # each script computes at import; run it once per session
+        return _LOADED[name]
     old = mp.mp.dps                      # rv3_spin_structure sets 40 digits; restore the caller's precision
     try:
         spec = importlib.util.spec_from_file_location(name, DIR / f"{name}.py")
@@ -26,6 +31,7 @@ def _load(name):
         spec.loader.exec_module(mod)
     finally:
         mp.mp.dps = old
+    _LOADED[name] = mod
     return mod
 
 

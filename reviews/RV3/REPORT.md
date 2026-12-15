@@ -735,7 +735,7 @@ and 3.9σ.
 
 | resolution | before the reading | now | why |
 |---|---|---|---|
-| R1. LU16 is too high by 0.1–0.2 MHz, HU18 is right | 65% | **about 85%** | A one-photon saturation line with no recoil correction is displaced unless the doublet is symmetric. Here it cannot be: the two lifetimes differ by a factor seven. The model's size matches the conflict with nothing tuned. |
+| R1. LU16 is too high by 0.1–0.2 MHz, HU18 is right | 65% | **about 85%** | A one-photon saturation line with no recoil correction is displaced unless the doublet is symmetric. Here the two lifetimes differ by a factor seven, and in the model collisions fast enough to even them out would broaden the line more than LU16 measured. The model's size matches the conflict with nothing tuned. |
 | R2. HU18 is too low by 0.1 MHz, LU16 is right | 20% | about 5% | Needs the recoil displacement to be under about 40 kHz, which no row within the broadening bound gives, and a 6σ error in HU18, whose analysis I re-fitted. |
 | R3. Both are off, or an anchor is | 15% | about 10% | A partial displacement (the 52 kHz row) would leave half the conflict. The anchor question of section 4 is untouched. |
 | R4. The interval's theory is wrong | under 2% | under 1% | Section 3. |

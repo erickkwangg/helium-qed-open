@@ -226,8 +226,8 @@ out(f"   lower levels, so no test.  Three pressures cannot show the model's curv
 out("   off the straight line through the outer two.")
 out("   The model has no coherences and no detection geometry, and treats all broadening as loss.  RV4 does this properly.")
 # The same with the loss shared unequally between the two levels.  The measured broadening only fixes the sum of
-# the two loss rates plus dephasing: f_a + f_b <= 2 in units of the equal-share rate.  Velocity-changing collisions
-# are not bounded by it.
+# the two loss rates plus dephasing: f_a + f_b <= 2 in units of the equal-share rate.  (Impact picture: a collision
+# that takes an atom out of its level or velocity class also ends its optical coherence, so it broadens the line.)
 def centre2(gc_a, gc_b):
     ga, gb = 1 / TAU_A, 1 / TAU_B
     hole, upper = 1 / (ga + gc_a), 1 / (gb + gc_b)
