@@ -17,9 +17,10 @@
 
 1. **The comparison A1 and RV1 used has a superseded input.** The route through Luo's
    2³P₀–3³D₁ line needs the 2³S₁–2³P₀ frequency. A1 took it from PYP21's Table 7, which has
-   the 2017 Hefei value. The same group withdrew that value in 2024 (a −55 kHz "post-selection"
-   bias; arXiv:2411.09958v1). With the corrected frequency, theory − experiment for 3³D₁ is
-   **+0.047(37) MHz**, not −0.008(37). The other route (Dorrer) is unchanged: −0.015(61).
+   the 2017 Hefei value. The same group corrected that value in 2024 (a −55 kHz
+   "post-selection" bias; arXiv:2411.09958v1). With the corrected frequency, theory −
+   experiment for 3³D₁ is **+0.047(37) MHz**, not −0.008(37). The other route (Dorrer) is
+   unchanged: −0.015(61).
 2. **The tension is larger than RV1 said.** The model lowers the level, which adds +0.100 MHz
    to th − exp. Luo's route: 4.0σ (was 2.5σ). Dorrer's route: 1.4σ. Combined, with the
    correlation 0.25 from shared inputs: **3.9σ**.
@@ -47,13 +48,14 @@
    it goes against the lead. What remains is a clean conflict: a standard QED potential
    predicts −0.12 MHz for both 3D levels; Luo 2016 (with Hefei 2024 and Clausen 2025)
    contradicts it at 4.4σ; Huang 2018 (with Rengelink 2018 and Clausen 2025) supports it. One
-   of the two cell measurements, or its error bar, is wrong at the 0.14 MHz level whatever the
-   theory. This review cannot tell which. Until that is known the 3D levels neither kill nor
+   of the two cell measurements, or its error bar, is wrong at the 0.14 MHz level, unless the
+   spin-dependent part of the 3D theory is (section 1.7). This review cannot tell which. Until that is known the 3D levels neither kill nor
    confirm the lead (*judgment*). The older record does not decide it: at n = 10, where this
    potential was tested in the 1990s, experiment confirmed its two leading terms and left the
    part beyond them inside unexplained discrepancies of about 1 kHz (section 2.9).
 8. **For N1:** the function N1 is asked to derive exists in the literature in closed form, and
-   its six known limits are verified here. N1's 3D part should use it, compute 3¹D₂ as well as
+   its six known limits and eight published values are verified here. N1's 3D part should
+   use it, compute 3¹D₂ as well as
    3³D₁, and show all three experimental routes. Section 4.4 has the proposed text.
 
 ## 1. The comparison, from sources (item 1)
@@ -67,7 +69,7 @@ e-print used: `sources.sha256`.
 | Key | Quantity | Value (MHz) | Where it is printed | How I read it |
 |---|---|---|---|---|
 | C25 | E_I(2³S₁), experiment | 1 152 842 742.7082(60) | arXiv:2501.02983v1, tab:4 and tab:2: (55)stat(25)sys kHz | LaTeX source |
-| H24 | ν(2³S₁–2³P₀) | 276 764 094.712 45(86) | arXiv:2411.09958v1, abstract and uncertainty table | LaTeX source |
+| H24 | ν(2³S₁–2³P₀) | 276 764 094.712 45(86) | arXiv:2411.09958v1, abstract and uncertainty table; published as doi:10.1126/sciadv.adu9796 (same value in its abstract, OpenAlex record) | LaTeX source |
 | Z17 | 2³P centroid − 2³S₁, 2017 | 276 736 495.600 0(14) | arXiv:2103.01037v2 tab:transition (Zheng et al., doi:10.1103/PhysRevLett.119.263002) | as quoted |
 | CP04 | 2³P centroid − 2³S₁ | 276 736 495.649 5(21) | arXiv:1201.1362v2, comparison table (Cancio Pastor 2004 with erratum) | LaTeX source |
 | LU16 | ν(2³P₀–3³D₁) | 510 059 755.352(28) | abstract of doi:10.1103/PhysRevA.94.062507 (OpenAlex record); same in arXiv:2103.01037v2 tab:transition and arXiv:2006.05115v2 tab:comp | abstract only; paper not read |
