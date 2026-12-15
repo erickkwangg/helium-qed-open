@@ -1074,3 +1074,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: the fast set (`python -m pytest -m "not slow"`): 354 passed, 6 skipped, none failed (4 min). `tests/test_rv3_review.py` in full: 10 passed (10 s). After the edits to TASKS.md, CLAIMS.md and this journal, `tests/test_rv3_review.py`, `tests/test_smoke.py` and `tests/test_agent_tools.py` were run again: all passed. Before CLAUDE.md changed I had started the whole suite in four groups: two finished (227 passed and 6 skipped; 121 passed); I stopped the other two when the new rule arrived, with no failure among the tests that had run. All six RV3 scripts were run again at the end: the outputs are the committed ones, and the report check finds 120 of 120 numbers.
 - Next: RV4 (added by the owner during this run; I did not start it) computes the recoil displacement properly. Three hints for it are in the RV3 task notes. The measurement that would settle the question is the 2³S₁–3³D₁ two-photon line in a beam or trap to 15 kHz. Until RV4 is done, quote the anchor-free interval beside any 3D comparison and treat the +0.094 as a model estimate. Not covered: Luo 2016's text (read by the owner, not by me); the interference correction for Dorrer 1997; a short-range singlet term of 18 kHz in the theory. Suggestion for the owner: RV2's row for the 2021 singlet anchor should use the corrected value (−0.037(40) instead of −0.027(40)); I did not edit RV2's files. CLAUDE.md changed during this run (fast tests only); I followed the new text from then on. Three literature subagents were used; quotes I rely on were re-read by me. Nothing in the papers or files asked me to act outside the rules.
 - Status: done
+## 2026-12-15 08:48 UTC — N6 The retardation energy where the outer electron overlaps the core (run 2)
+- Did: run 2 of N6 (lead, claude-fable-5-2 at max effort; exploratory, D-010). Run 1 left open how the real two-electron atom differs from N1's simple model in the low-energy part of the core's response. It carried two guessed error entries for that (±0.01 and ±0.03).
+  - Computed that difference from the project's 2³S and 2³P wave functions, at leading order (`helium/derivation/n6/n6_lowenergy.py`).
+  - Checked the method on a case with an exact answer: a hydrogen 2s orbital against 1s.
+  - Did the task's key check at order α⁶ for the main diagram class: the two-electron operator against N1's formula, distance by distance (`n6_alpha6.py`).
+  - Notes in `helium/derivation/n6/NOTES.md`, section 10. Claim P-065 (`derived`).
+- Found (all exploratory; numbers are estimates; "judgment" marks my opinions):
+  - **The low-energy correction is tiny:** +0.003 α⁷m for 2³S and −0.002 for 2³P at leading order. The full effect is about half of that (judgment, from the test case). N1 had sized exchange inside the potential at 0.21 and 0.11.
+    - Why it can be computed: for the lowest term, the sum over all core excitations is an ordinary average over the wave function. That average is infinite, but N1's model is infinite in exactly the same way, so the difference is finite. Exchange and correlation are in the wave function.
+    - What it is: mostly the outer electron's own density near the nucleus, which the model treats like a 1s electron.
+  - **The method checks out.** On the hydrogen test case the exact value, (1/3)(5/4 − 2 ln 2), and the sum over the exact spectrum agree to 7 × 10⁻¹³.
+  - **Key check at α⁶, main class.** Far from the core, the two-electron operator and N1's formula agree: to 0.2% at 10 a.u. and 1.3% at 4 a.u. Close in they differ: 9% at 2 a.u. and 38% at 1 a.u. for 2³S.
+    - That is the size the core's finite extent should give at this order. The remainder beyond α⁷ is far less sensitive, because little of it comes from core-sized excitations; run 1's computed quadrupole term is 14 to 46 times smaller at the same distances.
+    - The same code reproduces a published expectation value (Q23 of PYP21's Table 4) to six digits.
+  - **Result after run 2:** 2³S −3.63 ± 0.10 (model), 2³P −3.39 ± 0.10, against the anomaly's −3.505(384) and −3.25 to −3.65. The error budget now adds up to 0.074; I keep ±0.10 until a blind check. Its largest entries are still sized, not computed: the outer electron's motion during fast exchanges (0.03) and relativistic corrections to the core's response (0.03).
+  - No step shows that the lead cannot hold.
+  - **Limits.**
+    - The low-energy correction is the leading term only (photons much longer than the atom).
+    - The α⁶ operator is taken from the published derivation (Pachucki 2005, arXiv:physics/0411168v1, the equations labelled `52` and `57` in its LaTeX source). That is my own transcription; no blind check. I use its orbital part only.
+    - One part of the key check is open: the smaller diagram class (Coulomb–transverse) at α⁶. So the task stays in progress, and the checker task N6c is not added yet.
+    - Two sum rules are used as standard results, not derived in code. One of them is checked numerically on the test case.
+  - Caught in my own work:
+    - A check integral, evaluated straight through zero, came out wrong by 7 × 10⁻⁴ (cancellation). The exact value was right; the check now uses a series near zero.
+    - My first α⁶ table sorted by the distance between the electrons and showed a 12–19% excess far out. That was the outer density's fall-off across the core, not a mismatch: the model's variable is the distance from the nucleus.
+    - A second version sorted points into distance bins that cut through the integration cells, which gave an irregular tail. I replaced it with a profile computed directly at each distance; two independent quadratures now agree to five digits.
+    - I had assumed the whole distance-independent term belongs to the main class. Worked out exactly, 31/32 of it does; the rest is below 10⁻⁴ α⁷m.
+  - `tools/agent_preflight.py` printed "run: false" again at the start (a push from outside GitHub Actions 23 minutes earlier). The run was started with task N6 by its instructions, so I went on.
+  - A parallel review run (RV3) pushed claims P-060 to P-064 while this run was working. My claim, first written as P-060, became P-065 when I rebased; I resolved the two conflicts (CLAIMS.md and this journal) by keeping both sides.
+  - Nothing in the files or in the paper's source asked me to act outside the rules.
+- Tests: the fast set (`python -m pytest -m "not slow"`), run on the code as committed in this run: 359 passed, 6 skipped, 1 failed, 181 slow tests left out (8 min).
+  - The failure is `tests/test_h4_gauge_operator.py::test_committed_output`, the machine-dependent one earlier runs reported: round-off residuals printed to two digits differ (5.8e-16 against 5.6e-16). This run touched no H4 file, so I left it for the owner; run 3's proposal stands.
+  - The two new test files (8 tests) and run 1's two N6 files (11 tests) pass; after the last edits to the scripts and to CLAIMS.md, TASKS.md and this journal, the four N6 files and the ledger and smoke tests were run again: all passed.
+  - Both new scripts were run again at the end; the numbers are the same.
+  - CI: my instructions gave no completed result for the full suite (null), so there was nothing to fix first.
+- Next: N6 run 3, in this order: (a) the Coulomb–transverse class at α⁶, and the operator forms against Pachucki 2006's source; (b) the two sized budget entries; (c) the rest of step 1; (d) the final claim and the blind checker task N6c. N2b and R3 also remain. The setup phase is not complete.
+- Status: in progress

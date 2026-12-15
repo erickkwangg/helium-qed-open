@@ -89,3 +89,21 @@ def test_recompute_23S_omega6(low, data):
     n_out0 = rec["n0"] - 8 / math.pi
     model = 4 * 4 * math.pi * n_out0 * 2 * (5 / 4 - 2 * math.log(2))
     assert model < 0 and 0.5 < rec["A_core"] / model < 1.5
+
+
+def test_leading_term_bounds_the_full_function():
+    """rho(x)/(-(2 pi/3) x) falls monotonically from 1 to 0: the leading order overestimates every excitation."""
+    import n6_spectral as spec
+    old = mp.mp.dps
+    try:
+        mp.mp.dps = 30
+        ratios = []
+        for k in range(-16, 17):
+            x = mp.mpf(10)**(mp.mpf(k) / 4)
+            ratios.append(float(spec.rho(x) / (-(2 * mp.pi / 3) * x)))
+    finally:
+        mp.mp.dps = old
+    assert all(0 < r < 1 for r in ratios)
+    assert all(a > b for a, b in zip(ratios[:-1], ratios[1:]))
+    assert abs(ratios[0] - 1) < 1e-3 and ratios[-1] < 1e-3
+    assert abs(ratios[12] - 0.8773) < 1e-3 and abs(ratios[16] - 0.5519) < 1e-3

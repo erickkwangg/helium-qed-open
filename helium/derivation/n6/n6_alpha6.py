@@ -7,10 +7,13 @@ Class T (one electron's current twice, the other's seagull) with full couplings 
 energy of the second electron in the instantaneous transverse field of the first one's current,
     A^j = (1/(2 r)) (delta^ij + r^i r^j) p^i   (r = r12, unit vector r^),      (1/2) A^2  =>
     H_T6 = (alpha^4/8) Sum_{a != b} p_a^i [(delta^ij + 3 r^i r^j)/r^2] p_a^j  hartree
-(the kernel algebra (delta + r^r^)^2 = delta + 3 r^r^ is checked below).  That this is the seagull term of the
-published m alpha^6 Hamiltonian is from memory of Pachucki 2006 (arXiv:physics/0610122), not checked against the
-source; its first part is the tabulated operator Q23 = p_1 r^-2 p_1 (PYP21 Table 4, P06 Table 1), which this
-script reproduces as a check of the quadrature.
+(the kernel algebra (delta + r^r^)^2 = delta + 3 r^r^ is checked below).  Source: K. Pachucki, Phys. Rev. A 71,
+012503 (2005), arXiv:physics/0411168v1 (LaTeX): the equation labelled 52 defines the static field,
+e A_a^i = Sum_{b != a} (alpha/(2 r_ab)) (delta^ij + r_ab^i r_ab^j/r_ab^2) p_b^j/m + (a spin term), and the one
+labelled 57 gives delta H_6 = Sum_a (e^2/(2 m^2)) A_a^2 [printed so; the coupling of label 56 is (e^2/(2m)) A^2].
+The operator here is its orbital, spin-independent part.  (Transcribed by the lead of this task; no blind check.)
+Its first part is the tabulated operator Q23 = p_1 r^-2 p_1 (PYP21 Table 4, P06 Table 1), which this script
+reproduces as a check of the quadrature.
 
 N1's model gives for the same class Z^2 alpha^4/(4 R^2) per unit outer density (3/4 of the alpha^6 term, P-054(c)),
 which in N1's contact-weight form is (alpha^4/(8Z)) <4 pi delta^3(r1)/r2^2>.
@@ -58,6 +61,14 @@ def kernel_check():
     Zs = sp.symbols("Z", positive=True)
     lim = sp.Rational(1, 8) * (Zs**2 / 3) * (3 + 3)
     assert sp.simplify(lim - Zs**2 / 4) == 0
+    # operator ordering: the field kernel X^ij = (delta^ij + r^i r^j/r^2)/r is divergence-free, so
+    # A^i = X^ij p^j = p^j X^ji and A.A = p^j (X X)^jk p^k, the Hermitian form evaluated below as grad Psi . K . grad Psi
+    xs = sp.symbols("x y z", real=True)
+    rr = sp.sqrt(sum(c**2 for c in xs))
+    X = sp.Matrix(3, 3, lambda i, j: (sp.KroneckerDelta(i, j) + xs[i] * xs[j] / rr**2) / rr)
+    div = [sp.simplify(sum(sp.diff(X[i, j], xs[j]) for j in range(3))) for i in range(3)]
+    assert div == [0, 0, 0]
+    say("   ordering: d_j [(delta^ij + r^i r^j/r^2)/r] = 0 (SymPy), so A.A = p^j (X X)^jk p^k with X the field kernel;")
     say("   kernel: (delta + n n)^2 = delta + (2 + n.n) n n = delta + 3 n n for a unit vector (SymPy);")
     say("   frozen 1s core at distance R: (1/8)(Z^2/3)(3 + 3)/R^2 = Z^2/(4 R^2), N1's class-T share (3/4) of Z^2 alpha^4/(3 R^2).")
     del diff
