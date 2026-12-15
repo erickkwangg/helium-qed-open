@@ -1,0 +1,42 @@
+N3 derivation output (sympy 1.14.0 , mpmath 1.3.0 )
+
+== Photon algebra ==
+(4) sum_ij T_ij(k)T_ij(k') - (1+(k.k')^2) = 0
+(2) bracket - 2(w+k+k')/((w+k)(w+k')(k+k')) = 0
+(3) (2/pi) int dxi wkk'/(...) - (w+k+k')/(...) = 0
+FT[1/(k^2+xi^2)] - e^{-xi r}/(4 pi r) = 0
+partial fractions of 1/(k^2(k^2+xi^2)) residual = 0
+D_iso (coefficient of delta_ij) = (r**2*xi**2 + r*xi - exp(r*xi) + 1)*exp(-r*xi)/(4*pi*r**3*xi**2)
+D_rr  (coefficient of rhohat rhohat) = (-r**2*xi**2 - 3*r*xi + 3*exp(r*xi) - 3)*exp(-r*xi)/(4*pi*r**3*xi**2)
+numerical check of D against the k-integral (quadosc):
+  xi=0.7, rho=1.3: D_zz quad 0.0341776243585933 vs closed 0.0341776243585933 (diff 2.1e-27); D_xx quad 0.00755108011654283 vs closed 0.00755108011654283 (diff 4.0e-28)
+  xi=2.5, rho=0.4: D_zz quad 0.105138200108143 vs closed 0.105138200108143 (diff 3.39e-26); D_xx quad 0.0206181893513277 vs closed 0.0206181893513277 (diff 2.53e-27)
+tau(x) = 64 pi^2 rho^2 Tr D^2 = 8*(x**4 + 2*x**3 - 2*x**2*exp(x) + 5*x**2 - 6*x*exp(x) + 6*x + 3*exp(2*x) - 6*exp(x) + 3)*exp(-2*x)/x**4
+tau small x: -104*x**3/15 + 31*x**2/3 - 32*x/3 + 6
+tau(0) = 6 ; tau'(0) = -32/3 ; lim x^4 tau = 24
+dE^(6) from (5) = alpha**2*p2/(4*rho**2)
+Breit seagull operator, spherical core: alpha**2*p2/(4*rho**2)
+ratio of (Z^4/(12 pi rho)) to the model's (4 Z^4/(3 pi^2 rho)): pi/16 (so f = (pi/16)(tau-6)/x)
+f(x) = (pi/16)(tau(x)-6)/x = pi*(-3*x**4*exp(2*x) + 4*x**4 + 8*x**3 - 8*x**2*exp(x) + 20*x**2 - 24*x*exp(x) + 24*x + 12*exp(2*x) - 24*exp(x) + 12)*exp(-2*x)/(8*x**5)
+f(0) = -2*pi/3 ; large x: f ~ -(3 pi/8)/x + (3 pi/2)/x^5 + exponentially small
+
+== Mellin transform of phi = (tau-6)/x ==
+M_phi(z) = 8*2**(1 - z)*gamma(z - 1) + 16*2**(2 - z)*gamma(z - 2) + 40*2**(3 - z)*gamma(z - 3) + 48*2**(4 - z)*gamma(z - 4) + 24*2**(5 - z)*gamma(z - 5) - 48*gamma(z - 5) - 48*gamma(z - 4) - 16*gamma(z - 3)
+residue at z=0 (must equal phi(0) = -32/3): -32/3
+C_phi (finite part at z=0) = -544/45 + 32*EulerGamma/3 + 176*log(2)/15 = 2.2010051219641532547
+(3/32) C_phi = -17/15 + EulerGamma + 11*log(2)/10 = 0.20634423018413936763
+model's 0.2063 = (11/10) ln 2 + gamma - 17/15 = 0.20634423018413936763
+difference (exact): 0
+C_phi by quadrature: 2.201005121964153254742764  difference: 4.59e-41
+M_phi(-1/2) = int u^{-3/2}(phi - phi(0)) du: exact 64*sqrt(pi)*(-4 + 53*sqrt(2))/231 = 34.843008319119227711; quadrature 34.843008319119227711; diff -1.95e-21
+M_phi(2) = int tau du: exact 4 = 4.0000000000000000000; quadrature 4.0; diff 0.0
+M_phi(4) = int u^2 tau du: exact 10 = 10.000000000000000000; quadrature 10.0; diff 0.0
+M_phi(6) = int (u^4 tau - 24) du: exact -82 = -82.000000000000000000; quadrature -82.0; diff 0.0
+
+== Large-k tail of the 1s velocity response (Born term, exact tail of psi(p)) ==
+check of the Mellin formula at a=1/2: 0
+coefficient b of k^{-5/2} in J(k): 4*sqrt(2) = 5.65685424949238
+W(t) = t Re J(it) -> 2/t + a t^{-3/2}, a = b cos(5 pi/4) = -4
+small-s: T_ex - Phi_7 -> c s^{1/2}, c = (pi/16) a M_phi(-1/2) = 16*pi**(3/2)*(4 - 53*sqrt(2))/231 = -27.365634741078253980
+
+ALL CHECKS PASS

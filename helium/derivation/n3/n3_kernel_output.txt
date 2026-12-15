@@ -1,0 +1,26 @@
+N3 kernel output: exact 1s dipole response (velocity form)
+== exact checks (SymPy) ==
+  m=0: overlap formula residual 0; normalization residual 0; Sturmian equation residual 0
+  m=1: overlap formula residual 0; normalization residual 0; Sturmian equation residual 0
+  m=2: overlap formula residual 0; normalization residual 0; Sturmian equation residual 0
+  m=3: overlap formula residual 0; normalization residual 0; Sturmian equation residual 0
+  m=4: overlap formula residual 0; normalization residual 0; Sturmian equation residual 0
+  radial part of p_z psi (times Y_10 and i): -2*sqrt(3)*exp(-r)/3 (must be -(2/sqrt3) e^{-r})
+  P(m) - [Q(m)(m+a) + P(-a)] = 0
+  sum_n |p_n0|^2 / w_n^(k+1), k = 0..4: [3/2, 3, 27/4, 129/8, 319/8]
+    (k=0: 3/2 is the Thomas-Reiche-Kuhn sum; k=2: 27/4 = (3/2) alpha_d with alpha_d = 9/2)
+== numerical checks (mpmath, 40 digits) ==
+  t=0.05: J(it) closed (1.4833702500299233108 - 0.14801534903142630444j); partial sum (4000 terms) (1.4833702500299233108 - 0.14801534903142630444j); |diff| 4.63e-41
+  t=0.6: J(it) closed (0.66919286953670829984 - 0.67933545842750729187j); partial sum (4000 terms) (0.66919286953670829984 - 0.67933545842750729187j); |diff| 4.14e-41
+  t=3: J(it) closed (0.083373722536048267182 - 0.28067320426202649049j); partial sum (4000 terms) (0.083373722536048267182 - 0.28067320426202649049j); |diff| 4.3e-42
+  t=20: J(it) closed (0.0033235382926201780372 - 0.049041756897382798729j); partial sum (4000 terms) (0.0033235382926201780372 - 0.049041756897382798729j); |diff| 3.38e-42
+  J(0) = 1.5 (TRK: 3/2)
+  int_0^oo S1(t) dt = 1.5707963267948966192  pi/2 = 1.5707963267948966192  diff -1.29e-26
+  ln k0 from W (Z^2 Ry units) = 2.98412855576549761  literature 2.984128555765498, diff -3.86e-16
+  t=1e4: (W(t) - 2/t) t^(3/2) = -3.93845567143  (limit -4)
+  t=1e6: (W(t) - 2/t) t^(3/2) = -3.99373028733  (limit -4)
+  t=1e8: (W(t) - 2/t) t^(3/2) = -3.99937181712  (limit -4)
+  t=1e10: (W(t) - 2/t) t^(3/2) = -3.9999371695  (limit -4)
+  t=1e-4: (W - 3t/2)/t^3 = -6.74999960125 (limit -27/4 = -6.75)
+  W(t) table: W(0.01) = 0.01499325398491892, W(0.1) = 0.1436245526028116, W(0.375) = 0.3631718762186391, W(1) = 0.3863388705718757, W(3) = 0.2501211676081448, W(10) = 0.1138616389443439, W(100) = 0.01652788904869302, W(1000) = 0.001879415121995421
+ALL CHECKS PASS
