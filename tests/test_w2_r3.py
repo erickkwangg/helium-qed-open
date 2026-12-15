@@ -177,8 +177,9 @@ def test_committed_text_outputs_regenerate(capsys):
         finally:
             (W2 / name).write_text(committed)
     capsys.readouterr()
-    # no helium Bethe logarithm is claimed in run 1: the gate rows are still open
-    assert committed.count("not computed yet") == 2
+    # run 1 left two rows open (ln k0 and m alpha^5); run 2 filled them and added E^(4) and E_Q
+    assert committed.count("not computed yet") == 0
+    assert committed.count(" agree ") == 6 and "disagree" not in committed and "inconclusive" not in committed
 
 
 # ------------------------------------------------------------------------------------------------
@@ -245,6 +246,62 @@ def test_product_rungs_and_the_tail_correction():
     assert abs(value - (mpmath.mpf(hb.REFERENCE["1s"]) + mpmath.log(4))) < mpmath.mpf(10) ** -24
     assert 0 < float(row["eta"]) < 0.02 and corr > 0
     # the committed reference rows: eta falls by 4 per two rungs (the 1/alpha_top law of NOTES.md 5a)
-    rows = {r["steps"]: r for r in json.loads((W2 / "ladder_reference.json").read_text())["rows"] if r["powers"] == 5}
+    rows = {r["steps"]: r for r in json.loads((W2 / "ladder_reference.json").read_text())["rows"]
+            if r["powers"] == 5 and r["alpha0"] == "1/2"}
     for n in (12, 14, 16, 18, 20):
         assert abs(float(rows[n]["eta"]) / float(rows[n + 2]["eta"]) - 4) < 0.01
+
+
+def test_run2_result_files_are_consistent():
+    """eq_23S.json, bethe_log_23S.json and e5_23S.json follow from their inputs by the stated rules."""
+    import assemble_e5
+    import bethe_log_23S as b23
+    import eq_23S
+    import tail_corrected as tc
+
+    # E4 and E_Q: every row recomputed from the stored operator values; u is twice the last change (+ quadrature)
+    eq = json.loads((W2 / "eq_23S.json").read_text())
+    orbit = json.loads((W2 / "orbit_orbit_23S.json").read_text())["runs"]
+    for stored in eq["rows"]:
+        again = eq_23S.row(stored["omega"], orbit[str(stored["omega"])])
+        assert again["E4"] == stored["E4"] and again["E_Q"] == stored["E_Q"]
+        # the new quadrature path equals H5's; at Omega = 18 both carry rounding noise (H5's own orders 10 and 12
+        # differ by 4e-11 there, and its quadrature of the exactly known Q7 is off by 5e-10)
+        assert abs(stored["Q24_check_minus_H5"]) < (1e-12 if stored["omega"] <= 16 else 1e-10)
+    last, prev = eq["rows"][-1], eq["rows"][-2]
+    assert last["omega"] == 18 and prev["omega"] == 16
+    assert eq["values"]["E_Q"] == last["E_Q"] and eq["values"]["E4"] == last["E4"]
+    for key in ("E4", "E_Q"):
+        assert float(eq["u"][key]) >= 2 * abs(float(last[key]) - float(prev[key])) * (1 - 1e-2)
+    # the helium Bethe logarithm: the main run's tail-corrected value, and the budget
+    b = json.loads((W2 / "bethe_log_23S.json").read_text())
+    runs = tc.corrected_runs()
+    main_run, value = b23.pick(runs, steps=18, bmax=b["main_run"]["bmax"])
+    assert abs(value - mpmath.mpf(b["values"]["lnk0"])) < mpmath.mpf(10) ** -14
+    assert set(b["changes"]) == {"B", "n", "C", "Omega_bulk", "Omega_S"}
+    total = sum(2 * abs(mpmath.mpf(c["change"])) for c in b["changes"].values()) + mpmath.mpf(b["u_hydrogen"])
+    assert abs(total / mpmath.mpf(b["u"]["lnk0"]) - 1) < 1e-2
+    # the ladder direction is converged far below the other directions (the tail correction works)
+    assert abs(mpmath.mpf(b["changes"]["n"]["change"])) < 1e-8
+    v14 = b23.pick(runs, steps=14, bmax=3)[1]
+    v18 = b23.pick(runs, steps=18, bmax=3)[1]
+    assert abs(v14 - v18) < 1e-7
+    raw = {r["steps"]: mpmath.mpf(r["lnk0"]) for r, _ in runs
+           if (r["bmax"], r["cmax"], r["omega_bulk"], r["omega_s"], r["common_ladder"]) == (3, 0, 4, 8, "1/2")}
+    assert abs(raw[14] - raw[18]) > 2e-3                           # the uncorrected values differ by far more
+    # four extra diffuse rungs (ladder from 1/32, same top exponent as the 14-rung ladder) change nothing
+    low = [v for r, v in runs if r["common_ladder"] == "1/32"]
+    assert len(low) == 1 and abs(low[0] - v14) < 1e-8
+    # every stored product run passed the solver's own checks
+    for r in json.loads((W2 / "bethe_helium_runs.json").read_text())["product_runs"]:
+        assert abs(r["checks"]["trace_rel"]) < 1e-40 and abs(r["checks"]["trace2_rel"]) < 1e-40
+        assert abs(r["checks"]["trapezoid_rel"]) < 1e-25
+    # m alpha^5 from our own ln k0
+    e5 = json.loads((W2 / "e5_23S.json").read_text())
+    val, u, mhz, slope = assemble_e5.assemble(Decimal(b["values"]["lnk0"]), Decimal(b["u"]["lnk0"]),
+                                              hydrogen=(b["hydrogen_lnk0_1s"], b["u_hydrogen"]))
+    assert abs(val * mhz - Decimal(e5["values"]["E5_MHz"])) < Decimal("1e-9")
+    assert abs(u * mhz - Decimal(e5["u"]["E5_MHz"])) < Decimal("1e-9")
+    # own hydrogen value (six powers, long ladders): inside its u of the literature value, and u < 1e-9
+    h = json.loads((W2 / "hydrogen_1s_long.json").read_text())
+    assert abs(float(h["values"]["lnk0_1s"]) - float(hb.REFERENCE["1s"])) < float(h["u"]["lnk0_1s"]) < 1e-9
