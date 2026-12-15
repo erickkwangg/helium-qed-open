@@ -1,0 +1,98 @@
+N6 part 1: spectral decomposition of the retardation energy beyond alpha^7 (exploratory, D-010)
+====================================================================================================
+A. The universal per-oscillator function (exact, SymPy; closed form checked by quadrature)
+   b(u) = -92*u**7/105 + 4*u**6/3 - 22*u**5/15 + u**4 - u**2 + O(u^8)
+   Int_0^inf b(u)/u^2 du = -11/4   (the far-zone 11/4 of Kelsey and Spruch, with a minus sign)
+   closed form of B(x) = Int dt b(xt)/(t^2(1+t^2)) against quadrature at five x: largest relative difference 4.6e-41
+   g(x) = pi/(2x^3) - 7/(6x^2) + pi/(2x) + (22/15)[ln(2x) + gamma - 193/165] + rho(x)
+   rho(x) = -92*x**2*log(x)/105 - 92*x**2*log(2)/105 - 92*EulerGamma*x**2/105 + 17662*x**2/11025 - 2*pi*x/3 + O(x^3 ln x)
+   with S(-1) = 2, S(0) = 1, S(1) = 2/3, S(2) = 4/3:  U = pi/s^3 - (7/6)/s^2 + (pi/3)/s + (88/45)[ln s + ln k0 + gamma - 193/165] + ...
+   (N1's alpha^4, alpha^5, alpha^6 and alpha^7 limits, P-054(c); here per core excitation)
+   per oscillator the first term beyond alpha^7 is -(2 pi/3) f w^3 s: an ordinary alpha^8 term.  The half-integer
+   power appears only after the sum over the spectrum, because Sum f w^3 diverges (photoabsorption tail w^(-7/2)).
+
+B. T(s) - Phi7(s) rebuilt from the H(1s) oscillator strengths and rho (estimates)
+   S(0) = 1.000000000000000000002   (exact 1.0; difference 1.9e-21)
+   S(-1) = 2.000000000000000000004   (exact 2.0; difference 3.8e-21)
+   S(-2) = 4.500000000000000000008   (exact 4.5; difference 7.6e-21)
+   S(1) = 0.6666666666666666666676   (exact 0.666666666666666666666666666667; difference 9.5e-22)
+   S(2) = 1.333333333333333333334   (exact 1.33333333333333333333333333333; difference 4.7e-22)
+   Bethe logarithm ln(k0/Ry) = 2.984128555765498   (known 2.984128555765498; difference -5.7e-16)
+   share of S(2) carried by the bound excitations: 0.0676578
+   s =    0.0001: remainder   -0.2779575349426   N1 grid   -0.2779575349426   rel. diff.  -6.1e-15   bound excitations -1.8061e-5 (0.0065%)
+   s =     0.001: remainder   -0.8318835445939   N1 grid   -0.8318835445939   rel. diff.  -2.0e-15   bound excitations -0.00018038 (0.0217%)
+   s =      0.01: remainder    -2.336988992244   N1 grid    -2.336988992244   rel. diff.  -9.4e-16   bound excitations -0.0017876 (0.0765%)
+   s =       0.1: remainder    -5.871984822032   N1 grid    -5.871984822032   rel. diff.  -3.3e-16   bound excitations -0.016893 (0.288%)
+   s =  0.316228: remainder    -8.773322781508   N1 grid    -8.773322781508   rel. diff.  -2.0e-16   bound excitations -0.048788 (0.556%)
+   s =       1.0: remainder     -12.5022708498   N1 grid     -12.5022708498   rel. diff.   1.3e-16   bound excitations -0.12792 (1.02%)
+   s =      10.0: remainder    -21.85408441466   N1 grid    -21.85408441466   rel. diff.  -7.0e-17   bound excitations -0.53764 (2.46%)
+   largest relative difference from N1's grid: 6.1e-15
+   s = 0.0823: remainder -5.46274400763, Phi7 -0.487200753774, T = -5.9499447614   (P-054(d): -5.949 944 761)
+
+C. The half-power term comes from the w^(-7/2) photoabsorption tail alone
+   df/dw * w^(7/2) at k = 1e7 over 2^(7/2)/(3 pi): 0.999999685841  (-> 1 - pi/k + ...)
+   Int_0^inf x^(-3/2) rho(x) dx = -10.2206539855937
+   a_c = (3 pi/4) (2^(7/2)/(3 pi)) * integral = -28.9083749654986   (exact -848 sqrt2 pi^(3/2)/231 = -28.9083749653087)
+   For any atom the tail is df/dw -> (2^(7/2)/3) Z^2 |psi(0)|^2 w^(-7/2) per electron (Born limit of the photoeffect;
+   Z = 1, |psi(0)|^2 = 1/pi gives the value above), so the half-power term needs only the density at the nucleus.
+
+D. The 2^3S and 2^3P remainders beyond alpha^7, split by core excitation energy (estimates)
+   E_rem = (2Z/(3 pi^2)) (8/s_n) Int r D(r) [T - Phi7](Z^2 alpha r) dr   (N1's formula and weights), with
+   [T - Phi7](s) = (3 pi/4) Sum f w^2 rho(w s).  w in units of Z^2 hartree (He+: 4 hartree = 108.8 eV).
+   quadrature of the spectrum: Sum f = 1.000000000000 + 5.02e-17 above k = 1e+10 (S(0) = 1)
+   2^3S (Omega = 10, N = 411; Q3 by quadrature 4.648724359, exact 4.648724359):
+      remainder beyond alpha^7 = -3.646486 alpha^7 m   [N1: -3.6465; N1c: -3.646487]
+      by r2 < 2 / 2-4 / > 4 a.u.: -0.405350 / -1.792517 / -1.448619
+      from bound core excitations (1s -> np): -0.010934 (0.30%)
+      by x = w R/c (core excitation energy over the photon energy c/r2), in alpha^7 m:
+        x in [0-0.1): -0.0408, x in [0.1-1): -0.4214, x in [1-10): -1.0707, x in [10-inf): -2.1135
+      sized non-local correction, Sum |contribution| x min(1, 1/(k r2)^2): 0.0068 alpha^7 m (0.0067 from x < 10); a scaling law, not a computation
+      cumulative share from core excitation energies below w (Z^2 hartree):
+        w<0.5: 0.3%, w<1: 1.2%, w<2: 2.8%, w<5: 7.5%, w<10: 13.0%, w<20: 20.6%, w<50: 32.7%, w<100: 42.1%, w<300: 57.4%, w<1000: 70.9%, w<10000: 87.5%
+      10% / 50% / 90% of the remainder is reached at w = 7.2 / 171.7 / 18572.6 Z^2 hartree = 0.78 / 18.69 / 2021.55 keV for He+;
+        photoelectron momentum 7.3 / 37.0 / 385.5 a.u., wavelength/2pi = 0.137 / 0.027 / 0.003 a.u. (the 1s core radius is 0.75 a.u.)
+      at fixed r2:  r2 (a.u.) | T - Phi7 | bound share | share w < 5 | median w (Z^2 hartree)
+          1.0 |  -3.65010 |   0.14% |    4.0% |   407.6
+          2.0 |  -4.79598 |   0.21% |    5.6% |   242.2
+          3.0 |  -5.59062 |   0.27% |    6.9% |   183.8
+          4.0 |  -6.21394 |   0.31% |    7.9% |   157.4
+          6.0 |  -7.17954 |   0.40% |    9.4% |   123.5
+         10.0 |  -8.54432 |   0.53% |   11.6% |    89.3
+   2^3P (Omega = 10, N = 572; Q3 by quadrature 4.349768079, exact 4.349768079):
+      remainder beyond alpha^7 = -3.402550 alpha^7 m   [N1: -3.4026; N1c: -3.402550]
+      by r2 < 2 / 2-4 / > 4 a.u.: -0.475113 / -1.453008 / -1.474429
+      from bound core excitations (1s -> np): -0.010383 (0.31%)
+      by x = w R/c (core excitation energy over the photon energy c/r2), in alpha^7 m:
+        x in [0-0.1): -0.0381, x in [0.1-1): -0.3915, x in [1-10): -0.9972, x in [10-inf): -1.9758
+      sized non-local correction, Sum |contribution| x min(1, 1/(k r2)^2): 0.0067 alpha^7 m (0.0066 from x < 10); a scaling law, not a computation
+      cumulative share from core excitation energies below w (Z^2 hartree):
+        w<0.5: 0.3%, w<1: 1.2%, w<2: 2.9%, w<5: 7.6%, w<10: 13.1%, w<20: 20.7%, w<50: 32.8%, w<100: 42.2%, w<300: 57.5%, w<1000: 70.9%, w<10000: 87.5%
+      10% / 50% / 90% of the remainder is reached at w = 7.2 / 171.7 / 18572.6 Z^2 hartree = 0.78 / 18.69 / 2021.55 keV for He+;
+        photoelectron momentum 7.3 / 37.0 / 385.5 a.u., wavelength/2pi = 0.137 / 0.027 / 0.003 a.u. (the 1s core radius is 0.75 a.u.)
+      at fixed r2:  r2 (a.u.) | T - Phi7 | bound share | share w < 5 | median w (Z^2 hartree)
+          1.0 |  -3.65010 |   0.14% |    4.0% |   407.6
+          2.0 |  -4.79598 |   0.21% |    5.6% |   242.2
+          3.0 |  -5.59062 |   0.27% |    6.9% |   183.8
+          4.0 |  -6.21394 |   0.31% |    7.9% |   157.4
+          6.0 |  -7.17954 |   0.40% |    9.4% |   123.5
+         10.0 |  -8.54432 |   0.53% |   11.6% |    89.3
+   basis: Omega 8 -> 10 changes the totals by 1.3e-06 (2^3S) and 5.6e-06 (2^3P)
+
+E. Stress test: the same remainder for a hydrogenic 2s core (Z = 1), per unit density at the nucleus
+   2s S(0) = 1.0   (exact 1.0; difference 4.5e-21)
+   2s S(-2) = 120.0   (exact 120.0; difference 2.9e-19)
+   2s S(1) = 0.16666666666666666667   (exact 0.16666667; difference 5.6e-22)
+   2s S(2) = 0.16666666666666666667   (exact 0.16666667; difference 7.0e-23)
+   (2s -> 2p has zero excitation energy and drops out; S(2) = (4 pi/3)|psi(0)|^2 is 1/8 of the 1s value)
+   s = Z^2 alpha R | 1s: T - Phi7 | 2s: 8 x (T - Phi7) | ratio | r2 for a He+ core (a.u.)
+    0.001 | -0.831883545 | -0.830312271 | 0.998111 | 0.03426
+     0.01 |  -2.33698899 |  -2.32426886 | 0.994557 | 0.3426
+     0.03 |  -3.69060683 |   -3.6587705 | 0.991374 | 1.028
+     0.06 |  -4.84665597 |  -4.79201808 | 0.988727 | 2.056
+      0.1 |  -5.87198482 |  -5.79250136 | 0.986464 | 3.426
+      0.2 |  -7.51822401 |  -7.39078838 | 0.98305 | 6.852
+      0.4 |  -9.46883581 |  -9.27413296 | 0.979438 | 13.7
+   The two cores differ by a factor 4 in binding energy and in size, and have different bound spectra;
+   the remainder per unit density at the nucleus changes by the amounts in the ratio column.
+
+runtime 91 s
