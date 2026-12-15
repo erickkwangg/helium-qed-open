@@ -1,0 +1,14 @@
+I(x) small-x series: 2*(86*x**4 - 414*x**2 + 693)/(945*x)
+M(2) = pi/2   (RV2 REPORT 2.2 states pi/2): agree
+M(3) = 7/6   (RV2 REPORT 2.2 states 7/6): agree
+M(4) = pi/2   (RV2 REPORT 2.2 states pi/2): agree
+M(5) = 11/4   (RV2 REPORT 2.2 states 11/4): agree
+far-zone coefficient M(5)/pi = 11/(4*pi) -> Kelsey-Spruch 11/(4 pi): agree
+ALL AGREE
+
+F(k) decomposition, arXiv:1007.1440v1 (F = alpha_d(k) - 2 (k/alpha) beta(k), E_k = k/alpha):
+  alpha_d at real E_k          beta(k) as printed (E^2 + E_k^2)  : F - printed F = 2*K**3/(E*(E**4 - K**4))
+  alpha_d at real E_k          beta(k) with E^2 - E_k^2          : F - printed F = 0
+  alpha_d at imaginary i E_k   beta(k) as printed (E^2 + E_k^2)  : F - printed F = -2*K**2/(E*(E**3 + E**2*K + E*K**2 + K**3))
+  alpha_d at imaginary i E_k   beta(k) with E^2 - E_k^2          : F - printed F = -2*K**2/(E**4 - K**4)
+  static limit: beta(0) = (1/2) sum f/E^3 = S(-3)/2; for hydrogen 1s S(-3) = 43/4, so beta = 43/8, the value 43/(8 Z^6) quoted after eq. KSBT-short (sum rule not recomputed here).
