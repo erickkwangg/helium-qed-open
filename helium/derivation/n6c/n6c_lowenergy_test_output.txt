@@ -1,0 +1,17 @@
+A. Exact parts (SymPy)
+  |<np|r|2s>|^2 = 2^17 n^7 (n^2-1)(n-2)^(2n-6)/(n+2)^(2n+6): exact for n = 3..8
+  |<2p|r|2s>|^2 = 27, <2s|r^2|2s> = 42: so S(-1) over n >= 3 and the continuum = (2/3)(42 - 27) = 10
+  other sum rules for 2s: S(0) = 1 (TRK), S(1) = (2/3)<p^2> = 1/6, S(2) = (4 pi/3)|psi(0)|^2 = 1/6
+  D3(2s vs 1s) = (1/3) int [(1 - r/2)^2 e^-r - e^-2r] r^-2 dr = 5/12 - 2*log(2)/3 = -0.04543145370663021
+B. The two exact spectra (mpmath, 40 digits)
+  sum rules of the 2s spectrum (n >= 3 and continuum):
+    S(+0) = 1.000000000000026   exact 1   diff 2.62e-14
+    S(-1) = 10.0000000000001   exact 10   diff 9.55e-14
+    S(+1) = 0.1666666666666717   exact 1/6   diff 5.07e-15
+    S(+2) = 0.1666666666666675   exact 1/6   diff 8.57e-16
+  sum rules of the 1s spectrum: S(0) = 1, S(2) = 4/3:
+    S(+0) = 1.000000000000003   exact 1.0   diff 2.54e-15
+    S(+2) = 1.333333333333335   exact 1.333333333333333   diff 1.4e-15
+C. D3(2s vs 1s) from the spectra, the divergent tails cancelled per unit w
+  discrete: 2s 0.0003890621330428, (1/8) x 1s 0.0045756485200266; 2s continuum below w = 1/2: 0.00520619703313808; continuum difference above: -0.0464510643527845
+  D3 from the spectra -0.04543145370663019; closed form -0.04543145370663021; diff 1.81e-17
