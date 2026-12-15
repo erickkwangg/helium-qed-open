@@ -1,0 +1,455 @@
+{
+ "alpha7m_MHz": 0.13615439946811164,
+ "rows": [
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "2^3S",
+   "Q3_model": 3.0937617738296783,
+   "beyond_alpha7": -2.76434314153981,
+   "alpha7_term": 0.7105544119348653,
+   "beyond_alpha6": -2.0537887296049444,
+   "beyond_alpha7_MHz": -0.37637748036014596,
+   "beyond_alpha6_MHz": -0.2796323711137371
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "2^1S",
+   "Q3_model": 5.793023004404798,
+   "beyond_alpha7": -3.614672051754016,
+   "alpha7_term": -2.960538279570486,
+   "beyond_alpha6": -6.575210331324502,
+   "beyond_alpha7_MHz": -0.492153502480735,
+   "beyond_alpha6_MHz": -0.895243814038011
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "2^3P/2^1P",
+   "Q3_model": 3.999999999999804,
+   "beyond_alpha7": -3.2481425154893793,
+   "alpha7_term": 0.28338845521785333,
+   "beyond_alpha6": -2.964754060271526,
+   "beyond_alpha7_MHz": -0.44224889358329794,
+   "beyond_alpha6_MHz": -0.4036643086469153
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "3^3S",
+   "Q3_model": 1.4981632095554538,
+   "beyond_alpha7": -1.682642390435156,
+   "alpha7_term": 0.9421011626579544,
+   "beyond_alpha6": -0.7405412277772015,
+   "beyond_alpha7_MHz": -0.2290991641892865,
+   "beyond_alpha6_MHz": -0.10082794614938295
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "3^1S",
+   "Q3_model": 2.3443708550920497,
+   "beyond_alpha7": -1.962104324969479,
+   "alpha7_term": -0.1689643649298367,
+   "beyond_alpha6": -2.131068689899316,
+   "beyond_alpha7_MHz": -0.26714913606000396,
+   "beyond_alpha6_MHz": -0.2901543776985368
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "3P",
+   "Q3_model": 1.7777777777777772,
+   "beyond_alpha7": -1.8516175073914847,
+   "alpha7_term": 0.8512999596889949,
+   "beyond_alpha6": -1.00031754770249,
+   "beyond_alpha7_MHz": -0.2521058697635294,
+   "beyond_alpha6_MHz": -0.13619763498484663
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "3D",
+   "Q3_model": 1.7777777777777772,
+   "beyond_alpha7": -1.9386451297824259,
+   "alpha7_term": 1.0726235743787613,
+   "beyond_alpha6": -0.8660215554036645,
+   "beyond_alpha7_MHz": -0.26395506342730557,
+   "beyond_alpha6_MHz": -0.11791264480242591
+  },
+  {
+   "system": "He",
+   "Z": 2,
+   "state": "8D",
+   "Q3_model": 0.25,
+   "beyond_alpha7": -0.45854216358526356,
+   "alpha7_term": 0.4039450628559134,
+   "beyond_alpha6": -0.054597100729350145,
+   "beyond_alpha7_MHz": -0.06243253291376017,
+   "beyond_alpha6_MHz": -0.007433635462504669
+  },
+  {
+   "system": "Li+",
+   "Z": 3,
+   "state": "2^3S",
+   "Q3_model": 20.028084252754592,
+   "beyond_alpha7": -28.666930099207875,
+   "alpha7_term": 10.819369160186582,
+   "beyond_alpha6": -17.847560939021292,
+   "beyond_alpha7_MHz": -3.9031286522519824,
+   "beyond_alpha6_MHz": -2.430023941622971
+  },
+  {
+   "system": "Li+",
+   "Z": 3,
+   "state": "2^3P",
+   "Q3_model": 26.99999999999868,
+   "beyond_alpha7": -34.31778753811907,
+   "alpha7_term": 5.838635279274469,
+   "beyond_alpha6": -28.4791522588446,
+   "beyond_alpha7_MHz": -4.672517753326847,
+   "beyond_alpha6_MHz": -3.8775618731639017
+  },
+  {
+   "system": "Be2+",
+   "Z": 4,
+   "state": "2^3S",
+   "Q3_model": 72.26212786031365,
+   "beyond_alpha7": -146.2551455047639,
+   "alpha7_term": 67.67595782339671,
+   "beyond_alpha6": -78.57918768136719,
+   "beyond_alpha7_MHz": -19.913281505322416,
+   "beyond_alpha6_MHz": -10.698902109448586
+  },
+  {
+   "system": "Be2+",
+   "Z": 4,
+   "state": "2^3P",
+   "Q3_model": 95.9999999999953,
+   "beyond_alpha7": -172.85951979334703,
+   "alpha7_term": 47.98489737494987,
+   "beyond_alpha6": -124.87462241839717,
+   "beyond_alpha7_MHz": -23.535584109809324,
+   "beyond_alpha6_MHz": -17.002229224184056
+  },
+  {
+   "system": "B3+",
+   "Z": 5,
+   "state": "2^3S",
+   "Q3_model": 192.1919972298294,
+   "beyond_alpha7": -511.5700960849056,
+   "alpha7_term": 269.6846873723966,
+   "beyond_alpha6": -241.885408712509,
+   "beyond_alpha7_MHz": -69.65251921828448,
+   "beyond_alpha6_MHz": -32.9337625633504
+  },
+  {
+   "system": "B3+",
+   "Z": 5,
+   "state": "2^3P",
+   "Q3_model": 249.99999999998778,
+   "beyond_alpha7": -594.9471378213153,
+   "alpha7_term": 217.90539782471498,
+   "beyond_alpha6": -377.0417399966003,
+   "beyond_alpha7_MHz": -81.00467026533303,
+   "beyond_alpha6_MHz": -51.335891683649
+  }
+ ],
+ "model_over_true": {
+  "2^3S": 0.7580840170281639,
+  "2^3P": 0.9546200604989721
+ },
+ "transition_2S_2P_MHz": {
+  "He": {
+   "model": -0.065871413223152,
+   "helium_scaled": 0.03321302494276501
+  },
+  "Li+": {
+   "model": -0.7693891010748652,
+   "helium_scaled": 0.2540395210490885
+  },
+  "Be2+": {
+   "model": -3.622302604486906,
+   "helium_scaled": 1.6135091257180707
+  },
+  "B3+": {
+   "model": -11.35215104704855,
+   "helium_scaled": 7.024279726156436
+  }
+ },
+ "fine_structure_Hz_per_LS": 0.9016550182636766,
+ "isotope_factor": 0.00013458285595422897,
+ "table": [
+  {
+   "quantity": "E_I(2^3S_1), C25",
+   "today": -0.4772,
+   "unc_today": 0.0523,
+   "sigma_today": 9.124282982791588,
+   "change": 0.49424047006924526,
+   "with_lead": 0.01704047006924525,
+   "unc_with_lead": 0.054043225338105245,
+   "sigma_with_lead": 0.31531186309915177,
+   "unit": "MHz",
+   "remark": "the anomaly itself"
+  },
+  {
+   "quantity": "E_I(2^3P centroid), C25 - H24",
+   "today": -0.442,
+   "unc_today": 0.0171,
+   "sigma_today": 25.84795321637427,
+   "change": 0.4615634141968985,
+   "with_lead": 0.0195634141968985,
+   "unc_with_lead": 0.021858412681281802,
+   "sigma_with_lead": 0.8950061691191054,
+   "unit": "MHz",
+   "remark": "the anomaly itself (shares E_I(2^3S) with row 1)"
+  },
+  {
+   "quantity": "nu(2^3S - 2^3P centroid), H24",
+   "today": -0.0352,
+   "unc_today": 0.054,
+   "sigma_today": 0.6518518518518519,
+   "change": 0.03267705587234676,
+   "with_lead": -0.0025229441276532413,
+   "unc_with_lead": 0.057330274810874944,
+   "sigma_with_lead": 0.044007187057381165,
+   "unit": "MHz",
+   "remark": "agrees before and after"
+  },
+  {
+   "quantity": "nu(2^3S_1 - 3^3D_1), DO97",
+   "today": -0.462,
+   "unc_today": 0.076,
+   "sigma_today": 6.078947368421053,
+   "change": 0.37634047006924526,
+   "with_lead": -0.08565952993075476,
+   "unc_with_lead": 0.07752664190422039,
+   "sigma_with_lead": 1.1049044280362625,
+   "unit": "MHz",
+   "remark": "3D theory has no two-electron alpha^7"
+  },
+  {
+   "quantity": "nu(2^3P_0 - 3^3D_1), LU16 as published",
+   "today": -0.489,
+   "unc_today": 0.032,
+   "sigma_today": 15.28125,
+   "change": 0.3436634141968985,
+   "with_lead": -0.1453365858031015,
+   "unc_with_lead": 0.03547365508296574,
+   "sigma_with_lead": 4.097028779898448,
+   "unit": "MHz",
+   "remark": "stays in conflict"
+  },
+  {
+   "quantity": "  same, LU16 lowered by 0.177(29) (P-069, RV4)",
+   "today": -0.312,
+   "unc_today": 0.043,
+   "sigma_today": 7.2558139534883725,
+   "change": 0.3436634141968985,
+   "with_lead": 0.0316634141968985,
+   "unc_with_lead": 0.04564405990865866,
+   "sigma_with_lead": 0.6937028445817975,
+   "unit": "MHz",
+   "remark": "repository's own correction, not the experimenters'"
+  },
+  {
+   "quantity": "E_I(3^3D_1) route A, C25 - DO97",
+   "today": -0.0152,
+   "unc_today": 0.0608,
+   "sigma_today": 0.25,
+   "change": 0.1179,
+   "with_lead": 0.1027,
+   "unc_with_lead": 0.06120163396511567,
+   "sigma_with_lead": 1.6780597730207332,
+   "unit": "MHz",
+   "remark": "agrees today"
+  },
+  {
+   "quantity": "E_I(3^3D_1) route B, C25 - H24 - LU16",
+   "today": 0.0473,
+   "unc_today": 0.0367,
+   "sigma_today": 1.2888283378746592,
+   "change": 0.1179,
+   "with_lead": 0.1652,
+   "unc_with_lead": 0.037361611314288896,
+   "sigma_with_lead": 4.421650838619466,
+   "unit": "MHz",
+   "remark": "agrees today; conflict with the lead"
+  },
+  {
+   "quantity": "  same, LU16 lowered by 0.177(29)",
+   "today": -0.12969999999999998,
+   "unc_today": 0.046529560496527365,
+   "sigma_today": 2.7874752870206,
+   "change": 0.1179,
+   "with_lead": -0.011799999999999977,
+   "unc_with_lead": 0.04705316142407436,
+   "sigma_with_lead": 0.2507801738049126,
+   "unit": "MHz",
+   "remark": ""
+  },
+  {
+   "quantity": "3^1D_2 - 3^3D_1 interval (Y20)",
+   "today": 0.086,
+   "unc_today": 0.037,
+   "sigma_today": 2.324324324324324,
+   "change": 0.0,
+   "with_lead": 0.086,
+   "unc_with_lead": 0.037013511046643494,
+   "sigma_with_lead": 2.3234758759206864,
+   "unit": "MHz",
+   "remark": "spin-independent: no change"
+  },
+  {
+   "quantity": "nu(2^3S_1 - 8^3D_1), Wu and Wang 2025",
+   "today": -0.421,
+   "unc_today": 0.075,
+   "sigma_today": 5.613333333333333,
+   "change": 0.48680683460674057,
+   "with_lead": 0.06580683460674058,
+   "unc_with_lead": 0.07622584997850283,
+   "sigma_with_lead": 0.8633138840078449,
+   "unit": "MHz",
+   "remark": "experiment from the abstract only"
+  },
+  {
+   "quantity": "2^3P_0 - 2^3P_1, HE24",
+   "today": -2.52,
+   "unc_today": 1.7,
+   "sigma_today": 1.4823529411764707,
+   "change": 0.0,
+   "with_lead": -2.52,
+   "unc_with_lead": 1.7000294115102832,
+   "sigma_with_lead": 1.4823272955973543,
+   "unit": "kHz",
+   "remark": "no change (Hz level)"
+  },
+  {
+   "quantity": "2^3P_1 - 2^3P_2, K18",
+   "today": 2.31,
+   "unc_today": 1.7,
+   "sigma_today": 1.3588235294117648,
+   "change": 0.0,
+   "with_lead": 2.31,
+   "unc_with_lead": 1.7000294115102832,
+   "sigma_with_lead": 1.3588000209642415,
+   "unit": "kHz",
+   "remark": "no change"
+  },
+  {
+   "quantity": "2^3P_0 - 2^3P_2, K18 + HE24",
+   "today": -0.21,
+   "unc_today": 1.7,
+   "sigma_today": 0.12352941176470589,
+   "change": 0.0,
+   "with_lead": -0.21,
+   "unc_with_lead": 1.7000294115102832,
+   "sigma_with_lead": 0.12352727463311286,
+   "unit": "kHz",
+   "remark": "no change"
+  },
+  {
+   "quantity": "isotope shift 2^3S - 2^1S (vs muonic), PPY25",
+   "today": 0.92,
+   "unc_today": 0.72,
+   "sigma_today": 1.277777777777778,
+   "change": 0.0,
+   "with_lead": 0.92,
+   "unc_with_lead": 0.7202777242147642,
+   "sigma_with_lead": 1.2772850930562514,
+   "unit": "kHz",
+   "remark": "no change (< 0.02 kHz)"
+  },
+  {
+   "quantity": "isotope shift 2^3S - 2^3P (vs muonic), H24",
+   "today": 11.8,
+   "unc_today": 4.5,
+   "sigma_today": 2.6222222222222222,
+   "change": 0.0,
+   "with_lead": 11.8,
+   "unc_with_lead": 4.500011111097393,
+   "sigma_with_lead": 2.622215747623432,
+   "unit": "kHz",
+   "remark": "no change"
+  }
+ ],
+ "3D_mean": {
+  "today": 0.030609185233358375,
+  "unc": 0.03141972208634776,
+  "with_lead": 0.14850918523335838,
+  "sigma_with_lead": 4.613512954491306
+ },
+ "table_no_power": [
+  {
+   "quantity": "E_I(2^1S_0), CL21",
+   "today": -2.49,
+   "unc": 1.9,
+   "change_model": 0.895243814038011,
+   "remark": "alpha^7 of 2^1S is an estimate; change = model, beyond alpha^6"
+  },
+  {
+   "quantity": "nu(2^3S_1 - 2^1S_0), ST26 (48 Hz)",
+   "today": 1.25,
+   "unc": 0.8,
+   "change_model": -0.6156114429242738,
+   "remark": "both alpha^7 terms estimated in PPY17; model, beyond alpha^6"
+  },
+  {
+   "quantity": "nu(2^1S_0 - 2^1P_1), Luo 2013",
+   "today": -1.4,
+   "unc": 2.3,
+   "change_model": 0.4915795053910957,
+   "remark": "model, beyond alpha^6"
+  },
+  {
+   "quantity": "nu(2^3S_1 - 3^3P_0), Pavone 1994",
+   "today": -0.1,
+   "unc": 1.0,
+   "change_model": 0.3580428350843986,
+   "remark": "3P theory without alpha^7 (DB25); 2^3S beyond alpha^7, 3P model beyond alpha^6"
+  },
+  {
+   "quantity": "Li+ 2^3S_1 - 2^3P_0, Riis 1994",
+   "today": -1.26,
+   "unc": 3.03,
+   "change_model": -0.7693891010748648,
+   "remark": "model; helium-scaled +0.25"
+  },
+  {
+   "quantity": "Li+ 2^3S_1 - 2^3P_2",
+   "today": -0.99,
+   "unc": 3.03,
+   "change_model": -0.7693891010748648,
+   "remark": "model"
+  },
+  {
+   "quantity": "Be2+ 2^3S_1 - 2^3P_0, Scholl 1993",
+   "today": -44.4,
+   "unc": 20.1,
+   "change_model": -3.622302604486908,
+   "remark": "model; helium-scaled +1.6"
+  },
+  {
+   "quantity": "Be2+ 2^3S_1 - 2^3P_2",
+   "today": -98.3,
+   "unc": 18.5,
+   "change_model": -3.622302604486908,
+   "remark": "model; experiment doubted by YPP22"
+  },
+  {
+   "quantity": "B3+ 2^3S_1 - 2^3P_0, Dinneen 1991",
+   "today": -78.0,
+   "unc": 394.0,
+   "change_model": -11.352151047048551,
+   "remark": "model"
+  },
+  {
+   "quantity": "B3+ 2^3S_1 - 2^3P_2",
+   "today": 120.0,
+   "unc": 276.0,
+   "change_model": -11.352151047048551,
+   "remark": "model"
+  }
+ ]
+}

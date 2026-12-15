@@ -1,0 +1,80 @@
+alpha^7 m = 0.13615 MHz
+Hydrogenic-product model (1s of charge Z, n l of charge Z - 1), in alpha^7 m; MHz in brackets
+system   state   Q3 model   beyond a^7  model a^7 term   beyond a^6
+He       2^3S          3.0938    -2.7643 (-0.376)        0.7106    -2.0538 (-0.280)
+He       2^1S          5.7930    -3.6147 (-0.492)       -2.9605    -6.5752 (-0.895)
+He       2^3P/2^1P     4.0000    -3.2481 (-0.442)        0.2834    -2.9648 (-0.404)
+He       3^3S          1.4982    -1.6826 (-0.229)        0.9421    -0.7405 (-0.101)
+He       3^1S          2.3444    -1.9621 (-0.267)       -0.1690    -2.1311 (-0.290)
+He       3P            1.7778    -1.8516 (-0.252)        0.8513    -1.0003 (-0.136)
+He       3D            1.7778    -1.9386 (-0.264)        1.0726    -0.8660 (-0.118)
+He       8D            0.2500    -0.4585 (-0.062)        0.4039    -0.0546 (-0.007)
+Li+      2^3S         20.0281   -28.6669 (-3.903)       10.8194   -17.8476 (-2.430)
+Li+      2^3P         27.0000   -34.3178 (-4.673)        5.8386   -28.4792 (-3.878)
+Be2+     2^3S         72.2621  -146.2551 (-19.913)       67.6760   -78.5792 (-10.699)
+Be2+     2^3P         96.0000  -172.8595 (-23.536)       47.9849  -124.8746 (-17.002)
+B3+      2^3S        192.1920  -511.5701 (-69.653)      269.6847  -241.8854 (-32.934)
+B3+      2^3P        250.0000  -594.9471 (-81.005)      217.9054  -377.0417 (-51.336)
+
+How good is the model?  Helium, model over the correlated wave function (remainder beyond alpha^7):
+  2^3S: model -2.7643, correlated -3.6465, ratio 0.758
+  2^3P: model -3.2481, correlated -3.4026, ratio 0.955
+
+2^3S - 2^3P transition: change of theory = E(2^3P) - E(2^3S) shift, MHz (model; then with helium's two ratios applied)
+  He   : model -0.066; helium-scaled +0.033   (levels: 2^3S -0.38, 2^3P -0.44 MHz)
+  Li+  : model -0.769; helium-scaled +0.254   (levels: 2^3S -3.90, 2^3P -4.67 MHz)
+  Be2+ : model -3.622; helium-scaled +1.614   (levels: 2^3S -19.91, 2^3P -23.54 MHz)
+  B3+  : model -11.352; helium-scaled +7.024   (levels: 2^3S -69.65, 2^3P -81.00 MHz)
+
+Helium n = 2 with the correlated wave functions (mine, N1's form): 2^3S -3.6465, 2^3P -3.4026 alpha^7 m;
+  N6's final values -3.63 +- 0.10 and -3.39 +- 0.10 add +0.012 and +0.009 (not re-derived here).
+  2^3S: -3.63 alpha^7 m = -0.4942 MHz (+- 0.0136)
+  2^3P: -3.39 alpha^7 m = -0.4616 MHz (+- 0.0136)
+  2^3S - 2^3P transition: theory changes by +0.0327 MHz
+
+Fine structure of 2^3P: the lead is spin-independent.  A spin-dependent partner needs the outer electron's
+  orbital motion (for a static electron, charge x magnetic moment x a spherical core has no allowed scalar).
+  Size of the spin-orbit term of an electron moving in the remainder as a potential V(r):
+  H = (alpha^2/2) (1/r) dV/dr L.S,  V(r) = alpha^5 (Z^4/pi) Rem(Z^2 alpha r)/r hartree  (2p of charge 1, Z = 2)
+  check, <V> over 2p = -3.2481 alpha^7 m (the table's 2^3P model value -3.2481)
+  c = 6.622e-06 alpha^7 m = 0.90 Hz per unit of L.S;  L.S = -2, -1, +1 for J = 0, 1, 2
+  intervals: nu_01 changes by -0.90 Hz, nu_12 by -1.80 Hz, nu_02 by -2.70 Hz
+  (measured to 25-60 Hz, theory +-1700 Hz: no visible change.  Order of magnitude only: the magnetic part
+   of the retarded interaction is not a potential, and can change the number by a factor of a few.)
+
+Isotope shift 3He - 4He: with a (reduced mass)^3 scaling the lead changes it by 3 m_e (1/M_3 - 1/M_4) = 1.346e-04 of itself:
+  2^3S - 2^3P: +4.4 Hz (today's tension with the muonic radius difference: 11.8(4.5) kHz)
+  2^3S - 2^1S: -15.6 Hz with the model's singlet-triplet difference -0.116 MHz (today: 0.9(7) kHz)
+  each level: 66 Hz.  Recoil corrections to the mechanism itself are of the same order, not computed.
+
+KILL-TEST TABLE.  d = theory - experiment; sigma = |d| / uncertainty; 'with the lead' adds the lead's change of theory
+quantity                                                          today  sigma    change      with the lead  sigma  remark
+E_I(2^3S_1), C25                                       -0.4772(0.0523)    9.1   +0.4942   +0.0170(0.0540)    0.3  MHz; the anomaly itself
+E_I(2^3P centroid), C25 - H24                          -0.4420(0.0171)   25.8   +0.4616   +0.0196(0.0219)    0.9  MHz; the anomaly itself (shares E_I(2^3S) with row 1)
+nu(2^3S - 2^3P centroid), H24                          -0.0352(0.0540)    0.7   +0.0327   -0.0025(0.0573)    0.0  MHz; agrees before and after
+nu(2^3S_1 - 3^3D_1), DO97                              -0.4620(0.0760)    6.1   +0.3763   -0.0857(0.0775)    1.1  MHz; 3D theory has no two-electron alpha^7
+nu(2^3P_0 - 3^3D_1), LU16 as published                 -0.4890(0.0320)   15.3   +0.3437   -0.1453(0.0355)    4.1  MHz; stays in conflict
+  same, LU16 lowered by 0.177(29) (P-069, RV4)         -0.3120(0.0430)    7.3   +0.3437   +0.0317(0.0456)    0.7  MHz; repository's own correction, not the experimenters'
+E_I(3^3D_1) route A, C25 - DO97                        -0.0152(0.0608)    0.2   +0.1179   +0.1027(0.0612)    1.7  MHz; agrees today
+E_I(3^3D_1) route B, C25 - H24 - LU16                  +0.0473(0.0367)    1.3   +0.1179   +0.1652(0.0374)    4.4  MHz; agrees today; conflict with the lead
+  same, LU16 lowered by 0.177(29)                      -0.1297(0.0465)    2.8   +0.1179   -0.0118(0.0471)    0.3  MHz; 
+3^1D_2 - 3^3D_1 interval (Y20)                         +0.0860(0.0370)    2.3   +0.0000   +0.0860(0.0370)    2.3  MHz; spin-independent: no change
+nu(2^3S_1 - 8^3D_1), Wu and Wang 2025                  -0.4210(0.0750)    5.6   +0.4868   +0.0658(0.0762)    0.9  MHz; experiment from the abstract only
+2^3P_0 - 2^3P_1, HE24                                  -2.5200(1.7000)    1.5   +0.0000   -2.5200(1.7000)    1.5  kHz; no change (Hz level)
+2^3P_1 - 2^3P_2, K18                                   +2.3100(1.7000)    1.4   +0.0000   +2.3100(1.7000)    1.4  kHz; no change
+2^3P_0 - 2^3P_2, K18 + HE24                            -0.2100(1.7000)    0.1   +0.0000   -0.2100(1.7000)    0.1  kHz; no change
+isotope shift 2^3S - 2^1S (vs muonic), PPY25           +0.9200(0.7200)    1.3   +0.0000   +0.9200(0.7203)    1.3  kHz; no change (< 0.02 kHz)
+isotope shift 2^3S - 2^3P (vs muonic), H24            +11.8000(4.5000)    2.6   +0.0000  +11.8000(4.5000)    2.6  kHz; no change
+  E_I(3^3D_1), weighted mean of routes A and B: today +0.0306(0.0314) = 1.0 sigma; with the lead +0.1485(0.0322) = 4.6 sigma
+
+No discriminating power today (theory uncertainty far above the predicted change); MHz:
+E_I(2^1S_0), CL21                        today    -2.49(1.90) =  1.3 sigma; change   +0.90; then    -1.59 =  0.8 sigma;  alpha^7 of 2^1S is an estimate; change = model, beyond alpha^6
+nu(2^3S_1 - 2^1S_0), ST26 (48 Hz)        today    +1.25(0.80) =  1.6 sigma; change   -0.62; then    +0.63 =  0.8 sigma;  both alpha^7 terms estimated in PPY17; model, beyond alpha^6
+nu(2^1S_0 - 2^1P_1), Luo 2013            today    -1.40(2.30) =  0.6 sigma; change   +0.49; then    -0.91 =  0.4 sigma;  model, beyond alpha^6
+nu(2^3S_1 - 3^3P_0), Pavone 1994         today    -0.10(1.00) =  0.1 sigma; change   +0.36; then    +0.26 =  0.3 sigma;  3P theory without alpha^7 (DB25); 2^3S beyond alpha^7, 3P model beyond alpha^6
+Li+ 2^3S_1 - 2^3P_0, Riis 1994           today    -1.26(3.03) =  0.4 sigma; change   -0.77; then    -2.03 =  0.7 sigma;  model; helium-scaled +0.25
+Li+ 2^3S_1 - 2^3P_2                      today    -0.99(3.03) =  0.3 sigma; change   -0.77; then    -1.76 =  0.6 sigma;  model
+Be2+ 2^3S_1 - 2^3P_0, Scholl 1993        today   -44.40(20.10) =  2.2 sigma; change   -3.62; then   -48.02 =  2.4 sigma;  model; helium-scaled +1.6
+Be2+ 2^3S_1 - 2^3P_2                     today   -98.30(18.50) =  5.3 sigma; change   -3.62; then  -101.92 =  5.5 sigma;  model; experiment doubted by YPP22
+B3+ 2^3S_1 - 2^3P_0, Dinneen 1991        today   -78.00(394.00) =  0.2 sigma; change  -11.35; then   -89.35 =  0.2 sigma;  model
+B3+ 2^3S_1 - 2^3P_2                      today  +120.00(276.00) =  0.4 sigma; change  -11.35; then  +108.65 =  0.4 sigma;  model
