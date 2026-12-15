@@ -164,7 +164,7 @@ Source: arXiv:2006.05115v2 (Y20), with arXiv:1904.02015v2 (W19) for the method.
   measurement plus RE18 gives …742.6397(320), lower by 0.069(33). D26 lists …742.727(11)
   (C25's lines with Rydberg theory), …742.680(21) (singlet route), …742.705(16) (grand
   average) and …742.652(54) (2³S₁–8³D₁ of Wu and Wang, doi:10.1103/PhysRevA.111.052809, with
-  8³D₁ theory). With these, route B's th − exp runs from +0.028 to +0.104.
+  8³D₁ theory). With these, route B's th − exp runs from +0.028 to +0.103.
 
 ### 1.6 Combined tension with the model's shift
 
@@ -190,6 +190,9 @@ Source: arXiv:2006.05115v2 (Y20), with arXiv:1904.02015v2 (W19) for the method.
 - Corrected in my own work: the first version of block 4 of the script printed the allowed
   range of E_I under the label "level shift" (opposite sign). The script and output are fixed;
   no other number depended on it.
+- After the report was written, `rv2_check_report.py` compared 200 numbers quoted in sections
+  1 and 2 with the output files. One slip: section 1.5 said +0.104 for +0.103 (the upper end of
+  route B's range). Corrected; nothing else depended on it.
 
 ### 1.7 The singlet level and three closure tests
 
@@ -543,8 +546,9 @@ it. It does not favour the published 3D theory either: the singlet route exclude
   for (a) the equation numbers, (b) whether the half-integer term is known, (c) published
   values of this retardation energy for low-n D states. RV2 supplies the formulas to test
   against.
-- **N3** (blind check of RV1's model) is still needed as a blind task; my agreement with
-  RV1's numbers is not blind.
+- **N3** (blind check of RV1's model; started in the research chain during this run, commit
+  `d5e4799`, which I did not read) is still needed as a blind task; my agreement with RV1's
+  numbers is not blind.
 - **A cheap task:** blind re-transcription of the section 1.1 inputs and a script check, as
   the Sources rule requires before any of these numbers is used further.
 - **A lead I did not follow:** Y20 minus Morton 2006 is exactly the nonradiative mα⁶ term, and
@@ -575,4 +579,5 @@ it. It does not favour the published 3D theory either: the singlet route exclude
 | `rv2_kernel_exact.py`, `_output.txt`, `.json` | exact: reduction of the potential, moments, limits, constants (3 min) |
 | `rv2_complete_potential.py`, `_output.txt`, `.json` | estimates: T(s) for both kernels, orbital averages, the α⁶ test, where the 3d value comes from (5 min) |
 | `rv2_predictions.py`, `_output.txt`, `.json` | estimates: real 2³S weight, nd and np series, the tension table (1 min) |
+| `rv2_check_report.py`, `_output.txt` | 200 numbers quoted in this report, compared with the output files (a second) |
 | `sources.sha256` | SHA-256 of the arXiv e-prints as served on 2026-12-15 |

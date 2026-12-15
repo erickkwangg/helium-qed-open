@@ -1,0 +1,201 @@
+RV2: 200 numbers quoted in REPORT.md checked against the output files; 0 problem(s)
+  ok    quoted      -0.0152  computed        -0.0152  tol 5e-05   in: | **−0.0152** | 0.0608 |
+  ok    quoted       0.0608  computed    0.060835845  tol 5e-05   in: | **−0.0152** | 0.0608 |
+  ok    quoted       0.0473  computed        0.04725  tol 5e-05   in: | **+0.0473** | 0.0367 |
+  ok    quoted       0.0367  computed    0.036738802  tol 5e-05   in: | **+0.0473** | 0.0367 |
+  ok    quoted       0.0415  computed        0.04154  tol 5e-05   in: | +0.0415 | 0.0368 |
+  ok    quoted       -0.008  computed       -0.00796  tol 5e-05   in: | −0.0080 | 0.0368 |
+  ok    quoted        0.079  computed    0.079320511  tol 5e-04   in: U = 0.079 (A),
+  ok    quoted        0.052  computed    0.051648553  tol 5e-04   in: U = 0.079 (A),
+  ok    quoted        0.035  computed    0.034750576  tol 5e-04   in: **Combined th − exp = +0.035(35) MHz**
+  ok    quoted        0.035  computed    0.034535102  tol 5e-04   in: **Combined th − exp = +0.035(35) MHz**
+  ok    quoted        0.026  computed    0.025761857  tol 5e-04   in: (experiment alone: (26))
+  ok    quoted        0.022  computed    0.022311729  tol 5e-04   in: 0.022 for the experimental values alone, **0.25** with the theory unce
+  ok    quoted         0.25  computed     0.25279234  tol 5e-03   in: 0.022 for the experimental values alone, **0.25** with the theory unce
+  ok    quoted         0.99  computed     0.99471092  tol 5e-03   in: χ² = 0.99 for 1 degree of freedom
+  ok    quoted       -0.034  computed   -0.034319628  tol 5e-04   in: 2σ range −0.034 to +0.104 MHz
+  ok    quoted        0.104  computed     0.10382078  tol 5e-04   in: 2σ range −0.034 to +0.104 MHz
+  ok    quoted        -0.25  computed    -0.25206404  tol 5e-03   in: 2σ range −0.034 to +0.104 MHz
+  ok    quoted         0.76  computed      0.7625224  tol 5e-03   in: 2σ range −0.034 to +0.104 MHz
+  ok    quoted         -0.2  computed     -0.2498527  tol 6e-02   in: | published (Y20) | 0 | −0.2σ | +1.3σ | **+1.0σ** | −0.2σ |
+  ok    quoted          1.3  computed      1.2861062  tol 5e-02   in: | published (Y20) | 0 | −0.2σ | +1.3σ | **+1.0σ** | −0.2σ |
+  ok    quoted            1  computed      1.0062393  tol 5e-02   in: | published (Y20) | 0 | −0.2σ | +1.3σ | **+1.0σ** | −0.2σ |
+  ok    quoted         -0.2  computed    -0.21656677  tol 5e-02   in: | published (Y20) | 0 | −0.2σ | +1.3σ | **+1.0σ** | −0.2σ |
+  ok    quoted          0.1  computed     0.10024808  tol 5e-04   in: | + RV1's model | +0.100 | +1.4σ | +4.0σ | **+3.9σ** | +2.5σ |
+  ok    quoted          1.4  computed      1.3979929  tol 5e-02   in: | + RV1's model | +0.100 | +1.4σ | +4.0σ | **+3.9σ** | +2.5σ |
+  ok    quoted            4  computed      4.0147765  tol 5e-02   in: | + RV1's model | +0.100 | +1.4σ | +4.0σ | **+3.9σ** | +2.5σ |
+  ok    quoted          3.9  computed      3.9090273  tol 5e-02   in: | + RV1's model | +0.100 | +1.4σ | +4.0σ | **+3.9σ** | +2.5σ |
+  ok    quoted          2.5  computed      2.5108708  tol 5e-02   in: | + RV1's model | +0.100 | +1.4σ | +4.0σ | **+3.9σ** | +2.5σ |
+  ok    quoted        0.118  computed     0.11791672  tol 5e-04   in: | + complete potential (section 2) | +0.118 | +1.7σ | +4.5σ | **+4.4σ*
+  ok    quoted          1.7  computed      1.6884243  tol 5e-02   in: | + complete potential (section 2) | +0.118 | +1.7σ | +4.5σ | **+4.4σ*
+  ok    quoted          4.5  computed      4.4957023  tol 5e-02   in: | + complete potential (section 2) | +0.118 | +1.7σ | +4.5σ | **+4.4σ*
+  ok    quoted          4.4  computed      4.4206412  tol 5e-02   in: | + complete potential (section 2) | +0.118 | +1.7σ | +4.5σ | **+4.4σ*
+  ok    quoted            3  computed      2.9915793  tol 5e-02   in: | + complete potential (section 2) | +0.118 | +1.7σ | +4.5σ | **+4.4σ*
+  ok    quoted       -0.146  computed    -0.14604242  tol 5e-04   in: | + its α⁷ term alone | −0.146 | −2.7σ | −2.7σ | **−3.2σ** | −4.2σ |
+  ok    quoted         -2.7  computed     -2.6504509  tol 6e-02   in: | + its α⁷ term alone | −0.146 | −2.7σ | −2.7σ | **−3.2σ** | −4.2σ |
+  ok    quoted         -2.7  computed     -2.6890484  tol 5e-02   in: | + its α⁷ term alone | −0.146 | −2.7σ | −2.7σ | **−3.2σ** | −4.2σ |
+  ok    quoted         -3.2  computed     -3.2225717  tol 5e-02   in: | + its α⁷ term alone | −0.146 | −2.7σ | −2.7σ | **−3.2σ** | −4.2σ |
+  ok    quoted         -4.2  computed     -4.1899254  tol 5e-02   in: | + its α⁷ term alone | −0.146 | −2.7σ | −2.7σ | **−3.2σ** | −4.2σ |
+  ok    quoted          5.3  computed      5.2402533  tol 6e-02   in: tension with the model is 5.3σ
+  ok    quoted        0.049  computed    0.048761857  tol 5e-04   in: the combined U is 0.049 MHz and the
+  ok    quoted          2.8  computed      2.7685298  tol 5e-02   in: the combined U is 0.049 MHz and the
+  ok    quoted          3.1  computed      3.1308753  tol 5e-02   in: the combined U is 0.049 MHz and the
+  ok    quoted        0.028  computed        0.02845  tol 5e-04   in: route B's th − exp runs from +0.028 to +0.103
+  ok    quoted        0.103  computed        0.10345  tol 5e-04   in: route B's th − exp runs from +0.028 to +0.103
+  ok    quoted          3.4  computed      3.4037332  tol 5e-02   in: potential is 3.4σ to 4.6σ
+  ok    quoted          4.6  computed      4.6161019  tol 5e-02   in: potential is 3.4σ to 4.6σ
+  ok    quoted       -0.028  computed        -0.0276  tol 5e-04   in: moves route A from −0.015 to −0.028, towards the model, by 0.2σ
+  ok    quoted          0.2  computed      0.2038272  tol 5e-02   in: moves route A from −0.015 to −0.028, towards the model, by 0.2σ
+  ok    quoted        0.069  computed    0.068480015  tol 6e-04   in: lower by 0.069(33)
+  ok    quoted        0.033  computed    0.032558255  tol 6e-04   in: lower by 0.069(33)
+  ok    quoted      -0.0955  computed       -0.09548  tol 5e-05   in: | C25 − RE18 − HU18 | −0.0955 | 0.0238 | **−4.0σ** | +0.2σ | **+0.9σ**
+  ok    quoted       0.0238  computed    0.023791595  tol 5e-05   in: | C25 − RE18 − HU18 | −0.0955 | 0.0238 | **−4.0σ** | +0.2σ | **+0.9σ**
+  ok    quoted           -4  computed     -4.0131819  tol 5e-02   in: | C25 − RE18 − HU18 | −0.0955 | 0.0238 | **−4.0σ** | +0.2σ | **+0.9σ**
+  ok    quoted          0.2  computed     0.20041023  tol 5e-02   in: | C25 − RE18 − HU18 | −0.0955 | 0.0238 | **−4.0σ** | +0.2σ | **+0.9σ**
+  ok    quoted          0.9  computed      0.9430523  tol 5e-02   in: | C25 − RE18 − HU18 | −0.0955 | 0.0238 | **−4.0σ** | +0.2σ | **+0.9σ**
+  ok    quoted       -0.027  computed         -0.027  tol 5e-04   in: | CL21 − HU18 | −0.027 | 0.039 | −0.7σ | +1.9σ | +2.3σ |
+  ok    quoted        0.039  computed    0.039420807  tol 5e-04   in: | CL21 − HU18 | −0.027 | 0.039 | −0.7σ | +1.9σ | +2.3σ |
+  ok    quoted         -0.7  computed    -0.68491749  tol 5e-02   in: | CL21 − HU18 | −0.027 | 0.039 | −0.7σ | +1.9σ | +2.3σ |
+  ok    quoted          1.9  computed      1.8581071  tol 5e-02   in: | CL21 − HU18 | −0.027 | 0.039 | −0.7σ | +1.9σ | +2.3σ |
+  ok    quoted          2.3  computed       2.306313  tol 5e-02   in: | CL21 − HU18 | −0.027 | 0.039 | −0.7σ | +1.9σ | +2.3σ |
+  ok    quoted       -0.068  computed         -0.068  tol 5e-04   in: | D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6σ |
+  ok    quoted         -2.2  computed     -2.1822238  tol 5e-02   in: | D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6σ |
+  ok    quoted            1  computed      1.0348901  tol 5e-02   in: | D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6σ |
+  ok    quoted          1.6  computed      1.6019037  tol 5e-02   in: | D26's E_I(2¹S₀) − HU18 | −0.068 | 0.031 | −2.2σ | +1.0σ | +1.6σ |
+  ok    quoted       -0.062  computed   -0.062450051  tol 6e-04   in: DO97 direct 850.002(56) against H24 + LU16 = 850.0644(28): −0.062(63),
+  ok    quoted        0.063  computed     0.06261581  tol 6e-04   in: DO97 direct 850.002(56) against H24 + LU16 = 850.0644(28): −0.062(63),
+  ok    quoted        0.142  computed        0.14173  tol 5e-04   in: **Theory − experiment = +0.142(39) MHz, 3.7σ.**
+  ok    quoted        0.039  computed    0.038506877  tol 6e-04   in: **Theory − experiment = +0.142(39) MHz, 3.7σ.**
+  ok    quoted          3.7  computed      3.6806412  tol 5e-02   in: **Theory − experiment = +0.142(39) MHz, 3.7σ.**
+  ok    quoted       101144  computed      101143.89  tol 5e-04   in: = 101 143.887(31)
+  ok    quoted        0.079  computed        0.07928  tol 6e-04   in: DO97 in place of H24 + LU16: +0.079(62)
+  ok    quoted        0.062  computed    0.061919625  tol 6e-04   in: DO97 in place of H24 + LU16: +0.079(62)
+  ok    quoted            5  computed      5.0617857  tol 5e-01   in: about 0.14 MHz (5 of its σ)
+  ok    quoted           11  computed      10.902308  tol 5e-01   in: about 0.14 MHz (11 of its σ)
+  ok    quoted        0.023  computed    0.023436719  tol 1e-03   in: (route B: +0.165 − 0.142 = +0.023)
+  ok    quoted        0.096  computed        0.09548  tol 6e-04   in: The triplet asks for E_I(theory) to move
+  ok    quoted      -5.1348  computed     -5.1348057  tol 6e-05   in: | −5.1348 | −5.9499 |
+  ok    quoted      -5.9499  computed     -5.9499448  tol 6e-05   in: | −5.1348 | −5.9499 |
+  ok    quoted       -3.868  computed     -3.8679745  tol 6e-05   in: | −3.8680 | −4.5198 |
+  ok    quoted      -4.5198  computed     -4.5197729  tol 6e-05   in: | −3.8680 | −4.5198 |
+  ok    quoted      -2.6638  computed     -2.6638075  tol 6e-05   in: | −2.6638 | −3.1498 |
+  ok    quoted      -3.1498  computed     -3.1497911  tol 6e-05   in: | −2.6638 | −3.1498 |
+  ok    quoted      -1.7366  computed     -1.7366012  tol 6e-05   in: | −1.7366 | −2.0834 |
+  ok    quoted      -2.0834  computed     -2.0834221  tol 6e-05   in: | −1.7366 | −2.0834 |
+  ok    quoted      -1.0676  computed     -1.0675572  tol 6e-05   in: | −1.0676 | −1.3030 |
+  ok    quoted       -1.303  computed      -1.302972  tol 6e-05   in: | −1.0676 | −1.3030 |
+  ok    quoted      -0.1739  computed    -0.17389732  tol 6e-05   in: | −0.1739 | −0.2246 |
+  ok    quoted      -0.2246  computed    -0.22461469  tol 6e-05   in: | −0.1739 | −0.2246 |
+  ok    quoted       1.0814  computed      1.0814265  tol 6e-05   in: | 3d | RV1's model | +1.0814 | **−0.7363** | −1.8177 |
+  ok    quoted      -0.7363  computed    -0.73628235  tol 6e-05   in: | 3d | RV1's model | +1.0814 | **−0.7363** | −1.8177 |
+  ok    quoted      -1.8177  computed     -1.8177088  tol 6e-05   in: | 3d | RV1's model | +1.0814 | **−0.7363** | −1.8177 |
+  ok    quoted       1.0726  computed      1.0726236  tol 6e-05   in: | 3d | complete | +1.0726 | **−0.8661** | −1.9387 |
+  ok    quoted      -0.8661  computed    -0.86605149  tol 6e-05   in: | 3d | complete | +1.0726 | **−0.8661** | −1.9387 |
+  ok    quoted      -1.9387  computed     -1.9386751  tol 6e-05   in: | 3d | complete | +1.0726 | **−0.8661** | −1.9387 |
+  ok    quoted        0.497  computed     0.49683273  tol 6e-04   in: | 2p | model / complete | +0.497 / +0.283 | −2.554 / −2.965 | −3.051 /
+  ok    quoted        0.283  computed     0.28338846  tol 6e-04   in: | 2p | model / complete | +0.497 / +0.283 | −2.554 / −2.965 | −3.051 /
+  ok    quoted       -2.554  computed     -2.5541447  tol 6e-04   in: | 2p | model / complete | +0.497 / +0.283 | −2.554 / −2.965 | −3.051 /
+  ok    quoted       -2.965  computed     -2.9648184  tol 6e-04   in: | 2p | model / complete | +0.497 / +0.283 | −2.554 / −2.965 | −3.051 /
+  ok    quoted       -3.051  computed     -3.0509774  tol 6e-04   in: | 2p | model / complete | +0.497 / +0.283 | −2.554 / −2.965 | −3.051 /
+  ok    quoted       -3.248  computed     -3.2482068  tol 6e-04   in: | 2p | model / complete | +0.497 / +0.283 | −2.554 / −2.965 | −3.051 /
+  ok    quoted       -0.258  computed    -0.25767935  tol 6e-04   in: | 2s | model / complete | −0.258 / −0.547 | −3.107 / −3.580 | −2.850 /
+  ok    quoted       -0.547  computed    -0.54657483  tol 6e-04   in: | 2s | model / complete | −0.258 / −0.547 | −3.107 / −3.580 | −2.850 /
+  ok    quoted       -3.107  computed     -3.1072105  tol 6e-04   in: | 2s | model / complete | −0.258 / −0.547 | −3.107 / −3.580 | −2.850 /
+  ok    quoted        -3.58  computed     -3.5805425  tol 6e-04   in: | 2s | model / complete | −0.258 / −0.547 | −3.107 / −3.580 | −2.850 /
+  ok    quoted        -2.85  computed     -2.8495312  tol 6e-04   in: | 2s | model / complete | −0.258 / −0.547 | −3.107 / −3.580 | −2.850 /
+  ok    quoted       -3.034  computed     -3.0339677  tol 6e-04   in: | 2s | model / complete | −0.258 / −0.547 | −3.107 / −3.580 | −2.850 /
+  ok    quoted      -0.1179  computed    -0.11791672  tol 6e-05   in: complete, beyond α⁶: **−0.1179**; its α⁷ term alone: +0.1460; its rema
+  ok    quoted        0.146  computed     0.14604242  tol 6e-05   in: complete, beyond α⁶: **−0.1179**; its α⁷ term alone: +0.1460; its rema
+  ok    quoted       -0.264  computed    -0.26395914  tol 6e-05   in: complete, beyond α⁶: **−0.1179**; its α⁷ term alone: +0.1460; its rema
+  ok    quoted      -0.1002  computed    -0.10024808  tol 6e-05   in: complete, beyond α⁶: **−0.1179**; its α⁷ term alone: +0.1460; its rema
+  ok    quoted         1.18  computed      1.1762492  tol 6e-03   in: ratio is 1.18 for "beyond α⁶" at 3d and 1.07 for the remainder
+  ok    quoted         1.07  computed      1.0665487  tol 6e-03   in: ratio is 1.18 for "beyond α⁶" at 3d and 1.07 for the remainder
+  ok    quoted         1.07  computed      1.0646447  tol 6e-03   in: ratio is 1.18 for "beyond α⁶" at 3d and 1.07 for the remainder
+  ok    quoted         1.07  computed      1.0647252  tol 6e-03   in: ratio is 1.18 for "beyond α⁶" at 3d and 1.07 for the remainder
+  ok    quoted         1.16  computed      1.1587478  tol 6e-03   in: (T_c/T = 1.16 at s = 0.08, 1.18 at 0.3, 1.22 at 1.2)
+  ok    quoted         1.18  computed      1.1824395  tol 6e-03   in: (T_c/T = 1.16 at s = 0.08, 1.18 at 0.3, 1.22 at 1.2)
+  ok    quoted         1.22  computed      1.2205173  tol 6e-03   in: (T_c/T = 1.16 at s = 0.08, 1.18 at 0.3, 1.22 at 1.2)
+  ok    quoted         0.85  computed     0.85016001  tol 6e-03   in: 75% of the α⁶ term, 91% of the α⁷ logarithm and 85% of everything
+  ok    quoted         0.91  computed     0.90909091  tol 6e-03   in: 75% of the α⁶ term, 91% of the α⁷ logarithm and 85% of everything
+  ok    quoted         0.18  computed     0.17624916  tol 6e-03   in: add 18% with the same sign
+  ok    quoted       0.5296  computed       0.529575  tol 6e-05   in: | leading 1/n³ coefficient (tab:ass, c₀) | 0.5296 | 0.5333 (+0.7%) | 0
+  ok    quoted       0.5333  computed     0.53333333  tol 6e-05   in: | leading 1/n³ coefficient (tab:ass, c₀) | 0.5296 | 0.5333 (+0.7%) | 0
+  ok    quoted          0.7  computed     0.70968859  tol 6e-02   in: | leading 1/n³ coefficient (tab:ass, c₀) | 0.5296 | 0.5333 (+0.7%) | 0
+  ok    quoted          -24  computed     -24.467734  tol 6e-01   in: | leading 1/n³ coefficient (tab:ass, c₀) | 0.5296 | 0.5333 (+0.7%) | 0
+  ok    quoted       19.387  computed       19.38715  tol 6e-04   in: | n = 3 (tab:ma6, 10⁻³ mα⁶) | 19.387 | 19.753 (+1.9%) | 14.815 |
+  ok    quoted       19.753  computed      19.753086  tol 6e-04   in: | n = 3 (tab:ma6, 10⁻³ mα⁶) | 19.387 | 19.753 (+1.9%) | 14.815 |
+  ok    quoted       14.815  computed      14.814815  tol 6e-04   in: | n = 3 (tab:ma6, 10⁻³ mα⁶) | 19.387 | 19.753 (+1.9%) | 14.815 |
+  ok    quoted          1.9  computed      1.8875204  tol 6e-02   in: | n = 3 (tab:ma6, 10⁻³ mα⁶) | 19.387 | 19.753 (+1.9%) | 14.815 |
+  ok    quoted        0.369  computed     0.36855415  tol 6e-04   in: 19.753 × 10⁻³ mα⁶ = +0.369 MHz for 3d
+  ok    quoted        0.342  computed       0.342435  tol 6e-04   in: (0.342 − 0.265 = 0.077 MHz)
+  ok    quoted        0.265  computed     0.26514961  tol 6e-04   in: (0.342 − 0.265 = 0.077 MHz)
+  ok    quoted        0.005  computed         0.0045  tol 6e-04   in: | 0–3 |
+  ok    quoted       -0.022  computed        -0.0219  tol 6e-04   in: | 0–3 |
+  ok    quoted       -0.025  computed        -0.0253  tol 6e-04   in: | 0–3 |
+  ok    quoted       -0.005  computed        -0.0048  tol 6e-04   in: | 0–3 |
+  ok    quoted       -0.021  computed        -0.0206  tol 6e-04   in: | 0–3 |
+  ok    quoted        0.049  computed         0.0487  tol 6e-04   in: | 3–5 |
+  ok    quoted       -0.108  computed        -0.1081  tol 6e-04   in: | 3–5 |
+  ok    quoted       -0.126  computed        -0.1259  tol 6e-04   in: | 3–5 |
+  ok    quoted        0.033  computed         0.0325  tol 6e-04   in: | 3–5 |
+  ok    quoted       -0.158  computed        -0.1583  tol 6e-04   in: | 3–5 |
+  ok    quoted        0.138  computed         0.1377  tol 6e-04   in: | 5–7 |
+  ok    quoted       -0.175  computed        -0.1754  tol 6e-04   in: | 5–7 |
+  ok    quoted       -0.205  computed        -0.2054  tol 6e-04   in: | 5–7 |
+  ok    quoted        0.148  computed         0.1481  tol 6e-04   in: | 5–7 |
+  ok    quoted       -0.354  computed        -0.3535  tol 6e-04   in: | 5–7 |
+  ok    quoted        0.203  computed         0.2028  tol 6e-04   in: | 7–9 |
+  ok    quoted       -0.169  computed        -0.1688  tol 6e-04   in: | 7–9 |
+  ok    quoted       -0.199  computed        -0.1987  tol 6e-04   in: | 7–9 |
+  ok    quoted        0.236  computed         0.2359  tol 6e-04   in: | 7–9 |
+  ok    quoted       -0.435  computed        -0.4346  tol 6e-04   in: | 7–9 |
+  ok    quoted        0.293  computed         0.2929  tol 6e-04   in: | 9–12 |
+  ok    quoted       -0.163  computed        -0.1625  tol 6e-04   in: | 9–12 |
+  ok    quoted       -0.192  computed        -0.1921  tol 6e-04   in: | 9–12 |
+  ok    quoted        0.336  computed         0.3357  tol 6e-04   in: | 9–12 |
+  ok    quoted       -0.528  computed        -0.5279  tol 6e-04   in: | 9–12 |
+  ok    quoted        0.183  computed         0.1832  tol 6e-04   in: | 12–15 |
+  ok    quoted       -0.068  computed        -0.0684  tol 6e-04   in: | 12–15 |
+  ok    quoted       -0.081  computed        -0.0812  tol 6e-04   in: | 12–15 |
+  ok    quoted        0.198  computed         0.1981  tol 6e-04   in: | 12–15 |
+  ok    quoted       -0.279  computed        -0.2794  tol 6e-04   in: | 12–15 |
+  ok    quoted        0.109  computed         0.1089  tol 6e-04   in: | 15–20 |
+  ok    quoted       -0.028  computed        -0.0279  tol 6e-04   in: | 15–20 |
+  ok    quoted       -0.033  computed        -0.0333  tol 6e-04   in: | 15–20 |
+  ok    quoted        0.108  computed         0.1083  tol 6e-04   in: | 15–20 |
+  ok    quoted       -0.142  computed        -0.1416  tol 6e-04   in: | 15–20 |
+  ok    quoted        0.021  computed          0.021  tol 6e-04   in: | 20–30 |
+  ok    quoted       -0.003  computed        -0.0034  tol 6e-04   in: | 20–30 |
+  ok    quoted       -0.004  computed        -0.0041  tol 6e-04   in: | 20–30 |
+  ok    quoted        0.019  computed         0.0185  tol 6e-04   in: | 20–30 |
+  ok    quoted       -0.023  computed        -0.0226  tol 6e-04   in: | 20–30 |
+  ok    quoted         0.93  computed     0.92759815  tol 6e-03   in: 93% comes from ρ = 3–15 a.u.
+  ok    quoted          4.2  computed            4.2  tol 1e-09   in: reached at ρ = 4.2, 7.7 and 12.9 a.u. (s = 0.12, 0.23,
+  ok    quoted          7.7  computed            7.7  tol 1e-09   in: reached at ρ = 4.2, 7.7 and 12.9 a.u. (s = 0.12, 0.23,
+  ok    quoted         12.9  computed           12.9  tol 1e-09   in: reached at ρ = 4.2, 7.7 and 12.9 a.u. (s = 0.12, 0.23,
+  ok    quoted         0.12  computed           0.12  tol 1e-09   in: reached at ρ = 4.2, 7.7 and 12.9 a.u. (s = 0.12, 0.23,
+  ok    quoted         0.23  computed           0.23  tol 1e-09   in: reached at ρ = 4.2, 7.7 and 12.9 a.u. (s = 0.12, 0.23,
+  ok    quoted         0.38  computed           0.38  tol 1e-09   in: reached at ρ = 4.2, 7.7 and 12.9 a.u. (s = 0.12, 0.23,
+  ok    quoted      3.2e-05  computed       3.16e-05  tol 6e-07   in: **Far zone** (s > 1, ρ > 34 a.u.): weight 3.2 × 10⁻⁵
+  ok    quoted          3.1  computed      3.1339746  tol 5e-02   in: ρ > 3.1 a.u.
+  ok    quoted         39.5  computed      39.538534  tol 5e-02   in: Z²k₀/2 = 39.5 hartree (c/39.5 = 3.5 a.u.)
+  ok    quoted          3.5  computed      3.4658847  tol 5e-02   in: Z²k₀/2 = 39.5 hartree (c/39.5 = 3.5 a.u.)
+  ok    quoted      -28.908  computed     -28.908375  tol 6e-04   in: **a_c = −848√2 π^(3/2)/231 = −28.908**
+  ok    quoted      -28.908  computed     -28.908375  tol 6e-04   in: **a_c = −848√2 π^(3/2)/231 = −28.908**
+  ok    quoted        -3.11  computed        -3.1125  tol 6e-03   in: At ρ = 10.5 a.u. the true T_c is −3.11, its
+  ok    quoted         5.57  computed          5.571  tol 6e-03   in: At ρ = 10.5 a.u. the true T_c is −3.11, its
+  ok    quoted        -8.05  computed         -8.051  tol 6e-03   in: At ρ = 10.5 a.u. the true T_c is −3.11, its
+  ok    quoted       -3.647  computed     -3.6465613  tol 6e-04   in: remainder beyond α⁷ is **−3.647 α⁷m = −0.497 MHz**
+  ok    quoted       -0.497  computed    -0.49649536  tol 6e-04   in: remainder beyond α⁷ is **−3.647 α⁷m = −0.497 MHz**
+  ok    quoted       -3.426  computed     -3.4259305  tol 6e-04   in: (model −3.426, reproduced)
+  ok    quoted        -23.4  computed      -23.38339  tol 5e-02   in: (−23.4/n³ at 3d to −28.5/n³ at
+  ok    quoted        -28.5  computed     -28.481882  tol 5e-02   in: (−23.4/n³ at 3d to −28.5/n³ at
+  ok    quoted          -24  computed     -23.718547  tol 5e-01   in: (−23.4/n³ at 3d to −28.5/n³ at
+  ok    quoted          -34  computed     -33.782425  tol 5e-01   in: (−23.4/n³ at 3d to −28.5/n³ at
+  ok    quoted           -7  computed     -7.4340641  tol 5e-01   in: 8d: −7 kHz
+  ok    quoted         -0.3  computed    -0.33272756  tol 5e-02   in: 24p: −0.3 kHz
+  ok    quoted        -3.25  computed     -3.2482068  tol 6e-03   in: **2p, hydrogenic:** −3.25 α⁷m
+  ok    quoted        0.005  computed         0.0045  tol 6e-04   in: weight inside 3 a.u. is 0.5% and gives 3% of the value
+  ok    quoted         0.03  computed    0.029214781  tol 6e-03   in: weight inside 3 a.u. is 0.5% and gives 3% of the value
+  ok    quoted      -0.1739  computed    -0.17389732  tol 6e-06   in: (−0.17390 against −0.17460 from three terms)
+  ok    quoted      -0.1746  computed    -0.17459947  tol 6e-06   in: (−0.17390 against −0.17460 from three terms)
