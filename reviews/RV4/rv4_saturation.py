@@ -11,7 +11,8 @@ The recoil frequency is scaled up by KAPPA to shorten the momentum grid; the cen
 linear in delta to (delta/width)^2, which the script checks by repeating one case with KAPPA/2.
 
 Usage:  python reviews/RV4/rv4_saturation.py        (about 10 minutes on 4 cores)
-Output: rv4_saturation.json, rv4_saturation_output.txt
+        RV4_KAPPA=2 python reviews/RV4/rv4_saturation.py   (convergence run in the recoil scaling; longer)
+Output: rv4_saturation.json, rv4_saturation_output.txt  (with the suffix _kappa2 for the convergence run)
 """
 import os
 
@@ -39,7 +40,8 @@ BETA = 5.0 / 9.0            # branching 3 3D1 -> 2 3P0 (LS coupling, exact)
 BROAD = 48.2                # MHz/Torr, LU16's pressure broadening (FWHM)
 W0 = 18.5                   # MHz, LU16's width at zero power and pressure (FWHM)
 PRESSURES = (0.100, 0.150, 0.200)       # Torr
-KAPPA = 4                   # recoil scaling used for the tables
+KAPPA = int(os.environ.get("RV4_KAPPA", "4"))   # recoil scaling used for the tables (4 by default; 2 for the convergence run)
+SUFFIX = "" if KAPPA == 4 else f"_kappa{KAPPA}"
 D_GRID = np.linspace(-60.0, 60.0, 25)   # MHz
 G2_GRID = 512.0 / np.sqrt(2.0) ** np.arange(20)       # MHz^2, descending
 
@@ -128,8 +130,8 @@ def main():
     res = {"delta": DELTA, "kappa": KAPPA, "D": list(map(float, D_GRID)), "pressures": list(PRESSURES),
            "models": {k: {"eta": v[0], "width": v[1]} for k, v in MODELS.items()},
            "tables": tables, "scaling_check_worst": worst}
-    (HERE / "rv4_saturation.json").write_text(json.dumps(res) + "\n")
-    (HERE / "rv4_saturation_output.txt").write_text("\n".join(lines) + "\n")
+    (HERE / f"rv4_saturation{SUFFIX}.json").write_text(json.dumps(res) + "\n")
+    (HERE / f"rv4_saturation{SUFFIX}_output.txt").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

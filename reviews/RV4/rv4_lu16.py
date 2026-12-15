@@ -32,6 +32,7 @@ Output: rv4_lu16_output.txt, rv4_lu16.json
 """
 import itertools
 import json
+import re
 import math
 import multiprocessing as mp
 import os
@@ -452,44 +453,93 @@ def main():
     out("")
     out("5. Finite light power (density-matrix tables of rv4_saturation.py), LU16's zero-power extrapolation")
     satfile = HERE / "rv4_saturation.json"
+    satfile2 = HERE / "rv4_saturation_kappa2.json"
     sat_summary = {}
     if not satfile.exists():
         out("   rv4_saturation.json not found: run rv4_saturation.py first.  Section skipped.")
     else:
-        sat = json.loads(satfile.read_text())
-        kap = sat["kappa"]; Dg = np.array(sat["D"])
         g2mw = rabi_g2_per_mw()
         out(f"   Rabi coupling at the beam centre: g^2 = {g2mw:.3f} MHz^2 per mW of total power (beam diameter {BEAM_DIAMETER_MM} mm at 1/e")
         out("   of the intensity, two equal beams, linear polarization); 'scale' multiplies it (beam size and profile are not known for LU16)")
-        out(f"   The tables use a recoil {kap} times helium's; the reference is the fourth-order line fitted in the same way.")
         power_sets = {"3-11 mW": (3.0, 5.0, 7.0, 9.0, 11.0), "5.5-22 mW": (5.5, 11.0, 16.5, 22.0), "11-30 mW": (11.0, 15.0, 20.0, 25.0, 30.0)}
-        out("   model        scale  powers     | zero-power centre / fourth-order centre at 100, 150, 200 mTorr | LU16's intercept: finite power / fourth order")
-        for name, mdl in sat["models"].items():
-            eta, width = mdl["eta"], mdl["width"]
-            pert = []
-            for P in PRESSURES:
-                Ga = GA_RAD + eta * BROAD * P; Gb = GB_RAD + (1 - eta) * BROAD * P
-                gab = (W0 + BROAD * P) / 2 if width == "hom" else (GA_RAD + GB_RAD + BROAD * P) / 2
-                pert.append(lorentz_fit(Dg, three_line(Dg, Ga, Gb, gab, delta=kap * DELTA))[0] / (kap * DELTA))
-            pert0 = line_fit3(pert)[0]
-            for scale in (0.5, 1.0, 2.0):
-                for pname, pset in power_sets.items():
-                    c0s = []
-                    for P in PRESSURES:
-                        tab = sat["tables"][name][f"{P:.3f}"]
-                        cen = []
-                        for pw in pset:
-                            sig = beam_average(tab, g2mw * scale * pw)
-                            cen.append(lorentz_fit(Dg, sig)[0] / (kap * sat["delta"]))
-                        slope, icpt = np.polyfit(pset, cen, 1)
-                        c0s.append(float(icpt))
-                    b0 = line_fit3(c0s)[0]
-                    key = f"{name}|{scale}|{pname}"
-                    sat_summary[key] = {"c0": c0s, "pert": pert, "b0": b0, "b0_pert": pert0}
-                    out(f"   {name:12s} {scale:4.1f}  {pname:10s} |      {c0s[0] / pert[0]:.4f}    {c0s[1] / pert[1]:.4f}    {c0s[2] / pert[2]:.4f}"
-                        f"                         |   {b0 / pert0:.4f}")
-        ratios = [v["b0"] / v["b0_pert"] for v in sat_summary.values()]
-        out(f"   ratio b0(finite power, LU16's extrapolation) / b0(fourth order): {min(ratios):.4f} to {max(ratios):.4f}")
+
+        def power_summary(sat):
+            """LU16's zero-power line and pressure line on the tables of one recoil scaling."""
+            kap = sat["kappa"]; Dg = np.array(sat["D"])
+            summ = {}
+            for name, mdl in sat["models"].items():
+                eta, width = mdl["eta"], mdl["width"]
+                pert = []
+                for P in PRESSURES:
+                    Ga = GA_RAD + eta * BROAD * P; Gb = GB_RAD + (1 - eta) * BROAD * P
+                    gab = (W0 + BROAD * P) / 2 if width == "hom" else (GA_RAD + GB_RAD + BROAD * P) / 2
+                    pert.append(lorentz_fit(Dg, three_line(Dg, Ga, Gb, gab, delta=kap * DELTA))[0] / (kap * DELTA))
+                pert0 = line_fit3(pert)[0]
+                for scale in (0.5, 1.0, 2.0):
+                    for pname, pset in power_sets.items():
+                        c0s = []
+                        for P in PRESSURES:
+                            tab = sat["tables"][name][f"{P:.3f}"]
+                            cen = []
+                            for pw in pset:
+                                sig = beam_average(tab, g2mw * scale * pw)
+                                cen.append(lorentz_fit(Dg, sig)[0] / (kap * sat["delta"]))
+                            slope, icpt = np.polyfit(pset, cen, 1)
+                            c0s.append(float(icpt))
+                        b0 = line_fit3(c0s)[0]
+                        summ[f"{name}|{scale}|{pname}"] = {"c0": c0s, "pert": pert, "b0": b0, "b0_pert": pert0}
+            return summ
+
+        sat = json.loads(satfile.read_text())
+        kap = sat["kappa"]; Dg = np.array(sat["D"])
+        sat_summary = power_summary(sat)
+        sat2 = json.loads(satfile2.read_text()) if satfile2.exists() else None
+        sat2_summary = power_summary(sat2) if sat2 is not None else None
+        if sat2_summary is None:
+            out(f"   The tables use a recoil {kap} times helium's; the reference is the fourth-order line fitted in the same way.")
+            out("   model        scale  powers     | LU16's intercept: finite power / fourth order")
+        else:
+            out(f"   Tables with the recoil scaled by {kap} and by 2 (second run); the reference is the fourth-order line fitted in the same way.")
+            out("   The ratio depends on the scaling at high power, so it is extrapolated to helium's own recoil (x1).")
+            def scaling_rows(path):
+                rows = []
+                for line in path.read_text().splitlines():
+                    mm = re.match(r"\s+S =\s*([\d.]+):\s+kappa = \d+: ([+-][\d.]+)\s+kappa = \d+: ([+-][\d.]+)", line)
+                    if mm:
+                        rows.append({"S": float(mm.group(1)), "b_kappa": float(mm.group(2)), "b_half": float(mm.group(3))})
+                return rows
+            chk4 = scaling_rows(HERE / "rv4_saturation_output.txt")
+            chk = scaling_rows(HERE / "rv4_saturation_kappa2_output.txt")
+            assert len(chk) == len(chk4) == 4, (len(chk), len(chk4))
+            assert all(abs(a["b_half"] - b["b_kappa"]) < 1e-9 for a, b in zip(chk4, chk))
+            out("   Order of the dependence, from the direct runs at x4, x2 and x1 (one model, local signal; rv4_saturation.py):")
+            orders = {}
+            for r4, r2 in zip(chk4, chk):
+                d42 = r2["b_kappa"] - r4["b_kappa"]; d21 = r2["b_half"] - r2["b_kappa"]
+                orders[f"{r2['S']:.3f}"] = [d42, d21]
+                out(f"      S = {r2['S']:6.3f}: b/delta' = {r4['b_kappa']:+.5f} (x4), {r2['b_kappa']:+.5f} (x2), {r2['b_half']:+.5f} (x1);"
+                    f" successive differences {d42:+.5f}, {d21:+.5f}" + (f", ratio {d42 / d21:.1f}" if abs(d21) > 1e-4 else " (noise)"))
+            out("      (ratio 2: linear in the scaling; 4: quadratic).  At high power it is linear, at low power quadratic and tiny.")
+            out("   Both forms are carried: f1 = f2 + (f2 - f4)/4 (quadratic) and f2 + (f2 - f4)/2 (linear).")
+            out("   model        scale  powers     | LU16's intercept, finite power / fourth order: recoil x4    x2    x1 quadratic   x1 linear")
+            res["recoil_scaling_order"] = orders
+        ratios = []
+        for key, v in sat_summary.items():
+            name, scale, pname = key.split("|")
+            f4 = v["b0"] / v["b0_pert"]
+            if sat2_summary is None:
+                ratios.append(f4)
+                out(f"   {name:12s} {float(scale):4.1f}  {pname:10s} |   {f4:.4f}")
+            else:
+                f2 = sat2_summary[key]["b0"] / sat2_summary[key]["b0_pert"]
+                f1 = f2 + (f2 - f4) / 4
+                f1l = f2 + (f2 - f4) / 2
+                v["ratio_kappa4"], v["ratio_kappa2"], v["ratio_kappa1_extrapolated"] = f4, f2, f1
+                v["ratio_kappa1_linear"] = f1l
+                ratios += [f1, f1l]
+                out(f"   {name:12s} {float(scale):4.1f}  {pname:10s} |                                              {f4:.4f}  {f2:.4f}  {f1:.4f}         {f1l:.4f}")
+        out(f"   ratio b0(finite power, LU16's extrapolation) / b0(fourth order): {min(ratios):.4f} to {max(ratios):.4f}"
+            + ("" if sat2_summary is None else "  (extrapolated to helium's recoil, both forms)"))
         tab = sat["tables"]["eta0.50_hom"]["0.200"]
         out("   power dependence of the fitted centre and width themselves (model eta0.50_hom, 200 mTorr, scale 1, Gaussian beam):")
         pw_list = (1.0, 5.5, 11.0, 22.0, 44.0)
@@ -542,6 +592,17 @@ def main():
     choices["loss; broadening + 1 sigma"] = sens["broadening +1 sigma (53.0 MHz/Torr)"]
     choices["loss; broadening - 1 sigma"] = sens["broadening -1 sigma (43.4 MHz/Torr)"]
     choices["loss; half of the upper level's collisions leave the return intact"] = mvar["0.5"]
+    # Second run: the other limit of how the levels' collision rates combine in a line width.  Section 1(a) took a
+    # broadening as the SUM of one rate per level.  For collisions that are strong for both levels at once the width
+    # is set by the LARGER of the two rates (the phase is lost either way), and each level still loses atoms at its
+    # own full rate.  In that limit the 1083 nm line gives c_a = 25.0 for 2 3P (the calculated total scattering gives
+    # 24.4), and the upper level's rate is DO97's 35.6 or, at most, LU16's own 48.2.
+    nonadd = {
+        f"loss; rates not additive: c_a = {BROAD_1083} (1083 nm line), c_b = {BROAD_DO97} (2 3S-3 3D line)": loss_model(BROAD_1083, BROAD_DO97)[1],
+        f"loss; rates not additive: c_a = {BROAD_1083}, c_b = {BROAD} (LU16's own line)": loss_model(BROAD_1083, BROAD)[1],
+        f"loss; rates not additive: c_a = {cP_tot:.1f} (calculated total), c_b = {BROAD_DO97}": loss_model(cP_tot, BROAD_DO97)[1],
+    }
+    choices.update(nonadd)
     for r in allowed:
         if r["sa"] < 1.0 or r["sb"] < 1.0:
             choices[f"kernel; c_a = {r['ca']}, strong {r['strong_a']:.1f}, s_b = {r['sb']}, w = {r['w']:.0f} MHz"] = r["b0"]
@@ -556,15 +617,40 @@ def main():
     out(f"      to {hi1:.3f} delta ({k_hi}) = {1e3 * DELTA * lo1:.0f} to {1e3 * DELTA * hi1:.0f} kHz")
     lo, hi = float(q[0]), float(q[-1])
     out(f"   all combinations (section 4b): b0 from {lo:.3f} to {hi:.3f} delta = {1e3 * DELTA * lo:.0f} to {1e3 * DELTA * hi:.0f} kHz")
+    out("   collision rates of the two levels not additive in the width (second run; the larger rate sets the width):")
+    for kk, vv in nonadd.items():
+        out(f"      {kk}: b0 = {vv:.3f} delta = {1e3 * DELTA * vv:.0f} kHz")
+    lo = min(lo, min(nonadd.values()))
+    out(f"   range with these: {lo:.3f} to {hi:.3f} delta = {1e3 * DELTA * lo:.0f} to {1e3 * DELTA * hi:.0f} kHz")
     out(f"   finite-power factor on b0 (section 5): {sat_lo:.3f} to {sat_hi:.3f}")
     b_lo, b_hi = lo * sat_lo, hi * sat_hi
+    b_lo_set, b_hi_set = b_lo, b_hi
+    # two further choices, found in the second run (rv4_recheck.py), widen the range at its ends:
+    #  (i) the shape of the weak-collision kernel (Gaussian instead of Lorentzian, same rates);
+    #  (ii) unequal weights in LU16's pressure fit (uncertainty of a point twice as large at one end as at the other)
+    extra_lo = extra_hi = 0.0
+    rfile = HERE / "rv4_recheck.json"
+    if rfile.exists():
+        gk = json.loads(rfile.read_text())["kernel"]["gauss_minus_lorentz_kHz"]
+        extra_lo += min(0.0, gk[0]) / (1e3 * DELTA); extra_hi += max(0.0, gk[1]) / (1e3 * DELTA)
+        out(f"   kernel shape (rv4_recheck.py, section 3): Gaussian instead of Lorentzian moves single rows by {gk[0]:+.1f} to {gk[1]:+.1f} kHz")
+    wfit = {}
+    for wname, sig in (("uncertainty twice as large at 100 mTorr", (2.0, 1.5, 1.0)), ("uncertainty twice as large at 200 mTorr", (1.0, 1.5, 2.0))):
+        cf = np.polyfit(PRESSURES, b_emp[0], 1, w=1 / np.array(sig))
+        wfit[wname] = float(cf[1])
+    w_lo, w_hi = min(wfit.values()) - central, max(wfit.values()) - central
+    extra_lo += min(0.0, w_lo); extra_hi += max(0.0, w_hi)
+    out("   weights of LU16's pressure fit (not known): central model, " + "; ".join(f"{k}: {1e3 * DELTA * v:.1f} kHz" for k, v in wfit.items())
+        + f"  (equal weights {1e3 * DELTA * central:.1f})")
+    b_lo, b_hi = b_lo + extra_lo, b_hi + extra_hi
+    out(f"   all combinations with the finite-power factor: {1e3 * DELTA * b_lo_set:.0f} to {1e3 * DELTA * b_hi_set:.0f} kHz; "
+        f"with these two choices added at the ends: {1e3 * DELTA * b_lo:.0f} to {1e3 * DELTA * b_hi:.0f} kHz")
     b_mid, u = 0.5 * (b_lo + b_hi), 0.5 * (b_hi - b_lo)
     b_lo1, b_hi1 = lo1 * sat_lo, hi1 * sat_hi
     b_c = central * sat_mid
     out(f"   one at a time, with the finite-power factor: {1e3 * DELTA * b_lo1:.0f} to {1e3 * DELTA * b_hi1:.0f} kHz "
         f"({1e3 * DELTA * 0.5 * (b_lo1 + b_hi1):.0f} +- {1e3 * DELTA * 0.5 * (b_hi1 - b_lo1):.0f})")
-    out(f"   all combinations, with the finite-power factor: {b_lo:.3f} to {b_hi:.3f} delta = {1e3 * DELTA * b_lo:.0f} to {1e3 * DELTA * b_hi:.0f} kHz")
-    out(f"   => b = {1e3 * DELTA * b_mid:.0f} +- {1e3 * DELTA * u:.0f} kHz  (middle and half-width of the all-combinations range; = {b_mid:.2f} +- {u:.2f} delta)")
+    out(f"   => b = {1e3 * DELTA * b_mid:.0f} +- {1e3 * DELTA * u:.0f} kHz  (middle and half-width of the widened range; = {b_mid:.2f} +- {u:.2f} delta)")
     out(f"      central model with the middle finite-power factor: {1e3 * DELTA * b_c:.0f} kHz;  the range read as a flat distribution")
     out(f"      has a standard deviation of {1e3 * DELTA * u / math.sqrt(3):.0f} kHz")
     out("   LU16's frequency is too high by b: nu0 = nu(LU16) - b.")
@@ -582,7 +668,10 @@ def main():
     out(f"      beams polarized at right angles (only the lower level's hole is probed; not the set-up of LU16's precursor): {1e3 * DELTA * perp[1]:.0f} kHz")
     res["choices"] = choices
     res["b_over_delta"] = {"central_model": b_c, "mid": b_mid, "low": b_lo, "high": b_hi, "u": u,
-                           "one_at_a_time_low": b_lo1, "one_at_a_time_high": b_hi1}
+                           "one_at_a_time_low": b_lo1, "one_at_a_time_high": b_hi1,
+                           "set_low": b_lo_set, "set_high": b_hi_set}
+    res["pressure_fit_weights_over_delta"] = wfit
+    res["nonadditive_over_delta"] = nonadd
     res["b_kHz"] = {kk: 1e3 * DELTA * v for kk, v in res["b_over_delta"].items()}
     res["b_no_collisions_over_delta"] = b_rad
     res["b_perpendicular_kHz"] = 1e3 * DELTA * perp[1]

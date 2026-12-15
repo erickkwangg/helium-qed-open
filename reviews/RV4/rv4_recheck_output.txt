@@ -1,0 +1,83 @@
+RV4 second run: independent re-check by rate equations on a velocity grid (estimates)
+====================================================================================================
+recoil frequency 144.290 kHz; radiative rates/2pi 1.6240 (2 3P0) and 11.26 MHz (3 3D1); beta = 5/9
+
+1. No collisions
+   (a) test line with a large recoil (delta = 2.0, gamma_ab = 0.05, Gamma_a = 0.7, Gamma_b = 2.9, beta gamma_b = 1.305);
+       the three parts of the grid signal integrated over the detuning:
+       hole in a:       area 1 (reference),   mean position +0.9959 delta   (rate picture: +1)
+       peak in b:       area +0.2414 (Ga/Gb = 0.2414),   mean position -0.9959 delta   (-1)
+       returned atoms:  area -0.4500 (-beta gb/Gb = -0.4500),   mean position +0.0000 delta   (0),
+                        variance 0.460 delta^2 beyond the Lorentzian wings (<u^2> = 2/5 would give 0.400 plus the wings)
+       centre of gravity of the whole line: +0.9547 delta;  first run's formula (Gb - Ga)/(Ga + Gb - beta gb): +0.9586
+   (b) helium, radiative rates only: one Lorentzian fitted to the grid signal: centre +1.4533 delta, FWHM 12.879 MHz
+       first run's formula (Gb - Ga)/(Ga + Gb - beta gb) = +1.4537;  natural width 12.884 MHz
+   (c) limits: lower-level hole alone (Gb = 400 MHz, no return): +0.9919 delta (+1 expected, formula +0.9919);
+       symmetric doublet (Ga = Gb, no return): +0.00000 delta;  no recoil: line symmetric to 2.7e-10 of its height
+
+2. Collisions as loss, LU16's three pressures and straight line (grid) against the first run (formula)
+    eta = share of the lower level in the broadening taken as loss
+    eta = 0.00: b/delta = +1.2627 +1.2170 +1.1849;  LU16's line: b0 = +1.3382 delta =  193.1 kHz   (first run +1.3383, difference -0.01 kHz)
+    eta = 0.30: b/delta = +1.0102 +0.9041 +0.8294;  LU16's line: b0 = +1.1857 delta =  171.1 kHz   (first run +1.1856, difference +0.01 kHz)
+    eta = 0.39: b/delta = +0.9344 +0.8101 +0.7227;  LU16's line: b0 = +1.1399 delta =  164.5 kHz   (first run +1.1398, difference +0.02 kHz)
+    eta = 0.50: b/delta = +0.8418 +0.6954 +0.5924;  LU16's line: b0 = +1.0840 delta =  156.4 kHz   (first run +1.0838, difference +0.02 kHz)
+    eta = 1.00: b/delta = +0.4207 +0.1736 -0.0002;  LU16's line: b0 = +0.8295 delta =  119.7 kHz   (first run +0.8294, difference +0.02 kHz)
+
+3. Weak collisions.  First run's kernel rows recomputed on the grid with its own calibrated rates
+   (Lorentzian kernel), then the same rows with a Gaussian kernel of the same half-width and the same rates
+    c_a  strong  s_b   w  |  first run b0/delta | grid, Lorentzian kernel | grid, Gaussian kernel | Gaussian - Lorentzian (kHz)
+    18.8    6.8  1.00   20 |      +1.2012        |      +1.2017          |      +1.2316        |     +4.3
+    18.8    6.8  1.00   85 |      +1.1527        |      +1.1526          |      +1.1510        |     -0.2
+    18.8    6.8  0.50   20 |      +1.2130        |      +1.2135          |      +1.2517        |     +5.5
+    18.8    6.8  0.50   85 |      +1.1554        |      +1.1554          |      +1.1551        |     -0.0
+    18.8   14.1  1.00   20 |      +1.1614        |      +1.1615          |      +1.1733        |     +1.7
+    18.8   14.1  1.00   85 |      +1.1446        |      +1.1445          |      +1.1443        |     -0.0
+    18.8   14.1  0.50   20 |      +1.1781        |      +1.1784          |      +1.2014        |     +3.3
+    18.8   14.1  0.50   85 |      +1.1478        |      +1.1479          |      +1.1491        |     +0.2
+    18.8   18.8  1.00   20 |      +1.1400        |      +1.1399          |      +1.1399        |     +0.0
+    18.8   18.8  0.50   20 |      +1.1585        |      +1.1586          |      +1.1702        |     +1.7
+    18.8   18.8  0.50   85 |      +1.1435        |      +1.1435          |      +1.1450        |     +0.2
+    24.4    6.8  1.00   20 |      +1.1616        |      +1.1627          |      +1.2075        |     +6.5
+    24.4    6.8  1.00   85 |      +1.0947        |      +1.0947          |      +1.0928        |     -0.3
+    24.4    6.8  0.50   20 |      +1.1712        |      +1.1724          |      +1.2237        |     +7.4
+    24.4    6.8  0.50   85 |      +1.0975        |      +1.0977          |      +1.0972        |     -0.1
+    24.4   14.1  1.00   20 |      +1.1245        |      +1.1249          |      +1.1518        |     +3.9
+    24.4   14.1  1.00   85 |      +1.0884        |      +1.0885          |      +1.0881        |     -0.0
+    24.4   14.1  0.50   20 |      +1.1387        |      +1.1392          |      +1.1755        |     +5.2
+    24.4   14.1  0.50   85 |      +1.0918        |      +1.0919          |      +1.0930        |     +0.2
+    24.4   24.4  1.00   20 |      +1.0809        |      +1.0808          |      +1.0808        |     +0.0
+    24.4   24.4  0.50   20 |      +1.0980        |      +1.0981          |      +1.1078        |     +1.4
+    24.4   24.4  0.50   85 |      +1.0847        |      +1.0847          |      +1.0861        |     +0.2
+   largest |grid - first run| for the Lorentzian kernel: 0.17 kHz
+   Gaussian instead of Lorentzian kernel at the same rates: -0.3 to +7.4 kHz
+   (the rates were calibrated for the Lorentzian kernel; the Gaussian rows are a sensitivity, not a re-calibrated model)
+
+4. LU16's width at zero pressure beyond the natural width (5.6 MHz) taken as inhomogeneous (a Gaussian
+   convolved with the line, as a small crossing angle of the beams would give) instead of homogeneous
+   Gaussian FWHM 10.19 MHz; fitted FWHM at the three pressures 22.12, 24.26, 26.45 MHz
+   b0 homogeneous: +1.1399 delta;  inhomogeneous: +1.1436 delta;  difference +0.53 kHz
+
+5. One collision rate per level from three measured broadenings (MHz/Torr, FWHM)
+   2 3P: 18.8 +- 2.6;  3 3D: 29.4 +- 2.6;  2 3S: 6.2 +- 2.6;  share of 2 3P in LU16's line: 0.389 +- 0.021  (Monte Carlo over the three uncertainties)
+   first run: 18.8, 29.4, 6.2 (each +- 2.5), share 0.39 +- 0.02
+   The share is better known than either rate because LU16's own broadening enters both; it rests on the
+   assumption that a broadening is the sum of one rate per level, which neglects the interference of the
+   two levels' scattering amplitudes.
+
+6. The 3D arithmetic redone from reviews/RV3/rv3_inputs_blind.json (MHz)
+   as published: x(LU16+H24) = -0.0473(0.0280), x(DO97) = +0.0152(0.0560), x(HU18+RE18) = +0.0955(0.0130)
+   3 1D2 - 3 3D1 interval: experiment 101143.887(0.031), theory 101144.029; theory - experiment = +0.1417
+   b (kHz)        | interval th-exp | x(LU16)        | common x        chi2(2) | sigma from 0 / +0.100 / +0.118 (theory 0.023 and anchor 0.006 included)
+   0              | +0.142(0.031)   | -0.047(0.028)  | +0.0678(0.0115)   22.28 |  +2.6 / -1.2 / -1.9
+   144 (delta)    | -0.003(0.031)   | +0.097(0.028)  | +0.0923(0.0115)    1.98 |  +3.5 / -0.3 / -1.0
+   120            | +0.022(0.031)   | +0.073(0.028)  | +0.0882(0.0115)    2.32 |  +3.3 / -0.4 / -1.1
+   150            | -0.008(0.031)   | +0.103(0.028)  | +0.0933(0.0115)    2.09 |  +3.5 / -0.3 / -0.9
+   175            | -0.033(0.031)   | +0.128(0.028)  | +0.0975(0.0115)    3.35 |  +3.7 / -0.1 / -0.8
+   200            | -0.058(0.031)   | +0.153(0.028)  | +0.1018(0.0115)    5.94 |  +3.9 / +0.1 / -0.6
+   210            | -0.068(0.031)   | +0.163(0.028)  | +0.1035(0.0115)    7.34 |  +3.9 / +0.1 / -0.5
+   175 +- 20      | -0.033(0.037)   | +0.128(0.034)  | +0.0957(0.0119)    2.93 |  +3.6 / -0.2 / -0.8
+   175 +- 30      | -0.033(0.043)   | +0.128(0.041)  | +0.0945(0.0121)    2.67 |  +3.5 / -0.2 / -0.9
+   against rv4_3d_table.json, rows b = 0 and b = delta (common x, chi2/100, interval): largest difference 3.8e-08
+   without HU18 (b = 175 +- 20): x = +0.0969(0.0293), chi2 = 2.93 for 1 dof
+   theory-free closure (LU16 + H24) - DO97 = +0.0624(0.0626): the data alone ask b = 62 +- 63 kHz
+   interval against theory: b = 142 +- 31 (exp) +- 23 (Y20) kHz

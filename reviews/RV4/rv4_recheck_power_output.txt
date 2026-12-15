@@ -1,0 +1,44 @@
+RV4 second run: finite light power by rate equations at helium's own recoil (estimates)
+====================================================================================================
+1. Weak light (g^2 = 0.01 MHz^2), model eta = 0.50, 100 mTorr: fitted centre +0.8418 delta (formula +0.8417), FWHM 23.33 MHz
+
+2. Local signal (no beam average), model eta = 0.50, homogeneous width: fitted centre against the light intensity
+   rate equations (this script, recoil x 1)  |  density matrix (first run's tables, recoil x 4, and x 2 where available)
+   100 mTorr (Gamma_a 4.034, Gamma_b 13.670, gamma_ab 11.660 MHz)
+      g^2 =   0.707 MHz^2:  b = +0.8418 delta, FWHM  23.76 MHz   |  x4: b = +0.8440 delta, FWHM  24.01  x2: b = +0.8429 delta, FWHM  23.97
+      g^2 =   5.657 MHz^2:  b = +0.8417 delta, FWHM  26.49 MHz   |  x4: b = +0.8508 delta, FWHM  27.92  x2: b = +0.8508 delta, FWHM  27.88
+      g^2 =  16.000 MHz^2:  b = +0.8417 delta, FWHM  31.10 MHz   |  x4: b = +0.8617 delta, FWHM  34.32  x2: b = +0.8642 delta, FWHM  34.28
+      g^2 =  45.255 MHz^2:  b = +0.8419 delta, FWHM  40.50 MHz   |  x4: b = +0.8768 delta, FWHM  47.25  x2: b = +0.8855 delta, FWHM  47.19
+      g^2 = 128.000 MHz^2:  b = +0.8431 delta, FWHM  57.29 MHz   |  x4: b = +0.9040 delta, FWHM  70.06  x2: b = +0.9298 delta, FWHM  69.97
+   150 mTorr (Gamma_a 5.239, Gamma_b 14.875, gamma_ab 12.865 MHz)
+      g^2 =   0.707 MHz^2:  b = +0.6954 delta, FWHM  26.11 MHz   |  x4: b = +0.6971 delta, FWHM  26.35  x2: b = +0.6961 delta, FWHM  26.30
+      g^2 =   5.657 MHz^2:  b = +0.6954 delta, FWHM  28.50 MHz   |  x4: b = +0.7019 delta, FWHM  29.85  x2: b = +0.7014 delta, FWHM  29.81
+      g^2 =  16.000 MHz^2:  b = +0.6954 delta, FWHM  32.68 MHz   |  x4: b = +0.7107 delta, FWHM  35.77  x2: b = +0.7114 delta, FWHM  35.73
+      g^2 =  45.255 MHz^2:  b = +0.6955 delta, FWHM  41.45 MHz   |  x4: b = +0.7243 delta, FWHM  48.04  x2: b = +0.7282 delta, FWHM  47.98
+      g^2 = 128.000 MHz^2:  b = +0.6964 delta, FWHM  57.47 MHz   |  x4: b = +0.7479 delta, FWHM  70.20  x2: b = +0.7620 delta, FWHM  70.12
+   200 mTorr (Gamma_a 6.444, Gamma_b 16.080, gamma_ab 14.070 MHz)
+      g^2 =   0.707 MHz^2:  b = +0.5924 delta, FWHM  28.47 MHz   |  x4: b = +0.5936 delta, FWHM  28.70  x2: b = +0.5929 delta, FWHM  28.66
+      g^2 =   5.657 MHz^2:  b = +0.5924 delta, FWHM  30.63 MHz   |  x4: b = +0.5971 delta, FWHM  31.90  x2: b = +0.5965 delta, FWHM  31.85
+      g^2 =  16.000 MHz^2:  b = +0.5924 delta, FWHM  34.47 MHz   |  x4: b = +0.6041 delta, FWHM  37.43  x2: b = +0.6042 delta, FWHM  37.39
+      g^2 =  45.255 MHz^2:  b = +0.5925 delta, FWHM  42.76 MHz   |  x4: b = +0.6160 delta, FWHM  49.16  x2: b = +0.6178 delta, FWHM  49.11
+      g^2 = 128.000 MHz^2:  b = +0.5931 delta, FWHM  58.20 MHz   |  x4: b = +0.6361 delta, FWHM  70.80  x2: b = +0.6439 delta, FWHM  70.74
+
+3. Gaussian beam and LU16's procedure (zero-power line at each pressure, then the straight line in pressure):
+   ratio of the resulting b0 to the fourth-order b0, rate equations at recoil x 1
+   eta = 0.50, scale 0.5, powers 3-11 mW   : rate equations 0.9998   density matrix (rv4_lu16.json) 1.0061 (recoil x4), 1.0065 to 1.0065 (extrapolated to x1)
+   eta = 0.50, scale 0.5, powers 5.5-22 mW : rate equations 0.9997   density matrix (rv4_lu16.json) 1.0120 (recoil x4), 1.0134 to 1.0136 (extrapolated to x1)
+   eta = 0.50, scale 0.5, powers 11-30 mW  : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0171 (recoil x4), 1.0196 to 1.0201 (extrapolated to x1)
+   eta = 0.50, scale 1.0, powers 3-11 mW   : rate equations 0.9997   density matrix (rv4_lu16.json) 1.0127 (recoil x4), 1.0142 to 1.0145 (extrapolated to x1)
+   eta = 0.50, scale 1.0, powers 5.5-22 mW : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0184 (recoil x4), 1.0215 to 1.0221 (extrapolated to x1)
+   eta = 0.50, scale 1.0, powers 11-30 mW  : rate equations 0.9995   density matrix (rv4_lu16.json) 1.0230 (recoil x4), 1.0282 to 1.0292 (extrapolated to x1)
+   eta = 0.50, scale 2.0, powers 3-11 mW   : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0190 (recoil x4), 1.0223 to 1.0229 (extrapolated to x1)
+   eta = 0.50, scale 2.0, powers 5.5-22 mW : rate equations 0.9995   density matrix (rv4_lu16.json) 1.0247 (recoil x4), 1.0312 to 1.0325 (extrapolated to x1)
+   eta = 0.25, scale 0.5, powers 3-11 mW   : rate equations 0.9998   density matrix (rv4_lu16.json) 1.0068 (recoil x4), 1.0100 to 1.0106 (extrapolated to x1)
+   eta = 0.25, scale 0.5, powers 5.5-22 mW : rate equations 0.9997   density matrix (rv4_lu16.json) 1.0126 (recoil x4), 1.0185 to 1.0197 (extrapolated to x1)
+   eta = 0.25, scale 0.5, powers 11-30 mW  : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0174 (recoil x4), 1.0259 to 1.0276 (extrapolated to x1)
+   eta = 0.25, scale 1.0, powers 3-11 mW   : rate equations 0.9997   density matrix (rv4_lu16.json) 1.0133 (recoil x4), 1.0195 to 1.0207 (extrapolated to x1)
+   eta = 0.25, scale 1.0, powers 5.5-22 mW : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0186 (recoil x4), 1.0283 to 1.0303 (extrapolated to x1)
+   eta = 0.25, scale 1.0, powers 11-30 mW  : rate equations 0.9995   density matrix (rv4_lu16.json) 1.0228 (recoil x4), 1.0366 to 1.0393 (extrapolated to x1)
+   eta = 0.25, scale 2.0, powers 3-11 mW   : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0191 (recoil x4), 1.0293 to 1.0313 (extrapolated to x1)
+   eta = 0.25, scale 2.0, powers 5.5-22 mW : rate equations 0.9996   density matrix (rv4_lu16.json) 1.0245 (recoil x4), 1.0402 to 1.0433 (extrapolated to x1)
+   rate equations: factor from 0.9995 to 0.9998

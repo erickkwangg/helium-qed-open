@@ -123,6 +123,7 @@ def main():
             ("this review, middle", bk["mid"], 0.0),
             ("this review, high end", bk["high"], 0.0),
             ("no collisions (radiative only)", 1e3 * bj["b_no_collisions_over_delta"] * delta / 1e3, 0.0),
+            ("all loss in the lower level", 1e3 * bj["strong_grid"]["1.00,0.00"]["b0"] * delta / 1e3, 0.0),
             ("this review, middle +- u", bk["mid"], bk["u"])]
     for name, b, ub in rows:
         r = table_row(inp, b / 1e3, ub / 1e3)
@@ -204,13 +205,35 @@ def main():
                              "LU16_2sigma_from_zero": b_2s}
 
     out("")
-    out("5. In words")
+    out("5. The same with other values of the anchor E_I(2 3S1) (reviews/RV3/rv3_anchors.json; RV3 REPORT section 4)")
+    out("   The anchor is common to the three routes, so it moves every x by the same amount and leaves chi^2 and the")
+    out("   interval untouched.  Sigma: anchor's own uncertainty and Y20's 0.023 included.")
+    anchors = json.loads((ROOT / "reviews" / "RV3" / "rv3_anchors.json").read_text())["anchors"]
+    EI0 = inp["C25_EI_2_3S1_exp"][0]
+    res["anchors"] = {}
+    out(f"   anchor                                           value - 1 152 842 742   | common x (b = {bk['mid']:.0f} +- {bk['u']:.0f})   | sigma from 0 / +0.100 / +0.118 | as published (b = 0): common x, sigma from 0 / +0.100 / +0.118")
+    for aname, a in anchors.items():
+        shift = float(a["anchor"]) - EI0
+        ua = float(a["u"])
+        cells = []
+        for row in (head, r0):
+            xm, um = row["x_common"] + shift, row["u_x_common"]
+            ut = math.sqrt(um**2 + ua**2 + U_Y20**2)
+            cells.append((xm, um, [(xm - xp) / ut for xp in X_LEAD.values()]))
+        res["anchors"][aname] = {"anchor": float(a["anchor"]), "u_anchor": ua, "x_common_corrected": cells[0][0], "u_x_fit": cells[0][1],
+                                 "sigma_corrected": cells[0][2], "x_common_published": cells[1][0], "sigma_published": cells[1][2]}
+        out(f"   {aname:48s} {float(a['anchor']) - 1152842742:.4f}({ua:.4f}) | {cells[0][0]:+.4f} ({cells[0][1]:.4f})          |"
+            f"  {cells[0][2][0]:+.1f} / {cells[0][2][1]:+.1f} / {cells[0][2][2]:+.1f}            | {cells[1][0]:+.4f}, {cells[1][2][0]:+.1f} / {cells[1][2][1]:+.1f} / {cells[1][2][2]:+.1f}")
+
+    out("")
+    out("6. In words")
     t = head["tension"]
     out(f"   With b = {bk['mid']:.0f} +- {bk['u']:.0f} kHz the interval conflict goes from {r0['interval_sigma_Y20']:+.1f} to {head['interval_sigma_Y20']:+.1f} sigma, the three measurements")
     out(f"   agree on one shift (chi^2 {r0['chi2']:.1f} -> {head['chi2']:.1f} for 2 dof), and that shift is x = {head['x_common']:+.3f} ({head['u_x_common']:.3f}):")
     out(f"   {t['published theory (x = 0)']['with_theory']:+.1f} sigma from published theory, {t['RV1 model (x = +0.100)']['with_theory']:+.1f} from +0.100, "
         f"{t['complete potential (x = +0.118)']['with_theory']:+.1f} from +0.118 (theory's 0.023 and the anchor's 0.006 included).")
-    out("   Before the correction LU16 was the one measurement against the lead; after it, LU16 is on the lead's side.")
+    out("   Before the correction LU16 was the one measurement against the lead; after it, LU16 no longer contradicts the lead.")
+    out("   The size of the common shift rests on HU18 (most of the weight) and on the anchor (section 5).")
 
     (HERE / "rv4_3d_table.json").write_text(json.dumps(res, indent=1) + "\n")
     (HERE / "rv4_3d_table_output.txt").write_text("\n".join(lines) + "\n")
