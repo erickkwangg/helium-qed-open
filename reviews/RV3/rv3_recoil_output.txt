@@ -22,6 +22,12 @@ RV3 item 2: photon recoil in LU16's one-photon saturation line (kHz unless said 
    limits: lower-level hole alone +144.3 kHz; a symmetric doublet 0.
    The pressure broadening of about 10 MHz at 200 mTorr in the precursor's cell corresponds to gamma_c of order 3e7 /s.
    The model says the sign is positive (the dip sits above nu0) and the size is a good fraction of delta, or more.
+   Check of the three-component formula by a direct numerical solution of the rate equations
+   (velocity grid of spacing delta, recoil kicks explicit, weak beams; vertex of the dip by a parabola):
+   gamma_c =  0.0e+00 /s (homogeneous width  12.9 MHz):  numerical  +209.7 kHz;  formula  +209.8 kHz
+   gamma_c =  3.0e+07 /s (homogeneous width  22.4 MHz):  numerical   +86.1 kHz;  formula   +85.9 kHz
+   gamma_c =  1.0e+08 /s (homogeneous width  44.7 MHz):  numerical   +36.2 kHz;  formula   +36.2 kHz
+   The formula is what the rate equations give.  What the rate equations leave out is listed in the report.
 
 4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b
                     b (kHz)    interval th-exp (MHz)      x(LU16) (MHz)      common x, 3 meas.  chi^2 (2 dof)

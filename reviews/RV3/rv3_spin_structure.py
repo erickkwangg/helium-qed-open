@@ -791,6 +791,7 @@ out(f"   {'sum':28s} {float(tot_iv):+14.3f}   (W19 and Y20 print 101 144.029)")
 out("   Section 6 shows a second calculation agreeing on every row except the nonradiative m alpha^6 part of E(6,0).")
 RES["interval_rows_W19"] = IVROWS
 
-(HERE / "rv3_spin_structure_output.txt").write_text("\n".join(out_lines) + "\n")
-(HERE / "rv3_spin_structure.json").write_text(json.dumps(
-    {"constants": {"MA4_MHz": float(MA4), "MA6_MHz": float(MA6), "a_e": float(A_E)}, "results": RES}, indent=1))
+if __name__ == "__main__":
+    (HERE / "rv3_spin_structure_output.txt").write_text("\n".join(out_lines) + "\n")
+    (HERE / "rv3_spin_structure.json").write_text(json.dumps(
+        {"constants": {"MA4_MHz": float(MA4), "MA6_MHz": float(MA6), "a_e": float(A_E)}, "results": RES}, indent=1))

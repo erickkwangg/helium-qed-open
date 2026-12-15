@@ -32,6 +32,7 @@ PASS  recoil what-if, model, gamma_c = 3e7     | model at the precursor's pressu
 PASS  recoil model, no collisions              1.45δ (210 kHz)
 PASS  recoil model, precursor's cell           0.6δ (86 kHz)
 PASS  recoil model, three times the rate       0.25δ (36 kHz)
+PASS  recoil model, numerical check            to 0.2 kHz
 PASS  table, C1 core g factor                  | C1 core g factor | 0.000 | −6.584 | 0.000 | +2.822 |
 PASS  table, C2 Dirac fine structure           | C2 Dirac fine structure | 0.000 | −0.322 | −0.107 | +0.214 |
 PASS  table, C3 Dirac magnetic integrals       | C3 Dirac magnetic integrals | −0.459 | +1.865 | −0.596 | −0.373 |
@@ -59,4 +60,4 @@ PASS  Morton residuals                         +4.6, +2.9, +4.6, −2.0 kHz
 PASS  interval row E(4,0)                      −1 110.434
 PASS  interval row E_MIX                       +24.967(5)
 PASS  interval small rows                      +0.375 together
-61 of 61 numbers of REPORT.md match the script outputs.
+62 of 62 numbers of REPORT.md match the script outputs.

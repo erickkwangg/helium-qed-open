@@ -273,11 +273,12 @@ for coef in (0.4, 0.927):
         out(f"      a coefficient of {coef} MHz/Torr at {p_} Torr is a shift of {coef * p_:.3f} MHz")
 out("   LU16's own coefficient and pressures are not known to this review (its text is not open).")
 
-(HERE / "rv3_anchors_output.txt").write_text("\n".join(lines) + "\n")
-(HERE / "rv3_anchors.json").write_text(json.dumps({
-    "interval": {"exp_LU16_route": str(iv_exp), "u": str(u_iv), "theory": str(IV[0]), "u_theory": str(IV[1]),
-                 "th_minus_exp": str(IV[0] - iv_exp), "exp_DO97_route": str(iv_exp_do), "u_DO97_route": str(u_iv_do),
-                 "th_minus_exp_DO97_route": str(IV[0] - iv_exp_do),
-                 "LU16_plus_H24_minus_DO97": str(same), "u_same": str(u_same)},
-    "anchors": ROWS, "sigmas": SIG, "fits": FITS, "asks": ASK, "odds_B_over_A": ODDS,
-    "extra_sources": {k: v[2] for k, v in X.items()}}, indent=1))
+if __name__ == "__main__":
+    (HERE / "rv3_anchors_output.txt").write_text("\n".join(lines) + "\n")
+    (HERE / "rv3_anchors.json").write_text(json.dumps({
+        "interval": {"exp_LU16_route": str(iv_exp), "u": str(u_iv), "theory": str(IV[0]), "u_theory": str(IV[1]),
+                     "th_minus_exp": str(IV[0] - iv_exp), "exp_DO97_route": str(iv_exp_do), "u_DO97_route": str(u_iv_do),
+                     "th_minus_exp_DO97_route": str(IV[0] - iv_exp_do),
+                     "LU16_plus_H24_minus_DO97": str(same), "u_same": str(u_same)},
+        "anchors": ROWS, "sigmas": SIG, "fits": FITS, "asks": ASK, "odds_B_over_A": ODDS,
+        "extra_sources": {k: v[2] for k, v in X.items()}}, indent=1))

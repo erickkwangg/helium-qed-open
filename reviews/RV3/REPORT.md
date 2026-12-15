@@ -205,7 +205,9 @@ backed independently: the Florence value differs from H24 by 5.7 kHz (note 5 abo
   rate-equation model (mine, crude: no coherences, no detection geometry) the centre of the
   dip sits **above** ν₀: by 1.45δ (210 kHz) without collisions, 0.6δ (86 kHz) at the
   collision rate that matches the precursor's 200 mTorr cell, 0.25δ (36 kHz) at three times
-  that rate. The bare limits are 0 (symmetric doublet) and +δ (lower-level hole alone).
+  that rate. The bare limits are 0 (symmetric doublet) and +δ (lower-level hole alone). A
+  direct numerical solution of the rate equations on a velocity grid, with the recoil kicks
+  put in explicitly, gives the same three centres to 0.2 kHz.
 - **What LU16 did about it: unknown.** The precursor paper does not contain the word
   "recoil", in the text or in its anticipated budget. LU16's 20 references (Crossref) contain
   no paper on recoil. Both are weak evidence. The group is experienced.
@@ -492,7 +494,8 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 | LU16's precursor | read in arXiv:1504.04968v1; searched for "recoil" and "pressure" |
 | post-selection mechanism | read in arXiv:2411.09958v1 |
 | CL21's correction; Chi 2026 and Drake 2025 values | read in the dissertation text and the arXiv LaTeX tables |
-| recoil frequency | two independent evaluations in `rv3_recoil.py`; the doublet model is mine |
+| recoil frequency | two independent evaluations in `rv3_recoil.py` |
+| recoil doublet, sign and size | my rate-equation model; closed formula against a numerical solution on a velocity grid (0.2 kHz) |
 | spin structure | `rv3_spin_structure.py`; ingredient checks in section 3.2 |
 | numbers in this report | `rv3_check_report.py` compares them with the script outputs |
 
@@ -500,8 +503,10 @@ The same comparison for n = 4, 5, 6 (model − Y20, kHz; ³D₁, ³D₂, ³D₃)
 
 - LU16's full text was not read. Everything about LU16's handling of pressure and recoil is
   inference.
-- The recoil-doublet model is a rate-equation sketch. A proper line-shape calculation for
-  intermodulated fluorescence was not attempted.
+- The recoil-doublet model is a rate-equation model, solved two ways. It leaves out optical
+  coherences, the random recoil of the spontaneous photon, radiation trapping and the
+  detection geometry. A full line-shape calculation for intermodulated fluorescence was not
+  attempted.
 - The interference correction for DO97 (arXiv:2103.14365v4) was not checked. A subagent
   noted that the paper calls DO97 a beam experiment, which it is not.
 - The short-range singlet part of the nonradiative mα⁶ term (18 kHz) and the whole mα⁷

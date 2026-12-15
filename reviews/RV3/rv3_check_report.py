@@ -103,6 +103,10 @@ add("recoil model, no collisions", f"1.45δ ({MC['0.0'][0]:.0f} kHz)")
 add("recoil model, precursor's cell", f"0.6δ ({MC['30000000.0'][0]:.0f} kHz)")
 add("recoil model, three times the rate", f"0.25δ ({MC['100000000.0'][0]:.0f} kHz)")
 
+NUMC = RC["numerical_centre_kHz_by_gamma_c"]
+worst = max(abs(NUMC[k] - MC[k][0]) for k in NUMC)
+add("recoil model, numerical check", "to 0.2 kHz" if worst <= 0.25 else f"<numerical check differs by {worst:.2f} kHz>")
+
 # ---- spin structure
 r3 = SP["3"]
 names = ["C1 core g factor", "C2 Dirac fine structure", "C3 Dirac magnetic integrals", "C4 second order"]
@@ -147,6 +151,7 @@ for label, text, ok in checks:
     lines.append(f"{'PASS' if ok else 'FAIL'}  {label:40s} {text}")
     bad += not ok
 lines.append(f"{len(checks) - bad} of {len(checks)} numbers of REPORT.md match the script outputs.")
-print("\n".join(lines))
-(HERE / "rv3_check_report_output.txt").write_text("\n".join(lines) + "\n")
-sys.exit(1 if bad else 0)
+if __name__ == "__main__":
+    print("\n".join(lines))
+    (HERE / "rv3_check_report_output.txt").write_text("\n".join(lines) + "\n")
+    sys.exit(1 if bad else 0)

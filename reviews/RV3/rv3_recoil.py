@@ -29,6 +29,7 @@ import math
 import pathlib
 from fractions import Fraction
 
+import numpy as np
 import sympy as sp
 from sympy.physics.wigner import wigner_6j
 
@@ -110,6 +111,68 @@ out(f"   limits: lower-level hole alone +{delta:.1f} kHz; a symmetric doublet 0.
 out("   The pressure broadening of about 10 MHz at 200 mTorr in the precursor's cell corresponds to gamma_c of order 3e7 /s.")
 out("   The model says the sign is positive (the dip sits above nu0) and the size is a good fraction of delta, or more.")
 
+# ---------------------------------------------------------------- 3b. numerical check of the formula
+def numeric_centre(gamma_c, half_range=80.0, rate=2.0e4):
+    """Centre of the intermodulated-fluorescence dip from a direct steady-state solution of the rate
+    equations on a velocity grid, with the recoil kicks put in explicitly (an estimate).
+
+    Unknowns: populations a(x), b(x) of the lower and upper level, x = k v in MHz on a grid of spacing delta.
+    Beam + (wave vector +k) couples a(x) <-> b(x + 2 delta) with rate S L(D - x - delta);
+    beam - couples a(x) <-> b(x - 2 delta) with rate S L(D + x - delta);  D = nu - nu0.
+    These are the energy-momentum conditions of one-photon absorption and stimulated emission.
+    b decays at 1/tau_b, a fraction beta of it into a at the same x (the random recoil of the
+    spontaneous photon is neglected); a decays at 1/tau_a and is fed at a constant rate.
+    The signal is the part of the fluorescence that needs both beams: F(S,S) - F(S,0) - F(0,S)."""
+    d = delta / 1e3                                    # MHz
+    ga, gb = 1 / TAU_A + gamma_c, 1 / TAU_B + gamma_c
+    gb_rad = 1 / TAU_B
+    w = (ga + gb) / (2 * math.pi) / 1e6                # homogeneous FWHM, MHz
+    n = 2 * int(half_range / d) + 1
+    x = (np.arange(n) - n // 2) * d
+
+    def lor(u):
+        return (w / 2) ** 2 / (u * u + (w / 2) ** 2)
+
+    def fluor(D, sp_, sm_):
+        A = np.zeros((2 * n, 2 * n))
+        rhs = np.zeros(2 * n)
+        rp = sp_ * lor(D - x - d)                      # beam +, acting on a(x_i) <-> b(x_{i+2})
+        rm = sm_ * lor(D + x - d)                      # beam -, acting on a(x_i) <-> b(x_{i-2})
+        ia = np.arange(n)
+        A[ia, ia] = -ga
+        A[ia, n + ia] += beta * gb_rad
+        A[n + ia, n + ia] = -gb
+        rhs[:n] = -1.0                                 # constant feeding of level a
+        for i in range(n):
+            if i + 2 < n:
+                A[i, i] -= rp[i]
+                A[i, n + i + 2] += rp[i]
+                A[n + i + 2, i] += rp[i]
+                A[n + i + 2, n + i + 2] -= rp[i]
+            if i - 2 >= 0:
+                A[i, i] -= rm[i]
+                A[i, n + i - 2] += rm[i]
+                A[n + i - 2, i] += rm[i]
+                A[n + i - 2, n + i - 2] -= rm[i]
+        sol = np.linalg.solve(A, rhs)
+        return gb_rad * sol[n:].sum() * d
+
+    scan = np.array([-0.45, -0.30, -0.15, 0.0, 0.15, 0.30, 0.45, 0.60, 0.75])
+    cross = np.array([fluor(D, rate, rate) - fluor(D, rate, 0.0) - fluor(D, 0.0, rate) for D in scan])
+    c2, c1, _ = np.polyfit(scan, cross, 2)
+    return -c1 / (2 * c2) * 1e3, w                      # kHz, MHz
+
+
+out("   Check of the three-component formula by a direct numerical solution of the rate equations")
+out("   (velocity grid of spacing delta, recoil kicks explicit, weak beams; vertex of the dip by a parabola):")
+NUM = {}
+for gc in (0.0, 3e7, 1e8):
+    cn, w_h = numeric_centre(gc)
+    NUM[str(gc)] = cn
+    out(f"   gamma_c = {gc:8.1e} /s (homogeneous width {w_h:5.1f} MHz):  numerical {cn:+7.1f} kHz;  formula {centre(gc):+7.1f} kHz")
+    assert abs(cn - centre(gc)) < 0.03 * abs(centre(gc)) + 2.0, (gc, cn, centre(gc))
+out("   The formula is what the rate equations give.  What the rate equations leave out is listed in the report.")
+
 # ---------------------------------------------------------------- 4. consequences
 out("")
 out("4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b")
@@ -142,8 +205,10 @@ out("   (x is the common shift of the 3D theory asked for by the data; published
 out("    the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)")
 out("   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.")
 
-(HERE / "rv3_recoil_output.txt").write_text("\n".join(lines) + "\n")
-(HERE / "rv3_recoil.json").write_text(json.dumps({
-    "delta_kHz": delta, "delta_scaled_from_H24_kHz": delta_a, "branching_3D1_to_2P0": str(branch[0]),
-    "tau_lower_ns": TAU_A * 1e9, "tau_upper_ns": TAU_B * 1e9, "model_centre_kHz_by_gamma_c": MODEL,
-    "what_if": CONS}, indent=1))
+if __name__ == "__main__":
+    (HERE / "rv3_recoil_output.txt").write_text("\n".join(lines) + "\n")
+    (HERE / "rv3_recoil.json").write_text(json.dumps({
+        "delta_kHz": delta, "delta_scaled_from_H24_kHz": delta_a, "branching_3D1_to_2P0": str(branch[0]),
+        "tau_lower_ns": TAU_A * 1e9, "tau_upper_ns": TAU_B * 1e9, "model_centre_kHz_by_gamma_c": MODEL,
+        "numerical_centre_kHz_by_gamma_c": NUM,
+        "what_if": CONS}, indent=1))
