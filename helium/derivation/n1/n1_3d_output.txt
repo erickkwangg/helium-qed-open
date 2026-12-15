@@ -1,0 +1,39 @@
+N1 part 5: the 3D levels (estimates; exploratory, D-007)
+================================================================================================
+A. Hydrogenic 3d (charge 1), Z = 2 core, in alpha^7 m; 6-point interpolation (4-point - 6-point in brackets)
+   class                          beyond alpha^6   alpha^7 term   remainder beyond a^7
+   complete potential (AFS)          -0.86602157      1.0726236     -1.9386451 [-2.1e-6]
+   RV1's mechanism T                 -0.73625499      1.0814265     -1.8176815 [-2.0e-6]
+   Coulomb-transverse CT             -0.12976658  -0.0088029269    -0.12096366 [-1.2e-7]
+   check: the total reproduces part 4 (n1_averages.json) to 1e-6; T + CT = total.
+   RV2 REPORT 2.3 (model = RV1's mechanism): beyond alpha^6 -0.7363, remainder -1.8177; complete -0.8661, -1.9387.
+   In MHz (1 alpha^7 m = 0.1361544 MHz): beyond alpha^6 -0.117913; alpha^7 term 0.146042; remainder -0.263955
+   CT share of 'beyond alpha^6': 14.98 % (-17.67 kHz); of the remainder: 6.24 %
+
+B. Real 3D states: the change of the 3d radial function, sized with model orbitals (finite differences)
+   M0 -1/r (reference)           E = -0.0555555658  quantum defect +0.000000  beyond a^6 -0.866022  remainder -1.938646
+   M1 Hartree field of He+ 1s    E = -0.0555589818  quantum defect +0.000093  beyond a^6 -0.866307  remainder -1.938859
+   M2 M1 + core polarisation     E = -0.0556350905  quantum defect +0.002145  beyond a^6 -0.870149  remainder -1.942152
+   M3 M1 + 2 x polarisation      E = -0.0557128060  quantum defect +0.004237  beyond a^6 -0.874115  remainder -1.945534
+   M0 against the exact hydrogenic values of A: E + 1/18 = -1.03e-08; beyond a^6 -4.76e-07; remainder -4.84e-07 (finite-difference error; cancels in the differences below)
+   Corrections to the hydrogenic 3d value (model minus M0), in alpha^7 m:
+     M1: delta = +0.000092; beyond alpha^6 -0.000285 (+0.033 %); remainder -0.000213; per unit delta -3.087
+     M2: delta = +0.002145; beyond alpha^6 -0.004127 (+0.477 %); remainder -0.003506; per unit delta -1.924
+     M3: delta = +0.004236; beyond alpha^6 -0.008093 (+0.935 %); remainder -0.006888; per unit delta -1.910
+   Slope d(beyond alpha^6)/d(delta) = -1.910 alpha^7 m (from M3).  For |delta| = 0.003 (RV2 2.7's value for 3D, not re-checked): 0.00573 alpha^7 m = 0.780 kHz.
+   Singlet vs triplet: exchange drops out of the delta^3(r1) weight exactly (phi_3d(0) = 0), so the two levels
+   differ only by their quantum defects; a difference of 0.003 would change the shift by 0.780 kHz.  So 3^1D_2 and 3^3D_1 get the same shift to < 1 kHz.
+
+C. Comparison with the 3D data (inputs: RV2 REPORT 1.6 and 1.7, as printed there; MHz; th - exp for E_I(3D))
+   N1's shift added to E_I(3D): +0.11791 MHz; uncertainty used here 0.0067 MHz (the 0.003-quantum-defect term plus 5% for the assumptions of RV2 2.7: a judgment, not computed)
+   route                                             published   + N1 shift          tension
+   3^3D_1, route A (Dorrer 1997)                   -0.015 (-0.25s)  0.1029 (1.68s)
+   3^3D_1, route B (Luo 2016, 2024 2S-2P value)     0.047 ( 1.3s)  0.1649 (4.39s)
+   3^3D_1, A and B combined (corr. 0.25)            0.035 ( 1.0s)  0.1529 (4.29s)
+   3^1D_2, C25 - RE18 - HU18                      -0.0955 (-4.0s) 0.02241 (0.907s)
+   3^1D_2, CL21 - HU18                             -0.027 (-0.69s) 0.09091 ( 2.3s)
+   3^1D_2, D26 - HU18                              -0.068 (-2.2s) 0.04991 (1.57s)
+   3^1D_2 - 3^3D_1 interval: th - exp = +0.142(39) MHz (RV2 1.7), 3.7 sigma, with or without the shift: the
+   shift is the same for both levels to < 1 kHz (B), so the interval cannot test it and is unchanged by it.
+
+runtime 62 s

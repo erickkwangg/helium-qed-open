@@ -1,0 +1,44 @@
+N1 part 6: the n = 2 remainders and the region r2 < 4 a.u. (estimates; exploratory, D-007)
+====================================================================================================
+A. Correlated wave functions (states.py): remainder beyond alpha^7 by region of r2, in alpha^7 m
+   2^3S, Omega = 8 (N = 235; 10 s): total -3.6464878; Q3 = 4.648726385
+   2^3S, Omega = 10 (N = 411; 22 s): total -3.6464865; Q3 = 4.648724359
+     Omega 10 - 8: 1.3e-6.  By region (Omega = 10):
+     0-1: -0.02391  1-2: -0.3814  2-3: -0.8721  3-4: -0.9205  4-5: -0.6705  5-6: -0.3971  6-8: -0.3052  8-10: -0.06297  10-15: -0.0127  15-30: -0.000101  30-80: -1.238e-11  80-200: -9.957e-38  >200: -3.877e-112
+     cumulative share from r2 < 1, 2, 3, 4, 5, 6, 8, 10 a.u.: 0.7 %, 11.1 %, 35.0 %, 60.3 %, 78.7 %, 89.6 %, 97.9 %, 99.6 %
+   2^3P, Omega = 8 (N = 330; 26 s): total -3.4025557; Q3 = 4.349779111
+   2^3P, Omega = 10 (N = 572; 72 s): total -3.40255; Q3 = 4.349768079
+     Omega 10 - 8: 5.6e-6.  By region (Omega = 10):
+     0-1: -0.05867  1-2: -0.4164  2-3: -0.7186  3-4: -0.7344  4-5: -0.5782  5-6: -0.3891  6-8: -0.3682  8-10: -0.106  10-15: -0.03224  15-30: -0.0006098  30-80: -9.282e-10  80-200: -2.648e-26  >200: -5.171e-78
+     cumulative share from r2 < 1, 2, 3, 4, 5, 6, 8, 10 a.u.: 1.7 %, 14.0 %, 35.1 %, 56.7 %, 73.7 %, 85.1 %, 95.9 %, 99.0 %
+
+B. The same remainder with simpler weights in the delta^3(r1) form (alpha^7 m; Q3 = <4 pi delta^3(r1)/r2>)
+   2^3S:
+     finite-difference check: hydrogenic -3.033964 against exact -3.033964 (error +1.0e-07); E = -0.12499988
+     overlap S = <1s|outer> = -0.11387
+     weight                                            E_outer  remainder       Q3     r2<2      2-4       >4
+     H   hydrogenic outer orbital, direct only       -0.125000    -3.0340   4.0000  -0.5097  -0.4577  -2.0666
+     HD  Hartree outer orbital, direct only          -0.153061    -3.4084   4.7932  -0.4706  -1.1855  -1.7522
+     HX  Hartree, antisymmetrised (exchange)         -0.153061    -3.1808   3.7775  -0.1239  -1.2790  -1.7779
+     real correlated wave function (A)                       -    -3.6465   4.6487  -0.4053  -1.7925  -1.4486
+   2^3P:
+     finite-difference check: hydrogenic -3.248144 against exact -3.248143 (error -8.3e-07); E = -0.12500004
+     overlap S = <1s|outer> = 0.00000 (P state: B(0) = 0, so HX = HD exactly)
+     weight                                            E_outer  remainder       Q3     r2<2      2-4       >4
+     H   hydrogenic outer orbital, direct only       -0.125000    -3.2481   4.0000  -0.3244  -1.2745  -1.6492
+     HD  Hartree outer orbital, direct only          -0.126146    -3.2836   4.0758  -0.3562  -1.3048  -1.6227
+     HX  Hartree, antisymmetrised (exchange)         -0.126146    -3.2836   4.0758  -0.3562  -1.3048  -1.6227
+     real correlated wave function (A)                       -    -3.4026   4.3498  -0.4751  -1.4530  -1.4744
+
+Spread over the four weights: 2^3S -3.646 to -3.034 (0.613); 2^3P -3.403 to -3.248 (0.154) alpha^7 m.
+
+C. How much of the remainder at n = 2 distances the leading half-power term gives (T - Phi7 against a_c sqrt(s);
+   a_c sqrt(s) comes only from core excitations far above the atomic scale, the e^(-7/2) tail of the 1s spectrum)
+   r2 =  0.5 a.u. (s = 0.01459): T - Phi7 =   -2.7436, a_c sqrt(s) =  -3.49238, ratio 0.786
+   r2 =    1 a.u. (s = 0.02919): T - Phi7 =   -3.6501, a_c sqrt(s) =  -4.93897, ratio 0.739
+   r2 =    2 a.u. (s = 0.05838): T - Phi7 =  -4.79598, a_c sqrt(s) =  -6.98476, ratio 0.687
+   r2 =    3 a.u. (s = 0.08757): T - Phi7 =  -5.59062, a_c sqrt(s) =  -8.55455, ratio 0.654
+   r2 =    4 a.u. (s =  0.1168): T - Phi7 =  -6.21394, a_c sqrt(s) =  -9.87794, ratio 0.629
+   r2 =    6 a.u. (s =  0.1751): T - Phi7 =  -7.17954, a_c sqrt(s) =   -12.098, ratio 0.593
+   r2 =   10 a.u. (s =  0.2919): T - Phi7 =  -8.54432, a_c sqrt(s) =  -15.6184, ratio 0.547
+runtime 160 s
