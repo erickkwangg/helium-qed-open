@@ -1,0 +1,74 @@
+A1. Coupling convention and prefactor
+  A_zz = Q/3; chi(0) = alpha_2(0) * 1/6
+  static: sum S_L^2 = 6/R**6; E = -(1/2) chi(0) sum S^2 = -alpha_2/(2*R**6)  (Dalgarno: -alpha_2/(2 R^6))
+  CP prefactor: (1/(2 pi)) * chi/alpha_2 = 1/(12*pi) = 1/(12 pi); two-atom check: 90 * 1/(12*pi) = 15/(2*pi) (the dipole-quadrupole dispersion coefficient 15/(2 pi))
+A2. 1s quadrupole moments M(k) = sum_n g_n w_n^k from commutators on the 1s function (Z symbolic)
+  (H-E0) Q psi = N P_2 * (2*Z*r*exp(-Z*r));  (H-E0)^2 Q psi = N P_2 * (2*Z*(Z*r + 2)*exp(-Z*r)/r)
+  Dalgarno-Lewis function: F = N P_2 (r**2*(2*Z*r + 3)*exp(-Z*r)/(6*Z**2))
+  M(-2) = 15/Z**6
+  M(-1) = 9/Z**4
+  M(+0) = 6/Z**2
+  M(+1) = 24/5
+  M(+2) = 28*Z**2/5
+  M(+3) = 104*Z**4/5
+  alpha_2(0) = M(-2) = 15/Z^6 (H: 15, the known value)
+A3. Discrete 1s -> nd strengths: closed form against direct integration
+  g_n (Z = 1) = 4096 n^7 (n^2 - 4)(n - 1)^(2n-6) / (5 (n + 1)^(2n+6)): exact for n = 3..10; g_3 = 2187/4096
+  continuum (Z = 1): dg/dw = (4096/5)(1 + 4k^2) e^(-4 arctan(k)/k) / ((1 - e^(-2 pi/k)) (1 + k^2)^6), w = (1+k^2)/2
+A4. Per-excitation function J_Q(x) by Mellin transform
+  B(-1) = -273/4 (int b_Q u^-2 du, as n6c_quadrupole_kernel.py); B(-3) = 45/4; B(-5) = -23/10; B(1) = 1593/8
+  B(-1.5) quadrature -62.8174753745905614, closed form -62.8174753745904582
+  B(-0.5) quadrature -142.925545297868692, closed form -142.925545297868723
+  b_Q Taylor coefficients u^2..u^8: [-18, 0, 3, 0, -1, 18/35, 0]
+  small x: J_Q = (-9*pi) x^2 + (45/4) x^3 + (-3*pi/2) x^4 + (23/10) x^5 + (-pi/2) x^6 + O(x^7 ln x)
+  large x: J_Q = B(-1) x + 45 pi - B(1)/x + B(3)/x^3 - ... (asymptotic; residues at s = -1, 0, 1, 3, ...)
+A5. Folded pieces (hartree), with M(k) from A2:  dE_Q = -(c_n/(12 pi)) alpha^n M(n-3) / R^(8-n)
+  alpha^4 m: 27*alpha**2/(4*R**6*Z**4)
+  alpha^5 m: -45*alpha**3/(8*pi*R**5*Z**2)
+  alpha^6 m: 3*alpha**4/(5*R**4)
+  alpha^7 m: -161*Z**2*alpha**5/(150*pi*R**3)
+  alpha^8 m: 13*Z**4*alpha**6/(15*R**2)
+  first term of the remainder beyond alpha^7: (13/15) Z^4 alpha^6 / R^2 hartree (exact)
+  far zone: -alpha_2/(2R^6) + 1365*alpha/(16*pi*R**7*Z**6) - (15/4) M(-3)/R^8 + (B(1)/(12 pi)) M(-4)/(alpha R^9) + ...; i.e. (91/(16 pi)) alpha alpha_q / R^7 with alpha_q = 15/Z^6
+B1. J_Q numerically: series, direct quadrature and far zone
+  x = 0.05: series -0.069308341220705894087, quadrature -0.069308341220705894087, rel diff 2.8e-60
+  x = 0.3: series -2.2743853639567587752, quadrature -2.2743853639567587752, rel diff 0.0
+  x = 1: series -20.266986022934754199, quadrature -20.266986022934754199, rel diff 9.33e-61
+  x = 3: series -116.09502889979635407, quadrature -116.09502889979635407, rel diff 2.34e-58
+  x = 8: series -428.3244344613225283, quadrature -428.3244344613225283, rel diff 3.72e-53
+  x = 30: far zone -1912.7396080999364105, quadrature -1912.7396080999364105, rel diff 6.7e-22
+  x = 60: far zone -3956.943769163883174, quadrature -3956.943769163883174, rel diff 5.63e-44
+  x = 120: far zone -8050.2872905847513507, quadrature -8050.2872905847513507, rel diff 1.56e-61
+  F(x) = J_rem/x^6 -> -pi/2 = -1.570796326795: F(1e-4) = -1.5702579714866; F(1) = -0.83026316024193; F(12) = -0.16432098635134; F(12.01) = -0.16420322196519; F(100) = -0.022539735044242
+  float64 F against 60-digit values at 89 points, x = 2e-6 .. 5e3: max error 2.8e-16
+B2. The checker's 1s quadrupole spectrum (Z = 2)
+  discrete n = 3..80: sum g = 0.285089099412912; tail n > 80: 2.894e-04; continuum nodes 1201
+  M(-4) = 0.0488077799475   (no closed form used)
+  M(-3) = 0.1044921874994   (no closed form used)
+  M(-2) = 0.2343749999993   exact 0.2343750000000   rel diff -3.2e-12
+  M(-1) = 0.5624999999991   exact 0.5625000000000   rel diff -1.6e-12
+  M(+0) = 1.4999999999987   exact 1.5000000000000   rel diff -8.3e-13
+  M(+1) = 4.7999999999975   exact 4.8000000000000   rel diff -5.3e-13
+  M(+2) = 22.3999999999924   exact 22.4000000000000   rel diff -3.4e-13
+  M(+3) = 332.7999999999716   exact 332.8000000000000   rel diff -8.5e-14
+B3. The quadrupole term against its limits (Z = 2), by direct quadrature over xi with the spectrum
+  R = 2000: dE_Q = 2.2728206120e-26; far zone (3 terms) 2.2728481484e-26; ratio 0.9999878846
+  R = 20000: dE_Q = 2.4037754109e-33; far zone (3 terms) 2.4037754138e-33; ratio 0.9999999988
+  R = 0.05: dE_Q = 1.437230224279e+03; alpha^4..alpha^8 terms 1.437230224281e+03; ratio 1.00000000
+  R = 0.2: dE_Q = 3.504795982164e-01; alpha^4..alpha^8 terms 3.504795982278e-01; ratio 1.00000000
+B4. Remainder beyond alpha^7, folded (alpha^7 m)
+  T_Q(R) on 1106 x 1280 nodes: 0.3 s
+  R = 0.100: T_Q = 8.436543e+00, first term 1.002854e+01, ratio 0.8413
+  R = 0.498: T_Q = 2.905239e-01, first term 4.087856e-01, ratio 0.7107
+  R = 1.002: T_Q = 6.397818e-02, first term 1.008053e-01, ratio 0.6347
+  R = 2.018: T_Q = 1.363357e-02, first term 2.485828e-02, ratio 0.5485
+  R = 3.982: T_Q = 2.921162e-03, first term 6.380145e-03, ratio 0.4579
+  R = 9.993: T_Q = 3.371615e-04, first term 1.013278e-03, ratio 0.3327
+  frozen 1s(Z=2) core x hydrogenic 2s: E_Q,rem = +0.0182596; first term alone +0.0252975
+  frozen 1s(Z=2) core x hydrogenic 2p: E_Q,rem = +0.0043599; first term alone +0.0084325
+  2^3S Omega = 8: E_Q,rem = +0.0052717 alpha^7 m; first term alone +0.0102134; from w < 10 Z^2 hartree +0.0039386; step doubled: spectral +1.4e-17, radial -1.7e-18
+  2^3S Omega = 10: E_Q,rem = +0.0052717 alpha^7 m; first term alone +0.0102134; from w < 10 Z^2 hartree +0.0039386; step doubled: spectral +1.5e-17, radial +8.7e-19
+  2^3S: E_Q,rem = +0.0052717 (u = twice the Omega 8 -> 10 change plus the step-doubling change: 9.4e-09)
+  2^3P Omega = 8: E_Q,rem = +0.0055247 alpha^7 m; first term alone +0.0103389; from w < 10 Z^2 hartree +0.0040592; step doubled: spectral +1.6e-17, radial +0.0e+00
+  2^3P Omega = 10: E_Q,rem = +0.0055246 alpha^7 m; first term alone +0.0103388; from w < 10 Z^2 hartree +0.0040591; step doubled: spectral +1.5e-17, radial +8.7e-19
+  2^3P: E_Q,rem = +0.0055246 (u = twice the Omega 8 -> 10 change plus the step-doubling change: 1.6e-07)
