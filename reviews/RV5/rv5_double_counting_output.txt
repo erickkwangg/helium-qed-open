@@ -1,0 +1,22 @@
+A. The static-outer-electron rules on an explicit core (3D oscillator, exact diagonalization; estimates)
+  [ok] <p_1^i p_2^j> = d^2 (delta^ij - 3 R^i R^j/R^2)/R^3: largest relative difference 2.1e-09
+  [ok] <p_2^i (E-H-k)^-1 p_1^j> = -(d^2/(w+k)) (delta^ij - 3 R^i R^j/R^2)/R^3: largest relative difference 2.1e-09
+    (the differences are of the size of the second-order terms in V_C at this distance, R = 28.0 a.u.)
+B. Published operators in the model limit against the expansion of g (exact, SymPy)
+  [ok] alpha^4: <H4 orbit-orbit> in the polarized state = alpha^2 f/(2 w R^4): alpha**2*f/(2*R**4*w)
+  [ok] alpha^5: -(7/(6 pi)) <1/r^3> = -(7/(6 pi)) alpha^3 (Sum f)/R^3
+  [ok] alpha^6, class T: <(1/2)(eA)^2> = (3/8) alpha^4 f w / R^2 (3/4 of the alpha^6 term): 3*alpha**4*f*w/(8*R**2)
+  [ok] angular integral Int dOmega (delta-kk)^{ij}(delta-3RR)^{ij} (k.R)^2/(kR)^2 = 16 pi/15: 16*pi/15
+    E_L2 cross, finite part: 4*f*w**2*log(w)/(3*pi*R)    E_L3 cross, finite part: 2*f*w**2*log(w)/(15*pi*R)
+  [ok] E_L2 cross (finite part) = (4/(3 pi R)) f w^2 ln w   [class T: 20/15]
+  [ok] E_L3 cross (finite part) = (2/(15 pi R)) f w^2 ln w  [class CT: 2/15]
+  [ok] PYP21's final three-body terms = PYP20's operator with ln(2 lambda) -> ln 2 (lambda dropped): 0
+  [ok] alpha^7: published three-body term + E_L2 cross + E_L3 cross = (22/(15 pi R)) f w^2 [ln(2 alpha R w) + gamma - 193/165]
+    if instead: E_L finite part dropping ln(2 Lambda) instead of ln Lambda: the alpha^7 term changes by (22/(15 pi R)) f w^2 x (-log(2)) -> mismatch
+    if instead: ln(2 lambda) -> 0 in the exchange formula: the alpha^7 term changes by (22/(15 pi R)) f w^2 x (-log(2)) -> mismatch
+C. The contact sum rule for a 1s core, and the size of each alpha^7 piece (numbers are estimates)
+  [ok] Sum f w^2 = (4 pi Z/3)|psi(0)|^2 = 4 Z^4/3 for a 1s core
+    2^3S: three-body exchange term -10.558519, model low-energy partner 10.640946, sum 0.0824271 alpha^7 m
+    2^3P: three-body exchange term -9.9349741, model low-energy partner 9.9566302, sum 0.021656 alpha^7 m
+  [ok] 2^3S: the two alpha^7 pieces cancel to 1% (-10.56 + 10.64 = +0.08)
+failed checks: 0

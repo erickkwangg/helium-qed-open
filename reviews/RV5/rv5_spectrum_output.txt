@@ -1,0 +1,10 @@
+interpolation of the grid against direct evaluation at 5 off-grid points: largest relative error 3.35e-10
+my Rem (per-excitation closed form, own spectrum) against N1's stored grid (imaginary-frequency quadrature), 9 points: largest relative difference 8.43e-12
+2^3S Omega=8: Q1, Q3, Q52 = 16.5920747, 4.64872639, 8.12598402 (Table 4: 16.592071, 4.648724, 8.125982)
+    remainder beyond alpha^7 = -3.6464878 alpha^7 m  (r2 < 2: -0.4054, 2-4: -1.793, > 4: -1.449); half-power term alone -5.71681 (ratio 0.6379); model alpha^7 term 0.082426; beyond alpha^6 -3.564062
+2^3S Omega=10: Q1, Q3, Q52 = 16.5920712, 4.64872436, 8.12598156 (Table 4: 16.592071, 4.648724, 8.125982)
+    remainder beyond alpha^7 = -3.6464865 alpha^7 m  (r2 < 2: -0.4053, 2-4: -1.793, > 4: -1.449); half-power term alone -5.71681 (ratio 0.6379); model alpha^7 term 0.082426; beyond alpha^6 -3.56406
+2^3P Omega=8: Q1, Q3, Q52 = 15.8193342, 4.34977911, 7.51429797 (Table 4: 15.819309, 4.349766, 7.514290)
+    remainder beyond alpha^7 = -3.4025556 alpha^7 m  (r2 < 2: -0.4751, 2-4: -1.453, > 4: -1.474); half-power term alone -5.35171 (ratio 0.6358); model alpha^7 term 0.021647; beyond alpha^6 -3.380909
+2^3P Omega=10: Q1, Q3, Q52 = 15.8193143, 4.34976808, 7.51429271 (Table 4: 15.819309, 4.349766, 7.514290)
+    remainder beyond alpha^7 = -3.40255 alpha^7 m  (r2 < 2: -0.4751, 2-4: -1.453, > 4: -1.474); half-power term alone -5.3517 (ratio 0.6358); model alpha^7 term 0.021655; beyond alpha^6 -3.380895

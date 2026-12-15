@@ -1,0 +1,41 @@
+A. From the printed integral to the Casimir-Polder form (exact algebra)
+  [ok] I(y) = Im[e^{2iy} q(y)]
+  [ok] e^{2iy} y^4 q(y) = 3/y^2 + 1 + O(y): 1 + 3/y**2
+  [ok] [e^{2iy} y^4 q - 3/y^2] at y = it equals -b(t)/t^2
+  [ok] Im[i * (-1)/(x + it)] = -x/(x^2+t^2)
+  b(u) = -92*u**7/105 + 4*u**6/3 - 22*u**5/15 + u**4 - u**2 + ...
+  [ok] b(u) = -u^2 + u^4 - (4/3)u^5... has no u^0, u^1, u^3 term
+B. Expansion of g(x) (exact, Mellin-Barnes residues)
+  g(x) = pi/(2x^3) - 7/(6x^2) + pi/(2x) + (22/15)[ln 2x + gamma - 193/165] + rho(x)
+  rho(x) = x**2*(-92*log(x)/105 - 92*log(2)/105 - 92*EulerGamma/105 + 17662/11025) - 2*pi*x/3 + ...
+  [ok] alpha^4..alpha^7 terms: pi/2, -7/6, pi/2, (22/15)[ln 2x + gamma - 193/165]: rho'(0) = -2*pi/3
+  [ok] x^2 term of rho: -(92/105)(ln 2x + gamma) + 17662/11025: -92*log(x)/105 - 92*log(2)/105 - 92*EulerGamma/105 + 17662/11025
+  [ok] large x: g -> (11/4)/x^4 - (3 pi/2)/x^5 + (23/4)/x^6: 11/(4*x**4) - 3*pi/(2*x**5) + 23/(4*x**6)
+C. Diagram classes from the dipole field tensor (exact)
+  [ok] R^6 [Tr G^2 - Tr G_L^2] = 2 [e^{-2u} P(u) - 3]
+  [ok] R^6 Tr G_T^2 = 2 e^{-2u} P - 4 e^{-u}(u^2+3u+3) + 6  (classes T + SS)
+  [ok] R^6 2 Tr G_T G_L = 4 e^{-u}(u^2+3u+3) - 12            (class CT)
+  g_TT(x) = -31*pi*x/48 + 4*log(x)/3 - 68/45 + 4*EulerGamma/3 + 22*log(2)/15 + 3*pi/(8*x) - 1/(2*x**2) + O(x^2)
+  g_CT(x) = -pi*x/48 + 2*log(x)/15 - 46/225 + 2*EulerGamma/15 + pi/(8*x) - 2/(3*x**2) + pi/(2*x**3) + O(x^2)
+  [ok] alpha^7 logarithm: 20/15 from T (+SS), 2/15 from CT (80/88 and 8/88 of 22/15): {'TT': 4/3, 'CT': 2/15}
+  [ok] alpha^6 term pi/(2x): 3/4 from T, 1/4 from CT
+  [ok] alpha^4 term pi/(2x^3): all from CT; alpha^5 term -7/6: -1/2 (T+SS) and -2/3 (CT)
+  [ok] alpha^7 constants by class: (4/3)[(11/10)ln2 + gamma - 17/15] and (2/15)[gamma - 23/15]
+  [ok] first term beyond alpha^7, -(2 pi/3) x: 31/32 from T, 1/32 from CT
+D/E. Closed form, quadrature, series and the printed oscillatory integral (estimates)
+  [ok] closed form of B(x) against quadrature of its definition (5 values of x): largest relative difference 7.89e-38
+  [ok] small-x series (7 residues) against the closed form at x = 0.01, 0.05: 6.53e-15, 3.76e-10
+  [ok] Mellin moments of the printed I: M(4), M(3), M(2), M(5) = pi/2, 7/6, pi/2, 11/4: pi/2, 7/6, pi/2, 11/4
+  [ok] the printed oscillatory integral against the rotated closed form (x = 0.2, 1.5): largest relative difference 2.64e-24
+  x, g(x), rho(x), rho/(-(2 pi/3) x):
+     0.01        1559280.11266372     -0.0204908708921653  0.97836702
+      0.1        1466.42440388587       -0.18373799170206  0.87728429
+      0.3        48.3585240535756      -0.473958977365316  0.75432914
+        1       0.966771243170456       -1.15579802820728  0.55185291
+        3      0.0210607163553609       -2.19002737918096  0.34855368
+       10    0.000233478468998849       -3.67151837138317  0.17530209
+      100      2.7034509491056e-8       -6.91748573093358  0.033028561
+F. The half-power coefficient from the photoabsorption tail (estimate, with the exact value)
+  Int_0^oo x^(-3/2) rho(x) dx = -10.2206539943;  a_c = -28.9083749902;  -848 sqrt(2) pi^(3/2)/231 = -28.9083749653
+  [ok] a_c from the tail equals -848 sqrt(2) pi^(3/2)/231: 8.63e-10
+done in 20 s; failed checks: 0
