@@ -20,7 +20,7 @@ The VP group should extrapolate simply; its polynomial intercepts are 0.054–0.
 | **T_VP** | **+0.057 432** (u 7 × 10⁻⁷) | E_VP of PYP21 at Z⁵ with H2's inputs |
 | c₇₁ of E_exch | −0.070 889 42 | equals the value RV1 assumed (H2 run 1) |
 | **T_N, E_exch part** | **+0.221 706** (u 3 × 10⁻¹²) | E_exch of PYP21 at Z⁵ (ln Z dropped; see section 2) |
-| T_N, E_L cross part | **partly computed (runs 2, 4 and 5)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4, the e–e Breit piece of E_L1 in section 6, E_L3's cross part in section 7 |
+| T_N, E_L cross part | **partly computed (runs 2, 4, 5 and 6)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4, the e–e Breit piece of E_L1 in section 6, E_L3's cross part in section 7, the one-body-current piece of E_L2 in section 8; E_L1's one-body piece is still missing |
 | T_SE, E_SE formula part | +0.229 330 (u 6 × 10⁻⁶) | E_SE of PYP21 at Z⁵ |
 | T_L (all of E_L at Z⁵) | +2.269 55 | implied by the published total, not computed |
 
@@ -353,6 +353,8 @@ Runs 2 and 4 used the pseudo-state sum rules directly. That worked there because
 
 ### 7.6 Next run, in order
 
+> Run 6 did item 1 (section 8). Section 8.6 has the current plan.
+
 1. **E_L2's one-body current at first order:** −2⟨p₁p₁²Gp₂⟩ + (1↔2) at Z⁵.
    - The source p p²|s⟩ is not square-integrable at r = 0. Rewrite p² = 2(h + Z/r) (section 6.5), or evaluate at fixed k as in this run.
    - Its F-type check is the a ≠ b part of the k⁰ moment.
@@ -361,7 +363,85 @@ Runs 2 and 4 used the pseudo-state sum rules directly. That worked there because
 3. **Then T_N with u,** and the comparison with 0.50–0.54 and 0.31–0.33. 2³P is still open.
 4. Optional: prove ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486 (an identity seen numerically here).
 
-## 8. Files
+## 8. Run 6: E_L2's one-body-current cross term at first order
+
+> Run 6: 2026-12-15, GitHub Actions, Claude Opus 5.5 (claude-opus-5-5, max effort). The target D is exact SymPy; the value is an **estimate** (pseudo-state sums).
+
+### 8.1 What was computed ([n2_l2a_cross.py](n2_l2a_cross.py) → [output](n2_l2a_cross_output.txt))
+
+Item 1 of section 7.6: the cross term of E_L2's one-body current at first order in 1/Z, for 2³S.
+- **Definition.** RBL22 eq:13 and eq:10, re-read this run from the arXiv source (`bethelog_helike3.tex`, same SHA-256 as in section 3): P_L2 = 2⟨δj G P⟩ with δjⁱ = −½ Σ_a p_aⁱp_a² − ½ Σ_{a≠b} O_abⁱʲ p_bʲ.
+  - The one-body current of electron a paired with p_b, a ≠ b, is cross (vertex label, section 4.1).
+  - By exchange symmetry, k P_1b,cross = −2k⟨p₁ⁱp₁² G p₂ⁱ⟩ in total.
+  - Section 7.6 wrote "−2⟨p₁p₁²Gp₂⟩ + (1↔2)"; read literally, that counts the exchange partner twice. Only that plan's wording was wrong; the code uses the expression above.
+- **First order.** The same three parts as run 5's M term: one 1/r₁₂ between the resolvents (vertex), or in the bra or the ket wave function (pwf_L, pwf_R).
+  - X = p p² on electron 1, Y = p on electron 2; dipole part of 1/r₁₂; angular factor 1/3.
+  - k P carries one power of k, and there is no G or F term (RBL22: G₂ = F₂ = 0).
+  - The E₁ shift multiplies ⟨X₁G₀²Y₂⟩ = 0.
+- **The singular source.** p p²|s⟩ = −i φ′ x̂ Y₀₀ with φ = p²R. For hydrogenic orbitals φ′ = 2(ε + 1/r)R′ − 2R/r², which goes as 1/r² at the nucleus.
+  - It is not square-integrable. But it pairs finitely with every p-channel basis function (e^(−ζr) does not vanish at r = 0), and the resolvent maps it into L².
+  - The weights x_n = ⟨χ_n|p p²|s⟩ were computed two ways. One is the direct overlap with the singular source. The other is the Galerkin identity ⟨χ_n|p²|R′⟩ = 2(e_n⟨χ_n|R′⟩ + ⟨χ_n|R′/r⟩), exact because R′ is in the span.
+- **The degenerate 2s–2p pole.** The 2p pseudo-state has Δ = 0 relative to 2s.
+  - Its velocity-form weight ⟨2p|p|2s⟩ vanishes, because p = i[h, r] and the two states are degenerate. So the doubly degenerate vertex term (which would diverge at k → 0) and the zero-pole pwf_L terms vanish. The code checks this (10⁻⁵¹).
+  - Terms with one zero pole are finite and kept.
+
+### 8.2 The constants A and D
+
+- **A** = −2⟨δj P⟩_cross = 2⟨p₁ⁱp₁²p₂ⁱ⟩ at first order. It comes from the pwf sums: **+0.016 463 654 891**, the same to 10⁻¹⁵ in every basis.
+- **D** = 2⟨δj (H − E) P⟩_cross = −2⟨p₁ⁱp₁² [H, p₂ⁱ]⟩ = −2∫(∂₁ⁱ∇₁²ψ)(∂₂ⁱV)ψ.
+  - The nuclear part of ∂₂V depends on r₂ only. It drops out, because ∂ⁱ∇² is anti-self-adjoint in r₁ and ψ is real. So D has no Z, as run 2 found in raw form; this run gives its value.
+  - With run 5's angular average θ(r₁ − r₂)/r₁², **D_target = −703/162 + ln(3⁹/2⁸) = +0.002 826 980 694** for 2³S. It is exact (SymPy: the inner integral is elementary, the outer one is a regulated sum of Γ functions). A 30-digit quadrature agrees to 5 × 10⁻³⁵.
+- **Unlike run 5, the pseudo-state D converges.** It misses D_target by 9 × 10⁻⁹ (spacing 2^(1/3)) and by 7–8 × 10⁻¹¹ (2^(1/4)); five bases of 35–61 functions.
+  - Why it converges here: it needs at most one power of (h − ε) on the singular side, and (h − ε) of a regular p wave is bounded at r = 0. Run 5's D needed two or three powers.
+  - Why it is a check: the pseudo-state D uses the weights, the signs, the vertex and pwf normalisations and the radial double integrals. D_target uses none of them.
+
+### 8.3 Checks
+
+- **Source.** The source built by term-list algebra equals the hydrogenic form at test radii (difference exactly 0).
+- **Weights.** Direct and Galerkin weights agree to 10⁻³⁵–10⁻⁴².
+- **α⁵ analogue.** The same code with p at both vertices reproduces run 1's ℓ₁,cross = 1.711 041 519 4 × 10⁻⁴, to about 10⁻¹⁴.
+- **D.** The pseudo-state D against the exact target (section 8.2).
+- **No ln k/k term.** Fits of k R(k) = k(kP − A) with D free (form D + E/√k + E₂/k) give 0.002 827 2 to 0.002 828 0 for the windows 2⁴–2⁹, 2⁵–2⁹ and 2⁶–2¹⁰, against the target 0.002 827 0. With an added C ln k term, C = 3.4, 2.3 and 1.1 × 10⁻⁵ over the same windows: it shrinks as the window moves up, and the residuals are larger. So, as in run 5, the data show no ln k/k term in this cross piece.
+- **Two methods.** Method (I) is the pseudo-state sums with their own A and D, as in runs 2 and 4. Method (II) is run 5's fixed-k evaluation, with D = D_target and a fitted k^(−3/2) + k^(−2) tail.
+  - With the tail form that includes E₂, they agree within 3 × 10⁻⁷.
+  - The form without E₂ fits about 100 times worse and gives up to 0.001 331. It sets u.
+  - Method (I) over the five bases: 0.001 317 228 2, 0.001 317 239 9 (spacing 2^(1/3)); 0.001 317 199 6, 0.001 317 199 8, 0.001 317 199 8 (spacing 2^(1/4)). The two largest bases agree to 1.3 × 10⁻¹¹; the finer spacing moves the value by 3–4 × 10⁻⁸.
+
+### 8.4 Result
+
+**E_L2,1b,cross = +0.001 317 2 (u 1.3 × 10⁻⁵; estimate)**, in units of mα²(Zα)⁵, in RBL22's β_L convention (as the other pieces).
+- Central value: method (I) in the largest basis.
+- u is the larger of twice the change between the two largest bases and the spread between the methods. The spread between the methods is the larger one.
+- Parts: vertex +0.004 109, pwf_L −0.001 043, pwf_R −0.001 749.
+- So this piece is about as small as E_L1,ee (+0.001 148), and 220 times smaller than E_L2,B.
+
+### 8.5 Where T_N stands
+
+- T_N = 0.2217 (E_exch) + 0.2893 (E_L2,B) + 0.0011 (E_L1,ee) + 0.0292 (E_L3,cross) + 0.0013 (E_L2,1b) = **0.5426 + (the rest)**. The computed part has u = 0.0013 (linear sum; almost all of it from E_L3,cross).
+- That is 0.003 above the upper edge of RV1's model window (0.50–0.54), and 0.21 above the polynomial window (0.31–0.33).
+  - For reference (RV1 FINDINGS.md 3.5, read, not recomputed): the window's upper end is RV1's version of the model scaled to the whole three-body logarithm (factor 1.1 = 88/80), for which y_N − 1.1 × model is constant at 0.5366(2). The computed part of T_N is 0.006 above that. The missing piece and the model's own approximations (frozen core) are both larger than our u, so this difference is not a test yet.
+- **The rest** is E_L1's one-body Breit terms, −p_a⁴/8 + (πZ/2)δ³(r_a), at first order in the e–e interaction.
+  - Its log constant D is 0 at Z⁵. ⟨[p₁, [H_B, p₂]]⟩ vanishes for the one-body H_B, because the operator on electron 2 commutes with p₁. And 2⟨H_B G′ [p₁, [V, p₂]]⟩ = 8π⟨H_B G′ δ³(r₁₂)⟩ = 0 for a triplet (run 2). So no log constant drives this piece.
+  - Every first-order cross piece computed so far is between 0.001 and 0.03 in size.
+- *Reading (judgment):* for the polynomial window, the last piece would have to be about −0.22. Nothing computed so far is that large except E_L2,B itself. T_N is still not decided until that piece is computed.
+
+### 8.6 Next run, in order
+
+1. **E_L1's one-body terms at first order (the last missing piece).**
+   - Definition: RBL22 eq:12, P_L1 = 2⟨H_B G′ P G P⟩ + ⟨P G (H_B − ⟨H_B⟩) G P⟩, with the one-body part of H_B (eq:7).
+   - The cross part (p₁ at one photon vertex, p₂ at the other) at first order in 1/r₁₂ is second order in two perturbations, H_B and V. H_B and V can each sit in the bra or ket wave function, between the resolvents, or in the energy (⟨H_B⟩ and E₁).
+   - Large-k constants: A = −2⟨H_B G′ P²⟩_cross = −4⟨H_B G′ p₁·p₂⟩ at first order; D = 0 (section 8.5).
+   - Use RBL22's regularised H′_B (eq:r:1–r:6), so that no p⁴ or δ³ source is needed. Read this run (`bethelog_helike3.tex` lines 356–400): H′_B = −½(E − V)² + ¼∇₁²∇₂² − (Z/4)(r₁/r₁³)·∇₁ − (Z/4)(r₂/r₂³)·∇₂ − ½p₁Op₂ with H_B|φ⟩ = H′_B|φ⟩ + {H − E, Q}|φ⟩, Q = −¼(Z/r₁ + Z/r₂ − 2/r) (eq:r:1–r:3), used in the pwf part (eq:r:4); the vertex part uses the Hermitian H″_B with Q′ = Q − E/2 and −½(H − E)² (eq:r:5–r:6). These forms treat the one-body and e–e Breit terms together (through −½(E − V)²). So the natural target is the whole E_L1 cross part at Z⁵, which must equal run 4's E_L1,ee (+0.001 148) plus the missing one-body piece. Run 4's number then serves as a partial check.
+   - The fixed-k method of run 5 and this run's two-way weights carry over.
+   - **The terms** (derived in words this run, *not yet in code*). E_L1 is the first-order change of the Bethe-log integral under H → H + λB, B = b₁ + b₂ the one-body Breit terms: ψ → ψ + λG′Bψ, E → E + λ⟨B⟩, G → G + λG(B − ⟨B⟩)G. At zeroth order in V = 1/r₁₂ every cross term vanishes (B keeps each electron's l). At first order only the dipole part of V can make the needed flip ((s, p) ↔ (p, s), or (s, s) ↔ (p, p)). With G = G₀ + G₀(V − E_V)G₀, ψ = ψ₀ + ψ_V and G′ expanded likewise, the nonzero cross terms are:
+     - from 2⟨B G′ P G P⟩: ψ_V's (p, p) part in the bra or the ket; V inside G (between p₂ and p₁); V inside G′ (G′₀VG′₀ and its projector terms);
+     - from ⟨P G (B − ⟨B⟩) G P⟩: ψ_V in the bra or the ket; V in either G.
+     - The E_V and first-order ⟨B⟩ shifts multiply terms with no flip, so they vanish.
+   - **A pitfall for the basis.** The p-channel basis of runs 1–6 uses e^(−ζr) functions, which do not vanish at r = 0, so that R′ is in the span. On those functions ⟨χ|p⁴|χ⟩ diverges (p²χ ~ 1/r²). So b = −p⁴/8 must not be applied to p-channel pseudo-states directly. Either use the regularised form, or a regular p basis (r e^(−ζr)) for the states that b acts on. The true intermediate state G₀(k)p₂ψ₀ is regular (it goes as r at the origin), so the quantity itself is finite.
+2. **Then T_N with u,** the comparison with 0.50–0.54 and 0.31–0.33, and the journal statement. 2³P is still open.
+3. Optional: prove ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486 (section 7.2).
+
+## 9. Files
 
 | File | What |
 |---|---|
@@ -378,3 +458,5 @@ Runs 2 and 4 used the pseudo-state sum rules directly. That worked there because
 | tests/test_n2_l1ee_cross.py | Run 4: Ω in closed form and its three routes, the ₂F₁ formula against quadrature, the SymPy identities, the sum rule and log constant (−Q6T,₀/2, Breit parts cancelling) in a small basis, the Coulomb analogue against run 1's ℓ₁,cross and split, the committed central value and sum rules (6 tests, about 2 minutes) |
 | [n2_l3first_cross.py](n2_l3first_cross.py), [n2_l3first_cross_output.txt](n2_l3first_cross_output.txt) | Run 5, section 7: E_L3's cross part at first order by pseudo-state sums at fixed k, the exact F check, the target D, the tail fits and the finite part (four bases, about 6 minutes; `--quick` runs two) |
 | tests/test_n2_l3first_cross.py | Run 5: the angular algebra, the SymPy derivation of the F target, the pole formulas against brute force (including the equal-pole limit), the exact F and the α⁵ analogue in a small basis, the e–e part of the target D, the committed result (6 tests, about 1 minute) |
+| [n2_l2a_cross.py](n2_l2a_cross.py), [n2_l2a_cross_output.txt](n2_l2a_cross_output.txt) | Run 6, section 8: E_L2's one-body-current cross term at first order, by pseudo-state sums (method I) and at fixed k (method II); the singular source two ways; the exact target D; tail fits (five bases, about 10 minutes; `--quick` runs two) |
+| tests/test_n2_l2a_cross.py | Run 6: the source and a₁, the exact D target, the pole formulas against brute force (zero and equal poles), a small basis (Galerkin weights, degenerate 2p, A, D, the α⁵ analogue), the committed result (5 tests, about 2 minutes) |

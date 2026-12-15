@@ -101,7 +101,7 @@ These tasks run only once README.md records the OSF DOI. Their results are confi
 The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) proposes that the anomaly comes from the two-electron retardation (three-body) effect beyond α⁷: the α expansion of that effect may converge poorly for n = 2 states. A frozen-core model of it, exact in α·r₂, leaves −3.43 α⁷m beyond α⁷ for 2³S (anomaly −3.505(384)) and accounts for the 2³S Z-dependence of the all-order data, but predicts a 3³D₁ shift of −0.10 MHz that the measurements disfavour (1.4σ and 2.5σ). The tasks below test that lead, in the review's order. All are **exploratory**: they run before R3 by owner decision and are not part of the registered confirmatory tests. They may compare with the anomaly and with published values. Treat the model as a lead, not a result: report whatever comes out, including that it fails.
 
 ### N2 — The α⁷ constant of the two-photon-exchange group at 1/Z¹ `waived`
-- Status: in progress (run 1, 2026-12-14, GitHub Actions run 49371574615; run 2, 2026-12-14, GitHub Actions run 49385659280; run 3, 2026-12-14, GitHub Actions run 49407856184; run 4, 2026-12-14, GitHub Actions run 49415770730; run 5, 2026-12-15, GitHub Actions run 49423363034; all claude-opus-5-5; claims P-041, P-042, P-043, P-044, P-045)
+- Status: in progress (run 1, 2026-12-14, GitHub Actions run 49371574615; run 2, 2026-12-14, GitHub Actions run 49385659280; run 3, 2026-12-14, GitHub Actions run 49407856184; run 4, 2026-12-14, GitHub Actions run 49415770730; run 5, 2026-12-15, GitHub Actions run 49423363034; run 6, 2026-12-15, GitHub Actions run 49431941927; all claude-opus-5-5; claims P-041, P-042, P-043, P-044, P-045, P-046)
 - Prerequisites: none
 - Notes: proposed by RV1 (FINDINGS.md section 5, N2), described there as cheap and decisive at 1/Z¹.
 - Run 1 (exploratory, D-007). Code, outputs and notes in `helium/derivation/n2/` (NOTES.md); tests in `tests/test_n2_groups.py`.
@@ -184,6 +184,20 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     1. E_L2's one-body current at first order (fixed-k method, or rewrite p² = 2(h + Z/r));
     2. E_L1's one-body terms at first order (RBL22 eq:r:1–r:6);
     3. T_N with u, and the comparison. 2³P is still open.
+- Run 6 (exploratory, D-007). NOTES.md section 8; code `n2_l2a_cross.py` (estimate; the target D exact SymPy); tests `tests/test_n2_l2a_cross.py` (5).
+  - **E_L2's one-body-current cross term at first order in the e–e interaction, 2³S: E_L2,1b,cross = +0.001 317 2 (u 1.3 × 10⁻⁵, estimate)**, in units of mα²(Zα)⁵, RBL22's β_L convention.
+    - Definition: RBL22 eq:13 with eq:10 (re-read from the arXiv source this run). In total, k P_1b,cross = −2k⟨p₁ⁱp₁²Gp₂ⁱ⟩. Run 5's plan wrote "−2⟨…⟩ + (1↔2)", which double counts; only the wording was wrong.
+    - Same three first-order parts as run 5's M term, with the source p p²|s⟩ = −iφ′x̂Y₀₀ (φ = p²R ~ 1/r² at the nucleus: not square-integrable, but finite against the basis). Weights two ways: direct overlaps, and the Galerkin identity 2(e_n⟨χ_n|R′⟩ + ⟨χ_n|R′/r⟩). They agree to 10⁻³⁵.
+    - The degenerate 2p pseudo-state drops out exactly: ⟨2p|p|2s⟩ = 0 (checked, 10⁻⁵¹).
+  - **Checks.**
+    - **The 1/k constant, exact.** D = −2∫(∂₁ⁱ∇₁²ψ₀)(∂₂ⁱV)ψ₀; the nuclear part drops out. D = −703/162 + ln(3⁹/2⁸) = +0.002 826 980 694 (SymPy; quadrature agrees to 5 × 10⁻³⁵). The pseudo-state D converges to it (9 × 10⁻⁹, then 7 × 10⁻¹¹), unlike run 5's, so the sums are checked against a number that uses none of their ingredients.
+    - The α⁵ analogue reproduces run 1's ℓ₁,cross to about 10⁻¹⁴.
+    - No ln k/k term: an added C ln k fits worse, and its C shrinks as the window moves up (3.4, 2.3, 1.1 × 10⁻⁵).
+    - Run 5's fixed-k method (D = target, fitted tail) agrees with the direct sums within 3 × 10⁻⁷ with the better tail form. u is set by the poorer tail form.
+  - **T_N = 0.2217 + 0.2893 + 0.0011 + 0.0292 + 0.0013 = 0.5426 + (the rest)**, u 0.0013 for the computed part. That is 0.003 above RV1's model window (0.50–0.54; its upper end, the model with the whole three-body logarithm, is 0.5366(2)) and 0.21 above the polynomial window (0.31–0.33). The rest is E_L1's one-body Breit terms at first order. Their log constant is 0 at Z⁵ (NOTES.md 8.5). T_N is not decided until that piece is computed.
+  - **Next run, in order** (NOTES.md section 8.6):
+    1. E_L1's one-body terms (−p⁴/8, (πZ/2)δ³) at first order, the last missing piece: second order in H_B and 1/r₁₂ together; A = −4⟨H_B G′ p₁·p₂⟩, D = 0; RBL22's regularised operators (eq:r:1–r:6);
+    2. T_N with u, the comparison and the journal statement. 2³P is still open.
 - Do: split the 1/Z¹ coefficient of the published α⁷ correction for 2³S (and 2³P₀, 2³P₂ where feasible) into the three groups of the all-order data of YPP22a (arXiv:2206.14161): self-energy, vacuum polarization and two-photon exchange. E_exch belongs to the two-photon-exchange group whole; E_VP to vacuum polarization; E_SE to self-energy; E_L must be split into its one-electron terms (self-energy group) and its cross terms between the electrons (two-photon exchange), using hydrogenic functions only. Reuse H2's machinery (`helium/derivation/c1-coefficient/`) where it applies. Then compare the two-photon-exchange constant T_N for 2³S with 0.50–0.54 (RV1's model) and 0.31–0.33 (polynomial extrapolation of the all-order data), and the vacuum-polarization group with 0.054–0.055, where polynomial extrapolation should simply work. Code and notes in `helium/derivation/n2/`.
 - Done when: T_N and the vacuum-polarization constant for 2³S (and 2³P where feasible) are computed with u and compared with both numbers above; claim at `derived`; journal entry saying which picture the result supports.
 
