@@ -898,3 +898,47 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   New claim P-052 (derived, exploratory).
 - Status: done
+
+## 2026-12-15 04:47 UTC — N1 The three-body retardation energy without the α expansion (run 1)
+- Did: the first part of N1, as lead. The goal: the delayed (retarded) force between the inner (1s) electron and the outer electron, kept exact in α·r instead of expanded in α.
+  - Derived it in code from the basic QED Hamiltonian, one diagram at a time. A small program walks every time ordering of three kinds of two-photon exchange:
+    - T: the inner electron emits and re-absorbs a photon that bounces off the outer electron (RV1's model; 3 orderings);
+    - SS: both electrons use their "seagull" coupling (2 orderings);
+    - CT: one Coulomb photon and one transverse photon (6 orderings).
+  - Compared the sum with the formula from the 1980s literature (Au, Feinberg and Sucher), which RV2 had only copied from a review.
+  - Then evaluated the result numerically and compared it with RV2's and N3's numbers.
+  - Code: helium/derivation/n1/ (n1_kernel_derivation.py, n1_kernel_numerics.py, NOTES.md); 4 new tests. Exploratory (D-007).
+- Found:
+  - **The three kinds add up exactly to the literature formula** (an exact identity, checked by Mellin transforms, for any inner-electron spectrum). So that formula is now derived here, not only copied.
+  - **The three checks N1 asks for pass**, from my own formula:
+    - the α⁶ term, Z²α⁴/(3R²);
+    - the published α⁷ term, 88/45 with the constant −193/165, plus its partner ln(Z²k₀/2);
+    - the far zone, Kelsey–Spruch's 11/(4π).
+  - **What RV1's model missed is now a number.**
+    - The missing 8/88 of the α⁷ logarithm is the Coulomb–transverse exchange (CT).
+    - CT adds 11–23% to RV1's mechanism, with the same sign at every distance.
+    - The SS term is an exact −α³/(2πR³). It cancels the stray 1/R³ tail of RV1's model at large distance.
+    - From RV2's own table, CT is −0.130 α⁷m (−0.018 MHz) of the 3d shift and −0.22 α⁷m of the 2³S remainder. Both make the effect larger.
+  - **Numbers.**
+    - My code agrees with N3's independent code for RV1's mechanism to 2 × 10⁻¹⁵.
+    - It agrees with RV2's numbers to about 10⁻⁶, which is RV2's own accuracy.
+  - **First averages over real wave functions** (added late in the run; P-055).
+    - With the project's own 2³S and 2³P wave functions, the part beyond α⁷ is **−3.65 α⁷m for 2³S** (−0.50 MHz) and **−3.40 for 2³P** (−0.46 MHz). Numerically it is converged to about 10⁻⁵.
+    - The anomaly is −3.51(38) for 2³S, so this is 0.4σ away. For 2³P the anomaly is about −3.25 to −3.65, depending on which measured 2³S–2³P frequency is used.
+    - Big caveat: 60% of the 2³S number comes from distances below 4 a.u. There the two electrons overlap and the formula is not derived. So this is still a model estimate, not a result about helium.
+    - Check: the same code reproduces RV2's hydrogenic numbers (3d: −0.866 α⁷m = −0.118 MHz).
+  - Caught on the way: SymPy's `integrate` gave a wrong closed form for one integral with three factors. I replaced it with partial fractions, plus a numerical check.
+  - Nothing in the papers or files asked me to act outside the rules.
+- Tests: 492 passed, 6 skipped, 1 failed. The suite ran in four parallel groups (up to 43 min each):
+  - test_a1 … test_h2_run7: 227 passed, 6 skipped;
+  - test_h3_operators … test_h4_gauge: 46 passed;
+  - test_h4_gauge_allorders … the N2 files: 113 passed, 1 failed. The failure is test_h4_gauge_operator.py::test_committed_output, the machine-dependent one earlier runs reported: only round-off residuals printed to two digits differ (5.8e-16 against 5.6e-16). This run touched no H4 file, so I left it; run 3's proposal stands;
+  - test_n3_model … test_x1, with the first 4 N1 tests: 106 passed.
+  - After the last change, test_n1_kernel.py (now 6 tests) passed again (50 s), and the ledger and smoke tests (19) passed after the edits to CLAIMS.md, TASKS.md and this journal.
+- Next:
+  - 3³D₁ and 3¹D₂ with hydrogenic 3d, compared with RV2's three 3D routes.
+  - A treatment of the region below 4 a.u. beyond the long-range formula, or at least a bound on its error.
+  - Then the blind checker task N1c.
+  - NOTES.md section 6 has the details.
+  - Claims P-054 and P-055 (derived, exploratory). Preflight picks N1 again (in progress); N2b and R3 also remain, so the setup phase is not complete.
+- Status: in progress (the function, its limits and a first pass of the 2³S and 2³P averages are done; 3D, the inner region and N1c remain)
