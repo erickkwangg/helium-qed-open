@@ -1,0 +1,92 @@
+N1 part 1: the two-photon exchange of a core and a static outer electron, derived (sympy 1.14.0 )
+====================================================================================================
+A. Time orderings (exact)
+  T : 3 orderings; sum of (core factor)/(energies) = d^2 * 2*w**2*(K + Kp + w)/((K + Kp)*(K + w)*(Kp + w))
+       = w^2 d^2 * 2(w + K + K')/((w + K)(w + K')(K + K'))   [N3's three-ordering sum, recovered]
+  SS: 2 orderings; sum = -1/(K + Kp)   (per ordered pair, after the factor 1/2 for the pair)
+       ordering C12 (first vertex left): -1/(2*K)
+       ordering C21 (first vertex left): -1/(2*K + 2*w)
+       ordering 1C2 (first vertex left): w/(2*K*(K + w))
+       ordering 12C (first vertex left): -1/(2*K + 2*w)
+       ordering 2C1 (first vertex left): w/(2*K*(K + w))
+       ordering 21C (first vertex left): -1/(2*K)
+  CT: 6 orderings; sum = d^2 X * (-2/(K + w)),  X = eps.grad f   [real: the i's cancel]
+
+B. Class T + class SS (exact)
+  per oscillator: T -> f * w*(K + Kp + w)/((K + Kp)*(K + w)*(Kp + w)),  SS -> f * (-1/(K + Kp))  (TRK: Sum f = 1)
+  T + SS = -K*Kp*f/((K + Kp)*(K + w)*(Kp + w))
+  = -f K K'/((w+K)(w+K')(K+K')): the length-gauge (E.d) form; the velocity form's TRK constant is cancelled
+    by the core seagull.  RV1's model keeps T only, which is why its far zone has a spurious 1/R^3 term.
+
+C. Imaginary-frequency identities (exact integrals)
+  -K K'/((w+K)(w+K')(K+K')) = -(2/pi) Int_0^oo dxi K K' xi^2/((w^2+xi^2)(K^2+xi^2)(K'^2+xi^2))   [checked]
+  1/(K (w+K))               =  (2w/pi) Int_0^oo dxi 1/((w^2+xi^2)(K^2+xi^2))                     [checked]
+
+D. Propagators (exact)
+  FT[1/(k^2+q^2)] = e^{-qR}/(4 pi R);  k_a k_b/(k^2 (k^2+q^2)) = (k_a k_b/q^2)(1/k^2 - 1/(k^2+q^2))   [checked]
+  => D = delta e^{-qR}/(4 pi R) + grad grad [(1 - e^{-qR})/(4 pi q^2 R)]
+  G = (grad grad - q^2) e^{-qR}/R (full field of a dipole, q = xi/c);  G_L = grad grad (1/R) = (3 Rhat Rhat - 1)/R^3
+  -4 pi q^2 D + G_L = G   [checked]: the transverse photon sum is exactly G_T = G - G_L
+  R^6 Tr G_T^2      = 2*(u**4 + 2*u**3 + 5*u**2 + 6*u - 2*(u**2 + 3*u + 3)*exp(u) + 3*exp(2*u) + 3)*exp(-2*u)
+  R^6 2 Tr G_T G_L  = 4*(u**2 + 3*u - 3*exp(u) + 3)*exp(-u)
+  sum               = 2 e^(-2u) (u^4 + 2u^3 + 5u^2 + 6u + 3) - 6 = R^6 (Tr G^2 - Tr G_L^2)   [checked; u = xi R/c]
+  The e^(-u) terms (one photon in flight) cancel between T+SS and CT; only two-photon e^(-2u) terms remain.
+
+E. Assembly (exact prefactors)
+  E_T+SS = (-8*pi/c**4) Int_0^oo dxi xi^2 alpha_A(i xi) Tr[D(xi/c, R)^2]
+  E_CT   = (4/c**2) Int_0^oo dxi alpha_A(i xi) Tr[D(xi/c, R) G_L]
+  Both equal the Casimir-Polder form with the free-charge (Thomson) response alpha_B(i xi) = 1/xi^2:   [checked]
+    E(R) = -(1/(2 pi)) Int_0^oo dxi alpha_A(i xi) xi^-2 [Tr G^2 - Tr G_L^2]
+         = -(1/(pi R^6)) Int_0^oo dxi alpha_A(i xi) xi^-2 [e^(-2u) (u^4 + 2u^3 + 5u^2 + 6u + 3) - 3],  u = xi R/c
+
+F. Equality with the printed potential (arXiv:1007.1440v1 eq. ION-ALL; RV2's transcription), one oscillator
+  Mellin transforms in R, strip 4 < Re z < 5:  ratio (mine / printed) after gammasimp = 1
+    z = 4.3: ratio = 1.000000000000000 +0.00e+00 i
+    z = 4.71: ratio = 1.000000000000000 +0.00e+00 i
+    z = (4.5 + 2.2j): ratio = 1.000000000000000 +1.41e-42 i
+    z = (4.2 - 7.5j): ratio = 1.000000000000000 -2.87e-42 i
+    z = (4.9 + 0.3j): ratio = 1.000000000000000 +1.43e-42 i
+  => for every oscillator, hence for any core spectrum: E_T + E_SS + E_CT = V_IonEl(R) of Au, Feinberg and Sucher   [checked]
+     (two Mellin transforms that agree on a strip define the same function: the identity holds for all R.)
+  direct check at one point (w = 1/2, c = 137, R = 300): mine 3.9155546951073e-15, printed formula 3.91555469513265e-15, rel. diff 6.47e-12
+
+G. Small-u and large-u behaviour of each class's kernel (exact series); u = xi R/c
+  R^6 Tr G_T^2 (T + SS)  = 31*u**6/12 - 8*u**5/3 + 3*u**4/2 + O(u^7)
+  R^6 2Tr G_T G_L (CT)   = u**6/12 - 4*u**5/15 + u**4/2 - 2*u**2 + O(u^7)
+  sum                    = 8*u**6/3 - 44*u**5/15 + 2*u**4 - 2*u**2 + O(u^7)
+  u -> oo: T+SS -> 6, CT -> -12, sum -> -6  (exponentials drop)
+  Reading (energy E = -(1/(pi R^6)) Int dxi alpha_A xi^-2 [bracket/2]):
+   - u^2 term (gives alpha^2/(Z^2 R^4), the Breit-Coulomb term): CT only.
+   - u^4 term (alpha^6, Z^2 alpha^4/(3 R^2) with S(1)): T+SS gives 3/2 of it ... see the coefficients above;
+     CT's u^4 coefficient is the rest.  The u^5 term carries the alpha^7 logarithm (88/45 in total).
+   u^4: T+SS 3/2, CT 1/2, total 2  -> share of the alpha^6 term: T+SS 3/4, CT 1/4
+   u^5: T+SS -8/3, CT -4/15, total -44/15  -> share of the alpha^7 logarithm: T+SS 10/11, CT 1/11
+
+H. Limits from the derived formula (exact).  Z = 1 core; s = alpha R; U(s) = pi R E/alpha^5, so that
+   U(s) = -s^-5 Int_0^oo dxi rho(xi) xi^-2 b(xi s),  b = half the class's R^6-trace, rho = the class's response:
+   T+SS: rho = alpha_A, b = R^6 Tr G_T^2/2;  CT: rho = alpha_A, b = R^6 Tr G_T G_L;  SS alone: rho = 1/xi^2 (TRK);
+   T alone (RV1's mechanism): rho = alpha_A - 1/xi^2 (velocity form).  Sum rules of H(1s), hartree:
+   S(-1) = 2, S(0) = 1, S(1) = 2/3, S(2) = 4/3, alpha(0) = S(-2) = 9/2, ln k0 = Sum f w^2 ln w/S(2) + ln 2 (k0 in Ry).
+   Mellin transforms M_b(v) of the brackets: Gamma functions (continuation checked numerically at v = -1/2).
+   alpha^7, T+SS : U -> (16/9) [ln s + ln(k0/2) + c],  c = -17/15 + EulerGamma + 11*log(2)/10 = 0.206344230184139
+   alpha^7, CT   : U -> (8/45) [ln s + ln(k0/2) + c],  c = -23/15 + EulerGamma = -0.956117668431800
+   alpha^7, total: U -> (88/45) [ln s + ln(k0/2) + c],  c = -193/165 + EulerGamma + log(2) = 0.100665875764508
+   => total: (88/45)[ln(alpha R) + ln(k0/2) + ln 2 + gamma - 193/165]  (Z = 1).  For charge Z: (88 Z^4/(45 pi R)) alpha^7 m x
+      [ln(2 alpha R) + gamma - 193/165 + ln(Z^2 k0/2)]: the published three-body term of E_exch (PYP20, X1: 88/45 and
+      -193/165) with the low-energy partner ln(Z^2 k0/2).   [checked, exact]
+   => T (RV1's mechanism; SS has no 1/R term): 80/88 of the logarithm with RV1's constant (11/10) ln 2 + gamma - 17/15   [checked]
+   => CT, the Coulomb-transverse exchange: 8/88 of the logarithm, constant -23/15 + EulerGamma = -0.956117668432
+   powers, T+SS : U ⊃ (0)/s^3 + (-1/2)/s^2 + (pi/4)/s
+   powers, CT   : U ⊃ (pi)/s^3 + (-2/3)/s^2 + (pi/12)/s
+   powers, total: U ⊃ (pi)/s^3 + (-7/6)/s^2 + (pi/3)/s
+   SS alone: U_SS(s) = (-1/2)/s^2 exactly, i.e. E_SS = (-1/2/pi) alpha^3/R^3 at every R
+   => total: pi/s^3 - (7/6)/s^2 + (pi/3)/s: alpha^2/(Z^2 R^4), -(7/(6 pi)) alpha^3/R^3, Z^2 alpha^4/(3 R^2)   [checked;
+      the alpha^6 term is the first of the three limits N1 asks for]
+      class split: alpha^4: CT pi/pi of pi; alpha^5: SS -1/2, CT -2/3, T 0 (its response has no 1/xi^2 tail);
+      alpha^6: T pi/4, CT pi/12 (of pi/3)
+   far zone, T+SS : U -> (-5/4) alpha(0)/s^4  [E -> (-5/4/pi) alpha alpha_d/R^5]
+   far zone, CT   : U -> (4) alpha(0)/s^4  [E -> (4/pi) alpha alpha_d/R^5]
+   far zone, total: U -> (11/4) alpha(0)/s^4  [E -> (11/4/pi) alpha alpha_d/R^5]
+   => total far zone: +(11/(4 pi)) alpha alpha_d/R^5, Kelsey and Spruch (third limit)   [checked]; no 1/R^3 term.
+      T alone (RV1) = (T+SS) - SS: far zone (-5/4/pi) alpha alpha_d/R^5 and (1/2/pi) alpha^3/R^3  [RV1/N3: -5/(4 pi) and +1/(2 pi)]
+      CT: (4/pi) alpha alpha_d/R^5; SS: (-1/2/pi) alpha^3/R^3, which cancels T's spurious 1/R^3.

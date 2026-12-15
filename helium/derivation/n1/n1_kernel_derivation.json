@@ -1,0 +1,55 @@
+{
+ "limits_exact": {
+  "T+SS": [
+   "16/9",
+   "-17/15 + EulerGamma + 11*log(2)/10"
+  ],
+  "CT": [
+   "8/45",
+   "-23/15 + EulerGamma"
+  ],
+  "total": [
+   "88/45",
+   "-193/165 + EulerGamma + log(2)"
+  ],
+  "T+SS_pow": [
+   "0",
+   "-1/2",
+   "pi/4"
+  ],
+  "CT_pow": [
+   "pi",
+   "-2/3",
+   "pi/12"
+  ],
+  "total_pow": [
+   "pi",
+   "-7/6",
+   "pi/3"
+  ],
+  "T+SS_far": "5/4",
+  "CT_far": "-4",
+  "total_far": "-11/4"
+ },
+ "S_T": "2*w**2*(K + Kp + w)/((K + Kp)*(K + w)*(Kp + w))",
+ "S_SS": "-1/(K + Kp)",
+ "S_CT": "-2/(K + w)",
+ "T_plus_SS_per_oscillator": "-K*Kp*f/((K + Kp)*(K + w)*(Kp + w))",
+ "kernel_TT_R6": "2*(u**4 + 2*u**3 + 5*u**2 + 6*u - 2*(u**2 + 3*u + 3)*exp(u) + 3*exp(2*u) + 3)*exp(-2*u)",
+ "kernel_CT_R6": "4*(u**2 + 3*u - 3*exp(u) + 3)*exp(-u)",
+ "kernel_total_R6": "2*exp(-2*u)*(u**4 + 2*u**3 + 5*u**2 + 6*u + 3) - 6",
+ "energy_formula": "E(R) = -(1/(2 pi)) Int_0^oo dxi alpha_A(i xi) xi^-2 [Tr G^2 - Tr G_L^2], a.u., u = xi R/c",
+ "mellin_ratio_mine_over_AFS": "1",
+ "direct_check_R300": {
+  "mine": "3.9155546951072953383e-15",
+  "printed": "3.9155546951326457234e-15"
+ },
+ "series_u4": {
+  "T+SS": "3/2",
+  "CT": "1/2"
+ },
+ "series_u5": {
+  "T+SS": "-8/3",
+  "CT": "-4/15"
+ }
+}
