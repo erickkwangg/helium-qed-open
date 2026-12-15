@@ -1,0 +1,8 @@
+R3 (W2): formula check of the m alpha^5 assembly for helium 2^3S (NOT the gate comparison)
+Our first-order pieces and our hydrogen-like ln k0(1s), with the PUBLISHED helium ln k0
+(K19 Table 1: 4.364036820476(1)) in place of our own. Estimates.
+  E5 (ionization, infinite mass) = 1.564217829086 alpha^5 m,  u = 2.2e-7
+                                 = 3999.431385 MHz,  u = 5.5e-4 MHz
+  PYP21 Table 6, alpha^5, (m/M)^0: 3999.431 MHz;  difference +0.000385 MHz
+  Sensitivity: d E5 / d ln k0 = -18004.9 MHz per unit of ln k0, so 0.001 MHz needs
+  our helium ln k0 to 5.6e-8.

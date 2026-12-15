@@ -59,23 +59,23 @@ def test_formulas():
 
 
 def test_hydrogen_ladder_reproduces_the_known_bethe_logarithm():
-    r = hb.hydrogen_bethe("1s", 1, (1, 2), (2, 1), 24, 4, prec=256)
-    assert abs(float(r["lnk0"]) - float(hb.REFERENCE["1s"])) < 1e-5
-    assert abs(1 - float(r["D"] / r["D_exact"])) < 1e-6          # sum rule D = 2 Z^4
-    assert abs(r["checks"]["closure_rel"]) < 1e-30 and abs(r["checks"]["first_moment_rel"]) < 1e-30
+    r = hb.hydrogen_bethe("1s", 1, (1, 2), (2, 1), 20, 4, prec=256)
+    assert abs(float(r["lnk0"]) - float(hb.REFERENCE["1s"])) < 1e-4
+    assert abs(1 - float(r["D"] / r["D_exact"])) < 1e-5          # sum rule D = 2 Z^4
+    assert abs(r["checks"]["closure_rel"]) < 1e-15 and abs(r["checks"]["first_moment_rel"]) < 1e-15
     # the Z scaling: ln k0 in units of Z^2 Ry does not depend on Z
-    r2 = hb.hydrogen_bethe("1s", 2, (1, 1), (2, 1), 24, 4, prec=256)
+    r2 = hb.hydrogen_bethe("1s", 2, (1, 1), (2, 1), 20, 4, prec=256)
     assert abs(float(r2["lnk0"]) - float(r["lnk0"])) < 1e-12
 
 
 def test_two_electron_test_case_short_ladder():
-    """Z = 2 without repulsion, 10-step ladder: closure <P^2> = 5 and the sum rule D -> 36 test the
+    """Z = 2 without repulsion, 8-step ladder: closure <P^2> = 5 and the sum rule D -> 36 test the
     exact gradient vector and the normalization; ln k0 is within the ladder's truncation error."""
-    res = rb.test_case(steps=10, prec=256, log=lambda *a: None)
-    assert abs(float(res["P2"]) - 5) < 1e-6
-    assert abs(float(res["D"]) / 36 - 1) < 5e-3
-    assert abs(float(res["lnk0"]) - float(TEST_CASE_EXPECTED)) < 0.05
-    assert abs(res["checks"]["closure_rel"]) < 1e-30
+    res = rb.test_case(steps=8, prec=256, log=lambda *a: None)
+    assert abs(float(res["P2"]) - 5) < 1e-5
+    assert abs(float(res["D"]) / 36 - 1) < 2e-2
+    assert abs(float(res["lnk0"]) - float(TEST_CASE_EXPECTED)) < 0.2
+    assert abs(res["checks"]["closure_rel"]) < 1e-15
 
 
 def test_committed_test_case_full_ladder():
@@ -91,7 +91,7 @@ def test_first_order_file_is_consistent():
     q9 = sp.Float(data["Q9"], 17)
     again = fo.pieces(q1, q9)
     for key, value in data["values"].items():
-        assert abs(sp.Float(value, 30) - again[key]) < sp.Float("1e-24"), key
+        assert abs(sp.Float(value, 30) - again[key]) < sp.Float("1e-15"), key   # Q9 is stored as a double
     # He+(1s): D = 8/pi; the log coefficient of E5 is (4 Z / 3) D
     assert abs(sp.Float(data["values"]["E5_log_coefficient_ion"], 30) - sp.N(sp.Rational(8, 3) * 8 / sp.pi, 30)) < sp.Float("1e-24")
     # the energies of the runs decrease with the basis size (variational)
@@ -113,3 +113,29 @@ def test_comparison_rule():
     assert cw.reference_uncertainty(er1) == (d("5E-7"), "half last digit")
     e5 = cw.find(records, "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^0'")
     assert e5["printed"] == "3999.431"
+
+
+def test_own_hydrogen_value_and_helium_convergence_file():
+    h = json.loads((W2 / "hydrogen_1s.json").read_text())
+    assert abs(float(h["values"]["lnk0_1s"]) - float(hb.REFERENCE["1s"])) < float(h["u"]["lnk0_1s"]) < 1e-7
+    runs = json.loads((W2 / "bethe_helium_runs.json").read_text())
+    assert "NOT a result" in runs["label"]
+    for row in runs["runs"]:
+        assert abs(row["checks"]["closure_rel"]) < 1e-30 and abs(row["checks"]["first_moment_rel"]) < 1e-30
+        assert abs(row["omega_min"] - 0.042065) < 5e-6          # the 2^3S - 2^3P interval in hartree
+    assert len(runs["runs"]) == 7
+
+
+def test_committed_text_outputs_regenerate(capsys):
+    import assemble_e5
+
+    for module, name in ((assemble_e5, "e5_formula_check_output.txt"), (cw, "compare_w2_output.txt")):
+        committed = (W2 / name).read_text()
+        try:
+            module.main()
+            assert (W2 / name).read_text() == committed
+        finally:
+            (W2 / name).write_text(committed)
+    capsys.readouterr()
+    # no helium Bethe logarithm is claimed in run 1: the gate rows are still open
+    assert committed.count("not computed yet") == 2

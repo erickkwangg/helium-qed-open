@@ -65,7 +65,7 @@ def hydrogen_bethe(state, Z, alpha0, ratio, steps, powers, prec=512):
         K = H - E0 * S
         omegas, weights, checks = spectral_weights(K, S, b, prec=prec)
         Nsum, D, P2 = bethe_sums(omegas, weights, prec=prec)
-        lnk0 = Nsum / D - (Z * Z).log() if Z != 1 else Nsum / D
+        lnk0 = Nsum / D - flint.arb(Z * Z).log()
         return {"lnk0": lnk0, "D": D, "D_exact": flint.arb(D_exact), "P2": P2, "n": n,
                 "omega_max": max(float(o) for o in omegas), "checks": checks}
     finally:

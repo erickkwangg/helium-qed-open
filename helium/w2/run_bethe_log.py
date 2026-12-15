@@ -2,14 +2,20 @@
 """Task R3 (W2): Bethe logarithm of the 2^3S state of helium, and of an exactly solvable test.
 
     python helium/w2/run_bethe_log.py --case test       # two electrons without 1/r12 (known answer)
-    python helium/w2/run_bethe_log.py --case helium --steps 30 --omega-s 10 --out FILE.json
+    python helium/w2/run_bethe_log.py --case helium --steps 6 --ratio 4 --omega-sec 3 --omega-bulk 4 \
+        --omega-s 6 --prec 320 --out FILE.json
 
-The 3P pseudostate basis is a union of sectors r1_m r1^a r2^b r12^c exp(-alpha r1 - beta r2)
-(antisymmetrized as in pstate.py); electron 1 carries the p wave:
-  'inner'  : alpha on a geometric ladder (the excited inner electron), beta near the 2s electron;
-  'outer'  : alpha on a geometric ladder (the excited outer electron), beta = Z (the 1s electron);
-  'bulk'   : full Hylleraas sets a + b + c <= omega_p for the low-lying 3P states and correlation.
+The 3P pseudostate basis is a union of full Hylleraas sets r1_m r1^a r2^b r12^c
+exp(-alpha r1 - beta r2), a + b + c <= omega (antisymmetrized as in pstate.py; electron 1 carries
+the p wave):
+  'bulk'   : (3/5, 2) and (2, 3/5) with omega_bulk, for the low-lying 3P states and correlation;
+  'inner'  : alpha = 2 ratio^j (j < steps), beta = 4/5, omega_sec: the excited inner electron,
+             with the outer (2s-like) electron as spectator;
+  'outer'  : alpha = (1/2) ratio^j, beta = 2, omega_sec: the excited outer electron, 1s spectator.
 Everything printed is an **estimate**; the uncertainty comes from the convergence tables.
+Run 1 finding: the ladder sectors need the full sets (omega_sec >= 3). With only a few functions
+per rung (the first design, commit 24b35bf: a <= 2, b <= 1, c <= 1) the sum rule D came out 2.8%
+too large and ln k0 = 4.996; see NOTES.md section 5.
 
 Test case: Z = 2 without the electron-electron repulsion. The 2^3S state is the antisymmetrized
 1s2s product (exact in the basis (2, 1), omega = 1), E0 = -5/2, and because the cross terms
@@ -117,31 +123,33 @@ def test_case(steps=30, prec=512, log=print):
     return res
 
 
-def helium_basis(steps, omega_p, amax=2, ratio=2):
+def helium_basis(steps, ratio, omega_sec, omega_bulk):
     """The 3P basis for helium 2^3S (see the module docstring)."""
-    inner = ladder_set(2, ratio, steps, Fraction(4, 5), amax, 1, 1, total=amax + 1)
-    outer = ladder_set(Fraction(1, 2), ratio, steps, 2, amax, 0, 1, total=amax + 1)
-    bulk = (pstate_set(omega_p, Fraction(3, 5), 2) + pstate_set(omega_p, 2, Fraction(3, 5))
-            + pstate_set(max(omega_p - 2, 1), Fraction(5, 2), Fraction(5, 2)))
-    return dedupe(bulk + inner + outer)
+    out = pstate_set(omega_bulk, Fraction(3, 5), 2) + pstate_set(omega_bulk, 2, Fraction(3, 5))
+    for j in range(steps):
+        out += pstate_set(omega_sec, 2 * Fraction(ratio) ** j, Fraction(4, 5))
+        out += pstate_set(omega_sec, Fraction(1, 2) * Fraction(ratio) ** j, 2)
+    return dedupe(out)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", choices=["test", "helium"], required=True)
     ap.add_argument("--steps", type=int, default=30)
-    ap.add_argument("--omega-s", type=int, default=8)
-    ap.add_argument("--omega-p", type=int, default=4)
-    ap.add_argument("--amax", type=int, default=2)
+    ap.add_argument("--ratio", type=int, default=4)
+    ap.add_argument("--omega-s", type=int, default=6)
+    ap.add_argument("--omega-sec", type=int, default=3)
+    ap.add_argument("--omega-bulk", type=int, default=4)
     ap.add_argument("--prec", type=int, default=512)
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.case == "test":
         res = test_case(args.steps, args.prec)
     else:
-        p_basis = helium_basis(args.steps, args.omega_p, args.amax)
+        p_basis = helium_basis(args.steps, args.ratio, args.omega_sec, args.omega_bulk)
         res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec)
-        res.update({"steps": args.steps, "omega_s": args.omega_s, "omega_p": args.omega_p, "amax": args.amax})
+        res.update({"steps": args.steps, "ratio": args.ratio, "omega_sec": args.omega_sec,
+                    "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec})
     print(json.dumps(res, indent=1))
     if args.out:
         pathlib.Path(args.out).write_text(json.dumps(res, indent=1) + "\n")

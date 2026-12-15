@@ -1,0 +1,8 @@
+R3 (W2), helium 2^3S: comparison with published values (PREREGISTRATION.md section 2 rule)
+All 'ours' values are estimates; u(ours) from basis convergence. U = u(ours) + u(ref).
+
+term                                 ours    u(ours)              reference    u(ref)    ours-ref         U  verdict
+ln k0                    not computed yet                 4.364036820476(1)
+E^(5), (m/M)^0           not computed yet                          3999.431
+E_R1                    3.625397493559193     7.9e-8               3.625397    5.0e-7    +4.94e-7    5.8e-7  agree  [alpha^6 m; u(ref): half last digit; P06 Table 2 (TBL2), row '$E_{R1}$', column '2^3S']
+E_R2                    0.032330747489344    7.0e-10               0.032331    5.0e-7    -2.53e-7    5.0e-7  agree  [alpha^6 m; u(ref): half last digit; P06 Table 2 (TBL2), row '$E_{R2}$', column '2^3S']

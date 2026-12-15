@@ -1,0 +1,173 @@
+{
+ "label": "Helium 2^3S Bethe logarithm, run 1 of task R3: convergence data, NOT a result (estimates). D must equal Z*Q1 = 33.1841426 and the published ln k0 is 4.364036820476(1) (K19 Table 1); see NOTES.md section 5c.",
+ "runs": [
+  {
+   "steps": 10,
+   "ratio": 3,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "n_s": 235,
+   "n_p": 470,
+   "E0": "-2.175229378228621536779458",
+   "lnk0": "4.3657960736036516132",
+   "D": "33.188175523961813536",
+   "P2": "4.3653420802449636633",
+   "omega_min": 0.04206520352604241,
+   "omega_max": 7711614896.054751,
+   "checks": {
+    "closure_rel": 1.784332520358436e-57,
+    "first_moment_rel": 1.303384567420451e-56,
+    "max_imag": 5.986464162417208e-68
+   },
+   "seconds": 319,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 10 --ratio 3 --omega-sec 3 --omega-bulk 4 --omega-s 8 --prec 320"
+  },
+  {
+   "steps": 12,
+   "ratio": 3,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "n_s": 235,
+   "n_p": 550,
+   "E0": "-2.175229378228621536779458",
+   "lnk0": "4.3747410106697391382",
+   "D": "33.202597011195682955",
+   "P2": "4.3653420802676312744",
+   "omega_min": 0.04206520352604067,
+   "omega_max": 624648480886.2188,
+   "checks": {
+    "closure_rel": 2.6264735387319422e-48,
+    "first_moment_rel": -8.926682234463741e-47,
+    "max_imag": 1.831672399403608e-61
+   },
+   "seconds": 481,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 12 --ratio 3 --omega-sec 3 --omega-bulk 4 --omega-s 8 --prec 320"
+  },
+  {
+   "steps": 6,
+   "ratio": 4,
+   "omega_sec": 1,
+   "omega_bulk": 4,
+   "omega_s": 6,
+   "prec": 320,
+   "n_s": 118,
+   "n_p": 118,
+   "E0": "-2.175229372581905117940619",
+   "lnk0": "4.4675758529491900018",
+   "D": "33.466036916787354608",
+   "P2": "4.3636802852935144090",
+   "omega_min": 0.04206674060429604,
+   "omega_max": 5860192.546282244,
+   "checks": {
+    "closure_rel": -4.827064361600756e-80,
+    "first_moment_rel": -1.8076061836730878e-78,
+    "max_imag": 3.878989334562788e-84
+   },
+   "seconds": 11,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 6 --ratio 4 --omega-sec 1 --omega-bulk 4 --omega-s 6 --prec 320"
+  },
+  {
+   "steps": 6,
+   "ratio": 4,
+   "omega_sec": 2,
+   "omega_bulk": 4,
+   "omega_s": 6,
+   "prec": 320,
+   "n_s": 118,
+   "n_p": 190,
+   "E0": "-2.175229372581905117940619",
+   "lnk0": "4.4525854359799111007",
+   "D": "33.497364930985017701",
+   "P2": "4.3652517631612509026",
+   "omega_min": 0.042065413368098124,
+   "omega_max": 10948669.703023475,
+   "checks": {
+    "closure_rel": 3.950028083899135e-75,
+    "first_moment_rel": -8.326877171616962e-75,
+    "max_imag": 6.529115143936747e-81
+   },
+   "seconds": 28,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 6 --ratio 4 --omega-sec 2 --omega-bulk 4 --omega-s 6 --prec 320"
+  },
+  {
+   "steps": 6,
+   "ratio": 4,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 6,
+   "prec": 320,
+   "n_s": 118,
+   "n_p": 310,
+   "E0": "-2.175229372581905117940619",
+   "lnk0": "4.3572509412055156859",
+   "D": "33.174043454945313821",
+   "P2": "4.3653401141565698537",
+   "omega_min": 0.04206520706370925,
+   "omega_max": 17515389.03197233,
+   "checks": {
+    "closure_rel": -1.4026239665735637e-69,
+    "first_moment_rel": -2.6407589929928716e-70,
+    "max_imag": 6.411525905632391e-76
+   },
+   "seconds": 107,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 6 --ratio 4 --omega-sec 3 --omega-bulk 4 --omega-s 6 --prec 320"
+  },
+  {
+   "steps": 6,
+   "ratio": 4,
+   "omega_sec": 3,
+   "omega_bulk": 5,
+   "omega_s": 6,
+   "prec": 320,
+   "n_s": 118,
+   "n_p": 352,
+   "E0": "-2.175229372581905117940619",
+   "lnk0": "4.3553691120257205402",
+   "D": "33.167978883542713226",
+   "P2": "4.3653419910752391453",
+   "omega_min": 0.04206519526232358,
+   "omega_max": 17516599.262833793,
+   "checks": {
+    "closure_rel": 1.7427204022569258e-67,
+    "first_moment_rel": 4.144187365211721e-68,
+    "max_imag": 1.1433438749780035e-75
+   },
+   "seconds": 163,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 6 --ratio 4 --omega-sec 3 --omega-bulk 5 --omega-s 6 --prec 320"
+  },
+  {
+   "steps": 6,
+   "ratio": 4,
+   "omega_sec": 4,
+   "omega_bulk": 4,
+   "omega_s": 6,
+   "prec": 320,
+   "n_s": 118,
+   "n_p": 490,
+   "E0": "-2.175229372581905117940619",
+   "lnk0": "4.3558041880891074445",
+   "D": "33.167229838608900361",
+   "P2": "4.3653433541402847650",
+   "omega_min": 0.042065184443486045,
+   "omega_max": 25558746.0526359,
+   "checks": {
+    "closure_rel": -2.1950562502580877e-64,
+    "first_moment_rel": 4.822108528583679e-64,
+    "max_imag": 6.8466895170157835e-74
+   },
+   "seconds": 346,
+   "command": "python helium/w2/run_bethe_log.py --case helium --steps 6 --ratio 4 --omega-sec 4 --omega-bulk 4 --omega-s 6 --prec 320"
+  }
+ ],
+ "first_design": {
+  "note": "run_bethe_log.py at commit 24b35bf (few functions per rung: a <= 2, b <= 1, c <= 1; ratio 2, 20 rungs, omega_s 8, prec 320): sum rule 2.8% too large",
+  "lnk0": "4.9964791613785423298",
+  "D": "34.110058636049717046",
+  "P2": "4.3651903266493969390",
+  "n_p": 420
+ }
+}
