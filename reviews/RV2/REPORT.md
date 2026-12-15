@@ -305,6 +305,9 @@ Code: `rv2_kernel_exact.py` (exact), `rv2_complete_potential.py` and `rv2_predic
   A misprint in I(x) that survived all six is not credible (*judgment*).
 - **And the function between the limits:** eight published values for helium n = 10 states
   are reproduced to the last printed digit (section 2.9).
+- N5, run in parallel, reports a sign misprint in the same review, in the β(k) line after its
+  eq. `KSBT-full` (checked in N5's script, not by me). I did not use that line. The F(k) and
+  I(x) that I did use are the ones the n = 10 values confirm.
 - By-product for N2 and N1: for a frozen core the complete α⁷ long-range term is
   (88Z⁴/(45πρ)) [ln(2αρ) + γ − 193/165 + ln(Z²k₀/2)], k₀ = 19.77 Ry. The first three terms are
   the published three-body term; the last is what the cross terms of E_L must supply. In
@@ -591,7 +594,7 @@ it. It does not favour the published 3D theory either: the singlet route exclude
   their method could be turned to the 2³P–3D intervals, and that a comb reference would bring
   kHz accuracy. That is the kind of measurement that would decide between LU16 and HU18.
 - On the theory side: an independent value of the potential's energy for real 3D wave
-  functions (N1), and N5's reading of the original papers. Neither can change the size by the
+  functions (N1), and a reading of the original papers. Neither can change the size by the
   100% that the triplet route needs (section 2.7).
 
 ### 4.3 What N1 must compute for 3³D₁
@@ -641,14 +644,16 @@ it. It does not favour the published 3D theory either: the singlet route exclude
 
 - **A1 F4, RV1 REPORT 4.5 and claim P-038** quote −0.008(37) and "2.5σ and 1.4σ". Their owners
   should add a dated correction (new journal entry or note; past entries are frozen).
-- **N5** (literature task, todo) should read the 1984 and 1987 originals and Au's later papers
-  for (a) the equation numbers, (b) whether the half-integer term is known, (c) published
-  values of this retardation energy for low-n D states, (d) how the n = 10 comparison of
-  section 2.9 ended after 1999 (Lundeen's review, doi:10.1016/S1049-250X(05)52004-4, is not
-  open). RV2 supplies the formulas to test against.
-- **N3** (blind check of RV1's model; started in the research chain during this run, commit
-  `d5e4799`, which I did not read) is still needed as a blind task; my agreement with RV1's
-  numbers is not blind.
+- **N5** (literature task) ran in parallel with this review and finished after section 2.9
+  was pushed; its note is `helium/approaches/N5_retardation_literature.md`, which I did not
+  review. It could not read the originals either. Still open, as library work: (a) the
+  equation numbers in the 1984 and 1987 originals, (b) whether the half-integer term is known,
+  (c) published values of this retardation energy for low-n D states, (d) how the n = 10
+  comparison of section 2.9 ended after 1999 (Lundeen's review,
+  doi:10.1016/S1049-250X(05)52004-4, is not open). RV2 supplies the formulas to test against.
+- **N3** (blind check of RV1's model) ran in the research chain during this review and is
+  done (claim P-051; I did not read or review it). My own agreement with RV1's numbers is
+  not blind and does not replace it.
 - **A cheap task:** blind re-transcription of the section 1.1 inputs and a script check, as
   the Sources rule requires before any of these numbers is used further.
 - **A lead I did not follow:** Y20 minus Morton 2006 is exactly the nonradiative mα⁶ term, and
