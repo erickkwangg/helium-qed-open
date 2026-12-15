@@ -123,6 +123,28 @@ def part_a():
     assert abs(g_ct(mp.mpf(10)**5) * mp.mpf(10)**20 - 4) < mp.mpf(10)**-3
     res["far_zone_ct"] = "4/x^4"
     say("A4. large x: g_CT -> 4/x^4 (the total's 11/4 is 4 from class CT and -5/4 from classes T and SS).")
+    # A5. two more far-zone terms of the total, and a published coefficient.  With b = -3 + beta(u), beta decaying:
+    #     g(x) = -x^-2 Int b/(u^2 (x^2+u^2)) du = (11/4)/x^4 - (3 pi/2)/x^5 + (Int beta du)/x^6 - ...
+    m0 = sp.integrate(b / u**2, (u, 0, sp.oo))
+    m2 = sp.integrate(b + 3, (u, 0, sp.oo))
+    m2_ct = sp.integrate(b_ct + 6, (u, 0, sp.oo))
+    assert sp.simplify(m0 + sp.Rational(11, 4)) == 0 and m2 == sp.Rational(23, 4) and m2_ct == 16
+    xv = mp.mpf(400)
+    with mp.workdps(60):
+        gv = -ns.B_closed(xv) / xv**5
+        c6 = (gv - mp.mpf(11) / 4 / xv**4 + 3 * mp.pi / 2 / xv**5) * xv**6
+        c6_ct = (g_ct(xv) - 4 / xv**4 + 3 * mp.pi / xv**5) * xv**6
+    assert abs(c6 - mp.mpf(23) / 4) < mp.mpf("1e-3") and abs(c6_ct - 16) < mp.mpf("3e-3")
+    res["far_zone_total"] = "(11/4)/x^4 - (3 pi/2)/x^5 + (23/4)/x^6"
+    res["far_zone_x6_numeric_at_400"] = float(c6)
+    say("A5. two more far-zone terms of the total (SymPy; checked numerically at x = 400): g -> (11/4)/x^4 - (3 pi/2)/x^5")
+    say("    + (23/4)/x^6, with 23/4 = Int_0^inf (b + 3) du (class CT alone: 4/x^4 - 3 pi/x^5 + 16/x^6).  In energy:")
+    say("    (11/(4 pi)) alpha S(-2)/R^5 - (3/2) S(-3)/R^6 + (23/(4 pi)) S(-4)/(alpha R^7).  The last term is printed in")
+    say("    arXiv:1007.1440v1 (LaTeX label ion-asymp, credited there to Feinberg and Sucher 1983) as")
+    say("    (23/(4 pi)) (e^2 lambda_C/a0^2) gamma(0)/r^7.  The two agree if gamma(0) is the coefficient of k^2 in the")
+    say("    core's polarizability, alpha_d(k) = alpha_d(0) + gamma(0) k^2 with k = omega/c, so gamma(0) = S(-4)/alpha^2 in")
+    say("    atomic units (my reading: the paper does not define gamma(0)).  This is the dipole's next term, not the")
+    say("    quadrupole far zone 91/(16 pi) of run 1, for which no published value was found.")
     return res
 
 

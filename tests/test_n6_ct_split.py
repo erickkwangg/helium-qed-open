@@ -33,6 +33,9 @@ def test_exact_part():
     assert res["ct_share_of_u2_u4_u5_u6"] == ["1", "1/4", "1/11", "1/32"]
     assert res["closed_form_vs_quadrature"] < 1e-18
     assert res["series"].startswith("pi/(2x^3) - 2/(3x^2) + pi/(8x)")
+    # the far zone of the total to two more orders; 23/4 is the coefficient printed in arXiv:1007.1440v1 (ion-asymp)
+    assert res["far_zone_total"] == "(11/4)/x^4 - (3 pi/2)/x^5 + (23/4)/x^6"
+    assert abs(res["far_zone_x6_numeric_at_400"] - 23 / 4) < 1e-3
 
 
 def test_per_excitation_function():

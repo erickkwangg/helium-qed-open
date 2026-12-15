@@ -8,7 +8,9 @@
   ],
   "closed_form_vs_quadrature": 2.01225558489125e-24,
   "series": "pi/(2x^3) - 2/(3x^2) + pi/(8x) + (2/15)(ln x + gamma - 23/15) - (pi/48) x",
-  "far_zone_ct": "4/x^4"
+  "far_zone_ct": "4/x^4",
+  "far_zone_total": "(11/4)/x^4 - (3 pi/2)/x^5 + (23/4)/x^6",
+  "far_zone_x6_numeric_at_400": 5.7498992249895
  },
  "B": {
   "2^3S_omega10": {

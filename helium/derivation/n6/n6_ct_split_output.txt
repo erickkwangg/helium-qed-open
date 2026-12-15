@@ -9,6 +9,14 @@ A3. series (SymPy): g_CT(x) = pi/(2x^3) - 2/(3x^2) + pi/(8x) + (2/15)[ln x + gam
     H(1s) sums); -(pi/48) x is 1/32 of the total's -(2 pi/3) x.  (The alpha^5 term does not come from a u^3
     term of the kernel, which is absent, but from the moment Int (b_CT + u^2)/u^4 du = 2/3.)
 A4. large x: g_CT -> 4/x^4 (the total's 11/4 is 4 from class CT and -5/4 from classes T and SS).
+A5. two more far-zone terms of the total (SymPy; checked numerically at x = 400): g -> (11/4)/x^4 - (3 pi/2)/x^5
+    + (23/4)/x^6, with 23/4 = Int_0^inf (b + 3) du (class CT alone: 4/x^4 - 3 pi/x^5 + 16/x^6).  In energy:
+    (11/(4 pi)) alpha S(-2)/R^5 - (3/2) S(-3)/R^6 + (23/(4 pi)) S(-4)/(alpha R^7).  The last term is printed in
+    arXiv:1007.1440v1 (LaTeX label ion-asymp, credited there to Feinberg and Sucher 1983) as
+    (23/(4 pi)) (e^2 lambda_C/a0^2) gamma(0)/r^7.  The two agree if gamma(0) is the coefficient of k^2 in the
+    core's polarizability, alpha_d(k) = alpha_d(0) + gamma(0) k^2 with k = omega/c, so gamma(0) = S(-4)/alpha^2 in
+    atomic units (my reading: the paper does not define gamma(0)).  This is the dipole's next term, not the
+    quadrupole far zone 91/(16 pi) of run 1, for which no published value was found.
 
 B. Class CT's part of the n = 2 remainders, split by core excitation energy (estimates)
    2^3S (Omega = 10): total remainder -3.646486 alpha^7 m (n6_spectral.py: -3.646486);  class CT -0.220625 (6.05% of it), classes T and SS -3.425861

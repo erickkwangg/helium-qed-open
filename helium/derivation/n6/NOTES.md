@@ -337,11 +337,14 @@ Run 3 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Explorat
 - **In the overlap region the two differ, far more for 2³P.** At 2 a.u. the published term is 5% (2³S) and 44% (2³P) below the model. For 2³P it is negative inside about 1.3 a.u. In total it is 0.93 (2³S) and 0.53 (2³P) of the model's value. The cause is the three pieces the model does not have: the nucleus pulling on the farther electron, and the pair force acting twice. For 2³P the nuclear × nuclear piece alone is −0.045.
 - This concerns α⁶, where the published theory has the exact operator. It changes no published number.
 
-**What it means for the remainder beyond α⁷** (*judgment*; two sizings and one computed number).
-- The pieces outside the model come from the motion of the farther electron and from the core as a whole, so from excitation energies of a few hartree. Per excitation, class CT's first term beyond α⁷ is x²/6 times its α⁶ term, with x = wRα (*exact* kernel split of section 10: CT has 1/4 of the α⁶ term and 1/32 of the next one). Weighting the α⁶ mismatch at each R with that factor gives 0.0002 to 0.003 α⁷m for 2³S and 0.001 to 0.013 for 2³P, for w between 4 and 16 hartree.
-- Second sizing. Class CT carries about 6% of the remainder (−0.22 α⁷m for the 2³S weight, N1's NOTES section 3). For the whole remainder, 13% comes from excitations below 10 Z² hartree (section 3). If the same share holds for CT (assumed, not computed), the part that could differ is 0.03 α⁷m; half of it is 0.015.
+**What it means for the remainder beyond α⁷** (`n6_ct_split.py`; the split is computed, the conclusion is a *judgment*).
+- Class CT's own part of the remainder, computed: per excitation the class has the closed-form function g_CT(x) = x⁻⁴[6 + 6G(x) + 2(3 − x²)F(x)/x − 3π/x] (F, G: the auxiliary sine and cosine integral functions of section 2). Its series gives N1's class-CT limits, π/(2x³) − 2/(3x²) + π/(8x) + (2/15)[ln x + γ − 23/15], then −(π/48)x; at large x it tends to 4/x⁴ (*exact*, SymPy; the closed form agrees with quadrature of its definition to 2 × 10⁻²⁴). Folded with the H(1s) spectrum and the contact weights: **−0.2206 α⁷m (2³S) and −0.2060 (2³P), 6.05% of each remainder**. The same code returns the totals −3.646 486 and −3.402 550, and classes T and SS give −3.4259 for 2³S, which is N1's value for RV1's model (−3.426).
+- Where it comes from: core excitations below 2 / 10 / 100 Z² hartree carry 1.6% / 8.1% / 32% of class CT's part (the whole remainder: 2.8% / 13% / 42%). So the excitations below 10 Z² hartree (40 hartree) carry only **−0.018 α⁷m (2³S) and −0.017 (2³P)** of it.
+- The pieces outside the model come from the motion of the farther electron and from the core as a whole, so from excitation energies of a few hartree. Even if the model's class CT were wrong by the full α⁶ mismatch for every excitation below 40 hartree, the error would be 0.07 × 0.018 = 0.001 (2³S) and 0.47 × 0.017 = 0.008 (2³P).
+- A second sizing, from the kernel: per excitation, class CT's first term beyond α⁷ is x²/6 times its α⁶ term, with x = wRα (1/4 of the α⁶ term, 1/32 of the next). Weighting the α⁶ mismatch at each R with that factor gives 0.0002 to 0.003 α⁷m for 2³S and 0.001 to 0.013 for 2³P, for w between 4 and 16 hartree.
 - Computed in run 2: the cross term of the two electrons' currents at the same order is 0.000 03 (2³S) and 0.000 34 (2³P) α⁷m (section 10).
-- New budget entry, "class-CT pieces outside the model": ±0.003 (2³S) and ±0.013 (2³P).
+- New budget entry, "class-CT pieces outside the model": ±0.003 (2³S) and ±0.013 (2³P). It cannot exceed 0.018 unless high excitations are affected too.
+- Caught by a check: I first wrote that class CT has no α⁵ term, because its kernel has no u³ term. The series check failed. The α⁵ term comes from a moment of the kernel, and is −2/(3x²), as in N1's table.
 
 **The three other terms of δH_A** (part A3, by structure).
 - Terms 3 and 4 contain [K, p_a²/2m]. That is zero when K is taken at the core's centre, which is the dipole form.
@@ -378,7 +381,7 @@ Budget (*judgment* unless marked):
 |---|---|---|---|
 | multipoles beyond dipole | 0.01 | 0.01 | shift computed (section 4) |
 | low excitations, two-electron | 0.004 | 0.004 | computed at leading order (section 10) |
-| class-CT pieces outside the model | 0.003 | 0.013 | sized (this section) |
+| class-CT pieces outside the model | 0.003 | 0.013 | sized, with the class's low-excitation part computed (this section) |
 | the outer electron's motion at high excitations | 0.03 | 0.03 | N1's scaling laws |
 | relativistic corrections to the core response | 0.03 | 0.03 | sized (section 7) |
 | numerical | 10⁻⁵ | 10⁻⁵ | three code paths |
@@ -394,8 +397,8 @@ Budget (*judgment* unless marked):
 3. The three other terms of δH_A are not evaluated with the real wave functions.
 4. Step 1: the quadrupole formula is not re-derived class by class; κ = 1/10 is assumed at every frequency; the octupole is sized. FARZONE_PLACEHOLDER
 5. Two sum rules (Σfw² and Σfw³) are used as standard results. One is checked numerically (section 10).
-6. The operators of arXiv:physics/0411168v1 (labels `52`, `57`, `69`) are my own transcription, with no blind check. The totals reproduce five published expectation values (Q9, Q19, Q20, Q23 and, in run 2, Q10 and Q18 through H3). That checks the pieces, not the paper's coefficients.
+6. The operators of arXiv:physics/0411168v1 (labels `52`, `57`, `69`) are my own transcription, with no blind check. The quadratures reproduce four published expectation values (Q9, Q19, Q20, Q23). That checks the pieces, not the paper's coefficients.
 7. Step 3's statement about NRQED is a judgment.
 8. No blind check yet. Task N6c (TASKS.md) asks for one.
 
-**Files added in run 3.** `n6_alpha6_ct.py` with `_output.txt` and `.json` (about 1 minute); `tests/test_n6_alpha6_ct.py` (5 tests: the exact part, the totals against the tabulated values, the same pieces as run 2, the approach to the model, one recomputed point).
+**Files added in run 3.** `n6_alpha6_ct.py` with `_output.txt` and `.json` (about 1 minute); `tests/test_n6_alpha6_ct.py` (5 tests: the exact part, the totals against the tabulated values, the same pieces as run 2, the approach to the model, one recomputed point). `n6_ct_split.py` with `_output.txt` and `.json` (seconds); `tests/test_n6_ct_split.py` (3 tests: the exact part, the per-excitation function, the fold recomputed).
