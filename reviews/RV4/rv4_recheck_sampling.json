@@ -59,5 +59,6 @@
   "centre_ratio_minus_1": 4.255962759103227e-06,
   "predicted_scale": 4.1229141313994104e-13
  },
- "worst_in_tables": 0.001234730967949793
+ "worst_in_tables": 0.001234730967949793,
+ "strong_field_worst": 2.220446049250313e-16
 }

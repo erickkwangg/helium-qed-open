@@ -10,6 +10,9 @@ rv4_checks.py (B2) and for lower-level rates as large as in the tables with coll
 The reference is the closed form (three Lorentzians), compared point by point and after the same
 one-Lorentzian fit, so that the fit's own (delta'/width)^2 effect drops out.
 
+A second part compares the solver, at strong fields, with the dense master equation that the second
+run wrote independently (rv4_recheck_dm.py), on one and the same small momentum ladder.
+
 All numbers are estimates (double precision).
 
 Usage:  python reviews/RV4/rv4_recheck_sampling.py
@@ -75,6 +78,23 @@ def main():
     out("   (kappa = 4, lowest pressure, smallest share) and far smaller at kappa = 2: the finite-power factors, which are")
     out("   0.6% to 5.8%, are not affected at the level they are quoted.")
     res["worst_in_tables"] = worst_tab
+    out("")
+    out("The same solver against the second run's dense master equation (rv4_recheck_dm.py) at strong fields:")
+    out("one ladder (n = -7..7, 30 states, no truncation of coherences), the same rates, total upper-level population")
+    import rv4_recheck_dm as dm                                   # noqa: E402  (second run's independent code)
+    N = 7
+    delta_t, Ga_t, Gb_t, gab_t, bg_t = 0.35, 0.6, 1.3, 1.0, 0.7
+    lad = dm.Ladder(N, Ga_t, Gb_t, gab_t - 0.5 * (Ga_t + Gb_t), bg_t)
+    Gs = Gobe(N, 2 * N, delta_t, Ga_t, Gb_t, gab_t, bg_t)
+    worst = 0.0
+    for (D, g1, g2) in [(0.3, 0.2, 0.2), (-0.4, 0.7, 0.5), (0.1, 1.2, 1.2), (0.0, 0.5, 0.0), (0.2, 0.0, 0.9), (-1.1, 2.0, 1.5)]:
+        a = Gs.fluorescence(D, g1, g2)
+        b = lad.upper_population(D, delta_t, 0.0, g1, g2)
+        worst = max(worst, abs(a / b - 1))
+        out(f"   D = {D:+.1f}, g1 = {g1}, g2 = {g2}: first run {a:.12f}, dense master equation {b:.12f}")
+    out(f"   largest relative difference: {worst:.1e}")
+    out("=> at any light power the first run's solver solves the same master equation as the second run's code.")
+    res["strong_field_worst"] = worst
     (HERE / "rv4_recheck_sampling.json").write_text(json.dumps(res, indent=1) + "\n")
     (HERE / "rv4_recheck_sampling_output.txt").write_text("\n".join(lines) + "\n")
 

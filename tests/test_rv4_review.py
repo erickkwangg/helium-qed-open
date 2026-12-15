@@ -198,6 +198,20 @@ def test_master_equation_on_a_small_ladder():
     assert vals[+delta] < vals[-delta] < 0               # both are dips; the one at +delta is deeper
 
 
+def test_first_solver_against_dense_master_equation_at_strong_fields():
+    """The first run's element-wise solver and the second run's dense master equation, written independently,
+    give the same upper-level population to all orders in both fields (one ladder, same rates)."""
+    dm = _load("rv4_recheck_dm")
+    gobe = _load("rv4_gobe")
+    N, delta, Ga, Gb, gab, bg = 6, 0.4, 0.5, 1.4, 1.1, 0.6
+    lad = dm.Ladder(N, Ga, Gb, gab - 0.5 * (Ga + Gb), bg)
+    G = gobe.Gobe(N, 2 * N, delta, Ga, Gb, gab, bg)
+    for D, g1, g2 in ((0.25, 0.3, 0.3), (-0.6, 1.1, 0.8), (0.0, 1.7, 1.7)):
+        a = G.fluorescence(D, g1, g2)
+        b = lad.upper_population(D, delta, 0.0, g1, g2)
+        assert abs(a / b - 1) < 1e-10, (D, g1, g2, a, b)
+
+
 def test_committed_master_equation_and_solver_checks():
     """Committed outputs of rv4_recheck_dm.py, rv4_recheck_sampling.py and rv4_recheck_convergence.py."""
     d = _json("rv4_recheck_dm.json")
@@ -209,6 +223,7 @@ def test_committed_master_equation_and_solver_checks():
     assert -0.025 < s["1.000|4.0"]["centre_ratio_minus_1"] < -0.012     # the first run's check B2 at recoil x 4
     assert abs(s["1.000|2.0"]["centre_ratio_minus_1"]) < 1e-3
     assert s["worst_in_tables"] < 2e-3
+    assert s["strong_field_worst"] < 1e-9                            # the two solvers agree at any light power
     c = _json("rv4_recheck_convergence.json")
     assert c["worst_change"] < 1e-3
 

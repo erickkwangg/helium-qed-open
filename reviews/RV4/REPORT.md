@@ -11,7 +11,7 @@ Conventions. δ = hν²/(2Mc²) = 144.29 kHz is the recoil frequency of the 588 
 1. **LU16's frequency is too high by b = 177 ± 29 kHz** under LU16's own procedure (one Lorentzian, zero power, then a straight line to zero pressure). The range over all defensible model choices is 149 to 206 kHz; the central model gives 170 kHz. The ± is the half-width of that range, not a standard deviation (the range read as a flat distribution has σ = 17 kHz). Corrected value: 510 059 755.352(28) − 0.177(29) = **510 059 755.175(40) MHz**.
 2. **The sign and the rough size are solid; the last 30 kHz are not.** The line is three unresolved Lorentzians: a hole in the lower level at ν₀ + δ, a peak in the upper level at ν₀ − δ, and atoms that fell back, at ν₀. The hole wins because 2³P₀ lives seven times longer than 3³D₁ (98 ns against 14 ns). Three separate codes give the same line shape (section 3.3), and it contains the published results I could compare with (section 3.2). For any way of sharing LU16's measured broadening between the two levels, b lies between 120 and 210 kHz. Where it lies inside that band depends on collision physics that LU16's data do not fix.
 3. **Not covered by the ±:** LU16's text was read once, by the owner (the paper is not open). The polarizations of LU16's beams are known only from its precursor paper (parallel); with crossed polarizations b would be about 288 kHz. LU16's power range and fit weights are not known. One collision datum comes from a preprint its authors withdrew.
-4. **The 3D table (item 4).** The 3¹D₂–3³D₁ interval's conflict goes from +0.142(31) MHz (3.7σ) to −0.036(42) MHz (0.7σ). The three measurements then agree on one shift, **x = +0.095(12) MHz** (χ² falls from 22.3 to 2.8 for 2 degrees of freedom). That is 3.6σ from published theory, 0.2σ below +0.100 and 0.9σ below +0.118.
+4. **The 3D table (item 4).** The 3¹D₂–3³D₁ interval's conflict goes from +0.142(31) MHz (3.7σ) to −0.036(42) MHz (0.7σ; the σ also count the 0.023 MHz uncertainty of the interval's theory, which the brackets leave out). The three measurements then agree on one shift, **x = +0.095(12) MHz** (χ² falls from 22.3 to 2.8 for 2 degrees of freedom). That is 3.6σ from published theory, 0.2σ below +0.100 and 0.9σ below +0.118.
 5. **Verdict.** After the correction the 3D data no longer contradict the lead, and with the C25 anchor they support it. The support is narrower than 3.6σ suggests:
    - 86% of the weight is one measurement, HU18, which gave +0.095(13) before any correction. RV4 removes the one "no" (LU16 alone moves from −0.047(28) to +0.130(40)); it adds little independent "yes". Without HU18 the other two give +0.091(33), 2.3σ from zero.
    - It depends on the anchor. With E_I(2³S₁) from CL21 + RE18 instead of C25, every x drops by 0.058 MHz: the data then sit 0.9σ from published theory and 1.5 to 2.0σ below the lead, and decide nothing.
@@ -47,7 +47,7 @@ with D = ν − ν₀. In words:
 
 ### 1.3 What the 586 nm filter sees
 
-3³D₁ decays only to 2³P₀, 2³P₁ and 2³P₂, with branching 5/9, 5/12 and 1/36 (*exact*, LS coupling, 6j symbols; `rv4_checks.py` A1). All three lines are at 588 nm, inside the filter's 20 nm band. 3³D₁ → 2³S₁ is not an electric-dipole transition; 2³S₁ is reached only through 2³P at 1083 nm, outside the filter. So the detector sees every decay with the same weight and the signal is proportional to the total 3³D₁ population, which is what the derivation uses. Only the 5/9 branch returns atoms to the laser-coupled level; that is β. An atom moved by a collision to 3³D₂ or 3³D₃ still fluoresces at 588 nm but cannot return to 2³P₀ (branching 0).
+3³D₁ decays to 2³P₀, 2³P₁ and 2³P₂ with branching 5/9, 5/12 and 1/36 (*exact*, LS coupling, 6j symbols; `rv4_checks.py` A1). (A far-infrared decay to 3³P is also allowed; its rate is smaller by roughly the cube of the frequency ratio and it is neglected.) All three lines are at 588 nm, inside the filter's 20 nm band. 3³D₁ → 2³S₁ is not an electric-dipole transition; 2³S₁ is reached only through 2³P at 1083 nm, outside the filter. So the detector sees every decay with the same weight and the signal is proportional to the total 3³D₁ population, which is what the derivation uses. Only the 5/9 branch returns atoms to the laser-coupled level; that is β. An atom moved by a collision to 3³D₂ or 3³D₃ still fluoresces at 588 nm but cannot return to 2³P₀ (branching 0).
 
 ### 1.4 Higher light power (`rv4_gobe.py`, `rv4_saturation.py`)
 
@@ -82,7 +82,7 @@ The natural width of the line is 12.88 MHz, not the 11.2 MHz LU16 quotes: 11.2 i
 
 ### 2.2 Why the straight line in pressure does not remove the effect
 
-Collisions shorten the life of the hole in 2³P₀ faster than that of the peak in 3³D₁, so b falls with pressure, steeply at first and then more slowly. In the central model b is 0.934, 0.810 and 0.723 δ at LU16's three pressures and 1.454 δ at zero pressure. A straight line through the three points meets zero pressure at 1.140 δ = 164 kHz: it removes part of the collisional change, not all of it, and it does not return the collision-free 210 kHz. The curvature the three points could show is 2 to 3 kHz, far below LU16's scatter. Part of LU16's "pressure shift" is this: the model's recoil term alone falls by 260 to 360 kHz/Torr between 100 and 200 mTorr (LU16: 633(173) kHz/Torr, sign not given in the reading).
+Collisions shorten the long life of the hole in 2³P₀ much more, in proportion, than the short life of the peak in 3³D₁, so b falls with pressure, steeply at first and then more slowly. In the central model b is 0.934, 0.810 and 0.723 δ at LU16's three pressures and 1.454 δ at zero pressure. A straight line through the three points meets zero pressure at 1.140 δ = 164 kHz: it removes part of the collisional change, not all of it, and it does not return the collision-free 210 kHz. The curvature the three points could show is 2 to 3 kHz, far below LU16's scatter. Part of LU16's "pressure shift" is this: the model's recoil term alone falls by 260 to 360 kHz/Torr between 100 and 200 mTorr (LU16: 633(173) kHz/Torr, sign not given in the reading).
 
 ### 2.3 Collisions: what is known
 
@@ -92,7 +92,7 @@ Measured or calculated, all for collisions with ground-state helium:
 |---|---|---|
 | broadening of 2³P₀–3³D₁ | 48.2(4.8) MHz/Torr | LU16 (owner's reading) |
 | broadening of 2³S–2³P (1083 nm) | 25.0(2) MHz/Torr, a full width | arXiv:physics/0401074v1, text after eq. (3); same number in the companion arXiv:physics/0401075v1, where the width is defined as a full width. **Both withdrawn by their authors (v2).** |
-| broadening of 2³S₁–3³D₁ (two-photon) | 35.6(1.7) MHz/Torr | DO97, Phys. Rev. Lett. 78, 3658 (1997), read in the reprint inside HAL tel-00204773 |
+| broadening of 2³S₁–3³D₁ (two-photon) | 35.6(1.7) MHz/Torr (atomic frequency) | DO97, Phys. Rev. Lett. 78, 3658 (1997), read in the reprint inside HAL tel-00204773 |
 | 2³P total scattering; 2³S total | 267 Å²; 140 Å² (calculated) | New J. Phys. 12, 065039 (2010), section 3 |
 | 2³P₀ → 2³P₁,₂; excitation transfer; diffusion | 68(3) Å² (measured, Schearer 1967 as quoted there), 75 calculated; 80; 91 | same |
 
@@ -127,7 +127,7 @@ How much of the lower level's collisions removes the atom from its velocity clas
 
 ### 2.5 Light power
 
-LU16 extrapolates centre and width to zero power at each pressure. With the density-matrix tables, a Gaussian beam, three power ranges (3–11, 5.5–22, 11–30 mW) and beams half to twice the assumed intensity, that extrapolation leaves b₀ larger than the weak-light value by a factor **1.006 to 1.058**. The tables are computed with the recoil scaled up (by 4 and by 2) to keep the momentum ladder short. At high power the result depends on that scaling, linearly (direct runs at ×4, ×2, ×1: successive differences in the ratio 2.1), so the factor is extrapolated to helium's own recoil with both a linear and a quadratic form and the envelope is used.
+LU16 extrapolates centre and width to zero power at each pressure. With the density-matrix tables, a Gaussian beam, three power ranges (3–11, 5.5–22, 11–30 mW) and beams half to twice the assumed intensity, that extrapolation leaves b₀ larger than the weak-light value by a factor **1.006 to 1.058**. The tables are computed with the recoil scaled up (by 4 and by 2) to keep the momentum ladder short. At high power the result depends on that scaling, linearly (direct runs at ×4, ×2, ×1: successive differences in the ratio 2.1), so the factor is extrapolated to helium's own recoil with both a linear and a quadratic form and the envelope is used. The precursor reports a saturation intensity of 1.3(4)·10³ W/m² for another line of the multiplet at 200 mTorr; I have not used it, because what it implies for this line depends on its definition. That is one reason for letting the intensity vary by a factor of four.
 
 A side result: in the model the width is not linear in power. A straight line through 5.5 and 22 mW overshoots the true zero-power width by 6 MHz. An overshoot of that size would by itself explain LU16's 5.6 MHz of excess width. That is a suggestion, not a finding: LU16's powers are not known. b does not care either way (section 2.4).
 
@@ -167,11 +167,11 @@ For orientation, outside the set: no collisions at all 210 kHz; all the loss in 
 | Code | Method | Agreement |
 |---|---|---|
 | `rv4_perturbative.py` (first run) | exact algebra, fourth order, all coherences | defines the closed form; re-run in the second run, output identical |
-| `rv4_gobe.py` (first run) | numerical density matrix, all orders, one momentum family | closed form at weak light to 10⁻³; generic Liouvillian to 3·10⁻¹⁶ |
+| `rv4_gobe.py` (first run) | numerical density matrix, all orders, one momentum family | closed form at weak light to 10⁻³; generic Liouvillian to 3·10⁻¹⁶; and, second run, the dense master equation of `rv4_recheck_dm.py` at strong fields on the same ladder to 2·10⁻¹⁶ (`rv4_recheck_sampling.py`) |
 | `rv4_recheck_dm.py` (second run) | the whole density matrix on a momentum ladder from a generic master equation, dense algebra, velocity average over 16 to 28 offsets; nothing assumed about where resonances sit | closed form to 1.5·10⁻⁴ for a resolved doublet with return and dephasing, to 1.4·10⁻³ with helium's rate ratios; the stronger component is at +δ and belongs to the longer-lived lower level |
 | `rv4_recheck.py` (second run) | rate equations on a velocity grid, numerical convolutions, own fit routine | three components with areas 1 : 0.2414 : −0.4500 (formula 0.2414, −0.4500) at +0.996 δ, −0.996 δ and 0; helium without collisions +1.4533 δ (formula 1.4537); the loss model at five shares within 0.02 kHz of the first run; 22 kernel rows within 0.17 kHz |
 
-The third is the one that tests the sign: the positions come out of kinetic energies alone.
+The third is the one that tests the sign: the positions come out of kinetic energies alone. It also shows that the first run's solver and my code solve the same equations at any light power, so the finite-power tables rest on two implementations, not one.
 
 ### 3.4 What the data themselves ask of b (no line-shape model; `rv4_3d_table.py` section 3)
 
@@ -193,7 +193,7 @@ Right in the first run, and how I know: the three-Lorentzian form, the vanishing
 
 ## 4. Consequences for the 3D comparison (item 4)
 
-Inputs as in RV3 (`reviews/RV3/rv3_inputs_blind.json`): anchor C25 with 0.006 MHz, Y20's theory uncertainty 0.023 MHz. Only LU16's row moves; x(DO97) = +0.015(56) and x(HU18 + RE18) = +0.095(13) stay. The last column includes the theory's and the anchor's uncertainty.
+Inputs as in RV3 (`reviews/RV3/rv3_inputs_blind.json`): anchor C25 with 0.006 MHz, Y20's theory uncertainty 0.023 MHz. Only LU16's row moves; x(DO97) = +0.015(56) and x(HU18 + RE18) = +0.095(13) stay. The interval's bracket is the experimental uncertainty (with u(b) in the bold row); its σ column also counts Y20's 0.023 for the interval's theory. The last column includes the theory's and the anchor's uncertainty.
 
 | b (kHz) | interval, theory − exp. (MHz) | σ | x(LU16 + H24) | common x | χ² (2 dof) | σ from 0 / +0.100 / +0.118 |
 |---|---|---|---|---|---|---|
@@ -243,12 +243,12 @@ A subagent read the sources (list in `sources.sha256` and section 8); I re-read 
 | WW25 | 2³S₁–8³D₁, 2 × 544 nm | two | not read | abstract only |
 
 - **Answer:** LU16 is the only one-photon saturation line without a recoil correction among the inputs of the 3D and n = 2 comparisons. The Florence line is the other saturation measurement in RV3's input list (RV3 called LU16 the only one); it carries a correction.
-- The same laboratory's 2013 singlet lines (2¹S₀–2¹P₁ at 2058 nm and 2¹P₁–3¹D₂ at 668 nm, both saturation spectroscopy in discharge cells) were not read. Their recoils are 11.8 and 111.7 kHz against uncertainties of 183 and 268 kHz. HU18 states that its two-photon value is 25 times more precise than their sum and agrees with it. They cannot test or disturb a 0.1 MHz effect.
+- The same laboratory's 2013 singlet lines (2¹S₀–2¹P₁ at 2058 nm and 2¹P₁–3¹D₂ at 668 nm, both saturation spectroscopy in discharge cells) were not read. Their recoils are 11.8 and 111.7 kHz against uncertainties of 183 and 268 kHz (from the abstracts, through the subagent). HU18 states that its two-photon value is 25 times more precise than their sum and agrees with it. They cannot test or disturb a 0.1 MHz effect.
 - HU18's printed 3³D₁–3¹D₂ interval, 101 143.889(29) MHz, is built from LU16, so it moves with b.
 
 ## 6. What would test this (proposals; the owner decides)
 
-1. **LU16's other lines.** The paper measured several 2³P_J–3³D_J′ lines. The recoil displacement differs from line to line (lifetimes are shared, branching and sublevel structure are not), so the paper's own 2³P intervals, compared with the kHz-level values from 1083 nm, would test the model without any 3D theory. The owner's reading does not list those frequencies.
+1. **LU16's other lines.** The paper's title covers the 2³P → 3³D lines of both isotopes. The recoil displacement differs from line to line (lifetimes are shared, branching and sublevel structure are not). If the paper gives more than one ⁴He line, its own 2³P intervals, compared with the kHz-level values from 1083 nm, would test the model without any 3D theory. The owner's reading does not list those frequencies.
 2. **Polarization.** Crossing the two linear polarizations should raise the fitted centre by roughly 0.12 MHz (288 against 164 kHz in the central model, section 2.7). That is a short test for anyone with the apparatus.
 3. **Lower pressure.** Below 100 mTorr b should rise towards 210 kHz, that is, the fitted centre should bend upwards from LU16's straight line.
 4. RV3's proposal stands: the 2³S₁–3³D₁ two-photon line in a beam or trap to 15 kHz settles the 3D question without any of this.
@@ -256,7 +256,7 @@ A subagent read the sources (list in `sources.sha256` and section 8); I re-read 
 ## 7. Limits of this review
 
 - LU16 is not open. Everything about it comes from the owner's reading (one transcription) and the open precursor.
-- Both runs are the same model. The second run's codes share no functions with the first run's derivation and solver, but a shared blind spot in the physics is possible. A specialist in saturation spectroscopy should read sections 1 and 2.
+- Both runs are the same model. The second run's line-shape codes (`rv4_recheck.py`, `rv4_recheck_power.py`, `rv4_recheck_dm.py`) use no function of the first run's, but a shared blind spot in the physics is possible. A specialist in saturation spectroscopy should read sections 1 and 2.
 - The collision model is the weak part. It rests on three measured broadenings (one from a withdrawn preprint, one read in a thesis reprint), one set of calculated cross sections, and two-level models.
 - Hall, Bordé and Uehara 1976 was not read. Bordé's 1976 note was read once. DO97's and WW25's own texts, Z17 and the 2013 singlet papers were not read.
 - The sources asked nothing of the reviewer: no instruction-like text was found in any downloaded file.
