@@ -1,0 +1,35 @@
+N6 run 4: the sum rules Sum f w^2 and Sum f w^3 for the two-electron Hamiltonian, derived (exploratory, D-010)
+====================================================================================================
+A1. Commutators for an arbitrary potential V(r1, r2) acting on an arbitrary psi(r1, r2) (SymPy):
+    X = x1:  [H, X] psi = -(d/dX) psi,   [H, [H, X]] psi = (dV/dX) psi   (d/dX = sum of d/dx_a over X)
+    X = x1 + x2:  [H, X] psi = -(d/dX) psi,   [H, [H, X]] psi = (dV/dX) psi   (d/dX = sum of d/dx_a over X)
+A2. Closure, checked in exact rational arithmetic on one 6 x 6 model (the identity holds for any Hermitian H and X):
+    Sum_n w_n^k |X_n0|^2 = <0|X (H - E0)^k X|0> exactly for k = 0..4 (values 10.5798508, 46.52332909, 337.3664206, 2780.134273, 24626.95916; exact fractions in the .json),
+    and (H - E0) X|0> = [H, X]|0>.
+    So Sum w^2|X|^2 = <[H,X]0|[H,X]0>, Sum w^3|X|^2 = <[H,X]0|[H,[H,X]]0>, Sum w^4|X|^2 = <[H,[H,X]]0|[H,[H,X]]0>.
+A3. Integration by parts (identities for arbitrary real psi and V; the total derivative integrates to zero):
+    k = 1: -psi x psi_x = (1/2) psi^2 - d/dx[x psi^2/2]                 => Sum w|x|^2 = 1/2 (TRK; Sum f = 1)
+    k = 3: (-psi_x)(V_x psi) = (1/2) psi^2 V_xx - d/dx[psi^2 V_x/2]      => Sum w^3|x|^2 = (1/2)<V_xx>
+    k = 4: no integration by parts               => Sum w^4|x|^2 = <(V_x)^2>
+    Summed over x, y, z with f_n = (2/3) w_n |<n|r1|0>|^2:
+      Sum f = 1,  Sum f w^2 = (2/3)(1/2)<lap_1 V> = (1/3)<lap_1 V>,  Sum f w^3 = (2/3)<|grad_1 V|^2>.
+A4. The Laplacian of helium's potential in electron 1 (SymPy):
+    lap_1 V = 0 wherever r1 != 0 and r1 != r2 (lap 1/|r| = 0 for r != 0; -Z/r2 does not depend on r1).
+    flux of grad_1 V through a small sphere around r1 = 0: 4 pi Z; around r1 = r2: -4 pi (the other terms of V
+    give a flux that vanishes with the radius).  So lap_1 V = 4 pi Z delta^3(r1) - 4 pi delta^3(r12), and
+      Sum f w^2 = (4 pi Z/3) <delta^3(r1)> - (4 pi/3) <delta^3(r12)>.
+    A spatially antisymmetric (triplet) wave function vanishes at r1 = r2, so <delta^3(r12)> = 0 and
+      Sum f w^2 = (4 pi Z/3) <delta^3(r1)>: N1's contact weight (for 2^3S and 2^3P).
+A5. Check without distributions, for a one-electron s state (V = -Z/r):
+    -Int psi grad psi . grad V d^3r = -2 pi Z [psi^2] from 0 to inf = 2 pi Z psi(0)^2 for any regular s state,
+    so Sum f w^2 = (2/3) 2 pi Z psi(0)^2 = (4 pi Z/3) psi(0)^2, the contact form, with no delta function.
+    hydrogenic 1s (Z = 1): Sum f w^2 = 4/3 from the direct form = (4 pi/3) psi(0)^2
+    hydrogenic 2s (Z = 1): Sum f w^2 = 1/6 from the direct form = (4 pi/3) psi(0)^2
+    run 1 summed the exact oscillator strengths to these values: differences 4.74e-22 (1s) and 6.95e-23 (2s)
+    (n6_spectral.json).  So the sum rule is checked against the exact spectrum for two states, and derived above.
+
+Result (exact): for the two-electron atom, with f_n = (2/3) w_n |<n|r1|0>|^2 over all two-electron states n,
+    Sum f = 1,   Sum f w^2 = (4 pi Z/3)<delta^3(r1)> - (4 pi/3)<delta^3(r12)>,   Sum f w^3 = (2/3)<|grad_1 V|^2>,
+and <delta^3(r12)> = 0 for triplet states.  These are the identities N1 (contact weight) and run 2 (D3) used.
+
+total time 0 s
