@@ -845,3 +845,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 
   Claim P-051 (derived, exploratory; RV2 took P-048 to P-050 in parallel); P-038's "Checked by" column updated.
 - Status: done
+
+## 2026-12-15 04:00 UTC — N5 How Rydberg-helium theory treats retardation
+- Did: a literature task, as lead. I asked how the older theory of high-n helium handles the delayed (retarded) force between the two electrons without expanding in α, and what it says about the 3D levels.
+  - Read Babb's 2010 review (arXiv:1007.1440v1) and other open papers (Sucher 1996, the modern nD and α⁷ papers, Drake's 2025 Rydberg papers).
+  - Fetched abstracts of 17 originals by script (`n5_fetch_records.py`). The 1978–1989 originals themselves are paywalled and were not read.
+  - Checked the printed formula exactly in SymPy (`n5_check_printed_kernel.py`; 2 new tests).
+  - Notes: `helium/approaches/N5_retardation_literature.md`. Exploratory (D-007).
+- Found:
+  - **How the old theory treats it.** As one effective potential between the He⁺ core and the outer electron, exact in α·r. Two groups derived it by different methods (Au–Feinberg–Sucher 1984; Babb–Spruch 1987, "identical"). It is claimed valid down to a few Bohr radii. Modern theory treats the same physics one order of α at a time and cites none of this work. The modern 3D papers never mention retardation.
+  - **Half-integer powers.** No source I could read states one. The printed short-distance expansions use whole powers of 1/r. The √s term that N3 and RV2 found follows from the printed formula, but nobody seems to have written it down. My view (*judgment*): it points to a scale that standard NRQED does not have, so N1 should test whether it survives when the outer electron is allowed to recoil.
+  - **3D states.** I found no published number for the retardation energy beyond α⁶ of a 3D level. Babb–Spruch 1988 is the likely place, but I could not read it. Measurements tested this potential only on high-L n = 10 states, much farther out than 3D:
+    - confirmed to 10% in 1990;
+    - a 1995 measurement said "either the expected long-range Casimir effect is not present, or … new long-range physics". I found no resolution.
+  - **Checks.** The printed formula reproduces the Kelsey–Spruch far-zone coefficient 11/(4π) exactly. Its moments agree with RV2's.
+  - **A misprint in Babb's review:** its β(k) line has the wrong sign of E_k² and does not reproduce its own F(k). RV2 did not use that line, so no number changes.
+  - **For the 3³D₁ tension (*judgment*):** the literature supports RV2's −0.12 MHz prediction over RV1's −0.10, so there is no escape on the theory side. But I found no test of the formula at 3D distances, and its most precise n = 10 test is unresolved. The 3D test stays open, as RV2 said.
+  - Nothing in the papers asked me to act outside the rules.
+- Tests: the full suite ran in four parallel groups (13–16 min each), with a different split of files than earlier runs:
+  - 478 passed, 6 skipped, 9 failed;
+  - 2 of the passes are the new N5 tests;
+  - all 9 failures are in `tests/test_n2_l2a_cross.py`, `test_n2_l1ee_cross.py` and `test_n2_l3first_cross.py`, each a precision threshold missed (for example 1.7 × 10⁻²¹ against 10⁻⁴⁰).
+  - Run alone, those three files pass: 17 passed.
+  - So the failures depend on test order, not on this task's change. The N2 helper modules set the global `mpmath` precision when they are imported, and in my grouping another module imported later set it lower before those tests ran (`tests/test_h2_run4.py` and `tests/test_h4_ee.py` also set it). This was already there; I did not fix it because it is outside N5. A future task could make those tests set `mp.dps` inside each test.
+  - `tests/test_agent_tools.py` and `tests/test_smoke.py` were run again after the edits to TASKS.md, CLAIMS.md and this journal.
+- Next: N1 (preflight picks it next). R3 and N2b also remain, so the setup phase is not complete. Proposed library work (no task added): read the 1984–1989 originals and the 1997 long paper on the n = 10 F–G interval. Claim P-052 (derived, exploratory).
+- Status: done

@@ -85,7 +85,7 @@ Nothing in the sources asked me to act outside the rules.
   - the "long-range interaction" picture (LRI): the polarization-potential expansion plus the retarded potential.
 - **HDAL90** (abstract, n = 10, L = 4–7, sixteen intervals below 1 kHz): the data "confirm the predicted contributions from 'retardation' forces due to two-photon exchange to better than 10%".
 - **DY92** (abstract): SAT and LRI "come into agreement, thereby resolving what appeared to be a discrepancy". An excerpt shown by a search engine (not the paper): if the "small residual Casimir-Polder modifications, denoted by Au and Mesa as ΔV″_ret, are added to SAT", SAT should agree with LRI at high L.
-- **SRH95** (abstract): the 10 ³F₃–¹G₄ interval to 200 ppb. Against "recent high-precision variational calculations", "the comparison indicates either that the expected long-range Casimir effect is not present, or the presence of new long-range physics". I found no later source that settles this. Lundeen's review (Adv. At. Mol. Opt. Phys. 52, 161 (2005)) and Stevens and Lundeen, Comments Mod. Phys. 1, 207 (2000) are the places to look; not read.
+- **SRH95** (abstract): the n = 10 ⁺F₃–⁺G₄ interval (the authors' labels for singlet–triplet-mixed levels) to 200 ppb, 2017.3258(4) MHz. Against "recent high-precision variational calculations", "the comparison indicates either that the expected long-range Casimir effect is not present, or the presence of new long-range physics". I found no later source that settles this. Lundeen's review (Adv. At. Mol. Opt. Phys. 52, 161 (2005)) and Stevens and Lundeen, Comments Mod. Phys. 1, 207 (2000) are the places to look; not read.
 - **HES92** and BAB10 (section "An electron and an ion"):
   - Au 1985's dispersion theory gives the next relativistic term as (9/16)α²r⁻⁶. Hessels 1992's perturbation theory and Drake 1992 disagree with it.
   - BAB10 calls this "an unresolved discrepancy between the dispersion theoretic result and perturbation theoretic results at O(α² r⁻⁶) for small r" (as of 2010). It is a term of order mα⁴, beyond the dipole potential.
@@ -136,7 +136,7 @@ Nothing in the sources asked me to act outside the rules.
   - The text after eq. `KSBT-full` prints F(k) = α_d(k) − 2(k/α)β(k) with β(k) = ½ Σ f_u/[E_u0(E_u0² + E_k²)].
   - This does **not** reproduce the F(k) printed after eq. `ION-ALL`, Σ f_u/[E_u0(E_u0 + E_k)], whether α_d(k) is read at real or imaginary frequency.
   - It does, exactly, if β(k) has E_u0² − E_k², with α_d at real frequency (BAB10's definition after eq. `CP`) and E_k = ħck.
-  - Static limit: β(0) = ½S(−3) = 43/(8Z⁶), the value printed after eq. `KSBT-short`, so the misprint is in the sign of E_k² only.
+  - Both signs give the same static limit, β(0) = ½S(−3) = 43/(8Z⁶) for a hydrogenic core (the value printed after eq. `KSBT-short`; S(−3) not recomputed here), so the static value cannot tell them apart. The difference matters only for k > 0.
   - RV2 used eq. `ION-ALL`'s F(k) directly, so **no RV2 number is affected**. N1 should not take β(k) from BAB10's printed line.
 - The reading E_k = ħck (photon energy), which RV2 assumed because BAB10 does not define E_k, is the only reading under which the two printed forms of F(k) agree. It is therefore supported, though not proven.
 
