@@ -355,6 +355,18 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   4. Commit your numbers. Then compare them by script with P-054(d), P-055(c) and P-056(a), within the stated u.
 - Done when: your numbers are committed before the comparison, the comparison script's output is committed, and the "Checked by" column of P-054 to P-056 is updated. Set them to `reproduced` only if they agree within u and the code path is independent (CLAUDE.md).
 
+### N6 — The retardation energy where the outer electron overlaps the core `waived` `fable`
+- Status: todo
+- Prerequisites: N1
+- Notes: added by the owner on 2026-12-15 (DEVIATIONS.md D-010), from N1's NOTES.md section 6, item 2. Runs in the research chain on claude-fable-5-2 at max effort. Exploratory. May span several runs; leave precise notes at the end of each. Read `helium/derivation/n1/NOTES.md` (sections 2, 4b, 4d and 6) and `reviews/RV2/REPORT.md` section 2.7 first. Code in `helium/derivation/n6/`, notes in `NOTES.md` there.
+- Why: N1 gives the remainder beyond α⁷ as −3.65 ± 0.6 α⁷m for 2³S (−3.40 for 2³P), against the anomaly's −3.505(384). About 60% of it comes from r₂ < 4 a.u., where the long-range (frozen-core, static, dipole, no-exchange) potential is not derived. The ±0.6 is a judgment from simpler weights and sized, uncomputed corrections: mainly the core's quadrupole response and exchange inside the potential. Until that region is computed, the n = 2 match is consistent with the lead but does not test it.
+- Do, in this order (stop and write up if a step shows the lead cannot hold):
+  1. **Quadrupole and higher multipoles of the core response** in the same two-photon-exchange formalism as N1 (all three classes T, SS, CT), as a function of r₂, then averaged with the project's 2³S and 2³P weights. Exact limits where they exist: the known static quadrupole polarizability term and its retarded form at large r₂.
+  2. **A two-electron evaluation in the overlap region.** Replace the dipole, static-outer-electron form by the full photon couplings e^{ik·r} of both electrons, with the correlated, antisymmetrized 2³S and 2³P wave functions of `helium/wavefunctions/` (exchange included), for the classes that carry the α⁷ three-body logarithm. Choose the formulation, for example an imaginary-frequency Casimir–Polder form with the two-electron response, or NRQED with the photon-energy regions split, and justify it in the notes. **Key check:** expanded in α, the result must reproduce, with the same wave functions, the published α⁶ retardation terms and the α⁷ three-body term with −193/165 (X1, H3). Its large-r₂ part must match N1's potential.
+  3. **The √α question** (N1's route (a)). Say whether the half-integer term N1 found, (4Z⁵a_c/(3π²)) α^{1/2} ⟨4πδ³(r₁) r₂^{−1/2}⟩, survives with the two-electron treatment, and whether standard NRQED with a scale m α^{1/2} would produce it.
+  4. **The result.** The remainder beyond α⁷ for 2³S and 2³P with u, split into the part computed in this task and what still rests on N1's long-range form, compared with the anomaly. Aim for a model uncertainty below about 0.25 α⁷m (two-thirds of the anomaly's error bar), so that the comparison is a test. If that is not reachable, say what limits it.
+- Done when: steps 1–4 are done or a step shows why the next cannot be; the 2³S and 2³P remainders are given with u and compared with the anomaly; the α-expansion check of step 2 passes in code (or its failure is explained); claim at `derived`; a blind checker task N6c is added to this file.
+
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo
 - Prerequisites: N1
