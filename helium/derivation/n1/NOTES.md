@@ -1,0 +1,107 @@
+# N1 — The three-body retardation energy without the α expansion (exploratory, D-007)
+
+Lead task, run 1 on 2026-12-15 by claude-opus-5-5 (GitHub Actions). Everything here is **exploratory** (DEVIATIONS.md D-007). Results marked *exact* are SymPy identities checked in code; numbers are **estimates** with the uncertainty stated. *Judgment* marks my opinions.
+
+Status after run 1: **the kernel is done** (derivation, identity with the literature potential, the three limits, numerics). **Not done yet:** the evaluation with the project's 2³S, 2³P and 3D wave functions, the comparison with the anomaly and the 3D measurements, the claim for those numbers, and the blind checker task N1c. Section 6 says exactly where to resume.
+
+## 1. What N1 asks, and what this run did
+
+TASKS.md asks for: the two-photon exchange between a bound core electron and an outer electron, with the exact nonrelativistic core response and the exact retardation phase; all time orderings; both couplings of the outer electron (seagull and p·A); the Coulomb–transverse exchange. Three limits in code: the α⁶ term, the published α⁷ three-body term with −193/165, the Kelsey–Spruch far zone 11/(4π). RV2 (REPORT.md section 4.4) proposed that the target be the Au–Feinberg–Sucher (AFS) kernel as a *function*, not only its limits.
+
+This run:
+- `n1_kernel_derivation.py` (*exact*, 15 s): derives the energy from time-ordered perturbation theory in Coulomb gauge, class by class, and proves that the sum equals the AFS potential as printed in arXiv:1007.1440v1 (eq. label `ION-ALL`, RV2's transcription), for any core spectrum. Then derives all limits from its own formula, class by class.
+- `n1_kernel_numerics.py` (*estimates*, 3 min): evaluates the derived formula by imaginary-frequency quadrature and compares it with RV2's real-frequency numbers (complete potential and RV1's model) and with N3's blind numbers for RV1's model.
+
+I read, as N1's lead may: RV1 FINDINGS.md sections 0–5, RV2 REPORT.md sections 0, 2 and 4, RV2's `rv2_kernel_exact.py`, N3's NOTES.md and `n3_derive.py`/`n3_kernel.py`. I reuse N3's closed-form hydrogen response J(ζ) (Lerch form) in the numerics, nothing else.
+
+## 2. The derivation (`n1_kernel_derivation.py`)
+
+**Setup.** Gaussian atomic units (ħ = m = e = 1, c = 1/α), electron charge −1, H = Σ_a (p_a + A(r_a)/c)²/2 + V_Coulomb + H_rad, so each electron has the vertices (1/c)p·A and A²/(2c²). The core electron is in the dipole approximation; for the derivation it is one oscillator (excitation energy w, oscillator strength f; ⟨n|p|0⟩ = iw⟨n|r|0⟩ from p = i[H, r]). Any real core is a positive sum of oscillators, so identities proved per oscillator hold for the 1s core. The outer electron sits at R, static (its excitation energies are neglected against w and the photon energy K = ck) and is kept to first order in 1/m: for a real, localized wave packet ⟨(ε·p)g⟩ = −(i/2)ε·∇g and ⟨g(ε·p)⟩ = +(i/2)ε·∇g. The dipole part of the core–outer Coulomb interaction is V_C = r₁·R/R³.
+
+**Diagram classes.** A small engine walks every ordering of the vertices, tracks the core state, the photons in flight and the order of the outer-electron operators, and applies Rayleigh–Schrödinger signs (each resolvent −1/E):
+
+| Class | Vertices | Orderings | Sum of (matrix-element phases)/(energies) |
+|---|---|---|---|
+| T (RV1's mechanism) | core p·A twice, outer seagull | 3 | w²d² · 2(w+K+K′)/((w+K)(w+K′)(K+K′)) (N3's sum, recovered) |
+| SS | core seagull, outer seagull | 2 | −1/(K+K′) per ordered photon pair |
+| CT (Coulomb–transverse) | V_C, core p·A, outer p·A | 6 | d²(ε·∇f) · (−2/(w+K)); the i's cancel |
+
+**Gauge structure (*exact*).** With the Thomas–Reiche–Kuhn sum Σf = 1, T + SS = −Σ f K K′/((w+K)(w+K′)(K+K′)): the length-gauge (E·d) form. The core seagull removes the constant that the velocity form of T carries. RV1's model keeps T only; that is the origin of its spurious far-zone 1/R³ term (section 3).
+
+**Imaginary frequency (*exact*).** −KK′/((w+K)(w+K′)(K+K′)) = −(2/π)∫₀^∞dξ KK′ξ²/((w²+ξ²)(K²+ξ²)(K′²+ξ²)) and 1/(K(w+K)) = (2w/π)∫₀^∞dξ 1/((w²+ξ²)(K²+ξ²)), checked by partial fractions in ξ² (SymPy's own `integrate` returned a wrong closed form for the three-factor case; the script says so and checks one value numerically). The photon sums give the Coulomb-gauge transverse propagator D(ξ/c, R) (its two Fourier pairs checked in SymPy), and −4π(ξ/c)²D + G_L = G exactly, where G = (∇∇ − q²)e^{−qR}/R is the full field of an oscillating dipole and G_L = ∇∇(1/R) its instantaneous Coulomb part.
+
+**Result (*exact*).** With u = ξR/c:
+
+- E_T+SS = −(8π/c⁴)∫dξ ξ²α_A(iξ) Tr D² and E_CT = (4/c²)∫dξ α_A(iξ) Tr[D G_L].
+- Both are the Casimir–Polder form with the free-charge (Thomson) response α_B(iξ) = 1/ξ² of the outer electron:
+  **E(R) = −(1/2π)∫₀^∞dξ α_A(iξ) ξ⁻² [Tr G² − Tr G_L²] = −(1/(πR⁶))∫₀^∞dξ α_A(iξ) ξ⁻² [e^{−2u}(u⁴+2u³+5u²+6u+3) − 3].**
+- R⁶ Tr G_T² = 2e^{−2u}(u⁴+2u³+5u²+6u+3) − 4e^{−u}(u²+3u+3) + 6 (T + SS) and R⁶·2Tr G_T G_L = 4e^{−u}(u²+3u+3) − 12 (CT). The one-photon e^{−u} terms cancel in the sum.
+
+**Equality with the printed potential (*exact*).** The Mellin transforms in R of my E(R) and of AFS's V(r) = (α/π)∫dk k⁴ F(k) I(kr), for one oscillator, have ratio exactly 1 (`gammasimp`), and 40-digit evaluation at five complex points of the strip 4 < Re z < 5 agrees to 10⁻⁴². A direct evaluation of both at one radius (w = 1/2, c = 137, R = 300) agrees to 6 × 10⁻¹² (quadrature). So **the AFS potential is exactly the sum of the three classes T, SS and CT**, derived here from the Hamiltonian; until now the project had it only as a transcription (RV2).
+
+**Left out, and why** (each is a statement about the model, not computed): the Coulomb–Coulomb term (the nonrelativistic polarization potential, inside the Schrödinger energy; its dynamic part is the nonadiabatic correction of standard Rydberg theory); two outer p·A vertices (suppressed by K/(mc²), a recoil correction); spin (magnetic) couplings; the core's quadrupole and higher multipoles; the outer electron's own excitation energies in the denominators (static limit). Exchange and penetration are outside a long-range potential altogether. Their sizes at n = 2 are the open question of section 6.
+
+## 3. The limits, from this derivation's own formula (`n1_kernel_derivation_output.txt` section H)
+
+Mellin analysis of each class (*exact*), with the H(1s) sums S(−1) = 2, S(0) = 1, S(1) = 2/3, S(2) = 4/3, α(0) = 9/2 and k₀ the 1s Bethe-logarithm energy in Ry. Z = 1 scaling, s = Z²αR, E = α⁵(Z⁴/(πR))U(s) hartree.
+
+| Term in U(s) | T (RV1's mechanism) | SS | CT | Total | Known result |
+|---|---|---|---|---|---|
+| α⁴: s⁻³ | 0 | 0 | π | **π** | α²/(Z²R⁴) (Babb, KSBT-short) |
+| α⁵: s⁻² | 0 | −1/2 | −2/3 | **−7/6** | −(7/(6π))α³/R³ (Araki–Sucher tail) |
+| α⁶: s⁻¹ | π/4 | 0 | π/12 | **π/3** | Z²α⁴/(3R²); **limit 1 passes** |
+| α⁷ log: coefficient of ln s | 80/45 | 0 | 8/45 | **88/45** | 88/45 of PYP20/X1 |
+| α⁷ constant c (next to ln s + ln(k₀/2)) | (11/10)ln 2 + γ − 17/15 | — | γ − 23/15 | **ln 2 + γ − 193/165** | **limit 2 passes**: (88Z⁴/(45πR))[ln(2αR) + γ − 193/165 + ln(Z²k₀/2)], the published three-body term with the partner ln(Z²k₀/2) |
+| far zone, αα_d/R⁵ (×1/π) | −5/4 | 0 | 4 | **11/4** | Kelsey–Spruch 11/(4π); **limit 3 passes** |
+| far zone, α³/R³ (×1/π) | +1/2 | −1/2 | 0 | **0** | none (the 1/R³ of RV1's model is cancelled by SS) |
+
+- RV1's mechanism (T) is reproduced with its own constant (11/10)ln 2 + γ − 17/15 and its far zone (−5/(4π), +α³/(2πρ³)), as RV1 and N3 found.
+- **The 8/88 of the α⁷ logarithm that RV1's model leaves out is the Coulomb–transverse exchange**, with constant γ − 23/15. The core seagull (SS) is a pure −α³/(2πR³) at every distance: it touches only the α⁵ term and cancels the model's far-zone 1/R³.
+- So the α⁴ term is pure Coulomb–transverse (the Breit–Coulomb polarization term), and the α⁶ term splits 3/4 (T) to 1/4 (CT), as RV2 found by comparing kernels.
+
+## 4. Numbers (`n1_kernel_numerics_output.txt`)
+
+T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = (power terms) + (4/(3π))T(s). Quadrature at 40 digits, the core response α₁(iξ) from N3's closed form (checked here: α(0) = 9/2, ξ²α → 1, S(−4) = 319/12, ∫α dξ = π).
+
+| s | T total (N1) | RV2 T_complete | T of RV1's mechanism (N1) | CT (N1) |
+|---|---|---|---|---|
+| 0.001 | −21.640 615 523 | −21.640 615 526 | −19.260 448 768 | −2.380 167 |
+| 0.0823 | −5.949 944 761 | −5.949 944 783 | −5.134 805 684 | −0.815 139 |
+| 0.3 | −3.149 791 049 | −3.149 791 089 | −2.663 807 458 | −0.485 984 |
+| 1.2 | −1.302 971 973 | −1.302 972 049 | −1.067 557 106 | −0.235 415 |
+| 10 | −0.224 614 507 | −0.224 614 693 | −0.173 897 137 | −0.050 717 |
+
+- Against **N3's blind code** (its results.json, 20 digits) for RV1's mechanism at seven values of s: largest relative difference **2 × 10⁻¹⁵** (the printing limit of stored values). Two independent codes, two formalisms (N3: velocity form; here: length form minus the SS term).
+- Against **RV2** (real frequency, oscillator strengths, oscillatory I(x)): largest relative difference **1.1 × 10⁻⁶**, growing with s from 10⁻¹⁰ at s = 0.001. It is in RV2's numbers: mine agree with N3's to 10⁻¹⁵ at the same s. RV2 stated 2 × 10⁻⁷ between its own two routes; its third-to-sixth digits at s ≥ 3 are therefore slightly worse than stated. This changes none of RV2's conclusions (its orbital averages are good to 2 × 10⁻⁴ by its own statement).
+- The Coulomb–transverse exchange is 11–23% of the total beyond α⁶, with the same sign at every s (11% at s = 0.001, 14% at s = 0.08, 23% at s = 10). It adds to RV1's mechanism; it does not cancel it.
+- **Orbital averages by class, from RV2's table (arithmetic on RV2 REPORT 2.3 and 2.6, not recomputed here).** Since SS has nothing beyond its own α⁵ term, RV2's "complete − model" is exactly the Coulomb–transverse exchange (beyond its own α⁶ term, or beyond its own α⁷ term), in α⁷m, Z = 2 core, hydrogenic outer orbital of charge 1:
+
+  | | CT beyond α⁶ | CT beyond α⁷ |
+  |---|---|---|
+  | 3d | −0.866 − (−0.736) = **−0.130** (−0.018 MHz) | −1.939 − (−1.818) = −0.121 |
+  | 2p | −2.965 − (−2.554) = −0.411 | −3.248 − (−3.051) = −0.197 |
+  | 2s | −3.580 − (−3.107) = −0.473 | −3.034 − (−2.850) = −0.184 |
+  | 2³S, RV1's real-wave-function weight | — | −3.647 − (−3.426) = −0.221 |
+
+  So "the Coulomb–transverse exchange" that RV1 listed as an open correction is a number now: about 6% of the 2³S remainder and 15% of the 3d shift beyond α⁶, both making the shift larger. The next run recomputes these with its own averages.
+
+## 5. What this means (*judgment*)
+
+- The function RV2 transcribed is now derived from QED diagrams in code, by a route that shares nothing with the literature's (time-ordered Coulomb-gauge perturbation theory, then Wick rotation, against dispersion theory and Babb–Spruch's diagrams). The literature potential, RV1's model and N3's check are all special cases of one formula, `E = −(1/2π)∫dξ α_A α_B Tr[G² − G_L²]` with α_B = 1/ξ².
+- Nothing in the derivation is specific to large distances except the two physical assumptions: a dipole core and a static outer electron that does not overlap the core. That is the frozen-core long-range picture. For 3D (ρ = 4–13 a.u.) it is good to a few per cent (RV2 section 2.7, and Y20's α⁶ numbers). For n = 2, where half of the 2³S remainder comes from r₂ < 4 a.u. (RV2 2.6), it is not derived, and the next run must say what replaces it there.
+
+## 6. Where to resume (next run)
+
+1. **2³S and 2³P with the project's wave functions.** `helium/wavefunctions/states.py` (task H3) gives Ψ(r₁ = 0, r₂) for 2³S and 2³P in exact arb arithmetic (see its docstring: "δ³(r1) sets r1 = 0"). States are built by `solve_state(name, omega)` (as in `helium/checks/h3/run_h3.py --state 2^3S --omegas 6 8 10 …`; no solved state is committed). `TripletState._delta_r1_function()` returns the m-averaged |Ψ(0, r)|² as a `RadialSum` Σ c rⁿ e^{−λr}, and ⟨4πδ³(r₁) g(r₂)⟩ = 8∫ r² D(r) g(r) dr / (xᵀSx) (docstring: Q₃ = 8∫ r D dr/s). Because D is a sum of rⁿe^{−λr} and the kernel of section 2 is a sum of e^{−2u}, e^{−u} and powers, the r₂-integral can be done in closed form for each ξ, leaving one ξ-integral against α₁(iξ): a quadrature route with no s-grid at all (suggested; the power terms must be subtracted first, since ⟨r₂⁻⁴⟩ diverges for S states). Form the radial weight w(r₂) = ⟨δ³(r₁)⟩-normalised density of the outer electron at r₁ = 0, check that it reproduces PYP21 Table 4's Q₁, Q₃, Q₅₂ (as RV1 did with its own code), and average T(s) − Φ₇(s) (remainder beyond α⁷) with the formula E = (2Z/(3π²))⟨4πδ³(r₁) T(Z²αr₂)/r₂⟩ α⁷m (RV1 FINDINGS 3.1; check the normalisation against RV1's 2³S row first: model −3.426, complete −3.647). Use T total from `n1_kernel_numerics.py` on a grid in ln s (0.0002 to 30; RV2 found linear interpolation biases by 3–6 × 10⁻⁵, so use a 6-point or spline rule) and Φ₇ from section 3. u: quadrature and grid (two grids), plus basis size (two bases), per PREREGISTRATION.md section 2.
+2. **Report the n = 2 numbers split by region of r₂** (< 2, 2–4, > 4 a.u.), as RV2 4.4 item 5 asks, and state that the r₂ < 4 part rests on the long-range form. A first measure of the penetration error: replace the frozen 1s response by the response weighted with the true density at the nucleus (that is what the δ³(r₁) form does) and compare with the hydrogenic-orbital result.
+3. **3D.** No D-state solver exists in the project. Use hydrogenic 3d (charge 1; quantum defect 0.003) for both 3³D₁ and 3¹D₂ (spin-independent shift), and give the expected size of the non-hydrogenic correction from the α⁶ test (RV2 2.4: 1–2%). Expected: beyond α⁶ −0.866 α⁷m = −0.118 MHz (RV2); CT's share follows from the table above.
+4. **Comparison.** With the anomaly (2³S −3.505(384) α⁷m; 2³P from A1 with the 2024 2³S₁–2³P₀ value, RV2/H0) and with the three 3D routes of RV2's table 1.6–1.7 (Luo, Dorrer, Huang) and the 3¹D₂–3³D₁ interval, correlation 0.25 between the triplet routes. Do not quote a single 3D verdict while the interval is off by 3.7σ (RV2).
+5. Then: claim at `derived` for the n = 2 and 3D numbers; add the blind checker task **N1c** to TASKS.md (from the claim statement and the literature only: re-derive the CT ordering sum and the identity with the printed potential, recompute T(s) at five s and the 2³S average).
+
+## 7. Files
+
+| File | Content |
+|---|---|
+| `n1_kernel_derivation.py`, `_output.txt`, `.json` | part 1, exact: orderings, gauge structure, Wick identities, propagators, the CP form, the Mellin identity with AFS, the limits by class (15 s) |
+| `n1_kernel_numerics.py`, `_output.txt`, `.json` | part 2, estimates: T(s) by class at RV2's ten s values, against RV2 and N3 (3 min) |
+| `tests/test_n1_kernel.py` | re-runs part 1 in a temporary directory and checks its key lines; checks the committed numbers; recomputes one point of part 2 |

@@ -1,0 +1,32 @@
+N1 part 2: the derived potential, numerically (mpmath 1.3.0 , dps 40 )
+====================================================================================================
+alpha_1(i 1e-5) = 4.4999999973416666684 (static: 9/2);  xi^2 alpha_1 at xi = 1e6: 0.999999999998669 (TRK: 1)
+S(-4) from the slope at xi = 1e-3: 26.5831611464 (exact for H 1s: 319/12 = 26.5833333333)
+Int alpha_1 dxi = 3.1415926535897932385 (exact: pi)
+
+T(s) beyond the alpha^6 term, this code (imaginary frequency) against RV2 (real frequency):
+      s |     T_total (N1)   RV2 T_complete  rel diff |   T_RV1mech (N1)    RV2 T_model  rel diff |     T_CT (N1)
+  0.001 |   -21.6406155232   -21.6406155257   1.2e-10 |   -19.2604487679   -19.26044877   1.3e-10 |  -2.380166755
+   0.01 |   -12.5361704993   -12.5361705071   6.2e-10 |   -11.0331244508   -11.03312446   7.0e-10 |  -1.503046049
+   0.05 |    -7.3007216878    -7.3007217048    2.3e-9 |    -6.3375349747    -6.33753499    2.7e-9 | -0.9631867131
+ 0.0823 |    -5.9499447614    -5.9499447831    3.6e-9 |   -5.13480568382    -5.13480571    4.2e-9 | -0.8151390776
+   0.15 |   -4.51977290828    -4.5197729371    6.4e-9 |    -3.8679744735    -3.86797450    7.5e-9 | -0.6517984348
+    0.3 |   -3.14979104876    -3.1497910888    1.3e-8 |   -2.66380745784    -2.66380750    1.5e-8 | -0.4859835909
+    0.6 |   -2.08342209182    -2.0834221470    2.6e-8 |   -1.73660112051    -1.73660118    3.2e-8 | -0.3468209713
+    1.2 |   -1.30297197346    -1.3029720490    5.8e-8 |    -1.0675571059    -1.06755718    7.1e-8 | -0.2354148676
+    3.0 |  -0.643173891067    -0.6431740040    1.8e-7 |  -0.513693800684    -0.51369391    2.2e-7 | -0.1294800904
+   10.0 |  -0.224614507132    -0.2246146931    8.3e-7 |  -0.173897136698    -0.17389732    1.1e-6 | -0.05071737043
+largest relative difference from RV2: 1.07e-6; it grows with s (RV2's real-frequency quadrature;
+  RV2's own two routes agree to 2e-7, RV1's to 4e-7).  Against N3's blind code (results.json, 20 digits):
+    s =  0.001: T_RV1mech (N1)    -19.2604487679079   N3 T_ex    -19.2604487679079   rel diff 5.9e-16
+    s =   0.01: T_RV1mech (N1)    -11.0331244507605   N3 T_ex    -11.0331244507605   rel diff 2.3e-15
+    s =    0.1: T_RV1mech (N1)    -4.70136765766352   N3 T_ex    -4.70136765766352   rel diff 3.4e-21
+    s =    0.3: T_RV1mech (N1)    -2.66380745784393   N3 T_ex    -2.66380745784393   rel diff 1.4e-16
+    s =      1: T_RV1mech (N1)    -1.22032355324617   N3 T_ex    -1.22032355324617   rel diff 2.8e-21
+    s =      3: T_RV1mech (N1)    -0.51369380068417   N3 T_ex    -0.51369380068417   rel diff 3.8e-20
+    s =     10: T_RV1mech (N1)   -0.173897136698276   N3 T_ex   -0.173897136698276   rel diff 1.0e-19
+  largest relative difference from N3: 2.26e-15
+
+Reading: the total is the printed (Au-Feinberg-Sucher) potential and the T column is RV1's model, each from
+one formula derived in part 1; the Coulomb-transverse exchange CT is the difference, 11-23% of the total
+beyond alpha^6 and of the same sign at every s.  SS contributes nothing beyond its own 1/R^3 term.
