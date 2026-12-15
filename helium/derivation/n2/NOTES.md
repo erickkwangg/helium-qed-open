@@ -20,7 +20,7 @@ The VP group should extrapolate simply; its polynomial intercepts are 0.054–0.
 | **T_VP** | **+0.057 432** (u 7 × 10⁻⁷) | E_VP of PYP21 at Z⁵ with H2's inputs |
 | c₇₁ of E_exch | −0.070 889 42 | equals the value RV1 assumed (H2 run 1) |
 | **T_N, E_exch part** | **+0.221 706** (u 3 × 10⁻¹²) | E_exch of PYP21 at Z⁵ (ln Z dropped; see section 2) |
-| T_N, E_L cross part | **partly computed (runs 2 and 4)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4, the e–e Breit piece of E_L1 in section 6 |
+| T_N, E_L cross part | **partly computed (runs 2, 4 and 5)** | = (Q₁,₀/2π) β_L1,cross = 0.358 099 β_L1,cross; its two-body-current piece is in section 4, the e–e Breit piece of E_L1 in section 6, E_L3's cross part in section 7 |
 | T_SE, E_SE formula part | +0.229 330 (u 6 × 10⁻⁶) | E_SE of PYP21 at Z⁵ |
 | T_L (all of E_L at Z⁵) | +2.269 55 | implied by the published total, not computed |
 
@@ -284,6 +284,8 @@ Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
 
 ### 6.5 Next run, in order
 
+> Run 5 did item 1 (section 7). Section 7.6 has the current plan.
+
 1. **E_L3's cross part at first order in the e–e interaction (2³S).**
    - From RBL22 eq:a:4 with ⟨L²⟩ = 0: P_L3 = (k²/10)[3⟨Q G Q⟩ − 2⟨M G P⟩], with Q = Σ_a (r_a p_a)⁽²⁾ (rank 2) and Mʲ = Σ_a p_aⁱ(2δⁱʲr_a² − r_aⁱr_aʲ).
    - The cross parts are Q₁GQ₂ (needs the quadrupole exchange term of 1/r₁₂, d-channel pseudo-states, and ψ₁'s d–d part) and M₁Gp₂ (dipole type, as in run 1's code).
@@ -295,7 +297,71 @@ Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
 3. **E_L1's one-body terms at first order.** Use RBL22's regularised H′_B and H″_B (eq:r:1–r:6), to avoid p⁴ and δ³(r_a) sources.
 4. Then T_N with u, and the comparison. 2³P is still open.
 
-## 7. Files
+## 7. Run 5: E_L3's cross part at first order in the e–e interaction
+
+> Run 5: 2026-12-15, GitHub Actions run 49423363034, Claude Opus 5.5 (claude-opus-5-5, max effort). The angular algebra is exact SymPy; the value is an **estimate** (pseudo-state sums at finite photon energy plus a fitted tail).
+
+### 7.1 What was computed ([n2_l3first_cross.py](n2_l3first_cross.py) → [output](n2_l3first_cross_output.txt))
+
+Item 1 of section 6.5: E_L3's cross part at first order in 1/Z, for 2³S.
+- **Definition.** For a ³S state RBL22's eq:a:4 reads P_L3 = (k²/10)[3⟨QⁱʲGQⁱʲ⟩ − 2⟨MʲGPʲ⟩], with Q the symmetric traceless (r_a p_a) tensor and Mʲ = Σ_a p_aⁱ(2δⁱʲr_a² − r_aⁱr_aʲ) (⟨L²⟩ = 0). The script checks in SymPy that eq:14's k̂ average gives (1/15)(3Q·Q′ + 5A·A′), with no scalar part, for generic tensors.
+- **Cross part.** In E_L3 the vertex and momentum labels agree (section 5.1): the cross part is the a ≠ b terms. By exchange symmetry, P_cross = (k²/10)[6⟨Q₁GQ₂⟩ − 4⟨M₁Gp₂⟩].
+  - The antisymmetric (L_a) part, 5Σ_{a≠b}⟨A_aGA_b⟩, starts at 1/Z², because L₂ψ₀ = 0 for 1s2s.
+  - Q and M are Hermitian. On an s orbital they give a d wave with radial source rR′ (Q) and a p wave with source r²R′ (M); p gives R′.
+- **First order.** One 1/r₁₂ in the bra wave function, in the ket wave function, or between the two resolvents (vertex). The E₁ shift multiplies ⟨Q₁G₀²Q₂⟩ = 0. Only the matching multipole of 1/r₁₂ acts: l = 2 for Q, l = 1 for M. The angular factors are 2/15 and 1/3 (SymPy).
+- **Basis.** H2 run 7's code, in the p and d channels, with extra Slater functions so that every source (R′, r²R′, rR′) lies exactly in the span (the H2 lesson; source norms to 3 × 10⁻⁴⁰).
+
+### 7.2 Checks
+
+- **Exact F coefficient.** YPP18's F₃ = ⟨E − V − 1/(5r)⟩. Its −1/(5r) is exactly the a ≠ b part, derived in SymPy in the script (check_F_cross: the double commutator with 1/r₁₂, its k² coefficient and the k̂ average). So the k¹ coefficient of the cross part is −(1/5)⟨1/r₁₂⟩₀ = −137/3645 for 2³S. The pseudo-state sums give it to 2 × 10⁻⁴² in every basis. This tests the relative weight of the Q and M terms, both angular factors, and the vertex and wave-function parts together.
+- **α⁵ analogue.** The same code with p at both vertices reproduces run 1's ℓ₁,cross = 1.711 041 519 4 × 10⁻⁴ to 10⁻¹⁴.
+- **The 1/k constant D, against an independent target.** D_cross at Z⁵ = (3/4)(T₂ + T₄ + T₅ + T₆ + T₇) of YPP18 (eq:C12):
+  - run 3's Z part (T₂, T₄): −0.060 373;
+  - plus the e–e part (T₅–T₇, printed by YPP18 and read here, not re-derived): −(7/15)Q6T + (1/4)⟨PTP⟩ + ⟨pTp⟩ = −(7/15)Q6T₀ + ½⟨p₁Tp₁ + p₂Tp₂⟩₀, with T = δⁱʲ/r³ − 3rⁱrʲ/r⁵ (principal value);
+  - ⟨p₁Tp₁⟩₀ by a 2D quadrature (script, 30 digits) = Q₁₈,₀ − 1/486 = −0.000 385. The two pieces match Q₁₈,₀ and −1/486 to 10⁻³³, so they are probably exact identities (not proved);
+  - **target D = −0.063 638.**
+  - Fits of k R(k) with D free (form D + E/√k + E₂/k) give −0.0626, −0.0629 and −0.0632 as the fit window moves up (2⁴–2⁹, 2⁵–2⁹, 2⁶–2¹⁰). They approach the target from above, within 1%.
+- **No ln k/k term.** A fit with an added C ln k term has larger residuals, and its C (−0.0021, −0.0017, −0.0011 over the same windows) shrinks towards 0 as the window moves up. So the data support run 4's judgment (NOTES 6.5) that the cross parts carry no C ln k/k term, for this piece.
+- **Convergence.** At fixed k ≤ 512, the bases with spacings 2^(1/3) and 2^(1/4) agree to 5 × 10⁻⁵ in k R(k). Larger ranges (ζ up to 2¹² instead of 2⁸) change nothing visible.
+- **Caught in my own work.**
+  - The equal-pole limit (a = b, every diagonal term) of R(k) and of its integral first had the wrong sign. The moments do not use that branch, so the exact F check passed anyway. The bug showed up as a 30% change of the Q term between basis spacings. It is fixed, and a test now checks both formulas against brute force.
+  - Before that fix, a coarse basis (spacing 2^(1/2)) also suggested a ln k/k term in the M term. Finer spacing and the fix removed it.
+
+### 7.3 Why the pseudo-state D cannot be used here
+
+The source p|s⟩ = R′ is a p wave that does not vanish at r = 0 (the cusp of the s orbital). (h − ε)R′ ≈ −2/r², which is not square-integrable. So in a finite basis the moments with two or three powers of (h − ε) on that side grow with the basis range: the pseudo-state "D" is 0.12, 44.8, −0.07 and −0.13 in the four bases. At fixed k the resolvent damps those states, and k R(k) converges. So the finite part is computed as:
+- E_L3,cross = (2/(3π))[∫₀^K R dk − D ln K + ∫_K^∞ (R − D/k) dk], with R(k) = kP − Gk² − Fk − A;
+- the first integral is exact for the pseudo-state function;
+- D is the target above;
+- the tail comes from the fitted E k^(−3/2) + E₂ k^(−2).
+
+Runs 2 and 4 used the pseudo-state sum rules directly. That worked there because their log constants need only one power of (h − ε).
+
+### 7.4 Result
+
+**E_L3,cross = +0.0292 (u 0.0013; estimate)**, in units of mα²(Zα)⁵, in RBL22's β_L convention (as E_L2,B and E_L1,ee).
+- Central value: basis spacing 2^(1/4), ζ ≤ 2¹⁰ (53 + 50 functions); fit window 2⁵–2⁹, form with E₂; K = 256.
+- u is the largest deviation over 72 variants: four bases, three fit windows, two tail forms and K = 128, 256, 512. The forms without E₂ fit worse and give the low end (0.0279).
+- Almost all of it is the M term. k R(k) of the Q term stays near −0.0015 at every k.
+- In effective-log form, −(2/(3π)) D ln k_eff with D = −0.063 638 gives ln k_eff = 2.16 (E_L2,B: 2.26). Run 2's heuristic (+0.03) was close.
+
+### 7.5 Where T_N stands
+
+- T_N = 0.2217 (E_exch) + 0.2893 (E_L2,B) + 0.0011 (E_L1,ee) + 0.0292 (E_L3,cross) = **0.541 + (the rest)**. That is at the upper edge of RV1's model window (0.50–0.54) and 0.21 above the polynomial window (0.31–0.33).
+- The rest: the first-order cross terms of E_L1's one-body Breit operators (p⁴, Zδ) and of E_L2's one-body current p_a p_a². Their log constants have no Z part (run 2). Their e–e parts at Z⁵ are not evaluated. The α⁵ analogue of such terms (ℓ₁,cross) was 1.7 × 10⁻⁴.
+- *Reading (judgment):* the polynomial window would now need the rest to be about −0.22. Nothing computed so far is that large except E_L2,B itself. T_N is still not decided.
+
+### 7.6 Next run, in order
+
+1. **E_L2's one-body current at first order:** −2⟨p₁p₁²Gp₂⟩ + (1↔2) at Z⁵.
+   - The source p p²|s⟩ is not square-integrable at r = 0. Rewrite p² = 2(h + Z/r) (section 6.5), or evaluate at fixed k as in this run.
+   - Its F-type check is the a ≠ b part of the k⁰ moment.
+   - Its D at Z⁵ has e–e operators only; derive them before comparing.
+2. **E_L1's one-body terms at first order,** with RBL22's regularised Breit operators (eq:r:1–r:6), by the fixed-k method.
+3. **Then T_N with u,** and the comparison with 0.50–0.54 and 0.31–0.33. 2³P is still open.
+4. Optional: prove ⟨p₁Tp₁⟩₀ = Q₁₈,₀ − 1/486 (an identity seen numerically here).
+
+## 8. Files
 
 | File | What |
 |---|---|
@@ -310,3 +376,5 @@ Item 1 of section 5.5: the cross part of E_L1 at leading order in 1/Z, for 2³S.
 | tests/test_n2_l3_cross.py | Run 3: the commutator identity, the contact term, T₂ and T₄ against YPP18 with the exact fit, the label rows, the vanishing Z-free terms, the committed result lines (5 tests, about 4 minutes) |
 | [n2_l1ee_cross.py](n2_l1ee_cross.py), [n2_l1ee_cross_output.txt](n2_l1ee_cross_output.txt) | Run 4, section 6: E_L1's cross term with the e–e Breit operators at leading order, by pseudo-state sums; the kernel Ω, its checks, the log-constant split (five bases, about 6 minutes; `--quick` runs two) |
 | tests/test_n2_l1ee_cross.py | Run 4: Ω in closed form and its three routes, the ₂F₁ formula against quadrature, the SymPy identities, the sum rule and log constant (−Q6T,₀/2, Breit parts cancelling) in a small basis, the Coulomb analogue against run 1's ℓ₁,cross and split, the committed central value and sum rules (6 tests, about 2 minutes) |
+| [n2_l3first_cross.py](n2_l3first_cross.py), [n2_l3first_cross_output.txt](n2_l3first_cross_output.txt) | Run 5, section 7: E_L3's cross part at first order by pseudo-state sums at fixed k, the exact F check, the target D, the tail fits and the finite part (four bases, about 6 minutes; `--quick` runs two) |
+| tests/test_n2_l3first_cross.py | Run 5: the angular algebra, the SymPy derivation of the F target, the pole formulas against brute force (including the equal-pole limit), the exact F and the α⁵ analogue in a small basis, the e–e part of the target D, the committed result (6 tests, about 1 minute) |

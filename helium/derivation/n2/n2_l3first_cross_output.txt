@@ -1,0 +1,177 @@
+N2 run 5: E_L3's cross part at first order in the e-e interaction, 2^3S. Exploratory (D-007); ESTIMATE.
+(i) angular factors (SymPy): a_1 = 1/3, a_2 = 2/15; sum_ij (x1x1 - d/3)(x2x2 - d/3) = c^2 - 1/3: True; eq:14's projector average = (1/15)(3 Q.Q' + 5 A.A' + 0 S S') for generic tensors: True
+(iii) F target (SymPy): [p1^i e^(-ik.r1), [f(r1 - r2), p2^j e^(ik.r2)]] = -e^(-ik.r) d_i d_j f on a test function: True; its k^2 coefficient, (d - kk)-averaged, times 3/2, for f = 1/r: -1/5/r (YPP18's F_3 = <E - V - 1/(5r)>)
+<1/r12>_0 (2^3S, Z = 1) = J - K = 0.20987654320987654321 - 0.021947873799725651578 = 0.18792866941015089163 (exact 137/729 = 0.18792866941015089163); target F_cross = -(1/5)<1/r12> = -0.037585733882030178326
+(vii) target D of the cross part at Z^5: run 3's Z part -0.060373102769949 + e-e part -0.00326534219881114 = -0.0636384449687601
+   e-e part = (3/4)(T5 + T6 + T7) of YPP18 = -(7/15) Q6T_0 + (1/2)<p1 T p1 + p2 T p2>_0, Q6T_0 = 1/162; <p1 T p1>_0 = F1 + F2 = 0.00167292940612713 + -0.00205761316872428 (quadrature; F1 equals Q18_0 = 0.00167292940612713 to 3.7e-34, F2 = -1/486 to 6.5e-34)
+
+A. Moments of k P from the pseudo-state sums. G, F and A converge, and F is exact; the pseudo-state D does not
+   converge (the velocity-form source p|s> = R' is not smooth at r = 0, so its high moments in a finite basis
+   grow with the basis range), so D is taken from (vii) and the finite part from k R(k) at finite k (B-D):
+basis zeta = 2^(k/3), k/3 in [-2, 8] (p: 35, d: 32 functions; 87 s):
+   G = 0.094861713161392, F = -0.03758573388203 (exact target -0.03758573388203, diff -1.75e-44), A = 0.0293136990573, pseudo-state D = 0.11559844
+   (ii) source norms: max |sum x^2 - <src|src>| = 8.85e-43;  (iv) Bethe-log analogue l1_cross = 0.0001711041519472 (run 1: 1.711041519e-4)
+basis zeta = 2^(k/3), k/3 in [-2, 12] (p: 47, d: 44 functions; 133 s):
+   G = 0.094861713161405, F = -0.03758573388203 (exact target -0.03758573388203, diff -6.21e-45), A = 0.0293137012371, pseudo-state D = 44.765487
+   (ii) source norms: max |sum x^2 - <src|src>| = 6.27e-43;  (iv) Bethe-log analogue l1_cross = 0.000171104151943 (run 1: 1.711041519e-4)
+basis zeta = 2^(k/4), k/4 in [-2, 8] (p: 45, d: 42 functions; 126 s):
+   G = 0.09486171316182, F = -0.03758573388203 (exact target -0.03758573388203, diff 9.6e-43), A = 0.0293137986265, pseudo-state D = -0.068291256
+   (ii) source norms: max |sum x^2 - <src|src>| = 2.04e-40;  (iv) Bethe-log analogue l1_cross = 0.0001711041519429 (run 1: 1.711041519e-4)
+basis zeta = 2^(k/4), k/4 in [-2, 10] (p: 53, d: 50 functions; 173 s):
+   G = 0.09486171316182, F = -0.03758573388203 (exact target -0.03758573388203, diff -1.53e-42), A = 0.0293137985079, pseudo-state D = -0.13252101
+   (ii) source norms: max |sum x^2 - <src|src>| = 1.06e-40;  (iv) Bethe-log analogue l1_cross = 0.0001711041519428 (run 1: 1.711041519e-4)
+
+B. k R(k) = k [k P - G k^2 - F k - A] at fixed k (Z-scaled photon energy), Q term and M term, by basis:
+   k       Q(-2, 8, 3)  M(-2, 8, 3)          Q(-2, 12, 3)  M(-2, 12, 3)        Q(-2, 8, 4)  M(-2, 8, 4)          Q(-2, 10, 4)  M(-2, 10, 4)      
+       1   -0.00125656581  -0.0141710117   -0.001256566  -0.0141710137  -0.00125656601  -0.0141711111  -0.00125656601   -0.014171111
+       2   -0.00153740928  -0.0202228644  -0.00153740965  -0.0202228683  -0.00153740967  -0.0202230631  -0.00153740967  -0.0202230629
+       4   -0.00164830037  -0.0266005632  -0.00164830111  -0.0266005712  -0.00164830115  -0.0266009607  -0.00164830115  -0.0266009602
+       8   -0.00163456145  -0.0327649437  -0.00163456294  -0.0327649596  -0.00163456303  -0.0327657386  -0.00163456302  -0.0327657377
+      16   -0.00157670411  -0.0383947836  -0.00157670709  -0.0383948155  -0.00157670727  -0.0383963735  -0.00157670726  -0.0383963716
+      32   -0.00152337695  -0.0433329933  -0.00152338291  -0.0433330571  -0.00152338326  -0.0433361732  -0.00152338324  -0.0433361694
+      64   -0.00148777676  -0.0475203146  -0.00148778868  -0.0475204422  -0.00148778938  -0.0475266744  -0.00148778935  -0.0475266668
+     128   -0.00146722575  -0.0509627898  -0.00146724958   -0.050963045  -0.00146725099  -0.0509755094  -0.00146725093  -0.0509754943
+     256   -0.00145617818  -0.0537126524  -0.00145622584  -0.0537131627  -0.00145622866  -0.0537380916  -0.00145622855  -0.0537380613
+     512   -0.00145042223  -0.0558487287  -0.00145051756  -0.0558497494  -0.0014505232  -0.0558996072  -0.00145052297  -0.0558995466
+    1024   -0.00144742003  -0.0574560138  -0.00144761069  -0.0574580553  -0.00144762197  -0.0575577708  -0.00144762151  -0.0575576497
+    2048   -0.00144575584  -0.0586060477  -0.00144613717  -0.0586101307  -0.00144615972  -0.0588095616  -0.00144615879  -0.0588093195
+    4096   -0.00144461874  -0.0593361164  -0.0014453814  -0.0593442824  -0.0014454265  -0.0597431441  -0.00144542465  -0.0597426601
+
+C. Large-k fits of the total k R(k) = Q + M (no ln k term expected; form CE tests for one):
+   basis (-2, 8, 3), k = 2^5..2^9, free D, form E: D = -0.061034031 (target -0.063638445), C = 0.0, E = 0.0934021, E2 = 0.0, resid 0.00039
+   basis (-2, 8, 3), k = 2^5..2^9, free D, form EE: D = -0.062788078 (target -0.063638445), C = 0.0, E = 0.132508, E2 = -0.1761, resid 3.3e-5
+   basis (-2, 8, 3), k = 2^5..2^9, free D, form CE: D = -0.049828063 (target -0.063638445), C = -0.001631, E = 0.0602547, E2 = 0.0, resid 7.0e-5
+   basis (-2, 8, 3), k = 2^5..2^9, D fixed to the target, form E: E = 0.114774, E2 = 0.0, resid 0.0015
+   basis (-2, 8, 3), k = 2^5..2^9, D fixed to the target, form EE: E = 0.149648, E2 = -0.2485, resid 0.00021
+   basis (-2, 8, 3), k = 2^6..2^10, free D, form E: D = -0.061958744 (target -0.063638445), C = 0.0, E = 0.105268, E2 = 0.0, resid 0.00023
+   basis (-2, 8, 3), k = 2^6..2^10, free D, form EE: D = -0.063038502 (target -0.063638445), C = 0.0, E = 0.139312, E2 = -0.2168, resid 1.2e-5
+   basis (-2, 8, 3), k = 2^6..2^10, free D, form CE: D = -0.054424643 (target -0.063638445), C = -0.0009959, E = 0.076639, E2 = 0.0, resid 5.3e-5
+   basis (-2, 8, 3), k = 2^6..2^10, D fixed to the target, form E: E = 0.124762, E2 = 0.0, resid 0.00096
+   basis (-2, 8, 3), k = 2^6..2^10, D fixed to the target, form EE: E = 0.156414, E2 = -0.3189, resid 0.00016
+   basis (-2, 8, 3), k = 2^4..2^9, free D, form E: D = -0.060226911 (target -0.063638445), C = 0.0, E = 0.0838545, E2 = 0.0, resid 0.00078
+   basis (-2, 8, 3), k = 2^4..2^9, free D, form EE: D = -0.062481882 (target -0.063638445), C = 0.0, E = 0.125282, E2 = -0.1415, resid 0.0001
+   basis (-2, 8, 3), k = 2^4..2^9, free D, form CE: D = -0.046788312 (target -0.063638445), C = -0.002059, E = 0.0504347, E2 = 0.0, resid 0.00015
+   basis (-2, 8, 3), k = 2^4..2^9, D fixed to the target, form E: E = 0.104562, E2 = 0.0, resid 0.0025
+   basis (-2, 8, 3), k = 2^4..2^9, D fixed to the target, form EE: E = 0.143398, E2 = -0.1981, resid 0.00039
+   basis (-2, 12, 3), k = 2^5..2^9, free D, form E: D = -0.061035142 (target -0.063638445), C = 0.0, E = 0.0934089, E2 = 0.0, resid 0.00039
+   basis (-2, 12, 3), k = 2^5..2^9, free D, form EE: D = -0.062790191 (target -0.063638445), C = 0.0, E = 0.132537, E2 = -0.1762, resid 3.3e-5
+   basis (-2, 12, 3), k = 2^5..2^9, free D, form CE: D = -0.049822194 (target -0.063638445), C = -0.001632, E = 0.0602409, E2 = 0.0, resid 7.0e-5
+   basis (-2, 12, 3), k = 2^5..2^9, D fixed to the target, form E: E = 0.114772, E2 = 0.0, resid 0.0015
+   basis (-2, 12, 3), k = 2^5..2^9, D fixed to the target, form EE: E = 0.149634, E2 = -0.2484, resid 0.00021
+   basis (-2, 12, 3), k = 2^6..2^10, free D, form E: D = -0.061960965 (target -0.063638445), C = 0.0, E = 0.105288, E2 = 0.0, resid 0.00023
+   basis (-2, 12, 3), k = 2^6..2^10, free D, form EE: D = -0.063042729 (target -0.063638445), C = 0.0, E = 0.139395, E2 = -0.2172, resid 1.2e-5
+   basis (-2, 12, 3), k = 2^6..2^10, free D, form CE: D = -0.054411498 (target -0.063638445), C = -0.0009979, E = 0.0765999, E2 = 0.0, resid 5.3e-5
+   basis (-2, 12, 3), k = 2^6..2^10, D fixed to the target, form E: E = 0.124755, E2 = 0.0, resid 0.00096
+   basis (-2, 12, 3), k = 2^6..2^10, D fixed to the target, form EE: E = 0.156376, E2 = -0.3186, resid 0.00016
+   basis (-2, 12, 3), k = 2^4..2^9, free D, form E: D = -0.060227799 (target -0.063638445), C = 0.0, E = 0.0838587, E2 = 0.0, resid 0.00078
+   basis (-2, 12, 3), k = 2^4..2^9, free D, form EE: D = -0.062483521 (target -0.063638445), C = 0.0, E = 0.1253, E2 = -0.1415, resid 0.0001
+   basis (-2, 12, 3), k = 2^4..2^9, free D, form CE: D = -0.046784071 (target -0.063638445), C = -0.00206, E = 0.0504262, E2 = 0.0, resid 0.00015
+   basis (-2, 12, 3), k = 2^4..2^9, D fixed to the target, form E: E = 0.10456, E2 = 0.0, resid 0.0025
+   basis (-2, 12, 3), k = 2^4..2^9, D fixed to the target, form EE: E = 0.143391, E2 = -0.1981, resid 0.00039
+   basis (-2, 8, 4), k = 2^5..2^9, free D, form E: D = -0.061084761 (target -0.063638445), C = 0.0, E = 0.0937138, E2 = 0.0, resid 0.00041
+   basis (-2, 8, 4), k = 2^5..2^9, free D, form EE: D = -0.06288462 (target -0.063638445), C = 0.0, E = 0.133841, E2 = -0.1807, resid 3.7e-5
+   basis (-2, 8, 4), k = 2^5..2^9, free D, form CE: D = -0.049560007 (target -0.063638445), C = -0.001677, E = 0.0596235, E2 = 0.0, resid 6.7e-5
+   basis (-2, 8, 4), k = 2^5..2^9, D fixed to the target, form E: E = 0.11467, E2 = 0.0, resid 0.0015
+   basis (-2, 8, 4), k = 2^5..2^9, D fixed to the target, form EE: E = 0.149035, E2 = -0.2448, resid 0.00018
+   basis (-2, 8, 4), k = 2^6..2^10, free D, form E: D = -0.062060204 (target -0.063638445), C = 0.0, E = 0.10615, E2 = 0.0, resid 0.00026
+   basis (-2, 8, 4), k = 2^6..2^10, free D, form EE: D = -0.063231587 (target -0.063638445), C = 0.0, E = 0.143083, E2 = -0.2351, resid 2.1e-5
+   basis (-2, 8, 4), k = 2^6..2^10, free D, form CE: D = -0.053824222 (target -0.063638445), C = -0.001089, E = 0.0748535, E2 = 0.0, resid 4.8e-5
+   basis (-2, 8, 4), k = 2^6..2^10, D fixed to the target, form E: E = 0.124466, E2 = 0.0, resid 0.00093
+   basis (-2, 8, 4), k = 2^6..2^10, D fixed to the target, form EE: E = 0.15468, E2 = -0.3044, resid 9.8e-5
+   basis (-2, 8, 4), k = 2^4..2^9, free D, form E: D = -0.060267484 (target -0.063638445), C = 0.0, E = 0.0840461, E2 = 0.0, resid 0.0008
+   basis (-2, 8, 4), k = 2^4..2^9, free D, form EE: D = -0.062556751 (target -0.063638445), C = 0.0, E = 0.126104, E2 = -0.1437, resid 0.00011
+   basis (-2, 8, 4), k = 2^4..2^9, free D, form CE: D = -0.046594631 (target -0.063638445), C = -0.002095, E = 0.0500437, E2 = 0.0, resid 0.00015
+   basis (-2, 8, 4), k = 2^4..2^9, D fixed to the target, form E: E = 0.104507, E2 = 0.0, resid 0.0025
+   basis (-2, 8, 4), k = 2^4..2^9, D fixed to the target, form EE: E = 0.143047, E2 = -0.1966, resid 0.00037
+   basis (-2, 10, 4), k = 2^5..2^9, free D, form E: D = -0.061084701 (target -0.063638445), C = 0.0, E = 0.0937134, E2 = 0.0, resid 0.00041
+   basis (-2, 10, 4), k = 2^5..2^9, free D, form EE: D = -0.062884505 (target -0.063638445), C = 0.0, E = 0.133839, E2 = -0.1807, resid 3.7e-5
+   basis (-2, 10, 4), k = 2^5..2^9, free D, form CE: D = -0.049560326 (target -0.063638445), C = -0.001677, E = 0.0596242, E2 = 0.0, resid 6.7e-5
+   basis (-2, 10, 4), k = 2^5..2^9, D fixed to the target, form E: E = 0.11467, E2 = 0.0, resid 0.0015
+   basis (-2, 10, 4), k = 2^5..2^9, D fixed to the target, form EE: E = 0.149036, E2 = -0.2448, resid 0.00018
+   basis (-2, 10, 4), k = 2^6..2^10, free D, form E: D = -0.062060083 (target -0.063638445), C = 0.0, E = 0.106149, E2 = 0.0, resid 0.00026
+   basis (-2, 10, 4), k = 2^6..2^10, free D, form EE: D = -0.063231357 (target -0.063638445), C = 0.0, E = 0.143078, E2 = -0.2351, resid 2.1e-5
+   basis (-2, 10, 4), k = 2^6..2^10, free D, form CE: D = -0.053824937 (target -0.063638445), C = -0.001089, E = 0.0748556, E2 = 0.0, resid 4.8e-5
+   basis (-2, 10, 4), k = 2^6..2^10, D fixed to the target, form E: E = 0.124466, E2 = 0.0, resid 0.00093
+   basis (-2, 10, 4), k = 2^6..2^10, D fixed to the target, form EE: E = 0.154682, E2 = -0.3044, resid 9.8e-5
+   basis (-2, 10, 4), k = 2^4..2^9, free D, form E: D = -0.060267436 (target -0.063638445), C = 0.0, E = 0.0840459, E2 = 0.0, resid 0.0008
+   basis (-2, 10, 4), k = 2^4..2^9, free D, form EE: D = -0.062556662 (target -0.063638445), C = 0.0, E = 0.126103, E2 = -0.1436, resid 0.00011
+   basis (-2, 10, 4), k = 2^4..2^9, free D, form CE: D = -0.046594862 (target -0.063638445), C = -0.002095, E = 0.0500442, E2 = 0.0, resid 0.00015
+   basis (-2, 10, 4), k = 2^4..2^9, D fixed to the target, form E: E = 0.104507, E2 = 0.0, resid 0.0025
+   basis (-2, 10, 4), k = 2^4..2^9, D fixed to the target, form EE: E = 0.143048, E2 = -0.1966, resid 0.00037
+
+D. Finite part E_L3,cross = (2/(3 pi)) [int_0^K R dk - D ln K + int_K^inf (R - D/k) dk], D = target (vii),
+   R below K from the pseudo-states (exact integral), the tail from the fitted E/sqrt(k)^3 + E2/k^2:
+   basis (-2, 8, 3), fit window 2^5..2^9, form E, K = 128: E_L3,cross = 0.0283182718
+   basis (-2, 8, 3), fit window 2^5..2^9, form E, K = 256: E_L3,cross = 0.0284964733
+   basis (-2, 8, 3), fit window 2^5..2^9, form E, K = 512: E_L3,cross = 0.0286869402
+   basis (-2, 8, 3), fit window 2^5..2^9, form EE, K = 128: E_L3,cross = 0.0292145767
+   basis (-2, 8, 3), fit window 2^5..2^9, form EE, K = 256: E_L3,cross = 0.0292155651
+   basis (-2, 8, 3), fit window 2^5..2^9, form EE, K = 512: E_L3,cross = 0.0292380691
+   basis (-2, 8, 3), fit window 2^6..2^10, form E, K = 128: E_L3,cross = 0.0286929302
+   basis (-2, 8, 3), fit window 2^6..2^10, form E, K = 256: E_L3,cross = 0.0287613968
+   basis (-2, 8, 3), fit window 2^6..2^10, form E, K = 512: E_L3,cross = 0.0288742694
+   basis (-2, 8, 3), fit window 2^6..2^10, form EE, K = 128: E_L3,cross = 0.0293515805
+   basis (-2, 8, 3), fit window 2^6..2^10, form EE, K = 256: E_L3,cross = 0.0293366324
+   basis (-2, 8, 3), fit window 2^6..2^10, form EE, K = 512: E_L3,cross = 0.0293357721
+   basis (-2, 8, 3), fit window 2^4..2^9, form E, K = 128: E_L3,cross = 0.0279351545
+   basis (-2, 8, 3), fit window 2^4..2^9, form E, K = 256: E_L3,cross = 0.0282255685
+   basis (-2, 8, 3), fit window 2^4..2^9, form E, K = 512: E_L3,cross = 0.0284953815
+   basis (-2, 8, 3), fit window 2^4..2^9, form EE, K = 128: E_L3,cross = 0.0290636328
+   basis (-2, 8, 3), fit window 2^4..2^9, form EE, K = 256: E_L3,cross = 0.0290915406
+   basis (-2, 8, 3), fit window 2^4..2^9, form EE, K = 512: E_L3,cross = 0.029141725
+   basis (-2, 12, 3), fit window 2^5..2^9, form E, K = 128: E_L3,cross = 0.0283181267
+   basis (-2, 12, 3), fit window 2^5..2^9, form E, K = 256: E_L3,cross = 0.0284962942
+   basis (-2, 12, 3), fit window 2^5..2^9, form E, K = 512: E_L3,cross = 0.0286866604
+   basis (-2, 12, 3), fit window 2^5..2^9, form EE, K = 128: E_L3,cross = 0.0292141456
+   basis (-2, 12, 3), fit window 2^5..2^9, form EE, K = 256: E_L3,cross = 0.0292151565
+   basis (-2, 12, 3), fit window 2^5..2^9, form EE, K = 512: E_L3,cross = 0.0292376134
+   basis (-2, 12, 3), fit window 2^6..2^10, form E, K = 128: E_L3,cross = 0.028692628
+   basis (-2, 12, 3), fit window 2^6..2^10, form E, K = 256: E_L3,cross = 0.0287611066
+   basis (-2, 12, 3), fit window 2^6..2^10, form E, K = 512: E_L3,cross = 0.0288739111
+   basis (-2, 12, 3), fit window 2^6..2^10, form EE, K = 128: E_L3,cross = 0.0293506234
+   basis (-2, 12, 3), fit window 2^6..2^10, form EE, K = 256: E_L3,cross = 0.0293357702
+   basis (-2, 12, 3), fit window 2^6..2^10, form EE, K = 512: E_L3,cross = 0.0293349549
+   basis (-2, 12, 3), fit window 2^4..2^9, form E, K = 128: E_L3,cross = 0.0279350503
+   basis (-2, 12, 3), fit window 2^4..2^9, form E, K = 256: E_L3,cross = 0.0282254183
+   basis (-2, 12, 3), fit window 2^4..2^9, form E, K = 512: E_L3,cross = 0.0284951222
+   basis (-2, 12, 3), fit window 2^4..2^9, form EE, K = 128: E_L3,cross = 0.0290633402
+   basis (-2, 12, 3), fit window 2^4..2^9, form EE, K = 256: E_L3,cross = 0.0290912457
+   basis (-2, 12, 3), fit window 2^4..2^9, form EE, K = 512: E_L3,cross = 0.0291413577
+   basis (-2, 8, 4), fit window 2^5..2^9, form E, K = 128: E_L3,cross = 0.0283116439
+   basis (-2, 8, 4), fit window 2^5..2^9, form E, K = 256: E_L3,cross = 0.02848829
+   basis (-2, 8, 4), fit window 2^5..2^9, form E, K = 512: E_L3,cross = 0.0286741603
+   basis (-2, 8, 4), fit window 2^5..2^9, form EE, K = 128: E_L3,cross = 0.029194886
+   basis (-2, 8, 4), fit window 2^5..2^9, form EE, K = 256: E_L3,cross = 0.0291969017
+   basis (-2, 8, 4), fit window 2^5..2^9, form EE, K = 512: E_L3,cross = 0.0292172571
+   basis (-2, 8, 4), fit window 2^6..2^10, form E, K = 128: E_L3,cross = 0.0286791286
+   basis (-2, 8, 4), fit window 2^6..2^10, form E, K = 256: E_L3,cross = 0.028748141
+   basis (-2, 8, 4), fit window 2^6..2^10, form E, K = 512: E_L3,cross = 0.0288579027
+   basis (-2, 8, 4), fit window 2^6..2^10, form EE, K = 128: E_L3,cross = 0.029307865
+   basis (-2, 8, 4), fit window 2^6..2^10, form EE, K = 256: E_L3,cross = 0.0292972511
+   basis (-2, 8, 4), fit window 2^6..2^10, form EE, K = 512: E_L3,cross = 0.0292984454
+   basis (-2, 8, 4), fit window 2^4..2^9, form E, K = 128: E_L3,cross = 0.027930398
+   basis (-2, 8, 4), fit window 2^4..2^9, form E, K = 256: E_L3,cross = 0.0282187084
+   basis (-2, 8, 4), fit window 2^4..2^9, form E, K = 512: E_L3,cross = 0.0284835374
+   basis (-2, 8, 4), fit window 2^4..2^9, form EE, K = 128: E_L3,cross = 0.0290502641
+   basis (-2, 8, 4), fit window 2^4..2^9, form EE, K = 256: E_L3,cross = 0.0290780717
+   basis (-2, 8, 4), fit window 2^4..2^9, form EE, K = 512: E_L3,cross = 0.0291249481
+   basis (-2, 10, 4), fit window 2^5..2^9, form E, K = 128: E_L3,cross = 0.0283116518
+   basis (-2, 10, 4), fit window 2^5..2^9, form E, K = 256: E_L3,cross = 0.0284882998
+   basis (-2, 10, 4), fit window 2^5..2^9, form E, K = 512: E_L3,cross = 0.0286741756
+   basis (-2, 10, 4), fit window 2^5..2^9, form EE, K = 128: E_L3,cross = 0.0291949095
+   basis (-2, 10, 4), fit window 2^5..2^9, form EE, K = 256: E_L3,cross = 0.0291969239
+   basis (-2, 10, 4), fit window 2^5..2^9, form EE, K = 512: E_L3,cross = 0.0292172819
+   basis (-2, 10, 4), fit window 2^6..2^10, form E, K = 128: E_L3,cross = 0.0286791451
+   basis (-2, 10, 4), fit window 2^6..2^10, form E, K = 256: E_L3,cross = 0.0287481568
+   basis (-2, 10, 4), fit window 2^6..2^10, form E, K = 512: E_L3,cross = 0.0288579222
+   basis (-2, 10, 4), fit window 2^6..2^10, form EE, K = 128: E_L3,cross = 0.0293079171
+   basis (-2, 10, 4), fit window 2^6..2^10, form EE, K = 256: E_L3,cross = 0.029297298
+   basis (-2, 10, 4), fit window 2^6..2^10, form EE, K = 512: E_L3,cross = 0.0292984899
+   basis (-2, 10, 4), fit window 2^4..2^9, form E, K = 128: E_L3,cross = 0.0279304036
+   basis (-2, 10, 4), fit window 2^4..2^9, form E, K = 256: E_L3,cross = 0.0282187166
+   basis (-2, 10, 4), fit window 2^4..2^9, form E, K = 512: E_L3,cross = 0.0284835515
+   basis (-2, 10, 4), fit window 2^4..2^9, form EE, K = 128: E_L3,cross = 0.02905028
+   basis (-2, 10, 4), fit window 2^4..2^9, form EE, K = 256: E_L3,cross = 0.0290780877
+   basis (-2, 10, 4), fit window 2^4..2^9, form EE, K = 512: E_L3,cross = 0.0291249681
+
+E. Result (ESTIMATE): E_L3,cross = 0.0291969 (largest basis (-2, 10, 4), window 2^5..2^9, form EE, K = 256); all 72 variants span 0.0279304 .. 0.0293516; largest basis alone 0.0279304 .. 0.0293079. u = max |variant - central| = 0.0013 (spread over bases, fit windows and forms, and K)
