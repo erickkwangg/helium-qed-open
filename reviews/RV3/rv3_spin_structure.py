@@ -644,7 +644,7 @@ for n in (3, 4, 5, 6):
         f"(model, not in Y20): {d_emix6 * 1e3:+.2f} kHz on 1D2, opposite on 3D2")
     out(f"   nonradiative m alpha^6 (1e-3 m alpha^6; 1 unit = {float(MA6) * 1e-3 * 1e3:.3f} kHz):")
     out(f"      triplet centroid: published {nr_cen:.4f};  alpha^6 term of the Au-Feinberg-Sucher potential, "
-        f"(Z^2/3) <r^-2> = {retard:.4f}  (RV2 REPORT section 2.5; outside item 3)")
+        f"(Z^2/3) <r^-2> = {retard:.4f}  (RV2 REPORT section 2.4; outside item 3)")
     hdr = f"      {'piece':30s}" + "".join(f"{s:>10s}" for s in STATES) + "   (1D2 and 3D_J minus the model's triplet centroid)"
     out(hdr)
     rows = {}
@@ -722,12 +722,74 @@ out(f"   Removing that through this term would need it to be {r['interval_publis
 out(f"   Dropping the whole unchecked short-range singlet part would move the interval by {-(pub_s - mod_s):+.1f} kHz,")
 out("   the wrong way.  The m alpha^6 off-diagonal element (not in Y20) moves it by "
     f"{r['dEMIX_ma6_offdiag_kHz']:+.1f} kHz.")
+c3_rel = RES[3]["nrad_pieces_rel"]["C3 Dirac magnetic integrals"]
+no_c3 = [(r["nrad_model_rel"][i] - c3_rel[i] - r["nrad_published_rel"][i]) * U for i in range(4)]
+out(f"   Without piece C3 the model would miss the J dependence by {fl(no_c3[1:], 1)} kHz: the agreement is not trivial.")
+za2 = float((Z * ALPHA) ** 2)
+ratios = [SHORT[n][2] * 1e-3 / za2 for n in (3, 4, 5, 6)]
+out(f"   The short-range singlet term is {fl(ratios, 2)} (Z alpha)^2 times the m alpha^4 singlet-minus-centroid "
+    f"difference (n = 3..6).")
+u_iv_parts = [0.5 * abs(mod_s - pub_s), 5.0, abs(19.0 - 23.0), abs(mod_j - pub_j)]
+u_iv_est = float(np.sqrt(sum(x * x for x in u_iv_parts)))
+out(f"   This review's estimate of the interval's theory uncertainty (a judgment): half the unchecked singlet term "
+    f"{u_iv_parts[0]:.1f}, E_MIX 5.0 (W19), difference of the m alpha^7 estimates {u_iv_parts[2]:.1f} (W19: 19 and 23), "
+    f"model residual {u_iv_parts[3]:.1f}; in quadrature {u_iv_est:.1f} kHz.  Y20 quotes 23 kHz.")
 RES["summary_3D"] = {
+    "J_residual_without_C3_kHz": no_c3[1:], "short_range_over_ma4_in_Zalpha2": ratios,
+    "interval_theory_uncertainty_estimate_kHz": u_iv_est,
     "interval_nrad_published_kHz": r["interval_published_units"] * U, "interval_nrad_model_kHz": r["interval_model_units"] * U,
     "J_part_published_kHz": pub_j, "J_part_model_kHz": mod_j, "singlet_part_published_kHz": pub_s,
     "singlet_part_model_kHz": mod_s, "short_range_scaling_spread": spread,
     "residuals_kHz_by_n": {str(n): RES[n]["model_minus_published_kHz"] for n in (3, 4, 5, 6)},
 }
+
+# ----------------------------------------------------------------------------
+# 6. the lead RV2 left open: Morton, Wu and Drake 2006 against W19, level by level
+# ----------------------------------------------------------------------------
+out("")
+out("6. Morton-Wu-Drake 2006 against W19, level energies in MHz (both as printed in W19 tab:energy;")
+out("   W19 and Morton use older Rydberg constants than Y20, whose levels are 11-12 kHz higher for that reason)")
+W19_TOTAL = ["-365917748.673", "-366018892.702", "-366020217.728", "-366020292.992"]
+MORTON06 = ["-365917749.02", "-366018892.97", "-366020218.09", "-366020293.41"]
+nrad_mhz = [float(x) * 1e-3 * float(MA6) for x in NRAD[3][0]]
+MORT = {}
+for i, st in enumerate(STATES):
+    d = float(mp.mpf(W19_TOTAL[i]) - mp.mpf(MORTON06[i]))
+    MORT[st] = [d, nrad_mhz[i], d - nrad_mhz[i]]
+    out(f"   {st}: W19 - Morton = {d:+.3f};  W19's nonradiative m alpha^6 = {nrad_mhz[i]:+.4f};  "
+        f"everything else differs by {1e3 * (d - nrad_mhz[i]):+.1f} kHz")
+iv_w19 = float(mp.mpf(W19_TOTAL[0]) - mp.mpf(W19_TOTAL[1]))
+iv_mor = float(mp.mpf(MORTON06[0]) - mp.mpf(MORTON06[1]))
+out(f"   interval 3 1D2 - 3 3D1: W19 {iv_w19:.3f}, Morton {iv_mor:.2f}; difference {iv_w19 - iv_mor:+.3f}, of which "
+    f"the nonradiative m alpha^6 term is {nrad_mhz[0] - nrad_mhz[1]:+.4f}")
+out("   Morton's values are printed to 0.01 MHz, so 'everything else' agrees within the rounding (5 kHz).")
+out("   The two calculations therefore differ by this one term, and its J-dependent part is the one reproduced in section 3.")
+RES["morton_check"] = {"W19_minus_Morton_nrad_residual_MHz": MORT, "interval_W19": iv_w19, "interval_Morton": iv_mor}
+
+# ----------------------------------------------------------------------------
+# 7. where a 0.14 MHz error could sit: the theoretical interval, order by order
+# ----------------------------------------------------------------------------
+out("")
+out("7. The theoretical interval 3 1D2 - 3 3D1 (level energy of 1D2 minus 3D1), term by term (W19 tab:energy; MHz)")
+W19_ROWS = [("E(2,0) nonrelativistic", "-365966841.606", "-366069330.717"), ("E(2,1) mass", "49946.656", "50208.515"),
+            ("E(2,2+)", "-13.886", "-13.652"), ("E(4,0) m alpha^4", "-851.144", "259.290"),
+            ("E(4,1)", "0.154", "-0.465"), ("E(5,0) m alpha^5", "-13.962", "-15.707"), ("E(5,1)", "-0.004", "0.003"),
+            ("E_MIX", "24.967", "0"), ("E(6,0) m alpha^6, all", "0.142", "0.016"),
+            ("E(7,0) m alpha^7 estimate", "0.019", "0.023"), ("E_FNS", "-0.008", "-0.009")]
+tot_iv = mp.mpf(0)
+IVROWS = {}
+for name, a_, b_ in W19_ROWS:
+    d = mp.mpf(a_) - mp.mpf(b_)
+    tot_iv += d
+    IVROWS[name] = float(d)
+    extra = ""
+    if name.startswith("E(6,0)"):
+        extra = (f"   = nonradiative {nrad_mhz[0] - nrad_mhz[1]:+.4f} (Y20 tab:ma6) "
+                 f"+ radiative {float(d) - (nrad_mhz[0] - nrad_mhz[1]):+.4f} (the rest)")
+    out(f"   {name:28s} {float(d):+14.3f}   0.142 MHz is {abs(0.142 / float(d)):9.2e} of it{extra}")
+out(f"   {'sum':28s} {float(tot_iv):+14.3f}   (W19 and Y20 print 101 144.029)")
+out("   Section 6 shows a second calculation agreeing on every row except the nonradiative m alpha^6 part of E(6,0).")
+RES["interval_rows_W19"] = IVROWS
 
 (HERE / "rv3_spin_structure_output.txt").write_text("\n".join(out_lines) + "\n")
 (HERE / "rv3_spin_structure.json").write_text(json.dumps(

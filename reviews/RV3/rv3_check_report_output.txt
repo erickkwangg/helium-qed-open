@@ -1,0 +1,62 @@
+PASS  inputs agree                             **19 of 19**
+PASS  interval, experiment                     101 143.887(31)
+PASS  interval conflict                        +0.142(31)
+PASS  interval sigma, review's theory error    4.3σ
+PASS  interval sigma, Y20's theory error       3.7σ
+PASS  LU16 + H24 minus DO97                    +0.062(63)
+PASS  x(LU16)                                  −0.047(29)
+PASS  x(DO97)                                  +0.015(56)
+PASS  x(HU18)                                  +0.095(14)
+PASS  fit, all three                           +0.068(12)
+PASS  fit, all three, chi2                     χ² = 22.3
+PASS  fit without HU18                         −0.035(25), χ² = 1.0
+PASS  fit without LU16                         +0.091(13), χ² = 2.0
+PASS  lead asks of LU16                        −0.165, **5.9σ**
+PASS  lead asks of DO97                        −0.103, 1.8σ
+PASS  lead asks of HU18                        −0.023, 1.7σ
+PASS  published asks of HU18                   +0.095, **7.3σ**
+PASS  published asks of LU16                   −0.047, 1.7 of its σ
+PASS  sigma table, C25                         | C25 | +1.3 / +4.0 / +4.5 | −0.2 / +1.4 / +1.7 | −4.0 / +0.2 / +0.9 |
+PASS  sigma table, CL21 corrected (+ RE18)     | CL21 corrected (+ RE18) | +2.2 / +4.3 / +4.6 | +0.6 / +2.1 / +2.4 | −0.9 / +1.6 / +2.1 |
+PASS  sigma table, WW25                        | WW25 | +1.6 / +3.1 / +3.4 | +0.5 / +1.7 / +2.0 | −0.7 / +1.0 / +1.3 |
+PASS  likelihood ratio range                   0.2 to 0.9
+PASS  anchor C25                               0.7082(60)
+PASS  anchor CL21 corrected                    0.650(32)
+PASS  anchor weighted mean                     742.706(11)
+PASS  recoil frequency                         **δ = 144.3 kHz**
+PASS  branching                                5/9
+PASS  recoil what-if, delta                    | δ = 144 kHz | −0.003(31) | +0.097(28) | **+0.092(12)** | 2.0 |
+PASS  recoil what-if, 0.5 delta                | 0.5 δ = 72 kHz | +0.070(31) | +0.025(28) | +0.080(12) | 6.6 |
+PASS  recoil what-if, model, gamma_c = 0       | model, no collisions = 210 kHz | −0.068(31) | +0.163(28) | +0.103(12) | 7.3 |
+PASS  recoil what-if, model, gamma_c = 3e7     | model at the precursor's pressure = 86 kHz | +0.056(31) | +0.039(28) | +0.083(12) | 4.9 |
+PASS  recoil model, no collisions              1.45δ (210 kHz)
+PASS  recoil model, precursor's cell           0.6δ (86 kHz)
+PASS  recoil model, three times the rate       0.25δ (36 kHz)
+PASS  table, C1 core g factor                  | C1 core g factor | 0.000 | −6.584 | 0.000 | +2.822 |
+PASS  table, C2 Dirac fine structure           | C2 Dirac fine structure | 0.000 | −0.322 | −0.107 | +0.214 |
+PASS  table, C3 Dirac magnetic integrals       | C3 Dirac magnetic integrals | −0.459 | +1.865 | −0.596 | −0.373 |
+PASS  table, C4 second order                   | C4 second order | +0.037 | −0.628 | +0.037 | +0.242 |
+PASS  table, model                             | **model** | −0.422 | **−5.669** | **−0.666** | **+2.905** |
+PASS  table, Y20                               | **Y20 (tab:ma6)** | −1.379 | **−5.521** | **−0.577** | **+2.778** |
+PASS  table, residuals                         | model − Y20, kHz | +17.9 | −2.8 | −1.7 | +2.4 |
+PASS  residuals n=4                            (−2.2, −0.8, +1.5)
+PASS  residuals n=5                            (−1.4, −0.4, +0.9)
+PASS  residuals n=6                            (−0.9, −0.3, +0.6)
+PASS  largest J residual, 3D                   **2.8 kHz**
+PASS  ma4 published                            | mα⁴, published | +1086.394 | −212.305 | −313.952 |
+PASS  ma4 model                                | mα⁴, model | +1081.411 | −216.282 | −308.974 |
+PASS  ma5 published                            | mα⁵, published | +0.9955 | −1.0025 | +0.2895 |
+PASS  ma5 model                                | mα⁵, model | +1.0032 | −1.0032 | +0.2866 |
+PASS  E_MIX model                              24.734 with it, 24.658 without, 24.647 in plain
+PASS  E_off                                    element 1591.8 against the 1599.3
+PASS  interval nrad split, published           +77.3 kHz = +103.0
+PASS  interval nrad split, model               The model gives +105.8 and −7.9
+PASS  needed value                             −65 kHz instead of
+PASS  density scaling                          to 4.7% over n = 3–6
+PASS  without C3                               mismatch would be 38 kHz
+PASS  interval theory uncertainty              0.011
+PASS  Morton residuals                         +4.6, +2.9, +4.6, −2.0 kHz
+PASS  interval row E(4,0)                      −1 110.434
+PASS  interval row E_MIX                       +24.967(5)
+PASS  interval small rows                      +0.375 together
+61 of 61 numbers of REPORT.md match the script outputs.

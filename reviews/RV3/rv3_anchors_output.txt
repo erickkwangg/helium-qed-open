@@ -69,3 +69,18 @@ RV3: the 3D comparison across anchors (MHz).  Estimates: authors' uncertainties 
    s_bad = 0.30, DO97 correction 0.000:  likelihood(B) / likelihood(A) = 0.49
    s_bad = 0.30, DO97 correction 0.018:  likelihood(B) / likelihood(A) = 0.88
    (theory errors are treated as independent between the routes, which slightly overstates both likelihoods alike)
+
+8. The same laboratory's two-photon measurement at n = 8 (WW25), and sizes quoted in the report
+   E_I(2 3S1) from WW25 minus C25 = -0.056 (0.0543)  [-1.0 sigma];  minus (CL21 corrected + RE18) = +0.002 (0.0628)
+   the lead scaled as 1/n^3 from +0.118 at n = 3: n = 4: +0.0498 MHz (a rough scaling, not a computed value)
+   the lead scaled as 1/n^3 from +0.118 at n = 3: n = 5: +0.0255 MHz (a rough scaling, not a computed value)
+   the lead scaled as 1/n^3 from +0.118 at n = 3: n = 8: +0.0062 MHz (a rough scaling, not a computed value)
+   HU18: its 13 kHz as a fraction of its zero-pressure, zero-power line width 11.21 MHz: 1/862
+   LU16: its 28 kHz as a fraction of the 33 MHz zero-intensity width of the 2015 precursor (arXiv:1504.04968v1): 1/1179
+   DO97: its 56 kHz as a fraction of its zero-pressure width 11.33 MHz: 1/202
+   pressure shifts measured for the other two 3D lines: DO97 0.4(3) MHz/Torr (2 3S1 - 3 3D1), HU18 0.927(92) MHz/Torr (2 1S0 - 3 1D2).
+      a coefficient of 0.4 MHz/Torr at 0.05 Torr is a shift of 0.020 MHz
+      a coefficient of 0.4 MHz/Torr at 0.2 Torr is a shift of 0.080 MHz
+      a coefficient of 0.927 MHz/Torr at 0.05 Torr is a shift of 0.046 MHz
+      a coefficient of 0.927 MHz/Torr at 0.2 Torr is a shift of 0.185 MHz
+   LU16's own coefficient and pressures are not known to this review (its text is not open).

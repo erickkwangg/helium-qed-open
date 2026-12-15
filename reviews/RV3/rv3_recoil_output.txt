@@ -1,0 +1,35 @@
+RV3 item 2: photon recoil in LU16's one-photon saturation line (kHz unless said otherwise)
+============================================================================================
+1. Recoil frequency delta = h nu^2 / (2 M c^2) of the 2 3P0 - 3 3D1 line
+   (a) scaled from the 1083 nm value printed in arXiv:2411.09958v1 (42.48 kHz): 144.28 kHz
+   (b) from h, c, the atomic mass constant and the 4He mass:                    144.29 kHz
+   LU16's quoted uncertainty is 28 kHz; the anchor-free interval conflict is 142(31) kHz.
+   Two-photon lines with counter-propagating photons (DO97, HU18, WW25) have no such shift.
+
+2. Branching of 3 3D1 -> 2 3P_J in LS coupling (exact): rate ~ (2J'+1) {L J S; J' L' 1}^2, L = 2, L' = 1, S = 1
+   J' = 0: 5/9,  J' = 1: 5/12,  J' = 2: 1/36
+
+3. Centre of gravity of the unresolved dip relative to nu0 (rate-equation MODEL, an estimate)
+   lifetimes: lower level 2 3P0 98 ns (arXiv:2411.09958v1); upper level 3 3D1 14.13 ns (natural width 11.26 MHz, arXiv:2103.14365v4)
+   components: hole in the lower level at +delta; atoms that decayed back to 2 3P0 at 0 (they refill the hole);
+               population of the upper level at -delta.  gamma_c is an extra loss rate from the velocity class
+               (collisions, transit), the same for both levels.
+   gamma_c =  0.0e+00 /s:  centre at  +209.8 kHz  (+1.45 delta);  without the refilling term  +107.9 kHz (+0.75 delta)
+   gamma_c =  1.0e+07 /s:  centre at  +141.7 kHz  (+0.98 delta);  without the refilling term   +86.5 kHz (+0.60 delta)
+   gamma_c =  3.0e+07 /s:  centre at   +85.9 kHz  (+0.60 delta);  without the refilling term   +62.0 kHz (+0.43 delta)
+   gamma_c =  1.0e+08 /s:  centre at   +36.2 kHz  (+0.25 delta);  without the refilling term   +31.1 kHz (+0.22 delta)
+   gamma_c =  3.0e+08 /s:  centre at   +13.6 kHz  (+0.09 delta);  without the refilling term   +12.8 kHz (+0.09 delta)
+   limits: lower-level hole alone +144.3 kHz; a symmetric doublet 0.
+   The pressure broadening of about 10 MHz at 200 mTorr in the precursor's cell corresponds to gamma_c of order 3e7 /s.
+   The model says the sign is positive (the dip sits above nu0) and the size is a good fraction of delta, or more.
+
+4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b
+                    b (kHz)    interval th-exp (MHz)      x(LU16) (MHz)      common x, 3 meas.  chi^2 (2 dof)
+    none (as published) = 0       +0.142 (0.031)     -0.047 (0.028)   +0.068 (0.012)        22.26
+             0.5 delta = 72       +0.070 (0.031)     +0.025 (0.028)   +0.080 (0.012)         6.62
+                delta = 144       -0.003 (0.031)     +0.097 (0.028)   +0.092 (0.012)         1.99
+   model, gamma_c = 3e7 = 86       +0.056 (0.031)     +0.039 (0.028)   +0.083 (0.012)         4.89
+   model, gamma_c = 0 = 210       -0.068 (0.031)     +0.163 (0.028)   +0.103 (0.012)         7.29
+   (x is the common shift of the 3D theory asked for by the data; published theory x = 0(0.023),
+    the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)
+   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.

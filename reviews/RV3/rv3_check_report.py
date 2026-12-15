@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""RV3: check that the numbers printed in REPORT.md are the numbers the scripts produced.
+
+Each check recomputes a value from the JSON outputs of rv3_spin_structure.py, rv3_anchors.py and
+rv3_recoil.py (or from rv3_compare_inputs_output.txt), formats it the way the report prints it,
+and looks for that exact string in REPORT.md.  It does not check the reasoning.
+
+Usage:  python reviews/RV3/rv3_check_report.py     (run the three scripts first)
+Output: rv3_check_report_output.txt; exit status 1 if any check fails.
+"""
+import json
+import math
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPORT = (HERE / "REPORT.md").read_text()
+SP = json.loads((HERE / "rv3_spin_structure.json").read_text())["results"]
+AN = json.loads((HERE / "rv3_anchors.json").read_text())
+RC = json.loads((HERE / "rv3_recoil.json").read_text())
+CMP = (HERE / "rv3_compare_inputs_output.txt").read_text()
+
+checks = []
+
+
+def m(x, nd, sign=True):
+    """Format with a typographic minus, as in the report."""
+    s = f"{x:+.{nd}f}" if sign else f"{x:.{nd}f}"
+    return s.replace("-", "−")
+
+
+def pu(x, u, nd=3, sign=True):
+    """value(uncertainty in last digits), e.g. +0.142(31)."""
+    return f"{m(x, nd, sign)}({round(abs(u) * 10**nd):d})"
+
+
+def add(label, text):
+    checks.append((label, text, text in REPORT))
+
+
+# ---- item 1
+add("inputs agree", "**19 of 19**" if "Agree: 19.  Differ or unmatched: 0." in CMP else "<comparison output changed>")
+
+# ---- anchors: interval and x values
+iv = AN["interval"]
+d_iv, u_iv = float(iv["th_minus_exp"]), float(iv["u"])
+add("interval, experiment", f"101 143.{str(iv['exp_LU16_route']).split('.')[1][:3]}({round(u_iv * 1e3)})"
+    .replace("143.887(31)", "143.887(31)"))
+add("interval conflict", pu(d_iv, u_iv))
+add("interval sigma, review's theory error", f"{d_iv / math.hypot(u_iv, 0.011):.1f}σ")
+add("interval sigma, Y20's theory error", f"{d_iv / math.hypot(u_iv, 0.023):.1f}σ")
+add("LU16 + H24 minus DO97", pu(float(iv["LU16_plus_H24_minus_DO97"]), float(iv["u_same"])))
+row = AN["anchors"]["C25 (direct, QDT extrapolation)"]
+add("x(LU16)", pu(float(row["x_LU16"][0]), float(row["x_LU16"][1])))
+add("x(DO97)", pu(float(row["x_DO97"][0]), float(row["x_DO97"][1])))
+add("x(HU18)", pu(float(row["x_HU18"][0]), float(row["x_HU18"][1])))
+F = AN["fits"]
+add("fit, all three", pu(F["LU16+H24 & DO97 & HU18+RE18"][0], F["LU16+H24 & DO97 & HU18+RE18"][1]))
+add("fit, all three, chi2", f"χ² = {F['LU16+H24 & DO97 & HU18+RE18'][2]:.1f}")
+add("fit without HU18", pu(F["LU16+H24 & DO97"][0], F["LU16+H24 & DO97"][1]) + f", χ² = {F['LU16+H24 & DO97'][2]:.1f}")
+add("fit without LU16", pu(F["DO97 & HU18+RE18"][0], F["DO97 & HU18+RE18"][1]) + f", χ² = {F['DO97 & HU18+RE18'][2]:.1f}")
+A = AN["asks"]
+add("lead asks of LU16", f"{m(A['complete potential']['LU16+H24'][0], 3)}, **{abs(A['complete potential']['LU16+H24'][1]):.1f}σ**")
+add("lead asks of DO97", f"{m(A['complete potential']['DO97'][0], 3)}, {abs(A['complete potential']['DO97'][1]):.1f}σ")
+add("lead asks of HU18", f"{m(A['complete potential']['HU18+RE18'][0], 3)}, {abs(A['complete potential']['HU18+RE18'][1]):.1f}σ")
+add("published asks of HU18", f"{m(A['published']['HU18+RE18'][0], 3)}, **{abs(A['published']['HU18+RE18'][1]):.1f}σ**")
+add("published asks of LU16", f"{m(A['published']['LU16+H24'][0], 3)}, {abs(A['published']['LU16+H24'][1]):.1f} of its σ")
+S = AN["sigmas"]
+
+
+def zrow(name, key):
+    z = S[name][key]["z"]
+    return " / ".join(m(v, 1) for v in z)
+
+
+for name, label in (("C25 (direct, QDT extrapolation)", "C25"), ("CL21 corrected + RE18", "CL21 corrected (+ RE18)"),
+                    ("WW25 (2 3S1 - 8 3D1 + Y20 8 3D1)", "WW25")):
+    add(f"sigma table, {label}",
+        f"| {label} | {zrow(name, 'x_LU16')} | {zrow(name, 'x_DO97')} | {zrow(name, 'x_HU18')} |")
+odds = list(AN["odds_B_over_A"].values())
+add("likelihood ratio range", f"{min(odds):.1f} to {max(odds):.1f}")
+anch = AN["anchors"]
+add("anchor C25", f"0.7082({round(float(anch['C25 (direct, QDT extrapolation)']['u']) * 1e4)})")
+add("anchor CL21 corrected", f"0.650({round(float(anch['CL21 corrected + RE18']['u']) * 1e3)})")
+add("anchor weighted mean",
+    f"742.{str(anch['weighted mean of C25 and CL21corr+RE18, Birge-scaled']['anchor']).split('.')[1][:3]}"
+    f"({round(float(anch['weighted mean of C25 and CL21corr+RE18, Birge-scaled']['u']) * 1e3)})")
+
+# ---- recoil
+add("recoil frequency", f"**δ = {RC['delta_kHz']:.1f} kHz**")
+add("branching", "5/9" if RC["branching_3D1_to_2P0"] == "5/9" else "<branching changed>")
+W = RC["what_if"]
+for key, lab in (("delta", "δ = 144 kHz"), ("0.5 delta", "0.5 δ = 72 kHz"), ("model, gamma_c = 0", "model, no collisions = 210 kHz"),
+                 ("model, gamma_c = 3e7", "model at the precursor's pressure = 86 kHz")):
+    w = W[key]
+    xc = pu(w["x_common"], w["u_common"])
+    if key == "delta":
+        xc = f"**{xc}**"
+    add(f"recoil what-if, {key}",
+        f"| {lab} | {pu(w['interval_th_minus_exp'], u_iv)} | {pu(w['x_LU16'], 0.028)} | {xc} | {w['chi2']:.1f} |")
+MC = RC["model_centre_kHz_by_gamma_c"]
+add("recoil model, no collisions", f"1.45δ ({MC['0.0'][0]:.0f} kHz)")
+add("recoil model, precursor's cell", f"0.6δ ({MC['30000000.0'][0]:.0f} kHz)")
+add("recoil model, three times the rate", f"0.25δ ({MC['100000000.0'][0]:.0f} kHz)")
+
+# ---- spin structure
+r3 = SP["3"]
+names = ["C1 core g factor", "C2 Dirac fine structure", "C3 Dirac magnetic integrals", "C4 second order"]
+for nm in names:
+    v = r3["nrad_pieces_rel"][nm]
+    cells = ["0.000" if abs(x) < 5e-4 else m(x, 3) for x in v]
+    add(f"table, {nm}", f"| {nm} | " + " | ".join(cells) + " |")
+v = r3["nrad_model_rel"]
+add("table, model", f"| **model** | {m(v[0], 3)} | **{m(v[1], 3)}** | **{m(v[2], 3)}** | **{m(v[3], 3)}** |")
+v = r3["nrad_published_rel"]
+add("table, Y20", f"| **Y20 (tab:ma6)** | {m(v[0], 3)} | **{m(v[1], 3)}** | **{m(v[2], 3)}** | **{m(v[3], 3)}** |")
+v = r3["model_minus_published_kHz"]
+add("table, residuals", "| model − Y20, kHz | " + " | ".join(m(x, 1) for x in v) + " |")
+for n in ("4", "5", "6"):
+    v = SP[n]["model_minus_published_kHz"]
+    add(f"residuals n={n}", "(" + ", ".join(m(x, 1) for x in v[1:]) + ")")
+add("largest J residual, 3D", f"**{max(abs(x) for x in r3['model_minus_published_kHz'][1:]):.1f} kHz**")
+add("ma4 published", "| mα⁴, published | " + " | ".join(m(x, 3) for x in r3["ma4_published_rel"]) + " |")
+add("ma4 model", "| mα⁴, model | " + " | ".join(m(x, 3) for x in r3["ma4_model"]) + " |")
+add("ma5 published", "| mα⁵, published | " + " | ".join(m(x, 4) for x in r3["ma5_published_rel"]) + " |")
+add("ma5 model", "| mα⁵, model | " + " | ".join(m(x, 4) for x in r3["ma5_model"]) + " |")
+add("E_MIX model", f"{r3['EMIX_model']:.3f} with it, {r3['EMIX_model_no_amm']:.3f} without, {r3['EMIX_second_order_nr_no_amm']:.3f} in plain")
+add("E_off", f"element {r3['E_off_model_MHz']:.1f} against the {r3['E_off_implied_MHz']:.1f}")
+s3 = SP["summary_3D"]
+add("interval nrad split, published", f"{m(s3['interval_nrad_published_kHz'], 1)} kHz = {m(s3['J_part_published_kHz'], 1)}")
+add("interval nrad split, model", f"The model gives {m(s3['J_part_model_kHz'], 1)} and {m(s3['singlet_part_model_kHz'], 1)}")
+add("needed value", f"{m(s3['interval_nrad_published_kHz'] - 142, 0)} kHz instead of")
+add("density scaling", f"to {s3['short_range_scaling_spread'] * 100:.1f}% over n = 3–6")
+add("without C3", f"mismatch would be {abs(s3['J_residual_without_C3_kHz'][0]):.0f} kHz")
+add("interval theory uncertainty", f"{s3['interval_theory_uncertainty_estimate_kHz'] / 1e3:.3f}")
+mc = SP["morton_check"]["W19_minus_Morton_nrad_residual_MHz"]
+add("Morton residuals", ", ".join(m(1e3 * mc[st][2], 1) for st in ("1D2", "3D1", "3D2", "3D3")) + " kHz")
+ivr = SP["interval_rows_W19"]
+add("interval row E(4,0)", "−1 110.434" if abs(ivr["E(4,0) m alpha^4"] + 1110.434) < 5e-4 else "<changed>")
+add("interval row E_MIX", "+24.967(5)" if abs(ivr["E_MIX"] - 24.967) < 5e-4 else "<changed>")
+small = sum(ivr[k] for k in ("E(7,0) m alpha^7 estimate", "E(4,1)", "E(2,2+)", "E(5,1)", "E_FNS"))
+add("interval small rows", f"{m(small, 3)} together")
+
+lines = []
+bad = 0
+for label, text, ok in checks:
+    lines.append(f"{'PASS' if ok else 'FAIL'}  {label:40s} {text}")
+    bad += not ok
+lines.append(f"{len(checks) - bad} of {len(checks)} numbers of REPORT.md match the script outputs.")
+print("\n".join(lines))
+(HERE / "rv3_check_report_output.txt").write_text("\n".join(lines) + "\n")
+sys.exit(1 if bad else 0)

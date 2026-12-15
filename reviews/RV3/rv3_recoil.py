@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""RV3 item 2: the photon-recoil structure of a one-photon saturation line, for LU16's
+2 3P0 - 3 3D1 transition at 588 nm.
+
+Why.  LU16 is the only one-photon, saturation-type measurement among the 3D inputs (intermodulated
+fluorescence in a cell).  DO97, HU18 and WW25 are Doppler-free two-photon lines, where the two
+counter-propagating photons carry no net momentum and there is no first-order recoil shift.  For a
+one-photon line each absorption costs the recoil energy: the resonance of an atom at rest sits at
+nu0 + delta, delta = h nu^2 / (2 M c^2).  A saturation dip is a recoil doublet (Hall, Borde and
+Uehara, PRL 37, 1339 (1976)): one component at nu0 + delta from the hole burnt in the lower level,
+one at nu0 - delta from the population put in the upper level, weighted by how long each lives.
+
+What is computed.
+ 1. delta for LU16's line: (a) scaled from the recoil correction the Hefei group prints for the
+    1083 nm line (arXiv:2411.09958v1: -42.48 kHz, formula -h nu^2/(2 m c^2)); (b) from constants.
+ 2. The branching fraction of 3 3D1 back to 2 3P0, exact LS-coupling algebra (SymPy 6j).
+ 3. A three-component rate-equation MODEL of the unresolved dip (an estimate, my own; it ignores
+    coherences, the detection geometry and the discharge): where its centre of gravity lies.
+ 4. What subtracting such a shift from LU16 would do to the 3D comparison.
+
+Whether LU16 already corrects for this is NOT known to this review: its text is not open.  The
+open precursor of the same experiment (arXiv:1504.04968v1) does not contain the word "recoil".
+
+Usage:  python reviews/RV3/rv3_recoil.py
+Output: rv3_recoil_output.txt, rv3_recoil.json
+"""
+import json
+import math
+import pathlib
+from fractions import Fraction
+
+import sympy as sp
+from sympy.physics.wigner import wigner_6j
+
+HERE = pathlib.Path(__file__).resolve().parent
+BL = json.loads((HERE / "rv3_inputs_blind.json").read_text())["inputs"]
+AN = json.loads((HERE / "rv3_anchors.json").read_text())
+lines = []
+
+
+def out(s=""):
+    lines.append(s)
+    print(s)
+
+
+out("RV3 item 2: photon recoil in LU16's one-photon saturation line (kHz unless said otherwise)")
+out("=" * 92)
+
+# ---------------------------------------------------------------- 1. the recoil frequency
+nu_lu = float(BL["LU16_nu_2_3P0_3_3D1"]["value"])          # MHz
+nu_h24 = float(BL["H24_nu_2_3S1_2_3P0"]["value"])          # MHz
+REC_H24 = 42.48                                            # kHz, arXiv:2411.09958v1, systematics table and text
+delta_a = REC_H24 * (nu_lu / nu_h24) ** 2
+# (b) from constants: h and c exact (SI 2019); atomic mass constant CODATA 2018; 4He atomic mass (AME2020).
+H = 6.62607015e-34
+C = 299792458.0
+U = 1.66053906660e-27
+M4 = 4.002603254 * U
+delta_b = H * (nu_lu * 1e6) ** 2 / (2 * M4 * C**2) / 1e3
+out("1. Recoil frequency delta = h nu^2 / (2 M c^2) of the 2 3P0 - 3 3D1 line")
+out(f"   (a) scaled from the 1083 nm value printed in arXiv:2411.09958v1 (42.48 kHz): {delta_a:.2f} kHz")
+out(f"   (b) from h, c, the atomic mass constant and the 4He mass:                    {delta_b:.2f} kHz")
+assert abs(delta_a - delta_b) < 0.05
+delta = delta_b
+out(f"   LU16's quoted uncertainty is 28 kHz; the anchor-free interval conflict is "
+    f"{1e3 * float(AN['interval']['th_minus_exp']):.0f}({1e3 * float(AN['interval']['u']):.0f}) kHz.")
+out("   Two-photon lines with counter-propagating photons (DO97, HU18, WW25) have no such shift.")
+
+# ---------------------------------------------------------------- 2. branching of 3 3D1
+out("")
+out("2. Branching of 3 3D1 -> 2 3P_J in LS coupling (exact): rate ~ (2J'+1) {L J S; J' L' 1}^2, L = 2, L' = 1, S = 1")
+rates = {}
+for Jp in (0, 1, 2):
+    sixj = wigner_6j(2, 1, 1, Jp, 1, 1)
+    rates[Jp] = sp.nsimplify((2 * Jp + 1) * sixj**2)
+tot = sum(rates.values())
+branch = {Jp: sp.Rational(r / tot) for Jp, r in rates.items()}
+out("   " + ",  ".join(f"J' = {Jp}: {branch[Jp]}" for Jp in (0, 1, 2)))
+assert branch[0] == sp.Rational(5, 9) and sum(branch.values()) == 1
+beta = float(branch[0])
+
+# ---------------------------------------------------------------- 3. the dip's centre of gravity
+TAU_A = 98e-9                                 # s, 2 3P lifetime, arXiv:2411.09958v1
+GAMMA_B_MHZ = 11.26                           # MHz, natural width of 3 3D1 as quoted in arXiv:2103.14365v4
+TAU_B = 1 / (2 * math.pi * GAMMA_B_MHZ * 1e6)
+out("")
+out("3. Centre of gravity of the unresolved dip relative to nu0 (rate-equation MODEL, an estimate)")
+out(f"   lifetimes: lower level 2 3P0 {TAU_A * 1e9:.0f} ns (arXiv:2411.09958v1); upper level 3 3D1 "
+    f"{TAU_B * 1e9:.2f} ns (natural width {GAMMA_B_MHZ} MHz, arXiv:2103.14365v4)")
+out("   components: hole in the lower level at +delta; atoms that decayed back to 2 3P0 at 0 (they refill the hole);")
+out("               population of the upper level at -delta.  gamma_c is an extra loss rate from the velocity class")
+out("               (collisions, transit), the same for both levels.")
+
+
+def centre(gamma_c, with_refill=True):
+    ga, gb = 1 / TAU_A, 1 / TAU_B
+    hole = 1 / (ga + gamma_c)
+    upper = 1 / (gb + gamma_c)
+    refill = beta * gb / ((gb + gamma_c) * (ga + gamma_c)) if with_refill else 0.0
+    return delta * (hole - upper) / (hole - refill + upper)
+
+
+MODEL = {}
+for gc in (0.0, 1e7, 3e7, 1e8, 3e8):
+    c1, c2 = centre(gc), centre(gc, with_refill=False)
+    MODEL[str(gc)] = [c1, c2]
+    out(f"   gamma_c = {gc:8.1e} /s:  centre at {c1:+7.1f} kHz  ({c1 / delta:+.2f} delta);  "
+        f"without the refilling term {c2:+7.1f} kHz ({c2 / delta:+.2f} delta)")
+out(f"   limits: lower-level hole alone +{delta:.1f} kHz; a symmetric doublet 0.")
+out("   The pressure broadening of about 10 MHz at 200 mTorr in the precursor's cell corresponds to gamma_c of order 3e7 /s.")
+out("   The model says the sign is positive (the dip sits above nu0) and the size is a good fraction of delta, or more.")
+
+# ---------------------------------------------------------------- 4. consequences
+out("")
+out("4. If LU16's printed frequency were the dip centre with no recoil correction, and the true frequency lower by b")
+rowC25 = AN["anchors"]["C25 (direct, QDT extrapolation)"]
+x_lu, u_lu = float(rowC25["x_LU16"][0]), float(Fraction(rowC25["x_LU16"][1]))
+x_do, u_do = float(rowC25["x_DO97"][0]), float(rowC25["x_DO97"][1])
+x_hu, u_hu = float(rowC25["x_HU18"][0]), float(rowC25["x_HU18"][1])
+u_c25 = float(rowC25["u"])
+# leave the common anchor uncertainty out of the three-way fit
+u_lu0 = math.sqrt(max(u_lu**2 - u_c25**2, 0.0))
+u_do0 = math.sqrt(max(u_do**2 - u_c25**2, 0.0))
+u_hu0 = math.sqrt(max(u_hu**2 - u_c25**2, 0.0))
+iv = float(AN["interval"]["th_minus_exp"])
+u_iv = float(AN["interval"]["u"])
+out(f"   {'b (kHz)':>24s} {'interval th-exp (MHz)':>24s} {'x(LU16) (MHz)':>18s} {'common x, 3 meas.':>22s} {'chi^2 (2 dof)':>14s}")
+CONS = {}
+for label, b in (("none (as published)", 0.0), ("0.5 delta", 0.5 * delta), ("delta", delta),
+                 ("model, gamma_c = 3e7", centre(3e7)), ("model, gamma_c = 0", centre(0.0))):
+    bm = b / 1e3
+    xl = x_lu + bm
+    w = [1 / u_lu0**2, 1 / u_do0**2, 1 / u_hu0**2]
+    xs = [xl, x_do, x_hu]
+    xb = sum(a * c for a, c in zip(xs, w)) / sum(w)
+    chi2 = sum((a - xb) ** 2 * c for a, c in zip(xs, w))
+    CONS[label] = {"b_kHz": b, "interval_th_minus_exp": iv - bm, "x_LU16": xl, "x_common": xb,
+                   "u_common": math.sqrt(1 / sum(w)), "chi2": chi2}
+    out(f"   {label + f' = {b:.0f}':>24s} {iv - bm:+12.3f} ({u_iv:.3f})     {xl:+.3f} ({u_lu0:.3f})   "
+        f"{xb:+.3f} ({math.sqrt(1 / sum(w)):.3f})     {chi2:8.2f}")
+out("   (x is the common shift of the 3D theory asked for by the data; published theory x = 0(0.023),")
+out("    the lead x = +0.118 or +0.100; the anchor's 0.006 is common to the three and left out.)")
+out("   This is a what-if.  It becomes a finding only if LU16's analysis turns out not to contain the correction.")
+
+(HERE / "rv3_recoil_output.txt").write_text("\n".join(lines) + "\n")
+(HERE / "rv3_recoil.json").write_text(json.dumps({
+    "delta_kHz": delta, "delta_scaled_from_H24_kHz": delta_a, "branching_3D1_to_2P0": str(branch[0]),
+    "tau_lower_ns": TAU_A * 1e9, "tau_upper_ns": TAU_B * 1e9, "model_centre_kHz_by_gamma_c": MODEL,
+    "what_if": CONS}, indent=1))

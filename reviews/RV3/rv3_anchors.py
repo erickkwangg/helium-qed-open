@@ -249,6 +249,30 @@ for s_bad in (0.10, 0.15, 0.30):
         out(f"   s_bad = {s_bad:.2f}, DO97 correction {do_corr:.3f}:  likelihood(B) / likelihood(A) = {LB / LA:.2f}")
 out("   (theory errors are treated as independent between the routes, which slightly overstates both likelihoods alike)")
 
+# ----------------------------------------------------------------------------------------------
+# 8. the n = 8 measurement and the sizes quoted in the report
+# ----------------------------------------------------------------------------------------------
+out("")
+out("8. The same laboratory's two-photon measurement at n = 8 (WW25), and sizes quoted in the report")
+d_ww = X["T_WW25"][0] - C25[0]
+u_ww = q(X["T_WW25"][1], C25[1])
+out(f"   E_I(2 3S1) from WW25 minus C25 = {fm(d_ww, 3)} ({u_ww})  [{float(d_ww) / float(u_ww):+.1f} sigma];  "
+    f"minus (CL21 corrected + RE18) = {fm(X['T_WW25'][0] - ANCH_T[4][1], 3)} ({q(X['T_WW25'][1], ANCH_T[4][2])})")
+for n in (4, 5, 8):
+    out(f"   the lead scaled as 1/n^3 from +0.118 at n = 3: n = {n}: {0.118 * 27 / n**3:+.4f} MHz (a rough scaling, not a computed value)")
+SIZES = {
+    "HU18: its 13 kHz as a fraction of its zero-pressure, zero-power line width 11.21 MHz": 0.013 / 11.21,
+    "LU16: its 28 kHz as a fraction of the 33 MHz zero-intensity width of the 2015 precursor (arXiv:1504.04968v1)": 0.028 / 33,
+    "DO97: its 56 kHz as a fraction of its zero-pressure width 11.33 MHz": 0.056 / 11.33,
+}
+for k, v in SIZES.items():
+    out(f"   {k}: 1/{1 / v:.0f}")
+out("   pressure shifts measured for the other two 3D lines: DO97 0.4(3) MHz/Torr (2 3S1 - 3 3D1), HU18 0.927(92) MHz/Torr (2 1S0 - 3 1D2).")
+for coef in (0.4, 0.927):
+    for p_ in (0.05, 0.2):
+        out(f"      a coefficient of {coef} MHz/Torr at {p_} Torr is a shift of {coef * p_:.3f} MHz")
+out("   LU16's own coefficient and pressures are not known to this review (its text is not open).")
+
 (HERE / "rv3_anchors_output.txt").write_text("\n".join(lines) + "\n")
 (HERE / "rv3_anchors.json").write_text(json.dumps({
     "interval": {"exp_LU16_route": str(iv_exp), "u": str(u_iv), "theory": str(IV[0]), "u_theory": str(IV[1]),

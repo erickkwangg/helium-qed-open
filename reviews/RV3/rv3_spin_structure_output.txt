@@ -43,7 +43,7 @@ RV3 item 3: spin-dependent structure of the helium 1snd levels, long-range model
       E_MIX: published 24.967, model 24.734 (without a_e 24.658; second order with the nonrelativistic splitting, no a_e: 24.647)
       share of a_e in E_MIX: +0.0763 MHz;  m alpha^6 off-diagonal element (model, not in Y20): -1.74 kHz on 1D2, opposite on 3D2
    nonradiative m alpha^6 (1e-3 m alpha^6; 1 unit = 18.658 kHz):
-      triplet centroid: published 19.7318;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 19.7531  (RV2 REPORT section 2.5; outside item 3)
+      triplet centroid: published 19.7318;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 19.7531  (RV2 REPORT section 2.4; outside item 3)
       piece                                1D2       3D1       3D2       3D3   (1D2 and 3D_J minus the model's triplet centroid)
       C1 core g factor                  0.0000   -6.5844    0.0000    2.8219
       C2 Dirac fine structure           0.0000   -0.3215   -0.1072    0.2143
@@ -63,7 +63,7 @@ RV3 item 3: spin-dependent structure of the helium 1snd levels, long-range model
       E_MIX: published 7.684, model 7.623 (without a_e 7.599; second order with the nonrelativistic splitting, no a_e: 7.591)
       share of a_e in E_MIX: +0.0235 MHz;  m alpha^6 off-diagonal element (model, not in Y20): -0.50 kHz on 1D2, opposite on 3D2
    nonradiative m alpha^6 (1e-3 m alpha^6; 1 unit = 18.658 kHz):
-      triplet centroid: published 8.3994;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 8.3333  (RV2 REPORT section 2.5; outside item 3)
+      triplet centroid: published 8.3994;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 8.3333  (RV2 REPORT section 2.4; outside item 3)
       piece                                1D2       3D1       3D2       3D3   (1D2 and 3D_J minus the model's triplet centroid)
       C1 core g factor                  0.0000   -2.7778    0.0000    1.1905
       C2 Dirac fine structure           0.0000   -0.1519   -0.0506    0.1013
@@ -83,7 +83,7 @@ RV3 item 3: spin-dependent structure of the helium 1snd levels, long-range model
       E_MIX: published 3.490, model 3.466 (without a_e 3.455; second order with the nonrelativistic splitting, no a_e: 3.450)
       share of a_e in E_MIX: +0.0107 MHz;  m alpha^6 off-diagonal element (model, not in Y20): -0.23 kHz on 1D2, opposite on 3D2
    nonradiative m alpha^6 (1e-3 m alpha^6; 1 unit = 18.658 kHz):
-      triplet centroid: published 4.3182;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 4.2667  (RV2 REPORT section 2.5; outside item 3)
+      triplet centroid: published 4.3182;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 4.2667  (RV2 REPORT section 2.4; outside item 3)
       piece                                1D2       3D1       3D2       3D3   (1D2 and 3D_J minus the model's triplet centroid)
       C1 core g factor                  0.0000   -1.4222    0.0000    0.6095
       C2 Dirac fine structure           0.0000   -0.0788   -0.0263    0.0525
@@ -103,7 +103,7 @@ RV3 item 3: spin-dependent structure of the helium 1snd levels, long-range model
       E_MIX: published 1.902, model 1.890 (without a_e 1.884; second order with the nonrelativistic splitting, no a_e: 1.882)
       share of a_e in E_MIX: +0.0058 MHz;  m alpha^6 off-diagonal element (model, not in Y20): -0.12 kHz on 1D2, opposite on 3D2
    nonradiative m alpha^6 (1e-3 m alpha^6; 1 unit = 18.658 kHz):
-      triplet centroid: published 2.5061;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 2.4691  (RV2 REPORT section 2.5; outside item 3)
+      triplet centroid: published 2.5061;  alpha^6 term of the Au-Feinberg-Sucher potential, (Z^2/3) <r^-2> = 2.4691  (RV2 REPORT section 2.4; outside item 3)
       piece                                1D2       3D1       3D2       3D3   (1D2 and 3D_J minus the model's triplet centroid)
       C1 core g factor                  0.0000   -0.8230    0.0000    0.3527
       C2 Dirac fine structure           0.0000   -0.0450   -0.0150    0.0300
@@ -143,3 +143,31 @@ RV3 item 3: spin-dependent structure of the helium 1snd levels, long-range model
    Removing that through this term would need it to be -64.7 kHz instead of +77.3 kHz.
    Dropping the whole unchecked short-range singlet part would move the interval by +17.9 kHz,
    the wrong way.  The m alpha^6 off-diagonal element (not in Y20) moves it by -1.7 kHz.
+   Without piece C3 the model would miss the J dependence by [-37.6, +9.5, +9.3] kHz: the agreement is not trivial.
+   The short-range singlet term is [+3.49, +3.67, +3.74, +3.80] (Z alpha)^2 times the m alpha^4 singlet-minus-centroid difference (n = 3..6).
+   This review's estimate of the interval's theory uncertainty (a judgment): half the unchecked singlet term 8.9, E_MIX 5.0 (W19), difference of the m alpha^7 estimates 4.0 (W19: 19 and 23), model residual 2.8; in quadrature 11.3 kHz.  Y20 quotes 23 kHz.
+
+6. Morton-Wu-Drake 2006 against W19, level energies in MHz (both as printed in W19 tab:energy;
+   W19 and Morton use older Rydberg constants than Y20, whose levels are 11-12 kHz higher for that reason)
+   1D2: W19 - Morton = +0.347;  W19's nonradiative m alpha^6 = +0.3424;  everything else differs by +4.6 kHz
+   3D1: W19 - Morton = +0.268;  W19's nonradiative m alpha^6 = +0.2651;  everything else differs by +2.9 kHz
+   3D2: W19 - Morton = +0.362;  W19's nonradiative m alpha^6 = +0.3574;  everything else differs by +4.6 kHz
+   3D3: W19 - Morton = +0.418;  W19's nonradiative m alpha^6 = +0.4200;  everything else differs by -2.0 kHz
+   interval 3 1D2 - 3 3D1: W19 101144.029, Morton 101143.95; difference +0.079, of which the nonradiative m alpha^6 term is +0.0773
+   Morton's values are printed to 0.01 MHz, so 'everything else' agrees within the rounding (5 kHz).
+   The two calculations therefore differ by this one term, and its J-dependent part is the one reproduced in section 3.
+
+7. The theoretical interval 3 1D2 - 3 3D1 (level energy of 1D2 minus 3D1), term by term (W19 tab:energy; MHz)
+   E(2,0) nonrelativistic          +102489.111   0.142 MHz is  1.39e-06 of it
+   E(2,1) mass                        -261.859   0.142 MHz is  5.42e-04 of it
+   E(2,2+)                              -0.234   0.142 MHz is  6.07e-01 of it
+   E(4,0) m alpha^4                  -1110.434   0.142 MHz is  1.28e-04 of it
+   E(4,1)                               +0.619   0.142 MHz is  2.29e-01 of it
+   E(5,0) m alpha^5                     +1.745   0.142 MHz is  8.14e-02 of it
+   E(5,1)                               -0.007   0.142 MHz is  2.03e+01 of it
+   E_MIX                               +24.967   0.142 MHz is  5.69e-03 of it
+   E(6,0) m alpha^6, all                +0.126   0.142 MHz is  1.13e+00 of it   = nonradiative +0.0773 (Y20 tab:ma6) + radiative +0.0487 (the rest)
+   E(7,0) m alpha^7 estimate            -0.004   0.142 MHz is  3.55e+01 of it
+   E_FNS                                +0.001   0.142 MHz is  1.42e+02 of it
+   sum                             +101144.031   (W19 and Y20 print 101 144.029)
+   Section 6 shows a second calculation agreeing on every row except the nonradiative m alpha^6 part of E(6,0).
