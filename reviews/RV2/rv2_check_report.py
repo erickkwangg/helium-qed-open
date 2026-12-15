@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """RV2: check the numbers quoted in REPORT.md against the output files of the RV2 scripts.
 
-For each entry: the text as it stands in REPORT.md (it must occur there), the value it claims,
+For each entry: the text as it stands in REPORT.md (it must occur there; line breaks and
+indentation are ignored), the value it claims,
 the value recomputed here from the JSON and text outputs, and a tolerance set by the rounding of
 the quoted text.  Nothing new is computed; this guards the report against transcription slips.
 
@@ -15,6 +16,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPORT = (HERE / "REPORT.md").read_text()
+REPORT_FLAT = " ".join(REPORT.split())      # line breaks and indentation do not count in the match
 CMP = json.load(open(HERE / "rv2_3d_comparison_results.json"))
 CP = json.load(open(HERE / "rv2_complete_potential.json"))
 PR = json.load(open(HERE / "rv2_predictions.json"))
@@ -40,7 +42,8 @@ rows = []
 
 
 def chk(text, quoted, computed, tol):
-    rows.append((text, quoted, computed, tol, text in REPORT, abs(quoted - computed) <= tol))
+    found = " ".join(text.split()) in REPORT_FLAT
+    rows.append((text, quoted, computed, tol, found, abs(quoted - computed) <= tol))
 
 
 # ---- section 1.2 and 1.6

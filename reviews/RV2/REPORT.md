@@ -49,14 +49,15 @@
    predicts −0.12 MHz for both 3D levels; Luo 2016 (with Hefei 2024 and Clausen 2025)
    contradicts it at 4.4σ; Huang 2018 (with Rengelink 2018 and Clausen 2025) supports it. One
    of the two cell measurements, or its error bar, is wrong at the 0.14 MHz level, unless the
-   spin-dependent part of the 3D theory is (section 1.7). This review cannot tell which. Until that is known the 3D levels neither kill nor
-   confirm the lead (*judgment*). The older record does not decide it: at n = 10, where this
-   potential was tested in the 1990s, experiment confirmed its two leading terms and left the
-   part beyond them inside unexplained discrepancies of about 1 kHz (section 2.9).
+   spin-dependent part of the 3D theory is (section 1.7). This review cannot tell which.
+   Until that is known the 3D levels neither kill nor confirm the lead (*judgment*). The older
+   record does not decide it: at n = 10, where this potential was tested in the 1990s,
+   experiment confirmed its two leading terms and left the part beyond them inside
+   unexplained discrepancies of about 1 kHz (section 2.9).
 8. **For N1:** the function N1 is asked to derive exists in the literature in closed form, and
    its six known limits and eight published values are verified here. N1's 3D part should
-   use it, compute 3¹D₂ as well as
-   3³D₁, and show all three experimental routes. Section 4.4 has the proposed text.
+   use it, compute 3¹D₂ as well as 3³D₁, and show all three experimental routes. Section 4.4
+   has the proposed text.
 
 ## 1. The comparison, from sources (item 1)
 
@@ -500,12 +501,13 @@ Added after the rest of the report. Code: `rv2_n10_check.py` (estimates).
   second transcription: I read the two papers and compared.
 - **What it means for 3D.** Published n = 10 theory includes ΔV″_ret as a whole (Drake and
   Yan 1992, Table XXIII; Drake 1989 left it out and gave its size). Published 3D theory (Y20)
-  has its first term, the α⁶ term, and nothing beyond. At n = 10 the rest cancels 16% to 45% of that first term. For 3d the same potential
-  gives +0.369 MHz for the α⁶ term and −0.118 MHz for the rest: 32% cancelled. So the shift
-  under test is not a new effect. It is the standard Casimir–Polder correction of the Rydberg
-  literature, applied at n = 3. Y20 does not include it. Neither do the older 3D values of
-  Morton, Wu and Drake that Y20 compares with: they differ from Y20 by the nonradiative α⁶
-  term alone (section 4.5).
+  has its first term, the α⁶ term, and nothing beyond. At n = 10 the rest cancels 16% to 45%
+  of that first term in the six intervals above. For 3d the same potential gives +0.369 MHz
+  for the α⁶ term and −0.118 MHz for the rest: 32% cancelled. So the shift under test is not
+  a new effect. It is the standard Casimir–Polder correction of the Rydberg literature,
+  applied at n = 3. Y20 does not include it. Neither do the older 3D values of Morton, Wu and
+  Drake that Y20 compares with: they differ from Y20 by the nonradiative α⁶ term alone
+  (section 4.5).
 
 **The experimental record at n = 10**, as far as I could read it (the two papers above;
 abstracts for the rest):
@@ -565,9 +567,9 @@ Wrong, unjustified or overclaimed:
    - The superseded 2³S–2³P frequency: an error of 0.055 MHz in A1's Luo-route number. It
      makes the tension worse.
    - The 3D data are inconsistent among themselves at 0.14 MHz (3.7σ), and E_I(2³S₁) has a
-     0.07 MHz spread between determinations. An error of the size the lead needs (0.15 MHz in
-     LU16) is exactly what the interval asks for; but the interval is equally repaired by
-     moving HU18, which would leave the lead refuted.
+     0.07 MHz spread between determinations. An error of the size the lead needs (about
+     0.15 MHz in LU16) is what the interval asks for (0.142(39) MHz); but the interval is
+     equally repaired by moving HU18, which would leave the lead refuted.
 3. **"The model is wrong."** For 3D the model is no longer the issue: the published potential
    says the same thing with a larger number. If Luo's route is right, then what fails is the
    retarded potential of Au, Feinberg and Sucher at distances where its assumptions hold to a
