@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Task R3 (W2): compare this project's 2^3S values with the published ones (claim T-003) under
+the rule of PREREGISTRATION.md section 2.
+
+    python helium/w2/compare_w2.py            # writes helium/w2/compare_w2_output.txt
+
+Rule, per term: U = u(ours) + u(reference); agree if |ours - reference| <= U, disagree if > 3U,
+otherwise "in between". u(reference) is the printed uncertainty; where the source prints none it
+is taken as half a unit of the last printed digit (the same convention as
+helium/approaches/A3_hb_analysis_plan.md section 5). This script only reads committed result
+files; rows whose inputs do not exist yet are listed as "not computed yet".
+"""
+
+import json
+import pathlib
+import re
+import sys
+from decimal import Decimal
+
+HERE = pathlib.Path(__file__).resolve().parent
+TARGETS = HERE.parents[0] / "targets" / "reference_values.yaml"
+
+
+def load_targets():
+    """Records of reference_values.yaml as dicts (the file is flat 'key: "value"' YAML)."""
+    records = []
+    for block in TARGETS.read_text().split("\n  - key: ")[1:]:
+        rec = {}
+        for line in ("key: " + block).splitlines():
+            m = re.match(r'\s*(\w+): "(.*)"\s*$', line)
+            if m:
+                rec[m.group(1)] = m.group(2).replace("\\\\", "\\")
+        records.append(rec)
+    return records
+
+
+def find(records, key, location_part, state="2^3S"):
+    hits = [r for r in records if r["key"] == key and location_part in r["location"] and r["state"] == state]
+    if len(hits) != 1:
+        raise LookupError(f"{key} / {location_part}: {len(hits)} records")
+    return hits[0]
+
+
+def reference_uncertainty(rec):
+    """Printed uncertainty, or half a unit of the last printed digit."""
+    if rec["uncertainty"]:
+        return Decimal(rec["uncertainty"]), "printed"
+    digits = -Decimal(rec["value"]).as_tuple().exponent
+    return Decimal(5) / Decimal(10) ** (digits + 1), "half last digit"
+
+
+def verdict(ours, u_ours, ref, u_ref):
+    diff = abs(ours - ref)
+    U = u_ours + u_ref
+    if diff <= U:
+        return "agree"
+    if diff > 3 * U:
+        return "disagree"
+    return "in between"
+
+
+ROWS = [
+    # (label, unit, reference key, location part, our file, our key)
+    ("ln k0", "", "K19", "row '2', column 'n^3S'", "bethe_log_23S.json", "lnk0"),
+    ("E^(5), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^0'", "e5_23S.json", "E5_MHz"),
+    ("E_R1", "alpha^6 m", "P06", "row '$E_{R1}$'", "first_order_23S.json", "E_R1"),
+    ("E_R2", "alpha^6 m", "P06", "row '$E_{R2}$'", "first_order_23S.json", "E_R2"),
+]
+
+
+def our_value(filename, key):
+    path = HERE / filename
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text())
+    return Decimal(data["values"][key]), Decimal(data["u"][key])
+
+
+def main():
+    records = load_targets()
+    lines = ["R3 (W2), helium 2^3S: comparison with published values (PREREGISTRATION.md section 2 rule)",
+             "All 'ours' values are estimates; u(ours) from basis convergence. U = u(ours) + u(ref).",
+             "",
+             f"{'term':16s} {'ours':>24s} {'u(ours)':>10s} {'reference':>22s} {'u(ref)':>9s} {'ours-ref':>11s} {'U':>9s}  verdict"]
+    for label, unit, key, loc, filename, our_key in ROWS:
+        # the K19 record is stored under state 'n^3S'
+        rec = find(records, key, loc, state="n^3S" if key == "K19" else "2^3S")
+        ref = Decimal(rec["value"])
+        u_ref, how = reference_uncertainty(rec)
+        ours = our_value(filename, our_key)
+        if ours is None:
+            lines.append(f"{label:16s} {'not computed yet':>24s} {'':>10s} {rec['printed']:>22s}")
+            continue
+        val, u = ours
+        v = verdict(val, u, ref, u_ref)
+        lines.append(f"{label:16s} {val:>24.15f} {u:>10.1e} {rec['printed']:>22s} {u_ref:>9.1e} {val - ref:>+11.2e} "
+                     f"{u + u_ref:>9.1e}  {v}  [{unit}; u(ref): {how}; {rec['key']} {rec['location']}]")
+    text = "\n".join(lines) + "\n"
+    (HERE / "compare_w2_output.txt").write_text(text)
+    sys.stdout.write(text)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,115 @@
+"""Tests for task R3 (W2), run 1: the published formulas as code (helium/w2/formulas.py), the
+pseudostate Bethe logarithm (bethe_log.py, hydrogen_bethe.py, run_bethe_log.py), the first-order
+pieces (first_order.py) and the comparison rule (compare_w2.py). All physics numbers are estimates.
+"""
+import json
+import pathlib
+import sys
+from decimal import Decimal
+from fractions import Fraction
+
+import mpmath
+import sympy as sp
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+W2 = ROOT / "helium" / "w2"
+sys.path.insert(0, str(W2))
+sys.path.insert(0, str(ROOT / "helium" / "wavefunctions"))
+
+import bethe_log as bl  # noqa: E402
+import compare_w2 as cw  # noqa: E402
+import first_order as fo  # noqa: E402
+import formulas as fm  # noqa: E402
+import hydrogen_bethe as hb  # noqa: E402
+import run_bethe_log as rb  # noqa: E402
+
+# (8 b_1s + b_2s)/9 + ln 4 with the hydrogen values of Drake and Swainson (1990), see hydrogen_bethe.py
+TEST_CASE_EXPECTED = (8 * mpmath.mpf(hb.REFERENCE["1s"]) + mpmath.mpf(hb.REFERENCE["2s"])) / 9 + mpmath.log(4)
+
+
+def test_gradient_kernel_is_the_expected_laurent_polynomial():
+    """The SymPy-derived kernel equals z1 (grad1 + grad2)_z phi / phi averaged over rotations:
+    (a/r1 - al) r1/3 + (b/r2 - be) (r1^2 + r2^2 - r12^2)/(6 r2); the r12 derivative has cancelled."""
+    r1, r2, r12 = sp.symbols("r1 r2 r12", positive=True)
+    _, _, _, _, _, ap, bp, cp, alp, bep = bl._SYM
+    kernel = sum(c * r1**p * r2**q * r12**s for c, p, q, s in bl.gradient_terms())
+    expected = (ap / r1 - alp) * r1 / 3 + (bp / r2 - bep) * (r1**2 + r2**2 - r12**2) / (6 * r2)
+    assert sp.simplify(kernel - expected) == 0
+    assert not kernel.has(cp)
+
+
+def test_formulas():
+    assert fm.dirac_1s_coefficient(6) == -fm.Z**6 / 16
+    assert fm.dirac_1s_coefficient(4) == -fm.Z**4 / 8
+    # E5 is linear in ln k0 with slope -(4 Z / 3) D
+    assert sp.simplify(sp.diff(fm.e5_triplet(), fm.lnk0) + sp.Rational(4, 3) * fm.Z * fm.D) == 0
+    # conversion factors: 2 R_inf c alpha^(n-2), R_inf c and 1/alpha of PYP21's Table 6 caption
+    mpmath.mp.dps = 30
+    two_ry = 2 * mpmath.mpf("3.2898419602508e15") / 10**6
+    a = 1 / mpmath.mpf("137.035999206")
+    for n in (4, 5, 6):
+        assert abs(mpmath.mpf(sp.N(fm.mhz_per_unit(n), 25)) / (two_ry * a ** (n - 2)) - 1) < mpmath.mpf(10) ** -20
+    # the radiative constants, evaluated independently in mpmath
+    D = mpmath.mpf("0.3")
+    er1 = 4 * (mpmath.mpf(427) / 96 - 2 * mpmath.log(2)) * mpmath.pi * D
+    er2 = 2 * (-9 * mpmath.zeta(3) / (4 * mpmath.pi**2) - mpmath.mpf(2179) / 648 / mpmath.pi**2
+               + 3 * mpmath.log(2) / 2 - mpmath.mpf(10) / 27) * mpmath.pi * D
+    assert abs(mpmath.mpf(sp.N(fm.er1_triplet().subs({fm.Z: 2, fm.D: sp.Rational(3, 10)}), 25)) - er1) < 1e-20
+    assert abs(mpmath.mpf(sp.N(fm.er2_triplet().subs({fm.Z: 2, fm.D: sp.Rational(3, 10)}), 25)) - er2) < 1e-20
+
+
+def test_hydrogen_ladder_reproduces_the_known_bethe_logarithm():
+    r = hb.hydrogen_bethe("1s", 1, (1, 2), (2, 1), 24, 4, prec=256)
+    assert abs(float(r["lnk0"]) - float(hb.REFERENCE["1s"])) < 1e-5
+    assert abs(1 - float(r["D"] / r["D_exact"])) < 1e-6          # sum rule D = 2 Z^4
+    assert abs(r["checks"]["closure_rel"]) < 1e-30 and abs(r["checks"]["first_moment_rel"]) < 1e-30
+    # the Z scaling: ln k0 in units of Z^2 Ry does not depend on Z
+    r2 = hb.hydrogen_bethe("1s", 2, (1, 1), (2, 1), 24, 4, prec=256)
+    assert abs(float(r2["lnk0"]) - float(r["lnk0"])) < 1e-12
+
+
+def test_two_electron_test_case_short_ladder():
+    """Z = 2 without repulsion, 10-step ladder: closure <P^2> = 5 and the sum rule D -> 36 test the
+    exact gradient vector and the normalization; ln k0 is within the ladder's truncation error."""
+    res = rb.test_case(steps=10, prec=256, log=lambda *a: None)
+    assert abs(float(res["P2"]) - 5) < 1e-6
+    assert abs(float(res["D"]) / 36 - 1) < 5e-3
+    assert abs(float(res["lnk0"]) - float(TEST_CASE_EXPECTED)) < 0.05
+    assert abs(res["checks"]["closure_rel"]) < 1e-30
+
+
+def test_committed_test_case_full_ladder():
+    res = json.loads((W2 / "bethe_test_case.json").read_text())
+    assert abs(mpmath.mpf(res["lnk0"]) - TEST_CASE_EXPECTED) < 2e-7
+    assert abs(float(res["P2"]) - 5) < 1e-12
+    assert abs(float(res["D"]) / 36 - 1) < 1e-8
+
+
+def test_first_order_file_is_consistent():
+    data = json.loads((W2 / "first_order_23S.json").read_text())
+    q1 = sp.Float(data["Q1"], 30)
+    q9 = sp.Float(data["Q9"], 17)
+    again = fo.pieces(q1, q9)
+    for key, value in data["values"].items():
+        assert abs(sp.Float(value, 30) - again[key]) < sp.Float("1e-24"), key
+    # He+(1s): D = 8/pi; the log coefficient of E5 is (4 Z / 3) D
+    assert abs(sp.Float(data["values"]["E5_log_coefficient_ion"], 30) - sp.N(sp.Rational(8, 3) * 8 / sp.pi, 30)) < sp.Float("1e-24")
+    # the energies of the runs decrease with the basis size (variational)
+    energies = [Decimal(r["E"]) for r in data["runs"]]
+    assert all(b < a for a, b in zip(energies, energies[1:]))
+
+
+def test_comparison_rule():
+    d = Decimal
+    assert cw.verdict(d("1.0000"), d("0.001"), d("1.0005"), d("0.0005")) == "agree"
+    assert cw.verdict(d("1.0000"), d("0.0001"), d("1.0005"), d("0.0001")) == "in between"
+    assert cw.verdict(d("1.0000"), d("0.0001"), d("1.0010"), d("0.0001")) == "disagree"
+    records = cw.load_targets()
+    k19 = cw.find(records, "K19", "row '2', column 'n^3S'", state="n^3S")
+    assert k19["printed"] == "4.364036820476(1)"
+    assert cw.reference_uncertainty(k19) == (d("0.000000000001"), "printed")
+    er1 = cw.find(records, "P06", "row '$E_{R1}$'")
+    assert er1["printed"] == "3.625397"
+    assert cw.reference_uncertainty(er1) == (d("5E-7"), "half last digit")
+    e5 = cw.find(records, "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^0'")
+    assert e5["printed"] == "3999.431"
