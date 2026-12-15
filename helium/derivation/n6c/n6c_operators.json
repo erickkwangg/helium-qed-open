@@ -1,0 +1,7 @@
+{
+ "source": "arXiv:physics/0411168v1 fw.tex, labels 52, 56, 57, 68, 69",
+ "classT_frozen_limit": "Z**2/4",
+ "dHA_first_term_frozen_limit": "Z**2/12",
+ "classT_expansion": "(5*R**2*Z**2 + 4)/(20*R**4)",
+ "dHA_nuc_pair_expansion": "Z**2/(12*R**2) + 1/(40*R**4) + 3/(56*R**6*Z**2)"
+}

@@ -1,0 +1,8 @@
+(delta + r^r^)^2 = delta + 3 r^r^: exact
+label-52 kernel (delta + r^r^)/r and label-69 kernel K are divergence-free; K.r/r^3 = -2 r/r^2: exact
+class T (core current), frozen 1s core: (5*R**2*Z**2 + 4)/(20*R**4) + O(R^-5)
+first term of delta H_A, nuclear x pair piece, frozen 1s core: Z**2/(12*R**2) + 1/(40*R**4) + 3/(56*R**6*Z**2) (leading orders)
+nuclear force on the outer electron x pair force: Z/(4*R**3)
+nuclear x nuclear: 0 (leading orders)
+pair x pair: -1/(4 r12^3) -> -1/(4*R**3) at leading order; so the whole first term -> Z^2/(12 R^2) + O(R^-3) for a frozen (unrelaxed) 1s core
+limits: class T -> Z**2/4/R^2, delta H_A first term -> Z**2/12/R^2; sum Z**2/3/R^2 = Z^2/(3 R^2), the alpha^6 term of n6c_kernel.py; split 3/4 : 1/4 as the u^4 class split of n6c_ct.py
