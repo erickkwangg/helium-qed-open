@@ -283,7 +283,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
 - Done when: the note answers both questions with citations, and says what the literature implies for RV1's 3³D₁ tension.
 
 ### N1 — The three-body retardation energy without the α expansion `waived`
-- Status: done (run 1, 2026-12-15, GitHub Actions run 49461202115; run 2, 2026-12-15, GitHub Actions; both claude-opus-5-5; claims P-054, P-055, P-056, P-057). The kernel, the three limits, the 2³S, 2³P and 3D averages with their comparisons, and a sizing of r₂ < 4 a.u. are done; N1c added. Nothing replaces the long-range form at r₂ < 4 a.u.; a follow-up is proposed below (no entry added).
+- Status: done (run 1, 2026-12-15, GitHub Actions run 49461202115; run 2, 2026-12-15, GitHub Actions run 49470677118; both claude-opus-5-5; claims P-054, P-055, P-056, P-057). Every item of the owner's Done-when of 2026-12-15 is met (NOTES.md section 6): the kernel and RV2's limit targets; the 2³S, 2³P, 3³D₁ and 3¹D₂ averages with u and their comparisons; r₂ < 4 a.u. split, bounded (u_model ≈ 0.6 α⁷m, *judgment*) and its corrections sized; N1c added. Nothing replaces the long-range form at r₂ < 4 a.u.; a follow-up is proposed below (no entry added).
 - Prerequisites: N3
 - Notes: proposed by RV1 (N1), its top-ranked task. Starts only after N3 has checked the model. May span many runs; leave precise notes at the end of each run.
 - Run 1 (lead, **exploratory**, D-007). Code, outputs and notes in `helium/derivation/n1/` (NOTES.md); tests in `tests/test_n1_kernel.py` (4). RV2's proposals (REPORT 4.4) were taken as guidance: the target is the Au–Feinberg–Sucher (AFS) kernel as a function.
@@ -326,6 +326,14 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - The leading half-power term a_c√s is 1.35–1.6 times the true remainder at r₂ = 1–4 a.u.
     - Sized bound (*judgment*, from scaling): about ±0.6 α⁷m for both states (all of r₂ < 2, 10% of 2–4, 3% beyond). That is larger than the anomaly's 0.38.
     - So the n = 2 match (2³S 0.4σ) is consistent with the lead but does not test it. Nothing replaces the long-range form there.
+  - **The owner's Done-when of 2026-12-15** (pulled during the run; NOTES.md section 6 checks it item by item). Added for it:
+    - **a_c**, exact from N1's own formula: −848√2π^{3/2}/231 (`n1_halfpower.py`). The 1s response tail ξ^{9/2}(…) tends to 8/3, and the grid remainder approaches a_c√s as s → 0.
+    - **The eight n = 10 values** of RV2 2.9, from N1's grid: all eight to the last printed digit, worst difference 0.48 Hz (`n1_n10.py`).
+    - **The DO97 interference shift**, bracketed (0.012 and 0.027 MHz): route A with the shift goes to +1.5σ and +1.2σ; A and B combined to 4.2σ and 4.1σ.
+    - **Each correction as a number** (`n1_corrections.py`; scaling laws are *judgment*, weights computed).
+      - At 3d: multipoles 2.1% (upper size), binding 0.3%, p·A 0.1%, recoil 0.05%, penetration 0.04%, exchange 0.03%.
+      - At n = 2 (2³S / 2³P): multipoles −0.35 / −0.37, exchange inside the potential −0.21 / −0.11, penetration −0.03 / −0.05, binding −0.015, p·A −0.008, recoil −0.004 α⁷m. The sum of magnitudes is 0.62 / 0.56. Recoil is 0.1%, so the √s term survives recoil (N5's question).
+    - So **u_model ≈ 0.6 α⁷m** for the n = 2 remainders (*judgment*). Three estimates agree on this size: the region-by-region bound, the sum of the corrections, and the spread of the weights.
   - **Proposed follow-up** (owner's decision; no entry added): a two-electron treatment of the retarded exchange at r₂ ≲ 4 a.u. Options: the NRQED counterpart of the α^{1/2}⟨4πδ³(r₁)r₂^{−1/2}⟩ term; the T, SS and CT classes with full e^{ik·r} couplings and exchange; at least the core's quadrupole term.
 - Do: derive, in code, the two-photon exchange between a bound core electron and an outer electron with the exact nonrelativistic response of the core and the exact retardation phase: all time orderings, both couplings of the outer electron (seagull and p·A), and the Coulomb–transverse exchange. Check three limits in code: the α⁶ term; the published α⁷ three-body term with −193/165 (X1); the Kelsey–Spruch far zone 11/(4π). Then evaluate with the project's 2³S, 2³P and 3³D wave functions (operators of the form δ³(r₁)g(r₂) need only ψ(0, r₂)). Compare with the anomaly (2³S and 2³P) and with the 3³D₁ level. Start from RV1's `reviews/RV1/F_overall/thomson_model.py`. Code in `helium/derivation/n1/`, notes in `NOTES.md` there.
 - Done when (owner update 2026-12-15, adopting RV2 REPORT section 4.4; this replaces the earlier wording, and the "Do" above is read with it):

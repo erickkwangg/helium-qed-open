@@ -4,7 +4,7 @@ Lead task, run 1 on 2026-12-15 by claude-opus-5-5 (GitHub Actions). Everything h
 
 Status after run 1: **the kernel is done** (derivation, identity with the literature potential, the three limits, numerics), and a **first pass of the averages** with the project's 2³S and 2³P wave functions is done (section 4b). **Not done yet:** the 3D levels with the comparison to the three experimental routes, a correction for the region r₂ < 4 a.u. where the long-range form is not derived, and the blind checker task N1c. Section 6 says exactly where to resume.
 
-Status after run 2 (2026-12-15, claude-opus-5-5, GitHub Actions): **the 3D levels and their comparison are done** (section 4c), **the region r₂ < 4 a.u. is sized** (section 4d: how much rests on it and how far simpler weights move the result; nothing replaces the long-range form there), and the blind checker task **N1c** is added to TASKS.md. N1's "Done when" is met. What stays open is in section 6.
+Status after run 2 (2026-12-15, claude-opus-5-5, GitHub Actions run 49470677118): **the 3D levels and their comparison are done** (section 4c), **the region r₂ < 4 a.u. is sized** (section 4d: how much rests on it and how far simpler weights move the result; nothing replaces the long-range form there), and the blind checker task **N1c** is added to TASKS.md. N1's "Done when" is met. What stays open is in section 6.
 
 ## 1. What N1 asks, and what this run did
 
@@ -127,8 +127,19 @@ T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = 
 
 - Slope: −1.91 α⁷m per unit of quantum defect. A quantum defect of 0.003 (RV2's figure for 3D, not re-checked) changes the shift by 0.006 α⁷m = 0.8 kHz.
 - So the non-hydrogenic correction is below 1%, and the singlet and triplet shifts agree to better than 1 kHz.
-- Not computed here: the core's quadrupole and higher multipoles, the outer electron's p·A coupling and its binding energy in the denominators, and the relativistic core response. RV2 (2.7) sizes each at ≲ 1% at 3d (*judgment*). Its α⁶ test supports that: Y20's nonradiative mα⁶ of nD agrees with this potential to 1–2%.
-- I take the 3D shift as **−0.118 ± 0.007 MHz**: 0.8 kHz from the quantum defect plus 5% for the rest (*judgment*).
+- The other corrections, sized by the scaling law of each one's leading term and weighted with the 3d distribution (`n1_corrections.py`, part 9; the laws are *judgment*, the weighting is computed):
+
+  | Correction | law (relative) | at 3d |
+  |---|---|---|
+  | multipoles beyond dipole | ⟨r₁²⟩/R², ⟨r₁²⟩ = 3/Z² (an upper size) | −0.018 α⁷m (2.1%; 2.5 kHz) |
+  | core penetration | share of the 1s charge beyond R | −0.0003 (0.04%) |
+  | the outer electron's p·A coupling (twice) | α/R | −0.0009 (0.11%) |
+  | recoil of the outer electron | α/(2R) | −0.0005 (0.05%) |
+  | its binding energy in the denominators | E_b α R | −0.0029 (0.33%) |
+  | exchange | zero in the weight; inside the potential (∫\|R₁ₛR₃d\|r²dr)² | 0.03% (37 Hz) |
+
+  The relativistic core response is (p/mc)² ≈ 10⁻³ (RV2 2.7). RV2's α⁶ test supports these sizes: Y20's nonradiative mα⁶ of nD agrees with this potential to 1–2%.
+- I take the 3D shift as **−0.118 ± 0.007 MHz**: 0.8 kHz from the quantum defect plus 5% for the rest (*judgment*). That covers the 2.5 kHz upper size of the multipole term twice over.
 
 **Comparison** (exploratory, D-007). Theory − experiment for E_I(3D), in MHz. The inputs are as printed in RV2 REPORT 1.6–1.7; they are not re-derived here and have no blind second copy. σ = experiment ⊕ theory ⊕ the shift's 0.007.
 
@@ -141,7 +152,12 @@ T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = 
 | 3¹D₂, via CL21 − HU18 | −0.027(39): −0.7σ | +0.091: +2.3σ |
 | 3¹D₂, via D26 − HU18 | −0.068(31): −2.2σ | +0.050: +1.6σ |
 | 3¹D₂ − 3³D₁ interval | +0.142(39): 3.7σ | unchanged: the shift is the same for both levels to < 1 kHz |
+| 3³D₁, A with DO97 lowered by the interference shift 0.012 MHz (natural width) | −0.027: −0.4σ | +0.091: +1.5σ |
+| A and B combined, the same | +0.033: +0.9σ | +0.151: +4.2σ |
+| 3³D₁, A with DO97 lowered by 0.027 MHz (the shift at 0.151 Torr) | −0.042: −0.7σ | +0.076: +1.2σ |
+| A and B combined, the same | +0.030: +0.8σ | +0.148: +4.1σ |
 
+- The interference shift of DO97 (arXiv:2103.14365v4, as quoted in RV2 1.5: δ_NR = +0.0124(4) MHz at the natural width, 0.027 MHz at 0.151 Torr, up to 0.082 over the experimental pressures) is bracketed by its two quoted values. It moves route A towards the shifted theory, but changes the combined triplet tension by only 0.1–0.2σ (RV2's weights 0.20 for A, 0.80 for B).
 - This agrees with RV2's "+ complete potential" column, as it must. It is the same potential, now derived here, averaged with N1's own code, and corrected for the real 3d orbital (< 1%).
 - *Judgment*: the 3D data do not settle the lead.
   - The triplet routes reject the shifted theory (4.3σ combined).
@@ -183,15 +199,57 @@ T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = 
 - The n = 2 numbers use the long-range potential at every r₂, weighted with the correlated δ³(r₁) density.
 - This is the natural extension of the published α⁷ operator, which has exactly this δ³(r₁)g(r₂) form at every r₂. Beyond α⁷ it is an assumption.
 
-**A sized bound** (*judgment*, from scaling, not computed):
+**Each correction as a number** (`n1_corrections.py`, part 9). Scaling law of each one's leading term (*judgment*, as in 4c), weighted with the correlated distribution of the remainder (computed), in α⁷m:
+
+| Correction | 2³S (remainder −3.6465) | 2³P (remainder −3.4026) |
+|---|---|---|
+| multipoles beyond dipole, ⟨r₁²⟩/R² (an upper size) | −0.346 (9.5%) | −0.367 (11.0%) |
+| core penetration (1s charge beyond R) | −0.034 (0.9%) | −0.054 (1.6%) |
+| the outer electron's p·A coupling twice, α/R | −0.009 (0.2%) | −0.008 (0.2%) |
+| its recoil, α/(2R) | −0.004 (0.1%) | −0.004 (0.1%) |
+| its binding energy in the denominators, E_b α R (E_b = 0.15) | −0.015 (0.4%) | −0.015 (0.4%) |
+| exchange in the weight (Hartree product, above; included in the correlated weight) | +0.228 | 0 exactly |
+| exchange inside the potential, (∫\|R₁ₛR₂ₗ\|r²dr)² (a guess at the law) | −0.21 (5.8%) | −0.11 (3.1%) |
+| **sum of magnitudes, without the exchange already in the weight** | **0.62** | **0.56** |
+
+- Recoil is about 0.1% at every distance that matters. So the √s term survives the outer electron's recoil at this order, which was N5's question. The p·A coupling is as small.
+- The large items are the multipoles and exchange inside the potential. Both sit mostly at r₂ < 4 a.u., and neither is computed here.
+
+**A sized bound** (*judgment*, from scaling, not computed). Region by region:
 - r₂ < 2 a.u.: there is no small parameter, so I count the whole part as uncertain: 0.41 (2³S), 0.48 (2³P).
 - 2–4 a.u.: the dipole approximation of the core costs about ⟨r₁²⟩/R², with ⟨r₁²⟩ = 3/Z² = 0.75 a.u.² for He⁺ 1s. That is 5–19% across the band; I take 10%, giving 0.18 (2³S) and 0.15 (2³P).
   - This is the low-frequency size. The high-frequency part of the remainder involves smaller core distances and is less sensitive.
 - Beyond 4 a.u.: ≲ 3%, i.e. 0.04.
-- Sum: about **0.6 α⁷m** for both states. By coincidence this is about the spread of the weights.
-- Not covered: exchange inside the potential itself (as opposed to inside the weight), and recoil of the outer electron. Recoil is suppressed by about k²/(2mω) ~ α/(2r₂), which is below 1% for r₂ ≳ 0.5 a.u. (*judgment*). So the √s term should survive recoil, which was N5's question. Whether it survives exchange is not tested.
+- Sum: about **0.6 α⁷m** for both states.
+- Three estimates land at the same size:
+  - this region-by-region bound;
+  - the sum of the corrections above (0.62 and 0.56);
+  - the spread of the weights (0.61 for 2³S).
+- So I take **u_model ≈ 0.6 α⁷m** for the n = 2 remainders, as a *judgment*. The numerical u (≤ 1.5 × 10⁻⁵) is negligible beside it.
 
 **So** (*judgment*): the n = 2 remainders, −3.65 and −3.40 α⁷m, match the anomaly in sign and size. But the match sits inside a model uncertainty of about ±0.6 α⁷m, which is larger than the anomaly's own error bar. The long-range potential can neither confirm nor refute the lead at n = 2. That needs a two-electron treatment of the retarded exchange at r₂ ≲ 4 a.u. (section 6).
+
+## 4e. RV2's remaining limit targets (`n1_halfpower.py`, `n1_n10.py`, run 2)
+
+The owner's Done-when (2026-12-15) adds two of RV2's targets to the limits of section 3.
+
+- **The half-power coefficient** (*exact*, SymPy).
+  - If α₁(iξ) contains c ξ^{−9/2} at large ξ, then part 1's formula U(s) = −s⁻⁵∫dξ α₁(iξ)ξ⁻²b(ξs) gives a_c = −(3π/4) c M_b(−11/2). Here M_b is the Mellin transform of b, continued analytically: M_b(−11/2) = 424√2√π/231 exactly.
+  - With c = 8/3 this gives a_c = **−848√2π^{3/2}/231 = −28.908**, RV2's value. The difference simplifies to 0.
+  - c = 8/3 is checked on the 1s response used in the numerics (*estimate*): ξ^{9/2}[α₁ − 1/ξ² + (4/3)/ξ⁴] = 2.5422, 2.6256, 2.6535, 2.6625, 2.6653 at ξ = 10³ … 10⁷, extrapolating to 8/3 within 3 × 10⁻⁶.
+  - The grid remainder over a_c√s rises towards 1 as s → 0: 0.910 at s = 10⁻³ and 0.962 at 10⁻⁴. The approach goes like √s ln s, i.e. the next term is O(s ln s).
+- **The eight published n = 10 values** of RV2 REPORT 2.9 (*estimates*). Hydrogenic n = 10 orbitals of charge 1, Z = 2 core, unit 2R∞c; T from N1's grid. Values in kHz:
+
+  | Quantity | published | N1 |
+  |---|---|---|
+  | whole potential, 10G | 62.686 | 62.6857 |
+  | whole potential, 10H | 20.486 | 20.4863 |
+  | ΔV″_ret D–F, F–G, G–H | −2.397, −1.223, −0.714 | −2.3973, −1.2234, −0.7135 |
+  | ΔV″_ret H–I, I–K, K–L | −0.453, −0.304, −0.213 | −0.4525, −0.3042, −0.2134 |
+
+  - All eight agree to the last printed digit; the largest difference is 0.48 Hz.
+  - The published values are as RV2 transcribed them (Babb and Spruch via Drake 1989; Au and Mesa via Drake and Yan 1992, Table XXIII). I did not re-read those papers, and there is no blind second copy.
+  - This is N1's own grid (imaginary frequency), not RV2's real-frequency code. So the potential, coded twice, matches the published evaluations.
 
 ## 5. What this means (*judgment*)
 
@@ -200,7 +258,16 @@ T(s) is everything beyond the α⁶ term, in RV1's and RV2's normalization: U = 
 
 ## 6. What stays open after run 2
 
-N1's "Done when" is met: the three limits pass (section 3); the remainder beyond α⁷ has u for 2³S (5 × 10⁻⁶), 2³P (1.5 × 10⁻⁵) and 3³D₁ (2 × 10⁻⁶ numerical; 0.007 MHz with the model terms of 4c); and both are compared with the anomaly (4b) and the 3D data (4c). The claims are at `derived`, and N1c is in TASKS.md. Still open:
+N1's "Done when", in the owner's wording of 2026-12-15, item by item:
+
+- the kernel as a function: section 2; RV2's targets: section 3, 4 (T at RV2's ten s, within RV2's 10⁻⁶) and 4e (a_c, the eight n = 10 values);
+- r₂ < 4 a.u.: split by region, what replaces the long-range form there (nothing), and a bound with u: section 4d (u_model ≈ 0.6 α⁷m, *judgment*);
+- each correction as a number: 4c (3d) and 4d (n = 2), including recoil and the √s question;
+- the remainder with u for 2³S, 2³P, 3³D₁ and 3¹D₂ (hydrogenic 3d, with the expected difference from a real 3d stated and computed): 4b, 4c, 4d;
+- the 3D comparison for both multiplicities, all three routes, the DO97 interference shift bracketed, the interval and the correlation, and no single verdict: 4c;
+- claims at `derived` (P-054 to P-057); N1c is in TASKS.md.
+
+Still open:
 
 1. **N1c**, the blind check (TASKS.md).
 2. **The inner region at n = 2** (section 4d). Proposed as a follow-up task; no entry was added, so the owner decides. Three possible routes:
@@ -231,4 +298,7 @@ Items 1–2 were done as a first pass late in run 1 (section 4b): keep them, and
 | `tests/test_n1_kernel.py` | re-runs part 1 in a temporary directory and checks its key lines; checks the committed numbers; recomputes one point of part 2; checks the grid and the averages (6 tests) |
 | `n1_3d.py`, `_output.txt`, `.json` | part 5 (run 2), estimates: hydrogenic 3d by class; model 3d orbitals (finite differences); the comparison with RV2's routes (1 min) |
 | `n1_inner.py`, `_output.txt`, `.json` | part 6 (run 2), estimates: the n = 2 remainders by region of r₂; simpler weights; the share of the half-power term (3 min) |
-| `tests/test_n1_levels.py` | checks the committed 3D and inner-region numbers; recomputes the 3d class split, one model orbital's quantum defect and the Q₃ of the product weights (5 tests) |
+| `n1_halfpower.py`, `_output.txt`, `.json` | part 7 (run 2): a_c from N1's formula (exact); the response's ξ^{−9/2} tail and the grid's approach to a_c√s (estimates) |
+| `n1_n10.py`, `_output.txt`, `.json` | part 8 (run 2), estimates: the eight n = 10 values of RV2 REPORT 2.9 from N1's grid |
+| `n1_corrections.py`, `_output.txt`, `.json` | part 9 (run 2), estimates: each correction to the long-range potential sized by its scaling law, for 3d, 2³S and 2³P (1 min) |
+| `tests/test_n1_levels.py` | checks the committed numbers of parts 5–9; recomputes the 3d class split, one model orbital's quantum defect, the Q₃ of the product weights, a_c (exact) and the 10G value (8 tests) |

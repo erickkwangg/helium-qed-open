@@ -942,3 +942,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - NOTES.md section 6 has the details.
   - Claims P-054 and P-055 (derived, exploratory). Preflight picks N1 again (in progress); N2b and R3 also remain, so the setup phase is not complete.
 - Status: in progress (the function, its limits and a first pass of the 2³S and 2³P averages are done; 3D, the inner region and N1c remain)
+
+## 2026-12-15 05:53 UTC — N1 The three-body retardation energy without the α expansion (run 2)
+- Did: the rest of N1, as lead. The owner tightened N1's "Done when" during this run, adopting RV2's proposals. I pulled the change and worked to the new list.
+  - The 3D levels (3³D₁ and 3¹D₂) with N1's own code, split by diagram class. Model 3d orbitals to size the difference from a hydrogen orbital. The comparison with RV2's experimental routes, including the interference shift of the Dorrer measurement.
+  - The n = 2 region where the formula is not derived (outer electron within 4 a.u. of the nucleus): how much of the answer rests on it, how far it moves with simpler weights, and each neglected effect as a number.
+  - Two more checks of the formula: its half-power coefficient (exact) and eight published n = 10 values.
+  - Added the blind checker task N1c.
+  - Code: `n1_3d.py`, `n1_inner.py`, `n1_halfpower.py`, `n1_n10.py`, `n1_corrections.py`; 8 new tests in `tests/test_n1_levels.py`. Exploratory (D-007).
+- Found:
+  - **3D.** The shift is −0.118 MHz for both 3³D₁ and 3¹D₂, the same as RV2's number.
+    - The Coulomb–transverse exchange is 15% of it.
+    - A real 3d orbital changes the shift by under 1% (under 1 kHz).
+    - Singlet and triplet get the same shift to under 1 kHz: the exchange term vanishes exactly.
+    - The other neglected effects are 2% at most.
+  - **3D against the data.** No change from RV2's picture.
+    - With the shift, the triplet routes are 4.1–4.4σ off; Dorrer's alone is 1.2–1.7σ off, depending on the interference shift.
+    - The singlet routes are 0.9–2.3σ off with the shift. Without it, the published theory is 4.0σ off on the best singlet route.
+    - The measured singlet–triplet interval is 3.7σ off whatever the shift does. So two gas-cell measurements disagree, and 3D cannot test the lead yet.
+  - **n = 2.** 60% of the 2³S number (57% for 2³P) comes from within 4 a.u., where the formula is not derived.
+    - Simpler weights move 2³S from −3.65 to as little as −3.03 α⁷m.
+    - The neglected effects add up to about 0.6 α⁷m. The largest are the core's quadrupole response and exchange inside the potential. Neither is computed, only sized.
+    - So 2³S is −3.65 ± 0.6 (model) α⁷m. That agrees with the anomaly, −3.51 ± 0.38, but the model error is larger than the anomaly's. The match is consistent with the lead; it does not test it.
+  - **Checks of the formula.**
+    - The half-power coefficient −848√2π^{3/2}/231 follows exactly from N1's own formula.
+    - All eight published n = 10 values are reproduced to the last printed digit (worst 0.5 Hz).
+    - The outer electron's recoil is a 0.1% effect, so the half-integer term survives it (N5's question).
+  - Nothing in the files asked me to act outside the rules.
+- Tests:
+  - The full suite ran in four parallel groups on the state before this run's changes: 489 passed, 6 skipped, none failed (6, 17, 21 and 13 min). The machine-dependent H4 test passed this time.
+  - After the changes: `test_n1_kernel.py` (6) and the new `test_n1_levels.py` (8) passed.
+  - The ledger and smoke tests (19) passed after the edits to CLAIMS.md, TASKS.md and this journal.
+- Next: N1c, the blind check (preflight picks it next). N2b and R3 also remain, so the setup phase is not complete.
+  - Proposed, not added: a two-electron treatment of the region within 4 a.u. (NOTES.md section 6).
+  - Claims P-056 and P-057 (derived, exploratory).
+- Status: done
