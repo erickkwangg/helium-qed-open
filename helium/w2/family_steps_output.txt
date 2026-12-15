@@ -31,8 +31,14 @@ B: spectator powers on the rungs: b <= 3 -> b <= 4   (sp3_img7 -> sp3_img7_b4, N
   sp3_img7_b4: <P^2> - sum w = 1.198e-8 (must be > 0); worst trace check 4.3e-60 (must be < 1e-30)
   J grows at every one of the 61 grid points: True (smallest relative growth 6.39e-14)
 
-C: r12 on the rungs with exponent below 64: c = 0 -> c <= 1
-  not run yet
+C: r12 on the rungs with exponent below 64: c = 0 -> c <= 1   (sp3_img7 -> sp3_img7_c1, N_P 1250 -> 1651)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640560900251    4.3640570591915    9.692e-7
+  1.0e+5   4.3640396781087    4.3640408965379    1.218e-6
+  1.0e+6   4.3640368531412    4.3640381249787    1.272e-6
+  sp3_img7: <P^2> - sum w = 4.034e-8 (must be > 0); worst trace check 1.1e-61 (must be < 1e-30)
+  sp3_img7_c1: <P^2> - sum w = 1.067e-9 (must be > 0); worst trace check 2.4e-61 (must be < 1e-30)
+  J grows at every one of the 61 grid points: True (smallest relative growth 3.81e-12)
 
 Omega_S: S state: Omega_S 8 -> 12   (sp3_img7 -> sp3_img7_s12, N_P 1250 -> 1250)
   K        ln k0(K) smaller   ln k0(K) larger    step
@@ -43,12 +49,24 @@ Omega_S: S state: Omega_S 8 -> 12   (sp3_img7 -> sp3_img7_s12, N_P 1250 -> 1250)
   sp3_img7_s12: <P^2> - sum w = 4.049e-8 (must be > 0); worst trace check 2.2e-61 (must be < 1e-30)
   J is not compared: the S state changes, so the two bases are not nested problems
 
-Omega_S: S state: Omega_S 12 -> 14
-  not run yet
+Omega_S: S state: Omega_S 12 -> 14   (sp3_img7_s12 -> sp3_img7_s14, N_P 1250 -> 1250)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640550890065    4.3640550906712    1.665e-9
+  1.0e+5   4.3640382019149    4.3640382050023    3.087e-9
+  1.0e+6   4.3640351304304    4.3640351343336    3.903e-9
+  sp3_img7_s12: <P^2> - sum w = 4.049e-8 (must be > 0); worst trace check 2.2e-61 (must be < 1e-30)
+  sp3_img7_s14: <P^2> - sum w = 4.049e-8 (must be > 0); worst trace check 3.2e-62 (must be < 1e-30)
+  J is not compared: the S state changes, so the two bases are not nested problems
 
-Omega_x at Omega_S = 12: Omega_x 7 -> 8 with the larger S state (are the two directions coupled?)
-  not run yet
+Omega_x at Omega_S = 12: Omega_x 7 -> 8 with the larger S state (are the two directions coupled?)   (sp3_img7_s12 -> sp3_img8_s12, N_P 1250 -> 1385)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640550890065    4.3640552071156    1.181e-7
+  1.0e+5   4.3640382019149    4.3640383280465    1.261e-7
+  1.0e+6   4.3640351304304    4.3640352690239    1.386e-7
+  sp3_img7_s12: <P^2> - sum w = 4.049e-8 (must be > 0); worst trace check 2.2e-61 (must be < 1e-30)
+  sp3_img8_s12: <P^2> - sum w = 2.475e-8 (must be > 0); worst trace check 3.7e-58 (must be < 1e-30)
+  J grows at every one of the 61 grid points: True (smallest relative growth 1.13e-11)
 
-Directions of the rule of 9h with at least one step at 14 rungs: B, Omega_x, Omega_S
-Not run yet: C; and the 18- and 22-rung runs.
+Directions of the rule of 9h with at least one step at 14 rungs: B, C, Omega_x, Omega_S
+Not run yet: none; and the 18- and 22-rung runs.
 No value follows from this table: the rule takes the largest basis with 22 rungs at K = 1e9.

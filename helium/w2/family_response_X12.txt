@@ -1,0 +1,23 @@
+sp3_img7_s12 -> sp3_img8_s12: N_P 1250 -> 1385
+  change of P2_b 1.57394e-8, of D_b 2.13157e-5, of sum w omega ln omega 0.000371445, of ln k0 (basis) 8.83875e-6
+  smallest relative change of J on the grid: 1.129e-11 at k = 10.0 (must be >= 0)
+  'D below K' is K (dP2_b - K dJ(K)) = sum of d(w omega) K/(omega + K): the change of D_b carried by
+  pseudostates well below K. 'N below K' is the change of int_0^K [D_b/(1 + k) - P2_b + k J_b] dk, which
+  tends to the change of sum w omega ln omega.
+  K        D below K       N below K
+  0.01     1.5738e-10      2.11941e-7
+  0.1      1.5728e-9       2.03003e-6
+  1.0      1.5715e-8       1.47592e-5
+  10.0     1.5703e-7       5.09558e-5
+  100.0    1.2383e-6       9.69314e-5
+  1.0e+3   2.7326e-6       0.000141003
+  1.0e+4   3.0653e-6       0.000183267
+  1.0e+5   3.1071e-6       0.000225226
+  1.0e+6   3.1514e-6       0.000267117
+  1.0e+7   3.5471e-6       0.000308646
+  1.0e+8   7.2667e-6       0.00034669
+  1.0e+9   1.7388e-5       0.000367099
+  split of the change of ln k0 (basis): from pseudostates below K, and from those above K
+  K = 1.0e+4   below: 1.184e-7     above: 8.72e-6      (D above K changes by 1.825e-5)
+  K = 1.0e+5   below: 1.264e-7     above: 8.712e-6     (D above K changes by 1.821e-5)
+  K = 1.0e+6   below: 1.389e-7     above: 8.7e-6       (D above K changes by 1.816e-5)

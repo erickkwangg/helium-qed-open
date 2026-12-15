@@ -499,6 +499,18 @@ def test_run4_family_steps():
     # so run 3's number 4.364 036 81 (reference point minus a borrowed offset) was not converged: the
     # larger S state alone moves the reference point by more than 100 times its distance from K19's value
     assert abs(s[K]) > 100 * mpmath.mpf("1e-8")
+    # Omega_S is closed at 12: the next step is 500 times smaller, so 8 -> 12 was the error of the Omega_S = 8 state
+    s14 = step[("sp3_img7_s12", "sp3_img7_s14")]
+    assert 0 < s14[lo] < s14[K] < s14[hi] < mpmath.mpf("5e-9") and abs(s[K] / s14[K]) > 400
+    # Omega_x does not depend on Omega_S: the same step with the larger S state
+    x12 = step[("sp3_img7_s12", "sp3_img8_s12")]
+    assert all(abs(x12[k] - step[("sp3_img7", "sp3_img8")][k]) < mpmath.mpf("1e-9") for k in (lo, K, hi))
+    # C = 1 on the rungs below 64: a step of 1.2e-6, and the P^2 sum rule closes to 1e-9
+    c = step[("sp3_img7", "sp3_img7_c1")]
+    assert mpmath.mpf("1.1e-6") < c[K] < mpmath.mpf("1.3e-6") and 0 < c[lo] < c[K] < c[hi]
+    deficit = {r["to"]: r["checks"][r["to"]]["p2_deficit"] for r in rows}
+    assert deficit["sp3_img7_c1"] < mpmath.mpf("1.2e-9") < mpmath.mpf("1e-8") < deficit["sp3_img7_b4"] < deficit["sp3_img8"]
+    assert {r["direction"] for r in rows} >= {"B", "C", "Omega_x", "Omega_S"} and len(rows) == 7
 
 
 def test_spectator_function_of_the_s_state():
