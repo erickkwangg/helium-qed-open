@@ -772,7 +772,8 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - test_h4_gauge_allorders … the N2 files: 66 passed (18 min). This includes test_h4_gauge_operator.py, which passed on this runner.
 
   After the last change to each new file, its tests were run again: test_n2_l1b_cross.py (6) and test_n2_tn_assembly.py (2) passed.
-  - Caught on the way: the assembly script first set mpmath's global precision to 30 digits when imported, which made 5 tests collected after it fail. It now uses a local precision, and the new tests pin 50 digits. The ledger and smoke tests were run again after the edits to CLAIMS.md, TASKS.md and this journal.
+  - Caught on the way: the assembly script first set mpmath's global precision to 30 digits when imported, which made 5 tests collected after it fail. It now uses a local precision, and the new tests pin 50 digits.
+  - After all edits, one session with every N2 test file (old and new) and the files collected after them (test_p06 … test_x1): 140 passed (13 min). The ledger and smoke tests were run again after the edits to CLAIMS.md, TASKS.md and this journal.
 - Next:
   - N2 is done for 2³S. Proposals for the owner (NOTES.md 9.5):
     1. a blind checker task for T_N(2³S);
