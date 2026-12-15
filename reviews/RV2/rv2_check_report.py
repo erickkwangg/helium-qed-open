@@ -292,6 +292,9 @@ chk("4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value)", 4
 
 chk("potential's shift at 5d is −29 kHz (section 2.6)", -29, H["5d"]["complete_beyond_alpha6"] * A7M * 1e3, 0.5)
 
+chk("For 10G its average would be 836 kHz; the\n  whole potential gives 62.7 kHz", 836, LV["10G"]["far"], 0.5)
+chk("For 10G its average would be 836 kHz; the\n  whole potential gives 62.7 kHz", 62.7, LV["10G"]["total"], 0.05)
+
 bad = [r for r in rows if not (r[4] and r[5])]
 lines = [f"RV2: {len(rows)} numbers quoted in REPORT.md checked against the output files; {len(bad)} problem(s)"]
 for text, quoted_v, comp, tol, found, ok in rows:

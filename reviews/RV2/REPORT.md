@@ -452,6 +452,9 @@ by a computation). The data would need it to be wrong by 100%.
   coefficient. RV1 states this itself (FINDINGS 3.2). My quadrature agrees with RV1's
   far-zone series for its own kernel at s = 10 (−0.17390 against −0.17460 from three terms).
   The complete kernel gives 11/(4π) exactly and no 1/ρ³ term.
+- The far-zone law is not reached even at n = 10. For 10G its average would be 836 kHz; the
+  whole potential gives 62.7 kHz (section 2.9). In helium the far zone is a limit to test
+  formulas against, not a regime any measured level sits in.
 
 ### 2.9 The function between the limits: published numbers for helium n = 10
 

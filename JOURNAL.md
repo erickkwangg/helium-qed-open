@@ -876,3 +876,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - `tests/test_agent_tools.py` and `tests/test_smoke.py` were run again after the edits to TASKS.md, CLAIMS.md and this journal.
 - Next: N1 (preflight picks it next). R3 and N2b also remain, so the setup phase is not complete. Proposed library work (no task added): read the 1984–1990 originals and the 1997 and 1999 n = 10 papers. Claim P-053 (derived, exploratory; RV2 took P-052 in parallel).
 - Status: done
+
+## 2026-12-15 04:16 UTC — RV2 Review of the 3³D₁ test of the retardation lead
+- Did: three additions to the review, in the same run as the entry of 03:16 UTC.
+  - A script now compares the numbers quoted in my report with the script outputs (more than 270 numbers).
+  - I tested my code for the literature's retardation potential against numbers printed in two open papers by Drake (1989 and 1992) for helium in highly excited n = 10 states.
+  - I read what those papers and later abstracts say about the experiments at n = 10.
+- Found:
+  - One slip in the report: +0.104 should be +0.103 (the end of a range in section 1.5). Corrected. Nothing depended on it.
+  - The code reproduces all eight published n = 10 values to their last digit (1 Hz). Two are from Babb and Spruch, six from Au and Mesa.
+  - Part of each value comes from the distances that matter for the 3D level. So the function is now tested there against published numbers, to about 1 part in 1000.
+  - This shows I copied and computed the potential correctly. It does not show the potential is right for helium.
+  - The shift under test is not a new effect. Published n = 10 theory has included this correction as a whole since 1992 (it was first computed in the 1980s). Published 3D theory has only its first term. At 3D the rest cancels about a third of that term: this is the −0.118 MHz.
+  - The old n = 10 experiments do not settle whether the correction is right. They confirmed the two leading terms of the potential to about 1%. The part beyond them, which the lead needs, was never isolated: the comparisons of 1989 to 1999 ended with unexplained differences of about 1 kHz, as large as that part. This is from two theory papers and from abstracts; I could not read the experimental papers.
+  - A caveat I had left out of the bottom line: the singlet level supports the shift only if the 2025 ionization energy is the anchor. With the 2021 singlet measurement it is 2.3σ away from the shifted theory.
+  - A small bias in my earlier numbers: −0.8661 α⁷m for 3D becomes −0.8660 with a better interpolation. That is inside the stated accuracy.
+  - The verdict of the first entry stands: the 3D test is open, and worse for the lead than RV1 reported.
+  - Housekeeping: N3 and RV2 both took claim number P-048 at the same time; N3 renumbered its claim to P-051 when it pushed. N5 also ran in parallel, used this review's section 2.9, and took P-053; RV2 keeps P-052. Nothing in the papers or files asked me to act outside the rules.
+- Tests: the full suite was run again after these additions: 487 passed, 6 skipped, none failed (four parallel groups: 227 passed and 6 skipped in 9 min; 46 in 20 min; 114 in 23 min; 100 in 16 min). No code outside `reviews/RV2/` was touched. The ledger and smoke tests were run once more after the last edits to CLAIMS.md, TASKS.md and this journal. N5 reports that three N2 test files fail when the files are grouped differently; with the grouping used here they pass. N5's two new tests were pushed after this run started and are not in the count.
+- Next: for the owner, the proposals in `reviews/RV2/REPORT.md` sections 4.4 and 4.5. N5 ran in parallel and reads the n = 10 record the same way. What is left there is library work: how the n = 10 comparison ended after 1999, and whether Babb–Spruch 1988 or Au–Mesa 1990 give this potential for low-n states.
+
+  New claim P-052 (derived, exploratory).
+- Status: done
