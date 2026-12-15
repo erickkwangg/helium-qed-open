@@ -179,3 +179,72 @@ def test_committed_text_outputs_regenerate(capsys):
     capsys.readouterr()
     # no helium Bethe logarithm is claimed in run 1: the gate rows are still open
     assert committed.count("not computed yet") == 2
+
+
+# ------------------------------------------------------------------------------------------------
+# run 2: E_Q and E4, product rungs and the hydrogen-like tail correction
+
+def test_eq_formula_reproduces_the_published_p_state_values():
+    """P06 eq. (8) as code, fed with the published Table I values of 2^3P and 2^1P_1, gives the
+    published E_Q of both states within the rounding of the inputs (published numbers only)."""
+    import check_eq_formula as ce
+
+    committed = (W2 / "check_eq_formula_output.txt").read_text()
+    try:
+        assert ce.main() is True
+        assert (W2 / "check_eq_formula_output.txt").read_text() == committed
+    finally:
+        (W2 / "check_eq_formula_output.txt").write_text(committed)
+    assert committed.count("consistent") == 2 and "NOT consistent" not in committed
+    # a wrong coefficient is caught: change one term's factor and the 2^3P value moves by far more than the bound
+    Q = {k: sp.Symbol(k) for k in fm.EQ_OPERATORS}
+    E, E4 = sp.symbols("E E4")
+    expr = fm.eq_first_order(Q, E, E4, sigma=1, charge=2)
+    assert sp.diff(expr, Q["Q15"]) == 8 and sp.diff(expr, Q["Q28"]) == -1 and sp.diff(expr, Q["Q30"]) == sp.Rational(1, 8)
+    assert sp.diff(expr, Q["Q23"]) == sp.Rational(52, 32) and sp.diff(expr, Q["Q6T"]) == -sp.Rational(1, 24)
+    assert sp.simplify(sp.diff(expr, E4) - Q["Q7"] / 2) == 0
+    singlet = fm.eq_first_order(Q, E, E4, sigma=-3, charge=2)
+    assert sp.diff(singlet, Q["Q6T"]) == 0 and sp.diff(singlet, Q["Q23"]) == 1 and sp.diff(singlet, Q["Q25"]) == -sp.Rational(1, 32)
+
+
+def test_e4_formula_on_a_hydrogenic_product():
+    """e4_triplet_s on numbers of an uncorrelated 1s2s product without repulsion would need Q's we do
+    not have; instead check its algebra: it is linear in the orbit-orbit value with slope -1/2 and in
+    Q1 with slope Z/4, and <p1^4 + p2^4> = 4 (<V^2> - 3 E^2) - 2 Q27 is what it uses."""
+    Q = {k: sp.Symbol(k) for k in fm.EQ_OPERATORS}
+    E, oo = sp.symbols("E oo")
+    e4 = fm.e4_triplet_s(Q, E, oo, charge=fm.Z)
+    assert sp.diff(e4, oo) == -sp.Rational(1, 2) and sp.diff(e4, Q["Q1"]) == fm.Z / 4
+    v2 = 2 * fm.Z**2 * (Q["Q11"] + Q["Q12"]) - 4 * fm.Z * Q["Q13"] + Q["Q8"]
+    assert sp.expand(e4 - (-(4 * (v2 - 3 * E**2) - 2 * Q["Q27"]) / 8 + fm.Z / 4 * Q["Q1"] - oo / 2)) == 0
+    # one electron in 1s, charge Z (no second electron, no orbit-orbit term): <p^4> = 4 <(E - V)^2> with
+    # E = -Z^2/2, <1/r^2> = 2 Z^2, <4 pi delta> = 4 Z^3 gives the Dirac alpha^4 term -Z^4/8
+    one = -(4 * (fm.Z**2 * 2 * fm.Z**2 - 3 * (fm.Z**2 / 2) ** 2)) / 8 + fm.Z / 8 * 4 * fm.Z**3
+    assert sp.simplify(one - fm.dirac_1s_coefficient(4)) == 0
+
+
+def test_product_rungs_and_the_tail_correction():
+    import ladder_reference as lr
+
+    full = rb.helium_basis(3, 2, 3, 4)
+    prod = rb.helium_basis_product(3, 2, 3, 4, 0, 4, 3, 0)
+    common = rb.helium_basis_product(3, 2, 3, 4, 0, 4, 3, 0, common="1/2")
+    assert len(full) == 70 + 3 * 2 * 20 and len(prod) == len(common) == 70 + 3 * 2 * 20
+    def frac(q):
+        return Fraction(int(q.p), int(q.q))
+
+    ladder = sorted({frac(f.alpha) for f in common if frac(f.beta) == Fraction(4, 5) and f.a == 4 and f.b == 3})
+    assert ladder == [Fraction(1, 2), 1, 2]
+    assert {frac(f.alpha) for f in common if frac(f.beta) == 2 and f.a == 4 and f.b == 3} == set(ladder)
+    assert max(f.a for f in prod) == 4 and max(f.c for f in prod if frac(f.alpha) == 8) == 0
+    # the correction is an identity for the hydrogen-like state itself
+    row = lr.ladder_row(8, 5, prec=192)
+    mpmath.mp.dps = 30
+    l_b = mpmath.mpf(row["lnk0_basis_units_Z2Ry"]) + mpmath.log(4)
+    value, corr = lr.corrected(mpmath.nstr(l_b, 28), row, hb.REFERENCE["1s"])
+    assert abs(value - (mpmath.mpf(hb.REFERENCE["1s"]) + mpmath.log(4))) < mpmath.mpf(10) ** -24
+    assert 0 < float(row["eta"]) < 0.02 and corr > 0
+    # the committed reference rows: eta falls by 4 per two rungs (the 1/alpha_top law of NOTES.md 5a)
+    rows = {r["steps"]: r for r in json.loads((W2 / "ladder_reference.json").read_text())["rows"] if r["powers"] == 5}
+    for n in (12, 14, 16, 18, 20):
+        assert abs(float(rows[n]["eta"]) / float(rows[n + 2]["eta"]) - 4) < 0.01

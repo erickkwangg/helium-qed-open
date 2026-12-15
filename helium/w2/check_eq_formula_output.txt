@@ -1,0 +1,5 @@
+Check of the transcription of P06 eq. (8) (E_Q) with published inputs only (run 2)
+state    E            E4            E_Q from Table I   E_Q printed   difference   rounding bound   verdict
+2^3P   -2.133164191  -1.967358367  11.963307          11.963305     +1.78e-06    2.49e-05        consistent
+2^1P1  -2.123843086  -2.040025592  12.236968          12.236966     +2.03e-06    2.17e-05        consistent
+The formula reproduces both printed values within the rounding of its inputs.

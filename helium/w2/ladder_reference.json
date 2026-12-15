@@ -1,0 +1,173 @@
+{
+ "label": "hydrogen-like Z = 2 ladder truncation (estimates)",
+ "rows": [
+  {
+   "steps": 10,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 50,
+   "lnk0_basis_units_Z2Ry": "2.951123351140251945577230",
+   "eta": "0.00254264178352428",
+   "checks": {
+    "trace_rel": -2.6999790670024184e-89,
+    "trace2_rel": -1.7375638540996676e-80,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.55890179182725e-32,
+    "nodes": [
+     616,
+     1205
+    ]
+   }
+  },
+  {
+   "steps": 12,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 60,
+   "lnk0_basis_units_Z2Ry": "2.974126303081283045323020",
+   "eta": "0.000635829387235948",
+   "checks": {
+    "trace_rel": -4.667523611959391e-89,
+    "trace2_rel": 1.3295594669430408e-79,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.656456936818443e-32,
+    "nodes": [
+     622,
+     1216
+    ]
+   }
+  },
+  {
+   "steps": 14,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 70,
+   "lnk0_basis_units_Z2Ry": "2.981188145564229096842498",
+   "eta": "0.000158969131397434",
+   "checks": {
+    "trace_rel": 7.026343335707265e-89,
+    "trace2_rel": 1.8689189079341456e-80,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.617910759365073e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   }
+  },
+  {
+   "steps": 16,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 80,
+   "lnk0_basis_units_Z2Ry": "2.983283328712914513734320",
+   "eta": "3.97430886063972e-5",
+   "checks": {
+    "trace_rel": 3.514443187743185e-89,
+    "trace2_rel": -1.9329712882099555e-81,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.717589241526572e-32,
+    "nodes": [
+     633,
+     1238
+    ]
+   }
+  },
+  {
+   "steps": 18,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 90,
+   "lnk0_basis_units_Z2Ry": "2.983889705856514601452465",
+   "eta": "9.93582465319006e-6",
+   "checks": {
+    "trace_rel": 1.3705055858639084e-89,
+    "trace2_rel": 6.944763091336049e-80,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.677580751950085e-32,
+    "nodes": [
+     638,
+     1249
+    ]
+   }
+  },
+  {
+   "steps": 20,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 100,
+   "lnk0_basis_units_Z2Ry": "2.984061956672944201076291",
+   "eta": "2.48395779125912e-6",
+   "checks": {
+    "trace_rel": -6.615226239614311e-89,
+    "trace2_rel": 4.264863452378336e-80,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.39173398366831e-32,
+    "nodes": [
+     644,
+     1261
+    ]
+   }
+  },
+  {
+   "steps": 22,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 110,
+   "lnk0_basis_units_Z2Ry": "2.984110184318802705132336",
+   "eta": "6.20987749207152e-7",
+   "checks": {
+    "trace_rel": 2.1921926356548263e-89,
+    "trace2_rel": -3.062010393455724e-79,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.346322039505129e-32,
+    "nodes": [
+     649,
+     1272
+    ]
+   }
+  },
+  {
+   "steps": 24,
+   "powers": 5,
+   "alpha0": "1/2",
+   "ratio": "2/1",
+   "Z": 2,
+   "prec": 320,
+   "n": 120,
+   "lnk0_basis_units_Z2Ry": "2.984123532524805745330292",
+   "eta": "1.55245091035561e-7",
+   "checks": {
+    "trace_rel": -4.5802898837735524e-89,
+    "trace2_rel": -3.9674876119007513e-78,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.44599281804579e-32,
+    "nodes": [
+     655,
+     1283
+    ]
+   }
+  }
+ ]
+}

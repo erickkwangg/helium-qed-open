@@ -142,6 +142,25 @@ def helium_basis(steps, ratio, omega_sec, omega_bulk):
     return dedupe(out)
 
 
+def helium_basis_product(steps, ratio, omega_sec, omega_bulk, product_from, amax, bmax, cmax, common=None):
+    """As helium_basis, but the rungs j >= product_from carry product sets in place of full sets:
+    r1^a r2^b r12^c with a <= amax, b <= bmax, c <= cmax (independent ranges), so every spectator
+    power b comes with all amax + 1 powers of the excited electron's r1 (run 2; NOTES.md section 8).
+    common: if given, both spectator exponents (4/5 and 2) use the same ladder alpha = common *
+    ratio^j, so the one-electron ladder is the one of hydrogen_bethe(alpha0=common, powers=amax+1)."""
+    out = pstate_set(omega_bulk, Fraction(3, 5), 2) + pstate_set(omega_bulk, 2, Fraction(3, 5))
+    starts = (Fraction(2), Fraction(1, 2)) if common is None else (Fraction(common), Fraction(common))
+    for j in range(steps):
+        for alpha, beta in ((starts[0] * Fraction(ratio) ** j, Fraction(4, 5)), (starts[1] * Fraction(ratio) ** j, 2)):
+            if j < product_from:
+                out += pstate_set(omega_sec, alpha, beta)
+            else:
+                al, be = to_fmpq(alpha), to_fmpq(beta)
+                out += [Primitive(a, b, c, al, be) for a in range(amax + 1) for b in range(bmax + 1)
+                        for c in range(cmax + 1)]
+    return dedupe(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", choices=["test", "helium"], required=True)
@@ -152,17 +171,33 @@ def main():
     ap.add_argument("--omega-bulk", type=int, default=4)
     ap.add_argument("--prec", type=int, default=512)
     ap.add_argument("--solver", choices=["qr", "lanczos"], default="qr")
+    ap.add_argument("--product-from", type=int, default=None,
+                    help="rungs j >= this carry product sets (a <= amax, b <= bmax, c <= cmax)")
+    ap.add_argument("--amax", type=int, default=4)
+    ap.add_argument("--bmax", type=int, default=3)
+    ap.add_argument("--cmax", type=int, default=0)
+    ap.add_argument("--common-ladder", default=None,
+                    help="with --product-from: one ladder alpha = this * ratio^j for both spectator exponents")
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.case == "test":
         res = test_case(args.steps, args.prec)
     else:
-        p_basis = helium_basis(args.steps, args.ratio, args.omega_sec, args.omega_bulk)
+        if args.product_from is None:
+            p_basis = helium_basis(args.steps, args.ratio, args.omega_sec, args.omega_bulk)
+        else:
+            p_basis = helium_basis_product(args.steps, args.ratio, args.omega_sec, args.omega_bulk,
+                                           args.product_from, args.amax, args.bmax, args.cmax,
+                                           common=args.common_ladder)
+        t0 = time.time()
         res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec,
                               solver=args.solver)
         res.update({"steps": args.steps, "ratio": args.ratio, "omega_sec": args.omega_sec,
                     "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec,
-                    "solver": args.solver})
+                    "solver": args.solver, "seconds_total": round(time.time() - t0)})
+        if args.product_from is not None:
+            res.update({"product_from": args.product_from, "amax": args.amax, "bmax": args.bmax,
+                        "cmax": args.cmax, "common_ladder": args.common_ladder})
     print(json.dumps(res, indent=1))
     if args.out:
         pathlib.Path(args.out).write_text(json.dumps(res, indent=1) + "\n")

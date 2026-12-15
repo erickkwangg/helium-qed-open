@@ -396,5 +396,110 @@
    "note": "ladder test at ratio 2 (several jobs at once, so the times are high); convergence data, NOT a result"
   }
  ],
- "lanczos_label": "Runs with --solver lanczos (lanczos.py), added at the end of run 1: convergence data, NOT a result. Command: python helium/w2/run_bethe_log.py --case helium --steps S --ratio R --omega-s OS --omega-sec SEC --omega-bulk B --prec P --solver lanczos"
+ "lanczos_label": "Runs with --solver lanczos (lanczos.py), added at the end of run 1: convergence data, NOT a result. Command: python helium/w2/run_bethe_log.py --case helium --steps S --ratio R --omega-s OS --omega-sec SEC --omega-bulk B --prec P --solver lanczos",
+ "product_runs": [
+  {
+   "lnk0": "4.3637802073142957658",
+   "N": "144.80644879040960825",
+   "D": "33.183717307231488253",
+   "P2": "4.3653416252032248585",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 710,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -2.0480118326719924e-87,
+    "trace2_rel": 1.0775146523630513e-76,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.714800706759123e-32,
+    "nodes": [
+     638,
+     1248
+    ]
+   },
+   "steps": 16,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 276,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": null
+  },
+  {
+   "lnk0": "4.3690177740484897569",
+   "N": "145.02167925492738137",
+   "D": "33.193199651496279582",
+   "P2": "4.3653423923176037215",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 710,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": 5.061151406913448e-87,
+    "trace2_rel": 1.1985477193174655e-75,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.502436044590746e-32,
+    "nodes": [
+     645,
+     1263
+    ]
+   },
+   "steps": 16,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 261,
+   "product_from": 6,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": null
+  },
+  {
+   "lnk0": "4.3637929583941333130",
+   "N": "144.80709674572308240",
+   "D": "33.183768828256185489",
+   "P2": "4.3653418874407113972",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 870,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": 5.764478574511307e-87,
+    "trace2_rel": -2.8711458391104657e-74,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.61448493432155e-32,
+    "nodes": [
+     638,
+     1249
+    ]
+   },
+   "steps": 16,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 448,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 4,
+   "cmax": 0,
+   "common_ladder": null
+  }
+ ],
+ "product_label": "helium 2^3S runs with product rungs (run 2): convergence data, NOT a result; each row is reproduced by run_bethe_log.py --case helium --solver lanczos with its parameters"
 }

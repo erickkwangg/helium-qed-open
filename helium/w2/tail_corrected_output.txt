@@ -1,0 +1,6 @@
+Helium 2^3S Bethe logarithm, product rungs (estimates; convergence data, NOT a result)
+hydrogen value used for the tail correction: ln k0(1s) = 2.9841285517490477732 (own, u = 2.00e-08)
+ladder  rungs  a<=  b<=  c<=  from  O_bulk  O_S   N_P   ln k0 (basis)     D/(Z Q1) - 1   correction     ln k0 (corrected)
+2, 1/2   16    4    3    0     0     4       8    710   4.363780207314   -1.302e-05   -              -
+2, 1/2   16    4    3    0     6     4       8    710   4.369017774048   +2.727e-04   -              -
+2, 1/2   16    4    4    0     0     4       8    870   4.363792958394   -1.147e-05   -              -
