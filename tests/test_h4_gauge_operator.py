@@ -13,6 +13,7 @@ the script prints (about 40 seconds).
 
 import importlib.util
 import pathlib
+import re
 
 import pytest
 
@@ -114,7 +115,25 @@ def test_too_many_position_labels_are_refused():
     assert g._labels(n + 1, "single") == ("t",) * (n + 1)
 
 
+ROUND_OFF = 1e-12
+_NUMBER = re.compile(r"[-+]?\d+\.\d+e[-+]\d+")
+
+
+def _mask_round_off(text):
+    """Replace double-precision residuals (|x| < 1e-12) by a marker.
+
+    Their last digits depend on the machine's BLAS and CPU, so the committed
+    output cannot match them exactly everywhere (CI found 5.8e-16 against
+    5.6e-16). Every other character must still match.
+    """
+    return _NUMBER.sub(lambda m: "<round-off>" if abs(float(m.group())) < ROUND_OFF else m.group(), text)
+
+
 def test_committed_output(tmp_path):
     out = tmp_path / "out.txt"
     g.main(path=out)
-    assert out.read_text() == (X1 / "h4_gauge_operator_output.txt").read_text()
+    got = out.read_text()
+    want = (X1 / "h4_gauge_operator_output.txt").read_text()
+    assert _mask_round_off(got) == _mask_round_off(want)
+    # A residual must stay a residual: masking may not hide a real change.
+    assert got.count("e-") == want.count("e-")
