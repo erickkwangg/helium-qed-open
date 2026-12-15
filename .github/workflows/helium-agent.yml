@@ -56,6 +56,28 @@ jobs:
           if [ "$FORCE" = "true" ]; then EXTRA="--ignore-local-activity"; fi
           python3 tools/agent_preflight.py --has-key "$HAS_KEY" --session-minutes "$SESSION_MINUTES" $EXTRA
 
+      - name: Latest full test result
+        id: ci
+        if: steps.preflight.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          INFO=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow tests.yml --branch main --limit 5 \
+            --json databaseId,status,conclusion,headSha,url \
+            --jq '[.[] | select(.status == "completed")][0] | "\(.conclusion) at commit \(.headSha[0:7]) (\(.url))"')
+          [ -z "$INFO" ] && INFO="no completed run yet"
+          FAILED=""
+          if echo "$INFO" | grep -q '^failure'; then
+            RID=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow tests.yml --branch main --limit 5 \
+              --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId')
+            FAILED=$(gh run view "$RID" --repo "$GITHUB_REPOSITORY" --log-failed 2>/dev/null \
+              | grep -oE '(FAILED|ERROR) tests/[^ ]+' | sort -u | head -20 | tr '\n' ';')
+          fi
+          echo "summary=$INFO" >> "$GITHUB_OUTPUT"
+          echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
+          echo "Latest full test run: $INFO $FAILED"
+
       - name: Set up Python
         if: steps.preflight.outputs.run == 'true'
         uses: actions/setup-python@v7
@@ -101,6 +123,7 @@ jobs:
             - Model ID: ${{ steps.preflight.outputs.model || env.MODEL }}, effort ${{ steps.preflight.outputs.effort || env.EFFORT }}. Host: github-actions.
             - Time limit: start wrapping up by ${{ steps.preflight.outputs.deadline }} UTC (check with `date -u`). If the task is not done by then, write clear notes in its TASKS.md entry, leave it `in progress`, and finish properly; the next run continues it.
             - This workflow logs the run for you after you finish, with exact token counts, cost and a transcript. So instead of running tools/log_run.py, write `.agent/run-summary.json` (it is git-ignored) as your last step, with the keys "task_id", "role", "outcome" (progress, no-progress or failed), "claims" (a list of the claim IDs you created or changed) and "notes" (one sentence).
+            - Full test suite (CI, `.github/workflows/tests.yml`, latest completed run on main): ${{ steps.ci.outputs.summary }}. Failing tests, if any: ${{ steps.ci.outputs.failed }}. Follow CLAUDE.md on tests: run only the fast set (`python -m pytest -m "not slow"`) and your own new or changed test files; if CI shows a failure, fix it first unless it clearly needs the owner.
             - Commit as you go. To publish: `git pull --rebase origin main`, then `git push origin HEAD:main`. Never force-push.
             - If no eligible task remains after yours (check with `python3 tools/agent_preflight.py`), say in your journal entry that the setup phase is complete and the project is waiting for the preregistration.
 

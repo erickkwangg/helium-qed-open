@@ -8,12 +8,17 @@ This repository is **helium-qed-open**: an independent, machine-checked recomput
 2. Pick one task: an `in progress` task left by an earlier session; otherwise the first `todo` task whose prerequisites are all `done`. Respect the preregistration boundary below.
 3. Work only on that task. Stop when its "Done when" check passes, or when you have a solid, documented unit of progress and the rest is clearly written down in the task's notes.
 4. Finish properly:
-   - Run the tests (`python -m pytest`) and fix anything you broke.
+   - Run the fast tests, `python -m pytest -m "not slow"` (a few minutes), plus every test file you added or changed, in full. Do not run the whole slow suite: CI runs everything on every push (`.github/workflows/tests.yml`), and your instructions report its latest result. If that result is a failure, fix it first, before your task, unless it is clearly outside your task and needs the owner; then say so in the journal.
+   - A new test file that takes more than about 20 seconds gets `pytestmark = pytest.mark.slow` at the top.
    - Update the task's status and notes in `helium/TASKS.md`.
    - Record any new claim in `CLAIMS.md`, at status `derived` at most.
    - Append an entry to `JOURNAL.md` in the format below.
    - Commit your work. Then log the run with `tools/log_run.py`, using the model ID and host given in your instructions, so the log records that commit. Commit the log line and push to `main`.
    - Exception: when your instructions say the run is logged for you, as in the scheduled GitHub Actions runs, do not call `tools/log_run.py`. Write the run summary your instructions describe, commit and push.
+
+## Writing
+
+- Write the task notes and the journal entry once, near the end of the run. Do not make commits that only reword, rewrap or reformat earlier text, yours or another task's; change earlier text only when it is wrong, and say what was wrong.
 
 ## Hard rules
 
