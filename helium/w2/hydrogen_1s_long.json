@@ -1,0 +1,63 @@
+{
+ "label": "estimate; u = twice the change between the two longest ladders",
+ "values": {
+  "lnk0_1s": "2.9841285557482905509"
+ },
+ "u": {
+  "lnk0_1s": "4.01e-10"
+ },
+ "literature": "2.984128555765498",
+ "runs": [
+  {
+   "steps": 34,
+   "powers": 6,
+   "n": 204,
+   "lnk0": "2.9841285526840536083",
+   "D_rel": 6.42844666387532e-11,
+   "checks": {
+    "trace_rel": -1.7272935876876e-221,
+    "trace2_rel": -2.104748586368577e-202,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 1.5180094386062402e-35,
+    "nodes": [
+     1514,
+     3001
+    ]
+   }
+  },
+  {
+   "steps": 38,
+   "powers": 6,
+   "n": 228,
+   "lnk0": "2.9841285555479482460",
+   "D_rel": 4.070521697485674e-12,
+   "checks": {
+    "trace_rel": 1.437559753711207e-221,
+    "trace2_rel": 1.5365510075871527e-199,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 1.5180094306019497e-35,
+    "nodes": [
+     1525,
+     3023
+    ]
+   }
+  },
+  {
+   "steps": 42,
+   "powers": 6,
+   "n": 252,
+   "lnk0": "2.9841285557482905509",
+   "D_rel": 2.9309887850104133e-13,
+   "checks": {
+    "trace_rel": -1.6502485513732458e-221,
+    "trace2_rel": -5.894668405304715e-196,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 1.5180094250316258e-35,
+    "nodes": [
+     1536,
+     3044
+    ]
+   }
+  }
+ ]
+}

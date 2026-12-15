@@ -1,0 +1,44 @@
+{
+ "state": "2^3S",
+ "label": "estimate; tail-corrected pseudostate sum; u = twice the last change in every varied direction, added linearly, plus u of the hydrogen value",
+ "values": {
+  "lnk0": "4.36403795299514"
+ },
+ "u": {
+  "lnk0": "1.94e-5"
+ },
+ "main_run": {
+  "steps": 18,
+  "amax": 4,
+  "bmax": 5,
+  "cmax": 0,
+  "omega_bulk": 4,
+  "omega_s": 8,
+  "n_p": 1150,
+  "lnk0": "4.3637990396628520826"
+ },
+ "hydrogen_lnk0_1s": "2.9841285557482905509",
+ "u_hydrogen": "4.01e-10",
+ "changes": {
+  "B": {
+   "change": "4.95223e-8",
+   "what": "n = 18: b <= 5 against b <= 4"
+  },
+  "n": {
+   "change": "2.06561e-10",
+   "what": "b <= 3: 22 rungs against 18"
+  },
+  "C": {
+   "change": "4.16182e-6",
+   "what": "n = 14, b <= 3: c <= 1 against c = 0"
+  },
+  "Omega_bulk": {
+   "change": "3.59155e-6",
+   "what": "n = 14, b <= 3: Omega_bulk 6 against 4"
+  },
+  "Omega_S": {
+   "change": "-1.8869e-6",
+   "what": "n = 14, b <= 3: Omega_S 12 against 8"
+  }
+ }
+}

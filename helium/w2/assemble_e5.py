@@ -32,13 +32,16 @@ import w2_formulas as fm  # noqa: E402
 getcontext().prec = 40
 
 
-def assemble(lnk0, u_lnk0):
+def assemble(lnk0, u_lnk0, hydrogen=None):
+    """hydrogen: (ln k0(1s), u) as strings; default run 1's hydrogen_1s.json. The own-value row
+    passes the hydrogen value that its helium ln k0 was built on (bethe_log_23S.json)."""
     fo = json.loads((HERE / "first_order_23S.json").read_text())
     h = json.loads((HERE / "hydrogen_1s.json").read_text())
     v = {k: Decimal(x) for k, x in fo["values"].items()}
     u = {k: Decimal(x) for k, x in fo["u"].items()}
-    lnk0_ion = Decimal(h["values"]["lnk0_1s"]) + Decimal(str(sp.N(sp.log(4), 35)))
-    u_ion = Decimal(h["u"]["lnk0_1s"])
+    h_value, h_u = hydrogen if hydrogen is not None else (h["values"]["lnk0_1s"], h["u"]["lnk0_1s"])
+    lnk0_ion = Decimal(h_value) + Decimal(str(sp.N(sp.log(4), 35)))
+    u_ion = Decimal(h_u)
     mhz = Decimal(str(sp.N(fm.mhz_per_unit(5), 35)))
     e5 = (v["E5_const"] - v["E5_log_coefficient"] * lnk0) - (v["E5_const_ion"] - v["E5_log_coefficient_ion"] * lnk0_ion)
     u_e5 = (u["E5_const"] + u["E5_log_coefficient"] * lnk0 + v["E5_log_coefficient"] * u_lnk0
@@ -65,8 +68,10 @@ def main():
     own = HERE / "bethe_log_23S.json"
     if own.exists():
         b = json.loads(own.read_text())
-        e5, u_e5, mhz, _ = assemble(Decimal(b["values"]["lnk0"]), Decimal(b["u"]["lnk0"]))
-        out = {"label": "estimate", "values": {"E5": str(e5), "E5_MHz": str(e5 * mhz)},
+        hydrogen = (b["hydrogen_lnk0_1s"], b["u_hydrogen"]) if "hydrogen_lnk0_1s" in b else None
+        e5, u_e5, mhz, _ = assemble(Decimal(b["values"]["lnk0"]), Decimal(b["u"]["lnk0"]), hydrogen=hydrogen)
+        out = {"label": "estimate; our own helium ln k0 (bethe_log_23S.json) and first-order pieces",
+               "values": {"E5": str(e5), "E5_MHz": str(e5 * mhz)},
                "u": {"E5": str(u_e5), "E5_MHz": str(u_e5 * mhz)}}
         (HERE / "e5_23S.json").write_text(json.dumps(out, indent=1) + "\n")
 
