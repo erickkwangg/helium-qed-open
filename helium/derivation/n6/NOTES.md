@@ -2,6 +2,8 @@
 
 Lead task. Run 1 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Everything here is **exploratory** (DEVIATIONS.md D-010). Results marked *exact* are SymPy identities checked in code. Numbers are **estimates**, with the uncertainty stated. *Judgment* marks my opinions.
 
+**Status after run 4: done.** Run 3 (Fable) stopped at its usage limit while writing its wrap-up, so the TASKS.md notes, the checker task N6c, claim P-066, the journal entry and two edits to section 11 were never committed. Run 4 (claude-opus-5-5, DEVIATIONS.md D-012) re-ran run 3's two scripts (same outputs), restored the two edits (marked in section 11), wrote the rest, and derived in code the two sum rules that runs 1 to 3 had used as standard results (section 12). The paragraph below is run 3's status line, which was true only after run 4.
+
 **Status after run 3: done, with the limits listed at the end of section 11.** Run 3 added section 11: class CT of the key check at α⁶ is complete for the model (the whole first term of the published operator, by distance), and the final result with its budget. The blind checker task N6c is in TASKS.md. The two paragraphs below are the earlier status lines.
 
 **Status after run 2: in progress.** Run 2 added section 10: the low-excitation end computed from the two-electron wave functions (+0.003 and −0.002 α⁷m at leading order), and the key check at α⁶ for class T (matches N1's potential at large distance). Class CT of the key check is still open. The rest of this paragraph is run 1's status.
@@ -346,6 +348,13 @@ Run 3 on 2026-12-15 by claude-fable-5-2 at max effort (GitHub Actions). Explorat
 - New budget entry, "class-CT pieces outside the model": ±0.003 (2³S) and ±0.013 (2³P). It cannot exceed 0.018 unless high excitations are affected too.
 - Caught by a check: I first wrote that class CT has no α⁵ term, because its kernel has no u³ term. The series check failed. The α⁵ term comes from a moment of the kernel, and is −2/(3x²), as in N1's table.
 
+**A published coefficient for the far zone** (`n6_ct_split.py`, part A5; *exact*). (Written by run 3 and lost with its last edit; restored by run 4 from run 3's transcript, `runs/transcripts/gha-49503941075.md`, step 144. Run 4 re-read the equation in the arXiv source, arXiv:1007.1440v1, file `jfbabbcas.tex`, lines 721–725, and re-ran part A5: same output.)
+- Step 1 asks for the known retarded form of the quadrupole term at large r₂. Run 1 derived 91/(16π) and had no source for it. A literature search in run 3 found none either. (A sub-agent of run 3 searched; run 3 re-read the one equation it quotes in the arXiv source.) The likely sources, Feinberg and Sucher 1983 and Au 1985, could not be read.
+- What the search did find is the dipole's next far-zone term. It is printed in arXiv:1007.1440v1 (LaTeX label `ion-asymp`, credited there to Feinberg and Sucher 1983): U(r) ~ −(1/2)e²α_e r⁻⁴ + (11/(4π))ƛ_C e²α_e/r⁵ + (23/(4π))(e²ƛ_C/a₀²)γ(0)/r⁷.
+- N1's kernel gives the same numbers. Per excitation g → (11/4)/x⁴ − (3π/2)/x⁵ + (23/4)/x⁶, with 23/4 = ∫₀^∞(b(u) + 3)du (SymPy; checked numerically at x = 400). So the energy is (11/(4π))αS(−2)/R⁵ − (3/2)S(−3)/R⁶ + (23/(4π))S(−4)/(αR⁷). The middle term has no α; it belongs to the nonretarded series (N1c's −3β/R⁶).
+- The last term equals the printed one if γ(0) is the coefficient of k² in the core's polarizability, α_d(k) = α_d(0) + γ(0)k² with k = ω/c, so γ(0) = S(−4)/α² in atomic units. That is a reading: the paper does not define γ(0) (run 4 checked the source: γ appears only in this equation and in two lines of the discussion after it).
+- This checks the dipole kernel one order further against print. It does not check the quadrupole coefficient.
+
 **The three other terms of δH_A** (part A3, by structure).
 - Terms 3 and 4 contain [K, p_a²/2m]. That is zero when K is taken at the core's centre, which is the dipole form.
 - Terms 2 and 4 contain [p_b²/2m_b, K], proportional to 1/m_b. That is zero for a static outer electron.
@@ -395,10 +404,32 @@ Budget (*judgment* unless marked):
 1. There is no single two-electron expression valid at every excitation energy. The result is matched: the contact form for high excitations, D₃ at leading order for the low end, and multipole terms in between.
 2. The two largest budget entries (0.03 + 0.03) are sized, not computed.
 3. The three other terms of δH_A are not evaluated with the real wave functions.
-4. Step 1: the quadrupole formula is not re-derived class by class; κ = 1/10 is assumed at every frequency; the octupole is sized. FARZONE_PLACEHOLDER
-5. Two sum rules (Σfw² and Σfw³) are used as standard results. One is checked numerically (section 10).
+4. Step 1: the quadrupole formula is not re-derived class by class; κ = 1/10 is assumed at every frequency; the octupole is sized. No published value was found for the quadrupole far zone 91/(16π) (see the paragraph on the far zone above). (Run 4: this sentence replaces a placeholder word that was committed when run 3's last edit was lost.)
+5. Two sum rules (Σfw² and Σfw³) are used as standard results. One is checked numerically (section 10). (Run 4: both are now derived in code, section 12.)
 6. The operators of arXiv:physics/0411168v1 (labels `52`, `57`, `69`) are my own transcription, with no blind check. The quadratures reproduce four published expectation values (Q9, Q19, Q20, Q23). That checks the pieces, not the paper's coefficients.
 7. Step 3's statement about NRQED is a judgment.
 8. No blind check yet. Task N6c (TASKS.md) asks for one.
 
 **Files added in run 3.** `n6_alpha6_ct.py` with `_output.txt` and `.json` (about 1 minute); `tests/test_n6_alpha6_ct.py` (5 tests: the exact part, the totals against the tabulated values, the same pieces as run 2, the approach to the model, one recomputed point). `n6_ct_split.py` with `_output.txt` and `.json` (seconds); `tests/test_n6_ct_split.py` (3 tests: the exact part, the per-excitation function, the fold recomputed).
+
+## 12. Run 4: the two sum rules derived in code (`n6_sumrules.py`), and run 3's wrap-up restored
+
+Run 4 on 2026-12-15 by claude-opus-5-5 at max effort (GitHub Actions run 49590120650; DEVIATIONS.md D-012: Fable is at its usage limit). Exploratory (D-010). Everything in this section is *exact* (SymPy).
+
+**What was open.** Runs 1 to 3 used two closure sums over the core electron's dipole excitations as standard results (section 11, item 5): Σfw² gives N1's contact weight, and Σfw³ gives run 2's D₃. Here f_n = (2/3)w_n|⟨n|r⃗₁|0⟩|², w_n = E_n − E₀, over all states of the two-electron Hamiltonian H = −(∇₁² + ∇₂²)/2 + V. CLAUDE.md asks for derivations in code.
+
+**Derivation** (`n6_sumrules.py`, five parts, about 1 second):
+- A1. For any potential V(r₁, r₂) and any ψ: [H, x₁] = −∂/∂x₁ and [H, [H, x₁]] = ∂V/∂x₁ (also for the total dipole x₁ + x₂).
+- A2. Closure: Σ_n w_n^k|⟨n|X|0⟩|² = ⟨0|X(H − E₀)^kX|0⟩ and (H − E₀)X|0⟩ = [H, X]|0⟩. Checked in exact rational arithmetic, k = 0 to 4, on a 6 × 6 model with rational eigenvectors. This is linear algebra; the model only guards against a slip in the statement.
+- A3. Integration by parts, as total-derivative identities for any real ψ and V: Σf = 1 (TRK), Σfw² = (1/3)⟨∇₁²V⟩, Σfw³ = (2/3)⟨|∇₁V|²⟩ (no integration by parts needed for the last).
+- A4. For V = −Z/r₁ − Z/r₂ + 1/r₁₂: ∇₁²V = 0 away from r₁ = 0 and r₁ = r₂, and the flux of ∇₁V through a small sphere is 4πZ around the nucleus and −4π around the other electron. So ∇₁²V = 4πZδ³(r₁) − 4πδ³(r₁₂), and **Σfw² = (4πZ/3)⟨δ³(r₁)⟩ − (4π/3)⟨δ³(r₁₂)⟩**. The second term is zero for triplet states, whose spatial wave function vanishes where the electrons meet. That is N1's contact weight for 2³S and 2³P.
+- A5. A check with no delta function: for any regular one-electron s state, −∫ψ∇ψ·∇V d³r = 2πZψ(0)², so Σfw² = (4πZ/3)ψ(0)². For hydrogenic 1s and 2s (Z = 1) this is 4/3 and 1/6. Run 1 summed the exact oscillator strengths to the same values (differences 4.7 × 10⁻²² and 7.0 × 10⁻²³, `n6_spectral.json`).
+
+**What it changes.** The α⁷ row of the key-check table in section 11 no longer rests on a sum rule taken from outside; run 2's D₃ formula rests on a derived identity. No number changes. Not covered: the regularity conditions (boundary terms at infinity vanish for bound states; the singular points are handled in A4). For singlet states the δ³(r₁₂) term would stay; N6 has only triplets. The identities are for the whole atom. N1 applies them at a fixed position of the outer electron, which is the static approximation; its error is the budget entry "the outer electron's motion" (0.03, sized), which this derivation does not reduce.
+
+**Run 3's wrap-up.** Run 3 committed its code, outputs, tests and most of section 11, then hit the Fable usage limit while writing TASKS.md, CLAIMS.md and the journal (`runs/log.jsonl`: "worktree_dirty": true; transcript step 147). Run 4:
+- re-ran `n6_alpha6_ct.py` and `n6_ct_split.py`: the outputs equal the committed ones apart from the timing lines;
+- restored the two lost edits to section 11 (the far-zone paragraph and the placeholder sentence), each marked;
+- wrote the TASKS.md notes for run 3, the checker task N6c (run 3's outline, from its transcript, completed), claim P-066 and a journal entry covering runs 3 and 4.
+
+**Files added in run 4.** `n6_sumrules.py` with `_output.txt` and `.json` (about 1 second); `tests/test_n6_sumrules.py` (6 tests, under 1 second).
