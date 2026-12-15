@@ -1,0 +1,71 @@
+RV3: the 3D comparison across anchors (MHz).  Estimates: authors' uncertainties in quadrature.
+================================================================================================
+1. Statements that need no ionization-energy anchor
+   3 1D2 - 3 3D1 interval, experiment = HU18 + RE18 - H24 - LU16 = 101143.88727 (0.0309)
+       theory (Y20) 101144.029 (0.023);  theory - experiment = +0.1417  [3.7 sigma with Y20's 0.023; 4.3 sigma with this review's 0.011 for the interval; 4.6 sigma on the experimental uncertainty alone]
+   the same with DO97 in place of H24 + LU16:             = 101143.94972 (0.0575);  theory - experiment = +0.0793  [1.3 sigma]
+   two routes to the same interval 2 3S1 - 3 3D1:  (LU16 + H24) - DO97 = +0.0624 (0.0626)  [1.0 sigma]
+   A shift common to both 3D levels (the lead) cancels in all three lines.
+
+2. The common shift x that each measurement asks for:  x = E_I(experiment) - E_I(published theory)
+   (uncertainty: experiment and anchor only; Y20's theory uncertainty, 0.023 and 0.019, is common to a level's routes)
+   tension between the two direct determinations of E_I(2 3S1): C25 - (CL21 corrected + RE18) = +0.0585 (0.0326), chi^2 = 3.22
+
+   anchor for E_I(2 3S1)                                 E_I(2 3S1) - 1152842742        x(LU16+H24)          x(DO97)     x(HU18+RE18)
+   C25 (direct, QDT extrapolation)                            0.7082 (0.00604)     -0.0473 (0.0287)  +0.0152 (0.0563)  +0.0955 (0.0143)
+   D25 triplet average (ab initio Rydberg nP)                 0.7247 (0.0082)     -0.0307 (0.0292)  +0.0317 (0.0566)  +0.1120 (0.0154)
+   D26 triplet average                                         0.727 ( 0.011)     -0.0284 (0.0301)  +0.0340 (0.0571)  +0.1143 (0.0170)
+   Chi 2026 triplet                                           0.7274 (0.0059)     -0.0280 (0.0286)  +0.0344 (0.0563)  +0.1147 (0.0143)
+   CL21 corrected + RE18                                     0.64972 (0.0320)     -0.1057 (0.0425)  -0.0433 (0.0645)  +0.0370 (0.0345)
+   CL21 original + RE18                                      0.63972 (0.0320)     -0.1157 (0.0425)  -0.0533 (0.0645)  +0.0270 (0.0345)
+   D25 singlet average + RE18                                0.69572 (0.0219)     -0.0597 (0.0356)  +0.0027 (0.0601)  +0.0830 (0.0255)
+   D26 singlet average + RE18                                0.68072 (0.0210)     -0.0747 (0.0350)  -0.0123 (0.0598)  +0.0680 (0.0247)
+   Chi 2026 singlet + RE18                                   0.68172 (0.0224)     -0.0737 (0.0359)  -0.0113 (0.0603)  +0.0690 (0.0259)
+   WW25 (2 3S1 - 8 3D1 + Y20 8 3D1)                            0.652 ( 0.054)     -0.1035 (0.0608)  -0.0410 (0.0778)  +0.0393 (0.0555)
+   weighted mean of C25 and CL21corr+RE18, Birge-scaled       0.7062 (0.0107)     -0.0493 (0.0300)  +0.0132 (0.0570)  +0.0935 (0.0168)
+   For the rows '+ RE18' the HU18 column is the purely singlet comparison E_I(2 1S0) - HU18 against theory.
+
+3. th - exp in sigma (experiment, anchor and Y20's theory uncertainty in quadrature), for x = 0 / +0.100 / +0.118
+   anchor                                                     3 3D1 via LU16+H24           3 3D1 via DO97           3 1D2 via HU18
+   C25 (direct, QDT extrapolation)                            +1.3 / +4.0 / +4.5       -0.2 / +1.4 / +1.7       -4.0 / +0.2 / +0.9
+   D25 triplet average (ab initio Rydberg nP)                 +0.8 / +3.5 / +4.0       -0.5 / +1.1 / +1.4       -4.6 / -0.5 / +0.2
+   D26 triplet average                                        +0.8 / +3.4 / +3.9       -0.6 / +1.1 / +1.4       -4.5 / -0.6 / +0.1
+   Chi 2026 triplet                                           +0.8 / +3.5 / +4.0       -0.6 / +1.1 / +1.4       -4.8 / -0.6 / +0.1
+   CL21 corrected + RE18                                      +2.2 / +4.3 / +4.6       +0.6 / +2.1 / +2.4       -0.9 / +1.6 / +2.1
+   CL21 original + RE18                                       +2.4 / +4.5 / +4.8       +0.8 / +2.2 / +2.5       -0.7 / +1.9 / +2.3
+   D25 singlet average + RE18                                 +1.4 / +3.8 / +4.2       -0.0 / +1.5 / +1.8       -2.6 / +0.5 / +1.1
+   D26 singlet average + RE18                                 +1.8 / +4.2 / +4.6       +0.2 / +1.8 / +2.0       -2.2 / +1.0 / +1.6
+   Chi 2026 singlet + RE18                                    +1.7 / +4.1 / +4.5       +0.2 / +1.7 / +2.0       -2.1 / +1.0 / +1.5
+   WW25 (2 3S1 - 8 3D1 + Y20 8 3D1)                           +1.6 / +3.1 / +3.4       +0.5 / +1.7 / +2.0       -0.7 / +1.0 / +1.3
+   weighted mean of C25 and CL21corr+RE18, Birge-scaled       +1.3 / +3.9 / +4.4       -0.2 / +1.4 / +1.7       -3.7 / +0.3 / +1.0
+
+4. One common shift x for all three measurements (C25 anchor; the anchor's 6 kHz is common and left out)
+   LU16+H24 & DO97 & HU18+RE18        x = +0.0678 (0.0115),  chi^2 = 22.30 for 2 dof
+   LU16+H24 & DO97                    x = -0.0348 (0.0250),  chi^2 =  0.99 for 1 dof
+   DO97 & HU18+RE18                   x = +0.0914 (0.0127),  chi^2 =  1.95 for 1 dof
+   LU16+H24 & HU18+RE18               x = +0.0702 (0.0118),  chi^2 = 21.38 for 1 dof
+   (the published theory allows x = 0 within 0.023; the lead is x = +0.118 or +0.100)
+
+5. What each reading asks of each measurement (C25 anchor): the error it must have, in its own sigma
+   reading                                LU16+H24 (0.028)         DO97 (0.056)         HU18 (0.013)
+   published (x = 0)                      -0.047 =  -1.7 s     +0.015 =  +0.3 s     +0.095 =  +7.3 s
+   RV1 model (x = 0.100)                  -0.147 =  -5.3 s     -0.085 =  -1.5 s     -0.005 =  -0.3 s
+   complete potential (x = 0.118)         -0.165 =  -5.9 s     -0.103 =  -1.8 s     -0.023 =  -1.7 s
+   Sign: a negative entry means the measured transition frequency is too high.
+   Y20's theory uncertainty (0.023, 0.019; common to all three to a good approximation) is not included here.
+
+6. DO97 with the quantum-interference correction proposed in arXiv:2103.14365v4 (frequency lowered by 0.009 to 0.027)
+   correction -0.009 MHz on the frequency: x(DO97) = +0.024 (0.056);  against x = 0: +0.4 sigma;  against x = +0.118: -1.5 sigma
+   correction -0.027 MHz on the frequency: x(DO97) = +0.042 (0.056);  against x = 0: +0.7 sigma;  against x = +0.118: -1.2 sigma
+
+7. Illustrative odds from the three 3D measurements alone (a judgment aid, not a result)
+   Reading A: x = 0 (theory uncertainty 0.023), LU16 and DO97 sound, HU18 has an unknown extra error.
+   Reading B: x = +0.118 (remaining theory uncertainty 0.020), HU18 and DO97 sound, LU16 has an unknown extra error.
+   The unknown error is taken as Gaussian with standard deviation s_bad; the anchor's 0.006 is included.
+   s_bad = 0.10, DO97 correction 0.000:  likelihood(B) / likelihood(A) = 0.22
+   s_bad = 0.10, DO97 correction 0.018:  likelihood(B) / likelihood(A) = 0.40
+   s_bad = 0.15, DO97 correction 0.000:  likelihood(B) / likelihood(A) = 0.36
+   s_bad = 0.15, DO97 correction 0.018:  likelihood(B) / likelihood(A) = 0.65
+   s_bad = 0.30, DO97 correction 0.000:  likelihood(B) / likelihood(A) = 0.49
+   s_bad = 0.30, DO97 correction 0.018:  likelihood(B) / likelihood(A) = 0.88
+   (theory errors are treated as independent between the routes, which slightly overstates both likelihoods alike)
