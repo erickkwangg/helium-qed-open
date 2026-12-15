@@ -1,0 +1,26 @@
+N6: class CT's part of the remainder beyond alpha^7, by core excitation energy (exploratory, D-010)
+====================================================================================================
+A1. b = b_TS + b_CT (SymPy).  Class CT's share of the u^2, u^4, u^5, u^6 coefficients of b: 1, 1/4, 1/11, 1/32
+    (as in P-054(c) and P-065(a)).
+A2. closed form g_CT(x) = x^-4 [6 + 6 G + 2(3 - x^2) F/x - 3 pi/x] against quadrature of its definition at
+    x = 0.01, 0.3, 1, 7, 100: largest relative difference 2.0e-24
+A3. series (SymPy): g_CT(x) = pi/(2x^3) - 2/(3x^2) + pi/(8x) + (2/15)[ln x + gamma - 23/15] - (pi/48) x + O(x^2 ln x).
+    These are class CT's entries in N1's table of limits (pi, -2/3, pi/12, 8/45 with gamma - 23/15, after the
+    H(1s) sums); -(pi/48) x is 1/32 of the total's -(2 pi/3) x.  (The alpha^5 term does not come from a u^3
+    term of the kernel, which is absent, but from the moment Int (b_CT + u^2)/u^4 du = 2/3.)
+A4. large x: g_CT -> 4/x^4 (the total's 11/4 is 4 from class CT and -5/4 from classes T and SS).
+
+B. Class CT's part of the n = 2 remainders, split by core excitation energy (estimates)
+   2^3S (Omega = 10): total remainder -3.646486 alpha^7 m (n6_spectral.py: -3.646486);  class CT -0.220625 (6.05% of it), classes T and SS -3.425861
+      class CT by r2 < 2 / 2-4 / > 4 a.u.: -0.02394 / -0.10787 / -0.08882
+      cumulative share of class CT's part from core excitation energies below w (Z^2 hartree); in brackets the total's:
+        w<0.5: 0.2% [0.3%], w<1: 0.6% [1.2%], w<2: 1.6% [2.8%], w<5: 4.5% [7.5%], w<10: 8.1% [13.0%], w<20: 13.8% [20.6%], w<50: 23.7% [32.7%], w<100: 32.4% [42.1%], w<300: 48.0% [57.4%], w<1000: 63.2% [70.9%], w<10000: 83.4% [87.5%]
+      class CT from excitations below 2 / below 10 Z^2 hartree: -0.00354 / -0.01795 alpha^7 m
+   2^3P (Omega = 10): total remainder -3.402550 alpha^7 m (n6_spectral.py: -3.402550);  class CT -0.205982 (6.05% of it), classes T and SS -3.196568
+      class CT by r2 < 2 / 2-4 / > 4 a.u.: -0.02800 / -0.08743 / -0.09056
+      cumulative share of class CT's part from core excitation energies below w (Z^2 hartree); in brackets the total's:
+        w<0.5: 0.2% [0.3%], w<1: 0.7% [1.2%], w<2: 1.6% [2.9%], w<5: 4.5% [7.6%], w<10: 8.2% [13.1%], w<20: 13.9% [20.7%], w<50: 23.9% [32.8%], w<100: 32.5% [42.2%], w<300: 48.1% [57.5%], w<1000: 63.2% [70.9%], w<10000: 83.4% [87.5%]
+      class CT from excitations below 2 / below 10 Z^2 hartree: -0.00336 / -0.01697 alpha^7 m
+   basis: Omega 8 -> 10 changes class CT's part by 7.7e-08 (2^3S) and 3.3e-07 (2^3P)
+
+total time 3 s
