@@ -351,7 +351,7 @@ def add_closure_runs(paths):
                  "(estimates; convergence data, NOT a result); each row is reproduced by run_bethe_log.py "
                  "--case helium --solver lanczos with its parameters", "rows": []}
     keys = ("steps", "ratio", "omega_bulk", "omega_s", "prec", "product_from", "amax", "bmax", "cmax",
-            "common_ladder", "extra_sets", "spectators")
+            "common_ladder", "extra_sets", "spectators", "cmax_low", "low_below")
     for path in paths:
         r = json.loads(pathlib.Path(path).read_text())
         if not any(all(x.get(k) == r.get(k) for k in keys) for x in data["rows"]):
@@ -394,8 +394,11 @@ def closure_table():
         rest = dd - mpmath.mpf(row["eta"]) * D if row is not None else None
         value = corrected(r["lnk0"], row, l_inf)[0] if row is not None else None
         rows.append((r, dp, dd, rest, value))
+        extra = r.get("extra_sets") or "-"
+        if r.get("cmax_low") is not None:                 # run 4: c <= cmax_low on the rungs below low_below
+            extra += f"; c<={r['cmax_low']} below {r['low_below']}"
         lines.append(f"{str(r['common_ladder']):6s} {r['steps']:3d}   {r['bmax']}   {r['cmax']}    {r['omega_bulk']:2d}    {r['omega_s']:2d}   "
-                     f"{r.get('spectators') or '4/5,2':10s}  {r.get('extra_sets') or '-':28s} {r['n_p']:5d}   {mpmath.nstr(dp, 5):11s}  "
+                     f"{r.get('spectators') or '4/5,2':10s}  {extra:28s} {r['n_p']:5d}   {mpmath.nstr(dp, 5):11s}  "
                      f"{mpmath.nstr(dd, 6):11s}  {mpmath.nstr(rest, 5) if rest is not None else '-':11s}  "
                      f"{mpmath.nstr(value, 13) if value is not None else '-'}")
     return rows, "\n".join(lines) + "\n"

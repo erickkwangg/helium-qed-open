@@ -1,0 +1,54 @@
+Helium 2^3S, basis family of NOTES.md 9h at 14 rungs: convergence steps of ln k0(K), the estimate
+of response.top_replaced (estimates; convergence data, NOT a result). Reference point: B = 3, C = 0,
+Omega_x = 7, Omega_S = 8 (N_P = 1250). A step is the difference of two rows at the same K.
+re-run of the reference point against run 3's stored rows: 3 values, all identical
+
+Omega_x: sets (5/2,4/5), (4/5,5/2), (4,4): Omega_x 6 -> 7 (run 3)   (sp3_img6 -> sp3_img7, N_P 1143 -> 1250)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640559621406    4.3640560900251    1.279e-7
+  1.0e+5   4.3640395429717    4.3640396781087    1.351e-7
+  1.0e+6   4.3640367168694    4.3640368531412    1.363e-7
+  sp3_img6: <P^2> - sum w = 7.024e-8 (must be > 0); worst trace check 8.3e-64 (must be < 1e-30)
+  sp3_img7: <P^2> - sum w = 4.034e-8 (must be > 0); worst trace check 1.1e-61 (must be < 1e-30)
+  J was not compared for this pair (run 3 stored J for the bulk direction only; the smaller row's
+  tridiagonal matrix was not kept)
+
+Omega_x: Omega_x 7 -> 8   (sp3_img7 -> sp3_img8, N_P 1250 -> 1385)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640560900251    4.3640562076453    1.176e-7
+  1.0e+5   4.3640396781087    4.3640398037151    1.256e-7
+  1.0e+6   4.3640368531412    4.3640369912038    1.381e-7
+  sp3_img7: <P^2> - sum w = 4.034e-8 (must be > 0); worst trace check 1.1e-61 (must be < 1e-30)
+  sp3_img8: <P^2> - sum w = 2.466e-8 (must be > 0); worst trace check 4.9e-58 (must be < 1e-30)
+  J grows at every one of the 61 grid points: True (smallest relative growth 1.18e-11)
+
+B: spectator powers on the rungs: b <= 3 -> b <= 4   (sp3_img7 -> sp3_img7_b4, N_P 1250 -> 1456)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640560900251    4.3640568178322    7.278e-7
+  1.0e+5   4.3640396781087    4.3640406869938    1.009e-6
+  1.0e+6   4.3640368531412    4.3640379973851    1.144e-6
+  sp3_img7: <P^2> - sum w = 4.034e-8 (must be > 0); worst trace check 1.1e-61 (must be < 1e-30)
+  sp3_img7_b4: <P^2> - sum w = 1.198e-8 (must be > 0); worst trace check 4.3e-60 (must be < 1e-30)
+  J grows at every one of the 61 grid points: True (smallest relative growth 6.39e-14)
+
+C: r12 on the rungs with exponent below 64: c = 0 -> c <= 1
+  not run yet
+
+Omega_S: S state: Omega_S 8 -> 12   (sp3_img7 -> sp3_img7_s12, N_P 1250 -> 1250)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640560900251    4.3640550890065    -1.001e-6
+  1.0e+5   4.3640396781087    4.3640382019149    -1.476e-6
+  1.0e+6   4.3640368531412    4.3640351304304    -1.723e-6
+  sp3_img7: <P^2> - sum w = 4.034e-8 (must be > 0); worst trace check 1.1e-61 (must be < 1e-30)
+  sp3_img7_s12: <P^2> - sum w = 4.049e-8 (must be > 0); worst trace check 2.2e-61 (must be < 1e-30)
+  J is not compared: the S state changes, so the two bases are not nested problems
+
+Omega_S: S state: Omega_S 12 -> 14
+  not run yet
+
+Omega_x at Omega_S = 12: Omega_x 7 -> 8 with the larger S state (are the two directions coupled?)
+  not run yet
+
+Directions of the rule of 9h with at least one step at 14 rungs: B, Omega_x, Omega_S
+Not run yet: C; and the 18- and 22-rung runs.
+No value follows from this table: the rule takes the largest basis with 22 rungs at K = 1e9.

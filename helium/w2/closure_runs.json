@@ -177,6 +177,114 @@
    "common_ladder": "1/2",
    "extra_sets": "4,4,7;5/2,4/5,7;4/5,5/2,7",
    "spectators": "4/5,5/2,4"
+  },
+  {
+   "lnk0": "4.3610928221141178615",
+   "N": "144.69603459159296628",
+   "D": "33.178847709425494804",
+   "P2": "4.3653429773969843347",
+   "E0": "-2.175229378236790649823721",
+   "n_s": 658,
+   "n_p": 1250,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": 1.3563372825413803e-76,
+    "trace2_rel": 2.205541442848778e-61,
+    "last_residual_rel": 1.2028948663218771e-273,
+    "trapezoid_rel": 5.608110855134813e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 12,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 1365,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,7;5/2,4/5,7;4/5,5/2,7",
+   "spectators": "4/5,5/2,4"
+  },
+  {
+   "lnk0": "4.3611035454031034219",
+   "N": "144.69654123570760192",
+   "D": "33.178882301069758464",
+   "P2": "4.3653429934814759901",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 1385,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -2.163620395441662e-74,
+    "trace2_rel": 4.924080130584482e-58,
+    "last_residual_rel": 2.6912978908078874e-260,
+    "trapezoid_rel": 5.614585682124309e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 1609,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 3,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,8;5/2,4/5,8;4/5,5/2,8",
+   "spectators": "4/5,5/2,4"
+  },
+  {
+   "lnk0": "4.3610973646435860469",
+   "N": "144.69631190581014616",
+   "D": "33.178876738431993429",
+   "P2": "4.3653430061612419574",
+   "E0": "-2.175229378228621536779458",
+   "n_s": 235,
+   "n_p": 1456,
+   "omega_min": null,
+   "omega_max": null,
+   "checks": {
+    "trace_rel": -3.2205877367844643e-77,
+    "trace2_rel": 4.344213266667224e-60,
+    "last_residual_rel": 4.3629382186213605e-276,
+    "trapezoid_rel": 5.609401074144085e-32,
+    "nodes": [
+     627,
+     1227
+    ]
+   },
+   "steps": 14,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "seconds_total": 1818,
+   "product_from": 0,
+   "amax": 4,
+   "bmax": 4,
+   "cmax": 0,
+   "common_ladder": "1/2",
+   "extra_sets": "4,4,7;5/2,4/5,7;4/5,5/2,7",
+   "spectators": "4/5,5/2,4"
   }
  ]
 }

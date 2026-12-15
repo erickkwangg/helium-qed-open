@@ -1,0 +1,89 @@
+{
+ "label": "helium 2^3S: ln k0 with the pseudostates above K replaced by the scaled hydrogen-like tail (estimates; convergence data, NOT a result)",
+ "rows": [
+  {
+   "name": "sp3_img7",
+   "n_p": 1250,
+   "K": "1.0e+4",
+   "lnk0_K": "4.3640560900251",
+   "unaccounted_D": "-8.4942e-5"
+  },
+  {
+   "name": "sp3_img7",
+   "n_p": 1250,
+   "K": "1.0e+5",
+   "lnk0_K": "4.3640396781087",
+   "unaccounted_D": "1.57553e-6"
+  },
+  {
+   "name": "sp3_img7",
+   "n_p": 1250,
+   "K": "1.0e+6",
+   "lnk0_K": "4.3640368531412",
+   "unaccounted_D": "1.23174e-5"
+  },
+  {
+   "name": "sp3_img8",
+   "n_p": 1385,
+   "K": "1.0e+4",
+   "lnk0_K": "4.3640562076453",
+   "unaccounted_D": "-8.79954e-5"
+  },
+  {
+   "name": "sp3_img8",
+   "n_p": 1385,
+   "K": "1.0e+5",
+   "lnk0_K": "4.3640398037151",
+   "unaccounted_D": "-1.51956e-6"
+  },
+  {
+   "name": "sp3_img8",
+   "n_p": 1385,
+   "K": "1.0e+6",
+   "lnk0_K": "4.3640369912038",
+   "unaccounted_D": "9.17794e-6"
+  },
+  {
+   "name": "sp3_img7_s12",
+   "n_p": 1250,
+   "K": "1.0e+4",
+   "lnk0_K": "4.3640550890065",
+   "unaccounted_D": "-8.23153e-5"
+  },
+  {
+   "name": "sp3_img7_s12",
+   "n_p": 1250,
+   "K": "1.0e+5",
+   "lnk0_K": "4.3640382019149",
+   "unaccounted_D": "6.61738e-6"
+  },
+  {
+   "name": "sp3_img7_s12",
+   "n_p": 1250,
+   "K": "1.0e+6",
+   "lnk0_K": "4.3640351304304",
+   "unaccounted_D": "1.82892e-5"
+  },
+  {
+   "name": "sp3_img7_b4",
+   "n_p": 1456,
+   "K": "1.0e+4",
+   "lnk0_K": "4.3640568178322",
+   "unaccounted_D": "-9.55264e-5"
+  },
+  {
+   "name": "sp3_img7_b4",
+   "n_p": 1456,
+   "K": "1.0e+5",
+   "lnk0_K": "4.3640406869938",
+   "unaccounted_D": "-1.04431e-5"
+  },
+  {
+   "name": "sp3_img7_b4",
+   "n_p": 1456,
+   "K": "1.0e+6",
+   "lnk0_K": "4.3640379973851",
+   "unaccounted_D": "-2.12032e-7"
+  }
+ ]
+}

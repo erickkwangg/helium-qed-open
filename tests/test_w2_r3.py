@@ -416,3 +416,86 @@ def test_run3_top_replaced_table():
         < abs(left[("n14_b3_c0_bulk10_s8", "1.0e+5")]) < abs(left[("n14_b3_c0_bulk4_s8", "1.0e+5")])
     assert abs(left[("sp3_img7", "1.0e+5")]) < 2e-6
     assert abs(val[("sp3_img7", "1.0e+5")] - val[("sp3_img6", "1.0e+5")]) < 2e-7
+
+
+# ------------------------------------------------------------------------------------------------
+# run 4: r12 powers on the low rungs only, the exact matrices on several cores, and the first
+# convergence steps of the basis family of NOTES.md 9h
+
+def test_low_rung_r12_option():
+    """--cmax-low/--low-below: c <= C on the product rungs with alpha below the limit, c <= cmax above."""
+    def frac(q):
+        return Fraction(int(q.p), int(q.q))
+
+    kw = dict(common="1/2", spectators=["4/5", "5/2", "4"])
+    base = rb.helium_basis_product(14, 2, 3, 4, 0, 4, 3, 0, **kw)
+    low = rb.helium_basis_product(14, 2, 3, 4, 0, 4, 3, 0, cmax_low=1, low_below="64", **kw)
+    bulk = 2 * 35                                                 # the two bulk sets of Omega_bulk = 4
+    assert len(base) == bulk + 14 * 3 * 20 and len(low) == len(base) + 7 * 3 * 20
+    assert set(base) <= set(low)                                  # nested: J must grow (response.py)
+    rungs_with_c = {frac(f.alpha) for f in low[bulk:] if f.c == 1}
+    assert rungs_with_c == {Fraction(1, 2) * 2**j for j in range(7)} and max(rungs_with_c) < 64
+    assert max(f.c for f in low[bulk:]) == 1 and all(f.c == 0 for f in base[bulk:])
+    for beta in (Fraction(4, 5), Fraction(5, 2), Fraction(4)):
+        assert sum(1 for f in low[bulk:] if frac(f.beta) == beta and f.c == 1) == 7 * 20
+    with pytest.raises(ValueError):
+        rb.helium_basis_product(3, 2, 3, 4, 0, 4, 3, 0, cmax_low=1, **kw)
+
+
+def test_parallel_builders_equal_the_serial_ones():
+    """parallel_build.py returns the same exact rationals as the serial builders, and a run with
+    --workers 2 returns the same numbers as a run with one process."""
+    import parallel_build as pb
+    from pstate import build_components_p
+    from solver import hylleraas_set
+
+    p_basis = rb.dedupe(rb.helium_basis_product(2, 2, 3, 2, 0, 2, 1, 0, common="1/2", spectators=["4/5", "5/2", "4"],
+                                                cmax_low=1, low_below="1") + rb.pstate_set(2, 4, 4))
+    s_basis = []
+    for al, be in ((Fraction(5, 2), Fraction(4, 5)), (4, 4)):
+        s_basis += hylleraas_set(2, al, be, triplet=True)
+    groups = pb.row_groups(p_basis)
+    assert groups[0][0] == 0 and groups[-1][1] == len(p_basis)
+    assert all(a[1] == b[0] for a, b in zip(groups, groups[1:])) and len(groups) >= 9
+    serial = build_components_p(p_basis)
+    g_serial = bl.gradient_matrix(p_basis, s_basis)
+    for workers in (1, 2):
+        got = pb.components_p(p_basis, workers=workers)
+        assert all(a == b for a, b in zip(serial, got))
+        assert pb.gradient_matrix(p_basis, s_basis, workers=workers) == g_serial
+    sets = [(Fraction(5, 2), Fraction(4, 5)), (4, 4)]
+    one = rb.bethe_logarithm(sets, 2, p_basis, prec=256, log=lambda *_: None, solver="lanczos")
+    two = rb.bethe_logarithm(sets, 2, p_basis, prec=256, log=lambda *_: None, solver="lanczos", workers=2)
+    assert all(one[key] == two[key] for key in ("lnk0", "N", "D", "P2", "E0", "n_p"))
+
+
+def test_run4_family_steps():
+    """The convergence steps of the 9h family at 14 rungs (convergence data, not a result): the table
+    regenerates from the committed rows, the re-run of the reference point reproduces run 3's rows,
+    the checks of the rule hold for every row, and the steps are what NOTES.md section 10 says."""
+    import family_steps as fs
+
+    mpmath.mp.dps = 30
+    rows, text = fs.table()
+    assert text == (W2 / "family_steps_output.txt").read_text()
+    values, both, same = fs._values()
+    assert len(both) == 3 and all(same)                            # K = 1e4, 1e5, 1e6 of the reference point
+    step = {(r["from"], r["to"]): r["step"] for r in rows}
+    for r in rows:
+        assert all(c["p2_deficit"] > 0 and c["trace"] < 1e-30 for c in r["checks"].values())
+        if r["J_min_rel_growth"] is not None:
+            assert r["J_min_rel_growth"][0] > 0 and r["J_min_rel_growth"][1] == 61
+    nested = [r for r in rows if r["direction"] != "Omega_S" and r["from"] != "sp3_img6"]
+    assert nested and all(r["J_min_rel_growth"] is not None and r["n_p"][0] < r["n_p"][1] for r in nested)
+    K, lo, hi = fs.RULE_K, "1.0e+4", "1.0e+6"
+    # Omega_x: two steps of the same size, so this direction is not converging yet
+    x67, x78 = step[("sp3_img6", "sp3_img7")][K], step[("sp3_img7", "sp3_img8")][K]
+    assert mpmath.mpf("1.2e-7") < x78 < x67 < mpmath.mpf("1.4e-7")
+    # B and Omega_S: steps of 1e-6 that grow with K (they change the high-energy part of the response)
+    b = step[("sp3_img7", "sp3_img7_b4")]
+    assert mpmath.mpf("0.9e-6") < b[K] < mpmath.mpf("1.1e-6") and 0 < b[lo] < b[K] < b[hi]
+    s = step[("sp3_img7", "sp3_img7_s12")]
+    assert mpmath.mpf("-1.6e-6") < s[K] < mpmath.mpf("-1.4e-6") and s[hi] < s[K] < s[lo] < 0
+    # so run 3's number 4.364 036 81 (reference point minus a borrowed offset) was not converged: the
+    # larger S state alone moves the reference point by more than 100 times its distance from K19's value
+    assert abs(s[K]) > 100 * mpmath.mpf("1e-8")

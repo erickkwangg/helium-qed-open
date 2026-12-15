@@ -87,21 +87,37 @@ def solve_s_state(sets, omega, Z, repulsion, shift, prec):
 
 
 def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fraction(-2175, 1000), prec=512,
-                    log=print, solver="qr", dump=None):
+                    log=print, solver="qr", dump=None, workers=1):
     """solver "qr": eigen-decomposition (bethe_log.spectral_weights). solver "lanczos": tridiagonal
     reduction and the integral over k (lanczos.py); needs every omega_n > 0, so not the test case,
     whose lowest P state is degenerate with the S state.
     dump (lanczos only): a path; the tridiagonal matrix is written there (60 digits), so that
-    J(k) = sum_n w_n/(omega_n + k) of this basis can be evaluated later (response.py, run 3)."""
+    J(k) = sum_n w_n/(omega_n + k) of this basis can be evaluated later (response.py, run 3).
+    workers > 1 (run 4): the exact P matrices and the gradient matrix are built by that many
+    processes (parallel_build.py); the entries are the same rationals, so the result is the same."""
     t0 = time.time()
     s_basis, x, s, E0 = solve_s_state(s_sets, omega_s, Z, repulsion, shift, prec)
     log(f"  S state: N = {len(s_basis)}, E0 = {E0.str(22, radius=False)}  ({time.time() - t0:.0f} s)")
     t0 = time.time()
-    Sp, Tp, Vp, Wp = build_components_p(p_basis)
+    if workers > 1:
+        import parallel_build
+
+        Sp, Tp, Vp, Wp = parallel_build.components_p(p_basis, workers=workers)
+    else:
+        Sp, Tp, Vp, Wp = build_components_p(p_basis)
     Hp = Tp - to_fmpq(Z) * Vp + (Wp if repulsion else 0 * Wp)
     log(f"  P basis: N = {len(p_basis)}, exact matrices built ({time.time() - t0:.0f} s)")
     t0 = time.time()
-    b = gradient_vector(p_basis, s_basis, x, prec=prec)
+    if workers > 1:
+        old = flint.ctx.prec
+        flint.ctx.prec = prec
+        try:
+            b = flint.arb_mat(parallel_build.gradient_matrix(p_basis, s_basis, workers=workers)) \
+                * flint.arb_mat([[v] for v in x])
+        finally:
+            flint.ctx.prec = old
+    else:
+        b = gradient_vector(p_basis, s_basis, x, prec=prec)
     log(f"  gradient vector built ({time.time() - t0:.0f} s)")
     t0 = time.time()
     old = flint.ctx.prec
@@ -150,7 +166,7 @@ def helium_basis(steps, ratio, omega_sec, omega_bulk):
 
 
 def helium_basis_product(steps, ratio, omega_sec, omega_bulk, product_from, amax, bmax, cmax, common=None,
-                          spectators=None):
+                          spectators=None, cmax_low=None, low_below=None):
     """As helium_basis, but the rungs j >= product_from carry product sets in place of full sets:
     r1^a r2^b r12^c with a <= amax, b <= bmax, c <= cmax (independent ranges), so every spectator
     power b comes with all amax + 1 powers of the excited electron's r1 (run 2; NOTES.md section 8).
@@ -158,7 +174,12 @@ def helium_basis_product(steps, ratio, omega_sec, omega_bulk, product_from, amax
     ratio^j, so the one-electron ladder is the one of hydrogen_bethe(alpha0=common, powers=amax+1).
     spectators (run 3; needs common): the spectator exponents, in place of (4/5, 2). The S basis has
     the exponent pairs (5/2, 4/5) and (4, 4), so the part of (p1 + p2) Psi that is singular at a
-    nucleus comes with the spectator exponents 4/5, 5/2 and 4."""
+    nucleus comes with the spectator exponents 4/5, 5/2 and 4.
+    cmax_low, low_below (run 4; both or neither): the product rungs with alpha < low_below carry
+    c <= cmax_low in place of c <= cmax (direction "C" of NOTES.md 9h: powers of r12 only where the
+    excited electron is not yet far inside the other one's orbit)."""
+    if (cmax_low is None) != (low_below is None):
+        raise ValueError("cmax_low and low_below must be given together")
     out = pstate_set(omega_bulk, Fraction(3, 5), 2) + pstate_set(omega_bulk, 2, Fraction(3, 5))
     starts = (Fraction(2), Fraction(1, 2)) if common is None else (Fraction(common), Fraction(common))
     for j in range(steps):
@@ -171,8 +192,9 @@ def helium_basis_product(steps, ratio, omega_sec, omega_bulk, product_from, amax
                 out += pstate_set(omega_sec, alpha, beta)
             else:
                 al, be = to_fmpq(alpha), to_fmpq(beta)
+                top_c = cmax_low if cmax_low is not None and alpha < Fraction(low_below) else cmax
                 out += [Primitive(a, b, c, al, be) for a in range(amax + 1) for b in range(bmax + 1)
-                        for c in range(cmax + 1)]
+                        for c in range(top_c + 1)]
     return dedupe(out)
 
 
@@ -195,9 +217,14 @@ def main():
                     help="with --product-from: one ladder alpha = this * ratio^j for both spectator exponents")
     ap.add_argument("--spectators", default=None,
                     help="with --common-ladder: spectator exponents 'b1,b2,...' in place of 4/5,2 (run 3)")
+    ap.add_argument("--cmax-low", type=int, default=None,
+                    help="with --low-below: c <= this on the product rungs with alpha below --low-below (run 4)")
+    ap.add_argument("--low-below", default=None, help="see --cmax-low; an exponent such as 64")
     ap.add_argument("--extra-sets", default=None,
                     help="more full sets, 'alpha,beta,omega;...' (run 3: sectors with the S basis' own "
                          "exponent pairs, to close the sum rule for P^2)")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="processes for the exact matrices (run 4; the result does not depend on it)")
     ap.add_argument("--out")
     ap.add_argument("--dump-tridiagonal", default=None,
                     help="with --solver lanczos: write the tridiagonal matrix to this file (run 3)")
@@ -211,7 +238,8 @@ def main():
             p_basis = helium_basis_product(args.steps, args.ratio, args.omega_sec, args.omega_bulk,
                                            args.product_from, args.amax, args.bmax, args.cmax,
                                            common=args.common_ladder,
-                                           spectators=args.spectators.split(",") if args.spectators else None)
+                                           spectators=args.spectators.split(",") if args.spectators else None,
+                                           cmax_low=args.cmax_low, low_below=args.low_below)
         if args.extra_sets:
             for item in args.extra_sets.split(";"):
                 al, be, om = item.split(",")
@@ -219,7 +247,7 @@ def main():
             p_basis = dedupe(p_basis)
         t0 = time.time()
         res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec,
-                              solver=args.solver, dump=args.dump_tridiagonal)
+                              solver=args.solver, dump=args.dump_tridiagonal, workers=args.workers)
         res.update({"steps": args.steps, "ratio": args.ratio, "omega_sec": args.omega_sec,
                     "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec,
                     "solver": args.solver, "seconds_total": round(time.time() - t0)})
@@ -230,6 +258,8 @@ def main():
             res["extra_sets"] = args.extra_sets
         if args.spectators:
             res["spectators"] = args.spectators
+        if args.cmax_low is not None:
+            res.update({"cmax_low": args.cmax_low, "low_below": args.low_below})
     print(json.dumps(res, indent=1))
     if args.out:
         pathlib.Path(args.out).write_text(json.dumps(res, indent=1) + "\n")
