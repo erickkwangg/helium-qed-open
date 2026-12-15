@@ -559,8 +559,8 @@ Wrong, unjustified or overclaimed:
 ### 4.1 The three explanations
 
 1. **"The model over-predicts at about 10 a.u."** No. All diagrams of the long-range potential
-   give −0.866 α⁷m against the model's −0.736. Checked by six exact limits and by Y20's α⁶
-   numbers at the same distances.
+   give −0.866 α⁷m against the model's −0.736. Checked by six exact limits, by Y20's α⁶
+   numbers at the same distances, and by eight published n = 10 values (section 2.9).
 2. **"The 3D comparison has an unlisted error."** Yes, twice, in opposite directions.
    - The superseded 2³S–2³P frequency: an error of 0.055 MHz in A1's Luo-route number. It
      makes the tension worse.
@@ -581,7 +581,8 @@ Wrong, unjustified or overclaimed:
 **What the evidence favours:** explanation 2, in the form "the 3D data cannot carry a 0.1 MHz
 test yet". It does not favour the lead: taken at face value, the best-measured route excludes
 it. It does not favour the published 3D theory either: the singlet route excludes that at
-4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value). The honest status of the 3³D₁ test is **open, and worse for the lead than RV1 reported**.
+4.0σ if Clausen 2025 is the anchor (0.7σ with the 2021 singlet value). The honest status of
+the 3³D₁ test is **open, and worse for the lead than RV1 reported**.
 
 ### 4.2 What would settle it
 
