@@ -1378,3 +1378,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the gate cannot be judged yet. Not started: E′_A, E_B, E_C, E_D, the recoil rows and the mα⁶ total. The next run starts at NOTES.md section 8e: first the unconverged part of ln k₀ (larger "bulk" sets), then one consistent large basis, then E′_A.
 - Status: in progress
+
+## 2026-12-15 22:37 UTC — R3 W2 lower orders, the competence gate (run 3)
+- Did:
+  - CI first. The failing test named in my instructions (commit 9a99779) was a half-finished state in the middle of run 2. On the current code it passes. Nothing to fix.
+  - Spent the run on the one thing run 2 could not explain: the helium Bethe logarithm jumped up and down when the basis grew.
+  - Wrote a tool that looks at each basis energy by energy (`helium/w2/response.py`), and a new exact check of the basis (a second "sum rule").
+  - Ran 11 helium bases (630 to 1250 functions, 4 to 24 minutes each), among them the larger one that run 2's plan asked for.
+  - Tests: the fast set (454 passed, 6 skipped, 7.5 minutes), which includes my changed file `tests/test_w2_r3.py` in full (18 tests, 18 s). After that run I only edited notes, the task entry, the claims and a docstring, and re-ran my file and `tests/test_agent_tools.py`. The slow suite was left to CI.
+- Found (all estimates; preregistered work; **no new helium value**):
+  - **The cause is found.** The method uses a ladder of ever sharper functions. The few highest states at its end carry a little weight, which run 2's formula corrects by comparison with a hydrogen-like ion. Adding ordinary low-energy functions changes that weight by about one part in a million. That should not matter, but the logarithm multiplies it by 16. Of run 2's jump of −0.000 013 6, only +0.000 000 35 comes from low energies; the rest is this.
+  - The solver is right. A quantity that must grow when the basis grows does grow, at every energy, in every step.
+  - **A way around it works on the test cases.** Use the basis only below a chosen energy, and the hydrogen-like ion above it. On the same four bases the steps are +0.000 000 08, +0.000 000 35, +0.000 000 34, where run 2's formula gave +0.000 003 6, −0.000 013 6, +0.000 020 7. With a long ladder the result stops depending on the chosen energy (last steps −1 × 10⁻⁸ and −3 × 10⁻⁹), and it ends 5 × 10⁻¹⁰ from run 2's formula for the same basis.
+  - **A better basis.** The new exact check shows that run 2's bases miss a small part of what they must describe (1.4 millionths of one sum). Functions with the same exponents as the wave function itself shrink that gap 34 times, and the matching gap in the other sum 50 times.
+  - **Run 2's number after this run.** Value unchanged: ln k₀ = 4.364 038. Its u grew from 0.000 039 to 0.000 054 (mα⁵: ±0.97 MHz, was ±0.71). Run 2's rule counts the largest jump, and the planned larger basis jumped more. Pushed before the comparison was re-run. All six rows still "agree"; for ln k₀ and mα⁵ that is still weak evidence.
+  - For the owner to judge:
+    - One number from the better basis, shifted by an offset borrowed from another basis, is 4.364 036 81. The published value is 4.364 036 820. I do not use it or claim it: one basis, a borrowed offset, and I know the published value. The rule for the next value is written in `helium/w2/NOTES.md` 9h, before the runs it will use. Please say if that rule needs your approval first.
+    - The commit that enlarged u (bd224ce) holds data files only, so that CI would not fail in between, as it did in run 2. The one-line code change that reproduces them is in the next commit.
+  - My own mistakes, caught by tests or on the next call: a quadrature routine that returned duplicate nodes (a one-state test with a known answer was 4% off); an edit that changed the wrong function's return value.
+  - Not done: E′_A and the other second-order terms, the recoil rows, the mα⁶ total. **The gate cannot be judged yet.**
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 9h. First the convergence steps of the new basis family (more spectator powers, r₁₂ on the low rungs, the larger S state), then 18 and 22 rungs and the value by the rule. Then E′_A.
+- Status: in progress

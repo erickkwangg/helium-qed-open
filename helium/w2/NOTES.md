@@ -6,6 +6,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 2 (2026-12-15): in progress.** Six rows are computed and compared (ln k₀, mα⁵, mα⁴, E_Q, E_R1, E_R2: all agree by the rule), but the helium ln k₀ carries u = 3.9 × 10⁻⁵, far wider than the gate needs. The second-order terms and the recoil rows are not started. Run 2 is section 8; its table (8d) and plan (8e) replace the table of section 2 and steps 1 to 3 of section 7.
 
+**Status after run 3 (2026-12-15): in progress.** No new row. Run 3 found why the helium ln k₀ did not converge in run 2 (the weight on the highest pseudostates changes from basis to basis; section 9c), built an estimate that does not use those pseudostates (9d), and a basis family that closes both sum rules (9e). By run 2's rule, u of ln k₀ grew to 5.4 × 10⁻⁵ (9g). The value is unchanged. Section 9h is the plan and the rule for the next run.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -236,3 +238,127 @@ u(ref) is the printed uncertainty, or half a unit of the last printed digit wher
 6. `f354fab`: the first run of `compare_w2.py` on any of these numbers; two more convergence runs, which change neither value nor u.
 
 This order makes the script's verdicts honest, but the run was **not blind**. The published values are in the repository (`reference_values.yaml`) and in the papers the agent read: K19's ln k₀, PYP21's Table 6, P06's Table II. The agent also saw the Ω ≤ 16 rows of ℰ⁽⁴⁾ and E_Q before the final file was committed. A blind recomputation is R3c's job.
+
+## 9. Run 3 (2026-12-15): why the low-energy direction did not converge, and a way around it
+
+Preregistered work; all numbers are **estimates**. **No new helium value is claimed in this run.** Run 2's ln k₀ stays; its u grew by run 2's own rule (9g). Everything else here is convergence data and method. Code: `response.py` (new), two new options of `run_bethe_log.py` (`--extra-sets`, `--spectators`) and `--dump-tridiagonal`.
+
+### 9a. A second exact sum rule: ⟨P²⟩ of the S state
+
+- The pseudostate weights obey Σ w = ⟨PΠP⟩ ≤ ⟨P²⟩, with P = p⃗₁ + p⃗₂ and Π the projector on the P basis. Run 1 and run 2 checked only Σ w ω against D = Z·Q₁. The exact ⟨P²⟩ was missing.
+- `response.p2_exact` computes ⟨P²⟩ = ∫|(∇₁ + ∇₂)ψ|² with rational Hylleraas integrals. The kernel is derived in SymPy: (∇₁ + ∇₂)φ has no r₁₂ derivative, and the product of two such gradients is d₁d₁′ + d₂d₂′ + cos θ₁₂ (d₁d₂′ + d₂d₁′).
+- Test with a known answer: for Z = 2 without repulsion (exact 1s2s product) it returns 5 to 3 × 10⁻²⁵. Its norm matrix equals the solver's.
+- Values (`p2_exact_23S.json`): ⟨P²⟩ = 4.365 343 018 145 (Ω_S = 8), 4.365 343 017 885 62 (Ω_S = 12), 4.365 343 017 885 63 (Ω_S = 14).
+
+**What it shows** (`closure_output.txt`: every stored run against the exact ⟨P²⟩ and D of its own S state):
+
+- Run 2's main-line bases (b ≤ 3, c = 0, Ω_bulk = 4) give Σ w = ⟨P²⟩ − 1.377 × 10⁻⁶ at 14, 18 and 22 rungs alike. So the P basis misses a part of P|ψ⟩ that has nothing to do with the ladder's length.
+- Larger bulk sets close it slowly: 1.377 × 10⁻⁶, 3.28 × 10⁻⁷, 1.26 × 10⁻⁷, 6.0 × 10⁻⁸ at Ω_bulk = 4, 6, 8, 10. One power of r₁₂ on the rungs brings it to 8.7 × 10⁻⁸; more spectator powers (b ≤ 5) only to 1.13 × 10⁻⁶.
+- Reason (analysis of the functions, checked by the runs of 9e): (∇₁ + ∇₂)ψ is a sum of P functions with the S basis's **own** exponent pairs, (5/2, 4/5) and (4, 4), and the same powers of r₁₂ (up to Ω_S). Run 2's P basis has the pairs (3/5, 2), (2, 3/5) in the bulk and spectator exponents 4/5 and 2 on the rungs, with no r₁₂ there. It cannot represent the r₁₂-dependent part.
+
+### 9b. The response J(k) of a basis, and a check that the solver is right
+
+- For k ≥ 0, J_b(k) = Σ w/(ω + k) = bᵀ(K + kS)⁻¹b is the maximum of a quadratic functional over the basis. So a basis that contains another gives a larger J at every k. N_b/D_b has no such property.
+- `run_bethe_log.py --dump-tridiagonal` stores the Lanczos matrix of a run (about 100 kB, not committed). `response.py compare` evaluates J_b(k) from it on a grid of k from 10⁻⁶ to 10⁹ and compares nested bases (`response_23S.json`, `response_23S.txt`).
+- Result for Ω_bulk = 4 → 6 → 8 → 10 (14 rungs, b ≤ 3): J grows at every grid point in all three steps (smallest relative growth 1.2 × 10⁻⁷, 1.3 × 10⁻⁸, 3.1 × 10⁻⁹). The re-runs reproduce run 2's three rows digit for digit. **So the non-monotonic steps of run 2 are not a solver error.**
+
+### 9c. Where the steps come from: the top of the ladder
+
+`response.py compare` splits each change of ln k₀(basis) = N_b/D_b into the part carried by pseudostates below a photon energy K and the part above (K = 10⁴, 10⁵, 10⁶ give the same split to better than 10⁻⁷; the low-energy changes sit below 10³ and the rest above 10⁷):
+
+| step | change of ln k₀ (basis) | from pseudostates below K = 10⁵ | from those above | change of D above K |
+|---|---|---|---|---|
+| Ω_bulk 4 → 6 | +3.59 × 10⁻⁶ | +8.3 × 10⁻⁸ | +3.51 × 10⁻⁶ | +7.3 × 10⁻⁶ |
+| Ω_bulk 6 → 8 | −1.362 × 10⁻⁵ | +3.5 × 10⁻⁷ | −1.398 × 10⁻⁵ | −2.92 × 10⁻⁵ |
+| Ω_bulk 8 → 10 | +2.069 × 10⁻⁵ | +3.4 × 10⁻⁷ | +2.036 × 10⁻⁵ | +4.27 × 10⁻⁵ |
+
+- **The steps that run 2 could not explain are changes of the weight on the highest pseudostates** (energies above 10⁷, the lumped end of the 14-rung ladder). Adding low-energy functions moves that weight by ±1 part in 10⁶ of D. Its energy is so high that the logarithm multiplies the change by about ln(2ω_top) − ln k₀ ≈ 16.
+- The low-energy part itself moves by +0.8, +3.5 and +3.4 × 10⁻⁷. Small, but not yet converged either.
+- Consequence for run 2's formula. It assumes that helium's basis cuts the high-energy sums exactly as the hydrogen-like ladder does. That holds to about 1% of the cut-off part. At 14 rungs the cut-off part of D is 5.3 × 10⁻³ (D = 33.18), and the changes of D above K in the table are up to 0.8% of that; times 16/D they are the 10⁻⁵ scatter of ln k₀. Run 2's test (14, 18, 22 rungs at fixed other parameters) could not see this, because it never changed the low-energy part.
+- Why the top weight reacts to low-energy functions is not derived. A likely reason (not tested): the weight of a top pseudostate is a product of tiny overlaps (its Σ w is about 10⁻¹¹), and small admixtures of low-energy functions change it by percents.
+
+### 9d. An estimate that does not use the top of the ladder (`response.py top`; convergence data)
+
+- Idea. Use the basis only where it is reliable, at photon energies k ≤ K far below the squared top exponent. Above K, take the hydrogen-like ion of the same nuclear charge, scaled by ρ = D/D_H. With "below K" defined by the smooth split of 9c:
+
+  ln k₀(K) = [N_low(K) + ρ (N_H − N_H,low(K))] / [D_low(K) + ρ (D_H − D_H,low(K))] + ln 2.
+
+- The hydrogen-like sums come from our own code (40 rungs, six powers: D good to 2 × 10⁻¹²) and our own ln k₀(1s). The exact D = Z·Q₁ enters only through ρ. What the formula leaves out: the difference between helium and the scaled ion above K, which falls with K.
+- Table: `top_replaced_23S.txt` (rows also in `top_replaced_23S.json`). It needs the tridiagonal matrices, so it is a stored output; `tests/test_w2_r3.py` checks the statements below against its rows.
+
+**Dependence on K and on the ladder's length** (base design: b ≤ 3, c = 0, Ω_bulk = 4, Ω_S = 8):
+
+| K | 14 rungs | 18 rungs | 22 rungs |
+|---|---|---|---|
+| 10⁴ | 4.364 054 275 9 | 4.364 054 278 8 | 4.364 054 278 8 |
+| 10⁵ | 4.364 037 367 | 4.364 037 411 1 | 4.364 037 411 1 |
+| 10⁶ | 4.364 034 325 | 4.364 034 911 8 | 4.364 034 912 0 |
+| 10⁷ | (top reached) | 4.364 034 561 | 4.364 034 562 9 |
+| 10⁸ | | 4.364 034 489 | 4.364 034 510 3 |
+| 10⁹ | | (top reached) | 4.364 034 500 3 |
+| 10¹⁰ | | | 4.364 034 497 2 |
+
+- With 22 rungs the steps per decade of K are −2.5 × 10⁻⁶, −3.5 × 10⁻⁷, −5.3 × 10⁻⁸, −1.0 × 10⁻⁸, −3.1 × 10⁻⁹: the K dependence dies out.
+- Its end value, 4.364 034 497 2, equals run 2's tail-corrected value of the same basis (4.364 034 496 7) to 5 × 10⁻¹⁰. Two different treatments of the high-energy part agree where run 2's assumption holds. This is a check of both, not a helium result: the basis is the small base design.
+- A ladder spoils the estimate once K comes within a factor of about 100 of its squared top exponent (14 rungs: −4 × 10⁻⁸ at K = 10⁵, −6 × 10⁻⁷ at 10⁶; 18 rungs: −2 × 10⁻⁸ at 10⁸).
+
+**The low-energy direction, 14 rungs, K = 10⁵** (the same K for every row, so differences between rows are meaningful; by the base design, a 14-rung value at K = 10⁵ lies 2.87 × 10⁻⁶ above the 22-rung value at K = 10¹⁰):
+
+| basis (b ≤ 3, c = 0, Ω_S = 8) | N_P | run 2's formula | ln k₀(K = 10⁵) | step | unaccounted D |
+|---|---|---|---|---|---|
+| Ω_bulk = 4 (base) | 630 | 4.364 034 532 | 4.364 037 367 | | 7.9 × 10⁻⁵ |
+| Ω_bulk = 6 | 728 | 4.364 038 124 | 4.364 037 447 | +8.0 × 10⁻⁸ | 4.3 × 10⁻⁵ |
+| Ω_bulk = 8 | 890 | 4.364 024 502 | 4.364 037 798 | +3.5 × 10⁻⁷ | 2.7 × 10⁻⁵ |
+| Ω_bulk = 10 | 1132 | 4.364 045 194 | 4.364 038 134 | +3.4 × 10⁻⁷ | 1.7 × 10⁻⁵ |
+
+- The new estimate moves by a few 10⁻⁷ per step and in one direction. Run 2's formula jumps by +3.6 × 10⁻⁶, −1.36 × 10⁻⁵ and +2.07 × 10⁻⁵ on the same four bases.
+- The steps do not shrink yet. The bulk sets are a slow way to supply what is missing (9a). 9e tries the direct way.
+
+### 9e. Sectors with the S basis's own exponents, and matching spectator exponents
+
+New options: `--extra-sets "α,β,Ω;…"` adds full sets, and `--spectators "β1,β2,…"` sets the spectator exponents of the rungs. All runs: 14 rungs, b ≤ 3, c = 0, Ω_bulk = 4, Ω_S = 8 (`closure_runs.json`, `closure_output.txt`).
+
+| added to the base design | N_P | ⟨P²⟩ − Σ w | unaccounted D (K = 10⁵) | ln k₀(K = 10⁵) |
+|---|---|---|---|---|
+| nothing (base) | 630 | 1.377 × 10⁻⁶ | 7.9 × 10⁻⁵ | 4.364 037 367 |
+| set (4, 4), Ω = 6 | 714 | 3.0 × 10⁻⁷ | 2.4 × 10⁻⁵ | 4.364 038 282 |
+| sets (5/2, 4/5) and (4/5, 5/2), Ω = 6 | 798 | 1.6 × 10⁻⁷ | 3.2 × 10⁻⁵ | 4.364 037 689 |
+| all three sets, Ω = 6 | 882 | 6.3 × 10⁻⁸ | 1.5 × 10⁻⁵ | 4.364 038 326 |
+| all three, Ω = 6, spectators 4/5, 5/2, 4 | 1143 | 7.0 × 10⁻⁸ | 5.9 × 10⁻⁶ | 4.364 039 543 |
+| all three, Ω = 7, spectators 4/5, 5/2, 4 | 1250 | 4.0 × 10⁻⁸ | 1.6 × 10⁻⁶ | 4.364 039 678 |
+
+- 252 functions with the S basis's own exponents do as much for both sum rules as the 502 extra functions of Ω_bulk = 10 (6.0 × 10⁻⁸ and 1.7 × 10⁻⁵).
+- With the spectator exponents matched as well, the D sum rule below K closes to 1.6 × 10⁻⁶, that is 5 × 10⁻⁸ of D, fifty times better than the base design.
+- The last step (Ω = 6 → 7) moves ln k₀(K) by +1.35 × 10⁻⁷, and run 2's formula by −7 × 10⁻⁹. Both formulas are steady in this family.
+- Why Ω = 7: the regular part of (∇₁ + ∇₂)ψ is contained exactly in the three sets at Ω = Ω_S − 1. What is then still missing is the part that is singular at a nucleus, times powers of r₁₂ (the rungs have none). That is the direction "c" of the next run.
+- **Seen, and not a result:** the last row minus the K offset of the base design (2.87 × 10⁻⁶, 9d) is 4.364 036 81; the published value is 4.364 036 820. One basis; no steps yet in b, c, Ω_S or the ladder within this family; the offset is borrowed from another basis; and the estimator was designed in this run by an agent that knows the published number. The next run must produce the value by the rule of 9h.
+
+### 9f. Checks of this run's own code
+
+- `p2_exact`: the solvable case gives 5; the norm equals the solver's (9a).
+- Gauss–Legendre panels: my first node finder returned duplicate nodes (the cut integral of a single state came out 4% wrong). Caught by that one-state test, replaced by Newton steps from numpy's nodes; the weights now sum to 2 to 10⁻⁵⁰ and the one-state integral matches its closed form to 10⁻²⁰.
+- The cut integral with the basis's own D and P2 tends to Σ w ω ln ω of the run file (121.6957 at K = 10⁹ against 121.6980 at infinity, the remainder being the top pseudostates).
+- The re-runs with the dump option reproduce the five stored rows they repeat (Ω_bulk = 4, 6, 8 at 14 rungs; 18 and 22 rungs) digit for digit.
+- Solver checks of the new runs: traces 10⁻⁷⁶ or better, second trace 10⁻⁶¹ or better (it loses about five digits per 150 functions: use 512 bits above N_P = 1500).
+
+### 9g. Run 2's value and u after this run (the rule applied, not a new result)
+
+- The value is unchanged: ln k₀ = 4.364 037 953 (run 2's main line and formula).
+- The Ω_bulk = 10 run was the first item of run 2's plan (8e). With run 2's formula its step is +2.07 × 10⁻⁵, the largest measured in that direction. Run 2's amended rule takes twice the largest measured step, so **u grows from 3.94 to 5.36 × 10⁻⁵**, and u of mα⁵ from 0.71 to 0.97 MHz.
+- Order: the new u was committed and pushed (bd224ce, 22:10 UTC) before `compare_w2.py` was run again. The verdicts do not change (ln k₀: +1.13 × 10⁻⁶ against U = 5.4 × 10⁻⁵; mα⁵: −0.020 MHz against U = 0.97 MHz): "agree", and as weak as before.
+- That commit holds data files only; the one-line change of `bethe_log_23S.py` that reproduces them came with the next commit. Reason: the test that regenerates `compare_w2_output.txt` would have failed in CI on the commit in between, as it did in run 2 (the failure reported to this run).
+- The numbers of 9d and 9e are **not** used for the value or for u. The agent knows the published value, and the new estimator was designed in this run after seeing run 2's rows. A rule for it is written in 9h, before the runs it will use.
+
+### 9h. Plan for the next run (replaces 8e, step 1)
+
+1. **Rule, fixed now, for the next ln k₀ value** (uses no published helium number):
+   - estimator: `response.top_replaced` (9d);
+   - basis family (9e): common ladder from 1/2, ratio 2, five powers per rung; spectator exponents 4/5, 5/2, 4; spectator powers b ≤ B; r₁₂ powers c ≤ C on the rungs with exponent below 64 and c = 0 above; the sets (5/2, 4/5), (4/5, 5/2), (4, 4) with Ω_x; bulk sets with Ω_bulk = 4; S state at Ω_S;
+   - convergence steps in B, C, Ω_x and Ω_S: at 14 rungs and K = 10⁵, as differences between rows at the same K;
+   - value: the largest basis of the family, run with 22 rungs, at K = 10⁹;
+   - u: twice the last change in each of B, C, Ω_x and Ω_S, twice the change from K = 10⁸ to 10⁹, twice the change from 18 to 22 rungs at K = 10⁶, added linearly, plus u of the hydrogen value; a direction with a single step counts with twice its whole effect;
+   - fallback, to be labelled as such, if the largest basis cannot be run with 22 rungs: its 14-rung value at K = 10⁵ plus the offset (22 rungs at K = 10⁹ minus 14 rungs at K = 10⁵) of the largest basis that can, with twice the difference of that offset between two bases added to u;
+   - checks that must hold for every row used: J grows against the next smaller basis at every grid point; Σ w is below the exact ⟨P²⟩; solver traces better than 10⁻³⁰.
+2. Runs in this order: (a) at 14 rungs: B = 4; C = 1 on the low rungs; Ω_S = 12 (with its own exact ⟨P²⟩, already in `p2_exact_23S.json`); Ω_x = 8; (b) the largest of these with 18 and with 22 rungs. N_P will be 1200 to 2500: use 512 bits above N_P = 1500 (the Lanczos trace check loses about five digits per 150 functions: 10⁻⁷⁵ at 630, 10⁻⁶¹ at 1132), and write the `needs-spark` task if one run exceeds 30 minutes.
+3. If the K dependence of 9d does not flatten with the longer ladders in the new family (in the base design it falls by a factor of 5 to 7 per decade of K), add the next term of the high-energy expansion by a fit over two decades, tested first on a case with a known answer (the two-electron case without repulsion). The option "c ≤ C only below a given exponent" does not exist yet in `run_bethe_log.py`; it is a few lines in `helium_basis_product`.
+4. Then E′_A, E_B, E_C, E_D, the recoil rows and the totals (section 7, steps 4 to 7), unchanged. E′_A needs a basis with a ladder for the same reason as the Bethe logarithm (the perturbed function is logarithmic at the nucleus), and its right-hand side must then be computed exactly: H5's double-precision quadrature cannot handle exponents of 10³.
