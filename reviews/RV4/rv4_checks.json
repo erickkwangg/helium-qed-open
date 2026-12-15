@@ -1,0 +1,35 @@
+{
+ "branching_3D1": [
+  "5/9",
+  "5/12",
+  "1/36"
+ ],
+ "krs_no_return_over_delta": 0.7479003033098982,
+ "intercept_weights": [
+  "11/6",
+  "2/6",
+  "-7/6"
+ ],
+ "convolution_check": 4.089950600416614e-11,
+ "recoil_scaling": [
+  {
+   "kappa": 4.0,
+   "centre_MHz": 0.8224955134920184,
+   "centre_over_delta": 1.425073659803206,
+   "fwhm_MHz": 12.781328198324545
+  },
+  {
+   "kappa": 2.0,
+   "centre_MHz": 0.419203198795027,
+   "centre_over_delta": 1.452641204501445,
+   "fwhm_MHz": 12.865244828607992
+  },
+  {
+   "kappa": 1.0,
+   "centre_MHz": 0.2097304986385586,
+   "centre_over_delta": 1.4535345390433059,
+   "fwhm_MHz": 12.880424886831232
+  }
+ ],
+ "b_radiative_over_delta": 1.4537236287697204
+}

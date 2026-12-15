@@ -1,0 +1,55 @@
+RV4 item 4: the 3D comparison with LU16's frequency lowered by the recoil offset b   (EXPLORATORY, D-011)
+MHz unless said otherwise.  Estimates: authors' uncertainties in quadrature, plus u(b) where shown.
+======================================================================================================================
+b from this review (rv4_lu16.py): 174 +- 18 kHz (range 155 to 192; central model 167)
+
+1. RV3's table (section 4 of rv3_recoil_output.txt) with this review's b
+   b (kHz)                                   | interval th-exp     (sigma: Y20 0.023 / RV3 0.011) | x(LU16+H24)      | common x, 3 meas.   chi^2 (2 dof)  p
+   none (as published)                0        | +0.142 (0.031)        +3.7 /  +4.3              | -0.047 (0.028)   | +0.0678 (0.0115)     22.28     0.000
+   one recoil, delta                144        | -0.003 (0.031)        -0.1 /  -0.1              | +0.097 (0.028)   | +0.0923 (0.0115)      1.98     0.371
+   RV3's rate model                 156        | -0.015 (0.031)        -0.4 /  -0.4              | +0.109 (0.028)   | +0.0944 (0.0115)      2.28     0.319
+   this review, low end             155        | -0.014 (0.031)        -0.4 /  -0.4              | +0.108 (0.028)   | +0.0942 (0.0115)      2.25     0.325
+   this review, central model       167        | -0.026 (0.031)        -0.7 /  -0.8              | +0.120 (0.028)   | +0.0963 (0.0115)      2.83     0.243
+   this review, middle              174        | -0.032 (0.031)        -0.8 /  -1.0              | +0.126 (0.028)   | +0.0973 (0.0115)      3.25     0.196
+   this review, high end            192        | -0.050 (0.031)        -1.3 /  -1.5              | +0.145 (0.028)   | +0.1004 (0.0115)      4.96     0.084
+   no collisions (radiative only)   210        | -0.068 (0.031)        -1.8 /  -2.1              | +0.163 (0.028)   | +0.1034 (0.0115)      7.30     0.026
+   this review, middle +- u         174 +- 18 | -0.032 (0.036)        -0.8 /  -0.9              | +0.126 (0.033)   | +0.0958 (0.0118)      2.91     0.233
+   The other two measurements do not move: x(DO97) = +0.0152 (0.0560), x(HU18+RE18) = +0.0955 (0.0130).
+
+2. The common shift against the three predictions (sigma; anchor's 0.006 included; Y20's 0.023 included / left out)
+   b                                          | common x           | x = 0            | x = +0.100       | x = +0.118       | LU16 alone vs 0 / +0.100 / +0.118 (with theory)
+   none (as published)                0        | +0.0678 (0.0115)  |  +2.6 /  +5.2   |  -1.2 /  -2.5   |  -1.9 /  -3.9   | -1.3 / -4.0 / -4.5
+   one recoil, delta                144        | +0.0923 (0.0115)  |  +3.5 /  +7.1   |  -0.3 /  -0.6   |  -1.0 /  -2.0   | +2.6 / -0.1 / -0.6
+   RV3's rate model                 156        | +0.0944 (0.0115)  |  +3.6 /  +7.2   |  -0.2 /  -0.4   |  -0.9 /  -1.8   | +3.0 / +0.2 / -0.2
+   this review, low end             155        | +0.0942 (0.0115)  |  +3.6 /  +7.2   |  -0.2 /  -0.4   |  -0.9 /  -1.8   | +2.9 / +0.2 / -0.3
+   this review, central model       167        | +0.0963 (0.0115)  |  +3.6 /  +7.4   |  -0.1 /  -0.3   |  -0.8 /  -1.7   | +3.3 / +0.6 / +0.1
+   this review, middle              174        | +0.0973 (0.0115)  |  +3.7 /  +7.5   |  -0.1 /  -0.2   |  -0.8 /  -1.6   | +3.4 / +0.7 / +0.2
+   this review, high end            192        | +0.1004 (0.0115)  |  +3.8 /  +7.7   |  +0.0 /  +0.0   |  -0.7 /  -1.3   | +3.9 / +1.2 / +0.7
+   no collisions (radiative only)   210        | +0.1034 (0.0115)  |  +3.9 /  +7.9   |  +0.1 /  +0.3   |  -0.6 /  -1.1   | +4.4 / +1.7 / +1.2
+   this review, middle +- u         174 +- 18 | +0.0958 (0.0118)  |  +3.6 /  +7.2   |  -0.2 /  -0.3   |  -0.8 /  -1.7   | +3.1 / +0.6 / +0.2
+   Share of HU18 in the common x (row 'middle +- u'): 83% of the weight.
+   Without HU18 (LU16 corrected and DO97 only): x = +0.0972 (0.0287), chi^2 = 2.91 for 1 dof;
+      against published theory (x = 0): +2.6 sigma (theory's 0.023 included)
+      against RV1 model (x = +0.100): -0.1 sigma (theory's 0.023 included)
+      against complete potential (x = +0.118): -0.6 sigma (theory's 0.023 included)
+
+3. What the data themselves ask of b (no model of the line shape)
+   (a) two routes to 2 3S1 - 3 3D1, no theory at all: (LU16 + H24) - DO97 = +0.0625 (0.0626)  =>  b = 62 +- 63 kHz
+       with DO97 lowered by 9 to 27 kHz (quantum interference, arXiv:2103.14365v4): b = 71 to 89 +- 63 kHz
+   (b) the 3 1D2 - 3 3D1 interval against theory (a common shift of both levels cancels): b = 142 +- 31 (exp) +- 23 (theory, Y20) kHz
+   (c) both together: b = x(DO97 & HU18) - x(LU16 as published), with the interval's theory uncertainty on HU18:
+       interval uncertainty Y20's 0.023: b = 128 +- 37 kHz;  this review's 174 +- 18 is +1.1 sigma away
+       interval uncertainty RV3's 0.011: b = 136 +- 32 kHz;  this review's 174 +- 18 is +1.0 sigma away
+       against (a) alone: +1.7 sigma;  against (b) alone: +0.8 sigma
+   After the correction the theory-free closure (a) reads -0.111 (0.065): -1.7 sigma (it was +1.0).
+
+4. How large must b be for each statement (b treated as exact; kHz)
+   the three measurements agree on one x at the 5% level (chi^2 < 5.99): b between 77 and 200
+   the interval agrees with theory within 2 sigma (Y20's 0.023): b between 65 and 219
+   LU16 by itself is 2 sigma or more from published theory (x = 0): b above 121
+
+5. In words
+   With b = 174 +- 18 kHz the interval conflict goes from +3.7 to -0.8 sigma, the three measurements
+   agree on one shift (chi^2 22.3 -> 2.9 for 2 dof), and that shift is x = +0.096 (0.012):
+   +3.6 sigma from published theory, -0.2 from +0.100, -0.8 from +0.118 (theory's 0.023 and the anchor's 0.006 included).
+   Before the correction LU16 was the one measurement against the lead; after it, LU16 is on the lead's side.

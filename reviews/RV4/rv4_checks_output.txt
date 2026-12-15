@@ -1,0 +1,59 @@
+RV4 item 3: checks against exact limits and published results
+====================================================================================================
+A1. Branching of 3 3D1 (LS coupling, electric dipole), exact
+    3 3D1 -> 2 3P0 : 5/9,   -> 2 3P1 : 5/12,   -> 2 3P2 : 1/36;   sum = 1
+    for comparison 3 3D2 -> 2 3P0,1,2 : 0, 3/4, 1/4;   3 3D3 -> 2 3P0,1,2 : 0, 0, 1
+    (an atom moved by a collision from 3 3D1 to 3 3D2 or 3 3D3 cannot return to 2 3P0; 3 3D1 -> 2 3S1 is not
+    an electric dipole transition: 2 3S1 is reached only through 2 3P_J, at 1083 nm)
+
+A2. Direction of the photon that returns the atom to 2 3P0 (M = 0 -> J = 0, dipole along the polarization,
+    seen along the beam axis, which is perpendicular to it): p(u) = (3/8)(1 + u^2)
+    integral = 1, <u^2> = 2/5;  three-point rule (1/5, 3/5, 1/5) at u = -1, 0, +1: <u^2> = 2/5
+
+A3. Limits of the centre of gravity b = delta (Gb - Ga)/(Ga + Gb - beta gb)  [formula: rv4_perturbative.py]
+    no recoil (delta = 0):                           b = 0
+    lower-level hole alone (Gb -> infinity, beta=0): b = delta
+    symmetric doublet (Ga = Gb, beta = 0):           b = 0
+    the line shape at delta = 0 is even in D, and S(-D, -delta) = S(D, delta): every odd moment is odd in delta
+
+A4. Kol'chenko, Rautian and Sokolovskii (1969), eq. (4.8) [read from the paper]: saturation term
+    (tau_m/tau) G^2/(G^2 + (Om + delta)^2) + (tau_n/tau) G^2/(G^2 + (Om - delta)^2), m = upper, n = lower level,
+    tau_l = 1/Gamma_l.  Centre of gravity: delta (tau_n - tau_m)/(tau_n + tau_m)
+    this work at beta = 0 minus KRS: 0
+    helium numbers (98 ns, 14.13 ns), no return of atoms: b = +0.7479 delta
+
+A5. Borde (1976) [read from the paper], probe absorption to all orders in the saturating wave; with his
+    labels a = upper, b = lower.  At lowest order his bracket reduces to 1/gamma_a for the term resonant at
+    omega - omega0 = -delta and, by his interchange rule (gamma_a <-> gamma_b, delta -> -delta), 1/gamma_b at +delta:
+    the same two Lorentzians as A4.  His terms in 3 delta carry a factor (Omega+)^2: they are of higher order in the
+    light intensity, so they are absent from the fourth-order result and present in the numerical solver.
+    bracket at zero saturating intensity: 1/gamma_a (term at -delta), 1/gamma_b (term at +delta)
+    first derivative of the bracket in the Rabi frequency at zero: 0;  second: non-zero, contains 3 delta  (checked)
+
+A6. Light-pressure shift of a closed transition (Zelevinsky and Gabrielse, arXiv:physics/0401074v1, eqs. (1)-(3))
+    Their model: every atom leaves the beam after a time tau; upper level decays at Gamma back to the lower one.
+    In this work's terms: Ga = 1/tau, Gb = Gamma + 1/tau, gb = Gamma, beta = 1, gamma_ab = Gamma/2.
+    centre of gravity: b = Gamma*delta*tau/2      (published: delta_omega = eps_r tau Gamma / 2, with eps_r = delta)
+    line shape to first order in delta, x = 2 D / Gamma, up to a constant factor: (2*delta*tau*x + x**2 + 1)/(2*(x**2 + 1)**2)
+    published eq. (2):                                                           1/(2 (x^2 + 1)) + eps_r tau x/(x^2 + 1)^2
+    difference: 0   => the general formula contains the published light-pressure shift as a special case.
+    (The 'closed transition' line of rv4_perturbative_output.txt, b = delta (Gb - Ga)/Ga, is the same formula with
+    Gb = gb, i.e. no loss from the upper level other than decay; with Ga = 1/tau, Gb = Gamma it is delta (Gamma tau - 1),
+    which differs from the published model only in that the published model also lets upper-level atoms leave.)
+
+A7. LU16's straight line through three equally spaced pressures 100, 150, 200 mTorr
+    least-squares intercept at P = 0: (11*f1 + 2*f2 - 7*f3)/6;  slope: -10*(f1 - f3) per Torr
+
+B1. (numerical) Lorentzian of half-width g1 convolved with a normalized Lorentzian of half-width g2
+    against the Lorentzian of half-width g1 + g2, at D = 0, 7, 25 MHz: largest relative difference 4.1e-11
+
+B2. (numerical) density-matrix solver, helium rates without collisions, weak light: fitted centre against
+    the recoil frequency (the recoil is scaled by kappa; no recoil is the limit kappa -> 0)
+    kappa = 4.0 (delta' =  577.2 kHz): fitted centre  +822.50 kHz = +1.4251 delta',  FWHM 12.781 MHz
+    kappa = 2.0 (delta' =  288.6 kHz): fitted centre  +419.20 kHz = +1.4526 delta',  FWHM 12.865 MHz
+    kappa = 1.0 (delta' =  144.3 kHz): fitted centre  +209.73 kHz = +1.4535 delta',  FWHM 12.880 MHz
+    fourth-order formula: +1.4537 delta';  natural FWHM 12.884 MHz
+    centre / (formula * delta') - 1: -2.0e-02, -7.4e-04, -1.3e-04;  (delta'/gamma_ab)^2 = 8.0e-03, 2.0e-03, 5.0e-04
+    => the displacement is proportional to the recoil frequency, up to a correction that falls at least as
+       fast as (delta'/gamma_ab)^2 (2% when the recoil is scaled by 4, 0.01% for helium's own recoil);
+       it vanishes with the recoil: no recoil gives b = 0.
