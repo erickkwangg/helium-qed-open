@@ -1,0 +1,16 @@
+{
+ "three_lorentzian_identity": true,
+ "grating_contribution_after_velocity_integral": "0",
+ "upper_source_only_rescales": "0",
+ "terms_g1sq_g2sq": 42,
+ "terms_one_sided": 32,
+ "b_over_delta_formula": "(-Gamma_a + Gamma_b)/(Gamma_a + Gamma_b - beta*gamma_b_rad)",
+ "b_over_delta_radiative_beta_5_9": 1.4551936789362112,
+ "b_over_delta_radiative_beta_0": 0.7484388938447815,
+ "limits": {
+  "no_recoil": "0",
+  "hole_alone": "delta",
+  "symmetric": "0",
+  "closed": "delta*(-Gamma_a + Gamma_b)/Gamma_a"
+ }
+}

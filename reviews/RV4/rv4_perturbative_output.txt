@@ -1,0 +1,41 @@
+RV4 item 1: intermodulated fluorescence with photon recoil, fourth-order density matrix (exact algebra)
+========================================================================================================
+Signal S(D): coefficient of g1^2 g2^2 in the velocity-integrated upper-level population; D = omega - omega0;
+L(z) = gamma_ab / (gamma_ab^2 + z^2).  y-integration measure: Doppler shift k v.
+
+1. Full fourth-order result, every coherence kept
+   terms proportional to g1^2 g2^2 before the velocity integral: 42; of these, with all poles in one half plane (integral exactly zero): 32
+   candidate closed form (three Lorentzians):
+      S3(D) = -(4 pi N_a / Gamma_b) [ L(D - delta)/Gamma_a + L(D + delta)/Gamma_b
+                                      - beta gamma_b_rad/(Gamma_a Gamma_b) (L(D + u delta) + L(D - u delta))/2 ]
+   (the returned atoms appear at D = +u delta when beam 1 pumps and beam 2 probes, and at -u delta for the
+    other order, so their component is centred at 0 for every photon direction u, before any average)
+   full result minus S3, simplified: 0
+   => the full density-matrix result IS the three-Lorentzian form: True
+
+2. Contribution of the second-order momentum coherences rho(a n, a n+-2), rho(b n, b n+-2)
+   (full) - (gratings removed), after the velocity integral, simplified: 0
+   => in the Doppler limit the grating terms integrate to zero exactly, with recoil included;
+      the fourth-order signal is the rate-equation (hole burning) result, as for no recoil.
+
+3. With an unperturbed upper-level population N_b as well (the discharge also fills 3 3D1):
+   full result minus S3 with N_a -> N_a - N_b: 0
+   (zero means the line shape is unchanged; only the size and possibly the sign change)
+
+4. Centre of gravity of S3 (the first moment; it is where a single symmetric profile fitted to an
+   unresolved, slightly asymmetric line ends up to first order in delta/width)
+   b/delta = (-Gamma_a + Gamma_b)/(Gamma_a + Gamma_b - beta*gamma_b_rad)     (exact first moment of S3, for every u)
+   limit, no recoil (delta = 0):                         b = 0
+   limit, lower-level hole alone (Gamma_b -> oo, beta=0): b = delta
+   limit, symmetric doublet (Gamma_a = Gamma_b, beta=0):  b = 0
+   closed transition (beta = 1, no collisions):           b = delta*(-Gamma_a + Gamma_b)/Gamma_a   (grows with Gamma_b/Gamma_a: light pressure)
+
+   radiative rates only (98 ns, 14.1 ns), numeric:
+      beta = 5/9 (2 3P0 - 3 3D1): b/delta = 7551/5189 = 1.4552
+      beta = 0   (no return):     b/delta = 839/1121 = 0.7484
+
+5. Second order, beam 1 alone (per unit g1^2): populations as functions of y = k v
+   upper level:  2*N_a*gamma_ab/(Gamma_b*(-D - delta - I*gamma_ab + y)*(-D - delta + I*gamma_ab + y))
+   upper-level peak at k v = [D + delta]  (the absorbing atoms had k v = D - delta; they gained 2 delta)
+   lower-level hole at k v = [D - delta]
+   returned atoms at k v = [D - 2*delta*u + delta]  (u = photon direction cosine)
