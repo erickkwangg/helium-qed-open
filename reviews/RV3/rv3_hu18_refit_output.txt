@@ -1,0 +1,71 @@
+RV3 item 2: HU18's extrapolations re-fitted from the points of its own figures (kHz; estimates)
+================================================================================================
+Source: arXiv:1710.08659v1, files fig_3.eps (power) and fig_4.eps (pressure).  Resolution of the read-out: 0.243 kHz per drawing unit in Fig. 3, 0.106 in Fig. 4.
+y is f - f0 with f0 = 594 414 291 780 kHz, as printed in both figures.
+
+1. Read-out, checked against numbers printed in the paper
+   pressures (mTorr): 28.2, 52.3, 100.2, 142.6, 192.2   [text: 'five different pressures from 28 to 192 mTorr'; caption of its Fig. 2: 142.5 mTorr]
+   powers (W): 7.9 to 16.7, 20 points in series of 4, 3, 5, 4, 4   [text: 'from 8 to 16 W']
+   slopes of the paper's five lines (kHz/W): -17.3, -15.9, -19.2, -18.3, -20.7   [text: 'from 20.6(2.2) kHz/W to 15.9(1.5) kHz/W']
+   zero-power end of each Fig. 3 line minus the Fig. 4 point (kHz): -0.00, -0.02, +0.12, +0.08, +0.14
+   The text says the slope falls from 20.6 to 15.9 kHz/W 'as pressure increases'.  In the figure it is 15.9 at
+   52 mTorr and 20.7 at 192 mTorr: the two numbers are right, their order is not.
+
+2. Extrapolation to zero power at each pressure: weighted straight line through the plotted points
+   p (mTorr)  n  power range   intercept, mine   paper's line / bar   my u over the bar   slope, mine (kHz/W)   chi2/dof
+       28.2  4   9.5-16.7 W     +42.4 (15.0)       +42.3 /  8.8        1.71             -17.3 (1.2)        0.05/2
+       52.3  3  10.6-14.4 W     +57.5 (19.7)       +57.4 / 11.7        1.68             -15.9 (1.5)        0.03/1
+      100.2  5   7.9-16.4 W    +105.0 (19.0)      +105.0 / 12.6        1.51             -19.2 (1.4)        3.94/3
+      142.6  4   9.5-16.1 W    +151.8 (21.8)      +152.4 / 12.5        1.74             -18.3 (1.5)        1.32/2
+      192.2  4   8.8-16.5 W    +188.6 (27.3)      +188.4 / 15.7        1.73             -20.7 (2.2)        0.08/2
+   My lines are the paper's lines: intercepts agree to 0.6 kHz, slopes to 0.04 kHz/W.  My slope uncertainties
+   at 52 and 192 mTorr, 1.5 and 2.2, are the two the paper prints (1.5 and 2.2).  So the paper fitted as I do:
+   weights from the plotted bars, parameter errors not rescaled.
+   The same fits give the intercepts an uncertainty of 15 to 27 kHz.  The bars the paper carries into Fig. 4
+   are 8.8 to 15.7 kHz: smaller by a factor 1.51 to 1.74.  I could not find what they are.
+   (The extrapolation runs from 8-17 W down to 0, about twice the span of the data, so an intercept is
+   much less certain than a point.)
+   Sum of chi2: 5.41 for 10 degrees of freedom.  The points lie closer to the lines than their bars say.
+
+3. Extrapolation to zero pressure: weighted straight line
+   (a) the paper's five points with the paper's bars:   f - f0 =  +14.1 ( 9.2),  slope 0.927 (0.092) kHz/mTorr,  chi2 = 0.58/3
+       the line drawn in Fig. 4: +14.1, slope 0.927;  the paper prints the slope as 927(92) kHz/Torr
+   (b) my intercepts with their propagated uncertainties: f - f0 =  +14.0 (15.7),  slope 0.926 (0.158) kHz/mTorr,  chi2 = 0.18/3
+   Fit (a) is the paper's fit: slope and slope uncertainty are the printed 927(92).  Its intercept uncertainty is
+   9.2 kHz.  The paper prints 12.8 kHz as its statistical uncertainty; I could not reproduce that number.
+   With the intercept uncertainties that the plotted bars imply, fit (b), it is 15.7 kHz.
+
+4. All 20 points in one fit (P = power in W, p = pressure in mTorr); F is f - f0 at P = 0 and p = 0
+   C  F + a p + b_k P            a light-shift slope per pressure (the paper's procedure):
+        F =   +14.0 ( 15.7),  a = 0.926 (0.158) kHz/mTorr,  chi2 =  5.59/13
+   C1 model C + c P^2            one curvature in power:
+        F =   +79.6 ( 54.0),  a = 0.912 (0.158) kHz/mTorr,  chi2 =  3.98/12   c = +0.42 (0.33) kHz/W^2
+   C2 model C + d p^2            one curvature in pressure:
+        F =   +14.6 ( 27.6),  a = 0.910 (0.692) kHz/mTorr,  chi2 =  5.59/12   d = +0.08 (3.35) Hz/mTorr^2
+   A  F + a p + b P              one light-shift slope for all pressures:
+        F =   +25.0 (  8.4),  a = 0.677 (0.027) kHz/mTorr,  chi2 = 69.00/17
+   B  F + a p + (b0 + b1 p) P    slope linear in pressure:
+        F =   +12.9 ( 15.2),  a = 0.817 (0.150) kHz/mTorr,  chi2 = 68.10/16
+   Model C fits well, better than the bars require: chi2/dof = 0.43.  Rescaled to the observed scatter,
+   its uncertainty would be 0.66 x 15.7 = 10.3 kHz.  So the statistical uncertainty of F is between 10 and 16 kHz.
+   Models A and B are rejected by the data (chi2 of 68-69): the light-shift slope differs from one pressure to the
+   next by more than a smooth law allows.  A light shift per watt should not depend on pressure at all; a slope
+   that changes from series to series is what a drifting power calibration would do, and it does not move the
+   intercepts.  Fitting a slope per series, as the paper does, is the right choice.
+   Curvature in power (C1): c = +0.42 (0.33) kHz/W^2, 1.3 sigma from zero; F moves by +66 kHz and its
+   uncertainty grows to 54 kHz.  Curvature in pressure (C2): 0.0 sigma from zero; F moves by +1 kHz,
+   uncertainty 28 kHz.  The data neither show a curvature nor exclude one of the size that would matter:
+   they start at 8 W and at 28 mTorr.  Linearity rests on physics, not on these data: a light shift of 0.3 MHz on a
+   line 11 MHz wide, and binary collisions below 0.2 Torr.  Both are good grounds.
+
+5. Comparison with the printed result
+   printed: 594 414 291 803(13) kHz, which includes +7.2 kHz for the second-order Doppler effect;
+   before that correction, f - f0 = +15.8.
+   my refit of the paper's last step (3a):         +14.1 ( 9.2)   minus printed:  -1.7
+   my two-step refit, errors propagated (3b):      +14.0 (15.7)   minus printed:  -1.8
+   one fit of all 20 points (4C):                  +14.0 (15.7)   minus printed:  -1.8
+   The central value is reproduced to 1.8 kHz.  (3b) and (4C) are the same fit done two ways.
+   The printed 13 kHz lies inside the range 10-16 kHz found here.  HU18's number and its error bar stand,
+   as far as the two extrapolations go.
+   The 3D conflict would need HU18 to be 96 kHz too low: 7.3 printed sigma, 6.1 sigma with 15.7 kHz.
+   The one curvature that the data hint at (C1, 1.3 sigma) would move HU18 up by 66 kHz: the way the conflict asks.
