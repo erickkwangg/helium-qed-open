@@ -849,7 +849,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 ## 2026-12-15 04:00 UTC — N5 How Rydberg-helium theory treats retardation
 - Did: a literature task, as lead. I asked how the older theory of high-n helium handles the delayed (retarded) force between the two electrons without expanding in α, and what it says about the 3D levels.
   - Read Babb's 2010 review (arXiv:1007.1440v1) and other open papers (Sucher 1996, the modern nD and α⁷ papers, Drake's 2025 Rydberg papers).
-  - Fetched abstracts of 17 originals by script (`n5_fetch_records.py`). The 1978–1989 originals themselves are paywalled and were not read.
+  - Fetched abstracts of 21 originals by script (`n5_fetch_records.py`). The 1978–1989 originals themselves are paywalled and were not read.
   - Checked the printed formula exactly in SymPy (`n5_check_printed_kernel.py`; 2 new tests).
   - Notes: `helium/approaches/N5_retardation_literature.md`. Exploratory (D-007).
 - Found:
@@ -857,10 +857,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Half-integer powers.** No source I could read states one. The printed short-distance expansions use whole powers of 1/r. The √s term that N3 and RV2 found follows from the printed formula, but nobody seems to have written it down. My view (*judgment*): it points to a scale that standard NRQED does not have, so N1 should test whether it survives when the outer electron is allowed to recoil.
   - **3D states.** I found no published number for the retardation energy beyond α⁶ of a 3D level. Babb–Spruch 1988 is the likely place, but I could not read it. Measurements tested this potential only on high-L n = 10 states, much farther out than 3D:
     - confirmed to 10% in 1990;
-    - a 1995 measurement said "either the expected long-range Casimir effect is not present, or … new long-range physics". I found no resolution.
+    - a 1995 measurement said "either the expected long-range Casimir effect is not present, or … new long-range physics";
+    - a 1999 measurement confirmed retardation to about 1%, but found 1 kHz "systematic discrepancies" it could not explain. I found nothing later.
   - **Checks.** The printed formula reproduces the Kelsey–Spruch far-zone coefficient 11/(4π) exactly. Its moments agree with RV2's.
   - **A misprint in Babb's review:** its β(k) line has the wrong sign of E_k² and does not reproduce its own F(k). RV2 did not use that line, so no number changes.
-  - **For the 3³D₁ tension (*judgment*):** the literature supports RV2's −0.12 MHz prediction over RV1's −0.10, so there is no escape on the theory side. But I found no test of the formula at 3D distances, and its most precise n = 10 test is unresolved. The 3D test stays open, as RV2 said.
+  - **For the 3³D₁ tension (*judgment*):** the literature supports RV2's −0.12 MHz prediction over RV1's −0.10, so there is no escape on the theory side. But no experiment has tested the formula at 3D distances, and the n = 10 experiments never isolated the part that matters. The 3D test stays open, as RV2 said.
+  - **RV2 ran in parallel and pushed during this run.**
+    - Its new section 2.9 and claim P-052 show that its coding of the formula reproduces eight published n = 10 values, including the part from 3D distances.
+    - I added section 8 to my note and softened "untested" to "untested by experiment".
+    - RV2's work also gave me the Au–Mesa paper and the 1999 result. I renumbered my claim from P-052 to P-053.
   - Nothing in the papers asked me to act outside the rules.
 - Tests: the full suite ran in four parallel groups (13–16 min each), with a different split of files than earlier runs:
   - 478 passed, 6 skipped, 9 failed;
@@ -869,5 +874,5 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Run alone, those three files pass: 17 passed.
   - So the failures depend on test order, not on this task's change. The N2 helper modules set the global `mpmath` precision when they are imported, and in my grouping another module imported later set it lower before those tests ran (`tests/test_h2_run4.py` and `tests/test_h4_ee.py` also set it). This was already there; I did not fix it because it is outside N5. A future task could make those tests set `mp.dps` inside each test.
   - `tests/test_agent_tools.py` and `tests/test_smoke.py` were run again after the edits to TASKS.md, CLAIMS.md and this journal.
-- Next: N1 (preflight picks it next). R3 and N2b also remain, so the setup phase is not complete. Proposed library work (no task added): read the 1984–1989 originals and the 1997 long paper on the n = 10 F–G interval. Claim P-052 (derived, exploratory).
+- Next: N1 (preflight picks it next). R3 and N2b also remain, so the setup phase is not complete. Proposed library work (no task added): read the 1984–1990 originals and the 1997 and 1999 n = 10 papers. Claim P-053 (derived, exploratory; RV2 took P-052 in parallel).
 - Status: done

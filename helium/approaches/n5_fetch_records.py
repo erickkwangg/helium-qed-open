@@ -31,6 +31,11 @@ DOIS = {
     "SRH95": "10.1103/PhysRevLett.75.3249",     # Storey, Rothery, Hessels 1995
     "EWD09": "10.1103/PhysRevA.80.064501",      # El-Wazni & Drake 2009 (guess; checked by title)
     "PAC05": "10.1103/PhysRevA.71.012503",      # Pachucki 2005, higher-order effective Hamiltonian
+    # added after RV2 REPORT section 2.9 (pushed in parallel) named them:
+    "AM90": "10.1103/PhysRevA.41.2848",         # Au & Mesa 1990, Delta V''_ret
+    "SRH97": "10.1103/PhysRevA.55.967",         # Storry, Rothery, Hessels 1997, long paper
+    "SL99": "10.1103/PhysRevA.60.4379",         # Stevens & Lundeen 1999
+    "DR89": "10.1088/0953-4075/22/23/001",      # Drake 1989, J. Phys. B 22, L651
 }
 
 

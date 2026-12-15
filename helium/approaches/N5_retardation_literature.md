@@ -3,7 +3,7 @@
 Task N5 in [../TASKS.md](../TASKS.md) (`waived`, `planning`). **Exploratory** (DEVIATIONS.md D-007). Written 2026-12-15 by the lead agent (claude-opus-5-5, GitHub Actions). This is a literature task. The only computation is one SymPy script that checks printed formulas against each other. No helium energy is computed here. Every number quoted from RV2 is RV2's estimate, labelled as such in [../../CLAIMS.md](../../CLAIMS.md) (P-049, P-050). Sentences marked *judgment* are opinions with reasons.
 
 Files:
-- `n5_fetch_records.py` → `n5_fetch_records_output.json`: OpenAlex records (title, authors, volume, page, abstract) for 18 DOIs. 17 were found; the Phys. Rep. DOI of Feinberg, Sucher and Au 1989 returned 404. Statements below that rest on an abstract cite this file.
+- `n5_fetch_records.py` → `n5_fetch_records_output.json`: OpenAlex records (title, authors, volume, page, abstract) for 22 DOIs. The Phys. Rep. DOI of Feinberg, Sucher and Au 1989 returned 404. Statements below that rest on an abstract cite this file. After the rebase onto RV2's parallel work, four DOIs named in RV2 REPORT section 2.9 were added (AM90, SRH97, SL99, DR89); 21 of 22 were found.
 - `n5_check_printed_kernel.py` → `n5_check_printed_kernel_output.txt`: exact (SymPy) checks of the printed kernel (section 4). Written without reading RV2's scripts.
 
 ## 0. Answers
@@ -24,12 +24,16 @@ Files:
    - The tables of Babb and Spruch 1988 are the most likely place for one; not seen.
    - The only 3D number from the literature potential is RV2's: −0.866 α⁷m = −0.118 MHz for a hydrogenic 3d electron, an estimate under a frozen core.
    - The literature's validity claim ("r greater than several a₀") covers the 3d region (RV2: 93% of its value comes from ρ = 3–15 a.u.).
-   - The experimental tests I found are on high-L Rydberg states, mainly n = 10, L ≥ 4, at larger distance (s ≈ 4 instead of 0.1–0.4). Their outcome was mixed: confirmed to 10% in 1990; a 1995 measurement said "either the expected long-range Casimir effect is not present, or the presence of new long-range physics". I did not find how that was resolved.
+   - The experimental tests I found are on high-L Rydberg states, mainly n = 10, L ≥ 4, at larger distance (s ≈ 4 instead of 0.1–0.4). Their outcome was mixed:
+     - confirmed to 10% in 1990, and to about 1% in 1999;
+     - a 1995 measurement said "either the expected long-range Casimir effect is not present, or the presence of new long-range physics";
+     - the 1999 paper found "systematic discrepancies" at the 1 kHz level "which cannot be accounted for by suggested additional retardation corrections".
+     I found no later resolution (section 2.3).
 4. **What this implies for RV1's 3³D₁ tension** (*judgment*, section 5):
    - The literature backs RV2's correction of RV1. The relevant function is the complete potential, which predicts a slightly *larger* 3D shift than RV1's model, so the tension does not go away on the theory side.
    - The literature adds two caveats:
      - I found no experimental test of the potential at 3D distances;
-     - the most precise n = 10 test I found (1995) is itself unresolved in the sources I could read.
+     - the n = 10 experiments confirmed the leading retardation terms, but they ended with unexplained discrepancies of about 1 kHz. That is the size of the part beyond those terms, so they never isolated it (section 2.3; RV2 REPORT section 2.9 reads the record the same way).
    - Neither caveat is evidence against the potential. Both mean the 3D comparison rests on a formula untested at those distances, as well as on contested data.
 
 ## 1. What I read
@@ -51,7 +55,7 @@ Files:
 
 Full hashes are in section 7.
 
-**Not read (paywalled, no open copy found):** Kelsey and Spruch 1978 (doi:10.1103/PhysRevA.18.15, 18.1055); Au, Feinberg and Sucher 1984 (doi:10.1103/PhysRevLett.53.1145); Au 1985, 1986, 1988, 1989; Babb and Spruch 1987, 1988, 1989; Feinberg, Sucher and Au, Phys. Rep. 180, 83 (1989); Drake's chapters (Long-Range Casimir Forces, Plenum 1993, pp. 107–217; Adv. At. Mol. Opt. Phys. 31, 1 (1993)); Drake and Yan 1992 (doi:10.1103/PhysRevA.46.2378): the open copy on core.ac.uk returned a bot-check page; Storey, Rothery and Hessels 1995 and its long paper (doi:10.1103/PhysRevA.55.967); Au and Mesa (cited by Drake and Yan for "ΔV″_ret"; I could not identify the paper).
+**Not read (paywalled, no open copy found):** Kelsey and Spruch 1978 (doi:10.1103/PhysRevA.18.15, 18.1055); Au, Feinberg and Sucher 1984 (doi:10.1103/PhysRevLett.53.1145); Au 1985, 1986, 1988, 1989; Babb and Spruch 1987, 1988, 1989; Feinberg, Sucher and Au, Phys. Rep. 180, 83 (1989); Drake's chapters (Long-Range Casimir Forces, Plenum 1993, pp. 107–217; Adv. At. Mol. Opt. Phys. 31, 1 (1993)); Drake and Yan 1992 (doi:10.1103/PhysRevA.46.2378): the open copy on core.ac.uk returned a bot-check page; Storry, Rothery and Hessels 1995 and its long paper (doi:10.1103/PhysRevA.55.967); Au and Mesa 1990 (doi:10.1103/PhysRevA.41.2848, identified from RV2 REPORT section 2.9 after the rebase; its abstract is in the records file). RV2, running in parallel, read Drake 1989 (doi:10.1088/0953-4075/22/23/001) and Drake and Yan 1992 from page images in the University of Windsor repository (REPORT section 2.9). I did not read them.
 
 So **every equation number below is in BAB10 (arXiv:1007.1440v1)**, and only abstracts are used for the originals. RV2's task text asked N5 for the equation numbers inside the 1984 and 1987 originals. That part is **not done**: it needs library access.
 
@@ -85,7 +89,11 @@ Nothing in the sources asked me to act outside the rules.
   - the "long-range interaction" picture (LRI): the polarization-potential expansion plus the retarded potential.
 - **HDAL90** (abstract, n = 10, L = 4–7, sixteen intervals below 1 kHz): the data "confirm the predicted contributions from 'retardation' forces due to two-photon exchange to better than 10%".
 - **DY92** (abstract): SAT and LRI "come into agreement, thereby resolving what appeared to be a discrepancy". An excerpt shown by a search engine (not the paper): if the "small residual Casimir-Polder modifications, denoted by Au and Mesa as ΔV″_ret, are added to SAT", SAT should agree with LRI at high L.
-- **SRH95** (abstract): the n = 10 ⁺F₃–⁺G₄ interval (the authors' labels for singlet–triplet-mixed levels) to 200 ppb, 2017.3258(4) MHz. Against "recent high-precision variational calculations", "the comparison indicates either that the expected long-range Casimir effect is not present, or the presence of new long-range physics". I found no later source that settles this. Lundeen's review (Adv. At. Mol. Opt. Phys. 52, 161 (2005)) and Stevens and Lundeen, Comments Mod. Phys. 1, 207 (2000) are the places to look; not read.
+- **SRH95** (abstract): the n = 10 ⁺F₃–⁺G₄ interval (the authors' labels for singlet–triplet-mixed levels) to 200 ppb, 2017.3258(4) MHz. Against "recent high-precision variational calculations", "the comparison indicates either that the expected long-range Casimir effect is not present, or the presence of new long-range physics". The long paper (SRH97, doi:10.1103/PhysRevA.55.967, abstract) measured 2017.3254(4) MHz and reports "a disagreement between theory and experiment".
+- **SL99** (Stevens and Lundeen, doi:10.1103/PhysRevA.60.4379, abstract; 7G–H, 7H–I, 9G–H, 9H–I, 10G–H): agreement "up to the level of about 1 kHz", which "confirms the importance of retardation to the intervals with about 1% precision". But "at the 1 kHz level, however, systematic discrepancies are seen which cannot be accounted for by suggested additional retardation corrections".
+- **DR89** (Drake, J. Phys. B 22, L651, abstract): 10D–10H eigenvalues compared with the 10G–H and 10F–G measurements, "interpreted in terms of predicted long-range retardation corrections"; "small residual discrepancies persist".
+- **AM90** (Au and Mesa, doi:10.1103/PhysRevA.41.2848, an addendum to AU89; abstract): numerical values of the correction potential "beyond the Coulomb-Breit and the Araki-Sucher interaction potentials". This is the ΔV″_ret that Drake and Yan 1992 add to standard theory.
+- I found no source after 1999 that settles the discrepancies. Lundeen's review (Adv. At. Mol. Opt. Phys. 52, 161 (2005)) is the place to look; not read.
 - **HES92** and BAB10 (section "An electron and an ion"):
   - Au 1985's dispersion theory gives the next relativistic term as (9/16)α²r⁻⁶. Hessels 1992's perturbation theory and Drake 1992 disagree with it.
   - BAB10 calls this "an unresolved discrepancy between the dispersion theoretic result and perturbation theoretic results at O(α² r⁻⁶) for small r" (as of 2010). It is a term of order mα⁴, beyond the dipole potential.
@@ -154,7 +162,7 @@ Nothing in the sources asked me to act outside the rules.
    - SRH95 reported that its F–G interval favoured "no Casimir effect, or new long-range physics".
    - If that had stood, it would be the one piece of published evidence on the side of the triplet route (Luo 2016), which says the 3D shift is absent.
    - L = 3 (F states) is a low angular momentum for the polarization picture, and a disagreement there could equally come from the nonrelativistic or relativistic theory of the F state.
-   - **I could not find how SRH95 was resolved.** This should be read before the 3D tension is used either way.
+   - The 1999 measurements (SL99) confirmed retardation to about 1% but left 1 kHz "systematic discrepancies" that the suggested extra retardation corrections did not explain. **I found no resolution after 1999.** The n = 10 record therefore neither supports nor refutes the part beyond the leading terms, which is what the lead needs (RV2 REPORT 2.9: 0.18–0.45 kHz at n = 10).
 4. **The open O(α² r⁻⁶) discrepancy** (Au 1985 against Hessels 1992 and Drake 1992; BAB10):
    - It is an mα⁴ term. Y20 takes its mα⁴ from Breit–Pauli with full wave functions, so it does not enter the beyond-α⁶ shift.
    - It does show that the dispersion-theory potential beyond the dipole term was not settled as of 2010. RV2's "dipole approximation ≲ 1% at 3d" is an estimate, not a literature result.
@@ -173,8 +181,8 @@ Nothing in the sources asked me to act outside the rules.
   - AU89 and BS88 are the papers to compare with if someone obtains them.
 - **Library tasks** (proposed; no task entry added; a human or an agent with access would need to do them):
   1. Read AFS84, BS87, BS88 and AU89 for equation numbers, any half-integer term, and any table entry for n = 3, l = 2.
-  2. Read SRH95's long paper (doi:10.1103/PhysRevA.55.967) and Lundeen 2005 for how the 10F–G Casimir question ended.
-  3. Find the Au and Mesa paper cited by Drake and Yan 1992.
+  2. Read SRH97 (doi:10.1103/PhysRevA.55.967), SL99 (doi:10.1103/PhysRevA.60.4379) and Lundeen 2005 for how the n = 10 discrepancies ended.
+  3. Read Au and Mesa 1990 (doi:10.1103/PhysRevA.41.2848) for its ΔV″_ret formulas.
 - **Transcriptions:** none of the formulas here has had a blind second transcription; they are used only for the exact consistency checks in section 4.
 
 ## 7. Source hashes (e-prints and files as served on 2026-12-15)
@@ -194,3 +202,24 @@ c525fdf0a5de4865e0b130b7435c64d0149ae23a746eef42197eb64f4a01ed21  Babb, Bab01.pd
 ```
 
 The versions are those the arXiv API listed as current on 2026-12-15, except physics/0510277, whose version I did not query.
+
+## 8. Reconciliation with RV2 REPORT section 2.9 (pushed in parallel during this run)
+
+RV2's reviewer added section 2.9 and claim P-052 while this task ran. I read them after rebasing, after sections 0–7 above were written.
+
+- **What RV2 adds:**
+  - Drake 1989 and Drake–Yan 1992 print the short-range form (α²/Z²)x⁻⁴ − (7α³/(6π))x⁻³ + O(α⁴/x²): the first two terms of the near-zone expansion, both integer powers.
+  - RV2's coding of eq. `ION-ALL` reproduces eight published n = 10 values (Babb–Spruch 1988 as quoted by Drake 1989; Au–Mesa as tabulated by Drake–Yan 1992, Table XXIII) to the last printed digit.
+  - That includes the part of the n = 10 values that comes from ρ = 3–15 a.u., to about 1 part in 1000.
+- **What changes in this note:**
+  - Section 5, point 2 said the formula is "untested at 3D distances". That stays true *experimentally*.
+  - As a *theory* check, the formula and its numerics now agree with the published evaluations of Babb–Spruch and Au–Mesa in the 3d window.
+  - So the remaining doubt is about physics (does the potential describe helium at 3–15 a.u.?), not about transcription or numerics.
+- **What does not change:**
+  - no source states a half-integer term;
+  - no published beyond-α⁶ number for n = 3 was found;
+  - the misprint in BAB10's β(k);
+  - the √s question for N1;
+  - the judgment that the 3D test stays open.
+- **RV2's framing agrees with section 2.4:** the shift under test is the standard Casimir–Polder correction of the Rydberg literature (ΔV″_ret beyond its α⁶ term), which the published 3D theory (Y20) does not include.
+- **I did not check RV2's eight numbers.** I read neither Drake 1989 nor Drake–Yan 1992.
