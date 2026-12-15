@@ -283,9 +283,36 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
 - Done when: the note answers both questions with citations, and says what the literature implies for RV1's 3³D₁ tension.
 
 ### N1 — The three-body retardation energy without the α expansion `waived`
-- Status: todo
+- Status: in progress (run 1, 2026-12-15, GitHub Actions run 49461202115, claude-opus-5-5; claims P-054, P-055). The kernel, the three limits and a first pass of the 2³S and 2³P averages are done. Not done: the 3D levels and their comparison, a treatment of r₂ < 4 a.u. beyond the long-range form, N1c.
 - Prerequisites: N3
 - Notes: proposed by RV1 (N1), its top-ranked task. Starts only after N3 has checked the model. May span many runs; leave precise notes at the end of each run.
+- Run 1 (lead, **exploratory**, D-007). Code, outputs and notes in `helium/derivation/n1/` (NOTES.md); tests in `tests/test_n1_kernel.py` (4). RV2's proposals (REPORT 4.4) were taken as guidance: the target is the Au–Feinberg–Sucher (AFS) kernel as a function.
+  - **Derivation** (`n1_kernel_derivation.py`, *exact*, 15 s). Coulomb gauge, dipole core, static outer electron to order 1/m. A small engine walks every time ordering of three diagram classes:
+    - T, RV1's mechanism (core p·A twice, outer seagull; 3 orderings);
+    - SS (core seagull, outer seagull; 2 orderings);
+    - CT, the Coulomb–transverse exchange (Coulomb dipole, core p·A, outer p·A; 6 orderings, which sum to −2/(w + K)).
+    - With the TRK sum, T + SS is the length-gauge form: the core seagull removes the constant that gives RV1's model its spurious far-zone 1/R³.
+    - Wick rotation and the photon sums give the transverse propagator, and −4π(ξ/c)²D + G_L = G (the full dipole field) exactly.
+    - **Result:** E(R) = −(1/2π)∫dξ α_A(iξ) ξ⁻² [Tr G² − Tr G_L²], the Casimir–Polder form with the free-charge (Thomson) response 1/ξ². The one-photon e^{−u} terms cancel between T + SS and CT.
+  - **Identity with the literature.** Its Mellin transform in R equals that of the AFS potential as printed in arXiv:1007.1440v1 (eq. `ION-ALL`, RV2's transcription), per oscillator: ratio exactly 1 (`gammasimp`; 40-digit check at five complex points). So the potential RV2 transcribed is now derived from the Hamiltonian in code.
+  - **The three limits pass**, from this formula's own Mellin analysis (*exact*):
+    - α⁶: Z²α⁴/(3R²) (also α⁴: α²/(Z²R⁴); α⁵: −(7/(6π))α³/R³);
+    - α⁷: (88Z⁴/(45πR))[ln(2αR) + γ − 193/165 + ln(Z²k₀/2)], the published three-body term with its low-energy partner;
+    - far zone: +(11/(4π))αα_d/R⁵ (Kelsey–Spruch), and no 1/R³.
+  - **Class split** (*exact*): RV1's mechanism carries 80/88 of the α⁷ logarithm with its own constant (11/10)ln 2 + γ − 17/15, 3/4 of the α⁶ term and none of the α⁴ term; **the missing 8/88 is the Coulomb–transverse exchange**, constant γ − 23/15; SS is a pure −α³/(2πR³) at every R.
+  - **Numbers** (`n1_kernel_numerics.py`, *estimates*, 3 min; imaginary-frequency quadrature with N3's closed-form 1s response):
+    - T(s) beyond α⁶ at RV2's ten values of s, for example −5.949 944 761 (total) and −5.134 805 684 (RV1's mechanism) at s = 0.0823.
+    - Against N3's blind numbers for RV1's model: 2 × 10⁻¹⁵ relative. Against RV2: ≤ 1.1 × 10⁻⁶, growing with s (RV2's quadrature).
+    - CT is 11–23% of the total beyond α⁶, with the same sign at every s. By the identity, RV2's "complete − model" averages are exactly CT: −0.130 α⁷m beyond α⁶ for 3d, −0.221 beyond α⁷ for RV1's 2³S weight.
+  - **First averages, added late in run 1** (`n1_tgrid.py`, `n1_averages.py`, *estimates*; claim P-055; NOTES.md 4b).
+    - T(s) on 41 points (10⁻⁴ to 10); the hydrogenic 3d, 2p and 2s averages reproduce RV2's (3d beyond α⁶: −0.866 02 α⁷m).
+    - With the project's wave functions (`states.py`, Ω = 6, 8, 10), the remainder beyond α⁷ is **−3.6465 α⁷m for 2³S** (u = 5 × 10⁻⁶, numerical only) and **−3.4026 for 2³P** (u = 1.5 × 10⁻⁵).
+    - For 2³S, 60% comes from r₂ < 4 a.u., where the long-range form is not derived; split by r₂ < 2 / 2–4 / > 4 a.u.: −0.405 / −1.793 / −1.449.
+    - Against the anomaly: 2³S −3.505(384), 0.4σ. 2³P lies between −3.25 (RV2) and −3.65 (A1).
+  - **Next run** (NOTES.md section 6):
+    - 3³D₁ and 3¹D₂ with hydrogenic 3d, compared with RV2's three routes and the interval;
+    - a treatment of r₂ < 4 a.u. beyond the long-range form (exchange, penetration, the static approximation), or at least a sized bound;
+    - then N1c.
 - Do: derive, in code, the two-photon exchange between a bound core electron and an outer electron with the exact nonrelativistic response of the core and the exact retardation phase: all time orderings, both couplings of the outer electron (seagull and p·A), and the Coulomb–transverse exchange. Check three limits in code: the α⁶ term; the published α⁷ three-body term with −193/165 (X1); the Kelsey–Spruch far zone 11/(4π). Then evaluate with the project's 2³S, 2³P and 3³D wave functions (operators of the form δ³(r₁)g(r₂) need only ψ(0, r₂)). Compare with the anomaly (2³S and 2³P) and with the 3³D₁ level. Start from RV1's `reviews/RV1/F_overall/thomson_model.py`. Code in `helium/derivation/n1/`, notes in `NOTES.md` there.
 - Done when: the three limits pass in code, the remainder beyond α⁷ is computed with u for 2³S, 2³P and 3³D₁, and it is compared with the anomaly and the 3D measurements; claim at `derived`; a blind checker task N1c is added to this file.
 
