@@ -406,7 +406,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - Proposed follow-ups (owner's decision; no entry added): compute the two 0.03 budget entries (the outer electron's motion at high excitations; relativistic corrections to the core response), which now dominate the model uncertainty; evaluate the three other terms of δH_A with the real wave functions.
 
 ### N6c — Blind check of the overlap-region results for the retardation energy `waived` `checker`
-- Status: in progress (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; run 2, 2026-12-15, GitHub Actions, claude-opus-5-5, not blind: step 2 done and compared, step 3's hydrogenic test and step 4 (class T and the first term of δH_A by distance) done and compared; the two-electron D₃ open)
+- Status: done (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; run 2, 2026-12-15, GitHub Actions, claude-opus-5-5, not blind: step 2 done and compared, step 3's hydrogenic test and step 4 (class T and the first term of δH_A by distance) done and compared; run 3, 2026-12-15, GitHub Actions, claude-opus-5-5, not blind: the two-electron D₃ done and compared, PYP21 Table 4 read by the checker, step 6 answered. All claims stay `derived`: runs 2 and 3 were not blind)
 - Prerequisites: N6
 - Notes: added by N6's lead, as N6's Done-when requires. Run 3 outlined it, but the outline was lost when that run stopped at the Fable usage limit; run 4 wrote it out from the outline in run 3's transcript. Exploratory (D-010). May span several runs; leave precise notes at the end of each. N6's runs 1 to 3 were claude-fable-5-2; run 4 (claude-opus-5-5) added only the sum-rule derivation, which this task does not need to recheck.
   - Blind: do not read `helium/derivation/n6/` (code, outputs, NOTES.md), `tests/test_n6_*.py`, the transcripts of N6's runs in `runs/transcripts/`, N6's entry above beyond this task, or N6's journal entries.
@@ -472,6 +472,22 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - Over the model: 0.697 → 0.9955 (2³S) and −0.195 → 0.9964 (2³P) from R = 1 to 10 a.u.
     - Comparison with P-066(b) and P-065(g): 28 of 28 rows agree.
     - So item (b) is done except for reading PYP21 Table 4 myself. Left: (a), the two-electron D₃.
+- Run 3 (checker, 2026-12-15, GitHub Actions, claude-opus-5-5; exploratory, D-010). Code, outputs and notes in `helium/derivation/n6c/` (NOTES.md section 10); test `tests/test_n6c_lowenergy_D3.py`.
+  - **Not blind.** To read the last journal entries I printed a range that held N6's own journal entries, which the blind rule forbids (they quote N6's leading-order D₃ values to one digit). Independent code, not blind; nothing from this run can make a claim `reproduced`. Numbers were still pushed before each comparison (0feb8ba before P-065 was read).
+  - **Step 3, the two-electron D₃ (done):**
+    - The photon couples at the core's end to the core electron's own dipole r_a. SymPy: [H,[H,x_a]] = ∂V/∂x_a for the two-electron H. So Σf^(a)w³ = (2/3)⟨|∇_aV|²⟩, including the e–e force. The total dipole would cancel that force; it is reported for comparison. The choice is a judgment.
+    - The r-space subtraction gives the hydrogenic (1/3)(5/4 − 2 ln 2) exactly (SymPy), as run 2's two spectra did.
+    - The variational cusp error (≤ 8 × 10⁻⁶) leaves a log divergence; it is removed.
+    - **ΔE = −(2/3)αD₃ = +0.003 387 (2³S) and −0.001 630 (2³P) α⁷m** (estimates, Ω = 10; Ω 8 → 10 changes 2 × 10⁻⁶ and 10⁻⁵; NQ 12 → 16 ≤ 3 × 10⁻⁸ in D₃). With the total dipole: +0.003 416 and −0.001 294.
+  - **PYP21 Table 4 read by the checker** (arXiv:2103.01037v2, hea7lamb_v2.tex): Q1, Q8, Q9, Q10, Q11, Q19, Q20, Q23. 16 of 16 agree with the project's transcription, and 16 of 16 with my computed values.
+  - **Comparison with P-065(b), (d): 10 of 15 rows agree.** That includes the formula and every 2³S value.
+    - Differ: the 2³P core term (+0.6581 against +0.6483), D₃ (+0.3350 against +0.3285), ΔE at the printed digits (−0.001 630 against −0.001 60), and both Ω changes (mine +2 × 10⁻⁶ and +10⁻⁵, the claim's −1.8 × 10⁻⁵ and −8.5 × 10⁻⁵).
+    - Likely cause (a guess about N6's code, tested on numbers): the cusp-error log term was kept. One factor fitted to the 2³P core term predicts the claim's 2³S core term, both Ω changes and the 2³P ΔE.
+    - Effect 3 × 10⁻⁵ α⁷m: none on the result.
+  - **Step 6: nothing found contradicts N6's result (−3.63 ± 0.10, −3.39 ± 0.10 α⁷m) or its budget (P-066(f)).** Not checked: P-059(e)'s −5/24 and κ; the octupole; the other three terms of δH_A; the two sized 0.03 entries; the scaling judgment in P-065(d). Details in NOTES.md section 10e.
+  - **For the owner:**
+    - a fresh blind checker is needed before any N6 claim can be `reproduced`. It should print only the journal entries after N6's.
+    - three items need the lead: the P-058(c) shares, P-059(d)'s 2s value, and P-065(d)'s 2³P cusp term.
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo

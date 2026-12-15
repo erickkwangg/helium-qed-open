@@ -1,6 +1,6 @@
 # N6c — blind check of N6's overlap-region results: notes (checker)
 
-Exploratory (DEVIATIONS.md D-010). Run 1: GitHub Actions, claude-opus-5-5, 2026-12-15: step 1 (with class CT) and its comparison. Run 2 (same day and model): step 2 with its comparison, step 3's hydrogenic test, step 4's transcription and class T; not blind (section 8a). Open: section 9.
+Exploratory (DEVIATIONS.md D-010). Run 1: GitHub Actions, claude-opus-5-5, 2026-12-15: step 1 (with class CT) and its comparison. Run 2 (same day and model): step 2 with its comparison, step 3's hydrogenic test, step 4's transcription and class T; not blind (section 8a). Run 3 (same day and model): the two-electron D₃, PYP21 Table 4 read by the checker, and step 6; not blind (section 10a). Section 9's open items are done in run 3; what was not checked is listed in section 10e.
 
 ## 1. What I read, and what I did not
 
@@ -194,3 +194,79 @@ Tests: `tests/test_n6c_kernel.py`, and from run 2 `tests/test_n6c_quadrupole.py`
    - Read PYP21 Table 4 (arXiv:2103.01037v2) myself for Q9, Q19, Q20 and Q23. So far I compared Q23 only with the values P-065(e) quotes.
 3. Then the "Checked by" cells of P-065 and P-066. Status stays `derived`: run 2 was not blind, and a later run of this task should keep that in mind (a fresh, blind checker would be needed for `reproduced`).
 4. For the owner or the lead: the P-058(c) share mismatch (section 5) and P-059(d)'s hydrogenic 2s value (section 8c).
+
+# run 3
+
+## 10. Run 3 (GitHub Actions, claude-opus-5-5, 2026-12-15)
+
+### 10a. What I read, and a second breach of the blind rule
+
+- At the start I printed JOURNAL.md from N6 run 1's entry onward, to read the last entries as CLAUDE.md requires. That range holds N6's own journal entries (runs 1 and 2 and their addenda), which the blind rule forbids. They quote N6's leading-order low-excitation values for 2³S and 2³P to one digit. So run 3, like run 2, is an independent code path but **not blind**; no claim can become `reproduced` from it. A next checker should print only the entries after N6's (from the owner's entry of 17:15 UTC on).
+- TASKS.md: only the N6c entry (lines 408–475), not N6's.
+- PYP21's LaTeX source (arXiv:2103.01037v2, hea7lamb_v2.tex, Table 4, label `oprsQ1`): transcribed before I opened `helium/targets/reference_values.yaml`.
+- P-065's claim text: only after the D₃ numbers were pushed (0feb8ba). P-066(f): after the comparison.
+- Not opened: `helium/derivation/n6/`, `tests/test_n6_*.py`, N6's transcripts.
+
+### 10b. Step 3, the two-electron D₃ (`n6c_lowenergy_D3.py`): done
+
+- **Which sum rule.** Per excitation the remainder starts with −(2/3)αfw³ α⁷m (section 2). In the true atom the photon exchanged with the outer electron couples, at the core's end, to the dipole r_a of the electron in the core. The intermediate states are the atom's own. So f_n^(a) = (2/3)w_n|⟨n|r_a|0⟩|². SymPy: [H,[H,x_a]] = ∂V/∂x_a for the two-electron H with a generic ψ. Closure (with ⟨∇_aV⟩ = 0 for an eigenstate) then gives Σ_n f^(a)w³ = (2/3)⟨|∇_aV|²⟩, which includes the e–e force. This is "variant A". The total dipole r₁ + r₂ (variant B) cancels the e–e force (SymPy) and is reported for comparison only. The choice of A rests on which operator the photon couples to; it is my judgment, not derived from the diagrams.
+- **Regularization.** D₃ = (4/3)Z²·4π∫[n̄(r) − n̄(0)e^{−2Zr}]r⁻²dr + (2/3)[2⟨r₁₂⁻⁴⟩ − 2Z⟨c₁/(r₁²r₁₂²) + c₂/(r₂²r₁₂²)⟩], with n̄ the density per electron. On the hydrogenic test the same r-space subtraction gives (1/3)(5/4 − 2 ln 2) exactly (SymPy, Frullani split), equal to run 2's sum over the two exact spectra. So subtracting in r and subtracting in w agree.
+- **Cusp.** The variational density has n′(0) = −2Z′n̄(0) with Z′ ≠ Z: relative cusp error +1.3 × 10⁻⁶ and −2 × 10⁻⁸ (2³S, Ω = 8, 10), +8.4 × 10⁻⁶ and +2.1 × 10⁻⁶ (2³P). That leaves a κ/r term, i.e. a log divergence that the exact state does not have. I remove it (subtract κre^{−2Zr}/r²) and report the Ω dependence.
+- **Results** (estimates; Ω = 10; NQ 12 → 16 changes ≤ 3 × 10⁻⁸ in D₃; Ω 8 → 10 in brackets):
+
+| | 2³S | 2³P |
+|---|---|---|
+| 4π∫(n̄ − n̄(0)e^{−2Zr})/r² dr | −0.125 857 | +0.082 256 |
+| ⟨r₁₂⁻⁴⟩ (PYP21 Q10) | 0.026 567 | 0.043 348 |
+| ⟨c₁/(r₁²r₁₂²) + c₂/(r₂²r₁₂²)⟩ | 0.022 662 | 0.060 567 |
+| D₃, variant A | −0.696 250 | +0.334 986 |
+| **ΔE = −(2/3)αD₃ (α⁷m)** | **+0.003 387 (2.3 × 10⁻⁶)** | **−0.001 630 (1.0 × 10⁻⁵)** |
+| nuclear part alone | +0.003 266 | −0.002 134 |
+| variant B (total dipole) | +0.003 416 | −0.001 294 |
+
+- Checks: norm to 10⁻¹⁵; virial ⟨V⟩ = 2E to 10⁻¹⁰; Q1, Q8, Q10, Q11 against PYP21 (section 10c).
+- Caught in my own work, before any comparison: (1) a second-order difference for n′(0) at h = 10⁻³ was off by 3 × 10⁻⁵, as large as the cusp error, and left a stray 1/r term; now third order at h = 2 × 10⁻⁴. (2) The r₁₂-interval width was formed as a difference, (r + r₂) − |r − r₂|, which loses 10⁻¹⁶r₂/r: 10⁻¹⁰ at r = 10⁻⁶. The r⁻² weight turned that into an NQ-dependent 2 × 10⁻⁴ in the 2³S integral. (3) The same kind of loss in the P-state density, through the frame's z component; now the scalar form (1/3)[r₁²F² − 2(r₁·r₂)FG + r₂²G²]. The NQ 12 → 16 check found all three.
+- Not included: the 2³P → 2³S (downward) term (fw³ ~ 10⁻⁵; its retardation function is the resonant one); orders beyond the leading one in wr/c; the scaling to the full effect.
+
+### 10c. PYP21 Table 4 read by the checker (`n6c_pyp21_table4.json`, `n6c_compare_pyp21.py`)
+
+- Rows Q1, Q8, Q9, Q10, Q11, Q19, Q20, Q23, both states. **16 of 16 agree** with the project's transcription (`helium/targets/reference_values.yaml`, string match).
+- **16 of 16 agree with my own values**, within half a unit of the last printed digit plus my Ω 8 → 10 change: Q9, Q19, Q20 from run 2's δH_A pieces; Q23 from run 2's class T; Q8, Q10, Q11 from this run's quadrature; Q1 from H3's exact contact moment. The tightest is Q9 (2³S): 0.038 861 486 against 0.038 861 (4.9 × 10⁻⁷ at a tolerance of 5.0 × 10⁻⁷).
+
+### 10d. Comparison with P-065(b), (d) (`n6c_compare_D3.py`): 10 of 15 rows agree
+
+- **Agree:**
+  - the formula of (b) and ΔE = −(2/3)αD₃ (my variant A);
+  - all 2³S values: n(0) 2.640 710, core term −1.0068, e–e terms −0.0375, D₃ −0.6962, ΔE +0.003 39;
+  - for 2³P: n(0) and the e–e terms (−0.1556); ΔE within the claim's own Ω 8 → 10 change (8.5 × 10⁻⁵).
+- **Differ:**
+  - the 2³P core term (+0.6581 against +0.6483), D₃ (+0.3350 against +0.3285) and ΔE at the printed digits (−0.001 630 against −0.001 60);
+  - the Ω 8 → 10 changes of ΔE: mine +2.3 × 10⁻⁶ and +1.0 × 10⁻⁵, the claim's −1.8 × 10⁻⁵ and −8.5 × 10⁻⁵.
+- **Likely cause** (a guess about N6's code, which I may not read, but tested on numbers): the cusp-error log term kept, not removed. With an effective log factor S fitted to the 2³P core term (S = 9.21, a cutoff near 1.4 × 10⁻⁵ a.u.), the same model predicts:
+  - the 2³S core term: −1.006 76 (claim −1.0068);
+  - both Ω changes: −1.82 × 10⁻⁵ and −8.57 × 10⁻⁵ (claim −1.8 × 10⁻⁵ and −8.5 × 10⁻⁵);
+  - the 2³P ΔE: −0.001 598 (claim −0.001 60).
+  So the claim's Ω dependence is mostly this artifact. With the term removed, my values move by only 2 × 10⁻⁶ and 10⁻⁵ from Ω = 8 to 10.
+- Effect: 3 × 10⁻⁵ α⁷m, against the budget's low-excitation entry of 0.004 and the result's ±0.10. None.
+- Not checked: the region split of the 2³S core term; (c)'s 2s stress-test ratios and the scaling to +0.0012 … +0.0020 and −0.0006 … −0.0010 (judgment); the cross term of the two electrons' currents (+0.000 03, +0.000 34); "two-electron form of class T"; CT's 1/32 with the same operator.
+
+### 10e. Step 6: does anything contradict N6's result or its budget?
+
+- **No.** Over runs 1 to 3 the checker found the following:
+  - every total that enters P-066(f) agrees: −3.6465 and −3.4026 (step 1), the quadrupole +0.0053 and +0.0055 (step 2), the low-excitation leading order +0.0034 and −0.0016 (step 3);
+  - the α⁶ classes T and CT match N1's potential at large distance (step 4).
+- The differences found are all descriptive or below 10⁻⁴ α⁷m:
+  - the shares by excitation energy (P-058(c), P-066(c));
+  - the hydrogenic 2s test value (P-059(d));
+  - two last-digit 2³P items (P-065(e));
+  - the 2³P D₃ and its Ω dependence (this run).
+- Not checked by the checker: P-059(e)'s −5/24 and κ = 1/10; the octupole; the three other terms of δH_A; the two 0.03 budget entries (sized, not computed, by N6 itself); the scaling judgment in P-065(d).
+
+### 10f. Rerun
+
+```
+python3 helium/derivation/n6c/n6c_lowenergy_D3.py /tmp/n6c_cache   # about 6 min
+python3 helium/derivation/n6c/n6c_compare_pyp21.py                 # instant
+python3 helium/derivation/n6c/n6c_compare_D3.py                    # instant
+```
+Test: `tests/test_n6c_lowenergy_D3.py` (5 tests, 2 s).

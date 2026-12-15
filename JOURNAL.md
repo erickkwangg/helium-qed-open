@@ -1211,3 +1211,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: `tests/test_n6c_alpha6_T.py` (now 3 tests) passes. At the end all five N6c test files (21 tests) and `tests/test_smoke.py` and `tests/test_agent_tools.py` were run again: 41 passed.
 - Next: N6c run 3: the two-electron low-excitation correction (step 3), and PYP21 Table 4 read by the checker. Then the claim cells. The setup phase is not complete.
 - Status: in progress
+
+## 2026-12-15 18:55 UTC — N6c Blind check of the overlap-region results for the retardation energy (run 3, done)
+- Did: third and last run of the check of N6 (checker, claude-opus-5-5, max effort; exploratory, D-010). Code and notes in `helium/derivation/n6c/` (NOTES.md section 10).
+  - Step 3: the two-electron low-excitation correction D₃ for 2³S and 2³P, with my own quadrature. Pushed (0feb8ba) before I read the claim.
+  - Read PYP21's Table 4 myself (arXiv:2103.01037v2, LaTeX source) for eight rows.
+  - Compared with claim P-065 by script. Answered step 6. Updated the "Checked by" cells of P-065 and P-066; both stay `derived`.
+- Found (estimates unless marked exact):
+  - **Not blind, again.** To read the last journal entries I printed a range that held N6's own entries, which the task forbids; they quote N6's D₃ values to one digit. So this run is independent code but not blind.
+  - **Which sum rule (exact).** The photon couples to the core electron's own dipole. SymPy confirms the identity behind the sum rule for the two-electron atom. The resulting sum includes the force between the electrons; the total dipole would cancel it. Which dipole applies is my judgment.
+  - **The method checks out (exact).** My way of cancelling the infinities gives the hydrogen test value (1/3)(5/4 − 2 ln 2), as run 2's spectra did.
+  - **D₃:** +0.003 387 α⁷m (2³S) and −0.001 630 (2³P), stable to 10⁻⁵.
+  - **PYP21 Table 4:** all 16 numbers I read match the project's earlier transcription and my own computed values.
+  - **Against P-065: 10 of 15 items agree, including every 2³S number.**
+    - For 2³P, one intermediate term differs by 1.5%, and the final value by 3 × 10⁻⁵ α⁷m (−0.001 630 against −0.001 60).
+    - The likely cause is a small error in the wave functions near the nucleus. It leaves an infinity, which I remove. One fitted number reproduces three other values of the claim. This is a guess about N6's code, which I may not read.
+    - Effect on the result: none.
+  - **Step 6: nothing the checker found contradicts N6's result (2³S −3.63 ± 0.10, 2³P −3.39 ± 0.10 α⁷m) or its budget.** Not checked: a few smaller pieces, the scaling judgment, and the two sized 0.03 entries (NOTES section 10e).
+  - Caught in my own work, all before the comparison, by changing the number of quadrature points:
+    - a too-crude slope of the density at the nucleus;
+    - two subtractions of nearly equal numbers that lost digits close to the nucleus.
+  - Nothing in the paper or the files asked me to act outside the rules.
+- Tests: the fast set (`python -m pytest -m "not slow"`, before my new test file existed): 399 passed, 6 skipped, none failed (8 min). The new file `tests/test_n6c_lowenergy_D3.py` (5 tests, 2 s) passes. CI's last full run (e05debe) passed, so there was nothing to fix first.
+- Next:
+  - For the owner: no N6 claim can be `reproduced` from N6c, because runs 2 and 3 were not blind. A fresh blind checker would be needed. It should print only the journal entries after N6's.
+  - Three items for the lead: the P-058(c) shares, P-059(d)'s 2s value, and P-065(d)'s 2³P cusp term.
+  - `tools/agent_preflight.py` printed "run: false" (a push from outside 80 minutes earlier), so it named no next task. TASKS.md still has N2b, R3, H5, RV4 and RV5 at `todo`.
+- Status: done
