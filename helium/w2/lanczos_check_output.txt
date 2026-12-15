@@ -1,0 +1,17 @@
+Hydrogen 1s, Z = 1: ln k0 by the eigen-decomposition (QR) and by the Lanczos solver (estimates)
+Times are from one run on a shared machine and are not reproducible to better than a factor of 2.
+rungs 12, functions 60, 256 bits: QR 0.4 s, Lanczos 0.1 s
+  ln k0 (QR)      = 2.97868755752279527466975445085
+  ln k0 (Lanczos) = 2.97868755752279527466975412903
+  difference = -3.2e-25, D relative difference = -4.6e-47
+  Lanczos checks: trace 4.3e-70, trace of the square 6.7e-61, trapezoid step halved 1.1e-25
+rungs 20, functions 100, 320 bits: QR 2.0 s, Lanczos 0.3 s
+  ln k0 (QR)      = 2.98409353410427217750218994856
+  ln k0 (Lanczos) = 2.98409353410427217750218994856
+  difference = -1.6e-31, D relative difference = 2.7e-43
+  Lanczos checks: trace 1.2e-89, trace of the square 4.3e-80, trapezoid step halved 5.7e-32
+rungs 34, functions 170, 768 bits: QR 36.1 s, Lanczos 2.9 s
+  ln k0 (QR)      = 2.98412855174904777324765961760
+  ln k0 (Lanczos) = 2.98412855174904777324765961760
+  difference = 4.3e-69, D relative difference = -2.3e-131
+  Lanczos checks: trace -1.3e-223, trace of the square 8.5e-209, trapezoid step halved -3.5e-35

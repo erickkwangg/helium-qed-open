@@ -1286,3 +1286,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: `tests/test_rv4_review.py` (16 tests, 10 s) and `tests/test_rv4_review_slow.py` (8 tests, 7 min) pass in full. The fast set (`python -m pytest -m "not slow"`) on the final code: 425 passed, 6 skipped, none failed (5 min). `tests/test_agent_tools.py` passes after the TASKS.md edit. This run's instructions did not report CI's latest result, so I had nothing to fix first.
 - Next: for the owner: (1) read from LU16 the other ⁴He line frequencies, if any; the model predicts different displacements per line, which the known 2³P intervals would test; (2) decide whether the corrected 3D comparison counts for or against the lead, given HU18's weight and the anchor; (3) an expert read of REPORT sections 1 and 2. Proposed measurements are in REPORT section 6.
 - Status: done
+
+## 2026-12-15 20:07 UTC — R3 W2 lower orders, the competence gate
+- Did: first run of R3 (lead, claude-fable-5-2, max effort). **Preregistered** work; all numbers are estimates. Code and notes are in `helium/w2/` (NOTES.md has the per-term table and the plan).
+  - Wrote the published formulas for mα⁵ and for the radiative part of mα⁶ as SymPy code (`w2_formulas.py`), from the arXiv sources (versions and checksums in NOTES.md section 1).
+  - Computed the pieces that need only our helium 2³S wave function (bases Ω = 8 to 14), and committed them before the comparison script was run.
+  - Built our own Bethe-logarithm code: a sum over the states of a finite basis, with exact matrix elements, checked by two sum rules. Tested it on hydrogen and on a two-electron case whose exact answer is known.
+  - Added a second, much faster way to do the same sum (`lanczos.py`), and checked it against the first.
+  - Wrote the comparison script with the section 2 rule, 10 tests, claims P-071 and P-072 (`derived`), and the blind checker task R3c.
+- Found:
+  - **Two of about ten rows are done, and both agree with P06 Table II:** E_R1 = 3.625 397 494 (u 8 × 10⁻⁸) against 3.625 397, and E_R2 = 0.032 330 747 5 (u 7 × 10⁻¹⁰) against 0.032 331 (units α⁶m). These mainly test the formulas and the He⁺ subtraction: the one input, Q₁, had already been compared with the literature in H3.
+  - **The mα⁵ assembly is right, but our own number is not there yet.** With the *published* helium Bethe logarithm put in, our assembly gives 3999.431 39 MHz against the printed 3999.431. This is a formula check, not the gate comparison. The gate needs our own helium ln k₀, to 6 × 10⁻⁸.
+  - **The Bethe-logarithm method works on the tests.** Hydrogen 1s: 2.984 128 551 7 (u 2 × 10⁻⁸), 4 × 10⁻⁹ below the literature value. Two electrons without repulsion: within 8 × 10⁻⁸ of the exact answer.
+  - **Helium ln k₀ is not converged, and no value is claimed.** Seven trial bases give 4.355 to 4.468; the published value is 4.364 04. The errors are understood: each step of the exponent ladder needs a full set of functions for the second electron, the ladder must be long, and a long ladder needs enough powers per step or it overshoots. A sum rule (D) shows each of these errors.
+  - **The speed problem is mostly solved.** The first solver needed 5 minutes at 470 functions, and the basis that is needed has 1500 or more. The new one gives the same 20 digits in 29 seconds, and did 870 functions in 4 minutes; 1500 should take about 20.
+  - One longer trial with the new solver (870 functions) still overshoots: the sum rule is 4 × 10⁻⁴ too high and ln k₀ comes out at 4.374, the same at two precisions. That basis probably has too few powers per ladder step. Testing this is the first job of the next run.
+  - **The gate cannot be judged yet.** Not started: the rest of mα⁶ (E_Q, the second-order terms E′_A, E_B, E_C, E_D) and the recoil rows.
+  - Decision for the humans to confirm: where a source prints no uncertainty, I took u(ref) as half a unit of its last printed digit (as A3's plan does).
+  - Disclosure: a one-line sanity call had printed E_R1 and E_R2 before the output file was committed. The comparison script itself ran after the commit.
+  - Limits: the hydrogen literature value used as a test target is quoted from memory (Drake and Swainson 1990), not from a file; R3c should re-transcribe it. Our result does not depend on it. P06 eq. (11) has a misprint (the same electron-1 term is printed twice); noted in NOTES.md for when E′_A is done.
+  - Caught in my own work:
+    - a factor of 10 in the MHz conversion constant, found before any output was kept;
+    - my first helium basis gave ln k₀ = 4.996, with the sum rule 2.8% off; the cause was too few functions for the second electron;
+    - my module `formulas.py` had the same name as C0's. Two of my tests passed alone but failed inside the whole fast set. Renamed to `w2_formulas.py` (commit c0afb72). Commit b94a94a, pushed earlier in this run, has the clash, so CI may show those two failures for it;
+    - the TASKS.md note said the helium runs gave "4.355 to 4.366", which left out three of the seven rows. Corrected to 4.355 to 4.468;
+    - my claim numbers clashed with the parallel RV4 run. Mine are now P-071 and P-072.
+  - Nothing in the papers or files asked me to act outside the rules.
+- Tests: `tests/test_w2_r3.py` (10 tests, 11 s) passes. The fast set (`python -m pytest -m "not slow"`) with the new solver in place: 435 passed, 6 skipped, none failed (6 min). After that run I only added checks to my own test file, a docstring and a small script with its output; I re-ran my file and `tests/test_agent_tools.py` (25 passed). CI's last full run (c081b98) passed, so there was nothing to fix first.
+- Next: R3 continues at NOTES.md section 7.
+  - Step 1: helium ln k₀ with the new solver. First find the basis that satisfies the sum rule (more powers per ladder step), then a convergence table, then the ln k₀ and mα⁵ rows. Our numbers are committed before the comparison is run.
+  - Then E_Q, E′_A, E_B, E_C, E_D, the recoil rows and the totals.
+  - R3c (blind checker) waits for R3.
+- Status: in progress

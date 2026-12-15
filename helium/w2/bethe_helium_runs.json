@@ -169,5 +169,120 @@
   "D": "34.110058636049717046",
   "P2": "4.3651903266493969390",
   "n_p": 420
- }
+ },
+ "lanczos_runs": [
+  {
+   "steps": 6,
+   "ratio": 4,
+   "omega_sec": 1,
+   "omega_bulk": 4,
+   "omega_s": 6,
+   "prec": 320,
+   "solver": "lanczos",
+   "n_p": 118,
+   "n_s": 118,
+   "lnk0": "4.4675758529491900018",
+   "N": "149.51205842334534651",
+   "D": "33.466036916787354608",
+   "P2": "4.3636802852935144090",
+   "E0": "-2.175229372581905117940619",
+   "checks": {
+    "trace_rel": -2.0806800043958073e-95,
+    "trace2_rel": -1.9733191111083923e-90,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.574146550327895e-32,
+    "nodes": [
+     623,
+     1219
+    ]
+   },
+   "seconds_spectrum": 0,
+   "note": "repeats the N_P = 118 row of 'runs' (same 20 digits)"
+  },
+  {
+   "steps": 10,
+   "ratio": 3,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "n_p": 470,
+   "n_s": 235,
+   "lnk0": "4.3657960736036516132",
+   "N": "144.89280639258129863",
+   "D": "33.188175523961813536",
+   "P2": "4.3653420802449636633",
+   "E0": "-2.175229378228621536779458",
+   "checks": {
+    "trace_rel": -4.26950602784765e-85,
+    "trace2_rel": -2.280666815100315e-75,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 5.584418917363083e-32,
+    "nodes": [
+     637,
+     1246
+    ]
+   },
+   "seconds_spectrum": 29,
+   "note": "repeats the N_P = 470 row of 'runs' (same 20 digits); the spectrum step took 29 s, against about 290 s"
+  },
+  {
+   "steps": 20,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 320,
+   "solver": "lanczos",
+   "n_p": 870,
+   "n_s": 235,
+   "lnk0": "4.3741562635260384376",
+   "N": "145.21581010264057145",
+   "D": "33.198587648439673101",
+   "P2": "4.3653423661445874015",
+   "E0": "-2.175229378228621536779458",
+   "checks": {
+    "trace_rel": 2.3384031703445117e-75,
+    "trace2_rel": 9.70541060897729e-66,
+    "last_residual_rel": 2.548127742139377e-299,
+    "trapezoid_rel": 5.64482602273051e-32,
+    "nodes": [
+     666,
+     1304
+    ]
+   },
+   "seconds_spectrum": 246,
+   "note": "exploratory longer ladder (ratio 2, four powers per rung); convergence data, NOT a result"
+  },
+  {
+   "steps": 20,
+   "ratio": 2,
+   "omega_sec": 3,
+   "omega_bulk": 4,
+   "omega_s": 8,
+   "prec": 512,
+   "solver": "lanczos",
+   "n_p": 870,
+   "n_s": 235,
+   "lnk0": "4.3741562635260384376",
+   "N": "145.21581010264057145",
+   "D": "33.198587648439673101",
+   "P2": "4.3653423661445874015",
+   "E0": "-2.175229378228621536779458",
+   "checks": {
+    "trace_rel": -3.918241146596621e-133,
+    "trace2_rel": -1.4968414697230703e-122,
+    "last_residual_rel": 0.0,
+    "trapezoid_rel": 7.678492244499872e-36,
+    "nodes": [
+     1021,
+     2014
+    ]
+   },
+   "seconds_spectrum": 343,
+   "note": "exploratory longer ladder (ratio 2, four powers per rung); convergence data, NOT a result"
+  }
+ ],
+ "lanczos_label": "Runs with --solver lanczos (lanczos.py), added at the end of run 1: convergence data, NOT a result. Command: python helium/w2/run_bethe_log.py --case helium --steps S --ratio R --omega-s OS --omega-sec SEC --omega-bulk B --prec P --solver lanczos"
 }

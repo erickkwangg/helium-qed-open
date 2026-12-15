@@ -24,6 +24,7 @@ import flint
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from bethe_log import bethe_sums, spectral_weights  # noqa: E402
+from lanczos import bethe_sums_tridiagonal, lanczos_tridiagonal  # noqa: E402
 
 REFERENCE = {"1s": "2.984128555765498", "2s": "2.811769893120563"}
 
@@ -32,8 +33,13 @@ def _G(n, lam):
     return flint.fmpq(math.factorial(n)) / lam ** (n + 1)
 
 
-def hydrogen_bethe(state, Z, alpha0, ratio, steps, powers, prec=512):
-    """ln k0 (in units of Z^2 Ry) of the 1s or 2s state from the ladder alpha0 * ratio^j, j < steps."""
+def hydrogen_bethe(state, Z, alpha0, ratio, steps, powers, prec=512, solver="qr"):
+    """ln k0 (in units of Z^2 Ry) of the 1s or 2s state from the ladder alpha0 * ratio^j, j < steps.
+
+    solver "qr": eigen-decomposition (bethe_log.py). solver "lanczos": tridiagonal reduction and the
+    integral over k (lanczos.py); 1s only, because it needs every excitation energy positive."""
+    if solver == "lanczos" and state != "1s":
+        raise ValueError("the lanczos solver needs every omega_n > 0; 2s is degenerate with 2p")
     Z = flint.fmpq(Z)
     ratio = flint.fmpq(*ratio) if isinstance(ratio, tuple) else flint.fmpq(ratio)
     alpha0 = flint.fmpq(*alpha0) if isinstance(alpha0, tuple) else flint.fmpq(alpha0)
@@ -63,11 +69,18 @@ def hydrogen_bethe(state, Z, alpha0, ratio, steps, powers, prec=512):
         b = flint.arb_mat([[sum((c * _G(ni + 2 + p, ai + lam) for c, p, lam in dpsi), flint.fmpq(0))]
                            for ni, ai in basis]) * flint.arb(norm2).sqrt()
         K = H - E0 * S
-        omegas, weights, checks = spectral_weights(K, S, b, prec=prec)
-        Nsum, D, P2 = bethe_sums(omegas, weights, prec=prec)
+        if solver == "lanczos":
+            alphas, betas, norm2, checks = lanczos_tridiagonal(K, S, b, prec=prec)
+            Nsum, D, P2, more = bethe_sums_tridiagonal(alphas, betas, norm2, prec=prec)
+            checks.update(more)
+            omega_max = None
+        else:
+            omegas, weights, checks = spectral_weights(K, S, b, prec=prec)
+            Nsum, D, P2 = bethe_sums(omegas, weights, prec=prec)
+            omega_max = max(float(o) for o in omegas)
         lnk0 = Nsum / D - flint.arb(Z * Z).log()
         return {"lnk0": lnk0, "D": D, "D_exact": flint.arb(D_exact), "P2": P2, "n": n,
-                "omega_max": max(float(o) for o in omegas), "checks": checks}
+                "omega_max": omega_max, "checks": checks}
     finally:
         flint.ctx.prec = old
 

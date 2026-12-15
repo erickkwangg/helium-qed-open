@@ -9,6 +9,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 import mpmath
+import pytest
 import sympy as sp
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -68,6 +69,32 @@ def test_hydrogen_ladder_reproduces_the_known_bethe_logarithm():
     assert abs(float(r2["lnk0"]) - float(r["lnk0"])) < 1e-12
 
 
+def test_lanczos_solver_agrees_with_the_eigen_decomposition():
+    """The tridiagonal route (lanczos.py: Lanczos recurrence, then the integral over k of a continued
+    fraction) gives the same sums as the eigen-decomposition: hydrogen 1s, and the smallest committed
+    helium row (convergence data, not a result)."""
+    qr = hb.hydrogen_bethe("1s", 1, (1, 2), (2, 1), 20, 5, prec=256)
+    lz = hb.hydrogen_bethe("1s", 1, (1, 2), (2, 1), 20, 5, prec=256, solver="lanczos")
+    assert abs(float(lz["lnk0"] - qr["lnk0"])) < 1e-18      # the eigen-decomposition is good to about 1e-23 here
+    assert abs(float((lz["D"] - qr["D"]) / qr["D"])) < 1e-18
+    assert abs(float((lz["P2"] - qr["P2"]) / qr["P2"])) < 1e-18
+    assert abs(lz["checks"]["trace_rel"]) < 1e-40 and abs(lz["checks"]["trace2_rel"]) < 1e-40
+    assert abs(lz["checks"]["trapezoid_rel"]) < 1e-20
+    with pytest.raises(ValueError):
+        hb.hydrogen_bethe("2s", 1, (1, 4), (2, 1), 6, 3, prec=128, solver="lanczos")
+    # the committed comparison on longer ladders (lanczos_check.py; 40 s, so not rerun here)
+    out = (W2 / "lanczos_check_output.txt").read_text().splitlines()
+    diffs = [float(line.split("difference = ")[1].split(",")[0]) for line in out if line.startswith("  difference")]
+    assert len(diffs) == 3 and max(abs(x) for x in diffs) < 1e-20 and abs(diffs[2]) < 1e-60
+    row = next(r for r in json.loads((W2 / "bethe_helium_runs.json").read_text())["runs"] if r["n_p"] == 118)
+    p_basis = rb.helium_basis(row["steps"], row["ratio"], row["omega_sec"], row["omega_bulk"])
+    res = rb.bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], row["omega_s"], p_basis,
+                             prec=row["prec"], log=lambda *a: None, solver="lanczos")
+    assert res["n_p"] == 118
+    assert abs(mpmath.mpf(res["lnk0"]) - mpmath.mpf(row["lnk0"])) < mpmath.mpf(10) ** -17
+    assert abs(mpmath.mpf(res["D"]) - mpmath.mpf(row["D"])) < mpmath.mpf(10) ** -16
+
+
 def test_two_electron_test_case_short_ladder():
     """Z = 2 without repulsion, 8-step ladder: closure <P^2> = 5 and the sum rule D -> 36 test the
     exact gradient vector and the normalization; ln k0 is within the ladder's truncation error."""
@@ -124,6 +151,19 @@ def test_own_hydrogen_value_and_helium_convergence_file():
         assert abs(row["checks"]["closure_rel"]) < 1e-30 and abs(row["checks"]["first_moment_rel"]) < 1e-30
         assert abs(row["omega_min"] - 0.042065) < 5e-6          # the 2^3S - 2^3P interval in hartree
     assert len(runs["runs"]) == 7
+    # runs with the Lanczos solver: its own checks, and the same digits where a basis was run both ways
+    assert "NOT a result" in runs["lanczos_label"]
+    both_ways = 0
+    for row in runs["lanczos_runs"]:
+        assert row["solver"] == "lanczos"
+        assert abs(row["checks"]["trace_rel"]) < 1e-40 and abs(row["checks"]["trace2_rel"]) < 1e-40
+        assert abs(row["checks"]["trapezoid_rel"]) < 1e-25
+        for other in runs["runs"]:
+            if all(other[k] == row[k] for k in ("steps", "ratio", "omega_sec", "omega_bulk", "omega_s", "prec")):
+                both_ways += 1
+                assert abs(Decimal(other["lnk0"]) - Decimal(row["lnk0"])) < Decimal("1e-17")
+                assert abs(Decimal(other["D"]) - Decimal(row["D"])) < Decimal("1e-16")
+    assert both_ways == 2
 
 
 def test_committed_text_outputs_regenerate(capsys):

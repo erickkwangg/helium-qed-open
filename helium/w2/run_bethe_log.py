@@ -36,6 +36,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[0] / "wavefunctions"))
 from bethe_log import bethe_sums, gradient_vector, spectral_weights  # noqa: E402
+from lanczos import bethe_sums_tridiagonal, lanczos_tridiagonal  # noqa: E402
 from integrals import to_fmpq  # noqa: E402
 from pstate import build_components_p, pstate_set  # noqa: E402
 from rayleigh import build_components  # noqa: E402
@@ -86,7 +87,10 @@ def solve_s_state(sets, omega, Z, repulsion, shift, prec):
 
 
 def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fraction(-2175, 1000), prec=512,
-                    log=print):
+                    log=print, solver="qr"):
+    """solver "qr": eigen-decomposition (bethe_log.spectral_weights). solver "lanczos": tridiagonal
+    reduction and the integral over k (lanczos.py); needs every omega_n > 0, so not the test case,
+    whose lowest P state is degenerate with the S state."""
     t0 = time.time()
     s_basis, x, s, E0 = solve_s_state(s_sets, omega_s, Z, repulsion, shift, prec)
     log(f"  S state: N = {len(s_basis)}, E0 = {E0.str(22, radius=False)}  ({time.time() - t0:.0f} s)")
@@ -102,14 +106,20 @@ def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fractio
     flint.ctx.prec = prec
     try:
         K = flint.arb_mat(Hp) - E0 * flint.arb_mat(Sp)
-        omegas, weights, checks = spectral_weights(K, flint.arb_mat(Sp), b, prec=prec)
-        weights = [3 * w / s for w in weights]
-        N, D, P2 = bethe_sums(omegas, weights, prec=prec)
+        if solver == "lanczos":
+            alphas, betas, norm2, checks = lanczos_tridiagonal(K, flint.arb_mat(Sp), b, prec=prec)
+            N, D, P2, more = bethe_sums_tridiagonal(alphas, betas, (3 * norm2 / s).mid(), prec=prec)
+            checks.update(more)
+            om = [None]
+        else:
+            omegas, weights, checks = spectral_weights(K, flint.arb_mat(Sp), b, prec=prec)
+            weights = [3 * w / s for w in weights]
+            N, D, P2 = bethe_sums(omegas, weights, prec=prec)
+            om = sorted(float(o) for o in omegas)
         lnk0 = N / D
     finally:
         flint.ctx.prec = old
-    log(f"  spectrum done ({time.time() - t0:.0f} s); checks {checks}")
-    om = sorted(float(o) for o in omegas)
+    log(f"  spectrum done with solver {solver} ({time.time() - t0:.0f} s); checks {checks}")
     return {"lnk0": lnk0.str(20, radius=False), "N": N.str(20, radius=False), "D": D.str(20, radius=False),
             "P2": P2.str(20, radius=False), "E0": E0.str(25, radius=False), "n_s": len(s_basis),
             "n_p": len(p_basis), "omega_min": om[0], "omega_max": om[-1], "checks": checks}
@@ -141,15 +151,18 @@ def main():
     ap.add_argument("--omega-sec", type=int, default=3)
     ap.add_argument("--omega-bulk", type=int, default=4)
     ap.add_argument("--prec", type=int, default=512)
+    ap.add_argument("--solver", choices=["qr", "lanczos"], default="qr")
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.case == "test":
         res = test_case(args.steps, args.prec)
     else:
         p_basis = helium_basis(args.steps, args.ratio, args.omega_sec, args.omega_bulk)
-        res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec)
+        res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec,
+                              solver=args.solver)
         res.update({"steps": args.steps, "ratio": args.ratio, "omega_sec": args.omega_sec,
-                    "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec})
+                    "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec,
+                    "solver": args.solver})
     print(json.dumps(res, indent=1))
     if args.out:
         pathlib.Path(args.out).write_text(json.dumps(res, indent=1) + "\n")
