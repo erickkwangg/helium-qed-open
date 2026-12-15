@@ -66,9 +66,12 @@ def main():
     ap.add_argument("--alpha0", default="1/2")
     ap.add_argument("--prec", type=int, default=320)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--append", action="store_true", help="keep the rows already in the output file")
     args = ap.parse_args()
     a0 = tuple(int(x) for x in args.alpha0.split("/"))
     rows = []
+    if args.append and pathlib.Path(args.out).exists():
+        rows = json.loads(pathlib.Path(args.out).read_text())["rows"]
     for powers in args.powers:
         for steps in args.steps:
             row = ladder_row(steps, powers, alpha0=a0, prec=args.prec)

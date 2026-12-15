@@ -1,0 +1,92 @@
+{
+ "label": "orbit-orbit expectation value of 2^3S (orbit_orbit.py); estimates",
+ "runs": {
+  "10": {
+   "state": "2^3S",
+   "omega": 10,
+   "N": 411,
+   "E": "-2.175229378236740538939860",
+   "seconds_solve": 12.7,
+   "quadrature": {
+    "10": {
+     "orbit_orbit": 0.003256860128441304,
+     "Q24_check": 0.002750139418327419,
+     "norm_quadrature": 0.955230440174945,
+     "npoints": 4091940,
+     "seconds": 89.2
+    },
+    "12": {
+     "orbit_orbit": 0.0032568601330934034,
+     "Q24_check": 0.002750139423527837,
+     "norm_quadrature": 0.9552304401806547,
+     "npoints": 7068312,
+     "seconds": 141.7
+    }
+   }
+  },
+  "12": {
+   "state": "2^3S",
+   "omega": 12,
+   "N": 658,
+   "E": "-2.175229378236790649823721",
+   "seconds_solve": 65.3,
+   "quadrature": {
+    "10": {
+     "orbit_orbit": 0.0032568601184940374,
+     "Q24_check": 0.002750139441596834,
+     "norm_quadrature": 0.6095714741888778,
+     "npoints": 4091940,
+     "seconds": 158.0
+    }
+   }
+  },
+  "14": {
+   "state": "2^3S",
+   "omega": 14,
+   "N": 988,
+   "E": "-2.175229378236791261727724",
+   "seconds_solve": 156.0,
+   "quadrature": {
+    "10": {
+     "orbit_orbit": 0.003256860118380111,
+     "Q24_check": 0.0027501394940902964,
+     "norm_quadrature": 0.005806765300494504,
+     "npoints": 4091940,
+     "seconds": 201.7
+    }
+   }
+  },
+  "16": {
+   "state": "2^3S",
+   "omega": 16,
+   "N": 1413,
+   "E": "-2.175229378236791296714242",
+   "seconds_solve": 628.4,
+   "quadrature": {
+    "10": {
+     "orbit_orbit": 0.003256860120330414,
+     "Q24_check": 0.002750139505049057,
+     "norm_quadrature": 4.3790654169017445e-06,
+     "npoints": 4091940,
+     "seconds": 225.4
+    }
+   }
+  },
+  "18": {
+   "state": "2^3S",
+   "omega": 18,
+   "N": 1945,
+   "E": "-2.175229378236791303320819",
+   "seconds_solve": 855.8,
+   "quadrature": {
+    "10": {
+     "orbit_orbit": 0.0032568602227831546,
+     "Q24_check": 0.002750139514451106,
+     "norm_quadrature": 1.242689010336572e-09,
+     "npoints": 4091940,
+     "seconds": 277.2
+    }
+   }
+  }
+ }
+}
