@@ -1,0 +1,23 @@
+N6 step 1: the far zone of the quadrupole term (exploratory, D-010)
+==============================================================================
+A. Exact (SymPy)
+   b_D(u) = -u**2 + u**4 - 22*u**5/15 + O(u**6)
+   b_Q(u) = -18*u**2 + 3*u**4 + O(u**6)
+   I_D = Int_0^inf b_D/u^2 du = -11/4      I_Q = Int_0^inf b_Q/u^2 du = -273/4
+   dipole far zone:      E_D -> (11/(4*pi)) alpha alpha_d/R^5   [Kelsey-Spruch 11/(4 pi): reproduced]
+   quadrupole far zone:  E_Q -> (91/(16*pi)) alpha alpha_q/R^7 = 1.810387 alpha alpha_q/R^7
+   next terms: dipole (-3/2) S(-3)/R^6   [N1c's -(3/2) S(-3)/R^6: reproduced];  quadrupole (-15/4) S_Q(-3)/R^8
+   for a hydrogenic 1s core (alpha_q = 15/Z^6): E_Q -> (1365/(16*pi)) alpha/(Z^6 R^7) = 27.15581 alpha/(Z^6 R^7)
+   it equals the near-zone term (27/4) alpha^2/(Z^4 R^6) at Z^2 alpha R = 455/(36*pi) = 4.023
+
+B. Numerical check of the limit (estimates, mpmath, 40 digits)
+   dipole     x = 100.0   J/x = -2.7034509491056   (J/x - I) x = 4.65490508944
+   dipole     x = 1000.0  J/x = -2.74529336100349   (J/x - I) x = 4.70663899651
+   dipole     x = 10000.0  J/x = -2.74952881860196   (J/x - I) x = 4.7118139804
+   dipole     expected (J/x - I) x -> -b(inf) pi/2 = 4.71238898038
+   quadrupole x = 100.0   J/x = -66.8561886373579   (J/x - I) x = 139.381136264
+   quadrupole x = 1000.0  J/x = -68.1088274548707   (J/x - I) x = 141.172545129
+   quadrupole x = 10000.0  J/x = -68.2358648243088   (J/x - I) x = 141.351756912
+   quadrupole expected (J/x - I) x -> -b(inf) pi/2 = 141.371669412
+
+all checks passed

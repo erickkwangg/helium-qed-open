@@ -76,7 +76,16 @@ E_Q = (27/4) α²/(Z⁴R⁶) − (45/(8π)) α³/(Z²R⁵) + (3/5) α⁴/R⁴ �
 
 and the remainder starts with **+(13/15) Z⁴α⁶/R²**, an ordinary α⁸ term (then a half power, α⁸·⁵). The first four terms are the quadrupole pieces of the published α⁴ to α⁷ theory, which has the exact operators at those orders. So only the remainder is new. The numerical remainder divided by s⁶ tends to the exact −52π/5 as s → 0: one check of the kernel series, the subtracted coefficients, the sum rules and the quadrature together.
 
-**"Retarded form at large r₂."** The far zone of this term follows from the same formula; it was not worked out as a coefficient and not compared with a source. It does not matter for n = 2: the far zone starts at r₂ ≈ 34 a.u.
+**Retarded form at large r₂** (`n6_quadrupole_farzone.py`; *exact*, SymPy). For x = wR/c → ∞ the formula gives
+
+E_Q → (91/(16π)) α α_q/R⁷ − (15/4) S_Q(−3)/R⁸ + …, with 91/(16π) = 1.810 387,
+
+from ∫₀^∞ b_Q(u)u⁻² du = −273/4. This is the quadrupole partner of the dipole's Kelsey–Spruch term.
+
+- The same code applied to the dipole kernel gives ∫b u⁻² du = −11/4, so (11/(4π)) α α_d/R⁵ (claim P-054(c)), and the next term −(3/2)S(−3)/R⁶ that N1c found. Both are checks of the script.
+- Numerical check (*estimate*): at x = 10⁴ the per-excitation integral agrees with the two exact terms to 1.4 × 10⁻⁴ of the second one, for both kernels.
+- For a hydrogenic 1s core (α_q = 15/Z⁶) the far-zone form equals the near-zone term (27/4)α²/(Z⁴R⁶) at Z²αR = 455/(36π) = 4.0, which is r₂ = 138 a.u. for He⁺. So it does not matter for n = 2.
+- **No source was checked for the coefficient 91/(16π).** It rests on the same formula as the rest of this section. The task asked for "the known … retarded form"; I do not know a published value to compare with.
 
 **Numbers** (*estimates*; Z = 2 core, α⁷m per unit outer density):
 
@@ -169,7 +178,7 @@ Averaged with the outer electron's density when the core electron is at the nucl
    - ρ depends on r₁₂ through x = w r₁₂/c, so the fold is not "strength times a number": it needs matrix elements of functions of r₁₂ between Ψ and the pseudo-states. The series of ρ in x converges for every x (B is an entire function plus ln x times an entire function), and for w below 10 Z² hartree at n = 2 distances x is below about 1. So a modest number of powers r₁₂ⁿ and r₁₂ⁿ ln r₁₂ should do; check the convergence in code.
    - The excitations below 10 Z² hartree carry 0.47 α⁷m of the remainder in the frozen-core form, those below 2 Z² hartree 0.10. The correction is the relative change of that part.
 2. **The α-expansion check of step 2**: identify, in Pachucki 2006's operator list (task S3b) and PYP21's E_exch, the operators that the three classes T, SS and CT give at α⁶ and α⁷ with full couplings, and show the expansion reproduces them with the same wave functions.
-3. **The rest of step 1**: derive the frequency dependence of the dipole operator's retardation correction (section 4 assumed κ = 1/10 at every frequency), and the far-zone coefficient of the quadrupole term with a source to compare. Octupole and penetration (r₁ > r₂) matter only for the core-sized excitations; a partial-wave evaluation with the exact radial Green's function would settle both. Low priority given sections 3 and 4.
+3. **The rest of step 1**: derive the frequency dependence of the dipole operator's retardation correction (section 4 assumed κ = 1/10 at every frequency); re-derive the quadrupole formula class by class from time orderings; find a published value for the quadrupole far zone, 91/(16π), to compare with. Octupole and penetration (r₁ > r₂) matter only for the core-sized excitations; a partial-wave evaluation with the exact radial Green's function would settle both. Low priority given sections 3 and 4.
 4. **Then**: the claim for the final numbers, and the blind checker task **N6c** in TASKS.md (suggested content: rebuild the per-excitation function and the spectral split from N1's formula alone; recompute the quadrupole kernel, its sum rules and its remainder; redo the 2s test).
 
 ## 9. Files
@@ -180,4 +189,5 @@ Averaged with the outer electron's density when the core electron is at the nucl
 | `n6_spectral.py`, `_output.txt`, `.json` | parts A–E: the per-excitation function (exact), the rebuild of N1's function, the half-power coefficient from the tail, the split by excitation energy, the 2s stress test (about 1.5 min) |
 | `n6_quadrupole.py`, `_output.txt`, `.json` | step 1: the E2 kernel (exact), sum rules (exact), the 1s quadrupole response, the α expansion of the E2 term and its remainder, averages |
 | `n6_sizes.py`, `_output.txt` | two sizes quoted in section 6: how far a static outer electron moves the He⁺ 1s level (seconds) |
+| `n6_quadrupole_farzone.py`, `_output.txt`, `.json` | the far zone of the quadrupole term (exact), with the dipole's Kelsey–Spruch term as a check (seconds) |
 | `tests/test_n6_spectral.py`, `tests/test_n6_quadrupole.py` | check the committed numbers and recompute a few |

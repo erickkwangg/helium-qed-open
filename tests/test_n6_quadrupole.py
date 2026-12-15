@@ -73,3 +73,41 @@ def test_committed_numbers():
     # alpha^5 closure check of the order-r1^2 terms
     assert RES["alpha5_check"]["kappa_required"] == "1/10"
     assert sp.Rational(-15, 8) + sp.Rational(-5, 24) + sp.Rational(55, 6) * sp.Rational(1, 10) == sp.Rational(-7, 6)
+
+
+def test_far_zone_of_the_quadrupole_term():
+    """n6_quadrupole_farzone.py: I_D = -11/4 (Kelsey-Spruch), I_Q = -273/4, so E_Q -> (91/(16 pi)) alpha alpha_q/R^7."""
+    import subprocess
+    import sys
+
+    import mpmath as mp
+
+    here = os.path.join(os.path.dirname(__file__), "..", "helium", "derivation", "n6")
+    committed_txt = open(os.path.join(here, "n6_quadrupole_farzone_output.txt")).read()
+    committed_json = open(os.path.join(here, "n6_quadrupole_farzone.json")).read()
+    out = subprocess.run([sys.executable, os.path.join(here, "n6_quadrupole_farzone.py")],
+                         capture_output=True, text=True, timeout=300)
+    assert out.returncode == 0, out.stderr
+    assert "all checks passed" in out.stdout
+    assert out.stdout == committed_txt                      # deterministic: the rerun rewrites identical files
+    assert open(os.path.join(here, "n6_quadrupole_farzone.json")).read() == committed_json
+    res = json.loads(committed_json)
+    assert res["I_D"] == "-11/4" and res["I_Q"] == "-273/4"
+    assert res["far_zone_quadrupole"] == "91/(16*pi)" and res["next_quadrupole"] == "-15/4" and res["next_dipole"] == "-3/2"
+    # independent recomputation of I_Q: direct quadrature, with the series below u = 0.01
+    old = mp.mp.dps
+    try:
+        mp.mp.dps = 30
+
+        def f(t):
+            if t < mp.mpf("0.01"):
+                # b_Q = -18 u^2 + 3 u^4 + c5 u^5 + ...; evaluate with extra digits instead of a long series
+                with mp.workdps(60):
+                    return +((mp.exp(-2 * t) * (t**6 + 6 * t**5 + 27 * t**4 + 84 * t**3 + 162 * t**2 + 180 * t + 90) - 90) / t**2)
+            return (mp.exp(-2 * t) * (t**6 + 6 * t**5 + 27 * t**4 + 84 * t**3 + 162 * t**2 + 180 * t + 90) - 90) / t**2
+
+        val = mp.quad(f, [mp.mpf("1e-12"), 0.01, 1, 5, 20, 60, 200]) + mp.quad(lambda t: -90 / t**2, [200, mp.inf])
+        # the piece below 1e-12 is 18e-12; the e^{-2u} P/u^2 tail beyond 200 is below 1e-160
+        assert abs(val - mp.mpf(-273) / 4) < 1e-10
+    finally:
+        mp.mp.dps = old

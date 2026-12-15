@@ -1045,3 +1045,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Both N6 scripts were run a second time at the end: the outputs are the same as the committed ones, apart from the timing lines.
 - Next: N6 run 2, in this order: (a) the two-electron computation for core excitations below about 10 Z² hartree; (b) the α-expansion key check; (c) the dipole operator's correction at every frequency, and the quadrupole far zone with a source; (d) the final claim and the blind checker task N6c. N2b and R3 also remain. The setup phase is not complete.
 - Status: in progress
+
+## 2026-12-15 07:49 UTC — N6 The retardation energy where the outer electron overlaps the core (run 1, addendum)
+- Did: with time left in the same run, worked out one limit that step 1 asks for and that the entry above lists as missing: the quadrupole term at large distance (`helium/derivation/n6/n6_quadrupole_farzone.py`). Updated NOTES section 4, the N6 task notes and claim P-059.
+- Found (exploratory):
+  - Far from the core the quadrupole term becomes (91/(16π)) α α_q/R⁷, about 1.81 α α_q/R⁷ (exact, SymPy, from the formula of step 1). The next term is −(15/4) S_Q(−3)/R⁸.
+  - The same code, given the dipole kernel, returns the known 11/(4π) α α_d/R⁵ and the next term N1c found. That checks the script, not the quadrupole formula itself.
+  - This limit matters only beyond about 138 a.u. for a He⁺ core, so it changes no n = 2 number.
+  - I know no published value for 91/(16π); none was checked.
+  - Caught in my own work: the numerical check first failed because I had the sign of its expected value wrong. The exact part was unaffected.
+- Tests: the two N6 test files (11 tests, one new) and the ledger and smoke tests pass. The rest of the suite was not run again; it does not use these files.
+- Next: as in the entry above. N6 stays in progress.
+- Status: in progress
