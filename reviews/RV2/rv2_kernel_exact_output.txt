@@ -1,0 +1,46 @@
+RV2 item 2, part 1: the kernel of the complete long-range retardation potential (exact, SymPy)
+================================================================================================
+0a. units: V_IonEl(r) = alpha^5 (Z^4/(pi r)) U(s) hartree, U(s) = s Int dkappa kappa^4 G(kappa) I(s kappa), s = Z^2 alpha r   [checked]
+0b. kappa^4/(eps (eps + kappa)) = kappa^3/eps - kappa^2 + eps kappa - eps^2 kappa/(eps + kappa)   [checked]
+    so kappa^4 G = S(-1) kappa^3 - S(0) kappa^2 + S(1) kappa - (2/3) kappa W1(kappa),  W1 = (3/2) Sum f eps^2/(eps + kappa)
+0c. U(s) = S(-1) M(4)/s^3 - S(0) M(3)/s^2 + S(1) M(2)/s + (4/(3 pi)) Int dkappa W1(kappa) f_c(s kappa),  f_c(x) = -(pi/2) x I(x)   [checked]
+    => everything beyond the three power terms is alpha^5 (4 Z^4/(3 pi^2 r)) T_c(s): RV1's formula with the kernel f replaced by f_c
+0d. sum rules of H(1s): S(-1) = (2/3)<r^2> = 2, S(0) = 1 (Thomas-Reiche-Kuhn), S(1) = (2/3)<p^2> = 2/3   [checked]
+
+I(x) near 0: 2*(86*x**4 - 414*x**2 + 693)/(945*x)
+  x I(x) -> 22/15 as x -> 0, so f_c(0) = -(pi/2) * 22/15 = -11*pi/15;  RV1's f(0) = -2 pi/3; ratio = 11/10 (= 88/80)
+
+Moments M(j) = Int_0^inf x^(j-1) I(x) dx (analytic continuation of the Mellin transform):
+  M(2) = pi/2
+  M(3) = 7/6
+  M(4) = pi/2
+  M(5) = 11/4
+  M(6) = 3*pi/2
+
+What the moments say (hydrogenic 1s core, sums S(-1) = 2/Z^2, S(0) = 1, S(1) = 2 Z^2/3, alpha_d = 9/(2 Z^4)):
+  order alpha^4 m: V = 2 M(4)/(pi) * alpha^2/(Z^2 r^4) = 1 * alpha^2/(Z^2 r^4)      [Babb's eq. KSBT-short prints (alpha^2/Z^2) r^-4]
+  order alpha^5 m: V = -M(3)/pi * alpha^3/r^3 = -7/6/pi * alpha^3/r^3            [the Araki-Sucher tail, -(7/(6 pi)) alpha^3 <1/r12^3>]
+  order alpha^6 m: V = (2/3) M(2)/pi * Z^2 alpha^4/r^2 = 1/3 * Z^2 alpha^4/r^2   [RV1's model: 1/4; ratio 4/3]
+  far zone:        V -> M(5)/pi * alpha alpha_d/r^5 = 11/4/pi * alpha alpha_d/r^5 = (11/(4 pi)) alpha alpha_d/r^5   [Kelsey and Spruch]
+  next far-zone term: -(2/3)(3/2) S(-3) M(6)/pi ... = -3 beta/r^6 with beta = S(-3)/2 (the nonadiabatic term is cancelled); M(6) = 3*pi/2
+
+Laurent expansion at z = 1: M(1 + e) = (22/15)/e + y3,  y3 = -22*log(2)/15 - 22*EulerGamma/15 + 386/225 = -0.14764328445461242715
+alpha^7 term for a distant electron (energy in alpha^7 m, rho in a.u., s = Z^2 alpha rho, k0 = 1s Bethe-log energy in Z^2 Ry):
+  complete: (88 Z^4/(45 pi rho)) [ln s + ln(k0/2) + c],  c = -(15/22) y3 = -193/165 + EulerGamma + log(2) = 0.100665875764508
+  RV1 model: (80 Z^4/(45 pi rho)) [ln s + ln(k0/2) + c_m], c_m = (11/10) ln 2 + gamma - 17/15 = 0.206344230184139
+  Published E_exch three-body term for a frozen core: (88 Z^4/(45 pi rho)) [ln(2 alpha rho) + gamma - 193/165]
+  => the partner implied in E_L (cross terms):       (88 Z^4/(45 pi rho)) [ln(Z^2 k0/4) + c - gamma + 193/165]
+     c - gamma + 193/165 = log(2) = 0.693147180559945
+     (so E_L's implied partner is (88/45)(Z^4/(pi rho)) [ln(Z^2 k0/4) + that]; a target N2/N1 can test.)
+
+In RV1's convention Phi_7(s) = -2 f(0) [ln s + ln(k0/2)] + 2 C_f:  complete kernel f_c(0) = -11 pi/15, C_fc = -(pi/2) y3 = 0.231917528897239
+   RV1's kernel: f(0) = -2 pi/3, C_f = (2 pi/3) c_m = 0.432166345104756
+
+Far-zone series of T_c(s) = Sum_j w_j s^(-j-1) Int x^j f_c(x) dx, with W1(t) = 1 - (3/2) t + 3 t^2 - (27/4) t^3 + ...
+  T_c(s) -> (-pi**2/4)/s^1 + (7*pi/8)/s^2 + (-3*pi**2/4)/s^3 + (297*pi/32)/s^4
+  RV1 model (FINDINGS 3.2): T_ex(s) -> -(3 pi^2/16)/s + (3 pi/8)/s^2 + 0/s^3 - (135 pi/32)/s^4
+  In energy the complete series removes, at large distance, exactly the three terms the alpha expansion keeps
+  (alpha^2/(Z^2 r^4), -7 alpha^3/(6 pi r^3), Z^2 alpha^4/(3 r^2)) and leaves +(11/(4 pi)) alpha alpha_d/r^5.
+  RV1's kernel removes its own alpha^6 term (Z^2 alpha^4/(4 r^2)) and leaves alpha^3/(2 pi r^3) - (5/(4 pi)) alpha alpha_d/r^5.
+
+Series of x I(x) = Sum c_k x^(2k):  22/15, -92/105, 172/945, -568/31185, 428/405405, -1208/30405375, ...

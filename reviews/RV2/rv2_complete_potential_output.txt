@@ -1,0 +1,74 @@
+RV2 item 2, part 2: complete long-range retardation energy beyond alpha^6 vs RV1's model (estimates)
+====================================================================================================
+A. Ingredients
+   Bethe-Salpeter oscillator strengths of H(1s): S(0) = 1.0 (1), S(1) = 0.666666666667 (2/3), S(-2) = 4.5 (9/2), S(-3) = 10.75 (43/4)
+   W1(t): closed form (hypergeometric) against the spectral sum (3/2) Sum f eps^2/(eps + t), 5 values of t: largest relative difference 2.73e-24
+   alpha_d(iu): closed form against the spectral sum, 4 values of u: largest relative difference 1.48e-21
+   kernels at 0: f_c(0) = -2.303834612633 (-11 pi/15 = -2.303834612633); f(0) = -2.094395102393 (-2 pi/3 = -2.094395102393)
+
+B. T(s) = Int W1(t) f(s t) dt for RV1's kernel f (model) and the complete kernel f_c
+   quadrature test against RV1's printed table (FINDINGS 3.3, exact T_ex): s = 0.001: -19.26, 0.01: -11.03,
+   0.05: -6.34, 0.0823: -5.13 (thomson_crosscheck: -5.1348059), 0.15: -3.87, 0.3: -2.66, 1.2: -1.07
+          s     T_model  Phi7_model  rem_model |  T_complete     Phi7_c      rem_c |  T_c (2nd route)      diff
+     0.0010  -19.260449  -18.474365   -0.78608 |  -21.640616  -20.80873   -0.83188 |     -21.64061552  -2.5e-09
+     0.0100  -11.033124   -8.829319   -2.20381 |  -12.536171  -10.19918   -2.33699 |     -12.53617050  -7.8e-09
+     0.0500   -6.337535   -2.087721   -4.24981 |   -7.300722   -2.78342   -4.51730 |      -7.30072169  -1.7e-08
+     0.0823   -5.134806   -0.000245   -5.13456 |   -5.949945   -0.48720   -5.46274 |      -5.94994476  -2.2e-08
+     0.1500   -3.867975    2.514135   -6.38211 |   -4.519773    2.27862   -6.79839 |      -4.51977291  -2.9e-08
+     0.3000   -2.663807    5.417584   -8.08139 |   -3.149791    5.47241   -8.62220 |      -3.14979105  -4.0e-08
+     0.6000   -1.736601    8.321032  -10.05763 |   -2.083422    8.66620  -10.74963 |      -2.08342209  -5.5e-08
+     1.2000   -1.067557   11.224480  -12.29204 |   -1.302972   11.86000  -13.16297 |      -1.30297197  -7.6e-08
+     3.0000   -0.513694   15.062629  -15.57632 |   -0.643174   16.08196  -16.72514 |      -0.64317389  -1.1e-07
+    10.0000   -0.173897   20.105819  -20.27972 |   -0.224615   21.62947  -21.85408 |      -0.22461451  -1.9e-07
+   small-s behaviour of the remainders (leading term a sqrt(s)): rem/sqrt(s) at s = 1e-4, 1e-3, 1e-2:
+      model    : -26.292, -24.858, -22.038
+      complete : -27.796, -26.306, -23.370
+   far zone, complete kernel: T_c(s) against -(pi^2/4)/s + (7 pi/8)/s^2 - (3 pi^2/4)/s^3 + (297 pi/32)/s^4 (rv2_kernel_exact.py):
+   (next term of the series: -(387 pi^2/32)/s^5 = -119.36/s^5; the quadrature's absolute error, about 5e-8 at large s,
+    limits this test to s <= 20: at s = 40 it already moves (T_c - series) s^5 by about 3)
+      s =  10.0: T_c = -0.22461453, series = -0.22373759, (T_c - series) s^5 = -87.69
+      s =  20.0: T_c = -0.11727278, series = -0.11724086, (T_c - series) s^5 = -102.15
+      s =  40.0: T_c = -0.06007235, series = -0.06007124, (T_c - series) s^5 = -114.11
+
+C. Orbital averages for helium (Z = 2 core; outer orbital hydrogenic), in alpha^7 m
+   E = (4 Z^4/(3 pi^2)) Int u(rho)^2 T(Z^2 alpha rho)/rho drho;  'beyond a6' is what the published 3D theory lacks
+   orbital                | model: a7 term  beyond a6  remainder | complete: a7 term  beyond a6  remainder
+   3d, zeff = 1           |         1.0814    -0.7363    -1.8177 |            1.0726    -0.8661    -1.9387
+   2p, zeff = 1           |         0.4968    -2.5541    -3.0510 |            0.2834    -2.9648    -3.2482
+   2s, zeff = 1           |        -0.2577    -3.1072    -2.8495 |           -0.5466    -3.5805    -3.0340
+   RV1's table (FINDINGS 3.3): 3d: +1.08, -0.74, -1.82;  2p: +0.50, -2.55, -3.05;  2s: -0.26, -3.11, -2.85
+   3d in MHz (x 0.136154): model beyond a6 = -0.1002; complete beyond a6 = -0.1179; complete alpha^7 term alone = +0.1460; complete remainder beyond a7 = -0.2640
+   (2s and 2p penetrate the core, where the long-range potential does not hold: shown for scale only.)
+
+D. The orders the published 3D theory already contains, from the same potential (3d, zeff = 1), in alpha^7 m [MHz]:
+   <r^-2> = 0.01481481 (2/135 = 0.01481481), <r^-3> = 0.00246914 (1/405 = 0.00246914), <r^-4> = 0.000548697 (2/3645 = 0.000548697)
+   alpha^4 m:  alpha^2/(Z^2 r^4)            =   353.001  [+48.0626 MHz]
+   alpha^5 m: -7 alpha^3/(6 pi r^3)         =   -17.219  [-2.3445 MHz]
+   alpha^6 m:  Z^2 alpha^4/(3 r^2)          =     2.707  [+0.3686 MHz]   (RV1's model: Z^2 alpha^4/(4 r^2) = 2.030 [+0.2764 MHz])
+      in units of m alpha^6: complete 0.5333/n^3 at n = 3, 1/n^3 coefficient 0.5333; model 0.4000.
+      Published nonradiative m alpha^6 for nD, leading 1/n^3 coefficient c0 (arXiv:2006.05115v2 tab:ass):
+      1D2 0.4874, 3D1 0.4098, 3D2 0.532, 3D3 0.6093; triplet centroid 0.5436; average over all 20 states 0.5296
+      -> the complete potential's 0.5333 matches the spin average 0.5296 to 0.7%; the model's 0.4000 is 24% low.
+      n = 3 directly (tab:ma6, nrad, 1e-3 m alpha^6): spin average 19.387; complete potential 19.753; model 14.815
+
+E. Where the 3d average comes from (beyond alpha^6), by distance rho [a.u.] and by s = Z^2 alpha rho
+    rho range         s range   weight     model  complete compl. a7 term compl. rem.
+      0-3      0.000-0.088     0.0045   -0.0219   -0.0253        -0.0048     -0.0206
+      3-5      0.088-0.146     0.0487   -0.1081   -0.1259         0.0325     -0.1583
+      5-7      0.146-0.204     0.1377   -0.1754   -0.2054         0.1481     -0.3535
+      7-9      0.204-0.263     0.2028   -0.1688   -0.1987         0.2359     -0.4346
+      9-12     0.263-0.350     0.2929   -0.1625   -0.1921         0.3357     -0.5279
+     12-15     0.350-0.438     0.1832   -0.0684   -0.0812         0.1981     -0.2794
+     15-20     0.438-0.584     0.1089   -0.0279   -0.0333         0.1083     -0.1416
+     20-30     0.584-0.876     0.0210   -0.0034   -0.0041         0.0185     -0.0226
+     30-400    0.876-11.676    0.0003   -0.0000   -0.0000         0.0002     -0.0002
+          sum                            -0.7363   -0.8661
+   far zone (s > 1, rho > 34.3 a.u.): weight 3.16e-05; model -0.00000; complete -0.00000 alpha^7 m
+   model    : 10%, 50%, 90% of the 3d value is reached at rho = 4.2, 7.7, 12.8 a.u. (s = 0.12, 0.22, 0.38)
+   complete : 10%, 50%, 90% of the 3d value is reached at rho = 4.2, 7.7, 12.9 a.u. (s = 0.12, 0.23, 0.38)
+   T(s) at the 3d distances:
+      rho =   5.0 (s = 0.146): model T =  -3.9215 (a7 trunc.   2.399); complete T_c =  -4.5804 (a7 trunc.   2.152); far-zone leading -(pi^2/4)/s =  -16.906
+      rho =   8.0 (s = 0.234): model T =  -3.0667 (a7 trunc.   4.368); complete T_c =  -3.6097 (a7 trunc.   4.318); far-zone leading -(pi^2/4)/s =  -10.566
+      rho =  10.5 (s = 0.306): model T =  -2.6312 (a7 trunc.   5.507); complete T_c =  -3.1125 (a7 trunc.   5.571); far-zone leading -(pi^2/4)/s =   -8.051
+      rho =  14.0 (s = 0.409): model T =  -2.2170 (a7 trunc.   6.712); complete T_c =  -2.6375 (a7 trunc.   6.897); far-zone leading -(pi^2/4)/s =   -6.038
+      rho =  20.0 (s = 0.584): model T =  -1.7682 (a7 trunc.   8.206); complete T_c =  -2.1200 (a7 trunc.   8.540); far-zone leading -(pi^2/4)/s =   -4.227
