@@ -7,6 +7,7 @@ import re
 import sys
 
 import mpmath as mp
+import pytest
 import sympy as sp
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -15,6 +16,17 @@ sys.path.insert(0, str(ROOT / "helium" / "derivation" / "n2"))
 import n2_l2a_cross as l2a  # noqa: E402
 
 OUT = ROOT / "helium" / "derivation" / "n2" / "n2_l2a_cross_output.txt"
+
+
+@pytest.fixture(autouse=True)
+def _working_precision():
+    """Run every test here at the precision the module sets when it is first imported (50 digits). mpmath's
+    precision is global, and other test files change it without restoring it (for example to 20 digits), so these
+    tests failed whenever such a file ran first in the same process (CI run 49491295826, 2026-12-15)."""
+    old = mp.mp.dps
+    mp.mp.dps = 50
+    yield
+    mp.mp.dps = old
 
 
 def test_source_and_angular_factor():
