@@ -1,0 +1,51 @@
+RV4 second run: the fourth-order signal from the full master equation on a momentum ladder (estimates)
+==============================================================================================================
+X(D) = [F(g,g) - F(g,0) - F(0,g)]/g^4, F = total upper-level population; closed form = the first run's three Lorentzians
+
+0. How fine the velocity average must be (case 1's rates, no return, D = -delta, g = 0.004)
+    3 offsets (velocity step 1.000 gamma_ab): master equation / closed form - 1 = +6.6e-01
+    6 offsets (velocity step 0.500 gamma_ab): master equation / closed form - 1 = +8.9e-02
+   12 offsets (velocity step 0.250 gamma_ab): master equation / closed form - 1 = +1.8e-03
+   24 offsets (velocity step 0.125 gamma_ab): master equation / closed form - 1 = -1.8e-04
+   The sum over discrete velocities converges only when the step is small against Gamma_a/2, the decay rate of the
+   momentum coherence rho(a n, a n+2) of the long-lived level as a function of the Doppler shift (error about
+   exp(-pi Gamma_a / step)).  With too coarse a step that coherence, whose contribution vanishes in the true velocity
+   integral, leaves a spurious term at D = -delta.  The cases below use steps of 0.15 and less.  What is left at
+   24 offsets is the next order in g^2.
+
+1. Resolved doublet (recoil larger than the width), generic rates, with return of atoms and extra dephasing
+   case 1: delta = 1.5, Gamma_a = 0.6, Gamma_b = 1.1, gamma_ab = 1.0000, beta gamma_b = 0.5; ladder n = -11..11 (46 states, 2116 density-matrix elements), 20 velocity offsets, g = 0.004
+   D =  -4.00: master equation -0.801218;  closed form -0.801202;  ratio - 1 = +2.0e-05
+   D =  -3.00: master equation -1.643372;  closed form -1.643446;  ratio - 1 = -4.5e-05
+   D =  -2.00: master equation -3.994719;  closed form -3.995234;  ratio - 1 = -1.3e-04
+   D =  -1.00: master equation -3.729943;  closed form -3.730399;  ratio - 1 = -1.2e-04
+   D =  +0.00: master equation -1.553424;  closed form -1.553376;  ratio - 1 = +3.1e-05
+   D =  +1.00: master equation -6.912687;  closed form -6.913672;  ratio - 1 = -1.4e-04
+   D =  +2.00: master equation -7.477726;  closed form -7.478816;  ratio - 1 = -1.5e-04
+   D =  +3.00: master equation -2.896402;  closed form -2.896590;  ratio - 1 = -6.5e-05
+   D =  +4.00: master equation -1.310508;  closed form -1.310526;  ratio - 1 = -1.4e-05
+   largest |ratio - 1| = 1.5e-04;  centre of gravity on these points: master equation +0.3506 delta, closed form +0.3506 delta
+   The stronger component sits at D = +delta and belongs to the longer-lived level a (lower): the sign of b.
+
+2. Helium's rates in units of its natural half-width (Gamma_a = 0.2521, Gamma_b = 1.7479, beta gamma_b = 0.9711,
+   gamma_ab = 1, no collisions), recoil 1.2 times the half-width (54 times helium's)
+   case 2: delta = 1.2, Gamma_a = 0.2521, Gamma_b = 1.7479, gamma_ab = 1.0000, beta gamma_b = 0.9711; ladder n = -12..12 (50 states, 2500 density-matrix elements), 28 velocity offsets, g = 0.004
+   D =  -3.60: master equation -0.848159;  closed form -0.848175;  ratio - 1 = -1.8e-05
+   D =  -2.40: master equation -1.316636;  closed form -1.316601;  ratio - 1 = +2.7e-05
+   D =  -1.20: master equation -1.321077;  closed form -1.319166;  ratio - 1 = +1.4e-03
+   D =  -0.00: master equation -2.098977;  closed form -2.098386;  ratio - 1 = +2.8e-04
+   D =  +1.20: master equation -35.677554;  closed form -35.688339;  ratio - 1 = -3.0e-04
+   D =  +2.40: master equation -14.955986;  closed form -14.958365;  ratio - 1 = -1.6e-04
+   D =  +3.60: master equation -5.136703;  closed form -5.137173;  ratio - 1 = -9.2e-05
+   largest |ratio - 1| = 1.4e-03;  centre of gravity on these points: master equation +1.2143 delta, closed form +1.2143 delta
+   first moment of the closed form over all D: (Gb - Ga)/(Ga + Gb - beta gb) = +1.4538 delta (the sums above cover |D| <= 3.6 only)
+
+3. Limit: no return, equal lifetimes (symmetric doublet)
+   case 3: delta = 1.5, Gamma_a = 0.8, Gamma_b = 0.8, gamma_ab = 1.0000, beta gamma_b = 0.0; ladder n = -11..11 (46 states, 2116 density-matrix elements), 16 velocity offsets, g = 0.004
+   D =  -3.00: master equation -2.902038;  closed form -2.902301;  ratio - 1 = -9.0e-05
+   D =  -1.50: master equation -8.997821;  closed form -8.999354;  ratio - 1 = -1.7e-04
+   D =  +0.00: master equation -5.034144;  closed form -5.034604;  ratio - 1 = -9.1e-05
+   D =  +1.50: master equation -8.997821;  closed form -8.999354;  ratio - 1 = -1.7e-04
+   D =  +3.00: master equation -2.902038;  closed form -2.902301;  ratio - 1 = -9.0e-05
+   largest |ratio - 1| = 1.7e-04;  centre of gravity on these points: master equation +0.0000 delta, closed form -0.0000 delta
+   symmetric doublet: X(D) - X(-D) is at most 3.5e-12 of the largest value; centre of gravity +0.00000 delta

@@ -69,6 +69,24 @@
    "first_run_b0": 0.8293777709891373
   }
  },
+ "loss_separate_rates": {
+  "c_a = 25.0, c_b = 35.6 (each line's broadening given to its more sensitive level)": {
+   "b0": 1.0520907319597361,
+   "first_run_b0": 1.0519612629315582
+  },
+  "c_a = 25.0, c_b = 48.2": {
+   "b0": 1.0367554714879101,
+   "first_run_b0": 1.0366373181028494
+  },
+  "c_a = 24.4 (calculated total scattering), c_b = 35.6": {
+   "b0": 1.0592049921349747,
+   "first_run_b0": 1.0594565467683228
+  },
+  "central rates 18.8, 29.4, upper level 13.15 ns (12.10 MHz; the level diagram of arXiv:1504.04968v1)": {
+   "b0": 1.188850354827219,
+   "first_run_b0": null
+  }
+ },
  "kernel": {
   "rows": [
    {

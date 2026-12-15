@@ -22,6 +22,11 @@ recoil frequency 144.290 kHz; radiative rates/2pi 1.6240 (2 3P0) and 11.26 MHz (
     eta = 0.39: b/delta = +0.9344 +0.8101 +0.7227;  LU16's line: b0 = +1.1399 delta =  164.5 kHz   (first run +1.1398, difference +0.02 kHz)
     eta = 0.50: b/delta = +0.8418 +0.6954 +0.5924;  LU16's line: b0 = +1.0840 delta =  156.4 kHz   (first run +1.0838, difference +0.02 kHz)
     eta = 1.00: b/delta = +0.4207 +0.1736 -0.0002;  LU16's line: b0 = +0.8295 delta =  119.7 kHz   (first run +0.8294, difference +0.02 kHz)
+    rates of the two levels given separately (the width stays LU16's measured one):
+    c_a = 25.0, c_b = 35.6 (each line's broadening given to its more sensitive level): b0 = +1.0521 delta =  151.8 kHz   (rv4_lu16.py, formula: +1.0520)
+    c_a = 25.0, c_b = 48.2: b0 = +1.0368 delta =  149.6 kHz   (rv4_lu16.py, formula: +1.0366)
+    c_a = 24.4 (calculated total scattering), c_b = 35.6: b0 = +1.0592 delta =  152.8 kHz   (rv4_lu16.py, formula: +1.0595)
+    central rates 18.8, 29.4, upper level 13.15 ns (12.10 MHz; the level diagram of arXiv:1504.04968v1): b0 = +1.1889 delta =  171.5 kHz
 
 3. Weak collisions.  First run's kernel rows recomputed on the grid with its own calibrated rates
    (Lorentzian kernel), then the same rows with a Gaussian kernel of the same half-width and the same rates

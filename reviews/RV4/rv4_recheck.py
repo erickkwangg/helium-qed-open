@@ -243,6 +243,24 @@ def main():
         out(f"    eta = {eta:.2f}: b/delta = {bs[0]:+.4f} {bs[1]:+.4f} {bs[2]:+.4f};  LU16's line: b0 = {b0:+.4f} delta = {1e3 * DELTA * b0:6.1f} kHz"
             f"   (first run {ref:+.4f}, difference {1e3 * DELTA * (b0 - ref):+.2f} kHz)")
     res["loss"] = rows
+    out("    rates of the two levels given separately (the width stays LU16's measured one):")
+    extra = {}
+    na = first.get("nonadditive_over_delta", {})
+    cases = [("c_a = 25.0, c_b = 35.6 (each line's broadening given to its more sensitive level)", 25.0, 35.6, GB_RAD,
+              "loss; rates not additive: c_a = 25.0 (1083 nm line), c_b = 35.6 (2 3S-3 3D line)"),
+             ("c_a = 25.0, c_b = 48.2", 25.0, 48.2, GB_RAD, "loss; rates not additive: c_a = 25.0, c_b = 48.2 (LU16's own line)"),
+             ("c_a = 24.4 (calculated total scattering), c_b = 35.6", 24.4, 35.6, GB_RAD,
+              "loss; rates not additive: c_a = 24.4 (calculated total), c_b = 35.6"),
+             ("central rates 18.8, 29.4, upper level 13.15 ns (12.10 MHz; the level diagram of arXiv:1504.04968v1)", 0.39004149 * BROAD,
+              (1 - 0.39004149) * BROAD, 1e3 / (2 * math.pi * 13.15), None)]
+    for label, ca, cb, gbr, key in cases:
+        bs = [fitted_b(g, Ga=GA_RAD + ca * P, Gb=gbr + cb * P, gab=0.5 * (W0 + BROAD * P), beta_gb=BETA * gbr)[0] for P in PRESS]
+        b0 = line3(bs)[0]
+        ref = na.get(key) if key else None
+        extra[label] = {"b0": b0, "first_run_b0": ref}
+        out(f"    {label}: b0 = {b0:+.4f} delta = {1e3 * DELTA * b0:6.1f} kHz"
+            + (f"   (rv4_lu16.py, formula: {ref:+.4f})" if ref is not None else ""))
+    res["loss_separate_rates"] = extra
 
     # ---------------------------------------------------------------- 3. weak collisions
     out("")

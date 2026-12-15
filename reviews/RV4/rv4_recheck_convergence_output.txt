@@ -1,0 +1,27 @@
+RV4 second run: convergence of the first run's solver in coherence order M and ladder length N (estimates)
+============================================================================================================
+rv4_saturation.py: M = 6 for a saturation parameter S <= 1, 10 for S <= 4, 14 above.  Each case below sits at the
+upper end of one of these ranges, where the truncation is worst.  Recoil x 4, homogeneous width.
+share 0.50, 200 mTorr, g^2 = 44.0 MHz^2, S = 0.98
+   M =  6, N =  346: b/delta' = +0.615609, FWHM = 48.731 MHz  <- as in the tables
+   M = 10, N =  346: b/delta' = +0.615581, FWHM = 48.731 MHz
+   M = 14, N =  346: b/delta' = +0.615581, FWHM = 48.731 MHz
+   M =  6, N =  519: b/delta' = +0.615607, FWHM = 48.731 MHz
+   change from the tables' setting to a higher order or a longer ladder: at most 2.8e-05
+share 0.50, 200 mTorr, g^2 = 178.0 MHz^2, S = 3.97
+   M = 10, N =  563: b/delta' = +0.646557, FWHM = 80.195 MHz  <- as in the tables
+   M = 14, N =  563: b/delta' = +0.646420, FWHM = 80.193 MHz
+   M = 18, N =  563: b/delta' = +0.646423, FWHM = 80.193 MHz
+   M = 10, N =  844: b/delta' = +0.646555, FWHM = 80.195 MHz
+   change from the tables' setting to a higher order or a longer ladder: at most 1.4e-04
+share 0.50, 200 mTorr, g^2 = 362.0 MHz^2, S = 8.08
+   M = 14, N =  759: b/delta' = +0.677291, FWHM = 104.830 MHz  <- as in the tables
+   M = 18, N =  759: b/delta' = +0.677189, FWHM = 104.832 MHz
+   M = 14, N = 1138: b/delta' = +0.677290, FWHM = 104.830 MHz
+   change from the tables' setting to a higher order or a longer ladder: at most 1.0e-04
+share 0.25, 100 mTorr, g^2 = 362.0 MHz^2, S = 16.89
+   M = 14, N =  887: b/delta' = +1.190533, FWHM = 114.143 MHz  <- as in the tables
+   M = 20, N =  887: b/delta' = +1.190380, FWHM = 114.152 MHz
+   M = 14, N = 1330: b/delta' = +1.190532, FWHM = 114.143 MHz
+   change from the tables' setting to a higher order or a longer ladder: at most 1.5e-04
+largest change of b/delta': 1.5e-04  (the finite-power effects themselves are 1e-2 to 1e-1)
