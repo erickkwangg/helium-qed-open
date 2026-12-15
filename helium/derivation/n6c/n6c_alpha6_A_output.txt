@@ -1,0 +1,12 @@
+2^3S Omega = 8: norm (2 x half) rel -4.4e-16; 32 s
+  <O_A> = +0.0313783: nuclear x nuclear -0.0135412, nuclear(nearer) x pair +0.0382033, nuclear(farther) x pair +0.0164315, pair x pair -0.0097154; model 0.0336442
+  whole first term over model at R = 1: 0.6970, 1.5: 0.8767, 2: 0.9472, 3: 0.9782, 4: 0.9820, 6: 0.9883, 10: 0.9955
+2^3S Omega = 10: norm (2 x half) rel 3.8e-15; 80 s
+  <O_A> = +0.0313783: nuclear x nuclear -0.0135412, nuclear(nearer) x pair +0.0382034, nuclear(farther) x pair +0.0164315, pair x pair -0.0097154; model 0.0336442
+  whole first term over model at R = 1: 0.6970, 1.5: 0.8767, 2: 0.9473, 3: 0.9782, 4: 0.9820, 6: 0.9883, 10: 0.9955
+2^3P Omega = 8: norm (2 x half) rel -1.4e-15; 121 s
+  <O_A> = +0.0182004: nuclear x nuclear -0.0451905, nuclear(nearer) x pair +0.0532257, nuclear(farther) x pair +0.0221470, pair x pair -0.0119818; model 0.0340578
+  whole first term over model at R = 1: -0.1954, 1.5: 0.2372, 2: 0.5621, 3: 0.8599, 4: 0.9489, 6: 0.9872, 10: 0.9964
+2^3P Omega = 10: norm (2 x half) rel 8.5e-14; 179 s
+  <O_A> = +0.0182004: nuclear x nuclear -0.0451905, nuclear(nearer) x pair +0.0532256, nuclear(farther) x pair +0.0221470, pair x pair -0.0119818; model 0.0340574
+  whole first term over model at R = 1: -0.1954, 1.5: 0.2372, 2: 0.5621, 3: 0.8599, 4: 0.9489, 6: 0.9872, 10: 0.9963
