@@ -283,7 +283,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
 - Done when: the note answers both questions with citations, and says what the literature implies for RV1's 3³D₁ tension.
 
 ### N1 — The three-body retardation energy without the α expansion `waived`
-- Status: in progress (run 1, 2026-12-15, GitHub Actions run 49461202115, claude-opus-5-5; claims P-054, P-055). The kernel, the three limits and a first pass of the 2³S and 2³P averages are done. Not done: the 3D levels and their comparison, a treatment of r₂ < 4 a.u. beyond the long-range form, N1c.
+- Status: done (run 1, 2026-12-15, GitHub Actions run 49461202115; run 2, 2026-12-15, GitHub Actions; both claude-opus-5-5; claims P-054, P-055, P-056, P-057). The kernel, the three limits, the 2³S, 2³P and 3D averages with their comparisons, and a sizing of r₂ < 4 a.u. are done; N1c added. Nothing replaces the long-range form at r₂ < 4 a.u.; a follow-up is proposed below (no entry added).
 - Prerequisites: N3
 - Notes: proposed by RV1 (N1), its top-ranked task. Starts only after N3 has checked the model. May span many runs; leave precise notes at the end of each run.
 - Run 1 (lead, **exploratory**, D-007). Code, outputs and notes in `helium/derivation/n1/` (NOTES.md); tests in `tests/test_n1_kernel.py` (4). RV2's proposals (REPORT 4.4) were taken as guidance: the target is the Au–Feinberg–Sucher (AFS) kernel as a function.
@@ -313,6 +313,20 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - 3³D₁ and 3¹D₂ with hydrogenic 3d, compared with RV2's three routes and the interval;
     - a treatment of r₂ < 4 a.u. beyond the long-range form (exchange, penetration, the static approximation), or at least a sized bound;
     - then N1c.
+- Run 2 (lead, **exploratory**, D-007; NOTES.md sections 4c, 4d, 6; `n1_3d.py`, `n1_inner.py`; tests in `tests/test_n1_levels.py` (5); claims P-056, P-057).
+  - **3D** (*estimates*).
+    - Hydrogenic 3d, by class, beyond α⁶ / remainder beyond α⁷: complete −0.866 02 / −1.938 65 α⁷m (−0.1179 / −0.2640 MHz); RV1's mechanism −0.736 25 / −1.817 68; Coulomb–transverse −0.129 77 / −0.120 96 (15.0% of the shift; −17.7 kHz).
+    - Real 3D states: in the δ³(r₁) form the exchange term vanishes exactly (φ_3d(0) = 0). So 3³D₁ and 3¹D₂ differ only through their 3d radial functions.
+    - Model 3d orbitals (Hartree field of the core; plus its dipole polarization) give quantum defects 0.0001–0.004 and move the shift by 0.03–0.9%. The slope is −1.91 α⁷m per unit quantum defect, so 0.8 kHz for a defect of 0.003. Singlet and triplet shifts agree to < 1 kHz.
+    - Shift taken as −0.118 ± 0.007 MHz (*judgment* for the uncomputed multipole and static terms).
+  - **3D comparison** (inputs from RV2 REPORT 1.6–1.7, not re-derived): with the shift, the 3³D₁ routes give +1.7σ (Dorrer), +4.4σ (Luo) and +4.3σ combined. The 3¹D₂ routes give +0.9σ (C25), +2.3σ (CL21) and +1.6σ (D26), against −4.0σ, −0.7σ and −2.2σ for the published theory. The interval (+0.142(39), 3.7σ) cannot test a spin-independent shift. *Judgment:* 3D does not settle the lead while LU16 and HU18 disagree.
+  - **r₂ < 4 a.u. at n = 2** (*estimates*).
+    - Share of the remainder from r₂ < 2, 4 and 6 a.u.: 2³S 11%, 60%, 90%; 2³P 14%, 57%, 85%.
+    - The same form with simpler weights (hydrogenic, Hartree, Hartree with exchange) gives 2³S −3.03, −3.41, −3.18 against the correlated −3.6465, a spread of 0.61 α⁷m. For 2³P: −3.25, −3.28 against −3.4026.
+    - The leading half-power term a_c√s is 1.35–1.6 times the true remainder at r₂ = 1–4 a.u.
+    - Sized bound (*judgment*, from scaling): about ±0.6 α⁷m for both states (all of r₂ < 2, 10% of 2–4, 3% beyond). That is larger than the anomaly's 0.38.
+    - So the n = 2 match (2³S 0.4σ) is consistent with the lead but does not test it. Nothing replaces the long-range form there.
+  - **Proposed follow-up** (owner's decision; no entry added): a two-electron treatment of the retarded exchange at r₂ ≲ 4 a.u. Options: the NRQED counterpart of the α^{1/2}⟨4πδ³(r₁)r₂^{−1/2}⟩ term; the T, SS and CT classes with full e^{ik·r} couplings and exchange; at least the core's quadrupole term.
 - Do: derive, in code, the two-photon exchange between a bound core electron and an outer electron with the exact nonrelativistic response of the core and the exact retardation phase: all time orderings, both couplings of the outer electron (seagull and p·A), and the Coulomb–transverse exchange. Check three limits in code: the α⁶ term; the published α⁷ three-body term with −193/165 (X1); the Kelsey–Spruch far zone 11/(4π). Then evaluate with the project's 2³S, 2³P and 3³D wave functions (operators of the form δ³(r₁)g(r₂) need only ψ(0, r₂)). Compare with the anomaly (2³S and 2³P) and with the 3³D₁ level. Start from RV1's `reviews/RV1/F_overall/thomson_model.py`. Code in `helium/derivation/n1/`, notes in `NOTES.md` there.
 - Done when (owner update 2026-12-15, adopting RV2 REPORT section 4.4; this replaces the earlier wording, and the "Do" above is read with it):
   - the kernel is derived in code and agrees as a function with the Au–Feinberg–Sucher kernel (run 1), and RV2's limit targets pass: the α⁴, α⁵ and α⁶ terms; the α⁷ logarithm and constant with its partner ln(Z²k₀/2); the far zone 11/(4π); the half-power coefficient −848√2 π^(3/2)/231; T_c(s) at RV2's ten values of s; and the eight published n = 10 values of RV2 section 2.9;
@@ -321,6 +335,17 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - the remainder beyond α⁷ is computed with u for 2³S, 2³P, 3³D₁ and 3¹D₂ (real D wave functions where available; otherwise hydrogenic, with the expected difference stated), and compared with the anomaly;
   - the 3D comparison uses the 2024 2³S₁–2³P₀ frequency (arXiv:2411.09958v1) and is given for both multiplicities and all three of RV2's routes: 3³D₁ through LU16; 3³D₁ through DO97 with the interference shift of arXiv:2103.14365v4 applied or bracketed; and 3¹D₂ through HU18. It also includes the 3¹D₂–3³D₁ interval as a consistency test of the data, states the correlation (0.25) when combining, and gives no single "3D verdict" while the data disagree among themselves;
   - claim at `derived`; a blind checker task N1c is added to this file.
+
+### N1c — Blind check of the complete retardation potential and its averages `waived` `checker`
+- Status: todo
+- Prerequisites: N1
+- Notes: added by N1's lead (run 2, 2026-12-15), as N1's "Done when" requires. Exploratory (D-007). Blind: do not read `helium/derivation/n1/` (code, outputs, NOTES.md), `tests/test_n1_*.py`, N1's entry above beyond this task, or N1's journal entries. You may read the claim statements P-054 to P-057 in CLAIMS.md, the printed potential (arXiv:1007.1440v1, eq. `ION-ALL`), RV1's statement of its model (`reviews/RV1/F_overall/FINDINGS.md` section 3.1), and the project's wave-function code (`helium/wavefunctions/`). To keep the code path independent, build your own 1s response (for example from oscillator strengths or a Sturmian sum), not N3's or N1's.
+- Do:
+  1. Derive in code the sum over time orderings of the Coulomb–transverse class (Coulomb dipole, core p·A, outer p·A) and of the seagull–seagull class for one core oscillator. Show that T + SS + CT equals the printed potential, as a function of R, not only in its limits.
+  2. Compute T(s) beyond the α⁶ term (total, and RV1's mechanism alone) at s = 0.01, 0.0823, 0.3, 1.2 and 10.
+  3. Compute the remainder beyond α⁷ for 2³S and 2³P with the project's wave functions, and "beyond α⁶" for hydrogenic 3d.
+  4. Commit your numbers. Then compare them by script with P-054(d), P-055(c) and P-056(a), within the stated u.
+- Done when: your numbers are committed before the comparison, the comparison script's output is committed, and the "Checked by" column of P-054 to P-056 is updated. Set them to `reproduced` only if they agree within u and the code path is independent (CLAUDE.md).
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo
