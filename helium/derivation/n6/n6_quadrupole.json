@@ -1,0 +1,369 @@
+{
+ "checks": {
+  "dipole bracket equals N1's 2 e^{-2u}(u^4+2u^3+5u^2+6u+3) - 6 (times R^-6)": true,
+  "d_a G_ai = 0 away from the source (so the trace part of chi drops out)": true,
+  "K_Q(G) R^8 = 2 e^{-2u}(u^6+6u^5+27u^4+84u^3+162u^2+180u+90)  [the retarded dipole-quadrupole polynomial, quoted from memory of the Casimir-Polder literature; derived here]": true,
+  "K_Q(GL) R^8 = 180 (= 2 * 90, the u -> 0 limit)": true,
+  "static normalization: -(1/8) chi T T = -alpha_q/(2 R^6) with chi's scalar A = alpha_q/3": true,
+  "chi_{zz,zz} = (4/3) A = (4/9) alpha_q, consistent with Theta_zz = (2/3) r^2 P_2": true,
+  "b_Q has no u, u^3, u^5 terms (first odd power u^7); b_D has no u, u^3 (first odd power u^5)": true,
+  "M_D(-1) = -11/4  (Gamma-function continuation agrees: -2.75)": true,
+  "M_D(-3) = 7/6  (Gamma-function continuation agrees: 1.16666666666667)": true,
+  "M_Q(-3) = 45/4  (Gamma-function continuation agrees: 11.25)": true,
+  "M_Q(-5) = -23/10  (Gamma-function continuation agrees: -2.3)": true,
+  "dipole S(-1), S(0), S(1), S(2) = 2, 1, 2/3, 4/3  (known 2, 1, 2/3, 4/3)": true,
+  "S_Q(-1) = (2/5)<r^4> = 9, S_Q(0) = 2<r^2> = 6, S_Q(1) = 24/5, S_Q(2) = 28/5, S_Q(3) = 104/5 (finite); S_Q(4) diverges": true,
+  "S_Q(4) = 2 Int u_2 u_3 dr diverges linearly at the nucleus (r^2 u_2 u_3 -> 192/5 as r -> 0)": true,
+  "S_13(-1) = (2/3)<r^4> = 15, S_13(0) = (5/3)<r^2> = 5, S_13(1) = 1, S_13(2) = -4/3, S_13(3) = -32/3 (finite)": true,
+  "alpha_q(0) = 15.0 (exact 15)": true,
+  "alpha_d(0) = 4.5 (exact 9/2)": true,
+  "xi^2 alpha_q -> S_Q(0) = 6 and xi^2 (xi^2 alpha_q - 6) -> -S_Q(2) = -28/5 (the next term falls like xi^(-3/2))": true,
+  "Int_0^inf alpha_q dxi = 14.1371669411540696 = (pi/2) S_Q(-1) = 9 pi/2 (difference 7.56e-19)": true,
+  "Int_0^inf alpha_d dxi = 3.14159265358979335 = pi (difference 1.07e-16)": true,
+  "Int [xi^2 alpha_q - 6 xi^2/(xi^2+1)] dxi = 1.88495559227722 = -(pi/2)(S_Q(1) - S_Q(0)) = 1.88495559215388": true,
+  "dipole pipeline: T(0.0823) = -5.9499447614 (N1/N1c: -5.949 944 761)": true,
+  "dipole remainder T - Phi7 at s = 0.1: -5.87198482203 (n1_tgrid.json: -5.87198482203)": true,
+  "remainder/s^6 tends to b_6 (pi/2) S_Q(3) = -52 pi/5 as s -> 0 (tests the kernel series, the four subtracted coefficients, the sum rules and the quadrature together)": true,
+  "dipole remainder for hydrogenic 2s reproduces N1's -3.0340": true,
+  "dipole remainder for hydrogenic 2p reproduces N1's -3.2481": true,
+  "dipole remainder with the 2^3P_omega10 weight reproduces N1's -3.4026": true,
+  "dipole remainder with the 2^3P_omega8 weight reproduces N1's -3.4026": true,
+  "dipole remainder with the 2^3S_omega10 weight reproduces N1's -3.6465": true,
+  "dipole remainder with the 2^3S_omega8 weight reproduces N1's -3.6465": true,
+  "E2 + diamagnetic + E1' reproduce the alpha^5 target with kappa = 1/10": true,
+  "xi^2 alpha_13 -> S_13(0) = 5 (5.00000000083 at xi = 4e4); half-power tail coefficient c_13 = -28.930818 (estimate)": true,
+  "Int_0^inf alpha_13 dxi = 23.56194490192345 = (pi/2) S_13(-1) = 15 pi/2 (difference -5.83e-19)": true,
+  "W_13 remainder/s^4 tends to (pi/2) S_13(3) = -16 pi/3 as s -> 0": true
+ },
+ "kernel": {
+  "P_Q": "u**6 + 6*u**5 + 27*u**4 + 84*u**3 + 162*u**2 + 180*u + 90",
+  "b_Q_series": [
+   "0",
+   "0",
+   "-18",
+   "0",
+   "3",
+   "0",
+   "-1",
+   "18/35",
+   "0",
+   "-52/315"
+  ],
+  "b_D_series": [
+   "0",
+   "0",
+   "-1",
+   "0",
+   "1",
+   "-22/15",
+   "4/3",
+   "-92/105"
+  ]
+ },
+ "mellin": {
+  "M_D(-1)": "-11/4",
+  "M_D(-3)": "7/6",
+  "M_Q(-3)": "45/4",
+  "M_Q(-5)": "-23/10"
+ },
+ "sum_rules": {
+  "dipole": {
+   "-1": "2",
+   "0": "1",
+   "1": "2/3",
+   "2": "4/3"
+  },
+  "quadrupole": {
+   "-1": "9",
+   "0": "6",
+   "1": "24/5",
+   "2": "28/5",
+   "3": "104/5"
+  },
+  "mixed_13": {
+   "-1": "15",
+   "0": "5",
+   "1": "1",
+   "2": "-4/3",
+   "3": "-32/3"
+  }
+ },
+ "alpha_q": {
+  "static": "15.0",
+  "c_Q_halfpower_estimate": "50.49785156",
+  "tail_table": [
+   [
+    "1000.0",
+    "5.9999944013063118207e-6"
+   ],
+   [
+    "10000.0",
+    "5.9999999440004692565e-8"
+   ],
+   [
+    "40000.0",
+    "3.7499999978125023785e-9"
+   ]
+  ]
+ },
+ "E2_expansion": {
+  "W_Q_coefficients": {
+   "2": "-254.46900494077325232",
+   "3": "67.5",
+   "4": "-22.619467105846511317",
+   "5": "12.88"
+  },
+  "lead6": "-32.67256359733384968",
+  "c5": "-0.341652611170602",
+  "remainder_over_s6": [
+   [
+    "0.002",
+    "-28.2301894721"
+   ],
+   [
+    "0.005",
+    "-26.2781514057"
+   ],
+   [
+    "0.01",
+    "-24.3912357862"
+   ],
+   [
+    "0.02",
+    "-22.1300686757"
+   ],
+   [
+    "0.05",
+    "-18.6035512054"
+   ],
+   [
+    "0.1",
+    "-15.6267408602"
+   ],
+   [
+    "0.2",
+    "-12.5358820356"
+   ],
+   [
+    "0.5",
+    "-8.60094028219"
+   ]
+  ],
+  "halfpower_next": [
+   "99.334505",
+   "90.430644"
+  ]
+ },
+ "table_r2": [
+  {
+   "r2": 1,
+   "s": "0.0291894",
+   "dipole_remainder": "-7.889762013",
+   "E2_remainder": "0.06424474218",
+   "ratio": "-0.0081428",
+   "E2_leading_term": "0.1011899556"
+  },
+  {
+   "r2": 2,
+   "s": "0.0583788",
+   "dipole_remainder": "-5.183297191",
+   "E2_remainder": "0.01390306433",
+   "ratio": "-0.00268228",
+   "E2_leading_term": "0.02529748891"
+  },
+  {
+   "r2": 3,
+   "s": "0.0875682",
+   "dipole_remainder": "-4.028073408",
+   "E2_remainder": "0.005578496365",
+   "ratio": "-0.0013849",
+   "E2_leading_term": "0.0112433284"
+  },
+  {
+   "r2": 4,
+   "s": "0.116758",
+   "dipole_remainder": "-3.357888855",
+   "E2_remainder": "0.002891846026",
+   "ratio": "-0.00086121",
+   "E2_leading_term": "0.006324372227"
+  },
+  {
+   "r2": 6,
+   "s": "0.175136",
+   "dipole_remainder": "-2.586450174",
+   "E2_remainder": "0.001129432442",
+   "ratio": "-0.000436673",
+   "E2_leading_term": "0.002810832101"
+  },
+  {
+   "r2": 10,
+   "s": "0.291894",
+   "dipole_remainder": "-1.846871231",
+   "E2_remainder": "0.0003366110116",
+   "ratio": "-0.00018226",
+   "E2_leading_term": "0.001011899556"
+  }
+ ],
+ "averages": {
+  "hydrogenic_2s": {
+   "norm": "1.0",
+   "dipole_remainder": "-3.033964343",
+   "E2_remainder": "0.01862435624",
+   "E2_by_region_lt2_2to4_gt4": [
+    "0.017137784",
+    "0.00053519147",
+    "0.00095138035"
+   ]
+  },
+  "hydrogenic_2p": {
+   "norm": "1.0",
+   "dipole_remainder": "-3.248142517",
+   "E2_remainder": "0.004359984034",
+   "E2_by_region_lt2_2to4_gt4": [
+    "0.0016593394",
+    "0.0018607347",
+    "0.00083990992"
+   ]
+  },
+  "2^3P_omega10": {
+   "weight_norm": "0.988707140905",
+   "dipole_remainder": "-3.402550031",
+   "E2_remainder": "0.005524803334",
+   "dipole_by_region_lt2_2to4_gt4": [
+    "-0.47511293",
+    "-1.4530077",
+    "-1.4744294"
+   ],
+   "E2_by_region_lt2_2to4_gt4": [
+    "0.0025776506",
+    "0.0021686421",
+    "0.00077851062"
+   ]
+  },
+  "2^3P_omega8": {
+   "weight_norm": "0.988708390472",
+   "dipole_remainder": "-3.402555649",
+   "E2_remainder": "0.00552488546",
+   "dipole_by_region_lt2_2to4_gt4": [
+    "-0.47511764",
+    "-1.4530071",
+    "-1.4744309"
+   ],
+   "E2_by_region_lt2_2to4_gt4": [
+    "0.0025777336",
+    "0.0021686409",
+    "0.00077851089"
+   ]
+  },
+  "2^3S_omega10": {
+   "weight_norm": "1.03700445209",
+   "dipole_remainder": "-3.646486515",
+   "E2_remainder": "0.005271703623",
+   "dipole_by_region_lt2_2to4_gt4": [
+    "-0.40534981",
+    "-1.7925175",
+    "-1.4486192"
+   ],
+   "E2_by_region_lt2_2to4_gt4": [
+    "0.0018005597",
+    "0.002653464",
+    "0.00081767989"
+   ]
+  },
+  "2^3S_omega8": {
+   "weight_norm": "1.03700467148",
+   "dipole_remainder": "-3.646487808",
+   "E2_remainder": "0.005271708317",
+   "dipole_by_region_lt2_2to4_gt4": [
+    "-0.40535029",
+    "-1.7925186",
+    "-1.4486189"
+   ],
+   "E2_by_region_lt2_2to4_gt4": [
+    "0.0018005634",
+    "0.0026534651",
+    "0.00081767986"
+   ]
+  }
+ },
+ "alpha5_check": {
+  "E2": "-15/8",
+  "diamagnetic": "-5/24",
+  "E1prime_per_kappa": "55*kappa/6",
+  "kappa_required": "1/10"
+ },
+ "E1prime_assumed_kappa": {
+  "kappa": "1/10 (assumed at all frequencies; fixed by the alpha^5 check only)",
+  "c_13": "-28.93081753",
+  "W13_coefficients": {
+   "1": "-13.75",
+   "2": "1.5707963267948966192",
+   "3": "1.5555555555555555556"
+  },
+  "lead4": "-16.755160819145563938",
+  "remainder_over_s4": [
+   [
+    "0.002",
+    "-13.1670642458"
+   ],
+   [
+    "0.005",
+    "-11.7545503902"
+   ],
+   [
+    "0.02",
+    "-9.00469234624"
+   ],
+   [
+    "0.1",
+    "-5.32590031044"
+   ]
+  ],
+  "averages": {
+   "2^3P_omega10": {
+    "E1prime_remainder_kappa_1_10": "0.0048235485",
+    "E2_remainder": "0.0055248033",
+    "sum": "0.010348352",
+    "dipole_remainder": "-3.402550031",
+    "sum_over_dipole": "-0.003041"
+   },
+   "2^3P_omega8": {
+    "E1prime_remainder_kappa_1_10": "0.0048236317",
+    "E2_remainder": "0.0055248855",
+    "sum": "0.010348517",
+    "dipole_remainder": "-3.402555649",
+    "sum_over_dipole": "-0.003041"
+   },
+   "2^3S_omega10": {
+    "E1prime_remainder_kappa_1_10": "0.0045081015",
+    "E2_remainder": "0.0052717036",
+    "sum": "0.0097798051",
+    "dipole_remainder": "-3.646486515",
+    "sum_over_dipole": "-0.002682"
+   },
+   "2^3S_omega8": {
+    "E1prime_remainder_kappa_1_10": "0.0045081058",
+    "E2_remainder": "0.0052717083",
+    "sum": "0.0097798141",
+    "dipole_remainder": "-3.646487808",
+    "sum_over_dipole": "-0.002682"
+   },
+   "hydrogenic_2p": {
+    "E1prime_remainder_kappa_1_10": "0.003744215",
+    "E2_remainder": "0.004359984",
+    "sum": "0.008104199",
+    "dipole_remainder": "-3.248142517",
+    "sum_over_dipole": "-0.002495"
+   },
+   "hydrogenic_2s": {
+    "E1prime_remainder_kappa_1_10": "0.019538828",
+    "E2_remainder": "0.018624356",
+    "sum": "0.038163185",
+    "dipole_remainder": "-3.033964343",
+    "sum_over_dipole": "-0.01258"
+   }
+  },
+  "E2_halfpower_predicted": "131.12322"
+ },
+ "runtime_s": 137
+}

@@ -399,7 +399,12 @@ def part_D():
         for lo, hi in ((0, 0.1), (0.1, 1), (1, 10), (10, np.inf)):
             sel = (X >= lo) & (X < hi)
             xb[f"{lo:g}-{hi:g}"] = float((M * sel).sum())
+        # the leading (half-power) term alone: (2 Z^2 a_c/(3 pi^2)) alpha^(1/2) <4 pi delta^3(r1) r2^(-1/2)> alpha^7 m
+        qhalf = 8 * np.sum(rw * rr**1.5 * D) / sn
+        a_c = float(-848 * mp.sqrt(2) * mp.pi**mp.mpf(1.5) / 231)
+        e_half = 2 * ZC**2 * a_c / (3 * np.pi**2) * float(mp.sqrt(ALPHA)) * qhalf
         res[key] = {"N": rec["N"], "Q3_quadrature": q3, "Q3_exact": q3x, "remainder_alpha7m": float(total),
+                    "expect_4pi_delta_r1_r2^-1/2": float(qhalf), "halfpower_term_alone_alpha7m": float(e_half),
                     "by_x_band_alpha7m": xb, "sized_nonlocal_correction_alpha7m": sized,
                     "sized_nonlocal_correction_x_below_10_alpha7m": sized_true,
                     "bound_excitations_alpha7m": float(e[:len(wd)].sum()),
@@ -411,6 +416,8 @@ def part_D():
             say(f"   {key[:4]} (Omega = 10, N = {rec['N']}; Q3 by quadrature {q3:.9f}, exact {q3x:.9f}):")
             say(f"      remainder beyond alpha^7 = {total:.6f} alpha^7 m   [N1: {'-3.6465' if 'S' in key else '-3.4026'}; N1c: {'-3.646487' if 'S' in key else '-3.402550'}]")
             say(f"      by r2 < 2 / 2-4 / > 4 a.u.: {regs['0-2']:.6f} / {regs['2-4']:.6f} / {regs['4-120']:.6f}")
+            say(f"      <4 pi delta^3(r1) r2^(-1/2)> = {qhalf:.6f}; the half-power term alone, (2 Z^2 a_c/(3 pi^2)) alpha^(1/2) <...> = {e_half:.4f} alpha^7 m"
+                f" (the remainder is {total / e_half:.3f} of it)")
             say(f"      from bound core excitations (1s -> np): {e[:len(wd)].sum():+.6f} ({100 * e[:len(wd)].sum() / total:.2f}%)")
             say("      by x = w R/c (core excitation energy over the photon energy c/r2), in alpha^7 m:")
             say("        " + ", ".join(f"x in [{k}): {v:+.4f}" for k, v in xb.items()))

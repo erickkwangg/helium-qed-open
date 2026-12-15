@@ -1,0 +1,128 @@
+N6 step 1 (part): the electric-quadrupole (E2) term of the core response; exploratory (D-010)
+====================================================================================================
+Part A (exact, SymPy): kernels
+  [PASS] dipole bracket equals N1's 2 e^{-2u}(u^4+2u^3+5u^2+6u+3) - 6 (times R^-6)
+  [PASS] d_a G_ai = 0 away from the source (so the trace part of chi drops out)
+  K_Q(G)  R^8 = 2 e^{-2u} * u**6 + 6*u**5 + 27*u**4 + 84*u**3 + 162*u**2 + 180*u + 90
+  K_Q(GL) R^8 = 180
+  [PASS] K_Q(G) R^8 = 2 e^{-2u}(u^6+6u^5+27u^4+84u^3+162u^2+180u+90)  [the retarded dipole-quadrupole polynomial, quoted from memory of the Casimir-Polder literature; derived here]
+  [PASS] K_Q(GL) R^8 = 180 (= 2 * 90, the u -> 0 limit)
+  [PASS] static normalization: -(1/8) chi T T = -alpha_q/(2 R^6) with chi's scalar A = alpha_q/3
+  [PASS] chi_{zz,zz} = (4/3) A = (4/9) alpha_q, consistent with Theta_zz = (2/3) r^2 P_2
+  b_Q(u) = e^{-2u} P_Q(u) - 90 = -52*u**9/315 + 18*u**7/35 - u**6 + 3*u**4 - 18*u**2 + O(u^10)
+  b_D(u) = e^{-2u}(u^4+2u^3+5u^2+6u+3) - 3 = -92*u**7/105 + 4*u**6/3 - 22*u**5/15 + u**4 - u**2 + O(u^8)
+  [PASS] b_Q has no u, u^3, u^5 terms (first odd power u^7); b_D has no u, u^3 (first odd power u^5)
+  So E_Q(R) = -(1/(12 pi R^8)) Int dxi xi^-2 alpha_q(i xi) b_Q(xi R/c),  and N1's E(R) = -(1/(pi R^6)) Int dxi xi^-2 alpha_d(i xi) b_D(xi R/c).
+
+Part B (exact): Mellin constants of the kernels (analytic continuation), checked numerically
+  [PASS] M_D(-1) = -11/4  (Gamma-function continuation agrees: -2.75)
+  [PASS] M_D(-3) = 7/6  (Gamma-function continuation agrees: 1.16666666666667)
+  [PASS] M_Q(-3) = 45/4  (Gamma-function continuation agrees: 11.25)
+  [PASS] M_Q(-5) = -23/10  (Gamma-function continuation agrees: -2.3)
+
+Part C (exact, SymPy): sum rules of hydrogen 1s (Z = 1) from expectation values
+  [PASS] dipole S(-1), S(0), S(1), S(2) = 2, 1, 2/3, 4/3  (known 2, 1, 2/3, 4/3)
+  quadrupole S_Q(k) = Sum_n f_n w_n^k, f_n = 2 w_n |<n|r^2 P_2|0>|^2:
+    S_Q(-1) = 9, S_Q(0) = 6, S_Q(1) = 24/5, S_Q(2) = 28/5, S_Q(3) = 104/5
+  [PASS] S_Q(-1) = (2/5)<r^4> = 9, S_Q(0) = 2<r^2> = 6, S_Q(1) = 24/5, S_Q(2) = 28/5, S_Q(3) = 104/5 (finite); S_Q(4) diverges
+  [PASS] S_Q(4) = 2 Int u_2 u_3 dr diverges linearly at the nucleus (r^2 u_2 u_3 -> 192/5 as r -> 0)
+  mixed dipole moments S_13(k) = Sum_n 2 w_n^(k+1) <0|z|n><n|r^2 z|0>:
+    S_13(-1) = 15, S_13(0) = 5, S_13(1) = 1, S_13(2) = -4/3, S_13(3) = -32/3
+  [PASS] S_13(-1) = (2/3)<r^4> = 15, S_13(0) = (5/3)<r^2> = 5, S_13(1) = 1, S_13(2) = -4/3, S_13(3) = -32/3 (finite)
+
+Part D (estimates): the 1s responses at imaginary frequency (Coulomb-Sturmian series, 30 digits)
+  [PASS] alpha_q(0) = 15.0 (exact 15)
+  [PASS] alpha_d(0) = 4.5 (exact 9/2)
+    xi = 1.0e+3: xi^2 alpha_q = 5.99999440131,  xi^2 (xi^2 alpha_q - 6) = -5.598693688,  xi^(11/2) [alpha_q - 6/xi^2 + (28/5)/xi^4] = 41.30920688
+    xi = 1.0e+4: xi^2 alpha_q = 5.999999944,  xi^2 (xi^2 alpha_q - 6) = -5.599953074,  xi^(11/2) [alpha_q - 6/xi^2 + (28/5)/xi^4] = 46.92564646
+    xi = 4.0e+4: xi^2 alpha_q = 5.9999999965,  xi^2 (xi^2 alpha_q - 6) = -5.599993911,  xi^(11/2) [alpha_q - 6/xi^2 + (28/5)/xi^4] = 48.71174901
+  [PASS] xi^2 alpha_q -> S_Q(0) = 6 and xi^2 (xi^2 alpha_q - 6) -> -S_Q(2) = -28/5 (the next term falls like xi^(-3/2))
+    half-power tail: alpha_q ~ 6/xi^2 - (28/5)/xi^4 + c_Q xi^(-11/2), c_Q = 50.497852 (Richardson, estimate; raw 46.925646, 48.711749)
+    792 nodes in ln xi from -17 to 16 (series up to xi = 1e4, asymptotic form beyond); 57 s
+  [PASS] Int_0^inf alpha_q dxi = 14.1371669411540696 = (pi/2) S_Q(-1) = 9 pi/2 (difference 7.56e-19)
+  [PASS] Int_0^inf alpha_d dxi = 3.14159265358979335 = pi (difference 1.07e-16)
+  [PASS] Int [xi^2 alpha_q - 6 xi^2/(xi^2+1)] dxi = 1.88495559227722 = -(pi/2)(S_Q(1) - S_Q(0)) = 1.88495559215388
+
+Part E (estimates): functions of s = Z^2 alpha R, the alpha expansion of the E2 term, its remainder
+  [PASS] dipole pipeline: T(0.0823) = -5.9499447614 (N1/N1c: -5.949 944 761)
+  [PASS] dipole remainder T - Phi7 at s = 0.1: -5.87198482203 (n1_tgrid.json: -5.87198482203)
+  E2 term, per unit outer density (Z = 1 units, s = alpha R):  E_Q = -W_Q(s)/(12 pi R^8),
+    W_Q(s) = (-254.469004941) s^2 + (67.5) s^3 + (-22.6194671058) s^4 + (12.88) s^5 + remainder,
+    remainder -> (-32.6725635973) s^6 = b_6 (pi/2) S_Q(3) s^6 as s -> 0   (exact: -(52 pi/5) s^6)
+  In energy (general Z):  E_Q = (27/4) alpha^2/(Z^4 R^6) - (45/(8 pi)) alpha^3/(Z^2 R^5) + (3/5) alpha^4/R^4 + (c_5) Z^2 alpha^5/R^3 + [remainder beyond alpha^7],
+    c_5 = S_Q(2) M_Q(-5)/(12 pi) = -0.341652611171;  leading remainder: +(13/15) Z^4 alpha^6/R^2  (order alpha^8 m)
+    s = 0.002: remainder/s^6 = -28.23018947   (limit -32.6725636)
+    s = 0.005: remainder/s^6 = -26.27815141   (limit -32.6725636)
+    s = 0.01: remainder/s^6 = -24.39123579   (limit -32.6725636)
+    s = 0.02: remainder/s^6 = -22.13006868   (limit -32.6725636)
+    s = 0.05: remainder/s^6 = -18.60355121   (limit -32.6725636)
+    s = 0.1: remainder/s^6 = -15.62674086   (limit -32.6725636)
+    s = 0.2: remainder/s^6 = -12.53588204   (limit -32.6725636)
+    s = 0.5: remainder/s^6 = -8.600940282   (limit -32.6725636)
+  [PASS] remainder/s^6 tends to b_6 (pi/2) S_Q(3) = -52 pi/5 as s -> 0 (tests the kernel series, the four subtracted coefficients, the sum rules and the quadrature together)
+    (remainder/s^6 - limit)/sqrt(s) = 99.3345 (s = 0.002), 90.4306 (s = 0.005): the next term is a half power, s^(13/2)
+
+Part F (estimates): Z = 2 core; energies in alpha^7 m (= alpha^5 hartree) per unit outer-electron weight
+   r2 (a.u.)   s        dipole remainder   E2 remainder   E2/dipole    E2 leading term (13/15) Z^4 alpha^6/r2^2
+      1      0.029189      -7.889762    0.064244742   -0.008143    0.10118996
+      2      0.058379     -5.1832972    0.013903064   -0.002682    0.025297489
+      3      0.087568     -4.0280734   0.0055784964   -0.001385    0.011243328
+      4      0.11676      -3.3578889    0.002891846   -0.0008612    0.0063243722
+      6      0.17514      -2.5864502   0.0011294324   -0.0004367    0.0028108321
+     10      0.29189      -1.8468712   0.00033661101   -0.0001823    0.0010118996
+   (144 radial nodes, 23 s)
+   hydrogenic 2s (charge 1): weight norm 1.0; dipole remainder -3.0339643 (N1: -3.0340); E2 remainder 0.0186244  [r2 < 2: 0.01714, 2-4: 0.0005352, > 4: 0.0009514]
+  [PASS] dipole remainder for hydrogenic 2s reproduces N1's -3.0340
+   hydrogenic 2p (charge 1): weight norm 1.0; dipole remainder -3.2481425 (N1: -3.2481); E2 remainder 0.00435998  [r2 < 2: 0.001659, 2-4: 0.001861, > 4: 0.0008399]
+  [PASS] dipole remainder for hydrogenic 2p reproduces N1's -3.2481
+   Project wave functions: conditional weight w(r) = 4 r^2 D(r)/(Z^3 s_n), D = g^2 (S) or r^2 g^2/3 (P), g = Psi(0, r);
+   this is the weight for which N1's delta^3(r1) form equals Int w(r) [(4 Z^4/(3 pi^2 r)) F(Z^2 alpha r)] dr.
+   For the E2 term, which is not a contact term, using this weight is a MODEL CHOICE (frozen core, outer density
+   taken as the density of the outer electron when the core electron is at the nucleus).
+   2^3P_omega10: weight norm 0.98870714; dipole remainder -3.40255 (N1: -3.4026); E2 remainder 0.0055248  [r2 < 2: 0.002578, 2-4: 0.002169, > 4: 0.0007785]
+  [PASS] dipole remainder with the 2^3P_omega10 weight reproduces N1's -3.4026
+   2^3P_omega8: weight norm 0.98870839; dipole remainder -3.4025556 (N1: -3.4026); E2 remainder 0.00552489  [r2 < 2: 0.002578, 2-4: 0.002169, > 4: 0.0007785]
+  [PASS] dipole remainder with the 2^3P_omega8 weight reproduces N1's -3.4026
+   2^3S_omega10: weight norm 1.0370045; dipole remainder -3.6464865 (N1: -3.6465); E2 remainder 0.0052717  [r2 < 2: 0.001801, 2-4: 0.002653, > 4: 0.0008177]
+  [PASS] dipole remainder with the 2^3S_omega10 weight reproduces N1's -3.6465
+   2^3S_omega8: weight norm 1.0370047; dipole remainder -3.6464878 (N1: -3.6465); E2 remainder 0.00527171  [r2 < 2: 0.001801, 2-4: 0.002653, > 4: 0.0008177]
+  [PASS] dipole remainder with the 2^3S_omega8 weight reproduces N1's -3.6465
+
+Part G (exact arithmetic on the constants above): the alpha^5 check of the order-r1^2 terms
+  target: the r1^2 term of -(7/(6 pi)) alpha^3 <1/|R - r1|^3> = -(7/(6 pi)) <r1^2> alpha^3/R^5  ->  -7/6
+  E2 alone: -15/8;  diamagnetic: -5/24;  dipole operator's retardation correction r(1 + kappa q^2 r^2): 55*kappa/6
+  the three add up to the target only if kappa = 1/10 (the long-wavelength E1 operator r[1 - (kr)^2/10] at k = iq;
+  kappa = 1/30 from the electric (polarization) coupling alone is derived in the lead's notes, the rest is the magnetic L = 1 term).
+  [PASS] E2 + diamagnetic + E1' reproduce the alpha^5 target with kappa = 1/10
+  => the E2 term is NOT the only order-r1^2 term with a frequency-dependent response: the E1' term (mixed response
+     Sum 2w<0|z|n><n|r^2 z|0>/(w^2+xi^2)) also has a remainder beyond alpha^7; part H sizes it under an assumption.
+
+Part H (estimate, under an ASSUMPTION): the retardation correction of the dipole operator, E1'
+  Assumption: the core's L = 1 operator is r (1 + kappa q^2 r^2) with kappa = 1/10 at every frequency.  Part G
+  fixes kappa = 1/10 only at the alpha^5 (closure) level; the frequency dependence of the magnetic part of kappa
+  (2/30 of the 3/30) is NOT derived.  Then  E_1' = -(2 kappa alpha^2/(pi R^6)) Int dxi alpha_13(i xi) b_D(xi R/c),
+  alpha_13(i xi) = Sum_n 2 w_n <0|z|n><n|r^2 z|0>/(w_n^2 + xi^2).
+  [PASS] xi^2 alpha_13 -> S_13(0) = 5 (5.00000000083 at xi = 4e4); half-power tail coefficient c_13 = -28.930818 (estimate)
+  [PASS] Int_0^inf alpha_13 dxi = 23.56194490192345 = (pi/2) S_13(-1) = 15 pi/2 (difference -5.83e-19)
+    W_13(s) = Int dxi alpha_13 b_D(xi s) = (-13.75) s^1 + (1.57079632679) s^2 + (1.55555555556) s^3 + remainder,  remainder -> (-16.7551608191) s^4 = (pi/2) S_13(3) s^4
+    s = 0.002: remainder/s^4 = -13.16706425   (limit -16.75516082)
+    s = 0.005: remainder/s^4 = -11.75455039   (limit -16.75516082)
+    s = 0.02: remainder/s^4 = -9.004692346   (limit -16.75516082)
+    s = 0.1: remainder/s^4 = -5.32590031   (limit -16.75516082)
+  [PASS] W_13 remainder/s^4 tends to (pi/2) S_13(3) = -16 pi/3 as s -> 0
+    leading remainder: +(16/15) Z^4 alpha^6/R^2 (order alpha^8 m), against +(13/15) Z^4 alpha^6/R^2 for E2
+    Z = 2:  r2 (a.u.)   E1' remainder (alpha^7 m per unit weight, kappa = 1/10 assumed)   E2 remainder
+              1           0.060628635
+              2           0.012183263
+              3          0.0046457645
+              4          0.0023144129
+              6         0.00085008429
+             10         0.00023241287
+    2^3P_omega10: E1' remainder 0.00482355 (assumed kappa), E2 remainder 0.0055248, sum 0.0103484 = -0.304% of the dipole remainder -3.40255
+    2^3P_omega8: E1' remainder 0.00482363 (assumed kappa), E2 remainder 0.00552489, sum 0.0103485 = -0.304% of the dipole remainder -3.402556
+    2^3S_omega10: E1' remainder 0.0045081 (assumed kappa), E2 remainder 0.0052717, sum 0.00977981 = -0.268% of the dipole remainder -3.646487
+    2^3S_omega8: E1' remainder 0.00450811 (assumed kappa), E2 remainder 0.00527171, sum 0.00977981 = -0.268% of the dipole remainder -3.646488
+    hydrogenic_2p: E1' remainder 0.00374422 (assumed kappa), E2 remainder 0.00435998, sum 0.0081042 = -0.25% of the dipole remainder -3.248143
+    hydrogenic_2s: E1' remainder 0.0195388 (assumed kappa), E2 remainder 0.0186244, sum 0.0381632 = -1.26% of the dipole remainder -3.033964
+    E2 half-power term: predicted coefficient of s^(13/2) in W_Q: c_Q M_Q(-13/2) = 50.4979 * 2.5966098 = 131.123 (part E's finite-s values 99 and 90 rise towards it as s -> 0; both are estimates)
+runtime 137 s

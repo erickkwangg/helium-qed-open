@@ -43,6 +43,7 @@ D. The 2^3S and 2^3P remainders beyond alpha^7, split by core excitation energy 
    2^3S (Omega = 10, N = 411; Q3 by quadrature 4.648724359, exact 4.648724359):
       remainder beyond alpha^7 = -3.646486 alpha^7 m   [N1: -3.6465; N1c: -3.646487]
       by r2 < 2 / 2-4 / > 4 a.u.: -0.405350 / -1.792517 / -1.448619
+      <4 pi delta^3(r1) r2^(-1/2)> = 8.567982; the half-power term alone, (2 Z^2 a_c/(3 pi^2)) alpha^(1/2) <...> = -5.7168 alpha^7 m (the remainder is 0.638 of it)
       from bound core excitations (1s -> np): -0.010934 (0.30%)
       by x = w R/c (core excitation energy over the photon energy c/r2), in alpha^7 m:
         x in [0-0.1): -0.0408, x in [0.1-1): -0.4214, x in [1-10): -1.0707, x in [10-inf): -2.1135
@@ -61,6 +62,7 @@ D. The 2^3S and 2^3P remainders beyond alpha^7, split by core excitation energy 
    2^3P (Omega = 10, N = 572; Q3 by quadrature 4.349768079, exact 4.349768079):
       remainder beyond alpha^7 = -3.402550 alpha^7 m   [N1: -3.4026; N1c: -3.402550]
       by r2 < 2 / 2-4 / > 4 a.u.: -0.475113 / -1.453008 / -1.474429
+      <4 pi delta^3(r1) r2^(-1/2)> = 8.020775; the half-power term alone, (2 Z^2 a_c/(3 pi^2)) alpha^(1/2) <...> = -5.3517 alpha^7 m (the remainder is 0.636 of it)
       from bound core excitations (1s -> np): -0.010383 (0.31%)
       by x = w R/c (core excitation energy over the photon energy c/r2), in alpha^7 m:
         x in [0-0.1): -0.0381, x in [0.1-1): -0.3915, x in [1-10): -0.9972, x in [10-inf): -1.9758
@@ -95,4 +97,4 @@ E. Stress test: the same remainder for a hydrogenic 2s core (Z = 1), per unit de
    The two cores differ by a factor 4 in binding energy and in size, and have different bound spectra;
    the remainder per unit density at the nucleus changes by the amounts in the ratio column.
 
-runtime 91 s
+runtime 98 s
