@@ -1012,3 +1012,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   Then both new N1c test files were changed to restore mpmath's global precision after they run, so they cannot cause the test-order failures N5 reported. After that change, and after the edits to CLAIMS.md, TASKS.md and this journal, the two N1c files and the ledger and smoke tests were run again: all passed.
 - Next: N6, the two-electron energy where the outer electron overlaps the core, on Fable (D-010); then N2b and R3. The setup phase is not complete.
 - Status: done
+
+## 2026-12-15 07:45 UTC — N6 The retardation energy where the outer electron overlaps the core (run 1)
+- Did: run 1 of N6 (lead, claude-fable-5-2 at max effort; exploratory, D-010). The question: N1's number for the retardation energy beyond α⁷ (−3.65 α⁷m for 2³S) comes from a simple model of the atom, and N1 could only size the model's error at ±0.6, more than the anomaly's own error bar. Is the model good where the outer electron overlaps the core?
+  - Rewrote N1's function as a sum over the core's excitations, with one closed-form function for each, and split the n = 2 remainders by excitation energy (`helium/derivation/n6/n6_spectral.py`).
+  - Step 1: the core's quadrupole term (`n6_quadrupole.py`). A forked sub-agent of this run wrote that script from my brief; I re-derived its kernel separately in the test.
+  - Step 3: traced the half-integer (√α) term to its source.
+  - Step 2: chose the formulation and ran one stress test. **The two-electron computation of step 2 and the task's key check (the α expansion) are not done.**
+  - Notes in `helium/derivation/n6/NOTES.md`. Claims P-058 and P-059 (`derived`).
+- Found (all exploratory; numbers are estimates; "judgment" marks my opinions):
+  - **Same numbers by a third code path:** −3.646 486 (2³S) and −3.402 550 (2³P) α⁷m, equal to N1 and N1c. N1's grid is reproduced to 6 × 10⁻¹⁵.
+  - **Where the remainder comes from.** Not from the core as a whole. 58% comes from core excitations more than ten times above the energy of the exchanged photon, and half from excitations above 19 keV. The α⁷ formula counts those at full weight; retardation switches them off; the remainder is mostly that difference. Such excitations are made within a few hundredths of an atomic unit of the nucleus, so they depend only on the electron density at the nucleus, which N1 already took from the correlated wave function. Excitations the size of the core carry about 3%.
+  - **Quadrupole term:** +0.0053 (2³S) and +0.0055 (2³P) α⁷m. N1's upper size was 0.35. A consistency check at order α⁵ showed a second term of the same order (a correction to the dipole operator), sized at +0.005 under an assumption. Together about +0.010.
+  - **The √α term survives.** It comes only from the high-energy tail of the core's photoabsorption, which is fixed by the density at the nucleus. Its coefficient is recovered from that tail to 7 × 10⁻¹². For 2³S and 2³P the term is −5.72 and −5.35 α⁷m; the full remainders are 0.64 of that, so the term alone is a poor approximation. An expansion in whole powers of α and logarithms misses it; NRQED needs one more region (photon momentum ~ mα, electron momentum ~ m√α). This last point is a judgment, not derived in code.
+  - **Stress test:** replacing the 1s core by a 2s core, four times larger, changes the remainder per unit density at the nucleus by only 0.9–1.4%.
+  - **Result so far:** 2³S −3.64 ± 0.10 (model), 2³P −3.39 ± 0.10, against the anomaly's −3.505(384) and −3.25 to −3.65. The ±0.10 is my judgment, down from N1's ±0.6. It rests on the computed quadrupole term and stress test; exchange inside the response (±0.03) is still sized, not computed. If it holds, the n = 2 comparison is limited by the anomaly's error bar, not by the model.
+  - **Limits.** The quadrupole formula extends N1's final formula; it was not re-derived class by class from time orderings. Its far-zone coefficient was not worked out. The octupole is sized only. The key check of step 2 is open. Nothing here changes the 3D conflict (RV2, RV3).
+  - No step so far shows that the lead cannot hold.
+  - Caught in my own work:
+    - My brief to the sub-agent had the dipole operator's correction factor as 1/30. Its exact α⁵ check showed 1/10.
+    - I first wrote that the octupole's remainder starts at α¹⁰. It starts at α⁸, smaller than the quadrupole's by about 1/(Z r₂)².
+    - Three precision bugs in the quadratures, each found by a failing check. One was a continuum cut-off that cost 0.005 α⁷m.
+    - One sizing sentence in the notes quoted a number I could not trace; it is now computed (`n6_sizes.py`).
+  - A note on a formula: the task entry and N1's notes print the √α term with the prefactor 4Z⁵a_c/(3π²) in front of the two-electron bracket ⟨4πδ³(r₁) r₂^{−1/2}⟩. That prefactor belongs to the frozen-core form. With the two-electron bracket it is 2Z²a_c/(3π²) (NOTES section 5). I did not edit N1's files.
+  - From memory, not checked against a source: that the quadrupole kernel is the retarded dipole–quadrupole polynomial of the literature; that 1/10 is the long-wavelength factor of the electric-dipole operator; the remark on the one-electron A₅₀ term.
+  - `tools/agent_preflight.py` printed "run: false" at the start (a push from outside GitHub Actions 36 minutes earlier). The run had been started with task N6 by its instructions, so I went on. A parallel run pushed RV3 files during this run; the rebase was clean.
+  - Nothing in the files asked me to act outside the rules.
+- Tests: 533 passed, 6 skipped, none failed.
+  - The suite as it stood before this run, in four parallel groups started at 07:19 UTC: 227 passed and 6 skipped (10 min); 46 passed (22 min); 139 passed (26 min); 102 passed (19 min). That is 514 passed, 6 skipped, as in the last run.
+  - The two new N6 test files: 10 passed. The RV3 test file that arrived with the rebase: 9 passed.
+  - After the edits to TASKS.md, CLAIMS.md and this journal, the N6, ledger and smoke tests were run again: all passed.
+  - Both N6 scripts were run a second time at the end: the outputs are the same as the committed ones, apart from the timing lines.
+- Next: N6 run 2, in this order: (a) the two-electron computation for core excitations below about 10 Z² hartree; (b) the α-expansion key check; (c) the dipole operator's correction at every frequency, and the quadrupole far zone with a source; (d) the final claim and the blind checker task N6c. N2b and R3 also remain. The setup phase is not complete.
+- Status: in progress
