@@ -1,0 +1,106 @@
+N2b: N1's complete retardation function at 1/Z^1 against the all-order data (exploratory, D-007; estimates)
+====================================================================================================
+N1 grid: 41 points, s = 0.0001 ... 10.0; ln k0 = 2.984128555765498; alpha = 1/137.035999084 (CODATA 2018, as R2)
+
+Part 1. Checks of the interpolation and of the normalization
+----------------------------------------------------------------------------------------------------
+  (a) R(s) here against N1's n1_averages.rem_total at 7 points (3e-5 ... 25): max |difference| 3.6e-15
+  (b) helium, hydrogenic 2s outer orbital (charge 1): remainder -3.03396 alpha^7 m   [P-055(b)/P-056(b): -3.0340]
+  (b) helium, hydrogenic 2p outer orbital (charge 1): remainder -3.24814 alpha^7 m   [P-055(b)/P-056(b): -3.2481]
+  (b) helium, hydrogenic 3d outer orbital (charge 1): remainder -1.93865 alpha^7 m   [P-055(b)/P-056(b): -1.9386]
+  (c) RV1's mechanism alone at 1/Z^1, direct term only (RV1 FINDINGS 3.5 table), in m alpha^2 (Z alpha)^5:
+      Z = 10: 2s -0.2444 [RV1 -0.244],  2p -0.2618 [RV1 -0.262]
+      Z = 20: 2s -0.3047 [RV1 -0.305],  2p -0.3264 [RV1 -0.326]
+      Z = 40: 2s -0.3734 [RV1 -0.373],  2p -0.3996 [RV1 -0.400]
+      Z = 2: 2s -0.1377 [RV1 -0.138],  2p -0.1473 [RV1 -0.147]
+
+Part 2. N1's complete function at 1/Z^1: remainder beyond alpha^7, dG(Z alpha), in m alpha^2 (Z alpha)^5
+----------------------------------------------------------------------------------------------------
+  Z    x = Z alpha   2^3S (with exchange)   2^3S direct only   exchange share   2^3P (J = 0, 2)   4-pt - 6-pt (S, P)   RV1 mechanism S, P   CT share S, P
+  10   0.072974     -0.274590            -0.260772          +0.053           -0.279320          -2.8e-07, -2.9e-07    -0.2573, -0.2618     0.063, 0.063
+  12   0.087568     -0.291169            -0.276912          +0.051           -0.296614          -2.9e-07, -3.0e-07    -0.2727, -0.2779     0.064, 0.063
+  14   0.102163     -0.305678            -0.291075          +0.050           -0.311781          -2.9e-07, -3.1e-07    -0.2861, -0.2920     0.064, 0.063
+  16   0.116758     -0.318604            -0.303723          +0.049           -0.325320          -2.8e-07, -3.1e-07    -0.2981, -0.3046     0.064, 0.064
+  18   0.131352     -0.330278            -0.315172          +0.048           -0.337568          -2.8e-07, -3.1e-07    -0.3090, -0.3160     0.065, 0.064
+  20   0.145947     -0.340933            -0.325642          +0.047           -0.348764          -2.7e-07, -3.1e-07    -0.3188, -0.3264     0.065, 0.064
+  24   0.175136     -0.359838            -0.344267          +0.045           -0.368667          -2.6e-07, -3.0e-07    -0.3364, -0.3448     0.065, 0.065
+  28   0.204326     -0.376269            -0.360507          +0.044           -0.386007          -2.4e-07, -2.8e-07    -0.3516, -0.3609     0.066, 0.065
+  30   0.218921     -0.383753            -0.367920          +0.043           -0.393917          -2.3e-07, -2.8e-07    -0.3585, -0.3682     0.066, 0.065
+  32   0.233515     -0.390825            -0.374934          +0.042           -0.401398          -2.2e-07, -2.7e-07    -0.3650, -0.3751     0.066, 0.065
+  36   0.262705     -0.403904            -0.387930          +0.041           -0.415251          -2.0e-07, -2.5e-07    -0.3771, -0.3880     0.066, 0.066
+  40   0.291894     -0.415788            -0.399767          +0.040           -0.427859          -1.8e-07, -2.4e-07    -0.3881, -0.3996     0.067, 0.066
+  2    0.014595     -0.155776            -0.146426          +0.064           -0.156651          -1.4e-07, -1.2e-07    -0.1465, -0.1473     0.060, 0.059
+  Numerical uncertainty: the 4-point/6-point difference above (<= 1e-6); the grid itself is good to 1e-11 (N1).
+  At Z = 2 the same weights give 32 dG = -4.985 (2^3S) and -5.013 (2^3P) alpha^7 m with unscreened hydrogenic orbitals;
+  with the real helium wave functions N1 found -3.6465 and -3.4026 (P-055), so the 1/Z^1 term is not the whole
+  helium value (screening enters at 1/Z^2 and beyond); only the 1/Z^1 term enters R2's test.
+  Z = 10, S_antisym: share of dG from s < 1e-4 1.1e-21, from s > 10 1.1e-53
+  Z = 10, P: share of dG from s < 1e-4 4.4e-15, from s > 10 3.6e-54
+  Z = 40, S_antisym: share of dG from s < 1e-4 1.8e-25, from s > 10 4.6e-11
+  Z = 40, P: share of dG from s < 1e-4 1.1e-17, from s > 10 1.7e-11
+  leading term as Z alpha -> 0 (S_antisym): a_c <sqrt x> sqrt(Z alpha) = -1.9295 sqrt(Z alpha); at Z = 10 it is -0.5212 against dG = -0.2746
+  leading term as Z alpha -> 0 (P): a_c <sqrt x> sqrt(Z alpha) = -1.8928 sqrt(Z alpha); at Z = 10 it is -0.5113 against dG = -0.2793
+
+Part 3. R2's analysis with the remainder subtracted (R2's code paths; plan 6c36296)
+----------------------------------------------------------------------------------------------------
+  lam = 0 (R2 itself): D = -0.2509, -0.2421, -0.2307;  U = 0.2359, 0.2098, 0.2185;  outcome O3  (R2 RESULT.md: D = -0.251, -0.242, -0.231; U = 0.236, 0.210, 0.219; O3)
+  Admissible set V (uses no data values, so unchanged by the subtraction): ['A-F1', 'A-F2', 'A-G2', 'B-F1']  [R2: ['A-F1', 'A-F2', 'A-G2', 'B-F1']]
+
+  Primary fit A-F2 with lam = 1 (N1's complete function, parameter-free), units m alpha^2 (Z alpha)^5:
+  state    b0(lam=0)  b0(lam=1)    T        D      u_data  u_coef  u_model  u_T      U     |D|/U  verdict     D* +- u(D*)       gap test
+  2^3S_1    2.5271    2.7505    2.778  -0.0275   0.036  0.0017  0.0817  0.0004   0.119  0.231  agree       -0.11 +- 0.012  gap-compatible
+  2^3P_0     1.553    1.7815   1.7951  -0.0136   0.051  0.0016  0.0366  0.0004  0.0897  0.152  agree       -0.114 +- 0.0039  gap-undetermined
+  2^3P_2     1.227    1.4523   1.4577  -0.00541   0.049  0.0018  0.0443   0.001  0.0958  0.0565  agree       -0.114 +- 0.0039  gap-undetermined
+  Joint (means): D = -0.0155, U = 0.102, |D|/U = 0.153: agree, gap-compatible; same sign: True;  OUTCOME O6 (the test cannot tell (ranking b, a, c, the default))
+  u_model: 2^3S_1: 2|b0(F2) - b0(F1)| = 0.0817, spread over V' = 0.0408; 2^3P_0: 2|b0(F2) - b0(F1)| = 0.0366, spread over V' = 0.0183; 2^3P_2: 2|b0(F2) - b0(F1)| = 0.0443, spread over V' = 0.0222
+
+  All 18 fit variants (range-form): D with lam = 0 -> lam = 1   [u_data with lam = 1; in V marked *]
+  2^3S_1:
+     A-F1*  -0.35 -> -0.0683 [0.0065] | A-F2* -0.251 -> -0.0275 [0.036] | A-F3  -0.195 -> -0.00394 [0.12]
+     A-F4  -0.124 ->  0.0441 [0.39] | A-G1  -0.207 -> -0.00767 [0.16] | A-G2* -0.283 -> -0.0409 [0.024]
+     B-F1* -0.303 -> -0.0492 [0.018] | B-F2  -0.212 -> -0.00838 [0.089] | B-F3  -0.151 ->  0.0235 [0.34]
+     B-F4  -0.0556 ->  0.0991 [1.2] | B-G1  -0.0766 ->  0.0535 [0.2] | B-G2  -0.265 -> -0.0323 [0.04]
+     C-F1  -0.249 -> -0.0248 [0.061] | C-F2  -0.141 ->   0.038 [0.39] | C-F3  -0.0125 ->   0.141 [2.1]
+     C-F4   0.335 ->   0.471 [11.0] | C-G1  -0.0656 ->  0.0826 [0.64] | C-G2  -0.271 -> -0.0374 [0.093]
+  2^3P_0:
+     A-F1*  -0.32 -> -0.0319 [0.0079] | A-F2* -0.242 -> -0.0136 [0.051] | A-F3  -0.181 ->  0.0132 [0.18]
+     A-F4  -0.113 ->   0.056 [0.58] | A-G1  -0.301 -> -0.0106 [0.22] | A-G2* -0.267 -> -0.0195 [0.036]
+     B-F1* -0.281 -> -0.0221 [0.027] | B-F2  -0.202 ->  0.0037 [0.14] | B-F3  -0.118 ->  0.0567 [0.51]
+     B-F4  -0.0639 ->  0.0901 [1.6] | B-G1  -0.0769 ->  0.0496 [0.34] | B-G2  -0.247 -> -0.0109 [0.067]
+     C-F1  -0.227 -> -0.00149 [0.11] | C-F2  -0.117 ->  0.0611 [0.57] | C-F3  -0.0184 ->   0.134 [2.7]
+     C-F4  -0.266 ->   -0.13 [18.0] | C-G1  -0.044 ->   0.103 [0.92] | C-G2  -0.251 -> -0.0153 [0.16]
+  2^3P_2:
+     A-F1* -0.314 -> -0.0276 [0.0087] | A-F2* -0.231 -> -0.00541 [0.049] | A-F3  -0.188 -> 0.00388 [0.17]
+     A-F4  -0.129 ->  0.0393 [0.53] | A-G1  -0.201 -> 0.000344 [0.23] | A-G2* -0.258 -> -0.0126 [0.033]
+     B-F1* -0.274 ->  -0.017 [0.024] | B-F2  -0.204 -> 0.000941 [0.13] | B-F3  -0.136 ->  0.0381 [0.45]
+     B-F4  -0.0722 ->  0.0817 [1.5] | B-G1  -0.0977 ->  0.0319 [0.29] | B-G2  -0.245 -> -0.00967 [0.058]
+     C-F1  -0.229 -> -0.00339 [0.087] | C-F2   -0.14 ->  0.0389 [0.51] | C-F3  0.0234 ->   0.176 [2.3]
+     C-F4  -0.0729 ->  0.0633 [15.0] | C-G1  -0.0773 ->  0.0703 [0.82] | C-G2  -0.248 -> -0.0121 [0.13]
+
+  chi^2 of the primary fit A-F2 (9 dof; linear-sum errors, so chi^2 << dof when a form fits): 2^3S_1 2.7 -> 0.608, 2^3P_0 1.44 -> 0.327, 2^3P_2 0.836 -> 0.108
+
+Part 4. Beyond R2's rules (exploratory additions, labelled; they do not change Part 3's outcome)
+----------------------------------------------------------------------------------------------------
+  (a) D is linear in lam: D(lam) = D(0) - lam K, K = the primary fit's intercept of dG. lam at which D = 0:
+      2^3S_1: K = -0.2234;  D = 0 at lam = 1.123;  |D| <= U (lam = 1's U = 0.119) for lam in [0.59, 1.66]
+      2^3P_0: K = -0.2285;  D = 0 at lam = 1.060;  |D| <= U (lam = 1's U = 0.090) for lam in [0.67, 1.45]
+      2^3P_2: K = -0.2253;  D = 0 at lam = 1.024;  |D| <= U (lam = 1's U = 0.096) for lam in [0.60, 1.45]
+  (b) The subtracted function's own uncertainty, as a common relative error r on dG (fully correlated in Z):
+      it moves D by r |K|. r = 0.03 (N6's helium budget, 0.10 of 3.6 alpha^7 m, carried over to 1/Z^1: judgment);
+      r = 0.17 (N1's earlier bound, 0.6 of 3.6). Added linearly to U (not part of the plan):
+      r = 0.03: 2^3S_1 U = 0.126, |D|/U = 0.22 (agree); 2^3P_0 U = 0.097, |D|/U = 0.14 (agree); 2^3P_2 U = 0.103, |D|/U = 0.05 (agree)
+      r = 0.17: 2^3S_1 U = 0.157, |D|/U = 0.17 (agree); 2^3P_0 U = 0.129, |D|/U = 0.11 (agree); 2^3P_2 U = 0.134, |D|/U = 0.04 (agree)
+  (c) 2^3S with the direct term only (no electron exchange in psi(0, r2)): D = -0.0406, U = 0.123, agree; joint agree, gap-compatible, outcome O6
+  (d) RV1's mechanism alone (classes T only, with exchange): D = -0.041, -0.0274, -0.019; outcome O6 (the CT class is 6% of dG at Z = 20)
+  (e) Range A, polynomial degree 1 to 4 (R2's X3 found D rising toward 0 with degree):
+      2^3S_1: lam = 0: -0.35, -0.251, -0.195, -0.124;  lam = 1: -0.0683, -0.0275, -0.00394, 0.0441  (u_data 0.0065, 0.036, 0.12, 0.39)
+      2^3P_0: lam = 0: -0.32, -0.242, -0.181, -0.113;  lam = 1: -0.0319, -0.0136, 0.0132, 0.056  (u_data 0.0079, 0.051, 0.18, 0.58)
+      2^3P_2: lam = 0: -0.314, -0.231, -0.188, -0.129;  lam = 1: -0.0276, -0.00541, 0.00388, 0.0393  (u_data 0.0087, 0.049, 0.17, 0.53)
+  (f) R2's secondary analyses with lam = 1 (R2's code paths): X1, u_data in quadrature with V recomputed by the rule;
+      X2, a free single log b_L L + b0 + b1 x on range A, 'consistent' if |b_L - c71| <= u_data(b_L) + u(c71):
+      X1, lam = 0: V(X1) = ['A-F1', 'A-F2', 'A-G2', 'B-F1', 'B-F2', 'B-G2', 'C-F1']; D = -0.251 (U 0.212, in between), -0.242 (U 0.175, in between), -0.231 (U 0.185, in between); joint in between, gap-compatible, outcome O3
+      X1, lam = 1: V(X1) = ['A-F1', 'A-F2', 'A-G2', 'B-F1', 'B-F2', 'B-G2', 'C-F1']; D = -0.0275 (U 0.095, agree), -0.0136 (U 0.055, agree), -0.00541 (U 0.0626, agree); joint agree, gap-undetermined, outcome O6
+      X2, lam = 0: 2^3S_1 b_L - c71 = 0.0774 (u 0.027) inconsistent; 2^3P_0 b_L - c71 = 0.0629 (u 0.041) inconsistent; 2^3P_2 b_L - c71 = 0.0643 (u 0.038) inconsistent
+      X2, lam = 1: 2^3S_1 b_L - c71 = 0.032 (u 0.027) inconsistent; 2^3P_0 b_L - c71 = 0.0154 (u 0.041) consistent; 2^3P_2 b_L - c71 = 0.017 (u 0.038) consistent
+
+runtime 1 s
