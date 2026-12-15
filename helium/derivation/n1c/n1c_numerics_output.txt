@@ -1,0 +1,67 @@
+# N1c parts 2-3 (checker, blind): independent numerics. Exploratory (D-007). Estimates.
+mpmath dps = 50; alpha^-1 = 137.035999177 (CODATA 2022); Z = 2
+
+## 1. 1s response from oscillator strengths (4 s)
+discrete n <= 200 summed, tail by 14 moments; continuum: 3201 nodes, h = 0.1 in ln E, ln E in (-110, 210)
+threshold continuity: n^3 f_n at n = 10^6: 1.56293451850948; df/dE at E = 1e-30: 1.56293451850532
+S( 0) = 1.0   exact 1.0   diff -2.51e-48   (variant diff 5.35e-51)
+S(-1) = 2.0   exact 2.0   diff -5.02e-48   (variant diff 5.35e-51)
+S(-2) = 4.5   exact 4.5   diff -1.0e-47   (variant diff 1.07e-50)
+S(-3) = 10.75   exact 10.75   diff -2.01e-47   (variant diff 0.0)
+S( 1) = 0.666666666666666666666666666667   exact 0.666666666667   diff -1.26e-48   (variant diff 4.01e-51)
+S( 2) = 1.33333333333333333333333333333   exact 1.33333333333   diff -5.87e-46   (variant diff -3.97e-48)
+ln k0(1s) [Ry units] = 2.9841285557654976108 (variant 2.9841285557654976108); RV1 FINDINGS 3.1 uses 2.98413
+alpha_1(i*0) = 4.5   variant diff -1.03e-47
+alpha_1(i*0.3) = 2.978325539101585901105636   variant diff -7.4e-48
+alpha_1(i*1) = 0.7424407529520828471240472   variant diff -2.01e-48
+alpha_1(i*10) = 0.009924092240703770757109891   variant diff 8.64e-50
+alpha_1(i*1e3) = 0.000000999998747056585336385967   variant diff -2.51e-54
+large-eta tail: eta^(9/2) [alpha_1 - 1/eta^2 + (4/3)/eta^4]  (expect -> a constant):
+  eta = 1e4: 2.62563711428596
+  eta = 1e6: 2.6624868582184
+  eta = 1e8: 2.66624787808181
+  eta = 1e10: 2.66662477966981
+  eta = 1e12: 2.66666247788551
+
+## 2. T(s) beyond the alpha^6 term (10 s)
+eta grid: 850 nodes, h = 0.1, ln eta in (-45, 40); variant: 1188 nodes, h = 0.08, ln eta in (-50, 45), variant response
+       s                T total        T class T (RV1)      CT+SS = tot - T |var| tot   |var| T
+    0.01     -12.53617049934452     -11.03312445076047       -1.50304604858   1.0e-36   1.3e-39
+  0.0823     -5.949944761399555     -5.134805683820771      -0.815139077579   2.7e-39   1.3e-39
+     0.3     -3.149791048760309      -2.66380745784393      -0.485983590916   8.7e-41   1.3e-39
+     1.2     -1.302971973456535      -1.06755710589648       -0.23541486756   3.8e-43   1.3e-39
+      10    -0.2246145071322177     -0.173897136698276     -0.0507173704339   7.9e-44   1.3e-39
+     0.1     -5.461615857590693     -4.701367657663523      -0.760248199927   1.5e-39   1.3e-39
+       1     -1.482351413815153     -1.220323553246166      -0.262027860569   6.7e-42   1.3e-39
+       3    -0.6431738910667187    -0.5136938006841701      -0.129480090383   6.6e-43   1.3e-39
+
+## 3. Small s: T - Phi_7 -> 0 like sqrt(s) (114 s)
+P-056(a)/RV2 half-power coefficient a_c = -848 sqrt(2) pi^(3/2)/231 = -28.9083749653087 (compared only in n1c_compare.py; here a_c is fitted)
+s =   0.0001: (T_tot - Phi7)/sqrt(s) =   -27.7957534943; (T_T - Phi7_T)/sqrt(s) =   -26.2920889586
+s = 3.162e-5: (T_tot - Phi7)/sqrt(s) =   -28.1991553468; (T_T - Phi7_T)/sqrt(s) =   -26.6810200615
+s =   1.0e-5: (T_tot - Phi7)/sqrt(s) =   -28.4621827189; (T_T - Phi7_T)/sqrt(s) =   -26.9347658779
+s = 3.162e-6: (T_tot - Phi7)/sqrt(s) =   -28.6306964226; (T_T - Phi7_T)/sqrt(s) =    -27.097411822
+s =   1.0e-6: (T_tot - Phi7)/sqrt(s) =   -28.7371308919; (T_T - Phi7_T)/sqrt(s) =   -27.2001803576
+s = 3.162e-7: (T_tot - Phi7)/sqrt(s) =   -28.8035757103; (T_T - Phi7_T)/sqrt(s) =   -27.2643571743
+s =   1.0e-7: (T_tot - Phi7)/sqrt(s) =   -28.8446567921; (T_T - Phi7_T)/sqrt(s) =   -27.3040465706
+fit total: d0 = -1.0e-8, a = -28.90831846, b = -13.1381, c = -10.374
+fit T    : d0 = -9.89e-9, a = -27.36557901, b = -12.7272, c = -10.4845
+
+## 4. Hydrogenic outer orbitals, charge 1, Z = 2 core (115 s)
+E = (4 Z^4/(3 pi^2)) Int u^2 F(Z^2 alpha rho)/rho drho, alpha^7 m; trapezoid in ln rho
+3d: norm 1.0; total beyond a6 -0.866021556432 (= -0.117913 MHz), a7 1.07262357363, remainder -1.93864513006 [step var 2.2e-22]
+    class T (RV1): beyond a6 -0.736254974525, a7 1.08142650054, remainder -1.81768147507; CT+SS: -0.129766581907 / -0.0088029269187 / -0.120963654988
+2p: norm 1.0; total beyond a6 -2.96475406256 (= -0.403664 MHz), a7 0.283388453523, remainder -3.24814251608 [step var 1.7e-22]
+    class T (RV1): beyond a6 -2.55408536706, a7 0.496832728829, remainder -3.05091809589; CT+SS: -0.4106686955 / -0.213444275307 / -0.197224420193
+2s: norm 1.0; total beyond a6 -3.58053885801 (= -0.487506 MHz), a7 -0.546575100401, remainder -3.03396375761 [step var 5.7e-11]
+    class T (RV1): beyond a6 -3.10720633974, a7 -0.257679592928, remainder -2.84952674681; CT+SS: -0.473332518269 / -0.288895507473 / -0.184437010796
+
+## 5. Project wave functions 2^3S, 2^3P (states.py; cache from solve_cache.py) (143 s)
+2^3S Omega= 6: Q3 exact 4.64871759873 quad 4.64871759873; beyond a6 -3.56406672116, a7 0.0824081221838, remainder -3.64647484334 (-0.49648359 MHz) [step var 7.0e-19]; class T remainder -3.42585057865
+2^3S Omega= 8: Q3 exact 4.64872638512 quad 4.64872638512; beyond a6 -3.56406205342, a7 0.0824257533982, remainder -3.64648780682 (-0.49648536 MHz) [step var 3.2e-19]; class T remainder -3.4258627452
+2^3S Omega=10: Q3 exact 4.64872435902 quad 4.64872435902; beyond a6 -3.56406012487, a7 0.0824263889604, remainder -3.64648651383 (-0.49648518 MHz) [step var 8.4e-20]; class T remainder -3.42586152896
+2^3P Omega= 6: Q3 exact 4.34984652867 quad 4.34984652867; beyond a6 -3.38099965834, a7 0.0215884883166, remainder -3.40258814666 (-0.46327734 MHz) [step var 7.1e-21]; class T remainder -3.19660367074
+2^3P Omega= 8: Q3 exact 4.34977911101 quad 4.34977911101; beyond a6 -3.38090869976, a7 0.0216469482858, remainder -3.40255564805 (-0.46327292 MHz) [step var 3.9e-19]; class T remainder -3.19657309227
+2^3P Omega=10: Q3 exact 4.34976807908 quad 4.34976807908; beyond a6 -3.38089454477, a7 0.0216554853851, remainder -3.40255003016 (-0.46327215 MHz) [step var 2.7e-18]; class T remainder -3.19656780695
+
+wrote n1c_numerics.json (143.6 s)
