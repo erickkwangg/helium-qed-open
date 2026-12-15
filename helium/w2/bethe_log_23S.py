@@ -20,6 +20,13 @@ The rule below was written down before any of the convergence runs it uses had f
     Omega_bulk: (n = 14, B = 3)  6 against 4
     Omega_S:  (n = 14, B = 3)  12 against 8
   A direction with a single step counts with twice its whole effect.
+Amendment (run 2, made and pushed before compare_w2.py was run on the value): two extra runs,
+started after the rule was committed, added a second step in two directions (Omega_bulk 8,
+Omega_S 14). The Omega_bulk step 6 -> 8 is -1.36e-5, four times the first step and of the
+opposite sign: the low-energy part of the basis is not converged. The value stays the main
+line's (at Omega_bulk = 4, Omega_S = 8), so for these two directions u now takes twice the
+LARGEST measured step instead of the first one. This can only enlarge u (here from 1.94e-5 to
+3.94e-5). The first version of bethe_log_23S.json (commit 3cdf12b) had the smaller u.
 All numbers are **estimates**.
 """
 
@@ -44,6 +51,20 @@ def pick(runs, **want):
     return hits[0]
 
 
+def largest_step(runs, key, sizes):
+    """(value after, value before, text) of the largest change between consecutive sizes of one
+    direction, at n = 14, b <= 3 (sizes without a stored run are skipped)."""
+    have = []
+    for size in sizes:
+        try:
+            have.append((size, pick(runs, steps=14, bmax=3, **{key: size})[1]))
+        except LookupError:
+            pass
+    steps = [(abs(b[1] - a[1]), a, b) for a, b in zip(have, have[1:])]
+    _, a, b = max(steps, key=lambda t: t[0])
+    return b[1], a[1], f"n = 14, b <= 3: {key} {b[0]} against {a[0]} (the largest of {len(steps)} measured steps)"
+
+
 def main():
     mpmath.mp.dps = 40
     runs = tc.corrected_runs()
@@ -55,10 +76,8 @@ def main():
               f"n = 18: b <= {b_max} against b <= {b_max - 1}"),
         "n": (pick(runs, steps=22, bmax=3)[1], pick(runs, steps=18, bmax=3)[1], "b <= 3: 22 rungs against 18"),
         "C": (pick(runs, steps=14, bmax=3, cmax=1)[1], pick(runs, steps=14, bmax=3)[1], "n = 14, b <= 3: c <= 1 against c = 0"),
-        "Omega_bulk": (pick(runs, steps=14, bmax=3, omega_bulk=6)[1], pick(runs, steps=14, bmax=3)[1],
-                       "n = 14, b <= 3: Omega_bulk 6 against 4"),
-        "Omega_S": (pick(runs, steps=14, bmax=3, omega_s=12)[1], pick(runs, steps=14, bmax=3)[1],
-                    "n = 14, b <= 3: Omega_S 12 against 8"),
+        "Omega_bulk": largest_step(runs, "omega_bulk", (4, 6, 8)),
+        "Omega_S": largest_step(runs, "omega_s", (8, 12, 14)),
     }
     own = tc.own_hydrogen()
     budget = {k: {"change": mpmath.nstr(a - b, 6), "what": what} for k, (a, b, what) in steps.items()}

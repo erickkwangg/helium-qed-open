@@ -5,7 +5,7 @@
   "lnk0": "4.36403795299514"
  },
  "u": {
-  "lnk0": "1.94e-5"
+  "lnk0": "3.94e-5"
  },
  "main_run": {
   "steps": 18,
@@ -33,12 +33,12 @@
    "what": "n = 14, b <= 3: c <= 1 against c = 0"
   },
   "Omega_bulk": {
-   "change": "3.59155e-6",
-   "what": "n = 14, b <= 3: Omega_bulk 6 against 4"
+   "change": "-1.36214e-5",
+   "what": "n = 14, b <= 3: omega_bulk 8 against 6 (the largest of 2 measured steps)"
   },
   "Omega_S": {
    "change": "-1.8869e-6",
-   "what": "n = 14, b <= 3: Omega_S 12 against 8"
+   "what": "n = 14, b <= 3: omega_s 12 against 8 (the largest of 2 measured steps)"
   }
  }
 }
