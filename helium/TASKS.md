@@ -406,7 +406,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - Proposed follow-ups (owner's decision; no entry added): compute the two 0.03 budget entries (the outer electron's motion at high excitations; relativistic corrections to the core response), which now dominate the model uncertainty; evaluate the three other terms of δH_A with the real wave functions.
 
 ### N6c — Blind check of the overlap-region results for the retardation energy `waived` `checker`
-- Status: in progress (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; steps 2 to 4 open)
+- Status: in progress (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; run 2, 2026-12-15, GitHub Actions, claude-opus-5-5, not blind: step 2 done and compared, step 3's hydrogenic test and step 4's class T done and compared; the two-electron D₃ and δH_A by distance open)
 - Prerequisites: N6
 - Notes: added by N6's lead, as N6's Done-when requires. Run 3 outlined it, but the outline was lost when that run stopped at the Fable usage limit; run 4 wrote it out from the outline in run 3's transcript. Exploratory (D-010). May span several runs; leave precise notes at the end of each. N6's runs 1 to 3 were claude-fable-5-2; run 4 (claude-opus-5-5) added only the sum-rule derivation, which this task does not need to recheck.
   - Blind: do not read `helium/derivation/n6/` (code, outputs, NOTES.md), `tests/test_n6_*.py`, the transcripts of N6's runs in `runs/transcripts/`, N6's entry above beyond this task, or N6's journal entries.
@@ -443,6 +443,30 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - Nothing found so far contradicts the N6 result or its budget (P-066(f)).
   - **Limits.** I saw N6 run 2's journal summary, the task text and P-055's remainders before my numbers existed; I did not open N6's code, notes, tests or transcripts.
   - **Next run:** step 2 (the prefactor, own 1s quadrupole response, expansion, remainder, averages), step 3 (D₃ with Σfw³ = (2/3)⟨|∇₁V|²⟩ derived in code, and the 2s-against-1s test over both exact spectra), step 4 (own transcription of labels `52`, `57` and `69`, own quadrature by distance; Q9, Q19, Q20, Q23). Then extend the comparison and update P-059 and P-065. The cause of the split mismatch is for the lead or the owner (the checker may not read N6's code). Details in NOTES.md section 6.
+- Run 2 (checker, 2026-12-15, GitHub Actions, claude-opus-5-5; exploratory, D-010). Code, outputs and notes in `helium/derivation/n6c/` (NOTES.md sections 8 and 9); tests `tests/test_n6c_quadrupole.py`, `test_n6c_lowenergy.py`, `test_n6c_operators.py`, `test_n6c_alpha6_T.py`.
+  - **Not blind.** To read this entry I printed a range of this file that also held N6's entry, which the blind rule forbids. So run 2 is an independent code path, not a blind one, and nothing from it can make a claim `reproduced`. Each set of numbers was still committed and pushed before its comparison.
+  - **Step 2, the quadrupole term (done):**
+    - Prefactor 1/(12π) derived from the coupling (χ = α₂/6; static −α₂/(2R⁶)).
+    - Own 1s quadrupole spectrum, in closed form, checked against six exact moments from commutators (15/Z⁶ … 104Z⁴/5).
+    - Expansion and far zone exact. First remainder term +(13/15)Z⁴α⁶/R².
+    - Remainders with the contact weight: **+0.005 271 7 (2³S), +0.005 524 6 (2³P) α⁷m** (estimates; Ω and grid changes ≤ 10⁻⁷). 75% of the quadrupole remainder comes from core excitations below 10 Z² hartree.
+  - **Comparison with P-059: 32 of 33 rows agree.** That includes all exact coefficients, the remainder by distance, and the 2³S and 2³P averages.
+    - The one difference is the hydrogenic 2s test value: claim +0.0186, mine +0.018 26. 70% of it comes from R < 0.5 a.u., which carries 0.4% (2³S) and 3.4% (2³P) of the helium averages, so the result is not affected.
+    - P-059(e)'s −5/24 and κ = 1/10 are not checked (arithmetic only).
+  - **Step 3, part:**
+    - Own 2s spectrum (closed form, four sum rules to 10⁻¹³). D₃(2s vs 1s) from the two exact spectra is −0.045 431 453 706 630 19, against (1/3)(5/4 − 2 ln 2) (2 × 10⁻¹⁷).
+    - Comparison with P-065(a) and (c): 6 of 6 rows agree.
+    - The two-electron D₃ for 2³S and 2³P is open.
+  - **Step 4, part:**
+    - Own transcription of labels `52`, `56`, `57`, `68`, `69` (arXiv:physics/0411168v1, fw.tex).
+    - Exact frozen-core limits: class T Z²/(4R²), first term of δH_A Z²/(12R²); their sum is Z²/(3R²), the α⁶ term.
+    - Class T by the distance of the farther electron, with my own quadrature: 2³S 0.109 884 + 0.015 377, 2³P 0.106 774 + 0.022 241. Nearer current over model 1.376 → 1.002 (2³S) and 1.094 → 1.002 (2³P) from R = 1 to 10 a.u.
+    - Comparison with P-065(e): 24 of 26 rows agree. Two marginal 2³P rows differ: ⟨p₁r₁₂⁻²p₁⟩ at Ω = 8 against PYP21 as quoted (it agrees at Ω = 10), and the ratio at R = 1 (1.093 47 against the printed 1.094).
+  - **So far nothing contradicts the N6 result or its budget (P-066(f)).** What run 2 checked is the quadrupole entry, the method behind the low-excitation entry, and class T at α⁶.
+  - **Next run** (NOTES.md section 9):
+    - (a) the two-electron D₃ for 2³S and 2³P, after deriving in code which sum rule applies;
+    - (b) the first term of δH_A by distance, and PYP21 Table 4 read by the checker for Q9, Q19, Q20, Q23;
+    - (c) the "Checked by" cells of P-065 and P-066.
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo

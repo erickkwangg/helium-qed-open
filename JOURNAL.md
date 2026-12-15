@@ -1171,3 +1171,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: `tests/test_n6c_kernel.py` (now 7 tests) passes. The fast set was run once for this run (entry above).
 - Next: as in the entry above. Step 2 continues from `helium/derivation/n6c/NOTES.md` sections 5b and 6.
 - Status: in progress
+
+## 2026-12-15 18:02 UTC — N6c Blind check of the overlap-region results for the retardation energy (run 2)
+- Did: second run of the check of N6 (checker, claude-opus-5-5, max effort; exploratory, D-010). Code and notes in `helium/derivation/n6c/` (NOTES.md sections 8 and 9). Each set of numbers was committed and pushed before its comparison.
+  - Step 2, the quadrupole term: derived and computed with my own spectrum.
+  - Step 3: the exact hydrogenic test of the low-excitation correction.
+  - Step 4: my own transcription of the published operators, and class T at α⁶ by distance.
+- Found (estimates unless marked exact):
+  - **Not blind.** To read N6c's entry I printed part of TASKS.md that also held N6's own notes, which the task forbids. So this run is independent code but not blind, and no claim can become `reproduced` from it. I kept unchecked target values out of my notes for the next run.
+  - **Quadrupole term: agrees with P-059 in 32 of 33 items.**
+    - Its prefactor follows from the coupling.
+    - My 1s quadrupole spectrum reproduces six exact sum rules.
+    - The expansion and the far zone agree exactly.
+    - The remainders beyond α⁷ are +0.005 271 7 (2³S) and +0.005 524 6 (2³P) α⁷m, as N6 has them.
+    - One test value differs: a hydrogenic 2s orbital gives +0.018 26 against N6's +0.0186. 70% of it comes from within 0.5 a.u. of the nucleus. 2³S and 2³P have almost no weight there, so their numbers are not affected.
+  - **Low-excitation test: agrees** (6 of 6 items of P-065).
+    - The 2s-against-1s difference from both exact spectra is −0.045 431 453 706 630 19.
+    - The closed form (1/3)(5/4 − 2 ln 2) differs from it by 2 × 10⁻¹⁷.
+  - **Class T at α⁶: agrees with P-065(e)** in 24 of 26 items. Two 2³P items differ, both at the last printed digit.
+    - The current of the inner electron exceeds the simple model by 38% at 1 a.u. and by 0.2% at 10 a.u. (2³S).
+    - So the large-distance part matches N1's potential.
+  - Exact frozen-core limits of both published operators add up to N1's α⁶ term, split 3 : 1 between classes T and CT.
+  - **Nothing so far contradicts N6's result** (2³S −3.63 ± 0.10, 2³P −3.39 ± 0.10 α⁷m) **or its budget.** Still open: the two-electron low-excitation correction and the class-CT operator by distance.
+  - Caught in my own work:
+    - a wrong prefactor in my 2s continuum (2¹⁴/3 instead of 2¹⁵/3); a sum rule caught it before any comparison;
+    - a missing breakpoint where the two electrons meet; one expectation value came out 7 × 10⁻⁵ low until I fixed it. I found that after reading the target value.
+  - Nothing in the papers or files asked me to act outside the rules.
+- Tests: the fast set (`python -m pytest -m "not slow"`), run once mid-run, after the quadrupole files: 390 passed, 6 skipped, none failed (5 min). My five N6c test files (20 tests, four of them new this run) pass after the last change, together with `tests/test_smoke.py` and `tests/test_agent_tools.py` (40 passed). CI's last full run (d951ca4) was cancelled, not failed, so there was nothing to fix first.
+- Next: N6c run 3: the two-electron low-excitation correction, deriving first which sum rule applies; then the first term of the retardation operator by distance, with PYP21 Table 4 read myself. Then the claim cells of P-065 and P-066. Proposal for the owner: since this run was not blind, a fresh checker that has not seen N6's notes would be needed before any N6 claim can be `reproduced`. The setup phase is not complete.
+- Status: in progress
