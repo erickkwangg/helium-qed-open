@@ -106,3 +106,19 @@ def test_2s_core_stress_test(mod, res):
         assert abs(b + c - mp.mpf(1) / 6) < mp.mpf(10)**-15
     finally:
         mp.mp.dps = old
+
+
+def test_sizes_script():
+    """n6_sizes.py: the exact penetration shift of the 1s level and the two sizes quoted in NOTES section 6."""
+    import subprocess
+    import sys
+
+    out = subprocess.run([sys.executable, os.path.join(N6, "n6_sizes.py")], capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    assert "all checks passed" in out.stdout
+    assert out.stdout == open(os.path.join(N6, "n6_sizes_output.txt")).read()
+    # independent recomputation of the two numbers at r2 = 1 a.u., Z = 2
+    pen = -mp.exp(-4) * 3
+    pol = -mp.mpf(9) / (4 * 16)
+    assert abs(pen + mp.mpf("0.05495")) < 1e-5 and abs(pol + mp.mpf("0.140625")) < 1e-12
+    assert "-0.05495" in out.stdout and "-0.14062" in out.stdout
