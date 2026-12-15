@@ -79,3 +79,23 @@ def test_committed_kernel_and_fold_results():
         sh = fold[f"{st}_split"]["shares"]
         for key, val in zip(("below_2Z2", "below_10Z2", "below_172Z2"), lo):
             assert abs(sh[key] - val) < 1e-4, (st, key, sh[key])
+
+
+def test_committed_class_ct_and_comparison():
+    ct = json.loads((D / "n6c_ct.json").read_text())
+    x = sp.Symbol("x", positive=True)
+    near = sp.sympify(ct["near_zone"]).subs(sp.Symbol("x"), x)
+    want = sp.pi / (2 * x**4) - sp.Rational(2, 3) / x**3 + sp.pi / (8 * x**2) \
+        + sp.Rational(2, 15) * (sp.log(x) + sp.EulerGamma - sp.Rational(23, 15)) / x
+    assert sp.simplify(near - want) == 0
+    assert sp.simplify(sp.sympify(ct["J_CT_rem_0"]) + sp.pi / 48) == 0
+    assert abs(ct["results"]["2^3S_Omega10"] + 0.2206250) < 2e-7
+    assert abs(ct["results"]["2^3P_Omega10"] + 0.2059822) < 2e-7
+    cmp_ = json.loads((D / "n6c_compare.json").read_text())
+    rows = cmp_["rows"]
+    assert len(rows) == 50 and sum(r["agree"] for r in rows) == 36
+    differ = {r["item"] for r in rows if not r["agree"]}
+    # every difference is in a split by core excitation energy (shares or partial sums), none in a total
+    assert all("share" in it or "half is reached" in it or "below" in it for it in differ)
+    spl = ct["results"]["split"]
+    assert abs(spl["2^3S"]["below"]["10"] + 0.0179115) < 2e-7 and abs(spl["2^3P"]["below"]["10"] + 0.0169314) < 2e-7

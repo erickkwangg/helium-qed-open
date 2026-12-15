@@ -1,0 +1,65 @@
+N6c run 1: comparison of the checker's step-1 numbers with the claim texts (typed in by the checker)
+A. Per-excitation function, exact coefficients (claim's g = x J)
+  P-058  g: coefficient of 1/x^3 (pi/2)                             claim +1.570796327  checker +1.570796327  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+  P-058  g: coefficient of 1/x^2 (-7/6)                             claim -1.166666667  checker -1.166666667  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+  P-058  g: coefficient of 1/x (pi/2)                               claim +1.570796327  checker +1.570796327  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+  P-058  g: alpha^7 constant minus ln2 - gamma (-193/165)           claim -1.16969697  checker -1.16969697  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+  P-058  rho: coefficient of x (-2 pi/3)                            claim -2.094395102  checker -2.094395102  |diff| 4.4e-16  tol 1.0e-15  AGREE 
+  P-058  rho: coefficient of x^2 ln x (-92/105)                     claim -0.8761904762  checker -0.8761904762  |diff| 0.0e+00  tol 1.0e-15  AGREE 
+  P-058  rho: x^2 constant -(92/105)(ln2+gamma) + 17662/11025       claim +0.4889156384  checker +0.4889156384  |diff| 5.6e-17  tol 1.0e-14  AGREE 
+  P-066  far zone g: 1/x^4 (11/4)                                   claim +2.75  checker +2.75  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+  P-066  far zone g: 1/x^5 (-3 pi/2)                                claim -4.71238898  checker -4.71238898  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+  P-066  far zone g: 1/x^6 (23/4)                                   claim +5.75  checker +5.75  |diff| 0.0e+00  tol 0.0e+00  AGREE 
+B. Remainders beyond alpha^7 (alpha^7 m); tolerance = half a unit of the printed digit + the claim's u
+  P-058  2^3S remainder (Omega = 10)                                claim -3.646486  checker -3.646486515  |diff| 5.1e-07  tol 3.1e-06  AGREE 
+  P-058  2^3P remainder (Omega = 10)                                claim -3.40255  checker -3.402550031  |diff| 3.1e-08  tol 1.2e-05  AGREE 
+  P-058  2^3S Omega 8 -> 10 change (1.3e-6)                         claim +1.3e-06  checker +1.292989528e-06  |diff| 7.0e-09  tol 5.0e-08  AGREE 
+  P-058  2^3P Omega 8 -> 10 change (5.6e-6)                         claim +5.6e-06  checker +5.617889168e-06  |diff| 1.8e-08  tol 5.0e-08  AGREE 
+  P-066  2^3S total remainder in (c)                                claim -3.646486  checker -3.646486515  |diff| 5.1e-07  tol 3.1e-06  AGREE 
+  P-066  2^3P total remainder in (c)                                claim -3.40255  checker -3.402550031  |diff| 3.1e-08  tol 1.2e-05  AGREE 
+C. Shares of the remainder by core excitation energy (2^3S; claim: 2^3P within 0.1%)
+  P-058  2^3S share below 2 Z^2 hartree (2.8%)                      claim +2.8  checker +2.894176515  |diff| 9.4e-02  tol 5.0e-02  DIFFER 
+  P-058  2^3S share below 10 Z^2 hartree (13.0%)                    claim +13  checker +12.96007984  |diff| 4.0e-02  tol 5.0e-02  AGREE 
+  P-059  share below 2 Z^2 hartree quoted in (f) (2.8%)             claim +2.8  checker +2.894176515  |diff| 9.4e-02  tol 5.0e-02  DIFFER 
+  P-058  2^3S share below 172 Z^2 ('half is reached at')            claim +50  checker +49.89413718  |diff| 1.1e-01  tol 2.0e-01  AGREE (the claim gives the energy, not a share; see part D)
+  P-058  2^3P share below_2Z2 minus 2^3S share (within 0.1%)        claim +0  checker +0.0412395028  |diff| 4.1e-02  tol 1.0e-01  AGREE 
+  P-058  2^3P share below_10Z2 minus 2^3S share (within 0.1%)       claim +0  checker +0.1046459834  |diff| 1.0e-01  tol 1.0e-01  DIFFER 
+  P-058  2^3P share below_172Z2 minus 2^3S share (within 0.1%)      claim +0  checker +0.05061216833  |diff| 5.1e-02  tol 1.0e-01  AGREE 
+
+D. POST-COMPARISON diagnostics (computed after reading the claims; not blind)
+  2^3S: total -3.6464865; cumulative shares below w = 0.5: 0.300%, 1: 1.150%, 2: 2.894%, 5: 7.396%, 10: 12.960%, 50: 32.489%, 300: 57.235%, 1000: 70.824%, 10000: 87.339% Z^2 hartree
+  2^3S: half of the remainder from w below 173.34 Z^2 hartree
+  2^3P: total -3.4025500; cumulative shares below w = 0.5: 0.305%, 1: 1.169%, 2: 2.935%, 5: 7.477%, 10: 13.065%, 50: 32.585%, 300: 57.267%, 1000: 70.832%, 10000: 87.333% Z^2 hartree
+  2^3P: half of the remainder from w below 172.70 Z^2 hartree
+  P-058  POST: 2^3S cumulative share below 0.5 Z^2 hartree          claim +0.3  checker +0.2998509832  |diff| 1.5e-04  tol 5.0e-02  AGREE (post-comparison)
+  P-058  POST: 2^3S cumulative share below 1 Z^2 hartree            claim +1.2  checker +1.149984632  |diff| 5.0e-02  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S cumulative share below 2 Z^2 hartree            claim +2.8  checker +2.894176515  |diff| 9.4e-02  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S cumulative share below 5 Z^2 hartree            claim +7.5  checker +7.396462633  |diff| 1.0e-01  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S cumulative share below 10 Z^2 hartree           claim +13  checker +12.96007984  |diff| 4.0e-02  tol 5.0e-02  AGREE (post-comparison)
+  P-058  POST: 2^3S cumulative share below 50 Z^2 hartree           claim +32.7  checker +32.48908279  |diff| 2.1e-01  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S cumulative share below 300 Z^2 hartree          claim +57.4  checker +57.23471912  |diff| 1.7e-01  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S cumulative share below 1000 Z^2 hartree         claim +70.9  checker +70.82418457  |diff| 7.6e-02  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S cumulative share below 10000 Z^2 hartree        claim +87.5  checker +87.33867059  |diff| 1.6e-01  tol 5.0e-02  DIFFER (post-comparison)
+  P-058  POST: 2^3S energy where half is reached (172 Z^2)          claim +172  checker +173.3387983  |diff| 1.3e+00  tol 5.0e-01  DIFFER (post-comparison)
+  P-058(d) integral by the Mellin route: pi*Itil(1/2) = -424*pi**(3/2)/231 = -10.2206539855266; a_c = (3 pi/4) C (integral) = -848*sqrt(2)*pi**(3/2)/231 = -28.9083749653087
+  numerical int x^-1/2 J_rem dx with the checker's float64 J_rem: -10.2206539854
+  P-058  POST: int x^-3/2 rho dx (-10.220654)                       claim -10.220654  checker -10.22065399  |diff| 1.4e-08  tol 5.0e-07  AGREE (post-comparison)
+  P-058  POST: a_c (-28.908374965; exact -848 sqrt2 pi^3/2/231)     claim -28.90837497  checker -28.90837497  |diff| 3.1e-10  tol 5.0e-10  AGREE (post-comparison)
+E. Class CT (n6c_ct.py, written after reading the claims: POST-COMPARISON, independent code path)
+  P-066  POST: g_CT 1/x^3 (pi/2)                                    claim +1.570796327  checker +1.570796327  |diff| 0.0e+00  tol 1.0e-15  AGREE (post-comparison)
+  P-066  POST: g_CT 1/x^2 (-2/3)                                    claim -0.6666666667  checker -0.6666666667  |diff| 0.0e+00  tol 1.0e-15  AGREE (post-comparison)
+  P-066  POST: g_CT 1/x (pi/8)                                      claim +0.3926990817  checker +0.3926990817  |diff| 0.0e+00  tol 1.0e-15  AGREE (post-comparison)
+  P-066  POST: g_CT ln x coefficient (2/15)                         claim +0.1333333333  checker +0.1333333333  |diff| 0.0e+00  tol 1.0e-15  AGREE (post-comparison)
+  P-066  POST: g_CT x coefficient (-pi/48)                          claim -0.06544984695  checker -0.06544984695  |diff| 1.4e-17  tol 1.0e-15  AGREE (post-comparison)
+  P-066  POST: class-CT remainder 2^3S (-0.220625)                  claim -0.220625  checker -0.220624985  |diff| 1.5e-08  tol 9.0e-07  AGREE (post-comparison)
+  P-066  POST: class-CT remainder 2^3P (-0.205982)                  claim -0.205982  checker -0.2059822233  |diff| 2.2e-07  tol 9.0e-07  AGREE (post-comparison)
+  P-066  POST: CT Omega 8 -> 10 change (< 4e-7), 2^3P               claim +0  checker +3.325689737e-07  |diff| 3.3e-07  tol 4.0e-07  AGREE (post-comparison)
+  P-066  POST: CT share of the total, 2^3S (6.05%)                  claim +6.05  checker +6.05034419  |diff| 3.4e-04  tol 5.0e-03  AGREE (post-comparison)
+  P-066  POST: CT share of the total, 2^3P (6.05%)                  claim +6.05  checker +6.05376031  |diff| 3.8e-03  tol 5.0e-03  AGREE (post-comparison)
+  P-066  POST: CT share below 2 Z^2 hartree, 2^3S (1.6%)            claim +1.6  checker +1.632033561  |diff| 3.2e-02  tol 5.0e-02  AGREE (post-comparison)
+  P-066  POST: CT share below 10 Z^2 hartree, 2^3S (8.1%)           claim +8.1  checker +8.118512986  |diff| 1.9e-02  tol 5.0e-02  AGREE (post-comparison)
+  P-066  POST: CT share below 100 Z^2 hartree, 2^3S (32.0%)         claim +32  checker +32.58392579  |diff| 5.8e-01  tol 5.0e-01  DIFFER (post-comparison)
+  P-066  POST: CT below 10 Z^2 hartree, 2^3S (-0.01795)             claim -0.01795  checker -0.01791146805  |diff| 3.9e-05  tol 5.4e-06  DIFFER (post-comparison)
+  P-066  POST: CT below 10 Z^2 hartree, 2^3P (-0.01697)             claim -0.01697  checker -0.01693141939  |diff| 3.9e-05  tol 5.4e-06  DIFFER (post-comparison)
+
+Summary: 36 of 50 comparisons agree; differ: P-058 2^3S share below 2 Z^2 hartree (2.8%); P-059 share below 2 Z^2 hartree quoted in (f) (2.8%); P-058 2^3P share below_10Z2 minus 2^3S share (within 0.1%); P-058 POST: 2^3S cumulative share below 1 Z^2 hartree; P-058 POST: 2^3S cumulative share below 2 Z^2 hartree; P-058 POST: 2^3S cumulative share below 5 Z^2 hartree; P-058 POST: 2^3S cumulative share below 50 Z^2 hartree; P-058 POST: 2^3S cumulative share below 300 Z^2 hartree; P-058 POST: 2^3S cumulative share below 1000 Z^2 hartree; P-058 POST: 2^3S cumulative share below 10000 Z^2 hartree; P-058 POST: 2^3S energy where half is reached (172 Z^2); P-066 POST: CT share below 100 Z^2 hartree, 2^3S (32.0%); P-066 POST: CT below 10 Z^2 hartree, 2^3S (-0.01795); P-066 POST: CT below 10 Z^2 hartree, 2^3P (-0.01697)

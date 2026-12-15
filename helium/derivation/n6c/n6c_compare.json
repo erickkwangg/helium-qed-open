@@ -1,0 +1,486 @@
+{
+ "rows": [
+  {
+   "claim": "P-058",
+   "item": "g: coefficient of 1/x^3 (pi/2)",
+   "claim_value": 1.5707963267948966,
+   "checker_value": 1.5707963267948966,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "g: coefficient of 1/x^2 (-7/6)",
+   "claim_value": -1.1666666666666667,
+   "checker_value": -1.1666666666666667,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "g: coefficient of 1/x (pi/2)",
+   "claim_value": 1.5707963267948966,
+   "checker_value": 1.5707963267948966,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "g: alpha^7 constant minus ln2 - gamma (-193/165)",
+   "claim_value": -1.1696969696969697,
+   "checker_value": -1.1696969696969697,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "rho: coefficient of x (-2 pi/3)",
+   "claim_value": -2.0943951023931953,
+   "checker_value": -2.0943951023931957,
+   "tol": 1e-15,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "rho: coefficient of x^2 ln x (-92/105)",
+   "claim_value": -0.8761904761904762,
+   "checker_value": -0.8761904761904762,
+   "tol": 1e-15,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "rho: x^2 constant -(92/105)(ln2+gamma) + 17662/11025",
+   "claim_value": 0.48891563835302687,
+   "checker_value": 0.4889156383530268,
+   "tol": 1e-14,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-066",
+   "item": "far zone g: 1/x^4 (11/4)",
+   "claim_value": 2.75,
+   "checker_value": 2.75,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-066",
+   "item": "far zone g: 1/x^5 (-3 pi/2)",
+   "claim_value": -4.71238898038469,
+   "checker_value": -4.71238898038469,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-066",
+   "item": "far zone g: 1/x^6 (23/4)",
+   "claim_value": 5.75,
+   "checker_value": 5.75,
+   "tol": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3S remainder (Omega = 10)",
+   "claim_value": -3.646486,
+   "checker_value": -3.6464865147374086,
+   "tol": 3.1e-06,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3P remainder (Omega = 10)",
+   "claim_value": -3.40255,
+   "checker_value": -3.402550031005889,
+   "tol": 1.15e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3S Omega 8 -> 10 change (1.3e-6)",
+   "claim_value": 1.3e-06,
+   "checker_value": 1.2929895278901427e-06,
+   "tol": 5e-08,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3P Omega 8 -> 10 change (5.6e-6)",
+   "claim_value": 5.6e-06,
+   "checker_value": 5.617889167641721e-06,
+   "tol": 5e-08,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-066",
+   "item": "2^3S total remainder in (c)",
+   "claim_value": -3.646486,
+   "checker_value": -3.6464865147374086,
+   "tol": 3.1e-06,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-066",
+   "item": "2^3P total remainder in (c)",
+   "claim_value": -3.40255,
+   "checker_value": -3.402550031005889,
+   "tol": 1.15e-05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3S share below 2 Z^2 hartree (2.8%)",
+   "claim_value": 2.8,
+   "checker_value": 2.8941765145227607,
+   "tol": 0.05,
+   "agree": false,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3S share below 10 Z^2 hartree (13.0%)",
+   "claim_value": 13.0,
+   "checker_value": 12.96007983931034,
+   "tol": 0.05,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-059",
+   "item": "share below 2 Z^2 hartree quoted in (f) (2.8%)",
+   "claim_value": 2.8,
+   "checker_value": 2.8941765145227607,
+   "tol": 0.05,
+   "agree": false,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3S share below 172 Z^2 ('half is reached at')",
+   "claim_value": 50.0,
+   "checker_value": 49.89413718092724,
+   "tol": 0.2,
+   "agree": true,
+   "note": "(the claim gives the energy, not a share; see part D)"
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3P share below_2Z2 minus 2^3S share (within 0.1%)",
+   "claim_value": 0.0,
+   "checker_value": 0.04123950279698099,
+   "tol": 0.1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3P share below_10Z2 minus 2^3S share (within 0.1%)",
+   "claim_value": 0.0,
+   "checker_value": 0.10464598341649589,
+   "tol": 0.1,
+   "agree": false,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "2^3P share below_172Z2 minus 2^3S share (within 0.1%)",
+   "claim_value": 0.0,
+   "checker_value": 0.05061216832678017,
+   "tol": 0.1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 0.5 Z^2 hartree",
+   "claim_value": 0.3,
+   "checker_value": 0.2998509831647375,
+   "tol": 0.05,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 1 Z^2 hartree",
+   "claim_value": 1.2,
+   "checker_value": 1.1499846322645664,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 2 Z^2 hartree",
+   "claim_value": 2.8,
+   "checker_value": 2.894176514522488,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 5 Z^2 hartree",
+   "claim_value": 7.5,
+   "checker_value": 7.3964626334443455,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 10 Z^2 hartree",
+   "claim_value": 13.0,
+   "checker_value": 12.960079839309872,
+   "tol": 0.05,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 50 Z^2 hartree",
+   "claim_value": 32.7,
+   "checker_value": 32.48908279193761,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 300 Z^2 hartree",
+   "claim_value": 57.4,
+   "checker_value": 57.23471912302652,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 1000 Z^2 hartree",
+   "claim_value": 70.9,
+   "checker_value": 70.82418457110903,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S cumulative share below 10000 Z^2 hartree",
+   "claim_value": 87.5,
+   "checker_value": 87.33867058665963,
+   "tol": 0.05,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: 2^3S energy where half is reached (172 Z^2)",
+   "claim_value": 172,
+   "checker_value": 173.33879834041,
+   "tol": 0.5,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: int x^-3/2 rho dx (-10.220654)",
+   "claim_value": -10.220654,
+   "checker_value": -10.220653985526598,
+   "tol": 5e-07,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-058",
+   "item": "POST: a_c (-28.908374965; exact -848 sqrt2 pi^3/2/231)",
+   "claim_value": -28.908374965,
+   "checker_value": -28.908374965308685,
+   "tol": 5e-10,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: g_CT 1/x^3 (pi/2)",
+   "claim_value": 1.5707963267948966,
+   "checker_value": 1.5707963267948966,
+   "tol": 1e-15,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: g_CT 1/x^2 (-2/3)",
+   "claim_value": -0.6666666666666666,
+   "checker_value": -0.6666666666666666,
+   "tol": 1e-15,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: g_CT 1/x (pi/8)",
+   "claim_value": 0.39269908169872414,
+   "checker_value": 0.39269908169872414,
+   "tol": 1e-15,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: g_CT ln x coefficient (2/15)",
+   "claim_value": 0.13333333333333333,
+   "checker_value": 0.13333333333333333,
+   "tol": 1e-15,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: g_CT x coefficient (-pi/48)",
+   "claim_value": -0.06544984694978735,
+   "checker_value": -0.06544984694978737,
+   "tol": 1e-15,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: class-CT remainder 2^3S (-0.220625)",
+   "claim_value": -0.220625,
+   "checker_value": -0.2206249849687304,
+   "tol": 9e-07,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: class-CT remainder 2^3P (-0.205982)",
+   "claim_value": -0.205982,
+   "checker_value": -0.2059822233014862,
+   "tol": 9e-07,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT Omega 8 -> 10 change (< 4e-7), 2^3P",
+   "claim_value": 0.0,
+   "checker_value": 3.3256897374878136e-07,
+   "tol": 4e-07,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT share of the total, 2^3S (6.05%)",
+   "claim_value": 6.05,
+   "checker_value": 6.050344189593639,
+   "tol": 0.005,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT share of the total, 2^3P (6.05%)",
+   "claim_value": 6.05,
+   "checker_value": 6.05376030989887,
+   "tol": 0.005,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT share below 2 Z^2 hartree, 2^3S (1.6%)",
+   "claim_value": 1.6,
+   "checker_value": 1.632033561265217,
+   "tol": 0.05,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT share below 10 Z^2 hartree, 2^3S (8.1%)",
+   "claim_value": 8.1,
+   "checker_value": 8.118512985583395,
+   "tol": 0.05,
+   "agree": true,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT share below 100 Z^2 hartree, 2^3S (32.0%)",
+   "claim_value": 32.0,
+   "checker_value": 32.58392578631858,
+   "tol": 0.5,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT below 10 Z^2 hartree, 2^3S (-0.01795)",
+   "claim_value": -0.01795,
+   "checker_value": -0.017911468054075598,
+   "tol": 5.400000000000001e-06,
+   "agree": false,
+   "note": "(post-comparison)"
+  },
+  {
+   "claim": "P-066",
+   "item": "POST: CT below 10 Z^2 hartree, 2^3P (-0.01697)",
+   "claim_value": -0.01697,
+   "checker_value": -0.01693141938576134,
+   "tol": 5.400000000000001e-06,
+   "agree": false,
+   "note": "(post-comparison)"
+  }
+ ],
+ "diagnostics": {
+  "2^3S": {
+   "shares": {
+    "0.5": 0.002998509831647375,
+    "1": 0.011499846322645663,
+    "2": 0.02894176514522488,
+    "5": 0.07396462633444345,
+    "10": 0.1296007983930987,
+    "50": 0.3248908279193761,
+    "300": 0.5723471912302652,
+    "1000": 0.7082418457110903,
+    "10000.0": 0.8733867058665963
+   },
+   "half_point_Z2": 173.33879834041,
+   "total": -3.6464865147374823
+  },
+  "2^3P": {
+   "shares": {
+    "0.5": 0.0030515276401941074,
+    "1": 0.011686993834567104,
+    "2": 0.02935416017319465,
+    "5": 0.0747670300370268,
+    "10": 0.1306472582272636,
+    "50": 0.3258472615170518,
+    "300": 0.5726744631039539,
+    "1000": 0.7083151665637408,
+    "10000.0": 0.8733255079021376
+   },
+   "half_point_Z2": 172.69910322502255,
+   "total": -3.4025500310059584
+  }
+ }
+}

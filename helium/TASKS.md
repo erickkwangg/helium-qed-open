@@ -406,7 +406,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - Proposed follow-ups (owner's decision; no entry added): compute the two 0.03 budget entries (the outer electron's motion at high excitations; relativistic corrections to the core response), which now dominate the model uncertainty; evaluate the three other terms of δH_A with the real wave functions.
 
 ### N6c — Blind check of the overlap-region results for the retardation energy `waived` `checker`
-- Status: todo
+- Status: in progress (run 1, 2026-12-15, GitHub Actions, claude-opus-5-5: step 1 and its comparison done; steps 2 to 4 open)
 - Prerequisites: N6
 - Notes: added by N6's lead, as N6's Done-when requires. Run 3 outlined it, but the outline was lost when that run stopped at the Fable usage limit; run 4 wrote it out from the outline in run 3's transcript. Exploratory (D-010). May span several runs; leave precise notes at the end of each. N6's runs 1 to 3 were claude-fable-5-2; run 4 (claude-opus-5-5) added only the sum-rule derivation, which this task does not need to recheck.
   - Blind: do not read `helium/derivation/n6/` (code, outputs, NOTES.md), `tests/test_n6_*.py`, the transcripts of N6's runs in `runs/transcripts/`, N6's entry above beyond this task, or N6's journal entries.
@@ -420,6 +420,28 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   5. Commit your numbers. Then compare them by script with the claim texts P-058, P-059, P-065 and P-066, within their stated u.
   6. Say in your notes whether anything you found contradicts the N6 result or its budget (P-066(f)).
 - Done when: your numbers are committed before the comparison, the comparison script's output is committed, and the "Checked by" column of P-058, P-059, P-065 and P-066 is updated. Set them to `reproduced` only if they agree within u and the code path is independent (CLAUDE.md).
+- Run 1 (checker, 2026-12-15; exploratory, D-010). Code, outputs and notes in `helium/derivation/n6c/` (NOTES.md has the details and the rerun commands); test `tests/test_n6c_kernel.py`.
+  - **Step 1, blind** (committed and pushed in f30e071 before any N6 claim row was read):
+    - Per-excitation function from my own transcription of `ION-ALL`, by Mellin transform: V_w = (f w³α⁶/π)J(x).
+      - Near zone (π/2)/x⁴ − (7/6)/x³ + (π/2)/x² + (22/15)[ln x + ln 2 + γ − 193/165]/x. **−193/165 reproduced** (exact).
+      - Beyond α⁷ the function starts with the constant −2π/3.
+      - Far zone (11/4)/x⁵ − (3π/2)/x⁶ + (23/4)/x⁷ (exact).
+      - Checked against the printed k-integral with its Abel factor (4 × 10⁻⁷) and against P-054(a)'s imaginary-frequency form (10⁻³⁸).
+    - My own He⁺ 1s spectrum: sum rules to 3 × 10⁻¹², Bethe log to 10⁻¹². Contact weights from H3's states (exact Q1 and Q3 to 10⁻¹²).
+    - Remainders beyond α⁷ (estimates): **2³S −3.646 486 5 (u 2.6 × 10⁻⁶), 2³P −3.402 550 0 (u 1.1 × 10⁻⁵)**. Hydrogenic 2s, 2p, 3d as in P-055(b) and P-056(b).
+    - Shares below 2, 10, 172 Z² hartree: 2.894, 12.960, 49.894% (2³S); 2.935, 13.065, 49.939% (2³P).
+  - **After reading the claims** (independent code, not blind):
+    - Class CT from the cross term 2 Tr G_L G_T of the dipole propagator. Its shares of the u², u⁴, u⁵, u⁶ coefficients are 1, 1/4, 1/11, 1/32 (P-054(c)'s class split).
+    - CT per excitation: (π/2)/x⁴ − (2/3)/x³ + (π/8)/x² + (2/15)[ln x + γ − 23/15]/x − π/48; far zone 4/x⁵.
+    - Folded: −0.220 625 0 (2³S) and −0.205 982 2 (2³P), 6.05% of the totals. Below 2, 10, 100 Z² hartree: 1.63, 8.12, 32.58% (2³S); below 10 Z²: −0.017 911 and −0.016 931.
+    - P-058(d)'s integral is πĨ(1/2) = −424π^{3/2}/231 exactly, so a_c = −848√2π^{3/2}/231.
+  - **Comparison** (`n6c_compare.py`): 36 of 50 rows agree. All exact coefficients and all remainders (total and CT) agree.
+    - **Differ:** P-058(c)'s cumulative shares by core excitation energy, by up to 0.2 points. Claim against mine: 2.8 against 2.894% below 2 Z² (also quoted in P-059(f)); 32.7 against 32.489% below 50 Z²; 87.5 against 87.339% below 10⁴ Z². Half is reached at 173.3 Z² hartree, against the claim's 172.
+    - Class CT's split (P-066(c)) differs the same way: below 10 Z² hartree −0.017 95 and −0.016 97 against my −0.017 911 and −0.016 931; 32% below 100 Z² against 32.58%.
+    - My cuts are exact, and the pieces add up to the total to 10⁻¹³. Every total agrees; only partial sums at energy cuts differ. The shares are descriptive, so the result and its budget are not affected.
+    - Nothing found so far contradicts the N6 result or its budget (P-066(f)).
+  - **Limits.** I saw N6 run 2's journal summary, the task text and P-055's remainders before my numbers existed; I did not open N6's code, notes, tests or transcripts.
+  - **Next run:** step 2 (quadrupole, own derivation), step 3 (D₃ with Σfw³ = (2/3)⟨|∇₁V|²⟩ derived in code, and the 2s-against-1s test over both exact spectra), step 4 (own transcription of labels `52`, `57` and `69`, own quadrature by distance; Q9, Q19, Q20, Q23). Then extend the comparison and update P-059 and P-065. The cause of the split mismatch is for the lead or the owner (the checker may not read N6's code). Details in NOTES.md section 6.
 
 ### N2b — The complete 1/Z¹ function against the all-order data `waived`
 - Status: todo

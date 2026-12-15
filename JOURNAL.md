@@ -1139,3 +1139,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: The 9σ measurement (Clausen et al. 2025, arXiv:2501.02983) is published as Phys. Rev. A 111, 012817 (2025), doi:10.1103/PhysRevA.111.012817 (Crossref record, checked 2026-12-15); PREREGISTRATION.md cites only the arXiv ID. Its 2021 singlet companion is in Phys. Rev. Lett.
 - Next: N6c, then N2b, R3 (Fable, max) and H5 in the research chain; RV4 then RV5 in the review lane.
 - Status: done
+
+## 2026-12-15 17:20 UTC — N6c Blind check of the overlap-region results for the retardation energy (run 1)
+- Did: first run of the blind check of N6 (checker, claude-opus-5-5; exploratory, D-010). Step 1 of the task, in `helium/derivation/n6c/`:
+  - transcribed the printed potential myself (arXiv:1007.1440v1, LaTeX label `ION-ALL`) and derived, in SymPy, the energy of one core excitation as a function of x = wR/c;
+  - folded its part beyond α⁷ with my own He⁺ 1s oscillator strengths and the 2³S and 2³P contact weights from the project's wave functions;
+  - committed and pushed these numbers (f30e071) before reading N6's claim rows, then compared them by script (`n6c_compare.py`);
+  - after reading the claims, also did class CT (Coulomb–transverse), labelled not blind.
+- Found (estimates unless marked exact):
+  - **The function checks out exactly.** Its expansion (exact) has the α⁴ to α⁶ terms of N1's potential and the α⁷ constant −193/165. Its far zone is 11/4, −3π/2 and 23/4 (the last is the printed 23/(4π)). It also agrees with the printed integral computed directly (4 × 10⁻⁷) and with N1's other form of it (10⁻³⁸).
+  - **The remainders beyond α⁷ agree:** 2³S −3.646 486 5 and 2³P −3.402 550 0 α⁷m, as N6 (P-058) and as N1 and N1c. Class CT (Coulomb–transverse) also agrees: −0.220 625 and −0.205 982, 6.05% of the totals (P-066).
+  - **One small mismatch.** How the remainder divides by core excitation energy is off by up to 0.2 percentage points in N6's table (P-058(c)):
+    - below 2 Z² hartree I get 2.89%, N6 says 2.8%; half the remainder is reached at 173 Z² hartree, N6 says 172;
+    - N6's split of class CT shows the same pattern (below 10 Z² hartree −0.017 95 against my −0.017 911);
+    - every total agrees; only partial sums at energy cuts differ, and nothing in N6's number or its error budget depends on them.
+  - **Nothing so far contradicts N6's result** (2³S −3.63 ± 0.10, 2³P −3.39 ± 0.10 α⁷m) or its budget. But only step 1 of four is checked: the quadrupole term, the low-excitation correction and the α⁶ comparison by distance are not.
+  - Caught in my own work: my first far-zone sum stopped at an exact zero coefficient and kept only three terms; fixed before any comparison.
+  - Limits: before my numbers existed I had seen N6 run 2's journal summary (CLAUDE.md requires reading the last entries), the task text and N1's remainders −3.6465 and −3.4026. I did not open N6's code, notes, tests or transcripts.
+  - Nothing in the paper or the files asked me to act outside the rules.
+- Tests: the fast set (`python -m pytest -m "not slow"`): 382 passed, 6 skipped, 1 failed, 181 slow tests left out (7 min).
+  - The failure is `tests/test_h4_gauge_operator.py::test_committed_output`, the machine-dependent test earlier runs reported (round-off residuals 5.8e-16 against 5.6e-16). This run touched no H4 file, so I left it for the owner. CI passed at 5f697b1.
+  - My new test file `tests/test_n6c_kernel.py` (6 tests, 4 s) passes.
+- Next: N6c run 2: step 2 (the quadrupole term, derived myself), step 3 (the low-excitation correction D₃, with its sum rule derived in code and the 2s-against-1s test), step 4 (my own transcription of labels `52`, `57`, `69` of arXiv:physics/0411168v1 and my own quadrature by distance; Q9, Q19, Q20, Q23). Then the claims' "Checked by" column; P-058 and P-066 stay `derived` until all is checked. Details in `helium/derivation/n6c/NOTES.md` section 6. N2b and R3 also remain; the setup phase is not complete.
+- Status: in progress
