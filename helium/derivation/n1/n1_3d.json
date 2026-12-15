@@ -129,6 +129,38 @@
     "th_minus_exp_with_shift": "0.04991",
     "tension_published": "-2.19",
     "tension_with_shift": "1.57"
+   },
+   {
+    "route": "3^3D_1, route A (Dorrer 1997), DO97 lowered by 0.012 MHz (delta_NR at the natural width)",
+    "th_minus_exp_published": "-0.027",
+    "sigma": "0.061",
+    "th_minus_exp_with_shift": "0.09091",
+    "tension_published": "-0.443",
+    "tension_with_shift": "1.48"
+   },
+   {
+    "route": "3^3D_1, A and B combined, DO97 lowered by 0.012 MHz (delta_NR at the natural width)",
+    "th_minus_exp_published": "0.0326",
+    "sigma": "0.035",
+    "th_minus_exp_with_shift": "0.1505",
+    "tension_published": "0.931",
+    "tension_with_shift": "4.22"
+   },
+   {
+    "route": "3^3D_1, route A (Dorrer 1997), DO97 lowered by 0.027 MHz (at 0.151 Torr)",
+    "th_minus_exp_published": "-0.042",
+    "sigma": "0.061",
+    "th_minus_exp_with_shift": "0.07591",
+    "tension_published": "-0.689",
+    "tension_with_shift": "1.24"
+   },
+   {
+    "route": "3^3D_1, A and B combined, DO97 lowered by 0.027 MHz (at 0.151 Torr)",
+    "th_minus_exp_published": "0.0296",
+    "sigma": "0.035",
+    "th_minus_exp_with_shift": "0.1475",
+    "tension_published": "0.846",
+    "tension_with_shift": "4.14"
    }
   ],
   "interval_th_minus_exp_MHz": "+0.142(39)",

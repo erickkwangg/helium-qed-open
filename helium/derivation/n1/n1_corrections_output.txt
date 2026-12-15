@@ -1,0 +1,33 @@
+N1 part 9: the corrections to the long-range potential, sized (estimates; scaling laws are judgment)
+====================================================================================================
+3d (hydrogenic), relative to 'beyond alpha^6' = -0.8660216 alpha^7m = -117.91 kHz:
+   multipoles beyond dipole            -0.0182 alpha^7m  (   2.1 %;  2.5 kHz)
+   core penetration                  -0.000337 alpha^7m  ( 0.039 %;  0.046 kHz)
+   outer p.A coupling twice          -0.000937 alpha^7m  (  0.11 %;  0.13 kHz)
+   recoil of the outer electron      -0.000469 alpha^7m  ( 0.054 %;  0.064 kHz)
+   outer binding (static limit)       -0.00288 alpha^7m  (  0.33 %;  0.39 kHz)
+   exchange: zero in the weight (phi_3d(0) = 0); inside the potential of order (Int |R_1s R_3d| r^2 dr)^2 = 0.00031  (37.0 Hz)
+
+2^3S (correlated, Omega = 8), relative to the remainder beyond alpha^7 = -3.646488 alpha^7m:
+   multipoles beyond dipole             -0.346 alpha^7m  (   9.5 %)
+   core penetration                    -0.0338 alpha^7m  (  0.93 %)
+   outer p.A coupling twice            -0.0085 alpha^7m  (  0.23 %)
+   recoil of the outer electron       -0.00425 alpha^7m  (  0.12 %)
+   outer binding (static limit)        -0.0153 alpha^7m  (  0.42 %)
+   exchange (in the weight; Hartree product, part 6): +0.228 alpha^7m; the correlated weight includes it
+   exchange inside the potential, of order (Int |R_1s R_2l| r^2 dr)^2 = 0.058 of it: -0.21 alpha^7m (*judgment*: the scaling law is a guess)
+
+2^3P (correlated, Omega = 8), relative to the remainder beyond alpha^7 = -3.402556 alpha^7m:
+   multipoles beyond dipole             -0.367 alpha^7m  (  11.0 %)
+   core penetration                    -0.0541 alpha^7m  (   1.6 %)
+   outer p.A coupling twice           -0.00821 alpha^7m  (  0.24 %)
+   recoil of the outer electron        -0.0041 alpha^7m  (  0.12 %)
+   outer binding (static limit)        -0.0149 alpha^7m  (  0.44 %)
+   exchange (in the weight; Hartree product, part 6): +0.000 alpha^7m; the correlated weight includes it
+   exchange inside the potential, of order (Int |R_1s R_2l| r^2 dr)^2 = 0.031 of it: -0.107 alpha^7m (*judgment*: the scaling law is a guess)
+
+Reading: at 3d the multipole term is the largest, about 2% (an upper size), and every other term is below 0.4%;
+at n = 2 the multipole term is about 10% and the penetration term 1-2%, both mostly from r2 < 4 a.u.; p.A,
+recoil and binding are below 0.5% everywhere, so the sqrt(s) term survives recoil at this order.  These are
+scaling estimates, not computations of the corrections; they size what a two-electron treatment must compute.
+runtime 44 s

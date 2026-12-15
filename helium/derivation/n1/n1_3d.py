@@ -258,6 +258,21 @@ def main():
                   "th_minus_exp_with_shift": mp.nstr(new, 4), "tension_published": mp.nstr(d / sg, 3),
                   "tension_with_shift": mp.nstr(new / sig, 3)})
         say(f"   {name:<46} {mp.nstr(d, 4):>7} ({mp.nstr(d / sg, 2):>4}s) {mp.nstr(new, 4):>7} ({mp.nstr(new / sig, 3):>4}s)")
+    # DO97 quantum-interference shift (arXiv:2103.14365v4, as quoted in RV2 REPORT 1.5): the measured 2^3S_1-3^3D_1
+    # frequency is too high by delta_NR = +0.0124(4) MHz at the natural width, 0.027 MHz at 0.151 Torr; lowering it lowers
+    # th - exp of route A by the same amount.  The A+B combination uses RV2's GLS weights 0.20 (A) and 0.80 (B).
+    say("   Route A with the DO97 interference shift of arXiv:2103.14365v4 (via RV2 1.5) applied, bracketed by two values:")
+    for dl, lab in (("0.012", "delta_NR at the natural width"), ("0.027", "at 0.151 Torr")):
+        dl = mp.mpf(dl)
+        for name, d, sg in (("3^3D_1, route A (Dorrer 1997)", mp.mpf("-0.015") - dl, mp.mpf("0.061")),
+                            ("3^3D_1, A and B combined", mp.mpf("0.035") - mp.mpf("0.20") * dl, mp.mpf("0.035"))):
+            new_ = d + shift
+            sig = mp.sqrt(sg**2 + u_shift**2)
+            C.append({"route": f"{name}, DO97 lowered by {mp.nstr(dl, 3)} MHz ({lab})", "th_minus_exp_published": mp.nstr(d, 4),
+                      "sigma": mp.nstr(sg, 3), "th_minus_exp_with_shift": mp.nstr(new_, 4),
+                      "tension_published": mp.nstr(d / sg, 3), "tension_with_shift": mp.nstr(new_ / sig, 3)})
+            say(f"     {name + ', -' + mp.nstr(dl, 3):<44} {mp.nstr(d, 4):>7} ({mp.nstr(d / sg, 2):>4}s) {mp.nstr(new_, 4):>7}"
+                f" ({mp.nstr(new_ / sig, 3):>4}s)   [{lab}]")
     say("   3^1D_2 - 3^3D_1 interval: th - exp = +0.142(39) MHz (RV2 1.7), 3.7 sigma, with or without the shift: the")
     say("   shift is the same for both levels to < 1 kHz (B), so the interval cannot test it and is unchanged by it.")
     res["C_comparison"] = {"shift_added_to_EI_MHz": mp.nstr(shift, 6), "shift_uncertainty_MHz": mp.nstr(u_shift, 3), "rows": C,

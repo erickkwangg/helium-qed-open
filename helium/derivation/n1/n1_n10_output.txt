@@ -1,0 +1,22 @@
+N1 part 8: the n = 10 values of RV2 REPORT 2.9 from N1's grid (estimates; kHz)
+==========================================================================================
+   10D: alpha^4 1635.09305, alpha^5 -63.300433, alpha^6 9.950962, beyond alpha^6 -3.877693, whole 1577.86588
+   10F: alpha^4 266.953967, alpha^5 -22.607297, alpha^6 7.10783, beyond alpha^6 -3.431865, whole 248.022635
+   10G: alpha^4 70.7832487, alpha^5 -10.550072, alpha^6 5.528312, beyond alpha^6 -3.075788, whole 62.6857008
+   10H: alpha^4 24.5018938, alpha^5 -5.7545848, alpha^6 4.523165, beyond alpha^6 -2.784185, whole 20.4862888
+   10I: alpha^4 10.0341089, alpha^5 -3.4780457, alpha^6 3.827293, beyond alpha^6 -2.540833, whole 7.84252294
+   10K: alpha^4 4.60525791, alpha^5 -2.2607297, alpha^6 3.316987, beyond alpha^6 -2.334685, whole 3.3268308
+   10L: alpha^4 2.29004628, alpha^5 -1.5514812, alpha^6 2.926754, beyond alpha^6 -2.157887, whole 1.50743189
+
+   quantity                  published           N1   N1 - published  (half a unit of the last digit: 0.0005)
+   whole potential, 10G         62.686      62.6857          -0.0003
+   whole potential, 10H         20.486     20.48629          0.00029
+   Delta V''_ret, D-F           -2.397    -2.397304          -0.0003
+   Delta V''_ret, F-G           -1.223    -1.223441         -0.00044
+   Delta V''_ret, G-H           -0.714   -0.7135444          0.00046
+   Delta V''_ret, H-I           -0.453     -0.45252          0.00048
+   Delta V''_ret, I-K           -0.304   -0.3041572         -0.00016
+   Delta V''_ret, K-L           -0.213   -0.2134358         -0.00044
+   largest |difference|: 0.00048 kHz
+   All eight agree to the last printed digit (RV2 found the same with its own coding and real-frequency route).
+runtime 21 s

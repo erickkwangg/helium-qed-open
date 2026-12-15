@@ -33,7 +33,12 @@ C. Comparison with the 3D data (inputs: RV2 REPORT 1.6 and 1.7, as printed there
    3^1D_2, C25 - RE18 - HU18                      -0.0955 (-4.0s) 0.02241 (0.907s)
    3^1D_2, CL21 - HU18                             -0.027 (-0.69s) 0.09091 ( 2.3s)
    3^1D_2, D26 - HU18                              -0.068 (-2.2s) 0.04991 (1.57s)
+   Route A with the DO97 interference shift of arXiv:2103.14365v4 (via RV2 1.5) applied, bracketed by two values:
+     3^3D_1, route A (Dorrer 1997), -0.012         -0.027 (-0.44s) 0.09091 (1.48s)   [delta_NR at the natural width]
+     3^3D_1, A and B combined, -0.012              0.0326 (0.93s)  0.1505 (4.22s)   [delta_NR at the natural width]
+     3^3D_1, route A (Dorrer 1997), -0.027         -0.042 (-0.69s) 0.07591 (1.24s)   [at 0.151 Torr]
+     3^3D_1, A and B combined, -0.027              0.0296 (0.85s)  0.1475 (4.14s)   [at 0.151 Torr]
    3^1D_2 - 3^3D_1 interval: th - exp = +0.142(39) MHz (RV2 1.7), 3.7 sigma, with or without the shift: the
    shift is the same for both levels to < 1 kHz (B), so the interval cannot test it and is unchanged by it.
 
-runtime 62 s
+runtime 37 s

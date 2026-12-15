@@ -1,0 +1,19 @@
+N1 part 7: the half-power coefficient a_c (exploratory, D-007)
+================================================================================
+1. M_b(-11/2) = 424*sqrt(2)*sqrt(pi)/231   (exact)
+   a_c = -(3 pi/4)(8/3) M_b(-11/2) = -848*sqrt(2)*pi**(3/2)/231 = -28.9083749653087
+   RV2's a_c = -848 sqrt(2) pi^(3/2)/231: difference simplifies to 0: True
+2. tail of the 1s response: xi^(9/2) [alpha_1(i xi) - 1/xi^2 + (4/3)/xi^4]  (must tend to 8/3 = 2.6667)
+   xi = 1e3: 2.54215243912
+   xi = 1e4: 2.62563711429
+   xi = 1e5: 2.65350921004
+   xi = 1e6: 2.66248685822
+   xi = 1e7: 2.66534295757
+   extrapolated (xi^(-1/2) correction removed from the last two): 2.666663833; 8/3 - that: 2.8e-6
+3. grid remainder (part 3) / (a_c sqrt(s)) at the smallest s:
+   s =   0.0001: ratio 0.96151214
+   s = 0.0001778: ratio 0.95207028
+   s = 0.0003162: ratio 0.94057235
+   s = 0.0005623: ratio 0.92667022
+   s =    0.001: ratio 0.90999468
+   The ratio tends to 1 as s -> 0, as it must if a_c is the leading term (the next term is O(s ln s)).

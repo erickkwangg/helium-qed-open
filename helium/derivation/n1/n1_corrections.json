@@ -1,0 +1,31 @@
+{
+ "3d": {
+  "multipoles beyond dipole": "-0.0181825",
+  "core penetration": "-0.000337379",
+  "outer p.A coupling twice": "-0.000937041",
+  "recoil of the outer electron": "-0.000468521",
+  "outer binding (static limit)": "-0.00288312",
+  "exchange (inside the potential)": "-0.000271245"
+ },
+ "3d_base_beyond_alpha6": "-0.8660215678",
+ "2^3S": {
+  "multipoles beyond dipole": "-0.346401",
+  "core penetration": "-0.0337733",
+  "outer p.A coupling twice": "-0.00849562",
+  "recoil of the outer electron": "-0.00424781",
+  "outer binding (static limit)": "-0.0152873",
+  "exchange (in the weight, Hartree product)": "0.227588",
+  "exchange (inside the potential)": "-0.210017"
+ },
+ "2^3S_base_remainder": "-3.646487812",
+ "2^3P": {
+  "multipoles beyond dipole": "-0.367118",
+  "core penetration": "-0.0541125",
+  "outer p.A coupling twice": "-0.00820557",
+  "recoil of the outer electron": "-0.00410279",
+  "outer binding (static limit)": "-0.0148855",
+  "exchange (in the weight, Hartree product)": "4.44089e-16",
+  "exchange (inside the potential)": "-0.107035"
+ },
+ "2^3P_base_remainder": "-3.402555653"
+}

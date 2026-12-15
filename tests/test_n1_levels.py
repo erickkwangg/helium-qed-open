@@ -104,3 +104,44 @@ def test_inner_product_weight_q3_recomputed():
     assert abs(qd - rows["HD"]["Q3"]) < 5e-3
     assert abs(qx - rows["HX"]["Q3"]) < 5e-3
     assert abs(S - json.load(open(os.path.join(N1, "n1_inner.json")))["B_weights"]["2^3S_overlap"]) < 1e-3
+
+
+def test_halfpower_coefficient():
+    """Part 7: a_c from N1's own formula equals RV2's exact value; the response tail tends to 8/3."""
+    d = json.load(open(os.path.join(N1, "n1_halfpower.json")))
+    assert d["a_c"] == "-848*sqrt(2)*pi**(3/2)/231" and d["a_c_equals_RV2"] is True
+    assert abs(float(d["tail"]["1e7"]) - 8 / 3) < 2e-3
+    assert abs(float(d["tail_extrapolated"]) - 8 / 3) < 1e-4
+    ratios = [float(r) for _, r in d["grid_ratio"]]
+    assert all(a > b for a, b in zip(ratios, ratios[1:])) and 0.95 < ratios[0] < 1
+    out = _run("import sympy as sp\n"
+               "z = sp.Rational(-11, 2)\n"
+               "M = sum(c*sp.gamma(z+n)*2**(-(z+n)) for n, c in {0: 3, 1: 6, 2: 5, 3: 2, 4: 1}.items())\n"
+               "print(sp.simplify(-sp.Rational(3, 4)*sp.pi*sp.Rational(8, 3)*M + 848*sp.sqrt(2)*sp.pi**sp.Rational(3, 2)/231))")
+    assert out.strip() == "0"
+
+
+def test_n10_values():
+    """Part 8: the eight published n = 10 values (RV2 REPORT 2.9) to the last printed digit; 10G recomputed."""
+    d = json.load(open(os.path.join(N1, "n1_n10.json")))
+    assert len(d["rows"]) == 8
+    for r in d["rows"]:
+        assert abs(float(r["N1"]) - float(r["published"])) < 0.0005 + 1e-6, r
+    out = _run("import n1_n10 as m, mpmath as mp\nprint(mp.nstr(m.level(10, 4)['whole'], 12))")
+    assert abs(float(out) - float(d["levels"]["10G"]["whole"])) < 1e-9
+
+
+def test_corrections_sized():
+    """Part 9: the scaling-law sizes, as committed: small at 3d, about 0.6 alpha^7 m in total at n = 2."""
+    d = json.load(open(os.path.join(N1, "n1_corrections.json")))
+    base3 = float(d["3d_base_beyond_alpha6"])
+    for k, v in d["3d"].items():
+        lim = 0.03 if k.startswith("multipoles") else 0.005
+        assert abs(float(v)) < lim * abs(base3), k
+    inner = json.load(open(os.path.join(N1, "n1_inner.json")))["B_weights"]
+    for name, lo, hi in (("2^3S", 0.55, 0.7), ("2^3P", 0.5, 0.65)):
+        c = d[name]
+        tot = sum(abs(float(v)) for k, v in c.items() if not k.startswith("exchange (in the weight"))
+        assert lo < tot < hi, (name, tot)
+        rows = {r["weight"][:3].strip(): r for r in inner[name]}
+        assert abs(float(c["exchange (in the weight, Hartree product)"]) - (rows["HX"]["remainder"] - rows["HD"]["remainder"])) < 1e-5
