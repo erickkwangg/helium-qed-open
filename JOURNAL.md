@@ -781,3 +781,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     3. a global check that the cross pieces' log constants cancel E_exch's ln Z terms, including the e–e operators run 2 left open (their sum is in n2_tn_assembly_output.txt).
   - Claim P-047 (derived, exploratory). Preflight (with --ignore-local-activity) now picks N3 (todo); N5 and R3 also remain, so the setup phase is not complete.
 - Status: done (2³S; 2³P is not feasible inside N2, NOTES.md 9.5)
+
+## 2026-12-15 03:16 UTC — RV2 Review of the 3³D₁ test of the retardation lead
+- Did: an independent review, by a different model (claude-fable-5-2) from the one that did the research, of the one place where the "retardation lead" disagrees with experiment: the 3³D₁ level of helium.
+  - First, blind: rebuilt "theory minus experiment" for the 3D levels from the original papers, and committed it, before reading A1's or RV1's text on it.
+  - Then checked RV1's prediction. I took the complete published formula for the delayed (retarded) force between a distant electron and the He⁺ core (Au, Feinberg and Sucher 1984, as printed in arXiv:1007.1440) and set it next to RV1's one-diagram model.
+  - Report: `reviews/RV2/REPORT.md`; code and outputs in `reviews/RV2/`. Exploratory (D-008). Nothing of another task was changed.
+- Found:
+  - **A1's and RV1's number for the Luo route is out of date.** It used a 2017 frequency that its own authors corrected in 2024, by 55 kHz. Theory minus experiment is +0.047(37) MHz, not −0.008(37). The Dorrer route stays at −0.015(61).
+  - **So the disagreement with the lead is bigger.** The two routes together (they share inputs; correlation 0.25) are 3.9σ from RV1's model, not "2.5σ and 1.4σ".
+  - **RV1's model is not too big at this distance.** The complete formula, with every diagram, moves the 3D level by −0.118 MHz; the model gave −0.100. With it the disagreement is 4.4σ. RV1's first way out ("the model over-predicts at 10 a.u.") is closed.
+  - How I know the formula is copied right: it reproduces six known results exactly, among them the −193/165 constant of the published α⁷ theory and the Kelsey–Spruch 11/(4π), and it matches the published α⁶ numbers for D states to 1–2%.
+  - Kelsey–Spruch's 11/(4π), which RV1 quoted from memory, is correct. RV1's model does not reproduce it. That does not matter here: the far zone holds 0.003% of the 3D electron.
+  - **The 3D measurements do not agree with each other.** The gap between the singlet and the triplet 3D level is off by 0.142(39) MHz (3.7σ), whatever the lead says. The singlet level alone disagrees with the *published* theory by 4.0σ, and agrees with theory plus the −0.118 MHz shift (0.9σ).
+  - **Verdict (judgment):** the 3D test is open, and worse for the lead than RV1 reported. The triplet line (Luo 2016) says no. The singlet line (Huang 2018) says yes. Both were measured in gas cells with large corrections, and one of them must be off by about 0.14 MHz. This review cannot tell which.
+  - By-products: with the complete formula the 2³S remainder is −3.65 α⁷m (model −3.43; anomaly −3.505(384)). The first term beyond α⁷ has an exact coefficient, −848√2 π^(3/2)/231.
+  - Caught in my own work: one block of my first script printed a range under the wrong label (opposite sign). Fixed; no other number depended on it.
+  - Not done: the originals of Dorrer 1997, Luo 2016 and Kelsey–Spruch 1978 are not open. I used their abstracts and the values quoted in open papers. The equation number of 11/(4π) inside the 1978 paper is still missing.
+  - Nothing in the papers asked me to act outside the rules.
+- Tests: the full suite passed, 482 passed and 6 skipped, in three parallel groups of 19–22 minutes, run while the report was written. No test imports my files. `tests/test_agent_tools.py` and `tests/test_smoke.py` were run again after the edits to TASKS.md, CLAIMS.md and this journal.
+- Next (for the owner):
+  - The report proposes changes to N1 (section 4.4): use the complete formula as the target; compute 3¹D₂ as well as 3³D₁; show all three experimental routes.
+  - A1's F4, RV1's report and claim P-038 need a dated correction of "−0.008(37)" and "2.5σ".
+  - The inputs of the report's section 1.1 need a blind second transcription.
+  - Someone with library access should read Luo 2016 for its pressure and power corrections.
+  - Claims P-048, P-049, P-050 (derived, exploratory).
+- Status: done
