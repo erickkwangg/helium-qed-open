@@ -806,4 +806,42 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The inputs of the report's section 1.1 need a blind second transcription.
   - Someone with library access should read Luo 2016 for its pressure and power corrections.
   - Claims P-048, P-049, P-050 (derived, exploratory).
+
+## 2026-12-15 03:26 UTC — N3 Blind check of the review's retardation model
+- Did: checked RV1's retardation model blind, as the `checker` for N3.
+  - The model: one electron sits in the inner (1s) orbit. It sends out a photon that bounces once off the outer electron and comes back. It is kept exact in the distance ρ between them, instead of being expanded in α.
+  - I read only the model's statement (FINDINGS.md section 3.1). From it I derived the formula myself, in SymPy and mpmath, by a route different from RV1's (imaginary photon energies, and an exact closed form for the inner electron's response).
+  - I committed my numbers (results.json) before opening any RV1 output file. Then a script compared them with RV1's numbers.
+  - Code: helium/derivation/n3/; notes in NOTES.md there; 5 new tests. Exploratory (D-007).
+- Found:
+  - **Every one of RV1's 197 comparable numbers agrees with mine.** This covers:
+    - the model function T_ex(s) at 28 values of s (for example T_ex(1) = −1.220 323 553);
+    - its α⁷ part Φ₇ and the remainder beyond α⁷;
+    - the far-distance series;
+    - the averages over hydrogen-like outer orbitals for helium: remainder −2.8495 (2s), −3.0509 (2p) and −1.8177 (3d) α⁷m, that is −0.388, −0.415 and −0.247 MHz.
+  - **The model's α⁷ part is exact.** My own derivation gives the model's stated α⁷ form exactly, including its constant (11/10) ln 2 + γ − 17/15. (RV1 matched that constant to the published α⁷ term; I did not redo that step.)
+  - **The remainder is a half-integer power of α.** At short distance it starts as c·√s, with s = Z²αρ, and I found its coefficient in closed form: c = 16π^{3/2}(4 − 53√2)/231 = −27.37. RV1 had the same number from numerics.
+  - Checks:
+    - the α⁶ limit equals the known Breit "seagull" term;
+    - the inner electron's response reproduces the hydrogen Bethe logarithm to 16 digits;
+    - two quadrature grids agree to 10⁻¹⁶.
+  - A rule change, stated openly. My first comparison rule did not allow RV1's stated numerical spread (4 × 10⁻⁷) for the orbital averages. Under it, 4 numbers differed by one unit in RV1's sixth decimal. With the spread applied to every number derived from T_ex, all agree. The first output is kept.
+  - Two observations for N1 and RV2 (*judgment*):
+    1. At large distance the model falls off as 1/ρ³, not like the Kelsey–Spruch 1/ρ⁵ law; its own 1/ρ⁵ term has the opposite sign. So the diagrams the model leaves out must matter there.
+    2. The √s term alone overstates the remainder by 60–80% at helium distances.
+  - What this does not show:
+    - that the model describes helium. It keeps one mechanism, no exchange, and a frozen core;
+    - RV1's 2³S value with a real wave function (−3.43). I did not recompute it, so claim P-038 stays `derived`, with a note of what was reproduced.
+  - Limit on blindness: the journal and TASKS.md, which CLAUDE.md requires me to read, quoted a few of the model's headline numbers (−3.43, −0.74, 0.5366). None of them is one of the numbers N3 computes.
+  - Nothing in the files I read asked me to act outside the rules.
+- Tests: 486 passed, 6 skipped, none failed. The full suite ran in four parallel groups, started after the comparison commit:
+  - test_a1 … test_h2_run7: 227 passed, 6 skipped (9 min);
+  - test_h3_operators … test_h4_gauge: 46 passed (20 min);
+  - test_h4_gauge_allorders … the N2 files: 114 passed (23 min);
+  - test_n3_model … test_x1_time_orderings: 99 passed (16 min). This includes 4 of the 5 new N3 tests; the fifth was added after that session started.
+
+  After the last edits, the fifth N3 test and the ledger and smoke tests were run again: 20 passed.
+- Next: N1 (its prerequisite N3 is now done). Preflight picks N5 next; N1, N2b and R3 also remain, so the setup phase is not complete.
+
+  Claim P-051 (derived, exploratory; RV2 took P-048 to P-050 in parallel); P-038's "Checked by" column updated.
 - Status: done

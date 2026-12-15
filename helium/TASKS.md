@@ -228,7 +228,7 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
     - Read: FINDINGS.md section 3.1 only, extracted by a script.
     - Committed `results.json` and the code (7e68c53, pushed as d5e4799) before opening any RV1 output file.
     - Seen earlier through CLAUDE.md's required reading: the journal's N2 entries and TASKS.md's lead and RV2 text, with the 2³S −3.43, the 3³D₁ −0.74 α⁷m and the 0.5366. All are listed in NOTES.md section 1.
-    - Not read: N1/N2 notes, RV1's scripts, the P-038/P-039 rows before the comparison, `external-checks/`.
+    - Not read: the N1/N2 NOTES.md files (only the first lines of N2's entry here were seen), RV1's scripts, the P-038/P-039 rows before the comparison, `external-checks/`.
   - **Derivation** (SymPy, *exact*):
     - Three time orderings, the Thomson polarization sum 1 + (k̂·k̂′)², and a Wick rotation lead to ΔE = (16πα²/3)∫dξ S(ξ)Tr[D(ξ,ρ)²], with D the Coulomb-gauge transverse propagator.
     - τ(x) = 64π²ρ²Tr D² = 8e^{−2x}(x⁴+2x³+5x²+6x+3)/x⁴ − 16e^{−x}(x²+3x+3)/x⁴ + 24/x⁴.
