@@ -1,0 +1,69 @@
+RV2 item 1: the helium 3D comparison from the original papers (exploratory; arithmetic on published numbers)
+====================================================================================================
+1 alpha^7 m = 2 R_inf c alpha^5 = 0.136154 MHz (PYP21 constants); check: PYP21 tab:ma7 has -1302.348 alpha^7 m = -177.320 MHz -> 0.136154
+model shift of the 3^3D_1 level (RV1): -0.74 alpha^7 m = -0.1008 MHz; on the ionization energy: +0.1008 MHz
+2^3P_0 - centroid offset (H24's own numbers): 27599.05724 MHz
+
+1. The 2^3S_1 - 2^3P_0 interval that ties Luo's 2^3P_0 - 3^3D_1 line to 2^3S_1
+   H24 (direct, 2024)                            276764094.71245 (0.86 kHz)   minus H24: +0.00 kHz
+   CP04+erratum (centroid + offset)              276764094.70674 (2.10 kHz)   minus H24: -5.71 kHz
+   Z17 (centroid + offset; superseded by H24)    276764094.65724 (1.40 kHz)   minus H24: -55.21 kHz
+
+2. Experimental ionization energy of 3^3D_1 and theory minus experiment
+   theory (Y20 tab:energylist): 366018892.691 (23 kHz); its alpha^7 part is the hydrogenic-scaled
+   radiative estimate 0.023(23) MHz of W19 eq:ma7, uncertainty 100% (so u_th is all alpha^7).
+
+   route                                                             E_I,exp(3^3D_1)   u_exp   th-exp sig(exp+th)  U(lin) th+model-exp  n_sig n_sig(exp only)
+   A  C25 - DO97 (2^3S_1 - 3^3D_1, two-photon)                        366018892.7062  0.0563  -0.0152      0.0608  0.0793      +0.0856   1.41            1.52
+   B  C25 - H24 - LU16 (via 2^3P_0)                                   366018892.6438  0.0286  +0.0473      0.0367  0.0516      +0.1480   4.03            5.17
+   B' C25 - CP04 - LU16                                               366018892.6495  0.0287  +0.0415      0.0368  0.0517      +0.1423   3.87            4.96
+   B0 C25 - Z17 - LU16 (superseded 2^3S-2^3P value)                   366018892.6990  0.0287  -0.0080      0.0368  0.0517      +0.0928   2.52            3.24
+   -- the same with other determinations of E_I(2^3S_1):
+   A  [D26 triplet np + Rydberg theory] - DO97                        366018892.7250  0.0571  -0.0340      0.0615  0.0801      +0.0668   1.08            1.17
+   B  [D26 triplet np + Rydberg theory] - H24 - LU16                  366018892.6626  0.0301  +0.0284      0.0379  0.0531      +0.1292   3.41            4.29
+   A  [D26 grand average] - DO97                                      366018892.7030  0.0582  -0.0120      0.0626  0.0812      +0.0888   1.42            1.52
+   B  [D26 grand average] - H24 - LU16                                366018892.6406  0.0323  +0.0505      0.0396  0.0553      +0.1512   3.82            4.69
+   A  [D26 singlet route] - DO97                                      366018892.6780  0.0598  +0.0130      0.0641  0.0828      +0.1138   1.78            1.90
+   B  [D26 singlet route] - H24 - LU16                                366018892.6156  0.0350  +0.0755      0.0419  0.0580      +0.1762   4.21            5.03
+   A  [D26: 2^3S_1-8^3D_1 + 8^3D_1 theory] - DO97                     366018892.6500  0.0778  +0.0410      0.0811  0.1008      +0.1418   1.75            1.82
+   B  [D26: 2^3S_1-8^3D_1 + 8^3D_1 theory] - H24 - LU16               366018892.5876  0.0608  +0.1035      0.0650  0.0838      +0.2042   3.14            3.36
+
+   Reading: 'th-exp' is E_I(theory) - E_I(experiment).  The model lowers the level, so it adds
+   +0.1008 MHz to E_I(theory).  n_sig uses sigma = exp (+) theory in quadrature.
+
+3. Combining routes A and B (shared inputs: E_I(2^3S_1) of C25, 6.0 kHz; and the 3^3D_1 theory, 23 kHz)
+   with H24 (current 2^3S_1-2^3P_0); experiment only: correlation rho = 0.022; weights A 0.200, B 0.800
+      combined th-exp = +0.0348 (0.0258) MHz; A-B consistency chi2 = 0.99 (1 dof); with model: +0.1355 -> 5.26 sigma; published theory alone: 1.35 sigma
+   with H24 (current 2^3S_1-2^3P_0); exp (+) theory: correlation rho = 0.253; weights A 0.200, B 0.800
+      combined th-exp = +0.0348 (0.0345) MHz; A-B consistency chi2 = 0.99 (1 dof); with model: +0.1355 -> 3.92 sigma; published theory alone: 1.01 sigma
+   with Z17 (superseded value, for comparison); experiment only: correlation rho = 0.022; weights A 0.200, B 0.800
+      combined th-exp = -0.0094 (0.0258) MHz; A-B consistency chi2 = 0.01 (1 dof); with model: +0.0913 -> 3.54 sigma; published theory alone: 0.37 sigma
+   with Z17 (superseded value, for comparison); exp (+) theory: correlation rho = 0.253; weights A 0.200, B 0.800
+      combined th-exp = -0.0094 (0.0345) MHz; A-B consistency chi2 = 0.01 (1 dof); with model: +0.0913 -> 2.64 sigma; published theory alone: 0.27 sigma
+
+4. What shift of the 3^3D_1 level do the data allow?  (delta = E_level(true) - E_level(published theory) = th-exp in E_I)
+   H24: best delta(level) = -0.0348 ... i.e. E_I shift -0.0348; 2-sigma range for the level shift: [-0.1038, +0.0343] MHz = [-0.76, +0.25] alpha^7 m
+   Z17: best delta(level) = +0.0094 ... i.e. E_I shift +0.0094; 2-sigma range for the level shift: [-0.0597, +0.0785] MHz = [-0.44, +0.58] alpha^7 m
+
+5. The singlet 3^1D_2 level (theory Y20: 365917748.661 (19 kHz); alpha^7 estimate 0.019(19) MHz)
+   route                                            E_I,exp(3^1D_2)   u_exp   th-exp     sig n_sig(th)  th+0.10-exp  n_sig
+   CL21 E_I(2^1S_0) - HU18                           365917748.6880  0.0345  -0.0270  0.0394      0.68      +0.0738   1.87
+   D26 E_I(2^1S_0) (theory-assisted) - HU18          365917748.7290  0.0247  -0.0680  0.0312      2.18      +0.0328   1.05
+   [C25 E_I(2^3S_1) - RE18] - HU18                   365917748.7565  0.0143  -0.0955  0.0238      4.01      +0.0053   0.22
+   [D26 triplet E_I(2^3S_1) - RE18] - HU18           365917748.7753  0.0170  -0.1143  0.0255      4.48      -0.0135   0.53
+   ('th+0.10-exp' assumes the model shifts 3^1D_2 like 3^3D_1; checked separately in item 2.)
+
+6. Closure tests that need no ionization energy
+   2^3S_1 - 3^3D_1:  DO97 direct 786823850.002 (56);  H24 + LU16 = 786823850.0644 (28);  difference -0.0624 (0.0626) = 1.00 sigma
+                     with Z17 instead of H24: 786823850.0092; difference -0.0072
+   3^1D_2 - 3^3D_1 interval: theory 101144.029 (23) [Y20 tab:comp]; from tab:energylist: 101144.030
+      exp HU18 + RE18 - (H24 + LU16)                                      101143.8873 (31);  th-exp = +0.1417 (0.0385) = 3.68 sigma
+      exp HU18 + RE18 - (Z17 + LU16) [as printed in Y20: 101 143.943(31)]  101143.9425 (31);  th-exp = +0.0865 (0.0385) = 2.25 sigma
+      exp HU18 + RE18 - DO97                                              101143.9497 (57);  th-exp = +0.0793 (0.0619) = 1.28 sigma
+   E_I(2^3S_1): C25 direct 1152842742.7082 (6.0);  CL21 + RE18 = 1152842742.6397 (32);  difference +0.0685 (0.0326)
+
+7. PYP21 tab:transition re-derived (theory - experiment for the transitions; 3^3D_1 theory uncertainty added here)
+   2^3S_1 - 3^3D_1: theory 786823849.540 (52 (+) 23 = 57 kHz; PYP21 prints (52)); exp DO97 786823850.002; diff -0.462 (0.080)
+                    exp H24 + LU16 786823850.0644; diff -0.524 (0.063)
+   The 2^3S anomaly seen through 3^3D_1 theory: 0.462 (DO97), 0.524 (H24+LU16); seen directly (C25): 0.477
+

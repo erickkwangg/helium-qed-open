@@ -1,0 +1,315 @@
+{
+ "alpha7m_MHz": 0.13615439886051647,
+ "combined_H24_exp_only": {
+  "chi2_AB": 0.994710921378201,
+  "mean": 0.0347505756515939,
+  "nsig_model": 5.259901605342347,
+  "nsig_published": 1.3489158103512484,
+  "rho": 0.02231172853720519,
+  "sigma": 0.025761856585063744,
+  "with_model": 0.1355048308083761
+ },
+ "combined_H24_with_th": {
+  "chi2_AB": 0.994710921378201,
+  "mean": 0.034750575651593896,
+  "nsig_model": 3.9236841311641872,
+  "nsig_published": 1.0062392714677386,
+  "rho": 0.2527923401986231,
+  "sigma": 0.03453510177644468,
+  "with_model": 0.1355048308083761
+ },
+ "combined_Z17_exp_only": {
+  "chi2_AB": 0.013365154157615067,
+  "mean": -0.009410894552723637,
+  "nsig_model": 3.543599238541766,
+  "nsig_published": 0.3650888094163967,
+  "rho": 0.022295158784342645,
+  "sigma": 0.025777000855674487,
+  "with_model": 0.09134336060405857
+ },
+ "combined_Z17_with_th": {
+  "chi2_AB": 0.013365154157615067,
+  "mean": -0.009410894552723639,
+  "nsig_model": 2.6440775256703044,
+  "nsig_published": 0.27241317397078624,
+  "rho": 0.25267813345798046,
+  "sigma": 0.03454640029168659,
+  "with_model": 0.09134336060405857
+ },
+ "inputs": {
+  "EI_2S1_CL21": {
+   "sigma": "0.032",
+   "source": "CL21",
+   "value": "960332040.491",
+   "where": "PRL 127, 093001; C25 tab:2 gives 1 152 842 742.640(32) = this + RE18"
+  },
+  "EI_2S1_D26": {
+   "sigma": "0.021",
+   "source": "D26",
+   "value": "960332040.532",
+   "where": "table:results_singlet, 'Average (weighted)'"
+  },
+  "EI_2S3_C25": {
+   "sigma": "0.0060",
+   "source": "C25",
+   "value": "1152842742.7082",
+   "where": "tab:4 and tab:2: 1 152 842 742.7082(55)stat(25)sys; 0.0055 (+) 0.0025 = 0.0060"
+  },
+  "EI_2S3_D26_8D": {
+   "sigma": "0.054",
+   "source": "D26",
+   "value": "1152842742.652",
+   "where": "table:results_triplet, '2^3S_1 - 8^3D_1' (Wu and Wang, PRA 111, 052809 (2025)) + 8^3D_1 theory"
+  },
+  "EI_2S3_D26_grand": {
+   "sigma": "0.016",
+   "source": "D26",
+   "value": "1152842742.705",
+   "where": "table:results_triplet, 'Grand average (weighted)'"
+  },
+  "EI_2S3_D26_singlet": {
+   "sigma": "0.021",
+   "source": "D26",
+   "value": "1152842742.680",
+   "where": "table:results_triplet, 'I(2^1S_0) + nu(2^1S_0 - 2^3S_1)'"
+  },
+  "EI_2S3_D26_triplet": {
+   "sigma": "0.011",
+   "source": "D26",
+   "value": "1152842742.727",
+   "where": "table:results_triplet, 'Average (weighted)': measured 2^3S_1 - n^3P (C25) + Rydberg theory"
+  },
+  "EI_2S3_th": {
+   "sigma": "0.052",
+   "source": "PYP21",
+   "value": "1152842742.231",
+   "where": "tab:5, 2^3S Total"
+  },
+  "EI_3D1_th": {
+   "sigma": "0.023",
+   "source": "Y20",
+   "value": "366018892.691",
+   "where": "tab:energylist, 3^3D_1"
+  },
+  "EI_3D2s_th": {
+   "sigma": "0.019",
+   "source": "Y20",
+   "value": "365917748.661",
+   "where": "tab:energylist, 3^1D_2"
+  },
+  "nu_2P0_3D1_LU16": {
+   "sigma": "0.028",
+   "source": "LU16",
+   "value": "510059755.352",
+   "where": "as quoted in PYP21 tab:transition"
+  },
+  "nu_2S1_3D2_HU18": {
+   "sigma": "0.013",
+   "source": "HU18",
+   "value": "594414291.803",
+   "where": "abstract: 594 414 291 803(13) kHz"
+  },
+  "nu_2S3_2P0_H24": {
+   "sigma": "0.00086",
+   "source": "H24",
+   "value": "276764094.71245",
+   "where": "abstract and uncertainty table ('Total'); the text also prints ...712.73(86)"
+  },
+  "nu_2S3_2Pc_CP04": {
+   "sigma": "0.0021",
+   "source": "CP12",
+   "value": "276736495.6495",
+   "where": "comparison table, 4He centroid (Cancio Pastor et al. 2004 with 2006 erratum); same in H24"
+  },
+  "nu_2S3_2Pc_H24": {
+   "sigma": "0.00087",
+   "source": "H24",
+   "value": "276736495.65521",
+   "where": "Table 'centroid' (655.21(87) kHz); the text also prints 655.48(87)"
+  },
+  "nu_2S3_2Pc_Z17": {
+   "sigma": "0.0014",
+   "source": "PYP21",
+   "value": "276736495.6000",
+   "where": "tab:transition (Zheng et al., PRL 119, 263002 (2017)); H24 Table 'centroid' prints 600.0(1.6)"
+  },
+  "nu_2S3_2S1_RE18": {
+   "sigma": "0.00020",
+   "source": "RE18",
+   "value": "192510702.14872",
+   "where": "as quoted in D25 (192 510 702.14872 MHz)"
+  },
+  "nu_2S3_3D1_DO97": {
+   "sigma": "0.056",
+   "source": "DO97",
+   "value": "786823850.002",
+   "where": "as quoted in PYP21 tab:transition"
+  },
+  "split_3D_th": {
+   "sigma": "0.023",
+   "source": "Y20",
+   "value": "101144.029",
+   "where": "tab:comp, 3^1D - 3^3D_1 present theory"
+  }
+ },
+ "model_shift_level_MHz": -0.1007542551567822,
+ "routes_3D1": {
+  "A  C25 - DO97 (2^3S_1 - 3^3D_1, two-photon)": {
+   "EI_exp": "366018892.7062",
+   "U_linear": 0.0793205113613149,
+   "nsig": 1.4063132612502753,
+   "nsig_exp_only": 1.519060340342492,
+   "sigma_quad": 0.060835844697020525,
+   "th_minus_exp": -0.0152,
+   "u_exp": 0.0563205113613149,
+   "with_model": 0.0855542551567822
+  },
+  "A  [D26 grand average] - DO97": {
+   "EI_exp": "366018892.703",
+   "U_linear": 0.08124087911424416,
+   "nsig": 1.417394562998011,
+   "nsig_exp_only": 1.5239168176476803,
+   "sigma_quad": 0.06261788881781308,
+   "th_minus_exp": -0.012,
+   "u_exp": 0.05824087911424415,
+   "with_model": 0.0887542551567822
+  },
+  "A  [D26 singlet route] - DO97": {
+   "EI_exp": "366018892.678",
+   "U_linear": 0.08280802621722272,
+   "nsig": 1.7752445113501927,
+   "nsig_exp_only": 1.901989788855877,
+   "sigma_quad": 0.06407807737440317,
+   "th_minus_exp": 0.013,
+   "u_exp": 0.05980802621722272,
+   "with_model": 0.1137542551567822
+  },
+  "A  [D26 triplet np + Rydberg theory] - DO97": {
+   "EI_exp": "366018892.725",
+   "U_linear": 0.08007013229352111,
+   "nsig": 1.084897353047729,
+   "nsig_exp_only": 1.1696881095956473,
+   "sigma_quad": 0.06153048025166065,
+   "th_minus_exp": -0.034,
+   "u_exp": 0.057070132293521106,
+   "with_model": 0.0667542551567822
+  },
+  "A  [D26: 2^3S_1-8^3D_1 + 8^3D_1 theory] - DO97": {
+   "EI_exp": "366018892.650",
+   "U_linear": 0.1007946013551069,
+   "nsig": 1.7473912591603227,
+   "nsig_exp_only": 1.8221605701110342,
+   "sigma_quad": 0.08112336284942827,
+   "th_minus_exp": 0.041,
+   "u_exp": 0.0777946013551069,
+   "with_model": 0.1417542551567822
+  },
+  "B  C25 - H24 - LU16 (via 2^3P_0)": {
+   "EI_exp": "366018892.64375",
+   "U_linear": 0.05164855319208983,
+   "nsig": 4.0285541603478245,
+   "nsig_exp_only": 5.16620347856337,
+   "sigma_quad": 0.03673880237568993,
+   "th_minus_exp": 0.04725,
+   "u_exp": 0.028648553192089827,
+   "with_model": 0.1480042551567822
+  },
+  "B  [D26 grand average] - H24 - LU16": {
+   "EI_exp": "366018892.64055",
+   "U_linear": 0.055260495966429284,
+   "nsig": 3.816367651065406,
+   "nsig_exp_only": 4.686978629036808,
+   "sigma_quad": 0.03961993942448676,
+   "th_minus_exp": 0.05045,
+   "u_exp": 0.032260495966429284,
+   "with_model": 0.1512042551567822
+  },
+  "B  [D26 singlet route] - H24 - LU16": {
+   "EI_exp": "366018892.61555",
+   "U_linear": 0.05801056411999098,
+   "nsig": 4.206395008646989,
+   "nsig_exp_only": 5.03288820348284,
+   "sigma_quad": 0.04188961207745901,
+   "th_minus_exp": 0.07545,
+   "u_exp": 0.03501056411999098,
+   "with_model": 0.1762042551567822
+  },
+  "B  [D26 triplet np + Rydberg theory] - H24 - LU16": {
+   "EI_exp": "366018892.66255",
+   "U_linear": 0.05309550797045965,
+   "nsig": 3.4110671900737075,
+   "nsig_exp_only": 4.293140866191829,
+   "sigma_quad": 0.03787795665027352,
+   "th_minus_exp": 0.02845,
+   "u_exp": 0.030095507970459647,
+   "with_model": 0.1292042551567822
+  },
+  "B  [D26: 2^3S_1-8^3D_1 + 8^3D_1 theory] - H24 - LU16": {
+   "EI_exp": "366018892.58755",
+   "U_linear": 0.0838337044737537,
+   "nsig": 3.139843282882781,
+   "nsig_exp_only": 3.35676179715284,
+   "sigma_quad": 0.06503644824250475,
+   "th_minus_exp": 0.10345,
+   "u_exp": 0.06083370447375369,
+   "with_model": 0.2042042551567822
+  },
+  "B' C25 - CP04 - LU16": {
+   "EI_exp": "366018892.64946",
+   "U_linear": 0.05171254081407635,
+   "nsig": 3.8678771892917845,
+   "nsig_exp_only": 4.955822477647897,
+   "sigma_quad": 0.03678872109764078,
+   "th_minus_exp": 0.04154,
+   "u_exp": 0.028712540814076346,
+   "with_model": 0.1422942551567822
+  },
+  "B0 C25 - Z17 - LU16 (superseded 2^3S-2^3P value)": {
+   "EI_exp": "366018892.69896",
+   "U_linear": 0.051669844785069904,
+   "nsig": 2.524642244458058,
+   "nsig_exp_only": 3.23665007091722,
+   "sigma_quad": 0.036755407765388756,
+   "th_minus_exp": -0.00796,
+   "u_exp": 0.028669844785069905,
+   "with_model": 0.0927942551567822
+  }
+ },
+ "singlet_3D2": {
+  "CL21 E_I(2^1S_0) - HU18": {
+   "EI_exp": "365917748.688",
+   "sigma": 0.03942080668885405,
+   "th_minus_exp": -0.027,
+   "u_exp": 0.03453983207834109,
+   "with_model": 0.0737542551567822
+  },
+  "D26 E_I(2^1S_0) (theory-assisted) - HU18": {
+   "EI_exp": "365917748.729",
+   "sigma": 0.031160872901765765,
+   "th_minus_exp": -0.068,
+   "u_exp": 0.02469817807045694,
+   "with_model": 0.0327542551567822
+  },
+  "[C25 E_I(2^3S_1) - RE18] - HU18": {
+   "EI_exp": "365917748.75648",
+   "sigma": 0.023791595154591883,
+   "th_minus_exp": -0.09548,
+   "u_exp": 0.014319217855734997,
+   "with_model": 0.0052742551567822
+  },
+  "[D26 triplet E_I(2^3S_1) - RE18] - HU18": {
+   "EI_exp": "365917748.77528",
+   "sigma": 0.025515485494107298,
+   "th_minus_exp": -0.11428,
+   "u_exp": 0.017030560765870277,
+   "with_model": -0.0135257448432178
+  }
+ },
+ "split_3D": {
+  "exp_DO97": "101143.94972",
+  "exp_H24_LU16": "101143.88727",
+  "theory": "101144.029",
+  "u_exp": 0.030883322360134764,
+  "u_exp_DO97": 0.05748947729802386
+ }
+}
