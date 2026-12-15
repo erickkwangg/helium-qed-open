@@ -1400,3 +1400,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 9h. First the convergence steps of the new basis family (more spectator powers, r₁₂ on the low rungs, the larger S state), then 18 and 22 rungs and the value by the rule. Then E′_A.
 - Status: in progress
+
+## 2026-12-15 23:40 UTC — R3 W2 lower orders, the competence gate (run 4)
+- Did:
+  - CI first: the latest full run on main (commit f8a5996) passed. Nothing to fix.
+  - Did the first item of run 3's plan: tested how the new set of basis functions for the helium Bethe logarithm behaves when it is made larger, one direction at a time.
+  - Ran seven helium bases (1250 to 1651 functions, 20 to 34 minutes each, three or four at a time).
+  - Added an option the plan needed (powers of the distance between the electrons on part of the ladder only), and made the exact integrals run on several cores. The parallel version returns the same exact fractions; a test checks that.
+  - Tests: the fast set (457 passed, 6 skipped, 13 minutes beside the running jobs). After it I added one test and the last data rows, and re-ran my file `tests/test_w2_r3.py` in full (22 tests). The slow suite was left to CI.
+- Found (all estimates; preregistered work; **no new helium value**):
+  - **The new basis, as run so far, is not converged, by a wide margin.** Three changes each move the result by about one millionth. The gate needs 0.000 000 06.
+    - One more power of the second electron's distance on the ladder: +0.000 001 0.
+    - Letting the lower ladder functions depend on the distance between the electrons: +0.000 001 2.
+    - A better wave function for the starting state: −0.000 001 5.
+  - A fourth direction moves it by +0.000 000 13 per step, and the steps are not shrinking.
+  - **One of the three is already closed.** A still better starting wave function changes the result by only 0.000 000 003. So the smaller one used until now was the problem, and the larger one is good enough.
+  - **The near-match noted in run 3 was a coincidence.** That number (4.364 036 81; published 4.364 036 82) came from one basis. Each of the three changes above moves that basis by a hundred times the distance or more. Run 3 said not to trust it; this run shows why.
+  - Run 2's number stays: ln k₀ = 4.364 038, u 0.000 054. It still "agrees" with the published value, weakly.
+  - **The first step is understood.** When one electron is knocked to high energy near the nucleus, the other stays in a definite shape. I computed how much of that shape the ladder functions miss: 1.35 millionths with powers up to 3, a hundred times less with each further power. That matches the step seen. So powers up to 5 should close this direction, at a modest cost. This is a prediction; the run that tests it is the next one.
+  - The first two changes overlap (where one electron sits at the nucleus they are the same thing), so they probably do not add. Not tested yet.
+  - What holds: every check written into the rule passes for every basis. The first basis, run again, gave the same digits as in run 3. The estimate designed in run 3 is steady where run 2's formula jumps (by 0.000 009 in one step here).
+  - For the owner:
+    - I did not write a task for the DGX Spark. The long runs of the planned largest basis are too heavy for the sandbox (hours). By today's numbers its uncertainty would be about 0.000 005, so it is not the basis to spend that time on. The task should follow once the basis is fixed.
+    - I made the uncertainty rule stricter in one point, before any run it applies to: a direction whose steps are not shrinking counts with its whole measured change.
+    - Still open from run 3: whether the rule for the next value needs your approval before it is applied.
+    - My advice for the next run: start E′_A, the largest missing term, and let the Bethe-logarithm runs go on in the background. The gate needs every term; a sharper ln k₀ alone does not get there.
+  - My own mistakes:
+    - My first explanation of the large step was wrong (I thought the ladder needed powers up to 8 or 12, and special combined functions). A direct calculation corrected it before anything was committed.
+    - A cleanup command stopped my own shell, the same mistake as in run 2. Nothing was lost; one run started a minute late.
+    - A first try at E′_A with the project's existing code ran too slowly beside the other jobs. I stopped it before it printed a number and removed the script.
+    - One run took 34 minutes, over the 30-minute guide. I had estimated 27.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 10f. Start E′_A. In the background, with the larger starting wave function: the ladder with powers up to 5 (the test of the prediction), the two overlapping changes together, and the direction that is not shrinking. Two of these are too large for the sandbox and will need the DGX Spark or a faster solver. **The gate cannot be judged yet**: all second-order terms and the recoil rows are still missing.
+- Status: in progress

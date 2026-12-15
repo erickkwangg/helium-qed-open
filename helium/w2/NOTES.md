@@ -8,6 +8,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 3 (2026-12-15): in progress.** No new row. Run 3 found why the helium ln k₀ did not converge in run 2 (the weight on the highest pseudostates changes from basis to basis; section 9c), built an estimate that does not use those pseudostates (9d), and a basis family that closes both sum rules (9e). By run 2's rule, u of ln k₀ grew to 5.4 × 10⁻⁵ (9g). The value is unchanged. Section 9h is the plan and the rule for the next run.
 
+**Status after run 4 (2026-12-15): in progress.** No new row and no new helium value. Run 4 measured the first convergence steps of the basis family of 9h at 14 rungs (section 10). Three of them are about 10⁻⁶ (one more spectator power: +1.0 × 10⁻⁶; r₁₂ on the low rungs: +1.2 × 10⁻⁶; the larger S state: −1.5 × 10⁻⁶), so the family as run so far is far from the 6 × 10⁻⁸ that the gate needs, and the number noted in 9e as "seen" was a coincidence. The B step is explained and should end at B = 5 (10d, tested on the wave function; the run with B = 5 is still to do). The Ω_S step is the error of the Ω_S = 8 state and ends at Ω_S = 12 (12 → 14: +3 × 10⁻⁹). Ω_x does not converge yet. Section 10f is the plan: E′_A first, the Bethe logarithm's open directions in the background.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -362,3 +364,83 @@ New options: `--extra-sets "α,β,Ω;…"` adds full sets, and `--spectators "β
 2. Runs in this order: (a) at 14 rungs: B = 4; C = 1 on the low rungs; Ω_S = 12 (with its own exact ⟨P²⟩, already in `p2_exact_23S.json`); Ω_x = 8; (b) the largest of these with 18 and with 22 rungs. N_P will be 1200 to 2500: use 512 bits above N_P = 1500 (the Lanczos trace check loses about five digits per 150 functions: 10⁻⁷⁵ at 630, 10⁻⁶¹ at 1132), and write the `needs-spark` task if one run exceeds 30 minutes.
 3. If the K dependence of 9d does not flatten with the longer ladders in the new family (in the base design it falls by a factor of 5 to 7 per decade of K), add the next term of the high-energy expansion by a fit over two decades, tested first on a case with a known answer (the two-electron case without repulsion). The option "c ≤ C only below a given exponent" does not exist yet in `run_bethe_log.py`; it is a few lines in `helium_basis_product`.
 4. Then E′_A, E_B, E_C, E_D, the recoil rows and the totals (section 7, steps 4 to 7), unchanged. E′_A needs a basis with a ladder for the same reason as the Bethe logarithm (the perturbed function is logarithmic at the nucleus), and its right-hand side must then be computed exactly: H5's double-precision quadrature cannot handle exponents of 10³.
+
+## 10. Run 4 (2026-12-15): the first convergence steps of the 9h family, and why they are large
+
+Preregistered work; all numbers are **estimates** and **convergence data**. **No helium value is produced or claimed in this run.** Run 2's ln k₀ = 4.364 037 953 with u = 5.36 × 10⁻⁵ stays the row of the per-term table. `compare_w2.py` was not run in this run (nothing it reads has changed).
+
+### 10a. New code
+
+- `run_bethe_log.py --cmax-low C --low-below X`: r₁₂ powers c ≤ C on the product rungs with exponent below X, c ≤ `--cmax` above (the direction "C" of 9h, which did not exist as an option).
+- `parallel_build.py` and `run_bethe_log.py --workers n`: the exact P matrices and the gradient matrix built by n processes. The entries are the same rationals as the serial builders give (the same element classes are called; only the loop over rows is split), which a test checks by equality, and a run with two workers returns the same digits as a run with one.
+- `family_steps.py` → `family_steps_output.txt`: the steps of the family at the same K, with the three checks that 9h demands of every row.
+- `response.closure_table` marks rows that use the new option; the lines of the older rows are unchanged.
+
+### 10b. The reference point, run again
+
+The reference point of the family is the last row of 9e: B = 3, C = 0, Ω_x = 7, Ω_S = 8, 14 rungs, N_P = 1250. Its tridiagonal matrix was not kept by run 3, so it was run again. ln k₀ (basis), N, D, P2 and E₀ equal the stored row digit for digit, and `response.py top` returns the same three strings as `top_replaced_23S.json` (K = 10⁴, 10⁵, 10⁶). The new rows are in `family_top_23S.json` and `.txt`.
+
+### 10c. The steps at 14 rungs (`family_steps_output.txt`)
+
+ln k₀(K) is the estimate of 9d (`response.top_replaced`). A step is the difference of two rows at the same K. The rule of 9h reads the steps at K = 10⁵.
+
+| direction | step | N_P | K = 10⁴ | K = 10⁵ | K = 10⁶ | ⟨P²⟩ − Σ w after the step |
+|---|---|---|---|---|---|---|
+| Ω_x | 6 → 7 (run 3) | 1143 → 1250 | +1.28 × 10⁻⁷ | +1.35 × 10⁻⁷ | +1.36 × 10⁻⁷ | 4.0 × 10⁻⁸ |
+| Ω_x | 7 → 8 | 1250 → 1385 | +1.18 × 10⁻⁷ | +1.26 × 10⁻⁷ | +1.38 × 10⁻⁷ | 2.5 × 10⁻⁸ |
+| B | 3 → 4 | 1250 → 1456 | +7.3 × 10⁻⁷ | **+1.01 × 10⁻⁶** | +1.14 × 10⁻⁶ | 1.2 × 10⁻⁸ |
+| Ω_S | 8 → 12 | 1250 | −1.00 × 10⁻⁶ | **−1.48 × 10⁻⁶** | −1.72 × 10⁻⁶ | 4.0 × 10⁻⁸ |
+| Ω_S | 12 → 14 | 1250 | +1.7 × 10⁻⁹ | **+3.1 × 10⁻⁹** | +3.9 × 10⁻⁹ | 4.0 × 10⁻⁸ |
+| Ω_x, with Ω_S = 12 | 7 → 8 | 1250 → 1385 | +1.18 × 10⁻⁷ | +1.26 × 10⁻⁷ | +1.39 × 10⁻⁷ | 2.5 × 10⁻⁸ |
+| C | 0 → 1 below 64 | 1250 → 1651 | +9.7 × 10⁻⁷ | **+1.22 × 10⁻⁶** | +1.27 × 10⁻⁶ | 1.1 × 10⁻⁹ |
+
+- Checks of 9h: J grows at every one of the 61 grid points in each step between nested P bases (smallest relative growth 1.2 × 10⁻¹¹ for Ω_x 7 → 8 and 6 × 10⁻¹⁴ for B; `family_response_X.txt`, `family_response_B.txt`; 4 × 10⁻¹² for C and 1.1 × 10⁻¹¹ for Ω_x with Ω_S = 12: `family_response_C.txt`, `family_response_X12.txt`); Σ w lies below the exact ⟨P²⟩ in every row; the solver's trace checks are 10⁻⁵⁷ or better. For the Ω_S steps J is not compared: the S state changes, so the two rows are not nested problems.
+- **Ω_x does not converge yet**: two steps of the same size (+1.35, then +1.26 × 10⁻⁷). If the steps go on falling by 7% each, what is left is more than 10⁻⁶. Twice the last step, which the rule would take, could be far too small here.
+- **Ω_S is closed at 12.** The step 12 → 14 is +3.1 × 10⁻⁹. So the step 8 → 12 (−1.48 × 10⁻⁶) was the error of the smaller S state, and Ω_S = 8 must not be used for a value. (Q₁ of the Ω_S = 8 state is off by 2 × 10⁻⁷ of itself, that of Ω_S = 12 by 4 × 10⁻¹⁰: section 3.)
+- **Ω_x does not depend on Ω_S**: 7 → 8 gives +1.261 × 10⁻⁷ with Ω_S = 12 and +1.256 × 10⁻⁷ with Ω_S = 8.
+- **C = 1 on the rungs below 64: +1.22 × 10⁻⁶, and the sum rule for ⟨P²⟩ closes to 1.1 × 10⁻⁹** (from 4.0 × 10⁻⁸). C and B overlap: at the nucleus r₁₂ equals r₂, so one power of r₁₂ also supplies the next spectator power on those rungs. The two steps are therefore not expected to add. That needs a run with both.
+- **The B, C and first Ω_S steps are about 10⁻⁶, and they grow with K.** Split by energy (`family_response_B.txt`), the B step is +7.3 × 10⁻⁷ from pseudostates below 10⁴, +1.01 × 10⁻⁶ below 10⁵, +1.15 × 10⁻⁶ below 10⁶: it sits at high photon energies, inside the range the estimate uses.
+- Run 2's formula on the same rows (`closure_output.txt`, last column): 4.364 036 135 (reference), 4.364 044 970 (Ω_x = 8), 4.364 038 790 (B = 4), 4.364 034 248 (Ω_S = 12). The Ω_x step moves it by +8.8 × 10⁻⁶, of which +8.7 × 10⁻⁶ is the weight on the highest pseudostates again (9c). The estimate of 9d is steady where run 2's formula is not; that part of run 3 holds.
+- **The number noted in 9e as "seen, and not a result" (4.364 036 81) was a coincidence.** It was the reference point minus a borrowed offset. One more spectator power moves the reference point by +1.0 × 10⁻⁶, r₁₂ on the low rungs by +1.2 × 10⁻⁶ and the larger S state by −1.5 × 10⁻⁶, each about a hundred times that number's distance from the published value, or more.
+- What the rule of 9h would give today, for orientation only: twice each last step is 2 × (0.13 + 1.01 + 1.22 + 0.003) × 10⁻⁶ = 4.7 × 10⁻⁶ before the ladder terms. So a value by the rule would carry u of about 5 × 10⁻⁶: ten times better than run 2's u, eighty times short of the gate.
+
+### 10d. Why the B step is large (tested on the wave function)
+
+- At high photon energy the electron near a nucleus responds like the electron of a hydrogen-like ion, and the other electron stays where the S state puts it when the first is at the nucleus: in the function g₀(r₂) = ψ(r₁ = 0, r₂, r₁₂ = r₂). In the S basis g₀ is three exponentials (exponents 4/5, 5/2, 4: the three spectator exponents of 9e) times polynomials of degree up to Ω_S.
+- The rungs carry the spectator functions r₂^b e^(−βr₂) with b ≤ B. `spectator_function.py` → `spectator_function_output.txt` computes the fraction ε(B) of ‖g₀‖² (that is, of the density at the nucleus) that they cannot hold:
+
+  | B | 1 | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|---|
+  | ε(B) | 8.0 × 10⁻³ | 1.2 × 10⁻⁴ | 1.35 × 10⁻⁶ | 1.25 × 10⁻⁸ | 1.1 × 10⁻¹⁰ | 6 × 10⁻¹³ |
+
+  The same to two digits for Ω_S = 8 and 12, up to B = 5.
+- So at B = 3 the rungs miss 1.35 × 10⁻⁶ of what the high-energy response is built on, and at B = 4 a hundred times less. The measured step B 3 → 4 is +1.0 × 10⁻⁶: the same size, and at high energies, as it should be.
+- **Prediction, not yet run: B 4 → 5 moves ln k₀ by about 10⁻⁸, and B = 5 or 6 closes this direction.** Each power costs about 206 functions at 14 rungs. 9e kept B = 3 from run 2, whose test of B (5 × 10⁻⁸ for B 3 → 5) was made with other spectator exponents and with run 2's formula.
+- The Ω_S step has another cause, settled by the run with Ω_S = 14 (10c): it is the error of the Ω_S = 8 state. ε(B) does not depend on Ω_S.
+- A wrong first reading, corrected before it was committed: I first took the B direction to end only near B = Ω_S, and planned rungs with contracted functions. The table shows that low powers suffice.
+
+### 10e. Costs measured in this run (cloud sandbox, 4 cores, 320 bits)
+
+| basis | N_P | Ω_S | processes for the matrices | exact matrices | gradient | spectrum step | total |
+|---|---|---|---|---|---|---|---|
+| reference | 1250 | 8 | 1 | 217 s | 25 s | 928 s | 1172 s |
+| reference | 1250 | 12 | 1 | 255 s | 67 s | 1001 s | 1365 s |
+| Ω_x = 8 | 1385 | 8 | 1 | 233 s | 17 s | 1355 s | 1609 s |
+| B = 4 | 1456 | 8 | 1 | 334 s | 24 s | 1455 s | 1818 s |
+| reference | 1250 | 14 | 2 | 209 s | 78 s | 851 s | 1254 s |
+| Ω_x = 8 | 1385 | 12 | 2 | 241 s | 66 s | 1054 s | 1400 s |
+| C = 1 below 64 | 1651 | 8 | 2 | 309 s | 22 s | 1717 s | 2052 s |
+
+- Three or four jobs ran at once, so each had one core. The spectrum step (Lanczos with full re-orthogonalization, one core) takes about 930 s at N_P = 1250 and grows as N³; it is what limits a run. With `--workers` the matrices count for little. The C run took 34 minutes, above the 30-minute guide; my estimate before starting it was 27.
+- Consequence for the long ladders of 9h: the largest basis of that family (B = 4, C = 1, Ω_x = 8, Ω_S = 12) has 2091, 2391 and 2691 functions at 14, 18 and 22 rungs and needs 512 bits. The spectrum step alone would take hours. That is a job for the DGX Spark. **No `needs-spark` task is written in this run**, because 10c and 10d say this basis is not the one to run: its u would be about 5 × 10⁻⁶ by the rule. The task should be written once the basis of 10f is fixed.
+- A measurement for a faster solver (not built): flint multiplies a 800 × 800 matrix by a block of 64 columns at 2 ns per multiply–add, and by a single column at 30 to 50 ns (320 bits; the block algorithm starts between 32 and 64 columns). The present recurrence uses single columns six times per step. A block recurrence (64 start vectors, then a band matrix) could be about ten times faster; it needs a band solver for J(k).
+
+### 10f. Plan for the next run (replaces 9h, steps 1 to 3)
+
+1. **E′_A first** (9h step 4, section 7 step 4). It is the largest missing term of the mα⁶ table, the gate cannot be judged without it, and it does not depend on the Bethe logarithm, which already has a row that agrees with a wide u. E_B, E_C, E_D, the recoil rows and the totals follow. All **still not started**.
+2. In the background, the Bethe logarithm at 14 rungs, 320 bits, with Ω_S = 12 from now on (the P basis is the same; the S state costs 40 s), `--workers` when cores are free:
+   - B = 5 at the reference point (N_P about 1660): the prediction of 10d is a step of about 10⁻⁸ from B = 4. If it is not, 10d is wrong and the notes must say so.
+   - B and C together: do the two steps add, or overlap as 10c expects? B = 4 with C = 1 below 64 has about 1960 functions and B = 5 about 2270, above what the sandbox does in 30 minutes; so as a `needs-spark` task, or with a faster solver (10e).
+   - Ω_x 7 → 8 once more with C = 1: if Ω_x is a slow substitute for the missing r₁₂ on the rungs, its step should shrink.
+3. Then fix the family (Ω_S = 12, B = 5, and the C and Ω_x that step 2 supports) and **write its rule before its runs**. The rule of 9h stays as written for its family; it has not been applied. One amendment to carry over, decided now because the data of 10c demand it: a direction whose last two steps differ by less than a factor of two (as Ω_x here) is not converging, and counts in u with the whole measured change in that direction, not twice the last step.
+4. Then the long ladders (18 and 22 rungs): in the sandbox if N_P stays below about 1500, otherwise as a `needs-spark` task with the exact commands (10e).
