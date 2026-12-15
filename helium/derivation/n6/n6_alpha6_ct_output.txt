@@ -1,0 +1,60 @@
+N6 step 2, key check at alpha^6 for class CT, completed: the whole first term of delta H_A (exploratory, D-010)
+====================================================================================================
+A1. -(1/8) grad_a V . K . grad_b V = (Z/4)(r_a/r_a^3 - r_b/r_b^3).r/r^2 - (Z^2/8) r_a^i r_b^j K^ij/(r_a^3 r_b^3)
+    - 1/(4 r^3), for V = -Z/r_a - Z/r_b + 1/r: checked with SymPy's own gradients at 3 rational points
+    (exact, general Z).  The three operators are (Z/2) Q19 (both labelings), -(Z^2/8) Q20 and -(1/4) Q9.
+A2. Large distance, core in a spherical state: the mean force on the core electron is zero, so the zeroth
+    order of the whole term vanishes; the first order is -(1/8) (Z/3)<1/r_a> d_i^(a)[K^ij grad_b^j V] at r_a = 0
+    = Z^2/(12 R^2) for a 1s core (<1/r_a> = Z): N1's class-CT term, with no 1/R^3 term (SymPy).
+    Run 2 found 1/R^3 tails in single pieces; in the whole term they cancel, as zero mean force requires.
+    (d_i K^ij = 0, so the nuclear force on the outer electron drops out at this order; the pair part gives
+    K^ij d_i d_j (1/r) = -2/r^2.)
+A3. The three other terms of delta H_A in N1's two approximations (SymPy, by structure):
+    terms 3 and 4 contain [K^ij, p_a^2/(2m)], which is zero when K is taken at the core's centre (dipole form);
+    terms 2 and 4 contain [p_b^2/(2 m_b), K^ij], proportional to 1/m_b: zero for a static outer electron.
+    So in the model only the first term survives.  In the real atom the three are corrections for the core's
+    size and the outer electron's motion at alpha^6; they are NOT evaluated here.
+
+B. The four pieces as densities in R, the distance of the farther electron from the nucleus (estimates)
+   2^3S Omega = 8 (N = 235): norm -5.6e-16
+      Q19 = 0.0546349 (H5: 0.0546349; PYP21: 0.054635)   Q20 = 0.0270824 (H5: 0.0270824; PYP21: 0.027082)   Q9 = 0.0388615 (H3: 0.0388615; PYP21: 0.038861)
+      pieces (alpha^4 hartree): nuclear x pair +0.03820 (force on nearer) +0.01643 (on farther); nuclear x nuclear -0.01354; pair x pair -0.00972
+      whole first term +0.03138 (from the tabulated values: +0.03138);  N1's class CT, <4 pi delta^3(r1)/r2^2>/(24Z): 0.03364 (profile integral 0.03364)
+         R (a.u.) | nuc x pair, nearer | nuc x pair, farther | nuc x nuc | pair x pair | whole | N1 model | whole/model | (whole/model - 1) R^2
+          0.50 | +0.000310 | +0.000274 | -0.000077 | -0.000226 | +0.000281 | 0.000830 | 0.3381 | -0.165
+          0.75 | +0.001539 | +0.001231 | -0.000474 | -0.000942 | +0.001355 | 0.002505 | 0.5409 | -0.258
+          1.00 | +0.003867 | +0.002809 | -0.001345 | -0.002012 | +0.003320 | 0.004763 | 0.6970 | -0.303
+          1.50 | +0.009517 | +0.005766 | -0.003698 | -0.003721 | +0.007865 | 0.008971 | 0.8767 | -0.277
+          2.00 | +0.012787 | +0.006557 | -0.005078 | -0.003928 | +0.010338 | 0.010914 | 0.9472 | -0.211
+          2.50 | +0.012799 | +0.005644 | -0.004957 | -0.003213 | +0.010272 | 0.010579 | 0.9710 | -0.181
+          3.00 | +0.010877 | +0.004191 | -0.004002 | -0.002305 | +0.008761 | 0.008956 | 0.9782 | -0.196
+          4.00 | +0.006036 | +0.001852 | -0.001930 | -0.000979 | +0.004979 | 0.005070 | 0.9820 | -0.287
+          5.00 | +0.002783 | +0.000710 | -0.000762 | -0.000368 | +0.002363 | 0.002398 | 0.9851 | -0.372
+          6.00 | +0.001163 | +0.000254 | -0.000274 | -0.000130 | +0.001013 | 0.001025 | 0.9883 | -0.421
+          8.00 | +0.000173 | +0.000029 | -0.000031 | -0.000015 | +0.000156 | 0.000157 | 0.9930 | -0.449
+         10.00 | +0.000023 | +0.000003 | -0.000003 | -0.000002 | +0.000021 | 0.000021 | 0.9955 | -0.446
+         14.00 | +0.000000 | +0.000000 | -0.000000 | -0.000000 | +0.000000 | 0.000000 | 0.9980 | -0.396
+      by region of R (whole term / model): 0-1 a.u.: +0.00078 / 0.00140; 1-2 a.u.: +0.00750 / 0.00858; 2-4 a.u.: +0.01686 / 0.01733; 4-8 a.u.: +0.00608 / 0.00617; 8-90 a.u.: +0.00016 / 0.00016
+      sizing for the remainder beyond alpha^7 (judgment): Int dR |whole - model| x (w R alpha)^2/6, in alpha^7 m: w = 4 hartree: 0.00017; w = 16 hartree: 0.00265
+   2^3P Omega = 8 (N = 330): norm -4.6e-15
+      Q19 = 0.0753727 (H5: 0.0753727; PYP21: 0.075373)   Q20 = 0.0903810 (H5: 0.0903811; PYP21: 0.090381)   Q9 = 0.0479271 (H3: 0.0479271; PYP21: 0.047927)
+      pieces (alpha^4 hartree): nuclear x pair +0.05323 (force on nearer) +0.02215 (on farther); nuclear x nuclear -0.04519; pair x pair -0.01198
+      whole first term +0.01820 (from the tabulated values: +0.01820);  N1's class CT, <4 pi delta^3(r1)/r2^2>/(24Z): 0.03406 (profile integral 0.03406)
+         R (a.u.) | nuc x pair, nearer | nuc x pair, farther | nuc x nuc | pair x pair | whole | N1 model | whole/model | (whole/model - 1) R^2
+          0.50 | +0.006710 | +0.003956 | -0.010245 | -0.002006 | -0.001586 | 0.004068 | -0.3898 | -0.347
+          0.75 | +0.013479 | +0.007470 | -0.019449 | -0.003881 | -0.002382 | 0.006538 | -0.3643 | -0.767
+          1.00 | +0.017944 | +0.009364 | -0.023956 | -0.004993 | -0.001640 | 0.008394 | -0.1954 | -1.195
+          1.50 | +0.019371 | +0.009071 | -0.021021 | -0.005023 | +0.002398 | 0.010110 | 0.2372 | -1.716
+          2.00 | +0.016339 | +0.006969 | -0.013862 | -0.003893 | +0.005554 | 0.009880 | 0.5621 | -1.752
+          2.50 | +0.012717 | +0.004970 | -0.008418 | -0.002746 | +0.006523 | 0.008649 | 0.7542 | -1.536
+          3.00 | +0.009570 | +0.003425 | -0.005053 | -0.001860 | +0.006082 | 0.007072 | 0.8599 | -1.261
+          4.00 | +0.005117 | +0.001533 | -0.001888 | -0.000809 | +0.003952 | 0.004165 | 0.9489 | -0.817
+          5.00 | +0.002578 | +0.000653 | -0.000739 | -0.000339 | +0.002153 | 0.002204 | 0.9770 | -0.574
+          6.00 | +0.001237 | +0.000270 | -0.000294 | -0.000138 | +0.001075 | 0.001089 | 0.9872 | -0.460
+          8.00 | +0.000256 | +0.000043 | -0.000046 | -0.000022 | +0.000231 | 0.000233 | 0.9940 | -0.387
+         10.00 | +0.000048 | +0.000007 | -0.000007 | -0.000003 | +0.000044 | 0.000044 | 0.9964 | -0.358
+         14.00 | +0.000001 | +0.000000 | -0.000000 | -0.000000 | +0.000001 | 0.000001 | 0.9988 | -0.243
+      by region of R (whole term / model): 0-1 a.u.: -0.00130 / 0.00403; 1-2 a.u.: +0.00222 / 0.00979; 2-4 a.u.: +0.01134 / 0.01415; 4-8 a.u.: +0.00566 / 0.00581; 8-90 a.u.: +0.00028 / 0.00028
+      sizing for the remainder beyond alpha^7 (judgment): Int dR |whole - model| x (w R alpha)^2/6, in alpha^7 m: w = 4 hartree: 0.00081; w = 16 hartree: 0.01290
+
+total time 50 s
