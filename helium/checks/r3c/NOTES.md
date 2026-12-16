@@ -140,6 +140,13 @@ Last runs of run 1 (`out/ea_single_6_coarse_p06.json`, `out/ea_ladder_8_p06.json
 | single, Omega 6 | P06 form, double | −15.520 163 0 | ±2e-10 |
 | single, Omega 6 | hermitian form, double | −15.519 010 1 | ±3e-10 |
 | ladder, Omega 8 | P06 form, double | −17.183 475 5 | −169.0 and −160.5 |
+| ladder, Omega 8 | hermitian form, **80-bit long double** | −17.186 681 9 | −17.186 684 0 and −17.186 684 7 (1e-17 noise) |
+
+The last row (`out/ea_ladder_8_ld.json`, finished at 17:57 UTC) is the first stable number on a basis with
+large exponents: long double removes the rounding problem of the hermitian form (the same basis in double
+gave −64.8). It differs from the P06-form row by 3.2e-3, from the variational (H − E) psi terms, from the
+P06 row's double rounding, or both. Best route for the next run: the hermitian form with b in long double,
+on an Omega series of ladder bases (the run costs about 25 CPU minutes at Omega 8).
 
 At Omega 6 the two forms differ by 1.2e-3, the size expected from (H − E) psi ≠ 0; the difference must
 shrink as the basis grows. The ladder basis with the P06 form moves E'_A from −15.9 (plain basis,
