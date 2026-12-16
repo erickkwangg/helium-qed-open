@@ -68,8 +68,12 @@ ROWS = [
     ("E'_A", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime"),
     ("E_B", "alpha^6 m", "P06", "row '$E_B$'", "spin_second_order_23S.json", "E_B"),
     ("E_C", "alpha^6 m", "P06", "row '$E_C$'", "spin_second_order_23S.json", "E_C"),
+    ("E_D", "alpha^6 m", "P06", "row '$E_D$'", "ed_23S.json", "E_D"),
+    ("E^(6) subtotal", "alpha^6 m", "P06", "row 'Subtotal'", "e6_total_23S.json", "E6_subtotal"),
     ("E_R1", "alpha^6 m", "P06", "row '$E_{R1}$'", "first_order_23S.json", "E_R1"),
     ("E_R2", "alpha^6 m", "P06", "row '$E_{R2}$'", "first_order_23S.json", "E_R2"),
+    ("E^(6) total", "alpha^6 m", "P06", "row 'Total'", "e6_total_23S.json", "E6_total"),
+    ("E^(6), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^6$' in the 2^3S block, column '(m/M)^0'", "e6_total_23S.json", "E6_MHz"),
 ]
 
 

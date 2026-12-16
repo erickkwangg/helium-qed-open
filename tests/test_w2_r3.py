@@ -180,8 +180,9 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 1 left two rows open (ln k0 and m alpha^5); run 2 filled them and added E^(4) and E_Q;
     # run 3 enlarged u of ln k0 by run 2's rule (one more Omega_bulk step), verdicts unchanged
     assert committed.count("not computed yet") == 0
-    # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added)
-    assert committed.count(" agree ") == 9 and "disagree" not in committed and "inconclusive" not in committed
+    # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added); thirteen since run 7
+    # (E_D, and the m alpha^6 subtotal, total and total in MHz formed from the stored rows)
+    assert committed.count(" agree ") == 13 and "disagree" not in committed and "inconclusive" not in committed
 
 
 # ------------------------------------------------------------------------------------------------
@@ -712,3 +713,27 @@ def test_log_rule_is_h5_rule_with_more_panels():
     f_new = float(np.sum(more[3] * np.exp(-2 * more[0] - 2 * more[1])))
     assert abs(f_new / f_old - 1) < 1e-6 and abs(f_new / mpmath.pi**2 - 1) < 1e-4
     assert min(more[0].min(), more[1].min()) < h5[0].min()
+
+
+# ------------------------------------------------------------------------------------------------
+# run 7: the m alpha^6 subtotal and total formed from the stored rows
+
+def test_run7_e6_total_is_the_sum_of_the_stored_rows():
+    """e6_total_23S.json holds what e6_total_23S.py makes of the stored rows today; the layout is the
+    one of P06 Table II (subtotal = E_Q + E'_A + E_B + E_C + E_D + 4; total = subtotal + E_R1 + E_R2),
+    and u is the linear sum."""
+    import e6_total_23S as e6
+
+    parts, subtotal, u_subtotal, total, u_total = e6.totals()
+    stored = json.loads((W2 / "e6_total_23S.json").read_text())
+    assert stored["values"]["E6_subtotal"] == f"{subtotal:.9f}" and stored["u"]["E6_subtotal"] == f"{u_subtotal:.2e}"
+    assert stored["values"]["E6_total"] == f"{total:.9f}" and stored["u"]["E6_total"] == f"{u_total:.2e}"
+    by_hand = sum(parts[k][0] for k in ("E_Q", "E'_A", "E_B", "E_C", "E_D")) + 4
+    assert by_hand == subtotal and total == subtotal + parts["E_R1"][0] + parts["E_R2"][0]
+    assert u_total == sum(u for _, u in parts.values()) and u_subtotal < u_total
+    assert -fm.dirac_1s_coefficient(6).subs(fm.Z, 2) == 4
+    mhz = Decimal(stored["MHz_per_unit"])
+    assert abs(mhz - Decimal(str(sp.N(fm.mhz_per_unit(6), 20)))) < Decimal("1e-15")
+    assert stored["values"]["E6_MHz"] == f"{total * mhz:.6f}" and stored["u"]["E6_MHz"] == f"{u_total * mhz:.2e}"
+    # almost all of u is the E'_A row's (NOTES.md 12a): the other six terms together give less than 1e-6
+    assert u_total - parts["E'_A"][1] < Decimal("1e-6")
