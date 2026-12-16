@@ -194,7 +194,10 @@ def test_e_vii_coefficients_against_p06_and_against_hydrogen():
     # the split of the printed H_9 into electron-line and vacuum-polarization parts is exact
     assert sp.Rational(35, 36) == sp.Rational(3, 4) + sp.Rational(2, 9)
     assert sp.Rational(448, 27) == 14 + sp.Rational(70, 27)
-    assert abs(float(h9.subs(fm.Z, 1)) - (-1.3644861)) < 1e-6
+    electron_line = sp.Rational(3, 4) - 14 / sp.pi**2 - 2 * sp.log(2) + 6 * sp.zeta(3) / sp.pi**2
+    vacuum_polarization = sp.Rational(2, 9) - sp.Rational(70, 27) / sp.pi**2
+    assert sp.simplify(h9 / fm.Z**2 - electron_line - vacuum_polarization) == 0
+    assert abs(float(electron_line) + 1.324) < 1e-3          # the review's older numerical value: -1.374
     # hydrogen-like 1s: the radiative operators carry the reduced-mass factor (m_r/m)^3, dD = -3 D
     ion = fm.e6_recoil_contact_hydrogenic_1s()
     assert sp.simplify(ion - ((h8 + h9) - 3 * (h10 + h11)) * fm.Z**3 / sp.pi) == 0
