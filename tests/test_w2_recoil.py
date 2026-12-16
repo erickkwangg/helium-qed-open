@@ -240,3 +240,52 @@ def test_formula_check_is_labelled_and_regenerates(capsys):
     assert not (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
     assert [r[0] for r in cw.ROWS[-5:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3",
                                            "E^(5), (m/M)^1", "E^(6), (m/M)^1"]
+
+
+# ------------------------------------------------------------------------------------------------
+# the kinetic-scale option of the Bethe-logarithm driver (run 12; NOTES.md 18h)
+
+def test_kinetic_scale_is_an_exact_rescaling_of_the_basis():
+    """H = s T + V in a basis whose exponents are all divided by s is the unscaled problem with every
+    length multiplied by s: E -> E/s, D -> D/s^3 and ln k0 -> ln k0 - ln s, to the arithmetic's
+    precision, in any basis however small. This tests the option, not the atom."""
+    import run_bethe_log as rb
+    from pstate import pstate_set
+
+    def run(scale, **kwargs):
+        s = Fraction(scale)
+        s_sets = [(Fraction(5, 2) / s, Fraction(4, 5) / s), (Fraction(4) / s, Fraction(4) / s)]
+        p_basis = []
+        for al, be in ((Fraction(3, 5), Fraction(2)), (Fraction(2), Fraction(3, 5)),
+                       (Fraction(8), Fraction(4, 5)), (Fraction(32), Fraction(4, 5))):
+            p_basis += pstate_set(2, al / s, be / s)
+        return rb.bethe_logarithm(s_sets, 3, p_basis, prec=256, solver="lanczos", log=lambda *a, **k: None, **kwargs)
+
+    plain = run(1)
+    assert run(1, kinetic_scale=1) == plain                  # the default changes nothing
+    scaled = run(2, kinetic_scale=2)
+    assert abs(float(scaled["E0"]) * 2 - float(plain["E0"])) < 1e-13
+    assert abs(float(scaled["D"]) * 8 - float(plain["D"])) < 1e-11
+    assert abs(float(scaled["lnk0"]) - float(plain["lnk0"]) + math.log(2)) < 1e-12
+    # without rescaling the basis the same option gives a different, basis-limited answer
+    unscaled = run(1, kinetic_scale=2)
+    assert abs(float(unscaled["lnk0"]) - float(plain["lnk0"]) + math.log(2)) > 1e-6
+
+
+def test_stored_scaling_test_of_the_bethe_logarithm():
+    """bethe_scaling_test.json: the derived fields follow from the stored ln k0 values, and the file
+    says that it is convergence data. Its numbers are a finding (NOTES.md 18h), not a requirement:
+    nothing here asks the errors to be small."""
+    stored = json.loads((W2 / "bethe_scaling_test.json").read_text())
+    assert "Convergence data, no value" in stored["label"]
+    assert len(stored["rows"]) >= 2
+    with mpmath.workdps(30):
+        for row in stored["rows"]:
+            t = mpmath.mpf(row["t"])
+            l0, lp, lm = (mpmath.mpf(row["lnk0"][tag]) for tag in ("0", "p", "m"))
+            derivative = (lp - lm) / (2 * t)
+            error = mpmath.mpf(row["lnk0_derivative_error"])
+            assert abs(derivative - mpmath.mpf(row["lnk0_derivative"])) < mpmath.mpf(10) ** -10
+            dev_p, dev_m = lp - l0 + mpmath.log(1 + t), lm - l0 + mpmath.log(1 - t)
+            assert abs(abs(dev_p - dev_m) / (2 * t) - error) < error / 1000
+            assert abs(abs(derivative + 1) - error) < mpmath.mpf(10) ** -5      # the exact derivative is -1

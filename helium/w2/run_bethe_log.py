@@ -68,12 +68,12 @@ def dedupe(basis):
     return out
 
 
-def solve_s_state(sets, omega, Z, repulsion, shift, prec):
+def solve_s_state(sets, omega, Z, repulsion, shift, prec, kinetic_scale=1):
     basis = []
     for alpha, beta in sets:
         basis += hylleraas_set(omega, alpha, beta, triplet=True)
     comp = build_components(basis, triplet=True)
-    H = comp.T - to_fmpq(Z) * comp.V + (comp.W if repulsion else 0 * comp.W)
+    H = to_fmpq(kinetic_scale) * comp.T - to_fmpq(Z) * comp.V + (comp.W if repulsion else 0 * comp.W)
     energy, x = lowest_eigenvalue(H, comp.S, shift, prec=prec)
     old = flint.ctx.prec
     flint.ctx.prec = prec
@@ -87,16 +87,23 @@ def solve_s_state(sets, omega, Z, repulsion, shift, prec):
 
 
 def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fraction(-2175, 1000), prec=512,
-                    log=print, solver="qr", dump=None, workers=1):
+                    log=print, solver="qr", dump=None, workers=1, kinetic_scale=1):
     """solver "qr": eigen-decomposition (bethe_log.spectral_weights). solver "lanczos": tridiagonal
     reduction and the integral over k (lanczos.py); needs every omega_n > 0, so not the test case,
     whose lowest P state is degenerate with the S state.
     dump (lanczos only): a path; the tridiagonal matrix is written there (60 digits), so that
     J(k) = sum_n w_n/(omega_n + k) of this basis can be evaluated later (response.py, run 3).
     workers > 1 (run 4): the exact P matrices and the gradient matrix are built by that many
-    processes (parallel_build.py); the entries are the same rationals, so the result is the same."""
+    processes (parallel_build.py); the entries are the same rationals, so the result is the same.
+    kinetic_scale (run 12): the kinetic energy of both electrons is multiplied by this number, in the
+    S state and in the P space alike: H = kinetic_scale * T + V. With 1 + t every length is divided
+    by 1 + t and every energy too, so ln k0 must change by exactly -ln(1 + t): a test with a known
+    answer of how well a fixed basis follows a perturbed atom (NOTES.md 18h). 1 changes nothing."""
     t0 = time.time()
-    s_basis, x, s, E0 = solve_s_state(s_sets, omega_s, Z, repulsion, shift, prec)
+    kinetic_scale = Fraction(kinetic_scale)
+    if kinetic_scale != 1:
+        shift = Fraction(shift) / kinetic_scale
+    s_basis, x, s, E0 = solve_s_state(s_sets, omega_s, Z, repulsion, shift, prec, kinetic_scale)
     log(f"  S state: N = {len(s_basis)}, E0 = {E0.str(22, radius=False)}  ({time.time() - t0:.0f} s)")
     t0 = time.time()
     if workers > 1:
@@ -105,7 +112,7 @@ def bethe_logarithm(s_sets, omega_s, p_basis, Z=2, repulsion=True, shift=Fractio
         Sp, Tp, Vp, Wp = parallel_build.components_p(p_basis, workers=workers)
     else:
         Sp, Tp, Vp, Wp = build_components_p(p_basis)
-    Hp = Tp - to_fmpq(Z) * Vp + (Wp if repulsion else 0 * Wp)
+    Hp = to_fmpq(kinetic_scale) * Tp - to_fmpq(Z) * Vp + (Wp if repulsion else 0 * Wp)
     log(f"  P basis: N = {len(p_basis)}, exact matrices built ({time.time() - t0:.0f} s)")
     t0 = time.time()
     if workers > 1:
@@ -225,6 +232,9 @@ def main():
                          "exponent pairs, to close the sum rule for P^2)")
     ap.add_argument("--workers", type=int, default=1,
                     help="processes for the exact matrices (run 4; the result does not depend on it)")
+    ap.add_argument("--kinetic-scale", default="1",
+                    help="multiply the kinetic energy by this fraction, e.g. 1001/1000 (run 12: the scaling "
+                         "test; ln k0 must change by minus its logarithm)")
     ap.add_argument("--out")
     ap.add_argument("--dump-tridiagonal", default=None,
                     help="with --solver lanczos: write the tridiagonal matrix to this file (run 3)")
@@ -247,7 +257,10 @@ def main():
             p_basis = dedupe(p_basis)
         t0 = time.time()
         res = bethe_logarithm([(Fraction(5, 2), Fraction(4, 5)), (4, 4)], args.omega_s, p_basis, prec=args.prec,
-                              solver=args.solver, dump=args.dump_tridiagonal, workers=args.workers)
+                              solver=args.solver, dump=args.dump_tridiagonal, workers=args.workers,
+                              kinetic_scale=Fraction(args.kinetic_scale))
+        if Fraction(args.kinetic_scale) != 1:
+            res["kinetic_scale"] = args.kinetic_scale
         res.update({"steps": args.steps, "ratio": args.ratio, "omega_sec": args.omega_sec,
                     "omega_bulk": args.omega_bulk, "omega_s": args.omega_s, "prec": args.prec,
                     "solver": args.solver, "seconds_total": round(time.time() - t0)})

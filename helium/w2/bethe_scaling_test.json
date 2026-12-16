@@ -1,0 +1,95 @@
+{
+ "label": "helium 2^3S: the Bethe logarithm under H = (1 + t) T + V in a fixed basis; exact: ln k0(t) = ln k0(0) - ln(1 + t). Convergence data, no value (NOTES.md 18h)",
+ "rows": [
+  {
+   "name": "b3",
+   "t": "0.001",
+   "n_p": 630,
+   "n_s": 235,
+   "options": {
+    "steps": 14,
+    "ratio": 2,
+    "omega_sec": 3,
+    "omega_bulk": 4,
+    "omega_s": 8,
+    "prec": 320,
+    "solver": "lanczos",
+    "product_from": 0,
+    "amax": 4,
+    "bmax": 3,
+    "cmax": 0
+   },
+   "lnk0": {
+    "0": "4.3631415594589460512",
+    "p": "4.3621424357050403563",
+    "m": "4.3641416786201363765"
+   },
+   "seconds": {
+    "0": 220,
+    "p": 215,
+    "m": 211
+   },
+   "lnk0_deviation": {
+    "p": "3.76579e-7",
+    "m": "-3.81172e-7"
+   },
+   "lnk0_derivative_error": "0.0003789",
+   "E0_deviation": {
+    "p": "-7.15477e-14",
+    "m": "6.69144e-14"
+   },
+   "E0_derivative_error": "6.923e-11",
+   "D_deviation": {
+    "p": "-9.86674e-9",
+    "m": "8.96529e-9"
+   },
+   "D_derivative_error": "9.416e-6",
+   "lnk0_derivative": "-0.999621457548"
+  },
+  {
+   "name": "b3n18",
+   "t": "0.001",
+   "n_p": 790,
+   "n_s": 235,
+   "options": {
+    "steps": 18,
+    "ratio": 2,
+    "omega_sec": 3,
+    "omega_bulk": 4,
+    "omega_s": 8,
+    "prec": 320,
+    "solver": "lanczos",
+    "product_from": 0,
+    "amax": 4,
+    "bmax": 3,
+    "cmax": 0
+   },
+   "lnk0": {
+    "0": "4.3641035983696778197",
+    "p": "4.3631067722871573087",
+    "m": "4.3651014758137609598"
+   },
+   "seconds": {
+    "0": 398,
+    "p": 351,
+    "m": 352
+   },
+   "lnk0_deviation": {
+    "p": "2.67425e-6",
+    "m": "-2.62289e-6"
+   },
+   "lnk0_derivative_error": "0.002649",
+   "E0_deviation": {
+    "p": "-7.15477e-14",
+    "m": "6.69144e-14"
+   },
+   "E0_derivative_error": "6.923e-11",
+   "D_deviation": {
+    "p": "9.53932e-8",
+    "m": "-9.36833e-8"
+   },
+   "D_derivative_error": "9.454e-5",
+   "lnk0_derivative": "-0.997351763302"
+  }
+ ]
+}

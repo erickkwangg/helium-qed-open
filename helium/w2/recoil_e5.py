@@ -343,7 +343,7 @@ def assemble(omegas, out_json, out_txt, row_dir):
     lines = ["R3 (W2), run 12: recoil rows of helium 2^3S that need the wave function only (estimates)",
              "x = m/M multiplies delta_M H = P^2/2; primes are d/dx at x = 0; h = 1e-4",
              "",
-             f"{'Omega':>5s} {'N':>4s} {'E^(2,1) = E_prime':>22s} {'E^(2,2)':>18s} {'E^(2,3)':>12s} {'Q1_prime':>18s} {'Q9_prime':>16s} {'<P(1/r1^3)>':>16s}"]
+             f"{'Omega':>5s} {'N':>4s} {'E^(2,1) = <P^2>/2':>22s} {'E^(2,2)':>18s} {'E^(2,3)':>12s} {'Q1_prime':>18s} {'Q9_prime':>16s} {'<P(1/r1^3)>':>16s}"]
     for omega in sorted(rows):
         r = quantities(rows[omega])
         lines.append(f"{omega:>5d} {rows[omega]['N']:>4d} {float(r['E21']):>22.15f} {float(r['E22']):>18.12f} {float(r['E23']):>12.7f} "
