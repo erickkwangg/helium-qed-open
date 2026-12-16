@@ -477,6 +477,35 @@ of this section had been read (<psi|h> = -2.164 476 30; 323 s).
 Cost: P06's h at every point dominates (0.3 to 0.6 s per 1,500 points for a six-pair psi). P(10) took 2,100 s
 and the separate-bases points 1,330 s and 1,370 s of wall time, all while sharing 4 cores with 5 to 7 jobs.
 
+## 4j. Run 4: the depth points (read after 4h was pushed), and what rule EA-3 must cover
+
+psi = S(10) in all three rows (`out/easep_single_10_R8*.json`); P06's form, b:
+
+| Response | Rule | N | E'_A | step | largest noise shift |
+|---|---|---|---|---|---|
+| R(10; 8) | ladder2 | 412 | -17.185599161 | | 4e-11 |
+| R(10; 8) + (10240) | ladder3 | 424 | -17.188613355 | d1 = -3.014e-3 | 4e-11 |
+| R(10; 8) + (10240) + (40960) | ladder3 | 436 | -17.189381363 | d2 = -7.68e-4 | 1e-10 |
+
+**Depth is the dominant direction.** Both steps fall, as the bound requires, and d2/d1 = 0.255: each fourfold step
+in the steepest exponent lowers E'_A about four times less, as the rough expectation of 4h said (written before
+these numbers). The P family of 4f never moved in this direction, so its steadiness to 1e-5 said nothing about
+it. A geometric tail with this ratio would add about -2.6e-4 beyond 40960; that is a reading, not a value.
+d1 mixes the depth step with the change of rule (ladder2 to ladder3); the base point on ladder3 measures that
+part (below, if it finished in this run). The corrected forms move by the same steps (to 2e-8).
+
+What rule EA-3 must cover (to be written and pushed in the next run, before its points; it must say that it
+knows every point of 4i and 4j, and P06's published value):
+- Form: P06's explicit h, b in long double, no cusp correction; separate bases, psi without steep functions.
+- Three directions, each a monotone or measured series: depth (pairs up to 163840 or 655360, each with its
+  12 functions; the rule graded deeper, 2^-24 or more, and checked against a finer one); degree of the
+  response at fixed depth (n = 8, 10, and the caps of the deep pairs); psi (S(10), S(12), S(14)).
+- u: the geometric tails of the depth and degree series (each at least the last step), plus the psi tail,
+  plus the quadrature check. The psi direction is not bounded by the variational argument (psi's error enters
+  at first order), so its tail needs at least three points.
+- Cost: a separate-bases point takes 5 to 10 minutes of one core at N = 340 to 440 (P06's h for a one-pair
+  psi is cheap), so a dozen points fit in one run.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
