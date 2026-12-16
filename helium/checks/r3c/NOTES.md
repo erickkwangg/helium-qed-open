@@ -248,7 +248,10 @@ knowing P06's published value):
 For the next run, before any new rule: (a) measure <phi_i|Q (H − E) psi> for the steep functions, as the
 difference between the P06-form b (`p06form.py`, ported to long double) and the hermitian b; (b) get n = 9
 past the rounding probe: b in higher precision (double-double, or mpmath for the steep functions), or a
-pruned, better-conditioned ladder. The eight points cost 4 cores for 53 minutes.
+pruned, better-conditioned ladder. The eight points cost 4 cores for 53 minutes. Their b vectors, with the
+four parts of the hermitian form (p4, breit, Q, delta), are kept in `out/b_vectors/` (numpy .npz, float128 =
+x86-64 80-bit long double), so the next run can form the difference of item (a) without recomputing
+them; the states themselves take seconds to rebuild with `solve_states.py <n> L|L3|L5`.
 
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
