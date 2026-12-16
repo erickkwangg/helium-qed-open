@@ -13,8 +13,9 @@ G_C is antisymmetric, so Q_C psi is 1P-even (sign -1). The lowest P-even levels 
 With b_k = Int |r1 x r2|^2 f_k G (summed over j, so the full weight), E_X = weight b^T (E S - H)^{-1} b,
 S and H exact (pe.py, times pi^2), b by my quadrature (ops.rule), the solve in 320-bit arb.
 
-Run:  python helium/checks/r3c/run_ebc.py <2S3 state json> <B|C> <omega> <pairs> [quad] [--save]
-  pairs: a name in PAIRS below. Estimates; nothing here is compared with any published or lead value.
+Run:  python helium/checks/r3c/run_ebc.py <2S3 state json> <B|C> <omega> <pairs> [quad] [--deep=k1,..]
+          [--deepcap=K] [--save]
+  pairs: a name in PAIRS below; 'P' (run 5) is the pruned ladder of ladder_basis, the only one that takes --deep. Estimates; nothing here is compared with any published or lead value.
 """
 import json
 import math
@@ -43,7 +44,39 @@ PAIRS = {
 }
 
 
-def basis_for(omega, pairs, sign):
+# run 5 (NOTES.md 5b): the pruned ladder of rule EA-3's response, for the P-even spaces. 'P' takes the pairs of L5;
+# the steep pairs keep only low powers of r1 and r (as solve_states.PRUNE['P']); deep pairs as in run_ea_sep.py.
+PAIRS["P"] = PAIRS["L5"]
+PRUNE_P = [None, (2, 2), (1, 1), (1, 1), (1, 1), (1, 1)]
+
+
+def ladder_basis(omega, sign, deep=(), deepcap=3):
+    """P-even basis: the smooth pair (5/2, 4/5) with a + b + c <= omega, the steep pairs of L5 with caps
+    omega - 1 .. omega - 5 pruned by PRUNE_P, and for each kappa in deep the pair (kappa, 4/5) with
+    a + b + c <= deepcap and a, c <= 1. Each primitive once; a larger omega, deep set or deepcap gives a
+    superset, so for a fixed psi the second-order value can only fall."""
+    out, seen = [], set()
+
+    def add(fs, lim):
+        for f in fs:
+            if lim is not None and (f.a > lim[0] or f.c > lim[1]):
+                continue
+            t = (f.a, f.b, f.c, str(f.alpha), str(f.beta))
+            if t not in seen:
+                seen.add(t)
+                out.append(f)
+    for k, (al, be, cap) in enumerate(PAIRS["P"]):
+        om = omega if cap == 99 else omega + cap
+        if om >= 0:
+            add(pe.pe_set(om, al, be, sign), PRUNE_P[k])
+    for kappa in deep:
+        add(pe.pe_set(deepcap, str(kappa), "4/5", sign), (1, 1))
+    return out
+
+
+def basis_for(omega, pairs, sign, deep=(), deepcap=3):
+    if pairs == "P":
+        return ladder_basis(omega, sign, deep, deepcap)
     out = []
     for al, be, cap in PAIRS[pairs]:
         om = omega if cap == 99 else omega + cap
@@ -109,31 +142,41 @@ WEIGHT = {"B": 2.0 / 3.0, "C": 1.0 / 3.0}
 SIGN = {"B": +1, "C": -1}
 
 
-def run(state_path, which, omega, pairs, quad="std"):
+def run(state_path, which, omega, pairs, quad="std", deep=(), deepcap=3):
     t0 = time.time()
     state = ops.load_state(state_path)
     sign = SIGN[which]
-    basis = basis_for(omega, pairs, sign)
+    basis = basis_for(omega, pairs, sign, deep, deepcap)
     q = {"std": lambda: ops.rule(nR=16, nq=16, nr=32),
          "ladder2": lambda: ops.rule(nR=10, nq=10, nr=20, graded0=14),
-         "ladder2fine": lambda: ops.rule(nR=14, nq=14, nr=28, graded0=16)}[quad]()
+         "ladder2fine": lambda: ops.rule(nR=14, nq=14, nr=28, graded0=16),
+         "ladder3": lambda: ops.rule(nR=10, nq=10, nr=20, graded0=20),      # run 5: as run_ea_sep.py
+         "ladder4": lambda: ops.rule(nR=10, nq=10, nr=20, graded0=24),
+         "ladder5": lambda: ops.rule(nR=12, nq=12, nr=24, graded0=28)}[quad]()
     b = b_vector(state, basis, sign, q, which)
     rng = np.random.default_rng(3)
     noisy = [b * (1 + 1e-13 * rng.standard_normal(len(b))) for _ in range(2)]
     vals = second_order(basis, sign, state["E"], [b] + noisy)
     w = WEIGHT[which]
     return {"file": os.path.basename(state_path), "term": "E_" + which, "omega": omega, "pairs": pairs,
-            "N": len(basis), "quad": quad, "E": w * vals[0], "noise 1e-13, two draws": [w * v for v in vals[1:]],
+            "deep": list(deep), "deepcap": deepcap, "N": len(basis), "quad": quad, "E": w * vals[0], "noise 1e-13, two draws": [w * v for v in vals[1:]],
             "seconds": round(time.time() - t0, 1)}
 
 
 def main():
     path, which, omega, pairs = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
     quad = sys.argv[5] if len(sys.argv) > 5 and not sys.argv[5].startswith("--") else "std"
-    res = run(path, which, omega, pairs, quad)
+    deep, deepcap = (), 3
+    for a in sys.argv:
+        if a.startswith("--deep="):
+            deep = tuple(int(v) for v in a[7:].split(","))
+        if a.startswith("--deepcap="):
+            deepcap = int(a[10:])
+    res = run(path, which, omega, pairs, quad, deep, deepcap)
     print(json.dumps(res, indent=1))
     if "--save" in sys.argv:
-        name = f"e{which.lower()}_{os.path.basename(path)[4:-5]}_{pairs}_{omega}_{quad}.json"
+        tag = ("_deep" + "_".join(str(k) for k in deep) if deep else "") + (f"_dc{deepcap}" if deepcap != 3 else "")
+        name = f"e{which.lower()}_{os.path.basename(path)[4:-5]}_{pairs}_{omega}{tag}_{quad}.json"
         with open(os.path.join(HERE, "out", name), "w") as fh:
             json.dump(res, fh, indent=1)
 
