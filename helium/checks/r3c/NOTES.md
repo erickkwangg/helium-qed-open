@@ -491,8 +491,9 @@ psi = S(10) in all three rows (`out/easep_single_10_R8*.json`); P06's form, b:
 in the steepest exponent lowers E'_A about four times less, as the rough expectation of 4h said (written before
 these numbers). The P family of 4f never moved in this direction, so its steadiness to 1e-5 said nothing about
 it. A geometric tail with this ratio would add about -2.6e-4 beyond 40960; that is a reading, not a value.
-d1 mixes the depth step with the change of rule (ladder2 to ladder3); the base point on ladder3 measures that
-part (below, if it finished in this run). The corrected forms move by the same steps (to 2e-8).
+The base point on ladder3 (`out/easep_single_10_R8_ladder3.json`, started at 20:54:29 after 4h was pushed) gives
+-17.185 599 161 4: the change of rule moves it by 5e-12, so d1 is a pure depth step. The corrected forms move by
+the same steps (to 2e-8).
 
 What rule EA-3 must cover (to be written and pushed in the next run, before its points; it must say that it
 knows every point of 4i and 4j, and P06's published value):

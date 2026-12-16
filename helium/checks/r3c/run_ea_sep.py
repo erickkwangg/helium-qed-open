@@ -120,6 +120,8 @@ def main():
     x_pad = list(dd["x"]) + ["0"] * (len(prims) - len(dd["primitives"]))
     if qname == "ladder3":            # run 4: grading to 2^-20, for the deep pairs
         q = ops.rule(nR=10, nq=10, nr=20, graded0=20)
+    elif qname == "ladder4":          # run 4: grading to 2^-24, the check of ladder3 with the deepest pairs
+        q = ops.rule(nR=10, nq=10, nr=20, graded0=24)
     elif qname == "ladder2":
         q = ops.rule(nR=10, nq=10, nr=20, graded0=14)
     else:
