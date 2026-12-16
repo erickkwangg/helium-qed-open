@@ -1,0 +1,32 @@
+R3 (W2), run 16: E_vi of the alpha^6 m^2/M correction of helium 2^3S (estimates)
+E_vi = A + (Q7/2) delta_M E4 + (3/16) Q40 - (1/4) Q41;  delta_M E4 = S4 + M4 - (Z/2) X
+
+from the stored values (H3, H5, run 2): A = the formula without Q40, Q41, delta_M E4;  S4 = -4 E4 + (Z/4) Q1 - <oo>/2
+Omega                    A                   S4        <p^4> reduced
+   10      55.035818317098      16.952319212922      83.671081545822
+   12      55.035819161061      16.952319122982      83.671081593523
+   14      55.035819376998      16.952319114329      83.671081595558
+   16      55.035819363937       16.95231911712      83.671081597659
+   18       55.03581970182      16.952319241201       83.67108184571
+
+new in this run (kappa = 0 at order 10; M4 = dE4/dkappa, five-point, order 8):
+Omega    N              Q40              Q41                  X               M4       <p^4> direct  Hellmann-Feynman  seconds
+    8  235    10.3245079935   0.151748140354    16.905331376865  0.0422074668754    83.671109013956          -9.6e-11      335
+   10  411    10.3245062389   0.151748050306    16.905330861098  0.0421963784257    83.671080944914          -9.6e-11      471
+   12  658    10.3245074403   0.151748051011    16.905330872977  0.0421967967939     83.67108155163          -9.6e-11      684
+
+checks of each row: norms (relative), Q27 by two routes minus H5's stored value, <oo> minus run 2's, stretching errors (relative)
+Omega  norm cart.  norm lapl.   Q27 cart.   Q27 lapl.        <oo>       p^4        oo        Q1
+    8    -6.0e-12    -6.0e-12        +nan        +nan        +nan   1.1e-06   3.0e-07   7.0e-07
+   10    -6.0e-12    -6.0e-12    +4.0e-17    +4.4e-14    -7.5e-18   2.3e-07   2.1e-07   1.4e-07
+   12    -6.0e-12    -6.0e-12    +6.9e-15    -9.2e-13    -2.2e-16   1.0e-08   2.0e-07   6.7e-09
+
+value by the rule (the stored row of Omega = 18 with the new pieces of Omega = 12); u in brackets
+A           = 55.03581970182 (6.76e-7)
+Q40         = 10.3245074403 (2.42e-6)
+Q41         = 0.151748051011 (1.48e-9)
+S4          = 16.952319241201 (2.48e-7)
+M4          = 0.0421967967939 (8.48e-7)
+X4 = -X     = -16.905330872977 (1.03e-7)
+delta_M E4  = 0.0891851650178 (1.2e-6)
+E_vi        = 56.94568746912 (1.29e-6) alpha^6 m^2/M = 145.661103 kHz (3.3e-6)
