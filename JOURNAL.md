@@ -1814,3 +1814,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 20g. E_v of the mα⁶ recoil row, under a rule written first; then its other parts. ln k₀ when R3a's tables exist. No further run is planned for y.
 - Status: in progress
+
+## 2026-12-16 11:31 UTC — R3 W2 lower orders, the competence gate (run 15)
+- Did:
+  - CI first: the latest full run on main passed (58d2602); nothing to fix.
+  - The owner had not answered the question of scope, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist. So I did what run 14 announced: started the mα⁶ recoil row. That row is a small correction (−0.030 MHz) from the motion of the nucleus. The paper behind it (PYP16) builds it from seven parts. Run 13 did the seventh. This run did the fifth, called E_v.
+  - E_v is a sum of 27 terms. Each needs to know how one average over the atom changes when the nucleus is allowed to move.
+  - Used a new way to get these changes. The moving nucleus does two things to the electrons: it stretches the whole atom a little, and it couples the two electrons' momenta. The effect of the stretching is known exactly from numbers that earlier tasks stored. Only the small coupling part was computed, on three basis sizes (the largest has 658 functions).
+  - Pushed the code and the rule before the computation. Pushed our number before running the comparison.
+  - While the computation ran: wrote the formula for the sixth part, E_vi, as code and checked it on the paper's own numbers.
+  - One extra row outside the rule, on a larger basis (988 functions), to see whether the result still moves. No rule reads it.
+  - Recorded claims P-097 and P-098 (`derived`).
+  - Tests: the fast set, 533 passed, 6 skipped (10 minutes; the 227 slow tests are left to CI). It ran on the code as first pushed, so afterwards I ran every new or changed file in full on the final files: `tests/test_w2_recoil_e6_v_rows.py`, `tests/test_w2_recoil_e6_vi.py`, `tests/test_w2_recoil_e6_v.py`, `tests/test_w2_r3.py`, `tests/test_w2_recoil_y.py`, `tests/test_w2_recoil_y2.py`, `tests/test_agent_tools.py`, and the slow `tests/test_w2_recoil_e6_v_slow.py` and `tests/test_w2_recoil.py`: 96 passed (3 minutes).
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **E_v = −58.048 062 1 (u 4.5 × 10⁻⁶) against the published −58.048 06: "agree".** The difference is −2.1 × 10⁻⁶. U is 9.5 × 10⁻⁶, twice the published rounding.
+  - **The table: twenty-two rows have a value. Twenty-one agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value.** Two of its seven parts are now compared, and both agree. This is not a gate decision; humans judge the gate.
+  - **E_v alone says little about the row.** In the row it cancels 98 % against the sixth part, E_vi, which is not computed yet.
+  - The stretching part is 99.87 % of E_v and costs no computer time. Every one of the 27 quantities passed a test with a known answer: stretch the atom, and see whether the average follows.
+  - **The extra row says the result has stopped moving.** On the larger basis the coupling part changes by 0.000 000 13. My rule's uncertainty for it is 0.000 003 5, about fourteen times more than needed. I did not shrink it afterwards: the rule was fixed first.
+  - **A head start on E_vi.** With the paper's own inputs my code of its formula returns the paper's value for both states (to 1.5 × 10⁻⁵; rounding of the inputs allows 6.6 × 10⁻⁵). No number of ours is in that check. Of its 35 ingredients, 33 exist in this project already. Three things are missing: two quantities that need third derivatives of the wave function, and one number (how the Breit energy changes when the nucleus moves).
+  - A plan for the four remaining parts: the same split gives their stretching part with no new computation (minus five times three numbers this project already has).
+  - For the owner:
+    1. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. The work goes on as run 14 announced. R3 has cost $289 in fourteen logged runs; the cap for this workstream is $3,000. To stop it, write so in the task entry or set R3 to `blocked`.
+    2. The rule was written knowing the published E_v and all 27 published changes. After I read our stretching part (10:51 UTC, before the rows) I also knew what the coupling part had to be for agreement.
+    3. One term of the uncertainty rests on an assumption, stated in the rule. It is 1 % of u.
+    4. A small mismatch with run 12: one derivative of run 12 differs from this run's by 5.3 × 10⁻⁹, a little more than the two uncertainties together (5.2 × 10⁻⁹). The cause is run 12's cruder difference formula. The mα⁵ recoil row does not notice it (below 10⁻⁸ MHz).
+    5. The π question of run 13 is unchanged. It still needs an independent reading. I contacted nobody.
+    6. PYP16's two tables of operators have no target records. With them the 27 changes could be rows of the table.
+    7. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+    8. The logged spend of the whole project stands at $1,498 (`tools/agent_preflight.py`). The expert gate of the plan applies at $2,000. That gate is yours.
+  - My own mistakes:
+    1. The script's first text said the coupling part is "about 1 %" of the stretching part. That was a guess. In the sum it is 0.13 %; for single quantities it runs from 0.05 % to five times. I corrected the sentence in the commit with our number. No rule changed.
+    2. One of my new tests had a tolerance too tight for one quantity. It failed on its first run, before any push; I loosened it for a stated reason.
+    3. I estimated the run times for a free machine. The sandbox has two physical cores, and I ran four jobs. The largest row took 19 minutes, not 14.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 21f. E_vi: two new quantities and one new number, then the sum, under a rule written first. Then the four parts with second-order sums. ln k₀ when R3a's tables exist.
+- Status: in progress

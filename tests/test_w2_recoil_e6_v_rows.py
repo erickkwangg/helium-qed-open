@@ -123,3 +123,25 @@ def test_the_stored_rows_and_the_value():
     assert abs(mp.mpf(data["u"]["E_v"]) - res["u"]) < 1e-2 * res["u"]
     assert abs(res["E_v"] - (res["S"] + res["M"])) < 1e-25
     assert abs(sum(res["coefficients"][k] * res["delta_M_Q"][k] for k in ev.OPERATORS) - res["E_v"]) < 1e-20
+
+
+def test_the_diagnostic_row_outside_the_rule():
+    """One row at Omega = 14 (988 functions), started before the rule was applied and read after the
+    comparison (NOTES.md 21g). No rule reads it; this test states what it shows: the
+    mass-polarization part is converged at Omega = 12, and the rule's basis term is generous."""
+    row = json.loads((ev.ROW_DIR / "diagnostic_o14.json").read_text())
+    assert row["omega"] == 14 and row["N"] == 988
+    stored = ev.stored_rows()
+    q14 = ev.row_quantities(row)
+    assert ev.guards(row, q14, stored) == []
+    assert max(q14[k]["scaling_error"] for k in ev.OPERATORS) < 3e-7
+    c = stored[18]["c"]
+    rows = {o: json.loads((ev.ROW_DIR / f"o{o}.json").read_text()) for o in ev.OMEGAS}
+    m = {o: sum(c[k] * ev.row_quantities(rows[o])[k]["K"] for k in ev.OPERATORS) for o in rows}
+    m[14] = sum(c[k] * q14[k]["K"] for k in ev.OPERATORS)
+    steps = [m[10] - m[8], m[12] - m[10], m[14] - m[12]]
+    assert abs(steps[0] - mp.mpf("4.6241e-5")) < 1e-9 and abs(steps[1] + mp.mpf("1.7224e-6")) < 1e-10
+    assert abs(steps[2] - mp.mpf("1.2548e-7")) < 1e-10
+    res, _ = ev.apply_rule(rows, stored)
+    assert abs(res["M"] - m[12]) < 1e-25                                  # the rule does not read the diagnostic row
+    assert 13 < res["u_M_terms"]["basis"] / (2 * abs(steps[2])) < 14      # its basis term against twice the next step

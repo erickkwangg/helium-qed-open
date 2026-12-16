@@ -71,3 +71,21 @@ def test_stored_output_regenerates(capsys):
         path.write_text(committed)
     capsys.readouterr()
     assert "NOT a comparison of a number of ours" in committed
+
+
+def test_the_stored_operators_are_the_ones_of_the_paper():
+    """A check of the mapping, not a row of the comparison table: for the 33 operators of E_vi
+    that H3 and H5 computed (exploratory tasks, stored before this run), the stored value on the
+    largest basis lies within the rounding of PYP16's printed <Q_i> of 2^3S (the printed values
+    have no target record). Q_40 and Q_41 are not computed anywhere in this project."""
+    import json
+
+    checks = ROOT / "helium" / "checks"
+    h3 = [r for r in json.loads((checks / "h3" / "results_23S.json").read_text())["runs"] if r["omega"] == 18][0]
+    h5 = [r for r in json.loads((checks / "h5" / "results_h5_23S.json").read_text())["runs"] if r["omega"] == 18][0]
+    ours = dict(h5["values"])
+    ours.update({k: float(v) for k, v in h3["exact"].items() if k.startswith("Q")})
+    missing = [i for i in fm.EVI_OPERATORS if f"Q{i}" not in ours]
+    assert missing == [40, 41]
+    worst = max(abs(ours[f"Q{i}"] - float(fc.Q_PRINTED[i][0])) for i in fm.EVI_OPERATORS if i not in missing)
+    assert worst < 5.5e-7          # half a unit of the last printed digit is 5e-7; the largest is Q_22
