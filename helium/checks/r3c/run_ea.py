@@ -151,6 +151,31 @@ def b_vector_p06(state, prims, quad, chunk=2000):
     return b
 
 
+def b_vector_p06_ld(state, prims, quad, chunk=1500):
+    """Run 3: b_i = Int phi_i h with h = H'_A psi in P06's explicit form (p06form.py) computed in double
+    at each point, and phi_i, the products and the sums in long double. Errors of h at a point are the
+    same for every basis function, so the near-null directions of S do not amplify them; only the
+    per-function rounding of the sums (long double here) is amplified (NOTES.md section 4d)."""
+    import p06form
+    N = len(prims)
+    P = prim_arrays(prims)
+    idx, sg, a, bb, c, al, be = P
+    r1q, r2q, rq, wq = quad
+    b = np.zeros(N, dtype=DT)
+    for order in (0, 1):
+        A1, A2 = (r1q, r2q) if order == 0 else (r2q, r1q)
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            r1, r2, r, w = A1[sl], A2[sl], rq[sl], wq[sl]
+            h = p06form.h_values(state, r1, r2, r)                  # double
+            x1, x2, x3 = (np.asarray(v, dtype=DT) for v in (r1, r2, r))
+            f = sg[:, None] * np.exp(a[:, None] * np.log(x1) + bb[:, None] * np.log(x2) + c[:, None] * np.log(x3)
+                                     - al[:, None] * x1 - be[:, None] * x2)
+            f = f[0::2] + f[1::2]
+            b += f @ (np.asarray(w, dtype=DT) * np.asarray(h, dtype=DT))
+    return b
+
+
 def second_order(state_path, b):
     """E'_A for one b vector (kept for the run-1 calls); see second_order_many."""
     vals, proj = second_order_many(state_path, [b])
@@ -231,6 +256,10 @@ def main():
         dd = json.load(fh)
     state["x_str"], state["E_str"] = dd["x"], dd["energy"]
     global P06
+    P06LD = quad.endswith("_p06ld")          # run 3: P06's form, h in double, b in long double
+    if P06LD:
+        quad = quad[:-6]
+        DT = np.longdouble
     P06 = quad.endswith("_p06")
     if P06:
         quad = quad[:-4]
@@ -251,10 +280,13 @@ def main():
         q = ops.rule(nR=14, nq=14, nr=28, graded0=16)
     else:
         q = ops.rule(nR=10, nq=10, nr=20)
-    tag = quad + ("_ld" if DT is np.longdouble else "") + ("_p06" if P06 else "")
+    tag = quad + ("_p06ld" if P06LD else ("_ld" if DT is np.longdouble else "") + ("_p06" if P06 else ""))
     bpath = os.path.join(HERE, "cache", os.path.basename(path).replace(".json", f"_{tag}_b.npz"))
     if os.path.exists(bpath):
         b = np.load(bpath)["b"]
+    elif P06LD:
+        b = b_vector_p06_ld(state, state["prims"], q)
+        np.savez(bpath, b=b)
     elif P06:
         b = b_vector_p06(state, state["prims"], q)
         np.savez(bpath, b=b)
