@@ -212,13 +212,49 @@ T_n and T_d are the geometric tails of the degree and the depth directions, each
 No value if: L5(9), L5(8), L(9), L(8), L(7) or L3(9) fails a guard; r_n or r_d is 0.9 or more; or a
 point is missing. Then the next run writes a new rule and says that it knows these points.
 
-## 5. Not started
+## 5. E_B and E_C: groundwork (run 2); E_D not started
 
-- E_B, E_C, E_D: second-order sums over ³Pᵉ (H_B, spin triplet), ¹Pᵉ (H_C) and ³Dᵉ (H_D) intermediate
-  states. Needs new bases, for example (r1 x r2) g(r1, r2, r) for Pᵉ (g symmetric for ³Pᵉ,
-  antisymmetric for ¹Pᵉ), and the kinetic-energy kernels derived in SymPy. P06's weights for 2³S₁ are
-  2/3, 1/3, 1/3 with H_B = Q_B.s, H_C = Q_C.(sigma1 − sigma2)/2, H_D = Q_D^ij s^i s^j.
+P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
+E_D = (1/3) <Q_D^ij (E − H)^{-1} Q_D^ij>, with H_B = Q_B.s, H_C = Q_C.(sigma1 − sigma2)/2, H_D = Q_D^ij s^i s^j.
+
+- `derive_pe.py` (SymPy; f's partials as independent symbols, chain rule through the three distances,
+  then the frame r1 = (0, 0, a), r2 = (b, e, c)): (1) lap_a[(r1 x r2) f] = (r1 x r2)[lap_a f + 2 f_a/r_a
+  + 2 f_r/r], so H[(r1 x r2) f] = (r1 x r2)[H f − f_1/r1 − f_2/r2 − 2 f_r/r]; (2) (r1/r1³) x grad1 f =
+  −(r1 x r2) f_r/(r1³ r) and (r2/r2³) x grad2 f = (r1 x r2) f_r/(r2³ r); (3) (r/r³) x (grad1 ∓ grad2) f
+  = (r1 x r2)(f_1/r1 ∓ f_2/r2)/r³. Control: the S-form Laplacians of ops.py come out too, and two
+  wrong variants are rejected (`tests/test_r3c_derive_pe.py`).
+- Hence Q_B psi = −i (r1 x r2) G_B, G_B = (Z/4)(psi_r/r)(1/r2³ − 1/r1³) − (3/4)(psi_1/r1 − psi_2/r2)/r³,
+  and Q_C psi = −i (r1 x r2) G_C, G_C = −(Z/4)(psi_r/r)(1/r1³ + 1/r2³) + (1/4)(psi_1/r1 + psi_2/r2)/r³.
+  For the triplet psi, G_B is even under exchange (³Pᵉ) and G_C odd (¹Pᵉ).
+- `pe.py`: exact S and H (rationals times pi², S7 integrals) for F_k = (r1 x r2)[phi_k ± phi_k(2,1)],
+  summed over the three components, with the weight |r1 x r2|² = r1² r2² − (r1² + r2² − r²)²/4.
+  Tests (`tests/test_r3c_pe.py`): H, built from a non-symmetric formula, is exactly symmetric for both
+  signs and two exponent pairs; single elements of S and H agree with my quadrature to 1e-10.
+  Plausibility (no cited value used): with the pair (1, 1) the lowest ³Pᵉ level is −0.710 498, −0.710 500 1,
+  −0.710 500 15 at Omega 4, 6, 8, the known size of helium's bound 2p² ³Pᵉ state.
+- `run_ebc.py`: b_k = ∫ |r1 x r2|² f_k G by my quadrature (double), E_X = weight b^T (E S − H)^{-1} b in
+  320-bit arb. E − H is negative definite on both spaces (lowest P-even levels near −0.71 and above −0.5),
+  so no projection is needed. **No value yet.** Two trials (single pair (5/2, 4/5), 'std' quadrature,
+  psi of single Omega 8; printed, not saved): E_B = −0.012 98 (Omega 2, N = 10) and −0.015 32
+  (Omega 4, N = 35); the noise probe (1e-13 on b) moves them by 1e-14. They only show that the code
+  runs and that convergence is slow without large exponents. I stopped the E_C trials to free the CPU
+  for the E'_A points.
+- What the next run must know: the response to Q_B psi tends at r1 = 0 to a constant times
+  (r1-hat x r2), which (r1 x r2) r1^a with a ≥ 0 cannot represent; terms with a = −1 would need S7
+  integrals with index −2 (finite, but not in the shared code). So, as for E'_A: a ladder of inner
+  exponents (`PAIRS` in run_ebc.py mirrors L and L5), a rule written and pushed first, then the points.
+- E_D: needs a ³Dᵉ basis (three channels: the traceless parts of r1^i r1^j, r2^i r2^j and
+  r1^i r2^j + r2^i r1^j, times functions of r1, r2, r). Not started.
+
+## 6. Other items of R3c's "Do"
+
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
-  checks of PYP16's contact operators and of the recoil terms of H_B and H_C that the task asks for.
-- The blind re-transcription of P06 Table II, and every comparison (with R3's values and with the
-  published ones), which come last, after all our numbers are pushed.
+  checks of PYP16's contact operators and of the recoil terms of H_B and H_C. Not started.
+- **P06 Table II, re-transcribed blind (run 2):** `p06_table2_r3c.yaml`, all four columns, from the v3
+  LaTeX source (table label TBL2), committed in 9f05c94 before the lead's transcription was opened. In
+  each column the rows add up to the printed subtotal and total within 1 in the last digit. Then
+  `compare_p06_table2.py` compared it with the lead's 20 records (S3b; 2³S and 2³P): **all 20 agree
+  exactly**, value and uncertainty. The lead files the paper's merged 2³P entry E_B + E_C + E_D under
+  E_C, where the paper prints it. Recorded in claim T-003. Tests: `tests/test_r3c_p06_table2.py`.
+- Every comparison of my computed numbers (with R3's values and with the published ones) comes last,
+  after all my numbers are pushed.
