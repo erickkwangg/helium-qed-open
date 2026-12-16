@@ -6,5 +6,6 @@ ln k0                   4.364037952995140     5.4e-5      4.364036820476(1)   1.
 E^(5), (m/M)^0       3999.411063976987765     9.7e-1               3999.431    5.0e-4    -1.99e-2    9.7e-1  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^5$' in the 2^3S block, column '(m/M)^0']
 E^(4), (m/M)^0     -57629.322664637200000     2.2e-2             -57629.312    5.0e-4    -1.07e-2    2.2e-2  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^4$' in the 2^3S block, column '(m/M)^0']
 E_Q                    13.052109146916568     1.7e-7              13.052109    5.0e-7    +1.47e-7    6.7e-7  agree  [alpha^6 m; u(ref): half last digit; P06 Table 2 (TBL2), row '$E_Q$', column '2^3S']
+E'_A                  -17.189725112000000     1.4e-4         -17.189809(10)    1.0e-5    +8.39e-5    1.5e-4  agree  [alpha^6 m; u(ref): printed; P06 Table 2 (TBL2), row '$E'_A$', column '2^3S']
 E_R1                    3.625397493559193     7.9e-8               3.625397    5.0e-7    +4.94e-7    5.8e-7  agree  [alpha^6 m; u(ref): half last digit; P06 Table 2 (TBL2), row '$E_{R1}$', column '2^3S']
 E_R2                    0.032330747489344    7.0e-10               0.032331    5.0e-7    -2.53e-7    5.0e-7  agree  [alpha^6 m; u(ref): half last digit; P06 Table 2 (TBL2), row '$E_{R2}$', column '2^3S']
