@@ -29,6 +29,24 @@ Amended in run 6 (2026-12-16, 01:37 UTC, commit 786a64c), AFTER the comparison o
     basis when the same right-hand side is summed in another order (ea_prime_noise.json, key
     `summation_order`; zero when no measurement exists for that Omega, as for the rows of run 5).
 Reason: at Omega = 12 that change is 1.2e-3, larger than the u the rule gave without it (8.3e-4).
+
+Amended in run 8 (2026-12-16, pushed about 03:00 UTC), BEFORE any long-double row that the rule can
+use existed (the only long-double numbers seen were two checks of the new code against the old:
+Omega = 4 at order 4, where the second-order parts agree to 1.2e-13, and 6000 points at Omega = 12,
+where the vectors agree to 4e-14). It repairs the rounding problem of run 6 (NOTES.md 12a, 14a):
+  - a row computed with `--arithmetic longdouble` (the basis functions and their sums over the
+    quadrature points in long double; ea_prime.vectors_regularized_ld) replaces the double-precision
+    row of the same Omega, order and quadrature rule. It is the same number, computed with less
+    rounding. Where no long-double row exists the double-precision row stays;
+  - the rounding term of a long-double row is measured in the same arithmetic: the change of the
+    second-order part between two summation orders (chunks of 250 and of 150 points, order 6;
+    ea_prime_noise.json, key `summation_order_longdouble`);
+  - a guard, fixed in advance: a long-double row is used only if that rounding term exists for its
+    Omega and is at most 1e-6 (a tenth of the reference's own u). A long-double row that fails is
+    listed and ignored: the rule then gives what it gave without it. The guard looks at the
+    rounding test only, never at a published value;
+  - the production rows, fixed in advance: Omega = 10 and 12 at orders 8 and 10; Omega = 14 at
+    order 8 if the run's time allows; rounding tests at Omega = 12 (and 14 if its row is run).
 """
 
 import argparse
@@ -55,28 +73,51 @@ def add(paths):
             if not any(_key(x) == _key(r) for x in data[kind]):
                 data[kind].append(r)
     for kind in ("rows", "plain_rows"):
-        data[kind].sort(key=lambda r: (r["rule"] == "log", r["omega"], r["quadrature_n"]))
+        data[kind].sort(key=lambda r: (r["rule"] == "log", r["omega"], r["quadrature_n"], r.get("arithmetic", "double")))
     return data
 
 
 def _key(r):
-    return r["omega"], r["quadrature_n"], r.get("rule", "symmetric")
+    return r["omega"], r["quadrature_n"], r.get("rule", "symmetric"), r.get("arithmetic", "double")
 
 
-def rounding_term(omega):
-    """|change| of the second-order part between two summation orders at this Omega, or 0."""
+GUARD = Decimal("1e-6")      # the largest rounding term a long-double row may have (run 8)
+
+
+def rounding_term(omega, arithmetic="double"):
+    """|change| of the second-order part between two summation orders at this Omega, in the given
+    arithmetic; 0 for a double-precision row without a measurement, None for a long-double one."""
     path = HERE / "ea_prime_noise.json"
-    if not path.exists():
-        return Decimal(0)
-    rows = json.loads(path.read_text()).get("summation_order", {}).get("rows", [])
+    key = "summation_order" if arithmetic == "double" else "summation_order_" + arithmetic
+    rows = json.loads(path.read_text()).get(key, {}).get("rows", []) if path.exists() else []
     hits = [abs(Decimal(repr(r["change"]))) for r in rows if r["omega"] == omega]
-    return max(hits) if hits else Decimal(0)
+    if not hits:
+        return Decimal(0) if arithmetic == "double" else None
+    return max(hits)
+
+
+def usable_rows(data):
+    """{(Omega, order): (value, arithmetic)} of the log_rule rows the rule may use: a long-double
+    row replaces the double-precision row of the same Omega and order if its Omega passes the guard."""
+    rows = {}
+    for r in data["rows"]:
+        if r["rule"] != "log":
+            continue
+        arithmetic = r.get("arithmetic", "double")
+        if arithmetic != "double":
+            term = rounding_term(r["omega"], arithmetic)
+            if term is None or term > GUARD:
+                continue
+        key = (r["omega"], r["quadrature_n"])
+        if key not in rows or arithmetic != "double":
+            rows[key] = (Decimal(r["EA_prime_transformed"]), arithmetic)
+    return rows
 
 
 def apply_rule(data):
     """(value, u, parts) by the rule of the module docstring, or None if the rows do not allow it."""
-    rows = {(r["omega"], r["quadrature_n"]): Decimal(r["EA_prime_transformed"]) for r in data["rows"]
-            if r["rule"] == "log"}
+    used = usable_rows(data)
+    rows = {k: v[0] for k, v in used.items()}
     if not rows:
         return None
     top = max(o for o, _ in rows)
@@ -97,10 +138,13 @@ def apply_rule(data):
     n_hi, n_lo = pair
     step_basis = rows[(top, n_top)] - rows[(prev, n_top)]
     step_quad = rows[(o_q, n_hi)] - rows[(o_q, n_lo)]
-    rounding = rounding_term(top)
+    arithmetic = used[(top, n_top)][1]
+    rounding = rounding_term(top, arithmetic)
     u = 2 * abs(step_basis) + 2 * abs(step_quad) + rounding
     return rows[(top, n_top)], u, {"omega": top, "n": n_top, "omega_prev": prev, "step_basis": step_basis, "rounding": rounding,
-                                   "omega_quadrature": o_q, "orders": (n_lo, n_hi), "step_quadrature": step_quad}
+                                   "omega_quadrature": o_q, "orders": (n_lo, n_hi), "step_quadrature": step_quad,
+                                   "arithmetic": arithmetic,
+                                   "arithmetics": {f"{o},{n}": used[(o, n)][1] for o, n in ((top, n_top), (prev, n_top), (o_q, n_hi), (o_q, n_lo))}}
 
 
 def q11_h5():
@@ -123,10 +167,12 @@ def table(data):
              "Last column: <(Q-<Q>)g> minus (Z^4/4) Q11 = 4 <1/r1^2>, with H5's stored Q11 for the same Omega (zero",
              "for the exact state; a check of the logarithmic quadrature that uses no logarithm).",
              "",
-             "rule      Omega    N  order  plain            transformed      second-order     <(Q-<Q>)f>       <(Q-<Q>)g>"
+             "'arith': double, or long (the basis functions and their sums over the points in long double, run 8).",
+             "",
+             "rule      arith  Omega    N  order  plain            transformed      second-order     <(Q-<Q>)f>       <(Q-<Q>)g>"
              "       <H'_A> - E4   <psi|g>   <(Q-<Q>)g> - 4 Q11"]
     for r in data["rows"]:
-        lines.append(f"{r['rule']:9s} {r['omega']:5d} {r['N']:4d}  {r['quadrature_n']:5d}  {Decimal(r['EA_prime_plain']):<16.9f} "
+        lines.append(f"{r['rule']:9s} {r.get('arithmetic', 'double')[:6]:6s} {r['omega']:5d} {r['N']:4d}  {r['quadrature_n']:5d}  {Decimal(r['EA_prime_plain']):<16.9f} "
                      f"{Decimal(r['EA_prime_transformed']):<16.9f} {Decimal(r['smooth_second_order']):<16.9f} "
                      f"{Decimal(r['Q_f']):<16.9f} {Decimal(r['Q_g']):<16.9f} {Decimal(r['H_A_prime']) - e4:<+13.2e} "
                      f"{r['psi_g']:+.1e}  "
@@ -146,7 +192,13 @@ def table(data):
                   f"  largest basis Omega = {p['omega']} at order {p['n']}; step from Omega = {p['omega_prev']}: "
                   f"{p['step_basis']:+.2e}; quadrature step at Omega = {p['omega_quadrature']} "
                   f"(order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}; "
-                  f"rounding term (two summation orders at Omega = {p['omega']}): {p['rounding']:.1e}"]
+                  f"rounding term (two summation orders at Omega = {p['omega']}, {p['arithmetic']} arithmetic): {p['rounding']:.1e}",
+                  "  arithmetic of the rows used (Omega,order): " + ", ".join(f"{k} {v}" for k, v in p["arithmetics"].items())]
+        failed = sorted({r["omega"] for r in data["rows"] if r.get("arithmetic", "double") != "double" and r["rule"] == "log"
+                         and (rounding_term(r["omega"], r["arithmetic"]) is None or rounding_term(r["omega"], r["arithmetic"]) > GUARD)})
+        if failed:
+            lines.append(f"  long-double rows listed and ignored (no rounding test, or its change above {GUARD:.0e}): Omega = "
+                         + ", ".join(str(o) for o in failed))
     return "\n".join(lines) + "\n"
 
 

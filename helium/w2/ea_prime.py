@@ -48,6 +48,19 @@ from rayleigh import build_components  # noqa: E402
 from states import solve_state  # noqa: E402
 
 
+LD = np.longdouble
+
+
+def to_arb(v):
+    """A float or a long double as an arb, exactly (a long double is the sum of two doubles; call
+    it with the working precision set, as `second_order_energy` does). arbs pass through."""
+    if isinstance(v, flint.arb):
+        return v
+    hi = float(v)
+    lo = float(LD(v) - LD(hi))
+    return flint.arb(hi) + flint.arb(lo) if lo else flint.arb(hi)
+
+
 def second_order_energy(S, H, x, energy, b, prec=512):
     """(<H' G' H'>, <H'>, x^T S c / s) for b_n = <Phi_n|H' psi> (floats or arb), x the eigenvector
     (arb), S and H exact. The third value must be zero: the perturbed function is orthogonal to psi."""
@@ -58,7 +71,7 @@ def second_order_energy(S, H, x, energy, b, prec=512):
         Sa, Ha = flint.arb_mat(S), flint.arb_mat(H)
         Sx = Sa * xa
         s = (xa.transpose() * Sx)[0, 0]
-        bm = flint.arb_mat([[v if isinstance(v, flint.arb) else flint.arb(float(v))] for v in b])
+        bm = flint.arb_mat([[to_arb(v)] for v in b])
         xb = (xa.transpose() * bm)[0, 0]
         rhs = bm - Sx * (xb / s)
         c = (Sa * energy - Ha + Sx * Sx.transpose()).solve(rhs)
@@ -161,14 +174,113 @@ def vectors_regularized(state, energy, n=10, chunk=1500, rule="symmetric"):
     return b * scale, gv * scale, {k: v * scale for k, v in sums.items()}
 
 
-def ea_prime_regularized(omega, n=10, prec=512, log=print, rule="symmetric"):
+def _ld_orientation(P1, P2, P12, EX, ia, ib, ic, ie, A, B, C, al, be, inv1, inv2, inv12, cos1, cos2,
+                    c1, s1, sr, c2, c3, cg):
+    """Sums over the points of one chunk, in long double, for the primitives r1^a r2^b r12^c
+    exp(-al r1 - be r2) (the formulas of second_order._primitive_derivs): returns
+    sum_p [phi (c1 - d1 s1 - d12 sr) + (lap1 c2 + lap2 c3)/8] and sum_p phi cg, one entry per primitive.
+    The c's and s's are functions of the point only (column vectors)."""
+    phi = P1[:, ia] * P2[:, ib]
+    phi *= P12[:, ic]
+    phi *= EX[:, ie]
+    d1 = A * inv1 - al                                    # (d phi/d r1)/phi
+    d2 = B * inv2 - be
+    d12 = C * inv12
+    common = d12 * d12 - C * (inv12 * inv12) + 2 * d12 * inv12
+    l1 = d1 * d1 - A * (inv1 * inv1) + 2 * d1 * inv1 + common + 2 * d1 * d12 * cos1     # (lap1 phi)/phi
+    l2 = d2 * d2 - B * (inv2 * inv2) + 2 * d2 * inv2 + common - 2 * d2 * d12 * cos2
+    w = c1 - d1 * s1 - d12 * sr + 0.125 * (l1 * c2 + l2 * c3)
+    return (phi * w).sum(axis=0), (phi * cg).sum(axis=0)
+
+
+def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log"):
+    """`vectors_regularized` with everything that depends on the basis function in long double
+    (run 8, NOTES.md 14a): the values, gradients and Laplacians of the basis functions at the points,
+    their exponents (4/5 is not a binary fraction), and the sums over the points. Quantities that
+    depend on the point only (psi and its derivatives, the weights, the unit vectors) stay in double
+    precision: an error in them is the same for every basis function, so it acts like a small change
+    of the function H'_A psi - g and is not amplified by the nearly dependent directions of the basis.
+    On x86-64 long double has 64 mantissa bits (eps 1.1e-19). S states only. Returns b, gv as
+    long-double arrays and the same integrals as `vectors_regularized`."""
+    assert state.sym == "S"
+    ev = Evaluator2(state.float_coefficients())
+    r1, r2, r, w, *_ = qd.symmetric_rule(n) if rule == "symmetric" else log_rule(n)
+    basis = state.basis
+    N = len(basis)
+    ia = np.array([f.a for f in basis])
+    ib = np.array([f.b for f in basis])
+    ic = np.array([f.c for f in basis])
+    A, B, C = ia.astype(LD), ib.astype(LD), ic.astype(LD)
+    exact = lambda q: LD(int(q.p)) / LD(int(q.q))        # an exact rational exponent, to long double
+    al = np.array([exact(f.alpha) for f in basis], dtype=LD)
+    be = np.array([exact(f.beta) for f in basis], dtype=LD)
+    pairs = sorted({(f.alpha, f.beta) for f in basis})
+    ie = np.array([pairs.index((f.alpha, f.beta)) for f in basis])
+    pal = np.array([exact(p[0]) for p in pairs], dtype=LD)
+    pbe = np.array([exact(p[1]) for p in pairs], dtype=LD)
+    kpow = np.arange(int(max(ia.max(), ib.max(), ic.max())) + 1)
+    b, gv = np.zeros(N, dtype=LD), np.zeros(N, dtype=LD)
+    sums = {k: LD(0) for k in ("qf", "qg", "q", "norm", "g")}
+    E0, Z = float(energy), so.Z
+    lam = Z**2 / 2
+    eye = np.eye(3)[None]
+    for s in range(0, r1.size, chunk):
+        sl = slice(s, s + chunk)
+        a1, a2, a = r1[sl], r2[sl], r[sl]
+        psi, grad, hess = cartesian_derivatives(ev, state.sym, a1, a2, a)
+        psi, gp1, gp2 = psi[:, 0], grad[:, 0, :3], grad[:, 0, 3:]
+        lp1 = np.einsum("nii->n", hess[:, 0, :3, :3])
+        lp2 = np.einsum("nii->n", hess[:, 0, 3:, 3:])
+        v1, v2, vr = qd.frame(a1, a2, a)
+        u1, u2, ur = v1 / a1[:, None], v2 / a2[:, None], vr / a[:, None]
+        V = -Z / a1 - Z / a2 + 1 / a
+        ww = w[sl]
+        d1 = np.einsum("ni,ni->n", gp1, u1)                   # r1hat . grad1 psi
+        d2 = np.einsum("ni,ni->n", gp2, u2)
+        hpsi = -0.5 * (E0 - V) ** 2 * psi - (Z / 4) * (d1 / a1**2 + d2 / a2**2)
+        K = (eye + ur[:, :, None] * ur[:, None, :]) / (2 * a)[:, None, None]
+        t = np.einsum("nij,nj->ni", K, gp2)
+        gpsi = -(lam / 2) * (1 / a1**2 + 1 / a2**2) * psi - lam * (d1 / a1 + d2 / a2)
+        # the part that depends on the basis function, in long double
+        R1, R2, R12 = a1.astype(LD)[:, None], a2.astype(LD)[:, None], a.astype(LD)[:, None]
+        P1, P2, P12 = R1**kpow, R2**kpow, R12**kpow
+        inv1, inv2, inv12 = 1 / R1, 1 / R2, 1 / R12
+        cos1 = (R1 * R1 + (R12 - R2) * (R12 + R2)) / (2 * R1 * R12)       # r1hat . rhat
+        cos2 = (R1 * R1 - R2 * R2 - R12 * R12) / (2 * R2 * R12)           # r2hat . rhat
+        col = lambda v: v.astype(LD)[:, None]
+        args = (inv1, inv2, inv12, cos1, cos2, col(ww * hpsi), col(ww * np.einsum("ni,ni->n", u1, t)),
+                col(ww * np.einsum("ni,ni->n", ur, t)), col(ww * lp2), col(ww * lp1), col(ww * gpsi))
+        direct = _ld_orientation(P1, P2, P12, np.exp(-R1 * pal - R2 * pbe), ia, ib, ic, ie, A, B, C, al, be, *args)
+        swapped = _ld_orientation(P1, P2, P12, np.exp(-R1 * pbe - R2 * pal), ib, ia, ic, ie, B, A, C, be, al, *args)
+        b += direct[0] - swapped[0]
+        gv += direct[1] - swapped[1]
+        # the integrals over psi alone: the formulas of `vectors_regularized`, in double precision
+        Q = lam * (np.log(a1) + np.log(a2))
+        qpsi = Q * psi
+        qg1 = Q[:, None] * gp1 + lam * psi[:, None] * (u1 / a1[:, None])
+        ql1 = Q * lp1 + 2 * lam * d1 / a1 + lam * psi / a1**2
+        ql2 = Q * lp2 + 2 * lam * d2 / a2 + lam * psi / a2**2
+        sums["qf"] += LD(np.sum(ww * (qpsi * hpsi + 0.125 * ql1 * lp2 + 0.125 * ql2 * lp1
+                                      - np.einsum("ni,ni->n", qg1, t))))
+        sums["qg"] += LD(np.sum(ww * qpsi * gpsi))
+        sums["q"] += LD(np.sum(ww * qpsi * psi))
+        sums["norm"] += LD(np.sum(ww * psi * psi))
+        sums["g"] += LD(np.sum(ww * psi * gpsi))
+    scale = 1 / (2 * math.pi**2)
+    return b * LD(scale), gv * LD(scale), {k: float(v) * scale for k, v in sums.items()}
+
+
+def ea_prime_regularized(omega, n=10, prec=512, log=print, rule="symmetric", arithmetic="double", chunk=None):
     """E'_A by the transformed sum (NOTES.md 11c), and by the plain sum from the same b:
         E'_A = <ft|G'|ft> - 2 <psi|(Q - <Q>)|f> + <psi|(Q - <Q>)|g>,   f = (H'_A - <H'_A>) psi, ft = f - g."""
     t0 = time.time()
     st = solve_state("2^3S", omega, prec=prec)
     comp = build_components(st.basis, triplet=True)
     H = comp.T - 2 * comp.V + comp.W
-    b, gv, sums = vectors_regularized(st, st.energy.mid(), n=n, rule=rule)
+    if arithmetic == "longdouble":
+        b, gv, sums = vectors_regularized_ld(st, st.energy.mid(), n=n, rule=rule, chunk=chunk or 250)
+    else:
+        b, gv, sums = vectors_regularized(st, st.energy.mid(), n=n, rule=rule, chunk=chunk or 1500)
     s = float(st.s.mid())
     x = np.array([float(v.mid()) for v in st.x])
     plain, hr, _ = second_order_energy(comp.S, H, st.x, st.energy, b, prec=prec)
@@ -181,7 +293,8 @@ def ea_prime_regularized(omega, n=10, prec=512, log=print, rule="symmetric"):
     log(f"  Omega = {omega}: N = {len(st.basis)}, plain {float(plain.mid()):.9f}, transformed {total:.9f} "
         f"= {float(smooth.mid()):.9f} - 2 x {qf:.9f} + {qg:.9f}  ({time.time() - t0:.0f} s)")
     return {"omega": omega, "N": len(st.basis), "E": st.energy.str(22, radius=False), "quadrature_n": n,
-            "rule": rule, "EA_prime_plain": plain.str(14, radius=False), "EA_prime_transformed": f"{total:.12f}",
+            "rule": rule, **({"arithmetic": arithmetic, "chunk": chunk or 250} if arithmetic != "double" else {}),
+            "EA_prime_plain": plain.str(14, radius=False), "EA_prime_transformed": f"{total:.12f}",
             "smooth_second_order": smooth.str(14, radius=False), "Q_f": f"{qf:.12f}", "Q_g": f"{qg:.12f}",
             "H_A_prime": f"{hr:.12f}", "Q_mean": f"{qbar:.12f}", "norm_ratio": sums["norm"] / s,
             "psi_g": float(x @ gv) / s, "psi_g_direct": sums["g"] / s, "ortho_check": float(abs(ortho.mid())),
@@ -215,12 +328,17 @@ def main():
                     help="also the transformed sum without the logarithm at the nuclei (NOTES.md 11c)")
     ap.add_argument("--rule", choices=["symmetric", "log"], default="symmetric",
                     help="with --regularized: H5's symmetric_rule, or log_rule (more panels at the nuclei)")
+    ap.add_argument("--arithmetic", choices=["double", "longdouble"], default="double",
+                    help="with --regularized: longdouble evaluates the basis functions and their sums over the "
+                         "points in long double (run 8, NOTES.md 14a)")
+    ap.add_argument("--chunk", type=int, help="points per chunk of the sums (default 1500, or 250 in long double)")
     ap.add_argument("--out")
     args = ap.parse_args()
     rows = []
     for omega in args.omegas:
         if args.regularized:
-            rows.append(ea_prime_regularized(omega, n=args.n, prec=args.prec, rule=args.rule))
+            rows.append(ea_prime_regularized(omega, n=args.n, prec=args.prec, rule=args.rule,
+                                             arithmetic=args.arithmetic, chunk=args.chunk))
         else:
             rows.append(ea_prime(omega, n=args.n, prec=args.prec))
         if args.out:
