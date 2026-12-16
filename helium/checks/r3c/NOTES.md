@@ -615,6 +615,46 @@ threshold's effect can be measured; (ii) b in more than long-double precision; (
 better-conditioned bases (two exponent pairs at lower degree). The check point E16 is moot until then; it
 was started at 21:27:51 and stopped at 21:40 for CPU (the machine has 2 physical cores, 4 threads).
 
+## 4m. Rule EA-4 for the value of E'_A (run 6; fixed and pushed before any conditioned solve was made)
+
+What I knew when I wrote it: every point of sections 4 to 4l, among them all five points of rule EA-3 and
+the failed E14, and P06's published value of E'_A (Table II, re-transcribed in run 2). In this run, before
+writing it: the energies of S(12) and S(14) again (the same as in run 5), and the tests of `ea_cond.py` on a
+small basis. The b vectors of E12 and E14 were being recomputed by run 5's code with run 5's arguments while I
+wrote this; that only reproduces run 5's b, whose plain values are known (4l). No conditioned value existed.
+
+Method: EA-3's points and quantities (4k, 4l) stay as they are, except E14. E14 is replaced by a conditioned
+solve on the same b (`ea_cond.py`): scale the exact S of the response basis to unit diagonal, run a greedy
+pivoted Cholesky on it in long double, keep the functions taken while the residual is at least tau, and solve the
+bordered system on that subset in arb (320 bits), with the full psi projected out. For one psi and one b the
+subset value can only be higher than the full-basis value, and it falls as tau falls (nested subsets; tests in
+`tests/test_r3c_ea_cond.py`). P(tau) is point P solved this way; P(0) is the plain solve on all functions.
+T = (1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13, 1e-14), for E12 and E14.
+
+Choice of tau, fixed now: tau* is the smallest tau in T for which both noise probes (relative 1e-17 on every
+b_i, seed 6, as in run_ea_sep.py) move E14(tau) by at most 1e-6.
+
+Guards (if one fails, there is no value; the next run writes a new rule and says that it knows these points):
+- G0 same b: the recomputed plain E12(0) agrees with run 5's E12 (-17.189 655 960 697) within 1e-9.
+- G1' rounding: tau* exists, and it is not the largest tau in T (so a tau step can be measured).
+- G2 to G4, G6, G7 as in EA-3 (they passed in run 5 on points that do not change).
+- G5 psi: s1 = E12(0) - A and s2 = E14(tau*) - E12(0) have the same sign, and r_psi = s2/s1 < 0.9.
+- G8 truncation: the cost of dropping functions, measured at E12 where the plain solve is good,
+  |E12(tau*) - E12(0)|, is at most 2|E12(tau*) - E12(10 tau*)| + 1e-7 (the estimate used for E14 below, made
+  the same way at E12, plus E12's own noise level).
+
+Value and u (an estimate):
+- V = E14(tau*) + dg + T_d + T_psi, with dg, d4, r_d, T_d, dq, X from 4l, s1 and s2 as in G5, and
+  T_psi = s2 r_psi/(1 - r_psi).
+- Truncation: t14 = 2|E14(tau*) - E14(10 tau*)| (twice the last tau step). Its term in u is the change of V
+  when E14(tau*) is lowered by t14 (through E14 and through s2 in T_psi).
+- u = (2|s2| + |T_psi|) + (2|d4| + |T_d|) + 2|dg| + |dq| + |X| + d_noise + (truncation term), d_noise being
+  the largest noise shift of A, C, E12(0) and E14(tau*).
+- Check, not used in the value (a later run): E16 = (16; 8; D4; 3; ladder4) solved at tau*. If
+  |E16(tau*) - (E14(tau*) + s2 r_psi)| > u, the value is withdrawn.
+- Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are
+  pushed.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
