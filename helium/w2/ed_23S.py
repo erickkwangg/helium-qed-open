@@ -13,7 +13,7 @@ existed and had been seen (Omega_S = 6, order 6, Omega_D = 2 and 4: plain -0.003
 transformed -0.003820, -0.003846), and before any row with Omega_S >= 8:
   - the production rows are fixed here: Omega_S = 8, 10, 12, each with Omega_D = 4, 6, 8, at
     quadrature order 8, and order 10 for the largest basis (Omega_S = 12, Omega_D = 8). Omega_D = 10
-    (1270 functions) is left to a later run; when it is run, the rule below moves the value to it;
+    (1269 functions) is left to a later run; when it is run, the rule below moves the value to it;
   - only rows of the transformed sum computed with `--rule log` count; the plain sum is never used
     for a value;
   - value: the transformed sum at the largest Omega_S, at the largest Omega_D run for it, at the

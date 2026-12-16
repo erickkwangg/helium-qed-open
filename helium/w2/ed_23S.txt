@@ -3,6 +3,8 @@ plain: the sum as defined. transformed: second-order part of the regularized fun
 plus <g|U> (ed_second_order.py). 'rule': the quadrature rule, H5's symmetric_rule or ea_prime.log_rule.
 
 rule      Omega_S Omega_D  N_D  order  plain            transformed      second-order     <f|U>            <g|U>
+symmetric       8       4  153      8  -0.003667504     -0.003846079     -0.003065723     0.001871383      0.002962411     
+symmetric       8       4  153     10  -0.003667504     -0.003846079     -0.003065723     0.001871383      0.002962411     
 log             8       4  153      8  -0.003667504     -0.003846079     -0.003065723     0.001871383      0.002962411     
 log             8       6  370      8  -0.003736208     -0.003847437     -0.003067082     0.001871383      0.002962411     
 log             8       8  730      8  -0.003767231     -0.003847564     -0.003067208     0.001871383      0.002962411     

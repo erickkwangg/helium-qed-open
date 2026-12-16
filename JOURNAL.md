@@ -1496,3 +1496,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 12f. E_D, the last missing term of the table. Then E′_A repaired and its larger bases. Then recoil and totals. Then the Bethe-logarithm basis with its rule and the Spark task.
 - Status: in progress
+
+## 2026-12-16 02:40 UTC — R3 W2 lower orders, the competence gate (run 7)
+- Did:
+  - CI first: the latest full run on main (commit d27cd0f) passed. Nothing to fix.
+  - Computed E_D, the last missing term of the mα⁶ table, with new code.
+  - Added up our first mα⁶ total from the stored terms.
+  - Ran, for E_B and E_C, the rounding test that run 6 had left undone.
+  - Pushed the method and the rule before the production runs were started, and our numbers before running the comparison on them.
+  - Tests: the fast set (476 passed, 6 skipped, 10 minutes beside two other jobs). My own files in full: the new `tests/test_w2_ed.py` (12 tests, slow, 5 minutes), `tests/test_w2_r3.py` (28 tests) and `tests/test_w2_spin_second_order.py` (13 tests). The rest of the slow suite was left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **E_D = −0.003 847 56, u 0.000 000 25. Published: −0.003 848.** By the preregistered rule the two "agree". Ours rounds to exactly the published digits.
+  - **How.** E_D is a sum over all the ways a magnetic interaction between the two electron spins can disturb the atom. It needs a third new kind of basis function, built on products of two position vectors. Their matrices are exact fractions, as before, and two states with known energies come out exactly. Done directly the sum crawls, as E′_A, E_B and E_C did: −0.003 668, −0.003 736, −0.003 767 as the basis grows. The same cure works. The troublesome part, at the point where the two electrons meet, is taken out by algebra done by computer, and what is left converges fast: −0.003 846 08, −0.003 847 44, −0.003 847 56.
+  - **Rounding does no harm here.** Both rounding tests from run 6 were run on the largest basis (730 functions). Their effects are below 0.000 000 000 1 and are counted in u.
+  - A second check, run after the comparison: the project's other integration grid gives the same E_D row to twelve digits.
+  - **Every term of the mα⁶ table now has a value, so I formed the total: 3.496 03, u 0.002 0. Published: 3.496 351(10).** By the rule the two "agree", but that says little: our uncertainty is two hundred times the published one. The gap (0.000 32) and nearly all of the uncertainty come from one term, E′_A, whose last row run 6 showed to be spoiled by rounding. All the other terms together match the published ones to 0.000 001, which is the rounding of the printed table.
+  - **Thirteen rows are now compared, and all thirteen agree.** Three of the four new ones (subtotal, total, total in MHz) are the same weak statement.
+  - **E_B and E_C pass the test run 6 left open.** Adding up the same numbers in another order changes them by 0.000 000 000 001 or less. Their values stay as they were.
+  - **The gate cannot be judged yet.** Missing: a repaired E′_A (only then does the total mean something), a sharp ln k₀, and the recoil rows.
+  - For the owner:
+    - I wrote the rule for E_D after seeing two small test rows. The second (−0.003 846) was already close to the published value. The rule was pushed before the production runs were started. The times are in `helium/w2/NOTES.md` 13d. Please judge.
+    - The rule stops at a basis of 730 functions, to keep the run inside its time. The next size (1269 functions) would move the value by about 0.000 000 01.
+    - The total uses the E′_A row that the rule gives today, the spoiled one. With run 5's sound row it would be 3.496 43, u 0.000 15, also in agreement. I give that number for information only; no rule uses it.
+    - Still open from earlier runs: the amended E′_A rule; whether the rule for the next ln k₀ needs approval; the noisy Ω = 18 row of E_Q; u(ref) as half the last printed digit.
+  - My own mistakes:
+    - Three of the four production jobs were started without the one-thread setting. They fought for the four cores and took about twice as long as planned. No number is affected.
+    - The rule's text gave its own time as 02:05. It was pushed at 02:04. Corrected in the next commit.
+    - A commit message had a wrong last digit in the subtotal. I corrected it before pushing.
+    - Two bounds in my new tests were too tight (one for the integration grid, one by a hair: 12.02 against 12). The code was right. Both tests now use finer settings.
+    - The first version of the totals script read a formula without putting in Z = 2. Its own check stopped it before any number was written.
+    - The rule's text and my first notes gave the size of the next basis as 1270 functions. It is 1269. Corrected.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 13f. Repair E′_A: its right-hand side needs more digits. Then its larger bases, and the total again. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
+- Status: in progress
