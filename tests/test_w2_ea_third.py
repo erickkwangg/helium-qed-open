@@ -504,6 +504,39 @@ def test_run11_stored_row_and_the_rule():
     assert third.rounding_term(14) > third.GUARD
 
 
+def test_run11_diagnostics_outside_the_rule():
+    """NOTES.md 17e: the row of Omega = 13 at quadrature order 8 (four blocks), and the noise test on the stored
+    vectors of the order-10 row (ea_prime_third_noise.py). Both were run after the value was pushed and compared;
+    neither enters the rule."""
+    stored = {(r["omega"], r["quadrature_n"]): r for r in third.load()["rows"]}
+    d = json.loads((W2 / "ea_prime_third_order8_o13_23S.json").read_text())["rows"][0]
+    assert (d["omega"], d["N"], d["quadrature_n"], d["blocks"], d["arithmetic"], d["third"]) == (13, 812, 8, 4, "longdouble", True)
+    assert all((W2 / "ea_prime_third_blocks" / f"o13n8_p{k}.npz").exists() for k in range(4))
+    assert (13, 8) not in stored                                           # it is not a row of the rule's store
+    # the second-order part moves by +1.9e-5 from order 6 to 8 and by +2.0e-8 from order 8 to 10: a thousand times
+    # less. The rule of run 11 takes its quadrature step from the expectation part alone; this supports that at
+    # the value's own Omega (run 10 had shown it at Omega = 12: +1.7e-8)
+    step_8_10 = D(stored[(13, 10)]["smooth_second_order"]) - D(d["smooth_second_order"])
+    tests = json.loads((W2 / "ea_prime_noise.json").read_text())["summation_order_longdouble_third"]["rows"]
+    step_6_8 = D(d["smooth_second_order"]) - D([t for t in tests if t["omega"] == 13][0]["second_order_a"])
+    assert D("1.9e-8") < step_8_10 < D("2.0e-8") and D("1.91e-5") < step_6_8 < D("1.92e-5")
+    # the expectation part moves by -1.145e-5 from order 8 to 10, as in the smaller bases
+    assert D("-1.15e-5") < D(stored[(13, 10)]["expectation_part"]) - D(d["expectation_part"]) < D("-1.14e-5")
+    # noise on the stored right-hand side: every draw lowers the second-order part; at eps = 1e-18 by 1.1e-7 and
+    # 1.2e-7, between Omega = 12 (below 1e-9) and Omega = 14 (above 4e-7), and above the rule's term A (7.2e-9)
+    n13, n12, n14 = (json.loads((W2 / f).read_text())["rows"][0] for f in
+                     ("ea_prime_third_noise_o13.json", "ea_prime_third_noise.json", "ea_prime_third_noise_o14.json"))
+    assert (n13["omega"], n13["N"], n13["quadrature_n"], n13["blocks"]) == (13, 812, 10, 8)
+    assert abs(D(n13["second_order"]) - D(stored[(13, 10)]["smooth_second_order"])) < D("1e-13")
+    assert all(c < 0 for cs in n13["changes"].values() for c in cs)
+    small = [abs(c) for c in n13["changes"]["1e-18"]]
+    assert max(abs(c) for c in n12["changes"]["1e-18"]) < 1e-9 < 1.0e-7 < min(small) < max(small) < 1.3e-7
+    assert max(small) < 4e-7 < min(abs(c) for c in n14["changes"]["1e-18"])
+    assert max(small) > 10 * float(third.rounding_term(13))
+    # even that size, were it the true rounding error, is less than a tenth of the value's u
+    assert max(small) < float(third.valid_value(third.load())[1]) / 10
+
+
 def test_run10_stored_diagnostics_of_the_row_of_omega_14():
     """NOTES.md 16d: why the row of Omega = 14 is not usable. (1) Noise on its stored vectors
     (ea_prime_third_noise.py): ten thousand to a hundred thousand times the effect at Omega = 12. (2) The
