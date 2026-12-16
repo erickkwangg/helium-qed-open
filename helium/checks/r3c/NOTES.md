@@ -862,8 +862,11 @@ Routes for rule EB-1 (next run), to choose before any point:
   finite there; then E_B = <Q'_B|(E - H)^{-1}|Q'_B> plus first-order terms in W. A SymPy derivation first.
 - (c) keep the basis, lengthen the degree series (n to 12; b in long double) and accept a wide u from the slow tail.
 A cheap test of the diagnosis before choosing: at fixed n, raise only the largest power of r12 in the response and
-see whether that is where the degree steps come from. The reading above is by hand and only chooses what to test;
-nothing computed rests on it. Before a rule uses it, the next run checks the limit of G_B at the coalescence in SymPy.
+see whether that is where the degree steps come from. Checked in SymPy later in run 6 (`derive_eb_coal.py`, tests in
+`tests/test_r3c_derive_eb_coal.py`): for every triplet psi = (r1 - r2) Phi(r1 + r2, r1 r2, r), psi_1/r1 - psi_2/r2 tends to
+2 Phi/R at r1 = r2 and psi_1/r1 + psi_2/r2 vanishes there; and -lap(f(r) r-hat) = -(f'' + 2f'/r - 2f/r²) r-hat, so a
+constant answers a 1/r² source. The remaining steps (the bound |r1 x r2| <= R r, the reduced mass 1/2) are elementary.
+It only chooses what to test; no value rests on it.
 
 ## 6. Other items of R3c's "Do"
 

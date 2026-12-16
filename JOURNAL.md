@@ -2240,8 +2240,8 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Recomputed the two input vectors the rule needs (25 to 32 minutes each). This time I stored them, so later runs can reuse them.
   - Ran the rule's points, then extra points outside the rule, labelled as such.
   - Re-solved on smaller bases with the stored vectors, to split run 5's "better wave function" step into its two parts.
-  - Wrote down why E_B converges slowly. It is a reading by hand, to be checked in SymPy before any rule uses it.
-  - Tests: the fast set, 645 passed, 6 skipped (15 minutes). My new and changed test files (17 tests) passed again after the last edit.
+  - Worked out why E_B converges slowly, and checked the key steps in SymPy.
+  - Tests: the fast set, 645 passed, 6 skipped (15 minutes). My three new test files (12 tests) and the older E′_A test files passed again after the last edit.
 - Found:
   - **Rule EA-4 gives no value.** Dropping the near-copies does cure the rounding problem: a change of 1 part in 10¹⁷ in the input now moves E′_A by about 10⁻¹³, not 10⁻³. But the dropped functions matter. At the S(12) point they are worth 3 × 10⁻⁵, as much as the step the rule measures. Two guards fail. I did not change the rule.
   - Even at the smallest threshold that 80-bit arithmetic can resolve, the dropped part is still 6 × 10⁻⁶. So this route cannot reach the 10⁻⁶ level.
