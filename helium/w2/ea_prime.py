@@ -188,10 +188,11 @@ def vectors_regularized(state, energy, n=10, chunk=1500, rule="symmetric", mu=0.
 
 
 def _ld_orientation(P1, P2, P12, EX, ia, ib, ic, ie, A, B, C, al, be, inv1, inv2, inv12, cos1, cos2,
-                    c1, s1, sr, c2, c3, cg):
+                    c1, s1, sr, c2, c3, cg, cg3=None):
     """Sums over the points of one chunk, in long double, for the primitives r1^a r2^b r12^c
     exp(-al r1 - be r2) (the formulas of second_order._primitive_derivs): returns
-    sum_p [phi (c1 - d1 s1 - d12 sr) + (lap1 c2 + lap2 c3)/8] and sum_p phi cg, one entry per primitive.
+    sum_p [phi (c1 - d1 s1 - d12 sr) + (lap1 c2 + lap2 c3)/8] and sum_p phi cg, one entry per primitive
+    (and sum_p phi cg3 when cg3 is given: run 9, the third term).
     The c's and s's are functions of the point only (column vectors)."""
     phi = P1[:, ia] * P2[:, ib]
     phi *= P12[:, ic]
@@ -203,10 +204,21 @@ def _ld_orientation(P1, P2, P12, EX, ia, ib, ic, ie, A, B, C, al, be, inv1, inv2
     l1 = d1 * d1 - A * (inv1 * inv1) + 2 * d1 * inv1 + common + 2 * d1 * d12 * cos1     # (lap1 phi)/phi
     l2 = d2 * d2 - B * (inv2 * inv2) + 2 * d2 * inv2 + common - 2 * d2 * d12 * cos2
     w = c1 - d1 * s1 - d12 * sr + 0.125 * (l1 * c2 + l2 * c3)
-    return (phi * w).sum(axis=0), (phi * cg).sum(axis=0)
+    if cg3 is None:
+        return (phi * w).sum(axis=0), (phi * cg).sum(axis=0)
+    return (phi * w).sum(axis=0), (phi * cg).sum(axis=0), (phi * cg3).sum(axis=0)
 
 
-def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0):
+def _ld_values(P1, P2, P12, EX, ia, ib, ic, ie, cg, cg3):
+    """sum_p phi cg and sum_p phi cg3 in long double (the vectors of a right-hand side that is formed at
+    the points; used by `vectors_regularized_ld` when the vector b itself is not wanted)."""
+    phi = P1[:, ia] * P2[:, ib]
+    phi *= P12[:, ic]
+    phi *= EX[:, ie]
+    return (phi * cg).sum(axis=0), (phi * cg3).sum(axis=0)
+
+
+def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0, third=False, basis=True, part=None):
     """`vectors_regularized` with everything that depends on the basis function in long double
     (run 8, NOTES.md 14a): the values, gradients and Laplacians of the basis functions at the points,
     their exponents (4/5 is not a binary fraction), and the sums over the points. Quantities that
@@ -214,10 +226,25 @@ def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0):
     precision: an error in them is the same for every basis function, so it acts like a small change
     of the function H'_A psi - g and is not amplified by the nearly dependent directions of the basis.
     On x86-64 long double has 64 mantissa bits (eps 1.1e-19). S states only. Returns b, gv as
-    long-double arrays and the same integrals as `vectors_regularized`."""
+    long-double arrays and the same integrals as `vectors_regularized`.
+
+    third (run 9, NOTES.md 15a): the third term of NOTES.md 14e. U3 = -(Z/4)(r1hat . grad1 + r2hat . grad2) psi
+    and g3 = (H - E) U3 are formed at the points in double precision (`ea_pointwise.third_term_terms`), like
+    every other quantity that depends on the point only. Returned then: (b, gv, gv3, integrals) with
+    gv3_n = <Phi_n|g3> in long double, and in the integrals also u3 = <psi|U3>, u3f = <U3|H'_A psi> with
+    H'_A psi formed at the points (`ea_pointwise.PointwiseState`), fpw = <psi|H'_A psi> and qfpw =
+    <Q psi|H'_A psi> the same way (checks of `f` and `qf`, which integrate by parts), u3gq = <U3|g>,
+    qg3 = <Q psi|g3>, u3g3 = <U3|g3>, g3 = <psi|g3>, inv = <psi|1/r1 + 1/r2|psi> and u3d = <psi|U3> with
+    U3 from H5's derivatives. `f` = <psi|H'_A psi> by the integrations by parts of b (it equals x . b).
+    basis=False: only the integrals (no basis function is evaluated; b, gv, gv3 are returned as zeros).
+    part=(k, m): only the k-th of m contiguous blocks of the quadrature points (k = 0 .. m-1); the vectors and
+    integrals of the m blocks add up to the whole (used to keep one job under the sandbox's time guide)."""
     assert state.sym == "S"
     ev = Evaluator2(state.float_coefficients())
     r1, r2, r, w, *_ = qd.symmetric_rule(n) if rule == "symmetric" else log_rule(n)
+    if part is not None:
+        block = np.array_split(np.arange(r1.size), part[1])[part[0]]
+        r1, r2, r, w = r1[block], r2[block], r[block], w[block]
     basis = state.basis
     N = len(basis)
     ia = np.array([f.a for f in basis])
@@ -232,11 +259,17 @@ def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0):
     pal = np.array([exact(p[0]) for p in pairs], dtype=LD)
     pbe = np.array([exact(p[1]) for p in pairs], dtype=LD)
     kpow = np.arange(int(max(ia.max(), ib.max(), ic.max())) + 1)
-    b, gv = np.zeros(N, dtype=LD), np.zeros(N, dtype=LD)
-    sums = {k: LD(0) for k in ("qf", "qg", "q", "norm", "g", "gq")}
+    b, gv, gv3 = np.zeros(N, dtype=LD), np.zeros(N, dtype=LD), np.zeros(N, dtype=LD)
+    sums = {k: LD(0) for k in ("qf", "qg", "q", "norm", "g", "gq", "f")}
     E0, Z = float(energy), so.Z
     lam = Z**2 / 2
     eye = np.eye(3)[None]
+    if third:
+        sys.path.insert(0, str(HERE))
+        import ea_pointwise as epw
+        pw = epw.PointwiseState(state)
+        w3u, w3h = (pw.psi.weights(rows) for rows in epw.third_term_terms())
+        sums.update({k: LD(0) for k in ("u3", "u3f", "fpw", "qfpw", "u3gq", "qg3", "u3g3", "g3", "inv", "u3d")})
     for s in range(0, r1.size, chunk):
         sl = slice(s, s + chunk)
         a1, a2, a = r1[sl], r2[sl], r[sl]
@@ -258,19 +291,33 @@ def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0):
         e2 = np.einsum("ni,ni->n", gp2, ur)
         if mu:
             gpsi = gpsi + mu * (e1 - e2) / a**2
-        # the part that depends on the basis function, in long double
-        R1, R2, R12 = a1.astype(LD)[:, None], a2.astype(LD)[:, None], a.astype(LD)[:, None]
-        P1, P2, P12 = R1**kpow, R2**kpow, R12**kpow
-        inv1, inv2, inv12 = 1 / R1, 1 / R2, 1 / R12
-        cos1 = (R1 * R1 + (R12 - R2) * (R12 + R2)) / (2 * R1 * R12)       # r1hat . rhat
-        cos2 = (R1 * R1 - R2 * R2 - R12 * R12) / (2 * R2 * R12)           # r2hat . rhat
-        col = lambda v: v.astype(LD)[:, None]
-        args = (inv1, inv2, inv12, cos1, cos2, col(ww * hpsi), col(ww * np.einsum("ni,ni->n", u1, t)),
-                col(ww * np.einsum("ni,ni->n", ur, t)), col(ww * lp2), col(ww * lp1), col(ww * gpsi))
-        direct = _ld_orientation(P1, P2, P12, np.exp(-R1 * pal - R2 * pbe), ia, ib, ic, ie, A, B, C, al, be, *args)
-        swapped = _ld_orientation(P1, P2, P12, np.exp(-R1 * pbe - R2 * pal), ib, ia, ic, ie, B, A, C, be, al, *args)
-        b += direct[0] - swapped[0]
-        gv += direct[1] - swapped[1]
+        if third:
+            # U3, g3 = (H - E) U3 and H'_A psi at the points (double precision; functions of the point only)
+            vals = pw.psi.values(a1, a2, a)
+            comb = lambda wt: epw.sso.Primitives.combine(vals, *wt, a1, a2, a)
+            u3raw = comb(w3u)
+            U3 = -(Z / 4) * u3raw
+            g3 = -(Z / 4) * (comb(w3h) - E0 * u3raw)
+            HA = (-0.5 * (E0 - V) ** 2 * (vals @ pw.psi.x) - (Z / 4) * comb(pw.w["rad"])
+                  + 0.25 * comb(pw.w["lap1lap2"]) + comb(pw.w["oo"]))
+        if basis:
+            # the part that depends on the basis function, in long double
+            R1, R2, R12 = a1.astype(LD)[:, None], a2.astype(LD)[:, None], a.astype(LD)[:, None]
+            P1, P2, P12 = R1**kpow, R2**kpow, R12**kpow
+            inv1, inv2, inv12 = 1 / R1, 1 / R2, 1 / R12
+            cos1 = (R1 * R1 + (R12 - R2) * (R12 + R2)) / (2 * R1 * R12)       # r1hat . rhat
+            cos2 = (R1 * R1 - R2 * R2 - R12 * R12) / (2 * R2 * R12)           # r2hat . rhat
+            col = lambda v: v.astype(LD)[:, None]
+            args = (inv1, inv2, inv12, cos1, cos2, col(ww * hpsi), col(ww * np.einsum("ni,ni->n", u1, t)),
+                    col(ww * np.einsum("ni,ni->n", ur, t)), col(ww * lp2), col(ww * lp1), col(ww * gpsi))
+            if third:
+                args += (col(ww * g3),)
+            direct = _ld_orientation(P1, P2, P12, np.exp(-R1 * pal - R2 * pbe), ia, ib, ic, ie, A, B, C, al, be, *args)
+            swapped = _ld_orientation(P1, P2, P12, np.exp(-R1 * pbe - R2 * pal), ib, ia, ic, ie, B, A, C, be, al, *args)
+            b += direct[0] - swapped[0]
+            gv += direct[1] - swapped[1]
+            if third:
+                gv3 += direct[2] - swapped[2]
         # the integrals over psi alone: the formulas of `vectors_regularized`, in double precision
         Q = lam * (np.log(a1) + np.log(a2)) + mu / a
         gq1 = lam * u1 / a1[:, None] - mu * ur / a[:, None] ** 2          # grad1 Q
@@ -286,8 +333,23 @@ def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0):
         sums["q"] += LD(np.sum(ww * qpsi * psi))
         sums["norm"] += LD(np.sum(ww * psi * psi))
         sums["g"] += LD(np.sum(ww * psi * gpsi))
+        sums["f"] += LD(np.sum(ww * (psi * hpsi + 0.25 * lp1 * lp2 - np.einsum("ni,ni->n", gp1, t))))
+        if third:
+            sums["u3"] += LD(np.sum(ww * psi * U3))
+            sums["u3f"] += LD(np.sum(ww * U3 * HA))
+            sums["fpw"] += LD(np.sum(ww * psi * HA))
+            sums["qfpw"] += LD(np.sum(ww * qpsi * HA))
+            sums["u3gq"] += LD(np.sum(ww * U3 * gpsi))
+            sums["qg3"] += LD(np.sum(ww * qpsi * g3))
+            sums["u3g3"] += LD(np.sum(ww * U3 * g3))
+            sums["g3"] += LD(np.sum(ww * psi * g3))
+            sums["inv"] += LD(np.sum(ww * psi * psi * (1 / a1 + 1 / a2)))
+            sums["u3d"] += LD(np.sum(ww * psi * (-(Z / 4)) * (d1 + d2)))
     scale = 1 / (2 * math.pi**2)
-    return b * LD(scale), gv * LD(scale), {k: float(v) * scale for k, v in sums.items()}
+    out = {k: float(v) * scale for k, v in sums.items()}
+    if third:
+        return b * LD(scale), gv * LD(scale), gv3 * LD(scale), out
+    return b * LD(scale), gv * LD(scale), out
 
 
 MU_EE = -0.25      # Q gains MU_EE/r12: H'_A psi -> -(1/2) psi/r^3 where the electrons meet (NOTES.md 14c)
@@ -325,6 +387,103 @@ def ea_prime_regularized(omega, n=10, prec=512, log=print, rule="symmetric", ari
             "seconds": round(time.time() - t0)}
 
 
+def third_term_parts(sums, s, qbar, psi_g):
+    """The expectation values that the third term adds (NOTES.md 15a), from the integrals of
+    `vectors_regularized_ld(third=True)`: with U3' = U3 - <U3> psi,
+        X_f3 = <U3'|H'_A psi>  (H'_A psi formed at the points; <psi|f> = 0 in the same quadrature),
+        X_g3 = <Q' psi|g3> + <U3'|g> + <U3'|g3>   (Q' = Q - <Q>; g = [H, Q] psi, g3 = (H - E) U3),
+    and the checks: <psi|U3> against (Z/4)<1/r1 + 1/r2> (an integration by parts, true for any psi) and
+    against the same integral with H5's derivatives; <Q' psi|g3> against <U3'|g> (equal for the exact
+    state); <psi|g3> (zero for the exact state); <H'_A> and <Q psi|H'_A psi> formed at the points against
+    their integrations by parts."""
+    u3bar, pg3 = sums["u3"] / s, sums["g3"] / s
+    hr_pw = sums["fpw"] / s
+    xf3 = sums["u3f"] / s - u3bar * hr_pw
+    qg3 = sums["qg3"] / s - qbar * pg3
+    u3gq = sums["u3gq"] / s - u3bar * psi_g
+    u3g3 = sums["u3g3"] / s - u3bar * pg3
+    return {"X_f3": xf3, "X_g3": qg3 + u3gq + u3g3,
+            "third": {"U3_mean": u3bar, "U3_mean_minus_virial": u3bar - (so.Z / 4) * sums["inv"] / s,
+                      "U3_mean_minus_h5": u3bar - sums["u3d"] / s, "Q_g3": qg3, "U3_g": u3gq, "U3_g3": u3g3,
+                      "psi_g3": pg3, "H_A_prime_pointwise": hr_pw, "H_A_prime_by_parts": sums["f"] / s,
+                      "Q_f_pointwise_minus_by_parts": (sums["qfpw"] - sums["qf"]) / s - qbar * (hr_pw - sums["f"] / s)}}
+
+
+def third_vectors_part(omega, n, part, path, prec=512, chunk=None):
+    """One block of the quadrature points for `ea_prime_third` (part = (k, m)), stored in `path` (.npz, long
+    double vectors and the integrals); `ea_prime_third(..., parts=[paths])` adds the blocks up."""
+    t0 = time.time()
+    st = solve_state("2^3S", omega, prec=prec)
+    b, gv, gv3, sums = vectors_regularized_ld(st, st.energy.mid(), n=n, rule="log", chunk=chunk or 250, mu=MU_EE,
+                                              third=True, part=part)
+    np.savez(path, b=b, gv=gv, gv3=gv3, keys=np.array(sorted(sums)), sums=np.array([sums[k] for k in sorted(sums)]),
+             meta=np.array([omega, n, part[0], part[1], chunk or 250]), seconds=time.time() - t0)
+
+
+def ea_prime_third(omega, n=8, prec=512, log=print, chunk=None, psi_only=False, parts=None):
+    """E'_A with three terms taken out of the second-order sum (run 9, NOTES.md 15a): U = Q' psi + U3',
+    Q = (Z^2/2)(ln r1 + ln r2) - 1/(4 r12), U3 = -(Z/4)(r1hat . grad1 + r2hat . grad2) psi, and
+        E'_A = <ft|G'|ft> - 2 <U|f> + <U|g + g3>,   ft = f - g - g3,
+    the identity of NOTES.md 11c and 12c. log_rule, long double. psi_only: the expectation values only
+    (no basis function is evaluated and nothing is solved), for quadrature orders that would be slow."""
+    t0 = time.time()
+    st = solve_state("2^3S", omega, prec=prec)
+    seconds_parts = 0.0
+    if parts:
+        loaded = [np.load(f) for f in parts]
+        m = int(loaded[0]["meta"][3])
+        if (sorted(int(d["meta"][2]) for d in loaded) != list(range(m))
+                or any([int(v) for v in d["meta"]][:2] + [int(d["meta"][3]), int(d["meta"][4])] != [omega, n, m, chunk or 250]
+                       for d in loaded)):
+            raise ValueError("the stored blocks are not the m blocks of this row")
+        b, gv, gv3 = (sum((d[k] for d in loaded[1:]), loaded[0][k]) for k in ("b", "gv", "gv3"))
+        sums = {str(k): float(sum(d["sums"][i] for d in loaded)) for i, k in enumerate(loaded[0]["keys"])}
+        seconds_parts = float(sum(d["seconds"] for d in loaded))
+    else:
+        b, gv, gv3, sums = vectors_regularized_ld(st, st.energy.mid(), n=n, rule="log", chunk=chunk or 250, mu=MU_EE,
+                                                  third=True, basis=not psi_only)
+    s = float(st.s.mid())
+    x = np.array([float(v.mid()) for v in st.x])
+    qbar = sums["q"] / s
+    hr = sums["f"] / s if psi_only else None
+    psi_g = sums["g"] / s
+    row = {"omega": omega, "N": len(st.basis), "E": st.energy.str(22, radius=False), "quadrature_n": n, "rule": "log",
+           "arithmetic": "longdouble", "chunk": chunk or 250, "mu": MU_EE, "third": True, "psi_only": psi_only}
+    if not psi_only:
+        comp = build_components(st.basis, triplet=True)
+        H = comp.T - 2 * comp.V + comp.W
+        plain, hr, _ = second_order_energy(comp.S, H, st.x, st.energy, b, prec=prec)
+        two, _, _ = second_order_energy(comp.S, H, st.x, st.energy, b - gv, prec=prec)
+        smooth, _, ortho = second_order_energy(comp.S, H, st.x, st.energy, b - gv - gv3, prec=prec)
+        hr = float(hr.mid())
+        psi_g = float(x @ gv) / s
+    qf = sums["qf"] / s - qbar * hr
+    qg = sums["qg"] / s - qbar * psi_g
+    parts = third_term_parts(sums, s, qbar, psi_g)
+    expect = -2 * (qf + parts["X_f3"]) + qg + parts["X_g3"]
+    row.update({"Q_f": f"{qf:.12f}", "Q_g": f"{qg:.12f}", "Q_g_check": f"{sums['gq'] / s:.12f}",
+                "X_f3": f"{parts['X_f3']:.12f}", "X_g3": f"{parts['X_g3']:.12f}", "expectation_part": f"{expect:.12f}",
+                "H_A_prime": f"{hr:.12f}", "Q_mean": f"{qbar:.12f}", "norm_ratio": sums["norm"] / s,
+                "psi_g": psi_g, "psi_g_direct": sums["g"] / s, "checks_third": parts["third"]})
+    if psi_only:
+        log(f"  Omega = {omega}, order {n}: expectation part {expect:.9f} = -2 x ({qf:.9f} + {parts['X_f3']:.9f}) "
+            f"+ {qg:.9f} + {parts['X_g3']:.9f}  ({time.time() - t0:.0f} s)")
+    else:
+        total = float(smooth.mid()) + expect
+        row.update({"EA_prime_plain": plain.str(14, radius=False), "EA_prime_transformed": f"{total:.12f}",
+                    "smooth_second_order": smooth.str(14, radius=False),
+                    "smooth_second_order_two_terms": two.str(14, radius=False),
+                    "EA_prime_two_terms": f"{float(two.mid()) - 2 * qf + qg:.12f}",
+                    "psi_g3_vector": float(x @ gv3) / s, "ortho_check": float(abs(ortho.mid()))})
+        log(f"  Omega = {omega}: N = {len(st.basis)}, order {n}: three terms {total:.9f} = {float(smooth.mid()):.9f} "
+            f"+ {expect:.9f}; two terms {float(two.mid()) - 2 * qf + qg:.9f} (second-order part "
+            f"{float(two.mid()):.9f})  ({time.time() - t0:.0f} s)")
+    row["seconds"] = round(time.time() - t0 + seconds_parts)
+    if parts:
+        row["blocks"] = len(parts)
+    return row
+
+
 def ea_prime(omega, n=10, prec=512, log=print):
     t0 = time.time()
     st = solve_state("2^3S", omega, prec=prec)
@@ -359,11 +518,25 @@ def main():
     ap.add_argument("--ee", action="store_true",
                     help="with --regularized: Q also holds -1/(4 r12), the term for the point where the electrons "
                          "meet (run 8, NOTES.md 14c)")
+    ap.add_argument("--third", action="store_true",
+                    help="three terms taken out: Q with both terms, and U3 (run 9, NOTES.md 15a); log_rule, long double")
+    ap.add_argument("--psi-only", action="store_true",
+                    help="with --third: the expectation values only (no basis functions, no solve)")
+    ap.add_argument("--part", type=int, nargs=2, metavar=("K", "M"),
+                    help="with --third and --save: only block K of M of the quadrature points (K = 0 .. M-1)")
+    ap.add_argument("--save", help="with --part: the .npz file for the block")
+    ap.add_argument("--from-parts", nargs="+", help="with --third: form the row from the stored blocks")
     ap.add_argument("--out")
     args = ap.parse_args()
+    if args.part:
+        third_vectors_part(args.omegas[0], args.n, tuple(args.part), args.save, prec=args.prec, chunk=args.chunk)
+        return
     rows = []
     for omega in args.omegas:
-        if args.regularized:
+        if args.third:
+            rows.append(ea_prime_third(omega, n=args.n, prec=args.prec, chunk=args.chunk, psi_only=args.psi_only,
+                                       parts=args.from_parts))
+        elif args.regularized:
             rows.append(ea_prime_regularized(omega, n=args.n, prec=args.prec, rule=args.rule,
                                              arithmetic=args.arithmetic, chunk=args.chunk,
                                              mu=MU_EE if args.ee else 0.0))

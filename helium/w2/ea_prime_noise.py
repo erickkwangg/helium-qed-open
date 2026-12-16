@@ -5,6 +5,7 @@
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK         (one value for the key `summation_order`)
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble   (for `summation_order_longdouble`, run 8)
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble ee   (the same with the term mu/r12, NOTES.md 14c)
+    python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble third   (with three terms taken out, NOTES.md 15a)
     python helium/w2/ea_prime_noise.py --store KEY FILE_A FILE_B           (two such outputs become one stored row)
 
 How much does the second-order part of the transformed E'_A sum (NOTES.md 11c) change when every
@@ -34,16 +35,18 @@ if sys.argv[1] == "--store":
     # `summation_order_longdouble`, and `summation_order_longdouble_ee` for the sum with mu/r12)
     from decimal import Decimal
     key, (a, b) = sys.argv[2], (json.loads(pathlib.Path(f).read_text()) for f in sys.argv[3:5])
-    same = ("omega", "N", "quadrature_n", "arithmetic", "mu")
+    same = ("omega", "N", "quadrature_n", "arithmetic", "mu", "third")
     if any(a.get(k) != b.get(k) for k in same) or a["chunk"] == b["chunk"]:
         raise SystemExit("the two runs must differ in the chunk only")
     path = HERE / "ea_prime_noise.json"
     data = json.loads(path.read_text())
     block = data.setdefault(key, {"label": "the same right-hand side (log_rule, order 6; basis functions and sums in long double"
-                                           + (", Q with the term -1/(4 r12)" if a.get("mu") else "") + ") summed with the "
+                                           + (", Q with the term -1/(4 r12)" if a.get("mu") else "")
+                                           + (", and the third term U3" if a.get("third") else "") + ") summed with the "
                                            "quadrature points in chunks of two sizes: second-order part of the transformed "
                                            "E'_A sum and its change (ea_prime_noise.py --summation ... longdouble"
-                                           + (" ee" if a.get("mu") else "") + ", then --store)", "rows": []})
+                                           + (" third" if a.get("third") else " ee" if a.get("mu") else "")
+                                           + ", then --store)", "rows": []})
     block["rows"] = [r for r in block["rows"] if r["omega"] != a["omega"]] + [{
         "omega": a["omega"], "N": a["N"], "chunk_a": a["chunk"], "second_order_a": a["second_order"],
         "chunk_b": b["chunk"], "second_order_b": b["second_order"],
@@ -60,12 +63,18 @@ if sys.argv[1] == "--summation":
     st = solve_state("2^3S", omega, prec=512)
     comp = build_components(st.basis, triplet=True)
     arithmetic = sys.argv[4] if len(sys.argv) > 4 else "double"
-    mu = ea.MU_EE if len(sys.argv) > 5 and sys.argv[5] == "ee" else 0.0
+    third = len(sys.argv) > 5 and sys.argv[5] == "third"
+    mu = ea.MU_EE if len(sys.argv) > 5 and sys.argv[5] in ("ee", "third") else 0.0
     vectors = ea.vectors_regularized_ld if arithmetic == "longdouble" else ea.vectors_regularized
     t0 = time.time()
-    b, gv, _ = vectors(st, st.energy.mid(), n=6, rule="log", chunk=chunk, mu=mu)
+    if third:
+        b, gv, gv3, _ = vectors(st, st.energy.mid(), n=6, rule="log", chunk=chunk, mu=mu, third=True)
+        gv = gv + gv3
+    else:
+        b, gv, _ = vectors(st, st.energy.mid(), n=6, rule="log", chunk=chunk, mu=mu)
     value = ea.second_order_energy(comp.S, comp.T - 2 * comp.V + comp.W, st.x, st.energy, b - gv, prec=512)[0]
     print(json.dumps({"omega": omega, "N": len(st.basis), "quadrature_n": 6, "chunk": chunk, "arithmetic": arithmetic, "mu": mu,
+                      **({"third": True} if third else {}),
                       "second_order": value.str(20, radius=False), "seconds": round(time.time() - t0)}))
     sys.exit(0)
 
