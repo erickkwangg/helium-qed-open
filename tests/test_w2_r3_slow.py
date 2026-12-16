@@ -1,6 +1,7 @@
 """Slow tests for task R3 (W2). Run 5: one row of the E'_A table recomputed from scratch
 (helium/w2/ea_prime.py; a three-dimensional quadrature over about a million points). Run 6: the
-stored terms of spin_second_order.py derived again, and one row of the E_B and E_C table recomputed."""
+stored terms of spin_second_order.py derived again, and one row of the E_B and E_C table recomputed.
+Run 8: the E'_A row again with its right-hand side in long double."""
 import json
 import pathlib
 import sys
@@ -22,7 +23,8 @@ def test_ea_prime_row_recomputed():
     import ea_prime as ea
 
     stored = json.loads((W2 / "ea_prime_23S.json").read_text())
-    row = [r for r in stored["rows"] if (r["omega"], r["quadrature_n"], r["rule"]) == (4, 6, "log")][0]
+    row = [r for r in stored["rows"] if (r["omega"], r["quadrature_n"], r["rule"], r.get("arithmetic", "double"))
+           == (4, 6, "log", "double")][0]
     new = ea.ea_prime_regularized(4, n=6, prec=512, rule="log", log=lambda *a: None)
     for key in ("EA_prime_plain", "EA_prime_transformed", "smooth_second_order", "Q_f", "Q_g", "H_A_prime"):
         assert float(new[key]) == pytest.approx(float(row[key]), rel=1e-9, abs=1e-9), key
@@ -33,6 +35,21 @@ def test_ea_prime_row_recomputed():
     total = float(new["smooth_second_order"]) - 2 * float(new["Q_f"]) + float(new["Q_g"])
     assert total == pytest.approx(float(new["EA_prime_transformed"]), abs=1e-9)
     assert abs(new["norm_ratio"] - 1) < 1e-5 and abs(new["psi_g"]) < 1e-4
+
+
+def test_ea_prime_row_in_long_double():
+    """Run 8: the same row (Omega = 4, order 6, log_rule) with the basis functions and their sums in
+    long double. In this small basis rounding does no harm, so the two arithmetics must agree: to
+    1e-10 in the second-order part and in the plain sum."""
+    import ea_prime as ea
+
+    stored = json.loads((W2 / "ea_prime_23S.json").read_text())
+    row = [r for r in stored["rows"] if (r["omega"], r["quadrature_n"], r["rule"], r.get("arithmetic", "double"))
+           == (4, 6, "log", "double")][0]
+    new = ea.ea_prime_regularized(4, n=6, prec=512, rule="log", log=lambda *a: None, arithmetic="longdouble")
+    assert new["arithmetic"] == "longdouble" and new["N"] == 48
+    for key in ("EA_prime_plain", "EA_prime_transformed", "smooth_second_order", "Q_f", "Q_g", "H_A_prime"):
+        assert float(new[key]) == pytest.approx(float(row[key]), abs=1e-10), key
 
 
 def test_spin_second_order_terms_derived_again():

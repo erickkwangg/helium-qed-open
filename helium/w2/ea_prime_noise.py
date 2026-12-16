@@ -4,6 +4,7 @@
     python helium/w2/ea_prime_noise.py OUT.json OMEGA [OMEGA ...]      (the committed ea_prime_noise.json: 8 10 12)
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK         (one value for the key `summation_order`)
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble   (for `summation_order_longdouble`, run 8)
+    python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble ee   (the same with the term mu/r12, NOTES.md 14c)
 
 How much does the second-order part of the transformed E'_A sum (NOTES.md 11c) change when every
 component of its right-hand side b - g is multiplied by 1 + eps x (standard normal)? Three draws
@@ -33,11 +34,12 @@ if sys.argv[1] == "--summation":
     st = solve_state("2^3S", omega, prec=512)
     comp = build_components(st.basis, triplet=True)
     arithmetic = sys.argv[4] if len(sys.argv) > 4 else "double"
+    mu = ea.MU_EE if len(sys.argv) > 5 and sys.argv[5] == "ee" else 0.0
     vectors = ea.vectors_regularized_ld if arithmetic == "longdouble" else ea.vectors_regularized
     t0 = time.time()
-    b, gv, _ = vectors(st, st.energy.mid(), n=6, rule="log", chunk=chunk)
+    b, gv, _ = vectors(st, st.energy.mid(), n=6, rule="log", chunk=chunk, mu=mu)
     value = ea.second_order_energy(comp.S, comp.T - 2 * comp.V + comp.W, st.x, st.energy, b - gv, prec=512)[0]
-    print(json.dumps({"omega": omega, "N": len(st.basis), "quadrature_n": 6, "chunk": chunk, "arithmetic": arithmetic,
+    print(json.dumps({"omega": omega, "N": len(st.basis), "quadrature_n": 6, "chunk": chunk, "arithmetic": arithmetic, "mu": mu,
                       "second_order": value.str(20, radius=False), "seconds": round(time.time() - t0)}))
     sys.exit(0)
 

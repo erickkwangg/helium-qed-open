@@ -737,3 +737,80 @@ def test_run7_e6_total_is_the_sum_of_the_stored_rows():
     assert stored["values"]["E6_MHz"] == f"{total * mhz:.6f}" and stored["u"]["E6_MHz"] == f"{u_total * mhz:.2e}"
     # almost all of u is the E'_A row's (NOTES.md 12a): the other six terms together give less than 1e-6
     assert u_total - parts["E'_A"][1] < Decimal("1e-6")
+
+
+# ------------------------------------------------------------------------------------------------
+# run 8: the right-hand side of E'_A's second-order part in long double, and the amended rule
+
+def test_run8_long_double_vectors_equal_the_double_precision_ones(monkeypatch):
+    """ea_prime.vectors_regularized_ld is vectors_regularized with the basis functions and their sums
+    in long double: on a few thousand points of log_rule the two give the same vectors and the same
+    integrals, to the rounding of double precision (Omega = 4)."""
+    import numpy as np
+
+    import ea_prime as ea
+    from states import solve_state
+
+    st = solve_state("2^3S", 4)
+    full = ea.log_rule(4)
+    pick = slice(0, None, max(1, full[0].size // 4000))
+    monkeypatch.setattr(ea, "log_rule", lambda n: tuple(a[pick] for a in full))
+    b, gv, sums = ea.vectors_regularized(st, st.energy.mid(), n=4, rule="log")
+    b_ld, gv_ld, sums_ld = ea.vectors_regularized_ld(st, st.energy.mid(), n=4, rule="log", chunk=97)
+    assert b_ld.dtype == np.longdouble and gv_ld.dtype == np.longdouble and b_ld.shape == b.shape == (48,)
+    assert float(np.max(np.abs(b_ld - b)) / np.max(np.abs(b))) < 1e-12
+    assert float(np.max(np.abs(gv_ld - gv)) / np.max(np.abs(gv))) < 1e-12
+    assert float(np.max(np.abs(b))) > 0 and float(np.max(np.abs(gv))) > 0
+    for key, value in sums.items():
+        assert sums_ld[key] == pytest.approx(float(value), rel=1e-11, abs=1e-14), key
+
+
+def test_run8_long_double_goes_into_arb_exactly():
+    """ea_prime.to_arb: a long double becomes the exact sum of two doubles (no digits lost on the way
+    into the 512-bit solve); floats and arbs pass through unchanged."""
+    import flint
+    import numpy as np
+
+    import ea_prime as ea
+
+    old = flint.ctx.prec
+    flint.ctx.prec = 512
+    try:
+        v = np.longdouble(1) / np.longdouble(3)
+        hi = float(v)
+        lo = float(v - np.longdouble(hi))
+        a = ea.to_arb(v)
+        assert a.is_exact() and (a - flint.arb(hi) - flint.arb(lo)).is_zero()
+        if np.finfo(np.longdouble).nmant > 52:               # x86-64: 63; where long double is double, lo = 0
+            assert lo != 0 and Fraction(hi) + Fraction(lo) != Fraction(hi)
+        f = ea.to_arb(0.1)
+        assert f.is_exact() and (f - flint.arb(0.1)).is_zero()
+        assert ea.to_arb(a) is a
+    finally:
+        flint.ctx.prec = old
+
+
+def test_run8_rule_uses_a_long_double_row_only_if_it_passes_the_guard(monkeypatch):
+    """ea_prime_23S (rule amended in run 8, before the rows): a long-double row replaces the
+    double-precision row of the same Omega and order only if its rounding test exists and is at most
+    1e-6; otherwise the rule gives what it gave without the row (run 6's value and u)."""
+    import ea_prime_23S as e23
+
+    D = Decimal
+    stored = e23.load()
+    data = {"rows": [dict(r) for r in stored["rows"] if r.get("arithmetic", "double") == "double"], "plain_rows": []}
+    before = e23.apply_rule(data)
+    assert (f"{before[0]:.6f}", f"{before[1]:.1e}") == ("-17.190130", "2.0e-3")       # run 6 (NOTES.md 12a)
+    old_row = [r for r in data["rows"] if (r["omega"], r["quadrature_n"], r["rule"]) == (12, 8, "log")][0]
+    data["rows"].append(dict(old_row, arithmetic="longdouble", EA_prime_transformed="-17.000000000000"))
+    original = e23.rounding_term
+    for term, used in ((None, False), (D("2e-6"), False), (D("1e-6"), True), (D("1e-9"), True)):
+        monkeypatch.setattr(e23, "rounding_term",
+                            lambda omega, arithmetic="double", term=term: original(omega) if arithmetic == "double" else term)
+        value, u, parts = e23.apply_rule(data)
+        if used:
+            assert value == D("-17.000000000000") and parts["arithmetic"] == "longdouble" and parts["rounding"] == term
+            assert u == 2 * abs(parts["step_basis"]) + 2 * abs(parts["step_quadrature"]) + term
+        else:
+            assert (value, u) == before[:2] and parts["arithmetic"] == "double"
+    assert e23.GUARD == D("1e-6")
