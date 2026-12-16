@@ -183,6 +183,11 @@ def test_committed_text_outputs_regenerate(capsys):
     # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added); thirteen since run 7
     # (E_D, and the m alpha^6 subtotal, total and total in MHz formed from the stored rows)
     assert committed.count(" agree ") == 13 and "disagree" not in committed and "inconclusive" not in committed
+    # run 8: a fourteenth row, the E'_A sum with one term taken out, kept as a cross-check of the
+    # project's E'_A row (two terms). It is the only row that is 'in between' (NOTES.md 14f)
+    between = [line for line in committed.splitlines() if " in between " in line]
+    assert len(between) == 1 and between[0].startswith("E'_A, one term")
+    assert len([line for line in committed.splitlines() if line.startswith("E'_A")]) == 2
 
 
 # ------------------------------------------------------------------------------------------------
