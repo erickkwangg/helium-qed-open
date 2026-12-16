@@ -31,6 +31,20 @@ closing entry (run 21). I saw no number, but I read that the lead's row for E_ii
 open in the lead's work: "the sign of one term, and a factor π in two operators". When R3c reaches E_iii
 and PYP16's operators, that knowledge can bias where I look; the table must say so. Nothing else was seen.
 
+**Breach 3, run 2 (2026-12-16, about 18:00 UTC).** CLAUDE.md says to read the last few journal
+entries first. I printed the last 12,000 characters of JOURNAL.md without first listing the headings,
+as R3c's blind rule asks. They held the end of R3's run-20 entry and all of its run-21 entry, with the
+lead's numbers: the mα⁶ total of 2³S, the mα⁵ total, ln k₀, the two recoil rows (each with its u), and
+the counts of rows that "agree" (27 of 29; E_iii "disagree"; an old E'_A row "in between").
+**Breach 4, run 2, a minute later.** A `grep` over helium/TASKS.md whose pattern matched "R3c" also
+printed lines of R3's own entry: among them two trial numbers of the lead for E_ii and E_iii, the u of
+the lead's ln k₀, the U and the difference of its E_i comparison, the size of the six smaller parts of
+the mα⁶ recoil row, and that the lead's one-term E'_A cross-check row was "in between" with a u too
+small by a factor 1.35. Consequence: from run 2 on, my comparisons of the mα⁶ total, the mα⁵ total,
+ln k₀, the two recoil rows, E_ii, E_iii and E_i with the lead are **not blind**; the final table must
+say so. My own numbers do not depend on them: none of these is an input to any code here, and no rule
+below uses them. (Lesson: list the headings with `grep -n '^## '` and print only chosen line ranges.)
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -167,6 +181,36 @@ Plan for the next run, in order:
 2. If that is not enough: b in extended precision (the 80-bit run below), or exact integrals (S7
    extended to r1^-2 and r12^-2 powers, finite only in the antisymmetrized combinations).
 3. Then a ladder or multi-exponent basis, an Omega series, and u by the rule.
+
+## 4b. Rule EA-1 for the value of E'_A (run 2; fixed and pushed before any of its points was started)
+
+What I knew when I wrote it: every point of section 4, among them L(8) below (the same basis as run 1's
+"ladder, Omega 8": −17.186 681 9 with b in long double), and P06's published value (Table II). Nothing
+else about E'_A.
+
+Inputs: `run_ea.py <state> ladder2_ld --save` (the hermitian form of section 4; b in 80-bit long double;
+quadrature 'ladder2' = 10 x 10 x 20 Gauss points per panel with geometric panels down to 2^-14 in R and
+q; the bordered solve in 320-bit arb), on the 2³S states of `solve_states.py` for these bases, all from
+the exponent pairs (5/2, 4/5), (10, 4/5), (40, 4/5), (160, 4/5), (640, 4/5), (2560, 4/5):
+- L(n): the first five pairs, with a + b + c at most n, n − 1, n − 2, n − 3, n − 4 (L(8) = run 1's ladder 8);
+- L3(n): L(n) without the pair (640, 4/5); L5(n): L(n) plus (2560, 4/5) with cap n − 5.
+Points: L(6), L(7), L(8), L(9), L3(9), L5(8), L5(9); and L(6) once more with quadrature 'ladder2fine'
+(14 x 14 x 28 points per panel, panels down to 2^-16).
+
+Guards (a point that fails one is not used):
+- G1, rounding: each of the two noise draws (relative Gaussian noise 1e-17 on every b_i) moves E'_A by
+  at most 1e-3. (Run 1's data say this noise is about 100 times the real long-double rounding of b.)
+- G2, first order: the <H'_A> printed by the same run lies within 1e-5 of E^(4) = −2.164 477 99 (section 3).
+
+Value: E'_A of L5(9), the basis that contains every other one.
+u = 2 (T_n + T_d) + |dq| + d_noise, where
+- dn = E(L5(9)) − E(L5(8)); r_n = |E(L(9)) − E(L(8))| / |E(L(8)) − E(L(7))|; T_n = |dn| max(1, r_n/(1 − r_n));
+- dd = E(L5(9)) − E(L(9)); r_d = |dd| / |E(L(9)) − E(L3(9))|; T_d = |dd| max(1, r_d/(1 − r_d));
+- dq = E(L(6), ladder2fine) − E(L(6), ladder2), the quadrature check;
+- d_noise = the largest noise shift (G1) among the points used.
+T_n and T_d are the geometric tails of the degree and the depth directions, each at least the last step.
+No value if: L5(9), L5(8), L(9), L(8), L(7) or L3(9) fails a guard; r_n or r_d is 0.9 or more; or a
+point is missing. Then the next run writes a new rule and says that it knows these points.
 
 ## 5. Not started
 

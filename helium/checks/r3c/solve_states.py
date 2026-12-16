@@ -26,8 +26,19 @@ PAIRS = {
     # for the second-order sums: a geometric ladder of inner exponents (my choice, not tuned),
     # each with a smaller omega (OMEGA_CAP), to represent the short-range response near a nucleus
     "ladder": [("5/2", "4/5"), ("10", "4/5"), ("40", "4/5"), ("160", "4/5"), ("640", "4/5")],
+    # run 2: the family of the E'_A rule (NOTES.md section 4b). L(n): the ladder pairs with caps
+    # n-1, ..., n-4 (so L(8) is the run-1 'ladder' basis at omega 8); L5(n) adds (2560, 4/5), cap n-5.
+    "L": [("5/2", "4/5"), ("10", "4/5"), ("40", "4/5"), ("160", "4/5"), ("640", "4/5")],
+    "L5": [("5/2", "4/5"), ("10", "4/5"), ("40", "4/5"), ("160", "4/5"), ("640", "4/5"),
+           ("2560", "4/5")],
 }
 OMEGA_CAP = {"ladder": [99, 7, 6, 5, 4]}
+
+
+def caps(kind, omega):
+    if kind in ("L", "L5"):
+        return [omega - k for k in range(len(PAIRS[kind]))]
+    return OMEGA_CAP.get(kind, [99] * len(PAIRS[kind]))
 
 
 def main():
@@ -35,8 +46,7 @@ def main():
     kind = sys.argv[2] if len(sys.argv) > 2 else "single"
     t0 = time.time()
     basis = []
-    caps = OMEGA_CAP.get(kind, [99] * len(PAIRS[kind]))
-    for (al, be), cap in zip(PAIRS[kind], caps):
+    for (al, be), cap in zip(PAIRS[kind], caps(kind, omega)):
         basis += hylleraas_set(min(omega, cap), al, be, triplet=True)
     H, S = build_matrices(basis, 2, triplet=True)
     t1 = time.time()

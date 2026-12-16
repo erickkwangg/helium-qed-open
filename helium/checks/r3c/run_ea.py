@@ -15,13 +15,15 @@ phi_i, the matrix element is computed in the hermitian form
 which needs no derivative of a singular function. Then E'_A = b^T (E S - H)'^{-1} b over the
 same triplet-S basis (bordered linear system that projects out psi), in arb arithmetic.
 
-Run:  python helium/checks/r3c/run_ea.py helium/checks/r3c/cache/2S3_single_10.json [quad]
+Run:  python helium/checks/r3c/run_ea.py helium/checks/r3c/cache/2S3_single_10.json [quad] [--save]
+(--save, run 2: also writes out/ea_<kind>_<omega>_<quad>.json)
 Estimates (double-precision quadrature for b; 256-bit linear algebra).
 """
 import json
 import math
 import os
 import sys
+import time
 
 import numpy as np
 
@@ -72,12 +74,10 @@ def basis_scalars(P, N, r1, r2, r):
     frr = (Lr * Lr - c[:, None] / r ** 2) * f
     lap1 = f11 + frr + 2 * c1r * L1 * Lr * f + 2 * f1 / r1 + 2 * fr / r
     lap2 = f22 + frr - 2 * c2r * L2 * Lr * f + 2 * f2 / r2 + 2 * fr / r
-    out = []
-    for arr in (f, f1, f2, fr, lap1, lap2):
-        S = np.zeros((N, arr.shape[1]), dtype=DT)
-        np.add.at(S, idx, arr)
-        out.append(S)
-    return out
+    # prim_arrays lists the two signed primitives of basis function i at rows 2i and 2i + 1
+    # (run 2: this pair sum replaces a slower np.add.at; same numbers up to the order of two terms)
+    assert np.array_equal(idx[0::2], np.arange(N)) and np.array_equal(idx[1::2], np.arange(N))
+    return [arr[0::2] + arr[1::2] for arr in (f, f1, f2, fr, lap1, lap2)]
 
 
 def b_vector(state, prims, quad, chunk=3000):
@@ -148,6 +148,13 @@ def b_vector_p06(state, prims, quad, chunk=2000):
 
 
 def second_order(state_path, b):
+    """E'_A for one b vector (kept for the run-1 calls); see second_order_many."""
+    vals, proj = second_order_many(state_path, [b])
+    return vals[0], proj
+
+
+def second_order_many(state_path, bs):
+    """E'_A = b^T (E S - H)'^{-1} b for several b vectors with one bordered solve (run 2)."""
     import flint
     from solver import Primitive, build_matrices
     from integrals import to_fmpq
@@ -163,11 +170,7 @@ def second_order(state_path, b):
     xSx = (xa.transpose() * Sa * xa)[0, 0]
     two_pi2 = 2 * flint.arb.pi() ** 2
     xhat = xa * (1 / (two_pi2 * xSx).sqrt())       # true-normalized coefficients
-    ba = flint.arb_mat([[flint.arb(np.format_float_positional(v, precision=30, unique=False))]
-                        for v in b])
     Sx = Sa * xhat * two_pi2                           # true S times xhat
-    proj = (xhat.transpose() * ba)[0, 0]
-    bp = ba - Sx * proj
     M = flint.arb_mat(N + 1, N + 1)
     A = (Sa * E - Ha) * two_pi2
     for i in range(N):
@@ -175,13 +178,27 @@ def second_order(state_path, b):
             M[i, j] = A[i, j]
         M[i, N] = Sx[i, 0]
         M[N, i] = Sx[i, 0]
-    rhs = flint.arb_mat(N + 1, 1)
-    for i in range(N):
-        rhs[i, 0] = bp[i, 0]
+    K = len(bs)
+    rhs = flint.arb_mat(N + 1, K)
+    bas, projs = [], []
+    for k, b in enumerate(bs):
+        ba = flint.arb_mat([[flint.arb(np.format_float_positional(v, precision=30, unique=False))]
+                            for v in b])
+        proj = (xhat.transpose() * ba)[0, 0]
+        bp = ba - Sx * proj
+        for i in range(N):
+            rhs[i, k] = bp[i, 0]
+        bas.append(ba)
+        projs.append(proj)
     sol = M.solve(rhs, nonstop=True)
-    y = flint.arb_mat([[sol[i, 0].mid()] for i in range(N)])
-    val = (ba.transpose() * y)[0, 0]
-    return float(val.mid()), float(proj.mid())
+    vals = []
+    for k in range(K):
+        y = flint.arb_mat([[sol[i, k].mid()] for i in range(N)])
+        vals.append(float((bas[k].transpose() * y)[0, 0].mid()))
+    return vals, float(projs[0].mid())
+
+
+T0 = time.time()
 
 
 def main():
@@ -207,6 +224,10 @@ def main():
         q = ops.rule(nR=10, nq=10, nr=20, graded0=11)
     elif quad == "ladderfine":
         q = ops.rule(nR=14, nq=14, nr=28, graded0=13)
+    elif quad == "ladder2":            # run 2: grading to 2^-14, for the exponent 2560 of L5
+        q = ops.rule(nR=10, nq=10, nr=20, graded0=14)
+    elif quad == "ladder2fine":        # run 2: the quadrature check of the E'_A rule
+        q = ops.rule(nR=14, nq=14, nr=28, graded0=16)
     else:
         q = ops.rule(nR=10, nq=10, nr=20)
     tag = quad + ("_ld" if DT is np.longdouble else "") + ("_p06" if P06 else "")
@@ -219,15 +240,22 @@ def main():
     else:
         b, parts = b_vector(state, state["prims"], q)
         np.savez(bpath, b=b, **parts)
-    EA, first = second_order(path, b)
-    # sensitivity to rounding-level noise in b (relative 1e-13, two draws)
+    # sensitivity to rounding-level noise in b (relative 1e-13 in double, 1e-17 in long double;
+    # two draws), solved together with b itself (run 2)
     rng = np.random.default_rng(1)
     eps = 1e-17 if DT is np.longdouble else 1e-13
-    noisy = [second_order(path, b * (DT(1) + (eps * rng.standard_normal(len(b))).astype(DT)))[0]
-             for _ in range(2)]
-    print(json.dumps({"file": os.path.basename(path), "N": state["N"], "quad": tag, "noise": eps,
-                      "E'_A": EA, "<H'_A> (first order)": first,
-                      "E'_A with b * (1 + noise), two draws": noisy}, indent=1))
+    bs = [b] + [b * (DT(1) + (eps * rng.standard_normal(len(b))).astype(DT)) for _ in range(2)]
+    vals, first = second_order_many(path, bs)
+    EA, noisy = vals[0], vals[1:]
+    res = {"file": os.path.basename(path), "N": state["N"], "quad": tag, "noise": eps,
+           "E'_A": EA, "<H'_A> (first order)": first,
+           "E'_A with b * (1 + noise), two draws": noisy,
+           "seconds": round(time.time() - T0, 1)}
+    print(json.dumps(res, indent=1))
+    if len(sys.argv) > 3 and sys.argv[3] == "--save":
+        name = "ea_" + os.path.basename(path)[4:].replace(".json", "") + "_" + tag + ".json"
+        with open(os.path.join(HERE, "out", name), "w") as fh:
+            json.dump(res, fh, indent=1)
 
 
 if __name__ == "__main__":
