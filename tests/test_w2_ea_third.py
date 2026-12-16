@@ -392,10 +392,9 @@ def test_run9_fixed_state_diagnostic():
 def test_run10_stored_row_and_the_rule():
     """What NOTES.md section 16 says about the row of Omega = 14 (run 10) and what the rule of run 10 makes of
     it: NO value, because the rounding test at Omega = 14 is above the guard fixed in advance (estimates)."""
-    import e6_total_23S as e6
-
-    data = third.load()
-    assert third.table(data) == (W2 / "ea_prime_third_23S.txt").read_text()
+    full = third.load()
+    assert third.table(full) == (W2 / "ea_prime_third_23S.txt").read_text()
+    data = {"rows": [r for r in full["rows"] if r["omega"] != 13]}       # run 10's rows (run 11 added Omega = 13)
     rows = {(r["omega"], r["quadrature_n"]): r for r in data["rows"]}
     assert set(rows) == {(6, 10), (6, 12), (10, 10), (12, 10), (14, 10)}
     top = rows[(14, 10)]
@@ -423,11 +422,11 @@ def test_run10_stored_row_and_the_rule():
     # the rounding test at Omega = 14: two summation orders differ by 2.4e-6, ABOVE the guard (at Omega = 12: 5.8e-10)
     rounding = third.rounding_term(14)
     assert D("2.3e-6") < rounding < D("2.4e-6") and rounding > third.GUARD and third.rounding_term(12) < D("1e-9")
-    # so the rule gives no value: nothing is stored as one, and the project's E'_A row stays run 8's
+    # so the rule of run 10 gives no value from these rows, and the project's E'_A row stayed run 8's
+    # (run 11: this test first also said that the store holds no value and that e6_total_23S.json names the
+    # two-term sum. Run 11 added a row of Omega = 13 and a value by a rule of its own:
+    # test_run11_stored_row_and_the_rule)
     assert third.apply_rule(data) is None and third.valid_value(data) is None and not third.is_project_row(data)
-    assert "values" not in data and "u" not in data and e6.ea_prime_source() == "ea_prime_ee_23S.json"
-    stored = json.loads((W2 / "e6_total_23S.json").read_text())
-    assert stored["EA_prime_source"] == "ea_prime_ee_23S.json"
     # the fixed-state test of this row against the basis of Omega = 12 (a subset: 658 of 988 functions) holds, as it
     # must; the fall, 3.9e-7, is five times that of the step before (7.0e-8), where it should have been smaller
     tests = json.loads((W2 / "ea_prime_third_fixed_state.json").read_text())["rows"]
@@ -436,6 +435,71 @@ def test_run10_stored_row_and_the_rule():
     assert abs(D(t["second_order_large_basis"]) - val((14, 10), "smooth_second_order")) < D("1e-13")
     assert -4.0e-7 < t["large_minus_small"] < -3.8e-7 and abs(t["check_against_second_order_energy"]) < 1e-18
     assert third.fixed_state_check(top, 12) == (True, t["large_minus_small"])
+
+
+def test_run11_stored_row_and_the_rule():
+    """What NOTES.md section 17 says about the row of Omega = 13 (run 11) and what the rule of run 11 makes of
+    it: a value, E'_A = -17.189815033 with u = 1.36e-6, which by run 9's criterion is the project's E'_A row
+    (estimates)."""
+    import e6_total_23S as e6
+
+    data = third.load()
+    rows = {(r["omega"], r["quadrature_n"]): r for r in data["rows"]}
+    assert set(rows) == {(6, 10), (6, 12), (10, 10), (12, 10), (13, 10), (14, 10)}
+    top = rows[(13, 10)]
+    assert (top["N"], top["blocks"], top["chunk"], top["arithmetic"], top["third"]) == (812, 8, 250, "longdouble", True)
+    assert all((W2 / "ea_prime_third_blocks" / f"o13n10_p{k}.npz").exists() for k in range(8))
+    val = lambda k, key="EA_prime_transformed": D(rows[k][key])
+    # the row moves by -9.7e-8 from Omega = 12 (the step before: +8.2e-7): second-order part -2.7e-8, expectation
+    # part -7.0e-8
+    step = val((13, 10)) - val((12, 10))
+    assert D("-9.8e-8") < step < D("-9.6e-8") and abs(step) < abs(val((12, 10)) - val((10, 10))) / 8
+    assert D("-2.7e-8") < val((13, 10), "smooth_second_order") - val((12, 10), "smooth_second_order") < D("-2.6e-8")
+    assert D("-7.1e-8") < val((13, 10), "expectation_part") - val((12, 10), "expectation_part") < D("-7.0e-8")
+    # X_f3 moves by +5.8e-9 from Omega = 12 to 13: its unexplained step of +1.0e-6 at Omega = 14 (NOTES.md 16d)
+    # lies wholly between Omega = 13 and 14
+    assert abs(val((13, 10), "X_f3") - val((12, 10), "X_f3")) < D("6e-9")
+    assert val((14, 10), "X_f3") - val((13, 10), "X_f3") > D("9.9e-7")
+    # the checks that are zero for an eigenfunction lie between those of Omega = 12 and 14
+    c, c12, c14 = (rows[(o, 10)]["checks_third"] for o in (13, 12, 14))
+    assert abs(c12["psi_g3"]) < abs(c["psi_g3"]) < 1.1e-9 < abs(c14["psi_g3"])
+    assert abs(c12["Q_g3"] - c12["U3_g"]) < abs(c["Q_g3"] - c["U3_g"]) < 3.1e-8 < abs(c14["Q_g3"] - c14["U3_g"])
+    assert abs(c["U3_mean_minus_virial"]) < 2e-11 and abs(c["Q_f_pointwise_minus_by_parts"]) < 2e-10
+    # the jobs fixed in advance are stored
+    psi = third.expectation_only(13)
+    assert (psi["N"], psi["quadrature_n"], psi["chunk"], psi["psi_only"]) == (812, 12, 3000, True)
+    co = json.loads(third.COEFFICIENTS[13].read_text())["rows"]
+    assert len(co) == 1 and (co[0]["omega"], co[0]["N"], co[0]["quadrature_n"], co[0]["wrapper_minus_state"]) == (13, 812, 6, 0)
+    assert [round(d["expectation_part"] * 1e8, 1) for d in co[0]["draws"]] == [7.9, 2.4]
+    # the rule of run 11: every check holds, and the value is the row
+    value, u, parts = third.valid_value(data)
+    assert parts["run"] == 11 and value == val((13, 10)) and len(parts["checks"]) == 8 and all(parts["checks"].values())
+    assert parts["step_basis"] == step and parts["rounding"] == third.rounding_term(13)
+    assert D("7.9e-8") < parts["coefficients"] < D("8.0e-8") and parts["coefficients"] == third.coefficient_term(13)
+    # the quadrature step at Omega = 13 is -5.42e-7; at Omega = 12 and 6 it is -5.33e-7 and -5.34e-7; the rule takes the largest
+    assert D("-5.42e-7") < parts["quadrature_top"] < D("-5.41e-7") and parts["step_quadrature"] == parts["quadrature_top"]
+    assert D("8e-9") < abs(parts["quadrature_top"] - parts["quadrature_prev"]) < D("9e-9") < third.STEP_TOLERANCE
+    # at the fixed state of Omega = 13 the second-order part falls by 1.7e-8 from the basis of Omega = 12; one
+    # basis earlier the fall was 7.0e-8
+    assert -1.8e-8 < parts["fixed_state_step"] < -1.7e-8 and -7.1e-8 < parts["fixed_state_step_prev"] < -6.9e-8
+    assert third.fixed_state_check(top, 12) == (True, parts["fixed_state_step"])
+    assert u == 2 * abs(step) + 2 * abs(parts["quadrature_top"]) + parts["rounding"] + parts["coefficients"]
+    assert data["values"]["EA_prime"] == f"{value:.9f}" == "-17.189815033" and data["u"]["EA_prime"] == f"{u:.2e}" == "1.36e-6"
+    assert third.table(data) == (W2 / "ea_prime_third_23S.txt").read_text()
+    # its u is smaller than that of both older values, so by run 9's criterion it is the project's E'_A row
+    others = [D(json.loads((W2 / f).read_text())["u"]["EA_prime"]) for f in third.OTHER_VALUES]
+    assert u < min(others) / 40 and third.is_project_row(data) and e6.ea_prime_source() == "ea_prime_third_23S.json"
+    assert json.loads((W2 / "e6_total_23S.json").read_text())["EA_prime_source"] == "ea_prime_third_23S.json"
+    # all three values lie within the u of the older ones: three terms against two and against one
+    for f in third.OTHER_VALUES:
+        old = json.loads((W2 / f).read_text())
+        assert abs(value - D(old["values"]["EA_prime"])) < D("1.4") * D(old["u"]["EA_prime"])
+    # the row of Omega = 14, which the rule does not use, fails each of the three new checks, as the rule's text says
+    assert abs(val((14, 10)) - val((12, 10))) > abs(val((12, 10)) - val((10, 10)))
+    assert abs(third.fixed_state_fall(14, 12, 10)) > abs(parts["fixed_state_step_prev"])
+    psi14 = json.loads((W2 / "ea_prime_third_expectation_o14_23S.json").read_text())["rows"][0]
+    assert abs(D(psi14["expectation_part"]) - val((14, 10), "expectation_part") - parts["quadrature_prev"]) > third.STEP_TOLERANCE
+    assert third.rounding_term(14) > third.GUARD
 
 
 def test_run10_stored_diagnostics_of_the_row_of_omega_14():
@@ -475,9 +539,9 @@ def test_run10_stored_diagnostics_of_the_row_of_omega_14():
     assert abs(stored[(14, 10)]["checks_third"]["psi_g3"]) < 1.5e-8
     # X_f3 moves by less than 2e-8: so this does NOT explain its step of +1.0e-6 from Omega = 12 (NOTES.md 16d)
     assert big(14, "X_f3") < 2e-8
-    # the probe for the next run (NOTES.md 16f): the rounding test at Omega = 13 is far inside the guard; it does
-    # not enter the rule (the largest Omega in the store is 14), and no row of Omega = 13 exists
-    assert D("7e-9") < third.rounding_term(13) < D("8e-9") and 13 not in {r["omega"] for r in third.load()["rows"]}
+    # the probe for the next run (NOTES.md 16f): the rounding test at Omega = 13 is far inside the guard. (Run 11:
+    # this test first also said that no row of Omega = 13 exists; run 11 computed one, under a rule pushed before it)
+    assert D("7e-9") < third.rounding_term(13) < D("8e-9")
 
 
 def test_run10_row_of_omega_12_at_order_8():

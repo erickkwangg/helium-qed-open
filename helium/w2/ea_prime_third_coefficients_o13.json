@@ -1,0 +1,45 @@
+{
+ "label": "E'_A with three terms taken out, helium 2^3S: change of the expectation values (log_rule, order 6, no solve) when every coefficient of the wave function is moved to the neighbouring double, up or down at random; two draws (ea_prime_third_coefficients.py; diagnostic of run 10, estimates)",
+ "rows": [
+  {
+   "omega": 13,
+   "N": 812,
+   "quadrature_n": 6,
+   "largest_coefficient": 1.0,
+   "base": {
+    "expectation_part": -17.150177003674045,
+    "Q_f": 16.911462680637833,
+    "Q_g": 16.7014463705131,
+    "X_f3": 0.06376938062055659,
+    "X_g3": 0.09884074832963119,
+    "psi_g3": -9.750674956974781e-09,
+    "norm_ratio": 0.9999987330544939,
+    "Q_f_pointwise_minus_by_parts": -2.313029507011993e-07
+   },
+   "wrapper_minus_state": 0.0,
+   "draws": [
+    {
+     "expectation_part": 7.906178112193629e-08,
+     "Q_f": -4.0330405681743287e-11,
+     "Q_g": -4.710898338089464e-11,
+     "X_f3": 8.150369268378199e-10,
+     "X_g3": 8.065830817138853e-08,
+     "psi_g3": -3.483315732756154e-09,
+     "norm_ratio": -2.2577495428777183e-12,
+     "Q_f_pointwise_minus_by_parts": -1.4045183187242873e-10
+    },
+    {
+     "expectation_part": 2.4402236675769018e-08,
+     "Q_f": 2.8336444302112795e-11,
+     "Q_g": 2.0477841644606087e-11,
+     "X_f3": 3.88698850883884e-10,
+     "X_g3": 2.521582984083004e-08,
+     "psi_g3": -8.636544466839009e-10,
+     "norm_ratio": 1.0385026172343714e-12,
+     "Q_f_pointwise_minus_by_parts": -1.289521479049214e-10
+    }
+   ],
+   "seconds": 278
+  }
+ ]
+}

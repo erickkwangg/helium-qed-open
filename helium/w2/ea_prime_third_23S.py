@@ -172,6 +172,14 @@ Omega = 13; until then everything above stands.
     one and its u is smaller than the u of both older values).
 Written knowing the rows of runs 9 and 10 and the published value; the thresholds of (a) to (c) are
 numbers of those runs. Whether a value so obtained counts is for the owner to judge.
+
+Outcome of the rule of run 11 (added at about 06:35 UTC of run 11, after its jobs had finished at 06:32;
+nothing above is changed, and the code of the rule is as pushed in 393e4df). The row of Omega = 13 is
+-17.189815033 = -0.039197047 + (-17.150617986). Every check holds: the row's step from Omega = 12 is
+-9.7e-8 (the step before: +8.2e-7); at the fixed state of Omega = 13 the second-order part falls by 1.7e-8
+(one basis earlier: 7.0e-8); the quadrature step is -5.42e-7 (at Omega = 12: -5.33e-7); the rounding terms
+are A = 7.2e-9 and B = 7.9e-8. So the rule gives E'_A = -17.189815033 with u = 1.36e-6
+(= 2 x 9.70e-8 + 2 x 5.42e-7 + 7.2e-9 + 7.9e-8), and by the criterion above it is the project's E'_A row.
 """
 
 import argparse

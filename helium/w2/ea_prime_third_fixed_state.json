@@ -20,6 +20,24 @@
    "seconds": 138
   },
   {
+   "omega_state": 13,
+   "N": 812,
+   "quadrature_n": 10,
+   "omega_small": 12,
+   "N_small": 658,
+   "second_order_large_basis": "-0.039197046804148494974",
+   "second_order_small_basis_same_state": "-0.039197029326070415422",
+   "large_minus_small": -1.74780780795513e-08,
+   "check_against_second_order_energy": 1.026751635821751e-22,
+   "lambda_large": 3.528236466908276e-25,
+   "lambda_small": -6.811872021959589e-14,
+   "constraint_large": 1.5186403230533978e-121,
+   "constraint_small": -9.048319045430021e-126,
+   "E_state": "-2.175229378236791176945",
+   "E_small_basis_own_state": "-2.175229378236790649824",
+   "seconds": 306
+  },
+  {
    "omega_state": 14,
    "N": 988,
    "quadrature_n": 10,

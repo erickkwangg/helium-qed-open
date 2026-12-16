@@ -1,0 +1,41 @@
+{
+ "label": "helium 2^3S, E'_A with three terms taken out: the expectation values alone (no basis functions, no solve) at Omega = 13, quadrature order 12 (ea_prime.py --omegas 13 --n 12 --third --psi-only --chunk 3000); job (3) of the rule of run 11 (docstring of ea_prime_third_23S.py): the quadrature step of the expectation part at the value's own Omega (estimates)",
+ "rows": [
+  {
+   "omega": 13,
+   "N": 812,
+   "E": "-2.175229378236791176945",
+   "quadrature_n": 12,
+   "rule": "log",
+   "arithmetic": "longdouble",
+   "chunk": 3000,
+   "mu": -0.25,
+   "third": true,
+   "psi_only": true,
+   "Q_f": "16.911893913965",
+   "Q_g": "16.701873221937",
+   "Q_g_check": "16.701873297679",
+   "X_f3": "0.063772010057",
+   "X_g3": "0.098840098000",
+   "expectation_part": "-17.150618528106",
+   "H_A_prime": "-2.164477974689",
+   "Q_mean": "1.748147312875",
+   "norm_ratio": 1.0000000000001537,
+   "psi_g": 2.555153538311163e-12,
+   "psi_g_direct": 2.555153538311163e-12,
+   "checks_third": {
+    "U3_mean": 1.1546641529723958,
+    "U3_mean_minus_virial": 8.681944052568724e-14,
+    "U3_mean_minus_h5": 2.7977620220553945e-14,
+    "Q_g3": 0.04709451923359257,
+    "U3_g": 0.04709454976484152,
+    "U3_g3": 0.004651029001793747,
+    "psi_g3": 9.9821022406843e-10,
+    "H_A_prime_pointwise": -2.1644779746901435,
+    "H_A_prime_by_parts": -2.1644779746885328,
+    "Q_f_pointwise_minus_by_parts": 1.8454687507951668e-10
+   },
+   "seconds": 415
+  }
+ ]
+}
