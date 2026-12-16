@@ -21,6 +21,15 @@ with Omega_S >= 8:
   - checks that must hold for the rows used: the plain sum lies above the transformed one; and
     at fixed Omega_S and order both the plain sum and the second-order part of the transformed
     sum fall as Omega_P grows (each is a second-order energy of a fixed function in nested bases).
+Amended once, at 01:18 UTC on 2026-12-16, before any row with Omega_S >= 8 had finished or been
+seen (the three production runs were still running), and for a reason that has nothing to do
+with these two terms' values: a diagnostic of E'_A showed that a second-order sum in a large
+Hylleraas basis amplifies rounding noise of its right-hand side enormously (NOTES.md 12a). So:
+  - u also holds the noise term: the largest change, in three draws, of the second-order part of
+    the value's basis when every component of its right-hand side is multiplied by
+    1 + 1e-12 x (standard normal) (spin_second_order_noise.json, written by the diagnostic script
+    quoted in NOTES.md 12d). Without that diagnostic for the value's basis the rule gives no value.
+The amendment can only enlarge u.
 """
 
 import argparse
@@ -30,6 +39,8 @@ from decimal import Decimal
 
 HERE = pathlib.Path(__file__).resolve().parent
 STORE = HERE / "spin_second_order_23S.json"
+NOISE = HERE / "spin_second_order_noise.json"
+NOISE_EPS = "1e-12"
 LABEL = ("helium 2^3S: E_B and E_C (alpha^6 m), second-order sums over 3P^e and 1P^e states, plain and transformed "
          "(estimates; each row is reproduced by spin_second_order.py with its omega_S, omega_P, quadrature_n, rule)")
 NAMES = ("B", "C")
@@ -55,7 +66,18 @@ def add(paths):
     return data
 
 
-def apply_rule(rows):
+def noise_term(name, omega_s, omega_p):
+    """Largest |change| of the second-order part under relative noise NOISE_EPS, or None."""
+    if not NOISE.exists():
+        return None
+    hits = [r for r in json.loads(NOISE.read_text())["rows"]
+            if (r["name"], r["omega_S"], r["omega_P"]) == (name, omega_s, omega_p)]
+    if not hits:
+        return None
+    return max(Decimal(repr(abs(c))) for r in hits for c in r["changes"][NOISE_EPS])
+
+
+def apply_rule(rows, name):
     """(value, u, parts) by the rule of the module docstring, or None if the rows do not allow it."""
     val = {(r["omega_S"], r["omega_P"], r["quadrature_n"]): Decimal(r["transformed"]) for r in rows if r["rule"] == "log"}
     if not val:
@@ -81,8 +103,12 @@ def apply_rule(rows):
     if step_p is None or step_s is None:
         return None
     step_q = val[(s_top, p_top, n_top)] - val[(s_top, p_top, orders[-2])]
-    u = 2 * abs(step_p[0]) + 2 * abs(step_s[0]) + 2 * abs(step_q)
+    noise = noise_term(name, s_top, p_top)
+    if noise is None:
+        return None
+    u = 2 * abs(step_p[0]) + 2 * abs(step_s[0]) + 2 * abs(step_q) + noise
     return val[(s_top, p_top, n_top)], u, {
+        "noise": noise,
         "omega_S": s_top, "omega_P": p_top, "n": n_top, "omega_P_prev": max(p_below), "step_P": step_p[0],
         "order_P": step_p[1], "omega_S_prev": max(s_below), "step_S": step_s[0], "order_S": step_s[1],
         "orders": (orders[-2], n_top), "step_quadrature": step_q}
@@ -120,16 +146,17 @@ def table(data):
             lines.append(f"{r['rule']:9s} {r['omega_S']:7d} {r['omega_P']:7d} {r['N_P']:4d}  {r['quadrature_n']:5d}  "
                          f"{Decimal(r['plain']):<16.9f} {Decimal(r['transformed']):<16.9f} "
                          f"{Decimal(r['smooth_second_order']):<16.9f} {Decimal(r['X_f']):<16.9f} {Decimal(r['X_g']):<16.9f}")
-        rule = apply_rule(rows)
+        rule = apply_rule(rows, name)
         if rule is None:
-            lines.append("Value by the rule: not available (needs two Omega_P, two Omega_S and two orders).")
+            lines.append("Value by the rule: not available (needs two Omega_P, two Omega_S, two orders and the noise diagnostic).")
         else:
             value, u, p = rule
             lines += [f"Value by the rule (module docstring): E_{name} = {value:.9f}, u = {u:.1e}",
                       f"  largest basis Omega_S = {p['omega_S']}, Omega_P = {p['omega_P']} at order {p['n']}; "
                       f"step from Omega_P = {p['omega_P_prev']}: {p['step_P']:+.2e} (order {p['order_P']}); "
                       f"step from Omega_S = {p['omega_S_prev']}: {p['step_S']:+.2e} (order {p['order_S']}); "
-                      f"quadrature step (order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}"]
+                      f"quadrature step (order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}; "
+                      f"noise term (relative {NOISE_EPS} on the right-hand side): {p['noise']:.1e}"]
         problems = checks(rows)
         lines.append("Checks of the rule: " + ("all hold" if not problems else "; ".join(problems)))
         lines.append("")
@@ -145,7 +172,7 @@ def main():
     data.pop("u", None)
     values, us = {}, {}
     for name in NAMES:
-        rule = apply_rule(data["rows"][name])
+        rule = apply_rule(data["rows"][name], name)
         if rule is not None:
             values[f"E_{name}"] = f"{rule[0]:.12f}"
             us[f"E_{name}"] = f"{rule[1]:.2e}"
