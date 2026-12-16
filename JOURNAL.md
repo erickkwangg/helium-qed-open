@@ -2138,3 +2138,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No number is affected. The table, the notes, the task entry and the claim give this ratio as w = 1 900 together with its definition.
 - Next: unchanged.
 - Status: done
+
+## 2026-12-16 17:54 UTC — R3c Blind check of the W2 lower orders (run 1)
+- Did: Started the blind check of R3's helium 2³S lower-order terms, with my own code in `helium/checks/r3c/` and without opening R3's files. I read the mα⁶ formulas in Pachucki 2006 (arXiv:physics/0610122v3). I used the shared wavefunction solver for 2³S states of growing size (up to 969 functions), and wrote my own integration grid and operator code. With them I computed the first-order sum E_Q, the radiative terms E_R1 and E_R2, and the He⁺ term. These were pushed (commit 633f6fd) before any comparison. I also built the second-order term E′_A, with a SymPy check of the step that defines it.
+- Found:
+  - In units of mα⁶: E_Q = 13.0521091 (u 3e-7), E_R1 = 3.6253977 (u 7e-7), E_R2 = 0.0323307 (u 6e-9), He⁺ term = 4 (exact). All are estimates (claim P-110). Nothing has been compared yet.
+  - E′_A has no value yet. On bases big enough to converge it, the sum is very sensitive to rounding: at basis size 12, input changes of 1 part in 10¹³ move it by 3 to 5 units. Long-double inputs fix this at basis size 10. P06's own form of the operator should remove the cause. A first try with P06's form and large exponents gave −17.18. The same test shows that even this may be off by about 0.1, and I know the published value, so it is recorded only as an unchecked intermediate, not a result.
+  - Two blindness slips. Printing the ends of CLAIMS.md and JOURNAL.md showed me two of the lead's recoil numbers (E_i and the mα⁶ recoil row). It also showed that the lead marks E_iii "disagree" and has two open questions on PYP16. My later checks of those items are not blind; NOTES.md section 0 says so.
+- Next: E′_A on a basis with large exponents, using P06's form or long double. Then E_B, E_C, E_D (new bases for even-parity P and D states). Then ln k₀ and the mα⁵ row, then the recoil rows. The comparisons with R3 and the papers come last.
+- Status: in progress (a task of many runs)

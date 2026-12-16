@@ -133,6 +133,24 @@ with lap1 lap2 psi derived in SymPy from partials of psi up to fourth order, and
 (`run_ea.py ... <quad>_p06`). First check: <psi|h> = −2.164 476 3 at Omega 8, against E^(4) =
 −2.164 480 3; the difference, 4e-6, is of the size expected from (H − E) psi ≠ 0 for a variational psi.
 
+Last runs of run 1 (`out/ea_single_6_coarse_p06.json`, `out/ea_ladder_8_p06.json`), **not values**:
+
+| Basis | b from | E'_A | with 1e-13 noise on b |
+|---|---|---|---|
+| single, Omega 6 | P06 form, double | −15.520 163 0 | ±2e-10 |
+| single, Omega 6 | hermitian form, double | −15.519 010 1 | ±3e-10 |
+| ladder, Omega 8 | P06 form, double | −17.183 475 5 | −169.0 and −160.5 |
+
+At Omega 6 the two forms differ by 1.2e-3, the size expected from (H − E) psi ≠ 0; the difference must
+shrink as the basis grows. The ladder basis with the P06 form moves E'_A from −15.9 (plain basis,
+Omega 8) to −17.18, so the large exponents carry the missing short-range part; but the noise test says
+that the sum is still extremely sensitive to errors that differ between basis functions. With double
+rounding (about 1e-16 per value, a thousand times below the test noise), a shift of order 0.1 cannot be
+excluded from this run's data. I know the published value (P06 Table II, −17.189 809(10)), so I state
+plainly: −17.18 is an unvalidated intermediate, not a result, and no rule for E'_A's value and u has
+been fixed yet. The next run must fix that rule (bases, precision, what u is) before computing the
+production points.
+
 Plan for the next run, in order:
 1. The explicit form of eq. label `11` as one function h = H'_A psi (needs lap1 lap2 psi, that is,
    partials of psi up to fourth order), then b_i = ∫ phi_i h. All the cancellation then sits inside
