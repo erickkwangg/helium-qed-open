@@ -462,14 +462,17 @@ Separate bases (4g; `out/easep_single_10_R<n>_ladder2.json`; psi = S(10), <psi|h
 
 | psi, response | N | b (P06 form) | b + bc(gamma=4) | b + bc(gamma=16) |
 |---|---|---|---|---|
+| S(8), R(8; 10) | 341 | -17.185553917 | -17.185568087 | -17.185568362 |
 | S(10), R(10; 8) | 412 | -17.185599161 | -17.185616114 | -17.185607443 |
 | S(10), R(10; 10) | 462 | -17.185609532 | -17.185626541 | -17.185617871 |
 
-**Outcome of 4g: U1 and U2 pass; U3 was not computed.** The point (8, 10) was stopped at 20:31 UTC unfinished,
-to free the CPU (the trial was slower than estimated). With psi fixed, the larger response basis lowers E'_A by
-1.04e-5, as the bound requires; the noise shifts are at most 1.4e-10. For this smooth psi the cusp correction
-is small (-1.7e-5 for gamma = 4, -8.7e-6 for gamma = 16) and the response step is the same in all three forms.
-As fixed in 4g, the next rule (EA-3) uses separate bases.
+**Outcome of 4g: U1 and U2 pass.** With psi fixed, the larger response basis lowers E'_A by 1.04e-5, as the bound
+requires; the noise shifts are at most 1.4e-10. For this smooth psi the cusp correction is small (-1.7e-5 for
+gamma = 4, -8.7e-6 for gamma = 16) and the response step is the same in all three forms. As fixed in 4g, the
+next rule (EA-3) uses separate bases. U3 (no threshold): E(10, 10) - E(8, 10) = -5.6e-5 in P06's form, five
+times the response step; it mixes psi's change with the change of the response basis's smooth part. The point
+(8, 10) was first stopped at 20:31 UTC to free the CPU, then run again from 20:54:29, after the other numbers
+of this section had been read (<psi|h> = -2.164 476 30; 323 s).
 
 Cost: P06's h at every point dominates (0.3 to 0.6 s per 1,500 points for a six-pair psi). P(10) took 2,100 s
 and the separate-bases points 1,330 s and 1,370 s of wall time, all while sharing 4 cores with 5 to 7 jobs.

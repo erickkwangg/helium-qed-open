@@ -1,0 +1,22 @@
+{
+ "psi": "2S3_single_8.json",
+ "N_psi": 165,
+ "response": "psi basis + steep pairs of P(10)",
+ "N": 341,
+ "quad": "ladder2",
+ "noise": 1e-17,
+ "E'_A": {
+  "b (P06 form)": -17.18555391654493,
+  "b (P06 form) noise0": -17.185553916544315,
+  "b (P06 form) noise1": -17.185553916541306,
+  "b + bc(gamma=4)": -17.185568086858357,
+  "b + bc(gamma=4) noise0": -17.18556808685984,
+  "b + bc(gamma=4) noise1": -17.1855680868598,
+  "b + bc(gamma=16)": -17.185568361681767,
+  "b + bc(gamma=16) noise0": -17.18556836168268,
+  "b + bc(gamma=16) noise1": -17.18556836168279
+ },
+ "<psi|h> (first order, P06 form)": -2.1644763026372402,
+ "seconds_b": 315.4,
+ "seconds": 322.7
+}
