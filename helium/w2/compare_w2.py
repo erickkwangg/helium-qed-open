@@ -66,6 +66,8 @@ ROWS = [
     ("E^(4), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^4$' in the 2^3S block, column '(m/M)^0'", "eq_23S.json", "E4_ion_MHz"),
     ("E_Q", "alpha^6 m", "P06", "row '$E_Q$'", "eq_23S.json", "E_Q"),
     ("E'_A", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime"),
+    ("E_B", "alpha^6 m", "P06", "row '$E_B$'", "spin_second_order_23S.json", "E_B"),
+    ("E_C", "alpha^6 m", "P06", "row '$E_C$'", "spin_second_order_23S.json", "E_C"),
     ("E_R1", "alpha^6 m", "P06", "row '$E_{R1}$'", "first_order_23S.json", "E_R1"),
     ("E_R2", "alpha^6 m", "P06", "row '$E_{R2}$'", "first_order_23S.json", "E_R2"),
 ]

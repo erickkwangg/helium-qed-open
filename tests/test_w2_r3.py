@@ -180,8 +180,8 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 1 left two rows open (ln k0 and m alpha^5); run 2 filled them and added E^(4) and E_Q;
     # run 3 enlarged u of ln k0 by run 2's rule (one more Omega_bulk step), verdicts unchanged
     assert committed.count("not computed yet") == 0
-    # seven rows since run 5 (E'_A added)
-    assert committed.count(" agree ") == 7 and "disagree" not in committed and "inconclusive" not in committed
+    # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added)
+    assert committed.count(" agree ") == 9 and "disagree" not in committed and "inconclusive" not in committed
 
 
 # ------------------------------------------------------------------------------------------------
