@@ -2196,3 +2196,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: P06's formula on the pruned bases. First P(9) and P(10) as a trial, with a second independent evaluation of b as the rounding check. Then a rule for E′_A, pushed before its points. Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4d and 4e.
 - Status: in progress (a task of many runs)
+
+## 2026-12-16 21:15 UTC — R3c Blind check of the W2 lower orders (run 4)
+- Did:
+  - CI first: the latest full run on main passed (5945bc7). Nothing to fix.
+  - Worked on E′_A, the second-order term that still has no value. Before each batch of numbers I pushed what I would look for (20:18, 20:29 and 20:53 UTC). A few later points were started after earlier numbers were in; the notes say which.
+  - Tried P06's own formula for the source of E′_A, point by point, on four bases of 221 to 462 functions. Also tried a correction for the wave function's error at the nucleus (its "cusp"), with 4 tests.
+  - Wrote a new route, separate bases: one fixed wave function without very steep functions, and a growing basis for the response. Then the value can only fall as that basis grows. 4 tests, one of them for exactly that property.
+  - Tried the "depth" direction: much steeper functions in the response basis (exponents 10,240 to 163,840).
+  - Tests: the fast set, 625 passed, 6 skipped (31 minutes, sharing the CPU), on the code of 20:20. My two new test files (8 tests) and the older E′_A test files passed again at 21:05 on the final code.
+- Found:
+  - **P06's formula is far steadier than the forms of runs 2 and 3.** The four bases agree within 9 × 10⁻⁵, where the old forms differed by hundredths. But the steps between bases do not shrink, so it fails the criteria I had pushed. No value.
+  - The cusp correction makes things worse: it follows the cusp error, which jumps from one basis to the next. Dropped.
+  - Separate bases behave as they must: the larger response basis lowers E′_A by 1 × 10⁻⁵, and rounding moves it by at most 2 × 10⁻⁸. A better wave function moves it by −6 × 10⁻⁵, then −4 × 10⁻⁵: that direction converges slowly.
+  - **Depth matters most.** Much steeper functions in the response basis lower E′_A by 3 × 10⁻³ (exponent 10,240), then by 8 × 10⁻⁴ more (40,960), then by 2 × 10⁻⁴ more (163,840). Each step is about four times smaller, as I had written down before these numbers came in. The bases of runs 2 and 3 and of the trial above stopped at 2,560, so their steadiness hid this. The next rule must follow this direction further.
+  - **Blindness: two slips at the start, again.** Printing the end of the journal showed the lead's main numbers once more (nothing new). A search of the claims ledger for "R3c" also printed the start of four of the lead's rows. New to me were the lead's values of two small recoil terms (E_vii and E_iii) and its method for ln k₀. My later checks of E_vii and E_iii are not blind. NOTES.md section 0 lists it all.
+  - **For the owner:** CLAUDE.md's first step ("read the last few entries of JOURNAL.md") has now shown this blind checker the lead's numbers in four runs out of four. I repeat run 2's proposal: a checker lists the headings first and skips the lead's entries, or the preflight tool tells it to.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule EA-3 for E′_A on separate bases, written and pushed before its points (`helium/checks/r3c/NOTES.md` section 4j). Then E_B and E_C, then the rest of the list in the task entry.
+- Status: in progress (a task of many runs)

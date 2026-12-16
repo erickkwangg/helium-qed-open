@@ -479,7 +479,7 @@ and the separate-bases points 1,330 s and 1,370 s of wall time, all while sharin
 
 ## 4j. Run 4: the depth points (read after 4h was pushed), and what rule EA-3 must cover
 
-psi = S(10) in all three rows (`out/easep_single_10_R8*.json`); P06's form, b:
+psi = S(10) in all four rows (`out/easep_single_10_R8*.json`); P06's form, b:
 
 | Response | Rule | N | E'_A | step | largest noise shift |
 |---|---|---|---|---|---|
@@ -488,12 +488,13 @@ psi = S(10) in all three rows (`out/easep_single_10_R8*.json`); P06's form, b:
 | R(10; 8) + (10240) + (40960) | ladder3 | 436 | -17.189381363 | d2 = -7.68e-4 | 1e-10 |
 | R(10; 8) + (10240) + (40960) + (163840) | ladder3 | 448 | -17.189576439 | d3 = -1.95e-4 | 4e-11 |
 
-**Depth is the dominant direction.** Both steps fall, as the bound requires, and d2/d1 = 0.255: each fourfold step
+**Depth is the dominant direction.** All three steps fall, as the bound requires, and d2/d1 = 0.255: each fourfold step
 in the steepest exponent lowers E'_A about four times less, as the rough expectation of 4h said (written before
 these numbers). The third row (started at 21:04:09, after 4j's first version was pushed) keeps the ratio:
 d3/d2 = 0.254. The P family of 4f never moved in this direction, so its steadiness to 1e-5 said nothing about
 it. A geometric tail with this ratio would add about -2.6e-4 beyond 40960, and about -6.6e-5 beyond 163840;
-that is a reading, not a value.
+that is a reading, not a value. The same deepest basis on the rule 'ladder4' (graded to 2^-24; started with the
+third row) gives -17.189 576 438 8, 5e-12 from 'ladder3': the rule is not a limit at these depths.
 The base point on ladder3 (`out/easep_single_10_R8_ladder3.json`, started at 20:54:29 after 4h was pushed) gives
 -17.185 599 161 4: the change of rule moves it by 5e-12, so d1 is a pure depth step. The corrected forms move by
 the same steps (to 2e-8).
