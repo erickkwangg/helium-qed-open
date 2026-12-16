@@ -212,7 +212,15 @@ def test_committed_text_outputs_regenerate(capsys):
     # 'disagree', the first in this table: ours is -0.002 441 against the printed 0.025 11. That is the
     # arithmetic of the rule, not a confirmed disagreement (the table's footer says so; the blind
     # checker and the expert have not looked, and the error may be ours). Six of the seven parts have a value
-    assert committed.count(" agree ") == 25 and "inconclusive" not in committed
+    # run 20: one more row, E_i, the last of the seven parts (PYP16 Table 3; recoil_e6_i_cross.py,
+    # recoil_e6_i_value.py; NOTES.md 26). The first rule gave no value (a guard of the agent's failed on
+    # the row of Omega = 8); the row is the outcome of rule 2, on new rows of quadrature order 10. It
+    # agrees with U = 4.2e-4, eighty times the reference's half last digit: twenty-six agree. All seven
+    # parts have a value; the row 'E^(6), (m/M)^1' itself is still not formed
+    assert committed.count(" agree ") == 26 and "inconclusive" not in committed
+    ei_row = [line.split() for line in committed.splitlines() if line.startswith("E_i of E^(6,1)")]
+    assert len(ei_row) == 1 and ei_row[0][3] == "1.190058176700000" and ei_row[0][9] == "agree"
+    assert ei_row[0][4:9] == ["4.1e-4", "1.19005", "5.0e-6", "+8.18e-6", "4.2e-4"]
     rows_with_word = [line for line in committed.splitlines() if "  disagree  [" in line]
     assert len(rows_with_word) == 1 and rows_with_word[0].startswith("E_iii of E^(6,1)")
     assert "is the arithmetic of the rule only" in committed and "the error may be ours" in committed

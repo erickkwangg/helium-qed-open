@@ -111,6 +111,12 @@ ROWS = [
     # confirmed disagreement (see the footer this script prints, and NOTES.md 24e)
     ("E_ii of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{ii}$'", "e6_recoil_ii_iii_23S.json", "E_ii"),
     ("E_iii of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{iii}$'", "e6_recoil_ii_iii_23S.json", "E_iii"),
+    # run 20: E_i, the last of the seven parts: the first-order change of E'_A's second-order sum when the
+    # nucleus moves (recoil_e6_i_cross.py, recoil_e6_i_value.py; NOTES.md 26): -E'_A from the stretching,
+    # the mass-polarization part by differences, and a cross sum with PYP16's operator of eq. label `62`.
+    # The value is the outcome of rule 2 of recoil_e6_i_value.py (the first rule gave none). All seven
+    # parts have a value now; the row 'E^(6), (m/M)^1' itself is still not formed
+    ("E_i of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{i}$'", "e6_recoil_i_23S.json", "E_i"),
 ]
 
 
