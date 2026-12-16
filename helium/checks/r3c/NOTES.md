@@ -79,6 +79,8 @@ lines and its list of test files (names such as `test_w2_ea_third.py`, `test_w2_
 Consequence: my later E_v and E_vi are **not blind** as to their relative size. No code or rule of mine uses
 any of it. (Lesson: to test a file one may not read, print only the counts, `pytest -q --tb=no -rN`.)
 
+**Run 7 (2026-12-16, from 23:12 UTC): no new breach.** The end of the journal held only R3c's entries. The run's instructions named the two failing tests of the lead's file `tests/test_w2_recoil_e6_vi_rows.py`; both names were known to me from breach 8. To find the cause of that CI failure I ran the lead's file after other files, each time with `pytest -q --tb=no -rN` and printing only the final counts (the progress dots show no name). I opened no lead file; the cause was a precision setting left behind by `tests/test_h4_ee.py` (task H4), which I may read.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -1026,6 +1028,23 @@ What will be read: (1) E_B(full) must reproduce 5c and 5d (-0.016 472 030 5, -0.
 1e-12; (2) the degree steps of E_B(1) and E_B(2) and their ratios. 5e predicts that E_B(2) carries the slow steps
 (ratio near 0.77) and E_B(1) converges clearly faster. If E_B(1) is as slow, 5e's reading is wrong or incomplete.
 A diagnostic only: no value of E_B is formed and nothing is compared.
+
+Reading (criteria pushed in 348899e at 23:41:59 UTC; the three points started at 23:42:01; `out/ebsplit_single_10_P_*`;
+estimates, not values):
+
+| n | N | E_B(1), nucleus part | E_B(2), electron-electron part | cross term | E_B(full) |
+|---|---|---|---|---|---|
+| 6 | 172 | -7.818 83e-4 | -1.923 791e-2 | +3.547 76e-3 | -0.016 472 030 484 |
+| 7 | 233 | -7.821 05e-4 | -1.954 842e-2 | +3.542 21e-3 | -0.016 788 313 577 |
+| 8 | 303 | -7.822 08e-4 | -1.978 904e-2 | +3.539 13e-3 | -0.017 032 124 288 |
+| steps 6 to 7, 7 to 8 | | -2.2e-7, -1.0e-7 | -3.105e-4, -2.406e-4 | -5.6e-6, -3.1e-6 | -3.163e-4, -2.438e-4 |
+| ratio | | 0.47 | **0.775** | 0.56 | 0.771 |
+
+- (1) E_B(full) reproduces the stored points of 5c and 5d within 5e-15. Passes.
+- (2) **5e's reading holds.** The electron-electron part carries 98 per cent of each degree step, with the slow ratio
+  0.775; the nucleus part converges fast (ratio 0.47, steps of 1e-7) and the cross term in between (0.56).
+- For rule EB-1: a power-law tail on this basis (as in EA-5, from the last ratio of the full series) would be about
+  8 times the last step, near -2.0e-3, or 12 per cent of E_B. So the basis must change where the electrons meet: route (a) or (b) of 5e. The nucleus part needs nothing new.
 
 ## 6. Other items of R3c's "Do"
 

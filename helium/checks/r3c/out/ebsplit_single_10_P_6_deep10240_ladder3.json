@@ -1,0 +1,14 @@
+{
+ "file": "2S3_single_10.json",
+ "n": 6,
+ "deep": [
+  10240
+ ],
+ "N": 172,
+ "quad": "ladder3",
+ "E_B(1) nucleus part": -0.0007818828405979284,
+ "E_B(2) electron-electron part": -0.019237911488885116,
+ "E_B(full)": -0.01647203048358624,
+ "cross term": 0.0035477638458968064,
+ "seconds": 180.3
+}
