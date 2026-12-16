@@ -579,6 +579,42 @@ Value and u (an estimate):
 - Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are
   pushed.
 
+## 4l. Outcome of rule EA-3 (run 5)
+
+`ea_rule3.py` applies the rule as written (`out/ea_rule3.json`). Points, P06 form (`out/easep_*655360*.json`;
+all started at 21:24:21 UTC, after the rule was pushed, except B, started at 21:40:04):
+
+| Point (m; n; D; cap; rule) | N | E'_A | largest noise shift | <psi|h> | wall s |
+|---|---|---|---|---|---|
+| A = (10; 8; D4; 3; ladder4) | 460 | -17.189 625 910 | 4e-11 | -2.164 477 56 | 1536 |
+| C = (10; 10; D4; 5; ladder4) | 542 | -17.189 635 919 | 4e-11 | -2.164 477 56 | 1863 |
+| E12 = (12; 8; D4; 3; ladder4) | 629 | -17.189 655 961 | 4.3e-8 | -2.164 477 86 | 2037 |
+| E14 = (14; 8; D4; 3; ladder4) | 854 | -17.189 676 261 | **1.3e-3** | -2.164 477 94 | 2528 |
+| B = (10; 8; D4; 3; ladder5) | 460 | B_VALUE | B_NOISE | B_FIRST | B_SECONDS |
+
+**Outcome: no value. Guard G1 fails at E14.** Its two noise probes (relative 1e-17 on every b_i) move it by
+-1.3e-3 and -1.9e-4; at S(12) the same probe moved E12 by only 4e-8. The single-pair psi basis at m = 14
+(680 functions) is so close to linearly dependent that long double is not enough for it, as for the n = 9
+bases of rule EA-1. As the rule says, the next run writes a new rule and says that it knows these points.
+
+The rest, read after the outcome was clear:
+- Depth: d4 = A - (10; 8; D3; ladder4) = -4.947e-5, and r_d = d4/d3 = 0.254 (d3 = -1.950 75e-4; the rule's
+  text says -1.950 76e-4, a rounding slip; the script uses the stored points). Three ratios in a row near 1/4
+  (0.255, 0.254, 0.254). G3 and G4 pass. A geometric tail beyond 655360 would be -1.7e-5.
+- Degree: dg = C - A = -1.00e-5; it falls, as it must (G3). Without deep pairs the n step alone was -1.04e-5 (4i).
+- psi: s1 = E12 - A = -3.0e-5. E14 would give s2 = -2.0e-5 and r_psi = 0.68, but E14 is not usable.
+- Additivity: X = +8.9e-6 (G7 passes). The steep-and-deep part, -4.027e-3 at S(10), is 0.2 per cent smaller
+  at S(12): it depends on psi near the nucleus, where a single-pair psi converges slowly.
+- Quadrature: dq = B - A = B_DQ (G6 B_G6).
+- G2 passes for every point (|<psi|h> - E^(4)| <= 5e-8).
+
+What the next rule (EA-4) must handle: the psi direction beyond S(12) needs a better-conditioned solve. Routes:
+(i) drop the near-null directions of S from the response basis (canonical orthogonalization at a fixed
+threshold, in arb); for nested bases and one threshold the value still falls as the basis grows, and the
+threshold's effect can be measured; (ii) b in more than long-double precision; (iii) a psi series on
+better-conditioned bases (two exponent pairs at lower degree). The check point E16 is moot until then; it
+was started at 21:27:51 and stopped at 21:40 for CPU (the machine has 2 physical cores, 4 threads).
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
@@ -633,6 +669,15 @@ double-precision b; a reading of the depth ratio); (2) the trial with psi = S(10
 D3, and n = 10 with D3, for E_B and E_C (about 10 minutes of one core per point at N = 300 to 500, by the cost
 of the E'_A points); (3) rule EB-1 for both terms, written and pushed before its points, with a psi series as
 in EA-3. If the noise probe fails, b in long double as for E'_A.
+
+## 5c. Run 5: a first E_B and E_C trial on the P-even ladder; criteria fixed before its points
+
+Pushed before its four points were started. psi = S(10); `run_ebc.py <S(10)> <B|C> 6 P ladder3 [--deep=10240]`:
+the P-even ladder of 5b at n = 6 (N = 160), without and with one deep pair (N = 172). A diagnostic only: no
+value of E_B or E_C is formed from it, and no comparison is made.
+What will be read: (1) monotone: for each term, the point with the deep pair is not higher; (2) the noise probe
+(relative 1e-13 on the double-precision b) moves each point by at most 1e-9 of its size, or long double is needed
+for b, as for E'_A; (3) the size of the depth step against the value (no threshold).
 
 ## 6. Other items of R3c's "Do"
 
