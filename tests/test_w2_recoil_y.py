@@ -1,0 +1,176 @@
+"""Task R3 (W2), run 13: the exact matrix of p1.p2, the driver's option for it, and the rule for y.
+
+Estimates throughout; the matrix elements are exact rationals. See helium/w2/mass_polarization.py,
+helium/w2/recoil_y.py and helium/w2/NOTES.md section 19.
+"""
+
+import itertools
+import json
+import pathlib
+import sys
+from fractions import Fraction
+
+import flint
+import mpmath
+import pytest
+import sympy as sp
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+W2 = ROOT / "helium" / "w2"
+sys.path.insert(0, str(W2))
+sys.path.insert(0, str(ROOT / "helium" / "wavefunctions"))
+
+import mass_polarization as mp  # noqa: E402
+import recoil_y  # noqa: E402
+from integrals import to_fmpq  # noqa: E402
+from pstate import _PElements, build_components_p, kinetic_terms, pstate_set  # noqa: E402
+from response import _P2Elements  # noqa: E402
+from solver import Primitive, _Elements  # noqa: E402
+
+PRIMS = [Primitive(a, b, c, to_fmpq(al), to_fmpq(be)) for (a, b, c, al, be) in
+         [(0, 0, 0, 2, Fraction(3, 5)), (1, 0, 1, Fraction(1, 2), 2), (2, 1, 2, 3, Fraction(4, 5)),
+          (0, 2, 3, Fraction(5, 2), 1), (1, 1, 1, 1, 1)]]
+
+
+def test_the_two_forms_of_the_kernel_give_the_same_element():
+    """int grad1 F . grad2 G = int grad2 F . grad1 G, exactly, with every power of r12 up to 3:
+    an error in a term with r12 would break it (grad1 r12 = -grad2 r12)."""
+    el = _PElements(6)
+    forms = [mp.P1P2Elements(el, form) for form in ("12", "21", "sym")]
+    seen_nonzero = 0
+    for f, g in itertools.product(PRIMS, PRIMS):
+        for kind in ("direct", "exchange"):
+            v12, v21, vs = (e.pair(f, g, kind) for e in forms)
+            assert v12 == v21 == vs
+            seen_nonzero += v12 != 0
+    assert seen_nonzero > 40
+
+
+def test_the_scalar_kernel_equals_p2_half_minus_t():
+    """The same SymPy route, without the factor z, against two older codes: run 3's kernel of
+    P^2 = (p1 + p2)^2 and the solver's hand-typed kinetic kernel. p1.p2 = P^2/2 - T, exactly."""
+    el, solver_el, p2_el = _PElements(6), _Elements(6), _P2Elements(24)
+    nonzero = 0
+    for f, g in itertools.product(PRIMS, PRIMS):
+        _, twice_p2 = p2_el.pair(f, g)            # 2 <(grad1 + grad2) f . (grad1 + grad2) g>
+        _, kinetic, _, _ = solver_el.pair(f, g)
+        reference = twice_p2 / 4 - kinetic
+        nonzero += reference != 0                 # it vanishes for a pair without r12 (the angle averages out)
+        for form in ("sym", "12", "21"):
+            assert mp.scalar_pair(el, f, g, form) == reference
+    assert nonzero == 24
+
+
+def _radial(expr, r):
+    return sp.integrate(sp.expand(expr), (r, 0, sp.oo))
+
+
+def test_elements_without_r12_against_one_electron_integrals():
+    """F = z1 f(r1) g(r2), G = z2 u(r1) v(r2): <F|p1.p2|G> = sum_i <d_i(z f)|u> <g|d_i(z v)>, and only
+    i = z survives: (4 pi)^2 X(f, u) X(v, g) with X(f, u) = int r^2 (f + r f'/3) u dr. The direct
+    element (G = z1 u v) vanishes by parity. The normalization is taken from the direct overlap,
+    (4 pi)^2/3 int r^4 f u dr int r^2 g v dr."""
+    r = sp.symbols("r", positive=True)
+    el = _PElements(6)
+    me = mp.P1P2Elements(el)
+    cases = [((1, 2, 2, Fraction(3, 5)), (2, 0, Fraction(1, 2), 3)), ((0, 0, 4, Fraction(4, 5)), (3, 1, 1, 2)),
+             ((2, 1, Fraction(5, 2), 1), (0, 3, 2, Fraction(7, 3)))]
+    for (a, b, al, be), (ap, bp, alp, bep) in cases:
+        F, G = Primitive(a, b, 0, to_fmpq(al), to_fmpq(be)), Primitive(ap, bp, 0, to_fmpq(alp), to_fmpq(bep))
+        f, g = r**a * sp.exp(-sp.Rational(al) * r), r**b * sp.exp(-sp.Rational(be) * r)
+        u, v = r**ap * sp.exp(-sp.Rational(alp) * r), r**bp * sp.exp(-sp.Rational(bep) * r)
+        x_fu = _radial(r**2 * (f + r * sp.diff(f, r) / 3) * u, r)
+        x_vg = _radial(r**2 * (v + r * sp.diff(v, r) / 3) * g, r)
+        overlap = _radial(r**4 * f * u, r) * _radial(r**2 * g * v, r) / 3
+        expected = sp.nsimplify(x_fu * x_vg / overlap)
+        code_overlap = el.pair(F, G, "direct")[0]
+        ratio = me.pair(F, G, "exchange") / code_overlap
+        assert sp.Rational(int(ratio.p), int(ratio.q)) == expected and expected != 0
+        assert me.pair(F, G, "direct") == 0
+
+
+def test_the_kernel_needs_no_larger_integral_table_than_the_tests_reach():
+    """Powers of the kernel: an index beyond the table raises (integrals.IntegralTable), so a too
+    small table cannot give a wrong number; this pins the range the kernel asks for."""
+    powers = {(p, q, s) for kind in ("direct", "exchange") for _, p, q, s in mp.p1p2_terms(kind)}
+    assert max(max(t) for t in powers) == 4 and min(min(t) for t in powers) == -2
+    assert max(max(p, q, s) for kind in ("direct", "exchange") for _, p, q, s in kinetic_terms(kind)) == 4
+
+
+def test_components_p_keeps_the_four_matrices_and_adds_a_symmetric_fifth():
+    basis = pstate_set(2, Fraction(3, 5), 2) + pstate_set(1, 2, Fraction(3, 5))
+    S, T, V, W, M = mp.components_p(basis)
+    S0, T0, V0, W0 = build_components_p(basis)
+    assert (S, T, V, W) == (S0, T0, V0, W0)
+    assert M == M.transpose() and M != 0 * M
+    assert mp.components_p(basis, workers=2) == (S, T, V, W, M)
+
+
+def test_the_driver_option_follows_hellmann_feynman_and_leaves_the_default_alone():
+    """Tiny basis. dE0/dkappa at kappa = 0 is <p1.p2> of the unperturbed vector (exact matrix), and
+    the run without the option returns the same numbers as before the option existed."""
+    import run_bethe_log as rb
+    from rayleigh import build_components
+
+    sets, omega_s = [(Fraction(5, 2), Fraction(4, 5)), (4, 4)], 3
+    p_basis = rb.helium_basis_product(3, 4, 2, 2, 0, 2, 1, 0, common="1/2")
+    quiet = lambda *a, **k: None  # noqa: E731
+    kappa = Fraction(1, 1000)
+    runs = {k: rb.bethe_logarithm(sets, omega_s, p_basis, prec=256, solver="lanczos", log=quiet, mass_polarization=k)
+            for k in (kappa, -kappa, 0)}
+    plain = rb.bethe_logarithm(sets, omega_s, p_basis, prec=256, solver="lanczos", log=quiet)
+    assert plain == runs[0]
+    s_basis, x, norm, _ = rb.solve_s_state(sets, omega_s, 2, True, Fraction(-2175, 1000), 256)
+    M = mp.matrix_s(s_basis, build_components(s_basis, triplet=True))
+    flint.ctx.prec = 256
+    try:
+        xa = flint.arb_mat([[v] for v in x])
+        expectation = float(((xa.transpose() * flint.arb_mat(M) * xa)[0, 0] / norm).mid())
+    finally:
+        flint.ctx.prec = 53
+    slope = (mpmath.mpf(runs[kappa]["E0"]) - mpmath.mpf(runs[-kappa]["E0"])) / (2 * mpmath.mpf(1) / 1000)
+    assert abs(float(slope) - expectation) < 1e-7 and 0.002 < expectation < 0.02
+    assert runs[kappa]["lnk0"] != runs[-kappa]["lnk0"]
+
+
+def _pair(d_lnk0, d_D="0.0546136", check=1e-40, error=None):
+    out = {"d_lnk0": d_lnk0, "d_D": d_D, "solver_checks_max": check}
+    if error is not None:
+        out["d_lnk0_error"] = error
+    return out
+
+
+def _made_up(**changes):
+    pairs = {"r14": _pair("0.004700"), "r18": _pair("0.004780"), "r22": _pair("0.004786"), "c14": _pair("0.004701"),
+             "x14": _pair("0.004698"), "s14": _pair("0.0047005"), "k14": _pair("0.0047003"), "t22": None}
+    pairs.update(changes)
+    return pairs
+
+
+def test_the_rule_on_made_up_pairs():
+    outcome, value, details = recoil_y.apply_rule(_made_up(), "0.0273068", "1.2e-4")
+    assert outcome == "the value of r22" and value["y"] == mpmath.mpf("0.004786")
+    expected_u = 2 * 6e-6 + 2 * 1e-6 + 2 * 2e-6 + 2 * 5e-7 + 3e-7 + 1.2e-4
+    assert abs(float(value["u_y"]) - expected_u) < 1e-12
+    assert details["scaling_source"].startswith("c18")
+    # the optional scaling pair replaces the stored 18-rung term
+    _, value, details = recoil_y.apply_rule(_made_up(t22=_pair("-0.99999", error="1.0e-5")), "0.0273068", "1.2e-4")
+    assert abs(float(value["u_y"]) - (expected_u - 1.2e-4 + 1.0e-5)) < 1e-12 and details["scaling_source"].startswith("t22")
+
+
+def test_the_rule_gives_no_value_when_a_guard_fails():
+    for changes, word in (({"s14": None}, "missing"), ({"r22": _pair("0.004900")}, "ladder step grows"),
+                          ({"r22": _pair("0.004786", d_D="0.0560")}, "sum rule"),
+                          ({"r22": _pair("0.004786", check=1e-20)}, "solver check")):
+        outcome, value, _ = recoil_y.apply_rule(_made_up(**changes), "0.0273068", "1.2e-4")
+        assert value is None and outcome.startswith("no value") and word in outcome
+
+
+def test_the_queue_holds_the_runs_the_rule_names():
+    assert set(recoil_y.REQUIRED) | {"t22"} == set(recoil_y.FAMILIES)
+    for name in recoil_y.FAMILIES:
+        plus, minus = recoil_y.command(name, "p"), recoil_y.command(name, "m")
+        assert plus[:-3] == minus[:-3] and "--common-ladder" in plus and plus[plus.index("--prec") + 1] == "320"
+    assert "--mass-polarization=2/100" in recoil_y.command("k14", "p")
+    assert "--kinetic-scale=999/1000" in recoil_y.command("t22", "m")
+    assert recoil_y.command("c14", "p")[-7:-3] == ["--cmax-low", "1", "--low-below", "8"]
