@@ -5,6 +5,7 @@
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK         (one value for the key `summation_order`)
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble   (for `summation_order_longdouble`, run 8)
     python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK longdouble ee   (the same with the term mu/r12, NOTES.md 14c)
+    python helium/w2/ea_prime_noise.py --store KEY FILE_A FILE_B           (two such outputs become one stored row)
 
 How much does the second-order part of the transformed E'_A sum (NOTES.md 11c) change when every
 component of its right-hand side b - g is multiplied by 1 + eps x (standard normal)? Three draws
@@ -26,6 +27,31 @@ sys.path.insert(0, str(HERE.parents[0] / "checks" / "h5"))
 import ea_prime as ea
 from rayleigh import build_components
 from states import solve_state
+
+if sys.argv[1] == "--store":
+    # ea_prime_noise.py --store KEY FILE_A FILE_B: the outputs of two --summation runs of one basis,
+    # which differ only in the chunk, become one row of the key KEY of ea_prime_noise.json (run 8:
+    # `summation_order_longdouble`, and `summation_order_longdouble_ee` for the sum with mu/r12)
+    from decimal import Decimal
+    key, (a, b) = sys.argv[2], (json.loads(pathlib.Path(f).read_text()) for f in sys.argv[3:5])
+    same = ("omega", "N", "quadrature_n", "arithmetic", "mu")
+    if any(a.get(k) != b.get(k) for k in same) or a["chunk"] == b["chunk"]:
+        raise SystemExit("the two runs must differ in the chunk only")
+    path = HERE / "ea_prime_noise.json"
+    data = json.loads(path.read_text())
+    block = data.setdefault(key, {"label": "the same right-hand side (log_rule, order 6; basis functions and sums in long double"
+                                           + (", Q with the term -1/(4 r12)" if a.get("mu") else "") + ") summed with the "
+                                           "quadrature points in chunks of two sizes: second-order part of the transformed "
+                                           "E'_A sum and its change (ea_prime_noise.py --summation ... longdouble"
+                                           + (" ee" if a.get("mu") else "") + ", then --store)", "rows": []})
+    block["rows"] = [r for r in block["rows"] if r["omega"] != a["omega"]] + [{
+        "omega": a["omega"], "N": a["N"], "chunk_a": a["chunk"], "second_order_a": a["second_order"],
+        "chunk_b": b["chunk"], "second_order_b": b["second_order"],
+        "change": float(Decimal(b["second_order"]) - Decimal(a["second_order"]))}]
+    block["rows"].sort(key=lambda r: r["omega"])
+    path.write_text(json.dumps(data, indent=1) + "\n")
+    print(json.dumps(block["rows"]))
+    sys.exit(0)
 
 if sys.argv[1] == "--summation":
     # the same sum with the quadrature points taken in chunks of CHUNK: only the order of the

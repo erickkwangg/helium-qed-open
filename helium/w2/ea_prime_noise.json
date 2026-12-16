@@ -117,5 +117,33 @@
     "change": 0.0012148135163561752
    }
   ]
+ },
+ "summation_order_longdouble": {
+  "label": "the same right-hand side (log_rule, order 6; basis functions and sums in long double) summed with the quadrature points in chunks of two sizes: second-order part of the transformed E'_A sum and its change (ea_prime_noise.py --summation ... longdouble, then --store)",
+  "rows": [
+   {
+    "omega": 12,
+    "N": 658,
+    "chunk_a": 250,
+    "second_order_a": "-0.079093644759436926748",
+    "chunk_b": 150,
+    "second_order_b": "-0.079093644944547625023",
+    "change": -1.85110698275e-10
+   }
+  ]
+ },
+ "summation_order_longdouble_ee": {
+  "label": "the same right-hand side (log_rule, order 6; basis functions and sums in long double, Q with the term -1/(4 r12)) summed with the quadrature points in chunks of two sizes: second-order part of the transformed E'_A sum and its change (ea_prime_noise.py --summation ... longdouble ee, then --store)",
+  "rows": [
+   {
+    "omega": 10,
+    "N": 411,
+    "chunk_a": 250,
+    "second_order_a": "-0.067869217722837086954",
+    "chunk_b": 150,
+    "second_order_b": "-0.067869217723679149193",
+    "change": -8.42062239e-13
+   }
+  ]
  }
 }

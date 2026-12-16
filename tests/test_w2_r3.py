@@ -666,9 +666,10 @@ def test_run5_ea_prime_table():
     for r in used:
         assert abs(D(r["H_A_prime"]) - e4) < D("1e-4") and abs(r["psi_g"]) < 1e-6
     assert data["values"]["EA_prime"] == f"{value:.9f}" and D(data["u"]["EA_prime"]) == D(f"{u:.2e}")
-    # run 6: u also holds the measured rounding term of the value's basis (1.2e-3 at Omega = 12)
+    # run 6: u also holds the measured rounding term of the value's basis (1.2e-3 at Omega = 12 in
+    # double precision); run 8: measured in the arithmetic of the value's row (long double from then on)
     assert u == 2 * abs(parts["step_basis"]) + 2 * abs(parts["step_quadrature"]) + parts["rounding"]
-    assert parts["rounding"] == e23.rounding_term(parts["omega"]) and e23.rounding_term(6) == 0
+    assert parts["rounding"] == e23.rounding_term(parts["omega"], parts["arithmetic"]) and e23.rounding_term(6) == 0
     assert D("1e-5") < u < D("3e-3") and D("-17.20") < value < D("-17.18")
 
 
@@ -814,3 +815,54 @@ def test_run8_rule_uses_a_long_double_row_only_if_it_passes_the_guard(monkeypatc
         else:
             assert (value, u) == before[:2] and parts["arithmetic"] == "double"
     assert e23.GUARD == D("1e-6")
+
+
+def test_run8_stored_rows_of_the_repair_and_of_the_two_term_sum():
+    """What NOTES.md section 14 says about the stored rows of run 8 (estimates)."""
+    import e6_total_23S as e6
+    import ea_prime_23S as e23
+    import ea_prime_ee_23S as ee
+
+    D = Decimal
+    one = e23.load()
+    assert e23.table(one) == (W2 / "ea_prime_23S.txt").read_text()
+    rows = {(r["omega"], r["quadrature_n"], r.get("arithmetic", "double")): r for r in one["rows"] if r["rule"] == "log"}
+    second = lambda key: D(rows[key]["smooth_second_order"])
+    # 14a: in long double the two summation orders at Omega = 12 agree to 1e-9 (double: 1.2e-3), far inside the guard
+    assert e23.rounding_term(12, "longdouble") < D("1e-9") < e23.GUARD < D("1e-3") < e23.rounding_term(12)
+    # the double-precision row of Omega = 10 was sound (2e-7), the one of Omega = 12 was not (above 1e-4)
+    assert abs(second((10, 8, "longdouble")) - second((10, 8, "double"))) < D("2e-7")
+    assert abs(second((12, 8, "longdouble")) - second((12, 8, "double"))) > D("1e-4")
+    # the repaired second-order part falls with Omega, by less at each step
+    steps = [second((b, 8, "longdouble" if b >= 10 else "double")) - second((a, 8, "longdouble" if a >= 10 else "double"))
+             for a, b in ((6, 8), (8, 10), (10, 12))]
+    assert all(s < 0 for s in steps) and abs(steps[0]) > abs(steps[1]) > abs(steps[2]) > D("1e-5")
+    # the rule now uses the long-double rows
+    value, u, parts = e23.apply_rule(one)
+    assert parts["arithmetic"] == "longdouble" and parts["omega"] == 12 and parts["rounding"] == e23.rounding_term(12, "longdouble")
+    assert one["values"]["EA_prime"] == f"{value:.9f}" and one["u"]["EA_prime"] == f"{u:.2e}"
+
+    # 14c: the sum with two terms taken out
+    two = ee.load()
+    assert ee.table(two) == (W2 / "ea_prime_ee_23S.txt").read_text()
+    r2 = {(r["omega"], r["quadrature_n"]): r for r in two["rows"]}
+    assert set(r2) == {(4, 8), (6, 8), (8, 8), (10, 8), (6, 10)}                # the rows fixed in advance
+    assert all(r["mu"] == -0.25 and r["arithmetic"] == "longdouble" for r in two["rows"])
+    s2 = [D(r2[(o, 8)]["smooth_second_order"]) for o in (4, 6, 8, 10)]
+    assert all(a > b for a, b in zip(s2, s2[1:]))                                  # Hylleraas: it falls
+    # its last step is much smaller than the last step of the sum with one term at the same bases
+    assert abs(s2[3] - s2[2]) < abs(steps[1]) / 5
+    # in every basis the two-term sum lies below the one-term sum (both lie above the exact value)
+    for o in (4, 6, 8, 10):
+        assert D(r2[(o, 8)]["EA_prime_transformed"]) < D(rows[(o, 8, "longdouble" if o >= 10 else "double")]["EA_prime_transformed"])
+    # the check without a reference value: <(Q - <Q>) g> against <|grad Q|^2>/2, to the order-8 quadrature error
+    assert all(abs(D(r["Q_g"]) - D(r["Q_g_check"])) < D("3e-5") for r in two["rows"] if r["omega"] >= 6)
+    assert all(abs(r["psi_g"]) < 1e-6 for r in two["rows"])
+    value2, u2, parts2 = ee.apply_rule(two)
+    assert all(parts2["checks"].values()) and parts2["omega"] == 10 and parts2["rounding"] <= ee.GUARD
+    assert two["values"]["EA_prime"] == f"{value2:.9f}" and two["u"]["EA_prime"] == f"{u2:.2e}"
+    assert u2 < u                                                                  # and it is the sharper of the two
+    # the project's E'_A row is the two-term value (decided before its rows existed)
+    assert e6.ea_prime_source() == "ea_prime_ee_23S.json"
+    stored = json.loads((W2 / "e6_total_23S.json").read_text())
+    assert stored["EA_prime_source"] == "ea_prime_ee_23S.json" and D(stored["terms"]["E'_A"]["value"]) == D(two["values"]["EA_prime"])

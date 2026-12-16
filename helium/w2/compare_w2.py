@@ -65,7 +65,7 @@ ROWS = [
     ("E^(5), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^0'", "e5_23S.json", "E5_MHz"),
     ("E^(4), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^4$' in the 2^3S block, column '(m/M)^0'", "eq_23S.json", "E4_ion_MHz"),
     ("E_Q", "alpha^6 m", "P06", "row '$E_Q$'", "eq_23S.json", "E_Q"),
-    ("E'_A", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime"),
+    ("E'_A", "alpha^6 m", "P06", "row '$E'_A$'", None, "EA_prime"),      # the file: e6_total_23S.ea_prime_source()
     ("E_B", "alpha^6 m", "P06", "row '$E_B$'", "spin_second_order_23S.json", "E_B"),
     ("E_C", "alpha^6 m", "P06", "row '$E_C$'", "spin_second_order_23S.json", "E_C"),
     ("E_D", "alpha^6 m", "P06", "row '$E_D$'", "ed_23S.json", "E_D"),
@@ -77,7 +77,15 @@ ROWS = [
 ]
 
 
+# run 8: the sum with one term taken out stays in the table as a cross-check once the sum with two
+# terms gives the project's E'_A row (docstring of ea_prime_ee_23S.py); it enters no total
+CROSS_CHECK = ("E'_A, one term", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime")
+
+
 def our_value(filename, key):
+    if filename is None:
+        import e6_total_23S
+        filename = e6_total_23S.ea_prime_source()
     path = HERE / filename
     if not path.exists():
         return None
@@ -91,7 +99,11 @@ def main():
              "All 'ours' values are estimates; u(ours) from basis convergence. U = u(ours) + u(ref).",
              "",
              f"{'term':16s} {'ours':>24s} {'u(ours)':>10s} {'reference':>22s} {'u(ref)':>9s} {'ours-ref':>11s} {'U':>9s}  verdict"]
-    for label, unit, key, loc, filename, our_key in ROWS:
+    import e6_total_23S
+    rows = list(ROWS)
+    if e6_total_23S.ea_prime_source() != CROSS_CHECK[4]:
+        rows.insert([r[0] for r in rows].index("E'_A") + 1, CROSS_CHECK)
+    for label, unit, key, loc, filename, our_key in rows:
         # the K19 record is stored under state 'n^3S'
         rec = find(records, key, loc, state="n^3S" if key == "K19" else "2^3S")
         ref = Decimal(rec["value"])

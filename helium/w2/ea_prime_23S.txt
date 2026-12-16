@@ -22,7 +22,9 @@ log       double     6  118      8  -15.540747683    -17.189979373    -0.0789633
 log       double     6  118     10  -15.540756904    -17.189990793    -0.078963339     16.896402016     16.681776578     -2.52e-5      +1.8e-11  -6.10e-7
 log       double     8  235      8  -15.943637747    -17.189664604    -0.079034914     16.896200058     16.681770425     +1.51e-6      +1.1e-08  -1.20e-5
 log       double    10  411      8  -16.203564112    -17.189725112    -0.079067188     16.896214046     16.681770167     +1.55e-8      +1.1e-08  -1.20e-5
+log       longdo    10  411      8  -16.203564186    -17.189725013    -0.079067088     16.896214046     16.681770167     +1.55e-8      +1.1e-08  -1.20e-5
 log       double    12  658      8  -16.386468249    -17.190129891    -0.079472734     16.896213665     16.681770173     +4.75e-8      +1.1e-08  -1.20e-5
+log       longdo    12  658      8  -16.385830277    -17.189740996    -0.079083838     16.896213665     16.681770173     +4.75e-8      +1.1e-08  -1.20e-5
 
 plain sum only (earlier runs of the same script without --regularized):
 Omega    N  order  plain            <H'_A> - E4
@@ -32,6 +34,7 @@ Omega    N  order  plain            <H'_A> - E4
     6  118      6  -15.540009009    -1.65e-5     
     6  118     10  -15.540756904    -2.52e-5     
 
-Value by the rule (module docstring): E'_A = -17.190130, u = 2.0e-3
-  largest basis Omega = 12 at order 8; step from Omega = 10: -4.05e-4; quadrature step at Omega = 6 (order 8 -> 10): -1.14e-5; rounding term (two summation orders at Omega = 12, double arithmetic): 1.2e-3
-  arithmetic of the rows used (Omega,order): 12,8 double, 10,8 double, 6,10 double, 6,8 double
+Value by the rule (module docstring): E'_A = -17.189741, u = 5.5e-5
+  largest basis Omega = 12 at order 8; step from Omega = 10: -1.59e-5; quadrature step at Omega = 6 (order 8 -> 10): -1.14e-5; rounding term (two summation orders at Omega = 12, longdouble arithmetic): 1.9e-10
+  arithmetic of the rows used (Omega,order): 12,8 longdouble, 10,8 double, 6,10 double, 6,8 double
+  long-double rows listed and ignored (no rounding test, or its change above 1e-6): Omega = 10

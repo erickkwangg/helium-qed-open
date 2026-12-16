@@ -1,0 +1,16 @@
+Helium 2^3S: E'_A = <H'_A G' H'_A> (alpha^6 m), transformed sum with two terms taken out (estimates):
+Q = (Z^2/2)(ln r1 + ln r2) - 1/(4 r12); second-order part of f - g, minus 2 <psi|(Q - <Q>)|f>, plus
+<psi|(Q - <Q>)|g> (NOTES.md 11c and 14c). log_rule; basis functions and their sums in long double.
+
+check: <psi|(Q - <Q>)|g> minus <|grad1 Q|^2 + |grad2 Q|^2>/2 (zero for the exact state).
+
+Omega    N  order  transformed        second-order       <(Q-<Q>)f>         <(Q-<Q>)g>         <H'_A> - E4   <psi|g>    check
+    4   48      8  -17.1839033071     -0.0653011297      16.9106148968      16.7026276161      -1.04e-4      +9.8e-09   -1.20e-5
+    6  118      8  -17.1900754131     -0.0678177152      16.9120569817      16.7018562654      -2.51e-5      +1.1e-08   -1.20e-5
+    6  118     10  -17.1900868331     -0.0678176978      16.9120684114      16.7018676876      -2.52e-5      +1.8e-11   -6.10e-7
+    8  235      8  -17.1897246228     -0.0678497847      16.9118681786      16.7018615190      +1.51e-6      +1.1e-08   -1.20e-5
+   10  411      8  -17.1897675021     -0.0678641228      16.9118823197      16.7018612600      +1.55e-8      +1.1e-08   -1.20e-5
+
+Value by the rule (module docstring): E'_A = -17.1897675, u = 1.1e-4
+  largest basis Omega = 10 at order 8; step from Omega = 8: -4.29e-5; quadrature step at Omega = 6 (order 8 -> 10): -1.14e-5; rounding term (two summation orders at Omega = 10): 8.4e-13
+  checks: H_A_prime holds, psi_g holds, second_order_falls holds

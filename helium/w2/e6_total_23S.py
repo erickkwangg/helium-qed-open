@@ -30,9 +30,22 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import w2_formulas  # noqa: E402
 
-TERMS = [("E_Q", "eq_23S.json", "E_Q"), ("E'_A", "ea_prime_23S.json", "EA_prime"),
-         ("E_B", "spin_second_order_23S.json", "E_B"), ("E_C", "spin_second_order_23S.json", "E_C"),
-         ("E_D", "ed_23S.json", "E_D")]
+def ea_prime_source():
+    """The file with the project's E'_A row: the sum with two terms taken out (ea_prime_ee_23S.json)
+    as soon as its rule gives a value, else the sum with one term (ea_prime_23S.json). Decided in
+    run 8 before any row of the first existed (docstring of ea_prime_ee_23S.py, NOTES.md 14c)."""
+    path = HERE / "ea_prime_ee_23S.json"
+    if path.exists() and "values" in json.loads(path.read_text()):
+        return "ea_prime_ee_23S.json"
+    return "ea_prime_23S.json"
+
+
+def terms():
+    return [("E_Q", "eq_23S.json", "E_Q"), ("E'_A", ea_prime_source(), "EA_prime"),
+            ("E_B", "spin_second_order_23S.json", "E_B"), ("E_C", "spin_second_order_23S.json", "E_C"),
+            ("E_D", "ed_23S.json", "E_D")]
+
+
 RADIATIVE = [("E_R1", "first_order_23S.json", "E_R1"), ("E_R2", "first_order_23S.json", "E_R2")]
 
 
@@ -45,6 +58,7 @@ def totals():
     dirac = -w2_formulas.dirac_1s_coefficient(6).subs(w2_formulas.Z, 2)
     if dirac != 4:
         raise ValueError("the alpha^6 coefficient of the Dirac 1s energy for Z = 2 should be -4")
+    TERMS = terms()
     parts = {label: read(filename, key) for label, filename, key in TERMS + RADIATIVE}
     subtotal = sum(parts[label][0] for label, *_ in TERMS) + Decimal(int(dirac))
     u_subtotal = sum(parts[label][1] for label, *_ in TERMS)
@@ -60,6 +74,7 @@ def main():
                      "from the committed rows (estimates; u added linearly; -E_Dirac(He+) = 4 exactly, E_LG = 0 exactly "
                      "for a triplet state); the total also in MHz; written by e6_total_23S.py",
             "terms": {label: {"value": str(v), "u": str(u)} for label, (v, u) in parts.items()},
+            "EA_prime_source": ea_prime_source(),
             "MHz_per_unit": str(mhz),
             "values": {"E6_subtotal": f"{subtotal:.9f}", "E6_total": f"{total:.9f}", "E6_MHz": f"{total * mhz:.6f}"},
             "u": {"E6_subtotal": f"{u_subtotal:.2e}", "E6_total": f"{u_total:.2e}", "E6_MHz": f"{u_total * mhz:.2e}"}}
