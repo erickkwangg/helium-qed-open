@@ -2251,3 +2251,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EA-5 for E′_A, written and pushed before its points: the wave function fixed at S(14), and a response basis built from more exponent pairs at moderate degree instead of high powers of one pair. Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4n to 4p and 5e.
 - Status: in progress (a task of many runs)
+
+## 2026-12-16 23:47 UTC — R3c Blind check of the W2 lower orders (run 7)
+- Did:
+  - CI first. The latest full run (at 434fac2) failed in two tests of one of the lead's test files. I may not open that file, so I ran it after other test files and printed only pass/fail counts. The cause: another task's test file, `tests/test_h4_ee.py`, set mpmath's working precision to 20 digits and left it there. Fixed: that setting is now local, and `tests/conftest.py` now restores the precision after each test file. Both checks pass here.
+  - Wrote rule EA-5 for the second-order term E′_A and pushed it at 23:23:21 UTC, before any of its points. A script applies it as written, with tests on made-up numbers.
+  - Computed the rule's 19 points in 5 minutes. The trick: one stored input vector serves every smaller basis, so each point is a quick re-solve. Only 94 new functions needed new input (9 minutes).
+  - A second check of E_B, the next term: I split its source into two parts and solved each, with what I would look for pushed first.
+  - Tests: the fast set, 658 passed, 6 skipped (13 minutes), with the CI fix in place. My new and changed test files (`test_r3c_ea_rule5.py`, `test_r3c_ebc_split.py`, `test_h4_ee.py`): 22 passed.
+- Found:
+  - **E′_A now has a value: −17.189 817 4, u = 0.000 22 (in units of mα⁶; an estimate).** All eight guards of the rule pass. It is not compared with anything yet: the comparisons with the lead and the paper come last.
+  - Three quarters of u comes from one direction: adding more functions of the main type. Each step there is smaller by exactly the factor m² (m = basis size), to 0.6 per cent. So the remaining error falls only like 1/m, and the rule's power-law tail covers it.
+  - The steep functions near the nucleus now behave very regularly: each fourfold steeper pair adds a quarter of what the previous one added, five times running.
+  - E_B: the part of its source where the two electrons meet causes 98 per cent of the slow convergence. The part at the nucleus converges fast. This confirms run 6's analysis. The basis must change there before E_B can get a useful value.
+  - No blindness slip: the end of the journal held only my own entries, and the CI diagnosis printed only counts.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule EB-1 for E_B, with a basis or transformation that handles the meeting point of the electrons (NOTES.md 5e, 5f). Then E_C, E_D, ln k₀ and the mα⁵ row, the recoil rows; comparisons last. See `helium/checks/r3c/NOTES.md` sections 4q, 4r and 5f.
+- Status: in progress (a task of many runs)
