@@ -2249,5 +2249,5 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - E_B: its source grows like 1/r₁₂² where the two electrons meet. So the response needs a term that my basis cannot represent, which fits its slow convergence.
   - No blindness slip this time: the end of the journal held only my own entries.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: rule EA-5 for E′_A, written and pushed before its points: the wave function fixed at S(14), and a response basis built from more exponent pairs at moderate degree instead of high powers of one pair. Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4n, 4o and 5e.
+- Next: rule EA-5 for E′_A, written and pushed before its points: the wave function fixed at S(14), and a response basis built from more exponent pairs at moderate degree instead of high powers of one pair. Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4n to 4p and 5e.
 - Status: in progress (a task of many runs)
