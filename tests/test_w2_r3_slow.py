@@ -1,5 +1,6 @@
-"""Slow tests for task R3 (W2), run 5: one row of the E'_A table recomputed from scratch
-(helium/w2/ea_prime.py; a three-dimensional quadrature over about a million points)."""
+"""Slow tests for task R3 (W2). Run 5: one row of the E'_A table recomputed from scratch
+(helium/w2/ea_prime.py; a three-dimensional quadrature over about a million points). Run 6: the
+stored terms of spin_second_order.py derived again, and one row of the E_B and E_C table recomputed."""
 import json
 import pathlib
 import sys
@@ -11,6 +12,7 @@ pytestmark = pytest.mark.slow
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 W2 = ROOT / "helium" / "w2"
 sys.path.insert(0, str(W2))
+sys.path.insert(0, str(ROOT / "helium" / "wavefunctions"))
 
 
 def test_ea_prime_row_recomputed():
@@ -31,3 +33,34 @@ def test_ea_prime_row_recomputed():
     total = float(new["smooth_second_order"]) - 2 * float(new["Q_f"]) + float(new["Q_g"])
     assert total == pytest.approx(float(new["EA_prime_transformed"]), abs=1e-9)
     assert abs(new["norm_ratio"] - 1) < 1e-5 and abs(new["psi_g"]) < 1e-4
+
+
+def test_spin_second_order_terms_derived_again():
+    """spin_second_order_terms.json holds what derive_scalar_terms gives (about two minutes of SymPy)."""
+    import sympy as sp
+
+    import spin_second_order as sso
+
+    for name in ("B", "C"):
+        fresh, stored = sso.derive_scalar_terms(name), sso.scalar_terms(name)
+        for key in ("F", "u", "g0"):
+            a = {t[1:]: t[0] for t in fresh[key]}
+            b = {t[1:]: t[0] for t in stored[key]}
+            assert set(a) == set(b), (name, key)
+            assert all(sp.expand(a[k] - b[k]) == 0 for k in a), (name, key)
+
+
+def test_spin_second_order_row_recomputed():
+    """Omega_S = 6, Omega_P = 4, order 6, log_rule: the committed rows of E_B and E_C are reproduced."""
+    import spin_second_order as sso
+    import spin_second_order_23S as tab
+    from states import solve_state
+
+    state = solve_state("2^3S", 6)
+    new = sso.second_order(state, 4, n=6, rule="log", log=lambda *a: None)
+    data = tab.load()
+    for name in ("B", "C"):
+        row = [r for r in data["rows"][name] if tab._key(r) == (6, 4, 6, "log")][0]
+        assert new[name]["N_P"] == row["N_P"]
+        for key in ("plain", "transformed", "smooth_second_order", "X_f", "X_g"):
+            assert float(new[name][key]) == pytest.approx(float(row[key]), abs=2e-10), (name, key)

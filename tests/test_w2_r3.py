@@ -637,7 +637,8 @@ def test_run5_ea_prime_table():
     # 11b: the plain sum falls with Omega, slowly, and lies far above the transformed one
     plain = [D(rows[("log", o, 8)]["EA_prime_plain"]) for o in (4, 6, 8)]
     assert plain[0] > plain[1] > plain[2] > D("-16") and plain[1] - plain[2] > D("0.3")
-    assert all(D(r["EA_prime_plain"]) > D(r["EA_prime_transformed"]) + D("0.9") for r in data["rows"])   # 0.99 at Omega = 10
+    # 0.99 at Omega = 10; 0.80 at Omega = 12, the row added in run 6 (NOTES.md 12a)
+    assert all(D(r["EA_prime_plain"]) > D(r["EA_prime_transformed"]) + D("0.8") for r in data["rows"])
     # 11c: the transformed sum of the same bases agrees to a few 1e-4 from Omega = 6 on; its
     # second-order part is small; the three pieces add up
     t = {o: D(rows[("log", o, 8)]["EA_prime_transformed"]) for o in (4, 6, 8)}
