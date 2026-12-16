@@ -590,7 +590,7 @@ all started at 21:24:21 UTC, after the rule was pushed, except B, started at 21:
 | C = (10; 10; D4; 5; ladder4) | 542 | -17.189 635 919 | 4e-11 | -2.164 477 56 | 1863 |
 | E12 = (12; 8; D4; 3; ladder4) | 629 | -17.189 655 961 | 4.3e-8 | -2.164 477 86 | 2037 |
 | E14 = (14; 8; D4; 3; ladder4) | 854 | -17.189 676 261 | **1.3e-3** | -2.164 477 94 | 2528 |
-| B = (10; 8; D4; 3; ladder5) | 460 | B_VALUE | B_NOISE | B_FIRST | B_SECONDS |
+| B = (10; 8; D4; 3; ladder5) | 460 | -17.189 625 910 | 4e-11 | -2.164 477 56 | 2262 |
 
 **Outcome: no value. Guard G1 fails at E14.** Its two noise probes (relative 1e-17 on every b_i) move it by
 -1.3e-3 and -1.9e-4; at S(12) the same probe moved E12 by only 4e-8. The single-pair psi basis at m = 14
@@ -605,7 +605,7 @@ The rest, read after the outcome was clear:
 - psi: s1 = E12 - A = -3.0e-5. E14 would give s2 = -2.0e-5 and r_psi = 0.68, but E14 is not usable.
 - Additivity: X = +8.9e-6 (G7 passes). The steep-and-deep part, -4.027e-3 at S(10), is 0.2 per cent smaller
   at S(12): it depends on psi near the nucleus, where a single-pair psi converges slowly.
-- Quadrature: dq = B - A = B_DQ (G6 B_G6).
+- Quadrature: dq = B - A = +1.8e-12 (G6 passes): the finer rule, graded to 2^-28, changes nothing that matters.
 - G2 passes for every point (|<psi|h> - E^(4)| <= 5e-8).
 
 What the next rule (EA-4) must handle: the psi direction beyond S(12) needs a better-conditioned solve. Routes:
@@ -701,6 +701,20 @@ Pushed before its four points were started. psi = S(10), rule ladder3; the P-eve
 pair (10240) (N = 233, 303), so with 5c the degree series n = 6, 7, 8 at one depth, for E_B and E_C. Read: each
 step falls (nested bases); the noise probe as in 5c; the ratio of the two degree steps (no threshold). A
 diagnostic only: no value, no comparison. The next run's rule EB-1 will say that it knows these points.
+
+Reading of 5d (`out/e[bc]_single_10_P_[78]_deep10240_ladder3.json`; estimates, not values):
+
+| Term | n = 6 (N = 172) | n = 7 (N = 233) | n = 8 (N = 303) | steps | ratio | largest relative noise shift |
+|---|---|---|---|---|---|---|
+| E_B | -0.016 472 030 5 | -0.016 788 313 6 | -0.017 032 124 3 | -3.16e-4, -2.44e-4 | 0.77 | 6.4e-10 |
+| E_C | -0.001 106 113 5 | -0.001 106 651 5 | -0.001 106 982 3 | -5.4e-7, -3.3e-7 | 0.62 | 1.2e-9 |
+
+Both series fall, as they must. **E_B converges slowly in degree** (ratio 0.77, steps of 3e-4 and 2e-4, 1 to 2 per cent of
+the value): far more than its depth step. A likely cause, to be checked: G_B holds (psi_1/r1 - psi_2/r2)/r³, which
+for the triplet psi goes like 1/r² as r = r12 -> 0, and powers of r12 follow the response there only slowly.
+E_C, whose G_C has the + sign, converges faster. The noise probe passes for E_B and, narrowly, fails for E_C at
+n = 8 (1.2e-9 against the 1e-9 of 5c): for larger n, b needs long double. For rule EB-1 (next run): a longer degree
+series (n to 10 or 12, b in long double), and a test of the r12 behaviour of the response.
 
 ## 6. Other items of R3c's "Do"
 

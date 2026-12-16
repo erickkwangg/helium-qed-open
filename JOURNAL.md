@@ -2215,3 +2215,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EA-3 for E′_A on separate bases, written and pushed before its points (`helium/checks/r3c/NOTES.md` section 4j). Then E_B and E_C, then the rest of the list in the task entry.
 - Status: in progress (a task of many runs)
+
+## 2026-12-16 22:20 UTC — R3c Blind check of the W2 lower orders (run 5)
+- Did:
+  - CI first. The run my instructions named (at dc9a815) failed in two tests of one of the lead's test files. They pass here when that file runs alone, and the newer full run (at 4abc19f) passed. I did not look further: as the blind checker I may not open that file.
+  - Wrote rule EA-3 for the second-order term E′_A and pushed it at 21:24:09 UTC, before its points started (21:24:21). It fixes the bases, the guards, and how the value and its uncertainty u are formed. A script applies it as written, with tests on made-up numbers.
+  - Computed the rule's five points (up to 854 functions; 25 to 42 minutes each). This machine has only 2 physical cores, so I stopped one extra check point for time.
+  - Prepared the next two terms, E_B and E_C: the same kind of basis for their states, with tests. Then a small trial of eight short points, with what I would look for pushed first. No values yet.
+  - Tests: the fast set, 637 passed, 6 skipped (19 minutes). My new and changed test files passed again after the last edit.
+- Found:
+  - **Rule EA-3 gives no value.** On the largest wave-function basis (680 functions), a change of 1 part in 10¹⁷ in the input moves E′_A by 0.0013. Even 80-bit arithmetic is not enough there, and the rule stops at that. I did not change the rule.
+  - Everything else behaves well. Each fourfold step toward steeper functions lowers E′_A four times less than the step before, for the third time in a row; the last step (to exponent 655,360) is −0.00005. More polynomial terms move it by −0.00001. A better wave function moves it by −0.00003. A finer integration grid changes nothing (2 × 10⁻¹²).
+  - E_B and E_C look easier in one way: a very steep function moves them by only 1 to 8 parts in 10⁵. But E_B converges slowly as polynomial terms are added: each step is 1 to 2 per cent of its value and shrinks by only about a quarter. Its source has a strong term where the two electrons meet; that is the likely cause.
+  - **Blindness slip.** To test the lead's failing file without opening it, I ran it in a mode that prints only pass or fail. It still printed the test names, and one says that the lead's E_v and E_vi cancel to about 2 per cent. My later check of those two terms is not blind on that point. NOTES.md section 0 records it.
+  - This time the end of the journal held only my own entries, so reading it showed no lead number.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule EA-4, which must make the wave-function direction numerically stable (for example by dropping near-duplicate directions of the basis). Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4l and 5b.
+- Status: in progress (a task of many runs)

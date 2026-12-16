@@ -1,0 +1,85 @@
+{
+ "rule": "EA-3 (NOTES.md 4k; pushed 48c100e, 21:24:09 UTC)",
+ "points": {
+  "A": {
+   "file": "out/easep_single_10_R8_deep10240_40960_163840_655360_ladder4.json",
+   "E'_A": -17.18962590989682,
+   "noise shift": 3.9758418779456406e-11,
+   "<psi|h>": -2.164477557641896
+  },
+  "B": {
+   "file": "out/easep_single_10_R8_deep10240_40960_163840_655360_ladder5.json",
+   "E'_A": -17.18962590989506,
+   "noise shift": 3.9754866065777605e-11,
+   "<psi|h>": -2.164477557641969
+  },
+  "C": {
+   "file": "out/easep_single_10_R10_deep10240_40960_163840_655360_dc5_ladder4.json",
+   "E'_A": -17.189635919138926,
+   "noise shift": 3.673861215247598e-11,
+   "<psi|h>": -2.164477557641896
+  },
+  "E12": {
+   "file": "out/easep_single_12_R8_deep10240_40960_163840_655360_ladder4.json",
+   "E'_A": -17.189655960697223,
+   "noise shift": 4.278255971712497e-08,
+   "<psi|h>": -2.164477860235267
+  },
+  "E14": {
+   "file": "out/easep_single_14_R8_deep10240_40960_163840_655360_ladder4.json",
+   "E'_A": -17.189676261348527,
+   "noise shift": 0.0013184467977360725,
+   "<psi|h>": -2.164477937480736
+  },
+  "D3_l4": {
+   "file": "out/easep_single_10_R8_deep10240_40960_163840_ladder4.json",
+   "E'_A": -17.189576438844377,
+   "noise shift": 3.97335497837048e-11,
+   "<psi|h>": -2.1644775576418955
+  },
+  "D3_l3": {
+   "file": "out/easep_single_10_R8_deep10240_40960_163840_ladder3.json",
+   "E'_A": -17.18957643884955,
+   "noise shift": 3.980460405728081e-11,
+   "<psi|h>": -2.1644775576419204
+  },
+  "D2_l3": {
+   "file": "out/easep_single_10_R8_deep10240_40960_ladder3.json",
+   "E'_A": -17.189381363457773,
+   "noise shift": 9.821476965043985e-11,
+   "<psi|h>": -2.1644775576419204
+  },
+  "S10_0": {
+   "file": "out/easep_single_10_R8_ladder2.json",
+   "E'_A": -17.185599161426556,
+   "noise shift": 4.0380143673246494e-11,
+   "<psi|h>": -2.164477557641904
+  },
+  "S12_0": {
+   "file": "out/easep_single_12_R8_ladder2.json",
+   "E'_A": -17.185638159077435,
+   "noise shift": 1.501804902659387e-08,
+   "<psi|h>": -2.1644778602352996
+  }
+ },
+ "missing": [],
+ "d3": -0.00019507539177610056,
+ "d4": -4.947105244212935e-05,
+ "r_d": 0.25359965699266757,
+ "dg": -1.0009242107145155e-05,
+ "s1": -3.0050800404524125e-05,
+ "s2": -2.030065130398384e-05,
+ "r_psi": 0.6755444457621699,
+ "dq": 1.758593271006248e-12,
+ "X": 8.94685047470034e-06,
+ "guards": {
+  "G1 rounding": false,
+  "G2 first order": true,
+  "G3 monotone": true,
+  "G4 depth ratio": true,
+  "G5 psi ratio": true,
+  "G6 quadrature": true,
+  "G7 additivity": true
+ },
+ "outcome": "no value: G1 rounding failed"
+}
