@@ -19,6 +19,24 @@ SLOW_SECONDS = 20.0
 TIMES = json.loads(TIMES_FILE.read_text()) if TIMES_FILE.is_file() else {}
 
 
+@pytest.fixture(autouse=True, scope="module")
+def _keep_global_precision():
+    """Restore mpmath's and python-flint's working precision after each test file. CI runs many files in one
+    process; a test that set mpmath.mp.dps = 20 and left it there made two tests of a later file fail
+    (JOURNAL.md, R3c run 7). Settings inside one file are kept as they were."""
+    import mpmath
+    mp_prec = mpmath.mp.prec
+    try:
+        import flint
+        flint_prec = flint.ctx.prec
+    except ImportError:
+        flint = None
+    yield
+    mpmath.mp.prec = mp_prec
+    if flint is not None:
+        flint.ctx.prec = flint_prec
+
+
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: takes long; skipped in agent runs, run in CI")
 

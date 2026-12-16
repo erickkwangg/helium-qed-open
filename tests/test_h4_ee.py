@@ -71,10 +71,10 @@ def test_f_d_matches_middle_e1_and_quadrature():
         assert sp.simplify(h.f_d(a, b, dim) - me.f_d(a, b, dim)) == 0, (a, b)
     assert h.f_d(2, 2, 3) == sp.Rational(1, 8)
     # int d^3s/(2pi)^3 s^-2 |s - p|^-3/2, |p| = 1: angular integral done exactly
-    mp.mp.dps = 20
-    num = mp.quad(lambda x: 2 / x * (mp.sqrt(x + 1) - mp.sqrt(abs(x - 1))), [0, 1, mp.inf]) / (4 * mp.pi**2)
-    exact = mp.mpf(sp.N(h.f_d(2, sp.Rational(3, 2), 3), 25))
-    assert abs(num - exact) < mp.mpf("1e-12")  # algebraic tail x^-3/2 limits the quadrature
+    with mp.workdps(20):  # local, so that later test files keep mpmath's default precision
+        num = mp.quad(lambda x: 2 / x * (mp.sqrt(x + 1) - mp.sqrt(abs(x - 1))), [0, 1, mp.inf]) / (4 * mp.pi**2)
+        exact = mp.mpf(sp.N(h.f_d(2, sp.Rational(3, 2), 3), 25))
+        assert abs(num - exact) < mp.mpf("1e-12")  # algebraic tail x^-3/2 limits the quadrature
 
 
 def test_kept_piece_reproduces_pyp20_only_with_loop_normalization():
