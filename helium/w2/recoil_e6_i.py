@@ -1,0 +1,353 @@
+"""Task R3 (W2), run 19: E_i of the alpha^6 m^2/M recoil correction of helium (PYP16 =
+arXiv:1610.04060v1, eq. label `Ei`): the operators and the split, derived and checked in code.
+**No helium number is computed here**; this module is the base of the computation.
+
+What E_i is. PYP16 regularizes the spin-independent Breit operator H_A^M of the atom with a
+moving nucleus (its eq. label `48`) as H_R^M = H_A^M - {H_M - E_M, Q_M} (label `59`), with
+H_M = H + x P^2/2, x = m/M, P = p1 + p2, and Q_M = Q + x dQ,
+    Q = -(1/4)(Z/r1 + Z/r2 - 2/r),   dQ = +(3/4)(Z/r1 + Z/r2).
+E_i is the first-order change in x of the second-order sum F(x) = <H_R^M G'_M H_R^M>_M (the part
+a = R of its eq. label `66`). The paper prints it as three terms (label `Ei`) with two differential
+expressions: D_R (label `61`, P06's H'_A with the energy E of the atom at rest) and D_d (label `62`).
+
+What this module establishes, each by a check that is code:
+
+(1) `matrix_model`: the operator algebra, on random finite matrices that obey the only relations
+    the derivation uses ([T, P^2] = 0; V, Q, dQ commute; the eigenvalue equations). With
+        D_R chi   = [-(E - V)^2/2 + [T, V]/2 + B - [T, Q]] chi      (B: the rest of H_A),
+        D_d phi   = [(E - V)(P^2/2 - dE) - [P^2/2, V]/2 - [P^2/2, Q] - [T, dQ] + dH_A] phi,
+    it confirms d/dx (H_R^M phi_M) = D_R dphi + D_d phi with dphi = G' (P^2/2) phi, and
+        dF/dx = <a|G'(P^2/2 - dE)G'|a> + 2 <a|G'(D_R - <H_R>)|dphi> + 2 <D_d phi|G'|a>,  a = D_R phi,
+    which is the printed `Ei` with H_R **read as the expression D_R** where it acts on G' P^2/2 phi.
+    Read as the operator H_A - {H - E, Q} there, the three terms do not add up to dF/dx (also
+    checked). The total dF/dx does not depend on that reading; only the split does.
+(2) `commutator_forms`: the commutators as differential operators (SymPy, Cartesian, generic
+    function): [T, V]/2 - [T, Q] = -(Z/4)(r1.grad1/r1^3 + r2.grad2/r2^3), the nuclear term of `61`;
+    -[P^2/2, V]/2 - [P^2/2, Q] - [T, dQ] = +(3Z/4)(r1.grad2/r1^3 + r2.grad1/r2^3), the middle terms
+    of `62`, sign and factor as printed; and the delta functions at the nuclei cancel
+    (`delta_coefficients`), which is what fixes dQ = (3/4)(Z/r1 + Z/r2).
+(3) The split used for helium. With P^2/2 = T + p1.p2 (run 15):
+        E_i = -E'_A + dN/dkappa + 2 <Y phi|G'|D_R phi>,
+        Y phi = D_d phi - [E^2/2 - V^2/2 - (Z/2) sum_a r_a.grad_a/r_a^3 - 2 p1 V(r) p2 + (3/4) lap1 lap2] phi,
+    where E'_A = <D_R phi|G'|D_R phi> is run 11's value, N(kappa) is the same sum for the state of
+    H + kappa p1.p2 with the expression D_R kept (E of the atom at rest), and the bracket is
+    sum_k (k - 1) D_k over the parts of D_R with k inverse lengths (`stretch_generator`): under
+    H + t T every length is multiplied by 1 + t, so dN/dt = sum_kl (1 - k - l) <D_k phi|G'|D_l phi>.
+    The bracket has no S-wave 1/r_a^2 term at a nucleus, and neither has D_d phi.
+(4) `hydrogen_1s`: everything in closed form for a hydrogen-like 1s state, where the whole
+    perturbation is a stretch. dN/dx is taken by brute force (the state and the resolvent of
+    (1 + x) T - Z/r, differentiated), and it equals the stretching law of (3). Results:
+        E'_A(1s) = <D_R G' D_R>,   E_i(1s) = dN/dx + 2 <D_d G' D_R>,   2 <Y G' D_R> = -Z^6/4,
+    so E_i(1s) = -E'_A(1s) - Z^6/4. These are known answers for the helium code to come.
+
+    python helium/w2/recoil_e6_i.py          # prints the checks and the hydrogen-like numbers
+
+No published number of E_i is used here. The matrix model is double precision (an identity
+check, tolerance in the docstring of `matrix_model`); the rest is exact (SymPy).
+"""
+
+import json
+import pathlib
+
+import numpy as np
+import sympy as sp
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT_TXT = HERE / "recoil_e6_i_checks.txt"
+
+
+# ------------------------------------------------------------------------------------------------
+# (1) the operator algebra on random matrices
+
+def matrix_model(n=7, seed=20261216, level=1, step=2e-4):
+    """Random symmetric matrices with [T, P2] = 0 and V, Q, dQ commuting; B and dHA arbitrary
+    symmetric. Returns the largest relative differences:
+      'a0'       D_R phi against (H_A - {H - E, Q}) phi,
+      'da'       D_R dphi + D_d phi against the derivative of H_R^M phi_M (central differences, two
+                 steps, Richardson; error about 1e-10 here),
+      'dF'       the three terms of `Ei` (expression reading) against dF/dx by differences,
+      'dF_operator_reading'  the same with the operator H_A - {H - E, Q} in the second term
+                 (not small: that reading does not belong to the printed D_d)."""
+    rng = np.random.default_rng(seed)
+
+    def sym():
+        a = rng.standard_normal((n, n))
+        return (a + a.T) / 2
+
+    A = sym()
+    T = A @ A
+    P2 = 0.3 * A + 0.2 * A @ A                                   # commutes with T
+    O, _ = np.linalg.qr(rng.standard_normal((n, n)))
+    V, Q, dQ = (O @ np.diag(rng.standard_normal(n)) @ O.T for _ in range(3))
+    B, dHA = sym(), sym()
+    eye = np.eye(n)
+
+    def at(x, ref=None):
+        HM = T + V + x * P2
+        w, U = np.linalg.eigh(HM)
+        phi, E = U[:, level], w[level]
+        if ref is not None and phi @ ref < 0:
+            phi = -phi
+        G = sum(np.outer(U[:, k], U[:, k]) / (E - w[k]) for k in range(n) if k != level)
+        R = HM - E * eye
+        QM = Q + x * dQ
+        HR = -0.5 * T @ T + B + x * dHA - (R @ QM + QM @ R)
+        a = HR @ phi
+        return {"E": E, "phi": phi, "G": G, "a": a, "F": a @ G @ a, "HR": HR}
+
+    z = at(0.0)
+    E, phi, G = z["E"], z["phi"], z["G"]
+
+    def derivative(key):
+        def central(h):
+            return (at(h, phi)[key] - at(-h, phi)[key]) / (2 * h)
+        return (4 * central(step) - central(2 * step)) / 3
+
+    K = E * eye - V
+    DR = -0.5 * K @ K + 0.5 * (T @ V - V @ T) + B - (T @ Q - Q @ T)
+    a0 = DR @ phi
+    dE = phi @ P2 @ phi
+    rho = (P2 - dE * eye) @ phi
+    dphi = G @ rho
+    Dd = K @ rho - 0.5 * (P2 @ V - V @ P2) @ phi - (P2 @ Q - Q @ P2) @ phi - (T @ dQ - dQ @ T) @ phi + dHA @ phi
+    mean = phi @ a0
+    term1 = a0 @ G @ (P2 - dE * eye) @ G @ a0
+    term2 = 2 * a0 @ G @ (DR - mean * eye) @ dphi
+    term2_op = 2 * a0 @ G @ (z["HR"] - mean * eye) @ dphi
+    term3 = 2 * Dd @ G @ a0
+    dF = derivative("F")
+    da = derivative("a")
+    scale = np.abs(da).max()
+    return {"a0": float(np.abs(a0 - z["a"]).max() / np.abs(a0).max()),
+            "da": float(np.abs(DR @ dphi + Dd - da).max() / scale),
+            "dF": float(abs(term1 + term2 + term3 - dF) / abs(dF)),
+            "dF_operator_reading": float(abs(term1 + term2_op + term3 - dF) / abs(dF)),
+            "dphi": float(np.abs(dphi - derivative("phi")).max() / np.abs(dphi).max())}
+
+
+# ------------------------------------------------------------------------------------------------
+# (2) the commutators as differential operators
+
+_X1 = sp.symbols("x1 y1 z1", real=True)
+_X2 = sp.symbols("x2 y2 z2", real=True)
+_Z = sp.Symbol("Z", positive=True)
+
+
+def _radii():
+    r1 = sp.sqrt(sum(c**2 for c in _X1))
+    r2 = sp.sqrt(sum(c**2 for c in _X2))
+    r = sp.sqrt(sum((a - b) ** 2 for a, b in zip(_X1, _X2)))
+    return r1, r2, r
+
+
+def _kinetic(f):
+    return -sum(sp.diff(f, c, 2) for c in _X1 + _X2) / 2
+
+
+def _nuclear(f):
+    """(P^2/2) f = -(grad1 + grad2)^2 f / 2."""
+    return -sum(sp.diff(f, a, 2) + 2 * sp.diff(f, a, b) + sp.diff(f, b, 2) for a, b in zip(_X1, _X2)) / 2
+
+
+def _commutator(op, g, f):
+    return op(g * f) - g * op(f)
+
+
+def _coefficients(expr):
+    """The non-zero coefficients of an expression that is linear in a generic f and its derivatives:
+    {derivative: simplified coefficient}; empty if the expression vanishes identically."""
+    expr = sp.expand(expr)
+    atoms = sorted(expr.atoms(sp.Derivative), key=str) + sorted(expr.atoms(sp.core.function.AppliedUndef), key=str)
+    dummies = {atom: sp.Dummy() for atom in atoms}
+    flat = expr.xreplace(dummies)
+    out = {}
+    for atom, d in dummies.items():
+        c = sp.simplify(flat.coeff(d))
+        if c != 0:
+            out[atom] = c
+    rest = sp.simplify(flat.xreplace({d: 0 for d in dummies.values()}))
+    if rest != 0:
+        out["rest"] = rest
+    return out
+
+
+def commutator_forms():
+    """The two differences that must vanish away from the singular points, for a generic function
+    f(r1 vector, r2 vector), as dicts of their non-zero coefficients (empty = the identity holds):
+    (label `61`) [T, V]/2 - [T, Q] + (Z/4) sum_a r_a.grad_a/r_a^3 and
+    (label `62`) -[P^2/2, V]/2 - [P^2/2, Q] - [T, dQ] - (3Z/4)(r1.grad2/r1^3 + r2.grad1/r2^3)."""
+    f = sp.Function("f")(*_X1, *_X2)
+    r1, r2, r = _radii()
+    V = -_Z / r1 - _Z / r2 + 1 / r
+    Q = -(_Z / r1 + _Z / r2 - 2 / r) / 4
+    dQ = sp.Rational(3, 4) * (_Z / r1 + _Z / r2)
+    own1 = sum(c * sp.diff(f, c) for c in _X1) / r1**3
+    own2 = sum(c * sp.diff(f, c) for c in _X2) / r2**3
+    cross1 = sum(a * sp.diff(f, b) for a, b in zip(_X1, _X2)) / r1**3
+    cross2 = sum(b * sp.diff(f, a) for a, b in zip(_X1, _X2)) / r2**3
+    d61 = _commutator(_kinetic, V, f) / 2 - _commutator(_kinetic, Q, f) + _Z * (own1 + own2) / 4
+    d62 = (-_commutator(_nuclear, V, f) / 2 - _commutator(_nuclear, Q, f) - _commutator(_kinetic, dQ, f)
+           - sp.Rational(3, 4) * _Z * (cross1 + cross2))
+    return _coefficients(d61), _coefficients(d62)
+
+
+def delta_coefficients():
+    """Coefficients of pi delta^3(r_1) (the same at nucleus 2) in the three commutators of D_d and
+    their sum. [-(1/2) lap1, c/r1] holds -(c/2) lap1(1/r1) = 2 pi c delta^3(r1); the factor comes from
+    the flux of grad(1/r) through a sphere, computed here. The sum must vanish: there is no delta
+    function in label `62`, and dQ = (3/4)(Z/r1 + Z/r2) is what makes it so."""
+    rr = sp.Symbol("r", positive=True)
+    flux = sp.diff(1 / rr, rr) * 4 * sp.pi * rr**2                 # the integral of lap(1/r) over a ball: -4 pi
+    per_c = -sp.Rational(1, 2) * flux / sp.pi                      # [-(1/2) lap, c/r] -> per_c * c * pi delta
+    parts = {"-[P^2/2, V]/2": -sp.Rational(1, 2) * per_c * (-_Z),
+             "-[P^2/2, Q]": -per_c * (-_Z / 4),
+             "-[T, dQ]": -per_c * (sp.Rational(3, 4) * _Z)}
+    parts["sum"] = sp.simplify(sum(parts.values()))
+    return parts
+
+
+# ------------------------------------------------------------------------------------------------
+# (3) the stretching law
+
+def stretch_generator():
+    """The parts of D_R by their number k of inverse lengths (E is a fixed number here), and the
+    coefficient k - 1 with which each enters the bracket of Y. Symbols stand for the operators:
+    lap1lap2 = lap1 lap2, oo = p1^i V^ij(r) p2^j, rad = sum_a r_a.grad_a/r_a^3."""
+    E, V, rad, oo, l12 = sp.symbols("E V rad oo lap1lap2")
+    parts = {0: -E**2 / 2, 1: E * V, 2: -V**2 / 2, 3: -_Z * rad / 4 - oo, 4: l12 / 4}
+    D_R = sp.expand(sum(parts.values()))
+    assert sp.expand(D_R - (-(E - V) ** 2 / 2 - _Z * rad / 4 + l12 / 4 - oo)) == 0
+    bracket = sp.expand(sum((k - 1) * part for k, part in parts.items()))
+    return parts, D_R, bracket
+
+
+# ------------------------------------------------------------------------------------------------
+# (4) a hydrogen-like 1s state in closed form
+
+def hydrogen_1s():
+    """Closed forms (SymPy) for the 1s state of (1 + x) p^2/2 - Z/r; see (4) of the module docstring.
+    The state is exp(-zeta r) with zeta = Z/(1 + x); zeta is the variable, and d/dx at x = 0 is
+    -Z d/dzeta at zeta = Z. Returns a dict of exact expressions in Z; `checks` holds differences
+    that must be zero."""
+    r, Z, zeta = sp.symbols("r Z zeta", positive=True)
+    one_plus_x = Z / zeta
+    phi = sp.exp(-zeta * r)
+    E0 = -Z**2 / 2                                      # the energy of the atom at rest, kept in D_R
+    V = -Z / r
+    norm = sp.integrate(phi**2 * r**2, (r, 0, sp.oo), conds="none")
+
+    def avg(g):
+        total = sum(sp.integrate(term * phi**2 * r**2, (r, 0, sp.oo), conds="none") for term in sp.Add.make_args(sp.expand(g)))
+        return sp.simplify(total / norm)
+
+    def at_rest(e):
+        return sp.simplify(e.subs(zeta, Z))
+
+    def d_dx(e):
+        return sp.simplify((-Z * sp.diff(e, zeta)).subs(zeta, Z))
+
+    # D_R phi_x / phi_x = -(E0 - V)^2/2 - (Z/4) (r . grad phi_x)/(r^3 phi_x)
+    dr = sp.expand(-(E0 - V) ** 2 / 2 - (Z / 4) * sp.simplify(sp.diff(phi, r) / phi) / r**2)
+    c2, c1, c0 = dr.coeff(r, -2), dr.coeff(r, -1), dr.coeff(r, 0)
+    assert sp.simplify(dr - (c2 / r**2 + c1 / r + c0)) == 0
+    # (E_x - H_x)(g phi_x) = ((1 + x)/2)(g'' + 2 g'/r - 2 zeta g') phi_x for the eigenfunction phi_x
+    g1 = (r - avg(r)) / one_plus_x
+    g2 = 2 * (sp.log(r) + zeta * r) / one_plus_x
+    g2 = g2 - avg(g2)
+
+    def resolvent_source(g):
+        return sp.simplify(one_plus_x / 2 * (sp.diff(g, r, 2) + 2 * sp.diff(g, r) / r - 2 * zeta * sp.diff(g, r)))
+
+    kin_x = sp.simplify(-(sp.diff(phi, r, 2) + 2 * sp.diff(phi, r) / r) / (2 * phi))        # p^2/2 phi_x / phi_x
+    checks = {"eigenfunction": sp.simplify(one_plus_x * kin_x + V + Z * zeta / 2),          # E_x = -Z zeta/2
+              "source of g1": sp.simplify(resolvent_source(g1) - (1 / r - avg(1 / r))),
+              "source of g2": sp.simplify(resolvent_source(g2) - (1 / r**2 - avg(1 / r**2))),
+              "g1 orthogonal": avg(g1), "g2 orthogonal": avg(g2)}
+    chi = c2 * g2 + c1 * g1                              # G'_x D_R phi_x / phi_x
+    N = avg(dr * chi)                                    # N(x) = <D_R phi_x|G'_x|D_R phi_x>
+    ea = at_rest(N)
+    dN = d_dx(N)
+
+    # at x = 0: D_d phi = (E - V)(p^2/2 - <p^2/2>) phi - Z p^i V^ij(r) p^j phi, Cartesian for the last term
+    X = sp.symbols("x1 y1 z1", real=True)
+    rc = sp.sqrt(sum(c**2 for c in X))
+    phc = sp.exp(-Z * rc)
+    grad = [sp.diff(phc, c) for c in X]
+    vij = [[((1 if i == j else 0) + X[i] * X[j] / rc**2) / (2 * rc) for j in range(3)] for i in range(3)]
+    pvp = sum(sp.diff(sum(vij[i][j] * grad[j] for j in range(3)), X[i]) for i in range(3)) / phc
+    pvp = sp.simplify(sp.simplify(pvp).subs({X[1]: 0, X[2]: 0, X[0]: r}))    # radial: any direction; = -p V p phi/phi
+    spot = {X[0]: sp.Rational(3, 7), X[1]: sp.Rational(-2, 5), X[2]: sp.Rational(1, 3), Z: sp.Rational(3, 2)}
+    full = sum(sp.diff(sum(vij[i][j] * grad[j] for j in range(3)), X[i]) for i in range(3)) / phc
+    checks["p V p is radial"] = sp.simplify(full.subs(spot) - pvp.subs({r: rc}).subs(spot))
+    kin = at_rest(kin_x)
+    checks["Schroedinger"] = sp.simplify(kin - (E0 - V))
+    dE = at_rest(avg(kin_x))
+    dd = sp.expand((E0 - V) * (kin - dE) + Z * pvp)
+    chi0, dr0 = at_rest(chi), at_rest(dr)
+
+    def avg0(g):
+        return at_rest(avg(g))
+
+    x3 = sp.simplify(2 * avg0(dd * chi0))
+    e_i = sp.simplify(dN + x3)
+    # the split of (3): one electron, so the bracket is E^2/2 - V^2/2 - (Z/2) r.grad/r^3 (phi'/phi = -Z at rest)
+    bracket = sp.expand(E0**2 / 2 - V**2 / 2 - (Z / 2) * (-Z) / r**2)
+    stretch = sp.simplify(-ea - 2 * avg0(bracket * chi0))
+    xy = sp.simplify(2 * avg0((dd - bracket) * chi0))
+    checks["stretching law"] = sp.simplify(dN - stretch)
+    checks["split"] = sp.simplify(e_i - (-ea + xy))
+    checks["<D_d> = 0"] = avg0(dd)
+    return {"D_R": sp.factor(dr0), "D_d": sp.factor(dd), "Y": sp.factor(sp.expand(dd - bracket)),
+            "E_A_prime": ea, "dN_dx": dN, "X3": x3, "X_Y": xy, "E_i": e_i, "checks": checks, "Z": Z,
+            "dE": dE}
+
+
+def two_body_formula_1s(order=6):
+    """The coefficient of m/M in the (Z alpha)^order energy of a hydrogen-like 1s state from the
+    two-body formula E = [f - 1] m_r - [f - 1]^2 m_r^2/(2 (m + M)) (the l = 0 case; CODATA 2010,
+    arXiv:1203.5425v1, eq. label `eq:relred`, as transcribed in recoil_e6_vi.py, run 16; not
+    checked blind), with f = sqrt(1 - (Z alpha)^2) for 1s. In units of m (Z alpha)^order m/M.
+    At order 4 it is 0 (run 16); at order 6 it is 0 as well: beyond that formula hydrogen has only
+    the pure-recoil term (4 ln 2 - 7/2) (Z alpha)^6 m^2/M, which PYP16 keeps in H_8 (part E_vii).
+    So E_i + E_v + E_vi is expected to vanish on a 1s ion; with E_i(1s) = 0 (`hydrogen_1s`) that
+    says E_v + E_vi = 0 there. That last statement is not tested in this run."""
+    a, x = sp.symbols("a x", positive=True)                # a = Z alpha, x = m/M
+    f1 = sp.sqrt(1 - a**2) - 1
+    energy = f1 / (1 + x) - x / (2 * (1 + x) ** 3) * f1**2
+    series = sp.series(energy, a, 0, order + 1).removeO()
+    return sp.simplify(sp.diff(series.coeff(a, order), x).subs(x, 0))
+
+
+def report():
+    lines = ["E_i of the alpha^6 m^2/M recoil correction: checks of the operators and of the split (task R3, run 19).",
+             "No helium number; no published number of E_i is used.", ""]
+    mm = matrix_model()
+    lines.append("(1) matrix model, largest relative differences: " + ", ".join(f"{k} {v:.1e}" for k, v in mm.items()))
+    d61, d62 = commutator_forms()
+    lines.append(f"(2) label 61, nuclear term: non-zero coefficients of the difference {d61}; "
+                 f"label 62, middle terms: non-zero coefficients of the difference {d62}")
+    lines.append("    coefficients of pi delta^3(r_a): " + ", ".join(f"{k}: {v}" for k, v in delta_coefficients().items()))
+    _, _, bracket = stretch_generator()
+    lines.append(f"(3) the bracket of Y, sum_k (k - 1) D_k: {bracket}")
+    h = hydrogen_1s()
+    Z = h["Z"]
+    lines.append("(4) hydrogen-like 1s, exact:")
+    for key in ("D_R", "D_d", "Y"):
+        lines.append(f"    {key} phi / phi = {h[key]}")
+    for key in ("E_A_prime", "dN_dx", "X3", "X_Y", "E_i"):
+        value = h[key]
+        lines.append(f"    {key} = {value} = {sp.N(value.subs(Z, 1), 15)} Z^6; at Z = 2: {sp.N(value.subs(Z, 2), 15)}")
+    lines.append("    checks (must be 0): " + ", ".join(f"{k}: {v}" for k, v in h["checks"].items()))
+    lines.append(f"(5) two-body formula of hydrogen, 1s, coefficient of m/M: order 4: {two_body_formula_1s(4)}; "
+                 f"order 6: {two_body_formula_1s(6)}")
+    return "\n".join(lines)
+
+
+def main():
+    text = report()
+    print(text)
+    OUT_TXT.write_text(text + "\n")
+
+
+if __name__ == "__main__":
+    main()

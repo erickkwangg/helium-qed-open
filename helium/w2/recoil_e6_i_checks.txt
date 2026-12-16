@@ -1,0 +1,18 @@
+E_i of the alpha^6 m^2/M recoil correction: checks of the operators and of the split (task R3, run 19).
+No helium number; no published number of E_i is used.
+
+(1) matrix model, largest relative differences: a0 4.3e-15, da 9.4e-12, dF 1.6e-11, dF_operator_reading 1.7e-01, dphi 2.1e-11
+(2) label 61, nuclear term: non-zero coefficients of the difference {}; label 62, middle terms: non-zero coefficients of the difference {}
+    coefficients of pi delta^3(r_a): -[P^2/2, V]/2: Z, -[P^2/2, Q]: Z/2, -[T, dQ]: -3*Z/2, sum: 0
+(3) the bracket of Y, sum_k (k - 1) D_k: E**2/2 - V**2/2 - Z*rad/2 + 3*lap1lap2/4 - 2*oo
+(4) hydrogen-like 1s, exact:
+    D_R phi / phi = -Z**2*(Z**2*r**2 - 4*Z*r + 2)/(8*r**2)
+    D_d phi / phi = Z**3*(Z*r - 1)/(2*r)
+    Y phi / phi = Z**3*(3*Z*r - 4)/(8*r)
+    E_A_prime = -Z**6/4 = -0.250000000000000 Z^6; at Z = 2: -16.0000000000000
+    dN_dx = Z**6/4 = 0.250000000000000 Z^6; at Z = 2: 16.0000000000000
+    X3 = -Z**6/4 = -0.250000000000000 Z^6; at Z = 2: -16.0000000000000
+    X_Y = -Z**6/4 = -0.250000000000000 Z^6; at Z = 2: -16.0000000000000
+    E_i = 0 = 0 Z^6; at Z = 2: 0
+    checks (must be 0): eigenfunction: 0, source of g1: 0, source of g2: 0, g1 orthogonal: 0, g2 orthogonal: 0, p V p is radial: 0, Schroedinger: 0, stretching law: 0, split: 0, <D_d> = 0: 0
+(5) two-body formula of hydrogen, 1s, coefficient of m/M: order 4: 0; order 6: 0
