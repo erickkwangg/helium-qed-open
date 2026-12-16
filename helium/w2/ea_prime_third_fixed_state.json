@@ -1,0 +1,23 @@
+{
+ "label": "E'_A with three terms taken out, helium 2^3S: the second-order part for ONE state (that of the large basis) in two nested bases, from the stored blocks of the large row; Hylleraas' principle demands large_minus_small <= 0 (ea_prime_third_fixed_state.py; diagnostic of run 9, estimates)",
+ "rows": [
+  {
+   "omega_state": 12,
+   "N": 658,
+   "quadrature_n": 10,
+   "omega_small": 10,
+   "N_small": 411,
+   "second_order_large_basis": "-0.039197020214805971590",
+   "second_order_small_basis_same_state": "-0.039196950157894831695",
+   "large_minus_small": -7.005691113989531e-08,
+   "check_against_second_order_energy": 1.9125694105832468e-23,
+   "lambda_large": 2.728719716503337e-25,
+   "lambda_small": -5.528689038034489e-12,
+   "constraint_large": 2.3135029553436358e-125,
+   "constraint_small": -3.049064767878333e-132,
+   "E_state": "-2.175229378236790649824",
+   "E_small_basis_own_state": "-2.175229378236740538940",
+   "seconds": 138
+  }
+ ]
+}

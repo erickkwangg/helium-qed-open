@@ -238,3 +238,26 @@ def test_run9_stored_diagnostics():
     step12 = D(psi["expectation_part"]) - D(stored[(12, 10)]["expectation_part"])
     step6 = D(stored[(6, 12)]["expectation_part"]) - D(stored[(6, 10)]["expectation_part"])
     assert D("-5.4e-7") < step12 < D("-5.3e-7") and abs(step12 - step6) < D("2e-9")
+
+
+def test_run9_fixed_state_diagnostic():
+    """NOTES.md 15g (ea_prime_third_fixed_state.py): for ONE state, that of Omega = 12, the second-order part
+    in the Omega = 10 sub-basis and in the full basis, from the stored blocks. Hylleraas' principle holds:
+    it falls. The rise between the rows of Omega = 10 and 12 is the change of the state."""
+    stored = {(r["omega"], r["quadrature_n"]): r for r in third.load()["rows"]}
+    d = json.loads((W2 / "ea_prime_third_fixed_state.json").read_text())["rows"][0]
+    assert (d["omega_state"], d["N"], d["quadrature_n"], d["omega_small"], d["N_small"]) == (12, 658, 10, 10, 411)
+    large, small = D(d["second_order_large_basis"]), D(d["second_order_small_basis_same_state"])
+    # in the full basis the constrained solve is the row's own solve
+    assert abs(large - D(stored[(12, 10)]["smooth_second_order"])) < D("1e-13")
+    assert abs(d["check_against_second_order_energy"]) < 1e-18 and abs(d["lambda_large"]) < 1e-18
+    assert abs(d["constraint_small"]) < 1e-50 and abs(d["constraint_large"]) < 1e-50
+    # at a fixed state the second-order part falls when the basis grows, by 7.0e-8
+    assert D("-7.1e-8") < large - small < D("-6.9e-8")
+    assert d["large_minus_small"] == pytest.approx(float(large - small), abs=1e-15)
+    # the change of the state, at the fixed smaller basis, raises it by 1.07e-7; the two add up to the rows' +3.7e-8
+    state_effect = small - D(stored[(10, 10)]["smooth_second_order"])
+    rise = D(stored[(12, 10)]["smooth_second_order"]) - D(stored[(10, 10)]["smooth_second_order"])
+    assert D("1.0e-7") < state_effect < D("1.1e-7") and abs(rise - (state_effect + (large - small))) < D("1e-13")
+    # the rule's outcome is not changed by this diagnostic: its check compares rows, and still fails
+    assert third.valid_value(third.load()) is None

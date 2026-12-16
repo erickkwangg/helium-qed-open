@@ -1610,3 +1610,17 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 15f. Decide the failed check with the fixed-state test. Then a larger basis in split jobs, two at a time. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
 - Status: in progress
+
+## 2026-12-16 04:56 UTC — R3 W2 lower orders, the competence gate (run 9, addendum)
+- Did:
+  - Ran the test that decides why the safety check failed. I had planned it for the next run. It turned out to need no new heavy computation: the stored numbers of the largest row already contain what it needs.
+  - Corrected the sentences in the notes, the task entry and claim P-089 that said this test had not been run. Each correction says what it replaced.
+  - Tests: `tests/test_w2_ea_third.py` in full again, with one new test for this result (7 passed).
+- Found (estimates; preregistered work; not blind):
+  - **With the atom's state held fixed, the slow part of the sum does go down when the basis grows:** by 0.000 000 07. That is what the theorem behind the check demands.
+  - **The rise I reported comes from the state itself.** The better state of the larger basis raises the same quantity by 0.000 000 11. Down 0.000 000 07 and up 0.000 000 11 give the rise of 0.000 000 04 that failed the check.
+  - So the new E′_A rows look sound, and my check compared two numbers that the theorem does not put in order.
+  - **Nothing changes in the outcome.** The check I pushed in advance is the one that counts, and it fails. The rule gives no value. Nothing new was compared with a published value. E′_A is still not settled.
+  - For the owner: this test was designed and run after I had seen the rows. Whether these rows may be read under a corrected check is your decision (`helium/w2/NOTES.md` 15d, 15g). Until you say so, the next run will not do it and will compute a larger basis instead.
+- Next: unchanged. `helium/w2/NOTES.md` section 15f.
+- Status: in progress
