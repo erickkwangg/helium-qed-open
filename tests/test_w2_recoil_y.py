@@ -203,6 +203,24 @@ def test_e_vii_coefficients_against_p06_and_against_hydrogen():
     assert sp.simplify(ion - ((h8 + h9) - 3 * (h10 + h11)) * fm.Z**3 / sp.pi) == 0
 
 
+def test_printed_h8_and_the_whole_printed_h9_against_a_second_source():
+    """Run 14. CODATA 2010 (arXiv:1203.5425v1, eq. labels err60etc, errd60s and radrec) prints the
+    pure-recoil coefficient 4 ln 2 - 7/2 of (Z alpha)^6/n^3 and the radiative-recoil bracket
+    6 zeta(3) - 2 pi^2 ln 2 + 35 pi^2/36 - 448/27 of alpha (Z alpha)^5/(pi^2 n^3). The second,
+    divided by pi^2, is the whole bracket that PYP16 prints in H_9, so the hydrogen check now
+    reaches all of H_9 and not only its vacuum-polarization part. Both printed operators give the
+    hydrogen result divided by pi. Still an open question and not a claim of an error (NOTES.md 19f,
+    20)."""
+    import w2_formulas as fm
+
+    assert fm.e6_recoil_contact_codata_check() == (1 / sp.pi, 1 / sp.pi)
+    _, h9, _, _ = fm.e6_recoil_contact_coefficients()
+    bracket = (6 * sp.zeta(3) - 2 * sp.pi**2 * sp.log(2) + sp.Rational(35, 36) * sp.pi**2
+               - sp.Rational(448, 27)) / sp.pi**2
+    assert sp.simplify(h9 / fm.Z**2 - bracket) == 0
+    assert abs(float(bracket) + 1.36449) < 1e-5
+
+
 def test_stored_e_vii_regenerates_and_keeps_the_two_forms_apart():
     import recoil_e6_vii
 

@@ -284,3 +284,27 @@ def e6_recoil_contact_hydrogen_check():
     vp = (2 * sp.pi**2 / 9 - sp.Rational(70, 27)) * Z**5 / sp.pi**2
     density = Z**3 / sp.pi
     return sp.simplify(h8 * density / pure_recoil), sp.simplify(h9_vp * density / vp)
+
+
+def e6_recoil_contact_codata_check():
+    """Run 14: the printed H_8 and the WHOLE printed H_9 on hydrogen-like 1s, each divided by the
+    hydrogen result as a second source prints it. Returns the two ratios; 1 would mean that the
+    printed operator reproduces the hydrogen result.
+
+    Source: Mohr, Taylor and Newell, CODATA 2010, Rev. Mod. Phys. 84, 1527 (2012),
+    arXiv:1203.5425v1, paper.tex (e-print SHA-256 0196d65d...101a2c; my transcription, not checked
+    blind). To lowest order in the mass ratio:
+      pure recoil, eq. labels `err60etc` and `errd60s` (lines 973 to 986):
+          E_R = (m_e/m_N) (Z alpha)^6/n^3 m_e c^2 [D_60 + ...],  D_60 = 4 ln 2 - 7/2 for nS;
+      radiative recoil, eq. label `radrec` (lines 1765 to 1775):
+          E_RR = (m_r^3/(m_e^2 m_N)) alpha (Z alpha)^5/(pi^2 n^3) m_e c^2
+                 [6 zeta(3) - 2 pi^2 ln 2 + 35 pi^2/36 - 448/27 + ...]   (l = 0).
+    Divided by pi^2 the bracket of E_RR is, term by term, the bracket that PYP16 prints in H_9. So
+    the check of e6_recoil_contact_hydrogen_check, which reached only the vacuum-polarization part
+    of H_9, now covers all of it."""
+    h8, h9, _, _ = e6_recoil_contact_coefficients()
+    density = Z**3 / sp.pi
+    pure_recoil = (4 * sp.log(2) - sp.Rational(7, 2)) * Z**6
+    radiative_recoil = (6 * sp.zeta(3) - 2 * sp.pi**2 * sp.log(2) + sp.Rational(35, 36) * sp.pi**2
+                        - sp.Rational(448, 27)) * Z**5 / sp.pi**2
+    return sp.simplify(h8 * density / pure_recoil), sp.simplify(h9 * density / radiative_recoil)
