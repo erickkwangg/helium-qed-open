@@ -1,0 +1,27 @@
+{
+ "label": "E'_A with three terms taken out, helium 2^3S: change of the second-order part when each component of the right-hand side b - g - g3 (long double, from the stored blocks) is multiplied by 1 + eps x (standard normal); two draws per eps (ea_prime_third_noise.py; diagnostic of run 9, estimates)",
+ "rows": [
+  {
+   "omega": 14,
+   "N": 988,
+   "quadrature_n": 10,
+   "blocks": 8,
+   "second_order": "-0.039197443530888923321",
+   "changes": {
+    "1e-18": [
+     -2.7989467559737955e-05,
+     -4.74954076814868e-07
+    ],
+    "1e-17": [
+     -0.0005963356305671981,
+     -0.0015313187636305072
+    ],
+    "1e-16": [
+     -0.3261715282834806,
+     -0.03656714285609722
+    ]
+   },
+   "seconds": 547
+  }
+ ]
+}

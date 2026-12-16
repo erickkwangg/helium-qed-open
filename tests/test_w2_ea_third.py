@@ -166,13 +166,62 @@ def test_rule_guard_and_criterion_on_made_up_rows(monkeypatch):
     assert not third.apply_rule(data4)[2]["checks"]["second_order_falls"]
 
 
+def test_run10_rule_on_made_up_rows(monkeypatch, tmp_path):
+    """The rule of run 10 (docstring of ea_prime_third_23S.py): a value whose own row has Omega >= 14 is judged
+    by Hylleraas' principle at ONE state (the stored fixed-state test of that row against the next smaller
+    basis) instead of the row-to-row check; below Omega = 14 nothing changes. Made-up rows."""
+    rows = [_row(6, 10, "-17.100000", "-0.030"), _row(6, 12, "-17.100002", "-0.030"),
+            _row(10, 10, "-17.200000", "-0.031"), _row(12, 10, "-17.200010", "-0.0305")]   # 10 -> 12: it rises
+    new = _row(14, 10, "-17.200011", "-0.03049")                                           # 12 -> 14: it rises again
+    monkeypatch.setattr(third, "rounding_term", lambda omega: D("1e-9"))
+    path = tmp_path / "fixed.json"
+    monkeypatch.setattr(third, "FIXED_STATE", path)
+
+    def store(**changes):
+        t = {"omega_state": 14, "omega_small": 12, "quadrature_n": 10, "large_minus_small": -2e-8,
+             "check_against_second_order_energy": 1e-22, "second_order_large_basis": "-0.03049"}
+        t.update(changes)
+        path.write_text(json.dumps({"rows": [t]}))
+
+    # below Omega = 14 the row-to-row check stands, whatever the fixed-state file holds
+    store(omega_state=12, omega_small=10, second_order_large_basis="-0.0305")
+    old = third.apply_rule({"rows": rows})[2]["checks"]
+    assert old["second_order_falls"] is False and "second_order_falls_at_fixed_state" not in old
+    assert third.valid_value({"rows": rows}) is None
+    # with a row of Omega = 14 and no fixed-state test of it: no value
+    data = {"rows": rows + [new]}
+    checks = third.apply_rule(data)[2]["checks"]
+    assert checks["second_order_falls_at_fixed_state"] is False and "second_order_falls" not in checks
+    assert third.valid_value(data) is None
+    # with the test stored and passed: the value is the new row, u from its step, the quadrature step and rounding
+    store()
+    value, u, parts = third.valid_value(data)
+    assert value == D("-17.200011") and (parts["omega"], parts["omega_prev"], parts["n"]) == (14, 12, 10)
+    assert u == 2 * D("0.000001") + 2 * D("0.000002") + D("1e-9") and parts["fixed_state_step"] == -2e-8
+    assert [str(s) for s in parts["second_order_steps"]] == ["-0.001", "0.0005", "0.00001"]   # reported, no condition
+    assert third.is_project_row(data)
+    # it fails if the second-order part rises at the fixed state, if the constrained code did not return the
+    # row's own second-order part, if the stored test belongs to another row, or without a rounding test
+    for bad in ({"large_minus_small": 3e-9}, {"check_against_second_order_energy": 1e-9},
+                {"second_order_large_basis": "-0.0304"}, {"omega_small": 10}, {"quadrature_n": 8}):
+        store(**bad)
+        assert third.valid_value(data) is None
+    store()
+    monkeypatch.setattr(third, "rounding_term", lambda omega: None if omega == 14 else D("1e-9"))
+    assert third.apply_rule(data) is None
+    # the other checks still have to hold
+    monkeypatch.setattr(third, "rounding_term", lambda omega: D("1e-9"))
+    data5 = {"rows": rows + [_row(14, 10, "-17.200011", "-0.03049", psi_g3=1e-5)]}
+    assert third.valid_value(data5) is None and third.valid_value(data) is not None
+
+
 def test_run9_stored_rows_and_what_the_rule_makes_of_them():
     """What NOTES.md section 15 says about the stored rows of run 9 (estimates)."""
-    import e6_total_23S as e6
     import ea_prime_ee_23S as ee
 
-    data = third.load()
-    assert third.table(data) == (W2 / "ea_prime_third_23S.txt").read_text()
+    full = third.load()
+    assert third.table(full) == (W2 / "ea_prime_third_23S.txt").read_text()
+    data = {"rows": [r for r in full["rows"] if r["omega"] <= 12]}     # run 9's rows (run 10 added Omega = 14)
     rows = {(r["omega"], r["quadrature_n"]): r for r in data["rows"]}
     # the rows the rule needs, as fixed in advance; the order-8 rows "for the table only" were not run
     assert set(rows) == {(6, 10), (6, 12), (10, 10), (12, 10)}
@@ -209,8 +258,9 @@ def test_run9_stored_rows_and_what_the_rule_makes_of_them():
     assert (parts["omega"], parts["n"], parts["omega_prev"], parts["omega_quadrature"], parts["orders"]) == (12, 10, 10, 6, (10, 12))
     assert parts["checks"] == {"H_A_prime": True, "psi_g": True, "psi_g3": True, "U3_mean": True, "second_order_falls": False}
     assert value == val((12, 10)) and u < D("1e-5")                      # the rule's arithmetic, for information
-    assert third.valid_value(data) is None and "values" not in data and "u" not in data
-    assert not third.is_project_row(data) and e6.ea_prime_source() == "ea_prime_ee_23S.json"
+    # (run 10: this stays so for run 9's rows; the store now also holds a row of Omega = 14, judged by the
+    # rule of run 10, see test_run10_stored_row_and_the_rule)
+    assert third.valid_value(data) is None and not third.is_project_row(data)
 
 
 def test_run9_stored_diagnostics():
@@ -245,7 +295,8 @@ def test_run9_fixed_state_diagnostic():
     in the Omega = 10 sub-basis and in the full basis, from the stored blocks. Hylleraas' principle holds:
     it falls. The rise between the rows of Omega = 10 and 12 is the change of the state."""
     stored = {(r["omega"], r["quadrature_n"]): r for r in third.load()["rows"]}
-    d = json.loads((W2 / "ea_prime_third_fixed_state.json").read_text())["rows"][0]
+    tests = json.loads((W2 / "ea_prime_third_fixed_state.json").read_text())["rows"]
+    d = [t for t in tests if t["omega_state"] == 12][0]
     assert (d["omega_state"], d["N"], d["quadrature_n"], d["omega_small"], d["N_small"]) == (12, 658, 10, 10, 411)
     large, small = D(d["second_order_large_basis"]), D(d["second_order_small_basis_same_state"])
     # in the full basis the constrained solve is the row's own solve
@@ -260,4 +311,92 @@ def test_run9_fixed_state_diagnostic():
     rise = D(stored[(12, 10)]["smooth_second_order"]) - D(stored[(10, 10)]["smooth_second_order"])
     assert D("1.0e-7") < state_effect < D("1.1e-7") and abs(rise - (state_effect + (large - small))) < D("1e-13")
     # the rule's outcome is not changed by this diagnostic: its check compares rows, and still fails
-    assert third.valid_value(third.load()) is None
+    assert third.valid_value({"rows": [r for r in third.load()["rows"] if r["omega"] <= 12]}) is None
+
+
+def test_run10_stored_row_and_the_rule():
+    """What NOTES.md section 16 says about the row of Omega = 14 (run 10) and what the rule of run 10 makes of
+    it: NO value, because the rounding test at Omega = 14 is above the guard fixed in advance (estimates)."""
+    import e6_total_23S as e6
+
+    data = third.load()
+    assert third.table(data) == (W2 / "ea_prime_third_23S.txt").read_text()
+    rows = {(r["omega"], r["quadrature_n"]): r for r in data["rows"]}
+    assert set(rows) == {(6, 10), (6, 12), (10, 10), (12, 10), (14, 10)}
+    top = rows[(14, 10)]
+    assert (top["N"], top["blocks"], top["chunk"], top["arithmetic"], top["third"]) == (988, 8, 250, "longdouble", True)
+    assert all((W2 / "ea_prime_third_blocks" / f"o14n10_p{k}.npz").exists() for k in range(8))
+    val = lambda k, key="EA_prime_transformed": D(rows[k][key])
+    # the row moves by -2.5e-6 from Omega = 12 to 14, three times the step before it (+8.2e-7) and of the other
+    # sign: second-order part -4.2e-7 (the step before: +3.7e-8), expectation part -2.0e-6 (before: +7.8e-7)
+    assert D("-2.6e-6") < val((14, 10)) - val((12, 10)) < D("-2.4e-6")
+    assert D("-4.4e-7") < val((14, 10), "smooth_second_order") - val((12, 10), "smooth_second_order") < D("-4.1e-7")
+    assert D("-2.1e-6") < val((14, 10), "expectation_part") - val((12, 10), "expectation_part") < D("-2.0e-6")
+    # where the expectation part moves: in the pieces that hold U3 and g3 (formed at the points in double precision):
+    # X_f3 by +1.0e-6 (the step before: -3.8e-8). The two pieces of run 5, Q_f and Q_g, move by 1e-8 and 3e-10
+    assert D("9.5e-7") < val((14, 10), "X_f3") - val((12, 10), "X_f3") < D("1.05e-6")
+    assert abs(val((12, 10), "X_f3") - val((10, 10), "X_f3")) < D("5e-8")
+    assert abs(val((14, 10), "Q_f") - val((12, 10), "Q_f")) < D("2e-8") and abs(val((14, 10), "Q_g") - val((12, 10), "Q_g")) < D("1e-9")
+    # the checks that are zero for an eigenfunction are 50 to 170 times worse than at Omega = 12
+    c14, c12 = top["checks_third"], rows[(12, 10)]["checks_third"]
+    assert 100 < abs(c14["psi_g3"] / c12["psi_g3"]) < 200 and abs(c14["psi_g3"]) > 1e-8
+    assert 100 < abs((c14["Q_g3"] - c14["U3_g"]) / (c12["Q_g3"] - c12["U3_g"])) < 200
+    assert 40 < abs(c14["U3_mean_minus_h5"] / c12["U3_mean_minus_h5"]) < 60
+    assert 300 < abs(c14["Q_f_pointwise_minus_by_parts"] / c12["Q_f_pointwise_minus_by_parts"]) < 450
+    # the integration by parts that holds for any psi still holds: the quadrature of the point integrals is not the cause
+    assert abs(c14["U3_mean_minus_virial"]) < 2e-11
+    # the rounding test at Omega = 14: two summation orders differ by 2.4e-6, ABOVE the guard (at Omega = 12: 5.8e-10)
+    rounding = third.rounding_term(14)
+    assert D("2.3e-6") < rounding < D("2.4e-6") and rounding > third.GUARD and third.rounding_term(12) < D("1e-9")
+    # so the rule gives no value: nothing is stored as one, and the project's E'_A row stays run 8's
+    assert third.apply_rule(data) is None and third.valid_value(data) is None and not third.is_project_row(data)
+    assert "values" not in data and "u" not in data and e6.ea_prime_source() == "ea_prime_ee_23S.json"
+    stored = json.loads((W2 / "e6_total_23S.json").read_text())
+    assert stored["EA_prime_source"] == "ea_prime_ee_23S.json"
+    # the fixed-state test of this row against the basis of Omega = 12 (a subset: 658 of 988 functions) holds, as it
+    # must; the fall, 3.9e-7, is five times that of the step before (7.0e-8), where it should have been smaller
+    tests = json.loads((W2 / "ea_prime_third_fixed_state.json").read_text())["rows"]
+    t = [x for x in tests if x["omega_state"] == 14][0]
+    assert (t["N"], t["quadrature_n"], t["omega_small"], t["N_small"]) == (988, 10, 12, 658)
+    assert abs(D(t["second_order_large_basis"]) - val((14, 10), "smooth_second_order")) < D("1e-13")
+    assert -4.0e-7 < t["large_minus_small"] < -3.8e-7 and abs(t["check_against_second_order_energy"]) < 1e-18
+    assert third.fixed_state_check(top, 12) == (True, t["large_minus_small"])
+
+
+def test_run10_stored_diagnostics_of_the_row_of_omega_14():
+    """NOTES.md 16d: why the row of Omega = 14 is not usable. (1) Noise on its stored vectors
+    (ea_prime_third_noise.py): ten thousand to a hundred thousand times the effect at Omega = 12. (2) The
+    expectation values alone at order 12 (ea_prime.py --third --psi-only): the step from order 10 is not the
+    -5.3e-7 of Omega = 6 and 12. (3) Every coefficient of psi moved by one unit in its last place
+    (ea_prime_third_coefficients.py)."""
+    stored = {(r["omega"], r["quadrature_n"]): r for r in third.load()["rows"]}
+    n14 = json.loads((W2 / "ea_prime_third_noise_o14.json").read_text())["rows"][0]
+    n12 = json.loads((W2 / "ea_prime_third_noise.json").read_text())["rows"][0]
+    assert (n14["omega"], n14["N"], n14["quadrature_n"], n14["blocks"]) == (14, 988, 10, 8)
+    assert abs(D(n14["second_order"]) - D(stored[(14, 10)]["smooth_second_order"])) < D("1e-13")
+    assert all(c < 0 for cs in n14["changes"].values() for c in cs)
+    for eps in ("1e-18", "1e-17", "1e-16"):
+        ratio = min(abs(c) for c in n14["changes"][eps]) / max(abs(c) for c in n12["changes"][eps])
+        assert ratio > 500                                   # the smallest effect at 14 against the largest at 12
+    # noise of ten times long double's rounding already costs 5e-7 to 3e-5 at Omega = 14
+    assert 4e-7 < min(abs(c) for c in n14["changes"]["1e-18"]) and max(abs(c) for c in n14["changes"]["1e-18"]) < 3e-5
+    psi = json.loads((W2 / "ea_prime_third_expectation_o14_23S.json").read_text())["rows"][0]
+    assert psi["psi_only"] is True and (psi["omega"], psi["quadrature_n"], psi["chunk"]) == (14, 12, 3000)
+    step14 = D(psi["expectation_part"]) - D(stored[(14, 10)]["expectation_part"])
+    step6 = D(stored[(6, 12)]["expectation_part"]) - D(stored[(6, 10)]["expectation_part"])
+    assert D("-1.2e-6") < step14 < D("-1.1e-6") and D("-5.4e-7") < step6 < D("-5.3e-7")
+    # the piece with g3 differs by 6.6e-7 between the two orders (at Omega = 12: 9e-10); X_f3 is the same at both
+    assert D("-7e-7") < D(psi["X_g3"]) - D(stored[(14, 10)]["X_g3"]) < D("-6e-7")
+    assert abs(D(psi["X_f3"]) - D(stored[(14, 10)]["X_f3"])) < D("2e-8")
+    co = {r["omega"]: r for r in json.loads((W2 / "ea_prime_third_coefficients.json").read_text())["rows"]}
+    assert sorted(co) == [12, 14] and all(r["quadrature_n"] == 6 and r["wrapper_minus_state"] == 0 for r in co.values())
+    big = lambda o, k: max(abs(d[k]) for d in co[o]["draws"])
+    small = lambda o, k: min(abs(d[k]) for d in co[o]["draws"])
+    # one unit in the last place of every coefficient: the expectation part moves by -6.5e-7 and -7.4e-7 at
+    # Omega = 14, and by at most 1.8e-9 at Omega = 12
+    assert 6e-7 < small(14, "expectation_part") and big(14, "expectation_part") < 8e-7 and big(12, "expectation_part") < 2e-9
+    # almost all of it in the piece with g3; <psi|g3> moves by 1.0e-8 and 1.3e-8, the size of that check in the row
+    assert small(14, "X_g3") > 6e-7 and 9e-9 < small(14, "psi_g3") < big(14, "psi_g3") < 1.5e-8
+    assert abs(stored[(14, 10)]["checks_third"]["psi_g3"]) < 1.5e-8
+    # X_f3 moves by less than 2e-8: so this does NOT explain its step of +1.0e-6 from Omega = 12 (NOTES.md 16d)
+    assert big(14, "X_f3") < 2e-8

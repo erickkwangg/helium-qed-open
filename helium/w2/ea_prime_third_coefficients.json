@@ -1,0 +1,85 @@
+{
+ "label": "E'_A with three terms taken out, helium 2^3S: change of the expectation values (log_rule, order 6, no solve) when every coefficient of the wave function is moved to the neighbouring double, up or down at random; two draws (ea_prime_third_coefficients.py; diagnostic of run 10, estimates)",
+ "rows": [
+  {
+   "omega": 12,
+   "N": 658,
+   "quadrature_n": 6,
+   "largest_coefficient": 1.0,
+   "base": {
+    "expectation_part": -17.150176947932984,
+    "Q_f": 16.91146266765291,
+    "Q_g": 16.701446370573297,
+    "X_f3": 0.06376937556094164,
+    "X_g3": 0.09884076792142023,
+    "psi_g3": -1.0345609378671856e-08,
+    "norm_ratio": 0.9999987330554627,
+    "Q_f_pointwise_minus_by_parts": -2.3124934737910756e-07
+   },
+   "wrapper_minus_state": 0.0,
+   "draws": [
+    {
+     "expectation_part": 5.0878412594101974e-11,
+     "Q_f": -6.590283874174929e-12,
+     "Q_g": -5.8477667153056245e-12,
+     "X_f3": 3.952838056875407e-12,
+     "X_g3": 5.1452939131557685e-11,
+     "psi_g3": 1.4940735944574104e-12,
+     "norm_ratio": -2.949862576429041e-13,
+     "Q_f_pointwise_minus_by_parts": -1.6751819924811981e-12
+    },
+    {
+     "expectation_part": -1.7879671077025705e-09,
+     "Q_f": 9.983125437429408e-13,
+     "Q_g": 1.3997691894473974e-12,
+     "X_f3": 1.234390367699234e-11,
+     "X_g3": -1.7626799603265297e-09,
+     "psi_g3": 6.892780960132919e-11,
+     "norm_ratio": 6.650235917504688e-14,
+     "Q_f_pointwise_minus_by_parts": -1.2015361911914802e-11
+    }
+   ],
+   "seconds": 221
+  },
+  {
+   "omega": 14,
+   "N": 988,
+   "quadrature_n": 6,
+   "largest_coefficient": 1.0,
+   "base": {
+    "expectation_part": -17.15017850470929,
+    "Q_f": 16.911462656584696,
+    "Q_g": 16.70144637096489,
+    "X_f3": 0.06376991289934697,
+    "X_g3": 0.09884026329390198,
+    "psi_g3": -1.936974387187257e-08,
+    "norm_ratio": 0.9999987330555022,
+    "Q_f_pointwise_minus_by_parts": -2.31923949647382e-07
+   },
+   "wrapper_minus_state": 0.0,
+   "draws": [
+    {
+     "expectation_part": -6.538761674335092e-07,
+     "Q_f": -3.346194432651828e-10,
+     "Q_g": -3.2295233154400194e-10,
+     "X_f3": 1.2874218136005311e-08,
+     "X_g3": -6.284740115963805e-07,
+     "psi_g3": 1.0024282931340532e-08,
+     "norm_ratio": -1.619626655013917e-11,
+     "Q_f_pointwise_minus_by_parts": -7.191610947239556e-10
+    },
+    {
+     "expectation_part": -7.405321476028348e-07,
+     "Q_f": 3.730349362740526e-11,
+     "Q_g": 8.349232416549057e-11,
+     "X_f3": -1.611911626397955e-08,
+     "X_g3": -7.727792667583389e-07,
+     "psi_g3": 1.3238595301404545e-08,
+     "norm_ratio": 2.9052316108391096e-12,
+     "Q_f_pointwise_minus_by_parts": 4.163661012689822e-10
+    }
+   ],
+   "seconds": 214
+  }
+ ]
+}

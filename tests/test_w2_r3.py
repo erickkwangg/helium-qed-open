@@ -871,7 +871,6 @@ def test_run8_stored_rows_of_the_repair_and_of_the_two_term_sum():
     # it is the less sharp of the two (its u is twice a basis step from Omega = 8, the other's from Omega = 10),
     # and the two values differ by less than either u
     assert u < u2 < 3 * u and abs(value2 - value) < u
-    # the project's E'_A row is the two-term value (decided before its rows existed)
-    assert e6.ea_prime_source() == "ea_prime_ee_23S.json"
-    stored = json.loads((W2 / "e6_total_23S.json").read_text())
-    assert stored["EA_prime_source"] == "ea_prime_ee_23S.json" and D(stored["terms"]["E'_A"]["value"]) == D(two["values"]["EA_prime"])
+    # the two-term value was the project's E'_A row from run 8 (decided before its rows existed) until run 10,
+    # when the three-term sum gave a value with a smaller u (the criterion of run 9; tests/test_w2_ea_third.py)
+    assert e6.ea_prime_source() in ("ea_prime_ee_23S.json", "ea_prime_third_23S.json")

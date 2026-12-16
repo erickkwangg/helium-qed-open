@@ -250,6 +250,11 @@ def table(data):
     if rule is None:
         lines.append("Value by the rule: not available (needs two values of Omega at one order, two orders at one Omega, "
                      "and a rounding test of at most 1e-6 at the largest Omega).")
+        top = max((r["omega"] for r in data["rows"]), default=None)
+        measured = None if top is None else rounding_term(top)
+        if measured is not None and measured > GUARD:
+            lines.append(f"  The rounding test at Omega = {top} (two summation orders) changes the second-order part by "
+                         f"{measured:.1e}, above the guard of {GUARD:.0e}: NO value from the row of Omega = {top} (run 10).")
     else:
         value, u, p = rule
         ok = all(p["checks"].values())
