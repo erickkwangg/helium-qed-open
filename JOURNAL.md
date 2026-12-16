@@ -1748,3 +1748,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 18h. Compute y: one new exact matrix, then the Bethe logarithm with the coupling switched on and off, under a rule written first. Then the mα⁵ recoil row, pushed before it is compared. Then the mα⁶ recoil row, unless the owner says the gate does not need it. The ln k₀ value by its rule, once R3a has run on the Spark.
 - Status: in progress
+
+## 2026-12-16 09:17 UTC — R3 W2 lower orders, the competence gate (run 13)
+- Did:
+  - CI first: the latest full run on main passed (cb025b5); nothing to fix.
+  - The owner had not answered the question of scope, so I followed run 12's plan: y first. y is the one number the mα⁵ recoil row still lacked: how the Bethe logarithm changes when the two electrons' momenta are coupled (mass polarization).
+  - Built the one missing matrix (p⃗₁·p⃗₂ on the P basis), exact, with four exact checks, one of them a brute-force integral.
+  - Wrote the rule for y and pushed it with the code before any production run. Then ran eight pairs of Bethe-logarithm runs, with the coupling switched up and down.
+  - Read PYP16, the paper behind the mα⁶ recoil row. One of its seven parts, E_vii, needs only numbers run 12 stored. Computed it, pushed it, then compared.
+  - Pushed y and the mα⁵ recoil row, then ran the comparison.
+  - Added one sentence to the blind checker's task (R3c): check the recoil rows too, and test PYP16's four contact operators on hydrogen. It names no number of ours.
+- Found:
+  - **y = 0.004 787 4 (u 3.8 × 10⁻⁴).** Every check of the rule holds.
+  - **The mα⁵ recoil row: −0.799 735 MHz (u 1.07 × 10⁻³) against the published −0.800: "agree".** A weak statement: U is three times the published row's half last digit.
+  - **Why u is large.** One direction of the rule (r₁₂ on four low rungs of the basis) moved y by 2.7 %. A diagnostic pair outside the rule (r₁₂ on six rungs) moves it by 0.004 % only and passes the sum-rule test best. So the large step looks like an artifact of where I cut. The rule was fixed first, so its u keeps the step; I did not shrink it afterwards. A new rule can be much sharper.
+  - **E_vii = −11.867 154 6 (u 5.5 × 10⁻⁵) against PYP16's −11.867 15: "agree".** The other six parts (0.45 kHz together) are not computed, so the mα⁶ recoil row has no value.
+  - **An open question, not a claim of an error.** As printed, two operators of PYP16 (H₈ and H₉) give on hydrogen the cited hydrogen results divided by π. The published numbers follow the printed form, in two papers and five states. If the π belongs there, the 2³S row changes by −5.82 kHz, which is 1.2 % of the anomaly. Recorded in NOTES.md 19f and claim P-094; compared with nothing.
+  - **The table: twenty rows have a value. Nineteen agree, one (the oldest E′_A cross-check) is in between. One row has no value.** This is not a gate decision; humans judge the gate.
+  - For the owner:
+    1. The π question needs an independent reading (the blind checker R3c, the expert). If it is confirmed, POLICIES.md asks for private disclosure to the authors first. The note is already in this public repository. I contacted nobody.
+    2. Scope, open since run 10: does the gate need the six remaining parts of the mα⁶ recoil row? They are 0.45 kHz together, below the row's last printed digit, and several runs of work.
+    3. The rule for y was written knowing the published values.
+    4. K19's a₁ and PYP16's Tables 1 and 2 have no target records. With them, y and 27 terms of the mα⁶ recoil row could be rows of the table.
+    5. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+  - My own mistakes:
+    1. Commit 9a9a685 went out with one failing test. My shell line ran the commit after `pytest | tail`, whose exit status is tail's. The test held a constant I had typed from my own arithmetic. Corrected 46 seconds later (30c270b). CI may show that one commit failing.
+    2. I worked E_vii out by hand while reading the paper, before any code. The code reproduces it; the comparison is not blind in any case.
+    3. I expected the scaling test to reach 10⁻⁵ at 22 rungs. It reached 8 × 10⁻⁵.
+    4. My rule's family put r₁₂ on too few rungs in one direction. That made u about three times larger than it had to be.
+    5. Commits f3952f8 and fe6eba9 are a pair: at the first, two table tests did not match the stored table for about two minutes, because the numbers must be pushed before the comparison is run.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 19g. y under a new rule with r₁₂ on more rungs. Then ln k₀ when R3a's tables exist. The six other parts of the mα⁶ recoil row only if the owner says the gate needs them.
+- Status: in progress

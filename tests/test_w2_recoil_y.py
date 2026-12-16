@@ -291,3 +291,29 @@ def test_sum_rule_derivative_against_each_runs_own_s_basis():
         excess[name] = float(derivative / own[plus["n_s"]] - 1)
     assert all(0.0030 < excess[name] < 0.0033 for name in ("r14", "r18", "r22", "s14"))
     assert 0.0021 < excess["x14"] < 0.0023 and 0.0048 < excess["c14"] < 0.0050
+
+
+def test_diagnostic_pair_with_r12_on_six_rungs():
+    """A diagnostic OUTSIDE the rule, run after the step of c14 was seen (NOTES.md 19c): the family r14
+    with one power of r12 on the six lowest rungs (alpha < 32; 870 functions) instead of the four of
+    c14.  Its y is back at r14's to 2e-7, and its sum-rule derivative is within 0.04 % of Z dQ1 of its
+    own S basis, the best of all families.  So the step of c14 (1.28e-4) does not persist.  The rule
+    does not read this pair, and the u of the rule is not changed by it."""
+    assert not any(name.startswith("diagnostic") for name in recoil_y.FAMILIES)
+    plus = json.loads((W2 / "recoil_y_runs" / "diagnostic_c32_p.json").read_text())
+    minus = json.loads((W2 / "recoil_y_runs" / "diagnostic_c32_m.json").read_text())
+    for key in ("steps", "ratio", "omega_sec", "omega_bulk", "omega_s", "prec", "amax", "bmax", "cmax",
+                "common_ladder", "n_s", "n_p"):
+        assert plus[key] == minus[key]
+    assert (plus["mass_polarization"], minus["mass_polarization"]) == ("1/100", "-1/100")
+    assert (plus["steps"], plus["n_s"], plus["n_p"], plus["cmax_low"], plus["low_below"]) == (14, 235, 870, 1, "32")
+    y = (mpmath.mpf(plus["lnk0"]) - mpmath.mpf(minus["lnk0"])) * 50
+    stored = json.loads((W2 / "e5_recoil_23S.json").read_text())["pairs"]
+    r14, c14 = mpmath.mpf(stored["r14"]["d_lnk0"]), mpmath.mpf(stored["c14"]["d_lnk0"])
+    assert abs(y - mpmath.mpf("0.004788013727")) < 1e-11
+    assert abs(y - r14) < 2e-7 and abs(c14 - r14) > 1.2e-4
+    row = json.loads((W2 / "recoil_rows" / "o8.json").read_text())
+    own = 2 * (mpmath.mpf(row["Q1_d1"]) + 3 * mpmath.mpf(row["Q1"]))
+    derivative = (mpmath.mpf(plus["D"]) - mpmath.mpf(minus["D"])) * 50
+    assert abs(derivative / own - 1) < 4e-4
+    assert max(abs(plus["checks"]["trapezoid_rel"]), abs(minus["checks"]["trapezoid_rel"])) < 1e-30
