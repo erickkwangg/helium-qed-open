@@ -905,6 +905,7 @@ Preregistered work; all numbers are **estimates**. Not blind: the published valu
 7. 04:29: I read the four rows and saw that the second-order part rises. 04:31: the stricter reading of 15c. 04:34: the rounding tests (5.8 × 10⁻¹⁰); the rule applied: no value.
 8. 04:35:15, commit 3eb6ec5: rows, rounding test, tests, pushed. No comparison script needed running: nothing it reads had changed.
 9. After that: the two diagnostics of 15b (noise on the stored vectors; expectation values at order 12), these notes.
+10. 04:47: a new slow test of mine corrected (`test_ea_prime_third_row_recomputed_whole_and_in_blocks`: a chained comparison that can never be true). It failed in 3eb6ec5 and b87289d; the code was right and no number was touched.
 
 ### 15f. Costs, and the plan for the next run (replaces 14h)
 

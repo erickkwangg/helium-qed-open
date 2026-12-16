@@ -98,7 +98,8 @@ def test_ea_prime_third_row_recomputed_whole_and_in_blocks(tmp_path):
     assert float(row["smooth_second_order_two_terms"]) == pytest.approx(float(two["smooth_second_order"]), abs=1e-13)
     assert float(row["EA_prime_plain"]) == pytest.approx(float(two["EA_prime_plain"]), abs=1e-12)
     # the third term halves the second-order part at this basis (the rest of the sum moved into expectation values)
-    assert -0.045 < float(row["smooth_second_order"]) < -0.030 < -0.060 > float(row["smooth_second_order_two_terms"])
+    assert -0.045 < float(row["smooth_second_order"]) < -0.030
+    assert float(row["smooth_second_order_two_terms"]) < -0.060
     paths = [str(tmp_path / f"block{k}.npz") for k in (0, 1)]
     for k, path in enumerate(paths):
         ea.third_vectors_part(4, 4, (k, 2), path)

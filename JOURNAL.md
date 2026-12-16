@@ -1574,3 +1574,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 14h. Build the third piece into E′_A, with its rule written before its runs. Compute the two cheap parts of E′_A on a finer integration grid. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
 - Status: in progress
+
+## 2026-12-16 04:48 UTC — R3 W2 lower orders, the competence gate (run 9)
+- Did:
+  - CI first: the latest full run on main (commit 8119ee9) passed. Nothing to fix.
+  - Built the third troublesome piece of E′_A into the calculation. Run 8 had found it and tested its cure at single points.
+  - Pushed the code and the rule before starting any production run.
+  - Ran the production rows (the largest basis has 658 functions), a rounding test and two extra diagnostics.
+  - Tests: the fast set (492 passed, 6 skipped, 9 minutes). It holds five of the six tests of the new `tests/test_w2_ea_third.py`; I added the sixth afterwards and ran that file in full (6 passed). `tests/test_w2_r3_slow.py` in full: four passed, and my one new test failed through an error in the test itself; corrected, it passes. The rest of the slow suite was left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **The third piece works.** The slow part of the sum now converges about two hundred times faster. One more basis moves it by 0.000 000 04. Before, the same step was 0.000 007.
+  - **The new E′_A rows hardly move any more:** −17.189 815 8 with 411 functions and −17.189 814 9 with 658. A finer integration grid moves a row by 0.000 000 5.
+  - **But the rule I fixed in advance gives no value from them.** One of its five safety checks fails. The check says: each time the basis grows, the slow part of the sum must go down. From the second-largest basis to the largest it goes up, by that 0.000 000 04.
+  - **So nothing new was compared with a published value, and the table is unchanged.** Fourteen rows: thirteen agree, one (the E′_A cross-check) is in between. E′_A is still not settled. The mα⁶ total is still 3.496 392, u 0.000 11.
+  - For information only, not a result: the rule's arithmetic on the new rows would be −17.189 814 9 with 0.000 002 7. Published: −17.189 809(10). I knew the published value all along, so this line is not a test.
+  - **Why I think the check is at fault and not the number** (my reading; not tested). The check is a theorem only if the atom's state is the same in both bases. Here the state itself improves a little with each basis. In run 8 the basis effect was a hundred times larger and hid this. Now it is small enough for the state's own change to show.
+  - **The other possible cause is rounding. Two tests speak against it.** Adding the same numbers in another order changes the result by 0.000 000 000 6, sixty times less than the rise. And artificial noise of rounding size always pushed the result down (six tries of six), while the step to explain goes up. Neither test rules rounding out.
+  - **What would decide it:** keep the state of the smaller basis and enlarge only the basis of the sum. Then the theorem applies strictly and the number must fall. This is the first job of the next run.
+  - A check of the changed code: with the new piece left out, it returns run 8's stored row digit for digit.
+  - **The gate cannot be judged yet.** Missing: a settled E′_A, a sharp ln k₀, and the recoil rows.
+  - For the owner:
+    - The rule was written after I had seen test rows of the smallest basis only, and pushed nine seconds before the production runs started (commit 4d9d54e, 03:57 UTC). Times and what I had seen: `helium/w2/NOTES.md` 15e. Please judge.
+    - **After reading the rows I made the script stricter.** As pushed, it would have stored the new number as "the value" even with a failed check. Now it stores a value only if every check holds. This takes a number out of the comparison and adds none. But I did it knowing the rows. Please judge (NOTES.md 15c).
+    - **I propose a change and did not apply it:** let the check demand a fall only when the state is kept fixed. Please say whether this run's rows may then be read under the changed rule, or whether the value must wait for new rows from a larger basis.
+    - The criterion for which E′_A number counts as the project's row is new: the one with the smallest u. I fixed it before the production runs. It did not come into play, because the rule gave no value.
+    - One job ran 32 minutes, over the 30-minute guide. Four jobs at once slow each other almost twofold at the large bases, and I had not allowed for that. I split the largest row into two jobs of 24 minutes.
+    - I announced four table rows "only as time allows" and did not run them.
+    - Still open from earlier runs: which of the two older E′_A numbers counts; the amended E′_A rule of run 6; whether the rule for the next ln k₀ needs approval; the noisy Ω = 18 row of E_Q; u(ref) as half the last printed digit.
+  - My own mistakes:
+    - A switch in the new code did nothing: it had the same name as another variable. A new test found it. No production number used it. It did mislead me about run times for ten minutes.
+    - A bookkeeping field in every stored row was wrong for the same kind of reason (it said "3 blocks"). I corrected it before storing the rows. No number is affected.
+    - I typed a command that would have thrown away my uncommitted work. The sandbox's safety check refused it. Nothing was lost.
+    - My time estimates were off by almost a factor of two (see the 32-minute job).
+    - One new slow test of mine held a comparison that can never be true. The code was right. The test went out failing in commits 3eb6ec5 and b87289d and is corrected in the last commit of this run. CI may show failures for those two commits.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 15f. Decide the failed check with the fixed-state test. Then a larger basis in split jobs, two at a time. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
+- Status: in progress
