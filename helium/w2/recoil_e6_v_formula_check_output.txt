@@ -1,0 +1,6 @@
+R3 (W2), run 14: PYP16's E_v re-assembled from the paper's own printed inputs.
+A check of my transcription of the formula; NOT a comparison of a number of ours.
+
+state      re-assembled  printed (Table 3)   difference  rounding of inputs <=
+2^3S        -58.0480608          -58.04806      -7.6e-7                 2.5e-5
+2^3P        -52.9772098          -52.97721      +2.2e-7                 2.5e-5

@@ -308,3 +308,23 @@ def e6_recoil_contact_codata_check():
     radiative_recoil = (6 * sp.zeta(3) - 2 * sp.pi**2 * sp.log(2) + sp.Rational(35, 36) * sp.pi**2
                         - sp.Rational(448, 27)) * Z**5 / sp.pi**2
     return sp.simplify(h8 * density / pure_recoil), sp.simplify(h9 * density / radiative_recoil)
+
+
+def e6_recoil_ev_coefficients(E, E4, charge=Z):
+    """Run 14: the 27 coefficients c_i of E_v = sum_i c_i delta_M <Q_i>, the fifth of the seven
+    parts of the alpha^6 m^2/M correction (PYP16 = arXiv:1610.04060v1, herecoil.tex, eq. label
+    `Ev`, lines 893 to 906; my transcription, not checked blind). delta_M <Q_i> is the first-order
+    change of <Q_i> under H + x P^2/2, Q_1 to Q_30 are the operators of the paper's first table
+    (label `oprsQ`; Q_2, Q_5 and Q_10 do not occur), E is the nonrelativistic energy and E4 the
+    expectation value of the Breit Hamiltonian, both in atomic units.
+
+    Checked in recoil_e6_v_formula_check.py: with the paper's own printed delta_M <Q_i>, E and E4
+    these coefficients return the printed E_v of 2^3S and 2^3P. No number of this project enters
+    that check."""
+    R = sp.Rational
+    zc = sp.sympify(charge)
+    return {1: -E * zc / 8, 3: zc * (1 - 2 * zc) / 8, 4: R(3, 16) * zc, 6: -R(1, 24),
+            7: (E**2 + 2 * E4) / 4, 8: -R(9, 8) * E, 9: R(7, 8), 11: E * zc**2 / 2, 12: E * zc**2,
+            13: -E * zc, 14: -zc**2, 15: zc**3, 16: -zc**2 / 2, 17: -R(7, 4) * zc, 18: -R(9, 16) * zc,
+            19: zc / 2, 20: -zc**2 / 8, 21: zc**2 / 4, 22: zc**2 / 4, 23: R(13, 8), 24: zc / 2,
+            25: -R(1, 96), 26: -zc / 4, 27: -E / 8, 28: -zc / 2, 29: R(1, 4), 30: R(1, 8)}
