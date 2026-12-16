@@ -1,0 +1,30 @@
+Helium 2^3S: E'_A = <H'_A G' H'_A> (alpha^6 m), second-order sum in the S basis itself (estimates).
+plain: the sum as defined. transformed: second-order part without the logarithm at the nuclei,
+minus 2 <psi|(Q - <Q>)|f>, plus <psi|(Q - <Q>)|g>, Q = (Z^2/2)(ln r1 + ln r2) (NOTES.md 11c).
+
+'rule': the quadrature rule, H5's symmetric_rule or ea_prime.log_rule (more panels at the nuclei).
+
+Last column: <(Q-<Q>)g> minus (Z^4/4) Q11 = 4 <1/r1^2>, with H5's stored Q11 for the same Omega (zero
+for the exact state; a check of the logarithmic quadrature that uses no logarithm).
+
+rule      Omega    N  order  plain            transformed      second-order     <(Q-<Q>)f>       <(Q-<Q>)g>       <H'_A> - E4   <psi|g>   <(Q-<Q>)g> - 4 Q11
+symmetric     4   48      6  -14.806420060    -17.179073148    -0.076159127     16.890383308     16.677852594     -9.53e-5      +5.8e-06  -
+symmetric     4   48      8  -14.806969527    -17.181261960    -0.076154801     16.892571429     16.680035698     -1.04e-4      +9.8e-09  -
+symmetric     4   48     10  -14.806972746    -17.182134024    -0.076154787     16.893443317     16.680907398     -1.04e-4      +1.6e-11  -
+symmetric     6  118      6  -15.540009009    -17.185296126    -0.078968048     16.891707211     16.677086344     -1.65e-5      +6.0e-06  -4.69e-3
+symmetric     8  235      6  -15.942957745    -17.184981656    -0.079039891     16.891516677     16.677091588     +1.02e-5      +6.0e-06  -4.69e-3
+log           4   48      6  -14.806420060    -17.183336225    -0.076159127     16.894645515     16.682113931     -9.53e-5      +5.8e-06  -
+log           4   48      8  -14.806969527    -17.183755812    -0.076154801     16.895064771     16.682528532     -1.04e-4      +9.8e-09  -
+log           6  118      8  -15.540747683    -17.189979373    -0.078963357     16.896390585     16.681765155     -2.51e-5      +1.1e-08  -1.20e-5
+log           8  235      8  -15.943637747    -17.189664604    -0.079034914     16.896200058     16.681770425     +1.51e-6      +1.1e-08  -1.20e-5
+
+plain sum only (earlier runs of the same script without --regularized):
+Omega    N  order  plain            <H'_A> - E4
+    4   48      6  -14.806420060    -9.53e-5     
+    4   48      8  -14.806969527    -1.04e-4     
+    4   48     10  -14.806972746    -1.04e-4     
+    6  118      6  -15.540009009    -1.65e-5     
+    6  118     10  -15.540756904    -2.52e-5     
+
+Value by the rule (module docstring): E'_A = -17.189665, u = 1.5e-3
+  largest basis Omega = 8 at order 8; step from Omega = 6: +3.15e-4; quadrature step at Omega = 4 (order 6 -> 8): -4.20e-4

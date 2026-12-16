@@ -531,3 +531,91 @@ def test_spectator_function_of_the_s_state():
     inside = {(2, Fraction(4, 5)): mpmath.mpf(3), (0, Fraction(4)): mpmath.mpf(-1)}
     assert abs(sf.missing_fraction(inside, 2)) < mpmath.mpf(10) ** -60
     assert sf.missing_fraction(inside, 1) > mpmath.mpf("1e-3")
+
+
+# ------------------------------------------------------------------------------------------------
+# run 5: E'_A = <H'_A G' H'_A> (ea_prime.py): the second-order solver, the algebra of the
+# transformed sum, and the committed convergence table
+
+def test_second_order_solver_on_an_exact_identity():
+    """ea_prime.second_order_energy: if H' psi = (H - E) phi with phi in the basis (coefficients y),
+    the perturbed function is -(phi - <phi> psi) exactly, so <H' G' H'> = -y^T (H - E S) y / s and
+    <H'> = 0. Exact matrices, arb arithmetic, no quadrature."""
+    import flint
+
+    import ea_prime as ea
+    from rayleigh import build_components
+    from states import solve_state
+
+    st = solve_state("2^3S", 4, prec=256)
+    comp = build_components(st.basis, triplet=True)
+    H = comp.T - 2 * comp.V + comp.W
+    old = flint.ctx.prec
+    flint.ctx.prec = 256
+    try:
+        y = flint.arb_mat([[flint.arb((7 * k) % 11 - 5) / (3 + k % 4)] for k in range(len(st.basis))])
+        A = flint.arb_mat(H) - flint.arb_mat(comp.S) * st.energy
+        b = A * y
+        expect = -(y.transpose() * A * y)[0, 0] / st.s
+        value, mean, ortho = ea.second_order_energy(comp.S, H, st.x, st.energy,
+                                                    [b[k, 0] for k in range(len(st.basis))], prec=256)
+        assert float(expect.mid()) < -1                                  # E - H is negative off psi
+        assert float(abs((value - expect) / expect).upper()) < 1e-40
+        assert float(abs(mean).upper()) < 1e-15 and float(abs(ortho).upper()) < 1e-15
+    finally:
+        flint.ctx.prec = old
+
+
+def test_transformed_second_order_sum_algebra():
+    """NOTES.md 11c in exact arithmetic. (1) For a symmetric matrix H with eigenvector psi, any
+    symmetric Q and any f orthogonal to psi: with g = (H - E) Q psi and ft = f - g,
+    <f|G'|f> = <ft|G'|ft> - 2 <psi|(Q - <Q>)|f> + <psi|(Q - <Q>)|g>.
+    (2) For Q = lam ln r in three dimensions: lap Q = lam/r^2, grad Q = lam rhat/r,
+    [-lap/2, Q] F = -(lap Q) F/2 - grad Q . grad F, and lap(Q F) as ea_prime.vectors_regularized uses it."""
+    n = 5
+    H = sp.Matrix(n, n, lambda i, j: sp.Rational((3 * i + 5 * j + i * j) % 7 - 3, 2 + (i + j) % 3) if i <= j else 0)
+    H = H + H.T
+    Q = sp.Matrix(n, n, lambda i, j: sp.Rational((2 * i + 3 * j + 1) % 5 - 2, 1 + (i * j) % 4) if i <= j else 0)
+    Q = Q + Q.T
+    E = sp.Rational(-7, 3)
+    for j in range(n):                                     # make psi = e_0 an exact eigenvector
+        H[0, j] = H[j, 0] = 0
+    H[0, 0] = E
+    psi = sp.eye(n)[:, 0]
+    f = sp.Matrix([0] + [sp.Rational(k + 1, k + 3) for k in range(n - 1)])
+    A = (E * sp.eye(n) - H)[1:, 1:]
+
+    def G(v):
+        return sp.Matrix([0] + list(A.solve(sp.Matrix(v[1:]))))
+
+    g = (H - E * sp.eye(n)) * Q * psi
+    ft = f - g
+    shifted = Q - (psi.T * Q * psi)[0, 0] * sp.eye(n)
+    lhs = (f.T * G(f))[0, 0]
+    rhs = (ft.T * G(ft))[0, 0] - 2 * (psi.T * shifted * f)[0, 0] + (psi.T * shifted * g)[0, 0]
+    assert lhs == rhs and lhs != (ft.T * G(ft))[0, 0] and (psi.T * g)[0, 0] == 0
+
+    x, y, z, lam = sp.symbols("x y z lam", real=True)
+    r = sp.sqrt(x**2 + y**2 + z**2)
+    F = sp.Function("F")(x, y, z)
+    q = lam * sp.log(r)
+
+    def lap(u):
+        return sum(sp.diff(u, v, 2) for v in (x, y, z))
+
+    def dot(u, v):
+        return sum(sp.diff(u, c) * sp.diff(v, c) for c in (x, y, z))
+
+    assert sp.simplify(lap(q) - lam / r**2) == 0
+    assert all(sp.simplify(sp.diff(q, c) - lam * c / r**2) == 0 for c in (x, y, z))
+    commutator = -lap(q * F) / 2 + q * lap(F) / 2
+    assert sp.simplify(commutator - (-lap(q) * F / 2 - dot(q, F))) == 0
+    assert sp.simplify(lap(q * F) - (q * lap(F) + 2 * dot(q, F) + F * lam / r**2)) == 0
+    # why lam = Z^2/2: with Kato's cusp, psi = psi0 (1 - Z r1) near a nucleus, the two terms of H'_A psi
+    # that are singular like 1/r1^2 there, -(1/2)(Z/r1)^2 psi - (Z/4)(d psi/d r1)/r1^2, sum to
+    # -(Z^2/4) psi0/r1^2, and [H, Q] psi starts with -(lam/2) psi0/r1^2
+    Zs, rr, psi0 = sp.symbols("Z r psi0", positive=True)
+    cusp = psi0 * (1 - Zs * rr)
+    singular = -(Zs / rr) ** 2 * cusp / 2 - (Zs / 4) * sp.diff(cusp, rr) / rr**2
+    assert sp.limit(singular * rr**2, rr, 0) == -Zs**2 * psi0 / 4
+    assert sp.solve(sp.Eq(-lam / 2, -Zs**2 / 4), lam) == [Zs**2 / 2]
