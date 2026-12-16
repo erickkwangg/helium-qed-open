@@ -1780,3 +1780,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 19g. y under a new rule with r₁₂ on more rungs. Then ln k₀ when R3a's tables exist. The six other parts of the mα⁶ recoil row only if the owner says the gate needs them.
 - Status: in progress
+
+## 2026-12-16 10:30 UTC — R3 W2 lower orders, the competence gate (run 14)
+- Did:
+  - CI first: the latest full run on main passed (27836e9); nothing to fix.
+  - The owner had not answered, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist. So I followed run 13's plan: y once more. y says how the Bethe logarithm changes when the two electrons' momenta are coupled; the mα⁵ recoil row needs it.
+  - Wrote a new rule and pushed it with the code before any new run. Its basis has the distance between the electrons (r₁₂) in the low rungs from the start. Then ran four new pairs of runs, 14 to 24 minutes each.
+  - Pushed y and the row. Only then ran the comparison.
+  - One extra pair of runs outside the rule, to test a step I did not trust. No rule reads it. It was started before the rule was applied and read after the comparison.
+  - While the runs were going, three pieces of reading that need no computer time: a 2021 review, the CODATA 2010 paper, and PYP16 once more.
+  - Recorded claims P-095 and P-096 (`derived`).
+  - Tests: the fast set, on the final code and stored files: 527 passed, 6 skipped (12 minutes; the 225 slow tests are left to CI). It started before the notes were written and before the last test was added, so afterwards I ran the new and changed files in full: `tests/test_w2_recoil_y2.py`, `tests/test_w2_recoil_e6_v.py`, `tests/test_w2_recoil_y.py`, `tests/test_w2_r3.py`, and the slow `tests/test_w2_recoil.py`, which reads the changed table: 68 passed. I added no slow test.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **y = 0.004 774 8 (u 1.4 × 10⁻⁴).** Run 13 had 0.004 787 4 (u 3.8 × 10⁻⁴). The new u is 2.7 times smaller, so by the criterion fixed first this is the project's y. Every check of the rule holds.
+  - **The mα⁵ recoil row: −0.799 704 MHz (u 4.9 × 10⁻⁴) against the published −0.800: "agree".** U is 9.9 × 10⁻⁴, twice the published row's rounding. Run 13's row stays in the table as a cross-check; it agrees too.
+  - **The table: twenty-one rows have a value. Twenty agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value.** This is not a gate decision; humans judge the gate.
+  - **One thing did not go as I expected, and an extra pair of runs explained it.** My rule takes its value from the basis with r₁₂ in eight rungs. Its y lies 0.000 012 below the bases with six, and by the one test whose answer is known it is the worst of the five. I first took that for an artifact, like the misleading step of run 13. An extra pair outside the rule, with r₁₂ in ten rungs, gives the same y as eight, to 0.000 000 09. So the step is real, and eight rungs are enough.
+  - The wave function matters as much: a better one moves y by 0.000 013 the other way. That direction has no second step yet. u is ten times larger than either.
+  - More than half of u is one borrowed term: a stretching test from run 13's basis. It is a stand-in and probably too large. Without it u would be 6 × 10⁻⁵.
+  - **The formula for this row is printed in a 2021 review** (arXiv:2107.06134). Run 12 had read it from a pattern in an older paper; that reading was right. One sign in the review differs from ours; our hydrogen check, a second paper and the published row all need our sign.
+  - **The open question about a factor π in PYP16 has a second source.** CODATA 2010 prints both hydrogen results in closed form. Run 13 could check one of the two operators only in part; now both are checked in full. As printed, each gives the hydrogen result divided by π. This is still a question and not a claim of an error. If the π belongs there, the 2³S row changes by −5.8 kHz, which is 1.2 % of the anomaly.
+  - **A head start on the mα⁶ recoil row.** Its part E_v is a sum of 27 terms. I wrote the formula as code. With the paper's own printed inputs it returns the paper's printed E_v for both states, to 8 × 10⁻⁷. No number of ours is in that check.
+  - For the owner:
+    1. **Scope: I changed the plan for the case of no answer.** Runs 10 to 13 waited for your word before starting the rest of the mα⁶ recoil row. Now nothing else in R3 is left that the cloud sandbox can do. The task text names the recoil terms. R3 has cost $269 so far; the cap for this workstream is $3,000. So the next run starts that row, with E_v. To stop it, write so in the task entry or set R3 to `blocked`.
+    2. The π question needs an independent reading (the blind checker R3c, the expert). If it is confirmed, POLICIES.md asks for private disclosure first. I contacted nobody.
+    3. The rule for y was written knowing run 13's numbers and the published values. Three of its terms were not measured again in the new basis.
+    4. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+    5. K19's y and PYP16's Tables 1 and 2 have no target records.
+  - My own mistakes:
+    1. When the first new pair came in, I read its step as an artifact, and my commit message for the numbers says the rule's basis "is not the best one". The extra pair shows the step is real. The numbers are not affected.
+    2. Run 13's note said the large step "is gone" with r₁₂ in six rungs. True, but six rungs agreed with none partly by luck: eight rungs move y again, by a tenth as much, and stay there.
+    3. I started the fast tests before the comparison had changed the stored table. That run had already loaded the old table test and would have failed on it, so I stopped it and started the set again on the final files. It cost eight minutes of one core.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 20g. E_v of the mα⁶ recoil row, under a rule written first; then its other parts. ln k₀ when R3a's tables exist. No further run is planned for y.
+- Status: in progress

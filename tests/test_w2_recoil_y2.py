@@ -113,3 +113,25 @@ def test_stored_output_follows_from_the_stored_runs():
         assert abs(u_row / mpmath.mpf(stored["u"]["E51_MHz"]) - 1) < 5e-3
         expected = recoil_y2.OUT if stored["replaces_run13"] else recoil_y2.RUN13_OUT
         assert recoil_y2.e5_recoil_source() == expected
+
+
+def test_diagnostic_pair_with_r12_on_ten_rungs():
+    """A diagnostic OUTSIDE the rule (NOTES.md 20d), started before the rule was applied and read
+    after the comparison: the family c128 with r12 on the rungs with alpha < 512 (ten rungs; 1030
+    functions).  Its y is 9e-8 from c128 and its sum-rule derivative is the same, so the step of the
+    cut from six to eight rungs (-1.33e-5) is real and that direction is converged at eight rungs.
+    The rule does not read these files, and the stored value does not depend on them."""
+    runs = {tag: json.loads((W2 / "recoil_y_runs" / f"diagnostic_run14_c512_{tag}.json").read_text()) for tag in "pm"}
+    assert all(r["n_p"] == 1030 and r["n_s"] == 235 and r["low_below"] == "512" and r["cmax_low"] == 1
+               and r["steps"] == 14 for r in runs.values())
+    assert (runs["p"]["mass_polarization"], runs["m"]["mass_polarization"]) == ("1/100", "-1/100")
+    y = (mpmath.mpf(runs["p"]["lnk0"]) - mpmath.mpf(runs["m"]["lnk0"])) * 50
+    c128 = mpmath.mpf(recoil_y2.pair("c128")["d_lnk0"])
+    c32 = mpmath.mpf(recoil_y2.pair("c32")["d_lnk0"])
+    assert abs(y - c128) < 1e-7 and abs((y - c32) + mpmath.mpf("1.335e-5")) < 1e-8
+    derivative = (mpmath.mpf(runs["p"]["D"]) - mpmath.mpf(runs["m"]["D"])) * 50
+    own = recoil_y2.own_references()[235]
+    assert abs(float(derivative / own - 1) + 0.000805) < 2e-6
+    assert "diagnostic_run14_c512" not in recoil_y2.STEMS.values()
+    stored = json.loads((W2 / recoil_y2.OUT).read_text())
+    assert "c512" not in stored["pairs"] and stored["rule_outcome"] == "the value of c128"

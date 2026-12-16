@@ -28,6 +28,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 13 (2026-12-16): in progress.** The mα⁵ recoil row has a value (section 19). y, the part of the Bethe logarithm's mass dependence that mass polarization causes, is computed with our own code: the atom with H + κ p⃗₁·p⃗₂ at κ = ±1/100, the exact matrix of p⃗₁·p⃗₂ on the ³P basis (new; four exact checks), and a rule pushed before its runs. **y = 0.004 787 4 (u 3.8 × 10⁻⁴), and E^(5,1) = c₀ + c₁y = −0.799 735 MHz (u 1.07 × 10⁻³) against PYP21's −0.800: "agree"**, with U = 1.6 × 10⁻³, three times the reference's half last digit, so a weak statement. Two thirds of u is one direction of the rule: one power of r₁₂ on the four lowest rungs moves y by 2.7 %. A diagnostic pair outside the rule, with r₁₂ on six rungs, moves y by 1.7 × 10⁻⁷ only and passes the sum-rule test best, so that step looks like an artifact of the cut; the rule's u keeps it, and a new rule in the next run can be much sharper (19c, 19g). **E_vii, the contact part of the mα⁶ recoil row, is −11.867 154 6 (u 5.5 × 10⁻⁵) and agrees with PYP16 Table 3**; the other six parts (0.45 kHz together) are not computed, so that row has no value. **An open question, recorded and not resolved (19f):** as printed, PYP16's H₈ and H₉ give on hydrogen the cited hydrogen results divided by π; the published E_vii follows the printed form, in PYP16 and in the companion paper on singlets; with the π the 2³S row would change by −5.82 kHz. It is not a claim of an error. Twenty rows have a value: nineteen agree, and one, the oldest E′_A cross-check, is in between; one row has no value. 19g is the plan. Still missing: the six other parts of the mα⁶ recoil row (a question of scope for the owner), a sharper y, and the sharp ln k₀ (task R3a).
 
+**Status after run 14 (2026-12-16): in progress.** y is 2.7 times sharper (section 20). Under a second rule, pushed before its runs, in a family that has r₁₂ on the low rungs from the start: **y = 0.004 774 8 (u 1.41 × 10⁻⁴), and E^(5,1) = −0.799 704 MHz (u 4.9 × 10⁻⁴) against PYP21's −0.800: "agree"**, with U = 9.9 × 10⁻⁴, twice the reference's half last digit. By the criterion fixed first this is the project's row; run 13's row stays beside it as a cross-check. The family the rule takes its value from (r₁₂ on eight rungs) passes the sum-rule test worst of the five, and its y lies 1.2 × 10⁻⁵ below the families with r₁₂ on six rungs; a diagnostic pair outside the rule (ten rungs) agrees with it to 9 × 10⁻⁸, so that step is real and the cut is converged there (20b, 20d). More than half of u is a borrowed proxy, the scaling test of run 13. Twenty-one rows have a value: twenty agree, and one, the oldest E′_A cross-check, is in between; the mα⁶ recoil row has no value. Three facts from the literature (20e, 20f): a 2021 review prints the mα⁵ recoil formula as run 12 read it; **the open question about π in PYP16's H₈ and H₉ has a second source (CODATA 2010) and now covers the whole of H₉**, still as a question and not as a claim of an error; and PYP16's formula for E_v is code that returns the paper's printed E_v from the paper's printed inputs. 20g is the plan: unless the owner says the gate does not need the mα⁶ recoil row, the next run starts it with E_v. Still missing: that row (six of seven parts), and the sharp ln k₀ (task R3a).
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -1360,3 +1362,109 @@ Order of events:
   2. **The Bethe logarithm:** when the tables of R3a exist, apply the rule in the docstring of `bethe_family_spark.py`, push the value, then compare. A sharper ln k₀ shrinks u(c₀) from 1.4 × 10⁻⁴ MHz to about 10⁻⁵.
   3. **The mα⁶ recoil row**, if the owner says the gate needs it: E_v first (27 derivatives of existing operators), then the new operators of E_vi, then E_i to E_iv.
   4. Optional, as before: E_D at Ω_D = 10; the noisy Ω = 18 row of E_Q; the point quantities in long double for E′_A at Ω ≥ 14.
+
+## 20. Run 14 (2026-12-16): y in a family with r₁₂ on the rungs, under a new rule; three things read in the literature; PYP16's formula for E_v
+
+Preregistered work; all numbers are **estimates**. Not blind: everything of run 13, K19's printed a₁ and PYP21's −0.800 MHz were known to the agent. The code and the rule were pushed (536fca1, 09:36:36 UTC) before any of the new runs was started (09:36:39); our numbers were pushed before `compare_w2.py` was run on them. The order of events is in 20c.
+
+### 20a. Why this run, and the rule (docstring of `recoil_y2.py`), fixed in 536fca1 before any of its runs
+
+- **No commit of the owner** since run 13, and the tables of R3a do not exist. So item 1 of the plan of 19g: y once more, in a family that has r₁₂ on the rungs from the start.
+- **Families.** All at 14 rungs, on the common ladder of run 13 (ratio 2 from 1/2, product rungs a ≤ 4, b ≤ 3, Ω_sec = 3, 320 bits, κ = ±1/100), with Ω_bulk = 4 and Ω_S = 8 unless said:
+  - c32: one power of r₁₂ on the rungs with α < 32 (six rungs; 870 functions). This is run 13's diagnostic pair, stored and seen; it was not run again.
+  - c128: r₁₂ on the rungs with α < 128 (eight rungs; 950 functions). New.
+  - c32x: c32 with Ω_bulk = 5 (912 functions). New.
+  - c32s: c32 with Ω_S = 10 (411 S functions). New.
+  - q32, optional: a second power of r₁₂ on the rungs with α < 32 (1110 functions). New.
+- **Value:** y of c128. **u:** twice the step of the cut (c128 against c32), twice the step of the bulk sets, of the S state, and of the second power if q32 is stored when the rule is applied; and three terms taken from run 13's stored runs and not measured again: twice the whole change of the ladder from 14 to 22 rungs (the value is taken at 14 rungs), the step in κ, and the error of the scaling test t22 in full.
+- **No value** if a required run is missing at 10:30 UTC; if the sum rule's derivative of c128 lies more than 0.15 % from Z dQ₁ of its own S basis; or if a solver check of c128 is above 10⁻³⁰.
+- **Which y is the project's:** the new one only if its u is smaller than run 13's (3.76 × 10⁻⁴). `compare_w2.py` reads that choice from `recoil_y2.e5_recoil_source()` and lists the other row beside it as a cross-check. Fixed in the same commit.
+- **Chosen knowing run 13's numbers:** the guard of 0.15 % (the families that misled run 13 are 0.30 to 0.49 % off by this measure, c32 is 0.03 % off), and the family c32 as the starting point.
+- **Not measured in the new family, and why:** the ladder and the scaling test need 22 rungs, which is 1190 functions here, about 30 minutes for each run; the pair for the step in κ would be one more pair of 12 minutes. The three terms are 1.7 × 10⁻⁶, 1.2 × 10⁻⁶ and 8.0 × 10⁻⁵, so the scaling test is by far the largest, and it is a proxy: scaling moves every energy, p⃗₁·p⃗₂ does not.
+
+### 20b. The runs, and y by the rule (`recoil_y_runs/run14_*.json`, `e5_recoil_run14_23S.json`, `.txt`)
+
+The last column is the sum rule's derivative, [D(+κ) − D(−κ)]/(2κ), relative to Z dQ₁ of the run's own S basis (0.054 547 8 at Ω_S = 8, 0.054 620 3 at Ω_S = 10); its exact value is zero.
+
+| family | what differs from c32 | N_P | N_S | y = Δ ln k₀/2κ | step from c32 | sum rule's derivative |
+|---|---|---|---|---|---|---|
+| c32 | (r₁₂ on six rungs; run 13's pair) | 870 | 235 | 0.004 788 013 7 | | −0.032 % |
+| c128 | r₁₂ on eight rungs | 950 | 235 | **0.004 774 750 8** | −1.33 × 10⁻⁵ | −0.081 % |
+| c32x | Ω_bulk = 5 | 912 | 235 | 0.004 786 928 1 | −1.09 × 10⁻⁶ | −0.011 % |
+| c32s | Ω_S = 10 | 870 | 411 | 0.004 800 726 2 | +1.27 × 10⁻⁵ | −0.007 % |
+| q32 | a second power of r₁₂ on the six rungs | 1110 | 235 | 0.004 786 159 6 | −1.85 × 10⁻⁶ | −0.0015 % |
+
+- **Every guard holds.** The sum rule's derivative of c128 is 0.081 % below Z dQ₁ of its own S basis (guard 0.15 %). Its solver checks are at 5.6 × 10⁻³² (guard 10⁻³⁰). All eight new runs were stored at 10:15:03 UTC, so q32 is in u.
+- **Value by the rule: y = 0.004 774 751 (the row c128), u = 1.41 × 10⁻⁴.** The terms of u: the cut 2.65 × 10⁻⁵; the bulk sets 2.2 × 10⁻⁶; the S state 2.54 × 10⁻⁵; the second power 3.7 × 10⁻⁶; and from run 13's runs the ladder 1.7 × 10⁻⁶, κ 1.2 × 10⁻⁶ and the scaling test 8.05 × 10⁻⁵.
+- **u is 3.0 % of y** (run 13: 7.8 %), and 57 % of it is the scaling test of run 13's family. Without that term u would be 6.1 × 10⁻⁵.
+- **It replaces run 13's y** (0.004 787 352, u 3.76 × 10⁻⁴) as the project's, by the criterion fixed first: its u is 2.7 times smaller. The two differ by 1.26 × 10⁻⁵, a thirtieth of run 13's u.
+- **Not as I expected: the family the rule takes its value from passes the sum-rule test worst.** By that test, the one with a known answer, the order is q32 (0.0015 %), c32s, c32x, c32 and last c128 (0.081 %). And y of c128 lies 1.1 to 1.3 × 10⁻⁵ below the three other families with the same S state, which agree among themselves to 1.9 × 10⁻⁶. When I saw this (09:53) I took the step for an artifact of the cut, like the larger one of run 13.
+- **A diagnostic pair outside the rule says the step is real (20d).** With r₁₂ on ten rungs y is the same as with eight, to 9 × 10⁻⁸, and so is the sum rule's derivative. So the cut is converged at eight rungs, and the rule's family is the right one in that direction. Its sum-rule residual of 0.08 % must then come from the other directions; each of them, measured at six rungs, brings the sum rule closer.
+- **The value is not changed by any of this.** The rule fixed the family before its runs, and u holds twice each step.
+- **The cut for r₁₂ converges, but not step by step.** y at 14 rungs with r₁₂ on no, four, six, eight and ten rungs: 0.004 788 18, 0.004 916 25, 0.004 788 01, 0.004 774 75, 0.004 774 66. Both things run 13 saw were misleading: the large step at four rungs, and the agreement of six rungs with none to 1.7 × 10⁻⁷. Why four rungs do harm is still not understood.
+- **The S state matters as much as the cut, with the other sign.** Ω_S 8 → 10 moves y by +1.271 × 10⁻⁵; in run 13's family it was +1.273 × 10⁻⁵, so this step does not depend on the P basis. The next step (Ω_S = 12) is not measured. It is the largest open direction after the scaling term.
+- **For information, not a comparison:** K19's printed a₁ is 0.004 785 558. The rule's value lies 1.08 × 10⁻⁵ below it; q32 lies 6.0 × 10⁻⁷ above it, c32x 1.4 × 10⁻⁶ above, c32 2.5 × 10⁻⁶ above, c32s 1.52 × 10⁻⁵ above. **Seen, and used for nothing:** c32 plus all five measured steps (cut, bulk sets, S state, second power, ladder) is 0.004 783 7, which is 1.9 × 10⁻⁶ below a₁. That is arithmetic on steps measured one at a time, not a value; I did it after the rule was applied, and a later rule that adds steps would be written knowing it.
+- Costs (seconds, one core each, four at a time): c128 1008; c32x 855; c32s 870; q32 1421.
+
+### 20c. The mα⁵ recoil row and the comparison (`e5_recoil_run14_23S.json`, `compare_w2_output.txt`), and the order of events (UTC)
+
+- **E^(5,1), helium minus He⁺(1s), = c₀ + c₁y = −0.799 704 3 MHz (u 4.9 × 10⁻⁴).** c₁y = −0.011 785 8 MHz. u = u(c₀) + |c₁| u(y) = 1.41 × 10⁻⁴ + 3.49 × 10⁻⁴.
+- **Comparison** (run at 10:15:33, after 7159665 was pushed at 10:15:30): against PYP21 Table 6's −0.800 MHz the difference is +2.96 × 10⁻⁴ with U = 9.9 × 10⁻⁴ (the reference's half last digit plus our u): **agree**. U is twice the reference's half last digit (run 13: three times). With this u the row would "agree" for any y between 0.0045 and 0.0053.
+- **Run 13's row stays in the table as a cross-check** ("E^(5,1), run 13": −0.799 735 4, u 1.07 × 10⁻³, agree). The two rows differ by 3.1 × 10⁻⁵ MHz.
+- **Where the table stands. Twenty-one rows have a value: twenty agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value;** one of its seven parts is compared (19e). This is not a gate decision.
+- **What limits the row now:** |c₁| u(y) = 3.5 × 10⁻⁴ MHz, of which 2.0 × 10⁻⁴ is the scaling-test term; and u(c₀) = 1.4 × 10⁻⁴ MHz, which is u of our ln k₀ (R3a).
+
+Order of events:
+
+1. 09:29 to 09:34: journal, task entry, section 19, the code to reuse. No owner commit since run 13; no tables of R3a.
+2. 09:34 to 09:36: `recoil_y2.py` with the rule, the change in `compare_w2.py`, the test file (4 passed, 1 skipped). 09:36:36, commit 536fca1. 09:36:39: the queue of eight runs started, four at a time (c128 and q32 first).
+3. 09:38 to 09:41: the 2021 review and CODATA 2010 downloaded and read; the second check of H₈ and H₉ (71cd5b3, 09:42).
+4. 09:53:30: c128 read (y, its step and its sum rule). 09:55 to 09:59: PYP16 downloaded again (same SHA-256); its final formula, both tables of operators and Table 3 read; E_v re-assembled from the paper's printed inputs (f2d4c3d, 09:59).
+5. 10:00:25: q32 read. 10:08:00: c32x read. 10:08:24: one diagnostic pair outside the rule started (20d). 10:15:03: the last run stored.
+6. 10:15:11: the rule applied (`recoil_y2.py --assemble`). 10:15:30: 7159665 pushed, our y and the row. 10:15:33: `compare_w2.py`; its table is in e2966bc (10:16:08).
+7. 10:16 to 10:28: the fast tests on the final code and stored files (a first start at 10:08 was stopped at 10:16: it had loaded the table test before the comparison changed the table). 10:27:44: the diagnostic pair read (20d).
+- The rule names 10:30 as the time at which it is applied. It was applied at 10:15:11, when every run it names, the optional pair included, was stored; no later run could have changed its outcome.
+
+### 20d. One diagnostic pair outside the rule: r₁₂ on ten rungs (`recoil_y_runs/diagnostic_run14_c512_*.json`)
+
+- **Why.** The step of the cut (−1.33 × 10⁻⁵) came with a worse sum rule, as the misleading step of run 13 had. So one more point in that direction, beyond the rule's value.
+- Started at 10:08:24, after c128, q32 and c32x had been read and before the rule was applied (10:15:11); finished and read at 10:27:44, after the comparison (10:15:33). No rule reads it; one test does.
+- **The family c128 with r₁₂ on the rungs with α < 512** (ten rungs; 1030 functions; 1150 s for each run): y = 0.004 774 659 4. That is 9.1 × 10⁻⁸ below c128 and 1.335 × 10⁻⁵ below c32. Its sum rule's derivative is 0.0805 % below Z dQ₁ of its own S basis (c128: 0.0806 %). Solver checks 5.6 × 10⁻³².
+- **Reading.** The cut for r₁₂ is converged at eight rungs to 10⁻⁷. The rule's term for it (twice the step from six to eight rungs, 2.65 × 10⁻⁵) is therefore generous, and the value's family is not an outlier of the cut. The sum-rule residual of 0.08 % stays, so it belongs to the bulk sets, the powers of r₁₂ and the S state, not to the cut.
+- **It changes no value and no u.** For information, not a comparison: it lies 1.09 × 10⁻⁵ below K19's a₁, like c128.
+
+### 20e. Three things read in the literature while the runs were going (no number of ours changes)
+
+- **The formula for the mα⁵ recoil row is printed in a later review.** Run 12 read E^(5,1) = 2⟨H⁽⁵⁾ (E − H)⁻¹′ δ_M H⟩ + ⟨δ_M H⁽⁵⁾⟩ by the pattern of the printed E^(4,1), because PPY17 prints only δ_M H⁽⁵⁾ (18a). Yerokhin, Patkóš and Pachucki, Symmetry **13**, 1246 (2021), arXiv:2107.06134v1 (`heatom5b_submitted.tex`, lines 935 to 939; e-print SHA-256 58ea5138…08b41af0, downloaded 2026-12-16; v1 is the only version; my transcription, not checked blind) prints this form as its E_M⁽⁵⁾, with δ_M H = P⃗²/2M (its eq. label `eq:27`) and the same δ_M H⁽⁵⁾. So that reading no longer rests on a pattern and on the hydrogen check alone.
+- **One sign in that review differs from ours.** Its line 959 prints δ_M ln k₀ = 1 + δ_{p₁p₂} ln k₀. This project uses δ_M ln k₀ = −1 + y (18a): the scaling part is −1, because every energy is multiplied by the reduced mass. With −1 the formula equals the hydrogen recoil results identically, K19 writes the same split (β_M = β_∞ + ln(μ/m_e) + a₁ m_e/M), and the published row is reproduced. With +1 the row would move by 2c₁ = −4.9 MHz. I read the printed sign as a misprint or as a different convention; it is noted for the blind checker and is not a claim.
+- **The open question of 19f, with a second source and now for the whole of H₉.** Run 13 could set only the vacuum-polarization part of the printed H₉ against a hydrogen result, because the review it used prints an older numerical value for the electron-line part. CODATA 2010 (Mohr, Taylor and Newell, Rev. Mod. Phys. **84**, 1527 (2012), arXiv:1203.5425v1, `paper.tex`; e-print SHA-256 0196d65d…cf101a2c, downloaded 2026-12-16; my transcription, not checked blind) prints both hydrogen results in closed form:
+  - pure recoil (eq. labels `err60etc` and `errd60s`, lines 973 to 986): E_R = (m_e/m_N)(Zα)⁶/n³ m_e c² [D₆₀ + …] with D₆₀ = 4 ln 2 − 7/2 for nS states;
+  - radiative recoil (eq. label `radrec`, lines 1765 to 1775): E_RR = (m_r³/m_e²m_N) α(Zα)⁵/(π²n³) m_e c² [6ζ(3) − 2π² ln 2 + 35π²/36 − 448/27 + …] for l = 0.
+  - Divided by π², the bracket of E_RR is term by term the bracket that PYP16 prints in H₉ (numerically −1.364 490). So the comparison now covers all of H₉.
+  - **The check** (`w2_formulas.e6_recoil_contact_codata_check`, exact, SymPy; one test): on hydrogen-like 1s, where ⟨δ³(r)⟩ = Z³/π, the printed H₈ and the whole printed H₉ each give the hydrogen result divided by π.
+  - This is one more fact for the reader who will judge 19f. **It is still not a claim of an error**, nothing was compared, and E_vii of 19e is unchanged. The size if the π belongs there is as in 19f: −5.82 kHz in the 2³S row.
+
+### 20f. PYP16's formula for E_v as code, checked on the paper's own numbers (no number of ours)
+
+- **Why now.** E_v is the part of the mα⁶ recoil row that the next run can compute (20g), and its formula has 27 coefficients to transcribe. Done while the y runs were going.
+- **The formula** (`w2_formulas.e6_recoil_ev_coefficients`; PYP16, `herecoil.tex`, eq. label `Ev`, lines 893 to 906; my transcription, not checked blind): E_v = Σ c_i δ_M⟨Q_i⟩ over Q₁, Q₃, Q₄, Q₆ to Q₉ and Q₁₁ to Q₃₀, with coefficients that hold Z, the energy E and the Breit energy E⁽⁴⁾.
+- **The check** (`recoil_e6_v_formula_check.py`, `recoil_e6_v_formula_check_output.txt`; three tests). With the paper's own printed δ_M⟨Q_i⟩ (its first table of operators), E and E⁽⁴⁾, all typed by me in this run, the formula gives −58.048 060 8 for 2³S and −52.977 209 8 for 2³P. Printed in its Table 3: −58.048 06 and −52.977 21. The differences are −7.6 × 10⁻⁷ and +2.2 × 10⁻⁷; rounding of the 27 printed inputs allows 2.5 × 10⁻⁵.
+- **What it settles.** The transcription of the 27 coefficients. That E⁽⁴⁾ in the formula is the printed Breit expectation value (−2.164 477 972 for 2³S; ours is −2.164 478 00, section 8). And that Table 3 lists E_v of the atom itself, with nothing subtracted for He⁺(1s): the paper's hydrogen appendix shows that E_i to E_vi together are Z⁶(1/2n⁶ − 1/n⁵ + 3/8n⁴ + 1/8n³) for a hydrogen-like nS state, which vanishes for n = 1 (eq. label `D31`).
+- **What it is not:** a comparison of a number of ours. Our own δ_M⟨Q_i⟩ exist for Q₁ and Q₉ only. **Seen by the agent in this run:** both tables of operators of PYP16 in full, that is all printed ⟨Q_i⟩ and δ_M⟨Q_i⟩ of 2³S and 2³P, and Table 3. Tables 1 and 2 have no target records.
+
+### 20g. Items for the owner, and the plan for the next run (replaces the plan of 19g)
+
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **The rule of this run was written knowing run 13's numbers, K19's a₁ and the published row.** Its guard of 0.15 % and its starting family were chosen from them (20a).
+  2. **Three terms of u are taken from run 13's family and were not measured again** in the family with r₁₂ on the rungs: the ladder, κ, and the scaling test. The scaling test is 57 % of u and is a proxy. Whether it belongs in u in full, as run 13's rule decided, is a judgment.
+  3. **The rule's value family passes the sum-rule test worst of the five** (20b), and a diagnostic pair run outside the rule supports it all the same (20d). The value and u are as the rule fixed them.
+  4. **Scope, open since run 10, and what I decided for the case of no answer.** Runs 10 to 13 waited for the owner's word before starting the rest of the mα⁶ recoil row. After this run nothing else in R3 is left that the cloud sandbox can do: y is as sharp as the reference's rounding, and ln k₀ waits for R3a on the Spark. The task's "Do" names the recoil terms "as the reference includes them". R3 has cost $269 in thirteen logged runs; W2's cap is $3,000. So unless the owner says the gate does not need that row, the next run starts it, E_v first. To stop that, say so in the task entry, or set R3 to `blocked`.
+  5. **The factor π of 19f** now has a second source and covers all of H₉ (20e). It still needs an independent reading, and a decision under POLICIES.md if it is confirmed. I contacted nobody.
+  6. **Target records.** K19's a₁ and PYP16's Tables 1 and 2 have none. With them, y and the 27 terms of E_v could be rows of the table.
+  7. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀; it would also take u(c₀) of the recoil row from 1.4 × 10⁻⁴ MHz to about 10⁻⁵.
+- **Plan for the next run.**
+  1. **E_v of the mα⁶ recoil row** (published −58.048 06; it cancels against E_vi = +56.945 69 to 2 %). It needs the 27 derivatives δ_M⟨Q_i⟩. `recoil_e5.solve_at` already gives the state of H + x P⃗²/2 at x = 0, ±h, ±2h as an object that the operator codes of H3 and H5 accept (`helium/checks/h5/run_h5.run_one(st, n)` takes about a minute at Ω = 12; H3's code for Q₃, Q₆, Q₇, Q₉, Q₁₈, Q₂₅). So it is mostly existing code at five states. Write the rule before the rows (Ω = 8, 10, 12; a quadrature-order step; the scaling law under H + tT as a check with a known answer for every operator); push E_v before `compare_w2.py`; then a row "E_v of E^(6,1)" against PYP16 Table 3. Cautions: the largest terms are of order 30 to 70, so each δ_M⟨Q_i⟩ is needed to about 10⁻⁷; H5's double-precision quadratures lose digits above Ω = 14 (8b); check PYP16's Q₁ to Q₃₀ against P06's operator by operator; and the printed δ_M⟨Q_i⟩ have been seen.
+  2. **E_vi:** nineteen new operators (Q₃₁ to Q₅₀ without Q₃₃), most with P⃗ = p⃗₁ + p⃗₂, in the unperturbed state.
+  3. **E_i to E_iv:** the change of the four second-order sums under P⃗²/2, and three new operators δ_M H_R, δ_M H_B, δ_M H_C.
+  4. **ln k₀** by its rule (docstring of `bethe_family_spark.py`) when the tables of R3a exist; push the value, then compare.
+  5. **y:** no further run is planned. If the row should be sharper than the reference's rounding: the scaling test at 22 rungs in a family with r₁₂ on eight rungs (1270 functions, more than 30 minutes for each run, so a job for the Spark), Ω_S = 12, and the bulk sets and the second power of r₁₂ measured at eight rungs.
