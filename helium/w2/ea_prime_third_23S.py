@@ -117,6 +117,61 @@ guard of 1e-6, so the rule gives NO value from the row of Omega = 14 (-17.189817
 that reason: a change of the printed text only, made after the outcome was known. The other checks all
 hold for that row, although diagnostics outside the rule show that it is degraded by rounding in two
 places (NOTES.md 16b to 16d); a later rule needs a check for that.
+
+Rule of run 11 for a row of Omega = 13 (written on 2026-12-16 at about 06:15 UTC and pushed BEFORE any
+job of that row was started; nothing above is changed). The owner had still not answered the question
+of NOTES.md 15d, so run 9's rows are still not read under an amended check, and item 2 of the plan of
+NOTES.md 16f applies: a new row between the last sound one (Omega = 12) and the one that rounding
+spoiled (Omega = 14). What the agent had seen by then: all of runs 9 and 10 (the rows of Omega = 6, 10,
+12 and 14 with their checks and diagnostics, the two numbers given "for information") and the
+published value; of Omega = 13 the size of its basis (812) and run 10's probe, the rounding test at
+order 6 (two summation orders differ by 7.2e-9; it shows a second-order part at order 6, -0.0392162,
+which lies some 1e-5 from an order-10 value). The rule applies as soon as the store holds a row of
+Omega = 13; until then everything above stands.
+  - rows not used: a row whose rounding term is above the guard (1e-6) is used neither for the value
+    nor for a step (the wording of run 8's guard, ea_prime_23S.py). That is the row of Omega = 14
+    (2.4e-6, the outcome of run 10's rule). It lies farther from the published value than the row of
+    Omega = 12 does; it is left out because it failed a guard fixed before it existed, and for no
+    other reason.
+  - production jobs, fixed in advance: (1) the row of Omega = 13 at order 10 (long double, log_rule,
+    chunks of 250 points) in eight blocks of points, four at a time; (2) ea_prime_third_fixed_state.py
+    on its stored blocks with OMEGA_SMALL = 12; (3) the expectation values alone at Omega = 13 and
+    order 12 (`ea_prime.py --omegas 13 --n 12 --third --psi-only --chunk 3000`, stored in
+    ea_prime_third_expectation_o13_23S.json); (4) run 10's coefficient test at Omega = 13
+    (`ea_prime_third_coefficients.py ea_prime_third_coefficients_o13.json 13`: order 6, two draws, the
+    script's seed). The rounding test at Omega = 13 is run 10's probe, used as stored. Nothing else
+    enters the rule.
+  - value: the row of Omega = 13 at order 10.
+  - u: twice its step from the row of Omega = 12 at order 10; plus twice the quadrature step, which is
+    the larger in size of (q1) the expectation part of Omega = 13 at order 12 minus the one at order 10
+    (the second-order part does not depend on the order at this level: NOTES.md 16g) and (q2) the step
+    of the rows of Omega = 6 between orders 10 and 12 (the term of the rules above); plus two rounding
+    terms, added linearly: A, the two summation orders at Omega = 13, and B, the largest change of the
+    expectation part among the draws of the coefficient test at Omega = 13 (the rounding that the
+    summation test cannot see: NOTES.md 16d, item 3).
+  - guard: no value if A or B is missing or above 1e-6.
+  - checks that must hold: the four above that are not Hylleraas' principle, for every row used (Omega
+    = 13, 12 and 10 at order 10, Omega = 6 at orders 10 and 12) and for the expectation values at order
+    12 of Omega = 13 and 12; run 10's check at a fixed state, for the row of Omega = 13 against the
+    basis of Omega = 12; and three new ones, meant for a row that rounding has degraded without
+    tripping the guard (run 10 found that the rule had no such check: NOTES.md 16c). Each compares a
+    step at Omega = 13 with the same step one basis earlier, uses no reference value, and fails for
+    the row of Omega = 14:
+      (a) the row's step from Omega = 12 to 13 is not larger in size than its step from Omega = 10 to
+          12 (8.2e-7; from Omega = 12 to 14 it was 2.5e-6);
+      (b) the fall of the second-order part at the fixed state of Omega = 13, from the basis of Omega
+          = 12 to that of 13, is not larger than the fall at the state of Omega = 12 from the basis of
+          10 to that of 12 (7.0e-8; at the state of Omega = 14 it was 3.9e-7);
+      (c) the quadrature step (q1) differs by less than 1e-7 from the same step at Omega = 12
+          (-5.33e-7, ea_prime_third_expectation_23S.json; at Omega = 14 it differed by 6.3e-7).
+    (a) and (b) are not theorems: a sound row can fail them, and then the rule gives no value.
+  - if a job of (1) to (4) is not finished by 07:12 UTC of this run, the rule gives no value in this
+    run; what is finished is stored, and the missing jobs are the first of the next run, under this
+    same text.
+  - the project's E'_A row: the criterion above, unchanged (this value if and only if the rule gives
+    one and its u is smaller than the u of both older values).
+Written knowing the rows of runs 9 and 10 and the published value; the thresholds of (a) to (c) are
+numbers of those runs. Whether a value so obtained counts is for the owner to judge.
 """
 
 import argparse
@@ -135,6 +190,10 @@ GUARD = Decimal("1e-6")
 OTHER_VALUES = ("ea_prime_ee_23S.json", "ea_prime_23S.json")
 FIXED_STATE = HERE / "ea_prime_third_fixed_state.json"
 FIXED_STATE_FROM = 14        # run 10: a value whose row has Omega >= 14 is judged by the check at a fixed state
+RUN11_OMEGA = 13             # run 11: as soon as the store holds a row of this Omega, the rule of run 11 applies
+EXPECTATION = {13: HERE / "ea_prime_third_expectation_o13_23S.json", 12: HERE / "ea_prime_third_expectation_23S.json"}
+COEFFICIENTS = {13: HERE / "ea_prime_third_coefficients_o13.json"}
+STEP_TOLERANCE = Decimal("1e-7")
 
 
 def load():
@@ -174,11 +233,82 @@ def fixed_state_check(row, omega_small):
             t["large_minus_small"])
 
 
+def expectation_only(omega, n=12):
+    """The stored expectation values alone (`ea_prime.py --third --psi-only`) of this Omega and order, or None."""
+    path = EXPECTATION.get(omega)
+    if path is None or not path.exists():
+        return None
+    hits = [r for r in json.loads(path.read_text())["rows"]
+            if r.get("psi_only") is True and r.get("third") is True and (r["omega"], r["quadrature_n"]) == (omega, n)]
+    return hits[0] if hits else None
+
+
+def coefficient_term(omega):
+    """Run 11's second rounding term: the largest |change of the expectation part| among the (at least two)
+    draws of the coefficient test at this Omega (ea_prime_third_coefficients.py), or None if it is not stored."""
+    path = COEFFICIENTS.get(omega)
+    if path is None or not path.exists():
+        return None
+    hits = [r for r in json.loads(path.read_text())["rows"] if r["omega"] == omega]
+    if not hits or len(hits[0]["draws"]) < 2:
+        return None
+    return max(abs(Decimal(repr(d["expectation_part"]))) for d in hits[0]["draws"])
+
+
+def fixed_state_fall(omega_state, omega_small, n):
+    """large_minus_small of the stored fixed-state test of this state, sub-basis and order, or None."""
+    tests = json.loads(FIXED_STATE.read_text())["rows"] if FIXED_STATE.exists() else []
+    hits = [t for t in tests if (t["omega_state"], t["omega_small"], t["quadrature_n"]) == (omega_state, omega_small, n)]
+    return hits[0]["large_minus_small"] if hits else None
+
+
+def apply_rule_run11(data):
+    """(value, u, parts) by the rule of run 11 (module docstring) for the row of Omega = 13, or None if a
+    job is missing or a rounding term is missing or above the guard."""
+    rows = {(r["omega"], r["quadrature_n"]): r for r in data["rows"]}
+    top, prev, before, n = RUN11_OMEGA, 12, 10, 10
+    needed = [(top, n), (prev, n), (before, n), (6, 10), (6, 12)]
+    term_a, term_b = rounding_term(top), coefficient_term(top)
+    e_top, e_prev = expectation_only(top), expectation_only(prev)
+    if (any(k not in rows for k in needed) or e_top is None or e_prev is None
+            or term_a is None or term_b is None or term_a > GUARD or term_b > GUARD):
+        return None
+    val = lambda k, key="EA_prime_transformed": Decimal(rows[k][key])
+    step_basis = val((top, n)) - val((prev, n))
+    step_before = val((prev, n)) - val((before, n))
+    quad_top = Decimal(e_top["expectation_part"]) - val((top, n), "expectation_part")
+    quad_prev = Decimal(e_prev["expectation_part"]) - val((prev, n), "expectation_part")
+    quad_six = val((6, 12)) - val((6, 10))
+    step_quad = max((quad_top, quad_six), key=abs)
+    e4 = Decimal(json.loads((HERE / "eq_23S.json").read_text())["values"]["E4"])
+    used = [rows[k] for k in needed] + [e_top, e_prev]
+    holds, fall = fixed_state_check(rows[(top, n)], prev)
+    fall_prev = fixed_state_fall(prev, before, n)
+    checks = {"H_A_prime": all(abs(Decimal(r["H_A_prime"]) - e4) < Decimal("1e-4") for r in used),
+              "psi_g": all(abs(r["psi_g"]) < 1e-6 for r in used),
+              "psi_g3": all(abs(r["checks_third"]["psi_g3"]) < 1e-6 for r in used),
+              "U3_mean": all(abs(r["checks_third"]["U3_mean_minus_virial"]) < 1e-7 for r in used),
+              "second_order_falls_at_fixed_state": holds,
+              "row_step_not_larger": abs(step_basis) <= abs(step_before),
+              "fixed_state_fall_not_larger": fall is not None and fall_prev is not None and abs(fall) <= abs(fall_prev),
+              "quadrature_step_regular": abs(quad_top - quad_prev) < STEP_TOLERANCE}
+    u = 2 * abs(step_basis) + 2 * abs(step_quad) + term_a + term_b
+    second = [val((o, n), "smooth_second_order") for o in (6, before, prev, top)]
+    return val((top, n)), u, {"run": 11, "omega": top, "n": n, "omega_prev": prev, "step_basis": step_basis,
+                              "step_before": step_before, "step_quadrature": step_quad, "quadrature_top": quad_top,
+                              "quadrature_prev": quad_prev, "quadrature_six": quad_six, "rounding": term_a,
+                              "coefficients": term_b, "checks": checks, "fixed_state_step": fall,
+                              "fixed_state_step_prev": fall_prev,
+                              "second_order_steps": [b - a for a, b in zip(second, second[1:])]}
+
+
 def apply_rule(data):
     """(value, u, parts) by the rule of the module docstring, or None if it gives no value."""
     rows = {(r["omega"], r["quadrature_n"]): r for r in data["rows"]}
     if not rows:
         return None
+    if any(o == RUN11_OMEGA for o, _ in rows):
+        return apply_rule_run11(data)
     val = {k: Decimal(r["EA_prime_transformed"]) for k, r in rows.items()}
     top = max(o for o, _ in rows)
     n_top = max(n for o, n in rows if o == top)
@@ -233,6 +363,42 @@ def is_project_row(data=None):
     return all(rule[1] < u for u in others)
 
 
+def table_run11(rule):
+    """The lines of the table that say what the rule of run 11 makes of the row of Omega = 13."""
+    top = RUN11_OMEGA
+    if rule is None:
+        a, b = rounding_term(top), coefficient_term(top)
+        show = lambda v: "missing" if v is None else f"{v:.1e}"
+        return [f"Value by the rule of run 11 (module docstring; the row of Omega = 14 is not used: its rounding term is above "
+                f"the guard): NONE. A job is missing, or a rounding term at Omega = {top} is missing or above {GUARD:.0e}: "
+                f"A (two summation orders) {show(a)}, B (coefficient test) {show(b)}; expectation values at order 12: "
+                + ("stored" if expectation_only(top) is not None else "missing")]
+    value, u, p = rule
+    ok = all(p["checks"].values())
+    return [(f"Value by the rule of run 11 (module docstring): E'_A = {value:.7f}, u = {u:.1e}" if ok else
+             "Value by the rule of run 11: NONE, because a check that must hold fails (below). For information only, the "
+             f"rule's arithmetic on these rows: {value:.7f} with {u:.1e}"),
+            f"  the row of Omega = {top} at order {p['n']} (the row of Omega = 14 is not used: its rounding term is above the "
+            f"guard); step from Omega = {p['omega_prev']}: {p['step_basis']:+.2e} (the step before, Omega = 10 -> 12: "
+            f"{p['step_before']:+.2e})",
+            f"  quadrature step of the expectation part, order 10 -> 12: {p['quadrature_top']:+.2e} at Omega = {top}, "
+            f"{p['quadrature_prev']:+.2e} at Omega = {p['omega_prev']}; of the rows of Omega = 6: {p['quadrature_six']:+.2e}; "
+            f"the rule takes {p['step_quadrature']:+.2e}",
+            f"  rounding terms at Omega = {top}: A (two summation orders) {p['rounding']:.1e}, B (every coefficient of psi "
+            f"moved by one unit in its last place) {p['coefficients']:.1e}",
+            "  second-order part at a fixed state, smaller basis -> full basis: "
+            + ("missing" if p["fixed_state_step"] is None else f"{p['fixed_state_step']:+.2e}")
+            + f" at the state of Omega = {top}; " + ("missing" if p["fixed_state_step_prev"] is None else
+                                                      f"{p['fixed_state_step_prev']:+.2e}")
+            + f" at the state of Omega = {p['omega_prev']}",
+            "  checks: " + ", ".join(f"{k} {'holds' if v else 'FAILS'}" for k, v in p["checks"].items()),
+            "  steps of the second-order part from row to row (Omega = 6, 10, 12, 13; reported, no condition): "
+            + ", ".join(f"{d:+.2e}" for d in p["second_order_steps"]),
+            "  the project's E'_A row (u smaller than that of both older values): "
+            + ("this value" if ok and all(u < Decimal(json.loads((HERE / f).read_text())["u"]["EA_prime"])
+                                          for f in OTHER_VALUES) else "not this value")]
+
+
 def table(data):
     e4 = Decimal(json.loads((HERE / "eq_23S.json").read_text())["values"]["E4"])
     lines = ["Helium 2^3S: E'_A = <H'_A G' H'_A> (alpha^6 m), transformed sum with three terms taken out (estimates):",
@@ -254,6 +420,8 @@ def table(data):
                      f"{c['Q_g3'] - c['U3_g']:+.1e}  {Decimal(r['Q_g']) - Decimal(r['Q_g_check']):+.1e}")
     rule = apply_rule(data)
     lines.append("")
+    if any(r["omega"] == RUN11_OMEGA for r in data["rows"]):
+        return "\n".join(lines + table_run11(rule)) + "\n"
     if rule is None:
         lines.append("Value by the rule: not available (needs two values of Omega at one order, two orders at one Omega, "
                      "and a rounding test of at most 1e-6 at the largest Omega).")

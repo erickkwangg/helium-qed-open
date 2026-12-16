@@ -215,6 +215,81 @@ def test_run10_rule_on_made_up_rows(monkeypatch, tmp_path):
     assert third.valid_value(data5) is None and third.valid_value(data) is not None
 
 
+def test_run11_rule_on_made_up_rows(monkeypatch, tmp_path):
+    """The rule of run 11 (docstring of ea_prime_third_23S.py) on made-up rows. It applies as soon as the store
+    holds a row of Omega = 13: the value is that row (a row of Omega = 14 is not used); u is twice the step from
+    Omega = 12, plus twice the larger quadrature step, plus the two rounding terms; no value without the jobs
+    fixed in advance or with a rounding term above the guard; and three checks compare a step at Omega = 13
+    with the same step one basis earlier."""
+    rows = [_row(6, 10, "-17.100000", "-0.030"), _row(6, 12, "-17.100002", "-0.030"),
+            _row(10, 10, "-17.200000", "-0.031"), _row(12, 10, "-17.200010", "-0.0305"),
+            _row(14, 10, "-17.200100", "-0.0309")]                       # the row of Omega = 14: never used
+    new = _row(13, 10, "-17.200006", "-0.03051")
+    rows[3]["expectation_part"], new["expectation_part"] = "-17.1", "-17.2"
+    fixed, exp13, exp12, coef = (tmp_path / f for f in ("fixed.json", "e13.json", "e12.json", "c13.json"))
+    monkeypatch.setattr(third, "FIXED_STATE", fixed)
+    monkeypatch.setattr(third, "EXPECTATION", {13: exp13, 12: exp12})
+    monkeypatch.setattr(third, "COEFFICIENTS", {13: coef})
+    monkeypatch.setattr(third, "rounding_term", lambda omega: D("1e-9") if omega == 13 else D("3e-6") if omega == 14 else None)
+
+    def store(fall=-2e-8, fall_prev=-7e-8, second="-0.03051", q13="-17.2000030", q12="-17.10000295", draws=(4e-9, -6e-9)):
+        tests = [{"omega_state": 13, "omega_small": 12, "quadrature_n": 10, "large_minus_small": fall,
+                  "check_against_second_order_energy": 1e-22, "second_order_large_basis": second},
+                 {"omega_state": 12, "omega_small": 10, "quadrature_n": 10, "large_minus_small": fall_prev,
+                  "check_against_second_order_energy": 1e-22, "second_order_large_basis": "-0.0305"}]
+        fixed.write_text(json.dumps({"rows": tests}))
+        for path, omega, value in ((exp13, 13, q13), (exp12, 12, q12)):
+            r = dict(_row(omega, 12, "0", "0"), psi_only=True, expectation_part=value)
+            path.write_text(json.dumps({"rows": [r]}))
+        coef.write_text(json.dumps({"rows": [{"omega": 13, "draws": [{"expectation_part": d} for d in draws]}]}))
+
+    # without a row of Omega = 13 the older rules stand: the largest Omega is 14, its rounding term is above the guard
+    store()
+    assert third.apply_rule({"rows": rows}) is None
+    data = {"rows": rows + [new]}
+    value, u, parts = third.valid_value(data)
+    assert value == D("-17.200006") and (parts["run"], parts["omega"], parts["omega_prev"], parts["n"]) == (11, 13, 12, 10)
+    assert parts["step_basis"] == D("0.000004") and parts["step_before"] == D("-0.000010")
+    # quadrature step: the larger of -3.0e-6 (Omega = 13, expectation part) and -2e-6 (the rows of Omega = 6)
+    assert parts["quadrature_top"] == D("-0.0000030") and parts["quadrature_six"] == D("-0.000002")
+    assert u == 2 * D("0.000004") + 2 * D("0.0000030") + D("1e-9") + D("6e-9") and all(parts["checks"].values())
+    assert third.is_project_row(data) and "run 11" in third.table(data) and "u = 1.4e-5" in third.table(data)
+    # the smaller quadrature step at Omega = 13: the rule takes that of Omega = 6
+    store(q13="-17.2000010", q12="-17.1000010")
+    assert third.valid_value(data)[1] == 2 * D("0.000004") + 2 * D("0.000002") + D("1e-9") + D("6e-9")
+    # each new check, and the check at a fixed state
+    for bad, name in (({"fall": -9e-8}, "fixed_state_fall_not_larger"), ({"q12": "-17.1000029"}, "quadrature_step_regular"),
+                      ({"fall": 1e-9}, "second_order_falls_at_fixed_state"), ({"second": "-0.0306"}, "second_order_falls_at_fixed_state")):
+        store(**bad)
+        checks = third.apply_rule(data)[2]["checks"]
+        assert not checks[name] and third.valid_value(data) is None and not third.is_project_row(data), name
+        assert "NONE" in third.table(data) and f"{name} FAILS" in third.table(data)
+    store()
+    far = {"rows": rows + [_row(13, 10, "-17.200021", "-0.03051", expectation_part="-17.2")]}     # a step of 1.1e-5 > 1.0e-5
+    assert not third.apply_rule(far)[2]["checks"]["row_step_not_larger"] and third.valid_value(far) is None
+    worse = {"rows": rows + [dict(new, checks_third=dict(new["checks_third"], psi_g3=1e-5))]}
+    assert not third.apply_rule(worse)[2]["checks"]["psi_g3"] and third.valid_value(worse) is None
+    # the guard on each rounding term, and the jobs that must exist
+    store(draws=(4e-9, -2e-6))
+    assert third.apply_rule(data) is None and "NONE" in third.table(data)
+    store(draws=(4e-9,))
+    assert third.apply_rule(data) is None
+    store()
+    monkeypatch.setattr(third, "rounding_term", lambda omega: D("2e-6"))
+    assert third.apply_rule(data) is None
+    monkeypatch.setattr(third, "rounding_term", lambda omega: None)
+    assert third.apply_rule(data) is None
+    monkeypatch.setattr(third, "rounding_term", lambda omega: D("1e-9"))
+    assert third.valid_value(data) is not None
+    for path in (exp13, exp12, coef):
+        text = path.read_text()
+        path.unlink()
+        assert third.apply_rule(data) is None
+        path.write_text(text)
+    fixed.unlink()
+    assert third.valid_value(data) is None and not third.apply_rule(data)[2]["checks"]["second_order_falls_at_fixed_state"]
+
+
 def test_run9_stored_rows_and_what_the_rule_makes_of_them():
     """What NOTES.md section 15 says about the stored rows of run 9 (estimates)."""
     import ea_prime_ee_23S as ee
