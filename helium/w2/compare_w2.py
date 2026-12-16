@@ -87,6 +87,10 @@ ROWS = [
     # PYP16's Table 3; recoil_e6_vii.py), with the operators as PYP16 prints them. The row above it
     # stays without a value: E_i to E_vi are not computed
     ("E_vii of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{vii}$'", "e6_recoil_vii_23S.json", "E_vii"),
+    # run 15: E_v, the part of the same correction that holds the perturbed wave function in first
+    # order (27 terms; recoil_e6_v.py). It is the atom's own E_v, as PYP16's Table 3 lists it. Two of
+    # the seven parts have a value now; the row 'E^(6), (m/M)^1' still has none
+    ("E_v of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{v}$'", "e6_recoil_v_23S.json", "E_v"),
 ]
 
 

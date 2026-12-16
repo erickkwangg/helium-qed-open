@@ -196,8 +196,14 @@ def test_committed_text_outputs_regenerate(capsys):
     # is the smaller one, so by the criterion fixed before its runs it is the project's m alpha^5 recoil
     # row, with U = 9.9e-4 MHz, twice the reference's half last digit; run 13's row follows it as a
     # cross-check. Both agree: twenty agree
-    assert committed.count(" agree ") == 20 and "disagree" not in committed and "inconclusive" not in committed
+    # run 15: one more row, E_v of the m alpha^6 recoil correction (PYP16 Table 3; recoil_e6_v.py;
+    # NOTES.md 21), which agrees with U = 9.5e-6, twice the reference's half last digit: twenty-one agree.
+    # Two of the seven parts of that correction have a value; the row itself still has none
+    assert committed.count(" agree ") == 21 and "disagree" not in committed and "inconclusive" not in committed
     assert sum(line.startswith("E_vii of E^(6,1)") and " agree " in line for line in committed.splitlines()) == 1
+    ev_row = [line.split() for line in committed.splitlines() if line.startswith("E_v of E^(6,1)")]
+    assert len(ev_row) == 1 and ev_row[0][3] == "-58.048062116781870" and ev_row[0][9] == "agree"
+    assert ev_row[0][4:9] == ["4.5e-6", "-58.04806", "5.0e-6", "-2.12e-6", "9.5e-6"]
     e51 = [line.split() for line in committed.splitlines() if line.startswith("E^(5), (m/M)^1")]
     assert len(e51) == 1 and e51[0][2] == "-0.799704315249000" and e51[0][8] == "agree"
     assert e51[0][3:8] == ["4.9e-4", "-0.800", "5.0e-4", "+2.96e-4", "9.9e-4"]

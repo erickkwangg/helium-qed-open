@@ -24,3 +24,4 @@ E^(5), (m/M)^1         -0.799704315249000     4.9e-4                 -0.800    5
 E^(5,1), run 13        -0.799735420388000     1.1e-3                 -0.800    5.0e-4    +2.65e-4    1.6e-3  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^5$' in the 2^3S block, column '(m/M)^1']
 E^(6), (m/M)^1           not computed yet                            -0.030
 E_vii of E^(6,1)      -11.867154628200000     5.5e-5              -11.86715    5.0e-6    -4.63e-6    6.0e-5  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{vii}$', column '2^3S']
+E_v of E^(6,1)        -58.048062116781870     4.5e-6              -58.04806    5.0e-6    -2.12e-6    9.5e-6  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{v}$', column '2^3S']
