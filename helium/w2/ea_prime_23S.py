@@ -23,7 +23,7 @@ NOTES.md 11d, before any row of the new rule existed):
     |<psi|g>| below 1e-6; the plain sum above the transformed one and falling with Omega.
 The plain sum is never used for the value: it converges too slowly (NOTES.md 11b).
 
-Amended in run 6 (2026-12-16, 01:40 UTC), AFTER the comparison of the Omega = 12 row had been run
+Amended in run 6 (2026-12-16, 01:37 UTC, commit 786a64c), AFTER the comparison of the Omega = 12 row had been run
 (for the owner to judge; NOTES.md 12a). The amendment only enlarges u and leaves the value alone:
   - u also holds the rounding term: the measured change of the second-order part of the value's
     basis when the same right-hand side is summed in another order (ea_prime_noise.json, key

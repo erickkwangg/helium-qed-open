@@ -12,6 +12,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 5 (2026-12-16): in progress.** One new row: E′_A = −17.189 725 (u 1.44 × 10⁻⁴), which agrees with P06's −17.189 809(10) by the rule (section 11). It comes from a transformed second-order sum that takes the logarithm at the nuclei out analytically; the sum as defined converges far too slowly in our basis (−15.94 at Ω = 8). Bethe logarithm: one more spectator power, B 4 → 5, moves the 14-rung estimate by +9.7 × 10⁻⁹ (10d predicted about 10⁻⁸); no new ln k₀ value. Seven of about ten rows are now compared. Still missing: E_B, E_C, E_D, the recoil rows, the totals, and a helium ln k₀ with a useful u.
 
+**Status after run 6 (2026-12-16): in progress.** Two new rows: E_B = −0.018 722 076 (u 4.5 × 10⁻⁷) and E_C = −0.001 107 755 (u 3.5 × 10⁻⁸), which agree with P06's −0.018 722 and −0.001 108 by the rule (section 12). They are second-order sums over Pᵉ states, computed by a transformed sum like E′_A's; the sums as defined converge far too slowly. One more basis for E′_A (Ω = 12) made that row worse: its right-hand side is computed in double precision, and the solve amplifies the rounding noise (measured effect: 1.2 × 10⁻³). By the rule, amended after the comparison to add that measured term to u, E′_A is now −17.190 130 with u 2.0 × 10⁻³ (was −17.189 725, u 1.44 × 10⁻⁴); it still agrees, weakly. Nine rows are compared, and all nine agree. Still missing: E_D, the recoil rows, the totals, a repaired E′_A, and a helium ln k₀ with a useful u.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -541,3 +543,93 @@ Two practical rules for the next run, from this run's mistakes: (i) no more jobs
 2. **E_B, E_C, E_D** (section 7, step 5): second order with ³Pᵉ, ¹Pᵉ and ³Dᵉ intermediate states; new angular bases. Sizes 10⁻² to 10⁻³, so a relative 10⁻³ suffices.
 3. **Bethe logarithm** (10f, steps 2 to 4, with 11a's result): fix the family with Ω_S = 12 and B = 5, test C and Ω_x with it, write its rule before its runs, then the long ladders. Every one of these bases has more than 1660 functions, which is beyond the 30-minute guide in the sandbox (11a): write them as a `needs-spark` task with the exact commands, or first build the faster solver of 10e.
 4. Then the recoil rows and the totals.
+
+## 12. Run 6 (2026-12-16): E_B and E_C by a transformed sum, and a rounding problem in E′_A
+
+Preregistered work; all numbers are **estimates**. Not blind: the published values were known to the agent. Our E_B, E_C and the new E′_A row were committed and pushed (da66e0a) before `compare_w2.py` was run on them (a60fb41). The u of E′_A was enlarged after that comparison (12a, item 4). The order of events is in 12d. Run 2's ln k₀ stays the ln k₀ row.
+
+### 12a. E′_A at Ω = 12: a worse row, and why
+
+- **The row** (`ea_prime.py --omegas 12 --n 8 --regularized --rule log`; 457 s on a free machine): transformed sum −17.190 129 9 = −0.079 472 7 − 2 × 16.896 213 7 + 16.681 770 2; plain sum −16.386 468; ⟨H′_A⟩ − ℰ⁽⁴⁾ = +4.7 × 10⁻⁸; ⟨ψ|g⟩ = 1.1 × 10⁻⁸.
+- **What moved.** From Ω = 10 the two expectation values moved by −3.8 × 10⁻⁷ and +6 × 10⁻⁹: they are converged. The second-order part moved by −4.06 × 10⁻⁴, thirteen times its step before (−3.2 × 10⁻⁵). A second-order energy in nested bases must fall, but not like this.
+- **Diagnostic** (`ea_prime_noise.py` → `ea_prime_noise.json`; order 6). Every component of the right-hand side is multiplied by 1 + ε × (standard normal) and the system is solved again; three draws per ε. Largest change of the second-order part:
+
+  | Ω | N | ε = 10⁻¹⁴ | ε = 10⁻¹² | ε = 10⁻¹⁰ |
+  |---|---|---|---|---|
+  | 8 | 235 | 1.4 × 10⁻⁹ | 2.2 × 10⁻⁶ | 7.4 × 10⁻³ |
+  | 10 | 411 | 2.5 × 10⁻⁶ | 4.3 × 10⁻² | 55 |
+  | 12 | 658 | 7.8 × 10⁻² | 331 | 5 × 10⁶ |
+
+  The change grows roughly with the square of ε (by factors of 1 300 to 17 000 for a hundredfold ε) and by a factor of a thousand or more per step of Ω. From Ω = 10 on every change is negative: noise lowers a second-order energy. My reading, not tested separately: the matrix ℰS − H is nearly singular along the directions that the basis holds almost twice; the exact right-hand side has almost no component along them, and rounding noise has.
+- **The actual rounding effect, measured without any assumption on its size** (`ea_prime_noise.py --summation`; key `summation_order` of `ea_prime_noise.json`): the same right-hand side summed in another order (quadrature points in chunks of 1000 instead of 1500; order 6). The second-order part changes by −2.7 × 10⁻¹¹ at Ω = 8, by −5.6 × 10⁻⁹ at Ω = 10 and by **+1.2 × 10⁻³ at Ω = 12** (−0.080 369 against −0.079 154).
+- **What follows.**
+  1. The Ω = 12 row is not a converged number. Its second-order part differs by 9 × 10⁻⁴ between orders 6 and 8 (−0.080 369 and −0.079 473); at Ω = 4 to 10 the two orders differ by 4.3 to 5.1 × 10⁻⁶.
+  2. Run 5's row (Ω = 10) is sound: the same test changes it by 6 × 10⁻⁹, far below its u of 1.44 × 10⁻⁴.
+  3. **The value by the rule of 11e:** the largest basis, so −17.190 130 (was −17.189 725). As the rule stood, u = 2 × 4.05 × 10⁻⁴ + 2 × 1.14 × 10⁻⁵ = 8.3 × 10⁻⁴; the rule's checks hold for the new row. I did not drop the row: it is farther from the published value than the row before, and dropping it for that would be choosing a row by its agreement (the situation of 8b).
+  4. **The rule amended, after the comparison** (commit 786a64c; docstring of `ea_prime_23S.py`): the measured rounding effect, 1.2 × 10⁻³, is larger than that u. The rule now adds to u the change of the second-order part between the two summation orders at the value's Ω, where it was measured (it is zero for a basis without that measurement, so the earlier values do not change). **E′_A = −17.190 130, u = 2.0 × 10⁻³** = 8.3 × 10⁻⁴ + 1.2 × 10⁻³. The value is not changed and u only grows. **For the owner:** this amendment was made with the comparison of this row already seen (difference −3.2 × 10⁻⁴; "agree" before and after). Please judge it.
+  5. One measurement of a rounding effect is not a bound on it. The row is repaired only when the right-hand side is computed in extended precision (the matrices are already exact), or the solve leaves out the nearly dependent directions (12f).
+
+### 12b. E_B and E_C: the operators, the intermediate states, and the plain sum
+
+- **Formulas** (P06, arXiv:physics/0610122v3, `h6hel.tex`, the two equations after eq. (11) and the equation for E(2³S₁)_sec before Table II; the e-print's checksum equals the one of section 1): H_B = Q⃗_B·s⃗ with Q⃗_B = (Z/4)(r⃗₁/r₁³ × p⃗₁ + r⃗₂/r₂³ × p⃗₂) − (3/4) r⃗/r³ × (p⃗₁ − p⃗₂); H_C = Q⃗_C·(σ⃗₁ − σ⃗₂)/2 with Q⃗_C = (Z/4)(r⃗₁/r₁³ × p⃗₁ − r⃗₂/r₂³ × p⃗₂) + (1/4) r⃗/r³ × (p⃗₁ + p⃗₂); E_B = (2/3)⟨Q_Bʲ (ℰ − H)⁻¹ Q_Bʲ⟩ and E_C = (1/3)⟨Q_Cʲ (ℰ − H)⁻¹ Q_Cʲ⟩. These are the rows E_B and E_C of Table II: with E_Q, E′_A, E_D and 4 they add up to its subtotal. The weights 2/3 and 1/3 (and 1/3 for E_D, with Q_Dⁱʲ = ½(δⁱʲ/r³ − 3rⁱrʲ/r⁵)) are checked with explicit 4 × 4 spin matrices (`tests/test_w2_spin_second_order.py::test_spin_weights_of_p06`).
+- **Reduction** (`spin_second_order.scalar_terms`, SymPy). On a function of r₁, r₂, r₁₂ every term of Q⃗ψ is parallel to n⃗ = r⃗₁ × r⃗₂: Q⃗_Bψ = i n⃗ F_B, Q⃗_Cψ = i n⃗ F_C, with F_B = (Z/4)(ψ₁₂/r)(1/r₁³ − 1/r₂³) + (3/4)(ψ₁/r₁ − ψ₂/r₂)/r³ and F_C = (Z/4)(ψ₁₂/r)(1/r₁³ + 1/r₂³) − (1/4)(ψ₁/r₁ + ψ₂/r₂)/r³ (ψ₁ = ∂ψ/∂r₁ and so on). The code derives them; a test compares Q⃗φ, differentiated in Cartesian coordinates, with i n⃗ Fφ for one primitive at one point to 30 digits. n⃗F_Bψ is antisymmetric under exchange (³Pᵉ) and n⃗F_Cψ symmetric (¹Pᵉ), so each term is a second-order sum over Pᵉ states, and it is negative.
+- **Exact matrices for Pᵉ states** (`pe_states.py`). Basis n⃗[φ(r₁, r₂, r₁₂) + σ φ(r₂, r₁, r₁₂)], σ = +1 for ³Pᵉ and −1 for ¹Pᵉ. The overlap kernel n⃗·n⃗ and the kinetic kernel are derived in SymPy and reduce to the S-state integrals of `integrals.py` (exact rationals). Known answers, in the tests: without 1/r₁₂ the 2p2p ³Pᵉ function n⃗ e^(−Z(r₁ + r₂)/2) gives exactly −Z²/4; small bases that do not hold it give a lowest eigenvalue above −1 (³Pᵉ) and above −13/18 (¹Pᵉ, the 2p3p state), each within 3 × 10⁻³; the repulsion raises both.
+- **Plain sum.** b_n = ⟨Φ_n|n⃗F⟩/(2π²) by quadrature (`ea_prime.log_rule`), (ℰS − H)c = b in 512-bit arb, sum = b·c times the weight. The P basis uses the S state's exponent pairs, (5/2, 4/5) and (4, 4), with a + b + c ≤ Ω_P. The function ψ and its derivatives are evaluated as a matrix of primitives times coefficient vectors, one vector per term of the SymPy output, which makes the quadrature cheap (12f).
+- **The plain sum converges slowly**, for the reason that made E′_A slow. Near a nucleus n⃗F is a direction-dependent function over r₁², so the perturbed function tends to a direction-dependent constant there (like n⃗/r₁), and powers of r₁ times n⃗ cannot follow that. For E_B the same happens where the electrons meet. Rows at Ω_S = 12, order 8: E_B = −0.017 863, −0.018 109, −0.018 248 and E_C = −0.001 067, −0.001 077, −0.001 084 at Ω_P = 6, 8, 10, against −0.018 722 and −0.001 108 from the transformed sum (12d).
+
+### 12c. The transformed sum for E_B and E_C
+
+- **Identity.** For any function U, with g = (H − ℰ)U and G = (ℰ − H)⁻¹: ⟨f|G|f⟩ = ⟨f − g|G|f − g⟩ − 2⟨f|U⟩ + ⟨g|U⟩ (G g = −U). Unlike 11c it needs no property of ψ: g is computed from the same ψ as U. Checked with rational matrices (`test_transformation_identity_in_exact_arithmetic`).
+- **Choice of U = i n⃗ u** (`spin_second_order.derive_scalar_terms`): u = the nuclear part of F with 1/r₁³ → 1/r₁ and 1/r₂³ → 1/r₂, plus, for E_B only, (3/4)(r₁ψ₁ − r₂ψ₂)/(r (r₁² + r₂²)). Reasons: −½∇₁² of a direction-dependent constant (angular momentum 1) is that constant over r₁², so the first part reproduces the 1/r₁³ term of F; the kinetic energy of the relative motion is −∇_r², so (3/8)(1/r)(ψ₁/r₁ − ψ₂/r₂) reproduces the 1/r³ term, and the factor 2r₁²/(r₁² + r₂²), which is 1 where the electrons meet, keeps n⃗u regular at both nuclei. For E_C the electron–electron term of F is only 1/r² for an antisymmetric ψ, so it is left alone.
+- **g by code.** H(n⃗s) = n⃗h for a scalar s; h is derived by SymPy from Cartesian Laplacians with the chain rule (`reduced_hamiltonian`). Tests: h = (−1 + 1/r₁₂)s for the 2p2p function; for u·φ of one primitive the stored terms equal a direct Cartesian −½(∇₁² + ∇₂²) + V to 28 digits; near a nucleus r₁³(F − g)/(r₁³F) falls in proportion to r₁, and likewise with r³ where the electrons meet (`test_singular_terms_cancel`). The derivation takes two minutes, so its output is stored (`spin_second_order_terms.json`) and a slow test derives it again.
+- **A first choice of u that failed, corrected before any row was kept.** With (3/8)(1/r)(ψ₁/r₁ − ψ₂/r₂) and no factor, n⃗u is itself a direction-dependent constant at each nucleus, with a large coefficient (ψ₁ instead of ψ₁₂). The second-order part then came out at −1.28, −1.51, −1.63 for Ω_P = 2, 4, 6 with ⟨g|U⟩ = 2.02: larger than E_B by a factor of a hundred and converging more slowly than the plain sum. The factor above removed that: the same three bases then gave −0.007 182, −0.007 348, −0.007 352.
+
+### 12d. Rows, the rule, and the values of E_B and E_C (`spin_second_order_23S.json`, `.txt`)
+
+Transformed sum, `log_rule`, order 8 (all rows: `spin_second_order_23S.txt`):
+
+| Ω_S | E_B at Ω_P = 6 | 8 | 10 | E_C at Ω_P = 6 | 8 | 10 |
+|---|---|---|---|---|---|---|
+| 8 | −0.018 721 603 | −0.018 722 020 | −0.018 722 092 | −0.001 107 692 | −0.001 107 734 | −0.001 107 746 |
+| 10 | −0.018 721 588 | −0.018 722 005 | −0.018 722 077 | −0.001 107 701 | −0.001 107 743 | −0.001 107 755 |
+| 12 | −0.018 721 587 | −0.018 722 004 | −0.018 722 076 | −0.001 107 701 | −0.001 107 742 | −0.001 107 755 |
+
+- N_P = 134, 260, 447 (³Pᵉ) and 118, 235, 411 (¹Pᵉ). At Ω_S = 12, Ω_P = 10 the order-10 row equals the order-8 row to 2.7 × 10⁻¹¹ (E_B) and 10⁻¹² (E_C).
+- The pieces at Ω_S = 12, Ω_P = 10 (with the weights 2/3 and 1/3): E_B = −0.007 352 391 − 2 × 0.024 870 805 + 0.038 371 925; E_C = −0.000 070 506 − 2 × 0.000 864 984 + 0.000 692 719. Only the first piece depends on the P basis.
+- Steps in Ω_P at Ω_S = 12: −4.17 × 10⁻⁷, then −7.2 × 10⁻⁸ (E_B); −4.2 × 10⁻⁸, then −1.26 × 10⁻⁸ (E_C). Steps in Ω_S at Ω_P = 10: +1.5 × 10⁻⁸, then +8 × 10⁻¹⁰ (E_B); −9 × 10⁻⁹, then +2 × 10⁻¹⁰ (E_C).
+- **Noise diagnostic** (`spin_second_order_noise.py OUT 6 12 10 8` → `spin_second_order_noise.json`): the test of 12a on the second-order part, order 6. At Ω_S = 12, Ω_P = 10 the largest change is 8.6 × 10⁻¹¹ (ε = 10⁻¹⁴), 3.07 × 10⁻⁷ (10⁻¹²), 9.2 × 10⁻⁴ (10⁻¹⁰) for E_B and 9.5 × 10⁻¹³, 9.2 × 10⁻⁹, 1.8 × 10⁻⁵ for E_C. At Ω_P = 8 it is 1.4 × 10⁻¹⁰ and 1.3 × 10⁻¹² at ε = 10⁻¹². For comparison, E′_A in a basis of similar size (Ω = 10, N = 411) changes by 4.3 × 10⁻² at ε = 10⁻¹². So these sums are far less exposed, but Ω_P = 12 would probably not be safe in double precision.
+- The summation-order test of 12a was not run for E_B and E_C. What stands in for it: orders 8 and 10 use different points, so their rounding errors differ, and the two rows agree to 2.7 × 10⁻¹¹ or better. (For E′_A at Ω = 12 the two orders differ by 9 × 10⁻⁴.)
+- **Rule** (docstring of `spin_second_order_23S.py`; the standing rule of PREREGISTRATION.md section 2): only transformed rows of `log_rule`; value = the largest Ω_S, the largest Ω_P run for it, the highest order run for that basis; u = twice the step from the next smaller Ω_P, plus twice the step from the next smaller Ω_S, plus twice the step between the two highest orders, plus the noise term (the largest change at ε = 10⁻¹² for the value's basis). Checks: the plain sum lies above the transformed one, and the plain sum and the second-order part fall with Ω_P. All hold.
+- **E_B = −0.018 722 076, u = 4.5 × 10⁻⁷** = 2 × 7.19 × 10⁻⁸ + 2 × 8.3 × 10⁻¹⁰ + 2 × 2.7 × 10⁻¹¹ + 3.07 × 10⁻⁷.
+- **E_C = −0.001 107 755, u = 3.5 × 10⁻⁸** = 2 × 1.256 × 10⁻⁸ + 2 × 2.3 × 10⁻¹⁰ + 0 + 9.2 × 10⁻⁹.
+- Known and not corrected: the Ω_P steps fall by factors of 5.8 and 3.3; if they go on like that, about −1.5 × 10⁻⁸ and −5 × 10⁻⁹ are still to come. Both are inside u.
+- **How the rules came to be, and what the agent had seen, for the owner to judge** (times in UTC).
+  1. 00:58 to 01:07: three test rows (Ω_S = 6, order 6, Ω_P = 2, 4, 6), first with the failed choice of u (12c), then with the final one. I saw them. The final ones were already close to the published values: −0.018 722 221 and −0.001 107 311 at Ω_P = 6, against −0.018 722 and −0.001 108.
+  2. 01:11, commit 224549d: the code and the rule, pushed before the three production runs were started.
+  3. 01:18, commit ab99d94: the noise term added to u, after the diagnostic of 12a and before any production row had finished or been read (the first were read at 01:20). It can only enlarge u.
+  4. 01:29, commit da66e0a: the rows and the values, pushed. One minute before that push a test of the stored comparison table failed, as it had to, and its output showed the E′_A line of the comparison (difference −3.2 × 10⁻⁴). The E′_A value was already fixed by the rule and stored then.
+  5. 01:30, commit a60fb41: `compare_w2.py` run for the first time on these numbers.
+  6. 01:37, commits 786a64c and d71ca83: the summation-order test of 12a had finished; u of E′_A enlarged by the amended rule (12a, item 4), **after** its comparison; the comparison table regenerated.
+  7. Two commits have one failing test each (the stored comparison table, which the next commit regenerates): da66e0a until a60fb41, and 786a64c until d71ca83. CI may show a failure for them.
+
+### 12e. The comparison (`compare_w2_output.txt`; first run after da66e0a was pushed, run again after 786a64c)
+
+| Term | Ours | u(ours) | Published (P06 Table II) | ours − published | U | Verdict |
+|---|---|---|---|---|---|---|
+| E_B (α⁶m) | −0.018 722 076 | 4.5 × 10⁻⁷ | −0.018 722 | −7.6 × 10⁻⁸ | 9.5 × 10⁻⁷ | agree |
+| E_C (α⁶m) | −0.001 107 755 | 3.5 × 10⁻⁸ | −0.001 108 | +2.45 × 10⁻⁷ | 5.3 × 10⁻⁷ | agree |
+| E′_A (α⁶m) | −17.190 130 | 2.0 × 10⁻³ | −17.189 809(10) | −3.2 × 10⁻⁴ | 2.1 × 10⁻³ | agree |
+
+- The other six rows are unchanged (8d, 9g): ln k₀, mα⁵, mα⁴, E_Q, E_R1, E_R2. **Nine rows are compared, and all nine "agree".**
+- E_B and E_C are compared at the reference's own precision: its last digit, 10⁻⁶, is the limit (u(ref) is half of it, by the run-1 convention that the owner has still to confirm). Our E_C rounds to the printed −0.001 108; our E_B to −0.018 722.
+- The E′_A line is a weak statement: its U is two hundred times the reference's own u. At its first run the line read u 8.3 × 10⁻⁴, U 8.4 × 10⁻⁴, "agree". After run 5 it was: −17.189 725, u 1.44 × 10⁻⁴, difference +8.4 × 10⁻⁵, U 1.5 × 10⁻⁴, "agree". The row needs repair (12a).
+- **E_D (published −0.003 848) is still missing, so no mα⁶ total is formed or claimed, and the gate cannot be judged.**
+
+### 12f. Costs, and the plan for the next run (replaces 11g)
+
+Costs (one core each, three or four jobs at once). E_B and E_C together, per basis: quadrature 60 s (Ω_S = 8), 60 to 130 s (Ω_S = 10), 120 to 130 s (Ω_S = 12) at order 8 and 320 s at order 10; matrices and solves 10 to 16 s at Ω_P = 6, 36 to 65 s at Ω_P = 8, 120 to 200 s at Ω_P = 10. The SymPy derivation of the terms takes two minutes and is stored. E′_A at Ω = 12, order 8: 457 s on a free machine; its noise diagnostic at Ω = 12: 519 s. Nothing in this run took more than ten minutes.
+
+1. **E_D**, the last missing term of the mα⁶ table (published −0.003 848; needs 5 × 10⁻⁷): intermediate ³Dᵉ states. Q_Dⁱʲψ = −(3/2)(rⁱrʲ − δⁱʲr²/3)ψ/r⁵ is singular only where the electrons meet. The basis needs three kinds of traceless tensors (of r⃗₁r⃗₁, r⃗₂r⃗₂ and r⃗₁r⃗₂); `pe_states.kernels` shows the way to derive the kernels. Expect the plain sum to converge slowly for the same reason as E_B, and plan the transformed sum from the start. Write the rule, with a noise term, before the production rows.
+2. **E′_A repaired** (12a): the right-hand side in extended precision, or a solve without the nearly dependent directions; then Ω = 12 and 14. The owner decides whether the amended rule stands. Run the noise diagnostic and the summation-order test for every second-order sum from now on, E_B and E_C included.
+3. **Recoil rows and totals** (section 7, steps 6 and 7).
+4. **Bethe logarithm** (11g, step 3), unchanged: fix the family with Ω_S = 12 and B = 5, write its rule, then the `needs-spark` task.
