@@ -77,8 +77,14 @@ B at Omega_S = 12: spectator powers b <= 3 -> b <= 4 with the larger S state   (
   J was not compared for this pair (run 3 stored J for the bulk direction only; the smaller row's
   tridiagonal matrix was not kept)
 
-B at Omega_S = 12: spectator powers b <= 4 -> b <= 5 with the larger S state (10d predicts about 1e-8)
-  not run yet
+B at Omega_S = 12: spectator powers b <= 4 -> b <= 5 with the larger S state (10d predicts about 1e-8)   (sp3_img7_b4_s12 -> sp3_img7_b5_s12, N_P 1456 -> 1663)
+  K        ln k0(K) smaller   ln k0(K) larger    step
+  1.0e+4   4.3640558202382    4.3640558272136    6.975e-9
+  1.0e+5   4.36403921555      4.3640392252379    9.688e-9
+  1.0e+6   4.3640362800502    4.3640362911235    1.107e-8
+  sp3_img7_b4_s12: <P^2> - sum w = 1.2e-8 (must be > 0); worst trace check 1.6e-59 (must be < 1e-30)
+  sp3_img7_b5_s12: <P^2> - sum w = 1.156e-8 (must be > 0); worst trace check 5.3e-58 (must be < 1e-30)
+  J grows at every one of the 61 grid points: True (smallest relative growth 2.73e-14)
 
 Directions of the rule of 9h with at least one step at 14 rungs: B, C, Omega_x, Omega_S
 Not run yet: none; and the 18- and 22-rung runs.

@@ -666,3 +666,26 @@ def test_run5_ea_prime_table():
     assert data["values"]["EA_prime"] == f"{value:.9f}" and D(data["u"]["EA_prime"]) == D(f"{u:.2e}")
     assert u == 2 * abs(parts["step_basis"]) + 2 * abs(parts["step_quadrature"])
     assert D("1e-5") < u < D("2e-3") and D("-17.20") < value < D("-17.18")
+
+
+def test_run5_b_direction_with_the_larger_s_state():
+    """NOTES.md 11a (convergence data, not a result): with Omega_S = 12 the step B 3 -> 4 is the same as
+    with Omega_S = 8, and B 4 -> 5 is about a hundred times smaller, as the missing fraction of the
+    spectator function (NOTES.md 10d: 1.35e-6, 1.25e-8) predicted before the run."""
+    import family_steps as fs
+
+    mpmath.mp.dps = 30
+    rows, _ = fs.table()
+    step = {(r["from"], r["to"]): r for r in rows}
+    b34, b45 = step[("sp3_img7_s12", "sp3_img7_b4_s12")], step[("sp3_img7_b4_s12", "sp3_img7_b5_s12")]
+    old = step[("sp3_img7", "sp3_img7_b4")]
+    K, lo, hi = fs.RULE_K, "1.0e+4", "1.0e+6"
+    assert all(abs(b34["step"][k] - old["step"][k]) < mpmath.mpf("1e-8") for k in (lo, K, hi))
+    assert mpmath.mpf("5e-9") < b45["step"][lo] < b45["step"][K] < b45["step"][hi] < mpmath.mpf("2e-8")
+    assert 80 < b34["step"][K] / b45["step"][K] < 130                 # eps(3)/eps(4) = 108
+    assert (b34["n_p"], b45["n_p"]) == ((1250, 1456), (1456, 1663))
+    assert b34["J_min_rel_growth"] is None                            # the smaller row's matrix was not kept
+    assert b45["J_min_rel_growth"][0] > 0 and b45["J_min_rel_growth"][1] == 61
+    for r in (b34, b45):
+        assert all(c["p2_deficit"] > 0 and c["trace"] < 1e-30 for c in r["checks"].values())
+    assert len(rows) == 9
