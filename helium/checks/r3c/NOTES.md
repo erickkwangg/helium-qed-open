@@ -517,6 +517,55 @@ knows every point of 4i and 4j, and P06's published value):
 - Cost: a separate-bases point takes 5 to 10 minutes of one core at N = 340 to 440 (P06's h for a one-pair
   psi is cheap), so a dozen points fit in one run.
 
+## 4k. Rule EA-3 for the value of E'_A (run 5; fixed and pushed before any of its new points was started)
+
+What I knew when I wrote it: every point of sections 4 to 4j (among them the depth series and the psi point
+S(12) of 4j), and P06's published value of E'_A (Table II, re-transcribed in run 2). In this run, before
+writing it: only the energies of the psi states S(10), S(12), S(14) (`solve_states.py m single`; 21:20 UTC).
+No new E'_A number.
+
+Method: `run_ea_sep.py`, entry "b (P06 form)" only (P06's explicit h, b in long double, no cusp correction;
+the corrected entries are printed but not used). E(m; n; D; c; q) is E'_A with psi = S(m), response basis
+R(m; n) (psi's basis plus the steep pairs of P(n)) plus the deep pairs (kappa, 4/5) for kappa in D, each with
+a + b + c <= c and a, c <= 1 (c = 3 unless stated; `--deepcap`), quadrature q. D4 = (10240, 40960, 163840,
+655360); D3 = its first three. 'ladder4' grades to 2^-24 (10 x 10 x 20 points per panel); 'ladder5' (new)
+grades to 2^-28 with 12 x 12 x 24 points per panel.
+
+New points (N = size of the response basis):
+- A = E(10; 8; D4; 3; ladder4), N = 460. Depth step d4 = A - E(10; 8; D3; 3; ladder4), the latter from 4j
+  (-17.189 576 438 8); the previous step d3 = -1.950 76e-4 (4j, ladder3).
+- B = E(10; 8; D4; 3; ladder5), N = 460. Quadrature check dq = B - A.
+- C = E(10; 10; D4; 5; ladder4), N = 542. Degree step dg = C - A: every steep pair of P gets 2 more in its
+  cap, and every deep pair goes from cap 3 to cap 5. C's basis contains A's (test `test_deep_cap`).
+- E12 = E(12; 8; D4; 3; ladder4), N = 629; E14 = E(14; 8; D4; 3; ladder4), N = 854. The psi series is A, E12,
+  E14, with steps s1 = E12 - A and s2 = E14 - E12.
+- Check, not used in the value: E16 = E(16; 8; D4; 3; ladder4), N = 1143, in this run if the CPU allows,
+  otherwise in the next one.
+
+Guards (if one fails, there is no value; the next run writes a new rule and says that it knows these points):
+- G1 rounding: each 1e-17 noise probe moves its P06-form point by at most 1e-6.
+- G2 first order: <psi|h> of each point lies within 1e-5 of E^(4) = -2.164 477 99 (section 3).
+- G3 monotone: d4 <= 1e-9 and dg <= 1e-9 (both bases are nested, so both steps must fall).
+- G4 depth: r_d = d4/d3 satisfies 0 < r_d < 0.9.
+- G5 psi: s1 and s2 have the same sign and r_psi = s2/s1 < 0.9.
+- G6 quadrature: |dq| <= 1e-6.
+- G7 additivity: X = (E12 - E(12; 8; -; 3; ladder2)) - (A - E(10; 8; -; 3; ladder2)), the change of the whole
+  steep-and-deep part when psi goes from S(10) to S(12) (the two points without deep pairs are 4j's
+  -17.185 638 159 and 4i's -17.185 599 161); |X| <= 5e-5.
+
+Value and u (an estimate):
+- Tails: T_d = d4 r_d/(1 - r_d) (depth beyond 655360) and T_psi = s2 r_psi/(1 - r_psi) (psi beyond S(14)),
+  geometric with the ratio of the last two steps.
+- V = E14 + dg + T_d + T_psi. The degree step and the depth tail are measured at psi = S(10) and taken to
+  hold at S(14); X measures that assumption for the depth part.
+- u = (2|s2| + |T_psi|) + (2|d4| + |T_d|) + 2|dg| + |dq| + |X| + d_noise, where d_noise is the largest noise
+  shift of the points used. Per direction: twice the last step (PREREGISTRATION.md section 2) plus the size
+  of the extrapolation (the spread between extrapolating and not), all summed linearly.
+- The check E16: if |E16 - (E14 + s2 r_psi)| > u, the value is withdrawn (the next run says so and writes a
+  new rule). E16 cannot change V or u.
+- Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are
+  pushed.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,

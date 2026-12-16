@@ -10,7 +10,8 @@ long as the lowest level of H there lies above E), so it can only fall as the re
 series in n is monotone, and its tail can be bounded. The source is ea_p06c.py's: P06's explicit h with and
 without the cusp correction.
 
-Run:  python helium/checks/r3c/run_ea_sep.py <psi state json> <n> [ladder2|ladder2fine] [--save]
+Run:  python helium/checks/r3c/run_ea_sep.py <psi state json> <n> [ladder2|ladder2fine|ladder3|ladder4|ladder5]
+          [--deep=k1,k2,...] [--deepcap=K] [--save]
 Estimates; nothing here is compared with any published or lead value.
 """
 import json
@@ -31,9 +32,10 @@ import solve_states  # noqa: E402
 DT = np.longdouble
 
 
-def response_primitives(psi_prims, n, deep=()):
+def response_primitives(psi_prims, n, deep=(), deepcap=3):
     """psi's primitives (same order) plus the steep pairs of P(n), each primitive once; run 4: plus, for each
-    exponent kappa in deep, the pair (kappa, 4/5) with a + b + c <= 3 and a, c <= 1 (as the 2560 pair of P(8))."""
+    exponent kappa in deep, the pair (kappa, 4/5) with a + b + c <= 3 and a, c <= 1 (as the 2560 pair of P(8));
+    run 5 (rule EA-3, NOTES.md 4k): deepcap raises that 3 (a, c <= 1 kept), so a larger deepcap gives a superset."""
     from solver import hylleraas_set
     out = [list(p) for p in psi_prims]
     seen = {tuple(p) for p in out}
@@ -52,7 +54,7 @@ def response_primitives(psi_prims, n, deep=()):
                 seen.add(t)
                 out.append(list(t))
     for kappa in deep:
-        for f in hylleraas_set(3, str(kappa), "4/5", triplet=True):
+        for f in hylleraas_set(deepcap, str(kappa), "4/5", triplet=True):
             if f.a > 1 or f.c > 1:
                 continue
             t = (f.a, f.b, f.c, str(f.alpha), str(f.beta))
@@ -112,22 +114,27 @@ def main():
     with open(path) as fh:
         dd = json.load(fh)
     state["x_str"], state["E_str"] = dd["x"], dd["energy"]
-    deep = ()
+    deep, deepcap = (), 3
     for a in sys.argv:
         if a.startswith("--deep="):
             deep = tuple(int(v) for v in a[7:].split(","))
-    prims = response_primitives(dd["primitives"], n, deep)
+        if a.startswith("--deepcap="):    # run 5: the degree step of rule EA-3 (NOTES.md 4k)
+            deepcap = int(a[10:])
+    prims = response_primitives(dd["primitives"], n, deep, deepcap)
     x_pad = list(dd["x"]) + ["0"] * (len(prims) - len(dd["primitives"]))
     if qname == "ladder3":            # run 4: grading to 2^-20, for the deep pairs
         q = ops.rule(nR=10, nq=10, nr=20, graded0=20)
     elif qname == "ladder4":          # run 4: grading to 2^-24, the check of ladder3 with the deepest pairs
         q = ops.rule(nR=10, nq=10, nr=20, graded0=24)
+    elif qname == "ladder5":          # run 5: the quadrature check of rule EA-3 (finer panels, grading to 2^-28)
+        q = ops.rule(nR=12, nq=12, nr=24, graded0=28)
     elif qname == "ladder2":
         q = ops.rule(nR=10, nq=10, nr=20, graded0=14)
     else:
         q = ops.rule(nR=14, nq=14, nr=28, graded0=16)
     tag = os.path.basename(path).replace(".json", "").replace("2S3_", "") + f"_R{n}" + \
-        ("_deep" + "_".join(str(k) for k in deep) if deep else "") + f"_{qname}"
+        ("_deep" + "_".join(str(k) for k in deep) if deep else "") + (f"_dc{deepcap}" if deepcap != 3 else "") + \
+        f"_{qname}"
     bpath = os.path.join(HERE, "cache", f"sep_{tag}_b.npz")
     if os.path.exists(bpath):
         z = np.load(bpath)
@@ -148,7 +155,8 @@ def main():
             names.append(k + f" noise{j}")
             bs.append(vec * (DT(1) + (DT(1e-17) * rng.standard_normal(len(vec))).astype(DT)))
     vals, first = second_order_sep(prims, x_pad, dd["energy"], bs)
-    res = {"psi": os.path.basename(path), "N_psi": len(dd["primitives"]), "response": f"psi basis + steep pairs of P({n})" + (f" + deep pairs {list(deep)}" if deep else ""),
+    res = {"psi": os.path.basename(path), "N_psi": len(dd["primitives"]), "response": f"psi basis + steep pairs of P({n})" + (f" + deep pairs {list(deep)}" if deep else "") +
+           (f" (deep cap {deepcap})" if deepcap != 3 else ""),
            "N": len(prims), "quad": qname, "noise": 1e-17, "E'_A": dict(zip(names, vals)),
            "<psi|h> (first order, P06 form)": first, "seconds_b": round(t_b, 1), "seconds": round(time.time() - t0, 1)}
     print(json.dumps(res, indent=1))

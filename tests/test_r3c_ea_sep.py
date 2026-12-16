@@ -87,3 +87,19 @@ def test_deep_pairs(tmp_path):
     assert len(extra) == 24
     assert {p[3] for p in extra} == {"10240", "40960"}
     assert all(p[0] <= 1 and p[2] <= 1 and p[0] + p[1] + p[2] <= 3 for p in extra)
+
+
+def test_deep_cap(tmp_path):
+    """Run 5 (rule EA-3): --deepcap=5 gives 20 functions per deep pair (a + b + c <= 5, a, c <= 1), and the
+    response basis of the degree step contains the one it is measured against (n = 10 with cap 5 against
+    n = 8 with cap 3), so the step can only lower E'_A."""
+    path, d = small_state(tmp_path)
+    deep = (10240, 40960, 163840, 655360)
+    lo = run_ea_sep.response_primitives(d["primitives"], 4, deep)
+    hi = run_ea_sep.response_primitives(d["primitives"], 4, deep, deepcap=5)
+    base = run_ea_sep.response_primitives(d["primitives"], 4)
+    assert len(lo) - len(base) == 48 and len(hi) - len(base) == 80
+    assert all(p[0] <= 1 and p[2] <= 1 and p[0] + p[1] + p[2] <= 5 for p in hi[len(base):])
+    big = run_ea_sep.response_primitives(d["primitives"], 6, deep, deepcap=5)
+    assert {tuple(p) for p in lo} <= {tuple(p) for p in big}
+    assert len({tuple(p) for p in big}) == len(big)
