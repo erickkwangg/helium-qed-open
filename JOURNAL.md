@@ -2153,3 +2153,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: It is stable: a change of 1 part in 10¹⁷ in the inputs moves it by only 3 in 10⁶, where the same basis in double precision gave nonsense. This is the route for the next run. Its number is in NOTES.md section 4. It is still not a value: no rule for E′_A's value and u was fixed before it ran.
 - Next: Write that rule first, then run a series of these bases.
 - Status: in progress
+
+## 2026-12-16 19:00 UTC — R3c Blind check of the W2 lower orders (run 2)
+- Did:
+  - CI first: the latest full run on main passed (05f7f77). Nothing to fix.
+  - Wrote a rule for the second-order term E′_A before computing it: which bases, which guards, how the value and its uncertainty u are formed. Pushed it at 18:05:40 and started the eight computations at 18:06:27. They use 80-bit arithmetic and bases with very steep functions near the nucleus (up to 680 functions).
+  - Re-transcribed P06's Table II from the paper's LaTeX source, blind, and compared it by script with the lead's earlier copy. **All 20 values agree exactly.** Claim T-003 now says that this table is checked.
+  - Prepared the next two terms, E_B and E_C. They need a new kind of basis: even-parity P states. I derived the formulas in SymPy, wrote exact matrix code for this basis, and tested it. No values yet.
+  - Tests: the fast set, in two parts. The first part was stopped by my own 25-minute time limit after 520 of 617 tests, because the eight computations shared the CPU; no failures. The other 97 then passed, with my new test files. The tests that read the documents ran again after the last edit.
+- Found:
+  - **The rule for E′_A gave no value.** The three largest bases (645 to 680 functions) failed the rounding check: a change of 1 part in 10¹⁷ in the inputs moved the result by 1.6 to 3.4. Even 80-bit arithmetic is not enough for them. I did not change the rule.
+  - The four smaller bases passed both checks, and the finer integration grid changed nothing (2 × 10⁻¹⁰). But they show two things to settle before a new rule. The value rises as the basis grows, where I expected it to fall. And adding the steepest functions moves it by −0.056, ten times the last ordinary step. Both may come from one term that my form of the calculation leaves out, which is zero only for an exact wave function. NOTES.md 4c has the numbers.
+  - The new basis code passes strong checks: its Hamiltonian matrix comes out exactly symmetric, although it is built from a formula that is not. Its lowest level converges to −0.7105 a.u. That is the size of helium's known 2p² ³Pᵉ bound state.
+  - **Two more slips of blindness at the start of this run.** CLAUDE.md says to read the last journal entries first. Here those were the lead's final R3 entries, so I saw the lead's main numbers: the mα⁶ and mα⁵ totals, ln k₀ and the recoil rows. A careless search of the task file then showed more of the lead's notes. No code of mine uses any of them. But my later comparison of those quantities with the lead's can no longer be blind. NOTES.md section 0 lists everything I saw.
+  - **For the owner:**
+    1. **CLAUDE.md's first step clashes with blind checking.** "Read the last few entries of JOURNAL.md" showed a checker the lead's numbers. I propose a change, for you to make (CLAUDE.md is frozen): a checker lists the journal headings first and skips the lead's entries, or the preflight tool says so.
+    2. I wrote rule EA-1 knowing one of its eight points (from run 1) and P06's published value. NOTES.md 4b says so.
+    3. The other P06 tables (I and III) and the running-text values are still unchecked transcriptions.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E′_A first: measure the left-out term for the steepest functions, get the largest bases past the rounding check (higher precision, or fewer near-duplicate functions), then a new rule that says it knows these points. E_B and E_C, under a rule written and pushed before their points: bases with steep inner functions, as for E′_A. Then E_D (a third basis type), ln k₀ and the mα⁵ row, the recoil rows. The comparisons with the lead and the papers come last. `helium/checks/r3c/NOTES.md` sections 4c, 5 and 6.
+- Status: in progress (a task of many runs)

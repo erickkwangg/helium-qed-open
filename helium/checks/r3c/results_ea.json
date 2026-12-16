@@ -1,0 +1,77 @@
+{
+ "points": {
+  "L_6": {
+   "N": 205,
+   "E'_A": -17.310130719728818,
+   "noise shift": 6.732392421326949e-12,
+   "<H'_A>": -2.164473992271641,
+   "G1": true,
+   "G2": true
+  },
+  "L_7": {
+   "N": 315,
+   "E'_A": -17.197201517821192,
+   "noise shift": 5.924860602135595e-10,
+   "<H'_A>": -2.1644788504667303,
+   "G1": true,
+   "G2": true
+  },
+  "L_8": {
+   "N": 460,
+   "E'_A": -17.186701998816993,
+   "noise shift": 8.87721121145546e-06,
+   "<H'_A>": -2.1644782374357825,
+   "G1": true,
+   "G2": true
+  },
+  "L_9": {
+   "N": 645,
+   "E'_A": -23.455327227767622,
+   "noise shift": 3.3630302745390352,
+   "<H'_A>": -2.164478081914353,
+   "G1": false,
+   "G2": true
+  },
+  "L3_9": {
+   "N": 589,
+   "E'_A": -18.24189777735477,
+   "noise shift": 1.6198267630804288,
+   "<H'_A>": -2.164478104321143,
+   "G1": false,
+   "G2": true
+  },
+  "L5_8": {
+   "N": 480,
+   "E'_A": -17.242872252425695,
+   "noise shift": 5.8171276862140076e-06,
+   "<H'_A>": -2.164478483312191,
+   "G1": true,
+   "G2": true
+  },
+  "L5_9": {
+   "N": 680,
+   "E'_A": -35.86900175902038,
+   "noise shift": 2.421688212999456,
+   "<H'_A>": -2.164478031444958,
+   "G1": false,
+   "G2": true
+  },
+  "L_6 fine": {
+   "N": 205,
+   "E'_A": -17.310130719938353,
+   "noise shift": 6.732392421326949e-12,
+   "<H'_A>": -2.1644739922717213,
+   "G1": true,
+   "G2": true
+  }
+ },
+ "value": null,
+ "u": null,
+ "reasons": [
+  "L5_9 fails a guard (G1 False, G2 True)",
+  "L_9 fails a guard (G1 False, G2 True)",
+  "L3_9 fails a guard (G1 False, G2 True)"
+ ],
+ "rule": "EA-1, helium/checks/r3c/NOTES.md section 4b (fixed in commit 07e006c)",
+ "how": "estimate: value of the richest basis L5(9); u = 2 (T_n + T_d) + |dq| + d_noise, geometric tails of the degree and depth directions, quadrature check, rounding probe"
+}

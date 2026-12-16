@@ -212,6 +212,44 @@ T_n and T_d are the geometric tails of the degree and the depth directions, each
 No value if: L5(9), L5(8), L(9), L(8), L(7) or L3(9) fails a guard; r_n or r_d is 0.9 or more; or a
 point is missing. Then the next run writes a new rule and says that it knows these points.
 
+## 4c. Outcome of rule EA-1 (run 2)
+
+The eight points were started at 18:06:27 UTC, after the rule was pushed (07e006c, 18:05:40 UTC).
+`ea_rule.py --write` applied the rule as written (`results_ea.json`). Points (`out/ea_*_ladder2_ld.json`):
+
+| Basis | N | E'_A | largest noise shift (1e-17 on b) | <H'_A> | G1 | G2 |
+|---|---|---|---|---|---|---|
+| L_6 | 205 | -17.310130720 | 6.7e-12 | -2.164473992 | pass | pass |
+| L_7 | 315 | -17.197201518 | 5.9e-10 | -2.164478850 | pass | pass |
+| L_8 | 460 | -17.186701999 | 8.9e-06 | -2.164478237 | pass | pass |
+| L_9 | 645 | -23.455327228 | 3.4e+00 | -2.164478082 | FAIL | pass |
+| L3_9 | 589 | -18.241897777 | 1.6e+00 | -2.164478104 | FAIL | pass |
+| L5_8 | 480 | -17.242872252 | 5.8e-06 | -2.164478483 | pass | pass |
+| L5_9 | 680 | -35.869001759 | 2.4e+00 | -2.164478031 | FAIL | pass |
+| L_6 fine | 205 | -17.310130720 | 6.7e-12 | -2.164473992 | pass | pass |
+
+**Outcome: rule EA-1 gives no value:** L5_9 fails a guard (G1 False, G2 True); L_9 fails a guard (G1 False, G2 True); L3_9 fails a guard (G1 False, G2 True).
+Nothing here has been compared with a published or a lead value.
+
+What the points say (read after the rule was applied; the next rule will be written knowing them, and
+knowing P06's published value):
+1. **Rounding.** At n = 9 the noise probe moves E'_A by 1.6 to 3.4, so b in 80-bit long double is not
+   enough for these bases; their values (−18.2 to −35.9) are rounding noise. Up to n = 8 the probe
+   moves E'_A by at most 9e-6.
+2. **Quadrature.** At L(6) the finer rule changes E'_A by 2e-10. But L(8) on run 1's coarser 'ladder' rule
+   (−17.186 681 9) and on 'ladder2' here (−17.186 702 0) differ by 2e-5.
+3. **The degree series rises:** −17.310 131 (L6), −17.197 202 (L7), −17.186 702 (L8). For a fixed exact
+   psi, a larger nested basis could only lower this sum. Here each basis has its own psi, and the
+   hermitian form leaves out <phi_i|Q (H − E) psi>, which vanishes only for an exact psi.
+4. **Depth.** Adding the pair (2560, 4/5) (20 functions) at n = 8 moves E'_A by −0.056, ten times the
+   last degree step. Either the response has that much weight within about 1/2560 of a nucleus, or the
+   left-out term of item 3 grows as the basis probes the nucleus more finely. I cannot tell which yet.
+
+For the next run, before any new rule: (a) measure <phi_i|Q (H − E) psi> for the steep functions, as the
+difference between the P06-form b (`p06form.py`, ported to long double) and the hermitian b; (b) get n = 9
+past the rounding probe: b in higher precision (double-double, or mpmath for the steep functions), or a
+pruned, better-conditioned ladder. The eight points cost 4 cores for 53 minutes.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
