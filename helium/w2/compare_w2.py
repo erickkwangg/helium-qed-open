@@ -81,6 +81,9 @@ ROWS = [
     ("E^(2), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^1'", "recoil_e5_23S.json", "E21_MHz"),
     ("E^(2), (m/M)^2", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^2'", "recoil_e5_23S.json", "E22_MHz"),
     ("E^(2), (m/M)^3", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^3'", "recoil_e5_23S.json", "E23_MHz"),
+    # run 16: the m alpha^4 recoil row, a by-product of E_vi: delta_M E^(4) of recoil_e6_vi.py in MHz
+    # (the same quantity of He+(1s) is exactly zero). Added after that script's rule; see its docstring
+    ("E^(4), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^4$' in the 2^3S block, column '(m/M)^1'", "e6_recoil_vi_23S.json", "E41_MHz"),
     ("E^(5), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^1'", "e5_recoil_23S.json", "E51_MHz"),
     ("E^(6), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^6$' in the 2^3S block, column '(m/M)^1'", "e6_recoil_23S.json", "E61_MHz"),
     # run 13: E_vii, the contact part of the m alpha^6 recoil correction (one of the seven parts of

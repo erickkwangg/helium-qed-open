@@ -202,7 +202,12 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 16: one more row, E_vi of the same correction (PYP16 Table 3; recoil_e6_vi.py; NOTES.md 22),
     # which agrees with U = 6.3e-6: twenty-two agree. Three of the seven parts have a value; E_v and
     # E_vi cancel to 2 %, and their sum is checked below against the sum of the two printed values
-    assert committed.count(" agree ") == 22 and "disagree" not in committed and "inconclusive" not in committed
+    # run 16, later: the m alpha^4 recoil row, a by-product (delta_M E^(4) in MHz; the ion's term is
+    # exactly zero), added after the rule of recoil_e6_vi.py and labelled so: twenty-three agree
+    assert committed.count(" agree ") == 23 and "disagree" not in committed and "inconclusive" not in committed
+    e41 = [line.split() for line in committed.splitlines() if line.startswith("E^(4), (m/M)^1")]
+    assert len(e41) == 1 and e41[0][2] == "4.283953183135200" and e41[0][8] == "agree"
+    assert e41[0][3:8] == ["5.8e-5", "4.284", "5.0e-4", "-4.68e-5", "5.6e-4"]
     evi_row = [line.split() for line in committed.splitlines() if line.startswith("E_vi of E^(6,1)")]
     assert len(evi_row) == 1 and evi_row[0][3] == "56.945687469119630" and evi_row[0][9] == "agree"
     assert evi_row[0][4:9] == ["1.3e-6", "56.94569", "5.0e-6", "-2.53e-6", "6.3e-6"]

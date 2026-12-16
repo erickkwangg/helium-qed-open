@@ -153,6 +153,19 @@ def test_stored_value_is_what_the_rule_gives():
     assert gap[1] < gap[0] < 1e-6
 
 
+def test_m_alpha4_recoil_row_is_delta_m_e4_in_mhz():
+    """Added after the rule: E41_MHz = delta_M E^(4) * (m alpha^4 in MHz)/(M/m), u likewise; the
+    He+(1s) term is exactly zero, so nothing is subtracted."""
+    stored = json.loads((W2 / "e6_recoil_vi_23S.json").read_text())
+    factor = mp.mpf(str(r6.sp.N(r6.fm.mhz_per_unit(4) / r6.fm.MASS_RATIO, 30)))
+    assert abs(factor - mp.mpf("48.03436964")) < 1e-7
+    assert abs(mp.mpf(stored["values"]["E41_MHz"]) - mp.mpf(stored["values"]["delta_M_E4"]) * factor) < 1e-11
+    assert abs(mp.mpf(stored["u"]["E41_MHz"]) - mp.mpf(stored["u"]["delta_M_E4"]) * factor) < 1e-6
+    assert stored["values"]["E41_MHz"] == "4.2839531831352" and stored["u"]["E41_MHz"] == "5.76e-5"
+    s4, x4 = r6.delta_m_e4_hydrogenic_1s()
+    assert r6.sp.simplify(s4 + x4) == 0
+
+
 def test_e_v_and_e_vi_cancel_to_two_per_cent():
     """The two first-order parts of the alpha^6 m^2/M correction, both from this project's own
     numbers: their sum is 1.9 % of either (no reference value is used here)."""
