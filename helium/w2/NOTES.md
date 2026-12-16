@@ -826,6 +826,8 @@ Preregistered work; all numbers are **estimates**. Not blind: the published valu
 
 Costs (seconds, with up to eleven jobs on four cores, so about twice the time of a free machine): one-term rows 937 (Ω = 10) and 1412 (Ω = 12); rounding tests at Ω = 12: 630 and 585; two-term rows 212, 388, 625, 787 (Ω = 4 to 10, order 8) and 634 (Ω = 6, order 10); rounding tests at Ω = 10: 464 and 448. Nothing ran longer than 24 minutes. The SymPy derivations of `ea_pointwise.py` take 6 s.
 
+How to start a job, so that the slip of runs 7 and 8 is not made a third time: `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nohup python3 … > out.txt 2>&1 &`, one such line per job. With `export OMP_NUM_THREADS=1 && nohup python3 … &` the shell puts the whole chain in the background as one subshell, and jobs started on later lines run without the setting (in this run three of the first four did, one of them on 1.7 cores). And no more jobs than cores: the eleven at once of this run doubled every time above.
+
 Plan:
 
 1. **E′_A with the third term** (14e), in a code that forms the right-hand side at the points (`ea_pointwise.PointwiseState`, with `spin_second_order.Primitives`): U = Qψ (both terms of 14d) + U₃, the identity of 12c, and the perturbed function in its own basis, as for E_B, E_C and E_D. Needed: U₃ and g₃ as stored terms, the two new integrals, the basis functions in long double as in 14a, both rounding tests, and a rule written before the production rows. If the second-order part then converges as E_B's did, Ω = 8 or 10 is enough.
