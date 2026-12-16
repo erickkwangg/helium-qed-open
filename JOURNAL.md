@@ -1986,3 +1986,49 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 24g. E_i, the last and largest part. Beside it, a test with a known answer for the cross-sum code. ln k₀ when R3a's tables exist. E_iii waits for the blind checker and the expert.
 - Status: in progress
+
+## 2026-12-16 15:30 UTC — R3 W2 lower orders, the competence gate (run 19)
+- Did:
+  - CI first: the latest full run on main passed (82a2899); nothing to fix.
+  - The owner had not answered the question of scope, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist. So I followed run 18's plan. It had two items.
+  - Item one: a test with a known answer for the piece of code behind E_ii and E_iii. Run 18 called that piece the cross sum and had no such test for it. I built one: the code is given a made-up smooth function, for which the right answer is an ordinary integral.
+  - Item two: E_i, the last of the seven parts of the mα⁶ recoil row (a small correction, −0.030 MHz, from the motion of the nucleus). **E_i is too large for one run. This run built its base and computed no helium number.**
+  - What the base consists of:
+    1. What E_i is: the change of an earlier result of this project (E′_A, run 11) when the nucleus is allowed to move. I checked the paper's three-term formula against that definition, on random matrices.
+    2. The paper's new operator for this part, derived again from the definitions with computer algebra, term by term.
+    3. A way to split E_i into pieces that the existing codes can compute.
+    4. The same quantity for a one-electron ion, solved exactly. It gives known answers to test the helium code with.
+    5. The new operators as code, tested against direct differentiation.
+    6. One small trial on helium, only to see sign and size.
+    7. A look at the new function at the points where it blows up: at the nucleus, and where the two electrons meet.
+  - I did not run the comparison script. Nothing it reads has changed.
+  - Recorded claims P-104 and P-105 (`derived`).
+  - Tests: the fast set, 583 passed, 6 skipped (6 minutes). It ran on the tree of 15:18; after it I added only item 7 above (one function, its stored output, three tests) and marked two of my tests slow. The two test files I added, in full on the final files: 18 passed. The other slow tests are left to CI.
+- Found (estimates unless marked exact; preregistered work; not blind, I knew the published values):
+  - **The cross-sum code passes its test.** Four ways of computing each land on the exact answer, for both operators: to 2 parts in 100 million or better, and about a hundred times closer with each larger basis. So the code's sign, weight and scale are right.
+  - **This does not settle E_iii.** The test cannot check the sign of the paper's recoil term itself. The open question stands exactly as run 18 left it. One possible cause on our side is now ruled out: a fault in the machinery of the sum.
+  - A side result. At the numerical setting run 18 used, the test stops improving at about 2 parts in a million; at a finer setting it goes on. For run 18's numbers that means an error of at most 0.000 000 09, hundreds of times below their stated uncertainty. I changed nothing.
+  - **E_i has no value yet, and the table is unchanged:** twenty-seven rows with a value; twenty-five agree, one is in between, one (E_iii) carries the unconfirmed word "disagree". The mα⁶ recoil row has no value. Of its seven parts only E_i is missing. This is not a gate decision; humans judge the gate.
+  - **The paper's formula for E_i agrees with its own definitions.** On random matrices its three terms add up to the right derivative to 11 digits. That holds under one reading of a symbol the paper leaves open; under the other reading they miss by 17 %. The total does not depend on the reading, and the total is what we will compute.
+  - **The paper's operator (its equation labelled 62) comes out of the definitions exactly as printed,** signs and factors included. Exact computer algebra.
+  - **Exact results for a one-electron ion in its ground state:** E′_A = −Z⁶/4, which is −16 for helium's nucleus, and **E_i = 0**. The standard formula for hydrogen has no such term for the ground state either.
+  - **The split for helium:** E_i = −E′_A, plus a small piece from the coupling of the two electrons' momenta, plus one new sum. For the bare ion the new sum is exactly −16. The crude helium trial gives −16.12 for it. So sign and size are right.
+  - **The new function at its singular points is not what I had assumed.** Near the nucleus I had expected one leading term. Measured at points, there are two of the same kind, and together they are about half of what I had written. Where the two electrons meet, the function has −3 times the known singular term of E′_A's function. This is a measurement at a few points in a small basis, not a derivation. It matters because the next run builds helper functions from exactly this form.
+  - **What I now know before computing, and you should know that I know.** With the published E_i (1.190 05) and our E′_A, the two missing pieces must add up to −15.999 765 for agreement. That is within 0.000 24 of the bare ion's −16. With the trial, the small piece would be about +0.12. I wrote both down before either piece is computed. I do not know why helium sits so close to the ion here. For the 2³P state the published numbers give −14.995, so it is not a general law.
+  - For the owner:
+    1. **Scope and cost.** E_i needs at least two more runs. The row itself (−0.030 MHz) needs E_i only to about 0.2. Matching the paper's digits needs 0.000 005. R3 has cost $366 in eighteen logged runs; the cap for this workstream is $3,000; the logged spend of the whole project is $1,575. To stop R3, write so in the task entry or set it to `blocked`.
+    2. **E_iii** is unchanged. It still waits for the blind checker, the expert, and your decision about disclosure. I contacted nobody.
+    3. Any rule for E_i will be written knowing its target (above).
+    4. The reading of the open symbol in the paper's formula is mine. I added one sentence to the blind checker's task (R3c) asking for its own reading. It names no number of ours.
+    5. The hydrogen formula from CODATA 2010 is still my transcription alone (run 16).
+    6. Unchanged: the π question of run 13; no target records for PYP16's two operator tables; R3a for the sharp ln k₀.
+  - My own mistakes:
+    1. **Ten minutes lost.** My first derivation script asked the computer-algebra system for two steps that are far too slow, and I waited for the ten-minute limit instead of testing each step alone first. Rewritten, it takes 10 seconds.
+    2. I stored the known-answer test at the coarser setting before I had seen that it stops improving there. Both settings are stored, and the stall is reported.
+    3. I first expected the stretching of the atom to give one simple factor, as in runs 17 and 18. It does not for this part. Run 18's plan had already said so. No number was involved.
+    4. One line of a new test compared a stored text with a fresh one character by character, though it holds rounding-level numbers. Removed before any commit.
+    5. My two new claim rows held bar characters inside the table cells, which breaks the table's columns. Fixed before any commit.
+    6. **A wrong expectation, written down as if nearly known.** I had put my guess about the new function near the nucleus into the notes, the task entry and the claim. The measurement contradicted it. All corrected before any commit. No number depended on it, but the next run's helper function would have.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 25j. The helper functions that tame the new function at its singular points, derived from the measured form. Then the new sum, with three known-answer tests before any real row. Then the small coupling piece. Then a rule written first, the value pushed before it is compared, and the mα⁶ recoil row. ln k₀ when R3a's tables exist. E_iii waits for the blind checker and the expert.
+- Status: in progress

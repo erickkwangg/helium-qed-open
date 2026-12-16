@@ -2016,3 +2016,142 @@ Remarks on both:
 - **Reading.** The three-point formula's error at (12, 8) is 1.0768 × 10⁻⁶ (B) and 7.7535 × 10⁻⁷ (C); the rule's terms, taken from (10, 8), are the same to four digits. So that term of u was the right size, and it is a known shift, not a scatter. With the five-point M: **E_ii would be 0.044 460 977**, which is 9.8 × 10⁻⁷ above the printed 0.044 46; **E_iii would be −0.002 441 592**; and S + M − X for C would be 0.025 108 354, which is 1.6 × 10⁻⁶ below the printed 0.025 11.
 - Hellmann–Feynman at Ω_S = 12 with the five energies: −9.6 × 10⁻¹¹. The fourth differences of E_X(κ) are smooth (−2.0 × 10⁻⁸ for B, −1.0 × 10⁻⁸ for C): no sign of noise in the points.
 - It changes no value and no u.
+
+## 25. Run 19 (2026-12-16): a known answer for the cross-sum code of run 18; E_i, the last part of the mα⁶ recoil row: the operators and the split, derived and checked; a hydrogen-like 1s state in closed form. No new helium value and no new comparison
+
+Preregistered work. **No number of ours was compared with a published one in this run, and `compare_w2.py` was not run** (nothing it reads changed): the table stands as after run 18 (24e). Not blind: PYP16's Table 3 (E_i = 1.190 05) was known throughout. What the published numbers imply for the pieces not yet computed is written down in 25g, before those pieces exist.
+
+### 25a. Why this run, and what it is not
+
+- **No commit of the owner** since run 18, and the tables of R3a do not exist. So the plan of 24g: E_i (item 1) and a known answer for the cross-sum code (item 2).
+- **Item 2 is done** (25b). **Of item 1 only the base is done:** what E_i is as a derivative (25c), its printed operators re-derived (25d), a split that the existing codes can compute (25e), closed forms on a hydrogen-like 1s state (25f), the new operators at a point, and one trial that shows sign and size on helium (25h). **E_i has no value.** It needs at least two more runs (25j).
+
+### 25b. A known answer for the cross-sum code (`cross_sum_known_answer.py`; stored `cross_sum_known_answer.json`, `.txt` at order 8 and `cross_sum_known_answer_order10.json`, `.txt`)
+
+- **The identity.** For any W = n⃗ w in the domain of H, G(H − E)W = −W with G = (E − H)⁻¹. So ⟨f|G|(H − E)W⟩ = −⟨f|W⟩ for the function f = n⃗F of Q_Xψ, and ⟨(H − E)W|G|f_δ⟩ = −⟨W|f_δ⟩ for the function f_δ = n⃗F_δ of δQ_Xψ: the two functions that enter run 18's cross sums. The right sides are plain integrals.
+- **What runs through the cross-sum code:** F, F_δ, u, g, u_δ, g_δ from `recoil_e6_ii_iii.functions_at`; the vectors over the Pᵉ bases; the exact matrices; `resolvent_bilinear`; the factor 2w/⟨ψ|ψ⟩ of the stored rows. Four forms per operator: left plain ⟨f|G|f_W⟩; left transformed ⟨f − g|G|f_W⟩ − ⟨U|f_W⟩; right plain ⟨f_W|G|f_δ⟩; right transformed ⟨f_W|G|f_δ − g_δ⟩ − ⟨f_W|U_δ⟩. The transformed forms also test g = (H − E)U and g_δ = (H − E)U_δ inside the resolvent.
+- **W:** regular and outside the span of every basis: three primitives with exponents (3, 1) (the bases hold (5/2, 4/5) and (4, 4)), coefficients 1, 0.5, −0.3 for (a, b, c) = (0, 0, 0), (1, 0, 1), (0, 2, 0), symmetrized with the sign of the operator's own Pᵉ space. f_W = (H − E)W by `basis_function_terms`.
+- **State:** 2³S at Ω_S = 8 (235 functions). The identity holds for any state function, so a small S basis is enough.
+
+Form minus exact answer (every number carries the factor 2w/⟨ψ|ψ⟩; exact answers at order 10: B left −0.079 947 311, right −1.492 330 556; C left −0.017 636 887, right −0.671 423 401):
+
+| operator, order | Ω_P | left plain | left transformed | right plain | right transformed |
+|---|---|---|---|---|---|
+| B, 8 | 4 | +1.20 × 10⁻⁵ | +2.19 × 10⁻⁶ | +2.39 × 10⁻⁴ | −6.08 × 10⁻⁶ |
+| B, 8 | 6 | +1.56 × 10⁻⁷ | −9.9 × 10⁻⁹ | +3.82 × 10⁻⁶ | +1.15 × 10⁻⁷ |
+| B, 8 | 8 | +2.05 × 10⁻⁸ | +8.0 × 10⁻⁹ | +2.53 × 10⁻⁶ | +1.33 × 10⁻⁷ |
+| B, 10 | 4 | +1.20 × 10⁻⁵ | +2.19 × 10⁻⁶ | +2.39 × 10⁻⁴ | −6.21 × 10⁻⁶ |
+| B, 10 | 6 | +1.44 × 10⁻⁷ | −1.80 × 10⁻⁸ | +2.52 × 10⁻⁶ | −1.77 × 10⁻⁸ |
+| B, 10 | 8 | +1.40 × 10⁻⁹ | +7.5 × 10⁻¹¹ | +2.73 × 10⁻⁸ | +5.7 × 10⁻¹⁰ |
+| C, 8 | 4 | −1.24 × 10⁻⁶ | +2.05 × 10⁻⁷ | +1.03 × 10⁻⁴ | +2.12 × 10⁻⁶ |
+| C, 8 | 6 | −1.58 × 10⁻⁸ | +1.6 × 10⁻⁹ | +1.51 × 10⁻⁶ | +4.09 × 10⁻⁸ |
+| C, 8 | 8 | +8.7 × 10⁻⁹ | +7.5 × 10⁻¹¹ | +1.28 × 10⁻⁶ | +6.01 × 10⁻⁸ |
+| C, 10 | 4 | −1.24 × 10⁻⁶ | +2.05 × 10⁻⁷ | +1.03 × 10⁻⁴ | +2.06 × 10⁻⁶ |
+| C, 10 | 6 | −2.19 × 10⁻⁸ | +1.7 × 10⁻⁹ | +6.97 × 10⁻⁷ | −1.85 × 10⁻⁸ |
+| C, 10 | 8 | −2.9 × 10⁻¹⁰ | +4.2 × 10⁻¹² | +6.05 × 10⁻⁹ | +1.13 × 10⁻¹⁰ |
+
+- **Reading.** At order 10 every form closes on its exact answer, and the error falls about a hundredfold per basis step: at Ω_P = 8 to 1.8 × 10⁻⁸ of the answer or better for the plain forms and 1 × 10⁻⁹ or better for the transformed ones. So **the code's bilinear form ⟨a|G|b⟩ has the right sign, weight and normalization for each of the two functions of the cross sum, for B and for C, and its regularizing functions do what they should.**
+- **What it cannot show.** Whether δQ_C itself has the right sign (24e). The test takes F_δ as the code holds it. The open question about E_iii stands as run 18 left it; this run removes one way in which reading (A) of 24e could have been true (a fault in the machinery of the cross sum).
+- **A floor at order 8, which is quadrature.** At order 8, the order of run 18's rows, the forms that hold f_δ stop falling at 2.5 × 10⁻⁶ and 1.3 × 10⁻⁷ (B), 1.3 × 10⁻⁶ and 6 × 10⁻⁸ (C); at order 10 they are ninety to five hundred times smaller. Relative to the answers that is 9 × 10⁻⁸ (transformed) to 1.9 × 10⁻⁶ (plain). The left-hand forms stall at order 8 too, lower (4 × 10⁻⁹ to 5 × 10⁻⁷ of the answer). **An inference for run 18's X, not a measurement on it:** a relative quadrature error of that size would be 4 × 10⁻⁹ to 9 × 10⁻⁸ in X_B and 1 × 10⁻⁹ to 3 × 10⁻⁸ in X_C. That is more than the quadrature term of run 18's rule (3.6 × 10⁻¹⁰ and 4 × 10⁻¹³, which only measures one symmetry), and two to three orders below u(X) (1.89 × 10⁻⁵ and 8.75 × 10⁻⁶). No value and no u is changed.
+
+### 25c. What E_i is, by the operator algebra (`recoil_e6_i.matrix_model`)
+
+- **The definition** (PYP16 = arXiv:1610.04060v1, `herecoil.tex`, eq. labels `48`, `59`, `60` to `62`, `66`, `Ei`; the e-print was downloaded again, SHA-256 88eda9fe…0965a9ba as before). With H_M = H + x P⃗²/2 (x = m/M), the spin-independent Breit operator with its recoil term, H_A^M = H_A + x δH_A, δH_A = −(Z/2)[p₁ⁱ(δⁱʲ/r₁ + r₁ⁱr₁ʲ/r₁³) + p₂ⁱ(δⁱʲ/r₂ + r₂ⁱr₂ʲ/r₂³)]Pʲ, is regularized as H_R^M = H_A^M − {H_M − E_M, Q_M}, Q_M = Q + x δQ, Q = −(1/4)(Z/r₁ + Z/r₂ − 2/r), δQ = +(3/4)(Z/r₁ + Z/r₂). **E_i is dF/dx at x = 0 of F(x) = ⟨H_R^M G′_M H_R^M⟩_M** (G′: the reduced resolvent; the intermediate states have the symmetry of the state itself).
+- **The paper prints three terms** (label `Ei`) with two differential expressions: D_R (label `61`: P06's H′_A, with the energy E of the atom at rest) and D_δ (label `62`). Which object "H_R" is in the second term, where it acts on G′(P⃗²/2)φ and not on the state, the paper does not say.
+- **Checked on random matrices** that obey the only relations the derivation uses ([T, P²] = 0; V, Q and δQ commute; the eigenvalue equations): with D_R χ = [−(E − V)²/2 + [T, V]/2 + B − [T, Q]]χ (B: the rest of H_A) and D_δ φ = [(E − V)(P²/2 − δE) − [P²/2, V]/2 − [P²/2, Q] − [T, δQ] + δH_A]φ,
+  - d/dx(H_R^M φ_M) = D_R δφ + D_δ φ with δφ = G′(P²/2)φ (difference 9 × 10⁻¹² of the largest component; the derivative by central differences);
+  - dF/dx = ⟨a|G′(P²/2 − δE)G′|a⟩ + 2⟨a|G′(D_R − ⟨H_R⟩)|δφ⟩ + 2⟨D_δφ|G′|a⟩ with a = D_Rφ (difference 1.6 × 10⁻¹¹, relative): **the printed `Ei`, with H_R read as the expression D_R in the second term.**
+  - Read as the operator H_A − {H − E, Q} there, the three terms miss dF/dx by 17 % in the same model. **So the printed D_δ belongs to the expression reading.** The total dF/dx does not depend on the reading; this project computes dF/dx.
+
+### 25d. The printed terms, from the commutators (`commutator_forms`, `delta_coefficients`)
+
+- On a generic function of the six Cartesian coordinates (SymPy, coefficient by coefficient): **[T, V]/2 − [T, Q] = −(Z/4)(r⃗₁·∇₁/r₁³ + r⃗₂·∇₂/r₂³)**, the nuclear term of label `61`; **−[P²/2, V]/2 − [P²/2, Q] − [T, δQ] = +(3Z/4)(r⃗₁·∇₂/r₁³ + r⃗₂·∇₁/r₂³)**, the middle terms of label `62`, sign and factor as printed. The terms r⃗_a·∇_a cancel (Z/2 + Z/4 − 3Z/4), and nothing with 1/r is left because P⃗ commutes with r⃗₁ − r⃗₂.
+- **The delta functions at the nuclei cancel:** the three commutators hold Z, Z/2 and −3Z/2 times πδ³(r_a). That is what fixes δQ = (3/4)(Z/r₁ + Z/r₂).
+- With the first term (E − V)(P²/2 − δE) (25c) and δH_A = −Z Σ_a p_aⁱVⁱʲ(r_a)Pʲ (label `48` with Vⁱʲ of label `64`), **every term of label `62` is reproduced from the definitions.** Unlike E_iii, nothing here hangs on a sign that only the paper's general Hamiltonian fixes, except δH_A itself, which is taken from label `48`.
+
+### 25e. A split the existing codes can compute (`stretch_generator`; the law is tested on hydrogen in 25f)
+
+- **Why not "S = one factor times E′_A" as in runs 17 and 18.** D_R is kept with the energy of the atom at rest, and its parts hold different numbers k of inverse lengths: −E²/2 (0), EV (1), −V²/2 (2), −(Z/4)Σ r⃗_a·∇_a/r_a³ − p₁V(r)p₂ (3), ∇₁²∇₂²/4 (4). Under H + tT every length is multiplied by 1 + t, so for N(t) = ⟨D_Rφ_t|G′_t|D_Rφ_t⟩: dN/dt = Σ_kl (1 − k − l)⟨D_kφ|G′|D_lφ⟩ = −E′_A − 2⟨[Σ_k (k − 1)D_k]φ|G′|D_Rφ⟩.
+- **The split,** with P⃗²/2 = T + p⃗₁·p⃗₂ (run 15):
+  **E_i = −E′_A + dN/dκ + 2⟨Yφ|G′|D_Rφ⟩,**
+  Yφ = D_δφ − [E²/2 − V²/2 − (Z/2)Σ_a r⃗_a·∇_a/r_a³ − 2p₁V(r)p₂ + (3/4)∇₁²∇₂²]φ.
+  E′_A = ⟨D_Rφ|G′|D_Rφ⟩ is run 11's value (−17.189 815 0, u 1.4 × 10⁻⁶). N(κ) is the same sum for the state of H + κ p⃗₁·p⃗₂ with the expression D_R kept (E of the atom at rest). The last term is a cross sum, as in run 18, now in the S space.
+- **What is code and what is not yet.** The bracket Σ_k (k − 1)D_k is formed in code from the parts; the law is confirmed on a hydrogen-like 1s state by brute force (25f), where only the parts with k ≤ 3 without a second electron occur. That each part of D_R scales with its number of inverse lengths is read off the operators; the helium code must test it with stretched states (t = ±1/1000), as runs 15 to 18 did.
+- **At the singular points: measured in 25h, not yet derived in code.** Before measuring I had written here that Yφ behaves at a nucleus as D_δφ does, with (3Z/4) r̂₁·∇₂φ/r₁² as its only 1/r₁² term. **That was wrong for Yφ** (right for D_δφ). The bracket brings the pair −V²/2 and −(Z/2)Σ_a r⃗_a·∇_a/r_a³. Their S-wave 1/r₁² parts cancel through the cusp of the state at the nucleus, and the part of φ that is linear in the direction of r⃗₁ leaves a second term of the same kind as the first. Where the electrons meet, Yφ holds the two terms that make D_Rφ singular there, −p₁V(r)p₂ and ∇₁²∇₂²/4, with the factors −2 and −3; the measured 1/r³ term is −3 times that of D_Rφ. These are terms of the kind runs 6 and 8 removed with regularizing functions.
+
+### 25f. A hydrogen-like 1s state in closed form (`hydrogen_1s`, `two_body_formula_1s`; `recoil_e6_i_checks.txt`)
+
+- For one electron the whole perturbation is a stretch: the state of (1 + x)p²/2 − Z/r is exp(−ζr) with ζ = Z/(1 + x), and the two resolvent functions are elementary (one holds ln r). Everything is exact (SymPy):
+  - D_Rφ/φ = −Z⁴/8 + Z³/(2r) − Z²/(4r²); **D_δφ/φ = Z⁴/2 − Z³/(2r)** (no 1/r² term); Yφ/φ = 3Z⁴/8 − Z³/(2r).
+  - **E′_A(1s) = −Z⁶/4** (−16 at Z = 2); dN/dx = +Z⁶/4; 2⟨D_δφ|G′|D_Rφ⟩ = −Z⁶/4; **E_i(1s) = 0**; 2⟨Yφ|G′|D_Rφ⟩ = −Z⁶/4.
+  - dN/dx by brute force (N(x) from the state and the resolvent of the stretched atom, differentiated) equals −E′_A − 2⟨bracket|G′|D_R⟩: the stretching law of 25e. The split E_i = −E′_A + 2⟨Y|G′|D_R⟩ holds. Ten internal checks are exactly zero.
+- **A known hydrogen result on the same side.** The two-body formula of hydrogen (CODATA 2010, arXiv:1203.5425v1, eq. label `eq:relred`, as run 16 transcribed it; not checked blind) has no term of order (Zα)⁶ m²/M for 1s (and none at (Zα)⁴, run 16). Beyond that formula hydrogen has only the pure-recoil term, which PYP16 keeps in H₈ (part E_vii). So E_i + E_v + E_vi should vanish on a 1s ion; with E_i(1s) = 0 that says E_v + E_vi = 0 there. **Not tested in this run** (it needs the one-electron forms of PYP16's first-order operators).
+- **These are known answers for the helium code:** with the second electron removed it must return −Z⁶/4 for E′_A and for the cross sum.
+
+### 25g. What the published numbers imply for the pieces not yet computed (seen; not a comparison)
+
+- With PYP16's E_i = 1.190 05 and our E′_A, agreement would need **dN/dκ + 2⟨Yφ|G′|D_Rφ⟩ = −15.999 765** (−15.999 76 with P06's E′_A). The same sum is exactly −16 for He⁺(1s) (25f). So in 2³S it would differ from the bare ion's value by 2.4 × 10⁻⁴ only, although E′_A itself differs from the ion's by −1.19. In other words E_i(2³S) ≈ −[E′_A(2³S) − E′_A(He⁺)] to 2 × 10⁻⁴.
+- For 2³P the printed numbers (E_i = 0.853 52, E′_A = −15.848 510) give −14.995 for the same sum, one unit away from −16. So this is not an identity. Whether it has a reason in 2³S or is an accident, I do not know.
+- **I record it because it is knowledge I now have before the computation:** I know what the two missing pieces must add up to, to six digits.
+- **Precision.** The cross sum is about −16 and E_i about 1.19. To reach the reference's last digit (5 × 10⁻⁶) the cross sum must be good to 3 × 10⁻⁷ of itself, as E′_A is. The row of PYP21 Table 6 (−0.030 MHz, last digit 1 kHz) needs E_i only to about 0.2 (0.5 kHz).
+
+### 25h. The operators of D_δ at a point, one trial on helium, and Yψ at the singular points (`generic_recoil_operators`, `trial_plain_sums`, `singular_points`; `recoil_e6_i_trial.json`, `recoil_e6_i_singular.json`)
+
+- **New operators on a function s(r₁, r₂, r₁₂)** (SymPy, chain rule, as `ea_pointwise.generic_operators`): ∇₁·∇₂; r⃗₁·∇₂/r₁³ and r⃗₂·∇₁/r₂³; ∇_aⁱ[Vⁱʲ(r_a)∇_bʲ] for ab = 11, 12, 22, 21. **Tested against direct differentiation** of an explicit function of the six Cartesian coordinates at a rational point: equal to 25 digits (the bound of the test), all seven.
+- **A trial, not a value** (plain sums, no regularizing function, the state's own basis for the resolvent; D_Rψ, D_δψ and Yψ formed at the quadrature points with the true P⃗²/2 on ψ and δE = ⟨P⃗²/2⟩ from the exact matrix):
+
+| Ω (functions), order 8 | E′_A plain | 2⟨D_δψ\|G′\|D_Rψ⟩ plain | 2⟨Yψ\|G′\|D_Rψ⟩ plain | ⟨D_R⟩ |
+|---|---|---|---|---|
+| 4 (48) | −14.806 969 | −17.354 310 | −16.105 693 | −2.164 582 |
+| 6 (118) | −15.540 747 | −17.382 327 | −16.116 633 | −2.164 503 |
+| 8 (235) | −15.943 637 | −17.385 410 | −16.119 656 | −2.164 476 |
+
+- **Reading.** The plain E′_A rows are the ones run 5 saw (−14.807, −15.541, −15.944; the value is −17.189 815), and ⟨D_R⟩ is run 2's ℰ⁽⁴⁾ (−2.164 478): the new code path forms D_Rψ as the old ones do. **The cross sum with Y comes out at −16.12, next to the ion's exact −16:** sign and size of the split are right on helium. Its plain form moves far less than E′_A's (−0.011, −0.003 per step against −0.73, −0.40), as a function without the S-wave 1/r_a² term should.
+- **What it implies, with 25g:** if the published E_i is right, dN/dκ must be near +0.12. That is a prediction for a piece that is not computed.
+- **It is not a value:** plain sums, small bases, no regularizing function, no u, no rule. Nothing is compared.
+- **D_δψ and Yψ at the singular points, measured** (`singular_points`, Ω = 6, 118 functions; estimates at points, not a proof). At nucleus 1, with r₂ = 2 and c the cosine between r⃗₁ and r⃗₂. "Lead" is (3Z/4) r⃗₁·∇₂ψ/r₁³. "Pair" is (Z/2)[Σ_a r⃗_a·∇_aψ/r_a³ + Zψ/r₁²]: what the two terms −V²/2 and −(Z/2)Σ_a r⃗_a·∇_a/r_a³ of the bracket leave in Yψ at order 1/r₁².
+
+| c | r₁² × (D_Rψ, D_δψ, lead, Yψ)/ψ at r₁ = 10⁻⁴ | r₁(D_δψ − lead)/ψ at r₁ = 10⁻², 10⁻³, 10⁻⁴ | r₁(Yψ − lead)/ψ | r₁(Yψ − lead − pair)/ψ |
+|---|---|---|---|---|
+| +1 | −0.977, +0.091 91, +0.092 25, +0.047 39 | −3.28, −3.32, −3.33 | −8.1, −48, −449 | −3.40, −3.44, −3.44 |
+| 0 | −1.000, −0.000 35, −0.000 00, −0.000 06 | −3.37, −3.43, −3.43 | −3.5, −3.3, −0.6 | −3.49, −3.54, −3.54 |
+| −1 | −1.022, −0.092 59, −0.092 24, −0.047 50 | −3.43, −3.49, −3.50 | +0.9, +41, +447 | −3.54, −3.60, −3.61 |
+
+- **Reading at a nucleus.** D_Rψ shows its known −Z²/4 = −1 (run 5). **D_δψ's only 1/r₁² term is the lead:** linear in the direction, no S-wave term, and the rest is of order 1/r₁ (third column, bounded). **Yψ is different:** its 1/r₁² term is about half the lead (0.0474 against 0.0922), so Yψ − lead grows like 1/r₁² with opposite signs on the two sides of the nucleus (fourth column). The other half is the pair: with the pair taken off as well, the rest is of order 1/r₁ and smooth in the direction (last column). The S-wave parts of the pair cancel only through the cusp of the state (∂ψ/∂r₁ = −Zψ at the nucleus), which a trial function obeys approximately: at Ω = 6 the row c = 0 (r₁²Yψ/ψ = −0.0358, −0.003 35, −0.000 06, a straight line in r₁) leaves an S-wave term of about +3 × 10⁻⁴/r₁².
+- **Reading where the electrons meet** (midpoint at 1.3 from the nucleus; r₁₂ = 10⁻², 10⁻³, 10⁻⁴; both orientations give the same numbers): r₁₂³D_Rψ/ψ = −0.5063, −0.4963, −0.4953 (run 8 measured the same −0.4953 with this state, section 14c; −1/2 for the exact triplet state by its reading). r₁₂³D_δψ/ψ = 1.8 × 10⁻⁴, 1.8 × 10⁻⁶, 1.8 × 10⁻⁸: it falls as r₁₂², so D_δψ has a 1/r₁₂ term at most. **r₁₂³Yψ/ψ = 1.5017, 1.4872, 1.4857: −3 times that of D_Rψ** (to 2 × 10⁻⁴ at 10⁻⁴). So of the two terms of the bracket that are singular there, only ∇₁²∇₂² (factor −3) shows a 1/r₁₂³ part in this state; p₁V(r)p₂ (factor −2) shows none.
+- **What it means for the next step.** The cross sum needs regularizing functions for Yψ: at each nucleus one for the term linear in the direction (the lead plus the linear part of the pair), and where the electrons meet −3 times run 8's term. D_Rψ keeps run 9's three. Whether the small S-wave remainder of the pair must be removed too is for the cancellation test at points to decide. Derivations in SymPy: next run.
+
+### 25i. Order of events (UTC)
+
+1. 14:37 to 14:47: journal, task entry, section 24, the code of run 18. No owner commit since run 18; no tables of R3a. 14:39: PYP16 downloaded again (same SHA-256); its labels `48`, `59` to `66`, `Ei` and Table 3 read.
+2. 14:47 to 14:50: `cross_sum_known_answer.py`; a tiny run (Ω_S = 4) at 14:48:36; the run at Ω_S = 8, order 8, stored at 14:50:40.
+3. 14:52:42 to 15:02:47: the first version of `recoil_e6_i.py` ran into the 600 s limit of the shell (25j, mistake 1). 15:03:50: rewritten; 10 s.
+4. 15:03 to 15:09: the known answer at order 10 (first to a log, then stored at 15:09:12).
+5. 15:07:41: the fast tests started (580 passed, 6 skipped, 7 minutes). **15:10:25: f043c2f pushed** (the two scripts, their stored output, two test files).
+6. 15:11:47: the operators of D_δ at a point, checked against direct differentiation.
+7. 15:12:36: the trial on helium at Ω = 4 and 6, order 6 (X_Y = −16.106, −16.117); 15:13:47 to 15:15:23: Ω = 4, 6, 8 at order 8 (25h; stored).
+8. 15:16 to 15:20: these notes, the task entry, the claims and the journal, first version. 15:18:51 to 15:24:26: the fast tests again, on that tree (583 passed, 6 skipped).
+9. 15:20:50: D_δψ and Yψ at the singular points (Ω = 6). Yψ at a nucleus was not as 25e then said. 15:25:13: the same with the pair taken off; stored. Then 25e, 25h, the plan, the task entry, the claim and the journal were corrected. Nothing of this had been committed.
+
+### 25j. Items for the owner, my own mistakes, and the plan for the next run (replaces the plan of 24g)
+
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **Scope, and the cost of the last part.** E_i is the only missing part of the mα⁶ recoil row, and it is the largest piece of work in that row: at least two more runs (below). The row itself (−0.030 MHz) needs E_i only to about 0.2; the comparison of E_i with PYP16's Table 3 needs 5 × 10⁻⁶. R3 has cost $366 in eighteen logged runs; W2's cap is $3,000; the whole project stands at $1,575 logged. To stop, say so in the task entry or set R3 to `blocked`.
+  2. **E_iii is where run 18 left it.** The cross-sum code now has a known answer and passes it (25b). That does not test the sign of δ_M H_C. Still for R3c, the expert, and your decision about disclosure.
+  3. **I know what the missing pieces must add up to** (25g, 25h): −15.999 765 for dN/dκ + 2⟨Y|G′|D_R⟩, and so about +0.12 for dN/dκ. Any rule for E_i will be written with that knowledge.
+  4. **The reading of `Ei`** (25c): the paper's second term makes sense only with H_R as the expression D_R. I compute the total derivative, which does not depend on it. Please have R3c or the expert confirm the reading.
+  5. **CODATA's two-body formula** is still my transcription alone (run 16), now used for a second statement (25f).
+  6. The factor π of 19f, the target records for PYP16's Tables 1 and 2, and R3a (the sharp ln k₀) are unchanged.
+- **My own mistakes in this run:**
+  1. The first version of `recoil_e6_i.py` asked SymPy to simplify a whole commutator on a generic function of six variables, and to integrate with a symbol of unknown sign. It ran until the shell's 600 s limit. I waited for it instead of testing each step alone first. Ten minutes of an eighty-minute run. Rewritten (coefficient by coefficient; ζ as the variable): 10 s.
+  2. I stored the known answer at order 8 before I had seen that its right-hand forms stop at 10⁻⁶ there. Order 10 was run afterwards, and both are stored; the order-8 floor is reported in 25b and not hidden.
+  3. Before deriving it I expected the stretching part to be one factor times E′_A, as in runs 17 and 18 (run 18's plan had already said it is not). No number was involved.
+  4. One assertion of a new test compared the stored report with a fresh one character by character; the report holds rounding-level numbers of the matrix model, which may differ between machines. Removed before any commit.
+  5. I wrote an expectation about Yψ at a nucleus into 25e, the plan, the task entry and the claim as if it were nearly known ("what is left there is (3Z/4) r̂₁·∇₂φ/r₁²"). The measurement of 25h contradicted it: I had left out what the bracket's own terms do to the part of ψ linear in the direction. Corrected in all four places before any commit. No number depended on it; the next run's regularizing function would have.
+- **Plan for the next run.**
+  1. **The regularizing functions for Yψ** (`recoil_e6_i.py`; the leading terms are measured, 25h): derive them in SymPy. At each nucleus, one for the term linear in the direction: the lead (3Z/4) r⃗₁·∇₂ψ/r₁³ plus the linear part of the pair. Where the electrons meet, −3 times run 8's term. Test each by the cancellation at points with `singular_points`, as runs 8 and 18 did, and let that test decide whether the S-wave remainder of the pair (about 3 × 10⁻⁴/r₁² at Ω = 6, zero for the exact state) needs a term of its own.
+  2. **The cross sum 2⟨Yψ|G′|D_Rψ⟩** in the S space with the reduced resolvent: D_Rψ with run 9's three regularizing terms on its side, Yψ with its own. Known answers before any production row: the identity of 25b in the S space (⟨(H − E)W|G′|D_Rψ⟩ = −⟨W|D_Rψ⟩ + ⟨W|ψ⟩⟨D_R⟩); the stretched states (dN/dt = −E′_A − 2⟨bracket|G′|D_R⟩, with N(t) from the E′_A code at t = ±1/1000); and the four forms of run 18.
+  3. **dN/dκ:** the E′_A code of run 9 for H + κ p⃗₁·p⃗₂ at κ = ±1/100, with D_R kept at the energy of the atom at rest, and the regularizing terms divided by the factors that the cancellation test decides (run 18). Ω = 8 to 10 may be enough: the piece is expected near 0.12.
+  4. **A rule written before the production rows,** saying that 25g and 25h were known. Then the value, pushed before `compare_w2.py`; then the mα⁶ recoil row from the seven parts.
+  5. **ln k₀** by its rule when the tables of R3a exist.
+  6. Costs to plan with: the E′_A row of Ω = 12 took two blocks of 24 minutes at order 10 (run 9); a point of run 18's kind 90 to 310 s.

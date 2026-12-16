@@ -318,6 +318,207 @@ def two_body_formula_1s(order=6):
     return sp.simplify(sp.diff(series.coeff(a, order), x).subs(x, 0))
 
 
+# ------------------------------------------------------------------------------------------------
+# (6) the operators of D_d at a point, for the helium code to come
+
+def generic_recoil_operators():
+    """{name: {(n1, n2, n12): coefficient}} as ea_pointwise.generic_operators, for the operators that
+    D_d (label `62`) needs beyond those of D_R, on an unspecified s(r1, r2, r12):
+      mix    = grad1 . grad2 s                      (p1.p2 s = -mix)
+      cross1 = r1 . grad2 s / r1^3,  cross2 = r2 . grad1 s / r2^3
+      vab    = grad_a^i [ V^ij(r_a) grad_b^j s ],   V^ij(x) = (delta^ij + x^i x^j/x^2)/(2x),
+               for ab = 11, 12, 22, 21              (-Z p_a V(r_a) P s = Z (v_a1 + v_a2))."""
+    import ea_pointwise  # noqa: F401  (sets the import paths of the modules below)
+    import pe_states as pe
+    import spin_second_order as sso
+    from pstate import _r1, _r2, _r12
+
+    s = sp.Function("s")(_r1, _r2, _r12)
+    v1, v2, _ = pe._vectors()
+    d = sso._d
+
+    def vij(v, rr, i, j):
+        return (sp.KroneckerDelta(i, j) + v[i] * v[j] / rr**2) / (2 * rr)
+
+    def vab(a, b):
+        v, rr = (v1, _r1) if a == 1 else (v2, _r2)
+        return sum(d(vij(v, rr, i, j) * d(s, b, j), a, i) for i in range(3) for j in range(3))
+
+    exprs = {"mix": sum(d(d(s, 2, k), 1, k) for k in range(3)),
+             "cross1": sum(v1[k] * d(s, 2, k) for k in range(3)) / _r1**3,
+             "cross2": sum(v2[k] * d(s, 1, k) for k in range(3)) / _r2**3,
+             "v11": vab(1, 1), "v12": vab(1, 2), "v22": vab(2, 2), "v21": vab(2, 1)}
+    out = {}
+    for name, expr in exprs.items():
+        expr = sp.expand(expr)
+        atoms = sorted(expr.atoms(sp.Derivative), key=str) + [s]
+        symbols = {}
+        for atom in atoms:
+            counts = {v: 0 for v in (_r1, _r2, _r12)}
+            if isinstance(atom, sp.Derivative):
+                for v, n in atom.variable_count:
+                    counts[v] += n
+            symbols[atom] = (sp.Dummy(), (counts[_r1], counts[_r2], counts[_r12]))
+        reduced = sp.expand(pe._in_frame(expr.xreplace({atom: sym for atom, (sym, _) in symbols.items()})))
+        out[name] = {}
+        for atom, (sym, counts) in symbols.items():
+            coeff = sp.cancel(sp.together(reduced.coeff(sym)))
+            if coeff != 0:
+                out[name][counts] = coeff
+    return out
+
+
+def recoil_operators_on_primitive():
+    """{name: (operator phi)/phi} for a primitive phi = r1^a r2^b r12^c exp(-al r1 - be r2), as
+    expressions in r1, r2, r12 and the symbols a, b, c, al, be of spin_second_order."""
+    import ea_pointwise as eap
+
+    return {name: eap.apply(op) for name, op in generic_recoil_operators().items()}
+
+
+class RecoilPointwise:
+    """psi, D_R psi, D_d psi, the bracket of the stretching law and Y psi of a 2^3S state at given
+    points (double precision), with the true P^2/2 on psi and dE = <P^2/2> from the exact matrix."""
+
+    def __init__(self, state, dE):
+        import ea_pointwise as eap
+        import spin_second_order as sso
+        from pstate import _monomial_terms
+
+        self.eap, self.sso = eap, sso
+        self.energy, self.dE = float(state.energy.mid()), float(dE)
+        self.pw = eap.PointwiseState(state)
+        self.wr = {name: self.pw.psi.weights(sso._with_d(_monomial_terms(expr)))
+                   for name, expr in recoil_operators_on_primitive().items()}
+
+    def fields(self, a1, a2, a12):
+        Zn = self.eap.Z
+        f = self.pw.fields(a1, a2, a12)
+        vals = self.pw.psi.values(a1, a2, a12)
+        g = {name: self.sso.Primitives.combine(vals, *wt, a1, a2, a12) for name, wt in self.wr.items()}
+        V = -Zn / a1 - Zn / a2 + 1 / a12
+        nuclear = -0.5 * (f["lap1"] + f["lap2"]) - g["mix"]             # (P^2/2) psi
+        Dd = ((self.energy - V) * (nuclear - self.dE * f["psi"]) + 0.75 * Zn * (g["cross1"] + g["cross2"])
+              + Zn * (g["v11"] + g["v12"] + g["v22"] + g["v21"]))
+        bracket = ((0.5 * self.energy**2 - 0.5 * V**2) * f["psi"] - 0.5 * Zn * f["rad"] + 2 * f["oo"]
+                   + 0.75 * f["lap1lap2"])
+        return {"psi": f["psi"], "D_R": f["HA"], "D_d": Dd, "bracket": bracket, "Y": Dd - bracket,
+                "cross1": g["cross1"], "cross2": g["cross2"], "rad": f["rad"]}
+
+
+def singular_points(omega, radii=(1e-2, 1e-3, 1e-4), r2=2.0, centre=1.3, cosines=(1.0, 0.0, -1.0), prec=512):
+    """What D_d psi and Y psi do at a nucleus and where the electrons meet (a measurement at points,
+    estimates). At nucleus 1 (r1 = eps, r2 fixed, cos = r1hat . r2hat): r1^2 times D_R psi, D_d psi,
+    Y psi and (3Z/4) cross1 psi-term, each divided by psi; and r1 [Y psi - (3Z/4) cross1]/psi, which
+    stays bounded only if Y psi has no other 1/r1^2 term (it does not stay bounded). The last column
+    takes off, besides, the pair that the bracket of the stretching law brings: (Z/2) [sum_a
+    r_a . grad_a psi / r_a^3 + Z psi / r1^2], whose S-wave parts cancel by the cusp and whose part
+    linear in the direction of r1 does not. Where the electrons meet (r12 = eps, the
+    midpoint at distance `centre` from the nucleus, cos between r1 - r2 and the midpoint's direction):
+    r12^3 times D_R psi, D_d psi and Y psi, divided by psi."""
+    import numpy as np
+
+    import ea_pointwise as eap
+    import recoil_e5 as re5
+    from states import solve_state
+
+    basis, comp, P2 = re5.matrices(omega)
+    state = solve_state("2^3S", omega, prec=prec)
+    rp = RecoilPointwise(state, float(re5.form(state, P2).mid()) / 2)
+    Zn = eap.Z
+    out = {"omega": omega, "nucleus": [], "coalescence": []}
+    for c in cosines:
+        for eps in radii:
+            a1, a2 = np.array([eps]), np.array([r2])
+            a12 = np.sqrt(a1**2 + a2**2 - 2 * a1 * a2 * c)
+            f = rp.fields(a1, a2, a12)
+            psi = f["psi"][0]
+            lead = 0.75 * Zn * f["cross1"][0]
+            out["nucleus"].append({"cos": c, "r1": eps, "r1^2 D_R/psi": eps**2 * f["D_R"][0] / psi,
+                                   "r1^2 D_d/psi": eps**2 * f["D_d"][0] / psi, "r1^2 Y/psi": eps**2 * f["Y"][0] / psi,
+                                   "r1^2 (3Z/4) cross1/psi": eps**2 * lead / psi,
+                                   "r1 (D_d - lead)/psi": eps * (f["D_d"][0] - lead) / psi,
+                                   "r1 (Y - lead)/psi": eps * (f["Y"][0] - lead) / psi,
+                                   "r1 (Y - lead - pair)/psi": eps * (f["Y"][0] - lead - 0.5 * Zn * (
+                                       f["rad"][0] + Zn * psi / eps**2)) / psi})
+    for c in cosines:
+        if c == 0.0:
+            continue                                     # psi vanishes to higher order there
+        for eps in radii:
+            a12 = np.array([eps])
+            a1 = np.sqrt(centre**2 + eps**2 / 4 + centre * eps * c) * np.ones(1)
+            a2 = np.sqrt(centre**2 + eps**2 / 4 - centre * eps * c) * np.ones(1)
+            f = rp.fields(a1, a2, a12)
+            psi = f["psi"][0]
+            out["coalescence"].append({"cos": c, "r12": eps, "r12^3 D_R/psi": eps**3 * f["D_R"][0] / psi,
+                                       "r12^3 D_d/psi": eps**3 * f["D_d"][0] / psi, "r12^3 Y/psi": eps**3 * f["Y"][0] / psi})
+    return out
+
+
+def trial_plain_sums(omega, n=8, prec=512, chunk=20000):
+    """A trial, not a value: the plain (unregularized) sums of the split for helium 2^3S in the
+    state's own basis, with D_R psi, D_d psi and Y psi formed at the quadrature points.
+    Returns E'_A = <D_R G' D_R>, X3 = 2 <D_d G' D_R>, X_Y = 2 <Y G' D_R> and -E'_A + X_Y (E_i without
+    its mass-polarization part dN/dkappa). Plain sums of this kind converge slowly (run 5: E'_A
+    plain is 6 % off at Omega = 10), so this only shows sign and size."""
+    import math
+
+    import flint
+    import numpy as np
+
+    import ea_pointwise as eap
+    import ea_prime
+    import recoil_e5 as re5
+    import spin_second_order as sso
+    from pstate import _monomial_terms
+    from states import solve_state
+
+    basis, comp, P2 = re5.matrices(omega)
+    state = solve_state("2^3S", omega, prec=prec)
+    energy = float(state.energy.mid())
+    dE = float(re5.form(state, P2).mid()) / 2                       # <P^2/2>, exact matrix
+    pw = eap.PointwiseState(state)
+    wr = {name: pw.psi.weights(sso._with_d(_monomial_terms(expr))) for name, expr in recoil_operators_on_primitive().items()}
+    prim = sso.Primitives.of_state(state.basis, np.ones(len(state.basis)), -1)
+    r1, r2, r12, w = sso.quadrature_rule("log", n)
+    Zn = eap.Z
+    vec = {k: np.zeros(len(state.basis)) for k in ("R", "d", "Y")}
+    for c0 in range(0, r1.size, chunk):
+        sl = slice(c0, c0 + chunk)
+        a1, a2, a12 = r1[sl], r2[sl], r12[sl]
+        f = pw.fields(a1, a2, a12)
+        vals = pw.psi.values(a1, a2, a12)
+        g = {name: sso.Primitives.combine(vals, *wt, a1, a2, a12) for name, wt in wr.items()}
+        V = -Zn / a1 - Zn / a2 + 1 / a12
+        nuclear = -0.5 * (f["lap1"] + f["lap2"]) - g["mix"]             # (P^2/2) psi
+        Dd = ((energy - V) * (nuclear - dE * f["psi"]) + 0.75 * Zn * (g["cross1"] + g["cross2"])
+              + Zn * (g["v11"] + g["v12"] + g["v22"] + g["v21"]))
+        bracket = (0.5 * energy**2 - 0.5 * V**2) * f["psi"] - 0.5 * Zn * f["rad"] + 2 * f["oo"] + 0.75 * f["lap1lap2"]
+        pv = prim.values(a1, a2, a12)
+        pv = pv[:, 0::2] - pv[:, 1::2]
+        for key, fun in (("R", f["HA"]), ("d", Dd), ("Y", Dd - bracket)):
+            vec[key] += pv.T @ (w[sl] * fun)
+    vec = {k: v / (2 * math.pi**2) for k, v in vec.items()}
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        xa = flint.arb_mat([[v] for v in state.x])
+        Sa = flint.arb_mat(comp.S)
+        Ha = flint.arb_mat(comp.T - 2 * comp.V + comp.W)
+        Sx = Sa * xa
+        s = (xa.transpose() * Sx)[0, 0]
+        cols = {k: flint.arb_mat([[flint.arb(float(v))] for v in b]) for k, b in vec.items()}
+        mean = {k: (xa.transpose() * b)[0, 0] / s for k, b in cols.items()}
+        c = (Sa * state.energy - Ha + Sx * Sx.transpose()).solve(cols["R"] - Sx * mean["R"])
+        sums = {k: float(((b.transpose() * c)[0, 0] / s).mid()) for k, b in cols.items()}
+    finally:
+        flint.ctx.prec = old
+    return {"omega": omega, "N": len(state.basis), "quadrature_n": n, "dE": dE,
+            "mean_D_R": float(mean["R"].mid()), "mean_D_d": float(mean["d"].mid()), "mean_Y": float(mean["Y"].mid()),
+            "E_A_prime_plain": sums["R"], "X3_plain": 2 * sums["d"], "X_Y_plain": 2 * sums["Y"],
+            "minus_EA_plus_XY": -sums["R"] + 2 * sums["Y"]}
+
+
 def report():
     lines = ["E_i of the alpha^6 m^2/M recoil correction: checks of the operators and of the split (task R3, run 19).",
              "No helium number; no published number of E_i is used.", ""]
@@ -344,6 +545,30 @@ def report():
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--trial", type=int, nargs="+", help="plain trial sums for helium 2^3S at these Omega (no value)")
+    parser.add_argument("--order", type=int, default=8)
+    parser.add_argument("--singular", type=int, help="D_d psi and Y psi at the singular points, at this Omega (stored)")
+    args = parser.parse_args()
+    if args.singular:
+        out = singular_points(args.singular)
+        out["label"] = ("recoil_e6_i.singular_points: D_R psi, D_d psi and Y psi of helium 2^3S at a nucleus (r2 = 2) and "
+                        "where the electrons meet (midpoint at 1.3 from the nucleus); a measurement at points, estimates")
+        (HERE / "recoil_e6_i_singular.json").write_text(json.dumps(out, indent=1) + "\n")
+        for key in ("nucleus", "coalescence"):
+            for row in out[key]:
+                print(key, " ".join(f"{k}={v:.6g}" for k, v in row.items()))
+        return
+    if args.trial:
+        rows = [trial_plain_sums(omega, n=args.order) for omega in args.trial]
+        for row in rows:
+            print(json.dumps(row))
+        (HERE / "recoil_e6_i_trial.json").write_text(json.dumps({
+            "label": "recoil_e6_i.trial_plain_sums: plain, unregularized sums; a trial that shows sign and size, not a value",
+            "rows": rows}, indent=1) + "\n")
+        return
     text = report()
     print(text)
     OUT_TXT.write_text(text + "\n")
