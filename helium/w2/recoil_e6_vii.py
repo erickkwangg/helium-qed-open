@@ -23,6 +23,14 @@ A third block re-assembles both forms from the paper's OWN printed <Q1> and delt
 Table 1, label `oprsQ`, lines 1916: 16.592071, -49.748907 for 2^3S; 15.819309, -48.358598 for
 2^3P; my transcription, not checked blind): a check that uses no number of ours.
 
+A fourth block does the same for the three singlet states of the companion paper, PYP17s = Patkos,
+Yerokhin, Pachucki, Phys. Rev. A 95, 012508 (2017), arXiv:1612.06142v2 (hesinglet.tex; e-print
+SHA-256 b3b7eb7e...a4aa39fe), which prints the same H_8 and H_9 (its eqs. (29), (30), lines 305 to
+310) and, for singlets, H_10 and H_11 with an extra delta^3(r12) term each (eqs. (31), (32), lines
+311 to 320). Inputs: its Tables `oprsQ` (lines 1163, 1164: <Q1>, <Q2>, Q2 = 4 pi delta^3(r12)),
+`oprsdQ` (lines 1261, 1262: delta_M <Q1>, delta_M <Q2>) and `Es` (line 1313: E_vii); my
+transcription, not checked blind. No number of ours enters, and nothing here is a row of the table.
+
 u of our value: |h8 + h9| u(D) + |h10 + h11| u(dD), with u(Q1) and u(Q1') as stored by recoil_e5.py.
 """
 
@@ -40,6 +48,27 @@ import w2_formulas as fm  # noqa: E402
 mpmath.mp.dps = 40
 PAPER_Q1 = {"2^3S": ("16.592071", "-49.748907"), "2^3P": ("15.819309", "-48.358598")}   # <Q1>, delta_M <Q1>
 PAPER_TABLE3 = {"2^3S": "-11.86715", "2^3P": "-1.89119"}       # for the text file only; the comparison is compare_w2.py's
+
+
+# PYP17s: state -> (<Q1>, <Q2>, delta_M <Q1>, delta_M <Q2>, printed E_vii)
+SINGLET_PAPER = {"1^1S": ("22.750526", "1.336375", "-69.398419", "-4.164065", "-152.16117"),
+                 "2^1S": ("16.455169", "0.108679", "-49.370647", "-0.303860", "-9.85735"),
+                 "2^1P": ("16.014493", "0.009238", "-47.548301", "-0.071149", "2.63040")}
+
+
+def singlet_contact_terms():
+    """Coefficients of delta^3(r12) in H_10 and H_11 of PYP17s, eqs. (31) and (32), as printed."""
+    h10 = sp.pi * (6 * sp.zeta(3) / sp.pi**2 - sp.Rational(697, 27) / sp.pi**2 - 8 * sp.log(2) + sp.Rational(1099, 72))
+    h11 = sp.pi * (15 * sp.zeta(3) / (2 * sp.pi**2) + sp.Rational(631, 54) / sp.pi**2 - 5 * sp.log(2) + sp.Rational(29, 27))
+    return h10, h11
+
+
+def evaluate_singlet(q1, q2, dq1, dq2, hydrogen_pi):
+    """E_vii of a singlet state, helium minus He+(1s): the nuclear part as for triplets, plus
+    (h10' + h11') times the first-order change of <delta^3(r12)> = delta_M <Q2>/(4 pi)."""
+    nuclear = evaluate(q1, dq1, hydrogen_pi)[0]
+    h10, h11 = (mpmath.mpf(sp.N(c, 40)) for c in singlet_contact_terms())
+    return nuclear + (h10 + h11) * mpmath.mpf(dq2) / (4 * mpmath.pi)
 
 
 def _num(expr):
@@ -92,8 +121,19 @@ def main():
         a = evaluate(pq1, pdq1, False)[0]
         b = evaluate(pq1, pdq1, True)[0]
         result["from_the_papers_own_table_1"][state] = {"as_printed": mpmath.nstr(a, 9), "with_pi": mpmath.nstr(b, 9),
-                                                        "table_3_prints": PAPER_TABLE3[state]}
+                                                        "table_3_prints": PAPER_TABLE3[state],
+                                                        "with_pi_minus_as_printed_kHz": mpmath.nstr((b - a) * khz, 5)}
         lines.append(f"  {state}: as printed {mpmath.nstr(a, 9)}; with pi {mpmath.nstr(b, 9)}; Table 3 prints {PAPER_TABLE3[state]}")
+    result["from_the_singlet_papers_own_tables"] = {}
+    lines += ["", "The same from the companion paper on singlet states (arXiv:1612.06142v2; its own printed inputs):"]
+    for state, (pq1, pq2, pdq1, pdq2, table) in SINGLET_PAPER.items():
+        a = evaluate_singlet(pq1, pq2, pdq1, pdq2, False)
+        b = evaluate_singlet(pq1, pq2, pdq1, pdq2, True)
+        result["from_the_singlet_papers_own_tables"][state] = {
+            "as_printed": mpmath.nstr(a, 9), "with_pi": mpmath.nstr(b, 9), "table_prints": table,
+            "with_pi_minus_as_printed_kHz": mpmath.nstr((b - a) * khz, 5)}
+        lines.append(f"  {state}: as printed {mpmath.nstr(a, 9)}; with pi {mpmath.nstr(b, 9)}; its table prints {table}; "
+                     f"difference {mpmath.nstr((b - a) * khz, 5)} kHz")
     (HERE / "e6_recoil_vii_23S.json").write_text(json.dumps(result, indent=1) + "\n")
     (HERE / "e6_recoil_vii_23S.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

@@ -29,12 +29,34 @@
   "2^3S": {
    "as_printed": "-11.8671534",
    "with_pi": "-14.1429532",
-   "table_3_prints": "-11.86715"
+   "table_3_prints": "-11.86715",
+   "with_pi_minus_as_printed_kHz": "-5.8213"
   },
   "2^3P": {
    "as_printed": "-1.89105525",
    "with_pi": "-1.19651602",
-   "table_3_prints": "-1.89119"
+   "table_3_prints": "-1.89119",
+   "with_pi_minus_as_printed_kHz": "1.7766"
+  }
+ },
+ "from_the_singlet_papers_own_tables": {
+  "1^1S": {
+   "as_printed": "-152.161171",
+   "with_pi": "-178.108812",
+   "table_prints": "-152.16117",
+   "with_pi_minus_as_printed_kHz": "-66.371"
+  },
+  "2^1S": {
+   "as_printed": "-9.85735217",
+   "with_pi": "-11.6069287",
+   "table_prints": "-9.85735",
+   "with_pi_minus_as_printed_kHz": "-4.4752"
+  },
+  "2^1P": {
+   "as_printed": "2.63040716",
+   "with_pi": "2.57469904",
+   "table_prints": "2.63040",
+   "with_pi_minus_as_printed_kHz": "-0.1425"
   }
  }
 }

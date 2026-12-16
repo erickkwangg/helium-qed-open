@@ -10,3 +10,8 @@ hydrogen 1s, printed operator / hydrogen result: H_8: 1/pi; vacuum-polarization 
 From the paper's own printed <Q1> and delta_M <Q1> (no number of ours):
   2^3S: as printed -11.8671534; with pi -14.1429532; Table 3 prints -11.86715
   2^3P: as printed -1.89105525; with pi -1.19651602; Table 3 prints -1.89119
+
+The same from the companion paper on singlet states (arXiv:1612.06142v2; its own printed inputs):
+  1^1S: as printed -152.161171; with pi -178.108812; its table prints -152.16117; difference -66.371 kHz
+  2^1S: as printed -9.85735217; with pi -11.6069287; its table prints -9.85735; difference -4.4752 kHz
+  2^1P: as printed 2.63040716; with pi 2.57469904; its table prints 2.63040; difference -0.1425 kHz

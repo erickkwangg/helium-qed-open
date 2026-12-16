@@ -222,3 +222,14 @@ def test_stored_e_vii_regenerates_and_keeps_the_two_forms_apart():
     assert abs(float(own["2^3S"]["as_printed"]) - float(own["2^3S"]["table_3_prints"])) < 1e-5
     assert abs(float(own["2^3P"]["as_printed"]) - float(own["2^3P"]["table_3_prints"])) < 2e-4
     assert abs(float(own["2^3P"]["with_pi"]) - float(own["2^3P"]["table_3_prints"])) > 0.5
+    # the companion paper on singlet states: its own printed inputs give its printed E_vii with
+    # the operators as printed, to the last printed digit, and not with H_8 and H_9 times pi
+    singlets = data["from_the_singlet_papers_own_tables"]
+    assert set(singlets) == {"1^1S", "2^1S", "2^1P"}
+    for row in singlets.values():
+        assert abs(float(row["as_printed"]) - float(row["table_prints"])) < 1e-5
+        assert abs(float(row["with_pi"]) - float(row["table_prints"])) > 0.05
+    assert abs(float(singlets["1^1S"]["with_pi_minus_as_printed_kHz"]) + 66.371) < 1e-3
+    for state, (q1, q2, dq1, dq2, _) in recoil_e6_vii.SINGLET_PAPER.items():
+        again = recoil_e6_vii.evaluate_singlet(q1, q2, dq1, dq2, False)
+        assert abs(again - mpmath.mpf(singlets[state]["as_printed"])) < 1e-6
