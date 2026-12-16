@@ -714,6 +714,31 @@ For rule EA-5 (next run; fixed before its points), two routes:
   direction changes only psi. A first check of (b): psi = S(12), such a response, against E12(0) = -17.189 655 96.
 The E16 check of EA-3 and EA-4 stays moot until then.
 
+## 4o. Run 6: the psi steps split into "better psi" and "richer response" (a diagnostic outside any rule)
+
+Read after 4n. The response bases R(m; 8) + D4 are nested as sets of functions, and b_i = <phi_i|h psi> does not
+depend on the other functions of the response, so the stored b of psi = S(m) gives E'_A for that psi on any smaller
+response R(m'; 8) + D4 by a subset solve (`ea_split.py`, `out/ea_split.json`; psi projected out through the border):
+
+| psi | response R(10; 8) + D4 (N = 460) | response R(12; 8) + D4 (N = 629) | response R(14; 8) + D4 (N = 854) |
+|---|---|---|---|
+| S(10) | -17.189 625 910 (A, run 5; noise 4e-11) | | |
+| S(12) | -17.189 630 225 (noise 1.3e-10) | -17.189 655 961 (E12; noise 4.3e-8) | |
+| S(14) | -17.189 631 561 (noise 4e-11) | -17.189 657 346 (noise 1.7e-8) | -17.189 676 361 (noise 1.3e-3; unusable) |
+
+- At a fixed response the psi steps are small and shrink fast: S(10) to S(12) moves E'_A by -4.3e-6, S(12) to S(14) by
+  -1.34e-6 (ratio 0.31); on the response R(12; 8) the second step is -1.38e-6, nearly the same, so the two directions
+  add well.
+- At a fixed psi the response step R(10) to R(12) is -2.58e-5 (psi = S(14)) or -2.57e-5 (psi = S(12)).
+- So EA-3's "psi step" s1 = -3.0e-5 was mostly a richer response (-2.6e-5), and only -4.3e-6 a better psi. The slow
+  direction is the response: what the higher powers of the single pair (5/2, 4/5) add to it. Those are the same
+  near-null directions that 4n could not drop.
+- For rule EA-5 this favours route (b) of 4n: fix psi high (S(14); its own tail, at ratio 0.31, would be near -6e-7),
+  and enrich the response with well-conditioned functions (more exponent pairs at moderate degree) instead of high
+  powers of one pair, with the response direction measured on its own. The stored b vectors of S(12) and S(14) serve
+  every response that is a subset of R(14; 8) + D4; a new response function needs b recomputed (25 to 35 minutes per
+  psi on this machine).
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
