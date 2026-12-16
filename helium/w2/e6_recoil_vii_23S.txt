@@ -1,0 +1,12 @@
+R3 (W2), run 13: E_vii of PYP16 (contact part of the m alpha^6 recoil correction), helium minus He+(1s)
+units m alpha^6 (m/M); estimates; not blind; E_i to E_vi are NOT computed
+
+ours, operators as printed : -11.8671546282  (u 5.51e-5)   = -30.354938 kHz
+   of which H_8 + H_9 (recoil operators)      : -1.06266752711
+            H_10 + H_11 (radiative operators) : -10.8044871011
+ours, H_8 and H_9 times pi : -14.1429555975   = -36.176199 kHz   (NOT compared; difference -5.82126 kHz)
+hydrogen 1s, printed operator / hydrogen result: H_8: 1/pi; vacuum-polarization part of H_9: 1/pi
+
+From the paper's own printed <Q1> and delta_M <Q1> (no number of ours):
+  2^3S: as printed -11.8671534; with pi -14.1429532; Table 3 prints -11.86715
+  2^3P: as printed -1.89105525; with pi -1.19651602; Table 3 prints -1.89119

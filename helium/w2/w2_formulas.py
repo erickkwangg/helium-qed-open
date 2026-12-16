@@ -221,3 +221,66 @@ def nonrelativistic_recoil_hydrogenic(order):
     x = sp.symbols("x")
     series = sp.series(-Z**2 / (2 * (1 + x)), x, 0, order + 1).removeO()
     return sp.Poly(series, x).coeff_monomial(x**order)
+
+
+# Recoil at m alpha^6: the contact terms E_vii of PYP16 (run 13)
+
+def e6_recoil_contact_coefficients(hydrogen_pi=False):
+    """Coefficients (h8, h9, h10, h11) of [delta^3(r1) + delta^3(r2)] in H_8^M, H_9^M (per unit of
+    m/M) and in H_10^M, H_11^M, AS PRINTED in PYP16 = Patkos, Yerokhin, Pachucki, Phys. Rev. A 94,
+    052508 (2016), arXiv:1610.04060v1, herecoil.tex, eqs. (55) to (58) (lines 648 to 655; my
+    transcription, not checked blind):
+        H_8^M  = Z^3 (m/M) (4 ln 2 - 7/2) [..]                                  pure recoil
+        H_9^M  = Z^2 (m/M) (35/36 - 448/(27 pi^2) - 2 ln 2 + 6 zeta(3)/pi^2) [..]  radiative recoil
+        H_10^M = pi Z^2 (139/32 - 2 ln 2 + 5/48) [..]                            one loop
+        H_11^M = (Z/pi) (-4358/1296 - (10/27) pi^2 + (3/2) pi^2 ln 2 - (9/4) zeta(3)) [..]  two loops
+    h10 and h11 are the coefficients of P06's E_R1 and E_R2 (er1_triplet, er2_triplet; a test).
+
+    hydrogen_pi=True multiplies h8 and h9 by pi. That is NOT what the paper prints. It is what the
+    hydrogen results give that the paper says these terms are taken from: an energy c (Z alpha)^6/n^3
+    of an nS state corresponds to the operator c pi Z^3 delta^3(r), because <delta^3(r)> = Z^3/(pi n^3)
+    (e6_recoil_contact_hydrogen_check). Which form is right is an open question of this project
+    (NOTES.md 19); the published Table 3 is reproduced by the printed form."""
+    h8 = Z**3 * (4 * sp.log(2) - sp.Rational(7, 2))
+    h9 = Z**2 * (sp.Rational(35, 36) - sp.Rational(448, 27) / sp.pi**2 - 2 * sp.log(2) + 6 * sp.zeta(3) / sp.pi**2)
+    h10 = sp.pi * Z**2 * (sp.Rational(139, 32) - 2 * sp.log(2) + sp.Rational(5, 48))
+    h11 = Z / sp.pi * (-sp.Rational(4358, 1296) - sp.Rational(10, 27) * sp.pi**2
+                       + sp.Rational(3, 2) * sp.pi**2 * sp.log(2) - sp.Rational(9, 4) * sp.zeta(3))
+    if hydrogen_pi:
+        h8, h9 = sp.pi * h8, sp.pi * h9
+    return h8, h9, h10, h11
+
+
+def e6_recoil_contact(hydrogen_pi=False):
+    """E_vii = <delta_M H_8 + delta_M H_9> + delta_M <H_10 + H_11> (PYP16 eq. label `Evii`, line 925),
+    in units of m alpha^6 (m/M): (h8 + h9) D + (h10 + h11) dD, with dD the first-order change of
+    D = <delta^3(r1) + delta^3(r2)> under H + x P^2/2 (the dD of e5_recoil_triplet)."""
+    h8, h9, h10, h11 = e6_recoil_contact_coefficients(hydrogen_pi)
+    return (h8 + h9) * D + (h10 + h11) * dD
+
+
+def e6_recoil_contact_hydrogenic_1s(hydrogen_pi=False):
+    """The same for the hydrogen-like 1s state: D = Z^3/pi, dD = -3 D (scaling)."""
+    return e6_recoil_contact(hydrogen_pi).subs({D: Z**3 / sp.pi, dD: -3 * Z**3 / sp.pi}, simultaneous=True)
+
+
+def e6_recoil_contact_hydrogen_check():
+    """The printed H_8 and the vacuum-polarization part of the printed H_9 on hydrogen-like 1s,
+    each divided by the hydrogen result for the same term (units m alpha^6 (m/M), so
+    (Z alpha)^6 -> Z^6 and alpha (Z alpha)^5 -> Z^5). Returns the two ratios; 1 would mean that the
+    printed operator reproduces the hydrogen result.
+
+    Hydrogen results (Eides, Grotch and Shelyuto, arXiv:hep-ph/0002158, REVIEW.TEX; e-print SHA-256
+    e6d45fd1...9a0b2a91): pure recoil, eq. label `tot` (lines 5264 to 5267):
+        (4 ln 2 - 7/2) (Z alpha)^6/n^3 (m/M) m;
+    radiative recoil, vacuum-polarization part, eq. label `polradrec` (lines 5657 to 5660):
+        (2 pi^2/9 - 70/27) alpha (Z alpha)^5/(pi^2 n^3) (m/M) m.
+    The printed H_9 holds that part as 2/9 - 70/(27 pi^2): 35/36 = 3/4 + 2/9 and 448/27 = 14 + 70/27;
+    the rest, 3/4 - 14/pi^2 - 2 ln 2 + 6 zeta(3)/pi^2 = -1.3240, is the electron-line part (the
+    review prints an older numerical value for it, -1.374, line 5878)."""
+    h8, _, _, _ = e6_recoil_contact_coefficients()
+    pure_recoil = (4 * sp.log(2) - sp.Rational(7, 2)) * Z**6
+    h9_vp = Z**2 * (sp.Rational(2, 9) - sp.Rational(70, 27) / sp.pi**2)
+    vp = (2 * sp.pi**2 / 9 - sp.Rational(70, 27)) * Z**5 / sp.pi**2
+    density = Z**3 / sp.pi
+    return sp.simplify(h8 * density / pure_recoil), sp.simplify(h9_vp * density / vp)

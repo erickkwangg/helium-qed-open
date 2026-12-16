@@ -1,0 +1,40 @@
+{
+ "state": "2^3S",
+ "label": "estimates; E_vii of PYP16 only, one of seven parts of the m alpha^6 recoil correction; helium minus He+(1s); units m alpha^6 (m/M); not blind",
+ "values": {
+  "E_vii": "-11.8671546282"
+ },
+ "u": {
+  "E_vii": "5.51e-5"
+ },
+ "as_printed": {
+  "helium": "-337.1212770049",
+  "ion": "-325.25412237667",
+  "recoil_operators_H8_H9": "-1.06266752711",
+  "radiative_operators_H10_H11": "-10.8044871011",
+  "kHz": "-30.354938"
+ },
+ "with_pi_in_H8_H9_NOT_COMPARED": {
+  "E_vii": "-14.1429555975",
+  "kHz": "-36.176199",
+  "minus_as_printed": "-2.275800969",
+  "minus_as_printed_kHz": "-5.82126"
+ },
+ "hydrogen_1s_ratio_printed_to_literature": {
+  "H8_pure_recoil": "1/pi",
+  "H9_vacuum_polarization_part": "1/pi"
+ },
+ "kHz_per_unit": "2.55789524247",
+ "from_the_papers_own_table_1": {
+  "2^3S": {
+   "as_printed": "-11.8671534",
+   "with_pi": "-14.1429532",
+   "table_3_prints": "-11.86715"
+  },
+  "2^3P": {
+   "as_printed": "-1.89105525",
+   "with_pi": "-1.19651602",
+   "table_3_prints": "-1.89119"
+  }
+ }
+}

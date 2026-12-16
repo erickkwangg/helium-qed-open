@@ -174,3 +174,48 @@ def test_the_queue_holds_the_runs_the_rule_names():
     assert "--mass-polarization=2/100" in recoil_y.command("k14", "p")
     assert "--kinetic-scale=999/1000" in recoil_y.command("t22", "m")
     assert recoil_y.command("c14", "p")[-7:-3] == ["--cmax-low", "1", "--low-below", "8"]
+
+
+# ---------------------------------------------------------------------------------------------
+# E_vii, the contact part of the m alpha^6 recoil correction (PYP16)
+
+def test_e_vii_coefficients_against_p06_and_against_hydrogen():
+    """H_10 and H_11 of PYP16 are the operators of P06's E_R1 and E_R2 (two papers, one group).
+    The printed H_8 and the vacuum-polarization part of the printed H_9 give, on hydrogen-like 1s,
+    the hydrogen results divided by pi: an open question, stated in NOTES.md 19."""
+    import w2_formulas as fm
+
+    h8, h9, h10, h11 = fm.e6_recoil_contact_coefficients()
+    assert sp.simplify(h10 * fm.D - fm.er1_triplet()) == 0
+    assert sp.simplify(h11 * fm.D - fm.er2_triplet()) == 0
+    assert fm.e6_recoil_contact_hydrogen_check() == (1 / sp.pi, 1 / sp.pi)
+    g8, g9, g10, g11 = fm.e6_recoil_contact_coefficients(hydrogen_pi=True)
+    assert sp.simplify(g8 / h8) == sp.pi and sp.simplify(g9 / h9) == sp.pi and (g10, g11) == (h10, h11)
+    # the split of the printed H_9 into electron-line and vacuum-polarization parts is exact
+    assert sp.Rational(35, 36) == sp.Rational(3, 4) + sp.Rational(2, 9)
+    assert sp.Rational(448, 27) == 14 + sp.Rational(70, 27)
+    assert abs(float(h9.subs(fm.Z, 1)) - (-1.3644861)) < 1e-6
+    # hydrogen-like 1s: the radiative operators carry the reduced-mass factor (m_r/m)^3, dD = -3 D
+    ion = fm.e6_recoil_contact_hydrogenic_1s()
+    assert sp.simplify(ion - ((h8 + h9) - 3 * (h10 + h11)) * fm.Z**3 / sp.pi) == 0
+
+
+def test_stored_e_vii_regenerates_and_keeps_the_two_forms_apart():
+    import recoil_e6_vii
+
+    data = json.loads((W2 / "e6_recoil_vii_23S.json").read_text())
+    recoil = json.loads((W2 / "recoil_e5_23S.json").read_text())
+    value = recoil_e6_vii.evaluate(recoil["values"]["Q1"], recoil["values"]["dQ1"], False)[0]
+    assert abs(value - mpmath.mpf(data["values"]["E_vii"])) < 1e-10
+    assert abs(float(data["values"]["E_vii"]) + 11.8671546) < 1e-7 and 4e-5 < float(data["u"]["E_vii"]) < 7e-5
+    parts = data["as_printed"]
+    assert abs(float(parts["recoil_operators_H8_H9"]) + float(parts["radiative_operators_H10_H11"])
+               - float(data["values"]["E_vii"])) < 1e-9
+    other = data["with_pi_in_H8_H9_NOT_COMPARED"]
+    assert abs(float(other["E_vii"]) + 14.1429556) < 1e-6 and abs(float(other["minus_as_printed_kHz"]) + 5.82126) < 1e-4
+    assert set(data["values"]) == {"E_vii"}                      # the form with pi is not a value of the table
+    assert data["hydrogen_1s_ratio_printed_to_literature"] == {"H8_pure_recoil": "1/pi", "H9_vacuum_polarization_part": "1/pi"}
+    own = data["from_the_papers_own_table_1"]
+    assert abs(float(own["2^3S"]["as_printed"]) - float(own["2^3S"]["table_3_prints"])) < 1e-5
+    assert abs(float(own["2^3P"]["as_printed"]) - float(own["2^3P"]["table_3_prints"])) < 2e-4
+    assert abs(float(own["2^3P"]["with_pi"]) - float(own["2^3P"]["table_3_prints"])) > 0.5
