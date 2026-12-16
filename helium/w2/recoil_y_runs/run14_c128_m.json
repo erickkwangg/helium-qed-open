@@ -1,0 +1,37 @@
+{
+ "lnk0": "4.3610486846636401054",
+ "N": "144.69264020755281174",
+ "D": "33.178405165800779544",
+ "P2": "4.3679780432737015872",
+ "E0": "-2.175309554190999461762582",
+ "n_s": 235,
+ "n_p": 950,
+ "omega_min": null,
+ "omega_max": null,
+ "checks": {
+  "trace_rel": 5.013646732824332e-87,
+  "trace2_rel": -3.3161849090817626e-73,
+  "last_residual_rel": 1.835607e-318,
+  "trapezoid_rel": 5.604621445935689e-32,
+  "nodes": [
+   627,
+   1227
+  ]
+ },
+ "mass_polarization": "-1/100",
+ "steps": 14,
+ "ratio": 2,
+ "omega_sec": 3,
+ "omega_bulk": 4,
+ "omega_s": 8,
+ "prec": 320,
+ "solver": "lanczos",
+ "seconds_total": 1007,
+ "product_from": 0,
+ "amax": 4,
+ "bmax": 3,
+ "cmax": 0,
+ "common_ladder": "1/2",
+ "cmax_low": 1,
+ "low_below": "128"
+}
