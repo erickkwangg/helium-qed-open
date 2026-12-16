@@ -1850,3 +1850,44 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 21f. E_vi: two new quantities and one new number, then the sum, under a rule written first. Then the four parts with second-order sums. ln k₀ when R3a's tables exist.
 - Status: in progress
+
+## 2026-12-16 12:28 UTC — R3 W2 lower orders, the competence gate (run 16)
+- Did:
+  - CI first: the latest full run on main passed (d1b5131); nothing to fix.
+  - The owner had not answered the question of scope, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist. So I went on with the mα⁶ recoil row, as run 15 planned. That row is a small correction (−0.030 MHz) from the motion of the nucleus. The paper behind it (PYP16) builds it from seven parts. This run did the sixth, called E_vi.
+  - E_vi is a sum of 35 averages over the atom. 33 existed already. Missing were two averages with many derivatives of the wave function (Q₄₀ and Q₄₁), and one number: how the mα⁴ energy changes when the nucleus is allowed to move (δ_M E⁽⁴⁾).
+  - Found a way to compute Q₄₀ without the third derivatives that earlier runs thought necessary. Saw that Q₄₁ needs second derivatives only.
+  - Tested the new code on cases with known answers before the real computation: a made-up atom whose answer can be worked out exactly, and hydrogen.
+  - Pushed the code and the rule before the computation (three basis sizes; the largest has 658 functions). Pushed our number before running the comparison.
+  - A by-product: the same new number gives the mα⁴ recoil row of the published table. Added that row, pushed our value, then compared.
+  - One extra row outside the rule, on a larger basis (988 functions), to see whether the result still moves. No rule reads it.
+  - Recorded claims P-099 and P-100 (`derived`).
+  - Tests: the fast set on the final files, 552 passed, 6 skipped (5 minutes; the 228 slow tests are left to CI). Before that, every new or changed test file in full (`tests/test_w2_recoil_e6_vi_ops.py`, `tests/test_w2_recoil_e6_vi_rows.py`, the slow `tests/test_w2_recoil_e6_vi_slow.py`, `tests/test_w2_r3.py`, `tests/test_w2_recoil.py`) with five files that read what changed: 88 passed. An earlier run of the fast set, on the code as first pushed: 544 passed, 6 skipped.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **E_vi = 56.945 687 5 (u 1.3 × 10⁻⁶) against the published 56.945 69: "agree".** The difference is −2.5 × 10⁻⁶. U is 6.3 × 10⁻⁶.
+  - **E_v and E_vi together: −1.102 374 6.** The row needs this sum, and in it the two cancel to 2 %. The two published parts add to −1.102 37 (noted; the sum is not a row of the table).
+  - **The mα⁴ recoil row: 4.283 953 MHz (u 0.000 058) against the published 4.284: "agree".**
+  - **The table: twenty-four rows have a value. Twenty-three agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value.** Three of its seven parts are now compared, and all three agree. The four left hold second-order sums and are the hard ones. This is not a gate decision; humans judge the gate.
+  - The new number, δ_M E⁽⁴⁾ = 0.089 185 2 (u 1.2 × 10⁻⁶), has three parts. Two are near 17 with opposite signs and leave 0.047. The third is 0.042. On hydrogen the same parts give exactly zero, as they must. That check fixes the sign of the one term I had to read from the paper.
+  - **The extra row says the result has stopped moving.** On the larger basis the new pieces change by 0.000 000 05 or less. My rule's uncertainty for Q₄₀ is about fifty times larger than needed. I did not shrink it afterwards: the rule was fixed first.
+  - **One thing I cannot explain.** Our Q₄₀ is 10.324 507 4. The paper prints 10.324 509. The gap is three times the paper's rounding, and our value is steady to 0.000 000 05. For the other 34 averages ours and the paper's differ by 0.000 000 5 at most, which is the paper's rounding. In E_vi the gap is worth 0.000 000 3 and changes no verdict. There is no target record for Q₄₀, so this is noted, not compared.
+  - For the owner:
+    1. **The mα⁴ recoil row was added after the rule, and after I had seen both numbers.** My rule listed only E_vi for comparison. After that comparison I looked whether the published table has this row, saw 4.284, and worked out ours by hand. The value is a plain unit conversion of a number the rule had already fixed and stored. Please say if the row should not be in the table.
+    2. The rule was written knowing the published values. After the push I also read our stored part, which told me what the new pieces had to be for agreement.
+    3. I changed one line of the rule before pushing it, after a small test row: which integration grid measures one error term.
+    4. What the paper means by δ_M E⁽⁴⁾ is my reading; it prints no formula for it. Hydrogen, the size, and now the mα⁴ row of a second paper support the reading.
+    5. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. R3 has cost $307 in fifteen logged runs; the cap for this workstream is $3,000. To stop it, write so in the task entry or set R3 to `blocked`.
+    6. The logged spend of the whole project stands at $1,515 (`tools/agent_preflight.py`). The expert gate of the plan applies at $2,000. That gate is yours.
+    7. The π question of run 13 is unchanged. It still needs an independent reading. I contacted nobody.
+    8. PYP16's two tables of operators have no target records.
+    9. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+    10. I added one sentence to the blind checker's task (R3c): check E_v, E_vi and the mα⁴ recoil row too. It names no number of ours.
+  - My own mistakes:
+    1. Run 15's notes (mine) said Q₄₁ needs third derivatives. It does not. A file of the older task H5 says the same; I left that file alone and wrote the correction in the notes.
+    2. My first draft of the rule measured one error term on a grid that was too coarse. A test row showed it, and I changed it before the push.
+    3. One new slow test failed on its first run: I had guessed the size of a tiny basis (24 functions; it has 27). Fixed before any commit.
+    4. The push of our number failed once, because an unfinished edit was lying in the working tree. I set the edit aside and pushed. The comparison ran only after the push.
+    5. One waiting command ran past the tool's time limit. Nothing was lost.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 22f. The four parts with second-order sums, E_iv first, each with a known-answer check before its rows. ln k₀ when R3a's tables exist.
+- Status: in progress

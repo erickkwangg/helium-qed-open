@@ -32,6 +32,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 15 (2026-12-16): in progress.** The mα⁶ recoil row is started (section 21). E_v, the fifth of its seven parts (27 first-order changes of expectation values under the nuclear kinetic energy), has a value under a rule pushed before its rows: **E_v = −58.048 062 1 (u 4.5 × 10⁻⁶) against PYP16 Table 3's −58.048 06: "agree"**, with U = 9.5 × 10⁻⁶, twice the reference's rounding. The method splits the nuclear kinetic energy into the electrons' kinetic energy, which only stretches the atom (its effect is exact and needs the stored unperturbed values only), and p⃗₁·p⃗₂ (0.13 % of the sum; a five-point derivative on three bases). A diagnostic row outside the rule (Ω = 14) moves the small part by 1.25 × 10⁻⁷ only, so the rule's u is generous. PYP16's formula for E_vi is code and returns the paper's E_vi from the paper's own inputs; 33 of its 35 operators exist here already, Q₄₀, Q₄₁ and δ_M E⁽⁴⁾ do not. Twenty-two rows have a value: twenty-one agree, and one cross-check is in between. The mα⁶ recoil row has no value: two of its seven parts are compared (E_v, E_vii), and E_v cancels 98 % against E_vi. Section 21f is the plan.
 
+**Status after run 16 (2026-12-16): in progress.** E_vi, the sixth of the seven parts of the mα⁶ recoil row (35 expectation values in the unperturbed state), has a value under a rule pushed before its rows (section 22): **E_vi = 56.945 687 5 (u 1.3 × 10⁻⁶) against PYP16 Table 3's 56.945 69: "agree"**, with U = 6.3 × 10⁻⁶. What was missing is computed: Q₄₀ = p₁²p₂²P² from coefficient tables of the two Laplacians (no Cartesian third derivatives), Q₄₁ from the Hessian alone, and δ_M E⁽⁴⁾ = 0.089 185 165 (u 1.2 × 10⁻⁶) as the sum of a stretching part, a mass-polarization part and the recoil term of the Breit Hamiltonian (the first and the last cancel to 0.3 %; on hydrogen-like 1s the sum is exactly zero). A by-product, added after the rule: the mα⁴ recoil row, 4.283 953 MHz (u 5.8 × 10⁻⁵) against PYP21's 4.284: "agree". A diagnostic row outside the rule (Ω = 14) moves the new pieces by 5 × 10⁻⁸ or less. Twenty-four rows have a value: twenty-three agree, and one cross-check is in between. The mα⁶ recoil row has no value: three of its seven parts are compared (E_v, E_vi, E_vii); E_i to E_iv, the parts with second-order sums, are not computed. Section 22f is the plan.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -1583,3 +1585,136 @@ The mass-polarization part, new in this run:
 - **Reading.** M is converged at Ω = 12 to about 10⁻⁷. The rule's basis term (3.4 × 10⁻⁶, twice the step before) is generous by a factor of about fourteen. With M of Ω = 14, E_v would be −58.048 061 99.
 - **It changes no value and no u.** The table's row is the rule's: −58.048 062 1 (u 4.5 × 10⁻⁶).
 - **For a later rule.** A row of Ω = 14 costs 23 minutes on one core here. After that E_v is limited by S, that is by the noise of H5's double-precision quadratures at Ω = 18 (9.7 × 10⁻⁷; the step from Ω = 14 to 16 is 1.4 × 10⁻⁸). The open item of 8b, those quadratures in higher precision, would remove it.
+
+## 22. Run 16 (2026-12-16): E_vi of the mα⁶ recoil row: Q₄₀ without Cartesian third derivatives, Q₄₁ from the Hessian, δ_M E⁽⁴⁾ in three parts, and the 35-term sum
+
+Preregistered work; all numbers are **estimates**. Not blind: PYP16's Table 3 and both of its operator tables, with the printed Q₄₀, Q₄₁ and δ_M E⁽⁴⁾, were known to the agent (run 15 typed them). The code and the rule were pushed (5b33bb0, 11:50:04 UTC) before any production row was started (11:50:07); our number was pushed before `compare_w2.py` was run on it. The order of events is in 22e.
+
+### 22a. Why this run, what was missing, and the method (`recoil_e6_vi.py`)
+
+- **No commit of the owner** since run 15, and the tables of R3a do not exist. So item 1 of the plan of 21f: E_vi.
+- **E_vi** (PYP16, eq. label `Evi`; `w2_formulas.e6_recoil_evi`, checked in run 15 on the paper's own inputs) is a sum over 35 expectation values in the unperturbed state. 33 are stored (H3, H5; Ω = 10 to 18). Missing were Q₄₀, Q₄₁ and δ_M E⁽⁴⁾. In terms of them E_vi = A + (Q₇/2) δ_M E⁽⁴⁾ + (3/16) Q₄₀ − (1/4) Q₄₁, with A the rest of the formula.
+- **Q₄₀ = p₁² p₂² P² needs no Cartesian third derivatives.** All momenta commute, so Q₄₀ = ∫ Σ_k (D_k ∇₁²ψ)(D_k ∇₂²ψ)/∫ψ², with D_k = ∂/∂x₁ₖ + ∂/∂x₂ₖ: three derivatives on each side. ∇₁²ψ and ∇₂²ψ are again functions of the triangle (r₁, r₂, r₁₂), and D_k of such a function g is g₁ r̂₁ₖ + g₂ r̂₂ₖ, because r₁₂ does not change when both electrons are moved together. So the integrand is A₁B₁ + A₂B₂ + cos θ₁₂ (A₁B₂ + A₂B₁) with A = ∇₁²ψ, B = ∇₂²ψ and subscripts for the partial derivatives in r₁ and r₂ at fixed r₁₂. The two Laplacians are built as coefficient tables (monomials r₁ᵃ r₂ᵇ r₁₂ᶜ with exponents down to −1, times the exponentials), and their derivatives by the same table rule (`laplacians`, `LaplacianTables`).
+  - **No delta function is lost** for a triplet S state: D_kψ is bounded with a kink of l = 1 type at each nucleus, whose Laplacian is −2/r² times it, which is integrable; at r₁₂ = 0 the function vanishes.
+- **Q₄₁ = P² p₁ⁱ (rⁱrʲ + δⁱʲr²)/r³ p₂ʲ needs the Hessian only.** P⃗ commutes with every function of r⃗ = r⃗₁ − r⃗₂, so Q₄₁ = ∫ Σ_k (∂₁ᵢ D_kψ) Kᵢⱼ (∂₂ⱼ D_kψ)/∫ψ² with K = (δᵢⱼ + r̂ᵢr̂ⱼ)/r. H5's note and 21e said that Q₄₁ needs third derivatives; that was too cautious.
+- **δ_M E⁽⁴⁾ = S4 + M4 + X4**, the first-order change of E⁽⁴⁾ = ⟨H_A⟩ when the nucleus moves:
+  - **S4, stretching** (the split of 21a): the p⁴ term of H⁽⁴⁾ counts four inverse lengths and the other terms three, so S4 = ⟨p₁⁴ + p₂⁴⟩/8 − 3E⁽⁴⁾ = −4E⁽⁴⁾ + (Z/4)Q₁ − ½⟨orbit–orbit⟩. Stored values of run 2 only.
+  - **M4, mass polarization:** dE⁽⁴⁾/dκ under H + κ p⃗₁·p⃗₂ with the operator fixed. E⁽⁴⁾(κ) is taken directly, −⅛∫[(∇₁²ψ)² + (∇₂²ψ)²] + (Z/4)Q₁ − ½⟨orbit–orbit⟩, at κ = ±1/100, ±2/100 in the fixed basis (five-point formula). Run 2's reduction of ⟨p⁴⟩ through the Schrödinger equation would need two more operators on a perturbed state; the direct form needs none.
+  - **X4, the recoil term of the Breit Hamiltonian itself** (PYP16, eq. label `07`, last line, with P⃗_I = −(p⃗₁ + p⃗₂); eq. label `48`, lines 606 to 612, prints it as the recoil term of H_A, and line 1817 the one-electron form): δ_M H⁽⁴⁾ = −(Z/2) Σ_a p_aⁱ (δⁱʲ/r_a + r_aⁱr_aʲ/r_a³) Pʲ, so X4 = −(Z/2) X with X a new expectation value (gradients only).
+  - **S4 and X4 nearly cancel:** each is about 17, and δ_M E⁽⁴⁾ is below 0.1.
+  - **An exact check on hydrogen** (`delta_m_e4_hydrogenic_1s`, SymPy): on a hydrogen-like 1s state S4 = Z⁴ and X4 = −Z⁴. The sum is 0, and that is the known result: the two-body formula of CODATA 2010 (arXiv:1203.5425v1, `paper.tex`, eq. label `eq:relred`, lines 916 to 922; e-print SHA-256 0196d65d…cf101a2c; my transcription, not checked blind) has no term linear in m/M in the (Zα)⁴ energy of 1s. With the other sign of δ_M H⁽⁴⁾ the sum would be 2Z⁴.
+  - **What the paper means by δ_M E⁽⁴⁾ is my reading.** PYP16 defines E_M⁽⁴⁾ = ⟨H_M⁽⁴⁾⟩_M and prints δ_M E⁽⁴⁾ in a table without a formula. I read it as the whole coefficient of m/M: the change of the wave function and the recoil operator together. The hydrogen check supports the reading, and so does the size: either part alone would be about 17, where the paper prints 0.089.
+- **Tests with a known answer, before any production row** (`tests/test_w2_recoil_e6_vi_ops.py`, five, fast; all passed at the first run):
+  - the Laplacian tables against the traces of H5's Cartesian Hessian, at random points, for a function with powers of r₁₂;
+  - their derivatives under a common shift of both electrons, by central differences;
+  - Q₄₀, Q₂₇ and ⟨p₁⁴ + p₂⁴⟩ (both routes) and X against closed forms on a made-up state without r₁₂ (one-electron radial integrals in SymPy; quadrature of order 6 agrees to 3 × 10⁻⁶);
+  - the contractions of Q₄₁ and X against plain loops over the indices;
+  - the hydrogen check above.
+
+### 22b. The rule (docstring of `recoil_e6_vi.py`), fixed in 5b33bb0 before any production row
+
+- Production rows: Ω = 8, 10, 12 (235, 411, 658 functions). h = 1/100, t = 1/1000. Quadrature orders on the symmetric rule: 10 and 8 at κ = 0 (the step is in u); 8 at κ = ±h, ±2h and at the stretched states; also 10 at κ = ±h (the quadrature step of the derivative).
+- **A(Ω)**, the formula without Q₄₀, Q₄₁ and δ_M E⁽⁴⁾: from the 33 stored operators, E and E⁽⁴⁾ of each stored basis (Ω = 10 to 18) and run 12's δ_M E. Value: Ω = 18, as run 2's rule for E_Q and run 15's for S. u(A) = twice |A(18) − A(16)|.
+- **Q₄₀, Q₄₁, X:** the row of Ω = 12 at order 10. u = twice the step from Ω = 10, plus |order 10 − order 8|.
+- **S4:** stored rows, value Ω = 18, u = twice the step from Ω = 16. **M4:** five-point derivative at order 8, row of Ω = 12; u = twice the step from Ω = 10, plus |three-point at order 8 − three-point at order 10|, plus 4h² |five-point − three-point| (the assumption of run 15: the Taylor coefficients in κ do not grow from the third to the fifth).
+- **δ_M E⁽⁴⁾ = S4(18) + M4(12) − (Z/2) X(12)**, and the three u add.
+- **E_vi** = the formula at the stored row of Ω = 18 with Q₄₀(12), Q₄₁(12) and δ_M E⁽⁴⁾. u = u(A) + (Q₇/2) u(δ_M E⁽⁴⁾) + (3/16) u(Q₄₀) + (1/4) u(Q₄₁), plus the term of δ_M E (10⁻¹²).
+- **No value if** a row of Ω = 10 or 12 is missing; or, in the row of Ω = 12: a norm (either pass) is off by more than 10⁻⁸; Q₂₇ by either new route differs from H5's stored value by more than 10⁻⁹; ⟨orbit–orbit⟩ differs from run 2's by more than 10⁻⁹; or |Hellmann–Feynman| > 10⁻⁹.
+- Reported and not in u: the stretching check of the direct E⁽⁴⁾ pieces; ⟨p⁴⟩ direct against reduced.
+- Compared, as the rule lists it: E_vi against PYP16 Table 3, after our number is pushed. (One more row was added later; 22d.)
+- **Seen by the agent before the rule was pushed:** PYP16's Table 3 and both operator tables in full (E_vi = 56.945 69, Q₄₀ = 10.324 509, Q₄₁ = 0.151 748, δ_M E⁽⁴⁾ = 0.089 185 018); runs 2, 12 and 15 with all 33 stored operators; and one test row at Ω = 4 (48 functions, 98 s, not stored): Q₄₀ = 10.3297, Q₄₁ = 0.152 31, X = 16.9063, M4 = 0.0461, both norms −5 × 10⁻¹², Q₂₇ equal by the two routes to 14 digits, Hellmann–Feynman −9.5 × 10⁻¹¹; with that row's own stretching part, δ_M E⁽⁴⁾ = 0.093 (my arithmetic).
+- **One change of the rule's text before the push.** My first draft took the derivative's second quadrature order as 6. The test row showed that orders 8 and 6 differ by 4.0 × 10⁻⁶ in M4, which would have been the largest term of u(M4) for no reason. I made the second order 10. The rule was not pushed yet; no production row existed.
+- **Seen after the push and before the rows were read (11:50:21):** the stored part, A(18) = 55.035 819 70. With the paper's printed Q₄₀, Q₄₁ and δ_M E⁽⁴⁾ this gives 56.945 688. So I knew that agreement needs our new pieces near the printed ones. It changed nothing: the rule was fixed and the rows were running.
+
+### 22c. The rows, and E_vi by the rule (`recoil_e6_vi_rows/o*.json`, `e6_recoil_vi_23S.json`, `.txt`)
+
+From the stored values (no new computation):
+
+| Ω | 10 | 12 | 14 | 16 | 18 |
+|---|---|---|---|---|---|
+| A | 55.035 818 317 | 55.035 819 161 | 55.035 819 377 | 55.035 819 364 | **55.035 819 702** |
+| S4 | 16.952 319 213 | 16.952 319 123 | 16.952 319 114 | 16.952 319 117 | **16.952 319 241** |
+
+New in this run:
+
+| Ω | functions | Q₄₀ | Q₄₁ | X | M4 | Hellmann–Feynman | seconds |
+|---|---|---|---|---|---|---|---|
+| 8 | 235 | 10.324 507 994 | 0.151 748 140 | 16.905 331 377 | 0.042 207 467 | −9.6 × 10⁻¹¹ | 335 |
+| 10 | 411 | 10.324 506 239 | 0.151 748 050 | 16.905 330 861 | 0.042 196 378 | −9.6 × 10⁻¹¹ | 471 |
+| 12 | 658 | **10.324 507 440** | **0.151 748 051** | **16.905 330 873** | **0.042 196 797** | −9.6 × 10⁻¹¹ | 684 |
+
+- **Every guard holds.** In the row of Ω = 12: both norms are off by −6.0 × 10⁻¹² (guard 10⁻⁸); Q₂₇ from the Hessian's traces differs from H5's stored value by +6.9 × 10⁻¹⁵ and from the Laplacian tables by −9.2 × 10⁻¹³ (guard 10⁻⁹); ⟨orbit–orbit⟩ differs from run 2's by −2.2 × 10⁻¹⁶; Hellmann–Feynman −9.6 × 10⁻¹¹ (guard 10⁻⁹; the five-point formula's own error, as in run 15).
+- **Value by the rule: E_vi = 56.945 687 47, u = 1.29 × 10⁻⁶**, in units of α⁶m²/M. It is the atom's own E_vi (145.661 kHz).
+  - A = 55.035 819 70 (u 6.8 × 10⁻⁷, twice the step from Ω = 16 to 18).
+  - (3/16) Q₄₀ = 1.935 845 15, with Q₄₀ = 10.324 507 44 (u 2.4 × 10⁻⁶: basis 2.40 × 10⁻⁶, quadrature 1.8 × 10⁻⁸).
+  - −(1/4) Q₄₁ = −0.037 937 01, with Q₄₁ = 0.151 748 051 (u 1.5 × 10⁻⁹).
+  - (Q₇/2) δ_M E⁽⁴⁾ = 0.011 959 63, with **δ_M E⁽⁴⁾ = 0.089 185 165 (u 1.2 × 10⁻⁶)**: S4 = 16.952 319 24 (u 2.5 × 10⁻⁷), M4 = 0.042 196 80 (u 8.5 × 10⁻⁷: basis 8.4 × 10⁻⁷, quadrature 9 × 10⁻⁹, difference formula 2 × 10⁻⁹), X4 = −X = −16.905 330 87 (u 1.0 × 10⁻⁷: basis 2 × 10⁻⁸, quadrature 8 × 10⁻⁸).
+  - In u(E_vi): A gives 6.8 × 10⁻⁷, Q₄₀ 4.5 × 10⁻⁷, δ_M E⁽⁴⁾ 1.6 × 10⁻⁷, Q₄₁ 4 × 10⁻¹⁰.
+- **S4 and X4 cancel to 0.3 %** (16.952 against −16.905) and leave 0.046 99; M4 = 0.042 20 is 47 % of δ_M E⁽⁴⁾. All three parts are needed.
+- **The basis steps of Q₄₀ do not fall monotonically:** −1.75 × 10⁻⁶ from Ω = 8 to 10, then +1.20 × 10⁻⁶. The rule's u holds twice the last step. Q₄₁, X and M4 behave as usual (last steps +7 × 10⁻¹⁰, +1.2 × 10⁻⁸, +4.2 × 10⁻⁷, each at least 25 times smaller than the step before). The diagnostic row of 22g looks at this.
+- **The step of A from Ω = 16 to 18 is the noise of the Ω = 18 quadratures**, as for S in run 15 (21b): A moves by −1.3 × 10⁻⁸ from 14 to 16 and by +3.4 × 10⁻⁷ from 16 to 18. The rule takes the largest basis and u(A) holds the step.
+- **The stretching check** (a known answer; reported, not in u). At Ω = 12 a derivative of the direct pieces by differences is right to 1.0 × 10⁻⁸ (⟨p⁴⟩), 2.0 × 10⁻⁷ (⟨orbit–orbit⟩) and 6.7 × 10⁻⁹ (Q₁), relative; at Ω = 8 to 1.1 × 10⁻⁶ or better.
+- **⟨p₁⁴ + p₂⁴⟩ taken directly against run 2's reduction** (reported only; the two agree only for an exact eigenfunction): the direct value is 6.0 × 10⁻⁷ below the reduced one at Ω = 10 and 4.2 × 10⁻⁸ below at Ω = 12 (of 83.67). So the direct E⁽⁴⁾ lies 5 × 10⁻⁹ from run 2's at Ω = 12.
+- **Seen, not compared** (no target records): the paper prints Q₄₀ = 10.324 509, Q₄₁ = 0.151 748 and δ_M E⁽⁴⁾ = 0.089 185 018. Ours lie 1.6 × 10⁻⁶ below (our u is 2.4 × 10⁻⁶), on it, and 1.5 × 10⁻⁷ above (our u is 1.2 × 10⁻⁶).
+- **The sum with run 15's part:** E_v + E_vi = −1.102 374 6 (the two u add to 5.8 × 10⁻⁶); the two printed parts add to −1.102 37. The three parts computed so far, E_v + E_vi + E_vii, add to −12.969 529.
+
+### 22d. The comparisons (`compare_w2_output.txt`)
+
+- **New row "E_vi of E^(6,1)"** (run after 87abb3c was pushed): ours 56.945 687 47 (u 1.3 × 10⁻⁶) against PYP16 Table 3's 56.945 69. The difference is −2.53 × 10⁻⁶ with U = 6.3 × 10⁻⁶ (the reference's half last digit, 5 × 10⁻⁶, plus our u): **agree**.
+- **New row "E^(4), (m/M)^1", added after the rule** (run after b534ce9 was pushed). δ_M E⁽⁴⁾ times mα⁴ (m/M) is the mα⁴ recoil correction of the atom, and the same quantity of He⁺(1s) is exactly zero (22a), so in MHz it is the row of PYP21 Table 6 as helium minus He⁺(1s): ours **4.283 953 2 MHz (u 5.8 × 10⁻⁵)** against the printed 4.284. The difference is −4.7 × 10⁻⁵ with U = 5.6 × 10⁻⁴: **agree**.
+  - **How this row came about, for the owner to judge.** The rule's list of comparisons named E_vi only. After the comparison of E_vi I looked whether the mα⁴ recoil row has a target record (12:05). It has, and I saw its value and worked out ours by hand before adding the row. The value and its u are a unit conversion of the δ_M E⁽⁴⁾ that the rule fixed and 87abb3c stored; nothing was chosen afterwards. It is the task's missing mα⁴ recoil term, and it tests my reading of what δ_M E⁽⁴⁾ is.
+- **Where the table stands. Twenty-four rows have a value: twenty-three agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value.** Three of its seven parts are compared and agree: E_v (run 15), E_vi and E_vii (run 13). The four others, E_i to E_iv, hold second-order sums and are not computed (published sum 1.278 10). This is not a gate decision.
+- **What the E_vi row does and does not say.** It tests 35 unperturbed expectation values, two of them new, and δ_M E⁽⁴⁾, in a sum of 56.9 to 2.5 × 10⁻⁶. With run 15's row it fixes the first-order part of the recoil correction, E_v + E_vi, to 6 × 10⁻⁶ of a sum where the two cancel to 1.9 %. It says nothing about E_i to E_iv.
+- **Not blind.** See 22b.
+
+### 22e. Order of events (UTC)
+
+1. 11:35 to 11:40: journal, task entry, section 21, the code to reuse. No owner commit since run 15; no tables of R3a. 11:36: PYP16 downloaded again (same SHA-256, 88eda9fe…0965a9ba).
+2. 11:40 to 11:46: `recoil_e6_vi.py` with the rule. 11:46: CODATA 2010 downloaded again (same SHA-256 as run 14's) for the equation of the hydrogen check.
+3. 11:46:44 to 11:48:22: one test row at Ω = 4 (22b). Then the one change of the rule's text (22b).
+4. 11:49:47: the five tests of the operators passed, at their first run.
+5. **11:50:04: 5b33bb0 pushed, the code and the rule. 11:50:07: the three production rows started.** 11:50:20 to 11:59:10: the fast tests, on that tree.
+6. 11:50:21: the stored part read (A and S4; stored values only).
+7. 11:55:41, 11:57:57 and 12:01:30: the rows of Ω = 8, 10 and 12 stored. I read the first two as they came (11:57:14, 11:58:02).
+8. 11:57:08: one diagnostic row outside the rule started (Ω = 14; 22g).
+9. **12:01:49: the rule applied. 12:02:08: 87abb3c, our number (the push ended at 12:02:14: an unstaged edit of `compare_w2.py` had to be set aside first). 12:02:17: `compare_w2.py`.** Its table is in 4d66084 (12:04:40).
+10. 12:05: the target record of the mα⁴ recoil row found and read. **12:06:19: b534ce9 pushed, our value in MHz. 12:06:20: `compare_w2.py` with the new row.** Its table is in 878f764 (12:07:10).
+11. 12:08 to 12:10: one slow test, a tiny row from start to end. Its first run failed on a count I had guessed (24 functions at Ω = 3; there are 27), before any commit; its tolerances were then set from the measured values.
+12. 12:12:18: the diagnostic row stored; read at 12:12:56 (22g). 12:13 to the end: one test that reads it, these notes, the task entry, the claims and the journal; the new and changed test files in full on the final files.
+
+### 22f. Items for the owner, and the plan for the next run (replaces the plan of 21f)
+
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **The rule was written knowing the published E_vi, Q₄₀, Q₄₁ and δ_M E⁽⁴⁾.** After reading the stored part (11:50:21, after the push) I also knew what the new pieces had to be for agreement.
+  2. **One change of the rule's text before the push** (the derivative's second quadrature order: 10, not 6), made after one test row at Ω = 4 (22b).
+  3. **The mα⁴ recoil row was added after the rule and after I had seen both numbers** (22d). Its value and u are a unit conversion of what the rule fixed. Please say if it should not be in the table.
+  4. **What δ_M E⁽⁴⁾ means is my reading** (the whole coefficient of m/M; 22a). The paper prints no formula for it. The hydrogen check, the size and now the mα⁴ recoil row of a second paper support the reading.
+  5. **Q₄₀ against the printed value, seen and not compared.** Ours is 10.324 507 4; the paper prints 10.324 509, which is 1.6 × 10⁻⁶ higher, three times its half last digit. The diagnostic row says ours has stopped moving at the 5 × 10⁻⁸ level. The other 34 operators agree with the printed digits to 5.2 × 10⁻⁷ (21e). In E_vi this is 3 × 10⁻⁷ and changes no verdict. Not explained; with a target record it could be a row.
+  6. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. Three of its seven parts have a value. The four others hold second-order sums and are several runs of work. To stop, say so in the task entry or set R3 to `blocked`.
+  7. **The factor π of 19f** is unchanged: it still needs an independent reading. I contacted nobody.
+  8. **Target records.** PYP16's two operator tables have none (Q₄₀, Q₄₁, δ_M E⁽⁴⁾ and the 27 changes of run 15 could be rows).
+  9. H5's file `table4_ops.py` still says that Q₄₁ needs third derivatives. I did not edit another task's file; 22a says what is right.
+  10. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+- **Plan for the next run.** The four parts with second-order sums (published 0.018 48, 0.044 46, 0.025 11, 1.190 05 for E_iv, E_ii, E_iii, E_i). Each is the first-order change of one of this project's second-order sums under P⃗²/2, plus, for three of them, a term with a recoil operator.
+  1. **E_iv first** (PYP16, eq. label `Eiv`; H_D has no recoil part). The split of 21a: under H + tT the sum ⟨H_D (E − H)⁻¹ H_D⟩ is multiplied by (1 + t)⁻⁵ exactly, so the stretching part is −5 E_D from the stored value. New: the exact matrix of p⃗₁·p⃗₂ on the ³Dᵉ basis of `de_states.py` (the SymPy route of `mass_polarization.py`), then run 7's sum (`ed_second_order.py`) with the state, the energy and the resolvent of H + κ p⃗₁·p⃗₂ at κ = ±1/100, ±2/100. A check with a known answer first: the same code at H + tT must return −5 E_D.
+  2. **E_ii and E_iii** (eq. labels `Eii`, `Eiii`): the same on the ³Pᵉ basis of `pe_states.py` (stretching parts −5 E_B and −5 E_C), plus 2⟨H_B (E − H)⁻¹ δ_M H_B⟩ and the same for C, with δ_M H_B, δ_M H_C = (Z/2)(r⃗₁/r₁³ ± r⃗₂/r₂³) × P⃗ times the spin factors (eq. labels `49`, `50`).
+  3. **E_i** (eq. label `Ei`): the same for H_R (eq. label `61`), whose terms have different numbers of inverse lengths, and δ_M H_R (eq. label `62`); it is the largest and builds on the E′_A code of runs 5 to 11. Last.
+  4. **ln k₀** by its rule (docstring of `bethe_family_spark.py`) when the tables of R3a exist; push the value, then compare.
+  5. Optional, if E_vi should be sharper: the rule's u is 1.3 × 10⁻⁶, of which half is the noise of the stored Ω = 18 quadratures (the open item of 8b) and a third is the generous basis term of Q₄₀.
+
+### 22g. One diagnostic row outside the rule: Ω = 14 (`recoil_e6_vi_rows/diagnostic_o14.json`)
+
+- **Why.** The rule takes its new pieces from Ω = 12 with u from one step, and one core was free once the row of Ω = 8 was done.
+- Started at 11:57:08, before the row of Ω = 12 was stored (12:01:30) and before the rule was applied (12:01:49). Stored at 12:12:18 and read at 12:12:56, after both comparisons. No rule reads it; one test does.
+- **The row of Ω = 14** (988 functions; 909 s). Against the row of Ω = 12:
+
+| | Q₄₀ | Q₄₁ | X | M4 |
+|---|---|---|---|---|
+| Ω = 14 | 10.324 507 395 | 0.151 748 052 | 16.905 330 874 | 0.042 196 764 |
+| step from Ω = 12 | −4.5 × 10⁻⁸ | +8 × 10⁻¹⁰ | +5 × 10⁻¹⁰ | −3.3 × 10⁻⁸ |
+| the rule's u | 2.4 × 10⁻⁶ | 1.5 × 10⁻⁹ | 1.0 × 10⁻⁷ | 8.5 × 10⁻⁷ |
+
+- Its guards hold: norms −5.5 × 10⁻¹²; Q₂₇ by the two routes against H5's stored value of Ω = 14: +3 × 10⁻¹³ and +5.4 × 10⁻¹¹ (the Laplacian tables lose more digits to rounding as the basis grows; the guard is 10⁻⁹); ⟨orbit–orbit⟩ +5 × 10⁻¹⁵; Hellmann–Feynman −9.6 × 10⁻¹¹. Stretching errors: 4 × 10⁻⁹ (⟨p⁴⟩), 1.6 × 10⁻⁷ (⟨orbit–orbit⟩), 5 × 10⁻¹⁰ (Q₁). ⟨p⁴⟩ direct lies 8 × 10⁻⁹ above the reduced value.
+- **Reading.** The new pieces have stopped moving at Ω = 12. Q₄₀'s steps are −1.75 × 10⁻⁶, +1.20 × 10⁻⁶ and −4.5 × 10⁻⁸: the uneven pair was the end of the convergence, and the rule's u for Q₄₀ is generous by a factor of about fifty. With the new pieces of Ω = 14, δ_M E⁽⁴⁾ would be 0.089 185 132 and E_vi 56.945 687 456, which is 1.3 × 10⁻⁸ below the rule's value.
+- **It changes no value and no u.** The table's rows are the rule's: E_vi = 56.945 687 47 (u 1.29 × 10⁻⁶), δ_M E⁽⁴⁾ = 0.089 185 165 (u 1.2 × 10⁻⁶).
+- **For a later rule.** What limits E_vi is A, that is the noise of the stored Ω = 18 quadratures (6.8 × 10⁻⁷; the step from Ω = 14 to 16 is 1.3 × 10⁻⁸).

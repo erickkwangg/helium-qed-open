@@ -172,3 +172,24 @@ def test_e_v_and_e_vi_cancel_to_two_per_cent():
     ev = mp.mpf(json.loads((W2 / "e6_recoil_v_23S.json").read_text())["values"]["E_v"])
     evi = mp.mpf(json.loads((W2 / "e6_recoil_vi_23S.json").read_text())["values"]["E_vi"])
     assert abs(ev + evi + mp.mpf("1.1023746")) < 1e-6 and abs(ev + evi) < 0.02 * evi
+
+
+def test_diagnostic_row_is_outside_the_rule_and_says_the_new_pieces_have_stopped_moving():
+    """One row at Omega = 14 (988 functions), started before the rule was applied and read after
+    the comparison (NOTES.md 22g). The rule does not read it. Against the row of Omega = 12 the
+    new pieces move by far less than the rule's u: Q40 by -4.5e-8 (u 2.4e-6), M4 by -3.3e-8
+    (u 8.5e-7), X by +5e-10, Q41 by +8e-10. Its own guards hold."""
+    assert r6.OMEGAS == (8, 10, 12)
+    row = json.loads((r6.ROW_DIR / "diagnostic_o14.json").read_text())
+    q14, q12 = r6.row_quantities(row), r6.row_quantities(_rows()[12])
+    assert row["N"] == 988 and r6.guards(row, q14, STORED) == []
+    assert abs(q14["Q40"] - q12["Q40"] + mp.mpf("4.55e-8")) < 1e-9
+    assert abs(q14["M4"] - q12["M4"] + mp.mpf("3.28e-8")) < 1e-9
+    assert abs(q14["X"] - q12["X"]) < 1e-9 and abs(q14["Q41"] - q12["Q41"]) < 1e-9
+    stored = json.loads((W2 / "e6_recoil_vi_23S.json").read_text())
+    assert abs(q14["Q40"] - q12["Q40"]) < mp.mpf(stored["u"]["Q40"]) / 40
+    # E_vi with the new pieces of Omega = 14 would be 1.3e-8 lower; the stored value is the rule's
+    top = STORED[18]
+    de4 = top["S4"] + q14["M4"] - q14["X"]
+    alt = r6.evi({**top["Q"], 40: q14["Q40"], 41: q14["Q41"]}, top["E"], top["E4"], top["dE"], de4)
+    assert abs(alt - mp.mpf(stored["values"]["E_vi"]) + mp.mpf("1.32e-8")) < 2e-9
