@@ -24,6 +24,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 11 (2026-12-16): in progress.** A row at Ω = 13 (812 functions) of the three-term sum, under a rule pushed before it (section 17), gives **E′_A = −17.189 815 0 with u = 1.4 × 10⁻⁶**: every check of the rule holds, among them three new ones that the spoiled row of Ω = 14 fails. Against P06's −17.189 809(10) the difference is −6.0 × 10⁻⁶ with U = 1.1 × 10⁻⁵: "agree"; our u is seven times smaller than the published one. By run 9's criterion this is the project's E′_A row. The mα⁶ total is 3.496 345 0 (u 2.4 × 10⁻⁶) against 3.496 351(10): "agree". Fifteen rows are compared: fourteen agree, and one, the older one-term value of E′_A kept as a cross-check, is in between. So every row of the infinite-mass table has a value that agrees; ln k₀ and mα⁵ agree with a wide u (5.4 × 10⁻⁵ and 0.97 MHz). A sharper ln k₀ needs bases beyond the sandbox: the runs, their rule and a driver script are written as task R3a for the DGX Spark (17g). 17h is the plan. Still missing: the recoil rows (a question of scope for the owner) and the sharp ln k₀.
 
+**Status after run 12 (2026-12-16): in progress.** The recoil rows are started (section 18), with the pieces that need the wave function only. PPY17's recoil formula for mα⁵ is code, and on hydrogen it equals the textbook reduced-mass and Salpeter terms exactly. The 2³S state perturbed by the nuclear kinetic energy gives the nonrelativistic recoil series: as helium minus He⁺ its three rows are 164 775.354 138, −30.620 076 6 and 0.006 354 4 MHz, and all three agree with PYP21 Table 6 (U = 5 × 10⁻⁴, the reference's half last digit). **The mα⁵ recoil row has no value yet:** it is c₀ + c₁y with c₀ = −0.787 918 6 MHz (u 1.4 × 10⁻⁴) and c₁ = −2.468 350 9 MHz, and y, the part of the Bethe logarithm's mass dependence that mass polarization causes, is not computed. A formula check with K19's published y gives −0.799 731 against the printed −0.800; that is not a comparison of a row of ours. Eighteen rows have a value: seventeen agree, and one, the oldest E′_A cross-check, is in between. A first test for y (18h), on a case with a known answer: on the production family's ladder a difference of two Bethe-logarithm runs is good to 2.5 × 10⁻³ at 14 rungs and 1.2 × 10⁻⁴ at 18, so y (needed to 2 × 10⁻⁴) looks within reach of the cloud sandbox. 18h is the plan. Still missing: y, the mα⁶ recoil row (a question of scope for the owner), and the sharp ln k₀ (task R3a).
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -1120,4 +1122,123 @@ Plan:
 1. **E′_A: no further computation is planned.** Its comparison is now limited by the published uncertainty. Open for the owner: the rule of this run (17a), and whether the one-term cross-check row stays in the table.
 2. **The recoil rows** (section 7, step 6), unless the owner says the gate does not need them (the question of scope in the task entry, open since run 10). Each is a new calculation: for mα⁵ the mass-polarization correction to the wave function, to D and to the Bethe logarithm; for mα⁶ the recoil operators of PYP16. Start with the first-order pieces, which need the perturbed wave function only.
 3. **The Bethe logarithm:** when the tables of R3a exist, apply the rule in the docstring of `bethe_family_spark.py`, push the value, then compare. Until then nothing more can be done for it in the sandbox.
+4. Optional, as before: E_D at Ω_D = 10; the noisy Ω = 18 row of E_Q; the point quantities in long double for E′_A at Ω ≥ 14.
+
+## 18. Run 12 (2026-12-16): the recoil rows that need the wave function only
+
+Preregistered work; all numbers are **estimates**. Not blind: the published values were known to the agent. The code and the rule were pushed (c60d6ee, 07:16:09 UTC) before any production row was started (07:16:20); one amendment was pushed (f1e76a1, 07:24:28) before the rows the rule reads were read; our numbers were pushed (b59cffe, 07:34:39) before `compare_w2.py` was run on them (07:34:41). The order of events is in 18f.
+
+### 18a. What the recoil rows are, and the formula for mα⁵ (`w2_formulas.py`)
+
+- **No answer from the owner** to the question of scope (does the gate need the recoil rows?) existed when the run started. So item 2 of 17h applies: the recoil rows are started.
+- **PPY17's expansion** (arXiv:1704.06902v4, `helsum.tex` lines 224 to 291; SHA-256 as in section 1). Each E⁽ⁱ⁾ is expanded in m/M. The perturbation is the nuclear kinetic energy δ_M H = P⃗²/2 with P⃗ = −(p⃗₁ + p⃗₂) (their eq. (10)). It holds both the reduced-mass part (p₁² + p₂²)/2 and the mass polarization p⃗₁·p⃗₂; nothing is rescaled.
+  - Nonrelativistic: E^(2,1) = ⟨δ_M H⟩, E^(2,2) and E^(2,3) are the second- and third-order energies. They are the Taylor coefficients of the energy E(x) of H + x δ_M H.
+  - mα⁵: the paper prints H⁽⁵⁾ and its "recoil addition" δ_M H⁽⁵⁾ = Σ_a {(62/3 + ln α⁻² − 8 ln k₀ − (4/Z) δ_M ln k₀)(Z²/3) δ³(r_a) − (7Z²/6π) P(1/r_a³)}, where δ_M ln k₀ is the change of ln k₀ that δ_M H induces. It does not print E^(5,1) itself.
+- **My reading:** E^(5,1) = 2⟨H⁽⁵⁾ (E − H)⁻¹′ δ_M H⟩ + ⟨δ_M H⁽⁵⁾⟩, by the pattern of the printed E^(4,1), with ln k₀ inside H⁽⁵⁾ held fixed. For a triplet state this needs five numbers: D = ⟨δ³(r₁) + δ³(r₂)⟩; the first-order changes D′ and ⟨1/r₁₂³⟩′ under H + x δ_M H; ⟨P(1/r₁³) + P(1/r₂³)⟩, the Araki–Sucher form at each nucleus; and δ_M ln k₀.
+- **Check of the reading on hydrogen** (`w2_formulas.recoil_check_hydrogen_1s`, exact, SymPy). For hydrogen-like 1s every input is known in closed form (derived in code from the scaled wave function: D′ = −3D, δ_M ln k₀ = −1, ⟨P(1/r³)⟩ = −4Z³ ln 2Z). The formula then equals, identically in Z, α and ln k₀(1s), the sum of two textbook results: the m/M derivative of the leading shift with its reduced-mass factors, and the Salpeter recoil correction of order (Zα)⁵(m/M)m (Eides, Grotch and Shelyuto, arXiv:hep-ph/0002158, `REVIEW.TEX`, eq. labels `diracslope`, lines 1372 to 1378, and `totrecza5lamb`, lines 4959 to 4968; e-print SHA-256 e6d45fd1…9a0b2a91, downloaded 2026-12-16 without a version number, file dated 2000-05-25). The difference simplifies to zero. A wrong constant (62/3 → 61/3) is caught by the test. This checks the transcription of δ_M H⁽⁵⁾ and that δ_M ln k₀ includes the scaling part −1.
+- **The scaling part is exact for helium too.** H + x δ_M H = (1 + x)T + x p⃗₁·p⃗₂ + V. Dividing every length by 1 + x turns it into (1 + x)⁻¹ times [T + V + (x/(1 + x)) p⃗₁·p⃗₂]. So δ_M ln k₀ = −1 + y, where y is the change of ln k₀ per unit of p⃗₁·p⃗₂. K19 writes the same split: β_M = β_∞ + ln(μ/m_e) + a₁(m_e/M) + … (its eq. label `eq:mass`), so y is K19's a₁.
+- **Constants:** M/m = 7294.299 541 42 (PYP21 Table 6 caption, as listed in `helium/targets/SOURCES.md` section (b)); R∞c and α as before.
+
+### 18b. The method: the state of H + x P²/2 in the fixed basis (`recoil_e5.py`)
+
+- The matrix of P² = (p⃗₁ + p⃗₂)² in the 2³S basis is exact (the kernel of run 3, `response.p2_terms`; the script checks that its overlap matrix equals the solver's, as rationals). The 2³S state of H + x P²/2 is solved at x = 0, ±h, ±2h with h = 10⁻⁴ (512 bits, the project's solver).
+- From E(x): E^(2,2) = E″/2 and E^(2,3) = E‴/6 by five-point formulas. E^(2,1) is ⟨P²⟩/2 of the x = 0 vector (the amendment of 18d; the five-point E′ agrees with it to 10⁻¹⁵, which is the Hellmann–Feynman check).
+- From Q₁(x) (exact reduction, `states.py`) and Q₉(x) = ⟨1/r₁₂³⟩ (quadrature, orders 14 and 10): D′ = Q₁′/2π and ⟨1/r₁₂³⟩′.
+- **A check of what a derivative in a fixed basis is worth, without any reference value.** With H + tT every length scales by 1/(1 + t) exactly, so E(t)/E(0) = (1 + t)⁻¹ and Q₁(t)/Q₁(0) = Q₉(t)/Q₉(0) = (1 + t)⁻³. The basis has fixed exponents, so it follows this only approximately. The deviation at t = ±10⁻³ is odd in t (a first-order defect), and |dev(+t) − dev(−t)|/2t is the relative error of a t-derivative taken in this basis. It enters u.
+
+### 18c. A new operator: the Araki–Sucher form at a nucleus, ⟨P(1/r₁³)⟩
+
+- Definition (PPY17 lines 298 to 306 with r → r₁): lim [∫_{r₁>ε} ρ/r₁³ + 4π⟨δ³(r₁)⟩(γ + ln ε)]. With the shell density h(r) of r₁ (∫h dr = 1; h/r² → Q₁ at r = 0) it is ∫₀^∞ [h(r)/r³ − Q₁θ(1 − r)/r] dr + Q₁γ, the pattern of Q₆₀ in `quadrature.expectation_values`. Q₁ is the exact value.
+- h comes from the existing `triangle_rule` with the roles of the triangle's sides exchanged: outer variable r₁, middle r₂, inner r₁₂. The measure 8π² r₁r₂r₁₂ and the region are symmetric in the three sides, so no new rule is needed.
+- **Tested against a closed form** (`tests/test_w2_recoil.py`): for an antisymmetrized state without r₁₂ the density of r₁ is a finite sum of rⁿe^(−Lr), whose regularized integral is (n − 1)!/Lⁿ, or −ln L for n = 0. On a made-up state of three primitives (value −41.018 009 946) the rule is off by −2.1 × 10⁻⁴, −7.9 × 10⁻⁷ and −1.4 × 10⁻⁹ (relative) at orders 4, 6 and 8.
+- For hydrogen-like 1s the same definition gives −4Z³ ln 2Z (SymPy; a test compares the by-parts form with the cutoff definition).
+
+### 18d. The rule, and one amendment (docstring of `recoil_e5.py`)
+
+- **Fixed in c60d6ee, before any production row:** rows at Ω = 8, 10, 12; h = 10⁻⁴; quadrature orders 14 and 10; the scaling check at t = ±10⁻³. Value of each quantity: the row of Ω = 12. u: twice the change from Ω = 10; plus, for a derivative, the whole difference between the five-point and the three-point formula; plus, for Q₁′ and Q₉′, the scaling check's error of a derivative; plus, for the quadrature quantities, the change between the two orders. No value if the Hellmann–Feynman check is above 10⁻⁹, if a quadrature norm or ⟨1/r₁⟩ is off by more than 10⁻⁸, or if a row is missing. To be compared in this run: the three nonrelativistic rows only.
+- **Amendment, f1e76a1, pushed before the rows of Ω = 10 and 12 were read** (I had read the row of Ω = 8, which the rule uses for nothing). E^(2,1) is the expectation value ⟨δ_M H⟩ itself, and the exact matrix gives it. So its value is ⟨P²⟩/2 and not the five-point derivative of E(x) (the two differ by 10⁻¹⁵), and its u is twice the basis step plus the Hellmann–Feynman difference. As pushed, its u held the difference between the five-point and three-point formulas. That is the three-point formula's own known error, h²E‴/6 = 2.4 × 10⁻⁸, or 0.02 MHz in the row: forty times the reference's last digit, for a quantity that needs no differences.
+- **The amendment makes u smaller, so the owner should judge it.** It does not change a verdict: without it the first row would be 164 775.354 14 with u = 0.021 MHz, and "agree" as well. Nothing else in the rule was changed.
+- The docstring of c60d6ee said I had seen one test row (Ω = 4). I had also run Ω = 3 (and, for the tests, Ω = 2). The amendment's text says so.
+
+### 18e. The rows and the values (`recoil_rows/o*.json`, `recoil_e5_23S.json`, `.txt`)
+
+| Ω | N | E^(2,1) = ⟨P²⟩/2 | E^(2,2) | E^(2,3) | Q₁′ | ⟨1/r₁₂³⟩′ | ⟨P(1/r₁³)⟩ |
+|---|---|---|---|---|---|---|---|
+| 8 | 235 | 2.182 671 509 072 735 | −2.247 610 136 518 | 2.374 819 876 3 | −49.748 950 325 | −0.121 354 753 466 | −23.022 547 498 |
+| 10 | 411 | 2.182 671 508 942 537 | −2.247 610 141 524 | 2.374 819 788 3 | −49.748 903 555 | −0.121 354 755 731 | −23.022 534 881 |
+| 12 | 658 | 2.182 671 508 942 809 | −2.247 610 141 528 | 2.374 819 788 3 | −49.748 907 101 | −0.121 354 755 833 | −23.022 535 140 |
+
+- **Every check holds in every row.** Hellmann–Feynman: −1.2 × 10⁻¹⁵ (the five-point formula's own error). Quadrature norm and ⟨1/r₁⟩ against the exact matrices, by the plain rule and by the rule with exchanged sides: below 2 × 10⁻¹⁴. Between quadrature orders 10 and 14, Q₉ moves by 1.3 × 10⁻¹³ and ⟨P(1/r₁³)⟩ by 1.9 × 10⁻⁹.
+- **The scaling check** (relative error of a derivative taken in the basis) at Ω = 8, 10, 12: for E 6.9 × 10⁻¹¹, 2.0 × 10⁻¹⁴, 1.3 × 10⁻¹⁵; for Q₁ 7.0 × 10⁻⁷, 1.4 × 10⁻⁷, 6.7 × 10⁻⁹; for Q₉ 1.8 × 10⁻⁷, 5.6 × 10⁻⁹, 6.5 × 10⁻¹¹. So the fixed basis follows a perturbed state far better than the rows need.
+- **Values by the rule (the row of Ω = 12):**
+  - E^(2,1) = 2.182 671 508 942 809 (u 5.5 × 10⁻¹³); E^(2,2) = −2.247 610 141 528 (u 8.2 × 10⁻¹²); E^(2,3) = 2.374 819 788 3 (u 1.3 × 10⁻¹⁰).
+  - Q₁′ = −49.748 907 1 (u 8.9 × 10⁻⁶). The scaling part is −3Q₁; mass polarization adds +0.027 306 8.
+  - ⟨1/r₁₂³⟩′ = −0.121 354 755 83 (u 4.3 × 10⁻⁹). Mass polarization adds −0.004 770 3 to −3⟨1/r₁₂³⟩.
+  - ⟨P(1/r₁³)⟩ = −23.022 535 14 (u 5.2 × 10⁻⁷), for one electron; the formula takes twice that. He⁺(1s): −64 ln 2 = −44.361 for its one electron.
+- **For He⁺(1s)** the m/M series of −Z²/[2(1 + x)] is exact: 2, −2, 2 for Z = 2.
+- The u of the MHz rows holds basis convergence only. The constants of PYP21 are used as exact numbers, as in every other MHz row (M/m alone, 3 × 10⁻¹¹ relative, would be 5 × 10⁻⁶ MHz in the first row).
+- Cost: 371, 631 and 969 s for the three rows, one core each.
+
+### 18f. The comparison (`compare_w2_output.txt`; run after b59cffe was pushed), and the order of events (UTC)
+
+| Row (helium minus He⁺, MHz) | Ours | u | PYP21 Table 6 | Difference | U | Verdict |
+|---|---|---|---|---|---|---|
+| E⁽²⁾, (m/M)¹ | 164 775.354 138 | 4.9 × 10⁻⁷ | 164 775.354 | +1.4 × 10⁻⁴ | 5.0 × 10⁻⁴ | **agree** |
+| E⁽²⁾, (m/M)² | −30.620 076 6 | 1.0 × 10⁻⁹ | −30.620 | −7.7 × 10⁻⁵ | 5.0 × 10⁻⁴ | **agree** |
+| E⁽²⁾, (m/M)³ | 0.006 354 4 | 2.1 × 10⁻¹² | 0.006 | +3.5 × 10⁻⁴ | 5.0 × 10⁻⁴ | **agree** |
+| E⁽⁵⁾, (m/M)¹ | not computed (18g) | | −0.800 | | | |
+| E⁽⁶⁾, (m/M)¹ | not started | | −0.030 | | | |
+
+- U is the reference's half last digit in all three rows; each of ours rounds to the printed digits. These rows are not named in the task's "Done when". They are by-products of the perturbed state, and they test what the mα⁵ recoil row rests on: the matrix of P², the perturbed state, the mass ratio and the He⁺ subtraction.
+- **The table now has eighteen rows with a value: seventeen agree, one (the oldest E′_A cross-check) is in between. Two rows have no value.** This is not a gate decision.
+
+Order of events:
+
+1. 07:01 to 07:10: journal, task entry, claims, section 17, the code to reuse. No owner commit since run 11. PPY17's source downloaded again (same SHA-256); the review of Eides et al. downloaded.
+2. 07:10: the formula and its hydrogen check: zero.
+3. 07:12 to 07:16: test rows at Ω = 4 (orders 14 and 10) and Ω = 3 (orders 6 and 4), not stored.
+4. 07:16:09, commit c60d6ee: code and rule. 07:16:20: three jobs started, one core each.
+5. 07:17 to 07:21: tests written. 07:20: K19's source downloaded and its Table 2 read, for the formula check of 18g.
+6. 07:22:30: the row of Ω = 8 done; read at 07:22:44. While thinking about u, I worked out by hand that its (m/M)² row is about −30.62 MHz, so I had seen that row agree at Ω = 8 before the amendment. The amendment concerns the (m/M)¹ row, whose value in MHz I had not worked out beyond six digits (a plausibility check at 07:05 with run 3's stored ⟨P²⟩).
+7. 07:24:28, commit f1e76a1: the amendment and the tests.
+8. 07:26:50: Ω = 10 done; read at 07:28:58. 07:32:28: Ω = 12 done.
+9. 07:33:49: the rule applied. I saw our values then; knowing the printed digits, I could see that they would agree.
+10. 07:34:39, commit b59cffe: rows, values, tests. 07:34:41: `compare_w2.py`. 07:34:47: the formula check. 07:35:22, commit 9276ff3.
+11. 07:36:40 to 07:47: the scaling test of 18h on the default two-ladder form (six runs). 07:52: I saw that this is not the production family's ladder. 07:53:23 to 08:05: the same test on the common ladder (six runs).
+
+### 18g. The mα⁵ recoil row: c₀ + c₁y, and a formula check that is not a comparison
+
+- **What exists:** E^(5,1), helium minus He⁺(1s), = c₀ + c₁y with y = δ_M ln k₀ + 1, the mass-polarization part of the Bethe logarithm's mass dependence.
+  - c₀ = −2.247 832 3 (u 4.0 × 10⁻⁴) mα⁵(m/M) = **−0.787 918 6 MHz (u 1.4 × 10⁻⁴)**.
+  - c₁ = −(4Z/3)D = −7.041 893 8 = **−2.468 350 9 MHz per unit of y**.
+  - Parts of c₀, in mα⁵(m/M): the change of D, −129.002 514; the change of ⟨1/r₁₂³⟩, +0.045 066; the Araki–Sucher form at the nuclei, +68.397 472; helium in all, −69.028 380; He⁺, −66.780 547.
+  - Nearly all of u(c₀) is u of our own ln k₀ (5.4 × 10⁻⁵, times 7.05). With a ln k₀ at the level R3a aims for it would be about 3 × 10⁻⁵, or 10⁻⁵ MHz.
+- **What is missing: y.** This project has not computed it. It needs the Bethe logarithm of the atom with p⃗₁·p⃗₂ switched on (18h). So the mα⁵ recoil row has no value, and `compare_w2.py` lists it as "not computed yet".
+- **Formula check, NOT the gate comparison** (`recoil_e5_formula_check.py` → `recoil_e5_formula_check_output.txt`; the counterpart of section 4). With K19's published a₁ = 0.004 785 558 for 2³S (arXiv:1905.08248v2, `Bethe_log.tex`, Table 2, label `tab:mass`, line 351, column a₁, printed 0.4785558[−02]; my transcription, not checked blind) in place of y: c₁y = −0.011 812 MHz and c₀ + c₁y = **−0.799 731 MHz (u 1.4 × 10⁻⁴)**. PYP21 prints −0.800: difference +2.7 × 10⁻⁴, U = 6.4 × 10⁻⁴.
+  - This tests the formula, my reading of PPY17, c₀ and c₁. It does not test a Bethe logarithm of ours.
+  - Without y the row would be −0.787 919, off by nineteen times U. So the check is sensitive to y at about 5 % of it, and y must be computed.
+
+### 18h. A first test for y, costs, and the plan for the next run (replaces 17h)
+
+- **What y needs:** the Bethe logarithm of the atom with H + κ p⃗₁·p⃗₂, at +κ and −κ in one basis; y is the difference divided by 2κ. So y will be a difference of two Bethe-logarithm runs, and the question is what such a difference is worth.
+- **A test with a known answer** (`run_bethe_log.py --kinetic-scale`, `bethe_scaling_test.py` → `bethe_scaling_test.json`; convergence data, no value of anything). With H = (1 + t)T + V every energy is divided by 1 + t, so ln k₀(t) = ln k₀(0) − ln(1 + t) exactly, and d ln k₀/dt = −1. The option itself is tested exactly: in a basis whose exponents are all divided by s, the run with kinetic energy times s returns E/s, D/s³ and ln k₀ − ln s to 10⁻¹² (`tests/test_w2_recoil.py`).
+- Four small families (product rungs with a ≤ 4, b ≤ 3, c = 0; Ω_bulk = 4; Ω_S = 8; 320 bits; t = ±10⁻³; the plain ratio N/D, no tail correction). The first two use the driver's default form with two ladders. That was an oversight: the production family (9h) uses the common ladder from 1/2. I saw it at 07:52, when the first two rows looked wrong, and ran the other two (07:53:23 to 08:05):
+
+| ladder | rungs | N_P | ln k₀(0), plain | d ln k₀/dt | its error | error of D′/D | error of E′/E |
+|---|---|---|---|---|---|---|---|
+| default (two ladders) | 14 | 630 | 4.363 141 55 | −0.999621 | 3.8 × 10⁻⁴ | 9.4 × 10⁻⁶ | 6.9 × 10⁻¹¹ |
+| default (two ladders) | 18 | 790 | 4.364 103 59 | −0.997352 | 2.6 × 10⁻³ | 9.5 × 10⁻⁵ | 6.9 × 10⁻¹¹ |
+| common, from 1/2 | 14 | 630 | 4.361 093 10 | −0.997474 | 2.5 × 10⁻³ | 1.2 × 10⁻⁴ | 6.9 × 10⁻¹¹ |
+| common, from 1/2 | 18 | 790 | 4.363 795 58 | −0.999879 | 1.2 × 10⁻⁴ | 2.5 × 10⁻⁵ | 6.9 × 10⁻¹¹ |
+
+- **On the common ladder the test behaves as it should.** The error of the derivative falls from 2.5 × 10⁻³ at 14 rungs to 1.2 × 10⁻⁴ at 18, a factor 21 for a ladder that reaches 16 times higher; the sum rule's own deficit, D/(ZQ₁) − 1, falls from −1.61 × 10⁻⁴ to −1.24 × 10⁻⁵. The deviations at +t and −t are equal and opposite to 2 %, so the effect is smooth in t and is not rounding. The two unscaled runs return run 2's stored values of the same families to every stored digit (4.361 093 106 286 and 4.363 795 583 129), so the new option leaves the default path unchanged.
+- **On the default two-ladder form it does not:** the error grows from 3.8 × 10⁻⁴ to 2.6 × 10⁻³ with the longer ladder, and at 18 rungs the sum over pseudostates overshoots the sum rule (D/(ZQ₁) − 1 = +1.7 × 10⁻⁶; it is −4.5 × 10⁻⁵ at 14). **Not explained.** Run 2 introduced the common ladder so that every rung holds exactly the hydrogen-like ladder basis (8c); this project's helium ln k₀ comes from common-ladder rows, and the production family uses the common ladder. So the default form matters only as a warning: it must not be used for y.
+- **What this says about y, and what it does not.** y is about 0.005 and is needed to 2 × 10⁻⁴ (5 × 10⁻⁴ MHz in the row). For the scaling perturbation the plain difference on the common ladder reaches 1.2 × 10⁻⁴ at 18 rungs; one more step of four rungs should bring about 10⁻⁵ (not run). Scaling is the hardest case for a fixed ladder: every energy moves, the top ones too, and D changes by −3 per unit of t. Under p⃗₁·p⃗₂ D changes by +0.0273/16.592 = 1.6 × 10⁻³ per unit of κ (18e), two thousand times less. If the defect follows the change of D, it is far below 10⁻⁵ for y. **That is an expectation, not a result.** The rule for y must not rest on it: it takes y at 14, 18 and 22 rungs on the common ladder and reads the rung steps, with the scaling test at the same settings beside them.
+- Costs (seconds, one core each): rows of 18e: 371, 631, 969; the scaling runs on the common ladder: about 440 each at 14 rungs and 690 at 18, with seven processes on four cores (about 215 and 370 with four). The fast tests took 427 s on one core while three jobs ran.
+
+Plan:
+
+1. **y, then the mα⁵ recoil row.** (a) The exact matrix of p⃗₁·p⃗₂ on the P basis: the kernel of ∇₁(z₁φ)·∇₂(z_kφ′) by the SymPy route of `pstate.py` (`_gradients`, `_dot`, `_angular_average`), checked by symmetry and by quadrature. On the S basis it is P²/2 − T, and both matrices are exact already. (b) A coefficient κ of p⃗₁·p⃗₂ in `run_bethe_log.py`, in the S state and in the P space alike (as `--kinetic-scale` is now). (c) A rule written before any run: the common ladder from 1/2, κ, the rungs (14, 18 and 22), the value, and a u that holds the rung step and a term from the scaling test at the same settings; the tail-corrected estimate of section 8 beside the plain ratio if it can be carried over (its hydrogen-like reference has no p⃗₁·p⃗₂). (d) Then E^(5,1) = c₀ + c₁y into `e5_recoil_23S.json` (the file `compare_w2.py` already looks for), pushed, then compared.
+2. **The mα⁶ recoil row** (PYP16 = arXiv:1610.04060v1), unless the owner says the gate does not need it. First read the paper and list its operators. The perturbed states of this run give every part that is a derivative of an infinite-mass term.
+3. **The Bethe logarithm:** when the tables of R3a exist, apply the rule in the docstring of `bethe_family_spark.py`, push the value, then compare. A sharper ln k₀ also shrinks u(c₀) from 1.4 × 10⁻⁴ to about 10⁻⁵ MHz.
 4. Optional, as before: E_D at Ω_D = 10; the noisy Ω = 18 row of E_Q; the point quantities in long double for E′_A at Ω ≥ 14.

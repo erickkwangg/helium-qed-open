@@ -58,7 +58,9 @@ from integrals import IntegralTable  # noqa: E402
 GRID_DECADES = (-6, 9)          # J_b(k) is tabulated for k = 10^(j/4), j/4 in this range
 PANELS_PER_DECADE = 2           # Gauss-Legendre panels in ln k
 NODES = 12
-K_LOW = mpmath.mpf(10) ** -24   # int_0^K_LOW g dk < 1e-22 is dropped (|g| is bounded by D + P2)
+with mpmath.workdps(60):         # not at the precision of whoever imports this module first (run 12:
+    K_LOW = mpmath.mpf(10) ** -24   # at 15 digits the cut integrals moved by 1e-17, and a test failed)
+# int_0^K_LOW g dk < 1e-22 is dropped (|g| is bounded by D + P2)
 
 
 # ------------------------------------------------------------------------------------------------

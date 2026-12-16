@@ -17,7 +17,8 @@
     "product_from": 0,
     "amax": 4,
     "bmax": 3,
-    "cmax": 0
+    "cmax": 0,
+    "common_ladder": null
    },
    "lnk0": {
     "0": "4.3631415594589460512",
@@ -62,7 +63,8 @@
     "product_from": 0,
     "amax": 4,
     "bmax": 3,
-    "cmax": 0
+    "cmax": 0,
+    "common_ladder": null
    },
    "lnk0": {
     "0": "4.3641035983696778197",
@@ -90,6 +92,98 @@
    },
    "D_derivative_error": "9.454e-5",
    "lnk0_derivative": "-0.997351763302"
+  },
+  {
+   "name": "c14",
+   "t": "0.001",
+   "n_p": 630,
+   "n_s": 235,
+   "options": {
+    "steps": 14,
+    "ratio": 2,
+    "omega_sec": 3,
+    "omega_bulk": 4,
+    "omega_s": 8,
+    "prec": 320,
+    "solver": "lanczos",
+    "product_from": 0,
+    "amax": 4,
+    "bmax": 3,
+    "cmax": 0,
+    "common_ladder": "1/2"
+   },
+   "lnk0": {
+    "0": "4.3610931062863663324",
+    "p": "4.3600961287633793134",
+    "m": "4.3620910770944769165"
+   },
+   "seconds": {
+    "0": 435,
+    "p": 445,
+    "m": 445
+   },
+   "lnk0_deviation": {
+    "p": "2.52281e-6",
+    "m": "-2.52953e-6"
+   },
+   "lnk0_derivative_error": "0.002526",
+   "E0_deviation": {
+    "p": "-7.15477e-14",
+    "m": "6.69144e-14"
+   },
+   "E0_derivative_error": "6.923e-11",
+   "D_deviation": {
+    "p": "1.23159e-7",
+    "m": "-1.24253e-7"
+   },
+   "D_derivative_error": "0.0001237",
+   "lnk0_derivative": "-0.997474165549"
+  },
+  {
+   "name": "c18",
+   "t": "0.001",
+   "n_p": 790,
+   "n_s": 235,
+   "options": {
+    "steps": 18,
+    "ratio": 2,
+    "omega_sec": 3,
+    "omega_bulk": 4,
+    "omega_s": 8,
+    "prec": 320,
+    "solver": "lanczos",
+    "product_from": 0,
+    "amax": 4,
+    "bmax": 3,
+    "cmax": 0,
+    "common_ladder": "1/2"
+   },
+   "lnk0": {
+    "0": "4.3637955831293244995",
+    "p": "4.3627962031183004504",
+    "m": "4.3647959609353291653"
+   },
+   "seconds": {
+    "0": 686,
+    "p": 696,
+    "m": 695
+   },
+   "lnk0_deviation": {
+    "p": "1.20322e-7",
+    "m": "-1.22528e-7"
+   },
+   "lnk0_derivative_error": "0.0001214",
+   "E0_deviation": {
+    "p": "-7.15477e-14",
+    "m": "6.69144e-14"
+   },
+   "E0_derivative_error": "6.923e-11",
+   "D_deviation": {
+    "p": "-2.57442e-8",
+    "m": "2.49483e-8"
+   },
+   "D_derivative_error": "2.535e-5",
+   "lnk0_derivative": "-0.999878908514"
   }
  ]
 }

@@ -1705,3 +1705,46 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 17h. The recoil rows, unless the owner says the gate does not need them. The ln k₀ value by its rule, once R3a has run on the Spark. No further computation is planned for E′_A.
 - Status: in progress
+
+## 2026-12-16 08:09 UTC — R3 W2 lower orders, the competence gate (run 12)
+- Did:
+  - CI first: the latest full run on main (commit 56ba939) passed. Nothing to fix.
+  - The owner had still not said whether the gate needs the recoil rows. So I followed run 11's plan for that case and started them. "Recoil" means the small corrections that come from the nucleus not being infinitely heavy.
+  - Wrote the published formula for the mα⁵ recoil term as code. Checked it on hydrogen, where textbooks give the answer.
+  - Computed how the helium wave function responds to the motion of the nucleus, with three basis sizes (the largest has 658 functions).
+  - Computed one new quantity the formula needs: an average of 1/r³ around the nucleus, in its standard regularized form. Tested the new code on a made-up case whose answer is known exactly.
+  - Pushed the code and the rule before the computation. Pushed our numbers before running the comparison.
+  - Ran a first test for the one number that is still missing (see below). It needed one new option in the Bethe-logarithm program, which has its own exact test.
+  - Recorded claim P-092 (`derived`).
+  - Tests: the fast set (503 passed, 6 skipped; the 223 slow tests are left to CI). The new file `tests/test_w2_recoil.py` (eleven tests) takes 22 seconds, so the times file puts it in the slow set; I ran it and the changed `tests/test_w2_r3.py` in full after the last code change, in both orders: 43 passed. The fast run started before three late changes (one more test, one more stored field, the one-line repair below); only those two files use what changed. I added no other slow test (the full suite runs in CI).
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **Three new rows agree with the published table.** They are the corrections to the plain energy from the motion of the nucleus, at first, second and third order in the mass ratio. Ours: 164 775.354 14, −30.620 08 and 0.006 35 MHz. Published: 164 775.354, −30.620 and 0.006.
+  - These three are by-products. The task does not ask for them. They test the machinery that the mα⁵ recoil row rests on.
+  - **The mα⁵ recoil row is complete except for one number.** Our part is −0.787 9 MHz (u 0.000 14). The missing number, call it y, says how the Bethe logarithm changes when the two electrons' momenta are coupled through the nucleus. Each unit of y adds −2.468 MHz.
+  - **So that row has no value yet, and nothing was compared for it.**
+  - **A check that is not a comparison:** with the published y (0.004 785 6) the row would be −0.799 73 MHz. Published: −0.800. This says our formula and our part of the row are right. It says nothing about a Bethe logarithm of ours. Without y the row would be off by 0.012 MHz, so y cannot be left out.
+  - **The table now has eighteen rows with a value. Seventeen agree; one is in between** (our own oldest E′_A number, kept as a cross-check). Two rows have no value: the mα⁵ and mα⁶ recoil rows.
+  - **This is not a gate decision; humans judge the gate.**
+  - The formula check on hydrogen came out exact: the published helium formula, applied to hydrogen, equals the two textbook results it should contain.
+  - A check I can recommend for later work: stretch the whole atom by a known factor and see whether a quantity follows. The answer is known exactly, and no published number is needed. Our largest basis follows it to 0.000 000 007.
+  - **First test for y.** y will come from two Bethe-logarithm runs, one with the coupling a little stronger and one a little weaker. Before building that, I tested the idea where the answer is known: stretch the atom slightly and see whether our Bethe logarithm follows. On the kind of basis our production runs use, a small basis follows to 0.002 5 and a longer one to 0.000 12. y is needed to about 0.000 2. So it improves as it should, and y looks within reach of the cloud sandbox. That is a test of the method on a related case. It is not yet y.
+  - I first ran this test on an older form of the basis by mistake. There the longer basis did worse than the shorter one. I cannot explain that. No number of ours uses that form.
+  - For the owner:
+    - **I amended my rule once, and the amendment made an uncertainty smaller.** As pushed, the rule counted a known error of a crude difference formula as uncertainty of the first row (0.02 MHz). The quantity can be read off exactly without any differences, so I changed the rule to do that. I did this before reading the two rows the rule uses, but after reading the smallest row, which it does not use. The verdict is "agree" either way. Please judge (`helium/w2/NOTES.md` 18d, 18f).
+    - The rule was written knowing the published values. So this is not a blind test.
+    - The three new rows are not named in the task. Please say if they should not be in the table.
+    - The published y is my own transcription from the paper. It is used only in the check above. If a later run compares our y with it, it needs a second, blind transcription.
+    - **Scope, open since run 10.** The mα⁶ recoil row (−0.030 MHz) is not started. It is a large calculation of its own. The mα⁵ recoil row needs about one more run. If the gate does not need the recoil rows, R3 can close on the infinite-mass rows and the blind check R3c can start.
+    - One job ran 16 minutes on one core, inside the 30-minute guide.
+    - The test for y ran twelve jobs of 4 to 12 minutes each. It gives no value; it says which basis to trust for y.
+    - Still open from earlier runs: the rules of runs 6 to 11; whether our oldest E′_A number stays in the table; whether the rule for ln k₀ needs approval before it is used; the noisy row of E_Q; u(ref) as half the last printed digit.
+  - My own mistakes:
+    - The uncertainty rule for the first row was badly designed, as described above. I saw it only after the rule was pushed.
+    - The rule's text said I had seen one test row before writing it. I had seen two. The amendment's text corrects this.
+    - While thinking about uncertainties I worked out by hand what the smallest row gives for the second new row, and saw that it matches the published value. That was before the amendment. The amendment concerns a different row, but I should not have done it.
+    - My first cost estimate was four times too high, and for a few minutes the rule's text named a coarser integration grid because of it. I restored the standard grid before the push.
+    - The first test for y ran on an older form of the basis, not the one the production family uses. I saw that only when its result looked wrong, and ran the test again on the right form.
+    - My new test file exposed a weakness in an older one: a test of run 3 failed when the new file ran before it in the same process. The cause was a constant in `helium/w2/response.py` that was rounded at whatever precision the first importer happened to have. I fixed it with one line; both orders pass now. The full fast run had not shown it, because there the older file comes first.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 18h. Compute y: one new exact matrix, then the Bethe logarithm with the coupling switched on and off, under a rule written first. Then the mα⁵ recoil row, pushed before it is compared. Then the mα⁶ recoil row, unless the owner says the gate does not need it. The ln k₀ value by its rule, once R3a has run on the Spark.
+- Status: in progress

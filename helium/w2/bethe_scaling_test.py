@@ -14,6 +14,10 @@ exactly (D is the sum rule 2 pi Z <delta^3(r1) + delta^3(r2)>, which the P basis
 with fixed exponents follows this only approximately. dev(t) = ln k0(t) - ln k0(0) + ln(1 + t), and
 |dev(+t) - dev(-t)|/(2t) is the error of d ln k0/dt taken in this basis (exact value: -1).
 
+Stored rows (run 12): b3 and b3n18 are 14 and 18 rungs of the driver's default two-ladder form
+(common_ladder null), run first by oversight; c14 and c18 are the same on the common ladder from 1/2,
+the form of the production family (bethe_family_spark.py). NOTES.md 18h reads them.
+
 Why: the m alpha^5 recoil row needs y, the change of ln k0 per unit of p1.p2 (recoil_e5.py). It
 will be a difference of two such runs. This test says what such a difference is worth, for the one
 perturbation whose answer is known. It does not say that the same holds for p1.p2.
@@ -37,7 +41,7 @@ def collect(directory, name):
         raise ValueError("the two scaled runs are not at +t and -t")
     out = {"name": name, "t": mpmath.nstr(t, 6), "n_p": runs["0"]["n_p"], "n_s": runs["0"]["n_s"],
            "options": {k: runs["0"][k] for k in ("steps", "ratio", "omega_sec", "omega_bulk", "omega_s", "prec", "solver",
-                                                 "product_from", "amax", "bmax", "cmax") if k in runs["0"]},
+                                                 "product_from", "amax", "bmax", "cmax", "common_ladder") if k in runs["0"]},
            "lnk0": {tag: runs[tag]["lnk0"] for tag in runs}, "seconds": {tag: runs[tag]["seconds_total"] for tag in runs}}
     dev = {}
     for quantity, power in (("lnk0", None), ("E0", 1), ("D", 3)):
