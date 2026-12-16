@@ -1655,3 +1655,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 16f. With the owner's answer, read run 9's rows. Without it, compute a row with 812 functions under a rule written first; the rule gets a check for degraded rows. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
 - Status: in progress
+
+## 2026-12-16 06:03 UTC — R3 W2 lower orders, the competence gate (run 10, addendum)
+- Did:
+  - One more diagnostic with the machine time that was left: run 9's row of the smaller basis (658 functions), computed again on a coarser integration grid. No rule reads it.
+  - Corrected three sentences of this run's notes that said more than my tests show. The notes say what each one replaced (`helium/w2/NOTES.md` 16g).
+  - Tests: `tests/test_w2_ea_third.py` in full again, with one new test (11 passed).
+- Found (estimates; preregistered work; not blind):
+  - **The integration grid is fine enough for the smaller basis.** The part of E′_A that comes from the equation-solving step moves by 0.000 000 017 between the coarser grid and the grid used. One grid step earlier it moved by 0.000 009. So on the grid used, what is left is far below 0.000 000 001.
+  - This bears on the owner's pending decision. If run 9's rows are read, their u (0.000 002 7) takes its grid error from a small basis. This diagnostic says that is the right size for the larger basis too.
+  - One sentence of the entry above is too strong. I wrote that runs 8 and 9 were "right for the equation-solving step". That was tested up to 658 functions only.
+  - **Nothing changes in the outcome.** No value, no new comparison.
+- Next: unchanged. `helium/w2/NOTES.md` section 16f.
+- Status: in progress

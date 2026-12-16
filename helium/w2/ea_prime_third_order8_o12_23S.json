@@ -1,0 +1,49 @@
+{
+ "label": "helium 2^3S: E'_A = <H'_A G' H'_A> in the S basis itself (estimates; convergence data, NOT a result; no comparison made)",
+ "rows": [
+  {
+   "omega": 12,
+   "N": 658,
+   "E": "-2.175229378236790649824",
+   "quadrature_n": 8,
+   "rule": "log",
+   "arithmetic": "longdouble",
+   "chunk": 250,
+   "mu": -0.25,
+   "third": true,
+   "psi_only": false,
+   "Q_f": "16.911881937042",
+   "Q_g": "16.701861266015",
+   "Q_g_check": "16.701873295427",
+   "X_f3": "0.063771994956",
+   "X_g3": "0.098840137574",
+   "expectation_part": "-17.150606460407",
+   "H_A_prime": "-2.164477956040",
+   "Q_mean": "1.748147363850",
+   "norm_ratio": 0.9999999964437877,
+   "psi_g": 1.0736816529763138e-08,
+   "psi_g_direct": 1.0736818647673629e-08,
+   "checks_third": {
+    "U3_mean": 1.1546641484666917,
+    "U3_mean_minus_virial": -5.5935618359370665e-09,
+    "U3_mean_minus_h5": 4.6629367034256575e-14,
+    "Q_g3": 0.047094552633444024,
+    "U3_g": 0.04709455040794475,
+    "U3_g3": 0.004651034532825052,
+    "psi_g3": -1.2550603678312727e-10,
+    "H_A_prime_pointwise": -2.1644779565527594,
+    "H_A_prime_by_parts": -2.164477956039897,
+    "Q_f_pointwise_minus_by_parts": 8.986644264928151e-10
+   },
+   "EA_prime_plain": "-16.385830268174",
+   "EA_prime_transformed": "-17.189803497268",
+   "smooth_second_order": "-0.039197036860871",
+   "smooth_second_order_two_terms": "-0.067871040767835",
+   "EA_prime_two_terms": "-17.189773648837",
+   "psi_g3_vector": -1.255060429138411e-10,
+   "ortho_check": 8.836196002424534e-24,
+   "seconds": 1272,
+   "blocks": 4
+  }
+ ]
+}

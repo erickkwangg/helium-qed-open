@@ -403,3 +403,23 @@ def test_run10_stored_diagnostics_of_the_row_of_omega_14():
     # the probe for the next run (NOTES.md 16f): the rounding test at Omega = 13 is far inside the guard; it does
     # not enter the rule (the largest Omega in the store is 14), and no row of Omega = 13 exists
     assert D("7e-9") < third.rounding_term(13) < D("8e-9") and 13 not in {r["omega"] for r in third.load()["rows"]}
+
+
+def test_run10_row_of_omega_12_at_order_8():
+    """NOTES.md 16g: the row of Omega = 12 at quadrature order 8 (a diagnostic outside every rule; four blocks).
+    The second-order part moves by 9.2e-6 from order 6 to 8 and by 1.7e-8 from order 8 to 10, so at order 10 its
+    quadrature error is negligible at Omega = 12; the expectation part moves by -1.146e-5 from order 8 to 10, as
+    in the smaller bases."""
+    stored = {(r["omega"], r["quadrature_n"]): r for r in third.load()["rows"]}
+    d = json.loads((W2 / "ea_prime_third_order8_o12_23S.json").read_text())["rows"][0]
+    assert (d["omega"], d["N"], d["quadrature_n"], d["blocks"], d["arithmetic"], d["third"]) == (12, 658, 8, 4, "longdouble", True)
+    assert all((W2 / "ea_prime_third_blocks" / f"o12n8_p{k}.npz").exists() for k in range(4))
+    assert (12, 8) not in stored                                           # it is not a row of the rule's store
+    step_8_10 = D(stored[(12, 10)]["smooth_second_order"]) - D(d["smooth_second_order"])
+    assert D("1.6e-8") < step_8_10 < D("1.7e-8")
+    tests = json.loads((W2 / "ea_prime_noise.json").read_text())["summation_order_longdouble_third"]["rows"]
+    order6 = D([t for t in tests if t["omega"] == 12][0]["second_order_a"])
+    assert D("9.1e-6") < D(d["smooth_second_order"]) - order6 < D("9.3e-6")
+    step_e = D(stored[(12, 10)]["expectation_part"]) - D(d["expectation_part"])
+    assert D("-1.15e-5") < step_e < D("-1.14e-5")
+    assert abs(d["checks_third"]["psi_g3"]) < 2e-10 and abs(d["checks_third"]["Q_g3"] - d["checks_third"]["U3_g"]) < 3e-9
