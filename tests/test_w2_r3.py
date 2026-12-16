@@ -855,8 +855,10 @@ def test_run8_stored_rows_of_the_repair_and_of_the_two_term_sum():
     assert all(r["mu"] == -0.25 and r["arithmetic"] == "longdouble" for r in two["rows"])
     s2 = [D(r2[(o, 8)]["smooth_second_order"]) for o in (4, 6, 8, 10)]
     assert all(a > b for a, b in zip(s2, s2[1:]))                                  # Hylleraas: it falls
-    # its last step is much smaller than the last step of the sum with one term at the same bases
-    assert abs(s2[3] - s2[2]) < abs(steps[1]) / 5
+    # its steps are about half the steps of the sum with one term at the same bases: twice as fast,
+    # not the factor of a hundred that E_B and E_D gained (NOTES.md 14d; 14e names what is left)
+    for mine, theirs in ((s2[2] - s2[1], steps[0]), (s2[3] - s2[2], steps[1])):
+        assert abs(theirs) / 3 < abs(mine) < abs(theirs) / 2
     # in every basis the two-term sum lies below the one-term sum (both lie above the exact value)
     for o in (4, 6, 8, 10):
         assert D(r2[(o, 8)]["EA_prime_transformed"]) < D(rows[(o, 8, "longdouble" if o >= 10 else "double")]["EA_prime_transformed"])
@@ -866,7 +868,9 @@ def test_run8_stored_rows_of_the_repair_and_of_the_two_term_sum():
     value2, u2, parts2 = ee.apply_rule(two)
     assert all(parts2["checks"].values()) and parts2["omega"] == 10 and parts2["rounding"] <= ee.GUARD
     assert two["values"]["EA_prime"] == f"{value2:.9f}" and two["u"]["EA_prime"] == f"{u2:.2e}"
-    assert u2 < u                                                                  # and it is the sharper of the two
+    # it is the less sharp of the two (its u is twice a basis step from Omega = 8, the other's from Omega = 10),
+    # and the two values differ by less than either u
+    assert u < u2 < 3 * u and abs(value2 - value) < u
     # the project's E'_A row is the two-term value (decided before its rows existed)
     assert e6.ea_prime_source() == "ea_prime_ee_23S.json"
     stored = json.loads((W2 / "e6_total_23S.json").read_text())

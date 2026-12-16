@@ -16,6 +16,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 7 (2026-12-16): in progress.** One new term: E_D = −0.003 847 562 (u 2.5 × 10⁻⁷), which agrees with P06's −0.003 848 by the rule (section 13). It is a second-order sum over ³Dᵉ states, computed by a transformed sum like those of E_B and E_C, with new exact matrices for D states. With E_D every infinite-mass term of the mα⁶ table has a value, so a first subtotal and total are formed from the stored rows: total 3.496 030 (u 2.0 × 10⁻³) against P06's 3.496 351(10); it agrees, but weakly: the difference (−3.2 × 10⁻⁴) and nearly all of u are those of the E′_A row, which still needs repair. Thirteen rows are compared, and all thirteen agree. Still missing: a repaired E′_A, a helium ln k₀ with a useful u, and the recoil rows.
 
+**Status after run 8 (2026-12-16): in progress.** E′_A is repaired and sharper, but not settled. With its right-hand side in long double the rounding problem of run 6 is gone (the test that showed 1.2 × 10⁻³ now shows 1.9 × 10⁻¹⁰), and the sum with one term taken out gives −17.189 741 (u 5.5 × 10⁻⁵) at Ω = 12. A second term, for the point where the electrons meet, gives −17.189 767 5 (u 1.1 × 10⁻⁴) at Ω = 10; by a decision pushed before its rows existed this is the project's E′_A row. Against P06's −17.189 809(10) the first is "in between" (by 3 × 10⁻⁶) and the second "agrees". The mα⁶ total is 3.496 392 (u 1.1 × 10⁻⁴) against 3.496 351(10): it agrees, twenty times sharper than in run 7. Fourteen rows are compared: thirteen agree, one is in between. A third slow term, at the nuclei, is found and its cure tested at points (section 14e). Still missing: that third term in E′_A, a helium ln k₀ with a useful u, and the recoil rows.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -719,3 +721,113 @@ Plan:
 2. **Recoil rows** (section 7, step 6) and the totals with them.
 3. **Bethe logarithm** (11g, step 3), unchanged: fix the family with Ω_S = 12 and B = 5, write its rule, then the `needs-spark` task.
 4. E_D at Ω_D = 10 (about ten minutes on a free core). Optional: u is already half the reference's rounding.
+
+## 14. Run 8 (2026-12-16): E′_A repaired, a second term taken out of its sum, and what still slows it
+
+Preregistered work; all numbers are **estimates**. Not blind: the published values were known to the agent. Two rules were written in this run, each pushed before its production rows were started (58f5d49 at 02:58 UTC, efa6687 at 03:09); our numbers were pushed (e1867b5, 03:24) before `compare_w2.py` was run on them (f9c0051). The order of events is in 14g. Run 2's ln k₀ stays the ln k₀ row.
+
+### 14a. The repair: the right-hand side in long double (`ea_prime.vectors_regularized_ld`)
+
+- **What was wrong** (12a): the matrices are exact and the solve has 512 bits, but the right-hand side b − g was summed in double precision, and the nearly dependent directions of the basis amplify its rounding errors.
+- **What is in long double now** (64 mantissa bits on x86-64, ε = 1.1 × 10⁻¹⁹): everything that depends on the basis function. That is the value, the first-derivative factors and the two Laplacians of every primitive at every point (the formulas of H5's `_primitive_derivs`, with powers taken from tables), the exponents (4/5 is not a binary fraction: as a double it is off by 4.4 × 10⁻¹⁷, the same way at every point), and the sums over the points. `to_arb` carries a long double into the 512-bit solve exactly, as the sum of two doubles.
+- **What stays in double precision, and why:** everything that depends on the point only (ψ and its derivatives from H5's evaluator, the weights, the unit vectors, the contraction of the orbit–orbit kernel with ∇₂ψ). An error in such a factor is the same for every basis function, so it acts like a small change of the function H′_A ψ − g; a combination of basis functions that nearly vanishes as a function still nearly vanishes when summed against it. That is my reasoning; the measurement below is the test.
+- **Checks against the double-precision code.** Ω = 4, order 4: the two second-order parts agree to 1.2 × 10⁻¹³, the vectors to 2.3 × 10⁻¹⁵ (relative). Stored tests: the vectors and all integrals on four thousand points (`test_run8_long_double_vectors_equal_the_double_precision_ones`, 10⁻¹²); the row Ω = 4, order 6 (slow test, 10⁻¹⁰); `to_arb` is exact.
+- **The rounding test of 12a in the new arithmetic** (`ea_prime_noise.py --summation 12 CHUNK longdouble`, order 6, chunks of 250 and 150 points; key `summation_order_longdouble` of `ea_prime_noise.json`): the second-order part at Ω = 12 is −0.079 093 644 759 and −0.079 093 644 945, a change of **1.9 × 10⁻¹⁰**. In double precision the same test gave 1.2 × 10⁻³. The ratio, 6.6 million, is close to the square of the ratio of the two ε (2048² = 4.2 million), as 12a's noise test said it would be.
+- **The rows** (`ea_prime.py --omegas 10 12 --n 8 --regularized --rule log --arithmetic longdouble`; `ea_prime_23S.txt`):
+
+  | Ω | N | arithmetic | E′_A (one term) | second-order part | plain sum |
+  |---|---|---|---|---|---|
+  | 10 | 411 | double (run 5) | −17.189 725 112 | −0.079 067 188 | −16.203 564 112 |
+  | 10 | 411 | long double | −17.189 725 013 | −0.079 067 088 | −16.203 564 186 |
+  | 12 | 658 | double (run 6) | −17.190 129 891 | −0.079 472 734 | −16.386 468 249 |
+  | 12 | 658 | long double | **−17.189 740 996** | −0.079 083 838 | −16.385 830 277 |
+
+  The two expectation values are the same in both arithmetics to the last digit printed (they do not involve the basis functions).
+- **What the old rows were worth.** The double-precision row of Ω = 12 was off by −3.9 × 10⁻⁴ in its second-order part (and by −6.4 × 10⁻⁴ in its plain sum). The row of Ω = 10 was off by −1.0 × 10⁻⁷: far inside its u (1.44 × 10⁻⁴), so run 5's value was sound, but **seventeen times more than its summation-order test had shown** (5.6 × 10⁻⁹, 12a). That test only reorders additions; it does not see the rounding of the function values themselves. So it understates the rounding error of a double-precision row, and it is not a full test of a long-double row either. What speaks for the long-double rows beyond it: the ratio above follows the square of ε, and the step of the second-order part is now regular (next bullet).
+- **The second-order part now falls regularly, and slowly:** −7.2 × 10⁻⁵ (Ω 6 → 8), −3.2 × 10⁻⁵ (8 → 10), −1.68 × 10⁻⁵ (10 → 12): factors of 2.2 and 1.9 per step. 14c to 14e are about why.
+- One thing noted and not explained: at Ω = 12 the second-order parts of orders 6 and 8 differ by 9.8 × 10⁻⁶ (long double, both); at Ω = 4 to 10 they differ by 4.3 to 5.2 × 10⁻⁶. A quadrature effect that grows with the basis, not rounding (rounding is 2 × 10⁻¹⁰ there). The order-8 row has no order-10 partner at Ω = 12.
+- Cost: long double costs about as much as double (0.38 against 0.34 ms per point at N = 411, both on a loaded machine). The Ω = 12 row took 1412 s and the Ω = 10 row 937 s, with up to eleven jobs on the four cores (14g).
+
+### 14b. The amended rule for the one-term sum, and its value
+
+- **Amendment** (docstring of `ea_prime_23S.py`, commit 58f5d49, pushed at 02:58 before the production rows were started at 02:58:42): a long-double row replaces the double-precision row of the same Ω, order and quadrature rule; its rounding term is measured in the same arithmetic; a guard fixed in advance: a long-double row is used only if its Ω has such a rounding test and the change is at most 10⁻⁶. The guard looks at rounding only.
+- **E′_A (one term taken out) = −17.189 741, u = 5.5 × 10⁻⁵** = 2 × 1.59 × 10⁻⁵ (Ω 10 → 12) + 2 × 1.14 × 10⁻⁵ (order 8 → 10 at Ω = 6) + 1.9 × 10⁻¹⁰. It was −17.190 130 with u = 2.0 × 10⁻³.
+- A consequence of my own wording: the long-double row of Ω = 10 has no rounding test (I had planned the test at Ω = 12 only), so by the guard it is listed and not used, and the step is taken from run 5's double-precision row of Ω = 10. With the long-double row the step would be −1.60 instead of −1.59 × 10⁻⁵. I left the rule as pushed.
+- **Rows announced in 58f5d49 and not run:** Ω = 10 and 12 at order 10, and Ω = 14. I gave them up at about 03:08, when no long-double production output existed yet (the first appeared at 03:09), to use the cores for the rows of 14d. By the rule the value would have moved to the order-10 row of Ω = 12 (about 1.1 × 10⁻⁵ lower, judging by Ω = 4 and 6).
+
+### 14c. H′_A ψ as a function of the point, and what it does where the electrons meet (`ea_pointwise.py`)
+
+- **Why.** Run 5's code never forms H′_A ψ at a point (it integrates the terms with four derivatives by parts onto the basis function), so nothing could be said about the function whose singularities decide how fast the sum converges. 11g had named a singularity where the electrons meet as the likely cause of the slow steps, untested.
+- **Derivation** (`generic_operators`, `derive_terms`; SymPy, 6 s): the two Laplacians, the orbit–orbit operator ∇₁ⁱ (1/2r)(δⁱʲ + rⁱrʲ/r²) ∇₂ʲ and the radial derivatives, each for an unspecified s(r₁, r₂, r₁₂) from Cartesian derivatives with the chain rule, then applied to a primitive r₁ᵃ r₂ᵇ r₁₂ᶜ e^(−αr₁ − βr₂); ∇₁²∇₂² is one Laplacian applied to the other (36 terms; the orbit–orbit term has 24). Stored in `ea_pointwise_terms.json`.
+- **Checks** (`tests/test_w2_ea_pointwise.py`): every piece against derivatives of one primitive written out in the six Cartesian coordinates, at one point, to 10⁻³⁰; the stored terms against a fresh derivation. **The vector b by two routes** (`--check 4 ORDER`): formed at every point, and run 5's integration by parts. Largest difference of a component: 8.2 × 10⁻⁴ at order 4 and 8.7 × 10⁻⁶ at order 6, of 32.6: it falls by a factor of 95 with the order, so it is quadrature error. Run 5's right-hand side is confirmed by a second route, and no delta function is lost in either.
+- **Where the electrons meet** (`--coalescence`; r = r₁₂ → 0, midpoint 1.3 from the nucleus): r² H′_A ψ tends to a constant times ψ/r, the same constant in every direction: −0.4953 with the Ω = 6 state and −0.5009 with Ω = 8 (at r = 10⁻⁴). Almost all of it is the term ¼∇₁²∇₂²ψ. So **H′_A ψ → −½ ψ/r³**: a direction-dependent function over r² (ψ/r depends on the direction of r⃗). My reading of the number, not a proof: a triplet function is (r⃗·c⃗)(1 + γr) there, the constant is −2γ, and the cusp condition makes γ = ¼; the Ω = 6 state has its cusp 1 % off.
+- This is the kind of term that made the plain sums of E_B and E_D slow (12b, 13a): the perturbed function tends to a direction-dependent constant, here ψ/(4r), which powers of r₁₂ times smooth functions cannot follow.
+
+### 14d. A second term in Q, the rows, the rule and the value (`ea_prime.py --ee`, `ea_prime_ee_23S.py`)
+
+- **The term.** Q = (Z²/2)(ln r₁ + ln r₂) + μ/r₁₂ with μ = −¼, in the identity of 11c, which holds for any Q. The Laplacian of 1/r vanishes away from r = 0, where a triplet ψ is zero, and ∇₁(1/r) = −r̂/r² = −∇₂(1/r); so g = [H, Q]ψ gains μ (r̂·∇₁ψ − r̂·∇₂ψ)/r². Checked in SymPy on a primitive (`test_commutator_of_the_hamiltonian_with_mu_over_r12`). With μ = 0 the code returns run 5's vectors unchanged (test).
+- **It does what it should** (`ea_pointwise.py --singular 8`): where the electrons meet, r² (f − g) is ∓5.87 × 10⁻³ along the two directions without the term and ∓1.1 × 10⁻⁵ with it (at r = 10⁻⁴; the rest is the error of the state's cusp).
+- **A check without any reference value:** for the exact state ⟨ψ|(Q − ⟨Q⟩)|g⟩ = ½⟨|∇₁Q|² + |∇₂Q|²⟩ (for run 5's Q that was 4⟨1/r₁²⟩). The two sides, both by quadrature here, differ by −1.20 × 10⁻⁵ at order 8 in every basis and by −6.1 × 10⁻⁷ at order 10: the same numbers as run 5's check with one term (11d). So the new integrals, which are more singular where the electrons meet, add no quadrature error at this level.
+- **Rows** (long double, `log_rule`; `ea_prime_ee_23S.txt`):
+
+  | Ω | N | order | E′_A (two terms) | second-order part | ⟨(Q − ⟨Q⟩)f⟩ | ⟨(Q − ⟨Q⟩)g⟩ | minus the one-term row |
+  |---|---|---|---|---|---|---|---|
+  | 4 | 48 | 8 | −17.183 903 307 | −0.065 301 130 | 16.910 614 897 | 16.702 627 616 | −1.47 × 10⁻⁴ |
+  | 6 | 118 | 8 | −17.190 075 413 | −0.067 817 715 | 16.912 056 982 | 16.701 856 265 | −9.6 × 10⁻⁵ |
+  | 6 | 118 | 10 | −17.190 086 833 | −0.067 817 698 | 16.912 068 411 | 16.701 867 688 | |
+  | 8 | 235 | 8 | −17.189 724 623 | −0.067 849 785 | 16.911 868 179 | 16.701 861 519 | −6.0 × 10⁻⁵ |
+  | 10 | 411 | 8 | **−17.189 767 502** | −0.067 864 123 | 16.911 882 320 | 16.701 861 260 | −4.2 × 10⁻⁵ |
+
+- In every basis the two-term sum lies below the one-term sum, and the gap closes as the basis grows. That is what should happen: with exact expectation values both lie above the exact E′_A (Hylleraas' principle), and the better right-hand side loses less.
+- **Rounding test at Ω = 10** (order 6, chunks of 250 and 150; key `summation_order_longdouble_ee`): 8.4 × 10⁻¹³.
+- **Rule** (docstring of `ea_prime_ee_23S.py`, commit efa6687, pushed at 03:09:36; the production jobs were started at 03:09:56): the rows above, fixed in advance; value = the largest Ω at the highest order run for it; u = twice the step from the next smaller Ω at that order, plus twice the step between that order and the highest order run, at the largest Ω where both were run, plus the rounding term; the guard of 14b; checks (⟨H′_A⟩ within 10⁻⁴ of ℰ⁽⁴⁾; |⟨ψ|g⟩| below 10⁻⁶; the second-order part falls with Ω). All hold. The same commit decided that this value becomes the project's E′_A row once the rule gives it, and that the one-term value stays as a cross-check.
+- **E′_A (two terms taken out) = −17.189 767 5, u = 1.1 × 10⁻⁴** = 2 × 4.29 × 10⁻⁵ (Ω 8 → 10) + 2 × 1.14 × 10⁻⁵ (order 8 → 10 at Ω = 6) + 8 × 10⁻¹³.
+- **The term helped less than I expected.** The second-order part steps by −3.21 × 10⁻⁵ (Ω 6 → 8) and −1.43 × 10⁻⁵ (8 → 10); with one term the same steps are −7.2 and −3.2 × 10⁻⁵. Twice as fast, not the factor of a hundred that E_B and E_D gained. Of the last step of the value (−4.3 × 10⁻⁵), −1.4 × 10⁻⁵ is the second-order part and −2.8 × 10⁻⁵ is ⟨(Q − ⟨Q⟩)f⟩, which moves as it does with one term (the state itself still improves from Ω = 8 to 10).
+- **A consequence I did not foresee when I fixed the rule:** the project's row is now the less sharp of our two numbers (u 1.1 × 10⁻⁴ at Ω = 10, against 5.5 × 10⁻⁵ for the one-term sum at Ω = 12), because the one-term sum has one more basis. I did not change the decision after seeing rows. The two numbers differ by 2.65 × 10⁻⁵, inside either u.
+
+### 14e. What still slows the sum: a direction-dependent term at each nucleus (found, and its cure tested, not yet used)
+
+- `ea_pointwise.py --singular 8`: with electron 1 at distance r₁ from the nucleus and electron 2 at r₂ = 2, r₁² (f − g) tends to −2.23 × 10⁻³, +2 × 10⁻⁶ and +2.23 × 10⁻³ for cos = +1, 0, −1 (cos between r⃗₁ and r⃗₂; at r₁ = 10⁻⁴), with one term or two alike. So **f − g still holds a term (direction-dependent)/r₁²** at each nucleus: it comes from −(Z/4) r⃗₁·∇₁ψ/r₁³ acting on the part of ψ that depends on the direction of r⃗₁. The logarithm in Q removes only the direction-independent part, which is fifty times larger (r₁² H′_A ψ = 0.12 there). Its size is 2.2 × 10⁻³ against 5.9 × 10⁻³ for the electron–electron term just removed, which fits a sum that became twice as fast and no more.
+- **The cure, tested at points only** (one-off script, output not stored): with U₃ = −(Z/4)(r̂₁·∇₁ψ + r̂₂·∇₂ψ) and g₃ = (H − ℰ)U₃ (47 terms on a primitive, from `ea_pointwise`'s operators), r₁² (f − g − g₃) is 2 × 10⁻⁶ at r₁ = 10⁻⁴ in all three directions and ten times that at 10⁻³: the term is gone, and what is left falls in proportion to r₁. The ratio of the remainder to (H − ℰ)(r̂₁·∇₁ + r̂₂·∇₂)ψ is −0.4995 to −0.5003 where it should be −Z/4. U₃ is not of the form Qψ, so it needs the identity of 12c (any U) and a right-hand side formed at the points, which `ea_pointwise.py` now provides. Not yet done: the integrals ⟨f − g|U₃⟩ and ⟨g₃|U₃⟩, and the rows.
+
+### 14f. The totals and the comparison (`e6_total_23S.py`, `compare_w2_output.txt`; run after e1867b5 was pushed)
+
+- **Ours:** subtotal −0.161 335 748 and total 3.496 392 493 (α⁶m), each with u = 1.10 × 10⁻⁴; the total is 65.235 88 MHz with u 0.0021. (The message of commit e1867b5 says "u 0.0020"; the stored number is 2.05 × 10⁻³.)
+
+| Term | Ours | u(ours) | Published | ours − published | U | Verdict |
+|---|---|---|---|---|---|---|
+| E′_A, the project's row (two terms, Ω = 10) | −17.189 767 5 | 1.1 × 10⁻⁴ | −17.189 809(10) (P06 Table II) | +4.15 × 10⁻⁵ | 1.2 × 10⁻⁴ | agree |
+| E′_A, one term (Ω = 12), cross-check | −17.189 741 0 | 5.5 × 10⁻⁵ | −17.189 809(10) | +6.80 × 10⁻⁵ | 6.5 × 10⁻⁵ | **in between** |
+| mα⁶ subtotal (α⁶m) | −0.161 335 7 | 1.1 × 10⁻⁴ | −0.161 377(10) | +4.13 × 10⁻⁵ | 1.2 × 10⁻⁴ | agree |
+| mα⁶ total (α⁶m) | 3.496 392 5 | 1.1 × 10⁻⁴ | 3.496 351(10) | +4.15 × 10⁻⁵ | 1.2 × 10⁻⁴ | agree |
+| mα⁶, (m/M)⁰ (MHz) | 65.235 88 | 0.0021 | 65.235 (PYP21 Table 6) | +0.000 88 | 0.0026 | agree |
+
+- The other nine rows are unchanged (13e). **Fourteen rows now: thirteen "agree", and one, the cross-check, is "in between"**, by 3 × 10⁻⁶ (the difference is 1.05 U).
+- **What I make of it, for the owner to judge.** E′_A is not settled. The preregistered rule says of an in-between result: refine until it resolves, and claim nothing meanwhile. The row that the rule fixed in advance as the project's agrees, but it is the less sharp one, and I do not want its verdict read as more than it is.
+- Both numbers lie above the published one. That is the side on which two known, uncorrected effects put them: order 8 is 1.14 × 10⁻⁵ above order 10 (Ω = 4 and 6, both sums), and both second-order parts still fall (last steps −1.7 and −1.4 × 10⁻⁵, shrinking by a factor of about two per step). Neither is used to correct a value.
+- Against run 7: the total's u went from 2.0 × 10⁻³ to 1.1 × 10⁻⁴, and its difference from the published total from −3.2 × 10⁻⁴ to +4.2 × 10⁻⁵. In MHz the total now tests the last printed digit of PYP21's 65.235 to within 0.003.
+- **The gate cannot be judged from this table.** E′_A needs the refinement of 14h; the mα⁵ row rests on a ln k₀ with u = 5.4 × 10⁻⁵; the recoil rows are not started.
+
+### 14g. How the rules came to be, and what the agent had seen, for the owner to judge (times in UTC)
+
+1. 02:53 to 02:57: the long-double code; two checks against the double-precision code (Ω = 4 at order 4; 6000 points at Ω = 12). No long-double number of a production basis existed.
+2. 02:58:32, commit 58f5d49: that code and the amended rule of 14b, pushed. 02:58:42: four jobs started (Ω = 10 and 12 at order 8; the rounding test at Ω = 12 with two chunk sizes).
+3. 03:01 to 03:02: `ea_pointwise.py`; I saw its check of b at order 4 and the coalescence table of the Ω = 6 state (ratio −0.495).
+4. 03:05 to 03:07: the term μ/r₁₂ coded; one test row seen (Ω = 4, order 4, too coarse for a value: −17.163 315 with the term, −17.163 076 without).
+5. About 03:08: I decided to give up the rows of 14b's last bullet. No long-double production output existed.
+6. 03:09:36, commit efa6687: the method and the rule of 14d, and the decision that its value becomes the project's row, pushed. 03:09:56: its seven jobs started.
+7. 03:10 to 03:24: the outputs, read as they finished (the rounding test at Ω = 12 first, at 03:10). While they ran I found the term of 14e (03:21) and tested its cure (03:24).
+8. 03:24:43, commit e1867b5: all rows, the two values, the totals, pushed. The published value was known to me throughout, and with the rows on screen I could see before this push that the one-term value would land near the edge of its U. No rule and no row was changed after 03:09:36.
+9. 03:24:51: `compare_w2.py` run for the first time on these numbers; commit f9c0051.
+
+### 14h. Costs, and the plan for the next run (replaces 13f)
+
+Costs (seconds, with up to eleven jobs on four cores, so about twice the time of a free machine): one-term rows 937 (Ω = 10) and 1412 (Ω = 12); rounding tests at Ω = 12: 630 and 585; two-term rows 212, 388, 625, 787 (Ω = 4 to 10, order 8) and 634 (Ω = 6, order 10); rounding tests at Ω = 10: 464 and 448. Nothing ran longer than 24 minutes. The SymPy derivations of `ea_pointwise.py` take 6 s.
+
+Plan:
+
+1. **E′_A with the third term** (14e), in a code that forms the right-hand side at the points (`ea_pointwise.PointwiseState`, with `spin_second_order.Primitives`): U = Qψ (both terms of 14d) + U₃, the identity of 12c, and the perturbed function in its own basis, as for E_B, E_C and E_D. Needed: U₃ and g₃ as stored terms, the two new integrals, the basis functions in long double as in 14a, both rounding tests, and a rule written before the production rows. If the second-order part then converges as E_B's did, Ω = 8 or 10 is enough.
+2. **The quadrature term of u** (2 × 1.14 × 10⁻⁵, now a fifth to two fifths of u, and the whole of it once item 1 works): the two expectation values need ψ only. Compute them at orders 10 and 12 without the basis functions (minutes), and let the rule take them at the highest order.
+3. **Recoil rows** (section 7, step 6) and the totals with them.
+4. **Bethe logarithm** (11g, step 3), unchanged: fix the family with Ω_S = 12 and B = 5, write its rule, then the `needs-spark` task.
+5. Optional: E_D at Ω_D = 10; the rounding test of the one-term long-double row at Ω = 10, so that the rule can use it.
