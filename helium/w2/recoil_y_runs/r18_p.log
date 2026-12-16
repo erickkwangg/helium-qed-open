@@ -1,0 +1,39 @@
+  S state: N = 235, E0 = -2.175160702027918197929  (9 s)
+  P basis: N = 790, exact matrices built (350 s)
+  gradient vector built (26 s)
+  spectrum done with solver lanczos (242 s); checks {'trace_rel': -5.871244112955541e-88, 'trace2_rel': -5.799468356831835e-76, 'last_residual_rel': 0.0, 'trapezoid_rel': 5.663405579544595e-32, 'nodes': [638, 1249]}
+{
+ "lnk0": "4.3638430961473940764",
+ "N": "144.81128889146385219",
+ "D": "33.184348222627451643",
+ "P2": "4.3627810766861966676",
+ "E0": "-2.175160702027918197929282",
+ "n_s": 235,
+ "n_p": 790,
+ "omega_min": null,
+ "omega_max": null,
+ "checks": {
+  "trace_rel": -5.871244112955541e-88,
+  "trace2_rel": -5.799468356831835e-76,
+  "last_residual_rel": 0.0,
+  "trapezoid_rel": 5.663405579544595e-32,
+  "nodes": [
+   638,
+   1249
+  ]
+ },
+ "mass_polarization": "1/100",
+ "steps": 18,
+ "ratio": 2,
+ "omega_sec": 3,
+ "omega_bulk": 4,
+ "omega_s": 8,
+ "prec": 320,
+ "solver": "lanczos",
+ "seconds_total": 628,
+ "product_from": 0,
+ "amax": 4,
+ "bmax": 3,
+ "cmax": 0,
+ "common_ladder": "1/2"
+}

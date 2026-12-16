@@ -233,3 +233,61 @@ def test_stored_e_vii_regenerates_and_keeps_the_two_forms_apart():
     for state, (q1, q2, dq1, dq2, _) in recoil_e6_vii.SINGLET_PAPER.items():
         again = recoil_e6_vii.evaluate_singlet(q1, q2, dq1, dq2, False)
         assert abs(again - mpmath.mpf(singlets[state]["as_printed"])) < 1e-6
+
+
+# ---------------------------------------------------------------------------------------------
+# The stored runs, the rule applied to them, and the row
+
+def _stored():
+    return json.loads((W2 / "e5_recoil_23S.json").read_text())
+
+
+def test_stored_pairs_and_rule_outcome_regenerate():
+    data = _stored()
+    pairs = {name: recoil_y.pair(name) for name in recoil_y.FAMILIES}
+    assert {n: p for n, p in pairs.items() if p is not None} == data["pairs"]
+    recoil = json.loads((W2 / "recoil_e5_23S.json").read_text())
+    scaling = {r["name"]: r for r in json.loads((W2 / "bethe_scaling_test.json").read_text())["rows"]}
+    outcome, value, details = recoil_y.apply_rule(pairs, recoil["values"]["dQ1_mass_polarization"],
+                                                  scaling["c18"]["lnk0_derivative_error"])
+    assert outcome == data["rule_outcome"] and details == data["rule_details"]
+    assert (value is None) == ("values" not in data)
+    for name in recoil_y.REQUIRED:
+        assert name in data["pairs"] and data["pairs"][name]["solver_checks_max"] < 1e-30
+    # every pair is symmetric about the unperturbed atom and uses one basis for both signs
+    assert all(p["perturbation"] in ("mass_polarization", "kinetic_scale") for p in data["pairs"].values())
+
+
+def test_stored_row_is_c0_plus_c1_y():
+    data = _stored()
+    if "values" not in data:
+        pytest.skip("the rule gave no value")
+    e5 = json.loads((W2 / "recoil_e5_23S.json").read_text())["e5_recoil"]
+    y, u_y = mpmath.mpf(data["values"]["y"]), mpmath.mpf(data["u"]["y"])
+    assert abs(y - mpmath.mpf(data["pairs"]["r22"]["d_lnk0"])) < 1e-12
+    row = mpmath.mpf(e5["c0_MHz"]) + mpmath.mpf(e5["c1_MHz"]) * y
+    u_row = mpmath.mpf(e5["u_c0_MHz"]) + abs(mpmath.mpf(e5["c1_MHz"])) * u_y
+    assert abs(row - mpmath.mpf(data["values"]["E51_MHz"])) < 1e-10
+    assert abs(u_row / mpmath.mpf(data["u"]["E51_MHz"]) - 1) < 0.01
+
+
+def test_sum_rule_derivative_against_each_runs_own_s_basis():
+    """A diagnostic that no rule reads.  The S states of the runs are those of run 12's rows at
+    Omega = 8 (235 functions) and 10 (411), so each run's sum-rule derivative can be set against
+    Z times the mass-polarization part of Q1' of its OWN S basis.  The excess is 0.30 to 0.33 % for
+    the families without r12 on the rungs, whatever the S basis and the ladder; it falls with the
+    bulk sets and GROWS when r12 is put on the low rungs.  Not understood (NOTES.md 19c)."""
+    own = {}
+    for omega in (8, 10, 12):
+        row = json.loads((W2 / "recoil_rows" / f"o{omega}.json").read_text())
+        own[row["N"]] = 2 * (mpmath.mpf(row["Q1_d1"]) + 3 * mpmath.mpf(row["Q1"]))
+    assert sorted(own) == [235, 411, 658]
+    assert abs(own[235] - mpmath.mpf("0.0545478122")) < 1e-9 and abs(own[411] - mpmath.mpf("0.0546202909")) < 1e-9
+    excess = {}
+    for name in ("r14", "r18", "r22", "c14", "x14", "s14"):
+        plus = json.loads((W2 / "recoil_y_runs" / f"{name}_p.json").read_text())
+        minus = json.loads((W2 / "recoil_y_runs" / f"{name}_m.json").read_text())
+        derivative = (mpmath.mpf(plus["D"]) - mpmath.mpf(minus["D"])) * 50
+        excess[name] = float(derivative / own[plus["n_s"]] - 1)
+    assert all(0.0030 < excess[name] < 0.0033 for name in ("r14", "r18", "r22", "s14"))
+    assert 0.0021 < excess["x14"] < 0.0023 and 0.0048 < excess["c14"] < 0.0050
