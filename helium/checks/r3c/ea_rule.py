@@ -61,6 +61,15 @@ def apply_rule(pts, fine):
             report["reasons"].append(f"{name} fails a guard (G1 {p['G1']}, G2 {p['G2']})")
     if fine is None or pts.get("L_6") is None:
         report["reasons"].append("quadrature check L(6) missing")
+    else:
+        # "a point that fails a guard is not used": then the quadrature check cannot be formed
+        g1f, g2f, shift_f = check(fine)
+        report["points"]["L_6 fine"] = {"N": fine["N"], "E'_A": fine["E'_A"], "noise shift": shift_f,
+                                        "<H'_A>": fine["<H'_A> (first order)"], "G1": g1f, "G2": g2f}
+        for name in ("L_6", "L_6 fine"):
+            p = report["points"][name]
+            if not (p["G1"] and p["G2"]):
+                report["reasons"].append(f"{name} fails a guard (G1 {p['G1']}, G2 {p['G2']}): no quadrature check")
     if report["reasons"]:
         return report
     E = {k: report["points"][k]["E'_A"] for k in NEEDED}
@@ -69,7 +78,7 @@ def apply_rule(pts, fine):
     dd = E["L5_9"] - E["L_9"]
     r_d = abs(dd) / abs(E["L_9"] - E["L3_9"])
     dq = fine["E'_A"] - pts["L_6"]["E'_A"]
-    d_noise = max(report["points"][k]["noise shift"] for k in NEEDED)
+    d_noise = max(report["points"][k]["noise shift"] for k in NEEDED + ["L_6", "L_6 fine"])  # all points used
     report.update({"dn": dn, "r_n": r_n, "dd": dd, "r_d": r_d, "dq": dq, "d_noise": d_noise})
     if r_n >= R_MAX or r_d >= R_MAX:
         report["reasons"].append(f"step ratio too large (r_n {r_n:.3f}, r_d {r_d:.3f})")
@@ -90,12 +99,10 @@ def main():
                   "geometric tails of the degree and depth directions, quadrature check, rounding probe")
     for name, p in rep["points"].items():
         if p is None:
-            print(f"{name:6s} missing")
+            print(f"{name:8s} missing")
         else:
-            print(f"{name:6s} N {p['N']:4d}  E'_A {p['E\'_A']:.9f}  noise {p['noise shift']:.1e}  "
+            print(f"{name:8s} N {p['N']:4d}  E'_A {p['E\'_A']:.9f}  noise {p['noise shift']:.1e}  "
                   f"<H'_A> {p['<H\'_A>']:.9f}  G1 {p['G1']}  G2 {p['G2']}")
-    if fine is not None:
-        print(f"L_6 fine     E'_A {fine['E\'_A']:.9f}")
     if rep["value"] is None:
         print("rule EA-1 gives no value:", "; ".join(rep["reasons"]))
     else:

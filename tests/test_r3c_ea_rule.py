@@ -66,10 +66,16 @@ def test_rule_guards():
     bad["L_7"] = point(E["L_8"] + 0.0051)                     # r_n = 0.98: no sign of convergence
     rep = ea_rule.apply_rule(bad, fine)
     assert rep["value"] is None and "ratio" in rep["reasons"][0]
-    # L(6) failing a guard is allowed by the rule (it is not in the list of needed points)
+    # L(6) or its fine-quadrature twin failing a guard is not used, so there is no quadrature check
+    bad = dict(pts)
+    bad["L_6"] = point(E["L_6"], noise=(5e-3, 0.0))
+    assert ea_rule.apply_rule(bad, fine)["value"] is None
+    assert ea_rule.apply_rule(pts, point(fine["E'_A"], first=-2.1644))["value"] is None
+    # d_noise is the largest shift among all points used, the quadrature pair included
     ok = dict(pts)
-    ok["L_6"] = point(E["L_6"], noise=(5e-3, 0.0))
-    assert ea_rule.apply_rule(ok, fine)["value"] == E["L5_9"]
+    ok["L_6"] = point(E["L_6"], noise=(4e-6, 0.0))
+    rep = ea_rule.apply_rule(ok, fine)
+    assert rep["d_noise"] == pytest.approx(4e-6)
 
 
 def test_multi_rhs_solve_matches_single_solves():
