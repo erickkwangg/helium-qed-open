@@ -1668,3 +1668,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Nothing changes in the outcome.** No value, no new comparison.
 - Next: unchanged. `helium/w2/NOTES.md` section 16f.
 - Status: in progress
+
+## 2026-12-16 06:58 UTC — R3 W2 lower orders, the competence gate (run 11)
+- Did:
+  - CI first: the latest full run on main (commit 8d28a52) passed. Nothing to fix.
+  - The owner had still not answered the questions of runs 9 and 10. So I followed run 10's plan for that case: E′_A once more, with a basis in between (812 functions; the sound one had 658, the one that rounding spoiled had 988).
+  - Wrote the rule for the new number and pushed it before starting the computation. It has three new checks for a number that rounding has spoiled. Run 10's spoiled number fails each of them.
+  - Ran the computation in eight pieces of five minutes each, then the rule's three tests.
+  - Pushed our number. Only then ran the comparison with the published value.
+  - After the comparison: two extra diagnostics. No rule reads them.
+  - Wrote the script and a new task, R3a, for the Bethe-logarithm runs that are too large for this sandbox. They need the DGX Spark. No Bethe-logarithm number was computed.
+  - Recorded claim P-091 (`derived`) and added a pointer to it in P-087, P-088 and P-090.
+  - Tests: the fast set (503 passed, 6 skipped, 5.5 minutes). It holds two of the three test files I changed. The third, `tests/test_w2_bethe_spark.py`, is new and has one slow test; I ran it in full (3 passed). The rest of the slow suite is left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **The rule gives a value this time: E′_A = −17.189 815 0, u 0.000 001 4.** Every check holds.
+  - **It agrees with the published value,** −17.189 809(10). The difference is 0.000 006; the preregistered rule allows 0.000 011. Our u is seven times smaller than the published one.
+  - **The mα⁶ total agrees too:** 3.496 345 0 (u 0.000 002 4) against 3.496 351(10). In frequency units: 65.234 99 MHz against 65.235.
+  - **The table now has fifteen rows. Fourteen agree; one is in between.** The one in between is our own oldest E′_A number, kept as a cross-check.
+  - The new number moved by 0.000 000 1 when the basis grew from 658 to 812 functions. The step before that was 0.000 000 8.
+  - **One of our older numbers claimed too much.** The new value lies 0.000 074 below our oldest one, whose u was 0.000 055. So that u was too small by a third. The second older number (u 0.000 11) covers the new value.
+  - **A caution from one diagnostic.** Rounding in the equation-solving step may be larger than the rule's test says: perhaps 0.000 000 1 instead of 0.000 000 007. Even then u would grow only from 0.000 001 4 to 0.000 001 5, and no verdict would change. I left u as the rule fixed it.
+  - The other diagnostic supports the rule. One part of the number is not tested on a finer integration grid by the rule. Between the grid used and the next coarser one it moves by 0.000 000 02.
+  - Run 10's unexplained jump of 0.000 001 0 in one piece is absent with 812 functions. It appears only with 988, which fits rounding. No test reproduces it yet.
+  - **This is not a gate decision; humans judge the gate.** What the table still lacks: the Bethe logarithm agrees, but with a wide u (0.000 054, which is 0.97 MHz in the mα⁵ row), and the recoil rows are not computed.
+  - For the owner:
+    - **The rule of this run was written knowing the earlier numbers and the published value.** Its limits are numbers from runs 9 and 10. So this is not a blind test. The time of each step is in `helium/w2/NOTES.md` 17f. Please judge.
+    - **The rule leaves out run 10's number (988 functions), and that number lies farther from the published value** (0.000 008 4, against 0.000 006 0 for the number used). It is left out because it failed a rounding limit that was fixed before it existed. Please judge this too.
+    - Our oldest E′_A number is still "in between". Should it stay in the table?
+    - **Scope, open since run 10.** For infinite nuclear mass every row now has a value that agrees. The recoil rows (−0.800 and −0.030 MHz) are not started; each is a new, large calculation. If the gate does not need them, R3 could close and the blind check R3c could start. I did not close R3, because the task names the recoil terms.
+    - **R3a is a new task for the DGX Spark:** nine runs, from a few hours to about a day each. That is an estimate, not a measurement. Its choices are in `helium/w2/NOTES.md` 17g. You may want to edit the task before running it.
+    - Commit 4e7657a went out with one failing fast test, on purpose. Our number had to be public before the comparison ran, and the stored comparison table was regenerated in the next commit, 35 seconds later. CI may show a failure for that one commit.
+    - Still open from earlier runs: the rules of runs 6 to 10; whether the rule for ln k₀ needs approval before it is used; the noisy row of E_Q; u(ref) as half the last printed digit.
+  - My own mistakes:
+    - A comment in a test, in commit 4e7657a, said the new value lies within the u of both older values. It lies outside one of them (above); the test line under the comment allowed 1.4 times u. The next commit (09624fb) replaced both by a test of the true ratios. No number was affected.
+    - Corrected before any commit: the rule's text gave "about 06:25 UTC" for a time that was 06:15. A draft of the notes said the total is "forty-five times" sharper than after run 8; it is forty-seven times. Four sentences of my notes said what "the gate needs", which is not mine to say.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 17h. The recoil rows, unless the owner says the gate does not need them. The ln k₀ value by its rule, once R3a has run on the Spark. No further computation is planned for E′_A.
+- Status: in progress

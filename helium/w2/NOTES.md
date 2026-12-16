@@ -22,6 +22,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 10 (2026-12-16): in progress.** One more basis for the three-term E′_A sum, Ω = 14 (988 functions), under a rule pushed before its row (section 16). **The rule gives no value again, this time through its rounding guard:** the same sum in another summation order changes the second-order part by 2.4 × 10⁻⁶ at Ω = 14 (5.8 × 10⁻¹⁰ at Ω = 12), above the 10⁻⁶ fixed in advance. So nothing new was compared, and E′_A stays as after run 8 (project's row −17.189 767 5, u 1.1 × 10⁻⁴, agree; cross-check in between). The row itself, −17.189 817 4, lies 2.5 × 10⁻⁶ below the row of Ω = 12, and diagnostics show two separate rounding effects at Ω = 14: the long-double right-hand side is no longer precise enough for the solve (16d, item 1), and the double-precision wave function at the points makes the new expectation values uncertain by about 7 × 10⁻⁷ (16d, item 3), which the rule's rounding test cannot see. The row of Ω = 12 is not affected at that level (below 2 × 10⁻⁹ by the same tests). 16f is the plan: with the owner's answer, read run 9's rows; without it, a row at Ω = 13. Still missing for the gate: a settled E′_A, a sharp ln k₀, the recoil rows.
 
+**Status after run 11 (2026-12-16): in progress.** A row at Ω = 13 (812 functions) of the three-term sum, under a rule pushed before it (section 17), gives **E′_A = −17.189 815 0 with u = 1.4 × 10⁻⁶**: every check of the rule holds, among them three new ones that the spoiled row of Ω = 14 fails. Against P06's −17.189 809(10) the difference is −6.0 × 10⁻⁶ with U = 1.1 × 10⁻⁵: "agree"; our u is seven times smaller than the published one. By run 9's criterion this is the project's E′_A row. The mα⁶ total is 3.496 345 0 (u 2.4 × 10⁻⁶) against 3.496 351(10): "agree". Fifteen rows are compared: fourteen agree, and one, the older one-term value of E′_A kept as a cross-check, is in between. So every row of the infinite-mass table has a value that agrees; ln k₀ and mα⁵ agree with a wide u (5.4 × 10⁻⁵ and 0.97 MHz). A sharper ln k₀ needs bases beyond the sandbox: the runs, their rule and a driver script are written as task R3a for the DGX Spark (17g). 17h is the plan. Still missing: the recoil rows (a question of scope for the owner) and the sharp ln k₀.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -1018,3 +1020,104 @@ Plan:
 - **What** (`ea_prime_third_order8_o12_23S.json`; `ea_prime.py --omegas 12 --n 8 --third` in four blocks, `ea_prime_third_blocks/o12n8_p*.npz`; 300 s per block, 71 s for the assembly): at order 8 the row of Ω = 12 is −17.189 803 497 = −0.039 197 037 + (−17.150 606 460).
 - **Found.** The second-order part moves by +9.2 × 10⁻⁶ from order 6 to 8 and by **+1.7 × 10⁻⁸ from order 8 to 10**: five hundred times less. So at order 10 its quadrature error is far below 10⁻⁹ at Ω = 12, and the caveat of 16f does not touch that row. The expectation part moves by −1.146 × 10⁻⁵ from order 8 to 10, as in the smaller bases (14d: −1.14 × 10⁻⁵), and by −5.33 × 10⁻⁷ from order 10 to 12 (15b). So the rule's quadrature term, 2 × 5.34 × 10⁻⁷ taken at Ω = 6, is the right size for Ω = 12.
 - **Three sentences of this section were corrected at 06:00**, because they said more than the tests show. (1) 16b said that the worse checks "are not the state's doing" since the state's energy is lower; a lower energy makes a worse state unlikely, it does not exclude it. (2) 16d, item 1 said that the noise draws lower the second-order part "as they must"; only the term quadratic in the noise must, and it outweighs the linear one in all twelve draws. (3) 16d, item 3 said that run 8's argument "holds for the solve"; it was tested for the solve up to Ω = 12 only.
+
+## 17. Run 11 (2026-12-16): the row of Ω = 13 for the three-term E′_A sum, a value by a rule pushed before it, and the Spark task for the Bethe logarithm
+
+Preregistered work; all numbers are **estimates**. Not blind: the published values were known to the agent. The rule was pushed (393e4df, 06:14:27 UTC) before any job of the new row was started (06:15:04); our numbers were pushed (4e7657a, 06:34:45) before `compare_w2.py` was run on them (06:34:47). **The rule gives a value, and it agrees with the published one (17c, 17d).** The order of events is in 17f.
+
+### 17a. The rule for the row of Ω = 13 (docstring of `ea_prime_third_23S.py`, "Rule of run 11")
+
+- **No answer from the owner** to run 9's question (15d) or to run 10's existed when the run started. So run 9's rows are still not read under an amended check, and item 2 of 16f applies: a new row between the last sound basis (Ω = 12) and the one that rounding spoiled (Ω = 14).
+- **Rows not used:** a row whose rounding term is above the guard (10⁻⁶) is used neither for the value nor for a step. That is the wording of run 8's guard, and it leaves out the row of Ω = 14 (2.4 × 10⁻⁶). That row lies farther from the published value than the row of Ω = 12 does. It is left out because it failed a guard fixed before it existed, and for no other reason; the owner should judge this.
+- **Jobs fixed in advance:** the row of Ω = 13 at order 10 in eight blocks; its fixed-state test against the basis of Ω = 12; the expectation values alone at Ω = 13 and order 12; run 10's coefficient test at Ω = 13 (order 6, two draws). The rounding test at Ω = 13 is run 10's probe (16f), used as stored.
+- **Value:** the row of Ω = 13 at order 10.
+- **u:** twice the step from the row of Ω = 12; plus twice the quadrature step, the larger of (q1) the expectation part at Ω = 13 between orders 10 and 12 and (q2) the step of the rows of Ω = 6 between those orders; plus two rounding terms: A, two summation orders at Ω = 13, and B, the largest change of the expectation part in the coefficient test (the rounding that A cannot see: 16d, item 3). Guard: no value if A or B is missing or above 10⁻⁶.
+- **Checks that must hold:** the four standing ones; run 10's check at a fixed state; and three new ones for a row that rounding has degraded without tripping the guard, which run 10 found the rule lacked (16c). Each compares a step at Ω = 13 with the same step one basis earlier, uses no reference value, and fails for the row of Ω = 14:
+  - (a) the row's step from Ω = 12 to 13 is not larger than its step from Ω = 10 to 12 (8.2 × 10⁻⁷; from 12 to 14 it was 2.5 × 10⁻⁶);
+  - (b) the fall of the second-order part at the fixed state of Ω = 13 is not larger than the fall one basis earlier (7.0 × 10⁻⁸; at the state of Ω = 14 it was 3.9 × 10⁻⁷);
+  - (c) the quadrature step (q1) equals that of Ω = 12 (−5.33 × 10⁻⁷) to 10⁻⁷ (at Ω = 14 it differed by 6.3 × 10⁻⁷).
+  - (a) and (b) are not theorems; a sound row can fail them, and then the rule gives no value.
+- **The criterion for the project's row** is run 9's, unchanged: this value if and only if its u is smaller than the u of both older values.
+- **Written knowing** all of runs 9 and 10 and the published value; of Ω = 13 only the basis size (812) and run 10's rounding probe, which shows a second-order part at order 6 (some 10⁻⁵ from an order-10 value). The thresholds of (a) to (c) are numbers of runs 9 and 10. A test on made-up rows was pushed with the rule.
+
+### 17b. The row and the jobs of the rule (`ea_prime_third_23S.json`, `.txt`; blocks in `ea_prime_third_blocks/o13n10_p*.npz`)
+
+| Ω | N | order | E′_A (three terms) | second-order part | expectation part | two terms | its second-order part |
+|---|---|---|---|---|---|---|---|
+| 12 | 658 | 10 | −17.189 814 936 | −0.039 197 020 | −17.150 617 916 | −17.189 785 068 | −0.067 871 022 |
+| 13 | 812 | 10 | **−17.189 815 033** | −0.039 197 047 | −17.150 617 986 | −17.189 787 829 | −0.067 873 757 |
+| 14 | 988 | 10 | −17.189 817 405 (not used) | −0.039 197 444 | −17.150 619 961 | −17.189 790 440 | −0.067 876 417 |
+
+- **The row moves by −9.7 × 10⁻⁸ from Ω = 12 to 13.** The step before (Ω = 10 to 12) was +8.2 × 10⁻⁷. Second-order part −2.7 × 10⁻⁸, expectation part −7.0 × 10⁻⁸ (Q_f +1.3 × 10⁻⁸, Q_g −1 × 10⁻¹⁰, X_f3 +5.8 × 10⁻⁹, X_g3 −3.2 × 10⁻⁸). Without U₃ the same step is −2.76 × 10⁻⁶: with two terms the sum still moves twenty-eight times more.
+- **Run 10's unexplained step of X_f3 lies wholly between Ω = 13 and 14.** X_f3 moves by +5.8 × 10⁻⁹ from Ω = 12 to 13 and by +9.9 × 10⁻⁷ from 13 to 14. A property of the basis would not appear in one step; this fits rounding at Ω = 14. It is still not reproduced by any test.
+- **Checks without a reference value:** c1 = −1.1 × 10⁻¹¹; c2 = ⟨ψ|g₃⟩ = +1.0 × 10⁻⁹; c3 = −3.0 × 10⁻⁸; c4 = −6.1 × 10⁻⁷ (order 10, as in every row); ⟨H′_A⟩ − ℰ⁽⁴⁾ = +2.9 × 10⁻⁸; ⟨Qψ|H′_A ψ⟩ at the points minus by parts −1.6 × 10⁻¹⁰. c2 and c3 lie between those of Ω = 12 (−6.6 × 10⁻¹¹, 1.9 × 10⁻⁹) and Ω = 14 (−1.1 × 10⁻⁸, 3.3 × 10⁻⁷): rounding in the wave function at the points is visible at Ω = 13 and still small.
+- **Fixed-state test** (`ea_prime_third_fixed_state.json`): for the state of Ω = 13 the second-order part is −0.039 197 029 326 in the basis of Ω = 12 (658 of 812 functions) and −0.039 197 046 804 in the full basis: it falls by 1.75 × 10⁻⁸, a quarter of the fall one basis earlier (7.0 × 10⁻⁸). The change of the state at the fixed smaller basis accounts for the other −9 × 10⁻⁹ of the row-to-row step.
+- **Expectation values at order 12** (`ea_prime_third_expectation_o13_23S.json`): −17.150 618 528, which is −5.42 × 10⁻⁷ from order 10. Q_f and Q_g each move by their regular +5.34 × 10⁻⁷; X_f3 by +1.3 × 10⁻⁹ and X_g3 by −5.0 × 10⁻⁹. At Ω = 12 the step is −5.33 × 10⁻⁷, so the two differ by 9 × 10⁻⁹ (at Ω = 14: 6.3 × 10⁻⁷).
+- **Coefficient test** (`ea_prime_third_coefficients_o13.json`): every coefficient of ψ moved by one unit in its last place changes the expectation part by +7.9 × 10⁻⁸ and +2.4 × 10⁻⁸ (almost all in X_g3). At Ω = 12 the same test gave at most 1.8 × 10⁻⁹, at Ω = 14 up to 7.4 × 10⁻⁷.
+- **Rounding test** (run 10's probe): two summation orders differ by 7.2 × 10⁻⁹.
+
+### 17c. What the rule makes of the row: a value
+
+- **Every check holds.** The four standing checks; the check at a fixed state; (a) 9.7 × 10⁻⁸ against 8.2 × 10⁻⁷; (b) 1.75 × 10⁻⁸ against 7.0 × 10⁻⁸; (c) 9 × 10⁻⁹ against 10⁻⁷. Both rounding terms pass the guard: A = 7.2 × 10⁻⁹, B = 7.9 × 10⁻⁸.
+- **E′_A = −17.189 815 033 with u = 1.36 × 10⁻⁶** (= 2 × 9.70 × 10⁻⁸ + 2 × 5.42 × 10⁻⁷ + 7.2 × 10⁻⁹ + 7.9 × 10⁻⁸). Four fifths of u is the quadrature term.
+- **It is the project's E′_A row.** Its u is forty times smaller than that of the one-term value (5.5 × 10⁻⁵) and eighty times smaller than that of the two-term value (1.1 × 10⁻⁴), so run 9's criterion makes it the project's row. The two older values stay in the table as cross-checks.
+- **Against our older values.** It lies 4.8 × 10⁻⁵ below the two-term value (0.43 of that value's u) and 7.4 × 10⁻⁵ below the one-term value (1.35 of its u). So the u of the one-term value, twice its last basis step, did not cover what that slowly converging sum still lacked. This is a measured case of the standing rule for u being too small for a slow sum.
+- **Run 9's question to the owner no longer decides anything.** The row of Ω = 12, which run 9 proposed to read (−17.189 814 9 with 2.7 × 10⁻⁶), lies 9.7 × 10⁻⁸ from the new value.
+
+### 17d. The totals and the comparison (`e6_total_23S.py`, `compare_w2_output.txt`; run after 4e7657a was pushed)
+
+| Row | Ours | u | Published | Difference | U | Verdict |
+|---|---|---|---|---|---|---|
+| E′_A (three terms, Ω = 13; the project's row) | −17.189 815 033 | 1.4 × 10⁻⁶ | −17.189 809(10), P06 Table II | −6.0 × 10⁻⁶ | 1.1 × 10⁻⁵ | **agree** |
+| E′_A, two terms (cross-check) | −17.189 767 502 | 1.1 × 10⁻⁴ | the same | +4.2 × 10⁻⁵ | 1.2 × 10⁻⁴ | agree |
+| E′_A, one term (cross-check) | −17.189 740 996 | 5.5 × 10⁻⁵ | the same | +6.8 × 10⁻⁵ | 6.5 × 10⁻⁵ | in between |
+| mα⁶ subtotal | −0.161 383 279 | 2.3 × 10⁻⁶ | −0.161 377(10) | −6.3 × 10⁻⁶ | 1.2 × 10⁻⁵ | **agree** |
+| mα⁶ total | 3.496 344 962 | 2.4 × 10⁻⁶ | 3.496 351(10) | −6.0 × 10⁻⁶ | 1.2 × 10⁻⁵ | **agree** |
+| mα⁶ total, MHz | 65.234 993 | 4.4 × 10⁻⁵ | 65.235, PYP21 Table 6 | −7 × 10⁻⁶ | 5.4 × 10⁻⁴ | **agree** |
+
+- **Fifteen rows are compared: fourteen agree, one is in between.** The one in between is our own older one-term value, which the three-term value supersedes as an estimate of the same quantity. It stays in the table; whether it counts for the gate is the owner's call.
+- **Our E′_A is sharper than the published one** (u 1.4 × 10⁻⁶ against 1.0 × 10⁻⁵), and the total's U is now almost all the reference's. The total is forty-seven times sharper than after run 8 (u 1.1 × 10⁻⁴).
+- **Every row of the infinite-mass table now has a value that agrees.** For ln k₀ and mα⁵ that is a weak statement (u 5.4 × 10⁻⁵ and 0.97 MHz). This is not a gate decision.
+- The known direction of what is left: the value is the row at order 10, and at order 12 its expectation part lies 5.4 × 10⁻⁷ lower. The rule does not extrapolate; it counts twice that step in u.
+
+### 17e. Two diagnostics outside the rule, run after the comparison
+
+1. **The row of Ω = 13 at quadrature order 8** (`ea_prime_third_order8_o13_23S.json`; four blocks, `ea_prime_third_blocks/o13n8_p*.npz`): −17.189 803 601 = −0.039 197 067 + (−17.150 606 535). The second-order part moves by +1.92 × 10⁻⁵ from order 6 to 8 and by **+2.0 × 10⁻⁸ from order 8 to 10**, a thousand times less. The rule takes its quadrature step from the expectation part alone and cites 16g, which had measured this at Ω = 12 only (+1.7 × 10⁻⁸); now it is measured at the value's own Ω. The expectation part moves by −1.145 × 10⁻⁵ from order 8 to 10, as in every smaller basis.
+2. **Noise on the stored right-hand side of the row** (`ea_prime_third_noise.py` on the eight blocks; `ea_prime_third_noise_o13.json`): every component times 1 + ε × (standard normal), two draws per ε. ε = 10⁻¹⁸: −1.1 × 10⁻⁷ and −1.2 × 10⁻⁷; 10⁻¹⁷: −4.7 × 10⁻⁶ and −3.7 × 10⁻⁶; 10⁻¹⁶: −1.9 × 10⁻⁴ and −7.1 × 10⁻⁵. All six draws lower the second-order part. At ε = 10⁻¹⁸ that is some hundreds of times the effect at Ω = 12 (below 10⁻⁹) and a thirtieth of that at Ω = 14.
+- **What this says about the rule's term A (7.2 × 10⁻⁹).** Noise of ten rounding units of long double moves the second-order part by sixteen times A. The summation test is known to understate rounding (14a: eighteen times, once). So the true rounding error of the second-order part at Ω = 13 may be nearer 10⁻⁷ than 10⁻⁸. Two things speak for the smaller number: the effect grows about as ε^1.5, which gives some 4 × 10⁻⁹ at long double's own rounding unit; and the fixed-state fall (1.75 × 10⁻⁸) is a regular quarter of the fall before it, where noise of 10⁻⁷ would have made it larger, as it did at Ω = 14. Even 1.2 × 10⁻⁷ in place of A would raise u from 1.36 to 1.48 × 10⁻⁶ and change no verdict. I did not change u: the rule's terms were fixed in advance.
+- **Ω = 13 is the last basis this arithmetic can serve.** One basis further everything fails at once (16d). A value from Ω ≥ 14 needs the point quantities in long double and more than long double for the right-hand side (16f, item 3). I do not plan it: the comparison's U (1.1 × 10⁻⁵) is already almost all the published uncertainty.
+
+### 17f. Order of events, for the owner to judge (times in UTC)
+
+1. 06:08 to 06:14: journal, task entry, claims, sections 15 and 16, the code. No owner commit since run 10. No job run.
+2. 06:14:27, commit 393e4df: the rule of run 11, its code and a test on made-up rows, pushed. 06:15:04: four chains started, one per core: two blocks each, then one of the four follow-up jobs each.
+3. 06:25:07: the eight blocks done (293 to 308 s each). 06:28:55: assembly. 06:29:44: coefficient test; I saw its two draws in its log at 06:29 and 06:31, before the row was read. 06:30:15: fixed-state test. 06:31:57: expectation values at order 12. The rule's deadline was 07:12.
+4. 06:33:04: the row stored and the rule applied in one step. I had not read the row before that.
+5. 06:34:45, commit 4e7657a: row, blocks, the rule's outcome, tests, and the totals from our own rows, pushed.
+6. 06:34:47: `compare_w2.py`. 06:35:20, commit 09624fb: the comparison table.
+7. 06:35:43 to 06:45:35: the two diagnostics of 17e.
+8. During the waits (06:16 to 06:33 and after): the driver script and tests of 17g. No helium Bethe-logarithm number was computed.
+
+- Commit 4e7657a went out with one failing fast test (`test_committed_text_outputs_regenerate`: the stored comparison table was one commit behind, on purpose, and the test counted fourteen rows). 09624fb fixed it 35 seconds later. CI may show a failure for 4e7657a.
+- Two tests of run 10 said that the store holds no value and no row of Ω = 13. Both now state what was true in run 10 for run 10's rows, each with a note.
+- A comment in the test of the stored row, in 4e7657a, said that all three E′_A values lie "within the u of the older ones"; the line under it allowed 1.4 times u. The new value lies 1.35 u from the one-term value (17c). 09624fb replaced comment and line by a test of the two ratios.
+
+### 17g. The Bethe logarithm: a task for the DGX Spark (R3a; `bethe_family_spark.py`)
+
+- **Why now.** Since run 5 every further basis of the family of 9h has more than 1660 functions, beyond the sandbox's 30-minute guide (11a), and runs 5 to 10 postponed writing the task. With E′_A compared at 10⁻⁵, ln k₀ is the row with the widest u: 5.4 × 10⁻⁵, which makes mα⁵ uncertain by 0.97 MHz.
+- **What is written.** `helium/w2/bethe_family_spark.py` starts the existing `run_bethe_log.py` and `response.py` with fixed options; it holds no new physics code. Nine runs: the final basis F (B = 5, C = 2 below exponent 64, Ω_x = 8, Ω_S = 12) with 14, 18 and 22 rungs (3005, 3365 and 3725 functions), and at 14 rungs one run for each step the rule needs (B = 4; C = 1 and C = 0; Ω_x = 7 and 6; Ω_S = 14; 1796 to 3005 functions). 512 bits up to 3100 functions and 640 above. `--analyse` then writes the tables of `response.py top` (K = 10⁴ to 10⁹) and `response.py compare` for the nested pairs.
+- **The rule** is the one of 9h with the amendment of 10f, restated for this one final basis in the script's docstring, before any of its runs. The script computes no value; applying the rule is for a later run of R3.
+- **Choices made here, for the owner to judge.** C goes to 2 and Ω_x to 8, so that each of those directions has two steps inside the final family (a single step counts with twice its whole effect, and C's first step was 1.2 × 10⁻⁶). Whether they converge is not known: Ω_x did not at B = 3 (10c). If a direction does not converge, the rule's u says so.
+- **Cost (estimated, not measured):** the long step grows as N³; from 2470 s at 1663 functions and 320 bits (11a) that is a few hours for the smallest run and about a day for the largest, on one core each. Memory per run is not measured; I expect several GB for the largest, so `--jobs 5` is a safer start than 9.
+- **Tested here:** the list of runs against the rule's steps, the sizes, the options against `run_bethe_log.py`, and the whole path (run, then analyse) on a tiny family that means nothing (`tests/test_w2_bethe_spark.py`; the last test is marked slow).
+
+### 17h. Costs, and the plan for the next run (replaces 16f)
+
+Costs (seconds): eight blocks of 293 to 308 (four at a time); assembly 228; fixed-state test 306; expectation values at order 12: 415; coefficient test 278; order-8 row: four blocks of about 305 and 145 for the assembly; noise test 247. Nothing ran longer than seven minutes.
+
+Plan:
+
+1. **E′_A: no further computation is planned.** Its comparison is now limited by the published uncertainty. Open for the owner: the rule of this run (17a), and whether the one-term cross-check row stays in the table.
+2. **The recoil rows** (section 7, step 6), unless the owner says the gate does not need them (the question of scope in the task entry, open since run 10). Each is a new calculation: for mα⁵ the mass-polarization correction to the wave function, to D and to the Bethe logarithm; for mα⁶ the recoil operators of PYP16. Start with the first-order pieces, which need the perturbed wave function only.
+3. **The Bethe logarithm:** when the tables of R3a exist, apply the rule in the docstring of `bethe_family_spark.py`, push the value, then compare. Until then nothing more can be done for it in the sandbox.
+4. Optional, as before: E_D at Ω_D = 10; the noisy Ω = 18 row of E_Q; the point quantities in long double for E′_A at Ω ≥ 14.
