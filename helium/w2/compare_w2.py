@@ -103,6 +103,14 @@ ROWS = [
     # mass-polarization part by differences). Four of the seven parts have a value; the row
     # 'E^(6), (m/M)^1' still has none
     ("E_iv of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{iv}$'", "e6_recoil_iv_23S.json", "E_iv"),
+    # run 18: E_ii and E_iii, the second- and third-order terms with H_B and H_C of the same correction
+    # (recoil_e6_ii_iii.py; NOTES.md 24): -5 E_B and -5 E_C from the stretching, the mass-polarization
+    # parts by differences, and the cross sums with the recoil terms of H_B and H_C as PYP16 prints them
+    # (its eq. labels `49`, `50`). Six of the seven parts have a value; the row 'E^(6), (m/M)^1' still
+    # has none. For E_iii the rule's word is 'disagree': that is the arithmetic of the rule and NOT a
+    # confirmed disagreement (see the footer this script prints, and NOTES.md 24e)
+    ("E_ii of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{ii}$'", "e6_recoil_ii_iii_23S.json", "E_ii"),
+    ("E_iii of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{iii}$'", "e6_recoil_ii_iii_23S.json", "E_iii"),
 ]
 
 
@@ -166,6 +174,12 @@ def main():
         v = verdict(val, u, ref, u_ref)
         lines.append(f"{label:16s} {val:>24.15f} {u:>10.1e} {rec['printed']:>22s} {u_ref:>9.1e} {val - ref:>+11.2e} "
                      f"{u + u_ref:>9.1e}  {v}  [{unit}; u(ref): {how}; {rec['key']} {rec['location']}]")
+    if any(line.split("  [")[0].rstrip().endswith(" disagree") for line in lines):
+        # run 18: the first row with this word. The footer only says how to read it; it changes no verdict
+        lines += ["",
+                  "'disagree' in this table is the arithmetic of the rule only (|ours - reference| > 3 U). Under",
+                  "PREREGISTRATION.md section 2 a disagreement needs the independent checker and the expert reviewer;",
+                  "until then the row is an open question, and the error may be ours (helium/w2/NOTES.md 24e)."]
     text = "\n".join(lines) + "\n"
     (HERE / "compare_w2_output.txt").write_text(text)
     sys.stdout.write(text)

@@ -28,3 +28,9 @@ E_vii of E^(6,1)      -11.867154628200000     5.5e-5              -11.86715    5
 E_v of E^(6,1)        -58.048062116781870     4.5e-6              -58.04806    5.0e-6    -2.12e-6    9.5e-6  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{v}$', column '2^3S']
 E_vi of E^(6,1)        56.945687469119630     1.3e-6               56.94569    5.0e-6    -2.53e-6    6.3e-6  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{vi}$', column '2^3S']
 E_iv of E^(6,1)         0.018480338050500     1.6e-6                0.01848    5.0e-6    +3.38e-7    6.6e-6  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{iv}$', column '2^3S']
+E_ii of E^(6,1)         0.044462054117500     2.4e-5                0.04446    5.0e-6    +2.05e-6    2.9e-5  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{ii}$', column '2^3S']
+E_iii of E^(6,1)       -0.002440816875260     9.9e-6                0.02511    5.0e-6    -2.76e-2    1.5e-5  disagree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{iii}$', column '2^3S']
+
+'disagree' in this table is the arithmetic of the rule only (|ours - reference| > 3 U). Under
+PREREGISTRATION.md section 2 a disagreement needs the independent checker and the expert reviewer;
+until then the row is an open question, and the error may be ours (helium/w2/NOTES.md 24e).

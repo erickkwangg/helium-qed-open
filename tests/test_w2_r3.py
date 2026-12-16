@@ -207,7 +207,21 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 17: one more row, E_iv of the same correction (PYP16 Table 3; recoil_e6_iv.py; NOTES.md 23): the
     # first-order change of run 7's E_D under P^2/2. It agrees with U = 6.6e-6: twenty-four agree. Four of
     # the seven parts have a value
-    assert committed.count(" agree ") == 24 and "disagree" not in committed and "inconclusive" not in committed
+    # run 18: two more rows, E_ii and E_iii of the same correction (PYP16 Table 3; recoil_e6_ii_iii.py;
+    # NOTES.md 24). E_ii agrees with U = 2.9e-5: twenty-five agree. For E_iii the rule's word is
+    # 'disagree', the first in this table: ours is -0.002 441 against the printed 0.025 11. That is the
+    # arithmetic of the rule, not a confirmed disagreement (the table's footer says so; the blind
+    # checker and the expert have not looked, and the error may be ours). Six of the seven parts have a value
+    assert committed.count(" agree ") == 25 and "inconclusive" not in committed
+    rows_with_word = [line for line in committed.splitlines() if "  disagree  [" in line]
+    assert len(rows_with_word) == 1 and rows_with_word[0].startswith("E_iii of E^(6,1)")
+    assert "is the arithmetic of the rule only" in committed and "the error may be ours" in committed
+    eii_row = [line.split() for line in committed.splitlines() if line.startswith("E_ii of E^(6,1)")]
+    assert len(eii_row) == 1 and eii_row[0][3] == "0.044462054117500" and eii_row[0][9] == "agree"
+    assert eii_row[0][4:9] == ["2.4e-5", "0.04446", "5.0e-6", "+2.05e-6", "2.9e-5"]
+    eiii_row = [line.split() for line in committed.splitlines() if line.startswith("E_iii of E^(6,1)")]
+    assert len(eiii_row) == 1 and eiii_row[0][3] == "-0.002440816875260" and eiii_row[0][9] == "disagree"
+    assert eiii_row[0][4:9] == ["9.9e-6", "0.02511", "5.0e-6", "-2.76e-2", "1.5e-5"]
     eiv_row = [line.split() for line in committed.splitlines() if line.startswith("E_iv of E^(6,1)")]
     assert len(eiv_row) == 1 and eiv_row[0][3] == "0.018480338050500" and eiv_row[0][9] == "agree"
     assert eiv_row[0][4:9] == ["1.6e-6", "0.01848", "5.0e-6", "+3.38e-7", "6.6e-6"]
