@@ -44,6 +44,11 @@ small by a factor 1.35. Consequence: from run 2 on, my comparisons of the mα⁶
 ln k₀, the two recoil rows, E_ii, E_iii and E_i with the lead are **not blind**; the final table must
 say so. My own numbers do not depend on them: none of these is an input to any code here, and no rule
 below uses them. (Lesson: list the headings with `grep -n '^## '` and print only chosen line ranges.)
+**Breach 5, run 3 (2026-12-16, 19:04 UTC).** I repeated breach 3: following CLAUDE.md's first step, I printed
+the last 20,000 characters of JOURNAL.md before listing its headings. They held R3's run-20 and run-21
+entries in full: the quantities of breaches 1 and 3 again (the lead's E_i with its u, the two recoil rows,
+the mα⁶ and mα⁵ totals, ln k₀, the row counts), and no quantity I had not seen before. The rest of run 3
+printed only R3c's and R3d's task entries, the claims ledger's header and P-110, and my own files.
 
 ## 1. Source
 
@@ -255,7 +260,8 @@ them; the states themselves take seconds to rebuild with `solve_states.py <n> L|
 
 ## 4d. Run 3: the cusp defect of the hermitian b; criteria fixed before the diagnostic numbers
 
-Written at 19:21 UTC on 2026-12-16, before any E'_A number of run 3 was read. The four diagnostic runs
+Written and pushed (d90d20d, 19:20:14 UTC on 2026-12-16; an earlier version of this line said 19:21, which
+was wrong) before any E'_A number of run 3 was read. The four diagnostic runs
 (L(6), L(7), L(8), L5(8), `run_ea.py ... ladder2_ld --with-d`) were started at 19:09:51, and P(9),
 P(10) at 19:19:27; none had finished.
 
@@ -281,6 +287,60 @@ Criteria for the form of b in the next rule (EA-2), fixed now:
 - The pruned bases P(n) (`solve_states.py`, kind 'P') are a test of conditioning: they qualify for EA-2
   only if P(9) and P(10) pass C3.
 - Closeness to P06's published value (known to me) is not a criterion. No comparison is made here.
+
+## 4e. Run 3: what the diagnostic shows (read after 4d was pushed)
+
+Points: `run_ea.py <state> ladder2_ld --with-d --save` (b and d in long double), then `ea_defect.py` (D on a
+graded 1D rule; one arb solve per point for all forms, two 1e-17 noise draws per form), then `ea_diag.py`
+(table and the criteria of 4d; `out/ea_diag_run3.json`). E'_A, in parentheses the larger noise shift:
+
+| Basis | N | b | b + d | b - D | b + d - D |
+|---|---|---|---|---|---|
+| L(6) | 205 | -17.310130720 (4e-12) | -17.309650816 (4e-12) | -17.236878108 (7e-12) | -17.237530329 (7e-12) |
+| L(7) | 315 | -17.197201519 (9e-10) | -17.197134567 (9e-10) | -17.176951551 (2e-10) | -17.177007264 (4e-10) |
+| L(8) | 460 | -17.186677681 (4e-06) | -17.186666748 (4e-06) | -17.183028218 (6e-06) | -17.183035926 (3e-06) |
+| L5(8) | 480 | -17.242868843 (3e-06) | -17.242832431 (2e-05) | -17.171179841 (5e-06) | -17.171198008 (2e-06) |
+| P(9) | 371 | -17.196839512 (2e-11) | -17.196826447 (2e-11) | -17.155272023 (3e-12) | -17.155275815 (1e-11) |
+
+**Outcome of the criteria of 4d: no form passes.** All four fail C1 (depth): adding the pair (2560, 4/5) at
+n = 8 moves E'_A by -0.056 (b, b + d) or +0.012 (b - D, b + d - D), more than the last degree step
+(+0.0105, or -0.0061). C2 and C3 pass for all four. So, as fixed in 4d, there is no rule EA-2 from these
+forms; the next route is P06's point-by-point form (below). P(10) was stopped unfinished (time), so the
+P test of 4d is incomplete. Nothing here has been compared with a published or lead value.
+
+What else the points show:
+1. **D is real and large.** At L(6) it moves E'_A by +0.073; at L5(8) by +0.072, which removes the -0.056
+   depth step of run 2 but overshoots. d (the left-out term of section 4) is small: at most 5e-4.
+   The cusp ratio -psi_1/psi at r1 = 0 is off from Z = 2 by up to 11 % (L(6), rho = 0.5) and by 0.5 to 1.4 %
+   at L(8), L5(8): the bases do not enforce the cusp, so every form whose b feels the cusp error near the
+   nucleus (all four do: p1^4 acts on psi in all of them) moves by hundredths between bases.
+2. **The bases disagree with each other by hundredths in every form:** with b - D, L(8) gives -17.183,
+   L5(8) -17.171 and P(9) -17.155. The spread is far larger than any noise shift. These forms cannot give
+   E'_A to better than a few hundredths on these bases.
+3. **Rounding: the pruning works.** P(9) has 371 functions (L5(9): 680) and the same 2³S energy to 2e-12
+   (-2.175229377535 against -2.175229377536); its noise shifts are 2e-11, against 1.6 to 3.4 for the n = 9
+   bases of rule EA-1. Keeping only a <= 1, c <= 1 (a, c <= 2 for kappa = 10) in the steep pairs removes the
+   near-linear dependence.
+4. **The n = 9 failure of EA-1 is conditioning, not quadrature.** On run 2's L5(9) vector the graded 1D
+   delta rule moves E'_A by 8e-8 and D by 2e-3; every form still fails the noise probe by 1 to 8
+   (`out/eadef_L5_9_stored_b.json`: `ea_defect.py` on run 2's stored L5(9) vector, whose state was rebuilt).
+5. **The 1e-17 probe understated the real error of the hermitian b.** The recomputed b differs from run 2's
+   stored b: by about 1e-16 relative for the soft functions, but by up to 5e-14 (L(6)) and 1e-12 (L(7))
+   for the 640 functions, and in every part, the delta part included. That part depends only on psi's
+   coefficients and a fixed 1D rule, so the two runs' psi must differ at a level the energy does not show;
+   the b code did not change and the solver starts from a fixed vector. **Not explained.** E'_A(b) moved by
+   2e-13 (L(6)), 1e-9 (L(7)), 2.4e-5 (L(8): -17.186 677 7 against run 2's -17.186 702 0) and 3.4e-6
+   (L5(8)). At L(8) that is three times the probe's 9e-6. A guard on b's rounding must compare two
+   independent evaluations, not add noise.
+
+Next route (fixed in 4d, before these numbers): b from P06's explicit H'_A psi (eq. label `11`), point by
+point: h in double, phi_i and the sums in long double (`run_ea.py <state> <quad>_p06ld`, written in run 3;
+at single Omega 6 it reproduces run 1's double-precision value, -15.520 162 972 2, to 3e-12). In that form
+p1^4 never acts on psi alone (P06 rewrites it as (E - V)^2 and p1^2 p2^2), so the cusp error enters more
+weakly. On the pruned bases P(n), which pass the rounding probe. Before a rule EA-3: one trial pair,
+P(9) and P(10) in the P06 form, and a second evaluation of b (another chunking or quadrature order) as the
+rounding guard; then the rule, then its points. Cost: about 4 CPU-s per basis function per point in long
+double on 'ladder2' (1.6 million points per ordering); P(10) is about 30 CPU-minutes.
 
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 

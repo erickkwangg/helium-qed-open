@@ -2173,3 +2173,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E′_A first: measure the left-out term for the steepest functions, get the largest bases past the rounding check (higher precision, or fewer near-duplicate functions), then a new rule that says it knows these points. E_B and E_C, under a rule written and pushed before their points: bases with steep inner functions, as for E′_A. Then E_D (a third basis type), ln k₀ and the mα⁵ row, the recoil rows. The comparisons with the lead and the papers come last. `helium/checks/r3c/NOTES.md` sections 4c, 5 and 6.
 - Status: in progress (a task of many runs)
+
+## 2026-12-16 20:05 UTC — R3c Blind check of the W2 lower orders (run 3)
+- Did:
+  - CI first: the latest full run on main passed (6c916be). Nothing to fix.
+  - Worked on E′_A, the second-order term that got no value in run 2.
+  - Found by operator algebra why the steepest basis functions misbehave. My form of the input vector b carries a "cusp defect" D: a delta-function term that vanishes only for an exact wave function. Wrote `ea_defect.py` to compute it, with 4 tests.
+  - At 19:20:14, before any number of this run came in, I pushed the criteria for choosing among four forms of b (with or without D, with or without run 2's left-out term d).
+  - Recomputed five bases in long double, all four forms each (4 cores, about 50 minutes).
+  - Tried a pruned basis family P(n): the steep functions keep only low powers of r₁ and r₁₂.
+  - Wrote the fallback that the criteria name: P06's own formula, evaluated point by point, with the sums in long double. It reproduces run 1's value on a small basis.
+  - Tests: the fast set, 621 passed, 6 skipped (20 minutes, sharing the CPU). My new test file: 4 passed.
+- Found:
+  - **No form of b passes, so E′_A still has no value.** In every form, adding the steepest functions moves E′_A by more than the last step in basis size. Different bases disagree by a few hundredths.
+  - The cusp defect is real: removing it moves E′_A by +0.07 on two bases. The left-out term d is small (at most 0.0005).
+  - **The pruned basis fixes the rounding problem.** P(9) has 371 functions instead of 680, gives the same energy to 2 × 10⁻¹², and its noise test moves E′_A by 2 × 10⁻¹¹ instead of 1.6 to 3.4.
+  - Run 2's failure at the largest bases came from near-duplicate basis functions, not from a coarse one-dimensional integration rule. That rule moves E′_A by only 8 × 10⁻⁸.
+  - Run 2's rounding check was too weak. Recomputing the same b gave relative differences up to 10⁻¹² in the steepest functions. At L(8) that moved E′_A by 2.4 × 10⁻⁵, three times what the check allowed for. I could not find the cause.
+  - I stopped one computation (P(10)) unfinished, for time.
+  - Blindness: I repeated run 2's slip. I printed the end of the journal before listing its headings, and it showed R3's last entries again. I saw nothing I had not seen before. NOTES.md section 0 records it.
+  - **For the owner:** CLAUDE.md's first step ("read the last few entries of JOURNAL.md") keeps showing a blind checker the lead's numbers. I repeat run 2's proposal: a checker lists the headings first and skips the lead's entries, or the preflight tool tells it to.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: P06's formula on the pruned bases. First P(9) and P(10) as a trial, with a second independent evaluation of b as the rounding check. Then a rule for E′_A, pushed before its points. Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4d and 4e.
+- Status: in progress (a task of many runs)
