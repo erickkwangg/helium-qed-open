@@ -1440,7 +1440,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Started E′_A, the largest missing term of the mα⁶ table (first item of run 4's plan), and got a first value.
   - In the background, the two Bethe-logarithm runs that test run 4's prediction (second item).
   - Pushed our E′_A number before running the comparison on it. The comparison ran once.
-  - Tests: the fast set (436 passed, 6 skipped, 14 minutes beside the running jobs) without my own file; then my file `tests/test_w2_r3.py` in full (26 tests) and the new slow file `tests/test_w2_r3_slow.py` (1 test, 37 s). The slow suite was left to CI.
+  - Tests: the fast set (436 passed, 6 skipped, 14 minutes beside the running jobs) without my own file; then my file `tests/test_w2_r3.py` in full (27 tests) and the new slow file `tests/test_w2_r3_slow.py` (1 test, 37 s). The slow suite was left to CI.
 - Found (all estimates; preregistered work; not blind, I knew the published values):
   - **E′_A = −17.189 73, u 0.000 14. Published: −17.189 809(10).** The difference is 0.000 08. By the preregistered rule the two "agree". Seven rows are now compared, and all seven agree.
   - **The direct way does not work.** E′_A is a sum over all the ways the atom can be disturbed. Done directly with our functions it gives −14.8, −15.5, −15.9, −16.2 as the basis grows, and is nowhere near its end. The reason is a logarithm at each nucleus, which our functions describe badly.

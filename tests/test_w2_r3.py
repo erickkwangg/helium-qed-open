@@ -689,3 +689,23 @@ def test_run5_b_direction_with_the_larger_s_state():
     for r in (b34, b45):
         assert all(c["p2_deficit"] > 0 and c["trace"] < 1e-30 for c in r["checks"].values())
     assert len(rows) == 9
+
+
+def test_log_rule_is_h5_rule_with_more_panels():
+    """ea_prime.log_rule with H5's own panel fractions returns symmetric_rule's points and weights; with
+    its default fractions it only adds points (4% at order 4), all of them close to a nucleus."""
+    import numpy as np
+
+    import ea_prime as ea
+    import quadrature as qd
+
+    h5 = qd.symmetric_rule(4)
+    same = ea.log_rule(4, fractions=(1e-3, 0.01, 0.05, 0.3, 0.7))
+    assert all(np.array_equal(a, b) for a, b in zip(h5[:4], same))
+    more = ea.log_rule(4)
+    assert 1.03 < more[0].size / h5[0].size < 1.06
+    # both rules integrate a smooth function alike: exp(-2 r1 - 2 r2) over both electrons' space gives pi^2
+    f_old = float(np.sum(h5[3] * np.exp(-2 * h5[0] - 2 * h5[1])))
+    f_new = float(np.sum(more[3] * np.exp(-2 * more[0] - 2 * more[1])))
+    assert abs(f_new / f_old - 1) < 1e-6 and abs(f_new / mpmath.pi**2 - 1) < 1e-4
+    assert min(more[0].min(), more[1].min()) < h5[0].min()
