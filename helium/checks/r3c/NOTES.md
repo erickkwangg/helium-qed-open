@@ -431,6 +431,49 @@ rule 'ladder3' (graded to 2^-20; 2,368,000 points per ordering). `run_ea_sep.py 
 What will be read: the steps d1 = E(+10240) - E(10, 8) and d2 = E(+10240, 40960) - E(+10240); both must be
 <= 0 (monotone, U1 of 4g); their ratio. No value of E'_A is formed from them, and no comparison is made.
 
+## 4i. Run 4: what the trial of 4f and the points of 4g show (read after 4f, 4g were pushed)
+
+`ea_trial4.py` applies the criteria as written (`out/ea_trial_run4.json`). E'_A for the pruned bases P(n), each
+basis giving both psi and the response (`out/ea_P_<n>_ladder2_p06c.json`); last column, the first-order
+<psi|h>, which must approach E^(4) = -2.164 477 99 (section 3):
+
+| n | N | b (P06 form) | b + bc(gamma=4) | b + bc(gamma=16) | <psi|h> |
+|---|---|---|---|---|---|
+| P(7) | 221 | -17.185534729 | -17.181561245 | -17.177839249 | -2.164482897 |
+| P(8) | 291 | -17.185571003 | -17.185461241 | -17.184333430 | -2.164478379 |
+| P(9) | 371 | -17.185583323 | -17.187242777 | -17.186737267 | -2.164477689 |
+| P(10) | 462 | -17.185620660 | -17.184758876 | -17.185024077 | -2.164478129 |
+
+**Outcome of 4f: no form passes.** T1 passes for all (largest noise shift 1.8e-10). T2 fails for all: the P06
+form's steps are -3.6e-5, -1.2e-5, -3.7e-5 (they do not shrink); the corrected forms' steps are 2e-3 to 6e-3
+and change sign. T3 passes (2.7e-4 at P(10)). As fixed in 4f, the next route is separate bases.
+
+What else the trial shows:
+1. **P06's form is far steadier than the hermitian forms.** Its four values span 8.6e-5; the four forms of runs 2
+   and 3 spread by hundredths over similar bases. In P06's form p1⁴ never acts on psi alone and there is no
+   delta function, so psi's errors at the nucleus enter weakly.
+2. **The cusp correction makes it worse.** On bases with steep functions, psi's cusp function at the nucleus
+   jumps from basis to basis (c(0.5) = -3.2e-4, 4.0e-4, 6.8e-5, -1.1e-4 for P(7) to P(10)), and the corrected
+   values follow it. So the hypothesis of 4f, that the 1/r1² coefficient drives the spread, is not supported
+   for P06's form. The correction is dropped.
+3. The P family adds degree at fixed exponents (up to 2560). Its steps say nothing about depth (4h).
+
+Separate bases (4g; `out/easep_single_10_R<n>_ladder2.json`; psi = S(10), <psi|h> = -2.164 477 56):
+
+| psi, response | N | b (P06 form) | b + bc(gamma=4) | b + bc(gamma=16) |
+|---|---|---|---|---|
+| S(10), R(10; 8) | 412 | -17.185599161 | -17.185616114 | -17.185607443 |
+| S(10), R(10; 10) | 462 | -17.185609532 | -17.185626541 | -17.185617871 |
+
+**Outcome of 4g: U1 and U2 pass; U3 was not computed.** The point (8, 10) was stopped at 20:31 UTC unfinished,
+to free the CPU (the trial was slower than estimated). With psi fixed, the larger response basis lowers E'_A by
+1.04e-5, as the bound requires; the noise shifts are at most 1.4e-10. For this smooth psi the cusp correction
+is small (-1.7e-5 for gamma = 4, -8.7e-6 for gamma = 16) and the response step is the same in all three forms.
+As fixed in 4g, the next rule (EA-3) uses separate bases.
+
+Cost: P06's h at every point dominates (0.3 to 0.6 s per 1,500 points for a six-pair psi). P(10) took 2,100 s
+and the separate-bases points 1,330 s and 1,370 s of wall time, all while sharing 4 cores with 5 to 7 jobs.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,

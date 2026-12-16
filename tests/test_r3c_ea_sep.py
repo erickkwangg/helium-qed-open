@@ -75,3 +75,15 @@ def test_monotone_in_the_response_basis(tmp_path):
     assert vals[1] <= vals[0] + 1e-12 * abs(vals[0])
     assert vals[2] <= vals[1] + 1e-12 * abs(vals[1])
     assert vals[2] < vals[0]
+
+
+def test_deep_pairs(tmp_path):
+    """--deep adds, per exponent, the 12 functions of a + b + c <= 3 with a, c <= 1, after the P(n) pairs."""
+    path, d = small_state(tmp_path)
+    base = run_ea_sep.response_primitives(d["primitives"], 4)
+    deep = run_ea_sep.response_primitives(d["primitives"], 4, (10240, 40960))
+    assert deep[:len(base)] == base
+    extra = deep[len(base):]
+    assert len(extra) == 24
+    assert {p[3] for p in extra} == {"10240", "40960"}
+    assert all(p[0] <= 1 and p[2] <= 1 and p[0] + p[1] + p[2] <= 3 for p in extra)
