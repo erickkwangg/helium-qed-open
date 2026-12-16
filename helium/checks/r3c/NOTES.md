@@ -339,8 +339,9 @@ at single Omega 6 it reproduces run 1's double-precision value, -15.520 162 972 
 p1^4 never acts on psi alone (P06 rewrites it as (E - V)^2 and p1^2 p2^2), so the cusp error enters more
 weakly. On the pruned bases P(n), which pass the rounding probe. Before a rule EA-3: one trial pair,
 P(9) and P(10) in the P06 form, and a second evaluation of b (another chunking or quadrature order) as the
-rounding guard; then the rule, then its points. Cost: about 4 CPU-s per basis function per point in long
-double on 'ladder2' (1.6 million points per ordering); P(10) is about 30 CPU-minutes.
+rounding guard; then the rule, then its points. Cost: about 5 CPU-s per basis function per point in long
+double on 'ladder2' (1.6 million points per ordering; L(8): about 2,300 CPU-s for 460 functions); P(10) is
+about 40 CPU-minutes.
 
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
