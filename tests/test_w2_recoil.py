@@ -238,8 +238,9 @@ def test_formula_check_is_labelled_and_regenerates(capsys):
         line = [ln for ln in table.splitlines() if ln.startswith(label)]
         assert len(line) == 1 and "not computed yet" in line[0]
     assert not (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
-    assert [r[0] for r in cw.ROWS[-5:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3",
-                                           "E^(5), (m/M)^1", "E^(6), (m/M)^1"]
+    # run 13 added one row after these five: E_vii, a part of the m alpha^6 recoil correction
+    assert [r[0] for r in cw.ROWS[-6:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3",
+                                           "E^(5), (m/M)^1", "E^(6), (m/M)^1", "E_vii of E^(6,1)"]
 
 
 # ------------------------------------------------------------------------------------------------

@@ -187,7 +187,9 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 11: fifteen rows. The project's E'_A row is now the sum with three terms taken out (Omega = 13); the
     # sums with two terms and with one term follow it as cross-checks (NOTES.md 17). Fourteen rows agree
     # run 12: eighteen rows with a value. The three new ones (E^(2) at (m/M)^1, ^2, ^3) agree, so seventeen agree
-    assert committed.count(" agree ") == 17 and "disagree" not in committed and "inconclusive" not in committed
+    # run 13: one more row, E_vii of the m alpha^6 recoil correction (PYP16 Table 3), which agrees: eighteen agree
+    assert committed.count(" agree ") == 18 and "disagree" not in committed and "inconclusive" not in committed
+    assert sum(line.startswith("E_vii of E^(6,1)") and " agree " in line for line in committed.splitlines()) == 1
     recoil = [line for line in committed.splitlines() if line.startswith("E^(2), (m/M)^")]
     assert len(recoil) == 3 and all(" agree " in line for line in recoil)
     # run 8: the E'_A sum with one term taken out is kept as a cross-check. It is the only row that is

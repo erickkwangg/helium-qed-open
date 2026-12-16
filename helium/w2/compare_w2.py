@@ -82,6 +82,10 @@ ROWS = [
     ("E^(2), (m/M)^3", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^3'", "recoil_e5_23S.json", "E23_MHz"),
     ("E^(5), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^5$' in the 2^3S block, column '(m/M)^1'", "e5_recoil_23S.json", "E51_MHz"),
     ("E^(6), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^6$' in the 2^3S block, column '(m/M)^1'", "e6_recoil_23S.json", "E61_MHz"),
+    # run 13: E_vii, the contact part of the m alpha^6 recoil correction (one of the seven parts of
+    # PYP16's Table 3; recoil_e6_vii.py), with the operators as PYP16 prints them. The row above it
+    # stays without a value: E_i to E_vi are not computed
+    ("E_vii of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{vii}$'", "e6_recoil_vii_23S.json", "E_vii"),
 ]
 
 
