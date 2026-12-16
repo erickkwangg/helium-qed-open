@@ -75,8 +75,9 @@ ROWS = [
     ("E^(6) total", "alpha^6 m", "P06", "row 'Total'", "e6_total_23S.json", "E6_total"),
     ("E^(6), (m/M)^0", "MHz", "PYP21", "row '$\\alpha^6$' in the 2^3S block, column '(m/M)^0'", "e6_total_23S.json", "E6_MHz"),
     # run 12: the recoil rows. The nonrelativistic m/M series is a by-product of the state perturbed
-    # by the nuclear kinetic energy (recoil_e5.py). The m alpha^5 and m alpha^6 recoil rows have no
-    # value yet: their files do not exist, so they are listed as "not computed yet"
+    # by the nuclear kinetic energy (recoil_e5.py). The m alpha^5 recoil row has a value since run 13
+    # (recoil_y.py: c0 + c1 y with this project's own y). The m alpha^6 recoil row has none: its file
+    # does not exist, so it is listed as "not computed yet"
     ("E^(2), (m/M)^1", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^1'", "recoil_e5_23S.json", "E21_MHz"),
     ("E^(2), (m/M)^2", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^2'", "recoil_e5_23S.json", "E22_MHz"),
     ("E^(2), (m/M)^3", "MHz", "PYP21", "row '$\\alpha^2$' in the 2^3S block, column '(m/M)^3'", "recoil_e5_23S.json", "E23_MHz"),

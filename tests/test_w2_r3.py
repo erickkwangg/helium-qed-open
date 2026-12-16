@@ -181,15 +181,22 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 3 enlarged u of ln k0 by run 2's rule (one more Omega_bulk step), verdicts unchanged
     # run 12: the recoil rows were added. The three nonrelativistic ones have values; the m alpha^5 and
     # m alpha^6 recoil rows are listed as not computed (NOTES.md 18). Before run 12 this count was 0
-    assert committed.count("not computed yet") == 2
+    # run 13: the m alpha^5 recoil row has a value (NOTES.md 19d); the m alpha^6 recoil row has none
+    assert committed.count("not computed yet") == 1
+    assert sum(line.startswith("E^(6), (m/M)^1") and "not computed yet" in line for line in committed.splitlines()) == 1
     # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added); thirteen since run 7
     # (E_D, and the m alpha^6 subtotal, total and total in MHz formed from the stored rows)
     # run 11: fifteen rows. The project's E'_A row is now the sum with three terms taken out (Omega = 13); the
     # sums with two terms and with one term follow it as cross-checks (NOTES.md 17). Fourteen rows agree
     # run 12: eighteen rows with a value. The three new ones (E^(2) at (m/M)^1, ^2, ^3) agree, so seventeen agree
     # run 13: one more row, E_vii of the m alpha^6 recoil correction (PYP16 Table 3), which agrees: eighteen agree
-    assert committed.count(" agree ") == 18 and "disagree" not in committed and "inconclusive" not in committed
+    # run 13, later: the m alpha^5 recoil row, c0 + c1 y with our own y, agrees: nineteen agree. Its U is
+    # 1.6e-3 MHz, three times the reference's half last digit, so it is a weak statement (NOTES.md 19d)
+    assert committed.count(" agree ") == 19 and "disagree" not in committed and "inconclusive" not in committed
     assert sum(line.startswith("E_vii of E^(6,1)") and " agree " in line for line in committed.splitlines()) == 1
+    e51 = [line.split() for line in committed.splitlines() if line.startswith("E^(5), (m/M)^1")]
+    assert len(e51) == 1 and e51[0][2] == "-0.799735420388000" and e51[0][8] == "agree"
+    assert e51[0][3:8] == ["1.1e-3", "-0.800", "5.0e-4", "+2.65e-4", "1.6e-3"]
     recoil = [line for line in committed.splitlines() if line.startswith("E^(2), (m/M)^")]
     assert len(recoil) == 3 and all(" agree " in line for line in recoil)
     # run 8: the E'_A sum with one term taken out is kept as a cross-check. It is the only row that is

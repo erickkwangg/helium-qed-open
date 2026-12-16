@@ -232,12 +232,15 @@ def test_formula_check_is_labelled_and_regenerates(capsys):
     capsys.readouterr()
     assert "NOT the gate comparison" in committed and "K19" in committed
     assert str(fc.K19_A1_23S) == "0.004785558"
-    # the comparison table lists the m alpha^5 and m alpha^6 recoil rows as not computed
+    # the comparison table lists the m alpha^6 recoil row as not computed. Until run 13 the m alpha^5
+    # recoil row was listed so too; it now has a value, from this project's own y (NOTES.md 19d),
+    # and the formula check above, with K19's printed y, is still not a row of the table
     table = (W2 / "compare_w2_output.txt").read_text()
-    for label in ("E^(5), (m/M)^1", "E^(6), (m/M)^1"):
-        line = [ln for ln in table.splitlines() if ln.startswith(label)]
-        assert len(line) == 1 and "not computed yet" in line[0]
-    assert not (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
+    line = [ln for ln in table.splitlines() if ln.startswith("E^(6), (m/M)^1")]
+    assert len(line) == 1 and "not computed yet" in line[0]
+    line = [ln for ln in table.splitlines() if ln.startswith("E^(5), (m/M)^1")]
+    assert len(line) == 1 and "not computed yet" not in line[0]
+    assert (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
     # run 13 added one row after these five: E_vii, a part of the m alpha^6 recoil correction
     assert [r[0] for r in cw.ROWS[-6:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3",
                                            "E^(5), (m/M)^1", "E^(6), (m/M)^1", "E_vii of E^(6,1)"]
