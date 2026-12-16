@@ -1,0 +1,16 @@
+{
+ "file": "2S3_single_10.json",
+ "term": "E_B",
+ "omega": 6,
+ "pairs": "P",
+ "deep": [],
+ "deepcap": 3,
+ "N": 160,
+ "quad": "ladder3",
+ "E": -0.016471849136660034,
+ "noise 1e-13, two draws": [
+  -0.016471849137210996,
+  -0.01647184913622895
+ ],
+ "seconds": 134.8
+}

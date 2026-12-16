@@ -679,6 +679,29 @@ What will be read: (1) monotone: for each term, the point with the deep pair is 
 (relative 1e-13 on the double-precision b) moves each point by at most 1e-9 of its size, or long double is needed
 for b, as for E'_A; (3) the size of the depth step against the value (no threshold).
 
+Process note: the criteria commit (5e600dc, 22:11:20 UTC) was made before the four points were started
+(22:11:21), but its push failed (unstaged edits blocked the pull) and went through at 22:11:29, after they had
+started and before any of them finished (each took about 135 s).
+
+Reading (`out/eb_single_10_P_6*_ladder3.json`, `out/ec_single_10_P_6*_ladder3.json`; estimates, not values):
+
+| Term | n = 6, N = 160 | n = 6 + (10240), N = 172 | depth step | largest relative noise shift |
+|---|---|---|---|---|
+| E_B | -0.016 471 849 1 | -0.016 472 030 5 | -1.8e-7 | 3.3e-11 |
+| E_C | -0.001 106 022 9 | -0.001 106 113 5 | -9.1e-8 | 5.7e-11 |
+
+All three criteria pass: both steps fall; the noise probe moves each point by about 5e-11 of its size, so b in
+double precision is enough here; the first depth step is small (1e-5 and 8e-5 of the value), far smaller than
+for E'_A, where the source has a stronger singularity at the nucleus. So for E_B and E_C the degree and psi
+directions will likely dominate.
+
+## 5d. Run 5: the degree direction of the E_B and E_C trial; criteria fixed before its points
+
+Pushed before its four points were started. psi = S(10), rule ladder3; the P-even ladder at n = 7 and 8 with the
+pair (10240) (N = 233, 303), so with 5c the degree series n = 6, 7, 8 at one depth, for E_B and E_C. Read: each
+step falls (nested bases); the noise probe as in 5c; the ratio of the two degree steps (no threshold). A
+diagnostic only: no value, no comparison. The next run's rule EB-1 will say that it knows these points.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
