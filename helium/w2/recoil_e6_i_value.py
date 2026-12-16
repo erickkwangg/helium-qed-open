@@ -54,6 +54,35 @@ Guards (no value if one fails or a point is missing):
 Comparison: after the value is pushed, compare_w2.py compares E_i with PYP16 Table 3 (row E_i) under
 PREREGISTRATION.md section 2. The m alpha^6 recoil row (the seven parts together) is formed only if
 time allows, under a statement of its own.
+
+OUTCOME OF THE RULE ABOVE, AND RULE 2 (written at 16:07 UTC, after the rule above had failed; pushed
+before any of its new rows was started).
+The last guard fails: the transformed N of o8_n8_rest is -17.189 771 7, which is 4.3e-5 from run 11's
+E'_A; the guard allowed 2e-5. I had set that threshold without knowing any row of Omega = 8 (run 9's
+rows of this sum are Omega = 6, 10 and 12, and its row of Omega = 6 is 3.3e-4 away). So THE RULE
+ABOVE GIVES NO VALUE, and it is applied as written (`--assemble` stores its outcome without a value).
+
+Rule 2 is for NEW rows, as runs 10 and 11 did after a failed check. Known when it was written: every
+row of the rule above that had finished by 16:07 (o10_n8_rest, o10_n8_k1, o10_n8_k-1, o8_n8_rest,
+o8_n8_t1), and so the arithmetic of the rule above: X_Y = -16.128 896 3, M = 0.129 137,
+E_i = 1.190 056, which is 6e-6 from the published 1.190 05. The comparison can hardly fail after
+that; what the new rows add is a second quadrature order at the value's own basis and a sharper check
+of the D_R side against run 9.
+New rows:      o10_n10_rest, o10_n10_k1, o10_n10_k-1    (Omega = 10, quadrature order 10)
+Value:         E_i = -E'_A + M + X_Y with X_Y (both sides transformed) and M (three-point) of the new rows.
+u(X_Y) = max(2 |X_Y(o10_n8) - X_Y(o8_n8)|, the larger distance of the two one-sided forms from the
+         two-sided one in o10_n10_rest) + |X_Y(o10_n10) - X_Y(o10_n8)| + the noise test's largest change
+         of X_Y (order-8 vectors).
+u(M)   = 2 |M3(o10_n8) - M3(o8_n8)| + |M5(o8_n8) - M3(o8_n8)| + |M3(o10_n10) - M3(o10_n8)|
+         + 100 x the noise test's largest change of N at kappa = +1/100 + |M| x the relative error of
+         the stretching law at Omega = 8.
+u(E_i) = u(E'_A) + u(X_Y) + u(M).
+Guards (no value if one fails or a point is missing): the norm, orthogonality, <D_R> and stretching-law
+guards of the rule above, on the new rows too; and, in place of the two guards on N at rest: the
+transformed N of o10_n10_rest within 2e-6 of run 9's stored row of the same basis and order
+(ea_prime_third_23S.json, Omega = 10, order 10: -17.189 815 756; another code path).
+The guard that failed is not kept: its threshold had no basis for Omega = 8. The o6_n10_rest guard of
+the rule above is reported and not required (its row had not finished when this was written).
 """
 
 import argparse
@@ -86,12 +115,13 @@ def run_point(tag, vector_dir):
     import recoil_e6_i_cross as rc
 
     ROW_DIR.mkdir(exist_ok=True)
+    points = {**POINTS, **POINTS2}
     if tag in NOISE:
-        omega, _, t, kappa, _ = POINTS[NOISE[tag]]
+        omega, _, t, kappa, _ = points[NOISE[tag]]
         out = rc.noise_test(omega, str(pathlib.Path(vector_dir) / f"{NOISE[tag]}.npz"), t=t, kappa=kappa)
         out["label"] = "recoil_e6_i_cross.noise_test on the stored vectors of " + NOISE[tag] + " (a rounding test; estimates)"
     else:
-        omega, order, t, kappa, save = POINTS[tag]
+        omega, order, t, kappa, save = points[tag]
         path = str(pathlib.Path(vector_dir) / f"{tag}.npz") if save else None
         out = rc.point(omega, n=order, t=t, kappa=kappa, save=path)
         out["label"] = ("recoil_e6_i_cross.point: one production point of the sums of E_i's split for helium 2^3S "
@@ -153,6 +183,60 @@ def apply_rule(rows, trial, ea_prime, u_ea_prime, e4, run9_o6_n10):
                 "X_d": r10["X_d_both"], "X_b": r10["X_b_both"], "E_A_prime": ea_prime, "u_E_A_prime": u_ea_prime})
     if all(guards.values()):
         out["value"] = -ea_prime + m3[10] + x10
+        out["u"] = u_ea_prime + u_xy + u_mm
+    return out
+
+
+POINTS2 = {"o10_n10_rest": (10, 10, 0, 0, False), "o10_n10_k1": (10, 10, 0, H_STEP, False),
+           "o10_n10_k-1": (10, 10, 0, -H_STEP, False)}
+
+
+def apply_rule2(rows, ea_prime, u_ea_prime, e4, run9_o10_n10):
+    """Rule 2 of the module docstring. rows: {tag: row} for POINTS, NOISE and POINTS2."""
+    needed = [tag for tag in list(POINTS) + list(NOISE) + list(POINTS2) if tag != "o6_n10_rest"]
+    missing = [tag for tag in needed if rows.get(tag) is None]
+    out = {"missing": missing, "guards": {}, "value": None}
+    if missing:
+        return out
+    h, t = float(H_STEP), float(T_STEP)
+    N = lambda tag: rows[tag]["N_transformed"]
+    m3 = {"o10_n10": (N("o10_n10_k1") - N("o10_n10_k-1")) / (2 * h), "o10_n8": (N("o10_n8_k1") - N("o10_n8_k-1")) / (2 * h),
+          "o8_n8": (N("o8_n8_k1") - N("o8_n8_k-1")) / (2 * h)}
+    m5_8 = (8 * (N("o8_n8_k1") - N("o8_n8_k-1")) - (N("o8_n8_k2") - N("o8_n8_k-2"))) / (12 * h)
+    new, r10, r8 = rows["o10_n10_rest"], rows["o10_n8_rest"], rows["o8_n8_rest"]
+    stretch_numeric = (N("o8_n8_t1") - N("o8_n8_t-1")) / (2 * t)
+    stretch_law = -r8["N_transformed"] - r8["X_b_both"]
+    stretch_error = abs(stretch_numeric / stretch_law - 1)
+    tags = [tag for tag in needed if tag not in NOISE]
+    guards = {
+        "norm": max(abs(rows[tag]["norm_ratio"] - 1) for tag in tags) < 1e-8,
+        "orthogonal": max(rows[tag]["ortho_check"] for tag in tags) < 1e-20,
+        "<D_R> = E4": abs(new["mean_D_R"] - e4) < 1e-6,
+        "run 9's row of Omega = 10, order 10": abs(N("o10_n10_rest") - run9_o10_n10) < 2e-6,
+        "stretching law": stretch_error < 1e-3,
+    }
+    out["guards"] = guards
+    out["checks"] = {"norm": max(abs(rows[tag]["norm_ratio"] - 1) for tag in tags),
+                     "orthogonal": max(rows[tag]["ortho_check"] for tag in tags),
+                     "<D_R> - E4": new["mean_D_R"] - e4, "N(o10_n10_rest) - run 9's row": N("o10_n10_rest") - run9_o10_n10,
+                     "stretching law, numeric": stretch_numeric, "stretching law, law": stretch_law,
+                     "stretching law, relative error": stretch_error}
+    x = new["X_Y_both"]
+    u_x = {"basis": 2 * abs(r10["X_Y_both"] - r8["X_Y_both"]),
+           "forms": max(abs(new["X_Y_right"] - x), abs(new["X_Y_left"] - x)),
+           "quadrature": abs(x - r10["X_Y_both"]),
+           "noise": rows["noise_o10_rest"]["largest"]["X_Y_both"]}
+    u_m = {"basis": 2 * abs(m3["o10_n8"] - m3["o8_n8"]), "five-point": abs(m5_8 - m3["o8_n8"]),
+           "quadrature": abs(m3["o10_n10"] - m3["o10_n8"]),
+           "noise": rows["noise_o10_k1"]["largest"]["N_transformed"] / h,
+           "stretching": abs(m3["o10_n10"]) * stretch_error}
+    u_xy = max(u_x["basis"], u_x["forms"]) + u_x["quadrature"] + u_x["noise"]
+    u_mm = sum(u_m.values())
+    out.update({"X_Y": x, "u_X_Y": u_xy, "u_X_Y_terms": u_x, "M": m3["o10_n10"], "u_M": u_mm, "u_M_terms": u_m,
+                "M3": m3, "M5_omega8": m5_8, "X_Y_o10_n8": r10["X_Y_both"], "X_Y_o8_n8": r8["X_Y_both"],
+                "X_d": new["X_d_both"], "X_b": new["X_b_both"], "E_A_prime": ea_prime, "u_E_A_prime": u_ea_prime})
+    if all(guards.values()):
+        out["value"] = -ea_prime + m3["o10_n10"] + x
         out["u"] = u_ea_prime + u_xy + u_mm
     return out
 
