@@ -25,3 +25,4 @@ E^(5,1), run 13        -0.799735420388000     1.1e-3                 -0.800    5
 E^(6), (m/M)^1           not computed yet                            -0.030
 E_vii of E^(6,1)      -11.867154628200000     5.5e-5              -11.86715    5.0e-6    -4.63e-6    6.0e-5  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{vii}$', column '2^3S']
 E_v of E^(6,1)        -58.048062116781870     4.5e-6              -58.04806    5.0e-6    -2.12e-6    9.5e-6  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{v}$', column '2^3S']
+E_vi of E^(6,1)        56.945687469119630     1.3e-6               56.94569    5.0e-6    -2.53e-6    6.3e-6  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{vi}$', column '2^3S']

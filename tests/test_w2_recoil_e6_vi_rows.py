@@ -121,3 +121,41 @@ def test_stored_rows_pass_their_checks():
             assert abs(q["Q27_cartesian"] - STORED[o]["Q27"]) < 1e-11 and abs(q["OO"] - STORED[o]["OO"]) < 1e-11, o
             assert r6.guards(row, q, STORED) == []
         assert row["orders"] == {"high": 10, "low": 8} and row["h"] == "1/100" and row["t"] == "1/1000"
+
+
+def test_stored_value_is_what_the_rule_gives():
+    """e6_recoil_vi_23S.json holds what the rule returns from the stored rows; the rule gave a
+    value, so every guard held; and the numbers of NOTES.md 22."""
+    stored = json.loads((W2 / "e6_recoil_vi_23S.json").read_text())
+    res, note = r6.apply_rule(_rows(), STORED)
+    assert res is not None and stored["rule_outcome"] == note
+    for key, name, digits in (("E_vi", "E_vi", 16), ("A", "A", 16), ("delta_M_E4", "dE4", 14), ("S4", "S4", 16),
+                              ("M4", "M4", 14), ("X", "X", 16), ("Q40", "Q40", 14), ("Q41", "Q41", 14)):
+        assert stored["values"][key] == mp.nstr(res[name], digits), key
+    assert stored["u"]["E_vi"] == mp.nstr(res["u"]["E_vi"], 3) == "1.29e-6"
+    v, u = {k: mp.mpf(x) for k, x in stored["values"].items()}, {k: mp.mpf(x) for k, x in stored["u"].items()}
+    assert abs(v["E_vi"] - mp.mpf("56.94568746912")) < 1e-11
+    assert abs(v["Q40"] - mp.mpf("10.3245074403")) < 1e-10 and abs(u["Q40"] - mp.mpf("2.42e-6")) < 1e-8
+    assert abs(v["Q41"] - mp.mpf("0.151748051011")) < 1e-12 and u["Q41"] < 2e-9
+    assert abs(v["delta_M_E4"] - mp.mpf("0.0891851650178")) < 1e-12 and abs(u["delta_M_E4"] - mp.mpf("1.2e-6")) < 1e-8
+    # the three parts of delta_M E^(4): two of them cancel to 0.3 %
+    assert abs(v["delta_M_E4"] - (v["S4"] + v["M4"] + v["X4"])) < 1e-13 and v["X4"] == -v["X"]
+    assert abs(v["S4"] + v["X4"]) < 0.003 * v["S4"] and 0.04 < v["M4"] < 0.05
+    # E_vi in terms of the new pieces, and u as the rule adds it
+    q7 = STORED[18]["Q"][7]
+    assert abs(v["E_vi"] - (v["A"] + q7 / 2 * v["delta_M_E4"] + mp.mpf(3) / 16 * v["Q40"] - v["Q41"] / 4)) < 1e-13
+    assert abs(u["E_vi"] - (u["A"] + q7 / 2 * u["delta_M_E4"] + mp.mpf(3) / 16 * u["Q40"] + u["Q41"] / 4)) < 2e-8
+    # the basis steps of Q40 do not fall monotonically (NOTES.md 22c): -1.75e-6, then +1.20e-6
+    q40 = [mp.mpf(stored["rows"][str(o)]["Q40"]) for o in r6.OMEGAS]
+    assert abs(q40[1] - q40[0] + mp.mpf("1.7546e-6")) < 1e-9 and abs(q40[2] - q40[1] - mp.mpf("1.2014e-6")) < 1e-9
+    # <p^4> taken directly against run 2's reduction: the difference falls with the basis (reported only)
+    gap = [abs(mp.mpf(stored["rows"][str(o)]["P4_direct"]) - STORED[o]["P4_reduced"]) for o in (10, 12)]
+    assert gap[1] < gap[0] < 1e-6
+
+
+def test_e_v_and_e_vi_cancel_to_two_per_cent():
+    """The two first-order parts of the alpha^6 m^2/M correction, both from this project's own
+    numbers: their sum is 1.9 % of either (no reference value is used here)."""
+    ev = mp.mpf(json.loads((W2 / "e6_recoil_v_23S.json").read_text())["values"]["E_v"])
+    evi = mp.mpf(json.loads((W2 / "e6_recoil_vi_23S.json").read_text())["values"]["E_vi"])
+    assert abs(ev + evi + mp.mpf("1.1023746")) < 1e-6 and abs(ev + evi) < 0.02 * evi

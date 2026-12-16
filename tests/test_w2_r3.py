@@ -199,7 +199,13 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 15: one more row, E_v of the m alpha^6 recoil correction (PYP16 Table 3; recoil_e6_v.py;
     # NOTES.md 21), which agrees with U = 9.5e-6, twice the reference's half last digit: twenty-one agree.
     # Two of the seven parts of that correction have a value; the row itself still has none
-    assert committed.count(" agree ") == 21 and "disagree" not in committed and "inconclusive" not in committed
+    # run 16: one more row, E_vi of the same correction (PYP16 Table 3; recoil_e6_vi.py; NOTES.md 22),
+    # which agrees with U = 6.3e-6: twenty-two agree. Three of the seven parts have a value; E_v and
+    # E_vi cancel to 2 %, and their sum is checked below against the sum of the two printed values
+    assert committed.count(" agree ") == 22 and "disagree" not in committed and "inconclusive" not in committed
+    evi_row = [line.split() for line in committed.splitlines() if line.startswith("E_vi of E^(6,1)")]
+    assert len(evi_row) == 1 and evi_row[0][3] == "56.945687469119630" and evi_row[0][9] == "agree"
+    assert evi_row[0][4:9] == ["1.3e-6", "56.94569", "5.0e-6", "-2.53e-6", "6.3e-6"]
     assert sum(line.startswith("E_vii of E^(6,1)") and " agree " in line for line in committed.splitlines()) == 1
     ev_row = [line.split() for line in committed.splitlines() if line.startswith("E_v of E^(6,1)")]
     assert len(ev_row) == 1 and ev_row[0][3] == "-58.048062116781870" and ev_row[0][9] == "agree"

@@ -91,6 +91,10 @@ ROWS = [
     # order (27 terms; recoil_e6_v.py). It is the atom's own E_v, as PYP16's Table 3 lists it. Two of
     # the seven parts have a value now; the row 'E^(6), (m/M)^1' still has none
     ("E_v of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{v}$'", "e6_recoil_v_23S.json", "E_v"),
+    # run 16: E_vi, the first-order terms of the same correction in the unperturbed state (35
+    # expectation values; recoil_e6_vi.py). It cancels 98 % of E_v. Three of the seven parts have a
+    # value now; the row 'E^(6), (m/M)^1' still has none
+    ("E_vi of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{vi}$'", "e6_recoil_vi_23S.json", "E_vi"),
 ]
 
 
