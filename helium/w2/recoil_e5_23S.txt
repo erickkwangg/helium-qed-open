@@ -1,0 +1,26 @@
+R3 (W2), run 12: recoil rows of helium 2^3S that need the wave function only (estimates)
+x = m/M multiplies delta_M H = P^2/2; primes are d/dx at x = 0; h = 1e-4
+
+Omega    N      E^(2,1) = E_prime            E^(2,2)      E^(2,3)           Q1_prime         Q9_prime      <P(1/r1^3)>
+    8  235      2.182671509072735    -2.247610136518    2.3748199    -49.74895032507  -0.121354753466   -23.0225474982
+   10  411      2.182671508942537    -2.247610141524    2.3748198    -49.74890355493  -0.121354755731   -23.0225348809
+   12  658      2.182671508942809    -2.247610141528    2.3748198    -49.74890710091  -0.121354755833   -23.0225351403
+
+checks (no reference value): Hellmann-Feynman; quadrature norm, <1/r1>; shell norm, <1/r1>, Q1 from h/r^2;
+scaling check: error of a derivative in this basis, relative to the quantity (E, Q1, Q9)
+    8  HF -1.2e-15  norm +4.4e-16  Q53 -5.6e-16  shell: -5.9e-15 +4.0e-15 -1.8e-07  scaling: 6.9e-11 7.0e-07 1.8e-07
+   10  HF -1.2e-15  norm +4.2e-15  Q53 +1.1e-15  shell: -1.0e-15 +2.2e-15 -1.8e-07  scaling: 2.0e-14 1.4e-07 5.6e-09
+   12  HF -1.2e-15  norm -8.0e-15  Q53 -5.0e-15  shell: -1.7e-14 +0.0e+00 -1.8e-07  scaling: 1.3e-15 6.7e-09 6.5e-11
+
+values by the rule (the row of Omega = 12); u in brackets
+E^(2,1) = 2.182671508942809297328240 (5.46E-13);  helium minus He+: 164775.3541378128761719508 MHz (4.92E-7)
+E^(2,2) = -2.247610141527698499876349 (8.24E-12);  helium minus He+: -30.62007655351765960743859 MHz (1.02E-9)
+E^(2,3) = 2.374819788287433897833333 (1.25E-10);  helium minus He+: 0.006354432358211993165026412 MHz (2.12E-12)
+Q1' = -49.748907100913539245 (0.00000888);  mass-polarization part Q1' + 3 Q1 = 0.027306827001774592521 (0.00000933)
+Q9' = -0.12135475583339994000 (4.29E-9);  mass-polarization part Q9' + 3 Q9 = -0.0047702990004197700000 (4.53E-9)
+<P(1/r1^3)> = -23.022535140287456000 (5.21E-7)
+
+E^(5,1), helium minus He+(1s), = c0 + c1 * y with y = delta_M ln k0 + 1 (NOT computed here):
+  c0 = -2.24783227657883 (0.000403) m alpha^5 (m/M) = -0.7879185549 MHz (0.000141)
+  c1 = -7.04189377335766 m alpha^5 (m/M) = -2.468350875 MHz per unit of y
+  no value of the m alpha^5 recoil row is given, and nothing is compared for it

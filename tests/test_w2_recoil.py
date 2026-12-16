@@ -169,3 +169,49 @@ def test_rule_gives_no_value_without_its_rows_or_with_a_failed_check():
     assert abs(float(u["RN1"]) - (2e-6 + 1e-8)) < 1e-12
     # Q1': twice the step, the five-point term, and the scaling term times Q1
     assert abs(float(u["dQ1"]) - (2e-6 + 1e-7 + 1e-8 * 16.000001)) < 1e-11
+
+
+# ------------------------------------------------------------------------------------------------
+# the stored rows and what the rule makes of them (run 12)
+
+def _stored():
+    data = json.loads((W2 / "recoil_e5_23S.json").read_text())
+    return data, {r["omega"]: r for r in data["rows"]}
+
+
+def test_stored_rows_pass_their_checks_and_the_rule_gives_the_stored_values():
+    data, rows = _stored()
+    assert sorted(rows) == [8, 10, 12] and [rows[o]["N"] for o in (8, 10, 12)] == [235, 411, 658]
+    for r in rows.values():
+        assert (r["h"], r["t"], r["order"], r["order_low"]) == ("1/10000", "1/1000", 14, 10)
+        assert rc.checks_hold(r)
+        # each row file is the row in the assembled file
+        assert json.loads((W2 / "recoil_rows" / f"o{r['omega']}.json").read_text()) == r
+        c = r["checks"]
+        assert abs(c["hellmann_feynman"]) < 1e-14
+        assert max(abs(c[k]) for k in ("norm", "Q53", "shell_norm", "shell_Q53")) < 1e-12
+    q, u, note = rc.apply_rule(rows)
+    assert note == data["rule_outcome"] == "the row of Omega = 12"
+    for key in ("E21", "E22", "E23", "Q1", "dQ1", "Q9", "dQ9", "RN1"):
+        assert abs(float(q[key]) - float(data["values"][key])) <= 1e-13 * abs(float(q[key]))
+        assert abs(float(u[key]) - float(data["u"][key])) <= 5e-3 * float(u[key])
+    # the scaling law holds better with every basis: the error of a derivative, relative to the quantity
+    for key in ("E", "Q1", "Q9"):
+        errs = [rows[o]["checks"]["scaling_derivative_error"][key] for o in (8, 10, 12)]
+        assert errs[0] > errs[1] > errs[2] or errs[2] < 1e-9
+    # the exact scaling part is most of each derivative: Q1' = -3 Q1 + (mass polarization)
+    assert abs(float(data["values"]["dQ1"]) + 3 * float(data["values"]["Q1"])) < 0.05
+    assert abs(float(data["values"]["dQ9"]) + 3 * float(data["values"]["Q9"])) < 0.01
+
+    # the stored values (run 12), and what is NOT stored: no value of the m alpha^5 recoil row
+    v, e = data["values"], data["e5_recoil"]
+    assert v["E21"].startswith("2.1826715089428") and v["E22"].startswith("-2.2476101415")
+    assert v["E23"].startswith("2.37481978") and v["dQ1"].startswith("-49.748907")
+    assert v["dQ9"].startswith("-0.1213547558") and v["RN1"].startswith("-23.0225351")
+    assert v["E21_MHz"].startswith("164775.35413") and v["E22_MHz"].startswith("-30.620076")
+    assert v["E23_MHz"].startswith("0.00635443")
+    assert e["c0_MHz"].startswith("-0.78791855") and e["c1_MHz"].startswith("-2.46835087")
+    assert float(e["u_c0_MHz"]) < 2e-4
+    assert not any(k.startswith("E51") for k in v) and "not computed" in e["what"]
+    # c1 is -(4 Z/3) D: the coefficient of ln k0 in the infinite-mass row, by construction
+    assert abs(float(e["c1"]) + 4 * 2 / 3 * float(v["Q1"]) / (2 * math.pi)) < 1e-12
