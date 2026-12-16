@@ -134,3 +134,90 @@ def e4_triplet_s(Q, E, orbit_orbit, charge=Z):
     v2 = 2 * zc**2 * (Q["Q11"] + Q["Q12"]) - 4 * zc * Q["Q13"] + Q["Q8"]
     p4 = 4 * (v2 - 3 * E**2) - 2 * Q["Q27"]
     return -p4 / 8 + zc / 4 * Q["Q1"] - orbit_orbit / 2
+
+
+# ------------------------------------------------------------------------------------------------
+# Recoil: the coefficient of m/M in the m alpha^5 correction, and the nonrelativistic m/M series
+# (run 12)
+
+# M/m of the helium-4 nucleus as PYP21 (arXiv:2103.01037v2) uses it: Table 6 caption,
+# M/m = 7294.299 541 42(24), as listed in helium/targets/SOURCES.md section (b).
+MASS_RATIO = sp.Rational(729429954142, 10**8)
+
+dD, dR3, RN3, dlnk0 = sp.symbols("dD dR3 RN3 dlnk0", real=True)
+
+
+def e5_recoil_triplet():
+    """(script E)^(5,1) of a triplet state: the coefficient of m/M in (script E)^(5).
+
+    PPY17 (arXiv:1704.06902v4, helsum.tex lines 277 to 308) prints H^(5) and its 'recoil addition'
+        delta_M H^(5) = sum_a { (62/3 + ln alpha^-2 - 8 ln k0 - (4/Z) delta_M ln k0) (Z^2/3) delta^3(r_a)
+                                - (7 Z^2/(6 pi)) P(1/r_a^3) },
+    where delta_M ln k0 is the change of ln k0 'induced by the nonrelativistic kinetic energy'
+    delta_M H = P^2/2, P = -(p1 + p2) (their eq. (10)). The paper does not print E^(5,1) itself. By
+    the pattern of its printed E^(4,1) = 2 <H^(4) 1/(E - H)' delta_M H> + <delta_M H^(4)> I read
+        E^(5,1) = 2 <H^(5) 1/(E - H)' delta_M H> + <delta_M H^(5)>,
+    with ln k0 inside H^(5) held fixed (its change is the delta_M ln k0 term). This reading is
+    checked on hydrogen below (recoil_check_hydrogen_1s).
+
+    Symbols: D = <delta^3(r1) + delta^3(r2)>; dD and dR3: the first-order changes of D and of
+    <1/r12^3> under H -> H + x delta_M H (d/dx at x = 0, which is 2 <O 1/(E - H)' delta_M H>);
+    RN3 = <P(1/r1^3) + P(1/r2^3)> (the Araki-Sucher form at each nucleus, PPY17 lines 298 to 306);
+    dlnk0 = delta_M ln k0. Triplet state: every delta^3(r12) term and its change vanish.
+    """
+    second_order = e5_triplet().subs({D: dD, R3: dR3}, simultaneous=True)
+    first_order = (Z**2 / 3 * (sp.Rational(62, 3) + sp.log(alpha**-2) - 8 * lnk0 - 4 / Z * dlnk0) * D
+                   - sp.Rational(7, 6) * Z**2 / sp.pi * RN3)
+    return second_order + first_order
+
+
+def hydrogenic_1s_recoil_inputs():
+    """D, dD, RN3 and dlnk0 of the hydrogen-like 1s state, derived here (SymPy).
+
+    With H(x) = (1 + x) p^2/2 - Z/r the 1s function is that of charge Z with every length divided
+    by mu = 1/(1 + x): psi^2 = (mu Z)^3/pi exp(-2 mu Z r). So D(x) = (mu Z)^3/pi. Every energy is
+    multiplied by mu, and k0 is an energy, so ln k0(x) = ln k0(0) + ln mu.
+    <P(1/r^3)> = lim [int_eps rho(r)/r dr + rho(0)(gamma + ln eps)] with rho = 4 pi psi^2; by
+    parts this is rho(0) gamma - int_0^inf rho'(r) ln r dr (the test compares both forms)."""
+    r, x = sp.symbols("r x", positive=True)
+    mu = 1 / (1 + x)
+    density = (mu * Z) ** 3 / sp.pi * sp.exp(-2 * mu * Z * r)
+    d_of_x = density.subs(r, 0)
+    rho = (4 * sp.pi * density).subs(x, 0)
+    rn3 = rho.subs(r, 0) * sp.EulerGamma - sp.integrate(sp.diff(rho, r) * sp.log(r), (r, 0, sp.oo))
+    return {D: d_of_x.subs(x, 0), dD: sp.diff(d_of_x, x).subs(x, 0), dR3: sp.Integer(0),
+            RN3: sp.simplify(rn3), dlnk0: sp.diff(sp.log(mu), x).subs(x, 0)}
+
+
+def e5_recoil_hydrogenic_1s(lnk0_1s_z1):
+    """(script E)^(5,1) of the hydrogen-like 1s state from the same formula (one electron)."""
+    values = hydrogenic_1s_recoil_inputs()
+    values[lnk0] = lnk0_1s_z1 + sp.log(Z**2)
+    return e5_recoil_triplet().subs(values, simultaneous=True)
+
+
+def recoil_check_hydrogen_1s(lnk0_1s_z1):
+    """PPY17's formula on hydrogen-like 1s, minus what the hydrogen literature gives for the same
+    coefficient of m/M; must simplify to zero.
+
+    Literature (Eides, Grotch and Shelyuto, arXiv:hep-ph/0002158, REVIEW.TEX): the leading shift of
+    an S level is (4/3) [ln(m (Z alpha)^-2 / m_r) - ln k0(n) + 19/30] alpha (Z alpha)^4/(pi n^3)
+    (m_r/m)^3 m (eq. label `diracslope`, lines 1372 to 1378, gives the logarithm and the factor
+    (m_r/m)^3; the constant is the H^(5) of this file), and the recoil correction of order
+    (Z alpha)^5 (m/M) m is eq. label `totrecza5lamb` (lines 4959 to 4968; for n = 1, l = 0:
+    psi(2) - psi(1) = 1). Its term with M^2 ln(m/m_r) is of second order in m/M and is left out.
+    Units here: m alpha^5, so alpha (Z alpha)^4 -> Z^4 and (Z alpha)^5 -> Z^5."""
+    x = sp.symbols("x", positive=True)                        # m/M;  m_r/m = 1/(1 + x)
+    leading = (sp.Rational(4, 3) * (sp.log((1 + x) * alpha**-2 / Z**2) - lnk0_1s_z1 + sp.Rational(19, 30))
+               * Z**4 / sp.pi / (1 + x) ** 3)
+    reduced_mass = sp.diff(leading, x).subs(x, 0)
+    salpeter = (sp.Rational(2, 3) * sp.log(1 / (Z * alpha)) + sp.Rational(14, 3) * (sp.log(2) + 1 + sp.Rational(1, 2))
+                - sp.Rational(1, 9) - sp.Rational(8, 3) * lnk0_1s_z1) * Z**5 / sp.pi
+    return sp.simplify(sp.expand_log(e5_recoil_hydrogenic_1s(lnk0_1s_z1) - reduced_mass - salpeter, force=True))
+
+
+def nonrelativistic_recoil_hydrogenic(order):
+    """Coefficient of (m/M)^order in the nonrelativistic 1s energy -Z^2/(2 (1 + x)), x = m/M."""
+    x = sp.symbols("x")
+    series = sp.series(-Z**2 / (2 * (1 + x)), x, 0, order + 1).removeO()
+    return sp.Poly(series, x).coeff_monomial(x**order)
