@@ -1,0 +1,11 @@
+The m alpha^6 recoil row of helium 2^3S from the seven parts (task R3, run 20); estimates.
+
+  E_i         1.190058177   u 4.13e-04
+  E_ii        0.044462054   u 2.36e-05
+  E_iii      -0.002440817   u 9.90e-06
+  E_iv        0.018480338   u 1.64e-06
+  E_v       -58.048062117   u 4.49e-06
+  E_vi       56.945687469   u 1.29e-06
+  E_vii     -11.867154628   u 5.51e-05
+  sum       -11.718969524   u 5.09e-04   (m alpha^6 m/M)
+  = -0.029975896 MHz with u = 1.30e-06 MHz   (2.557895242 kHz per unit)

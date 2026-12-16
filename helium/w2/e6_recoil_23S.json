@@ -1,0 +1,43 @@
+{
+ "state": "2^3S",
+ "label": "the m alpha^6 recoil row of helium 2^3S from this project's seven parts of PYP16's alpha^6 m^2/M correction (e6_recoil_total_23S.py, run 20); helium minus He+(1s), with E_v + E_vi of the ion taken as zero; estimates; not blind",
+ "parts": {
+  "E_i": {
+   "value": 1.1900581767,
+   "u": 0.000413
+  },
+  "E_ii": {
+   "value": 0.0444620541175,
+   "u": 2.36e-05
+  },
+  "E_iii": {
+   "value": -0.00244081687526,
+   "u": 9.9e-06
+  },
+  "E_iv": {
+   "value": 0.0184803380505,
+   "u": 1.64e-06
+  },
+  "E_v": {
+   "value": -58.04806211678187,
+   "u": 4.49e-06
+  },
+  "E_vi": {
+   "value": 56.94568746911963,
+   "u": 1.29e-06
+  },
+  "E_vii": {
+   "value": -11.8671546282,
+   "u": 5.51e-05
+  }
+ },
+ "kHz_per_unit": 2.55789524247,
+ "values": {
+  "E61": "-11.718969524",
+  "E61_MHz": "-0.029975896"
+ },
+ "u": {
+  "E61": "5.09e-04",
+  "E61_MHz": "1.30e-06"
+ }
+}
