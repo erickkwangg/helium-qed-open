@@ -20,6 +20,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 9 (2026-12-16): in progress.** The third term that run 8 found (14e) is built into E′_A's sum (section 15). Its second-order part now converges two hundred times faster (last basis step +3.7 × 10⁻⁸; with two terms −6.9 × 10⁻⁶), and the row moves by +8.2 × 10⁻⁷ from Ω = 10 to 12 and by −5.3 × 10⁻⁷ from quadrature order 10 to 12. **But the rule fixed in advance gives no value:** it demands that the second-order part fall as the basis grows, and from Ω = 10 to 12 it rises, by that 3.7 × 10⁻⁸. So nothing new was compared; E′_A stays unsettled as after run 8 (project's row −17.189 767 5, u 1.1 × 10⁻⁴, agree; cross-check in between). For information only: the Ω = 12 row is −17.189 814 9. Section 15d says why I think the row is sound and the check is the wrong test; 15g is the test that decides it, run at the end of the run: with the state held fixed the second-order part falls (by 7.0 × 10⁻⁸), so the rise is the state's own change. The rule's outcome is not changed by that. 15f is the plan. Still missing for the gate: a settled E′_A, a sharp ln k₀, the recoil rows.
 
+**Status after run 10 (2026-12-16): in progress.** One more basis for the three-term E′_A sum, Ω = 14 (988 functions), under a rule pushed before its row (section 16). **The rule gives no value again, this time through its rounding guard:** the same sum in another summation order changes the second-order part by 2.4 × 10⁻⁶ at Ω = 14 (5.8 × 10⁻¹⁰ at Ω = 12), above the 10⁻⁶ fixed in advance. So nothing new was compared, and E′_A stays as after run 8 (project's row −17.189 767 5, u 1.1 × 10⁻⁴, agree; cross-check in between). The row itself, −17.189 817 4, lies 2.5 × 10⁻⁶ below the row of Ω = 12, and diagnostics show two separate rounding effects at Ω = 14: the long-double right-hand side is no longer precise enough for the solve (16d, item 1), and the double-precision wave function at the points makes the new expectation values uncertain by about 7 × 10⁻⁷ (16d, item 3), which the rule's rounding test cannot see. The row of Ω = 12 is not affected at that level (below 2 × 10⁻⁹ by the same tests). 16f is the plan: with the owner's answer, read run 9's rows; without it, a row at Ω = 13. Still missing for the gate: a settled E′_A, a sharp ln k₀, the recoil rows.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -927,3 +929,85 @@ Plan:
 - **So the rise between the rows is the change of the state.** In the Ω = 10 basis, going from the Ω = 10 state (the row: −0.039 197 057 282) to the Ω = 12 state raises the second-order part by 1.07 × 10⁻⁷. Together: +1.07 × 10⁻⁷ − 7.0 × 10⁻⁸ = +3.7 × 10⁻⁸, the step that failed the check. (The two states differ in energy by 5 × 10⁻¹⁴.)
 - **What this changes and what it does not.** It supports the reading of 15d: the rows are sound, and the check as I wrote it compares numbers the theorem does not order. It does not change the rule's outcome: the check that was pushed compares rows, it fails, and the rule gives no value. The diagnostic was designed and run after the rows were known.
 - A measure of what the basis still misses at Ω = 12: the last fixed-state step is 7.0 × 10⁻⁸. The row's step from Ω = 10 to 12 (+8.2 × 10⁻⁷) is almost all the state's (expectation part +7.8 × 10⁻⁷, second-order part +1.07 × 10⁻⁷ through the state).
+
+## 16. Run 10 (2026-12-16): the row of Ω = 14 for the three-term E′_A sum, and a rounding guard that stops it
+
+Preregistered work; all numbers are **estimates**. Not blind: the published values were known to the agent. The rule was pushed (3b02873, 05:09:53 UTC) before any job of the new row was started (05:10:03). **The rule gives no value: the rounding test at Ω = 14 is above the guard fixed in advance (16c).** No new number entered the comparison; the project's E′_A row, the totals and the fourteen compared rows are those of run 8. The order of events is in 16e.
+
+### 16a. The rule for a new row (docstring of `ea_prime_third_23S.py`, "Rule of run 10")
+
+- **No answer from the owner** to run 9's question (15d: may run 9's rows be read under a check made at a fixed state?) existed when the run started. So, as 15f says, they are not: as long as the largest Ω in the store is below 14, the rule of run 9 stands and gives no value (a test keeps this).
+- **For a value whose own row is new (Ω ≥ 14):** the rows fixed in advance are Ω = 14 at order 10 in eight blocks of points, the rounding test at Ω = 14, and the fixed-state test of that row against the basis of Ω = 12. Value, u, the rounding guard (10⁻⁶), four of the five checks and the criterion for the project's row are unchanged. The fifth check, "the second-order part falls from row to row", is replaced by the same principle at one state, where it is a theorem (15g): for the state of the value's Ω, the second-order part in the basis of the next smaller Ω must lie above the one in the full basis, and the constrained code must return the row's own second-order part.
+- **What the amended check is worth.** In exact arithmetic it cannot fail (a minimum over a subspace is not below the minimum over the space; the operator H − ℰ is positive on the functions of the large basis orthogonal to its own lowest state). It tests the code and the solves, not the convergence. The rule therefore no longer holds any check on the direction of the basis steps; convergence enters through u's first term alone. The docstring says so.
+- **Written knowing** all of run 9 (its rows, the "for information" arithmetic, 15g) and the published value; of Ω = 14 only the basis size (988) and the time its state takes to solve (65 s).
+
+### 16b. The row (`ea_prime_third_23S.json`, `.txt`; the eight blocks in `ea_prime_third_blocks/o14n10_p*.npz`)
+
+| Ω | N | order | E′_A (three terms) | second-order part | expectation part | two terms | its second-order part |
+|---|---|---|---|---|---|---|---|
+| 12 | 658 | 10 | −17.189 814 936 | −0.039 197 020 | −17.150 617 916 | −17.189 785 068 | −0.067 871 022 |
+| 14 | 988 | 10 | −17.189 817 405 | −0.039 197 444 | −17.150 619 961 | −17.189 790 440 | −0.067 876 417 |
+
+- **The row moves by −2.47 × 10⁻⁶ from Ω = 12 to 14.** The step before was +8.2 × 10⁻⁷. So the steps grow and change sign, where a converging row should do the opposite: second-order part −4.2 × 10⁻⁷ (before: +3.7 × 10⁻⁸), expectation part −2.04 × 10⁻⁶ (before: +7.8 × 10⁻⁷).
+- **Where the expectation part moves.** It is −2(Q_f + X_f3) + Q_g + X_g3 (15a). The two pieces of run 5 hardly move: Q_f by −1.1 × 10⁻⁸ and Q_g by +3 × 10⁻¹⁰. The two pieces that hold U₃ and g₃ do: X_f3 = ⟨U₃′|H′_A ψ⟩ by **+1.00 × 10⁻⁶** (the step before: −3.8 × 10⁻⁸) and X_g3 by −7.0 × 10⁻⁸.
+- **The checks that are zero for an eigenfunction got much worse** (Ω = 12 → 14, both at order 10): ⟨ψ|g₃⟩ from −6.6 × 10⁻¹¹ to −1.05 × 10⁻⁸; ⟨Q′ψ|g₃⟩ − ⟨U₃′|g⟩ from 1.9 × 10⁻⁹ to 3.3 × 10⁻⁷; ⟨Qψ|H′_A ψ⟩ at the points minus by parts from 5 × 10⁻¹² to 1.9 × 10⁻⁹; U₃ by the two routes from 4 × 10⁻¹⁴ to 2.1 × 10⁻¹². The state itself is better (its energy is lower by 6 × 10⁻¹⁶), so these are not the state's doing. The integration by parts that holds for any ψ is as good as before (c1 = −9.0 × 10⁻¹²): the quadrature of the point integrals is not the cause. All of these still pass the rule's bounds (10⁻⁶ and 10⁻⁷), which were set for the state's quality, not for rounding.
+- **The fixed-state check holds** (`ea_prime_third_fixed_state.json`, second row): for the state of Ω = 14 the second-order part is −0.039 197 055 383 in the basis of Ω = 12 (658 of the 988 functions) and −0.039 197 443 531 in the full basis: it falls by 3.9 × 10⁻⁷. The step before (the state of Ω = 12, bases of Ω = 10 and 12) was 7.0 × 10⁻⁸. A fall five times larger one basis later is not convergence; it fits a right-hand side that carries noise (16d).
+- Cost: eight blocks of 532 495 points, four at a time, 8.2 minutes each (0.75 ms per point at N = 988); assembly and its three solves 311 s; fixed-state test 413 s.
+
+### 16c. What the rule makes of the row: no value
+
+- **Rounding test at Ω = 14** (`ea_prime_noise.py --summation 14 CHUNK longdouble third`, order 6; `ea_prime_noise.json`, key `summation_order_longdouble_third`): −0.039 242 739 384 with chunks of 250 points and −0.039 245 102 395 with 150. **A change of 2.4 × 10⁻⁶, above the guard of 10⁻⁶.** At Ω = 12 the same test gave 5.8 × 10⁻¹⁰: four thousand times less.
+- **So the rule gives no value.** Nothing is stored as a value; `e6_total_23S.py` and `compare_w2.py` see none; no comparison was run. The project's E′_A row stays run 8's two-term value (−17.189 767 5, u 1.1 × 10⁻⁴, "agree"), with the one-term value as the cross-check ("in between"). The totals of 14f and the fourteen rows of `compare_w2_output.txt` are unchanged.
+- The guard did its work. Run 9 had noted that Ω = 14 "will need watching" (15b); the size of the jump was not foreseen.
+- **Had the guard passed**, the rule's arithmetic would have been −17.189 817 4 with 6.0 × 10⁻⁶ (twice the basis step plus 1.07 × 10⁻⁶ for the quadrature), and by run 9's criterion it would have become the project's row. I had read the row at 05:33, before the rounding tests ended at 05:41, and had decided to apply the rule as written in that case and to report the evidence of 16b beside it. The guard made that unnecessary. I record it because the rule's other checks would all have passed on a row that is visibly degraded: a future rule needs a check that catches this (16f).
+
+### 16d. Why the row of Ω = 14 is not usable: three diagnostics (none of them in the rule)
+
+1. **The right-hand side in long double is no longer precise enough for the solve** (`ea_prime_third_noise.py` on the stored blocks; `ea_prime_third_noise_o14.json`). Every component of b − g − g₃ times 1 + ε × (standard normal), two draws per ε:
+
+   | ε | Ω = 12 (run 9) | Ω = 14 |
+   |---|---|---|
+   | 10⁻¹⁸ | −8.4 × 10⁻¹⁰, −3.9 × 10⁻¹¹ | −2.8 × 10⁻⁵, −4.7 × 10⁻⁷ |
+   | 10⁻¹⁷ | −6.6 × 10⁻⁸, −1.7 × 10⁻⁸ | −6.0 × 10⁻⁴, −1.5 × 10⁻³ |
+   | 10⁻¹⁶ | −9.5 × 10⁻⁷, −3.3 × 10⁻⁶ | −0.33, −0.037 |
+
+   By geometric means the effect is 2 to 6 × 10⁴ times larger at Ω = 14. Long double rounds at 1.1 × 10⁻¹⁹; noise of ten times that already costs 5 × 10⁻⁷ to 3 × 10⁻⁵ at Ω = 14. This agrees with the summation test (2.4 × 10⁻⁶) and explains the second-order part's large steps. All twelve draws lower the second-order part, as they must (noise adds a positive term to a minimum principle's source).
+2. **The quadrature step is no longer the regular one** (`ea_prime_third_expectation_o14_23S.json`: the expectation values alone at Ω = 14, order 12; 519 s). The expectation part is −17.150 621 125, which is −1.16 × 10⁻⁶ from the order-10 row. At Ω = 6 and 12 the same step is −5.34 and −5.33 × 10⁻⁷. Q_f and Q_g move by their regular +5.34 × 10⁻⁷ each; the excess is in X_g3, which differs by −6.6 × 10⁻⁷ between the two orders (at Ω = 12: +9 × 10⁻¹⁰). X_f3 is the same at both orders (to 1.4 × 10⁻⁸).
+3. **The wave function at the points is evaluated in double precision, and at Ω = 14 that is not enough for g₃** (new script `ea_prime_third_coefficients.py`, `ea_prime_third_coefficients.json`; order 6, expectation values only). Every coefficient of ψ moved to the neighbouring double, up or down at random, two draws; that is two to four times the rounding the production code commits when it converts the coefficients:
+
+   | Ω | change of the expectation part | of X_g3 | of X_f3 | of ⟨ψ\|g₃⟩ |
+   |---|---|---|---|---|
+   | 12 | +5 × 10⁻¹¹, −1.8 × 10⁻⁹ | +5 × 10⁻¹¹, −1.8 × 10⁻⁹ | 4 × 10⁻¹², 1.2 × 10⁻¹¹ | 1.5 × 10⁻¹², 6.9 × 10⁻¹¹ |
+   | 14 | **−6.5 × 10⁻⁷, −7.4 × 10⁻⁷** | −6.3 × 10⁻⁷, −7.7 × 10⁻⁷ | +1.3 × 10⁻⁸, −1.6 × 10⁻⁸ | 1.0 × 10⁻⁸, 1.3 × 10⁻⁸ |
+
+   So one unit in the last place of the coefficients moves the Ω = 14 expectation part by 7 × 10⁻⁷, and ⟨ψ|g₃⟩ by 10⁻⁸, the size that check has in the row. g₃ = (H − ℰ)U₃ holds third derivatives of ψ and a cancellation between its kinetic and potential terms. Run 8 and run 9 argued that point quantities may stay in double precision because an error in them is the same for every basis function and is not amplified by the solve (14a, 15a). That holds for the solve. It overlooked the expectation values, where the error enters directly; at Ω ≤ 12 it is below 2 × 10⁻⁹ and did no harm.
+- **What the rule's rounding test can and cannot see.** It reorders the long-double additions, so it sees item 1. The point quantities are the same in both of its runs, so it cannot see item 3. At Ω = 14 the first effect happened to be above the guard.
+- **Not explained: the step of X_f3** (+1.00 × 10⁻⁶ from Ω = 12 to 14). It is the same at orders 10 and 12, it is +5.4 × 10⁻⁷ at order 6 (base values of the coefficient test), and moving the coefficients changes it by 1.5 × 10⁻⁸ only. A real change of the state of that size is implausible next to Q_f (−1.1 × 10⁻⁸), which weights the same H′_A ψ with a function of similar size. My guess, not tested: rounding in the evaluation of H′_A ψ at the points (sums over 1976 primitives per point). It needs the point quantities in long double to decide.
+- **The row of Ω = 12 is not touched by any of this at the level that matters:** summation test 5.8 × 10⁻¹⁰, noise at ε = 10⁻¹⁸ below 10⁻⁹, coefficient test below 2 × 10⁻⁹.
+
+### 16e. Order of events, for the owner to judge (times in UTC)
+
+1. 05:05 to 05:09: journal, task entry, 15f read. A probe of Ω = 14 that prints no value: 988 functions, 65 s for the state; the basis of Ω = 12 is a subset.
+2. 05:09:53, commit 3b02873: the rule of run 10 and its code, pushed. 05:10:03: four chains of two block jobs started, one chain per core; two of them continue with the rounding tests.
+3. 05:26:54: the eight blocks done. 05:26:59: assembly and fixed-state test started; after them, as diagnostics, the expectation values at order 12 and the noise test.
+4. 05:32:12: the row. 05:33: I read it and the degraded checks of 16b. 05:33:54: the fixed-state test.
+5. 05:36:55: the coefficient test started, designed after reading the row.
+6. 05:40:24 and 05:40:59: the two rounding jobs. 05:42:52: the rule applied: no value.
+7. After that: one line added to the table that says why no value is given (display only; `apply_rule` unchanged); tests.
+8. 05:46:01, commit b8ac89f: row, blocks, tests of the rule, diagnostics, pushed. No comparison script needed running: nothing it reads had changed.
+9. 05:46: the rounding test at Ω = 13 started, as a probe for the next run (16f). No rule for Ω = 13 exists and no row of Ω = 13 was computed.
+
+### 16f. Costs, and the plan for the next run (replaces 15f)
+
+Costs (seconds): eight blocks of about 490 each (four at a time); assembly 311; fixed-state test 413; rounding tests 710 and 672; noise test 547; expectation values at order 12: 519; coefficient test 221 (Ω = 12) and 214 (Ω = 14). Nothing ran longer than 12 minutes. Eight short blocks in four chains keep every job far from the 30-minute guide and are worth copying.
+
+**A probe for the next run, made after the outcome and before any rule for it:** the rounding test at Ω = 13 (812 functions; `ea_prime_noise.py --summation 13 CHUNK longdouble third`, order 6; stored beside the others in `ea_prime_noise.json`; 410 and 445 s): −0.039 216 217 874 with chunks of 250 points and −0.039 216 210 665 with 150, a change of **7.2 × 10⁻⁹**. So the summation test grows twelvefold from Ω = 12 to 13 and 330-fold from 13 to 14, and Ω = 13 is far inside the guard. The probe shows the second-order part at order 6 only, which lies some 10⁻⁵ from its order-10 value and says nothing about E′_A at the 10⁻⁶ level; no row of Ω = 13 was computed.
+
+A by-product that the next rule should heed: at order 6 the second-order part lies 9.2 × 10⁻⁶ below the order-10 row at Ω = 12 and 4.5 to 4.8 × 10⁻⁵ below it at Ω = 14. So its quadrature error grows with Ω, while the rule takes the quadrature step at Ω = 6, where the second-order part moves by 3 × 10⁻¹¹ between orders 10 and 12. The step at the value's own Ω has never been measured; a second-order part at order 8 for the top Ω (in blocks) would do it.
+
+Plan:
+
+1. **E′_A, with the owner's answer to 15d if there is one:** if run 9's rows may be read under the fixed-state check, the value is theirs (the arithmetic of 15c: −17.189 814 9 with 2.7 × 10⁻⁶) and no new row is needed for the gate.
+2. **Without an answer: a row at Ω = 13** (odd Ω has not been used so far; the bases are nested for any Ω), under a rule written before it. The rule should keep value, u and guard, and add a check that catches what 16b shows, for instance: the checks that are zero for an eigenfunction (⟨ψ|g₃⟩, ⟨Q′ψ|g₃⟩ − ⟨U₃′|g⟩, the point-against-by-parts difference) must not be more than ten times larger than at the next smaller Ω; and a coefficient test (16d, item 3) as a second rounding term in u.
+3. **If Ω = 13 does not pass either, or to use Ω ≥ 14:** the point quantities in long double (ψ and its derivatives, U₃, g₃, H′_A ψ: `Evaluator2`, `ea_pointwise.PointwiseState`, `spin_second_order.Primitives` with long-double coefficients; that also decides the X_f3 question), and for the right-hand side more than long double (double-double sums), which is a larger change.
+4. **Recoil rows** (section 7, step 6) and **the Bethe logarithm** (11g, step 3), unchanged; both still not started in the form the gate needs. A question for the owner on scope is in the task entry.

@@ -1624,3 +1624,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - For the owner: this test was designed and run after I had seen the rows. Whether these rows may be read under a corrected check is your decision (`helium/w2/NOTES.md` 15d, 15g). Until you say so, the next run will not do it and will compute a larger basis instead.
 - Next: unchanged. `helium/w2/NOTES.md` section 15f.
 - Status: in progress
+
+## 2026-12-16 05:55 UTC — R3 W2 lower orders, the competence gate (run 10)
+- Did:
+  - CI first: the latest full run on main (commit 7953ba9) passed. Nothing to fix.
+  - The owner had not answered run 9's question about its failed safety check. So I left run 9's numbers unread, as run 9 had planned for that case, and computed E′_A once more with a larger basis (988 functions; before: 658).
+  - Wrote the rule for the new number and pushed it before starting the computation.
+  - Ran the computation in eight pieces of eight minutes each. Then the rule's two tests, and three extra diagnostics.
+  - Tests: the fast set (497 passed, 6 skipped, 7.5 minutes). It holds `tests/test_w2_ea_third.py`, which has three new tests. I changed that file once more afterwards and ran it again in full (10 passed). I added or changed no slow test; the slow suite is left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **The rule gives no value again.** This time a different safeguard stopped it: the rounding test. Adding the same numbers in another order changes the result by 0.000 002 4. The limit I had fixed in advance is 0.000 001. With the smaller basis the same test gave 0.000 000 000 6.
+  - **So nothing new was compared with a published value, and the table is unchanged.** Fourteen rows: thirteen agree, one (the E′_A cross-check) is in between. E′_A is still not settled. The mα⁶ total is still 3.496 392, u 0.000 11.
+  - **The larger basis is too much for the arithmetic, in two places.**
+    - The first is the one the rule's test caught. The numbers that go into the final equation-solving step carry 19 digits. At this basis size that is no longer enough.
+    - The second the rule's test cannot see. The atom's wave function is evaluated at each point with 16 digits. As a test I changed every coefficient of it by the smallest possible amount, one unit in the 16th digit. Part of the result moved by 0.000 000 7. With the smaller basis the same change moves it by 0.000 000 002.
+  - **The new number itself is −17.189 817 4. It is not a result.** It lies 0.000 002 5 below the number of the smaller basis (−17.189 814 9). I trust the smaller basis more: all three rounding tests stay below 0.000 000 002 there.
+  - One thing I cannot explain: one piece of the new number moved by 0.000 001 0, and none of my tests reproduces that. I have a guess (rounding in a different place) and no test of it.
+  - **A weakness in my rule, found by luck.** I read the new number eight minutes before the rounding test finished, and saw that it was degraded. Had the rounding test come out just under its limit, every other check in the rule would have passed. The rule would then have named this number the project's E′_A value, with u 0.000 006. I had decided to follow the rule in that case and to report the evidence beside it. The next rule needs a check that catches such a row.
+  - **The gate cannot be judged yet.** Missing: a settled E′_A, a sharp ln k₀, and the recoil rows.
+  - For the owner:
+    - **The shortest way to a settled E′_A is your answer to run 9's question:** may run 9's rows be read under the corrected check? If yes, E′_A is −17.189 814 9 with u 0.000 002 7, and no new computation is needed. Published: −17.189 809(10). I knew the published value, so this is not a blind test either way.
+    - The rule of this run was written knowing run 9's rows and the published value. It gave no value, so nothing rests on it. Its new check can never fail in exact arithmetic; it only tests the code (`helium/w2/NOTES.md` 16a). Please judge.
+    - After the outcome I ran the rounding test for a basis in between (812 functions), to see whether that basis is usable. It is: the test changes the result by 0.000 000 007. No rule exists for that basis yet, and its E′_A number was not computed. The test shows one part of the sum on a coarse grid, which tells nothing about E′_A at the level that matters. Please judge whether that probe was in order.
+    - **A question of scope.** The task's "Done when" asks for the mα⁵ and mα⁶ totals. Both are compared for infinite nuclear mass. The recoil rows (−0.800 and −0.030 MHz) each need a new, large calculation and are not started. Does the gate need them, or can R3 close on the infinite-mass rows once E′_A and ln k₀ are settled?
+    - Still open from earlier runs: which of the two older E′_A numbers counts; the rules of runs 6 to 9; whether the rule for the next ln k₀ needs approval; the noisy Ω = 18 row of E_Q (probably the same 16-digit effect as above; not tested); u(ref) as half the last printed digit.
+  - My own mistakes:
+    - Runs 8 and 9 argued that the wave function at the points needs no extra digits. That was right for the equation-solving step. It was wrong for the new pieces that run 9 added, which use third derivatives of the wave function. It did no harm up to 658 functions.
+    - My rule had no check for a row whose internal consistency tests get a hundred times worse from one basis to the next. Their limits had been set with the smaller bases in mind.
+    - Two comments in commit b8ac89f gave a wrong range for how much worse the consistency tests became ("50 to 150" and "50 to 170" times). The stored numbers say 50 to 380. Corrected in the last commit of this run. No number is affected.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 16f. With the owner's answer, read run 9's rows. Without it, compute a row with 812 functions under a rule written first; the rule gets a check for degraded rows. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
+- Status: in progress

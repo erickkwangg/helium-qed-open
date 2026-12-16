@@ -337,7 +337,7 @@ def test_run10_stored_row_and_the_rule():
     assert D("9.5e-7") < val((14, 10), "X_f3") - val((12, 10), "X_f3") < D("1.05e-6")
     assert abs(val((12, 10), "X_f3") - val((10, 10), "X_f3")) < D("5e-8")
     assert abs(val((14, 10), "Q_f") - val((12, 10), "Q_f")) < D("2e-8") and abs(val((14, 10), "Q_g") - val((12, 10), "Q_g")) < D("1e-9")
-    # the checks that are zero for an eigenfunction are 50 to 170 times worse than at Omega = 12
+    # the checks that are zero for an eigenfunction are 50 to 380 times worse than at Omega = 12
     c14, c12 = top["checks_third"], rows[(12, 10)]["checks_third"]
     assert 100 < abs(c14["psi_g3"] / c12["psi_g3"]) < 200 and abs(c14["psi_g3"]) > 1e-8
     assert 100 < abs((c14["Q_g3"] - c14["U3_g"]) / (c12["Q_g3"] - c12["U3_g"])) < 200
@@ -400,3 +400,6 @@ def test_run10_stored_diagnostics_of_the_row_of_omega_14():
     assert abs(stored[(14, 10)]["checks_third"]["psi_g3"]) < 1.5e-8
     # X_f3 moves by less than 2e-8: so this does NOT explain its step of +1.0e-6 from Omega = 12 (NOTES.md 16d)
     assert big(14, "X_f3") < 2e-8
+    # the probe for the next run (NOTES.md 16f): the rounding test at Omega = 13 is far inside the guard; it does
+    # not enter the rule (the largest Omega in the store is 14), and no row of Omega = 13 exists
+    assert D("7e-9") < third.rounding_term(13) < D("8e-9") and 13 not in {r["omega"] for r in third.load()["rows"]}

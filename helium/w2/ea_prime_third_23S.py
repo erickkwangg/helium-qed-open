@@ -110,6 +110,13 @@ value whose own row is new (largest Omega >= 14):
 The amended check was designed in run 9 after its rows had been read, and this text was written
 knowing those rows and the published value: the value's own row is new, but its u uses run 9's rows of
 Omega = 12 and 6. Whether a value so obtained counts is for the owner to judge.
+
+Outcome of the rule of run 10 (added at about 05:43 UTC of run 10, after its jobs had finished; nothing
+above is changed, and `apply_rule` is as pushed). The rounding term of Omega = 14 is 2.4e-6, above the
+guard of 1e-6, so the rule gives NO value from the row of Omega = 14 (-17.189817405). `table` now prints
+that reason: a change of the printed text only, made after the outcome was known. The other checks all
+hold for that row, although diagnostics outside the rule show that it is degraded by rounding in two
+places (NOTES.md 16b to 16d); a later rule needs a check for that.
 """
 
 import argparse

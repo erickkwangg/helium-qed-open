@@ -9,8 +9,8 @@ H'_A psi) are evaluated in double precision from the coefficients x_f rounded to
 (`TripletState.float_coefficients`, `ea_pointwise.PointwiseState`). Run 9 argued that this is harmless
 for the SOLVE, because an error in a function of the point is the same for every basis function
 (NOTES.md 14a, 15a). It did not ask what the rounding does to the expectation values themselves. In the
-row of Omega = 14 (run 10) the checks that are zero for an eigenfunction got fifty to a hundred and
-fifty times worse than at Omega = 12, and the expectation part moved by -2.0e-6 (NOTES.md 16c).
+row of Omega = 14 (run 10) the checks that are zero for an eigenfunction got fifty to almost four
+hundred times worse than at Omega = 12, and the expectation part moved by -2.0e-6 (NOTES.md 16b).
 
 What. The expectation values alone (`vectors_regularized_ld(third=True, with_basis=False)`, log_rule
 at order 6, where a sum over the points takes about a minute) for the state as the production code
