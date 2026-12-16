@@ -31,8 +31,9 @@ import solve_states  # noqa: E402
 DT = np.longdouble
 
 
-def response_primitives(psi_prims, n):
-    """psi's primitives (same order) plus the steep pairs of P(n), each primitive once."""
+def response_primitives(psi_prims, n, deep=()):
+    """psi's primitives (same order) plus the steep pairs of P(n), each primitive once; run 4: plus, for each
+    exponent kappa in deep, the pair (kappa, 4/5) with a + b + c <= 3 and a, c <= 1 (as the 2560 pair of P(8))."""
     from solver import hylleraas_set
     out = [list(p) for p in psi_prims]
     seen = {tuple(p) for p in out}
@@ -45,6 +46,14 @@ def response_primitives(psi_prims, n):
             continue
         for f in hylleraas_set(caps[k], al, be, triplet=True):
             if prune[k] is not None and (f.a > prune[k][0] or f.c > prune[k][1]):
+                continue
+            t = (f.a, f.b, f.c, str(f.alpha), str(f.beta))
+            if t not in seen:
+                seen.add(t)
+                out.append(list(t))
+    for kappa in deep:
+        for f in hylleraas_set(3, str(kappa), "4/5", triplet=True):
+            if f.a > 1 or f.c > 1:
                 continue
             t = (f.a, f.b, f.c, str(f.alpha), str(f.beta))
             if t not in seen:
@@ -103,10 +112,20 @@ def main():
     with open(path) as fh:
         dd = json.load(fh)
     state["x_str"], state["E_str"] = dd["x"], dd["energy"]
-    prims = response_primitives(dd["primitives"], n)
+    deep = ()
+    for a in sys.argv:
+        if a.startswith("--deep="):
+            deep = tuple(int(v) for v in a[7:].split(","))
+    prims = response_primitives(dd["primitives"], n, deep)
     x_pad = list(dd["x"]) + ["0"] * (len(prims) - len(dd["primitives"]))
-    q = ops.rule(nR=10, nq=10, nr=20, graded0=14) if qname == "ladder2" else ops.rule(nR=14, nq=14, nr=28, graded0=16)
-    tag = os.path.basename(path).replace(".json", "").replace("2S3_", "") + f"_R{n}_{qname}"
+    if qname == "ladder3":            # run 4: grading to 2^-20, for the deep pairs
+        q = ops.rule(nR=10, nq=10, nr=20, graded0=20)
+    elif qname == "ladder2":
+        q = ops.rule(nR=10, nq=10, nr=20, graded0=14)
+    else:
+        q = ops.rule(nR=14, nq=14, nr=28, graded0=16)
+    tag = os.path.basename(path).replace(".json", "").replace("2S3_", "") + f"_R{n}" + \
+        ("_deep" + "_".join(str(k) for k in deep) if deep else "") + f"_{qname}"
     bpath = os.path.join(HERE, "cache", f"sep_{tag}_b.npz")
     if os.path.exists(bpath):
         z = np.load(bpath)
@@ -127,7 +146,7 @@ def main():
             names.append(k + f" noise{j}")
             bs.append(vec * (DT(1) + (DT(1e-17) * rng.standard_normal(len(vec))).astype(DT)))
     vals, first = second_order_sep(prims, x_pad, dd["energy"], bs)
-    res = {"psi": os.path.basename(path), "N_psi": len(dd["primitives"]), "response": f"psi basis + steep pairs of P({n})",
+    res = {"psi": os.path.basename(path), "N_psi": len(dd["primitives"]), "response": f"psi basis + steep pairs of P({n})" + (f" + deep pairs {list(deep)}" if deep else ""),
            "N": len(prims), "quad": qname, "noise": 1e-17, "E'_A": dict(zip(names, vals)),
            "<psi|h> (first order, P06 form)": first, "seconds_b": round(t_b, 1), "seconds": round(time.time() - t0, 1)}
     print(json.dumps(res, indent=1))

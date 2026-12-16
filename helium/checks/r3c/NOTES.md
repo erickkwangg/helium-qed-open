@@ -414,6 +414,23 @@ Criteria, fixed now:
   psi tail. If U1 fails, the bug or the reason comes first.
 - Closeness to P06's published value is not a criterion. No comparison is made here.
 
+## 4h. Run 4: the depth direction with separate bases; written before these two points finished
+
+Read so far (20:51 UTC): P(7), P(8), P(9) of 4f and the point (10, 8) of 4g (4i gives the numbers). The P
+family adds polynomial degree at a fixed set of exponents (up to 2560), so its steps say nothing about
+the depth direction: the response to h's -(Z²/4) psi(0)/r1² behaves like ln r1, which a basis follows only
+down to r1 of about 1/kappa_max. A rough expectation, not a derivation and not used for any number: the
+part missed below r1 = eps costs about (1/2) Int |grad delta chi|² = 2 pi K² eps per nucleus, with
+K² = (Z⁴/4)<delta³(r1)>, that is about 66 eps for both nuclei. With eps ~ 1/2560 that is of order 1e-2, and it
+falls by about 4 with each fourfold step in kappa_max.
+
+Two points, started at 20:53:05 UTC: psi = S(10), response R(10; 8) plus the pair (10240, 4/5), and plus
+(10240, 4/5) and (40960, 4/5) (each pair: a + b + c <= 3, a and c <= 1, 12 functions; N = 424, 436), on the
+rule 'ladder3' (graded to 2^-20; 2,368,000 points per ordering). `run_ea_sep.py ... --deep=...`. The base point
+(10, 8) used 'ladder2'; the effect of the rule on it is not measured, so the first depth step mixes the two.
+What will be read: the steps d1 = E(+10240) - E(10, 8) and d2 = E(+10240, 40960) - E(+10240); both must be
+<= 0 (monotone, U1 of 4g); their ratio. No value of E'_A is formed from them, and no comparison is made.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
