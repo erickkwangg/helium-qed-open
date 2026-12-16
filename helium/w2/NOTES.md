@@ -34,6 +34,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 16 (2026-12-16): in progress.** E_vi, the sixth of the seven parts of the mα⁶ recoil row (35 expectation values in the unperturbed state), has a value under a rule pushed before its rows (section 22): **E_vi = 56.945 687 5 (u 1.3 × 10⁻⁶) against PYP16 Table 3's 56.945 69: "agree"**, with U = 6.3 × 10⁻⁶. What was missing is computed: Q₄₀ = p₁²p₂²P² from coefficient tables of the two Laplacians (no Cartesian third derivatives), Q₄₁ from the Hessian alone, and δ_M E⁽⁴⁾ = 0.089 185 165 (u 1.2 × 10⁻⁶) as the sum of a stretching part, a mass-polarization part and the recoil term of the Breit Hamiltonian (the first and the last cancel to 0.3 %; on hydrogen-like 1s the sum is exactly zero). A by-product, added after the rule: the mα⁴ recoil row, 4.283 953 MHz (u 5.8 × 10⁻⁵) against PYP21's 4.284: "agree". A diagnostic row outside the rule (Ω = 14) moves the new pieces by 5 × 10⁻⁸ or less. Twenty-four rows have a value: twenty-three agree, and one cross-check is in between. The mα⁶ recoil row has no value: three of its seven parts are compared (E_v, E_vi, E_vii); E_i to E_iv, the parts with second-order sums, are not computed. Section 22f is the plan.
 
+**Status after run 21 (2026-12-16): the task is closed (`done` in `helium/TASKS.md`). That is the status of the task's "Done when" list, and it marks no gate.** (Runs 17 to 20 have no paragraph here; they are sections 23 to 26.) Every row of the comparison table has a value: 29 rows, 27 agree, 1 is in between (an older cross-check of E′_A), 1 (E_iii) carries the unconfirmed word "disagree". The mα⁶ total agrees as sharply as the published digits allow. The mα⁵ total agrees with a wide u (0.97 MHz), all of it from ln k₀ (u 5.4 × 10⁻⁵). Section 27 says why the task was closed, how sharp each comparison is (`gate_summary.txt`), what the humans should weigh, and where the remaining work went: R3b (the sharp ln k₀, after R3a on the DGX Spark) and R3d (three refinements, after the blind check R3c).
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -2285,3 +2287,107 @@ Preregistered work. Estimates throughout. Not blind: PYP16's Table 3 (E_i = 1.19
   3. **E_v + E_vi of a 1s ion,** from the one-electron forms of PYP16's first-order operators (exact, SymPy): the one assumption inside the recoil row that is not computed.
   4. **ln k₀** by its rule when the tables of R3a exist; then the mα⁵ rows again.
   5. Costs to plan with: a point of Ω = 10 takes 4 minutes at order 8 and 8 to 9 minutes at order 10 on a free core; nine jobs on four cores slow each other about twofold.
+
+## 27. Run 21 (2026-12-16): the task is closed on its "Done when" list. How sharp each comparison is, what the humans should weigh, and where the remaining work went. No new value and no new comparison
+
+Preregistered work. Every number is an estimate and is read from the committed table; nothing was computed or compared in this run. Not blind. **This section marks no gate.**
+
+### 27a. Why this run, and the decision
+
+- **The state at the start.** No owner commit since run 20: the owner's last commit is e05debe (2026-12-15 17:21 UTC). No tables of R3a. Run 20's plan (26i) made its first item depend on the owner's word ("if the owner says R3 can close") and listed refinements otherwise.
+- **The decision: R3 is closed.** Its status in `helium/TASKS.md` is `done`. Reasons:
+  1. CLAUDE.md, "Every session", step 3: stop when the task's "Done when" check passes. It passes, item by item (27b).
+  2. Run 20 kept the task open because the ln k₀ row is weak. How good that row must be is part of judging the competence gate, and the gate belongs to the humans. An agent that holds the task open until the row satisfies the agent is making that judgment in their place. The honest form is the reverse: close the list, and say plainly how weak the row is (27c).
+  3. Nothing that is left can be done in this task before the owner acts. The sharp ln k₀ needs R3a's tables, which only the DGX Spark can make. The two open questions about PYP16 need the blind checker, and R3c cannot start while R3 is open.
+  4. An open R3 is picked again by every run of the chain. Runs 17 to 20 went to the seven parts of a row of −0.030 MHz; the items left for the sandbox are smaller still.
+- **What speaks against it, so that the owner can overrule me.** Run 20 wrote that this choice was the owner's, and this run started a minute after run 20 was logged (16:36:37 UTC), so the owner had no chance to answer. I decided because nobody can be asked during a run and the instructions say to decide within the rules and write the decision down. **To reopen: set R3's status back to `in progress`.** Nothing was deleted, and the sub-tasks below can be folded back.
+- **What closing does to the queue** (`python3 tools/agent_preflight.py`, run after the edit): the next eligible task is R3c, the blind check, on the default model (Claude Opus 5.5), as D-005 intends.
+- **What I considered doing instead, and did not.** (1) E_i sharper (26i, item 2): three points of a basis of 658 functions at quadrature order 10 do not fit one run beside its rule and tests. (2) E_v + E_vi of the 1s ion (26i, item 3): it needs the one-electron forms of sixty-two operator terms with their regularizations; not safe in the time left. (3) The mα⁴ row: I opened `eq_23S.json` to see whether stored values could sharpen it. They cannot without choosing a row by its agreement, which run 2 had already refused (8b); a new computation of the largest basis in higher precision is needed. All three are now items of R3d.
+
+### 27b. The "Done when" list, item by item (`python helium/w2/gate_summary.py --done-when`)
+
+```
+[x] m alpha^5 total with our own ln k0, each with u, compared under the section 2 rule
+[x] m alpha^6 total, with u, compared under the section 2 rule
+[x] a per-term table (the seven terms of P06 Table II, each compared)
+[x] claims recorded with evidence, none left at 'proposed' (34 rows cite task R3)
+[x] a blind checker task R3c is in helium/TASKS.md
+[ ] (prose, not checked by this script) the journal states the outcome for the humans
+```
+
+- The count of 34 was taken before this run's own claim (P-109) was added. All 34 are at `derived`.
+- The last item is this run's journal entry. A test (`test_the_mechanical_items_of_the_done_when_list_hold`) keeps the first five; a second test shows that the check is not a constant (without R3c, with a claim at `proposed`, or without the row of the mα⁶ total, the item concerned fails).
+- Every file that the 34 claim rows cite as evidence exists (a throwaway script over the backticked paths of the Evidence cells; not committed).
+
+### 27c. How sharp each comparison is (`gate_summary.py`; `gate_summary.txt`)
+
+- **Why.** The rule of PREREGISTRATION.md section 2 says "agree" when |ours − reference| ≤ U, with U = u(ours) + u(reference). It does not ask how large U is. So the table's one word covers a comparison as sharp as the published digits allow and a comparison two thousand times wider. For each row the script prints two ratios, both read from `compare_w2_output.txt`:
+  - r = |ours − reference|/U, the rule's own measure (agree if r ≤ 1, disagree if r > 3);
+  - w = U/u(reference): how many times wider the tolerance of the comparison is than the reference's own uncertainty. Below 2 our u is the smaller one and the published digits limit the comparison. A large w means our own u limits it.
+- The script introduces no new class of verdict. Its only split needs no threshold of mine: u(ours) ≤ u(reference), or not. It recomputes r from the full value and the printed reference, and refuses a row whose word contradicts its own numbers.
+- **The two quantities the gate names** (PREREGISTRATION.md section 4: "mα⁵ (with the Bethe logarithm) and mα⁶ for 2³S"):
+
+| Row | Ours (u) | Published | ours − published | r | w | Word |
+|---|---|---|---|---|---|---|
+| ln k₀ | 4.364 038 0 (5.4 × 10⁻⁵) | 4.364 036 820 476(1), K19 Table 1 | +1.1 × 10⁻⁶ | 0.021 | 5.4 × 10⁷ | agree |
+| mα⁵, (m/M)⁰, MHz | 3999.411 (0.97) | 3999.431, PYP21 Table 6 | −0.020 | 0.021 | 1 900 | agree |
+| mα⁵, (m/M)¹, MHz | −0.799 704 (4.9 × 10⁻⁴) | −0.800, PYP21 Table 6 | +3.0 × 10⁻⁴ | 0.30 | 2.0 | agree |
+| mα⁶ total, α⁶m | 3.496 345 0 (2.4 × 10⁻⁶) | 3.496 351(10), P06 Table II | −6.0 × 10⁻⁶ | 0.50 | 1.2 | agree |
+| mα⁶, (m/M)⁰, MHz | 65.234 993 (4.4 × 10⁻⁵) | 65.235, PYP21 Table 6 | −7.0 × 10⁻⁶ | 0.013 | 1.1 | agree |
+| mα⁶, (m/M)¹, MHz | −0.029 975 9 (1.3 × 10⁻⁶) | −0.030, PYP21 Table 6 | +2.4 × 10⁻⁵ | 0.048 | 1.0 | agree |
+
+- **mα⁶ is a sharp statement.** Our u of the total is four times smaller than the published one, and each of the seven terms of P06 Table II agrees with u(ours) ≤ u(reference).
+- **mα⁵ is a weak statement.** Its u is 0.97 MHz, twice the anomaly the project is about (0.477 MHz, PREREGISTRATION.md section 1), and 1 900 times the published half digit. All of that u but 2 × 10⁻⁴ MHz is ln k₀'s: the coefficient of ln k₀ in the mα⁵ energy is 7.041 894 α⁵m (run 1), which is 18 005 MHz per unit of ln k₀, and 18 005 × 5.36 × 10⁻⁵ = 0.965 1 of the stored 0.965 3 MHz. The rest of the assembly was tested in run 1 with the published ln k₀ in place of ours: 3999.431 39 MHz with u 5.5 × 10⁻⁴ (section 4; a formula check, not a total of ours). The difference of our own ln k₀ from the published one is fifty times smaller than its u. I draw no conclusion from that: u was set by the directions that had not converged (9g, 10), and I knew the published value.
+- **The whole table: 29 rows, all with a value.** 27 agree: 19 with u(ours) ≤ u(reference) and 8 with a larger u. One is in between. One carries the word "disagree", unconfirmed.
+- **The eight wide rows, widest first, with what limits each and where its remedy is:**
+
+| Row | w | What limits it | Remedy |
+|---|---|---|---|
+| ln k₀ | 5.4 × 10⁷ | the basis: directions not converged in the sandbox (9, 10, 17g) | R3a, then R3b |
+| mα⁵, (m/M)⁰ | 1 900 | ln k₀ | R3a, then R3b |
+| E_i of the mα⁶ recoil row | 84 | one piece (M) still moves with the basis (26f) | R3d, item 1 |
+| mα⁴, (m/M)⁰ | 44 | rounding in the largest basis (8b) | R3d, item 3 |
+| E′_A, two terms | 12 | an older value, kept as a cross-check beside the E′_A row (w = 1.1) | none needed |
+| E_vii of the mα⁶ recoil row | 12 | our u of the row (19e) | none planned |
+| E_ii of the mα⁶ recoil row | 5.8 | one generous term of the rule, chosen in advance (24d) | none planned |
+| mα⁵ recoil row, run 13 | 3.2 | an older value, kept as a cross-check beside run 14's row (w = 2.0) | none needed |
+
+- **The two rows that do not agree.** "E′_A, one term" (in between, r = 1.05): the oldest value of E′_A, from the sum with one term taken out (runs 5 and 8). The plan says of an in-between term "refine until it resolves". It was refined: the three-term sum of run 11 is the project's E′_A row and agrees with a u seven times smaller than the published one. The old row enters no total. "E_iii" (r = 1 800): the open question of 24e, unconfirmed, 0.07 kHz; no row the gate names can see it.
+
+### 27d. What the humans should weigh with the table
+
+1. **Nothing is `reproduced`.** The blind check R3c has not run. Every claim of R3 is at `derived`.
+2. **Not blind.** The lead knew every published value from run 1 on. Where a rule was written with the likely outcome in view, the notes of that run say so: the amended u of ln k₀ (8c.6); E′_A, where two rules gave no value before the third did (15 to 17); E_ii and E_iii after a trial run (24c); E_i under a second rule (26e, 26f).
+3. **Two open questions about PYP16**, both for the blind checker and the expert: the sign of one term of E_iii (24e), and the factor π in the contact operators H₈ and H₉ (19f). Neither is visible in a row the gate names at its printed digits. With π the mα⁶ recoil row would be −0.035 8 MHz, not −0.030; the row as printed reproduces the paper.
+4. **u(reference) where a source prints none** is half a unit of its last digit (section 2). That is my reading of the plan, never confirmed by the owner. Twenty-three of the 29 rows use it.
+5. **Used and not checked blind:** the two-body formula of hydrogen from CODATA 2010 (run 16); PYP16's Tables 1 and 2, which have no target records; my reading of the second term of `Ei` (25c); E_v + E_vi = 0 for the 1s ion inside the mα⁶ recoil row (26g).
+6. **The mα⁴ row** is not named by the gate, but everything else stands on it. It agrees with U 44 times the published half digit, for a reason that is understood (8b) and not yet repaired.
+
+### 27e. Where the remaining work went, and items for the owner
+
+- **R3b** (new; waits for R3a): ln k₀ by the rule in the docstring of `bethe_family_spark.py`, then the mα⁵ rows.
+- **R3d** (new; waits for R3c so that the checker's target does not move): E_i with a smaller u; E_v + E_vi of the 1s ion computed; the largest-basis row of mα⁴ and E_Q in higher precision. For the third item I took option (a) of 8b, a question run 2 had put to the owner: the rule stays, the arithmetic gets better, and a smaller basis recomputed the same way is the control.
+- **R3a** (unchanged): one sentence added to its notes, saying that its follow-up is R3b.
+- **R3c** (unchanged in substance): one sentence added to its "Do", an order of work that puts the rows of the gate first; and two to its blind rule. The transcripts of R3's runs and the notes of R3's rows in `runs/log.jsonl` hold our numbers, and the rule did not list them; now it does. The entries R3a, R3b and R3d may be read by the checker. Nothing added names a number of ours.
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **The competence gate.** The table and this section are what the task has to offer for it. If the mα⁵ row at 0.97 MHz is not enough, the gate waits for R3a and R3b.
+  2. **Whether closing R3 was right** (27a). One edit reopens it.
+  3. **R3a on the DGX Spark.** It is the only way to the sharp ln k₀.
+  4. **E_iii and the factor π:** unchanged. They wait for R3c, the expert, and your decision about disclosure (POLICIES.md). I contacted nobody.
+  5. **The reading of u(reference)** (27d, item 4).
+  6. **R3d's third item** is my choice between the two options of 8b; strike it if you want option (b) or neither.
+  7. **Cost.** R3: $408 in twenty logged runs, this run not yet logged. W2's cap is $3,000. The whole project stands at $1,617 logged.
+
+### 27f. My own mistakes in this run
+
+1. The first version of the "Done when" check counted 33 claim rows for R3, not 34: it looked for "Task R3," and P-071 begins "Task R3 (W2, …". I saw it because I had counted 34 by another route a few minutes earlier. Corrected before any commit.
+2. My throwaway check of the evidence paths reported one directory as missing that exists (`recoil_e6_i_rows/`); the fault was in how the script joined paths. No file was touched.
+3. Early in the run I planned by a guess of the time instead of reading the clock, and for some minutes believed I had a quarter of an hour less than I had. No decision rested on it in the end.
+
+### 27g. Order of events (UTC)
+
+1. 16:37: start. PREREGISTRATION.md, README, DEVIATIONS, the last journal entries, R3's entry, 26g to 26i, `compare_w2.py`, the preflight.
+2. 16:43: first output of `gate_summary.py`. 16:46: its six tests pass.
+3. 16:47 to 16:49: the task entry (status, the entry of run 21, R3b, R3d, one sentence each in R3a and R3c), then the preflight again (next task: R3c). Claim P-109.
+4. 16:49: 6938ec1 (the script, its output, its tests). The fast tests started.
+5. From 16:50: these notes, the journal.

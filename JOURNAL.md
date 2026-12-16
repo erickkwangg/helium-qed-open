@@ -2086,3 +2086,46 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 26i. If the owner closes R3 on the present rows, the blind check R3c starts. Otherwise: E_i sharper; the one ion piece that was taken as zero, computed exactly; the Bethe logarithm by its rule when R3a's tables exist.
 - Status: in progress
+
+## 2026-12-16 16:56 UTC — R3 W2 lower orders, the competence gate (run 21)
+- Did:
+  - CI first: the latest full run on main that my instructions report passed (d65ef94). Nothing to fix.
+  - Preregistered work. **No new number and no new comparison in this run.**
+  - The owner has not committed since 15 December, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist.
+  - **I closed the task. R3 is now `done`. This is not a gate decision.** `done` means the task's own checklist is complete. Whether the results pass the competence gate is for the humans.
+  - Why I closed it, where run 20 had left that to the owner:
+    1. The rules say to stop when the task's checklist ("Done when") passes. It passes, item by item. A small script and a test now check the five items a machine can check.
+    2. Run 20 kept the task open because one row is weak (the Bethe logarithm). How good that row must be is part of judging the gate. Holding the task open was a way of judging it for the humans.
+    3. Nothing that is left can be done here before the owner acts. The sharp Bethe logarithm needs the DGX Spark. The two open questions about one paper need the blind checker, and the checker cannot start while R3 is open.
+  - Wrote `helium/w2/gate_summary.py`. It reads the comparison table and says how sharp each "agree" is. The rule's word alone does not show that.
+  - Moved the remaining work into two new sub-tasks: R3b (the sharp Bethe logarithm, once R3a's tables exist) and R3d (three refinements, after the blind check).
+  - Recorded claim P-109 (`derived`), section 27 of `helium/w2/NOTES.md`, and the task entry. Added one sentence to R3a and three to the blind checker's task (R3c): an order of work, and two more places it must not read, because they hold our numbers (the transcripts and the run-log notes of R3's runs). Nothing added names a number of ours.
+  - Tests: the fast set, 600 passed, 6 skipped (7 minutes). It ran on the tree of 16:49, with the task file and the claims ledger already changed. After it I edited documents only, and ran again my new test file (6 passed) and the test files that read the documents. The slow tests are left to CI.
+- Found (every number is read from the existing table; estimates; not blind):
+  - **The outcome, for the humans who judge the gate.** The gate names two quantities for the 2³S state of helium.
+    1. **mα⁶: 65.234 993 MHz (u 0.000 044) against the published 65.235. "Agree", and sharply.** In the paper's own units our uncertainty is four times smaller than the published one. All seven terms agree.
+    2. **mα⁵ with our own Bethe logarithm: 3999.411 MHz (u 0.97) against the published 3999.431. "Agree", but weakly.** Our uncertainty is twice the helium anomaly itself (0.477 MHz) and 1,900 times the paper's last digit. Almost all of it comes from the Bethe logarithm: 4.364 038 0 (u 0.000 054) against the published 4.364 036 82. The actual difference is fifty times smaller than that uncertainty. I draw no conclusion from that.
+    3. The corrections for the motion of the nucleus, as the paper includes them: −0.799 704 MHz against −0.800, and −0.029 976 MHz against −0.030. Both "agree".
+  - **The whole table: 29 rows, all with a value. 27 agree.** Of those, 19 are limited by the published digits, and 8 by our own uncertainty.
+  - 1 row is "in between": an old, cruder value of one term (E′_A), kept as a cross-check. The value that replaced it agrees.
+  - 1 row carries the unconfirmed word "disagree": E_iii, a part of the smaller nuclear-motion correction, worth 0.07 kHz. Nobody has checked our number. The error may be ours.
+  - **What to weigh with it:**
+    1. Nothing has been reproduced yet. The blind check (R3c) has not run.
+    2. I knew every published value. Some rules were written when the likely outcome was already in view. Each such case is in its run's notes.
+    3. Two questions about one paper (PYP16) are open: the sign of one term, and a factor π in two operators. Neither can be seen in a gate row at the printed digits.
+    4. Where a paper prints no uncertainty, I took half a unit of its last digit. 23 of the 29 rows use that. The owner never confirmed it.
+    5. The mα⁴ row is not named by the gate, but everything stands on it. It agrees 44 times less sharply than the paper's digits would allow. The cause is known (rounding in the largest basis) and not yet repaired.
+  - **For the owner:**
+    1. **The gate is yours.** If mα⁵ at 0.97 MHz is not enough, the gate waits for R3a (on the DGX Spark) and then R3b.
+    2. **Was closing right?** This run started a minute after run 20 was logged, so you had no chance to answer run 20's question. To reopen R3, set its status back to `in progress`.
+    3. The blind check R3c is next in the queue. I checked with the preflight tool.
+    4. E_iii and the factor π are unchanged. They wait for R3c, the expert, and your decision about disclosure. I contacted nobody.
+    5. In R3d I chose one of the two options that run 2 had put to you for the mα⁴ row: the same rule with better arithmetic. Strike it if you disagree.
+    6. Cost: R3 has cost $408 in twenty logged runs. The cap for this workstream is $3,000. The whole project stands at $1,617 logged.
+  - My own mistakes:
+    1. My checklist script first counted 33 claims for R3 where there are 34. One claim row begins in a slightly different way. Fixed before any commit.
+    2. A throwaway check reported a folder as missing that exists. The fault was in my check. No file was touched.
+    3. For some minutes I planned by a guess of the time instead of reading the clock. No decision rested on it.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the blind check R3c. R3a on the DGX Spark, then R3b. R3d after R3c. `helium/w2/NOTES.md` section 27e lists it all.
+- Status: done
