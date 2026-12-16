@@ -820,6 +820,73 @@ Value and u (an estimate):
   linearly (at least as large as PREREGISTRATION.md section 2 asks).
 - Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are pushed.
 
+## 4r. Outcome of rule EA-5 (run 7)
+
+The b of the 94 extra functions took 546 s (`out/b_vectors/..._extra_deep5_deg10_b.npz`). The points were started at
+23:30:04 UTC, after the rule was pushed (362c762, 23:23:21 UTC): 19 subset solves on the union of 948 functions, 5 minutes
+in all (`out/ea_rule5_points.json`). `ea_rule5.py apply` gives `out/ea_rule5.json`. psi = S(14), <psi|h> = -2.164 477 937.
+
+Response series F(m; 8; D4):
+
+| m | N | F | step t_m | t_m m² | ratio | noise |
+|---|---|---|---|---|---|---|
+| 8 | 339 | -17.189 593 741 | | | | 1e-12 |
+| 9 | 394 | -17.189 614 578 | -2.084e-5 | -1.688e-3 | | 1e-11 |
+| 10 | 460 | -17.189 631 561 | -1.698e-5 | -1.698e-3 | 0.815 | 4e-11 |
+| 11 | 538 | -17.189 645 583 | -1.402e-5 | -1.697e-3 | 0.826 | 1.8e-10 |
+| 12 | 629 | -17.189 657 346 | -1.176e-5 | -1.694e-3 | 0.839 | 1.7e-8 |
+| 13 | 734 | -17.189 667 362 | (-1.00e-5) | | (0.852) | **3.7e-6: fails G1, not used** |
+
+Depth series F(12; 8; Dk) (noise 1.7e-8 to 1.8e-8):
+
+| k | pair added | F | d_k | ratio |
+|---|---|---|---|---|
+| 0 | none | -17.185 639 543 | | |
+| 1 | 10240 | -17.188 646 619 | -3.007e-3 | |
+| 2 | 40960 | -17.189 413 192 | -7.666e-4 | 0.2549 |
+| 3 | 163840 | -17.189 607 948 | -1.948e-4 | 0.2541 |
+| 4 | 655360 | -17.189 657 346 | -4.940e-5 | 0.2536 |
+| 5 | 2621440 | -17.189 669 857 | -1.251e-5 | 0.2533 |
+
+Degree: F(12; 10; D4; 5) = -17.189 667 135, so dg = -9.79e-6 (EA-3 had -1.00e-5 at psi = S(10)). Additivity: the deep
+part is -4.017 80e-3 at m = 12 and -4.026 75e-3 at m = 10, X5 = +8.9e-6. psi: s1 = -4.31e-6, s2 = -1.34e-6, r_psi = 0.31.
+Quadrature: dq = 1.8e-12.
+
+**Outcome: a value. All guards pass, m* = 12 (F(13) fails G1).**
+
+**E'_A = -17.189 817 4, u = 2.2e-4** (an estimate; V and u exactly as the rule says: V = F(12; 8; D5) + dg + T_resp + T_d +
+T_psi = -17.189 669 857 - 0.000 009 79 - 0.000 132 88 - 0.000 004 24 - 0.000 000 60).
+
+| part of u | size |
+|---|---|
+| response: 2\|t\| + \|T_resp\| (T_resp = T_pow = -1.329e-4, q = 2.02; T_geo would be -6.1e-5) | 1.56e-4 |
+| depth: 2\|d5\| + \|T_d\| (T_d = -4.2e-6) | 2.9e-5 |
+| degree: 2\|dg\| | 2.0e-5 |
+| additivity \|X5\| | 8.9e-6 |
+| psi: 2\|s2\| + \|T_psi\| | 3.3e-6 |
+| noise, quadrature | 2e-8 |
+| **u** | **2.17e-4** |
+
+What the points show (read after the outcome):
+- The response steps follow t_m m² = const within 0.6 per cent from m = 9 to 12 (the last column of the table; the ratios
+  0.815, 0.826, 0.839 are those of m^-2: 0.810, 0.826, 0.840). So F(m) approaches its limit like C/m with C near 1.7e-3,
+  and the power-law tail the rule chose is the right model here; the geometric tail would have been half as large. The
+  unusable F(13) continues the pattern (t_13 13² = -1.69e-3), within its noise.
+- A diagnostic outside the rule, run after the outcome (`ea_split.split(12, ...)`, `out/ea_split_series12.json`): the
+  same series with psi = S(12) on its own stored b, m = 8 to 12, gives the steps -2.083e-5, -1.696e-5, -1.400e-5, -1.174e-5,
+  with t_m m² = -1.687e-3, -1.696e-3, -1.694e-3, -1.690e-3. So the m^-2 law belongs to the response family, not to one
+  psi, and the steps barely depend on psi (by less than 0.3 per cent between S(12) and S(14)). From m = 10 on, |t_m m²|
+  falls slightly in both series, so the asymptotic power is a little above 2 and the tail of the rule (q = 2.02) is, if
+  anything, slightly too large.
+- The depth ladder is the cleanest direction: the step ratio is 0.2549, 0.2541, 0.2536, 0.2533 over five fourfold steps.
+  So the deep part converges like 1/kappa. The new pair has no quadrature check of its own; its step ratio fitting the
+  run is the check G4 asks for in its place.
+- Three quarters of u is the response tail. A sharper value needs a response that converges faster in m. A fit of
+  F(m) = F_inf + C/m + D/m² to the clean series would also help, but it is a new rule. Running m higher with the same
+  single pair is blocked by rounding (F(13) fails already).
+- This value is the first one for E'_A in this task. It is not compared with anything yet: the comparisons with R3 and
+  with P06 come after all my numbers are pushed.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
@@ -948,6 +1015,17 @@ see whether that is where the degree steps come from. Checked in SymPy later in 
 2 Phi/R at r1 = r2 and psi_1/r1 + psi_2/r2 vanishes there; and -lap(f(r) r-hat) = -(f'' + 2f'/r - 2f/r²) r-hat, so a
 constant answers a 1/r² source. The remaining steps (the bound |r1 x r2| <= R r, the reduced mass 1/2) are elementary.
 It only chooses what to test; no value rests on it.
+
+## 5f. Run 7: E_B's source split into its two parts (a diagnostic; what will be read, fixed before its points)
+
+G_B = G_B1 + G_B2 with G_B1 = (Z/4)(psi_r/r)(1/r2³ - 1/r1³) (the nucleus part) and G_B2 = -(3/4)(psi_1/r1 - psi_2/r2)/r³
+(the electron-electron part, which grows like 1/r12² at the coalescence, 5e). `ebc_split.py` computes b for each part
+on the points of 5c and 5d (psi = S(10), the P-even ladder at n = 6, 7, 8 with the pair 10240, quadrature ladder3)
+and solves for E_B(1) = (2/3) b1^T (E S - H)^{-1} b1, E_B(2) the same with b2, and E_B(full) with b1 + b2.
+What will be read: (1) E_B(full) must reproduce 5c and 5d (-0.016 472 030 5, -0.016 788 313 6, -0.017 032 124 3) within
+1e-12; (2) the degree steps of E_B(1) and E_B(2) and their ratios. 5e predicts that E_B(2) carries the slow steps
+(ratio near 0.77) and E_B(1) converges clearly faster. If E_B(1) is as slow, 5e's reading is wrong or incomplete.
+A diagnostic only: no value of E_B is formed and nothing is compared.
 
 ## 6. Other items of R3c's "Do"
 
