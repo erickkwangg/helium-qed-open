@@ -182,8 +182,11 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 12: the recoil rows were added. The three nonrelativistic ones have values; the m alpha^5 and
     # m alpha^6 recoil rows are listed as not computed (NOTES.md 18). Before run 12 this count was 0
     # run 13: the m alpha^5 recoil row has a value (NOTES.md 19d); the m alpha^6 recoil row has none
-    assert committed.count("not computed yet") == 1
-    assert sum(line.startswith("E^(6), (m/M)^1") and "not computed yet" in line for line in committed.splitlines()) == 1
+    # run 20: the m alpha^6 recoil row has a value too (the seven parts together; e6_recoil_total_23S.py;
+    # NOTES.md 26g): no row of the table is without a value
+    assert committed.count("not computed yet") == 0
+    e61_row = [line.split() for line in committed.splitlines() if line.startswith("E^(6), (m/M)^1")]
+    assert len(e61_row) == 1 and e61_row[0][2] == "-0.029975896000000" and e61_row[0][8] == "agree"
     # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added); thirteen since run 7
     # (E_D, and the m alpha^6 subtotal, total and total in MHz formed from the stored rows)
     # run 11: fifteen rows. The project's E'_A row is now the sum with three terms taken out (Omega = 13); the
@@ -217,7 +220,9 @@ def test_committed_text_outputs_regenerate(capsys):
     # the row of Omega = 8); the row is the outcome of rule 2, on new rows of quadrature order 10. It
     # agrees with U = 4.2e-4, eighty times the reference's half last digit: twenty-six agree. All seven
     # parts have a value; the row 'E^(6), (m/M)^1' itself is still not formed
-    assert committed.count(" agree ") == 26 and "inconclusive" not in committed
+    # run 20, later: the m alpha^6 recoil row itself, the sum of the seven parts in MHz, agrees: twenty-seven
+    # agree. The row cannot tell our E_iii from the printed one (0.07 kHz against a last digit of 1 kHz)
+    assert committed.count(" agree ") == 27 and "inconclusive" not in committed
     ei_row = [line.split() for line in committed.splitlines() if line.startswith("E_i of E^(6,1)")]
     assert len(ei_row) == 1 and ei_row[0][3] == "1.190058176700000" and ei_row[0][9] == "agree"
     assert ei_row[0][4:9] == ["4.1e-4", "1.19005", "5.0e-6", "+8.18e-6", "4.2e-4"]

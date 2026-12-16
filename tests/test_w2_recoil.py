@@ -236,11 +236,12 @@ def test_formula_check_is_labelled_and_regenerates(capsys):
     # recoil row was listed so too; it now has a value, from this project's own y (NOTES.md 19d),
     # and the formula check above, with K19's printed y, is still not a row of the table
     table = (W2 / "compare_w2_output.txt").read_text()
+    # run 20: the m alpha^6 recoil row has a value (the seven parts together; NOTES.md 26g)
     line = [ln for ln in table.splitlines() if ln.startswith("E^(6), (m/M)^1")]
-    assert len(line) == 1 and "not computed yet" in line[0]
+    assert len(line) == 1 and "not computed yet" not in line[0]
     line = [ln for ln in table.splitlines() if ln.startswith("E^(5), (m/M)^1")]
     assert len(line) == 1 and "not computed yet" not in line[0]
-    assert (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
+    assert (W2 / "e5_recoil_23S.json").exists() and (W2 / "e6_recoil_23S.json").exists()
     # run 13 added one row after these five: E_vii, a part of the m alpha^6 recoil correction;
     # run 15 one more: E_v, another of its seven parts; run 16 one more: E_vi, and the m alpha^4
     # recoil row before the m alpha^5 one; run 17 one more: E_iv; run 18 two more: E_ii and E_iii;
