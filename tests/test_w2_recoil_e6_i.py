@@ -174,6 +174,45 @@ def test_singular_points_from_start_to_end_in_a_small_basis():
     _check_singular_points(out, 1e-3, bounded=10.0)
 
 
+@pytest.fixture(scope="module")
+def leading():
+    return ri.nuclear_leading_terms()
+
+
+def test_leading_terms_at_a_nucleus_for_an_unspecified_function(leading):
+    """The coefficients of 1/r1^2 (exact). c00 = s, c10 = ds/dr1, c01 = ds/dr12 on the line r1 = 0;
+    c00_d1 = the derivative of s along that line; c = cos(r1, r2). `cusp` vanishes for a state with
+    the right cusp at the nucleus."""
+    Z = ri._Z
+    c, c00, c01, c10, c00_d1 = sp.symbols("c c00 c01 c10 c00_d1")
+    cusp = c10 + Z * c00
+    assert sp.expand(leading["D_R"][-2] - (-Z**2 * c00 / 4 - Z * cusp / 4 + Z * c * c01 / 4)) == 0
+    assert sp.expand(leading["D_d"][-2] - 3 * Z * c * c00_d1 / 4) == 0          # no S-wave term, for any s
+    assert sp.expand(leading["Y"][-2] - (Z * cusp / 2 + Z * c * (3 * c00_d1 / 4 - c01 / 2))) == 0
+
+
+@pytest.mark.slow
+def test_leading_terms_do_not_depend_on_where_the_local_form_is_cut(leading):
+    higher = ri.nuclear_leading_terms(order=3)
+    for name, terms in leading.items():
+        for power, value in terms.items():
+            assert sp.expand(value - higher[name][power]) == 0, (name, power)
+
+
+def test_derived_leading_terms_tie_the_measured_columns_together():
+    """By the derived coefficients, the two sides of the nucleus (c = +1, -1) differ in D_R psi by
+    (Z/2) c01 and in Y psi by twice [lead - (Z/2) c01]. So D_R's measured difference predicts Y's."""
+    import json
+
+    out = json.loads((ROOT / "helium" / "w2" / "recoil_e6_i_singular.json").read_text())
+    rows = {r["cos"]: r for r in out["nucleus"] if r["r1"] == 1e-4}
+    half_z_c01 = rows[1.0]["r1^2 D_R/psi"] - rows[-1.0]["r1^2 D_R/psi"]          # (Z/2) c01 / psi
+    lead = (rows[1.0]["r1^2 (3Z/4) cross1/psi"] - rows[-1.0]["r1^2 (3Z/4) cross1/psi"]) / 2
+    measured = (rows[1.0]["r1^2 Y/psi"] - rows[-1.0]["r1^2 Y/psi"]) / 2
+    assert abs(measured - (lead - half_z_c01)) < 1e-4
+    assert abs(half_z_c01 - 0.0448) < 5e-4 and abs(measured - 0.0474) < 5e-4
+
+
 def test_stored_report_is_the_current_one():
     stored = (ROOT / "helium" / "w2" / "recoil_e6_i_checks.txt").read_text()
     assert "E_i = 0 = 0 Z^6" in stored

@@ -455,6 +455,77 @@ def singular_points(omega, radii=(1e-2, 1e-3, 1e-4), r2=2.0, centre=1.3, cosines
     return out
 
 
+def nuclear_leading_terms(order=2, N=8):
+    """The terms of order 1/r1^2 and 1/r1 of D_R s, D_d s and Y s at nucleus 1 (exact, SymPy), for an
+    unspecified function with the local form s = sum_{i+j<=order} c_ij(r2) r1^i (r12 - r2)^j, the
+    c_ij being arbitrary functions of r2. On the line r1 = 0: s = c00, ds/dr1 = c10, ds/dr12 = c01 and
+    c00' is the derivative of s along the line. c is the cosine between r1 and r2.
+    Returns {"D_R" | "D_d" | "Y": {-2: coefficient, -1: coefficient}} in the symbols Z, E, dE, c, cij
+    and cij_dn (the n-th derivative of c_ij). Terms of s of total order 3 or more cannot reach these
+    two powers (the test runs order 3 and finds the same); the series of r12 in r1 is kept to r1^N."""
+    import ea_pointwise as eap
+    from pstate import _r1, _r2, _r12
+
+    ops = dict(eap.generic_operators())
+    ops.update(generic_recoil_operators())
+    E, dE, c, t = sp.symbols("E dE c t")
+    Z = _Z
+    funcs = [sp.Function(f"c{i}{j}")(_r2) for i in range(order + 1) for j in range(order + 1 - i)]
+    s = sum(f * _r1**int(f.func.__name__[1]) * (_r12 - _r2)**int(f.func.__name__[2]) for f in funcs)
+
+    def act(op, w):
+        total = 0
+        for (n1, n2, n12), coeff in op.items():
+            d = w
+            for var, n in ((_r1, n1), (_r2, n2), (_r12, n12)):
+                for _ in range(n):
+                    d = sp.diff(d, var)
+            total += coeff * d
+        return total
+
+    V = -Z / _r1 - Z / _r2 + 1 / _r12
+    lap1s, lap2s = act(ops["lap1"], s), act(ops["lap2"], s)
+    lap12, oo = act(ops["lap1"], lap2s), act(ops["oo"], s)
+    rad = act(ops["rad1"], s) / _r1 + act(ops["rad2"], s) / _r2
+    nuclear = -sp.Rational(1, 2) * (lap1s + lap2s) - act(ops["mix"], s)
+    Dd = ((E - V) * (nuclear - dE * s) + sp.Rational(3, 4) * Z * (act(ops["cross1"], s) + act(ops["cross2"], s))
+          + Z * sum(act(ops[k], s) for k in ("v11", "v12", "v22", "v21")))
+    bracket = (E**2 / 2 - V**2 / 2) * s - Z / 2 * rad + 2 * oo + sp.Rational(3, 4) * lap12
+    DR = -sp.Rational(1, 2) * (E - V)**2 * s - Z / 4 * rad + lap12 / 4 + oo
+
+    def symbolize(expr):
+        rep = {}
+        for atom in expr.atoms(sp.Derivative):
+            rep[atom] = sp.Symbol(f"{atom.expr.func.__name__}_d{sum(k for _, k in atom.variable_count)}")
+        return expr.xreplace(rep).xreplace({f: sp.Symbol(f.func.__name__) for f in funcs})
+
+    r12_series = sp.series(sp.sqrt(t**2 + _r2**2 - 2 * t * _r2 * c), t, 0, N + 1).removeO()
+    powers = {}
+
+    def r12_power(d):
+        if d not in powers:
+            poly = sp.Poly(sp.expand(sp.series(r12_series**d, t, 0, N + 1).removeO()), t)
+            powers[d] = {k[0]: v for k, v in poly.terms() if k[0] <= N}
+        return powers[d]
+
+    def laurent(expr):
+        out = {-2: 0, -1: 0}
+        for term in sp.Add.make_args(sp.expand(symbolize(expr))):
+            coeff, rest = term.as_independent(_r1, _r12)
+            exps = rest.as_powers_dict()
+            a, d = exps.get(_r1, 0), exps.get(_r12, 0)
+            if sp.simplify(rest - _r1**a * _r12**d) != 0:
+                raise ValueError(f"not a monomial in r1 and r12: {rest}")
+            for k in out:
+                if k - a >= 0:
+                    if k - a > N:
+                        raise ValueError("the series of r12 is too short")
+                    out[k] += coeff * r12_power(d).get(k - a, 0)
+        return {k: sp.factor(sp.simplify(v)) for k, v in out.items()}
+
+    return {"D_R": laurent(DR), "D_d": laurent(Dd), "Y": laurent(Dd - bracket)}
+
+
 def trial_plain_sums(omega, n=8, prec=512, chunk=20000):
     """A trial, not a value: the plain (unregularized) sums of the split for helium 2^3S in the
     state's own basis, with D_R psi, D_d psi and Y psi formed at the quadrature points.

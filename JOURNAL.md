@@ -2032,3 +2032,17 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 25j. The helper functions that tame the new function at its singular points, derived from the measured form. Then the new sum, with three known-answer tests before any real row. Then the small coupling piece. Then a rule written first, the value pushed before it is compared, and the mα⁶ recoil row. ln k₀ when R3a's tables exist. E_iii waits for the blind checker and the expert.
 - Status: in progress
+
+## 2026-12-16 15:37 UTC — R3 W2 lower orders, the competence gate (run 19, addition)
+- Did:
+  - The entry above was pushed at 15:30 with time left in the run. I used it for one step of the plan.
+  - The entry above reports a measurement: how the new function behaves next to the nucleus, at a few points in a small basis. I have now derived the same thing with computer algebra, exactly and for any wave function of the usual form.
+  - Added one function to `helium/w2/recoil_e6_i.py`, three tests, section 25k of the notes, one bullet in the task entry and one clause in claim P-105.
+  - Tests: my two test files in full, 21 passed. The fast set again on the final tree: 585 passed, 6 skipped (6 minutes).
+- Found (exact computer algebra; no helium value, nothing compared):
+  - **The measurement is confirmed.** Next to the nucleus the new function has two leading terms that depend on the direction, as measured, and a third that is zero for the exact state. A trial state leaves a small rest of the third.
+  - The formula ties three measured columns together: it predicts 0.047 43 where the points gave 0.047 44.
+  - The paper's own new operator has only one such term, for any wave function. No special property of the state is needed for that.
+  - The next run can build its helper function at the nucleus from this formula. For the place where the two electrons meet there is still only the measurement.
+- Next: unchanged. `helium/w2/NOTES.md` section 25j, with 25k.
+- Status: in progress

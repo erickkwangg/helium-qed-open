@@ -2155,3 +2155,16 @@ Form minus exact answer (every number carries the factor 2w/⟨ψ|ψ⟩; exact a
   4. **A rule written before the production rows,** saying that 25g and 25h were known. Then the value, pushed before `compare_w2.py`; then the mα⁶ recoil row from the seven parts.
   5. **ln k₀** by its rule when the tables of R3a exist.
   6. Costs to plan with: the E′_A row of Ω = 12 took two blocks of 24 minutes at order 10 (run 9); a point of run 18's kind 90 to 310 s.
+
+### 25k. Added after these notes were first pushed (aa6953c, 15:29:51 UTC): the leading terms at a nucleus, derived (`nuclear_leading_terms`)
+
+- **What.** Take an unspecified function with the local form s = Σ_{i+j≤2} c_ij(r₂) r₁^i (r₁₂ − r₂)^j at nucleus 1, the c_ij being arbitrary functions of r₂. SymPy applies the operators of D_R, D_δ and Y to it (the same generic operators the pointwise code uses) and expands in r₁, with r₁₂ = (r₁² + r₂² − 2r₁r₂c)^½ and c the cosine between r⃗₁ and r⃗₂. On the line r₁ = 0: s = c₀₀, ∂s/∂r₁ = c₁₀, ∂s/∂r₁₂ = c₀₁, and c₀₀′ is the derivative of s along the line. Exact; 6 s. Terms of s of third order leave the two leading powers unchanged (run at order 3, 10 s, a slow test).
+- **The coefficients of 1/r₁²:**
+  - D_R s: −(Z²/4) c₀₀ − (Z/4)(c₁₀ + Z c₀₀) + (Z/4) c c₀₁;
+  - D_δ s: (3Z/4) c c₀₀′, for any function. No S-wave term, and no cusp condition is needed for that;
+  - **Y s: (Z/2)(c₁₀ + Z c₀₀) + Z c [(3/4) c₀₀′ − (1/2) c₀₁].**
+- c₁₀ + Z c₀₀ vanishes for a state with the right cusp at the nucleus. So for the exact state Yφ has no S-wave 1/r₁² term, and a trial function leaves (Z/2)(c₁₀ + Z c₀₀).
+- **This derives what 25h measured.** The first direction-dependent term is the lead of D_δ; the bracket adds −(Z/2) c c₀₁, the linear part of the pair. For the nucleus it replaces the words "not yet derived in code" of 25e. Where the electrons meet, nothing is derived yet (measured only).
+- **One number ties three measured columns together** (a stored test). By these coefficients the two sides of the nucleus (c = ±1) differ in D_Rψ by (Z/2) c₀₁ and in Yψ by twice [lead − (Z/2) c₀₁]. In the stored rows at r₁ = 10⁻⁴, D_R's difference gives (Z/2) c₀₁/ψ = 0.044 81. With the lead (0.092 24) that predicts ±0.047 43 for Yψ. Measured: ±0.047 44.
+- **For plan item 1.** The source of the regularizing function at nucleus 1 is now known: Z c [(3/4) c₀₀′ − (1/2) c₀₁]/r₁², which is Z[(3/4) r̂₁·∇₂ψ + (1/2)(r̂₁·∇₁ψ − ∂ψ/∂r₁)]/r₁² taken at the nucleus. A candidate, **not derived and not tested:** U_Y = Z[(3/4) r̂₁·∇₂ψ + (1/2)(r̂₁·∇₁ψ − ∂ψ/∂r₁)] plus its mirror, because −½∇₁² of a function linear in r̂₁ is that function over r₁² (run 6, 12b). The code also returns the terms of order 1/r₁ (not used so far).
+- 15:32:17: the scratch derivation; 15:33:35: in the module, orders 2 and 3 agree.
