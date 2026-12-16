@@ -192,11 +192,21 @@ def test_committed_text_outputs_regenerate(capsys):
     # run 13: one more row, E_vii of the m alpha^6 recoil correction (PYP16 Table 3), which agrees: eighteen agree
     # run 13, later: the m alpha^5 recoil row, c0 + c1 y with our own y, agrees: nineteen agree. Its U is
     # 1.6e-3 MHz, three times the reference's half last digit, so it is a weak statement (NOTES.md 19d)
-    assert committed.count(" agree ") == 19 and "disagree" not in committed and "inconclusive" not in committed
+    # run 14: y under a second rule, in a family with r12 on the rungs (recoil_y2.py; NOTES.md 20). Its u
+    # is the smaller one, so by the criterion fixed before its runs it is the project's m alpha^5 recoil
+    # row, with U = 9.9e-4 MHz, twice the reference's half last digit; run 13's row follows it as a
+    # cross-check. Both agree: twenty agree
+    assert committed.count(" agree ") == 20 and "disagree" not in committed and "inconclusive" not in committed
     assert sum(line.startswith("E_vii of E^(6,1)") and " agree " in line for line in committed.splitlines()) == 1
     e51 = [line.split() for line in committed.splitlines() if line.startswith("E^(5), (m/M)^1")]
-    assert len(e51) == 1 and e51[0][2] == "-0.799735420388000" and e51[0][8] == "agree"
-    assert e51[0][3:8] == ["1.1e-3", "-0.800", "5.0e-4", "+2.65e-4", "1.6e-3"]
+    assert len(e51) == 1 and e51[0][2] == "-0.799704315249000" and e51[0][8] == "agree"
+    assert e51[0][3:8] == ["4.9e-4", "-0.800", "5.0e-4", "+2.96e-4", "9.9e-4"]
+    run13 = [line.split() for line in committed.splitlines() if line.startswith("E^(5,1), run 13")]
+    assert len(run13) == 1 and run13[0][3] == "-0.799735420388000" and run13[0][9] == "agree"
+    assert run13[0][4:9] == ["1.1e-3", "-0.800", "5.0e-4", "+2.65e-4", "1.6e-3"]
+    lines = committed.splitlines()
+    at = [i for i, line in enumerate(lines) if line.startswith("E^(5), (m/M)^1")][0]
+    assert lines[at + 1].startswith("E^(5,1), run 13") and lines[at + 2].startswith("E^(6), (m/M)^1")
     recoil = [line for line in committed.splitlines() if line.startswith("E^(2), (m/M)^")]
     assert len(recoil) == 3 and all(" agree " in line for line in recoil)
     # run 8: the E'_A sum with one term taken out is kept as a cross-check. It is the only row that is
