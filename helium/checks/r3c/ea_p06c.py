@@ -63,7 +63,7 @@ def b_vectors(state, prims, quad, gammas=GAMMAS, chunk=1500):
     r1q, r2q, rq, wq = quad
     # c(rho) on every distinct radius of the rule (both orderings use the same two arrays)
     uniq = np.unique(np.concatenate([r1q, r2q]))
-    c_u = cusp_on(prims, x_ld, np.asarray(uniq, dtype=DT))
+    c_u = cusp_on(state["prims"], x_ld, np.asarray(uniq, dtype=DT))
     c1q = c_u[np.searchsorted(uniq, r1q)]
     c2q = c_u[np.searchsorted(uniq, r2q)]
     b = np.zeros(N, dtype=DT)
@@ -85,9 +85,9 @@ def b_vectors(state, prims, quad, gammas=GAMMAS, chunk=1500):
             for g in gammas:
                 corr = DT(Z) / 4 * (cr2 * np.exp(-DT(g) * x1) / (x1 * x1) - cr1 * np.exp(-DT(g) * x2) / (x2 * x2))
                 bc[g] += f @ (wl * corr)
-    return b, bc, {"c(0.5)": float(cusp_on(prims, x_ld, np.array([0.5], dtype=DT))[0]),
-                   "c(1)": float(cusp_on(prims, x_ld, np.array([1.0], dtype=DT))[0]),
-                   "c(2)": float(cusp_on(prims, x_ld, np.array([2.0], dtype=DT))[0])}
+    return b, bc, {"c(0.5)": float(cusp_on(state["prims"], x_ld, np.array([0.5], dtype=DT))[0]),
+                   "c(1)": float(cusp_on(state["prims"], x_ld, np.array([1.0], dtype=DT))[0]),
+                   "c(2)": float(cusp_on(state["prims"], x_ld, np.array([2.0], dtype=DT))[0])}
 
 
 def main():

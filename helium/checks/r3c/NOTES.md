@@ -390,6 +390,30 @@ Criteria, fixed now:
   for which the response series must fall monotonically, so its tail can be bounded.
 - Closeness to P06's published value (known to me) is not a criterion. No comparison is made here.
 
+## 4g. Run 4: separate bases for psi and the response; criteria fixed before the numbers
+
+Written and pushed before any of these three points finished; they were started at 20:29:00 UTC, while the
+trial of 4f was still running (`run_ea_sep.py`, tests in `tests/test_r3c_ea_sep.py`). psi is a state without
+steep functions: S(m) = the single pair (5/2, 4/5) with a + b + c <= m (N = 165, 286 for m = 8, 10). The
+response basis R(m; n) is psi's basis plus the steep pairs of P(n) (126 functions for n = 8, 176 for n = 10).
+E is psi's energy; psi lies in the span, so the bordered solve projects it out exactly. Source: P06's h of
+psi, with and without the cusp correction of 4f. Points: (m, n) = (10, 8), (10, 10), (8, 10).
+
+Why: with psi, E and h fixed, the computed value is the maximum of a concave functional over the response
+space, so it can only fall as the response basis grows. In runs 2 and 3 psi changed with every basis, so
+no such bound held, and the series rose. Here the response series is monotone by construction, and psi's
+own error is a separate, smooth direction (m).
+
+Criteria, fixed now:
+- U1 (monotone): for every form, E(10, 10) <= E(10, 8). If this fails, the route is broken (a bug, or E - H
+  not negative on the complement of psi).
+- U2 (rounding): every 1e-17 noise probe moves E'_A by at most 1e-6.
+- U3 (psi): |E(10, 10) - E(8, 10)| is reported per form; no threshold (a diagnostic).
+- Reading: if U1 and U2 pass, the next rule (EA-3, in a later run, written before its points) uses separate
+  bases: a psi series m = 10, 12, 14 and a response series n, with u from the monotone response tail and the
+  psi tail. If U1 fails, the bug or the reason comes first.
+- Closeness to P06's published value is not a criterion. No comparison is made here.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
