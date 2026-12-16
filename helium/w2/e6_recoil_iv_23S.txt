@@ -1,0 +1,19 @@
+Task R3 (W2), run 17: E_iv of the alpha^6 m^2/M correction of helium 2^3S (PYP16, eq. label Eiv)
+E_iv = dE_D/dx under H + x P^2/2 = S + M: S = -5 E_D (stretching, exact from run 7's E_D),
+M = dE_D/dkappa under H + kappa p1.p2 (differences in fixed bases). Estimates. Rule: docstring of recoil_e6_iv.py.
+
+S = -5 E_D = 0.019237808465   (u 1.26e-6)
+
+Omega_S Omega_D   E_D(kappa = 0)      M three-point       M five-point        scaling error (relative)
+     10       4   -0.003846077387791  -0.000756042310077  -0.00075598268786   0.000114
+     10       6   -0.003847435658386  -0.000757340663025  -0.000757280801659  8.25e-5
+     12       4   -0.003846077387496  -0.000756042162846  -                   -
+     12       6   -0.003847435635817  -0.000757340511279  -                   -
+     12       8   -0.003847561690861  -0.00075747041445   -                   -
+Hellmann-Feynman at Omega_S = 10: -9.59e-11
+Hellmann-Feynman at Omega_S = 12: -
+
+value row: Omega_S = 12, Omega_D = 8 (three-point)
+M = -0.00075747041445   (u 3.82e-7: D_basis 2.6e-7, S_basis 3.03e-10, difference_formula 5.99e-8, scaling 6.25e-8)
+E_iv = S + M = 0.0184803380505   u = 1.64e-6   (alpha^6 m^2/M)
+reported, not in u: the scaling check in full (row (10, 6)) = 1.59e-6
