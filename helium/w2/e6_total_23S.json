@@ -1,0 +1,44 @@
+{
+ "label": "helium 2^3S, m alpha^6, infinite nuclear mass: subtotal and total in the layout of P06 Table II, from the committed rows (estimates; u added linearly; -E_Dirac(He+) = 4 exactly, E_LG = 0 exactly for a triplet state); the total also in MHz; written by e6_total_23S.py",
+ "terms": {
+  "E_Q": {
+   "value": "13.052109146916568",
+   "u": "1.73E-7"
+  },
+  "E'_A": {
+   "value": "-17.190129891",
+   "u": "0.00205"
+  },
+  "E_B": {
+   "value": "-0.018722076127",
+   "u": "4.52E-7"
+  },
+  "E_C": {
+   "value": "-0.001107754974",
+   "u": "3.48E-8"
+  },
+  "E_D": {
+   "value": "-0.003847561693",
+   "u": "2.52E-7"
+  },
+  "E_R1": {
+   "value": "3.62539749355919342243812544670",
+   "u": "7.89E-8"
+  },
+  "E_R2": {
+   "value": "0.0323307474893436720183350803889",
+   "u": "7.04E-10"
+  }
+ },
+ "MHz_per_unit": "18.658054094143144575",
+ "values": {
+  "E6_subtotal": "-0.161698137",
+  "E6_total": "3.496030104",
+  "E6_MHz": "65.229119"
+ },
+ "u": {
+  "E6_subtotal": "2.05e-3",
+  "E6_total": "2.05e-3",
+  "E6_MHz": "3.83e-2"
+ }
+}

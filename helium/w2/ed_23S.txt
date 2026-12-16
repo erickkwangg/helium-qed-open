@@ -1,0 +1,18 @@
+Helium 2^3S: E_D = (1/3) <Q_D^ij G Q_D^ij> (alpha^6 m), a second-order sum over 3D^e states (estimates).
+plain: the sum as defined. transformed: second-order part of the regularized function, minus 2 <f|U>,
+plus <g|U> (ed_second_order.py). 'rule': the quadrature rule, H5's symmetric_rule or ea_prime.log_rule.
+
+rule      Omega_S Omega_D  N_D  order  plain            transformed      second-order     <f|U>            <g|U>
+log             8       4  153      8  -0.003667504     -0.003846079     -0.003065723     0.001871383      0.002962411     
+log             8       6  370      8  -0.003736208     -0.003847437     -0.003067082     0.001871383      0.002962411     
+log             8       8  730      8  -0.003767231     -0.003847564     -0.003067208     0.001871383      0.002962411     
+log            10       4  153      8  -0.003667504     -0.003846077     -0.003065724     0.001871382      0.002962410     
+log            10       6  370      8  -0.003736207     -0.003847436     -0.003067082     0.001871382      0.002962410     
+log            10       8  730      8  -0.003767230     -0.003847562     -0.003067208     0.001871382      0.002962410     
+log            12       4  153      8  -0.003667504     -0.003846077     -0.003065724     0.001871382      0.002962410     
+log            12       6  370      8  -0.003736207     -0.003847436     -0.003067082     0.001871382      0.002962410     
+log            12       8  730      8  -0.003767230     -0.003847562     -0.003067208     0.001871382      0.002962410     
+log            12       8  730     10  -0.003767230     -0.003847562     -0.003067208     0.001871382      0.002962410     
+Value by the rule (module docstring): E_D = -0.003847562, u = 2.5e-7
+  largest basis Omega_S = 12, Omega_D = 8 at order 10; step from Omega_D = 6: -1.26e-7 (order 8); step from Omega_S = 10: +3.60e-11 (order 8); quadrature step (order 8 -> 10): -2.00e-12; noise term (relative 1e-12 on the right-hand side): 6.6e-11; summation-order term: 4.1e-14
+Checks of the rule: all hold

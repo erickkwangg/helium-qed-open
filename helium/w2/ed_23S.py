@@ -8,7 +8,7 @@ Each row is reproduced by `ed_second_order.py --omega-s OMEGA_S --omega-d OMEGA_
 Everything is an **estimate**.
 
 Rule for the value (the standing rule of PREREGISTRATION.md section 2, in the form used for E_B
-and E_C in spin_second_order_23S.py). Written at 02:05 UTC on 2026-12-16, when only two test rows
+and E_C in spin_second_order_23S.py). Written at 02:04 UTC on 2026-12-16, when only two test rows
 existed and had been seen (Omega_S = 6, order 6, Omega_D = 2 and 4: plain -0.003444, -0.003668;
 transformed -0.003820, -0.003846), and before any row with Omega_S >= 8:
   - the production rows are fixed here: Omega_S = 8, 10, 12, each with Omega_D = 4, 6, 8, at
