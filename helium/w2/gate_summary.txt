@@ -1,0 +1,65 @@
+R3 (W2), helium 2^3S: how sharp each comparison of compare_w2_output.txt is (gate_summary.py)
+NO new value and NO new comparison: every number is read from that table. Estimates; not blind.
+This file marks no gate. The competence gate is judged by the humans (PREREGISTRATION.md section 4).
+
+r = |ours - reference| / U   (the rule: agree if r <= 1, disagree if r > 3)
+w = U / u(reference)         (near 1: the published digits limit the comparison; large: our own
+                              uncertainty limits it, and 'agree' is a weak statement)
+
+A. The two quantities the gate names, as rows of the table
+
+   m alpha^5 with the Bethe logarithm
+   term                u(ours)    u(ref) |ours-ref|         U        r         w  u(ours)<=u(ref)  verdict
+   ln k0                5.4e-5   1.0e-12    1.13e-6    5.4e-5    0.021    5.4e+7   no  agree
+   E^(5), (m/M)^0       9.7e-1    5.0e-4    1.99e-2    9.7e-1    0.021    1.9e+3   no  agree
+                     in kHz: ours - reference = -19.936, u(ours) = 9.7e+2, U = 9.7e+2
+   E^(5), (m/M)^1       4.9e-4    5.0e-4    2.96e-4    9.9e-4     0.30       2.0  yes  agree
+                     in kHz: ours - reference = +0.296, u(ours) = 0.49, U = 0.99
+
+   m alpha^6
+   term                u(ours)    u(ref) |ours-ref|         U        r         w  u(ours)<=u(ref)  verdict
+   E^(6) total          2.4e-6    1.0e-5    6.04e-6    1.2e-5     0.50       1.2  yes  agree
+   E^(6), (m/M)^0       4.4e-5    5.0e-4    7.00e-6    5.4e-4    0.013       1.1  yes  agree
+                     in kHz: ours - reference = -0.007, u(ours) = 0.044, U = 0.54
+   E^(6), (m/M)^1       1.3e-6    5.0e-4    2.41e-5    5.0e-4    0.048         1  yes  agree
+                     in kHz: ours - reference = +0.024, u(ours) = 1.3e-3, U = 0.50
+
+B. Every row, in the order of the table
+
+term                u(ours)    u(ref) |ours-ref|         U        r         w  u(ours)<=u(ref)  verdict
+ln k0                5.4e-5   1.0e-12    1.13e-6    5.4e-5    0.021    5.4e+7   no  agree
+E^(5), (m/M)^0       9.7e-1    5.0e-4    1.99e-2    9.7e-1    0.021    1.9e+3   no  agree
+E^(4), (m/M)^0       2.2e-2    5.0e-4    1.07e-2    2.2e-2     0.48        44   no  agree
+E_Q                  1.7e-7    5.0e-7    1.47e-7    6.7e-7     0.22       1.3  yes  agree
+E'_A                 1.4e-6    1.0e-5    6.03e-6    1.1e-5     0.55       1.1  yes  agree
+E'_A, two terms      1.1e-4    1.0e-5    4.15e-5    1.2e-4     0.35        12   no  agree
+E'_A, one term       5.5e-5    1.0e-5    6.80e-5    6.5e-5      1.0       6.5   no  in between
+E_B                  4.5e-7    5.0e-7    7.61e-8    9.5e-7    0.080       1.9  yes  agree
+E_C                  3.5e-8    5.0e-7    2.45e-7    5.3e-7     0.46       1.1  yes  agree
+E_D                  2.5e-7    5.0e-7    4.38e-7    7.5e-7     0.58       1.5  yes  agree
+E^(6) subtotal       2.3e-6    1.0e-5    6.28e-6    1.2e-5     0.52       1.2  yes  agree
+E_R1                 7.9e-8    5.0e-7    4.94e-7    5.8e-7     0.85       1.2  yes  agree
+E_R2                7.0e-10    5.0e-7    2.53e-7    5.0e-7     0.51         1  yes  agree
+E^(6) total          2.4e-6    1.0e-5    6.04e-6    1.2e-5     0.50       1.2  yes  agree
+E^(6), (m/M)^0       4.4e-5    5.0e-4    7.00e-6    5.4e-4    0.013       1.1  yes  agree
+E^(2), (m/M)^1       4.9e-7    5.0e-4    1.38e-4    5.0e-4     0.28         1  yes  agree
+E^(2), (m/M)^2       1.0e-9    5.0e-4    7.66e-5    5.0e-4     0.15         1  yes  agree
+E^(2), (m/M)^3      2.1e-12    5.0e-4    3.54e-4    5.0e-4     0.71         1  yes  agree
+E^(4), (m/M)^1       5.8e-5    5.0e-4    4.68e-5    5.6e-4    0.084       1.1  yes  agree
+E^(5), (m/M)^1       4.9e-4    5.0e-4    2.96e-4    9.9e-4     0.30       2.0  yes  agree
+E^(5,1), run 13      1.1e-3    5.0e-4    2.65e-4    1.6e-3     0.17       3.2   no  agree
+E^(6), (m/M)^1       1.3e-6    5.0e-4    2.41e-5    5.0e-4    0.048         1  yes  agree
+E_vii of E^(6,1)     5.5e-5    5.0e-6    4.63e-6    6.0e-5    0.077        12   no  agree
+E_v of E^(6,1)       4.5e-6    5.0e-6    2.12e-6    9.5e-6     0.22       1.9  yes  agree
+E_vi of E^(6,1)      1.3e-6    5.0e-6    2.53e-6    6.3e-6     0.40       1.3  yes  agree
+E_iv of E^(6,1)      1.6e-6    5.0e-6    3.38e-7    6.6e-6    0.051       1.3  yes  agree
+E_ii of E^(6,1)      2.4e-5    5.0e-6    2.05e-6    2.9e-5    0.071       5.8   no  agree
+E_iii of E^(6,1)     9.9e-6    5.0e-6    2.76e-2    1.5e-5   1.8e+3         3   no  disagree
+E_i of E^(6,1)       4.1e-4    5.0e-6    8.18e-6    4.2e-4    0.019        84   no  agree
+
+C. Counts
+
+rows: 29; with a value: 29; agree: 27; in between: 1; disagree (the rule's arithmetic only, unconfirmed): 1
+of the rows that agree: 19 have u(ours) <= u(reference), 8 have u(ours) > u(reference)
+the latter, widest first (w): ln k0 (5.4e+7); E^(5), (m/M)^0 (1.9e+3); E_i of E^(6,1) (84); E^(4), (m/M)^0 (44); E'_A, two terms (12); E_vii of E^(6,1) (12); E_ii of E^(6,1) (5.8); E^(5,1), run 13 (3.2)
+rows that do not agree: E'_A, one term (in between, r = 1.0); E_iii of E^(6,1) (disagree, r = 1.8e+3)
