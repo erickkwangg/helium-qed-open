@@ -1,0 +1,13 @@
+E_i of the alpha^6 m^2/M recoil correction, helium 2^3S (task R3, run 20); estimates.
+E_i = -E'_A + M + X_Y (NOTES.md 25e); the rules are in the docstring of recoil_e6_i_value.py.
+
+The first rule (rows of quadrature order 8):
+  guards: norm: holds, orthogonal: holds, <D_R> = E4: holds, run 9's row: holds, stretching law: holds, N(0) = E'_A: FAILS
+  checks: norm 3.561e-09, orthogonal 1.425e-23, <D_R> - E4 7.277e-09, N(o6_n10_rest) - run 9's row -2.340e-10, stretching law, numeric 18.454337205, stretching law, law 18.454417777, stretching law, relative error 4.366e-06, N(0) - E'_A at Omega = 10 1.061e-05, N(0) - E'_A at Omega = 8 4.330e-05
+  X_Y = -16.128896262 (X_d -17.393615611, X_b -1.264719349; Omega = 8: -16.128897239), u 4.25e-05: basis 1.95e-06, forms 3.92e-05, quadrature 3.25e-06, noise 3.51e-08
+  M = 0.129136982 (three-point; Omega = 8: 0.128957019; five-point at Omega = 8: 0.128952893), u 4.00e-04: basis 3.60e-04, five-point 4.13e-06, quadrature 3.21e-05, noise 3.67e-06, stretching 5.64e-07
+  E'_A = -17.189815033, u 1.36e-06 (run 11)
+  NO VALUE: a guard fails. The arithmetic -E'_A + M + X_Y would be 1.190055753 (not a value; compared with nothing).
+
+Rule 2 (new rows of Omega = 10 at quadrature order 10):
+  NO VALUE: missing points: o10_n10_rest, o10_n10_k1, o10_n10_k-1

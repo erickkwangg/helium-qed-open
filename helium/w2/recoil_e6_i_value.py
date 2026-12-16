@@ -241,35 +241,54 @@ def apply_rule2(rows, ea_prime, u_ea_prime, e4, run9_o10_n10):
     return out
 
 
-def assemble():
-    rows = {tag: load(tag) for tag in list(POINTS) + list(NOISE)}
+def _lines(title, out, m3_key, extra):
+    lines = [title]
+    if out["missing"]:
+        return lines + ["  NO VALUE: missing points: " + ", ".join(out["missing"])]
+    lines.append("  guards: " + ", ".join(f"{k}: {'holds' if v else 'FAILS'}" for k, v in out["guards"].items()))
+    lines.append("  checks: " + ", ".join(f"{k} {v:.3e}" if abs(v) < 1e-2 else f"{k} {v:.9f}" for k, v in out["checks"].items()))
+    lines.append(f"  X_Y = {out['X_Y']:.9f} (X_d {out['X_d']:.9f}, X_b {out['X_b']:.9f}; {extra['x']}), "
+                 f"u {out['u_X_Y']:.2e}: " + ", ".join(f"{k} {v:.2e}" for k, v in out["u_X_Y_terms"].items()))
+    lines.append(f"  M = {out['M']:.9f} (three-point; {extra['m']}; five-point at Omega = 8: {out['M5_omega8']:.9f}), "
+                 f"u {out['u_M']:.2e}: " + ", ".join(f"{k} {v:.2e}" for k, v in out["u_M_terms"].items()))
+    lines.append(f"  E'_A = {out['E_A_prime']:.9f}, u {out['u_E_A_prime']:.2e} (run 11)")
+    if out["value"] is None:
+        lines.append("  NO VALUE: a guard fails. The arithmetic -E'_A + M + X_Y would be "
+                     f"{-out['E_A_prime'] + out['M'] + out['X_Y']:.9f} (not a value; compared with nothing).")
+    else:
+        lines.append(f"  E_i = {out['value']:.9f} with u = {out['u']:.2e}   (alpha^6 m^2/M)")
+    return lines
+
+
+def outcomes():
+    rows = {tag: load(tag) for tag in list(POINTS) + list(NOISE) + list(POINTS2)}
     trial_file = json.loads((HERE / "recoil_e6_i_trial_run20.json").read_text())
     trial = {tag: trial_file["points"].get(tag) for tag in ("o6_n6_k1", "o6_n6_k-1")}
     ea = json.loads((HERE / "ea_prime_third_23S.json").read_text())
     e4 = float(json.loads((HERE / "eq_23S.json").read_text())["values"]["E4"])
-    run9 = [float(r["EA_prime_transformed"]) for r in ea["rows"] if r.get("omega") == 6 and r.get("quadrature_n") == 10]
-    out = apply_rule(rows, trial, float(ea["values"]["EA_prime"]), float(ea["u"]["EA_prime"]), e4, run9[0])
-    data = {"state": "2^3S", "label": "E_i of the alpha^6 m^2/M recoil correction of helium 2^3S by the rule of "
-                                      "recoil_e6_i_value.py (run 20); estimates; preregistered work, not blind",
-            "rule_outcome": out}
+    run9 = {r["omega"]: float(r["EA_prime_transformed"]) for r in ea["rows"] if r.get("quadrature_n") == 10}
+    ea_prime, u_ea = float(ea["values"]["EA_prime"]), float(ea["u"]["EA_prime"])
+    first = apply_rule({k: v for k, v in rows.items() if k not in POINTS2}, trial, ea_prime, u_ea, e4, run9[6])
+    second = apply_rule2(rows, ea_prime, u_ea, e4, run9[10])
+    return first, second
+
+
+def assemble():
+    first, second = outcomes()
+    data = {"state": "2^3S", "label": "E_i of the alpha^6 m^2/M recoil correction of helium 2^3S by the rules of "
+                                      "recoil_e6_i_value.py (run 20); estimates; preregistered work, not blind. The first "
+                                      "rule gives no value; 'values' is the outcome of rule 2, if it gives one",
+            "first_rule_outcome": first, "rule_outcome": second}
     lines = ["E_i of the alpha^6 m^2/M recoil correction, helium 2^3S (task R3, run 20); estimates.",
-             "E_i = -E'_A + M + X_Y (NOTES.md 25e); the rule is the docstring of recoil_e6_i_value.py.", ""]
-    if out["missing"]:
-        lines.append("NO VALUE: missing points: " + ", ".join(out["missing"]))
-    else:
-        lines.append("guards: " + ", ".join(f"{k}: {'holds' if v else 'FAILS'}" for k, v in out["guards"].items()))
-        lines.append("checks: " + ", ".join(f"{k} {v:.3e}" if abs(v) < 1e-2 else f"{k} {v:.9f}" for k, v in out["checks"].items()))
-        lines.append(f"X_Y = {out['X_Y']:.9f} (X_d {out['X_d']:.9f}, X_b {out['X_b']:.9f}; Omega = 8: {out['X_Y_omega8']:.9f}), "
-                     f"u {out['u_X_Y']:.2e}: " + ", ".join(f"{k} {v:.2e}" for k, v in out["u_X_Y_terms"].items()))
-        lines.append(f"M = {out['M']:.9f} (three-point; Omega = 8: {out['M3']['8']:.9f}, five-point there {out['M5_omega8']:.9f}), "
-                     f"u {out['u_M']:.2e}: " + ", ".join(f"{k} {v:.2e}" for k, v in out["u_M_terms"].items()))
-        lines.append(f"E'_A = {out['E_A_prime']:.9f}, u {out['u_E_A_prime']:.2e} (run 11)")
-        if out["value"] is None:
-            lines.append("NO VALUE: a guard fails.")
-        else:
-            data["values"] = {"E_i": f"{out['value']:.10f}"}
-            data["u"] = {"E_i": f"{out['u']:.2e}"}
-            lines.append(f"E_i = {out['value']:.9f} with u = {out['u']:.2e}   (alpha^6 m^2/M)")
+             "E_i = -E'_A + M + X_Y (NOTES.md 25e); the rules are in the docstring of recoil_e6_i_value.py.", ""]
+    extra1 = {} if first["missing"] else {"x": f"Omega = 8: {first['X_Y_omega8']:.9f}", "m": f"Omega = 8: {first['M3']['8']:.9f}"}
+    lines += _lines("The first rule (rows of quadrature order 8):", first, "10", extra1) + [""]
+    extra2 = {} if second["missing"] else {"x": f"order 8: {second['X_Y_o10_n8']:.9f}; Omega = 8, order 8: {second['X_Y_o8_n8']:.9f}",
+                                            "m": f"order 8: {second['M3']['o10_n8']:.9f}; Omega = 8, order 8: {second['M3']['o8_n8']:.9f}"}
+    lines += _lines("Rule 2 (new rows of Omega = 10 at quadrature order 10):", second, "o10_n10", extra2)
+    if second["value"] is not None:
+        data["values"] = {"E_i": f"{second['value']:.10f}", "X_Y": f"{second['X_Y']:.10f}", "M": f"{second['M']:.10f}"}
+        data["u"] = {"E_i": f"{second['u']:.2e}", "X_Y": f"{second['u_X_Y']:.2e}", "M": f"{second['u_M']:.2e}"}
     OUT_JSON.write_text(json.dumps(data, indent=1) + "\n")
     text = "\n".join(lines) + "\n"
     OUT_TXT.write_text(text)

@@ -1,0 +1,65 @@
+{
+ "state": "2^3S",
+ "label": "E_i of the alpha^6 m^2/M recoil correction of helium 2^3S by the rules of recoil_e6_i_value.py (run 20); estimates; preregistered work, not blind. The first rule gives no value; 'values' is the outcome of rule 2, if it gives one",
+ "first_rule_outcome": {
+  "missing": [],
+  "guards": {
+   "norm": true,
+   "orthogonal": true,
+   "<D_R> = E4": true,
+   "run 9's row": true,
+   "stretching law": true,
+   "N(0) = E'_A": false
+  },
+  "value": null,
+  "checks": {
+   "norm": 3.560588712758772e-09,
+   "orthogonal": 1.425397767307624e-23,
+   "<D_R> - E4": 7.277344504785788e-09,
+   "N(o6_n10_rest) - run 9's row": -2.339852755994798e-10,
+   "stretching law, numeric": 18.45433720476919,
+   "stretching law, law": 18.454417777028375,
+   "stretching law, relative error": 4.366014694112685e-06,
+   "N(0) - E'_A at Omega = 10": 1.0609222726998269e-05,
+   "N(0) - E'_A at Omega = 8": 4.33020302708087e-05
+  },
+  "X_Y": -16.12889626220565,
+  "u_X_Y": 4.2512091113167116e-05,
+  "u_X_Y_terms": {
+   "basis": 1.9535080753030343e-06,
+   "forms": 3.922995063021517e-05,
+   "quadrature": 3.2470202704359963e-06,
+   "noise": 3.512021251594888e-08
+  },
+  "M": 0.12913698183663058,
+  "u_M": 0.0004004232535639968,
+  "u_M_terms": {
+   "basis": 0.00035992555567077034,
+   "five-point": 4.125732111504021e-06,
+   "quadrature": 3.213431760684671e-05,
+   "noise": 3.673834214623639e-06,
+   "stretching": 5.638139602520921e-07
+  },
+  "M3": {
+   "10": 0.12913698183663058,
+   "8": 0.1289570190587952,
+   "6_n8": 0.12701589372081656,
+   "6_n6": 0.1270480280384234
+  },
+  "M5_omega8": 0.1289528933266837,
+  "X_Y_omega8": -16.128897238959688,
+  "X_d": -17.393615610891878,
+  "X_b": -1.2647193486862274,
+  "E_A_prime": -17.189815033,
+  "u_E_A_prime": 1.36e-06
+ },
+ "rule_outcome": {
+  "missing": [
+   "o10_n10_rest",
+   "o10_n10_k1",
+   "o10_n10_k-1"
+  ],
+  "guards": {},
+  "value": null
+ }
+}

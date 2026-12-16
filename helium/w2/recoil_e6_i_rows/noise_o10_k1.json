@@ -1,0 +1,21 @@
+{
+ "omega": 10,
+ "t": "0",
+ "kappa": "1/100",
+ "eps": 1e-15,
+ "draws": 3,
+ "base": {
+  "N_transformed": -17.18858010073479
+ },
+ "changes": {
+  "N_transformed": [
+   -3.673834214623639e-08,
+   -1.5493995420001738e-08,
+   -2.8364496529320604e-08
+  ]
+ },
+ "largest": {
+  "N_transformed": 3.673834214623639e-08
+ },
+ "label": "recoil_e6_i_cross.noise_test on the stored vectors of o10_n8_k1 (a rounding test; estimates)"
+}

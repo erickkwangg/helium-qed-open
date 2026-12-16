@@ -1,0 +1,22 @@
+{
+ "omega": 8,
+ "N": 235,
+ "quadrature_n": 8,
+ "t": "1/1000",
+ "kappa": "0",
+ "E": "-2.173056321906559344713085",
+ "E_rest": "-2.175229378228621536779458",
+ "dE": 2.182671509072735,
+ "norm_ratio": 0.9999999964442023,
+ "ortho_check": 2.0963112336909492e-24,
+ "mean_D_R": -2.1639470453582517,
+ "mean_D_R_vector": -2.1639470376636916,
+ "mean_g_R": 1.0873532387717255e-08,
+ "N_plain": -15.927524979648268,
+ "N_second_order": -0.039036661163590815,
+ "U_R_f_R": 16.957926381456456,
+ "U_R_g_R": 16.783604800449414,
+ "N_transformed": -17.17128462362709,
+ "seconds": 121,
+ "label": "recoil_e6_i_cross.point: one production point of the sums of E_i's split for helium 2^3S (estimates; no value by itself)"
+}

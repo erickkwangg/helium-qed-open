@@ -1,0 +1,28 @@
+{
+ "omega": 10,
+ "t": "0",
+ "kappa": "0",
+ "eps": 1e-15,
+ "draws": 3,
+ "base": {
+  "N_transformed": -17.18980442377727,
+  "X_Y_both": -16.12889626220565
+ },
+ "changes": {
+  "N_transformed": [
+   -3.450784191727507e-08,
+   -1.0433595321046596e-08,
+   -1.6175057737655152e-08
+  ],
+  "X_Y_both": [
+   2.4579236423960538e-08,
+   -1.3244946472923402e-08,
+   -3.512021251594888e-08
+  ]
+ },
+ "largest": {
+  "N_transformed": 3.450784191727507e-08,
+  "X_Y_both": 3.512021251594888e-08
+ },
+ "label": "recoil_e6_i_cross.noise_test on the stored vectors of o10_n8_rest (a rounding test; estimates)"
+}
