@@ -328,3 +328,37 @@ def e6_recoil_ev_coefficients(E, E4, charge=Z):
             13: -E * zc, 14: -zc**2, 15: zc**3, 16: -zc**2 / 2, 17: -R(7, 4) * zc, 18: -R(9, 16) * zc,
             19: zc / 2, 20: -zc**2 / 8, 21: zc**2 / 4, 22: zc**2 / 4, 23: R(13, 8), 24: zc / 2,
             25: -R(1, 96), 26: -zc / 4, 27: -E / 8, 28: -zc / 2, 29: R(1, 4), 30: R(1, 8)}
+
+
+def e6_recoil_evi(Q, E, E4, dE, dE4, charge=Z):
+    """Run 15: E_vi, the sixth of the seven parts of the alpha^6 m^2/M correction (PYP16 =
+    arXiv:1610.04060v1, herecoil.tex, eq. label `Evi`, lines 908 to 922; my transcription, not
+    checked blind): expectation values in the unperturbed state of 35 operators, Q_1 ... Q_28 of
+    the paper's first table (label `oprsQ`) and Q_31 ... Q_50 without Q_33 of its second (label
+    `oprsQ2`), with coefficients that hold Z, the energy E, the Breit energy E4 = E^(4), and their
+    first-order recoil changes dE = delta_M E = <P^2/2> (eq. label `91`) and dE4 = delta_M E^(4).
+    Q: mapping index -> value. Each line below is one group of terms of the equation, in its order.
+
+    Checked in recoil_e6_vi_formula_check.py: with the paper's own printed <Q_i>, E, E4, dE and
+    dE4 it returns the printed E_vi of 2^3S and 2^3P. No number of this project enters that check."""
+    R = sp.Rational
+    zc = sp.sympify(charge)
+    terms = [
+        -R(3, 2) * E**3 - 3 * E * E4 - 2 * E**2 * dE,
+        -(3 * E + dE + 4 * zc**2) / 8 * zc * Q[1] - zc * (8 * zc - 3) / 8 * Q[3],
+        (3 * E**2 + 2 * E * dE + 6 * E4 + 2 * dE4) / 4 * Q[7] - R(9, 8) * dE * Q[8],
+        (2 * E + dE) / 2 * zc**2 * Q[11],
+        (3 * E + dE) * (zc**2 * Q[12] - zc * Q[13]),
+        -3 * zc**2 * Q[14] + R(5, 2) * zc**3 * Q[15] - zc**2 * Q[16] + R(3, 2) * zc * Q[17],
+        zc**2 * Q[21] + R(3, 2) * zc**2 * Q[22] + R(3, 2) * zc * Q[24],
+        -dE / 8 * Q[27] - R(3, 4) * zc * Q[28] + R(3, 8) * zc * Q[31] + R(19, 24) * zc**2 * Q[32],
+        -R(3, 2) * E * zc * Q[34] + E / 2 * Q[35],
+        -R(3, 4) * zc**2 * Q[36] - zc**2 * Q[37] + R(3, 2) * zc * Q[38] + R(5, 16) * Q[39] + R(3, 16) * Q[40],
+        -Q[41] / 4 + zc**2 / 2 * Q[42] + zc**2 / 2 * Q[43] - zc / 2 * Q[44],
+        zc / 2 * Q[45] + zc**2 / 4 * Q[46] + zc**3 / 2 * Q[47] + zc**2 / 4 * Q[48],
+        -zc**2 / 4 * Q[49] + zc**2 / 4 * Q[50],
+    ]
+    return sum(terms, sp.Integer(0))
+
+
+EVI_OPERATORS = (1, 3, 7, 8, 11, 12, 13, 14, 15, 16, 17, 21, 22, 24, 27, 28, 31, 32) + tuple(range(34, 51))
