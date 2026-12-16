@@ -21,8 +21,9 @@ The method: split the perturbation. P^2/2 = T + p1.p2 with T = (p1^2 + p2^2)/2. 
   exactly by scaling the exponents of a small basis). It needs the unperturbed <Q_i> only, and
   those exist on bases up to Omega = 18 (H3, H5; the inputs of run 2's E_Q).
   "Scaling part":            S = -sum_i c_i d_i <Q_i>.
-- The part of p1.p2 is small (mass polarization; for 2^3S about 1 % of the scaling part) and is
-  computed here: the state of H + kappa p1.p2 in the fixed basis at kappa = 0, +-h, +-2h (exact
+- The part of p1.p2 is small in the sum (mass polarization; for 2^3S, M is 0.13 % of S; for
+  single operators K_i runs from 0.05 % of d_i <Q_i> for Q1 to five times it for Q24; as first
+  pushed this line said "about 1 % of the scaling part", which was a guess) and is computed here: the state of H + kappa p1.p2 in the fixed basis at kappa = 0, +-h, +-2h (exact
   matrix P^2/2 - T of run 3 and the solver), the 27 operators at each state by the codes of H3
   and H5 (the four exact reductions in arb, the others by double-precision quadrature), and the
   five-point derivative K_i = d<Q_i>/dkappa.
