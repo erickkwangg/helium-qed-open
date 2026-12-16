@@ -1540,3 +1540,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - One sentence of the notes and of claim P-085 named the wrong source for four numbers (they came from a one-off call, not from the stored test). Corrected in commit bfc0a4b. No number changed.
 - Next: unchanged. `helium/w2/NOTES.md` section 13f, starting with the repair of E′_A.
 - Status: in progress
+
+## 2026-12-16 03:41 UTC — R3 W2 lower orders, the competence gate (run 8)
+- Did:
+  - CI first: the latest full run on main (commit 7a253ef) passed. Nothing to fix.
+  - Repaired E′_A, the term whose last row was spoiled by rounding (run 6). The step that loses digits now runs in long double, with about three more digits.
+  - Wrote code that evaluates the function behind E′_A point by point (every formula derived by SymPy), to see where it misbehaves.
+  - Took a second troublesome piece out of the sum by formula, and computed E′_A a second way.
+  - Formed the mα⁶ total again and ran the comparison.
+  - Pushed each rule before its production runs were started, and our numbers before running the comparison on them.
+  - Tests: the fast set (487 passed, 6 skipped, 7 minutes); it holds `tests/test_w2_r3.py` (32 tests) and the new `tests/test_w2_ea_pointwise.py` (6 tests) in full. `tests/test_w2_r3_slow.py` in full (4 passed, 4 minutes). The rest of the slow suite was left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **The repair works.** The test that exposed the rounding problem (adding the same numbers in another order) changed the result by 0.001 2 before. Now it changes it by 0.000 000 000 2.
+  - **E′_A now has two values, and they get different verdicts.** Published: −17.189 809(10).
+    - Old method, one more basis (658 functions): **−17.189 741, u 0.000 055.** The gap is 0.000 068 and the rule allows 0.000 065. That is **"in between"**, by a hair.
+    - New method, largest basis 411 functions: **−17.189 767 5, u 0.000 11.** The gap is 0.000 042 and the rule allows 0.000 12. That is **"agree"**.
+  - **So E′_A is not settled.** The preregistered rule for an in-between result is: refine it, and claim nothing meanwhile. Our two numbers agree with each other (0.000 027 apart). Both sit above the published value. That is the side where two known effects, which I do not correct for, push them.
+  - **mα⁶ total: 3.496 392, u 0.000 11. Published: 3.496 351(10).** "Agree"; in MHz 65.235 9 against 65.235, also "agree". The uncertainty is nineteen times smaller than in run 7. But the total follows E′_A: with the sharper E′_A value it would be "in between" as well.
+  - **Fourteen rows are now compared: thirteen agree, and one (the E′_A cross-check) is in between.**
+  - **The gate cannot be judged yet.** Missing: an E′_A that is settled, a sharp ln k₀, and the recoil rows.
+  - **Why E′_A converges so slowly, now measured.** Where the two electrons meet, the function behind E′_A grows in a way our basis functions follow badly. Taking that piece out by formula made the sum converge twice as fast. I had expected much more. The reason: a third piece of the same kind sits at each nucleus. Its cure is coded and tested at single points; it is not yet built into the sum.
+  - An earlier check was weaker than I thought. Run 5's row (411 functions) was off by 0.000 000 1 through rounding, 18 times more than its test had shown. That is still far inside its uncertainty.
+  - For the owner:
+    - Two rules were written in this run, each pushed before its production runs were started (commits 58f5d49 at 02:58 UTC and efa6687 at 03:09). The times, and what I had seen by then, are in `helium/w2/NOTES.md` 14g. Please judge.
+    - Before the new method had any production row, I fixed that its value would become the project's E′_A row. It turned out to be the less sharp of the two numbers, and it is the one that agrees. I did not change the decision. Please decide which row counts. I would read E′_A as "in between" until the next run.
+    - I announced three more rows of the old method in 58f5d49 and did not run them (two at a finer integration grid, one with a larger basis). I gave them up before any production output existed, to free the machine for the new method.
+    - By the wording of my own safeguard, one repaired row (411 functions) is listed and not used, because I had planned no rounding test for it. The effect on u is 0.000 000 2.
+    - Still open from earlier runs: the amended E′_A rule of run 6; whether the rule for the next ln k₀ needs approval; the noisy Ω = 18 row of E_Q; u(ref) as half the last printed digit.
+  - My own mistakes:
+    - One of my new tests held two expectations written before the rows existed: that the new sum would step five times less than the old one, and that it would be the sharper of the two. Both were wrong. The numbers were right and were not touched. The test went out failing in commits e1867b5 and f9c0051 and was corrected in 1a4beb7. In e1867b5 the stored comparison table is also one commit behind. CI may show failures for both commits.
+    - For some minutes eleven jobs ran on four cores, against run 5's lesson. Three of them were started without the one-thread setting, the same slip as in run 7. No number is affected; the timings in the notes are inflated.
+    - The message of commit e1867b5 gives the uncertainty in MHz as 0.0020. The stored number is 0.002 05.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 14h. Build the third piece into E′_A, with its rule written before its runs. Compute the two cheap parts of E′_A on a finer integration grid. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
+- Status: in progress

@@ -23,6 +23,9 @@ vanishes where the electrons meet, and at a nucleus lap1 psi ~ 1/r1 is hit by la
 What it is for (NOTES.md 14c): (i) a check of run 5's vector b by a second route; (ii) the
 behaviour of H'_A psi where the electrons meet, which decides how fast the second-order part of
 E'_A converges; (iii) the base of a faster E'_A code with its own basis for the perturbed function.
+Also here (NOTES.md 14e): `third_term`, the function U3 that removes what the two terms of Q leave at
+each nucleus, and (H - E) U3, at a point; the last column of --singular shows what is left with it.
+It is tested at points only and is not yet used in any sum.
 Everything here is an **estimate** (double-precision quadrature).
 """
 
@@ -194,9 +197,33 @@ def remainder(pw, e4, r1, r2, r12, mu=0.0):
     return float(f["HA"][0] - e4 * f["psi"][0] - g[0])
 
 
+@lru_cache(maxsize=1)
+def third_term_terms():
+    """The third term of NOTES.md 14e on one primitive (SymPy): w = (r1hat . grad1 + r2hat . grad2) of the
+    primitive, and H w with H = -(lap1 + lap2)/2 - Z/r1 - Z/r2 + 1/r12; both as lists of monomial terms."""
+    ops = generic_operators()
+    w = sp.expand(_r1 * apply(ops["rad1"]) + _r2 * apply(ops["rad2"]))
+    hw = sp.expand(-(apply(ops["lap1"], w) + apply(ops["lap2"], w)) / 2
+                   + (-sp.Integer(Z) / _r1 - sp.Integer(Z) / _r2 + 1 / _r12) * w)
+    return sso._with_d(_monomial_terms(w)), sso._with_d(_monomial_terms(hw))
+
+
+def third_term(pw, r1, r2, r12):
+    """(U3, g3) at one point: U3 = -(Z/4)(r1hat . grad1 + r2hat . grad2) psi and g3 = (H - E) U3. U3 is not of
+    the form Q psi; it is meant for the identity of NOTES.md 12c (any U). Tested at points only (14e)."""
+    if not hasattr(pw, "w3"):
+        pw.w3 = tuple(pw.psi.weights(rows) for rows in third_term_terms())
+    a = (np.array([r1]), np.array([r2]), np.array([r12]))
+    vals = pw.psi.values(*a)
+    u = float(sso.Primitives.combine(vals, *pw.w3[0], *a)[0])
+    hu = float(sso.Primitives.combine(vals, *pw.w3[1], *a)[0])
+    return -(Z / 4) * u, -(Z / 4) * (hu - pw.energy * u)
+
+
 def singular_rows(state, mu=-0.25, radii=(1e-2, 1e-3, 1e-4), r2=2.0, centre=1.3, cosines=(1.0, 0.0, -1.0)):
     """What is left of f - g at the two kinds of singular points (NOTES.md 14e), as rows
-    (where, cos, distance, distance^2 x (f - g) with Q's logarithms only, the same with mu/r12 too).
+    (where, cos, distance, distance^2 x (f - g) with Q's logarithms only, the same with mu/r12 too,
+    and the same with g3 of `third_term` taken off as well).
     'nucleus': electron 1 at distance r1 from the nucleus, electron 2 at r2, cos = r1hat . r2hat.
     'electrons': the electrons at distance r, their midpoint at `centre`, cos as in `coalescence`."""
     pw = PointwiseState(state)
@@ -207,14 +234,18 @@ def singular_rows(state, mu=-0.25, radii=(1e-2, 1e-3, 1e-4), r2=2.0, centre=1.3,
             r12 = math.sqrt(d * d + r2 * r2 - 2 * d * r2 * c)
             rows.append({"where": "nucleus", "cos": c, "distance": d,
                          "d2_remainder_logs": d * d * remainder(pw, e4, d, r2, r12),
-                         "d2_remainder_logs_and_ee": d * d * remainder(pw, e4, d, r2, r12, mu)})
+                         "d2_remainder_logs_and_ee": d * d * remainder(pw, e4, d, r2, r12, mu),
+                         "d2_remainder_all_three": d * d * (remainder(pw, e4, d, r2, r12, mu)
+                                                            - third_term(pw, d, r2, r12)[1])})
     for c in cosines:
         for d in radii:
             r1 = math.sqrt(centre**2 + d * d / 4 + centre * d * c)
             rr2 = math.sqrt(centre**2 + d * d / 4 - centre * d * c)
             rows.append({"where": "electrons", "cos": c, "distance": d,
                          "d2_remainder_logs": d * d * remainder(pw, e4, r1, rr2, d),
-                         "d2_remainder_logs_and_ee": d * d * remainder(pw, e4, r1, rr2, d, mu)})
+                         "d2_remainder_logs_and_ee": d * d * remainder(pw, e4, r1, rr2, d, mu),
+                         "d2_remainder_all_three": d * d * (remainder(pw, e4, r1, rr2, d, mu)
+                                                            - third_term(pw, r1, rr2, d)[1])})
     return rows
 
 

@@ -108,3 +108,26 @@ def test_mu_term_changes_nothing_when_it_is_zero_and_keeps_the_identity(monkeypa
     assert float(np.max(np.abs(gl - g1)) / np.max(np.abs(g1))) < 1e-12
     for key, value in s1.items():
         assert sl[key] == pytest.approx(float(value), rel=1e-11, abs=1e-14), key
+
+
+def test_third_term_removes_what_is_left_at_a_nucleus():
+    """NOTES.md 14e (estimates; the Omega = 6 state): at a nucleus r1^2 (f - g) keeps a constant that changes
+    sign with the direction, with one term in Q or two. With g3 = (H - E) U3 taken off as well,
+    U3 = -(Z/4)(r1hat . grad1 + r2hat . grad2) psi, what is left is a hundred times smaller and the same in
+    every direction (the error of the state's own cusp). Where the electrons meet, g3 changes nothing."""
+    from states import solve_state
+
+    w, hw = pw.third_term_terms()
+    assert (len(w), len(hw)) == (7, 47)
+    rows = pw.singular_rows(solve_state("2^3S", 6), radii=(1e-3, 1e-4))
+    nucleus = {(r["cos"], r["distance"]): r for r in rows if r["where"] == "nucleus"}
+    assert len(nucleus) == 6
+    for cos, sign in ((1.0, -1), (-1.0, 1)):
+        for d in (1e-3, 1e-4):
+            assert 2e-3 < sign * nucleus[(cos, d)]["d2_remainder_logs_and_ee"] < 3.5e-3
+            assert abs(nucleus[(cos, d)]["d2_remainder_logs"] - nucleus[(cos, d)]["d2_remainder_logs_and_ee"]) < 1e-6
+    left = [nucleus[(cos, 1e-4)]["d2_remainder_all_three"] for cos in (1.0, 0.0, -1.0)]
+    assert all(0 < v < 3e-5 for v in left) and max(left) - min(left) < 2e-6
+    electrons = [r for r in rows if r["where"] == "electrons"]
+    assert len(electrons) == 6
+    assert all(abs(r["d2_remainder_all_three"] - r["d2_remainder_logs_and_ee"]) < 1e-7 for r in electrons)
