@@ -2168,3 +2168,120 @@ Form minus exact answer (every number carries the factor 2w/⟨ψ|ψ⟩; exact a
 - **One number ties three measured columns together** (a stored test). By these coefficients the two sides of the nucleus (c = ±1) differ in D_Rψ by (Z/2) c₀₁ and in Yψ by twice [lead − (Z/2) c₀₁]. In the stored rows at r₁ = 10⁻⁴, D_R's difference gives (Z/2) c₀₁/ψ = 0.044 81. With the lead (0.092 24) that predicts ±0.047 43 for Yψ. Measured: ±0.047 44.
 - **For plan item 1.** The source of the regularizing function at nucleus 1 is now known: Z c [(3/4) c₀₀′ − (1/2) c₀₁]/r₁², which is Z[(3/4) r̂₁·∇₂ψ + (1/2)(r̂₁·∇₁ψ − ∂ψ/∂r₁)]/r₁² taken at the nucleus. A candidate, **not derived and not tested:** U_Y = Z[(3/4) r̂₁·∇₂ψ + (1/2)(r̂₁·∇₁ψ − ∂ψ/∂r₁)] plus its mirror, because −½∇₁² of a function linear in r̂₁ is that function over r₁² (run 6, 12b). The code also returns the terms of order 1/r₁ (not used so far).
 - 15:32:17: the scratch derivation; 15:33:35: in the module, orders 2 and 3 agree.
+
+## 26. Run 20 (2026-12-16): E_i, the last part of the mα⁶ recoil row: the regularizing functions for Yψ, the cross sum and the perturbed sum; a first rule that gave no value, and the value under a second rule
+
+Preregistered work. Estimates throughout. Not blind: PYP16's Table 3 (E_i = 1.190 05) and the target of 25g (M + X_Y = −15.999 765) were known before any number of this run existed. The order of events is in 26h.
+
+### 26a. Why this run, and what was done
+
+- **No commit of the owner** since run 19, and the tables of R3a do not exist. So the plan of 25j, items 1 to 4: the regularizing functions for Yψ, the cross sum, dN/dκ, a rule, the value.
+- **All four were done.** New code: `recoil_e6_i_cross.py` (the functions at points, the sums) and `recoil_e6_i_value.py` (the production points and the two rules). With E_i in hand the mα⁶ recoil row itself (the seven parts together) was formed as well, under a statement of its own (26g).
+
+### 26b. The regularizing functions (`recoil_e6_i_cross.regularizer_terms`, `Pointwise`; SymPy on a primitive, then at points)
+
+- **The identity** (runs 5, 6 and 18): for any U, G′(H − E)U = −U′ with U′ = U − ψ⟨ψ|U⟩. With g_a = (H − E)U_a and f_a = (A − ⟨A⟩)ψ: ⟨f_a|G′|f_b⟩ = ⟨f_a − g_a|G′|f_b − g_b⟩ − ⟨U_a′|f_b⟩ + ⟨U_a′|g_b⟩ − ⟨f_a|U_b′⟩ for the exact state. U_a is chosen so that g_a holds the singular terms of Aψ; the first term then converges in the state's own basis, and the others are plain integrals.
+- **Split of X_Y.** Y = D_δ − b, with b the bracket of the stretching law (25e). So X_Y = X_δ − X_b with X_δ = 2⟨D_δψ|G′|D_Rψ⟩ and X_b = 2⟨bψ|G′|D_Rψ⟩. X_b alone is what the stretching law needs (26d).
+- **The functions.** With u_lead = [r̂₁·∇₂ + r̂₂·∇₁ + Z r̂₁·r̂₂]ψ and u₃ = [r̂₁·∇₁ + r̂₂·∇₂]ψ (run 8's U₃ is −(Z/4)u₃):
+  - U_R = [(Z²/2)(ln r₁ + ln r₂) − 1/(4r₁₂)]ψ − (Z/4)u₃ (run 9's three terms, unchanged);
+  - **U_δ = (3Z/4) u_lead;**
+  - **U_b = −(Z/2) u₃ − (3/4)ψ/r₁₂;** U_Y = U_δ − U_b.
+- **Why these, from 25k.** At nucleus 1 the 1/r₁² terms are (3Z/4) c c₀₀′ in D_δs and (Z/2)(c₁₀ + Zc₀₀) + Zc[(3/4)c₀₀′ − (1/2)c₀₁] in Ys. −½∇₁² of a function linear in r̂₁ is that function over r₁² (run 6). r̂₁·∇₂ψ → c c₀₀′ at nucleus 1, which is the wanted term; **but at nucleus 2 the same function tends to c ∂ψ/∂r₂ = −Zcψ, a new term of the same strength.** Its mirror r̂₂·∇₁ψ → c c₁₀ − c₀₁ at nucleus 1, and Z r̂₁·r̂₂ψ → Zc c₀₀. The three together tend to c[c₀₀′ + (c₁₀ + Zc₀₀)] − c₀₁: for a state with the right cusp that is c c₀₀′ plus a constant, at both nuclei. The candidate written in 25k (r̂₁·∇₂ψ and its mirror alone) would have been wrong for this reason; it was not used anywhere.
+- u₃ → c₁₀ − c c₀₁, so −(Z/2)u₃ in U_b gives the bracket's (Z/2) c c₀₁ (the bracket's 1/r₁² terms are those of D_δ minus those of Y).
+- **Where the electrons meet:** [H, μ/r₁₂]ψ = μ(r̂·∇₁ − r̂·∇₂)ψ/r₁₂² → 2μψ/r₁₂³ for a triplet. D_Rψ → −½ψ/r₁₂³ (μ = −1/4, run 8); the bracket → −(3/2)ψ/r₁₂³ (μ = −3/4; measured in 25h as −3 times D_R's for Y, with the other sign for b); D_δψ has no such term.
+- **Not removed:** the S-wave rest (Z/2)(c₁₀ + Zc₀₀)/r₁² of Y and of b, which is zero for the exact state.
+- **Measured at points** (`singular_points`, Ω = 6; `recoil_e6_i_cross_singular.json`; estimates). At nucleus 1, r₁ = 10⁻⁴, r₂ = 2: r₁² × (function − g)/ψ is −1.8, −1.7, −1.7 × 10⁻⁴ for D_R (c = 1, 0, −1; the function itself: −0.98, −1.00, −1.02), −8.0, −3.6, +1.0 × 10⁻⁴ for D_δ (itself: +0.092, 0, −0.093), −2.7, −2.7, −2.9 × 10⁻⁴ for b (itself: +0.045, 0, −0.045), −5.3, −0.8, +3.8 × 10⁻⁴ for Y (itself: +0.047, 0, −0.047). **So each direction-dependent term is taken out to about one part in a hundred, and what is left is the cusp error of the trial state:** with s₀ = (Z/2)(c₁₀ + Zc₀₀)/ψ ≈ 3 × 10⁻⁴ at Ω = 6, the rests are −s₀/2 (D_R), −s₀ (b) and −(3/2)c s₀ (D_δ; it comes from Z r̂₁·r̂₂ψ in u_lead), as the formulas of 25k say (a stored test checks the pattern). Where the electrons meet (r₁₂ = 10⁻⁴): r₁₂³ × (function − g)/ψ is +0.0047 for D_R, −0.0143 for Y, +0.0143 for b, 6 × 10⁻⁹ for D_δ. Those are the errors of the trial state there (run 8 saw the same 0.0047: this state gives −0.4953 where −½ is exact).
+
+### 26c. Perturbed states: the factors of U_R (`log_coefficient`, `ee_coefficient`)
+
+- N(t, κ) = ⟨D_Rφ|G′|D_Rφ⟩ is needed for the state φ of H(t, κ) = (1 + t)T + V + κ p⃗₁·p⃗₂ (κ for M; t for the stretching law), with the expression D_R kept. Then g_R = (H(t, κ) − E(t, κ))U_R must hold the singular terms of D_Rφ, and **those depend on the cusps of φ**:
+  - at a nucleus ∂φ/∂r₁ = −Zφ/(1 + t), so the S-wave term of D_Rφ is [−Z²/2 + Z²/(4(1 + t))]φ/r₁², and the coefficient of ln r₁ + ln r₂ must be Z²(1 + 2t)/(2(1 + t)²);
+  - u₃ is divided by 1 + t (its source does not depend on a cusp);
+  - where the electrons meet the kinetic energy of the relative motion is −(1 + t − κ)∇_r², the cusp of a triplet is r/(4(1 + t − κ)), ¼∇₁²∇₂²φ → −½φ/((1 + t − κ)r₁₂³), and so μ = −1/(4(1 + t − κ)²).
+- **This differs from runs 17 and 18,** where one power of 1 + t (nucleus) or 1 + t − κ (electrons) was right: there the singular terms of H_Xψ did not depend on a cusp. With one power here the cancellation fails by a known amount (a slow test: at t = 1/20 by −(Z²/4)t/(1 + t) at the nucleus, at t or κ = 1/20 by ½ − 1/(2(1 + t − κ)) where the electrons meet; the test allows 5 × 10⁻⁵, because at r₁ = 10⁻⁴ the 1/r₁ terms of the two logarithms add 1.9 × 10⁻⁵).
+- κ p⃗₁·p⃗₂ brings one new term into g_R, −κ(Z²/2)(r̂₁·∇₂φ/r₁ + r̂₂·∇₁φ/r₂), which D_Rφ does not hold: a 1/r₁ term linear in the direction, weaker than anything removed here. It is left in.
+- **A limit of the test, found on the way:** at t = 1/5 the bases of Ω = 4 and 6 no longer follow the stretched state (its cusp comes out as −1.23 and −2.05 where −5/3 is right). The tests use t = 1/20, and the production t = ±1/1000 and κ = ±1/100.
+
+### 26d. The sums, the trial points, and a known answer: the stretching law (`point`, `sums_of`; `recoil_e6_i_trial_run20.json`)
+
+- **One point** is one basis and one (t, κ): every function is formed at the points of `ea_prime.log_rule` (double precision), the vectors ⟨Φ_n|F⟩ run over the state's own basis, and the reduced resolvent of the exact matrices of H(t, κ) is solved in arb (512 bits). It returns N plain and transformed and, for the atom at rest, X_δ and X_b in four forms each: plain; D_R's side transformed ("right"); the other side ("left"); both.
+- **Trial points, read before any rule was written** (quadrature order 6):
+
+| Ω (functions) | N transformed | X_Y plain | X_Y right | X_Y left | X_Y both | M, three-point |
+|---|---|---|---|---|---|---|
+| 4 (48) | −17.183 641 6 | −16.106 026 | −16.128 339 | −16.133 922 | −16.128 916 | 0.082 517 |
+| 6 (118) | −17.189 747 3 | −16.116 709 | −16.129 050 | −16.129 082 | −16.129 115 | 0.127 048 |
+
+- **The stretching law as a known answer.** dN/dt = −E′_A − X_b (25e) has a left side that this code can take by differences (N at t = ±1/1000, with the factors of 26c) and a right side from the atom at rest. It tests the perturbed states, the factors, the resolvent of a perturbed Hamiltonian, D_R with the rest energy, and the cross-sum code with a function of the same kind as Y. Ω = 6, order 6 (trial): 18.461 322 against 18.455 079, off by 3.4 × 10⁻⁴ of itself; the plain sums miss by 9 % (15.24 against 16.81). **Ω = 8, order 8 (production): 18.454 337 2 against 18.454 417 8, off by 4.4 × 10⁻⁶ of itself.**
+- **A second known answer came with the production rows:** the transformed N at Ω = 6, order 10 is −17.190 147 248 06, and run 9's stored row of the same basis and order is −17.190 147 247 82. Run 9 integrates by parts onto the basis functions in long double; here every function is formed at the points in double precision. **The two code paths agree to 2.3 × 10⁻¹⁰.**
+- **Not tested by a known answer:** D_δψ inside the cross sum. Its operators equal direct differentiation (25h) and its code path is X_b's, which the stretching law tests. The hydrogen-like value of X_δ (−Z⁶/4, 25f) is a guide only.
+
+### 26e. The first rule, its rows, and why it gives no value (docstring of `recoil_e6_i_value.py`; `recoil_e6_i_rows/`)
+
+- **The rule** was pushed (72119c7, 16:01:54 UTC) before any production point was started (16:02:03). It says what was known (the published value, the target of 25g, the trial points above: a trial E_i of 1.187 75 at Ω = 6, 2.3 × 10⁻³ below the published value and rising). Value: E_i = −E′_A + M + X_Y with X_Y (both sides transformed) and M (three-point, h = 1/100) at Ω = 10, order 8. u: for X_Y the larger of twice the step from Ω = 8 and the distance of the one-sided forms, plus a quadrature step and a noise test; for M twice the step from Ω = 8, the five-point formula at Ω = 8 in full, a quadrature step, 100 times the noise test, and |M| times the error of the stretching law. Six guards.
+- **Rows at order 8:**
+
+| Ω (functions) | N transformed at rest | X_Y plain | X_Y right | X_Y left | X_Y both | X_b both | M, three-point |
+|---|---|---|---|---|---|---|---|
+| 6 (118) | −17.190 135 916 | −16.116 633 | −16.128 860 144 | −16.128 987 027 | −16.128 928 596 | −1.265 325 706 | 0.127 015 900 |
+| 8 (235) | −17.189 771 731 | −16.119 656 | −16.128 842 432 | −16.128 867 912 | −16.128 897 239 | −1.264 646 046 | 0.128 957 019 |
+| 10 (411) | −17.189 804 424 | −16.116 971 | −16.128 857 032 | −16.128 875 282 | −16.128 896 262 | −1.264 719 349 | 0.129 136 982 |
+
+- Also: Ω = 6 at order 10: X_Y both −16.128 925 349 (3.2 × 10⁻⁶ from order 8); the five-point M at Ω = 8: 0.128 952 893 (4.1 × 10⁻⁶ below the three-point one); noise of 10⁻¹⁵ on the stored vectors of Ω = 10: 3.5 × 10⁻⁸ in X_Y and 3.7 × 10⁻⁸ in N.
+- **X_Y has all but stopped moving** (+3.1 × 10⁻⁵, then +9.8 × 10⁻⁷). **M has not** (0.082 5, 0.127 0, 0.129 0, 0.129 1 at Ω = 4, 6, 8, 10: steps of +0.044 5, +0.001 9, +0.000 18).
+- **One guard fails.** "At κ = 0 the transformed N of Ω = 8 and 10 lies within 2 × 10⁻⁵ of run 11's E′_A": the row of Ω = 8 is 4.33 × 10⁻⁵ away (Ω = 10: 1.06 × 10⁻⁵, which is the known offset of order 8, run 8). **I had set that threshold without any row of Ω = 8 for this sum** (run 9's rows are Ω = 6, 10, 12, and Ω = 6 is 3.3 × 10⁻⁴ away); 4.3 × 10⁻⁵ is what that sequence would lead one to expect. The five other guards hold. **The rule is applied as written: no value.** Its arithmetic, for information only, not a result and without a verdict: X_Y = −16.128 896 3, M = 0.129 137 0, −E′_A + M + X_Y = 1.190 055 8, with 4.4 × 10⁻⁴ where u would stand.
+
+### 26f. Rule 2, its new rows, and the value (`recoil_e6_i_value.apply_rule2`; `e6_recoil_i_23S.json`, `.txt`)
+
+- **As runs 10 and 11 did after a failed check, a second rule was written for new rows,** and pushed (9ae361a, 16:08:01 UTC) before any of them was started (16:08:03). New rows: Ω = 10 at quadrature order 10, the atom at rest and κ = ±1/100. Value from the new rows; u as in the first rule, with the quadrature steps now taken at the value's own basis (order 10 against order 8 at Ω = 10) and the other terms from the stored rows of order 8. Guards: the norm, orthogonality, ⟨D_R⟩ and stretching-law guards on the new rows too; and, in place of the two guards on N at rest, **the transformed N of the new row within 2 × 10⁻⁶ of run 9's stored row of the same basis and order** (another code path). The guard that had failed is not kept.
+- **What was known when rule 2 was written: nearly everything.** The rows of Ω = 10 and 8 at order 8 had been read, and with them the arithmetic of the first rule (1.190 056, 6 × 10⁻⁶ from the published value). The comparison could hardly fail after that. What the new rows add is a second quadrature order at the value's basis and a sharp check of the D_R side.
+- **The new rows:** N transformed at rest −17.189 815 763; X_Y plain −16.116 969 646, right −16.128 853 727, left −16.128 873 658, **both −16.128 893 016** (X_δ = −17.393 612 068, X_b = −1.264 719 052); N at κ = ±1/100: −17.188 591 441 and −17.191 174 164, so **M = 0.129 136 160**.
+- **Guards, all hold:** norm by quadrature within 3.6 × 10⁻⁹ of the exact one; ⟨ψ|G′b⟩ below 1.5 × 10⁻²³; ⟨D_R⟩ − E⁽⁴⁾ = −2.9 × 10⁻⁹; **N(new row) − run 9's row of Ω = 10, order 10 = −7.3 × 10⁻⁹**; the stretching law at Ω = 8 to 4.4 × 10⁻⁶.
+- **u(X_Y) = 4.26 × 10⁻⁵:** the larger of twice the step from Ω = 8 (1.95 × 10⁻⁶) and the distance of the one-sided forms (3.93 × 10⁻⁵, the "right" form), plus the quadrature step (3.25 × 10⁻⁶) and the noise test (3.5 × 10⁻⁸). **u(M) = 3.69 × 10⁻⁴:** twice the step from Ω = 8 (3.60 × 10⁻⁴), the five-point formula at Ω = 8 (4.1 × 10⁻⁶), the quadrature step (8.2 × 10⁻⁷), 100 times the noise test (3.7 × 10⁻⁶), and |M| times the stretching law's error (5.6 × 10⁻⁷). u(E′_A) = 1.36 × 10⁻⁶ (run 11).
+- **E_i = −E′_A + M + X_Y = 17.189 815 033 + 0.129 136 160 − 16.128 893 016 = 1.190 058 2 with u = 4.1 × 10⁻⁴** (α⁶m²/M; 3.044 kHz). **87 % of u is one term: the step of M between Ω = 8 and 10.** M's steps fall about tenfold per basis (0.044 5, 0.001 9, 0.000 18), so one more basis (Ω = 12, which needs the vectors in long double, as run 8 found for E′_A) should bring u to a few 10⁻⁵, where the one-sided forms of X_Y take over.
+- **The target of 25g,** seen before: M + X_Y = −15.999 756 9, where agreement needed −15.999 765. Why this sum sits 2.4 × 10⁻⁴ from the bare ion's −16 is still not understood (25g).
+
+### 26g. The comparisons (`compare_w2_output.txt`), and the mα⁶ recoil row from the seven parts (`e6_recoil_total_23S.py`; `e6_recoil_23S.json`, `.txt`)
+
+- **E_i** (new row "E_i of E^(6,1)"; `compare_w2.py` run at 16:17:30 after 1dbe5e0 was pushed at 16:17:25): ours 1.190 058 2 (u 4.1 × 10⁻⁴) against PYP16 Table 3's 1.190 05: difference +8.2 × 10⁻⁶, U = 4.2 × 10⁻⁴: **"agree"**. U is eighty times the reference's half last digit, so the rule's word is a weak statement; the difference itself is 1.6 units of the last printed digit.
+- **The mα⁶ recoil row.** With E_i all seven parts of PYP16's α⁶m²/M correction have a value of ours. The statement for the row was pushed (ba8d584, 16:18:58) before the script formed it, and our number (56a9870, 16:19:00) before the comparison (16:19:14). Sum of the seven parts: −11.718 969 5 (u 5.1 × 10⁻⁴) mα⁶(m/M) = **−0.029 975 9 MHz (u 1.3 × 10⁻⁶)** against PYP21 Table 6's −0.030: difference +2.4 × 10⁻⁵, U = 5.0 × 10⁻⁴: **"agree"**.
+- **What that row can and cannot tell.** (1) It holds our own E_iii (−0.002 441), not the printed one (0.025 11). The gap is 0.07 kHz and the row's last digit is 1 kHz: **the row cannot tell the two apart, and the open question of 24e is untouched.** (2) It holds E_vii with the contact operators as printed (19f). With π in H₈ and H₉ the row would be −0.035 8 MHz, eleven times U away from the printed −0.030; that fits the printed form, as the paper's own E_vii does, and says nothing new about which form is right physics. (3) The row is helium minus He⁺(1s): E_vii is computed as that difference; E_i of a 1s ion is exactly zero (25f); E_ii to E_iv have no one-electron counterpart; **E_v + E_vi of the ion is taken as zero, as the paper's table does, and this project has not computed it.** (4) I knew the outcome before the script ran: the seven values were on the screen and the sum is arithmetic.
+- **Where the table stands. Twenty-nine rows have a value: twenty-seven agree, one (the oldest E′_A cross-check) is in between, and one (E_iii) carries the word "disagree", unconfirmed. No row is without a value.** For ln k₀ and the mα⁵ rows the agreement is still a weak statement (u 5.4 × 10⁻⁵, 0.97 MHz and 4.9 × 10⁻⁴ MHz); the sharp ln k₀ waits for R3a. This is not a gate decision.
+
+### 26h. Order of events (UTC)
+
+1. 15:43 to 15:48: journal, task entry, section 25, the code of run 19. No owner commit since run 19; no tables of R3a.
+2. 15:48 to 15:55: `regularizer_terms` (SymPy, 4 s) and the cancellation at points, Ω = 6: at rest (stored), then for κ = 1/100 and t = 1/100 with the factors of 26c.
+3. 15:49 to 15:58: trial points at Ω = 4 and 6, order 6: the four forms of X_Y, N at κ = ±1/100, N at t = ±1/1000 (the stretching law to 3.4 × 10⁻⁴). Stored in `recoil_e6_i_trial_run20.json`.
+4. **16:01:54: 72119c7 pushed** (the code, the trial points, the first rule). 16:02:03: the fourteen production points started, four at a time.
+5. 16:04 to 16:07: the rows of Ω = 8 at rest and Ω = 10 read as they came. I saw that the guard on N at rest fails for Ω = 8, and that the arithmetic gives 1.190 056.
+6. **16:08:01: 9ae361a pushed** (rule 2). 16:08:03: its three rows started. 16:08:34: the two noise tests started.
+7. 16:15:19: the first rule applied to its complete rows: no value. **16:15:26: 5d329de pushed** (its rows and outcome).
+8. 16:16:57: the last row of rule 2 ended. **16:17:25: 1dbe5e0 pushed** (the value). 16:17:30: `compare_w2.py`. 16:17:47: 732847a pushed (the comparison).
+9. **16:18:58: ba8d584 pushed** (the statement for the recoil row). **16:19:00: 56a9870 pushed** (the row). 16:19:14: `compare_w2.py`. 16:19:21: ab4033c pushed.
+10. 16:20 onwards: tests, these notes, the task entry, claims, journal.
+
+### 26i. Items for the owner, my own mistakes, and the plan for the next run (replaces the plan of 25j)
+
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **The first rule gave no value, and E_i's row is the outcome of a second rule written after every row of the first had been read.** The failed guard was mine and mis-set (26e); nothing in it concerns the published number. I did not loosen it and read the same rows again; I computed new rows (another quadrature order) under a new rule, as runs 10 and 11 did. But rule 2 was written knowing that the arithmetic already lay 6 × 10⁻⁶ from the published value. Please judge whether the row stands.
+  2. **E_i agrees only with U = 4.2 × 10⁻⁴.** The difference is 8 × 10⁻⁶. A sharper value needs M at Ω = 12, which needs the vectors in long double; one run.
+  3. **The mα⁶ recoil row was formed with the ion's E_v + E_vi taken as zero** (26g). That is the paper's own assumption, supported by the two-body formula of hydrogen as I transcribed it (CODATA 2010; not checked blind) and not computed here.
+  4. **E_iii is where run 18 left it.** The recoil row cannot see it. Still for R3c, the expert, and your decision about disclosure. The same for the factor π of 19f.
+  5. **Is R3 done?** Every row of the table now has a value and a comparison, and R3c exists. What is left is the sharp ln k₀ (R3a, on the DGX Spark), and with it sharper mα⁵ rows. "Done when" asks for the totals "each with u" under the section 2 rule, which they have, with wide u for mα⁵ (0.97 MHz). I did not set R3 to `done`: ln k₀ at the gate's precision is the part of the competence gate that is still weak, and that judgment is yours. If you take the present rows as R3's result, R3c can start.
+  6. **Cost.** R3 has cost $388 in nineteen logged runs; W2's cap is $3,000; the whole project stands at $1,597 logged.
+  7. The reading of `Ei` (25c), CODATA's two-body formula (run 16), the target records for PYP16's Tables 1 and 2: unchanged.
+- **My own mistakes in this run:**
+  1. **A guard with a threshold I had no basis for** (26e). It cost the first rule its value and forced a second rule written with full knowledge of the rows. The lesson I wrote down for the next rule: a threshold must come from a stored row of the same basis, or be left out.
+  2. **I read production rows as they came** (16:04 to 16:07), before the rule was applied, by printing the logs to see whether jobs had ended. Run 17 had the same fault.
+  3. The candidate regularizing function I had written into 25k (r̂₁·∇₂ψ and its mirror, without Z r̂₁·r̂₂ψ) would have put a new 1/r₂² term at the other nucleus. Found by thinking through the second nucleus before any code; it was never used.
+  4. I first took the factors of runs 17 and 18 (one power) for the perturbed states; the cusps make them different here (26c). Found before any perturbed point was run.
+  5. One shell line put a whole chain of commands in the background, so for some seconds I did not know whether rule 2 had been pushed before its rows started. It had: the chain runs in order (commit 16:08:01, push, then the jobs at 16:08:03), and the process list shows the start times.
+  6. Two of my new tests had tolerances that ignored known small terms (a quadrature norm at order 6; a term of order r₁ at r₁ = 10⁻⁴) and failed at first. Corrected; no number was involved. Commits 9ae361a to ab4033c went out with those two slow tests failing, so CI may show failures for them; the corrected file is in this run's last commits.
+  7. A test at t = 1/5 failed because bases of Ω = 4 and 6 cannot follow a state stretched by a fifth; I had not thought of that. The test now uses 1/20.
+- **Plan for the next run.**
+  1. **If the owner says R3 can close on the present rows:** set the status, and R3c starts. Otherwise:
+  2. **E_i sharper:** the vectors of `point_vectors` in long double (as `ea_prime._ld_values` does), then M and X_Y at Ω = 12 (658 functions), order 10, under a rule written first, with its thresholds taken from this run's rows. Expect u of a few 10⁻⁵.
+  3. **E_v + E_vi of a 1s ion,** from the one-electron forms of PYP16's first-order operators (exact, SymPy): the one assumption inside the recoil row that is not computed.
+  4. **ln k₀** by its rule when the tables of R3a exist; then the mα⁵ rows again.
+  5. Costs to plan with: a point of Ω = 10 takes 4 minutes at order 8 and 8 to 9 minutes at order 10 on a free core; nine jobs on four cores slow each other about twofold.
