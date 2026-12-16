@@ -218,7 +218,7 @@ def _ld_values(P1, P2, P12, EX, ia, ib, ic, ie, cg, cg3):
     return (phi * cg).sum(axis=0), (phi * cg3).sum(axis=0)
 
 
-def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0, third=False, basis=True, part=None):
+def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0, third=False, with_basis=True, part=None):
     """`vectors_regularized` with everything that depends on the basis function in long double
     (run 8, NOTES.md 14a): the values, gradients and Laplacians of the basis functions at the points,
     their exponents (4/5 is not a binary fraction), and the sums over the points. Quantities that
@@ -236,7 +236,7 @@ def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0, t
     <Q psi|H'_A psi> the same way (checks of `f` and `qf`, which integrate by parts), u3gq = <U3|g>,
     qg3 = <Q psi|g3>, u3g3 = <U3|g3>, g3 = <psi|g3>, inv = <psi|1/r1 + 1/r2|psi> and u3d = <psi|U3> with
     U3 from H5's derivatives. `f` = <psi|H'_A psi> by the integrations by parts of b (it equals x . b).
-    basis=False: only the integrals (no basis function is evaluated; b, gv, gv3 are returned as zeros).
+    with_basis=False: only the integrals (no basis function is evaluated; b, gv, gv3 are returned as zeros).
     part=(k, m): only the k-th of m contiguous blocks of the quadrature points (k = 0 .. m-1); the vectors and
     integrals of the m blocks add up to the whole (used to keep one job under the sandbox's time guide)."""
     assert state.sym == "S"
@@ -300,7 +300,7 @@ def vectors_regularized_ld(state, energy, n=10, chunk=250, rule="log", mu=0.0, t
             g3 = -(Z / 4) * (comb(w3h) - E0 * u3raw)
             HA = (-0.5 * (E0 - V) ** 2 * (vals @ pw.psi.x) - (Z / 4) * comb(pw.w["rad"])
                   + 0.25 * comb(pw.w["lap1lap2"]) + comb(pw.w["oo"]))
-        if basis:
+        if with_basis:
             # the part that depends on the basis function, in long double
             R1, R2, R12 = a1.astype(LD)[:, None], a2.astype(LD)[:, None], a.astype(LD)[:, None]
             P1, P2, P12 = R1**kpow, R2**kpow, R12**kpow
@@ -441,7 +441,7 @@ def ea_prime_third(omega, n=8, prec=512, log=print, chunk=None, psi_only=False, 
         seconds_parts = float(sum(d["seconds"] for d in loaded))
     else:
         b, gv, gv3, sums = vectors_regularized_ld(st, st.energy.mid(), n=n, rule="log", chunk=chunk or 250, mu=MU_EE,
-                                                  third=True, basis=not psi_only)
+                                                  third=True, with_basis=not psi_only)
     s = float(st.s.mid())
     x = np.array([float(v.mid()) for v in st.x])
     qbar = sums["q"] / s
@@ -459,15 +459,15 @@ def ea_prime_third(omega, n=8, prec=512, log=print, chunk=None, psi_only=False, 
         psi_g = float(x @ gv) / s
     qf = sums["qf"] / s - qbar * hr
     qg = sums["qg"] / s - qbar * psi_g
-    parts = third_term_parts(sums, s, qbar, psi_g)
-    expect = -2 * (qf + parts["X_f3"]) + qg + parts["X_g3"]
+    tp = third_term_parts(sums, s, qbar, psi_g)
+    expect = -2 * (qf + tp["X_f3"]) + qg + tp["X_g3"]
     row.update({"Q_f": f"{qf:.12f}", "Q_g": f"{qg:.12f}", "Q_g_check": f"{sums['gq'] / s:.12f}",
-                "X_f3": f"{parts['X_f3']:.12f}", "X_g3": f"{parts['X_g3']:.12f}", "expectation_part": f"{expect:.12f}",
+                "X_f3": f"{tp['X_f3']:.12f}", "X_g3": f"{tp['X_g3']:.12f}", "expectation_part": f"{expect:.12f}",
                 "H_A_prime": f"{hr:.12f}", "Q_mean": f"{qbar:.12f}", "norm_ratio": sums["norm"] / s,
-                "psi_g": psi_g, "psi_g_direct": sums["g"] / s, "checks_third": parts["third"]})
+                "psi_g": psi_g, "psi_g_direct": sums["g"] / s, "checks_third": tp["third"]})
     if psi_only:
-        log(f"  Omega = {omega}, order {n}: expectation part {expect:.9f} = -2 x ({qf:.9f} + {parts['X_f3']:.9f}) "
-            f"+ {qg:.9f} + {parts['X_g3']:.9f}  ({time.time() - t0:.0f} s)")
+        log(f"  Omega = {omega}, order {n}: expectation part {expect:.9f} = -2 x ({qf:.9f} + {tp['X_f3']:.9f}) "
+            f"+ {qg:.9f} + {tp['X_g3']:.9f}  ({time.time() - t0:.0f} s)")
     else:
         total = float(smooth.mid()) + expect
         row.update({"EA_prime_plain": plain.str(14, radius=False), "EA_prime_transformed": f"{total:.12f}",

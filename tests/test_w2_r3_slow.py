@@ -1,7 +1,8 @@
 """Slow tests for task R3 (W2). Run 5: one row of the E'_A table recomputed from scratch
 (helium/w2/ea_prime.py; a three-dimensional quadrature over about a million points). Run 6: the
 stored terms of spin_second_order.py derived again, and one row of the E_B and E_C table recomputed.
-Run 8: the E'_A row again with its right-hand side in long double."""
+Run 8: the E'_A row again with its right-hand side in long double. Run 9: one coarse row with
+three terms taken out, whole and in two blocks of points."""
 import json
 import pathlib
 import sys
@@ -81,3 +82,37 @@ def test_spin_second_order_row_recomputed():
         assert new[name]["N_P"] == row["N_P"]
         for key in ("plain", "transformed", "smooth_second_order", "X_f", "X_g"):
             assert float(new[name][key]) == pytest.approx(float(row[key]), abs=2e-10), (name, key)
+
+
+def test_ea_prime_third_row_recomputed_whole_and_in_blocks(tmp_path):
+    """Run 9 (NOTES.md 15): Omega = 4, order 4, three terms taken out. The by-product without U3 is
+    run 8's two-term row of the same basis and order; the same row from two blocks of points has the
+    same digits; the expectation values alone (no basis functions) equal those of the full row; and
+    the integration by parts <psi|U3> = (Z/4)<1/r1 + 1/r2> closes to the order-4 quadrature error."""
+    import ea_prime as ea
+
+    quiet = lambda *a: None
+    row = ea.ea_prime_third(4, n=4, log=quiet)
+    two = ea.ea_prime_regularized(4, n=4, rule="log", arithmetic="longdouble", mu=ea.MU_EE, log=quiet)
+    assert row["EA_prime_two_terms"] == two["EA_prime_transformed"]
+    assert float(row["smooth_second_order_two_terms"]) == pytest.approx(float(two["smooth_second_order"]), abs=1e-13)
+    assert float(row["EA_prime_plain"]) == pytest.approx(float(two["EA_prime_plain"]), abs=1e-12)
+    # the third term halves the second-order part at this basis (the rest of the sum moved into expectation values)
+    assert -0.045 < float(row["smooth_second_order"]) < -0.030 < -0.060 > float(row["smooth_second_order_two_terms"])
+    paths = [str(tmp_path / f"block{k}.npz") for k in (0, 1)]
+    for k, path in enumerate(paths):
+        ea.third_vectors_part(4, 4, (k, 2), path)
+    blocks = ea.ea_prime_third(4, n=4, log=quiet, parts=paths)
+    for key in ("EA_prime_transformed", "smooth_second_order", "expectation_part", "X_f3", "X_g3", "EA_prime_two_terms"):
+        assert float(blocks[key]) == pytest.approx(float(row[key]), abs=1e-11), key
+    assert blocks["blocks"] == 2
+    psi_only = ea.ea_prime_third(4, n=4, log=quiet, psi_only=True)
+    assert "EA_prime_transformed" not in psi_only
+    for key in ("X_f3", "X_g3", "Q_g"):
+        assert float(psi_only[key]) == pytest.approx(float(row[key]), abs=1e-11), key
+    # Q_f uses <H'_A> = x.b/s in the full row and the same integral over psi alone here
+    assert float(psi_only["Q_f"]) == pytest.approx(float(row["Q_f"]), abs=1e-9)
+    c = row["checks_third"]
+    assert abs(c["U3_mean_minus_virial"]) < 1e-3 and abs(c["U3_mean_minus_h5"]) < 1e-13
+    assert abs(c["H_A_prime_pointwise"] - c["H_A_prime_by_parts"]) < 1e-5
+    assert float(row["H_A_prime"]) == pytest.approx(c["H_A_prime_by_parts"], abs=1e-10)

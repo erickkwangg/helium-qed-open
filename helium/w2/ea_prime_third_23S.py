@@ -61,6 +61,16 @@ that prints no value. The published value was known to the agent.
     the one with the smallest u is the best. (Run 8's decision, "more terms taken out wins", made the
     less sharp of two numbers the project's row; this criterion would have avoided that. It is not
     applied backwards to the two older values: which of those counts is the owner's call.)
+
+Added after the production rows were read (run 9, about 04:31 UTC; nothing above is changed). One of
+the checks that "must hold" fails for the rows used: among the rows of order 10 the second-order part
+falls from Omega = 6 to 10 (-1.17e-5) and then RISES from Omega = 10 to 12, by +3.7e-8. As pushed,
+this script wrote the number of the rule's arithmetic into the store as its value whatever the checks
+said, and only `is_project_row` looked at them. That was looser than the text ("checks that must
+hold"). From this commit a value and its u are stored only if every check holds (`valid_value`);
+otherwise the table gives the arithmetic "for information" and says which check fails, no value is
+stored, and e6_total_23S.py and compare_w2.py do not see one. This is the stricter reading; it was
+made knowing the rows and the published value, so it is for the owner to judge (NOTES.md 15c, 15e).
 """
 
 import argparse
@@ -136,12 +146,18 @@ def apply_rule(data):
                                   "rounding": rounding, "checks": checks}
 
 
+def valid_value(data):
+    """(value, u, parts) if the rule gives a value and every check that must hold does; else None."""
+    rule = apply_rule(data)
+    return rule if rule is not None and all(rule[2]["checks"].values()) else None
+
+
 def is_project_row(data=None):
     """The decision of the module docstring: True if the rule gives a value whose u is smaller than the u
     of both older values."""
     data = load() if data is None else data
-    rule = apply_rule(data)
-    if rule is None or not all(rule[2]["checks"].values()):
+    rule = valid_value(data)
+    if rule is None:
         return False
     others = [Decimal(json.loads((HERE / f).read_text())["u"]["EA_prime"]) for f in OTHER_VALUES]
     return all(rule[1] < u for u in others)
@@ -173,7 +189,10 @@ def table(data):
                      "and a rounding test of at most 1e-6 at the largest Omega).")
     else:
         value, u, p = rule
-        lines += [f"Value by the rule (module docstring): E'_A = {value:.7f}, u = {u:.1e}",
+        ok = all(p["checks"].values())
+        lines += [(f"Value by the rule (module docstring): E'_A = {value:.7f}, u = {u:.1e}" if ok else
+                   "Value by the rule: NONE, because a check that must hold fails (below). For information only, the "
+                   f"rule's arithmetic on these rows: {value:.7f} with {u:.1e}"),
                   f"  largest basis Omega = {p['omega']} at order {p['n']}; step from Omega = {p['omega_prev']}: "
                   f"{p['step_basis']:+.2e}; quadrature step at Omega = {p['omega_quadrature']} "
                   f"(order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}; "
@@ -189,7 +208,7 @@ def main():
     ap.add_argument("--add", nargs="*", default=[])
     args = ap.parse_args()
     data = add(args.add) if args.add else load()
-    rule = apply_rule(data)
+    rule = valid_value(data)
     data.pop("values", None)
     data.pop("u", None)
     if rule is not None:

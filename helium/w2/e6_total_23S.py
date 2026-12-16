@@ -33,7 +33,13 @@ import w2_formulas  # noqa: E402
 def ea_prime_source():
     """The file with the project's E'_A row: the sum with two terms taken out (ea_prime_ee_23S.json)
     as soon as its rule gives a value, else the sum with one term (ea_prime_23S.json). Decided in
-    run 8 before any row of the first existed (docstring of ea_prime_ee_23S.py, NOTES.md 14c)."""
+    run 8 before any row of the first existed (docstring of ea_prime_ee_23S.py, NOTES.md 14c).
+    Run 9: the sum with three terms taken out (ea_prime_third_23S.json) instead, if and only if its
+    rule gives a value whose u is smaller than the u of both older values. Decided before any of its
+    production rows existed (docstring of ea_prime_third_23S.py, NOTES.md 15c)."""
+    import ea_prime_third_23S as third
+    if third.STORE.exists() and third.is_project_row():
+        return third.STORE.name
     path = HERE / "ea_prime_ee_23S.json"
     if path.exists() and "values" in json.loads(path.read_text()):
         return "ea_prime_ee_23S.json"

@@ -78,8 +78,12 @@ ROWS = [
 
 
 # run 8: the sum with one term taken out stays in the table as a cross-check once the sum with two
-# terms gives the project's E'_A row (docstring of ea_prime_ee_23S.py); it enters no total
-CROSS_CHECK = ("E'_A, one term", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime")
+# terms gives the project's E'_A row (docstring of ea_prime_ee_23S.py); it enters no total.
+# run 9: three E'_A values exist (one, two and three terms taken out of the second-order sum). The
+# one that e6_total_23S.ea_prime_source() names is the row "E'_A"; the others follow it as cross-checks
+CROSS_CHECKS = [("E'_A, 3 terms", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_third_23S.json", "EA_prime"),
+                ("E'_A, two terms", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_ee_23S.json", "EA_prime"),
+                ("E'_A, one term", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime")]
 
 
 def our_value(filename, key):
@@ -90,6 +94,8 @@ def our_value(filename, key):
     if not path.exists():
         return None
     data = json.loads(path.read_text())
+    if "values" not in data:
+        return None
     return Decimal(data["values"][key]), Decimal(data["u"][key])
 
 
@@ -101,8 +107,11 @@ def main():
              f"{'term':16s} {'ours':>24s} {'u(ours)':>10s} {'reference':>22s} {'u(ref)':>9s} {'ours-ref':>11s} {'U':>9s}  verdict"]
     import e6_total_23S
     rows = list(ROWS)
-    if e6_total_23S.ea_prime_source() != CROSS_CHECK[4]:
-        rows.insert([r[0] for r in rows].index("E'_A") + 1, CROSS_CHECK)
+    source = e6_total_23S.ea_prime_source()
+    at = [r[0] for r in rows].index("E'_A") + 1
+    for cross in reversed(CROSS_CHECKS):
+        if cross[4] != source and our_value(cross[4], cross[5]) is not None:
+            rows.insert(at, cross)
     for label, unit, key, loc, filename, our_key in rows:
         # the K19 record is stored under state 'n^3S'
         rec = find(records, key, loc, state="n^3S" if key == "K19" else "2^3S")
