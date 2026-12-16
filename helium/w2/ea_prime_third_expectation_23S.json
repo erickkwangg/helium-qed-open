@@ -1,0 +1,41 @@
+{
+ "label": "helium 2^3S, E'_A with three terms taken out: the expectation values alone (no basis functions, no solve) at Omega = 12, quadrature order 12 (ea_prime.py --omegas 12 --n 12 --third --psi-only --chunk 3000); a diagnostic of run 9 for the quadrature step at the top basis, not used by the rule (estimates)",
+ "rows": [
+  {
+   "omega": 12,
+   "N": 658,
+   "E": "-2.175229378236790649824",
+   "quadrature_n": 12,
+   "rule": "log",
+   "arithmetic": "longdouble",
+   "chunk": 3000,
+   "mu": -0.25,
+   "third": true,
+   "psi_only": true,
+   "Q_f": "16.911893900781",
+   "Q_g": "16.701873222032",
+   "Q_g_check": "16.701873297777",
+   "X_f3": "0.063772002971",
+   "X_g3": "0.098840136263",
+   "expectation_part": "-17.150618449210",
+   "H_A_prime": "-2.164477974488",
+   "Q_mean": "1.748147312874",
+   "norm_ratio": 0.9999999999999918,
+   "psi_g": -2.983560967846155e-13,
+   "psi_g_direct": -2.983560967846155e-13,
+   "checks_third": {
+    "U3_mean": 1.1546641529721033,
+    "U3_mean_minus_virial": -1.509903313490213e-14,
+    "U3_mean_minus_h5": 4.8183679268731794e-14,
+    "Q_g3": 0.04709455234377519,
+    "U3_g": 0.047094549483023176,
+    "U3_g3": 0.004651034435738405,
+    "psi_g3": -8.460792438563332e-11,
+    "H_A_prime_pointwise": -2.1644779744871196,
+    "H_A_prime_by_parts": -2.164477974488037,
+    "Q_f_pointwise_minus_by_parts": -1.6773581476819223e-11
+   },
+   "seconds": 452
+  }
+ ]
+}

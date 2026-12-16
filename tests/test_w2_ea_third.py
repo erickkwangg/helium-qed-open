@@ -211,3 +211,30 @@ def test_run9_stored_rows_and_what_the_rule_makes_of_them():
     assert value == val((12, 10)) and u < D("1e-5")                      # the rule's arithmetic, for information
     assert third.valid_value(data) is None and "values" not in data and "u" not in data
     assert not third.is_project_row(data) and e6.ea_prime_source() == "ea_prime_ee_23S.json"
+
+
+def test_run9_stored_diagnostics():
+    """NOTES.md 15b: the noise test on the stored vectors of the Omega = 12 row (ea_prime_third_noise.py), and
+    the expectation values alone at Omega = 12, order 12 (ea_prime.py --third --psi-only)."""
+    stored = {(r["omega"], r["quadrature_n"]): r for r in third.load()["rows"]}
+    noise = json.loads((W2 / "ea_prime_third_noise.json").read_text())["rows"][0]
+    assert (noise["omega"], noise["N"], noise["quadrature_n"], noise["blocks"]) == (12, 658, 10, 2)
+    assert all((W2 / "ea_prime_third_blocks" / f"o12n10_p{k}.npz").exists() for k in (0, 1))
+    # the stored blocks, solved again by the diagnostic script, give the stored row's second-order part
+    assert abs(D(noise["second_order"]) - D(stored[(12, 10)]["smooth_second_order"])) < D("1e-13")
+    ch = noise["changes"]
+    assert sorted(ch) == ["1e-16", "1e-17", "1e-18"] and all(len(v) == 2 for v in ch.values())
+    assert all(c < 0 for cs in ch.values() for c in cs)                  # every draw lowers the second-order part
+    # roughly quadratic in eps: below 1e-9 at 1e-18, between 1e-8 and 1e-7 at 1e-17, above 1e-7 at 1e-16
+    assert max(abs(c) for c in ch["1e-18"]) < 1e-9 < 1e-8 < min(abs(c) for c in ch["1e-17"])
+    assert max(abs(c) for c in ch["1e-17"]) < 1e-7 < min(abs(c) for c in ch["1e-16"])
+    # so noise at the size of long-double rounding cannot make a rise of 3.7e-8 (the failed check, 15d)
+    rise = D(stored[(12, 10)]["smooth_second_order"]) - D(stored[(10, 10)]["smooth_second_order"])
+    assert rise > 40 * D(repr(max(abs(c) for c in ch["1e-18"]))) > 0
+    psi = json.loads((W2 / "ea_prime_third_expectation_23S.json").read_text())["rows"][0]
+    assert psi["psi_only"] is True and (psi["omega"], psi["quadrature_n"], psi["chunk"]) == (12, 12, 3000)
+    assert "EA_prime_transformed" not in psi and "blocks" not in psi
+    # the quadrature step of the expectation part is the same at Omega = 12 as at Omega = 6, where the rule takes it
+    step12 = D(psi["expectation_part"]) - D(stored[(12, 10)]["expectation_part"])
+    step6 = D(stored[(6, 12)]["expectation_part"]) - D(stored[(6, 10)]["expectation_part"])
+    assert D("-5.4e-7") < step12 < D("-5.3e-7") and abs(step12 - step6) < D("2e-9")
