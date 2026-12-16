@@ -243,10 +243,10 @@ def test_formula_check_is_labelled_and_regenerates(capsys):
     assert (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
     # run 13 added one row after these five: E_vii, a part of the m alpha^6 recoil correction;
     # run 15 one more: E_v, another of its seven parts; run 16 one more: E_vi, and the m alpha^4
-    # recoil row before the m alpha^5 one
-    assert [r[0] for r in cw.ROWS[-9:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3", "E^(4), (m/M)^1",
-                                           "E^(5), (m/M)^1", "E^(6), (m/M)^1", "E_vii of E^(6,1)",
-                                           "E_v of E^(6,1)", "E_vi of E^(6,1)"]
+    # recoil row before the m alpha^5 one; run 17 one more: E_iv
+    assert [r[0] for r in cw.ROWS[-10:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3", "E^(4), (m/M)^1",
+                                            "E^(5), (m/M)^1", "E^(6), (m/M)^1", "E_vii of E^(6,1)",
+                                            "E_v of E^(6,1)", "E_vi of E^(6,1)", "E_iv of E^(6,1)"]
 
 
 # ------------------------------------------------------------------------------------------------

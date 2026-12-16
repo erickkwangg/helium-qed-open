@@ -98,6 +98,11 @@ ROWS = [
     # expectation values; recoil_e6_vi.py). It cancels 98 % of E_v. Three of the seven parts have a
     # value now; the row 'E^(6), (m/M)^1' still has none
     ("E_vi of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{vi}$'", "e6_recoil_vi_23S.json", "E_vi"),
+    # run 17: E_iv, the third-order terms with H_D of the same correction: the first-order change of
+    # run 7's second-order sum E_D under P^2/2 (recoil_e6_iv.py; -5 E_D from the stretching, and the
+    # mass-polarization part by differences). Four of the seven parts have a value; the row
+    # 'E^(6), (m/M)^1' still has none
+    ("E_iv of E^(6,1)", "alpha^6 m^2/M", "PYP16", "row '$E_\\textrm{iv}$'", "e6_recoil_iv_23S.json", "E_iv"),
 ]
 
 

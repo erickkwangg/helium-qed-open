@@ -204,7 +204,13 @@ def test_committed_text_outputs_regenerate(capsys):
     # E_vi cancel to 2 %, and their sum is checked below against the sum of the two printed values
     # run 16, later: the m alpha^4 recoil row, a by-product (delta_M E^(4) in MHz; the ion's term is
     # exactly zero), added after the rule of recoil_e6_vi.py and labelled so: twenty-three agree
-    assert committed.count(" agree ") == 23 and "disagree" not in committed and "inconclusive" not in committed
+    # run 17: one more row, E_iv of the same correction (PYP16 Table 3; recoil_e6_iv.py; NOTES.md 23): the
+    # first-order change of run 7's E_D under P^2/2. It agrees with U = 6.6e-6: twenty-four agree. Four of
+    # the seven parts have a value
+    assert committed.count(" agree ") == 24 and "disagree" not in committed and "inconclusive" not in committed
+    eiv_row = [line.split() for line in committed.splitlines() if line.startswith("E_iv of E^(6,1)")]
+    assert len(eiv_row) == 1 and eiv_row[0][3] == "0.018480338050500" and eiv_row[0][9] == "agree"
+    assert eiv_row[0][4:9] == ["1.6e-6", "0.01848", "5.0e-6", "+3.38e-7", "6.6e-6"]
     e41 = [line.split() for line in committed.splitlines() if line.startswith("E^(4), (m/M)^1")]
     assert len(e41) == 1 and e41[0][2] == "4.283953183135200" and e41[0][8] == "agree"
     assert e41[0][3:8] == ["5.8e-5", "4.284", "5.0e-4", "-4.68e-5", "5.6e-4"]
