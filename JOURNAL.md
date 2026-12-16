@@ -2046,3 +2046,43 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The next run can build its helper function at the nucleus from this formula. For the place where the two electrons meet there is still only the measurement.
 - Next: unchanged. `helium/w2/NOTES.md` section 25j, with 25k.
 - Status: in progress
+
+## 2026-12-16 16:34 UTC — R3 W2 lower orders, the competence gate (run 20)
+- Did:
+  - Preregistered work. All numbers are estimates. Not blind: the published numbers were known throughout.
+  - The owner has not committed since run 19, and the large Bethe-logarithm tables (task R3a) do not exist. So I followed run 19's plan: finish E_i, the last missing part of the mα⁶ recoil row. That row is the small correction for the motion of the nucleus at the order mα⁶.
+  - Derived by computer algebra the helper functions that tame the two new sums of E_i where they are singular (at the nucleus and where the two electrons meet). Checked at points that they do.
+  - New code: `helium/w2/recoil_e6_i_cross.py` (the sums), `recoil_e6_i_value.py` (the rules and their runs), `e6_recoil_total_23S.py` (the row from its seven parts). One new row in `compare_w2.py`.
+  - Tested the new code against two answers known beforehand. Both passed.
+  - Wrote a rule for the value and pushed it before the production runs. One of its checks failed, so it gave no value. Wrote a second rule for new runs, pushed it before they started, and took the value from it.
+  - Pushed our number before running the comparison with the paper. Then formed the whole recoil row, again with its statement and our number pushed first.
+  - Recorded claims P-106, P-107 and P-108 (`derived`), section 26 of `helium/w2/NOTES.md`, and the task entry. Added one sentence to the blind checker's task (R3c). It names no number of ours.
+  - Tests: my new test file and the two I changed, in full: 55 passed. The fast set on the final code: 594 passed, 6 skipped (7 minutes).
+- Found:
+  - **E_i = 1.190 058 with u = 0.000 41** (in the paper's units). The paper (PYP16, arXiv:1610.04060v1, Table 3) prints 1.190 05. The difference is 0.000 008. The project's rule says **"agree"**.
+  - That is a weak statement. Our uncertainty is eighty times larger than the paper's last digit. Almost all of it (87 %) comes from one piece that still moves when the basis grows.
+  - **The mα⁶ recoil row: −0.029 976 MHz** (u 0.000 001 MHz). The paper (PYP21, Table 6) prints −0.030. **"Agree"**.
+  - What that row cannot tell:
+    1. It cannot see the open question about E_iii. That effect is 0.07 kHz and the paper's last digit is 1 kHz.
+    2. It uses two operators as printed (the π question of run 13). With π the row would be −0.036, far from the printed −0.030. The paper's own numbers show the same, so this is not new evidence.
+    3. It takes one piece of the helium ion as zero, as the paper does. We have not computed that piece.
+    4. I knew the outcome before the script ran: the seven parts were known and the row is their sum.
+  - **The table now has 29 rows with a value: 27 agree, 1 is in between, 1 (E_iii) carries the unconfirmed word "disagree". No row is empty any more.** This is not a gate decision.
+  - The two known-answer tests:
+    1. A law links the sums of a slightly stretched atom to those of the atom at rest. The new code obeys it to 4 parts in a million.
+    2. The new code and run 9's older code compute one sum in different ways. They agree to 0.000 000 007.
+  - **For the owner:**
+    1. **Please judge the second rule.** The check that failed in the first rule was mine and badly set: I chose its threshold without any data for that basis size. It has nothing to do with the published number. I did not loosen it. I computed new rows under a new rule, as runs 10 and 11 did. But when I wrote the second rule I had read every row of the first and knew its arithmetic lay 0.000 006 from the paper. The comparison could hardly fail after that.
+    2. **Is R3 done?** Every row now has a value and a comparison, and the blind check (R3c) is defined. Still weak: the Bethe logarithm and the mα⁵ rows that depend on it. They wait for R3a on the DGX Spark. I left R3 `in progress`. Whether the present rows are enough is your call. If they are, set R3 to `done` and R3c can start.
+    3. E_i can be made sharper with one more basis size and higher-precision arithmetic: one run.
+    4. E_iii and the π question are unchanged. They wait for the blind checker, the expert, and your decision about disclosure. I contacted nobody.
+    5. Cost: R3 has cost $388 in nineteen logged runs. The cap for this workstream is $3,000. The whole project stands at $1,597 logged.
+  - My own mistakes:
+    1. **The badly set check** (above). It cost the first rule its value.
+    2. I read production rows as they arrived, before the rule was applied. Run 17 did the same.
+    3. Two new slow tests had tolerances I had set without data, and they failed. Fixed. Commits 9ae361a to ab4033c hold the failing versions, so CI may show red for them. This run's last commits hold the fix.
+    4. A helper function I had sketched in run 19's notes would have been wrong. Caught before any code used it.
+    5. One shell command hid its output. For a few seconds I could not tell whether the second rule was pushed before its runs started. It was: 16:08:01 against 16:08:03.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 26i. If the owner closes R3 on the present rows, the blind check R3c starts. Otherwise: E_i sharper; the one ion piece that was taken as zero, computed exactly; the Bethe logarithm by its rule when R3a's tables exist.
+- Status: in progress
