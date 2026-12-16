@@ -32,12 +32,18 @@ PAIRS = {
     "L5": [("5/2", "4/5"), ("10", "4/5"), ("40", "4/5"), ("160", "4/5"), ("640", "4/5"),
            ("2560", "4/5")],
     "L3": [("5/2", "4/5"), ("10", "4/5"), ("40", "4/5"), ("160", "4/5")],   # L(n) without (640, 4/5)
+    # run 3: 'P' = L5 pruned (NOTES.md section 4d). Near a nucleus, at r1 ~ 1/kappa << r2, the powers
+    # r2^b r^c with the same b + c differ only at order r1/r2, so a steep pair with all (b, c) is nearly
+    # linearly dependent; P keeps, for the steep pairs, only low powers of r1 and r (PRUNE below).
+    "P": [("5/2", "4/5"), ("10", "4/5"), ("40", "4/5"), ("160", "4/5"), ("640", "4/5"),
+          ("2560", "4/5")],
 }
+PRUNE = {"P": [None, (2, 2), (1, 1), (1, 1), (1, 1), (1, 1)]}   # (max a, max c) per pair; None: all
 OMEGA_CAP = {"ladder": [99, 7, 6, 5, 4]}
 
 
 def caps(kind, omega):
-    if kind in ("L", "L5", "L3"):
+    if kind in ("L", "L5", "L3", "P"):
         return [omega - k for k in range(len(PAIRS[kind]))]
     return OMEGA_CAP.get(kind, [99] * len(PAIRS[kind]))
 
@@ -47,8 +53,14 @@ def main():
     kind = sys.argv[2] if len(sys.argv) > 2 else "single"
     t0 = time.time()
     basis = []
-    for (al, be), cap in zip(PAIRS[kind], caps(kind, omega)):
-        basis += hylleraas_set(min(omega, cap), al, be, triplet=True)
+    for k, ((al, be), cap) in enumerate(zip(PAIRS[kind], caps(kind, omega))):
+        if cap < 0:
+            continue
+        fs = hylleraas_set(min(omega, cap), al, be, triplet=True)
+        lim = PRUNE.get(kind, [None] * len(PAIRS[kind]))[k]
+        if lim is not None:
+            fs = [f for f in fs if f.a <= lim[0] and f.c <= lim[1]]
+        basis += fs
     H, S = build_matrices(basis, 2, triplet=True)
     t1 = time.time()
     energy, x = lowest_eigenvalue(H, S, -2.1752, prec=512)

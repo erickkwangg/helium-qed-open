@@ -253,6 +253,35 @@ four parts of the hermitian form (p4, breit, Q, delta), are kept in `out/b_vecto
 x86-64 80-bit long double), so the next run can form the difference of item (a) without recomputing
 them; the states themselves take seconds to rebuild with `solve_states.py <n> L|L3|L5`.
 
+## 4d. Run 3: the cusp defect of the hermitian b; criteria fixed before the diagnostic numbers
+
+Written at 19:21 UTC on 2026-12-16, before any E'_A number of run 3 was read. The four diagnostic runs
+(L(6), L(7), L(8), L5(8), `run_ea.py ... ladder2_ld --with-d`) were started at 19:09:51, and P(9),
+P(10) at 19:19:27; none had finished.
+
+Hypothesis (from the operator algebra, `ea_defect.py` docstring): the hermitian b of section 4 is the
+distributional <phi_i|[H_A - (H - E) Q] psi>, which holds three delta functions at each nucleus whose
+sum, pi [Z psi + d psi/d r1](r1 = 0) delta(r1), vanishes only if psi obeys the nuclear cusp condition.
+A variational psi does not, so b carries a defect D_i that grows like kappa^(3/2) for a normalized
+steep function. P06's explicit H'_A psi has no delta function. Also the left-out term
+d_i = -<phi_i|Q (H - E) psi> of section 4 (now computed by `run_ea.py --with-d`).
+
+Variants computed for each point: b (run 2's form), b + d, b - D, b + d - D, and b with its delta part
+on a graded one-dimensional rule (run_ea.py's rule has a first panel [0, 1/8] that does not resolve the
+swapped primitives exp(-kappa rho), kappa up to 2560).
+
+Criteria for the form of b in the next rule (EA-2), fixed now:
+- C1 (depth): |E(L5(8)) - E(L(8))| <= |E(L(8)) - E(L(7))|.
+- C2 (degree): |E(L(8)) - E(L(7))| < 0.5 |E(L(7)) - E(L(6))|.
+- C3 (rounding): every 1e-17 noise probe of the points used moves E'_A by at most 1e-3.
+- Among the forms that pass C1 to C3, the order of preference is b + d - D (the point-by-point
+  operator H_A - {H - E, Q} on the variational psi: no delta function and nothing left out), then b - D,
+  then b + d, then b. If none passes, there is no EA-2 from these forms, and the next route is P06's
+  point-by-point form of eq. label `11` with h in double and b accumulated in long double.
+- The pruned bases P(n) (`solve_states.py`, kind 'P') are a test of conditioning: they qualify for EA-2
+  only if P(9) and P(10) pass C3.
+- Closeness to P06's published value (known to me) is not a criterion. No comparison is made here.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,

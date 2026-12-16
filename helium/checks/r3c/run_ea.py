@@ -87,7 +87,7 @@ def b_vector(state, prims, quad, chunk=1500):
     E = DT(state["E_str"])
     r1q, r2q, rq, wq = (np.asarray(v, dtype=DT) for v in quad)
     b = np.zeros(N, dtype=DT)
-    parts = {k: np.zeros(N, dtype=DT) for k in ("p4", "breit", "Q", "delta")}
+    parts = {k: np.zeros(N, dtype=DT) for k in ("p4", "breit", "Q", "delta", "d")}
     for order in (0, 1):
         A1, A2 = (r1q, r2q) if order == 0 else (r2q, r1q)
         for s in range(0, len(wq), chunk):
@@ -114,6 +114,10 @@ def b_vector(state, prims, quad, chunk=1500):
             HEf = -0.5 * (lap1 + lap2) + (V - E) * f
             Qpsi = (-(Z / 4) * (1 / r1 + 1 / r2) + 0.5 / r) * p
             parts["Q"] += (-HEf * Qpsi) @ w
+            # run 3: the term the hermitian form leaves out, d_i = -<phi_i|Q (H - E) psi>; zero for an
+            # exact psi. Kept apart: b (the sum of the four parts above and 'delta') is unchanged.
+            HEpsi = -0.5 * (pl1 + pl2) + (V - E) * p
+            parts["d"] += (-f * ((-(Z / 4) * (1 / r1 + 1 / r2) + 0.5 / r) * HEpsi)) @ w
     # (pi Z / 2) sum_a <phi|delta(r_a)|psi> = pi Z <phi|delta(r1)|psi> (both antisymmetric)
     xr, wr = (np.asarray(v, dtype=DT) for v in ops._composite(ops.R_BREAKS, 48))
     idx, sg, a, bb, c, al, be = P
@@ -124,7 +128,7 @@ def b_vector(state, prims, quad, chunk=1500):
     psi0 = x @ f0
     PI = DT("3.14159265358979323846264338327950288")
     parts["delta"] = PI * Z * 4 * PI * (f0 * psi0) @ (wr * xr * xr)
-    for k in parts:
+    for k in ("p4", "breit", "Q", "delta"):
         b += parts[k]
     return b, parts
 
@@ -198,6 +202,23 @@ def second_order_many(state_path, bs):
     return vals, float(projs[0].mid())
 
 
+def first_order(state_path, v):
+    """<psi|v> for a vector v_i = <phi_i|g> (true-normalized psi), in arb (run 3)."""
+    import flint
+    with open(state_path) as fh:
+        d = json.load(fh)
+    flint.ctx.prec = 320
+    from solver import Primitive, build_matrices
+    from integrals import to_fmpq
+    basis = [Primitive(a, bb, c, to_fmpq(al), to_fmpq(be)) for a, bb, c, al, be in d["primitives"]]
+    S = build_matrices(basis, 2, triplet=True)[1]
+    xa = flint.arb_mat([[flint.arb(s)] for s in d["x"]])
+    xSx = (xa.transpose() * flint.arb_mat(S) * xa)[0, 0]
+    xhat = xa * (1 / (2 * flint.arb.pi() ** 2 * xSx).sqrt())
+    va = flint.arb_mat([[flint.arb(np.format_float_positional(t, precision=30, unique=False))] for t in v])
+    return float((xhat.transpose() * va)[0, 0].mid())
+
+
 T0 = time.time()
 
 
@@ -245,15 +266,25 @@ def main():
     rng = np.random.default_rng(1)
     eps = 1e-17 if DT is np.longdouble else 1e-13
     bs = [b] + [b * (DT(1) + (eps * rng.standard_normal(len(b))).astype(DT)) for _ in range(2)]
+    with_d = "--with-d" in sys.argv          # run 3: also b + d (d = the left-out term, see b_vector)
+    if with_d:
+        d = np.load(bpath)["d"]
+        bd = b + d
+        rng2 = np.random.default_rng(2)
+        bs += [bd] + [bd * (DT(1) + (eps * rng2.standard_normal(len(bd))).astype(DT)) for _ in range(2)]
     vals, first = second_order_many(path, bs)
-    EA, noisy = vals[0], vals[1:]
+    EA, noisy = vals[0], vals[1:3]
     res = {"file": os.path.basename(path), "N": state["N"], "quad": tag, "noise": eps,
            "E'_A": EA, "<H'_A> (first order)": first,
-           "E'_A with b * (1 + noise), two draws": noisy,
-           "seconds": round(time.time() - T0, 1)}
+           "E'_A with b * (1 + noise), two draws": noisy}
+    if with_d:
+        res["E'_A with b + d"] = vals[3]
+        res["E'_A with (b + d) * (1 + noise), two draws"] = vals[4:6]
+        res["<psi|d> (first order of d)"] = first_order(path, d)
+    res["seconds"] = round(time.time() - T0, 1)
     print(json.dumps(res, indent=1))
-    if len(sys.argv) > 3 and sys.argv[3] == "--save":
-        name = "ea_" + os.path.basename(path)[4:].replace(".json", "") + "_" + tag + ".json"
+    if "--save" in sys.argv[3:]:
+        name = "ea_" + os.path.basename(path)[4:].replace(".json", "") + "_" + tag + ("_d" if with_d else "") + ".json"
         with open(os.path.join(HERE, "out", name), "w") as fh:
             json.dump(res, fh, indent=1)
 
