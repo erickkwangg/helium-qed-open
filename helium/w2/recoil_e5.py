@@ -51,6 +51,19 @@ Omega = 4 at orders 14 and 10, and knew the published -0.800, 164775.354, -30.62
   than 1e-8 (relative), by either rule; or the row of Omega = 10 or 12 missing.
 - Compared in this run (after our numbers are pushed): E^(2,1), E^(2,2), E^(2,3) in MHz against
   PYP21 Table 6, as helium minus He+(1s). The m alpha^5 recoil row is not compared: y is missing.
+
+Amendment, pushed before the rows of Omega = 10 and 12 were read (the agent had read the row of
+Omega = 8, which the rule uses for nothing, and had run test rows at Omega = 2, 3 and 4; the
+sentence above names only the one at Omega = 4):
+- E^(2,1) is the expectation value <delta_M H> itself (PPY17's definition), and the exact matrix
+  gives it: the value is <P^2>/2 of the x = 0 vector, not the five-point derivative of E(x). Its
+  u is twice the change from Omega = 10 plus |five-point derivative - <P^2>/2| (the
+  Hellmann-Feynman check). As pushed, u(E^(2,1)) held the whole difference between the five-point
+  and the three-point formula. That difference is the three-point formula's own known error,
+  h^2/6 times the third derivative of E, 2.4e-8 at Omega = 4 and 8, which is 0.02 MHz in the row:
+  forty times the reference's last digit, for a quantity that needs no differences at all. The
+  two definitions of the value differ by 1e-15.
+  This amendment makes u SMALLER; the owner should judge it. Nothing else is changed.
 """
 
 import argparse
@@ -264,7 +277,7 @@ def _f(row, key):
 
 def quantities(row):
     """The quantities of one row that the rule reads (SymPy floats)."""
-    return {"E21": _f(row, "E_d1"), "E22": _f(row, "E_d2") / 2, "E23": _f(row, "E_d3") / 6,
+    return {"E21": _f(row, "P2_exact") / 2, "E22": _f(row, "E_d2") / 2, "E23": _f(row, "E_d3") / 6,
             "Q1": _f(row, "Q1"), "dQ1": _f(row, "Q1_d1"), "Q9": _f(row, "Q9"), "dQ9": _f(row, "Q9_d1"),
             "RN1": _f(row, "RN1")}
 
@@ -286,7 +299,7 @@ def apply_rule(rows):
     q, qp = quantities(last), quantities(prev)
     u = {k: 2 * abs(q[k] - qp[k]) for k in q}
     sde = last["checks"]["scaling_derivative_error"]
-    u["E21"] += abs(_f(last, "E_d1") - _f(last, "E_d1_three"))
+    u["E21"] += abs(_f(last, "E_d1") - _f(last, "P2_exact") / 2)       # the amendment in the docstring
     fd_rel = abs(_f(last, "Q1_d1") - _f(last, "Q1_d1_three")) / abs(q["dQ1"])
     u["dQ1"] += fd_rel * abs(q["dQ1"]) + sp.Float(sde["Q1"]) * abs(q["Q1"])
     u["dQ9"] += (fd_rel * abs(q["dQ9"]) + sp.Float(sde["Q9"]) * abs(q["Q9"])
