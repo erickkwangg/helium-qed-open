@@ -182,12 +182,16 @@ def test_committed_text_outputs_regenerate(capsys):
     assert committed.count("not computed yet") == 0
     # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added); thirteen since run 7
     # (E_D, and the m alpha^6 subtotal, total and total in MHz formed from the stored rows)
-    assert committed.count(" agree ") == 13 and "disagree" not in committed and "inconclusive" not in committed
-    # run 8: a fourteenth row, the E'_A sum with one term taken out, kept as a cross-check of the
-    # project's E'_A row (two terms). It is the only row that is 'in between' (NOTES.md 14f)
+    # run 11: fifteen rows. The project's E'_A row is now the sum with three terms taken out (Omega = 13); the
+    # sums with two terms and with one term follow it as cross-checks (NOTES.md 17). Fourteen rows agree
+    assert committed.count(" agree ") == 14 and "disagree" not in committed and "inconclusive" not in committed
+    # run 8: the E'_A sum with one term taken out is kept as a cross-check. It is the only row that is
+    # 'in between' (NOTES.md 14f), and still is after run 11
     between = [line for line in committed.splitlines() if " in between " in line]
     assert len(between) == 1 and between[0].startswith("E'_A, one term")
-    assert len([line for line in committed.splitlines() if line.startswith("E'_A")]) == 2
+    ea = [line for line in committed.splitlines() if line.startswith("E'_A")]
+    assert [line.split("  ")[0] for line in ea] == ["E'_A", "E'_A, two terms", "E'_A, one term"]
+    assert "-17.189815033" in ea[0] and " agree " in ea[0] and " agree " in ea[1]
 
 
 # ------------------------------------------------------------------------------------------------

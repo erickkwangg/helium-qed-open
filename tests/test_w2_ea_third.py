@@ -490,10 +490,12 @@ def test_run11_stored_row_and_the_rule():
     others = [D(json.loads((W2 / f).read_text())["u"]["EA_prime"]) for f in third.OTHER_VALUES]
     assert u < min(others) / 40 and third.is_project_row(data) and e6.ea_prime_source() == "ea_prime_third_23S.json"
     assert json.loads((W2 / "e6_total_23S.json").read_text())["EA_prime_source"] == "ea_prime_third_23S.json"
-    # all three values lie within the u of the older ones: three terms against two and against one
-    for f in third.OTHER_VALUES:
-        old = json.loads((W2 / f).read_text())
-        assert abs(value - D(old["values"]["EA_prime"])) < D("1.4") * D(old["u"]["EA_prime"])
+    # the new value lies 4.8e-5 below the two-term value (0.43 of that value's u) and 7.4e-5 below the one-term
+    # value (1.35 of its u: that u, twice a basis step, did not cover what the one-term sum still lacked)
+    ratios = [abs(value - D(json.loads((W2 / f).read_text())["values"]["EA_prime"])) / D(json.loads((W2 / f).read_text())["u"]["EA_prime"])
+              for f in third.OTHER_VALUES]
+    assert third.OTHER_VALUES == ("ea_prime_ee_23S.json", "ea_prime_23S.json")
+    assert D("0.42") < ratios[0] < D("0.44") and D("1.3") < ratios[1] < D("1.4")
     # the row of Omega = 14, which the rule does not use, fails each of the three new checks, as the rule's text says
     assert abs(val((14, 10)) - val((12, 10))) > abs(val((12, 10)) - val((10, 10)))
     assert abs(third.fixed_state_fall(14, 12, 10)) > abs(parts["fixed_state_step_prev"])
