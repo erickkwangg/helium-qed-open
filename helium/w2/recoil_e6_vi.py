@@ -90,6 +90,16 @@ delta_M E^(4) = 0.093 (my arithmetic). The five tests of tests/test_w2_recoil_e6
   as a row "E_vi of E^(6,1)" of compare_w2.py. Q40, Q41 and delta_M E^(4) are stored; the printed
   ones have no target record and are not compared by script.
 All values are estimates.
+
+ADDED AFTER THE RULE AND AFTER THE COMPARISON OF E_vi (run 16, 12:06 UTC; for the owner to judge):
+the row "E^(4), (m/M)^1" of PYP21 Table 6. delta_M E^(4) times m alpha^4 (m/M) is the m alpha^4
+recoil correction of the atom, and the same quantity of He+(1s) is exactly zero
+(delta_m_e4_hydrogenic_1s), so in MHz it is that row as helium minus He+(1s):
+    E41_MHz = delta_M E^(4) * mhz_per_unit(4) / MASS_RATIO,   u likewise.
+Nothing is chosen here: delta_M E^(4) and its u are those the rule above fixed, stored in commit
+87abb3c before I looked for a target record. But the rule's list of comparisons did not name
+this row, and before adding it I had seen the published 4.284 MHz and worked out our 4.283 95 by
+hand. The value in MHz is pushed before compare_w2.py is run with the new row.
 """
 
 import argparse
@@ -521,6 +531,13 @@ def assemble(row_dir=ROW_DIR, out_json=OUT_JSON, out_txt=OUT_TXT):
         out["u"] = {"E_vi": _g(u["E_vi"], 3), "A": _g(u["A"], 3), "delta_M_E4": _g(u["dE4"], 3), "S4": _g(u["S4"], 3),
                     "M4": _g(u["M4"], 3), "X4": _g(mp.mpf(Z_HE) / 2 * u["X"], 3), "X": _g(u["X"], 3),
                     "Q40": _g(u["Q40"], 3), "Q41": _g(u["Q41"], 3), "E_vi_kHz": _g(u["E_vi"] * khz, 3)}
+        # added after the rule (see the end of the docstring): the m alpha^4 recoil row in MHz
+        s4_ion, x4_ion = delta_m_e4_hydrogenic_1s()
+        if sp.simplify(s4_ion + x4_ion) != 0:
+            raise ArithmeticError("delta_M E4 of the hydrogen-like 1s state is not zero")
+        mhz4 = _m(sp.N(fm.mhz_per_unit(4) / fm.MASS_RATIO, 30))
+        out["values"]["E41_MHz"] = _g(res["dE4"] * mhz4, 14)
+        out["u"]["E41_MHz"] = _g(u["dE4"] * mhz4, 3)
         out["u_terms"] = {k: {n: _g(v, 3) for n, v in d.items()} for k, d in res["terms"].items()}
         out["new_terms"] = {k: _g(v, 14) for k, v in res["new_terms"].items()}
         out["inputs"] = {"stored_omega": res["stored_top"], "stored_omega_below": res["stored_below"],
@@ -533,7 +550,9 @@ def assemble(row_dir=ROW_DIR, out_json=OUT_JSON, out_txt=OUT_TXT):
                   f"M4          = {_g(res['M4'], 12)} ({_g(u['M4'], 3)})",
                   f"X4 = -X     = {_g(res['X4'], 14)} ({_g(mp.mpf(Z_HE) / 2 * u['X'], 3)})",
                   f"delta_M E4  = {_g(res['dE4'], 12)} ({_g(u['dE4'], 3)})",
-                  f"E_vi        = {_g(res['E_vi'], 14)} ({_g(u['E_vi'], 3)}) alpha^6 m^2/M = {_g(res['E_vi'] * khz, 9)} kHz ({_g(u['E_vi'] * khz, 3)})"]
+                  f"E_vi        = {_g(res['E_vi'], 14)} ({_g(u['E_vi'], 3)}) alpha^6 m^2/M = {_g(res['E_vi'] * khz, 9)} kHz ({_g(u['E_vi'] * khz, 3)})",
+                  "", "added after the rule: the m alpha^4 recoil row, helium minus He+(1s) (the ion's term is exactly zero)",
+                  f"E^(4,1)     = delta_M E4 * m alpha^4 (m/M) = {_g(res['dE4'] * mhz4, 10)} MHz ({_g(u['dE4'] * mhz4, 3)})"]
     out_json.write_text(json.dumps(out, indent=1) + "\n")
     text = "\n".join(lines) + "\n"
     out_txt.write_text(text)

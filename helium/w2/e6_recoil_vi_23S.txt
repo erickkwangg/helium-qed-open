@@ -30,3 +30,6 @@ M4          = 0.0421967967939 (8.48e-7)
 X4 = -X     = -16.905330872977 (1.03e-7)
 delta_M E4  = 0.0891851650178 (1.2e-6)
 E_vi        = 56.94568746912 (1.29e-6) alpha^6 m^2/M = 145.661103 kHz (3.3e-6)
+
+added after the rule: the m alpha^4 recoil row, helium minus He+(1s) (the ion's term is exactly zero)
+E^(4,1)     = delta_M E4 * m alpha^4 (m/M) = 4.283953183 MHz (5.76e-5)
