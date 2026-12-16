@@ -146,6 +146,67 @@ def test_F_and_F_d_against_the_printed_operators_by_finite_differences():
             assert np.all(scale > 0)
 
 
+def test_recoil_terms_follow_from_the_general_hamiltonian_and_sit_at_each_spins_own_electron():
+    """The sign of the recoil terms, as code. PYP16's general Breit-Pauli Hamiltonian (its eq. label `07`)
+    holds  -(Z/(2 m M)) sum_a (r_a/r_a^3 x P_I) . sigma_a  with the momentum P_I of the nucleus; in the
+    centre-of-mass frame P_I = -(p1 + p2). Split by sigma_a = (sigma1 + sigma2)/2 +- (sigma1 - sigma2)/2,
+    this is exactly the recoil term of H_B and of H_C as the paper's eqs. `49` and `50` print them and as
+    delta_vector builds them (the same sign for both). And the two together couple the spin of electron 2
+    at r2 and the spin of electron 1 at r1; with the other sign in H_C the two positions would be swapped."""
+    v1, v2, _ = pe._vectors()
+    g1, g2 = pe._log_gradients(_A, _B, _C, _AL, _BE)
+    total = g1 + g2                                   # (p1 + p2) phi = -i (g1 + g2) phi
+    s1 = sp.Matrix(sp.symbols("s1x s1y s1z"))         # sigma1, sigma2 as symbols (the expression is linear in them)
+    s2 = sp.Matrix(sp.symbols("s2x s2y s2z"))
+    Z = r23.Z
+    # eq. `07` with P_I = -(p1 + p2), per unit of m/M, acting on phi and without the common factor -i
+    general = (Z / 2) * ((v1 / _r1**3).cross(total).dot(s1) + (v2 / _r2**3).cross(total).dot(s2))
+    split = r23.delta_vector("B").dot((s1 + s2) / 2) + r23.delta_vector("C").dot((s1 - s2) / 2)
+    assert sp.simplify(general - split) == 0
+    own_2 = (r23.delta_vector("B") - r23.delta_vector("C")) / 2          # the coefficient of sigma2
+    assert all(sp.simplify(c) == 0 for c in own_2 - (Z / 2) * (v2 / _r2**3).cross(total))
+    wrong = (r23.delta_vector("B") + r23.delta_vector("C")) / 2          # what the other sign of H_C would give
+    assert all(sp.simplify(c) == 0 for c in wrong - (Z / 2) * (v1 / _r1**3).cross(total))
+
+
+def test_one_two_body_law_gives_the_nuclear_the_electron_electron_and_the_recoil_term():
+    """The paper's eq. `07` against itself, as code. Its spin-orbit terms all have one form: a particle
+    with spin sigma, at the vector r from a partner, charge product q, carries
+        q [ -(1/4) sigma . (r x p_own) + (1/2) sigma . (r x p_partner) ] / r^3
+    (own-orbit with 1/m^2, other-orbit with 1/(m m_partner)). With the other electron as partner (q = 1)
+    and with the nucleus at rest as partner (q = -Z) this is the whole of run 6's H_B and H_C, whose sums
+    E_B and E_C agree with the published ones. With the nucleus as a moving partner, p_partner = P_I =
+    -(p1 + p2), the same law gives the recoil terms exactly as delta_vector builds them. So the recoil
+    term of H_C has the sign of the other terms of H_C. This does not derive the Breit interaction."""
+    v1, v2, _ = pe._vectors()
+    g1, g2 = pe._log_gradients(_A, _B, _C, _AL, _BE)
+    s1 = sp.Matrix(sp.symbols("s1x s1y s1z"))
+    s2 = sp.Matrix(sp.symbols("s2x s2y s2z"))
+    Z = r23.Z
+    none = sp.zeros(3, 1)
+
+    def law(sigma, r_vec, r_len, p_own, p_partner, q):
+        return q * (-sigma.dot(r_vec.cross(p_own)) / 4 + sigma.dot(r_vec.cross(p_partner)) / 2) / r_len**3
+
+    def vanishes(expr):
+        return sp.simplify(sp.expand(expr)) == 0
+
+    rel = v1 - v2
+    spins = {"B": (s1 + s2) / 2, "C": (s1 - s2) / 2}
+    run6 = sum(sso._vector_on_primitive(sso.OPERATORS[name], 3, 3, sso.OPERATORS[name]["ee"]).dot(spins[name])
+               for name in r23.NAMES)
+    pair = law(s1, rel, _r12, g1, g2, 1) + law(s2, -rel, _r12, g2, g1, 1)
+    nucleus_at_rest = law(s1, v1, _r1, g1, none, -Z) + law(s2, v2, _r2, g2, none, -Z)
+    assert vanishes(run6 - pair - nucleus_at_rest)
+    p_nucleus = -(g1 + g2)
+    recoil = law(s1, v1, _r1, none, p_nucleus, -Z) + law(s2, v2, _r2, none, p_nucleus, -Z)
+    split = sum(r23.delta_vector(name).dot(spins[name]) for name in r23.NAMES)
+    assert vanishes(recoil - split)
+    # and the law is not blind to the sign in question: with the recoil term of H_C reversed it fails
+    reversed_c = r23.delta_vector("B").dot(spins["B"]) - r23.delta_vector("C").dot(spins["C"])
+    assert not vanishes(recoil - reversed_c)
+
+
 def _functions():
     return [Primitive(0, 0, 0, "5/2", "4/5"), Primitive(1, 0, 0, "5/2", "4/5"), Primitive(0, 2, 0, "4", "4"),
             Primitive(0, 1, 1, "5/2", "4/5"), Primitive(1, 0, 2, "5/2", "4/5"), Primitive(0, 1, 3, "4", "4")]

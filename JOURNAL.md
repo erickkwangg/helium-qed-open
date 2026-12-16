@@ -1933,3 +1933,56 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 23g. E_ii and E_iii, the same way on the other family of excited states, each with a known-answer check before its rows. Then E_i. ln k₀ when R3a's tables exist.
 - Status: in progress
+
+## 2026-12-16 14:38 UTC — R3 W2 lower orders, the competence gate (run 18)
+- Did:
+  - CI first: the latest full run on main passed (4f51ff8); nothing to fix.
+  - The owner had not answered the question of scope, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist. So I went on with the mα⁶ recoil row, as run 17 planned. That row is a small correction (−0.030 MHz) from the motion of the nucleus. The paper behind it (PYP16) builds it from seven parts. This run did the second and the third, called E_ii and E_iii.
+  - Each of the two says how an earlier result of this project changes when the nucleus is allowed to move. The earlier results are E_B and E_C (run 6): sums over excited states of the atom, reached through the force between an electron's spin and its orbit.
+  - Each part has three pieces. Two work as in run 17: the stretching of the atom (known exactly: minus five times the earlier result) and the coupling of the two electrons' momenta (computed). The third is new: the moving nucleus adds a term of its own to the spin–orbit force, and that term enters a new sum together with the old one. I call it the cross sum.
+  - Built what was needed: the coupling as an exact matrix on the excited states; run 6's device for making the sum converge, now in two parts that need two different factors; and a second such device for the cross sum.
+  - Ran one small trial before fixing the rule. It already showed the outcome below.
+  - Thirteen tests of the new pieces on cases with known answers. All passed before the rule was pushed.
+  - Pushed the code and the rule before the computation (ten points; the largest uses 658 functions for the atom and 260 for the excited states). Pushed our numbers before running the comparison.
+  - One extra pair of points outside the rule, to measure an error that the rule only bounds. No rule reads it; one test does.
+  - Recorded claims P-102 and P-103 (`derived`).
+  - Tests: the fast set, 568 passed, 6 skipped (8 minutes). The four test files I added or changed, in full: 67 passed (3 minutes). After my last edits of the documents, the tests that read them once more. The other slow tests are left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **E_ii = 0.044 462 (u 0.000 024) against the published 0.044 46: "agree".** The difference is 0.000 002.
+  - **E_iii = −0.002 441 (u 0.000 010) against the published +0.025 11. It does not agree.** The difference is 0.027 55, about 1,800 times what the rule allows. The rule's word for that is "disagree".
+  - **This is not a confirmed disagreement, and I do not claim the paper is wrong.** The plan calls a term "disagree" only after the blind checker and the expert have confirmed it. Nobody has checked our number. The error may be ours.
+  - **The whole gap is one sign.** Of the three pieces of E_iii, two are exactly what the published number contains, and so is the size of the third. If I reverse the sign of the third piece (the cross sum), our own pieces give 0.025 109, which is the published value. For E_ii the sign as printed gives the published value.
+  - What I checked on our side:
+    1. The code uses the two formulas exactly as the paper prints them, signs included. A second method (plain finite differences, no computer algebra) confirms it.
+    2. The printed signs follow from the paper's own general formula. With them, each electron's spin feels the moving nucleus at that electron's own position. With the other sign in this one term, the two positions would be swapped. And that formula treats the nucleus the way it treats the other electron: one law gives all three kinds of term, and it fails if I reverse the sign in question.
+    3. The same code gives E_ii. The two parts differ in one sign and one helper.
+    4. A cruder form of the sum, without the convergence device, has the same sign.
+  - What I could not check: what the authors' program did; the paper's second column (the 2³P state), which we do not compute; the paper's general formula itself, beyond its agreement with itself; and our number by a second, independent code.
+  - **Two readings, and I cannot choose.** Either we are wrong in a way these checks do not see. Or the published number for this one part holds the cross term with the opposite sign to the paper's own formula.
+  - **How much it is: 0.07 kHz. The helium anomaly is 477 kHz, about seven thousand times larger. This question has no bearing on the anomaly.** The published mα⁶ recoil row (−0.030 MHz) would keep its printed digits either way.
+  - **The table: twenty-seven rows have a value. Twenty-five agree, one (the oldest E′_A cross-check) is in between, and one (E_iii) carries the unconfirmed word "disagree". One row, the mα⁶ recoil row, has no value.** Six of its seven parts now have a value. The last, E_i, is the largest and is not computed. This is not a gate decision; humans judge the gate.
+  - **A known-answer test inside the real computation.** Stretch the atom by a thousandth, and each sum must change by an exactly known factor. Both do, to 2 parts in 10⁸. With zero coupling the new code returns run 6's stored numbers in all twelve digits.
+  - **The cross sum has no known answer.** Its support: four ways of computing it tend to one number, and the same code gives E_ii.
+  - **The extra pair confirms one term of the uncertainty.** The rule's values use a simple three-point difference. The extra pair measures its error: 0.000 001 1 (E_ii) and 0.000 000 8 (E_iii), as the rule allowed. With it E_ii would be 0.044 461 0. I did not move the values: the rule was fixed first.
+  - For the owner:
+    1. **E_iii.** Please decide who looks at it first (the blind checker R3c, the expert). POLICIES.md asks for private disclosure to the authors if such a thing is confirmed. This note and this run's transcript are already public. I pushed the comparison as for every other row, because this project shows all its work; say if such a case should be handled differently. I contacted nobody.
+    2. **The table prints the rule's word "disagree" with a new footer** that says how to read it. The footer changes no verdict. Say if the row should be shown another way until the checker has run.
+    3. **Not blind, and both outcomes were known beforehand.** The trial run had given 0.044 454 and −0.002 442 before I fixed the rule. The rule is the same for both parts.
+    4. **My uncertainty is generous: five times (E_ii) and eight times (E_iii) what the other terms give.** Most of it is one term I chose before I knew its size. I did not shrink it afterwards. Without it, u would be 0.000 005 (E_ii) and 0.000 001 (E_iii).
+    5. I added two tests after the comparison (both are item 2 of my checks). They change no number.
+    6. I changed one line of the rule before pushing it, after the trial run: a bound I had guessed a thousand times too tight.
+    7. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. R3 has cost $344 in seventeen logged runs; the cap for this workstream is $3,000. The logged spend of the whole project is $1,553. To stop R3, write so in the task entry or set it to `blocked`.
+    8. The π question of run 13 is unchanged. There are now two open questions about PYP16, for the same readers.
+    9. PYP16's two tables of operators have no target records.
+    10. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+    11. I added one sentence to the blind checker's task (R3c): check E_ii and E_iii too, and derive the sign of the two recoil terms yourself. It names no number of ours.
+  - My own mistakes:
+    1. One new test built its inputs with the wrong type and stopped. The code was not involved. Fixed before any commit.
+    2. One bound in a test, and the same bound in my first draft of the rule, was a guess a thousand times too tight. I measured the real size and changed both before the push.
+    3. One line of a table test forbade the letters "NOT" in a table that holds the word "NOTES". Fixed before the commit.
+    4. The generous term of item 4 above.
+    5. The rule uses the simple three-point difference where a better one was available on the smaller basis. Run 17 had the same weakness and I repeated it.
+    6. A late test called an older helper with a wrong argument and failed once. The code was not involved. Fixed before any commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 24g. E_i, the last and largest part. Beside it, a test with a known answer for the cross-sum code. ln k₀ when R3a's tables exist. E_iii waits for the blind checker and the expert.
+- Status: in progress

@@ -1846,3 +1846,173 @@ S = −5 E_D = **0.019 237 808 (u 1.26 × 10⁻⁶)**, from run 7's E_D = −0.0
 - Hellmann–Feynman at Ω_S = 12 with the five energies: −9.6 × 10⁻¹¹.
 - **It changes no value and no u.** The table's row is the rule's: E_iv = 0.018 480 338 (u 1.64 × 10⁻⁶).
 - Cost: exact matrices 512 and 538 s, points 266 and 235 s (two processes beside the fast tests).
+
+## 24. Run 18 (2026-12-16): E_ii and E_iii of the mα⁶ recoil row: the spin–orbit second-order sums when the nucleus moves. E_ii agrees; E_iii does not, and the whole gap is the sign of one term
+
+Preregistered work; all numbers are **estimates**. Not blind: PYP16's Table 3 (E_ii = 0.044 46, E_iii = 0.025 11), run 6's E_B and E_C, and one trial row were known before the rule was fixed (24c). The code and the rule were pushed (11e9b26, 13:59:14 UTC) before any production point was started (13:59:19); our numbers were pushed (f0b0c6a, 14:11:35) before `compare_w2.py` was run on them (14:11:54). The order of events is in 24f.
+
+**Read 24e before quoting anything from this section.** Our E_iii does not agree with the published one. That is an open question, not a claim of an error in the paper: nobody has checked our number, and the error may be ours.
+
+### 24a. Why this run, what the two parts are, and the method (`recoil_e6_ii_iii.py`)
+
+- **No commit of the owner** since run 17, and the tables of R3a do not exist. So item 1 of the plan of 23g: E_ii and E_iii.
+- **The two parts** (PYP16 = arXiv:1610.04060v1, `herecoil.tex`, eq. labels `Eii` and `Eiii`, lines 875 to 880; the e-print was downloaded again, SHA-256 88eda9fe…0965a9ba as before). For X = B and C, with G = (E − H)⁻¹: E = ⟨H_X G (P⃗²/2 − δ_M E) G H_X⟩ + 2⟨H_X G H_X G′ P⃗²/2⟩ + 2⟨H_X G δ_M H_X⟩. H_B and H_C are the spin–orbit parts of the Breit Hamiltonian (P06's Q_B·s and Q_C·(σ⃗₁ − σ⃗₂)/2; run 6). Their recoil terms (eq. labels `49`, `50`, lines 615 to 631): **δ_M H_B = (Z/2)(r⃗₁/r₁³ + r⃗₂/r₂³) × P⃗ · (σ⃗₁ + σ⃗₂)/2 and δ_M H_C = (Z/2)(r⃗₁/r₁³ − r⃗₂/r₂³) × P⃗ · (σ⃗₁ − σ⃗₂)/2**, with P⃗ = p⃗₁ + p⃗₂.
+- **Three pieces each: E = S + M + X.**
+  - The first two terms are the first-order change of run 6's second-order sum E_X = ⟨H_X G H_X⟩ under H + x P⃗²/2 with the operator H_X kept as it is. Split as in runs 15 and 17, P⃗²/2 = T + p⃗₁·p⃗₂:
+  - **Stretching part S = −5 E_X, exact.** H + tT is the same atom with every length multiplied by 1 + t, and H_X holds three inverse lengths, so E_X(t) = E_X (1 + t)⁻⁵. From run 6's stored E_B and E_C.
+  - **Mass-polarization part M = dE_X/dκ under H + κ p⃗₁·p⃗₂**, by differences at κ = ±1/100 (and ±2/100) in fixed bases: the state of the perturbed Hamiltonian in the fixed S basis (run 13's exact matrix), and run 6's transformed sum with that state, its energy and the perturbed resolvent on the Pᵉ basis (³Pᵉ for B, ¹Pᵉ for C).
+  - **Cross part X = 2w⟨Q_X^j G δQ_X^j⟩**, δQ_X = (Z/2)(r⃗₁/r₁³ ± r⃗₂/r₂³) × P⃗, with the spin weight w of E_X (2/3 for B, 1/3 for C: both operators carry the same spin factor). New in this run; it has no stretching rule and no known answer.
+- **What had to be built.**
+  1. **The exact matrix of p⃗₁·p⃗₂ on the Pᵉ basis** (`mixed_kernel`, `build_components_pe_mp`): Σ_j ∫∇₁(n^j φ_f)·∇₂(n^j φ_g) with n⃗ = r⃗₁ × r⃗₂, reduced to the exact rational integrals of `pe_states`. The mean of the two gradient forms is used.
+  2. **The kinetic energy and p⃗₁·p⃗₂ acting on a function n⃗ s(r₁, r₂, r₁₂)** (`generic_reduced`): Cartesian second derivatives with the chain rule, for an unspecified s, once; then every term is a derivative in r₁, r₂, r₁₂ (all terms in 4 s, where run 6's direct route took a minute per operator).
+  3. **The transformed sum for H(t, κ) = H + tT + κ p⃗₁·p⃗₂.** Run 6's U has two parts, and they need different factors: the part that cancels the 1/r₁² term at a nucleus sees the kinetic operator −(1 + t)∇₁²/2 there and is **divided by 1 + t**; the part that cancels the term where the electrons meet (E_B only) sees −(1 + t − κ)∇_r² and is **divided by 1 + t − κ**. Then g = Σ_parts c_part [(K + V)u + t K u + κ (p⃗₁·p⃗₂)u] − E U. A test decides the two factors (24b).
+  4. **The cross sum.** On an S function P⃗ψ = −i(ψ₁ r̂₁ + ψ₂ r̂₂) (the derivatives in r₁₂ cancel), so δQ_X ψ = i n⃗ F_δ with **F_δ = −(Z/2)[ψ₂/(r₁³r₂) ∓ ψ₁/(r₁r₂³)]** (upper sign B; derived by SymPy). n⃗ F_δ is as singular at a nucleus as n⃗ F (1/r₁² times a function of the direction) and regular where the electrons meet. Its regularizing function is **u_δ = −(Z/2)[ψ₂ r₂/(r₁(r₁² + r₂²)) ∓ ψ₁ r₁/(r₂(r₁² + r₂²))]**: it tends to (coefficient of 1/r₁³)/r₁ at nucleus 1 and leaves n⃗ u_δ regular at nucleus 2. With g_δ = (H − E)(n⃗ u_δ): ⟨f|G|f_δ⟩ = ⟨f − g|G|f_δ − g_δ⟩ − ⟨U|f_δ⟩ − ⟨f|U_δ⟩ + ⟨g|U_δ⟩ (the transformed form). Stored beside it: the plain sum, and the two half-transformed forms ⟨f − g|G|f_δ⟩ − ⟨U|f_δ⟩ and ⟨f|G|f_δ − g_δ⟩ − ⟨f|U_δ⟩. All four are one number in a complete basis.
+  5. Nested Pᵉ bases share one quadrature, as the Dᵉ bases of run 17.
+- **Why the Pᵉ bases stop at Ω_P = 8.** Run 6's noise diagnostic: at Ω_P = 10 the sum amplifies noise of its right-hand side about two thousand times more than at Ω_P = 8 (3 × 10⁻⁷ against 1.4 × 10⁻¹⁰ for noise of 10⁻¹²). A derivative by differences divides that by h = 1/100.
+
+### 24b. Checks with a known answer or by an independent route (`tests/test_w2_recoil_e6_ii_iii_slow.py`, fifteen, slow)
+
+Thirteen tests passed before the rule was pushed (13:59:05). Two more, both SymPy and both about the sign of the recoil terms, were added after the comparison: the fourteenth at 14:15 (the recoil terms from the paper's general Hamiltonian) and the fifteenth at 14:31 (that Hamiltonian against itself: one two-body law gives its nuclear, its electron–electron and its recoil terms). Both pass.
+
+- **The operators against their printed formulas, sign included, without SymPy.** Q_X ψ and δQ_X ψ of the 2³S function itself, from the formulas as printed, with Cartesian gradients by central differences at six random points: equal to i n⃗ F ψ and i n⃗ F_δ ψ of the code to 10⁻⁶ (the bound of the test), for B and for C. **This fixes the sign of both functions that enter the cross sum.** A second test does the same for F_δ with SymPy's Cartesian chain rule on an explicit function.
+- **Exact zeros.** A function n⃗ f(r₁)g(r₂) is a p·p product and a momentum connects l to l ± 1, so p⃗₁·p⃗₂ has no element between two Pᵉ functions without r₁₂. The exact kernel gives zero for all 126 pairs tried, and not zero with one power of r₁₂.
+- **The two gradient forms give the same matrix exactly**, for both symmetries; the four other matrices equal those of `pe_states`.
+- **The exact matrices of p⃗₁·p⃗₂ and of T against a quadrature of Φ_m·(operator Φ_n)** with the operator of item 2: equal inside 2 × 10⁻⁷ of the largest element (the bound of the test). The two derivations share only the vector n⃗.
+- **(operator)(n⃗ s) is parallel to n⃗** for an unspecified s, for both operators. **The split terms add up to run 6's stored F, u and g₀**; the stored terms equal a fresh derivation.
+- **⟨Φ_n|g⟩ = ⟨(H(t, κ) − E)Φ_n|U⟩** at t = 0.03, κ = 0.05 for five basis functions and both operators (inside 5 × 10⁻⁶, quadrature): the operators act on the singular U on one side and on the regular basis function on the other. The same for g_δ and U_δ.
+- **The cancellation decides the two factors.** With U_nuc/(1 + t), |F − g|/|F| falls by ten when r₁ falls by ten at a nucleus; with 1/(1 + t − κ) it stays at |1 − (1 + t)/(1 + t − κ)|. With U_ee/(1 + t − κ) the same holds where the electrons meet (E_B); with 1/(1 + t) it fails by |κ|/(1 + t). So the plan of 23g was right. The cross function passes the same test at both nuclei.
+- **One tiny row from start to end** (Ω_S = 4, Ω_P = 2, order 6): at κ = 0 the production code returns `spin_second_order.second_order` for the same state and bases to 2 × 10⁻¹¹.
+- **In the production points:** at κ = 0 the eight rows that run 6 stored (Ω_P = 6 and 8, both S bases, both operators) are returned to 4.6 × 10⁻¹³ or better; the stretched states follow E_X (1 + t)⁻⁵ to 2 × 10⁻⁸ at Ω_P = 8; ⟨g|U_δ⟩ equals ⟨U|g_δ⟩ to 3 × 10⁻⁹ (B) and 4 × 10⁻¹¹ (C).
+- **Not checked by a known answer: the cross sum itself.** Its support is the four forms (24d), the tests of F_δ, and the fact that the same code, with the other value of one sign, gives the published E_ii.
+
+### 24c. The rule (docstring of `recoil_e6_ii_iii.py`), fixed in 11e9b26 before any production point
+
+- Quadrature: `ea_prime.log_rule`, order 8, as run 6's rows. h = 1/100; t = 1/1000.
+- **Points:** Ω_S = 12 (658 functions) with Ω_P = 4, 6, 8 (57, 134, 260 functions for B; 48, 118, 235 for C) at κ = 0, ±h; Ω_S = 10 (411 functions) with the same Pᵉ bases at κ = 0, ±h, ±2h and t = ±1/1000. The cross sums at κ = 0.
+- **S = −5 E_X**, u(S) = 5 u(E_X), from `spin_second_order_23S.json` (run 6's rule).
+- **M:** the three-point derivative at (12, 8). u(M) = twice the step from Ω_P = 6, plus twice the step from Ω_S = 10, plus |five-point − three-point| at (10, 8), plus (the scaling check's relative error at (10, 8)) × |M|, plus a noise term: the largest change, in three draws, of the second-order part at κ = 0 under relative noise 10⁻¹² of its right-hand side, divided by h.
+- **X:** the transformed cross sum at (12, 8). u(X) = twice the step from Ω_P = 6, plus twice the step from Ω_S = 10, plus |transformed − the mean of the two half-transformed forms|, plus |⟨g|U_δ⟩ − ⟨U|g_δ⟩| (a quadrature error), plus a noise term.
+- **E = S + M + X; u = u(S) + u(M) + u(X).** The same rule for both parts.
+- **No value if** a point is missing; or the sum at κ = 0 differs from run 6's stored row by more than 2 × 10⁻¹¹; or |Hellmann–Feynman| > 10⁻⁹; or the plain sum does not lie above the transformed one; or ⟨g|U_δ⟩ and ⟨U|g_δ⟩ differ by more than 10⁻⁶ (relative).
+- Compared, after our numbers are pushed: E_ii and E_iii against PYP16 Table 3 (target records).
+- **Seen by the agent before the rule was pushed:** the two printed values; S_B = +0.093 610 4 and S_C = +0.005 538 8, so what M + X must be for agreement (−0.049 15 and +0.019 57); run 6's noise diagnostic; and **one trial row, stored nowhere** (Ω_S = 6, 118 functions; Ω_P = 2 and 4; order 6; κ = 0, ±h; t = ±1/1000; started 13:47:22). At Ω_P = 4 it gave, for B, M = −0.002 852 36 and X = −0.046 304 06, so S + M + X = 0.044 454 0 against the printed 0.044 46; for C, M = +0.005 795 79 and X = −0.013 776 74, so **S + M + X = −0.002 442 2 against the printed +0.025 11, and S + M − X = 0.025 111 3**. Scaling errors 9.9 × 10⁻⁴ (B) and 7.5 × 10⁻³ (C). **So I knew, before fixing the rule, that E_ii would land on the printed value and that E_iii would not, and that the gap is the sign of X_C.**
+- **What I did between seeing that and pushing the rule** (13:51 to 13:59), none of which changed a formula of the code: (1) read the paper's general Hamiltonian (eq. label `07`, line 168) for the sign of the recoil term; (2) wrote the finite-difference test of the operators' signs (24b, first item), which passed for both; (3) changed one line of the rule: the difference of ⟨g|U_δ⟩ and ⟨U|g_δ⟩ had a guard of 10⁻⁹ and no term in u in my first draft; the trial row showed it to be 10⁻⁶ at order 6, a run at order 8 on a tiny basis (Ω_S = 4, Ω_P = 2) showed 3 × 10⁻⁹, and the rule now has a guard at 10⁻⁶ and a term in u.
+- **How the points were chosen:** by what fits one run, and by the noise argument of 24a.
+
+### 24d. The points, and the values by the rule (`recoil_e6_ii_iii_rows/s*_*.json`, `e6_recoil_ii_iii_23S.json`, `.txt`)
+
+**B (E_ii).** S = −5 E_B = **0.093 610 381 (u 2.26 × 10⁻⁶)**.
+
+| Ω_S | Ω_P | E_B at κ = 0 | M, three-point | M, five-point | scaling error | X transformed | X half (left) | X half (right) | X plain |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 | 4 | −0.018 717 971 469 | −0.002 850 895 1 | −0.002 851 972 4 | 5.3 × 10⁻⁴ | −0.046 296 651 5 | −0.046 257 38 | −0.046 285 73 | −0.043 432 |
+| 10 | 6 | −0.018 721 588 017 | −0.002 852 374 2 | −0.002 853 451 1 | 7.0 × 10⁻⁵ | −0.046 295 354 5 | −0.046 232 81 | −0.046 287 57 | −0.044 033 |
+| 10 | 8 | −0.018 722 005 138 | −0.002 853 019 0 | −0.002 854 095 7 | 1.9 × 10⁻⁵ | −0.046 295 312 0 | −0.046 261 75 | −0.046 291 27 | −0.044 525 |
+| 12 | 4 | −0.018 717 970 624 | −0.002 850 902 4 | | | −0.046 296 639 8 | −0.046 257 36 | −0.046 285 72 | −0.043 432 |
+| 12 | 6 | −0.018 721 587 190 | −0.002 852 381 6 | | | −0.046 295 342 7 | −0.046 232 80 | −0.046 287 55 | −0.044 033 |
+| 12 | 8 | −0.018 722 004 300 | **−0.002 853 026 3** | | | **−0.046 295 300 2** | −0.046 261 74 | −0.046 291 26 | −0.044 525 |
+
+- **M_B = −0.002 853 026 (u 2.44 × 10⁻⁶):** P basis 1.29 × 10⁻⁶, S basis 1.5 × 10⁻⁸, difference formula 1.08 × 10⁻⁶, scaling 5.3 × 10⁻⁸, noise 3.9 × 10⁻⁹.
+- **X_B = −0.046 295 300 (u 1.89 × 10⁻⁵):** P basis 8.5 × 10⁻⁸, S basis 2.4 × 10⁻⁸, half forms 1.88 × 10⁻⁵, quadrature 3.6 × 10⁻¹⁰, noise 2.7 × 10⁻¹¹.
+- **E_ii = S + M + X = 0.044 462 054 with u = 2.36 × 10⁻⁵** (α⁶m²/M; 0.114 kHz).
+
+**C (E_iii).** S = −5 E_C = **0.005 538 775 (u 1.74 × 10⁻⁷)**.
+
+| Ω_S | Ω_P | E_C at κ = 0 | M, three-point | M, five-point | scaling error | X transformed | X half (left) | X half (right) | X plain |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 | 4 | −0.001 107 502 384 | 0.005 795 657 9 | 0.005 794 882 5 | 1.3 × 10⁻⁴ | −0.013 774 604 6 | −0.013 727 69 | −0.013 768 15 | −0.012 443 |
+| 10 | 6 | −0.001 107 700 832 | 0.005 795 421 3 | 0.005 794 646 0 | 3.8 × 10⁻⁵ | −0.013 774 969 4 | −0.013 749 44 | −0.013 771 31 | −0.012 712 |
+| 10 | 8 | −0.001 107 742 647 | 0.005 795 385 9 | 0.005 794 610 6 | 2.0 × 10⁻⁵ | −0.013 774 979 2 | −0.013 759 46 | −0.013 773 06 | −0.012 926 |
+| 12 | 4 | −0.001 107 502 154 | 0.005 795 653 2 | | | −0.013 774 598 5 | −0.013 727 69 | −0.013 768 14 | −0.012 443 |
+| 12 | 6 | −0.001 107 700 600 | 0.005 795 416 7 | | | −0.013 774 963 2 | −0.013 749 43 | −0.013 771 30 | −0.012 712 |
+| 12 | 8 | −0.001 107 742 415 | **0.005 795 381 3** | | | **−0.013 774 973 0** | −0.013 759 45 | −0.013 773 06 | −0.012 926 |
+
+- **M_C = +0.005 795 381 (u 9.7 × 10⁻⁷):** P basis 7.1 × 10⁻⁸, S basis 9.3 × 10⁻⁹, difference formula 7.8 × 10⁻⁷, scaling 1.1 × 10⁻⁷, noise 9.4 × 10⁻¹¹.
+- **X_C = −0.013 774 973 (u 8.75 × 10⁻⁶):** P basis 2.0 × 10⁻⁸, S basis 1.2 × 10⁻⁸, half forms 8.72 × 10⁻⁶, quadrature 4 × 10⁻¹³, noise 6.4 × 10⁻¹².
+- **E_iii = S + M + X = −0.002 440 817 with u = 9.9 × 10⁻⁶** (α⁶m²/M; −0.006 kHz).
+
+Remarks on both:
+
+- **Every guard holds.** At κ = 0 the rows equal run 6's stored ones (largest difference 4.6 × 10⁻¹³; run 6 stored twelve decimals). Hellmann–Feynman at Ω_S = 10: −9.6 × 10⁻¹¹. The plain sum lies above the transformed one at every point. ⟨g|U_δ⟩ against ⟨U|g_δ⟩: −2.8 × 10⁻⁹ (B), −4 × 10⁻¹¹ (C), relative.
+- **The transformed cross sum has all but stopped moving:** steps in Ω_P of +1.3 × 10⁻⁶ and +4.3 × 10⁻⁸ (B), −3.6 × 10⁻⁷ and −9.8 × 10⁻⁹ (C). The plain sum is still 4 % (B) and 6 % (C) away and creeping towards it. The half-transformed forms lie between 2 × 10⁻⁶ and 3.4 × 10⁻⁵ from it and converge slowly.
+- **My rule's u is dominated by a poor yardstick.** 80 % of u(E_ii) and 88 % of u(E_iii) is the distance of the half-transformed forms from the transformed one. Those forms converge like the geometric mean of the plain and the transformed sum, so they measure their own error, not the transformed sum's. I fixed the term before I knew its size and have not shrunk it. Without it u(E_ii) would be 4.8 × 10⁻⁶ and u(E_iii) 1.2 × 10⁻⁶.
+- **The three-point formula's error is known and not corrected** (as in run 17): the five-point M lies 1.08 × 10⁻⁶ (B) and 7.8 × 10⁻⁷ (C) below the three-point one at every row of Ω_S = 10. The rule holds that in u. With the five-point M of (10, 8), E_ii would be 0.044 460 98 and E_iii −0.002 441 59.
+- **The check with a known answer.** At (10, 8) the stretched states give E_X(t)(1 + t)⁵/E_X(0) − 1 = ±1.9 × 10⁻⁸ (B) and ±2.0 × 10⁻⁸ (C) at t = ±1/1000: a derivative by differences in these bases is wrong by 2 × 10⁻⁵ of E_X. In full (applied to S) that would be 1.8 × 10⁻⁶ and 1.1 × 10⁻⁷.
+- **The plain sum's derivative** (reported only): −0.003 84, −0.003 75, −0.003 59 (B) and +0.005 12, +0.005 26, +0.005 37 (C) at Ω_P = 4, 6, 8, moving towards the transformed values.
+- **Sizes.** For B the cross part is sixteen times the mass-polarization part and half the stretching part, with the other sign. For C the cross part is twelve times E_C itself: the recoil term of H_C needs no correlation between the electrons, while H_C acting on the S state does.
+
+### 24e. The comparison (`compare_w2_output.txt`; run after f0b0c6a was pushed), and the open question about E_iii
+
+- **Row "E_ii of E^(6,1)":** ours 0.044 462 054 (u 2.4 × 10⁻⁵) against PYP16 Table 3's 0.044 46. The difference is +2.05 × 10⁻⁶ with U = 2.9 × 10⁻⁵: **agree**. U is six times the reference's half last digit, because of the yardstick of 24d; the difference itself is inside the printed rounding.
+- **Row "E_iii of E^(6,1)":** ours −0.002 440 817 (u 9.9 × 10⁻⁶) against the printed +0.025 11. The difference is −0.027 551 with U = 1.5 × 10⁻⁵. **The rule's word is "disagree".**
+- **That word is arithmetic, not a finding.** PREREGISTRATION.md section 2 calls a term "disagree" only when the independent checker and the expert reviewer have confirmed it. Neither has looked. The table now prints a footer saying so; the footer changes no verdict.
+- **The whole gap is one sign.** With the sign of the cross part reversed, the same three numbers give **S + M − X = 0.025 109 1**, which is the printed 0.025 11 within its rounding (0.025 108 4 with the five-point M). So our S and M and the size of our X are what the paper's number holds; only the sign of X_C differs. For E_ii the printed sign gives the printed value, and the reversed sign would give 0.137.
+- **What I checked on our side, and what each check can and cannot show.**
+  1. *The code holds the operators as printed, sign included* (the finite-difference test of 24b). It cannot show that the printed formula is what the authors computed.
+  2. *The printed signs follow from the paper's own general Hamiltonian.* Its eq. label `07` (line 168) holds −(Zα/(2mM)) Σ_a (r⃗_a/r_a³ × P⃗_I)·σ⃗_a with the momentum P⃗_I of the nucleus, and in the centre-of-mass frame P⃗_I = −P⃗. Split by σ⃗_a = (σ⃗₁ + σ⃗₂)/2 ± (σ⃗₁ − σ⃗₂)/2 this is exactly the recoil term of eqs. `49` and `50`, with the same sign for both (a SymPy test, added after the comparison). The same test shows what the sign means: with the printed signs the spin of electron 2 couples at r⃗₂; with the other sign in H_C alone it would couple at r⃗₁. *And eq. `07` agrees with itself* (a second SymPy test, added at 14:31): all its spin–orbit terms have one form, q[−(1/4)σ⃗·(r⃗ × p⃗_own) + (1/2)σ⃗·(r⃗ × p⃗_partner)]/r³ for a spin at the vector r⃗ from a partner with charge product q. With the other electron as partner (q = 1) and the nucleus at rest (q = −Z) this is the whole of run 6's H_B and H_C, whose sums E_B and E_C agree with the published ones and depend on those relative signs. With the moving nucleus as partner (p⃗_partner = P⃗_I = −P⃗) the same law gives the recoil terms exactly as the code holds them, and it fails when the recoil term of H_C is reversed. It shows that the paper's recoil term has the sign of its own other terms; it does not derive the Breit interaction.
+  3. *The same code gives E_ii.* The cross sums of B and C run through the same functions; they differ in one sign (`sign2`) and in the electron–electron part of U. An error in the machinery of the cross sum would have to spare B.
+  4. *The sign of X_C is not a property of the transformation.* The plain sum, which uses no U at all, is −0.012 9 and moving towards −0.013 8.
+  5. *A rough argument for a negative X_C* (reasoning, not code): where one electron is far out, Q_C and δQ_C both hold a term r⃗₂/r₂³ × p⃗₁ with the same sign (−1/4 from the electron–electron term, −Z/2 from the recoil term), so the two functions point the same way and a negative resolvent gives a negative sum.
+- **What I could not check.** (a) What the authors' program did. (b) The 2³P column (1.197 09 for E_iii), which we do not compute. (c) The Breit–Pauli recoil term itself: I took the paper's eq. `07` as given. For one electron it gives the factor 1 + 2m/M on the spin–orbit term, which is the hydrogen result as I remember it; I did not look up a source in this run. The second SymPy test of item 2 shows only that eq. `07` treats the nucleus as it treats the other electron. (d) Our own number: no second code path exists. E_iii has 1P^e intermediate states and E_ii 3P^e ones, so "the same code gives E_ii" is strong but not complete.
+- **Two readings, and I cannot choose between them.** (A) We are wrong: something in my reading of eq. `50`, or in how the cross term enters `Eiii`, differs from what the authors mean, in a way that none of the checks above can see. (B) The printed E_iii of 2³S holds the cross term 2⟨H_C G δ_M H_C⟩ with the opposite sign to eq. `50`. The overall sign of H_C does not matter for E_C itself, so a sign convention that is harmless there would show up exactly here.
+- **How much it is.** 0.027 55 α⁶m²/M is 0.070 kHz. If reading (B) held, PYP16's sum would go from −11.691 45 to −11.719 00 and its δ_M E⁽⁶⁾ from −29.91 to −29.98 kHz; the mα⁶ recoil row of PYP21 Table 6 (−0.030 MHz) would keep its printed digits. **The helium anomaly is 477 kHz, seven thousand times larger. This question has no bearing on it.**
+- **What would decide it:** the blind checker's own derivation of the sign and its own number (R3c; one sentence added to its "Do", which names no number of ours); the expert; the authors. If it is confirmed, POLICIES.md asks for private disclosure to the authors before publication. **This note is in a public repository, and so is this run's transcript. I contacted nobody.**
+- **Where the table stands. Twenty-seven rows have a value: twenty-five agree, one (the oldest E′_A cross-check) is in between, and one (E_iii) carries the word "disagree", unconfirmed. One row, the mα⁶ recoil row, has no value:** six of its seven parts have one; E_i (published 1.190 05) is not computed. This is not a gate decision.
+- **The six parts computed so far** add to −12.909 028 (ours); the six printed values add to −12.881 47. The difference, −0.027 56, is that of E_iii. Not a row of the table.
+
+### 24f. Order of events (UTC)
+
+1. 13:38 to 13:45: journal, task entry, section 23, the codes of runs 6 and 17. No owner commit since run 17; no tables of R3a. 13:39: PYP16 downloaded again (same SHA-256).
+2. 13:45 to 13:47: `recoil_e6_ii_iii.py`; 13:46:48: the terms derived and stored (4 s).
+3. **13:47:22: the trial row started** (24c). 13:48:20: I read its κ points; by 13:51 its stretched states, and I had worked out S + M + X for both parts and S + M − X for C.
+4. 13:48:31: the first run of the tests stopped at a wrong line of a test (24g, mistake 1). 13:51 to 13:55: the paper's eq. `07` read; the finite-difference test written. 13:55:23: twelve tests passed, one failed on a bound I had guessed (24g, mistake 2). 13:57:25: the asymmetry at order 8 measured on a tiny basis; the rule's line changed.
+5. 13:59:05: thirteen tests passed. **13:59:14: 11e9b26 pushed, the code and the rule. 13:59:19: five production processes started.**
+6. 14:02 to 14:11: the ten points stored. I read points as they came (14:07 and 14:11), before the rule was applied.
+7. **14:11:17: the rule applied. 14:11:35: f0b0c6a pushed, our numbers. 14:11:54: `compare_w2.py`.** Its table is in fc1b1c8 (14:12:25), with the footer and the two table tests.
+8. 14:13:14: one diagnostic pair outside the rule started (24h), and the fast tests.
+9. 14:14 to the end: the test of the stored points, the two SymPy tests of the sign (14:15 and 14:31), these notes, the task entry, the claims and the journal.
+
+### 24g. Items for the owner, my own mistakes, and the plan for the next run (replaces the plan of 23g)
+
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **E_iii.** Read 24e. Please decide who looks at it first (the blind checker R3c, the expert), and how POLICIES.md's disclosure steps apply to a note that is already public. I have written it as a question and contacted nobody.
+  2. **The word "disagree" and the footer.** The script prints the rule's word. I added a footer to the table that says how to read it. If you would rather have the row shown another way until the checker has run, say so.
+  3. **The rule was written knowing how both comparisons would come out** (24c). For E_ii it could hardly fail after the trial row; for E_iii it could hardly pass. What the production adds is the size of u and the convergence of each piece.
+  4. **My u is generous: five times (E_ii) and eight times (E_iii) what the other terms give** (24d), from one term of the cross sums that I chose before I knew its size.
+  5. **I added two tests after the comparison** (the sign from eq. `07`, and eq. `07` against itself). They test the paper's formulas against each other and change nothing in the code or the numbers.
+  6. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. Six of its seven parts have a value. R3 has cost $344 in seventeen logged runs; W2's cap is $3,000; the whole project stands at $1,553 logged. To stop, say so in the task entry or set R3 to `blocked`.
+  7. **The factor π of 19f** is unchanged: it still needs an independent reading. With E_iii there are now two open questions about PYP16, both for the same readers.
+  8. **Target records.** PYP16's two operator tables have none.
+  9. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+- **My own mistakes in this run:**
+  1. One new test built basis functions with exponents as strings where the code needs exact rationals. The test stopped; the code was not involved. Fixed before any commit.
+  2. One new test, and the first draft of the rule, held a bound of 10⁻⁸ and 10⁻⁹ on a difference that is a quadrature error of 10⁻⁶ at order 6 and 3 × 10⁻⁹ at order 8. I measured it and changed both before the push (24c).
+  3. One line of a table test asserted that the letters "NOT" do not occur in the table, which holds the word "NOTES". Fixed before the commit.
+  4. The half-forms term of u(X) (24d): chosen blind; with it u is five times (E_ii) and eight times (E_iii) what the other terms give.
+  5. The rule takes the three-point derivative for M where a five-point one exists at the smaller S basis; its known error (10⁻⁶) is in u and not corrected. Run 17 had the same weakness and I repeated it.
+  6. The second SymPy test of the sign called a helper of run 6 with a wrong argument (the electron–electron coefficient 1 in place of the operator's own) and failed on its first run. The code was not involved. Fixed before any commit.
+- **Plan for the next run.**
+  1. **E_i** (eq. label `Ei`), the last and largest part (published 1.190 05): H_R (eq. label `61`), whose terms have different numbers of inverse lengths, so the stretching part is a sum over terms and not one factor; δ_M H_R (eq. label `62`); and the reduced resolvent, because the intermediate states have the symmetry of the state itself. It builds on the E′_A code of runs 5 to 11.
+  2. **A known answer for the cross sum,** before or beside E_i: choose a regular function W = n⃗ w, form (H − E)W with `apply_reduced`, and require ⟨f|G|(H − E)W⟩ = −⟨f|W⟩ from the cross-sum code. It tests the machinery of 24a item 4 with an exact answer. It cannot test the sign of δ_M H_C; only an independent derivation can.
+  3. **ln k₀** by its rule (docstring of `bethe_family_spark.py`) when the tables of R3a exist; push the value, then compare.
+  4. Optional: E_D at Ω_D = 10 (item 4 of 13f), which sharpens E_D and E_iv.
+  5. Costs to plan with (five processes on four logical cores): exact matrices 170 s (Ω_S = 10) and 210 s (Ω_S = 12) with Ω_P ≤ 8; a point 90 to 200 s and 280 to 310 s.
+
+### 24h. One diagnostic pair outside the rule: κ = ±2h at Ω_S = 12 (`recoil_e6_ii_iii_rows/diagnostic_s12_k2.json`, `diagnostic_s12_k-2.json`)
+
+- **Why.** The rule's value is a three-point derivative, and its allowance for that formula's error comes from Ω_S = 10. Two cores were free after the comparison.
+- Started at 14:13:14, after the comparison (14:11:54). Stored at 14:18 under names the rule does not read. No rule reads it; one test does.
+- **With the pair the five-point derivative exists at the value's bases:**
+
+| Ω_P (Ω_S = 12) | 4 | 6 | 8 |
+|---|---|---|---|
+| M_B, three-point (the rule's) | −0.002 850 902 4 | −0.002 852 381 6 | −0.002 853 026 3 |
+| M_B, five-point | −0.002 851 979 7 | −0.002 853 458 5 | −0.002 854 103 0 |
+| five-point − three-point | −1.077 × 10⁻⁶ | −1.077 × 10⁻⁶ | −1.077 × 10⁻⁶ |
+| M_C, three-point (the rule's) | 0.005 795 653 2 | 0.005 795 416 7 | 0.005 795 381 3 |
+| M_C, five-point | 0.005 794 877 8 | 0.005 794 641 3 | 0.005 794 605 9 |
+| five-point − three-point | −7.75 × 10⁻⁷ | −7.75 × 10⁻⁷ | −7.75 × 10⁻⁷ |
+
+- **Reading.** The three-point formula's error at (12, 8) is 1.0768 × 10⁻⁶ (B) and 7.7535 × 10⁻⁷ (C); the rule's terms, taken from (10, 8), are the same to four digits. So that term of u was the right size, and it is a known shift, not a scatter. With the five-point M: **E_ii would be 0.044 460 977**, which is 9.8 × 10⁻⁷ above the printed 0.044 46; **E_iii would be −0.002 441 592**; and S + M − X for C would be 0.025 108 354, which is 1.6 × 10⁻⁶ below the printed 0.025 11.
+- Hellmann–Feynman at Ω_S = 12 with the five energies: −9.6 × 10⁻¹¹. The fourth differences of E_X(κ) are smooth (−2.0 × 10⁻⁸ for B, −1.0 × 10⁻⁸ for C): no sign of noise in the points.
+- It changes no value and no u.
