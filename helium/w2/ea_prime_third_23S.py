@@ -71,6 +71,45 @@ hold"). From this commit a value and its u are stored only if every check holds 
 otherwise the table gives the arithmetic "for information" and says which check fails, no value is
 stored, and e6_total_23S.py and compare_w2.py do not see one. This is the stricter reading; it was
 made knowing the rows and the published value, so it is for the owner to judge (NOTES.md 15c, 15e).
+
+Rule of run 10 for a new row (written on 2026-12-16 at about 05:10 UTC and pushed BEFORE any row of
+Omega = 14 was started; nothing above is changed). What the agent had seen by then: all of run 9 (the
+rows of Omega = 6, 10, 12, the arithmetic "for information" -17.1898149 with 2.7e-6, the fixed-state
+test of NOTES.md 15g: at the state of Omega = 12 the second-order part falls by 7.0e-8 from the basis of
+Omega = 10 to that of 12) and the published value; of Omega = 14 only the time its state takes to
+solve and the size of its basis. The owner had not answered the question of NOTES.md 15d (may run 9's
+rows be read under an amended check?). So, as run 9's plan says (NOTES.md 15f), they are NOT: as long as
+the largest Omega in the store is below 14, everything above stands as it is and gives no value. For a
+value whose own row is new (largest Omega >= 14):
+  - production jobs, fixed in advance: the row of Omega = 14 at order 10 (long double, log_rule, chunks
+    of 250 points), in eight blocks of points (`--part K 8 --save`, then `--from-parts`; four chains of
+    two jobs, one chain per core, so that no job comes near the sandbox's 30-minute guide); the rounding
+    test at Omega = 14 (`ea_prime_noise.py --summation 14 CHUNK longdouble third`, chunks of 250 and
+    150, order 6); and `ea_prime_third_fixed_state.py` on the stored blocks of that row with
+    OMEGA_SMALL = 12. Nothing else enters the rule. (As time allows, and as a diagnostic only, as in
+    run 9: the expectation values alone at Omega = 14 and order 12.)
+  - value, u and guard: unchanged. The value is the row of Omega = 14 at order 10; u is twice its step
+    from the row of Omega = 12 at order 10 (run 9's), plus twice the quadrature step (by the wording
+    above, that of Omega = 6 between orders 10 and 12, the only Omega with both: -5.34e-7, run 9's),
+    plus the rounding term of Omega = 14; no value if that term is missing or above 1e-6.
+  - checks that must hold: the four above that are not Hylleraas' principle, for the rows used. And
+    in place of "the second-order part falls as Omega grows, among the rows", the same principle where
+    it is a theorem (docstring of ea_prime_third_fixed_state.py): for ONE state, that of the value's
+    Omega, the second-order part in the basis of the next smaller Omega (a subset; <psi|chi> = 0
+    imposed) lies above the one in the full basis (`large_minus_small` < 0), and the constrained code
+    returns the row's own second-order part in the full basis (to 1e-13). Between rows the state
+    changes too, so the steps of the second-order part from row to row are reported and are no
+    longer a condition (NOTES.md 15d, 15g). In exact arithmetic the new check cannot fail; it tests
+    the code and the rounding of the solves. What it does not test is whether the basis step is
+    small: that is u's first term.
+  - if the row, its rounding test or its fixed-state test is not finished by 06:10 UTC of this run,
+    the rule gives no value in this run (the code needs all three); what is finished is stored and
+    the missing jobs are the first of the next run, under this same text.
+  - the project's E'_A row: the criterion above, unchanged (this value if and only if the rule gives
+    one and its u is smaller than the u of both older values).
+The amended check was designed in run 9 after its rows had been read, and this text was written
+knowing those rows and the published value: the value's own row is new, but its u uses run 9's rows of
+Omega = 12 and 6. Whether a value so obtained counts is for the owner to judge.
 """
 
 import argparse
@@ -87,6 +126,8 @@ LABEL = ("helium 2^3S: E'_A = <H'_A G' H'_A>, transformed sum with three terms t
          "by ea_prime.py --third with its omega and quadrature_n)")
 GUARD = Decimal("1e-6")
 OTHER_VALUES = ("ea_prime_ee_23S.json", "ea_prime_23S.json")
+FIXED_STATE = HERE / "ea_prime_third_fixed_state.json"
+FIXED_STATE_FROM = 14        # run 10: a value whose row has Omega >= 14 is judged by the check at a fixed state
 
 
 def load():
@@ -108,6 +149,22 @@ def add(paths):
 def rounding_term(omega):
     """|change| of the second-order part between two summation orders at this Omega, or None."""
     return one.rounding_term(omega, "longdouble_third")
+
+
+def fixed_state_check(row, omega_small):
+    """Run 10's check (module docstring): (holds, large_minus_small) from the stored fixed-state test of
+    this row's state in the basis of `omega_small`; (False, None) if that test is not stored. It holds
+    if the second-order part of the one state is lower in the full basis than in the sub-basis, and the
+    constrained code returned this row's own second-order part in the full basis."""
+    tests = json.loads(FIXED_STATE.read_text())["rows"] if FIXED_STATE.exists() else []
+    hits = [t for t in tests if (t["omega_state"], t["omega_small"], t["quadrature_n"])
+            == (row["omega"], omega_small, row["quadrature_n"])]
+    if not hits:
+        return False, None
+    t = hits[0]
+    same = abs(Decimal(t["second_order_large_basis"]) - Decimal(row["smooth_second_order"])) < Decimal("1e-13")
+    return (t["large_minus_small"] < 0 and abs(t["check_against_second_order_energy"]) < 1e-13 and same,
+            t["large_minus_small"])
 
 
 def apply_rule(data):
@@ -140,10 +197,16 @@ def apply_rule(data):
               "psi_g3": all(abs(r["checks_third"]["psi_g3"]) < 1e-6 for r in used),
               "U3_mean": all(abs(r["checks_third"]["U3_mean_minus_virial"]) < 1e-7 for r in used),
               "second_order_falls": all(a > b for a, b in zip(second, second[1:]))}
+    fixed = None
+    if top >= FIXED_STATE_FROM:
+        # run 10: the row-to-row check is replaced by the check at a fixed state (module docstring)
+        del checks["second_order_falls"]
+        checks["second_order_falls_at_fixed_state"], fixed = fixed_state_check(rows[(top, n_top)], prev)
     u = 2 * abs(step_basis) + 2 * abs(step_quad) + rounding
     return val[(top, n_top)], u, {"omega": top, "n": n_top, "omega_prev": prev, "step_basis": step_basis,
                                   "omega_quadrature": o_q, "orders": (n_lo, n_hi), "step_quadrature": step_quad,
-                                  "rounding": rounding, "checks": checks}
+                                  "rounding": rounding, "checks": checks, "fixed_state_step": fixed,
+                                  "second_order_steps": [b - a for a, b in zip(second, second[1:])]}
 
 
 def valid_value(data):
@@ -198,6 +261,11 @@ def table(data):
                   f"(order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}; "
                   f"rounding term (two summation orders at Omega = {p['omega']}): {p['rounding']:.1e}",
                   "  checks: " + ", ".join(f"{k} {'holds' if v else 'FAILS'}" for k, v in p["checks"].items()),
+                  "  steps of the second-order part from row to row at this order (reported; a condition only below "
+                  f"Omega = {FIXED_STATE_FROM}): " + ", ".join(f"{d:+.2e}" for d in p["second_order_steps"])
+                  + ("" if p["fixed_state_step"] is None else
+                     f"; at the fixed state of Omega = {p['omega']}, basis of Omega = {p['omega_prev']} -> {p['omega']}: "
+                     f"{p['fixed_state_step']:+.2e}"),
                   "  the project's E'_A row (u smaller than that of both older values): "
                   + ("this value" if is_project_row(data) else "not this value")]
     return "\n".join(lines) + "\n"

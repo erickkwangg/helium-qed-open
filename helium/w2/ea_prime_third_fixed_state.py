@@ -96,11 +96,14 @@ def main():
     finally:
         flint.ctx.prec = old
     print(json.dumps(row, indent=1))
+    # run 10: a row of another (state, small basis, order) already in the file is kept
+    same = lambda r: (r["omega_state"], r["omega_small"], r["quadrature_n"]) == (omega, omega_small, n)
+    kept = [r for r in json.loads(pathlib.Path(out).read_text())["rows"] if not same(r)] if pathlib.Path(out).exists() else []
     pathlib.Path(out).write_text(json.dumps({
         "label": "E'_A with three terms taken out, helium 2^3S: the second-order part for ONE state (that of the large "
                  "basis) in two nested bases, from the stored blocks of the large row; Hylleraas' principle demands "
                  "large_minus_small <= 0 (ea_prime_third_fixed_state.py; diagnostic of run 9, estimates)",
-        "rows": [row]}, indent=1) + "\n")
+        "rows": sorted(kept + [row], key=lambda r: (r["omega_state"], r["omega_small"], r["quadrature_n"]))}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

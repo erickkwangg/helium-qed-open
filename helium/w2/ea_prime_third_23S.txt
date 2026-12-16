@@ -15,4 +15,5 @@ Omega    N  order  three terms        second-order       expectation part    two
 Value by the rule: NONE, because a check that must hold fails (below). For information only, the rule's arithmetic on these rows: -17.1898149 with 2.7e-6
   largest basis Omega = 12 at order 10; step from Omega = 10: +8.19e-7; quadrature step at Omega = 6 (order 10 -> 12): -5.34e-7; rounding term (two summation orders at Omega = 12): 5.8e-10
   checks: H_A_prime holds, psi_g holds, psi_g3 holds, U3_mean holds, second_order_falls FAILS
+  steps of the second-order part from row to row at this order (reported; a condition only below Omega = 14): -1.17e-5, +3.71e-8
   the project's E'_A row (u smaller than that of both older values): not this value
