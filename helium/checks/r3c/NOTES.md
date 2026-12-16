@@ -1,0 +1,155 @@
+# R3c — blind check of the W2 lower orders: notes
+
+Checker task R3c (helium/TASKS.md). Model: Claude Opus 5.5 (`claude-opus-5-5`), effort max, GitHub Actions.
+Every number here is an **estimate** (double-precision quadrature on variational wave functions), with
+*u* from the basis-size rule of PREREGISTRATION.md section 2 unless stated otherwise.
+
+## 0. Blindness
+
+Run 1 (2026-12-16) did not open `helium/w2/`, `tests/test_w2_*.py`, R3's entry in TASKS.md, R3's journal
+entries, the claim rows that cite R3 (P-071, P-072, P-077 to P-109; P-073 to P-076 do not cite R3 and
+were not read either), R3's transcripts, or the `notes` of R3's rows in `runs/log.jsonl`. It used the
+shared S7 to S9 code (`helium/wavefunctions/integrals.py`, `solver.py`, `rayleigh.py`) and nothing else
+from `helium/wavefunctions/`: the H3/H5 modules there (`quadrature.py`, `hessian.py`, `states.py`) were
+not used, so the quadrature and the operator code below are a separate code path. It did not open the
+S3b transcription of P06 (`reference_values.yaml`, `helium/targets/lead/`), because R3c must
+re-transcribe P06 Table II blind later.
+
+What I have seen: the P06 paper itself, including its Table II, because the formulas are in it.
+No comparison with a published or lead value has been made by script in run 1.
+
+**Breach, run 1.** To find where to append my claim, I printed the last lines of CLAIMS.md with `tail`.
+That showed the beginning of rows P-107 and P-108, which give the lead's values of E_i of PYP16's
+α⁶m²/M correction and of the mα⁶ recoil row of 2³S, and the first words of P-109. My numbers for
+those two quantities, when R3c gets to them, are therefore **not blind**; the comparison table must say
+so, or a different checker must do those two. (Lesson: append to the ledger with a script that does
+not print it.)
+
+**Breach 2, run 1.** Checking the journal's format, I printed the last lines of JOURNAL.md, which are R3's
+closing entry (run 21). I saw no number, but I read that the lead's row for E_iii (part of PYP16's
+α⁶m²/M correction, worth 0.07 kHz) carries the word "disagree", and that two questions about PYP16 are
+open in the lead's work: "the sign of one term, and a factor π in two operators". When R3c reaches E_iii
+and PYP16's operators, that knowledge can bias where I look; the table must say so. Nothing else was seen.
+
+## 1. Source
+
+P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
+dated 14 Nov 2007, fetched from https://arxiv.org/e-print/physics/0610122v3 on 2026-12-16).
+Used: eq. label `03` (H^(4)), `07` (E^(6) as first plus second order), `08` (the operators of E_Q),
+`11` (H'_A), the E_R1 and E_R2 formulas, and the E_sec formula for 2³S₁.
+
+Reading notes:
+- Eq. label `11` prints `-Z/4 r1/r1^3 . nabla_1` twice. I read the second as electron 2
+  (`-Z/4 r2/r2^3 . nabla_2`): the operator must be symmetric, and the SymPy check of section 4 needs it.
+- Table II is "contributions to ionization energy": each row is He(2³S) minus He⁺(1s), and the row
+  `-E_Dirac(He+)` = Z⁶/16 = 4 is the m alpha^6 Dirac energy of He⁺(1s) with its sign changed.
+  For E_R1 and E_R2 I therefore subtract the same formula for one electron in He⁺(1s), where
+  pi <delta^3(r)> = Z³. This is my reading of "ionization energy"; it is stated so it can be checked.
+
+## 2. Wave function and quadrature
+
+- 2³S from the shared S8 solver (`solve_states.py`): single exponent pair (alpha, beta) = (5/2, 4/5),
+  all a + b + c <= Omega, Omega = 8, 10, 12, 14, 16 (N = 165 to 969). Energies equal convergence.md.
+- Quadrature (`ops.py`, my own design): measure 8 pi² r1 r2 r dr1 dr2 dr; outer R = max(r1, r2)
+  (composite Gauss–Legendre, 20 panels to R = 62), q = min/max (panels refined geometrically to
+  q = 1 - 2^-12, where the electrons can meet), inner t = ln r on [ln R(1-q), ln R(1+q)]; both orderings.
+  'std' = 16 x 16 x 32 points per panel, 4.6 million points; 'fine' = 22 x 22 x 44.
+- Cartesian gradient and Hessian by the chain rule from partials in (r1, r2, r), in the frame r1 on
+  the z axis.
+- Checks: against exact S7–S9 values, the std rule gives the norm, <1/r1>, <1/r12> and <T> to 1e-13
+  (Omega <= 12; 1e-10 at Omega = 16, where double-precision cancellation in Psi sets in).
+  std against fine at Omega = 8 and 12: E_Q changes by 2.2e-8 and 2.3e-8.
+  Known answers (tests/test_r3c_ops.py): an exactly representable 1s2s triplet (Z = 2) gives
+  <4 pi delta(r1)> = 18, <p1^4> = 46.5, <1/r1^2> = 4.5 and <T> = 2.5 to 1e-9 or better.
+- delta-function terms (Q1, Q3, Q4 and Q6' = <4 pi p delta(r) p>) are one-dimensional integrals on the
+  surfaces r1 = 0 and r = 0: Q4 = 16 pi² ∫ rho² g0'(rho)² d rho with g0(rho) = Psi(0, rho, rho), and
+  Q6' = 16 pi² ∫ R² Psi_1(R, R, 0)² dR (for a triplet, grad_r Psi at r = 0 is Psi_1 R-hat).
+
+## 3. E_Q (P06 eq. label `08`) for 2³S
+
+Triplet: sigma1.sigma2 = 1; every term with delta^3(r) alone vanishes (Psi = 0 at r = 0), while
+p delta^3(r) p does not. Each term is written out with its reading in `run_eq.py` (`assemble`). E^(4)
+in the term (E² + 2E^(4))/(4r) is <H^(4)> of the same state, spin-independent part (the spin terms of
+eq. label `03` vanish in first order for an S state): E^(4) = -(1/4)<p1^4> + (Z/4) Q1 - (1/2)<OO>.
+
+Results (`collect.py` → `results_m6.json`; outputs `out/eq_single_*.json`), units m alpha^6 (E^(4): m alpha^4):
+
+| Quantity | Omega 8 | 10 | 12 | 14 | 16 | value | u |
+|---|---|---|---|---|---|---|---|
+| E_Q | 13.052124467 | 13.052112154 | 13.052109800 | 13.052109243 | 13.052109094 | 13.0521091 | 3.2e-7 |
+| E_R1 (He − He⁺) | | | | | | 3.6253977 | 6.6e-7 |
+| E_R2 (He − He⁺) | | | | | | 0.032330749 | 6e-9 |
+| −E_Dirac(He⁺ 1s) | | | | | | 4 | exact |
+| E^(4)(He 2³S) | −2.1644803469 | −2.1644785325 | −2.1644781208 | −2.1644780174 | −2.1644779901 | −2.16447799 | 5.5e-8 |
+| Q1 = <4 pi delta(r1)> | 16.5920756127 | 16.5920723293 | 16.5920715844 | 16.5920713960 | 16.5920713420 | 16.5920713 | 1.1e-7 |
+
+u = 2 x (change from Omega 14 to 16) + |std − fine| at Omega 12. The successive changes of E_Q shrink
+by factors 0.19, 0.24, 0.27, so a geometric tail would add about −5e-8, inside u.
+These numbers were pushed in commit 633f6fd (2026-12-16 17:21:47 UTC) before any comparison.
+
+## 4. E'_A (second order with H'_A): method, and why there is no value yet
+
+Method (`run_ea.py`). I do not apply eq. label `11` itself. For a basis function phi_i,
+b_i = <phi_i|H_A|psi> − <(H − E) phi_i | Q psi> with Q = −(Z/4)(1/r1 + 1/r2) + 1/(2r), all in hermitian
+form (p⁴ as <lap phi|lap psi>, delta(r_a) as surface integrals, the Breit term symmetrized), and
+E'_A = b^T (E S − H)'^{-1} b over the same triplet-S basis, with psi projected out by a bordered linear
+system in 320-bit arb arithmetic. `derive_ha.py` (SymPy, generic function f of six coordinates) checks
+that this Q turns H_A into P06's eq. label `11` up to terms that vanish for an eigenfunction, and that
+the opposite sign of the 1/(2r) part does not (a control that can fail). Internal check: the first-order
+<psi|H'_A|psi> from the same code equals E^(4) to 1e-6 at Omega = 8 (−2.1644794 against −2.1644803);
+it must, since <psi|(H − E)Q|psi> = 0 for an eigenfunction.
+
+Results so far (coarse quadrature, `out/ea_*.json`):
+
+| Basis | N | E'_A | change | with 1e-13 relative noise on b |
+|---|---|---|---|---|
+| single, Omega 6 | 84 | −15.5190101 | | ±3e-10 |
+| single, Omega 8 | 165 | −15.9092387 | −0.390 | |
+| single, Omega 10 | 286 | −16.1520663 | −0.243 | up to 1.9e-4 |
+| single, Omega 12 | 455 | −16.3170757 | −0.165 | −19.57 and −21.66 |
+| ladder, Omega 8 | 460 | −64.76 | | −107.9 and −285.4 |
+| ladder, Omega 10 | 581 | −48.65 | | |
+
+The plain basis converges slowly (the response to H'_A psi behaves like ln r_a at a nucleus, which
+polynomials times one exponential represent poorly). The "ladder" basis (extra exponent pairs (10, 4/5),
+(40, 4/5), (160, 4/5), (640, 4/5) with Omega capped at 7, 6, 5, 4) gives unstable values; the noise test
+shows why: the second-order sum amplifies rounding errors in b along the near-null directions of S, and
+the sensitivity grows fast with basis size (3e-10 at Omega 6, 2e-4 at Omega 10 for 1e-13 noise). With b
+in double precision, no basis rich enough to converge E'_A is usable. **No value of E'_A is claimed.**
+
+Why the rounding matters so much here: for a basis function peaked at a nucleus (exponent kappa), the
+hermitian form makes b_i the small remainder (order 1/kappa) of pieces of order 1 that cancel (the p⁴
+term, the delta term and the Q term), so its relative rounding error grows with kappa. Errors that are
+the same for every basis function (in psi, or in the quadrature rule) do not matter; errors that differ
+from one basis function to the next are amplified along the near-null directions of S.
+
+80-bit long double for b (`run_ea.py ... coarse_ld`): single Omega 10 gives −16.152 065 98, stable to
+4e-10 under 1e-17 noise; the double-precision value (−16.152 066 27) was off by 3e-7. So extended
+precision cures the plain basis at this size. The ladder basis in long double: see the table update
+at the end of this section if it finished in run 1.
+
+`p06form.py` (written at the end of run 1, not yet validated): h = H'_A psi from eq. label `11` directly,
+with lap1 lap2 psi derived in SymPy from partials of psi up to fourth order, and b_i = ∫ phi_i h
+(`run_ea.py ... <quad>_p06`). First check: <psi|h> = −2.164 476 3 at Omega 8, against E^(4) =
+−2.164 480 3; the difference, 4e-6, is of the size expected from (H − E) psi ≠ 0 for a variational psi.
+
+Plan for the next run, in order:
+1. The explicit form of eq. label `11` as one function h = H'_A psi (needs lap1 lap2 psi, that is,
+   partials of psi up to fourth order), then b_i = ∫ phi_i h. All the cancellation then sits inside
+   h, which is computed once, so it no longer varies from one basis function to the next. For a
+   variational psi this b differs from the hermitian one by terms in (H − E) psi (the SymPy identity
+   of `derive_ha.py` gives them), which vanish as the basis grows; the difference is itself a check.
+2. If that is not enough: b in extended precision (the 80-bit run below), or exact integrals (S7
+   extended to r1^-2 and r12^-2 powers, finite only in the antisymmetrized combinations).
+3. Then a ladder or multi-exponent basis, an Omega series, and u by the rule.
+
+## 5. Not started
+
+- E_B, E_C, E_D: second-order sums over ³Pᵉ (H_B, spin triplet), ¹Pᵉ (H_C) and ³Dᵉ (H_D) intermediate
+  states. Needs new bases, for example (r1 x r2) g(r1, r2, r) for Pᵉ (g symmetric for ³Pᵉ,
+  antisymmetric for ¹Pᵉ), and the kinetic-energy kernels derived in SymPy. P06's weights for 2³S₁ are
+  2/3, 1/3, 1/3 with H_B = Q_B.s, H_C = Q_C.(sigma1 − sigma2)/2, H_D = Q_D^ij s^i s^j.
+- ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
+  checks of PYP16's contact operators and of the recoil terms of H_B and H_C that the task asks for.
+- The blind re-transcription of P06 Table II, and every comparison (with R3's values and with the
+  published ones), which come last, after all our numbers are pushed.
