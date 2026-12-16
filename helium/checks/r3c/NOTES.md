@@ -49,6 +49,22 @@ the last 20,000 characters of JOURNAL.md before listing its headings. They held 
 entries in full: the quantities of breaches 1 and 3 again (the lead's E_i with its u, the two recoil rows,
 the mα⁶ and mα⁵ totals, ln k₀, the row counts), and no quantity I had not seen before. The rest of run 3
 printed only R3c's and R3d's task entries, the claims ledger's header and P-110, and my own files.
+**Breach 6, run 4 (2026-12-16, about 20:06 UTC).** The same slip a third time: following CLAUDE.md's first
+step, I printed the last 120 lines of JOURNAL.md before listing its headings. They held R3's run-21 entry and
+its correction, with the quantities of breaches 3 and 5 (the mα⁶ and mα⁵ totals with their u, ln k₀ with its u,
+the two recoil rows, the row counts, the size of E_iii) and nothing I had not seen before.
+**Breach 7, run 4, a minute later.** To find my own claim row I ran `grep -n "R3c" CLAIMS.md`, which also
+matched the lead's rows that name R3c, and printed the first 600 characters of each. New to me:
+(a) P-072: the method of the lead's ln k₀ (a pseudostate sum over a ³P° Hylleraas basis with a geometric
+ladder of exponents, weights from the matrix elements of p1 + p2) and its two validations (hydrogen 1s;
+two electrons without repulsion), and that its mα⁵ assembly gives PYP21's printed total when the
+published ln k₀ is put in; (b) P-094: the lead's E_vii of PYP16's α⁶m²/M correction, with its u, in units
+and in kHz, against PYP16 Table 3, "agree"; (c) P-103: the lead's E_iii with its u, the value PYP16 prints,
+and their difference with U (it was already "disagree" to me from breach 2; now I know the numbers);
+(d) P-109: the row counts again, and that the lead's E'_A row is P-091 and "agrees" (no number of it).
+Consequence: my later E_vii and E_iii are **not blind**, and my ln k₀ should use a different method
+anyway (R3c's "Do" asks for the photon-energy integral). No code or rule of mine uses any of it.
+(Lesson, again: to find a row of one's own, grep for its ID, `grep -n '^| P-110'`.)
 
 ## 1. Source
 
@@ -342,6 +358,37 @@ P(9) and P(10) in the P06 form, and a second evaluation of b (another chunking o
 rounding guard; then the rule, then its points. Cost: about 5 CPU-s per basis function per point in long
 double on 'ladder2' (1.6 million points per ordering; L(8): about 2,300 CPU-s for 460 functions); P(10) is
 about 40 CPU-minutes.
+
+## 4f. Run 4: P06's form on the pruned bases, and a cusp correction; criteria fixed before the numbers
+
+Written and pushed before any number of this trial was read. The four points
+(`ea_p06c.py cache/2S3_P_<n>.json ladder2 --save`, n = 7, 8, 9, 10; N = 221, 291, 371, 462) were started at
+20:17:41 UTC; none had finished when this section was pushed.
+
+Why a cusp correction (`ea_p06c.py` docstring). P06's explicit h = H'_A psi has, near nucleus 1, the
+singular part [-(Z²/2) psi - (Z/4) d psi/d r1](r1 = 0)/r1² (spherical average). With the exact cusp
+(d psi/d r1 = -Z psi at r1 = 0) that is -(Z²/4) psi(0, r2, r2)/r1². A variational psi has the cusp function
+c(rho) = [d psi/d r1 + Z psi](0, rho, rho), so its h carries an extra -(Z/4) c(r2)/r1². The second-order sum
+answers a 1/r1² source with a ln r1 term, so E'_A is first order in c, and the steep basis functions,
+which change psi's slope at the nucleus from one basis to the next, make that error jump between bases.
+The corrected source h_c = h + (Z/4)[c(r2) w(r1)/r1² - c(r1) w(r2)/r2²], w(s) = exp(-gamma s), equals h for
+the exact psi and has a 1/r1² coefficient that does not depend on the slope. gamma = 4 and 16 are both
+computed; their difference shows how much the arbitrary fade-out matters. (The P06 form has no delta
+function, so the defect D of 4d does not enter.)
+
+Forms: b (P06 form, h in double at each point, the sums in long double), b + bc(4), b + bc(16).
+
+Criteria, fixed now:
+- T1 (rounding): every 1e-17 noise probe moves E'_A by at most 1e-6, for every point and form.
+- T2 (convergence): with s_n = E(P(n)) - E(P(n - 1)), a form converges here if |s10| < |s9| < |s8| and
+  |s10| <= 1e-3.
+- T3 (the fade-out): for a corrected form, |E(gamma = 4) - E(gamma = 16)| at P(10) is at most |s10|.
+- Reading: if a corrected form passes T1 to T3 and b does not, the cusp hypothesis is supported, and the
+  next rule (EA-3, in a later run, written before its points) uses that form on a P family, with a finer
+  quadrature and a second evaluation of b as guards. If no form passes, the next route is separate bases:
+  one fixed psi without steep functions, and nested response bases (psi's basis plus pruned steep pairs),
+  for which the response series must fall monotonically, so its tail can be bounded.
+- Closeness to P06's published value (known to me) is not a criterion. No comparison is made here.
 
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
