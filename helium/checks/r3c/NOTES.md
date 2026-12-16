@@ -613,6 +613,27 @@ E_D = (1/3) <Q_D^ij (E − H)^{-1} Q_D^ij>, with H_B = Q_B.s, H_C = Q_C.(sigma1 
 - E_D: needs a ³Dᵉ basis (three channels: the traceless parts of r1^i r1^j, r2^i r2^j and
   r1^i r2^j + r2^i r1^j, times functions of r1, r2, r). Not started.
 
+## 5b. Run 5: the pruned P-even ladder for E_B and E_C (code and tests; no point yet)
+
+`run_ebc.py` now builds, for both P-even spaces, a response basis of rule EA-3's shape (`ladder_basis`, kind 'P'):
+the smooth pair (5/2, 4/5) with a + b + c <= n, the steep pairs of L5 with caps n - 1 to n - 5, pruned as in
+P (a, c <= 2 for the pair 10; a, c <= 1 for the others), and deep pairs (kappa, 4/5) with a + b + c <= 3 (or
+`--deepcap`), a, c <= 1. Sizes, the same for both signs: 291 (n = 8), 339 (n = 8 with D4), 462 (n = 10), 510
+(n = 10 with D4). New quadrature names as in `run_ea_sep.py` (ladder3, ladder4, ladder5).
+Tests (`tests/test_r3c_ebc_ladder.py`, 4): counts, pruning and nesting; and, on a small psi, the value of both
+E_B and E_C falls as the nested basis grows (n = 1, n = 2, n = 2 plus a deep pair), and stays negative.
+
+Why this shape: psi comes from its own state file, so E_B and E_C always had separate bases. E - H is negative
+definite on the P-even spaces, so for a fixed psi the value is monotone in the response basis, and the depth
+direction should behave as for E'_A (the response tends to a constant times r1-hat x r2 at r1 = 0, so the part
+missed below r1 = 1/kappa_max should fall about fourfold per fourfold step; a rough expectation, not used).
+
+Plan for the next run: (1) criteria for a trial, pushed before it (monotone steps; the noise probe, 1e-13 on the
+double-precision b; a reading of the depth ratio); (2) the trial with psi = S(10): n = 8 with D = none, D1, D2,
+D3, and n = 10 with D3, for E_B and E_C (about 10 minutes of one core per point at N = 300 to 500, by the cost
+of the E'_A points); (3) rule EB-1 for both terms, written and pushed before its points, with a psi series as
+in EA-3. If the noise probe fails, b in long double as for E'_A.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
