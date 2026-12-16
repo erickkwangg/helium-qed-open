@@ -30,5 +30,5 @@ Omega    N  order  plain            <H'_A> - E4
     6  118      6  -15.540009009    -1.65e-5     
     6  118     10  -15.540756904    -2.52e-5     
 
-Value by the rule (module docstring): E'_A = -17.190130, u = 8.3e-4
-  largest basis Omega = 12 at order 8; step from Omega = 10: -4.05e-4; quadrature step at Omega = 6 (order 8 -> 10): -1.14e-5
+Value by the rule (module docstring): E'_A = -17.190130, u = 2.0e-3
+  largest basis Omega = 12 at order 8; step from Omega = 10: -4.05e-4; quadrature step at Omega = 6 (order 8 -> 10): -1.14e-5; rounding term (two summation orders at Omega = 12): 1.2e-3

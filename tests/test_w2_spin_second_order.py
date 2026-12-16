@@ -266,3 +266,24 @@ def test_rule_on_made_up_rows(monkeypatch):
     monkeypatch.setattr(tab, "noise_term", lambda name, s, p: None)   # no diagnostic for the value's basis: no value
     assert tab.apply_rule(rows, "B") is None
     assert tab.checks(rows) != []                                    # the made-up plain sums lie above, but do not fall
+
+
+def test_noise_diagnostics_as_stored():
+    """What NOTES.md 12a and 12d say about the stored diagnostics (estimates). E'_A: the change of the
+    second-order part under relative noise 1e-14 on the right-hand side grows by orders of
+    magnitude with Omega. E_B and E_C: at the value's basis the noise terms are the ones in the
+    table, and one step smaller in Omega_P they are a thousand times smaller."""
+    def worst(row, eps):
+        return max(abs(c) for c in row["changes"][eps])
+
+    ea = {r["omega"]: r for r in json.loads((W2 / "ea_prime_noise.json").read_text())["rows"]}
+    assert worst(ea[8], "1e-14") < 2e-9 < 1e-6 < worst(ea[10], "1e-14") < 3e-6 < 1e-3 < worst(ea[12], "1e-14") < 0.1
+    assert worst(ea[8], "1e-12") < 3e-6 and worst(ea[10], "1e-12") > 1e-3 and worst(ea[12], "1e-12") > 90
+    # the actual rounding effect of E'_A: two summation orders of the same right-hand side
+    order = {r["omega"]: abs(r["change"]) for r in json.loads((W2 / "ea_prime_noise.json").read_text())["summation_order"]["rows"]}
+    assert order[8] < 1e-10 and order[10] < 1e-8 and 1.2e-3 < order[12] < 1.3e-3
+    rows = {(r["name"], r["omega_P"]): r for r in json.loads((W2 / "spin_second_order_noise.json").read_text())["rows"]}
+    assert all(r["omega_S"] == 12 for r in rows.values())
+    assert 3.0e-7 < worst(rows[("B", 10)], "1e-12") < 3.1e-7 and 9.2e-9 < worst(rows[("C", 10)], "1e-12") < 9.3e-9
+    assert worst(rows[("B", 8)], "1e-12") < 2e-10 and worst(rows[("C", 8)], "1e-12") < 2e-12
+    assert worst(rows[("B", 10)], "1e-14") < 1e-10 and worst(rows[("C", 10)], "1e-14") < 1e-12

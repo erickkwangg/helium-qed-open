@@ -22,6 +22,13 @@ NOTES.md 11d, before any row of the new rule existed):
   - checks that must hold for the rows used: <H'_A> within 1e-4 of E^(4) (eq_23S.json);
     |<psi|g>| below 1e-6; the plain sum above the transformed one and falling with Omega.
 The plain sum is never used for the value: it converges too slowly (NOTES.md 11b).
+
+Amended in run 6 (2026-12-16, 01:40 UTC), AFTER the comparison of the Omega = 12 row had been run
+(for the owner to judge; NOTES.md 12a). The amendment only enlarges u and leaves the value alone:
+  - u also holds the rounding term: the measured change of the second-order part of the value's
+    basis when the same right-hand side is summed in another order (ea_prime_noise.json, key
+    `summation_order`; zero when no measurement exists for that Omega, as for the rows of run 5).
+Reason: at Omega = 12 that change is 1.2e-3, larger than the u the rule gave without it (8.3e-4).
 """
 
 import argparse
@@ -56,6 +63,16 @@ def _key(r):
     return r["omega"], r["quadrature_n"], r.get("rule", "symmetric")
 
 
+def rounding_term(omega):
+    """|change| of the second-order part between two summation orders at this Omega, or 0."""
+    path = HERE / "ea_prime_noise.json"
+    if not path.exists():
+        return Decimal(0)
+    rows = json.loads(path.read_text()).get("summation_order", {}).get("rows", [])
+    hits = [abs(Decimal(repr(r["change"]))) for r in rows if r["omega"] == omega]
+    return max(hits) if hits else Decimal(0)
+
+
 def apply_rule(data):
     """(value, u, parts) by the rule of the module docstring, or None if the rows do not allow it."""
     rows = {(r["omega"], r["quadrature_n"]): Decimal(r["EA_prime_transformed"]) for r in data["rows"]
@@ -80,8 +97,9 @@ def apply_rule(data):
     n_hi, n_lo = pair
     step_basis = rows[(top, n_top)] - rows[(prev, n_top)]
     step_quad = rows[(o_q, n_hi)] - rows[(o_q, n_lo)]
-    u = 2 * abs(step_basis) + 2 * abs(step_quad)
-    return rows[(top, n_top)], u, {"omega": top, "n": n_top, "omega_prev": prev, "step_basis": step_basis,
+    rounding = rounding_term(top)
+    u = 2 * abs(step_basis) + 2 * abs(step_quad) + rounding
+    return rows[(top, n_top)], u, {"omega": top, "n": n_top, "omega_prev": prev, "step_basis": step_basis, "rounding": rounding,
                                    "omega_quadrature": o_q, "orders": (n_lo, n_hi), "step_quadrature": step_quad}
 
 
@@ -127,7 +145,8 @@ def table(data):
         lines += [f"Value by the rule (module docstring): E'_A = {value:.6f}, u = {u:.1e}",
                   f"  largest basis Omega = {p['omega']} at order {p['n']}; step from Omega = {p['omega_prev']}: "
                   f"{p['step_basis']:+.2e}; quadrature step at Omega = {p['omega_quadrature']} "
-                  f"(order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}"]
+                  f"(order {p['orders'][0]} -> {p['orders'][1]}): {p['step_quadrature']:+.2e}; "
+                  f"rounding term (two summation orders at Omega = {p['omega']}): {p['rounding']:.1e}"]
     return "\n".join(lines) + "\n"
 
 

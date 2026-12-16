@@ -2,6 +2,7 @@
 """Task R3 (W2), run 6: a diagnostic of rounding noise for E'_A (estimates).
 
     python helium/w2/ea_prime_noise.py OUT.json OMEGA [OMEGA ...]      (the committed ea_prime_noise.json: 8 10 12)
+    python helium/w2/ea_prime_noise.py --summation OMEGA CHUNK         (one value for the key `summation_order`)
 
 How much does the second-order part of the transformed E'_A sum (NOTES.md 11c) change when every
 component of its right-hand side b - g is multiplied by 1 + eps x (standard normal)? Three draws
@@ -23,6 +24,17 @@ sys.path.insert(0, str(HERE.parents[0] / "checks" / "h5"))
 import ea_prime as ea
 from rayleigh import build_components
 from states import solve_state
+
+if sys.argv[1] == "--summation":
+    # the same sum with the quadrature points taken in chunks of CHUNK: only the order of the
+    # floating-point additions changes, so the change of the result is the actual rounding effect
+    omega, chunk = int(sys.argv[2]), int(sys.argv[3])
+    st = solve_state("2^3S", omega, prec=512)
+    comp = build_components(st.basis, triplet=True)
+    b, gv, _ = ea.vectors_regularized(st, st.energy.mid(), n=6, rule="log", chunk=chunk)
+    value = ea.second_order_energy(comp.S, comp.T - 2 * comp.V + comp.W, st.x, st.energy, b - gv, prec=512)[0]
+    print(json.dumps({"omega": omega, "N": len(st.basis), "quadrature_n": 6, "chunk": chunk, "second_order": float(value.mid())}))
+    sys.exit(0)
 
 out = []
 for omega in (int(a) for a in sys.argv[2:]):

@@ -665,8 +665,10 @@ def test_run5_ea_prime_table():
     for r in used:
         assert abs(D(r["H_A_prime"]) - e4) < D("1e-4") and abs(r["psi_g"]) < 1e-6
     assert data["values"]["EA_prime"] == f"{value:.9f}" and D(data["u"]["EA_prime"]) == D(f"{u:.2e}")
-    assert u == 2 * abs(parts["step_basis"]) + 2 * abs(parts["step_quadrature"])
-    assert D("1e-5") < u < D("2e-3") and D("-17.20") < value < D("-17.18")
+    # run 6: u also holds the measured rounding term of the value's basis (1.2e-3 at Omega = 12)
+    assert u == 2 * abs(parts["step_basis"]) + 2 * abs(parts["step_quadrature"]) + parts["rounding"]
+    assert parts["rounding"] == e23.rounding_term(parts["omega"]) and e23.rounding_term(6) == 0
+    assert D("1e-5") < u < D("3e-3") and D("-17.20") < value < D("-17.18")
 
 
 def test_run5_b_direction_with_the_larger_s_state():
