@@ -1529,3 +1529,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 13f. Repair E′_A: its right-hand side needs more digits. Then its larger bases, and the total again. Then the recoil rows. Then the Bethe-logarithm basis with its rule and the Spark task.
 - Status: in progress
+
+## 2026-12-16 02:45 UTC — R3 W2 lower orders, the competence gate (run 7, addendum)
+- Did:
+  - Re-read this run's commits for tests that fail at a single commit.
+  - Added one timing to the plan for E′_A, and corrected one sentence of this run's notes.
+- Found:
+  - Commits db78cfb and 551a26c went out with one failing slow test (`test_singular_terms_cancel` in the new `tests/test_w2_ed.py`: my own bound, missed by a hair). Commit 42d546e fixed it ten minutes later. CI may show failures for those two commits. No number depends on that test's bound.
+  - A timing for the next run (an estimate; `helium/w2/NOTES.md` 13f): arithmetic with three more digits makes the sums of E′_A's right-hand side 1.2 to 9 times slower on this machine. So the repair of E′_A should fit in the sandbox. Nothing was run with it yet.
+  - One sentence of the notes and of claim P-085 named the wrong source for four numbers (they came from a one-off call, not from the stored test). Corrected in commit bfc0a4b. No number changed.
+- Next: unchanged. `helium/w2/NOTES.md` section 13f, starting with the repair of E′_A.
+- Status: in progress
