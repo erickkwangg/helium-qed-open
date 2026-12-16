@@ -2129,3 +2129,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the blind check R3c. R3a on the DGX Spark, then R3b. R3d after R3c. `helium/w2/NOTES.md` section 27e lists it all.
 - Status: done
+
+## 2026-12-16 16:58 UTC — R3 W2 lower orders, the competence gate (run 21, correction)
+- Did:
+  - Read the entry above once more after it was pushed, and found one wrong phrase. I did not edit the entry: past entries are frozen.
+- Found:
+  - The entry says our mα⁵ uncertainty is "1,900 times the paper's last digit". **Correct: 1,900 times half a unit of the paper's last digit**, which is the uncertainty I take for the paper where it prints none. That is about 970 times the last digit itself.
+  - No number is affected. The table, the notes, the task entry and the claim give this ratio as w = 1 900 together with its definition.
+- Next: unchanged.
+- Status: done
