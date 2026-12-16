@@ -10,4 +10,9 @@ The first rule (rows of quadrature order 8):
   NO VALUE: a guard fails. The arithmetic -E'_A + M + X_Y would be 1.190055753 (not a value; compared with nothing).
 
 Rule 2 (new rows of Omega = 10 at quadrature order 10):
-  NO VALUE: missing points: o10_n10_rest, o10_n10_k1, o10_n10_k-1
+  guards: norm: holds, orthogonal: holds, <D_R> = E4: holds, run 9's row of Omega = 10, order 10: holds, stretching law: holds
+  checks: norm 3.561e-09, orthogonal 1.425e-23, <D_R> - E4 -2.944e-09, N(o10_n10_rest) - run 9's row -7.343e-09, stretching law, numeric 18.454337205, stretching law, law 18.454417777, stretching law, relative error 4.366e-06
+  X_Y = -16.128893016 (X_d -17.393612068, X_b -1.264719052; order 8: -16.128896262; Omega = 8, order 8: -16.128897239), u 4.26e-05: basis 1.95e-06, forms 3.93e-05, quadrature 3.25e-06, noise 3.51e-08
+  M = 0.129136160 (three-point; order 8: 0.129136982; Omega = 8, order 8: 0.128957019; five-point at Omega = 8: 0.128952893), u 3.69e-04: basis 3.60e-04, five-point 4.13e-06, quadrature 8.22e-07, noise 3.67e-06, stretching 5.64e-07
+  E'_A = -17.189815033, u 1.36e-06 (run 11)
+  E_i = 1.190058177 with u = 4.13e-04   (alpha^6 m^2/M)

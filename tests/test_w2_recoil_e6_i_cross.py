@@ -118,3 +118,68 @@ def test_trial_points_show_the_stretching_law():
 def test_rule_needs_every_point():
     out = rv.apply_rule({}, {}, -17.0, 1e-6, -2.0, -17.0)
     assert out["value"] is None and len(out["missing"]) == len(rv.POINTS) + len(rv.NOISE) + 2
+
+
+# ------------------------------------------------------------------------------------------------
+# the stored production rows and the two rules (run 20; NOTES.md 26)
+
+@pytest.fixture(scope="module")
+def outcomes():
+    return rv.outcomes()
+
+
+def test_first_rule_gives_no_value_and_why(outcomes):
+    """The rule pushed before the production rows gives no value: one guard fails. Its threshold for the
+    row of Omega = 8 (2e-5 from run 11's E'_A) was set without any row of that basis; the row is 4.3e-5
+    away. Every other guard holds. The rule is applied as written."""
+    first, _ = outcomes
+    assert first["missing"] == [] and first["value"] is None and "u" not in first
+    assert [k for k, v in first["guards"].items() if not v] == ["N(0) = E'_A"]
+    assert 4.3e-5 < first["checks"]["N(0) - E'_A at Omega = 8"] < 4.4e-5
+    assert 1.0e-5 < first["checks"]["N(0) - E'_A at Omega = 10"] < 1.1e-5      # order 8 lies 1.1e-5 above order 10 (run 8)
+
+
+def test_known_answers_in_the_stored_rows(outcomes):
+    first, second = outcomes
+    # the same three-term sum by two code paths (run 9: integration by parts, long double; here: every
+    # function at the points, double): Omega = 6 at order 10, equal to 2.3e-10
+    assert abs(first["checks"]["N(o6_n10_rest) - run 9's row"]) < 1e-9
+    # the stretching law at Omega = 8: the derivative of N under H + t T by differences against -N - X_b
+    assert first["checks"]["stretching law, relative error"] < 1e-5
+    assert abs(first["checks"]["stretching law, law"] - 18.4544) < 1e-3
+    # <D_R> is E^(4) of run 2
+    assert abs(first["checks"]["<D_R> - E4"]) < 1e-7
+
+
+def test_stored_rows_converge():
+    rows = {tag: rv.load(tag) for tag in ("o6_n8_rest", "o8_n8_rest", "o10_n8_rest", "o6_n10_rest")}
+    x = [rows[tag]["X_Y_both"] for tag in ("o6_n8_rest", "o8_n8_rest", "o10_n8_rest")]
+    assert 3.0e-5 < x[1] - x[0] < 3.3e-5 and 0 < x[2] - x[1] < 1.1e-6           # steps +3.1e-5, +9.8e-7
+    for tag in ("o8_n8_rest", "o10_n8_rest"):
+        r = rows[tag]
+        # the one-sided forms lie within 6e-5 of the two-sided one; the plain form is 1e-2 away
+        assert abs(r["X_Y_right"] - r["X_Y_both"]) < 6e-5 and abs(r["X_Y_left"] - r["X_Y_both"]) < 6e-5
+        assert abs(r["X_Y_plain"] - r["X_Y_both"]) > 9e-3
+        assert abs(r["X_Y_both"] - (r["X_d_both"] - r["X_b_both"])) < 1e-13
+    # the quadrature order: 3.2e-6 between orders 8 and 10 at Omega = 6
+    assert abs(rows["o6_n10_rest"]["X_Y_both"] - rows["o6_n8_rest"]["X_Y_both"]) < 4e-6
+    # M by the three-point formula: 0.127 016, 0.128 957, 0.129 137 at Omega = 6, 8, 10
+    m = []
+    for omega in (6, 8, 10):
+        up, down = rv.load(f"o{omega}_n8_k1"), rv.load(f"o{omega}_n8_k-1")
+        m.append((up["N_transformed"] - down["N_transformed"]) / 0.02)
+    assert abs(m[0] - 0.127016) < 1e-6 and abs(m[1] - 0.128957) < 1e-6 and abs(m[2] - 0.129137) < 1e-6
+
+
+def test_stored_value_is_the_outcome_of_rule_2(outcomes):
+    _, second = outcomes
+    stored = json.loads((W2 / "e6_recoil_i_23S.json").read_text())
+    assert second["missing"] == [] and all(second["guards"].values())
+    assert stored["values"]["E_i"] == f"{second['value']:.10f}" and stored["u"]["E_i"] == f"{second['u']:.2e}"
+    assert abs(second["value"] - (-second["E_A_prime"] + second["M"] + second["X_Y"])) < 1e-12
+    assert abs(second["u"] - (second["u_E_A_prime"] + second["u_X_Y"] + second["u_M"])) < 1e-15
+    # the new rows against run 9's stored row of the same basis and order (the guard allows 2e-6)
+    assert abs(second["checks"]["N(o10_n10_rest) - run 9's row"]) < 2e-6
+    # most of u is one term: twice the step of M between Omega = 8 and 10
+    assert second["u_M_terms"]["basis"] > 0.7 * second["u"]
+    assert "first_rule_outcome" in stored and stored["first_rule_outcome"]["value"] is None
