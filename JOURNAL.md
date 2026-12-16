@@ -1433,3 +1433,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 10f. Start E′_A. In the background, with the larger starting wave function: the ladder with powers up to 5 (the test of the prediction), the two overlapping changes together, and the direction that is not shrinking. Two of these are too large for the sandbox and will need the DGX Spark or a faster solver. **The gate cannot be judged yet**: all second-order terms and the recoil rows are still missing.
 - Status: in progress
+
+## 2026-12-16 00:43 UTC — R3 W2 lower orders, the competence gate (run 5)
+- Did:
+  - CI first: the latest full run on main (commit cabeac1) passed. Nothing to fix.
+  - Started E′_A, the largest missing term of the mα⁶ table (first item of run 4's plan), and got a first value.
+  - In the background, the two Bethe-logarithm runs that test run 4's prediction (second item).
+  - Pushed our E′_A number before running the comparison on it. The comparison ran once.
+  - Tests: the fast set (436 passed, 6 skipped, 14 minutes beside the running jobs) without my own file; then my file `tests/test_w2_r3.py` in full (26 tests) and the new slow file `tests/test_w2_r3_slow.py` (1 test, 37 s). The slow suite was left to CI.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **E′_A = −17.189 73, u 0.000 14. Published: −17.189 809(10).** The difference is 0.000 08. By the preregistered rule the two "agree". Seven rows are now compared, and all seven agree.
+  - **The direct way does not work.** E′_A is a sum over all the ways the atom can be disturbed. Done directly with our functions it gives −14.8, −15.5, −15.9, −16.2 as the basis grows, and is nowhere near its end. The reason is a logarithm at each nucleus, which our functions describe badly.
+  - **A rewriting removes the problem.** The logarithm can be taken out by exact algebra and put into two ordinary averages over the wave function. What is left of the sum is small (−0.079) and well behaved. The same four bases then give −17.1838, −17.1900, −17.1897, −17.1897. The algebra is checked by computer in exact arithmetic.
+  - **A fault in an integration routine, found by an internal check.** One of the two new averages must equal a number the project already has (four times the average of 1/r₁²). It was off by 0.005. The existing integration grid is too coarse right at the nucleus for integrands with a logarithm. I added a finer grid for these two integrals; the check then holds to 0.000 000 6. Earlier results are not affected: they contain no logarithms, and the old grid was not changed.
+  - **Limits of the E′_A number.** Its uncertainty is 14 times the published one. Two known effects are not corrected for (a slightly coarse integration, and a basis that is not yet large enough); both would move our value toward the published one.
+  - **Bethe logarithm: run 4's prediction held.** One more power on the ladder functions was predicted to change the result by about 0.000 000 01. Measured: 0.000 000 009 7. The step before was a hundred times larger, also as computed. So this direction is closed. No new ln k₀ value: two other directions and the long ladders are still open.
+  - **The gate cannot be judged yet.** Missing: three small terms (E_B, E_C, E_D), the recoil rows, the totals, and a sharp ln k₀.
+  - For the owner:
+    - I wrote the rule for E′_A's value and uncertainty during the run, after the first row and before the others, and corrected it twice before the rows concerned existed (`helium/w2/NOTES.md` 11e). Neither change used the published value. Please judge.
+    - The two Bethe runs took 39 and 53 minutes, over the 30-minute guide. I ran six jobs on four cores at the start. Even alone the larger one needs about 40 minutes, so the next runs of that kind belong on the DGX Spark. I have not written that task yet: the basis and its rule must be fixed first.
+    - Commit 97a1ca6 went out with one failing test (a row count in the comparison table). The next commit, seconds later, fixed it. CI may show a failure for 97a1ca6.
+    - Still open from earlier runs: whether the rule for the next ln k₀ needs approval; the noisy Ω = 18 row of E_Q; u(ref) as half the last printed digit.
+  - My own mistakes:
+    - Too many jobs at once (above).
+    - A cleanup command stopped my own shell, for the third time in this task. Nothing was lost. I used process numbers after that.
+    - A wrong factor (8 for 4) in the internal check, caught before any output was kept.
+    - A flaw in the uncertainty rule as first written, and a test left behind by one commit (both above).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 11g. E′_A to the published precision (larger bases; the two averages are cheap, the remaining sum needs faster code or the Spark). Then E_B, E_C, E_D. Then the Bethe-logarithm basis with its rule and the Spark task. Then recoil and totals.
+- Status: in progress

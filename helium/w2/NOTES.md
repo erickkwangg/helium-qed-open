@@ -10,6 +10,8 @@ Preregistered work (PREREGISTRATION.md sections 2 to 4). Lead: Claude Fable 5.2,
 
 **Status after run 4 (2026-12-15): in progress.** No new row and no new helium value. Run 4 measured the first convergence steps of the basis family of 9h at 14 rungs (section 10). Three of them are about 10⁻⁶ (one more spectator power: +1.0 × 10⁻⁶; r₁₂ on the low rungs: +1.2 × 10⁻⁶; the larger S state: −1.5 × 10⁻⁶), so the family as run so far is far from the 6 × 10⁻⁸ that the gate needs, and the number noted in 9e as "seen" was a coincidence. The B step is explained and should end at B = 5 (10d, tested on the wave function; the run with B = 5 is still to do). The Ω_S step is the error of the Ω_S = 8 state and ends at Ω_S = 12 (12 → 14: +3 × 10⁻⁹). Ω_x does not converge yet. Section 10f is the plan: E′_A first, the Bethe logarithm's open directions in the background.
 
+**Status after run 5 (2026-12-16): in progress.** One new row: E′_A = −17.189 725 (u 1.44 × 10⁻⁴), which agrees with P06's −17.189 809(10) by the rule (section 11). It comes from a transformed second-order sum that takes the logarithm at the nuclei out analytically; the sum as defined converges far too slowly in our basis (−15.94 at Ω = 8). Bethe logarithm: one more spectator power, B 4 → 5, moves the 14-rung estimate by +9.7 × 10⁻⁹ (10d predicted about 10⁻⁸); no new ln k₀ value. Seven of about ten rows are now compared. Still missing: E_B, E_C, E_D, the recoil rows, the totals, and a helium ln k₀ with a useful u.
+
 ## 1. Sources and formulas
 
 arXiv LaTeX sources, downloaded 2026-12-15 (SHA-256 of the e-print file):
@@ -444,3 +446,96 @@ ln k₀(K) is the estimate of 9d (`response.top_replaced`). A step is the differ
    - Ω_x 7 → 8 once more with C = 1 (about 1790 functions, also above the limit): if Ω_x is a slow substitute for the missing r₁₂ on the rungs, its step should shrink.
 3. Then fix the family (Ω_S = 12, B = 5, and the C and Ω_x that step 2 supports) and **write its rule before its runs**. The rule of 9h stays as written for its family; it has not been applied. One amendment to carry over, decided now because the data of 10c demand it: a direction whose last two steps differ by less than a factor of two (as Ω_x here) is not converging, and counts in u with the whole measured change in that direction, not twice the last step.
 4. Then the long ladders (18 and 22 rungs): in the sandbox if N_P stays below about 1500, otherwise as a `needs-spark` task with the exact commands (10e).
+
+## 11. Run 5 (2026-12-16): E′_A by a transformed sum, and the B direction of the Bethe logarithm
+
+Preregistered work; all numbers are **estimates**. Not blind: the published values were known to the agent. The E′_A rows were committed and pushed (d0dc330, then d2cc668) before `compare_w2.py` was run on them. Run 2's ln k₀ = 4.364 037 953 with u = 5.36 × 10⁻⁵ stays the ln k₀ row.
+
+### 11a. Bethe logarithm: B = 4 and B = 5 with Ω_S = 12 at 14 rungs (`family_steps_output.txt`; convergence data, no value)
+
+The two background runs of 10f, step 2: the reference point of the family with Ω_S = 12 and spectator powers b ≤ 4 (N_P = 1456) and b ≤ 5 (N_P = 1663). Steps of ln k₀(K) of `response.top_replaced`, at the same K:
+
+| step | N_P | K = 10⁴ | K = 10⁵ | K = 10⁶ | ⟨P²⟩ − Σ w after the step |
+|---|---|---|---|---|---|
+| B 3 → 4, Ω_S = 8 (run 4) | 1250 → 1456 | +7.3 × 10⁻⁷ | +1.01 × 10⁻⁶ | +1.14 × 10⁻⁶ | 1.2 × 10⁻⁸ |
+| B 3 → 4, Ω_S = 12 | 1250 → 1456 | +7.31 × 10⁻⁷ | +1.014 × 10⁻⁶ | +1.150 × 10⁻⁶ | 1.2 × 10⁻⁸ |
+| B 4 → 5, Ω_S = 12 | 1456 → 1663 | +7.0 × 10⁻⁹ | **+9.7 × 10⁻⁹** | +1.11 × 10⁻⁸ | 1.16 × 10⁻⁸ |
+
+- **B does not depend on Ω_S**: the step 3 → 4 is the same with both S states (as Ω_x was in 10c).
+- **The prediction of 10d held.** It said that B 4 → 5 would move ln k₀ by about 10⁻⁸, from the fraction of the spectator function that the rungs miss (1.25 × 10⁻⁸ at B = 4). Measured: +9.7 × 10⁻⁹ at K = 10⁵. The step before is 105 times larger; the missing fractions differ by 108. So the B direction is understood, and **B = 5 closes it** to about 10⁻⁸ (the next missing fraction is 10⁻¹⁰). Like the step before, this one grows with K.
+- Checks of 9h: Σ w lies below the exact ⟨P²⟩ in both rows; solver traces 5 × 10⁻⁵⁸ or better; J grows at all 61 grid points from B = 4 to B = 5 (smallest relative growth 2.7 × 10⁻¹⁴; `family_response_B5.txt`). For the step 3 → 4 at Ω_S = 12, J is not compared: run 4 did not keep the tridiagonal matrix of its Ω_S = 12 reference row.
+- Run 2's formula on the new rows (`closure_output.txt`): 4.364 036 908 (B = 4, Ω_S = 12) and 4.364 037 026 (B = 5): a step of +1.2 × 10⁻⁷, twelve times the step of the estimate of 9d, most of it again the weight on the highest pseudostates (+1.08 × 10⁻⁷ above K = 10⁵).
+- Cost, and a breach of the 30-minute guide: the two runs took 2345 s (B = 4: matrices 366 s, gradient 118 s, spectrum step 1829 s) and 3183 s (B = 5: matrices 517 s, gradient 163 s, spectrum step 2470 s). In their first quarter of an hour I ran up to six jobs on the four cores, so they were starved. The main process of the B = 4 run used about 27 minutes of processor time and that of the B = 5 run about 40 (the two processes that build the matrices come on top). So even on a free machine a basis of 1660 functions is beyond the 30-minute guide with this solver, and 1456 is at its edge.
+
+### 11b. E′_A, the plain sum: far too slow (`ea_prime.py`, `ea_prime_23S.txt`)
+
+E′_A = ⟨H′_A (ℰ − H)⁻¹′ H′_A⟩ with H′_A of P06 eq. (11). The vector b_n = ⟨Φ_n|H′_A ψ⟩ is H5's `second_order.vectors` (double-precision quadrature, integrations by parts for the two terms with four derivatives). The perturbed function is expanded in the basis of ψ itself and solved in 512-bit arb (`ea_prime.second_order_energy`; tested on an exact identity: for H′ψ = (H − E)φ with φ in the basis, the sum is −⟨φ|H − E|φ⟩, reproduced to 7 × 10⁻⁵¹).
+
+| Ω | N | plain sum, order 6 | order 8 | order 10 |
+|---|---|---|---|---|
+| 4 | 48 | −14.806 420 | −14.806 970 | −14.806 973 |
+| 6 | 118 | −15.540 009 | −15.540 748 | −15.540 757 |
+| 8 | 235 | −15.942 958 | −15.943 638 | |
+| 10 | 411 | | −16.203 564 | |
+
+- The sum falls with Ω, as it must (2³S is the lowest state of its symmetry, so each larger basis lowers a second-order energy), but by 0.73, 0.40 and 0.26 per step. It is nowhere near a limit (the value of 11e is −17.19).
+- Cause: near a nucleus H′_A ψ = −(Z²/4) ψ/r₁² + O(1/r₁), and ∇² ln r = 1/r², so the perturbed function holds −(Z²/2) ln r₁ · ψ. Powers of r₁ times two fixed exponentials describe a logarithm poorly. (Section 9h, step 4, expected this and planned a ladder of large exponents.)
+- ⟨H′_A⟩ = xᵀb/s equals ℰ⁽⁴⁾ of 8b (its Ω = 18 value) to 1.0 × 10⁻⁴ (Ω = 4), 2.5 × 10⁻⁵ (Ω = 6), 1.5 × 10⁻⁶ (Ω = 8) and 2 × 10⁻⁸ (Ω = 10): the right-hand side is the right operator.
+
+### 11c. A transformed sum without the logarithm
+
+With Q = (Z²/2)(ln r₁ + ln r₂), g = [H, Q]ψ = (H − ℰ)Qψ = −½(∇²Q)ψ − ∇Q·∇ψ (both electrons), f = (H′_A − ⟨H′_A⟩)ψ and f̃ = f − g:
+
+  E′_A = ⟨f̃|G′|f̃⟩ − 2⟨ψ|(Q − ⟨Q⟩)|f⟩ + ⟨ψ|(Q − ⟨Q⟩)|g⟩.
+
+- This is an identity for the exact ψ. It is checked in exact rational arithmetic on a 5 × 5 matrix model (`tests/test_w2_r3.py::test_transformed_second_order_sum_algebra`), together with the pieces for Q = λ ln r in SymPy: ∇²Q = λ/r², ∇Q = λ r̂/r, the commutator, ∇²(QF), and why λ = Z²/2 (the 1/r₁² terms of f and g cancel, using Kato's cusp).
+- f̃ has no 1/r₁² term, so its perturbed function has no logarithm at the nuclei, and the second-order part can be expanded in the ordinary basis. The logarithm now sits in two expectation values, ⟨ψ|(Q − ⟨Q⟩)|f⟩ and ⟨ψ|(Q − ⟨Q⟩)|g⟩, which are quadratures over ψ and its derivatives (`ea_prime.vectors_regularized`; ⟨Qψ|H′_A ψ⟩ uses the same integrations by parts as b_n).
+- The second-order part is small: −0.076 155 (Ω = 4), −0.078 963 (Ω = 6), −0.079 035 (Ω = 8), −0.079 067 (Ω = 10). Almost all of E′_A is in the two expectation values, about −2 × 16.896 + 16.682.
+- For the exact state the third term is ½⟨|∇₁Q|² + |∇₂Q|²⟩ = (Z⁴/4)⟨1/r₁²⟩ = 4 Q₁₁, and H5 has Q₁₁ = ⟨1/r₁²⟩ of the same wave functions from its own quadrature (4.170 445 55). That is a check of the logarithmic quadrature that contains no logarithm (last column of `ea_prime_23S.txt`).
+
+### 11d. The quadrature of the two logarithmic integrals
+
+- With H5's `symmetric_rule` the transformed sum at Ω = 4 moved by −2.19 × 10⁻³ from order 6 to order 8 and by −8.7 × 10⁻⁴ from 8 to 10, while the plain sum of the same runs was stable to 3 × 10⁻⁶. Both logarithmic integrals moved by the same amount, and the third term stayed 4.7 × 10⁻³ below 4 Q₁₁ at order 6 (Ω = 6 and 8).
+- Cause: after the powers of r₁ in the measure are used up, the integrands behave like ln r₁ at r₁ = 0. A Gauss–Legendre panel that starts at zero integrates that with an error of about (width)/n², and the rule's first panel of the middle variable is [0, r₁₂/1000]. The observed steps roughly follow 0.18/n².
+- `ea_prime.log_rule` copies the rule and adds panels down to r₁₂ × 10⁻¹² (4% more points; with H5's own panel set it returns the same points and weights, checked). With it the third term is 1.2 × 10⁻⁵ from 4 Q₁₁ at order 8 (Ω = 6, 8 and 10) and 6 × 10⁻⁷ at order 10 (Ω = 6). The transformed sum at Ω = 4 moves by −4.2 × 10⁻⁴ from order 6 to 8 (the size of the order-6 error of the plain sum) and by −1.14 × 10⁻⁵ from 8 to 10; at Ω = 6 the step 8 → 10 is the same −1.14 × 10⁻⁵.
+- `symmetric_rule` itself was not changed (it belongs to H5 and its results do not involve logarithms).
+
+### 11e. The rows, the rule and the value (`ea_prime_23S.json`, `ea_prime_23S.txt`)
+
+Transformed sum with `log_rule` (the rows the rule may use):
+
+| Ω | N | order | E′_A (transformed) | second-order part | ⟨(Q − ⟨Q⟩)f⟩ | ⟨(Q − ⟨Q⟩)g⟩ | third term − 4 Q₁₁ | ⟨H′_A⟩ − ℰ⁽⁴⁾ |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 48 | 8 | −17.183 755 8 | −0.076 154 8 | 16.895 064 8 | 16.682 528 5 | | −1.0 × 10⁻⁴ |
+| 4 | 48 | 10 | −17.183 767 2 | −0.076 154 8 | 16.895 076 2 | 16.682 539 9 | | −1.0 × 10⁻⁴ |
+| 6 | 118 | 8 | −17.189 979 4 | −0.078 963 4 | 16.896 390 6 | 16.681 765 2 | −1.2 × 10⁻⁵ | −2.5 × 10⁻⁵ |
+| 6 | 118 | 10 | −17.189 990 8 | −0.078 963 3 | 16.896 402 0 | 16.681 776 6 | −6 × 10⁻⁷ | −2.5 × 10⁻⁵ |
+| 8 | 235 | 8 | −17.189 664 6 | −0.079 034 9 | 16.896 200 1 | 16.681 770 4 | −1.2 × 10⁻⁵ | +1.5 × 10⁻⁶ |
+| 10 | 411 | 8 | **−17.189 725 1** | −0.079 067 2 | 16.896 214 0 | 16.681 770 2 | −1.2 × 10⁻⁵ | +2 × 10⁻⁸ |
+
+- **Rule** (docstring of `ea_prime_23S.py`; the standing rule of PREREGISTRATION.md section 2): only rows of `log_rule`; value = the transformed sum at the largest Ω, at the highest order run for it; u = twice the step from the next smaller Ω at the same order, plus twice the step between that order and the highest order run, at the largest Ω where both were run. Checks on the rows used: ⟨H′_A⟩ within 10⁻⁴ of ℰ⁽⁴⁾, |⟨ψ|g⟩| below 10⁻⁶ (it is 10⁻⁸ or less).
+- **E′_A = −17.189 725, u = 1.44 × 10⁻⁴** = 2 × 6.05 × 10⁻⁵ (Ω 8 → 10) + 2 × 1.14 × 10⁻⁵ (order 8 → 10 at Ω = 6).
+- The steps in Ω alternate and shrink: −6.22 × 10⁻³, +3.15 × 10⁻⁴, −6.05 × 10⁻⁵.
+- What is known about the remaining error, and not corrected for: (i) order 8 is 1.14 × 10⁻⁵ above order 10, at Ω = 4 and at Ω = 6 alike, so the value is probably too high by about that; (ii) the second-order part must fall as the basis grows, and its last steps are −7.2 × 10⁻⁵ and −3.2 × 10⁻⁵, a factor of only 2.2, so more is to come, in the same direction; (iii) the two expectation values together moved by −3.42 × 10⁻³, +3.86 × 10⁻⁴, −2.8 × 10⁻⁵.
+- How the rule came to be, for the owner to judge: I wrote it into the script after the first transformed row (Ω = 4, order 6) and before any other. I then changed it twice, each time before the rows concerned existed: the quadrature term first compared the two highest orders, which would have understated the error of a value computed at a lower order; and the restriction to `log_rule` rows was added when 11d showed that the first rule does not converge. Neither change used the published value. The value by the rule was −17.189 665 (u 1.5 × 10⁻³, commit d0dc330) when only Ω ≤ 8 existed, and −17.189 725 (u 1.44 × 10⁻⁴, commit d2cc668) with Ω = 10; the comparison was run once, after the second.
+
+### 11f. The comparison (`compare_w2_output.txt`, run after d2cc668 was pushed)
+
+| Term | Ours | u(ours) | Published | ours − published | U | Verdict |
+|---|---|---|---|---|---|---|
+| E′_A (α⁶m) | −17.189 725 | 1.4 × 10⁻⁴ | −17.189 809(10) (P06 Table II) | +8.4 × 10⁻⁵ | 1.5 × 10⁻⁴ | agree |
+
+The other six rows are unchanged (8d, 9g): ln k₀, mα⁵, mα⁴, E_Q, E_R1, E_R2, all "agree". Our value lies above the published one, which is the side that (i) and (ii) of 11e predict. The published u is 10⁻⁵; ours is fourteen times wider, so this agreement tests the formula, the operator and the method to 9 × 10⁻⁶ of the term (U against the value), not yet to the reference's precision. E_B, E_C and E_D (published sum −0.023 678) are still missing, so no mα⁶ total is formed or claimed.
+
+### 11g. Costs measured, and the plan for the next run (replaces 10f)
+
+Costs (one core each, the machine shared with other jobs): Ω = 4: 41 s at order 6, 111 s at order 8, 221 s at order 10; Ω = 6: 334 s at order 8, 621 s at order 10; Ω = 8: 538 s and Ω = 10: 899 s at order 8. `symmetric_rule` has 0.88 million points at order 6 and 4.09 million at order 10. Almost all the time goes into evaluating every basis function with its derivatives at every point (`second_order.basis_fields`: powers and exponentials per function and point), so the cost grows as N × points.
+
+1. **E′_A to 10⁻⁵** (the reference's u):
+   - The two expectation values need ψ and its derivatives only. Write them without the basis functions; then Ω = 12 to 18 at orders 10 and 12 cost minutes.
+   - The second-order part at Ω = 12 and 14 (N = 658 and 988) needs the right-hand side for every basis function: about 40 and 60 minutes at order 10 with today's code. Either evaluate the basis functions with tabulated powers (the S basis has only two exponent pairs, so two exponentials per point suffice), or write a `needs-spark` task.
+   - Its steps fall slowly (−7.2, then −3.2 × 10⁻⁵). A likely cause, not tested: f̃ is still singular where the electrons meet. If the steps do not shrink faster at Ω = 12, look for a second transformation there before spending machine time.
+   - The rule of 11e stays as written.
+2. **E_B, E_C, E_D** (section 7, step 5): second order with ³Pᵉ, ¹Pᵉ and ³Dᵉ intermediate states; new angular bases. Sizes 10⁻² to 10⁻³, so a relative 10⁻³ suffices.
+3. **Bethe logarithm** (10f, steps 2 to 4, with 11a's result): fix the family with Ω_S = 12 and B = 5, test C and Ω_x with it, write its rule before its runs, then the long ladders. Every one of these bases has more than 1660 functions, which is beyond the 30-minute guide in the sandbox (11a): write them as a `needs-spark` task with the exact commands, or first build the faster solver of 10e.
+4. Then the recoil rows and the totals.
