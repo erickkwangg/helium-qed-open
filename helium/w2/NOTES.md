@@ -1718,3 +1718,131 @@ New in this run:
 - **Reading.** The new pieces have stopped moving at Ω = 12. Q₄₀'s steps are −1.75 × 10⁻⁶, +1.20 × 10⁻⁶ and −4.5 × 10⁻⁸: the uneven pair was the end of the convergence, and the rule's u for Q₄₀ is generous by a factor of about fifty. With the new pieces of Ω = 14, δ_M E⁽⁴⁾ would be 0.089 185 132 and E_vi 56.945 687 456, which is 1.3 × 10⁻⁸ below the rule's value.
 - **It changes no value and no u.** The table's rows are the rule's: E_vi = 56.945 687 47 (u 1.29 × 10⁻⁶), δ_M E⁽⁴⁾ = 0.089 185 165 (u 1.2 × 10⁻⁶).
 - **For a later rule.** What limits E_vi is A, that is the noise of the stored Ω = 18 quadratures (6.8 × 10⁻⁷; the step from Ω = 14 to 16 is 1.3 × 10⁻⁸).
+
+## 23. Run 17 (2026-12-16): E_iv of the mα⁶ recoil row: how the tensor second-order sum E_D changes when the nucleus moves
+
+Preregistered work; all numbers are **estimates**. Not blind: PYP16's Table 3 (E_iv = 0.018 48) and run 7's E_D were known to the agent, and one test row was seen before the rule was fixed (23c). The code and the rule were pushed (1ecd632, 12:52:22 UTC) before any production point was started (12:52:27); our number was pushed before `compare_w2.py` was run on it. The order of events is in 23f.
+
+### 23a. Why this run, what E_iv is, and the method (`recoil_e6_iv.py`)
+
+- **No commit of the owner** since run 16, and the tables of R3a do not exist. So item 1 of the plan of 22f: E_iv.
+- **E_iv** (PYP16 = arXiv:1610.04060v1, `herecoil.tex`, eq. label `Eiv`, lines 881 and 882; the e-print was downloaded again, SHA-256 88eda9fe…0965a9ba as before): E_iv = ⟨H_D G (P⃗²/2 − δ_M E) G H_D⟩ + 2⟨H_D G H_D G′ P⃗²/2⟩ with G = (E − H)⁻¹. H_D, the tensor part of the Breit Hamiltonian, has no recoil term (eq. label `51`). The two terms together are the first-order change of run 7's second-order sum E_D = ⟨H_D G H_D⟩ under H + x P⃗²/2: the first is the change of the resolvent (with the energy), the second the change of the state on both sides. So **E_iv = dE_D/dx at x = 0**, with the spin weight 1/3 of run 7, in units of α⁶m²/M. He⁺(1s) has no such term; nothing is subtracted.
+- **The split of run 15: P⃗²/2 = T + p⃗₁·p⃗₂.**
+  - **Stretching part S, exact.** H + tT is the same atom with every length multiplied by 1 + t. The state's energy and every energy of the resolvent are divided by 1 + t, and H_D holds three inverse lengths on each side. So E_D(t) = E_D (1 + t)⁻⁵ and **S = −5 E_D**, from run 7's stored value.
+  - **Mass-polarization part M = dE_D/dκ under H + κ p⃗₁·p⃗₂**, by differences at κ = ±1/100 (and ±2/100) in fixed bases: the state of H + κ p⃗₁·p⃗₂ in the fixed S basis (run 13's exact matrix), and run 7's transformed sum with that state, its energy, and the resolvent of H + κ p⃗₁·p⃗₂ on the ³Dᵉ basis.
+- **What had to be built.**
+  1. **The exact matrix of p⃗₁·p⃗₂ on the ³Dᵉ basis** (`mixed_kernels`, `build_components_de_mp`): the gradient form ⟨F|p⃗₁·p⃗₂|G⟩ = ∫∇₁F·∇₂G = ∫∇₂F·∇₁G with the tensors and the chain rule of `de_states.kernels`, reduced to the same exact rational integrals. The code uses the mean of the two forms.
+  2. **p⃗₁·p⃗₂ acting on a tensor function** T_B s(r₁, r₂, r₁₂) (`generic_operator('mixed')`): Cartesian second derivatives with the chain rule, resolved into the three tensors, as run 7 did for the kinetic energy.
+  3. **The transformed sum for H(t, κ) = H + tT + κ p⃗₁·p⃗₂.** Run 7's identity holds for any U: ⟨f|G|f⟩ = ⟨f − g|G|f − g⟩ − 2⟨f|U⟩ + ⟨g|U⟩ with g = (H(t, κ) − E)U. In the relative coordinate r⃗ = r⃗₁ − r⃗₂, with R⃗ = (r⃗₁ + r⃗₂)/2: T = −∇_r² − ∇_R²/4 and p⃗₁·p⃗₂ = ∇_r² − ∇_R²/4. So the kinetic operator of the relative motion is −(1 + t − κ)∇_r², and the function that removes the 1/r² behaviour of f = Q_D ψ is run 7's U of the perturbed state **divided by 1 + t − κ**. Then g = (1 + t) K U + κ (p⃗₁·p⃗₂ U) + V U − E U. The terms K u and (p⃗₁·p⃗₂) u per primitive are derived by SymPy and stored (`recoil_e6_iv_terms.json`; 28 s).
+  4. **Nested D bases share one quadrature.** The right-hand sides are computed once for the largest ³Dᵉ basis of an S basis; the smaller bases take their entries and the sub-matrices.
+
+### 23b. Checks with a known answer or by an independent route (`tests/test_w2_recoil_e6_iv_slow.py`, ten, slow)
+
+Nine tests of the new pieces passed before any production point was read: seven before the push of the rule, and the last two two minutes after it (12:54; they were still running at the push). A tenth, one tiny row from start to end, was added after the comparison (23b, last item).
+
+- **Exact zeros.** A momentum connects l to l ± 1. Without r₁₂, the kinds 11 and 22 are s·d products and the kind 12 is a p·p product, so p⃗₁·p⃗₂ has no element between two functions of the same type. The kernels give exactly zero for all 80 such pairs tried.
+- **One s·d–p·p element against a six-dimensional integral** done term by term in Cartesian components (angular averages of monomials and factorials, SymPy): equal as rationals, in ratio to an overlap.
+- **The two gradient forms give the same matrix exactly** for six functions with powers of r₁₂ up to 3 (this tests the terms with r₁₂, where ∇₁r₁₂ = −∇₂r₁₂). The four other matrices equal those of `de_states`.
+- **The exact matrix against a quadrature of Φ_m : (p⃗₁·p⃗₂ Φ_n)** with the operator of item 2: sixteen elements agree to 1.4 × 10⁻⁸ of the largest (quadrature error at order 8; run 7's kinetic test had 1.7 × 10⁻⁸). The two derivations share only the tensors.
+- **The copied operator code reproduces run 7's kinetic operator** coefficient by coefficient; **K u + V u equals run 7's stored g₀ exactly**; the stored terms equal a fresh derivation.
+- **⟨Φ_n|g⟩ = ⟨(H + tT + κ p⃗₁·p⃗₂ − E)Φ_n|U⟩** for five basis functions at t = 0.03, κ = 0.05, with U divided by 1 + t − κ: the left side has the operators acting on the singular U, the right side on the regular Φ_n. They agree inside the test's bound of 2 × 10⁻⁶ (quadrature). At t = κ = 0 the new function returns run 7's numbers to 10⁻¹³.
+- **The cancellation where the electrons meet:** with U divided by 1 + t − κ, |f − g|/|f| falls by ten when r falls by ten (six directions, t = 0.02, κ = 0.05). Without the division it stays near |t − κ| = 0.03 (the test asks for between half and twice that), as it must.
+- **One tiny row from start to end** (Ω_S = 4, Ω_D = 2, order 6; added after the comparison, with bounds from its measured values): at κ = 0 the production code returns the transformed sum of run 7's function to 2 × 10⁻¹²; E_D(0) = −0.003 822 258, three-point M = −0.000 743 478; scaling errors 1.5 × 10⁻² (transformed) and 2.5 × 10⁻² (plain) in that tiny S basis.
+
+### 23c. The rule (docstring of `recoil_e6_iv.py`), fixed in 1ecd632 before any production point
+
+- Quadrature: `ea_prime.log_rule`, order 8, as run 7's rows. h = 1/100; t = 1/1000.
+- **Points:** Ω_S = 12 (658 functions) with Ω_D = 4, 6, 8 (153, 370, 730 functions) at κ = 0, ±h; Ω_S = 10 (411 functions) with Ω_D = 4, 6 at κ = 0, ±h, ±2h and t = ±1/1000.
+- **S = −5 E_D** with E_D and u(E_D) of `ed_23S.json` (run 7's rule); u(S) = 5 u(E_D).
+- **M:** the three-point derivative at (Ω_S, Ω_D) = (12, 8). u(M) = twice |M₃(12, 8) − M₃(12, 6)|, plus twice |M₃(12, 6) − M₃(10, 6)|, plus |M₅(10, 6) − M₃(10, 6)| (the three-point formula's error where both formulas exist), plus (the scaling check's relative error at (10, 6)) × |M|. The docstring gives the general wording for other sets of points.
+- **E_iv = S + M; u = u(S) + u(M).**
+- **No value if** a point is missing; or the transformed sum at κ = 0 differs from run 7's stored row of the same bases by more than 2 × 10⁻¹²; or |Hellmann–Feynman| > 10⁻⁹ where five points exist; or at any κ the plain sum does not lie above the transformed one.
+- Reported and not in u: the scaling check in full (its error × |S|); the plain sum's derivative.
+- Compared, after our number is pushed: E_iv against PYP16 Table 3 (a target record).
+- **Seen by the agent before the rule was pushed:** PYP16's 0.018 48; run 7's E_D, so S = +0.019 237 8 and with it what M must be for agreement (about −0.000 76, to the 5 × 10⁻⁶ of the printed rounding); and **one test row, stored nowhere** (Ω_S = 6, 118 functions; Ω_D = 2 and 4; order 8; κ = 0, ±h; t = ±1/1000): E_D(0) = −0.003 819 848 and −0.003 846 128; three-point M = −0.000 738 3 and −0.000 756 2, so S + M = 0.018 500 and 0.018 482 (my arithmetic); scaling errors 4.2 × 10⁻³ and 3.1 × 10⁻⁴ (4.0 × 10⁻² and 2.5 × 10⁻³ for the plain sum); three-point dE/dκ 4.8 × 10⁻⁷ above the exact ⟨p⃗₁·p⃗₂⟩. **So I knew, before fixing the rule, that a tiny basis already lands within 2 × 10⁻⁶ of the printed value.** Nothing in the method was changed after that row; the row was the first run of the finished code.
+- **How the points were chosen:** by what fits one run. The value row has three points because each point at Ω_D = 8 costs five to six minutes after thirteen minutes of exact matrices; five points and the stretched states were put at Ω_S = 10, Ω_D ≤ 6.
+
+### 23d. The points, and E_iv by the rule (`recoil_e6_iv_rows/s*_*.json`, `e6_recoil_iv_23S.json`, `.txt`)
+
+S = −5 E_D = **0.019 237 808 (u 1.26 × 10⁻⁶)**, from run 7's E_D = −0.003 847 561 693 (u 2.52 × 10⁻⁷).
+
+| Ω_S | Ω_D | E_D at κ = 0 (transformed) | M, three-point | M, five-point | scaling error (relative) |
+|---|---|---|---|---|---|
+| 10 | 4 | −0.003 846 077 388 | −0.000 756 042 310 | −0.000 755 982 688 | 1.14 × 10⁻⁴ |
+| 10 | 6 | −0.003 847 435 658 | −0.000 757 340 663 | −0.000 757 280 802 | 8.25 × 10⁻⁵ |
+| 12 | 4 | −0.003 846 077 387 | −0.000 756 042 163 | | |
+| 12 | 6 | −0.003 847 435 636 | −0.000 757 340 511 | | |
+| 12 | 8 | −0.003 847 561 691 | **−0.000 757 470 414** | | |
+
+- **Every guard holds.** At κ = 0 the five rows equal run 7's stored rows in all twelve decimals. Hellmann–Feynman at Ω_S = 10: −9.6 × 10⁻¹¹ (guard 10⁻⁹; the five-point formula's own error, as in runs 15 and 16). The plain sum lies above the transformed one at every point, and both the plain sum and the second-order part fall as Ω_D grows.
+- **Value by the rule: M = −0.000 757 470 4 with u(M) = 3.8 × 10⁻⁷**, and **E_iv = S + M = 0.018 480 338 with u = 1.64 × 10⁻⁶** (α⁶m²/M; 0.047 kHz).
+  - In u(M): the D basis 2.6 × 10⁻⁷ (twice the step −1.30 × 10⁻⁷ from Ω_D = 6 to 8); the S basis 3 × 10⁻¹⁰; the three-point formula 6.0 × 10⁻⁸; the scaling term 6.2 × 10⁻⁸.
+  - **u is 77 % run 7's**: 1.26 × 10⁻⁶ of the 1.64 × 10⁻⁶ is five times the u of E_D, whose rule left out Ω_D = 10. A sharper E_D would sharpen E_iv by the same factor.
+- **The mass-polarization part is −3.9 % of the stretching part.** Its steps in Ω_D at Ω_S = 12: −1.298 × 10⁻⁶, then −1.299 × 10⁻⁷, a factor 10.0. They are about as large as the steps of E_D itself (−1.358 × 10⁻⁶ and −1.26 × 10⁻⁷, 13c), so the derivative converges like the sum. If the steps go on falling by ten, about −1.4 × 10⁻⁸ is still to come, inside u.
+- **The three-point formula's error is known and not corrected.** At (10, 6) the five-point value lies 6.0 × 10⁻⁸ above the three-point one, and the same at (10, 4). The rule holds this in u; it does not move the value. (With it, E_iv would be 0.018 480 398; the diagnostic pair of 23h measures it at (12, 8).)
+- **The check with a known answer** (reported; in u only through the scaling term). At (10, 6) the stretched states give E_D(t)(1 + t)⁵/E_D(0) − 1 = +8.2 × 10⁻⁸ and −8.3 × 10⁻⁸ at t = ±1/1000: a derivative by differences in these bases would be wrong by 8.25 × 10⁻⁵ of E_D. Applied to the stretching part that is 1.6 × 10⁻⁶, which is why the stretching part is taken exactly. For the plain sum the same error is 8.5 × 10⁻³ at (10, 6) and 2.6 × 10⁻³ at (10, 4): a hundred times worse, and not falling.
+- **The plain sum's derivative** (reported only): −0.000 682 40, −0.000 719 89, −0.000 733 73 at Ω_D = 4, 6, 8 (Ω_S = 12), still 3 % from the transformed value, as the plain E_D is 2 % from its own.
+- The exact ⟨p⃗₁·p⃗₂⟩ of the two S bases: 0.007 442 130 706 (both; they differ by 1.8 × 10⁻¹³).
+- **The four parts computed so far:** E_iv + E_v + E_vi + E_vii = −12.951 048 9 (the four u add to 6.2 × 10⁻⁵, nearly all from E_vii); the four printed values add to −12.951 04. The sum is not a row of the table.
+
+### 23e. The comparison (`compare_w2_output.txt`; run after f70aae9 was pushed)
+
+- **New row "E_iv of E^(6,1)":** ours 0.018 480 338 (u 1.6 × 10⁻⁶) against PYP16 Table 3's 0.018 48. The difference is +3.4 × 10⁻⁷ with U = 6.6 × 10⁻⁶ (the reference's half last digit, 5 × 10⁻⁶, plus our u): **agree**.
+- **Where the table stands. Twenty-five rows have a value: twenty-four agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value.** Four of its seven parts are compared and agree: E_iv, E_v (run 15), E_vi (run 16) and E_vii (run 13). The three others, E_i, E_ii and E_iii (published 1.190 05, 0.044 46, 0.025 11), are not computed. This is not a gate decision.
+- **What the row does and does not say.** It tests the derivative of one second-order sum to 2 × 10⁻⁵ of its size (the difference is 3.4 × 10⁻⁷ of 0.0185), and with it the split into a stretching and a mass-polarization part for second-order sums, which E_i, E_ii and E_iii will use. Our u is a third of the reference's rounding, so the statement is as sharp as the printed value allows. E_iv is the smallest of the seven parts: 0.047 kHz.
+- **Not blind.** See 23c and 23f.
+
+### 23f. Order of events (UTC)
+
+1. 12:30 to 12:36: journal, task entry, section 22, the codes of runs 7, 13 and 15. No owner commit since run 16; no tables of R3a. 12:32: PYP16 downloaded again (same SHA-256).
+2. 12:36 to 12:40: `recoil_e6_iv.py`; 12:38: the terms derived and stored.
+3. 12:40:45: the tests of the new pieces started. 12:40:50 to 12:45:50: the one test row (23c). I read its three κ points at 12:44:40 and its stretched states at 12:45:50.
+4. 12:42:53 and 12:46:21: two tests failed, each on a wrong line of the test and not of the code (23g, my mistakes 1 and 2). Corrected and run again.
+5. **12:52:22: 1ecd632 pushed, the code and the rule. 12:52:27: five production processes started.** Seven of the nine tests had passed. 12:54:25: the last two passed.
+6. 13:01 to 13:11: the seven points of Ω_S = 10 stored. I read them as they came; by 13:07 I had M₅(10, 6) = −0.000 757 28 and S + M = 0.018 480 5 by hand. 13:11 to 13:12: the three points of Ω_S = 12 stored.
+7. **13:12:24: the rule applied. 13:12:46: f70aae9 pushed, our number. 13:12:50: `compare_w2.py`.** Its table is in 8b0db75 (13:13:07).
+8. 13:13:27: one diagnostic pair outside the rule started (23h). 13:13:29: the two table tests and the six tests of the stored points passed, on the tree already pushed (23g, my mistake 5).
+9. 13:13:47 to the end: the fast tests (558 passed, 6 skipped, at 13:28), the tiny row of 23b, these notes, the task entry, the claim and the journal. 13:27: the diagnostic pair stored and read (23h); one test that reads it. 13:28: the new slow test file started once more in full, on its final text.
+
+### 23g. Items for the owner, my own mistakes, and the plan for the next run (replaces the plan of 22f)
+
+- **Items for the owner** (decisions, not work an agent can do):
+  1. **The rule was written knowing the published E_iv, the stretching part, and one test row that already gave 0.018 482** (23c). The comparison is not blind and could hardly fail after that row; what the production points add is the size of u.
+  2. **I read the points of Ω_S = 10 as they came**, before the rule was applied (23f, item 6). The rule was fixed and pushed by then.
+  3. **Two of the nine tests were still running when the rule was pushed and the production started.** They passed two minutes later. Had one failed, the points would have been void.
+  4. **u(E_iv) is mostly run 7's u(E_D)** (23d). E_D at Ω_D = 10 (item 4 of 13f, never run) would sharpen both.
+  5. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. Four of its seven parts have a value. To stop, say so in the task entry or set R3 to `blocked`.
+  6. **The factor π of 19f** is unchanged: it still needs an independent reading. I contacted nobody.
+  7. **Target records.** PYP16's two operator tables have none.
+  8. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+- **My own mistakes in this run:**
+  1. One new test asserted that all 36 elements of a small p⃗₁·p⃗₂ matrix are non-zero. Two diagonal ones are exactly zero, by the very selection rule the next test checks. The test now names them.
+  2. One new test took its tolerance relative to an element that is exactly zero. It is now relative to the largest element.
+  3. The test row printed nothing for five minutes: output to a file is buffered. I read its result files instead; the production ran unbuffered.
+  4. I estimated four minutes for the exact matrices of the largest bases. With five processes on two physical cores they took thirteen.
+  5. I pushed the comparison commit (8b0db75) twenty seconds before running the two table tests it changes. They passed.
+  6. The first push of our number stopped at `git pull --rebase` because two unfinished edits were in the tree (the same slip as in run 16). Nothing was compared before the push went through.
+  7. The tiny end-to-end test failed on its first run on a bound I had guessed (the plain sum's scaling error is 1.7 times the transformed one's in that basis, not three times). Its bounds are now the measured values.
+- **Plan for the next run.** Three parts are left (published 0.044 46, 0.025 11, 1.190 05 for E_ii, E_iii, E_i).
+  1. **E_ii and E_iii** (eq. labels `Eii`, `Eiii`): the same split on the ³Pᵉ basis of `pe_states.py`. Stretching parts −5 E_B and −5 E_C from the stored values. New: (a) the exact matrix of p⃗₁·p⃗₂ on the ³Pᵉ basis (the route of `mixed_kernels`, with the axial vector of `pe_states.kernels`); (b) p⃗₁·p⃗₂ on a function n⃗ s (the route of `generic_operator`); (c) run 6's transformed sums at H(t, κ). **Check first which factor each part of run 6's U needs:** the parts that cancel a singularity where the electrons meet are divided by 1 + t − κ as here, but a part that cancels one at a nucleus sees the kinetic operator −(1 + t)∇₁²/2 there and is divided by 1 + t; the test of 23b (the cancellation with the scaled U) decides it; (d) the cross terms 2⟨H_B G δ_M H_B⟩ and 2⟨H_C G δ_M H_C⟩ with δ_M H_B, δ_M H_C = (Z/2)(r⃗₁/r₁³ ± r⃗₂/r₂³) × P⃗ times the spin factors (eq. labels `49`, `50`): new right-hand sides, the same resolvent.
+  2. **E_i** (eq. label `Ei`): the same for H_R (eq. label `61`), whose terms have different numbers of inverse lengths, and δ_M H_R (eq. label `62`); it builds on the E′_A code of runs 5 to 11 and is the largest. Last.
+  3. **ln k₀** by its rule (docstring of `bethe_family_spark.py`) when the tables of R3a exist; push the value, then compare.
+  4. Optional: E_D at Ω_D = 10 with its two rounding diagnostics, by run 7's rule; it sharpens E_D and E_iv.
+  5. Costs to plan with (five processes on four logical cores): exact matrices 270 s (Ω_S = 10 with Ω_D = 6) and 800 s (Ω_S = 12 with Ω_D = 8); a point 150 to 215 s and 290 to 360 s. Give each process more than one point: the matrices are built once per process.
+
+### 23h. One diagnostic pair outside the rule: κ = ±2h at Ω_S = 12 (`recoil_e6_iv_rows/diagnostic_s12_k2.json`, `diagnostic_s12_k-2.json`)
+
+- **Why.** The rule's value is a three-point derivative, and its allowance for that formula's error comes from the smaller bases (10, 6). Two cores were free after the comparison.
+- Started at 13:13:27, after the comparison (13:12:50). Stored at 13:27 under names the rule does not read. No rule reads it; one test does.
+- **With the pair the five-point derivative exists at the value's bases:**
+
+| Ω_D (Ω_S = 12) | 4 | 6 | 8 |
+|---|---|---|---|
+| M, three-point (the rule's) | −0.000 756 042 163 | −0.000 757 340 511 | −0.000 757 470 414 |
+| M, five-point | −0.000 755 982 540 | −0.000 757 280 650 | −0.000 757 410 533 |
+| five-point − three-point | +5.96 × 10⁻⁸ | +5.99 × 10⁻⁸ | +5.99 × 10⁻⁸ |
+
+- **Reading.** The three-point formula's error at (12, 8) is 5.988 × 10⁻⁸; the rule's term, taken from (10, 6), is 5.986 × 10⁻⁸. So that term of u was the right size. With the five-point M, E_iv would be 0.018 480 398, which is 6.0 × 10⁻⁸ above the rule's value and well inside its u (1.64 × 10⁻⁶).
+- Hellmann–Feynman at Ω_S = 12 with the five energies: −9.6 × 10⁻¹¹.
+- **It changes no value and no u.** The table's row is the rule's: E_iv = 0.018 480 338 (u 1.64 × 10⁻⁶).
+- Cost: exact matrices 512 and 538 s, points 266 and 235 s (two processes beside the fast tests).

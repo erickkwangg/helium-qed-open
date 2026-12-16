@@ -276,3 +276,27 @@ def test_singular_terms_cancel_with_the_scaled_u():
             assert fine < 0.01 and 9 < coarse / fine < 11, (R, s, coarse, fine)
             unscaled = ratio(R, s, 1e-4, 1.0)
             assert 0.5 * abs(t - kappa) < unscaled < 2 * abs(t - kappa), (R, s, unscaled)
+
+
+def test_a_tiny_row_from_start_to_end(tmp_path):
+    """Omega_S = 4 (48 functions), Omega_D = 2 (43 functions), quadrature order 6: five points through
+    the production code. (1) At kappa = 0 it returns the transformed sum of run 7's function for the
+    same bases. (2) A known answer: the stretched states follow E_D(t) (1 + t)^5 = E_D(0) as well as
+    this tiny basis allows, and far better for the transformed sum than for the plain one.
+    (3) The mass-polarization part has the sign and the size of the production value."""
+    from states import solve_state
+    riv.run_points(4, [2], ["k0", "k1", "k-1", "t1", "t-1"], row_dir=tmp_path, n=6)
+    points = riv.load_points(tmp_path)[4]
+    assert points["k0"]["N_S"] == 48 and points["k0"]["rows"]["2"]["N_D"] == 43
+    q = riv.row_quantities(points, 2)
+    old = ed.second_order(solve_state("2^3S", 4), 2, n=6, rule="log", log=lambda *a: None)
+    assert abs(float(q["E_D0"]) - float(old["transformed"])) < 2e-12
+    plain = riv.row_quantities(points, 2, key="plain")
+    print(f"E_D(0) = {float(q['E_D0']):.12f}, M three-point = {float(q['M_three']):.9f}, scaling error "
+          f"{float(q['scaling_error']):.3e} (plain sum: {float(plain['scaling_error']):.3e})")
+    # measured in run 17: E_D(0) = -0.003822258001, M = -0.000743478, scaling errors 1.54e-2 and 2.55e-2
+    # (this S basis is tiny; with Omega_S = 6 and Omega_D = 4 the first is 3.1e-4, in production 8e-5)
+    assert abs(float(q["E_D0"]) + 0.003822258001) < 1e-10 and abs(float(q["M_three"]) + 0.000743478) < 1e-8
+    assert float(q["scaling_error"]) < 2e-2 and float(plain["scaling_error"]) > 1.3 * float(q["scaling_error"])
+    energy = {k: float(points[k]["E"]) for k in ("k1", "k-1")}
+    assert abs((energy["k1"] - energy["k-1"]) / 0.02 - float(points["k0"]["p1p2_exact"])) < 2e-6

@@ -115,3 +115,28 @@ def test_rule_on_the_stored_points_gives_the_stored_value():
     assert stored["rule_outcome"] == "the row Omega_S = 12, Omega_D = 8, three-point"
     # the stretching part is 96 % of the sum's size and the mass-polarization part lowers it by 4 %
     assert 0.0192 < s_part < 0.0193 and -0.0008 < m < -0.0007
+
+
+def test_diagnostic_pair_outside_the_rule():
+    """kappa = +-2h at Omega_S = 12, started after the comparison (13:13:27 UTC) and stored under names
+    the rule does not read. With them the five-point derivative exists at the value's bases: it lies
+    5.99e-8 above the three-point value of the rule, and the rule's term for the difference formula,
+    taken from (10, 6), is 5.99e-8. The value and u are not changed by it."""
+    points = _points()
+    assert "k2" not in points[12] and "k-2" not in points[12]
+    extra = {m: json.loads((riv.ROW_DIR / f"diagnostic_s12_k{m}.json").read_text()) for m in (2, -2)}
+    for m, p in extra.items():
+        assert p["omega_S"] == 12 and p["quadrature_n"] == 8 and p["rule"] == "log" and p["point"] == f"k{m}"
+    res = riv.apply_rule(points)
+    for od, expected in ((4, 5.962e-8), (6, 5.986e-8), (8, 5.988e-8)):
+        d1 = _value(points, 12, "k1", od) - _value(points, 12, "k-1", od)
+        d2 = float(extra[2]["rows"][str(od)]["transformed"]) - float(extra[-2]["rows"][str(od)]["transformed"])
+        m3, m5 = d1 / (2 * H), (8 * d1 - d2) / (12 * H)
+        assert abs((m5 - m3) - expected) < 2e-11
+    assert abs(float(res["u_M_terms"]["difference_formula"]) - 5.986e-8) < 1e-11
+    assert abs(m5 + 0.000757410533) < 1e-12                                # five-point M at (12, 8)
+    # Hellmann-Feynman at Omega_S = 12 with the five energies
+    e = {m: float(points[12][f"k{m}"]["E"]) for m in (1, -1)}
+    e.update({m: float(p["E"]) for m, p in extra.items()})
+    hf = (8 * (e[1] - e[-1]) - (e[2] - e[-2])) / (12 * H) - float(points[12]["k0"]["p1p2_exact"])
+    assert abs(hf) < 1e-9
