@@ -215,3 +215,28 @@ def test_stored_rows_pass_their_checks_and_the_rule_gives_the_stored_values():
     assert not any(k.startswith("E51") for k in v) and "not computed" in e["what"]
     # c1 is -(4 Z/3) D: the coefficient of ln k0 in the infinite-mass row, by construction
     assert abs(float(e["c1"]) + 4 * 2 / 3 * float(v["Q1"]) / (2 * math.pi)) < 1e-12
+
+
+def test_formula_check_is_labelled_and_regenerates(capsys):
+    """The formula check of the m alpha^5 recoil row uses a PUBLISHED Bethe-logarithm coefficient
+    (K19 Table 2); its output says so and is not a row of the comparison table."""
+    import compare_w2 as cw
+    import recoil_e5_formula_check as fc
+
+    committed = (W2 / "recoil_e5_formula_check_output.txt").read_text()
+    try:
+        fc.main()
+        assert (W2 / "recoil_e5_formula_check_output.txt").read_text() == committed
+    finally:
+        (W2 / "recoil_e5_formula_check_output.txt").write_text(committed)
+    capsys.readouterr()
+    assert "NOT the gate comparison" in committed and "K19" in committed
+    assert str(fc.K19_A1_23S) == "0.004785558"
+    # the comparison table lists the m alpha^5 and m alpha^6 recoil rows as not computed
+    table = (W2 / "compare_w2_output.txt").read_text()
+    for label in ("E^(5), (m/M)^1", "E^(6), (m/M)^1"):
+        line = [ln for ln in table.splitlines() if ln.startswith(label)]
+        assert len(line) == 1 and "not computed yet" in line[0]
+    assert not (W2 / "e5_recoil_23S.json").exists() and not (W2 / "e6_recoil_23S.json").exists()
+    assert [r[0] for r in cw.ROWS[-5:]] == ["E^(2), (m/M)^1", "E^(2), (m/M)^2", "E^(2), (m/M)^3",
+                                           "E^(5), (m/M)^1", "E^(6), (m/M)^1"]

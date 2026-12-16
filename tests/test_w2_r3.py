@@ -179,12 +179,17 @@ def test_committed_text_outputs_regenerate(capsys):
     capsys.readouterr()
     # run 1 left two rows open (ln k0 and m alpha^5); run 2 filled them and added E^(4) and E_Q;
     # run 3 enlarged u of ln k0 by run 2's rule (one more Omega_bulk step), verdicts unchanged
-    assert committed.count("not computed yet") == 0
+    # run 12: the recoil rows were added. The three nonrelativistic ones have values; the m alpha^5 and
+    # m alpha^6 recoil rows are listed as not computed (NOTES.md 18). Before run 12 this count was 0
+    assert committed.count("not computed yet") == 2
     # seven rows since run 5 (E'_A added); nine since run 6 (E_B and E_C added); thirteen since run 7
     # (E_D, and the m alpha^6 subtotal, total and total in MHz formed from the stored rows)
     # run 11: fifteen rows. The project's E'_A row is now the sum with three terms taken out (Omega = 13); the
     # sums with two terms and with one term follow it as cross-checks (NOTES.md 17). Fourteen rows agree
-    assert committed.count(" agree ") == 14 and "disagree" not in committed and "inconclusive" not in committed
+    # run 12: eighteen rows with a value. The three new ones (E^(2) at (m/M)^1, ^2, ^3) agree, so seventeen agree
+    assert committed.count(" agree ") == 17 and "disagree" not in committed and "inconclusive" not in committed
+    recoil = [line for line in committed.splitlines() if line.startswith("E^(2), (m/M)^")]
+    assert len(recoil) == 3 and all(" agree " in line for line in recoil)
     # run 8: the E'_A sum with one term taken out is kept as a cross-check. It is the only row that is
     # 'in between' (NOTES.md 14f), and still is after run 11
     between = [line for line in committed.splitlines() if " in between " in line]

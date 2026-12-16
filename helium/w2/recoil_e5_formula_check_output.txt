@@ -1,0 +1,9 @@
+R3 (W2), run 12: FORMULA CHECK of the m alpha^5 recoil row of helium 2^3S. NOT the gate comparison:
+y is K19's published a_1 (arXiv:1905.08248v2, Table 2, row 2^3S), not a number of this project.
+
+c0 = -0.787918555 MHz (u 1.4e-4);  c1 = -2.468350875 MHz per unit of y
+y = a_1 = 0.004785558  ->  c1 * y = -0.011812436 MHz
+c0 + c1 * y = -0.799731 MHz (u 1.4e-4, from c0 and the last digit of a_1)
+printed: -0.800 MHz (PYP21 Table 6 (tab:5), row '$\alpha^5$' in the 2^3S block, column '(m/M)^1'; u(ref) 5.0e-4, half last digit)
+difference +2.69e-4 MHz;  U = 6.4e-4;  by the section 2 rule this would read 'agree' (a formula check, not a verdict on a row of ours)
+without the mass-polarization part of the Bethe logarithm (y = 0): -0.787919 MHz

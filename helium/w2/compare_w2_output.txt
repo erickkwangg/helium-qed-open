@@ -17,3 +17,8 @@ E_R1                    3.625397493559193     7.9e-8               3.625397    5
 E_R2                    0.032330747489344    7.0e-10               0.032331    5.0e-7    -2.53e-7    5.0e-7  agree  [alpha^6 m; u(ref): half last digit; P06 Table 2 (TBL2), row '$E_{R2}$', column '2^3S']
 E^(6) total             3.496344962000000     2.4e-6           3.496351(10)    1.0e-5    -6.04e-6    1.2e-5  agree  [alpha^6 m; u(ref): printed; P06 Table 2 (TBL2), row 'Total', column '2^3S']
 E^(6), (m/M)^0         65.234993000000000     4.4e-5                 65.235    5.0e-4    -7.00e-6    5.4e-4  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^6$' in the 2^3S block, column '(m/M)^0']
+E^(2), (m/M)^1     164775.354137812876172     4.9e-7             164775.354    5.0e-4    +1.38e-4    5.0e-4  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^2$' in the 2^3S block, column '(m/M)^1']
+E^(2), (m/M)^2        -30.620076553517660     1.0e-9                -30.620    5.0e-4    -7.66e-5    5.0e-4  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^2$' in the 2^3S block, column '(m/M)^2']
+E^(2), (m/M)^3          0.006354432358212    2.1e-12                  0.006    5.0e-4    +3.54e-4    5.0e-4  agree  [MHz; u(ref): half last digit; PYP21 Table 6 (tab:5), row '$\alpha^2$' in the 2^3S block, column '(m/M)^3']
+E^(5), (m/M)^1           not computed yet                            -0.800
+E^(6), (m/M)^1           not computed yet                            -0.030
