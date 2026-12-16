@@ -2147,3 +2147,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Two blindness slips. Printing the ends of CLAIMS.md and JOURNAL.md showed me two of the lead's recoil numbers (E_i and the mα⁶ recoil row). It also showed that the lead marks E_iii "disagree" and has two open questions on PYP16. My later checks of those items are not blind; NOTES.md section 0 says so.
 - Next: E′_A on a basis with large exponents, using P06's form or long double. Then E_B, E_C, E_D (new bases for even-parity P and D states). Then ln k₀ and the mα⁵ row, then the recoil rows. The comparisons with R3 and the papers come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-16 17:57 UTC — R3c Blind check of the W2 lower orders (run 1, addition)
+- Did: Let the last trial of E′_A finish: the large-exponent basis with the inputs in long double.
+- Found: It is stable: a change of 1 part in 10¹⁷ in the inputs moves it by only 3 in 10⁶, where the same basis in double precision gave nonsense. This is the route for the next run. Its number is in NOTES.md section 4. It is still not a value: no rule for E′_A's value and u was fixed before it ran.
+- Next: Write that rule first, then run a series of these bases.
+- Status: in progress
