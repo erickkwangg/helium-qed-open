@@ -655,6 +655,65 @@ Value and u (an estimate):
 - Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are
   pushed.
 
+## 4n. Outcome of rule EA-4 (run 6)
+
+The b vectors of E12 and E14 were recomputed with run 5's code and arguments (started 22:25:50 UTC, before the rule
+was written; done 22:50 and 22:58). This time they are kept in `out/b_vectors/sep_single_1[24]_R8_*_ladder4_b.npz`,
+so a later run can solve again without the 25 to 35 minutes of quadrature. The plain values reproduce run 5's within
+2.0e-11 (E12: -17.189 655 960 718) and 1.0e-7 (E14: -17.189 676 361, whose noise probes move it by 1.3e-3). So b is
+not bitwise reproducible from run to run (cause not looked into); for E12 that is far below its noise level.
+
+Conditioned solves (`ea_cond.py`, started 22:50:58 for E12 and 22:58:18 for E14, after the rule was pushed at
+22:30:20; `out/eacond_single_1[24]_R8_*_ladder4.json`; noise = the larger shift of the two probes):
+
+| tau | E12: kept of 629 | E12(tau) | noise | E14: kept of 854 | E14(tau) | noise |
+|---|---|---|---|---|---|---|
+| 0 (all) | 629 | -17.189 655 961 | 4.3e-8 | 854 | -17.189 676 361 | 1.3e-3 |
+| 1e-8 | 280 | -17.189 487 204 | 4e-15 | 309 | -17.189 483 385 | 0 |
+| 1e-9 | 321 | -17.189 519 489 | 4e-15 | 356 | -17.189 527 546 | 4e-15 |
+| 1e-10 | 362 | -17.189 560 945 | 1e-14 | 405 | -17.189 558 015 | 7e-15 |
+| 1e-11 | 400 | -17.189 585 563 | 1e-14 | 448 | -17.189 583 926 | 1e-14 |
+| 1e-12 | 436 | -17.189 598 503 | 4e-14 | 493 | -17.189 592 659 | 1e-14 |
+| 1e-13 | 473 | -17.189 616 600 | 1.8e-13 | 540 | -17.189 615 550 | 1.4e-13 |
+| 1e-14 | 501 | -17.189 627 462 | 5.9e-13 | 581 | -17.189 623 968 | 8.9e-14 |
+
+**Outcome (`ea_rule4.py`, `out/ea_rule4.json`): no value. G5 and G8 fail.** tau* = 1e-14: every tau of T moves E14
+by at most 1.4e-13, so G1' passes. But dropping functions costs far more than the rule allows. At E12 the measured
+cost |E12(1e-14) - E12(0)| is 2.85e-5, against the estimate 2|E12(1e-14) - E12(1e-13)| = 2.17e-5 (G8). And E14(tau*)
+lies 3.2e-5 above E12(0), so the psi step changes sign (s2 = +3.2e-5 against s1 = -3.0e-5; G5). G0 to G4, G6 and G7
+pass. As the rule says, the next run writes a new rule and says that it knows these points.
+
+Diagnostic outside the rule, read after the outcome (`--taus`, `out/eacond_*_diag15to18.json`, `*_diag19to21.json`):
+
+| tau | E12 kept | E12(tau) | noise | E14 kept | E14(tau) | noise |
+|---|---|---|---|---|---|---|
+| 1e-15 | 526 | -17.189 637 917 | 6.7e-13 | 622 | -17.189 647 278 | 3.5e-12 |
+| 1e-16 | 545 | -17.189 645 335 | 9.2e-13 | 658 | -17.189 651 966 | 4.5e-12 |
+| 1e-17 | 559 | -17.189 647 588 | 2.6e-12 | 685 | -17.189 659 675 | 4.0e-12 |
+| 1e-18 | 568 | -17.189 650 234 | 1.1e-11 | 697 | -17.189 661 838 | 1.8e-11 |
+
+Below 1e-18 the long-double pivoting takes no more functions (at 1e-19 to 1e-21 the subsets stay at 568 and 697): the
+residuals of the rest are below what long double resolves.
+
+What this shows:
+- Dropping near-duplicate functions does cure the rounding problem: down to residual 1e-18 the probes move E12 and
+  E14 by at most 2e-11, against 4e-8 and 1.3e-3 on the full bases.
+- But the dropped directions carry a real part of the response. The value keeps falling as tau falls, with steps that
+  do not shrink steadily (at E12 from 1e-13 down: -1.1e-5, -1.05e-5, -7.4e-6, -2.3e-6, -2.6e-6), and at the last
+  subset long double can resolve, E12 still lies 5.7e-6 above its full-basis value. So these directions cannot be
+  dropped at the 1e-6 level; long double cannot resolve them, yet they matter.
+- In the separate-bases design the response basis grows with psi's basis. So the "psi steps" of 4i, 4j and 4l mix a
+  better psi with a richer response, and the near-null directions of S(m) are part of that richer response.
+
+For rule EA-5 (next run; fixed before its points), two routes:
+- (a) b beyond long double (for example double-double sums of the monomials r1^a r2^b r^c, whose rounding is what
+  breaks the near-dependences; the exponential factors are common to a pair and do not), so the full basis can be kept;
+- (b) a response basis that does not need near-dependent high powers: leave psi's own basis out of the response
+  (the border projects psi out anyway, as `ea_cond.py` does for subsets) and use a well-conditioned set of several
+  exponent pairs at moderate degree, plus the steep and deep pairs, with its own convergence direction. Then the psi
+  direction changes only psi. A first check of (b): psi = S(12), such a response, against E12(0) = -17.189 655 96.
+The E16 check of EA-3 and EA-4 stays moot until then.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,
@@ -755,6 +814,31 @@ for the triplet psi goes like 1/r² as r = r12 -> 0, and powers of r12 follow th
 E_C, whose G_C has the + sign, converges faster. The noise probe passes for E_B and, narrowly, fails for E_C at
 n = 8 (1.2e-9 against the 1e-9 of 5c): for larger n, b needs long double. For rule EB-1 (next run): a longer degree
 series (n to 10 or 12, b in long double), and a test of the r12 behaviour of the response.
+
+## 5e. Run 6: why E_B converges slowly in degree (analysis only; no new point)
+
+Near the electron-electron coalescence (r = r12 -> 0, r1 and r2 -> R), the triplet psi goes like g(R) (r1 - r2) with
+r1 - r2 ~ R-hat . r (r the vector r1 - r2), so psi_1 -> g and psi_2 -> -g there, and (psi_1/r1 - psi_2/r2) -> 2g/R stays
+finite. The second term of G_B (section 5) is then about -(3/2) g/(R r³), and with r1 x r2 = -R x r the source is,
+up to the factor -i, Q_B psi ~ (3/2) g (R-hat x r-hat)/r²: it grows like 1/r12² at the coalescence, with a P-wave angular factor in the
+relative coordinate. The response chi of (E - H) chi = Q_B psi then tends there to a constant times (R-hat x r-hat):
+for a P wave f(r) r-hat, -lap gives -(f'' + 2f'/r - 2f/r²) r-hat, and a constant f answers a 1/r² source. So the response
+needs (r1 x r2)/r12-like terms. The P-even basis (r1 x r2) r1^a r2^b r12^c with c >= 0 cannot represent them, and the
+degree series converges only slowly, as in 5d (ratio 0.77). In G_C the sum (psi_1/r1 + psi_2/r2) vanishes at the coalescence
+(it goes like r1 - r2), so Q_C psi grows only like 1/r12 and its response is smoother there; that fits E_C's faster
+convergence (ratio 0.62).
+
+Routes for rule EB-1 (next run), to choose before any point:
+- (a) add basis terms with c = -1. Their overlap and Hamiltonian integrals contain monomials whose single terms
+  diverge (the weight |r1 x r2|² has an r^0 part), so the shared S7 integrals cannot be used term by term; it needs
+  its own integrals.
+- (b) remove the 1/r12² part of the source by a transformation, as H'_A does for E_A: write Q_B psi =
+  Q'_B psi + (E - H) W psi with W psi ~ (r1 x r2) w(r1, r2) / r12 near the coalescence chosen so that Q'_B psi is
+  finite there; then E_B = <Q'_B|(E - H)^{-1}|Q'_B> plus first-order terms in W. A SymPy derivation first.
+- (c) keep the basis, lengthen the degree series (n to 12; b in long double) and accept a wide u from the slow tail.
+A cheap test of the diagnosis before choosing: at fixed n, raise only the largest power of r12 in the response and
+see whether that is where the degree steps come from. The reading above is by hand and only chooses what to test;
+nothing computed rests on it. Before a rule uses it, the next run checks the limit of G_B at the coalescence in SymPy.
 
 ## 6. Other items of R3c's "Do"
 

@@ -18,6 +18,7 @@ response space: it can only be higher (less negative) than the value on the full
 decreases. The noise probes are those of run_ea_sep.py (relative 1e-17 on every b_i, seed 6).
 
 Run:  python helium/checks/r3c/ea_cond.py <psi state json> <n> <quad> [--deep=k1,...] [--deepcap=K] [--save]
+          [--taus=t1,t2,...]   (other thresholds than rule EA-4's: a diagnostic, saved as eacond_*_diag<a>to<b>.json)
       (b is read from the cache file that run_ea_sep.py wrote for the same arguments)
 Estimates; nothing here is compared with any published or lead value.
 """
@@ -148,12 +149,14 @@ def main():
     path, n, qname = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     with open(path) as fh:
         dd = json.load(fh)
-    deep, deepcap = (), 3
+    deep, deepcap, taus, diag = (), 3, TAUS, False
     for a in sys.argv:
         if a.startswith("--deep="):
             deep = tuple(int(v) for v in a[7:].split(","))
         if a.startswith("--deepcap="):
             deepcap = int(a[10:])
+        if a.startswith("--taus="):     # run 6: a diagnostic outside rule EA-4 (NOTES.md 4n), saved as eacond_*_diag<a>to<b>.json
+            taus, diag = tuple(float(v) for v in a[7:].split(",")), True
     prims = run_ea_sep.response_primitives(dd["primitives"], n, deep, deepcap)
     x_pad = list(dd["x"]) + ["0"] * (len(prims) - len(dd["primitives"]))
     tag = os.path.basename(path).replace(".json", "").replace("2S3_", "") + f"_R{n}" + \
@@ -166,13 +169,13 @@ def main():
     bo = Bordered(prims, x_pad, dd["energy"])
     t1 = time.time()
     A = scaled_overlap_ld(bo.S_exact)
-    piv, res = pivoted_cholesky(A, min(TAUS))
+    piv, res = pivoted_cholesky(A, min(taus))
     t2 = time.time()
     rows = []
     full = bo.solve(None, bs)
     rows.append({"tau": 0, "kept": len(prims), "E'_A": full[0], "noise shifts": [v - full[0] for v in full[1:]]})
     print(json.dumps(rows[-1]), flush=True)
-    for tau in TAUS:
+    for tau in taus:
         idx = subset_for(piv, res, tau)
         v = bo.solve(sorted(idx), bs)
         rows.append({"tau": tau, "kept": len(idx), "E'_A": v[0], "noise shifts": [w - v[0] for w in v[1:]]})
@@ -183,7 +186,9 @@ def main():
            "seconds": round(time.time() - t0, 1)}
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}))
     if "--save" in sys.argv:
-        with open(os.path.join(HERE, "out", f"eacond_{tag}.json"), "w") as fh:
+        lg = [-int(round(np.log10(t))) for t in (max(taus), min(taus))]
+        name = f"eacond_{tag}" + (f"_diag{lg[0]}to{lg[1]}" if diag else "") + ".json"
+        with open(os.path.join(HERE, "out", name), "w") as fh:
             json.dump(out, fh, indent=1)
 
 
