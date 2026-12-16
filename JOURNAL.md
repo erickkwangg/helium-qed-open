@@ -2232,3 +2232,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EA-4, which must make the wave-function direction numerically stable (for example by dropping near-duplicate directions of the basis). Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4l and 5b.
 - Status: in progress (a task of many runs)
+
+## 2026-12-16 23:06 UTC — R3c Blind check of the W2 lower orders (run 6)
+- Did:
+  - CI first: the latest full run on main passed (4abc19f). Nothing to fix.
+  - Wrote rule EA-4 for the second-order term E′_A and pushed it at 22:30:20 UTC, before any of its new numbers. It keeps run 5's points, but solves the one that failed (E14) on a smaller basis: it drops basis functions that are almost copies of others, below a fixed threshold. A script applies the rule as written, with tests on made-up numbers.
+  - Recomputed the two input vectors the rule needs (25 to 32 minutes each). This time I stored them, so later runs can reuse them.
+  - Ran the rule's points, then extra points outside the rule, labelled as such.
+  - Re-solved on smaller bases with the stored vectors, to split run 5's "better wave function" step into its two parts.
+  - Wrote down why E_B converges slowly. It is a reading by hand, to be checked in SymPy before any rule uses it.
+  - Tests: the fast set, 645 passed, 6 skipped (15 minutes). My new and changed test files (17 tests) passed again after the last edit.
+- Found:
+  - **Rule EA-4 gives no value.** Dropping the near-copies does cure the rounding problem: a change of 1 part in 10¹⁷ in the input now moves E′_A by about 10⁻¹³, not 10⁻³. But the dropped functions matter. At the S(12) point they are worth 3 × 10⁻⁵, as much as the step the rule measures. Two guards fail. I did not change the rule.
+  - Even at the smallest threshold that 80-bit arithmetic can resolve, the dropped part is still 6 × 10⁻⁶. So this route cannot reach the 10⁻⁶ level.
+  - **The split explains much of the trouble.** Run 5's step from S(10) to S(12), −3.0 × 10⁻⁵, comes mostly from the richer response basis that comes with S(12) (−2.6 × 10⁻⁵). The better wave function alone gives only −4.3 × 10⁻⁶, then −1.3 × 10⁻⁶: it converges fast. The slow direction is the response, and it leans on those near-copies.
+  - E_B: its source grows like 1/r₁₂² where the two electrons meet. So the response needs a term that my basis cannot represent, which fits its slow convergence.
+  - No blindness slip this time: the end of the journal held only my own entries.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule EA-5 for E′_A, written and pushed before its points: the wave function fixed at S(14), and a response basis built from more exponent pairs at moderate degree instead of high powers of one pair. Then E_B and E_C. See `helium/checks/r3c/NOTES.md` sections 4n, 4o and 5e.
+- Status: in progress (a task of many runs)

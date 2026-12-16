@@ -95,3 +95,15 @@ def test_subsets_are_monotone(tmp_path):
     for k in range(len(vals) - 1):
         assert vals[k + 1] <= vals[k] + 1e-12 * abs(vals[k])
     assert vals[0] >= full - 1e-12 * abs(full)
+
+
+def test_split_responses_are_nested():
+    """ea_split.py (run 6, NOTES.md 4o) solves psi = S(m) on the response of a smaller S(m'): that response must be
+    a subset of psi's own, function by function (the same steep and deep pairs; S(m') within S(m))."""
+    import ea_split
+    for lo, hi in ((3, 5), (4, 6)):
+        small = run_ea_sep.response_primitives(ea_split.single_prims(lo), 4, (10240, 40960))
+        big = run_ea_sep.response_primitives(ea_split.single_prims(hi), 4, (10240, 40960))
+        assert {tuple(p) for p in small} < {tuple(p) for p in big}
+        assert len({tuple(p) for p in small}) == len(small)
+        assert big[:len(ea_split.single_prims(hi))] == ea_split.single_prims(hi)
