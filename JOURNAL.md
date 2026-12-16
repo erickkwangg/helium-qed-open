@@ -1891,3 +1891,45 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: `helium/w2/NOTES.md` section 22f. The four parts with second-order sums, E_iv first, each with a known-answer check before its rows. ln k₀ when R3a's tables exist.
 - Status: in progress
+
+## 2026-12-16 13:38 UTC — R3 W2 lower orders, the competence gate (run 17)
+- Did:
+  - CI first: the latest full run on main passed (ef59f3b); nothing to fix.
+  - The owner had not answered the question of scope, and the large Bethe-logarithm tables (task R3a, for the DGX Spark) do not exist. So I went on with the mα⁶ recoil row, as run 16 planned. That row is a small correction (−0.030 MHz) from the motion of the nucleus. The paper behind it (PYP16) builds it from seven parts. This run did the fourth, called E_iv.
+  - E_iv says how one earlier result of this project changes when the nucleus is allowed to move. That result is E_D (run 7): a sum over excited states of the atom, reached through the magnetic force between the two electron spins.
+  - Used run 15's split. The moving nucleus does two things to the electrons: it stretches the whole atom a little, and it couples the two electrons' momenta. The effect of the stretching is known exactly: minus five times E_D. Only the coupling part was computed.
+  - Built what the coupling part needs: the coupling as an exact matrix on the excited states, and a changed form of the device that makes run 7's sum converge.
+  - Tested the new pieces on cases with known answers before reading any real result (nine tests).
+  - Pushed the code and the rule before the computation (ten jobs; the largest uses 658 functions for the atom and 730 for the excited states). Pushed our number before running the comparison.
+  - One extra pair of jobs outside the rule, to measure an error that the rule only bounds. No rule reads it.
+  - Recorded claim P-101 (`derived`).
+  - Tests: the fast set, 558 passed, 6 skipped (14 minutes, beside two other jobs; the 238 slow tests are left to CI). It ran on the tree with our number and the comparison. Afterwards, on the final files: the two new test files in full, `tests/test_w2_recoil_e6_iv_slow.py` (10 passed; 9 minutes, so CI's slow set grows by that much) and `tests/test_w2_recoil_e6_iv_rows.py` (7 passed); the slow `tests/test_w2_recoil.py`, which reads the changed table (11 passed); and seven fast files that read the documents or the stored points (61 passed). `tests/test_w2_r3.py`, also changed, is in the fast set.
+- Found (all estimates; preregistered work; not blind, I knew the published values):
+  - **E_iv = 0.018 480 34 (u 1.6 × 10⁻⁶) against the published 0.018 48: "agree".** The difference is +3.4 × 10⁻⁷. U is 6.6 × 10⁻⁶. Our uncertainty is a third of the published rounding.
+  - The stretching part is +0.019 237 8. The coupling part is −0.000 757 5, which is 4 % of it.
+  - **The table: twenty-five rows have a value. Twenty-four agree, one (the oldest E′_A cross-check) is in between. One row, the mα⁶ recoil row, has no value.** Four of its seven parts are now compared, and all four agree. The three left (E_i, E_ii, E_iii) hold the larger second-order sums. This is not a gate decision; humans judge the gate.
+  - **A known-answer test inside the real computation.** Stretch the atom by a thousandth, and the sum must change by an exactly known factor. It does, to 8 parts in 10⁸. With zero coupling the new code returns run 7's stored numbers in all twelve digits.
+  - **One point of method that mattered.** Run 7's sum converges only with the help of an added function. With the coupling switched on, that function must be divided by 1 + t − κ. A test shows the cancellation fails without the division and works with it.
+  - Most of our uncertainty (77 %) is inherited from run 7's E_D. A sharper E_D would sharpen this number by the same factor.
+  - **The extra pair confirms one term of the uncertainty.** The rule's value uses a simple three-point difference and allows 6.0 × 10⁻⁸ for its error, measured on a smaller basis. The extra pair measures that error on the largest basis: 6.0 × 10⁻⁸. With it E_iv would be 0.018 480 40. I did not move the value: the rule was fixed first.
+  - For the owner:
+    1. **Not blind, and it could hardly have failed.** The rule was written knowing the published value, the exact stretching part, and one small test run that already gave 0.018 482. What the real computation adds is the size of the uncertainty.
+    2. I read the first seven results as they came, before the rule was applied. The rule was fixed and pushed by then.
+    3. Two of the nine tests were still running when I pushed the rule and started the computation. They passed two minutes later.
+    4. **Scope.** Still no word on whether the gate needs the mα⁶ recoil row. R3 has cost $327 in sixteen logged runs; the cap for this workstream is $3,000. To stop it, write so in the task entry or set R3 to `blocked`.
+    5. **A correction of my earlier entries.** Runs 15 and 16 wrote that the expert gate "applies at $2,000". That was out of date: DEVIATIONS.md D-015 removed that spending trigger on 2026-12-15. The gate itself and its stop rule at the end of month 2 stand, and they are yours. The logged spend of the whole project is $1,536.
+    6. The π question of run 13 is unchanged. It still needs an independent reading. I contacted nobody.
+    7. PYP16's two tables of operators have no target records.
+    8. R3a (the Bethe logarithm on larger bases) is still needed for the sharp ln k₀.
+    9. I added one sentence to the blind checker's task (R3c): check E_iv too. It names no number of ours.
+  - My own mistakes:
+    1. One new test claimed that all 36 entries of a small matrix are non-zero. Two are exactly zero, by the very rule the next test checks. Fixed before any commit.
+    2. One new test measured its tolerance against an entry that is exactly zero. Fixed before any commit.
+    3. My small test run printed nothing for five minutes, because output to a file is held back. I read its result files instead.
+    4. I estimated four minutes for the exact matrices of the largest job. They took thirteen, with five jobs on two cores.
+    5. I pushed the comparison commit twenty seconds before running the two table tests it changes. They passed.
+    6. The first push of our number stopped because two unfinished edits were lying in the working tree, the same slip as in run 16. Nothing was compared before the push went through.
+    7. One more new test failed on its first run on a bound I had guessed. Its bounds are now the measured values.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: `helium/w2/NOTES.md` section 23g. E_ii and E_iii, the same way on the other family of excited states, each with a known-answer check before its rows. Then E_i. ln k₀ when R3a's tables exist.
+- Status: in progress
