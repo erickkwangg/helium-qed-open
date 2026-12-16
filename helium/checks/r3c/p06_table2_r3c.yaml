@@ -1,0 +1,71 @@
+# R3c (blind checker), run 2: my own transcription of P06 Table II, made without opening the lead's
+# transcription (helium/targets/, reference_values.yaml) or anything of R3's. To be compared with the
+# lead's transcription by a script later, as R3c's "Do" asks.
+#
+# Source: K. Pachucki, "Helium energy levels including m alpha^6 corrections", Phys. Rev. A 74, 062510
+# (2006); arXiv:physics/0610122v3 (LaTeX source h6hel.tex, dated 14 Nov 2007, fetched from
+# https://arxiv.org/e-print/physics/0610122v3 on 2026-12-16 by R3c run 2), table label TBL2
+# (Table II), lines 405-419 of h6hel.tex. Caption: "Contributions to ionization energy E^(6) for n = 2
+# states of the helium atom." Units: m alpha^6 (atomic units times alpha^4). Infinite nuclear mass.
+#
+# Values are copied as printed, thin spaces removed; "(10)" is the printed uncertainty in the last
+# digits. A row printed without an uncertainty has none here (null). For 2^3P the paper prints one
+# value for E_B + E_C + E_D together (from its Ref. "plamb"), which is given under E_BCD.
+source: arXiv:physics/0610122v3, Table II (label TBL2)
+units: m alpha^6
+columns: [2^1S, 2^1P, 2^3S, 2^3P]
+rows:
+  E_Q:
+    2^1S: {value: "12.287491", u_printed: null}
+    2^1P: {value: "12.236966", u_printed: null}
+    2^3S: {value: "13.052109", u_printed: null}
+    2^3P: {value: "11.963305", u_printed: null}
+  E'_A:
+    2^1S: {value: "-16.280186", u_printed: "(10)"}
+    2^1P: {value: "-16.084034", u_printed: "(5)"}
+    2^3S: {value: "-17.189809", u_printed: "(10)"}
+    2^3P: {value: "-15.848510", u_printed: "(2)"}
+  E_B:
+    2^1S: {value: "0.0", u_printed: null}
+    2^1P: {value: "0.0", u_printed: null}
+    2^3S: {value: "-0.018722", u_printed: null}
+  E_C:
+    2^1S: {value: "-0.033790", u_printed: null}
+    2^1P: {value: "0.201363", u_printed: null}
+    2^3S: {value: "-0.001108", u_printed: null}
+  E_D:
+    2^1S: {value: "0.0", u_printed: null}
+    2^1P: {value: "0.0", u_printed: null}
+    2^3S: {value: "-0.003848", u_printed: null}
+  E_BCD:
+    2^3P: {value: "-0.168704", u_printed: "(2)"}
+  -E_Dirac(He+):
+    2^1S: {value: "4.000000", u_printed: null}
+    2^1P: {value: "4.000000", u_printed: null}
+    2^3S: {value: "4.000000", u_printed: null}
+    2^3P: {value: "4.000000", u_printed: null}
+  Subtotal:
+    2^1S: {value: "-0.026485", u_printed: "(10)"}
+    2^1P: {value: "0.354296", u_printed: "(5)"}
+    2^3S: {value: "-0.161377", u_printed: "(10)"}
+    2^3P: {value: "-0.053908", u_printed: "(3)"}
+  E_R1:
+    2^1S: {value: "2.999960", u_printed: null}
+    2^1P: {value: "0.106839", u_printed: null}
+    2^3S: {value: "3.625397", u_printed: null}
+    2^3P: {value: "-1.106416", u_printed: null}
+  E_R2:
+    2^1S: {value: "0.016860", u_printed: null}
+    2^1P: {value: "0.000112", u_printed: null}
+    2^3S: {value: "0.032331", u_printed: null}
+    2^3P: {value: "-0.009867", u_printed: null}
+  E_LG:
+    2^1S: {value: "0.133682", u_printed: null}
+    2^1P: {value: "0.011364", u_printed: null}
+    2^3S: {value: "0.0", u_printed: null}
+    2^3P: {value: "0.0", u_printed: null}
+  Total:
+    2^1S: {value: "3.124017", u_printed: "(10)"}
+    2^1P: {value: "0.472611", u_printed: "(5)"}
+    2^3S: {value: "3.496351", u_printed: "(10)"}
+    2^3P: {value: "-1.170191", u_printed: "(3)"}

@@ -80,7 +80,7 @@ def basis_scalars(P, N, r1, r2, r):
     return [arr[0::2] + arr[1::2] for arr in (f, f1, f2, fr, lap1, lap2)]
 
 
-def b_vector(state, prims, quad, chunk=3000):
+def b_vector(state, prims, quad, chunk=1500):
     N = len(prims)
     P = prim_arrays(prims)
     x = np.array([DT(v) for v in state["x_str"]], dtype=DT) / np.sqrt(DT(state["norm"]))
