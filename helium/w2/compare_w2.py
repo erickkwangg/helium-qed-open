@@ -125,6 +125,18 @@ def main():
     for cross in reversed(CROSS_CHECKS):
         if cross[4] != source and our_value(cross[4], cross[5]) is not None:
             rows.insert(at, cross)
+    # run 14: two rules give a y and with it an m alpha^5 recoil row (recoil_y.py, run 13;
+    # recoil_y2.py, run 14). The file that recoil_y2.e5_recoil_source() names is the project's row
+    # (the criterion is in the docstring of recoil_y2.py, fixed before its runs); the other one, if
+    # it has a value, follows it as a cross-check row
+    import recoil_y2
+    at = [r[0] for r in rows].index("E^(5), (m/M)^1")
+    files = {recoil_y2.RUN13_OUT: "run 13", recoil_y2.OUT: "run 14"}
+    project = recoil_y2.e5_recoil_source()
+    rows[at] = rows[at][:4] + (project, rows[at][5])
+    for filename, run in files.items():
+        if filename != project and our_value(filename, rows[at][5]) is not None:
+            rows.insert(at + 1, (f"E^(5,1), {run}",) + rows[at][1:4] + (filename, rows[at][5]))
     for label, unit, key, loc, filename, our_key in rows:
         # the K19 record is stored under state 'n^3S'
         rec = find(records, key, loc, state="n^3S" if key == "K19" else "2^3S")
