@@ -485,7 +485,9 @@ def test_run4_family_steps():
         assert all(c["p2_deficit"] > 0 and c["trace"] < 1e-30 for c in r["checks"].values())
         if r["J_min_rel_growth"] is not None:
             assert r["J_min_rel_growth"][0] > 0 and r["J_min_rel_growth"][1] == 61
-    nested = [r for r in rows if r["direction"] != "Omega_S" and r["from"] != "sp3_img6"]
+    # (run 5's step B 3 -> 4 at Omega_S = 12 has no J comparison: run 4 did not keep its smaller row's matrix)
+    nested = [r for r in rows if r["direction"] != "Omega_S" and r["from"] != "sp3_img6"
+              and (r["from"], r["to"]) != ("sp3_img7_s12", "sp3_img7_b4_s12")]
     assert nested and all(r["J_min_rel_growth"] is not None and r["n_p"][0] < r["n_p"][1] for r in nested)
     K, lo, hi = fs.RULE_K, "1.0e+4", "1.0e+6"
     # Omega_x: two steps of the same size, so this direction is not converging yet
@@ -510,7 +512,8 @@ def test_run4_family_steps():
     assert mpmath.mpf("1.1e-6") < c[K] < mpmath.mpf("1.3e-6") and 0 < c[lo] < c[K] < c[hi]
     deficit = {r["to"]: r["checks"][r["to"]]["p2_deficit"] for r in rows}
     assert deficit["sp3_img7_c1"] < mpmath.mpf("1.2e-9") < mpmath.mpf("1e-8") < deficit["sp3_img7_b4"] < deficit["sp3_img8"]
-    assert {r["direction"] for r in rows} >= {"B", "C", "Omega_x", "Omega_S"} and len(rows) == 7
+    assert {r["direction"] for r in rows} >= {"B", "C", "Omega_x", "Omega_S"}
+    assert len([r for r in rows if r["direction"] != "B at Omega_S = 12"]) == 7      # run 4's seven steps
 
 
 def test_spectator_function_of_the_s_state():
@@ -619,3 +622,46 @@ def test_transformed_second_order_sum_algebra():
     singular = -(Zs / rr) ** 2 * cusp / 2 - (Zs / 4) * sp.diff(cusp, rr) / rr**2
     assert sp.limit(singular * rr**2, rr, 0) == -Zs**2 * psi0 / 4
     assert sp.solve(sp.Eq(-lam / 2, -Zs**2 / 4), lam) == [Zs**2 / 2]
+
+
+def test_run5_ea_prime_table():
+    """The committed rows of E'_A (estimates): the table regenerates, and what NOTES.md 11b to 11e say
+    follows from the rows."""
+    import ea_prime_23S as e23
+
+    D = Decimal
+    data = e23.load()
+    assert e23.table(data) == (W2 / "ea_prime_23S.txt").read_text()
+    rows = {(r["rule"], r["omega"], r["quadrature_n"]): r for r in data["rows"]}
+    # 11b: the plain sum falls with Omega, slowly, and lies far above the transformed one
+    plain = [D(rows[("log", o, 8)]["EA_prime_plain"]) for o in (4, 6, 8)]
+    assert plain[0] > plain[1] > plain[2] > D("-16") and plain[1] - plain[2] > D("0.3")
+    assert all(D(r["EA_prime_plain"]) > D(r["EA_prime_transformed"]) + D("0.9") for r in data["rows"])   # 0.99 at Omega = 10
+    # 11c: the transformed sum of the same bases agrees to a few 1e-4 from Omega = 6 on; its
+    # second-order part is small; the three pieces add up
+    t = {o: D(rows[("log", o, 8)]["EA_prime_transformed"]) for o in (4, 6, 8)}
+    assert abs(t[8] - t[6]) < D("5e-4") and abs(t[6] - t[4]) < D("1e-2")
+    for r in data["rows"]:
+        total = D(r["smooth_second_order"]) - 2 * D(r["Q_f"]) + D(r["Q_g"])
+        assert abs(total - D(r["EA_prime_transformed"])) < D("1e-9")
+        assert D("-0.08") < D(r["smooth_second_order"]) < D("-0.07")
+    # 11d: H5's rule does not converge for the logarithmic integrals (seen without any reference value,
+    # against 4 <1/r1^2> of H5's own table); the rule with more panels at the nuclei does
+    q11 = e23.q11_h5()
+    sym = [D(rows[("symmetric", 4, n)]["EA_prime_transformed"]) for n in (6, 8, 10)]
+    assert sym[1] - sym[0] < D("-2e-3") and sym[2] - sym[1] < D("-8e-4")
+    for o in (6, 8):
+        assert abs(D(rows[("symmetric", o, 6)]["Q_g"]) - 4 * q11[o]) > D("4e-3")
+        assert abs(D(rows[("log", o, 8)]["Q_g"]) - 4 * q11[o]) < D("2e-5")
+    log4 = [D(rows[("log", 4, n)]["EA_prime_transformed"]) for n in (6, 8, 10)]
+    assert abs(log4[2] - log4[1]) < D("2e-5") < abs(log4[1] - log4[0]) < D("5e-4")
+    # 11e: the rule applied to the rows, its checks on the rows it uses, and the value in the file
+    e4 = D(json.loads((W2 / "eq_23S.json").read_text())["values"]["E4"])
+    value, u, parts = e23.apply_rule(data)
+    used = [rows[("log", parts["omega"], parts["n"])], rows[("log", parts["omega_prev"], parts["n"])]]
+    used += [rows[("log", parts["omega_quadrature"], n)] for n in parts["orders"]]
+    for r in used:
+        assert abs(D(r["H_A_prime"]) - e4) < D("1e-4") and abs(r["psi_g"]) < 1e-6
+    assert data["values"]["EA_prime"] == f"{value:.9f}" and D(data["u"]["EA_prime"]) == D(f"{u:.2e}")
+    assert u == 2 * abs(parts["step_basis"]) + 2 * abs(parts["step_quadrature"])
+    assert D("1e-5") < u < D("2e-3") and D("-17.20") < value < D("-17.18")

@@ -15,7 +15,8 @@ the same K, and their difference; and the checks that 9h demands of every row us
     from the files written by `response.py compare`);
   - sum w = P2_b lies below the exact <P^2> of the same S state (p2_exact_23S.json);
   - the solver's trace checks are better than 1e-30.
-Inputs (all committed): family_top_23S.json (this run's rows of `response.py top`),
+Run 5 added the two steps "B at Omega_S = 12" (rows in family_top_run5_23S.json).
+Inputs (all committed): family_top_23S.json (run 4's rows of `response.py top`),
 top_replaced_23S.json (run 3's rows), family_response_*.json, closure_runs.json, p2_exact_23S.json.
 The tridiagonal matrices behind them are not committed; each row is reproduced by the command
 stored with it in closure_runs.json (run_bethe_log.py --dump-tridiagonal, then response.py).
@@ -39,6 +40,11 @@ STEPS = (
     ("Omega_S", "S state: Omega_S 12 -> 14", "sp3_img7_s12", "sp3_img7_s14", None),
     ("Omega_x at Omega_S = 12", "Omega_x 7 -> 8 with the larger S state (are the two directions coupled?)",
      "sp3_img7_s12", "sp3_img8_s12", "family_response_X12.json"),
+    # run 5: the B direction with the larger S state, and the test of the prediction of NOTES.md 10d
+    ("B at Omega_S = 12", "spectator powers b <= 3 -> b <= 4 with the larger S state", "sp3_img7_s12",
+     "sp3_img7_b4_s12", None),
+    ("B at Omega_S = 12", "spectator powers b <= 4 -> b <= 5 with the larger S state (10d predicts about 1e-8)",
+     "sp3_img7_b4_s12", "sp3_img7_b5_s12", "family_response_B5.json"),
 )
 # how each run name maps to a row of closure_runs.json (parameters that differ from the reference)
 RUN_KEYS = {
@@ -50,6 +56,8 @@ RUN_KEYS = {
     "sp3_img7_s12": {"omega_s": 12},
     "sp3_img7_s14": {"omega_s": 14},
     "sp3_img8_s12": {"omega_s": 12, "extra_sets": "4,4,8;5/2,4/5,8;4/5,5/2,8"},
+    "sp3_img7_b4_s12": {"omega_s": 12, "bmax": 4},
+    "sp3_img7_b5_s12": {"omega_s": 12, "bmax": 5},
 }
 REFERENCE = {"steps": 14, "bmax": 3, "cmax": 0, "omega_bulk": 4, "omega_s": 8, "spectators": "4/5,5/2,4",
              "extra_sets": "4,4,7;5/2,4/5,7;4/5,5/2,7", "cmax_low": None, "low_below": None}
@@ -59,8 +67,10 @@ def _values():
     """{(run name, K): ln k0(K)} from this run's table and run 3's; and whether the rows that both
     hold (the re-run of the reference point) are the same strings."""
     old = {(r["name"], r["K"]): r["lnk0_K"] for r in json.loads((HERE / "top_replaced_23S.json").read_text())["rows"]}
-    path = HERE / "family_top_23S.json"
-    new = {(r["name"], r["K"]): r["lnk0_K"] for r in json.loads(path.read_text())["rows"]} if path.exists() else {}
+    new = {}
+    for path in (HERE / "family_top_23S.json", HERE / "family_top_run5_23S.json"):       # run 4, run 5
+        if path.exists():
+            new.update({(r["name"], r["K"]): r["lnk0_K"] for r in json.loads(path.read_text())["rows"]})
     both = sorted(set(old) & set(new))
     same = [old[key] == new[key] for key in both]
     return {**old, **new}, both, same

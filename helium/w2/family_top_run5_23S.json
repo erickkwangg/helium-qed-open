@@ -1,0 +1,26 @@
+{
+ "label": "helium 2^3S: ln k0 with the pseudostates above K replaced by the scaled hydrogen-like tail (estimates; convergence data, NOT a result)",
+ "rows": [
+  {
+   "name": "sp3_img7_b4_s12",
+   "n_p": 1456,
+   "K": "1.0e+4",
+   "lnk0_K": "4.3640558202382",
+   "unaccounted_D": "-9.29491e-5"
+  },
+  {
+   "name": "sp3_img7_b4_s12",
+   "n_p": 1456,
+   "K": "1.0e+5",
+   "lnk0_K": "4.36403921555",
+   "unaccounted_D": "-5.45745e-6"
+  },
+  {
+   "name": "sp3_img7_b4_s12",
+   "n_p": 1456,
+   "K": "1.0e+6",
+   "lnk0_K": "4.3640362800502",
+   "unaccounted_D": "5.70126e-6"
+  }
+ ]
+}

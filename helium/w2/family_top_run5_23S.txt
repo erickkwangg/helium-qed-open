@@ -1,0 +1,8 @@
+Helium 2^3S: ln k0 with the pseudostates above K replaced by the scaled hydrogen-like tail
+(estimates; convergence data, NOT a result; see response.top_replaced). 'unaccounted D' is the part
+of the exact D = Z Q1 that is neither below K in the basis nor in the hydrogen-like tail.
+hydrogen-like reference: 40 rungs, six powers; D_b/D - 1 = -2.02e-12, P2_b - P2 = -1.11e-27
+run                    N_P    K       ln k0(K)          unaccounted D
+sp3_img7_b4_s12         1456  1.0e+4  4.364055820238    -9.2949e-5
+sp3_img7_b4_s12         1456  1.0e+5  4.36403921555     -5.4574e-6
+sp3_img7_b4_s12         1456  1.0e+6  4.36403628005     5.7013e-6
