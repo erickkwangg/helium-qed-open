@@ -486,21 +486,30 @@ psi = S(10) in all three rows (`out/easep_single_10_R8*.json`); P06's form, b:
 | R(10; 8) | ladder2 | 412 | -17.185599161 | | 4e-11 |
 | R(10; 8) + (10240) | ladder3 | 424 | -17.188613355 | d1 = -3.014e-3 | 4e-11 |
 | R(10; 8) + (10240) + (40960) | ladder3 | 436 | -17.189381363 | d2 = -7.68e-4 | 1e-10 |
+| R(10; 8) + (10240) + (40960) + (163840) | ladder3 | 448 | -17.189576439 | d3 = -1.95e-4 | 4e-11 |
 
 **Depth is the dominant direction.** Both steps fall, as the bound requires, and d2/d1 = 0.255: each fourfold step
 in the steepest exponent lowers E'_A about four times less, as the rough expectation of 4h said (written before
-these numbers). The P family of 4f never moved in this direction, so its steadiness to 1e-5 said nothing about
-it. A geometric tail with this ratio would add about -2.6e-4 beyond 40960; that is a reading, not a value.
+these numbers). The third row (started at 21:04:09, after 4j's first version was pushed) keeps the ratio:
+d3/d2 = 0.254. The P family of 4f never moved in this direction, so its steadiness to 1e-5 said nothing about
+it. A geometric tail with this ratio would add about -2.6e-4 beyond 40960, and about -6.6e-5 beyond 163840;
+that is a reading, not a value.
 The base point on ladder3 (`out/easep_single_10_R8_ladder3.json`, started at 20:54:29 after 4h was pushed) gives
 -17.185 599 161 4: the change of rule moves it by 5e-12, so d1 is a pure depth step. The corrected forms move by
 the same steps (to 2e-8).
+
+The psi direction, one more point (started at 21:01:22, after U3 was read): psi = S(12) (N = 455), response
+R(12; 8) (N = 581), ladder2: -17.185 638 159 (noise shift 1.5e-8; <psi|h> = -2.164 477 86). Against S(10) on the
+same steep pairs: E(12, 8) - E(10, 8) = -3.9e-5, after -5.6e-5 for S(8) to S(10) (U3, on R(.; 10)). If these two
+steps were one series, the ratio would be about 0.7: psi converges slowly, and EA-3 needs S(14) and more.
 
 What rule EA-3 must cover (to be written and pushed in the next run, before its points; it must say that it
 knows every point of 4i and 4j, and P06's published value):
 - Form: P06's explicit h, b in long double, no cusp correction; separate bases, psi without steep functions.
 - Three directions, each a monotone or measured series: depth (pairs up to 163840 or 655360, each with its
   12 functions; the rule graded deeper, 2^-24 or more, and checked against a finer one); degree of the
-  response at fixed depth (n = 8, 10, and the caps of the deep pairs); psi (S(10), S(12), S(14)).
+  response at fixed depth (n = 8, 10, and the caps of the deep pairs); psi (S(10) to S(16) at least, since the
+  two psi steps so far shrink only by about 0.7).
 - u: the geometric tails of the depth and degree series (each at least the last step), plus the psi tail,
   plus the quadrature check. The psi direction is not bounded by the variational argument (psi's error enters
   at first order), so its tail needs at least three points.
