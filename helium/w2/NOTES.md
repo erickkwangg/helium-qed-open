@@ -531,6 +531,8 @@ The other six rows are unchanged (8d, 9g): ln k₀, mα⁵, mα⁴, E_Q, E_R1, E
 
 Costs (one core each, the machine shared with other jobs): Ω = 4: 41 s at order 6, 111 s at order 8, 221 s at order 10; Ω = 6: 334 s at order 8, 621 s at order 10; Ω = 8: 538 s and Ω = 10: 899 s at order 8. `symmetric_rule` has 0.88 million points at order 6 and 4.09 million at order 10. Almost all the time goes into evaluating every basis function with its derivatives at every point (`second_order.basis_fields`: powers and exponentials per function and point), so the cost grows as N × points.
 
+Two practical rules for the next run, from this run's mistakes: (i) no more jobs than cores (four here), or the long runs are starved; (ii) stop jobs by process number only: `pkill -f PATTERN` also matches the shell that issues it, and it has stopped my own shell in runs 2, 4 and 5.
+
 1. **E′_A to 10⁻⁵** (the reference's u):
    - The two expectation values need ψ and its derivatives only. Write them without the basis functions; then Ω = 12 to 18 at orders 10 and 12 cost minutes.
    - The second-order part at Ω = 12 and 14 (N = 658 and 988) needs the right-hand side for every basis function: about 40 and 60 minutes at order 10 with today's code. Either evaluate the basis functions with tabulated powers (the S basis has only two exponent pairs, so two exponentials per point suffice), or write a `needs-spark` task.
