@@ -1,0 +1,35 @@
+{
+ "label": "E_B and E_C, helium 2^3S: change of the second-order part of the transformed sum (with its weight 2/3 or 1/3) when the right-hand side is summed in chunks of 15000 quadrature points instead of 20000; log_rule (diagnostic of run 7, estimates)",
+ "rows": [
+  {
+   "name": "B",
+   "omega_S": 12,
+   "omega_P": 10,
+   "N_P": 447,
+   "quadrature_n": 6,
+   "chunks": [
+    20000,
+    15000
+   ],
+   "second_order": -0.007352401252385064,
+   "second_order_other_order": -0.007352401253826422,
+   "change": -1.4413583174222033e-12,
+   "seconds": 234
+  },
+  {
+   "name": "C",
+   "omega_S": 12,
+   "omega_P": 10,
+   "N_P": 411,
+   "quadrature_n": 6,
+   "chunks": [
+    20000,
+    15000
+   ],
+   "second_order": -7.050551597095414e-05,
+   "second_order_other_order": -7.050551592041537e-05,
+   "change": 5.053876967527765e-14,
+   "seconds": 350
+  }
+ ]
+}

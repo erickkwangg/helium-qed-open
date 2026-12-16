@@ -160,8 +160,41 @@ def test_singular_terms_cancel():
 
     for R in (0.7, 1.9):
         for t in (0.45, 0.2, -0.3):
-            coarse, fine = ratio(R, t, 1e-2), ratio(R, t, 1e-3)
-            assert fine < 0.02 and 8 < coarse / fine < 12, (R, t, coarse, fine)
+            coarse, fine = ratio(R, t, 1e-3), ratio(R, t, 1e-4)
+            assert fine < 0.01 and 9 < coarse / fine < 11, (R, t, coarse, fine)
+
+
+def test_g_is_the_hamiltonian_acting_on_u():
+    """<Phi_n|g> = <(H - E) Phi_n|U> for basis functions of both kinds: the left side uses g as derived
+    (the Hamiltonian acting on the singular U), the right side the Hamiltonian acting on the regular
+    Phi_n. They agree only if g is right and no term is lost where the electrons meet. Quadrature
+    error at order 8: up to 4e-7 relative (run 7)."""
+    from states import solve_state
+    state = solve_state("2^3S", 4)
+    basis = [("11", _prim(0, 0, 0, "5/2", "4/5")), ("11", _prim(1, 0, 1, "4/5", "5/2")),
+             ("12", _prim(0, 1, 0, "5/2", "4/5")), ("12", _prim(0, 1, 1, 4, 4)), ("11", _prim(0, 2, 0, 4, 4))]
+    sigma = -1
+    left = ed.integrals(state, basis, n=8, rule="log")["bg"]
+    psi = sso.Primitives.of_state(state.basis, [float(v.mid()) for v in state.x], -1)
+    energy = float(state.energy.mid())
+    r1, r2, r12, w = sso.quadrature_rule("log", 8)
+    vals = psi.values(r1, r2, r12)
+    u = [sso.Primitives.combine(vals, *psi.weights(rows), r1, r2, r12) if rows else np.zeros(r1.size)
+         for rows in ed.scalar_terms()["u"]]
+    lowered_u = ed.lower(ed.gram_values(r1, r2, r12), u)
+    terms = {kind: _terms_of_hamiltonian_on(kind) for kind in de.KINDS}
+    for n, (kind, f) in enumerate(basis):
+        total = [np.zeros(r1.size) for _ in range(3)]
+        for swap, sign, k in ((False, 1.0, kind), (True, float(sigma), de.SWAPPED[kind])):
+            row = (f.b, f.a, f.c, float(f.beta), float(f.alpha)) if swap else (f.a, f.b, f.c, float(f.alpha), float(f.beta))
+            prim = sso.Primitives([row], [sign])
+            pv = prim.values(r1, r2, r12)
+            for i in range(3):
+                if terms[k][i]:
+                    total[i] += sso.Primitives.combine(pv, *prim.weights(terms[k][i]), r1, r2, r12)
+                total[i] -= energy * ed.TO_ADAPTED[k][i] * sign * pv[:, 0]
+        right = float(np.sum(w * sum(lowered_u[i] * total[i] for i in range(3)))) / (2 * math.pi**2)
+        assert abs(left[n] - right) < 2e-6 * abs(right), (n, left[n], right)
 
 
 def test_stored_terms_equal_a_fresh_derivation():

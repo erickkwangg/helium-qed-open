@@ -287,3 +287,18 @@ def test_noise_diagnostics_as_stored():
     assert 3.0e-7 < worst(rows[("B", 10)], "1e-12") < 3.1e-7 and 9.2e-9 < worst(rows[("C", 10)], "1e-12") < 9.3e-9
     assert worst(rows[("B", 8)], "1e-12") < 2e-10 and worst(rows[("C", 8)], "1e-12") < 2e-12
     assert worst(rows[("B", 10)], "1e-14") < 1e-10 and worst(rows[("C", 10)], "1e-14") < 1e-12
+
+
+def test_run7_summation_order_diagnostic_as_stored():
+    """Run 7: the right-hand sides of E_B and E_C at the basis of their values, summed in another order
+    (spin_second_order_summation.py). The change of the second-order part is far below the noise term
+    already in u, and the stored values and u are those of run 6."""
+    rows = {r["name"]: r for r in json.loads((W2 / "spin_second_order_summation.json").read_text())["rows"]}
+    assert set(rows) == {"B", "C"}
+    for r in rows.values():
+        assert (r["omega_S"], r["omega_P"], r["quadrature_n"], r["chunks"]) == (12, 10, 6, [20000, 15000])
+        assert r["change"] == r["second_order_other_order"] - r["second_order"]
+    assert abs(rows["B"]["change"]) < 2e-12 and abs(rows["C"]["change"]) < 1e-13
+    stored = json.loads((W2 / "spin_second_order_23S.json").read_text())
+    assert stored["values"] == {"E_B": "-0.018722076127", "E_C": "-0.001107754974"}
+    assert stored["u"] == {"E_B": "4.52e-7", "E_C": "3.48e-8"}
