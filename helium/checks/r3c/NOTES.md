@@ -739,6 +739,27 @@ response R(m'; 8) + D4 by a subset solve (`ea_split.py`, `out/ea_split.json`; ps
   every response that is a subset of R(14; 8) + D4; a new response function needs b recomputed (25 to 35 minutes per
   psi on this machine).
 
+## 4p. Run 6: which added functions carry the response step (a diagnostic outside any rule)
+
+Read after 4o. psi = S(14), response R(10; 8) + D4 (-17.189 631 561) plus one part of the 169 functions of S(12) beyond
+S(10) (a + b + c = 11 or 12; a goes with the exponent 5/2, b with 4/5, c is the power of r12). `ea_split.py --parts`,
+`out/ea_split_parts.json`. All of them added (R(12; 8) + D4) gives -17.189 657 346, a gain of -2.58e-5.
+
+| part added | functions | E'_A | gain | share of -2.58e-5 | noise |
+|---|---|---|---|---|---|
+| c <= 1 | 48 | -17.189 642 335 | -1.08e-5 | 42 % | 5e-10 |
+| c >= 2 | 121 | -17.189 648 545 | -1.70e-5 | 66 % | 9e-10 |
+| a <= 2 | 69 | -17.189 646 005 | -1.44e-5 | 56 % | 1.8e-8 |
+| a >= 3 | 100 | -17.189 650 435 | -1.89e-5 | 73 % | 3e-11 |
+| b <= 2 | 69 | -17.189 647 622 | -1.61e-5 | 62 % | 1.2e-10 |
+| b >= 3 | 100 | -17.189 644 512 | -1.30e-5 | 50 % | 1.1e-8 |
+
+No single kind of function carries the gain: each half of each split gives 40 to 75 per cent, and the two halves
+overlap (their gains add to 108 to 129 per cent). The response wants more radial freedom in general, with the high
+powers of r1 at the exponent 5/2 a little ahead. For rule EA-5 that suggests a second inner exponent (smaller than
+5/2) and a second outer one, at moderate degree, rather than a fix in one coordinate. A suggestion only; the rule's
+own convergence direction must show it.
+
 ## 5. E_B and E_C: groundwork (run 2); E_D not started
 
 P06's weights for 2³S₁: E_B = (2/3) <Q_B^j (E − H)^{-1} Q_B^j>, E_C = (1/3) <Q_C^j (E − H)^{-1} Q_C^j>,

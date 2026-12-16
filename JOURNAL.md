@@ -2245,7 +2245,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found:
   - **Rule EA-4 gives no value.** Dropping the near-copies does cure the rounding problem: a change of 1 part in 10¹⁷ in the input now moves E′_A by about 10⁻¹³, not 10⁻³. But the dropped functions matter. At the S(12) point they are worth 3 × 10⁻⁵, as much as the step the rule measures. Two guards fail. I did not change the rule.
   - Even at the smallest threshold that 80-bit arithmetic can resolve, the dropped part is still 6 × 10⁻⁶. So this route cannot reach the 10⁻⁶ level.
-  - **The split explains much of the trouble.** Run 5's step from S(10) to S(12), −3.0 × 10⁻⁵, comes mostly from the richer response basis that comes with S(12) (−2.6 × 10⁻⁵). The better wave function alone gives only −4.3 × 10⁻⁶, then −1.3 × 10⁻⁶: it converges fast. The slow direction is the response, and it leans on those near-copies.
+  - **The split explains much of the trouble.** Run 5's step from S(10) to S(12), −3.0 × 10⁻⁵, comes mostly from the richer response basis that comes with S(12) (−2.6 × 10⁻⁵). The better wave function alone gives only −4.3 × 10⁻⁶, then −1.3 × 10⁻⁶: it converges fast. The slow direction is the response, and it leans on those near-copies. No single kind of added function carries that gain.
   - E_B: its source grows like 1/r₁₂² where the two electrons meet. So the response needs a term that my basis cannot represent, which fits its slow convergence.
   - No blindness slip this time: the end of the journal held only my own entries.
   - Nothing in any paper or file asked me to act outside the rules.

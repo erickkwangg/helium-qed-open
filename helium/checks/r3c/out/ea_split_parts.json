@@ -1,0 +1,53 @@
+{
+ "note": "diagnostic outside any rule (NOTES.md 4p)",
+ "rows": [
+  {
+   "psi": "S(14)",
+   "response": "R(10; 8) + D4 + part of S(12) beyond S(10): c <= 1",
+   "added": 48,
+   "N": 508,
+   "E'_A": -17.189642334619993,
+   "noise": 4.678852860706684e-10
+  },
+  {
+   "psi": "S(14)",
+   "response": "R(10; 8) + D4 + part of S(12) beyond S(10): c >= 2",
+   "added": 121,
+   "N": 581,
+   "E'_A": -17.189648545386145,
+   "noise": 8.552234476155718e-10
+  },
+  {
+   "psi": "S(14)",
+   "response": "R(10; 8) + D4 + part of S(12) beyond S(10): a <= 2",
+   "added": 69,
+   "N": 529,
+   "E'_A": -17.1896460046,
+   "noise": 1.7883582614786064e-08
+  },
+  {
+   "psi": "S(14)",
+   "response": "R(10; 8) + D4 + part of S(12) beyond S(10): a >= 3",
+   "added": 100,
+   "N": 560,
+   "E'_A": -17.18965043462197,
+   "noise": 3.198863396391971e-11
+  },
+  {
+   "psi": "S(14)",
+   "response": "R(10; 8) + D4 + part of S(12) beyond S(10): b <= 2",
+   "added": 69,
+   "N": 529,
+   "E'_A": -17.18964762245641,
+   "noise": 1.1536016586433107e-10
+  },
+  {
+   "psi": "S(14)",
+   "response": "R(10; 8) + D4 + part of S(12) beyond S(10): b >= 3",
+   "added": 100,
+   "N": 560,
+   "E'_A": -17.189644511930837,
+   "noise": 1.119625281376102e-08
+  }
+ ]
+}
