@@ -1,0 +1,42 @@
+Task R3 (W2), run 18: E_ii and E_iii of the alpha^6 m^2/M correction of helium 2^3S (PYP16, eq. labels Eii, Eiii)
+E = S + M + X: S = -5 E_X (stretching, exact from run 6's E_B, E_C), M = dE_X/dkappa under H + kappa p1.p2
+(differences in fixed bases), X = 2 w <Q_X G dQ_X> (the recoil term of H_X). Estimates.
+Rule: docstring of recoil_e6_ii_iii.py.
+
+E_ii (operator H_B):   S = -5 E_B = 0.093610380635   (u 2.26e-6)
+
+Omega_S Omega_P   E_X(kappa = 0)       M three-point        M five-point         scaling error  X transformed        X half (left)        X half (right)       X plain
+     10       4   -0.01871797146904    -0.00285089511026    -0.00285197236301    0.000533       -0.0462966515116     -0.0462573788407     -0.0462857319631     -0.0434317230163
+     10       6   -0.01872158801745    -0.00285237422965    -0.00285345113836    6.98e-5        -0.0462953545322     -0.0462328097731     -0.0462875660789     -0.0440333840601
+     10       8   -0.01872200513804    -0.00285301897401    -0.00285409574201    1.87e-5        -0.0462953120358     -0.0462617522159     -0.0462912717928     -0.0445254248661
+     12       4   -0.01871797062439    -0.00285090242338    -                    -              -0.0462966397657     -0.0462573648442     -0.0462857201388     -0.0434317201746
+     12       6   -0.01872158718968    -0.00285238156272    -                    -              -0.0462953427431     -0.0462327959665     -0.0462875539201     -0.0440333808239
+     12       8   -0.01872200430017    -0.00285302627209    -                    -              -0.0462953002454     -0.0462617394817     -0.0462912596745     -0.0445254193406
+Hellmann-Feynman at Omega_S = 10: -9.59e-11
+Hellmann-Feynman at Omega_S = 12: -
+<g|U_d> against <U|g_d> at Omega_S = 10: relative difference -2.83e-9
+<g|U_d> against <U|g_d> at Omega_S = 12: relative difference -2.83e-9
+value row: Omega_S = 12, Omega_P = 8 (three-point)
+M = -0.00285302627209   (u 2.44e-6: P_basis 1.29e-6, S_basis 1.46e-8, difference_formula 1.08e-6, scaling 5.33e-8, noise 3.9e-9)
+X = -0.0462953002454   (u 1.89e-5: P_basis 8.5e-8, S_basis 2.36e-8, half_forms 1.88e-5, quadrature 3.59e-10, noise 2.72e-11)
+E_ii = S + M + X = 0.0444620541175   u = 2.36e-5   (alpha^6 m^2/M)
+reported, not in u: the scaling check in full (row (10, 8)) = 1.75e-6
+
+E_iii (operator H_C):   S = -5 E_C = 0.00553877487   (u 1.74e-7)
+
+Omega_S Omega_P   E_X(kappa = 0)       M three-point        M five-point         scaling error  X transformed        X half (left)        X half (right)       X plain
+     10       4   -0.00110750238393    0.00579565785157     0.00579488248514     0.000134       -0.0137746046424     -0.0137276930085     -0.0137681490569     -0.0124426046675
+     10       6   -0.001107700832032   0.00579542131579     0.00579464596516     3.83e-5        -0.0137749693904     -0.0137494393802     -0.013771309006      -0.0127117534275
+     10       8   -0.001107742646537   0.00579538590619     0.00579461055817     1.97e-5        -0.0137749791571     -0.0137594560832     -0.0137730617114     -0.0129257435555
+     12       4   -0.001107502153826   0.00579565320443     -                    -              -0.0137745984863     -0.0137276858297     -0.0137681426793     -0.0124426030157
+     12       6   -0.001107700600285   0.00579541666939     -                    -              -0.0137749632376     -0.0137494319494     -0.0137713025924     -0.0127117512739
+     12       8   -0.00110774241543    0.00579538126454     -                    -              -0.0137749730098     -0.0137594487735     -0.0137730553894     -0.012925740786
+Hellmann-Feynman at Omega_S = 10: -9.59e-11
+Hellmann-Feynman at Omega_S = 12: -
+<g|U_d> against <U|g_d> at Omega_S = 10: relative difference -2.52e-11
+<g|U_d> against <U|g_d> at Omega_S = 12: relative difference -4.08e-11
+value row: Omega_S = 12, Omega_P = 8 (three-point)
+M = 0.00579538126454   (u 9.7e-7: P_basis 7.08e-8, S_basis 9.28e-9, difference_formula 7.75e-7, scaling 1.14e-7, noise 9.39e-11)
+X = -0.0137749730098   (u 8.75e-6: P_basis 1.95e-8, S_basis 1.23e-8, half_forms 8.72e-6, quadrature 4.21e-13, noise 6.44e-12)
+E_iii = S + M + X = -0.00244081687526   u = 9.9e-6   (alpha^6 m^2/M)
+reported, not in u: the scaling check in full (row (10, 8)) = 1.09e-7
