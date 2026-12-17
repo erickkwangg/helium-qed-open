@@ -2930,6 +2930,8 @@ different from YP10's analytic first-order form: a central difference of my phot
 - H_P± = H_P ± λP_P in the ³P° basis, P_P from `po_mpol.build_P` (this run: identities (4), (5) in SymPy; exact symmetry; the
   2p·1s product value exact);
 - b±, ⟨ψ|ψ⟩±, D± and ⟨p²⟩± from `po.b_vector` and `lk_he.exact_psi_terms` on x±; the k integral and tail models as rule LK-2.
+- `lkm.py store OMEGA_PSI OMEGA LABEL` (`lam_store`, written in run 19; plumbing tested on a tiny case in `tests/test_r3c_lkm.py`)
+  writes the ±λ stores from lk_he's base store, so `lk_he.py solve OMEGA_PSI OMEGA LABEL_lam1e-4` runs unchanged.
 lkM = [ln k₀(+λ) − ln k₀(−λ)]/(2λ) per unit m/M, λ = 1e-4 and 2e-4 (their agreement is a check).
 Built-in cross-checks before any rule: dD/dλ from D± equals 2πZ times rule MR5-1's dD at the same ψ (two independent codes;
 done at ψ = S(8) with `lkm.py dcheck`: 1.3e-12, 8m), and d⟨p²⟩/dλ from ⟨p²⟩± must equal 2⟨(∇₁ + ∇₂)ψ|(∇₁ + ∇₂)φ_P⟩ by quadrature. Then a rule LK-M1 (written first): ψ = S(8) and
