@@ -62,3 +62,43 @@ def test_hellmann_feynman_two_paths():
     deriv = (Ep - Em) / (2 * flint.arb(lam))
     assert abs(float((deriv - ev).mid())) < 1e-12
     assert abs(float(ev.mid())) > 1e-4         # a real test: the expectation value is not zero
+
+
+def _parts(basis, triplet):
+    """T, <1/r1 + 1/r2>, <1/r12> and S separately, in the solver's convention."""
+    sign = -1 if triplet else 1
+    el = _Elements(max(f.a + f.b + f.c for f in basis))
+    n = len(basis)
+    mats = [flint.fmpq_mat(n, n) for _ in range(4)]
+    for i, f in enumerate(basis):
+        for j in range(n):
+            g = basis[j]
+            p1, p2 = el.pair(f, g), el.pair(f, g.swapped())
+            for m, v1, v2 in zip(mats, p1, p2):
+                m[i, j] = v1 + sign * v2
+    S, T, Vn, W = mats
+    return S, T, Vn, W
+
+
+def test_reduced_mass_scaling():
+    """NOTES.md 8a: E(M) = (mu/m) eps(mu/M). In m = 1 units, H_M = T/mu + p1.p2/M - Z Vn + W on a basis with exponents
+    (alpha, beta); eps(lambda) is the level of T + lambda p1.p2 - Z Vn + W on the basis with exponents (alpha/mu, beta/mu),
+    which spans the dilated functions. Z = 3, M = 7, mu = 7/8 (exact rationals), so no helium number is seen."""
+    M, mu, Z = Q(7), Q(7, 8), 3
+    al, be = Q(3), Q(3, 2)
+    basis = hylleraas_set(2, al, be, triplet=True)
+    S, T, Vn, W = _parts(basis, True)
+    P = mpol.build_P(basis, triplet=True)
+    HM = T * (1 / mu) + P * (1 / M) - Vn * Z + W
+    EM, _ = lowest_eigenvalue(HM, S, Fraction("-4.46"), prec=512)
+    basis2 = hylleraas_set(2, al / mu, be / mu, triplet=True)
+    S2, T2, Vn2, W2 = _parts(basis2, True)
+    P2 = mpol.build_P(basis2, triplet=True)
+    h = T2 + P2 * (mu / M) - Vn2 * Z + W2
+    eps, _ = lowest_eigenvalue(h, S2, Fraction("-4.46") / Fraction(7, 8), prec=512)
+    flint.ctx.prec = 512
+    assert abs(float((EM - flint.arb(mu) * eps).mid())) < 1e-25
+    # a control: without the factor mu/M on p1.p2 the identity fails
+    eps_bad, _ = lowest_eigenvalue(T2 + P2 * (1 / M) - Vn2 * Z + W2, S2, Fraction("-4.46") / Fraction(7, 8), prec=512)
+    flint.ctx.prec = 512
+    assert abs(float((EM - flint.arb(mu) * eps_bad).mid())) > 1e-8

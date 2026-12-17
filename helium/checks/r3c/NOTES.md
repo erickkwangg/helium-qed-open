@@ -2628,6 +2628,9 @@ atomic units, 2³S):
   (m/M)²(ε₀ − 2ε₁ + ε₂) + ... with coefficients −2.175 229 378 23, +2.182 671 508 94, −2.247 610 141 60. He⁺(1s):
   −2/(1 + m/M) = −2 + 2(m/M) − 2(m/M)² + ... (exact).
 - Not compared with anything. A geometric tail at the last ratios would move ε₁ by about −4e-12 and ε₂ by about +6e-11, inside u.
+- The scaling E = (μ/m) ε(μ/M) of 8a is now checked in code (`tests/test_r3c_mpol.py`, `test_reduced_mass_scaling`): for Z = 3,
+  M = 7, μ = 7/8 in exact rationals, the level of T/μ + p₁·p₂/M − Z/r₁ − Z/r₂ + 1/r₁₂ on a basis equals μ times the level of
+  h(μ/M) on the basis with exponents divided by μ, to 1e-49; without the factor μ/M on p₁·p₂ they differ by more than 1e-8.
 
 ## 8c. Plan for the rest of the recoil rows (run 17; nothing computed)
 

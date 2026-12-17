@@ -2461,10 +2461,10 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - CI first: the latest full run on main passed (b9b8426). Nothing to fix.
   - Wrote rule LK-2 for ln k₀, the Bethe logarithm, and pushed it at 09:00:56 UTC, before its new numbers. It knows every point of run 16, including the failed rule LK-1. It takes the value at basis size ω = 8, with one new check point: the denser ladder of steep functions at ω = 6 (928 functions, split over four processes, 14 minutes).
   - Formed the mα⁵ row from ln k₀, as run 16 wrote down beforehand.
-  - Started the recoil rows (the corrections for the nucleus's finite mass). Wrote code for the mass-polarization operator p₁·p₂, the main recoil term, checked its formula by computer algebra (SymPy) and tested it three more ways.
+  - Started the recoil rows (the corrections for the nucleus's finite mass). Wrote code for the mass-polarization operator p₁·p₂, the main recoil term, checked its formula by computer algebra (SymPy) and tested it four more ways, including the reduced-mass scaling it relies on.
   - Wrote rule MP-1 for the first two mass-polarization coefficients, pushed it at 09:22:10 UTC before its numbers, then computed them.
   - Wrote a plan for the other recoil rows.
-  - Tests: the fast set, 797 passed, 6 skipped (13 minutes). My new and changed test files (17 tests) passed in full.
+  - Tests: the fast set, 797 passed, 6 skipped (13 minutes). My new and changed test files (18 tests) passed in full.
 - Found:
   - **ln k₀ for 2³S now has a value: 4.364 037 957, u = 0.000 007 8 (an estimate).** All nine checks pass. Not compared with anything yet.
   - The new check point landed 0.000 000 19 from the value. The denser ladder's effect fell from 0.000 14 (ω = 4) to 0.000 023 (ω = 5) to 0.000 002 8 (ω = 6). That settles the question that stopped rule LK-1.
