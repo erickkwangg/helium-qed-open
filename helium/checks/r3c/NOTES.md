@@ -148,7 +148,8 @@ counts. No paper was read in this run.
 lines 2417 to the end (R3c's entries, runs 15 to 20). Of TASKS.md I printed the headings, then `sed -n 814,843p` (the tool saved it
 to a file and showed its first 2 KB: R3a's entry and the start of R3b's, which name no number of the lead's), then the end of R3c's
 entry (from run 18 on). Of CLAIMS.md: the IDs of the last three rows (`grep -o`), its first 12 lines (the header, no claim row), the
-header rows of its two tables, and my own row P-113. I opened no file of `helium/w2/` or `tests/test_w2_*.py`. **Breach 10**, at about 12:42 UTC: reading PYP16 v1
+header rows of its two tables, and my own row P-113. I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast set ran
+them with `-q --tb=no -rN`, and I read only its counts. **Breach 10**, at about 12:42 UTC: reading PYP16 v1
 (arXiv:1610.04060v1) to plan E_i to E_vii, I ran `grep -n` over its source with a pattern that matched `vii`, and the output ended
 with one row of a table near the end of the source (line 2016): the E_vii row, two numbers. That is a published value, so my later
 comparison of E_vii with PYP16 is not blind (it was already not blind to the lead's E_vii and its agreement with PYP16, breach 7).

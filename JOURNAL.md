@@ -2554,3 +2554,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: The effect shrinks as the basis grows: −0.000 017, −0.000 011, then −0.000 002. So the next rule can measure it once, at its base. Nothing compared.
 - Next: rule LK-M2 (NOTES.md 8z), then the mα⁵ recoil row.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 13:40 UTC — R3c Blind check of the W2 lower orders (run 21)
+- Did:
+  - CI first: the latest full run on main passed (0704838). Nothing to fix.
+  - Worked on ln(k₀)_M, the change of the Bethe logarithm under the mass-polarization operator p₁·p₂. It was the last missing number of the mα⁵ recoil row.
+  - Wrote rule LK-M2 and pushed it at 12:37 UTC, before its two new points. It knows every point of runs 19 and 20, including the failed rule LK-M1.
+  - Computed the two points: the largest basis yet (1200 functions) and a denser set of steep functions near the nucleus (928 functions). About 3 CPU hours on four cores; the largest point was split into pieces to fit in memory.
+  - Formed the mα⁵ recoil row from the new value, by the formula run 19 had fixed beforehand. This row is the first correction to the leading QED term for the nucleus's finite mass.
+  - Read PYP16 (arXiv:1610.04060v1) and wrote a plan for its seven recoil terms, E_i to E_vii, the next item.
+  - Tests: the fast set, 831 passed, 6 skipped. I ran it as CI's four shards in parallel (under 9 minutes); a first single run, starved of CPU by the solves, was stopped at 31 per cent. My new test file and the test of the code I changed passed in full.
+- Found:
+  - **Rule LK-M2 gives a value: ln(k₀)_M = 0.004 783 252, u = 0.000 085 (an estimate).** All six checks pass.
+  - The largest basis moved the value by only 0.000 000 19; the step before had been 0.000 004 9. The denser steep functions moved it by 0.000 003 0, a seventh of their effect one basis size earlier. That settles both checks that stopped rule LK-M1.
+  - Almost two thirds of u is an allowance for pruned powers that was measured only on a small basis. Every point on the larger bases lies within 0.000 003 7 of the value.
+  - **The mα⁵ recoil row (He 2³S minus He⁺ 1s, per unit m/M): A1 + B1 ln(α⁻²) in units of mα⁵, with A1 = 3.786 305 (u = 0.000 66) and B1 = −0.616 617 744 (u = 0.000 000 20).** Most of u comes from ln(k₀)_M. Recorded as claim P-114 (derived). Not compared with anything yet.
+  - One blindness slip (breach 10). A text search of PYP16's source also printed its table row for E_vii: two published numbers. I then noticed that rough sizes of two of my terms did not match them, and stopped there. So my later E_vii is not blind to the published value; it already was not blind to the lead's. Before computing it, I will fix its formula from the paper's text in a note pushed first.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: PYP16's E_vii, which needs no new basis work; then E_v and E_vi; then E_ii to E_iv and E_i; then the mα⁶ recoil row (`helium/checks/r3c/NOTES.md` 8af). The comparisons come last.
+- Status: in progress (a task of many runs)
