@@ -2739,3 +2739,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule DD-3 for D_D, written knowing these points. It will measure the inputs' real errors on a second, finer integration grid, as the D_B rule did, and say in advance how it treats rebuilt wave functions. Then E_i, then the mα⁶ recoil row. The comparisons come last, with E_iv marked not blind.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 20:59 UTC — R3c Blind check of the W2 lower orders (run 29)
+- Did:
+  - CI first: the latest full run on main passed (99d6665). Nothing to fix.
+  - Worked on D_D, the piece of E_iv that comes from the mass-polarization operator p₁·p₂. (E_iv is one of the seven parts of PYP16's correction at order mα⁶ for the nucleus's finite mass.) Run 28's rule gave no value, for two reasons. Its noise check changed every input at random by 1 part in 10¹³, which mostly measures how badly conditioned the system is, not the inputs' real error. And it compared stores made from wave functions rebuilt in different runs too strictly.
+  - Wrote rule DD-3 knowing all of run 28's points, and pushed it at 20:30 UTC, before its new points. It measures the inputs' real error instead: the same points with every input computed on a second, finer integration grid. It says in advance how stores of rebuilt wave functions are compared: within 1 part in 10⁹ (run 28 measured up to 3 parts in 10¹⁰).
+  - Computed the new integrals and points (about 25 minutes on four cores).
+  - Read PYP16's formula for E_i, the last of the seven parts not yet computed, and wrote a plan for it (`helium/checks/r3c/NOTES.md` 8bo). Nothing computed.
+  - Tests: the fast set, 931 passed, 6 skipped. My new and changed test files (13 tests) passed in full.
+- Found:
+  - **Rule DD-3 gives D_D = −0.000 757 421, u = 0.000 000 45.** All nine checks pass.
+  - The inputs' real error moves D_D by 0.000 000 000 2, about 1500 times less than the random check did. The basis steps repeat on the second grid, so they are real, not rounding noise.
+  - **E_iv for 2³S: 0.018 486 65, u = 0.000 017, in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass). Recorded as claim P-122 (derived). Not compared with anything yet.
+  - It lies inside the range of my run-25 value, 0.018 523 95 (u = 0.000 080, claim P-120), which it replaces. That value was not wrong, only wider. Its warning that u was too small was wrong.
+  - E_iv is not blind: in run 28 I saw the lead's and a published value. Its comparison will say so.
+  - E_i cannot reuse the shortcut that gave the kinetic-energy share of E_ii to E_iv: its operator mixes terms of different degree. It needs the direct derivative, on the large basis where E′_A converged. That will take several runs.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: E_i by the plan in NOTES.md 8bo: first the SymPy derivations (the recoil operator of PYP16's eq. `62`, and the two readings of H_R from 7c), then code, a trial and a rule. Then the mα⁶ recoil row as a whole. The comparisons come last.
+- Status: in progress (a task of many runs)

@@ -4358,3 +4358,31 @@ guards pass.
 DD-1's value was not wrong, only wider, and 8bb's diagnostic (D_D near −0.000 80 to −0.000 81) was wrong, as 8bl said. Claim P-122
 records this value and replaces P-120. **Not blind**: the lead's and a published E_iv were seen in run 28 (section 0), after rule
 DD-2's code was written; DD-3 adds only the second-rule stores and the rule above. Not compared with anything yet.
+
+## 8bo. Plan for E_i (run 29; a reading, nothing computed)
+
+Source: PYP16 = arXiv:1610.04060v1 (`herecoil.tex`, fetched again on 2026-12-17 at 20:55 UTC). Read in this run by line range only:
+lines 683 to 722 (eq. labels `59` to `64`: H_A^M = H_R^M + {H_M − E_M, Q_M}, H_R's action on φ, δ_M H_R's action on φ, V, V^ij) and
+864 to 877 (the final formula from `Ei` to `Eii`). No number was in these lines.
+
+E_i = ⟨H_R G′(P²/2 − δ_M E)G′ H_R⟩ + 2⟨H_R G′[H_R − ⟨H_R⟩]G′ P²/2⟩ + 2⟨δ_M H_R G′ H_R⟩, G′ = 1/(E − H)′. As for E_ii to E_iv (8au),
+the first two terms are the first-order change of ⟨H_R G′ H_R⟩ under H → H + λP²/2 (E → E + λδ_M E, φ → φ + λφ₁) at fixed H_R, and
+the third, X_A, is the recoil part of the operator. What differs, and what the next runs must settle before any rule:
+1. No dilation shortcut for the T share of P²/2 = T + p₁·p₂. H_B, H_C, H_D are of one degree (3), so their T share was −5E_X.
+   H_R's expression `61` mixes degrees (−(E − V)²/2, the r·∇/r³ terms, ∇₁²∇₂²/4, p₁V^ij p₂) and holds E. Splitting
+   ⟨H_R G′ H_R⟩ by degree would separate pieces whose divergences cancel only in the sum. So both shares go by the derivative
+   route (the D_X formula of 8au with the matrix of P²/2 in place of p₁·p₂, and φ₁ = G′(P²/2 − δ_M E)φ; its T part is the
+   generator of dilations, −(3 + r₁·∇₁ + r₂·∇₂)φ for the exact φ (already orthogonal to φ), a check on the solved φ₁).
+2. The choice of 7c enters the second term's middle factor, H_R between G′H_Rφ and G′(P²/2)φ, neither an eigenstate. With the
+   operator `59`, the {H − E, Q} part becomes first-order terms by (H − E)G′X φ = −(X − ⟨X⟩)φ; with the expression `61` it does
+   not. 7c's plan stands: derive the difference in SymPy, compute both, say which the comparison uses and why. Whether ⟨χ|H_A|χ′⟩
+   between two response functions is finite on the E′_A basis (near the nuclei G′H_Rφ is not smooth) must be checked first.
+3. X_A = 2⟨δ_M H_R G′ H_R⟩ needs δ_M H_R φ from `62`: (E − V)(P²/2 − ⟨P²/2⟩)φ, the two 3Z/4 cross terms r₁·∇₂/r₁³ and r₂·∇₁/r₂³,
+   and −Z p_a^i V^ij(r_a) P^j φ for a = 1, 2, with P = −(p₁ + p₂). Derive its action on an S state in SymPy first (as
+   `derive_eii.py` did for δ_M H_B), with controls that fail, then a source b_R on the E′_A response basis (as E′_A's b, in long
+   double, with EA-5's checks).
+4. Cost: rule EA-5's response basis (948 functions, deep pairs up to 655 360; 4q, 4r) is where E′_A converged. The derivative needs
+   the exact matrices of T and p₁·p₂ on it, φ₁ on the same basis, and the conditioning guards of EA-5. Several runs.
+Order: (1) SymPy for `62` on S states and for the 7c difference; (2) code and tests for the P²/2 derivative on the E′_A basis,
+checked against a central difference and, for the T part, against the dilation of φ; (3) a trial, then a rule pushed before its
+points; (4) X_A under its own rule. Then the mα⁶ recoil row (8af). The comparisons come last.
