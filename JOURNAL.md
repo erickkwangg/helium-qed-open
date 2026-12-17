@@ -2764,3 +2764,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: All five identities hold, and three deliberately wrong versions fail, as they must. A direct check of the whole sum took over ten minutes, so I dropped it: it follows from the five pieces. Not used for any number yet.
 - Next: the rest of step (1), the difference between the two readings of H_R (NOTES.md 7c), then code for the derivative. Tests: my new test file passed in full; the fast set had passed before (931 passed, 6 skipped).
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 23:56 UTC — R3c Blind check of the W2 lower orders (run 30)
+- Did:
+  - CI first: the latest full run on main passed (b698d2a). Nothing to fix.
+  - Worked on E_i, the last of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass) still to compute.
+  - Settled a question the lead asked about E_i, by proof in SymPy: in the middle of E_i's second term, is H_R the paper's operator (eq. 59) or its differential expression (eq. 61)?
+  - Wrote and tested the code E_i needs: the derivative of the second-order sum under the nucleus's motion, its source term, and the term that the other answer would add.
+  - Fixed two small trials (EI-T1, EI-T1b) and pushed them before their points. Started EI-T1's three points at 23:11 UTC; two finished, the third could not finish in the run and was stopped.
+  - Measured what the full-size computation will cost, and made the code faster for it (one pass, several processes).
+  - Tests: the fast set, 955 passed, 6 skipped (one process, beside the trial points). My new test files (20 tests) passed in full.
+- Found:
+  - **The middle H_R must be the differential expression, eq. 61.** The paper's eq. 62 (the recoil part of H_R) is the derivative of that expression, not of the operator. SymPy proves this for any function, and three wrong versions fail. This reverses my reading from run 16. Recorded as claim P-123 (derived).
+  - Reading the paper again for this: its correction operator Q also changes with the nuclear mass, and that change is needed for the proof.
+  - With the operator instead, E_i would change by one extra term. Its code is written and tested; the trial EI-T1b will show its size.
+  - E_i's derivative has a third piece that D_B and D_D did not have: the change of the projection that removes the 2³S state itself, because here the intermediate states have the same symmetry. Tested against a numerical derivative (agreement 1.5 × 10⁻¹¹).
+  - Two of the three trial points finished in the run. The code works end to end: the second-order sum matches the older code, and E_i's derivative barely moves under tiny random changes of its inputs (1 part in 10¹³). All three of its pieces are large, so none can be left out. As the basis grows, it settles at least as fast as E′_A did. These are checks on a small basis, not a value of E_i, and nothing is compared with anything (my E_i is not blind: in run 1 I saw the lead's value). At full size the new source takes about 15 minutes on four cores; the other choice's term takes much longer and will be split over runs.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: the third trial point and the other choice's term at one point; then a rule for E_i on the large basis where E′_A converged, pushed before its stores; then the mα⁶ recoil row as a whole. The comparisons come last, with E_i and E_iv marked not blind.
+- Status: in progress (a task of many runs)
