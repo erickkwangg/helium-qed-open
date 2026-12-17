@@ -4386,3 +4386,10 @@ the third, X_A, is the recoil part of the operator. What differs, and what the n
 Order: (1) SymPy for `62` on S states and for the 7c difference; (2) code and tests for the P²/2 derivative on the E′_A basis,
 checked against a central difference and, for the T part, against the dilation of φ; (3) a trial, then a rule pushed before its
 points; (4) X_A under its own rule. Then the mα⁶ recoil row (8af). The comparisons come last.
+
+Run 29, after the plan: the first half of step (1). `derive_ei.py` (test `tests/test_r3c_derive_ei.py`) gives δ_M H_R f of `62` on an
+S state f(r₁, r₂, r) in S form, from five identities proved in SymPy against the Cartesian derivatives (derive_pe's method):
+(∇₁ + ∇₂)²f; r₁·∇₂f and r₂·∇₁f; and ∇_a^i[V^ij(r_a)(∇₁ + ∇₂)^j f] for a = 1, 2 (with P = −(p₁ + p₂), p_a^i V^ij P^j = ∇_a^i V^ij
+(∇₁ + ∇₂)^j). Three controls fail (a factor 2 dropped, a sign flipped, V^ij's x^i x^j term dropped). The assembled `s_form` is linear
+in the five pieces, so they prove it; a direct symbolic check of the sum ran over ten minutes and was dropped. Not used for any
+number yet. Still to do in step (1): the 7c difference of the two readings of H_R.

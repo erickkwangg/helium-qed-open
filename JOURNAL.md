@@ -2758,3 +2758,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: E_i by the plan in NOTES.md 8bo: first the SymPy derivations (the recoil operator of PYP16's eq. `62`, and the two readings of H_R from 7c), then code, a trial and a rule. Then the mα⁶ recoil row as a whole. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 21:13 UTC — R3c Blind check of the W2 lower orders (run 29, addition)
+- Did: Used the time left on the first step of the E_i plan. Wrote a SymPy script that turns PYP16's recoil part of the operator H_R (its eq. `62`) into a form the existing helium code can use. It proves five identities against direct derivatives (`helium/checks/r3c/derive_ei.py`, test file with 8 tests).
+- Found: All five identities hold, and three deliberately wrong versions fail, as they must. A direct check of the whole sum took over ten minutes, so I dropped it: it follows from the five pieces. Not used for any number yet.
+- Next: the rest of step (1), the difference between the two readings of H_R (NOTES.md 7c), then code for the derivative. Tests: my new test file passed in full; the fast set had passed before (931 passed, 6 skipped).
+- Status: in progress (a task of many runs)
