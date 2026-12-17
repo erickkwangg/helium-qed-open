@@ -2937,3 +2937,14 @@ Built-in cross-checks before any rule: dD/dλ from D± equals 2πZ times rule MR
 done at ψ = S(8) with `lkm.py dcheck`: 1.3e-12, 8m), and d⟨p²⟩/dλ from ⟨p²⟩± must equal 2⟨(∇₁ + ∇₂)ψ|(∇₁ + ∇₂)φ_P⟩ by quadrature. Then a rule LK-M1 (written first): ψ = S(8) and
 S(10) as in LK-2, T1d at ω = 6, 7, 8, u from the ω steps and the λ pair. Cost: each ln k₀ solve at ω = 8 took 10 to 23 min;
 P_P at N = 890 costs about as much as H_P. Then `m5r_row.py` gives the row (its He⁺(1s) part is checked, 8p).
+
+## 8r. Run 19: trial LKM-T1 for ln(k₀)_M, what it is read for (fixed and pushed before its points; a diagnostic, no value)
+
+Points (none computed before this push): ψ = S(8); base stores `lk_he.py build 8 ω T1d` for ω = 3 and 4 (integrals only); the ±λ
+stores `lkm.py store 8 3 T1d 1e-4 -1e-4 2e-4 -2e-4` and `lkm.py store 8 4 T1d 1e-4 -1e-4`; then `lk_he.py solve 8 ω T1d_lamΛ 320
+48 10000` on each (K₀ = 10⁴, 48 nodes, 320 bits, as rule LK-2). lkM(ω; λ) = [ln k₀(+λ) − ln k₀(−λ)]/(2λ), per unit λ (so per unit
+m/M in `m5r_row.py`), in tail model M4 (M3 as a diagnostic). Read for:
+(a) the size and sign of lkM; (b) at ω = 3, λ = 1e-4 against 2e-4: a difference above 1e-5 would mean the central difference is
+not yet clean (rounding in the k integral divided by 2λ, or curvature); (c) the ω step 3 → 4 of lkM, compared in size with the
+ω step of ln k₀ itself at the same ω (run 16's T1d points); (d) |M3 − M4| of lkM. Not a value: rule LK-M1, written knowing these
+points, comes next run, at ω = 6 to 8 as LK-2.
