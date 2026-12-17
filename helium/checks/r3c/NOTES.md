@@ -116,6 +116,18 @@ values" lines) and then lines 828 to 835 (R3c's entry only; the tool saved it to
 P-110 and P-111, then those two rows (mine). I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast set ran them with
 `-q`. No paper was read in this run.
 
+**Run 18 (2026-12-17, from 09:35 UTC): no new breach.** I listed the journal's headings first and printed only lines 2142 to the
+end (R3c's own entries, runs 1 to 17). Of TASKS.md I printed the headings and then lines 828 to 835 (R3c's entry only; the tool
+saved it to a file, which I read). Of CLAIMS.md: its first 20 lines (the header, no claim row), the IDs of the last five rows and
+my own row P-112. To find PYP21's arXiv ID I ran `grep -rl "042809"` (file names only), then printed the matching lines of
+`helium/targets/` and `helium/approaches/` only: the source list's PYP21 row and one line of `helium/targets/lead/transcribe.py`
+(PYP21's arXiv ID and DOI; no number). I then read the source list `helium/targets/SOURCES.md` (setup task S2, no lead number; it
+shows PYP21's published total and the measured value, which define the anomaly and were known). Printing PYP21's sixth table
+with every digit masked still shows the sign and the number of digits of each entry. I opened no file of `helium/w2/` or
+`tests/test_w2_*.py`; the fast set ran with `-q --tb=no -rN` (dots and counts only). Papers read in this run: PYP21 v2 (eq. labels
+`04`, `05`, its sixth table's layout), PPY17 v4 (the E^(4,1) display, H⁽⁴⁾, δ_M H⁽⁴⁾, δ_M H⁽⁵⁾), YP10 v2 (eq. labels `e1`, `e2`,
+`E51`, `E511`, `be4`).
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -2747,3 +2759,33 @@ seeds 1 and 2 (relative 1e-15 noise on every coefficient of x, x'_T and x'_P, as
   Ω ≤ 14; each Ω = 14 probe moves E41(14) by at most a tenth of u without its probe term. G3, G4 as in MR4-1.
   G5': |N_r − N_s| shrinks from Ω = 10 to 12 to 14. G6 (check point, seen): |E41(16) − V| ≤ u.
 - If a probe is missing, no value. What it cannot see: as MR4-1; and the basis direction beyond Ω = 14 only through G6.
+
+## 8i. Plan for the mα⁵ recoil row (run 18; a reading, nothing computed)
+
+PPY17 gives δ_M H⁽⁵⁾ but defines δ_M ln k₀ only in words. YP10 = arXiv:1001.0406**v2** (`helike8.tex`, fetched 2026-12-17; in the
+shared source list) writes the same correction out, in m/M (eq. labels `e1`, `e2`): `E51` 𝓔⁽⁵⁾_M = (m/M)(𝓔₁ + 𝓔₂ + 𝓔₃) +
+⟨H⁽⁵⁾_fs,rec⟩ (the last term enters the fine structure only); `E511` 𝓔₁ = −3𝓔⁽⁵⁾_∞ + (4Z/3)Σ⟨δ³(r_a)⟩ − (14/3)Σ⟨δ³(r_ab)⟩ (the
+last term is zero for a triplet); the next display, 𝓔₂ = Z²[−(2/3)ln(Zα) + 62/9 − (8/3)ln(k₀/Z²)]Σ⟨δ³(r_a)⟩ − (14Z²/3)ΣQ̃_a;
+and 𝓔₃, the first-order change of 𝓔⁽⁵⁾_∞ under the mass-polarization operator (eq. label `MP`), which contains ln(k₀)_M of
+the appendix, eq. label `be4` (a photon-energy integral, with J_M(k), w_M(k), R_M(κ) and δφ = δ_Mφ − φ δ_M D/D written out).
+Steps for the next run, each under a rule written first:
+1. A SymPy check that YP10's 𝓔₁ + 𝓔₂ + 𝓔₃ and PPY17's 2⟨H⁽⁵⁾(E − H)'⁻¹δ_M H⟩ + ⟨δ_M H⁽⁵⁾⟩ are the same, term by term (the T part
+   of δ_M H by scaling: δ³ and P(1/r³) scale as s⁻³, ln k₀ shifts with the energy unit), and which parts each puts in δ_M ln k₀.
+2. The 2³S pieces: the p₁·p₂ change of Σ⟨δ³(r_a)⟩ (recoil4's δ bilinear with φ_P) and of ⟨1/r³⟩ (a 1/r³ bilinear, finite for a
+   triplet); Q̃_a (the regularized electron–nucleus ⟨1/r_a³⟩, new: a subtraction at r_a = 0 on the one-dimensional rule); ln(k₀)_M
+   by `be4` with `lk_he.py`'s k integral and the ³S response φ_P of `recoil4.responses`, at Ω ≤ 14 (8g: Ω = 16 is limited by
+   double precision in the quadrature).
+3. He⁺(1s) by the same formulas (one electron: no p₁·p₂, so ln(k₀)_M = 0 there), so the row is He minus He⁺.
+
+## 8j. Outcome of rule MR4-3 (run 18)
+
+Probes `out/r4_probe_14_{1,2}.json` (started at 10:10:26 UTC, after MR4-3 was pushed at 10:10:25); `recoil4.py apply` writes
+`out/r4_rule{1,2,3}.json` (MR4-1 and MR4-2 again: no value, G2). **All six guards of MR4-3 pass** (estimates):
+- **E^(4,1)(2³S) = E41(14) = 0.089 185 213, u = 1.0e-6** (mα⁴ units, the coefficient of m/M; He⁺(1s) contributes 0, so this is
+  the row He minus He⁺). u = 9.88e-7 (twice the Ω = 12 to 14 step) + 1.4e-8 (the larger probe) + 3e-12 (quadrature).
+- The probes move E41(14) by −3.5e-9 and −1.4e-8 (at Ω = 16: +1.8e-7 and −8.4e-8). The check point Ω = 16 lies 1.24e-7 below V.
+  The steps (ratios 0.15, 0.23, 0.25) suggest the limit lies about 0.16e-6 below V, well inside u.
+- Parts at Ω = 14: N_s = 16.952 319 335 (⟨p₁⁴⟩ = 41.835 541 13, Q1 = 16.592 071 40, ⟨OO⟩ = 0.003 256 86); N_r − N_s = 4.9e-7;
+  M_r = 0.042 196 760; ⟨δ_M H⁽⁴⁾⟩ = −Z(R11 + R12) = −16.905 330 882 (R11 = 8.442 452 06, R12 = 0.010 213 38).
+- In MHz the row is α⁴(m/M)E41 times mc²/h; that conversion, with PYP21's constants, belongs to the comparison script.
+Not compared with anything yet.

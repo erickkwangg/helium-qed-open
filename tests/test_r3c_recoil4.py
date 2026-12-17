@@ -134,3 +134,18 @@ def test_rule2_on_made_up_points():
     assert recoil4.apply2(P, probes, e2, e4)["outcome"] == "no value: G1 failed"
     del probes[2]
     assert recoil4.apply2(P, probes, e2, e4)["outcome"] == "no value: a point is missing"
+
+
+def test_rule3_on_made_up_points():
+    P, _, e2, e4 = _made_up()
+    E14 = P[14]["values"]["E41"]
+    probes14 = {1: {"values": {"E41": E14 + 2e-9}}, 2: {"values": {"E41": E14 - 1e-9}}}
+    out = recoil4.apply3(P, probes14, e2, e4)
+    assert out["outcome"] == "value"
+    assert out["E41"] == E14
+    assert out["u"] == pytest.approx(max(2 * 5e-7, 5e-7) + 4e-9 + 2e-9)
+    bad = {1: {"values": {"E41": E14 + 2e-7}}, 2: probes14[2]}
+    assert recoil4.apply3(P, bad, e2, e4)["outcome"] == "no value: G2 failed"
+    P, _, e2, e4 = _made_up(step16=-5e-6)
+    assert recoil4.apply3(P, probes14, e2, e4)["outcome"] == "no value: G6 failed"
+    assert recoil4.apply3(P, {1: probes14[1]}, e2, e4)["outcome"] == "no value: a point is missing"

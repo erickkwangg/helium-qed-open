@@ -15,7 +15,7 @@ Every number is an estimate (double-precision quadrature on variational wave fun
 
     python helium/checks/r3c/recoil4.py point OMEGA [std|fine]   (one point -> out/r4_point_OMEGA_QUAD.json)
     python helium/checks/r3c/recoil4.py probe OMEGA SEED          (rule MR4-2's rounding probe -> out/r4_probe_OMEGA_SEED.json)
-    python helium/checks/r3c/recoil4.py apply                    (rules MR4-1 and MR4-2 -> out/r4_rule1.json, out/r4_rule2.json)
+    python helium/checks/r3c/recoil4.py apply                    (rules MR4-1, MR4-2, MR4-3 -> out/r4_rule{1,2,3}.json)
 """
 import json
 import math
@@ -379,6 +379,58 @@ def apply2(P, probes, e2ref, e4ref):
     return out
 
 
+def apply3(P, probes14, e2ref, e4ref):
+    """Rule MR4-3 (NOTES.md 8h): base Omega 14, rounding probes at Omega 14, Omega 16 as a check point."""
+    base = apply(P, e2ref, e4ref)
+    out = {"rule": "MR4-3 (NOTES.md 8h)", "missing": list(base["missing"]) + [f"probe14 {sd}" for sd in PROBE_SEEDS
+                                                                         if sd not in probes14]}
+    if out["missing"]:
+        out["outcome"] = "no value: a point is missing"
+        return out
+    v = {om: P[om]["values"] for om in OMEGAS}
+    E41 = base["E41_by_omega"]
+    step = base["steps"]
+    spread = base["N_r_minus_N_s"]
+    dq = base["u_parts"]["|fine - std|(12)"]
+    shifts = {sd: probes14[sd]["values"]["E41"] - v[14]["E41"] for sd in PROBE_SEEDS}
+    u0 = max(2 * abs(step[14]), abs(spread[14])) + dq
+    u_probe = max(abs(x) for x in shifts.values())
+    u = u0 + u_probe
+    V = E41[14]
+    g = {}
+    g["G1"] = bool(abs(step[10]) > abs(step[12]) > abs(step[14]))
+    e2ok = all(abs(base["G2_e2_diff"][om]) <= G2_TOL for om in OMEGAS)
+    ovok = all(base["G2_overlaps"][om] <= G2_OV_TOL for om in OMEGAS if om <= 14)
+    prok = all(abs(x) <= 0.1 * u0 for x in shifts.values())
+    g["G2"] = bool(e2ok and ovok and prok)
+    g["G3"] = base["guards"]["G3"]
+    g["G4"] = base["guards"]["G4"]
+    g["G5"] = bool(abs(spread[10]) > abs(spread[12]) > abs(spread[14]))
+    g["G6"] = bool(abs(E41[16] - V) <= u)
+    passed = all(g.values())
+    out.update({k: base[k] for k in ("E41_by_omega", "steps", "N_r_minus_N_s", "G2_e2_diff", "G2_overlaps", "G3_max_diff",
+                                     "G4_E4_diff", "e2_T_by_omega")})
+    out.update({"guards": g, "G2_clauses": {"e2": e2ok, "overlaps_omega_le_14": ovok, "probe14": prok},
+                "probe14_shifts": shifts, "check_point_16_minus_V": E41[16] - V,
+                "parts_14": {k: v[14][k] for k in ("N_s", "N_r", "M_r", "dH4", "R11c", "R12c", "E4", "p1^4", "Q1", "OO")},
+                "outcome": "value" if passed else "no value: " + ", ".join(k for k, x in g.items() if not x) + " failed",
+                "E41": V if passed else None, "u": u if passed else None,
+                "u_parts": {"2|step14|": 2 * abs(step[14]), "|N_r - N_s|(14)": abs(spread[14]), "|fine - std|(12)": dq,
+                            "max probe14 shift": u_probe},
+                "how": "E41 = N_s + M_r - Z (R11 + R12) at Omega 14, m alpha^4 units, coefficient of m/M; He+(1s) part 0"})
+    return out
+
+
+def load_probes14():
+    out = {}
+    for sd in PROBE_SEEDS:
+        p = os.path.join(OUT, f"r4_probe_14_{sd}.json")
+        if os.path.exists(p):
+            with open(p) as fh:
+                out[sd] = json.load(fh)
+    return out
+
+
 def main():
     if sys.argv[1] == "point":
         point(int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else "std")
@@ -393,7 +445,12 @@ def main():
         out2 = apply2(pts, load_probes(), e2, e4)
         with open(os.path.join(OUT, "r4_rule2.json"), "w") as fh:
             json.dump(out2, fh, indent=1, default=str)
-        print(json.dumps({"MR4-1": {k: out.get(k) for k in ("outcome", "guards")}, "MR4-2": out2}, indent=1, default=str))
+        out3 = apply3(pts, load_probes14(), e2, e4)
+        with open(os.path.join(OUT, "r4_rule3.json"), "w") as fh:
+            json.dump(out3, fh, indent=1, default=str)
+        print(json.dumps({"MR4-1": {k: out.get(k) for k in ("outcome", "guards")},
+                          "MR4-2": {k: out2.get(k) for k in ("outcome", "guards", "probe_shifts")}, "MR4-3": out3},
+                         indent=1, default=str))
 
 
 if __name__ == "__main__":
