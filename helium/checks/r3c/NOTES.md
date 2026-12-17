@@ -2143,3 +2143,68 @@ Reading, after the outcome (no change to the rule):
   E_C, where the paper prints it. Recorded in claim T-003. Tests: `tests/test_r3c_p06_table2.py`.
 - Every comparison of my computed numbers (with R3's values and with the published ones) comes last,
   after all my numbers are pushed.
+
+## 6a. Run 15: ln k₀ and the mα⁵ operator, from the source
+
+PPY17 = arXiv:1704.06902**v4** (LaTeX `helsum.tex`, fetched from https://arxiv.org/e-print/1704.06902v4 on
+2026-12-17). Equation numbers below are my count of the numbered displays in that source.
+- H⁽⁵⁾ (eq. (18), lines 279 to 291): Σ_a (19/30 + ln(α⁻²) − ln k₀)(4Z/3) δ³(r_a) + (164/15 + (14/3) ln α) δ³(r)
+  − (7/(6π)) P(1/r³), and the recoil part δ_M H⁽⁵⁾ in the same display.
+- ln k₀ (eq. (19), lines 293 to 297) = ⟨Σ_a p_a (H − E) ln[2(H − E)] Σ_b p_b⟩ / (2πZ⟨Σ_c δ³(r_c)⟩), so the unit
+  inside the logarithm is the Rydberg (2(H − E) with H in hartree).
+- P(1/r³) (eq. (20), lines 299 to 306): the Araki–Sucher distribution.
+- Seen while finding these lines: a grep for "alpha^5" printed eight α⁵ rows of PPY17's tables (published
+  values in MHz). No number of the lead's.
+
+## 6b. Run 15: the photon-energy integral, validated on hydrogen-like 1s (`lk_hyd.py`, `out/lk_hyd_run15.json`)
+
+- Identity (exact): Σ_n |p_n|² e_n ln e_n = D ln K₀ − ∫₀^K₀ f(k) dk + ∫_K₀^∞ (D/k − f(k)) dk, with
+  f(k) = Σ_n |p_n|² e_n/(e_n + k) = ⟨p²⟩ − k J(k), J(k) = ⟨p (H − E + k)⁻¹ p⟩, D = ⟨p (H − E) p⟩ = 2πZ⟨Σδ(r_a)⟩.
+- Large k: k (D/k − f) = ⟨∇V ψ|(H − E + k)⁻¹|∇V ψ⟩, and ∇V ψ → Z r̂/r² ψ(0) at a nucleus; with the free resolvent
+  this gives D/k − f → 2√2 Z D k^(−3/2). The next term fits −2Z²D ln k / k² (slope of k²(D/k − f) − 2√2 Z D √k
+  per unit ln k: −3.96 at k = 10⁴ to 10⁵ for Z = 1, D = 2, and −249.5 for Z = 2, D = 32; the limits −4 and −256
+  are approached like k^(−1/2)). Numerical, not derived; both values of Z agree with −2Z²D.
+- Basis: x r e^(−ζr) radial functions, even-tempered ζ = 0.02 · 1.5^i, 44 and 52 functions, mpmath at 70 digits;
+  exact one-electron matrix elements (in the script's docstring).
+- Two code paths agree: ∫₀^K₀ f dk from the pseudostates in closed form and by Gauss–Legendre (160 nodes in
+  ln(1 + k)) over linear solves agree to 25 digits (Z = 1 and 2); f at k = 1, 100, 10⁴ agrees to 25 digits.
+- The plain pseudostate sum is poor here: Σ|p_n|²e_n comes out 2.0002 to 2.0026 (exact 2) and ln k₀ 2.987 to
+  3.022, depending on the basis. The k integral is stable: the low part changes by 7e-15 from 44 to 52 functions.
+- Tail models (fitted on 13 points in [K₀/100, K₀], the k^(−3/2) term exact): M1 = c₂ ln k + c₂' (c₂ free);
+  M2 = −2Z²D ln k + c₂' + c₃ k^(−1/2); M3 adds c₃' ln k · k^(−1/2); M4 adds c₄/k.
+  Hydrogen 1s (52 functions), against JM05 = arXiv:quant-ph/0504002v1, its table (file `tex.full.num`),
+  n = 1, l = 0: ln k₀ = 2.984 128 56:
+  K₀ = 10⁴: M2 −1.8e-6, M3 +1.6e-7, M4 −1.5e-7; K₀ = 10⁵: M2 −4.3e-7, M3 −4.6e-7, M4 −5.2e-7 (M1 +2.8e-7).
+  Z = 2 (exact: ln k₀(1s) + 2 ln 2 = 4.370 422 92): K₀ = 10⁴: M3 +2.8e-6, M4 +5e-7; K₀ = 10⁵: −6e-7 to −9e-7.
+  So the method reaches about 1e-6 here, and the spread of M2 to M4 is a fair first measure of the tail's error.
+  The loss at K₀ = 10⁵ is probably the basis at k near 10⁵ (not tested further).
+
+## 6c. Run 15: the ³P° basis (`derive_po.py`, `po.py`, tests `tests/test_r3c_po.py`)
+
+- `derive_po.py` (SymPy, 2 s): (∇₁ + ∇₂)ψ = x₁ψ₁/r₁ + x₂ψ₂/r₂; the Laplacians of x₁A and x₂B, hence
+  H(x₁A + x₂B) = x₁[K₀A − A₁/r₁ − A_r/r + B_r/r] + x₂[K₀B − B₂/r₂ − B_r/r + A_r/r]; (∇₁ + ∇₂)(1/r) = 0, so
+  D = 2πZ⟨Σδ(r_a)⟩. A wrong variant (dropping the x₂ term) is rejected.
+- `po.py`: F_k = x₁φ_k − x₂φ_k(2, 1), exact S and H from the S7 integrals (H from a non-symmetric formula, exactly
+  symmetric: tested), b_k = ⟨F_k|(∇₁ + ∇₂)ψ⟩ exact (equal to a second route with the divergence on the bra:
+  tested). With the electron repulsion off, x₁e^(−r₁−2r₂) − x₂e^(−2r₁−r₂) is an exact eigenstate at −5/2 (tested).
+  The lowest ³P° level of a 45-function basis is −2.133 117 9, in the tested window (−2.1332, −2.13). Written without opening
+  `helium/wavefunctions/pstate.py` (task H3).
+- `lk_he.py`: exact D and ⟨p²⟩ of ψ (rationals), the matrices stored, and f(k) by solves in arb (320 bits).
+- **A slip, recorded:** section 6's plan said no helium point before a written rule. While testing the driver I
+  ran it once on the smallest basis (ψ = S(8), ³P° degree 3, N = 120), and it printed ln k₀ for that basis:
+  4.339 to 4.365 at K₀ = 100 and 4.3632 to 4.3639 at K₀ = 1000 (M2 to M4), with ⟨p²⟩_N = 4.364 42 against the
+  exact 4.365 34, and D = 33.184 151 23. (A first run had ⟨p²⟩_N at half the exact value: my driver doubled a norm
+  that was already the full ⟨ψ|ψ⟩; fixed before any other point.) The trial below and rule LK-1 know this point.
+
+## 6d. Run 15: trial LK-T1, what it is read for (fixed before its points; a diagnostic, no value)
+
+Integrals for its bases were started at 07:19:46 UTC (integrals only); no solve on them before this is pushed.
+- Points: ψ = S(8); ³P° basis `basis_lk(ω)` (ψ's pair (5/2, 4/5) in both orders to degree ω; steep pairs
+  (κ, 4/5) and (κ, 5/2), κ = 10, 40, 160, 640, 2560, with a ≤ 1, c ≤ 1, degree ≤ ω − 1); ω = 3 (seen), 4, 5, 6;
+  K₀ = 100 and 1000; 48 Gauss–Legendre nodes in ln(1 + k); tail models M2, M3, M4 on 9 points in [K₀/100, K₀];
+  320 bits. Checks: ψ = S(10) at ω = 5; 64 nodes at ω = 5; 200 bits at ω = 5.
+- Read for: (1) ⟨p²⟩_N below the exact ⟨p²⟩, the gap shrinking with ω; (2) the steps of ln k₀ (M3, K₀ = 1000) in ω
+  and their ratios; (3) the spread of M2 to M4 at K₀ = 1000 against those steps; (4) 64 nodes and 200 bits each
+  change ln k₀ by less than 1e-9; (5) ψ = S(10) against S(8) at ω = 5; (6) the fitted c₂' per unit D against the
+  hydrogen-like Z = 2 fit (lk_hyd, M3, K₀ = 10⁴: 635.4/32 = 19.9).
+- Nothing here is a value; rule LK-1 comes after, knowing these points.
