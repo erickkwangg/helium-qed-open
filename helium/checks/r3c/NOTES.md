@@ -2808,3 +2808,46 @@ Checked in SymPy later in run 18 (`derive_m5_recoil.py`, test `tests/test_r3c_de
 given the two inputs above (the dilation by T, and δ_M ln k₀ = −1 + ln(k₀)_M per unit m/M), which the check takes as given.
 Three wrong variants differ (Q̃ without ln Z; δ_M ln k₀ without the −1; the T cross term with the opposite sign). Still to do
 before any point: derive input (i) in code (the dilation shift of ln k₀ from its definition, eq. label `bethe`).
+
+## 8l. Run 19: input (i) of 8k derived in code; rule MR5-1 for three parts of the mα⁵ recoil row (fixed and pushed before any of its points)
+
+Input (i) (`derive_dilation.py`, test `tests/test_r3c_m5rec.py::test_dilation_derivation`; SymPy, controls must fail):
+(a) H(x) = (1 + x)T + V maps f(r/s) to (1/s)(Hf)(r/s) with s = 1 + x (two electrons, Cartesian, on two concrete functions; without
+the factor 1 + x it fails), so E(x) = E/s and ψ_x is ψ dilated. (b) For a normalized dilated density, ⟨δ³⟩ scales as s⁻³, and
+YP10's regularized ⟨1/r³⟩ (`rcube`) as s⁻³[⟨1/r³⟩ + 4π ln s ⟨δ³(r)⟩] (pure s⁻³ fails when ⟨δ³(r)⟩ ≠ 0); in H⁽⁵⁾ of a triplet only
+the electron–electron 1/r³ appears, whose δ³(r) is zero, so the T cross term is −3𝓔⁽⁵⁾_∞ with ln k₀ fixed. Also from `rcube`:
+⟨1/r³⟩ = −4Z³ ln(2Z) for hydrogen-like 1s. (c) YP10's ln k₀ (eq. label `bethe`: ⟨Σp (H₀ − E₀) ln[2(H₀ − E₀)] Σp⟩ over
+2πZ⟨Σδ³(r_c)⟩) shifts by −ln s: momentum matrix elements of dilated states scale as 1/s (hydrogen 1s–2p in SymPy), excitation
+energies as 1/s, and the denominator, equal to ⟨Σp(H − E)Σp⟩ for an eigenstate (checked on 1s), as s⁻³. So δ_M ln k₀ gets −1 per
+unit m/M from T. With this, the only input of `derive_m5_recoil.py` still taken as given is (ii), that PPY17's δ_M ln k₀ is the
+change of ln k₀ under all of δ_M H; YP10 writes the same split out (`E511` and `be4`), so the row below follows YP10.
+
+The row (YP10 = arXiv:1001.0406v2; for a triplet, ln Z terms cancel, L = ln α⁻²), fixed now, before any part is computed:
+- E₁ = −3𝓔⁽⁵⁾_∞ + (4Z/3)D, 𝓔⁽⁵⁾_∞ = (4Z/3)(19/30 + L − ln k₀)D − (7/(6π))R3, D = Σ_a⟨δ³(r_a)⟩ = Q1/(2π), R3 = ⟨r⁻³⟩ (electrons).
+- E₂ = Z²[L/3 + 62/9 − (8/3)ln k₀]D − (7Z²/(6π))A, A = Σ_a⟨1/r_a³⟩ by `rcube` (YP10's −(2/3)ln Z, +(16/3)ln Z and −(14/3)ln Z
+  from Q̃_a cancel).
+- E₃ = (4Z/3)(19/30 + L − ln k₀)dD − (7/(6π))dR3 − (4Z/3)D·lkM, dD = 2⟨Σ_aδ³(r_a)(E − H)'⁻¹p₁·p₂⟩, dR3 = 2⟨r⁻³(E − H)'⁻¹p₁·p₂⟩,
+  lkM = YP10's ln(k₀)_M per unit m/M (`be4`), still to be computed (next item: ln k₀ of h(λ) = T + V + λp₁·p₂ by the photon-energy
+  integral at ±λ, which needs p₁·p₂ in the ³P° basis, against `be4`'s first-order form if time allows).
+- E^(5,1)(2³S) = E₁ + E₂ + E₃ = A₁ + B₁L; He⁺(1s) by the same formulas with D = Z³/π, A = −4Z³ln(2Z), R3 = dD = dR3 = lkM = 0 and
+  ln k₀(1s) = 2.984 128 56 + 2 ln Z (JM05, as in `m5_row.py`); the row is He minus He⁺, in units of mα⁵ per unit m/M.
+  The He⁺ part is to be checked against a hydrogen recoil formula from a source before the comparison.
+
+Code (`m5rec.py`, tests `tests/test_r3c_m5rec.py`, no helium value): A by a subtracted integrand, ⟨1/r₁³⟩ =
+∫(Ψ² − Ψ(0, r₂, r₂)² e^{−λr₁})/r₁³ / ⟨Ψ|Ψ⟩ − 4π ln λ ⟨δ³(r₁)⟩ (the bracket is O(r₁), so the integrand is bounded at r₁ = 0) on run 1's
+quadrature, for λ = 4 and λ = 2; on the antisymmetrized 1s2s product (Z = 2) it gives ⟨1/r³⟩_1s + ⟨1/r³⟩_2s from SymPy's `rcube` to
+1e-11 on the test grid and 1.4e-14 on 'std'. dD and dR3 as bilinears with φ_P = x'_P (`recoil4.responses`, the bordered arb solve),
+with the overlap term subtracted as in recoil4; the bilinears obey the polarization identity.
+
+**Rule MR5-1** (the three parts A, dD, dR3 of 2³S; infinite-mass atomic units). Points, none computed before this rule was pushed
+(the ψ caches S(8) to S(14) were rebuilt at 10:32 UTC, energies only, seen in run 1): `m5rec.py point Ω` for Ω = 8, 10, 12, 14
+('std'), `m5rec.py point 12 fine`, and `m5rec.py probe 14 SEED` for seeds 1 and 2 (relative 1e-15 noise on every coefficient of x
+and x'_P, as rule MR4-3). Base Ω = 14, because run 18 found Ω = 16 limited by double precision in the quadrature (8g).
+- Value X(14) for each part X; u_X = 2|X(14) − X(12)| + |X_fine(12) − X_std(12)| + max |probe shift of X(14)|.
+- G1: for each part, |X(10) − X(8)| > |X(12) − X(10)| > |X(14) − X(12)|.
+- G2: at every Ω, xᵀ(P − ⟨P⟩S)x'_P/xᵀSx equals run 17's e2(Ω) within 1e-12, and |⟨ψ|φ_P⟩/⟨ψ|ψ⟩| ≤ 1e-10 on the quadrature.
+- G3: at every Ω, A with λ = 4 and λ = 2 agree within 1e-9.
+- G4: at every Ω, D and R3 of this pass equal run 1's Q1/(2π) and ⟨r⁻³⟩ (`out/eq_single_Ω_std.json`) within 1e-10.
+- G5: each probe moves each part by at most a tenth of its u without the probe term.
+If a point is missing or a guard fails, no value; the rule is not changed after its points are in. What it cannot see: the basis
+beyond Ω = 14 (no check point), a second exponent pair, any error common to both λ. Nothing is compared with anything.
