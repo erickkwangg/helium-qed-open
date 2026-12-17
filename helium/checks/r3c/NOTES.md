@@ -3541,3 +3541,24 @@ UTC, after EVI-3 was pushed (4ba97d5, 14:59:17). **Rule EVI-3 gives a value: all
   Inputs: δ_M E = 2.182 671 509 (−E + ⟨p₁·p₂⟩), E⁽⁴⁾ = −2.164 478 017 (run 1, S(14)), δ_M E⁽⁴⁾ = 0.089 185 213 (8j).
 - With E_v (8am): E_v + E_vi = −1.102 372 93 (u 3.3e-6), so the two cancel to 1.9 per cent of E_v; that they cancel to about two
   per cent was known from breach 8. Not compared with anything. Recorded as claim P-117 (derived).
+
+## 8at. Plan for E_ii, E_iii and E_iv (run 23; a reading, nothing computed)
+
+PYP16's eq. labels `Eii`, `Eiii`, `Eiv` (read in this run) are each the total derivative of an infinite-mass second-order term
+under H → H + λP²/2: E_ii = δ_M E_B, E_iii = δ_M E_C (with δ_M H_B, δ_M H_C, the recoil terms checked in 7b), E_iv = δ_M E_D (no
+δ_M H_D term is printed). The first term of each is the change of the resolvent, the second (factor 2) the change of φ, the third
+the recoil operator. My reading, to be checked in code before use:
+- Split P²/2 = T + p₁·p₂. Under H + λT, φ is dilated (8l) and H_B, H_C, H_D are homogeneous of degree 3 in inverse length, so the
+  T part of each derivative is −5 times the infinite-mass term (E_X(λ) = (1 + λ)^(1−2·3) E_X), as PYP16's hydrogen limit has
+  −5A and −5B (`D17`, `D18`). To check: the degrees in SymPy (as `pyp16_ev.degree_check`), and −5 against a small finite
+  difference in λ on a small basis.
+- The p₁·p₂ part: ⟨H_X(E − H)⁻¹(p₁·p₂ − ⟨p₁·p₂⟩)(E − H)⁻¹H_X⟩ + 2⟨H_X(E − H)⁻¹H_X(E − H)′⁻¹(p₁·p₂ − ⟨p₁·p₂⟩)φ⟩. Two routes:
+  (a) a central difference in λ of the whole E_X(λ) with H + λp₁·p₂ in both spaces (φ_λ from the ³S problem as in run 17's
+  `mp_points`, the intermediate space's p₁·p₂ matrix new: P-even ³Pᵉ for E_B and E_C, ³Dᵉ for E_D), reusing the stores of rules
+  EB-2, EC-2, ED-2 with b recomputed from φ_±λ; (b) the derivative path of 8w (one solve per term). Route (a) reuses the most
+  tested code; its cost is two stores per term (EB-2's took 739 s and 532 s).
+- 2⟨H_B(E − H)⁻¹δ_M H_B⟩ and the same for H_C: new b vectors for the spatial parts of (Z/2)(r₁/r₁³ ± r₂/r₂³) × P (7b), with the
+  spin factors of P06 as in 5r.
+- Sizes for orientation (my values): −5E_B = +0.094, −5E_C = +0.005 5, −5E_D = +0.019 mα⁶ per unit m/M; the p₁·p₂ parts were
+  about 0.1 per cent of E_v. So modest relative accuracy suffices beside E_v, E_vi (±57) and E_vii (−401).
+Then E_i (with the choice of 7c), then the mα⁶ recoil row (8aq: its He⁺(1s) part of E_i + ... + E_vi is zero). Rules first.
