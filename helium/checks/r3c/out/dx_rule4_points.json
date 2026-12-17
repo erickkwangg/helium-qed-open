@@ -1,0 +1,81 @@
+{
+ "rule": "DX-4 (NOTES.md 8bg)",
+ "points": {
+  "C12": [
+   -0.0028555437713599784,
+   0.0005427698164629526,
+   -0.01872159138575413,
+   -0.018721585921572057,
+   1.0097039606606422,
+   0.02517351744793567
+  ],
+  "C12'": [
+   -0.002855539869427835,
+   0.0,
+   -0.018721591453742303,
+   -0.018721585972670228,
+   1.009719785465685,
+   0.025212210296921275
+  ],
+  "C11 (this solve)": [
+   -0.00285586474788636,
+   0.0,
+   -0.018721320257213438,
+   -0.01872130719248731,
+   1.0151259152135643,
+   0.03668555108722895
+  ],
+  "C11' (this solve)": [
+   -0.0028558647971322973,
+   0.0,
+   -0.018721320256981488,
+   -0.01872130718975501,
+   1.0151273654564499,
+   0.0366890885962659
+  ]
+ },
+ "consistent": {
+  "S14 ladder4 n12 extra prims equal": true,
+  "S14 ladder4 n12 extra energy strings equal": true,
+  "S14 ladder4 n12 extra k strings equal": true,
+  "S14 ladder4 n12 extra chi0 a against EB-2": true,
+  "S14 ladder4 n12 extra chi0 alpha against EB-2": true,
+  "S14 ladder4 n12 extra chi0 beta against EB-2": true,
+  "S14 ladder4 n12 extra Green's identity": true,
+  "S14 ladder4 n12 extra prims = ladder_basis(12) minus (11), in order": true,
+  "S14 ladder4 n10, n11 prims = the matrix's": true,
+  "S14 ladder5 n12 extra prims equal": true,
+  "S14 ladder5 n12 extra energy strings equal": true,
+  "S14 ladder5 n12 extra k strings equal": true,
+  "S14 ladder5 n12 extra chi0 a against EB-2": true,
+  "S14 ladder5 n12 extra chi0 alpha against EB-2": true,
+  "S14 ladder5 n12 extra chi0 beta against EB-2": true,
+  "S14 ladder5 n12 extra Green's identity": true,
+  "S14 ladder5 n12 extra prims = ladder_basis(12) minus (11), in order": true,
+  "S14 ladder5 n10, n11 prims = the matrix's": true,
+  "2x2 blocks of the n10, n11 and n12 stores equal": true,
+  "energy and k of all S(14) stores equal": true,
+  "S14 energy = cache": true,
+  "n12 = ladder_basis(12)": true
+ },
+ "store checks": {
+  "S14 ladder4 n12 extra": {
+   "chi0 a rel": 8.95278847823166e-16,
+   "alpha rel": 4.440892098500626e-16,
+   "beta rel": 5.551115123125783e-16,
+   "green rel": 1.7241269807559297e-07
+  },
+  "S14 ladder5 n12 extra": {
+   "chi0 a rel": 5.595492800106667e-16,
+   "alpha rel": 8.881784197001252e-16,
+   "beta rel": 4.440892098500626e-16,
+   "green rel": 1.7093079076412792e-07
+  }
+ },
+ "k = <p1.p2> (S(14))": "0.00744213073159926142127356221955",
+ "N": {
+  "n12": 729,
+  "n12 extra": 116
+ },
+ "seconds": 1538.5
+}

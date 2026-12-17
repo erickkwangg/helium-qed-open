@@ -4069,3 +4069,33 @@ S(16) were solved again (`solve_states.py`, the cache is not kept in git).
   |C11′ − C11| ≤ 0.1 u.
 - Then E_ii = −5E_B + D_B + X_B (8au) takes X_B from XBC-3 when it gives a value, and claim P-119 is updated.
 - Closeness to anything published or to the lead is not a criterion. I will not change the rule after its points are in.
+
+## 8bi. Outcome of rule DX-4 (run 27): D_B = −0.002 855 865, u 4.3e-6; E_ii formed
+
+Rule pushed in 1dd30ef (18:16:16 UTC). Stores of the 116 functions n = 12 adds (integrals only): first pair from 18:12:15 (eb
+919 s, dx 192 s, db in two parts 823 s and 857 s, merged at 18:26:41 by `db_store.py --merge=2`, which checks that the parts'
+2 × 2 blocks, energy and k strings agree and that the joined functions are the ladder's, in order; the part files were then
+deleted), second pair from 18:14:47 (eb 1591 s, dx 1108 s, db 1546 s), with the β_R integrals of 8bh and the fast tests beside them
+on four cores. Points (`dx_rule4.py points`, started 18:16:21, after the push): the exact matrices on the 729 functions (1446 s),
+then the two solves; done at 18:42. Files: `out/dx_rule4_points.json`, `out/dx_rule4.json`, the six stores in `out/b_vectors/`.
+Estimates, mα⁶ per unit m/M, the atom's level, weight 2/3 included.
+
+**Outcome: a value. D_B = −0.002 855 865, u = 4.3e-6** (V = −0.002 855 864 748, u = 4.33e-6; an estimate). All twelve guards pass.
+
+- The new check point: C12 = −0.002 855 543 771, so t₁₂ = C12 − C11 = +3.21e-7, the first step smaller than the one before
+  (+3.56e-7, +3.88e-7, +3.21e-7); G2′'s limit was 5.82e-7. C12 lies 0.07 u from V (G6′).
+- Its real input error: C12′ − C12 = +3.9e-9 (G8′ limit 4.3e-7). At n = 11 it was 4.9e-11: the bordered system is worse
+  conditioned at n = 12 (C12's probe noise is 5.4e-4, against 5.8e-6 at n = 11), but the real errors of the inputs still move the
+  point by only 1 per cent of 0.1 u.
+- This solve reproduces DX-3's C11 and C11′ exactly (0.0, G10); every new store is consistent (G5): χ₀'s elements equal EB's to
+  9e-16, Green's identity holds to 1.7e-7, the functions and strings match.
+- u = 3.88e-6 (degree) + 7.6e-8 (depth) + 3.34e-7 (ψ) + 4.9e-11 (e11) + 3.9e-8 (noise). If the steps now fall geometrically at the
+  last ratio (0.83), the tail beyond n = 12 is about 1.6e-6, and the limit about 1.9e-6 above V: inside u, at 0.44 u.
+- Reported, not part of the rule: E_B at n = 12 with χ₀ alone is −0.018 721 585 9, a step of −2.79e-7 (0.61 times the n = 11
+  step), 6.3e-7 above rule EB-2's E_B = −0.018 722 215 3 (u 3.2e-6). EB-2's extrapolation holds one more degree out. The coefficient
+  of χ₁ keeps falling (0.052, 0.037, 0.025 at n = 10 to 12), that of χ₀ tends to 1 (1.010 at n = 12).
+
+**E_ii(2³S) = 0.044 451 4, u = 4.1e-5** (mα⁶ per unit m/M, the atom's level; `eii_row.py`, `out/eii_eiii.json`): −5E_B = 0.093 611 077
+(5u = 1.6e-5), D_B = −0.002 855 865 (DX-4, 4.3e-6), X_B = −0.046 303 790 (XBC-2, 2.0e-5). It lies 3.0e-4 below claim P-119's
+0.044 752 5, outside that claim's interval (u 2.4e-4): P-119 is refuted by this value, and claim P-121 records it. The caveat of
+8bc on X_B stands until rule XBC-3 (8bh) gives X_B with χ₀; X_B now carries half of E_ii's u. E_iii is unchanged.
