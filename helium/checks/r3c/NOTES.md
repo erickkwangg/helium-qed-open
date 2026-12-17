@@ -1443,6 +1443,42 @@ random probe moves it by 4.3e-7 (n = 10: 4.3e-9). So the real quadrature error o
 smaller than the probe shift that made G10 fail. Not measured yet: the rounding part of a_k (a long-double sum against the
 double one), which the probe was meant to cover. Rule EB-2 can rest G10 on these two direct tests.
 
+## 5q. Rule EB-2 for the value of E_B (run 10; fixed and pushed before any solve on its new stores)
+
+What I knew when I wrote it: every point of rule EB-1 and its outcome (5p and `out/eb_rule1.json`: n* = 10; every guard
+passes but G10, on its noise clause; the rejected V and u are in that file, u about 3.2e-6), the diagnostics after it (5p:
+the probe noise sits in a_k; at psi S(10) the stored inputs of the two rule pairs differ by up to 3e-7 relative while the
+value moves by 1.4e-12; `eb_c11_quad.py` at psi S(10): changing both rule pairs moves the n = 11 point by -7.1e-12, the
+probe by 4.3e-7), and everything before. The two stores this rule adds were started at 02:30:44 UTC, before it was
+written; they compute integrals only (no solve, no value). S(14) was solved again for them (`solve_states.py 14 single`;
+the cache is not kept in git); G12 checks its energy string.
+
+Why a new rule. G10's third clause asked the check point C11 for a probe noise of at most 0.1 u. The probe (random relative
+1e-13 changes of every input) measures conditioning, not the real errors of the inputs: at psi S(10) the inputs of the two
+rule pairs differ by more than 1e-13 in 110 of the 510 a_k, yet the n = 11 point moves by 7e-12, against the probe's 4.3e-7,
+because the real errors sit in directions the value hardly feels. The direct test of a point's input error is the one G6
+already uses for the value: every input recomputed on the second, finer rule pair, and the point solved again on the same
+matrix. It covers rounding too: the two pairs evaluate every integrand at different points, so their rounding errors are
+independent (run 8's rounding in w showed up exactly so, 5n). What it cannot see is an error both pairs share: a wrong
+formula (the tests of eb_sing against exact matrices and by Green's identity cover those) or psi itself (G8, G9).
+
+Rule EB-2 (`eb_rule2.py`, tests `tests/test_r3c_eb_rule2.py` on made-up points and a small real basis): rule EB-1 as
+written, applied by `eb_rule1.apply` to EB-1's stored points (`out/eb_rule1_points_*.json`, none recomputed), with two
+changes.
+- G10, third clause: instead of C11's probe noise, its real input error e11 = C11' - C11 must have |e11| <= 0.1 u. C11' is
+  C11 with every input on G6's second rule pair (b by ladder5, chi_s' by ladder4q40) at psi S(14): `eb_store.py --kind=sum`
+  for the n = 10 D4 ladder and, with `--extra=10`, for the 103 functions the n = 11 ladder adds; joined as for C11 and
+  solved on the same matrix, in one factorization with the first pair's inputs and EB-1's two probes. The first two
+  clauses stay (-|t_10| <= t_next <= 1e-12; C11 >= V - u). C11's probe noise is reported, not tested. (If n* were below
+  10, G10 would stay EB-1's; n* is 10.)
+- G12, added: the same rule change at the value's base point, e10 = F'(14; 10; D4) - F(14; 10; D4) from that solve, has
+  |e10| <= 1e-8 (G6's bound); the second-pair stores are consistent (the same functions in the same order as the first
+  pair's; the same alpha and beta in their n = 10 and n = 11 stores, relative 1e-14; the energy string of the first pair's
+  stores and of the S(14) cache); and the first-pair values of the solve reproduce EB-1's C11 and F(14; 10; D4) within
+  1e-13.
+- V is EB-1's V; u is EB-1's u plus |e10|. So a value under EB-2 is EB-1's rejected V with that u: this rule adds tests,
+  not a number. I will not change it after its points are in.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
