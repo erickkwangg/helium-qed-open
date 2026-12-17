@@ -2645,3 +2645,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_iv (the same split; it needs p₁·p₂ for the D-wave intermediate states), then E_i, then the mα⁶ recoil row as a whole. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 16:03 UTC — R3c Blind check of the W2 lower orders (run 24, addition)
+- Did: Used the time left on groundwork for E_iv, the third of these recoil parts (spin-spin, D-wave intermediate states). Derived in SymPy how p₁·p₂ acts on those states, and built its exact matrix from that (`helium/checks/r3c/NOTES.md` 8az).
+- Found: The identity holds for every component, and both controls fail. The matrix is exactly symmetric; a deliberately wrong coupling breaks that. No E_iv value yet. Nothing compared.
+- Next: E_iv's p₁·p₂ part under a rule written first, then E_i, then the mα⁶ recoil row.
+- Status: in progress (a task of many runs)

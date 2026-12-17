@@ -104,6 +104,39 @@ def build_matrices(basis, Z):
     return H, S
 
 
+def mp_couplings(prim):
+    """Run 24: M_bc g as monomials, with p1.p2 (P[t_b] g) = sum_c P[t_c] M_bc g, from derive_eiv.py (8) (p1.p2 = -grad1.grad2):
+    M_bb g = -D g + 2 g_r/r (pe.MP_action's bracket), M_13 = -(g_2/r2 + g_r/r), M_23 = -(g_1/r1 + g_r/r),
+    M_31 = -2 (g_1/r1 + g_r/r), M_32 = -2 (g_2/r2 + g_r/r)."""
+    import pe
+    al, be = prim.alpha, prim.beta
+    f = mono(prim.a, prim.b, prim.c)
+    f1, f2, fr = d1(f, al), d2(f, be), dr(f)
+    diag = pe.MP_action(prim)
+    f1r1, f2r2, frr = mul(f1, mono(-1, 0, 0)), mul(f2, mono(0, -1, 0)), mul(fr, mono(0, 0, -1))
+    return {(1, 1): diag, (2, 2): diag, (3, 3): diag, (1, 3): lin((-1, f2r2), (-1, frr)), (2, 3): lin((-1, f1r1), (-1, frr)),
+            (3, 1): lin((-2, f1r1), (-2, frr)), (3, 2): lin((-2, f2r2), (-2, frr))}
+
+
+def build_mp(basis):
+    """Run 24: the exact p1.p2 matrix (flint.fmpq_mat, divided by pi^2) on basis = [(kind, Primitive)], as build_matrices
+    builds H. From a non-symmetric formula, so its exact symmetry tests the couplings against the contractions."""
+    el = Elements(max(f.a + f.b + f.c for _, f in basis))
+    n = len(basis)
+    M = flint.fmpq_mat(n, n)
+
+    def chan(a, f, b, g):
+        tot = Q(0)
+        for (bb, c), mon in mp_couplings(g).items():
+            if bb == b:
+                tot += el.integral(f, CONTRACTIONS[(a, c)], mon, g)
+        return tot
+    for i, (ka, f) in enumerate(basis):
+        for j, (kb, g) in enumerate(basis):
+            M[i, j] = 2 * (chan(ka, f, kb, g) - chan(ka, f, PARTNER[kb], g.swapped()))
+    return M
+
+
 def de_set(omega, alpha, beta, kinds=(1, 3)):
     """[(kind, Primitive)]: kind 1 with every (a, b, c), a + b + c <= omega; kind 3 with a < b when alpha == beta (its
     element is odd under a <-> b then, and zero for a == b)."""

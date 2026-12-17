@@ -3706,3 +3706,18 @@ estimates:
   X_B 9, E_B 7).
 - **E_iii(2³S) = −5E_C + D_C + X_C = +0.005 538 830 + 0.005 794 532 − 0.013 774 537 = −0.002 441 175, u = 4.5e-6** (E_C 77 per cent).
 E_ii's u is wide because D_B settles slowly with the basis (8ax); χ_s′ in the derivative should narrow it. Not compared with anything.
+
+## 8az. Run 24: groundwork for E_iv = −5E_D + D_D (no E_iv value)
+
+- `derive_eiv.py` (SymPy, derive_de.py's channels; tests `tests/test_r3c_derive_eiv.py`, two controls fail): identity (8), ∇₁·∇₂ on
+  the three ³Dᵉ channels: ∇₁·∇₂(t₁f) = t₁[Df − 2f_r/r] + t₃[f₂/r₂ + f_r/r], ∇₁·∇₂(t₂f) = t₂[Df − 2f_r/r] + t₃[f₁/r₁ + f_r/r],
+  ∇₁·∇₂(t₃f) = t₃[Df − 2f_r/r] + 2t₁[f₁/r₁ + f_r/r] + 2t₂[f₂/r₂ + f_r/r] + 2δf (D f = ∇₁·∇₂f, derive_eii (6s)); on the traceless
+  parts the δ term drops. A first control at component (0, 1) did not bite (t₃ vanishes there in the frame r₁ = (0, 0, a)); the
+  test uses (0, 2).
+- `de.build_mp` (with `de.mp_couplings`): the exact p₁·p₂ matrix on de.py's ³Dᵉ basis, p₁·p₂(P[t_b]g) = Σ_c P[t_c]M_bc g with
+  M_bb = pe.MP_action's bracket, M₁₃ = −(g₂/r₂ + g_r/r), M₂₃ = −(g₁/r₁ + g_r/r), M₃₁ = −2(g₁/r₁ + g_r/r), M₃₂ = −2(g₂/r₂ + g_r/r).
+  Test (`tests/test_r3c_de_mp.py`): exactly symmetric on two exponent sets (622 of 784 elements nonzero); M₃₁ with factor 1
+  breaks the symmetry.
+- What D_D still needs: φ₁'s source on the ED-2 basis (run_ed.b_vector with dx_store.first_order_state's φ₁), and the singular
+  functions of rule ED-2 (χ_D and its family, 5v to 5ai) either kept fixed with their p₁·p₂ rows and b₁ elements, or left out
+  with a check of what that costs; then a rule written first, as DX-1.
