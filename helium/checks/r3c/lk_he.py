@@ -35,6 +35,7 @@ Q = flint.fmpq
 PREC = 320
 STEEP = ["10", "40", "160", "640", "2560"]
 STEEP_DENSE = ["10", "20", "40", "80", "160", "320", "640", "1280", "2560", "5120"]   # run 15, trial T2 (6f)
+STEEP_EXT = STEEP_DENSE + ["10240"]                                                    # run 15, trial T3 (6h)
 
 
 def fq(s):
@@ -55,7 +56,8 @@ def basis_lk(omega, label="T1"):
     """The trial basis: psi's pair in both orders, full to omega; steep pairs (kappa, 4/5) and (kappa, 5/2)
     with a <= 1, c <= 1, total degree <= omega - 1 (the 'P' pruning of the E'_A work)."""
     fs = po.po_set(omega, "5/2", "4/5") + po.po_set(omega, "4/5", "5/2")
-    for kap in (STEEP_DENSE if label.endswith("d") else STEEP):
+    steep = STEEP_DENSE if label.endswith("d") else STEEP_EXT if label.endswith("e") else STEEP
+    for kap in steep:
         for other in ("4/5", "5/2"):
             fs += po.po_set(omega - 1, kap, other, max_a=1, max_c=1)
     return fs

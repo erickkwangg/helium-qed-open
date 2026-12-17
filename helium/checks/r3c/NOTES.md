@@ -2222,3 +2222,13 @@ at K₀ = 1000 the tail models M3 and M4 differ by about 1e-5, and the ω series
   ladder at each K₀ (the error of the ratio-4 ladder); (3) the ω steps at K₀ = 10⁴; (4) whether K₀ = 1000, 3000
   and 10⁴ agree within their spreads; (5) 64 against 48 nodes at K₀ = 10⁴ (below 1e-8).
 - Nothing here is a value; rule LK-1 comes after, knowing these points.
+
+## 6h. Run 15: trial LK-T3, what it is read for (fixed before its points; a diagnostic, no value)
+
+Written after T2's points were seen (6g). T2 showed that the ratio-4 ladder was T1's main error; the ω direction on
+the dense ladder is not known yet.
+- Points: ψ = S(8); the dense ladder (T1d) at ω = 4 and 6; the dense ladder extended by κ = 10240 (label T1e,
+  `STEEP_EXT`) at ω = 5; K₀ = 3000 and 10⁴; 48 nodes; 320 bits. Integrals not started before this is pushed.
+- Read for: (1) the ω steps on the dense ladder at K₀ = 10⁴ (M3 and M4) and their ratio; (2) the change from
+  κ = 10240 at K₀ = 10⁴ (the top of the ladder); (3) the M3 to M4 spread at K₀ = 10⁴ at each point.
+- Nothing here is a value; rule LK-1 comes after, knowing these points.
