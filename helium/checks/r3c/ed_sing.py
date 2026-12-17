@@ -424,3 +424,57 @@ def mp_channels(arrs, x1, x2, x, k):
     g2_k3 = -2 * (f["2"] / x2 + f["r"] / x)
     g3_k3 = _mp_diag(f, x1, x2, x) - k * f["0"]
     return (np.where(one, g1_k1, g1_k3), np.where(one, g2_k1, g2_k3), np.where(one, g3_k1, g3_k3))
+
+
+# Run 25 (NOTES.md 8bd, step (b)): p1.p2 - k with the coalescence functions. Gradient form (p1.p2 = -grad1.grad2, one integration
+# by parts, symmetrized): <F|p1.p2 - k|G> = Int { (1/2) sum_alpha [d_1alpha F : d_2alpha G + d_2alpha F : d_1alpha G] - k F : G }.
+
+
+def mp_density(F, G, k):
+    """The integrand of <F|p1.p2 - k|G> at the points, F and G as (value, gradient) pairs (field)."""
+    g12 = np.einsum("maij,maij->m", F[1][:, :3], G[1][:, 3:])
+    g21 = np.einsum("maij,maij->m", F[1][:, 3:], G[1][:, :3])
+    return 0.5 * (g12 + g21) - k * np.einsum("mij,mij->m", F[0], G[0])
+
+
+def mp_cross(state, basis, quad, damps, k, chunk=10000):
+    """<F_k|p1.p2 - k|g_d chi_y> and <F_k|p1.p2 - k|g_d chi_z> (each (D, N)) by Green's identity, Int g_d chi : (p1.p2 - k) F_k,
+    with the channels of mp_channels (as a_beta_damped forms a_k from heff_channels)."""
+    arrs = _arrays(basis)
+    r1q, r2q, rq, wq = quad
+    D, nb = len(damps), len(basis)
+    my, mz = np.zeros((D, nb)), np.zeros((D, nb))
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            (y, *_), (z, *_) = chi_parts(state, x1, x2, x)
+            G = np.stack([damp(x, d)[0] for d in damps], axis=1)
+            w1, w2, w3 = run_ed.w_values(x1, x2, x)
+            v1, v2, v3 = v_values(x1, x2, x)
+            g1, g2, g3 = mp_channels(arrs, x1, x2, x, k)
+            my += ((g1 * w1 + g2 * w2 + g3 * w3) @ ((wt * y)[:, None] * G)).T
+            mz += ((g1 * v1 + g2 * v2 + g3 * v3) @ ((wt * z)[:, None] * G)).T
+    return my, mz
+
+
+def mp_family(state, quad, damps, k, chunk=20000):
+    """The matrix (2D x 2D) of p1.p2 - k between g_d chi_y, g_d chi_z, ordered as alpha_family, by the gradient form."""
+    r1q, r2q, rq, wq = quad
+    n = 2 * len(damps)
+    out = np.zeros((n, n))
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            vecs = frame(x1, x2, x)
+            yp, zp = chi_parts(state, x1, x2, x)
+            fs = []
+            for d in damps:
+                g, gp = damp(x, d)
+                fs.append(field([("rr", damped_parts(yp, g, gp))], x1, x2, x, vecs))
+                fs.append(field([("M", damped_parts(zp, g, gp))], x1, x2, x, vecs))
+            for i in range(n):
+                for j in range(i, n):
+                    out[i, j] += wt @ mp_density(fs[i], fs[j], k)
+    return np.triu(out) + np.triu(out, 1).T

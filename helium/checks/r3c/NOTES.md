@@ -3878,3 +3878,11 @@ Step (a), done in run 25: `ed_sing.mp_channels` gives the channels of (p₁·p�
 (`tests/test_r3c_ed_mp.py`): ∫F_i : (p₁·p₂ − k)F_j over the rule's points equals π²(K − kS)_ij from de.build_mp and
 de.build_matrices to 4.2e-11 relative on the rule (16, 16, 24, 24) (4.9e-7 on (12, 12, 16, 16)); a wrong sign of M₁₃ fails.
 With it, ⟨F_k|p₁·p₂ − k|g_j χ⟩ = ∫ g_j χ : (p₁·p₂ − k)F_k follows as a_k does in ed_sing.b_and_a (Green's identity).
+Step (b), done in run 25: `ed_sing.mp_cross` (⟨F_k|p₁·p₂ − k|g_d χ_y⟩ and ⟨F_k|p₁·p₂ − k|g_d χ_z⟩ by Green's identity with
+mp_channels), `ed_sing.mp_density` (the gradient form, symmetrized, minus k F : G) and `ed_sing.mp_family` (the 2D × 2D matrix
+of p₁·p₂ − k between g_d χ_y, g_d χ_z, ordered as alpha_family). Test (same file, now slow): on χ_y and χ_z of a small state the
+Green's-identity and gradient forms differ by 9.1e-8 and 1.4e-6 relative on the rule (8, 8, 14, 20), 1.7e-10 and 2.8e-9 on
+(10, 10, 18, 26), 1.9e-13 and 5.2e-12 on (12, 12, 22, 32): quadrature error, so Green's identity holds for p₁·p₂ on the
+coalescence functions; mp_family equals the gradient form; mp_density on plain functions equals the exact π²(K − kS) to 1e-9.
+Left: (c) b₁ of each coalescence function, (d) the family on φ₁ with all its elements (mixed χ[ψ]–χ[φ₁] blocks need a two-state
+version of alpha_family and mp_family), (e) a trial, then rules DD-2 and DX-3 (for D_B the same pieces on the P-even space).

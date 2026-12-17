@@ -2674,11 +2674,11 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Status: in progress (a task of many runs)
 
 ## 2026-12-17 16:46 UTC — R3c Blind check of the W2 lower orders (run 25, addition)
-- Did: Used the time left on groundwork for the sharper D_B and D_D (`helium/checks/r3c/NOTES.md` 8bd). Derived in SymPy why the derivative needs its own special function where the electrons meet. Wrote the first of the four new pieces of code it needs: p₁·p₂ applied to the D-wave basis functions at the integration points.
+- Did: Used the time left on groundwork for the sharper D_B and D_D (`helium/checks/r3c/NOTES.md` 8bd). Derived in SymPy why the derivative needs its own special function where the electrons meet. Wrote the first two of the four new pieces of code it needs: p₁·p₂ applied to the D-wave basis functions at the integration points, and p₁·p₂ with the special functions themselves.
 - Found:
   - p₁·p₂ slows the electrons' relative motion by a factor 1 − λ. So the special function of the derivative is a new one, built from the wave function's first-order change; the old one is not enough. Both controls fail.
-  - The new code matches the exact matrix to 4 parts in 10¹¹; a wrong coupling fails.
+  - The new code matches the exact matrix to 4 parts in 10¹¹; a wrong coupling fails. The two ways of computing p₁·p₂ with the special functions agree better and better as the integration gets finer, down to 5 parts in 10¹².
   - One blindness slip, without content: a file search listed one of the lead's test files by name, and I started a test run that included it. I stopped it after about 6 seconds and deleted its output unread. My entry above says "no slip"; it was written before this.
-  - Tests: my new test files and the other R3c tests of the changed code (36 tests) passed in full.
-- Next: the other three pieces, then a trial and new rules for D_B and D_D (NOTES.md 8bd).
+  - Tests: my new test files and the other R3c tests of the changed code (45 tests) passed in full.
+- Next: the other two pieces, then a trial and new rules for D_B and D_D (NOTES.md 8bd).
 - Status: in progress (a task of many runs)

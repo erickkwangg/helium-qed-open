@@ -1,15 +1,22 @@
 """R3c (blind checker), run 25: ed_sing.mp_channels, the channels of (p1.p2 - k) F_k at quadrature points (NOTES.md 8bd, step (a)),
 against de.py's exact matrices: Int F_i : (p1.p2 - k) F_j over the rule's points equals pi^2 (K - k S)_ij (de.build_mp,
-de.build_matrices), with the contractions P[t_a] : P[t_c] of de.CONTRACTIONS evaluated at the points. A wrong sign of M_13 fails."""
+de.build_matrices), with the contractions P[t_a] : P[t_c] of de.CONTRACTIONS evaluated at the points. A wrong sign of M_13 fails.
+Step (b): ed_sing.mp_cross (Green's identity with these channels) equals the gradient form ed_sing.mp_density for the
+coalescence functions chi_y, chi_z of a small state; mp_family equals the gradient form; mp_density on plain functions
+equals the exact pi^2 (K - k S)."""
 import math
 import os
 import sys
 
 import numpy as np
+import pytest
+
+pytestmark = pytest.mark.slow          # about 70 s in all (run 25)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "helium", "checks", "r3c"))
 sys.path.insert(0, os.path.join(ROOT, "helium", "wavefunctions"))
+sys.path.insert(0, os.path.join(ROOT, "tests"))
 
 import de  # noqa: E402
 import ed_sing  # noqa: E402
@@ -74,3 +81,50 @@ def test_wrong_m13_fails(monkeypatch):
     got = _quad_matrix(basis, k, ops.rule(nR=8, nq=8, nr=12, q_levels=12))
     want = _exact(basis, k)
     assert np.max(np.abs(got - want)) > 1e-4 * np.max(np.abs(want))
+
+
+def test_mp_cross_greens_identity_and_family(tmp_path):
+    """Step (b): <F_k|p1.p2 - k|chi> by Green's identity (mp_channels) equals the gradient form with ed_sing's fields, for the
+    coalescence functions chi_y, chi_z of a small state (as tests/test_r3c_ed_sing.py checks a_k for H - E); mp_family's diagonal
+    block equals the gradient form of the same fields; mp_density on plain functions equals the exact pi^2 (K - k S)."""
+    import math as _m
+    from test_r3c_ebc_ladder import small_state
+    st = ops.load_state(small_state(tmp_path))
+    basis = de.de_set(1, "5/2", "4/5")
+    k = 0.0074421307
+    q = ops.rule(nR=8, nq=8, nr=14, q_levels=20)
+    my, mz = ed_sing.mp_cross(st, basis, q, [None], k)
+    r1q, r2q, rq, wq = q
+    grad = np.zeros((len(basis), 2))
+    fam = np.zeros((2, 2))
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        vecs = ed_sing.frame(X1, X2, rq)
+        Fy, Fz = ed_sing.chi_fields(st, X1, X2, rq, vecs)
+        for i, (kd, f) in enumerate(basis):
+            B = ed_sing.basis_field(kd, f, X1, X2, rq, vecs)
+            grad[i, 0] += wq @ ed_sing.mp_density(B, Fy, k)
+            grad[i, 1] += wq @ ed_sing.mp_density(B, Fz, k)
+        fam[0, 0] += wq @ ed_sing.mp_density(Fy, Fy, k)
+        fam[0, 1] += wq @ ed_sing.mp_density(Fy, Fz, k)
+        fam[1, 1] += wq @ ed_sing.mp_density(Fz, Fz, k)
+    scale = max(np.max(np.abs(my)), np.max(np.abs(mz)))
+    assert scale > 1e-6
+    # run 25: the two forms differ by 9.1e-8 (chi_y) and 1.4e-6 (chi_z) relative on this rule, 1.7e-10 and 2.8e-9 on
+    # (10, 10, 18, 26), 1.9e-13 and 5.2e-12 on (12, 12, 22, 32): quadrature error; the limit 1e-5 keeps the test fast
+    assert np.max(np.abs(grad[:, 0] - my[0])) <= 1e-5 * scale
+    assert np.max(np.abs(grad[:, 1] - mz[0])) <= 1e-5 * scale
+    got = ed_sing.mp_family(st, q, [None], k)
+    fam[1, 0] = fam[0, 1]
+    assert np.allclose(got, fam, rtol=1e-12, atol=1e-15)
+    sub = [basis[i] for i in (0, 3, 7, 6)]
+    qf = ops.rule(nR=16, nq=16, nr=24, q_levels=24)
+    plain = np.zeros((4, 4))
+    for X1, X2 in ((qf[0], qf[1]), (qf[1], qf[0])):
+        vecs = ed_sing.frame(X1, X2, qf[2])
+        fs = [ed_sing.basis_field(kd, f, X1, X2, qf[2], vecs) for kd, f in sub]
+        for i in range(4):
+            for j in range(4):
+                plain[i, j] += qf[3] @ ed_sing.mp_density(fs[i], fs[j], k)
+    want = _exact(sub, k)
+    assert np.max(np.abs(plain - want)) <= 1e-9 * np.max(np.abs(want))
+    _ = _m
