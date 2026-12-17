@@ -91,6 +91,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 12 (2026-12-17, from 04:09 UTC): no new breach.** I listed the journal's headings first and printed only R3c's entries (runs 1 to 11). One grep of TASKS.md (pattern `^## \|^### \|R3c`) could have matched lines of R3's entry that name R3c; its output was too long and only its first 2 KB were shown, the headings down to R3's own heading (line 593), and I did not open the rest, which the tool saved to a file. Then only R3c's and R3d's entries. CLAIMS.md was not opened (no claim changed). The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 13 (2026-12-17, from 05:03 UTC): no new breach.** I listed the journal's headings first and printed only R3c's entries (runs 1 to 12). Of TASKS.md I printed the headings and then lines 828 on (R3c's entry; the first print, to line 842, would also have shown R3d's, which may be read, but the tool saved it to a file and showed only R3c's first 2 KB). Of CLAIMS.md: its first 30 lines cut at 300 characters (the header and the first three target rows, T-001 to T-003, without values of the lead) and my own row P-110. To learn the row layout of P06's Table II for the total, I printed my own transcription (`p06_table2_r3c.yaml`) with every number masked, so no published value was shown in this run. The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -1956,6 +1958,47 @@ Read for:
 What follows, fixed now: if 1 to 4 pass, rule ED-2 may use this family with m as a direction ending at m = 7 or 8 and a
 check beyond; if 3 fails, ED-2 needs another radial family or the next-order coalescence term first. None of this forms a
 value.
+
+## 5ah. Run 13: the E_D trial of 5ag (read after 5ag was pushed; no value)
+
+5ag was pushed in 1e6b583 (05:44:16 UTC); its stores had started at 05:42:57 (integrals only, one BLAS thread each this time:
+the two alpha halves 157 s and 165 s, `abj` for j = 7, 8 to 05:51:54). One solve (05:53, 33 s): `out/ed_trial6_run13.json`.
+Estimates in mα⁶, weight 1/3 included; psi = S(14).
+
+| Omega 8 | m = 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|
+| F | -0.003 845 838 1 | -0.003 845 917 6 | -0.003 846 152 9 | -0.003 846 298 5 | -0.003 846 299 1 |
+| step in m (1e-6) | -0.430 | -0.0795 | -0.235 | -0.146 | -0.0005 |
+| coefficient sums (y, z) | 1.016, 0.991 | 0.976, 1.001 | 1.034, 0.968 | 0.990, 1.000 | 0.994, 0.998 |
+| noise | 3.1e-12 | 4.0e-12 | 2.1e-11 | 2.1e-10 | 3.2e-10 |
+
+Steps in m from 6 to 7 and 7 to 8, for Omega 4 to 8 (1e-6): -0.227, -0.338, -0.242, -0.205, -0.146 and -0.165, -0.122,
+-0.011, -0.004, -0.0005. Degree steps at m = 8: -14.88, -6.50, -2.40, -0.989 (1e-6), ratios 0.44, 0.37, 0.41.
+1. **Fails as written on one clause**: the new store's b differs from ED-1's S(14) b in 6 of 330 entries, by at most 6.7e-16
+   relative (2.8e-14 absolute), where I asked for exact equality. Cause: ED-1's stores ran with 4 BLAS threads and this one with
+   1, so the sums in b_vector's matrix product are taken in another order. The rest passes: the summed alpha's 12 x 12 block
+   equals ED-1's within 1.4e-15 relative, and K_1 to K_6 equal `ed_mgrid.py`'s grid within 4.8e-14.
+2. Passes: every step from m = 6 to 7 and 7 to 8 is negative, at every Omega.
+3. Passes: at Omega 8, |mu_8| = 5e-10 < |mu_7| = 1.46e-7 < |mu_6| = 2.35e-7, and |mu_8| < 0.5 |mu_6|.
+4. **Fails** at the smallest bases: the noise of K_8 is 5.4e-9 (Omega 4) and 5.2e-9 (Omega 5), above 1e-9. Everywhere else it
+   is at most 3.5e-10 (K_8 at Omega 6 to 8) and 3.3e-10 (K_7).
+Outcome, by 5ag's fixed reading: not every criterion passes, so this trial does not clear the family for rule ED-2 as it
+stands; 3 passes, so the "another family" branch does not apply either. Reading, after the numbers:
+- The m direction converges once m reaches 7 or 8: at Omega 8 the step to m = 8 is 5e-10, about the noise of K_8 there
+  (3.2e-10), and the coefficient sums of K_7 and K_8 are within 0.01 of 1. Unlike the step from 5 to 6, the step from 7 to 8
+  shrinks fast as Omega grows. So ED-1's m tail (1.8e-8) was too small by about -3.8e-7, the sum of the steps to m = 8.
+- The degree steps hardly depend on m (at Omega 8: -1.041e-6 at m = 5, -0.989e-6 at m = 8).
+- The noise jumps with j = 7 and 8 at the smallest bases (at Omega 4: 7.1e-13 for K_6, 3.3e-10 for K_7, 5.4e-9 for K_8), where
+  the g_j are least separated from the polynomial functions; at Omega 8 it stays near 3e-10. A rule ED-2 needs a noise bound for K_7 and K_8 that says this, or a family
+  made less dependent.
+- The b clause failed on rounding of 1 ulp, from a thread count I did not fix; rules that compare stores should allow
+  1e-15 relative, or fix the thread count (here OMP_NUM_THREADS=1 from now on).
+- For orientation only, not a value: F(14; 8; 8) = -0.003 846 299, and the degree steps beyond Omega 8 add about -1e-6 to
+  -3e-6 (5af), so E_D is near -0.003 847 3 to -0.003 849 3.
+- Stores for a rule ED-2 at m = 7, started at 05:54:20 UTC, before any such rule (integrals only; `ed_store.py`, one BLAS
+  thread): j = 6, 7 on the Omega <= 8 functions for S(12) and S(16), j = 7, 8 on the degree-9 functions for S(14), j <= 7 for
+  S(10) by this run's code path (S(10) solved again, `solve_states.py 10 single`), and alpha_family for j <= 7 for S(10),
+  S(12), S(16). Those that finished in this run are committed in `out/b_vectors/`; the run's TASKS.md entry lists them.
 
 ## 6. Other items of R3c's "Do"
 
