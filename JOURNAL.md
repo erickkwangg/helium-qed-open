@@ -2434,3 +2434,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule LK-1 for ln k₀, written and pushed before its points: the denser functions, one more basis size as a check, and u from the basis, the large-k formula and the wave function. Then the mα⁵ row, then the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6a to 6k.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 08:51 UTC — R3c Blind check of the W2 lower orders (run 16)
+- Did:
+  - CI first: the latest full run on main passed (baf6748). Nothing to fix.
+  - Wrote rule LK-1 for ln k₀, the Bethe logarithm, and pushed it at 08:09:52 UTC, before any of its new numbers. It takes the value at basis size ω = 7 on run 15's ladder of steep functions, with checks one step further: ω = 8, a denser ladder, a better wave function, finer integration.
+  - Computed its seven new points (up to 890 functions; 10 to 23 minutes each, four at a time).
+  - Wrote down, before the rule's outcome, how the mα⁵ row will be formed from ln k₀ and two numbers I already have.
+  - Did the two checks the task asks for before the recoil rows, both in SymPy with controls that must fail: PYP16's four contact operators against the hydrogen formulas they come from (CODATA 2006), and the recoil parts of H_B and H_C derived from the paper's general formula.
+  - After the rule's outcome, one more trial, with what I would look for pushed first.
+  - Tests: the fast set, 783 passed, 6 skipped (28 minutes, sharing the CPU; it started before my new test files existed). My new and changed test files (12 tests) passed.
+- Found:
+  - **Rule LK-1 gives no value.** One check fails: a ladder twice as dense moves ln k₀ by 0.000 14 at ω = 4, where the rule allowed at most 0.000 10. I did not change the rule.
+  - Every other check passes. The steps with basis size shrink fast: 0.000 10, 0.000 023, 0.000 002 4, then 0.000 000 48 at ω = 8.
+  - The trial shows the denser ladder matters less as the basis grows: its effect falls to 0.000 023 at ω = 5, a sixth of the ω = 4 effect. At ω = 5 the denser ladder lands within 0.000 002 of the ω = 8 value.
+  - For orientation only, not a value: ln k₀ for 2³S is near 4.364 038. Nothing was compared. So there is no mα⁵ row yet.
+  - PYP16's one-loop and two-loop contact operators match hydrogen as printed. The recoil and radiative-recoil ones, as printed, come out π times too small; their brackets are right. My recoil rows will use the forms that match hydrogen. Recorded as claim P-111 (derived).
+  - The recoil parts of H_B and H_C (and H_A) follow from the paper's general formula, signs included.
+  - One small blindness slip, at the end: a search of the journal printed one line of the lead's, saying it takes a hydrogen formula from CODATA 2010. No number, and my π check was already pushed. Recorded in the notes. The π check is also not blind to the question itself: in run 1 I saw that the lead had called "a factor π in PYP16" an open question.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule LK-2 for ln k₀, written knowing these points: the ω = 8 value as base, with the denser ladder at ω = 6 as a check no trial has seen. Then the mα⁵ row, then the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6l to 6p and 7a to 7c.
+- Status: in progress (a task of many runs)

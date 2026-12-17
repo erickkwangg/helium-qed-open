@@ -97,6 +97,18 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 15 (2026-12-17, from 07:04 UTC): no new breach.** I printed the last 15,000 characters of JOURNAL.md before listing its headings (the slip of breaches 3, 5 and 6 again); they held only R3c's own entries (runs 9 to 14). Of TASKS.md: one grep whose pattern also matched "R3c" was too long, and the tool showed only its first 2 KB (the headings down to R3's own heading, line 593) and saved the rest to a file I did not open; then the headings, and R3c's entry (lines 828 to 835). CLAIMS.md was not opened. Seen outside the lead's work: a grep of PPY17's source printed eight α⁵ rows of its tables (published values), and an arXiv title search listed titles of Bethe-log papers, among them one on helium (arXiv:1903.08802), which I did not open. One more thing a reader should know: my training memory holds a published value of helium 2³S's ln k₀ to about four digits. I did not look it up, and no rule or code here uses it; but my later comparison of ln k₀ with the published value cannot be called blind in the strict sense. No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 16 (2026-12-17, from 08:01 UTC): one small breach (breach 9).** I listed the journal's headings first and then printed lines 2236 to the
+end (R3c's own entries, runs 6 to 15). Of TASKS.md I printed the headings and then lines 828 to 835 (R3c's entry only; the tool
+saved it to a file, which I read). Of CLAIMS.md: its first 25 lines (the header, no claim row), the IDs of the last five rows
+(`grep -o`, IDs only: P-106 to P-110) and my own row P-110. I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast
+set ran them with `-q` (dots and counts only). Sources read: PPY17 v4 (H⁽⁵⁾ again), PYP16 v1 (eq. labels `07`, `47` to `67`, `Ei`
+to the start of `Ev`), CODATA 2006 (arXiv:0801.0028v1) and Eides et al. (arXiv:hep-ph/0002158), only the displays cited in 7a.
+The check of 7a is not blind to the question named in breach 2 (that "a factor π in PYP16" was open for the lead); the check
+itself uses only those sources. Breach 9: at 08:51 UTC, checking my journal heading with `grep -n "run 16)" JOURNAL.md`, I
+printed the heading of R3's run-16 entry and one line from inside an R3 entry: "5. The hydrogen formula from CODATA 2010 is still my
+transcription alone (run 16)." No number. New to me: the lead takes some hydrogen formula from CODATA 2010. My check of 7a uses
+CODATA 2006 and was pushed before (b4a93c8, 08:16 UTC). Lesson: grep JOURNAL.md only for R3c headings.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
