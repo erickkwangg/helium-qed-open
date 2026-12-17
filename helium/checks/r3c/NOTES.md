@@ -2465,3 +2465,21 @@ step. Every other guard passes:
   on the same window (6b's run: −223.6/32 = −6.99). So helium's f(k) is consistent with the fixed −2Z²D of M2 to M4.
 - Reading: on T1d the ω series converges fast (last ratio 0.105), but to a limit that the ladder sets. The density direction is
   the larger error, at least at ω = 4. Whether it shrinks with ω is what trial LK-T5 (6o, 6p) measures.
+
+## 6p. Run 16: the points of trial LK-T5 (read after 6o was pushed; a diagnostic, no value)
+
+`out/lk_{T1,T1d,T1h,T1q}_psi8_om3_p320_n48_K10000.json`, `out/lk_T1h_psi8_om5_p320_n48_K10000.json`. ψ = S(8), K₀ = 10⁴, M4:
+- (1) ω = 3, ladders T1, T1d, T1h, T1q (N = 120, 200, 344, 632): 4.359 335 5, 4.362 648 8, 4.364 238 9, 4.364 852 6; steps
+  +3.31e-3, +1.59e-3, +6.14e-4 (ratios 0.48, 0.39); ⟨p²⟩ gaps 9.3e-4 down to 3.2e-4; M3 − M4 from 9.6e-4 down to 2.5e-5. At
+  ω = 3 the ψ-like part is far from converged (the gap is 3e-4), and the denser ladders read above T1d's ω = 8 value: ω = 3 is no
+  guide to higher ω.
+- (2) ω = 5: T1h (N = 720) = 4.364 035 545 (M3 − M4 = 2.6e-6, gap 3.7e-7). The density step T1h − T1d is +2.34e-5 (M3 +2.05e-5),
+  against +1.376e-4 at ω = 4: it falls by a factor 0.17 per ω step, about as fast as T1d's ω steps. T1h at ω = 5 lies 2.2e-6
+  below T1d at ω = 8 (4.364 037 788).
+- (3), (4): above. M1's free coefficient per unit D is −6.99 again. The largest arb radius of f was 7e-38 (T1q); harmless.
+- Reading: the density step and the ω steps shrink together, so T1d's ω series to ω = 8 has probably absorbed most of the density
+  error; above ω = 5 this is not measured. For orientation only, not a value: ln k₀(2³S) ≈ 4.364 038 on these bases. Not compared
+  with anything.
+- What a rule LK-2 needs: the density step at ω = 6 (T1h, N = 928, about 30 minutes alone on one core) as a check point no trial has
+  seen, with the steps at ω = 4 and 5 (ratio 0.17) as its series; the base T1d at ω = 8 (seen) with its ω tail; the tail models, ψ
+  and quadrature as in LK-1, where all passed.
