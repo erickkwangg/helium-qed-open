@@ -99,3 +99,18 @@ def test_augmented_solve(tmp_path):
     with_s, coef = eb_sing.augmented_solve(A, b, a_k, alpha, beta, list(range(n)))
     assert with_s[0] < plain[0] < 0
     assert coef != 0
+
+
+def test_sum_form_equals_b_at_coalescence_and_is_finite_at_the_nucleus(tmp_path):
+    state = ops.load_state(small_state(tmp_path))
+    x = np.array([0.5, 1.0, 2.0])
+    r = np.array([1e-3, 0.3, 0.7])
+    B_r = eb_sing.ys_values(state, x, x, r)[0] * r                     # B where r1 = r2
+    B_s = eb_sing.ys_values(state, x, x, r, "sum")[0] * r
+    assert np.allclose(B_r, B_s, rtol=1e-12, atol=0)
+    r1 = np.array([1e-4, 1e-5])
+    r2 = np.array([1.0, 1.0])
+    y_r = eb_sing.ys_values(state, r1, r2, r2)[0]
+    y_s = eb_sing.ys_values(state, r1, r2, r2, "sum")[0]
+    assert abs(y_r[1]) > 5 * abs(y_r[0])                                # B/r grows like 1/r1 at the nucleus
+    assert abs(y_s[1] - y_s[0]) < 1e-3 * abs(y_s[0])                    # B'/r stays finite there

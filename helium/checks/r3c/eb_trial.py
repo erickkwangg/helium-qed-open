@@ -8,6 +8,7 @@ quadrature check at n = 8, by a finer rule. Noise probes: relative 1e-13 on b, a
 
 Run from the repository root:
     python helium/checks/r3c/eb_trial.py helium/checks/r3c/cache/2S3_single_10.json   # -> out/eb_trial_run8.json
+    python helium/checks/r3c/eb_trial.py <same> sum    # chi_s from B' (NOTES.md 5m) -> out/eb_trial_run8_sum.json
 Every number is an estimate.
 """
 import json
@@ -36,6 +37,7 @@ QS_FINE = dict(nR=12, nq=12, nr=28, graded0=24, q_levels=40)     # quadrature ch
 def main():
     t0 = time.time()
     path = sys.argv[1]
+    kind = sys.argv[2] if len(sys.argv) > 2 else "r"
     state = ops.load_state(path)
     with open(path) as fh:
         E_str = json.load(fh)["energy"]
@@ -45,7 +47,7 @@ def main():
     idx = {n: sorted(where[(f.a, f.b, f.c, str(f.alpha), str(f.beta))] for f in run_ebc.ladder_basis(n, +1, DEEP))
            for n in (6, 7, 8)}
     b = run_ebc.b_vector(state, basis, +1, ops.rule(**QB), "B")
-    a_k, alpha, beta, _ = eb_sing.singular_elements(state, basis, ops.rule(**QS))
+    a_k, alpha, beta, _ = eb_sing.singular_elements(state, basis, ops.rule(**QS), kind=kind)
     print(json.dumps({"stage": "elements", "seconds": round(time.time() - t0, 1)}), flush=True)
     prims = [[f.a, f.b, f.c, str(f.alpha), str(f.beta)] for f in basis]
     pl = ec_rule1.Plain(prims, +1, E_str)
@@ -62,13 +64,14 @@ def main():
                          "coefficient of chi_s": coef,
                          "noise": WEIGHT * max(abs(v - vals[0]) for v in vals[1:])}
         print(json.dumps({"point": f"n{n}"}), flush=True)    # values are read only after the run
-    a2, al2, be2, _ = eb_sing.singular_elements(state, basis, ops.rule(**QS_FINE))
+    a2, al2, be2, _ = eb_sing.singular_elements(state, basis, ops.rule(**QS_FINE), kind=kind)
     vals, _ = eb_sing.augmented_solve(pl.A, b, a2, al2, be2, idx[8])
     rows["n8 fine"] = {"augmented": WEIGHT * vals[0]}
-    res = {"trial": "NOTES.md 5k (diagnostic; no value)", "state": os.path.basename(path), "E": E_str,
+    res = {"trial": "NOTES.md 5k (diagnostic; no value)" if kind == "r" else "NOTES.md 5m (diagnostic; no value)",
+           "kind": kind, "state": os.path.basename(path), "E": E_str,
            "alpha": alpha, "beta": beta, "alpha fine": al2, "beta fine": be2, "points": rows,
            "seconds": round(time.time() - t0, 1)}
-    with open(os.path.join(HERE, "out", "eb_trial_run8.json"), "w") as fh:
+    with open(os.path.join(HERE, "out", "eb_trial_run8.json" if kind == "r" else f"eb_trial_run8_{kind}.json"), "w") as fh:
         json.dump(res, fh, indent=1)
 
 

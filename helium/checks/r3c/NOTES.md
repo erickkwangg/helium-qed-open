@@ -81,6 +81,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 7 (2026-12-16, from 23:12 UTC): no new breach.** The end of the journal held only R3c's entries. The run's instructions named the two failing tests of the lead's file `tests/test_w2_recoil_e6_vi_rows.py`; both names were known to me from breach 8. To find the cause of that CI failure I ran the lead's file after other files, each time with `pytest -q --tb=no -rN` and printing only the final counts (the progress dots show no name). I opened no lead file; the cause was a precision setting left behind by `tests/test_h4_ee.py` (task H4), which I may read.
 
+**Run 8 (2026-12-17, from 00:12 UTC): no new breach.** The end of the journal held only R3c's entries (runs 2 to 7). I printed only the headings of TASKS.md and R3c's entry, and of CLAIMS.md only its header and my own row (`grep -n '^| P-110'`). No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -1218,6 +1220,41 @@ log singularity of k(y_s, y_s) at coalescence), and at n = 8 again by a finer ru
 5. Noise: relative 1e-13 on b, a_k, alpha and beta moves each value with chi_s by less than 1e-9.
 6. Quadrature: the finer rule moves the n = 8 value with chi_s by less than 1e-8.
 Rule EB-1 (next run) will say that it knows these points.
+
+Reading of the trial (criteria pushed in f95e553 at 00:26:57 UTC; started 00:27:00; `out/eb_trial_run8.json`; 12 minutes;
+estimates, not values; in units of mα⁶, the weight 2/3 included):
+
+| n | N (with chi_s) | plain | with chi_s | coefficient of chi_s | noise |
+|---|---|---|---|---|---|
+| 6 | 173 | -0.016 472 030 484 | -0.018 287 458 8 | 0.844 | 1.3e-11 |
+| 7 | 234 | -0.016 788 313 577 | -0.018 335 710 2 | 0.829 | 2.2e-11 |
+| 8 | 304 | -0.017 032 124 288 | -0.018 365 322 6 | 0.812 | 5.0e-11 |
+| steps 6 to 7, 7 to 8 | | -3.16e-4, -2.44e-4 | **-4.83e-5, -2.96e-5** | | |
+| ratio | | 0.77 | **0.61** | | |
+
+1. Passes: the plain values equal the stored 5d points within 2e-14.
+2. Passes: with chi_s each value is lower, by 1.8e-3, 1.5e-3, 1.3e-3.
+3. Passes: the steps with chi_s are 6.6 and 8.2 times smaller than the plain ones, and their ratio is 0.61, as for E_C.
+4. **Fails**: the coefficient of chi_s is 0.81 at n = 8, not within 10 per cent of 1, and it moves away from 1 as n grows.
+5. Passes: noise at most 5e-11.
+6. **Fails**: the finer rule moves the n = 8 value by -7.5e-6 (alpha by -9e-7 relative, beta by +1.1e-4 relative).
+Reading, after the numbers: B = (3/8)(psi_1/r1 - psi_2/r2) grows like 1/r1 at the nucleus (psi_1 -> -Z psi there), so chi_s
+also carries a r1-hat x r2 term at r1 -> 0 whose size is fixed by B, not by the source there. The basis cannot cancel it
+(its functions vanish like r1), so the free coefficient is a compromise between the coalescence (which wants 1) and the
+nucleus; that fits 4. The same 1/r1 behaviour makes the integrands of alpha and beta steep at the nucleus, which may
+explain 6. Both point to the fix tried in 5m.
+
+## 5m. Run 8: chi_s from B', finite at the nuclei; a second trial, criteria fixed before its points
+
+B' = (3/4)(psi_1 - psi_2)/(r1 + r2) equals B wherever r1 = r2, so at every coalescence point, and stays finite where r1 or
+r2 -> 0. With y' = B'/r the 1/r³ term still cancels exactly (it depends only on B at r = 0, where r1 = r2); what is left,
+-2(B - B')/r³, is O(1/r²) because B - B' vanishes where r1 = r2. So the remaining source is again of E_C's kind.
+(`eb_sing.ys_values(..., kind="sum")`; test: B' = B at r1 = r2, and B'/r stays finite as r1 -> 0 where B/r grows like 1/r1.)
+Trial: `eb_trial.py <S(10)> sum`, everything else as in 5k. What will be read: criteria 1 to 6 of 5k, unchanged, and:
+7. Against 5k: the n = 8 value with chi_s' is not higher than with chi_s by more than 1e-5 (chi_s' should do the
+   coalescence job as well), and its degree ratio stays near 0.6.
+If 4 and 6 now pass, rule EB-1 (next run) will use chi_s'; if not, the cause is elsewhere and the next run looks for it
+before any rule. A diagnostic only: no value of E_B is formed.
 
 ## 6. Other items of R3c's "Do"
 

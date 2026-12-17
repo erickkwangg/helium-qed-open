@@ -42,15 +42,26 @@ import ops  # noqa: E402
 Z = 2.0
 
 
-def ys_values(state, r1, r2, r):
-    """y_s = B/r and its partials (y, y_1, y_2, y_r) for the normalized psi; B = (3/8)(psi_1/r1 - psi_2/r2)."""
+def ys_values(state, r1, r2, r, kind="r"):
+    """y_s = B/r and its partials (y, y_1, y_2, y_r) for the normalized psi. kind 'r': B = (3/8)(psi_1/r1 - psi_2/r2) (5k);
+    kind 'sum' (5m): B' = (3/4)(psi_1 - psi_2)/(r1 + r2), equal to B where r1 = r2 (so at coalescence), but finite where
+    r1 or r2 -> 0, where B grows like 1/r1 (psi_1 -> -Z psi there)."""
     p = ops.psi_partials(state, r1, r2, r)
     nrm = 1.0 / math.sqrt(state["norm"])
-    c = 0.375 * nrm
-    B = c * (p["1"] / r1 - p["2"] / r2)
-    B1 = c * (p["11"] / r1 - p["1"] / r1 ** 2 - p["12"] / r2)
-    B2 = c * (p["12"] / r1 - p["22"] / r2 + p["2"] / r2 ** 2)
-    Br = c * (p["1r"] / r1 - p["2r"] / r2)
+    if kind == "sum":
+        c = 0.75 * nrm
+        s = r1 + r2
+        d = p["1"] - p["2"]
+        B = c * d / s
+        B1 = c * ((p["11"] - p["12"]) / s - d / s ** 2)
+        B2 = c * ((p["12"] - p["22"]) / s - d / s ** 2)
+        Br = c * (p["1r"] - p["2r"]) / s
+    else:
+        c = 0.375 * nrm
+        B = c * (p["1"] / r1 - p["2"] / r2)
+        B1 = c * (p["11"] / r1 - p["1"] / r1 ** 2 - p["12"] / r2)
+        B2 = c * (p["12"] / r1 - p["22"] / r2 + p["2"] / r2 ** 2)
+        Br = c * (p["1r"] / r1 - p["2r"] / r2)
     return B / r, B1 / r, B2 / r, Br / r - B / r ** 2
 
 
@@ -108,7 +119,7 @@ def k_matrix(basis, sign, E, quad, ybasis=None, chunk=4000):
     return out
 
 
-def singular_elements(state, basis, quad, chunk=20000):
+def singular_elements(state, basis, quad, chunk=20000, kind="r"):
     """For chi_s: a_k = k(f_k, y_s) (N,), alpha = k(y_s, y_s), beta = Int w G_B y_s, and s_k = Int w f_k y_s (overlap).
     E is psi's energy; the basis is P-even with sign +1 (E_B's space)."""
     E = state["E"]
@@ -122,7 +133,7 @@ def singular_elements(state, basis, quad, chunk=20000):
         for s in range(0, len(wq), chunk):
             sl = slice(s, s + chunk)
             x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
-            y, y1, y2, yr = ys_values(state, x1, x2, x)
+            y, y1, y2, yr = ys_values(state, x1, x2, x, kind)
             cf, cf1, cf2, cfr = _coefs(x1, x2, x, E, y, y1, y2, yr)
             f, f1, f2, fr = _basis_partials(arrs, +1, x1, x2, x)
             a_k += (f * cf + f1 * cf1 + f2 * cf2 + fr * cfr) @ wt
