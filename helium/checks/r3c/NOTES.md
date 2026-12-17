@@ -1121,6 +1121,44 @@ was too strict for this term. Rule EC-2 (next run) should bound such a direction
 tail, when that is far below the other parts of u, and say that it knows these points. The degree steps fall more
 slowly than geometrically (ratios 0.61, 0.64, 0.66 rising), as for E'_A, so the power-law tail fits there too.
 
+## 5j. Rule EC-2 for the value of E_C (run 8; fixed and pushed before its two new check points were computed)
+
+What I knew when I wrote it: all 25 points of rule EC-1 and its outcome (5i: no value, G8 failed on psi steps of
++2.78e-9 and -4.5e-10; every other guard passed, n* = 10), the trial points of 5c and 5d, everything about E'_A and
+E_B, and P06's published value of E_C (re-transcribed in run 2). So EC-2 is not blind to its own points. What keeps
+it honest: it changes only the treatment of the psi direction, which 5i found about 100 times smaller than the
+degree part of u, as 5i proposed before this run; and it adds two check points that no rule has seen, one for the
+new psi treatment and one for the degree tail, which carries most of u. Closeness to P06's value is not a criterion.
+
+Kept from EC-1 unchanged (5h, `ec_rule1.py`): its points and their noise (`out/ec_rule1_points.json`), n* (G1), the
+degree tail T_deg, the depth tail T_d, the guards G1, G3, G4, G5 and G6, dq, d_noise, and V and u except the psi part.
+
+Changed: the psi direction. s1 = F(12) - F(10), s2 = F(14) - F(12) at (n*, D4); s_max = max(|s1|, |s2|);
+U_deg = 2|t_n*| + |T_deg|, the degree part of u.
+- If s_max <= 0.1 U_deg (a small psi direction): T_psi = 0 and the psi part of u is 2 s_max. No sign or ratio test:
+  a new psi changes both E and the source, so F need not be monotone in psi.
+- Otherwise EC-1's G8 and T_psi apply as written.
+
+New check points (computed only after this rule is pushed; `ec_rule2.py points`):
+- C16(n) = F(16; n; D4), n = 8, 9, 10: psi = S(16) (`solve_states.py 16 single`, 969 functions), its b on the same
+  n = 10 D4 ladder with quadrature ladder4 (`ebc_store_b.py`), subset solves, noise probes as in EC-1.
+- C11 = F(14; 11; D4): the b of the 103 functions that the n = 11 ladder adds (ladder4, psi = S(14) re-solved; its
+  energy string must equal the one stored with run 7's b), joined to run 7's stored b; one solve on all 613
+  functions, noise probes as in EC-1. The same matrix restricted to the n = 10 functions must reproduce EC-1's
+  F(14; 10; D4) within 1e-13 (it is the same subset of exact S and H and the same b).
+
+New guards (if one fails, there is no value; I will not change this rule after the check points are in):
+- G9 psi check: s3 = C16(n*) - F(14; n*; D4) has |s3| <= 2 s_max, and the noise of C16(n*) is at most 1e-9.
+- G10 degree check: with t_next = F(14; n* + 1; D4) - F(14; n*; D4) (C11 when n* = 10): -|t_n*| <= t_next <= 1e-12
+  (the next step falls and is not larger than the last), F(14; n* + 1; D4) >= V - u (the next point stays inside
+  the value's band), and its noise is at most 0.1 u.
+- G11 reproduction: the C11 solve restricted to the n = 10 functions equals EC-1's F(14; 10; D4) within 1e-13, and the
+  re-solved S(14) has the stored energy string.
+
+Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi; u = U_deg + (2|d4| + |T_d|) + U_psi + |dq| + d_noise,
+with U_psi = 2 s_max (small psi) or 2|s2| + |T_psi| (otherwise). The check points enter neither V nor u. No
+comparison is made in this task until all my numbers are pushed.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
