@@ -81,3 +81,4 @@ def test_b_vectors_plumbing():
     b_es = es.b_vectors(st, prims, quad, which="h", chunk=700)
     b_ref = ea_p06c.b_vectors(st, prims, quad, gammas=(), chunk=700)[0]
     assert np.array_equal(b_es, b_ref)
+

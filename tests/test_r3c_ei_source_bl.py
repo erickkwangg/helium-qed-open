@@ -1,6 +1,7 @@
 """R3c (blind checker), run 30: ei_source.bl_vectors and kphi_values (NOTES.md 8bq) against exact matrices. With g = psi,
 <chi_i|L0 g> (T in hermitian form) must equal 2 pi^2 [T/2 + (E/2) S - V/2 + 2Q] x^ from the exact S7 elements; and the plain
-integral of chi_i (P^2/2 - k) psi must equal 2 pi^2 (T + p1.p2 - k S) x^ (mpol's exact p1.p2). The wrong sign of the T part fails."""
+integral of chi_i (P^2/2 - k) psi must equal 2 pi^2 (T + p1.p2 - k S) x^ (mpol's exact p1.p2). The wrong sign of the T part fails.
+Also b_all (b, b1, b_L in one pass, two processes) against the serial functions."""
 import math
 import os
 import sys
@@ -12,8 +13,10 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "helium", "checks", "r3c"))
 sys.path.insert(0, os.path.join(ROOT, "helium", "wavefunctions"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import ei_source as es  # noqa: E402
+import test_r3c_ei_source as tsrc  # noqa: E402
 import mpol  # noqa: E402
 import ops  # noqa: E402
 import recoil4  # noqa: E402
@@ -104,3 +107,19 @@ def test_kphi_values_against_exact(setup):
         f = run_ea.basis_scalars(P, N, *(np.asarray(v, dtype=np.longdouble) for v in (A1, A2, q[2])))[0]
         bk2 += f @ (np.asarray(q[3], dtype=np.longdouble) * g)
     assert np.max(np.abs(np.array(bk2, dtype=float) - exact_K)) > 1e-5 * np.max(np.abs(exact_K))
+
+
+def test_b_all_equals_the_serial_functions():
+    """One pass over the chunks, split over two processes, gives the three serial vectors up to summation order."""
+    st = tsrc.made_up_state()
+    st1 = es.state1_from(st, [0.1, 0.4, -0.2, 0.3])
+    quad = ops.rule(nR=4, nq=4, nr=6, graded0=6)
+    prims = [(0, 0, 0, "2", "1"), (1, 0, 1, "1", "3/2"), (0, 2, 0, "5/2", "1/2")]
+    k = 0.37
+    b, b1, bl = es.b_all(st, st1, prims, quad, k, parts=2, chunk=700)
+    ref_b = es.b_vectors(st, prims, quad, which="h", chunk=700)
+    ref_b1 = es.b_vectors(st, prims, quad, which="h1", state1=st1, k=k, chunk=700)
+    ref_bl = es.bl_vectors(st, prims, quad, lambda r1, r2, r: es.kphi_values(st, r1, r2, r, k), chunk=700)
+    for got, ref in ((b, ref_b), (b1, ref_b1), (bl, ref_bl)):
+        assert np.max(np.abs(got - ref)) <= 1e-15 * np.max(np.abs(ref))
+        assert np.max(np.abs(ref)) > 1e-6

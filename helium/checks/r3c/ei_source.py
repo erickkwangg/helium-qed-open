@@ -15,6 +15,9 @@ ea_p06c.b_vectors (only the function h changes).
                                         E_i(`59` in the middle) - E_i(`61`) = 2<H_R G' L0 (P^2/2 - d_M E) phi> = 2 b_L^T c.
                                         T in hermitian form, -(1/4) Int (lap1 + lap2) chi_i g: g ~ 1/r1 at a nucleus, so a
                                         pointwise T g would miss its delta term; chi_i is in T's domain, so the form is exact.
+  b_all(state, state1, prims, quad, k, parts)   b, b1 and b_L in one pass (the basis values once per chunk), the chunk ranges
+                                        split over `parts` processes; equal to the three serial functions within rounding of the
+                                        order of summation (tested).
 
 Tests: tests/test_r3c_ei_source.py (D62 against derive_ei_7c's Cartesian form of `62` on a made-up state; the plumbing;
 bl_vectors and kphi_values against exact matrices).
@@ -143,3 +146,50 @@ def bl_vectors(state, prims, quad, gfun, chunk=1500, Z=2.0):
             wg = np.asarray(w, dtype=DT) * g
             b += (-(lap1 + lap2) / 4) @ wg + f @ (((E - V) / 2 + 2 * Qv) * wg)
     return b
+
+
+def _b_all_range(args):
+    state, state1, prims, quad, k, lo, hi, chunk, Z = args
+    run_ea.DT = DT
+    N = len(prims)
+    P = run_ea.prim_arrays(prims)
+    E = DT(state["E_str"]) if "E_str" in state else DT(state["E"])
+    r1q, r2q, rq, wq = quad
+    out = np.zeros((3, N), dtype=DT)
+    M = len(wq)
+    for order in (0, 1):
+        A1, A2 = (r1q, r2q) if order == 0 else (r2q, r1q)
+        for s in range(lo * chunk, min(hi * chunk, M), chunk):
+            sl = slice(s, s + chunk)
+            r1, r2, r, w = A1[sl], A2[sl], rq[sl], wq[sl]
+            h = np.asarray(p06form.h_values(state, r1, r2, r, Z), dtype=DT)
+            h1 = np.asarray(h1_values(state, state1, r1, r2, r, k, Z), dtype=DT)
+            g = np.asarray(kphi_values(state, r1, r2, r, k), dtype=DT)
+            x1, x2, x3 = (np.asarray(v, dtype=DT) for v in (r1, r2, r))
+            f, _, _, _, lap1, lap2 = run_ea.basis_scalars(P, N, x1, x2, x3)
+            wl = np.asarray(w, dtype=DT)
+            V = -DT(Z) / x1 - DT(Z) / x2 + 1 / x3
+            Qv = -DT(Z) / 4 * (1 / x1 + 1 / x2) + 1 / (2 * x3)
+            out[0] += f @ (wl * h)
+            out[1] += f @ (wl * h1)
+            out[2] += (-(lap1 + lap2) / 4) @ (wl * g) + f @ (((E - V) / 2 + 2 * Qv) * wl * g)
+    return out
+
+
+def b_all(state, state1, prims, quad, k, parts=4, chunk=1500, Z=2.0):
+    """(b, b1, b_L) on prims in one pass per chunk; the chunk ranges split over `parts` processes (fork)."""
+    import multiprocessing as mp
+    p06form.lap1lap2_function()          # the SymPy forms once, before the fork, so the workers inherit them
+    d62_function()
+    nch = -(-len(quad[3]) // chunk)
+    edges = [round(i * nch / parts) for i in range(parts + 1)]
+    jobs = [(state, state1, prims, quad, k, edges[i], edges[i + 1], chunk, Z) for i in range(parts)]
+    if parts == 1:
+        res = [_b_all_range(jobs[0])]
+    else:
+        with mp.get_context("fork").Pool(parts) as pool:
+            res = pool.map(_b_all_range, jobs)
+    tot = np.zeros_like(res[0])
+    for r in res:
+        tot += r
+    return tot[0], tot[1], tot[2]
