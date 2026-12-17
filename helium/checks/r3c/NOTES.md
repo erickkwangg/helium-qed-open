@@ -188,6 +188,19 @@ section and table line numbers; eq. labels `79` to `86`, the section "Final form
 correction for hydrogenic limit" (eq. labels `D17` to `D32`, closed forms for hydrogen; a grep for decimals there found none).
 No published or lead value of any quantity computed here was seen.
 
+**Run 24 (2026-12-17, from 15:05 UTC): no new breach; one slip without content.** I printed the journal's last 15 000 characters
+(R3c's entries, runs 19 to 23). Of TASKS.md: the `## ` and `### ` headings; then, by mistake, `sed -n 593,600p` (R3's lines) with
+R3c's lines 814 to 842 in the same command. The output was too long; the tool showed its first 2 KB and saved the rest to a file I
+did not open. That preview held R3's lines 593 to 595: its heading, its status line (closed by the lead in run 21; the run IDs of
+runs 1 to 21) and its prerequisites (S4, S8). No number and no result of the lead's; I record it as a slip. Then the lengths and
+first 150 characters of lines 828 to 835 (R3c's), R3c's lines 832 to 834 in full, and the first 6000 and last 9000 characters of
+line 831 (R3c's notes). Of CLAIMS.md: `cat | head -60` was too long; the tool showed its first 2 KB (the title, the status and
+evidence tables, and the header and row of target T-001, the 9σ gap, which I do not compute) and saved the rest to a file I did not
+open; then my own row P-117 and the IDs of the last three rows. I opened no file of `helium/w2/` or `tests/test_w2_*.py`. PYP16 v1
+read in this run: a `grep -n` for eight `\label` names and the `table` environments' first and last lines (line numbers and the
+label lines only), then lines 125 to 150 (eq. labels `09`, `10`), 600 to 640 (`47` to `52`) and 860 to 900 (section "Final
+formula" from `Ei` to the start of `Ev`). No published or lead value of any quantity computed here was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -3634,3 +3647,28 @@ for S(12), S(14), S(16) were started at 15:21 UTC, before this rule was written 
   limits. V = F(14; 10; D4).
 - E_ii and E_iii are then −5E_X + D_X + X_X, with E_B, E_C from rules EB-2 and EC-2 (u added linearly, −5 u_X for the first part).
 - Closeness to anything published or to the lead is not a criterion. I will not change the rule after its points are in.
+
+## 8aw. Outcome of rule XBC-1 (run 24), and rules XBC-2 and DX-2 (written knowing every XBC-1 point and no DX-1 point; pushed before their new points)
+
+XBC-1's points (`out/xbc_rule1_points_B.json`, `_C.json`; 426 s and 388 s, started at 15:27 UTC after 65236aa) and outcome
+(`out/xbc_rule1.json`). **No value for either term: G1 fails.** The probe noise of the points at n = 10 is 3.3e-8 (X_B) and
+1.3e-8 (X_C), above my limit 1e-8; every other guard passes (G2 to G6), and every store is consistent. The probe (relative 1e-13 on
+every element of both b) measures conditioning: the real input error, every element recomputed on the finer rule ladder5, moves
+the base point by dq = 2.0e-11 (X_B) and 4.5e-12 (X_C), 1600 and 2900 times less (5q found the same for E_B). Rejected values, for
+the record: X_B = −0.046 303 790, u = 2.0e-5 (degree 98 per cent: steps +7.6e-6, +8.8e-6, +6.8e-6, +4.7e-6, ratio 0.69; depth
+ratio 0.25; ψ steps −6.0e-8, −1.9e-8); X_C = −0.013 774 537, u = 6.6e-7 (degree steps −1.6e-6, −6.7e-7, −2.6e-7, −1.1e-7, ratio
+0.43; depth ratio 0.25; ψ steps −1.3e-7, −3.9e-8). Check points: C11 − V = +3.1e-6 (B), −5.6e-8 (C); C16 − V = −2.3e-8, −1.2e-8.
+My limit was my error: I set it without knowing the conditioning of a cross term at n = 10 (E_C's own noise there was 8.5e-11).
+
+**Rule XBC-2** (`xbc_rule2.py`): rule XBC-1 as written, applied to XBC-1's stored points (none recomputed), with G1 changed and two
+checks added; V and u by XBC-1's formulas (so the noise stays in u).
+- G1′: the noise of every point used is at most 0.1 u (conditioning must be a small part of the error budget).
+- G7 (new, unseen): the base point with two new probes (seed 11): its noise is at most 0.1 u.
+- G8 (new, unseen): the real input error at the check point C11: C11′ − C11, with every b of the n = 11 point on ladder5 (the
+  ladder5 stores of n = 10 joined with new ladder5 stores of the 103 functions n = 11 adds; for X_B, b_B's exists in the EB-2
+  store), solved on the same matrix: |C11′ − C11| ≤ 0.1 u.
+**Rule DX-2** (`dx_rule1.py`, applied by `xbc_rule2.apply_term2`): rule DX-1 with the same change: if DX-1's points pass every
+guard of DX-1, DX-1's value stands and DX-2 is not used; otherwise DX-2 applies XBC-2's guards G1′ to G8 to DX-1's points plus the
+two new check points of D_X (a seed-11 probe of the base point; C11′ with b and b₁ of the n = 11 point on ladder5, new dx ladder5
+extra stores). Written before any DX-1 point was formed.
+I will not change these rules after their points are in.
