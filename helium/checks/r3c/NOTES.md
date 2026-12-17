@@ -4498,3 +4498,24 @@ cores**; b_L (X₅₉) with the Laplacians about 2.5 CPU hours, so on that basis
 computed on a smaller response. `b_all` now has a values-only mode (with_bl=False, b and b₁ only) and chunk ranges (lo, hi) whose
 vectors add up to the whole (tested in `tests/test_r3c_ei_source_bl.py`). Next: EI-T1's points (resumed from stored vectors where
 they exist); EI-T1b; read both by 8bq and 8br; then rule EI-1, pushed before its stores.
+
+## 8bt. Run 30: the points of trial EI-T1 that finished (read after 8bq was pushed; a diagnostic, no value)
+
+T(8; 6) finished at 23:50 UTC (2404 s, of which b and b₁ took 2369 s), T(8; 8) at 23:54 (2568 s); T(10; 8) did not finish in the
+run and was stopped (its vectors were not written). Units: mα⁶ per unit m/M, as for E_ii and E_iv; ψ = S(8) at both points.
+
+| read for (8bq) | T(8; 6), 289 functions | T(8; 8), 339 functions | step n 6 → 8 |
+|---|---|---|---|
+| (i) g (E′_A on this basis); its difference from run_ea_sep's solve | −17.189 203 624, 3.8e-13 rel. | −17.189 579 842, 2.0e-13 rel. | −3.76e-4 |
+| (ii) xᵀSx₁ (T part, p₁·p₂ part); E | −4.2e-24, −4.4e-24; the same E within 6e-20 | the same | |
+| (iii) dg/dλ; its probe noise | 341.299 242 03; 3.4e-11 (1.0e-13 rel.) | 341.301 776 59; 3.8e-11 (1.1e-13 rel.) | +2.53e-3 |
+| (iv) src; res; proj | 326.310 248; 26.242 143; −11.253 149 | 326.312 440; 26.242 508; −11.253 171 | +2.19e-3; +3.6e-4; −2.2e-5 |
+| (v) μ − ⟨ψ\|h⟩ | 1.5e-7 | 1.3e-7 | |
+
+Reading: (i) and (ii) pass (plumbing within 1e-12 relative; ψ₁ orthogonal to ψ; k = ⟨P²/2⟩ = 2.182 671 487 for S(8)).
+(iii) The derivative is well conditioned at this size: the probe noise is 1e-13 of its value. (iv) All three parts are large
+(hundreds, tens, ten), so none can be dropped, and the projector part is new beside D_B and D_D; the n step is carried mostly by
+the source part. Relative to their sizes the n steps are 7.4e-6 for dg/dλ and 2.2e-5 for g, so in this direction the derivative
+converges at least as fast as E′_A, whose rule needed u = 2.2e-4 (1.3e-5 of g). (v) ψ's defect in the response basis is 1e-7.
+Not read: the ψ direction (T(10; 8), next run) and EI-T1b's X₅₉. These are trial points on a small basis, not a value of E_i;
+nothing is compared with anything (and E_i is not blind: breach 1 of run 1).
