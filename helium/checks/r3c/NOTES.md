@@ -224,6 +224,13 @@ CI's last full run failed, `gh run view --log` printed shard 0's list of test fi
 (`tests/test_w2_*.py`, names only). Otherwise I printed the journal's last entries (R3c's, runs 23 to 27), R3c's task entry
 (by line number), and NOTES.md sections 5ai, 5aj and 8az to 8bj. From now on every grep over tests/ is limited to
 `tests/test_r3c_*.py`.
+**Run 29 (2026-12-17, from 20:20 UTC): no breach and no slip.** I printed the journal's last 12 000 characters (R3c's entries,
+runs 25 to 28); of TASKS.md the `## ` and `### ` headings and R3c's lines 828 to 834 (a `sed` of lines 820 to 845 went to a saved
+file I did not open; its preview showed R3b's entry, which may be read, and R3c's first lines), the start of R3c's notes line and
+its part from run 24 on; of CLAIMS.md its first 12 lines, the IDs and task cells of rows P-110 to P-121 (all R3c's), my rows P-120
+and P-121, and the first 200 characters of the last three rows (P-119 to P-121, mine); NOTES.md sections 7c, 8af, 8bg to 8bl and
+this section's run-25 to run-28 entries. Every grep over tests/ was limited to `tests/test_r3c_*.py`. The fast test set ran with
+`-q --tb=no` (dots and the summary line only). No published or lead value of any quantity was seen.
 
 ## 1. Source
 
@@ -4313,3 +4320,41 @@ different runs with limits (1e-13, 1e-12) meant for stores of one cache; the reb
 - Then E_iv = −5E_D + D_D (8au; `eiv_row.py` takes DD-3's D_D when it gives a value, tested), recorded as a new claim if it does.
 - Closeness to anything published or to the lead is not a criterion, and no comparison is made in this task until all my numbers
   are pushed. I will not change the rule after its points are in.
+
+## 8bn. Outcome of rule DD-3 (run 29): D_D = −0.000 757 421, u 4.5e-7; E_iv formed
+
+Rule pushed in 2dcb344 (20:30:44 UTC). Stores (`dd_sing_store.py`, integrals only, one BLAS thread each), from 20:25:45: S(14) cross on
+de_set(10) by ladder4q40 in three parts (1476 s, 1472 s, 1487 s) and its family blocks in two parts (1005 s, 1006 s), from this
+run's S(14) and φ₁ caches (rebuilt at 20:24 and 20:25: the same energy and k strings as every earlier store). The exact S, H, K
+on de_set(10) (`dd_rule3.py mats`, 912 s, from 20:28:52; saved in `cache/`, not in git) ran beside them on four cores.
+`dd_rule3.py points` (started 20:30:50, after the push) waited for the matrices and the stores, merged the parts by dd_sing_store's
+checked merges at about 20:50:40 and formed every F′ point by 20:50:55. The part files were then deleted. Files:
+`out/dd_rule3_points.json`, `out/dd_rule3.json`, `out/b_vectors/ddf_single_14_ladder4q40_{cross_de10_deg0to10,family}_j8.npz`.
+Estimates, mα⁶ per unit m/M, the atom's level, weight 1/3 included.
+
+**Outcome: a value. D_D = −0.000 757 421, u = 4.5e-7** (V = F(14; 10; 8) = −0.000 757 421 309, u = 4.48e-7; an estimate). All nine
+guards pass.
+
+| ψ = S(14), m = 8 | Ω = 4 | 5 | 6 | 7 | 8 | 9 | 10 (V) |
+|---|---|---|---|---|---|---|---|
+| F′ − F, D_D (1e-10) | −4.9 | −4.0 | −0.7 | +3.6 | +2.0 | +1.8 | +0.8 |
+| F′ degree step (1e-9) | | +140.3 | +140.8 | +6.2 | −35.3 | +23.6 | −41.0 |
+
+- The real input error is e = 2.0e-10 (at F(14; 8; 8); F(14; 9; 8) 1.8e-10, the base point 8.1e-11, the m points at Ω = 10 below
+  6e-12). G1″'s limit was 0.1 u = 4.5e-8. The probe noise of the same points is about 1500 times larger (2.9e-7 for F′(14; 10; 8),
+  3.2e-7 for F(14; 10; 8); reported, not used). As for D_B (8bi), the inputs' real errors are smooth and do not excite the
+  near-dependent directions of the bordered system that a random probe excites.
+- So the degree steps are not rounding noise: on the second rule they repeat within 5e-10 (+140.3, +140.8, +6.2, −35.3, +23.6, −41.0
+  against DD-2's +140.2, +140.5, +5.8, −35.2, +23.6, −40.9, in 1e-9).
+- u = 4.09e-7 (degree, 10 × |t₁₀|) + 2.51e-8 (m) + 1.38e-8 (ψ) + 5.4e-11 (dq) + 2.0e-10 (e). C11 − V = −4.6e-9 (G6).
+- G5′: the new stores' b and b₁ differ from DD-1's ladder4q40 store (the same rule, run 25's cache) by 3.5e-11 and 1.2e-10
+  norm-relative, under the 1e-9 limit for rebuilt states; DD-2's q30 pair had 7.7e-11 and 3.3e-10 against run 25's. So this run's
+  caches differ from run 28's too, and e contains that difference. DD-2's measured differences (largest 3.3e-10) pass the same limit;
+  every string check passes.
+- G7′: the plain F′(14; 10) reproduces DD-1's ladder4q40 point Fq14_O10 to 4.4e-14 (D_D) and 1.2e-14 (E_D).
+
+**E_iv(2³S) = 0.018 486 65, u = 1.7e-5** (`eiv_row.py`, `out/eiv.json`): −5E_D = 0.019 244 074 (ED-2, 5u = 1.67e-5), D_D = −0.000 757 421
+(DD-3, 4.5e-7). 97 per cent of u is −5E_D's. It lies 3.7e-5 below claim P-120's 0.018 523 95, inside that claim's interval (u 8.0e-5):
+DD-1's value was not wrong, only wider, and 8bb's diagnostic (D_D near −0.000 80 to −0.000 81) was wrong, as 8bl said. Claim P-122
+records this value and replaces P-120. **Not blind**: the lead's and a published E_iv were seen in run 28 (section 0), after rule
+DD-2's code was written; DD-3 adds only the second-rule stores and the rule above. Not compared with anything yet.
