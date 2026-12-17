@@ -175,6 +175,19 @@ One near miss: a `ps` listing filtered on `dq_pol.py` also matched a pytest shar
 (`test_w2_recoil_e6_vi_ops.py`, `test_w2_recoil_y2.py`). Names only, no content; that the lead has files for E_vi's operators
 was known from breach 8.
 
+**Run 23 (2026-12-17, from 14:28 UTC): no new breach; one slip without content.** I printed the journal's last 120 lines (R3c's
+entries, runs 18 to 22). Of TASKS.md: `grep -n "R3c"` was too long; the tool showed its first 2 KB and saved the rest to a file I
+did not open. That preview held three lines of R3's entry: 596 (the owner's note on the models and the `fable` tag), 598 (R3's
+"Done when") and 606 (one line saying R3c was added). No number and no result of the lead's; I record it as a slip. Then the `### `
+headings and R3c's entry, lines 828 to 842, and the part of line 831 from "Run 20" on. Of CLAIMS.md: its first 12 lines (the header,
+no claim row); the IDs of rows that mention R3c (`cut -c1-12`: P-072, P-094, P-103, P-109 and mine; IDs only); the first 200
+characters of my own rows P-110 to P-116, and P-116 in full. I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast
+set ran them with `-q --tb=no -rN` (counts only). PYP16 v1 read in this run: its `\label` names with line numbers only; its
+section and table line numbers; eq. labels `79` to `86`, the section "Final formula"; the operator column of table `oprsQ2`
+(`cut -d'&' -f1`: the caption, the operators and the row names E⁽⁴⁾, δ_M E, δ_M E⁽⁴⁾, no number); and the subsection "Recoil
+correction for hydrogenic limit" (eq. labels `D17` to `D32`, closed forms for hydrogen; a grep for decimals there found none).
+No published or lead value of any quantity computed here was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -3447,3 +3460,30 @@ If a point is missing or a guard fails, no value; the rule is not changed after 
 16; bases other than S(Ω) (no response function enters E_vi: every term is a first-order expectation value of ψ, as in E_Q,
 which converged on S(Ω) in run 1); rounding in the sums (no solve; ψ from the 40-digit cache). Nothing is compared with anything.
 Blindness: not blind as to E_vi's relative size to the lead's E_v (breach 8: they cancel to about two per cent).
+
+## 8ap. Outcome of rule EVI-1 (run 23), and rule EVI-2 (written knowing every EVI-1 point; pushed before its two new points)
+
+`out/evi_rule1.json` (`evi_rule1.py`). Points `out/vi_point_Ω_quad.json`, started at 14:41:43 UTC, after EVI-1 was pushed
+(acb238b, 14:41:38); all seven finished by 14:48:08 (90 to 384 s each). **No value: G3 fails**, only at the check point Ω = 16;
+the rule was not changed.
+- G3: Q31's forms A and B differ by −3.0e-8 relative at Ω = 16 (limit 1e-9); at Ω = 8 to 14 by 5.6e-13, −8.0e-12, −6.5e-11 and
+  −4.3e-10 (the fine points as their std ones). The difference grows with Ω as rounding does: run 1's norm check at Ω = 16 was
+  already −1.6e-10 (8al and 8am saw the same floor). A limit of 1e-9 at Ω = 16 was below known noise: my error in writing EVI-1.
+  Its effect on E_vi there is |c₃₁|·|A − B| = 0.75 × 1.2e-9 = 9e-10.
+- The other six guards pass. E_vi by Ω (std; 8, 10, 12, 14, 16): 56.945 711 370, 56.945 693 458, 56.945 689 139, 56.945 687 940,
+  56.945 687 532; steps −1.79e-5, −4.32e-6, −1.20e-6, then −4.1e-7 (ratios 0.24, 0.28, 0.34). fine − std: 1.1e-13 (Ω = 8),
+  1.8e-11 (Ω = 12). G2: ⟨Q33⟩ − exact ⟨p₁·p₂⟩ ≤ 1.4e-13. G4: the by-parts forms move E_vi(14) by 3.2e-9 in all. G5: E_vi(16) −
+  E_vi(14) = −4.1e-7 (allowed 1.27e-6). G6: |norm_q/norm − 1| ≤ 3.2e-11. Had G3 passed: V = 56.945 687 94, u = 2.53e-6 (2 × step
+  2.4e-6, quadrature 1.8e-11, δ_M E⁽⁴⁾ term 1.3e-7).
+
+**Rule EVI-2** = EVI-1 with these changes (`evi_rule2.py`, tests `tests/test_r3c_evi_rule2.py`):
+- G3: 1e-9 relative at every point with Ω ≤ 14 (std, fine and the new points); at the check point Ω = 16, the effect on E_vi,
+  |c₃₁|·|A − B| ≤ u/10.
+- Two new points, unseen by any rule: `evi_point.py 14 fine` and `evi_point.py probe 14 1` (relative 1e-15 noise on x, std
+  quadrature). Run 1 has no fine point at Ω = 14, so E_vi(14, fine*) takes the new ⟨Q_i⟩ from the fine point and the 16 old ones
+  from run 1's 14 'std' file: fine* − std is the quadrature shift of the new operators there (the old ones' shift at Ω = 8 and 12
+  is inside the fine − std of those points). G7: the probe moves E_vi(14) by at most u₀/10; G8: |E_vi(14, fine*) − E_vi(14)| ≤
+  u₀/10, with u₀ = EVI-1's u (2.53e-6).
+- Value E_vi(14). u = 2|E_vi(14) − E_vi(12)| + max(|fine − std| at Ω = 8, 12; |fine* − std| at 14) + |probe shift| + (⟨Q7⟩/2)·1.0e-6.
+  G4 and G5 compare with this u.
+If a point is missing or a guard fails, no value. What it cannot see: as EVI-1. Nothing is compared with anything.
