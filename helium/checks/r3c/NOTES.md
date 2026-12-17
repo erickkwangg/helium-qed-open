@@ -2948,3 +2948,21 @@ m/M in `m5r_row.py`), in tail model M4 (M3 as a diagnostic). Read for:
 not yet clean (rounding in the k integral divided by 2λ, or curvature); (c) the ω step 3 → 4 of lkM, compared in size with the
 ω step of ln k₀ itself at the same ω (run 16's T1d points); (d) |M3 − M4| of lkM. Not a value: rule LK-M1, written knowing these
 points, comes next run, at ω = 6 to 8 as LK-2.
+
+## 8s. Run 19: the points of trial LKM-T1 (read after 8r was pushed; a diagnostic, no value)
+
+`out/lk_T1d_lam{±1e-4,±2e-4}_psi8_om3_p320_n48_K10000.json` and `..._lam±1e-4_psi8_om4_...` (stores built from 11:08:30 UTC,
+after 8r was pushed). lkM per unit λ (M4; M3 in brackets):
+- ω = 3: 0.005 540 992 (0.005 529 451) with λ = 1e-4; 0.005 540 992 (0.005 529 450) with λ = 2e-4. (b): the two λ agree to
+  6.5e-10, and (ln k₀(+λ) + ln k₀(−λ))/2 lies 1.0e-9 (λ = 1e-4) and 4.1e-9 (λ = 2e-4) above run 16's base point, as a λ²
+  term should. The central difference is clean.
+- ω = 4: 0.004 845 209 (0.004 840 172). (c): the ω step 3 → 4 is −6.96e-4, 13 per cent of lkM, while ln k₀ itself moves by
+  +1.26e-3 over the same step; so lkM is far from converged at these bases. (d): |M3 − M4| is 1.15e-5 (ω = 3) and 5.0e-6 (ω = 4).
+- (a): lkM is positive, about 0.005 here. In E^(5,1) it enters as −(4Z/3)D·lkM ≈ −7.0·lkM.
+Not compared with anything.
+
+## 8t. Run 19: trial LKM-T2, what it is read for (fixed and pushed before its points; a diagnostic, no value)
+
+The same as LKM-T1 at ω = 5 and 6 (λ = ±1e-4 only): `lk_he.py build 8 ω T1d`, `lkm.py store 8 ω T1d 1e-4 -1e-4`, `lk_he.py solve
+8 ω T1d_lam±1e-4 320 48 10000`. Read for: the ω steps 4 → 5 and 5 → 6 of lkM and their ratio, against ln k₀'s own steps there
+(run 16: +1.02e-4 and +2.28e-5), to choose rule LK-M1's bases and its u (next run). Not a value.
