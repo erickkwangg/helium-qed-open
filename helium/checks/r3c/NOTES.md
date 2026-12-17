@@ -2298,3 +2298,11 @@ M3 (M4), and the gap ⟨p²⟩ − ⟨p²⟩_N:
   with a check point at ω = 7 (N ≈ 720); u from the ω tail, the tail-model spread with the hydrogen-like calibration
   of 6b, a ladder-density check (ratio √2 at one ω, or a ≤ 2 in the steep pairs), and ψ (S(10) against S(8) was
   −4.7e-7 on the ratio-4 ladder; to be redone on the dense one).
+
+## 6j. Run 15: trial LK-T4, what it is read for (fixed before its point; a diagnostic, no value)
+
+Written after T3 (6i). ω = 7 on the dense ladder is left unseen on purpose, so that rule LK-1 can use it as a
+check point no trial has seen.
+- Point: ψ = S(10) on the dense ladder (T1d) at ω = 5; K₀ = 3000 and 10⁴; 48 nodes; 320 bits.
+- Read for: the change against ψ = S(8) at the same ω, ladder and K₀ (on the ratio-4 ladder it was −4.7e-7 at
+  K₀ = 1000); whether it stays below a tenth of the last ω step (2.0e-5).
