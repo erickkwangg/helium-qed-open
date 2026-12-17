@@ -3122,3 +3122,45 @@ K₀ = 3000 alone (8z); if not, u_K needs a larger K₀ as well. Not a value. Ru
 F4′ = 0.004 827 817, F6′ = 0.004 784 917. The K₀ steps (K₀ = 3000 minus 10⁴; M4, M3 in brackets) at ω = 4, 5, 6: −1.74e-5
 (−1.63e-5), −1.14e-5 (−1.02e-5), −1.98e-6 (−1.74e-6). They fall with ω (ratios 0.65, 0.17), as ln k₀'s did (6.53e-5, 1.67e-5,
 6.95e-6). So rule LK-M2 can take u_K from X6 at K₀ = 3000 (8z). Not compared with anything.
+
+## 8ac. Rule LK-M2 for the value of ln(k₀)_M of 2³S (run 21; written knowing every point of 8s, 8u, 8w, 8y and 8ab, pushed before its new points)
+
+What I knew when writing it: every point of runs 19 and 20 (8s, 8u, 8w, 8y, 8ab), the failed rule LK-M1 (G1: the T1dx ω steps
+change sign; G3: the density step grows from ω = 4 to 5) and the plan 8z. It departs from 8z in one way: 8z put this run's compute
+into X6 at K₀ = 3000 and into the swapped pairs on the denser ladder at ω = 4; this rule puts it into X7 instead, because the ω
+direction is what failed G1, while the K₀ step at ω = 6 is already measured on T1d (8ab: −1.98e-6, falling with ω), so it enters u
+doubled. Stores built before this push, integrals and exact first-order data only (no k solve on any): ψ = S(8) re-solved
+(`solve_states.py 8`; the cache is not kept between runs), T1dx at ω = 7 (N = 1200) and T1h at ω = 6 (N = 928), with `lkm.py dprep`.
+`lkm_rule2.py` applies the rule as written (tests on made-up points, `tests/test_r3c_lkm_rule2.py`) and writes `out/lkm_rule2.json`.
+
+New points (the derivative path of 8w; ψ = S(8), λ = 1e-4, K₀ = 10⁴, 48 nodes, 320 bits; each split over four processes): **X7** =
+T1dx at ω = 7; **H6** = T1h at ω = 6. Model M4 unless said. Seen: the points of `lkm_rule1.py` and F4K, F6K (T1d at K₀ = 3000, 8ab).
+
+Directions:
+- ω on T1dx, base ω = 7: s6 = X6 − X5 (seen, −4.856e-6), s7 = X7 − X6, r7 = s7/s6. If 0 < r7 < 5/6, T_ω = s7 r7/(1 − r7) (the
+  geometric tail; the power-law form of EC-1's `tail` needs the step before to have the same sign, which s5 has not); otherwise
+  T_ω = 0. U_ω = 2 max(|s6|, |s7|) + |T_ω|: twice the larger of the last two steps, since the series changed sign at ω = 5.
+- Density of the original steep part: d6 = H6 − F6 (F6 by central difference, 8u; the two paths agree to 2.5e-10 at ω = 4, 8y);
+  U_lad = 2|d6|.
+- Density of the swapped pairs (not measured): U_xlad = 2 max(|d6|, |X6 − F6|), as large as the original part's density step or as
+  the whole swapped part's effect at ω = 6 (−3.83e-6, seen), whichever is larger. The two steep parts have 400 functions each at ω = 6.
+- Pruning (seen): U_pr = 2|W4 − X4| = 5.42e-5.
+- ψ (seen): U_ψ = max(2|P10 − F5| in M3 and M4, 1e-8) = 3.68e-6.
+- K₀ and tail model: u_K = max(|X7(M3) − X7(M4)|, 2|F6K − F6|); the second is seen (3.96e-6).
+- λ and path (seen): U_λ = |F3(λ = 2e-4) − F3(λ = 1e-4)| + max over M2 to M4 of |A4 − F4| (6.5e-10 + 2.5e-10).
+- Rounding: noise = the larger `noise_bound` of X7 and H6.
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 ω: |s7| ≤ |s6|, and r7 < 5/6 if r7 > 0.
+- G2 tail model: |X7(M3) − X7(M4)| ≤ |X4(M3) − X4(M4)| (5.48e-6, seen).
+- G3 density: |d6| < |d5| (2.208e-5, seen).
+- G4 basis: ⟨p²⟩_N < ⟨p²⟩ at X7 and H6; the T1dx gap falls from ω = 6 to 7, and the T1h gap from ω = 5 to 6.
+- G5 rounding: noise ≤ 1e-12.
+- G6 plumbing: dD/dλ at X7 and H6 equals X6's to a relative 1e-12 (it depends only on ψ and x′_P, so a store or prep built from
+  another ψ would show here).
+
+Value and u (an estimate): V = X7 + T_ω; u = U_ω + U_lad + U_xlad + U_pr + U_ψ + u_K + U_λ + noise. What the rule cannot see: ω > 7
+beyond the doubled steps; the density at ω = 7, and of the swapped pairs at all (taken from d6 and X6 − F6); the pruning at ω > 4;
+ψ and K₀ measured on T1d at ω = 5 and 6, not at the base; channels outside T1dxw. If X7 or H6 is not in by the end of run 21, the
+outcome waits for run 22, with no value before it. Then `m5r_row.py` forms the mα⁵ recoil row with V and u (from this run it reads
+`out/lkm_rule2.json`). No comparison is made in this task until all my numbers are pushed.

@@ -8,8 +8,8 @@ fixes (YP10 = arXiv:1001.0406v2, eq. labels `E51`, `E511`, the next display, `Q`
     He⁺(1s): D = Z^3/pi, A = -4 Z^3 ln(2Z), ln k0 = ln k0(1s; 1) + 2 ln Z, R3 = dD = dR3 = lkM = 0.
 
 Inputs: A, dD, dR3 from rule MR5-2 (out/m5r_rule2.json; MR5-1 gave no value, NOTES.md 8n, 8o); D = Q1/(2 pi) (run 1,
-results_m6.json), R3 = <r^-3> at S(16) with the u of m5_row.py, ln k0 from rule LK-2 (out/lk_rule2.json); lkM from a rule still
-to come (out/lkm_rule1.json). Without every input, no row. u is added linearly over the inputs (|partial derivative| times u).
+results_m6.json), R3 = <r^-3> at S(16) with the u of m5_row.py, ln k0 from rule LK-2 (out/lk_rule2.json); lkM from rule LK-M2
+(out/lkm_rule2.json, NOTES.md 8ac; rule LK-M1 gave no value, 8y). Without every input, no row. u is added linearly over the inputs (|partial derivative| times u).
 Every number is an estimate. It reads no published value of the row and no lead value.
 
 Run from the repository root:  python helium/checks/r3c/m5r_row.py   (-> out/m5r_row.json)
@@ -72,7 +72,7 @@ def row(inp, u):
 
 def main():
     need = {"m5r_rule2.json": "A, dD, dR3 (rule MR5-2)", "lk_rule2.json": "ln k0 (rule LK-2)",
-            "lkm_rule1.json": "ln(k0)_M (a rule still to come)"}
+            "lkm_rule2.json": "ln(k0)_M (rule LK-M2)"}
     missing = [f"{k}: {v}" for k, v in need.items() if not os.path.exists(os.path.join(OUT, k))]
     if missing:
         print({"row": None, "missing": missing})
@@ -81,7 +81,7 @@ def main():
         mr = json.load(fh)
     with open(os.path.join(OUT, "lk_rule2.json")) as fh:
         lk = json.load(fh)
-    with open(os.path.join(OUT, "lkm_rule1.json")) as fh:
+    with open(os.path.join(OUT, "lkm_rule2.json")) as fh:
         lm = json.load(fh)
     with open(os.path.join(OUT, "m5_row.json")) as fh:
         m5 = json.load(fh)
