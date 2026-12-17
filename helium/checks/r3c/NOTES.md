@@ -3396,3 +3396,54 @@ If a point is missing or a guard fails, no value. What it cannot see: as EV-1. N
   terms c_iδ_M⟨Q_i⟩ are Q₂₂ (−66.90), Q₁₁ (+36.28), Q₁₅ (−30.33), Q₁ (−27.05) and Q₃ (+14.12), so E_v is a sum with cancellation.
 - Inputs: E = the Rayleigh energy of S(14), E⁽⁴⁾ = −2.164 478 017 (run 1, S(14)). Not compared with anything; not blind as to
   its relative size to the lead's E_vi (breach 8). Recorded as claim P-116 (derived).
+
+## 8an. Run 23: `ops_vi.py`, the operators new in E_vi (step 2 of 8ai), and its tests (no helium number)
+
+Source again: PYP16 = arXiv:1610.04060v1 (`herecoil.tex`, fetched on 2026-12-17 at 14:29 UTC). Read in this run by line range:
+the subsections "Recoil correction from the first-order terms" and "Cancellation of singularities" (eq. labels `79` to `86`),
+the section "Final formula" (`Ei` to `Evii`), and the operator column of table `oprsQ2` (`cut -d'&' -f1`, so no number of the
+table was shown). The operator column agrees with `pyp16_ev.Q_TEXT`; eq. label `Evi` agrees with `pyp16_ev.EVI`, term by term.
+Where the operators come from (my reading of `80`, `81`): Q42 to Q46 are the Z/r_a parts of (E − V) times the tensors of δ_M H⁽⁶⁾;
+Q48 and Q49 are the four products in the Z²/8 term of `81`, which give +Z²/4 Q48 − Z²/4 Q49 for a state of definite exchange
+symmetry, as in `Evi`; Q31 is the p₁·p₂ part of the δ³(r₁) term of `80` (−3/4 · (−p₁·p₂) · πZ · 2 = (3/8)Z · 4π), as in `Evi`.
+
+`ops_vi.py` computes Q31 to Q50 (and Q33 = ⟨p₁·p₂⟩) on run 1's states and quadrature; its docstring gives each integral.
+Choices, all mine: the expectation of p^i g^ij q^j is ∫(∂_iψ)g^ij(∂′_jψ) (ψ real); Q40 = Σ_ijk ∫(∂₁ᵢ∂₂ⱼ(∂₁ₖ + ∂₂ₖ)ψ)² (all
+three commute; at most two derivatives act on a cusp, so this form is finite); Q41 = Σ_k ∫(∂₁ᵢφ_k)a^ij(r)(∂₂ⱼφ_k) with
+φ_k = (∂₁ₖ + ∂₂ₖ)ψ (P commutes with a(r), p₁, p₂); Q31's δ³(r₁) averages over the direction of r₁, which gives the 1D form
+(16π²/norm)∫ρ²g₀[Ψ_2r + Ψ_rr + 2Ψ_r/ρ](0, ρ, ρ)dρ (form A; form B is it by parts). The third derivatives Q40 needs come from the
+(r₁, r₂, r) partials of Ψ up to order 3 and `ops.cartesian` applied to Ψ_1 and Ψ_2 (P r = 0 gives φ_k = Ψ_1 n₁ + Ψ_2 n₂).
+Tests (`tests/test_r3c_ops_vi.py`, slow, 4 tests, passed in 45 s), on a made-up two-group state:
+1. Every integrand Q32 to Q50 equals the operator written in SymPy straight from the printed text (explicit index sums and
+   Cartesian derivatives, nothing contracted by me) at three random points, to 1e-10 relative; a control (one sign of Q50's
+   tensor flipped) differs.
+2. Q31: −∇₁·∇₂ψ averaged over the six directions ±x, ±y, ±z at |r₁| = 1e-12 (40 digits) equals form A's bracket; a control
+   without the 2Ψ_r/ρ term fails. Forms A and B agree to 1e-10.
+3. By parts (second forms, `bp*` keys): Q32, Q47 (∇₁ moved off 1/r₁), Q48, Q49 (r/r³ = ∇₂(1/r); the fields are divergence free,
+   checked in SymPy with a control), Q34, Q35, Q37 to Q39 (P moved), and Q36, whose by-parts form needs the flux through a small
+   sphere at r₁ = 0 (B36 = −(16π²/norm)∫ρ²g₀Ψ_1(0, ρ, ρ)dρ; the test's control shows it is not zero): all agree with the direct
+   forms within 2e-6 relative on a coarse quadrature.
+Timing: one chunk of 5000 points of S(14) (values discarded, nothing read) takes 0.19 s, so a 'std' point is about 3 CPU minutes.
+
+## 8ao. Rule EVI-1 for E_vi of 2³S (run 23; pushed before any helium point of `ops_vi.py`)
+
+E_vi = PYP16 eq. label `Evi` = EVI_CONST + Σ_i EVI[i]⟨Q_i⟩ (`pyp16_ev.py`, Z = 2), units mα⁶ per unit m/M (α⁶m²/M), the atom's
+level (no He⁺ part). Written knowing no helium value of any new operator; the old ⟨Q_i⟩ (run 1) and the inputs below are known.
+- Points: `evi_point.py Ω std` for Ω = 8, 10, 12, 14, 16 and `evi_point.py Ω fine` for Ω = 8, 12 (the cached S(Ω) are rebuilt by
+  `solve_states.py`; their energies equal run 1's).
+- At each point (`evi_rule1.py`): E = the cached energy; E⁽⁴⁾ = run 1's value for the same state and quadrature
+  (`out/eq_single_Ω_quad.json`, key E4); δ_M E = −E + ⟨Q33⟩ (eq. label `91`); δ_M E⁽⁴⁾ = 0.089 185 213 (rule MR4-3, 8j; u 1.0e-6);
+  ⟨Q_i⟩ of the 16 operators shared with E_Q from run 1's file of the same point; ⟨Q31⟩ (form A) and ⟨Q32⟩ to ⟨Q50⟩ from the point.
+- Value: E_vi(14). u = 2|E_vi(14) − E_vi(12)| + max over Ω = 8, 12 of |E_vi(fine) − E_vi(std)| + (⟨Q7⟩/2)·1.0e-6 (δ_M E⁽⁴⁾).
+- G0: every point's state is run 1's (|E − E_run1| ≤ 1e-13).
+- G1: |E_vi(10) − E_vi(8)| > |E_vi(12) − E_vi(10)| > |E_vi(14) − E_vi(12)|.
+- G2: at Ω = 8 to 14 (std), ⟨Q33⟩ equals run 17's exact ⟨p₁·p₂⟩ (`out/mp_points_Ω.json`, e1) within 1e-9.
+- G3: at every point, Q31's forms A and B agree within 1e-9 relative.
+- G4: at Ω = 14 (std), Σ_i |EVI[i]|·|⟨Q_i⟩ − ⟨Q_i⟩_by parts| over Q32, Q34 to Q39, Q47 to Q49 (Q36 with B36) and Q31 (form B)
+  is at most u/2.
+- G5: the check point Ω = 16: |E_vi(16) − E_vi(14)| ≤ u/2.
+- G6: at Ω = 8 to 14 (std), the quadrature norm equals the exact norm within 1e-10 relative.
+If a point is missing or a guard fails, no value; the rule is not changed after its points are in. What it cannot see: Ω beyond
+16; bases other than S(Ω) (no response function enters E_vi: every term is a first-order expectation value of ψ, as in E_Q,
+which converged on S(Ω) in run 1); rounding in the sums (no solve; ψ from the 40-digit cache). Nothing is compared with anything.
+Blindness: not blind as to E_vi's relative size to the lead's E_v (breach 8: they cancel to about two per cent).
