@@ -3524,3 +3524,20 @@ UTC, after EVI-2 was pushed (7c0e006, 14:50:07). **No value: G3 fails**, at the 
 - u = 2|E_vi(14) − E_vi(12)| + max(|fine − std| at Ω = 8, 12; |fine* − std| at 14) + max |probe shift at 14| + (⟨Q7⟩/2)·1.0e-6.
 If a point is missing or a guard fails, no value. This is the third rule for this value; the two failures were both in the code
 check of one small term (Q31), never in the value's convergence. Nothing is compared with anything.
+
+## 8as. Outcome of rule EVI-3 (run 23)
+
+`out/evi_rule3.json` (`evi_rule3.py`). New points `out/vi_probe_14_2.json` and `out/vi_probe_12_1.json`, started at 14:59:22
+UTC, after EVI-3 was pushed (4ba97d5, 14:59:17). **Rule EVI-3 gives a value: all ten guards pass.**
+- G7: the probes move E_vi(14) by +1.6e-9 and −4.6e-9 (allowed 2.5e-7). G9: the probe at Ω = 12 moves E_vi(12) by +1.6e-10.
+  G3: the largest effect of Q31's form difference on E_vi is 8.9e-10 (Ω = 16; allowed u/10 = 2.5e-7); at the unprobed points
+  with Ω ≤ 12 the forms agree to 6.5e-11 relative or better. G8: fine* − std at Ω = 14 is +1.7e-11. G0 to G2, G4 to G6 as in 8ap.
+- **Value (an estimate): E_vi(2³S) = 56.945 687 94, u = 2.5e-6**, in units of mα⁶ per unit m/M (PYP16's eq. label `Evi`; the
+  atom's level, no He⁺ part). u = 2|E_vi(14) − E_vi(12)| 2.40e-6 + δ_M E⁽⁴⁾ input 1.3e-7 + probe 4.6e-9 + quadrature 1.8e-11.
+  The unseen Ω = 16 point lies 4.1e-7 below it (inside u/2); the steps (ratios 0.24, 0.28, 0.34) suggest the limit lies about
+  6e-7 to 1e-6 below E_vi(14), inside u.
+- Split at Ω = 14: the constant −(3/2)E³ − 3EE⁽⁴⁾ − 2E²δ_M E = −19.341 318; the 16 operators shared with E_Q, +29.859 609; the
+  19 new ones, +46.427 397. The largest single terms c_i⟨Q_i⟩: Q22 (+100.32), Q42 (+66.92), Q36 (−52.51), Q1 (−48.35), Q34 (+32.46).
+  Inputs: δ_M E = 2.182 671 509 (−E + ⟨p₁·p₂⟩), E⁽⁴⁾ = −2.164 478 017 (run 1, S(14)), δ_M E⁽⁴⁾ = 0.089 185 213 (8j).
+- With E_v (8am): E_v + E_vi = −1.102 372 93 (u 3.3e-6), so the two cancel to 1.9 per cent of E_v; that they cancel to about two
+  per cent was known from breach 8. Not compared with anything. Recorded as claim P-117 (derived).

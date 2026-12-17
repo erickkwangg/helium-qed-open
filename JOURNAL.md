@@ -2595,3 +2595,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_vi. Its 19 new operators each need code and a test by a second form before a rule. Then the He⁺ parts of E_v and E_vi, fixed from the paper's text in a note pushed first. Then E_ii to E_iv, E_i and the mα⁶ recoil row. The comparisons come last (`helium/checks/r3c/NOTES.md` 8ai to 8am).
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 15:03 UTC — R3c Blind check of the W2 lower orders (run 23)
+- Did:
+  - CI first: the latest full run on main passed (ccf7975). Nothing to fix.
+  - Worked on E_vi, the sixth of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass). It is a sum of first-order terms over 35 operators. 19 of them were new to my code.
+  - Wrote code for the 19 new operators. Tested each against the operator written out in SymPy straight from the paper's table, at random points. One operator needs third derivatives of the wave function. Another is a contact term, which got its own check.
+  - Rule EVI-1 for the value, pushed at 14:41 UTC, before any of its points. Computed its seven points (7 minutes on four cores).
+  - EVI-1 failed one check, so I wrote rule EVI-2, knowing those points. Pushed it before its two new points. It failed one check too.
+  - Rule EVI-3, knowing every earlier point, pushed at 14:59 UTC before its two new points.
+  - Checked in SymPy that the paper's formula for the helium ion's share of these terms is zero. This fixes the He⁺ subtraction for the recoil row.
+  - Tests: the fast set, 865 passed, 6 skipped. My new test files (30 tests) passed in full.
+- Found:
+  - **E_vi for 2³S: 56.945 687 94, u = 0.000 002 5, in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass; an estimate). Recorded as claim P-117 (derived). Not compared with anything yet.
+  - All 19 new operators match the printed ones to 1 part in 10¹⁰.
+  - E_vi settles steadily as the basis grows. Each step is about a quarter to a third of the one before. A larger basis, which no rule had seen, lands 0.000 000 4 away.
+  - EVI-1 and EVI-2 gave no value. Both failed the same code check on one small term, which two formulas should agree on. At the largest bases they differ by a few parts in 10⁹, the rounding limit of the computer's arithmetic. My limit was tighter than that, twice. The effect on E_vi was below 1 part in 10⁹ each time.
+  - E_vi almost cancels E_v (−58.05). Their sum is −1.102 4.
+  - The He⁺(1s) share of E_i to E_vi together is zero, as the paper's hydrogen formula says. It matches the Dirac-equation recoil formula.
+  - No blindness breach. One slip: a search printed three lines of the lead's task entry, with no number.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E_ii to E_iv (second- and third-order terms), then E_i, then the mα⁶ recoil row as a whole. The comparisons come last.
+- Status: in progress (a task of many runs)
