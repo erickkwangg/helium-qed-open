@@ -1302,8 +1302,10 @@ the same factored way. Rerun with it (`out/eb_quadstudy_run8_stable_*.json`): q_
 (alpha) and 3e-12 (beta), a change of 1.5e-13 in the value; at q_levels 30 the expanded form had been off by 2.8e-7 and
 1.6e-6 (1.3e-7 in the value). The trial values of 5k and 5m carry that 1e-7 error, far below their steps; their readings
 stand except criterion 6, which measured the rounding. The gradient-form tests still pass.
-For rule EB-1: the nq and nR rows above were measured with the expanded w and must be redone with the factored one; a rule
-needs a quadrature guard on alpha and beta (and b) with nR and nq refined. run_ebc.b_vector keeps the expanded w; it is
+The nq and nR rows above were measured with the expanded w; redone with the factored one at the end of run 8
+(`out/eb_quadstudy_run8_stable_nq16.json`, `_nR14.json`) they move the value by -9e-14 and 1e-15. So those rows were
+rounding too, and the trials' rule is converged to about 1e-13 in nR, nq and q_levels (nr and graded0: 6e-12 and less,
+measured with the expanded w at the same q points). For rule EB-1: keep a quadrature guard on alpha, beta and b anyway. run_ebc.b_vector keeps the expanded w; it is
 harmless there at q_levels 12 (smallest |r1 - r2| about 2.4e-4 R, and b's integrand is only about w/r³), but a rule that
 raises q_levels for b should switch it too.
 

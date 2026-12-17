@@ -2294,5 +2294,5 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Both trials failed their check with a finer grid. The cause was rounding, not the grid: one weight in the integrals was computed as a difference of large numbers, which fails where the electrons nearly meet. Rewritten in a safe form, the grid change now moves the result by 10⁻¹³.
   - No blindness slip: the end of the journal held only my own entries.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: redo two grid checks with the fixed weight; then rule EB-1 for E_B, pushed before its points. Then E_D, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5j to 5n.
+- Next: rule EB-1 for E_B, pushed before its points (the two other grid checks, redone at the end of this run with the fixed weight, also move the result by 10⁻¹³ or less). Then E_D, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5j to 5n.
 - Status: in progress (a task of many runs)
