@@ -222,23 +222,6 @@ def apply(P, probes, e2ref, r3ref, q1ref):
     return out
 
 
-if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "point":
-        point(int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else "std")
-    elif cmd == "probe":
-        point(int(sys.argv[2]), "std", probe_seed=int(sys.argv[3]))
-    elif cmd == "apply":
-        P, probes = load_all()
-        e2, r3, q1 = load_refs()
-        res = apply(P, probes, e2, r3, q1)
-        with open(os.path.join(OUT, "m5r_rule1.json"), "w") as fh:
-            json.dump(res, fh, indent=1)
-        res2 = apply2(P, probes, e2, r3, q1, load_16())
-        with open(os.path.join(OUT, "m5r_rule2.json"), "w") as fh:
-            json.dump(res2, fh, indent=1)
-        print(json.dumps({"MR5-1": res, "MR5-2": res2}, indent=1))
-
 
 # --------------------------------------------------------------------------------------------
 # rule MR5-2 (NOTES.md 8m): MR5-1 with dR3's G1 replaced by a wider u and an unseen check point at Omega 16
@@ -288,3 +271,21 @@ def apply2(P, probes, e2ref, r3ref, q1ref, p16):
                 "by_omega": X, "steps": step, "mr5_1_outcome": base["outcome"],
                 "how": "as MR5-1; dR3: u = 2(|step12| + |step14|) + |fine - std| + probe, check point Omega 16 (NOTES.md 8m)"})
     return out
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "point":
+        point(int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else "std")
+    elif cmd == "probe":
+        point(int(sys.argv[2]), "std", probe_seed=int(sys.argv[3]))
+    elif cmd == "apply":
+        P, probes = load_all()
+        e2, r3, q1 = load_refs()
+        res = apply(P, probes, e2, r3, q1)
+        with open(os.path.join(OUT, "m5r_rule1.json"), "w") as fh:
+            json.dump(res, fh, indent=1)
+        res2 = apply2(P, probes, e2, r3, q1, load_16())
+        with open(os.path.join(OUT, "m5r_rule2.json"), "w") as fh:
+            json.dump(res2, fh, indent=1)
+        print(json.dumps({"MR5-1": res, "MR5-2": res2}, indent=1))

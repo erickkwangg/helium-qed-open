@@ -128,6 +128,15 @@ with every digit masked still shows the sign and the number of digits of each en
 `04`, `05`, its sixth table's layout), PPY17 v4 (the E^(4,1) display, H⁽⁴⁾, δ_M H⁽⁴⁾, δ_M H⁽⁵⁾), YP10 v2 (eq. labels `e1`, `e2`,
 `E51`, `E511`, `be4`).
 
+**Run 19 (2026-12-17, from 10:24 UTC): no new breach.** I listed the journal's last 15 headings (all R3c's) and printed lines 2378
+to the end (R3c's entries, runs 13 to 18). Of TASKS.md I printed the headings, then `sed -n 828,842p` (R3c's entry and R3d's, which
+names no lead number; the tool saved it to a file and showed its first 2 KB, R3c's start), then the end of R3c's entry, and later
+`grep -n "^- Status: in progress"` (two status lines, R3c's and H2's; no number). I did not open CLAIMS.md. I opened no file of
+`helium/w2/` or `tests/test_w2_*.py`; the fast set ran them with `-q`, and I read only its counts. Papers read in this run: YP10
+v2 (eq. labels `MP`, `H4`, `fsrec`, `E5log`, `E5nlog`, `Q`, `rcube`, `bethe`, `E51`, `E511`, the next display, `be2` to `be4`, and
+the start of its 1/r³ appendix) and EGS = arXiv:hep-ph/0002158v1 (Table VIII, the S-state α(Zα)⁴ total display after `pol3lamb`,
+`diracslope`, `totrecza5lamb`).
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -2871,3 +2880,58 @@ MR5-2 is MR5-1 with these changes (`m5rec.apply2`, tests on made-up points in `t
   dD are recorded as diagnostics, not guards.)
 - G2 to G5 as MR5-1 (G5 with dR3's new u). Values A(14), dD(14), dR3(14). If a point is missing or a guard fails, no value.
 In E^(5,1), dR3 enters as −(7/(6π))dR3, so its u is far below the other inputs' whatever the outcome.
+
+## 8n. Outcome of rule MR5-1 (run 19)
+
+`out/m5r_rule1.json` (`m5rec.py apply`); points `out/m5r_point_{8,10,12,14}_std.json` and the probes `out/m5r_probe_14_{1,2}.json`
+(started at 10:36:30 UTC, after MR5-1 was pushed in 0d5a159), and `out/m5r_point_12_fine.json` (finished at about 10:51, read
+after MR5-2 was pushed). **No value: G1 fails for dR3** (8m). The other guards pass: the response's second-order energy equals
+run 17's e2 to 2.3e-18 at every Ω; overlaps |⟨ψ|φ_P⟩| ≤ 1.5e-11; A at λ = 4 and 2 agrees to 6.8e-10; D and R3 equal run 1's to
+1e-16; every probe shift is below a tenth of its u. The 'fine' quadrature at Ω = 12 moves A by −2.8e-11, dD by −3.6e-12 and dR3
+by −5e-14. By Ω (8, 10, 12, 14), for the record, not values of the rule:
+- A = Σ_a⟨1/r_a³⟩: −46.045 099 039, −46.045 077 659, −46.045 072 357, −46.045 070 966.
+- dD: 0.004 343 449 712, 0.004 345 879 187, 0.004 346 032 990, 0.004 346 047 795.
+- dR3: −0.004 770 358 614, −0.004 770 280 746, −0.004 770 282 516, −0.004 770 287 366.
+- D (14) = 2.640 710 178 8 and R3 (14) = 0.038 861 486 0, as in run 1.
+Not compared with anything. The first launch of MR5-2's Ω = 16 jobs (10:49:48) stopped at once: the S(16) ψ cache had not been
+rebuilt in this run. It was rebuilt at 10:51 (energy only, seen in run 1) and the two jobs restarted at 10:51:28 UTC.
+
+## 8o. Outcome of rule MR5-2 (run 19)
+
+`out/m5r_rule2.json` (`m5rec.py apply`); new points `out/m5r_point_16_std.json` and `out/m5r_probe_16_1.json` (restarted at
+10:51:28 UTC, after MR5-2 was pushed at 10:49:47). **All seven guards pass** (estimates; 2³S, infinite-mass atomic units):
+- **A = Σ_a⟨1/r_a³⟩ (YP10's `rcube`) = −46.045 070 966, u = 2.8e-6** (2|s₁₄| = 2.78e-6, probes 1.5e-8, fine 3e-11).
+- **dD = 2⟨Σ_aδ³(r_a)(E − H)'⁻¹p₁·p₂⟩ = 0.004 346 047 795, u = 3.1e-8** (2|s₁₄| = 2.96e-8, probes 1.1e-9).
+- **dR3 = 2⟨r⁻³(E − H)'⁻¹p₁·p₂⟩ = −0.004 770 287 366, u = 1.3e-8** (2(|s₁₂| + |s₁₄|) = 1.32e-8, probes 1.9e-11).
+- The check point: dR3(16) − dR3(14) = −2.84e-9 (G6 allowed 6.6e-9). The Ω = 16 probe moves dR3(16) by −1.04e-9 (G7 allowed
+  1.33e-9; close to its limit, so Ω = 16 is near the double-precision floor for dR3 too).
+- Diagnostics at Ω = 16 (no guard): A(16) − A(14) = +4.1e-7 (the step before was +1.39e-6), but the probe moves A(16) by 2.6e-7,
+  so A at Ω = 16 is limited by rounding, as E41 was (8g); dD(16) − dD(14) = −2.1e-9 (probe 3e-11).
+- With them, the parts of E^(5,1)(2³S) other than ln(k₀)_M are in hand (D, R3, ln k₀ from runs 1 and 17). Not compared with
+  anything.
+
+## 8p. Run 19: the He⁺(1s) part of the mα⁵ recoil row against a second source (`derive_m5_ion.py`, test in `tests/test_r3c_m5r_row.py`)
+
+EGS = Eides, Grotch, Shelyuto, arXiv:hep-ph/0002158**v1** (`REVIEW.TEX`, fetched 2026-12-17). Two displays: the one-loop part of
+the S-state α(Zα)⁴ total (the δE_{l=0} display of the subsection "Total Correction of Order α(Zα)⁴", after eq. label `pol3lamb`):
+[(4/3)ln(m(Zα)⁻²/m_r) − (4/3)ln k₀(n, 0) + 38/45]·α(Zα)⁴m/(πn³)·(m_r/m)³; and the (Zα)⁵(m/M)m recoil term, eq. label
+`totrecza5lamb` (its Table VIII gives the same parts). With x = m/M, m_r/m = 1/(1 + x) and EGS's ln k₀ in Z²Ry units (YP10's
+plus −2 ln Z), the coefficient of x at n = 1 equals `m5r_row.ion` (YP10's E₁ + E₂ with D = Z³/π, A = −4Z³ln(2Z)) to 1e-18 at
+three sets of (Z, α, ln k₀); without the ln(m/m_r) in the leading log, or without (m_r/m)³ on the leading term, it does not.
+So the He⁺ part of the row is checked; in particular YP10's 62/9 and the ln 2 from Q̃ match EGS's 7 − 1/9 and (14/3)ln 2.
+
+## 8q. Plan for ln(k₀)_M, the last input of the mα⁵ recoil row (run 19; nothing computed)
+
+YP10's ln(k₀)_M (`be4`) is the first-order change of ln k₀ (`bethe`) when H₀ → H₀ + λp₁·p₂ (wave function, energy and the
+intermediate-state Hamiltonian all change; the dipole operator Σp and the definition's 2πZ⟨Σδ³⟩ stay as defined). Route,
+different from YP10's analytic first-order form: a central difference of my photon-energy integral (`lk_he.py`), with
+- x± = x ± λx′_P (x′_P from `recoil4.responses`, rounded to rationals), E± = E ± λ⟨p₁·p₂⟩: first order is all the
+  derivative needs, and the error of the central difference is O(λ²);
+- H_P± = H_P ± λP_P in the ³P° basis, P_P from `po_mpol.build_P` (this run: identities (4), (5) in SymPy; exact symmetry; the
+  2p·1s product value exact);
+- b±, ⟨ψ|ψ⟩±, D± and ⟨p²⟩± from `po.b_vector` and `lk_he.exact_psi_terms` on x±; the k integral and tail models as rule LK-2.
+lkM = [ln k₀(+λ) − ln k₀(−λ)]/(2λ) per unit m/M, λ = 1e-4 and 2e-4 (their agreement is a check).
+Built-in cross-checks before any rule: dD/dλ from D± equals 2πZ times rule MR5-1's dD at the same ψ (two independent codes;
+done at ψ = S(8) with `lkm.py dcheck`: 1.3e-12, 8m), and d⟨p²⟩/dλ from ⟨p²⟩± must equal 2⟨(∇₁ + ∇₂)ψ|(∇₁ + ∇₂)φ_P⟩ by quadrature. Then a rule LK-M1 (written first): ψ = S(8) and
+S(10) as in LK-2, T1d at ω = 6, 7, 8, u from the ω steps and the λ pair. Cost: each ln k₀ solve at ω = 8 took 10 to 23 min;
+P_P at N = 890 costs about as much as H_P. Then `m5r_row.py` gives the row (its He⁺(1s) part is checked, 8p).

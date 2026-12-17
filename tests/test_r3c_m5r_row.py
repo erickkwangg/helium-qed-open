@@ -52,3 +52,12 @@ def test_u_propagation():
     # d A1 / d lkM = -(4Z/3) D
     assert abs(det["u_contrib"]["lkM"][0] - mp.mpf(8) / 3 * inp["D"] * mp.mpf("1e-3")) < mp.mpf("1e-12")
     assert abs(uB) < mp.mpf("1e-20")
+
+
+def test_ion_part_against_egs():
+    """The He⁺(1s) part (YP10's E_1 + E_2 for one electron) equals the first-order m/M expansion of EGS's one-loop S-state
+    term and its (Z alpha)^5 recoil term (arXiv:hep-ph/0002158v1; derive_m5_ion.py); both controls must differ."""
+    import derive_m5_ion
+    ok, ctrl = derive_m5_ion.check()
+    assert ok
+    assert not any(ctrl.values())
