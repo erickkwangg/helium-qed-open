@@ -3277,3 +3277,27 @@ also printed the introduction's measured 2³S–2³P centroid (an experimental v
 - Alternative, not a value (c₈ and c₉ as printed, without the π): E_vii(2³S) = −337.121 276, He⁺(1s) −325.254 122, row −11.867 154.
 - Reading: three quarters of E_vii is the one-loop part, through the reduced-mass factor (−3D); the p₁·p₂ part of δ_M D is
   0.05 per cent of it. Not compared with anything (not blind: 8ag).
+
+## 8ai. Run 22: E_v and E_vi as printed, and how they will be computed (a plan; no helium number)
+
+`pyp16_ev.py` (tests `tests/test_r3c_pyp16_ev.py`) holds PYP16's eq. labels `Ev` and `Evi` as printed, and the operators Q₁ to Q₅₀
+as printed in the first column of its tables `oprsQ` and `oprsQ2` (only that column was read: `cut -d'&' -f1` on the table rows,
+so no number of those tables was shown). Found:
+- **E_v's coefficients equal P06's E_Q coefficients**, operator by operator (all 27: Q₁, Q₃, Q₄, Q₆, Q₇ to Q₉, Q₁₁ to Q₃₀), as my
+  run-1 code assembles E_Q from P06 (`run_eq.assemble`, P06 eq. label `08`), with E⁽⁴⁾ held fixed; a changed coefficient is
+  caught. So E_v = Σ_i c_i δ_M⟨Q_i⟩ is "δ_M acting on the Q's of E_Q", and two papers, read separately, agree on it.
+- Q₁ to Q₃₀ are P06's operators, which `ops.py` already computes (Q₆ = 4π p δ³(r) p with p = (p₁ − p₂)/2, P06's, as run 1).
+  New for E_vi: Q₃₁, Q₃₂ and Q₃₄ to Q₅₀ (Q₃₃ = p₁·p₂ is in `mpol.py`).
+- Scaling degrees k_i (momenta count 1, δ³ counts 3; the multiplicative factor's degree found in SymPy): `pyp16_ev.DEGREE`.
+  By the dilation of 8l, **δ_M⟨Q_i⟩ = −k_i⟨Q_i⟩ + dQ_i, dQ_i = 2⟨p₁·p₂(E − H)'⁻¹Q_i⟩**, for every Q_i of E_v whose ⟨Q_i⟩ is
+  finite for a triplet (all 27; Q₂, Q₅, Q₁₀ do not enter). This is the same split as δ_M D = dD − 3D in 8ag.
+Plan (each step under a rule written and pushed before its points):
+1. dQ_i for the 27 operators of E_v: the p₁·p₂ response φ_P = x′_P (as in `m5rec.py`) and the bilinear ⟨ψ|Q_i|φ_P⟩ by
+   polarization of `ops.py`'s quadratic forms, [Q(ψ + tφ) − Q(ψ − tφ)]/(4t), so no integrand is re-coded. Code checks first:
+   t-independence and symmetry on a tiny state; dQ₁ = 2π·dD and dQ₉ = dR3 against rule MR5-1's points at the same Ω.
+2. ⟨Q_i⟩ of Q₁ to Q₃₀ are in run 1's points (`out/eq_single_*`); Q₃₁, Q₃₂, Q₃₄ to Q₅₀ need new integrands, each tested (by a
+   second form, for example after integration by parts, or on a product state with SymPy values) before use. δ_M E = −E +
+   ⟨p₁·p₂⟩ (eq. label `91`), E⁽⁴⁾ (run 1) and δ_M E⁽⁴⁾ (rule MR4-3, the 2³S value, 8j) are in hand.
+3. E_v and E_vi by `pyp16_ev.py`'s tables; u per direction as before. Their He⁺(1s) parts: to be fixed from the paper's text
+   (its section on the hydrogen limit) in a note pushed before they are formed.
+Blindness: not blind as to their relative size (breach 8: the lead's E_v and E_vi cancel to about two per cent).
