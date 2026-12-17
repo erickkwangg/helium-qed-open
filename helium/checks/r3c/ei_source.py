@@ -149,10 +149,11 @@ def bl_vectors(state, prims, quad, gfun, chunk=1500, Z=2.0):
 
 
 def _b_all_range(args):
-    state, state1, prims, quad, k, lo, hi, chunk, Z = args
+    state, state1, prims, quad, k, lo, hi, chunk, Z, with_bl = args
     run_ea.DT = DT
     N = len(prims)
     P = run_ea.prim_arrays(prims)
+    idx, sg, a, bb, c, al, be = P
     E = DT(state["E_str"]) if "E_str" in state else DT(state["E"])
     r1q, r2q, rq, wq = quad
     out = np.zeros((3, N), dtype=DT)
@@ -164,26 +165,33 @@ def _b_all_range(args):
             r1, r2, r, w = A1[sl], A2[sl], rq[sl], wq[sl]
             h = np.asarray(p06form.h_values(state, r1, r2, r, Z), dtype=DT)
             h1 = np.asarray(h1_values(state, state1, r1, r2, r, k, Z), dtype=DT)
-            g = np.asarray(kphi_values(state, r1, r2, r, k), dtype=DT)
             x1, x2, x3 = (np.asarray(v, dtype=DT) for v in (r1, r2, r))
-            f, _, _, _, lap1, lap2 = run_ea.basis_scalars(P, N, x1, x2, x3)
             wl = np.asarray(w, dtype=DT)
-            V = -DT(Z) / x1 - DT(Z) / x2 + 1 / x3
-            Qv = -DT(Z) / 4 * (1 / x1 + 1 / x2) + 1 / (2 * x3)
+            if with_bl:
+                g = np.asarray(kphi_values(state, r1, r2, r, k), dtype=DT)
+                f, _, _, _, lap1, lap2 = run_ea.basis_scalars(P, N, x1, x2, x3)
+                V = -DT(Z) / x1 - DT(Z) / x2 + 1 / x3
+                Qv = -DT(Z) / 4 * (1 / x1 + 1 / x2) + 1 / (2 * x3)
+                out[2] += (-(lap1 + lap2) / 4) @ (wl * g) + f @ (((E - V) / 2 + 2 * Qv) * wl * g)
+            else:            # values only (b_vectors' arithmetic), a quarter of the cost; b_L stays zero
+                f = sg[:, None] * np.exp(a[:, None] * np.log(x1) + bb[:, None] * np.log(x2) + c[:, None] * np.log(x3)
+                                         - al[:, None] * x1 - be[:, None] * x2)
+                f = f[0::2] + f[1::2]
             out[0] += f @ (wl * h)
             out[1] += f @ (wl * h1)
-            out[2] += (-(lap1 + lap2) / 4) @ (wl * g) + f @ (((E - V) / 2 + 2 * Qv) * wl * g)
     return out
 
 
-def b_all(state, state1, prims, quad, k, parts=4, chunk=1500, Z=2.0):
-    """(b, b1, b_L) on prims in one pass per chunk; the chunk ranges split over `parts` processes (fork)."""
+def b_all(state, state1, prims, quad, k, parts=4, chunk=1500, Z=2.0, with_bl=True, lo=0, hi=None):
+    """(b, b1, b_L) on prims in one pass per chunk; the chunk ranges [lo, hi) split over `parts` processes (fork).
+    with_bl=False: b and b1 from the basis values alone (b_L returned as zeros); lo, hi: a part of the chunks, for stores
+    split over runs (the parts' vectors add up to the whole)."""
     import multiprocessing as mp
     p06form.lap1lap2_function()          # the SymPy forms once, before the fork, so the workers inherit them
     d62_function()
-    nch = -(-len(quad[3]) // chunk)
-    edges = [round(i * nch / parts) for i in range(parts + 1)]
-    jobs = [(state, state1, prims, quad, k, edges[i], edges[i + 1], chunk, Z) for i in range(parts)]
+    nch = -(-len(quad[3]) // chunk) if hi is None else hi
+    edges = [lo + round(i * (nch - lo) / parts) for i in range(parts + 1)]
+    jobs = [(state, state1, prims, quad, k, edges[i], edges[i + 1], chunk, Z, with_bl) for i in range(parts)]
     if parts == 1:
         res = [_b_all_range(jobs[0])]
     else:

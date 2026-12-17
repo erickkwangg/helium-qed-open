@@ -4487,3 +4487,14 @@ was in these lines.
   primitives and k match (added at 23:33, after the points were started; the running processes do not use it). A smoke run
   resumed from its own vectors gives every field of the first, bit for bit. So vectors that finish after this run ends can be
   turned into points in minutes.
+
+## 8bs. Run 30: cost of the stores a rule for E_i needs (measured on one chunk; no number of E_i)
+
+At ψ = S(14) (solved again, the same energy string as before) on rule EA-5's union of 948 response functions (rebuilt as
+run_ea_sep.response_primitives(S(14), 8, D4) plus the stored deep5/deg10 primitives; it matches the stored b's length), one
+ladder4 chunk of 1500 points costs: h 0.19 s, h₁ 0.31 s, g 0.07 s; the basis values alone 0.55 s; values with Laplacians
+(run_ea.basis_scalars) 2.2 s. Over 3936 chunks: **b₁ alone (E′_A's b is stored) about 0.94 CPU hours, about 15 minutes on four
+cores**; b_L (X₅₉) with the Laplacians about 2.5 CPU hours, so on that basis it must be split over runs (b_all's chunk ranges) or
+computed on a smaller response. `b_all` now has a values-only mode (with_bl=False, b and b₁ only) and chunk ranges (lo, hi) whose
+vectors add up to the whole (tested in `tests/test_r3c_ei_source_bl.py`). Next: EI-T1's points (resumed from stored vectors where
+they exist); EI-T1b; read both by 8bq and 8br; then rule EI-1, pushed before its stores.

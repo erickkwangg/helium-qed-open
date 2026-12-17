@@ -123,3 +123,20 @@ def test_b_all_equals_the_serial_functions():
     for got, ref in ((b, ref_b), (b1, ref_b1), (bl, ref_bl)):
         assert np.max(np.abs(got - ref)) <= 1e-15 * np.max(np.abs(ref))
         assert np.max(np.abs(ref)) > 1e-6
+
+
+def test_b_all_values_only_and_parts():
+    """with_bl=False gives the same b, b1 from the values alone; two chunk ranges add up to the whole."""
+    st = tsrc.made_up_state()
+    st1 = es.state1_from(st, [0.1, 0.4, -0.2, 0.3])
+    quad = ops.rule(nR=4, nq=4, nr=6, graded0=6)
+    prims = [(0, 0, 0, "2", "1"), (1, 0, 1, "1", "3/2"), (0, 2, 0, "5/2", "1/2")]
+    k = 0.37
+    b, b1, _ = es.b_all(st, st1, prims, quad, k, parts=2, chunk=700)
+    bv, b1v, blv = es.b_all(st, st1, prims, quad, k, parts=2, chunk=700, with_bl=False)
+    assert np.max(np.abs(bv - b)) <= 1e-15 * np.max(np.abs(b)) and np.max(np.abs(b1v - b1)) <= 1e-15 * np.max(np.abs(b1))
+    assert not np.any(blv)
+    nch = -(-len(quad[3]) // 700)
+    pa = es.b_all(st, st1, prims, quad, k, parts=1, chunk=700, with_bl=False, lo=0, hi=nch // 2)
+    pb = es.b_all(st, st1, prims, quad, k, parts=1, chunk=700, with_bl=False, lo=nch // 2, hi=nch)
+    assert np.max(np.abs(pa[1] + pb[1] - b1)) <= 1e-15 * np.max(np.abs(b1))
