@@ -1436,6 +1436,13 @@ input errors: those sit in directions the value hardly feels (the deep pairs car
 EB-2 the direct test of the check point is the same as for Q: C11 on two rules (and a_k in long double for the rounding
 part), with the random probe kept as a separate, stated conditioning test.
 
+That test, as a diagnostic at psi = S(10) (outside any rule, after the outcome; `eb_c11_quad.py`, `out/eb_c11_quad_run9.json`;
+the b and chi_s' elements of the 103 functions the n = 11 ladder adds, stored on both rules, 5 and 8 minutes; no value
+formed): changing both rules moves the n = 11 point by -7.1e-12 (n = 10: -1.4e-12, the dq of EB-1, as it must be), while the
+random probe moves it by 4.3e-7 (n = 10: 4.3e-9). So the real quadrature error of the n = 11 point is about 60,000 times
+smaller than the probe shift that made G10 fail. Not measured yet: the rounding part of a_k (a long-double sum against the
+double one), which the probe was meant to cover. Rule EB-2 can rest G10 on these two direct tests.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
