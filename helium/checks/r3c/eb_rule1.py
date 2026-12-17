@@ -14,6 +14,7 @@ b_k, a_k, alpha and beta (seed 3, the probes of eb_trial.py).
 
 Run from the repository root, after the stores of NOTES.md 5o (eb_store.py) exist:
     python helium/checks/r3c/eb_rule1.py points <m>     # m = 10, 12, 14, 16 -> out/eb_rule1_points_<m>.json
+    python helium/checks/r3c/eb_rule1.py points 14 main ; ... points 14 c11    # the S(14) job in two parallel parts
     python helium/checks/r3c/eb_rule1.py apply          # -> out/eb_rule1.json
 Every number is an estimate (double-precision quadrature on variational wave functions, solved in 320-bit arb).
 """
@@ -210,7 +211,9 @@ def load_store(path):
             str(z["kind"]))
 
 
-def points(m):
+def points(m, part="all"):
+    """part (psi S(14) only): 'main' (the F(14; ..) points), 'c11' (the degree check point), or 'all'; they write
+    out/eb_rule1_points_14.json and out/eb_rule1_points_14c11.json, so the two can run in parallel."""
     sys.path.insert(0, os.path.join(HERE, "..", "..", "wavefunctions"))
     import run_ebc
     t0 = time.time()
@@ -220,9 +223,11 @@ def points(m):
 
     def idx(n, deep, wh=where):
         return sorted(wh[k] for k in keyed(run_ebc.ladder_basis(n, +1, deep)))
-    bo = Bordered(prims, energy)
+    bo = Bordered(prims, energy) if part != "c11" else None
     rows = {}
-    if m == 14:
+    if m == 14 and part == "c11":
+        want = {}
+    elif m == 14:
         want = {f"F14_n{n}": idx(n, DEEP) for n in NS}
         want.update({f"F14_n{n}_D{k}": idx(n, DEEP[:k]) for n in (8, 9, 10) for k in range(4)})
     elif m == 16:
@@ -231,7 +236,8 @@ def points(m):
         want = {f"F{m}_n{n}": idx(n, DEEP) for n in (8, 9, 10)}
         if m == 10:
             want["F10_n8_D1"] = idx(8, DEEP[:1])
-    rows.update(solve_named(bo, probe_sets(b, a_k, alpha, beta), want))
+    if want:
+        rows.update(solve_named(bo, probe_sets(b, a_k, alpha, beta), want))
     if m == 10:
         # quadrature check: the same psi and basis, b by ladder5 and chi_s' by ladder4q40 (same A: same basis and E)
         pq, bq, aq, alq, beq, eq, kq = load_store(store_path(10, "ladder5", "ladder4q40"))
@@ -239,7 +245,7 @@ def points(m):
         rows.update(solve_named(bo, probe_sets(bq, aq, alq, beq), {"Q10_n10": idx(10, DEEP)}))
         with open(os.path.join(OUT, EB_5D)) as fh:
             rows["L3_n8_D1"] = [json.load(fh)["E"], 0.0, None, None]
-    if m == 14:
+    if m == 14 and part != "main":
         # degree check point C11: the stored n = 10 vectors joined with those of the functions the n = 11 ladder adds,
         # on a matrix built anew for the joined basis
         px, bx, ax, alx, bex, ex, kx = load_store(store_path(14, extra="_extra_n10", n=11))
@@ -256,17 +262,19 @@ def points(m):
                                 {"C11": idx(11, DEEP, wa), "C11_repro10": idx(10, DEEP, wa)}))
         rows["store_consistent"] = [same, 0.0, None, None]
     res = {"rule": "EB-1 (NOTES.md 5o)", "psi": f"S({m})", "points": rows, "seconds": round(time.time() - t0, 1)}
-    with open(os.path.join(OUT, f"eb_rule1_points_{m}.json"), "w") as fh:
+    with open(os.path.join(OUT, f"eb_rule1_points_{m}{'c11' if part == 'c11' else ''}.json"), "w") as fh:
         json.dump(res, fh, indent=1)
     return res
 
 
 def main():
     if sys.argv[1] == "points":
-        points(int(sys.argv[2]))
+        points(int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else "all")
         return
     P = {}
-    for m in (10, 12, 14, 16):
+    for m in ("10", "12", "14", "14c11", "16"):
+        if m == "14c11" and not os.path.exists(os.path.join(OUT, "eb_rule1_points_14c11.json")):
+            continue                     # 'points 14 all' wrote C11 into eb_rule1_points_14.json
         with open(os.path.join(OUT, f"eb_rule1_points_{m}.json")) as fh:
             P.update({k: tuple(x) for k, x in json.load(fh)["points"].items()})
     res = apply(P)
