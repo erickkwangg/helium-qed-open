@@ -2728,3 +2728,22 @@ standard deviation 1e-15 (about nine times the double rounding unit; the evaluat
 - G1, G3, G4, G5 as in MR4-1 (they passed).
 - V = E41(16). u = max(2|E41(16) − E41(14)|, |N_r(16) − N_s(16)|) + |E41_fine(12) − E41_std(12)| + max |probe shift of E41(16)|.
 If the 'fine' point of MR4-1 is missing, no value. What it cannot see: as MR4-1.
+
+## 8g. Outcome of rule MR4-2 (run 18)
+
+The Ω = 12 'fine' point (`out/r4_point_12_fine.json`, finished at 10:00 UTC, before MR4-2 was pushed but read after it): E41
+changes by +3.5e-12 against 'std'. Probe 1 (`out/r4_probe_16_1.json`, started at 10:00:43 after MR4-2 was pushed at 10:00:28):
+**E41(16) moves by +1.83e-7, so G2 fails and MR4-2 gives no value.** The same probe moves E4 by −4.2e-8, N_s by +1.24e-7, M_r by
++5.7e-8 and the overlap ⟨ψ|φ_P⟩ by −1.4e-8. So at Ω = 16 a relative 1e-15 change of the coefficients (about nine rounding units)
+moves E41 by more than the last basis step (−1.24e-7): the Ω = 16 point is limited by double-precision evaluation of ψ and φ,
+and its step cannot set u. Probe 2 was still running when this was written; it is recorded in `out/r4_probe_16_2.json`.
+
+## 8h. Rule MR4-3 for the mα⁴ recoil row (run 18; written knowing every point of 8e and 8g, pushed before its new points)
+
+Base Ω = 14, the largest basis whose overlaps passed MR4-1's 1e-10. New points, not seen by any rule: `recoil4.py probe 14 SEED`,
+seeds 1 and 2 (relative 1e-15 noise on every coefficient of x, x'_T and x'_P, as in MR4-2).
+- V = E41(14). u = max(2|E41(14) − E41(12)|, |N_r(14) − N_s(14)|) + |E41_fine(12) − E41_std(12)| + max |probe shift of E41(14)|.
+- G1': |E41(10) − E41(8)| > |E41(12) − E41(10)| > |E41(14) − E41(12)|. G2': MR4-1's e2 clause at every Ω; overlaps ≤ 1e-10 at
+  Ω ≤ 14; each Ω = 14 probe moves E41(14) by at most a tenth of u without its probe term. G3, G4 as in MR4-1.
+  G5': |N_r − N_s| shrinks from Ω = 10 to 12 to 14. G6 (check point, seen): |E41(16) − V| ≤ u.
+- If a probe is missing, no value. What it cannot see: as MR4-1; and the basis direction beyond Ω = 14 only through G6.
