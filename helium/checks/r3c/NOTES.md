@@ -4427,3 +4427,28 @@ was in these lines.
   its derivative is 2b₁ᵀc + cᵀ(K − kS)c − 2μ u₁ᵀc (b₁_i = ⟨χ_i|h₁⟩, u₁_i = ⟨χ_i|φ₁⟩, K the matrix of P²/2). The last term is
   the change of the projector, −2⟨H_R⟩⟨φ₁|G′H_R⟩ in the continuum (μ → ⟨H_R⟩): it is new beside D_B and D_D, whose intermediate
   states had another symmetry than φ. To be checked against a central difference before use.
+
+## 8bq. Run 30: code for E_i's derivative (`ei_deriv.py`, `ei_source.py`), and trial EI-T1, what it is read for (pushed before its points; a diagnostic, no value)
+
+- `ei_deriv.py`: the derivative of the bordered value g = bᵀc (Ac + μu = b, uᵀc = 0, A = ES − H, u = Sx) under H → H + λK:
+  dg/dλ = 2b₁ᵀc + cᵀ(K − kS)c − 2μu₁ᵀc ("src", "res", "proj"; u₁ = Sx₁), with x₁, k from ψ's own block. Test
+  (`tests/test_r3c_ei_deriv.py`, 5 tests): on made-up matrices with ψ on a leading block of 4 of 7, 5 of 9 and 8 of 8 functions it
+  equals a Richardson central difference of g(λ) (ψ_λ re-solved) within 1.5e-11 relative; dropping any one of the three parts
+  misses it by far more; x₁ and k equal the differences of the eigenvector and eigenvalue; μ = xᵀb when ψ is exact.
+- `ei_source.py`: h₁ = D62 ψ + R ψ₁ at the quadrature points (D62 from derive_ei.py's S form with the distances as symbols;
+  R ψ₁ by p06form on ψ₁ = x₁ with ψ's E and norm) and long-double b vectors by ea_p06c.b_vectors' integration. Tests
+  (`tests/test_r3c_ei_source.py`, 4 tests): D62's S form equals derive_ei_7c's Cartesian transcription of `62` on a made-up
+  triplet state at 12 random points within 3e-16 (largest value 0.27); k off by 0.01 misses by 5e-4; `state1_from` rebuilds a
+  state's h bit for bit; with E′_A's h the b vector is ea_p06c.b_vectors' bit for bit.
+- `ei_trial1.py` (trial EI-T1): ψ = S(m), response run_ea_sep.response_primitives(S(m), n, D4), quadrature ladder4; k and x₁ for
+  P²/2 = T + p₁·p₂ by recoil4.responses (512 bits); b, b₁ (long double); exact S, H, T, p₁·p₂ on the response basis; g and
+  dg/dλ in arb (320 bits); two noise probes (relative 1e-17 on every b_i and b₁_i, seed 6); g again by run_ea_sep's solve. A smoke
+  run (S(4), n = 4, a coarse rule, output to /tmp) checked only the plumbing: g equal to run_ea_sep's within 2e-16 relative,
+  xᵀSx₁ ~ 1e-24, the same E; its E_i parts were not printed or read.
+- **Trial EI-T1, points** (all ψ single-pair, D4): T(8; 6), T(8; 8), T(10; 8) (S(10) solved again by solve_states.py).
+- **Read for:** (i) plumbing: g equal to run_ea_sep's value within 1e-12 relative at every point; (ii) |xᵀSx₁| < 1e-20 and the
+  same E; (iii) the probe noise of dg/dλ against dg/dλ (how conditioning acts on the derivative; E′_A's rule asked 1e-7 of g);
+  (iv) the sizes of src, res and proj, and the steps of dg/dλ from n = 6 to 8 and from S(8) to S(10), against the steps of g
+  (does the derivative converge like E′_A, or slower: this sets the basis family of the rule); (v) μ − ⟨ψ|h⟩ (ψ's defect in
+  the response basis). **Not read for** any value of E_i; nothing is compared with a published or lead value. The rule comes
+  after, written knowing these points.
