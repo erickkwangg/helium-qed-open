@@ -125,3 +125,10 @@ def test_eiv_row_form():
     assert "D_D (DD-2)" in out["parts"]
     out = eiv_row.form({"V": -0.004, "u": 3e-6}, dd1, {"outcome": "no value: G1 noise", "rejected V": -0.0008})["E_iv"]
     assert out["value"] == pytest.approx(0.021, rel=1e-14) and "D_D (DD-1)" in out["parts"]
+    # run 29: rule DD-3's value comes first when DD-3 gives one, and only then
+    dd2 = {"outcome": "no value: G1 noise", "rejected V": -0.0008}
+    out = eiv_row.form({"V": -0.004, "u": 3e-6}, dd1, dd2, {"outcome": "value", "V": -0.00075, "u": 5e-7})["E_iv"]
+    assert out["value"] == pytest.approx(0.02 - 0.00075, rel=1e-14) and out["u"] == pytest.approx(1.5e-5 + 5e-7, rel=1e-14)
+    assert "D_D (DD-3)" in out["parts"]
+    out = eiv_row.form({"V": -0.004, "u": 3e-6}, dd1, dd2, {"outcome": "no value: G1'' real input error"})["E_iv"]
+    assert out["value"] == pytest.approx(0.021, rel=1e-14) and "D_D (DD-1)" in out["parts"]

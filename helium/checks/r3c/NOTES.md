@@ -4269,3 +4269,47 @@ error (every input on a second rule pair, as DX-4's C11′ and C12′; probe noi
 from the same caches (or a recorded tolerance for rebuilt states, with the reason). The stores of this run can be reused: S(10),
 S(12) and S(14) are rebuilt by `solve_states.py` with the same energy strings, and the next run's G5 has to say how it treats
 them.
+
+## 8bm. Rule DD-3 for D_D (run 29; written knowing every DD-2 point, pushed before its new points)
+
+What I knew when I wrote it: every point of DD-2 and its outcome (8bl; `out/dd_rule2_points.json`, `out/dd_rule2.json`), every point
+of DD-1, ED-2, DX-4 and XBC-3. In particular DD-2's probe noise: 3.2e-7 at its base point F(14; 10; 8), already 3e-8 to 7e-8 at
+Ω = 4 and 5, and at Ω = 10 growing with the number of dampings (8.4e-9, 4.0e-8, 8.1e-8, 3.2e-7 for m = 5 to 8); its degree steps,
+tens of 1e-9; and the store differences of states rebuilt in different runs, up to 3.3e-10 (8bl). Also, since run 28, the lead's
+and a published E_iv (section 0): this check of E_iv is not blind.
+
+Why a new rule: DD-2 failed on G1 and G5 only. G1 took the probe noise as the noise part. The probe (a random relative 1e-13 on every
+input element) measures the conditioning of the bordered system, here of 32 nearly dependent family functions, not the inputs'
+real error; DX-4 and XBC-3 (8bg, 8bh) use the real input error, measured on a second rule pair, and report the probe noise (5q).
+For D_B at n = 12 the real input error was 1e5 times smaller than the probe noise. G5 compared stores built from caches rebuilt in
+different runs with limits (1e-13, 1e-12) meant for stores of one cache; the rebuilt eigenvectors differ in their last digits.
+
+**Rule DD-3 for D_D of 2³S** (`dd_rule3.py`, tests `tests/test_r3c_dd_rule3.py`).
+- F(p; Ω; m) is DD-2's; its points are used as they stand.
+- New points (not seen when this was written): F′(14; Ω; 8), Ω = 4 to 10 (every border subset), and F′(14; 10; m), m = 5 to 7.
+  F′ is F with every S(14) input (b, b₁, a, m, α, μ, β) on ladder4q40, from stores made in this run (`dd_sing_store.py cross 14
+  ladder4q40 10 0 10 8 i 3` and `family 14 ladder4q40 8 i 2`, integrals only, started at 20:25:45 UTC before this rule was
+  written) from this run's S(14) and φ₁ caches (rebuilt at 20:24 and 20:25, the same energy and k strings as DD-2's stores), solved
+  on the same exact matrices (de_set(10), 572 functions; `dd_rule3.py mats` from 20:28:52, saved in `cache/`, not kept in git).
+- V = F(14; 10; 8) + T_ψ (T_ψ = 0: DD-2's ψ steps are small) = −0.000 757 421 309.
+- u = u_deg + u_m + u_ψ + |dq| + e. The first four are DD-2's (4.09e-7, 2.51e-8, 1.38e-8, 5.4e-11; together 4.48e-7). e, the real
+  input error, is the largest |F′ − F| over the S(14) points the parts read at Ω ≥ 8: F(14; 8, 9, 10; 8) and F(14; 10; 5, 6, 7).
+  F′ − F holds the other rule's quadrature error, its own rounding and whatever this run's caches differ from run 28's.
+  F(14; 8; 8) stands for the ψ points F(10; 8; 8), F(12; 8; 8) (the same basis and family, the same conditioning: probe noise
+  4.7e-8 against 4.9e-8); dq is already a real-input-error measurement (S(10), Ω = 6). The probe noise is reported, not used.
+- Guards (if one fails, there is no value; the next rule says it knows these points):
+  - New: **G1″** e ≤ 0.1 u. **G5′** for the new stores: energy, k, family and quad strings equal to each other, to this run's cache
+    and to DD-1's ladder4q40 store; the functions are de_set(10)'s, in order; b and b₁ equal DD-1's ladder4q40 store (the same rule,
+    run 25's cache) within 1e-9 norm-relative. **G7′** the plain F′(14; 10) (no border) reproduces DD-1's ladder4q40 point
+    Fq14_O10, D_D and E_D, within 1e-12 plus the points' probe noise.
+  - **G5′ for DD-2's stores**, the treatment of rebuilt states stated now: DD-2's string checks as they were; their differences
+    against stores of earlier caches (DD-1's b and b₁, ED-2's a, β, α and b) within 1e-9 instead of 1e-13 and 1e-12. Reason: 8bl
+    measured up to 3.3e-10 for such pairs with identical energy and k strings, while a wrong state, function or order moves elements
+    by orders of magnitude more; the effect on D_D of the last digits is in G7 (DD-1's and ED-2's points reproduced) and in e. With
+    DD-2's numbers this passes.
+  - Known when written, all passing: G2′ (DD-2's unseen check step), G3, G4 (|dq| ≤ 0.1 u), G6 (|C11 − V| ≤ u), G7, G8.
+- What it cannot see: it adds no degree point. Its degree part is DD-2's (ten more steps of the present size), resting on DD-2's
+  check point C11, which was unseen when DD-2 was written; de_set(12) (910 functions) does not fit this run.
+- Then E_iv = −5E_D + D_D (8au; `eiv_row.py` takes DD-3's D_D when it gives a value, tested), recorded as a new claim if it does.
+- Closeness to anything published or to the lead is not a criterion, and no comparison is made in this task until all my numbers
+  are pushed. I will not change the rule after its points are in.
