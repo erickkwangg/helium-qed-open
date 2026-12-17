@@ -1479,6 +1479,27 @@ changes.
 - V is EB-1's V; u is EB-1's u plus |e10|. So a value under EB-2 is EB-1's rejected V with that u: this rule adds tests,
   not a number. I will not change it after its points are in.
 
+## 5r. Run 10: P06's spin factors checked, and groundwork for E_D (no E_D value)
+
+- `derive_weights.py` (SymPy, explicit 4 x 4 spin matrices; tests `tests/test_r3c_derive_weights.py`). With
+  Q_D^ij = (1/2)(delta^ij/r^3 - 3 r^i r^j/r^5), P06's H_D = (1/4)(sigma_1.sigma_2/r^3 - 3 sigma_1.r sigma_2.r/r^5) equals
+  Q_D^ij s^i s^j exactly, on all four spin states (the factors 1 and 1/4 are rejected). For each triplet state (M = 1, 0,
+  -1) the spin factors are w_B = 2/3, w_C = 1/3 and w_D = 1/3, the weights P06 prints for 2³S₁, and the H_B-H_C cross
+  factor <s^a d^b> is 0. The one input not derived: for an S state psi, <psi|A^a R B^b|psi> is isotropic (delta^ab/3 for
+  vectors, Pi^{kl,ij}/5 for symmetric traceless tensors), by rotational invariance. Rules EB-1, EC-1 and EC-2 took the
+  weights 2/3 and 1/3 from P06; this checks them.
+- `derive_de.py` (SymPy, derive_pe.py's chain rule; tests `tests/test_r3c_derive_de.py`, with controls). The response to
+  Q_D psi lives on three D-even channels P[t_c] f_c: t_1 = r1 r1, t_2 = r2 r2, t_3 = r1 r2 + r2 r1, P the traceless part.
+  H(P[t_1] f) = P[t_1](H f - 2 f_1/r1 - 2 f_r/r) + P[t_3] f_r/r (the same with 1 and 2 swapped), and
+  H(P[t_3] f) = P[t_3](H f - f_1/r1 - f_2/r2 - 2 f_r/r) + 2 (P[t_1] + P[t_2]) f_r/r. The source is
+  Q_D psi = -(3/2)(P[t_1] + P[t_2] - P[t_3]) psi/r^5. The contractions P[t_a]:P[t_b] are polynomials in r1, r2, r (listed in
+  the script), so the exact overlaps and H elements reduce to S7 integrals, as in pe.py.
+- What E_D needs next: exact S and H on these channels for an antisymmetric basis (f_2(r1, r2, r) = -f_1(r2, r1, r), f_3
+  antisymmetric), b by quadrature, and care where the electrons meet. There psi vanishes linearly, so Q_D psi grows like
+  1/r^2 and the response tends to a direction-dependent limit that powers r^c with c >= 0 cannot form: E_B's situation
+  (5e). A singular function like chi_s' (its (E - H) image carrying the 1/r^2 term exactly) is the route that worked for
+  E_B (5m to 5q). Then a rule before any value, as for E_C.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
