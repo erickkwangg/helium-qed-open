@@ -87,7 +87,7 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 10 (2026-12-17, from 02:26 UTC): no new breach.** The end of the journal held only R3c's entries (runs 3 to 9). I printed only the headings of TASKS.md and R3c's entry, and of CLAIMS.md its header, the list of claim IDs (the ID column only) and my own row. The fast tests passed, so they printed only dots and counts. A grep of P06's LaTeX source for H_D also printed P06's Table II row for E_D: a published value, which I had transcribed blind in run 2; nothing of the lead's. No lead file was opened, and the CI run my instructions named had passed.
 
-**Run 11 (2026-12-17, from 03:10 UTC): no new breach.** The end of the journal held only R3c's entries (runs 1 to 10). I printed only the headings of TASKS.md and R3c's entry; CLAIMS.md was not opened before the end of the run, and then only my own row. The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
+**Run 11 (2026-12-17, from 03:10 UTC): no new breach.** The end of the journal held only R3c's entries (runs 1 to 10). I printed only the headings of TASKS.md and R3c's entry; CLAIMS.md was not opened (no claim changed). The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
 
 ## 1. Source
 
@@ -1624,6 +1624,46 @@ coefficient ('one'), and chi_y, chi_z with one each ('two'); bordered solves in 
 5. Noise: the probes move each value by less than 1e-9.
 6. Quadrature: ladder4q40 against ladder4q30 changes each value with chi_D by less than 1e-8.
 None of this forms a value; rule ED-1 comes after it, with a psi series, deep pairs if needed, and a degree check.
+
+## 5x. Run 11: the E_D trial of 5w (read after 5w was pushed; no value)
+
+5w was pushed in d50223f (03:35:11 UTC); the stores had started at 03:34:47 (integrals only: ladder4q30 822 s, ladder4q40
+1030 s, sharing the CPU with the fast tests). The solve (one factorization per subset, tested against a direct bordered
+solve) ran first on the ladder4q30 store alone (03:50, `out/ed_trial2_run11_q30only.json`), then on both (03:52,
+`out/ed_trial2_run11.json`); the values agree exactly. Estimates in mα⁶, weight 1/3 included.
+
+| Omega | N | plain | with chi_D ('one') | coef | with chi_y, chi_z ('two') | coefs (y, z) |
+|---|---|---|---|---|---|---|
+| 4 | 70 | -0.002 903 388 4 | -0.003 745 241 2 | 0.642 | -0.003 759 650 0 | 0.871, 0.550 |
+| 5 | 112 | -0.003 224 387 3 | -0.003 767 745 4 | 0.648 | -0.003 782 725 7 | 0.896, 0.535 |
+| 6 | 168 | -0.003 406 611 8 | -0.003 782 852 6 | 0.666 | -0.003 796 188 3 | 0.910, 0.535 |
+| 7 | 240 | -0.003 499 122 9 | -0.003 798 671 8 | 0.697 | -0.003 810 480 9 | 0.938, 0.548 |
+| 8 | 330 | -0.003 573 452 1 | -0.003 817 089 6 | 0.780 | -0.003 822 586 7 | 0.943, 0.643 |
+| steps 5 to 8 | | -3.21e-4, -1.82e-4, -9.25e-5, -7.43e-5 | **-2.25e-5, -1.51e-5, -1.58e-5, -1.84e-5** | | -2.31e-5, -1.35e-5, -1.43e-5, -1.21e-5 | |
+
+1. Passes: the new store's b equals run 10's within 5.5e-16 relative; the plain values equal 5u's within 8e-15.
+2. Passes: every value with chi_D is below the plain one (by 2.4e-4 at Omega 8), and 'two' is below 'one'.
+3. **Fails.** The steps with chi_D are 14, 12 and 5.8 times smaller than the plain ones at Omega 5 to 7, but only 4.0 times
+   at Omega 8, and they do not shrink (ratios 0.67, 1.05, 1.16).
+4. **Fails.** The coefficient of chi_D is 0.78 at Omega 8 and drifts (0.64 to 0.78). In 'two', chi_y's moves toward 1
+   (0.87 to 0.94) while chi_z's stays far from it (0.55 to 0.64).
+5. Passes: noise at most 6.3e-12. 6. Passes: ladder4q40 changes each value by at most 4.4e-14.
+
+Reading, after the numbers. chi_D does what 5v says at the coalescence: it takes 2.4e-4 off E_D at Omega 8, several times the
+plain series' last steps. But the basis cannot follow it elsewhere. The steps stay flat while the coefficients drift, so each degree step mostly moves the
+coefficients. A likely cause, not yet tested, is chi_z's long range. Where one electron is far (r1 large), chi_z = P[M] z
+tends to about P[r1^ r1^] (psi_1 - psi_2)/8, as large as psi_1 itself, while the true response there falls like the source,
+psi/r^3. The basis (no negative powers) must cancel that excess, so the solve shrinks chi_z's coefficient (0.64). E_B's
+chi_s' has (r1 x r2)/((r1 + r2) r) in the same place, which falls like 1/r1; that fits its coefficient near 1 (5m). chi_y
+= P[r r] psi/(8 r^3) falls like psi/r there, which fits its better coefficient. A fix to test first: a damping factor of r
+alone that is 1 + O(r) where the electrons meet, for example 1/(1 + gamma r)^k, on y and z. By the product rule it
+should not change the 1/r^2 cancellation of 5v (T(g chi) - g T chi is O(1/r) for such g, and (g - 1) times the source is
+O(1/r)), but that is reasoning, not yet code. The SymPy check of derive_ed_coal.py with a symbolic gamma ran more than 10
+minutes and was stopped; with numbers for gamma it ran more than 2.5 minutes and was stopped too. Both were dropped from
+this run. The next run should let that check finish, or simplify the expressions first.
+A second possible cause: at the next order the residual source holds the angular factor P[r^ r^](R^ . r^) times 1/r,
+whose l = 3 part answers as r Y_3, which polynomials cannot form either. Settle it in SymPy before a rule. Either way
+there is no rule ED-1 yet.
 
 ## 6. Other items of R3c's "Do"
 

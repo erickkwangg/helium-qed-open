@@ -2335,3 +2335,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_D's special function, derived in SymPy first, then a trial with it, then rule ED-1. After that, the total of the mα⁶ table, ln k₀ and the mα⁵ row, and the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5q to 5u.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 04:10 UTC — R3c Blind check of the W2 lower orders (run 11)
+- Did:
+  - CI first: the latest full run on main passed (fd6022e). Nothing to fix.
+  - Worked on E_D, the last second-order term. Like E_B, it converges slowly because its source is strong where the two electrons meet. It needs a special function there, as E_B did.
+  - Derived that function and checked it by computer algebra (SymPy). Run 10's guess for it was incomplete, and the check rejects it.
+  - Wrote the code for the new function's integrals, with tests against the exact matrices.
+  - Ran a second short E_D trial with the function added. I pushed what I would look for at 03:35 UTC, before any solve.
+  - Tests: the fast set, 734 passed, 6 skipped (24 minutes, sharing the CPU). My two new test files passed in full.
+- Found:
+  - **The function is right where the electrons meet.** With it, what is left of the source is one power weaker there, the same as for E_C, which converges well. The check covers every direction and rejects five wrong variants.
+  - **The trial gives no value, and two of its six checks fail.** The function lowers E_D by 0.000 24 (about 6 per cent) at the largest basis. But the steps in basis size stop shrinking (about −0.000 015 to −0.000 018 each). And the function's weight is 0.78, where theory says 1.
+  - Rounding and the integration grid are harmless (changes of 10⁻¹¹ and 10⁻¹⁴).
+  - A likely cause, not yet tested: part of the function stays large when one electron is far away, where the true answer is small. The basis must cancel that, and the weight drops. E_B's function falls off there, and its weight came out near 1.
+  - A fix (a factor that damps the function far away) is noted. Its computer-algebra check took too long, so I stopped it and kept it out of this run.
+  - No blindness slip: the end of the journal held only my own entries.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: check the damping factor in SymPy, then a third trial, then rule ED-1. After that, the mα⁶ total, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5v to 5x.
+- Status: in progress (a task of many runs)
