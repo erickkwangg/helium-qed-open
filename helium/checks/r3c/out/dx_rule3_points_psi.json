@@ -1,0 +1,76 @@
+{
+ "rule": "DX-3 (NOTES.md 8be)",
+ "points": {
+  "F10_n10": [
+   -0.0028565336596714824,
+   3.860256308661422e-08,
+   -0.018721032030694237,
+   -0.01872100259754881,
+   1.0221395392877262,
+   0.05170962991447565
+  ],
+  "F12_n10": [
+   -0.002856366766293062,
+   3.807377929555475e-08,
+   -0.018720918792884893,
+   -0.01872088833631064,
+   1.0224480667129563,
+   0.05240671862504707
+  ],
+  "C16": [
+   -0.0028561863209346145,
+   3.898828900353313e-08,
+   -0.01872086767741596,
+   -0.01872083748960622,
+   1.0223270883487763,
+   0.05207651702331522
+  ]
+ },
+ "consistent": {
+  "S10 n10 prims equal": true,
+  "S10 n10 energy strings equal": true,
+  "S10 n10 k strings equal": true,
+  "S10 n10 chi0 a against EB-2": true,
+  "S10 n10 chi0 alpha against EB-2": true,
+  "S10 n10 chi0 beta against EB-2": true,
+  "S10 n10 Green's identity": true,
+  "S10 prims = S(14)'s": true,
+  "S12 n10 prims equal": true,
+  "S12 n10 energy strings equal": true,
+  "S12 n10 k strings equal": true,
+  "S12 n10 chi0 a against EB-2": true,
+  "S12 n10 chi0 alpha against EB-2": true,
+  "S12 n10 chi0 beta against EB-2": true,
+  "S12 n10 Green's identity": true,
+  "S12 prims = S(14)'s": true,
+  "S16 n10 prims equal": true,
+  "S16 n10 energy strings equal": true,
+  "S16 n10 k strings equal": true,
+  "S16 n10 chi0 a against EB-2": true,
+  "S16 n10 chi0 alpha against EB-2": true,
+  "S16 n10 chi0 beta against EB-2": true,
+  "S16 n10 Green's identity": true,
+  "S16 prims = S(14)'s": true
+ },
+ "store checks": {
+  "S10": {
+   "chi0 a rel": 1.123424808533717e-15,
+   "alpha rel": 4.440892098500626e-16,
+   "beta rel": 5.551115123125783e-16,
+   "green rel": 3.0263771819146465e-07
+  },
+  "S12": {
+   "chi0 a rel": 2.434091799442728e-15,
+   "alpha rel": 2.220446049250313e-16,
+   "beta rel": 9.992007221626409e-16,
+   "green rel": 3.02826718510603e-07
+  },
+  "S16": {
+   "chi0 a rel": 9.361891934425887e-16,
+   "alpha rel": 4.440892098500626e-16,
+   "beta rel": 2.220446049250313e-16,
+   "green rel": 3.397285796134947e-07
+  }
+ },
+ "seconds": 257.5
+}

@@ -64,6 +64,8 @@ def load(m, quad="ladder4", extra=False):
          "chi0 alpha against EB-2": info["alpha rel"] <= EL_MAX,
          "chi0 beta against EB-2": info["beta rel"] <= EL_MAX,
          "Green's identity": green <= GREEN_MAX}
+    c = {k: bool(v) for k, v in c.items()}      # run 26: numpy booleans are not JSON-serializable
+    info = {k: float(v) for k, v in info.items()}
     return px, el, c, info, str(zx["energy"]), str(zd["p_mean"])
 
 
@@ -156,9 +158,23 @@ def _vn(res):
     return [res[0][0], max(abs(r[0] - res[0][0]) for r in res[1:3]), res[0][1], res[0][2], res[0][3], res[0][4]]
 
 
+def _eb_prims(m, extra=False):
+    return json.loads(str(np.load(xr.x_path("B", m, extra=extra))["prims"]))
+
+
+def _wait_for(paths):
+    """Wait until every db store exists (the exact matrices are built first, while the stores run; run 26)."""
+    while not all(os.path.exists(p) for p in paths):
+        time.sleep(15)
+    time.sleep(2)
+
+
 def points_main():
     import run_ebc
     t0 = time.time()
+    der = ExtDeriv(_eb_prims(14) + _eb_prims(14, extra=True))
+    print(json.dumps({"matrices built": round(time.time() - t0, 1)}), flush=True)
+    _wait_for([db_store.path(14, n, q, x) for n, x in ((10, None), (11, 10)) for q in ("ladder4q30", "ladder4q40")])
     p10, e10, c10, i10, en, ks = load(14)
     pex, eex, cex, iex, enx, ksx = load(14, extra=True)
     q10, qe10, qc10, qi10, qen, qks = load(14, "ladder5")
@@ -170,14 +186,13 @@ def points_main():
     consistent.update({f"S14 n11 extra {k}": v for k, v in cex.items()})
     consistent.update({f"S14 ladder5 n10 {k}": v for k, v in qc10.items()})
     consistent.update({f"S14 ladder5 n11 extra {k}": v for k, v in qcx.items()})
-    consistent.update({"2x2 blocks of the n10 and extra stores equal": same and qsame,
+    consistent.update({"2x2 blocks of the n10 and extra stores equal": bool(same and qsame),
                        "energy and k of all S(14) stores equal": len({en, enx, qen, qenx}) == 1 and len({ks, ksx, qks, qksx}) == 1,
                        "ladder5 prims equal": q10 == p10 and qpx == pex,
                        "n11 = ladder_basis(11)": sorted(map(tuple, allp)) == sorted(xr.keyed(run_ebc.ladder_basis(11, SIGN, xr.DEEP))),
                        "n10 = ladder_basis(10), in order": [tuple(p) for p in p10] == xr.keyed(run_ebc.ladder_basis(10, SIGN, xr.DEEP))})
     info = {"S14 n10": i10, "S14 n11 extra": iex, "S14 ladder5 n10": qi10, "S14 ladder5 n11 extra": qix}
-    der = ExtDeriv(allp)
-    print(json.dumps({"matrices built": round(time.time() - t0, 1)}), flush=True)
+    consistent["matrix prims = the stores' prims"] = _eb_prims(14) + _eb_prims(14, extra=True) == allp
     where = {tuple(p): i for i, p in enumerate(allp)}
 
     def idx(n, deep):
@@ -209,10 +224,12 @@ def points_main():
 
 def points_psi():
     t0 = time.time()
-    p14, _, _, _, _, _ = load(14)
+    p14 = _eb_prims(14)
     der = ExtDeriv(p14)
+    print(json.dumps({"matrices built": round(time.time() - t0, 1)}), flush=True)
     rows, consistent, info = {}, {}, {}
     for m in (10, 12, 16):
+        _wait_for([db_store.path(m, 10, "ladder4q30")])
         pm, elm, cm, im, enm, ksm = load(m)
         consistent.update({f"S{m} n10 {k}": v for k, v in cm.items()})
         consistent[f"S{m} prims = S(14)'s"] = pm == p14

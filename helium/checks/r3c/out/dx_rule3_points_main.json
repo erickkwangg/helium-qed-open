@@ -1,0 +1,173 @@
+{
+ "rule": "DX-3 (NOTES.md 8be)",
+ "points": {
+  "F14_n6": [
+   -0.00285233061679414,
+   9.977159723395523e-12,
+   -0.018711387628274543,
+   -0.018710730548285166,
+   1.0742869420488281,
+   0.16059057316085937
+  ],
+  "F14_n7": [
+   -0.0028557276983932245,
+   2.4746848233808683e-11,
+   -0.018716352438053713,
+   -0.018716029105661714,
+   1.0584401669419985,
+   0.12874862313880792
+  ],
+  "F14_n8": [
+   -0.0028566588147337997,
+   1.3391790627814704e-10,
+   -0.018718824231262428,
+   -0.018718672843124437,
+   1.043940164257827,
+   0.09834615326603699
+  ],
+  "F14_n9": [
+   -0.002856609391667039,
+   5.899781201773591e-10,
+   -0.018720139286483015,
+   -0.018720070533895013,
+   1.0319144493262031,
+   0.0726831143623107
+  ],
+  "F14_n10": [
+   -0.0028562529679417555,
+   5.269758190581952e-09,
+   -0.01872088072257364,
+   -0.01872085032896794,
+   1.0224084691116884,
+   0.052281285627567585
+  ],
+  "Fq14_n10": [
+   -0.002856252984937691,
+   0.0,
+   -0.01872088072101536,
+   -0.018720850326676926,
+   1.0224087267894901,
+   0.05228192236927363
+  ],
+  "G7 seed-11 noise": [
+   6.590670703111867e-08,
+   0.0
+  ],
+  "F14_n10_D0": [
+   -0.0028588502183816405,
+   5.269363400912247e-09,
+   -0.018720642576641723,
+   -0.018720612183305868,
+   1.022408390882285,
+   0.05228105354196505
+  ],
+  "F14_n10_D1": [
+   -0.0028569118674542774,
+   5.269675209650798e-09,
+   -0.018720820340149175,
+   -0.01872078994659621,
+   1.0224084540313896,
+   0.05228124027687052
+  ],
+  "F14_n10_D2": [
+   -0.0028564130108484154,
+   5.269742374674341e-09,
+   -0.018720866062261105,
+   -0.01872083566866596,
+   1.0224084660646418,
+   0.05228127655310157
+  ],
+  "F14_n10_D3": [
+   -0.0028562854323991205,
+   5.269755513469948e-09,
+   -0.018720877749403106,
+   -0.018720847355799132,
+   1.0224084686182944,
+   0.052281284146156744
+  ],
+  "C11": [
+   -0.00285586474788636,
+   5.80188193993747e-06,
+   -0.018721320257213438,
+   -0.01872130719248731,
+   1.0151259152135643,
+   0.03668555108722895
+  ],
+  "C11' (second rule pair)": [
+   -0.0028558647971322973,
+   0.0,
+   -0.018721320256981488,
+   -0.01872130718975501,
+   1.0151273654564499,
+   0.0366890885962659
+  ]
+ },
+ "consistent": {
+  "S14 n10 prims equal": true,
+  "S14 n10 energy strings equal": true,
+  "S14 n10 k strings equal": true,
+  "S14 n10 chi0 a against EB-2": true,
+  "S14 n10 chi0 alpha against EB-2": true,
+  "S14 n10 chi0 beta against EB-2": true,
+  "S14 n10 Green's identity": true,
+  "S14 n11 extra prims equal": true,
+  "S14 n11 extra energy strings equal": true,
+  "S14 n11 extra k strings equal": true,
+  "S14 n11 extra chi0 a against EB-2": true,
+  "S14 n11 extra chi0 alpha against EB-2": true,
+  "S14 n11 extra chi0 beta against EB-2": true,
+  "S14 n11 extra Green's identity": true,
+  "S14 ladder5 n10 prims equal": true,
+  "S14 ladder5 n10 energy strings equal": true,
+  "S14 ladder5 n10 k strings equal": true,
+  "S14 ladder5 n10 chi0 a against EB-2": true,
+  "S14 ladder5 n10 chi0 alpha against EB-2": true,
+  "S14 ladder5 n10 chi0 beta against EB-2": true,
+  "S14 ladder5 n10 Green's identity": true,
+  "S14 ladder5 n11 extra prims equal": true,
+  "S14 ladder5 n11 extra energy strings equal": true,
+  "S14 ladder5 n11 extra k strings equal": true,
+  "S14 ladder5 n11 extra chi0 a against EB-2": true,
+  "S14 ladder5 n11 extra chi0 alpha against EB-2": true,
+  "S14 ladder5 n11 extra chi0 beta against EB-2": true,
+  "S14 ladder5 n11 extra Green's identity": true,
+  "2x2 blocks of the n10 and extra stores equal": true,
+  "energy and k of all S(14) stores equal": true,
+  "ladder5 prims equal": true,
+  "n11 = ladder_basis(11)": true,
+  "n10 = ladder_basis(10), in order": true,
+  "matrix prims = the stores' prims": true
+ },
+ "store checks": {
+  "S14 n10": {
+   "chi0 a rel": 9.361892064711373e-16,
+   "alpha rel": 4.440892098500626e-16,
+   "beta rel": 5.551115123125783e-16,
+   "green rel": 3.0168478998449384e-07
+  },
+  "S14 n11 extra": {
+   "chi0 a rel": 1.0486065905960486e-15,
+   "alpha rel": 4.440892098500626e-16,
+   "beta rel": 5.551115123125783e-16,
+   "green rel": 2.3231146145312914e-07
+  },
+  "S14 ladder5 n10": {
+   "chi0 a rel": 1.3106648891979834e-15,
+   "alpha rel": 8.881784197001252e-16,
+   "beta rel": 4.440892098500626e-16,
+   "green rel": 3.0110841568112095e-07
+  },
+  "S14 ladder5 n11 extra": {
+   "chi0 a rel": 1.4980094153665219e-15,
+   "alpha rel": 8.881784197001252e-16,
+   "beta rel": 4.440892098500626e-16,
+   "green rel": 2.3135726474988454e-07
+  }
+ },
+ "k = <p1.p2> (S(14))": "0.00744213073159926142127356221955",
+ "N": {
+  "n10": 510,
+  "n11 extra": 103
+ },
+ "seconds": 380.1
+}

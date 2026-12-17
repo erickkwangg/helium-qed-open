@@ -2682,3 +2682,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: my new test files and the other R3c tests of the changed code (45 tests) passed in full.
 - Next: the other two pieces, then a trial and new rules for D_B and D_D (NOTES.md 8bd).
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 18:07 UTC — R3c Blind check of the W2 lower orders (run 26)
+- Did:
+  - CI first: the latest full run on main passed (e65e772). Nothing to fix.
+  - Worked on D_B, the piece of E_ii that comes from the mass-polarization operator p₁·p₂. (E_ii is one of the seven parts of PYP16's correction at order mα⁶ for the nucleus's finite mass.) Run 25 had found that its uncertainty was very likely too small: the basis lacked a special function for the point where the electrons meet.
+  - Added that function, and its partner for the wave function's first-order change, to the basis. D_B came before D_D, which has the same problem, because it needs one such function instead of a family, and its gap looked larger.
+  - New code, each part tested (7 new tests): p₁·p₂ with these functions, its formula checked in SymPy and against the exact matrix; their other matrix elements in one pass; and the solver for the enlarged system.
+  - Rule DX-3, pushed at 17:13 UTC before any of its points. Its seven sets of integrals took about 45 minutes on four cores.
+  - Tests: the fast set, 906 passed, 6 skipped (four shards). My new test file and the changed E_ii test (10 tests) passed in full.
+- Found:
+  - **Rule DX-3 gives no value.** One check failed: the rule needs each basis step to be smaller than the one before. The last two steps (+0.000 000 05, then +0.000 000 36) are not. Every other check passed.
+  - Still, the new basis pins D_B down. From the 7th to the 11th basis size every value lies within 0.000 000 5 of −0.002 856 2. The old value was −0.002 554 8, u = 0.000 20. So the old u was too small, as run 25's estimate said.
+  - So E_ii is very likely near 0.044 451, not 0.044 752 5. Claim P-119 now says not to use its value until a new rule gives one. Nothing compared with published or lead values yet.
+  - A bug of mine: both point runs computed every point, then crashed while saving a yes/no flag. I read the points back from the half-written files. A clean rerun gave exactly the same numbers; its files are the ones committed.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: rule DX-4 for D_B, written knowing these points, with a new unseen check point (`helium/checks/r3c/NOTES.md` 8bf). Then X_B and D_D with the same special function, then E_i and the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)

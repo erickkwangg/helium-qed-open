@@ -209,6 +209,7 @@ files that use `ed_sing.py`, `grep -l ed_sing tests/*.py` listed, by a substring
 (its name only), and I started pytest on the list. I stopped it about 6 seconds after it started (R3c's first file alone takes
 about a minute) and deleted its log unread; then ran R3c's files alone. No content of the lead's file was seen. Sections 8bb's and the
 journal's "no slip" were written before this; the task entry says it. No published or lead value of any quantity was seen.
+Run 26: no breach and no slip. I printed only R3c's own task entry (its offsets found by a script), my claim rows P-119 and P-120 (by their IDs), the first 12 lines of CLAIMS.md (its header and status table) and the last journal entries (all R3c's). The fast test set ran with --tb=no (no failure, so nothing of the lead's files was printed).
 
 ## 1. Source
 
@@ -3939,3 +3940,50 @@ E_B series, D_B near −0.002 86), every point of EB-1 and EB-2 (E_B with χ_s�
 - Then E_ii = −5E_B + D_B + X_B as in 8au (E_B from EB-2, X_B from XBC-2), and claim P-119 is updated. X_B keeps 8bc's remark.
 - Closeness to anything published or to the lead is not a criterion; no comparison is made in this task until all my numbers are
   pushed. I will not change the rule after its points are in.
+
+## 8bf. Outcome of rule DX-3 (run 26): no value (G2 fails); every point lies near −0.002 856
+
+Rule pushed in 2a2e565 (17:13:38 UTC). Stores (`db_store.py`, integrals only): the four n = 10 ladder4q30 stores from 17:09:45
+(S(10) 2624 s, the others finished by 17:58), S(14)'s ladder4q40 n = 10 store in three parts from 17:15:19 (merged at 17:53:41;
+`merge` checks that the parts' 2 × 2 blocks, energy and k strings are identical and that the joined functions are the ladder's, in
+order), the two n = 11 extra stores from 17:26:14; eleven processes on four cores. Points (`dx_rule3.py points main`, `psi`)
+started at 17:14:39, after the push: exact matrices first (683 s and 1080 s), then the solves as the stores arrived. Edits after
+the push that leave the rule unchanged: the matrices are built before the stores are loaded (with a check that their functions are
+the stores'); `--part`/`--merge` in db_store.py; eii_row.py takes D_B from DX-3 when DX-3 has a value (8be). Both point runs
+computed every point and then stopped in json.dump at a numpy boolean of the consistency flags (fixed: cast to bool). Their files
+held every row before the flags; I read the rows back from them and recomputed the flags by `dx_rule3.load` to see the outcome.
+A second, clean run of both (started 17:58:57, finished 18:05) gave rows bitwise identical to those; `out/dx_rule3_points_*.json`
+and the outcome `out/dx_rule3.json` are from that clean run. Estimates, mα⁶ per unit m/M, the atom's level, weight 2/3 included.
+
+**Outcome: no value. G2 fails**: the degree steps do not shrink at the end. Every other guard passes, G1′, G6, G7 and G8 only
+because u is undefined; their numbers are below.
+
+| ψ = S(14), D4 | n = 6 | 7 | 8 | 9 | 10 (base) | 11 (C11, check) |
+|---|---|---|---|---|---|---|
+| D_B with χ₀, χ₁ | −0.002 852 331 | −0.002 855 728 | −0.002 856 659 | −0.002 856 609 | −0.002 856 253 | −0.002 855 865 |
+| step (1e-7) | | −34.0 | −9.3 | +0.5 | +3.6 | +3.9 |
+| E_B with χ₀ alone (= EB-1's) | −0.018 710 731 | −0.018 716 029 | −0.018 718 673 | −0.018 720 071 | −0.018 720 850 | −0.018 721 307 |
+| E_B with χ₀ and χ₁ | −0.018 711 388 | −0.018 716 352 | −0.018 718 824 | −0.018 720 139 | −0.018 720 881 | −0.018 721 320 |
+| coefficient of χ₀, χ₁ | 1.074, 0.161 | 1.058, 0.129 | 1.044, 0.098 | 1.032, 0.073 | 1.022, 0.052 | 1.015, 0.037 |
+
+- G2: t₁₀/t₉ = 7.2 (|t₁₀| > |t₉|, and the sign turns at n = 9), so no degree tail and no u. Rejected V = F(14; 10; D4) =
+  −0.002 856 253.
+- Passing: depth steps +1.9e-6, +5.0e-7, +1.3e-7, +3.2e-8 (ratio 0.25); ψ steps at n = 10 +1.7e-7, +1.1e-7 (u_ψ 3.3e-7);
+  quadrature dq = −1.7e-11; noise of the points used ≤ 3.9e-8 (base 5.3e-9); G7 seed-11 noise 6.6e-8; G8 C11′ − C11 = −4.9e-11;
+  C11 − V = +3.9e-7, C16 − V = +6.7e-8; G9 the χ₀-only E_B reproduces EB-1's F(14; 10; D4) and C11 exactly (0.0); G5 every store
+  consistent: the new stores' χ₀ elements equal EB-2's to 2.4e-15, Green's identity for p₁·p₂ holds to 2.3e-7 to 3.4e-7 relative
+  (limit 1e-6), the 2 × 2 blocks of the n = 10 and extra stores agree.
+- E_ii is unchanged (`eii_row.py` still takes DX-2's D_B; `out/eii_eiii.json` rewritten, same values).
+
+Reading (no value; nothing here is used as one):
+- With χ₀ and χ₁ the derivative moves by less than 1e-6 from n = 7 to n = 11 (its points lie within 5e-7 of −0.002 856 2),
+  against 2.3e-4 on the plain ladder over the same range (8ax). That is 3.0e-4 below DX-2's D_B = −0.002 554 773, 1.5 times its
+  u = 2.0e-4. So DX-2's u was too small, as 8bc's diagnostic said (its implied value at n = 11, −0.002 866, is 1.0e-5 away).
+  E_ii with such a D_B would be near 0.044 451, not 0.044 752 5 (claim P-119 says this now).
+- Why G2 fails: D on a fixed space is not variational. Its error is the product of the errors of the response c and of its
+  λ-derivative z = A⁻¹(b₁ + Kd c) (Galerkin), and a product of two errors need not have one sign. The late steps (+3.6e-7, +3.9e-7)
+  are of the size of E_B's own last steps (−7.8e-7, −4.6e-7), which EB-2 bounded. The coefficient of χ₁ falls towards 0
+  (0.16 to 0.04) and that of χ₀ towards 1, as they must at convergence (at λ = 0 the response's singular part is χ₀ alone).
+- What a rule DX-4 could use (for the next run to decide; it knows every DX-3 point): a degree part that does not need a ratio
+  (for example a multiple of the largest of the last two or three steps), and a new unseen check point, such as n = 12 (EB, dx_B
+  and db stores for the functions n = 12 adds) or ψ = S(18).

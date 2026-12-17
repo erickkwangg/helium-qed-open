@@ -1,0 +1,72 @@
+{
+ "rule": "DX-3 (NOTES.md 8be)",
+ "D_B": {
+  "parts of u": {
+   "degree": Infinity,
+   "depth": 7.600973439300365e-08,
+   "psi": 3.3378675684102993e-07,
+   "quadrature": 1.699593547496714e-11,
+   "noise": 3.860256308661422e-08
+  },
+  "degree steps": {
+   "7": -3.3970815990842958e-06,
+   "8": -9.311163405752165e-07,
+   "9": 4.9423066760673207e-08,
+   "10": 3.5642372528356045e-07
+  },
+  "degree ratio": 7.2116877532005565,
+  "depth steps": [
+   1.9383509273630632e-06,
+   4.988566058620157e-07,
+   1.275784492949135e-07,
+   3.246445736499945e-08
+  ],
+  "depth ratio": 0.25446662460956715,
+  "psi steps": [
+   1.6689337842051497e-07,
+   1.1379835130644056e-07
+  ],
+  "dq": -1.699593547496714e-11,
+  "check offsets": {
+   "C11 - V": 3.8822005539538434e-07,
+   "C16 - V": 6.664700714096097e-08
+  },
+  "value": null,
+  "u": null,
+  "rejected V, u": [
+   -0.0028562529679417555,
+   Infinity
+  ],
+  "guards": {
+   "G2 degree": false,
+   "G3 depth": true,
+   "G4 quadrature": true,
+   "G5 consistent": true,
+   "G6 check C11": true,
+   "G6 check C16": true,
+   "G1' noise <= 0.1 u": true,
+   "G7 seed-11 noise <= 0.1 u": true,
+   "G8 |C11' - C11| <= 0.1 u": true,
+   "G9 E_B reproduced (chi0 alone)": true
+  },
+  "G7": {
+   "base": -0.0028562529679417555,
+   "noise seed 11": 6.590670703111867e-08
+  },
+  "G8": {
+   "C11 (ladder4)": -0.00285586474788636,
+   "C11' (ladder5)": -0.0028558647971322973,
+   "C11' - C11": -4.924593718924619e-11
+  },
+  "C11 reproduced": 0.0,
+  "G9 reproduction (relative)": {
+   "F14_n10": 0.0,
+   "C11": 0.0
+  }
+ },
+ "border coefficients at the base (d0, d1)": [
+  1.0224084691116884,
+  0.052281285627567585
+ ],
+ "E_B with chi0 and chi1 at the base": -0.01872088072257364
+}

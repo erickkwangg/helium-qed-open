@@ -1,5 +1,6 @@
 """R3c (blind checker), run 24: eii_row.form (helium/checks/r3c/eii_row.py) on made-up rule outputs: E_ii = -5 E_B + D_B + X_B with
-u added linearly; D_X is taken from rule DX-1 when DX-1 gives it and from DX-2 otherwise; without a D_X there is no value.
+u added linearly; D_X is taken from rule DX-1 when DX-1 gives it and from DX-2 otherwise (run 26: D_B from DX-3 when DX-3 gives
+it); without a D_X there is no value.
 """
 import os
 import sys
@@ -34,3 +35,14 @@ def test_form_takes_dx1_then_dx2():
 def test_no_d_no_value():
     r = eii_row.form(*outputs(d2b=None))
     assert r["E_ii"]["value"] is None
+
+
+def test_form_takes_dx3_for_d_b_when_it_has_a_value():
+    """Run 26: D_B from rule DX-3 (NOTES.md 8be) when DX-3 gives a value; D_C and a DX-3 without a value are unaffected."""
+    dx3 = {"D_B": {"value": 0.25, "u": 2e-6}}
+    r = eii_row.form(*outputs(), dx3)
+    assert r["E_ii"]["value"] == pytest.approx(0.1 + 0.25 - 0.05) and "D_B (DX-3)" in r["E_ii"]["parts"]
+    assert r["E_ii"]["u"] == pytest.approx(5e-6 + 2e-6 + 3e-6)
+    assert r["E_iii"]["value"] == pytest.approx(0.005 + 0.006 - 0.01)
+    r = eii_row.form(*outputs(), {"D_B": {"value": None, "u": None}})
+    assert "D_B (DX-2)" in r["E_ii"]["parts"]
