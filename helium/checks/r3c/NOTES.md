@@ -1697,6 +1697,28 @@ passes but the coefficient moves toward 1 as the damping grows, the long range i
 next (5x's second cause, the l = 3 part at the next order). If the damping changes little, the cause is elsewhere. Read
 without a threshold: the spread of the Omega-8 'one' values over the dampings that pass 3 and 4. None of this forms a value.
 
+## 5aa. Run 12: a fourth E_D trial, chi_y and chi_z times a flexible factor of r; what it is read for, fixed before its store and any solve (a diagnostic, no value)
+
+What I knew: everything of 5y's trial (its outcome, 5z, is written after this section is pushed; in short: no damping passes
+5y's criteria 3 and 4 together; gentle damping brings the coefficients to about 1, but the degree steps at Omega 7 and 8 stay
+above a fifth of the plain ones). P06's printed E_D, which is not a criterion.
+Trial (`ed_trial4.py`): family K_m, m = 1, 2, 3: the 2m functions g_j chi_y and g_j chi_z (j = 1 to m, g_j = (1 + r/2)^-j), each
+with a free coefficient. The span is (1 + r/2)^-m times polynomials of degree m - 1 in r: the solve picks the radial shape,
+and from m = 2 the span holds r chi_y and r chi_z, the next order where the electrons meet (5x's second cause). K_1 is 5y's
+'two' at (1/2, 1). a and beta come from 5y's stores; the cross terms of alpha from a new store (`ed_sing.alpha_family`,
+ladder4q30 and ladder4q40). Two noise probes as before. Tests: alpha_family's diagonal blocks equal alpha_damped's, the
+general bordered solve equals run 11's for two functions.
+Read for (steps as in 5y):
+1. K_1 equals 5y's 'two' at (1/2, 1) within 1e-12, and alpha_family's diagonal blocks equal 5y's alpha within 1e-12 relative.
+2. Nested: K_3 <= K_2 <= K_1 at each Omega (within 1e-12).
+3. K_3's degree steps at Omega 7 and 8 at least 5 times smaller than the plain ones and shrinking (5y's criterion 3).
+4. At Omega 8 in K_3, the sum of the coefficients of chi_y, and that of chi_z (their values where the electrons meet), each
+   within 0.1 of 1.
+5. Noise below 1e-9 (the g_j are not far from dependent). 6. ladder4q40 changes each value by less than 1e-8.
+7. Read without a threshold: the steps in m at Omega 8 (K_2 - K_1, K_3 - K_2).
+What follows, fixed now: if K_3 passes 1 to 6, rule ED-1 will use this family (gamma = 1/2, m = 3), with m as one more direction
+of the rule. If not, no rule yet; the next trial is chosen from what fails. None of this forms a value.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the

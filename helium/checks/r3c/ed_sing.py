@@ -234,6 +234,30 @@ def alpha_damped(state, quad, damps, chunk=20000):
     return out
 
 
+def alpha_family(state, quad, damps, chunk=20000):
+    """Run 12 (NOTES.md 5aa): the full gradient-form matrix (2D x 2D) of the functions g_d chi_y, g_d chi_z, ordered
+    [(y, d_0), (z, d_0), (y, d_1), ...]; its 2 x 2 diagonal blocks are alpha_damped's."""
+    E = state["E"]
+    r1q, r2q, rq, wq = quad
+    n = 2 * len(damps)
+    out = np.zeros((n, n))
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            vecs = frame(x1, x2, x)
+            yp, zp = chi_parts(state, x1, x2, x)
+            fs = []
+            for d in damps:
+                g, gp = damp(x, d)
+                fs.append(field([("rr", damped_parts(yp, g, gp))], x1, x2, x, vecs))
+                fs.append(field([("M", damped_parts(zp, g, gp))], x1, x2, x, vecs))
+            for i in range(n):
+                for j in range(i, n):
+                    out[i, j] += wt @ k_density(fs[i], fs[j], x1, x2, x, E)
+    return np.triu(out) + np.triu(out, 1).T
+
+
 # ------------------------------------------------------------------------------------------------------------------
 # Cartesian gradient form
 

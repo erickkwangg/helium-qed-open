@@ -94,3 +94,67 @@ def test_missing_derivative_of_g_is_rejected(setup):
 def test_sympy_damping_check():
     import derive_ed_coal as dc
     dc.check_damping()
+
+
+def _fake(tmp_path, one, coef, noise=1e-12, dq=1e-12):
+    import json
+    import ed_trial3
+    plain = [-0.0029, -0.0032, -0.0034, -0.0035, -0.0036]
+    rows = {}
+    for i, om in enumerate(ed_trial3.OMEGAS):
+        row = {"N": 0, "plain": plain[i]}
+        for d in ed_trial3.DAMPS:
+            row[json.dumps(d)] = {n: {"value": one[i] - (1e-7 if n == "two" else 0), "noise": noise, "q40 - q30": dq,
+                                      "coef": coef[i] if n == "one" else [coef[i], coef[i]]} for n in ("one", "two")}
+        rows[f"O{om}"] = row
+    p = tmp_path / "fake.json"
+    p.write_text(json.dumps({"damps": ed_trial3.DAMPS, "rows": rows, "undamped store vs run-11 store, max relative": {}}))
+    return ed_trial3.read(str(p))
+
+
+def test_read_applies_the_criteria(tmp_path):
+    good = _fake(tmp_path, [-0.00380, -0.00382, -0.00383, -0.003835, -0.0038375], [0.97, 0.98, 0.99, 0.995, 0.997])
+    c = list(good.values())[1]["criteria"]
+    assert all(c.values())
+    flat = _fake(tmp_path, [-0.0037452, -0.0037677, -0.0037829, -0.0037987, -0.0038171], [0.64, 0.65, 0.67, 0.70, 0.78])
+    c = list(flat.values())[0]["criteria"]
+    assert c["2 below plain"] and not c["3 steps"] and not c["4 coef"] and c["5 noise"] and c["6 quad"]
+    noisy = _fake(tmp_path, [-0.00380, -0.00382, -0.00383, -0.003835, -0.0038375], [0.97, 0.98, 0.99, 0.995, 0.997],
+                  noise=2e-9, dq=2e-8)
+    c = list(noisy.values())[0]["criteria"]
+    assert not c["5 noise"] and not c["6 quad"]
+
+
+def test_alpha_family_blocks(setup):
+    state, _, q = setup
+    fam = [(0.5, 1), (0.5, 2)]
+    full = ed_sing.alpha_family(state, q, fam)
+    blocks = ed_sing.alpha_damped(state, q, fam)
+    for j in range(2):
+        assert np.allclose(full[2 * j:2 * j + 2, 2 * j:2 * j + 2], blocks[j], rtol=1e-13, atol=0)
+    assert np.allclose(full, full.T, rtol=0, atol=0)
+    assert np.all(np.linalg.eigvalsh(full) > 0)           # H - E > 0 on the ³Dᵉ space
+
+
+def test_general_bordered_solve_equals_run_11s():
+    import flint
+    import ed_trial2
+    import ed_trial4
+    basis = de.de_set(1, "5/2", "4/5")
+    H, S = de.build_matrices(basis, 2)
+    flint.ctx.prec = 320
+    A = (flint.arb_mat(S) * flint.arb("-2.17") - flint.arb_mat(H)) * flint.arb.pi() ** 2
+    rng = np.random.default_rng(7)
+    n = len(basis)
+    b = rng.normal(size=n)
+    cols = rng.normal(size=(4, n))
+    beta = rng.normal(size=4)
+    m = rng.normal(size=(4, 4))
+    alpha = 50 * np.eye(4) + m @ m.T
+    idx = list(range(n - 1))
+    got = ed_trial4.bordered_general(A, idx, [(b, cols, beta, alpha)], (1, 2))[0]
+    two = ed_trial2.bordered_values(A, idx, [[b, cols[0], cols[1], beta[:2], alpha[:2, :2]]])[0]
+    assert got["K1"]["value"] == pytest.approx(two["two"], rel=1e-13)
+    assert got["K1"]["coefs"] == pytest.approx(two["two coefs"], rel=1e-12)
+    assert got["plain"] == pytest.approx(two["plain"], rel=1e-14)
+    assert got["K2"]["value"] < got["K1"]["value"]          # a larger space lowers the value (E - H < 0 here)

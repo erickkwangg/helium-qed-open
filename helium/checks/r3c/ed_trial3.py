@@ -9,6 +9,7 @@ ed_sing.a_beta_damped and ed_sing.alpha_damped on ladder4q30 and, as the quadrat
 (relative 1e-13 on every input of the chi functions, seed 3), as in run 11.
     python helium/checks/r3c/ed_trial3.py store-a RULE ; python helium/checks/r3c/ed_trial3.py store-alpha RULE
     python helium/checks/r3c/ed_trial3.py solve                                  # -> out/ed_trial3_run12.json
+    python helium/checks/r3c/ed_trial3.py read helium/checks/r3c/out/ed_trial3_run12.json    # 5y's criteria
 """
 import json
 import os
@@ -114,8 +115,47 @@ def solve():
         json.dump(res, fh, indent=1)
 
 
+PLAIN_STEPS_78 = (-9.25e-5, -7.43e-5)        # 5u, the plain series at Omega 7 and 8 (5y's criterion 3)
+
+
+def read(path):
+    """Apply 5y's criteria 2 to 6 to a solve's output (criterion 1 is read from 'undamped store vs run-11 store' and from
+    5x's values, by hand from the printed table). Returns {damping: {criterion: bool, ...}} and prints a table."""
+    with open(path) as fh:
+        res = json.load(fh)
+    rows = res["rows"]
+    oms = [f"O{om}" for om in OMEGAS]
+    out = {}
+    for d in res["damps"]:
+        key = json.dumps(d)
+        one = [rows[o][key]["one"]["value"] for o in oms]
+        two = [rows[o][key]["two"]["value"] for o in oms]
+        plain = [rows[o]["plain"] for o in oms]
+        coef = [rows[o][key]["one"]["coef"] for o in oms]
+        steps = [one[i + 1] - one[i] for i in range(len(one) - 1)]              # Omega 5, 6, 7, 8
+        r7, r8 = steps[2] / steps[1], steps[3] / steps[2]
+        noise = max(max(rows[o][key][n]["noise"] for n in ("one", "two")) for o in oms)
+        dq = max(abs(rows[o][key][n].get("q40 - q30", float("nan"))) for o in oms for n in ("one", "two"))
+        c = {"2 below plain": all(a < p for a, p in zip(one, plain)) and all(b <= a + 1e-15 for a, b in zip(one, two)),
+             "3 steps": abs(steps[2]) <= abs(PLAIN_STEPS_78[0]) / 5 and abs(steps[3]) <= abs(PLAIN_STEPS_78[1]) / 5
+             and 0 < r7 < 0.8 and 0 < r8 < 0.8,
+             "4 coef": abs(coef[-1] - 1) <= 0.1 and abs(coef[-1] - coef[2]) < 0.05,
+             "5 noise": noise < 1e-9, "6 quad": dq < 1e-8}
+        out[key] = {"criteria": c, "one": one, "two": two, "steps": steps, "ratios 7, 8": [r7, r8], "coef": coef,
+                    "two coefs": [rows[o][key]["two"]["coef"] for o in oms], "noise": noise, "dq": dq}
+        print(key, {k: v for k, v in c.items()})
+        print("   one", ["%.10f" % v for v in one], "coef", ["%.3f" % v for v in coef])
+        print("   steps", ["%.3e" % v for v in steps], "ratios", ["%.2f" % r7, "%.2f" % r8], "noise %.1e dq %.1e" % (noise, dq))
+        print("   two", ["%.10f" % v for v in two], "coefs", [["%.3f" % v for v in cc] for cc in out[key]["two coefs"]])
+    print("plain", ["%.10f" % rows[o]["plain"] for o in oms])
+    print("undamped store vs run-11 store", res["undamped store vs run-11 store, max relative"])
+    return out
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "store-a":
+    if sys.argv[1] == "read":
+        read(sys.argv[2])
+    elif sys.argv[1] == "store-a":
         store("a", sys.argv[2])
     elif sys.argv[1] == "store-alpha":
         store("alpha", sys.argv[2])
