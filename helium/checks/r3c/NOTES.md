@@ -1426,6 +1426,16 @@ EB-1's 9.5e-9 for F(14; 10; D4) only because the probe draws run over 613 entrie
 summed in long double with a probe to match, or chi_s' made nearly orthogonal to the smooth basis so that the Schur
 complement is not a small difference.
 
+A second look after the outcome (numpy only, no solve, no value): how far the stored inputs of psi = S(10) move between the
+two rules of the quadrature point Q (a_k: ladder4q30 against ladder4q40; b: ladder4 against ladder5). The real input changes
+are not uniformly small: a_k moves by up to 3.1e-7 relative for the deepest pair (655360; 2.4e-8 for 163840, 2.5e-9 for
+40960, 1e-12 or less for the pairs up to 640), and b by up to 6.9e-10 for the smooth pair's high powers of r (c = 7 to 9).
+110 of the 510 a_k and 496 of the 510 b_k move by more than the probe's 1e-13. Yet the value at (10; 10; D4) moves by only
+1.4e-12 (dq), against the probe's 9.5e-9. So the random 1e-13 probe is a test of conditioning, not a model of the real
+input errors: those sit in directions the value hardly feels (the deep pairs carry depth steps of 1e-9 and less). For rule
+EB-2 the direct test of the check point is the same as for Q: C11 on two rules (and a_k in long double for the rounding
+part), with the random probe kept as a separate, stated conditioning test.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
