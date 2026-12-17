@@ -1665,6 +1665,38 @@ A second possible cause: at the next order the residual source holds the angular
 whose l = 3 part answers as r Y_3, which polynomials cannot form either. Settle it in SymPy before a rule. Either way
 there is no rule ED-1 yet.
 
+## 5y. Run 12: chi_D damped far from the coalescence; a third E_D trial, what it is read for, fixed before any store or solve (a diagnostic, no value)
+
+What I knew: 5x (run 11: with undamped chi_D the 'one' coefficient drifts 0.64 to 0.78, the steps are -2.25e-5, -1.51e-5,
+-1.58e-5, -1.84e-5; 'two' gives chi_y 0.94, chi_z 0.64 at Omega 8); P06's printed E_D (Table II, transcribed blind in run 2),
+which is not a criterion.
+- 5x's fix, checked in SymPy (`derive_ed_coal.check_damping`, 25 s; tests `tests/test_r3c_ed_damp.py`): for g(r) analytic at
+  r = 0 with g(0) = 1, T(g chi_D) - src = (T chi_D - src) + sum_n g_n T(r^n chi_D) (T is linear), and T(r^n chi_D) is
+  O(r^(n - 2)) for n = 1, 2, 3 (eps^2 times every coefficient has order >= n; control: n = 0 keeps the 1/r^2 part). So g chi_D
+  still leaves only an O(1/r) source. The terms beyond n = 3 follow by the same power count (not checked). Run 11's slow
+  attempt put the rational g itself into SymPy; the power series avoids that.
+- Code: `ed_sing.damp` (g = (1 + gamma r)^-k and g'), `damped_parts` ((g f)_r = g f_r + g' f), `a_beta_damped` and
+  `alpha_damped` (every damping in one pass). Tests: without damping they equal run 11's b_and_a and alpha_matrix; with it,
+  Green's identity (a_k from chi's values alone) equals the gradient form, and dropping the g' f term is rejected.
+- Trial (`ed_trial3.py`): 5w's trial (psi = S(10), run 10's basis, Omega = 4 to 8, run 10's stored plain b) for eight
+  dampings, chosen now and not changed: none (run 11's chi_D) and (gamma, k) = (1/4, 1), (1/2, 1), (1, 1), (1/4, 2), (1/2, 2),
+  (1, 2), (1/2, 3). Where one electron is far, g chi_y falls like psi/r^(1 + k) and g chi_z like psi/r^k. 'one': g chi_D with
+  one free coefficient; 'two': g chi_y and g chi_z with one each. Stores on ladder4q30 and ladder4q40 (integrals only), then
+  one solve.
+
+Read for (Omega 4 to 8; steps are differences of consecutive Omega):
+1. The undamped store equals run 11's (a_y, a_z, beta, alpha within 1e-12 relative), and its values equal 5x's within 1e-12.
+2. Every damped 'one' value is below the plain value; 'two' is not above 'one'.
+3. A damping cures the slow convergence if its 'one' steps at Omega 7 and 8 are each at least 5 times smaller than the plain
+   ones (|step| <= 1.85e-5 and <= 1.49e-5) and shrink (step(7)/step(6) < 0.8 and step(8)/step(7) < 0.8).
+4. And if its 'one' coefficient is within 0.1 of 1 at Omega 8 and moves by less than 0.05 from Omega 6 to 8.
+5. Noise: the probes move each value by less than 1e-9. 6. Quadrature: ladder4q40 changes each value by less than 1e-8.
+What follows, fixed now. If some damping passes 3 and 4, chi_z's long range was the main cause, and rule ED-1 will use the one
+of those with the smallest |step at Omega 8| (ties: smaller k, then smaller gamma), fixed in the rule before its points. If none
+passes but the coefficient moves toward 1 as the damping grows, the long range is part of the cause and the rest is looked for
+next (5x's second cause, the l = 3 part at the next order). If the damping changes little, the cause is elsewhere. Read
+without a threshold: the spread of the Omega-8 'one' values over the dampings that pass 3 and 4. None of this forms a value.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the

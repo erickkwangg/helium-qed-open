@@ -156,6 +156,85 @@ def b_and_a(state, basis, quad, chunk=10000):
 
 
 # ------------------------------------------------------------------------------------------------------------------
+# Run 12 (NOTES.md 5y): chi_D times a damping factor g(r) = (1 + gamma r)^-k, which is 1 + O(r) where the electrons meet
+# (derive_ed_coal.check_damping: the 1/r^2 cancellation is kept) and makes chi fall faster where one electron is far.
+
+
+def damp(x, d):
+    """g(r) and dg/dr for d = (gamma, k); d None: g = 1."""
+    if d is None:
+        return np.ones_like(x), np.zeros_like(x)
+    gam, k = float(d[0]), float(d[1])
+    base = 1.0 + gam * x
+    g = base ** (-k)
+    return g, -k * gam * g / base
+
+
+def damped_parts(parts, g, gp):
+    """(f, f_1, f_2, f_r) of g(r) f."""
+    f, f1, f2, fr = parts
+    return g * f, g * f1, g * f2, g * fr + gp * f
+
+
+def a_beta_damped(state, basis, quad, damps, chunk=10000):
+    """a_y, a_z (D, N) and beta (D, 2) of g_d chi_y and g_d chi_z for each d in damps, in one pass over the rule's points
+    (as b_and_a, without b)."""
+    E = state["E"]
+    arrs = _arrays(basis)
+    r1q, r2q, rq, wq = quad
+    D, nb = len(damps), len(basis)
+    ay, az, beta = np.zeros((D, nb)), np.zeros((D, nb)), np.zeros((D, 2))
+    nrm = 1.0 / math.sqrt(state["norm"])
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            (y, *_), (z, *_) = chi_parts(state, x1, x2, x)
+            G = np.stack([damp(x, d)[0] for d in damps], axis=1)                  # (M, D)
+            w1, w2, w3 = run_ed.w_values(x1, x2, x)
+            v1, v2, v3 = v_values(x1, x2, x)
+            g1, g2, g3 = heff_channels(arrs, x1, x2, x, E)
+            ay += ((g1 * w1 + g2 * w2 + g3 * w3) @ ((wt * y)[:, None] * G)).T
+            az += ((g1 * v1 + g2 * v2 + g3 * v3) @ ((wt * z)[:, None] * G)).T
+            psi = ops.psi_partials(state, x1, x2, x)["0"] * nrm
+            src = -1.5 * psi / x ** 5
+            ds = (x1 - x2) * (x1 + x2)
+            beta[:, 0] += (wt * src * y * (2.0 / 3.0) * x ** 4) @ G
+            beta[:, 1] += (wt * src * z * (2.0 / 3.0) * ds * x ** 2) @ G
+    return ay, az, beta
+
+
+def chi_fields_damped(state, x1, x2, x, vecs, d):
+    """chi_y and chi_z times g(r), as fields (value, gradient)."""
+    yp, zp = chi_parts(state, x1, x2, x)
+    g, gp = damp(x, d)
+    return (field([("rr", damped_parts(yp, g, gp))], x1, x2, x, vecs),
+            field([("M", damped_parts(zp, g, gp))], x1, x2, x, vecs))
+
+
+def alpha_damped(state, quad, damps, chunk=20000):
+    """alpha (D, 2, 2) of (g_d chi_y, g_d chi_z) by the gradient form, for each d in damps."""
+    E = state["E"]
+    r1q, r2q, rq, wq = quad
+    out = np.zeros((len(damps), 2, 2))
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            vecs = frame(x1, x2, x)
+            yp, zp = chi_parts(state, x1, x2, x)
+            for i, d in enumerate(damps):
+                g, gp = damp(x, d)
+                Fy = field([("rr", damped_parts(yp, g, gp))], x1, x2, x, vecs)
+                Fz = field([("M", damped_parts(zp, g, gp))], x1, x2, x, vecs)
+                out[i, 0, 0] += wt @ k_density(Fy, Fy, x1, x2, x, E)
+                out[i, 0, 1] += wt @ k_density(Fy, Fz, x1, x2, x, E)
+                out[i, 1, 1] += wt @ k_density(Fz, Fz, x1, x2, x, E)
+    out[:, 1, 0] = out[:, 0, 1]
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
 # Cartesian gradient form
 
 

@@ -127,7 +127,12 @@ def eps_order(expr):
 
 def leading_orders(cy, cz):
     """For each component and each p_ijk: the lowest power of eps in eps^2 * coefficient. The claim needs all > 0."""
-    e = residual_channels(cy, cz)
+    return orders_of(residual_channels(cy, cz))
+
+
+def orders_of(e):
+    """For channels e_c (in s1, s2, s and the p_ijk), each component and each p_ijk: the lowest power of eps in
+    eps^2 * coefficient (99 for zero)."""
     sub, comps = frame()
     syms = sorted({s for c in e for s in e[c].free_symbols if _is_p(s)}, key=lambda s: s.name)
     co = {}
@@ -160,9 +165,34 @@ def check_controls():
         print(f"control c_y = {cy}, c_z = {cz}: leaves a 1/r^2 part, as it must: OK")
 
 
+def power_orders(n, cy=CLAIM[0], cz=CLAIM[1]):
+    """orders_of for T(r^n chi_D), with no source (run 12, NOTES.md 5y)."""
+    f = chi_channels(cy, cz)
+    return orders_of(kinetic_image({c: S ** n * f[c] for c in f}))
+
+
+def check_damping(nmax=3):
+    """Run 12 (NOTES.md 5y): a damping factor g(r) of r alone, analytic at r = 0 with g(0) = 1 (as (1 + gamma r)^-k), keeps
+    the claim. T is linear, so with g = 1 + sum_n g_n r^n, T(g chi_D) - src = (T chi_D - src) + sum_n g_n T(r^n chi_D); and
+    (V - E) g chi_D is O(1/r) as before (g is bounded). Checked: T(r^n chi_D) is O(r^(n - 2)) for n = 1, 2, 3 (eps^2 times
+    every coefficient has order >= n), so every term with n >= 1 is O(1/r) or smaller. The terms beyond n = 3 follow the same
+    power count (r^n lowers the order of T by at most two powers of r); that step is not checked here. Control: n = 0,
+    T chi_D alone, which carries the source's 1/r^2 part (order 0)."""
+    for n in range(1, nmax + 1):
+        o = power_orders(n)
+        if min(o.values()) < n:
+            raise AssertionError(f"T(r^{n} chi_D) is larger than r^{n - 2}: {sorted((k, v) for k, v in o.items() if v < n)}")
+        print(f"T(r^{n} chi_D) = O(r^{n - 2}): OK (lowest order of eps^2 x coefficient = {min(o.values())})")
+    o0 = power_orders(0)
+    if min(o0.values()) != 0:
+        raise AssertionError("control: T chi_D should carry a 1/r^2 part")
+    print("control n = 0: T chi_D carries a 1/r^2 part, as it must: OK")
+
+
 def main():
     check_claim()
     check_controls()
+    check_damping()
 
 
 if __name__ == "__main__":
