@@ -144,6 +144,20 @@ the tool saved it to a file and showed its first 2 KB), then the end of R3c's en
 file's header. I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast set ran them with `-q`, and I read only its
 counts. No paper was read in this run.
 
+**Run 21 (2026-12-17, from 12:30 UTC): one breach (breach 10).** I listed the journal's last 15 headings (all R3c's) and printed
+lines 2417 to the end (R3c's entries, runs 15 to 20). Of TASKS.md I printed the headings, then `sed -n 814,843p` (the tool saved it
+to a file and showed its first 2 KB: R3a's entry and the start of R3b's, which name no number of the lead's), then the end of R3c's
+entry (from run 18 on). Of CLAIMS.md: the IDs of the last three rows (`grep -o`), its first 12 lines (the header, no claim row), the
+header rows of its two tables, and my own row P-113. I opened no file of `helium/w2/` or `tests/test_w2_*.py`. **Breach 10**, at about 12:42 UTC: reading PYP16 v1
+(arXiv:1610.04060v1) to plan E_i to E_vii, I ran `grep -n` over its source with a pattern that matched `vii`, and the output ended
+with one row of a table near the end of the source (line 2016): the E_vii row, two numbers. That is a published value, so my later
+comparison of E_vii with PYP16 is not blind (it was already not blind to the lead's E_vii and its agreement with PYP16, breach 7).
+I then estimated in my head the size of two terms of E_vii from my inputs and noticed that they did not match the printed size; I
+stopped there and did not pursue it. Consequences: E_vii is not formed in this run; when it is, its formula and units must be fixed
+from the paper's definitions and text (eq. labels `10`, `55` to `58`, `Evii`) in a note pushed first, and the comparison table must
+say that I saw the published row, and my mismatch of sizes, before computing. Lesson: grep papers through `grep -v '&'`, which
+drops table rows.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -3164,3 +3178,49 @@ beyond the doubled steps; the density at ω = 7, and of the swapped pairs at all
 ψ and K₀ measured on T1d at ω = 5 and 6, not at the base; channels outside T1dxw. If X7 or H6 is not in by the end of run 21, the
 outcome waits for run 22, with no value before it. Then `m5r_row.py` forms the mα⁵ recoil row with V and u (from this run it reads
 `out/lkm_rule2.json`). No comparison is made in this task until all my numbers are pushed.
+
+## 8ad. Outcome of rule LK-M2 (run 21)
+
+`out/lkm_rule2.json` (`lkm_rule2.py`). New points by the derivative path: `out/lkmd_T1h_psi8_om6_p320_n48_K10000.json` (H6, solves
+from 12:38:30 UTC) and `out/lkmd_T1dx_psi8_om7_p320_n48_K10000.json` (X7, solves from 12:39), both after 8ac was pushed at 12:37:17.
+To fit four N = 1200 processes in memory (3 GB each), X7's 57 k values ran as parts 0 and 1 of 4, and the k values of parts 2 and 3 of
+4 as parts 2, 3 of 8 and 6, 7, 14, 15 of 16; those files were merged into parts 2 and 3 of 4 before `dcombine` (the same k values,
+each solved on its own by the same code; the merge asserts that the sets are disjoint and complete). **Rule LK-M2 gives a value: all
+six guards pass.**
+- G1: s7 = X7 − X6 = +1.91e-7 against s6 = −4.856e-6 (r7 = −0.039): the sign changes again, but the step is 25 times smaller. T_ω = 0.
+- G3: d6 = H6 − F6 = −2.976e-6 against d5 = −2.208e-5: the density step fell 7.4-fold from ω = 5 to 6 (after growing from ω = 4).
+- G2: M3 − M4 at X7 is −1.45e-7 (limit 5.48e-6). G4: ⟨p²⟩ gaps X5, X6, X7 = 7.2e-7, 4.5e-8, 8.9e-9; H5, H6 = 3.7e-7, 1.4e-8.
+  G5: largest rounding bound 1.5e-48 (H6). G6: dD/dλ = 0.054 581 398 805 at X6, X7 and H6.
+- Points (M4; M3 in brackets): **X7 = 0.004 783 252 (0.004 783 106)**, H6 = 0.004 783 919 (0.004 783 694). The derivative path's
+  ln k₀ at λ = 0 (M4): 4.364 037 519 (X7), 4.364 037 764 (H6).
+- **Value (an estimate): ln(k₀)_M = 0.004 783 252, u = 8.5e-5**, per unit m/M (YP10's appendix `be4`). u = pruning 5.42e-5 (seen, 64
+  per cent) + ω 9.7e-6 + density of the swapped pairs 7.7e-6 + density 6.0e-6 + K₀ 4.0e-6 + ψ 3.7e-6 + λ and path 9e-10.
+- Reading: every point at ω ≥ 6 (X6, X7, H6, F6, F6K) lies within 3.7e-6 of the value, a twenty-third of u; most of u is the
+  pruning allowance measured at ω = 4, which the rule could not see at larger ω. Not compared with anything.
+
+## 8ae. The mα⁵ recoil row (run 21; formed by 8l with rule LK-M2's value)
+
+`out/m5r_row.json` (`m5r_row.py`). He(2³S) minus He⁺(1s), per unit m/M, in units of mα⁵, E^(5,1) = A1 + B1 ln(α⁻²) (estimates):
+**A1 = 3.786 304 9, u = 6.6e-4; B1 = −0.616 617 744, u = 2.0e-7.**
+- Parts: He(2³S) A = 104.063 058 8, B = −17.593 145 0; He⁺(1s) A = 100.276 753 9, B = −16.976 527 3.
+- u_A1: from ln(k₀)_M 6.0e-4 (91 per cent), ln k₀ 5.5e-5, A 4.2e-6, dD 3.1e-7, D 2.3e-7, ln k₀(1s) (JM05) 3.4e-8, dR3 4.9e-9.
+  u_B1: from D 1.1e-7 and dD 8.2e-8.
+- Inputs: ln(k₀)_M (8ad), A, dD, dR3 (rule MR5-2, 8o), ln k₀ = 4.364 037 957 (rule LK-2, 6s), D = Q1/(2π) and ⟨r⁻³⟩ (run 1, S(16)),
+  ln k₀(1s; 1) = 2.984 128 56 (JM05). No value of α is used, and nothing was compared. Recorded as claim P-114 (derived).
+
+## 8af. Plan for PYP16's E_i to E_vii (run 21; a reading, nothing computed)
+
+PYP16 v1 (`herecoil.tex`), section "Final formula": E_recoil = E_i + ... + E_vii (eq. labels `Ei`, `Eii`, `Eiii`, `Eiv`, `91`,
+`Ev`, `Evi`, `Evii`), in the notation of its section "Notations": X_M = X + (m/M)δ_M X, and δ_M⟨X⟩ = 2⟨(P_I²/2)(E − H)'⁻¹X⟩
+(eq. label `10`, P_I = −P the nucleus's momentum).
+- E_vii = ⟨δ_M H₈ + δ_M H₉⟩ + δ_M⟨H₁₀ + H₁₁⟩ (eq. labels `55` to `58`; H₁₀, H₁₁ carry no m/M of their own). With the forms of 7a
+  that reproduce hydrogen (πZ³ and πZ² for H₈, H₉) and the dilation of 8l (the T part of P²/2 gives −3⟨Σδ³⟩), it needs only
+  ⟨Σδ³⟩ (run 1) and dD (rule MR5-2): no new basis work. Not blind (breaches 7 and 10). Before forming it: fix its units and its
+  He⁺(1s) part from the paper's text and definitions (not from any table), in a note pushed first.
+- E_v and E_vi: first-order expectation values of PYP16's operators Q₁ to Q₅₀ (its two operator tables, source labels `oprsQ`,
+  `oprsQ2`) and their δ_M⟨Q_i⟩ (responses to P²/2, as dD and dR3 in `m5rec.py`). Many Q_i are singular (1/r³, p⁴ and contact
+  types); each needs its own regularization check before a rule.
+- E_i to E_iv: second- and third-order matrix elements with H_R, H_B, H_C, H_D, G′ and P²/2, as E′_A, E_B, E_C, E_D were, now
+  differentiated under P²/2 (the derivative path of 8w carries over to those bases); E_i also needs the choice of 7c.
+- Order, cheapest first: E_vii; then E_v and E_vi; then E_ii to E_iv; then E_i. Then the mα⁶ recoil row as a whole (PYP21's sixth
+  table, column (m/M)¹), saying for each of the seven parts what its He⁺(1s) part is and whether it is computed or taken from the paper.
