@@ -201,6 +201,15 @@ read in this run: a `grep -n` for eight `\label` names and the `table` environme
 label lines only), then lines 125 to 150 (eq. labels `09`, `10`), 600 to 640 (`47` to `52`) and 860 to 900 (section "Final
 formula" from `Ei` to the start of `Ev`). No published or lead value of any quantity computed here was seen.
 
+**Run 25 (2026-12-17, from 16:04 UTC): no breach; one slip without content.** I printed the journal's last 15 000 characters (R3c's
+entries, runs 20 to 24); of TASKS.md the `## ` and `### ` headings, R3c's lines 828 to 836 (line 836 is R3d's heading, which may be
+read) and the start and end of R3c's lines; of CLAIMS.md the title and status table (lines 1 to 12), the ID, evidence and status
+columns of rows P-110 to P-119 (all R3c's), my row P-118 and the first 60 characters of the last rows. The slip: to find the test
+files that use `ed_sing.py`, `grep -l ed_sing tests/*.py` listed, by a substring match, the lead's `tests/test_w2_recoil_e6_i.py`
+(its name only), and I started pytest on the list. I stopped it about 6 seconds after it started (R3c's first file alone takes
+about a minute) and deleted its log unread; then ran R3c's files alone. No content of the lead's file was seen. Sections 8bb's and the
+journal's "no slip" were written before this; the task entry says it. No published or lead value of any quantity was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -3864,3 +3873,8 @@ identity with the p₁·p₂ channels of the plain functions (de.mp_couplings, p
 against the exact matrices; (b) the same between coalescence functions, by the gradient form of `tests/test_r3c_de_mp_grad.py`;
 (c) b₁ of each coalescence function (its source element with φ₁); (d) the family built on φ₁ (χ_s′[φ₁]; g_j χ_y[φ₁], g_j χ_z[φ₁])
 with all of E_B's or E_D's elements (a, α, β) plus (a) to (c); (e) a trial, then the rules.
+Step (a), done in run 25: `ed_sing.mp_channels` gives the channels of (p₁·p₂ − k)F_k for de.py's functions at the quadrature points
+(the couplings of de.mp_couplings, with D f = C12 f₁₂ − f_rr − 2f_r/r − C1 f₁r + C2 f₂r as in pe.MP_action). Test
+(`tests/test_r3c_ed_mp.py`): ∫F_i : (p₁·p₂ − k)F_j over the rule's points equals π²(K − kS)_ij from de.build_mp and
+de.build_matrices to 4.2e-11 relative on the rule (16, 16, 24, 24) (4.9e-7 on (12, 12, 16, 16)); a wrong sign of M₁₃ fails.
+With it, ⟨F_k|p₁·p₂ − k|g_j χ⟩ = ∫ g_j χ : (p₁·p₂ − k)F_k follows as a_k does in ed_sing.b_and_a (Green's identity).

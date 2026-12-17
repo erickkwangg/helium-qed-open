@@ -388,3 +388,39 @@ def k_by_gradient(state_E, Fs, Gs_fn, quad, chunk=20000):
                 for j, G in enumerate(ga):
                     out[i, j] += wt @ k_density(F, G, x1, x2, x, state_E)
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# Run 25 (NOTES.md 8bd, step (a)): (p1.p2 - k) F_k in channel form, for <F_k|p1.p2 - k|chi> = Int chi : (p1.p2 - k) F_k
+# (Green's identity, as a_k uses for H - E). Couplings from de.mp_couplings (derive_eiv.py (8)):
+#   M_bb g = -D g + 2 g_r/r,  D g = grad1.grad2 g = C12 g_12 - g_rr - 2 g_r/r - C1 g_1r + C2 g_2r  (pe.MP_action),
+#   M_13 = -(g_2/r2 + g_r/r),  M_23 = -(g_1/r1 + g_r/r),  M_31 = -2 (g_1/r1 + g_r/r),  M_32 = -2 (g_2/r2 + g_r/r).
+
+
+def _mp_diag(f, x1, x2, x):
+    """-D f + 2 f_r/r for the partials f of _phi (with f['12'])."""
+    c1 = ((x1 - x2) * (x1 + x2) + x ** 2) / (2 * x1 * x)
+    c2 = ((x1 - x2) * (x1 + x2) - x ** 2) / (2 * x2 * x)
+    c12 = (x1 * x1 + x2 * x2 - x * x) / (2 * x1 * x2)
+    D = c12 * f["12"] - f["rr"] - 2 * f["r"] / x - c1 * f["1r"] + c2 * f["2r"]
+    return -D + 2 * f["r"] / x
+
+
+def mp_channels(arrs, x1, x2, x, k):
+    """Channels g_1, g_2, g_3 of (p1.p2 - k) F_k (each (N, M)) for de.py's basis functions (kinds 1 and 3)."""
+    kinds, a, b, c, al, be = arrs
+    ph = _phi(a, b, c, al, be, x1, x2, x)
+    ps = _phi(b, a, c, be, al, x1, x2, x)
+    for f in (ph, ps):
+        f["12"] = f["1"] * f["2"] / f["0"]
+    one = (kinds == 1)[:, None]
+    # kind 1: F = P[t_1] phi - P[t_2] phi^s
+    g1_k1 = _mp_diag(ph, x1, x2, x) - k * ph["0"]
+    g2_k1 = -(_mp_diag(ps, x1, x2, x) - k * ps["0"])
+    g3_k1 = -(ph["2"] / x2 + ph["r"] / x) + (ps["1"] / x1 + ps["r"] / x)
+    # kind 3: G = P[t_3] f, f = phi - phi^s
+    f = {key: ph[key] - ps[key] for key in ph}
+    g1_k3 = -2 * (f["1"] / x1 + f["r"] / x)
+    g2_k3 = -2 * (f["2"] / x2 + f["r"] / x)
+    g3_k3 = _mp_diag(f, x1, x2, x) - k * f["0"]
+    return (np.where(one, g1_k1, g1_k3), np.where(one, g2_k1, g2_k3), np.where(one, g3_k1, g3_k3))
