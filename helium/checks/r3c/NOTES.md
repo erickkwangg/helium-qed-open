@@ -2966,3 +2966,15 @@ Not compared with anything.
 The same as LKM-T1 at ω = 5 and 6 (λ = ±1e-4 only): `lk_he.py build 8 ω T1d`, `lkm.py store 8 ω T1d 1e-4 -1e-4`, `lk_he.py solve
 8 ω T1d_lam±1e-4 320 48 10000`. Read for: the ω steps 4 → 5 and 5 → 6 of lkM and their ratio, against ln k₀'s own steps there
 (run 16: +1.02e-4 and +2.28e-5), to choose rule LK-M1's bases and its u (next run). Not a value.
+
+## 8u. Run 19: the points of trial LKM-T2 (read after 8t was pushed; a diagnostic, no value)
+
+`out/lk_T1d_lam±1e-4_psi8_om{5,6}_p320_n48_K10000.json` (stores from 11:13:07 UTC, after 8t was pushed; solves 386 s and 617 s).
+lkM per unit λ (M4; M3 in brackets): ω = 5: 0.004 812 834 (0.004 809 527); ω = 6: 0.004 786 895 (0.004 786 324).
+- The ω steps of lkM (M4): −6.96e-4 (3 → 4), −3.24e-5 (4 → 5), −2.59e-5 (5 → 6); the last ratio is 0.80, while ln k₀'s own steps
+  there fall with ratio 0.22 (+1.02e-4, +2.28e-5). So lkM converges slowly in ω on T1d; rule LK-M1 must reach ω = 7 and 8 and
+  allow for a slow tail (for example the larger of the geometric and power-law tails of EC-1's `tail`, as LK-2), and should look
+  at the denser ladder T1h, since the steep functions carry the response of the high-k region.
+- |M3 − M4| falls: 1.15e-5, 5.0e-6, 3.3e-6, 5.7e-7 (ω = 3 to 6).
+- For orientation only, not a value: lkM is near 0.0047 per unit m/M; in E^(5,1) that is about −0.033.
+Not compared with anything.

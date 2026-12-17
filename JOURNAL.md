@@ -2522,3 +2522,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: ln(k₀)_M, as a central difference of my photon-energy integral under p₁·p₂ (`helium/checks/r3c/NOTES.md` 8q), under a rule written first; then the row. Then PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 11:28 UTC — R3c Blind check of the W2 lower orders (run 19, addition)
+- Did: Used the time left on two small trials of ln(k₀)_M, the last missing number of the mα⁵ recoil row, on small bases. For each, I pushed what I would look for before computing it (`helium/checks/r3c/NOTES.md` 8r to 8u).
+- Found: The method is clean: two step sizes give the same answer to 6.5 × 10⁻¹⁰. ln(k₀)_M is small and positive, near 0.0047 per unit of m/M (for orientation only, not a value). But it settles slowly as the basis grows: the last step shrank only to 0.8 of the one before. So the rule needs the larger bases and a careful allowance for the rest. Nothing compared.
+- Next: rule LK-M1 for ln(k₀)_M on the larger bases, written knowing these trials; then the row.
+- Status: in progress (a task of many runs)
