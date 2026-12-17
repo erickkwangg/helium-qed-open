@@ -34,8 +34,8 @@ OMEGA_MAX = 9
 GAMMA = 0.5
 
 
-def family(jmax):
-    return [(GAMMA, j) for j in range(1, jmax + 1)]
+def family(jmax, j0=1):
+    return [(GAMMA, j) for j in range(j0, jmax + 1)]
 
 
 def state_path(m):
@@ -56,11 +56,11 @@ def keys(basis):
     return [[k, f.a, f.b, f.c] for k, f in basis]
 
 
-def path(m, rule, part_name, lo=None, hi=None, jmax=None, i=None, n=None):
+def path(m, rule, part_name, lo=None, hi=None, jmax=None, i=None, n=None, j0=1):
     name = f"ed1_single_{m}_{rule}_{part_name}"
     if lo is not None:
         name += f"_deg{lo}to{hi}"
-    name += f"_j{jmax}"
+    name += f"_j{jmax}" if j0 == 1 else f"_j{j0}to{jmax}"
     if n is not None:
         name += f"_part{i}of{n}"
     return os.path.join(OUT, name + ".npz")
@@ -71,25 +71,30 @@ def _energy(m):
         return json.load(fh)["energy"]
 
 
-def store_ab(m, rule, lo, hi, jmax, i=None, n=None, quad=None):
+def store_ab(m, rule, lo, hi, jmax, i=None, n=None, quad=None, j0=1):
+    """j0 > 1 (run 13's sixth trial, NOTES.md 5ag): only the dampings j0..jmax; b is stored too, as a consistency check."""
     t0 = time.time()
     state = ops.load_state(state_path(m))
     basis = subset(lo, hi, i, n)
     quad = ops.rule(**eb_store.QUADS[rule]) if quad is None else quad
     b = run_ed.b_vector(state, basis, quad)
-    ay, az, beta = ed_sing.a_beta_damped(state, basis, quad, family(jmax))
-    p = path(m, rule, "ab", lo, hi, jmax, i, n)
+    ay, az, beta = ed_sing.a_beta_damped(state, basis, quad, family(jmax, j0))
+    p = path(m, rule, "ab", lo, hi, jmax, i, n, j0)
     np.savez(p, b=b, a_y=ay, a_z=az, beta=beta, energy=np.array(_energy(m)), keys=np.array(json.dumps(keys(basis))),
-             family=np.array(json.dumps(family(jmax))), rule=np.array(rule))
+             family=np.array(json.dumps(family(jmax, j0))), rule=np.array(rule))
     return p, round(time.time() - t0, 1)
 
 
-def store_alpha(m, rule, jmax, quad=None):
+def store_alpha(m, rule, jmax, quad=None, i=None, n=None):
+    """i, n: part i of n contiguous parts of the rule's points (their sum is alpha up to rounding; run 13, NOTES.md 5ag)."""
     t0 = time.time()
     state = ops.load_state(state_path(m))
     quad = ops.rule(**eb_store.QUADS[rule]) if quad is None else quad
+    if n is not None:
+        cut = np.array_split(np.arange(len(quad[3])), n)[i]
+        quad = tuple(np.asarray(v)[cut] for v in quad)
     alpha = ed_sing.alpha_family(state, quad, family(jmax))
-    p = path(m, rule, "alpha", jmax=jmax)
+    p = path(m, rule, "alpha", jmax=jmax, i=i, n=n)
     np.savez(p, alpha=alpha, energy=np.array(_energy(m)), family=np.array(json.dumps(family(jmax))), rule=np.array(rule))
     return p, round(time.time() - t0, 1)
 
@@ -114,7 +119,13 @@ if __name__ == "__main__":
         m, rule, lo, hi, jmax = int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
         i, n = (int(sys.argv[7]), int(sys.argv[8])) if len(sys.argv) > 8 else (None, None)
         print(json.dumps(dict(zip(("path", "seconds"), store_ab(m, rule, lo, hi, jmax, i, n)))), flush=True)
-    elif cmd == "alpha":
-        print(json.dumps(dict(zip(("path", "seconds"), store_alpha(int(sys.argv[2]), sys.argv[3], int(sys.argv[4]))))))
+    elif cmd == "abj":                                  # ab for the dampings J0..JMAX only: abj M RULE LO HI J0 JMAX
+        m, rule, lo, hi, j0, jmax = (int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]),
+                                     int(sys.argv[7]))
+        print(json.dumps(dict(zip(("path", "seconds"), store_ab(m, rule, lo, hi, jmax, j0=j0)))), flush=True)
+    elif cmd == "alpha":                                # alpha M RULE JMAX [I N]
+        i, n = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (None, None)
+        print(json.dumps(dict(zip(("path", "seconds"), store_alpha(int(sys.argv[2]), sys.argv[3], int(sys.argv[4]),
+                                                                   i=i, n=n)))))
     elif cmd == "join":
         print(join(int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), int(sys.argv[7])))

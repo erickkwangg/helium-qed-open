@@ -1884,6 +1884,79 @@ degree series of one exponent pair is complete. What the rule cannot see: an err
 ed_sing against de.py's exact matrices and by Green's identity cover the formulas), and a second exponent pair (not tried).
 No comparison is made in this task until all my numbers are pushed.
 
+## 5af. Outcome of rule ED-1 (run 13)
+
+Rule pushed in f8a03e9 (05:07:54 UTC). Stores (`ed_store.py`, integrals only, all on ladder4q30, four at a time on 4 cores;
+each process also ran 4 BLAS threads, which slowed them): started at 05:06:04, alpha S(14) j <= 6 (680 s), ab S(16) (to
+05:36:42), ab S(14) j <= 6 (to 05:34:00), ab S(12) (1546 s); then alpha S(16) (628 s), ab S(14) degree 9 (05:27:53 to
+05:40:07), alpha S(12) (05:31:50 to 05:39:08). Solves (`ed_rule1.py points`, 50 to 93 s each) as each store finished: S(10) at
+05:11, S(14) at 05:34, S(16) at 05:36, S(12) at 05:39, S(14) with degree 9 at 05:40. Files: `out/ed_rule1_points_*.json`,
+`out/ed_rule1.json`, the stores `out/b_vectors/ed1_single_*`. Estimates in mα⁶, weight 1/3 included.
+
+**Outcome: no value. G11 fails**: the m check point Cm6 = F(14; 8; 6) lies 2.35e-7 below F(14; 8; 5), three times the last
+step in m (|mu_5| = 7.9e-8); the rule allows at most |mu_5|. Every other guard passes, G1 to G10. I did not change the rule.
+The rejected V and u are in `out/ed_rule1.json` (V = -0.003 847 094, u = 3.4e-6); they are not a value.
+
+| psi = S(14), m = 5 | Omega = 4 | 5 | 6 | 7 | 8 | 9 (C9, check) |
+|---|---|---|---|---|---|---|
+| F | -0.003 821 124 9 | -0.003 835 862 0 | -0.003 842 506 9 | -0.003 844 876 7 | -0.003 845 917 6 | -0.003 846 691 9 |
+| step (1e-6) | | -14.74 | -6.645 | -2.370 | -1.041 | -0.774 |
+| ratio | | | 0.451 | 0.357 | 0.439 | 0.744 |
+| coefficient sums (y, z) | 1.009, 0.978 | 0.991, 0.991 | 0.986, 0.994 | 0.979, 0.999 | 0.976, 1.001 | 0.979, 1.002 |
+| noise | 3.0e-13 | 5.7e-13 | 4.2e-13 | 2.6e-12 | 3.8e-12 | 4.2e-11 |
+
+| psi = S(14), Omega = 8 | m = 1 | 2 | 3 | 4 | 5 | 6 (Cm6, check) |
+|---|---|---|---|---|---|---|
+| F | -0.003 828 924 9 | -0.003 833 035 5 | -0.003 845 407 8 | -0.003 845 838 1 | -0.003 845 917 6 | -0.003 846 152 9 |
+| step (1e-6) | | -4.111 | -12.372 | -0.4303 | -0.0795 | **-0.2353** |
+| coefficient sums (y, z) | 1.019, 0.999 | 1.211, 0.916 | 0.955, 1.022 | 1.016, 0.991 | 0.976, 1.001 | 1.034, 0.968 |
+
+- Degree tail at Omega 8: power law, q = 6.16, T_deg = -1.16e-6 (geometric -8.2e-7); U_deg = 3.24e-6.
+- m tail: ratio mu_5/mu_4 = 0.185, T_m = -1.8e-8; U_m = 1.8e-7.
+- psi at (8, 5): S(10) -0.003 845 923 96, S(12) -0.003 845 919 23, S(14) -0.003 845 917 58, so s1 = +4.73e-9, s2 = +1.65e-9;
+  small (s_max <= 0.1 U_deg): psi part 9.5e-9. G9: C16 = -0.003 845 916 92, s3 = +6.6e-10.
+- G2: F(10; 8; 5) by this rule's code equals 5ad's K_5 exactly; C9 restricted to Omega <= 8 equals F(14; 8; 5) exactly; every
+  store is consistent. G6: dq = +3.9e-15. G7: 0.976, 1.001. Largest noise of the points used 6.2e-12.
+- G10: t_9 = -7.74e-7 lies in [-1.04e-6, 1e-12], C9 lies above V - u = -0.003 850 521, its noise 4.2e-11.
+- G11: mu_6 = -2.35e-7 is below -|mu_5| = -7.9e-8 (fails); Cm6 lies above V - u and its noise is 3.7e-12 (pass).
+
+Reading, after the outcome:
+- The rule failed on the m direction, the radial freedom of the coalescence functions. The tail from the last two steps in m
+  (ratio 0.18) said 1.8e-8 was left; the next step alone is 13 times that. The noise is 3.7e-12, so this is not rounding.
+- A diagnostic after the m check point was seen (outside any rule; `ed_mgrid.py`, `out/ed_mgrid_run13.json`, no value): the
+  full grid F(14; Omega; m), Omega 4 to 8, m 1 to 6, from the rule's S(14) stores. The step from m = 5 to 6 grows with Omega
+  (-0.020, -0.090, -0.152, -0.225, -0.235 in 1e-6 for Omega 4 to 8), while the step from 4 to 5 shrinks (-0.253, -0.260,
+  -0.153, -0.114, -0.080). The degree steps at m = 6 equal those at m = 5 within 1 per cent (-1.051e-6 against -1.041e-6 at
+  Omega 8). So K_6 adds something the functions up to Omega 8 cannot form, and it does not fade as Omega grows: the m direction
+  is not converged at m = 5, and these points do not bound it.
+- The degree check passed, but its step is 0.74 of the one before, where the power-law tail assumed 0.48 ((8/9)^6.16). The
+  degree ratios already alternate (0.45, 0.36, 0.44, as at S(10) in 5ad); a rule ED-2 must treat Omega 9 as a known point.
+- The psi direction is tiny (4.7e-9, 1.7e-9, then 6.6e-10 to S(16)), and rounding and quadrature are harmless.
+- For orientation only, not a value: F(14; 8; 6) = -0.003 846 153, and the degree steps beyond Omega 8 add about -1e-6 to
+  -3e-6, so E_D is near -0.003 847 to -0.003 849; how much the m direction adds beyond m = 6 is open.
+- What rule ED-2 needs (it must say that it knows these points): the m direction seen to converge (trial 6, 5ag, asks whether
+  it does with m = 7 and 8), or a radial family that converges (another scale gamma, or the next-order coalescence term of
+  5x derived in SymPy); and the degree direction read with Omega 9 known.
+
+## 5ag. Run 13: a sixth E_D trial, the family to m = 8 at psi = S(14); what it is read for, fixed before any solve (a diagnostic, no value)
+
+What I knew: 5af (rule ED-1's points and outcome, and the grid of `ed_mgrid.py`). Its stores (`ed_store.py`, integrals only)
+were started at 05:42:57 UTC, before this was written: `abj 14 ladder4q30 0 8 7 8` (b, and a and beta of g_7 chi and g_8 chi,
+on the Omega <= 8 functions) and alpha_family for j <= 8 in two halves of the rule's points (`alpha 14 ladder4q30 8 i 2`).
+Trial (`ed_trial6.py`): psi = S(14), Omega 4 to 8, K_m for m = 1 to 8 (the family of 5aa: g_j = (1 + r/2)^-j), inputs of
+j <= 6 from rule ED-1's S(14) store and of j = 7, 8 from the new one, alpha from the new halves summed; two probes as in ED-1.
+Read for:
+1. The new store's b equals ED-1's S(14) b exactly, and the summed alpha's first 12 x 12 block equals ED-1's within 1e-12
+   relative; K_1 to K_6 equal `ed_mgrid.py`'s grid within 1e-12.
+2. Nested: K_8 <= K_7 <= K_6 at every Omega (within 1e-12).
+3. The m direction at Omega 8: it converges here if |mu_8| < |mu_7| < |mu_6| (2.35e-7) and |mu_8| < 0.5 |mu_6|.
+4. Noise below 1e-9.
+5. Read without a threshold: the steps from m = 6 to 7 and 7 to 8 at every Omega (do they grow with Omega, as 5 to 6 does?),
+   and the coefficient sums at Omega 8.
+What follows, fixed now: if 1 to 4 pass, rule ED-2 may use this family with m as a direction ending at m = 7 or 8 and a
+check beyond; if 3 fails, ED-2 needs another radial family or the next-order coalescence term first. None of this forms a
+value.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
