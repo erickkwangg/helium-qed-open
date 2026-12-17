@@ -1309,6 +1309,60 @@ measured with the expanded w at the same q points). For rule EB-1: keep a quadra
 harmless there at q_levels 12 (smallest |r1 - r2| about 2.4e-4 R, and b's integrand is only about w/r³), but a rule that
 raises q_levels for b should switch it too.
 
+## 5o. Rule EB-1 for the value of E_B (run 9; fixed and pushed before any solve on its stored vectors)
+
+What I knew when I wrote it: the plain E_B points of 5c, 5d and 5f (psi = S(10), ladder3, n = 6 to 8 with D1), the two
+trials with chi_s and chi_s' (5k, 5m: with chi_s' the degree steps at n = 7, 8 are -5.3e-6 and -2.7e-6, ratio 0.50, the
+coefficient 1.008 to 1.004, noise at most 1.2e-11), the quadrature study of 5n, everything about E'_A and E_C (rules and
+outcomes, 4q, 4r, 5h to 5l), and P06's published value of E_B (Table II, re-transcribed in run 2). Closeness to it is not a
+criterion. The stores for S(10), S(12), S(14) and for Q (below) were started at 01:23 UTC, before this rule was written; those
+for S(16) and for the n = 11 functions start once S(16) is solved. They compute integrals only (no solve, no value), and no
+E_B value of the rule's response spaces had been formed when the rule was pushed.
+
+Method (`eb_rule1.py`). F(m; n; Dk) = E_B with psi = S(m) on the response spanned by run_ebc.ladder_basis(n, +1, Dk) (Dk the
+first k of the deep pairs 10240, 40960, 163840, 655360 at cap 3) and chi_s' of 5m (`eb_sing` kind 'sum') with a free
+coefficient; weight 2/3. With A = (E S - H) pi^2 exact (pe.py) on the subset, u = A^-1 b and v = A^-1 a:
+F = (2/3)[b^T u - (beta + a^T u)^2/(alpha + a^T v)], the bordered form of eb_sing.augmented_solve (equal to it to 1e-13
+in the test), solved in 320-bit arb, one factorization per subset. Stored vectors (`eb_store.py --kind=sum`): b by ladder4 (as
+E_C's b; run_ebc.b_vector, unchanged), chi_s' elements a_k, alpha, beta by ladder4q30 (nR 10, nq 10, nr 20, graded0 24,
+q_levels 30, the factored weight of 5n), on the n = 10 D4 ladder (510 functions), for psi = S(10), S(12), S(14) and, for a check
+point, S(16). Noise of a point: the larger shift under two probes, relative 1e-13 on every b_k, a_k, alpha and beta (seed 3,
+as in the trials).
+
+Points (all subset solves): F(14; n; D4), n = 6 to 10; F(14; n; Dk), n = 8, 9, 10, k = 0 to 3; F(10; n; D4) and F(12; n; D4),
+n = 8, 9, 10; the plain value of F(10; 8; D1) (b only), against 5d's stored ladder3 value -0.017 032 124 288 (dq_b); and
+Q = F(10; 10; D4) with b by ladder5 (nR 12, nq 12, nr 24, graded0 28) and chi_s' by ladder4q40 (nR 10, nq 12, nr 20, graded0 24,
+q_levels 40), against F(10; 10; D4) (dq).
+Check points (they enter neither V nor u): C16(n) = F(16; n; D4), n = 8, 9, 10; C11 = F(14; 11; D4), from the stored n = 10
+vectors joined with those of the 103 functions the n = 11 ladder adds (`eb_store.py ... --extra=10`), on an A built anew
+for the joined basis; C11's restriction to the n = 10 functions (C11_repro10).
+
+- Degree series at psi = S(14), D4: it ends at n*, the largest n in 8 to 10 such that every F(14; j; D4), j <= n, passes G1.
+  Steps t_n; tail T_deg = the larger in size of the geometric and the power-law tail (EC-1's `tail`, unchanged).
+- Depth series at n*: steps d_k, k = 1 to 4; T_d = d4 r_d/(1 - r_d), r_d = d4/d3.
+- psi at (n*, D4): s1 = F(12) - F(10), s2 = F(14) - F(12), s_max = max(|s1|, |s2|), U_deg = 2|t_n*| + |T_deg|. As EC-2: if
+  s_max <= 0.1 U_deg, T_psi = 0 and the psi part of u is 2 s_max (no sign test: chi_s' and the source both change with psi);
+  otherwise s1, s2 of the same sign and r_psi = s2/s1 < 0.9, T_psi = s2 r_psi/(1 - r_psi), psi part 2|s2| + |T_psi|.
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 rounding: noise <= 1e-8 (absolute) for every point used. Not EC-1's 1e-9: E_B is 17 times E_C, the trials' degree steps
+  (2.7e-6 at n = 8) put u near 1e-6 or more, and the noise enters u anyway.
+- G3 monotone: every t_n and d_k <= 1e-12 (nested responses, one psi, one chi_s').
+- G4 depth: 0 < r_d < 0.9 (unless converged). G5 degree: 0 < r < (n* - 1)/n* and 0 < r' < 1 (unless converged).
+- G6 quadrature: |dq| <= 1e-8, |dq_b| <= 1e-8, and the noise of Q at most 1e-8.
+- G7 the coefficient of chi_s' at (14; n*; D4) lies within 0.05 of 1 (5k's reasoning: chi_s' answers the 1/r12^3 term of the
+  source exactly, so a coefficient far from 1 means it does something else).
+- G8 psi: as above.
+- G9 psi check: s3 = C16(n*) - F(14; n*; D4) has |s3| <= the psi part of u, and C16(n*)'s noise is at most 1e-8.
+- G10 degree check: t_next = F(14; n* + 1; D4) - F(14; n*; D4) (C11 when n* = 10) has -|t_n*| <= t_next <= 1e-12; that point
+  lies at or above V - u; its noise is at most 0.1 u.
+- G11 reproduction: C11_repro10 equals F(14; 10; D4) within 1e-13; the n = 11 store has the same alpha and beta as the
+  n = 10 store (relative 1e-14), no function of it is in the n = 10 store, and both and the cached S(14) have the energy
+  string of the S(14) used with E_C's b (run 7).
+
+Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi; u = U_deg + (2|d4| + |T_d|) + (psi part) + |dq| + |dq_b|
++ d_noise, d_noise the largest noise of the points used. No comparison is made in this task until all my numbers are pushed.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
