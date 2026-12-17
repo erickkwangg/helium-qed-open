@@ -3562,3 +3562,48 @@ the recoil operator. My reading, to be checked in code before use:
 - Sizes for orientation (my values): −5E_B = +0.094, −5E_C = +0.005 5, −5E_D = +0.019 mα⁶ per unit m/M; the p₁·p₂ parts were
   about 0.1 per cent of E_v. So modest relative accuracy suffices beside E_v, E_vi (±57) and E_vii (−401).
 Then E_i (with the choice of 7c), then the mα⁶ recoil row (8aq: its He⁺(1s) part of E_i + ... + E_vi is zero). Rules first.
+
+## 8au. Run 24: E_ii to E_iv split into three parts; `derive_eii.py`; rule XBC-1 for the recoil cross terms (pushed before any solve with the new sources)
+
+Source: PYP16 v1 (`herecoil.tex`, fetched again on 2026-12-17 at 15:07 UTC); read in this run: eq. labels `10` (δ_M⟨X⟩), `47` to
+`51` (H_A^M to H_D^M) and the section "Final formula" from `Ei` to the start of `Ev`. With P²/2 = T + p₁·p₂ (P = p₁ + p₂, eq. `91`):
+E_ii = −5 E_B + D_B + X_B, E_iii = −5 E_C + D_C + X_C, E_iv = −5 E_D + D_D, where
+- −5 E_X is the T part of the first two terms (the change of the resolvent and of φ under H → H + λT): H → (1 + λ)T + V is H/(1 + λ)
+  in the dilated coordinates r/(1 + λ), and H_B, H_C, H_D are of degree 3 in inverse length, so E_X(λ) = (1 + λ)⁻⁵ E_X;
+- D_X is the p₁·p₂ part of the same two terms (the derivative of E_X under H → H + λ p₁·p₂, with E and φ moving: NOTES.md 8at);
+- X_B = 2⟨H_B G δ_M H_B⟩ and X_C = 2⟨H_C G δ_M H_C⟩, the third terms, with δ_M H_B, δ_M H_C the m/M terms of `49`, `50` (7b).
+`derive_eii.py` (SymPy, derive_pe.py's method; tests `tests/test_r3c_derive_eii.py`, each with a control that fails):
+(4), (5) (Z/2)(r₁/r₁³ ± r₂/r₂³) × P acting on an S state φ(r₁, r₂, r) is −i(r₁ × r₂)G_R with G_RB = (Z/2)[φ₂/(r₁³r₂) − φ₁/(r₁r₂³)],
+G_RC = (Z/2)[φ₂/(r₁³r₂) + φ₁/(r₁r₂³)]; (6) ∇₁·∇₂[(r₁ × r₂)f] = (r₁ × r₂)[∇₁·∇₂f − 2f_r/r], and the S form of ∇₁·∇₂f (for D_B, D_C
+later); (7) G_B, G_C, G_RB, G_RC scale as s⁻⁵ and Q_D as s⁻³ under the dilation, which is the degree-3 statement behind −5 E_X.
+`run_ebc.g_values` now takes 'RB' and 'RC' (tested against PYP16's operators applied in Cartesian coordinates by finite differences;
+G_RB is exchange-symmetric and G_RC antisymmetric for a triplet φ, so δ_M H_B φ lies in E_B's ³Pᵉ space and δ_M H_C φ in E_C's
+¹Pᵉ space; both share the spin factor of H_B, H_C, so their weights are 2/3 and 1/3, 5r). Sizes for orientation (my values, 8at):
+−5 E_B = +0.093 611, −5 E_C = +0.005 53, −5 E_D = +0.019; D_X and X_X not yet known.
+
+**Rule XBC-1 for X_B and X_C of 2³S** (`xbc_rule1.py`, tests `tests/test_r3c_xbc_rule1.py`). What I knew when I wrote it: every
+point of rules EB-1, EB-2, EC-1, EC-2 (E_B, E_C and their convergence), and nothing about X_B, X_C: no solve with a recoil source
+had been made. The 13 recoil-source stores (`xbc_store.py`, integrals only, no solve, no value) were started at 15:12 and 15:15 UTC,
+before this rule was written; S(10) to S(16) were solved again for them (`solve_states.py m single`).
+- F_X(m; n; Dk) = 2 w b_Xᵀ A⁻¹ b_R on run_ebc.ladder_basis(n, sign, Dk), ψ = S(m): w = 2/3, sign +1, b_X = b_B of the EB stores
+  (`eb_single_m_P_10_..._ladder4_ladder4q30_sum.npz`, its b only) for X_B; w = 1/3, sign −1, b_X = b_C of the EC stores
+  (`ebc_C_single_m_P_10_..._ladder4_b.npz`) for X_C; b_R by `xbc_store.py` (ladder4); A = (E S − H)π² exact (pe.py), E = ψ's
+  energy, 320-bit arb. No chi_s′: the cross term's error is a product of the errors of the two responses (Galerkin), and the
+  recoil source has no 1/r² part where the electrons meet. Noise of a point: the larger shift under two probes, relative 1e-13 on
+  every element of both b (seed 3).
+- Points: degree F(14; n; D4), n = 6 to 10; depth F(14; 10; Dk), k = 0 to 3; ψ F(10; 10; D4), F(12; 10; D4); quadrature
+  Fq = F(14; 10; D4) with both b on ladder5 (X_B: b_B of the EB-2 ladder5 store; X_C: b_C by `xbc_store.py C`). Check points,
+  in neither V nor u: C11 = F(14; 11; D4) (the n = 10 stores joined with the n = 11 extra stores, as EB-2 and EC-2 did) and
+  C16 = F(16; 10; D4).
+- Value V = F(14; 10; D4), no tail added (a cross term need not be monotone). u = u_deg + u_depth + u_psi + |dq| + noise:
+  u_deg = 2|t₁₀| + |t₁₀| r/(1 − r), r = |t₁₀/t₉| (t_n = F(14; n) − F(14; n − 1)); u_depth = 2|d₄| + |d₄| r_d/(1 − r_d),
+  r_d = |d₄/d₃| (d_k = F(14; 10; Dk) − F(14; 10; D(k−1))); u_psi = 2 max(|s₁|, |s₂|), s₁ = F(12) − F(10), s₂ = F(14) − F(12)
+  (rule EC-2's ψ bound, no ratio); dq = Fq − F(14; 10; D4); noise the largest of the points used. A direction whose last two
+  steps are both below 1e-10 in size counts as converged: its part is 2|last step| and no ratio is needed.
+- Guards (if one fails for a term, that term has no value; the next run writes a new rule and says it knows these points):
+  G1 noise ≤ 1e-8 for every point used; G2 degree |t₁₀| < |t₉| < |t₈| and r < 0.9 (unless converged); G3 depth r_d < 0.9
+  (unless converged); G4 |dq| ≤ 1e-8; G5 the stores agree (b_X and b_R on the same functions in the same order, the same energy
+  string, which equals the cache's; the n = 10 order is ladder_basis(10)'s; the joined n = 11 set is ladder_basis(11)'s);
+  G6 |C11 − V| ≤ u and |C16 − V| ≤ u.
+- Closeness to anything published or to the lead is not a criterion; no comparison is made in this task until all my numbers are
+  pushed. I will not change the rule after its points are in.

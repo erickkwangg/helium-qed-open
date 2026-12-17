@@ -91,8 +91,14 @@ def g_values(state, r1, r2, r, which):
     pr, p1, p2 = p["r"], p["1"], p["2"]
     if which == "B":
         G = (Z / 4) * pr / r * (1 / r2 ** 3 - 1 / r1 ** 3) - 0.75 * (p1 / r1 - p2 / r2) / r ** 3
-    else:
+    elif which == "C":
         G = -(Z / 4) * pr / r * (1 / r1 ** 3 + 1 / r2 ** 3) + 0.25 * (p1 / r1 + p2 / r2) / r ** 3
+    elif which == "RB":     # run 24: spatial d_M H_B = (Z/2)(r1/r1^3 + r2/r2^3) x P (PYP16 `49`), derive_eii.py (4)
+        G = (Z / 2) * (p2 / (r1 ** 3 * r2) - p1 / (r1 * r2 ** 3))
+    elif which == "RC":     # run 24: spatial d_M H_C = (Z/2)(r1/r1^3 - r2/r2^3) x P (PYP16 `50`), derive_eii.py (5)
+        G = (Z / 2) * (p2 / (r1 ** 3 * r2) + p1 / (r1 * r2 ** 3))
+    else:
+        raise ValueError(which)
     return G * nrm
 
 
@@ -138,8 +144,8 @@ def second_order(basis, sign, E, bs, prec=320):
     return vals
 
 
-WEIGHT = {"B": 2.0 / 3.0, "C": 1.0 / 3.0}
-SIGN = {"B": +1, "C": -1}
+WEIGHT = {"B": 2.0 / 3.0, "C": 1.0 / 3.0, "RB": 2.0 / 3.0, "RC": 1.0 / 3.0}
+SIGN = {"B": +1, "C": -1, "RB": +1, "RC": -1}    # RB, RC (run 24): the recoil sources share the spin factor of B, C
 
 
 def run(state_path, which, omega, pairs, quad="std", deep=(), deepcap=3):
