@@ -2120,6 +2120,21 @@ Reading, after the outcome (no change to the rule):
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
   checks of PYP16's contact operators and of the recoil terms of H_B and H_C. Not started.
+- **Plan for ln k₀ (run 14; nothing computed; to be fixed as a rule before any helium point).**
+  1. Definitions from the sources first, with their equation labels: the mα⁵ operator and the definition of ln k₀ (the
+     unit inside the logarithm) in PPY17 (arXiv:1704.06902v4) and P06; the normalization D = <p (H - E) p> =
+     2 pi Z <delta(r1) + delta(r2)>, p = p1 + p2 (a commutator identity, to be checked in SymPy).
+  2. Method, not the pseudostate sum: the integral over the photon energy k. With J(k) = <psi| p (H - E + k)^-1 p |psi>,
+     sum_n |p_n|^2 e_n ln e_n = lim_K [D ln K - int_0^K dk (<p^2> - k J(k))], so ln k₀ follows from J(k) on a k grid:
+     Gauss-Legendre below a split point; above it the large-k form <p^2> - k J(k) = D/k + c k^(-3/2) + ..., its leading
+     coefficients derived in SymPy (hydrogen first), the rest fitted, and the spread of the tail models taken into u.
+  3. Code: a ³P° basis (vector functions r1 phi(1, 2) - r2 phi(2, 1), phi Hylleraas), exact S and H from the S7
+     integrals as pe.py does for ³Pᵉ, derived in SymPy first; a ladder of exponents, since at large k the response sits
+     within about 1/sqrt(2k) of a nucleus; the projections of p psi exact.
+  4. Validation before helium: hydrogen 1s (known to many digits; cite the source when used) and two non-interacting
+     electrons; on one basis the k integral and the pseudostate sum must agree (two code paths).
+  5. Then rule LK-1 (basis ladder, k grid, split point, tail model; u from the basis direction, the k quadrature and the
+     tail models), pushed before its points; then the mα⁵ row with my own expectation values.
 - **P06 Table II, re-transcribed blind (run 2):** `p06_table2_r3c.yaml`, all four columns, from the v3
   LaTeX source (table label TBL2), committed in 9f05c94 before the lead's transcription was opened. In
   each column the rows add up to the printed subtotal and total within 1 in the last digit. Then
