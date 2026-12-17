@@ -2650,3 +2650,51 @@ Each item gets a rule pushed before its points; the comparisons come last.
    or taken from the paper.
 - ln k₀ (6s): three quarters of its u is the K₀ = 3000 to 10⁴ step at ω = 7. A K₀ = 3 × 10⁴ point at ω = 8 (the dense ladder reaches
   κ = 5120) would show whether the tail-model term can be cut; not needed for the comparison with u as it is.
+
+## 8d. Rule MR4-1 for the mα⁴ recoil row of 2³S (run 18; fixed and pushed before any of its points)
+
+Sources (run 18). PYP21 = arXiv:2103.01037**v2** (`hea7lamb_v2.tex`, fetched 2026-12-17). Its sixth table (source label
+`tab:5`, caption "Breakdown of theoretical contributions to the ionization (centroid) energies ... in MHz") has the columns
+(m/M)⁰, (m/M)¹, (m/M)², (m/M)³ of the expansion of its eq. labels `04` and `05`: E = Σ_i α^i E⁽ⁱ⁾(m/M),
+E⁽ⁱ⁾ = E^(i,0) + (m/M) E^(i,1) + .... So "the mα⁴ recoil row" is α⁴ (m/M) E^(4,1) mc², in m/M (not μ/M). I printed the table's
+layout with every digit masked: the signs show that each row is He(2³S) minus He⁺(1s) (the α² (m/M)⁰ entry is negative), as
+in P06's Table II. PYP21 takes the theory to mα⁶ from PPY17 (arXiv:1704.06902v4, `helsum.tex`), whose display after eq. label
+`e23` and `10` gives, with δ_M H = P²/2, P = −p₁ − p₂ (eq. label `10`):
+E^(4,1) = 2⟨H⁽⁴⁾ (E − H)'⁻¹ δ_M H⟩ + ⟨δ_M H⁽⁴⁾⟩, H⁽⁴⁾ = −(p₁⁴ + p₂⁴)/8 + (Zπ/2)[δ³(r₁) + δ³(r₂)] + πδ³(r) − (1/2)p₁^i(δ^ij/r + r^i r^j/r³)p₂^j,
+δ_M H⁽⁴⁾ = (Z/2) Σ_a p_a^i (δ^ij/r_a + r_a^i r_a^j/r_a³) P^j (spinless nucleus; spin terms do not enter the centroid).
+
+Reading (mine, stated so it can be checked). The operator O_a^ij = δ^ij/r_a + r_a^i r_a^j/r_a³ is transverse (∂_i O^ij = 0), so
+p_a^i O_a^ij P^j is hermitian and, for real ψ, ⟨δ_M H⁽⁴⁾⟩ = −(Z/2) Σ_a ∫ ∇_aψ·O_a·(∇₁ + ∇₂)ψ = −Z[R11 + R12] with
+R11 = ∫ ∇₁ψ·O₁·∇₁ψ and R12 = ∫ ∇₁ψ·O₁·∇₂ψ (normalized; the a = 2 terms equal the a = 1 terms by exchange). δ_M H = T + p₁·p₂ with
+T = (p₁² + p₂²)/2, so the cross term splits into a normal part N and a mass-polarization part M. For an exact eigenfunction,
+H + xT = (1 + x)T + V has eigenfunctions ψ(r/(1 + x)), so N = −4⟨−Σp_a⁴/8⟩ − 3⟨(Zπ/2)Σδ³(r_a) − OO/2⟩ = ⟨p₁⁴⟩ − (3Z/4)Q1 + (3/2)⟨OO⟩
+(run 1's quantities, section 3). The πδ³(r) term is zero for a triplet, also in first order (p₁·p₂ and T keep ψ antisymmetric).
+He⁺(1s): the same formulas give N = 5Z⁴/2 − 3Z⁴/2 = Z⁴ and ⟨δ_M H⁽⁴⁾⟩ = −(Z/2)·2Z³ = −Z⁴, so E^(4,1)(He⁺ 1s) = 0 (to be checked in
+SymPy in this run's tests; the same code gives Z⁴(n − 1)/(2n⁴) for a hydrogen-like ns state, which is the m/M term of the
+reduced-mass Dirac formula with its −μ²(f − 1)²/(2(m + M)) term as I remember it; not re-read from a source here).
+So the row is E41 = E^(4,1)(He 2³S) − 0.
+
+Points (`recoil4.py`, this run), for ψ = S(Ω), Ω = 8, 10, 12, 14, 16 (run 1's single pair, cached vectors x), quadrature 'std'
+of section 2, and Ω = 12 also on 'fine':
+- N_s(Ω) = ⟨p₁⁴⟩ − (3Z/4)Q1 + (3/2)⟨OO⟩ from this run's pass (it must reproduce run 1's values; G4).
+- Response vectors x'_A = −(H − ES)⁺(A − ⟨A⟩S)x for A = T and A = P = p₁·p₂, from exact rational H, S, T (the S8 solver's element
+  routine) and P (`mpol.py`), by the bordered system [[H − ES, Sx], [xᵀS, 0]] solved in 512-bit arb, E = xᵀHx/xᵀSx.
+- N_r(Ω) = 2⟨H⁽⁴⁾(E − H)'⁻¹ T⟩ and M_r(Ω) = 2⟨H⁽⁴⁾(E − H)'⁻¹ p₁·p₂⟩, each as 2[B(ψ, φ) − ⟨H⁽⁴⁾⟩⟨ψ|φ⟩]/⟨ψ|ψ⟩, with φ the function of x'_A
+  and B the symmetric bilinear form of H⁽⁴⁾ on the same quadrature (p⁴ as ∇₁²ψ ∇₁²φ, OO symmetrized, δ³(r₁) by the
+  one-dimensional rule of section 2).
+- R11(Ω), R12(Ω) by quadrature in two forms: Cartesian (frame of section 2), and from the partials in (r₁, r₂, r) with the
+  direction cosines K1, K2, K3 of `mpol.py` (the formula checked in SymPy against Cartesian derivatives in this run).
+- E41(Ω) = N_s + M_r − Z(R11 + R12).
+
+Value: V = E41(16). u = max(2|E41(16) − E41(14)|, |N_r(16) − N_s(16)|) + |E41_fine(12) − E41_std(12)|: twice the last basis step,
+or the spread of the two paths of the normal part if larger (PREREGISTRATION.md section 2), plus the quadrature check.
+Guards (if one fails, no value; not changed after the points are in):
+- G1: |E41(12) − E41(10)| > |E41(14) − E41(12)| > |E41(16) − E41(14)|.
+- G2: the response vectors are right: at every Ω, xᵀ(P − ⟨P⟩S)x'_P / xᵀSx equals run 17's second-order e2(Ω)
+  (`out/mp_points_Ω.json`) within 1e-12, and the quadrature ⟨ψ|φ⟩/⟨ψ|ψ⟩ is below 1e-10 in size for both responses.
+- G3: the Cartesian and partials forms of R11 and of R12 agree within 1e-10 at every Ω.
+- G4: ⟨H⁽⁴⁾⟩ of this pass equals run 1's E4(Ω) (`out/eq_single_Ω_std.json`) within 1e-10 at every Ω.
+- G5: |N_r(Ω) − N_s(Ω)| shrinks from Ω = 12 to 14 to 16.
+What it cannot see: a second exponent pair (as for every first-order quantity of run 1), and any error common to N_s and N_r.
+A diagnostic, not a guard: the second-order T energy xᵀ(T − ⟨T⟩S)x'_T/xᵀSx, which tends to E for an exact eigenfunction.
+Nothing is compared with the lead or a paper in this rule; the conversion to MHz waits for the comparison script.
