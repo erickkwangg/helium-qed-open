@@ -1159,6 +1159,36 @@ Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi; u = U_deg + 
 with U_psi = 2 s_max (small psi) or 2|s2| + |T_psi| (otherwise). The check points enter neither V nor u. No
 comparison is made in this task until all my numbers are pushed.
 
+## 5k. Run 8: a singular response function for E_B (route (b) of 5e, in variational form); a trial, criteria fixed before its points
+
+Method (`eb_sing.py`; tests `tests/test_r3c_eb_sing.py`). Write E_B's electron-electron source part as G_B2 = -2B/r³ with
+B = (3/8)(psi_1/r1 - psi_2/r2), and add to the P-even response basis (sign +1) one function with a free coefficient:
+chi_s = (r1 x r2) y_s, y_s = B/r. By derive_pe.py's identity, (E - H)[(r1 x r2) y] = (r1 x r2)[(E - H) y + y_1/r1 +
+y_2/r2 + 2y_r/r]; for y = B/r the radial Laplacian gives only B_rr/r (1/r is harmonic) and 2y_r/r = 2B_r/r² - 2B/r³.
+So (E - H) chi_s carries exactly the 1/r³ term of G_B, for any psi (SymPy check in the test). What is left of the source
+grows like 1/r² in G, as E_C's whole source does (5e), and E_C converges much faster (5i: ratios 0.61 to 0.66).
+B is even under exchange, so chi_s lies in E_B's space. Its matrix elements are by quadrature, with the gradient form of
+K = H - E (formula in `eb_sing.py`; it needs psi's second partials, which ops.py has). Checks, all passing:
+(1) for ordinary P-even functions (both signs, a steep pair included) the quadrature form equals pe.py's exact
+pi² (H - E S): relative 5e-12 on the test rule, 9e-16 on a finer one; (2) for chi_s itself, k(f_k, y_s) equals the
+non-symmetric form Int w [(H_eff - E) f_k] y_s within 1e-8 (Green's identity; no boundary term survives);
+(3) the augmented solve reproduces the plain one when the added function is an ordinary basis function, and adding
+chi_s lowers the value on a small basis, as it must. With chi_s added the value still falls as the basis grows.
+
+Trial (`eb_trial.py`; a diagnostic, no value of E_B is formed): psi = S(10), the ladder of 5d (n = 6, 7, 8 with the pair
+10240), b by ladder3 as in 5d, chi_s's elements by ladder3 with q_levels = 30 (panels toward q = 1 down to 2^-30, for the
+log singularity of k(y_s, y_s) at coalescence), and at n = 8 again by a finer rule. What will be read:
+1. The plain values reproduce 5d (-0.016 472 030 5, -0.016 788 313 6, -0.017 032 124 3) within 1e-12.
+2. At each n the value with chi_s is below the plain one (it must be).
+3. The degree steps with chi_s and their ratio. 5e and the reasoning above predict steps at least 5 times smaller than
+   the plain ones (-3.2e-4, -2.4e-4) and a ratio clearly below the plain 0.77, near E_C's 0.6. If not, this route does
+   not cure the slow convergence, and rule EB-1 must use another (5e (a)).
+4. The coefficient of chi_s in the solution: near 1 (within 10 per cent at n = 8), because the basis cannot hold the
+   1/r12 part and chi_s answers the 1/r³ term of the source with coefficient exactly 1.
+5. Noise: relative 1e-13 on b, a_k, alpha and beta moves each value with chi_s by less than 1e-9.
+6. Quadrature: the finer rule moves the n = 8 value with chi_s by less than 1e-8.
+Rule EB-1 (next run) will say that it knows these points.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
