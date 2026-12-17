@@ -118,3 +118,10 @@ def test_eiv_row_form():
     out = eiv_row.form({"V": -0.004, "u": 3e-6}, {"value": 0.001, "u_value": 2e-5})["E_iv"]
     assert out["value"] == pytest.approx(0.02 + 0.001, rel=1e-14) and out["u"] == pytest.approx(1.5e-5 + 2e-5, rel=1e-14)
     assert eiv_row.form({"V": -0.004, "u": 3e-6}, {"value": None})["E_iv"]["value"] is None
+    # run 28: rule DD-2's value replaces DD-1's when DD-2 gives one, and only then
+    dd1 = {"value": 0.001, "u_value": 2e-5}
+    out = eiv_row.form({"V": -0.004, "u": 3e-6}, dd1, {"outcome": "value", "V": -0.0008, "u": 4e-6})["E_iv"]
+    assert out["value"] == pytest.approx(0.02 - 0.0008, rel=1e-14) and out["u"] == pytest.approx(1.5e-5 + 4e-6, rel=1e-14)
+    assert "D_D (DD-2)" in out["parts"]
+    out = eiv_row.form({"V": -0.004, "u": 3e-6}, dd1, {"outcome": "no value: G1 noise", "rejected V": -0.0008})["E_iv"]
+    assert out["value"] == pytest.approx(0.021, rel=1e-14) and "D_D (DD-1)" in out["parts"]

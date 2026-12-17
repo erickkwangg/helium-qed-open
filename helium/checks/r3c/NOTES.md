@@ -4220,3 +4220,52 @@ the lead's E_iv; the rule below is that code.)
 - Then E_iv = −5E_D + D_D (8au; `eiv_row.py` takes DD-2's D_D when it gives a value), and claim P-120 is updated.
 - Closeness to anything published or to the lead is not a criterion, and no comparison is made in this task until all my
   numbers are pushed. I will not change the rule after its points are in.
+
+## 8bl. Run 28: rule DD-2's stores and points (written after the push of 8bk)
+
+Stores (`dd_sing_store.py`, integrals only, one BLAS thread each), from 19:15:38 UTC: S(14) cross on de_set(11) in six parts
+(840 to 880 s for the four kind-1 parts, 1170 s for the two kind-3 parts; merged at 19:49:36 by `merge-cross`, which checks that
+the parts cover de_set(11) in order and carry the same strings), S(14) family blocks in two parts (865 s, 883 s; summed at
+19:45:02); S(10) on de_set(6) by ladder4q40 (1148 s); S(12) family blocks (1225 s); S(12) cross part 0 of 2 (987 s); S(10)
+family blocks (1122 s); S(12) cross part 1, S(10) cross parts 0 and 1 and S(10)'s ladder4q40 family blocks in two parts
+(all five from 20:00, done by 20:17:31; merged at 20:16 to 20:17:46; the part files were then deleted). The single-process timing (2.1 s per function on the whole rule) did not hold with four to nine
+processes on four cores: each ran two to three times slower (they share the memory bandwidth), and the fast test set ran beside
+them for 17 minutes. At 19:36 the jobs not yet started were reordered, longest first, and at 20:00 the last five were started
+together; no store's definition changed. `dd_rule2.py points` (from 19:21:14) built the exact S, H and K on the 728 functions of
+de_set(11) in 1739 s and formed S(14)'s points (Ω = 4 to 11, all border subsets) in 88 s once its stores were merged, the other points by 20:17:49 (`out/dd_rule2_points.json`; `apply`: `out/dd_rule2.json`).
+Estimates, mα⁶ per unit m/M, the atom's level, weight 1/3 included.
+
+**Outcome: no value. G1 and G5 fail**; every other guard passes (G2′, G3, G4, G6, G7, G8).
+
+| ψ = S(14), m = 8 | Ω = 4 | 5 | 6 | 7 | 8 | 9 | 10 (base) | 11 (C11, check) |
+|---|---|---|---|---|---|---|---|---|
+| D_D | −0.000 757 655 | −0.000 757 515 | −0.000 757 375 | −0.000 757 369 | −0.000 757 404 | −0.000 757 380 | −0.000 757 421 | −0.000 757 426 |
+| step (1e-9) | | +140 | +140 | +6 | −35 | +24 | −41 | −4.6 |
+| probe noise | 3.4e-8 | 6.6e-8 | 7.2e-9 | 2.6e-8 | 4.9e-8 | 9.7e-9 | 3.2e-7 | 2.0e-7 |
+
+- G1 fails: the largest probe noise of the points used is 3.2e-7 (the base point), against 0.1 u = 7.6e-8. The rule's u (rejected)
+  is 7.6e-7: degree 4.1e-7 (10 × |t₁₀|), m 2.5e-8 (m steps −6.4e-8, −1.3e-8, +1.1e-10 at Ω = 10), ψ 1.4e-8 (steps −6.9e-9,
+  +5.7e-9, small), dq 5.4e-11, noise 3.2e-7. Rejected V = F(14; 10; 8) = −0.000 757 421 309. As for D_B at n = 11 and 12 (8bg, 8bi),
+  the probe noise of the bordered system grows at the largest bases (here 32 border functions); it measures conditioning, and
+  D_D's steps are now smaller than it.
+- G5 fails, on the S(14) and S(12) stores only: b and b₁ against the DD-1 stores differ by 7.7e-11 and 3.3e-10 norm-relative for
+  S(14) (5.2e-13 and 2.5e-12 for S(12); limit 1e-13), and K[ψ]'s a against ED-2's stores by 1.3e-10 relative for S(14) (1.5e-12
+  for S(12); limit 1e-12). Everything else agrees: S(10)'s b, b₁, a, β and α to 1.5e-14 or better on both rules, β and α of
+  S(14) and S(12) to 2e-13, every energy, k and family string exactly. My reading: the caches of S(14) and S(12) rebuilt in this
+  run (`solve_states.py`) carry the same energy strings as before but eigenvectors that differ in the last digits that inverse
+  iteration fixes, about 1e-10 relative for S(14); every element linear in ψ moves by that much. Not checked further in this run.
+- Passing: G2′ t₁₁ = −4.6e-9 (limit 6.1e-8); G6 C11 − V = −4.6e-9; G4 dq = +5.4e-11; G3 ψ small; G8 |μ₈| = 1.1e-10; G7 the
+  K_8[ψ]-only E_D reproduces rule ED-2's points and the plain D_D and E_D reproduce rule DD-1's points within their limits.
+- E_iv is unchanged (`eiv_row.py` keeps DD-1's D_D; `out/eiv.json` rewritten, same values). Claim P-120 gets a note.
+
+Reading (no value; nothing here is used as one): with both families the derivative moves by less than 3e-7 from Ω = 4 to 11, and
+every point (the ψ and quadrature points too) lies within 3e-7 of −0.000 757 4. That is 3.7e-5 below DD-1's D_D, inside DD-1's
+u (6.3e-5), and 4 to 5e-5 above the values 8bb's diagnostic implied (−0.000 80 to −0.000 81). So DD-1's interval was not too
+small after all, and the diagnostic overestimated the plain basis's tail for D_D. (8bc's diagnostic for D_B was right; DX-4
+confirmed it.) E_iv with such a D_D would be near 0.018 486 7.
+
+What a rule DD-3 could use (for the next run to decide; it knows every DD-2 point): the noise part and G1 from the real input
+error (every input on a second rule pair, as DX-4's C11′ and C12′; probe noise reported, not used), and G5 against stores made
+from the same caches (or a recorded tolerance for rebuilt states, with the reason). The stores of this run can be reused: S(10),
+S(12) and S(14) are rebuilt by `solve_states.py` with the same energy strings, and the next run's G5 has to say how it treats
+them.

@@ -2719,3 +2719,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: D_D, the matching piece of E_iv, with the same special functions; then E_i and the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 20:19 UTC — R3c Blind check of the W2 lower orders (run 28)
+- Did:
+  - CI first: the last full run on main had failed only because one of its four parts was cancelled at 18:18, with every test so far passing. Nothing to fix. The next full run passed.
+  - Worked on D_D, the piece of E_iv that comes from the mass-polarization operator p₁·p₂. (E_iv is one of the seven parts of PYP16's correction at order mα⁶ for the nucleus's finite mass.) Run 25 had found that its uncertainty was very likely too small: the basis lacked the special functions for the point where the electrons meet.
+  - Added two families of those functions: 16 built on the 2³S state and 16 on its first-order change. D_B needed the same pair, one function each (runs 26 and 27).
+  - New code, 12 tests: all their matrix elements in one pass, checked against the older code that handles one family; and the solver for the enlarged system, checked against a direct formula and a numerical derivative.
+  - Rule DD-2, pushed at 19:21 UTC before any of its points. Its uncertainty allows ten more basis steps of the present size, as the D_B rule did. It adds a check one basis size further out, at a point nobody had seen.
+  - Computed its integrals on four cores from 19:15 UTC, and its points as the integrals came in. All were done at 20:18.
+  - Tests: the fast set, 923 passed, 6 skipped. My new and changed test files (17 tests) passed in full.
+- Found:
+  - **Rule DD-2 gives no value.** Two checks failed.
+  - The first: tiny random changes of the inputs move the largest points by 0.000 000 32. The rule allows a tenth of its uncertainty, 0.000 000 076. With 32 extra functions the system is badly conditioned, as D_B's was in run 27.
+  - The second: two of the three wave functions, rebuilt this run, differ from the earlier ones in about the 10th digit. So a few stored numbers differ by more than my limit (1 part in 10¹³ or 10¹²).
+  - Still, every point lies within 0.000 000 3 of D_D = −0.000 757 4. That is inside run 25's range (−0.000 720, u = 0.000 063). It is far from the −0.000 80 my run-25 check had predicted. So claim P-120's warning that its u is too small looks wrong; the claim now says so. Not a value yet.
+  - With this D_D, E_iv would be near 0.018 486 7. E_iv itself is unchanged.
+  - **Blindness breach.** A search of the test folder for one of my file names also printed three lines of a lead test file. They hold the lead's E_iv and a published value. So my check of E_iv can no longer be blind. The rule's code had been written before, and I pushed it unchanged. D_D enters only E_iv, so nothing else is affected.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule DD-3 for D_D, written knowing these points. It will measure the inputs' real errors on a second, finer integration grid, as the D_B rule did, and say in advance how it treats rebuilt wave functions. Then E_i, then the mα⁶ recoil row. The comparisons come last, with E_iv marked not blind.
+- Status: in progress (a task of many runs)
