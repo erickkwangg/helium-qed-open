@@ -3225,3 +3225,40 @@ PYP16 v1 (`herecoil.tex`), section "Final formula": E_recoil = E_i + ... + E_vii
   differentiated under P²/2 (the derivative path of 8w carries over to those bases); E_i also needs the choice of 7c.
 - Order, cheapest first: E_vii; then E_v and E_vi; then E_ii to E_iv; then E_i. Then the mα⁶ recoil row as a whole (PYP21's sixth
   table, column (m/M)¹), saying for each of the seven parts what its He⁺(1s) part is and whether it is computed or taken from the paper.
+
+## 8ag. Run 22: how E_vii is formed (fixed and pushed before it is formed; nothing computed)
+
+Source: PYP16 = arXiv:1610.04060v1 (`herecoil.tex`, fetched again on 2026-12-17 at 13:41 UTC). Read in this run, by line range
+only: its sections "Notations" and "NRQED approach" (eq. labels `09`, `10`, `03`, `04`, `06`, `07`, `08`), eq. labels `47` to `58`,
+and the section "Final formula" (`Ei` to `Evii`). No table was printed (the tables are at the end of the source, after its line
+1905; I first listed their line ranges so as to avoid them). A list of the source's `\label` lines, filtered through `grep -v '&'`,
+also printed the introduction's measured 2³S–2³P centroid (an experimental value, known) and nothing else with a number.
+- Units: eq. labels `03` and `04` write E_M^(6) = E^(6) + (m/M)δ_M E^(6) + O((m/M)²), and the paper derives δ_M E^(6) for triplet
+  states as E_recoil = E_i + ... + E_vii. So E_vii is a coefficient of (m/M)mα⁶ (that is, of α⁶m²/M), with the operators in atomic
+  units (m = 1), as in eq. label `48`. It is the recoil part of the level energy of the atom; no He⁺ term is in E_recoil.
+- Definitions (section "Notations"): X_M = X + (m/M)δ_M X; δ_M⟨X⟩ = ⟨φ|(P_I²/2)(E − H)'⁻¹X|φ⟩ + c.c. = 2⟨(P²/2)(E − H)'⁻¹X⟩
+  (eq. label `10`), with φ, E, H of infinite nuclear mass, P_I = −P, P = p₁ + p₂.
+- E_vii = ⟨δ_M H₈ + δ_M H₉⟩ + δ_M⟨H₁₀ + H₁₁⟩ (eq. label `Evii`). H₈^M and H₉^M are already of first order in m/M, so only their
+  m/M coefficient enters, with φ: c₈D + c₉D, D = Σ_a⟨δ³(r_a)⟩. H₁₀^M and H₁₁^M carry no m/M of their own (eq. labels `57`, `58`), so
+  only the change of φ enters: (c₁₀ + c₁₁)δ_M D.
+- δ_M D: P²/2 = T + p₁·p₂ with T = (p₁² + p₂²)/2. The T part is the dilation of 8l (`derive_dilation.py`: under H + xT, ψ is
+  dilated by s = 1 + x and ⟨δ³⟩ scales as s⁻³), so 2⟨T(E − H)'⁻¹D⟩ = −3D. The p₁·p₂ part, 2⟨p₁·p₂(E − H)'⁻¹Σ_aδ³(r_a)⟩, is rule
+  MR5-2's dD (8o; the same (E − H)' and the same factor 2). So **δ_M D = dD − 3D**, and
+  **E_vii(2³S) = (c₈ + c₉)D + (c₁₀ + c₁₁)(dD − 3D).**
+- Coefficients of Σ_aδ³(r_a), units mα⁶, Z = 2: c₈ = πZ³(4 ln 2 − 7/2) and c₉ = πZ²(35/36 − 448/(27π²) − 2 ln 2 + 6ζ(3)/π²), the
+  forms that reproduce hydrogen (7a, fixed in run 16); c₁₀ = πZ²(139/32 − 2 ln 2 + 5/48) and c₁₁ = (Z/π)(−4358/1296 − (10/27)π² +
+  (3/2)π² ln 2 − (9/4)ζ(3)), as printed (7a: they reproduce hydrogen as printed).
+- He⁺(1s), for the row of PYP21's sixth table: one electron, P = p, P²/2 = T, so δ_M⟨δ³⟩ = −3Z³/π (the reduced-mass factor
+  (1 + m/M)⁻³ at first order) and E_vii(He⁺) = (c₈ + c₉ − 3c₁₀ − 3c₁₁)Z³/π. Before use, a SymPy check that this equals the m/M-linear
+  part of the hydrogen terms of 7a (CODATA 2006: D₆₀, the radiative recoil, and A₅₀, V₅₀, B₄₀, each with (m_r/m)³ on ⟨δ³⟩); a
+  control without the −3 must fail.
+- Reported (`e7_row.py` -> `out/e7_row.json`): E_vii(2³S), PYP16's quantity; E_vii(He⁺ 1s); the row He(2³S) minus He⁺(1s), as the
+  mα⁵ recoil row (8l); each split into its four parts. As a labelled alternative only, not a value: the same with c₈ and c₉ as
+  printed (without the π), because at comparison time one must see which form PYP16's numbers used (7a).
+- Inputs: D = Q1/(2π) (run 1, S(16), `results_m6.json`) and dD (rule MR5-2, `out/m5r_rule2.json`). u = |∂E/∂D|u_D + |∂E/∂dD|u_dD,
+  added linearly; the coefficients are exact. No new numerical point and no basis work, so no rule with guards: the inputs' rules
+  already hold. An estimate.
+- Blindness: E_vii is **not blind**. Breach 7 (run 4) showed me the lead's E_vii with its u and that it agrees with PYP16's table;
+  breach 10 (run 21) showed me PYP16's printed E_vii row (two numbers) and I noticed then that rough sizes of two of my terms did not
+  match it. I have not looked at those numbers again, and I do not recall them. The formula above is fixed from the paper's text
+  and definitions; the only choice in it, the π in c₈ and c₉, was fixed in 7a (run 16), before breach 10.
