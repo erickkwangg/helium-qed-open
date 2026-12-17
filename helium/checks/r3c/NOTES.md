@@ -3301,3 +3301,15 @@ Plan (each step under a rule written and pushed before its points):
 3. E_v and E_vi by `pyp16_ev.py`'s tables; u per direction as before. Their He⁺(1s) parts: to be fixed from the paper's text
    (its section on the hydrogen limit) in a note pushed before they are formed.
 Blindness: not blind as to their relative size (breach 8: the lead's E_v and E_vi cancel to about two per cent).
+
+## 8aj. Run 22: `dq_pol.py` (step 1 of 8ai) and what its first point is checked against (written before that point finished)
+
+`dq_pol.py` (tests `tests/test_r3c_dq_pol.py`, slow, 4 tests, passed): dQ_i = 2⟨p₁·p₂(E − H)'⁻¹Q_i⟩ for the 27 operators of
+E_v by polarization of `ops.py`'s quadratic forms, ⟨ψ|Q|φ⟩ = [q(ψ + tφ) − q(ψ − tφ)]/(4t), with t chosen so that t²⟨φ|φ⟩ =
+⟨ψ|ψ⟩, φ = x′_P from the same bordered solve as `m5rec.py`, and δ_M⟨Q_i⟩ = −k_i⟨Q_i⟩ + dQ_i. Tested on a tiny made-up state:
+the polarized forms do not depend on t (to 1e-11 of each form), the polarized ⟨a|4πδ(r₁)|b⟩ equals `recoil4.delta_bilinear`
+(to 1e-12), and a non-quadratic control does depend on t.
+The first helium point, `dq_pol.py point 8 std` (S(8), started at 13:53:45 UTC), is a code check, not a value. It passes if:
+(a) dQ₁ equals 2π·dD and dQ₉ equals dR3 of rule MR5-1's point `out/m5r_point_8_std.json` (direct bilinears, other code) within
+1e-9 relative; (b) every ⟨Q_i⟩ equals run 1's `out/eq_single_8_std.json` within 1e-10 relative; (c) the quadrature overlap
+|⟨ψ|φ⟩|/⟨ψ|ψ⟩ is at most 1e-10. Its dQ_i are not read for a value; a rule for them (Ω series, probes, a fine point) comes first.
