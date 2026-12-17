@@ -10,6 +10,9 @@ Every file records the energy string of psi and the (kind, a, b, c) of its funct
     python helium/checks/r3c/ed_store.py ab M RULE LO HI JMAX [I N]
     python helium/checks/r3c/ed_store.py alpha M RULE JMAX
     python helium/checks/r3c/ed_store.py join M RULE LO HI JMAX N
+Run 14 (NOTES.md 5ai): 'abo' is 'ab' on the functions of de_set(OMAX) instead of de_set(9), for the degree-10 functions:
+    python helium/checks/r3c/ed_store.py abo M RULE LO HI JMAX OMAX
+(for hi <= 9 the subset and its order are the same as with de_set(9): de_set lists kind 1 by total degree, then kind 3.)
 """
 import json
 import os
@@ -42,9 +45,9 @@ def state_path(m):
     return os.path.join(HERE, "cache", f"2S3_single_{m}.json")
 
 
-def subset(lo, hi, part=None, nparts=None):
-    """The functions of de_set(OMEGA_MAX) with lo <= a + b + c <= hi (in de_set's order), or part i of n contiguous parts."""
-    full = de.de_set(OMEGA_MAX, *PAIR)
+def subset(lo, hi, part=None, nparts=None, omega_max=OMEGA_MAX):
+    """The functions of de_set(omega_max) with lo <= a + b + c <= hi (in de_set's order), or part i of n contiguous parts."""
+    full = de.de_set(omega_max, *PAIR)
     sel = [(k, f) for k, f in full if lo <= f.a + f.b + f.c <= hi]
     if nparts is None:
         return sel
@@ -71,11 +74,12 @@ def _energy(m):
         return json.load(fh)["energy"]
 
 
-def store_ab(m, rule, lo, hi, jmax, i=None, n=None, quad=None, j0=1):
-    """j0 > 1 (run 13's sixth trial, NOTES.md 5ag): only the dampings j0..jmax; b is stored too, as a consistency check."""
+def store_ab(m, rule, lo, hi, jmax, i=None, n=None, quad=None, j0=1, omega_max=OMEGA_MAX):
+    """j0 > 1 (run 13's sixth trial, NOTES.md 5ag): only the dampings j0..jmax; b is stored too, as a consistency check.
+    omega_max (run 14): the functions are taken from de_set(omega_max)."""
     t0 = time.time()
     state = ops.load_state(state_path(m))
-    basis = subset(lo, hi, i, n)
+    basis = subset(lo, hi, i, n, omega_max)
     quad = ops.rule(**eb_store.QUADS[rule]) if quad is None else quad
     b = run_ed.b_vector(state, basis, quad)
     ay, az, beta = ed_sing.a_beta_damped(state, basis, quad, family(jmax, j0))
@@ -123,6 +127,10 @@ if __name__ == "__main__":
         m, rule, lo, hi, j0, jmax = (int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]),
                                      int(sys.argv[7]))
         print(json.dumps(dict(zip(("path", "seconds"), store_ab(m, rule, lo, hi, jmax, j0=j0)))), flush=True)
+    elif cmd == "abo":                                  # ab on de_set(OMAX): abo M RULE LO HI JMAX OMAX (run 14)
+        m, rule, lo, hi, jmax, omax = (int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]),
+                                       int(sys.argv[7]))
+        print(json.dumps(dict(zip(("path", "seconds"), store_ab(m, rule, lo, hi, jmax, omega_max=omax)))), flush=True)
     elif cmd == "alpha":                                # alpha M RULE JMAX [I N]
         i, n = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (None, None)
         print(json.dumps(dict(zip(("path", "seconds"), store_alpha(int(sys.argv[2]), sys.argv[3], int(sys.argv[4]),

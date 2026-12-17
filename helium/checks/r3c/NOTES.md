@@ -2000,6 +2000,67 @@ stands; 3 passes, so the "another family" branch does not apply either. Reading,
   S(10) by this run's code path (S(10) solved again, `solve_states.py 10 single`), and alpha_family for j <= 7 for S(10),
   S(12), S(16). Those that finished in this run are committed in `out/b_vectors/`; the run's TASKS.md entry lists them.
 
+## 5ai. Rule ED-2 for the value of E_D (run 14; fixed and pushed before any of its new points)
+
+What I knew when I wrote it: every E_D point so far (5t to 5ah): rule ED-1's points and outcome (5af; it failed on its m check),
+the grid F(14; Omega <= 8; m <= 6) (`ed_mgrid.py`), trial 6's grid F(14; Omega <= 8; m <= 8) (5ah: at Omega 8 the steps in m to
+6, 7, 8 are -0.235, -0.146, -0.0005 in 1e-6; the degree steps at m = 8 are -14.88, -6.50, -2.40, -0.989 in 1e-6), ED-1's check
+point C9 = F(14; 9; 5) (step -0.774e-6, 0.74 of the one before), the psi points at m = 5 (steps +4.7e-9, +1.7e-9; C16 +6.6e-10),
+ED-1's quadrature change at m = 5 (+3.9e-15), and P06's printed E_D (Table II, transcribed blind in run 2); closeness to it is
+not a criterion. Inputs: run 13's stores (j = 6, 7 for S(12) and S(16), j <= 7 for S(10), j = 7, 8 on the degree-9 functions of
+S(14), alpha for j <= 7; 5ah) and four new ones started at 06:23:23 UTC, before this rule was written (`ed_store.py`, integrals
+only, one BLAS thread each): `abj 14 ladder4q30 0 9 9 9` (g_9 chi on the 440 functions of degree <= 9), `abo 14 ladder4q30 10
+10 9 10` (the 132 functions of degree 10, j <= 9; `abo` is new: the functions of de_set(10)), `ab 10 ladder4q40 0 8 7` and the
+alphas `alpha 14 ladder4q30 9` (two parts) and `alpha 10 ladder4q40 7`. The four psi caches were rebuilt (`solve_states.py m
+single`; their energy strings equal every store's). No solve has been made on any of these stores, and before the push I
+looked only at the agreement of stores with each other (b, beta and alpha of run 13 against ED-1's: 1e-16 relative at most).
+
+Method (`ed_rule2.py`): F(p; Omega; m) as in rule ED-1 (5ae: bordered value with K_m, g_j = (1 + r/2)^-j, every coefficient
+free, weight 1/3, 320-bit arb, one factorization per subset; noise = the larger shift under two probes of relative 1e-13 on
+every input, seed 3). Inputs are put together by function key (`assemble`): every (function, j) entry must be covered, and
+where two stores hold the same b or the same beta they must agree. psi = S(14) is solved on B14 = subset(0, 8) + subset(9, 9) +
+subset(10, 10) (572 functions; the first 330 and 440 are ED-1's subsets in ED-1's order) with j = 1..9: b from ED-1's stores
+(degree <= 9) and the degree-10 store; the g_j chi columns for j <= 6 from ED-1's, j = 7, 8 from run 13's, j = 9 from run 14's
+store, the degree-10 functions from their own store; alpha for j <= 9, the sum of its two parts, symmetrized. psi = S(10),
+S(12), S(16) on subset(0, 8) with j = 1..7; S(10) also with every input on ladder4q40. Every K_m of every subset is solved and
+kept; the rule reads only the points named below.
+
+- Base point B = F(14; 9; 8).
+- Degree series at psi = S(14), m = 8: t_O = F(14; O; 8) - F(14; O - 1; 8), O = 5 to 9. T_deg = EC-1's `tail` at Omega* = 9
+  (the larger in size of the geometric and the power-law tail from t_9 and t_8); U_deg = 2|t_9| + |T_deg|.
+- m direction at psi = S(14), Omega 9: mu_m = F(14; 9; m) - F(14; 9; m - 1), m = 6, 7, 8. No tail in m (T_m = 0): the steps
+  in m are not regular (5af, 5ah), so neither a geometric nor a power-law tail is justified. U_m = 2 max(|mu_7|, |mu_8|), twice
+  the larger of the last two steps, so that a step after a small one (as m = 6 after m = 5 in ED-1) is covered if it is no
+  larger than the larger of the two before it.
+- psi direction at (Omega 8, m 7), the largest (Omega, m) stored for every psi: s1 = F(12; 8; 7) - F(10; 8; 7),
+  s2 = F(14; 8; 7) - F(12; 8; 7), s_max = max(|s1|, |s2|). As ED-1: if s_max <= 0.1 U_deg, T_psi = 0 and the psi part is
+  2 s_max; otherwise s1, s2 of one sign with r_psi = s2/s1 < 0.9, T_psi = s2 r_psi/(1 - r_psi), psi part 2|s2| + |T_psi|.
+- Quadrature: Q = F(10; 8; 7) with every input on ladder4q40; dq = Q - F(10; 8; 7).
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 rounding: noise <= 1e-8 (absolute) for every point used: F(14; O; 8), O = 4 to 9; F(14; 9; m), m = 5 to 8; the three psi
+  points; Q.
+- G2 reproduction: F(14; O; m) for O <= 8, m <= 8 by this rule's code equals trial 6's grid (`out/ed_trial6_run13.json`) within
+  1e-12; F(14; 9; 5) equals ED-1's C9, and F(10; 8; 5), F(12; 8; 5), F(16; 8; 5) equal ED-1's points within 1e-12 each; every
+  store of a psi carries that psi's energy string, the keys of its subset and its family; the assembled inputs are complete and
+  the stores agree where they overlap (b norm-relative, a and beta relative, 1e-14); the alphas' leading blocks equal the
+  earlier alpha stores (S(14): trial 6's j <= 8 and ED-1's j <= 6; S(12), S(16): ED-1's j <= 5) within 1e-13 relative.
+- G3 monotone: every t_O and mu_m <= 1e-12.
+- G4 m direction: |mu_8| <= 0.5 max(|mu_6|, |mu_7|) (unless all three are below 1e-10 in size).
+- G5 degree: 0 < r < 8/9 and 0 < r' < 1, r = t_9/t_8, r' = t_8/t_7 (EC-1's test).
+- G6 quadrature: |dq| <= 1e-8 and Q's noise at most 1e-8.
+- G7 coefficient sums: at B, the sum of the 8 coefficients of the g_j chi_y, and that of the g_j chi_z, each within 0.1 of 1.
+- G8 psi: as above.
+- G9 psi check: s3 = F(16; 8; 7) - F(14; 8; 7) has |s3| <= the psi part of u, and its noise is at most 1e-8.
+- G10 degree check: C10 = F(14; 10; 8); t_10 = C10 - B has -|t_9| <= t_10 <= 1e-12; C10 >= V - u; C10's noise <= 0.1 u.
+- G11 m check: Cm9 = F(14; 9; 9); mu_9 = Cm9 - B has -max(|mu_7|, |mu_8|) <= mu_9 <= 1e-12; Cm9 >= V - u; its noise <= 0.1 u.
+
+Value and u (an estimate): V = B + T_deg + T_psi; u = U_deg + U_m + (psi part) + |dq| + d_noise, d_noise the largest noise of
+the points used. As in ED-1 there is no depth direction (the source has no term at a nucleus, 5t). What the rule cannot see:
+an error both quadrature rules share (ed_sing's tests against de.py's exact matrices and by Green's identity cover the
+formulas); the quadrature of g_8 chi and g_9 chi (Q covers j <= 7); the psi direction at the base itself (it is measured at
+(8, 7)); a second exponent pair (not tried). No comparison is made in this task until all my numbers are pushed.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
