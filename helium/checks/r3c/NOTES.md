@@ -1553,6 +1553,32 @@ Trial (`ed_trial.py`): psi = S(10); response = de.py's basis on the single pair 
 None of this forms a value; a rule for E_D comes later, with whatever the trial shows is needed (deep pairs are not
 expected to matter: Q_D has no term at a nucleus).
 
+## 5u. Run 10: the E_D trial of 5t (read after 5t was pushed; no value)
+
+Criteria pushed in cccea74 (02:55:34 UTC). b stored from 02:55:41 (`out/b_vectors/ed_single_10_de8_ladder4q30.npz` and
+`..._ladder4q40.npz`, 110 s and 167 s), then solved (43 s): `out/ed_trial_run10.json`. Estimates in mα⁶, weight 1/3
+included.
+
+| Omega | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|
+| N | 70 | 112 | 168 | 240 | 330 |
+| E_D, trial | -0.002 903 388 | -0.003 224 387 | -0.003 406 612 | -0.003 499 123 | -0.003 573 452 |
+| step | | -3.21e-4 | -1.82e-4 | -9.25e-5 | -7.43e-5 |
+| ratio | | | 0.568 | 0.508 | 0.803 |
+| noise | 4.5e-15 | 1.2e-14 | 8.1e-15 | 1.5e-13 | 3.2e-13 |
+| ladder4q40 - ladder4q30 | -2.5e-17 | -6.5e-18 | -3.6e-17 | 3.2e-16 | 2.2e-15 |
+
+- Criteria 1, 3 and 4 pass: the series falls at every step; the probes move it by at most 3.2e-13 (4e-9 of the last
+  step); the finer rule by at most 2.2e-15.
+- Criterion 2: the convergence is slow, as expected. The ratios are irregular (0.57, 0.51, then 0.80), and the last step is
+  still 2 per cent of the value. A degree tail from these points would be several times the last step, far above 1e-6.
+- Reading: as for E_B, the plain degree series cannot give E_D to the accuracy needed; the response needs a function with
+  the direction-dependent limit where the electrons meet. A lead for the next run, to be derived in SymPy (no hand
+  algebra): with y a function of r alone, derive_de.py's identities give H(P[r r] y) = P[r r](-y_rr - 6 y_r/r + V y), so
+  chi_D = P[r r] y with y about psi/(4 r^3) would carry the 1/r^2 part of the source -(3/2) P[r r] psi/r^5; but psi's
+  dependence on r1 and r2 adds terms through the other channels that may be of the same order there. Settle that
+  first, as 5k and 5m did for E_B, then a trial with chi_D, then rule ED-1.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
