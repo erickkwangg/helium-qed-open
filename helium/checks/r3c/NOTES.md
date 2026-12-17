@@ -2208,3 +2208,17 @@ Integrals for its bases were started at 07:19:46 UTC (integrals only); no solve 
   change ln k₀ by less than 1e-9; (5) ψ = S(10) against S(8) at ω = 5; (6) the fitted c₂' per unit D against the
   hydrogen-like Z = 2 fit (lk_hyd, M3, K₀ = 10⁴: 635.4/32 = 19.9).
 - Nothing here is a value; rule LK-1 comes after, knowing these points.
+
+## 6f. Run 15: trial LK-T2, what it is read for (fixed before its points; a diagnostic, no value)
+
+Written after the first T1 points (ω = 3 to 5, ψ = S(10) at ω = 5) were seen; their reading is in 6e. T1 showed that
+at K₀ = 1000 the tail models M3 and M4 differ by about 1e-5, and the ω series does not refine the steep ladder
+(ratio 4 between exponents), so two more directions are needed. Integrals for the dense ladder were started at
+07:24:53 UTC (integrals only).
+- Points: (a) on T1's stores (ψ = S(8), ω = 4, 5, 6): K₀ = 3000 and 10⁴ (window [K₀/100, K₀], 9 points, 48 nodes);
+  (b) the ladder twice as dense, κ = 10 · 2^j, j = 0 to 9 (label T1d, `STEEP_DENSE`), at ω = 5, with K₀ = 1000,
+  3000 and 10⁴; (c) 64 nodes at ω = 5, K₀ = 10⁴ (T1's basis).
+- Read for: (1) the M3 to M4 spread at K₀ = 10⁴ (hydrogen-like Z = 2, 6b: 2.3e-6); (2) the change from the dense
+  ladder at each K₀ (the error of the ratio-4 ladder); (3) the ω steps at K₀ = 10⁴; (4) whether K₀ = 1000, 3000
+  and 10⁴ agree within their spreads; (5) 64 against 48 nodes at K₀ = 10⁴ (below 1e-8).
+- Nothing here is a value; rule LK-1 comes after, knowing these points.

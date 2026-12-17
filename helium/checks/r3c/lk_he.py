@@ -34,6 +34,7 @@ from solver import Primitive  # noqa: E402
 Q = flint.fmpq
 PREC = 320
 STEEP = ["10", "40", "160", "640", "2560"]
+STEEP_DENSE = ["10", "20", "40", "80", "160", "320", "640", "1280", "2560", "5120"]   # run 15, trial T2 (6f)
 
 
 def fq(s):
@@ -54,7 +55,7 @@ def basis_lk(omega, label="T1"):
     """The trial basis: psi's pair in both orders, full to omega; steep pairs (kappa, 4/5) and (kappa, 5/2)
     with a <= 1, c <= 1, total degree <= omega - 1 (the 'P' pruning of the E'_A work)."""
     fs = po.po_set(omega, "5/2", "4/5") + po.po_set(omega, "4/5", "5/2")
-    for kap in STEEP:
+    for kap in (STEEP_DENSE if label.endswith("d") else STEEP):
         for other in ("4/5", "5/2"):
             fs += po.po_set(omega - 1, kap, other, max_a=1, max_c=1)
     return fs
@@ -216,7 +217,7 @@ def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, n
     mp.mp.dps = 30
     D = mp.mpf(int(fq(d["D"]).p)) / mp.mpf(int(fq(d["D"]).q))
     p2 = mp.mpf(int(fq(d["p2"]).p)) / mp.mpf(int(fq(d["p2"]).q))
-    out = {"omega_psi": omega_psi, "omega": omega, "label": label, "N": d["N"], "prec": prec,
+    out = {"omega_psi": omega_psi, "omega": omega, "label": label, "N": d["N"], "prec": prec, "nodes": nodes,
            "D": mp.nstr(D, 20), "p2_exact": mp.nstr(p2, 20), "p2N": sol.p2N.str(20, radius=False)}
     fcache = {}
 
@@ -243,7 +244,8 @@ def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, n
         out[f"K{K0}"] = res
     out["seconds"] = round(time.time() - t0, 1)
     out["f_samples"] = {k: mp.nstr(v, 20) for k, v in list(fcache.items())[:: max(1, len(fcache) // 12)]}
-    path = os.path.join(HERE, "out", f"lk_{label}_psi{omega_psi}_om{omega}_p{prec}.json")
+    tagK = "" if tuple(K0s) == (100, 1000) else "_K" + "-".join(str(k) for k in K0s)
+    path = os.path.join(HERE, "out", f"lk_{label}_psi{omega_psi}_om{omega}_p{prec}_n{nodes}{tagK}.json")
     with open(path, "w") as fh:
         json.dump(out, fh, indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != "f_samples"}))
@@ -256,4 +258,6 @@ if __name__ == "__main__":
     if cmd == "build":
         build(op, om, lab)
     else:
-        solve(op, om, lab, prec=int(sys.argv[5]) if len(sys.argv) > 5 else PREC)
+        K0s = tuple(int(v) for v in sys.argv[7].split(",")) if len(sys.argv) > 7 else (100, 1000)
+        solve(op, om, lab, prec=int(sys.argv[5]) if len(sys.argv) > 5 else PREC,
+              nodes=int(sys.argv[6]) if len(sys.argv) > 6 else 48, K0s=K0s)
