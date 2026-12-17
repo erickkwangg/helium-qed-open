@@ -2584,3 +2584,32 @@ UTC, after the rule was pushed at 09:00:56; 785 to 821 s each; combined at 09:15
 - u_A: from ln k₀ 5.50e-5 (99.6 per cent), Q1 1.7e-7, ln k₀(1s) (JM05) 3.4e-8, ⟨r⁻³⟩ 2e-10. u_B: from Q1 only.
 - Inputs as 6m: ln k₀ = 4.364 037 957 (6s), Q1 = 16.592 071 3 (run 1), ⟨r⁻³⟩ = 0.038 861 485 7 (S(16)), ln k₀(1s; 1) = 2.984 128 56
   (JM05, checked by my own photon-energy integral, 6b). No value of α is used, and nothing was compared.
+
+## 8. The recoil rows (run 17 on)
+
+## 8a. Rule MP-1 for the mass-polarization coefficients of 2³S (run 17; fixed and pushed before any of its points)
+
+Groundwork (this run, no helium value): `mpol.py` builds p₁·p₂ = −∇₁·∇₂ exactly (rationals from the S7 integrals) in the S8
+solver's basis and convention. The formula for ∇₁f·∇₂g in r₁, r₂, r₁₂ is checked against Cartesian differentiation in SymPy
+(`derive_mpol.py`; two wrong variants are rejected), and the Laurent factors are multiplied out in code. Tests
+(`tests/test_r3c_mpol.py`): the matrices from the two orders of integration by parts are equal and exactly symmetric; functions
+without r₁₂ give exactly zero; for Z = 3 (so no helium number is seen) the central difference of the lowest triplet eigenvalue of
+H + λP equals ⟨P⟩ within 1e-12.
+
+Definitions (from the Hamiltonian, not from a paper): in the centre-of-mass frame H = Σ p_a²/(2m) + (p₁ + p₂)²/(2M) + V =
+Σ p_a²/(2μ) + p₁·p₂/M + V, μ = mM/(m + M); scaling lengths by m/μ gives E = (μ/m) ε(μ/M), with ε(λ) the lowest ³S level of
+h(λ) = p₁²/2 + p₂²/2 + V + λ p₁·p₂ (a standard scaling, stated here). ε₁ = ε′(0) = ⟨p₁·p₂⟩ and ε₂ = ε″(0)/2 (second-order mass
+polarization). `mp_rule1.series` expands E in m/M in SymPy: E = ε₀ + (m/M)(ε₁ − ε₀) + (m/M)²(ε₀ − 2ε₁ + ε₂) + ... (tested).
+He⁺(1s) has no p₁·p₂: ε = −Z²/2 exactly. Which form a comparison uses is decided when the lead's and published rows are read.
+
+Points (`mp_rule1.py points`; the psi caches S(10) to S(16) were rebuilt from 09:20:29 UTC, energies only, seen in run 1): for
+Ω = 8, 10, 12, 14, 16 (ψ = S(Ω), run 1's single pair (5/2, 4/5), N = 165 to 969): e1 = x^T P x / x^T S x from the cached vector;
+the lowest eigenvalues of h(0) and h(±λ), λ = 10⁻⁸, by the shared `lowest_eigenvalue` (512 bits, shift −2.1752); d1 = the central
+difference (a second path to ε₁); e2 = [ε(λ) − 2ε(0) + ε(−λ)]/(2λ²); and e2 at Ω = 12 with λ = 10⁻⁷.
+
+Value (an estimate, section 3's rule): ε₁ = e1(16), u = 2|e1(16) − e1(14)|; ε₂ = e2(16), u = 2|e2(16) − e2(14)|.
+Guards (if one fails, no value; not changed after the points are in): G1 the steps of e1 and of e2 shrink in size from Ω = 12 to 14
+to 16; G2 |d1 − e1| ≤ 1e-12 at every Ω; G3 e2 < 0 at every Ω; G4 |e2(12; λ = 10⁻⁷) − e2(12; 10⁻⁸)| ≤ 1e-9; G5 ε(0) equals the
+cached energy within 1e-35. What it cannot see: a second exponent pair (the response to p₁·p₂ is smooth, but this is not tested);
+for e2 the response space is ψ's basis, and since the second-order sum in a basis lies above the full one (Hylleraas), e2 can only
+fall with a richer response space; u comes from the Ω step only.
