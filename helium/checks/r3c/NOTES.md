@@ -95,6 +95,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 14 (2026-12-17, from 06:17 UTC): no new breach.** I printed the last 80 lines of JOURNAL.md before listing its headings (the slip of breaches 3, 5 and 6); they held only R3c's own entries (runs 10 to 13). Of TASKS.md I printed the headings and lines 828 to 842 (R3c's and R3d's entries; the tool saved them to a file, which I read). Of CLAIMS.md only my own row P-110 (`grep -n '^| P-110'`). The fast tests ran with `-q --tb=no -rN` (dots and counts only), with a JUnit file kept outside the repository in case a failure had to be found. No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 15 (2026-12-17, from 07:04 UTC): no new breach.** I printed the last 15,000 characters of JOURNAL.md before listing its headings (the slip of breaches 3, 5 and 6 again); they held only R3c's own entries (runs 9 to 14). Of TASKS.md: one grep whose pattern also matched "R3c" was too long, and the tool showed only its first 2 KB (the headings down to R3's own heading, line 593) and saved the rest to a file I did not open; then the headings, and R3c's entry (lines 828 to 835). CLAIMS.md was not opened. Seen outside the lead's work: a grep of PPY17's source printed eight α⁵ rows of its tables (published values), and an arXiv title search listed titles of Bethe-log papers, among them one on helium (arXiv:1903.08802), which I did not open. One more thing a reader should know: my training memory holds a published value of helium 2³S's ln k₀ to about four digits. I did not look it up, and no rule or code here uses it; but my later comparison of ln k₀ with the published value cannot be called blind in the strict sense. No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -2209,6 +2211,26 @@ Integrals for its bases were started at 07:19:46 UTC (integrals only); no solve 
   hydrogen-like Z = 2 fit (lk_hyd, M3, K₀ = 10⁴: 635.4/32 = 19.9).
 - Nothing here is a value; rule LK-1 comes after, knowing these points.
 
+## 6e. Run 15: the points of trial LK-T1 (read after 6d was pushed; a diagnostic, no value)
+
+`out/lk_T1_*.json`, summary `out/lk_T1_summary.json` (`lk_trial1_read.py`). ψ = S(8): D = 33.184 151 225,
+exact ⟨p²⟩ = 4.365 342 974. ln k₀ with the tail model M3 (M4 in brackets), K₀ = 1000:
+| ω | N | ⟨p²⟩ − ⟨p²⟩_N | ln k₀, K₀ = 1000 | step |
+|---|---|---|---|---|
+| 3 | 120 | 9.3e-4 | 4.363 927 4 (4.363 736 7) | |
+| 4 | 190 | 6.2e-5 | 4.364 365 0 (4.364 320 0) | +4.4e-4 |
+| 5 | 272 | 2.1e-5 | 4.364 342 7 (4.364 332 4) | −2.2e-5 |
+| 6 | 368 | 1.0e-5 | 4.364 285 7 (4.364 283 0) | −5.7e-5 |
+- (1) passes: ⟨p²⟩_N stays below the exact value and the gap shrinks.
+- (2) fails: the steps in ω do not shrink. Split into the part without tail, ln 2 + (D ln K₀ − ∫₀^K₀ f)/D, and the
+  tail: the tail settles (steps +3.8e-5, +5e-7), the low part does not (+1.7e-4, −6.1e-5, −5.8e-5). f(k) at
+  k ≈ 190 still moves by 4.5e-6 per ω step (ratio 0.75): the response near a nucleus converges slowly here.
+- (3) M2 is far off at K₀ = 1000 (spread M2 to M4 7e-4 to 9e-4); M3 − M4 = 1.9e-4, 4.5e-5, 1.0e-5, 2.7e-6.
+  At K₀ = 100 the models differ by 0.026: K₀ = 100 is useless.
+- (4) passes: 64 nodes change ln k₀ by −6.0e-11 (ω = 5); 200 bits change it by less than 1e-15.
+- (5) ψ = S(10) instead of S(8), ω = 5: −4.7e-7 (K₀ = 1000), so ψ is not the limit.
+- (6) c₂'/D from M3: 19.6 to 20.1, near the hydrogen-like value 19.9.
+
 ## 6f. Run 15: trial LK-T2, what it is read for (fixed before its points; a diagnostic, no value)
 
 Written after the first T1 points (ω = 3 to 5, ψ = S(10) at ω = 5) were seen; their reading is in 6e. T1 showed that
@@ -2232,3 +2254,25 @@ the dense ladder is not known yet.
 - Read for: (1) the ω steps on the dense ladder at K₀ = 10⁴ (M3 and M4) and their ratio; (2) the change from
   κ = 10240 at K₀ = 10⁴ (the top of the ladder); (3) the M3 to M4 spread at K₀ = 10⁴ at each point.
 - Nothing here is a value; rule LK-1 comes after, knowing these points.
+
+## 6g. Run 15: the points of trial LK-T2 (read after 6f was pushed; a diagnostic, no value)
+
+`out/lk_T1_*_K*.json`, `out/lk_T1d_*`, summary `out/lk_T2_summary.json` (`lk_trial2_read.py`). ψ = S(8); M3 (M4):
+| basis | ω | N | K₀ = 1000 | K₀ = 3000 | K₀ = 10⁴ |
+|---|---|---|---|---|---|
+| ratio 4 | 4 | 190 | 4.364 365 0 (4.364 320 0) | 4.364 160 4 (4.364 079 8) | 4.363 229 3 (4.362 877 1) |
+| ratio 4 | 5 | 272 | 4.364 342 7 (4.364 332 4) | 4.364 327 7 (4.364 319 2) | 4.363 935 0 (4.363 773 8) |
+| ratio 4 | 6 | 368 | 4.364 285 7 (4.364 283 0) | 4.364 323 7 (4.364 336 6) | 4.364 143 8 (4.364 061 1) |
+| ratio 2 | 5 | 432 | 4.364 086 1 (4.364 063 5) | 4.364 041 1 (4.364 028 8) | 4.364 017 7 (4.364 012 2) |
+- (1) M3 − M4 at K₀ = 10⁴: 1.6e-4 and 8.3e-5 on the ratio-4 ladder (ω = 5, 6); 5.5e-6 on the dense one
+  (hydrogen-like Z = 2: 2.3e-6). M2 on the dense ladder: 4.364 000 1.
+- (2) The dense ladder (κ = 10 · 2^j, j ≤ 9) changes ln k₀ at ω = 5 by −2.6e-4 (K₀ = 1000), −2.9e-4 (3000) and
+  +8.3e-5 (10⁴), and the ⟨p²⟩ gap from 2.1e-5 to 1.2e-6. So the ratio-4 ladder was T1's main error, larger than
+  every ω step it showed.
+- (3) On the ratio-4 ladder the ω steps at K₀ = 10⁴ are +7.1e-4 and +2.1e-4: f at k above 1000 is poor there.
+- (4) On the dense ladder K₀ = 1000, 3000 and 10⁴ agree within 7e-5 and fall toward the largest K₀, as for
+  hydrogen-like Z = 2 (6b: at K₀ = 1000 the tail fit reads high by 4e-5 to 6e-5). On the ratio-4 ladder they
+  differ by up to 1.1e-3 (ω = 4).
+- (5) passes: 64 nodes change ln k₀ at K₀ = 10⁴ by −4.6e-10.
+- For orientation only, not a value: on the dense ladder at ω = 5, K₀ = 10⁴, ln k₀ ≈ 4.364 01 to 4.364 02 for ψ = S(8);
+  the ω direction on that ladder is unknown (trial T3).
