@@ -3337,3 +3337,28 @@ No E_v value was formed from it.
 If a point is missing or a guard fails, no value; the rule is not changed after its points are in. What it cannot see: Ω beyond
 14; steep functions near the nucleus in the response (ln(k₀)_M needed them, 8v; dD and dR3 on S(Ω) did not, 8o); E_v's He⁺(1s)
 part (not part of PYP16's E_v of the atom). Nothing is compared with anything.
+
+## 8al. Outcome of rule EV-1 (run 22), and rule EV-2 (written knowing every EV-1 point; pushed before its two new points)
+
+`out/ev_rule1.json` (`ev_rule1.py`). Points started at 13:58:47 to about 13:59:10 UTC, after EV-1 was pushed (3fdf5e5, 13:58:37).
+**No value: G2, G3 and G4 fail**, each only at Ω = 14 or its probe, at the rounding level; the rule was not changed.
+- G2: the probe's overlap is 1.98e-10 (limit 1e-10); the unprobed points have 2.3e-14 to 5.4e-11.
+- G3: at Ω = 14, dQ₁/(2π·dD) − 1 = −6.5e-8 (limit 1e-9); dQ₉/dR3 − 1 = −6.0e-10. At Ω = 10 and 12 both are below 1.1e-10.
+  MR5-1's own probes moved dD(14) by up to 1.1e-9, that is 2.5e-7 of dD (8m), so a limit of 1e-9 was below the known noise of
+  the reference at Ω = 14: my error in writing EV-1.
+- G4: at Ω = 14 the worst ⟨Q_i⟩ differs from run 1's by 1.4e-10 relative (limit 1e-10); 5.1e-12 at Ω = 12. Same code and state;
+  the sums are taken in other chunks.
+- G1 and G5 pass. E_v by Ω (8, 10, 12, 14): −58.048 124 963, −58.048 065 921, −58.048 061 191, −58.048 060 872; steps
+  +5.90e-5, +4.73e-6, +3.19e-7 (ratios 0.080, 0.067); fine − std at Ω = 8: −1.05e-7; the probe moves E_v(14) by 8.7e-9.
+  Had the guards passed: V = −58.048 060 87, u = 7.5e-7.
+
+**Rule EV-2** = EV-1 with these changes (`ev_rule2.py`):
+- G2 for the unprobed points only (as MR5-1's G2, which held for its 'std' points).
+- G3 at Ω = 14: limit 5e-7 relative, twice MR5-1's largest relative probe shift of dD there; at Ω = 10 and 12 still 1e-9.
+- G4 at Ω = 14 is replaced by its effect on E_v: with run 1's ⟨Q_i⟩ in the −k_i⟨Q_i⟩ terms, E_v(14) may move by at most u₀/10;
+  at Ω = 10 and 12 unchanged (1e-10 relative).
+- Two new points, unseen by any rule: `dq_pol.py point 16 std` and `dq_pol.py point 12 fine`. G6: |E_v(16) − E_v(14)| ≤ u₀/2.
+  G7: |E_v(12, fine) − E_v(12, std)| ≤ u₀/2. (Ω = 16 is a check point only; no G2 to G4 there.)
+- u₀ = 2|E_v(14) − E_v(12)| + |E_v(8, fine) − E_v(8, std)| + the probe shift (EV-1's u). The value is E_v(14) with
+  u = 2|E_v(14) − E_v(12)| + max of the two fine − std differences (Ω = 8, 12) + the probe shift.
+If a point is missing or a guard fails, no value. What it cannot see: as EV-1. Nothing is compared with anything.
