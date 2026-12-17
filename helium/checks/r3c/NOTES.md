@@ -87,6 +87,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 10 (2026-12-17, from 02:26 UTC): no new breach.** The end of the journal held only R3c's entries (runs 3 to 9). I printed only the headings of TASKS.md and R3c's entry, and of CLAIMS.md its header, the list of claim IDs (the ID column only) and my own row. The fast tests passed, so they printed only dots and counts. A grep of P06's LaTeX source for H_D also printed P06's Table II row for E_D: a published value, which I had transcribed blind in run 2; nothing of the lead's. No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 11 (2026-12-17, from 03:10 UTC): no new breach.** The end of the journal held only R3c's entries (runs 1 to 10). I printed only the headings of TASKS.md and R3c's entry; CLAIMS.md was not opened before the end of the run, and then only my own row. The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,

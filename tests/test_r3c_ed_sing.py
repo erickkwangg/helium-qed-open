@@ -107,3 +107,45 @@ def test_greens_identity_and_source(tmp_path):
     assert math.isfinite(beta_y) and math.isfinite(beta_z) and beta_y != 0 and beta_z != 0
     al = ed_sing.alpha_matrix(state, q)
     assert al[0, 0] > 0 and al[1, 1] > 0 and al[0, 0] * al[1, 1] > al[0, 1] ** 2     # H - E > 0 on the ³Dᵉ space
+
+
+def test_trial_solve_equals_a_direct_bordered_solve():
+    import flint
+    import ed_trial2
+    basis = de.de_set(1, "5/2", "4/5")
+    H, S = de.build_matrices(basis, 2)
+    flint.ctx.prec = 320
+    A = (flint.arb_mat(S) * flint.arb("-2.17") - flint.arb_mat(H)) * flint.arb.pi() ** 2
+    rng = np.random.default_rng(5)
+    n = len(basis)
+    b, ay, az = rng.normal(size=n), rng.normal(size=n), rng.normal(size=n)
+    beta = rng.normal(size=2)
+    m = rng.normal(size=(2, 2))
+    alpha = 50 * np.eye(2) + m @ m.T
+    idx = list(range(n - 2))
+    got = ed_trial2.bordered_values(A, idx, [[b, ay, az, beta, alpha]])[0]
+
+    def direct(cols, corner, src):
+        K, k = len(idx), cols.shape[1]
+        M = flint.arb_mat(K + k, K + k)
+        for p, i in enumerate(idx):
+            for q, j in enumerate(idx):
+                M[p, q] = A[i, j]
+            for c in range(k):
+                M[p, K + c] = M[K + c, p] = flint.arb(repr(float(-cols[i, c])))
+        for c in range(k):
+            for d in range(k):
+                M[K + c, K + d] = flint.arb(repr(float(-corner[c, d])))
+        rhs = flint.arb_mat(K + k, 1)
+        for p, i in enumerate(idx):
+            rhs[p, 0] = flint.arb(repr(float(b[i])))
+        for c in range(k):
+            rhs[K + c, 0] = flint.arb(repr(float(src[c])))
+        sol = M.solve(rhs)
+        val = sum((rhs[p, 0] * sol[p, 0] for p in range(K + k)), flint.arb(0))
+        return run_ed.WEIGHT * float(val.mid()), [float(sol[K + c, 0].mid()) for c in range(k)]
+    v1, c1 = direct((ay + az)[:, None], np.array([[alpha.sum()]]), [beta.sum()])
+    v2, c2 = direct(np.stack([ay, az], axis=1), alpha, beta)
+    assert got["one"] == pytest.approx(v1, rel=1e-13) and got["one coef"] == pytest.approx(c1[0], rel=1e-12)
+    assert got["two"] == pytest.approx(v2, rel=1e-13)
+    assert got["two coefs"] == pytest.approx(c2, rel=1e-12)
