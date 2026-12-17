@@ -5,7 +5,8 @@ says (PPY17 = arXiv:1704.06902v4, its H^(5), eq. (18) by my count of the source)
     He(2³S):  (4Z/3)(19/30 + L - ln k0) <sum_a delta(r_a)> - (7/(6 pi)) <r^-3>,   <sum_a delta(r_a)> = Q1/(2 pi);
     He⁺(1s):  (4Z/3)(19/30 + L - ln k0(1s; Z)) Z^3/pi,   ln k0(1s; Z) = ln k0(1s; 1) + 2 ln Z.
 
-Inputs: ln k0 from rule LK-1 (out/lk_rule1.json; no row without its value), Q1 from run 1 (results_m6.json), <r^-3> at S(16)
+Inputs: ln k0 from rule LK-2 (out/lk_rule2.json, NOTES.md 6r; run 16 read rule LK-1's file, which gave no value; no row
+without a value), Q1 from run 1 (results_m6.json), <r^-3> at S(16)
 (out/eq_single_16_std.json), ln k0(1s; 1) = 2.98412856 from JM05 (arXiv:quant-ph/0504002v1, its table, n = 1, l = 0).
 u is added linearly over the inputs. Every number is an estimate. It reads no published value of the row and no lead value.
 
@@ -23,6 +24,7 @@ mp.mp.dps = 30
 Z = 2
 LNK0_1S_H = mp.mpf("2.98412856")     # JM05, arXiv:quant-ph/0504002v1, table, n = 1, l = 0
 U_LNK0_1S_H = mp.mpf("5e-9")         # half a unit of the last printed digit
+RULE_FILE = "lk_rule2.json"         # run 17: rule LK-2 (NOTES.md 6r); LK-1 gave no value
 R3_STEPS = [mp.mpf("-1.65e-8"), mp.mpf("-4.0e-9"), mp.mpf("-1.0e-9"), mp.mpf("-2.7e-10")]   # 6m, for the record
 
 
@@ -47,10 +49,10 @@ def form(lnk0, u_lnk0, Q1, u_Q1, r3, u_r3, lnk0_h=LNK0_1S_H, u_lnk0_h=U_LNK0_1S_
 
 
 def main():
-    with open(os.path.join(OUT, "lk_rule1.json")) as fh:
+    with open(os.path.join(OUT, RULE_FILE)) as fh:
         lk = json.load(fh)
     if lk.get("V") is None:
-        print("rule LK-1 gave no value; no m alpha^5 row (NOTES.md 6m)")
+        print(f"{RULE_FILE}: no value; no m alpha^5 row (NOTES.md 6m)")
         return
     with open(os.path.join(HERE, "results_m6.json")) as fh:
         q1 = json.load(fh)["Q1 = <4 pi delta(r1)>"]
@@ -60,7 +62,7 @@ def main():
     A, B, u_A, u_B, parts = form(lk["V"], lk["u"], q1["value"], q1["u"], r3, u_r3)
     nf = lambda x: mp.nstr(x, 12)  # noqa: E731
     out = {"A": nf(A), "u_A": nf(u_A), "B": nf(B), "u_B": nf(u_B),
-           "inputs": {"lnk0": lk["V"], "u_lnk0": lk["u"], "Q1": q1["value"], "u_Q1": q1["u"], "r^-3": r3,
+           "inputs": {"rule": RULE_FILE, "lnk0": lk["V"], "u_lnk0": lk["u"], "Q1": q1["value"], "u_Q1": q1["u"], "r^-3": r3,
                       "u_r^-3": nf(u_r3), "lnk0_1s_Z1": nf(LNK0_1S_H)},
            "parts": {k: nf(v) for k, v in parts.items()},
            "how": "E5 = A + B ln(alpha^-2), m alpha^5, He(2³S) minus He⁺(1s), infinite mass (NOTES.md 6m); an estimate"}

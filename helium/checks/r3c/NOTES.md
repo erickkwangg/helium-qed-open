@@ -2503,3 +2503,47 @@ for them) and stores it in the git-ignored `cache/`; `... combine N` then finish
 two give the same file to the last printed digit (test), and on run 16's T1 point at ω = 3 (K₀ = 10⁴) the refactored unsplit
 path, and a three-way split, reproduce the stored point exactly (every model, the low part, ⟨p²⟩_N, the radii, the f samples).
 So rule LK-2's point T1h at ω = 6 (N = 928, about 36 CPU minutes) takes about 10 minutes over four processes.
+
+## 6r. Rule LK-2 for the value of ln k₀(2³S) (run 17; fixed and pushed before any of its new points)
+
+What I knew when I wrote it: every ln k₀ point of runs 15 and 16 (6c to 6q), rule LK-1 and its failed guard G3 (6n), trial
+LK-T5 (6p), and my memory of a published ln k₀(2³S) to about four digits (closeness to it is not a criterion). The integrals
+of the new check point (T1h, ψ = S(8), ω = 6, N = 928) were built from 08:56:54 to 08:58:23 UTC (`lk_he.py build 8 6 T1h`,
+integrals only; no solve on them before this push).
+
+Points, all ψ = S(8), K₀ = 10⁴, model M4 unless said (`lk_he.solve` as in 6l: 48 Gauss–Legendre nodes, 320 bits, tail fits on 9
+points in [K₀/100, K₀]). Seen: T1d at ω = 4 to 8 (F4 to F7, C8), F6 and F7 at K₀ = 3000, T1h at ω = 4 and 5 (H4, H5), ψ = S(10)
+and S(12) at ω = 5 (P10, P12), 64 nodes at ω = 4 (Q4), T1d at ω = 3 (R3, run 16). New: **H6** = T1h at ω = 6 (the density
+check point no trial has seen), computed by `lk_he.py ... part I 4` and `combine 4`; **A3** = T1d at ω = 3 again, by the same
+split over four processes (stored as `out/lk_T1d_psi8_om3_p320_n48_K10000_split4.json`). `lk_rule2.py` applies the rule as
+written (tests on made-up points, `tests/test_r3c_lk_rule2.py`).
+
+Directions:
+- ω, base ω = 8 on T1d: s5 to s8 (seen: +1.017e-4, +2.276e-5, +2.39e-6, +4.83e-7); T_ω = EC-1's `tail` at n = 8 from s6, s7,
+  s8 (the larger in size of the geometric and power-law tails; from seen points it is +1.68e-7, the power law, q = 12.0);
+  U_ω = 2|s8| + |T_ω| (seen: 1.13e-6).
+- Tail model: u_K = max(|C8(M3) − C8(M4)|, |F7(K₀ = 3000) − F7|) (seen: 2.32e-6 and 5.88e-6; no K₀ = 3000 point exists at ω = 8).
+- Ladder density: d_ω = T1h − T1d at ω = 4, 5, 6 (seen: d4 = +1.376e-4, d5 = +2.34e-5, ratio 0.17); ρ6 = d6/d5;
+  U_lad = 2|d6|·ρ6: the ω = 6 step carried one ω step further (to ω = 7, though the base is at ω = 8), and doubled for ladders
+  denser than √2 (at ω = 3 the step from T1h to the quarter-octave ladder was 0.39 of the step from T1d to T1h, 6p).
+- ψ: U_ψ = max(2 max(|P10 − F5| in M3 and M4), 1e-7) (seen: 1e-7). Quadrature: U_q = 2|Q4 − F4| (seen: 9.1e-10).
+- Rounding: noise = the largest `noise_bound` of F7, F7(3000), C8, H4, H5, H6, P12, Q4.
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 ω series (seen): s5 to s8 > 0; s6/s5 and s7/s6 in (0, 1); `tail` accepts n = 8 (0 < s8/s7 < 7/8).
+- G2 tail model (seen): |C8(M3) − C8(M4)| ≤ |F6(M3) − F6(M4)| (2.69e-6) and |F7(3000) − F7| ≤ |F6(3000) − F6| (6.95e-6).
+- G3 density (new): d4, d5, d6 > 0 and 0 < ρ6 ≤ 1/2.
+- G4 ψ (seen): |P12 − P10| ≤ U_ψ. G5 quadrature (seen): |Q4 − F4| ≤ 1e-8.
+- G6 reproduction (new): A3 equals R3 within 1e-12 in M2, M3 and M4.
+- G7 rounding: noise ≤ 1e-12.
+- G8 basis: ⟨p²⟩_N < ⟨p²⟩ at every T1d and T1h point; the T1h gap falls from ω = 4 to 5 to 6; at ω = 6 the T1h gap lies below
+  T1d's (T1h contains T1d).
+- G9 check point (new): |H6 − V| ≤ u.
+
+Value and u (an estimate): V = C8 + T_ω (= 4.364 037 957, from seen points only); u = U_ω + u_K + U_lad + U_ψ + U_q + noise
+(7.1e-6 from seen points, plus U_lad). What the rule cannot see: the density step at ω = 7 and 8 (extrapolated from ω = 6);
+K₀ = 3000 at ω = 8 (taken at ω = 7); the fixed −2Z²D of the ln k/k² term (M1's free fit agreed, 6n); ψ and the quadrature at
+ω = 8 (measured at ω = 5 and 4); the pruning of the steep functions (a ≤ 1, c ≤ 1) and a second exponent pair for the ψ-like
+functions. If G9 cannot be read in run 17, the outcome waits, with no value before it. If LK-2 gives a value, the mα⁵ row is
+formed by 6m with LK-2's V and u in place of LK-1's (`m5_row.py` now reads `out/lk_rule2.json`). No comparison is made in this
+task until all my numbers are pushed.
