@@ -2698,3 +2698,33 @@ Guards (if one fails, no value; not changed after the points are in):
 What it cannot see: a second exponent pair (as for every first-order quantity of run 1), and any error common to N_s and N_r.
 A diagnostic, not a guard: the second-order T energy xᵀ(T − ⟨T⟩S)x'_T/xᵀSx, which tends to E for an exact eigenfunction.
 Nothing is compared with the lead or a paper in this rule; the conversion to MHz waits for the comparison script.
+
+## 8e. Outcome of rule MR4-1 (run 18)
+
+Points `out/r4_point_{8,10,12,14,16}_std.json` (started at 09:47:27 UTC, after the rule was pushed at 09:43; the Ω = 12 'fine'
+point was still running when this was written). **No value: G2 fails at Ω = 16.** The quadrature overlaps ⟨ψ|φ⟩/⟨ψ|ψ⟩ of the
+two responses are −6.95e-10 (T) and −9.98e-10 (p₁·p₂), above the 1e-10 the rule allowed; at Ω = 14 they were −6.3e-11 and
+−1.5e-11, at Ω ≤ 12 at most 2.4e-12. The cause is double-precision cancellation in evaluating ψ and φ at Ω = 16: the quadrature
+norm of ψ itself is off by 1.65e-10 there (run 1 saw the same, section 2), and the rule's 1e-10 did not allow for it. The rest:
+- G2's first clause passes: xᵀ(P − ⟨P⟩S)x'_P/xᵀSx equals run 17's e2 to 2.3e-21 or better at every Ω (a linear solve against a
+  second difference of eigenvalues). G3 passes (the two forms of R11 and R12 agree to 2e-18). G4 passes (⟨H⁽⁴⁾⟩ equals run 1's E4
+  within 1.1e-14). G1 and G5 pass (below).
+- E41 (mα⁴ units, coefficient of m/M): 0.089 202 645 (Ω 8), 0.089 187 902 (10), 0.089 185 707 (12), 0.089 185 213 (14),
+  0.089 185 089 (16); steps −1.47e-5, −2.20e-6, −4.94e-7, −1.24e-7 (ratios 0.149, 0.225, 0.251).
+- N_r − N_s: 2.31e-5, 5.27e-6, 1.54e-6, 4.86e-7, 1.52e-7 (ratios 0.23, 0.29, 0.32, 0.31).
+- Parts at Ω = 16: N_s = 16.952 319 201, M_r = 0.042 196 766, −Z(R11 + R12) = −16.905 330 878 (R11 = 8.442 452 06, R12 = 0.010 213 38).
+  E41 is a cancellation of two parts of size 17 to 0.5 per cent.
+- The second-order T energy tends to E: −2.175 229 10 (Ω 8) ... −2.175 229 377 6 (Ω 16), against E = −2.175 229 378 2.
+Rejected, not a value: E41(16) with MR4-1's u.
+
+## 8f. Rule MR4-2 for the mα⁴ recoil row (run 18; written knowing every point of 8e, pushed before its new points)
+
+MR4-2 is MR4-1 with one change: the overlap clause of G2, which only measured double-precision cancellation, is replaced by a
+direct rounding probe at Ω = 16, and its result enters u. New points (`recoil4.py probe 16 SEED`, seeds 1 and 2; not seen by
+any rule): the Ω = 16 pass repeated with every double coefficient of x, x'_T and x'_P multiplied by (1 + η), η Gaussian with
+standard deviation 1e-15 (about nine times the double rounding unit; the evaluation's own rounding is of that kind).
+- G2 (new): the first clause of MR4-1's G2 (e2 to 1e-12 at every Ω); the overlaps below 1e-10 at Ω ≤ 14; and each probe moves
+  E41(16) by at most 1e-8 (a twelfth of the last basis step).
+- G1, G3, G4, G5 as in MR4-1 (they passed).
+- V = E41(16). u = max(2|E41(16) − E41(14)|, |N_r(16) − N_s(16)|) + |E41_fine(12) − E41_std(12)| + max |probe shift of E41(16)|.
+If the 'fine' point of MR4-1 is missing, no value. What it cannot see: as MR4-1.
