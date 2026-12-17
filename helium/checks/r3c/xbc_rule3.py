@@ -127,11 +127,31 @@ def _vn(res):
     return [res[0][0], max(abs(r[0] - res[0][0]) for r in res[1:3]), res[0][1], res[0][2], res[0][3]]
 
 
+NEEDED = ("S10 ladder4q30", "S12 ladder4q30", "S14 ladder4q30", "S16 ladder4q30", "S14 ladder4q40")
+
+
+def _wait_for_betas():
+    """Wait until out/xb_beta_r.json holds every beta element the points need (the matrices are built first; run 27)."""
+    path = os.path.join(OUT, "xb_beta_r.json")
+    while True:
+        if os.path.exists(path):
+            try:
+                with open(path) as fh:
+                    betas = json.load(fh)
+                if all(k in betas for k in NEEDED):
+                    return betas
+            except ValueError:
+                pass
+        time.sleep(10)
+
+
 def points():
     import run_ebc
     t0 = time.time()
-    with open(os.path.join(OUT, "xb_beta_r.json")) as fh:
-        betas = json.load(fh)
+    prims = [json.loads(str(np.load(xr.x_path("B", 14, extra=x))["prims"])) for x in (False, True)]
+    der = BorderX(prims[0] + prims[1])
+    print(json.dumps({"matrices built": round(time.time() - t0, 1)}), flush=True)
+    betas = _wait_for_betas()
     p10, e10, c10, en = load(14, betas=betas)
     pex, eex, cex, enx = load(14, extra=True, betas=betas)
     q10, qe10, qc10, qen = load(14, "ladder5", betas=betas)
@@ -150,8 +170,7 @@ def points():
                        "ladder5 prims equal": q10 == p10 and qpx == pex,
                        "n11 = ladder_basis(11)": sorted(map(tuple, allp)) == sorted(xr.keyed(run_ebc.ladder_basis(11, SIGN, xr.DEEP))),
                        "n10 = ladder_basis(10), in order": [tuple(p) for p in p10] == xr.keyed(run_ebc.ladder_basis(10, SIGN, xr.DEEP))})
-    der = BorderX(allp)
-    print(json.dumps({"matrices built": round(time.time() - t0, 1)}), flush=True)
+    consistent["matrix prims = the stores' prims"] = prims[0] + prims[1] == allp
     where = {tuple(p): i for i, p in enumerate(allp)}
 
     def idx(n, deep):
