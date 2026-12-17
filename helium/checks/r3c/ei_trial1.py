@@ -69,13 +69,20 @@ def main():
     outdir = "/tmp" if smoke else os.path.join(HERE, "out")
     x1f = [float(x1[i, 0].mid()) for i in range(npsi)]
     state1 = ei_source.state1_from(state, x1f)
-    b = ei_source.b_vectors(state, prims, q, which="h")
-    b1 = ei_source.b_vectors(state, prims, q, which="h1", state1=state1, k=float(k.mid()))
-    t_b = time.time() - t0
     vec_path = (os.path.join(outdir, f"ei_trial1_{m}_{n}_smoke.npz") if smoke
                 else os.path.join(HERE, "out", "b_vectors", f"ei_trial1_{m}_{n}_ladder4.npz"))
-    np.savez(vec_path, b=b, b1=b1, prims=np.array(json.dumps(prims)), k=np.array(str(k.mid())),
-             x1=np.array(json.dumps([str(x1[i, 0].mid()) for i in range(npsi)])))
+    resumed = os.path.exists(vec_path)
+    if resumed:          # added in run 30 after the points were started: reuse a stored b, b1 (same psi, rule, basis)
+        z = np.load(vec_path)
+        if json.loads(str(z["prims"])) != prims or str(z["k"]) != str(k.mid()):
+            raise SystemExit("stored vectors do not match this point")
+        b, b1 = z["b"], z["b1"]
+    else:
+        b = ei_source.b_vectors(state, prims, q, which="h")
+        b1 = ei_source.b_vectors(state, prims, q, which="h1", state1=state1, k=float(k.mid()))
+        np.savez(vec_path, b=b, b1=b1, prims=np.array(json.dumps(prims)), k=np.array(str(k.mid())),
+                 x1=np.array(json.dumps([str(x1[i, 0].mid()) for i in range(npsi)])))
+    t_b = time.time() - t0
     # exact matrices on the response basis, and the derivative
     H, S, T = recoil4.build_HST(basis)
     P = mpol.build_P(basis, True)
@@ -111,7 +118,7 @@ def main():
         nb1 = b1 * (1 + np.asarray(rng.uniform(-1e-17, 1e-17, size=N), dtype=np.longdouble))
         probes.append(point(nb, nb1))
     g_sep, first_sep = run_ea_sep.second_order_sep(prims, list(dd["x"]) + ["0"] * (N - npsi), dd["energy"], [b])
-    out = {"trial": "EI-T1", "m": m, "n": n, "N_psi": npsi, "N": N, "E": dd["energy"], "E_check": str(E_chk.mid()),
+    out = {"trial": "EI-T1", "m": m, "n": n, "resumed_vectors": resumed, "N_psi": npsi, "N": N, "E": dd["energy"], "E_check": str(E_chk.mid()),
            "k": str(k.mid()), "t": str(tval.mid()), "p1p2": str(pval.mid()),
            "x1_border": [str(bT.mid()), str(bP.mid())], "point": main_pt, "probes": probes,
            "noise_d": max(abs(p["d"] - main_pt["d"]) for p in probes),

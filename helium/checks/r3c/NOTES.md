@@ -4483,3 +4483,7 @@ was in these lines.
   not use it) makes b, b₁ and b_L in one pass per chunk, with the basis values once, over several processes, and builds the SymPy
   forms before the fork; it equals the three serial functions within 1e-15 relative (test in `tests/test_r3c_ei_source_bl.py`).
   For E′_A's union of 948 functions at ψ = S(14), one such pass is several CPU hours: a rule must say how it is split.
+- `ei_trial1.py` now reuses a point's stored b, b₁ (out/b_vectors/ei_trial1_<m>_<n>_ladder4.npz) when the file exists and its
+  primitives and k match (added at 23:33, after the points were started; the running processes do not use it). A smoke run
+  resumed from its own vectors gives every field of the first, bit for bit. So vectors that finish after this run ends can be
+  turned into points in minutes.
