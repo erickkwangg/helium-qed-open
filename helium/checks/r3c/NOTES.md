@@ -1097,6 +1097,30 @@ Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi;
 u = (2|t_n*| + |T_deg|) + (2|d4| + |T_d|) + (2|s2| + |T_psi|) + |dq| + d_noise, d_noise the largest noise of the points
 used. Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are pushed.
 
+## 5i. Outcome of rule EC-1 (run 7)
+
+Rule pushed in 3e40c4c (00:02:19 UTC); points started at 00:02:22 (25 subset solves, 8.5 minutes;
+`out/ec_rule1_points.json`, `out/ec_rule1.json`). Estimates, in units of mα⁶:
+
+| psi = S(14), D4 | n = 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|
+| F | -0.001 106 145 6 | -0.001 106 683 9 | -0.001 107 013 1 | -0.001 107 222 2 | -0.001 107 360 3 |
+| step | | -5.38e-7 | -3.29e-7 | -2.09e-7 | -1.38e-7 |
+| ratio | | | 0.612 | 0.635 | 0.660 |
+
+Depth at n = 10 (D0 to D4): steps -8.88e-8, -2.29e-8, -5.84e-9, -1.49e-9 (ratios 0.257, 0.256, 0.254). psi at (10, D4):
+S(10) -0.001 107 362 64, S(12) -0.001 107 359 87, S(14) -0.001 107 360 32, so s1 = +2.78e-9 and s2 = -4.5e-10.
+Largest noise 2.2e-10 (n = 10). dq = -3.6e-15: the ladder4 b reproduces 5d's ladder3 point.
+
+**Outcome: no value. G8 fails**: the two psi steps differ in sign, and s1 is above the 1e-10 floor. Every other guard
+passes (n* = 10). I did not change the rule.
+
+Reading, after the outcome: the psi direction is tiny (a few 1e-9) next to the degree tail (the power-law tail would be
+-4.1e-7). It need not be monotone: a new psi changes both E and the source. So the same-sign test with a 1e-10 floor
+was too strict for this term. Rule EC-2 (next run) should bound such a direction by twice its largest step, with no
+tail, when that is far below the other parts of u, and say that it knows these points. The degree steps fall more
+slowly than geometrically (ratios 0.61, 0.64, 0.66 rising), as for E'_A, so the power-law tail fits there too.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the

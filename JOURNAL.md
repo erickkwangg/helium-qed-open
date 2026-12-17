@@ -2268,3 +2268,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EB-1 for E_B, with a basis or transformation that handles the meeting point of the electrons (NOTES.md 5e, 5f). Then E_C, E_D, ln k₀ and the mα⁵ row, the recoil rows; comparisons last. See `helium/checks/r3c/NOTES.md` sections 4q, 4r and 5f.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 00:12 UTC — R3c Blind check of the W2 lower orders (run 7, addition)
+- Did: Used the time left on E_C, the next term. Stored its input vectors for three wave functions (5 minutes, no value formed). Then wrote rule EC-1, pushed it at 00:02:19 UTC, and computed its 25 points by quick re-solves (8.5 minutes). A script applies the rule, with tests on made-up numbers.
+- Found:
+  - **Rule EC-1 gives no value.** One guard fails: a better wave function moves E_C first up by 0.000 000 002 8, then down by 0.000 000 000 45. The rule asked for the same sign. Both steps are about 100 times smaller than the rule's other uncertainties, but I did not change the rule.
+  - Everything else passes. Bigger bases lower E_C by steps of 5.4, 3.3, 2.1 and 1.4 × 10⁻⁷. The steep functions behave as for E′_A (ratio near 1/4). The finer integration grid changes nothing (4 × 10⁻¹⁵).
+  - Correction to the entry above (not edited; past entries are frozen): the depth ratio near 1/4 held four times running, over five pairs, not "five times running".
+- Next: rule EC-2 for E_C, which bounds such a tiny direction by twice its largest step. Then rule EB-1 for E_B. See `helium/checks/r3c/NOTES.md` 5g to 5i.
+- Status: in progress (a task of many runs)
