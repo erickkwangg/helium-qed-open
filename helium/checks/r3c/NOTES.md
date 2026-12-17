@@ -2378,3 +2378,25 @@ std against fine at S(12) 1.6e-17), u = 2 × 2.7e-10 + 1.6e-17 = 5.4e-10, the ru
 JM05 (arXiv:quant-ph/0504002v1, its table, n = 1, l = 0; 6b), u = 5e-9 for the last printed digit; my own photon-energy integral
 reproduces it within 1.6e-7 (Z = 1) and 5e-7 (Z = 2, M4, K₀ = 10⁴), so the transcription is checked by an independent number.
 u is added linearly over the inputs (each input's u times the size of its coefficient). Script: `m5_row.py`.
+
+## 7a. Run 16: PYP16's contact operators H₈ to H₁₁ on hydrogen-like 1s (`check_contact.py`, tests `tests/test_r3c_check_contact.py`)
+
+The check R3c's "Do" asks for before these operators are used. PYP16 = arXiv:1610.04060v1 (`herecoil.tex`, fetched on
+2026-12-17), eq. labels `55` to `58`, as printed (units mα⁶, each times [δ³(r₁) + δ³(r₂)]): H₈ = Z³(m/M)(4 ln 2 − 7/2);
+H₉ = Z²(m/M)(35/36 − 448/(27π²) − 2 ln 2 + 6ζ(3)/π²); H₁₀ = πZ²(139/32 − 2 ln 2 + 5/48); H₁₁ = (Z/π)(−4358/1296 − (10/27)π²
++ (3/2)π² ln 2 − (9/4)ζ(3)). The paper says H₈ is "taken from hydrogenic results", H₉ is the radiative recoil, H₁₀ and H₁₁ the
+one- and two-loop corrections, and cites Eides, Grotch, Shelyuto, Phys. Rep. 342, 63 (2001).
+- Hydrogen results (n = 1, S state, leading order in m/M), from CODATA 2006 = arXiv:0801.0028v1 (`main.tex`): D₆₀ = 4 ln 2 − 7/2
+  in E_R = (m/M)(Zα)⁶ m/n³ [D₆₀ + ...] (eq. label `eq:errd60s` and the display before it); the radiative-recoil constant
+  [6ζ(3) − 2π² ln 2 + 35π²/36 − 448/27] times α(Zα)⁵ (m/M) m/(π² n³) (`eq:radrec`); A₅₀ = (139/32 − 2 ln 2)π (`eq:sepows`) and
+  V₅₀ = (5/48)π, each times (α/π)(Zα)⁵ m/n³; B₄₀ (S states) = 3π² ln 2/2 − 10π²/27 − 2179/648 − 9ζ(3)/4, times
+  (α/π)²(Zα)⁴ m/n³. D₆₀ also agrees with Eides et al., arXiv:hep-ph/0002158 (`REVIEW.TEX`, eq. label `tot`).
+- On one electron in 1s, ⟨δ³(r)⟩ = Z³/π. SymPy ratios, printed operator over hydrogen result: **H₈ 1/π, H₉ 1/π, H₁₀ 1, H₁₁ 1.**
+  The brackets are right (H₉'s is CODATA's constant over π², H₁₁'s is B₄₀); the prefactors of H₈ and H₉ lack the factor π that
+  H₁₀ has: with πZ³ and πZ² they reproduce the hydrogen results. A control (H₁₀ without its π) fails the same check.
+- Reading: as printed, H₈ and H₉ are a factor π too small. I take this to be a slip in the printed operators. Whether PYP16's
+  numbers used πZ³ and πZ² can only be seen from its values, at comparison time. My recoil rows will use the forms that
+  reproduce hydrogen, πZ³(m/M)(4 ln 2 − 7/2) and πZ²(m/M)(...), and will say so.
+- Blindness: this check is not blind to the question. In run 1 (section 0) I saw that the lead's journal calls "a factor π in
+  PYP16" an open question; I did not see which operator, nor the lead's conclusion. The check uses only PYP16, CODATA 2006,
+  Eides et al. and SymPy.
