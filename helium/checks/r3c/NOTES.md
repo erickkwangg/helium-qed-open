@@ -2362,3 +2362,19 @@ fitted c₂'/D matched hydrogen-like Z = 2; M1's free coefficient is reported as
 direction and the quadrature at ω = 7 (measured at ω = 4, 5 and 4); a second exponent pair for the ψ-like functions of the ³P°
 basis. If C8 is not finished in run 16, the outcome waits for run 17, with no value before G9 is read. No comparison is made in
 this task until all my numbers are pushed.
+
+## 6m. The mα⁵ row (infinite mass), how it is formed (run 16; written before it is formed, and before rule LK-1's outcome)
+
+Re-read in PPY17 v4 (`helsum.tex`, fetched again on 2026-12-17, lines 279 to 306): H⁽⁵⁾ as in 6a, so for 2³S (ψ vanishes
+where the electrons meet, ⟨δ³(r)⟩ = 0 and ⟨P(1/r³)⟩ = ⟨r⁻³⟩, a convergent integral) and for He⁺(1s) (⟨δ³(r)⟩ = Z³/π), with
+L = ln(α⁻²):
+- E⁽⁵⁾(2³S) = (4Z/3)(19/30 + L − ln k₀)⟨Σ_a δ³(r_a)⟩ − (7/(6π))⟨r⁻³⟩, with ⟨Σ_a δ³(r_a)⟩ = Q1/(2π), Q1 = ⟨4πδ³(r₁)⟩;
+- E⁽⁵⁾(He⁺ 1s) = (4Z/3)(19/30 + L − ln k₀(1s; Z))(Z³/π), ln k₀(1s; Z) = ln k₀(1s; 1) + 2 ln Z.
+The row is He(2³S) minus He⁺(1s), as my mα⁶ rows (section 1), in units of mα⁵, written as A + B·L so that no value of α is
+needed: B = (4Z/3)(Q1/(2π) − Z³/π), A = the rest.
+Inputs: ln k₀ = rule LK-1's V and u (6l; if LK-1 gives no value, no row is formed); Q1 = 16.592 071 3, u = 1.1e-7 (section 3,
+run 1); ⟨r⁻³⟩ = 0.038 861 485 7 at S(16) (`out/eq_single_16_std.json`; steps −1.65e-8, −4.0e-9, −1.0e-9, −2.7e-10 from S(8),
+std against fine at S(12) 1.6e-17), u = 2 × 2.7e-10 + 1.6e-17 = 5.4e-10, the rule of section 3; ln k₀(1s; 1) = 2.984 128 56 from
+JM05 (arXiv:quant-ph/0504002v1, its table, n = 1, l = 0; 6b), u = 5e-9 for the last printed digit; my own photon-energy integral
+reproduces it within 1.6e-7 (Z = 1) and 5e-7 (Z = 2, M4, K₀ = 10⁴), so the transcription is checked by an independent number.
+u is added linearly over the inputs (each input's u times the size of its coefficient). Script: `m5_row.py`.
