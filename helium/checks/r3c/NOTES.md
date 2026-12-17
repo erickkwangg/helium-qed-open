@@ -85,6 +85,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 9 (2026-12-17, from 01:19 UTC): no new breach.** The end of the journal held only R3c's entries (runs 1 to 8). I printed only the headings of TASKS.md and R3c's entry (with R3d's, which may be read), and of CLAIMS.md only its header and my own row. The fast tests ran with `-q --tb=no -rN` (counts only). No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 10 (2026-12-17, from 02:26 UTC): no new breach.** The end of the journal held only R3c's entries (runs 3 to 9). I printed only the headings of TASKS.md and R3c's entry, and of CLAIMS.md its header, the list of claim IDs (the ID column only) and my own row. The fast tests passed, so they printed only dots and counts. A grep of P06's LaTeX source for H_D also printed P06's Table II row for E_D: a published value, which I had transcribed blind in run 2; nothing of the lead's. No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -1479,6 +1481,34 @@ changes.
 - V is EB-1's V; u is EB-1's u plus |e10|. So a value under EB-2 is EB-1's rejected V with that u: this rule adds tests,
   not a number. I will not change it after its points are in.
 
+## 5s. Outcome of rule EB-2 (run 10)
+
+Rule pushed in 369a09b (02:33:14 UTC). Stores on the second rule pair at psi S(14) (`eb_store.py --kind=sum`, integrals
+only): the n = 10 D4 ladder (510 functions, 739 s) and the 103 functions of n = 11 (`--extra=10`, 532 s), both started at
+02:30:44, after S(14) was solved again (the same energy string as before, G12). The joined solve (`eb_rule2.py points`,
+169 s) started at 02:44:30. Files: `out/eb_rule2_points.json`, `out/eb_rule2.json`, the two stores in `out/b_vectors/`.
+Estimates, in units of mα⁶, the weight 2/3 included.
+
+**Outcome: a value. E_B = -0.018 722 22 mα⁶, u = 3.2e-6** (V = -0.018 722 215 3, u = 3.17e-6; an estimate). Every guard
+passes, G1 to G12.
+
+- The real input error of the check point: C11 = -0.018 721 307 192 on the first rule pair, C11' = -0.018 721 307 190 on
+  the second, so e11 = +2.7e-12, against 0.1 u = 3.2e-7. C11's probe noise (4.35e-7) is 160,000 times larger. At the base
+  point e10 = +2.3e-12 (bound 1e-8). The second-pair stores are consistent, and the joined solve reproduces EB-1's C11 and
+  F(14; 10; D4) exactly. Between the two rule pairs the coefficient of chi_s' at n = 11 moves by 1.5e-8, the value
+  without chi_s' by 6e-12.
+- V and u are EB-1's (5p), with |e10| added to u. V = F(14; 10; D4) + T_deg + T_d + T_psi = -0.018 720 850 3 - 1.364e-6
+  - 1.0e-9 + 0. u = 2.92e-6 (degree: 2|t_10| + |T_deg|) + 7.0e-9 (depth) + 2.29e-7 (psi, 2 s_max) + 1.5e-12 (dq, dq_b)
+  + 9.5e-9 (noise) + 2.3e-12 (e10). The degree part is 92 per cent of u.
+- G10's other clauses: t_next = -4.57e-7 lies in [-7.80e-7, 1e-12], and C11 lies above V - u = -0.018 725 384.
+
+Reading:
+- The degree extrapolation is now checked one degree out: the n = 11 step (-4.57e-7) is where the power-law tail fitted at
+  n = 10 put it (-4.60e-7, 5p), and the real error of its inputs is 1e-5 of that step. u is 2.3 times the tail.
+- The random probe stays a fair test of conditioning: at n = 11 the ladder is ill-conditioned (relative 1e-13 random
+  changes move the point by 4e-7), but the inputs' real errors, quadrature and rounding together, move it by 3e-12.
+- Not compared with anything yet.
+
 ## 5r. Run 10: P06's spin factors checked, and groundwork for E_D (no E_D value)
 
 - `derive_weights.py` (SymPy, explicit 4 x 4 spin matrices; tests `tests/test_r3c_derive_weights.py`). With
@@ -1494,8 +1524,13 @@ changes.
   H(P[t_3] f) = P[t_3](H f - f_1/r1 - f_2/r2 - 2 f_r/r) + 2 (P[t_1] + P[t_2]) f_r/r. The source is
   Q_D psi = -(3/2)(P[t_1] + P[t_2] - P[t_3]) psi/r^5. The contractions P[t_a]:P[t_b] are polynomials in r1, r2, r (listed in
   the script), so the exact overlaps and H elements reduce to S7 integrals, as in pe.py.
-- What E_D needs next: exact S and H on these channels for an antisymmetric basis (f_2(r1, r2, r) = -f_1(r2, r1, r), f_3
-  antisymmetric), b by quadrature, and care where the electrons meet. There psi vanishes linearly, so Q_D psi grows like
+- `de.py` (tests `tests/test_r3c_de.py`): exact S and H (S7 integrals, rationals times pi^2) on an antisymmetric ³Dᵉ basis
+  of two kinds, F_k = P[t_1] phi_k(1, 2) - P[t_2] phi_k(2, 1) and G_k = P[t_3][phi_k(1, 2) - phi_k(2, 1)], from the couplings
+  and contractions above. H comes out exactly symmetric (two exponent pairs, one with alpha = beta), and a wrong coupling
+  (K_31 = f_r/r) breaks that. Plausibility, no cited value: with the pair (1/3, 2) the lowest ³Dᵉ level is -2.055 625 1
+  (20 functions) and -2.055 633 7 (70 functions), falling, just below the hydrogenic -2 - 1/18 = -2.055 556 of helium's
+  1s3d ³D (the core's polarization lowers it). Since that level lies above E(2³S), E - H is negative definite here too.
+- What E_D needs next: b by quadrature, and care where the electrons meet. There psi vanishes linearly, so Q_D psi grows like
   1/r^2 and the response tends to a direction-dependent limit that powers r^c with c >= 0 cannot form: E_B's situation
   (5e). A singular function like chi_s' (its (E - H) image carrying the 1/r^2 term exactly) is the route that worked for
   E_B (5m to 5q). Then a rule before any value, as for E_C.
