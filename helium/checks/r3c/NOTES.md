@@ -2306,3 +2306,10 @@ check point no trial has seen.
 - Point: ψ = S(10) on the dense ladder (T1d) at ω = 5; K₀ = 3000 and 10⁴; 48 nodes; 320 bits.
 - Read for: the change against ψ = S(8) at the same ω, ladder and K₀ (on the ratio-4 ladder it was −4.7e-7 at
   K₀ = 1000); whether it stays below a tenth of the last ω step (2.0e-5).
+
+## 6k. Run 15: the point of trial LK-T4 (read after 6j was pushed; a diagnostic, no value)
+
+`out/lk_T1d_psi10_om5_p320_n48_K3000-10000.json`. ψ = S(10) (D = 33.184 144 66, against 33.184 151 23 for S(8);
+exact ⟨p²⟩ = 4.365 343 008) on the dense ladder at ω = 5, minus ψ = S(8) at the same point: K₀ = 10⁴: M3 −4.0e-8,
+M4 +3.5e-8, M2 −1.2e-7; K₀ = 3000: M3 −2.8e-7. All far below a tenth of the last ω step (2.0e-6), so ψ is not a
+limit at this level.

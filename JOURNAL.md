@@ -2421,16 +2421,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Took the definition from the source (PPY17, arXiv:1704.06902v4, its eqs. (18) and (19) by my count).
   - Tested the method on hydrogen first, where the answer is known, in two independent ways.
   - Wrote and tested the code for the intermediate states it needs in helium (³P° states): computer algebra (SymPy) for the formulas, exact matrices, 10 new tests.
-  - Ran three short helium trials. For each, I pushed what I would look for before computing it.
+  - Ran four short helium trials. For each, I pushed what I would look for before computing it.
   - Tests: the fast set, 783 passed, 6 skipped (10 minutes). My two new test files passed after the last code change.
 - Found:
   - **The method works on hydrogen.** The two ways agree to 25 digits. The result is within 0.000 000 16 of the published hydrogen value (JM05, arXiv:quant-ph/0504002v1, its table). The usual pseudostate sum on the same functions was off by 0.002 or more.
   - The large-k formula's first term follows from a short derivation. Its second term I found numerically for two nuclear charges; it is not derived yet.
   - **In helium, the first trial did not converge.** The fix, found in the second trial: twice as many steep functions near the nucleus, where the electron sits when k is large. That changed ln k₀ by 0.000 26.
-  - With the denser functions, each step in basis size moves ln k₀ about a quarter as much as the one before (the last step: +0.000 020). Rounding, the k grid and a better wave function change it by 0.000 000 5 or less.
+  - With the denser functions, each step in basis size moves ln k₀ about a quarter as much as the one before (the last step: +0.000 020). Rounding, the k grid and a better wave function change it by 0.000 000 5 or less (the wave function, checked again on the denser functions in a fourth trial: 0.000 000 04).
   - For orientation only, not a value: ln k₀ for 2³S is near 4.364 04. Nothing was compared.
   - A slip: while testing the code I computed one helium point on the smallest basis before writing down what I would look for. It is recorded in the notes, and the later trials know it.
   - No blindness slip in the lead's files. My memory holds a published ln k₀ for 2³S to about four digits; no rule or code uses it, and the notes say so.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: rule LK-1 for ln k₀, written and pushed before its points: the denser functions, one more basis size as a check, and u from the basis, the large-k formula and the wave function. Then the mα⁵ row, then the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6a to 6i.
+- Next: rule LK-1 for ln k₀, written and pushed before its points: the denser functions, one more basis size as a check, and u from the basis, the large-k formula and the wave function. Then the mα⁵ row, then the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6a to 6k.
 - Status: in progress (a task of many runs)
