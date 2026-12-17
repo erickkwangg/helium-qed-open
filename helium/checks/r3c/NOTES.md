@@ -2613,3 +2613,18 @@ to 16; G2 |d1 − e1| ≤ 1e-12 at every Ω; G3 e2 < 0 at every Ω; G4 |e2(12; �
 cached energy within 1e-35. What it cannot see: a second exponent pair (the response to p₁·p₂ is smooth, but this is not tested);
 for e2 the response space is ψ's basis, and since the second-order sum in a basis lies above the full one (Hylleraas), e2 can only
 fall with a richer response space; u comes from the Ω step only.
+
+## 8b. Outcome of rule MP-1 (run 17)
+
+`out/mp_rule1.json`; points `out/mp_points_{8,10,12,14,16}.json` and `out/mp_points_12_lam7.json` (started at 09:22:13 and 09:22:53
+UTC, after the rule was pushed at 09:22:10; the Ω = 16 point took 6.5 minutes). **All five guards pass** (estimates, reduced-mass
+atomic units, 2³S):
+- **ε₁ = ⟨p₁·p₂⟩ = 0.007 442 130 710 2, u = 4.3e-11.** Steps from Ω = 8: −7.52e-9, −9.68e-10, −1.36e-10, −2.14e-11 (ratios 0.13,
+  0.14, 0.16). The central difference of eigenvalues agrees with x^T P x / x^T S x to 4.8e-19 at every Ω (the λ² term).
+- **ε₂ = −0.057 496 501 946, u = 3.4e-10.** Steps: +5.18e-9, +2.93e-9, +7.04e-10, +1.72e-10 (ratios 0.57, 0.24, 0.25). They are
+  positive, so ψ's own convergence outweighs the richer response space here (with a fixed ψ the second-order sum could only fall).
+  λ = 10⁻⁷ against 10⁻⁸ at Ω = 12: −2.3e-16. ε(0) reproduces the cached energies to all 40 printed digits.
+- The series in m/M (`series`, units mα²; ε₀ = −2.175 229 378 229, the S(16) energy of run 1): E(2³S) = ε₀ + (m/M)(ε₁ − ε₀) +
+  (m/M)²(ε₀ − 2ε₁ + ε₂) + ... with coefficients −2.175 229 378 23, +2.182 671 508 94, −2.247 610 141 60. He⁺(1s):
+  −2/(1 + m/M) = −2 + 2(m/M) − 2(m/M)² + ... (exact).
+- Not compared with anything. A geometric tail at the last ratios would move ε₁ by about −4e-12 and ε₂ by about +6e-11, inside u.
