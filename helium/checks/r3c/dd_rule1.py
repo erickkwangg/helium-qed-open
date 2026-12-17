@@ -145,6 +145,8 @@ def points(which):
     rows, cons = {}, {}
     if which == "14":
         basis = de.de_set(O_CHECK, *PAIR)
+        der = DerivD(basis)                 # built first: the exact matrices need no store
+        print(json.dumps({"built": len(basis), "seconds": round(time.time() - t0, 1)}), flush=True)
         st = load(14, O_CHECK, "ladder4q30")
         sq = load(14, O_STAR, "ladder4q40")
         cons["keys de11 q30"] = st["keys"] == dd_store.keys(basis)
@@ -158,8 +160,6 @@ def points(which):
         bq, b1q = np.zeros(len(basis)), np.zeros(len(basis))
         for k, v, v1 in zip(sq["keys"], sq["b"], sq["b1"]):
             bq[pos[tuple(k)]], b1q[pos[tuple(k)]] = v, v1
-        der = DerivD(basis)
-        print(json.dumps({"built": len(basis), "seconds": round(time.time() - t0, 1)}), flush=True)
         for om in OMEGAS + (O_CHECK,):
             idx = [i for i, (_, f) in enumerate(basis) if f.a + f.b + f.c <= om]
             extra = [(bq, b1q)] if om == O_STAR else []

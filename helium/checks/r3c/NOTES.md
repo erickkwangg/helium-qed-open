@@ -3740,9 +3740,11 @@ Code and tests:
   K exact (de.build_mp), in 320-bit arb; also the plain E_D = w bᵀc. Test: equals a central difference of E_D(λ) on a tiny ³Dᵉ
   basis with made-up b, b₁, E, k to 1e-6 relative, and its plain value w bᵀA⁻¹b; with −K the difference does not match.
 - de.build_mp against an independent quadrature of the gradient form ∫Σ_α ∂₁_αF : ∂₂_αG (ed_sing's Cartesian fields; slow test
-  `tests/test_r3c_de_mp_grad.py`). Run 24 checked only its exact symmetry, which a common sign of the four off-diagonal couplings
-  would keep. On four functions of both kinds the two agree to 8.6e-7 relative on the rule (12, 12, 16, 16) and to 7.2e-11 on
-  (16, 16, 24, 24), so the difference was quadrature error; the flipped couplings keep the symmetry and are rejected.
+  `tests/test_r3c_de_mp_grad.py`). Run 24 checked only its exact symmetry, which the overall sign or scale of p₁·p₂ would keep.
+  On four functions of both kinds the two agree to 8.6e-7 relative on the rule (12, 12, 16, 16) and to 7.2e-11 on
+  (16, 16, 24, 24), so the difference was quadrature error; −K is rejected. (Corrected after the push of this section: it first
+  said that a common sign of the four off-diagonal couplings keeps the symmetry. That was wrong: the flip breaks it, largest
+  asymmetry 0.51, so the symmetry test already rejects it. The test now checks both.)
 - `eiv_row.py`: E_iv = −5E_D + D_D (8au: no recoil term of H_D is printed), E_D from rule ED-2, u added linearly.
 
 **Rule DD-1 for D_D of 2³S** (`dd_rule1.py`). What I knew when I wrote it: every E_D point (5t to 5aj; the plain trial 5u at S(10):
@@ -3777,3 +3779,49 @@ Guards (if one fails, there is no value; the next run writes a new rule and says
   S(14)'s two stores agree.
 Then E_iv = −5E_D + D_D (`eiv_row.py`). Closeness to anything published or to the lead is not a criterion; no comparison is made
 in this task until all my numbers are pushed. I will not change the rule after its points are in.
+
+## 8bb. Outcome of rule DD-1 (run 25), E_iv formed, and a diagnostic after the outcome that says DD-1's u is too small
+
+Rule pushed in 8da6370 (16:19:52 UTC). Stores (`dd_store.py`, integrals only, one BLAS thread each): S(10) 461 s, S(12) 542 s,
+S(14) on de_set(11) 642 s, S(16) 702 s, S(14) on de_set(10) with ladder4q40 755 s. Points (`dd_rule1.py points`): ψ points
+started at 16:22:07 (572 exact matrices built in 383 s, each solve about 15 s), S(14) points at 16:23:54 (728 matrices in 527 s;
+an edit before the start only moved the matrix build ahead of the store loads, so that it could begin while the last store
+ran; the rule is unchanged). Files: `out/dd_rule1_points_14.json`, `_psi.json`, `out/dd_rule1.json`, the stores
+`out/b_vectors/dd_single_*`. Estimates, mα⁶ per unit m/M, the atom's level, weight 1/3 included.
+
+**Outcome: D_D = −0.000 720 120, u = 6.3e-5. All six guards pass.**
+
+| ψ = S(14) | Ω = 4 | 5 | 6 | 7 | 8 | 9 | 10 (base) | 11 (C11, check) |
+|---|---|---|---|---|---|---|---|---|
+| N | 70 | 112 | 168 | 240 | 330 | 440 | 572 | 728 |
+| D_D, plain | −0.000 116 985 | −0.000 379 734 | −0.000 506 382 | −0.000 577 581 | −0.000 643 451 | −0.000 674 275 | −0.000 691 272 | −0.000 704 332 |
+| step (1e-6) | | −262.7 | −126.6 | −71.2 | −65.9 | −30.8 | −17.0 | −13.1 |
+| ratio | | | 0.48 | 0.56 | 0.93 | 0.47 | 0.55 | 0.77 |
+| E_D, plain | −0.002 903 388 | −0.003 224 387 | −0.003 406 611 | −0.003 499 122 | −0.003 573 451 | −0.003 616 035 | −0.003 646 991 | −0.003 669 363 |
+| noise of D_D | 3e-15 | 2e-14 | 6e-14 | 3e-13 | 8e-13 | 6e-12 | 2.4e-11 | 8.6e-11 |
+
+- G2: r = t₁₀/t₉ = 0.551 < 9/10, r′ = 0.468; power law q = 5.65, T_deg = −2.88e-5 (geometric −2.09e-5); U_deg = 6.28e-5.
+- G3: ψ steps at Ω = 10: S(10) → S(12) +2.3e-9, S(12) → S(14) +3.3e-9; small, ψ part 6.6e-9. C16 − F(14; 10) = +1.9e-9.
+- G4: dq = +4.1e-14 (ladder4q40). G1: largest noise of the points used 2.4e-11.
+- G5: t₁₁ = −1.31e-5 (|t₁₁| ≤ |t₁₀|); C11 − V = +1.58e-5 ≤ u; noise of C11 8.6e-11.
+- G6: the plain E_D of S(10) at Ω = 4 to 8 reproduces trial 5u within 1.7e-15; every new b equals rule ED-2's on the shared
+  functions within 2.0e-16 norm-relative (572 for S(14), 330 for the others); keys, energies and k strings agree.
+- u = 6.28e-5 (degree, all but 1e-4 of it) + 6.6e-9 (ψ) + 4e-14 (quadrature) + 2.4e-11 (noise).
+
+**E_iv(2³S) = −5E_D + D_D = +0.019 244 074 − 0.000 720 120 = 0.018 523 95, u = 8.0e-5** (`eiv_row.py`, `out/eiv.json`; E_D from rule
+ED-2, 5u = 1.7e-5; u added linearly). Not compared with anything.
+
+Reading, after the outcome (no change to the rule): **DD-1's u is very likely too small.** The plain E_D of the same points has a
+known limit, rule ED-2's E_D = −0.003 848 815 (with the coalescence functions). The plain E_D series is still 2.0e-4 above it at
+Ω = 10, 6.5 times its last step there, and 8.0 times at Ω = 11: the plain basis converges like a slow power law, and the gap in
+units of the last step grows with Ω. DD-1 allows at most 5.4 times D_D's last step below F(14; 10). A diagnostic outside any
+rule (`dd_calib.py`, `out/dd_calib_run25.json`): if the plain-basis error of E_D(λ) is A(λ)f(Ω) at large Ω, D_D's error is
+(A′/A) times E_D's, and κ = t_Ω(D_D)/t_Ω(E_D) tends to A′/A. κ = 0.82, 0.70, 0.77, 0.89, 0.72, 0.55, 0.58 for Ω = 5 to 11 (not yet
+settled), and the D_D each κ implies, F_D(14; Ω) + κ[E_D − F_E(14; Ω)], is −0.000 891, −0.000 814, −0.000 847, −0.000 887,
+−0.000 843, −0.000 802, −0.000 809. Every one lies below V − u = −0.000 783; the two largest Ω give −0.000 80 to −0.000 81,
+1.3 to 1.4 u below V. This is not a value (no rule fixed it beforehand), but it says the plain-basis tail of D_D is far longer
+than its own steps show, as E_D's was. The fix is the coalescence families in the derivative (8ba): χ[ψ] with its p₁·p₂ rows and
+b₁ elements, and χ[φ₁]. D_B has the same weakness (plain P-even ladder, no χ_s′; 8ax) and its u should get the same diagnostic
+against E_B's plain series before the comparison.
+Blindness: no breach and no slip in this run (only R3c's own entry, journal entries and claim rows were printed; CLAIMS.md was
+read by its ID, evidence and status columns for rows P-110 to P-119, all R3c's).
