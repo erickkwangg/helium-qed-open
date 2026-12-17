@@ -880,7 +880,7 @@ What the points show (read after the outcome):
   psi, and the steps barely depend on psi (by less than 0.3 per cent between S(12) and S(14)). From m = 10 on, |t_m m²|
   falls slightly in both series, so the asymptotic power is a little above 2 and the tail of the rule (q = 2.02) is, if
   anything, slightly too large.
-- The depth ladder is the cleanest direction: the step ratio is 0.2549, 0.2541, 0.2536, 0.2533 over five fourfold steps.
+- The depth ladder is the cleanest direction: the step ratio is 0.2549, 0.2541, 0.2536, 0.2533 over four fourfold steps (five pairs).
   So the deep part converges like 1/kappa. The new pair has no quadrature check of its own; its step ratio fitting the
   run is the check G4 asks for in its place.
 - Three quarters of u is the response tail. A sharper value needs a response that converges faster in m. A fit of
@@ -1045,6 +1045,57 @@ estimates, not values):
   0.775; the nucleus part converges fast (ratio 0.47, steps of 1e-7) and the cross term in between (0.56).
 - For rule EB-1: a power-law tail on this basis (as in EA-5, from the last ratio of the full series) would be about
   8 times the last step, near -2.0e-3, or 12 per cent of E_B. So the basis must change where the electrons meet: route (a) or (b) of 5e. The nucleus part needs nothing new.
+
+## 5g. Run 7: stored b vectors for E_C (no value; groundwork for rule EC-1)
+
+E_C converges fast in degree (5d: ratio 0.62) and its source has no 1/r12² part (5e), so it can follow rule EA-5's
+pattern. To save the next run the quadrature, `ebc_store_b.py` (tested in `tests/test_r3c_ebc_split.py`) computed and
+stored, without solving, b of E_C on the largest response a rule would use: the P-even ladder at n = 10 with the four
+deep pairs D4 at cap 3 (510 functions), quadrature ladder4, for psi = S(10), S(12) and S(14)
+(`out/b_vectors/ebc_C_single_<m>_P_10_deep10240_40960_163840_655360_ladder4_b.npz`; started 23:54:32 UTC). No E_C value
+has been formed from them.
+
+Plan for rule EC-1 (to be written and pushed before any solve on these vectors): every point by subset solves of
+(E S - H) y = b on nested subsets (no border needed: E - H is negative definite on the P-even space; exact S and H from
+pe.py); a degree series n = 6 to 10 at D4 and psi = S(14); a depth series D0 to D4 at n = 10; a psi series S(10), S(12),
+S(14) at the n = 10 response; noise probes (b is in double precision, so relative 1e-13 as in 5c, with an absolute
+threshold well below the expected u); per direction twice the last step plus the larger of a geometric and a power-law
+tail, as in EA-5. The rule must say that it knows 5c and 5d (E_C at n = 6, 7, 8 with one deep pair, psi = S(10)).
+
+## 5h. Rule EC-1 for the value of E_C (run 7; fixed and pushed before any solve on the stored b)
+
+What I knew when I wrote it: the E_C trial points of 5c and 5d (psi = S(10), ladder3: n = 6 without and with the pair
+10240, n = 7 and 8 with it; steps -5.4e-7, -3.3e-7, ratio 0.62; the depth step at n = 6, -9.1e-8; relative noise 1.2e-9
+at n = 8), the stored b of 5g (no value formed from them), everything about E'_A and E_B, and P06's published value
+of E_C (Table II, re-transcribed in run 2).
+
+Method (`ec_rule1.py`): F(m; n; Dk) = E_C with psi = S(m) on the P-even response ladder_basis(n, -1, Dk), Dk the first k
+of the deep pairs (10240, 40960, 163840, 655360) at cap 3; subset solves of (E S - H) y = b on the stored b of psi
+(`ebc_store_b.py`, ladder4, double precision), exact S and H, 320-bit arb, weight 1/3. No border: E - H is negative
+definite on the P-even space. Noise of a point: the larger shift under two probes, relative 1e-13 on every b_k (seed 3,
+as in run_ebc.py).
+
+Points: F(14; n; D4), n = 6 to 10; F(14; n; Dk), n = 8, 9, 10, k = 0 to 3; F(10; n; D4) and F(12; n; D4), n = 8, 9, 10;
+and, for the quadrature, F(10; 8; D1) on the ladder4 b against 5d's ladder3 point (-0.001 106 982 3; the stored value).
+- Degree series at psi = S(14), D4: it ends at n*, the largest n in 8 to 10 such that every F(14; j; D4), j <= n, passes
+  G1. Steps t_n = F(n) - F(n - 1); tail T_deg = the larger in size of the geometric tail t r/(1 - r) and the power-law
+  tail (as in EA-5, with m* replaced by n*), r = t_n*/t_(n*-1).
+- Depth series at n*: steps d_k = F(14; n*; Dk) - F(14; n*; D(k-1)), k = 1 to 4; T_d = d4 r_d/(1 - r_d), r_d = d4/d3.
+- psi series at the response (n*, D4): s1 = F(12) - F(10), s2 = F(14) - F(12); T_psi = s2 r_psi/(1 - r_psi).
+- Any pair of last steps both below 1e-10 in size counts as converged: that tail is 0 and no ratio is needed.
+- dq = F(10; 8; D1) on ladder4 minus 5d's ladder3 value.
+
+Guards (if one fails, there is no value; the next run writes a new rule and says that it knows these points):
+- G1 rounding: noise <= 1e-9 (absolute) for every point used.
+- G3 monotone: every t_n and d_k <= 1e-12.
+- G4 depth: 0 < r_d < 0.9 (unless converged).
+- G5 degree: 0 < r < (n* - 1)/n* and 0 < r' < 1 for the ratio before it (unless converged).
+- G6 quadrature: |dq| <= 1e-8.
+- G8 psi: s1, s2 of the same sign and r_psi < 0.9 (unless converged).
+
+Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi;
+u = (2|t_n*| + |T_deg|) + (2|d4| + |T_d|) + (2|s2| + |T_psi|) + |dq| + d_noise, d_noise the largest noise of the points
+used. Closeness to P06's value is not a criterion. No comparison is made in this task until all my numbers are pushed.
 
 ## 6. Other items of R3c's "Do"
 

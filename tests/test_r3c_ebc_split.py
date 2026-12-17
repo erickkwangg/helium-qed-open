@@ -65,3 +65,22 @@ def test_rule_ea5_subsets_are_nested(m):
     depth = [keys(run_ea_sep.response_primitives(single_prims(m), 8, deep5[:k])) for k in range(6)]
     assert all(a < b for a, b in zip(depth, depth[1:]))
     assert series[-1] < keys(run_ea_sep.response_primitives(single_prims(m), 10, deep5[:4], 5))
+
+
+@pytest.mark.parametrize("which", ["B", "C"])
+def test_stored_b_matches_run_ebc(tmp_path, which):
+    """ebc_store_b.py writes run_ebc.b_vector's b with the primitives of ladder_basis, in order."""
+    import ebc_store_b
+    path = small_state(tmp_path)
+    q = ops.rule(nR=4, nq=4, nr=6, graded0=12)
+    out, N = ebc_store_b.store(path, which, 2, "test", (640,), outdir=str(tmp_path), quad=q)
+    z = np.load(out)
+    import json
+    prims = json.loads(str(z["prims"]))
+    sign = run_ebc.SIGN[which]
+    basis = run_ebc.ladder_basis(2, sign, (640,))
+    assert N == len(basis) == len(prims) == len(z["b"])
+    assert prims == [[f.a, f.b, f.c, str(f.alpha), str(f.beta)] for f in basis]
+    b = run_ebc.b_vector(ops.load_state(path), basis, sign, q, which)
+    assert np.array_equal(z["b"], b)
+    assert int(z["sign"]) == sign
