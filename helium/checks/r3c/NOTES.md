@@ -3002,3 +3002,62 @@ Read for:
 Not a value. Stores built before this push, integrals only, no solve on any of them (11:31 to 11:36 UTC): T1d ψ = S(8) at ω = 7
 and 8, T1h at ω = 4 and 5, T1d ψ = S(10) at ω = 5, T1dx at ω = 3, 4, 5, and the ±λ stores of some of them. Which of them a rule
 uses is open until it is written.
+
+## 8w. Run 20: the points of trial LKM-T3 (read after 8v was pushed; a diagnostic, no value), and a derivative path for lkM
+
+Trial LKM-T3 (`out/lk_T1dx_lam±1e-4_psi8_om{3,4}_p320_n48_K10000.json`; solves from 11:36:42 UTC, after 8v was pushed at 11:35:35).
+lkM per unit λ (M4; M3, M2 in brackets):
+- ω = 3 (N = 360): X3 = 0.005 545 077 (0.005 523 069, 0.005 492 510); x3 = X3 − F3 = +4.1e-6 (M3 −6.4e-6, M2 −1.5e-5).
+- ω = 4 (N = 550): X4 = 0.004 754 552 (0.004 760 030, 0.004 765 368); **x4 = X4 − F4 = −9.07e-5** (M3 −8.0e-5, M2 −6.9e-5).
+- (a) |x4| is 3.5 times |s6| (2.59e-5): by 8v, rule LK-M1 is built on T1dx. X4 already lies 3.2e-5 below T1d's ω = 6 point, in
+  the direction T1d's slow steps were going. (b) x does not fall from ω = 3 to 4 (at ω = 3 nothing is converged; 6p). (c) M3 − M4 of
+  lkM on T1dx: −2.2e-5 (ω = 3), +5.5e-6 (ω = 4). (d) ln k₀ itself (mean of ±λ, M4) moves by −3.5e-4 at ω = 3 but +2.7e-5 at ω = 4,
+  where lkM moves by −9.1e-5: at ω = 4 the reading of 8v holds (the pairs matter more for lkM than for ln k₀).
+Not compared with anything.
+
+The derivative path (`lkm.py dprep`, `dpart`, `dcombine`, written this run before LK-M1): along h(λ), with y = M⁻¹b and
+M = H − (E − k)S, J′ = [2b′ᵀy − yᵀM′y]/n − Jn′/n with M′ = P_P − ⟨P⟩S, p2N′ = 2b′ᵀS⁻¹b/n − p2N·n′/n, f′ = p2N′ − kJ′; then
+lkM = [ln k₀(+λ) − ln k₀(−λ)]/(2λ) with f(±λ) = f ± λf′ and the exact D(±λ) put through lk_he's `_loops` unchanged. One solve per k
+instead of two. b′ = b_vector(x′_P) exactly (b is linear in x); n′ is exact (the norm is quadratic in x; here n′ = 0, since x′_P is
+S-orthogonal to x). Checks: (1) `tests/test_r3c_lkm_d.py`, on the 1s2s product with a small P basis (no helium number): f′ equals the
+central difference of lk_he's f on lam_store_dict's ±λ stores to 1e-9 at four k, f equals lk_he's f, and dropping the yᵀM′y term
+changes f′ (a control). (2) A3 = T1d at ω = 3 by this path (`out/lkmd_T1d_psi8_om3_p320_n48_K10000.json`, 11:39 UTC): lkM (M4) =
+0.005 540 992 65 against the seen central differences 0.005 540 992 45 (λ = 1e-4) and 0.005 540 991 80 (λ = 2e-4), whose λ²
+(Richardson) extrapolation is 0.005 540 992 67; M3 and M2 agree with theirs to 6e-11 and 5e-11; its ln k₀ at λ = 0 equals run 16's
+R3 in every printed digit (M1 to M4). dD/dλ = 0.054 581 398 805 (= 2πZ times 0.004 343 449 710, run 19's dcheck).
+
+## 8x. Rule LK-M1 for the value of ln(k₀)_M of 2³S (run 20; written knowing every point of 8s, 8u and 8w, pushed before its new points)
+
+lkM is YP10's ln(k₀)_M (8q), per unit m/M. Every new point uses the derivative path of 8w (ψ = S(8), λ = 1e-4 in the pipeline,
+K₀ = 10⁴, 48 nodes, 320 bits, model M4 unless said). Stores built before this push, integrals and exact first-order data only (no k
+solve on any): T1dx at ω = 5, 6, T1dxw at ω = 4, T1h at ω = 4, 5, T1d at ω = 4, 5, ψ = S(10) T1d at ω = 5.
+New points: **X5, X6** = T1dx at ω = 5, 6 (N = 752, 968); **W4** = T1dxw at ω = 4 (N = 790: T1dx with the steep powers to a ≤ 2,
+c ≤ 2 and the swapped pairs' to b ≤ 2, c ≤ 2; it contains T1dx); **H4, H5** = T1h at ω = 4, 5 (the original steep part on the
+denser ladder); **P10** = ψ = S(10), T1d at ω = 5; **K5** = T1d at ω = 5 with K₀ = 3000 (its own nodes and tail window); **A4** = T1d
+at ω = 4 by the derivative path. Seen: F3 to F6 (T1d) and X3, X4 (T1dx) by central differences, F3 at λ = 2e-4, A3. `lkm_rule1.py`
+applies the rule as written (tests on made-up points, `tests/test_r3c_lkm_rule1.py`) and writes `out/lkm_rule1.json`.
+
+Directions:
+- ω on T1dx, base ω = 6: s4 = X4 − X3 (seen, −7.905e-4), s5 = X5 − X4, s6 = X6 − X5; T_ω = EC-1's `tail` at n = 6 (the larger in
+  size of the geometric and power-law tails from s5, s6); U_ω = 2|s6| + |T_ω|.
+- Pruning of the steep powers: w4 = W4 − X4; U_pr = 2|w4| (the ω = 4 step taken undiminished to ω = 6, doubled).
+- Ladder density (original part): d4 = H4 − F4, d5 = H5 − F5; U_lad = 2|d5|.
+- ψ: U_ψ = max(2|P10 − F5| in M3 and M4, 1e-8).
+- K₀ and tail model: u_K = max(|X6(M3) − X6(M4)|, |K5 − F5|).
+- λ and path: U_λ = |F3(λ = 2e-4) − F3(λ = 1e-4)| (seen, 6.5e-10).
+- Rounding: noise = the largest `noise_bound` of the new points (K₀² · 1000 · the largest radius of f′ / D).
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 ω series: s5 < 0 and s6 < 0 (the sign of s4); |s5| < |s4|; `tail` accepts n = 6 (0 < s6/s5 < 5/6).
+- G2 tail model: |X6(M3) − X6(M4)| ≤ |X4(M3) − X4(M4)| (seen: 5.48e-6).
+- G3 density: |d5| < |d4|.
+- G4 pruning: |w4| ≤ |x4|/2 (the looser powers move lkM at most half as much as the swapped pairs did at the same ω, 9.07e-5).
+- G5 reproduction: |A4 − F4| ≤ 1e-8 in M2, M3 and M4 (the derivative path against the central difference at a seen point).
+- G6 rounding: noise ≤ 1e-12.
+- G7 basis: ⟨p²⟩_N < ⟨p²⟩ at every new point, and the T1dx gap falls from ω = 4 to 5 to 6.
+
+Value and u (an estimate): V = X6 + T_ω; u = U_ω + U_pr + U_lad + U_ψ + u_K + U_λ + noise. What the rule cannot see: ω > 6 beyond
+the tail model; the density of the swapped pairs, and the pruning at ω > 4; ψ, K₀ and density measured on T1d at ω = 5 (or on T1dx
+at ω = 4), not on T1dx at ω = 6; channels outside T1dxw; the second exponent pair of the ψ-like functions. If X6 is not in by the
+end of run 20, the outcome waits for run 21, with no value before it. Then `m5r_row.py` forms the mα⁵ recoil row with V and u. No
+comparison is made in this task until all my numbers are pushed.

@@ -66,6 +66,13 @@ def basis_lk(omega, label="T1"):
     Run 20 (NOTES.md 8v): a label ending in 'x' is the label without it plus the steep pairs in the other order,
     (4/5, kappa) and (5/2, kappa) with b <= 1, c <= 1 (the vector on the outer electron, the steep one in an s-like
     state: the channel p1.p2 opens from the steep p-wave), kappa over the dense ladder."""
+    if label.endswith("xw"):     # run 20, rule LK-M1 (NOTES.md 8x): T1dx with the steep powers to 2 (a, c; b, c)
+        fs = po.po_set(omega, "5/2", "4/5") + po.po_set(omega, "4/5", "5/2")
+        for kap in STEEP_DENSE:
+            for other in ("4/5", "5/2"):
+                fs += po.po_set(omega - 1, kap, other, max_a=2, max_c=2)
+                fs += [f for f in po.po_set(omega - 1, other, kap, max_c=2) if f.b <= 2]
+        return fs
     if label.endswith("x"):
         fs = basis_lk(omega, label[:-1])
         for kap in STEEP_DENSE:
