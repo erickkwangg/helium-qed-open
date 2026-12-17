@@ -3607,3 +3607,30 @@ before this rule was written; S(10) to S(16) were solved again for them (`solve_
   G6 |C11 − V| ≤ u and |C16 − V| ≤ u.
 - Closeness to anything published or to the lead is not a criterion; no comparison is made in this task until all my numbers are
   pushed. I will not change the rule after its points are in.
+
+## 8av. Run 24: the p₁·p₂ parts D_B, D_C (code and tests), and rule DX-1 for them (pushed before any of its points, and before any point of rule XBC-1 was read)
+
+- `pe.build_mp` (with `pe.MP_action`): the exact matrix of p₁·p₂ on the P-even ladder, from derive_eii.py (6) and (6s): p₁·p₂ on
+  (r₁ × r₂)f is (r₁ × r₂)[−C12 f₁₂ + f_rr + 4f_r/r + C1 f₁r − C2 f₂r]. Tests (`tests/test_r3c_pe_mp.py`): exactly symmetric for both
+  exchange signs (it comes from a non-symmetric formula); three elements against my quadrature of the symmetric form
+  ∫Σ_im ∂₁ₘF_i ∂₂ₘG_i with the Cartesian gradients written out (agreement 1e-9; the wrong sign of (6)'s 2f_r/r fails); and the
+  diagonal element of a pure p × p function is 0, as parity requires.
+- `dx_store.py`: b₁, the source of E_B or E_C with φ replaced by φ₁ = (E − H)′⁻¹(p₁·p₂ − k)φ (x′ of recoil4.responses through
+  lkm.first_order, 512-bit, xᵀSx′ = 0; cached per state in `cache/fo_m.json`), with φ's normalization, on the functions of the
+  EB-2 and EC-2 stores in their order; k = ⟨p₁·p₂⟩ from the same solve. Test (`tests/test_r3c_dx.py`): the state of φ₁ is the one
+  recoil4.make_state builds, with φ's norm, and g_values is linear in it.
+- `dx_rule1.py`: D_X = w[2b₁ᵀc + cᵀ(K − kS)π²c], c = A⁻¹b, A = (ES − H)π² (320-bit arb). This is dE_X/dλ under H → H + λp₁·p₂
+  with E → E + λk, φ → φ + λφ₁ and the P-even space fixed. Test: it equals a central difference of
+  w b(λ)ᵀA(λ)⁻¹b(λ) on a tiny basis with the exact S, H, K and made-up b, b₁, E, k, to 1e-6 relative; with −K it does not.
+
+**Rule DX-1 for D_B and D_C of 2³S.** What I knew when I wrote it: what 8au lists, the code and tests above, and ⟨p₁·p₂⟩ of S(10)
+(0.007 442 13, printed by a timing run of dx_store). No D_X value and no XBC-1 point had been formed or read. The first-order solves
+for S(12), S(14), S(16) were started at 15:21 UTC, before this rule was written (they give x′ and k, no value of D_X).
+- F(m; n; Dk) = D_X with ψ = S(m) on run_ebc.ladder_basis(n, sign, Dk), b from the stores XBC-1 uses (xbc_rule1.x_path), b₁ by
+  `dx_store.py` on the same functions (ladder4; ladder5 for the quadrature point), k of S(m). No chi_s′ (as XBC-1).
+- Points, value, u and guards: exactly rule XBC-1's (8au), applied by xbc_rule1.apply_term to these points: degree n = 6 to 10 and
+  depth k = 0 to 3 at S(14); ψ at S(10), S(12); quadrature Fq with both b and b₁ on ladder5; noise from two probes (relative 1e-13
+  on every element of b and b₁, seed 3); check points C11 (n = 11) and C16 (ψ = S(16)), in neither V nor u; G1 to G6 with the same
+  limits. V = F(14; 10; D4).
+- E_ii and E_iii are then −5E_X + D_X + X_X, with E_B, E_C from rules EB-2 and EC-2 (u added linearly, −5 u_X for the first part).
+- Closeness to anything published or to the lead is not a criterion. I will not change the rule after its points are in.

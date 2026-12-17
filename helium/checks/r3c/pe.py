@@ -99,6 +99,21 @@ def K_action(prim, Z):
                (-1, mul(f2, mono(0, -1, 0))), (-2, mul(fr, mono(0, 0, -1))))
 
 
+C12 = {(1, -1, 0): HALF, (-1, 1, 0): HALF, (-1, -1, 2): -HALF}  # (r1^2 + r2^2 - r^2)/(2 r1 r2)
+
+
+def MP_action(prim):
+    """Run 24: p1.p2 phi as monomials (times phi's exponential), on the P-even space. By derive_eii.py (6) and (6s),
+    p1.p2 [(r1 x r2) f] = -grad1.grad2 [(r1 x r2) f] = (r1 x r2) [-grad1.grad2 f + 2 f_r/r], with
+    grad1.grad2 f = C12 f_12 - f_rr - 2 f_r/r - C1 f_1r + C2 f_2r; so the bracket is
+    -C12 f_12 + f_rr + 4 f_r/r + C1 f_1r - C2 f_2r."""
+    al, be = prim.alpha, prim.beta
+    f = mono(prim.a, prim.b, prim.c)
+    f1, f2, fr = d1(f, al), d2(f, be), dr(f)
+    return lin((-1, mul(C12, d2(f1, be))), (1, dr(fr)), (4, mul(fr, mono(0, 0, -1))), (1, mul(C1, dr(f1))),
+               (-1, mul(C2, dr(f2))))
+
+
 class Elements:
     def __init__(self, max_power):
         self.max_index = 2 * max_power + 14
@@ -137,6 +152,20 @@ def build_matrices(basis, Z, sign):
             S[i, j] = 2 * (s1 + sign * s2)
             H[i, j] = 2 * (h1 + sign * h2)
     return H, S
+
+
+def build_mp(basis, sign):
+    """Run 24: the exact matrix of p1.p2 (flint.fmpq_mat, divided by pi^2) on F_k = (r1 x r2)[phi_k +/- swapped], summed
+    over the three components as S and H are. From a non-symmetric formula, so its exact symmetry tests it."""
+    el = Elements(max(f.a + f.b + f.c for f in basis))
+    n = len(basis)
+    M = flint.fmpq_mat(n, n)
+    for i, f in enumerate(basis):
+        for j, g in enumerate(basis):
+            m1 = el.integral(f, MP_action(g), g)
+            m2 = el.integral(f, MP_action(g.swapped()), g.swapped())
+            M[i, j] = 2 * (m1 + sign * m2)
+    return M
 
 
 def pe_set(omega, alpha, beta, spatial_sign):
