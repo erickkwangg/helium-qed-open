@@ -1697,6 +1697,43 @@ passes but the coefficient moves toward 1 as the damping grows, the long range i
 next (5x's second cause, the l = 3 part at the next order). If the damping changes little, the cause is elsewhere. Read
 without a threshold: the spread of the Omega-8 'one' values over the dampings that pass 3 and 4. None of this forms a value.
 
+## 5z. Run 12: the E_D trial of 5y (read after 5y was pushed; no value)
+
+5y was pushed in 12c5c24 (04:16:05 UTC); the stores started at 04:16:12 (integrals only; ladder4q30: a 771 s, alpha 353 s;
+ladder4q40: a 969 s, alpha 494 s; four at once on 4 cores). The solve ran first on the ladder4q30 stores alone (04:32,
+`out/ed_trial3_run12_q30only.json`), then on both (04:34, `out/ed_trial3_run12.json`); the values agree exactly.
+`ed_trial3.py read` applies the criteria. Estimates in mα⁶, weight 1/3 included; 'one' steps in units of 1e-5.
+
+| damping (gamma, k) | 'one' at Omega 8 | steps, Omega 5 to 8 | ratios at 7, 8 | coef at 6, 8 | 'two' at Omega 8 | coefs (y, z) at 8 |
+|---|---|---|---|---|---|---|
+| none (run 11) | -0.003 817 090 | -2.25, -1.51, -1.58, -1.84 | 1.05, 1.16 | 0.666, 0.780 | -0.003 822 587 | 0.943, 0.643 |
+| (1/4, 1) | -0.003 831 272 | -3.26, -1.98, -1.97, -0.84 | 0.99, 0.43 | 0.923, 0.962 | -0.003 831 273 | 0.963, 0.960 |
+| (1/2, 1) | -0.003 828 919 | -4.56, -2.90, -2.31, -0.99 | 0.80, 0.43 | 1.012, 1.010 | -0.003 828 934 | 1.019, 0.999 |
+| (1, 1) | -0.003 824 671 | -7.44, -4.55, -2.82, -1.52 | 0.62, 0.54 | 1.107, 1.071 | -0.003 825 196 | 1.130, 1.002 |
+| (1/4, 2) | -0.003 823 017 | -6.51, -4.29, -3.05, -1.46 | 0.71, 0.48 | 1.015, 1.008 | -0.003 823 069 | 1.025, 0.986 |
+| (1/2, 2) | -0.003 818 088 | -11.75, -6.93, -3.81, -2.32 | 0.55, 0.61 | 1.097, 1.067 | -0.003 819 033 | 1.147, 0.973 |
+| (1, 2) | -0.003 809 022 | -18.09, -9.73, -4.62, -3.26 | 0.47, 0.71 | 1.199, 1.150 | -0.003 813 213 | 1.360, 0.955 |
+| (1/2, 3) | -0.003 811 893 | -17.89, -9.64, -4.63, -3.18 | 0.48, 0.69 | 1.146, 1.111 | -0.003 814 694 | 1.269, 0.952 |
+
+The plain series is 5u's (-0.003 573 452 1 at Omega 8; steps -9.25e-5 and -7.43e-5 at Omega 7 and 8).
+1. Passes: the undamped store equals run 11's within 9.5e-14 relative (a_y, a_z; beta 3.6e-16, alpha 8.5e-15), and its values
+   equal 5x's within 2.8e-14.
+2. Passes for every damping.
+3. **Fails for every damping.** The step at Omega 7 is never 5 times below the plain one (at best 3.3 times, (1, 1)); the
+   gentlest dampings also fail the ratio at Omega 7 ((1/4, 1): 0.99).
+4. Passes for (1/4, 1), (1/2, 1), (1, 1), (1/4, 2), (1/2, 2); fails for none, (1, 2) and (1/2, 3) (coefficients 0.78, 1.15, 1.11).
+5. Passes: noise at most 6.3e-12. 6. Passes: ladder4q40 changes each value by at most 5.7e-14.
+
+Outcome, by 5y's fixed reading: no damping passes 3 and 4, so none is chosen for a rule. The coefficient moves toward 1 as
+the damping grows (0.78 undamped, 0.96 at (1/4, 1), 1.01 at (1/2, 1)), and beyond it for strong damping: chi_z's long range
+was part of the cause, as 5x guessed. With gentle damping both parts come near 1 in 'two' ((1/2, 1): 1.019 and 0.999),
+which confirms both terms of 5v. Reading, after the numbers: the damping trades the long range for the middle range. Strong
+damping gives regular ratios ((1, 1): 0.61, 0.62, 0.54, like E_C's) but large early steps and coefficients above 1; gentle
+damping gives small last steps but irregular ones. For a fixed psi every value lies above the exact second-order sum
+(E - H < 0 on the response space), so the exact sum on psi = S(10) is below -0.003 831 27, the lowest point; the Omega-8
+values of the five dampings that pass 4 spread over 1.3e-5. A single fixed damping shape is the limit; 5aa lets the solve
+choose the radial shape.
+
 ## 5aa. Run 12: a fourth E_D trial, chi_y and chi_z times a flexible factor of r; what it is read for, fixed before its store and any solve (a diagnostic, no value)
 
 What I knew: everything of 5y's trial (its outcome, 5z, is written after this section is pushed; in short: no damping passes
@@ -1718,6 +1755,46 @@ Read for (steps as in 5y):
 7. Read without a threshold: the steps in m at Omega 8 (K_2 - K_1, K_3 - K_2).
 What follows, fixed now: if K_3 passes 1 to 6, rule ED-1 will use this family (gamma = 1/2, m = 3), with m as one more direction
 of the rule. If not, no rule yet; the next trial is chosen from what fails. None of this forms a value.
+
+## 5ab. Run 12: the E_D trial of 5aa (read after 5aa was pushed; no value)
+
+5aa was pushed in d1626f1 (04:36:24 UTC); the alpha_family stores ran right after (ladder4q30 132 s, ladder4q40 221 s), then one
+solve on both (04:41, 84 s, `out/ed_trial4_run12.json`). Estimates in mα⁶, weight 1/3 included; steps in units of 1e-6.
+
+| | Omega 4 | 5 | 6 | 7 | 8 | steps, Omega 5 to 8 | ratios | coef sums at 8 (y, z) |
+|---|---|---|---|---|---|---|---|---|
+| K_1 | -0.003 724 776 | -0.003 767 877 | -0.003 796 081 | -0.003 819 054 | -0.003 828 934 | -43.1, -28.2, -23.0, -9.9 | 0.65, 0.81, 0.43 | 1.019, 0.999 |
+| K_2 | -0.003 762 765 | -0.003 791 562 | -0.003 809 215 | -0.003 825 330 | -0.003 833 045 | -28.8, -17.7, -16.1, -7.7 | 0.61, 0.91, 0.48 | 1.211, 0.916 |
+| K_3 | -0.003 813 135 | -0.003 831 268 | -0.003 839 855 | -0.003 843 595 | -0.003 845 414 | **-18.1, -8.6, -3.7, -1.8** | **0.47, 0.44, 0.49** | 0.955, 1.022 |
+
+1. Passes: K_1 equals 5z's 'two' at (1/2, 1) exactly, and alpha_family's diagonal blocks equal 5y's alpha exactly (the same
+   arithmetic on the same points).
+2. Passes: K_3 < K_2 < K_1 at every Omega (each m-step at most -4.1e-6).
+3. Passes: K_3's steps at Omega 7 and 8 (-3.74e-6, -1.82e-6) are 25 and 41 times smaller than the plain ones, ratios 0.44, 0.49.
+4. Passes: at Omega 8 the coefficient sums are 0.955 (chi_y) and 1.022 (chi_z).
+5. Passes: noise at most 1.5e-12. 6. Passes: ladder4q40 changes each value by at most 8.4e-15.
+7. The steps in m at Omega 8: K_2 - K_1 = -4.1e-6, K_3 - K_2 = -1.24e-5. They grow.
+Outcome, by 5aa's fixed reading: rule ED-1 will use this family (gamma = 1/2, m = 3), with m as one more direction of the rule.
+Reading, after the numbers: K_3's degree series is the first regular one for E_D (ratios near 0.47, like E_B's with chi_s'),
+and its coefficient sums are near 1. But the m direction is not converged: its second step is three times its first, and
+seven times K_3's last degree step. So m = 3 cannot be the rule's end point; the m direction must be seen to converge first
+(5ac). The individual coefficients are large and of alternating sign (chi_z's: 5.6, -16.7, 12.2 at Omega 8), because the g_j
+are nearly dependent; the noise stays at 1.5e-12. K_3 at Omega 8 lies 1.4e-5 below the lowest point of 5z.
+
+## 5ac. Run 12: a fifth E_D trial, the family of 5aa to m = 5; what it is read for, fixed before any solve (a diagnostic, no value)
+
+What I knew: 5ab. Its stores (`ed_trial5.py`, integrals only: a and beta of g_4 chi and g_5 chi, alpha_family for j = 1 to 5, on
+ladder4q30 and ladder4q40) were started at 04:42:58 UTC, before this section was written; no solve on them has been made.
+Trial: K_m for m = 1 to 5, everything else as 5aa. Read for:
+1. K_1 to K_3 equal 5ab's within 1e-12, and the new alpha store's first 6 x 6 block equals 5aa's within 1e-12 relative.
+2. Nested: K_5 <= K_4 <= K_3 at every Omega (within 1e-12).
+3. The m direction at Omega 8: the steps K_4 - K_3 and K_5 - K_4 shrink (|K_5 - K_4| < 0.8 |K_4 - K_3| < 0.8 |K_3 - K_2|).
+4. K_5's degree steps at Omega 7 and 8 pass 5y's criterion 3, and its coefficient sums at Omega 8 lie within 0.1 of 1.
+5. Noise below 1e-9 (the g_j grow more nearly dependent with m). 6. ladder4q40 changes each value by less than 1e-8.
+What follows, fixed now: if 1 to 6 pass, rule ED-1 will use this family with m as a direction (its end point and check
+point chosen in the rule, before its points). If 3 fails, the powers (1 + r/2)^-j are not a good radial family, and the next
+run tries another (for example r^j (1 + r/2)^-k with one k, or a second gamma) in a new trial, before any rule. If 5 fails, the
+family must be made less dependent first. None of this forms a value.
 
 ## 6. Other items of R3c's "Do"
 
