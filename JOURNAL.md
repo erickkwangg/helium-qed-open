@@ -2374,3 +2374,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule ED-1 for E_D, pushed before its points (three wave functions, a check point one step further in each direction). Then the total of the mα⁶ table, ln k₀ and the mα⁵ row, and the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 5y to 5ad.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 06:16 UTC — R3c Blind check of the W2 lower orders (run 13)
+- Did:
+  - CI first: the latest full run on main passed (5f1ba95). Nothing to fix.
+  - Wrote rule ED-1 for E_D, the last second-order term of the mα⁶ table, and pushed it at 05:07:54 UTC, before any of its new numbers. It uses run 12's flexible special function (5 radial terms) and three wave functions. It adds three checks one step further out: a bigger wave function, a bigger basis, and a sixth radial term.
+  - Computed the integrals it needs (seven stores, 10 to 30 minutes each, four at a time), then its points (about a minute each).
+  - After the outcome, two diagnostics: a table of E_D for every basis size and number of radial terms, and a sixth trial with 7 and 8 radial terms. I pushed what I would look for before solving.
+  - Wrote the script that adds up my mα⁶ terms in the layout of P06's Table II. It gives no total until E_D has a value.
+  - Tests: the fast set, 754 passed, 6 skipped (22 minutes, sharing the CPU). My two new test files (20 tests) passed.
+- Found:
+  - **Rule ED-1 gives no value.** One check fails: a sixth radial term lowers E_D by 0.000 000 235, three times the step from the fifth (0.000 000 079). The rule allows at most the size of that last step. I did not change the rule.
+  - The other ten checks pass. Each step in basis size is about 0.4 times the one before. The special function's weights are 0.98 and 1.00, where theory says 1. The bigger wave functions change E_D by less than 0.000 000 005. Rounding and the integration grid change it by less than 10⁻¹⁰.
+  - The table shows why: the sixth term's effect grows with the basis instead of fading. So 5 terms were not enough.
+  - **The sixth trial shows the radial terms do converge, at 7 to 8 terms.** The steps are −0.000 000 146 to 7 terms and −0.000 000 000 5 to 8 terms. The weights come out at 0.99 to 1.00. Two of its four checks missed as written, both small: one stored vector matched to the last digit but not exactly (a thread setting), and with 8 terms the rounding noise on the smallest bases is 5 × 10⁻⁹, above my 10⁻⁹ limit.
+  - The check one basis size further passed, but that step fell only to 0.74 of the one before, where the rule assumed about 0.48. The next rule must account for it.
+  - For orientation only, not a value: E_D is near −0.003 847 to −0.003 849 mα⁶.
+  - Running each job with 4 math-library threads on 4 cores made the first stores about three times slower. Later stores used one thread each.
+  - No blindness slip. I printed P06's table layout with every number hidden.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule ED-2 for E_D, written knowing all these points and pushed before its new ones: 7 radial terms with 8 as the check, the basis-size direction with the next size known, and the wave-function direction at 7 terms. The integrals it needs for the other wave functions and the next basis size are already computed and committed. Then the total of the mα⁶ table, ln k₀ and the mα⁵ row, and the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 5ae to 5ah.
+- Status: in progress (a task of many runs)
