@@ -2651,3 +2651,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: The identity holds for every component, and both controls fail. The matrix is exactly symmetric; a deliberately wrong coupling breaks that. No E_iv value yet. Nothing compared.
 - Next: E_iv's p₁·p₂ part under a rule written first, then E_i, then the mα⁶ recoil row.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 16:40 UTC — R3c Blind check of the W2 lower orders (run 25)
+- Did:
+  - CI first: the latest full run on main passed (dfe3075). Nothing to fix.
+  - Worked on E_iv, the fourth of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass). It is the spin–spin second-order term E_D, changed by the nucleus's motion: E_iv = −5E_D + D_D. D_D comes from the mass-polarization operator p₁·p₂.
+  - Computed D_D on the plain set of D-wave functions. E_D itself needed extra functions for the point where the electrons meet; carrying them into D_D needs new code, so I left them out and let the uncertainty say so.
+  - New code, each part tested: both source vectors in one pass (against the old code), the derivative formula (against a numerical derivative), and the exact p₁·p₂ matrix against an independent numerical integral (agreement 7 × 10⁻¹¹; before, only its symmetry had been checked).
+  - Rule DD-1, pushed at 16:19 UTC before any of its points. Computed them (about 25 minutes on four cores).
+  - After the outcome, a check outside any rule: the plain E_D from the same points, whose true limit I know, shows how far the plain set still is from converged.
+  - The same check for D_B, the matching piece of E_ii (run 24).
+  - Tests: the fast set, 902 passed, 6 skipped (CI's four shards in parallel). My new test files (7 tests) passed in full.
+- Found:
+  - **Rule DD-1 gives D_D = −0.000 720 120, u = 0.000 063.** All six checks pass.
+  - **E_iv for 2³S: 0.018 523 95, u = 0.000 080, in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass). Recorded as claim P-120 (derived), with a caveat. Not compared with anything yet.
+  - **The caveat: u is very likely too small.** The plain E_D is still 6.5 times its last step away from its true value; DD-1 allows 5.4 times for D_D. Scaled by that known gap, D_D comes out near −0.000 80 to −0.000 81, so E_iv may be near 0.018 44.
+  - **The same holds for D_B, more clearly.** Scaled the same way, D_B settles near −0.002 86, not −0.002 555. So E_ii is likely near 0.044 45, not 0.044 752 5. Claim P-119 now carries that caveat.
+  - Cause: without the extra functions where the electrons meet, the series converges much more slowly than its last steps suggest. A rule that reads only those steps cannot see it.
+  - One error of mine, corrected: my notes first said that flipping four couplings of the p₁·p₂ matrix keeps it symmetric. It does not. The test now checks the overall sign, which symmetry alone cannot see.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: sharper D_B and D_D before any comparison. That means the extra functions inside the derivative, each under a new rule written first. Then E_i, then the mα⁶ recoil row as a whole. The comparisons come last (`helium/checks/r3c/NOTES.md` 8ba to 8bc).
+- Status: in progress (a task of many runs)

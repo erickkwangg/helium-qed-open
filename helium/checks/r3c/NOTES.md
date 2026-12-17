@@ -3825,3 +3825,27 @@ b₁ elements, and χ[φ₁]. D_B has the same weakness (plain P-even ladder, no
 against E_B's plain series before the comparison.
 Blindness: no breach and no slip in this run (only R3c's own entry, journal entries and claim rows were printed; CLAIMS.md was
 read by its ID, evidence and status columns for rows P-110 to P-119, all R3c's).
+
+## 8bc. Run 25: the same diagnostic for D_B (outside any rule; written after DX-1's and DX-2's outcomes)
+
+`db_calib.py` (`out/db_calib_run25.json`). Rule EB-1's points at ψ = S(14) on the plain P-even ladder (n = 6 to 10, the stores
+DX-1 used) carry the plain E_B (without χ_s′), and rule EB-2's points add it at n = 11; its limit is EB-2's E_B = −0.018 722 215.
+The plain E_B is still 1.34e-3 above it at n = 10: 8.6 times its last step there, 9.4 times at n = 11. DX-1's u for D_B allows
+5.5 times D_B's last step on each side of F(14; 10).
+
+| n | 7 | 8 | 9 | 10 | 11 (C11) |
+|---|---|---|---|---|---|
+| step of D_B (1e-6) | −94.6 | −65.3 | −48.0 | −37.2 | −29.9 |
+| step of plain E_B (1e-6) | −316.3 | −243.7 | −193.0 | −156.3 | −128.9 |
+| κ = ratio of the two | 0.299 | 0.268 | 0.249 | 0.238 | 0.232 |
+| implied D_B | −0.002 982 | −0.002 923 | −0.002 890 | −0.002 874 | −0.002 866 |
+
+Here κ settles smoothly, unlike D_D's (8bb), and the implied D_B converges (its steps 5.9e-5, 3.3e-5, 1.6e-5, 7.7e-6) towards
+about −0.002 86. That is 3.1e-4 below DX-2's D_B = −0.002 554 773, 1.5 times its u (2.0e-4). With it, E_ii would be about
+0.044 45 instead of 0.044 752 5 (claim P-119, u 2.4e-4). Not a value (no rule fixed it beforehand), but the same reading as 8bb:
+on a basis without the coalescence function, the p₁·p₂ derivative inherits the slow power-law tail of the plain second-order
+energy, and a u built from its own last steps is too small. Claim P-119 now says so. The fix: χ_s′ in the derivative (its
+p₁·p₂ row and b₁ element, and the derivative's own coalescence function, as for D_D in 8ba). X_B may have a longer tail than its
+u too (steps +6.8e-6, +4.7e-6, ratio 0.69, on the plain ladder); there the fix is cheap, since the bordered space of EB-2 needs
+only one new element, ⟨χ_s′|δ_M H_B φ⟩. D_C and X_C sit on E_C's space, whose plain series converged fast (5i), so no change
+is expected there.
