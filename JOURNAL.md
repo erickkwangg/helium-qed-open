@@ -2573,3 +2573,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: PYP16's E_vii, which needs no new basis work; then E_v and E_vi; then E_ii to E_iv and E_i; then the mα⁶ recoil row (`helium/checks/r3c/NOTES.md` 8af). The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 14:26 UTC — R3c Blind check of the W2 lower orders (run 22)
+- Did:
+  - CI first: the latest full run on main passed (633a091). Nothing to fix.
+  - Formed E_vii, the simplest of the seven parts of PYP16's recoil correction at order mα⁶: the contact terms (pure recoil, radiative recoil, and how the one- and two-loop QED terms change with the nucleus's mass). Before forming it, I fixed its formula, units and He⁺ part from the paper's text (PYP16 = arXiv:1610.04060v1) and pushed that note at 13:44 UTC. It needs only two numbers I already had.
+  - Checked its He⁺ part against the hydrogen results of CODATA 2006 (arXiv:0801.0028v1) in SymPy.
+  - Put the next two parts, E_v and E_vi, into code as printed. Checked E_v's 27 coefficients against P06 (arXiv:physics/0610122v3), as my run-1 code has them.
+  - Wrote code for what E_v needs: how 27 first-order terms change with the nucleus's mass. It reuses my run-1 integrals. Tested on small cases, and against two numbers from run 19's separate code.
+  - Rule EV-1 for E_v, pushed before its points; computed them (five points, about 10 minutes on four cores). Then rule EV-2, written knowing them, pushed before its two new points.
+  - Tests: the fast set, 846 passed, 6 skipped (CI's four shards in parallel, 4 to 6 minutes each). My new test files (19 tests) passed in full.
+- Found:
+  - **E_vii for 2³S: −400.897 804 (u = 0.000 003 8), in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass). He(2³S) minus He⁺(1s): −14.142 955. Recorded as claim P-115 (derived). Not compared with anything yet.
+  - Its He⁺ part matches CODATA 2006's hydrogen formulas exactly; three wrong variants fail.
+  - Two of its four operators are used in the forms that match hydrogen, π times larger than PYP16 prints (found in run 16). The value with the printed forms is kept beside it for the comparison: −337.121 276.
+  - **The 27 coefficients PYP16 prints for E_v are exactly P06's.** Two papers, read separately, agree.
+  - The new code reproduces run 19's two numbers to 4 × 10⁻¹¹ and 5 × 10⁻¹⁵.
+  - **Rule EV-1 gave no value.** Three checks failed at the largest basis, all at rounding level. One limit was my mistake: tighter than the known noise of the number it is compared with. E_v itself settles fast: −58.048 061, each basis step about 13 times smaller than the last.
+  - **Rule EV-2 gives E_v for 2³S: −58.048 060 87 (u = 0.000 000 75), in the same units.** All seven checks pass. A larger basis, which no rule had seen, lands 0.000 000 18 away. Recorded as claim P-116 (derived). Not compared with anything yet.
+  - No blindness slip. E_vii is not blind (earlier slips, recorded); the notes say so.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E_vi. Its 19 new operators each need code and a test by a second form before a rule. Then the He⁺ parts of E_v and E_vi, fixed from the paper's text in a note pushed first. Then E_ii to E_iv, E_i and the mα⁶ recoil row. The comparisons come last (`helium/checks/r3c/NOTES.md` 8ai to 8am).
+- Status: in progress (a task of many runs)
