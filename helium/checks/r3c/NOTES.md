@@ -1829,6 +1829,61 @@ solve copes, but a rule should watch it. For orientation only (not a value, no r
 What rule ED-1 still needs: psi = S(12), S(14) (and a check psi), the degree direction to Omega 9 or a check point there, the
 m direction to 6 as a check, and the stores for each psi (about 15 minutes per rule and psi on one core).
 
+## 5ae. Rule ED-1 for the value of E_D (run 13; fixed and pushed before any solve on its new stores)
+
+What I knew when I wrote it: every E_D trial (5t to 5ad; the last, 5ad, at psi = S(10): K_5 = -0.003 845 924 at Omega 8, degree
+steps -14.7, -6.6, -2.4, -1.0 (1e-6), steps in m at Omega 8 -4.11e-6, -12.4e-6, -0.430e-6, -0.080e-6, coefficient sums 0.976
+and 1.001, noise 6.2e-12, ladder4q40 - ladder4q30 4e-15), rules EB-1 and EB-2 and their outcomes (5o to 5s), and P06's printed
+E_D (Table II, transcribed blind in run 2). Closeness to it is not a criterion. S(12), S(14), S(16) were solved again
+(`solve_states.py m single`; energies only) and the seven stores below were started at 05:06:04 UTC, before this rule was
+written. They compute integrals only (no solve, no value), and no E_D value on S(12), S(14) or S(16) had been formed when the
+rule was pushed.
+
+Method (`ed_rule1.py`). F(p; Omega; m) = E_D with psi = S(p), on the response space spanned by de.de_set(Omega, 5/2, 4/5)
+(kinds 1 and 3; 330 functions at Omega 8, 440 at Omega 9) and the family K_m of 5aa (g_j chi_y, g_j chi_z, j = 1..m,
+g_j = (1 + r/2)^-j), every coefficient free; weight 1/3 (P06's, checked in 5r). With A = (E S - H) pi^2 exact (de.py) on the
+subset and E psi's energy, F is the bordered value of ed_trial4.bordered_general (b^T u - g^T C^-1 g), solved in 320-bit arb,
+one factorization per subset. Noise of a point: the larger shift under two probes, relative 1e-13 on every input (b, a, beta,
+alpha; seed 3, ed_trial4.probe). Inputs: for S(12), S(14), S(16), `ed_store.py` on ladder4q30 (b by run_ed.b_vector, a and beta
+by ed_sing.a_beta_damped, alpha by ed_sing.alpha_family; j up to 6 for S(14), up to 5 otherwise; for S(14) also the 110
+functions of total degree 9); for S(10), run 12's stores (ed_trial5.inputs, ladder4q30 and ladder4q40).
+
+Points (subset solves): F(14; Omega; 5), Omega = 4 to 8; F(14; 8; m), m = 1 to 5; F(10; 8; 5) and F(12; 8; 5); Q = F(10; 8; 5)
+with every input on ladder4q40 (run 12's stores), dq = Q - F(10; 8; 5).
+Check points (they enter neither V nor u): C16 = F(16; 8; 5); C9 = F(14; 9; 5), on an A built anew for the 440 functions, the
+S(14) [0, 8] store joined with its degree-9 store, and C9_repro8, the same solve restricted to Omega <= 8; Cm6 = F(14; 8; 6).
+
+- Degree series at psi = S(14), m = 5: steps t_O = F(14; O; 5) - F(14; O - 1; 5), O = 5 to 8; tail T_deg = the larger in size of
+  the geometric and the power-law tail at Omega* = 8 (EC-1's `tail`, unchanged); U_deg = 2|t_8| + |T_deg|.
+- m series at psi = S(14), Omega 8: steps mu_m = F(14; 8; m) - F(14; 8; m - 1), m = 2 to 5; tail T_m geometric from mu_5 and
+  mu_4 (EC-1's `tail`, kind 'geo'); U_m = 2|mu_5| + |T_m|.
+- psi at (8, 5): s1 = F(12) - F(10), s2 = F(14) - F(12), s_max = max(|s1|, |s2|). As EB-1: if s_max <= 0.1 U_deg, T_psi = 0 and
+  the psi part is 2 s_max (no sign test: chi and the source both change with psi); otherwise s1, s2 of the same sign and
+  r_psi = s2/s1 < 0.9, T_psi = s2 r_psi/(1 - r_psi), psi part 2|s2| + |T_psi|.
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 rounding: noise <= 1e-8 (absolute) for every point used (the degree and m series, the psi points, Q).
+- G2 reproduction: F(10; 8; 5) by this rule's code equals 5ad's K_5 at Omega 8 (`out/ed_trial5_run12.json`) within 1e-13;
+  C9_repro8 equals F(14; 8; 5) within 1e-13; every new store of a psi carries the energy string of that psi's cache file; the
+  degree-9 store of S(14) has the same beta as its [0, 8] store (relative 1e-14) and none of its functions; the parts of each
+  store cover its functions in de_set's order (`ed_store.join`).
+- G3 monotone: every t_O and mu_m <= 1e-12 (nested responses, one psi).
+- G4 m direction: 0 < mu_5/mu_4 < 0.9 (unless both are below 1e-10 in size).
+- G5 degree: 0 < r < 7/8 and 0 < r' < 1, r = t_8/t_7, r' = t_7/t_6 (EC-1's test: a power-law tail must converge).
+- G6 quadrature: |dq| <= 1e-8 and the noise of Q at most 1e-8.
+- G7 coefficient sums: at (14; 8; 5) the sum of the 5 coefficients of the g_j chi_y, and that of the g_j chi_z (their values
+  where the electrons meet, since g_j(0) = 1), each within 0.1 of 1 (5v: the coalescence fixes both at 1; 0.1 as in the trials).
+- G8 psi: as above.
+- G9 psi check: s3 = C16 - F(14; 8; 5) has |s3| <= the psi part of u, and C16's noise is at most 1e-8.
+- G10 degree check: t_9 = C9 - F(14; 8; 5) has -|t_8| <= t_9 <= 1e-12; C9 >= V - u; C9's noise is at most 0.1 u.
+- G11 m check: mu_6 = Cm6 - F(14; 8; 5) has -|mu_5| <= mu_6 <= 1e-12; Cm6 >= V - u; Cm6's noise is at most 0.1 u.
+
+Value and u (an estimate): V = F(14; 8; 5) + T_deg + T_m + T_psi; u = U_deg + U_m + (psi part) + |dq| + d_noise, d_noise the
+largest noise of the points used. There is no depth direction: the source Q_D psi has no term at a nucleus (5t), and the
+degree series of one exponent pair is complete. What the rule cannot see: an error both quadrature rules share (the tests of
+ed_sing against de.py's exact matrices and by Green's identity cover the formulas), and a second exponent pair (not tried).
+No comparison is made in this task until all my numbers are pushed.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
