@@ -3721,3 +3721,59 @@ E_ii's u is wide because D_B settles slowly with the basis (8ax); χ_s′ in the
 - What D_D still needs: φ₁'s source on the ED-2 basis (run_ed.b_vector with dx_store.first_order_state's φ₁), and the singular
   functions of rule ED-2 (χ_D and its family, 5v to 5ai) either kept fixed with their p₁·p₂ rows and b₁ elements, or left out
   with a check of what that costs; then a rule written first, as DX-1.
+
+## 8ba. Run 25: D_D on the plain ³Dᵉ basis (code and tests); rule DD-1 (pushed before any of its points)
+
+Why the plain basis. E_D needed the coalescence family K_m (g_j χ_y, g_j χ_z; 5v to 5ai), since its source grows like 1/r² where
+the electrons meet. Keeping that family in D_D needs, beside rule ED-2's stores, the p₁·p₂ elements of every g_j χ with every
+basis function and with each other, and their b₁ elements: new quadrature code and about an hour of stores per ψ. It would also
+not be enough: near the coalescence H + λp₁·p₂ has the relative kinetic term −(1 − λ)∇²_r, so the singular part of the response
+is χ[ψ(λ)]/(1 − λ), and its λ-derivative is χ[φ₁] + χ[ψ] (a reading, to be derived in SymPy before any use); χ[φ₁] is a second
+family. So this rule uses the plain basis, as rule DX-1 did for D_B (no χ_s′), and lets u carry the slow degree convergence. A
+sharper D_D (both families) is a later item; it can only narrow u.
+
+Code and tests:
+- `dd_store.py`: b (E_D's source, as run_ed.b_vector) and b₁ (the same with ψ replaced by φ₁ = (E − H)′⁻¹(p₁·p₂ − k)ψ,
+  dx_store.first_order_state, ψ's normalization) on de.de_set(Ω, 5/2, 4/5), in one pass over the rule's points; also k and the
+  energy string. Test (`tests/test_r3c_dd.py`): equals run_ed.b_vector for each of two states to 1e-13 relative.
+- `dd_rule1.DerivD`: D_D = w[2b₁ᵀc + cᵀ(K − kS)π²c], c = A⁻¹b, A = (ES − H)π², w = 1/3, with S, H exact (de.build_matrices) and
+  K exact (de.build_mp), in 320-bit arb; also the plain E_D = w bᵀc. Test: equals a central difference of E_D(λ) on a tiny ³Dᵉ
+  basis with made-up b, b₁, E, k to 1e-6 relative, and its plain value w bᵀA⁻¹b; with −K the difference does not match.
+- de.build_mp against an independent quadrature of the gradient form ∫Σ_α ∂₁_αF : ∂₂_αG (ed_sing's Cartesian fields; slow test
+  `tests/test_r3c_de_mp_grad.py`). Run 24 checked only its exact symmetry, which a common sign of the four off-diagonal couplings
+  would keep. On four functions of both kinds the two agree to 8.6e-7 relative on the rule (12, 12, 16, 16) and to 7.2e-11 on
+  (16, 16, 24, 24), so the difference was quadrature error; the flipped couplings keep the symmetry and are rejected.
+- `eiv_row.py`: E_iv = −5E_D + D_D (8au: no recoil term of H_D is printed), E_D from rule ED-2, u added linearly.
+
+**Rule DD-1 for D_D of 2³S** (`dd_rule1.py`). What I knew when I wrote it: every E_D point (5t to 5aj; the plain trial 5u at S(10):
+steps −3.21e-4, −1.82e-4, −9.25e-5, −7.43e-5 at Ω = 5 to 8, ratios 0.57, 0.51, 0.80, and the plain value 7 per cent above ED-2's
+E_D at Ω = 8), rules DX-1, DX-2, XBC-1, XBC-2 and their outcomes (8au to 8ay; D_B on the plain P-even ladder: degree ratio 0.77,
+u 2.0e-4), and k = ⟨p₁·p₂⟩(S(14)) = 0.007 442 130 73. No D_D value or point had been formed. S(10) to S(16) and their first-order
+caches were rebuilt at 16:08 to 16:12 UTC (energies and φ₁ only). The five stores of this rule (`dd_store.py`, integrals only, no
+solve) were started at 16:11:34 and 16:12:15 UTC, before this rule was written: S(14) on de_set(11) (ladder4q30) and on de_set(10)
+(ladder4q40); S(10), S(12), S(16) on de_set(10) (ladder4q30).
+- F(m; Ω) = D_D with ψ = S(m) on de_set(Ω) (kinds 1 and 3; 70, 112, 168, 240, 330, 440, 572, 728 functions at Ω = 4 to 11), b and
+  b₁ on ladder4q30, E and k of S(m). Noise of a point: the largest shift under four probes (relative 1e-13 on every element of b
+  and b₁; seeds 3 and 11, two each).
+- Points: degree F(14; Ω), Ω = 4 to 10; ψ F(10; 10), F(12; 10); quadrature Fq = F(14; 10) with b and b₁ on ladder4q40. Check
+  points, in neither V nor u: C11 = F(14; 11) and C16 = F(16; 10).
+- Degree: t_Ω = F(14; Ω) − F(14; Ω − 1); T_deg = EC-1's `tail` at Ω* = 10 (the larger in size of the geometric and the power-law
+  tail from t₁₀ and t₉; it needs 0 < t₁₀/t₉ < 9/10 and 0 < t₉/t₈ < 1); U_deg = 2|t₁₀| + |T_deg|.
+- ψ at Ω = 10: s₁ = F(12) − F(10), s₂ = F(14) − F(12), s_max = max(|s₁|, |s₂|). If s_max ≤ 0.1 U_deg, T_ψ = 0 and the ψ part is
+  2 s_max; otherwise s₁, s₂ of one sign with r_ψ = s₂/s₁ < 0.9, T_ψ = s₂r_ψ/(1 − r_ψ), ψ part 2|s₂| + |T_ψ|.
+- Quadrature: dq = Fq − F(14; 10).
+- V = F(14; 10) + T_deg + T_ψ (the tail is added, as rules ED-1 and ED-2 do: on this basis the error is the missing coalescence
+  behaviour, approached from one side when G2 passes); u = U_deg + (ψ part) + |dq| + noise (the largest of the points used).
+Guards (if one fails, there is no value; the next run writes a new rule and says it knows these points):
+- G1 noise: the noise of every point used is at most 0.1 u.
+- G2 degree: EC-1's test above (0 < r < 9/10, 0 < r′ < 1).
+- G3 ψ: as above.
+- G4 quadrature: |dq| ≤ 0.1 u.
+- G5 checks: t₁₁ = C11 − F(14; 10) has |t₁₁| ≤ |t₁₀|; |C11 − V| ≤ u; |C16 − F(14; 10)| ≤ the ψ part; the noise of C11 and of C16
+  at most 0.1 u.
+- G6 consistency: the plain E_D of S(10) at Ω = 4 to 8 by this code equals trial 5u's (`out/ed_trial_run10.json`) within 1e-12;
+  each new b equals rule ED-2's stored b on the shared functions within 1e-14 norm-relative (572 functions for S(14), 330 for
+  S(10), S(12), S(16)); the stores' function keys are de_set's, in order; the energy strings equal the caches'; the k strings of
+  S(14)'s two stores agree.
+Then E_iv = −5E_D + D_D (`eiv_row.py`). Closeness to anything published or to the lead is not a criterion; no comparison is made
+in this task until all my numbers are pushed. I will not change the rule after its points are in.
