@@ -159,6 +159,22 @@ from the paper's definitions and text (eq. labels `10`, `55` to `58`, `Evii`) in
 say that I saw the published row, and my mismatch of sizes, before computing. Lesson: grep papers through `grep -v '&'`, which
 drops table rows.
 
+**Run 22 (2026-12-17, from 13:40 UTC): no new breach.** I listed the journal's last 15 headings (all R3c's) and printed lines
+2417 to the end (R3c's entries, runs 15 to 21). Of TASKS.md: a grep whose pattern also matched "R3c" was too long, and the tool
+showed only its first 2 KB (the headings down to R3's own heading, line 593) and saved the rest to a file I did not open; then the
+`### ` headings; then `sed -n 828,842p` (also saved to a file, which I did not open; the tool showed its first 2 KB, R3c's start);
+then R3c's entry, lines 828 to 835, in parts. Of CLAIMS.md: the IDs of the last three rows (`grep -o`), my own row P-114, and its
+first 12 lines (the header, no claim row). I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast set ran them with
+`-q --tb=no -rN` (counts only). Papers read in this run: PYP16 v1 (sections "Notations" and "NRQED approach", eq. labels `47` to
+`58`, section "Final formula"; a list of its `\label` lines through `grep -v '&'`, which also showed the introduction's measured
+2³S–2³P centroid; the captions of its two operator tables with every digit masked; the first column of those two tables only,
+`cut -d'&' -f1`), and CODATA 2006 (arXiv:0801.0028v1: its statements on the reduced-mass factor of the self-energy, vacuum-
+polarization and two-photon terms, and eq. label `eq:b40`). No published or lead value of any quantity computed here was seen.
+One near miss: a `ps` listing filtered on `dq_pol.py` also matched a pytest shard whose command line holds my
+`tests/test_r3c_dq_pol.py`, and printed that command line's last three arguments: three test file names, two of them the lead's
+(`test_w2_recoil_e6_vi_ops.py`, `test_w2_recoil_y2.py`). Names only, no content; that the lead has files for E_vi's operators
+was known from breach 8.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -3362,3 +3378,21 @@ part (not part of PYP16's E_v of the atom). Nothing is compared with anything.
 - u₀ = 2|E_v(14) − E_v(12)| + |E_v(8, fine) − E_v(8, std)| + the probe shift (EV-1's u). The value is E_v(14) with
   u = 2|E_v(14) − E_v(12)| + max of the two fine − std differences (Ω = 8, 12) + the probe shift.
 If a point is missing or a guard fails, no value. What it cannot see: as EV-1. Nothing is compared with anything.
+
+## 8am. Outcome of rule EV-2 (run 22)
+
+`out/ev_rule2.json` (`ev_rule2.py`). New points `out/dq_point_12_fine.json` (started 14:11:00 UTC) and `out/dq_point_16_std.json`
+(started when the S(16) cache was rebuilt, about 14:12:40; energy only, seen in run 1), both after EV-2 was pushed (93bff0b,
+14:10:56). **Rule EV-2 gives a value: all seven guards pass.**
+- G6: E_v(16) − E_v(14) = −1.77e-7 (allowed u₀/2 = 3.8e-7). The step changes sign (the steps before were +5.9e-5, +4.7e-6,
+  +3.2e-7); Ω = 16 had no probe, and other parts were near the double-precision floor there (8g, 8o).
+- G7: E_v(12, fine) − E_v(12, std) = −1.047e-7, equal to the Ω = 8 difference (−1.047e-7) to 1e-11: the quadrature error is a
+  fixed offset, not a basis effect.
+- G2: overlaps of the unprobed points 2.3e-14 to 5.4e-11. G3 at Ω = 14: −6.5e-8 and −6.0e-10 (limit 5e-7). G4: 5.1e-12 relative
+  at Ω ≤ 12; at Ω = 14, run 1's ⟨Q_i⟩ move E_v by 8.8e-10 (limit 7.5e-8). G5: the probe moves E_v(14) by 8.7e-9.
+- **Value (an estimate): E_v(2³S) = −58.048 060 87, u = 7.5e-7**, in units of mα⁶ per unit m/M (PYP16's eq. label `Ev`; the
+  atom's level, no He⁺ part). u = 2|E_v(14) − E_v(12)| 6.4e-7 + quadrature 1.05e-7 + probe 8.7e-9.
+- Split at Ω = 14: the dilation part Σc_i(−k_i⟨Q_i⟩) = −57.973 071, the p₁·p₂ part Σc_i dQ_i = −0.074 990. The largest single
+  terms c_iδ_M⟨Q_i⟩ are Q₂₂ (−66.90), Q₁₁ (+36.28), Q₁₅ (−30.33), Q₁ (−27.05) and Q₃ (+14.12), so E_v is a sum with cancellation.
+- Inputs: E = the Rayleigh energy of S(14), E⁽⁴⁾ = −2.164 478 017 (run 1, S(14)). Not compared with anything; not blind as to
+  its relative size to the lead's E_vi (breach 8). Recorded as claim P-116 (derived).
