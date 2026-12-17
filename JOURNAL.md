@@ -2503,3 +2503,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: They agree, given two inputs that I state and have not yet derived in code. Three wrong variants disagree, as they must. Nothing was computed for helium. Details in `helium/checks/r3c/NOTES.md` 8k.
 - Next: derive the first input in code, then the mα⁵ recoil row under a rule written first.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 11:07 UTC — R3c Blind check of the W2 lower orders (run 19)
+- Did:
+  - CI first: the latest full run on main passed (4d2b0e3). Nothing to fix.
+  - Continued the mα⁵ recoil row, the correction for the nucleus's finite mass (m/M) to the leading QED term. Derived in SymPy the step run 18 had taken as given: the kinetic part of the recoil operator only rescales the atom, and that shifts the Bethe logarithm ln k₀ by −1 per unit of m/M (`derive_dilation.py`; the wrong variants fail).
+  - Fixed the row's formula from YP10 (arXiv:1001.0406v2) before computing any part, and coded it (`m5r_row.py`). For 2³S it needs four new numbers: a regularized ⟨1/r³⟩ at the nucleus (A), the changes of two terms under the mass-polarization operator p₁·p₂ (dD, dR3), and ln(k₀)_M, the change of ln k₀ under p₁·p₂.
+  - Wrote and tested code for A, dD and dR3 (`m5rec.py`). Rule MR5-1 for them was pushed at 10:36 UTC, before its points; it gave no value. Rule MR5-2, written knowing those points, was pushed at 10:49 UTC, before its two new points.
+  - Checked the He⁺ part of the row against a second source, the hydrogen review EGS (arXiv:hep-ph/0002158v1), in SymPy (`derive_m5_ion.py`).
+  - Groundwork for ln(k₀)_M: p₁·p₂ for the Bethe logarithm's intermediate states, derived in SymPy and built exactly (`derive_po_mpol.py`, `po_mpol.py`), and the inputs for ln k₀ at ±λ (`lkm.py`), which also give a second, independent route to dD.
+  - Tests: the fast set, 820 passed, 6 skipped (14 minutes, sharing the CPU). My new and changed test files (15 tests) passed in full.
+- Found:
+  - **Rule MR5-1 gives no value.** One check fails: dR3's steps with basis size do not shrink (+7.8e-8, −1.8e-9, then −4.9e-9). I did not change the rule.
+  - **Rule MR5-2 gives the three parts** (2³S, atomic units; estimates): **A = −46.045 070 966 (u = 0.000 002 8), dD = 0.004 346 047 795 (u = 0.000 000 031), dR3 = −0.004 770 287 366 (u = 0.000 000 013).** All seven checks pass. dR3 got a wider u, and a new check one basis size further moved it by 0.000 000 002 8, inside the allowed 0.000 000 006 6.
+  - Two independent codes give the same dD at the smallest basis, to 1.3 × 10⁻¹².
+  - The He⁺ part of the row (YP10's formulas for one electron) matches EGS's hydrogen formulas exactly, including YP10's 62/9.
+  - The row itself is not formed yet: ln(k₀)_M is still missing. Nothing was compared with the lead or a published value. No new claim.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: ln(k₀)_M, as a central difference of my photon-energy integral under p₁·p₂ (`helium/checks/r3c/NOTES.md` 8q), under a rule written first; then the row. Then PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)
