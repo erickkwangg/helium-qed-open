@@ -2313,3 +2313,52 @@ check point no trial has seen.
 exact ⟨p²⟩ = 4.365 343 008) on the dense ladder at ω = 5, minus ψ = S(8) at the same point: K₀ = 10⁴: M3 −4.0e-8,
 M4 +3.5e-8, M2 −1.2e-7; K₀ = 3000: M3 −2.8e-7. All far below a tenth of the last ω step (2.0e-6), so ψ is not a
 limit at this level.
+
+## 6l. Rule LK-1 for the value of ln k₀(2³S) (run 16; fixed and pushed before any of its new points)
+
+What I knew when I wrote it: every ln k₀ point of run 15 (6c, 6e, 6g, 6i, 6k), the hydrogen-like calibration (6b) and my
+memory of a published ln k₀(2³S) to about four digits (closeness to it is not a criterion). On the dense ladder T1d
+(κ = 10 · 2^j, j ≤ 9), ψ = S(8), model M4 at K₀ = 10⁴: ω = 4, 5, 6 give 4.363 910 441, 4.364 012 162, 4.364 034 917 (steps
++1.017e-4, +2.276e-5, ratio 0.224); M3 − M4 at ω = 6 is +2.69e-6; M4(K₀ = 3000) − M4(10⁴) is 6.53e-5, 1.67e-5, 6.95e-6 at
+ω = 4, 5, 6; ψ = S(10) at ω = 5 moves M3 by −4.0e-8 and M4 by +3.5e-8; the ratio-4 ladder T1 at ω = 4 lies 1.033e-3 below
+T1d (M4). New stores (integrals only, `lk_he.py build`, started at 08:03:50 and 08:05:49 UTC; no solve on any of them before
+this push): T1d ψ = S(8) at ω = 7 (N = 720), ω = 8 (N = 890) and ω = 4 (N = 310, rebuilt); T1h ψ = S(8) at ω = 4 (N = 526;
+`STEEP_HALF`: T1d plus the midpoints 15 · 2^j, j ≤ 8, so neighbouring exponents differ by 3/2 and 4/3, about √2); T1d
+ψ = S(12) at ω = 5 (N = 432).
+
+Method: `lk_he.solve` as in run 15 (48 Gauss–Legendre nodes in ln(1 + k) on [0, ln(1 + K₀)], 320-bit arb solves, the tail
+models of 6b fitted on 9 points in [K₀/100, K₀]), now also recording the largest arb radius of f(k) and the M1 fit (a
+diagnostic only). F(ψ; ω; ladder; K₀) is ln k₀ so computed; ψ = S(8), ladder T1d and K₀ = 10⁴ unless said. The value's model
+is M4 (6b: at K₀ = 10⁴ the hydrogen-like Z = 2 value is off by 5e-7 with M4, 2.8e-6 with M3). `lk_rule1.py` applies the rule
+as written (tests on made-up points).
+
+New points: F7 = F(8; 7) and F7' = F(8; 7; K₀ = 3000); C8 = F(8; 8), the ω check; H4 = F(8; 4; T1h), the ladder density;
+P12 = F(12; 5), the ψ check; Q4 = F(8; 4) with 64 nodes; A4 = F(8; 4) again, by this run's code. Seen points used: F4, F5, F6
+(and F6 at K₀ = 3000), P10 = F(10; 5), R4 = F(8; 4; T1).
+
+Directions (M4 unless said):
+- ω: s5 = F5 − F4, s6 = F6 − F5, s7 = F7 − F6; T_ω = EC-1's `tail` at n = 7 (the larger in size of the geometric and the
+  power-law tail from s7 and s6); U_ω = 2|s7| + |T_ω|.
+- Tail model: u_K = max(|F7 in M3 − F7 in M4|, |F7' − F7|).
+- Ladder density: d_lad = H4 − F4; U_lad = 2|d_lad|.
+- ψ: s_ψ = P10 − F5, in M3 and in M4; U_ψ = max(2 max(|s_ψ(M3)|, |s_ψ(M4)|), 1e-7).
+- Quadrature: dq = Q4 − F4; U_q = 2|dq|.
+- Rounding: noise = the largest `noise_bound` of the new points (K₀² · 1000 · the largest radius of f / D).
+
+Guards (if one fails, there is no value; I will not change this rule after its points are in):
+- G1 ω series: s5, s6, s7 > 0; 0 < s6/s5 < 1; 0 < s7/s6 < 6/7 (EC-1's degree test at n = 7).
+- G2 tail model: |F7(M3) − F7(M4)| ≤ |F6(M3) − F6(M4)| = 2.69e-6, and |F7' − F7| ≤ |F6(3000) − F6| = 6.95e-6.
+- G3 ladder: |d_lad| ≤ 0.1 |F4 − R4| (= 1.03e-4).
+- G4 ψ check: |P12 − P10| ≤ U_ψ.
+- G5 quadrature: |dq| ≤ 1e-8.
+- G6 reproduction: A4 equals run 15's F4 at K₀ = 10⁴ within 1e-12 in M2, M3 and M4.
+- G7 rounding: noise ≤ 1e-12.
+- G8 basis: ⟨p²⟩_N < ⟨p²⟩ at ω = 4 to 8, and the gap falls at each ω step.
+- G9 ω check: s8 = C8 − F7 has 0 < s8 ≤ s7, and |C8 − V| ≤ u.
+
+Value and u (an estimate): V = F7 + T_ω; u = U_ω + u_K + U_lad + U_ψ + U_q + noise. What the rule cannot see: the coefficient
+−2Z²D of the ln k/k² term, which M2 to M4 hold fixed (found numerically for hydrogen-like Z = 1 and 2, not derived; in T1 the
+fitted c₂'/D matched hydrogen-like Z = 2; M1's free coefficient is reported as a diagnostic); the ladder density, the ψ
+direction and the quadrature at ω = 7 (measured at ω = 4, 5 and 4); a second exponent pair for the ψ-like functions of the ³P°
+basis. If C8 is not finished in run 16, the outcome waits for run 17, with no value before G9 is read. No comparison is made in
+this task until all my numbers are pushed.

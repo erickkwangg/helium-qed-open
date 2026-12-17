@@ -36,6 +36,10 @@ PREC = 320
 STEEP = ["10", "40", "160", "640", "2560"]
 STEEP_DENSE = ["10", "20", "40", "80", "160", "320", "640", "1280", "2560", "5120"]   # run 15, trial T2 (6f)
 STEEP_EXT = STEEP_DENSE + ["10240"]                                                    # run 15, trial T3 (6h)
+# run 16, rule LK-1's density check (NOTES.md 6l): the dense ladder plus the midpoints 15 * 2^j, so neighbouring
+# exponents differ by the factors 3/2 and 4/3 (about sqrt 2), over the same range 10 to 5120
+STEEP_MID = ["15", "30", "60", "120", "240", "480", "960", "1920", "3840"]
+STEEP_HALF = sorted(STEEP_DENSE + STEEP_MID, key=Fraction)
 
 
 def fq(s):
@@ -56,7 +60,8 @@ def basis_lk(omega, label="T1"):
     """The trial basis: psi's pair in both orders, full to omega; steep pairs (kappa, 4/5) and (kappa, 5/2)
     with a <= 1, c <= 1, total degree <= omega - 1 (the 'P' pruning of the E'_A work)."""
     fs = po.po_set(omega, "5/2", "4/5") + po.po_set(omega, "4/5", "5/2")
-    steep = STEEP_DENSE if label.endswith("d") else STEEP_EXT if label.endswith("e") else STEEP
+    steep = (STEEP_DENSE if label.endswith("d") else STEEP_EXT if label.endswith("e")
+             else STEEP_HALF if label.endswith("h") else STEEP)
     for kap in steep:
         for other in ("4/5", "5/2"):
             fs += po.po_set(omega - 1, kap, other, max_a=1, max_c=1)
@@ -210,7 +215,7 @@ def _gl(n):
     return xs, ws
 
 
-def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, npts=9, prec=PREC):
+def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, npts=9, prec=PREC, with_m1=True):
     sys.path.insert(0, HERE)
     import lk_hyd
     d, H, S, b = load_store(omega_psi, omega, label)
@@ -222,11 +227,14 @@ def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, n
     out = {"omega_psi": omega_psi, "omega": omega, "label": label, "N": d["N"], "prec": prec, "nodes": nodes,
            "D": mp.nstr(D, 20), "p2_exact": mp.nstr(p2, 20), "p2N": sol.p2N.str(20, radius=False)}
     fcache = {}
+    rads = [0.0]          # run 16: the largest arb radius of f(k) over every k (a rigorous bound on its rounding)
 
     def fval(r, k):
         key = mp.nstr(k, 25)
         if key not in fcache:
-            fcache[key] = mp.mpf(sol.f(flint.arb(key)).str(30, radius=False))
+            v = sol.f(flint.arb(key))
+            rads[0] = max(rads[0], float(v.rad()))
+            fcache[key] = mp.mpf(v.str(30, radius=False))
         return fcache[key]
 
     r = {"Z": 2, "D": D}
@@ -239,11 +247,15 @@ def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, n
             k = mp.expm1(s)
             low += w * smax / 2 * (1 + k) * fval(r, k)
         res = {"low": mp.nstr(low, 20)}
-        for model in ("M2", "M3", "M4"):
+        # M1 (the ln k / k^2 coefficient free) only from run 16, as a diagnostic of the fixed -2 Z^2 D of M2 to M4
+        for model in (("M1", "M2", "M3", "M4") if with_m1 else ("M2", "M3", "M4")):
             t, c = lk_hyd.tail(r, K0, model, window=window, npts=npts, fval=fval)
             v = mp.log(2) + (D * mp.log(mp.mpf(K0)) - low + t) / D
             res[model] = {"lnk0": mp.nstr(v, 15), "coef": [mp.nstr(z, 8) for z in c]}
         out[f"K{K0}"] = res
+    out["max_rad_f"] = rads[0]
+    # a generous bound on what that rounding can do to ln k0: K0^2 (the tail fit weights h by k^2) times 1e3
+    out["noise_bound"] = {f"K{K0}": float(mp.mpf(K0) ** 2 * 1000 * rads[0] / D) for K0 in K0s}
     out["seconds"] = round(time.time() - t0, 1)
     out["f_samples"] = {k: mp.nstr(v, 20) for k, v in list(fcache.items())[:: max(1, len(fcache) // 12)]}
     tagK = "" if tuple(K0s) == (100, 1000) else "_K" + "-".join(str(k) for k in K0s)
