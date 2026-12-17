@@ -1,0 +1,20 @@
+{
+ "rules": "XBC-2 / DX-2 (NOTES.md 8aw)",
+ "kind": "X",
+ "term": "C",
+ "G7": {
+  "base": -0.013774536896127178,
+  "noise seed 11": 1.2099013927888147e-08
+ },
+ "G8": {
+  "C11 (ladder4)": -0.013774592979789684,
+  "C11' (ladder5)": -0.01377459261506072,
+  "C11' - C11": 3.6472896404460275e-10
+ },
+ "consistent": {
+  "ladder5 n10 prims": true,
+  "ladder5 extra prims": true,
+  "ladder5 extra energy": true
+ },
+ "seconds": 211.8
+}

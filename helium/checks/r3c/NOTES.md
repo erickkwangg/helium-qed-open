@@ -3672,3 +3672,37 @@ guard of DX-1, DX-1's value stands and DX-2 is not used; otherwise DX-2 applies 
 two new check points of D_X (a seed-11 probe of the base point; C11′ with b and b₁ of the n = 11 point on ladder5, new dx ladder5
 extra stores). Written before any DX-1 point was formed.
 I will not change these rules after their points are in.
+
+## 8ax. Outcomes of rules XBC-2 and DX-1 (run 24)
+
+**XBC-2** (`out/xbc_rule2.json`; its two new check points `out/xbc_rule2_checks_X_B.json`, `_X_C.json`, started at 15:44:49 UTC
+after 46429e0 was pushed at 15:36:25; the five ladder5 n = 11 stores they needed at 15:35:39, integrals only): **every guard passes
+for both terms.** Estimates, mα⁶ per unit m/M, the atom's level:
+- **X_B = 2⟨H_B G δ_M H_B⟩ = −0.046 303 79, u = 2.0e-5** (degree 2.0e-5, depth 1.4e-7, ψ 1.2e-7, quadrature 2e-11, noise 3.3e-8).
+  G7: the seed-11 probe noise is 4.3e-8 (limit 2.0e-6); G8: C11′ − C11 = −2.4e-10 (limit 2.0e-6). The solve reproduces XBC-1's C11
+  exactly. The unseen n = 11 point lies +3.1e-6 away, where the degree tail puts it.
+- **X_C = 2⟨H_C G δ_M H_C⟩ = −0.013 774 537, u = 6.6e-7** (degree 3.1e-7, ψ 2.7e-7, depth 7.0e-8, noise 1.3e-8). G7: 1.2e-8 (limit
+  6.6e-8); G8: +3.6e-10. C11 − V = −5.6e-8, C16 − V = −1.2e-8.
+**DX-1** (`out/dx_rule1.json`; points `out/dx_rule1_points_B.json`, `_C.json`, started at 15:44 UTC; k = ⟨p₁·p₂⟩(S(14)) =
+0.007 442 130 73, the same in both):
+- **D_C = 0.005 794 532, u = 3.6e-7**: every guard of DX-1 passes (noise 6.5e-9 ≤ 1e-8); degree steps −6.8e-7, −3.6e-7, −1.8e-7,
+  −7.9e-8 (ratio 0.45), depth ratio 0.25, ψ steps +4.9e-8, −6.6e-10; C11 − V = −3.6e-8, C16 − V = −5.4e-9. DX-2 is not used for D_C.
+- **D_B: no value under DX-1**, G1 fails (noise 1.67e-8 > 1e-8); the other guards pass. DX-2 applies (its checks are computed
+  next). Rejected V = −0.002 554 773, u = 2.0e-4: the degree steps (−9.5e-5, −6.5e-5, −4.8e-5, −3.7e-5, ratio 0.77) shrink slowly,
+  and the unseen n = 11 point lies −3.0e-5 away. This is the slow degree convergence of the B response where the electrons meet
+  (5e), now in its derivative; E_B itself needed the singular function χ_s′ for it. A sharper D_B needs χ_s′ in the derivative (its
+  K row and its b₁ element), a later item.
+
+## 8ay. Outcome of rule DX-2 for D_B (run 24), and E_ii, E_iii formed (`eii_row.py`)
+
+DX-2's two new check points (`out/xbc_rule2_checks_D_B.json`, `_D_C.json`, started at 15:51 UTC, after DX-1's points; outcome
+`out/dx_rule2.json`): **every guard passes for D_B. D_B = −0.002 554 773, u = 2.0e-4** (DX-1's rejected V and u: degree 2.0e-4,
+ψ 7.8e-7, depth 7.6e-8, noise 1.7e-8). G1′: noise 1.7e-8 ≤ 2.0e-5; G7: seed-11 noise 2.2e-8; G8: C11′ − C11 = +1.1e-9. The same
+checks pass for D_C (G7 5.9e-9, G8 −9.5e-11), whose value is DX-1's.
+
+E_ii and E_iii by 8av (`eii_row.py`, test `tests/test_r3c_eii_row.py`; `out/eii_eiii.json`), mα⁶ per unit m/M, the atom's level,
+estimates:
+- **E_ii(2³S) = −5E_B + D_B + X_B = +0.093 611 077 − 0.002 554 773 − 0.046 303 790 = 0.044 752 5, u = 2.4e-4** (D_B 85 per cent,
+  X_B 9, E_B 7).
+- **E_iii(2³S) = −5E_C + D_C + X_C = +0.005 538 830 + 0.005 794 532 − 0.013 774 537 = −0.002 441 175, u = 4.5e-6** (E_C 77 per cent).
+E_ii's u is wide because D_B settles slowly with the basis (8ax); χ_s′ in the derivative should narrow it. Not compared with anything.
