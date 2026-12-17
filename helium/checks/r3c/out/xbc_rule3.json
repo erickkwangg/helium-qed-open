@@ -1,0 +1,107 @@
+{
+ "rule": "XBC-3 (NOTES.md 8bh)",
+ "X_B": {
+  "value": -0.046295340086408975,
+  "u": 4.482388383207071e-06,
+  "rejected V, u": null,
+  "guards": {
+   "G1' noise <= 0.1 u": true,
+   "G2'' |t11| <= 1.5 max(|t9|, |t10|)": true,
+   "G3 depth ratio < 0.9": true,
+   "G4 |dq| <= 1e-8": true,
+   "G5 consistent": true,
+   "G6 |C11 - V| <= u": true,
+   "G6 |C16 - V| <= u": true,
+   "G7 seed-11 noise <= 0.1 u": true,
+   "G8 |C11' - C11| <= 0.1 u": true
+  },
+  "parts of u": {
+   "degree": 3.956831146414985e-06,
+   "depth": 1.396060108899046e-07,
+   "psi": 3.436044818255768e-07,
+   "quadrature": 3.831310269042376e-13,
+   "noise": 4.2346360945577644e-08
+  },
+  "degree steps": {
+   "7": -2.8339764750681673e-06,
+   "8": -3.1456645803451533e-07,
+   "9": 3.5417412238419876e-07,
+   "10": 3.956831146414985e-07
+  },
+  "t11 (check)": 2.773476699413635e-07,
+  "depth steps": [
+   -3.5590817523620255e-06,
+   -9.160571525362871e-07,
+   -2.343463779488908e-07,
+   -5.96280460285481e-08
+  ],
+  "depth ratio": 0.2544440692894026,
+  "psi steps": [
+   -1.718022409127884e-07,
+   -4.4179045276260265e-08
+  ],
+  "dq": 3.831310269042376e-13,
+  "C11 - V": 2.773476699413635e-07,
+  "C16 - V": -1.301807246723019e-08,
+  "C11' - C11": -5.900865907015884e-11,
+  "C11 probe noise (reported)": 7.259335616037477e-06,
+  "consistency": {
+   "S14 n10 prims equal": true,
+   "S14 n10 energy strings equal": true,
+   "S14 n10 beta_B = the EB store's beta": true,
+   "S14 n11 extra prims equal": true,
+   "S14 n11 extra energy strings equal": true,
+   "S14 n11 extra beta_B = the EB store's beta": true,
+   "S14 ladder5 n10 prims equal": true,
+   "S14 ladder5 n10 energy strings equal": true,
+   "S14 ladder5 n10 beta_B = the EB store's beta": true,
+   "S14 ladder5 n11 extra prims equal": true,
+   "S14 ladder5 n11 extra energy strings equal": true,
+   "S14 ladder5 n11 extra beta_B = the EB store's beta": true,
+   "border scalars of the n10 and extra stores equal": true,
+   "energy of all S(14) stores = cache": true,
+   "ladder5 prims equal": true,
+   "n11 = ladder_basis(11)": true,
+   "n10 = ladder_basis(10), in order": true,
+   "matrix prims = the stores' prims": true,
+   "S10 n10 prims equal": true,
+   "S10 n10 energy strings equal": true,
+   "S10 n10 beta_B = the EB store's beta": true,
+   "S10 prims = S(14)'s": true,
+   "S10 energy = cache": true,
+   "S12 n10 prims equal": true,
+   "S12 n10 energy strings equal": true,
+   "S12 n10 beta_B = the EB store's beta": true,
+   "S12 prims = S(14)'s": true,
+   "S12 energy = cache": true,
+   "S16 n10 prims equal": true,
+   "S16 n10 energy strings equal": true,
+   "S16 n10 beta_B = the EB store's beta": true,
+   "S16 prims = S(14)'s": true,
+   "S16 energy = cache": true,
+   "plain value = XBC-1's points": true,
+   "chi0-only E_B = EB-1's points": true
+  },
+  "plain reproduction (relative)": {
+   "F14_n6": 0.0,
+   "F14_n7": 0.0,
+   "F14_n8": 0.0,
+   "F14_n9": 0.0,
+   "F14_n10": 0.0,
+   "Fq14_n10": 0.0,
+   "F14_n10_D0": 2.220446049250313e-16,
+   "F14_n10_D1": 0.0,
+   "F14_n10_D2": 0.0,
+   "F14_n10_D3": -1.1102230246251565e-16,
+   "C11": 0.0,
+   "F10_n10": 0.0,
+   "F12_n10": -1.1102230246251565e-16,
+   "C16": 0.0
+  },
+  "E_B reproduction (relative)": {
+   "F14_n10": 2.220446049250313e-16,
+   "C11": 0.0
+  }
+ },
+ "coefficient of chi0 at the base": 1.0011922564956044
+}

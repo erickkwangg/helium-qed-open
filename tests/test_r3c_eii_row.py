@@ -60,3 +60,15 @@ def test_form_takes_dx4_for_d_b_when_it_has_a_value():
     assert "D_B (DX-3)" in r["E_ii"]["parts"]
     r = eii_row.form(*outputs(), None, {"D_B": {"value": None, "u": None}})
     assert "D_B (DX-2)" in r["E_ii"]["parts"]
+
+
+def test_form_takes_xbc3_for_x_b_when_it_has_a_value():
+    """Run 27: X_B from rule XBC-3 (NOTES.md 8bh) when XBC-3 gives a value; X_C and an XBC-3 without a value are unaffected."""
+    x3 = {"X_B": {"value": -0.06, "u": 1e-6}}
+    r = eii_row.form(*outputs(), None, None, x3)
+    assert r["E_ii"]["value"] == pytest.approx(0.1 + 0.3 - 0.06)
+    assert r["E_ii"]["u"] == pytest.approx(5e-6 + 7e-6 + 1e-6)
+    assert r["E_ii"]["parts"]["X_B (XBC-3)"] == [-0.06, 1e-6]
+    assert "X_C (XBC-2)" in r["E_iii"]["parts"]
+    r = eii_row.form(*outputs(), None, None, {"X_B": {"value": None, "u": None}})
+    assert "X_B (XBC-2)" in r["E_ii"]["parts"]

@@ -2,7 +2,7 @@
 8au and 8av fix them: E_ii = -5 E_B + D_B + X_B, E_iii = -5 E_C + D_C + X_C, with E_B, E_C from rules EB-2, EC-2, X_B, X_C from
 rule XBC-2, and D_X from rule DX-1 if DX-1 gives it, else from rule DX-2; run 26: D_B from rule DX-3 (NOTES.md 8be, the response
 space with chi_s' and its first-order partner) when DX-3 gives a value; run 27: from rule DX-4 (NOTES.md 8bg) when DX-4 gives
-one. u is added linearly (5 u_X for the first part).
+one; X_B from rule XBC-3 (NOTES.md 8bh) when XBC-3 gives one. u is added linearly (5 u_X for the first part).
 Units: m alpha^6 per unit m/M, the atom's level (the He+(1s) part of E_i + ... + E_vi is zero, NOTES.md 8aq). Estimates.
 Nothing here reads a published or lead value.
 
@@ -38,14 +38,21 @@ def pick_d(term, dx1, dx2, dx3=None, dx4=None):
     return None, None, None
 
 
-def form(eb2, ec2, x2, dx1, dx2, dx3=None, dx4=None):
+def pick_x(term, x2, x3=None):
+    """X_X and its rule: for X_B, rule XBC-3's value (chi_s' in the response, NOTES.md 8bh) if it has one; else XBC-2's."""
+    if term == "B" and x3 is not None and x3["X_B"]["value"] is not None:
+        return x3["X_B"]["value"], x3["X_B"]["u"], "XBC-3"
+    return x2["X_" + term]["value"], x2["X_" + term]["u"], "XBC-2"
+
+
+def form(eb2, ec2, x2, dx1, dx2, dx3=None, dx4=None, x3=None):
     out = {}
     for term, base in (("B", eb2), ("C", ec2)):
         EX, uX = base["V"], base["u"]
-        X, uXX = x2["X_" + term]["value"], x2["X_" + term]["u"]
+        X, uXX, xrule = pick_x(term, x2, x3)
         D, uD, rule = pick_d(term, dx1, dx2, dx3, dx4)
         name = "E_ii" if term == "B" else "E_iii"
-        parts = {f"-5 E_{term}": [-5 * EX, 5 * uX], f"D_{term} ({rule})": [D, uD], f"X_{term} (XBC-2)": [X, uXX]}
+        parts = {f"-5 E_{term}": [-5 * EX, 5 * uX], f"D_{term} ({rule})": [D, uD], f"X_{term} ({xrule})": [X, uXX]}
         if D is None or X is None:
             out[name] = {"value": None, "parts": parts}
             continue
@@ -55,7 +62,7 @@ def form(eb2, ec2, x2, dx1, dx2, dx3=None, dx4=None):
 
 def main():
     res = form(_load("eb_rule2.json"), _load("ec_rule2.json"), _load("xbc_rule2.json"), _load("dx_rule1.json"),
-               _load("dx_rule2.json"), _load("dx_rule3.json"), _load("dx_rule4.json"))
+               _load("dx_rule2.json"), _load("dx_rule3.json"), _load("dx_rule4.json"), _load("xbc_rule3.json"))
     res = {"what": "E_ii, E_iii of PYP16 for 2³S (NOTES.md 8au, 8av), m alpha^6 per unit m/M, atom's level", **res}
     print(json.dumps(res, indent=1))
     with open(os.path.join(OUT, "eii_eiii.json"), "w") as fh:

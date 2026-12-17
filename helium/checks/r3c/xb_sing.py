@@ -44,6 +44,27 @@ def beta_element(state, quad, which="RB", chunk=20000):
     return float(tot)
 
 
+def beta_pair(state, quad, chunk=20000):
+    """(beta_R, beta_B) in one pass: y_s, G_RB and G_B from a single ops.psi_partials call per chunk (run 27, NOTES.md 8bj;
+    the same integrals as beta_element with 'RB' and 'B', a quarter of its cost; test: equal to it on a small state)."""
+    Z = eb_sing.Z
+    r1q, r2q, rq, wq = quad
+    tR = tB = 0.0
+    nrm = 1.0 / np.sqrt(state["norm"])
+    for X1, X2 in ((r1q, r2q), (r2q, r1q)):
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            p = ops.psi_partials(state, x1, x2, x)
+            y = 0.75 * nrm * (p["1"] - p["2"]) / (x1 + x2) / x
+            ww = wt * eb_sing.weight(x1, x2, x) * y
+            GR = (Z / 2) * (p["2"] / (x1 ** 3 * x2) - p["1"] / (x1 * x2 ** 3)) * nrm
+            GB = ((Z / 4) * p["r"] / x * (1 / x2 ** 3 - 1 / x1 ** 3) - 0.75 * (p["1"] / x1 - p["2"] / x2) / x ** 3) * nrm
+            tR += np.sum(ww * GR)
+            tB += np.sum(ww * GB)
+    return float(tR), float(tB)
+
+
 def main():
     out = {}
     if os.path.exists(OUTFILE):
@@ -57,8 +78,8 @@ def main():
         rule = ops.rule(**eb_store.QUADS[qname])
         with open(path) as fh:
             energy = json.load(fh)["energy"]
-        out[f"S{m} {qname}"] = {"beta_R": beta_element(state, rule, "RB"), "beta_B": beta_element(state, rule, "B"),
-                                "energy": energy, "seconds": round(time.time() - t0, 1)}
+        bR, bB = beta_pair(state, rule)
+        out[f"S{m} {qname}"] = {"beta_R": bR, "beta_B": bB, "energy": energy, "seconds": round(time.time() - t0, 1)}
         with open(OUTFILE, "w") as fh:
             json.dump(out, fh, indent=1)
         print(json.dumps({"done": arg, "seconds": round(time.time() - t0, 1)}), flush=True)

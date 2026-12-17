@@ -210,6 +210,7 @@ files that use `ed_sing.py`, `grep -l ed_sing tests/*.py` listed, by a substring
 about a minute) and deleted its log unread; then ran R3c's files alone. No content of the lead's file was seen. Sections 8bb's and the
 journal's "no slip" were written before this; the task entry says it. No published or lead value of any quantity was seen.
 Run 26: no breach and no slip. I printed only R3c's own task entry (its offsets found by a script), my claim rows P-119 and P-120 (by their IDs), the first 12 lines of CLAIMS.md (its header and status table) and the last journal entries (all R3c's). The fast test set ran with --tb=no (no failure, so nothing of the lead's files was printed).
+Run 27: no breach and no slip. I printed the journal's last headings and R3c's entries (runs 21 to 26), of TASKS.md the headings and R3c's entry (lines 828 to 836, line 836 being R3d's heading), of CLAIMS.md its first 22 lines (header, statuses, evidence rules), the IDs of its last three rows, a count of the word "refuted" (2, no content) and my rows P-119 and P-120 by ID. Process listings printed only the first 60 characters of the pytest shards' command lines (no file name) and one test subprocess of task N1. The fast test set ran with --tb=no.
 
 ## 1. Source
 
@@ -4099,3 +4100,37 @@ Estimates, mα⁶ per unit m/M, the atom's level, weight 2/3 included.
 (5u = 1.6e-5), D_B = −0.002 855 865 (DX-4, 4.3e-6), X_B = −0.046 303 790 (XBC-2, 2.0e-5). It lies 3.0e-4 below claim P-119's
 0.044 752 5, outside that claim's interval (u 2.4e-4): P-119 is refuted by this value, and claim P-121 records it. The caveat of
 8bc on X_B stands until rule XBC-3 (8bh) gives X_B with χ₀; X_B now carries half of E_ii's u. E_iii is unchanged.
+
+## 8bj. Outcome of rule XBC-3 (run 27): X_B = −0.046 295 340, u 4.5e-6; E_ii formed again
+
+Inputs. The β_R integrals of 8bh (`xb_sing.py`; S(10), S(12), S(14) on ladder4q30 and S(14) on ladder4q40 from 18:23:36 UTC, S(16)
+from 18:44 after its solve) ran beside the DX-4 stores and the fast tests and had not finished by 18:53 (9 to 10.5 CPU minutes
+each), when I stopped them and the point run (started 18:27, matrices first; it had read no β_R). Each `beta_element` call
+evaluates ψ's partials twice per chunk (in eb_sing.ys_values and in run_ebc.g_values), and `main` called it twice: four passes over
+8.9 million points (12.6 million on ladder4q40). `xb_sing.beta_pair` forms y_s, G_RB and G_B from one ops.psi_partials call per
+chunk, in the same order of operations, so it gives the same two integrals bitwise (0.0 on a small state; test
+`test_beta_pair_equals_beta_element`) at a quarter of the cost; `main` now uses it. This changes no definition of the rule. The
+five integrals restarted at 18:54:14 (213 s to 336 s each), merged at 18:59:55 (`out/xb_beta_r.json`); the point run, restarted at
+18:54:14, built the exact matrices (393 s) and finished its points at 19:01 (`out/xbc_rule3_points.json`, `out/xbc_rule3.json`).
+Estimates, mα⁶ per unit m/M, the atom's level, weight 2/3 included.
+
+**Outcome: a value. X_B = −0.046 295 340, u = 4.5e-6** (V = F(14; 10; D4) = −0.046 295 340 086, u = 4.48e-6). All nine guards pass.
+
+| ψ = S(14), D4 | n = 6 | 7 | 8 | 9 | 10 (V) | 11 (C11, check) |
+|---|---|---|---|---|---|---|
+| X_B with χ₀ | −0.046 292 941 | −0.046 295 775 | −0.046 296 090 | −0.046 295 736 | −0.046 295 340 | −0.046 295 063 |
+| X_B plain (= XBC-1's points) | −0.046 331 819 | −0.046 324 200 | −0.046 315 371 | −0.046 308 523 | −0.046 303 790 | −0.046 300 688 |
+
+- Degree steps with χ₀: −2.83e-6, −3.1e-7, +3.5e-7, +4.0e-7; the unseen n = 11 step +2.8e-7 is smaller (G2″ limit 5.9e-7). The
+  pattern is D_B's (8bf, 8bi): the steps turn sign and then shrink slowly, so the ratio-free degree part was the right choice.
+- u = 3.96e-6 (degree) + 1.4e-7 (depth, ratio 0.25) + 3.4e-7 (ψ) + 4e-13 (dq) + 4.2e-8 (noise). C11′ − C11 = −5.9e-11 (G8);
+  C16 − V = −1.3e-8; C11's probe noise 7.3e-6 (reported).
+- G5: the plain value reproduces all 14 XBC-1 points (largest difference 2.2e-16 relative) and the χ₀-only E_B reproduces EB-1's
+  points; β_B equals each EB store's β; every store and cache is consistent.
+- With χ₀ the value moves by +8.4e-6 from XBC-2's −0.046 303 790 (u 2.0e-5), inside that interval: XBC-2's value was not wrong, only
+  wider. The coefficient of χ₀ is 1.001 at n = 10.
+
+**E_ii(2³S) = 0.044 459 9, u = 2.5e-5** (`eii_row.py`, `out/eii_eiii.json`): −5E_B = 0.093 611 077 (5u = 1.6e-5), D_B = −0.002 855 865
+(DX-4, 4.3e-6), X_B = −0.046 295 340 (XBC-3, 4.5e-6). It replaces 8bi's intermediate 0.044 451 4 (which used XBC-2's X_B; the two
+agree within their u). Claim P-121 records this value. It lies 2.9e-4 below the refuted P-119's 0.044 752 5. Now 64 per cent of
+E_ii's u is −5E_B's. E_iii is unchanged.

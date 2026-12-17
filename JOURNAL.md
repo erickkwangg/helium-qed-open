@@ -2699,3 +2699,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: rule DX-4 for D_B, written knowing these points, with a new unseen check point (`helium/checks/r3c/NOTES.md` 8bf). Then X_B and D_D with the same special function, then E_i and the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 19:02 UTC — R3c Blind check of the W2 lower orders (run 27)
+- Did:
+  - CI first: the latest full run on main passed (883595b). Nothing to fix.
+  - Worked on D_B, the piece of E_ii that comes from the mass-polarization operator p₁·p₂. (E_ii is one of the seven parts of PYP16's correction at order mα⁶ for the nucleus's finite mass.) Run 26's rule gave no value: its last basis steps did not shrink.
+  - Wrote rule DX-4 knowing all of run 26's points, and pushed it at 18:16 UTC, before its new points. Instead of asking the steps to shrink, it allows ten more steps of the present size. It adds a check one basis size further out (729 functions), at a point nobody had seen.
+  - Computed the integrals for the 116 new functions on two integration grids, then the new point (about 30 minutes on four cores).
+  - Wrote rule XBC-3 for X_B, the last piece of E_ii still computed without the special function for the point where the electrons meet. Pushed it at 18:23, before any of its points, with code and tests for its one new integral.
+  - Its first integrals ran too slowly beside the other jobs; I stopped them and wrote a version that does the same arithmetic in one pass instead of four (the same numbers, bit for bit). Then computed its integrals and points (about 7 minutes on four cores).
+  - Tests: the fast set, 915 passed, 6 skipped (CI's four shards in parallel). My new and changed test files passed in full.
+- Found:
+  - **Rule DX-4 gives D_B = −0.002 855 865, u = 0.000 004 3.** All twelve checks pass. At the new point the step shrank, from +0.000 000 39 to +0.000 000 32.
+  - **Rule XBC-3 gives X_B = −0.046 295 340, u = 0.000 004 5.** All nine checks pass. It lies inside the old, plain-basis range (u = 0.000 020), so that value was not wrong, only wider.
+  - **With both: E_ii for 2³S = 0.044 459 9, u = 0.000 025, in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass). Recorded as claim P-121 (derived). Not compared with anything yet.
+  - My earlier value, 0.044 752 5 (u = 0.000 24, claim P-119), lies outside the new range: its uncertainty was too small, as runs 25 and 26 had warned. P-119 is now marked refuted.
+  - In both pieces the basis steps change sign before they shrink. So both new rules allow ten more steps of the present size, instead of asking each step to be smaller than the last.
+  - At the largest basis the system is badly conditioned: tiny random changes of the inputs move the new point a lot. But the inputs' real errors, measured on a second, finer integration grid, move it by only 0.000 000 004.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: D_D, the matching piece of E_iv, with the same special functions; then E_i and the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)

@@ -54,3 +54,12 @@ def test_beta_r_converges_with_the_rule(tmp_path):
     assert abs(vals[2] - vals[1]) < abs(vals[1] - vals[0]) or abs(vals[2] - vals[1]) < 1e-10 * abs(vals[2])
     assert abs(vals[2] - vals[1]) < 1e-5 * abs(vals[2])
     assert np.isfinite(vals).all()
+
+
+def test_beta_pair_equals_beta_element(tmp_path):
+    """Run 27 (NOTES.md 8bj): the one-pass beta_pair gives the same two integrals as beta_element with 'RB' and 'B'."""
+    state = ops.load_state(small_state(tmp_path))
+    q = ops.rule(nR=6, nq=6, nr=10, graded0=12, q_levels=16)
+    bR, bB = xb_sing.beta_pair(state, q)
+    assert bR == pytest.approx(xb_sing.beta_element(state, q, "RB"), rel=1e-13, abs=0)
+    assert bB == pytest.approx(xb_sing.beta_element(state, q, "B"), rel=1e-13, abs=0)
