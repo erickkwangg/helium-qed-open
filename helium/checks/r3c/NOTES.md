@@ -3107,3 +3107,11 @@ the stores are rebuilt in about a minute each (the cache is not kept between run
 Then u from the last T1dx step (2|s6|), the density (from d6, falling or not), the pruning (2|w4|, seen), K₀, ψ (seen) and λ
 (seen), with guards that compare each new step with the seen ones. X7 (N = 1200, about 90 CPU minutes) would test the ω direction
 but does not fit with the others in one run. No comparison is made in this task until all my numbers are pushed.
+
+## 8aa. Run 20: trial LKM-T4, the K₀ step of lkM on T1d; what it is read for (fixed and pushed before its points; a diagnostic, no value)
+
+Points (none computed before this push): T1d, ψ = S(8), by the derivative path at K₀ = 3000 (its own nodes and tail window):
+F4′ at ω = 4 and F6′ at ω = 6 (`lk_he.py build 8 6 T1d`, `lkm.py dprep`, `dpart ... 3000`, `dcombine ... 3000`). Read for: the K₀
+steps F4′ − F4 and F6′ − F6 (M4; F4 and F6 from 8s and 8u) against K5 − F5 = −1.14e-5 at ω = 5 (8y), and against ln k₀'s own K₀
+steps (6.53e-5, 1.67e-5, 6.95e-6 at ω = 4, 5, 6; 6l). If the step falls with ω as ln k₀'s did, rule LK-M2 can take u_K from X6 at
+K₀ = 3000 alone (8z); if not, u_K needs a larger K₀ as well. Not a value. Rule LK-M2's unseen points (8z) are not touched.
