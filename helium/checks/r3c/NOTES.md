@@ -3262,3 +3262,18 @@ also printed the introduction's measured 2³S–2³P centroid (an experimental v
   breach 10 (run 21) showed me PYP16's printed E_vii row (two numbers) and I noticed then that rough sizes of two of my terms did not
   match it. I have not looked at those numbers again, and I do not recall them. The formula above is fixed from the paper's text
   and definitions; the only choice in it, the π in c₈ and c₉, was fixed in 7a (run 16), before breach 10.
+
+## 8ah. E_vii (run 22; formed by 8ag)
+
+`out/e7_row.json` (`e7_row.py`, tests `tests/test_r3c_e7_row.py`), formed at about 13:47 UTC, after 8ag (0f3f653, pushed at
+13:44:22) and the code (20a0159, 13:46:14) were pushed. Units mα⁶ per unit m/M (α⁶m²/M); estimates.
+- The He⁺(1s) part equals the m/M-linear part of CODATA 2006's hydrogen terms exactly (SymPy, `ion_check`); the three controls
+  (c₈, c₉ as printed; no dilation; +3 in place of −3) differ, as they must.
+- Inputs: D = 2.640 710 170 (u 1.7e-8), dD = 0.004 346 047 795 (u 3.1e-8), so δ_M D = dD − 3D = −7.917 784 463.
+- **E_vii(2³S) = −400.897 804, u = 3.8e-6.** Parts: ⟨δ_M H₈⟩ = −48.277 039, ⟨δ_M H₉⟩ = −45.279 440, δ_M⟨H₁₀⟩ = −304.624 727,
+  δ_M⟨H₁₁⟩ = −2.716 597.
+- E_vii(He⁺ 1s) = −386.754 849 (exact constants; parts −46.554 322, −43.663 689, −293.915 741, −2.621 096).
+- **The row He(2³S) minus He⁺(1s) = −14.142 955, u = 3.8e-6** (from D 2.6e-6, from dD 1.2e-6).
+- Alternative, not a value (c₈ and c₉ as printed, without the π): E_vii(2³S) = −337.121 276, He⁺(1s) −325.254 122, row −11.867 154.
+- Reading: three quarters of E_vii is the one-loop part, through the reduced-mass factor (−3D); the p₁·p₂ part of δ_M D is
+  0.05 per cent of it. Not compared with anything (not blind: 8ag).
