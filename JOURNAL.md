@@ -2455,3 +2455,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule LK-2 for ln k₀, written knowing these points: the ω = 8 value as base, with the denser ladder at ω = 6 as a check no trial has seen. Then the mα⁵ row, then the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6l to 6p and 7a to 7c.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 09:35 UTC — R3c Blind check of the W2 lower orders (run 17)
+- Did:
+  - CI first: the latest full run on main passed (b9b8426). Nothing to fix.
+  - Wrote rule LK-2 for ln k₀, the Bethe logarithm, and pushed it at 09:00:56 UTC, before its new numbers. It knows every point of run 16, including the failed rule LK-1. It takes the value at basis size ω = 8, with one new check point: the denser ladder of steep functions at ω = 6 (928 functions, split over four processes, 14 minutes).
+  - Formed the mα⁵ row from ln k₀, as run 16 wrote down beforehand.
+  - Started the recoil rows (the corrections for the nucleus's finite mass). Wrote code for the mass-polarization operator p₁·p₂, the main recoil term, checked its formula by computer algebra (SymPy) and tested it three more ways.
+  - Wrote rule MP-1 for the first two mass-polarization coefficients, pushed it at 09:22:10 UTC before its numbers, then computed them.
+  - Wrote a plan for the other recoil rows.
+  - Tests: the fast set, 797 passed, 6 skipped (13 minutes). My new and changed test files (17 tests) passed in full.
+- Found:
+  - **ln k₀ for 2³S now has a value: 4.364 037 957, u = 0.000 007 8 (an estimate).** All nine checks pass. Not compared with anything yet.
+  - The new check point landed 0.000 000 19 from the value. The denser ladder's effect fell from 0.000 14 (ω = 4) to 0.000 023 (ω = 5) to 0.000 002 8 (ω = 6). That settles the question that stopped rule LK-1.
+  - Three quarters of u comes from where the large-k formula takes over. On hydrogen-like helium that part overstated the real error about tenfold, so u is probably generous.
+  - **The mα⁵ row (He 2³S minus He⁺ 1s, infinite nuclear mass): A + B ln(α⁻²) mα⁵, with A = −0.908 536 06 (u = 0.000 055) and B = 0.251 282 882 (u = 0.000 000 05).** Almost all of u is from ln k₀.
+  - **Mass polarization, in reduced-mass units: ⟨p₁·p₂⟩ = 0.007 442 130 710 2 (u = 4 × 10⁻¹¹), and the second-order coefficient −0.057 496 501 946 (u = 3 × 10⁻¹⁰).** All five checks pass. Two independent routes to ⟨p₁·p₂⟩ agree to 5 × 10⁻¹⁹. Recorded as claim P-112 (derived); ln k₀ and the mα⁵ row are added to claim P-110.
+  - No blindness slip. I printed only my own task entry, journal entries and claim rows. Ledger tests that touch the lead's files ran with counts only.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the mα⁴ recoil row first (find PYP21's arXiv ID and how its Table 6 defines the column; then the reduced-mass scaling, the recoil part of H_A, and the cross term with p₁·p₂), each under a rule written first. Then the mα⁵ recoil row, PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6r to 6t and 8a to 8c.
+- Status: in progress (a task of many runs)

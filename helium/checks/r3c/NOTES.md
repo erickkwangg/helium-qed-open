@@ -2628,3 +2628,22 @@ atomic units, 2³S):
   (m/M)²(ε₀ − 2ε₁ + ε₂) + ... with coefficients −2.175 229 378 23, +2.182 671 508 94, −2.247 610 141 60. He⁺(1s):
   −2/(1 + m/M) = −2 + 2(m/M) − 2(m/M)² + ... (exact).
 - Not compared with anything. A geometric tail at the last ratios would move ε₁ by about −4e-12 and ε₂ by about +6e-11, inside u.
+
+## 8c. Plan for the rest of the recoil rows (run 17; nothing computed)
+
+Each item gets a rule pushed before its points; the comparisons come last.
+1. Nonrelativistic m/M row: from ε₀, ε₁, ε₂ (8b) and He⁺(1s) exactly. Its form (μ/M or m/M, with or without He⁺) is set when the
+   lead's and published rows are read. If a third order is needed, ε₃ follows from eigenvalues at ±λ and ±2λ with the same code.
+2. mα⁴ recoil row (PYP21 Table 6, column (m/M)¹): find PYP21's arXiv ID and its definition of the column first. Expected parts:
+   the reduced-mass scaling of each Breit–Pauli term; the recoil part of H_A from PYP16's eq. label `07` (checked in 7b) as an
+   expectation value (a new operator, like the orbit–orbit term with r_a in place of r₁₂); and the cross term 2⟨H⁽⁴⁾ G′ p₁·p₂⟩, as
+   the λ-derivative of ⟨H⁽⁴⁾⟩ on the eigenvectors of h(±λ) (`mpol.py` and the run-1 quadrature; the first-order change of ψ under
+   p₁·p₂ is smooth, unlike E′_A's).
+3. mα⁵ recoil row: PPY17 v4 eq. (18), δ_M H⁽⁵⁾, re-read first. It needs the λ-derivatives of ⟨δ³(r_a)⟩ and ⟨r⁻³⟩ (as in item 2)
+   and the mass correction to ln k₀ (the k integral of 6b with h(λ) and the recoil factor in the dipole operator, from the source).
+4. PYP16's α⁶m²/M terms E_i to E_vii: H₈ to H₁₁ in the forms that reproduce hydrogen (7a); the recoil terms of H_B and H_C as
+   derived (7b); E_i's second term both ways (7c).
+5. The mα⁶ recoil row as a whole (PYP21 Table 6), stating for each of the seven parts its He⁺(1s) part and whether it is computed
+   or taken from the paper.
+- ln k₀ (6s): three quarters of its u is the K₀ = 3000 to 10⁴ step at ω = 7. A K₀ = 3 × 10⁴ point at ω = 8 (the dense ladder reaches
+  κ = 5120) would show whether the tail-model term can be cut; not needed for the comparison with u as it is.
