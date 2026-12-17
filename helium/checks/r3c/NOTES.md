@@ -2851,3 +2851,23 @@ and x'_P, as rule MR4-3). Base Ω = 14, because run 18 found Ω = 16 limited by 
 - G5: each probe moves each part by at most a tenth of its u without the probe term.
 If a point is missing or a guard fails, no value; the rule is not changed after its points are in. What it cannot see: the basis
 beyond Ω = 14 (no check point), a second exponent pair, any error common to both λ. Nothing is compared with anything.
+
+## 8m. Rule MR5-2 for the three parts (run 19; written knowing MR5-1's points below, pushed before its new points)
+
+What I knew when I wrote it: MR5-1's 'std' points Ω = 8 to 14 and both Ω = 14 probes (all started at 10:36:30 UTC, after MR5-1
+was pushed in 0d5a159); not the Ω = 12 'fine' point, still running. MR5-1 will give no value: **G1 fails for dR3**, whose steps are
++7.79e-8, −1.77e-9, −4.85e-9 (Ω 8→10, 10→12, 12→14; the last is larger than the one before). A and dD pass G1: steps of A
++2.14e-5, +5.30e-6, +1.39e-6 (ratios 0.25, 0.26); of dD +2.43e-6, +1.54e-7, +1.48e-8 (ratios 0.06, 0.10). The λ = 4 and λ = 2
+values of A differ by 7e-15, 1.3e-12, −1.2e-11, 6.8e-10 (Ω 8 to 14; rounding grows with Ω, G3's 1e-9 still holds). Overlaps
+|⟨ψ|φ_P⟩| ≤ 1.5e-11. The Ω = 14 probes move A by −1.6e-9 and −1.4e-8, dD by −1.1e-9 and −5.3e-10, dR3 by −1.6e-11 and −1.9e-11.
+Also seen (a code check, not part of any rule): `lkm.py dcheck 8` gives dD at Ω = 8 by a second, independent path, the central
+difference of `lk_he.exact_psi_terms`' exact rational D along x ± 10⁻⁴x′_P; it equals MR5-1's dD(8) to 1.3e-12.
+
+MR5-2 is MR5-1 with these changes (`m5rec.apply2`, tests on made-up points in `tests/test_r3c_m5rec.py`):
+- G1 for A and dD only. For dR3, u = 2(|s₁₂| + |s₁₄|) + |fine − std|(12) + max probe shift at Ω = 14 (s the steps above;
+  about 1.3e-8 before the fine term), wider than MR5-1's because its steps do not shrink.
+- New points, not seen by any rule: `m5rec.py point 16` and `m5rec.py probe 16 1`. G6: |dR3(16) − dR3(14)| ≤ u_dR3/2. G7: the
+  probe moves dR3(16) by at most u_dR3/10. (Ω = 16 is a check point only: run 18 found it limited by double precision, 8g. Its A and
+  dD are recorded as diagnostics, not guards.)
+- G2 to G5 as MR5-1 (G5 with dR3's new u). Values A(14), dD(14), dR3(14). If a point is missing or a guard fails, no value.
+In E^(5,1), dR3 enters as −(7/(6π))dR3, so its u is far below the other inputs' whatever the outcome.

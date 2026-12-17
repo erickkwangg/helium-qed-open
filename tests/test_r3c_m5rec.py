@@ -120,3 +120,32 @@ def test_rule_on_made_up_points():
     P, probes, e2, r3, q1 = _made_up()
     del P["12_fine"]
     assert m5rec.apply(P, probes, e2, r3, q1)["outcome"] == "no value: a point is missing"
+
+
+def _made_up_dr3(d16=2e-9, pr16=1e-11):
+    """MR5-1's made-up points with dR3 steps that do not shrink from Omega 12 to 14, and Omega 16 points for MR5-2."""
+    P, probes, e2, r3, q1 = _made_up()
+    base = 0.01
+    vals = {8: base + 7.8e-8, 10: base, 12: base - 1.8e-9, 14: base - 6.6e-9}
+    for om, v in vals.items():
+        P[om]["values"]["dR3"] = v
+    P["12_fine"]["values"]["dR3"] = vals[12]
+    for i, sd in enumerate(m5rec.PROBE_SEEDS):
+        probes[sd]["values"]["dR3"] = vals[14] + (1e-11, -2e-11)[i]
+    p16 = {"m5r_point_16_std": {"values": dict(P[14]["values"], dR3=vals[14] + d16)}}
+    p16["m5r_probe_16_1"] = {"values": dict(p16["m5r_point_16_std"]["values"],
+                                            dR3=p16["m5r_point_16_std"]["values"]["dR3"] + pr16)}
+    return P, probes, e2, r3, q1, p16
+
+
+def test_rule2_on_made_up_points():
+    P, probes, e2, r3, q1, p16 = _made_up_dr3()
+    assert m5rec.apply(P, probes, e2, r3, q1)["outcome"] == "no value: G1 failed"
+    out = m5rec.apply2(P, probes, e2, r3, q1, p16)
+    assert out["outcome"] == "value", out["guards"]
+    assert out["u"]["dR3"] == pytest.approx(2 * (1.8e-9 + 4.8e-9) + 2e-11, rel=1e-6)
+    assert m5rec.apply2(*_made_up_dr3(d16=8e-9))["outcome"] == "no value: G6 failed"
+    assert m5rec.apply2(*_made_up_dr3(pr16=3e-9))["outcome"] == "no value: G7 failed"
+    P, probes, e2, r3, q1, p16 = _made_up_dr3()
+    del p16["m5r_probe_16_1"]
+    assert m5rec.apply2(P, probes, e2, r3, q1, p16)["outcome"] == "no value: a point is missing"

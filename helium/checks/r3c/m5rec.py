@@ -18,7 +18,7 @@ variational wave functions).
 
     python helium/checks/r3c/m5rec.py point OMEGA [std|fine]   (-> out/m5r_point_OMEGA_QUAD.json)
     python helium/checks/r3c/m5rec.py probe OMEGA SEED          (relative 1e-15 noise on x and x'_P -> out/m5r_probe_OMEGA_SEED.json)
-    python helium/checks/r3c/m5rec.py apply                    (rule MR5-1 -> out/m5r_rule1.json)
+    python helium/checks/r3c/m5rec.py apply                    (rules MR5-1 and MR5-2 -> out/m5r_rule{1,2}.json)
 """
 import json
 import math
@@ -234,4 +234,57 @@ if __name__ == "__main__":
         res = apply(P, probes, e2, r3, q1)
         with open(os.path.join(OUT, "m5r_rule1.json"), "w") as fh:
             json.dump(res, fh, indent=1)
-        print(json.dumps(res, indent=1))
+        res2 = apply2(P, probes, e2, r3, q1, load_16())
+        with open(os.path.join(OUT, "m5r_rule2.json"), "w") as fh:
+            json.dump(res2, fh, indent=1)
+        print(json.dumps({"MR5-1": res, "MR5-2": res2}, indent=1))
+
+
+# --------------------------------------------------------------------------------------------
+# rule MR5-2 (NOTES.md 8m): MR5-1 with dR3's G1 replaced by a wider u and an unseen check point at Omega 16
+
+
+def load_16():
+    out = {}
+    for name in ("m5r_point_16_std", "m5r_probe_16_1"):
+        p = os.path.join(OUT, name + ".json")
+        if os.path.exists(p):
+            with open(p) as fh:
+                out[name] = json.load(fh)
+    return out
+
+
+def apply2(P, probes, e2ref, r3ref, q1ref, p16):
+    base = apply(P, probes, e2ref, r3ref, q1ref)
+    out = {"rule": "MR5-2 (NOTES.md 8m)",
+           "missing": list(base["missing"]) + [k for k in ("m5r_point_16_std", "m5r_probe_16_1") if k not in p16]}
+    if out["missing"]:
+        out["outcome"] = "no value: a point is missing"
+        return out
+    X, step = base["by_omega"], base["steps"]
+    g = {}
+    g["G1"] = bool(all(abs(step[n][10]) > abs(step[n][12]) > abs(step[n][14]) for n in ("A", "dD")))
+    g["G2"], g["G3"], g["G4"] = base["guards"]["G2"], base["guards"]["G3"], base["guards"]["G4"]
+    up = base["u_parts"]
+    u0 = {n: 2 * abs(step[n][14]) + up[n]["|fine - std|(12)"] for n in ("A", "dD")}
+    u0["dR3"] = 2 * (abs(step["dR3"][12]) + abs(step["dR3"][14])) + up["dR3"]["|fine - std|(12)"]
+    uprobe = {n: up[n]["max probe shift"] for n in PARTS}
+    g["G5"] = bool(all(uprobe[n] <= 0.1 * u0[n] for n in PARTS))
+    u = {n: u0[n] + uprobe[n] for n in PARTS}
+    d16 = p16["m5r_point_16_std"]["values"]["dR3"] - X["dR3"][14]
+    pr16 = p16["m5r_probe_16_1"]["values"]["dR3"] - p16["m5r_point_16_std"]["values"]["dR3"]
+    g["G6"] = bool(abs(d16) <= u["dR3"] / 2)
+    g["G7"] = bool(abs(pr16) <= u["dR3"] / 10)
+    passed = all(g.values())
+    out.update({"guards": g,
+                "outcome": "value" if passed else "no value: " + ", ".join(k for k, x in g.items() if not x) + " failed",
+                "values": {n: (X[n][14] if passed else None) for n in PARTS},
+                "u": {n: (u[n] if passed else None) for n in PARTS},
+                "u_parts": {n: dict(up[n], **{"u0": u0[n]}) for n in PARTS},
+                "check_16_minus_14_dR3": d16, "probe16_shift_dR3": pr16,
+                "diagnostic_16_minus_14": {n: part_value(p16["m5r_point_16_std"]["values"], n) - X[n][14] for n in PARTS},
+                "diagnostic_probe16": {n: part_value(p16["m5r_probe_16_1"]["values"], n)
+                                       - part_value(p16["m5r_point_16_std"]["values"], n) for n in PARTS},
+                "by_omega": X, "steps": step, "mr5_1_outcome": base["outcome"],
+                "how": "as MR5-1; dR3: u = 2(|step12| + |step14|) + |fine - std| + probe, check point Omega 16 (NOTES.md 8m)"})
+    return out
