@@ -1579,6 +1579,50 @@ included.
   dependence on r1 and r2 adds terms through the other channels that may be of the same order there. Settle that
   first, as 5k and 5m did for E_B, then a trial with chi_D, then rule ED-1.
 
+## 5v. Run 11: E_D's coalescence function, derived in SymPy; its matrix elements (no E_D value)
+
+- The lead of 5u was incomplete. Near the coalescence the source -(3/2) P[r r] psi/r^5 is, with psi = (r1 - r2) Phi,
+  -(3/2) Phi P[r^ r^](R^ . r^)/r^2 (R = (r1 + r2)/2). Its angular factor holds an l = 3 part, T3 . R^, and an l = 1 part,
+  (1/5) P[R^ r^ + r^ R^]; -lap_r of a constant times an l-harmonic is l(l + 1)/r^2 times it. Answering each part gives
+  chi_D = (Phi/8)[P[r^ r^](R^ . r^) + P[R^ r^ + r^ R^]], that is
+  **chi_D = (1/8)[P[r r] psi/r^3 + P[t_1 - t_2](psi_1 - psi_2)/((r1 + r2) r)]** (t_1 - t_2 = R r + r R; psi_1 - psi_2 -> 2 Phi
+  and r1 + r2 -> 2R at the coalescence). This reasoning only chose what to check; the check is code.
+- `derive_ed_coal.py` (SymPy; tests `tests/test_r3c_derive_ed_coal.py`): with Phi's partials as independent symbols and T
+  applied through derive_de.py's channel identities, T chi_D - (3/2) P[r r] psi/r^5 is built as a tensor in a frame that
+  approaches the coalescence along every direction of a plane through r1 (the rest by rotation; the lengths scaled to
+  r1 = 1 by homogeneity). Every one of its 76 coefficients is O(1/r): what is left of the source grows only like 1/r, as
+  E_C's whole source does. Controls, each leaving a 1/r^2 part: 5u's lead P[r r] psi/(4 r^3) alone; the right first term
+  alone; the second term with factor 1/4; c_y = 1/7; no chi_D. The kinetic cross terms and the channel couplings were
+  what 5u's lead missed: they are of the same order at the coalescence.
+- `ed_sing.py` (tests `tests/test_r3c_ed_sing.py`, slow): chi_y = P[r r] psi/(8 r^3) and chi_z = P[M] (psi_1 - psi_2)/
+  (8 (r1 + r2) r), M = r1 r1 - r2 r2, both antisymmetric, bounded and finite at the nuclei. a_k = Int chi : (H - E) F_k by
+  Green's identity, with (H - E) F_k from de.py's couplings and the exact partials of F_k, and chi contracted through
+  w_c = P[t_c] : P[r r] (run_ed) and v_c = P[t_c] : P[M] in forms stable where the electrons meet (v_1 = u1 (r1^2 + p) -
+  ds r1^2/3, v_2 = u2 (p + r2^2) - ds r2^2/3, v_3 = (4/3) p ds; tested against de.CONTRACTIONS); beta = Int chi : Q_D psi;
+  alpha (2 x 2, for chi_y and chi_z) by a Cartesian gradient form built point by point in a frame whose vectors are formed
+  without cancellation. Tests: the gradient form equals de.py's exact pi^2 (H - E S) on ordinary functions (relative
+  4e-6, 6e-10, 1e-14 on three rules of growing size, so the formula is exact and the rest is quadrature), a 10 per cent
+  error in the tensor derivatives is rejected, a_k by Green's identity equals the gradient form for chi_y and chi_z, b
+  equals run_ed.b_vector, and alpha is positive definite.
+
+## 5w. Run 11: a second E_D trial, with chi_D; what it is read for, fixed before any solve (a diagnostic, no value)
+
+What I knew: run 10's trial (5u: the plain series -0.002 903 388 to -0.003 573 452 at Omega 4 to 8, steps -3.21e-4,
+-1.82e-4, -9.25e-5, -7.43e-5); P06's printed E_D (Table II, transcribed blind in run 2), which is not a criterion. The two
+stores (`ed_trial2.py store ladder4q30` and `ladder4q40`; integrals only, no solve) were started at 03:34:47 UTC, before this
+was written. Trial (`ed_trial2.py`): run 10's psi (S(10)) and basis (Omega = 4 to 8, 330 functions), plus chi_D with one free
+coefficient ('one'), and chi_y, chi_z with one each ('two'); bordered solves in 320-bit arb, two noise probes (relative
+1e-13 on every input). Read for:
+1. The plain values reproduce 5u within 1e-12, and the new store's b equals run 10's stored b within 1e-12 relative.
+2. With chi_D every value is below the plain one, and 'two' is not above 'one' (nested spaces, E - H < 0).
+3. The degree steps with chi_D ('one'): at least 5 times smaller than the plain ones at Omega 7 and 8, and their ratio
+   clearly below the plain 0.80 (near E_C's 0.6 or E_B's 0.5 with chi_s'). If not, chi_D does not cure the slow convergence.
+4. The coefficient of chi_D within 0.1 of 1 at Omega = 8 (5v: chi_D answers the 1/r^2 part with coefficient exactly 1). In
+   'two', the coefficients of chi_y and chi_z are read (no threshold): both near 1 would confirm both parts of 5v.
+5. Noise: the probes move each value by less than 1e-9.
+6. Quadrature: ladder4q40 against ladder4q30 changes each value with chi_D by less than 1e-8.
+None of this forms a value; rule ED-1 comes after it, with a psi series, deep pairs if needed, and a degree check.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the
