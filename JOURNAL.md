@@ -2475,3 +2475,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the mα⁴ recoil row first (find PYP21's arXiv ID and how its Table 6 defines the column; then the reduced-mass scaling, the recoil part of H_A, and the cross term with p₁·p₂), each under a rule written first. Then the mα⁵ recoil row, PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last. See `helium/checks/r3c/NOTES.md` 6r to 6t and 8a to 8c.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 10:22 UTC — R3c Blind check of the W2 lower orders (run 18)
+- Did:
+  - CI first: the latest full run on main passed (8ea3cdf). Nothing to fix.
+  - Started the next recoil row: the mα⁴ recoil row, the first correction in m/M (electron mass over nuclear mass) to the leading relativistic energy. PYP21 (arXiv:2103.01037v2) defines its table's columns as an expansion in m/M; the formula is in PPY17 (arXiv:1704.06902v4).
+  - Wrote rule MR4-1 and pushed it at 09:43 UTC, before any of its numbers.
+  - Wrote the code: exact matrices for the kinetic energy and the mass-polarization operator, the wave function's first-order response by an exact linear solve, and the needed integrals on run 1's grid. Checked the new recoil operator's formula in SymPy. Tested the code on states with known answers.
+  - Computed the rule's six points (4 to 11 minutes each, run in parallel).
+  - Two rules gave no value (below). Wrote rule MR4-3 and pushed it at 10:10 UTC, before its two new points.
+  - Read YP10 (arXiv:1001.0406v2), which writes out the next item, the mα⁵ recoil row, and wrote a plan for it.
+  - Tests: the fast set, 811 passed, 6 skipped (18 minutes, sharing the CPU). My new test file (7 tests) and the run-17 files passed in full.
+- Found:
+  - **The mα⁴ recoil coefficient of 2³S: 0.089 185 2, u = 0.000 001 0 (in units of mα⁴ per unit of m/M; an estimate).** For He⁺(1s) the same coefficient is exactly zero (checked in SymPy), so this is the whole row. Recorded as claim P-113 (derived). Not compared with anything yet.
+  - It is a small difference of two large parts (+16.95 and −16.91), so rounding matters.
+  - Rule MR4-1 gave no value. At the largest basis (969 functions) a rounding check failed.
+  - Rule MR4-2 tried a direct rounding test there. Changing the coefficients by 1 part in 10¹⁵ moved the result by up to 0.000 000 18, more than the last basis step. So that basis is limited by double precision, and rule MR4-2 gave no value either.
+  - Rule MR4-3 uses the next basis (680 functions). There the same test moves the result by at most 0.000 000 014. u is twice the last basis step. The largest basis lands 0.000 000 12 below the value, inside u.
+  - Two checks passed. The two routes to one part of the term agree to 0.000 000 5. The response to the mass-polarization operator reproduces run 17's independent result to 20 digits.
+  - No blindness slip.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the mα⁵ recoil row, by YP10's formulas, after a SymPy check that they match PPY17's (`helium/checks/r3c/NOTES.md` 8i). Then PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)
