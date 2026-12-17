@@ -3886,3 +3886,56 @@ Green's-identity and gradient forms differ by 9.1e-8 and 1.4e-6 relative on the 
 coalescence functions; mp_family equals the gradient form; mp_density on plain functions equals the exact π²(K − kS) to 1e-9.
 Left: (c) b₁ of each coalescence function, (d) the family on φ₁ with all its elements (mixed χ[ψ]–χ[φ₁] blocks need a two-state
 version of alpha_family and mp_family), (e) a trial, then rules DD-2 and DX-3 (for D_B the same pieces on the P-even space).
+
+## 8be. Run 26: χ_s′ and its first-order partner inside D_B (`db_sing.py`, `db_store.py`); rule DX-3 for D_B (pushed before any of its points)
+
+Order of work: 8bd planned D_D first. I take D_B first: it needs one coalescence function, not a family, its diagnostic gap is the
+larger (1.5 u, 8bc), and D_B is 85 per cent of E_ii's u. D_D (steps (c) to (e) of 8bd) follows.
+
+The response space: the plain P-even ladder plus χ₀ = χ_s′[ψ] and χ₁ = χ_s′[φ₁] (eb_sing kind 'sum'; φ₁ with ψ's normalization,
+dx_store.first_order_state), each with a free coefficient. By 8bd the singular part of the response at λ is χ[ψ_λ]/(1 − λ),
+whose λ-derivative χ[φ₁] + χ[ψ] lies in this space. On the fixed space D = w[2b₁ᵀc + cᵀ(K − kS)c], c = A⁻¹b, as dx_rule1.
+
+Code and tests (`tests/test_r3c_db_sing.py`, slow, 7 tests):
+- `db_sing.mp_coefs`: the symmetric gradient form of p₁·p₂ − k between (r₁ × r₂)f and (r₁ × r₂)g, which needs first derivatives
+  only: −2(r₁·r₂)fg − (w/r)(fg_r + gf_r) + (w/2)[C12(f₁g₂ + f₂g₁) − C1(f₁g_r + f_rg₁) + C2(f₂g_r + f_rg₂) − 2f_rg_r]. SymPy test: the
+  unsymmetrized form equals Σ_j ∇₁u_j·∇₂v_j computed from the Cartesian definition at random points (1e-9), and the symmetrized
+  coefficients match the sum over both orders; the wrong sign of the first term fails. On plain functions (both exchange signs)
+  it equals pe.build_mp's exact π²(K − kS) to 1e-7 of the largest element on a coarse rule (2e-8 seen), and so does the
+  non-symmetric form with pe.MP_action's bracket evaluated at the points (`_partials_and_bracket`, `mp_green_plain`); the
+  flipped first term misses by order 1.
+- `db_sing.two_state_elements(s0, s1, ...)`: in one pass, a_jk = ⟨F_k|H − E|χ_j⟩, m_jk = ⟨F_k|p₁·p₂ − k|χ_j⟩ (gradient form) and
+  mg_jk (Green's identity: the bracket on F_k), the 2 × 2 blocks α, μ (and the overlap σ), and β_ij = ∫w G_B[s_i] y_j (b of χ_j is
+  β₀ⱼ, b₁ of χ_j is β₁ⱼ). Tests: χ₀'s a, α, β, s equal eb_sing.singular_elements' (1e-12); m equals mg (Green's identity for
+  p₁·p₂ on the coalescence functions, 1e-7 on a coarse rule); α, μ, σ symmetric; every element linear in the second state.
+  `db_sing.y_and_gb` (y of χ_s′ and G_B from one evaluation of ψ's partials) equals eb_sing.ys_values and run_ebc.g_values (1e-13).
+- `dx_rule3.ExtDeriv`: the bordered derivative by the Schur complement on the ladder block (arb, 320 bits); equals the dense
+  float formula `db_sing.extended` + `deriv_value` on a tiny ladder with made-up border elements (1e-9), its χ₀-only value is
+  EB-1's bordered form, and `deriv_value` equals a central difference of w b(λ)ᵀA(λ)⁻¹b(λ) (1e-6; −Kd fails).
+- `db_store.py m n quad [--extra=10]`: the elements on the functions of rule EB-2's stores, ψ = S(m), φ₁ and k from the cached
+  first-order solve. Seven stores (integrals only, no solve, no value) were started at 17:09:45 UTC, before this rule was
+  written: S(14), S(10), S(12), S(16) on the n = 10 D4 ladder and S(14) on the 103 functions n = 11 adds, by ladder4q30; S(14)
+  n = 10 and its n = 11 extra by ladder4q40. A timing run on 24 functions of S(14) was stopped before it printed any element.
+
+**Rule DX-3 for D_B of 2³S** (`dx_rule3.py`). What I knew when I wrote it: every point of DX-1 and DX-2 (D_B on the plain ladder:
+steps −9.5e-5, −6.5e-5, −4.8e-5, −3.7e-5, ratio 0.77; C11 − V = −3.0e-5; u 2.0e-4), the diagnostic of 8bc (calibrated on the plain
+E_B series, D_B near −0.002 86), every point of EB-1 and EB-2 (E_B with χ_s′: degree ratio about 0.5; probe noise 9.5e-9 at n = 10,
+4.4e-7 at n = 11, where the real input error is 3e-12), DD-1's points, and the tests above. No D_B with χ₀ or χ₁ had been formed.
+- F(m; n; Dk) = D_B with ψ = S(m) on run_ebc.ladder_basis(n, +1, Dk) plus χ₀ and χ₁; w = 2/3; A = (ES − H)π² and K exact (pe.py);
+  b from EB-2's stores (ladder4), b₁ from the dx_B stores (ladder4), χ₀'s own a_k, α, β from EB-2's stores (ladder4q30), every
+  other χ element from db_store.py (ladder4q30); E and k of S(m). Second rule pair: b and b₁ on ladder5, every χ element on
+  ladder4q40. Noise of a point: the larger shift under two probes (seed 3), relative 1e-13 on every input element.
+- Points: degree F(14; n; D4), n = 6 to 10; depth F(14; 10; Dk), k = 0 to 3; ψ F(10; 10; D4), F(12; 10; D4); quadrature
+  Fq = F(14; 10; D4) on the second rule pair. Check points, in neither V nor u: C11 = F(14; 11; D4), C16 = F(16; 10; D4), the base
+  point with two seed-11 probes (G7), C11′ = C11 on the second rule pair (G8).
+- V and u: rule DX-2's, unchanged (XBC-1's formulas): V = F(14; 10; D4), u = u_deg + u_depth + u_ψ + |dq| + noise.
+- Guards (if one fails, there is no value; the next run writes a new rule and says it knows these points): DX-2's G1′ (noise ≤
+  0.1 u), G2 (|t₁₀| < |t₉| < |t₈|, r < 0.9, unless converged), G3 (depth ratio < 0.9), G4 (|dq| ≤ 1e-8), G5 (every store consistent:
+  DX-1's checks, and the db stores' functions, energy and k strings equal the EB and dx stores'; the new stores' recomputation of
+  χ₀'s a, α, β equals EB-2's within 1e-12 relative; m equals mg (Green's identity) within 1e-6 relative in every store; the 2 × 2
+  blocks of the n = 10 and extra stores agree), G6 (|C11 − V| ≤ u, |C16 − V| ≤ u), G7 (seed-11 noise ≤ 0.1 u), G8 (|C11′ − C11| ≤
+  0.1 u); and G9 (new): the χ₀-only E_B of this code at F(14; 10; D4) and at C11 reproduces EB-1's stored points within 1e-12
+  relative.
+- Then E_ii = −5E_B + D_B + X_B as in 8au (E_B from EB-2, X_B from XBC-2), and claim P-119 is updated. X_B keeps 8bc's remark.
+- Closeness to anything published or to the lead is not a criterion; no comparison is made in this task until all my numbers are
+  pushed. I will not change the rule after its points are in.
