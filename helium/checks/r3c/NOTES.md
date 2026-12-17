@@ -232,6 +232,15 @@ and P-121, and the first 200 characters of the last three rows (P-119 to P-121, 
 this section's run-25 to run-28 entries. Every grep over tests/ was limited to `tests/test_r3c_*.py`. The fast test set ran with
 `-q --tb=no` (dots and the summary line only). No published or lead value of any quantity was seen.
 
+**Run 30 (2026-12-17, from 22:52 UTC): no breach and no slip.** I printed the journal's lines 2655 to 2766 (R3c's entries, runs 25
+to 29, after listing the headings); of TASKS.md the `## ` and `### ` headings (a first grep whose pattern also matched "R3c" went
+to a saved file I did not open; its preview showed headings only, up to R3's heading line) and R3c's own lines 830 to 835 (the
+end of its notes, its blind rule, Do and Done when); of CLAIMS.md its first 30 lines (header, statuses, evidence rules and the first
+300 characters of rows T-001 to T-003: the measured and theoretical ionization energies of T-001, which R3c does not compute, and no
+number of T-002 or T-003) and my row P-122 by ID; PYP16's source lines 602 to 616, 660 to 725 and 864 to 878 (no number). Every grep
+over tests/ was limited to R3c's files; the fast test set ran with `-q --tb=no`. No published or lead value of any quantity
+computed here was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -4467,3 +4476,10 @@ was in these lines.
   coarse rule, /tmp) checked only that it runs and reproduces that run's g exactly; its X₅₉ was not printed or read.
 - **Read for:** the size of X₅₉ beside EI-T1's dg/dλ at the same point and beside its noise: whether the choice of 7c can matter at
   the level of E_i's eventual u. **Not read for** a value of either reading; nothing is compared with anything.
+- Cost, measured after EI-T1's points were started (23:11 UTC, three processes beside the fast test set on four cores): per chunk
+  of 1500 points of ladder4 (3936 chunks over both orderings), h takes 0.07 s, D62 a little less, and the 339 basis functions in
+  long double 0.29 s; ei_trial1.py makes b and b₁ in two serial passes, so a point takes about 50 minutes at this load (my first
+  estimate, 4 hours, included the one-time SymPy setup of `p06form`). `ei_source.b_all` (written while the points ran; EI-T1 does
+  not use it) makes b, b₁ and b_L in one pass per chunk, with the basis values once, over several processes, and builds the SymPy
+  forms before the fork; it equals the three serial functions within 1e-15 relative (test in `tests/test_r3c_ei_source_bl.py`).
+  For E′_A's union of 948 functions at ψ = S(14), one such pass is several CPU hours: a rule must say how it is split.
