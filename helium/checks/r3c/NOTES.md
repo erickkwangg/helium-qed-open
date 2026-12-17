@@ -83,6 +83,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 8 (2026-12-17, from 00:12 UTC): no new breach.** The end of the journal held only R3c's entries (runs 2 to 7). I printed only the headings of TASKS.md and R3c's entry, and of CLAIMS.md only its header and my own row (`grep -n '^| P-110'`). No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 9 (2026-12-17, from 01:19 UTC): no new breach.** The end of the journal held only R3c's entries (runs 1 to 8). I printed only the headings of TASKS.md and R3c's entry (with R3d's, which may be read), and of CLAIMS.md only its header and my own row. The fast tests ran with `-q --tb=no -rN` (counts only). No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -1362,6 +1364,67 @@ Guards (if one fails, there is no value; I will not change this rule after its p
 
 Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi; u = U_deg + (2|d4| + |T_d|) + (psi part) + |dq| + |dq_b|
 + d_noise, d_noise the largest noise of the points used. No comparison is made in this task until all my numbers are pushed.
+
+## 5p. Outcome of rule EB-1 (run 9)
+
+Rule pushed in 52f41c8 (01:28:37 UTC). Stores (`eb_store.py --kind=sum`, 26 to 36 minutes each on the shared 2-core machine):
+S(10), S(12), S(14) and Q started at 01:23, S(16) and the n = 11 functions at 01:28:54. The solves (`eb_rule1.py points`)
+started as each store finished (01:52 to 02:01) and ended at 02:04:46. Files: `out/eb_rule1_points_*.json`,
+`out/eb_rule1.json`, the stores `out/b_vectors/eb_single_*_sum*.npz`. Estimates, in units of mα⁶, the weight 2/3 included.
+
+**Outcome: no value. G10 fails**: the noise of the n = 11 check point C11, 4.4e-7, is above 0.1 u = 3.2e-7. Every other
+guard passes (n* = 10). I did not change the rule. The rejected V and u are in `out/eb_rule1.json`; they are not a value.
+
+| psi = S(14), D4 | n = 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|
+| F | -0.018 710 730 5 | -0.018 716 029 1 | -0.018 718 672 8 | -0.018 720 070 5 | -0.018 720 850 3 |
+| step | | -5.30e-6 | -2.64e-6 | -1.40e-6 | -7.80e-7 |
+| ratio | | | 0.499 | 0.529 | 0.558 |
+| coefficient of chi_s' | 1.0082 | 1.0058 | 1.0039 | 1.0024 | 1.0012 |
+| noise | 3e-12 | 1.3e-11 | 4.2e-11 | 1.1e-10 | 9.5e-9 |
+
+- Degree tail at n* = 10: power law, q = 5.54, T_deg = -1.36e-6 (the geometric one is -9.8e-7); U_deg = 2.9e-6.
+- Depth at n = 10: steps -1.78e-7, -4.57e-8, -1.17e-8, -2.97e-9 (ratios 0.257, 0.256, 0.254); T_d = -1.0e-9.
+- psi at (10, D4): S(10) -0.018 721 002 6, S(12) -0.018 720 888 3, S(14) -0.018 720 850 3, so s1 = +1.14e-7, s2 = +3.80e-8.
+  Small (s_max <= 0.1 U_deg = 2.9e-7): no tail, psi part of u 2.3e-7.
+- G6: dq = -1.4e-12 (b by ladder5 and chi_s' by ladder4q40, at (10; 10; D4)); dq_b = +3.2e-14 (the plain value at
+  (10; 8; D1) on the ladder4 b against 5d's ladder3 point). G7: coefficient 1.0012. Largest noise of the points used 9.5e-9
+  (n = 10), under G1's 1e-8.
+- G9: C16(10) = -0.018 720 837 5, s3 = +1.28e-8, inside 2.3e-7 (noise 9.6e-9). G11: the C11 matrix restricted to n = 10 gives
+  F(14; 10; D4) exactly; the n = 11 store has the same alpha and beta; the energy strings agree.
+- G10: C11 = F(14; 11; D4) = -0.018 721 307 2, a step of -4.57e-7. It falls, it is smaller than the n = 10 step, and it lies
+  inside the band; but its noise is 4.35e-7, above 0.1 u.
+
+Reading, after the outcome:
+- The rule failed on the reliability of its own check point, not on a sign of trouble in the series. The n = 11 step lies where
+  the power law fitted at n = 10 predicted (ratio 0.586 against (10/11)^5.54 = 0.590). But at this noise the check is weak:
+  the probe shift is as large as the step. (The same test one degree lower, inside the rule's points: the power law fitted at
+  n = 9, q = 5.41, predicts the n = 10 ratio 0.565; found 0.558.)
+- The noise grows 50 to 90-fold per degree from n = 9 (1.1e-10, 9.5e-9, 4.4e-7), as E_C's did (5l: 2.2e-10 at n = 10,
+  1.0e-8 at n = 11). It is the shift under the relative 1e-13 probe of double-precision inputs; the solve is in 320-bit arb.
+  So at n = 11 the ladder is too ill-conditioned for that probe.
+- The coefficient of chi_s' falls toward 1 as 5k argued: 1.0082, 1.0058, 1.0039, 1.0024, 1.0012, and 1.0002 at n = 11.
+- The psi direction is small and regular: +1.14e-7, +3.80e-8, then +1.28e-8 to S(16) (ratios 0.33, 0.34). It raises E_B.
+- With chi_s' the degree steps are 200 times smaller than the plain ones at n = 10 (-7.8e-7 against -1.56e-4).
+- For rule EB-2 (next run; it must say that it knows these points): a degree check point whose noise is small next to u.
+  Routes: (a) b and a_k summed in long double, as for E'_A, with a probe matched to that precision; (b) prune
+  near-dependent functions from the n = 11 ladder, as the P family did for E'_A; (c) keep EB-1 and replace only G10's noise
+  test, with a new check point no rule has seen. The diagnostic below says which input carries the noise.
+
+Diagnostic after the outcome (outside any rule; written and run after 5p's outcome; `eb_noise_split.py`,
+`out/eb_noise_split_run9.json`; no E_B value is formed). The probes of EB-1, applied to one input at a time, on the S(14) stores
+(the n = 11 matrix restricted as needed):
+
+| response | b only | a_k only | alpha, beta only | all three (EB-1's probes) |
+|---|---|---|---|---|
+| n = 10 (511) | 7.6e-12 | 4.2e-9 | 1.8e-14 | 4.3e-9 |
+| n = 11 (614) | 2.1e-9 | 3.8e-7 | 1.8e-14 | 4.4e-7 |
+
+So the noise is carried by the coupling a_k = k(f_k, y_s') of chi_s' to the basis, not by b: the Schur complement
+alpha + a^T A^-1 a is a small difference when the basis nearly holds the smooth part of chi_s'. (The n = 10 row differs from
+EB-1's 9.5e-9 for F(14; 10; D4) only because the probe draws run over 613 entries here.) For rule EB-2 this points to a_k:
+summed in long double with a probe to match, or chi_s' made nearly orthogonal to the smooth basis so that the Schur
+complement is not a small difference.
 
 ## 6. Other items of R3c's "Do"
 

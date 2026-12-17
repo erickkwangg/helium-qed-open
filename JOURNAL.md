@@ -2296,3 +2296,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EB-1 for E_B, pushed before its points (the two other grid checks, redone at the end of this run with the fixed weight, also move the result by 10⁻¹³ or less). Then E_D, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5j to 5n.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 02:12 UTC — R3c Blind check of the W2 lower orders (run 9)
+- Did:
+  - CI first: the latest full run on main passed (eeb1b53). Nothing to fix.
+  - Wrote rule EB-1 for E_B, the second-order term that converges slowly, and pushed it at 01:28:37 UTC, before any of its values was formed. It uses run 8's special function (the shape of the answer where the two electrons meet) with a free weight, on the largest response basis of E_C's rule (510 functions). A script applies it as written, with tests on made-up numbers.
+  - Computed and stored the integrals the rule needs: four wave functions, one finer grid, and the extra functions of one more degree (20 to 36 minutes each, six at once on 2 cores). Then the rule's 30 points by quick re-solves (13 minutes).
+  - A faster solve: one matrix factorization now gives the value, the value without the special function, and the noise probes. It agrees with run 8's solver to 1 part in 10¹³ (test).
+  - Tests: the fast set, 701 passed, 6 skipped (41 minutes, at low priority beside the computations). My new and changed test files passed again after the last code edit.
+- Found:
+  - **Rule EB-1 gives no value.** One guard fails. The extra point one degree further (n = 11), which checks the extrapolation, is too sensitive to rounding: a change of 1 part in 10¹³ in its inputs moves it by 4.4 × 10⁻⁷, more than the rule allows (3.2 × 10⁻⁷). I did not change the rule.
+  - Everything else passes. Each degree step is a bit more than half the one before (−5.3, −2.6, −1.4, −0.78, in units of 10⁻⁶ mα⁶). Without the special function the last step would be 200 times larger. The special function's weight comes out at 1.001; theory says 1.
+  - Steeper functions, a better wave function and a finer grid each change E_B by at most 2 × 10⁻⁷.
+  - The check point itself fell where the extrapolation predicted: a step of −4.57 × 10⁻⁷ against −4.60 × 10⁻⁷. But a check that rounding can move by as much as the step is weak, so the rule was right to refuse it.
+  - The rounding sensitivity grows 50 to 90 times per degree step, as it did for E_C.
+  - A diagnostic after the outcome found where that sensitivity comes from: the integrals that couple the special function to the ordinary basis functions. Probing them alone moves the n = 11 point by 3.8 × 10⁻⁷; probing the other inputs alone moves it by 2 × 10⁻⁹ or less.
+  - No blindness slip: the end of the journal held only my own entries.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule EB-2 for E_B, saying that it knows these points. It needs a degree check that rounding does not drown: the coupling integrals summed in higher precision, a special function that the ordinary basis cannot nearly copy, fewer near-duplicate functions at n = 11, or a fresh check point. Then E_D, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5o and 5p.
+- Status: in progress (a task of many runs)
