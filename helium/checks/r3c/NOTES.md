@@ -2789,3 +2789,17 @@ Probes `out/r4_probe_14_{1,2}.json` (started at 10:10:26 UTC, after MR4-3 was pu
   M_r = 0.042 196 760; ⟨δ_M H⁽⁴⁾⟩ = −Z(R11 + R12) = −16.905 330 882 (R11 = 8.442 452 06, R12 = 0.010 213 38).
 - In MHz the row is α⁴(m/M)E41 times mc²/h; that conversion, with PYP21's constants, belongs to the comparison script.
 Not compared with anything yet.
+
+## 8k. A first reading: YP10's mα⁵ recoil terms against PPY17's δ_M H⁽⁵⁾ (run 18; by hand on paper, to be checked in SymPy)
+
+This is a reading to guide step 1 of 8i, not a derivation (CLAUDE.md: derivations are code). For a triplet (δ³(r) terms zero):
+- YP10 eq. label `Q` with `rcube`: Q̃_a = ⟨P(1/r_a³)⟩/(4π) + ln Z ⟨δ³(r_a)⟩. So YP10's −(14Z²/3)ΣQ̃_a = −(7Z²/(6π))Σ⟨P(1/r_a³)⟩ −
+  (14Z²/3) ln Z Σ⟨δ³(r_a)⟩, and the ln Z part cancels the +(14/3)Z² ln Z that −(2/3)ln(Zα) − (8/3)ln(k₀/Z²) carries against
+  PPY17's (1/3)ln(α⁻²) − (8/3)ln k₀. What is left of YP10's 𝓔₂ is PPY17's ⟨δ_M H⁽⁵⁾⟩ without its δ_M ln k₀ term.
+- The T part of δ_M H = P²/2 rescales every energy by 1/(1 + x), so it shifts ln k₀ by −x: its share of PPY17's
+  −(4Z/3)δ_M ln k₀ Σ⟨δ³(r_a)⟩ is +(4Z/3)Σ⟨δ³(r_a)⟩, YP10's second term of 𝓔₁. Its share of the cross term (ln k₀ fixed; δ³ and
+  P(1/r³) scale as s⁻³) is −3𝓔⁽⁵⁾_∞, YP10's first term of 𝓔₁.
+- The p₁·p₂ part gives YP10's 𝓔₃ (the cross term with ln k₀ fixed, plus −(4Z/3)Σ⟨δ³⟩ ln(k₀)_M/(m/M) from `be4`).
+- The −8 ln k₀ (Z²/3) of δ_M H⁽⁵⁾ is twice Z times −(4Z/3) ln k₀: by my reading the cross term of the nuclear and electron
+  dipole currents, (1 + Zm/M)² to first order. Not part of δ_M ln k₀.
+If the SymPy check confirms this, E^(5,1) = −3𝓔⁽⁵⁾_∞ + (4Z/3)Σ⟨δ³⟩ + 𝓔₂ + 𝓔₃ for 2³S, and He⁺(1s) follows from the same formulas.
