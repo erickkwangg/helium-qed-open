@@ -62,7 +62,16 @@ def load_psi(omega, kind="single"):
 
 def basis_lk(omega, label="T1"):
     """The trial basis: psi's pair in both orders, full to omega; steep pairs (kappa, 4/5) and (kappa, 5/2)
-    with a <= 1, c <= 1, total degree <= omega - 1 (the 'P' pruning of the E'_A work)."""
+    with a <= 1, c <= 1, total degree <= omega - 1 (the 'P' pruning of the E'_A work).
+    Run 20 (NOTES.md 8v): a label ending in 'x' is the label without it plus the steep pairs in the other order,
+    (4/5, kappa) and (5/2, kappa) with b <= 1, c <= 1 (the vector on the outer electron, the steep one in an s-like
+    state: the channel p1.p2 opens from the steep p-wave), kappa over the dense ladder."""
+    if label.endswith("x"):
+        fs = basis_lk(omega, label[:-1])
+        for kap in STEEP_DENSE:
+            for other in ("4/5", "5/2"):
+                fs += [f for f in po.po_set(omega - 1, other, kap, max_c=1) if f.b <= 1]
+        return fs
     fs = po.po_set(omega, "5/2", "4/5") + po.po_set(omega, "4/5", "5/2")
     steep = (STEEP_DENSE if label.endswith("d") else STEEP_EXT if label.endswith("e")
              else STEEP_HALF if label.endswith("h") else STEEP_QUARTER if label.endswith("q") else STEEP)

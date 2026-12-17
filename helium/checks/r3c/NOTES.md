@@ -2978,3 +2978,27 @@ lkM per unit λ (M4; M3 in brackets): ω = 5: 0.004 812 834 (0.004 809 527); ω 
 - |M3 − M4| falls: 1.15e-5, 5.0e-6, 3.3e-6, 5.7e-7 (ω = 3 to 6).
 - For orientation only, not a value: lkM is near 0.0047 per unit m/M; in E^(5,1) that is about −0.033.
 Not compared with anything.
+
+## 8v. Run 20: trial LKM-T3, the steep pairs in the other order; what it is read for (fixed and pushed before its points; a diagnostic, no value)
+
+What I knew: every point of 8s and 8u, nothing else about lkM. A reading of why lkM settles slowly on T1d: every steep function
+of T1d carries the vector on the steep electron (pairs (κ, 4/5), (κ, 5/2); po.py's x⃗₁φ − x⃗₂φ̃), so near the nucleus T1d holds
+the steep electron in a p-like state and the outer one in an s-like state. p₁·p₂ (in H_P + λP_P, and in ψ′) moves the steep
+electron to s or d and the outer one to p. The s-steep, p-outer channel is in T1d only through r₁₂ (c = 1), which more powers
+of r₂ (larger ω) mend only slowly; ln k₀ itself needs no such channel. `T1dx` (`lk_he.basis_lk`, this run) is T1d plus the pairs
+in the other order, (4/5, κ) and (5/2, κ) with b ≤ 1, c ≤ 1 and degree ≤ ω − 1, κ over the dense ladder: N = 360, 550, 752, 968 at
+ω = 3 to 6 (T1d: 200, 310, 432, 568).
+
+Points (none computed before this push): ψ = S(8), λ = ±1e-4, K₀ = 10⁴, 48 nodes, 320 bits, as 8r: X3 = lkM on T1dx at ω = 3 and
+X4 at ω = 4 (`lk_he.py build 8 ω T1dx`, `lkm.py store 8 ω T1dx 1e-4 -1e-4`, `lk_he.py solve 8 ω T1dx_lam±1e-4 320 48 10000`).
+Read for:
+(a) x3 = X3 − F3 and x4 = X4 − F4 (M4; F from 8s) against T1d's ω steps (s4 = −6.96e-4, s5 = −3.24e-5, s6 = −2.59e-5). If |x4|
+    is well above |s6|, the channel is what T1d lacks, and rule LK-M1 is built on T1dx; if |x4| ≤ |s6|, it is built on T1d at
+    ω = 7 and 8, with the channel as one direction of its u.
+(b) whether x falls from ω = 3 to 4.
+(c) |M3 − M4| of lkM on T1dx.
+(d) ln k₀ itself on T1dx (the mean of ±λ) against T1d's at the same ω: if the reading is right, the new pairs move ln k₀ much
+    less than they move lkM.
+Not a value. Stores built before this push, integrals only, no solve on any of them (11:31 to 11:36 UTC): T1d ψ = S(8) at ω = 7
+and 8, T1h at ω = 4 and 5, T1d ψ = S(10) at ω = 5, T1dx at ω = 3, 4, 5, and the ±λ stores of some of them. Which of them a rule
+uses is open until it is written.
