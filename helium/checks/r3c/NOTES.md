@@ -3487,3 +3487,40 @@ the rule was not changed.
 - Value E_vi(14). u = 2|E_vi(14) − E_vi(12)| + max(|fine − std| at Ω = 8, 12; |fine* − std| at 14) + |probe shift| + (⟨Q7⟩/2)·1.0e-6.
   G4 and G5 compare with this u.
 If a point is missing or a guard fails, no value. What it cannot see: as EVI-1. Nothing is compared with anything.
+
+## 8aq. Run 23: the He⁺(1s) part of E_i + ... + E_vi, from PYP16's hydrogen limit (`derive_ion6.py`, test `tests/test_r3c_derive_ion6.py`)
+
+PYP16's appendix subsection "Recoil correction for hydrogenic limit" (eq. labels `D17` to `D32`) derives, for a hydrogen-like nS
+state, δ_M E⁽⁶⁾ = Z⁶(1/(2n⁶) − 1/n⁵ + 3/(8n⁴) + 1/(8n³)) (`D31`, mα⁶ per unit m/M): the reduced-mass rescaling plus the extra
+recoil operators of H⁽⁴⁾ and H⁽⁶⁾, that is, the one-electron analogue of E_i + ... + E_vi. (The QED parts are E_vii; run 22 computed
+its He⁺ part, 8ah.) The appendix splits the ion's correction its own way (its "E_i" is the rescaling, its "E_ii" the extra
+operators), which is not the helium split into seven parts; so for the ion only the sum is defined by the paper.
+Checked in SymPy: (a) D31 equals the (Zα)⁶ coefficient of (1 − E_D²)/2 (`D32`; E_D the Dirac energy of nS₁/₂ over m) for
+n = 1 to 6; (b) D31 is zero at n = 1; (c) (1 − E_D²)/2 is the m/M-linear part of the Barker–Glover form
+m_r(f − 1) − m_r²(f − 1)²/(2(m + M)), f = E_D/m (my reading of the standard hydrogen recoil formula), so D32 is that formula's first
+order. Controls (one coefficient of D31 changed; j = 3/2) fail. The first SymPy run reported (a) false: `d31` took Python integers,
+so 1/n⁶ became a float; the values agreed (n = 3: 17/2916 against its float to 9e-19), and the check is now exact.
+So, for the mα⁶ recoil row (PYP21's sixth table, column (m/M)¹, He(2³S) minus He⁺(1s)): **the He⁺(1s) part of E_i + ... + E_vi is
+zero**, taken from the paper's derivation and checked against the Dirac formula, not computed from the one-electron forms of the
+helium operators (which would split that zero among the parts; R3d's item 2 plans that as a refinement). The row is then
+E_i + ... + E_vi of the atom plus the E_vii row of 8ah.
+
+## 8ar. Outcome of rule EVI-2 (run 23), and rule EVI-3 (written knowing every EVI-1 and EVI-2 point; pushed before its two new points)
+
+`out/evi_rule2.json` (`evi_rule2.py`). New points `out/vi_point_14_fine.json` and `out/vi_probe_14_1.json`, started at 14:50:12
+UTC, after EVI-2 was pushed (7c0e006, 14:50:07). **No value: G3 fails**, at the probe; the rule was not changed.
+- G3: at the probe (Ω = 14, relative 1e-15 noise on x) Q31's forms differ by +3.7e-9 relative (limit 1e-9): the noise moved form
+  A by +1.6e-10 (3.9e-9 relative) and form B by 6e-12. So at Ω = 14 the rounding floor of form A is a few 1e-9 relative: Q31
+  (0.040) is a small sum of large second derivatives of Ψ at r₁ = 0. Applying the 1e-9 limit to a rounding probe was my error in
+  writing EVI-2. The effect on E_vi is 0.75 × 1.5e-10 = 1.1e-10. At Ω = 16 the effect is 8.9e-10 (allowed u/10 = 2.5e-7).
+- The other eight guards pass. G7: the probe moves E_vi(14) by +1.6e-9 (allowed 2.5e-7). G8: E_vi(14, fine*) − E_vi(14) =
+  +1.7e-11. Had G3 passed: V = 56.945 687 94, u = 2.53e-6.
+
+**Rule EVI-3** = EVI-2 with these changes (`evi_rule3.py`, tests `tests/test_r3c_evi_rule3.py`):
+- G3 at every point (std, fine, the probes, Ω = 16) as the effect on E_vi, |c₃₁|·|A − B| ≤ u/10; and, as a code check where
+  rounding is below it, |A − B| ≤ 1e-9|A| at the unprobed points with Ω ≤ 12 (seen: at most 6.5e-11 there).
+- Two new points, unseen by any rule: `evi_point.py probe 14 2` and `evi_point.py probe 12 1`. G7: each probe at Ω = 14 (seeds 1
+  and 2) moves E_vi(14) by at most u₀/10; G9: the probe at Ω = 12 moves E_vi(12) by at most u₀/10 (u₀ = EVI-1's u, 2.53e-6).
+- u = 2|E_vi(14) − E_vi(12)| + max(|fine − std| at Ω = 8, 12; |fine* − std| at 14) + max |probe shift at 14| + (⟨Q7⟩/2)·1.0e-6.
+If a point is missing or a guard fails, no value. This is the third rule for this value; the two failures were both in the code
+check of one small term (Q31), never in the value's convergence. Nothing is compared with anything.
