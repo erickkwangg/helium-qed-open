@@ -109,6 +109,13 @@ printed the heading of R3's run-16 entry and one line from inside an R3 entry: "
 transcription alone (run 16)." No number. New to me: the lead takes some hydrogen formula from CODATA 2010. My check of 7a uses
 CODATA 2006 and was pushed before (b4a93c8, 08:16 UTC). Lesson: grep JOURNAL.md only for R3c headings.
 
+**Run 17 (2026-12-17, from 08:55 UTC): no new breach.** I listed the journal's last 15 headings (`grep -n '^## '`, all R3c's)
+and printed lines 2339 to the end (R3c's entries, runs 11 to 16). Of TASKS.md I printed the headings (with the "Tags" and "Status
+values" lines) and then lines 828 to 835 (R3c's entry only; the tool saved it to a file, whose end I read). Of CLAIMS.md: its first
+20 lines (the header, no claim row), the IDs of the last three rows (`grep -o`: P-109 to P-111), the first 60 characters of rows
+P-110 and P-111, then those two rows (mine). I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast set ran them with
+`-q`. No paper was read in this run.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -2547,3 +2554,33 @@ K₀ = 3000 at ω = 8 (taken at ω = 7); the fixed −2Z²D of the ln k/k² term
 functions. If G9 cannot be read in run 17, the outcome waits, with no value before it. If LK-2 gives a value, the mα⁵ row is
 formed by 6m with LK-2's V and u in place of LK-1's (`m5_row.py` now reads `out/lk_rule2.json`). No comparison is made in this
 task until all my numbers are pushed.
+
+## 6s. Outcome of rule LK-2 (run 17)
+
+`out/lk_rule2.json` (`lk_rule2.py`). New points: H6 = `out/lk_T1h_psi8_om6_p320_n48_K10000.json` (four parts started at 09:01:00
+UTC, after the rule was pushed at 09:00:56; 785 to 821 s each; combined at 09:15:22) and A3 =
+`out/lk_T1d_psi8_om3_p320_n48_K10000_split4.json`. **All nine guards pass: ln k₀(2³S) = 4.364 037 957, u = 7.8e-6** (an estimate;
+ψ = S(8), infinite mass, the Rydberg as the unit inside the logarithm, PPY17 eq. (19)).
+- G3: the density step at ω = 6 is d6 = +2.85e-6 (M3 +2.47e-6), against +1.376e-4 and +2.34e-5 at ω = 4 and 5: ratios 0.170, then
+  ρ6 = 0.122. U_lad = 2|d6|ρ6 = 6.9e-7.
+- G9: H6 = 4.364 037 764 lies 1.9e-7 below V (in M3, 2.1e-6 above), far inside u.
+- G6: A3 equals R3 to every printed digit (M2, M3, M4, the low part, ⟨p²⟩_N, the f samples).
+- G7: the largest rounding bound is 4.1e-53 (H6; arb radius of f at most 1.4e-62). G8: T1h's ⟨p²⟩ gaps at ω = 4, 5, 6 are 9.1e-6,
+  3.7e-7, 1.4e-8; T1d's at ω = 6 is 8.7e-8.
+- Seen guards, as stated in 6r: G1 (ratios 0.224, 0.105, 0.202; T_ω = +1.68e-7, the power-law tail, q = 12.0), G2 (M3 − M4 at
+  ω = 8 is 2.32e-6; K₀ = 3000 minus 10⁴ at ω = 7 is 5.88e-6), G4 (S(12) − S(10) = −2.4e-8), G5 (64 nodes: −4.6e-10).
+- u = U_ω 1.13e-6 + u_K 5.88e-6 + U_lad 6.9e-7 + U_ψ 1.0e-7 + U_q 9e-10 + rounding. Three quarters of u is u_K, the step from
+  K₀ = 3000 to 10⁴ at ω = 7; on hydrogen-like Z = 2 (6b) the error at K₀ = 10⁴ was about a tenth of that step, so u is probably
+  generous there.
+- M1's free ln k/k² coefficient is −231.82 at both H6 and C8 (−6.99 per unit D, as before).
+- Reading: the density step falls with ω about as fast as T1d's ω steps, and the denser ladder at ω = 6 lands 1.9e-7 from V. So the
+  ladder question that stopped rule LK-1 is settled at the level of u. Not compared with anything.
+
+## 6t. The mα⁵ row (run 17; formed by 6m with rule LK-2's value)
+
+`out/m5_row.json` (`m5_row.py`). He(2³S) minus He⁺(1s), infinite mass, in units of mα⁵, E⁽⁵⁾ = A + B ln(α⁻²) (estimates):
+**A = −0.908 536 06, u = 5.5e-5; B = 0.251 282 882, u = 4.6e-8.**
+- Parts: He(2³S) A = −26.285 657 4, B = (8/3)Q1/(2π) = 7.041 893 79; He⁺(1s) A = −25.377 121 3, B = 64/(3π) = 6.790 610 91.
+- u_A: from ln k₀ 5.50e-5 (99.6 per cent), Q1 1.7e-7, ln k₀(1s) (JM05) 3.4e-8, ⟨r⁻³⟩ 2e-10. u_B: from Q1 only.
+- Inputs as 6m: ln k₀ = 4.364 037 957 (6s), Q1 = 16.592 071 3 (run 1), ⟨r⁻³⟩ = 0.038 861 485 7 (S(16)), ln k₀(1s; 1) = 2.984 128 56
+  (JM05, checked by my own photon-energy integral, 6b). No value of α is used, and nothing was compared.
