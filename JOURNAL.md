@@ -2315,3 +2315,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EB-2 for E_B, saying that it knows these points. It needs a degree check that rounding does not drown: the coupling integrals summed in higher precision, a special function that the ordinary basis cannot nearly copy, fewer near-duplicate functions at n = 11, or a fresh check point. Then E_D, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5o and 5p.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 03:09 UTC — R3c Blind check of the W2 lower orders (run 10)
+- Did:
+  - CI first: the latest full run on main passed (db0140c). Nothing to fix.
+  - Wrote rule EB-2 for E_B and pushed it at 02:33:14 UTC, before any of its new numbers. It keeps rule EB-1 as written and changes one test. Run 9's extra check point (one degree further) was judged by random nudges of 1 part in 10¹³ to its inputs, and failed. EB-2 instead recomputes all its inputs on a second, finer integration grid and solves again. That measures how wrong the inputs really are. One added test does the same for the value itself.
+  - Computed those inputs (12 and 9 minutes), then the rule's solve (3 minutes).
+  - Checked by computer algebra the spin factors that P06 puts in front of E_B, E_C and E_D (2/3, 1/3, 1/3), and P06's form of the spin-spin operator. My earlier rules had taken them on trust.
+  - Started E_D, the last second-order term: the computer algebra for its kind of basis (D states), exact matrices on that basis, and its input vector, all tested. Then a short first trial, with what I would look for pushed first.
+  - Tests: the fast set on the final code, 726 passed, 6 skipped (7.5 minutes). It includes my five new test files (25 tests).
+- Found:
+  - **E_B now has a value: −0.018 722 22, u = 0.000 003 2 (in units of mα⁶; an estimate).** All twelve guards pass. It is not compared with anything yet.
+  - The check point's real input errors move it by 0.000 000 000 002 7. The random nudges had moved it by 0.000 000 44. They show how sensitive the point is, not how wrong its inputs are.
+  - That check point fell where the extrapolation predicted, so u is now checked one step out. Nine tenths of u comes from the degree direction: the last step and the extrapolation beyond it.
+  - P06's spin factors and its spin-spin operator are confirmed.
+  - The basis for E_D works. Its exact energy matrix is exactly symmetric, and its lowest level is helium's 1s3d ³D (−2.055 634, just below the simple estimate −2 − 1/18).
+  - E_D's trial converges slowly: each extra degree still moves it by about 2 per cent. Rounding and the grid change it by 10⁻¹³ or less. As with E_B, the basis needs a special function where the two electrons meet.
+  - No blindness slip: the end of the journal held only my own entries.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E_D's special function, derived in SymPy first, then a trial with it, then rule ED-1. After that, the total of the mα⁶ table, ln k₀ and the mα⁵ row, and the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5q to 5u.
+- Status: in progress (a task of many runs)
