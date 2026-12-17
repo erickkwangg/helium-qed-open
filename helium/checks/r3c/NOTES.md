@@ -4452,3 +4452,18 @@ was in these lines.
   (does the derivative converge like E′_A, or slower: this sets the basis family of the rule); (v) μ − ⟨ψ|h⟩ (ψ's defect in
   the response basis). **Not read for** any value of E_i; nothing is compared with a published or lead value. The rule comes
   after, written knowing these points.
+
+## 8br. Run 30: the other reading's source (`ei_source.bl_vectors`), and trial EI-T1b, what it is read for (pushed before its point; a diagnostic, no value)
+
+- X₅₉ = E_i(the operator `59` in the middle) − E_i(the expression `61`) = 2⟨H_R G′ L₀(P²/2 − δ_M E)φ⟩ = 2 b_Lᵀc (8bp), with
+  b_L,i = ⟨χ_i|L₀ g⟩, g = (P²/2 − k)φ, L₀ = (T + E − V)/2 + 2Q. g behaves like 1/r_a at a nucleus (φ's cusp), so T g holds a
+  delta term; `bl_vectors` takes T's part in hermitian form, −(1/4)∫(∇₁² + ∇₂²)χ_i g, which is exact because χ_i is in T's
+  domain. `kphi_values` gives g from derive_ei's identity (1). Tests (`tests/test_r3c_ei_source_bl.py`, slow, 68 s): with g = ψ
+  (S(3)) and five response functions (exponents up to 10), bl_vectors equals 2π²[T/2 + (E/2)S − V/2 + 2Q]x̂ from the exact S7
+  elements within 1e-10 (1.3e-12 found; 2.7e-16 on a finer rule), and ∫χ_i(P²/2 − k)ψ equals 2π²(T + p₁·p₂ − kS)x̂ (mpol's
+  exact p₁·p₂) within 1e-10 (7.8e-13 found); the wrong sign of the T part and k off by 1 per cent fail.
+- `ei_trial1b.py` (trial EI-T1b): at EI-T1's point T(8; 8), b from its stored vector, b_L (ladder4, long double), the same
+  bordered solve, X₅₉ = 2b_Lᵀc and two noise probes (relative 1e-17 on b and b_L, seed 6). A smoke run (after EI-T1's smoke run,
+  coarse rule, /tmp) checked only that it runs and reproduces that run's g exactly; its X₅₉ was not printed or read.
+- **Read for:** the size of X₅₉ beside EI-T1's dg/dλ at the same point and beside its noise: whether the choice of 7c can matter at
+  the level of E_i's eventual u. **Not read for** a value of either reading; nothing is compared with anything.
