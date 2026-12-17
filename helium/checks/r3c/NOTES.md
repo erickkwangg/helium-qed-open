@@ -1534,6 +1534,24 @@ Reading:
   1/r^2 and the response tends to a direction-dependent limit that powers r^c with c >= 0 cannot form: E_B's situation
   (5e). A singular function like chi_s' (its (E - H) image carrying the 1/r^2 term exactly) is the route that worked for
   E_B (5m to 5q). Then a rule before any value, as for E_C.
+- `run_ed.py` (tests `tests/test_r3c_run_ed.py`): b_k = Int F_k : Q_D psi by quadrature, with w_a = P[t_a] : P[r r] in forms
+  that keep their accuracy where the electrons meet (tested there at separations down to 1e-7, against explicit 3 x 3
+  tensors and against de.CONTRACTIONS), and E_D = (1/3) b^T (E S - H)^-1 b on de.py's exact matrices.
+
+## 5t. Run 10: a first E_D trial; what it is read for, fixed before its points (a diagnostic, no value)
+
+What I knew: no E_D number of my own; P06's printed E_D (Table II, transcribed blind in run 2), which is not a criterion.
+Trial (`ed_trial.py`): psi = S(10); response = de.py's basis on the single pair (5/2, 4/5), kinds 1 and 3, Omega = 4 to 8
+(N = 70 to 330) as nested subsets; b on the rule ladder4q30 and, as a quadrature check, on ladder4q40; two noise probes
+(relative 1e-13 on b). Read for:
+1. The series falls as Omega grows (nested responses, E - H < 0). A rise of more than 1e-12 means a fault in the code.
+2. The step ratios. E_D's source grows like 1/r^2 where the electrons meet, and the response there has a direction-
+   dependent limit that these functions cannot form (5r), so I expect slow convergence, like E_B's plain series (ratio
+   about 0.77, 5d), not E_C's (about 0.6). Ratios near 0.6 or below would say the coalescence matters less than I think.
+3. Rounding: the probes move each value by less than 1e-3 of the last step.
+4. Quadrature: ladder4q40 against ladder4q30 changes each value by less than a tenth of the last step.
+None of this forms a value; a rule for E_D comes later, with whatever the trial shows is needed (deep pairs are not
+expected to matter: Q_D has no term at a nucleus).
 
 ## 6. Other items of R3c's "Do"
 
