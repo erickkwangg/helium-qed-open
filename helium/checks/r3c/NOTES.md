@@ -211,6 +211,19 @@ about a minute) and deleted its log unread; then ran R3c's files alone. No conte
 journal's "no slip" were written before this; the task entry says it. No published or lead value of any quantity was seen.
 Run 26: no breach and no slip. I printed only R3c's own task entry (its offsets found by a script), my claim rows P-119 and P-120 (by their IDs), the first 12 lines of CLAIMS.md (its header and status table) and the last journal entries (all R3c's). The fast test set ran with --tb=no (no failure, so nothing of the lead's files was printed).
 Run 27: no breach and no slip. I printed the journal's last headings and R3c's entries (runs 21 to 26), of TASKS.md the headings and R3c's entry (lines 828 to 836, line 836 being R3d's heading), of CLAIMS.md its first 22 lines (header, statuses, evidence rules), the IDs of its last three rows, a count of the word "refuted" (2, no content) and my rows P-119 and P-120 by ID. Process listings printed only the first 60 characters of the pytest shards' command lines (no file name) and one test subprocess of task N1. The fast test set ran with --tb=no.
+**Run 28 (2026-12-17, from 19:04 UTC): one breach, for E_iv.** At about 19:19:30 UTC, looking for the tests that import
+`eiv_row.py`, I ran `grep -n eiv_row tests/*.py`. The glob took in the lead's `tests/test_w2_r3.py`, and grep printed three of
+its lines (238 to 240): assertions on the lead's committed table row for E_iv of PYP16's α⁶m²/M correction, holding the lead's
+value and u, a second value and u (by the column order, the published one), their difference and the verdict "agree". I do not
+repeat the numbers here. So **my check of E_iv (eq. label `Eiv`) can no longer be blind in this task**: E_iv cannot count as
+blindly reproduced by R3c, and its comparison must say so. Every formula and constant of rule DD-2 (`dd_sing.py`,
+`dd_sing_store.py`, `dd_rule2.py` and their tests) was written before the slip (dd_rule2.py last edited 19:18:31, its tests
+passing at 19:19:21) and committed unchanged in 8af5100 (pushed 19:19:52); section 8bk describes that code and adds nothing
+to it. D_D enters E_iv only, so the other quantities are unaffected. A slip without content earlier in the run: reading why
+CI's last full run failed, `gh run view --log` printed shard 0's list of test files, which names lead files
+(`tests/test_w2_*.py`, names only). Otherwise I printed the journal's last entries (R3c's, runs 23 to 27), R3c's task entry
+(by line number), and NOTES.md sections 5ai, 5aj and 8az to 8bj. From now on every grep over tests/ is limited to
+`tests/test_r3c_*.py`.
 
 ## 1. Source
 
@@ -4134,3 +4147,76 @@ Estimates, mα⁶ per unit m/M, the atom's level, weight 2/3 included.
 (DX-4, 4.3e-6), X_B = −0.046 295 340 (XBC-3, 4.5e-6). It replaces 8bi's intermediate 0.044 451 4 (which used XBC-2's X_B; the two
 agree within their u). Claim P-121 records this value. It lies 2.9e-4 below the refuted P-119's 0.044 752 5. Now 64 per cent of
 E_ii's u is −5E_B's. E_iii is unchanged.
+
+## 8bk. Rule DD-2 for D_D with K_m[ψ] and K_m[φ₁] (run 28; `dd_sing.py`, `dd_sing_store.py`, `dd_rule2.py`; pushed before any of its points)
+
+Why: rule DD-1 (8ba, 8bb) gave D_D on the plain ³Dᵉ basis, and its u is very likely too small: calibrated on the plain E_D
+series, D_D lies near −0.000 80 to −0.000 81, 1.3 to 1.4 u below DD-1's −0.000 720 120 (dd_calib.py). D_B had the same weakness
+and rules DX-3, DX-4 fixed it with the coalescence function in the derivative (8be to 8bi). For D_D, E_D's own space (rule ED-2)
+has the family K_m[ψ] = {g_d χ_y[ψ], g_d χ_z[ψ]}, g_d = (1 + r/2)^-d, d = 1..m, and by 8bd the λ-derivative of
+Σ_d c_d(λ) g_d χ[ψ_λ]/(1 − λ) needs g_d χ[φ₁] with the same dampings. So the response space is de.de_set(Ω) plus K_m[ψ] plus
+K_m[φ₁], every coefficient free (4m border functions).
+
+Code and tests (written 19:05 to 19:19 UTC; committed in 8af5100 before section 0's slip of this run):
+- `dd_sing.chi_and_source` (ed_sing.chi_parts and run_ed.source_values from one evaluation of the state's partials; bitwise
+  equal to both), `dd_sing.channels` ((H − E)F_k and (p₁·p₂ − k)F_k in channel form from one evaluation of the basis functions,
+  each kind's formulas only on its own functions; bitwise equal to ed_sing.heff_channels and ed_sing.mp_channels),
+  `dd_sing.cross_elements` (a and m of both families against every plain function by Green's identity, and b of both states,
+  in one pass), `dd_sing.family_blocks` (α (H − E), μ (p₁·p₂ − k) and the overlap σ between all 4m family functions by
+  ed_sing's gradient forms written as matrix products, and β[i, c] = ∫X_c : Q_D s_i). Tests (`tests/test_r3c_dd_sing.py`, slow,
+  5 tests): for each state alone every element equals ed_sing's one-state function (a_beta_damped, mp_cross, run_ed.b_vector,
+  alpha_family, mp_family) within 1e-12 relative; the mixed ψ–φ₁ blocks of α and μ equal the pairwise gradient forms
+  (ed_sing.k_by_gradient, mp_density) within 1e-12; every element is linear in the second state (and the first state's
+  elements are unchanged); a control with the e = 1 and e = 2 gradients swapped in one factor, or with the sign of the gradient
+  flipped, misses μ by order 1. Timing on 200 000 points of ladder4q30: 2.1 s per plain function for the whole rule; 9 minutes
+  for the family blocks at m = 8.
+- `dd_sing_store.py` (`cross`, `family`, with parts and `merge-cross`, `merge-family`; every file carries the energy string,
+  the k string, the function keys, the family and the rule's name).
+- `dd_rule2.ExtDerivD.solve`: the bordered derivative by the Schur complement on the plain block (arb, 320 bits; u = A⁻¹b,
+  V = A⁻¹a for all 4m border columns and every probe set in one factorization), for any subset J of the border:
+  d = −(α_JJ + a_Jᵀ V_J)⁻¹(β₀,J + a_Jᵀu), c = u + V_J d, D = w[2(b₁ᵀc + β₁,Jᵀd) + cᵀKd c + 2Σ_j (m_jᵀc) d_j + dᵀμ_JJ d],
+  E_D = w(bᵀc + β₀,Jᵀd). Tests (`tests/test_r3c_dd_rule2.py`, 7 tests): equal to the dense float formula on de_set(1) with
+  made-up border elements for four subsets (1e-9), D equal to a central difference of w b(λ)ᵀA(λ)⁻¹b(λ) (1e-6), probe shifts
+  small; the rule on made-up points gives a value with the parts below, and no value when the unseen check step grows, a
+  reproduction misses, a store check fails, or the last m step grows.
+
+Stores (integrals only, no solve; started at 19:15:38 UTC, before this rule was written; `dd_sing_store.py`, one BLAS thread
+each, four at a time): S(14) cross on the 728 functions of de_set(11) in six parts and its family blocks in two parts
+(ladder4q30); S(10) and S(12) cross on de_set(8) (330 functions, two parts each) and their family blocks (ladder4q30); S(10)
+cross on de_set(6) and family blocks (ladder4q40). The caches of S(10), S(12), S(14) and their φ₁ were rebuilt at 19:06 to 19:09
+(`solve_states.py`, `dx_store.cached_first_order`; not kept in git). jmax = 8 in every store.
+
+**Rule DD-2 for D_D of 2³S** (`dd_rule2.py`). What I knew when I wrote it: every point of DD-1 and its diagnostic (8bb), every
+point of ED-2 (5aj), of DX-3, DX-4 and XBC-3 (8bf, 8bi, 8bj: with a bordered function the degree steps turn sign and then
+shrink slowly), and the timing above. No D_D with either family had been formed. (Section 0: after the code was written I saw
+the lead's E_iv; the rule below is that code.)
+- F(p; Ω; m) = D_D with ψ = S(p) on de_set(Ω, 5/2, 4/5) plus K_m[ψ] plus K_m[φ₁]; w = 1/3; A = (ES − H)π² and Kd = (K − kS)π²
+  exact on the plain block (de.build_matrices, de.build_mp); b, b₁ and every border element from the dd_sing stores
+  (ladder4q30; ladder4q40 for Fq); E the cache's energy string, k the stores' k string. Noise of a point: the largest shift
+  under two probes (seed 3; relative 1e-13 on every input element, α and μ kept symmetric).
+- Points: degree F(14; Ω; 8), Ω = 4 to 10; m direction F(14; 10; m), m = 5 to 8; ψ F(10; 8; 8), F(12; 8; 8), F(14; 8; 8);
+  quadrature Fq = F(10; 6; 8) with every input on ladder4q40, against F(10; 6; 8). Check point, in neither V nor u:
+  C11 = F(14; 11; 8) (728 functions).
+- V = F(14; 10; 8) + T_ψ. u = u_deg + u_m + u_ψ + |dq| + noise, with
+  - u_deg = 10 × max(|t₉|, |t₁₀|), t_Ω = F(14; Ω; 8) − F(14; Ω − 1; 8) (no ratio, as DX-4 and XBC-3);
+  - u_m = 2 × max(|μ₇|, |μ₈|), μ_m = F(14; 10; m) − F(14; 10; m − 1) (ED-2's m part);
+  - ψ: s₁ = F(12; 8; 8) − F(10; 8; 8), s₂ = F(14; 8; 8) − F(12; 8; 8), s_max = max(|s₁|, |s₂|); if s_max ≤ 0.1 u_deg, T_ψ = 0
+    and u_ψ = 2 s_max; otherwise s₁, s₂ of one sign with r = s₂/s₁ < 0.9, T_ψ = s₂r/(1 − r), u_ψ = 2|s₂| + |T_ψ| (DD-1's);
+  - dq = Fq − F(10; 6; 8);
+  - noise: the largest of the points used (F(14; 8, 9, 10; 8), F(14; 10; 6, 7, 8), the three ψ points, Fq and F(10; 6; 8)).
+- Guards (if one fails, there is no value; the next run writes a new rule and says it knows these points):
+  - G1 noise ≤ 0.1 u;
+  - G2′ |t₁₁| ≤ 1.5 × max(|t₉|, |t₁₀|), t₁₁ = C11 − F(14; 10; 8) (the steps do not grow by more than half);
+  - G3 ψ as above;
+  - G4 |dq| ≤ 0.1 u;
+  - G5 every store consistent: energy, k and family strings equal in the cross and family stores and to the cache; b and b₁
+    equal the DD-1 stores' (S(14) on de_set(11), S(10) and S(12) on de_set(10), shared functions) within 1e-13 norm-relative,
+    with the same k and energy strings; K[ψ]'s a, β and α equal rule ED-2's stores (S(14): j ≤ 8 on degree ≤ 10; S(10), S(12)
+    and S(10) on ladder4q40: j ≤ 7) within 1e-12 relative, and b equals theirs within 1e-13 norm-relative;
+  - G6 |C11 − V| ≤ u;
+  - G7 reproductions: E_D with K_8[ψ] alone reproduces rule ED-2's F(14; Ω; 8), Ω = 4 to 10, and on the plain block alone D_D and
+    E_D reproduce rule DD-1's F(14; Ω), Ω = 4 to 11, each within 1e-12 plus the two points' probe noise;
+  - G8 |μ₈| ≤ 1.5 × max(|μ₆|, |μ₇|).
+- Then E_iv = −5E_D + D_D (8au; `eiv_row.py` takes DD-2's D_D when it gives a value), and claim P-120 is updated.
+- Closeness to anything published or to the lead is not a criterion, and no comparison is made in this task until all my
+  numbers are pushed. I will not change the rule after its points are in.
