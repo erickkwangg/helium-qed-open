@@ -2414,3 +2414,19 @@ with P_I = −Σ_a p_a = −P in the centre-of-mass frame (the paper's statement
 - **Found: the recoil terms of H_B and H_C, and of H_A, follow from eq. label `07` as printed, signs included.** This checks the
   split of `07` into `48` to `50`; it does not check `07` itself against an outside source (its non-recoil part is P06's
   H⁽⁴⁾, which my mα⁶ work already uses).
+
+## 7c. Run 16: which H_R acts on G′(P²/2)φ in the second term of PYP16's E_i (a reading; nothing computed)
+
+R3c's "Do" asks which object I take H_R to be in the second term of eq. label `Ei`, 2⟨H_R G′[H_R − ⟨H_R⟩]G′ P²/2⟩, where the
+middle H_R acts on G′(P²/2)φ: the operator of eq. label `59` (H_R = H_A − {H − E, Q}) or the differential expression of eq.
+label `61` (H_R|φ⟩ = {−(E − V)²/2 − ... − p₁^i V^ij p₂^j}|φ⟩).
+- `61` is H_R's action on the eigenstate φ only: it uses (H − E)φ = 0 (for example to replace p₁⁴ + p₂⁴ by 4(E − V)² and
+  commutator terms). `59` is an operator identity, and only as an operator does it give ⟨H_A G′ H_A⟩ = ⟨H_R G′ H_R⟩ + first-order
+  terms for the full problem with a moving nucleus. Expanding ⟨φ_M|H_R^M G′_M H_R^M|φ_M⟩ in m/M, the change of φ_M puts H_R
+  between G′(P²/2)φ and G′H_Rφ, neither of which is an eigenstate. So my reading is: there H_R is the operator of `59`.
+- The two choices differ on χ = G′(P²/2)φ by terms proportional to (H − E)χ = −(P²/2 − δ_M E)φ, which are first-order matrix
+  elements. If PYP16 used `61` there, those terms must be in E_v or E_vi, or E_i differs from the operator form by them. The
+  operator form may also need care: H_A holds p⁴ and δ functions, and between two perturbed states such matrix elements may be
+  singular.
+- Plan, when E_i is computed: evaluate the second term both ways, derive the difference in code (SymPy) and check it
+  numerically, and say which one the comparison uses and why. No value depends on this note yet.
