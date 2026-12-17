@@ -65,11 +65,20 @@ def ys_values(state, r1, r2, r, kind="r"):
     return B / r, B1 / r, B2 / r, Br / r - B / r ** 2
 
 
+def weight(x1, x2, x):
+    """w = |r1 x r2|^2 = r1^2 r2^2 - (r1^2 + r2^2 - r^2)^2/4, in the factored form (r^2 - (r1 - r2)^2)((r1 + r2)^2 - r^2)/4.
+    The expanded form loses all accuracy where r and |r1 - r2| are tiny (its terms are of size r1^2 r2^2), and the
+    integrands of alpha and beta, about w/r^4 there, turn that rounding into errors of 1e-4 at q_levels = 40 (NOTES.md 5n)."""
+    d = x1 - x2
+    return (x - d) * (x + d) * ((x1 + x2) ** 2 - x ** 2) / 4
+
+
 def _coefs(x1, x2, x, E, y, y1, y2, yr):
     """Coefficients of (f, f_1, f_2, f_r) in the integrand of k(f, y), without the quadrature weight."""
-    w = x1 ** 2 * x2 ** 2 - (x1 ** 2 + x2 ** 2 - x ** 2) ** 2 / 4
-    c1 = (x1 ** 2 - x2 ** 2 + x ** 2) / (2 * x1 * x)
-    c2 = (x2 ** 2 - x1 ** 2 + x ** 2) / (2 * x2 * x)
+    w = weight(x1, x2, x)
+    d, s = x1 - x2, x1 + x2
+    c1 = (d * s + x ** 2) / (2 * x1 * x)
+    c2 = (x ** 2 - d * s) / (2 * x2 * x)
     V = -Z / x1 - Z / x2 + 1 / x
     Y = y1 / x1 + y2 / x2 + 2 * yr / x
     cf = (x1 ** 2 + x2 ** 2) * y + 0.5 * w * Y + (V - E) * w * y
@@ -137,7 +146,7 @@ def singular_elements(state, basis, quad, chunk=20000, kind="r"):
             cf, cf1, cf2, cfr = _coefs(x1, x2, x, E, y, y1, y2, yr)
             f, f1, f2, fr = _basis_partials(arrs, +1, x1, x2, x)
             a_k += (f * cf + f1 * cf1 + f2 * cf2 + fr * cfr) @ wt
-            w = x1 ** 2 * x2 ** 2 - (x1 ** 2 + x2 ** 2 - x ** 2) ** 2 / 4
+            w = weight(x1, x2, x)
             s_k += f @ (wt * w * y)
             alpha += np.sum(wt * (y * cf + y1 * cf1 + y2 * cf2 + yr * cfr))
             beta += np.sum(wt * w * y * _gb(state, x1, x2, x))
@@ -166,8 +175,8 @@ def heff_apply(arrs, sign, E, x1, x2, x):
         f22 = (d2 ** 2 - p2[:, None] / x2 ** 2) * P
         frr = (dr ** 2 - c[:, None] / x ** 2) * P
         f1r, f2r = d1 * dr * P, d2 * dr * P
-        c1 = (x1 ** 2 - x2 ** 2 + x ** 2) / (2 * x1 * x)
-        c2 = (x2 ** 2 - x1 ** 2 + x ** 2) / (2 * x2 * x)
+        c1 = ((x1 - x2) * (x1 + x2) + x ** 2) / (2 * x1 * x)
+        c2 = (x ** 2 - (x1 - x2) * (x1 + x2)) / (2 * x2 * x)
         lap1 = f11 + 2 * f1 / x1 + frr + 2 * fr / x + 2 * c1 * f1r
         lap2 = f22 + 2 * f2 / x2 + frr + 2 * fr / x + 2 * c2 * f2r
         V = -Z / x1 - Z / x2 + 1 / x

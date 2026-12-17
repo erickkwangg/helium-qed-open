@@ -1256,6 +1256,57 @@ Trial: `eb_trial.py <S(10)> sum`, everything else as in 5k. What will be read: c
 If 4 and 6 now pass, rule EB-1 (next run) will use chi_s'; if not, the cause is elsewhere and the next run looks for it
 before any rule. A diagnostic only: no value of E_B is formed.
 
+Reading of the second trial (criteria pushed with bcd8071 at 00:41:58 UTC; the first push attempt failed on unstaged
+edits, as in run 5, and the trial was started only after the push went through; `out/eb_trial_run8_sum.json`; 11 minutes;
+estimates, not values; units of mα⁶, weight 2/3 included):
+
+| n | N | plain | with chi_s' | coefficient of chi_s' | noise | against chi_s of 5k |
+|---|---|---|---|---|---|---|
+| 6 | 173 | -0.016 472 030 484 | -0.018 710 912 2 | 1.0082 | 3e-12 | -4.2e-4 |
+| 7 | 234 | -0.016 788 313 577 | -0.018 716 221 3 | 1.0058 | 7e-12 | -3.8e-4 |
+| 8 | 304 | -0.017 032 124 288 | -0.018 718 879 6 | 1.0039 | 1.2e-11 | -3.5e-4 |
+| steps | | -3.16e-4, -2.44e-4 | **-5.3e-6, -2.7e-6** | | | |
+| ratio | | 0.77 | **0.50** | | | |
+
+1, 2, 5: pass (plain values equal 5d within 5e-16; each value with chi_s' is lower, by 1.7e-3 to 2.2e-3; noise at most
+1.2e-11). 3: passes: the steps are 60 and 90 times smaller than the plain ones, ratio 0.50. 4: **passes**: the coefficient is
+1.004 at n = 8 and moves toward 1 as n grows. 7: passes: chi_s' gives values lower than chi_s by 3.5e-4 to 4.2e-4, so it
+does the coalescence job better. 6: **fails again**: the finer rule moves the n = 8 value by -9.6e-6. Almost all of it comes
+from alpha and beta (alpha moves by -2.1e-5 relative, beta by +1.2e-4; (2/3)(2 d beta + d alpha) = -9.5e-6 with the
+coefficient near 1), not from the a_k. So route (b) works for the coalescence, and what is left before rule EB-1 is the
+quadrature of the two singular integrals. A plausible cause, not yet tested: near q = 1 the t = ln r interval reaches
+ln(1 - q), about 20 units at q_levels = 30, and its 20 Gauss points must resolve both the rise of w near r = |r1 - r2| and
+the structure near r = R; the integrands of alpha and beta stay O(1) in t down to r ~ |r1 - r2|, unlike those of b.
+
+## 5n. Run 8: why the quadrature check of 5k and 5m failed: rounding in the weight w, not the rule (a study of integration accuracy; no E_B value)
+
+`eb_quadstudy.py` computes only alpha and beta of chi_s' (psi = S(10)) on rules that refine one parameter of the trials'
+rule (nR 10, nq 10, nr 20, graded0 20, q_levels 30) at a time. Run first with the code of the trials, where w was the
+expanded r1² r2² - (r1² + r2² - r²)²/4 (`out/eb_quadstudy_run8.json`, `_b`, `_c`). Relative changes against that base, and
+the change they imply for the n = 8 value, (2/3)(2 d beta + d alpha):
+
+| refined | alpha | beta | value |
+|---|---|---|---|
+| nr 40 (t = ln r) | -1.3e-11 | +7.1e-11 | -6e-12 |
+| graded0 28 (nuclei) | 1e-15 | 6e-16 | 6e-17 |
+| nq 16 | +4.0e-7 | -2.2e-6 | +1.8e-7 |
+| nR 14 | +7.6e-7 | -4.2e-6 | +3.5e-7 |
+| q_levels 45 | **-7.7e-3** | **+4.2e-2** | **-3.5e-3** |
+
+So my guess in 5m (the t direction) was wrong, and the q_levels change was far too large to be a quadrature error: near q = 1
+the analytic integrand of beta in q only grows like ln(1/(1 - q)). The cause is rounding: where r and |r1 - r2| are both tiny,
+the expanded w is a difference of terms of size r1² r2², so it keeps an absolute error near 1e-16 R⁴, and the integrands
+of alpha and beta, about w/r⁴ there, magnify it. Deeper q panels (2^-40, 2^-45) reach smaller r and make it worse; that is
+the "finer rule" of 5k and 5m (q_levels 40). Fix (`eb_sing.weight`): w = (r² - (r1 - r2)²)((r1 + r2)² - r²)/4, and c1, c2 in
+the same factored way. Rerun with it (`out/eb_quadstudy_run8_stable_*.json`): q_levels 30, 40 and 45 now agree to 5e-13
+(alpha) and 3e-12 (beta), a change of 1.5e-13 in the value; at q_levels 30 the expanded form had been off by 2.8e-7 and
+1.6e-6 (1.3e-7 in the value). The trial values of 5k and 5m carry that 1e-7 error, far below their steps; their readings
+stand except criterion 6, which measured the rounding. The gradient-form tests still pass.
+For rule EB-1: the nq and nR rows above were measured with the expanded w and must be redone with the factored one; a rule
+needs a quadrature guard on alpha and beta (and b) with nR and nq refined. run_ebc.b_vector keeps the expanded w; it is
+harmless there at q_levels 12 (smallest |r1 - r2| about 2.4e-4 R, and b's integrand is only about w/r³), but a rule that
+raises q_levels for b should switch it too.
+
 ## 6. Other items of R3c's "Do"
 
 - ln k₀ (preferably by the integral over the photon energy) and the m alpha^5 row; the recoil rows; the

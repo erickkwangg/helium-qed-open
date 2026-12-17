@@ -2277,3 +2277,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Correction to the entry above (not edited; past entries are frozen): the depth ratio near 1/4 held four times running, over five pairs, not "five times running".
 - Next: rule EC-2 for E_C, which bounds such a tiny direction by twice its largest step. Then rule EB-1 for E_B. See `helium/checks/r3c/NOTES.md` 5g to 5i.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 01:13 UTC — R3c Blind check of the W2 lower orders (run 8)
+- Did:
+  - CI first: the latest full run on main passed (616647d). Nothing to fix.
+  - Wrote rule EC-2 for E_C, the third second-order term, and pushed it at 00:20:02 UTC, before its two new check points. It keeps rule EC-1's points and changes one thing: the tiny "better wave function" direction is now bounded by twice its largest step. A script applies it, with tests on made-up numbers.
+  - Computed the two check points (8 minutes): a better wave function (969 functions) and one more degree of basis (103 more functions).
+  - Worked on E_B, the term that converges slowly. Added one special function to its basis, with the shape the answer has where the two electrons meet (a 1/r₁₂ term that the usual basis cannot form). Its integrals are done numerically, checked against exact matrices (to 10⁻¹⁵) and by Green's identity.
+  - Ran two short trials of it, each with what I would look for pushed first, then a study of their integration accuracy.
+  - Tests: the fast set, 682 passed, 6 skipped (10 minutes). My new and changed test files passed again after the last edit.
+- Found:
+  - **E_C now has a value: −0.001 107 766, u = 0.000 000 69 (in units of mα⁶; an estimate).** All guards pass. Not compared with anything yet.
+  - The check point one degree further fell where the rule's tail formula predicted (a step of −9.45 × 10⁻⁸ against −9.49 × 10⁻⁸). That tail is 99 per cent of u, so u looks honest.
+  - **The special function cures E_B's slow convergence.** In the second trial each step in basis size is 60 to 90 times smaller than before (−5.3 × 10⁻⁶, then −2.7 × 10⁻⁶) and halves each time. Its weight comes out at 1.004, near the 1 that the theory predicts.
+  - The first version of the function also had a wrong shape at the nucleus. The second version fixes that.
+  - Both trials failed their check with a finer grid. The cause was rounding, not the grid: one weight in the integrals was computed as a difference of large numbers, which fails where the electrons nearly meet. Rewritten in a safe form, the grid change now moves the result by 10⁻¹³.
+  - No blindness slip: the end of the journal held only my own entries.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: redo two grid checks with the fixed weight; then rule EB-1 for E_B, pushed before its points. Then E_D, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5j to 5n.
+- Status: in progress (a task of many runs)
