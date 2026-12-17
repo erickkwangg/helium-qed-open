@@ -12,6 +12,7 @@ The tail models are lk_hyd's (the k^-3/2 term exact, c2 = -2 Z^2 D, the rest fit
 
 Run:  python helium/checks/r3c/lk_he.py build OMEGA_PSI OMEGA [label]   (exact matrices, stored)
       python helium/checks/r3c/lk_he.py solve OMEGA_PSI OMEGA [label]   (the k integral)
+      ... solve OMEGA_PSI OMEGA LABEL PREC NODES K0S part I N, then ... combine N   (the same, split over N processes)
 """
 import json
 import math
@@ -218,30 +219,11 @@ def _gl(n):
     return xs, ws
 
 
-def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, npts=9, prec=PREC, with_m1=True):
-    sys.path.insert(0, HERE)
-    import lk_hyd
-    d, H, S, b = load_store(omega_psi, omega, label)
-    t0 = time.time()
-    sol = Solver(d, H, S, b, prec)
-    mp.mp.dps = 30
-    D = mp.mpf(int(fq(d["D"]).p)) / mp.mpf(int(fq(d["D"]).q))
-    p2 = mp.mpf(int(fq(d["p2"]).p)) / mp.mpf(int(fq(d["p2"]).q))
-    out = {"omega_psi": omega_psi, "omega": omega, "label": label, "N": d["N"], "prec": prec, "nodes": nodes,
-           "D": mp.nstr(D, 20), "p2_exact": mp.nstr(p2, 20), "p2N": sol.p2N.str(20, radius=False)}
-    fcache = {}
-    rads = [0.0]          # run 16: the largest arb radius of f(k) over every k (a rigorous bound on its rounding)
-
-    def fval(r, k):
-        key = mp.nstr(k, 25)
-        if key not in fcache:
-            v = sol.f(flint.arb(key))
-            rads[0] = max(rads[0], float(v.rad()))
-            fcache[key] = mp.mpf(v.str(30, radius=False))
-        return fcache[key]
-
+def _loops(D, K0s, nodes, window, npts, with_m1, fval, lk_hyd):
+    """solve()'s k integral and tail fits for every K0, with f(k) from fval(r, k)."""
     r = {"Z": 2, "D": D}
     xs, ws = _gl(nodes)
+    res_all = {}
     for K0 in K0s:
         smax = mp.log(1 + mp.mpf(K0))
         low = mp.mpf(0)
@@ -255,14 +237,88 @@ def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, n
             t, c = lk_hyd.tail(r, K0, model, window=window, npts=npts, fval=fval)
             v = mp.log(2) + (D * mp.log(mp.mpf(K0)) - low + t) / D
             res[model] = {"lnk0": mp.nstr(v, 15), "coef": [mp.nstr(z, 8) for z in c]}
-        out[f"K{K0}"] = res
+        res_all[f"K{K0}"] = res
+    return res_all
+
+
+def _part_path(omega_psi, omega, label, prec, nodes, K0s, i, n):
+    tagK = "_K" + "-".join(str(k) for k in K0s)
+    return os.path.join(HERE, "cache", f"lkpart_{label}_psi{omega_psi}_om{omega}_p{prec}_n{nodes}{tagK}_{i}of{n}.json")
+
+
+def solve(omega_psi, omega, label="T1", K0s=(100, 1000), nodes=48, window=100, npts=9, prec=PREC, with_m1=True,
+          part=None, combine=None, outdir=None):
+    """The k integral. part = (i, n), run 17's split (added in run 16): compute f only at every n-th k from the i-th (in the
+    order the integral asks for them) and store it in cache/; combine = n: put the n parts together (no solve of f) and
+    finish exactly as an unsplit run would, so the result is the same to the last printed digit (tested)."""
+    sys.path.insert(0, HERE)
+    import lk_hyd
+    d, H, S, b = load_store(omega_psi, omega, label)
+    t0 = time.time()
+    mp.mp.dps = 30
+    D = mp.mpf(int(fq(d["D"]).p)) / mp.mpf(int(fq(d["D"]).q))
+    p2 = mp.mpf(int(fq(d["p2"]).p)) / mp.mpf(int(fq(d["p2"]).q))
+    rads = [0.0]          # run 16: the largest arb radius of f(k) over every k (a rigorous bound on its rounding)
+    fcache = {}
+    if part is not None:
+        keys = []
+
+        def rec(r, k):
+            key = mp.nstr(k, 25)
+            if key not in keys:
+                keys.append(key)
+            return mp.mpf(0)
+        _loops(D, K0s, nodes, window, npts, with_m1, rec, lk_hyd)
+        i, n = part
+        sol = Solver(d, H, S, b, prec)
+        vals = {}
+        for key in keys[i::n]:
+            v = sol.f(flint.arb(key))
+            vals[key] = [v.str(30, radius=False), float(v.rad())]
+        with open(_part_path(omega_psi, omega, label, prec, nodes, K0s, i, n), "w") as fh:
+            json.dump({"keys": len(keys), "p2N": sol.p2N.str(20, radius=False), "f": vals,
+                       "seconds": round(time.time() - t0, 1)}, fh)
+        print(f"part {i} of {n}: {len(vals)} of {len(keys)} values, {round(time.time() - t0, 1)} s")
+        return
+    if combine is not None:
+        parts = []
+        for i in range(combine):
+            with open(_part_path(omega_psi, omega, label, prec, nodes, K0s, i, combine)) as fh:
+                parts.append(json.load(fh))
+        given = {}
+        for pt in parts:
+            given.update(pt["f"])
+        p2N_str = parts[0]["p2N"]
+        assert all(pt["p2N"] == p2N_str for pt in parts)
+
+        def fval(r, k):
+            key = mp.nstr(k, 25)
+            if key not in fcache:
+                vs, rad = given[key]                 # a KeyError here means a missing part
+                rads[0] = max(rads[0], rad)
+                fcache[key] = mp.mpf(vs)
+            return fcache[key]
+    else:
+        sol = Solver(d, H, S, b, prec)
+        p2N_str = sol.p2N.str(20, radius=False)
+
+        def fval(r, k):
+            key = mp.nstr(k, 25)
+            if key not in fcache:
+                v = sol.f(flint.arb(key))
+                rads[0] = max(rads[0], float(v.rad()))
+                fcache[key] = mp.mpf(v.str(30, radius=False))
+            return fcache[key]
+    out = {"omega_psi": omega_psi, "omega": omega, "label": label, "N": d["N"], "prec": prec, "nodes": nodes,
+           "D": mp.nstr(D, 20), "p2_exact": mp.nstr(p2, 20), "p2N": p2N_str}
+    out.update(_loops(D, K0s, nodes, window, npts, with_m1, fval, lk_hyd))
     out["max_rad_f"] = rads[0]
     # a generous bound on what that rounding can do to ln k0: K0^2 (the tail fit weights h by k^2) times 1e3
     out["noise_bound"] = {f"K{K0}": float(mp.mpf(K0) ** 2 * 1000 * rads[0] / D) for K0 in K0s}
-    out["seconds"] = round(time.time() - t0, 1)
+    out["seconds"] = round(time.time() - t0, 1) if combine is None else [pt["seconds"] for pt in parts]
     out["f_samples"] = {k: mp.nstr(v, 20) for k, v in list(fcache.items())[:: max(1, len(fcache) // 12)]}
     tagK = "" if tuple(K0s) == (100, 1000) else "_K" + "-".join(str(k) for k in K0s)
-    path = os.path.join(HERE, "out", f"lk_{label}_psi{omega_psi}_om{omega}_p{prec}_n{nodes}{tagK}.json")
+    path = os.path.join(outdir or os.path.join(HERE, "out"), f"lk_{label}_psi{omega_psi}_om{omega}_p{prec}_n{nodes}{tagK}.json")
     with open(path, "w") as fh:
         json.dump(out, fh, indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != "f_samples"}))
@@ -275,6 +331,12 @@ if __name__ == "__main__":
     if cmd == "build":
         build(op, om, lab)
     else:
+        # solve OMEGA_PSI OMEGA LABEL PREC NODES K0S [part I N | combine N]   (run 16: the split, for run 17 on)
         K0s = tuple(int(v) for v in sys.argv[7].split(",")) if len(sys.argv) > 7 else (100, 1000)
+        extra = {}
+        if len(sys.argv) > 8 and sys.argv[8] == "part":
+            extra["part"] = (int(sys.argv[9]), int(sys.argv[10]))
+        elif len(sys.argv) > 8 and sys.argv[8] == "combine":
+            extra["combine"] = int(sys.argv[9])
         solve(op, om, lab, prec=int(sys.argv[5]) if len(sys.argv) > 5 else PREC,
-              nodes=int(sys.argv[6]) if len(sys.argv) > 6 else 48, K0s=K0s)
+              nodes=int(sys.argv[6]) if len(sys.argv) > 6 else 48, K0s=K0s, **extra)

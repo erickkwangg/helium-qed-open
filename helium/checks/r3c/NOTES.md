@@ -2495,3 +2495,11 @@ step. Every other guard passes:
 - What a rule LK-2 needs: the density step at ω = 6 (T1h, N = 928, about 30 minutes alone on one core) as a check point no trial has
   seen, with the steps at ω = 4 and 5 (ratio 0.17) as its series; the base T1d at ω = 8 (seen) with its ω tail; the tail models, ψ
   and quadrature as in LK-1, where all passed.
+
+## 6q. Run 16: the k integral split over processes (`lk_he.py`, tests `tests/test_r3c_lk_split.py`)
+
+`lk_he.py solve PSI OMEGA LABEL PREC NODES K0S part I N` computes f(k) at every N-th k from the I-th (in the order the integral asks
+for them) and stores it in the git-ignored `cache/`; `... combine N` then finishes exactly as an unsplit solve. On a tiny basis the
+two give the same file to the last printed digit (test), and on run 16's T1 point at ω = 3 (K₀ = 10⁴) the refactored unsplit
+path, and a three-way split, reproduce the stored point exactly (every model, the low part, ⟨p²⟩_N, the radii, the f samples).
+So rule LK-2's point T1h at ω = 6 (N = 928, about 36 CPU minutes) takes about 10 minutes over four processes.
