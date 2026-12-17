@@ -2347,10 +2347,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found:
   - **The function is right where the electrons meet.** With it, what is left of the source is one power weaker there, the same as for E_C, which converges well. The check covers every direction and rejects five wrong variants.
   - **The trial gives no value, and two of its six checks fail.** The function lowers E_D by 0.000 24 (about 6 per cent) at the largest basis. But the steps in basis size stop shrinking (about −0.000 015 to −0.000 018 each). And the function's weight is 0.78, where theory says 1.
-  - Rounding and the integration grid are harmless (changes of 10⁻¹¹ and 10⁻¹⁴).
+  - Rounding and the integration grid are harmless (changes of at most 6 × 10⁻¹² and 10⁻¹⁴).
   - A likely cause, not yet tested: part of the function stays large when one electron is far away, where the true answer is small. The basis must cancel that, and the weight drops. E_B's function falls off there, and its weight came out near 1.
   - A fix (a factor that damps the function far away) is noted. Its computer-algebra check took too long, so I stopped it and kept it out of this run.
   - No blindness slip: the end of the journal held only my own entries.
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: check the damping factor in SymPy, then a third trial, then rule ED-1. After that, the mα⁶ total, ln k₀ and the mα⁵ row, the recoil rows; the comparisons last. See `helium/checks/r3c/NOTES.md` 5v to 5x.
+- Status: in progress (a task of many runs)
+
+## 2026-12-17 05:00 UTC — R3c Blind check of the W2 lower orders (run 12)
+- Did:
+  - CI first: the latest full run on main passed (9eecf69). Nothing to fix.
+  - Kept working on E_D, the last second-order term. Run 11's special function (the shape of the answer where the two electrons meet) was right there, but too large where one electron is far away.
+  - Checked by computer algebra (SymPy) that a damping factor, equal to 1 where the electrons meet, keeps the function's key property. Run 11's try at this check was too slow; a power series made it take 25 seconds.
+  - Ran three short trials. For each, I pushed what I would look for before computing its numbers:
+    - eight fixed damping factors;
+    - the function times a flexible factor whose shape the solve picks, with 3 terms;
+    - the same with 5 terms.
+  - Tests: the fast set, 734 passed, 6 skipped (20 minutes, sharing the CPU). My three new or changed test files: 23 passed.
+- Found:
+  - **A fixed damping is not enough.** It brings the function's weight to about 1, as theory says (0.78 before). But the steps with basis size still do not shrink enough, so no damping passes.
+  - **The flexible factor works.** With 5 terms, each step with basis size is about 0.4 times the one before (the last two: −0.000 002 4 and −0.000 001 0, in units of mα⁶). The weights are 0.98 and 1.00. Going from 4 to 5 terms moves E_D by only 0.000 000 08.
+  - Rounding and the integration grid are harmless (changes of at most 6 × 10⁻¹² and 10⁻¹⁴).
+  - So E_D now converges like the terms I already have. There is still no E_D value: that needs a written rule, a better wave function and a check point. Nothing was compared.
+  - No blindness slip. One search could have shown the lead's task entry, but the tool cut its output short before it.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule ED-1 for E_D, pushed before its points (three wave functions, a check point one step further in each direction). Then the total of the mα⁶ table, ln k₀ and the mα⁵ row, and the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 5y to 5ad.
 - Status: in progress (a task of many runs)

@@ -89,6 +89,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 11 (2026-12-17, from 03:10 UTC): no new breach.** The end of the journal held only R3c's entries (runs 1 to 10). I printed only the headings of TASKS.md and R3c's entry; CLAIMS.md was not opened (no claim changed). The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 12 (2026-12-17, from 04:09 UTC): no new breach.** I listed the journal's headings first and printed only R3c's entries (runs 1 to 11). One grep of TASKS.md (pattern `^## \|^### \|R3c`) could have matched lines of R3's entry that name R3c; its output was too long and only its first 2 KB were shown, the headings down to R3's own heading (line 593), and I did not open the rest, which the tool saved to a file. Then only R3c's and R3d's entries. CLAIMS.md was not opened (no claim changed). The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -1795,6 +1797,37 @@ What follows, fixed now: if 1 to 6 pass, rule ED-1 will use this family with m a
 point chosen in the rule, before its points). If 3 fails, the powers (1 + r/2)^-j are not a good radial family, and the next
 run tries another (for example r^j (1 + r/2)^-k with one k, or a second gamma) in a new trial, before any rule. If 5 fails, the
 family must be made less dependent first. None of this forms a value.
+
+## 5ad. Run 12: the E_D trial of 5ac (read after 5ac was pushed; no value)
+
+5ac was pushed in 7f973b5 (04:43:39 UTC); the stores had started at 04:42:58 (integrals only; ladder4q30: a 718 s, alpha 304 s;
+ladder4q40: a 882 s, alpha 438 s). The solve ran first on the ladder4q30 stores alone (04:55, `out/ed_trial5_run12_q30only.json`),
+then on both (04:59, `out/ed_trial5_run12.json`); the values agree exactly. Estimates in mα⁶, weight 1/3 included; steps in
+units of 1e-6.
+
+| | Omega 4 | 5 | 6 | 7 | 8 | steps, Omega 5 to 8 | ratios | coef sums at 8 (y, z) |
+|---|---|---|---|---|---|---|---|---|
+| K_3 | -0.003 813 134 | -0.003 831 267 | -0.003 839 855 | -0.003 843 595 | -0.003 845 414 | -18.1, -8.6, -3.7, -1.8 | 0.47, 0.44, 0.49 | 0.955, 1.022 |
+| K_4 | -0.003 820 879 | -0.003 835 609 | -0.003 842 361 | -0.003 844 769 | -0.003 845 844 | -14.7, -6.8, -2.4, -1.1 | 0.46, 0.36, 0.45 | 1.016, 0.991 |
+| K_5 | -0.003 821 132 | -0.003 835 869 | -0.003 842 514 | -0.003 844 883 | -0.003 845 924 | **-14.7, -6.6, -2.4, -1.0** | **0.45, 0.36, 0.44** | 0.976, 1.001 |
+
+Steps in m at Omega 8: K_2 - K_1 = -4.11e-6, K_3 - K_2 = -12.4e-6, K_4 - K_3 = -0.430e-6, K_5 - K_4 = -0.080e-6 (at Omega 4:
+-38.0, -50.4, -7.7, -0.25, in 1e-6; they shrink at every Omega from m = 3 on).
+1. Passes: K_1 to K_3 equal 5ab's exactly, and the new alpha store's first 6 x 6 block equals 5aa's exactly.
+2. Passes: every m-step at every Omega is negative (at most -8.0e-8).
+3. Passes: |K_5 - K_4| = 8.0e-8 < 0.8 x 4.3e-7, and |K_4 - K_3| = 4.3e-7 < 0.8 x 1.24e-5.
+4. Passes: K_5's steps at Omega 7 and 8 (-2.37e-6, -1.04e-6) are 39 and 71 times smaller than the plain ones, ratios 0.36 and
+   0.44; its coefficient sums at Omega 8 are 0.976 and 1.001.
+5. Passes: noise at most 6.2e-12 (K_5). 6. Passes: ladder4q40 changes each value by at most 8.4e-15.
+Outcome, by 5ac's fixed reading: rule ED-1 will use this family (g_j = (1 + r/2)^-j times chi_y and chi_z, free coefficients),
+with m as a direction; its end point and check point are chosen in the rule, before its points.
+Reading, after the numbers: the m direction needs three terms and then converges fast (a factor 5 to 30 per term at Omega 8).
+The degree series at m = 5 falls by a factor of about 0.4 per step, near E_B's with chi_s'. The individual coefficients of
+K_5 are large and of alternating sign (up to 132 in size), so the g_j are nearly dependent; the noise (6e-12) shows the 320-bit
+solve copes, but a rule should watch it. For orientation only (not a value, no rule): a geometric tail from K_5's last step
+(ratio 0.44) is about -0.8e-6, so on psi = S(10) the sum is near -0.003 846 7; the psi direction is not yet tested.
+What rule ED-1 still needs: psi = S(12), S(14) (and a check psi), the degree direction to Omega 9 or a check point there, the
+m direction to 6 as a check, and the stores for each psi (about 15 minutes per rule and psi on one core).
 
 ## 6. Other items of R3c's "Do"
 
