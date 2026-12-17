@@ -3313,3 +3313,27 @@ The first helium point, `dq_pol.py point 8 std` (S(8), started at 13:53:45 UTC),
 (a) dQ₁ equals 2π·dD and dQ₉ equals dR3 of rule MR5-1's point `out/m5r_point_8_std.json` (direct bilinears, other code) within
 1e-9 relative; (b) every ⟨Q_i⟩ equals run 1's `out/eq_single_8_std.json` within 1e-10 relative; (c) the quadrature overlap
 |⟨ψ|φ⟩|/⟨ψ|ψ⟩ is at most 1e-10. Its dQ_i are not read for a value; a rule for them (Ω series, probes, a fine point) comes first.
+
+## 8ak. Outcome of the S(8) check of 8aj, and rule EV-1 for E_v of 2³S (run 22; pushed before any of its new points)
+
+Timing, for the record: 8aj was written while the S(8) point ran, but its commit (f97b35f, 13:57:23 UTC) came 8 s after the point's
+file was written (13:57:16); I had not read the point's output when I committed. The point passes all three checks of 8aj:
+(a) dQ₁/(2π·dD) − 1 = 3.9e-11 and dQ₉/dR3 − 1 = −5.2e-15 against MR5-1's S(8) point (direct bilinears, other code); (b) every
+⟨Q_i⟩ equals run 1's S(8) value within 6.9e-14 relative; (c) the quadrature overlap is 2.3e-14. Its dQ_i were not otherwise read.
+No E_v value was formed from it.
+
+**Rule EV-1** (E_v of 2³S, PYP16 eq. label `Ev`, units mα⁶ per unit m/M). Written knowing only the S(8) point above and run 1's
+⟨Q_i⟩ (no E_v at any Ω was formed before this rule was pushed).
+- Points: `dq_pol.py point Ω std` for Ω = 10, 12, 14; `dq_pol.py probe 14 1` (relative 1e-15 noise on x and x′_P);
+  `dq_pol.py point 8 fine`; and the S(8) 'std' point above.
+- At each point: E_v = Σ_i c_i δ_M⟨Q_i⟩ with c_i = `pyp16_ev.EV` at Z = 2, E = the point's Rayleigh energy and E⁽⁴⁾ = run 1's
+  value for the same state and rule (`out/eq_single_Ω_std.json`, key E4); δ_M⟨Q_i⟩ = −k_i⟨Q_i⟩ + dQ_i (8ai).
+- Value E_v(14). u = 2|E_v(14) − E_v(12)| + |E_v(8, fine) − E_v(8, std)| + |probe shift of E_v(14)|.
+- G1: |E_v(10) − E_v(8)| > |E_v(12) − E_v(10)| > |E_v(14) − E_v(12)|.
+- G2: at every point, |⟨ψ|φ⟩_q|/⟨ψ|ψ⟩_q ≤ 1e-10.
+- G3: at Ω = 10, 12, 14, dQ₁ = 2π·dD and dQ₉ = dR3 of MR5-1's points within 1e-9 relative.
+- G4: at every 'std' point, each ⟨Q_i⟩ equals run 1's within 1e-10 relative.
+- G5: the probe moves E_v(14) by at most a tenth of u without the probe term.
+If a point is missing or a guard fails, no value; the rule is not changed after its points are in. What it cannot see: Ω beyond
+14; steep functions near the nucleus in the response (ln(k₀)_M needed them, 8v; dD and dR3 on S(Ω) did not, 8o); E_v's He⁺(1s)
+part (not part of PYP16's E_v of the atom). Nothing is compared with anything.
