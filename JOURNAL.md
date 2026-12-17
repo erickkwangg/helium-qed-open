@@ -2548,3 +2548,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: rule LK-M2, written knowing all these points (`helium/checks/r3c/NOTES.md` 8z). Base on the largest new point, with three new checks (a denser set of steep functions at the base basis size, a second integration cut-off, and the added functions on the denser set). Then the row. Then PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 12:29 UTC — R3c Blind check of the W2 lower orders (run 20, addition)
+- Did: Used the time left on one small trial for the next rule: how much ln(k₀)_M depends on where the photon-energy integral switches to its formula for large energies. I pushed what I would look for before computing it (`helium/checks/r3c/NOTES.md` 8aa, 8ab).
+- Found: The effect shrinks as the basis grows: −0.000 017, −0.000 011, then −0.000 002. So the next rule can measure it once, at its base. Nothing compared.
+- Next: rule LK-M2 (NOTES.md 8z), then the mα⁵ recoil row.
+- Status: in progress (a task of many runs)

@@ -3115,3 +3115,10 @@ F4′ at ω = 4 and F6′ at ω = 6 (`lk_he.py build 8 6 T1d`, `lkm.py dprep`, `
 steps F4′ − F4 and F6′ − F6 (M4; F4 and F6 from 8s and 8u) against K5 − F5 = −1.14e-5 at ω = 5 (8y), and against ln k₀'s own K₀
 steps (6.53e-5, 1.67e-5, 6.95e-6 at ω = 4, 5, 6; 6l). If the step falls with ω as ln k₀'s did, rule LK-M2 can take u_K from X6 at
 K₀ = 3000 alone (8z); if not, u_K needs a larger K₀ as well. Not a value. Rule LK-M2's unseen points (8z) are not touched.
+
+## 8ab. Run 20: the points of trial LKM-T4 (read after 8aa was pushed; a diagnostic, no value)
+
+`out/lkmd_T1d_psi8_om{4,6}_p320_n48_K3000.json` (solves from 12:25 UTC, after 8aa was pushed at 12:24:56). lkM at K₀ = 3000 (M4):
+F4′ = 0.004 827 817, F6′ = 0.004 784 917. The K₀ steps (K₀ = 3000 minus 10⁴; M4, M3 in brackets) at ω = 4, 5, 6: −1.74e-5
+(−1.63e-5), −1.14e-5 (−1.02e-5), −1.98e-6 (−1.74e-6). They fall with ω (ratios 0.65, 0.17), as ln k₀'s did (6.53e-5, 1.67e-5,
+6.95e-6). So rule LK-M2 can take u_K from X6 at K₀ = 3000 (8z). Not compared with anything.
