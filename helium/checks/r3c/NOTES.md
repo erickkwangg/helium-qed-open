@@ -2276,3 +2276,25 @@ the dense ladder is not known yet.
 - (5) passes: 64 nodes change ln k₀ at K₀ = 10⁴ by −4.6e-10.
 - For orientation only, not a value: on the dense ladder at ω = 5, K₀ = 10⁴, ln k₀ ≈ 4.364 01 to 4.364 02 for ψ = S(8);
   the ω direction on that ladder is unknown (trial T3).
+
+## 6i. Run 15: the points of trial LK-T3 (read after 6h was pushed; a diagnostic, no value)
+
+`out/lk_T1d_*`, `out/lk_T1e_*`, summary in `out/lk_T2_summary.json`. ψ = S(8), the dense ladder (κ = 10 · 2^j, j ≤ 9);
+M3 (M4), and the gap ⟨p²⟩ − ⟨p²⟩_N:
+| ω | N | gap | K₀ = 3000 | K₀ = 10⁴ | step at 10⁴ |
+|---|---|---|---|---|---|
+| 4 | 310 | 1.4e-5 | 4.363 996 4 (4.363 975 7) | 4.363 930 1 (4.363 910 4) | |
+| 5 | 432 | 1.2e-6 | 4.364 041 1 (4.364 028 8) | 4.364 017 7 (4.364 012 2) | +8.8e-5 (+1.02e-4) |
+| 6 | 568 | 8.7e-8 | 4.364 052 4 (4.364 041 9) | 4.364 037 6 (4.364 034 9) | +2.0e-5 (+2.3e-5) |
+- (1) On the dense ladder the ω steps at K₀ = 10⁴ shrink with ratio 0.23 (M3) and 0.22 (M4); the part without tail
+  steps by +5.9e-5 and +1.4e-5. At K₀ = 3000 the steps are +4.5e-5 and +1.1e-5.
+- (2) Adding κ = 10240 (ω = 5, N = 464) changes ln k₀ by −1.8e-8 at K₀ = 10⁴ (−2.5e-9 at 3000): the ladder's top
+  is not a limit.
+- (3) M3 − M4 at K₀ = 10⁴: 2.0e-5, 5.5e-6, 2.7e-6 (ω = 4, 5, 6); at K₀ = 3000, 1.1e-5 at ω = 6. K₀ = 3000 reads
+  1.5e-5 above K₀ = 10⁴ at ω = 6, the direction the hydrogen-like calibration (6b) shows for a lower K₀.
+- For orientation only, not a value: a geometric ω tail at ratio 0.23 would add about 6e-6, so ln k₀(2³S) ≈ 4.364 04
+  on this basis family, with tail-model and ladder questions still open. Not compared with anything.
+- What rule LK-1 needs, from T1 to T3: the dense ladder; K₀ = 10⁴ (or higher, the ladder allows it); the ω series
+  with a check point at ω = 7 (N ≈ 720); u from the ω tail, the tail-model spread with the hydrogen-like calibration
+  of 6b, a ladder-density check (ratio √2 at one ω, or a ≤ 2 in the steep pairs), and ψ (S(10) against S(8) was
+  −4.7e-7 on the ratio-4 ladder; to be redone on the dense one).
