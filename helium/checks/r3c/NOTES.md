@@ -3061,3 +3061,42 @@ the tail model; the density of the swapped pairs, and the pruning at ω > 4; ψ,
 at ω = 4), not on T1dx at ω = 6; channels outside T1dxw; the second exponent pair of the ψ-like functions. If X6 is not in by the
 end of run 20, the outcome waits for run 21, with no value before it. Then `m5r_row.py` forms the mα⁵ recoil row with V and u. No
 comparison is made in this task until all my numbers are pushed.
+
+## 8y. Outcome of rule LK-M1 (run 20)
+
+`out/lkm_rule1.json` (`lkm_rule1.py`). New points by the derivative path (`out/lkmd_*.json`; the queue started at 11:48:15 UTC,
+after 8x was pushed at 11:47:22; X6 over four processes, 596 to 808 s each). **Rule LK-M1 gives no value: G1 and G3 fail.** I did
+not change the rule.
+- G1: the T1dx ω steps are s4 = −7.905e-4, s5 = +3.336e-5, s6 = −4.856e-6. s5 has the wrong sign, and EC-1's `tail` rejects the
+  series (ratios −0.042, −0.146).
+- G3: the density step grows: d4 = H4 − F4 = +2.31e-6, d5 = H5 − F5 = −2.208e-5.
+- The other guards pass. G2: M3 − M4 at X6 is 1.1e-7 (5.5e-6 at X4). G4: w4 = W4 − X4 = +2.71e-5, under half of |x4| = 9.07e-5.
+  G5: A4 − F4 = 2.0e-10, 2.0e-10, 2.5e-10 in M2, M3, M4, so the derivative path reproduces the central difference at ω = 4 as
+  at ω = 3. G6: largest rounding bound 1.7e-51. G7: T1dx's ⟨p²⟩ gaps are 1.09e-5, 7.2e-7, 4.5e-8 at ω = 4, 5, 6.
+- Points (M4; M3 in brackets): X5 = 0.004 787 916 (0.004 787 353), X6 = 0.004 783 060 (0.004 782 951), W4 = 0.004 781 656
+  (0.004 783 540), H4 = 0.004 847 523, H5 = 0.004 790 752, P10 = 0.004 814 480 (ψ step at ω = 5: +1.65e-6; M3 +1.84e-6),
+  K5 = 0.004 801 443 (K₀ = 3000 minus K₀ = 10⁴ on T1d at ω = 5: −1.14e-5).
+- The derivative path's ln k₀ at λ = 0 equals run 16's stored points to every printed digit at T1d ω = 4 (4.364 910 440 636) and T1h
+  ω = 4 and 5 (4.364 048 025 016, 4.364 035 545); on T1dx at ω = 6 it is 4.364 035 987 (M4).
+- The swapped pairs' effect, X − F, falls fast: −9.07e-5, −2.49e-5, −3.83e-6 at ω = 4, 5, 6 (ratios 0.27, 0.15). The T1dx point
+  at ω = 4 is the odd one: it lies 2.9e-5 below X6, while W4 (looser powers at ω = 4) lies 1.4e-6 from X6.
+- Had the guards passed: V = X6 = 0.004 783 060 (T_ω = 0), u = 1.23e-4 (U_pr 5.4e-5, U_lad 4.4e-5, u_K 1.1e-5, U_ω 9.7e-6,
+  U_ψ 3.7e-6). Not a value.
+- Reading: every basis direction at ω ≥ 5, and W4, lands between 0.004 781 and 0.004 791 (X5, X6, W4, F6, H5). But the T1dx series
+  is not yet monotonic, the density step at ω = 5 is as large as the swapped pairs' step there, and the K₀ step (1.1e-5 at ω = 5)
+  is the largest spread measured near the base. For orientation only, not a value: lkM ≈ 0.004 78 per unit m/M. Not compared
+  with anything. So there is no mα⁵ recoil row yet (`m5r_row.py` finds no value in `lkm_rule1.json`).
+
+## 8z. What a rule LK-M2 needs (run 20; a plan, nothing computed)
+
+Written knowing every point above. Base on T1dx at ω = 6 (X6, seen). The derivative path makes a point cost one solve per k;
+the stores are rebuilt in about a minute each (the cache is not kept between runs). New, unseen points, about 150 CPU minutes,
+40 minutes on four processes:
+- The density near the base: H6 = T1h at ω = 6 (N = 928, about 50 CPU minutes over four processes), so d6 = H6 − F6 shows whether
+  the density step falls after ω = 5. On ln k₀ the steps fell 0.17 and 0.12 per ω; here d5/d4 is −9.5.
+- K₀ at the base: X6 at K₀ = 3000 (N = 968, about 45 CPU minutes), since the K₀ step at ω = 5 (1.1e-5) is the largest measured.
+- The swapped pairs on the denser ladder at ω = 4 (T1h plus the swapped pairs over `STEEP_HALF`, N = 982, about 45 CPU minutes;
+  needs a new label, the 'x' part now uses `STEEP_DENSE` only).
+Then u from the last T1dx step (2|s6|), the density (from d6, falling or not), the pruning (2|w4|, seen), K₀, ψ (seen) and λ
+(seen), with guards that compare each new step with the seen ones. X7 (N = 1200, about 90 CPU minutes) would test the ω direction
+but does not fit with the others in one run. No comparison is made in this task until all my numbers are pushed.
