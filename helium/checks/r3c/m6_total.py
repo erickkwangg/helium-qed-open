@@ -1,7 +1,7 @@
 """R3c (blind checker), run 13: the subtotal and total of my infinite-mass m alpha^6 terms for helium 2³S, in the layout of P06's
 Table II (arXiv:physics/0610122v3, table label TBL2): Subtotal = E_Q + E'_A + E_B + E_C + E_D - E_Dirac(He+), Total = Subtotal
 + E_R1 + E_R2, each row He(2³S) minus He+(1s) (NOTES.md section 1). Only my own values are read (results_m6.json and the rule
-outputs out/ea_rule5.json, out/eb_rule2.json, out/ec_rule2.json, out/ed_rule1.json); no published or lead value.
+outputs out/ea_rule5.json, out/eb_rule2.json, out/ec_rule2.json, out/ed_rule2.json); no published or lead value.
 
 Uncertainties add linearly (PREREGISTRATION.md section 2: numerical error estimates are not standard deviations). Every number
 is an estimate, except -E_Dirac(He+) = Z^6/16 = 4, which is exact.
@@ -13,7 +13,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 
-RULES = [("E'_A", "ea_rule5.json"), ("E_B", "eb_rule2.json"), ("E_C", "ec_rule2.json"), ("E_D", "ed_rule1.json")]
+# run 14: E_D from rule ED-2 (NOTES.md 5ai), which replaces rule ED-1 (no value, 5af)
+RULES = [("E'_A", "ea_rule5.json"), ("E_B", "eb_rule2.json"), ("E_C", "ec_rule2.json"), ("E_D", "ed_rule2.json")]
 SUBTOTAL = ["E_Q", "E'_A", "E_B", "E_C", "E_D", "-E_Dirac(He+)"]
 TOTAL = SUBTOTAL + ["E_R1", "E_R2"]
 

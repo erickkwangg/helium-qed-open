@@ -1,0 +1,71 @@
+{
+ "rows": {
+  "E_Q": {
+   "value": 13.05210909418127,
+   "u": 3.203755465364111e-07,
+   "from": "results_m6.json"
+  },
+  "E_R1": {
+   "value": 3.6253976544685145,
+   "u": 6.606051599078455e-07,
+   "from": "results_m6.json"
+  },
+  "E_R2": {
+   "value": 0.03233074892430865,
+   "u": 5.891177073946707e-09,
+   "from": "results_m6.json"
+  },
+  "-E_Dirac(He+)": {
+   "value": 4.0,
+   "u": 0.0,
+   "from": "exact"
+  },
+  "E'_A": {
+   "value": -17.1898173643064,
+   "u": 0.0002174822167041561,
+   "from": "out/ea_rule5.json"
+  },
+  "E_B": {
+   "value": -0.018722215302165612,
+   "u": 3.168575440176832e-06,
+   "from": "out/eb_rule2.json"
+  },
+  "E_C": {
+   "value": -0.0011077660514150186,
+   "u": 6.906736091672841e-07,
+   "from": "out/ec_rule2.json"
+  },
+  "E_D": {
+   "value": -0.0038488148680345126,
+   "u": 3.3324375111601492e-06,
+   "from": "out/ed_rule2.json"
+  }
+ },
+ "Subtotal": {
+  "value": -0.16138706634674446,
+  "u": 0.00022499427881119677,
+  "terms": [
+   "E_Q",
+   "E'_A",
+   "E_B",
+   "E_C",
+   "E_D",
+   "-E_Dirac(He+)"
+  ]
+ },
+ "Total": {
+  "value": 3.4963413370460787,
+  "u": 0.00022566077514817856,
+  "terms": [
+   "E_Q",
+   "E'_A",
+   "E_B",
+   "E_C",
+   "E_D",
+   "-E_Dirac(He+)",
+   "E_R1",
+   "E_R2"
+  ]
+ },
+ "note": "units m alpha^6; each row He(2\u00b3S) minus He+(1s); u added linearly; estimates (the He+ Dirac row exact)"
+}

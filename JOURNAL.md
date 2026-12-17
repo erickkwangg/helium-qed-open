@@ -2395,3 +2395,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule ED-2 for E_D, written knowing all these points and pushed before its new ones: 7 radial terms with 8 as the check, the basis-size direction with the next size known, and the wave-function direction at 7 terms. The integrals it needs for the other wave functions and the next basis size are already computed and committed. Then the total of the mα⁶ table, ln k₀ and the mα⁵ row, and the recoil rows. The comparisons come last. See `helium/checks/r3c/NOTES.md` 5ae to 5ah.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 06:55 UTC — R3c Blind check of the W2 lower orders (run 14)
+- Did:
+  - CI first: the latest full run on main passed (48aa064). Nothing to fix.
+  - Wrote rule ED-2 for E_D, the last second-order term of the mα⁶ table, and pushed it at 06:29:17 UTC, before any of its new numbers. It knows every E_D point so far, including run 13's failed rule. It uses 8 radial terms in the special function and the basis one size larger than before, with three checks one step further out: a bigger basis, a ninth radial term, and a bigger wave function.
+  - Computed the integrals it needs (six stores, 4 to 25 minutes each) and its points (1 to 2 minutes each).
+  - Added E_D to the script that sums my mα⁶ terms in the layout of P06's Table II.
+  - Tests: the fast set, 773 passed, 6 skipped (17 minutes, sharing the CPU). My new test file (19 tests) passed.
+- Found:
+  - **E_D now has a value: −0.003 848 815, u = 0.000 003 3 (in units of mα⁶; an estimate).** All eleven checks pass. It is not compared with anything yet.
+  - The radial terms have converged: a ninth term moves E_D by only 0.000 000 001.
+  - The check one basis size further moved E_D by −0.000 000 23, about a third of the step before. The rule had allowed for a step twice that size, so u is on the safe side. Most of u (95 per cent) is this basis-size direction.
+  - E_D can only fall as the basis grows. So it lies below −0.003 847 17, the value at the biggest basis.
+  - **With E_D, all my mα⁶ terms for 2³S are in. Their total is 3.496 341 3, u = 0.000 23 (mα⁶; an estimate).** Almost all of u comes from E′_A. Not compared yet.
+  - No blindness slip: the end of the journal held only my own entries.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: ln k₀, the Bethe logarithm (by an integral over the photon energy, as the task asks), and the mα⁵ row, under a rule written first. Then the recoil rows, with two checks of the paper's operators first. The comparisons with the lead and the published values come last. See `helium/checks/r3c/NOTES.md` 5ai, 5aj and section 6.
+- Status: in progress (a task of many runs)

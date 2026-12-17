@@ -93,6 +93,8 @@ any of it. (Lesson: to test a file one may not read, print only the counts, `pyt
 
 **Run 13 (2026-12-17, from 05:03 UTC): no new breach.** I listed the journal's headings first and printed only R3c's entries (runs 1 to 12). Of TASKS.md I printed the headings and then lines 828 on (R3c's entry; the first print, to line 842, would also have shown R3d's, which may be read, but the tool saved it to a file and showed only R3c's first 2 KB). Of CLAIMS.md: its first 30 lines cut at 300 characters (the header and the first three target rows, T-001 to T-003, without values of the lead) and my own row P-110. To learn the row layout of P06's Table II for the total, I printed my own transcription (`p06_table2_r3c.yaml`) with every number masked, so no published value was shown in this run. The fast tests printed only dots and counts. No lead file was opened, and the CI run my instructions named had passed.
 
+**Run 14 (2026-12-17, from 06:17 UTC): no new breach.** I printed the last 80 lines of JOURNAL.md before listing its headings (the slip of breaches 3, 5 and 6); they held only R3c's own entries (runs 10 to 13). Of TASKS.md I printed the headings and lines 828 to 842 (R3c's and R3d's entries; the tool saved them to a file, which I read). Of CLAIMS.md only my own row P-110 (`grep -n '^| P-110'`). The fast tests ran with `-q --tb=no -rN` (dots and counts only), with a JUnit file kept outside the repository in case a failure had to be found. No lead file was opened, and the CI run my instructions named had passed.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -2060,6 +2062,59 @@ the points used. As in ED-1 there is no depth direction (the source has no term 
 an error both quadrature rules share (ed_sing's tests against de.py's exact matrices and by Green's identity cover the
 formulas); the quadrature of g_8 chi and g_9 chi (Q covers j <= 7); the psi direction at the base itself (it is measured at
 (8, 7)); a second exponent pair (not tried). No comparison is made in this task until all my numbers are pushed.
+
+## 5aj. Outcome of rule ED-2 (run 14)
+
+Rule pushed in 92fe012 (06:29:17 UTC). Stores (`ed_store.py`, integrals only, one BLAS thread each, four at a time on two
+physical cores, started at 06:23:23): alpha S(14) j <= 9 in two parts (259 s, 315 s), degree 10 of S(14) with j <= 9 (809 s),
+alpha S(10) on ladder4q40 j <= 7 (491 s), ab S(10) on ladder4q40 j <= 7 (1244 s), g_9 chi on the degree <= 9 functions of S(14)
+(1472 s). Solves (`ed_rule2.py points`): S(12) and S(16) at 06:31 and 06:33 (119 s, 128 s), S(10) with its ladder4q40 twin at
+06:46 (63 s), S(14) on 572 functions at 06:51 (140 s). Files: `out/ed_rule2_points_*.json`, `out/ed_rule2.json`, the new stores
+in `out/b_vectors/ed1_single_*`. Estimates in mα⁶, weight 1/3 included.
+
+**Outcome: E_D = -0.003 848 815, u = 3.3e-6** (an estimate). All eleven guards pass. Not compared with anything yet.
+
+| psi = S(14), m = 8 | Omega = 4 | 5 | 6 | 7 | 8 | 9 (base) | 10 (C10, check) |
+|---|---|---|---|---|---|---|---|
+| F | -0.003 821 536 9 | -0.003 836 412 0 | -0.003 842 911 2 | -0.003 845 310 5 | -0.003 846 299 1 | -0.003 846 941 4 | -0.003 847 171 2 |
+| step (1e-6) | | -14.875 | -6.499 | -2.399 | -0.989 | -0.642 | -0.230 |
+| ratio | | | 0.437 | 0.369 | 0.412 | 0.650 | 0.358 |
+| coefficient sums (y, z) | 1.002, 0.980 | 0.985, 0.988 | 0.993, 0.997 | 0.992, 0.998 | 0.994, 0.998 | 0.995, 0.998 | 0.996, 0.998 |
+| noise | 7.0e-9 | 6.7e-9 | 1.6e-10 | 1.3e-10 | 7.6e-11 | 9.8e-10 | 1.9e-8 |
+
+| psi = S(14), Omega = 9 | m = 5 | 6 | 7 | 8 (base) | 9 (Cm9, check) |
+|---|---|---|---|---|---|
+| F | -0.003 846 691 9 | -0.003 846 862 5 | -0.003 846 941 1 | -0.003 846 941 4 | -0.003 846 942 4 |
+| step in m (1e-6) | | -0.1706 | -0.0786 | -0.0003 | -0.0010 |
+| noise | 3.8e-11 | 1.4e-10 | 1.0e-9 | 9.8e-10 | 7.8e-10 |
+
+- Degree tail at Omega 9: r = 0.650, r' = 0.412; power law q = 3.66, T_deg = -1.873e-6 (geometric -1.19e-6); U_deg = 3.16e-6.
+- m: U_m = 2 max(|mu_7|, |mu_8|) = 1.57e-7; G4: |mu_8| = 3.1e-10 <= 0.5 x 1.71e-7.
+- psi at (8, 7): S(10) -0.003 846 305 33, S(12) -0.003 846 300 27, S(14) -0.003 846 298 52, so s1 = +5.06e-9, s2 = +1.75e-9;
+  small: psi part 1.0e-8. G9: S(16) -0.003 846 297 86, s3 = +6.6e-10.
+- G6: dq = -4.4e-13 (Q at m = 7 on ladder4q40). G7: 0.995, 0.998. d_noise 7.0e-9 (K_8 at Omega 4).
+- G2: trial 6's grid reproduced exactly (largest difference 0); C9 within 4.8e-15; F(10; 8; 5) within 3.2e-14 (run 12's stores
+  against run 13's, the same b), F(12; 8; 5) and F(16; 8; 5) within 5e-16; the stores agree where they overlap (b 1.2e-17
+  norm-relative, beta 3.6e-15 relative, the alphas' leading blocks 5e-16 or less).
+- G10: t_10 = -2.30e-7 lies in [-6.4e-7, 1e-12], C10 lies above V - u = -0.003 852 147, its noise 1.9e-8 (bound 3.3e-7).
+- G11: mu_9 = -1.0e-9 lies in [-7.9e-8, 1e-12], Cm9 lies above V - u, its noise 7.8e-10.
+- u = 3.16e-6 (degree, 95 per cent) + 1.6e-7 (m) + 1.0e-8 (psi) + 4e-13 (quadrature) + 7e-9 (noise) = 3.33e-6.
+
+Reading, after the outcome (no change to the rule):
+- The degree ratios keep alternating (0.44, 0.37, 0.41, 0.65, 0.36). The tail from the last two steps (ratio 0.65) assumed the
+  next step would be 0.68 of t_9; it was 0.36. Steps taken in pairs fall by about 0.26 per two degrees ((t_7 + t_8) = -3.39e-6,
+  (t_9 + t_10) = -0.87e-6), which would leave about -0.3e-6 beyond Omega 10, so E_D near -0.003 847 5: 1.3e-6 above V, inside u.
+  The rule's power-law tail is the cautious one here.
+- The value can only fall as the response space grows (E - H is negative definite on the ³Dᵉ space; G3), so for this psi and
+  quadrature E_D lies below C10 = -0.003 847 171. V lies 1.6e-6 below C10.
+- The m direction has converged: the steps to m = 9 are -3.5e-9, -1.0e-9 and -3e-10 at Omega 8, 9 and 10, at the noise there.
+  U_m (1.6e-7) is a hundred times larger than they are; it costs little, since the degree part dominates.
+- At Omega 10 the noise grows (1.9e-8 for K_8, 1.8e-7 for K_7): the next degree would need a less dependent family or the
+  inputs in higher precision.
+- The ψ direction is as small as at m = 5 (5af): 5.1e-9, 1.7e-9, then 6.6e-10 to S(16).
+- With E_D, `m6_total.py` (which now reads `out/ed_rule2.json`) gives my infinite-mass mα⁶ table for 2³S, each row He minus
+  He⁺(1s), u added linearly: Subtotal = E_Q + E'_A + E_B + E_C + E_D - E_Dirac(He⁺) = -0.161 387 1, Total = Subtotal + E_R1 +
+  E_R2 = 3.496 341 3, u = 2.25e-4 and 2.26e-4 (E'_A's u is 96 per cent of it). `out/m6_total.json`. Not compared with anything.
 
 ## 6. Other items of R3c's "Do"
 
