@@ -40,6 +40,9 @@ STEEP_EXT = STEEP_DENSE + ["10240"]                                             
 # exponents differ by the factors 3/2 and 4/3 (about sqrt 2), over the same range 10 to 5120
 STEEP_MID = ["15", "30", "60", "120", "240", "480", "960", "1920", "3840"]
 STEEP_HALF = sorted(STEEP_DENSE + STEEP_MID, key=Fraction)
+# run 16, trial LK-T5 (NOTES.md 6o): four exponents per octave, 10, 12, 14, 17 times 2^j (neighbouring ratios 1.17 to 1.21,
+# about 2^(1/4)), from 10 to 5120
+STEEP_QUARTER = sorted(STEEP_DENSE + [str(c * 2 ** j) for c in (12, 14, 17) for j in range(9)], key=Fraction)
 
 
 def fq(s):
@@ -61,7 +64,7 @@ def basis_lk(omega, label="T1"):
     with a <= 1, c <= 1, total degree <= omega - 1 (the 'P' pruning of the E'_A work)."""
     fs = po.po_set(omega, "5/2", "4/5") + po.po_set(omega, "4/5", "5/2")
     steep = (STEEP_DENSE if label.endswith("d") else STEEP_EXT if label.endswith("e")
-             else STEEP_HALF if label.endswith("h") else STEEP)
+             else STEEP_HALF if label.endswith("h") else STEEP_QUARTER if label.endswith("q") else STEEP)
     for kap in steep:
         for other in ("4/5", "5/2"):
             fs += po.po_set(omega - 1, kap, other, max_a=1, max_c=1)

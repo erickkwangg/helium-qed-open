@@ -2430,3 +2430,17 @@ label `61` (H_R|φ⟩ = {−(E − V)²/2 − ... − p₁^i V^ij p₂^j}|φ⟩)
   singular.
 - Plan, when E_i is computed: evaluate the second term both ways, derive the difference in code (SymPy) and check it
   numerically, and say which one the comparison uses and why. No value depends on this note yet.
+
+## 6o. Run 16: trial LK-T5, what it is read for (fixed before its points; a diagnostic, no value)
+
+Written after rule LK-1's point H4 was seen (T1h at ω = 4 lies 1.376e-4 above T1d in M4, more than G3 allows, so LK-1 gives no
+value; its outcome with every point is 6n) and before LK-1's other points were read. Integrals for the trial's bases were started
+at 08:21:20 UTC (integrals only).
+- Points (ψ = S(8), K₀ = 10⁴, 48 nodes, 320 bits): the density series at ω = 3, T1 (ratio 4, N = 120), T1d (ratio 2, N = 200),
+  T1h (about √2, N = 344) and T1q (`STEEP_QUARTER`: 10, 12, 14, 17 times 2^j, ratios 1.17 to 1.21, about 2^(1/4); N = 632);
+  and T1h at ω = 5 (N = 720).
+- Read for: (1) at ω = 3, the step of ln k₀ (M4; M3 in brackets) from each ladder to the next denser one, and their ratios (at
+  ω = 4 the steps were +1.033e-3 and +1.376e-4, ratio 0.13); (2) the density step T1h − T1d at ω = 5, against +1.376e-4 at
+  ω = 4: does it fall with ω?; (3) the ⟨p²⟩ gaps; (4) M3 − M4 at each point.
+- Why: a rule LK-2 needs the density direction measured where its base is, or a basis that separates it from ω (for example
+  steep functions with fewer powers of r₂ on a denser ladder). Nothing here is a value.
