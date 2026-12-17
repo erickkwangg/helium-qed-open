@@ -4033,3 +4033,39 @@ and checks one degree further out, at a point nobody has seen.
   updated. X_B keeps 8bc's remark (its plain-ladder tail may be longer than its u).
 - Closeness to anything published or to the lead is not a criterion; no comparison is made in this task until all my numbers are
   pushed. I will not change the rule after its points are in.
+
+## 8bh. Rule XBC-3 for X_B with χ_s′ (run 27; `xb_sing.py`, `xbc_rule3.py`; pushed before any of its points)
+
+Why: X_B, the recoil cross term of E_ii, was computed on the plain ladder (rule XBC-2): its steps +6.8e-6, +4.7e-6 (ratio 0.69),
+C11 − V = +3.1e-6, u 2.0e-5. 8bc warned that a plain-ladder tail can be longer than its own last steps say (D_B's was, 8bf). The
+fix is the one E_B needed: χ₀ = χ_s′[ψ] (kind 'sum') in the response, with a free coefficient. X_B = 2w⟨b_R|c⟩ uses the response c
+to E_B's source b, so on EB-2's bordered space it needs one new element per ψ and rule: β_R = ⟨χ₀|δ_M H_B ψ⟩.
+
+Code and tests:
+- `xb_sing.beta_element(state, rule, which)`: ∫ w G_which y_s over both orderings, with G_RB = run_ebc.g_values 'RB' (the source
+  the stored b_R use) and y_s of χ_s′, summed exactly as eb_sing.singular_elements sums β of χ₀ (`tests/test_r3c_xb_sing.py`,
+  slow): with 'B' it equals eb_sing's β (1e-12); scaling ψ's coefficients leaves β_R unchanged; 'RC' gives another number; it
+  converges with the rule.
+- `xbc_rule3.BorderX.solve_x`: u = A⁻¹b, v = A⁻¹a, d = −(β₀ + aᵀu)/(α + aᵀv), X_B = 2w[b_Rᵀu + (b_Rᵀv + β_R)d], also the plain
+  2w b_Rᵀu and the χ₀-only E_B (`tests/test_r3c_xbc_rule3.py`: equal to the dense float formula 2w b_R,eᵀA_e⁻¹b_e on a small ladder
+  with made-up borders, 1e-9, also on a subset; the rule on made-up points).
+
+**Rule XBC-3 for X_B of 2³S** (`xbc_rule3.py`). What I knew when I wrote it: every point of XBC-1, XBC-2, EB-1, EB-2, DX-3 and
+the rule DX-4 (no DX-4 point); no X_B with χ₀ had been formed. The β_R elements (integrals only) were started after S(10), S(12),
+S(16) were solved again (`solve_states.py`, the cache is not kept in git).
+- F(m; n; Dk) = X_B with ψ = S(m) on run_ebc.ladder_basis(n, +1, Dk) plus χ₀; w = 2/3; b, a, α, β₀ from EB-2's stores, b_R from
+  XBC-1's stores, β_R from `xb_sing.py` on the χ rule of the same pair (ladder4q30; ladder4q40 for the second pair). Noise: the
+  larger shift under two probes (seed 3), relative 1e-13 on every input.
+- Points: degree F(14; n; D4), n = 6 to 10; depth F(14; 10; Dk), k = 0 to 3; ψ F(10; 10; D4), F(12; 10; D4); quadrature
+  Fq = F(14; 10; D4) on the second rule pair. Check points, in neither V nor u: C11 = F(14; 11; D4), C11′ (C11 on the second pair),
+  C16 = F(16; 10; D4), and the base point with two seed-11 probes.
+- V = F(14; 10; D4). u = u_deg + u_depth + u_ψ + |dq| + noise, with u_deg = 10 × max(|t₉|, |t₁₀|) (no ratio, as DX-4: with a
+  bordered function the steps need not shrink steadily, 8bf), u_depth and u_ψ by xbc_rule1's formulas, noise the largest probe
+  noise of the points used (degree, depth, ψ).
+- Guards (if one fails, there is no value): G1′ noise ≤ 0.1 u; G2″ |t₁₁| ≤ 1.5 × max(|t₉|, |t₁₀|), t₁₁ = C11 − V; G3 depth ratio
+  < 0.9; G4 |dq| ≤ 1e-8; G5 every store consistent (functions and energies of the EB and RB stores, the S(m) caches; β_B of
+  xb_sing equals each EB store's β within 1e-12; the plain value reproduces every XBC-1 point within 1e-12 relative; the χ₀-only
+  E_B reproduces EB-1's F(14; 10; D4) and C11 within 1e-12); G6 |C11 − V| ≤ u and |C16 − V| ≤ u; G7 seed-11 noise ≤ 0.1 u; G8
+  |C11′ − C11| ≤ 0.1 u.
+- Then E_ii = −5E_B + D_B + X_B (8au) takes X_B from XBC-3 when it gives a value, and claim P-119 is updated.
+- Closeness to anything published or to the lead is not a criterion. I will not change the rule after its points are in.
