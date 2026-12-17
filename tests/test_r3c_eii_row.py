@@ -46,3 +46,17 @@ def test_form_takes_dx3_for_d_b_when_it_has_a_value():
     assert r["E_iii"]["value"] == pytest.approx(0.005 + 0.006 - 0.01)
     r = eii_row.form(*outputs(), {"D_B": {"value": None, "u": None}})
     assert "D_B (DX-2)" in r["E_ii"]["parts"]
+
+
+def test_form_takes_dx4_for_d_b_when_it_has_a_value():
+    """Run 27: D_B from rule DX-4 (NOTES.md 8bg) when DX-4 gives a value, before DX-3's; a DX-4 without one falls back."""
+    dx3 = {"D_B": {"value": 0.25, "u": 2e-6}}
+    dx4 = {"D_B": {"value": 0.24, "u": 4e-6}}
+    r = eii_row.form(*outputs(), dx3, dx4)
+    assert r["E_ii"]["value"] == pytest.approx(0.1 + 0.24 - 0.05) and "D_B (DX-4)" in r["E_ii"]["parts"]
+    assert r["E_ii"]["u"] == pytest.approx(5e-6 + 4e-6 + 3e-6)
+    assert r["E_iii"]["value"] == pytest.approx(0.005 + 0.006 - 0.01)
+    r = eii_row.form(*outputs(), dx3, {"D_B": {"value": None, "u": None}})
+    assert "D_B (DX-3)" in r["E_ii"]["parts"]
+    r = eii_row.form(*outputs(), None, {"D_B": {"value": None, "u": None}})
+    assert "D_B (DX-2)" in r["E_ii"]["parts"]

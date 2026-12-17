@@ -3987,3 +3987,49 @@ Reading (no value; nothing here is used as one):
 - What a rule DX-4 could use (for the next run to decide; it knows every DX-3 point): a degree part that does not need a ratio
   (for example a multiple of the largest of the last two or three steps), and a new unseen check point, such as n = 12 (EB, dx_B
   and db stores for the functions n = 12 adds) or ψ = S(18).
+
+## 8bg. Rule DX-4 for D_B (run 27; written knowing every DX-3 point, pushed before its new points)
+
+What I knew when I wrote it: every point of DX-3 and its outcome (8bf, `out/dx_rule3_points_*.json`, `out/dx_rule3.json`), every
+point of DX-1, DX-2, EB-1, EB-2 and the diagnostics 8bb, 8bc. In particular C11 = F(14; 11; D4) = −0.002 855 864 748, its real
+input error C11′ − C11 = −4.9e-11, and its probe noise 5.8e-6 (the bordered n = 11 system is ill-conditioned; 5q's argument: the
+probe measures conditioning, the second rule pair measures the inputs' real errors). No point at n = 12 had been formed.
+
+Why a new rule: DX-3's G2 asks the last degree steps to shrink with a ratio below 0.9. They do not (+3.6e-7, +3.9e-7), but they
+are 500 times smaller than on the plain ladder, and the points from n = 7 to 11 lie within 5e-7 of each other. A product of two
+errors (8bf) need not decay steadily, so a ratio is the wrong test here. DX-4 instead allows ten more steps of the present size
+and checks one degree further out, at a point nobody has seen.
+
+**Rule DX-4 for D_B of 2³S** (`dx_rule4.py`, tests `tests/test_r3c_dx_rule4.py`). F(m; n; Dk) is DX-3's (the same code,
+`dx_rule3.ExtDeriv`, and the same stores).
+- V = C11 = F(14; 11; D4), the largest basis.
+- u = u_deg + u_depth + u_ψ + |e11| + noise:
+  - u_deg = 10 × max(|t₁₀|, |t₁₁|), t_n = F(14; n; D4) − F(14; n − 1; D4). No ratio. It covers any later decay with ratio up to
+    0.9, or a few more steps of the present size before the decay starts.
+  - u_depth and u_ψ: DX-3's, from xbc_rule1's formulas at n = 10 (the deep pairs and ψ do not change with n).
+  - e11 = C11′ − C11, the real input error of V (every input on the second rule pair, solved on the same matrix).
+  - noise: the largest probe noise of the points the parts use (F(14; 9), F(14; 10), the depth points, F(10; 10), F(12; 10)).
+    C11's probe noise is reported, not used.
+  - With DX-3's points: **V = −0.002 855 864 748, u = 4.33e-6** (degree 3.88e-6, depth 7.6e-8, ψ 3.34e-7, e11 4.9e-11, noise
+    3.9e-8). The new points below cannot change V or u; they can only stop the rule.
+- New points (not seen when this was written): C12 = F(14; 12; D4), on the 729 functions of ladder_basis(12) (n = 11's 613 and
+  the 116 that n = 12 adds), and C12′, the same point with every input on the second rule pair (b and b₁ by ladder5, every χ
+  element by ladder4q40). Both solved on one matrix, with C11 and C11′ again (G10). The stores of the 116 functions (`eb_store.py
+  --kind=sum --extra=11`, `dx_store.py 14 B 12 --extra=11`, `db_store.py 14 12 --extra=11`, both rule pairs; integrals only, no
+  solve) were started at 18:12:15 and 18:14:47 UTC, before this rule was written. S(14) and its first-order state were solved
+  again (`solve_states.py 14 single`, 24 s; `dx_store.cached_first_order(14)`, 36 s); the cache is not kept in git.
+- Guards (if one fails, there is no value; the next rule says it knows these points):
+  - Known when written, all passing: G1′ noise ≤ 0.1 u; G1″ |e11| ≤ 0.1 u; G3 depth ratio < 0.9; G4 |dq| at n = 10 ≤ 1e-8; G6
+    |C16 − F(14; 10; D4)| ≤ u; G7 seed-11 noise ≤ 0.1 u; G9 the χ₀-only E_B reproduces EB-1's (DX-3's G9).
+  - New: **G2′** |t₁₂| ≤ 1.5 × max(|t₁₀|, |t₁₁|) = 5.82e-7, with t₁₂ = C12 − C11 (the steps do not grow by more than half; that
+    is what u_deg assumes); **G6′** |C12 − V| ≤ u; **G8′** |C12′ − C12| ≤ 0.1 u (C12's real input error); **G10** this solve
+    reproduces DX-3's C11 and C11′ within 1e-12 relative; **G5** every store consistent (DX-3's checks, plus for the new stores:
+    the same functions in the same order in all three, equal to ladder_basis(12) minus ladder_basis(11); energy and k strings
+    equal to the n = 10 stores' and to the S(14) cache; χ₀'s elements equal EB's within 1e-12; Green's identity within 1e-6; the
+    2 × 2 blocks equal the n = 10 store's).
+- Reported, not part of the rule: C12's probe noise; E_B at n = 12 with χ₀ alone and with χ₀ and χ₁ (one degree beyond rule
+  EB-2's check point, read against EB-2's V and u only).
+- Then E_ii = −5E_B + D_B + X_B as in 8au (`eii_row.py` now takes D_B from DX-4 when DX-4 gives one), and claim P-119 is
+  updated. X_B keeps 8bc's remark (its plain-ladder tail may be longer than its u).
+- Closeness to anything published or to the lead is not a criterion; no comparison is made in this task until all my numbers are
+  pushed. I will not change the rule after its points are in.
