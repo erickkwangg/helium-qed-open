@@ -10,8 +10,14 @@ ea_p06c.b_vectors (only the function h changes).
   state1_from(state, x1)                the ops-style state of phi1 (coefficients x1 on phi's primitives, phi's E and norm)
   h1_values(state, state1, r1, r2, r, k)
   b_vectors(state, prims, quad, which="h1", state1=None, k=None)     b1 ("h1"), or E'_A's b ("h", the plumbing check)
+  kphi_values(state, r1, r2, r, k)      g = (P^2/2 - k) phi at the points (no delta term: phi has only cusps)
+  bl_vectors(state, prims, quad, gfun)  <chi_i| L0 g>, L0 = (T + E - V)/2 + 2Q (8bp), for the other reading of 7c:
+                                        E_i(`59` in the middle) - E_i(`61`) = 2<H_R G' L0 (P^2/2 - d_M E) phi> = 2 b_L^T c.
+                                        T in hermitian form, -(1/4) Int (lap1 + lap2) chi_i g: g ~ 1/r1 at a nucleus, so a
+                                        pointwise T g would miss its delta term; chi_i is in T's domain, so the form is exact.
 
-Tests: tests/test_r3c_ei_source.py (D62 against derive_ei_7c's Cartesian form of `62` on a made-up state; the plumbing).
+Tests: tests/test_r3c_ei_source.py (D62 against derive_ei_7c's Cartesian form of `62` on a made-up state; the plumbing;
+bl_vectors and kphi_values against exact matrices).
 No helium number here.
 """
 import math
@@ -105,4 +111,35 @@ def b_vectors(state, prims, quad, which="h1", state1=None, k=None, chunk=1500, Z
                                      - al[:, None] * x1 - be[:, None] * x2)
             f = f[0::2] + f[1::2]
             b += f @ (np.asarray(w, dtype=DT) * np.asarray(h, dtype=DT))
+    return b
+
+
+def kphi_values(state, r1, r2, r, k):
+    """g = (P^2/2 - k) phi = -(1/2)(grad1 + grad2)^2 phi - k phi at the points (phi normalized; derive_ei's identity (1))."""
+    p = ops.psi_partials(state, r1, r2, r)
+    c12 = (r1 * r1 + r2 * r2 - r * r) / (2 * r1 * r2)
+    sq = p["11"] + p["22"] + 2 * p["1"] / r1 + 2 * p["2"] / r2 + 2 * c12 * p["12"]
+    return (-0.5 * sq - k * p["0"]) / math.sqrt(state["norm"])
+
+
+def bl_vectors(state, prims, quad, gfun, chunk=1500, Z=2.0):
+    """<chi_i| L0 g> on the primitives prims, L0 = (T + E - V)/2 + 2Q, T in hermitian form; long double."""
+    run_ea.DT = DT
+    N = len(prims)
+    P = run_ea.prim_arrays(prims)
+    E = DT(state["E_str"]) if "E_str" in state else DT(state["E"])
+    r1q, r2q, rq, wq = quad
+    b = np.zeros(N, dtype=DT)
+    for order in (0, 1):
+        A1, A2 = (r1q, r2q) if order == 0 else (r2q, r1q)
+        for s in range(0, len(wq), chunk):
+            sl = slice(s, s + chunk)
+            r1, r2, r, w = A1[sl], A2[sl], rq[sl], wq[sl]
+            g = np.asarray(gfun(r1, r2, r), dtype=DT)
+            x1, x2, x3 = (np.asarray(v, dtype=DT) for v in (r1, r2, r))
+            f, _, _, _, lap1, lap2 = run_ea.basis_scalars(P, N, x1, x2, x3)
+            V = -DT(Z) / x1 - DT(Z) / x2 + 1 / x3
+            Qv = -DT(Z) / 4 * (1 / x1 + 1 / x2) + 1 / (2 * x3)
+            wg = np.asarray(w, dtype=DT) * g
+            b += (-(lap1 + lap2) / 4) @ wg + f @ (((E - V) / 2 + 2 * Qv) * wg)
     return b

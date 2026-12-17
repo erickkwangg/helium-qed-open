@@ -1,0 +1,106 @@
+"""R3c (blind checker), run 30: ei_source.bl_vectors and kphi_values (NOTES.md 8bq) against exact matrices. With g = psi,
+<chi_i|L0 g> (T in hermitian form) must equal 2 pi^2 [T/2 + (E/2) S - V/2 + 2Q] x^ from the exact S7 elements; and the plain
+integral of chi_i (P^2/2 - k) psi must equal 2 pi^2 (T + p1.p2 - k S) x^ (mpol's exact p1.p2). The wrong sign of the T part fails."""
+import math
+import os
+import sys
+
+import flint
+import numpy as np
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "helium", "checks", "r3c"))
+sys.path.insert(0, os.path.join(ROOT, "helium", "wavefunctions"))
+
+import ei_source as es  # noqa: E402
+import mpol  # noqa: E402
+import ops  # noqa: E402
+import recoil4  # noqa: E402
+import run_ea  # noqa: E402
+from integrals import to_fmpq  # noqa: E402
+from solver import Primitive, _Elements, build_matrices, hylleraas_set, lowest_eigenvalue  # noqa: E402
+
+pytestmark = pytest.mark.slow
+RESP = [(0, 0, 0, "5/2", "4/5"), (1, 0, 1, "5/2", "4/5"), (0, 1, 0, "3", "1"), (2, 0, 0, "10", "4/5"), (0, 0, 1, "1", "2")]
+Z = 2
+
+
+@pytest.fixture(scope="module")
+def setup():
+    omega = 3
+    basis = hylleraas_set(omega, "5/2", "4/5", triplet=True)
+    H, S = build_matrices(basis, Z, triplet=True)
+    E, x = lowest_eigenvalue(H, S, -2.1752, prec=256)
+    flint.ctx.prec = 256
+    xa = flint.arb_mat(x)
+    xSx = (xa.transpose() * flint.arb_mat(S) * xa)[0, 0]
+    prims = [[f.a, f.b, f.c, str(f.alpha), str(f.beta)] for f in basis]
+    groups = {}
+    for (a, b, c, al, be), v in zip(prims, [float(x[k, 0].mid()) for k in range(len(basis))]):
+        groups.setdefault((al, be), np.zeros((omega + 1,) * 3))[a, b, c] += v
+    st = {"groups": [(ops._frac(al), ops._frac(be), C) for (al, be), C in groups.items()], "E": float(E.mid()),
+          "E_str": E.str(40, radius=False), "norm": 2 * math.pi ** 2 * float(xSx.mid()), "omega": omega, "prims": prims}
+    resp = [Primitive(a, b, c, to_fmpq(al), to_fmpq(be)) for a, b, c, al, be in RESP]
+    el = _Elements(max(f.a + f.b + f.c for f in list(basis) + resp) + 2)
+    two_pi2 = 2 * flint.arb.pi() ** 2
+    xh = xa * (1 / (two_pi2 * xSx).sqrt())
+
+    def apply(elem):
+        out = []
+        for f in resp:
+            acc = flint.arb(0)
+            for j, g in enumerate(basis):
+                acc += flint.arb(elem(f, g) - elem(f, g.swapped())) * xh[j, 0]
+            out.append(acc * two_pi2)
+        return out
+    sv = apply(lambda f, g: el.pair(f, g)[0])
+    tv = apply(lambda f, g: el.pair(f, g)[1])
+    nv = apply(lambda f, g: el.pair(f, g)[2])
+    rv = apply(lambda f, g: el.pair(f, g)[3])
+    pv = apply(lambda f, g: mpol.pair(f, g, el))
+    Hq, Sq, Tq = recoil4.build_HST(basis)
+    Pq = mpol.build_P(basis, True)
+    k = (xh.transpose() * (flint.arb_mat(Tq) + flint.arb_mat(Pq)) * xh)[0, 0] * two_pi2
+    Ea = flint.arb(st["E_str"])
+
+    def exact_L(tsign=1):
+        return np.array([float((tsign * tv[i] / 2 + Ea / 2 * sv[i] - (-Z * nv[i] + rv[i]) / 2
+                                + 2 * (-flint.arb(Z) / 4 * nv[i] + rv[i] / 2)).mid()) for i in range(len(resp))])
+    exact_K = np.array([float((tv[i] + pv[i] - k * sv[i]).mid()) for i in range(len(resp))])
+    return st, [list(p) for p in RESP], exact_L, exact_K, float(k.mid())
+
+
+QUAD = dict(nR=8, nq=8, nr=16, graded0=8)
+
+
+def test_bl_vectors_against_exact(setup):
+    st, prims, exact_L, _, _ = setup
+    q = ops.rule(**QUAD)
+    g = lambda r1, r2, r: ops.psi_partials(st, r1, r2, r)["0"] / math.sqrt(st["norm"])  # noqa: E731
+    bl = np.array(es.bl_vectors(st, prims, q, g), dtype=float)
+    ref = exact_L()
+    assert np.max(np.abs(bl - ref)) < 1e-10 * np.max(np.abs(ref))
+    wrong = exact_L(tsign=-1)                       # control: the T part with the wrong sign
+    assert np.max(np.abs(bl - wrong)) > 1e-3 * np.max(np.abs(ref))
+
+
+def test_kphi_values_against_exact(setup):
+    st, prims, _, exact_K, k = setup
+    q = ops.rule(**QUAD)
+    P = run_ea.prim_arrays(prims)
+    N = len(prims)
+    bk = np.zeros(N, dtype=np.longdouble)
+    for order in (0, 1):
+        A1, A2 = (q[0], q[1]) if order == 0 else (q[1], q[0])
+        g = np.asarray(es.kphi_values(st, A1, A2, q[2], k), dtype=np.longdouble)
+        f = run_ea.basis_scalars(P, N, *(np.asarray(v, dtype=np.longdouble) for v in (A1, A2, q[2])))[0]
+        bk += f @ (np.asarray(q[3], dtype=np.longdouble) * g)
+    assert np.max(np.abs(np.array(bk, dtype=float) - exact_K)) < 1e-10 * np.max(np.abs(exact_K))
+    bk2 = np.zeros(N, dtype=np.longdouble)                 # control: k off by 1 per cent
+    for order in (0, 1):
+        A1, A2 = (q[0], q[1]) if order == 0 else (q[1], q[0])
+        g = np.asarray(es.kphi_values(st, A1, A2, q[2], 1.01 * k), dtype=np.longdouble)
+        f = run_ea.basis_scalars(P, N, *(np.asarray(v, dtype=np.longdouble) for v in (A1, A2, q[2])))[0]
+        bk2 += f @ (np.asarray(q[3], dtype=np.longdouble) * g)
+    assert np.max(np.abs(np.array(bk2, dtype=float) - exact_K)) > 1e-5 * np.max(np.abs(exact_K))
