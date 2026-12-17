@@ -1159,6 +1159,36 @@ Value and u (an estimate): V = F(14; n*; D4) + T_deg + T_d + T_psi; u = U_deg + 
 with U_psi = 2 s_max (small psi) or 2|s2| + |T_psi| (otherwise). The check points enter neither V nor u. No
 comparison is made in this task until all my numbers are pushed.
 
+## 5l. Outcome of rule EC-2 (run 8)
+
+Rule pushed in 5ad2d56 (00:20:02 UTC); its check points started at 00:20:05 (`ec_rule2.py points`, 8 minutes:
+S(16)'s b on the n = 10 D4 ladder, 510 functions; the b of the 103 functions the n = 11 ladder adds; subset solves);
+`out/ec_rule2_points.json`, `out/ec_rule2.json`, the new b in `out/b_vectors/`. Estimates, in units of mα⁶.
+
+**Outcome: E_C = -0.001 107 766, u = 6.9e-7 (an estimate). Every guard passes.** n* = 10.
+
+| Part | Value | Its part of u |
+|---|---|---|
+| F(14; 10; D4) | -0.001 107 360 32 | |
+| degree tail T_deg (power law, q = 3.94; the geometric one is -2.7e-7) | -4.05e-7 | 2 x 1.38e-7 + 4.05e-7 = 6.81e-7 |
+| depth tail T_d (ratio 0.254) | -5.1e-10 | 3.5e-9 |
+| psi (small: s_max = 2.78e-9 <= 0.1 x 6.81e-7) | 0 | 2 s_max = 5.6e-9 |
+| quadrature dq; d_noise | | 3.6e-15; 2.2e-10 |
+| V; u | **-0.001 107 766 05** | **6.91e-7** |
+
+The check points:
+- G9 psi: C16(10) = -0.001 107 360 84, so s3 = F(16) - F(14) = -5.2e-10, inside the bound 2 s_max = 5.6e-9. Noise 2.2e-10.
+- G10 degree: C11 = F(14; 11; D4) = -0.001 107 454 85, so the n = 11 step is -9.45e-8: it falls, it is smaller than the n = 10
+  step, and the point lies inside [V - u, F(10)]. Its noise, 1.0e-8, is 50 times that at n = 10 (b in double precision),
+  below the 0.1 u = 6.9e-8 the check allows, but above G1's 1e-9: so n = 11 could not have been a point of the value.
+- G11: the C11 matrix restricted to the n = 10 functions gives EC-1's F(14; 10; D4) exactly (difference 0), and the
+  re-solved S(14) has the stored energy string.
+
+Reading, after the outcome: the step ratio at n = 11 is 0.6845; the power law fitted at n = 10 (q = 3.94) predicted
+(10/11)^3.94 = 0.6869, a step of -9.49e-8 against the -9.45e-8 found. So the out-of-sample point supports the power-law
+tail, which is two thirds of u. The new psi step (-5e-10) is smaller than both earlier ones, so the psi direction is
+indeed tiny next to the degree tail. Not compared with anything yet.
+
 ## 5k. Run 8: a singular response function for E_B (route (b) of 5e, in variational form); a trial, criteria fixed before its points
 
 Method (`eb_sing.py`; tests `tests/test_r3c_eb_sing.py`). Write E_B's electron-electron source part as G_B2 = -2B/r³ with
