@@ -2565,6 +2565,8 @@ label `61` (H_R|φ⟩ = {−(E − V)²/2 − ... − p₁^i V^ij p₂^j}|φ⟩)
   singular.
 - Plan, when E_i is computed: evaluate the second term both ways, derive the difference in code (SymPy) and check it
   numerically, and say which one the comparison uses and why. No value depends on this note yet.
+- Run 30: the reading above is wrong. It assumed that `62` is the derivative of the operator `59`; it is the derivative of the
+  expression `61` (proved in SymPy, 8bp), so the middle H_R must be `61`. The plan to compute both ways stands.
 
 ## 6o. Run 16: trial LK-T5, what it is read for (fixed before its points; a diagnostic, no value)
 
@@ -4393,3 +4395,35 @@ S state f(r₁, r₂, r) in S form, from five identities proved in SymPy against
 (∇₁ + ∇₂)^j). Three controls fail (a factor 2 dropped, a sign flipped, V^ij's x^i x^j term dropped). The assembled `s_form` is linear
 in the five pieces, so they prove it; a direct symbolic check of the sum ran over ten minutes and was dropped. Not used for any
 number yet. Still to do in step (1): the 7c difference of the two readings of H_R.
+
+## 8bp. Run 30: which H_R acts on G′(P²/2)φ in E_i's second term, settled in SymPy (`derive_ei_7c.py`; step (1) of 8bo finished)
+
+Source: PYP16 v1 (`herecoil.tex`, fetched again on 2026-12-17 at 22:55 UTC); read in this run by line range only: 602 to 616
+(eq. labels `47`, `48`), 660 to 725 (section "Elimination of singularities" to `64`) and 864 to 878 (`Ei`, `Eii`). No number
+was in these lines.
+- `59` gives Q_M = −(1/4)[Z/r₁ + Z/r₂ − 2/r − 3(m/M)(Z/r₁ + Z/r₂)], so Q is P06's and **Q_M has its own recoil part,
+  δ_M Q = (3Z/4)(1/r₁ + 1/r₂)**. `48` gives δ_M H_A = −Z Σ_a p_a^i V^ij(r_a) P^j (the recoil Breit term, as 7b found; no other
+  m/M term). With λ = m/M, K = P²/2, k = ⟨K⟩ = δ_M E: O = H_A − {H − E, Q} (the operator `59`), R = the expression `61`,
+  dO = δ_M H_A − {K − k, Q} − {H − E, δ_M Q} (the derivative of the operator), D62 = the expression `62`, L₀ = (T + W)/2 + 2Q
+  with T = −(∇₁² + ∇₂²)/2, W = E − V.
+- `derive_ei_7c.py` proves, pointwise and for an arbitrary function f of the six coordinates (not only S states):
+  (I) O f − R f = −L₀(H − E) f; (II) dO f − D62 f = −L₀(K − k) f − [2δ_M Q − (K − k)/2](H − E) f. Method: r₁, r₂, r as
+  symbols with the chain rule; each coefficient of f's derivatives reduced modulo r_a² = x_a² + y_a² + z_a² to the zero
+  polynomial (exact: 1, r₁, r₂, r and their products are independent over the rational functions). Three controls fail: L₀ with
+  Q in place of 2Q; δ_M Q = 0 (Q_M without its recoil part); (II) without −L₀(K − k)f (the reading "`62` = dO φ"). The test also
+  shows that the reduction is needed (∇₁²(1/r₁) = 0 only after it) and that the operators carry fourth derivatives.
+  Tests `tests/test_r3c_derive_ei_7c.py` (7, 2 s).
+- Consequence, with (H − E)φ = 0 and (H − E)φ₁ = −(K − k)φ: d/dλ(H_R^λ φ_λ) = dO φ + O φ₁ = **D62 φ + R φ₁**. So `62` as printed is
+  the derivative of the expression `61` (dO φ differs from it by −L₀(K − k)φ, a function that is not zero), and the second and
+  third terms of `Ei` add up to the derivative of H_R^M φ_M only if **the middle H_R of the second term is the expression `61`**
+  acting on G′(P²/2)φ. That is my answer to the question in R3c's "Do", and it reverses run 16's reading (7c, now marked). With
+  the operator `59` there instead, E_i would change by 2⟨H_R G′ L₀(P²/2 − δ_M E)φ⟩ (from (I) on φ₁). Both are to be computed,
+  as 7c planned; the comparison will use `61`'s and report the other.
+- Not covered: delta-function terms at the nuclei, which no pointwise identity sees. For the triplet, δ³(r) terms vanish; the
+  nuclear ones are PYP16's own regularization, used as printed, as P06's `11` was for E′_A.
+- Route for E_i that follows (step (2) of 8bo): E_i = d/dλ of ⟨h_λ|G′_λ|h_λ⟩ with h₀ = Rφ (E′_A's P06-form source, `p06form.py`)
+  and h₁ = D62 φ + R φ₁ (D62 φ in S form from `derive_ei.py`; R φ₁ by `p06form.py` applied to φ₁). On the response basis with φ
+  projected out through the border u (u_i = ⟨χ_i|φ⟩): with Ac + μu = b, uᵀc = 0, A = ES − H, the stationary value is bᵀc and
+  its derivative is 2b₁ᵀc + cᵀ(K − kS)c − 2μ u₁ᵀc (b₁_i = ⟨χ_i|h₁⟩, u₁_i = ⟨χ_i|φ₁⟩, K the matrix of P²/2). The last term is
+  the change of the projector, −2⟨H_R⟩⟨φ₁|G′H_R⟩ in the continuum (μ → ⟨H_R⟩): it is new beside D_B and D_D, whose intermediate
+  states had another symmetry than φ. To be checked against a central difference before use.
