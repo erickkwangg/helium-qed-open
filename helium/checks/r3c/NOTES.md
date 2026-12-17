@@ -2400,3 +2400,17 @@ one- and two-loop corrections, and cites Eides, Grotch, Shelyuto, Phys. Rep. 342
 - Blindness: this check is not blind to the question. In run 1 (section 0) I saw that the lead's journal calls "a factor π in
   PYP16" an open question; I did not see which operator, nor the lead's conclusion. The check uses only PYP16, CODATA 2006,
   Eides et al. and SymPy.
+
+## 7b. Run 16: the recoil terms of H_B and H_C (and H_A) derived from PYP16's eq. label `07` (`derive_recoil_bc.py`, tests `tests/test_r3c_derive_recoil_bc.py`)
+
+The second check R3c's "Do" asks for before the recoil rows. PYP16 v1, eq. label `07` (the Breit–Pauli Hamiltonian with a
+moving nucleus), recoil part, in units of mα⁴: −(Z/2)(m/M) Σ_a [(r_a/r_a³ × P_I)·σ_a − p_a^i (δ^ij/r_a + r_a^i r_a^j/r_a³) P_I^j],
+with P_I = −Σ_a p_a = −P in the centre-of-mass frame (the paper's statement after that display).
+- SymPy: (1) the order of r_a/r_a³ and P in the cross product does not matter (ε^kij ∂_j(r_a^i/r_a³) = 0 with ∂ = ∇₁ + ∇₂);
+  (2) the spin part, as a 4 × 4 matrix in the two-electron spin space, equals the recoil terms printed in eq. labels `49` and
+  `50`, +(Z/2)(m/M)(r₁/r₁³ ± r₂/r₂³) × P · (σ₁ ± σ₂)/2, every component; (3) the spinless part equals `48`'s term
+  −(Z/2)(m/M)[p₁^i(δ^ij/r₁ + r₁^i r₁^j/r₁³) + (1 ↔ 2)]P^j; (4) for one electron the spin-orbit coefficient becomes
+  (Z/4)(1 + 2m/M). Controls: with P_I = +P, (2) and (3) fail.
+- **Found: the recoil terms of H_B and H_C, and of H_A, follow from eq. label `07` as printed, signs included.** This checks the
+  split of `07` into `48` to `50`; it does not check `07` itself against an outside source (its non-recoil part is P06's
+  H⁽⁴⁾, which my mα⁶ work already uses).
