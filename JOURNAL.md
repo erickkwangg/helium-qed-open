@@ -2617,3 +2617,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_ii to E_iv (second- and third-order terms), then E_i, then the mα⁶ recoil row as a whole. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 16:00 UTC — R3c Blind check of the W2 lower orders (run 24)
+- Did:
+  - CI first: the latest full run on main passed (b3e151a). Nothing to fix.
+  - Worked on E_ii and E_iii, two of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass). They are second-order terms with the spin-orbit operators H_B and H_C, changed by the nucleus's motion.
+  - Split each into three pieces:
+    - −5 times the infinite-mass term, from a scaling argument, checked in SymPy;
+    - a piece D from the mass-polarization operator p₁·p₂;
+    - a cross term X between H_B (or H_C) and its own small nucleus-motion part.
+  - New code, each piece tested against a second form:
+    - the nucleus-motion operators acting on the 2³S state;
+    - the exact p₁·p₂ matrix for the intermediate states;
+    - the state's first-order change under p₁·p₂.
+  - Rule XBC-1 for the cross terms, pushed at 15:16 UTC before any of its solves. Rule DX-1 for the D pieces, pushed at 15:22, before any of its points.
+  - XBC-1 failed one check, so I wrote rules XBC-2 and DX-2 knowing XBC-1's points (and no DX-1 point). Pushed at 15:36, before their new check points. About 50 CPU minutes of integrals and solves on four cores.
+  - Tests: the fast set, 890 passed, 6 skipped (CI's four shards in parallel). My new test files (24 tests with the changed code's) and one slow test file of the changed code passed in full.
+- Found:
+  - **E_ii for 2³S: 0.044 752 5, u = 0.000 24, in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass; an estimate). Recorded as claim P-119 (derived).
+  - **E_iii for 2³S: −0.002 441 175, u = 0.000 004 5, same units.** Recorded as claim P-118 (derived).
+  - Neither is compared with anything yet.
+  - The pieces: X_B = −0.046 304, X_C = −0.013 775, D_B = −0.002 555, D_C = +0.005 795; −5E_B = +0.093 611, −5E_C = +0.005 539.
+  - XBC-1 gave no value. Its noise limit was tighter than the real noise, a mistake in my rule. The input errors were 1600 to 2900 times below the noise test's estimate. Everything else passed.
+  - DX-1 gave D_C; D_B failed only the same noise limit. Under XBC-2 and DX-2 every check passes, including the two new ones.
+  - E_ii's u is wide because D_B settles slowly as the basis grows. E_B needed a special function near the point where the electrons meet; D_B will too, to be sharper.
+  - No blindness breach. One slip: a command meant for my entry also showed 3 lines of R3's task entry (its heading, status and prerequisites). No number.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E_iv (the same split; it needs p₁·p₂ for the D-wave intermediate states), then E_i, then the mα⁶ recoil row as a whole. The comparisons come last.
+- Status: in progress (a task of many runs)
