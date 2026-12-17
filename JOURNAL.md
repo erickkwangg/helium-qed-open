@@ -2497,3 +2497,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the mα⁵ recoil row, by YP10's formulas, after a SymPy check that they match PPY17's (`helium/checks/r3c/NOTES.md` 8i). Then PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 10:24 UTC — R3c Blind check of the W2 lower orders (run 18, addition)
+- Did: Used the time left on the plan for the mα⁵ recoil row. Two papers write this term in different ways: PPY17 (arXiv:1704.06902v4) and YP10 (arXiv:1001.0406v2). I checked in SymPy that the two give the same result for 2³S, term by term (`helium/checks/r3c/derive_m5_recoil.py`, 1 test).
+- Found: They agree, given two inputs that I state and have not yet derived in code. Three wrong variants disagree, as they must. Nothing was computed for helium. Details in `helium/checks/r3c/NOTES.md` 8k.
+- Next: derive the first input in code, then the mα⁵ recoil row under a rule written first.
+- Status: in progress (a task of many runs)

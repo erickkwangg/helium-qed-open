@@ -2803,3 +2803,8 @@ This is a reading to guide step 1 of 8i, not a derivation (CLAUDE.md: derivation
 - The −8 ln k₀ (Z²/3) of δ_M H⁽⁵⁾ is twice Z times −(4Z/3) ln k₀: by my reading the cross term of the nuclear and electron
   dipole currents, (1 + Zm/M)² to first order. Not part of δ_M ln k₀.
 If the SymPy check confirms this, E^(5,1) = −3𝓔⁽⁵⁾_∞ + (4Z/3)Σ⟨δ³⟩ + 𝓔₂ + 𝓔₃ for 2³S, and He⁺(1s) follows from the same formulas.
+Checked in SymPy later in run 18 (`derive_m5_recoil.py`, test `tests/test_r3c_derive_m5_recoil.py`): the bookkeeping holds. YP10's
+`E5log` + `E5nlog` equal PPY17's H⁽⁵⁾ for a triplet, and PPY17's 2⟨H⁽⁵⁾(E − H)'⁻¹δ_M H⟩ + ⟨δ_M H⁽⁵⁾⟩ equals YP10's 𝓔₁ + 𝓔₂ + 𝓔₃,
+given the two inputs above (the dilation by T, and δ_M ln k₀ = −1 + ln(k₀)_M per unit m/M), which the check takes as given.
+Three wrong variants differ (Q̃ without ln Z; δ_M ln k₀ without the −1; the T cross term with the opposite sign). Still to do
+before any point: derive input (i) in code (the dilation shift of ln k₀ from its definition, eq. label `bethe`).
