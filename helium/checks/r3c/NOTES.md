@@ -3849,3 +3849,18 @@ p₁·p₂ row and b₁ element, and the derivative's own coalescence function, 
 u too (steps +6.8e-6, +4.7e-6, ratio 0.69, on the plain ladder); there the fix is cheap, since the bordered space of EB-2 needs
 only one new element, ⟨χ_s′|δ_M H_B φ⟩. D_C and X_C sit on E_C's space, whose plain series converged fast (5i), so no change
 is expected there.
+
+## 8bd. Run 25: the derivative's own coalescence function, derived (`derive_dd_coal.py`; groundwork for rules DD-2 and DX-3, no value)
+
+The reading of 8ba, now in SymPy (tests `tests/test_r3c_derive_dd_coal.py`, each with a control that fails):
+(1) with R = (r₁ + r₂)/2 and r = r₁ − r₂, ∇₁·∇₂ = ¼∇²_R − ∇²_r and ∇₁² + ∇₂² = ½∇²_R + 2∇²_r, checked on every plane wave
+exp(a·R + b·r) with symbolic a, b (equal symbols mean equal constant-coefficient operators); a wrong R = r₁ + r₂ fails;
+(2) so the kinetic part of H + λp₁·p₂ is −¼(1 + λ)∇²_R − (1 − λ)∇²_r: the relative motion carries 1 − λ (the opposite sign of
+p₁·p₂ would give 1 + λ, the control). The singular part of the response answers the 1/r² part of the source with the relative
+kinetic term alone (derive_eb_coal.py, derive_ed_coal.py), and χ is linear in ψ, so χ_λ = χ[ψ + λφ₁]/(1 − λ) and
+dχ_λ/dλ = χ[φ₁] + χ[ψ] at λ = 0. A basis that holds χ[ψ] (E_B's χ_s′, E_D's family) therefore also needs χ[φ₁] for D_B and D_D.
+What rules DD-2 and DX-3 need, in order: (a) p₁·p₂ − k between the plain functions and each coalescence function, by Green's
+identity with the p₁·p₂ channels of the plain functions (de.mp_couplings, pe.MP_action) evaluated at the quadrature points, tested
+against the exact matrices; (b) the same between coalescence functions, by the gradient form of `tests/test_r3c_de_mp_grad.py`;
+(c) b₁ of each coalescence function (its source element with φ₁); (d) the family built on φ₁ (χ_s′[φ₁]; g_j χ_y[φ₁], g_j χ_z[φ₁])
+with all of E_B's or E_D's elements (a, α, β) plus (a) to (c); (e) a trial, then the rules.
