@@ -2528,3 +2528,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: The method is clean: two step sizes give the same answer to 6.5 × 10⁻¹⁰. ln(k₀)_M is small and positive, near 0.0047 per unit of m/M (for orientation only, not a value). But it settles slowly as the basis grows: the last step shrank only to 0.8 of the one before. So the rule needs the larger bases and a careful allowance for the rest. Nothing compared.
 - Next: rule LK-M1 for ln(k₀)_M on the larger bases, written knowing these trials; then the row.
 - Status: in progress (a task of many runs)
+
+## 2026-12-17 12:24 UTC — R3c Blind check of the W2 lower orders (run 20)
+- Did:
+  - CI first: the latest full run on main passed (55c495c). Nothing to fix.
+  - Worked on ln(k₀)_M, the change of the Bethe logarithm under the mass-polarization operator p₁·p₂. It is the last missing number of the mα⁵ recoil row.
+  - Run 19's trials had found it settling slowly as the basis grew. I guessed why: the basis lacked one kind of function near the nucleus, the one p₁·p₂ needs. I wrote that guess and what would confirm it, and pushed it at 11:35 UTC before testing.
+  - Tested it with a basis that adds those functions (trial LKM-T3, two small points).
+  - Wrote a faster way to compute ln(k₀)_M: one linear solve per photon energy instead of two. Tested it on a toy case, and on two earlier points, before any rule used it.
+  - Wrote rule LK-M1 for the value and pushed it at 11:47 UTC, before its eight new points. Computed them (about 35 minutes on four cores).
+  - Tests: the fast set, 827 passed, 6 skipped (14 minutes, sharing the CPU). My new test files and those of the code I changed (19 tests) passed in full.
+- Found:
+  - **The guess was right at first.** The added functions moved ln(k₀)_M by −0.000 091, 3.5 times the last basis step.
+  - The faster method matches the old one to 2 × 10⁻¹¹ and 2.5 × 10⁻¹⁰ on the two earlier points.
+  - **Rule LK-M1 gives no value.** Two checks fail. With basis size the values go down, then up (+0.000 033), then down again (−0.000 005). A denser set of steep functions moves the value more at the larger basis (−0.000 022) than at the smaller (+0.000 002). I did not change the rule.
+  - The other five checks pass. The added functions matter less as the basis grows: −0.000 091, −0.000 025, then −0.000 004.
+  - For orientation only, not a value: ln(k₀)_M ≈ 0.004 78 per unit m/M. Every basis tried at the larger sizes lands between 0.004 781 and 0.004 791.
+  - So there is still no mα⁵ recoil row, and no new claim. Nothing was compared with the lead or a published value.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: rule LK-M2, written knowing all these points (`helium/checks/r3c/NOTES.md` 8z). Base on the largest new point, with three new checks (a denser set of steep functions at the base basis size, a second integration cut-off, and the added functions on the denser set). Then the row. Then PYP16's E_i to E_vii and the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)

@@ -137,6 +137,13 @@ v2 (eq. labels `MP`, `H4`, `fsrec`, `E5log`, `E5nlog`, `Q`, `rcube`, `bethe`, `E
 the start of its 1/r³ appendix) and EGS = arXiv:hep-ph/0002158v1 (Table VIII, the S-state α(Zα)⁴ total display after `pol3lamb`,
 `diracslope`, `totrecza5lamb`).
 
+**Run 20 (2026-12-17, from 11:28 UTC): no new breach.** I listed the journal's last 15 headings (all R3c's) and printed lines
+2378 to the end (R3c's entries, runs 13 to 19). Of TASKS.md I printed the headings, then `sed -n 828,835p` (R3c's entry only;
+the tool saved it to a file and showed its first 2 KB), then the end of R3c's entry. Of CLAIMS.md I printed only the claim IDs
+(`grep -o`, the highest is my P-113), the count of lines naming R3c, my own rows P-110 to P-113 (first 400 characters) and the
+file's header. I opened no file of `helium/w2/` or `tests/test_w2_*.py`; the fast set ran them with `-q`, and I read only its
+counts. No paper was read in this run.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -3076,7 +3083,7 @@ not change the rule.
 - Points (M4; M3 in brackets): X5 = 0.004 787 916 (0.004 787 353), X6 = 0.004 783 060 (0.004 782 951), W4 = 0.004 781 656
   (0.004 783 540), H4 = 0.004 847 523, H5 = 0.004 790 752, P10 = 0.004 814 480 (ψ step at ω = 5: +1.65e-6; M3 +1.84e-6),
   K5 = 0.004 801 443 (K₀ = 3000 minus K₀ = 10⁴ on T1d at ω = 5: −1.14e-5).
-- The derivative path's ln k₀ at λ = 0 equals run 16's stored points to every printed digit at T1d ω = 4 (4.364 910 440 636) and T1h
+- The derivative path's ln k₀ at λ = 0 equals run 16's stored points to every printed digit at T1d ω = 4 (4.363 910 440 636) and T1h
   ω = 4 and 5 (4.364 048 025 016, 4.364 035 545); on T1dx at ω = 6 it is 4.364 035 987 (M4).
 - The swapped pairs' effect, X − F, falls fast: −9.07e-5, −2.49e-5, −3.83e-6 at ω = 4, 5, 6 (ratios 0.27, 0.15). The T1dx point
   at ω = 4 is the odd one: it lies 2.9e-5 below X6, while W4 (looser powers at ω = 4) lies 1.4e-6 from X6.
