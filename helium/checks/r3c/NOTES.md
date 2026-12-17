@@ -2444,3 +2444,24 @@ at 08:21:20 UTC (integrals only).
   ω = 4: does it fall with ω?; (3) the ⟨p²⟩ gaps; (4) M3 − M4 at each point.
 - Why: a rule LK-2 needs the density direction measured where its base is, or a basis that separates it from ω (for example
   steep functions with fewer powers of r₂ on a denser ladder). Nothing here is a value.
+
+## 6n. Outcome of rule LK-1 (run 16)
+
+`out/lk_rule1.json` (`lk_rule1.py`); new points in `out/lk_T1d_psi8_om7_p320_n48_K{10000,3000}.json`,
+`lk_T1d_psi8_om8_p320_n48_K10000.json`, `lk_T1h_psi8_om4_p320_n48_K10000.json`, `lk_T1d_psi12_om5_p320_n48_K10000.json`,
+`lk_T1d_psi8_om4_p320_n{64,48}_K10000.json`. Solves started at 08:10:02 UTC, after the rule was pushed (08:09:52).
+**No value: G3 fails.** The √2 ladder T1h at ω = 4 lies 1.376e-4 above T1d (M4), more than a tenth of the step from the ratio-4
+ladder (1.033e-3 at ω = 4), which G3 allows. The density step at ω = 4 is six times the ω = 6 step on T1d and 58 times the ω = 7
+step. Every other guard passes:
+- G1: ω steps on T1d (M4, K₀ = 10⁴) +1.017e-4, +2.276e-5, +2.39e-6 (ratios 0.224, 0.105).
+- G2: at ω = 7, M3 − M4 = 2.38e-6 (limit 2.69e-6) and M4(3000) − M4(10⁴) = 5.88e-6 (limit 6.95e-6).
+- G4: S(12) − S(10) at ω = 5 is −2.4e-8 (M4; M3 −4.1e-8), inside U_ψ = 1e-7.
+- G5: 64 nodes change ln k₀ by −4.6e-10. G6: this run's code reproduces run 15's F4 to all 15 printed digits (M2, M3, M4).
+- G7: the largest rounding bound is 7.7e-58 (arb radii of f at most 2.6e-67).
+- G8: the ⟨p²⟩ gaps at ω = 4 to 8 are 1.36e-5, 1.23e-6, 8.7e-8, 1.66e-8, 2.9e-9 (each below the one before).
+- G9: C8 (ω = 8, N = 890) = 4.364 037 788 (M4; M3 4.364 040 104): s8 = +4.83e-7, 0.20 of s7, inside V ± u.
+- Rejected numbers, not a value: V = F7 + T_ω = 4.364 037 722 (T_ω = +4.2e-7, the power-law tail), u = 2.86e-4, of which 2.75e-4 is U_lad (`V_if_passed`, `u_if_passed`).
+- M1 (diagnostic): its free ln k/k² coefficient per unit D is −6.99 at ω = 7 (K₀ = 10⁴), the same as the hydrogen-like Z = 2 fit
+  on the same window (6b's run: −223.6/32 = −6.99). So helium's f(k) is consistent with the fixed −2Z²D of M2 to M4.
+- Reading: on T1d the ω series converges fast (last ratio 0.105), but to a limit that the ladder sets. The density direction is
+  the larger error, at least at ω = 4. Whether it shrinks with ω is what trial LK-T5 (6o, 6p) measures.
