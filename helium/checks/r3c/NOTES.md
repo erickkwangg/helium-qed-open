@@ -4921,3 +4921,27 @@ it printed anything; `load` now converts every number with float, and the test's
 - Alternative, **not a value** (c₈ and c₉ as printed, 8ah): −11.718 958.
 - Reading: the row is the E_vii row plus a small remainder (+0.148), which is E_i's 1.19 against the near cancellation of E_v and
   E_vi (−1.10). Not compared with anything. **Not blind** (8cf: in run 1 I saw the lead's row). Recorded as claim P-125 (derived).
+
+## 8ch. Run 34: plan for the comparisons (a reading; nothing compared, no reference value opened)
+
+With P-125 pushed, every number the "Do" list asks of me has a value (trial EI-T1b, 8ce, is a diagnostic, not a compared
+number). What the comparisons need, in this order, each step pushed before the next opens anything new:
+1. **My column, fixed first.** A script collects every value of mine with its u, units and row convention (He(2³S) minus
+   He⁺(1s), or the atom alone) from my rules' output files, with its claim: the infinite-mass mα⁶ terms in P06's Table II layout
+   and E⁽⁴⁾ (P-110, `m6_total.py`), ln k₀ and the mα⁵ row (P-110), ε₁ and ε₂ (P-112), E^(4,1) (P-113), the mα⁵ recoil row and
+   ln(k₀)_M (P-114), E_i to E_vii and the mα⁶ recoil row (P-115 to P-118, P-121, P-122, P-124, P-125). Committed before any
+   lead or published value is opened.
+2. **Blindness per term**, written into that column from section 0's breach list (for example: breach 1, E_i and the mα⁶
+   recoil row; breach 3, the lead's mα⁶ total, mα⁵ total, ln k₀ and two recoil rows; breach 8, E_v and E_vi; run 28, E_iv;
+   breaches 7 and 10, E_vii), read in full before the table is made, not from memory.
+3. **Published values beyond P06 Table II** (T-003 is checked): re-transcribe blind, from the arXiv LaTeX sources (versions
+   recorded), every published value R3 compares with (the mα⁵ terms, the recoil rows of PYP21's sixth table, any ε's), commit,
+   and only then open the lead's transcriptions and compare the two by script, as for P06 (S4, T-003).
+4. **Units and conventions** by script only (MHz or mαⁿ, m/M or μ/M, sign of the row), with every constant cited.
+5. **The table** (`compare_r3c.py`), PREREGISTRATION.md section 2's rule per term and per total: agree if |ours − ref| ≤ U,
+   U = u(ours) + u(ref); disagree only if > 3U; in between, refine and claim nothing. Against the lead's claimed values and
+   against the published ones, each row with its blindness status; then the "Checked by" cells of R3's claims, and a journal
+   entry saying which claims can move to `reproduced` and which cannot (not blind, or in between), and why.
+- **Step 1 done (run 34, 03:32 UTC):** `checker_column.py` writes `out/checker_column.json`, 29 terms with value, u, units, row
+  convention, claim and source file, from my own output files only (tests `tests/test_r3c_checker_column.py`, 3, made-up files).
+  Its `blind` field stays empty until step 2. Every value equals the one its claim states. No reference value was opened.

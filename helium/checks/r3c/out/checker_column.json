@@ -1,0 +1,295 @@
+{
+ "what": "R3c's column of the comparison table (NOTES.md 8ch step 1); my values only, estimates except -E_Dirac",
+ "rows": [
+  {
+   "term": "E_Q",
+   "value": 13.05210909418127,
+   "u": 3.203755465364111e-07,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E'_A",
+   "value": -17.1898173643064,
+   "u": 0.0002174822167041561,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E_B",
+   "value": -0.018722215302165612,
+   "u": 3.168575440176832e-06,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E_C",
+   "value": -0.0011077660514150186,
+   "u": 6.906736091672841e-07,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E_D",
+   "value": -0.0038488148680345126,
+   "u": 3.3324375111601492e-06,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "-E_Dirac(He+)",
+   "value": 4.0,
+   "u": 0.0,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E_R1",
+   "value": 3.6253976544685145,
+   "u": 6.606051599078455e-07,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E_R2",
+   "value": 0.03233074892430865,
+   "u": 5.891177073946707e-09,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^6 Subtotal",
+   "value": -0.16138706634674446,
+   "u": 0.00022499427881119677,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^6 Total",
+   "value": 3.4963413370460787,
+   "u": 0.00022566077514817856,
+   "units": "m alpha^6",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m6_total.json",
+   "blind": null
+  },
+  {
+   "term": "E^(4) (spin-independent Breit-Pauli)",
+   "value": -2.1644779900978293,
+   "u": 5.452550411177981e-08,
+   "units": "m alpha^4",
+   "convention": "He(2³S) alone",
+   "claim": "P-110",
+   "source": "results_m6.json",
+   "blind": null
+  },
+  {
+   "term": "ln k0",
+   "value": 4.364037957,
+   "u": 7.806622634e-06,
+   "units": "1",
+   "convention": "He(2³S) alone",
+   "claim": "P-110",
+   "source": "out/lk_rule2.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^5 row A",
+   "value": -0.908536063661,
+   "u": 5.51783815522e-05,
+   "units": "m alpha^5",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m5_row.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^5 row B (of ln alpha^-2)",
+   "value": 0.251282881992,
+   "u": 4.57877409111e-08,
+   "units": "m alpha^5",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-110",
+   "source": "out/m5_row.json",
+   "blind": null
+  },
+  {
+   "term": "eps1 = <p1.p2>",
+   "value": 0.00744213071016,
+   "u": 4.28884467569e-11,
+   "units": "m alpha^2 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-112",
+   "source": "out/mp_rule1.json",
+   "blind": null
+  },
+  {
+   "term": "eps2 = eps''(0)/2",
+   "value": -0.0574965019459,
+   "u": 3.44884703983e-10,
+   "units": "m alpha^2 per unit (m/M)^2",
+   "convention": "He(2³S) alone",
+   "claim": "P-112",
+   "source": "out/mp_rule1.json",
+   "blind": null
+  },
+  {
+   "term": "E^(4,1)",
+   "value": 0.08918521328783768,
+   "u": 1.0016796672118744e-06,
+   "units": "m alpha^4 per unit m/M",
+   "convention": "He(2³S) minus He⁺(1s) (He⁺ part 0)",
+   "claim": "P-113",
+   "source": "out/r4_rule3.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^5 recoil row A1",
+   "value": 3.78630491924,
+   "u": 0.000659523123502,
+   "units": "m alpha^5 per unit m/M",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-114",
+   "source": "out/m5r_row.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^5 recoil row B1 (of ln alpha^-2)",
+   "value": -0.616617744194,
+   "u": 1.9626217801e-07,
+   "units": "m alpha^5 per unit m/M",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-114",
+   "source": "out/m5r_row.json",
+   "blind": null
+  },
+  {
+   "term": "ln(k0)_M",
+   "value": 0.00478325155,
+   "u": 8.51657e-05,
+   "units": "per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-114",
+   "source": "out/lkm_rule2.json",
+   "blind": null
+  },
+  {
+   "term": "E_i",
+   "value": 1.1900634639663323,
+   "u": 0.0008317580868147156,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-124",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_ii",
+   "value": 0.044459871676532724,
+   "u": 2.465591443830291e-05,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-121",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_iii",
+   "value": -0.0024411749920386985,
+   "u": 4.479751003779032e-06,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-118",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_iv",
+   "value": 0.018486653031127606,
+   "u": 1.711023308681233e-05,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-122",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_v",
+   "value": -58.04806087183342,
+   "u": 7.520461480226004e-07,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-116",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_vi",
+   "value": 56.94568794034418,
+   "u": 2.5363441570995164e-06,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-117",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_vii",
+   "value": -400.89780379,
+   "u": 3.79840534572e-06,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) alone",
+   "claim": "P-115",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "E_vii row",
+   "value": -14.142955173000018,
+   "u": 3.79840534572e-06,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-115",
+   "source": "out/m6r_row.json",
+   "blind": null
+  },
+  {
+   "term": "m alpha^6 recoil row",
+   "value": -13.994759290807307,
+   "u": 0.0008850907809944521,
+   "units": "m alpha^6 per unit m/M",
+   "convention": "He(2³S) minus He⁺(1s)",
+   "claim": "P-125",
+   "source": "out/m6r_row.json",
+   "blind": null
+  }
+ ]
+}
