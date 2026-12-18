@@ -80,8 +80,23 @@ Which row is the project's: if the rule gives a value, it is the project's E_i (
 one more basis); rule 2's row stays in the table under its name. If it gives none, rule 2's row
 stays the project's and the notes say why. The m alpha^6 recoil row (the seven parts together) is
 not formed again in this run; the notes say what the new E_i would do to it.
-Comparison: after the value is pushed, a new row 'E_i of E^(6,1), R3d' of compare_w2.py, against
-the same target record as rule 2's row (PYP16 Table 3, row E_i), under PREREGISTRATION.md section 2.
+Comparison: after the value is pushed, a new row 'E_i, R3d' of compare_w2.py, against the same
+target record as rule 2's row (PYP16 Table 3, row E_i), under PREREGISTRATION.md section 2.
+
+ADDENDUM, written at 05:51 UTC while the rows were running, before any row had finished or been
+read, and pushed then.
+- What the rule above did not cover: rounding in the functions at the points. They are formed in
+  double precision from 1316 primitives whose coefficients cancel, and the noise test moves the
+  vectors only, so it cannot see that rounding (NOTES.md 16d found this kind of effect at Omega = 14
+  and none above 2e-9 at Omega = 12, for run 9's sums, not for these). An error of N at kappa = +-h
+  enters M a hundredfold.
+- The measure: d = |N(o12_n10_rest) - run 9's stored row of Omega = 12, order 10|. The two are the
+  same sum on the same basis and order by two code paths that form the functions differently, so
+  their distance holds the rounding of both (and whatever else separates them).
+- The change: u(X_Y) gains the term d, and u(M) gains the term 100 d. Nothing else changes; u can
+  only grow by it. The guard on the same distance (2e-6) stays.
+- Also corrected here: the comparison row is named 'E_i, R3d' (the docstring first said
+  'E_i of E^(6,1), R3d'; compare_w2.py was prepared with the short name in 6f42852).
 """
 
 import argparse
@@ -350,13 +365,15 @@ def apply_rule3(new, stored, ea_prime, u_ea_prime, e4, run9_o12_n10, run9_o10_n1
     u_x = {"basis": 2 * (abs(x - s10["X_Y_both"]) + r_x),
            "forms": max(abs(row["X_Y_right"] - x), abs(row["X_Y_left"] - x)),
            "quadrature": abs(s10["X_Y_both"] - s10_8["X_Y_both"]),
-           "noise": row["noise"]["largest"]["X_Y_both"]}
+           "noise": row["noise"]["largest"]["X_Y_both"],
+           "point values (addendum)": abs(row["N_transformed"] - run9_o12_n10)}
     u_m = {"basis": 2 * (abs(m3["o12_n10"] - m3["o10_n10"]) + r_n / h),
            "five-point": abs(m5_8 - m3["o8_n8"]),
            "quadrature": abs(m3["o10_n10"] - m3["o10_n8"]),
            "noise": new["o12_n10_k1"]["noise"]["largest"]["N_transformed"] / h,
-           "stretching": abs(m3["o12_n10"]) * stretch_error}
-    u_xy = max(u_x["basis"], u_x["forms"]) + u_x["quadrature"] + u_x["noise"]
+           "stretching": abs(m3["o12_n10"]) * stretch_error,
+           "point values (addendum)": abs(row["N_transformed"] - run9_o12_n10) / h}
+    u_xy = max(u_x["basis"], u_x["forms"]) + u_x["quadrature"] + u_x["noise"] + u_x["point values (addendum)"]
     u_mm = sum(u_m.values())
     out.update({"X_Y": x, "u_X_Y": u_xy, "u_X_Y_terms": u_x, "M": m3["o12_n10"], "u_M": u_mm, "u_M_terms": u_m,
                 "M3": m3, "M5_omega8": m5_8, "X_Y_stored_o10_n10": s10["X_Y_both"],

@@ -153,6 +153,21 @@ def test_fed_the_stored_rows_the_rule_returns_rule_2s_value_and_only_the_stored_
     assert out["u_M_terms"]["stretching"] == pytest.approx(two["u_M_terms"]["stretching"])
     assert out["u"] == pytest.approx(u_ea + out["u_X_Y"] + out["u_M"])
     assert out["u_M"] == pytest.approx(sum(out["u_M_terms"].values()))
+    # the addendum's terms are zero here: the made-up row at rest sits on run 9's row
+    assert out["u_X_Y_terms"]["point values (addendum)"] == 0.0 and out["u_M_terms"]["point values (addendum)"] == 0.0
+
+
+def test_the_addendum_adds_the_distance_from_run_9s_row_and_a_hundred_times_it():
+    stored = _stored()
+    run9 = _inputs()[3]
+    base = _rule(_made_up_new(stored, run9), stored)
+    new = _made_up_new(stored, run9)
+    new["o12_n10_rest"]["N_transformed"] -= 4e-9
+    out = _rule(new, stored)
+    assert out["value"] == base["value"]                # N at rest enters no value
+    assert out["u_X_Y_terms"]["point values (addendum)"] == pytest.approx(4e-9, rel=1e-6)
+    assert out["u_M_terms"]["point values (addendum)"] == pytest.approx(4e-7, rel=1e-6)
+    assert out["u"] - base["u"] == pytest.approx(4e-9 + 4e-7, rel=1e-6)
 
 
 def test_a_step_from_the_stored_basis_and_the_noise_enter_u_as_the_rule_says():
