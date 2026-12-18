@@ -1,0 +1,52 @@
+{
+ "omega": 12,
+ "N": 658,
+ "quadrature_n": 10,
+ "t": "0",
+ "kappa": "1/100",
+ "arithmetic": "longdouble",
+ "E": "-2.175160702035966721324894",
+ "E_rest": "-2.175229378236790649823721",
+ "dE": 2.1826715089428093,
+ "norm_ratio": 0.9999999999940528,
+ "ortho_check": 3.8082612769096954e-23,
+ "mean_D_R": -2.1640600641823484,
+ "mean_D_R_vector": -2.1640600641694903,
+ "mean_g_R": -4.4690311210235134e-11,
+ "N_plain": -16.384424053678273,
+ "N_second_order": -0.03889959775397837,
+ "U_R_f_R": 16.97526895700807,
+ "U_R_g_R": 16.800846817937206,
+ "N_transformed": -17.188590693832907,
+ "seconds_row": 727,
+ "noise": {
+  "eps": 1e-18,
+  "draws": 3,
+  "changes": {
+   "N_transformed": [
+    -1.009723860079248e-09,
+    3.441371632106893e-10,
+    -2.1336461486498592e-09
+   ]
+  },
+  "largest": {
+   "N_transformed": 2.1336461486498592e-09
+  }
+ },
+ "noise_reported": {
+  "eps": 1e-17,
+  "draws": 3,
+  "changes": {
+   "N_transformed": [
+    -2.8789955308639037e-08,
+    -7.006015323440806e-09,
+    -9.04806043422468e-08
+   ]
+  },
+  "largest": {
+   "N_transformed": 9.04806043422468e-08
+  }
+ },
+ "seconds": 820,
+ "label": "recoil_e6_i_ld.point_ld: one point of the sums of E_i's split for helium 2^3S with the vectors over the basis in long double (estimates; no value by itself)"
+}

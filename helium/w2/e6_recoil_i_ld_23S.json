@@ -1,0 +1,111 @@
+{
+ "state": "2^3S",
+ "label": "E_i of the alpha^6 m^2/M recoil correction of helium 2^3S by rule 3 (recoil_e6_i_ld.py; task R3d, item 1): Omega = 12, order 10, vectors over the basis in long double; estimates; preregistered work, not blind. 'values' is present only if the rule gives a value",
+ "rule_outcome": {
+  "missing": [],
+  "guards": {
+   "G1 control": true,
+   "norm": true,
+   "orthogonal": true,
+   "<D_R> = E4": true,
+   "run 9's row of Omega = 12, order 10": true,
+   "stretching law": true
+  },
+  "value": 1.1900512808934849,
+  "control": {
+   "found": {
+    "N at rest": -4.472866521609831e-12,
+    "N at kappa = +h": 3.730349362740526e-12,
+    "X_Y at rest": 2.248867758680717e-12
+   },
+   "limits": {
+    "N at rest": 3.450784191727507e-08,
+    "N at kappa = +h": 3.673834214623639e-08,
+    "X_Y at rest": 3.512021251594888e-08
+   },
+   "holds": true
+  },
+  "checks": {
+   "norm": 6.0568217108425415e-12,
+   "orthogonal": 3.9127133620026815e-23,
+   "<D_R> - E4": 2.9025672532156932e-08,
+   "N(o12_n10_rest) - run 9's row": -8.996074996048264e-10,
+   "N(stored o10_n10_rest) - run 9's row of Omega = 10": -7.342865870896276e-09,
+   "N(o12_n10_rest) - E'_A": 9.580539028775092e-08,
+   "stretching law, relative error": 4.366014694112685e-06
+  },
+  "X_Y": -16.12889244414816,
+  "u_X_Y": 3.171105438326549e-05,
+  "u_X_Y_terms": {
+   "basis": 1.214864880694222e-06,
+   "forms": 2.846365657660499e-05,
+   "quadrature": 3.2457452618928073e-06,
+   "noise": 7.529372680892266e-10,
+   "point values (addendum)": 8.996074996048264e-10
+  },
+  "M": 0.1291286920416468,
+  "u_M": 2.8098460212092563e-05,
+  "u_M_terms": {
+   "basis": 2.228399154091676e-05,
+   "five-point": 4.125732111504021e-06,
+   "quadrature": 8.216334279609327e-07,
+   "noise": 2.1336461486498592e-07,
+   "stretching": 5.637777668853817e-07,
+   "point values (addendum)": 8.996074996048264e-08
+  },
+  "M3": {
+   "o12_n10": 0.1291286920416468,
+   "o10_n10": 0.12913616020320262,
+   "o10_n8": 0.12913698183663058,
+   "o8_n8": 0.1289570190587952
+  },
+  "M5_omega8": 0.1289528933266837,
+  "X_Y_stored_o10_n10": -16.12889301646039,
+  "X_Y_forms": {
+   "plain": -16.112479899836398,
+   "right": -16.128863980491584,
+   "left": -16.128881672458444,
+   "both": -16.12889244414816
+  },
+  "X_d": -17.393609863839337,
+  "X_b": -1.264717419691178,
+  "N_rest": -17.18981493719461,
+  "N_k1": -17.188590693832907,
+  "N_k-1": -17.19117326767374,
+  "E_A_prime": -17.189815033,
+  "u_E_A_prime": 1.36e-06,
+  "noise_reported": {
+   "X_Y at rest": 7.616015906819484e-08,
+   "N at rest": 5.969860694676754e-08,
+   "N at kappa = +h": 9.04806043422468e-08,
+   "eps": 1e-17
+  },
+  "noise_rule": {
+   "X_Y at rest": 7.529372680892266e-10,
+   "N at rest": 9.862617389444495e-10,
+   "N at kappa = +h": 2.1336461486498592e-09,
+   "eps": 1e-18
+  },
+  "u": 6.116951459535805e-05
+ },
+ "values": {
+  "E_i": "1.1900512809",
+  "X_Y": "-16.1288924441",
+  "M": "0.1291286920"
+ },
+ "u": {
+  "E_i": "6.12e-05",
+  "X_Y": "3.17e-05",
+  "M": "2.81e-05"
+ },
+ "recoil_row_effect": {
+  "stored_sum": -11.718969524,
+  "stored_u": 0.000509,
+  "sum": -11.718976419806516,
+  "u": 0.00015716951459535805,
+  "stored_kHz": -29.97589639209052,
+  "stored_u_kHz": 0.00130196867841723,
+  "kHz": -29.9759140308412,
+  "u_kHz": 0.0004020231536447856
+ }
+}
