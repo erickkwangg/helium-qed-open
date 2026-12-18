@@ -53,6 +53,25 @@ STATEMENT, written and pushed before any long-double row was computed (R3d run 1
   blind checker's statement that its own values of both agree with the published ones (journal,
   R3c run 35). I expect the new row to lie within about 1e-9 of the stored row of Omega = 16.
   Nothing of this run's long-double code had been run on any basis when this was pushed.
+
+ADDENDUM, written after the rule's outcome and its comparison had been seen (same run, 05:12 UTC),
+and pushed before any long-double piece of Omega = 16 was computed.
+- What the statement did not think through: the stored row of Omega = 16, the row u is taken
+  against, has a rounding error of its own, and nobody has measured it. Scaled with the
+  self-checks between the stored rows of Omega = 14 and 18 it lies somewhere between 1e-10 and
+  3e-9 in E4 (about three times that in E_Q): as large as the step that gives u (3.5e-10 in E4,
+  1.4e-9 in E_Q), or larger. One sign of it: in both quantities the step from Omega = 14 to 16
+  and the step from 16 to 18 have opposite signs.
+- What is computed: the row of Omega = 16 in long double, by the same pipeline as the other two.
+- What is done with it, decided now: the value does not change (the long-double row of
+  Omega = 18). u becomes the LARGER of (a) the u of the statement, already pushed, and (b) the
+  same rule with the long-double row of Omega = 16 in place of the stored one. So the addendum
+  can widen u and cannot narrow it. Both are printed. If a piece of the row is missing, u stays
+  (a) and the notes say that the question is open.
+- Reported, not a guard: the four self-checks of the new row, and long double minus double.
+- Seen before this was written: everything in the statement's list; the rule's outcome
+  (eq_23S_ld.json as pushed in 0d4a35b); and both new rows of compare_w2_output.txt, 'agree' with
+  differences +3.28e-4 MHz and +6.2e-8. A larger u cannot change either verdict.
 """
 
 import argparse
