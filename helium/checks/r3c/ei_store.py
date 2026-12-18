@@ -4,6 +4,7 @@ Integrals only: no response system is solved here and no value of E_i is formed.
   fo M          psi = S(M) (cache/2S3_single_M.json, solve_states.py): k = <P^2/2> and x1, psi's first-order change under
                 P^2/2 = T + p1.p2 (recoil4.responses on psi's own basis, 512 bits), exactly as ei_trial1.py does;
                 written to out/ei_fo_M.json (x1 to 40 digits, k to 30).
+  merge M KIND  add the chunk-range files of a store into the whole file (they must tile all 3936 chunks).
   store M KIND [LO HI]
                 b (E'_A's source h, p06form) and b1 (h1 = D62 psi + R psi1, ei_source with the corrected D62 of 8bu) on the
                 primitives of KIND, by ei_source.b_all's values-only pass over 4 processes, quadrature ladder4, chunks [LO, HI)
@@ -56,8 +57,11 @@ def fo(m):
     basis = [Primitive(a, b, c, to_fmpq(al), to_fmpq(be)) for a, b, c, al, be in prims]
     Hq, Sq, Tq = recoil4.build_HST(basis)
     Pq = mpol.build_P(basis, True)
+    flint.ctx.prec = 512          # parse x at full precision: at S(14), x rounded to 53 bits moves <H> by 3e-4 (found in run 31)
     xa = flint.arb_mat([[flint.arb(v)] for v in dd["x"]])
     E_chk, outs = recoil4.responses(Hq, Sq, [Tq, Pq], xa, prec=512)
+    if abs(float((E_chk - flint.arb(dd["energy"])).mid())) > 1e-25:
+        raise SystemExit(f"E check failed: {E_chk.mid()} against {dd['energy']}")
     (tval, xT, _, bT), (pval, xP, _, bP) = outs
     k = tval + pval
     x1 = xT + xP
@@ -103,7 +107,32 @@ def store(m, kind, lo=0, hi=None):
     print(json.dumps({"m": m, "kind": kind, "N": len(prims), "chunks": [lo, hi], "seconds": round(time.time() - t0, 1)}))
 
 
+def merge(m, kind, nch=3936):
+    """Add the chunk-range files of one store (they must tile [0, nch) exactly, with the same basis and k) into the whole."""
+    import glob
+    parts = []
+    for f in glob.glob(os.path.join(OUT, "b_vectors", f"ei_store_{m}_{kind}_ladder4_*_*.npz")):
+        z = np.load(f)
+        parts.append((int(z["lo"]), int(z["hi"]), z))
+    parts.sort(key=lambda t: t[0])
+    edges = [(lo, hi) for lo, hi, _ in parts]
+    if not parts or parts[0][0] != 0 or parts[-1][1] != nch or any(edges[i][1] != edges[i + 1][0] for i in range(len(edges) - 1)):
+        raise SystemExit(f"the parts do not tile [0, {nch}): {edges}")
+    z0 = parts[0][2]
+    for _, _, z in parts:
+        if str(z["prims"]) != str(z0["prims"]) or str(z["k"]) != str(z0["k"]) or str(z["E"]) != str(z0["E"]):
+            raise SystemExit("the parts are not of one store")
+    b = sum((z["b"] for _, _, z in parts), np.zeros(len(z0["b"]), dtype=np.longdouble))
+    b1 = sum((z["b1"] for _, _, z in parts), np.zeros(len(z0["b1"]), dtype=np.longdouble))
+    np.savez(os.path.join(OUT, "b_vectors", f"ei_store_{m}_{kind}_ladder4.npz"), b=b, b1=b1, prims=z0["prims"], k=z0["k"],
+             E=z0["E"], lo=0, hi=-1, parts=np.array(json.dumps(edges)))
+    print(json.dumps({"merged": edges}))
+
+
 def main():
+    if sys.argv[1] == "merge":
+        merge(int(sys.argv[2]), sys.argv[3])
+        return
     if sys.argv[1] == "fo":
         fo(int(sys.argv[2]))
     elif sys.argv[1] == "store":

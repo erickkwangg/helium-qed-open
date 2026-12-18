@@ -10,9 +10,10 @@ first), quadrature ladder4 (as E'_A's stored b). Computed:
   g again by run_ea_sep's solve (the plumbing); noise: relative 1e-17 on every b_i and b1_i, two probes, seed 6.
 Writes out/ei_trial1_<m>_<n>.json (and the b, b1 vectors to out/b_vectors/).
 
-Run from the repository root:  python helium/checks/r3c/ei_trial1.py <m> <n> [smoke | parts=P]
+Run from the repository root:  python helium/checks/r3c/ei_trial1.py <m> <n> [smoke | parts=P] [ladder5]
 (smoke: a coarse rule and output to /tmp only, to check that the script runs; not a trial point. parts=P, run 31: b and b1 by
-ei_source.b_all's values-only pass over P processes instead of two serial passes, the same numbers within 1e-15 relative)
+ei_source.b_all's values-only pass over P processes instead of two serial passes, the same numbers within 1e-15 relative;
+ladder5, run 31: the finer quadrature of rule EA-3's check, ops.rule(nR=12, nq=12, nr=24, graded0=28), files tagged _ladder5)
 """
 import json
 import math
@@ -58,32 +59,39 @@ def main():
     # first-order change of psi on its own basis
     Hq, Sq, Tq = recoil4.build_HST(basis[:npsi])
     Pq = mpol.build_P(basis[:npsi], True)
+    flint.ctx.prec = 512      # run 31: parse x at full precision (at 53 bits <H> moves by 3e-4 at S(14); at S(8) it was within 6e-20)
     xa = arb_col(dd["x"])
     E_chk, outs = recoil4.responses(Hq, Sq, [Tq, Pq], xa, prec=512)
+    flint.ctx.prec = 53
     (tval, xT, _, bT), (pval, xP, _, bP) = outs
     k = tval + pval
     x1 = xT + xP
     t_fo = time.time() - t0
     # sources
-    smoke = len(sys.argv) > 3 and sys.argv[3] == "smoke"
-    parts = int(sys.argv[3][len("parts="):]) if len(sys.argv) > 3 and sys.argv[3].startswith("parts=") else 1
-    q = ops.rule(nR=4, nq=4, nr=6, graded0=6) if smoke else ops.rule(nR=10, nq=10, nr=20, graded0=24)
+    flags = sys.argv[3:]
+    smoke = "smoke" in flags
+    parts = ([int(f[len("parts="):]) for f in flags if f.startswith("parts=")] or [1])[0]
+    quad = "ladder5" if "ladder5" in flags else "ladder4"       # run 31: ladder5 for rule EI-1's quadrature check (8bw)
+    qtag = "_ladder5" if quad == "ladder5" else ""
+    q = (ops.rule(nR=4, nq=4, nr=6, graded0=6) if smoke else ops.rule(nR=12, nq=12, nr=24, graded0=28) if quad == "ladder5"
+         else ops.rule(nR=10, nq=10, nr=20, graded0=24))
     outdir = "/tmp" if smoke else os.path.join(HERE, "out")
     x1f = [float(x1[i, 0].mid()) for i in range(npsi)]
     state1 = ei_source.state1_from(state, x1f)
     vec_path = (os.path.join(outdir, f"ei_trial1_{m}_{n}_smoke.npz") if smoke
-                else os.path.join(HERE, "out", "b_vectors", f"ei_trial1_{m}_{n}_ladder4.npz"))
+                else os.path.join(HERE, "out", "b_vectors", f"ei_trial1_{m}_{n}_{quad}.npz"))
     resumed = os.path.exists(vec_path)
     if resumed:          # added in run 30 after the points were started: reuse a stored b, b1 (same psi, rule, basis)
         z = np.load(vec_path)
         if json.loads(str(z["prims"])) != prims or str(z["k"]) != str(k.mid()):
             raise SystemExit("stored vectors do not match this point")
         b, b1 = z["b"], z["b1"]
-    elif parts > 1:      # added in run 31: the same vectors by b_all's values-only pass over `parts` processes (equal to the
-        b, b1, _ = ei_source.b_all(state, state1, prims, q, float(k.mid()), parts=parts, with_bl=False)  # serial within 1e-15)
     else:
-        b = ei_source.b_vectors(state, prims, q, which="h")
-        b1 = ei_source.b_vectors(state, prims, q, which="h1", state1=state1, k=float(k.mid()))
+        if parts > 1:    # added in run 31: the same vectors by b_all's values-only pass over `parts` processes (equal to the
+            b, b1, _ = ei_source.b_all(state, state1, prims, q, float(k.mid()), parts=parts, with_bl=False)  # serial within 1e-15)
+        else:
+            b = ei_source.b_vectors(state, prims, q, which="h")
+            b1 = ei_source.b_vectors(state, prims, q, which="h1", state1=state1, k=float(k.mid()))
         np.savez(vec_path, b=b, b1=b1, prims=np.array(json.dumps(prims)), k=np.array(str(k.mid())),
                  x1=np.array(json.dumps([str(x1[i, 0].mid()) for i in range(npsi)])))
     t_b = time.time() - t0
@@ -122,14 +130,14 @@ def main():
         nb1 = b1 * (1 + np.asarray(rng.uniform(-1e-17, 1e-17, size=N), dtype=np.longdouble))
         probes.append(point(nb, nb1))
     g_sep, first_sep = run_ea_sep.second_order_sep(prims, list(dd["x"]) + ["0"] * (N - npsi), dd["energy"], [b])
-    out = {"trial": "EI-T1", "m": m, "n": n, "resumed_vectors": resumed, "N_psi": npsi, "N": N, "E": dd["energy"], "E_check": str(E_chk.mid()),
+    out = {"trial": "EI-T1", "m": m, "n": n, "quad": quad, "parts": parts, "resumed_vectors": resumed, "N_psi": npsi, "N": N, "E": dd["energy"], "E_check": str(E_chk.mid()),
            "k": str(k.mid()), "t": str(tval.mid()), "p1p2": str(pval.mid()),
            "x1_border": [str(bT.mid()), str(bP.mid())], "point": main_pt, "probes": probes,
            "noise_d": max(abs(p["d"] - main_pt["d"]) for p in probes),
            "g_run_ea_sep": g_sep[0], "first_run_ea_sep": first_sep,
            "seconds": {"first_order": round(t_fo, 1), "b": round(t_b - t_fo, 1), "matrices": round(t_mat - t_b, 1),
                        "total": round(time.time() - t0, 1)}}
-    with open(os.path.join(outdir, f"ei_trial1_{m}_{n}{'_smoke' if smoke else ''}.json"), "w") as fh:
+    with open(os.path.join(outdir, f"ei_trial1_{m}_{n}{qtag}{'_smoke' if smoke else ''}.json"), "w") as fh:
         json.dump(out, fh, indent=1)
     print(json.dumps(out["seconds"]))
 

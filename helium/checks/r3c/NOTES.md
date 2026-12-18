@@ -4548,3 +4548,68 @@ nothing is compared with anything (and E_i is not blind: breach 1 of run 1).
   EI-T1's three points are recomputed in 8bv with the corrected D62 (the T(8; 8) and T(8; 6) vector files replaced, T(10; 8) for
   the first time), and F1 is checked at each.
 - From now on, **F1 = E41(m) within 1e-4** is a guard of any rule for E_i (the tolerance to be fixed in the rule, from 8bv's points).
+
+## 8bv. Run 31: trial EI-T1 again, with the corrected D62 (read by 8bq; a diagnostic, no value)
+
+Run with `ei_trial1.py <m> <n> parts=4` (b and b₁ by b_all's values-only pass over four processes; added this run). Two bugs of my
+own on the way, both fixed before T(10; 8) was started again: (1) the parallel branch did not save its vectors, so T(8; 8)'s new
+b₁ was lost and its F1 could not be formed; (2) the first-order solve read ψ's 40-digit vector at flint's default 53 bits. At S(8)
+that is harmless (E_check equals E within 6e-20), but at S(14) it moved ⟨H⟩ by 3e-4 (found with `ei_store.py fo 14`, which now
+reads at 512 bits and stops if E_check misses E by more than 1e-25; ei_trial1.py likewise).
+
+| read for (8bq) | T(8; 8), 339 functions (ψ = S(8)) |
+|---|---|
+| (i) g; its difference from run_ea_sep's solve | −17.189 579 842 (as in run 30); 2.0e-13 relative |
+| (ii) xᵀSx₁ (T part, p₁·p₂ part); E | −4.2e-24, −4.4e-24; E_check = E within 6e-20 |
+| (iii) dg/dλ; its probe noise | **1.188 630 028**; 8.1e-12 (6.8e-12 relative) |
+| (iv) src; res; proj | −13.800 707; 26.242 508; −11.253 171 (res and proj as in run 30; src was 326.312 with the wrong sign) |
+| (v) μ − ⟨ψ\|h⟩ | 1.3e-7 |
+
+Reading: the plumbing passes as before. dg/dλ is now a sum of three parts of sizes 14, 26 and 11 that cancel to 1.19, so its
+relative precision is about 20 times worse than that of its parts; the probe noise is still small (8e-12). Not a value of E_i:
+a trial point on a small basis, and nothing is compared with anything (E_i is not blind: breach 1 of run 1).
+
+## 8bw. Rule EI-1 for E_i of 2³S (run 31; written knowing 8bv, pushed before any of its stores was read)
+
+What I knew when I wrote it: trial EI-T1's T(8; 8) with the corrected D62 (8bv; T(10; 8), a point of this rule, was running and
+had not been read), run 30's wrong-sign points (8bt), every point and the
+outcome of rule EA-5 (4q, 4r: g on the same subsets), my E^(4,1) (MR4-3, 8h), and the lead's E_i (run 1's breach 1: E_i is not
+blind). Of the stores below, only `ei_store.py fo 14` and `fo 12` (ψ's first-order change; their E checks pass) were run before
+the push; no b₁ of the rule had been computed.
+
+**Rule EI-1** (`ei_rule1.py`; tests `tests/test_r3c_ei_rule1.py`; solver `ei_bordered.py`, tests `tests/test_r3c_ei_bordered.py`;
+stores `ei_store.py`). E_i = dg/dλ (8bo, 8bp; the middle H_R is the expression `61`, claim P-123), in mα⁶ per unit m/M, He(2³S)
+alone (the He⁺(1s) part is taken at the row, 8aq).
+- Method: ψ = S(14). D(m; n; Dk; c) = dg/dλ at ψ = S(14) on rule EA-5's subset F(m; n; Dk; c) of its 948-function union (4q), from
+  one store of b and b₁ on ladder4 (`ei_store.py store 14 union`: b_all's values-only pass, so b is recomputed beside b₁ and checked
+  against EA-5's stored b), with x₁ and k from `ei_store.py fo 14` (512 bits). Subset solves by `ei_bordered.EIBordered` (320-bit
+  arb): dg/dλ = src + res + proj (8bq). Noise of a point: the larger shift under two probes (relative 1e-17 on every b_i and b₁_i,
+  seed 6).
+- Points (all new): the response series D(m; 8; D4), m = 8 to 13, ending at m* = 13 if D(13) passes G1, else at 12; the depth
+  series D(m*; 8; Dk), k = 0 to 5 (computed at m = 12 and 13); the degree step dg = D(m*; 10; D4; 5) − D(m*; 8; D4); additivity
+  X5 = [D(m*; 8; D4) − D(m*; 8; D0)] − [D(10; 8; D4) − D(10; 8; D0)]; the ψ direction on the response R(10; 8) + D4 of D(10; 8; D4):
+  dg/dλ at ψ = S(10) (trial point T(10; 8), 8bv), at ψ = S(12) (`ei_store.py store 12 R10`, solved on response_primitives(S(12), 8,
+  D4) restricted to that response) and at ψ = S(14) (= D(10; 8; D4)), s1 = D(S12) − D(S10), s2 = D(S14) − D(S12), r_ψ = s2/s1;
+  quadrature dq = dg/dλ at T(8; 6) on ladder5 minus on ladder4 (`ei_trial1.py 8 6 parts=4 [ladder5]`); first order x̂ᵀb and
+  F1 = x̂ᵀb₁ + x̂₁ᵀb on the whole union.
+- Guards (if one fails there is no value, and the next rule says it knows these points):
+  - G1 rounding: noise ≤ 1e-6 for every point used (D(13) only decides m*).
+  - G2 first order: |x̂ᵀb − E⁽⁴⁾| ≤ 1e-5; **|F1 − E41(14)| ≤ 1e-4** with E41(14) = 0.089 185 213 (`out/r4_point_14_std.json`,
+    MR4-3's base point; 8bu); the store's b within 1e-12 relative of EA-5's stored b, every component.
+  - G3 one sign: the last three response steps have one sign, and so have d₃, d₄, d₅. (dg/dλ is not variational, so no monotony
+    is asked; one sign is what the tails below assume.)
+  - G4 depth: 0 < r_d < 0.9 and |r_d − r_d′| ≤ 0.05 (r_d = d₅/d₄, r_d′ = d₄/d₃).
+  - G5 response: 0 < r′ < 1 and 0 < r < (m* − 1)/m* (r = t_m*/t_(m*−1), r′ the ratio before; a finite power-law tail).
+  - G6 quadrature: |dq| ≤ 1e-5. G7 additivity: |X5| ≤ 5e-4. G8 ψ: s1, s2 of one sign and r_ψ < 0.9.
+- Value and u (estimates), EA-5's formulas with dg/dλ in place of g: T_resp = the larger in size of the geometric tail t r/(1 − r)
+  and the power-law tail; T_d = d₅ r_d/(1 − r_d); T_ψ = s2 r_ψ/(1 − r_ψ); **V = D(m*; 8; D5) + dg + T_resp + T_d + T_ψ**;
+  **u = (2|t| + |T_resp|) + (2|d₅| + |T_d|) + (2|s2| + |T_ψ|) + 2|dg| + |dq| + |X5| + the largest noise of the points used.**
+- Why these numbers: G1 from 8bv (at T(8; 8) the probe noise of dg/dλ is about 8 times g's; EA-5's g noise at m = 12 was 1.7e-8,
+  so about 1.4e-7 is expected there, and 1e-6 stays far below any plausible u). G2's F1 tolerance from 8bu: with the corrected sign,
+  run 30's vectors and recoil4's dH4 predict F1 − E41 ≈ −4.5e-5 at S(8), a prediction across two forms and two quadratures, not a
+  measurement. G6 and G7 are EA-5's, scaled by ten for the cancellation in dg/dλ (three parts of 10 to 26 that sum to about 1, 8bv).
+- Not part of the value: X₅₉ (the operator reading of 7c, excluded by P-123), reported later at EI-T1b's point; D(13) if it
+  fails G1. Closeness to anything published or to the lead is not a criterion; E_i is not blind (breach 1), and its comparison will
+  say so. I will not change the rule after its stores are read.
+- Order of work: `fo 14`, `fo 12` (done), then the stores (`store 14 union` in chunk ranges and `merge`, `store 12 R10`, T(8; 6) on
+  ladder4 and ladder5), then `ei_rule1.py points` and `apply`.
