@@ -4864,3 +4864,23 @@ defaults EI-3's). E_i = dg/dλ as in EI-1, in mα⁶ per unit m/M, He(2³S) alon
   as claim P-124 (derived).
 - Next: trial EI-T1b (X₅₉, the other reading's term, 8br), then the mα⁶ recoil row (8af) from E_i to E_vii and the He⁺(1s)
   parts; the comparisons last, with E_i and E_iv marked not blind.
+
+## 8ce. Run 34: trial EI-T1b moved to T(10; 8), and b_L split over processes (pushed before its point; a diagnostic, no value)
+
+- 8br fixed EI-T1b at EI-T1's point T(8; 8). That point's vectors no longer exist: run 30's (with the wrong-sign b₁) were removed
+  in run 31, and run 31's recomputation did not save them (bug 1 of 8bv). Making b there again costs about as much as b_L itself,
+  so EI-T1b runs at EI-T1's T(10; 8) instead: ψ = S(10) (cache rebuilt this run with `solve_states.py 10 single`; its energy string
+  equals the E of `out/ei_trial1_10_8.json`), the 460 response functions, b and k from `out/b_vectors/ei_trial1_10_8_ladder4.npz`.
+  Everything else as 8br fixes it: b_L by `ei_source.bl_vectors` (g = kphi_values, ladder4, long double), the same bordered solve
+  at 320 bits, X₅₉ = 2b_Lᵀc, two noise probes (relative 1e-17 on every b_i and b_L,i, seed 6).
+- New code: `bl_vectors(..., parts=K)` splits the chunk ranges over K processes (fork; g's function is inherited, not pickled).
+  Test (`tests/test_r3c_ei_source_bl.py`): three processes give the serial vector within 1e-15 relative; two ranges add up to the
+  whole; leaving one middle chunk out changes it by more than 1e-3. The default, parts = 1, is the serial pass, unchanged.
+  `ei_trial1b.py <m> <n> parts=K` passes it on and records it.
+- Plumbing check built in: the point's g must equal T(10; 8)'s g in `out/ei_trial1_10_8.json` (the same b, the same solve).
+- **Read for** (as 8br): the size of X₅₉ beside T(10; 8)'s dg/dλ (1.189 341, 8bv) and beside its probe noise, and now also beside
+  E_i's u (8.3e-4, rule EI-4, 8cd): whether the choice of 7c could matter at the level of u. **Not read for** a value of either
+  reading: one small basis, so X₅₉'s own convergence is not measured. Nothing is compared with anything (E_i is not blind:
+  breach 1 of run 1).
+- Cost, estimated from 8bs: 460 functions with Laplacians, about 1.1 s per chunk and process, 3936 chunks: about 70 CPU minutes,
+  about 20 minutes on four cores. If it does not finish in this run, it is stopped and nothing of it is read.

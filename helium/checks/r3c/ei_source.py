@@ -11,7 +11,7 @@ ea_p06c.b_vectors (only the function h changes).
   h1_values(state, state1, r1, r2, r, k)
   b_vectors(state, prims, quad, which="h1", state1=None, k=None)     b1 ("h1"), or E'_A's b ("h", the plumbing check)
   kphi_values(state, r1, r2, r, k)      g = (P^2/2 - k) phi at the points (no delta term: phi has only cusps)
-  bl_vectors(state, prims, quad, gfun)  <chi_i| L0 g>, L0 = (T + E - V)/2 + 2Q (8bp), for the other reading of 7c:
+  bl_vectors(state, prims, quad, gfun, parts=1)  <chi_i| L0 g>, L0 = (T + E - V)/2 + 2Q (8bp), for the other reading of 7c:
                                         E_i(`59` in the middle) - E_i(`61`) = 2<H_R G' L0 (P^2/2 - d_M E) phi> = 2 b_L^T c.
                                         T in hermitian form, -(1/4) Int (lap1 + lap2) chi_i g: g ~ 1/r1 at a nucleus, so a
                                         pointwise T g would miss its delta term; chi_i is in T's domain, so the form is exact.
@@ -125,17 +125,18 @@ def kphi_values(state, r1, r2, r, k):
     return (-0.5 * sq - k * p["0"]) / math.sqrt(state["norm"])
 
 
-def bl_vectors(state, prims, quad, gfun, chunk=1500, Z=2.0):
-    """<chi_i| L0 g> on the primitives prims, L0 = (T + E - V)/2 + 2Q, T in hermitian form; long double."""
+def _bl_range(state, prims, quad, gfun, chunk, Z, lo, hi):
+    """<chi_i| L0 g> summed over the chunks [lo, hi) of both orderings (bl_vectors' arithmetic)."""
     run_ea.DT = DT
     N = len(prims)
     P = run_ea.prim_arrays(prims)
     E = DT(state["E_str"]) if "E_str" in state else DT(state["E"])
     r1q, r2q, rq, wq = quad
     b = np.zeros(N, dtype=DT)
+    M = len(wq)
     for order in (0, 1):
         A1, A2 = (r1q, r2q) if order == 0 else (r2q, r1q)
-        for s in range(0, len(wq), chunk):
+        for s in range(lo * chunk, min(hi * chunk, M), chunk):
             sl = slice(s, s + chunk)
             r1, r2, r, w = A1[sl], A2[sl], rq[sl], wq[sl]
             g = np.asarray(gfun(r1, r2, r), dtype=DT)
@@ -146,6 +147,35 @@ def bl_vectors(state, prims, quad, gfun, chunk=1500, Z=2.0):
             wg = np.asarray(w, dtype=DT) * g
             b += (-(lap1 + lap2) / 4) @ wg + f @ (((E - V) / 2 + 2 * Qv) * wg)
     return b
+
+
+_BL_JOB = None          # (state, prims, quad, gfun, chunk, Z), set before the fork so the workers inherit gfun
+
+
+def _bl_worker(lohi):
+    return _bl_range(*_BL_JOB, *lohi)
+
+
+def bl_vectors(state, prims, quad, gfun, chunk=1500, Z=2.0, parts=1):
+    """<chi_i| L0 g> on the primitives prims, L0 = (T + E - V)/2 + 2Q, T in hermitian form; long double.
+    parts > 1 (run 34): the chunk ranges split over `parts` processes (fork; gfun is inherited, not pickled); equal to
+    parts = 1 up to the order of summation (tested)."""
+    nch = -(-len(quad[3]) // chunk)
+    if parts == 1:
+        return _bl_range(state, prims, quad, gfun, chunk, Z, 0, nch)
+    import multiprocessing as mp
+    global _BL_JOB
+    _BL_JOB = (state, prims, quad, gfun, chunk, Z)
+    edges = [round(i * nch / parts) for i in range(parts + 1)]
+    try:
+        with mp.get_context("fork").Pool(parts) as pool:
+            res = pool.map(_bl_worker, [(edges[i], edges[i + 1]) for i in range(parts)])
+    finally:
+        _BL_JOB = None
+    tot = np.zeros_like(res[0])
+    for r in res:
+        tot += r
+    return tot
 
 
 def _b_all_range(args):

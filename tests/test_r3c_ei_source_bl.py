@@ -140,3 +140,27 @@ def test_b_all_values_only_and_parts():
     pa = es.b_all(st, st1, prims, quad, k, parts=1, chunk=700, with_bl=False, lo=0, hi=nch // 2)
     pb = es.b_all(st, st1, prims, quad, k, parts=1, chunk=700, with_bl=False, lo=nch // 2, hi=nch)
     assert np.max(np.abs(pa[1] + pb[1] - b1)) <= 1e-15 * np.max(np.abs(b1))
+
+
+def test_bl_vectors_parts_equal_the_serial_pass():
+    """Run 34: bl_vectors' chunk ranges over three processes give the serial vector up to the order of summation; the default
+    (parts=1) is the serial pass itself."""
+    st = tsrc.made_up_state()
+    quad = ops.rule(nR=4, nq=4, nr=6, graded0=6)
+    prims = [(0, 0, 0, "2", "1"), (1, 0, 1, "1", "3/2"), (0, 2, 0, "5/2", "1/2")]
+    k = 0.37
+
+    def gfun(r1, r2, r):
+        return es.kphi_values(st, r1, r2, r, k)
+    ref = es.bl_vectors(st, prims, quad, gfun, chunk=700)
+    got = es.bl_vectors(st, prims, quad, gfun, chunk=700, parts=3)
+    assert np.max(np.abs(ref)) > 1e-6
+    assert np.max(np.abs(got - ref)) <= 1e-15 * np.max(np.abs(ref))
+    assert es._BL_JOB is None
+    # two chunk ranges add up to the whole; leaving out one middle chunk (5 per cent of the largest entry) does not
+    nch = -(-len(quad[3]) // 700)
+    h = nch // 2
+    two = es._bl_range(st, prims, quad, gfun, 700, 2.0, 0, h) + es._bl_range(st, prims, quad, gfun, 700, 2.0, h, nch)
+    assert np.max(np.abs(two - ref)) <= 1e-15 * np.max(np.abs(ref))
+    gap = es._bl_range(st, prims, quad, gfun, 700, 2.0, 0, h) + es._bl_range(st, prims, quad, gfun, 700, 2.0, h + 1, nch)
+    assert np.max(np.abs(gap - ref)) > 1e-3 * np.max(np.abs(ref))
