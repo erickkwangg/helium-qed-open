@@ -2917,3 +2917,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: R3d is done: each of its three items has a value under a rule. For the owner: which E_i is the project's (the rule says the new one, and the old row stays in the table); whether the addendum may stand; whether a later task should form the recoil row again. The next eligible task is H5.
 - Status: done
+
+## 2026-12-18 07:12 UTC — H5 The rest of PYP21 Table 4, and E_SE, E_VP, E_rad2 from our own values (run 2)
+- Did: Exploratory work (D-003). First cloud run of H5, after a local agent stopped part-way on 2026-12-13.
+  - CI first: the latest full run on main had passed (88d9ae2). Nothing to fix.
+  - Re-ran run 1's assembly. One input was broken: Q₅₇ (a regularized ⟨1/r₁⁴⟩). Its rows jumped at the two largest bases, so its u was 0.02 and E_SE could not be compared.
+  - Wrote a new route for Q₅₆ and Q₅₇ (`helium/checks/h5/q57_log.py`). It integrates by parts, so nothing is amplified near the nucleus. The rule for the value and u was pushed before any row was computed. Bases up to Ω = 12, in both states.
+  - Finished the comparison of every Table 4 value and re-assembled E_SE, E_VP, E_rad2, E_rad3 and E_exch with C0's checked formulas. Report: `helium/checks/h5/REPORT.md`.
+  - Settled an open question from run 1: two of PYP21's printed integral formulas looked off by 10⁻⁵. They are right; our quadrature was off at the origin. A scaling test shows it.
+- Found:
+  - **Q₅₇ = 25.511 834 5 (2³S) and 24.525 820 (2³P), against Table 4's 25.511 837 and 24.525 751: agree.** Q₅₆ agrees too. Estimates (claim P-131).
+  - **Table 4:** 2³S, all 64 values have our number. 63 agree and Q₆₃ disagrees. 2³P: 62 of 64 have our number. 60 agree, Q₆₀ is "in between", Q₆₃ disagrees. Q₆₃ was already known (H3, P-022), and both disagreements are unconfirmed.
+  - **Table 5:** our values move E_SE, E_VP, E_rad2 and E_rad3 by at most 0.001 α⁷m (0.14 kHz). E_exch moves by +0.000 9 and −0.001 7 α⁷m, all from Q₆₃. Two rows show "in between" against Table 5 even with the paper's own inputs (C0's M4: the table looks truncated in places). Nothing here is within a factor 2 000 of the 3.5 α⁷m anomaly.
+  - Not done: Q₄₀ and Q₄₁ for 2³P (the S-state code does not cover P). They do not enter the five terms. I did not recompute the second-order sums of Tables 2–3.
+  - Tests: the fast set passed (1043 passed, 6 skipped). The new test file passed in full (6 tests). Run 1's Ω = 6 rows come out the same with the committed code (to 10⁻¹³).
+  - Not done in this run: a quadrature-order check for run 1's 2³P rows. It would not finish in time, so I stopped it so the tests could run.
+  - My mistakes: a first SymPy test was slow and gave a spurious 2πi, so I replaced it with a 40-digit check. My first scaling test used the wrong degree for most kernels; I fixed it before committing. A `git stash` cut off a running job's output file, so I re-ran it. I chose the Q₅₇ route after Table 4 and run 1's rows had been seen.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: H5 run 3: Q₄₀ and Q₄₁ for 2³P (TASKS.md notes say how). Then H5 is done.
+- Status: in progress
