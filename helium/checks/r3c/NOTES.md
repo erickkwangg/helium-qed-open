@@ -268,6 +268,19 @@ the journal's R3c entries of runs 25 to 32, TASKS.md's `^#` headings and lines 8
 on), my NOTES sections 8bw and 8bx and the end of this section, my claim rows P-121 to P-123 (by ID), the count of `| P-` rows
 and the first 12 characters of the rows P-120 and later (IDs only), and git logs of R3c's own files and of the shared solver.
 
+**Run 34 (2026-12-18, from 03:21 UTC): one slip, no number; one slip, names only.** A grep of `R3c` over TASKS.md went to a
+saved file that I did not open, but its preview showed three lines of R3's entry (596, 598 and 606: its owner note, its "Done
+when" and the line adding R3c; the same three as in runs 31 and 33): no number. Listing test files whose names contain "row"
+(`ls tests | grep -i row`) printed the names of four lead test files (`test_w2_recoil_e6_ii_iii_rows.py`, `..._iv_rows.py`,
+`..._v_rows.py`, `..._vi_rows.py`): names only, no content; that the lead has such files was known (breach 8). Otherwise I
+printed: the journal's last 80 lines before listing its headings (the slip of breaches 3, 5 and 6; they held only R3c's entries,
+runs 29 to 33), then its last 8 headings (all R3c's); of TASKS.md the `## ` and `### ` headings, R3c's lines 828 to 835 cut to
+3000 characters and the last 9000 characters of its notes line; of CLAIMS.md its first 12 lines cut to 400 characters (title,
+statuses), the header rows of its two tables, the ID and runs columns of the rows that name R3c in their runs column (P-110 to
+P-124, all mine), and my rows P-110 to P-125 by ID; this section in full (for step 2 of 8ch), and my sections 6, 8c, 8j, 8ae,
+8af, 8ah, 8aq, 8br, 8bv and 8cd's end; my own output files; PREREGISTRATION.md sections 2, 4 and 6. The fast test set ran with
+`-q` into files of which I read only progress and summary lines. No published or lead value of any quantity was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -4952,3 +4965,23 @@ number). What the comparisons need, in this order, each step pushed before the n
   saying which, so all are marked), E_i, E_ii, E_iii, E_iv, E_vii, and E_v, E_vi as to size. Published values seen: P06's Table II
   (run 1), PPY17's α⁵ rows (run 15), ln k₀ in my memory (run 15), PYP16's E_iii (breach 7), E_iv (run 28) and E_vii (breach 10);
   PYP21's sixth table only as signs and digit counts (run 18). The comparison table must carry these two columns as written.
+
+## 8ci. Run 34: the point of trial EI-T1b (read by 8ce; a diagnostic, no value)
+
+`ei_trial1b.py 10 8 parts=4`, started at 03:25:51 UTC (after 8ce was pushed at 03:25:51, d306c50), beside the fast test set:
+b_L 1360 s, total 1407 s. Output `out/ei_trial1b_10_8.json`, b_L in `out/b_vectors/ei_trial1b_10_8_ladder4.npz`.
+
+| read for (8ce) | T(10; 8), 460 functions (ψ = S(10)) |
+|---|---|
+| plumbing: g against T(10; 8)'s g (`out/ei_trial1_10_8.json`) | equal (difference 0.0) |
+| X₅₉ = 2b_Lᵀc | **959.552 940** |
+| its probe noise (relative 1e-17 on b and b_L, seed 6) | 3.0e-8 (3e-11 relative) |
+| X₅₉ beside dg/dλ at T(10; 8) (1.189 341, 8bv) | 807 times larger |
+| X₅₉ beside E_i's u (8.3e-4, rule EI-4) | about 1.2 × 10⁶ times larger |
+
+Reading: the choice of 7c is not a fine point. Taking the operator `59` in place of the expression `61` in the middle of E_i's
+second term would change E_i on this basis by about 960 mα⁶ per unit m/M, against E_i ≈ 1.19 and a whole recoil row of −14.
+Whether X₅₉ converges at all as the basis grows is not measured (one point); its size suggests that the operator reading picks
+up the steep response functions near the nuclei, where b_L's T part, −(1/4)∫(∇₁² + ∇₂²)χ_i g with g ∼ 1/r_a, is largest. Claim
+P-123's proof (8bp) already fixes the reading as `61`, which my E_i uses; this point only shows that the other reading cannot
+hide inside any u. Not a value of either reading; nothing is compared with anything (E_i is not blind: breach 1 of run 1).
