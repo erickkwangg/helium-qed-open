@@ -54,7 +54,7 @@ STATEMENT, written and pushed before any long-double row was computed (R3d run 1
   R3c run 35). I expect the new row to lie within about 1e-9 of the stored row of Omega = 16.
   Nothing of this run's long-double code had been run on any basis when this was pushed.
 
-ADDENDUM, written after the rule's outcome and its comparison had been seen (same run, 05:12 UTC),
+ADDENDUM, written after the rule's outcome and its comparison had been seen (same run, 05:10 UTC),
 and pushed before any long-double piece of Omega = 16 was computed.
 - What the statement did not think through: the stored row of Omega = 16, the row u is taken
   against, has a rounding error of its own, and nobody has measured it. Scaled with the
@@ -351,10 +351,21 @@ def apply_rule(directory=None):
     s_oo, s_e4 = sp.Symbol("oo"), sp.Symbol("e4")
     slope_e4 = sp.diff(fm.e4_triplet_s(Q, E, s_oo, charge=2), s_oo)
     slope_eq = sp.diff(fm.eq_first_order(Q, E, s_e4, sigma=1, charge=2), s_e4) * slope_e4
-    u = {key: 2 * abs(top[key] - f(BELOW, key)) for key in ("E4", "E_Q", "orbit_orbit")}
-    u["orbit_orbit"] += quad
-    u["E4"] += abs(slope_e4) * quad
-    u["E_Q"] += abs(slope_eq) * quad
+    def rule_u(below):
+        u = {key: 2 * abs(top[key] - below[key]) for key in ("E4", "E_Q", "orbit_orbit")}
+        u["orbit_orbit"] += quad
+        u["E4"] += abs(slope_e4) * quad
+        u["E_Q"] += abs(slope_eq) * quad
+        return u
+
+    u = rule_u({key: f(BELOW, key) for key in ("E4", "E_Q", "orbit_orbit")})
+    out["u_statement"] = dict(u)
+    # the addendum: the same rule against the long-double row of Omega = 16; u is the larger
+    below = load_row(BELOW, directory)
+    if below is not None:
+        rows[BELOW] = row_values(BELOW, below)
+        out["u_addendum"] = rule_u(rows[BELOW])
+        u = {key: max(u[key], out["u_addendum"][key]) for key in u}
     mhz4 = sp.N(fm.mhz_per_unit(4), 20)
     value = {key: top[key] for key in ("E4", "E_Q", "orbit_orbit")}
     value["E4_ion_MHz"] = sp.N((top["E4"] - fm.dirac_1s_coefficient(4).subs(fm.Z, 2)) * mhz4, 17)
@@ -369,7 +380,7 @@ def assemble(directory=None, write=True):
     lines = ["E4 and E_Q of helium 2^3S with the wave function summed in long double (task R3d, item 3). Estimates.",
              "Rule: run 2's (eq_23S.py), unchanged; statement and guards in the docstring of eq_23S_ld.py.", ""]
     stored = {o: stored_row(o) for o in (CONTROL, BELOW, TOP)}
-    for omega, row in res["rows"].items():
+    for omega, row in sorted(res["rows"].items()):
         lines += [f"Omega = {omega}, long double:  E4 = {sp.N(row['E4'], 16)}   E_Q = {sp.N(row['E_Q'], 16)}   orbit-orbit = {sp.N(row['orbit_orbit'], 16)}",
                   f"Omega = {omega}, stored double: E4 = {stored[omega]['E4']}   E_Q = {stored[omega]['E_Q']}   orbit-orbit = {stored[omega]['orbit_orbit']}",
                   f"   long double minus double: E4 {float(row['E4'] - sp.Float(stored[omega]['E4'], 17)):+.2e}, "
@@ -388,7 +399,7 @@ def assemble(directory=None, write=True):
                   "rows": {str(o): {"E4": str(r["E4"]), "E_Q": str(r["E_Q"]), "orbit_orbit": str(r["orbit_orbit"]),
                                     "checks": r["checks"], "minus_double": r["minus_double"],
                                     "orbit_orbit_minus_double": r["orbit_orbit_minus_double"], "seconds": r["seconds"]}
-                           for o, r in res["rows"].items()}}
+                           for o, r in sorted(res["rows"].items())}}
     if res["value"] is None:
         lines += ["", "NO VALUE: " + "; ".join(res["reasons"]) + ". Run 2's row stays the project's row."]
     else:
@@ -398,7 +409,18 @@ def assemble(directory=None, write=True):
                   f"m alpha^4 row (helium minus He+(1s), infinite mass) = {sp.N(v['E4_ion_MHz'], 12)} MHz   u = {sp.N(u['E4_ion_MHz'], 2)} MHz",
                   f"E_Q         = {sp.N(v['E_Q'], 14)}   u = {sp.N(u['E_Q'], 2)}",
                   f"orbit-orbit = {sp.N(v['orbit_orbit'], 14)}   u = {sp.N(u['orbit_orbit'], 2)}",
-                  f"(u: twice the step from the stored row of Omega = {BELOW}, plus the orbit-orbit quadrature-order term {sp.N(res['quadrature_order_term'], 2)})"]
+                  f"(u: twice the step from the row of Omega = {BELOW}, plus the orbit-orbit quadrature-order term {sp.N(res['quadrature_order_term'], 2)})"]
+        keys = ("E4", "E_Q", "orbit_orbit")
+        lines += ["", "u by the statement (against the stored double row of Omega = 16):   "
+                  + ", ".join(f"{k} {sp.N(res['u_statement'][k], 2)}" for k in keys)]
+        stored_out["u_statement"] = {k: str(sp.N(res["u_statement"][k], 3)) for k in keys}
+        if "u_addendum" in res:
+            lines += ["u by the addendum (against the long-double row of Omega = 16):      "
+                      + ", ".join(f"{k} {sp.N(res['u_addendum'][k], 2)}" for k in keys),
+                      "u reported: the larger of the two, for each quantity."]
+            stored_out["u_addendum"] = {k: str(sp.N(res["u_addendum"][k], 3)) for k in keys}
+        else:
+            lines += ["u by the addendum: the long-double row of Omega = 16 is missing; u reported is the statement's."]
         stored_out["values"] = {k: str(x) for k, x in v.items()}
         stored_out["u"] = {k: str(sp.N(x, 3)) for k, x in u.items()}
     if write:
