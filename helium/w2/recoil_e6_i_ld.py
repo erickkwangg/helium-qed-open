@@ -97,6 +97,20 @@ read, and pushed then.
   only grow by it. The guard on the same distance (2e-6) stays.
 - Also corrected here: the comparison row is named 'E_i, R3d' (the docstring first said
   'E_i of E^(6,1), R3d'; compare_w2.py was prepared with the short name in 6f42852).
+
+A DIAGNOSTIC OUTSIDE THE RULE, stated at 06:06 UTC, after the rule's outcome and its comparison had
+been seen, and pushed before any of its rows was computed.
+- What was seen: M fell from Omega = 10 to 12, by 7.5e-6, where the three steps before it were
+  +0.0445, +0.0019 and +0.000 18 and the rule's statement expected about +2e-5.
+- The question: is that fall the basis, or the rounding of the stored double-precision rows of
+  Omega = 10? Their noise test allows 3.7e-6 in M, half the fall.
+- The rows: Omega = 10, order 10, at rest and at kappa = +-1/100, with long-double vectors
+  (tags diagnostic_o10_n10_*), and `--diagnostic`, which sets them beside the stored rows of the
+  same basis and order and beside the new rows of Omega = 12 (e6_recoil_i_ld_diagnostic.json, .txt).
+- What it cannot change: the value and u of rule 3. The rule took its steps against the stored
+  rows and widened them by the stored noise tests; that stands whatever these rows show. The
+  diagnostic is reported in the notes; it also prints what the basis terms of u would be against
+  the long-double rows, labelled as not the rule's.
 """
 
 import argparse
@@ -126,6 +140,10 @@ POINTS = {  # tag: (omega, order, kappa, noise test)
 }
 NEW = ("o12_n10_rest", "o12_n10_k1", "o12_n10_k-1")
 CONTROL = ("o8_n8_rest", "o8_n8_k1")
+DIAGNOSTIC = {"diagnostic_o10_n10_rest": (10, 10, 0, False), "diagnostic_o10_n10_k1": (10, 10, H_STEP, False),
+              "diagnostic_o10_n10_k-1": (10, 10, -H_STEP, False)}
+DIAG_JSON = HERE / "e6_recoil_i_ld_diagnostic.json"
+DIAG_TXT = HERE / "e6_recoil_i_ld_diagnostic.txt"
 
 
 class BasisLD:
@@ -291,11 +309,13 @@ def point_ld(omega, n=10, kappa=0, prec=512, log=print, noise_test=False, arithm
 
 
 def run_point(tag):
-    omega, order, kappa, noise_test = POINTS[tag]
+    omega, order, kappa, noise_test = {**POINTS, **DIAGNOSTIC}[tag]
     ROW_DIR.mkdir(exist_ok=True)
     row = point_ld(omega, n=order, kappa=kappa, noise_test=noise_test, log=lambda text: None)
     row["label"] = ("recoil_e6_i_ld.point_ld: one point of the sums of E_i's split for helium 2^3S with the vectors over "
                     "the basis in long double (estimates; no value by itself)")
+    if tag in DIAGNOSTIC:
+        row["label"] += "; a diagnostic outside rule 3: it enters no value and no u"
     (ROW_DIR / f"{tag}.json").write_text(json.dumps(row, indent=1) + "\n")
     print(f"{tag}: written ({row['seconds']} s)")
 
@@ -406,6 +426,61 @@ def outcome():
     return apply_rule3(new, stored, float(ea["values"]["EA_prime"]), float(ea["u"]["EA_prime"]), e4, run9[12], run9[10])
 
 
+def diagnostic(write=True):
+    """The rows of Omega = 10, order 10 with long-double vectors beside the stored double-precision rows of
+    the same basis and order and beside the new rows of Omega = 12 (docstring: outside the rule)."""
+    import recoil_e6_i_value as rv
+
+    ld10 = {tag.replace("diagnostic_", ""): load(tag, ROW_DIR) for tag in DIAGNOSTIC}
+    if any(v is None for v in ld10.values()):
+        print("diagnostic rows missing: " + ", ".join(k for k, v in ld10.items() if v is None))
+        return None
+    st10 = {tag: load(tag, STORED_DIR) for tag in ld10}
+    new = {tag: load(tag, ROW_DIR) for tag in NEW}
+    noise = {tag: load(tag, STORED_DIR) for tag in rv.NOISE}
+    h = float(H_STEP)
+    m3 = lambda rows, o: (rows[f"{o}_k1"]["N_transformed"] - rows[f"{o}_k-1"]["N_transformed"]) / (2 * h)
+    out = {"label": "a diagnostic outside rule 3 of recoil_e6_i_ld.py (stated before its rows were computed): the rows of "
+                    "Omega = 10, order 10 with long-double vectors; estimates; enters no value and no u",
+           "long double minus stored double, Omega = 10, order 10": {
+               "N at rest": ld10["o10_n10_rest"]["N_transformed"] - st10["o10_n10_rest"]["N_transformed"],
+               "N at kappa = +h": ld10["o10_n10_k1"]["N_transformed"] - st10["o10_n10_k1"]["N_transformed"],
+               "N at kappa = -h": ld10["o10_n10_k-1"]["N_transformed"] - st10["o10_n10_k-1"]["N_transformed"],
+               "X_Y (both sides)": ld10["o10_n10_rest"]["X_Y_both"] - st10["o10_n10_rest"]["X_Y_both"],
+               "M (three-point)": m3(ld10, "o10_n10") - m3(st10, "o10_n10")},
+           "stored noise tests of Omega = 10 (1e-15 on the double vectors)": {
+               "N at rest": noise["noise_o10_rest"]["largest"]["N_transformed"],
+               "N at kappa = +h": noise["noise_o10_k1"]["largest"]["N_transformed"],
+               "X_Y (both sides)": noise["noise_o10_rest"]["largest"]["X_Y_both"],
+               "M (100 x N at kappa = +h)": noise["noise_o10_k1"]["largest"]["N_transformed"] / h},
+           "M": {"stored double, Omega = 10": m3(st10, "o10_n10"), "long double, Omega = 10": m3(ld10, "o10_n10"),
+                 "long double, Omega = 12": m3(new, "o12_n10")},
+           "X_Y": {"stored double, Omega = 10": st10["o10_n10_rest"]["X_Y_both"],
+                   "long double, Omega = 10": ld10["o10_n10_rest"]["X_Y_both"],
+                   "long double, Omega = 12": new["o12_n10_rest"]["X_Y_both"]},
+           "X_Y forms, long double, Omega = 10": {k: ld10["o10_n10_rest"][f"X_Y_{k}"] for k in ("plain", "right", "left", "both")}}
+    out["step Omega = 10 to 12"] = {
+        "M, against the stored double row (the rule's)": out["M"]["long double, Omega = 12"] - out["M"]["stored double, Omega = 10"],
+        "M, between long-double rows": out["M"]["long double, Omega = 12"] - out["M"]["long double, Omega = 10"],
+        "X_Y, against the stored double row (the rule's)": out["X_Y"]["long double, Omega = 12"] - out["X_Y"]["stored double, Omega = 10"],
+        "X_Y, between long-double rows": out["X_Y"]["long double, Omega = 12"] - out["X_Y"]["long double, Omega = 10"]}
+    out["twice the step between long-double rows (NOT the rule's basis terms)"] = {
+        "M": 2 * abs(out["step Omega = 10 to 12"]["M, between long-double rows"]),
+        "X_Y": 2 * abs(out["step Omega = 10 to 12"]["X_Y, between long-double rows"])}
+    lines = ["A diagnostic outside rule 3 (recoil_e6_i_ld.py): Omega = 10, order 10 with long-double vectors; estimates.",
+             "It enters no value and no u.", ""]
+    for key, block in out.items():
+        if isinstance(block, dict):
+            lines.append(key + ":")
+            lines += [f"  {k}: {v:+.3e}" if abs(v) < 1e-2 else f"  {k}: {v:.9f}" for k, v in block.items()]
+    text = "\n".join(lines) + "\n"
+    if write:
+        DIAG_JSON.write_text(json.dumps(out, indent=1) + "\n")
+        DIAG_TXT.write_text(text)
+    sys.stdout.write(text)
+    return out
+
+
 def recoil_row_effect(value, u):
     """Arithmetic on the stored m alpha^6 recoil row (e6_recoil_23S.json: the seven parts added, their u
     added linearly): what the sum and its u would be with this E_i in the place of rule 2's. Not a row."""
@@ -478,13 +553,16 @@ def main():
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--run", help="one point, by its tag")
     parser.add_argument("--assemble", action="store_true")
+    parser.add_argument("--diagnostic", action="store_true", help="the rows of Omega = 10 in long double, outside the rule")
     args = parser.parse_args()
     if args.list:
-        print("\n".join(POINTS))
+        print("\n".join(list(POINTS) + list(DIAGNOSTIC)))
     elif args.run:
         run_point(args.run)
     elif args.assemble:
         assemble()
+    elif args.diagnostic:
+        diagnostic()
 
 
 if __name__ == "__main__":
