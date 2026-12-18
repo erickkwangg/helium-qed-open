@@ -313,7 +313,35 @@ def compute(weight=HALF):
 
 
 # ------------------------------------------------------------------------------------------------
-# 3. Output
+# 3. The ion's parts i to vi together, and the two published statements (added after this
+#    script's E_v and E_vi were pushed, commit c2c2181)
+
+def paper_hydrogenic_total(n=1):
+    """PYP16's appendix, eq. label `D31` (herecoil.tex lines 1895 to 1897): the alpha^6 m^2/M recoil
+    correction of a hydrogen-like nS state without the pure-recoil term,
+        Z^6 (1/(2 n^6) - 1/n^5 + 3/(8 n^4) + 1/(8 n^3)),
+    which the paper derives from one-electron operators and finds equal to the Dirac equation's
+    (1 - E_D^2)/2 at this order. My reading of a formula, typed here; not checked blind. The paper
+    reaches it by a different split (reduced-mass scaling plus extra operators), so only the
+    total can be set beside the parts of its main text."""
+    n = sp.Integer(n)
+    return Z**6 * (1 / (2 * n**6) - 1 / n**5 + sp.Rational(3, 8) / n**4 + sp.Rational(1, 8) / n**3)
+
+
+def closure(res):
+    """E_i + E_v + E_vi of the 1s ion from this project's own exact results (E_i: run 19,
+    recoil_e6_i.hydrogen_1s, NOTES.md 25f; E_ii, E_iii and E_iv have no one-electron counterpart
+    in an S state), beside (a) PYP16's eq. `D31` at n = 1 and (b) the two-body formula of hydrogen
+    at this order (recoil_e6_i.two_body_formula_1s; CODATA 2010, as run 16 transcribed it)."""
+    import recoil_e6_i as ri
+    h = ri.hydrogen_1s()
+    e_i = sp.simplify(h["E_i"].subs(h["Z"], Z))
+    return {"E_i": e_i, "total": sp.simplify(e_i + res["sum"]), "paper_D31_n1": sp.simplify(paper_hydrogenic_total(1)),
+            "two_body_formula": sp.simplify(ri.two_body_formula_1s(6) * Z**6)}
+
+
+# ------------------------------------------------------------------------------------------------
+# 4. Output
 
 def _s(expr):
     return str(sp.nsimplify(expr)) if not isinstance(expr, str) else expr
@@ -352,8 +380,20 @@ def main():
     lines += ["",
               "Not automatic: with the one-electron values at full weight (not one half) the same formulas give",
               f"E_v + E_vi = {_s(other['sum'])}."]
+    both = closure(res)
+    lines += ["",
+              "The ion's parts i to vi together, from this project's own exact results:",
+              f"E_i (1s ion, run 19) = {_s(both['E_i'])};  E_ii, E_iii, E_iv: none in a one-electron S state;  "
+              f"E_i + E_v + E_vi = {_s(both['total'])}",
+              f"PYP16 eq. `D31` at n = 1 (my reading, not checked blind): {_s(both['paper_D31_n1'])}",
+              f"two-body formula of hydrogen at this order (run 16's transcription of CODATA 2010): {_s(both['two_body_formula'])}",
+              "Equal. So the m alpha^6 recoil row of helium 2^3S (helium minus the ion) needs no term for the ion's",
+              "parts i to vi, as e6_recoil_total_23S.py assumed; only E_vii has an ion part, and it is in the row."]
     stored = {
         "task": "R3d, item 2", "exact": True, "units": "m alpha^6 (m/M)",
+        "ion_parts_i_to_vi": {"E_i": _s(both["E_i"]), "E_i_plus_E_v_plus_E_vi": _s(both["total"]),
+                              "PYP16_D31_n1": _s(both["paper_D31_n1"]), "two_body_formula": _s(both["two_body_formula"]),
+                              "equal": bool(both["total"] == both["paper_D31_n1"] == both["two_body_formula"])},
         "source": "PYP16 = arXiv:1610.04060v1, herecoil.tex: eq. labels Ev, Evi; tables oprsQ, oprsQ2; hydrogenic limit as its lines 1694-1695",
         "survivors": [f"Q_{i}" for i in res["survivors"]],
         "one_electron": {f"Q_{i}": {"value": _s(v), "delta_M": _s(s)} for i, (v, s) in res["one_electron"].items()},

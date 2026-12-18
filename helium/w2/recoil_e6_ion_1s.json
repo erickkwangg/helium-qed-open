@@ -2,6 +2,13 @@
  "task": "R3d, item 2",
  "exact": true,
  "units": "m alpha^6 (m/M)",
+ "ion_parts_i_to_vi": {
+  "E_i": "0",
+  "E_i_plus_E_v_plus_E_vi": "0",
+  "PYP16_D31_n1": "0",
+  "two_body_formula": "0",
+  "equal": true
+ },
  "source": "PYP16 = arXiv:1610.04060v1, herecoil.tex: eq. labels Ev, Evi; tables oprsQ, oprsQ2; hydrogenic limit as its lines 1694-1695",
  "survivors": [
   "Q_1",

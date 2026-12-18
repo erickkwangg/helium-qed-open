@@ -113,3 +113,24 @@ def test_the_cancellation_is_not_automatic(result):
     inp = result["inputs"]
     changed = fm.e6_recoil_evi(q, inp["E"], inp["E4"], inp["dE"], inp["dE4"], charge=Z)
     assert sp.simplify(result["E_v"] + changed) != 0
+
+
+def test_the_typed_formula_of_the_appendix_is_the_dirac_expression_the_paper_names():
+    """PYP16 says its eq. `D31` equals (1 - E_D^2)/2 at order alpha^6, E_D the Dirac energy of the
+    nS state. That statement checks my typing of the formula, for n = 1, 2, 3."""
+    a = sp.Symbol("a", positive=True)                     # Z alpha
+    for n in (1, 2, 3):
+        defect = 1 - sp.sqrt(1 - a**2)                    # j = 1/2
+        e_dirac = 1 / sp.sqrt(1 + a**2 / (n - defect) ** 2)
+        coefficient = sp.series((1 - e_dirac**2) / 2, a, 0, 7).removeO().coeff(a, 6)
+        assert sp.simplify(ion.paper_hydrogenic_total(n) - coefficient * Z**6) == 0, n
+    assert ion.paper_hydrogenic_total(1) == 0
+    assert sp.simplify(ion.paper_hydrogenic_total(2) - Z**6 / 64) == 0
+
+
+def test_the_stored_closure_of_the_ion():
+    """E_i + E_v + E_vi of the 1s ion against the two published statements, as stored (the script
+    recomputes E_i of the 1s ion with run 19's function, which tests/test_w2_recoil_e6_i.py covers)."""
+    stored = json.loads((W2 / "recoil_e6_ion_1s.json").read_text())["ion_parts_i_to_vi"]
+    assert stored == {"E_i": "0", "E_i_plus_E_v_plus_E_vi": "0", "PYP16_D31_n1": "0", "two_body_formula": "0", "equal": True}
+    assert "E_i = 0 = 0 Z^6" in (W2 / "recoil_e6_i_checks.txt").read_text()

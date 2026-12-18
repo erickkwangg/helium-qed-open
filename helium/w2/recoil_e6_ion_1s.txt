@@ -31,3 +31,10 @@ E_v + E_vi (1s ion) = 0
 
 Not automatic: with the one-electron values at full weight (not one half) the same formulas give
 E_v + E_vi = Z**6/4.
+
+The ion's parts i to vi together, from this project's own exact results:
+E_i (1s ion, run 19) = 0;  E_ii, E_iii, E_iv: none in a one-electron S state;  E_i + E_v + E_vi = 0
+PYP16 eq. `D31` at n = 1 (my reading, not checked blind): 0
+two-body formula of hydrogen at this order (run 16's transcription of CODATA 2010): 0
+Equal. So the m alpha^6 recoil row of helium 2^3S (helium minus the ion) needs no term for the ion's
+parts i to vi, as e6_recoil_total_23S.py assumed; only E_vii has an ion part, and it is in the row.
