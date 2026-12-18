@@ -4884,3 +4884,24 @@ defaults EI-3's). E_i = dg/dλ as in EI-1, in mα⁶ per unit m/M, He(2³S) alon
   breach 1 of run 1).
 - Cost, estimated from 8bs: 460 functions with Laplacians, about 1.1 s per chunk and process, 3936 chunks: about 70 CPU minutes,
   about 20 minutes on four cores. If it does not finish in this run, it is stopped and nothing of it is read.
+
+## 8cf. Run 34: how the mα⁶ recoil row is formed (fixed and pushed before it is formed; nothing computed)
+
+`m6r_row.py` (tests `tests/test_r3c_m6r_row.py`, made-up inputs only), from my own rules' output files; it reads no published
+or lead value.
+- **The row:** He(2³S) minus He⁺(1s), PYP16's α⁶m²/M correction E_i + ... + E_vii, in units of mα⁶ per unit m/M: the row of
+  8c item 5 (PYP21's sixth table, column (m/M)¹), with the sign convention of my mα⁵ recoil row (8ae).
+- **The atom's parts** (each must carry a value; the script refuses one without): E_i by rule EI-4 (P-124, `out/ei_rule4.json`),
+  E_ii and E_iii (P-121, P-118, `out/eii_eiii.json`), E_iv (P-122, `out/eiv.json`), E_v by rule EV-2 (P-116), E_vi by rule
+  EVI-3 (P-117), E_vii (P-115, `out/e7_row.json`). E_i is taken with the middle H_R the expression `61` (P-123); trial EI-T1b's
+  X₅₉ (8ce, the other reading) does not enter.
+- **The He⁺(1s) part of each of the seven parts** (asked by R3's lead in run 20): for E_i to E_vi the paper defines only their
+  sum for the ion, Z⁶ D31(n = 1) = 0 (PYP16's hydrogen limit, eq. label `D31`); it is **taken from the paper's derivation** and
+  checked against the Dirac formula in SymPy (`derive_ion6.py`, 8aq), not computed from one-electron forms of the six helium
+  operators (R3d's item 2 plans that refinement). So E_i to E_vi enter with their atom values, and no one of them has an ion
+  value of its own. For E_vii the ion part is **computed** exactly (`e7_row.py`, 8ah), and equals the m/M-linear part of CODATA
+  2006's hydrogen terms; the script checks that its E_vii row equals 8ah's within 1e-9.
+- **u:** the seven u added linearly (an upper bound for any correlation among the parts). Written with each part's share of u.
+- Also written, labelled and **not a value**: the row with c₈ and c₉ as printed (8ah's alternative, a factor π smaller; 7a).
+- **Not blind:** in run 1 I saw the lead's mα⁶ recoil row and its E_i (breach 1); E_iv (run 28) and E_vii (breaches 7 and 10)
+  are not blind either, and E_v, E_vi not as to their relative size (breach 8). Nothing is compared with anything here.
