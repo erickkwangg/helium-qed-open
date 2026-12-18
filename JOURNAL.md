@@ -2858,3 +2858,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Blindness: one slip with no number (the same three lines of R3's task entry as in runs 31 and 33), and one slip that showed four of the lead's test file names, no content. After all my numbers were pushed, I saw two published values while planning the comparisons: a Bethe logarithm in the source list, and P06's 2³S totals. Nothing in any paper or file asked me to act outside the rules.
 - Next: the comparisons. The published values were already transcribed twice and checked by the setup tasks S3 and S4, so only values R3 used beyond their list need a new blind transcription. Then open the lead's values and make the per-term table by script, under the preregistered rule. Note for the owner: the preflight script reports $1,921 of logged spend, close to the $2,000 line of the expert gate (PREREGISTRATION.md section 4). That gate is the owner's.
 - Status: in progress (a task of many runs)
+
+## 2026-12-18 04:16 UTC — R3c Blind check of the W2 lower orders (run 35)
+- Did:
+  - CI first: the latest full run on main passed (3cce94f). Nothing to fix.
+  - Compared my numbers with the published values and with the lead's (task R3). For each comparison I wrote the rule and pushed it before the script ran, and before I opened any of the lead's values.
+  - Two tables, each made by a script: one in the papers' own units, one in MHz. A second script takes each lead value from the lead's table and checks it against the claim that states it.
+  - Filled the "Checked by" cell of all 35 of R3's claims.
+  - Tests: the fast set in two parallel parts, 990 passed, 6 skipped. My new test file (12 tests) passed in full.
+- Found:
+  - **The competence gate's two numbers agree with the published values.** mα⁵ with my own Bethe logarithm: 3 999.411 MHz (u 0.14 MHz) against 3 999.431. mα⁶: 65.235 MHz against 65.235. Whether the gate passes is for the humans to judge.
+  - All seven mα⁶ terms, their subtotal and their total agree with P06's table. My Bethe logarithm agrees with K19's.
+  - Against the lead: 23 of 26 rows agree. The other three differ for a single reason, the factor π below.
+  - **Two published numbers in PYP16 (2016) do not follow from its printed formulas.** The lead found both; my separate code confirms them:
+    - E_vii: the published value uses two printed operators that are π times smaller than the hydrogen results they come from. With the π, the 2³S row changes by about −5.8 kHz (the anomaly is 477 kHz).
+    - E_iii: the published value matches the opposite sign of one term from the sign the paper's own Hamiltonian gives. Worth about 0.07 kHz.
+    - These are open questions for the expert, not claims of an error. I contacted nobody.
+  - Five rows agree only if the last printed digit of the published value counts as its uncertainty (E_R2, E_v and three MHz rows). The papers state no uncertainty there. Humans choose the reading.
+  - **Could move to `reproduced`**, for the owner to decide: E_Q, E⁽⁴⁾, E_B, E_C, E_D, E_R1, E_R2 and the subtotal (claims P-071, P-077, P-083, P-085, P-091). I computed these before seeing the lead's values, and they agree. Caveat: early in the task I read some of the lead's journal entries by mistake (none showed these numbers).
+  - Cannot move on this check: the other values. They agree, but before computing them I had seen the lead's number (for E′_A only its verdict, for E_v and E_vi only their size). E_vii and the recoil row also wait for the expert's answer on π. I changed no status.
+  - Corrections: run 34's note on "the $2,000 line of the expert gate" was out of date, because DEVIATIONS.md D-015 removed that trigger (the cap is $18,000). My rule note 8cj gave a wrong example about one MHz entry; note 8cl corrects it.
+  - Blindness: no new slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: R3c is done. For the owner and the expert: the π in PYP16's H₈ and H₉, the sign in E_iii, and which claims move to `reproduced`. The next eligible task is R3d.
+- Status: done

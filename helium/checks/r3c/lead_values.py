@@ -65,15 +65,25 @@ def claim_rows(path=LEDGER):
     return out
 
 
-def tie(val, rows, ids=R3_CLAIMS):
-    """Claims (of R3) whose text holds the value at 7 to 10 significant digits; returns [(claim, matched text)]."""
+def _group_int(g):
+    """'164775.354' -> '164 775.354' (the ledger also groups the integer digits of large numbers)."""
+    ip, _, fp = g.partition(".")
+    k = len(ip) % 3 or 3
+    ip2 = " ".join([ip[:k]] + [ip[i:i + 3] for i in range(k, len(ip), 3)])
+    return ip2 + ("." + fp if fp else "")
+
+
+def tie(val, rows, ids=R3_CLAIMS, sigs=(10, 9, 8, 7, 6)):
+    """Claims (of R3) whose text holds the value at 6 to 10 significant digits; returns [(claim, matched text)].
+    (Run 35, after the comparisons of 8ck: 6 digits and grouped integer digits added for the MHz rows; a label only.)"""
     hits = []
     sign = "−" if val.strip().startswith("-") else ""
-    for sig in (10, 9, 8, 7):
-        g = grouped(val, sig)
+    for sig in sigs:
+        g0 = grouped(val, sig)
+        forms = [g0] if len(g0.partition(".")[0]) <= 3 else [g0, _group_int(g0)]
         for cid in ids:
             text = rows.get(cid, "")
-            for cand in ([sign + g, "-" + g] if sign else [g]):
+            for cand in [x for g in forms for x in ([sign + g, "-" + g] if sign else [g])]:
                 k = text.find(cand)
                 if k >= 0 and (k + len(cand) >= len(text) or not text[k + len(cand)].isdigit()):
                     hits.append((cid, text[max(0, k - 60):k + len(cand) + 40]))

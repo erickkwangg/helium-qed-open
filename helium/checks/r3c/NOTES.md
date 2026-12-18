@@ -5144,3 +5144,35 @@ and ¹), with the lead's u, tied to R3's claims as in `lead_values.py`. Not comp
 and the (m/M)³ row; PPY17 Table 1 and P06 Table III (older constants and conventions; PYP21's table supersedes them for these
 quantities; a later step may add them). Blindness per row: that of the term named in `compare_mhz.ENTRIES`. Same verdict words
 as 8cj. Output `out/compare_mhz.json`, `compare_mhz.md`.
+
+## 8cm. Run 35: the comparisons in MHz by 8cl, and what they say
+
+`compare_mhz.py` run at 04:13 UTC, after 8cl was pushed (288a9dd, 04:13:01). Output `out/compare_mhz.json`, `compare_mhz.md`.
+Inputs as 8cl: ε₀ = −2.175 229 378 229 1 (u 3.8e-11); He⁺(1s) Dirac terms from SymPy: α⁴ −Z⁴/8 = −2, α⁶ −Z⁶/16 = −4 (P06's
+−E_Dirac = 4, as required); constants equal to SOURCES.md's (checked). One label-only change after the run: `lead_values.tie`
+also tries 6 digits and grouped integer digits, so the lead's MHz values are tied to their claims; the outputs of 8ck did not
+change (same files, byte for byte).
+
+**Against PYP21's sixth table (9 entries, 2³S, MHz; r = |d|/U):**
+- **Agree:** α² (m/M)⁰ (−1 152 953 922.333 against −1 152 953 922.384(2); U = 0.25 is mine, from u(ε₀)), α⁴ (m/M)⁰ (−57 629.318
+  against −57 629.312, r 0.31), α⁴ (m/M)¹ (4.283 956 against 4.284, r 0.93), **α⁵ (m/M)⁰, the mα⁵ row with my own Bethe
+  logarithm (3 999.411 MHz, u 0.14 MHz, against 3 999.431, r 0.14)**, α⁶ (m/M)⁰ (65.234 93, u 0.004 2, against 65.235, r 0.02).
+- **Only with h:** α² (m/M)¹ (164 775.354 135 against 164 775.354; in between with u(ref) = 0, r 1.8), α² (m/M)² (−30.620 077
+  against −30.620; "disagree (> 3U)" with u(ref) = 0, because my u is 6e-8 MHz and PYP21 prints three decimals), α⁵ (m/M)¹
+  (−0.799 725 against −0.800; in between, r 1.2). In all three my value rounds to the printed digits.
+- **Disagree (> 3U), to be confirmed:** α⁶ (m/M)¹, −0.035 797 against −0.030 (d = −0.005 8 MHz): the π in H₈ and H₉ (8ck item 3);
+  my as-printed row gives −0.029 976 (8ck diagnostics), which rounds to the printed −0.030.
+
+**Against the lead's MHz rows (8 rows, each tied to its R3 claim):** 7 agree (largest r 0.14), among them the mα⁵ row
+(3 999.411 24 against the lead's 3 999.411 06, d = 1.8e-4 MHz; my u is 0.14 MHz, the lead's 0.97 MHz) and the m/M series
+(α² (m/M)¹ d = −3e-6 MHz, α² (m/M)² d = −8e-9 MHz); α⁶ (m/M)¹ differs by the π (−0.005 82 MHz).
+
+**What this adds to 8ck.**
+1. The competence gate's two quantities (PREREGISTRATION.md section 4): **mα⁶ (infinite mass) agrees** with P06 and PYP21, and
+   **mα⁵ with my own Bethe logarithm agrees** with PYP21 (u 0.14 MHz, about 0.3 of the 0.477 MHz anomaly). The gate is the
+   humans' to judge. Neither of my mα⁵ or mα⁶ totals is blind to the lead's (breaches 3, 5, 6); E⁽⁴⁾'s row is.
+2. Every row in MHz agrees with the published value at its printed digits except α⁶ (m/M)¹, the π question, which is visible
+   at PYP21's printed digits: with π the row is −0.036, as printed −0.030.
+3. Adds to 8ck item 5 (could move to `reproduced`, for the owner): E⁽⁴⁾ (P-077's ℰ⁽⁴⁾; blind to the lead's value; in MHz r 0.11).
+   Not blind, agree: the m/M series (P-092), the mα⁴ recoil row (P-100), the mα⁵ recoil row (P-093, P-095), the mα⁵ and mα⁶ rows
+   in MHz (P-109). Still not compared: α² (m/M)³ and α⁴ (m/M)², which I did not compute; PPY17 Table 1 and P06 Table III.
