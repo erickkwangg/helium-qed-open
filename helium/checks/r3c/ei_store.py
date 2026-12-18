@@ -13,6 +13,8 @@ Integrals only: no response system is solved here and no value of E_i is formed.
                 KIND = union: rule EA-5's 948 functions (response_primitives(S(14), 8, D4) + the stored deep5/deg10 extras;
                        M must be 14), the basis of every E'_A point of EA-5;
                 KIND = R10: response_primitives(S(10), 8, D4), the 460 functions of "R(10; 8) + D4" (EA-5's psi direction).
+                chunk=C (run 33, rule EI-3): C points per chunk instead of 1500 (file tag _cC), the second computation of
+                b and b1 that rule EI-3 reads (NOTES.md 8ca).
 
 Run from the repository root:  python helium/checks/r3c/ei_store.py fo 14
                                 python helium/checks/r3c/ei_store.py store 14 union
@@ -89,7 +91,9 @@ def kind_prims(m, kind):
     raise SystemExit(f"unknown kind {kind}")
 
 
-def store(m, kind, lo=0, hi=None):
+def store(m, kind, lo=0, hi=None, chunk=1500):
+    """chunk (run 33, rule EI-3): the points per chunk of b_all's pass; another value regroups the long-double sums, a second
+    computation of b and b1 with other rounding (file tag _c<chunk>); lo, hi count chunks of that size."""
     t0 = time.time()
     state, dd = load_psi(m)
     with open(os.path.join(OUT, f"ei_fo_{m}.json")) as fh:
@@ -100,12 +104,13 @@ def store(m, kind, lo=0, hi=None):
     q = ops.rule(nR=10, nq=10, nr=20, graded0=24)          # ladder4, as E'_A's stored b and trial EI-T1
     state1 = ei_source.state1_from(state, [float(v) for v in f["x1"]])
     k = float(f["k"])
-    b, b1, _ = ei_source.b_all(state, state1, prims, q, k, parts=4, with_bl=False, lo=lo, hi=hi)
-    tag = "" if (lo == 0 and hi is None) else f"_{lo}_{hi}"
+    b, b1, _ = ei_source.b_all(state, state1, prims, q, k, parts=4, chunk=chunk, with_bl=False, lo=lo, hi=hi)
+    tag = ("" if chunk == 1500 else f"_c{chunk}") + ("" if (lo == 0 and hi is None) else f"_{lo}_{hi}")
     np.savez(os.path.join(OUT, "b_vectors", f"ei_store_{m}_{kind}_ladder4{tag}.npz"), b=b, b1=b1,
              prims=np.array(json.dumps(prims)), k=np.array(f["k"]), E=np.array(dd["energy"]), lo=lo,
              hi=-1 if hi is None else hi)
-    print(json.dumps({"m": m, "kind": kind, "N": len(prims), "chunks": [lo, hi], "seconds": round(time.time() - t0, 1)}))
+    print(json.dumps({"m": m, "kind": kind, "N": len(prims), "chunks": [lo, hi], "chunk": chunk,
+                      "seconds": round(time.time() - t0, 1)}))
 
 
 def merge(m, kind, nch=1968):
@@ -138,9 +143,16 @@ def main():
     if sys.argv[1] == "fo":
         fo(int(sys.argv[2]))
     elif sys.argv[1] == "store":
-        lo = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-        hi = int(sys.argv[5]) if len(sys.argv) > 5 else None
-        store(int(sys.argv[2]), sys.argv[3], lo, hi)
+        chunk = 1500
+        args = []
+        for a in sys.argv[4:]:
+            if a.startswith("chunk="):
+                chunk = int(a[6:])
+            else:
+                args.append(a)
+        lo = int(args[0]) if len(args) > 0 else 0
+        hi = int(args[1]) if len(args) > 1 else None
+        store(int(sys.argv[2]), sys.argv[3], lo, hi, chunk)
     else:
         raise SystemExit(__doc__)
 

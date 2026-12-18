@@ -4749,3 +4749,50 @@ defaults are EI-1's rule, tested). E_i = dg/dλ as in EI-1, in mα⁶ per unit m
   are read.
 - Order of work: push this rule; `ei_rule2.py points` (one build of the union's matrices, then the 13 re-solves on four
   processes; S12_R10 builds its own); then `ei_rule2.py apply`.
+
+## 8bz. Run 33: rule EI-2's points and outcome: no value (G2c and G9 fail)
+
+- Points: `ei_rule2.py points`, 02:37:02 to 02:40:02 UTC, after the push of 8by (b165268, 02:36:58): one build of the union's
+  matrices (about 90 s), the 12 union re-solves on four processes (2.8 s at F8 to 19.5 s at G12), S12_R10 with its own build
+  (61 s). Then `apply` (`out/ei_rule2_points.json`, `out/ei_rule2.json`). The fast tests ran beside them.
+- Outcome: **no value: G2c and G9 fail.** G0 passes (largest difference 0.0: the rebuilt ψ caches and the stores are EI-1's).
+- G2c, union: max|b − b_EA5| = 6.08e-16 of max|b_EA5|, ψ's components within 1.60e-18 (pass). **S(12): 8.0e-12 norm-relative,
+  1.28e-11 on ψ's components (fail).** EA-5's S(12) b was committed in run 6 (6c50134), computed from that run's S(12) cache;
+  agreeing only to 1.3e-11 on ψ's own components, it most likely belongs to a ψ rebuilt differently (as in run 28, 8bm), so this
+  clause compared two states, not two code paths. My mistake: I did not look at where that file came from before using it.
+- The swap (EA-5's b in place of the store's): the points move by 2.4e-14 (F8) to 3.3e-10 (G12), S12_R10 by 5.5e-13, and EI-1's
+  value formula by **V_swap − V = −4.5e-8**. So b's real rounding is negligible here, 1000 times below G1's probe noise at m = 12.
+- **The b₁ probes failed as a measurement**: moving every component of b₁ by up to 1e-15 of max|b₁| shifted the points by
+  9e2 (F10_D0) to 5.3e7 (F12_D5), already 1.3e6 at F8; V_7 could not be formed (the tail formula failed) and V_8 = −1.7e6. A
+  shift of 1e6 from a change of 1e-15 means the solution's coefficients are of order 1e20 relative to max|b₁|: the probe measured
+  their size, not b₁'s rounding. The real rounding of b on its small components (up to 1e-10 of each, 8bx) moves the points by
+  at most 3e-10. A probe must be relative to each component (as G1's) or, better, a second computation. My design error.
+- EI-1's formula on EI-1's points (in `out/ei_rule2.json` under "EI-1 formula"; G1 to G8 pass there): V = 1.190 063 464,
+  u₁ = 8.31e-4 (response 6.30e-4 with the power-law tail 5.30e-4 at q = 2.08; degree 8.1e-5; depth 5.8e-5; ψ 4.3e-5; additivity
+  1.8e-5; noise 2.0e-7; quadrature 1e-10). Not a value: no rule has passed. Compared with nothing (E_i is not blind, breach 1).
+
+## 8ca. Rule EI-3 for E_i of 2³S (run 33; written knowing every EI-1 and EI-2 point, pushed before any number of its new store was read)
+
+What I knew when I wrote it: everything in 8bw to 8bz, including EI-1's formula on its points (V = 1.190 063 464, u₁ = 8.31e-4)
+and the swap's −4.5e-8. Its new store, `ei_store.py store 14 union chunk=1000`, was started at 02:43:19 UTC, before this rule
+was pushed; nothing of it is read before the push.
+
+**Rule EI-3** (`ei_rule3.py`; tests `tests/test_r3c_ei_rule3.py`, 3; `ei_store.py` gained `chunk=C`). E_i = dg/dλ as in EI-1,
+in mα⁶ per unit m/M, He(2³S) alone. It is EI-2 with b₁'s input error measured by a second computation, and without EI-2's S(12)
+comparison.
+- Second store: b′ and b₁′ on the union by the same values-only pass with 1000-point chunks instead of 1500 (other groupings
+  of the long-double sums; `out/b_vectors/ei_store_14_union_ladder4_c1000.npz`).
+- Calibration: D_swap = 6.08e-16 (8bz, the other code path), D_chunk = max|b′ − b|/max|b|; **κ = max(1, D_swap/D_chunk)**: if
+  regrouping the sums moves b less than the other code path does, b₁'s regrouping difference is scaled up by that factor.
+- New points: the 12 union points of the value re-solved with the columns (b, b₁) [G0], (b, b₁′), (b′, b₁), (b′, b₁′). V_b1, V_b,
+  V_bb: EI-1's formula on EI-1's points with those replaced by that column; V_swap: the same with EI-2's swap column (union
+  points only; S12_R10's swap is dropped with the S(12) comparison).
+- **e_in = |V_swap − V| + κ(|V_b1 − V| + 2|dF10|)**, dF10 = F10's (b, b₁′) shift, standing for S12_R10 and S10_R10 (not re-solved;
+  they sit on F10's response basis, and V moves by about 1.06 and 0.15 times a shift of them, through T_ψ). V_b, V_bb reported.
+- Guards: EI-1's G1 to G8 with G2's third clause norm-relative (all known to pass, 8bz); G0 (1e-12); **G10**: max|b′ − b| ≤
+  1e-14 max|b|, ψ's components of b′ within 1e-15 relative of b's, max|b₁′ − b₁| ≤ 1e-14 max|b₁|, and κ ≤ 100 (a regrouping
+  that barely moves b would make the calibration meaningless); **G9: e_in ≤ u₁/4**.
+- Value and u (estimates): **V = EI-1's formula on EI-1's points (1.190 063 464); u = u₁ + e_in.**
+- If G9 or G10 fails: no value; the next rule would need stores with compensated sums, or m* = 11 with its own depth and degree
+  points. Not part of the value, and the comparisons: as 8by. I will not change the rule after its store or points are read.
+- Order of work: push; let the store finish; `ei_rule3.py points` (about 3 minutes); `ei_rule3.py apply`.
