@@ -265,7 +265,8 @@ that job's log (the shard's file list, which names seven lead test files, and it
 on the shard's 49 files, which imports those lead test files; the collected list went to a file in /tmp and I printed only its
 items 169 to 178, all R3c's. No line of a lead file, no published or lead value of any quantity was seen. Otherwise I printed:
 the journal's R3c entries of runs 25 to 32, TASKS.md's `^#` headings and lines 828 to 835 (R3c's entry; its notes from run 31
-on), my NOTES sections 8bw and 8bx and the end of this section.
+on), my NOTES sections 8bw and 8bx and the end of this section, my claim rows P-121 to P-123 (by ID), the count of `| P-` rows
+and the first 12 characters of the rows P-120 and later (IDs only), and git logs of R3c's own files and of the shared solver.
 
 ## 1. Source
 
@@ -4796,3 +4797,45 @@ comparison.
 - If G9 or G10 fails: no value; the next rule would need stores with compensated sums, or m* = 11 with its own depth and degree
   points. Not part of the value, and the comparisons: as 8by. I will not change the rule after its store or points are read.
 - Order of work: push; let the store finish; `ei_rule3.py points` (about 3 minutes); `ei_rule3.py apply`.
+
+## 8cb. Run 33: rule EI-3's store, points and outcome: no value (G10 fails)
+
+- Store: `ei_store.py store 14 union chunk=1000`, 02:43:19 to 02:58:21 UTC (901 s on four processes), started before EI-3 was
+  pushed (c490fe2, 02:47:11) and read after. Points: `ei_rule3.py points` (about 100 s), then `apply` at about 03:01
+  (`out/ei_rule3_points.json`, `out/ei_rule3.json`).
+- Outcome: **no value: G10 fails.** G0 passes (difference 0.0); G9 passes (e_in = 3.6e-7 against u₁/4 = 2.1e-4).
+- **The regrouped store is not the same integral to 1e-14**: b differs by 1.39e-12 of max|b|, ψ's components by up to 1.60e-9
+  relative; b₁ by 8.6e-13 of max|b₁|, ψ's components 4.6e-11. That is 2300 times the difference from EA-5's code path (6.1e-16),
+  which computed h on the same 1500-point chunks. So the stored integrals carry evaluation noise that depends on how the points
+  are grouped, which EI-2's swap could not see, and G10's 1e-14 rested on a wrong premise (that regrouping changes only the
+  long-double sums). Likely cause, not checked: parts of h and h₁ are evaluated in double precision by vectorized functions
+  whose last bits depend on where a point falls in the array, and the sums cancel strongly for some components.
+- Its effect is small: (b, b₁′) moves F12 by −2.2e-9 and G12 by −1.5e-9; (b′, b₁) by +4.0e-10, +5.6e-10; both by −3.6e-10,
+  +4.3e-10. EI-1's formula: V_b1 − V = −3.1e-7, V_b − V = +6.7e-8, V_bb − V = −6.4e-8; κ = 1; e_in = 3.6e-7, about 2300 times
+  below u₁. Not a value (G10 failed); compared with nothing.
+- EI-2's S(12) difference, looked at after its outcome: on ψ's 286 components of R10 it runs from −1.0e-12 to +1.3e-11
+  relative (mean 1.5e-12), not a common factor. With 8cb's noise in view, it may be a rebuilt state or the same kind of
+  evaluation noise; not settled.
+
+## 8cc. Rule EI-4 for E_i of 2³S (run 33; written knowing every EI-1, EI-2 and EI-3 point, pushed before any number of its new store was read)
+
+What I knew when I wrote it: everything in 8bw to 8cb, including EI-1's formula on its points (V = 1.190 063 464,
+u₁ = 8.31e-4) and EI-3's regrouping (its e_in by EI-3's formula, 3.6e-7). Its new store, `ei_store.py store 14 union
+chunk=1250`, was started at 03:01:46 UTC, before this rule was pushed; nothing of it is read before the push.
+
+**Rule EI-4** (`ei_rule4.py`; tests `tests/test_r3c_ei_rule4.py`, 2; `ei_rule3.points` gained `chunk` and file-name options,
+defaults EI-3's). E_i = dg/dλ as in EI-1, in mα⁶ per unit m/M, He(2³S) alone.
+- The stores' evaluation noise is measured by two regroupings: EI-3's (1000-point chunks; known) and a new one (1250-point
+  chunks; unseen). For each, the 12 union points of the value are re-solved with the columns (b, b₁) [G0], (b, b₁′), (b′, b₁),
+  (b′, b₁′); e_r = the largest change of EI-1's formula over the three columns + 2 × the largest change of F10 (standing for
+  the ψ-direction points, as in EI-3).
+- **e_in = |V_swap − V| + max_r e_r** (V_swap from EI-2's swap column, union points). The difference of two noisy stores is
+  about √2 times the noise of one, so e_r is on the large side.
+- Guards: EI-1's G1 to G8 with G2's third clause norm-relative (known to pass); G0 (1e-12); **G10 for each regrouped store,
+  from EI-3's measurement with room**: max|b′ − b| ≤ 1e-11·max|b| (EI-3: 1.4e-12), ψ's components of b′ within 1e-8 relative
+  (1.6e-9), max|b₁′ − b₁| ≤ 1e-11·max|b₁| (8.6e-13); **G9: e_in ≤ u₁/4**.
+- Value and u (estimates): **V = EI-1's formula on EI-1's points (1.190 063 464); u = u₁ + e_in.**
+- What can still fail: the new regrouping (G10, G9). If it does, no value; the next step is to find the noise's source in h and
+  h₁ and remove it. Not part of the value, and the comparisons: as 8by. I will not change the rule after its store or points
+  are read.
+- Order of work: push; let the store finish; `ei_rule4.py points` (about 100 s); `ei_rule4.py apply`.

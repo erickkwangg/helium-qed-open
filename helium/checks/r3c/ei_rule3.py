@@ -96,7 +96,9 @@ def apply(P1, rows2, checks2, rows3, checks3, e41):
     return out
 
 
-def points(workers=4):
+def points(workers=4, chunk=CHUNK, out_name="ei_rule3_points.json", rule="EI-3 (NOTES.md 8ca)"):
+    """The re-solves against the store with `chunk`-point chunks (run 33: rule EI-4 calls this with chunk=1250 and its own
+    file name; the defaults are EI-3's)."""
     import multiprocessing as mp
     sys.path.insert(0, os.path.join(HERE, "..", "..", "wavefunctions"))
     import ei_bordered
@@ -108,7 +110,7 @@ def points(workers=4):
     with open(os.path.join(OUT, "ei_fo_14.json")) as fh:
         fo = json.load(fh)
     z = np.load(os.path.join(OUT, "b_vectors", "ei_store_14_union_ladder4.npz"))
-    z2 = np.load(os.path.join(OUT, "b_vectors", f"ei_store_14_union_ladder4_c{CHUNK}.npz"))
+    z2 = np.load(os.path.join(OUT, "b_vectors", f"ei_store_14_union_ladder4_c{chunk}.npz"))
     for key in ("prims", "k", "E"):
         if str(z[key]) != str(z2[key]):
             raise SystemExit(f"the second store's {key} differs from the first's")
@@ -136,9 +138,9 @@ def points(workers=4):
         for name, row in pool.imap_unordered(R2._work, items):
             rows[name] = row
             print(json.dumps({"point": name, "N": row["N"], "seconds": row["seconds"]}), flush=True)
-    res = {"rule": "EI-3 (NOTES.md 8ca)", "columns": COLS, "chunk": CHUNK, "checks": checks, "rows": rows,
+    res = {"rule": rule, "columns": COLS, "chunk": chunk, "checks": checks, "rows": rows,
            "seconds build": round(t_build, 1), "seconds": round(time.time() - t0, 1)}
-    with open(os.path.join(OUT, "ei_rule3_points.json"), "w") as fh:
+    with open(os.path.join(OUT, out_name), "w") as fh:
         json.dump(res, fh, indent=1)
     return res
 
