@@ -8,6 +8,13 @@ Omega = 14, stored double: E4 = -2.1644779716281810   E_Q = 13.052109064051806  
    largest operator changes: Q4 +2.8e-11, Q28 +1.5e-11, Q22 -1.3e-11, Q27 +5.4e-12, Q21 +1.6e-12
    seconds: {'h3': 803.7, 'bulk': 905.0, 'contact': 0.1, 'orbit': 887.5}
 
+Omega = 16, long double:  E4 = -2.164477972153573   E_Q = 13.05210906145415   orbit-orbit = 0.003256860118352655
+Omega = 16, stored double: E4 = -2.1644779724709069   E_Q = 13.052109060293750   orbit-orbit = 0.0032568601203304140
+   long double minus double: E4 +3.17e-10, E_Q +1.16e-09, orbit-orbit -1.98e-12
+   self-checks (quadrature of 1/r12, kinetic energy, Q1 at contact, Q24): 5.8e-15, 4.2e-12, 5.4e-13, 8.7e-19
+   largest operator changes: Q4 -2.1e-09, Q28 -2.0e-09, Q27 -6.9e-10, Q21 -3.0e-10, Q22 -1.4e-10
+   seconds: {'h3': 668.9, 'bulk': 794.0, 'contact': 0.1, 'orbit': 777.9}
+
 Omega = 18, long double:  E4 = -2.164477972123209   E_Q = 13.05210906169692   orbit-orbit = 0.003256860118337963
 Omega = 18, stored double: E4 = -2.1644780034958792   E_Q = 13.052109146916568   orbit-orbit = 0.0032568602227831546
    long double minus double: E4 +3.14e-08, E_Q -8.52e-08, orbit-orbit -1.04e-10
@@ -28,4 +35,17 @@ E4          = -2.1644779721232   u = 7.0E-10
 m alpha^4 row (helium minus He+(1s), infinite mass) = -57629.3116724 MHz   u = 0.00024 MHz
 E_Q         = 13.052109061697   u = 2.8E-9
 orbit-orbit = 0.0032568601183380   u = 8.6E-12
-(u: twice the step from the stored row of Omega = 16, plus the orbit-orbit quadrature-order term 4.7E-12)
+(u: twice the step from the row of Omega = 16, plus the orbit-orbit quadrature-order term 4.7E-12)
+
+u by the statement (against the stored double row of Omega = 16):   E4 7.0E-10, E_Q 2.8E-9, orbit_orbit 8.6E-12
+u by the addendum (against the long-double row of Omega = 16):      E4 6.3E-11, E_Q 4.9E-10, orbit_orbit 4.7E-12
+u reported: the larger of the two, for each quantity.
+
+steps between the long-double rows, Omega = 14 to 16 and 16 to 18 (reported, not in the rule):
+   E4: -5.29e-10, +3.04e-11
+   E_Q: -2.59e-09, +2.43e-10
+   orbit_orbit: +8.74e-15, -1.47e-14
+the same steps between the stored double rows:
+   E4: -8.43e-10, -3.10e-08
+   E_Q: -3.76e-09, +8.66e-08
+   orbit_orbit: +1.95e-12, +1.02e-10

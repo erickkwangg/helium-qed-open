@@ -423,6 +423,16 @@ def assemble(directory=None, write=True):
             lines += ["u by the addendum: the long-double row of Omega = 16 is missing; u reported is the statement's."]
         stored_out["values"] = {k: str(x) for k, x in v.items()}
         stored_out["u"] = {k: str(sp.N(x, 3)) for k, x in u.items()}
+    if all(o in res["rows"] for o in (CONTROL, BELOW, TOP)):
+        r = res["rows"]
+        steps = {key: [float(r[BELOW][key] - r[CONTROL][key]), float(r[TOP][key] - r[BELOW][key])]
+                 for key in ("E4", "E_Q", "orbit_orbit")}
+        lines += ["", "steps between the long-double rows, Omega = 14 to 16 and 16 to 18 (reported, not in the rule):"]
+        lines += [f"   {key}: {a:+.2e}, {b:+.2e}" for key, (a, b) in steps.items()]
+        lines += ["the same steps between the stored double rows:"]
+        lines += [f"   {key}: {float(sp.Float(stored[BELOW][key], 17) - sp.Float(stored[CONTROL][key], 17)):+.2e}, "
+                  f"{float(sp.Float(stored[TOP][key], 17) - sp.Float(stored[BELOW][key], 17)):+.2e}" for key in steps]
+        stored_out["steps_long_double"] = steps
     if write:
         OUT_JSON.write_text(json.dumps(stored_out, indent=1) + "\n")
         OUT_TXT.write_text("\n".join(lines) + "\n")
