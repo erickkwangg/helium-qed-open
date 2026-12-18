@@ -109,7 +109,27 @@ def main():
             offs.append(float(mp.re(formula(*map(mp.mpf, p1)))) - numeric(kern, *p1, n=n))
         print(f"line {line:4d} {name:22s} difference between parameter sets: formula − numeric = {fd - nd:+.1e}; "
               f"constant offset at n = 16, 22: {offs[0]:+.3e}, {offs[1]:+.3e}")
-
+    # H5 run 2: the scaling test. r → r/λ shows exactly that, for a kernel of degree −k without a
+    # logarithm, I(2p) = 2^(k−6) I(p); with the factor (ln r + γ), I(2p) = 2^(k−6) (I(p) − ln 2 · J(p)),
+    # J the same kernel without the logarithm. The printed formulas obey this or not; a quadrature
+    # error located at the origin (where the exponential is 1) does not scale and violates it.
+    print()
+    degree = {607: 3, 619: 4, 621: 5, 638: 3, 640: 4, 642: 5}
+    partner = {638: 0, 640: 1, 642: 2}
+    q = tuple(2 * x for x in p1)
+    for name, kern, formula, line in CASES:
+        k = degree[line]
+        F = lambda pp, form=formula: float(mp.re(form(*map(mp.mpf, pp))))  # noqa: E731
+        N = lambda pp, ker=kern: numeric(ker, *pp)  # noqa: E731
+        if line in partner:
+            _, pk, pf, _ = CASES[partner[line]]
+            v_num = N(q) - 2.0 ** (k - 6) * (N(p1) - math.log(2) * numeric(pk, *p1))
+            v_for = F(q) - 2.0 ** (k - 6) * (F(p1) - math.log(2) * float(mp.re(pf(*map(mp.mpf, p1)))))
+        else:
+            v_num = N(q) - 2.0 ** (k - 6) * N(p1)
+            v_for = F(q) - 2.0 ** (k - 6) * F(p1)
+        print(f"line {line:4d} {name:22s} scaling law at p = {p1} and 2p: violation by the quadrature "
+              f"{v_num:+.3e}, by the printed formula {v_for:+.1e}")
 
 if __name__ == "__main__":
     main()

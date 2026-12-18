@@ -1,0 +1,7 @@
+H5 run 2, review_run1.py part (a), from review_run1.json (run 2026-12-18, GitHub Actions run 50240583378).
+Run 1's Ω = 6 rows recomputed with the committed code (run_h5.run_one, order 10), against results_h5_23*.json:
+(a) 23S Ω = 6, order 10: largest difference from the stored row: Q57 +1.39e-09; next Q57_kato_cusp 1.39e-09, Q56 5.7e-14, Q42 1.4e-14
+(a) 23P Ω = 6, order 10: largest difference from the stored row: Q57_kato_cusp 2.65e-09; next Q57 2.65e-09, Q56 1.4e-14, norm_quadrature 7.1e-15
+Every other operator: below 1e-13.
+Part (b), the 2³P quadrature-order proxy (Ω = 10, order 12), was started and stopped by hand: on this
+runner it would not have finished in the run's time, and the fast test suite needed the CPU. Not run.
