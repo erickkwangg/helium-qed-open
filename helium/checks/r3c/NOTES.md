@@ -5051,3 +5051,62 @@ d, U, |d|/U, verdict (both ways where 8ch (ii) applies), and my two blindness st
 having read the lead's notes, and breaches 2, 3 and 5 (section 0) were readings of R3's journal entries. The "Checked by" cells
 of the compared R3 claims get the verdict and its blindness; the journal says, claim by claim, which could move to `reproduced`
 and which cannot, for the owner to decide.
+
+## 8ck. Run 35: the comparisons by 8cj, and what they say
+
+Order of events: 8cj, `compare_r3c.py` and its tests pushed (5ff867d, 04:02:06 UTC); the script run on the published values
+(04:02); then R3's claims P-109, P-094, P-108 and P-103 and the lead's table `helium/w2/compare_w2_output.txt` opened
+(04:03 to 04:05); `lead_values.py` written and run (every lead value tied by script to the R3 claim rows that state it, at 7
+to 10 significant digits, the quoted text stored in `out/lead_values.json`); the diagnostics (like-for-like readings) written
+after every rule row had been seen. Output: `out/compare_r3c.json`, `compare_r3c.md`. Tests: `tests/test_r3c_compare.py` (8).
+
+**Against the published values (21 rows).**
+- P06 Table II, 2³S: E_Q, E′_A, E_B, E_C, E_D, −E_Dirac(He⁺), the subtotal, E_R1, E_LG and the total **agree** (largest |d|/U
+  0.99, E_R1). **E_R2**: P06 prints 0.032 331 without u; with u(ref) = 0, |d| = 2.5e-7 against U = 5.9e-9 (my u), "disagree
+  (> 3U)" by the arithmetic; with h = 5e-7, agree. My 0.032 330 749 rounds to the printed digits, so the word follows only from
+  the reading of u(ref) that 8ch (ii) made visible; the humans choose the reading.
+- K19 Table 1: ln k₀ **agrees** (d = +1.1e-6, U = 7.8e-6).
+- PYP16 Table 3, 2³S: E_i, E_ii, E_iv, E_vi **agree**; E_v is **in between** with u(ref) = 0 (|d| = 8.7e-7, U = 7.5e-7) and
+  agrees with h = 5e-6. **E_iii, the Subtotal, E_vii and the Sum: "disagree (> 3U), to be confirmed"**: E_iii −0.002 441 175
+  against +0.025 11 (d = −0.027 55); the Subtotal by the same amount; my E_vii row −14.142 955 against −11.867 15 (d = −2.276);
+  the Sum by the two together (d = −2.303).
+
+**Against the lead's claimed values (18 rows):** 16 **agree** (largest |d|/U 0.35, E_D; ln k₀ d = 4e-9), and two "disagree
+(> 3U)" by the arithmetic, from one cause: the E_vii row and the mα⁶ recoil row, where my claimed value has H₈ and H₉ times π
+(7a) and the lead's claimed value (P-094, P-108) has them as printed.
+
+**Diagnostics, outside the rule (the same arithmetic, like for like):** my as-printed E_vii row (−11.867 154 08, 8ah) against
+the lead's (−11.867 154 63) and against PYP16's −11.867 15: agree; my with-π row (−14.142 955 17) against the lead's with-π form
+(−14.142 955 60, stored by the lead as not compared): agree; my as-printed recoil row (−11.718 958) against the lead's P-108
+(−11.718 970): agree; my E_iii with its cross term X_C reversed, −5E_C + D_C − X_C = 0.025 107 9, against PYP16's 0.025 11: agree.
+
+**What this says.**
+1. The infinite-mass mα⁶ terms, subtotal and total (the competence gate's mα⁶ part, PREREGISTRATION.md section 4) agree with
+   P06 and with the lead under section 2's rule, E_R2 depending on the reading of an unstated u. Blind to the lead's value:
+   E_Q, E_B, E_C, E_D, E_R1, E_R2, the subtotal (E′_A to its number, not its verdict); the total is not (breaches 3, 5, 6). None
+   is blind to P06 (read with its formulas in run 1). ln k₀ agrees with K19 and the lead; not blind to either.
+2. The mα⁵ row and the recoil rows in MHz (PYP21's sixth table, PPY17 Table 1, P06 Table III), E⁽⁴⁾, ε₁, ε₂, E^(4,1), the mα⁵
+   recoil row and ln(k₀)_M are **not compared yet** (8cj (d)): they need a rule with the authors' constants, pushed first.
+3. **The factor π in PYP16's H₈ and H₉ (the lead's open question, P-094 (e), which asked for this check).** My reading (7a,
+   run 16: CODATA 2006 arXiv:0801.0028v1 and Eides et al. arXiv:hep-ph/0002158, SymPy) and the lead's (Eides et al. and CODATA
+   2010) were made by separate code from partly different sources and say the same: as printed, H₈ and H₉ give 1/π of the
+   hydrogen results they are taken from, while H₁₀ and H₁₁ give them exactly. Both computations also show that PYP16's printed
+   E_vii follows the printed form. The two readings differ by −2.276 α⁶m²/M in the 2³S row, about −5.8 kHz (α⁴(m/M)·2R∞c =
+   2.5579 kHz per unit with PYP21's constants; an estimate for scale). My check is independent in code and sources but not blind
+   to the question (breach 2 of run 1: I knew "a factor π in PYP16" was open, not which operator). This is **not a claim of an
+   error in PYP16**: section 2 needs the expert reviewer, and POLICIES.md asks for private disclosure to the authors first. I
+   contacted nobody.
+4. **The sign of E_iii's cross term (the lead's P-103).** My E_iii agrees with the lead's (d = −3.6e-7, U = 1.4e-5), and its
+   three parts agree with the lead's S, M and X to within 1e-6 (mine 0.005 538 830, 0.005 794 532, −0.013 774 537; the lead's
+   0.005 538 775, 0.005 795 381, −0.013 774 973). My derivation 7b (run 16) found the recoil terms of H_B and H_C follow from
+   PYP16's eq. label `07` as printed, signs included; PYP16's printed 0.025 11 is what the other sign of X_C gives. About
+   −0.07 kHz. Not blind (breaches 2, 4, 7). The same status as item 3: an open question for the expert, no claim of an error.
+5. **Which of R3's claims could move to `reproduced`** (for the owner; this run sets none, 8cj): agreement under the rule, my
+   value blind to the lead's, independent code: E_Q (P-077), E_B and E_C (P-083), E_D (P-085), E_R1 and E_R2 (P-071; E_R2's
+   lead comparison agrees, |d|/U = 0.22), the subtotal (P-091); E′_A (P-091) is blind to the number only. Caveat for all of
+   them: CLAUDE.md asks that the checker has not read the lead's notes, and breaches 2, 3 and 5 were readings of R3 journal
+   entries (they showed totals, ln k₀, recoil rows and verdicts, none of these seven numbers). Agree but **not blind**, so they
+   cannot move on this check alone: the total (P-091), ln k₀ (P-078 to P-080), E_i (P-107, P-108), E_ii (P-102), E_iii (P-103),
+   E_iv (P-101), E_v (P-097) and E_vi (P-099) (blind as to value, not as to size). E_vii (P-094) and the recoil row (P-108)
+   agree like for like but differ by the π reading; no move until the expert settles it. Every other R3 claim (the MHz rows,
+   the mα⁴ and mα⁵ recoil rows, y) is not compared yet.

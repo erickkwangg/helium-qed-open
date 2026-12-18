@@ -85,3 +85,33 @@ def test_mapping_plumbing_on_real_files():
     assert mine["E_LG"]["value"] == 0.0 and mine["E_LG"]["u"] == 0.0
     col = json.load(open(os.path.join(ROOT, "helium", "checks", "r3c", "out", "checker_column.json")))["rows"]
     assert len(col) == 29
+
+
+import lead_values as L  # noqa: E402
+
+
+def test_grouped_ledger_style():
+    assert L.grouped("-0.002440816875260", 7) == "0.002 440 817"
+    assert L.grouped("4.364037952995140", 10) == "4.364 037 953"
+    assert L.grouped("-17.189815033000000", 8) == "17.189 815"
+    assert L.grouped("56.945687469119630", 10) == "56.945 687 47"
+
+
+def test_parse_and_tie_on_made_up_files(tmp_path):
+    table = tmp_path / "t.txt"
+    table.write_text("header line\n"
+                     "E_Q                    13.052109146916568     1.7e-7              13.052109    5.0e-7    +1.47e-7    "
+                     "6.7e-7  agree  [alpha^6 m]\n"
+                     "E_iii of E^(6,1)       -0.002440816875260     9.9e-6                0.02511    5.0e-6    -2.76e-2    "
+                     "1.5e-5  disagree  [x]\n")
+    rows = L.parse_table(str(table))
+    assert rows["E_Q"] == ("13.052109146916568", "1.7e-7")
+    assert rows["E_iii of E^(6,1)"] == ("-0.002440816875260", "9.9e-6")
+    ledger = {"P-103": "| P-103 | Task R3 ... E_iii = −0.002 440 817 with u = 9.9 × 10⁻⁶ ... |",
+              "P-077": "| P-077 | Task R3 ... E_Q = 13.052 109 15 (u 1.7 × 10⁻⁷) |", "P-110": "| P-110 | E_Q = 13.052 109 15 |"}
+    hits, sig = L.tie("-0.002440816875260", ledger, ids=["P-103", "P-077"])
+    assert [h[0] for h in hits] == ["P-103"] and sig == 7
+    hits, sig = L.tie("13.052109146916568", ledger, ids=["P-103", "P-077"])
+    assert [h[0] for h in hits] == ["P-077"] and sig == 10
+    hits, sig = L.tie("1.234", ledger, ids=["P-103", "P-077"])
+    assert hits == [] and sig is None

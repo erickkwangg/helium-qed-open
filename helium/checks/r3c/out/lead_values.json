@@ -1,0 +1,248 @@
+{
+ "what": "the lead's values (R3), from helium/w2/compare_w2_output.txt, tied to R3's claims (NOTES.md 8cj)",
+ "rows": [
+  {
+   "term": "ln k0",
+   "lead_row": "ln k0",
+   "value": "4.364037952995140",
+   "u": "5.4e-5",
+   "printed": "4.364037952995140",
+   "claim": "P-078, P-079, P-080",
+   "tie_digits": 10,
+   "quotes": [
+    "(18 rungs, b ≤ 5, c = 0, Ω_bulk = 4, Ω_S = 8, N_P = 1150) = 4.364 037 953; u = twice the change in each varied di",
+    "that remove the cause. No new helium value: run 2's ln k₀ = 4.364 037 953 stays, with u enlarged to 5.36 × 10⁻⁵ b",
+    "Ω_x without shrinking. No new helium value: run 2's ln k₀ = 4.364 037 953 (u 5.36 × 10⁻⁵) stays.** Estimates; con"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_Q",
+   "lead_row": "E_Q",
+   "value": "13.052109146916568",
+   "u": "1.7e-7",
+   "printed": "13.052109146916568",
+   "claim": "P-077",
+   "tie_digits": 10,
+   "quotes": [
+    "e mα⁴ term of helium 2³S from our own wave functions: E_Q = 13.052 109 15 (u 1.7 × 10⁻⁷) α⁶m, and ℰ⁽⁴⁾ = −2.164 4"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E'_A",
+   "lead_row": "E'_A",
+   "value": "-17.189815033000000",
+   "u": "1.4e-6",
+   "printed": "-17.189815033000000",
+   "claim": "P-087, P-088, P-089, P-091, P-107",
+   "tie_digits": 8,
+   "quotes": [
+    "4 to 10). *Added in run 11:* the three-term value of P-091 (−17.189 815 033, u 1.36 × 10⁻⁶) lies 7.4 × 10⁻⁵ bel",
+    "y the criterion of P-089 (e) the three-term value of P-091 (−17.189 815 033, u 1.36 × 10⁻⁶) replaces it; it lie",
+    "r, and the rows at quadrature order 10 are −17.190 147 248, −17.189 815 756 and −17.189 814 936 (α⁶m) at Ω = 6,",
+    "der a rule pushed before any of its jobs, gives E′_A(2³S) = −17.189 815 033 with u = 1.36 × 10⁻⁶ (α⁶m): every c",
+    " gave no value.** E_i = −E′_A + M + X_Y with E′_A of P-091 (−17.189 815 033, u 1.36 × 10⁻⁶), M = dN/dκ = 0.129 "
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_B",
+   "lead_row": "E_B",
+   "value": "-0.018722076127000",
+   "u": "4.5e-7",
+   "printed": "-0.018722076127000",
+   "claim": "P-083",
+   "tie_digits": 8,
+   "quotes": [
+    "1/3)⟨Q_Cʲ (ℰ − H)⁻¹ Q_Cʲ⟩ of helium 2³S (infinite mass) are −0.018 722 076 with u = 4.5 × 10⁻⁷ and −0.001 107 755 "
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_C",
+   "lead_row": "E_C",
+   "value": "-0.001107754974000",
+   "u": "3.5e-8",
+   "printed": "-0.001107754974000",
+   "claim": "P-083",
+   "tie_digits": 7,
+   "quotes": [
+    " (infinite mass) are −0.018 722 076 with u = 4.5 × 10⁻⁷ and −0.001 107 755 with u = 3.5 × 10⁻⁸ (α⁶m), from transfo"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_D",
+   "lead_row": "E_D",
+   "value": "-0.003847561693000",
+   "u": "2.5e-7",
+   "printed": "-0.003847561693000",
+   "claim": "P-085",
+   "tie_digits": 7,
+   "quotes": [
+    "/3)⟨Q_Dⁱʲ (ℰ − H)⁻¹ Q_Dⁱʲ⟩ of helium 2³S (infinite mass) is −0.003 847 562 with u = 2.5 × 10⁻⁷ (α⁶m), from a trans"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "m alpha^6 Subtotal",
+   "lead_row": "E^(6) subtotal",
+   "value": "-0.161383279000000",
+   "u": "2.3e-6",
+   "printed": "-0.161383279000000",
+   "claim": "P-091",
+   "tie_digits": 9,
+   "quotes": [
+    "ecks. The mα⁶ totals formed from our own rows are: subtotal −0.161 383 279 (u 2.27 × 10⁻⁶) against −0.161 377(10);"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_R1",
+   "lead_row": "E_R1",
+   "value": "3.625397493559193",
+   "u": "7.9e-8",
+   "printed": "3.625397493559193",
+   "claim": "P-071",
+   "tie_digits": 10,
+   "quotes": [
+    "³S agree with P06 Table II under the section 2 rule: E_R1 = 3.625 397 494 (u 7.9 × 10⁻⁸) against the printed 3.62"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_R2",
+   "lead_row": "E_R2",
+   "value": "0.032330747489344",
+   "u": "7.0e-10",
+   "printed": "0.032330747489344",
+   "claim": "P-071",
+   "tie_digits": 9,
+   "quotes": [
+    "94 (u 7.9 × 10⁻⁸) against the printed 3.625 397, and E_R2 = 0.032 330 747 5 (u 7 × 10⁻¹⁰) against 0.032 331 (α⁶m; h"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "m alpha^6 Total",
+   "lead_row": "E^(6) total",
+   "value": "3.496344962000000",
+   "u": "2.4e-6",
+   "printed": "3.496344962000000",
+   "claim": "P-091",
+   "tie_digits": 10,
+   "quotes": [
+    "0.161 383 279 (u 2.27 × 10⁻⁶) against −0.161 377(10); total 3.496 344 962 (u 2.35 × 10⁻⁶) against 3.496 351(10), "
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_i",
+   "lead_row": "E_i of E^(6,1)",
+   "value": "1.190058176700000",
+   "u": "4.1e-4",
+   "printed": "1.190058176700000",
+   "claim": "P-108",
+   "tie_digits": 10,
+   "quotes": [
+    " 975 9 MHz with u = 1.3 × 10⁻⁶ MHz (estimate).** Parts: E_i 1.190 058 177 (P-107), E_ii 0.044 462 054 and E_iii −"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_ii",
+   "lead_row": "E_ii of E^(6,1)",
+   "value": "0.044462054117500",
+   "u": "2.4e-5",
+   "printed": "0.044462054117500",
+   "claim": "P-102, P-108",
+   "tie_digits": 8,
+   "quotes": [
+    "onian. By a rule pushed before any production point: E_ii = 0.044 462 054 with u = 2.36 × 10⁻⁵ (in units of α⁶m²/",
+    "⁻⁶ MHz (estimate).** Parts: E_i 1.190 058 177 (P-107), E_ii 0.044 462 054 and E_iii −0.002 440 817 (P-102, P-103)"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_iii",
+   "lead_row": "E_iii of E^(6,1)",
+   "value": "-0.002440816875260",
+   "u": "9.9e-6",
+   "printed": "-0.002440816875260",
+   "claim": "P-103, P-108",
+   "tie_digits": 7,
+   "quotes": [
+    " rule as P-102, pushed before any production point: E_iii = −0.002 440 817 with u = 9.9 × 10⁻⁶ (in units of α⁶m²/M",
+    "ts: E_i 1.190 058 177 (P-107), E_ii 0.044 462 054 and E_iii −0.002 440 817 (P-102, P-103), E_iv 0.018 480 338 (P-1"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_iv",
+   "lead_row": "E_iv of E^(6,1)",
+   "value": "0.018480338050500",
+   "u": "1.6e-6",
+   "printed": "0.018480338050500",
+   "claim": "P-101, P-108",
+   "tie_digits": 8,
+   "quotes": [
+    "P⃗²/2. By a rule pushed before any production point: E_iv = 0.018 480 338 with u = 1.64 × 10⁻⁶ (in units of α⁶m²/",
+    "0.044 462 054 and E_iii −0.002 440 817 (P-102, P-103), E_iv 0.018 480 338 (P-101), E_v −58.048 062 117 (P-097), E"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_v",
+   "lead_row": "E_v of E^(6,1)",
+   "value": "-58.048062116781870",
+   "u": "4.5e-6",
+   "printed": "-58.048062116781870",
+   "claim": "P-097",
+   "tie_digits": 9,
+   "quotes": [
+    "gy P⃗²/2. By a rule pushed before any production row: E_v = −58.048 062 1 with u = 4.5 × 10⁻⁶ (the atom's own E_v"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_vi",
+   "lead_row": "E_vi of E^(6,1)",
+   "value": "56.945687469119630",
+   "u": "1.3e-6",
+   "printed": "56.945687469119630",
+   "claim": "P-099",
+   "tie_digits": 10,
+   "quotes": [
+    "_M E⁽⁴⁾. By a rule pushed before any production row: E_vi = 56.945 687 47 with u = 1.29 × 10⁻⁶ (the atom's own E_"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "E_vii row",
+   "lead_row": "E_vii of E^(6,1)",
+   "value": "-11.867154628200000",
+   "u": "5.5e-5",
+   "printed": "-11.867154628200000",
+   "claim": "P-094",
+   "tie_digits": 9,
+   "quotes": [
+    "ith the operators as printed, helium minus He⁺(1s): E_vii = −11.867 154 6 with u = 5.5 × 10⁻⁵ (mα⁶ m/M), which is"
+   ],
+   "conversion": "none (same units and convention)"
+  },
+  {
+   "term": "m alpha^6 recoil row",
+   "lead_row": "P-108's text (the table holds MHz only)",
+   "value": "-11.7189695",
+   "u": "5.1e-4",
+   "printed": "-11.7189695",
+   "claim": "P-108",
+   "tie_digits": 9,
+   "quotes": [
+    "of PYP16's α⁶m²/M correction as this project computed them: −11.718 969 5 (u 5.1 × 10⁻⁴) mα⁶(m/M) = −0.029 975 9 "
+   ],
+   "conversion": "none (P-108 states it in alpha^6 m^2/M, He(2³S) minus He⁺(1s))"
+  }
+ ]
+}

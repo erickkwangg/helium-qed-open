@@ -139,8 +139,53 @@ def lead_table(mine, lead_rows):
     return out
 
 
+def diagnostics(here=HERE, repo=REPO):
+    """Like-for-like rows for the two readings where my claimed value and the lead's differ by choice (H8, H9 with or
+    without pi, P-094 and 7a; the sign of E_iii's cross term, P-103 and 7b). Outside 8cj's verdicts: the same arithmetic,
+    printed for information only. Run 35, written after the rows under the rule were seen."""
+    out = os.path.join(here, "out")
+    e7 = json.load(open(os.path.join(out, "e7_row.json")))["alternative_printed_c8_c9_not_a_value"]
+    m6r = json.load(open(os.path.join(out, "m6r_row.json")))
+    e23 = json.load(open(os.path.join(out, "eii_eiii.json")))["E_iii"]
+    col = {r["term"]: r for r in json.load(open(os.path.join(out, "checker_column.json")))["rows"]}
+    lead7 = json.load(open(os.path.join(repo, "helium", "w2", "e6_recoil_vii_23S.json")))
+    s, m, x = (e23["parts"][k] for k in ("-5 E_C", "D_C (DX-1)", "X_C (XBC-2)"))
+    rows = [
+        ("E_vii row, H8 and H9 as printed", float(e7["row He(2³S) - He⁺(1s)"]), float(e7["u_row"]),
+         "lead (P-094, e6_recoil_vii_23S.json 'values')", float(lead7["values"]["E_vii"]), float(lead7["u"]["E_vii"])),
+        ("E_vii row, H8 and H9 as printed", float(e7["row He(2³S) - He⁺(1s)"]), float(e7["u_row"]),
+         "PYP16 Table 3, printed -11.86715 (u none; h 5e-6)", -11.86715, 5e-6),
+        ("E_vii row, H8 and H9 times pi (my claimed value)", col["E_vii row"]["value"], col["E_vii row"]["u"],
+         "lead (P-094, 'with_pi_in_H8_H9_NOT_COMPARED'; u none stated, h 5e-11)",
+         float(lead7["with_pi_in_H8_H9_NOT_COMPARED"]["E_vii"]), 5e-11),
+        ("m alpha^6 recoil row, H8 and H9 as printed", float(m6r["alternative_printed_c8_c9_not_a_value"]["row He(2³S) - He⁺(1s)"]),
+         float(m6r["alternative_printed_c8_c9_not_a_value"]["u"]), "lead (P-108: -11.718 969 5, u 5.1e-4)", -11.7189695, 5.1e-4),
+        ("E_iii with its cross term X_C reversed (S + M - X)", s[0] + m[0] - x[0], s[1] + m[1] + x[1],
+         "PYP16 Table 3, printed 0.02511 (u none; h 5e-6)", 0.02511, 5e-6),
+    ]
+    res = []
+    for what, a, ua, src, b, ub in rows:
+        d, U = a - b, ua + ub
+        res.append({"what": what, "mine": a, "u_mine": ua, "other": b, "u_other": ub, "other_source": src, "d": d, "U": U,
+                    "same_arithmetic": verdict(d, U)})
+    return res
+
+
 def _fmt(x, p=10):
     return "—" if x is None else f"{x:.{p}g}"
+
+
+def markdown_diag(diag):
+    lines = ["## Diagnostics, outside the rule: like-for-like readings (written after the rows above were seen)", "",
+             "Not verdicts. The same arithmetic, for the two places where my claimed value and the lead's differ by a "
+             "choice of reading: the factor π in PYP16's H₈ and H₉ (NOTES.md 7a; the lead's P-094) and the sign of E_iii's "
+             "cross term (7b; the lead's P-103).", "",
+             "| reading | mine (u) | other (u) | other source | d | U | same arithmetic |", "|---|---|---|---|---|---|---|"]
+    for r in diag:
+        lines.append(f"| {r['what']} | {_fmt(r['mine'], 12)} ({_fmt(r['u_mine'], 2)}) | {_fmt(r['other'], 12)} "
+                     f"({_fmt(r['u_other'], 2)}) | {r['other_source']} | {_fmt(r['d'], 3)} | {_fmt(r['U'], 3)} | "
+                     f"{r['same_arithmetic']} |")
+    return "\n".join(lines) + "\n"
 
 
 def markdown(pub, lead):
@@ -170,12 +215,15 @@ def main():
     pub = published_table(mine, read_refs())
     lead_file = os.path.join(HERE, "out", "lead_values.json")
     lead = lead_table(mine, json.load(open(lead_file))["rows"]) if os.path.exists(lead_file) else []
+    diag = diagnostics() if lead else []
     res = {"what": "R3c per-term comparison (NOTES.md 8cj); mine are estimates except -E_Dirac(He+) and E_LG",
-           "published": pub, "lead": lead}
+           "published": pub, "lead": lead, "diagnostics_outside_the_rule": diag}
     with open(os.path.join(HERE, "out", "compare_r3c.json"), "w") as fh:
         json.dump(res, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(HERE, "compare_r3c.md"), "w") as fh:
-        fh.write(markdown(pub, lead))
+        fh.write(markdown(pub, lead) + ("\n" + markdown_diag(diag) if diag else ""))
+    for r in diag:
+        print(f"diag: {r['what'][:48]:<48} d={r['d']:+.3e} U={r['U']:.2e} {r['same_arithmetic']}")
     for r in pub + lead:
         print(f"{r['term']:<24} {r['ref_source'][:40]:<40} d={r['d']:+.3e} U={r['U']:.2e} {r['verdict']:<12} "
               f"h: {r.get('verdict_with_h', '-')}")
