@@ -1,0 +1,68 @@
+{
+ "task": "R3d, item 2",
+ "exact": true,
+ "units": "m alpha^6 (m/M)",
+ "source": "PYP16 = arXiv:1610.04060v1, herecoil.tex: eq. labels Ev, Evi; tables oprsQ, oprsQ2; hydrogenic limit as its lines 1694-1695",
+ "survivors": [
+  "Q_1",
+  "Q_11",
+  "Q_22",
+  "Q_34",
+  "Q_36",
+  "Q_42"
+ ],
+ "one_electron": {
+  "Q_1": {
+   "value": "4*Z**3",
+   "delta_M": "-12*Z**3"
+  },
+  "Q_11": {
+   "value": "2*Z**2",
+   "delta_M": "-4*Z**2"
+  },
+  "Q_22": {
+   "value": "2*Z**4",
+   "delta_M": "-8*Z**4"
+  },
+  "Q_34": {
+   "value": "Z**3",
+   "delta_M": "-3*Z**3"
+  },
+  "Q_36": {
+   "value": "2*Z**4",
+   "delta_M": "-8*Z**4"
+  },
+  "Q_42": {
+   "value": "4*Z**4",
+   "delta_M": "-16*Z**4"
+  }
+ },
+ "inputs": {
+  "E": "-Z**2/2",
+  "E4": "-Z**4/8",
+  "dE": "Z**2/2",
+  "dE4": "0",
+  "S4": "Z**4",
+  "X4": "-Z**4"
+ },
+ "E_v_terms": {
+  "Q_1": "-3*Z**6/8",
+  "Q_11": "Z**6/2",
+  "Q_22": "-Z**6"
+ },
+ "E_vi_terms": {
+  "no operator": "-Z**6/4",
+  "Q_1": "-3*Z**6/4",
+  "Q_11": "-Z**6/4",
+  "Q_22": "3*Z**6/2",
+  "Q_34": "3*Z**6/8",
+  "Q_36": "-3*Z**6/4",
+  "Q_42": "Z**6"
+ },
+ "E_v": "-7*Z**6/8",
+ "E_vi": "7*Z**6/8",
+ "E_v_plus_E_vi": "0",
+ "E_v_Z2": "-56",
+ "E_vi_Z2": "56",
+ "E_v_plus_E_vi_at_full_weight": "Z**6/4"
+}

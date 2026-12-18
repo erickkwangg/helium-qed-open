@@ -1,0 +1,33 @@
+E_v and E_vi of a hydrogen-like 1s ion from PYP16's printed formulas (task R3d, item 2). Exact (SymPy).
+Units: m alpha^6 (m/M); Z is the nuclear charge. State: the 1s ion with the other electron at rest at infinity.
+
+The operators that survive the removal of an electron (all with electron 2 removed), on one electron:
+  Q_i        <Q_i>   delta_M <Q_i>   (the symmetrized state holds one half of each)
+  Q_1       4*Z**3        -12*Z**3
+ Q_11       2*Z**2         -4*Z**2
+ Q_22       2*Z**4         -8*Z**4
+ Q_34         Z**3         -3*Z**3
+ Q_36       2*Z**4         -8*Z**4
+ Q_42       4*Z**4        -16*Z**4
+
+E = -Z**2/2;  E4 = -Z**4/8;  delta_M E = Z**2/2;  delta_M E4 = 0  (stretching Z**4, Breit recoil term -Z**4)
+
+E_v, term by term (coefficient of eq. `Ev` times delta_M <Q_i>):
+  Q_1: -3*Z**6/8
+  Q_11: Z**6/2
+  Q_22: -Z**6
+E_vi, term by term (eq. `Evi`):
+  no operator: -Z**6/4
+  Q_1: -3*Z**6/4
+  Q_11: -Z**6/4
+  Q_22: 3*Z**6/2
+  Q_34: 3*Z**6/8
+  Q_36: -3*Z**6/4
+  Q_42: Z**6
+
+E_v (1s ion)        = -7*Z**6/8   (Z = 2: -56)
+E_vi (1s ion)       = 7*Z**6/8   (Z = 2: 56)
+E_v + E_vi (1s ion) = 0
+
+Not automatic: with the one-electron values at full weight (not one half) the same formulas give
+E_v + E_vi = Z**6/4.
