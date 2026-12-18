@@ -2391,3 +2391,144 @@ Preregistered work. Every number is an estimate and is read from the committed t
 3. 16:47 to 16:49: the task entry (status, the entry of run 21, R3b, R3d, one sentence each in R3a and R3c), then the preflight again (next task: R3c). Claim P-109.
 4. 16:49: 6938ec1 (the script, its output, its tests). The fast tests started.
 5. From 16:50: these notes, the journal.
+
+## 28. Task R3d, run 1 (2026-12-18): E_v + E_vi of the 1s ion, exact; the largest basis behind the mα⁴ row and E_Q in long double
+
+Preregistered work (W2), by the lead of R3 (Claude Fable 5.2, max effort). Not blind. Item 2's numbers are exact; item 3's are estimates. **This section marks no gate.** Item 1 of the task (E_i with a smaller u) was not started; 28f says what it needs.
+
+### 28a. Item 2: what was computed, and the limit (`recoil_e6_ion_1s.py`; `recoil_e6_ion_1s.json`, `.txt`)
+
+- **The question.** The mα⁶ recoil row (26g) is helium minus He⁺(1s). For the ion it took E_v + E_vi as zero, as PYP16's Table 3 does, and nobody here had computed that sum. The checker took the same zero from the paper (claim P-125).
+- **The formulas** are the printed ones, already code: `Ev` (27 coefficients times δ_M⟨Q_i⟩) and `Evi` (35 expectation values with E, E⁽⁴⁾, δ_M E, δ_M E⁽⁴⁾), `w2_formulas.e6_recoil_ev_coefficients` and `e6_recoil_evi` (runs 14 and 15). I read them again in the LaTeX source (PYP16 = arXiv:1610.04060v1, `herecoil.tex`, SHA-256 88eda9fe…965a9ba, lines 889 to 922): they are as coded.
+- **The limit is the paper's own.** Its appendix on the hydrogenic limit (lines 1694 and 1695) obtains it "by sending r₂ → ∞ and consequently p₂ → 0 and r → ∞". So the ion's value of a helium formula is the formula on the state "1s ion plus an electron at rest infinitely far away". For a state of definite exchange symmetry an expectation value is then half the sum over the two configurations (electron 2 removed; electron 1 removed).
+- **The rule for one configuration** (`remove_electron`), applied by code to a transcription of both operator tables (`OPERATORS`: for each of Q₁ to Q₅₀ its delta function, its momenta and the degrees of its kernel in r₁, r₂ and r; my reading of the tables at lines 1906 to 2000, not checked blind). With the removed electron at distance R: a delta function of r or of its own coordinate gives 0; one of its momenta gives 0; a kernel whose degrees in its coordinate and in r add to d < 0 falls as R^d. A kernel that does not fall off is refused; none occurs. What is left holds the other electron only, and P = p₁ + p₂ becomes its p.
+- **Six operators survive, all with electron 2 removed:** Q₁, Q₁₁, Q₂₂, Q₃₄, Q₃₆, Q₄₂. Their one-electron forms are written out and tied to the transcription by a check (number of momenta, and the degree of the kernel as SymPy finds it).
+- **One electron, exact.** On φ = exp(−ζr): Cartesian derivatives by the chain rule, integrals in spherical coordinates. The ion of (1 + t)p²/2 − Z/r is that state with ζ = Z/(1 + t) (checked on the Schrödinger equation), so ⟨Q_i⟩ is the value at ζ = Z and δ_M⟨Q_i⟩ its derivative in t at 0: for one electron the nuclear kinetic energy only stretches the ion. A second route gives the same derivatives: an operator with k inverse lengths changes by −k times its value (k from the transcription).
+
+| | Q₁ | Q₁₁ | Q₂₂ | Q₃₄ | Q₃₆ | Q₄₂ |
+|---|---|---|---|---|---|---|
+| ⟨Q_i⟩, one electron | 4Z³ | 2Z² | 2Z⁴ | Z³ | 2Z⁴ | 4Z⁴ |
+| δ_M⟨Q_i⟩, one electron | −12Z³ | −4Z² | −8Z⁴ | −3Z³ | −8Z⁴ | −16Z⁴ |
+
+- The symmetrized state holds one half of each. The other inputs in the same limit: E = −Z²/2, E⁽⁴⁾ = −Z⁴/8 (the Dirac term), δ_M E = Z²/2, δ_M E⁽⁴⁾ = 0 (stretching +Z⁴, the recoil term of the Breit Hamiltonian −Z⁴; run 16's exact check, computed again here).
+- A sanity look at the size, not a test: PYP16's printed 2³S values lie near these halves (Q₁ 16.59 against 16, Q₁₁ 4.17 against 4, Q₂₂ 16.72 against 16, Q₃₄ 4.97 against 4, Q₃₆ 17.50 against 16, Q₄₂ 33.46 against 32 for Z = 2), as they should for a 1s core with a distant 2s electron.
+
+### 28b. Item 2: the result, the closure, and what it does to the row
+
+- **E_v(1s ion) = −7Z⁶/8 and E_vi(1s ion) = +7Z⁶/8, in units of mα⁶(m/M); their sum is exactly zero for every Z.** For Z = 2: −56 and +56 (helium 2³S: −58.048 06 and +56.945 69).
+  - E_v: −3Z⁶/8 (Q₁) + Z⁶/2 (Q₁₁) − Z⁶ (Q₂₂).
+  - E_vi: −Z⁶/4 (the terms without an operator) − 3Z⁶/4 (Q₁) − Z⁶/4 (Q₁₁) + 3Z⁶/2 (Q₂₂) + 3Z⁶/8 (Q₃₄) − 3Z⁶/4 (Q₃₆) + Z⁶ (Q₄₂).
+- **The cancellation is not automatic.** Ten terms with six different operators have to cancel. With the one-electron values at full weight instead of one half the same formulas give Z⁶/4; with one coefficient of `Evi` changed the sum is not zero (tests).
+- **The ion's parts i to vi together.** E_i(1s) = 0 (run 19, exact, 25f); E_ii, E_iii, E_iv have no counterpart in a one-electron S state; so E_i + … + E_vi = 0 for the 1s ion, from this project's own exact results. Two published statements say the same: PYP16's appendix, eq. label `D31` (lines 1895 to 1897), Z⁶(1/(2n⁶) − 1/n⁵ + 3/(8n⁴) + 1/(8n³)), which is 0 at n = 1 (my reading of a formula, not checked blind; a test checks my typing against the Dirac expression the paper names, for n = 1, 2, 3); and the two-body formula of hydrogen (run 16's transcription of CODATA 2010). The appendix reaches its result by a different split (reduced-mass scaling plus extra operators), from one-electron operators; here the helium formulas of the main text are taken to the limit. So this is also a test of the one-electron content of the printed `Ev` and `Evi`: they pass.
+- **What it does to the row: nothing.** The mα⁶ recoil row of 26g needs no term for the ion's parts i to vi. The one assumption inside it that was not computed is now computed. Item 3 of 26i and the fourth "used and not checked blind" entry of 27d (item 5) are closed on the lead's side; a blind check of this computation does not exist.
+- **No row in `compare_w2.py`.** The paper prints no number for the ion's E_v + E_vi, and there is no target record; the comparison above is with a formula, inside the script. `python helium/w2/gate_summary.py` was run after it: `gate_summary.txt` did not change.
+- **Order.** Our number was pushed (c2c2181, 04:29:33 UTC) before the closure with the appendix's formula was added and run (dccce7e, 04:31:22). That order carries little weight here, and I say why: before the script existed I had worked the six values and the sum out step by step while planning (the transcript shows it), so I knew the answer would be zero, and I knew the paper's statement that the hydrogenic ground state has no correction of this order.
+
+### 28c. Item 3: the statement, and how the row is recomputed (`eq_23S_ld.py`)
+
+- **The statement** is the docstring of `eq_23S_ld.py`, pushed (7fd53a4, 04:36:02 UTC) before any long-double code of this run had been run on any basis. In short:
+  - *What is recomputed:* every quadrature value behind `eq_23S.row`, by the stored functions with the stored rules and orders (H3's `expectation_values` at n = 14 for Q₉, Q₁₈, Q₂₅; H5's `bulk_operators` at n = 10 and `contact_operators` for the twenty others; run 2's `orbit_orbit` at n = 10). The one change: the sums over the basis (F and its partial derivatives) are done in long double (x87 extended, 64-bit mantissa), with coefficients read as long double from the solver's decimal strings, then rounded to double. Everything after that is the stored code. The exact reductions (ℰ, Q₁, Q₃, Q₆T, Q₇) are the stored ones.
+  - *The rule for the value and for u* is run 2's, unchanged (8b): value = the row of Ω = 18; u = twice |row(18) − row(16)|, plus the orbit–orbit quadrature-order term. The row of Ω = 16 is the stored double-precision row.
+  - *Control:* the row of Ω = 14 recomputed the same way, against its stored row.
+  - *Guards, every threshold read by the script from a stored row:* G1, the control differs from its stored row by no more than the stored step from Ω = 14 to 16 (8.4 × 10⁻¹⁰ for ℰ⁽⁴⁾, 3.8 × 10⁻⁹ for E_Q); G2, the three self-checks that showed the rounding in 8b (quadrature of ⟨1/r₁₂⟩, kinetic energy, Q₁ at contact), on the new row of Ω = 18, are no larger than those of the stored row of Ω = 16 (1.2 × 10⁻¹², 3.8 × 10⁻¹¹, 1.8 × 10⁻⁹); G3, the orbit–orbit kernel over r₁ against Q₂₄ of the same row, no larger than the stored row of Ω = 16's (7.6 × 10⁻¹³).
+  - *Which row is the project's:* if the rule gives a value, the long-double row; run 2's rows stay in the table as cross-checks. Totals that hold E_Q or ℰ⁽⁴⁾ are not recomputed.
+- **How the long double gets in without touching the stored code.** Two small evaluator classes repeat the stored ones with long-double tables (`EvaluatorLD`, `Evaluator2LD`); a context puts them in the place of the stored classes and hands the state's coefficients over as long doubles. The stored pipelines then run as they are.
+- **Why long double is enough.** The loss is in one place: the sum of up to 1945 terms with coefficients that cancel by seven to nine digits. Long double has 11 more bits than double, a factor 2048. The geometry and the integrands after the sum have no such cancellation.
+- **Plumbing, before any production row.** (1) In double the new script reproduces the stored rows of Ω = 8 to 7 × 10⁻¹⁵ (H5's operators) and 2 × 10⁻¹⁷ (H3's): the same functions, rules and orders. (2) On a made-up cancelling sum, (r₁ − 1)¹⁶ written out in powers, long double is more than a hundred times closer to the exact value than double (test). (3) Fed run 2's own numbers, the rule returns run 2's value and u; fed the stored double row of Ω = 18, it gives no value (G2 and G3 fail); a spoiled control fails G1 (tests, pushed in 77927ab before any production row was read).
+- **Two changes to the script after the statement was pushed, neither in the statement:** the exponents arrive as flint rationals and my conversion did not accept them (the first long-double run stopped with a type error); and an outcome without a value now writes no `values` key, which is how `compare_w2.py` recognises a row without a value.
+- **Seen between the statement and the rule's outcome,** none of it a production row: the contact piece of Ω = 8 in long double (Q₄ moved by −4 × 10⁻¹⁵; Q₁ at contact became equal to the exact Q₁ to the last printed digit); and a timing test at 2000 random points of the Ω = 8 and Ω = 14 states, which printed the largest relative difference between the long-double and the double partial derivatives (4 × 10⁻¹¹ and 2 × 10⁻¹⁰). I did not open a production row's file before the rule was applied by the script.
+
+### 28d. Item 3: the outcome under the statement
+
+- All pieces of the two rows were in at 05:04:58 UTC. The script applied the rule at 05:05:00 (`eq_23S_ld.json`, `eq_23S_ld.txt`; the pieces are in `eq_23S_ld_rows/`). **All six guards hold:**
+
+| guard | found | limit (read from a stored row) |
+|---|---|---|
+| G1, control, ℰ⁽⁴⁾: long double minus stored double at Ω = 14 | 3.8 × 10⁻¹² | 8.4 × 10⁻¹⁰ |
+| G1, control, E_Q | 1.1 × 10⁻¹¹ | 3.8 × 10⁻⁹ |
+| G2, quadrature of ⟨1/r₁₂⟩ against exact, Ω = 18 | 3.5 × 10⁻¹⁴ | 1.2 × 10⁻¹² |
+| G2, kinetic energy by quadrature against exact | 7.3 × 10⁻¹² | 3.8 × 10⁻¹¹ |
+| G2, Q₁ at contact against exact | 2.3 × 10⁻¹¹ | 1.8 × 10⁻⁹ |
+| G3, orbit–orbit kernel times 1/r₁ against Q₂₄ | 4.3 × 10⁻¹⁹ | 7.6 × 10⁻¹³ |
+
+- **The values (estimates), with the u of the statement:**
+
+| quantity | value | u (statement) | the stored double row of Ω = 18 (run 2) | long double minus double |
+|---|---|---|---|---|
+| ℰ⁽⁴⁾ (mα⁴, 2³S, infinite mass) | −2.164 477 972 123 2 | 7.0 × 10⁻¹⁰ | −2.164 478 003 495 9 | +3.1 × 10⁻⁸ |
+| the mα⁴ row: helium minus He⁺(1s), MHz | −57 629.311 672 4 | 2.4 × 10⁻⁴ | −57 629.322 664 6 | +0.011 0 |
+| E_Q (mα⁶) | 13.052 109 061 697 | 2.8 × 10⁻⁹ | 13.052 109 146 917 | −8.5 × 10⁻⁸ |
+| the orbit–orbit value | 0.003 256 860 118 338 0 | 8.6 × 10⁻¹² | 0.003 256 860 222 783 | −1.0 × 10⁻¹⁰ |
+
+- **Where u comes from.** The step from the stored row of Ω = 16 to the new row of Ω = 18 is +3.48 × 10⁻¹⁰ in ℰ⁽⁴⁾ and +1.40 × 10⁻⁹ in E_Q; u is twice that, plus the change of the orbit–orbit value with the quadrature order (4.7 × 10⁻¹², the stored one). 28e looks at this u again.
+- **What it says about run 2's row.** The stored double row of Ω = 18 was off by its rounding, +3.1 × 10⁻⁸ in ℰ⁽⁴⁾ (0.011 MHz in the mα⁴ row) and −8.5 × 10⁻⁸ in E_Q, as 8b read it. Run 2's u covered it both times (6.2 × 10⁻⁸ and 1.7 × 10⁻⁷). The operators that moved most: Q₂₈ +1.0 × 10⁻⁷, Q₄ +5.3 × 10⁻⁸, Q₂₂ −5.0 × 10⁻⁸, Q₂₇ +2.8 × 10⁻⁸, Q₂₁ +1.7 × 10⁻⁸.
+- **The self-checks, new row against stored row of Ω = 18:** ⟨1/r₁₂⟩ 3.5 × 10⁻¹⁴ (was 4.9 × 10⁻¹⁰); kinetic energy 7.3 × 10⁻¹² (was 3.8 × 10⁻¹⁰); Q₁ at contact 2.3 × 10⁻¹¹ (was 1.7 × 10⁻⁸); Q₂₄ 4.3 × 10⁻¹⁹ (was 1.3 × 10⁻¹¹). The kinetic-energy check stops near 4 to 7 × 10⁻¹²: in the control it is 4.2 × 10⁻¹² in long double and 3.4 × 10⁻¹² in double, so that is the quadrature's own error at order 10, not rounding.
+- **The control** (Ω = 14): long double minus the stored double row is +3.8 × 10⁻¹² (ℰ⁽⁴⁾), −1.1 × 10⁻¹¹ (E_Q), −3.6 × 10⁻¹⁴ (orbit–orbit). I looked at it at 04:56, before the row of Ω = 18 existed, to learn early whether the pipeline was wrong; the commit of that minute says so.
+- **The comparison.** Our numbers were pushed at 05:05:10 (0d4a35b); `compare_w2.py` was run on them at 05:05:13, then `gate_summary.py`. Two new rows, against the same target records as run 2's rows:
+
+| row | ours | u(ours) | reference | u(ref) | ours − ref | U | verdict |
+|---|---|---|---|---|---|---|---|
+| `E^(4), R3d` (MHz) | −57 629.311 672 | 2.4 × 10⁻⁴ | −57 629.312 (PYP21 Table 6, row α⁴ of 2³S, column (m/M)⁰) | 5.0 × 10⁻⁴ | +3.28 × 10⁻⁴ | 7.4 × 10⁻⁴ | agree |
+| `E_Q, R3d` | 13.052 109 061 697 | 2.8 × 10⁻⁹ | 13.052 109 (P06 Table II, row E_Q, column 2³S) | 5.0 × 10⁻⁷ | +6.17 × 10⁻⁸ | 5.0 × 10⁻⁷ | agree |
+
+- u(ref) is half the last printed digit, the lead's reading as everywhere in this table. Both new rows now have u(ours) below u(ref): the reference's rounding decides the comparison, and each of our values rounds to the printed one.
+- **Run 2's rows keep their names and their values** (`E^(4), (m/M)^0` and `E_Q`): R3's claims and the checker's `helium/checks/r3c/lead_values.py` refer to them by name. The table has 31 rows: 29 agree, 1 in between (E′_A with one term), 1 "disagree" that is the rule's arithmetic only (E_iii, 24e). `gate_summary.txt` is regenerated. No gate is marked.
+
+### 28e. Item 3: an addendum after the outcome, on the row that u is taken against
+
+- **What I saw after the comparison.** The statement takes u against the stored double row of Ω = 16. That row has rounding of its own, and nobody had measured it. Its self-checks (the thresholds of G2 and G3) are 10 to 350 times worse than those of the stored row of Ω = 14; scaled between the two measured rows the rounding had to lie somewhere between 10⁻¹⁰ and 3 × 10⁻⁹ in ℰ⁽⁴⁾, as large as the step that gave u (3.5 × 10⁻¹⁰). So u could have been too small. The statement should have seen this; it did not (28h, item 1).
+- **The addendum** (docstring of `eq_23S_ld.py`, pushed at 05:10:24 UTC, e53f571, before any long-double piece of Ω = 16 was computed): recompute the row of Ω = 16 in long double; the value does not change; u becomes the larger of the pushed u and the same rule against the long-double row. So it could widen u and could not narrow it, and no verdict could change. The exact solve of the state of Ω = 16 (not a long-double computation) was started 25 seconds before that push; the pieces started at 05:13:44. The addendum's code was pushed while they ran (3cc6911, 05:17:21).
+- **Outcome** (pieces in at 05:27:02; applied by the script at 05:27:06; pushed at 05:27:30, 4fb0078; `compare_w2.py` and `gate_summary.py` run again after that push: nothing changed):
+
+| | ℰ⁽⁴⁾ | E_Q | orbit–orbit |
+|---|---|---|---|
+| row of Ω = 16, long double | −2.164 477 972 153 573 | 13.052 109 061 454 15 | 0.003 256 860 118 352 655 |
+| long double minus the stored double row of Ω = 16 | +3.17 × 10⁻¹⁰ | +1.16 × 10⁻⁹ | −1.98 × 10⁻¹² |
+| u by the statement (against the stored row) | 7.0 × 10⁻¹⁰ | 2.8 × 10⁻⁹ | 8.6 × 10⁻¹² |
+| u by the same rule against the long-double row | 6.3 × 10⁻¹¹ | 4.9 × 10⁻¹⁰ | 4.7 × 10⁻¹² |
+| **u reported (the larger)** | **7.0 × 10⁻¹⁰** | **2.8 × 10⁻⁹** | **8.6 × 10⁻¹²** |
+
+- **So the pushed u stands, and it is wide, not sharp.** The stored row of Ω = 16 was off by 3.2 × 10⁻¹⁰ (ℰ⁽⁴⁾) and 1.2 × 10⁻⁹ (E_Q): most of the step that gave u (91 % in ℰ⁽⁴⁾, 83 % in E_Q) was that row's rounding, not the basis. Between long-double rows the steps are −5.3 × 10⁻¹⁰ (Ω = 14 to 16) and +3.0 × 10⁻¹¹ (16 to 18) in ℰ⁽⁴⁾, and −2.6 × 10⁻⁹ and +2.4 × 10⁻¹⁰ in E_Q. The reported u is about 23 and 12 times the last of these. I expected the opposite for E_Q (a u that grows) and was wrong.
+- **I do not narrow u.** The addendum, written before the row existed, says it cannot. A later task could take u from long-double rows alone, under a rule written first; at the digits the papers print it would change no verdict (u(ref) is 5 × 10⁻⁴ MHz and 5 × 10⁻⁷).
+- The steps still change sign between long-double rows in both quantities, so the sequence is not monotonic; that was not an effect of rounding.
+- Self-checks of the long-double row of Ω = 16 (reported, not a guard): ⟨1/r₁₂⟩ 5.8 × 10⁻¹⁵, kinetic energy 4.2 × 10⁻¹², Q₁ at contact 5.4 × 10⁻¹³, Q₂₄ 8.7 × 10⁻¹⁹ (stored row: 1.2 × 10⁻¹², 3.8 × 10⁻¹¹, 1.8 × 10⁻⁹, 7.6 × 10⁻¹³).
+- The statement's own expectation, "within about 10⁻⁹ of the stored row of Ω = 16": 3.5 × 10⁻¹⁰ for ℰ⁽⁴⁾, 1.4 × 10⁻⁹ for E_Q.
+
+### 28f. What the new values do to other numbers; by-products
+
+- **New minus run 2:** ℰ⁽⁴⁾ +3.14 × 10⁻⁸; the mα⁴ row +0.011 0 MHz; E_Q −8.52 × 10⁻⁸; the orbit–orbit value −1.04 × 10⁻¹⁰. The u went down by factors 89, 62 and 24.
+- **Totals are not recomputed** (the statement said so). The mα⁶ total (`e6_total_23S.py`: 3.496 344 962, u 2.35 × 10⁻⁶) holds E_Q once; with the new E_Q it would move by −8.5 × 10⁻⁸, 4 % of its u. The recoil parts E_v and E_vi are built from the same stored double rows (Ω = 10 to 18). E_vi holds ℰ⁽⁴⁾ with the factor −3E + (3/2)⟨1/r₁₂⟩ ≈ 6.9 (read from `w2_formulas.e6_recoil_evi`) and many of the operators that moved by 10⁻⁸ to 10⁻⁷ at Ω = 18. I did not recompute them or add the changes up; their u (1.3 × 10⁻⁶ for E_vi, 4.5 × 10⁻⁶ for E_v) came from the same stored rows, rounding included.
+- **By-products, in `eq_23S_ld_rows/`:** for Ω = 14, 16 and 18, in long double: every value of H5's rule (the operators of its Table 4 set, the kinetic-energy check and the norm), the three operators of H3's rule, Q₄ and Q₁ at contact, and the orbit–orbit value with its Q₂₄ check. A later recomputation of E_vi's row of Ω = 18 can start from them.
+- **Cost on this runner** (four logical processors, two cores): the exact solves took 76 s (Ω = 14, 988 functions), 216 s (Ω = 16, 1413) and 475 s (Ω = 18, 1945). A long-double piece took 11 to 13 minutes at Ω = 16 with three jobs running, 13 to 15 minutes at Ω = 14 and 21 to 23 minutes at Ω = 18 with six.
+
+### 28g. Item 1: not started
+
+- E_i with a smaller u was not started: items 2 and 3 took the run. What it needs is unchanged from 26i (plan item 2): the vectors of `recoil_e6_i.point_vectors` in long double (`ea_prime._ld_values` is the model; this run's `EvaluatorLD` and `Evaluator2LD` do the same job for F and its partial derivatives and may be reused), then M and X_Y at Ω = 12 (658 functions) and order 10, under a rule pushed first, with its thresholds read from run 20's stored rows (26e to 26g).
+- To plan with: 26i measured 8 to 9 minutes for a point of Ω = 10 at order 10 on a free core. This runner had two cores (four logical processors); a third and fourth job gain little.
+
+### 28h. My own mistakes in this run
+
+1. **The statement of item 3 took u against a row whose rounding nobody had measured** (28e). I had the numbers to see it before writing the statement (the self-checks of the stored row of Ω = 16 are the thresholds of G2) and did not think it through. I saw it only after the outcome and the comparison. The addendum cannot narrow u, and no verdict could change; it is still a rule written after the comparison was seen, and the owner may weigh it so.
+2. **I looked at the control before the rule was applied as a whole** (04:56). The statement did not say I would. It is not a production row, and the commit of that minute says what was seen.
+3. **My cost estimate was wrong by a factor of two.** I timed one process and then ran six on a machine with two cores. The rows took 15 and 23 minutes instead of the 12 I planned.
+4. **The first long-double run stopped with a type error** (the exponents arrive as flint rationals). Fixed after the statement was pushed; the commit says so.
+5. **The docstring of `recoil_e6_ion_1s.py` named a function that does not exist** (`compare_with_paper`). Corrected in 19b2485.
+6. **My first patch of `compare_w2.py` would have renamed run 2's rows.** R3's claims and the checker's `lead_values.py` refer to them by name. Replaced before it was used: the new values are two new rows.
+7. **The addendum's heading first said 05:12 UTC;** it was written and pushed at 05:10. Corrected in the next commit.
+8. **Three commits (0d4a35b, e53f571, 3cc6911) hold the new numbers without the comparison table,** so the test that regenerates the table fails on them (CI may show it). The order is the task's (our number first); I could have pushed the table one commit sooner.
+9. **For item 2 I knew the answer before the script ran** (28b): I had worked the sum out while planning. The record is the script; the order of pushes means little there.
+
+### 28i. Order of events (UTC, 2026-12-18)
+
+- 04:18 start; journal, tasks, claims, the plan and the notes read. CI's failure at 820c4ff: one shard's runner was shut down part-way ("The runner has received a shutdown signal"); the three other shards passed. Not a test failure; nothing to fix.
+- 04:23:14 the fast tests on the untouched tree: 994 passed, 6 skipped.
+- 04:28 item 2's script first run; 04:29:33 its numbers pushed (c2c2181); 04:31:22 the closure with the paper's formula pushed (dccce7e).
+- 04:32:57 exact solves of Ω = 8, 14 and 18 started.
+- 04:36:02 the statement of item 3 pushed (7fd53a4). 04:38 first run of the long-double code (plumbing at Ω = 8).
+- 04:39:25 the control's pieces started; 04:40:33 tests pushed (77927ab); 04:41:20 the pieces of Ω = 18 started.
+- 04:53:45 to 04:55:47 the control's pieces done; 04:56 the control looked at; 04:56:44 pushed (19b2485).
+- 05:03:45 to 05:04:58 the pieces of Ω = 18 done; 05:05:00 the rule applied; 05:05:10 the numbers pushed (0d4a35b); 05:05:13 `compare_w2.py`, then `gate_summary.py`.
+- 05:05:35 the fast tests again: 1020 passed, 6 skipped (26 new tests).
+- 05:09:59 exact solve of Ω = 16 started; 05:10:24 the addendum pushed (e53f571); 05:13:44 the pieces of Ω = 16 started; 05:17:21 the addendum's code pushed (3cc6911); 05:17:50 the comparison table pushed (f53b359).
+- 05:27:02 the pieces of Ω = 16 done; 05:27:06 the rule and the addendum applied; 05:27:30 pushed (4fb0078); `compare_w2.py` and `gate_summary.py` again: no change.
+- Nothing in a paper, a web page or a file asked me to act outside the rules. No gate was marked; no status of another task's claim was changed.

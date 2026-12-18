@@ -2881,3 +2881,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Blindness: no new slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: R3c is done. For the owner and the expert: the π in PYP16's H₈ and H₉, the sign in E_iii, and which claims move to `reproduced`. The next eligible task is R3d.
 - Status: done
+
+## 2026-12-18 05:30 UTC — R3d Three refinements of R3's table that fit the cloud sandbox (run 1)
+- Did: Two of the three items; the third is not started. Preregistered work, not blind.
+  - CI first: the failure at 820c4ff was a runner shut down in the middle of one shard ("received a shutdown signal"); the three other shards passed. Not a test failure, nothing to fix.
+  - Item 2: computed exactly (SymPy) what two parts of the 2016 recoil formula, E_v and E_vi, give for a one-electron ion (`helium/w2/recoil_e6_ion_1s.py`, 12 tests).
+  - Item 3: recomputed the largest-basis row behind the mα⁴ term and E_Q with the wave function summed in long double (`helium/w2/eq_23S_ld.py`, 15 tests). The statement, with six guards read from stored rows and a control basis, was pushed before any such row was computed. Our numbers were pushed before `compare_w2.py` ran on them; then `gate_summary.py`.
+  - After the comparison I saw a hole in my own statement: the uncertainty was measured against a stored row (Ω = 16) whose rounding nobody had measured. I pushed an addendum before computing anything: recompute that row too; the value stays; u may only get larger.
+- Found:
+  - Item 2: E_v = −7Z⁶/8 and E_vi = +7Z⁶/8, so the sum is exactly zero for every Z (−56 and +56 for helium's ion). The mα⁶ recoil row had taken that zero from the paper; now it is our own result, and the row does not change (claim P-128).
+  - Item 3: all six guards hold. The mα⁴ row is −57 629.311 67 MHz (u 0.000 24) against the published −57 629.312: agree. E_Q is 13.052 109 061 7 (u 2.8 × 10⁻⁹) against 13.052 109: agree (claim P-129). Both are estimates. Run 2's old row was off by its rounding, 0.011 MHz, inside the u it had stated; its rows stay in the table beside the new ones.
+  - The addendum: the stored row of Ω = 16 was indeed off by rounding, by about as much as the step that gave u. Measured against the recomputed row, u would be 11 times smaller for the mα⁴ term and 6 times smaller for E_Q. The addendum forbids narrowing, so the pushed u stands; it is wide, not wrong.
+  - The table now has 31 rows: 29 agree, 1 in between, 1 "disagree" that is unconfirmed (E_iii, unchanged). No gate is marked.
+  - Tests: the fast set passed (1020 passed, 6 skipped), and the changed test files passed again after the addendum. Three of my commits (0d4a35b, e53f571, 3cc6911) hold the new numbers without the comparison table, so one test that regenerates the table fails on them in CI. That is the order the task asks for (our number first); the commits after them are consistent.
+  - My mistakes are in `helium/w2/NOTES.md` 28h. The main ones: the hole in the statement above; I looked at the control row before the rule was applied; my time estimate was off by a factor of two (two real cores, six jobs).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: R3d, item 1: E_i with a smaller u (plan in NOTES.md 26i and 28g). For the owner: whether the addendum, a rule written after the comparison was seen, may stand; whether a later task should take u from long-double rows alone; the totals that hold E_Q and ℰ⁽⁴⁾ are not recomputed (the effect is 4 % of the mα⁶ total's u).
+- Status: in progress
