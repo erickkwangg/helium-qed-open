@@ -115,3 +115,54 @@ def test_parse_and_tie_on_made_up_files(tmp_path):
     assert [h[0] for h in hits] == ["P-077"] and sig == 10
     hits, sig = L.tie("1.234", ledger, ids=["P-103", "P-077"])
     assert hits == [] and sig is None
+
+
+import compare_mhz as M  # noqa: E402
+import mpmath as mpm  # noqa: E402
+import sympy as sym  # noqa: E402
+
+
+def test_mhz_constants_and_conversion(tmp_path):
+    assert M.check_constants()
+    bad = tmp_path / "S.md"
+    bad.write_text("R∞c = 3.289 841 960 250 9(64) × 10¹⁵ Hz")
+    with pytest.raises(ValueError):
+        M.check_constants(str(bad))
+    two_r = 2 * mpm.mpf("3.2898419602508e15") / 10**6
+    assert mpm.almosteq(M.conv(2, 0), two_r, rel_eps=mpm.mpf(10)**-30)
+    assert mpm.almosteq(M.conv(4, 1), two_r / mpm.mpf("137.035999206")**2 / mpm.mpf("7294.29954142"), rel_eps=mpm.mpf(10)**-30)
+
+
+def test_dirac_he_plus_terms():
+    d = M.dirac_he_plus()
+    Z = sym.Symbol("Z", positive=True)
+    assert sym.simplify(d["c4_Z"] + Z**4 / 8) == 0 and sym.simplify(d["c6_Z"] + Z**6 / 16) == 0
+    assert d["c4"] == -2 and d["c6"] == -4
+
+
+def test_my_coefficients_on_made_up_values():
+    names = ["eps1 = <p1.p2>", "eps2 = eps''(0)/2", "E^(4) (spin-independent Breit-Pauli)", "E^(4,1)", "m alpha^5 row A",
+             "m alpha^5 row B (of ln alpha^-2)", "m alpha^5 recoil row A1", "m alpha^5 recoil row B1 (of ln alpha^-2)",
+             "m alpha^6 Total", "m alpha^6 recoil row"]
+    mine = {n: {"value": 0.1 * (j + 1), "u": 0.01 * (j + 1)} for j, n in enumerate(names)}
+    c = M.my_coefficients(mine, -2.1, 1e-9, -2)
+    L_ = float(2 * mpm.log(mpm.mpf("137.035999206")))
+    assert c[(2, 0)][0] == pytest.approx(-0.1)
+    assert c[(2, 1)][0] == pytest.approx(0.1 + 2.1 - 2) and c[(2, 1)][1] == pytest.approx(0.01 + 1e-9)
+    assert c[(2, 2)][0] == pytest.approx(-2.1 - 0.2 + 0.2 + 2) and c[(2, 2)][1] == pytest.approx(1e-9 + 0.02 + 0.02)
+    assert c[(4, 0)][0] == pytest.approx(0.3 + 2)
+    assert c[(5, 0)][0] == pytest.approx(0.5 + 0.6 * L_) and c[(5, 0)][1] == pytest.approx(0.05 + 0.06 * L_)
+    assert c[(5, 1)][0] == pytest.approx(0.7 + 0.8 * L_)
+    assert c[(6, 0)][0] == pytest.approx(0.9) and c[(6, 1)][0] == pytest.approx(1.0)
+
+
+def test_mhz_plumbing_on_real_files():
+    """Every PYP21 entry and every lead row named exists (nothing compared or printed)."""
+    refs = C.read_refs()
+    lead_t = L.parse_table()
+    for (i, k), (lead_name, bterm) in M.ENTRIES.items():
+        assert ("PYP21", M._LOC.format(i, k)) in refs, (i, k)
+        if lead_name:
+            assert lead_name in lead_t, lead_name
+    e0, u0 = M.eps0()
+    assert -2.18 < e0 < -2.17 and 0 < u0 < 1e-9

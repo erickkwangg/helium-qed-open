@@ -5110,3 +5110,37 @@ the lead's (−11.867 154 63) and against PYP16's −11.867 15: agree; my with-�
    E_iv (P-101), E_v (P-097) and E_vi (P-099) (blind as to value, not as to size). E_vii (P-094) and the recoil row (P-108)
    agree like for like but differ by the π reading; no move until the expert settles it. Every other R3 claim (the MHz rows,
    the mα⁴ and mα⁵ recoil rows, y) is not compared yet.
+
+## 8cl. Run 35: the rule for the comparisons in MHz (8cj (d)), pushed before `compare_mhz.py` runs on any reference or lead value
+
+**Correction to 8cj (d) (and to the same words in the first draft of this run's task notes, fixed before its commit):** its
+example "PYP21's α⁶ (m/M)⁰ entry also holds radiative mα⁶ terms I did not compute" was wrong. The radiative mα⁶ terms are P06's
+E_R1 and E_R2, which my column holds; the entry is compared with my mα⁶ Total in P06's layout.
+
+Read for this rule: PYP21 v2 (`hea7lamb_v2.tex`, fetched this run), the caption of `tab:5` (constants) and eq. labels `04`, `05`
+(nothing of the table's body); my own files. Already seen, as stated in 8ck: the lead's MHz rows in `compare_w2_output.txt` and
+in P-108 and P-109 (the lead's mα⁶ recoil row −0.029 975 9 MHz against PYP21's −0.030, its mα⁵ 3999.411 MHz against 3999.431,
+mα⁶ 65.234 993 against 65.235). So these comparisons are not blind to the lead's MHz values or to those three published entries.
+
+**Conversion.** Entry α^i (m/M)^k of PYP21's sixth table, 2³S block (eq. labels `04`, `05`; units of mc², mc²/h = 2R∞c/α²):
+E/h = c α^(i−2) (m/M)^k 2R∞c, with PYP21's constants (caption of `tab:5`): R∞c = 3.289 841 960 250 8 × 10¹⁵ Hz,
+M/m = 7294.299 541 42, 1/α = 137.035 999 206. My transcription must equal S2's in SOURCES.md, checked by script. The constants are
+taken as exact: both sides of each comparison use them, so their uncertainties enter neither u. u(mine) = u(c) × the same factor.
+Rows are He(2³S) minus He⁺(1s) (8d).
+
+**My coefficient c per entry** (inputs from my pushed files only):
+- α² (m/M)⁰: ε₀ + Z²/2, ε₀ = the S(16) energy of run 1 (`out/eq_single_16_std.json`), u(ε₀) = 2|E(S16) − E(S14)| (section 2).
+  (PYP21 prints a u here, from R∞; with it the comparison says little.)
+- α² (m/M)¹: ε₁ − ε₀ − Z²/2; α² (m/M)²: ε₀ − 2ε₁ + ε₂ + Z²/2 (`mp_rule1.series`; He⁺: −(Z²/2)/(1 + m/M)). u added linearly.
+- α⁴ (m/M)⁰: E⁽⁴⁾ minus He⁺(1s)'s α⁴ Dirac term, −Z⁴/8 = −2, by a SymPy series of the Dirac energy in the script (its α⁶ term
+  must give −Z⁶/16 = −4, P06's −E_Dirac(He⁺) = 4).
+- α⁴ (m/M)¹: E^(4,1) (He⁺ part 0, 8d). α⁵ (m/M)⁰: A + B ln(α⁻²); α⁵ (m/M)¹: A1 + B1 ln(α⁻²); u = u_A + u_B ln(α⁻²) (and for A1, B1).
+- α⁶ (m/M)⁰: the mα⁶ Total; α⁶ (m/M)¹: the mα⁶ recoil row (H₈, H₉ times π, 7a).
+- Not compared (no value of mine): α² (m/M)³, α⁴ (m/M)²; and the orders α⁷, α⁸, NS, NP (outside R3c).
+
+**References:** PYP21's sixth table (T-003), value and printed u; where no u is printed, u(ref) = 0 and the verdict with h too
+(8cj). The lead's MHz rows of `compare_w2_output.txt` (E^(2) (m/M)¹ and ², E^(4) (m/M)⁰ and ¹, E^(5) (m/M)⁰ and ¹, E^(6) (m/M)⁰
+and ¹), with the lead's u, tied to R3's claims as in `lead_values.py`. Not compared: the lead's cross-check rows (E^(5,1) run 13)
+and the (m/M)³ row; PPY17 Table 1 and P06 Table III (older constants and conventions; PYP21's table supersedes them for these
+quantities; a later step may add them). Blindness per row: that of the term named in `compare_mhz.ENTRIES`. Same verdict words
+as 8cj. Output `out/compare_mhz.json`, `compare_mhz.md`.
