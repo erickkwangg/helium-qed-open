@@ -2822,3 +2822,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: rule EI-2, written knowing all of EI-1's points, pushed before its new points. It will measure the integrals' real error directly: it will redo the points with E′_A's stored integrals and see how much E_i moves. No new store is needed. Then the term of the other reading (EI-T1b), then the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-18 03:21 UTC — R3c Blind check of the W2 lower orders (run 33)
+- Did:
+  - CI first: the failed full run lost one of its four machines in the middle of an old test; every test before it had passed, and the next full run passed. Nothing to fix.
+  - Continued E_i, the last of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass) still to compute. Run 32's rule EI-1 gave no value: one check on its stored integrals was too strict.
+  - Wrote three more rules, each pushed before the new numbers it reads: EI-2 at 02:37 UTC, EI-3 at 02:47, EI-4 at 03:03. All keep EI-1's points and formula. What they add is a measurement of how much rounding in the stored integrals moves the result.
+  - Computed two new copies of the stored integrals with the sums grouped differently (about 15 minutes each on four cores), and re-solved the rule's points with each (about 2 minutes).
+  - New code for each rule, with tests (11 tests).
+  - Tests: the fast set in two parallel parts, 969 passed, 6 skipped. My new and changed test files (15 tests) passed in full.
+- Found:
+  - **Rule EI-4 gives E_i for 2³S: 1.190 063, u = 0.000 83, in units of mα⁶ per unit of m/M** (m/M: electron over nuclear mass). All its checks pass. Recorded as claim P-124 (derived). Not compared with anything yet.
+  - **Not blind**: in run 1 I saw the lead's E_i by mistake. The comparison will say so.
+  - Three quarters of u comes from one direction of the basis, where the steps shrink slowly (like 1/m²). A larger basis there would sharpen it.
+  - EI-2 gave no value. Two mistakes of mine: random test changes of one input, sized against its largest entry, moved the result by millions, which measures how large the solution's coefficients are, not real rounding; and a comparison file I used came from an older wave function.
+  - EI-3 gave no value. Grouping the sums differently changes the stored integrals 2 300 times more than I had assumed. I had set its limit too tight.
+  - EI-4 measured that rounding directly with two regroupings: it moves E_i by 0.000 000 4, about 2 300 times less than u.
+  - Blindness: one slip, no number. A search preview showed three lines of R3's task entry, the same three as in run 31. Nothing in any paper or file asked me to act outside the rules.
+- Next: the other reading's extra term for E_i (trial EI-T1b), then the mα⁶ recoil row as a whole, with the He⁺ parts. The comparisons come last, with E_i and E_iv marked not blind.
+- Status: in progress (a task of many runs)

@@ -258,7 +258,7 @@ T-003: no value of any quantity computed here), the task and status columns of m
 my own NOTES sections 0, 8af, 8bu to 8bw and lines found by `grep rebuil`. Every grep over tests/ was limited to R3c's files; the
 fast test set's logs were read by their summary lines. No published or lead value of any quantity was seen.
 
-**Run 33 (2026-12-18 02:27 UTC to the end of the run): one slip, no number.** A grep of `R3c` over TASKS.md went to a saved file
+**Run 33 (2026-12-18 02:27 to 03:25 UTC): one slip, no number.** A grep of `R3c` over TASKS.md went to a saved file
 that I did not open, but its 2 KB preview showed three lines of R3's entry (lines 596, 598 and 606: its owner note, its "Done
 when", and the line adding R3c; the same three as run 31's slip): no number. To see why CI's shard 1 died, I printed the tail of
 that job's log (the shard's file list, which names seven lead test files, and its progress dots), and ran `pytest --collect-only`
@@ -4839,3 +4839,28 @@ defaults EI-3's). E_i = dg/dλ as in EI-1, in mα⁶ per unit m/M, He(2³S) alon
   h₁ and remove it. Not part of the value, and the comparisons: as 8by. I will not change the rule after its store or points
   are read.
 - Order of work: push; let the store finish; `ei_rule4.py points` (about 100 s); `ei_rule4.py apply`.
+
+## 8cd. Run 33: rule EI-4's store, points and outcome: E_i = 1.190 063 5, u 8.3e-4
+
+- Store: `ei_store.py store 14 union chunk=1250`, 03:01:46 to 03:15:35 UTC (829 s on four processes), started before EI-4 was
+  pushed (b7bbfd7, 03:03:19) and read after. Points: `ei_rule4.py points` (to 03:18:37), then `apply` (`out/ei_rule4_points.json`,
+  `out/ei_rule4.json`).
+- Outcome: **a value. All guards pass.** G0: difference 0.0. G10: the 1250-chunk store differs from the first by 5.3e-12 of
+  max|b| (ψ's components up to 1.7e-9 relative) and 5.3e-12 of max|b₁| (ψ's components 3.8e-11), inside 1e-11 and 1e-8; the
+  1000-chunk store's numbers are 8cb's. G9: e_in = 3.6e-7 against u₁/4 = 2.1e-4. G1 to G8: 8bz.
+- Input error: e_r = 3.1e-7 (1000-point chunks) and 1.1e-7 (1250); the swap's change −4.5e-8; e_in = 3.6e-7. The re-solved
+  points move by at most 2.2e-9 (F12 with b₁′ of the 1000 store) and 1.3e-9 (G12, both vectors of the 1250 store).
+- **E_i(2³S) = 1.190 063 46, u = 8.32e-4, in mα⁶ per unit m/M** (He(2³S) alone; the He⁺(1s) part is taken at the row, 8aq).
+  u = response 6.30e-4 (2|t₁₂| + the power-law tail 5.30e-4 at q = 2.08, the larger of the two tails) + degree 8.1e-5 + depth
+  5.8e-5 + ψ 4.3e-5 + additivity 1.8e-5 + input error 3.6e-7 + probe noise 2.0e-7 + quadrature 1e-10. Estimates.
+- Reading: 76 per cent of u is the response direction's tail. Its steps fall like m⁻² (t₉ to t₁₂ = 9.0e-5, 7.2e-5, 6.0e-5,
+  5.0e-5), slowly because dg/dλ is linear in the response's error, not quadratic like g (8bv); a larger response basis or a
+  form whose error is quadratic would shrink it. The stored integrals' rounding, the subject of EI-2 to EI-4, is 2300 times
+  below u.
+- A diagnostic after EI-3, before this outcome (outside any rule): on the first 3000 points of ladder4, p06form's h is computed
+  in double precision, reaches 1.7e32 in size, and its values do not depend on the grouping; so the regrouping noise comes from
+  the long-double sums, whose terms must cancel strongly. Its source is not removed; EI-4 measures its effect.
+- Not compared with anything. **Not blind**: the lead's E_i was seen in run 1 (breach 1); the comparison will say so. Recorded
+  as claim P-124 (derived).
+- Next: trial EI-T1b (X₅₉, the other reading's term, 8br), then the mα⁶ recoil row (8af) from E_i to E_vii and the He⁺(1s)
+  parts; the comparisons last, with E_i and E_iv marked not blind.
