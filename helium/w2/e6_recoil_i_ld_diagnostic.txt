@@ -1,0 +1,42 @@
+A diagnostic outside rule 3 (recoil_e6_i_ld.py): Omega = 10, order 10 with long-double vectors (and, if its rows
+exist, Omega = 12 at order 8); estimates. It enters no value and no u.
+
+long double minus stored double, Omega = 10, order 10:
+  N at rest: +7.097e-09
+  N at kappa = +h: +2.989e-10
+  N at kappa = -h: +8.906e-11
+  X_Y (both sides): -7.132e-10
+  M (three-point): +1.049e-08
+stored noise tests of Omega = 10 (1e-15 on the double vectors):
+  N at rest: +3.451e-08
+  N at kappa = +h: +3.674e-08
+  X_Y (both sides): +3.512e-08
+  M (100 x N at kappa = +h): +3.674e-06
+M:
+  stored double, Omega = 10: 0.129136160
+  long double, Omega = 10: 0.129136171
+  long double, Omega = 12: 0.129128692
+X_Y:
+  stored double, Omega = 10: -16.128893016
+  long double, Omega = 10: -16.128893017
+  long double, Omega = 12: -16.128892444
+X_Y forms, long double, Omega = 10:
+  plain: -16.116969726
+  right: -16.128853807
+  left: -16.128873679
+  both: -16.128893017
+step Omega = 10 to 12:
+  M, against the stored double row (the rule's): -7.468e-06
+  M, between long-double rows: -7.479e-06
+  X_Y, against the stored double row (the rule's): +5.723e-07
+  X_Y, between long-double rows: +5.730e-07
+twice the step between long-double rows (NOT the rule's basis terms):
+  M: +1.496e-05
+  X_Y: +1.146e-06
+quadrature step, order 8 to 10:
+  X_Y at Omega = 12 (long double): +3.236e-06
+  X_Y at Omega = 10 (stored; the rule's term): +3.246e-06
+  M at Omega = 12 (long double): -8.030e-07
+  M at Omega = 10 (stored; the rule's term): -8.216e-07
+  N at rest at Omega = 12 (long double): -1.133e-05
+  N at rest at Omega = 10 (stored): -1.134e-05

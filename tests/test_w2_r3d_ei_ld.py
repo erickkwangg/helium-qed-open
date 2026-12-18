@@ -304,3 +304,28 @@ def test_the_comparison_table_holds_the_new_row_beside_rule_2s():
     old = [line for line in table if line.startswith("E_i of E^(6,1)")]
     assert len(new) == 1 and len(old) == 1 and table.index(new[0]) == table.index(old[0]) + 1
     assert "  agree  [" in new[0] and "PYP16 Table 3" in new[0] and new[0].split("[")[1] == old[0].split("[")[1]
+
+
+def test_the_stored_diagnostic_follows_from_the_stored_rows_and_enters_nothing(capsys):
+    """The two diagnostics outside the rule (NOTES.md 29e): Omega = 10 with long-double vectors, and
+    Omega = 12 at order 8. They are reported; the rule does not read them."""
+    out = m.diagnostic(write=False)
+    text = capsys.readouterr().out
+    assert out == json.loads(m.DIAG_JSON.read_text()) and text == m.DIAG_TXT.read_text()
+    assert not any("diagnostic" in tag for tag in m.POINTS) and "diagnostic" not in json.dumps(json.loads(m.OUT_JSON.read_text()))
+    ld = out["long double minus stored double, Omega = 10, order 10"]
+    noise = out["stored noise tests of Omega = 10 (1e-15 on the double vectors)"]
+    # the stored double-precision rows of Omega = 10 were sound: off by less than their noise tests, M by 1e-8
+    assert abs(ld["N at rest"]) < 8e-9 and abs(ld["N at kappa = +h"]) < 4e-10 and abs(ld["N at kappa = -h"]) < 4e-10
+    assert abs(ld["X_Y (both sides)"]) < 8e-10 and abs(ld["M (three-point)"]) < 1.1e-8
+    assert all(abs(ld[k]) < noise[k] for k in ("N at rest", "N at kappa = +h", "X_Y (both sides)"))
+    # so M's fall from Omega = 10 to 12 is not their rounding
+    step = out["step Omega = 10 to 12"]
+    assert step["M, between long-double rows"] == pytest.approx(-7.479e-6, abs=2e-9)
+    assert step["M, against the stored double row (the rule's)"] == pytest.approx(-7.468e-6, abs=2e-9)
+    assert step["X_Y, between long-double rows"] == pytest.approx(5.73e-7, abs=2e-9)
+    # the quadrature step from order 8 to 10 is the same at Omega = 12 as at Omega = 10, where the rule took it
+    q = out["quadrature step, order 8 to 10"]
+    assert q["X_Y at Omega = 12 (long double)"] == pytest.approx(q["X_Y at Omega = 10 (stored; the rule's term)"], rel=0.01)
+    assert q["M at Omega = 12 (long double)"] == pytest.approx(q["M at Omega = 10 (stored; the rule's term)"], rel=0.03)
+    assert q["N at rest at Omega = 12 (long double)"] == pytest.approx(q["N at rest at Omega = 10 (stored)"], rel=0.01)

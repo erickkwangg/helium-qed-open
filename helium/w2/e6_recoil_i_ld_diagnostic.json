@@ -1,0 +1,50 @@
+{
+ "label": "a diagnostic outside rule 3 of recoil_e6_i_ld.py (stated before its rows were computed): the rows of Omega = 10, order 10 with long-double vectors; estimates; enters no value and no u",
+ "long double minus stored double, Omega = 10, order 10": {
+  "N at rest": 7.097053611460069e-09,
+  "N at kappa = +h": 2.9888980179748614e-10,
+  "N at kappa = -h": 8.905942650017096e-11,
+  "X_Y (both sides)": -7.131895074508066e-10,
+  "M (three-point)": 1.049151876486576e-08
+ },
+ "stored noise tests of Omega = 10 (1e-15 on the double vectors)": {
+  "N at rest": 3.450784191727507e-08,
+  "N at kappa = +h": 3.673834214623639e-08,
+  "X_Y (both sides)": 3.512021251594888e-08,
+  "M (100 x N at kappa = +h)": 3.673834214623639e-06
+ },
+ "M": {
+  "stored double, Omega = 10": 0.12913616020320262,
+  "long double, Omega = 10": 0.12913617069472139,
+  "long double, Omega = 12": 0.1291286920416468
+ },
+ "X_Y": {
+  "stored double, Omega = 10": -16.12889301646039,
+  "long double, Omega = 10": -16.128893017173578,
+  "long double, Omega = 12": -16.12889244414816
+ },
+ "X_Y forms, long double, Omega = 10": {
+  "plain": -16.11696972645811,
+  "right": -16.128853806967083,
+  "left": -16.128873679494898,
+  "both": -16.128893017173578
+ },
+ "step Omega = 10 to 12": {
+  "M, against the stored double row (the rule's)": -7.46816155583474e-06,
+  "M, between long-double rows": -7.478653074599606e-06,
+  "X_Y, against the stored double row (the rule's)": 5.723122278311621e-07,
+  "X_Y, between long-double rows": 5.730254173386129e-07
+ },
+ "twice the step between long-double rows (NOT the rule's basis terms)": {
+  "M": 1.4957306149199212e-05,
+  "X_Y": 1.1460508346772258e-06
+ },
+ "quadrature step, order 8 to 10": {
+  "X_Y at Omega = 12 (long double)": 3.236391879823941e-06,
+  "X_Y at Omega = 10 (stored; the rule's term)": 3.2457452618928073e-06,
+  "M at Omega = 12 (long double)": -8.02993938009422e-07,
+  "M at Omega = 10 (stored; the rule's term)": -8.216334279609327e-07,
+  "N at rest at Omega = 12 (long double)": -1.133249019957816e-05,
+  "N at rest at Omega = 10 (stored)": -1.1339304595736621e-05
+ }
+}
