@@ -16,7 +16,8 @@ basis tail (assemble_h3.basis_uncertainty) plus the change between two quadratur
 
 Run 2 (2026-12-18): Q56, Q57 and Q57_kato_cusp come from q57_log.py (integration by parts, rows up
 to Ω = 12, its rule in its docstring) in place of run 1's rows; Q40 and Q41 of 2³S come from task R3
-run 16 (helium/w2/e6_recoil_vi_23S.json, its own rule); Q40 and Q41 of 2³P are not computed. Each
+run 16 (helium/w2/e6_recoil_vi_23S.json, its own rule). Run 3: Q40 and Q41 of 2³P come from
+q40_q41_p.py (q40_q41_23P.json, its rule in its docstring), when that rule gives a value. Each
 row gets the verdict of PREREGISTRATION.md section 2 as compare_w2.py applies it: U = u(ours) +
 half a unit of the printed last digit; agree if |diff| <= U, disagree if > 3U (unconfirmed: the
 rule needs the checker and the expert), otherwise in between. The terms are compared the same way
@@ -80,6 +81,15 @@ def our_values(state):
         for op in ("Q40", "Q41"):
             series = sorted((int(o), float(r[op])) for o, r in r3["rows"].items())
             out[op] = (float(r3["values"][op]), float(r3["u"][op]), series)
+    else:
+        p = HERE / "q40_q41_23P.json"
+        rule = json.loads(p.read_text()).get("rule", {}) if p.exists() else {}
+        for op in ("Q40", "Q41"):
+            if op in rule.get("values", {}):
+                rows = json.loads(p.read_text())["rows"]
+                kind = "laplacian" if op == "Q40" else "cartesian"
+                series = [(int(o), float(r[kind]["10"][op])) for o, r in rows.items()]
+                out[op] = (float(rule["values"][op]), float(rule["u"][op]), series)
     # Q2 = 4πδ³(r) and Q5 = 4πδ³(r)/r1 vanish identically for spatially antisymmetric states
     out["Q2"] = (0.0, 0.0, [])
     out["Q5"] = (0.0, 0.0, [])
