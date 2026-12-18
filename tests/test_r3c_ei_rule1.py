@@ -41,7 +41,7 @@ def test_value_within_u_of_the_limit():
 
 
 def test_noisy_13_falls_back_to_12():
-    P, limit = made_up(F13=(A + B / 169, 1e-6))
+    P, limit = made_up(F13=(A + B / 169, 1e-5))             # above G1_MAX (1e-6)
     out = ei_rule1.apply(P, E41)
     assert out["m*"] == 12 and out["outcome"] == "value"
     assert abs(out["V"] - limit) < out["u"]

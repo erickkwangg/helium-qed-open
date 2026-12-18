@@ -39,15 +39,20 @@ def _recoil_with_i(p_total_sign):
     return sp.expand(-derive_ei.Z * out)
 
 
+@pytest.mark.slow          # about 3 minutes (SymPy reduction of two Cartesian forms); rule EI-1's F1 guard checks the sign too
 def test_recoil_term_reads_p_as_p1_plus_p2():
-    """Run 31 (NOTES.md 8bu): PYP16 defines P = p1 + p2 before eq. label `47`, so in `62` -Z p_a^i V^ij(r_a) P^j f = +Z div_a.
-    The recoil part of dmhr (the full d_M H_R minus the same with div1 = div2 = 0) must equal that term built with sympy's I;
-    with P = -(p1 + p2) (runs 29 and 30) it must not, and dmhr(p_sign=-1) reproduces that old form."""
+    """Run 31 (NOTES.md 8bu): PYP16 defines P = p1 + p2 before eq. label `47`, so in `62` -Z p_a^i V^ij(r_a) P^j f = +Z div_a,
+    div_a = grad_a^i [V^ij(r_a)(grad1 + grad2)^j f] (cartesian's div1, div2; their S forms are identities (3), (3')).
+    (a) the term built with sympy's I and P = p1 + p2 is +Z (div1 + div2), and with P = -(p1 + p2) (runs 29 and 30) it is not;
+    (b) dmhr's coefficient of div1 and div2 is +Z, and -Z with p_sign=-1 (the old form)."""
+    import sympy as sp
     cart = derive_ei.cartesian()
-    no_rec = dict(cart, div1=0, div2=0)
-    part = derive_ei.dmhr(cart) - derive_ei.dmhr(no_rec)
-    dp.check("recoil part of d_M H_R, P = p1 + p2", part, _recoil_with_i(+1))
+    plus = derive_ei.Z * (cart["div1"] + cart["div2"])
+    dp.check("-Z p_a V P f with P = p1 + p2", _recoil_with_i(+1), plus)
     with pytest.raises(AssertionError):
-        dp.check("control: P = -(p1 + p2)", part, _recoil_with_i(-1))
-    old = derive_ei.dmhr(cart, p_sign=-1) - derive_ei.dmhr(no_rec, p_sign=-1)
-    dp.check("old form = P = -(p1 + p2)", old, _recoil_with_i(-1))
+        dp.check("control: P = -(p1 + p2)", _recoil_with_i(-1), plus)
+    a, b = sp.symbols("a b")
+    zero = {"sq": 0, "r1g2": 0, "r2g1": 0, "div1": 0, "div2": 0}
+    for p_sign in (1, -1):
+        part = derive_ei.dmhr(dict(zero, div1=a, div2=b), p_sign) - derive_ei.dmhr(zero, p_sign)
+        assert sp.expand(part - p_sign * derive_ei.Z * (a + b)) == 0

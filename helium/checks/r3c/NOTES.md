@@ -241,6 +241,15 @@ number of T-002 or T-003) and my row P-122 by ID; PYP16's source lines 602 to 61
 over tests/ was limited to R3c's files; the fast test set ran with `-q --tb=no`. No published or lead value of any quantity
 computed here was seen.
 
+**Run 31 (2026-12-17 23:56 UTC to 2026-12-18): one slip, no number.** A first `grep -n "R3c"` of TASKS.md went to a saved file
+that I did not open, but its preview showed three lines of R3's entry (lines 596, 598 and 606: the owner's note on R3's model and
+tags, R3's "Done when", and the line saying that R3c was added). They hold no number. Otherwise I printed: the journal's lines 2686
+to 2785 (R3c's entries, runs 26 to 30, after listing the headings); of TASKS.md the `### ` headings and lines 828 to 842 (R3c's own
+entry and R3d's, which may be read); of CLAIMS.md only my row P-123, by ID; PYP16's source lines 125 to 200 (definitions, `09` to
+`07`), 600 to 618 and 683 to 725 (no number); and my own stored values E41(m), dH4(m) (MR4) and the keys of `ea_split.json`. Every
+grep over tests/ was limited to R3c's files. The fast test set's log was read by its summary line and the IDs of failed tests only.
+No published or lead value of any quantity was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -4613,3 +4622,26 @@ alone (the He⁺(1s) part is taken at the row, 8aq).
   say so. I will not change the rule after its stores are read.
 - Order of work: `fo 14`, `fo 12` (done), then the stores (`store 14 union` in chunk ranges and `merge`, `store 12 R10`, T(8; 6) on
   ladder4 and ladder5), then `ei_rule1.py points` and `apply`.
+
+**8bv, continued: T(10; 8)** (ψ = S(10), 460 functions = the response R(10; 8) + D4 of rule EI-1's ψ direction; started at 00:23 UTC,
+read at 00:39, after rule EI-1 was pushed at 00:26:46; b and b₁ in 868 s on four processes beside the fast tests).
+
+| read for (8bq) | T(10; 8) | step from T(8; 8) |
+|---|---|---|
+| (i) g; its difference from run_ea_sep's solve | −17.189 625 910; 4.2e-10 (2.5e-11 relative) | −4.6e-5 |
+| (ii) xᵀSx₁ (T part, p₁·p₂ part); E | 4.6e-150, 2.8e-150 (ψ's vector read at 512 bits); E_check = E | |
+| (iii) dg/dλ; its probe noise | **1.189 340 658**; 1.1e-9 (9.6e-10 relative) | **+7.1e-4** |
+| (iv) src; res; proj | −13.799 873; 26.242 516; −11.253 302 | +8.3e-4; +8e-6; −1.3e-4 |
+| (v) μ − ⟨ψ\|h⟩ | 2.4e-8 | |
+| first order (8bu): x̂ᵀb; **F1 against E41(10) = 0.089 187 902** | −2.164 477 558; **0.089 180 254, F1 − E41 = −7.6e-6** | |
+
+Reading: **the corrected D62 passes the first-order check**: F1 equals my E^(4,1) at S(10) within 7.6e-6 (8bu's tolerance for
+the rule is 1e-4; with the old sign the gap was 33.8). (i) misses 8bq's 1e-12: the two solves differ by 4.2e-10, the size of g's
+own probe shifts at this basis (2.7e-10, 1.2e-10), so it is the conditioning of 460 functions, not the plumbing; 8bq's limit was
+set at 339 functions and was too strict here. The probe noise of dg/dλ is 1.1e-9. **The step from S(8) to S(10), where ψ and the
+response grow together, is +7.1e-4 for dg/dλ against −4.6e-5 for g**: relative to their sizes 6e-4 against 2.7e-6, so in this
+direction the derivative converges far more slowly than E′_A. Rule EI-1's ψ and response directions measure that separately,
+with tails. Not a value of E_i, and compared with nothing (E_i is not blind: breach 1 of run 1). T(8; 6) and EI-T1b are not run
+yet (the CPU went to the fast tests at the end of the run).
+Run 30's wrong-sign files `out/ei_trial1_8_6.json` and the vector files of T(8; 6) and T(8; 8) were removed (git keeps them), so
+that rule EI-1's `points` cannot read run 30's T(8; 6) as its quadrature point Q4; T(8; 6) is to be recomputed on both quadratures.
