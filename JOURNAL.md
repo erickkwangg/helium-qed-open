@@ -2841,3 +2841,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Blindness: one slip, no number. A search preview showed three lines of R3's task entry, the same three as in run 31. Nothing in any paper or file asked me to act outside the rules.
 - Next: the other reading's extra term for E_i (trial EI-T1b), then the mα⁶ recoil row as a whole, with the He⁺ parts. The comparisons come last, with E_i and E_iv marked not blind.
 - Status: in progress (a task of many runs)
+
+## 2026-12-18 03:52 UTC — R3c Blind check of the W2 lower orders (run 34)
+- Did:
+  - CI first: the latest full run on main passed (3cce94f). Nothing to fix.
+  - Added up the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass). I had computed each part in earlier runs. The sum is the row the published table uses: helium's 2³S level minus the helium ion's ground level. The rule for the sum was pushed before the sum was made.
+  - Ran trial EI-T1b, planned in run 30: how much E_i changes under the other reading of one operator in the paper. I moved it to a slightly larger basis, because the vectors of the planned point were lost in run 31. I also made its slowest step run on four cores.
+  - Started the groundwork for the comparisons, before opening any reference value. One file now holds all 29 of my numbers, each with its uncertainty, units and claim. For each, it also says what I had already seen of the lead's value and of the published value, taken from my blindness log, read in full.
+  - Tests: the fast set in two parallel parts, 979 passed, 6 skipped. My new and changed test files (13 tests) passed in full.
+- Found:
+  - **The mα⁶ recoil row of 2³S: −13.994 759, u = 0.000 89, in units of mα⁶ per unit of m/M** (m/M: electron mass over nuclear mass). Recorded as claim P-125 (derived). Not compared with anything yet, and **not blind**: in run 1 I saw the lead's row by mistake.
+  - Almost all of the row is the E_vii part (−14.14). The other six parts nearly cancel, to +0.148. E_i gives 94 per cent of u.
+  - For the first six parts, the paper gives only the ion's total, and it is zero (its hydrogen formula, checked in run 23 against the Dirac equation). I took that from the paper. The ion's E_vii I computed exactly.
+  - The other reading of the operator would change E_i by about 960 on that basis, 800 times E_i itself (1.19). So the choice matters a great deal. My proof from run 30 (claim P-123) settles it, and my E_i uses the reading it proves.
+  - Of my 29 numbers, 9 are blind to the lead's value and one is exact. E′_A is blind to the lead's number but not to its verdict. The rest are not blind, and the comparison table will say so.
+  - Blindness: one slip with no number (the same three lines of R3's task entry as in runs 31 and 33), and one slip that showed four of the lead's test file names, no content. Nothing in any paper or file asked me to act outside the rules.
+- Next: the comparisons. First, re-transcribe blind the published values R3 compares with, beyond P06's table (already checked). Then open the lead's values and make the per-term table by script, under the preregistered rule. Note for the owner: the preflight script reports $1,921 of logged spend, close to the $2,000 line of the expert gate (PREREGISTRATION.md section 4). That gate is the owner's.
+- Status: in progress (a task of many runs)
