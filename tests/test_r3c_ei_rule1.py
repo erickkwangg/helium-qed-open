@@ -57,3 +57,16 @@ def test_guards_stop_the_rule():
     P, _ = made_up()
     del P["Q5"]
     assert ei_rule1.apply(P, E41)["outcome"] == "no value: a point is missing"
+
+
+def test_trials_rereads_the_trial_files(tmp_path, monkeypatch):
+    """Run 32: `trials` adds the trial points to the points file as `points` does, and keeps the other rows."""
+    import json
+    monkeypatch.setattr(ei_rule1, "OUT", str(tmp_path))
+    (tmp_path / "ei_rule1_points.json").write_text(json.dumps({"points": {"F8": [1.0, 1e-9], "Q4": [0.4, 1e-9]}}))
+    for f, d, nz in (("ei_trial1_10_8.json", 1.1, 2e-9), ("ei_trial1_8_6.json", 0.5, 3e-9),
+                     ("ei_trial1_8_6_ladder5.json", 0.6, 4e-9)):
+        (tmp_path / f).write_text(json.dumps({"point": {"d": d, "g": 7.0}, "noise_d": nz}))
+    ei_rule1.trials()
+    rows = json.loads((tmp_path / "ei_rule1_points.json").read_text())["points"]
+    assert rows == {"F8": [1.0, 1e-9], "Q4": [0.5, 3e-9], "S10_R10": [1.1, 2e-9], "Q5": [0.6, 4e-9]}

@@ -8,6 +8,7 @@ stated), Dk = the first k of (10240, 40960, 163840, 655360, 2621440): the subset
 point is a subset solve (ei_bordered.EIBordered) on one store of b and b1 (ei_store.py store 14 union).
 
   python helium/checks/r3c/ei_rule1.py points     # the subset solves -> out/ei_rule1_points.json (values are not printed)
+  python helium/checks/r3c/ei_rule1.py trials     # run 32: re-read the trial files (S10_R10, Q4, Q5) into that file
   python helium/checks/r3c/ei_rule1.py apply      # the rule -> out/ei_rule1.json
 
 Every number is an estimate (long-double quadrature on variational wave functions, solved in 320-bit arb).
@@ -180,12 +181,7 @@ def points():
     idx12 = [w12[tuple(p)] for p in r10]
     full_b[idx12], full_b1[idx12] = z12["b"], z12["b1"]
     rows["S12_R10"] = _row(eb12.solve(sorted(idx12), _probes(full_b, full_b1, np.random.default_rng(6))))
-    for name, f in (("S10_R10", "ei_trial1_10_8.json"), ("Q4", "ei_trial1_8_6.json"), ("Q5", "ei_trial1_8_6_ladder5.json")):
-        path = os.path.join(OUT, f)
-        if os.path.exists(path):
-            with open(path) as fh:
-                t = json.load(fh)
-            rows[name] = [t["point"]["d"], t["noise_d"]]
+    _trial_rows(rows)
     res = {"rule": "EI-1 (NOTES.md 8bw)", "psi": "S(14)", "N union": len(prims), "points": rows,
            "seconds": round(time.time() - t0, 1)}
     with open(os.path.join(OUT, "ei_rule1_points.json"), "w") as fh:
@@ -193,9 +189,34 @@ def points():
     return res
 
 
+def _trial_rows(rows):
+    """The points taken from trial EI-T1's files (ei_trial1.py): psi = S(10) on R10, and T(8; 6) on ladder4 and ladder5."""
+    for name, f in (("S10_R10", "ei_trial1_10_8.json"), ("Q4", "ei_trial1_8_6.json"), ("Q5", "ei_trial1_8_6_ladder5.json")):
+        path = os.path.join(OUT, f)
+        if os.path.exists(path):
+            with open(path) as fh:
+                t = json.load(fh)
+            rows[name] = [t["point"]["d"], t["noise_d"]]
+
+
+def trials():
+    """Run 32: read the trial files again into out/ei_rule1_points.json (the same rows as `points`), for a trial point that
+    finished after `points` did; the subset solves are not repeated and the rule is unchanged."""
+    path = os.path.join(OUT, "ei_rule1_points.json")
+    with open(path) as fh:
+        res = json.load(fh)
+    _trial_rows(res["points"])
+    res["trials re-read"] = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+    with open(path, "w") as fh:
+        json.dump(res, fh, indent=1)
+
+
 def main():
     if sys.argv[1:] == ["points"]:
         points()
+        return
+    if sys.argv[1:] == ["trials"]:
+        trials()
         return
     with open(os.path.join(OUT, "ei_rule1_points.json")) as fh:
         P = {k: tuple(v) for k, v in json.load(fh)["points"].items()}
