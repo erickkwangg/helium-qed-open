@@ -130,6 +130,7 @@ CROSS_CHECKS = [("E'_A, 3 terms", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_
 
 
 LONG_DOUBLE_FILE = "eq_23S_ld.json"
+EI_LONG_DOUBLE_FILE = "e6_recoil_i_ld_23S.json"
 
 
 def our_value(filename, key):
@@ -179,6 +180,13 @@ def main():
         at = [r[0] for r in rows].index(label)
         if our_value(LONG_DOUBLE_FILE, rows[at][5]) is not None:
             rows.insert(at + 1, (new_label,) + rows[at][1:4] + (LONG_DOUBLE_FILE, rows[at][5]))
+    # R3d, item 1: recoil_e6_i_ld.py takes E_i to one more basis (Omega = 12, vectors in long double)
+    # under rule 3, pushed before any of its rows. If that rule gave a value it is the project's E_i
+    # and gets a row of its own after rule 2's row, which keeps its name (R3's claims and the blind
+    # checker's table refer to it)
+    at = [r[0] for r in rows].index("E_i of E^(6,1)")
+    if our_value(EI_LONG_DOUBLE_FILE, rows[at][5]) is not None:
+        rows.insert(at + 1, ("E_i, R3d",) + rows[at][1:4] + (EI_LONG_DOUBLE_FILE, rows[at][5]))
     for label, unit, key, loc, filename, our_key in rows:
         # the K19 record is stored under state 'n^3S'
         rec = find(records, key, loc, state="n^3S" if key == "K19" else "2^3S")
