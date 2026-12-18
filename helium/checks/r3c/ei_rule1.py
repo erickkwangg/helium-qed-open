@@ -55,10 +55,13 @@ def one_sign(xs):
     return all(x > 0 for x in xs) or all(x < 0 for x in xs)
 
 
-def apply(P, e41):
+def apply(P, e41, g2c_max=G2C_MAX, force=False):
     """Rule EI-1 (NOTES.md 8bw). P: name -> (value, noise) for the points of `points`, plus "first" -> (x^T b, F1),
     "store b rel" -> (largest relative difference of the union's b from EA-5's stored b, 0), and the psi and quadrature points
-    "S10_R10", "S12_R10" (psi = S(10), S(12) on the response F10's), "Q4", "Q5" (T(8; 6) on ladder4 and ladder5)."""
+    "S10_R10", "S12_R10" (psi = S(10), S(12) on the response F10's), "Q4", "Q5" (T(8; 6) on ladder4 and ladder5).
+    Run 33, for rule EI-2 (ei_rule2.py, NOTES.md 8by); EI-1 itself is unchanged by the defaults: g2c_max is the limit of G2's
+    third clause on P["store b rel"]; force=True forms V and u even when a guard fails (the outcome still names the failed
+    guards), so that EI-2 can form the value of a variant of the points."""
     need = [f"F{m}" for m in MS] + [f"F{m}_D{k}" for m in (12, 13) for k in (0, 1, 2, 3, 5)] + \
         ["G12", "G13", "F10_D0", "first", "store b rel", "S10_R10", "S12_R10", "Q4", "Q5"]
     out = {"missing": [k for k in need if k not in P]}
@@ -88,7 +91,7 @@ def apply(P, e41):
                                                                               "Q4", "Q5"]
     g = {}
     g["G1 rounding"] = all(nz[k] <= G1_MAX for k in used)
-    g["G2 first order"] = (abs(x_b - E4) <= G2A_MAX and abs(f1 - e41) <= G2B_MAX and v["store b rel"] <= G2C_MAX)
+    g["G2 first order"] = (abs(x_b - E4) <= G2A_MAX and abs(f1 - e41) <= G2B_MAX and v["store b rel"] <= g2c_max)
     g["G3 one sign"] = one_sign([t[m] for m in range(ms - 2, ms + 1)]) and one_sign([d[3], d[4], d[5]])
     g["G4 depth"] = 0 < r_d < R_MAX and abs(r_d - r_d_prev) <= RD_SPREAD
     g["G5 response"] = 0 < r_prev < 1 and 0 < r < (ms - 1) / ms
@@ -100,7 +103,8 @@ def apply(P, e41):
                 "guards": g})
     if not all(g.values()):
         out["outcome"] = "no value: " + ", ".join(k for k, ok in g.items() if not ok) + " failed"
-        return out
+        if not force:
+            return out
     T_geo = t_last * r / (1 - r)
     T_pow, q = power_tail(t_last, r, ms)
     T_resp = T_pow if abs(T_pow) >= abs(T_geo) else T_geo
@@ -114,7 +118,7 @@ def apply(P, e41):
              "degree: 2|dg|": 2 * abs(dg), "quadrature |dq|": abs(dq), "additivity |X5|": abs(X5), "d_noise": d_noise}
     u = sum(parts.values())
     out.update({"T_geo": T_geo, "T_pow": T_pow, "q": q, "T_resp": T_resp, "T_d": T_d, "T_psi": T_psi,
-                "base D(m*; 8; D5)": v[depth(5)], "V": V, "u": u, "u parts": parts, "outcome": "value"})
+                "base D(m*; 8; D5)": v[depth(5)], "V": V, "u": u, "u parts": parts, "outcome": out.get("outcome", "value")})
     return out
 
 

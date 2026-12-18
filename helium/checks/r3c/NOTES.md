@@ -258,6 +258,15 @@ T-003: no value of any quantity computed here), the task and status columns of m
 my own NOTES sections 0, 8af, 8bu to 8bw and lines found by `grep rebuil`. Every grep over tests/ was limited to R3c's files; the
 fast test set's logs were read by their summary lines. No published or lead value of any quantity was seen.
 
+**Run 33 (2026-12-18 02:27 UTC to the end of the run): one slip, no number.** A grep of `R3c` over TASKS.md went to a saved file
+that I did not open, but its 2 KB preview showed three lines of R3's entry (lines 596, 598 and 606: its owner note, its "Done
+when", and the line adding R3c; the same three as run 31's slip): no number. To see why CI's shard 1 died, I printed the tail of
+that job's log (the shard's file list, which names seven lead test files, and its progress dots), and ran `pytest --collect-only`
+on the shard's 49 files, which imports those lead test files; the collected list went to a file in /tmp and I printed only its
+items 169 to 178, all R3c's. No line of a lead file, no published or lead value of any quantity was seen. Otherwise I printed:
+the journal's R3c entries of runs 25 to 32, TASKS.md's `^#` headings and lines 828 to 835 (R3c's entry; its notes from run 31
+on), my NOTES sections 8bw and 8bx and the end of this section.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -4702,3 +4711,41 @@ example by solving its points with EA-5's stored b in place of the store's and t
 direction (r = 0.83, a power law near m⁻² in the steps) will dominate u, as 8bv foresaw.
 - Next: rule EI-2, written knowing every EI-1 point and this diagnostic, pushed before its new points; no new store is needed for
   the input-error check above (EA-5's b is stored). Then EI-T1b (X₅₉), the mα⁶ recoil row (8af), and the comparisons last.
+
+## 8by. Rule EI-2 for E_i of 2³S (run 33; written knowing every EI-1 point and 8bx's diagnostic, pushed before its new points)
+
+What I knew when I wrote it: every point and the outcome of rule EI-1 (8bx, `out/ei_rule1_points.json`), the diagnostic after it
+(the union store's b differs from EA-5's by 6.1e-16 of the largest |b|, on small response components), everything EI-1 knew
+(8bw), and the lead's E_i (run 1's breach 1: E_i is not blind). Before writing, I formed EI-1's value formula on its points by
+hand from 8bx's table, ignoring the failed G2: about 1.1901 with u about 8e-4 (not a value; compared with nothing). So EI-2's
+value is fixed by EI-1's points up to the input error below; what is new is the measurement of that error.
+
+**Rule EI-2** (`ei_rule2.py`; tests `tests/test_r3c_ei_rule2.py`, 6; `ei_rule1.apply` gained two keyword options whose
+defaults are EI-1's rule, tested). E_i = dg/dλ as in EI-1, in mα⁶ per unit m/M, He(2³S) alone.
+- Points: all of EI-1's; m* = 12 (EI-1's F13 noise 1.5e-5 is above G1's 1e-6; known).
+- New points, the input error of b and b₁: every union point that enters the value (F8 to F12; F12_Dk, k = 0, 1, 2, 3, 5; G12;
+  F10_D0) and S12_R10, solved again by EI-1's subset solve with four columns: (b, b₁), which must repeat EI-1's value (G0); the
+  swap (b_EA5, b₁): rule EA-5's stored b (p06form's `b_vectors`, the other code path; for S12_R10, EA-5's S(12) b on R10's
+  components) in place of the store's b; and two b₁ probes (b, b₁ + e_s), e_s = 1e-15·max|b₁|·U(−1, 1) with seeds 7 and 8
+  (b₁ has no second code path; 1e-15 of the largest, on every component, is above the 6.1e-16 measured for b, so the probes
+  are on the large side). S10_R10 (its own b at ψ = S(10), no EA-5 counterpart), Q4 and Q5 are not re-solved; EI-1's probe
+  noise stays the noise of every point.
+- Input error: V_swap, V_7, V_8 = EI-1's value formula on EI-1's points with the re-solved points replaced by that column;
+  **e_in = |V_swap − V| + max_s |V_s − V|** (the errors of b and b₁ are independent, so they add).
+- Guards (if one fails there is no value): EI-1's G1 to G8 on EI-1's points (G1, G3 to G8 and G2's first two clauses are known
+  to pass, 8bx), with **G2's third clause norm-relative**: max|b − b_EA5| ≤ 1e-14·max|b_EA5| on the union (8bx: 6.1e-16).
+  New: **G2c**, the same for the S(12) store on R10's components, and ψ's own components within 1e-15 relative each, for both
+  stores (8bx: 1.6e-18 on the union; the S(12) numbers are new); **G0**, every re-solve's first column within 1e-12 of EI-1's
+  value (the rebuilt ψ caches and the stores are the ones EI-1 used); **G9, e_in ≤ u₁/4**, u₁ = EI-1's u formula.
+- Value and u (estimates): **V = EI-1's formula on EI-1's points; u = u₁ + e_in.**
+- Why these numbers: 1e-14 in G2c is a sanity bound on the inputs, 16 times the measured difference; the effect of that
+  difference on E_i is measured by the swap, not bounded by the clause. G9: e_in enters u in full, so the guard asks only that
+  rounding not be the main part of the budget; at a quarter, the truncation estimates (which G3 to G8 check) stay the main part.
+  The b₁ probes stand in for a second code path, which would need a new store (about 25 minutes on four cores).
+- If G9 fails: the m = 12 points are not usable with these long-double stores; the next rule would need stores with compensated
+  summation, or m* = 11 with its own depth and degree points.
+- Not part of the value: as EI-1 (X₅₉, reported at EI-T1b's point; D(13)). Closeness to anything published or to the lead is
+  not a criterion; E_i is not blind (breach 1), and its comparison will say so. I will not change the rule after its new points
+  are read.
+- Order of work: push this rule; `ei_rule2.py points` (one build of the union's matrices, then the 13 re-solves on four
+  processes; S12_R10 builds its own); then `ei_rule2.py apply`.
