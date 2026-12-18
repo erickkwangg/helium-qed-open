@@ -225,9 +225,13 @@ def test_committed_text_outputs_regenerate(capsys):
     # task R3d, run 1 (2026-12-18): two more rows, 'E^(4), R3d' and 'E_Q, R3d': the largest basis behind
     # the m alpha^4 row and E_Q recomputed in long double under run 2's rule (eq_23S_ld.py; NOTES.md 28).
     # Both agree: twenty-nine agree. Run 2's rows keep their names and their values
-    assert committed.count(" agree ") == 29 and "inconclusive" not in committed
+    # task R3d, run 2 (2026-12-18): one more row, 'E_i, R3d': E_i on one more basis (Omega = 12, vectors in
+    # long double) under rule 3 (recoil_e6_i_ld.py; NOTES.md 29). It agrees with U = 6.6e-5: thirty agree.
+    # Rule 2's row keeps its name and its value
+    assert committed.count(" agree ") == 30 and "inconclusive" not in committed
     r3d = {line.split("  ")[0]: line.split() for line in committed.splitlines() if ", R3d" in line.split("  ")[0]}
-    assert sorted(r3d) == ["E^(4), R3d", "E_Q, R3d"]
+    assert sorted(r3d) == ["E^(4), R3d", "E_Q, R3d", "E_i, R3d"]
+    assert r3d["E_i, R3d"][2:9] == ["1.190051280900000", "6.1e-5", "1.19005", "5.0e-6", "+1.28e-6", "6.6e-5", "agree"]
     assert r3d["E^(4), R3d"][2:9] == ["-57629.311672372494000", "2.4e-4", "-57629.312", "5.0e-4", "+3.28e-4", "7.4e-4", "agree"]
     assert r3d["E_Q, R3d"][2:9] == ["13.052109061696922", "2.8e-9", "13.052109", "5.0e-7", "+6.17e-8", "5.0e-7", "agree"]
     run2_e4 = [line.split() for line in committed.splitlines() if line.startswith("E^(4), (m/M)^0")]

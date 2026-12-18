@@ -258,3 +258,49 @@ def test_the_report_can_be_written_from_rows_on_disk(tmp_path, monkeypatch, caps
     (tmp_path / "o12_n10_k1.json").unlink()
     data = m.assemble(write=False)
     assert "values" not in data and "NO VALUE: missing: o12_n10_k1" in capsys.readouterr().out
+
+
+def test_the_stored_outcome_follows_from_the_stored_rows_by_the_rule(capsys):
+    data = m.assemble(write=False)
+    text = capsys.readouterr().out
+    stored = json.loads(m.OUT_JSON.read_text())
+    assert data == stored and text == m.OUT_TXT.read_text()
+    out = stored["rule_outcome"]
+    assert out["missing"] == [] and len(out["guards"]) == 6 and all(out["guards"].values())
+    assert stored["values"] == {"E_i": "1.1900512809", "X_Y": "-16.1288924441", "M": "0.1291286920"}
+    assert stored["u"] == {"E_i": "6.12e-05", "X_Y": "3.17e-05", "M": "2.81e-05"}
+    assert out["value"] == pytest.approx(-out["E_A_prime"] + out["M"] + out["X_Y"], abs=1e-15)
+    assert out["u"] == pytest.approx(out["u_E_A_prime"] + out["u_X_Y"] + out["u_M"], rel=1e-12)
+
+
+def test_what_the_new_rows_say():
+    """Pins of the outcome that the notes quote (NOTES.md 29c): estimates, not exact."""
+    out = json.loads(m.OUT_JSON.read_text())["rule_outcome"]
+    rule2 = json.loads((W2 / "e6_recoil_i_23S.json").read_text())
+    # the control: long-double vectors reproduce the stored double rows of Omega = 8 far inside the limits
+    assert max(abs(v) for v in out["control"]["found"].values()) < 1e-11 < 1e-8 < min(out["control"]["limits"].values())
+    # the two code paths for N at rest agree to 1e-9 at Omega = 12 (7e-9 at Omega = 10 with double vectors)
+    assert abs(out["checks"]["N(o12_n10_rest) - run 9's row"]) < 1e-9
+    assert 7e-9 < abs(out["checks"]["N(stored o10_n10_rest) - run 9's row of Omega = 10"]) < 8e-9
+    # M fell from Omega = 10 to 12, by less than a twentieth of the step before it; X_Y moved by 6e-7
+    assert out["M3"]["o12_n10"] - out["M3"]["o10_n10"] == pytest.approx(-7.468e-6, abs=2e-9)
+    assert out["M3"]["o10_n8"] - out["M3"]["o8_n8"] == pytest.approx(1.7996e-4, abs=1e-8)
+    assert out["X_Y"] - out["X_Y_stored_o10_n10"] == pytest.approx(5.72e-7, abs=2e-9)
+    # u: the one-sided forms of X_Y and the basis step of M are the two largest terms
+    assert out["u_X_Y_terms"]["forms"] == pytest.approx(2.85e-5, rel=0.01) and out["u_M_terms"]["basis"] == pytest.approx(2.23e-5, rel=0.01)
+    assert out["u_X_Y_terms"]["forms"] + out["u_M_terms"]["basis"] > 0.8 * out["u"]
+    # the noise test at 1e-17 moves the sums about a hundred times more than at 1e-18 (it goes with the square)
+    for key in ("X_Y at rest", "N at rest", "N at kappa = +h"):
+        assert 40 < out["noise_reported"][key] / out["noise_rule"][key] < 110
+    # against rule 2: 6.9e-6 lower, inside rule 2's u, with a u 6.7 times smaller
+    assert out["value"] - float(rule2["values"]["E_i"]) == pytest.approx(-6.90e-6, abs=1e-8)
+    assert abs(out["value"] - float(rule2["values"]["E_i"])) < float(rule2["u"]["E_i"])
+    assert float(rule2["u"]["E_i"]) / out["u"] == pytest.approx(6.75, abs=0.05)
+
+
+def test_the_comparison_table_holds_the_new_row_beside_rule_2s():
+    table = (W2 / "compare_w2_output.txt").read_text().splitlines()
+    new = [line for line in table if line.startswith("E_i, R3d")]
+    old = [line for line in table if line.startswith("E_i of E^(6,1)")]
+    assert len(new) == 1 and len(old) == 1 and table.index(new[0]) == table.index(old[0]) + 1
+    assert "  agree  [" in new[0] and "PYP16 Table 3" in new[0] and new[0].split("[")[1] == old[0].split("[")[1]

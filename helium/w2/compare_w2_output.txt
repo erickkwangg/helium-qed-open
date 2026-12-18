@@ -33,6 +33,7 @@ E_iv of E^(6,1)         0.018480338050500     1.6e-6                0.01848    5
 E_ii of E^(6,1)         0.044462054117500     2.4e-5                0.04446    5.0e-6    +2.05e-6    2.9e-5  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{ii}$', column '2^3S']
 E_iii of E^(6,1)       -0.002440816875260     9.9e-6                0.02511    5.0e-6    -2.76e-2    1.5e-5  disagree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{iii}$', column '2^3S']
 E_i of E^(6,1)          1.190058176700000     4.1e-4                1.19005    5.0e-6    +8.18e-6    4.2e-4  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{i}$', column '2^3S']
+E_i, R3d                1.190051280900000     6.1e-5                1.19005    5.0e-6    +1.28e-6    6.6e-5  agree  [alpha^6 m^2/M; u(ref): half last digit; PYP16 Table 3 (Es), row '$E_\textrm{i}$', column '2^3S']
 
 'disagree' in this table is the arithmetic of the rule only (|ours - reference| > 3 U). Under
 PREREGISTRATION.md section 2 a disagreement needs the independent checker and the expert reviewer;
