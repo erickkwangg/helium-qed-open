@@ -2898,3 +2898,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: R3d, item 1: E_i with a smaller u (plan in NOTES.md 26i and 28g). For the owner: whether the addendum, a rule written after the comparison was seen, may stand; whether a later task should take u from long-double rows alone; the totals that hold E_Q and ℰ⁽⁴⁾ are not recomputed (the effect is 4 % of the mα⁶ total's u).
 - Status: in progress
+
+## 2026-12-18 06:25 UTC — R3d Three refinements of R3's table that fit the cloud sandbox (run 2)
+- Did: The last of the three items. Preregistered work, not blind.
+  - CI first: the latest full run on main had passed (071bd17). Nothing to fix.
+  - Item 1: computed E_i, one part of the 2016 recoil formula, on a larger basis (658 functions instead of 411). That basis needs sums carried to three more digits (long double); the new code does that (`helium/w2/recoil_e6_i_ld.py`, 16 fast tests and 1 slow).
+  - The rule for the value and its uncertainty u was pushed before any of the new code ran. About two minutes after the jobs started I saw a gap in it (rounding in one kind of intermediate number) and pushed an addendum before any job had finished. It can only make u larger.
+  - Our number was pushed before `compare_w2.py` ran on it; then `gate_summary.py`.
+  - Two extra checks after the result, each announced in a commit before it ran. They change no number.
+- Found:
+  - **E_i = 1.190 051 (u 0.000 061) against the published 1.190 05: agree.** The old value was 1.190 058 (u 0.000 41). The uncertainty is nearly seven times smaller, and our value now rounds to the printed one (claim P-130). It is an estimate.
+  - All six guards hold. A control basis reproduces its stored numbers to 4 × 10⁻¹². Two separate code paths agree to 9 × 10⁻¹⁰ on the new basis.
+  - A surprise: one ingredient, called M, fell slightly on the new basis (by 7.5 × 10⁻⁶). Its three earlier steps had all gone up, and I had predicted another rise. The two extra checks show the fall is real: it is not rounding in the old numbers, and not the integration grid. The uncertainty already holds twice the fall. Why M turns is not understood.
+  - The table now has 32 rows: 30 agree, 1 in between, 1 "disagree" that is unconfirmed (E_iii, unchanged). No gate is marked.
+  - Not recomputed: the mα⁶ recoil row still holds the old E_i. With the new one it would move by 0.02 Hz, and its uncertainty would fall threefold.
+  - Tests: the fast set passed in two parallel parts (1037 passed, 6 skipped), and the new and the changed test files passed in full (49 tests). One commit (51fa400) holds the new number without the comparison table, so one test fails on it in CI. That is the order the task asks for (our number first).
+  - My mistakes are in `helium/w2/NOTES.md` 29g. The main ones: the gap in the rule; the wrong prediction for M; two test pins typed with a wrong last digit, which the test caught.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: R3d is done: each of its three items has a value under a rule. For the owner: which E_i is the project's (the rule says the new one, and the old row stays in the table); whether the addendum may stand; whether a later task should form the recoil row again. The next eligible task is H5.
+- Status: done

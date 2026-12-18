@@ -2532,3 +2532,144 @@ Preregistered work (W2), by the lead of R3 (Claude Fable 5.2, max effort). Not b
 - 05:09:59 exact solve of Ω = 16 started; 05:10:24 the addendum pushed (e53f571); 05:13:44 the pieces of Ω = 16 started; 05:17:21 the addendum's code pushed (3cc6911); 05:17:50 the comparison table pushed (f53b359).
 - 05:27:02 the pieces of Ω = 16 done; 05:27:06 the rule and the addendum applied; 05:27:30 pushed (4fb0078); `compare_w2.py` and `gate_summary.py` again: no change.
 - Nothing in a paper, a web page or a file asked me to act outside the rules. No gate was marked; no status of another task's claim was changed.
+
+## 29. Task R3d, run 2 (2026-12-18): E_i on one more basis, Ω = 12, with the vectors over the basis in long double
+
+Preregistered work (W2), by the lead of R3 (Claude Fable 5.2, max effort). Not blind. Estimates throughout. **This section marks no gate.** It is item 1 of the task, the last of the three.
+
+### 29a. Why, and what is computed differently (`recoil_e6_i_ld.py`)
+
+- **The question.** Rule 2 gave E_i = 1.190 058 2 with u = 4.1 × 10⁻⁴ (26f), and 87 % of that u was one term: twice the step of M = dN/dκ between Ω = 8 and Ω = 10. The plan of 26i (item 2) was one more basis, Ω = 12 (658 functions), at quadrature order 10.
+- **Why long double.** A row is a set of vectors ⟨Φ_n|F⟩ over the basis, solved against the exact matrices. Rounding in a vector is different for every basis function, and the nearly dependent directions of the basis of Ω = 12 amplify it (run 6 measured 10⁻³ in double precision; 14a). Rounding in F itself is the same for every basis function: it acts like a small change of F and is not amplified.
+- **What is in long double** (x87 extended, 64-bit mantissa), as in run 8's `vectors_regularized_ld`: the antisymmetrized basis functions at the points (`BasisLD`: integer powers by repeated products, exponentials with the exponents as exact rationals) and their sums over the points. The vectors enter the 512-bit solve exactly (`ea_prime.to_arb`: a long double is the sum of two doubles), with all right-hand sides in one solve (`reduced_bilinear_ld`).
+- **What is the stored code, unchanged:** the functions at the points (`recoil_e6_i_cross.Pointwise`, double precision), the quadrature (`log_rule`), the plain integrals, and the algebra of one point (`sums_of`). A context puts the new solve in the place of the stored one while `sums_of` runs.
+- **Plumbing, after the rule was pushed and before the rows were started.** (1) On 2000 random points the long-double basis functions of Ω = 12, rounded to double, differ from the stored double ones by at most 5 × 10⁻¹⁵ of each function's largest value. (2) At Ω = 4, order 4 the new loop reproduces the stored point: every number of the row within 3 × 10⁻¹³ in double and 1.2 × 10⁻¹³ in long double, at rest and at κ = 1/100 (now a slow test). No change was made to the script between the rule's push and the start of the rows.
+- **Cost.** The long-double part is small: 18 to 25 µs per point at 658 functions; the functions at the points dominate. A row of Ω = 12 at order 10 took 680 to 832 s, with three such rows and the control running on two cores (four logical processors).
+
+### 29b. Rule 3 and its addendum (docstring of `recoil_e6_i_ld.py`)
+
+- **Rule 3** was pushed (c59d9e0, 05:47:08 UTC) before any code of the new script had been run on any basis. In short:
+  - *New rows:* Ω = 12 at order 10, the atom at rest and κ = ±1/100, vectors in long double.
+  - *Value:* E_i = −E′_A + M + X_Y, with E′_A from run 11 as in rule 2, X_Y (both sides transformed) of the new row at rest, and M by the three-point formula from the new rows at κ = ±1/100.
+  - *u:* rule 2's terms, with the basis steps now taken from the stored rows of Ω = 10, order 10 to the new rows. **Each step is widened by the stored noise test of the double-precision row of Ω = 10 before it is doubled** (3.5 × 10⁻⁸ for X_Y; 100 × 3.7 × 10⁻⁸ for M): the stored row the step is taken against has rounding of its own. That is the hole run 1 found in its own statement for item 3 (28e), closed here beforehand. The quadrature steps, the five-point term and the stretching-law term are the stored ones. The rounding term of the new rows is a noise test on their long-double vectors (every element times 1 + 10⁻¹⁸ ξ, three draws; 10⁻¹⁸ is 9 times long double's ε, where the stored test's 10⁻¹⁵ is 4.5 times double's).
+  - *Control:* Ω = 8, order 8, at rest and at κ = +1/100, recomputed with long-double vectors, against the stored double-precision rows.
+  - *Guards:* G1, the control within the stored noise tests of Ω = 10 (limits read by the script from stored rows); G2, rule 2's guards on the new rows with rule 2's thresholds (norm, orthogonality, ⟨D_R⟩ against ℰ⁽⁴⁾, the transformed N at rest within 2 × 10⁻⁶ of run 9's stored row of the same basis and order, the stretching law at Ω = 8).
+  - *Order of reading:* the control may be read as soon as it exists; the rows of Ω = 12 are opened only by `--assemble`, which applies the rule as a whole.
+  - *Which row is the project's:* the new one if the rule gives a value; rule 2's row stays in the table under its name. The mα⁶ recoil row is not formed again.
+  - *What was known:* the published E_i, rule 2's value and its agreement, every stored row, and that the blind checker's E_i agrees with the published value. Expected: M up by about 2 × 10⁻⁵, X_Y moving by less than 10⁻⁵, so a value near 1.190 08 with u near 10⁻⁴.
+- **The addendum** (2a679e3, pushed at 05:51:01 UTC, while the rows were running and before any row had finished or been read). Thinking the rule through again I saw what it did not cover: rounding in the functions at the points, which are sums of 1316 primitives with cancelling coefficients in double precision. The noise test moves the vectors only and cannot see it (16d found this kind of effect at Ω = 14, and none above 2 × 10⁻⁹ at Ω = 12, for run 9's sums), and an error of N at κ = ±h enters M a hundredfold. The measure: d = |N at rest of the new row − run 9's stored row of Ω = 12, order 10|, the same sum on the same basis and order by two code paths that form the functions differently. **u(X_Y) gains d and u(M) gains 100 d.** u can only grow by it.
+
+### 29c. The rows, and E_i by the rule (`recoil_e6_i_ld_rows/`, `e6_recoil_i_ld_23S.json`, `.txt`)
+
+- The five rows were started at 05:48:29 UTC and all were in at 06:02:21. The script applied the rule at 06:02:39. **All six guards hold:**
+
+| guard | found | limit |
+|---|---|---|
+| G1, control (Ω = 8, order 8): N at rest, long-double vectors minus the stored row | −4.5 × 10⁻¹² | 3.5 × 10⁻⁸ (stored noise test of Ω = 10) |
+| G1, control: N at κ = +1/100 | +3.7 × 10⁻¹² | 3.7 × 10⁻⁸ |
+| G1, control: X_Y at rest | +2.2 × 10⁻¹² | 3.5 × 10⁻⁸ |
+| G2, norm by quadrature against the exact one, the three new rows | 6.1 × 10⁻¹² | 10⁻⁸ (rule 2's) |
+| G2, ⟨ψ\|G′b⟩ | 3.9 × 10⁻²³ | 10⁻²⁰ |
+| G2, ⟨D_R⟩ of the new row at rest against ℰ⁽⁴⁾ of `eq_23S.json` | +2.9 × 10⁻⁸ | 10⁻⁶ |
+| G2, N at rest against run 9's stored row of Ω = 12, order 10 | −9.0 × 10⁻¹⁰ | 2 × 10⁻⁶ |
+| G2, the stretching law at Ω = 8 (stored rows) | 4.4 × 10⁻⁶ of itself | 10⁻³ |
+
+- **The new rows** (Ω = 12, 658 functions, order 10; estimates):
+
+| | at rest | κ = +1/100 | κ = −1/100 |
+|---|---|---|---|
+| N, transformed | −17.189 814 937 | −17.188 590 694 | −17.191 173 268 |
+| N, plain sum | −16.385 849 | −16.384 424 | −16.387 415 |
+| X_Y: plain, right, left | −16.112 480, −16.128 863 980, −16.128 881 672 | | |
+| **X_Y, both sides** | **−16.128 892 444** (X_δ −17.393 609 864, X_b −1.264 717 420) | | |
+
+- **M = [N(+h) − N(−h)]/(2h) = 0.129 128 692.**
+- **E_i = −E′_A + M + X_Y = 17.189 815 033 + 0.129 128 692 − 16.128 892 444 = 1.190 051 281 with u = 6.1 × 10⁻⁵** (α⁶m²/M; the value is 3.044 kHz and u is 0.16 Hz). Rule 2 gave 1.190 058 177 (u 4.1 × 10⁻⁴): the new value is 6.9 × 10⁻⁶ lower, far inside rule 2's u, and its u is nearly seven times smaller (6.12 × 10⁻⁵ against 4.13 × 10⁻⁴).
+- **Where u comes from.**
+  - u(X_Y) = 3.17 × 10⁻⁵: the distance of the one-sided forms from the two-sided one, 2.85 × 10⁻⁵ (the "right" form; it was 3.93 × 10⁻⁵ at Ω = 10), which is larger than the widened and doubled basis step (1.2 × 10⁻⁶; the step itself is +5.7 × 10⁻⁷); the stored quadrature step 3.2 × 10⁻⁶; the noise test 7.5 × 10⁻¹⁰; the addendum's term 9.0 × 10⁻¹⁰.
+  - u(M) = 2.81 × 10⁻⁵: the basis term 2.23 × 10⁻⁵ (twice the step of 7.5 × 10⁻⁶ widened by 3.7 × 10⁻⁶); the stored five-point term 4.1 × 10⁻⁶; the stored quadrature step 8.2 × 10⁻⁷; 100 times the noise test, 2.1 × 10⁻⁷; the stretching term 5.6 × 10⁻⁷; the addendum's term 9.0 × 10⁻⁸.
+  - u(E′_A) = 1.36 × 10⁻⁶ (run 11).
+  - Two terms carry 83 % of u: the one-sided forms of X_Y (47 %) and the basis step of M (36 %).
+- **The statement's expectation was wrong about M.** I expected M to rise by about 2 × 10⁻⁵, as the three steps before suggested (+0.044 5, +0.001 9, +0.000 18). **It fell by 7.5 × 10⁻⁶.** So the value came out near 1.190 051, not near 1.190 08. 29e looks at the fall.
+- **The control.** With long-double vectors the rows of Ω = 8 reproduce their stored double-precision rows to 4 × 10⁻¹² in the transformed sums. The plain and one-sided sums move by up to 6 × 10⁻¹⁰: that is the stored rows' own rounding, and the two-sided form is far less sensitive to it.
+- **The two code paths for N at rest** agree to 9.0 × 10⁻¹⁰ at Ω = 12 (this code forms every function at the points in double precision; run 9 integrates by parts). With double-precision vectors the same comparison at Ω = 10 gave 7.3 × 10⁻⁹. So the addendum's measure d is small, and its terms are 0.003 % and 0.3 % of u(X_Y) and u(M).
+- **Noise tests on the long-double vectors** (largest change in three draws): at 10⁻¹⁸, 7.5 × 10⁻¹⁰ (X_Y), 9.9 × 10⁻¹⁰ (N at rest), 2.1 × 10⁻⁹ (N at κ = +1/100); at 10⁻¹⁷ (reported, not in u), 7.6 × 10⁻⁸, 6.0 × 10⁻⁸, 9.0 × 10⁻⁸. Ten times the noise moves the sums 40 to 100 times more, between the power 1.6 and the square (12a found about the square). Double precision has an ε 2048 times larger, and run 6 measured 10⁻³ at this basis: double-precision vectors could not have given these rows.
+- **A by-product that speaks for item 3 of run 1:** ⟨D_R⟩ of the new row at rest is −2.164 477 974 5. It lies 2.3 × 10⁻⁹ from run 1's long-double ℰ⁽⁴⁾ (−2.164 477 972 1) and 2.9 × 10⁻⁸ from run 2's stored value, which run 1 found off by its rounding (28d). Not a test of either: ⟨D_R⟩ at Ω = 12 has a basis error of its own, of unknown sign.
+- N at rest minus run 11's E′_A (Ω = 13): +9.6 × 10⁻⁸, inside run 11's u (1.36 × 10⁻⁶). Reported.
+
+### 29d. The comparison (`compare_w2_output.txt`; run after 51fa400 was pushed)
+
+- Our number was pushed at 06:02:47 UTC (51fa400); `compare_w2.py` was run on it at 06:02:49, then `gate_summary.py`. One new row, against the target record of rule 2's row:
+
+| row | ours | u(ours) | reference | u(ref) | ours − ref | U | verdict |
+|---|---|---|---|---|---|---|---|
+| `E_i, R3d` | 1.190 051 281 | 6.1 × 10⁻⁵ | 1.190 05 (PYP16 Table 3, row E_i, column 2³S) | 5.0 × 10⁻⁶ | +1.28 × 10⁻⁶ | 6.6 × 10⁻⁵ | **agree** |
+| `E_i of E^(6,1)` (rule 2, unchanged) | 1.190 058 177 | 4.1 × 10⁻⁴ | 1.190 05 | 5.0 × 10⁻⁶ | +8.18 × 10⁻⁶ | 4.2 × 10⁻⁴ | agree |
+
+- u(ref) is half the last printed digit, the lead's reading as everywhere in this table. **Our value rounds to the printed one,** and the difference is a quarter of the reference's half digit. U is still 13 times that half digit (it was 84 times): the agreement is sharper, and our own u still limits it.
+- **Rule 2's row keeps its name and its value:** R3's claim P-107 and the checker's `lead_values.py` refer to it. By rule 3's statement the new row is the project's E_i.
+- The table has 32 rows: 30 agree, 1 in between (E′_A with one term), 1 "disagree" that is the rule's arithmetic only (E_iii, 24e; unchanged). `gate_summary.txt` is regenerated. No gate is marked.
+
+### 29e. The fall of M, and two diagnostics outside the rule (`e6_recoil_i_ld_diagnostic.json`, `.txt`; rows `diagnostic_*`)
+
+- **What was seen.** M by the three-point formula: 0.082 517 (Ω = 4, order 6), 0.127 016 (6), 0.128 957 (8), 0.129 136 982 (10; all order 8), 0.129 136 160 (10, order 10), and now **0.129 128 692 (12, order 10)**. Steps: +0.044 5, +0.001 9, +0.000 18, then **−7.5 × 10⁻⁶**.
+- **First diagnostic** (stated and pushed at 06:05:38, 0b151c7, after the outcome and the comparison had been seen and before its rows were started at 06:05:40). The question: is the fall the basis, or rounding in the stored double-precision rows of Ω = 10, whose noise test allows 3.7 × 10⁻⁶ in M? The rows of Ω = 10, order 10 were computed again with long-double vectors:
+
+| Ω = 10, order 10 | long double minus stored double | stored noise test (10⁻¹⁵) |
+|---|---|---|
+| N at rest | +7.1 × 10⁻⁹ | 3.5 × 10⁻⁸ |
+| N at κ = +1/100 | +3.0 × 10⁻¹⁰ | 3.7 × 10⁻⁸ |
+| N at κ = −1/100 | +8.9 × 10⁻¹¹ | |
+| X_Y, both sides | −7.1 × 10⁻¹⁰ | 3.5 × 10⁻⁸ |
+| M | +1.0 × 10⁻⁸ | 3.7 × 10⁻⁶ |
+
+- **So the stored rows were sound, and the fall is the basis.** Between long-double rows M steps by −7.479 × 10⁻⁶ (−7.468 × 10⁻⁶ against the stored row) and X_Y by +5.73 × 10⁻⁷. The stored noise test overstated the rounding of M about 350-fold.
+- The one stored number that was off by its rounding is N at rest of Ω = 10: with long-double vectors it lies 2.5 × 10⁻¹⁰ from run 9's row, where the stored row lay 7.3 × 10⁻⁹ away. The two code paths now agree to 2.3 × 10⁻¹⁰, 2.5 × 10⁻¹⁰ and 9.0 × 10⁻¹⁰ at Ω = 6, 10 and 12.
+- **Second diagnostic** (stated and pushed at 06:09:56, 79237c7, before its rows were started and before any row of the first diagnostic had finished). The rule took its quadrature terms from the stored rows of Ω = 10, because Ω = 12 had no row of order 8. Rows of Ω = 12 at order 8, long-double vectors:
+
+| step from order 8 to order 10 | Ω = 12 (long double) | Ω = 10 (stored; the rule's term) |
+|---|---|---|
+| X_Y, both sides | +3.236 × 10⁻⁶ | +3.246 × 10⁻⁶ |
+| M | −8.03 × 10⁻⁷ | −8.22 × 10⁻⁷ |
+| N at rest | −1.133 × 10⁻⁵ | −1.134 × 10⁻⁵ |
+
+- **The quadrature step is the same at both bases;** the rule's stand-in was right. (14a had seen such a step grow with the basis for another sum.) At order 8 the fall of M is the same, −7.49 × 10⁻⁶, and the one-sided forms of X_Y lie 2.85 × 10⁻⁵ from the two-sided one, as at order 10.
+- **What the diagnostics do to the rule's outcome: nothing.** The value does not depend on them. u keeps the widening by the stored noise tests; against long-double rows alone the basis terms would be 1.50 × 10⁻⁵ (M) and 1.15 × 10⁻⁶ (X_Y) in place of 2.23 × 10⁻⁵ and 1.21 × 10⁻⁶, and u would be 5.4 × 10⁻⁵ in place of 6.1 × 10⁻⁵. I do not narrow it: the rule was fixed first.
+- **Not understood:** why M is not monotonic in Ω. N at rest is not monotonic either: run 9's rows of the same sum at order 10 are −17.190 147 2, −17.189 815 8, −17.189 814 9 and −17.189 815 0 at Ω = 6, 10, 12 and 13 (down, up by 8 × 10⁻⁷, down by 10⁻⁷). M's fall is 24 times smaller than the step before it, and u(M) holds twice the fall, widened.
+
+### 29f. What the new value does to other numbers
+
+- **The mα⁶ recoil row is not formed again** (the rule said so). It holds rule 2's E_i. Arithmetic on the stored row, by the script and labelled as such in `e6_recoil_i_ld_23S.txt`: with the new E_i the sum of the seven parts would go from −11.718 969 5 (u 5.1 × 10⁻⁴) to −11.718 976 4 (u 1.6 × 10⁻⁴), that is from −29.975 90 kHz (u 0.001 3) to −29.975 91 kHz (u 0.000 4). The published row prints −0.030 MHz; its last digit is 1 kHz. Nothing a reader of that row could see changes.
+- **Against the blind checker** (claim P-124: 1.190 063, u 8.3 × 10⁻⁴, another split and another code): the new value lies 1.2 × 10⁻⁵ below it, far inside the checker's u. The checker's table (`helium/checks/r3c/`) compares with rule 2's row and is not touched.
+- After E_i the widest part of the recoil row is still E_i (6.1 × 10⁻⁵), now beside E_vii (5.5 × 10⁻⁵) and E_ii (2.4 × 10⁻⁵).
+
+### 29g. Items for the owner, and my own mistakes in this run
+
+- **For the owner** (decisions, not work an agent can do):
+  1. **Which E_i is the project's.** By rule 3's statement it is the new row (`E_i, R3d`); rule 2's row stays as a cross-check, and claim P-107 is unchanged. The recoil row (P-108) and the checker's comparison still hold rule 2's E_i. Forming the recoil row again would change it by −0.02 Hz and cut its u threefold; I left it because the rule said so.
+  2. **The addendum to rule 3** was written after the rule was pushed and the rows were started, though before any row had finished. It can only widen u, and it added 9 × 10⁻⁸. Please judge whether it may stand.
+  3. **The two diagnostics of 29e** were stated after the outcome and the comparison were seen. They change no value and no u.
+  4. **Whether a later task should form the recoil row again with the new E_i,** and whether the checker's table should then compare with the new row.
+  5. E_iii and the factor π of E_vii are where runs 18 and 13 left them; this run did not touch them.
+- **My own mistakes in this run:**
+  1. **The rule's first text did not cover rounding in the functions at the points.** I saw it about two minutes after the rows were started and pushed the addendum before any row had finished. Run 1 made the same kind of mistake for item 3 and found it only after the comparison.
+  2. **My expectation for M was wrong** in sign (29c). It was a guess from three steps; the rule did not depend on it.
+  3. **Two pins of my new tests were typed with a wrong last digit** (I extended a nine-digit print by hand). The test failed; I corrected both from the stored file. No number in the notes or the claim came from that typing.
+  4. **The rule's docstring first named the comparison row `E_i of E^(6,1), R3d`,** and the script I had already prepared used `E_i, R3d`. Corrected in the addendum's commit.
+  5. **One commit (51fa400) holds the new number without the comparison table,** so the test that regenerates the table fails on it in CI. That is the task's order (our number first), as in run 1.
+
+### 29h. Order of events (UTC, 2026-12-18)
+
+- 05:38 start; journal, task entry, claims, sections 26 and 28 read. CI: the latest full run on main had passed (071bd17). Nothing to fix.
+- 05:41 to 05:43 a timing probe, no number of the sums: the quadrature has 2.18 million points at order 8 and 4.26 million at order 10; the exact matrices and the state of Ω = 12 take 24 s and 20 s.
+- **05:47:08 rule 3 pushed (c59d9e0).** No code of the new script had been run.
+- 05:47:19 to 05:48:20 plumbing (29a): the basis functions on random points; the point of Ω = 4, order 4.
+- **05:48:29 the five rows started** (three of Ω = 12; the two control rows one after the other). 05:49:59 tests pushed (6f42852).
+- **05:51:01 the addendum pushed (2a679e3);** no row had finished.
+- 05:51:06 the control at rest done; read at 05:51:14; pushed at 05:52:23 (5dbad82). 05:54:47 the control at κ = +1/100 read.
+- 06:01 to 06:02:21 the rows of Ω = 12 done (680, 820 and 832 s, three at a time on two cores). None was opened.
+- **06:02:39 the rule applied by the script; 06:02:47 the number pushed (51fa400); 06:02:49 `compare_w2.py`,** then `gate_summary.py`; 06:04:31 the table pushed (83c231b).
+- **06:05:38 the first diagnostic stated and pushed (0b151c7);** 06:05:40 its rows started. **06:09:56 the second diagnostic stated and pushed (79237c7);** its rows started right after the push.
+- 06:14:16 M of the first diagnostic read from its two finished rows; 06:15:45 the first diagnostic complete; 06:19:04 the second; 06:19:25 pushed (f67f64c).
+- After that: the fast tests, these notes, the claim, the task entry, the journal.
+- Nothing in a paper, a web page or a file asked me to act outside the rules. No gate was marked; no status of another task's claim was changed.
