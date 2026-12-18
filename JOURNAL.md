@@ -2936,3 +2936,19 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: H5 run 3: Q₄₀ and Q₄₁ for 2³P (TASKS.md notes say how). Then H5 is done.
 - Status: in progress
+
+## 2026-12-18 07:40 UTC — H5 The rest of PYP21 Table 4, and E_SE, E_VP, E_rad2 from our own values (run 3)
+- Did: The last two Table 4 values, Q₄₀ and Q₄₁ for 2³P. Exploratory work (D-003).
+  - CI first: the latest full run on main had passed (22fab74). Nothing to fix.
+  - R3's code for Q₄₀ works only for S states. I wrote the P-state form (`helium/checks/h5/q40_q41_p.py`). A SymPy test checks it against exact third derivatives at a point (`tests/test_h5_q40_q41_p.py`). Q₄₁ needs only second derivatives, and R3's code already handles P states.
+  - The rule for the value and u (R3's rule for 2³S, unchanged) was pushed before any row was computed. Our numbers were pushed before the comparison ran.
+- Found:
+  - **Q₄₀ = 24.527 696 5 (u 4.7 × 10⁻⁵) against Table 4's 24.527 699: agree. Q₄₁ = 0.067 201 26 (u 4.6 × 10⁻⁷) against 0.067 201: agree.** Estimates (claim P-132).
+  - All guards hold: the norms are off by 2 × 10⁻¹¹, and Q₂₇ by two routes matches H5's stored value to 4 × 10⁻¹¹.
+  - Now every Table 4 value has our number in both states. 2³S: 63 agree, Q₆₃ disagrees. 2³P: 62 agree, Q₆₀ in between, Q₆₃ disagrees. Both Q₆₃ disagreements are unconfirmed, as before. Q₄₀ and Q₄₁ do not enter the five α⁷ terms, so run 2's re-assembly stands.
+  - H5 is done. Not done, and not required: the second-order sums of Tables 2–3; the quadrature-order check of run 1's 2³P rows; a one-by-one review of run 1's operator code. All three are in the task notes.
+  - Tests: the fast set passed (1043 passed, 6 skipped). The new test file passed in full (7 tests, 35 s, marked slow).
+  - My mistakes: in the first draft of the rule I wrote that I had seen Table 4's 2³P Q₄₀ in this run. I had not, so I corrected it before pushing. I put the test's slow marker between two imports and moved it later.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: No eligible task is left (`tools/agent_preflight.py`). The setup phase is complete, and the project is waiting for the preregistration. For the owner: whether to add tasks for the second-order sums and a blind check of run 1's operators and of Q₆₃.
+- Status: done

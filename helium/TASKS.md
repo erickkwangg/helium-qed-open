@@ -911,7 +911,7 @@ Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MH
 - Done when: every operator in E_exch has our value with a convergence estimate, compared with Table 4, and E_exch is assembled and compared with Table 5.
 
 ### H5 — The rest of PYP21 Table 4, and E_SE, E_VP, E_rad2 from our own values `waived` `high`
-- Status: in progress (run 2, 2026-12-18, GitHub Actions run 50240583378)
+- Status: done (run 3, 2026-12-18, GitHub Actions run 50246033981)
 - Prerequisites: H3
 - Notes: added by the owner on 2026-12-13 after H3. With E_exch checked in its coefficients (X1) and its expectation values (H3), the remaining helium-specific inputs of the α⁷ correction are the other Table 4 values, the second-order sums of Tables 2–3, and E_L (the relativistic Bethe logarithm, not covered here).
 - Do: with H3's machinery, compute every remaining PYP21 Table 4 expectation value for 2³S and 2³P, each with a convergence table, using C4a's definitions for singular operators. Then re-assemble E_SE, E_VP, E_rad2 and E_rad3 with C0's checked formulas (`helium/checks/c0/formulas.py`, with M1 and M2 corrected and M3 read as C0 and C0c found) from our values in place of Table 4's, and compare with Table 5. If feasible, also recompute the second-order sums of Tables 2–3 (including S_EX), which need the reduced Green's function; otherwise write down what that needs. Look again at Q₆₃: H3 found it disagrees with Table 4 in both states (P-022). Try every reading of its definition the papers allow, and say which contributions use it. Code in `helium/checks/h5/`; report `helium/checks/h5/REPORT.md`. May span runs.
@@ -924,6 +924,11 @@ Goal: find out why the theory puts the helium 2³S and 2³P levels about 0.48 MH
   - check_pyp21_integrals: the 1e-5 differences at lines 621 and 642 are quadrature error at the origin, not formula errors (scaling-law test added).
   - Q₆₃ readings: H3 section 5 already tried all the papers allow; nothing new.
 - Still to do (next run): (1) Q₄₀ and Q₄₁ for 2³P: R3's `recoil_e6_vi.laplacian_pass` is S-only; write the P-state Laplacian tables (or use `hessian.py` with a third-derivative step), then the same quadrature and rule. Then the "Done when" holds. (2) Optional, "if feasible": the second-order sums of Tables 2–3 (S_HR, S_EX); run 1's `second_order.py` is unreviewed; REPORT.md section 5 says what they need. (3) `review_run1.py`'s output, if not committed by run 2 (see REPORT.md section 6).
+- Progress (2026-12-18, run 3, cloud): claim P-132 (derived); REPORT.md sections 1 and 5 updated.
+  - Q₄₀ and Q₄₁ of 2³P (`q40_q41_p.py`): P-state Laplacian tables (lap₁ψ_m = x₁_m a + x₂_m b, lap₂ψ_m = x₁_m c + x₂_m d), checked against SymPy third derivatives (`tests/test_h5_q40_q41_p.py`, slow, 7 tests); Q₄₁ by R3's `cartesian_pass` unchanged. Rule (R3 run 16's) pushed in 703fc16 before any row; values pushed in 9568ac9 before the comparison.
+  - Q₄₀ = 24.527 696 5 (u 4.7e-5), Q₄₁ = 0.067 201 26 (u 4.6e-7); Table 4 24.527 699, 0.067 201: agree. All guards hold.
+  - "Done when" holds: every Table 4 value of both states has our number (2³S 63 agree + Q₆₃; 2³P 62 agree, Q₆₀ in between, Q₆₃), and the five terms were re-assembled in run 2 (Q₄₀, Q₄₁ do not enter them).
+  - Left open, not required by "Done when": (a) the second-order sums of Tables 2–3 (S_HR, S_EX), the optional "if feasible" part; REPORT.md section 5 says what they need, and run 1's `second_order.py` is unreviewed. A separate task would fit them. (b) The 2³P quadrature-order term of run 1's rows (REPORT.md section 6b; proxy in `review_run1.py --cache DIR`, part b, never run). Without it the 2³P u's hold no quadrature term. (c) Run 1's kernels in `table4_ops.py` were not re-derived one by one; agreement with Table 4 is the main evidence. A blind checker task would close (c) and Q₆₃.
 
 ### H4 — Finish the checks around X1 `waived`
 - Status: done (2026-12-14, run 49180686693)

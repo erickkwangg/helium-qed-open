@@ -135,8 +135,8 @@ Q36       16.9727741942   2.2e-06    16.972775   -8.06e-07      0.4  NO   agree
 Q37        2.2911762985   1.1e-07     2.291176    2.99e-07      2.8  yes  agree
 Q38        1.3502134936   6.0e-08     1.350214   -5.06e-07      8.5  NO   agree
 Q39        0.4131438971   1.2e-08     0.413144   -1.03e-07      8.9  yes  agree
-Q40        not computed              24.527699
-Q41        not computed               0.067201
+Q40       24.5276965209   4.7e-05    24.527699   -2.48e-06      0.1  NO   agree
+Q41        0.0672012594   4.6e-07     0.067201    2.59e-07      0.6  yes  agree
 Q42       31.4898339353   2.9e-06    31.489835   -1.06e-06      0.4  NO   agree
 Q43        2.2173100792   1.0e-07     2.217310    7.92e-08      0.8  yes  agree
 Q44        2.5275041655   1.8e-06     2.527505   -8.35e-07      0.5  NO   agree
@@ -184,5 +184,5 @@ Largest effects of (ours − Table 4) on E_SE + E_VP + E_rad2 + E_rad3 + E_exch,
    E_rad2  ours − Table 5 = -0.000350, u(ours) = 1.2e-07, U = 5.0e-04: agree  (Table 4 assembly − Table 5 = -0.000350; C0's M4)
    E_rad3  ours − Table 5 = +0.000009, u(ours) = 3.7e-10, U = 5.0e-04: agree  (Table 4 assembly − Table 5 = +0.000009; C0's M4)
    E_exch  ours − Table 5 = -0.002583, u(ours) = 1.9e-06, U = 5.0e-04: disagree (unconfirmed)  (Table 4 assembly − Table 5 = -0.000857; C0's M4)
-Table 4 verdicts: agree: 60, disagree (unconfirmed): 1, in between: 1 ; not computed: Q40, Q41
+Table 4 verdicts: agree: 62, disagree (unconfirmed): 1, in between: 1 ; not computed: none
 Estimated uncertainty of the sum from our values: 4.2e-03 α⁷m

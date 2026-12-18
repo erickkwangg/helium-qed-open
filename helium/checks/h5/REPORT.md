@@ -8,14 +8,15 @@ lines 2755 and 2760, for Q₅₆ and Q₅₇, as C4a states them).
 
 Run 1 (2026-12-13) was a local agent stopped part-way; it left code and rows but no report. Run 2
 (2026-12-18, GitHub Actions) reviewed part of that work, replaced the Q₅₆/Q₅₇ rows, finished the
-comparison and the re-assembly, and wrote this report.
+comparison and the re-assembly, and wrote this report. Run 3 (2026-12-18, GitHub Actions) computed
+Q₄₀ and Q₄₁ of 2³P, the last two Table 4 values (section 5).
 
 ## 1. Result
 
 - **Table 4.** 2³S: all 64 entries have our number; 63 agree under PREREGISTRATION.md section 2
   (U = u(ours) + half a unit of the printed last digit), and Q₆₃ disagrees (not confirmed). 2³P:
-  62 of 64 have our number; 60 agree, Q₆₀ is "in between", Q₆₃ disagrees (not confirmed). Q₄₀ and Q₄₁
-  of 2³P are **not computed** (section 5).
+  all 64 have our number (Q₄₀ and Q₄₁ since run 3); 62 agree, Q₆₀ is "in between", Q₆₃ disagrees
+  (not confirmed).
 - **Table 5, re-assembled from our values** (C0's checked formulas, spin rows ×2 as C0's M3). The
   table below gives our assembly minus the assembly with Table 4's own values: that difference is
   what our Q values change. Apart from E_exch (Q₆₃) and E_SE of 2³P (Q₅₇, inside its u), every
@@ -93,12 +94,23 @@ that is not enough for these kernels. No Table 4 value uses that grid.
 
 ## 5. Not done, and what it needs
 
-- **Q₄₀ = p₁²p₂²P² and Q₄₁ for 2³P.** 2³S has them from R3 run 16 (`helium/w2/e6_recoil_vi_23S.json`:
-  Q₄₀ = 10.324 507 4 (u 2.4e-6), Q₄₁ = 0.151 748 051 (u 1.5e-9); Table 4: 10.324 509, 0.151 748; both
-  agree). R3's Laplacian tables (`recoil_e6_vi.laplacian_pass`) are written for S states only. For
-  2³P they need the P-state form of the two Laplacians (ψ_m = r1_m F + r2_m G, or the three-component
-  route of `hessian.py`), then the same quadrature. Q₄₀ and Q₄₁ do not enter E_SE, E_VP, E_rad2, E_rad3
-  or E_exch, so the re-assembly above is complete without them.
+- **Q₄₀ = p₁²p₂²P² and Q₄₁ for 2³P: done in run 3** (`q40_q41_p.py`, `q40_q41_23P.json`). 2³S has them
+  from R3 run 16 (`helium/w2/e6_recoil_vi_23S.json`). R3's Laplacian tables were S-only; run 3 writes
+  the P-state form, lap₁ψ_m = x₁_m a + x₂_m b and lap₂ψ_m = x₁_m c + x₂_m d with a, b, c, d functions of
+  the triangle (derivation in the docstring), so D_k = ∂₁ₖ + ∂₂ₖ of them needs only r₁ and r₂ partials.
+  The tables are checked against SymPy third derivatives of ψ_m in Cartesian coordinates
+  (`tests/test_h5_q40_q41_p.py`). Q₄₁ needs the Hessian only (R3's `cartesian_pass`, unchanged). The
+  rule (R3 run 16's, unchanged) was pushed in 703fc16 before any row; the values in 9568ac9 before the
+  comparison.
+
+  | | Ω = 8 | 10 | 12 | order 8 at Ω = 12 | value (u) | Table 4 | verdict |
+  |---|---|---|---|---|---|---|---|
+  | Q₄₀ 2³P | 24.527 891 3 | 24.527 720 1 | 24.527 696 5 | 24.527 696 7 | 24.527 696 5 (4.7e-5) | 24.527 699 | agree |
+  | Q₄₁ 2³P | 0.067 200 30 | 0.067 201 03 | 0.067 201 26 | 0.067 201 26 | 0.067 201 26 (4.6e-7) | 0.067 201 | agree |
+
+  Guards (Ω = 12, order 10): both norms off by −2.4 × 10⁻¹¹; Q₂₇ by the tables and by the Hessian
+  within 4 × 10⁻¹¹ of H5's stored row; ⟨p₁⁴ + p₂⁴⟩ by the two routes within 6 × 10⁻¹¹. u is almost all
+  basis: Q₄₀ still falls by 2.4 × 10⁻⁵ from Ω = 10 to 12. Q₄₀ and Q₄₁ do not enter the five terms.
 - **Q₆₀ of 2³P** is "in between" (−4.3 × 10⁻⁶ against U 3.3 × 10⁻⁶). H3 noted it still converging at
   Ω = 18; it moves no term by more than 10⁻⁷ α⁷m.
 - **The second-order sums of PYP21 Tables 2–3 (S_HR, S_EX and the spin rows)** were not recomputed;
