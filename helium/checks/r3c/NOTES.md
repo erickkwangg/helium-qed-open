@@ -280,6 +280,7 @@ statuses), the header rows of its two tables, the ID and runs columns of the row
 P-124, all mine), and my rows P-110 to P-125 by ID; this section in full (for step 2 of 8ch), and my sections 6, 8c, 8j, 8ae,
 8af, 8ah, 8aq, 8br, 8bv and 8cd's end; my own output files; PREREGISTRATION.md sections 2, 4 and 6. The fast test set ran with
 `-q` into files of which I read only progress and summary lines. No published or lead value of any quantity was seen.
+Added at 03:54 UTC, after every number of mine was pushed (P-125 at 03:28): reading `helium/targets/SOURCES.md` part (b) to plan the comparisons printed K19's published ln k₀ of 2³S (my ln k₀ was pushed in run 17), and I printed the 2³S Subtotal, E_LG and Total rows of my own run-2 transcription of P06's Table II (seen already in run 1). These are the first published values seen in the comparison phase; the line above was written before them. No lead value was seen.
 
 ## 1. Source
 
@@ -4985,3 +4986,16 @@ Whether X₅₉ converges at all as the basis grows is not measured (one point);
 up the steep response functions near the nuclei, where b_L's T part, −(1/4)∫(∇₁² + ∇₂²)χ_i g with g ∼ 1/r_a, is largest. Claim
 P-123's proof (8bp) already fixes the reading as `61`, which my E_i uses; this point only shows that the other reading cannot
 hide inside any u. Not a value of either reading; nothing is compared with anything (E_i is not blind: breach 1 of run 1).
+- **Correction to step 3 (run 34, 03:54 UTC), after reading the entries of setup tasks S3, S3b and S4 in TASKS.md and
+  `helium/targets/SOURCES.md` part (b):** step 3 was wrong to plan a new blind re-transcription of the published lower-order values.
+  S3 transcribed every S2 (b) value (PYP21's sixth table `tab:5` in MHz with its constants, PPY17 Table 1, K19 Tables 1 and 2,
+  PYP16 Table 3 `Es`, and via S3b P06's tables) into `helium/targets/reference_values.yaml`, and S4 re-transcribed them blind into
+  `reference_values_check.yaml` (`compare_transcriptions.py`: 0 differences; claim T-003 transcription-checked); P06's Table II
+  was also re-transcribed by me in run 2. So step 3 shrinks to: re-transcribe blind only the published values R3 used that are
+  outside S2's list, if any (found when R3's claims are read in step 5).
+- **Two points to fix in the comparison rule before step 5 runs** (written now, before any comparison by script): (i) P06
+  prints a row E_LG, 0.0 for 2³S, between E_R2 and the total; the table must carry it (zero for 2³S) so that my Total is P06's
+  Total. (ii) Several published values are printed without an uncertainty (for example P06's E_Q); PREREGISTRATION.md section 2
+  gives u(ref) as "the uncertainty their authors state", so for those u(ref) = 0, and the rounding of the printed digits (half a
+  unit of the last digit) must be reported beside the verdict, with the verdict given both ways if they differ. Humans may
+  decide otherwise; the script will make the choice visible.
