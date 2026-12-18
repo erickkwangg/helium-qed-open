@@ -5,7 +5,8 @@ PYP16 = arXiv:1610.04060v1 (`herecoil.tex`). Eq. label `59`: H_A^M = H_R^M + {H_
 `48`: H_A^M = -(p1^4 + p2^4)/8 + (Z pi/2)[delta(r1) + delta(r2)] - p1^i V^ij(r) p2^j - Z (m/M) sum_a p_a^i V^ij(r_a) P^j;
 `61`: H_R phi = {-(E - V)^2/2 - (Z/4) r1.grad1/r1^3 - (Z/4) r2.grad2/r2^3 + (1/4) lap1 lap2 - p1^i V^ij(r) p2^j} phi;
 `62`: d_M H_R phi = {(E - V)(P^2/2 - <P^2/2>) + (3Z/4) r1.grad2/r1^3 + (3Z/4) r2.grad1/r2^3 - Z sum_a p_a^i V^ij(r_a) P^j} phi;
-V = -Z/r1 - Z/r2 + 1/r (`63`), V^ij(x) = (delta^ij + x^i x^j/x^2)/(2x) (`64`), P = -(p1 + p2), H_M = H + (m/M) P^2/2.
+V = -Z/r1 - Z/r2 + 1/r (`63`), V^ij(x) = (delta^ij + x^i x^j/x^2)/(2x) (`64`), P = p1 + p2 (source line 600, before `47`;
+runs 29 and 30 had P = -(p1 + p2), corrected in run 31, NOTES.md 8bu), H_M = H + (m/M) P^2/2.
 
 Notation: lambda = m/M, K = P^2/2, k = <K> = d_M E, H - E = T - W with T = -(lap1 + lap2)/2 and W = E - V;
 O = H_A - {H - E, Q} (the operator of `59` at lambda = 0); R = the differential expression of `61`;
@@ -106,12 +107,14 @@ def breit(u):
 
 
 def recoil(u):
-    """-Z sum_a p_a^i V^ij(r_a) P^j u = -Z sum_a grad_a^i [V^ij(r_a)(grad1 + grad2)^j u]  (P = -(p1 + p2))."""
+    """-Z sum_a p_a^i V^ij(r_a) P^j u = +Z sum_a grad_a^i [V^ij(r_a)(grad1 + grad2)^j u]  (P = p1 + p2, PYP16's definition before
+    `47`; runs 29 and 30 had P = -(p1 + p2) and the sign -Z here, corrected in run 31, NOTES.md 8bu. The term enters dO and D62 alike,
+    so (I) and (II) hold with either sign.)"""
     out = 0
     for vec, R, off in ((V1, R1, 0), (V2, R2, 3)):
         M = vij(vec, R)
         out += sum(D(M[i, j] * (D(u, j) + D(u, 3 + j)), off + i) for i in range(3) for j in range(3))
-    return -Z * out
+    return Z * out
 
 
 def rdot(vec, R, u, off):

@@ -10,8 +10,9 @@ first), quadrature ladder4 (as E'_A's stored b). Computed:
   g again by run_ea_sep's solve (the plumbing); noise: relative 1e-17 on every b_i and b1_i, two probes, seed 6.
 Writes out/ei_trial1_<m>_<n>.json (and the b, b1 vectors to out/b_vectors/).
 
-Run from the repository root:  python helium/checks/r3c/ei_trial1.py <m> <n> [smoke]
-(smoke: a coarse rule and output to /tmp only, to check that the script runs; not a trial point)
+Run from the repository root:  python helium/checks/r3c/ei_trial1.py <m> <n> [smoke | parts=P]
+(smoke: a coarse rule and output to /tmp only, to check that the script runs; not a trial point. parts=P, run 31: b and b1 by
+ei_source.b_all's values-only pass over P processes instead of two serial passes, the same numbers within 1e-15 relative)
 """
 import json
 import math
@@ -65,6 +66,7 @@ def main():
     t_fo = time.time() - t0
     # sources
     smoke = len(sys.argv) > 3 and sys.argv[3] == "smoke"
+    parts = int(sys.argv[3][len("parts="):]) if len(sys.argv) > 3 and sys.argv[3].startswith("parts=") else 1
     q = ops.rule(nR=4, nq=4, nr=6, graded0=6) if smoke else ops.rule(nR=10, nq=10, nr=20, graded0=24)
     outdir = "/tmp" if smoke else os.path.join(HERE, "out")
     x1f = [float(x1[i, 0].mid()) for i in range(npsi)]
@@ -77,6 +79,8 @@ def main():
         if json.loads(str(z["prims"])) != prims or str(z["k"]) != str(k.mid()):
             raise SystemExit("stored vectors do not match this point")
         b, b1 = z["b"], z["b1"]
+    elif parts > 1:      # added in run 31: the same vectors by b_all's values-only pass over `parts` processes (equal to the
+        b, b1, _ = ei_source.b_all(state, state1, prims, q, float(k.mid()), parts=parts, with_bl=False)  # serial within 1e-15)
     else:
         b = ei_source.b_vectors(state, prims, q, which="h")
         b1 = ei_source.b_vectors(state, prims, q, which="h1", state1=state1, k=float(k.mid()))

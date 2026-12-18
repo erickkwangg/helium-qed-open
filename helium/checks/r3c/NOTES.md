@@ -4389,7 +4389,7 @@ the third, X_A, is the recoil part of the operator. What differs, and what the n
    not. 7c's plan stands: derive the difference in SymPy, compute both, say which the comparison uses and why. Whether ⟨χ|H_A|χ′⟩
    between two response functions is finite on the E′_A basis (near the nuclei G′H_Rφ is not smooth) must be checked first.
 3. X_A = 2⟨δ_M H_R G′ H_R⟩ needs δ_M H_R φ from `62`: (E − V)(P²/2 − ⟨P²/2⟩)φ, the two 3Z/4 cross terms r₁·∇₂/r₁³ and r₂·∇₁/r₂³,
-   and −Z p_a^i V^ij(r_a) P^j φ for a = 1, 2, with P = −(p₁ + p₂). Derive its action on an S state in SymPy first (as
+   and −Z p_a^i V^ij(r_a) P^j φ for a = 1, 2, with P = −(p₁ + p₂) [wrong, run 31: PYP16 has P = p₁ + p₂ for `47` to `64`; 8bu]. Derive its action on an S state in SymPy first (as
    `derive_eii.py` did for δ_M H_B), with controls that fail, then a source b_R on the E′_A response basis (as E′_A's b, in long
    double, with EA-5's checks).
 4. Cost: rule EA-5's response basis (948 functions, deep pairs up to 655 360; 4q, 4r) is where E′_A converged. The derivative needs
@@ -4400,7 +4400,7 @@ points; (4) X_A under its own rule. Then the mα⁶ recoil row (8af). The compar
 
 Run 29, after the plan: the first half of step (1). `derive_ei.py` (test `tests/test_r3c_derive_ei.py`) gives δ_M H_R f of `62` on an
 S state f(r₁, r₂, r) in S form, from five identities proved in SymPy against the Cartesian derivatives (derive_pe's method):
-(∇₁ + ∇₂)²f; r₁·∇₂f and r₂·∇₁f; and ∇_a^i[V^ij(r_a)(∇₁ + ∇₂)^j f] for a = 1, 2 (with P = −(p₁ + p₂), p_a^i V^ij P^j = ∇_a^i V^ij
+(∇₁ + ∇₂)²f; r₁·∇₂f and r₂·∇₁f; and ∇_a^i[V^ij(r_a)(∇₁ + ∇₂)^j f] for a = 1, 2 (with P = −(p₁ + p₂) [wrong, run 31; 8bu], p_a^i V^ij P^j = ∇_a^i V^ij
 (∇₁ + ∇₂)^j). Three controls fail (a factor 2 dropped, a sign flipped, V^ij's x^i x^j term dropped). The assembled `s_form` is linear
 in the five pieces, so they prove it; a direct symbolic check of the sum ran over ten minutes and was dropped. Not used for any
 number yet. Still to do in step (1): the 7c difference of the two readings of H_R.
@@ -4501,6 +4501,9 @@ they exist); EI-T1b; read both by 8bq and 8br; then rule EI-1, pushed before its
 
 ## 8bt. Run 30: the points of trial EI-T1 that finished (read after 8bq was pushed; a diagnostic, no value)
 
+**[Run 31: the src and dg/dλ columns below were made with the wrong sign of D62's recoil Breit term (8bu); g, k, x₁, b and the
+conditioning of the solve are not affected. The points are recomputed with the corrected D62 in 8bv.]**
+
 T(8; 6) finished at 23:50 UTC (2404 s, of which b and b₁ took 2369 s), T(8; 8) at 23:54 (2568 s); T(10; 8) did not finish in the
 run and was stopped (its vectors were not written). Units: mα⁶ per unit m/M, as for E_ii and E_iv; ψ = S(8) at both points.
 
@@ -4519,3 +4522,29 @@ the source part. Relative to their sizes the n steps are 7.4e-6 for dg/dλ and 2
 converges at least as fast as E′_A, whose rule needed u = 2.2e-4 (1.3e-5 of g). (v) ψ's defect in the response basis is 1e-7.
 Not read: the ψ direction (T(10; 8), next run) and EI-T1b's X₅₉. These are trial points on a small basis, not a value of E_i;
 nothing is compared with anything (and E_i is not blind: breach 1 of run 1).
+
+## 8bu. Run 31: a sign error in D62 (the recoil Breit term), found by a first-order check of b₁ against my own E^(4,1); corrected
+
+- The check (`ei_first1.py`, new; reads stored vectors, solves nothing): F1 = x̂ᵀb₁ + x̂₁ᵀb = ⟨φ|D62 φ + R φ₁⟩ + ⟨φ₁|R φ⟩ is
+  d/dλ⟨φ_λ|H_R^λ φ_λ⟩ = d/dλ⟨H_A^λ⟩_λ (the {H − E, Q} part has zero mean in an eigenstate), that is E^(4,1), the mα⁴ recoil
+  coefficient of rule MR4-3 (8h). recoil4.py computes it by another code path: PPY17's δ_M H⁽⁴⁾ as −Z(R11 + R12) and the cross term
+  with P²/2 from the bilinear form of H⁽⁴⁾, on the quadrature 'std'. F1 = E41 needs H_R^M φ_M of `61`, `62` to carry no delta terms
+  at the nuclei to first order in m/M (what Q_M's recoil part is for), so the check tests that too. Expected agreement: ψ's cusp
+  defect and the quadrature, about the 2e-6 by which x̂ᵀb misses E⁽⁴⁾ at S(8).
+- Found, on run 30's stored vectors of T(8; 8) (ψ = S(8)): x̂ᵀb = −2.164 476 303, x̂₁ᵀb = 4.397 531, x̂ᵀb₁ = 29.502 289, so
+  F1 = 33.899 821 against E41(8) = 0.089 202 645 (`out/r4_point_8_std.json`). F1 − E41 = 33.810 618, and 2|⟨δ_M H⁽⁴⁾⟩| at S(8) is
+  33.810 663 (recoil4's dH4 = −16.905 332): the same within 4.5e-5. So D62's recoil Breit term had the wrong sign.
+- Cause: PYP16 defines **P ≡ p₁ + p₂** for eqs. `47` to `64` (source line 600, the sentence before `47`; read in this run, the
+  arXiv v1 source fetched again at 00:07 UTC). In `07` the recoil term is written with the nucleus's momentum P_I = −Σ_a p_a (line
+  162); `48` writes it as −(Z/2)(m/M) Σ_a p_a^i(…)P^j with P = −P_I, the same operator. Runs 29 and 30 took P = −(p₁ + p₂) in `62`
+  (derive_ei.py, derive_ei_7c.py), so −Z p_a^i V^ij(r_a) P^j f became −Z div_a f instead of **+Z div_a f**, with
+  div_a = ∇_a^i[V^ij(r_a)(∇₁ + ∇₂)^j f]. derive_recoil_bc.py (run 16) read P_I = −P correctly for `48` to `50`, so the recoil
+  sources of H_B and H_C in E_ii and E_iii are not affected; nothing outside E_i used derive_ei.py.
+- Fix: `derive_ei.dmhr` has +Z(div1 + div2) (its `p_sign=-1` gives the old form, as a control), and `derive_ei_7c.recoil` likewise.
+  The identities (I), (II) and claim P-123 do not change: the recoil Breit term enters dO and D62 alike and cancels in (II). New
+  test `test_recoil_term_reads_p_as_p1_plus_p2` (tests/test_r3c_derive_ei.py): the recoil part of dmhr equals
+  −Z Σ_a p_a^i V^ij(r_a) P^j f built with sympy's I and P = p₁ + p₂, and not the same built with P = −(p₁ + p₂).
+- What it changes: b₁ (every b₁ vector of run 30), so EI-T1's src and dg/dλ (8bt). Not g, k, x₁, b, the solve or its conditioning.
+  EI-T1's three points are recomputed in 8bv with the corrected D62 (the T(8; 8) and T(8; 6) vector files replaced, T(10; 8) for
+  the first time), and F1 is checked at each.
+- From now on, **F1 = E41(m) within 1e-4** is a guard of any rule for E_i (the tolerance to be fixed in the rule, from 8bv's points).

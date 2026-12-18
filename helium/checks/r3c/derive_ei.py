@@ -5,8 +5,10 @@ derive_pe's method (Cartesian derivatives by the chain rule; each identity check
 PYP16's eq. label `62`, acting on an S state f:
   d_M H_R f = (E - V)(P^2/2 - <P^2/2>) f + (3Z/4) r1.grad2 f / r1^3 + (3Z/4) r2.grad1 f / r2^3
               - Z p1^i V^ij(r1) P^j f - Z p2^i V^ij(r2) P^j f,
-with V = -Z/r1 - Z/r2 + 1/r (`63`), V^ij(x) = (delta^ij + x^i x^j / x^2)/(2x) (`64`), P = -(p1 + p2) and p_a = -i grad_a, so that
-p_a^i V^ij(r_a) P^j f = grad_a^i [V^ij(r_a) (grad1 + grad2)^j f] ((-i)(i) = 1) and P^2 f = -(grad1 + grad2)^2 f.
+with V = -Z/r1 - Z/r2 + 1/r (`63`), V^ij(x) = (delta^ij + x^i x^j / x^2)/(2x) (`64`), P = p1 + p2 (PYP16's definition, source
+line 600, before `47`) and p_a = -i grad_a, so that p_a^i V^ij(r_a) P^j f = -grad_a^i [V^ij(r_a) (grad1 + grad2)^j f] ((-i)(-i) = -1)
+and P^2 f = -(grad1 + grad2)^2 f. Corrected in run 31: runs 29 and 30 took P = -(p1 + p2) (the nuclear momentum of `07`), which
+flips the sign of the last two terms; found by the first-order check of ei_first1.py (NOTES.md 8bu).
 Identities (c12 = r1h.r2h, c1r = r1h.rh, c2r = r2h.rh, rh = (r1 - r2)/r):
  (1) (grad1 + grad2)^2 f = f_11 + f_22 + 2 f_1/r1 + 2 f_2/r2 + 2 c12 f_12;
  (2) r1.grad2 f = r1 (c12 f_2 - c1r f_r) and r2.grad1 f = r2 (c12 f_1 + c2r f_r);
@@ -74,14 +76,17 @@ def s_forms(control=None):
     }
 
 
-def dmhr(pieces):
-    """d_M H_R f (eq. label `62`) from the pieces, either form."""
+def dmhr(pieces, p_sign=1):
+    """d_M H_R f (eq. label `62`) from the pieces, either form.
+    Run 31: PYP16 defines P = p1 + p2 for eqs. `47` to `64` (source line 600, before `47`), so
+    -Z p_a^i V^ij(r_a) P^j f = -Z (-i grad_a^i)[V^ij (-i)(grad1 + grad2)^j f] = +Z div_a. Runs 29 and 30 took P = -(p1 + p2), the
+    nuclear momentum P_I of `07`, and so had -Z div_a (NOTES.md 8bu). p_sign = -1 gives that old, wrong form (a control)."""
     r1, r2, r = dp.D
     F = d(0, 0, 0)
     V = -Z / r1 - Z / r2 + 1 / r
     p2half = -pieces["sq"] / 2
     return ((E - V) * (p2half - PM * F) + sp.Rational(3, 4) * Z * pieces["r1g2"] / r1 ** 3
-            + sp.Rational(3, 4) * Z * pieces["r2g1"] / r2 ** 3 - Z * pieces["div1"] - Z * pieces["div2"])
+            + sp.Rational(3, 4) * Z * pieces["r2g1"] / r2 ** 3 + p_sign * Z * (pieces["div1"] + pieces["div2"]))
 
 
 def s_form():
