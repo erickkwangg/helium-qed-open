@@ -4999,3 +4999,55 @@ hide inside any u. Not a value of either reading; nothing is compared with anyth
   gives u(ref) as "the uncertainty their authors state", so for those u(ref) = 0, and the rounding of the printed digits (half a
   unit of the last digit) must be reported beside the verdict, with the verdict given both ways if they differ. Humans may
   decide otherwise; the script will make the choice visible.
+
+## 8cj. Run 35: the comparison rule (steps 3 to 5 of 8ch), fixed and pushed before any comparison by script and before any lead value is opened
+
+Written at 04:01 UTC, after reading only: my own files, `helium/targets/SOURCES.md`, the record *locations* (not values) of
+`helium/targets/reference_values.yaml`, CLAIMS.md's claim IDs with every digit masked (to find R3's rows: P-071, P-072, P-077 to
+P-109; P-073 to P-076 are RV5's), and, from the arXiv sources fetched this run, PYP16 v1 Table 3's caption and layout and the
+paragraph after it with every digit masked, and P06 v3's caption of Table II and its eq. label `08`.
+
+**Rule per row** (PREREGISTRATION.md section 2), d = ours − ref, U = u(ours) + u(ref): **agree** if |d| ≤ U; **disagree (> 3U)**
+if |d| > 3U (a disagreement stands only when confirmed by the checker and the expert reviewer, so the script says "disagree
+(> 3U), to be confirmed"); **in between** otherwise. u(ref) is the uncertainty its source states: a published value's printed
+uncertainty; the lead's u as its claim states it. Where none is stated, u(ref) = 0 and the script also gives the verdict with
+u(ref) = h, half a unit of the last printed digit, and prints both when they differ (8ch (ii)). Exact against exact: agree only
+if d = 0.
+
+**My column:** `out/checker_column.json` as pushed in run 34 (3f13865; 29 rows), not changed, plus two rows from my own pushed
+files: E_LG = 0, exact (P06 eq. label `08`: E_LG = −ln(α) π⟨δ³(r)⟩, zero for a triplet because the spatial ψ vanishes at r = 0;
+8ch (i)), and PYP16's Subtotal = my E_i + ... + E_vi of the atom, 0.148 195 88, u 8.8e-4 (`out/m6r_row.json`, P-125's text).
+
+**Published rows** (T-003, transcription-checked in S4; read from `helium/targets/reference_values.yaml` with S4's reader
+`compare_transcriptions.read_lead`; value and printed u as transcribed; h from the printed digits):
+- (a) P06 = arXiv:physics/0610122v3, Table II (`TBL2`), column 2³S: E_Q, E′_A, E_B, E_C, E_D, −E_Dirac(He⁺), Subtotal, E_R1,
+  E_R2, E_LG, Total, against my rows of the same names (units mα⁶; P06's caption calls ℰ⁽⁶⁾ the "ionization energy", but it
+  includes −E_Dirac(He⁺): He(2³S) minus He⁺(1s), my convention).
+- (b) K19 = arXiv:1905.08248v2, Table 1 (`tb:results`), row 2, column n³S, against my ln k₀ (both in units of R∞: my He⁺ value
+  is ln k₀(1s; 1) + 2 ln Z, 6m, and my value is within a few parts in 10⁶ of K19's 4.364 036 8..., which I saw in SOURCES.md
+  after my value was pushed, run 34).
+- (c) PYP16 = arXiv:1610.04060v1, Table 3 (`Es`), column 2³S (no printed u): E_i to E_vi against my atom values; Subtotal against
+  my E_i + ... + E_vi (atom), which is also the row He minus He⁺ because the ion's sum is 0 (8aq); E_vii against my **E_vii row**
+  (He minus He⁺): the printed entry has two digits before the point, my atom value −400.9 has three and my row −14.1 two; the
+  caption says "recoil corrections to the ionization energies", and PYP21's sixth table, by the same authors, uses He minus He⁺
+  under the same word (8d); Sum against my mα⁶ recoil row. Units α⁶m²/M, as mine (mα⁶ per unit m/M). Not compared: the row
+  δ_M E⁽⁶⁾ (kHz), whose constants that table does not print; it carries the Sum's information.
+- (d) Not in this script: the MHz tables (PYP21's sixth table, PPY17 Table 1, P06 Table III). They need the authors' constants
+  and the meaning of each entry from the papers' text (for example PYP21's α⁶ (m/M)⁰ entry also holds radiative mα⁶ terms I did
+  not compute, and its α² entries need ε₀ and the He⁺ series). A separate rule for them is pushed before they are compared.
+
+**Lead rows:** the values R3's claims state (CLAIMS.md rows P-071, P-072, P-077 to P-109), extracted by a script
+(`lead_values.py` → `out/lead_values.json`) that prints, beside each number, the text it was read from, so that the reading can
+be checked. For a quantity with several claims, the lead's value is the one its latest claim gives as the value (P-109, the
+closing reading of R3's table, decides if it names one). The lead's u as stated; a lead value without a stated u gets u = 0 and
+h as above. Unit or convention conversions, if any, are done in `lead_values.py` and written beside the value. A quantity none
+of R3's claims holds gets "no lead value". The lead's values are not opened until this note and `compare_r3c.py` (tested on
+made-up values) are pushed.
+
+**Output:** `out/compare_r3c.json` and `compare_r3c.md`, one row per comparison: term, mine ± u, reference ± u(ref) (and h),
+d, U, |d|/U, verdict (both ways where 8ch (ii) applies), and my two blindness statements from `checker_column.BLIND`, unchanged.
+
+**Claim statuses:** this task sets no claim to `reproduced` in this run. CLAUDE.md allows a checker to do so only without
+having read the lead's notes, and breaches 2, 3 and 5 (section 0) were readings of R3's journal entries. The "Checked by" cells
+of the compared R3 claims get the verdict and its blindness; the journal says, claim by claim, which could move to `reproduced`
+and which cannot, for the owner to decide.
