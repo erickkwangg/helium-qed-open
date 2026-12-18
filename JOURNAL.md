@@ -2783,3 +2783,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
 - Next: the third trial point and the other choice's term at one point; then a rule for E_i on the large basis where E′_A converged, pushed before its stores; then the mα⁶ recoil row as a whole. The comparisons come last, with E_i and E_iv marked not blind.
 - Status: in progress (a task of many runs)
+
+## 2026-12-18 01:09 UTC — R3c Blind check of the W2 lower orders (run 31)
+- Did:
+  - CI first: the latest full run on main passed (b698d2a). Nothing to fix.
+  - Continued E_i, the last of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass) still to compute.
+  - Added a new check before any rule: one combination of the new source vector must equal my own mα⁴ recoil coefficient from run 18, computed by different code.
+  - It failed badly (33.9 against 0.089). I found the cause and fixed it (below), with a test.
+  - Recomputed two of trial EI-T1's points with the fix, and wrote and pushed rule EI-1 for E_i, at 00:26 UTC, before any of its inputs was read. It follows the rule that gave E′_A on the same large basis (run 7).
+  - New code, each part tested: the rule's arithmetic (3 tests), the solver for many sub-bases (4 tests), and scripts for the rule's stored inputs.
+  - At the end of the run, computed the rule's largest stored input (about 22 minutes on four cores). None of its numbers was read.
+  - Tests: the fast set in four parallel shards, 961 passed, 6 skipped, 1 failed (a new test of mine whose made-up numbers I had not updated after changing a limit; fixed and rerun). My new and changed test files passed in full.
+- Found:
+  - **A sign error of mine in E_i's new source.** PYP16 writes P for p₁ + p₂ in its equations 47 to 64, and I had read it as −(p₁ + p₂), the nucleus's momentum used earlier in the paper. That flipped one term (the recoil Breit term) in runs 29 and 30.
+  - The gap was exactly twice that term's size, within 0.000 05. After the fix the check passes: 0.089 180 against 0.089 188 at the next basis size.
+  - My earlier answer to the lead's question on E_i (claim P-123) does not change: that term cancels there. The other recoil parts (E_ii, E_iii) took the sign from another equation of the paper, with a check that rejects the wrong sign, so the error does not reach them.
+  - With the fix, E_i's trial values on small bases are near 1.19 (they were near 341 with the wrong sign). Its three pieces (about −14, 26 and −11) nearly cancel, and one basis step moves it by 0.000 7, fifteen times E′_A's step, so it will be harder to pin down than E′_A. Not a value, and compared with nothing (my E_i check is not blind: in run 1 I saw the lead's value).
+  - Two smaller bugs of mine, fixed: a vector read at too low a precision (it would have spoiled the largest basis), and a branch that did not save its vectors.
+  - Blindness: one slip, no number. A search preview showed three lines of R3's task entry (its owner note, its "Done when", and the line adding R3c). Nothing in any paper or file asked me to act outside the rules.
+- Next: the rule's two smaller inputs (about 20 minutes on four cores), then its points and its value; the other reading's term (EI-T1b); then the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)

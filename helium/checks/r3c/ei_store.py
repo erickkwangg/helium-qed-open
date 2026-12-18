@@ -4,11 +4,12 @@ Integrals only: no response system is solved here and no value of E_i is formed.
   fo M          psi = S(M) (cache/2S3_single_M.json, solve_states.py): k = <P^2/2> and x1, psi's first-order change under
                 P^2/2 = T + p1.p2 (recoil4.responses on psi's own basis, 512 bits), exactly as ei_trial1.py does;
                 written to out/ei_fo_M.json (x1 to 40 digits, k to 30).
-  merge M KIND  add the chunk-range files of a store into the whole file (they must tile all 3936 chunks).
+  merge M KIND  add the chunk-range files of a store into the whole file (they must tile [0, H) with H >= 1968, ladder4's chunks).
   store M KIND [LO HI]
                 b (E'_A's source h, p06form) and b1 (h1 = D62 psi + R psi1, ei_source with the corrected D62 of 8bu) on the
                 primitives of KIND, by ei_source.b_all's values-only pass over 4 processes, quadrature ladder4, chunks [LO, HI)
-                of its 3936 (default all); written to out/b_vectors/ei_store_M_KIND_ladder4[_LO_HI].npz.
+                of 1500 points of one ordering (ladder4 has 1968; b_all does both orderings of each chunk, 3936 chunk passes in
+                all), default all; written to out/b_vectors/ei_store_M_KIND_ladder4[_LO_HI].npz. Ranges past 1968 are empty.
                 KIND = union: rule EA-5's 948 functions (response_primitives(S(14), 8, D4) + the stored deep5/deg10 extras;
                        M must be 14), the basis of every E'_A point of EA-5;
                 KIND = R10: response_primitives(S(10), 8, D4), the 460 functions of "R(10; 8) + D4" (EA-5's psi direction).
@@ -107,8 +108,9 @@ def store(m, kind, lo=0, hi=None):
     print(json.dumps({"m": m, "kind": kind, "N": len(prims), "chunks": [lo, hi], "seconds": round(time.time() - t0, 1)}))
 
 
-def merge(m, kind, nch=3936):
-    """Add the chunk-range files of one store (they must tile [0, nch) exactly, with the same basis and k) into the whole."""
+def merge(m, kind, nch=1968):
+    """Add the chunk-range files of one store into the whole: they must tile [0, H) without gap or overlap, with H >= nch (the
+    number of 1500-point chunks of one ordering of ladder4; ranges past it are empty), and share the basis, k and E."""
     import glob
     parts = []
     for f in glob.glob(os.path.join(OUT, "b_vectors", f"ei_store_{m}_{kind}_ladder4_*_*.npz")):
@@ -116,8 +118,8 @@ def merge(m, kind, nch=3936):
         parts.append((int(z["lo"]), int(z["hi"]), z))
     parts.sort(key=lambda t: t[0])
     edges = [(lo, hi) for lo, hi, _ in parts]
-    if not parts or parts[0][0] != 0 or parts[-1][1] != nch or any(edges[i][1] != edges[i + 1][0] for i in range(len(edges) - 1)):
-        raise SystemExit(f"the parts do not tile [0, {nch}): {edges}")
+    if not parts or parts[0][0] != 0 or parts[-1][1] < nch or any(edges[i][1] != edges[i + 1][0] for i in range(len(edges) - 1)):
+        raise SystemExit(f"the parts do not tile [0, H >= {nch}): {edges}")
     z0 = parts[0][2]
     for _, _, z in parts:
         if str(z["prims"]) != str(z0["prims"]) or str(z["k"]) != str(z0["k"]) or str(z["E"]) != str(z0["E"]):

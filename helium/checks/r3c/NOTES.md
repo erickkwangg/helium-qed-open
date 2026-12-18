@@ -4547,8 +4547,9 @@ nothing is compared with anything (and E_i is not blind: breach 1 of run 1).
   arXiv v1 source fetched again at 00:07 UTC). In `07` the recoil term is written with the nucleus's momentum P_I = −Σ_a p_a (line
   162); `48` writes it as −(Z/2)(m/M) Σ_a p_a^i(…)P^j with P = −P_I, the same operator. Runs 29 and 30 took P = −(p₁ + p₂) in `62`
   (derive_ei.py, derive_ei_7c.py), so −Z p_a^i V^ij(r_a) P^j f became −Z div_a f instead of **+Z div_a f**, with
-  div_a = ∇_a^i[V^ij(r_a)(∇₁ + ∇₂)^j f]. derive_recoil_bc.py (run 16) read P_I = −P correctly for `48` to `50`, so the recoil
-  sources of H_B and H_C in E_ii and E_iii are not affected; nothing outside E_i used derive_ei.py.
+  div_a = ∇_a^i[V^ij(r_a)(∇₁ + ∇₂)^j f]. derive_recoil_bc.py (run 16) read P_I = −P correctly for `48` to `50` (a control there
+  rejects the other sign), and E_ii and E_iii take their recoil sources from that derivation, not from derive_ei.py, so this error
+  does not reach them (their numbers were not re-checked in this run); nothing outside E_i used derive_ei.py.
 - Fix: `derive_ei.dmhr` has +Z(div1 + div2) (its `p_sign=-1` gives the old form, as a control), and `derive_ei_7c.recoil` likewise.
   The identities (I), (II) and claim P-123 do not change: the recoil Breit term enters dO and D62 alike and cancels in (II). New
   test `test_recoil_term_reads_p_as_p1_plus_p2` (tests/test_r3c_derive_ei.py): the recoil part of dmhr equals
@@ -4622,6 +4623,7 @@ alone (the He⁺(1s) part is taken at the row, 8aq).
   say so. I will not change the rule after its stores are read.
 - Order of work: `fo 14`, `fo 12` (done), then the stores (`store 14 union` in chunk ranges and `merge`, `store 12 R10`, T(8; 6) on
   ladder4 and ladder5), then `ei_rule1.py points` and `apply`.
+- Status at the end of run 31: `fo 14`, `fo 12` and `store 14 union` (two chunk ranges and `merge`) done, none of the store's numbers read; `store 12 R10` and T(8; 6) on ladder4 and ladder5 not done.
 
 **8bv, continued: T(10; 8)** (ψ = S(10), 460 functions = the response R(10; 8) + D4 of rule EI-1's ψ direction; started at 00:23 UTC,
 read at 00:39, after rule EI-1 was pushed at 00:26:46; b and b₁ in 868 s on four processes beside the fast tests).
