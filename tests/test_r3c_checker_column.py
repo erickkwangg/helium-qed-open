@@ -48,7 +48,10 @@ def test_column_reads_every_term_once(tmp_path):
     assert by["ln k0"]["value"] == 4.25 and by["eps2 = eps''(0)/2"]["value"] == -0.0625
     assert by["E_i"]["claim"] == "P-124" and by["E_vii"]["claim"] == "P-115" and by["E_vii"]["value"] == 0.875
     assert by["m alpha^6 recoil row"]["value"] == -13.75 and by["m alpha^6 recoil row"]["claim"] == "P-125"
-    assert all(r["blind"] is None for r in rows)       # step 2 of 8ch fills it
+    # step 2 of 8ch: every term carries both blindness statements
+    assert all(r["blind"]["lead"] and r["blind"]["published"] for r in rows)
+    assert by["E_Q"]["blind"]["lead"] == "blind" and by["E_i"]["blind"]["lead"].startswith("not blind")
+    assert by["m alpha^6 recoil row"]["blind"]["lead"].startswith("not blind")
 
 
 def test_column_refuses_a_rule_without_a_value(tmp_path):

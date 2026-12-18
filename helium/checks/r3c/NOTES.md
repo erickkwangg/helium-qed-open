@@ -4945,3 +4945,10 @@ number). What the comparisons need, in this order, each step pushed before the n
 - **Step 1 done (run 34, 03:32 UTC):** `checker_column.py` writes `out/checker_column.json`, 29 terms with value, u, units, row
   convention, claim and source file, from my own output files only (tests `tests/test_r3c_checker_column.py`, 3, made-up files).
   Its `blind` field stays empty until step 2. Every value equals the one its claim states. No reference value was opened.
+- **Step 2 done (run 34, 03:34 UTC):** section 0 read in full (runs 1 to 33), and each term's blindness written into
+  `checker_column.BLIND` as two statements, the lead's value and the published value, with the breach that decides it. Blind to
+  the lead: E_Q, E_B, E_C, E_D, E_R1, E_R2, the subtotal, E⁽⁴⁾ and ln(k₀)_M; E′_A blind to the lead's number but not its verdict.
+  Not blind to the lead: the mα⁶ total, ln k₀, the mα⁵ row, every recoil row (breaches 3 to 6 name "the two recoil rows" without
+  saying which, so all are marked), E_i, E_ii, E_iii, E_iv, E_vii, and E_v, E_vi as to size. Published values seen: P06's Table II
+  (run 1), PPY17's α⁵ rows (run 15), ln k₀ in my memory (run 15), PYP16's E_iii (breach 7), E_iv (run 28) and E_vii (breach 10);
+  PYP21's sixth table only as signs and digit counts (run 18). The comparison table must carry these two columns as written.

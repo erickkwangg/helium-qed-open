@@ -1,5 +1,5 @@
 {
- "what": "R3c's column of the comparison table (NOTES.md 8ch step 1); my values only, estimates except -E_Dirac",
+ "what": "R3c's column of the comparison table (NOTES.md 8ch steps 1 and 2); my values only, estimates except -E_Dirac; blind: what I had seen of the lead's and the published value (NOTES.md section 0)",
  "rows": [
   {
    "term": "E_Q",
@@ -9,7 +9,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "E'_A",
@@ -19,7 +22,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "no number; the lead's verdicts seen ('agrees'; an older row 'in between', breaches 4, 7)",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "E_B",
@@ -29,7 +35,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "E_C",
@@ -39,7 +48,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "E_D",
@@ -49,7 +61,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph); its row again in run 10"
+   }
   },
   {
    "term": "-E_Dirac(He+)",
@@ -59,7 +74,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "exact",
+    "published": "exact"
+   }
   },
   {
    "term": "E_R1",
@@ -69,7 +87,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "E_R2",
@@ -79,7 +100,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "m alpha^6 Subtotal",
@@ -89,7 +113,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "m alpha^6 Total",
@@ -99,7 +126,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m6_total.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's m alpha^6 total with u (breaches 3, 5, 6)",
+    "published": "not blind: P06's Table II was read with its formulas in run 1 (section 0, first paragraph)"
+   }
   },
   {
    "term": "E^(4) (spin-independent Breit-Pauli)",
@@ -109,7 +139,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-110",
    "source": "results_m6.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "P06 read in full in run 1; whether it prints E^(4) is not recorded"
+   }
   },
   {
    "term": "ln k0",
@@ -119,7 +152,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-110",
    "source": "out/lk_rule2.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's value and u (breaches 3 to 6), its method (breach 7)",
+    "published": "not strictly blind: my training memory holds it to about four digits (run 15)"
+   }
   },
   {
    "term": "m alpha^5 row A",
@@ -129,7 +165,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m5_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's m alpha^5 total (breaches 3, 5, 6)",
+    "published": "not blind: eight alpha^5 rows of PPY17's tables printed by a grep (run 15)"
+   }
   },
   {
    "term": "m alpha^5 row B (of ln alpha^-2)",
@@ -139,7 +178,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-110",
    "source": "out/m5_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's m alpha^5 total (breaches 3, 5, 6)",
+    "published": "not blind: eight alpha^5 rows of PPY17's tables printed by a grep (run 15)"
+   }
   },
   {
    "term": "eps1 = <p1.p2>",
@@ -149,7 +191,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-112",
    "source": "out/mp_rule1.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's 'two recoil rows' with u (breaches 3 to 6); which two is not recorded, so every recoil row is marked",
+    "published": "signs and digit counts only: PYP21's sixth table printed with every digit masked (run 18)"
+   }
   },
   {
    "term": "eps2 = eps''(0)/2",
@@ -159,7 +204,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-112",
    "source": "out/mp_rule1.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's 'two recoil rows' with u (breaches 3 to 6); which two is not recorded, so every recoil row is marked",
+    "published": "signs and digit counts only: PYP21's sixth table printed with every digit masked (run 18)"
+   }
   },
   {
    "term": "E^(4,1)",
@@ -169,7 +217,10 @@
    "convention": "He(2³S) minus He⁺(1s) (He⁺ part 0)",
    "claim": "P-113",
    "source": "out/r4_rule3.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's 'two recoil rows' with u (breaches 3 to 6); which two is not recorded, so every recoil row is marked",
+    "published": "signs and digit counts only: PYP21's sixth table printed with every digit masked (run 18)"
+   }
   },
   {
    "term": "m alpha^5 recoil row A1",
@@ -179,7 +230,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-114",
    "source": "out/m5r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's 'two recoil rows' with u (breaches 3 to 6); which two is not recorded, so every recoil row is marked",
+    "published": "signs and digit counts only: PYP21's sixth table printed with every digit masked (run 18)"
+   }
   },
   {
    "term": "m alpha^5 recoil row B1 (of ln alpha^-2)",
@@ -189,7 +243,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-114",
    "source": "out/m5r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's 'two recoil rows' with u (breaches 3 to 6); which two is not recorded, so every recoil row is marked",
+    "published": "signs and digit counts only: PYP21's sixth table printed with every digit masked (run 18)"
+   }
   },
   {
    "term": "ln(k0)_M",
@@ -199,7 +256,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-114",
    "source": "out/lkm_rule2.json",
-   "blind": null
+   "blind": {
+    "lead": "blind",
+    "published": "blind"
+   }
   },
   {
    "term": "E_i",
@@ -209,7 +269,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-124",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's value (breach 1), its u, U and difference (breaches 4, 5)",
+    "published": "blind"
+   }
   },
   {
    "term": "E_ii",
@@ -219,7 +282,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-121",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: two trial numbers of the lead (breach 4)",
+    "published": "blind"
+   }
   },
   {
    "term": "E_iii",
@@ -229,7 +295,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-118",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's value, u and verdict 'disagree' (breaches 2, 4, 7)",
+    "published": "not blind: PYP16's printed value (breach 7)"
+   }
   },
   {
    "term": "E_iv",
@@ -239,7 +308,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-122",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's value, u and verdict (run 28)",
+    "published": "not blind: the published value and u (run 28)"
+   }
   },
   {
    "term": "E_v",
@@ -249,7 +321,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-116",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind as to size: E_v and E_vi cancel to about two per cent (breach 8); sizes of the six smaller parts (breach 4)",
+    "published": "blind"
+   }
   },
   {
    "term": "E_vi",
@@ -259,7 +334,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-117",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind as to size: E_v and E_vi cancel to about two per cent (breach 8); sizes of the six smaller parts (breach 4)",
+    "published": "blind"
+   }
   },
   {
    "term": "E_vii",
@@ -269,7 +347,10 @@
    "convention": "He(2³S) alone",
    "claim": "P-115",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's value, u and verdict (breach 7)",
+    "published": "not blind: PYP16's E_vii row (breach 10)"
+   }
   },
   {
    "term": "E_vii row",
@@ -279,7 +360,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-115",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's E_vii (breach 7)",
+    "published": "not blind: PYP16's E_vii row (breach 10)"
+   }
   },
   {
    "term": "m alpha^6 recoil row",
@@ -289,7 +373,10 @@
    "convention": "He(2³S) minus He⁺(1s)",
    "claim": "P-125",
    "source": "out/m6r_row.json",
-   "blind": null
+   "blind": {
+    "lead": "not blind: the lead's row (breach 1)",
+    "published": "signs and digit counts only: PYP21's sixth table printed with every digit masked (run 18)"
+   }
   }
  ]
 }
