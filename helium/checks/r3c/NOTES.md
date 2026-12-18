@@ -250,6 +250,14 @@ entry and R3d's, which may be read); of CLAIMS.md only my row P-123, by ID; PYP1
 grep over tests/ was limited to R3c's files. The fast test set's log was read by its summary line and the IDs of failed tests only.
 No published or lead value of any quantity was seen.
 
+**Run 32 (2026-12-18 01:11 to 02:30 UTC): no breach, no slip.** I printed: the journal's last 12 000 characters (R3c's entries,
+runs 28 to 31); of TASKS.md a grep of `^## `, `^### ` and `R3c` whose output went to a saved file that I did not open (its preview
+showed only the headings of lines 8 to 593, ending with R3's heading line), the `### ` headings, and lines 828 to 835 (R3c's own
+entry); of CLAIMS.md its first 30 lines cut to 300 characters (statuses, evidence rules, the start of the target rows T-001 to
+T-003: no value of any quantity computed here), the task and status columns of my rows P-110 to P-123 by ID, and my row P-123;
+my own NOTES sections 0, 8af, 8bu to 8bw and lines found by `grep rebuil`. Every grep over tests/ was limited to R3c's files; the
+fast test set's logs were read by their summary lines. No published or lead value of any quantity was seen.
+
 ## 1. Source
 
 P06 = K. Pachucki, Phys. Rev. A 74, 062510 (2006), arXiv:physics/0610122**v3** (LaTeX `h6hel.tex`,
@@ -4647,3 +4655,50 @@ with tails. Not a value of E_i, and compared with nothing (E_i is not blind: bre
 yet (the CPU went to the fast tests at the end of the run).
 Run 30's wrong-sign files `out/ei_trial1_8_6.json` and the vector files of T(8; 6) and T(8; 8) were removed (git keeps them), so
 that rule EI-1's `points` cannot read run 30's T(8; 6) as its quadrature point Q4; T(8; 6) is to be recomputed on both quadratures.
+
+## 8bx. Run 32: rule EI-1's last stores, its points and its outcome: no value (G2 fails)
+
+- Before the points: the ψ caches S(8), S(10), S(12), S(14) were rebuilt at 01:12 UTC (`solve_states.py m single`; the cache is
+  not kept between runs); their energy strings equal those of run 31's `ei_fo_12.json`, `ei_fo_14.json` and of the T(8; 8),
+  T(10; 8) files. New in `ei_rule1.py`, pushed at 01:31 UTC before any of the rule's outputs was read (288a9ee): `trials`, which
+  re-reads trial EI-T1's files (S10_R10, Q4, Q5) into the points file, so that a trial point finishing after the subset solves
+  would not force them to be repeated (test `test_trials_rereads_the_trial_files`). It was not needed: Q5 finished first. The rule
+  is unchanged.
+- Stores and trial points, all on the four cores at once, so each took about twice as long as planned: `ei_store.py store 12 R10`
+  (01:12 to 01:41, 1624 s); T(8; 6) on ladder4 (`ei_trial1.py 8 6 parts=4`, 01:14 to 01:37, 1360 s) and on ladder5
+  (`... ladder5`, 01:37 to 02:13, 2105 s); `ei_rule1.py points` (01:41 to 02:13), then `apply` at 02:14 (`out/ei_rule1_points.json`,
+  `out/ei_rule1.json`). No number of the rule was read before `apply`.
+
+| point (rule EI-1, 8bw) | dg/dλ | probe noise |
+|---|---|---|
+| F8, F9, F10, F11, F12, F13 = D(m; 8; D4) | 1.189 261 526, 1.189 351 249, 1.189 423 694, 1.189 483 530, 1.189 533 458, 1.189 575 759 | 3.8e-12, 3.5e-11, 4.7e-10, 5.7e-9, 2.0e-7, **1.5e-5** |
+| D(12; 8; Dk), k = 0, 1, 2, 3, 5 | 1.181 516 683, 1.187 518 847, 1.189 046 497, 1.189 434 951, 1.189 558 424 | 2.0e-7 each |
+| D(13; 8; Dk), k = 0, 1, 2, 3, 5 | 1.181 567 450, 1.187 562 806, 1.189 089 163, 1.189 477 319, 1.189 600 710 | 1.5e-5 each |
+| G12, G13 = D(m; 10; D4; 5) | 1.189 492 790, 1.189 533 598 | 2.0e-7, 1.5e-5 |
+| F10_D0 | 1.181 388 616 | 4.7e-10 |
+| ψ direction on R(10; 8) + D4: ψ = S(10) (T(10; 8)), S(12), S(14) (= F10) | 1.189 340 658, 1.189 405 663, 1.189 423 694 | 1.1e-9, 3.7e-10, 4.7e-10 |
+| quadrature: T(8; 6) on ladder4, ladder5 | 1.192 125 818, 1.192 125 818 | 1.6e-11, 2.1e-12 |
+| first order on the union: x̂ᵀb; F1 against E41(14) = 0.089 185 213 | −2.164 477 937; 0.089 184 618 | |
+| the union store's b against EA-5's stored b, largest relative difference | **9.6e-11** | |
+
+Outcome (`apply`): m* = 12 (F13's noise 1.5e-5 is above G1's 1e-6, so D(13) only decides m*, as the rule says). Guards: G1 passes;
+**G2 fails**, on its third clause: the store's b is within 9.6e-11 of EA-5's stored b, not 1e-12 (its first two clauses pass:
+x̂ᵀb − E⁽⁴⁾ = 5.3e-8, F1 − E41(14) = −6.0e-7); G3 to G8 pass (response steps t₉ to t₁₂ = 8.97e-5, 7.24e-5, 5.98e-5, 4.99e-5,
+r = 0.834, r′ = 0.826; depth steps d₁ to d₅ = 6.0e-3, 1.5e-3, 3.9e-4, 9.9e-5, 2.5e-5, r_d = 0.2534, r_d′ = 0.2536; dg = −4.1e-5;
+X5 = −1.8e-5; s1 = 6.5e-5, s2 = 1.8e-5, r_ψ = 0.28; dq = 1.0e-10). **So rule EI-1 gives no value of E_i.** The points lie near
+1.1896; that is not a value, and it is compared with nothing (E_i is not blind: breach 1 of run 1).
+
+A diagnostic after the outcome (outside any rule; `ei_g2c_diag.py`, run after `apply`): the 9.6e-11 is not a rebuilt
+state. On ψ's own 680 components the store's b equals EA-5's within 1.6e-18 relative. The excess is on 76 of the 268 response
+components (23 above 1e-11, none above 1e-10), all small: the largest is at [0, 7, 2, 10, 4/5], whose |b_i| is 6.3e-6 of the
+largest |b|. Relative to the largest |b| the difference is 6.1e-16, the long-double rounding of two code paths (b_all's
+values-only pass against p06form's b_vectors, which a test finds equal within 1e-15 relative on a small basis). A per-component
+relative limit of 1e-12 was too strict for small components; the guard should have been norm-relative, or have measured the
+effect of the difference on dg/dλ (as DD-3 measured its inputs' real error on a second grid). Rule DD-2 failed in run 28 for a
+like reason (limits meant for one store applied to stores from two runs, 8bm); I did not carry that lesson to this guard.
+What it means for the next rule: the probes (1e-17 relative on every component) are smaller than the difference between the two
+code paths on these small components (up to 1e-10 relative), so the next rule should measure that input error directly, for
+example by solving its points with EA-5's stored b in place of the store's and taking the change of dg/dλ. The slow response
+direction (r = 0.83, a power law near m⁻² in the steps) will dominate u, as 8bv foresaw.
+- Next: rule EI-2, written knowing every EI-1 point and this diagnostic, pushed before its new points; no new store is needed for
+  the input-error check above (EA-5's b is stored). Then EI-T1b (X₅₉), the mα⁶ recoil row (8af), and the comparisons last.
