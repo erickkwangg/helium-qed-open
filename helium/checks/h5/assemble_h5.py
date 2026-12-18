@@ -13,6 +13,14 @@ only the He⁺ column); the second-order sums S_HR, S_EX and the spin rows taken
 (not recomputed); E⁽⁴⁾ from PYP16 Table II and E0 from Aznabaev et al. 2018 (as C0; our E0 agrees to
 13 digits). Values are midpoints (rounded=False). Uncertainties of our values are estimates:
 basis tail (assemble_h3.basis_uncertainty) plus the change between two quadrature orders.
+
+Run 2 (2026-12-18): Q56, Q57 and Q57_kato_cusp come from q57_log.py (integration by parts, rows up
+to Ω = 12, its rule in its docstring) in place of run 1's rows; Q40 and Q41 of 2³S come from task R3
+run 16 (helium/w2/e6_recoil_vi_23S.json, its own rule); Q40 and Q41 of 2³P are not computed. Each
+row gets the verdict of PREREGISTRATION.md section 2 as compare_w2.py applies it: U = u(ours) +
+half a unit of the printed last digit; agree if |diff| <= U, disagree if > 3U (unconfirmed: the
+rule needs the checker and the expert), otherwise in between. The terms are compared the same way
+with u(term) = the sum of |dE/dQ| u(Q) over our Q values (the inputs taken from the paper carry no u).
 """
 
 import json
@@ -57,10 +65,35 @@ def our_values(state):
         if op in qc:
             u += abs(series[-1][1] - float(qc[op]))
         out[op] = (series[-1][1], u, series)
+    q57 = HERE / f"q57_log_{TAG[state]}.json"
+    d = json.loads(q57.read_text()) if q57.exists() else {"runs": []}
+    if len(d["runs"]) >= 3:
+        qc = d.get("quadrature_check", {})
+        for op in ("Q56", "Q57", "Q57_kato_cusp"):
+            series = [(r["omega"], float(r["values"][op])) for r in d["runs"]]
+            u = basis_uncertainty([v for _, v in series])
+            if qc.get("omega") == series[-1][0]:
+                u += abs(series[-1][1] - float(qc["values"][op]))
+            out[op] = (series[-1][1], u, series)
+    if state == "2^3S":
+        r3 = json.loads((ROOT / "helium" / "w2" / "e6_recoil_vi_23S.json").read_text())
+        for op in ("Q40", "Q41"):
+            series = sorted((int(o), float(r[op])) for o, r in r3["rows"].items())
+            out[op] = (float(r3["values"][op]), float(r3["u"][op]), series)
     # Q2 = 4πδ³(r) and Q5 = 4πδ³(r)/r1 vanish identically for spatially antisymmetric states
     out["Q2"] = (0.0, 0.0, [])
     out["Q5"] = (0.0, 0.0, [])
     return out
+
+
+def section2_verdict(diff, u, half_ulp):
+    """PREREGISTRATION.md section 2 as compare_w2.py applies it: U = u(ours) + u(reference)."""
+    U = u + half_ulp
+    if abs(diff) <= U:
+        return "agree"
+    if abs(diff) > 3 * U:
+        return "disagree (unconfirmed)"
+    return "in between"
 
 
 def main():
@@ -86,8 +119,10 @@ def main():
             half_ulp = 0.5 * 10 ** (-len(printed.split(".")[1])) if "." in printed else 0.5
             rounds = abs(diff) <= half_ulp + 1e-15
             ratio = abs(diff) / u if u > 0 else float("inf")
-            rows[op] = {"ours": v, "u": u, "table4": printed, "diff": diff, "rounds_to_table": rounds}
-            print(f"{op:6} {v:16.10f} {u:9.1e} {printed:>12} {diff:11.2e} {ratio:8.1f}  {'yes' if rounds else 'NO'}")
+            verdict = section2_verdict(diff, u, half_ulp)
+            rows[op] = {"ours": v, "u": u, "table4": printed, "diff": diff, "rounds_to_table": rounds,
+                        "U": u + half_ulp, "verdict": verdict}
+            print(f"{op:6} {v:16.10f} {u:9.1e} {printed:>12} {diff:11.2e} {ratio:8.1f}  {'yes' if rounds else 'NO ':3}  {verdict}")
         # re-assembly: our values replace Table 4's (where computed)
         mine = {k: dict(v) if isinstance(v, dict) else (list(v) if isinstance(v, list) else v) for k, v in inp.items()}
         for op, (v, _, _) in ours.items():
@@ -118,6 +153,9 @@ def main():
             pert[st][op] = repr(v + 1e-6)
             e_p = c0.evaluate_state(pert, st, rounded=False, spin_factor=2)
             tot_d, tot_u = 0.0, 0.0
+            for term in TERMS:
+                d = (float(e_p[term].mid()) - terms[term]["ours"]) / 1e-6
+                terms[term]["u"] = terms[term].get("u", 0.0) + abs(d) * u
             for term in TERMS:  # the formulas are linear in each Q, so this difference quotient is exact
                 d = (float(e_p[term].mid()) - terms[term]["ours"]) / 1e-6
                 tot_d += d * (v - float(inp[st][op]))
@@ -127,6 +165,21 @@ def main():
         print("Largest effects of (ours − Table 4) on E_SE + E_VP + E_rad2 + E_rad3 + E_exch, and the estimated u_E:")
         for _, op, d, uu in contrib[:10]:
             print(f"   {op:6} ΔE = {d:+.2e}  u_E = {uu:.1e}")
+        for term in TERMS:
+            p = terms[term]["table5"]
+            half = 0.5 * 10 ** (-len(p.split(".")[1]))
+            diff = terms[term]["ours"] - float(p)
+            terms[term]["verdict_table5"] = section2_verdict(diff, terms[term]["u"], half)
+            gap = terms[term]["table4_assembled"] - float(p)
+            print(f"   {term:7} ours − Table 5 = {diff:+.6f}, u(ours) = {terms[term]['u']:.1e}, "
+                  f"U = {terms[term]['u'] + half:.1e}: {terms[term]['verdict_table5']}"
+                  f"  (Table 4 assembly − Table 5 = {gap:+.6f}; C0's M4)")
+        counts = {}
+        for r in rows.values():
+            if r.get("verdict"):
+                counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+        print("Table 4 verdicts:", ", ".join(f"{k}: {v}" for k, v in sorted(counts.items())),
+              "; not computed:", ", ".join(k for k, r in rows.items() if r.get("ours") is None) or "none")
         budget = sum(c[3] for c in contrib)
         print(f"Estimated uncertainty of the sum from our values: {budget:.1e} α⁷m")
         summary[st] = {"operators": rows, "terms": terms, "budget": budget,
