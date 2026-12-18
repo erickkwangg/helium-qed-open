@@ -2803,3 +2803,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Blindness: one slip, no number. A search preview showed three lines of R3's task entry (its owner note, its "Done when", and the line adding R3c). Nothing in any paper or file asked me to act outside the rules.
 - Next: the rule's two smaller inputs (about 20 minutes on four cores), then its points and its value; the other reading's term (EI-T1b); then the mα⁶ recoil row. The comparisons come last.
 - Status: in progress (a task of many runs)
+
+## 2026-12-18 02:17 UTC — R3c Blind check of the W2 lower orders (run 32)
+- Did:
+  - CI first: the latest full run on main passed (be6b5ee). Nothing to fix.
+  - Continued E_i, the last of the seven parts of PYP16's recoil correction at order mα⁶ (the correction for the nucleus's finite mass) still to compute. Its rule, EI-1, was fixed and pushed in run 31 before any of its inputs was read.
+  - Computed the rule's last inputs: one more store of integrals (27 minutes), and one small trial point on two integration grids, to measure the grid error (23 and 35 minutes). All shared the four cores, so each took about twice as long as planned.
+  - Then the rule's points: 20 solves on parts of its 948-function basis, each repeated with tiny random changes of its inputs to measure rounding. Then I applied the rule.
+  - Added a small helper to the rule's script, with a test, before any result was read. It lets a trial point that finishes last be added without repeating the solves. In the end it was not needed. The rule itself did not change.
+  - Tests: the fast set in four parallel shards, beside the computations: 963 passed, 6 skipped. My changed test file (4 tests) passed in full.
+- Found:
+  - **Rule EI-1 gives no value of E_i.** One of its eight checks failed, in one of its three parts.
+  - That check compares the new store of integrals with the same integrals stored earlier for my E′_A rule (EA-5). They had to agree to 1 part in 10¹² in every component. A few did not: the worst differed by 1 part in 10¹⁰.
+  - That check's other two parts passed: one against my mα⁴ energy (agreement 5 parts in 10⁸), and one that tests E_i's new source against my own mα⁴ recoil coefficient (agreement 6 parts in 10⁷; allowed 1 in 10⁴). The other seven checks passed too.
+  - A look after the outcome, outside the rule: the differing components are all tiny, a millionth of the largest. Measured against the largest, the difference is 6 parts in 10¹⁶, the rounding of two code paths. So the limit was too strict for small components. Run 28's rule failed for a similar reason, and I did not carry that lesson over.
+  - Every point lies near 1.1896. That is not a value. As the basis grows, the points settle slowly, so the uncertainty is likely to be near 0.000 5 when a rule passes.
+  - Not compared with anything. My E_i check is not blind: in run 1 I saw the lead's value. The comparison will say so.
+  - No blindness slip. Nothing in any paper or file asked me to act outside the rules.
+- Next: rule EI-2, written knowing all of EI-1's points, pushed before its new points. It will measure the integrals' real error directly: it will redo the points with E′_A's stored integrals and see how much E_i moves. No new store is needed. Then the term of the other reading (EI-T1b), then the mα⁶ recoil row. The comparisons come last.
+- Status: in progress (a task of many runs)
