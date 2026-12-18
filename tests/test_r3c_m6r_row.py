@@ -59,9 +59,9 @@ def _write_made_up(d, ei_outcome="value"):
         "evi_rule3.json": {"value": 48.0, "u": 2e-6, "guards": {"G0": True, "G1": True}},
         "eii_eiii.json": {"E_ii": {"value": 0.25, "u": 2e-5}, "E_iii": {"value": -0.125, "u": 4e-6}},
         "eiv.json": {"E_iv": {"value": 0.0625, "u": 1e-5}},
-        "e7_row.json": {"value": {"E_vii(2³S)": -300.0, "u": 5e-6, "E_vii(He⁺ 1s)": -290.0},
-                        "alternative_printed_c8_c9_not_a_value": {"E_vii(2³S)": -250.0, "u": 4e-6,
-                                                                  "E_vii(He⁺ 1s)": -242.0}},
+        "e7_row.json": {"value": {"E_vii(2³S)": "-300.0", "u": "5e-6", "E_vii(He⁺ 1s)": "-290.0"},   # strings, as stored
+                        "alternative_printed_c8_c9_not_a_value": {"E_vii(2³S)": "-250.0", "u": "4e-6",
+                                                                  "E_vii(He⁺ 1s)": "-242.0"}},
     }
     for name, obj in files.items():
         with open(os.path.join(d, name), "w") as fh:

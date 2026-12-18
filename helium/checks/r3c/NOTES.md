@@ -4905,3 +4905,19 @@ or lead value.
 - Also written, labelled and **not a value**: the row with c₈ and c₉ as printed (8ah's alternative, a factor π smaller; 7a).
 - **Not blind:** in run 1 I saw the lead's mα⁶ recoil row and its E_i (breach 1); E_iv (run 28) and E_vii (breaches 7 and 10)
   are not blind either, and E_v, E_vi not as to their relative size (breach 8). Nothing is compared with anything here.
+
+## 8cg. Run 34: the mα⁶ recoil row (formed by 8cf)
+
+`out/m6r_row.json` (`m6r_row.py`), formed at 03:28 UTC, after 8cf, the script and its tests were pushed (a90dc04, 03:27:44 UTC).
+One plumbing fix first: `e7_row.json` stores its numbers as decimal strings, so the first call stopped with a type error before
+it printed anything; `load` now converts every number with float, and the test's made-up E_vii file uses strings, as stored
+(5 tests pass). The formula is unchanged. Units mα⁶ per unit m/M; estimates.
+- **The row He(2³S) minus He⁺(1s) = −13.994 759, u = 8.9e-4** (−13.994 759 29, u = 8.851e-4).
+- Parts: E_i + ... + E_vi of the atom = 0.148 196 (u 8.8e-4), within which E_v + E_vi = −1.102 373; the ion's part of those six
+  is 0 (exact, D31); the E_vii row is −14.142 955 (u 3.8e-6) = E_vii(2³S) −400.897 804 minus E_vii(He⁺ 1s) −386.754 849, equal to
+  8ah's row (the script's check).
+- Shares of u: E_i 94.0 per cent (its response direction's power-law tail, 8cd), E_ii 2.8, E_iv 1.9, E_iii 0.5, E_vii 0.4,
+  E_vi 0.3, E_v 0.1. A larger response basis for E_i is the one way to shrink u.
+- Alternative, **not a value** (c₈ and c₉ as printed, 8ah): −11.718 958.
+- Reading: the row is the E_vii row plus a small remainder (+0.148), which is E_i's 1.19 against the near cancellation of E_v and
+  E_vi (−1.10). Not compared with anything. **Not blind** (8cf: in run 1 I saw the lead's row). Recorded as claim P-125 (derived).

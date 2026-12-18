@@ -80,12 +80,13 @@ def load(outdir=OUT):
     e23 = _read("eii_eiii.json", outdir)
     e4 = _read("eiv.json", outdir)
     e7 = _read("e7_row.json", outdir)
-    atom = {"E_i": (ei["V"], ei["u"]), "E_ii": (e23["E_ii"]["value"], e23["E_ii"]["u"]),
-            "E_iii": (e23["E_iii"]["value"], e23["E_iii"]["u"]), "E_iv": (e4["E_iv"]["value"], e4["E_iv"]["u"]),
-            "E_v": (ev["V"], ev["u"]), "E_vi": (evi["value"], evi["u"]),
-            "E_vii": (e7["value"]["E_vii(2³S)"], e7["value"]["u"])}
+    f = float           # e7_row.json stores its numbers as decimal strings
+    atom = {"E_i": (f(ei["V"]), f(ei["u"])), "E_ii": (f(e23["E_ii"]["value"]), f(e23["E_ii"]["u"])),
+            "E_iii": (f(e23["E_iii"]["value"]), f(e23["E_iii"]["u"])), "E_iv": (f(e4["E_iv"]["value"]), f(e4["E_iv"]["u"])),
+            "E_v": (f(ev["V"]), f(ev["u"])), "E_vi": (f(evi["value"]), f(evi["u"])),
+            "E_vii": (f(e7["value"]["E_vii(2³S)"]), f(e7["value"]["u"]))}
     alt = e7["alternative_printed_c8_c9_not_a_value"]
-    return atom, e7["value"]["E_vii(He⁺ 1s)"], (alt["E_vii(2³S)"], alt["u"], alt["E_vii(He⁺ 1s)"])
+    return atom, f(e7["value"]["E_vii(He⁺ 1s)"]), (f(alt["E_vii(2³S)"]), f(alt["u"]), f(alt["E_vii(He⁺ 1s)"]))
 
 
 def main():
@@ -94,7 +95,7 @@ def main():
     res = form(atom, ion7, ion16)
     # 8ag's check: the E_vii row equals e7_row.json's own row
     e7 = _read("e7_row.json", OUT)
-    assert abs(res["E_vii row"] - e7["value"]["row He(2³S) - He⁺(1s)"]) <= 1e-9
+    assert abs(res["E_vii row"] - float(e7["value"]["row He(2³S) - He⁺(1s)"])) <= 1e-9
     alt_atom = dict(atom, E_vii=(alt[0], alt[1]))
     res_alt = form(alt_atom, alt[2], ion16)
     out = {"what": "m alpha^6 recoil row of 2³S, He(2³S) minus He⁺(1s), PYP16's E_i + ... + E_vii (NOTES.md 8cf), units m alpha^6 "
