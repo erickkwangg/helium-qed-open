@@ -406,6 +406,18 @@ def outcome():
     return apply_rule3(new, stored, float(ea["values"]["EA_prime"]), float(ea["u"]["EA_prime"]), e4, run9[12], run9[10])
 
 
+def recoil_row_effect(value, u):
+    """Arithmetic on the stored m alpha^6 recoil row (e6_recoil_23S.json: the seven parts added, their u
+    added linearly): what the sum and its u would be with this E_i in the place of rule 2's. Not a row."""
+    rec = json.loads((HERE / "e6_recoil_23S.json").read_text())
+    k = rec["kHz_per_unit"]
+    total, u_total = float(rec["values"]["E61"]), float(rec["u"]["E61"])
+    new_total = total + value - rec["parts"]["E_i"]["value"]
+    new_u = u_total - rec["parts"]["E_i"]["u"] + u
+    return {"stored_sum": total, "stored_u": u_total, "sum": new_total, "u": new_u, "stored_kHz": total * k,
+            "stored_u_kHz": u_total * k, "kHz": new_total * k, "u_kHz": new_u * k}
+
+
 def assemble(write=True):
     out = outcome()
     rule2 = json.loads((HERE / "e6_recoil_i_23S.json").read_text())
@@ -446,6 +458,13 @@ def assemble(write=True):
                          f"rule 3 minus rule 2: {out['value'] - float(rule2['values']['E_i']):+.2e}")
             data["values"] = {"E_i": f"{out['value']:.10f}", "X_Y": f"{out['X_Y']:.10f}", "M": f"{out['M']:.10f}"}
             data["u"] = {"E_i": f"{out['u']:.2e}", "X_Y": f"{out['u_X_Y']:.2e}", "M": f"{out['u_M']:.2e}"}
+            effect = recoil_row_effect(out["value"], out["u"])
+            data["recoil_row_effect"] = effect
+            lines.append("What it would do to the m alpha^6 recoil row (e6_recoil_23S.json; arithmetic only: the row is NOT "
+                         "formed again here and keeps rule 2's E_i): the sum of the seven parts "
+                         f"{effect['stored_sum']:.9f} (u {effect['stored_u']:.2e}) would be {effect['sum']:.9f} "
+                         f"(u {effect['u']:.2e}); in kHz {effect['stored_kHz']:.4f} (u {effect['stored_u_kHz']:.4f}) would be "
+                         f"{effect['kHz']:.4f} (u {effect['u_kHz']:.4f}).")
     text = "\n".join(lines) + "\n"
     if write:
         OUT_JSON.write_text(json.dumps(data, indent=1) + "\n")

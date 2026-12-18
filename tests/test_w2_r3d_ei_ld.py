@@ -235,3 +235,26 @@ def test_the_new_loop_reproduces_the_stored_point_on_the_smallest_basis():
             if isinstance(value, float) and key != "ortho_check":
                 assert abs(b[key] - value) < 1e-11 and abs(c[key] - value) < 1e-11, key
         assert c["noise"]["largest"]["N_transformed"] < 1e-12 and c["noise_reported"]["largest"]["N_transformed"] < 1e-12
+
+
+def test_the_report_can_be_written_from_rows_on_disk(tmp_path, monkeypatch, capsys):
+    stored = _stored()
+    new = _made_up_new(stored, _inputs()[3])
+    for tag, row in new.items():
+        (tmp_path / f"{tag}.json").write_text(json.dumps(row))
+    monkeypatch.setattr(m, "ROW_DIR", tmp_path)
+    data = m.assemble(write=False)
+    text = capsys.readouterr().out
+    rule2 = json.loads((W2 / "e6_recoil_i_23S.json").read_text())
+    assert data["values"]["E_i"] == rule2["values"]["E_i"]
+    # the stored value of rule 2 is rounded to ten decimals, so the printed difference is its rounding
+    assert abs(float(text.split("rule 3 minus rule 2: ")[1].split()[0])) < 1e-10
+    assert "guards: G1 control: holds" in text and "FAILS" not in text and "NO VALUE" not in text
+    # with rule 2's own E_i the recoil row's sum would not move; its u would change by the two u's difference
+    effect = data["recoil_row_effect"]
+    assert effect["sum"] == pytest.approx(effect["stored_sum"], abs=1e-9) and "NOT formed again" in text
+    assert effect["u"] - effect["stored_u"] == pytest.approx(float(data["u"]["E_i"]) - float(rule2["u"]["E_i"]), abs=2e-6)
+    assert effect["stored_kHz"] == pytest.approx(-29.975896, abs=1e-5)       # the stored row, in kHz
+    (tmp_path / "o12_n10_k1.json").unlink()
+    data = m.assemble(write=False)
+    assert "values" not in data and "NO VALUE: missing: o12_n10_k1" in capsys.readouterr().out
