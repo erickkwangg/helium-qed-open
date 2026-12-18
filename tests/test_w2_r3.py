@@ -222,7 +222,16 @@ def test_committed_text_outputs_regenerate(capsys):
     # parts have a value; the row 'E^(6), (m/M)^1' itself is still not formed
     # run 20, later: the m alpha^6 recoil row itself, the sum of the seven parts in MHz, agrees: twenty-seven
     # agree. The row cannot tell our E_iii from the printed one (0.07 kHz against a last digit of 1 kHz)
-    assert committed.count(" agree ") == 27 and "inconclusive" not in committed
+    # task R3d, run 1 (2026-12-18): two more rows, 'E^(4), R3d' and 'E_Q, R3d': the largest basis behind
+    # the m alpha^4 row and E_Q recomputed in long double under run 2's rule (eq_23S_ld.py; NOTES.md 28).
+    # Both agree: twenty-nine agree. Run 2's rows keep their names and their values
+    assert committed.count(" agree ") == 29 and "inconclusive" not in committed
+    r3d = {line.split("  ")[0]: line.split() for line in committed.splitlines() if ", R3d" in line.split("  ")[0]}
+    assert sorted(r3d) == ["E^(4), R3d", "E_Q, R3d"]
+    assert r3d["E^(4), R3d"][2:9] == ["-57629.311672372494000", "2.4e-4", "-57629.312", "5.0e-4", "+3.28e-4", "7.4e-4", "agree"]
+    assert r3d["E_Q, R3d"][2:9] == ["13.052109061696922", "2.8e-9", "13.052109", "5.0e-7", "+6.17e-8", "5.0e-7", "agree"]
+    run2_e4 = [line.split() for line in committed.splitlines() if line.startswith("E^(4), (m/M)^0")]
+    assert len(run2_e4) == 1 and run2_e4[0][2] == "-57629.322664637200000"
     ei_row = [line.split() for line in committed.splitlines() if line.startswith("E_i of E^(6,1)")]
     assert len(ei_row) == 1 and ei_row[0][3] == "1.190058176700000" and ei_row[0][9] == "agree"
     assert ei_row[0][4:9] == ["4.1e-4", "1.19005", "5.0e-6", "+8.18e-6", "4.2e-4"]
