@@ -111,6 +111,11 @@ been seen, and pushed before any of its rows was computed.
   rows and widened them by the stored noise tests; that stands whatever these rows show. The
   diagnostic is reported in the notes; it also prints what the basis terms of u would be against
   the long-double rows, labelled as not the rule's.
+- A second question, stated at 06:10 UTC while those rows were running (none had finished or been
+  read): the rule takes its quadrature terms from the stored rows of Omega = 10 (order 8 against
+  order 10), because Omega = 12 had no row of order 8. Rows of Omega = 12 at order 8 with long-double
+  vectors (tags diagnostic_o12_n8_*) give the same step at the value's own basis. Reported beside
+  the stored step; it changes no value and no u either.
 """
 
 import argparse
@@ -141,7 +146,9 @@ POINTS = {  # tag: (omega, order, kappa, noise test)
 NEW = ("o12_n10_rest", "o12_n10_k1", "o12_n10_k-1")
 CONTROL = ("o8_n8_rest", "o8_n8_k1")
 DIAGNOSTIC = {"diagnostic_o10_n10_rest": (10, 10, 0, False), "diagnostic_o10_n10_k1": (10, 10, H_STEP, False),
-              "diagnostic_o10_n10_k-1": (10, 10, -H_STEP, False)}
+              "diagnostic_o10_n10_k-1": (10, 10, -H_STEP, False),
+              "diagnostic_o12_n8_rest": (12, 8, 0, False), "diagnostic_o12_n8_k1": (12, 8, H_STEP, False),
+              "diagnostic_o12_n8_k-1": (12, 8, -H_STEP, False)}
 DIAG_JSON = HERE / "e6_recoil_i_ld_diagnostic.json"
 DIAG_TXT = HERE / "e6_recoil_i_ld_diagnostic.txt"
 
@@ -431,7 +438,8 @@ def diagnostic(write=True):
     the same basis and order and beside the new rows of Omega = 12 (docstring: outside the rule)."""
     import recoil_e6_i_value as rv
 
-    ld10 = {tag.replace("diagnostic_", ""): load(tag, ROW_DIR) for tag in DIAGNOSTIC}
+    ld10 = {tag.replace("diagnostic_", ""): load(tag, ROW_DIR) for tag in DIAGNOSTIC if "o10_n10" in tag}
+    o12n8 = {tag.replace("diagnostic_", ""): load(tag, ROW_DIR) for tag in DIAGNOSTIC if "o12_n8" in tag}
     if any(v is None for v in ld10.values()):
         print("diagnostic rows missing: " + ", ".join(k for k, v in ld10.items() if v is None))
         return None
@@ -467,8 +475,17 @@ def diagnostic(write=True):
     out["twice the step between long-double rows (NOT the rule's basis terms)"] = {
         "M": 2 * abs(out["step Omega = 10 to 12"]["M, between long-double rows"]),
         "X_Y": 2 * abs(out["step Omega = 10 to 12"]["X_Y, between long-double rows"])}
-    lines = ["A diagnostic outside rule 3 (recoil_e6_i_ld.py): Omega = 10, order 10 with long-double vectors; estimates.",
-             "It enters no value and no u.", ""]
+    if all(v is not None for v in o12n8.values()):
+        st8 = {tag: load(tag, STORED_DIR) for tag in ("o10_n8_rest", "o10_n8_k1", "o10_n8_k-1")}
+        out["quadrature step, order 8 to 10"] = {
+            "X_Y at Omega = 12 (long double)": new["o12_n10_rest"]["X_Y_both"] - o12n8["o12_n8_rest"]["X_Y_both"],
+            "X_Y at Omega = 10 (stored; the rule's term)": st10["o10_n10_rest"]["X_Y_both"] - st8["o10_n8_rest"]["X_Y_both"],
+            "M at Omega = 12 (long double)": m3(new, "o12_n10") - m3(o12n8, "o12_n8"),
+            "M at Omega = 10 (stored; the rule's term)": m3(st10, "o10_n10") - m3(st8, "o10_n8"),
+            "N at rest at Omega = 12 (long double)": new["o12_n10_rest"]["N_transformed"] - o12n8["o12_n8_rest"]["N_transformed"],
+            "N at rest at Omega = 10 (stored)": st10["o10_n10_rest"]["N_transformed"] - st8["o10_n8_rest"]["N_transformed"]}
+    lines = ["A diagnostic outside rule 3 (recoil_e6_i_ld.py): Omega = 10, order 10 with long-double vectors (and, if its rows",
+             "exist, Omega = 12 at order 8); estimates. It enters no value and no u.", ""]
     for key, block in out.items():
         if isinstance(block, dict):
             lines.append(key + ":")
