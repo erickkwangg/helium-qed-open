@@ -138,3 +138,51 @@ def test_the_thresholds_are_the_stored_rows_own_numbers():
     assert 1e-12 < limits["Q7"] < 2e-12 and 3e-11 < limits["T"] < 5e-11 and 1e-9 < limits["Q1"] < 3e-9
     worse = m.stored_self_checks(m.TOP)
     assert all(worse[k] > limits[k] for k in limits)            # the rounding of 8b
+
+
+def test_the_report_of_both_outcomes_can_be_written(tmp_path):
+    _write(tmp_path, m.CONTROL, _stored_pieces(m.CONTROL))
+    _write(tmp_path, m.TOP, _stored_pieces(m.TOP))
+    stored, lines = m.assemble(tmp_path, write=False)
+    assert "values" not in stored and any(line.startswith("NO VALUE") for line in lines)
+    _write(tmp_path, m.TOP, _stored_pieces(m.TOP, clean=True))
+    stored, lines = m.assemble(tmp_path, write=False)
+    run2 = json.loads((W2 / "eq_23S.json").read_text())
+    assert abs(float(stored["values"]["E4_ion_MHz"]) - float(run2["values"]["E4_ion_MHz"])) < 1e-9
+    assert set(stored["u"]) == {"E4", "E_Q", "orbit_orbit", "E4_ion_MHz"}
+    json.dumps(stored)                                    # everything stored is plain JSON
+    assert any(line.startswith("m alpha^4 row") for line in lines)
+
+
+# ------------------------------------------------------------------------------------------------
+# the stored rows of this run
+
+def _piece(omega, piece, tag=""):
+    return json.loads((m.ROW_DIR / f"o{omega}_{piece}{tag}.json").read_text())
+
+
+def test_in_double_the_script_reproduces_the_stored_rows_of_the_smallest_basis():
+    """Plumbing: the same functions, rules and orders as the stored rows (Omega = 8, double)."""
+    h3, h5 = m.stored_h3(8), m.stored_h5(8)
+    bulk = _piece(8, "bulk", "_double")
+    assert bulk["arithmetic"] == "double"
+    assert max(abs(v - h5["values"][k]) for k, v in bulk["values"].items() if k in h5["values"]) < 1e-13
+    quad = _piece(8, "h3", "_double")["values"]
+    assert all(abs(quad[k] - h3["quadrature"][k]) < 1e-14 for k in ("Q9", "Q18", "Q25", "Q7", "T"))
+    contact = _piece(8, "contact", "_double")["values"]
+    assert abs(contact["Q4"] - h5["values"]["Q4"]) < 1e-13
+    long = _piece(8, "contact")["values"]                 # the same piece in long double
+    assert abs(long["Q4"] - contact["Q4"]) < 1e-13
+    assert abs(long["Q1_contact"] - h5["checks"]["Q1_exact"]) <= abs(contact["Q1_contact"] - h5["checks"]["Q1_exact"])
+
+
+def test_the_control_row_reproduces_its_stored_row_and_is_cleaner():
+    row = m.row_values(m.CONTROL, m.load_row(m.CONTROL))
+    stored = m.stored_row(m.CONTROL)
+    assert abs(row["E4"] - sp.Float(stored["E4"], 17)) < 1e-11
+    assert abs(row["E_Q"] - sp.Float(stored["E_Q"], 17)) < 5e-11
+    before = m.stored_self_checks(m.CONTROL)
+    for key in ("Q7", "Q1", "Q24"):                       # the rounding-limited checks improve
+        assert row["checks"][key] < before[key] / 100, key
+    # the kinetic-energy check does not: at this basis it is the quadrature's own error, not rounding
+    assert row["checks"]["T"] < 2 * before["T"]

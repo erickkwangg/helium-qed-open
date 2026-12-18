@@ -46,8 +46,8 @@ Here they are evaluated on the state "1s ion plus an electron at rest infinitely
 Everything is exact; nothing here is an estimate. The result is a function of Z.
 Not blind: the lead knows PYP16's statement that the hydrogenic ground state has no recoil
 correction of this order (its appendix, eq. label `D31`). No value of that appendix is used above;
-the comparison with it is a separate step (compare_with_paper), added after this script's numbers
-were pushed.
+the comparison with it is a separate step (paper_hydrogenic_total and closure), added after this
+script's numbers were pushed.
 """
 
 import json

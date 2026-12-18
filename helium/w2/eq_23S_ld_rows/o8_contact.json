@@ -1,0 +1,12 @@
+{
+ "omega": 8,
+ "N": 235,
+ "piece": "contact",
+ "arithmetic": "longdouble",
+ "E": "-2.175229378228621536779458",
+ "values": {
+  "Q4": 2.0957137944205226,
+  "Q1_contact": 16.59207474372076
+ },
+ "seconds": 0.0
+}

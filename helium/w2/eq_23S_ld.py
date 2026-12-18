@@ -345,8 +345,8 @@ def apply_rule(directory=None):
     return out
 
 
-def assemble():
-    res = apply_rule()
+def assemble(directory=None, write=True):
+    res = apply_rule(directory)
     lines = ["E4 and E_Q of helium 2^3S with the wave function summed in long double (task R3d, item 3). Estimates.",
              "Rule: run 2's (eq_23S.py), unchanged; statement and guards in the docstring of eq_23S_ld.py.", ""]
     stored = {o: stored_row(o) for o in (CONTROL, BELOW, TOP)}
@@ -382,9 +382,11 @@ def assemble():
                   f"(u: twice the step from the stored row of Omega = {BELOW}, plus the orbit-orbit quadrature-order term {sp.N(res['quadrature_order_term'], 2)})"]
         stored_out["values"] = {k: str(x) for k, x in v.items()}
         stored_out["u"] = {k: str(sp.N(x, 3)) for k, x in u.items()}
-    OUT_JSON.write_text(json.dumps(stored_out, indent=1) + "\n")
-    OUT_TXT.write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
+    if write:
+        OUT_JSON.write_text(json.dumps(stored_out, indent=1) + "\n")
+        OUT_TXT.write_text("\n".join(lines) + "\n")
+        print("\n".join(lines))
+    return stored_out, lines
 
 
 def main():

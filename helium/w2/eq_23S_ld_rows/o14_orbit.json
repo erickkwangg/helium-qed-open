@@ -1,0 +1,14 @@
+{
+ "omega": 14,
+ "N": 988,
+ "piece": "orbit",
+ "arithmetic": "longdouble",
+ "E": "-2.175229378236791261727724",
+ "values": {
+  "orbit_orbit": 0.003256860118343918,
+  "Q24_check": 0.002750139494058813,
+  "norm_quadrature": 0.005806765300491257,
+  "npoints": 4091940
+ },
+ "seconds": 887.5
+}

@@ -129,6 +129,9 @@ CROSS_CHECKS = [("E'_A, 3 terms", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_
                 ("E'_A, one term", "alpha^6 m", "P06", "row '$E'_A$'", "ea_prime_23S.json", "EA_prime")]
 
 
+LONG_DOUBLE_FILE = "eq_23S_ld.json"
+
+
 def our_value(filename, key):
     if filename is None:
         import e6_total_23S
@@ -167,6 +170,15 @@ def main():
     for filename, run in files.items():
         if filename != project and our_value(filename, rows[at][5]) is not None:
             rows.insert(at + 1, (f"E^(5,1), {run}",) + rows[at][1:4] + (filename, rows[at][5]))
+    # R3d, item 3: eq_23S_ld.py recomputes the largest basis behind the m alpha^4 row and E_Q in long
+    # double, under run 2's rule. If its rule gave a value, each gets a row of its own after run 2's
+    # row. By that script's statement (pushed before any of its rows) the new row is the project's
+    # value and run 2's row stays as a cross-check; run 2's rows keep their names, because R3's
+    # claims and the blind checker's table (helium/checks/r3c/lead_values.py) refer to them
+    for label, new_label in (("E^(4), (m/M)^0", "E^(4), R3d"), ("E_Q", "E_Q, R3d")):
+        at = [r[0] for r in rows].index(label)
+        if our_value(LONG_DOUBLE_FILE, rows[at][5]) is not None:
+            rows.insert(at + 1, (new_label,) + rows[at][1:4] + (LONG_DOUBLE_FILE, rows[at][5]))
     for label, unit, key, loc, filename, our_key in rows:
         # the K19 record is stored under state 'n^3S'
         rec = find(records, key, loc, state="n^3S" if key == "K19" else "2^3S")
