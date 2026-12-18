@@ -10,8 +10,6 @@ import sys
 
 import numpy as np
 import pytest
-
-pytestmark = pytest.mark.slow  # SymPy third derivatives: about 35 s
 import sympy as sp
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -22,6 +20,8 @@ sys.path.insert(0, str(ROOT / "helium" / "w2"))
 import q40_q41_p as Q  # noqa: E402
 import quadrature as qd  # noqa: E402
 from hessian import Evaluator2, cartesian_derivatives  # noqa: E402
+
+pytestmark = pytest.mark.slow  # SymPy third derivatives: about 35 s
 
 COEFFS = {
     (sp.Rational(3, 5), sp.Integer(2)): {(0, 0, 0): 0.7, (1, 0, 1): -0.3, (0, 2, 0): 0.25, (2, 1, 1): 0.11},

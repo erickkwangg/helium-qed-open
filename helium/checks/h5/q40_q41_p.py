@@ -2,7 +2,9 @@
 """Task H5, run 3: Q40 = p1^2 p2^2 P^2 and Q41 of the 2^3P state (exploratory, DEVIATIONS.md D-003).
 
     python helium/checks/h5/solve_cache.py --state 2^3P --omegas 8 10 12 --cache DIR
-    python helium/checks/h5/q40_q41_p.py --omegas 8 10 12 --cache DIR      # -> q40_q41_23P.json
+    python helium/checks/h5/q40_q41_p.py --omegas 8 10 --cache DIR --out ROWS_A    # rows (in parallel if wished)
+    python helium/checks/h5/q40_q41_p.py --omegas 12 --cache DIR --out ROWS_B
+    python helium/checks/h5/q40_q41_p.py --assemble ROWS_A ROWS_B      # -> q40_q41_23P.json, the rule applied
 
 The operators are PYP16's (arXiv:1610.04060v1, herecoil.tex) as task R3 run 16 used them for 2^3S
 (helium/w2/recoil_e6_vi.py, whose docstring gives the reasoning): P = p1 + p2,
@@ -221,20 +223,29 @@ def main():
     from states import load_cached_state
     ap = argparse.ArgumentParser()
     ap.add_argument("--omegas", type=int, nargs="+", default=list(OMEGAS))
-    ap.add_argument("--cache", required=True)
+    ap.add_argument("--cache")
+    ap.add_argument("--out", default=str(OUT_JSON), help="rows file (parallel runs write separate files)")
+    ap.add_argument("--assemble", nargs="*", help="merge these rows files into q40_q41_23P.json and apply the rule")
     args = ap.parse_args()
-    data = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {"state": "2^3P", "rows": {}}
+    if args.assemble is not None:
+        data = {"state": "2^3P", "rows": {}}
+        for path in args.assemble:
+            data["rows"].update(json.loads(pathlib.Path(path).read_text())["rows"])
+        data["rows"] = dict(sorted(data["rows"].items(), key=lambda kv: int(kv[0])))
+        h5 = {r["omega"]: float(r["values"]["Q27"]) for r in json.loads((HERE / "results_h5_23P.json").read_text())["runs"]}
+        data["rule"] = apply_rule({int(k): v for k, v in data["rows"].items()}, h5)
+        data["generated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        OUT_JSON.write_text(json.dumps(data, indent=1))
+        print(json.dumps(data["rule"], indent=1))
+        return
+    out = pathlib.Path(args.out)
+    data = json.loads(out.read_text()) if out.exists() else {"state": "2^3P", "rows": {}}
     for omega in args.omegas:
         st = load_cached_state(pathlib.Path(args.cache) / f"23P_{omega}.json")
         orders = (ORDERS["high"], ORDERS["low"]) if omega == max(OMEGAS) else (ORDERS["high"],)
         data["rows"][str(omega)] = compute_row(st, orders)
-        data["generated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        OUT_JSON.write_text(json.dumps(data, indent=1))
+        out.write_text(json.dumps(data, indent=1))
         print(omega, data["rows"][str(omega)]["laplacian"], data["rows"][str(omega)]["seconds"], flush=True)
-    h5 = {r["omega"]: float(r["values"]["Q27"]) for r in json.loads((HERE / "results_h5_23P.json").read_text())["runs"]}
-    data["rule"] = apply_rule({int(k): v for k, v in data["rows"].items()}, h5)
-    OUT_JSON.write_text(json.dumps(data, indent=1))
-    print(json.dumps(data["rule"], indent=1))
 
 
 if __name__ == "__main__":
