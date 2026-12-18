@@ -93,8 +93,8 @@ POINTS = 2000                              # points per long-double block (memor
 # Long-double sums over the basis
 
 def _ld(value):
-    """A rational exponent as a long double."""
-    f = Fraction(value)
+    """A rational exponent (flint fmpq, Fraction or integer) as a long double."""
+    f = Fraction(str(value))
     return LD(f.numerator) / LD(f.denominator)
 
 
@@ -372,7 +372,6 @@ def assemble():
                            for o, r in res["rows"].items()}}
     if res["value"] is None:
         lines += ["", "NO VALUE: " + "; ".join(res["reasons"]) + ". Run 2's row stays the project's row."]
-        stored_out["values"] = None
     else:
         v, u = res["value"], res["u"]
         lines += ["",
