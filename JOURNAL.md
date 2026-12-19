@@ -2952,3 +2952,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: No eligible task is left (`tools/agent_preflight.py`). The setup phase is complete, and the project is waiting for the preregistration. For the owner: whether to add tasks for the second-order sums and a blind check of run 1's operators and of Q₆₃.
 - Status: done
+
+## 2026-12-19 21:40 UTC — owner The mα⁷ tasks W3 to W4 and the gate G2 (setup, not a task)
+- Did: Added the next preregistered tasks to `helium/TASKS.md`, in the registered order: W3 (E_L for 2³S and 2³P, Fable 5.2 per D-005), W5 (E_SE, E_VP, E_rad2, E_rad3), W4 (E_exch, then the E⁽⁷⁾ totals), each followed by its blind checker (W3c, W5c, W4c). Each builds on the earlier work that its entry lists, so nothing already compared is redone. Added G2, the competence gate, as an entry tagged `gate`. `tools/agent_preflight.py` now never takes a `gate` task, and a task that lists one as a prerequisite waits until the owner sets it to `done` (new test in `tests/test_agent_tools.py`).
+- Found: The research chain has had no eligible task since H5 finished on 2026-12-18 at 07:39 UTC. With these entries it still has none until G2 is marked.
+- Next: The owner decides G2 from R3's, R3d's and R3c's tables. Then W3 starts. W3 will likely need a `needs-spark` sub-task for its large bases.
+- Status: done

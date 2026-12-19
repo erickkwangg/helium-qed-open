@@ -70,6 +70,21 @@ def test_eligibility_rules():
     assert [task.id for task in pf.eligible_tasks(tasks, preregistered=True)] == ["S3", "S2", "R1"]
 
 
+def test_gate_tasks_are_never_taken_and_hold_their_dependents():
+    text = """### G9 — A gate `gate`
+- Status: todo
+- Prerequisites: none
+
+### W9 — Work after the gate
+- Status: todo
+- Prerequisites: G9
+"""
+    tasks = pf.parse_tasks(text)
+    assert pf.eligible_tasks(tasks, preregistered=True) == []
+    passed = pf.parse_tasks(text.replace("Status: todo\n- Prerequisites: none", "Status: done\n- Prerequisites: none"))
+    assert [task.id for task in pf.eligible_tasks(passed, preregistered=True)] == ["W9"]
+
+
 def test_decide():
     tasks = pf.parse_tasks(SAMPLE_TASKS)
     run, reason, _ = pf.decide(tasks, False, has_key=False, spend=0.0, cap=2000.0)

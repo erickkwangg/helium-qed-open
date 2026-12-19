@@ -854,6 +854,91 @@ The RV1 review (`reviews/RV1/F_overall/FINDINGS.md`, sections 0, 3 and 5) propos
   - **Tests:** fast set 1037 passed, 6 skipped (two parallel parts); `tests/test_w2_r3d_ei_ld.py` and `tests/test_w2_r3.py` in full, 49 passed. One commit (51fa400) holds the number without the comparison table, so `test_committed_text_outputs_regenerate` fails on it: the task's order. My mistakes are listed in 29g.
   - **The task's "Done when":** each of the three items has a value under its rule; items 1 and 3 are compared, and item 2 has a note saying why it has no row (the paper prints no number for it); claims P-128, P-129 and P-130 are at `derived`; `gate_summary.txt` is regenerated; journal entries exist.
 
+### The mα⁷ workstreams W3, W5 and W4 (added by the owner on 2026-12-18)
+
+The registered order is W3, then W5, then W4 (PREREGISTRATION.md section 3); each lead is followed by its blind checker. Every task here waits for G2, the competence gate, which only the owner marks. Budget caps (section 5): W3 $2,000, W4 $3,000, W5 $3,000, V (the checkers) $2,500. The spend cap in `tools/agent_preflight.py` is the overall $18,000 (D-015) and does not enforce these, so each lead adds its task's spend from `runs/log.jsonl` to its journal entries; at twice a cap, the section 4 stop rule applies (pause and re-plan in public).
+
+Conventions for all six tasks (they follow R3's and R3c's practice):
+- **Pass 1:** the reference's gauge, regularization and operator basis, so each term can be compared. Every derivation step is code (SymPy or FORM). Built-in checks from section 3: divergent pieces cancel exactly in the computer-algebra output, and one-electron limits reproduce the known hydrogen-like results.
+- **Order inside a task:** write the rule for each value and its u and push it before the production rows; push the number before any script compares it; then compare with `helium/targets/reference_values.yaml` (records named by their `location`) under section 2. A rule that gives no value is not changed afterwards: write a new rule that says which points it knows.
+- **Confirmatory status:** the total of each of W3, W4 and W5 as computed by our own derivation is preregistered (section 0). Comparisons already made by C0, X1, H3, H4 and H5 are exploratory; say which row of your table is which.
+- **Compute:** the cloud runner has two cores, and one computation must stay under about 30 minutes (CLAUDE.md). Fit what you can into the sandbox. For larger bases, write the script and add a sub-task (W3a, W5a, …) tagged `needs-spark` with the exact commands, as R3a does; the owner runs it on a local machine and commits the output.
+- **Reuse:** S7 to S9 (`helium/wavefunctions/`, including `pstate.py` for 2³P); the Table 4 expectation values of H3 and H5 (`helium/checks/h3/results_23*.json`, `helium/checks/h5/results_h5_23*.json`, `q57_log_23*.json`, `q40_q41_23P.json`), whose comparisons with Table 4 are already made; C0's transcribed formulas (`helium/checks/c0/formulas.py`, with its findings M1 to M4); C4a's operator definitions; C8's hydrogenic constants. A lead may read any lead or checker code in the repository; a checker follows its own blind rule.
+- Only the humans mark a gate or set a claim above `derived` (CLAUDE.md).
+
+### G2 — The competence gate (the owner's decision) `gate`
+- Status: todo
+- Prerequisites: R3, R3c
+- Notes: added by the owner on 2026-12-18. Not an agent task: the tag `gate` makes the chain skip it (`tools/agent_preflight.py`), and W3 to W4 below wait until it is `done`. PREREGISTRATION.md section 4: mα⁵ (with the Bethe logarithm) and mα⁶ for 2³S agree with published values under the section 2 rule; the humans judge it, with the expert collaborator. The evidence: `helium/w2/gate_summary.txt` (R3, R3d), `helium/checks/r3c/compare_r3c.md` and `compare_mhz.md` (R3c), claims P-109, P-126, P-127. R3a and R3b would make the mα⁵ comparison sharper but are not required to judge it.
+- Do: the owner reads the evidence and decides. If the decision is made before the expert collaborator has judged it, record that in DEVIATIONS.md first. If the gate fails, the section 4 stop rule applies.
+- Done when: the owner sets this status to `done` (passed) or `blocked` (failed) in a commit with a journal entry stating the decision and what it rests on.
+
+### W3 — The relativistic Bethe logarithm E_L for 2³S and 2³P `fable`
+- Status: todo
+- Prerequisites: G2
+- Notes: added by the owner on 2026-12-18. Preregistered, confirmatory (H1): no value of E_L of ours has ever been compared with a published one (PREREGISTRATION.md section 0). Runs on Claude Fable 5.2 at max effort (D-005, D-006); give any sub-task the same tag. Its blind checker W3c runs on Claude Opus 5.5. The heaviest numerics of the project: YPP18 used bases of 3000 to 5000 functions (A4 section 2), so expect a `needs-spark` sub-task. May span many runs; split into sub-tasks W3a, W3b, … with their own "Done when" if useful. Not blind (the lead may know the published values), which is why the rule-first order matters.
+- Sources (record the versions): YPP18 = arXiv:1808.00806v3 (`bethe_rel_v4.tex`): E_L1, E_L2, E_L3 (eq. labels `eqL12`, `eq:HA`, `eq:deltaj`, `eq:PL2:0`, `eq:PL3:0`, `eq:PL3c`), the identity for P states (label `30`), the large-k behaviour (Appendices A to C), Table 1. PYP21 = arXiv:2103.01037v2 (`hea7lamb_v2.tex`): E_L in E⁽⁷⁾ (`EL0`, lines 170–193), Table 1 (E_L1, E_L2, E_L3), Table 5, and He⁺'s E_L (lines 683–689; β must be −27.259 909 48, C0's M1, P-005, P-019). YPP22b = arXiv:2207.04722v1 (the β_L convention, eqs. 10–17 and the regularized operators eq:r:1 to eq:r:6). C1's findings (P-016, P-017): the ln λ and 1/ε terms of E_L cancel against E_SE and E_exch, and YPP18's intermediate D₃ᴴ has a typo (the final D₃ does not); A2 section 6: YPP18's erratum moved E_L3 of 2³P by −0.057 α⁷m.
+- Reuse: R3's Bethe-logarithm code (`helium/w2/bethe_log.py`, `lanczos.py`, `response.py`, `parallel_build.py`, `hydrogen_bethe.py`, and `pe_states.py`, `de_states.py` for the intermediate states of 2³P); R3c's photon-energy integral (`helium/checks/r3c/lk_he.py`, `lk_hyd.py`, `po.py`); the second-order solvers of R3 and R3c (`helium/w2/ea_prime.py`; `helium/checks/r3c/ea_cond.py`, `ei_deriv.py`); H2's β_L plan (`helium/derivation/c1-coefficient/NOTES.md` section 6) and N2's cross terms at 1/Z¹ (`helium/derivation/n2/`, P-042 to P-047), both exploratory.
+- Do:
+  1. Write the plan in `helium/w3/NOTES.md`: the definitions of E_L1, E_L2, E_L3 in PYP21's convention (cutoff Λ = mα²λ), how each large-k divergence is subtracted, which method computes each piece, and the rule for each value and its u. Push it before production rows.
+  2. Code and tests in `helium/w3/` and `tests/test_w3_*.py`. First the one-electron limit: with your own code, the hydrogen-like E_L of He⁺(1s) and the relevant hydrogenic constants (C8 lists their sources). Then check the large-k asymptotics with a free fit (A2's check C5).
+  3. 2³S: E_L1, E_L2, E_L3 and E_L, each pushed before its comparison; then compare by script with PYP21 Table 1, Table 5 and YPP18 Table 1.
+  4. 2³P: the same.
+  5. The ionization-energy part: E_L of He minus He⁺(1s), for both states.
+  6. Exploratory, after step 5 is pushed and compared (labelled exploratory under D-007; these change neither the value nor its verdict): (a) RV1's proposal N4 (`reviews/RV1/REPORT.md`): E_L2's two-electron part reported separately, with its limit test (1s core plus a distant electron: (8Z/(9π))Q₃ ln(Z²k₀/2)); (b) RV5's test of the retardation lead (`reviews/RV5/REPORT.md` section 5.3): the cross part of E_L for 2³S (the parts P_L2 and P_L3 of YPP18), split by the energy of the intermediate states, with the shares above 10, 50 and 172 Z² hartree. Say whether the split agrees with what RV5 says the lead predicts.
+- Done when: E_L1, E_L2, E_L3 and E_L for 2³S and 2³P, each with u, are compared with the published values under the section 2 rule in a per-term table made by a script; the He⁺ subtraction is done; claims are at `derived`; the journal states the outcome; and W3c below can start. If a sub-task tagged `needs-spark` is open, the journal says what it waits for.
+
+### W3c — Blind check of W3 `checker`
+- Status: todo
+- Prerequisites: W3
+- Notes: added by the owner on 2026-12-18. Preregistered (PREREGISTRATION.md section 6, independent checkers). No `fable` tag: it runs on Claude Opus 5.5 at max effort, a different model from the lead (D-005, D-006). R3c's experience: most blindness slips came from reading the end of the journal and from searches that print other files. Follow the blind rule before CLAUDE.md's first step.
+- Blind rule: until your own numbers are committed and pushed, do not open `helium/w3/`, `tests/test_w3_*.py`, W3's entry in this file (list the headings with `grep -n '^### '` and print only other entries), W3's journal entries (list the headings with `grep -n '^## ' JOURNAL.md` and read only entries not titled W3; this replaces CLAUDE.md's "read the last few entries" for this task), the claim rows that cite task W3, the transcripts of W3's runs in `runs/transcripts/`, or the `notes` of the rows of `runs/log.jsonl` whose `milestone` is W3. Search only inside your own folder, `helium/checks/w3c/`. You may use `helium/wavefunctions/`, the transcribed targets, and code written before W3 started (R3's and R3c's Bethe-logarithm code, H2, N2).
+- Do: from the literature (the sources in W3's list; read them yourself), compute with independent code, preferably by a different method from the lead's where you can tell (for example the photon-energy integral where a pseudostate sum is usual), E_L1, E_L2, E_L3 and E_L for 2³S and 2³P, each with u under a rule pushed first. Push your numbers. Then compare them by script with W3's claimed values and with the published ones, under the section 2 rule. Code and notes in `helium/checks/w3c/`.
+- Done when: a per-term table of checker against lead and against published values is committed with the script that makes it; every difference is resolved or documented; the "Checked by" cells of W3's claims are filled; and the journal says which claims can move to `reproduced` and which cannot, and why.
+
+### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
+- Status: todo
+- Prerequisites: G2, W3
+- Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
+- Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
+- Do:
+  1. Plan in `helium/w5/NOTES.md`, pushed first: which operators make up E_SE and E_VP at mα⁷ for two electrons, how each coefficient is derived, and which hydrogenic inputs are taken from where (C8 checked them).
+  2. Derive the operator coefficients of E_SE and E_VP in code, in PYP21r's conventions: the one-loop self-energy and vacuum-polarization corrections, the two-electron contact operators, and the cancellation of λ and 1/ε against E_L and E_exch (C1). The core of this is A2's check C3 for E_SE and E_VP, which X1 left out: the two-electron contact operators also in a second gauge or regularization, compared through scheme-independent combinations. Settle M3 and VP3 from the derivation, and say what each does to Table 5.
+  3. The second-order sums of PYP21 Tables 2 and 3 (S_HR and the spin rows ³Pᵉ, ¹Pᵉ, ³Dᵉ for 2³S; the seven rows for 2³P), which nobody here has computed: with your own reduced Green's function, under a rule pushed first. `helium/checks/h5/second_order.py` exists but is unreviewed and was never run; R3's and R3c's second-order solvers (`helium/w2/spin_second_order.py`, `ed_second_order.py`; `helium/checks/r3c/eb_rule1.py`, `ea_cond.py`) handle the same kinds of states. Bases large enough may need a `needs-spark` sub-task.
+  4. E_rad2 and E_rad3: check that their operator forms follow from the hydrogenic two- and three-loop results and the two-electron terms the papers give; they use only first-order expectation values.
+  5. Assemble E_SE, E_VP, E_rad2 and E_rad3 for 2³S, 2³P and He⁺(1s) from your own coefficients, your own second-order sums and H5's expectation values. Push, then compare with PYP21 Tables 2, 3 and 5 under the section 2 rule, per term and for their sum.
+- Done when: the four terms for both states and He⁺, and the second-order sums, are compared under the section 2 rule in a per-term table made by a script; M3 and VP3 each have an answer from the derivation or a note saying why not; claims are at `derived`; and the journal states the outcome.
+
+### W5c — Blind check of W5 `checker`
+- Status: todo
+- Prerequisites: W5
+- Notes: added by the owner on 2026-12-18. Preregistered (section 6). Runs on Claude Opus 5.5 at max effort, as the lead does; independence comes from the blind rule and separate code. Follow the blind rule before CLAUDE.md's first step.
+- Blind rule: the same as W3c's, with W5 in place of W3 (`helium/w5/`, `tests/test_w5_*.py`, W5's entry, journal entries, claims, transcripts and run-log notes), and your own folder `helium/checks/w5c/`. You may use H5's expectation values: they are inputs that were compared with the paper before W5 started.
+- Do: from the literature, derive independently the operator coefficients of E_SE and E_VP, compute the second-order sums of Tables 2 and 3 for 2³S and 2³P, and assemble the four radiative terms, each with u under a rule pushed first. Push your numbers; then compare them by script with W5's claimed values and with the published ones under the section 2 rule. Say what you find on M3 and VP3 before reading W5's answer.
+- Done when: as for W3c, for W5's claims.
+
+### W4 — Nonradiative mα⁷: E_exch from our own derivation, then the totals
+- Status: todo
+- Prerequisites: G2, W5
+- Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (section 0: X1's three-body coefficient, H4's diagram checks and H3's and H5's expectation values are exploratory and were seen). Runs on Claude Opus 5.5 at max effort. Blind checker: W4c. May span many runs.
+- Sources (record the versions): PYP20 = arXiv:2004.12728v2: the effective operator H⁽⁷⁾_exch (`eq:H7exch`, lines 1911–1944; the three-body term at 1932–1933), its diagram classes (Table I, lines 540–611). PYP21 = arXiv:2103.01037v2: E_exch (lines 219–285: first order 245–258, H⁽⁵⁾_exch line 234, the identity `ident` 262–267, second order 272–275), Tables 2–5. Earlier work: X1 (P-007 to P-013: the three-body coefficient −193/165, in two schemes), H4 (P-023 to P-028; a possible omitted term, P-012 with its partner P-024, worth −0.09 and +0.38 kHz), H3 (P-022: Q₆₃ disagrees with Table 4 in both states, moving E_exch by +0.000 93 and −0.001 73 α⁷m), RV1 (P-037). Code: `helium/derivation/a7-nonradiative/x1/` (its NOTES.md section 6 lists next steps).
+- Do:
+  1. Plan in `helium/w4/NOTES.md`, pushed first: every operator of H⁽⁷⁾_exch and which are already derived (X1's three-body term) and which are not.
+  2. Derive the rest of H⁽⁷⁾_exch's coefficients in code in PYP20's conventions, with the divergences cancelling against E_L and E_SE (C1). Settle the possible omitted term of P-012 and P-024.
+  3. Q₆₃: decide from the operator's derivation which reading is right, and recompute it.
+  4. The second-order part S_EX for 2³S and 2³P, which nobody here has computed, under a rule pushed first.
+  5. Assemble E_exch for both states; push; compare with PYP21 Tables 2–5 under the section 2 rule.
+  6. The totals: E⁽⁷⁾ for 2³S and 2³P from W3's E_L, W5's radiative terms and this task's E_exch, in α⁷m and MHz, and the ionization-energy part He − He⁺ (PYP21 Table 5 and Table 6's α⁷ row). Push, then compare. Say what the result means for the 2³S anomaly (+0.477(52) MHz), and label that part exploratory.
+- Done when: E_exch and the totals for both states are compared under the section 2 rule in a per-term table made by a script; Q₆₃ and the P-012/P-024 term each have an answer or a note saying why not; claims are at `derived`; and the journal states the outcome for the humans.
+
+### W4c — Blind check of W4 `checker`
+- Status: todo
+- Prerequisites: W4
+- Notes: added by the owner on 2026-12-18. Preregistered (section 6). Runs on Claude Opus 5.5 at max effort. Follow the blind rule before CLAUDE.md's first step.
+- Blind rule: the same as W3c's, with W4 in place of W3 (`helium/w4/`, `tests/test_w4_*.py`, W4's entry, journal entries, claims, transcripts and run-log notes), and your own folder `helium/checks/w4c/`. You may read X1's derivation (it was compared before W4 started), but derive H⁽⁷⁾_exch's other coefficients yourself.
+- Do: from the literature, derive independently the coefficients of H⁽⁷⁾_exch, compute Q₆₃ and S_EX, and assemble E_exch for 2³S and 2³P, each with u under a rule pushed first; then the totals E⁽⁷⁾ from W3c's, W5c's and your own values where they exist. Push; then compare by script with W4's claimed values and the published ones under the section 2 rule.
+- Done when: as for W3c, for W4's claims, and the journal says whether the checkers' totals for both states agree with the leads' and with PYP21.
+
 ### RV5 — Hostile review of the retardation lead, as a precision-QED theorist would read it `waived` `review`
 - Status: done (2026-12-15, Actions run 49599389206)
 - Prerequisites: N6

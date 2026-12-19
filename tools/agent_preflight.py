@@ -14,6 +14,9 @@ nothing to do costs nothing. It applies the task rules in CLAUDE.md:
   (.github/workflows/helium-review.yml); the task chain skips them.
 - Tasks tagged `paused` were set aside by the owner; the chain skips them
   even when they are `in progress`.
+- Tasks tagged `gate` are decisions only the humans make (CLAUDE.md: gates
+  belong to humans); the chain never takes them. A task that lists a gate as a
+  prerequisite waits until the owner sets the gate's status to `done`.
 - A task tagged `fable` runs on Claude Fable 5.2 instead of the workflow's
   default model (output `model`; empty means the default).
 - While the time in $FABLE_UNAVAILABLE_UNTIL (ISO 8601, UTC) is in the future,
@@ -125,6 +128,7 @@ def eligible_tasks(tasks, preregistered, skip_tags=()):
         and "local" not in task.tags
         and "review" not in task.tags
         and "paused" not in task.tags
+        and "gate" not in task.tags
         and not any(tag in task.tags for tag in skip_tags)
         and (preregistered or "setup" in task.tags or "waived" in task.tags)
         and all(prereq in done for prereq in task.prereqs)
