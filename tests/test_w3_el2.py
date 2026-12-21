@@ -195,3 +195,14 @@ def test_d2_budget_is_linear():
     total = sum(v["coefficient"] * v["value"] for v in out["inputs"].values())
     assert total == pytest.approx(out["D2"]["value"], rel=1e-12)
     assert out["D2"]["u"] == pytest.approx(sum(out["D2"]["budget"].values()), rel=1e-12)
+
+
+def test_p4_global_one_electron():
+    """el2_a2_global.p4_global in the one-electron limit: 4 <(E + Z/r)^2> = 5 Z^4 = <p^4> of a 1s state (SymPy)."""
+    import el2_a2_global as g
+
+    Zs = sp.symbols("Z", positive=True)
+    q = dict.fromkeys(g.INPUTS, sp.Integer(0))
+    q["Q53"] = Zs / 2                 # the formula counts <1/r1> twice (two electrons): one electron has <1/r> = Z
+    q["Q11"] = 2 * Zs**2 / 2          # likewise <1/r1^2> twice: one electron has 2 Z^2
+    assert sp.simplify(g.p4_global(-Zs**2 / 2, Zs, q) - 5 * Zs**4) == 0
