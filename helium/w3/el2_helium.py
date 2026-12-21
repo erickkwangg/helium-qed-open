@@ -46,7 +46,8 @@ RULE A2 (fixed here, pushed before any helium row of A_2 is computed; rule R0 of
   so I have seen the published A_2 before this rule was written. The rule above uses none of it.
 
     python helium/w3/el2_helium.py --check-operator
-    python helium/w3/el2_helium.py --a2 --omegas 6 8 10 --orders 8 10 --out helium/w3/el2_a2_23S.json
+    python helium/w3/el2_helium.py --a2 --omegas 6 8 10 --orders 8 10 --out rows.json     (or in parts)
+    python helium/w3/el2_helium.py --assemble rows*.json --out helium/w3/el2_a2_23S.json  (applies the rule)
 """
 
 import argparse
@@ -73,12 +74,13 @@ Z = 2
 # ------------------------------------------------------------------------------------------------
 # The operator, in SymPy
 
-def check_operator():
+def check_operator(components=(0, 1, 2), k_coefficient=sp.Rational(-1, 2)):
     """i [H4, r1^i + r2^i] f = -i D^i f for a generic function f of the six Cartesian coordinates.
 
     Only the momentum-dependent parts of H4 (YPP18 label `H4`) do not commute with the coordinates:
-    -(p1^4 + p2^4)/8 and -(1/2) p1^a K^ab p2^b. Returns the list of the three residuals (each must be 0),
-    with the coefficient of every derivative of f simplified separately.
+    -(p1^4 + p2^4)/8 and -(1/2) p1^a K^ab p2^b. Returns the list of the residuals, one per component
+    (each must be 0), with the coefficient of every derivative of f simplified separately.
+    `k_coefficient` is the factor of K^ij (d_1 + d_2)^j in D (the tests show that another one fails).
     """
     x1, y1, z1, x2, y2, z2 = X = sp.symbols("x1 y1 z1 x2 y2 z2", real=True)
     f = sp.Function("f")(*X)
@@ -96,11 +98,11 @@ def check_operator():
         return -sp.Rational(1, 8) * (lap(lap(g, c1), c1) + lap(lap(g, c2), c2)) - sp.Rational(1, 2) * oo
 
     out = []
-    for i in range(3):
+    for i in components:
         R = c1[i] + c2[i]
         comm = sp.I * (h4(R * f) - R * h4(f))                                   # delta j^i f
         D = (sp.Rational(1, 2) * (sp.diff(lap(f, c1), c1[i]) + sp.diff(lap(f, c2), c2[i]))
-             - sp.Rational(1, 2) * sum(K[i][j] * (sp.diff(f, c1[j]) + sp.diff(f, c2[j])) for j in range(3)))
+             + k_coefficient * sum(K[i][j] * (sp.diff(f, c1[j]) + sp.diff(f, c2[j])) for j in range(3)))
         diff = sp.expand(comm + sp.I * D)
         atoms = sorted(diff.atoms(sp.Derivative) | {f}, key=str)
         poly = sp.collect(diff, atoms, evaluate=False)
@@ -213,16 +215,44 @@ def pl2(k, omegas, alpha, beta, s):
     return -3 * np.sum(alpha * beta / (omegas + k[:, None]), axis=1) / s
 
 
+def apply_rule_a2(rows):
+    """Rule A2 of the docstring on a list of rows of `a2_row`. Returns a dict; 'value' is None if the
+    rule gives no value (a missing row or a failed guard)."""
+    by = {(r["omega"], r["order"]): r for r in rows}
+    need = [(6, 8), (6, 10), (8, 8), (8, 10), (10, 8), (10, 10)]
+    missing = [k for k in need if k not in by]
+    bad = [k for k in need if k in by
+           and not (abs(by[k]["norm_rel"]) <= 1e-8 and abs(by[k]["T_minus_exact"]) <= 1e-7)]
+    if missing or bad:
+        return {"value": None, "why": {"missing rows": missing, "failed guards": bad}}
+    v = by[(10, 10)]["A2"]
+    u_basis = 2 * abs(v - by[(8, 10)]["A2"])
+    u_quad = abs(v - by[(10, 8)]["A2"])
+    return {"value": v, "u": u_basis + u_quad, "u_basis": u_basis, "u_quadrature": u_quad,
+            "label": "estimate; rule A2 of el2_helium.py: the row of Omega = 10 at order 10; u = twice the "
+                     "change from Omega = 8 plus the change from order 8",
+            "steps": {"Omega 6 -> 8 (order 10)": by[(8, 10)]["A2"] - by[(6, 10)]["A2"],
+                      "Omega 8 -> 10 (order 10)": v - by[(8, 10)]["A2"]}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-operator", action="store_true")
     ap.add_argument("--a2", action="store_true")
+    ap.add_argument("--assemble", nargs="+", help="row files of --a2: apply rule A2 and write --out")
     ap.add_argument("--omegas", type=int, nargs="+", default=[6, 8, 10])
     ap.add_argument("--orders", type=int, nargs="+", default=[8, 10])
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.check_operator:
         print("residuals of i[H4, r1 + r2] + i D:", check_operator())
+    if args.assemble:
+        rows = [r for f in args.assemble for r in json.loads(pathlib.Path(f).read_text())["rows"]]
+        rows.sort(key=lambda r: (r["omega"], r["order"]))
+        out = {"state": "2^3S", "quantity": "A_2 (YPP18 eq. PL2; a.u.)", "rule": apply_rule_a2(rows), "rows": rows}
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out["rule"], indent=1))
+        return
     if args.a2:
         from states import solve_state
         rows = []

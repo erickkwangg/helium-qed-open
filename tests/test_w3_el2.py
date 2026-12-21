@@ -1,0 +1,163 @@
+"""W3 step 3, E_L2 of helium (helium/w3/el2_helium.py): the operator, the pointwise integrands, the
+normalization of the quadrature vectors and the integration by parts. Small functions only. Nothing here uses
+a published value.
+"""
+import math
+import pathlib
+import sys
+from fractions import Fraction
+
+import flint
+import numpy as np
+import pytest
+import sympy as sp
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+for sub in ("helium/w3", "helium/wavefunctions", "helium/w2", "helium/checks/h5"):
+    sys.path.insert(0, str(ROOT / sub))
+import el2_helium as el2  # noqa: E402
+import quadrature as qd  # noqa: E402
+from bethe_log import gradient_vector  # noqa: E402
+from hessian import Evaluator2  # noqa: E402
+from pstate import build_components_p  # noqa: E402
+from second_order import basis_fields  # noqa: E402
+from solver import Primitive  # noqa: E402
+from states import solve_state  # noqa: E402
+
+pytestmark = pytest.mark.slow          # about a minute in all (the SymPy commutator and three small quadratures)
+
+
+def test_operator_is_the_commutator():
+    """i[H4, r1 + r2] = -i D for a generic function; with the other sign of the K term it is not."""
+    assert el2.check_operator() == [0, 0, 0]
+    assert el2.check_operator(components=(2,), k_coefficient=sp.Rational(1, 2)) != [0]
+
+
+def _prim(a, b, c, al, be):
+    return Primitive(a, b, c, flint.fmpq(*Fraction(al).as_integer_ratio()), flint.fmpq(*Fraction(be).as_integer_ratio()))
+
+
+class _Toy:
+    """An S 'state' with given primitives and coefficients (no eigenproblem): psi = sum x (phi - phi swapped)."""
+    sym = "S"
+
+    def __init__(self, prims, xs):
+        self.basis, self.xs = prims, xs
+
+    def float_coefficients(self):
+        out = {}
+        for f, x in zip(self.basis, self.xs):
+            out.setdefault((f.alpha, f.beta), {})[(f.a, f.b, f.c)] = x
+        return out
+
+
+def _cartesian(prims, xs, sym):
+    """SymPy: the S function (sym 'S') or the three components of a P function, in Cartesian coordinates."""
+    X = sp.symbols("x1 y1 z1 x2 y2 z2", real=True)
+    c1, c2 = X[:3], X[3:]
+    r1 = sp.sqrt(sum(u**2 for u in c1))
+    r2 = sp.sqrt(sum(u**2 for u in c2))
+    r12 = sp.sqrt(sum((u - v) ** 2 for u, v in zip(c1, c2)))
+
+    def phi(f, s1, s2):
+        al, be = sp.Rational(int(f.alpha.p), int(f.alpha.q)), sp.Rational(int(f.beta.p), int(f.beta.q))
+        return s1**f.a * s2**f.b * r12**f.c * sp.exp(-al * s1 - be * s2)
+
+    if sym == "S":
+        return X, sum(x * (phi(f, r1, r2) - phi(f, r2, r1)) for f, x in zip(prims, xs))
+    return X, [sum(x * (c1[m] * phi(f, r1, r2) - c2[m] * phi(f, r2, r1)) for f, x in zip(prims, xs)) for m in range(3)]
+
+
+def test_pointwise_integrands_against_sympy():
+    """lap_a psi, d_1.d_2 psi, (d_1 + d_2) psi, div_a Phi and Phi.K.(d psi) at random points, against
+    SymPy derivatives in Cartesian coordinates (functions with powers of r12, so every chain-rule term enters)."""
+    s_prims = [_prim(1, 0, 1, "5/2", "4/5"), _prim(0, 2, 2, "3/2", "1")]
+    xs = [0.7, -0.3]
+    p_prims = [_prim(1, 0, 2, "2", "3/4")]
+    rng = np.random.default_rng(3)
+    r1 = rng.uniform(0.3, 2.0, 6)
+    r2 = rng.uniform(0.3, 2.0, 6)
+    r12 = np.abs(r1 - r2) + rng.uniform(0.1, 0.9, 6) * (r1 + r2 - np.abs(r1 - r2))
+    v1, v2, vr = qd.frame(r1, r2, r12)
+    pts = np.concatenate([v1, v2], axis=1)
+
+    X, psi = _cartesian(s_prims, xs, "S")
+    c1, c2 = X[:3], X[3:]
+    lap1 = sum(sp.diff(psi, u, 2) for u in c1)
+    lap2 = sum(sp.diff(psi, u, 2) for u in c2)
+    mixed = sum(sp.diff(psi, u, v) for u, v in zip(c1, c2))
+    d = [sp.diff(psi, u) + sp.diff(psi, v) for u, v in zip(c1, c2)]
+    _, Phi = _cartesian(p_prims, [1.0], "P")
+    div1 = sum(sp.diff(Phi[m], c1[m]) for m in range(3))
+    div2 = sum(sp.diff(Phi[m], c2[m]) for m in range(3))
+    rv = [u - v for u, v in zip(c1, c2)]
+    rr = sp.sqrt(sum(t**2 for t in rv))
+    PhiKd = sum(Phi[i] * ((1 if i == j else 0) / rr + rv[i] * rv[j] / rr**3) * d[j] for i in range(3) for j in range(3))
+    want = sp.lambdify(X, [psi, lap1, lap2, mixed, div1, div2, PhiKd] + d, "mpmath")
+
+    ev = Evaluator2(_Toy(s_prims, xs).float_coefficients())
+    f_psi, g, f_lap1, f_lap2, f_mixed = el2.psi_fields(ev, r1, r2, r12)
+    val, g1, g2, _, _ = basis_fields(p_prims, "P", r1, r2, r12)
+    got_div1 = np.einsum("nNmm->nN", g1)[:, 0]
+    got_div2 = np.einsum("nNmm->nN", g2)[:, 0]
+    got_PhiKd = np.einsum("nm,nm->n", val[:, 0, :], el2._k_apply(g, r1, r2, r12))
+    for n in range(6):
+        ref = [float(t) for t in want(*pts[n])]
+        got = [f_psi[n], f_lap1[n], f_lap2[n], f_mixed[n], got_div1[n], got_div2[n], got_PhiKd[n], *g[n]]
+        for a, b in zip(got, ref):
+            assert a == pytest.approx(b, rel=1e-9, abs=1e-11)
+
+
+@pytest.fixture(scope="module")
+def small():
+    st = solve_state("2^3S", 3)
+    p_basis = [_prim(a, b, c, al, be) for al, be in (("5/2", "4/5"), ("4/5", "5/2"))
+               for a in range(2) for b in range(2) for c in range(2)]
+    vec = el2.source_vectors(st, p_basis, n=6, overlap=True)
+    return st, p_basis, vec
+
+
+def test_quadrature_vectors_against_exact_matrices(small):
+    """b_N against the exact rational gradient vector of R3 (bethe_log.py) and the quadrature overlap against
+    pstate.py's exact S: this fixes the frame, the factor 1/3 over components and the dropped 2 pi^2."""
+    st, p_basis, vec = small
+    exact_b = gradient_vector(p_basis, st.basis, st.x)
+    exact_b = np.array([float(exact_b[i, 0].mid()) for i in range(len(p_basis))])
+    # order 6 integrates these to about 1e-5 (order 8: 1e-8; the rows of rule A2 use 8 and 10)
+    assert np.max(np.abs(vec["b"] - exact_b)) < 2e-5 * np.max(np.abs(exact_b))
+    S = build_components_p(p_basis)[0]
+    S = np.array([[float(S[i, j].p) / float(S[i, j].q) for j in range(len(p_basis))] for i in range(len(p_basis))])
+    assert np.max(np.abs(vec["S"] - S) / np.sqrt(np.outer(np.diag(S), np.diag(S)))) < 2e-5
+
+
+def test_p3_part_against_exact_radial_integrals():
+    """The integration by parts in a_N: for functions without r12 the p^3 part separates,
+    <Phi_i|(1/2) d_1^i lap_1 + (1/2) d_2^i lap_2|psi> = 2 [<r f|R_u><g|v> - <r f|R_v><g|u>] with
+    psi = u(r1) v(r2) - v(r1) u(r2), Phi_i = r1_i f(r1) g(r2) - r2_i f(r2) g(r1) and
+    R_w = (1/2) d/dr (w'' + 2 w'/r); radial integrals exact in SymPy, no integration by parts."""
+    r = sp.symbols("r", positive=True)
+    al, be, ga, de = sp.Rational(5, 2), sp.Rational(4, 5), sp.Rational(2), sp.Rational(3, 4)
+    u, v = sp.exp(-al * r), r * sp.exp(-be * r)              # psi: primitive (0, 1, 0; al, be)
+    f, g = r * sp.exp(-ga * r), sp.exp(-de * r)              # Phi: primitive (1, 0, 0; ga, de)
+
+    def R(w):
+        return sp.Rational(1, 2) * sp.diff(sp.diff(w, r, 2) + 2 * sp.diff(w, r) / r, r)
+
+    def radial(expr):                                        # int d^3r (...) = 4 pi int r^2 dr
+        return 4 * sp.pi * sp.integrate(sp.expand(expr * r**2), (r, 0, sp.oo))
+
+    exact = 2 * (radial(r * f * R(u)) * radial(g * v) - radial(r * f * R(v)) * radial(g * u))
+    exact = float(exact / 3 / (2 * sp.pi**2))                # per component, 2 pi^2 dropped
+    toy = _Toy([_prim(0, 1, 0, "5/2", "4/5")], [1.0])
+    vec = el2.source_vectors(toy, [_prim(1, 0, 0, "2", "3/4")], n=8)
+    assert vec["a_p3"][0] == pytest.approx(exact, rel=2e-7)
+
+
+def test_a2_one_electron_like_pieces(small):
+    """A_2's guards on a small state: the quadrature norm and kinetic energy equal the exact ones, and the
+    parts add up."""
+    st = small[0]
+    row = el2.a2_row(st, n=6)
+    assert abs(row["norm_rel"]) < 1e-5 and abs(row["T_minus_exact"]) < 1e-4
+    assert row["A2"] == pytest.approx(0.5 * (row["p4"] + row["cross"] + row["K"]), rel=1e-14)
+    assert 40 < row["A2"] < 45                               # near <p^4>/2 of a 1s electron with Z = 2, 5 Z^4/2 = 40
