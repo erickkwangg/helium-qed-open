@@ -21,7 +21,7 @@ sys.path.insert(0, str(W3))
 import hydrogen_el as hel  # noqa: E402
 import hydrogen_el_rule as rule  # noqa: E402
 
-pytestmark = pytest.mark.slow  # derive() alone takes about 10 s; the whole file about a minute
+# Not marked slow: the whole file takes about 13 s on the cloud runner (derive() about 5 s of it).
 
 
 @pytest.fixture(scope="module")
@@ -274,3 +274,15 @@ def test_stored_results(Z):
     for i in range(3):
         stored = float(res["parts"]["E_L%d" % (i + 1)]["pieces_K10"]["low"])
         assert abs(_f(low[i]) - stored) < 1e-13 * max(1.0, abs(stored))
+
+
+def test_recognized_tail_forms():
+    """Exploratory: the first tail coefficients of the stored fits against the forms recognized from the
+    Z = 1 fit (hydrogen_tail_forms.py). Z = 2 was not used to find the forms."""
+    import hydrogen_tail_forms as tf
+
+    rows = tf.table()
+    assert len(rows) == 14 and {r["Z"] for r in rows} == {1, 2}
+    for r in rows:
+        tol = 1e-6 if r["term"] == "x^4 L^2" else 1e-10
+        assert r["rel"] < tol, (r["Z"], r["part"], r["term"], float(r["rel"]))

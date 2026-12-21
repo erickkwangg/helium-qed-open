@@ -1,0 +1,18 @@
+Hydrogen-like 1s: first tail coefficients of w_i(k), stored fit (15 digits) against the recognized form
+(exploratory; recognized numerically, not derived; see the docstring of hydrogen_tail_forms.py)
+
+ Z  part term                        fit        recognized form  rel. diff
+ 1  E_L1 x^3 L^1       -2.82842712474619      -2.82842712474619    3.5e-17
+ 1  E_L1 x^3 L^0        7.26974672869714       7.26974672869722    1.1e-14
+ 1  E_L1 x^4 L^2        1.00000000026125                    1.0    2.6e-10
+ 1  E_L2 x^3 L^0       0.912074504173198      0.912074504173198    1.4e-16
+ 1  E_L2 x^4 L^1                     2.0                    2.0        0.0
+ 1  E_L3 x^3 L^0       -32.7524401561013      -32.7524401561013    1.2e-16
+ 1  E_L3 x^4 L^1                    12.0                   12.0        0.0
+ 2  E_L1 x^3 L^1       -362.038671967188      -362.038671967512    9.0e-13
+ 2  E_L1 x^3 L^0        1432.41975071936       1432.41975072914    6.8e-12
+ 2  E_L1 x^4 L^2         256.00006426919                  256.0     2.5e-7
+ 2  E_L2 x^3 L^0        116.745536534169       116.745536534169    3.1e-15
+ 2  E_L2 x^4 L^1        511.999999999999                  512.0    2.0e-15
+ 2  E_L3 x^3 L^0       -4192.31233998097      -4192.31233998097    9.8e-16
+ 2  E_L3 x^4 L^1                  3072.0                 3072.0        0.0
