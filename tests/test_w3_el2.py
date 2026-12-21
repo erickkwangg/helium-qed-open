@@ -226,3 +226,14 @@ def test_steep_rule():
     err_steep = abs(integral(el2.steep_rule(6, extra)) / exact - 1)
     assert err_steep < 1e-7
     assert err_plain > 100 * err_steep
+
+
+def test_f3_one_electron_limit():
+    """el3_f3.f3 in the one-electron limit is run 1's exact F_3 = Z^2/2 (hydrogen_el.constants)."""
+    import el3_f3
+    import hydrogen_el as hel
+
+    for Z in (1, 2, 3):
+        Zs = sp.Integer(Z)
+        got = el3_f3.f3(-Zs**2 / 2, Zs, Zs / 2, sp.Integer(0))     # 2 Q53 stands for <1/r> = Z; no second electron
+        assert sp.simplify(got - hel.constants(Z)[3]["F"]) == 0
