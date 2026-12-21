@@ -8,6 +8,8 @@ import sys
 import pytest
 import sympy as sp
 
+pytestmark = pytest.mark.slow          # about 20 s on an idle runner (SymPy integrals), more under load
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for sub in ("helium/w3", "helium/wavefunctions", "helium/w2"):
     sys.path.insert(0, str(ROOT / sub))
