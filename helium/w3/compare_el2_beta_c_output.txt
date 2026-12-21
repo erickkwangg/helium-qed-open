@@ -1,0 +1,5 @@
+W3 step 3: beta_L2 of 2^3S (rule BL2: E_L2 of rule E2c in YPP22b's convention) against YPP22b Table 1 (section 2 rule; estimates; the same quantity as E_L2, not a second test)
+
+quantity       source  ours         u(ours)   reference    u(ref)     difference  U         verdict
+beta_L2 (2^3S) YPP22b  16.963121    1.1e-03   16.96335     5.0e-06 *  -2.29e-04   1.1e-03   agree
+  * no printed uncertainty: half a unit of the last printed digit
