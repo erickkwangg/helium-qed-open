@@ -3,13 +3,15 @@
 
     python helium/w3/compare_el2.py      # writes helium/w3/compare_el2_output.txt
     python helium/w3/compare_el2.py --rule b      # run 4: rule E2b, el2_23S_b.json -> compare_el2b_output.txt
+    python helium/w3/compare_el2.py --rule c      # run 5: rule E2c, el2_23S_c.json -> compare_el2c_output.txt
 
 Run only after el2_23S.json is committed and pushed (rule R0 of NOTES.md). E_L2 is an intermediate row of the
 preregistered E_L (NOTES.md section 2, "What is compared"), not the confirmatory total. The value is a
 first-milestone estimate: the rule's docstring lists what its u does not cover.
 (Run 4 added the option --rule b for rule E2b of el2_rule_b.py, to be run only after el2_23S_b.json is pushed.
 The published number was already known when rule E2b was written; its docstring says so. Without the option the
-script does what it did in run 3.)
+script does what it did in run 3. Run 5 added --rule c for rule E2c of el2_rule_c.py in the same way: to be run
+only after el2_23S_c.json is pushed; that rule too was written knowing the published number.)
 
 Rule (PREREGISTRATION.md section 2): U = u(ours) + u(reference); agree if |ours - reference| <= U, disagree if
 > 3U, otherwise "in between". u(reference) is the printed uncertainty, or half a unit of the last printed digit
@@ -31,13 +33,13 @@ ROWS = [("E_L2 (2^3S)", "el2_23S.json", "YPP18", "row '$E_{L2}$', column '2^3S'"
 
 
 def main():
-    rule_b = sys.argv[1:] == ["--rule", "b"]
-    if sys.argv[1:] and not rule_b:
-        sys.exit("usage: compare_el2.py [--rule b]")
-    rows = [(n, "el2_23S_b.json" if rule_b else f, k, loc, st) for n, f, k, loc, st in ROWS]
+    letter = sys.argv[2] if len(sys.argv) == 3 and sys.argv[1] == "--rule" and sys.argv[2] in ("b", "c") else None
+    if sys.argv[1:] and letter is None:
+        sys.exit("usage: compare_el2.py [--rule b|c]")
+    rows = [(n, "el2_23S_%s.json" % letter if letter else f, k, loc, st) for n, f, k, loc, st in ROWS]
     targets = compare_w2.load_targets()
     lines = ["W3 step 3: E_L2 of 2^3S under rule %s against the published values (section 2 rule; estimates)"
-             % ("E2b" if rule_b else "E2a"), "",
+             % ("E2" + (letter or "a")), "",
              "%-12s %-7s %-14s %-9s %-14s %-10s %-11s %-9s %s" % ("quantity", "source", "ours", "u(ours)", "reference",
                                                                 "u(ref)", "difference", "U", "verdict")]
     for name, file, key, location, state in rows:
@@ -54,7 +56,7 @@ def main():
             u + uref, v))
     lines.append("  * no printed uncertainty: half a unit of the last printed digit")
     text = "\n".join(lines) + "\n"
-    (HERE / ("compare_el2b_output.txt" if rule_b else "compare_el2_output.txt")).write_text(text)
+    (HERE / ("compare_el2%s_output.txt" % letter if letter else "compare_el2_output.txt")).write_text(text)
     print(text)
 
 
