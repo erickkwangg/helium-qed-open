@@ -206,3 +206,23 @@ def test_p4_global_one_electron():
     q["Q53"] = Zs / 2                 # the formula counts <1/r1> twice (two electrons): one electron has <1/r> = Z
     q["Q11"] = 2 * Zs**2 / 2          # likewise <1/r1^2> twice: one electron has 2 Z^2
     assert sp.simplify(g.p4_global(-Zs**2 / 2, Zs, q) - 5 * Zs**4) == 0
+
+
+def test_steep_rule():
+    """el2_helium.steep_rule: without extra radii it is quadrature.symmetric_rule, point for point; with them
+    it integrates a steep exponential that the plain rule does not resolve.
+    int exp(-2 kappa r1 - 2 r2) d^3r1 d^3r2 = pi^2 / kappa^3."""
+    plain = qd.symmetric_rule(4)
+    assert all(np.array_equal(x, y) for x, y in zip(el2.steep_rule(4), plain[:4]))
+    kappa = 2000.0
+    exact = math.pi**2 / kappa**3
+    extra = [2.0**j / (2 * kappa) for j in range(12)]
+
+    def integral(rule):
+        r1, r2, _, w = rule[:4]
+        return float(np.sum(w * (np.exp(-2 * kappa * r1 - 2 * r2) + np.exp(-2 * kappa * r2 - 2 * r1)))) / 2
+
+    err_plain = abs(integral(qd.symmetric_rule(6)) / exact - 1)
+    err_steep = abs(integral(el2.steep_rule(6, extra)) / exact - 1)
+    assert err_steep < 1e-7
+    assert err_plain > 100 * err_steep

@@ -1,0 +1,11 @@
+Trial C: 2^3S Omega_S = 8, 72 steep 3P functions, ladder ['160', '640', '2560'], order 8
+extra break points of the middle variable: 10 radii from 0.000195 to 0.1
+largest |b(quadrature) - b(exact)| / largest |b| per exponent pair:
+   pair           H5's rule    steep rule  
+   (  160, 4/5)   1.9e-06      2.3e-07        a_N moves by 3.1e-07
+   (  160, 5/2)   5.5e-06      1.3e-06        a_N moves by 2.1e-06
+   (  640, 4/5)   1.7e-05      2.1e-12        a_N moves by 3.1e-05
+   (  640, 5/2)   1.1e-06      3.2e-12        a_N moves by 5.5e-05
+   ( 2560, 4/5)   3.5e-04      1.2e-12        a_N moves by 1.5e-03
+   ( 2560, 5/2)   2.2e-04      3.5e-12        a_N moves by 3.4e-04
+points: H5's rule 2094432, steep rule 2247152; seconds 177 and 152

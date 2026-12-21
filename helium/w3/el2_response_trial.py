@@ -48,6 +48,54 @@ def trial_basis(omega_p, ladder):
     return fs
 
 
+def steep_breaks(ladder, reach=16):
+    """Radii 2^j / (2 kappa_max), from half a decay length of the steepest exponent up to `reach` decay lengths
+    of the least steep one (16 in trial C; trial C2 shows that 16 is too few)."""
+    ks = [float(eval(k)) for k in ladder]
+    out, x = [], 0.5 / max(ks)
+    while x <= reach / min(ks):
+        out.append(x)
+        x *= 2
+    return out
+
+
+def steep_check(st, args):
+    """Trial C (a diagnostic): does a rule with panels scaled to 1/kappa repair the quadrature on steep functions?
+    The only quantity looked at is b_N, which has an exact value."""
+    pb = [f for f in trial_basis(args.omega_p, args.ladder) if float(f.alpha.p) / float(f.alpha.q) >= 10]
+    bx = gradient_vector(pb, st.basis, st.x)
+    bxf = np.array([float(bx[i, 0].mid()) for i in range(len(pb))])
+    extra = steep_breaks(args.ladder, args.reach)
+    lines = [f"Trial C: 2^3S Omega_S = {args.omega_s}, {len(pb)} steep 3P functions, ladder {args.ladder}, order {args.order}",
+             f"extra break points of the middle variable: {len(extra)} radii from {extra[0]:.3g} to {extra[-1]:.3g}",
+             "largest |b(quadrature) - b(exact)| / largest |b| per exponent pair:",
+             "   %-14s %-12s %-12s" % ("pair", "H5's rule", "steep rule")]
+    res = {}
+    for name, rule in (("h5", None), ("steep", el2.steep_rule(args.order, extra))):
+        if name == "h5" and args.skip_h5:      # trial C2: only the steep rule (the first column repeats the second)
+            continue
+        t = time.time()
+        vec = el2.source_vectors(st, pb, n=args.order, rule=rule)
+        res[name] = (vec, time.time() - t, (2 * len(el2.qd.triangle_rule(args.order)[0])) if rule is None else rule[0].size)
+    if args.skip_h5:
+        res["h5"] = res["steep"]
+    report = {}
+    for key in sorted({(str(f.alpha), str(f.beta)) for f in pb}, key=lambda t: (float(eval(t[0])), t[1])):
+        idx = [i for i, f in enumerate(pb) if (str(f.alpha), str(f.beta)) == key]
+        errs = [float(np.max(np.abs(res[n][0]["b"][idx] - bxf[idx])) / np.max(np.abs(bxf[idx]))) for n in ("h5", "steep")]
+        da = float(np.max(np.abs(res["steep"][0]["a"][idx] - res["h5"][0]["a"][idx])) / np.max(np.abs(res["steep"][0]["a"][idx])))
+        report[f"{key[0]}, {key[1]}"] = {"b_h5": errs[0], "b_steep": errs[1], "a_h5_minus_steep_rel": da}
+        lines.append("   (%5s, %3s)   %-12.1e %-12.1e   a_N moves by %.1e" % (key[0], key[1], errs[0], errs[1], da))
+    lines.append(f"points: H5's rule {res['h5'][2]}, steep rule {res['steep'][2]}; seconds {res['h5'][1]:.0f} and {res['steep'][1]:.0f}")
+    text = "\n".join(lines) + "\n"
+    print(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(text)
+        pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps(
+            {"label": "trial C (diagnostic); estimates", "ladder": args.ladder, "order": args.order, "extra": extra,
+             "pairs": report}, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--omega-s", type=int, default=8)
@@ -55,9 +103,15 @@ def main():
     ap.add_argument("--ladder", nargs="*", default=["10", "40", "160"])
     ap.add_argument("--order", type=int, default=8)
     ap.add_argument("--out")
+    ap.add_argument("--steep-check", action="store_true",
+                    help="only the steep functions: b by H5's rule and by el2_helium.steep_rule against the exact b")
+    ap.add_argument("--reach", type=float, default=16, help="steep check: decay lengths of the least steep exponent covered")
+    ap.add_argument("--skip-h5", action="store_true", help="steep check: do not repeat H5's rule")
     args = ap.parse_args()
     t0 = time.time()
     st = solve_state("2^3S", args.omega_s)
+    if args.steep_check:
+        return steep_check(st, args)
     pb = trial_basis(args.omega_p, args.ladder)
     S, T, V, W = build_components_p(pb)
     H = T - 2 * V + W

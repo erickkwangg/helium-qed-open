@@ -154,10 +154,42 @@ def a2_row(state, n=8, chunk=20000):
             "E": float(state.energy.mid())}
 
 
-def source_vectors(state, p_basis, n=8, chunk=1500, overlap=False):
-    """a_N, b_N of the docstring (and the quadrature overlap matrix if asked), for an S state."""
+def steep_rule(n, extra=(), rmax=90.0, power=4):
+    """quadrature.symmetric_rule with more panels where a steep basis function lives (added in run 2
+    after trial B; see NOTES.md section 10e). `extra` are radii: for every outer node r they are added
+    as break points of the middle variable on (0, r), the distance from the nucleus of the electron that
+    the rule resolves there. With extra = () the points and weights are symmetric_rule's (tested).
+    Returns r1, r2, r12, w."""
+    ro, wo = qd._composite(0.0, rmax, list(qd.OUTER_BREAKS), n)
+    near = (0.003, 0.01, 0.03, 0.1, 0.4, 1.0, 2.0, 4.0)
+    R1, R2, R, W = [], [], [], []
+    for r, wr in zip(ro, wo):
+        inner = ({r * f for f in (1e-3, 0.01, 0.05, 0.3, 0.7)} | {r - d for d in near if d < r}
+                 | {e for e in extra if e < r})
+        m_in, w_in = qd._composite(0.0, r, sorted(inner), n)
+        m_out, w_out = qd._composite(r, r + rmax, sorted({r + d for d in near} | {r + b for b in qd.OFFSET_BREAKS}), n)
+        for r1, w1 in zip(np.concatenate([m_in, m_out]), np.concatenate([w_in, w_out])):
+            lo, hi = abs(r1 - r), r1 + r
+            breaks = [lo + b for b in qd.OFFSET_BREAKS]
+            if lo < 0.05:
+                breaks += [lo * f for f in (2.0, 4.0, 8.0, 16.0, 32.0, 64.0) if lo * f < 0.1]
+            nodes, wi = qd._composite(lo, hi, sorted(breaks), n)
+            R1.append(np.full(nodes.shape, r1))
+            R2.append(nodes)
+            R.append(np.full(nodes.shape, r))
+            W.append(wr * w1 * wi)
+    r1, r2, r12 = np.concatenate(R1), np.concatenate(R2), np.concatenate(R)
+    w = np.concatenate(W) * 8 * math.pi**2 * r1 * r2 * r12
+    chi = r2**power / (r1**power + r2**power)
+    return (np.concatenate([r1, r2]), np.concatenate([r2, r1]), np.concatenate([r12, r12]),
+            np.concatenate([w * chi, w * chi]))
+
+
+def source_vectors(state, p_basis, n=8, chunk=1500, overlap=False, rule=None):
+    """a_N, b_N of the docstring (and the quadrature overlap matrix if asked), for an S state.
+    rule: (r1, r2, r12, w) to use instead of quadrature.symmetric_rule(n)."""
     ev = Evaluator2(state.float_coefficients())
-    r1, r2, r, w, *_ = qd.symmetric_rule(n)
+    r1, r2, r, w, *_ = qd.symmetric_rule(n) if rule is None else rule
     N = len(p_basis)
     a, b = np.zeros(N), np.zeros(N)
     a_parts = np.zeros((2, N))
