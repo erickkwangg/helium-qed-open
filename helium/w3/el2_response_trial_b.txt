@@ -1,0 +1,36 @@
+2^3S Omega_S = 8 (N = 235), 3P basis N = 190, ladder ['10', '40', '160', '640', '2560'], order 8; built in 312 s
+
+1. b_N by quadrature against the exact b_N: largest |difference| / largest |b| per exponent pair
+   (  4/5, 5/2):  35 functions, 1.4e-07
+   (  5/2, 4/5):  35 functions, 3.7e-08
+   (   10, 4/5):  12 functions, 1.9e-06
+   (   10, 5/2):  12 functions, 4.2e-08
+   (   40, 4/5):  12 functions, 2.1e-06
+   (   40, 5/2):  12 functions, 4.6e-06
+   (  160, 4/5):  12 functions, 1.9e-06
+   (  160, 5/2):  12 functions, 5.5e-06
+   (  640, 4/5):  12 functions, 1.7e-05
+   (  640, 5/2):  12 functions, 1.1e-06
+   ( 2560, 4/5):  12 functions, 3.5e-04
+   ( 2560, 5/2):  12 functions, 2.2e-04
+
+2. lowest omega 0.042087, highest 9.158e+06
+   Thomas-Reiche-Kuhn (2/3) sum w/omega = 1.99938700   (2 for a complete basis)
+   sum w = <P^2>_N = 4.36528097
+   closure of the new vector, -3 sum alpha beta / s = 42.528363   (A_2 of rule A2: 42.692780)
+   the same with the quadrature b: 42.529521
+
+3. <4 pi (delta_1 + delta_2)> = 33.184149487 (exact for this state), B_2 = -187.717897, C_2 = 132.736598
+   k         k P_L2(k)      A2+B2/sqrt k+C2 ln k/k k (difference)
+   0.01      0.060103       -62961.948537          629.6201
+   0.1       0.587870       -3607.296450           360.7884
+   1         4.384956       -145.025117            149.4101
+   3         9.111604       -17.077513             78.5674
+   10        16.269532      13.894900              23.7463
+   30        23.180496      23.469116              -8.6586
+   100       29.731797      30.033736              -30.1939
+   300       34.234549      34.378551              -43.2006
+   1000      37.612909      37.673531              -60.6213
+   3000      39.583541      39.619781              -108.7200
+   10000     40.908926      40.937856              -289.3002
+   100000    42.079307      42.114445              -3513.8178
