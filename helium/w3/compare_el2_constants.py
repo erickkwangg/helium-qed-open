@@ -27,13 +27,16 @@ ROWS = [("A_2 (2^3S)", "el2_a2_23S.json", "rule", "row '$A_2$', column '2^3S'", 
         ("D_2 (2^3P)", "el2_d2_23P.json", "D2", "row '$D_2$', column '2^3P'", "2^3P")]
 
 
-def main():
+def table(rows, title, outfile):
+    """Compare rows (name, file, key or key path, location in Table 1, state) and write the table."""
     targets = compare_w2.load_targets()
-    lines = ["W3 step 3: large-k constants of P_L2 against YPP18 Table 1 (section 2 rule; estimates)", "",
+    lines = [title, "",
              "%-12s %-16s %-9s %-16s %-10s %-11s %-9s %s" % ("quantity", "ours", "u(ours)", "reference", "u(ref)",
                                                             "difference", "U", "verdict")]
-    for name, file, key, location, state in ROWS:
-        rule = json.loads((HERE / file).read_text())[key]
+    for name, file, key, location, state in rows:
+        rule = json.loads((HERE / file).read_text())
+        for part in (key if isinstance(key, tuple) else (key,)):
+            rule = rule[part]
         if rule["value"] is None:
             lines.append("%-12s the rule gives no value: %s" % (name, rule["why"]))
             continue
@@ -45,8 +48,13 @@ def main():
             name, ours, u, rec["value"], ("%.1e" % uref) + (" *" if how != "printed" else ""), ours - ref, u + uref, v))
     lines.append("  * no printed uncertainty: half a unit of the last printed digit")
     text = "\n".join(lines) + "\n"
-    (HERE / "compare_el2_constants_output.txt").write_text(text)
+    (HERE / outfile).write_text(text)
     print(text)
+
+
+def main():
+    table(ROWS, "W3 step 3: large-k constants of P_L2 against YPP18 Table 1 (section 2 rule; estimates)",
+          "compare_el2_constants_output.txt")
 
 
 if __name__ == "__main__":

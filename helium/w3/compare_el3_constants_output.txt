@@ -1,0 +1,6 @@
+W3: large-k constants of P_L3 against YPP18 Table 1 (section 2 rule; estimates)
+
+quantity     ours             u(ours)   reference        u(ref)     difference  U         verdict
+F_3 (2^3S)   2.121589807      8.9e-16   2.121589807      5.0e-10 *  1.54e-10    5.0e-10   agree
+F_3 (2^3P)   2.079835929      1.1e-12   2.079835929      5.0e-10 *  9.11e-11    5.0e-10   agree
+  * no printed uncertainty: half a unit of the last printed digit
