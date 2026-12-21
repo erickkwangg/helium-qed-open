@@ -4,7 +4,9 @@ Every number is an **estimate**.
 
 Why. Rule A2 (el2_helium.py) evaluates A_2 = (1/2) [<p1^4 + p2^4> + cross + K] with <p1^4 + p2^4> as the
 integral of (lap_1 psi)^2 + (lap_2 psi)^2, which converges slowly (steps +5.2e-4 and -2.8e-5 from Omega = 6
-to 8 to 10), while cross = <(lap_1 + lap_2) psi| d_1.d_2 psi> and K = <d psi|K|d psi> move by 2e-8 and less.
+to 8 to 10), while cross = <(lap_1 + lap_2) psi| d_1.d_2 psi> and K = <d psi|K|d psi> move by 2e-8 and less
+from Omega = 8 to 10 (corrected in run 2: the sentence did not say which step; from 6 to 8 they move by
+-2.4e-6 and -6.8e-7).
 A_2 is subtracted from k P_L2(k) over the whole range of k, so its error is multiplied by the largest k used.
 
 Route. For an eigenstate (p1^2 + p2^2) psi = 2 (E - V) psi, so, as in YPP18's printed A_2 (line 781),

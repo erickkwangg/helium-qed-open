@@ -66,7 +66,8 @@ def steep_check(st, args):
     bx = gradient_vector(pb, st.basis, st.x)
     bxf = np.array([float(bx[i, 0].mid()) for i in range(len(pb))])
     extra = steep_breaks(args.ladder, args.reach)
-    lines = [f"Trial C: 2^3S Omega_S = {args.omega_s}, {len(pb)} steep 3P functions, ladder {args.ladder}, order {args.order}",
+    lines = [f"Trial C (reach {args.reach:g}): 2^3S Omega_S = {args.omega_s}, {len(pb)} steep 3P functions, ladder {args.ladder}, "
+             f"order {args.order}",
              f"extra break points of the middle variable: {len(extra)} radii from {extra[0]:.3g} to {extra[-1]:.3g}",
              "largest |b(quadrature) - b(exact)| / largest |b| per exponent pair:",
              "   %-14s %-12s %-12s" % ("pair", "H5's rule", "steep rule")]
@@ -77,16 +78,18 @@ def steep_check(st, args):
         t = time.time()
         vec = el2.source_vectors(st, pb, n=args.order, rule=rule)
         res[name] = (vec, time.time() - t, (2 * len(el2.qd.triangle_rule(args.order)[0])) if rule is None else rule[0].size)
-    if args.skip_h5:
-        res["h5"] = res["steep"]
     report = {}
     for key in sorted({(str(f.alpha), str(f.beta)) for f in pb}, key=lambda t: (float(eval(t[0])), t[1])):
         idx = [i for i, f in enumerate(pb) if (str(f.alpha), str(f.beta)) == key]
-        errs = [float(np.max(np.abs(res[n][0]["b"][idx] - bxf[idx])) / np.max(np.abs(bxf[idx]))) for n in ("h5", "steep")]
-        da = float(np.max(np.abs(res["steep"][0]["a"][idx] - res["h5"][0]["a"][idx])) / np.max(np.abs(res["steep"][0]["a"][idx])))
-        report[f"{key[0]}, {key[1]}"] = {"b_h5": errs[0], "b_steep": errs[1], "a_h5_minus_steep_rel": da}
-        lines.append("   (%5s, %3s)   %-12.1e %-12.1e   a_N moves by %.1e" % (key[0], key[1], errs[0], errs[1], da))
-    lines.append(f"points: H5's rule {res['h5'][2]}, steep rule {res['steep'][2]}; seconds {res['h5'][1]:.0f} and {res['steep'][1]:.0f}")
+        err = {n: float(np.max(np.abs(res[n][0]["b"][idx] - bxf[idx])) / np.max(np.abs(bxf[idx]))) for n in res}
+        if "h5" in res:
+            da = float(np.max(np.abs(res["steep"][0]["a"][idx] - res["h5"][0]["a"][idx])) / np.max(np.abs(res["steep"][0]["a"][idx])))
+            report[f"{key[0]}, {key[1]}"] = {"b_h5": err["h5"], "b_steep": err["steep"], "a_h5_minus_steep_rel": da}
+            lines.append("   (%5s, %3s)   %-12.1e %-12.1e   a_N moves by %.1e" % (key[0], key[1], err["h5"], err["steep"], da))
+        else:
+            report[f"{key[0]}, {key[1]}"] = {"b_steep": err["steep"]}
+            lines.append("   (%5s, %3s)   %-12s %-12.1e" % (key[0], key[1], "not run", err["steep"]))
+    lines.append("; ".join(f"{'H5 rule' if n == 'h5' else 'steep rule'}: {res[n][2]} points, {res[n][1]:.0f} s" for n in res))
     text = "\n".join(lines) + "\n"
     print(text)
     if args.out:
