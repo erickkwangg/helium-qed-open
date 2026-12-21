@@ -3,7 +3,7 @@
 
     python helium/w3/compare_el2_constants.py      # writes helium/w3/compare_el2_constants_output.txt
 
-Run only after el2_a2_23S.json and el2_d2_23S.json are committed and pushed (rule R0 of NOTES.md). A_2 and
+Run only after el2_a2_23S.json, el2_d2_23S.json and el2_d2_23P.json are committed and pushed (rule R0 of NOTES.md). A_2 and
 D_2 are intermediate rows of the preregistered E_L (NOTES.md section 2, "What is compared"), not the
 confirmatory total. B_2 and C_2 are multiples of <delta(r1) + delta(r2)> and have no row in Table 1.
 
@@ -22,7 +22,8 @@ sys.path.insert(0, str(HERE.parent / "w2"))
 import compare_w2  # noqa: E402
 
 ROWS = [("A_2 (2^3S)", "el2_a2_23S.json", "rule", "row '$A_2$', column '2^3S'", "2^3S"),
-        ("D_2 (2^3S)", "el2_d2_23S.json", "D2", "row '$D_2$', column '2^3S'", "2^3S")]
+        ("D_2 (2^3S)", "el2_d2_23S.json", "D2", "row '$D_2$', column '2^3S'", "2^3S"),
+        ("D_2 (2^3P)", "el2_d2_23P.json", "D2", "row '$D_2$', column '2^3P'", "2^3P")]
 
 
 def main():
