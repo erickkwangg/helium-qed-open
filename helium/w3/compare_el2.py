@@ -2,10 +2,14 @@
 """Task W3, step 3 (2^3S): compare our E_L2 (rule E2a, el2_23S.json) with the published values.
 
     python helium/w3/compare_el2.py      # writes helium/w3/compare_el2_output.txt
+    python helium/w3/compare_el2.py --rule b      # run 4: rule E2b, el2_23S_b.json -> compare_el2b_output.txt
 
 Run only after el2_23S.json is committed and pushed (rule R0 of NOTES.md). E_L2 is an intermediate row of the
 preregistered E_L (NOTES.md section 2, "What is compared"), not the confirmatory total. The value is a
 first-milestone estimate: the rule's docstring lists what its u does not cover.
+(Run 4 added the option --rule b for rule E2b of el2_rule_b.py, to be run only after el2_23S_b.json is pushed.
+The published number was already known when rule E2b was written; its docstring says so. Without the option the
+script does what it did in run 3.)
 
 Rule (PREREGISTRATION.md section 2): U = u(ours) + u(reference); agree if |ours - reference| <= U, disagree if
 > 3U, otherwise "in between". u(reference) is the printed uncertainty, or half a unit of the last printed digit
@@ -27,11 +31,16 @@ ROWS = [("E_L2 (2^3S)", "el2_23S.json", "YPP18", "row '$E_{L2}$', column '2^3S'"
 
 
 def main():
+    rule_b = sys.argv[1:] == ["--rule", "b"]
+    if sys.argv[1:] and not rule_b:
+        sys.exit("usage: compare_el2.py [--rule b]")
+    rows = [(n, "el2_23S_b.json" if rule_b else f, k, loc, st) for n, f, k, loc, st in ROWS]
     targets = compare_w2.load_targets()
-    lines = ["W3 step 3: E_L2 of 2^3S under rule E2a against the published values (section 2 rule; estimates)", "",
+    lines = ["W3 step 3: E_L2 of 2^3S under rule %s against the published values (section 2 rule; estimates)"
+             % ("E2b" if rule_b else "E2a"), "",
              "%-12s %-7s %-14s %-9s %-14s %-10s %-11s %-9s %s" % ("quantity", "source", "ours", "u(ours)", "reference",
                                                                 "u(ref)", "difference", "U", "verdict")]
-    for name, file, key, location, state in ROWS:
+    for name, file, key, location, state in rows:
         rule = json.loads((HERE / file).read_text())["rule"]
         if rule["value"] is None:
             lines.append("%-12s %-7s the rule gives no value: %s" % (name, key, json.dumps(rule.get("why"))[:300]))
@@ -45,7 +54,7 @@ def main():
             u + uref, v))
     lines.append("  * no printed uncertainty: half a unit of the last printed digit")
     text = "\n".join(lines) + "\n"
-    (HERE / "compare_el2_output.txt").write_text(text)
+    (HERE / ("compare_el2b_output.txt" if rule_b else "compare_el2_output.txt")).write_text(text)
     print(text)
 
 
