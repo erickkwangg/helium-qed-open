@@ -2958,3 +2958,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: The research chain has had no eligible task since H5 finished on 2026-12-18 at 07:39 UTC. With these entries it still has none until G2 is marked.
 - Next: The owner decides G2 from R3's, R3d's and R3c's tables. Then W3 starts. W3 will likely need a `needs-spark` sub-task for its large bases.
 - Status: done
+
+## 2026-12-21 19:00 UTC — owner G2 The competence gate: provisional pass (a gate decision, not a task)
+- Did: The competence gate is marked as passed, provisionally (G2 in `helium/TASKS.md`, D-016 in `DEVIATIONS.md`). The owner had seen the results and the AI assistant's recommendation, and told the assistant to do what it thinks best. The assistant recorded this decision on that instruction.
+- Found: Both quantities the gate names agree with the published values, in the lead's table and in the blind checker's. mα⁵: 3999.411 MHz (R3c's u 0.14) against 3999.431. mα⁶: 65.235 MHz against 65.235. Not settled by this: the possible errors in the 2016 recoil paper (the factor π, about 5.8 kHz, and the sign in E_iii, about 0.07 kHz), which are not part of the gate and wait for the expert; and the sharper mα⁵ comparison of R3a and R3b, which still need a local machine.
+- Next: W3, the relativistic Bethe logarithm, starts now. The outside expert must confirm the gate before anything is published. If there is no expert by 2027-02-14, the registered stop rule pauses the project.
+- Status: done

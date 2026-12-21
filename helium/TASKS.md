@@ -867,7 +867,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
 - Only the humans mark a gate or set a claim above `derived` (CLAUDE.md).
 
 ### G2 — The competence gate (the owner's decision) `gate`
-- Status: todo
+- Status: done (**provisional pass**, 2026-12-21, DEVIATIONS.md D-016: the outside expert has not judged it yet and must confirm it before anything is published)
 - Prerequisites: R3, R3c
 - Notes: added by the owner on 2026-12-18. Not an agent task: the tag `gate` makes the chain skip it (`tools/agent_preflight.py`), and W3 to W4 below wait until it is `done`. PREREGISTRATION.md section 4: mα⁵ (with the Bethe logarithm) and mα⁶ for 2³S agree with published values under the section 2 rule; the humans judge it, with the expert collaborator. The evidence: `helium/w2/gate_summary.txt` (R3, R3d), `helium/checks/r3c/compare_r3c.md` and `compare_mhz.md` (R3c), claims P-109, P-126, P-127. R3a and R3b would make the mα⁵ comparison sharper but are not required to judge it.
 - Do: the owner reads the evidence and decides. If the decision is made before the expert collaborator has judged it, record that in DEVIATIONS.md first. If the gate fails, the section 4 stop rule applies.
