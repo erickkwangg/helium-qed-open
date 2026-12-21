@@ -133,7 +133,9 @@ def potential_gradients(x1, x2, charge=Z):
 def moments(psi, grad, hess, x1, x2, charge=Z):
     """The six integrands (n,) : 3 t.t - 2 w.d, 3 t.S - 2 w.v, 3 S.S - 2 u.v, and u.d, w.v, psi (lap_1 + lap_2) psi."""
     t, S, w, u, d, v = pieces(psi, grad, hess, x1, x2, *potential_gradients(x1, x2, charge))
-    dot = lambda a, b: np.einsum("n...,n...->n", a, b)          # noqa: E731
+    # run 6: this line was np.einsum("n...,n...->n", a, b), which numpy rejects (an ellipsis that is summed away);
+    # no test of run 5 called `moments`, so the script failed on its first helium row. Same sum, written out.
+    dot = lambda a, b: np.sum(a * b, axis=tuple(range(1, a.ndim)))          # noqa: E731
     return {"m0": 3 * dot(t, t) - 2 * dot(w, d), "m1": 3 * dot(t, S) - 2 * dot(w, v),
             "m2": 3 * dot(S, S) - 2 * dot(u, v), "ud": dot(u, d), "wv": dot(w, v)}
 
