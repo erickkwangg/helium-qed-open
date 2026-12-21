@@ -161,3 +161,37 @@ def test_a2_one_electron_like_pieces(small):
     assert abs(row["norm_rel"]) < 1e-5 and abs(row["T_minus_exact"]) < 1e-4
     assert row["A2"] == pytest.approx(0.5 * (row["p4"] + row["cross"] + row["K"]), rel=1e-14)
     assert 40 < row["A2"] < 45                               # near <p^4>/2 of a 1s electron with Z = 2, 5 Z^4/2 = 40
+
+
+def test_d2_one_electron_limit():
+    """The reading of YPP18's printed D_2 in el2_d2.py: with the exact values of a hydrogen-like 1s state
+    (SymPy; the two-electron operators set to zero) the per-electron bracket is run 1's exact D_2 of
+    hydrogen_el.py, Z^6 (9 - ln(1024 Z^4)). <1/r^3> by its definition, gamma f(0) - int f' ln r dr."""
+    import el2_d2
+    import hydrogen_el as hel
+
+    r = sp.symbols("r", positive=True)
+    for Z in (1, 2, 3):
+        Zs = sp.Integer(Z)
+        dens = Zs**3 * sp.exp(-2 * Zs * r) / sp.pi                     # psi^2
+        f = 4 * sp.pi * dens                                           # <g> = int f g r^2 dr
+        q = dict.fromkeys(el2_d2.INPUTS, sp.Integer(0))
+        q["Q1"] = 4 * sp.pi * dens.subs(r, 0)
+        q["Q11"] = sp.integrate(f, (r, 0, sp.oo))
+        q["Q56"] = sp.EulerGamma * f.subs(r, 0) - sp.integrate(sp.diff(f, r) * sp.log(r), (r, 0, sp.oo))
+        dpsi2 = Zs**2 * dens                                           # |grad psi|^2
+        q["Q22"] = sp.integrate(4 * sp.pi * dpsi2, (r, 0, sp.oo))      # <p (1/r^2) p>
+        got = el2_d2.d2_per_electron(-Zs**2 / 2, Zs, q, sp.log(2))
+        want = hel.constants(Z)[2]["D"]
+        assert sp.simplify(sp.expand_log(got - want, force=True)) == 0
+        assert abs(float(got - Zs**6 * (9 - sp.log(1024 * Zs**4)))) < 1e-12
+
+
+def test_d2_budget_is_linear():
+    """The coefficients of rule D2 reproduce the value: D_2 = sum coefficient * input (the formula is linear)."""
+    import el2_d2
+
+    out = el2_d2.helium_constants("2^3S")
+    total = sum(v["coefficient"] * v["value"] for v in out["inputs"].values())
+    assert total == pytest.approx(out["D2"]["value"], rel=1e-12)
+    assert out["D2"]["u"] == pytest.approx(sum(out["D2"]["budget"].values()), rel=1e-12)
