@@ -237,3 +237,34 @@ def test_f3_one_electron_limit():
         Zs = sp.Integer(Z)
         got = el3_f3.f3(-Zs**2 / 2, Zs, Zs / 2, sp.Integer(0))     # 2 Q53 stands for <1/r> = Z; no second electron
         assert sp.simplify(got - hel.constants(Z)[3]["F"]) == 0
+
+
+def test_g3_integrand_against_sympy():
+    """el3_g3.g3_integrand at random points against (1/5) d_1^i psi (2 delta^ij r^2 - r^i r^j) d_2^j psi from
+    SymPy derivatives in Cartesian coordinates; and it vanishes when psi does not depend on electron 2."""
+    import el3_g3
+    from hessian import cartesian_derivatives
+
+    s_prims = [_prim(1, 0, 1, "5/2", "4/5"), _prim(0, 2, 2, "3/2", "1")]
+    xs = [0.7, -0.3]
+    rng = np.random.default_rng(5)
+    r1 = rng.uniform(0.3, 2.0, 6)
+    r2 = rng.uniform(0.3, 2.0, 6)
+    r12 = np.abs(r1 - r2) + rng.uniform(0.1, 0.9, 6) * (r1 + r2 - np.abs(r1 - r2))
+    v1, v2, _ = qd.frame(r1, r2, r12)
+    pts = np.concatenate([v1, v2], axis=1)
+    X, psi = _cartesian(s_prims, xs, "S")
+    c1, c2 = X[:3], X[3:]
+    rv = [u - v for u, v in zip(c1, c2)]
+    rr2 = sum(t**2 for t in rv)
+    expr = sum(sp.diff(psi, c1[i]) * (2 * (1 if i == j else 0) * rr2 - rv[i] * rv[j]) * sp.diff(psi, c2[j])
+               for i in range(3) for j in range(3)) / 5
+    want = sp.lambdify(X, expr, "mpmath")
+    ev = Evaluator2(_Toy(s_prims, xs).float_coefficients())
+    _, grad, _ = cartesian_derivatives(ev, "S", r1, r2, r12)
+    got = el3_g3.g3_integrand(grad[:, 0], r1, r2, r12)
+    for n in range(6):
+        assert got[n] == pytest.approx(float(want(*pts[n])), rel=1e-9, abs=1e-12)
+    one = np.zeros((6, 6))
+    one[:, :3] = rng.normal(size=(6, 3))                       # a gradient with no electron-2 part
+    assert np.all(el3_g3.g3_integrand(one, r1, r2, r12) == 0)
