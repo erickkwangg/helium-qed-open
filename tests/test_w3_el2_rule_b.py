@@ -131,7 +131,7 @@ def test_explore_fit_with_p_held(monkeypatch):
     assert abs(E - truth["E"]) < 1e-9 and resid < 1e-9
     E2, resid2 = ex.fit_p_fixed(None, None, truth["p"] + 1.0)
     assert 0.005 < E2 - truth["E"] < 0.02 and resid2 > 1e-5     # p off by 1 shifts E by about 0.010
-    assert set(ex.BASES.values()) <= {"S10_P6", "S10_P7", "S8_P6", "S8_P5", "S8_P6_r12"}
+    assert set(ex.BASES.values()) <= {"S10_P6", "S10_P7", "S8_P6", "S8_P5", "S8_P6_r12", "S8_P6_low"}
 
 
 def test_family_options_of_run_4():

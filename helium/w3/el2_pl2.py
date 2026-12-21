@@ -163,6 +163,8 @@ def build(args):
     ladder = ladder + [str(5120 * 2 ** j) for j in range(1, args.extra + 1)]
     if args.low:                      # run 4 (exploratory): a rung at 5, below the ladder's first exponent
         ladder = ["5"] + ladder
+    if args.rung:                     # run 4 (exploratory): any further rungs, sorted into the ladder
+        ladder = sorted(set(ladder) | set(args.rung), key=lambda k: float(eval(k)))
     spectators = ("4/5", "5/2") + tuple(args.spectator)
     pb = family_basis(args.omega_p, ladder, args.amax, args.cmax, spectators, args.xchannel)
     N = len(pb)
@@ -301,6 +303,7 @@ def main():
     b.add_argument("--ladder", choices=("dense", "half"), default="dense")
     b.add_argument("--extra", type=int, default=0, help="so many more rungs above 5120, each twice the last (run 4)")
     b.add_argument("--low", action="store_true", help="one more rung at 5, below the ladder (run 4, exploratory)")
+    b.add_argument("--rung", action="append", default=[], help="one more rung, e.g. 7/2 (run 4, exploratory)")
     b.add_argument("--spectator", action="append", default=[], help="one more spectator exponent (run 4, exploratory)")
     b.add_argument("--xchannel", action="store_true", help="the steep pairs in the other order too (run 4, exploratory)")
     b.add_argument("--amax", type=int, default=1)

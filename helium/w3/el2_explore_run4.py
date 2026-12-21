@@ -34,6 +34,7 @@ import el2_rule as e2a  # noqa: E402
 BASES = {"S10_P7": "S10_P6", "S10_P8": "S10_P7", "S12_P6": "S10_P6", "S8_P7": "S8_P6", "S8_P6_a2": "S8_P6",
          "S8_P6_c2": "S8_P6", "S8_P6_half": "S8_P6", "S8_P6_r12": "S8_P6", "S8_P6_r14": "S8_P6_r12",
          "S10_P7_a2_r12": "S10_P7", "S8_P6_low": "S8_P6", "S8_P6_sp4": "S8_P6", "S8_P6_x": "S8_P6",
+         "S8_P6_low3": "S8_P6_low", "S8_P6_low_a2": "S8_P6_low",
          "S8_P5_a2": "S8_P5", "S8_P5_half": "S8_P5", "S8_P6": "S8_P5"}
 
 
