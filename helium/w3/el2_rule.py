@@ -202,13 +202,33 @@ def load_constants():
     return c, cu
 
 
+def survey(rows, c, out=None):
+    """E0(K) and the four fits for every row present (a table for the notes; applies no rule)."""
+    Ks = [50, 100, 200, 300, 500, 1000, 2000, 3000, 5000]
+    L = ["E0(K) = (4/3 pi) [F_N(K) + rho T_H(K)] and its extrapolations (el2_rule.py), every stored row; estimates",
+         "%-14s %5s" % ("row", "N_P") + "".join("%10g" % K for K in Ks) + "   L on M    Q on M    L on lo   L on hi   resid"]
+    for name, r in rows.items():
+        f = {k: fit(r, c, g, form)[0] for k, (g, form) in {"LM": ("M", "L"), "QM": ("M", "Q"), "Llo": ("lo", "L"),
+                                                           "Lhi": ("hi", "L")}.items()}
+        L.append("%-14s %5d" % (name, r["N_P"]) + "".join("%10.4f" % e0(r, K, c) for K in Ks)
+                 + "  %9.4f %9.4f %9.4f %9.4f  %.0e" % (f["LM"], f["QM"], f["Llo"], f["Lhi"],
+                                                       max(abs(v) for v in fit(r, c)[2])))
+    text = "\n".join(L) + "\n"
+    print(text)
+    if out:
+        pathlib.Path(out).write_text(text)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", default=str(HERE / "el2_pl2_rows"))
     ap.add_argument("--out")
+    ap.add_argument("--survey", action="store_true", help="only the table of E0(K) and fits of every row")
     args = ap.parse_args()
     rows = {p.stem: json.loads(p.read_text()) for p in sorted(pathlib.Path(args.rows).glob("*.json"))}
     c, cu = load_constants()
+    if args.survey:
+        return survey(rows, c, args.out)
     res = apply_rule(rows, c, cu)
     out = {"state": "2^3S", "quantity": "E_L2 (alpha^7 m; YPP18 label eqL2)", "rule": res,
            "constants": c, "constants_u": cu, "rho": el2_tail.rho(c["B2"]), "E_L2_He+": float(el2_tail.el2_hydrogen()),

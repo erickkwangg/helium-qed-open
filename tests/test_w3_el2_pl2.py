@@ -115,3 +115,44 @@ def test_family_and_radii():
     r = el2_pl2.steep_radii(el2_pl2.LADDER)
     assert math.isclose(r[0], 0.5 / 5120) and r[-1] <= 6.4 < 2 * r[-1]
     assert all(math.isclose(b / a, 2) for a, b in zip(r, r[1:]))
+
+
+def test_hydrogen_tail_pieces():
+    """el2_tail: T_H(K1) - T_H(K2) equals an independent integral of w_H (Gauss-Legendre in ln k), the constants
+    are run 1's exact ones, and F_H(oo) - F_H(K) falls as the first tail term 2 c3 / sqrt(K) says it must."""
+    import el2_tail
+    c = el2_tail.hydrogen_constants()
+    assert math.isclose(c["A"], 40.0) and math.isclose(c["B"], -128 * math.sqrt(2)) and math.isclose(c["C"], 128.0)
+    assert math.isclose(c["D"], 576 - 896 * math.log(2))
+    x, w = np.polynomial.legendre.leggauss(48)
+    lo, hi = math.log(200.0), math.log(1000.0)
+    t = 0.5 * (hi - lo) * x + 0.5 * (hi + lo)
+    direct = float(np.sum(0.5 * (hi - lo) * w * np.exp(t) * np.array([el2_tail.w_hydrogen(math.exp(v)) for v in t])))
+    assert abs((el2_tail.t_hydrogen(200.0) - el2_tail.t_hydrogen(1000.0)) - direct) < 1e-9
+    assert abs(el2_tail.t_hydrogen(1000.0, 40) - el2_tail.t_hydrogen(1000.0, 32)) < 1e-10
+    c3 = 2**7 * math.sqrt(2) * (math.pi**2 / 6 - 1)                 # run 1, hydrogen_tail_forms.py
+    r4, r5 = (math.sqrt(K) * el2_tail.t_hydrogen(K) / 2 for K in (1e4, 1e5))
+    assert c3 < r5 < r4 < 1.2 * c3
+
+
+def test_rule_fit_and_missing_rows(monkeypatch):
+    """el2_rule: the fit of form L returns the constant of synthetic data of that form; form Q does the same for
+    its own form; and the rule gives no value when a row is missing."""
+    import el2_rule
+    truth = {"E": 335.0, "p": 30.0, "q": -7.0, "s": -15.0}
+
+    def fake(row, K, c):
+        x = K ** -0.5
+        if row == "L":
+            return truth["E"] - truth["p"] * x - x * x * (truth["q"] + truth["s"] * math.log(K))
+        return truth["E"] - truth["p"] * x - truth["q"] * x * x - 400.0 * x**3
+
+    monkeypatch.setattr(el2_rule, "e0", fake)
+    for grid in ("M", "lo", "hi"):
+        E, coef, resid = el2_rule.fit("L", None, grid, "L")
+        assert abs(E - truth["E"]) < 1e-8 and max(abs(v) for v in resid) < 1e-9
+        assert abs(coef[1] - truth["p"]) < 1e-6 and abs(coef[3] - truth["s"]) < 1e-5
+    assert abs(el2_rule.fit("Q", None, "M", "Q")[0] - truth["E"]) < 1e-8
+    out = el2_rule.apply_rule({}, {}, {})
+    assert out["value"] is None and set(out["why"]["missing rows"]) == set(el2_rule.NEED.values())
+    assert el2_rule.GRIDS["M"] == [200, 300, 500, 700, 1000, 1500, 2000]
