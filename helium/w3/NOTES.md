@@ -10,6 +10,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 - Run 2 (2026-12-21, GitHub Actions): step 3 started with E_L2 of 2³S: the current operator, the four large-k constants A₂, B₂, C₂, D₂ under rules and compared, the source vector over a ³P basis with tests, and two first-look trials of the response. No value of E_L2 yet (section 10).
 - Run 3 (2026-12-21, GitHub Actions): a fast evaluator for the source vector, a production driver for P_L2(k), trial D, and rule E2a: **E_L2(2³S) = 335.849 (u 0.39), a first-milestone estimate; it agrees with the published 335.8675(36)** (section 11). Not yet: the second milestone, the no-repulsion test, 2³P, E_L3, E_L1.
 - Run 4 (2026-12-21, GitHub Actions): rule E2b, with each direction of the ³P basis measured at a base converged in the others: **E_L2(2³S) = 335.855 (u 0.159); it agrees with the published 335.8675(36)**; β_L2 = 16.9629 (u 0.0075) agrees with YPP22b's 16.963 35 (section 12). The second milestone (u ≤ 0.035) is not reached. Exploratory rows afterwards: the ladder lacks a rung below 10 (one at 5 does what a ≤ 2, half steps, Ω_P or the ladder top do, with 40 functions; with it every extension adds 0.002 or less), and u would be 0.22 with the two directions the rule left out. Not yet: the no-repulsion test, 2³P, E_L3, E_L1.
+- Run 5 (2026-12-21, GitHub Actions): rule E2c, on the family with the rung at 5 and the ladder to 20 480, every named direction measured on it: **E_L2(2³S) = 335.8601 (u 0.0234); it agrees with the published 335.8675(36)**; β_L2 = 16.963 12 (u 0.0011) agrees with YPP22b's 16.963 35; the second milestone (u ≤ 0.035) is reached for E_L2 of 2³S (section 13). For E_L3: B₃, C₃ and **D₃ of both states (1175.043 930 6 and 1121.203 046 8), which agree with YPP18 Table 1**; a script and a rule for A₃ as a moment (tested on hydrogen; no helium row yet). Not yet: the no-repulsion test, A₃, the rows of E_L3, E_L1, 2³P.
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -393,3 +394,97 @@ By-product, not a printed number: E_L2(He 2³S) − E_L2(He⁺ 1s) = 335.855 −
 3. **To go below 0.03 in E_L2: the tail's leading coefficient.** The extrapolation must find p, and one unit of p is 0.010 in E_L2. A derivation of helium's k^(−3/2) coefficient (the short-distance expansion one order beyond D₂, in SymPy; hydrogen's 2⁷√2(π²/6 − 1) at Z = 2 is the check) would fix p. It would help E_L3 and E_L1 as well.
 4. **The no-repulsion test** (section 9f, item 3) is still open and is a condition for W3's final E_L2. It needs the hydrogen-like 2s response.
 5. Then E_L1, 2³P (A₂ of 2³P needs the three-component form; intermediate states ³S, ³Pᵉ, ³D), steps 5 and 6. No `needs-spark` sub-task is open; open W3a only if a row does not fit 30 minutes.
+
+## 13. Run 5 (2026-12-21, GitHub Actions run 50918622241): rule E2c for E_L2 of 2³S on the repaired basis; D₃ of E_L3; a route to A₃
+
+**Order kept (rule R0).**
+
+| Step | Commit | Time (UTC) |
+|---|---|---|
+| Rule E2c, in the docstring of `el2_rule_c.py` | 7ff19c2 | pushed 22:56:04 |
+| Its ten new rows started; the last one stored | | 22:56:27; 23:41:27 |
+| Rule D3 for B₃, C₃, D₃, in the docstring of `el3_d3.py` (no helium D₃ formed) | 254aae8 | pushed 23:02:28 |
+| D₃, B₃, C₃ of 2³S and 2³P | f948de9 | pushed 23:02:36 |
+| `compare_el3_constants.py`, run once on the new rows | 42cbaed | 23:02:47 |
+| Rule A3 with its script and tests (`el3_a3.py`); no helium row | cfc4866 | pushed 23:15 |
+| Rule E2c applied, once; the value, `el2_23S_c.json` | c56baba | 23:41:31; pushed 23:42:03 |
+| `compare_el2.py --rule c`, run once; β_L2, `el2_beta_23S_c.json` | 00c20be | 23:42:10; pushed 23:42:19 |
+| `compare_el2_beta.py --rule c`, run once | 6e1607f | 23:42:26 |
+
+**What I knew.** The published E_L2 (335.8675(36)), both earlier values and comparisons (−0.018, −0.012), YPP22b's β_L2, and the extrapolated value of every row of runs 3 and 4, among them the five rows of the repaired family at Ω_S = 8 (335.878 to 335.880) and the step from Ω_S = 8 to 10 (−0.0197). So I could predict the outcome, and the rule's docstring says so before any row: a value near 335.860 and u between 0.03 and 0.05. For that reason rule E2c makes no new choice in the estimator (E0(K), the forms L and Q, the three grids, the guards are rule E2a's and E2b's, imported unchanged) and does not shift the value by any step. Until all ten rows were stored I looked only at their built-in checks, sum rules and timings. Of YPP18's Table 1, I had not seen D₃ of either state; A₃ of 2³S I knew to five digits from run 1's notes (−49.768).
+
+**13a. Rule E2c** (`el2_rule_c.py`, `el2_23S_c.json`). The family: run 3's, with a rung at exponent 5 below the ladder and the rungs 10 240 and 20 480 above it (13 exponents). Value: the row S10/P7 on that family (N_P = 864). Base of the direction steps: W, the row S10/P6 on that family (N_P = 688), which differs from the value's row by one step in Ω_P. Each step enters u whole and doubled, and the value is not shifted.
+
+| Term of u | Rows | Step (signed) | In u |
+|---|---|---|---|
+| (a) Ω_P | V − W (Ω_P 6 → 7) | +0.0005 | 0.0010 |
+| (b) Ω_S | W at Ω_S = 12 − W | +0.0005 | 0.0010 |
+| (c) quadrature order | S8/P5 at order 10 against 8 (run 3) | | 3 × 10⁻⁷ |
+| (d) powers a | W with a ≤ 2 − W | +0.0007 | 0.0014 |
+| (e) ladder density | W with the half-step ladder − W | +0.0011 | 0.0022 |
+| (l) low end | W with rungs at 7/2 and 7 − W | +0.0005 | 0.0010 |
+| (t) ladder top | W − W without the rungs 10 240 and 20 480 | +0.0012 | 0.0025 |
+| (r) powers of r₁₂ | W with c ≤ 2 − W | +0.0003 | 0.0005 |
+| (x) 'x' channel | W with the steep pairs in the other order − W | +0.0006 | 0.0011 |
+| (s) spectator | W with a third spectator exponent 4 − W | +0.0003 | 0.0006 |
+| (f) tail forms and grids | spread of 335.8601, 335.8507, 335.8593, 335.8602 on V | | 0.0095 |
+| (g) constants | A₂, B₂, C₂, D₂ moved by their u | | 0.0025 |
+
+**E_L2(2³S) = 335.8601, u = 0.0234 (α⁷m; estimate).** Fit on V: p = 32.50, q = −2.5, s = −16.8; residuals below 1 × 10⁻⁵. All guards pass: check 1 at most 2.1 × 10⁻¹⁰, check 2 at most 4.4 × 10⁻¹¹ (the half-step row), check 3 at most 6.3 × 10⁻⁸ (the row with c ≤ 2; the limit is 10⁻⁷, so the double-precision diagonalization is near what this ladder allows); check C5's joint fit is inside its tolerances (A₂ −1.6 × 10⁻⁵, B₂ +0.004, C₂ −0.14, D₂ +1.1); with one constant free: A₂ +3.9 × 10⁻⁶, B₂ +2.3 × 10⁻⁴, C₂ +2.0 × 10⁻³, D₂ +2.0 × 10⁻². **The second milestone of section 5 (u ≤ 0.035) is reached for E_L2 of 2³S.** The rule's own prediction: the value near 335.860 (it is); u between 0.03 and 0.05 (it is smaller: on the repaired family the 'x' channel and c ≤ 2 add 0.0006 and 0.0003, where they had added 0.0052 and 0.0029 without the rung at 5). The rule's docstring lists what u does not cover: a second step in each direction and cross effects, a ladder beyond 20 480, other exponents for the bulk sets, the tail beyond the two fit forms, the double-precision diagonalization, and the no-repulsion test, which this value has not passed. So it is still not W3's final E_L2.
+
+Cost on the runner (four cores, three rows at a time): the ten rows took 45 minutes. From start to stored row: V (N = 864) 15 minutes, the 'x' row (N = 1208) 29 minutes, the half-step row (N = 1048) 23 minutes.
+
+**13b. Comparison** (`compare_el2.py --rule c`, `compare_el2c_output.txt`; `compare_el2_beta.py --rule c`, `compare_el2_beta_c_output.txt`; section 2 rule; an intermediate row of the preregistered E_L, not the confirmatory total; the published numbers were known when the rule was written).
+
+| Quantity | Ours | u | Reference | Difference | U | Verdict |
+|---|---|---|---|---|---|---|
+| E_L2 (2³S), rule E2c | 335.8601 | 0.0234 | 335.8675(36), YPP18 Table 1 and PYP21 Table 1 | −0.0074 | 0.0270 | agree |
+| β_L2 (2³S), rule BL2 on that value | 16.963 12 | 0.0011 | 16.963 35, YPP22b Table 1 (Z = 2) | −0.000 23 | 0.0011 | agree |
+
+β_L2 is the same quantity in YPP22b's convention (rule BL2 of run 4, unchanged; `el2_beta_23S_c.json`), not a second test. By-product, not a printed number: E_L2(He 2³S) − E_L2(He⁺ 1s) = 335.8601 − 313.6100 = 22.2501 (u 0.0234).
+
+**13c. What the rows show** (`el2_pl2_survey_run5.txt`, the table of every stored row; `el2_explore_run5.py`, `el2_explore_run5.txt`, an exploratory table made after both comparisons; neither changes the value or its u).
+
+1. *The basis is converged for this estimator.* Every step is upward and small, +0.0003 to +0.0012; their plain sum is +0.0057, and they overlap, so the whole is less. At fixed K the eight other rows with the ladder top differ from the value's row by at most 0.0001 at K = 2000, 0.0004 at K = 5000 and 0.0014 at K = 10⁴.
+2. *The largest term of u is now the form of the extrapolation.* Form Q (no logarithm) lies 0.0094 below form L on every row. The two windows of form L agree with the main one within 0.0008.
+3. *Higher windows (exploratory).* On K = 500 … 5000 the two forms differ by 0.0034 and give 335.857 to 335.861 (L) and 335.854 to 335.857 (Q); on K = 1000 … 10⁴ they meet within 0.0015 at 335.848 to 335.860, but there the rows no longer agree with one another (they differ by up to 0.004 at K = 2 × 10⁴): the basis does not follow that far.
+4. *Every variant lies below the published value*, by 0.007 (the rule's value) to about 0.02. The rule's verdict is "agree", inside U = 0.027, and nothing more is claimed. What could close the gap: the tail coefficient p, which the fit must find (32.50 on V; one unit is 0.010 in E_L2, so p = 33.2 would do it); functions that no row of the family has; or the reference. A derived p is the next step for E_L2 (13g, item 3).
+
+**13d. The constants B₃, C₃, D₃ of E_L3, both states** (`el3_d3.py`, `el3_d3_23S.json`, `el3_d3_23P.json`; rule D3 is rule D2's recipe; written while rule E2c's rows were being computed). YPP18's final D₃ (source lines 1107–1116) in Table 4's operators:
+
+D₃ = ⅕ {−3 Q6T + 16 Q10 + 2 [2Z Q62 − 20 X₁ + ¾ Z Q51 − 14 Z Q18 + (7E/2 − 83Z²/4 + 10Z² ln 2) Z Q1 + (7Z/2 − 23/6) Z Q3 − (7/4) Z Q4]},  X₁ = Z²[E Q11 + Z Q56 + Z Q15 − Q16 − Q21/2 − Q22/2],
+
+B₃ = 2√2 Z² (2 Q1), C₃ = −2Z³ (2 Q1). Here Q6T = ⟨4π p⃗ δ³(r) p⃗⟩ with p⃗ = (p⃗₁ − p⃗₂)/2 (line 1023), Q10 = ⟨1/r⁴⟩ (finite for a triplet), Q51 = ⟨4π p⃗₁ δ³(r₁) p⃗₁⟩ with the L = 0 rule (lines 1119–1122), Q62 = ⟨(1 − 3x²)/(r₁³ r)⟩; the tensor term 2Z(δⁱʲ/r₁³ − 3r₁ⁱr₁ʲ/r₁⁵) rⁱrʲ/r³ is 2Z times Q62's kernel. The reading is tested in SymPy: with the exact 1s values the formula gives run 1's exact D₃ = Z⁶(24 ln 2 + 16 ln Z − 10) at Z = 1, 2, 3 (`tests/test_w3_el3_d3.py`). u = Σ|coefficient| u(input); almost all of it is Q56 (64 × 1.0 × 10⁻⁵ for 2³S).
+
+| | 2³S | 2³P |
+|---|---|---|
+| D₃ | 1175.043 930 6 (u 6.7e-4) | 1121.203 046 8 (u 1.7e-3) |
+| B₃ | 375.435 716 497 (u 1.5e-9) | 357.950 099 3 (u 6.3e-7) |
+| C₃ | −530.946 282 069 (u 2.1e-9) | −506.217 885 0 (u 8.9e-7) |
+
+Compared after the numbers were pushed (`compare_el3_constants.py`, `compare_el3_constants_output.txt`; section 2 rule; intermediate rows; I had not seen Table 1's D₃):
+
+| Quantity | Ours | u | YPP18 Table 1 | Difference | U | Verdict |
+|---|---|---|---|---|---|---|
+| D₃ (2³S) | 1175.043 930 6 | 6.7e-4 | 1175.043 968 722(4) | −3.8e-5 | 6.7e-4 | agree |
+| D₃ (2³P) | 1121.203 046 8 | 1.7e-3 | 1121.202 870 92(12) | +1.8e-4 | 1.7e-3 | agree |
+
+So YPP18's printed D₃ is right as printed, and our reading of it is the published one. The one-electron limit cannot test the two-electron terms; the comparison does: for 2³S they contribute Q3 +11.78, Q4 −2.93, Q18 −0.127, Q10 +0.085, Q62 −0.028, Q6T −0.017, Q51 +0.006, each far above the difference. For E_L3 of 2³S the constants G₃, F₃ (run 2), B₃, C₃, D₃ are now in hand; A₃ is not.
+
+**13e. A₃, G₃ and F₃ as moments** (`el3_a3.py`, rule A3; `tests/test_w3_el3_a3.py`; **no helium row was computed**: the runner was busy with rule E2c's rows until the end of the run). YPP18's printed A₃ cannot be used as printed (P-134), so the script takes A₃ from the definition of P_L3 (label `eq:PL3c`) and the expansion G(k) = −1/k + (H − E)/k² − (H − E)²/k³ + …. With the real sources tⁱʲ = [Σ_a r_aʲ ∂_aⁱ ψ]⁽²⁾, wʲ = Σ_a (2r_a² ∂_aʲ − r_aʲ r⃗_a·∂⃗_a)ψ, dʲ = Σ_a ∂_aʲ ψ:
+
+k P_L3(k) = (k³/10)[3⟨t|G|t⟩ − 2⟨w|G|d⟩] − (k²/4)⟨L²⟩,  G₃ = −(1/10)[3⟨t|t⟩ − 2⟨w|d⟩] − ⟨L²⟩/4,  F₃ = (1/10)[3⟨t|S⟩ − 2⟨w|v⟩],  A₃ = −(1/10)[3⟨S|S⟩ − 2⟨u|v⟩],
+
+where S = (H − E)t, u = (H − E)w, v = (H − E)d are commutators on an eigenstate: Sⁱʲ = [Σ_a (−∂_aⁱ∂_aʲψ − r_aʲ(∂_aⁱV)ψ)]⁽²⁾, uʲ = Σ_a [−5∂_aʲψ − 3(r⃗_a·∂⃗_a)∂_aʲψ + r_aʲ∇_a²ψ − 2r_a²(∂_aʲV)ψ + r_aʲ(r⃗_a·∂⃗_aV)ψ], vʲ = −Z(r₁ʲ/r₁³ + r₂ʲ/r₂³)ψ. Tests (4, marked slow; they pass): the three commutators for a generic function and a generic potential (SymPy); the hydrogen-like 1s state gives G₃ = 0, F₃ = Z²/2 and A₃ = −3Z⁴ at Z = 1 and 2, run 1's exact values; the numpy forms of all six vectors against SymPy at random points for a function that is not an eigenfunction; the rule's logic. Rule A3 is rule A2's recipe (Ω = 6, 8, 10 at orders 8 and 10), with two more guards: the same rows' G₃ and F₃ must give back our values under rules G3 and F3.
+
+*A consequence for the E_L3 rows (my reading; the operator identity is elementary but is not yet tested in code; use it only after a test).* Because G = −1/k + (H − E)/k² + (H − E)G(H − E)/k², the same sources give k P_L3(k) − G₃k² − F₃k = (k/10)[3⟨S|G|S⟩ − 2⟨u|G|v⟩] exactly. So E_L3 can be computed like E_L2, from responses of S (a ³Dᵉ source) and of u, v (³Pᵒ sources) that tend to A₃, with no subtraction of the k² and k terms. That matters: G₃ is multiplied by K³/3 in the bracket of section 2, so rule G3's u of 1.9 × 10⁻⁸ would alone cost 11 in E_L3 at K = 2000.
+
+**13f. Mistakes and repairs in run 5.** (i) My cost estimate for rule E2c's rows was wrong again, the other way: I planned 25 minutes with three rows at a time; they took 45 minutes. Run 4's timings were for two rows at a time; three rows of four workers each on four cores slow every phase, and the 512-bit steps of the spectrum run on one core (the row with 1208 functions took 29 minutes). When rows left a core idle I started three queued rows by hand with the rule's commands, with a lock so that the queue would not start them again; no row was computed twice and none was changed. (ii) Because of that there was no time to compute rule A3's six rows; the rule and its tests are pushed, the value is not formed. (iii) `el3_d3.py`'s first draft cited four wrong source lines and wrote 7Z/2 − 23/6 in a clumsy form; both were corrected before the file was committed. (iv) Before rule D3 was pushed I ran its one-electron test (it forms no helium value); the test of the budget, which does form D₃, was first run after the values were pushed. (v) `el3_a3.py`'s docstring cited lines 311–321 for `eq:PL3c`; the formula ends at line 320. Corrected, with this note. (vi) The docstring of `el3_a3.py` says the rows were not run "in run 5"; that stays true.
+
+**13g. What the next run does (nothing below has been computed).**
+
+1. **A₃ of 2³S under rule A3** (`el3_a3.py`; three processes, one per Ω, a few minutes): the rows, the rule once, push, then `compare_el3_constants.py` with a row for A₃ (YPP18 Table 1). If a guard fails, the rule gives no value: write a new rule that says so. Then, as a second route and to settle P-134: YPP18's printed A₃ in the reading with −(4/5)(E − V)² and −2πZδ³(r_a) outside the factor 1/10, which needs four new first-order operators ([4(r⃗₁·r⃗₂)r² − 2(r⃗₁·r⃗)(r⃗₂·r⃗)]/(r₁³r₂³), (p⃗₁ × p⃗₂)², the p₂ K p₂ form of line 901, (r⃗₁·r⃗)/(r₁³ r)).
+2. **E_L3 rows for 2³S.** By 13e the quantity to integrate is (k/10)[3⟨S|G|S⟩ − 2⟨u|G|v⟩], which tends to A₃ (test the identity first, on a small basis, against the direct form with the k² and k terms subtracted). Sources: u and v over the ³P family of `el2_pl2.py` (with the rung at 5), S over a ³D basis (`helium/w2/de_states.py`; check that it holds both kinds of D functions, r₁ⁱr₁ʲ and r₁ⁱr₂ʲ), each by `el2_lean.py`'s method with new point vectors; v is as singular as 1/r_a² at a nucleus, so test the quadrature on it. The tail: He⁺'s P_L3 from run 1's code scaled by ρ, as `el2_tail.py` does. Then rule E3a, the value, the comparison.
+3. **E_L2 of 2³S further**, if wanted: u is now set by the fit forms (0.0095), the constants (0.0025) and the doubled direction steps (0.011 together). To go below 0.02: derive the k^(−3/2) coefficient of helium's w, which fixes p (the short-distance expansion one order beyond D₂, in SymPy; hydrogen's 2⁷√2(π²/6 − 1) at Z = 2 is the check); or fit on a window that reaches K = 5000 or more, which needs a ladder beyond 20 480 and so the eigenvalue step in higher precision (check 3 reached 6 × 10⁻⁸ here, against the guard's 10⁻⁷). A new rule must list this run's rows and the exploratory table of 13c as seen.
+4. **The no-repulsion test** (section 9f, item 3) is still open and is a condition for W3's final E_L2. It needs the hydrogen-like 2s response.
+5. Then E_L1, 2³P (A₂ and A₃ of 2³P need the three-component forms; intermediate states ³S, ³Pᵉ, ³D), steps 5 and 6. No `needs-spark` sub-task is open. Plan rows with this run's timings: on the runner, N = 864 takes 15 minutes and N = 1208 half an hour when three rows share the four cores; two at a time is faster per row.
