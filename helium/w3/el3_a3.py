@@ -4,7 +4,7 @@ quadrature. Run 5 (2026-12-21). Every number is an **estimate**.
 
 WHY. YPP18's printed formula for A_3 (arXiv:1808.00806v3, bethe_rel_v4.tex lines 893-905) does not have the right
 one-electron limit (run 1, NOTES.md 9d, claim P-134), so A_3 cannot be taken from it. This script does not use
-it. It takes A_3 from the definition of P_L3 (YPP18 label `eq:PL3c`, lines 311-321) and the expansion of the
+it. It takes A_3 from the definition of P_L3 (YPP18 label `eq:PL3c`, lines 311-320) and the expansion of the
 resolvent, G(k) = 1/(E - H - k) = -1/k + (H - E)/k^2 - (H - E)^2/k^3 + ...
 
 DEFINITIONS (real state psi; p = -i grad; sums over the electrons a = 1, 2; V = -Z/r1 - Z/r2 + 1/r):
