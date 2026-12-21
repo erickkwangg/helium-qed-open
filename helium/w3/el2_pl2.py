@@ -154,6 +154,8 @@ def build(args):
     t0 = time.time()
     st = solve_state("2^3S", args.omega_s)
     ladder = (LADDER_HALF if args.ladder == "half" else LADDER)[:args.rungs]
+    # run 4: rungs above 5120 by doubling (10240, 20480, ...); the extra radii of the quadrature follow the top
+    ladder = ladder + [str(5120 * 2 ** j) for j in range(1, args.extra + 1)]
     pb = family_basis(args.omega_p, ladder, args.amax, args.cmax)
     N = len(pb)
     print(f"2^3S Omega_S = {args.omega_s} (N = {len(st.basis)}), 3P basis Omega_P = {args.omega_p}, ladder to {ladder[-1]}, "
@@ -288,6 +290,7 @@ def main():
     b.add_argument("--omega-p", type=int, default=4)
     b.add_argument("--rungs", type=int, default=99, help="keep the first so many exponents of the ladder")
     b.add_argument("--ladder", choices=("dense", "half"), default="dense")
+    b.add_argument("--extra", type=int, default=0, help="so many more rungs above 5120, each twice the last (run 4)")
     b.add_argument("--amax", type=int, default=1)
     b.add_argument("--cmax", type=int, default=1)
     b.add_argument("--order", type=int, default=8)
