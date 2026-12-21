@@ -1,0 +1,14 @@
+W3 step 2: the one-electron limit against published values (section 2 rule; estimates)
+
+quantity               ours                       u(ours)    reference          u(ref)     difference  U         verdict
+beta_1(1S), JCP05      -3.268213212818024         3.1e-12    -3.26821321        1.0e-8     -2.82e-9    1.0e-8    agree
+beta_2(1S), JCP05      -40.64702669213634         3.1e-12    -40.64702669       1.0e-8     -2.14e-9    1.0e-8    agree
+beta_3(1S), JCP05      16.65533043017299          3.1e-12    16.65533043        1.0e-8     1.73e-10    1.0e-8    agree
+L(1S), JCP05           -27.25990947478137         9.4e-12    -27.25990948       1.0e-8     5.22e-9     1.0e-8    agree
+E_L(He+ 1S), PYP21     -785.1071343430543         3.0e-12    -785.107           0.0005 *   -0.000134   0.0005    agree
+  * no printed uncertainty: half a unit of the last printed digit
+
+Scaling law from Z = 1 to Z = 2 (no published number):
+  E_L1(Z=2): computed -41.32951859793384, from Z = 1 -41.32951859793384, difference 4.7e-16 (sum of u: 6.5e-11)
+  E_L2(Z=2): computed 313.6099931891797, from Z = 1 313.6099931891797, difference 2.73e-19 (sum of u: 6.5e-11)
+  E_L3(Z=2): computed -1057.3876089343, from Z = 1 -1057.3876089343, difference -4.06e-18 (sum of u: 6.5e-11)
