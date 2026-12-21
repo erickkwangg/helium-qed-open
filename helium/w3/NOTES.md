@@ -7,6 +7,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 ## 0. Status
 
 - Run 1 (2026-12-21, GitHub Actions): this plan (step 1 of the task), pushed before any row of W3 was computed. Then the start of step 2, the one-electron limit (section 9 says how far it got).
+- Run 2 (2026-12-21, GitHub Actions): step 3 started with E_L2 of 2³S: the current operator, the four large-k constants A₂, B₂, C₂, D₂ under rules and compared, the source vector over a ³P basis with tests, and two first-look trials of the response. No value of E_L2 yet (section 10).
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -146,3 +147,95 @@ So the definitions of section 2 are the published ones: the prefactors 2/3π and
 3. **The no-repulsion test** (section 5, item 5) needs the hydrogen-like 2s response as well. `hydrogen_el.Sturm` assumes sources e^(−Zr); for 2s the source exponent is Z/2 while the resolvent keeps Z, so the two roles of Z in `_series` (ν = Z/κ in s and q) and in the eigenvalue κ(n + l + 1) − Z must be separated. The 1s2s product state also has exchange terms between the two orbitals; derive them in code before comparing.
 4. **Then E_L3** (F₃ = ⟨E − V − 1/(5r)⟩ is a quick first check of the conventions; A₃ as in finding 1), **then E_L1**, then 2³P, step 5 with our own E_L(He⁺) = −785.107 134 343, step 6.
 5. Cost of step 2 for scale: one set of hydrogen rows (800 nodes in k: 20 panels of order 40, 256 bits) takes 1 to 2 minutes on the runner's 4 cores. Helium at the published accuracy will need the `needs-spark` sub-task of section 5; open it (W3a) when the first helium script exists.
+
+## 10. Run 2 (2026-12-21, GitHub Actions run 50884794779): E_L2 of 2³S begun; its four constants done; no E_L2 yet
+
+**Order kept (rule R0),** each rule in a docstring, pushed before its number, and each number pushed before `compare_el2_constants.py` ran on it:
+
+| Quantity | Rule pushed | Number pushed | Compared |
+|---|---|---|---|
+| A₂ of 2³S, direct (rule A2, `el2_helium.py`) | f94cff1 | 90ea120 | f15ab21 |
+| D₂, B₂, C₂ of 2³S (rule D2, `el2_d2.py`) | 76de8c6 | 417ccb0 | f088b40 |
+| D₂ of 2³P (the same rule D2) | 76de8c6 | 686711b | 78ffd21 |
+| A₂ of 2³S, second route (rule A2g, `el2_a2_global.py`) | e1a40d4 | 93cb942 | 960826b |
+| F₃ of 2³S and 2³P, for E_L3 (rule F3, `el3_f3.py`) | 2f42b7a | f796637 | 9157628 |
+
+**Two disclosures.** (i) I am not blind, and in this run I saw more than I meant to: a search of YPP18's source for "A_2", "D_2" and "E_{L2}" also printed the three lines of Table 1 with A₂, D₂ and E_L2 of both states, before any rule of this section was written. The rules use none of it, and D₂'s inputs were fixed by H3 and H5 before W3 began. (ii) Before rule A2 was pushed I ran one plumbing row outside it (Ω = 4, order 6: 42.6954) to see that the code runs.
+
+**10a. The operator** (`el2_helium.check_operator`, SymPy, a generic function of the six coordinates): i[H⁽⁴⁾, r₁ⁱ + r₂ⁱ] = −i Dⁱ with Dⁱ = ½ Σ_a ∂_aⁱ ∇_a² − ½ (δⁱʲ/r + rⁱrʲ/r³)(∂₁ʲ + ∂₂ʲ); the residual is 0 for each component, and not 0 with the other sign of the second term. So YPP18's second line of `eq:deltaj` is right, and for a real state P_L2(k) = Σᵢ ⟨Dⁱψ|G(k)|(∂₁ + ∂₂)ⁱψ⟩. (Section 9f wrote D with the opposite overall sign and a minus in front; the two are the same P_L2.)
+
+**10b. A₂ of 2³S, two routes.** A₂ = −⟨δj·P⟩ = ½ [⟨p₁⁴ + p₂⁴⟩ + cross + K], cross = ⟨(∇₁² + ∇₂²)ψ|∂₁·∂₂ψ⟩, K = ⟨∂ψ|(δ + r̂r̂)/r|∂ψ⟩ with ∂ = ∂₁ + ∂₂. On an exact eigenstate this is YPP18's printed A₂ (line 781).
+
+Rule A2 (direct; ⟨p₁⁴ + p₂⁴⟩ as ∫(∇₁²ψ)² + (∇₂²ψ)², H5's quadrature; guards: norm and ⟨T⟩ against the exact matrices):
+
+| Ω (N) | order | A₂ | ⟨p₁⁴ + p₂⁴⟩ | cross | K | norm − 1 | ⟨T⟩ − exact |
+|---|---|---|---|---|---|---|---|
+| 6 (118) | 8 | 42.692 536 822 | 83.670 592 103 | 0.031 239 475 | 1.683 242 067 | −3.6e-9 | 2.0e-8 |
+| 6 | 10 | 42.692 536 754 | 83.670 591 960 | 0.031 239 484 | 1.683 242 064 | −5.9e-12 | 3.7e-11 |
+| 8 (235) | 8 | 42.692 793 828 | 83.671 109 157 | 0.031 237 115 | 1.683 241 383 | −3.6e-9 | 2.0e-8 |
+| 8 | 10 | 42.692 793 759 | 83.671 109 014 | 0.031 237 124 | 1.683 241 381 | −6.0e-12 | 3.7e-11 |
+| 10 (411) | 8 | 42.692 779 783 | 83.671 081 087 | 0.031 237 099 | 1.683 241 379 | −3.6e-9 | 2.0e-8 |
+| 10 | 10 | **42.692 779 715** | 83.671 080 945 | 0.031 237 108 | 1.683 241 377 | −6.0e-12 | 3.7e-11 |
+
+Value 42.692 779 715, u = 2.8 × 10⁻⁵ (twice the step Ω 8 → 10, −1.40 × 10⁻⁵, plus the step in order, −6.8 × 10⁻⁸). Only ⟨p₁⁴ + p₂⁴⟩ is slow: from Ω = 8 to 10 it moves by −2.8 × 10⁻⁵, cross by −1.6 × 10⁻⁸ and K by −4 × 10⁻⁹.
+
+Rule A2g (second route): ⟨p₁⁴ + p₂⁴⟩ = 4⟨(E − V)²⟩ − 2⟨p₁²p₂²⟩ from our Table 4 values (Q53, Q7, Q11, Q12, Q13, Q8, Q27 of `helium/checks/h5/assemble_h5.json`), cross and K from the Ω = 10, order 10 row above. Value **42.692 780 165, u = 5.0 × 10⁻⁷** (mostly Q11: 16 × 1.9 × 10⁻⁸). It differs from the direct value by +4.5 × 10⁻⁷, inside the sum of the two u (the two routes agree only for the exact state, so this also measures the wave function). Why a second route: A₂ is subtracted from k P_L2(k) over the whole range of k, so in E_L2 its error is multiplied by (4/3π) times the largest k used; with k up to 10⁴ rule A2's u would alone cost 0.12 in E_L2, rule A2g's 0.002.
+
+**10c. D₂, B₂, C₂** (`el2_d2.py`): YPP18's final D₂ (lines 843–849) written in Table 4's operators, per electron and doubled: D₂ = 2{−(Z/4)Q62 − Z[(E/2 − Z²(5 − 3 ln 2)/2)Q1 + (3Z − 1)/6 Q3 − Q4/4] + Z²[E Q11 + Z Q56 + Z Q15 − Q16 − Q21/2 − Q22/2] + (Z/2)Q18}; B₂ = −√2 Z²(2Q1), C₂ = (Z³/2)(2Q1). The reading (the tensor term is −Q62's kernel; the Z³/r₁³ inside X₁ is the regularized ⟨1/r₁³⟩ = Q56) is tested in SymPy: with the exact 1s values the bracket gives run 1's exact D₂ = Z⁶(9 − ln(1024 Z⁴)) at Z = 1, 2, 3. u = Σ|coefficient| u(input); almost all of it is Q56 (16 × 1.0 × 10⁻⁵ for 2³S).
+
+| | 2³S | 2³P |
+|---|---|---|
+| D₂ | −53.768 700 5 (u 1.7e-4) | −50.260 490 1 (u 4.4e-4) |
+| B₂ | −187.717 858 248 | −178.975 049 637 |
+| C₂ | 132.736 570 517 | 126.554 471 261 |
+
+**10d. Comparison** (`compare_el2_constants.py`, `compare_el2_constants_output.txt`; section 2 rule; targets by location from `reference_values.yaml`). Intermediate rows of the preregistered E_L, not the confirmatory total. B₂ and C₂ have no row in Table 1.
+
+| Quantity | Ours | u | YPP18 Table 1 | Difference | U | Verdict |
+|---|---|---|---|---|---|---|
+| A₂ (2³S), rule A2 | 42.692 779 715 | 2.8e-5 | 42.692 780 038 | −3.2e-7 | 2.8e-5 | agree |
+| A₂ (2³S), rule A2g | 42.692 780 165 | 5.0e-7 | 42.692 780 038 | +1.3e-7 | 5.0e-7 | agree |
+| D₂ (2³S) | −53.768 700 493 | 1.7e-4 | −53.768 709 997(3) | +9.5e-6 | 1.7e-4 | agree |
+| D₂ (2³P) | −50.260 490 148 | 4.4e-4 | −50.260 445 50(9) | −4.5e-5 | 4.4e-4 | agree |
+
+So YPP18's printed A₂ and D₂ are right as printed (unlike A₃, P-134), and our reading of them is the published one.
+
+**F₃ of E_L3, ahead of its turn** (`el3_f3.py`, `compare_el3_constants.py`, `compare_el3_constants_output.txt`; section 9f had named it as a quick check of E_L3's conventions). F₃ = ⟨E − V − 1/(5r)⟩ = E + 2Z Q53 − (6/5) Q7 from H3's exact matrix values at Ω = 18, u = twice the step from Ω = 16 (rule F3; I had not seen Table 1's F₃). 2³S: 2.121 589 807 15 (the step is at the rounding of double precision, 9 × 10⁻¹⁶); 2³P: 2.079 835 929 09 (u 1.1 × 10⁻¹²). YPP18 Table 1: 2.121 589 807 and 2.079 835 929; both agree to the last printed digit (differences 1.5 × 10⁻¹⁰ and 9 × 10⁻¹¹, U 5 × 10⁻¹⁰). One-electron limit Z²/2, run 1's value (tested).
+
+**10e. The source vector and two first-look trials** (`el2_helium.source_vectors`, `pseudostates`, `pl2`; `el2_response_trial.py`; trials A and B are diagnostics with no rule: they give no value of E_L2 and are compared with nothing published).
+
+Over pstate.py's ³P functions Φ_N: a_N = ⟨Φ_N,i|Dⁱψ⟩ per component, with one derivative moved to Φ (−½ Σ_a ⟨∇_a·Φ_N|∇_a²ψ⟩ − ½⟨Φ_N,i|Kⁱʲ∂ʲψ⟩), by H5's quadrature; b_N = ⟨Φ_N,i|∂ⁱψ⟩ is exact in R3's `bethe_log.py` and also computed by the quadrature, which gives a direct measure of the quadrature error for every basis function. P_L2(k) = 3 aᵀ[(E − k)S − H]⁻¹b/(xᵀSx). Tests (`tests/test_w3_el2.py`, 10 tests): the commutator; every pointwise integrand against SymPy derivatives in Cartesian coordinates; b and the overlap matrix by quadrature against the exact rational ones; the p³ part of a_N, with its integration by parts, against exact radial integrals for functions without r₁₂; the one-electron limits of D₂, of the second route to A₂ and of F₃; the rule for steep functions.
+
+Trials (2³S at Ω = 8; ³P basis: bulk pairs (5/2, 4/5), (4/5, 5/2) to Ω_P = 4, plus steep pairs (κ, 4/5), (κ, 5/2) with a ≤ 1, c ≤ 1; order 8):
+
+| | Trial A: κ = 10, 40, 160 (N = 142) | Trial B: κ to 640, 2560 (N = 190) |
+|---|---|---|
+| Thomas–Reiche–Kuhn sum (2 if complete) | 1.999 387 | 1.999 387 |
+| closure −3Σαβ/s (→ A₂ = 42.692 78) | 42.194 5 | 42.528 4 |
+| quadrature b against exact b, bulk pairs | 4e-8, 1.4e-7 | the same |
+| the same, κ = 10 to 160 | 4e-8 to 5.5e-6 | the same |
+| the same, κ = 640; 2560 | | 1.7e-5; 3.5e-4 |
+| k [k P_L2 − A₂ − B₂/√k − C₂ ln k/k] at k = 30, 100, 300, 1000 | −8.7, −30.3, −44.3, −69.7 | −8.7, −30.2, −43.2, −60.6 |
+
+What they show. (1) The pipeline runs end to end and has the right shape: k P_L2 rises towards A₂, and the last row heads for D₂ = −53.8 plus terms of order k^(−1/2) until the basis runs out. (2) These bases are far too small: the last row should level off, and it does not. (3) **H5's quadrature does not resolve steep functions:** its first panel in the middle variable is 10⁻³ r wide, several decay lengths of e^(−κr₁) at κ ≥ 640. Trials C and C2 below repair this. (4) Cost: the vectors took 251 s (A) and 312 s (B) on the runner's 4 cores, almost all in `second_order.basis_fields`, which also builds Laplacians and full gradients that a_N does not use. At N ≈ 1000 and order 10 that is about an hour, over the 30-minute limit unless the basis is split into blocks or the evaluator is made lean.
+
+**Trials C and C2: a rule for steep functions** (`el2_helium.steep_rule`; `el2_response_trial.py --steep-check`; `el2_response_trial_c.txt`, `_c2.txt`; diagnostics on b_N only, the quantity with an exact value). `steep_rule` is H5's symmetric rule with extra break points of the middle variable at given radii; with none it is H5's rule point for point (tested). The radii are 2ʲ/(2κ_max), up to a multiple of the decay length of the least steep exponent. Largest error of b per exponent pair, relative to the largest b of the pair, at order 8, 2³S at Ω = 8:
+
+| pairs (κ, 4/5) and (κ, 5/2) | H5's rule | C: radii to 16/κ_min, κ = 160 to 2560 | C2: radii to 64/κ_min, κ = 10 to 2560 |
+|---|---|---|---|
+| κ = 10 | 1.9e-6, 4.2e-8 | | 3.7e-12, 1.6e-11 |
+| κ = 40 | 2.1e-6, 4.6e-6 | | 4.6e-12, 6.4e-12 |
+| κ = 160 | 1.9e-6, 5.5e-6 | 2.3e-7, 1.3e-6 | 8.9e-13, 3.9e-12 |
+| κ = 640 | 1.7e-5, 1.1e-6 | 2.1e-12, 3.2e-12 | 2.1e-12, 3.2e-12 |
+| κ = 2560 | 3.5e-4, 2.2e-4 | 1.2e-12, 3.5e-12 | 1.2e-12, 3.5e-12 |
+
+Trial C left 10⁻⁶ at κ = 160. My reading: its radii stopped at 16 decay lengths of that exponent, and about 10⁻⁵ of such an integral lies beyond, in one coarse panel. C2 is the test of that reading: it takes the radii to 64 decay lengths (16 radii, 17% more points), and b is then right to 2 × 10⁻¹¹ for every steep function. Between H5's rule and trial C's, a_N moved by up to 1.5 × 10⁻³ at κ = 2560 and 5.5 × 10⁻⁵ at κ = 640, so trial B had a_N wrong at that level for its steepest functions (at κ = 160, trial A's steepest, it moved by 2 × 10⁻⁶). a_N itself has no exact value, and its integrand is more singular than b's where the electrons meet; the production rule must also vary the order.
+
+**10f. Mistakes and repairs in run 2.** (i) The disclosure above: the search that printed Table 1's rows. (ii) My first launch of rule A2's rows lost one process (Ω = 10 at order 10, started in a detached subshell that ended with its parent); it was started again unchanged. (iii) My first tolerance in the test of b against the exact b (10⁻⁷ at order 6) failed at 7 × 10⁻⁶; order 6 is that coarse (its norm is off by 1.3 × 10⁻⁶, order 8 by 3.6 × 10⁻⁹), so the test now allows 2 × 10⁻⁵ and says why. (iv) The new test file takes about a minute and a half and carries the slow mark. (v) Trial C2's first printout showed a column headed "H5's rule" that was a copy of the steep rule's (H5's rule was not run in that mode); I corrected the print code and ran the trial again before committing its output.
+
+**10g. What the next run does (nothing below has been computed).**
+
+1. **The production script for P_L2(k) of 2³S, rule first.** (a) The quadrature: `steep_rule` with radii to 64 decay lengths of the least steep exponent (trial C2), with an acceptance test stated in the rule (every function's b against the exact b, within a tolerance) and a_N checked by changing the order. (b) A lean evaluator for a_N (values and the two divergences of Φ only), or blocks of the basis, so that one computation stays under 30 minutes; otherwise open W3a (`needs-spark`) with the exact commands. (c) The ³P basis: R3's family (`bethe_log_23S.py`: common ladder of ratio 2, several powers per rung, bulk sets) or R3c's dense ladders (`lk_he.py`), grown until the closure reaches A₂ and the tail row of the trials levels off. (d) The integral: ∫₀^K analytically from the pseudostates, −(3/s)Σαβ[K − ω ln(1 + K/ω)], and the tail from a fit of w(k) with YPP18's forms (lines 526–530), started from run 1's hydrogen-like tail (section 9d, item 4). (e) Decide in the rule which constants are subtracted: the state's own (the variational ψ has its own ⟨δ⟩, and the trials used it for B₂, C₂) or the converged ones of 10b and 10c; R3c's `lk_he.py` used the state's own D.
+2. **Built-in checks of that script:** closure against A₂; the free fit must give back A₂, B₂, C₂, D₂ of this section (check C5); the sum rules; independence of K; and the no-repulsion test of section 9f, item 3, which is still open.
+3. **2³P:** A₂ needs `psi_fields` for three components (`cartesian_derivatives` has them); D₂ is done. The intermediate states of a 2³P reference are ³S, ³Pᵉ and ³D (`pe_states.py`, `de_states.py`).
+4. Then E_L3 (F₃ is done; G₃ = ⅕⟨p₁ⁱ(2δⁱʲr² − rⁱrʲ)p₂ʲ⟩, and A₃ in both readings, P-134), then E_L1, steps 5 and 6.

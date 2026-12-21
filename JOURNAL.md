@@ -2983,3 +2983,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: W3 run 2 starts helium 2³S: E_L2 first, then E_L3, then E_L1, each with its rule pushed first. `helium/w3/NOTES.md` section 9f lists the steps and the code to reuse. The large bases will probably need the DGX Spark; that sub-task is opened when the first helium script exists. For the expert: the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-21 20:40 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 2)
+- Did: Second run of W3. Helium begins, with the second of E_L's three parts (E_L2, from the correction to the electron current), for the 2³S state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full run on main had passed (670d94f). Nothing to fix.
+  - Checked by computer algebra that the paper's formula for the current correction is the one its definition gives.
+  - E_L2 is an integral over the photon energy. At high energy its integrand behaves in a known way, described by four constants (A₂, B₂, C₂, D₂), which must be taken off before the integral exists. Computed all four for 2³S, and D₂ for 2³P. Each followed a rule pushed before the number, and each number was pushed before a script compared it with the 2018 paper (YPP18 Table 1).
+  - Wrote and tested the new ingredient of the integrand itself (the current correction acting on our wave function), and ran four small trials of the whole chain. The trials are diagnostics: they give no value.
+- Found:
+  - **All four comparisons for E_L2 agree.** A₂ of 2³S: 42.692 780 17 (u 5 × 10⁻⁷) against the paper's 42.692 780 04; a second, slower route gives 42.692 779 7 (u 2.8 × 10⁻⁵). D₂ of 2³S: −53.768 700 (u 1.7 × 10⁻⁴) against −53.768 710. D₂ of 2³P: −50.260 49 (u 4.4 × 10⁻⁴) against −50.260 446. Claim P-135.
+  - One constant of the third part (F₃ of E_L3), which needs no new computation, was added the same way: 2.121 589 807 for 2³S and 2.079 835 929 for 2³P, equal to the paper's values to the last printed digit.
+  - So the paper's printed formulas for A₂ and D₂ are right as printed, and we read them as the authors do. The formula that looks misprinted is A₃, in the third part (P-134); that question is unchanged.
+  - These are intermediate numbers. **There is no helium value of E_L2 yet**, and nothing here bears on the anomaly.
+  - The trials: the chain runs from wave function to integrand and has the right shape, but the trial bases (142 and 190 functions) are far too small for a value.
+  - The numerical integration we inherited is inaccurate for the sharply peaked functions that the high-energy part needs (errors up to 3 × 10⁻⁴). A version with extra panels fixes that: 2 × 10⁻¹¹ on a quantity whose exact value we know. This removes the main obstacle seen so far.
+  - Cost: the new vectors take about five minutes for 190 functions on the runner. A production basis of about a thousand needs the work split into blocks, or the local machine.
+  - Tests: the fast set passed (1056 passed, 6 skipped, run in two halves). The new test file passed in full on the final code (10 tests, about two minutes, marked slow), with run 1's W3 tests (12). The F₃ script and the last trial printout were added after the fast set had started; none of the fast tests uses them, and the four test files that read the task list, the claims or the journal were run again on the final text (26 passed).
+  - My mistakes: a search of the paper's source also printed the published A₂, D₂ and E_L2 before I had written the rules. The lead may know them, but I had meant to keep the order strict; it is disclosed in the rules, the notes and the claim. One of the six first rows was lost when its process died, and was run again unchanged. One test tolerance of mine was too tight for a coarse setting and was corrected, with the reason. One trial printout had a mislabelled column; it was corrected and run again before it was committed.
+  - Spend: W3 had $22.21 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: W3 run 3 writes the production script for E_L2 of 2³S, rule first: the new integration rule with an acceptance test, a larger basis grown until its built-in checks hold, the low-energy part in closed form, and the high-energy tail from a fit that must give back the four constants. `helium/w3/NOTES.md` section 10g lists the steps. If one computation cannot stay under 30 minutes, that run opens the `needs-spark` sub-task W3a with exact commands. For the expert, unchanged: the A₃ formula (P-134).
+- Status: in progress
