@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """W3 step 3 (helium 2^3S, E_L2), run 3: the response P_L2(k) from one 3P basis, at production speed.
 Every number from this file is an **estimate**. `build` rows are convergence data: this script forms no
-value of E_L2 (no rule for the value exists yet; NOTES.md section 11 says why) and compares nothing with a
-published number.
+value of E_L2 (rule E2a in el2_rule.py does, from these rows; NOTES.md section 11) and compares nothing with a
+published number. (This paragraph first said that no rule existed; that was true when the file was written,
+before el2_rule.py.)
 
     python helium/w3/el2_pl2.py build --omega-s 8 --omega-p 4 --out helium/w3/el2_pl2_rows/S8_P4.json
     python helium/w3/el2_pl2.py table helium/w3/el2_pl2_rows/*.json --out helium/w3/el2_pl2_trial_d.txt
@@ -248,7 +249,8 @@ def table(files, out=None):
     rows.sort(key=lambda r: (r["omega_s"], r["order"], r["amax"], r["cmax"], len(r["ladder"]), r["omega_p"]))
     ks = [10, 30, 100, 300, 1000, 3000, 1e4, 3e4, 1e5]
     Ks = [10, 30, 100, 300, 1000, 3000, 1e4]
-    L = ["W3 run 3, trial D: P_L2(k) of 2^3S from the family of el2_pl2.py (convergence data, estimates; no value of E_L2)",
+    L = ["W3 run 3: P_L2(k) of 2^3S, every stored row of el2_pl2.py (trial D, rule E2a's rows S10/P6 and S10/P7, and two "
+         "exploratory rows; convergence data, estimates; no value of E_L2 is formed here)",
          f"constants (run 2): A_2 = {c['A2']:.9f}, B_2 = {c['B2']:.6f}, C_2 = {c['C2']:.6f}, D_2 = {c['D2']:.6f}", ""]
     names = []
     for r in rows:

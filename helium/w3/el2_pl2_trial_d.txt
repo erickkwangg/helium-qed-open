@@ -1,0 +1,86 @@
+W3 run 3: P_L2(k) of 2^3S, every stored row of el2_pl2.py (trial D, rule E2a's rows S10/P6 and S10/P7, and two exploratory rows; convergence data, estimates; no value of E_L2 is formed here)
+constants (run 2): A_2 = 42.692780165, B_2 = -187.717858, C_2 = 132.736571, D_2 = -53.768700
+
+S8/P5/a1c1/r9/n8: N_P = 400, 2449360 points; seconds 45 + 133 + 47
+   check 1, b by quadrature against exact b (largest per pair): 1.9e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 8.5e-11
+   Thomas-Reiche-Kuhn 1.999967288 (2);  closure 42.672438, with the quadrature b 42.672438;  this state's own A_2 42.692794
+S8/P4/a1c1/r10/n8: N_P = 310, 2464352 points; seconds 17 + 77 + 6
+   check 1, b by quadrature against exact b (largest per pair): 1.6e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.8e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 9.1e-11
+   Thomas-Reiche-Kuhn 1.999421101 (2);  closure 42.673760, with the quadrature b 42.673760;  this state's own A_2 42.692794
+S8/P5/a1c1/r10/n8: N_P = 432, 2464352 points; seconds 25 + 84 + 15
+   check 1, b by quadrature against exact b (largest per pair): 1.9e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 1.6e-09
+   Thomas-Reiche-Kuhn 1.999967303 (2);  closure 42.680295, with the quadrature b 42.680295;  this state's own A_2 42.692794
+S8/P6/a1c1/r10/n8: N_P = 568, 2464352 points; seconds 88 + 196 + 43
+   check 1, b by quadrature against exact b (largest per pair): 1.2e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 2.2e-09
+   Thomas-Reiche-Kuhn 1.999998265 (2);  closure 42.682994, with the quadrature b 42.682994;  this state's own A_2 42.692794
+S8/P7/a1c1/r10/n8: N_P = 720, 2464352 points; seconds 184 + 150 + 189
+   check 1, b by quadrature against exact b (largest per pair): 1.8e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 3.5e-10
+   Thomas-Reiche-Kuhn 1.999999914 (2);  closure 42.684096, with the quadrature b 42.684096;  this state's own A_2 42.692794
+S8/P5/a1c1/r19/n8: N_P = 720, 2464352 points; seconds 164 + 259 + 140
+   check 1, b by quadrature against exact b (largest per pair): 2.7e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 9.8e-11
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 1.4e-09
+   Thomas-Reiche-Kuhn 1.999974172 (2);  closure 42.687562, with the quadrature b 42.687429;  this state's own A_2 42.692794
+S8/P5/a1c2/r10/n8: N_P = 532, 2464352 points; seconds 68 + 161 + 29
+   check 1, b by quadrature against exact b (largest per pair): 2.1e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 3.0e-10
+   Thomas-Reiche-Kuhn 1.999968082 (2);  closure 42.681917, with the quadrature b 42.681916;  this state's own A_2 42.692794
+S8/P5/a2c1/r10/n8: N_P = 532, 2464352 points; seconds 67 + 165 + 71
+   check 1, b by quadrature against exact b (largest per pair): 1.9e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 6.4e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 4.0e-10
+   Thomas-Reiche-Kuhn 1.999971975 (2);  closure 42.686884, with the quadrature b 42.686881;  this state's own A_2 42.692794
+S8/P5/a1c1/r10/n10: N_P = 432, 4813740 points; seconds 38 + 223 + 59
+   check 1, b by quadrature against exact b (largest per pair): 2.4e-13
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 1.6e-13
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 1.6e-09
+   Thomas-Reiche-Kuhn 1.999967303 (2);  closure 42.680295, with the quadrature b 42.680295;  this state's own A_2 42.692794
+S10/P6/a1c1/r10/n8: N_P = 568, 2464352 points; seconds 167 + 245 + 96
+   check 1, b by quadrature against exact b (largest per pair): 1.2e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 2.2e-09
+   Thomas-Reiche-Kuhn 1.999998263 (2);  closure 42.682981, with the quadrature b 42.682981;  this state's own A_2 42.69278
+S10/P7/a1c1/r10/n8: N_P = 720, 2464352 points; seconds 232 + 255 + 83
+   check 1, b by quadrature against exact b (largest per pair): 1.9e-11
+   check 2, J(k) with the quadrature b, largest relative change on the k grid: 7.9e-12
+   check 3, spectrum against 512-bit solves of J at k = 0.1, 100, 1e4: 3.5e-10
+   Thomas-Reiche-Kuhn 1.999999912 (2);  closure 42.684082, with the quadrature b 42.684082;  this state's own A_2 42.69278
+
+k [k P_N - A_2 - B_2/sqrt k - C_2 ln k/k]   (tends to D_2 + k w(k) where the basis follows the tail)
+row                                     10          30         100         300        1000        3000       10000       30000      100000
+S8/P5/a1c1/r9/n8                   23.7497     -8.6091    -29.8561    -40.7168    -47.1431    -50.2886    -52.5551    -55.8614    -71.6155
+S8/P4/a1c1/r10/n8                  23.7487     -8.6147    -29.8756    -40.7844    -47.3857    -51.0568    -55.2604    -64.1177   -100.4830
+S8/P5/a1c1/r10/n8                  23.7497     -8.6090    -29.8557    -40.7151    -47.1334    -50.2388    -52.2562    -54.3147    -62.1657
+S8/P6/a1c1/r10/n8                  23.7498     -8.6085    -29.8541    -40.7100    -47.1145    -50.1722    -51.9677    -53.1308    -56.1365
+S8/P7/a1c1/r10/n8                  23.7498     -8.6085    -29.8538    -40.7091    -47.1106    -50.1564    -51.8878    -52.7605    -54.0522
+S8/P5/a1c1/r19/n8                  23.7498     -8.6086    -29.8542    -40.7100    -47.1129    -50.1593    -51.8712    -52.5853    -52.6864
+S8/P5/a1c2/r10/n8                  23.7497     -8.6090    -29.8555    -40.7144    -47.1305    -50.2278    -52.2019    -54.0538    -60.5739
+S8/P5/a2c1/r10/n8                  23.7498     -8.6086    -29.8543    -40.7105    -47.1146    -50.1654    -51.8992    -52.6967    -53.2183
+S8/P5/a1c1/r10/n10                 23.7497     -8.6090    -29.8557    -40.7151    -47.1334    -50.2388    -52.2562    -54.3147    -62.1657
+S10/P6/a1c1/r10/n8                 23.7498     -8.6085    -29.8541    -40.7105    -47.1189    -50.1938    -52.0649    -53.4710    -57.3843
+S10/P7/a1c1/r10/n8                 23.7498     -8.6085    -29.8538    -40.7095    -47.1150    -50.1780    -51.9851    -53.1010    -55.3013
+
+F_N(K) = int_0^K k P_N dk - [A_2 K + 2 B_2 sqrt K + (C_2/2) ln^2 K + D_2 ln K]   (E_L2 = (4/3 pi) lim F)
+row                                     10          30         100         300        1000        3000       10000
+S8/P5/a1c1/r9/n8                  641.6414    707.6814    748.0413    767.7760    779.1991    784.5895    787.3819
+S8/P4/a1c1/r10/n8                 641.6411    707.6779    748.0244    767.7167    778.9735    783.8646    784.7939
+S8/P5/a1c1/r10/n8                 641.6414    707.6814    748.0415    767.7771    779.2057    784.6230    787.5825
+S8/P6/a1c1/r10/n8                 641.6415    707.6818    748.0430    767.7820    779.2233    784.6820    787.8227
+S8/P7/a1c1/r10/n8                 641.6415    707.6818    748.0433    767.7828    779.2266    784.6946    787.8827
+S8/P5/a1c1/r19/n8                 641.6415    707.6817    748.0429    767.7818    779.2237    784.6885    787.8799
+S8/P5/a1c2/r10/n8                 641.6414    707.6815    748.0417    767.7778    779.2084    784.6323    787.6242
+S8/P5/a2c1/r10/n8                 641.6414    707.6817    748.0428    767.7814    779.2221    784.6832    787.8573
+S8/P5/a1c1/r10/n10                641.6414    707.6814    748.0415    767.7771    779.2057    784.6230    787.5825
+S10/P6/a1c1/r10/n8                641.6415    707.6818    748.0430    767.7818    779.2208    784.6674    787.7467
+S10/P7/a1c1/r10/n8                641.6415    707.6818    748.0432    767.7826    779.2241    784.6800    787.8067

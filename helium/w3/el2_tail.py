@@ -15,7 +15,8 @@ Then, for any K,
 with F(K) of el2_pl2.py. T_H is known to twelve digits: T_H(K) = F_H(oo) - F_H(K), F_H(oo) = (3 pi/4) E_L2(He+)
 from run 1's rule H (hydrogen_el_Z2.json) and F_H(K) by Gauss-Legendre panels on run 1's response function.
 T_d is what a basis must still supply. Whether dw is small is NOT assumed: trial D (NOTES.md section 11)
-measures it. (It is not small: its k^-3/2 coefficient is about a quarter of the hydrogen-like one.)
+measures it. (It is not small: by rule E2a's fit its k^-3/2 coefficient is about 0.3 of the hydrogen-like one;
+this line first said "about a quarter", a guess from the first trial rows.)
 
     python helium/w3/el2_tail.py            # prints rho, T_H(K) and a check against the stored tail expansion
 """
