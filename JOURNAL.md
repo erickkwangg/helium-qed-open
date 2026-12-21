@@ -3028,7 +3028,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Next: W3 run 4 writes rule E2b for the second milestone of E_L2 (2³S): every direction measured on a converged basis, the ladder's top first, written knowing today's comparison. Then the no-repulsion test, E_L2 of 2³P, E_L3 and E_L1. `helium/w3/NOTES.md` section 11i lists the steps. No `needs-spark` sub-task is open. For the expert, unchanged: the A₃ formula (P-134).
 - Status: in progress
 
-## 2026-12-21 22:51 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 4)
+## 2026-12-21 22:50 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 4)
 - Did: Fourth run of W3. A second, tighter value of E_L2 (the second of E_L's three parts) for the 2³S state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
   - CI first: the latest full run on main had passed (a21ed85). Nothing to fix.
   - Wrote a new rule (E2b) and pushed it before computing anything. It keeps run 3's method and measures each way of enlarging the basis from a basis that is already good in the other ways. Run 3 had measured two of them from a basis that was too small, which inflated its uncertainty.
