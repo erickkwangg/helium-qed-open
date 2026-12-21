@@ -113,3 +113,41 @@ def test_beta_l2_formula_and_one_electron_check():
     assert out["value"] == pytest.approx(el2_beta.beta_l2(10.0, 3.0, -2.0, 0.5, 2))
     assert out["u"] == pytest.approx((0.2 + 4 / (3 * math.pi) * lz * 0.01) / 4.0)
     assert el2_beta.apply_rule({"rule": {"value": None, "u": None}}, d2)["value"] is None
+
+
+def test_explore_fit_with_p_held(monkeypatch):
+    """el2_explore_run4 (exploratory tables): the three-parameter fit with p held returns the constant of
+    synthetic data of form L when p is the true one, and moves by the expected amount when it is not."""
+    import math
+    import el2_explore_run4 as ex
+    truth = {"E": 335.0, "p": 30.0, "q": -7.0, "s": -15.0}
+
+    def fake(row, K, c):
+        x = K ** -0.5
+        return truth["E"] - truth["p"] * x - x * x * (truth["q"] + truth["s"] * math.log(K))
+
+    monkeypatch.setattr(ex.e2a, "e0", fake)
+    E, resid = ex.fit_p_fixed(None, None, truth["p"])
+    assert abs(E - truth["E"]) < 1e-9 and resid < 1e-9
+    E2, resid2 = ex.fit_p_fixed(None, None, truth["p"] + 1.0)
+    assert 0.005 < E2 - truth["E"] < 0.02 and resid2 > 1e-5     # p off by 1 shifts E by about 0.010
+    assert set(ex.BASES.values()) <= {"S10_P6", "S10_P7", "S8_P6", "S8_P5", "S8_P6_r12"}
+
+
+def test_family_options_of_run_4():
+    """el2_pl2.family_basis: the defaults are run 3's family; the options add what they say and nothing twice."""
+    import el2_pl2
+    L = el2_pl2.LADDER
+    base = el2_pl2.family_basis(6)
+    assert len(base) == 568 and len(el2_pl2.family_basis(4)) == 310
+    key = lambda f: (f.a, f.b, f.c, str(f.alpha), str(f.beta))      # noqa: E731
+    low = el2_pl2.family_basis(6, ["5"] + L)
+    sp4 = el2_pl2.family_basis(6, L, 1, 1, ("4/5", "5/2", "4"))
+    x = el2_pl2.family_basis(6, L, 1, 1, ("4/5", "5/2"), True)
+    top = el2_pl2.family_basis(6, L + ["10240", "20480"])
+    for fs, n in ((low, 608), (sp4, 768), (x, 968), (top, 648)):
+        keys = {key(f) for f in fs}
+        assert len(fs) == n == len(keys) and {key(f) for f in base} <= keys
+    extra = [f for f in x if key(f) not in {key(g) for g in base}]
+    assert all(str(f.alpha) in ("4/5", "5/2") and float(f.beta.p) / float(f.beta.q) >= 10 and f.b <= 1 and f.c <= 1
+               for f in extra)

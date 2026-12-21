@@ -62,11 +62,16 @@ LADDER_HALF = sorted(LADDER + ["15", "30", "60", "120", "240", "480", "960", "19
 KGRID = [0.01, 0.1, 1, 3, 10, 30, 100, 300, 1000, 3000, 1e4, 3e4, 1e5]
 
 
-def family_basis(omega_p, ladder=LADDER, amax=1, cmax=1):
+def family_basis(omega_p, ladder=LADDER, amax=1, cmax=1, spectators=("4/5", "5/2"), xchannel=False):
+    """Run 4 added two options for exploratory rows; the defaults give the family of the docstring unchanged.
+    spectators: the exponents of the electron that is not steep. xchannel: also the pairs in the other order,
+    (other, kappa) with b <= amax, c <= cmax: the vector on the electron that is not steep (R3c's 'x' channel)."""
     fs = pstate_set(omega_p, "5/2", "4/5") + pstate_set(omega_p, "4/5", "5/2")
     for kap in ladder:
-        for other in ("4/5", "5/2"):
+        for other in spectators:
             fs += [f for f in pstate_set(omega_p - 1, kap, other) if f.a <= amax and f.c <= cmax]
+            if xchannel:
+                fs += [f for f in pstate_set(omega_p - 1, other, kap) if f.b <= amax and f.c <= cmax]
     return fs
 
 
@@ -156,7 +161,10 @@ def build(args):
     ladder = (LADDER_HALF if args.ladder == "half" else LADDER)[:args.rungs]
     # run 4: rungs above 5120 by doubling (10240, 20480, ...); the extra radii of the quadrature follow the top
     ladder = ladder + [str(5120 * 2 ** j) for j in range(1, args.extra + 1)]
-    pb = family_basis(args.omega_p, ladder, args.amax, args.cmax)
+    if args.low:                      # run 4 (exploratory): a rung at 5, below the ladder's first exponent
+        ladder = ["5"] + ladder
+    spectators = ("4/5", "5/2") + tuple(args.spectator)
+    pb = family_basis(args.omega_p, ladder, args.amax, args.cmax, spectators, args.xchannel)
     N = len(pb)
     print(f"2^3S Omega_S = {args.omega_s} (N = {len(st.basis)}), 3P basis Omega_P = {args.omega_p}, ladder to {ladder[-1]}, "
           f"a <= {args.amax}, c <= {args.cmax}: N = {N}", flush=True)
@@ -192,6 +200,7 @@ def build(args):
     row = {"label": "convergence data (estimates); no value of E_L2",
            "omega_s": args.omega_s, "N_S": len(st.basis), "E": float(st.energy.mid()), "s": s,
            "omega_p": args.omega_p, "ladder": ladder, "amax": args.amax, "cmax": args.cmax, "N_P": N,
+           "spectators": list(spectators), "xchannel": bool(args.xchannel),
            "order": args.order, "points": vec["points"], "reach": args.reach,
            "delta_sum_4pi": 2 * float(st.Q1().mid()),
            "check1_b_quadrature_error": b_err,
@@ -291,6 +300,9 @@ def main():
     b.add_argument("--rungs", type=int, default=99, help="keep the first so many exponents of the ladder")
     b.add_argument("--ladder", choices=("dense", "half"), default="dense")
     b.add_argument("--extra", type=int, default=0, help="so many more rungs above 5120, each twice the last (run 4)")
+    b.add_argument("--low", action="store_true", help="one more rung at 5, below the ladder (run 4, exploratory)")
+    b.add_argument("--spectator", action="append", default=[], help="one more spectator exponent (run 4, exploratory)")
+    b.add_argument("--xchannel", action="store_true", help="the steep pairs in the other order too (run 4, exploratory)")
     b.add_argument("--amax", type=int, default=1)
     b.add_argument("--cmax", type=int, default=1)
     b.add_argument("--order", type=int, default=8)
