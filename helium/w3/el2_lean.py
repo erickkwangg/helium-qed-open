@@ -30,7 +30,6 @@ rule to rounding, for a basis with every kind of function; and the two divergenc
 """
 import math
 import multiprocessing
-import os
 import pathlib
 import sys
 
@@ -141,7 +140,6 @@ def lean_source_vectors(state, p_basis, rule, chunk=2000, workers=1):
         # workers beyond the order of the additions
         edges = np.linspace(0, n, 4 * workers + 1).astype(int)
         spans = [(int(lo), int(hi)) for lo, hi in zip(edges[:-1], edges[1:])]
-        os.environ.setdefault("OMP_NUM_THREADS", "1")
         with multiprocessing.get_context("fork").Pool(workers) as pool:
             parts = pool.map(_worker, spans)
         MP = sum(p for p, _ in parts)

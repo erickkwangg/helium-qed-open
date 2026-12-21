@@ -8,6 +8,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 
 - Run 1 (2026-12-21, GitHub Actions): this plan (step 1 of the task), pushed before any row of W3 was computed. Then the start of step 2, the one-electron limit (section 9 says how far it got).
 - Run 2 (2026-12-21, GitHub Actions): step 3 started with E_L2 of 2³S: the current operator, the four large-k constants A₂, B₂, C₂, D₂ under rules and compared, the source vector over a ³P basis with tests, and two first-look trials of the response. No value of E_L2 yet (section 10).
+- Run 3 (2026-12-21, GitHub Actions): a fast evaluator for the source vector, a production driver for P_L2(k), trial D, and rule E2a: **E_L2(2³S) = 335.849 (u 0.39), a first-milestone estimate; it agrees with the published 335.8675(36)** (section 11). Not yet: the second milestone, the no-repulsion test, 2³P, E_L3, E_L1.
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -242,3 +243,82 @@ Trial C left 10⁻⁶ at κ = 160. My reading: its radii stopped at 16 decay len
 2. **Built-in checks of that script:** closure against A₂; the free fit must give back A₂, B₂, C₂, D₂ of this section (check C5); the sum rules; independence of K; and the no-repulsion test of section 9f, item 3, which is still open.
 3. **2³P:** A₂ needs `psi_fields` for three components (`cartesian_derivatives` has them); D₂ is done. The intermediate states of a 2³P reference are ³S, ³Pᵉ and ³D (`pe_states.py`, `de_states.py`).
 4. Then E_L3 (F₃ and, for 2³S, G₃ are done; A₃ in both readings, P-134, and D₃ are not), then E_L1, steps 5 and 6.
+
+## 11. Run 3 (2026-12-21, GitHub Actions run 50895671681): P_L2(k) of 2³S at production speed; a first value of E_L2 under rule E2a
+
+**Order kept (rule R0).**
+
+| Step | Commit | Time (UTC) |
+|---|---|---|
+| Lean evaluator and driver; no rule, no value | 5d71f13 | 21:06 |
+| Rule E2a, in the docstring of `el2_rule.py` | df10e0a | pushed 21:17:44 |
+| The rule's two new rows (S10/P7, S10/P6) started | | 21:18:03 |
+| The value, `el2_23S.json` | e2f8e9b | pushed 21:29:27 |
+| `compare_el2.py`, run once | 7e49901 | 21:29:30 |
+
+**What I knew.** In this run I did not open the published E_L2 until the value was pushed (I looked up the target's `location` strings with a script that prints no value). Run 2's lead had seen Table 1's line (section 10), so the task is not blind. Of trial D below, the rows S8/P4, S8/P5, S8/P6 and S8/P5 with a ≤ 2 were seen before the rule was written, and the rule's docstring lists what they gave; the other three were being computed and were first looked at after the rule was pushed.
+
+**11a. The lean evaluator** (`el2_lean.py`). a_N and b_N need the values of Φ_N and its two divergences, nothing else. For Φ = r⃗₁φ − r⃗₂φ̃ (φ̃: φ with the electrons swapped): div₁Φ = φ[3 + a − αr₁ + c s₁/r] − φ̃[(b/r₁ − β)t/r₁ + c s₂/r] and div₂Φ = φ[(b/r₂ − β)t/r₂ − c s₁/r] − φ̃[3 + a − αr₂ − c s₂/r], with s₁ = r⃗₁·r̂, s₂ = r⃗₂·r̂, t = r⃗₁·r⃗₂ (SymPy, residual 0). Every sum over the points becomes a matrix product. It equals run 2's tested `source_vectors` to 1 × 10⁻¹⁵ and takes 77 s for 310 functions at order 8 (2.46 million points, 4 cores); run 2's took 1.3 s per function.
+
+**11b. The driver** (`el2_pl2.py`), one row per basis.
+
+- *Family:* R3c's design for the dipole response (`lk_he.py`, 'T1d'), rebuilt from `pstate.py`'s functions: the pairs (5/2, 4/5) and (4/5, 5/2) to Ω_P; for each κ of the ladder 10, 20, …, 5120 the pairs (κ, 4/5) and (κ, 5/2) with a ≤ 1, c ≤ 1, a + b + c ≤ Ω_P − 1. Row names: S⟨Ω_S⟩/P⟨Ω_P⟩.
+- *Why not R3's ladder with five powers per rung:* a_N is known only to double precision. In a basis whose overlap matrix is nearly singular, a vector with rounding noise loses its digits in the response. Check 2 measures this on the vector that has an exact value.
+- *Linear algebra:* exact rational S and H (`parallel_build`), exact b; Cholesky of S in 512-bit arb by recursive blocks (`chol_inverse`; python-flint has none), then L⁻¹HL⁻ᵀ and the two vectors in doubles and `numpy.linalg.eigh`. The response and ∫₀^K k P_N dk are closed sums over the pseudostates.
+- *Three built-in checks, every row:* (1) b by the same quadrature against the exact b: at most 2.7 × 10⁻¹¹; (2) the dipole response J(k) with the quadrature b in place of the exact b, on the whole k grid: at most 8 × 10⁻¹² (1 × 10⁻¹⁰ for the half-step ladder, whose basis is worse conditioned); (3) the double-precision spectrum against 512-bit solves of J at k = 0.1, 100, 10⁴: at most 2.2 × 10⁻⁹ (largest at k = 0.1).
+
+**11c. Trial D** (Ω_S = 8, order 8; `el2_pl2_rows/`, `el2_pl2_trial_d.txt`, `el2_pl2_survey.txt`; convergence data, compared with nothing published). E0(K) is defined in 11d.
+
+| Row | N_P | Thomas–Reiche–Kuhn | closure (→ 42.692 79) | E0(100) | E0(500) | E0(2000) |
+|---|---|---|---|---|---|---|
+| S8/P4 | 310 | 1.999 421 | 42.673 76 | 333.4041 | 334.5710 | 334.9728 |
+| S8/P5 | 432 | 1.999 967 | 42.680 29 | 333.4113 | 334.6168 | 335.1808 |
+| S8/P6 | 568 | 1.999 998 | 42.682 99 | 333.4120 | 334.6204 | 335.1967 |
+| S8/P7 | 720 | 1.999 999 9 | 42.684 10 | 333.4121 | 334.6210 | 335.2000 |
+| S8/P5, a ≤ 2 | 532 | 1.999 972 | 42.686 88 | 333.4118 | 334.6200 | 335.1965 |
+| S8/P5, half-step ladder | 720 | 1.999 974 | 42.687 56 | 333.4119 | 334.6203 | 335.1979 |
+| S8/P5, order 10 | 432 | as S8/P5 | as S8/P5 | 333.4113 | 334.6168 | 335.1808 |
+
+What it shows. (1) The spectator direction Ω_P converges fast below K = 1000: the steps of E0(500) are +0.046, +0.0036, +0.0006. (2) More powers on the steep electron and a denser ladder repair the same thing that Ω_P = 6 repairs: S8/P5 is short by about 0.004 at K = 500, and each of the three extensions brings it to 334.620. (3) The basis follows the tail to about k = 2000 (S8/P7 moves by +0.003 there, by +0.010 at 5000); the closure deficit (0.009) only matters far above that. (4) The quadrature order does not matter (3 × 10⁻⁷ in the extrapolated value). (5) Cost: S10/P7 (N = 720) took 232 s for the exact matrices, 255 s for a_N and 83 s for the spectrum, on two of the four cores.
+
+**11d. The hydrogen-like tail** (`el2_tail.py`). With ρ = B₂(He)/B₂(He⁺ 1s) = 1.037 004 46 (the ratio of the electron densities at the nucleus), the difference k P_L2(He) − ρ k P_L2(He⁺) has no 1/√k and no ln k/k term. So for any K
+
+E_L2 = (4/3π) [F_N(K) + ρ T_H(K) + T_d(K)],  E0(K) = (4/3π) [F_N(K) + ρ T_H(K)],
+
+where F_N(K) is the row's partial integral minus the bracket of section 2, T_H(K) = ∫_K^∞ w_H dk is exact from run 1's He⁺ code (T_H = 36.2008, 9.6279, 2.6687 at K = 100, 1000, 10⁴; orders 32 and 40 agree to 10⁻¹⁰), and T_d is the integral of dw = w − ρ w_H. **dw is not small:** on row S10/P7, k^(3/2) dw rises from 23 at k = 100 to 32 at k = 2000 to 3000, against ρ times hydrogen's limit 116.7 (hydrogen's own k^(3/2) w_H is still 164 at k = 2000). The fit of 11e gives p = 31.7, that is a k^(−3/2) coefficient of dw of 3πp/8 = 37: helium's coefficient is about 1.3 times the density-scaled hydrogen-like one. So the k^(−3/2) term of w is not a multiple of ⟨δ⟩ alone (section 5, item 3 had hoped so; that hope is now tested and false). My reading, not derived: the energy left to the electron at the nucleus enters at this order, as it would through 1/√(k − ε).
+
+**11e. Rule E2a and its outcome** (`el2_rule.py`, `el2_23S.json`). E0(K) is extrapolated with form L, E − p x − x²(q + s ln K), x = K^(−1/2), on K = 200 … 2000; the value is that of the new row S10/P7.
+
+| Term of u | What | Size |
+|---|---|---|
+| (a) Ω_P | 2 × (S10/P7 − S10/P6) = 2 × 0.0156 | 0.031 |
+| (b) Ω_S | 2 × (S10/P6 − S8/P6) = 2 × (−0.0197) | 0.039 |
+| (c) quadrature order | S8/P5 at order 10 against 8 | 3 × 10⁻⁷ |
+| (d) powers a | 2 × (S8/P5 a ≤ 2 − S8/P5) = 2 × 0.0741 | 0.148 |
+| (e) ladder density | 2 × (S8/P5 half − S8/P5) = 2 × 0.0803 | 0.161 |
+| (f) tail forms and grids | spread of 335.8494, 335.8420, 335.8521, 335.8402 | 0.012 |
+| (g) constants | A₂, B₂, C₂, D₂ moved by their u | 0.003 |
+
+**E_L2(2³S) = 335.849, u = 0.39 (α⁷m; estimate; first milestone).** Fit: p = 31.74, q = −12.1, s = −13.4; residuals below 8 × 10⁻⁵; all guards pass. Terms (d) and (e) are measured at S8/P5, which is not converged above K = 500; they mostly measure what that basis lacks (item 2 of 11c) and overstate the effect at Ω_P = 7. The rule said so before it was pushed and is not changed. Without them the sum is 0.085. The rule's docstring lists what u does not cover: c ≤ 1, the ends of the ladder, the spectator exponents, functions with the vector on the electron that is not steep, the tail beyond the two forms, and the no-repulsion test, which this value has not passed.
+
+**Check C5 for helium** (a free fit of d(k) = k P_N − ρ k P_H on k = 100 … 2000, row S10/P7). All four constants free: fit minus exact A₂ −3 × 10⁻⁵, B₂ +0.006, C₂ −0.17, D₂ +1.3, each inside its tolerance; on this window the joint fit is a weak test. One constant free, the other three exact: **A₂ +4.8 × 10⁻⁷, B₂ +4.4 × 10⁻⁵, C₂ +4.9 × 10⁻⁴, D₂ +5.1 × 10⁻³.** So our own response gives back run 2's four constants, D₂ to one part in 10⁴. That is the first test of D₂ that does not go through YPP18's formula.
+
+**11f. Comparison** (`compare_el2.py`, `compare_el2_output.txt`; section 2 rule; an intermediate row of the preregistered E_L, not the confirmatory total).
+
+| Quantity | Ours | u | Reference | Difference | U | Verdict |
+|---|---|---|---|---|---|---|
+| E_L2 (2³S) | 335.849 | 0.39 | 335.8675(36), YPP18 Table 1 and PYP21 Table 1 | −0.018 | 0.40 | agree |
+
+By-product, not a printed number: E_L2(He 2³S) − E_L2(He⁺ 1s) = 335.849 − 313.610 = 22.239 (u 0.39).
+
+**11g. Two exploratory rows after the comparison** (not part of rule E2a; they change neither the value nor its u; they are here because the rule lists these directions as not varied). At S8/P5: powers of r₁₂ on the rungs to c ≤ 2 (N = 532) move the extrapolated value by +0.011; **removing the top rung of the ladder (κ = 5120) moves it by −0.043** (E0(2000) by −0.008). So the top of the ladder is not converged at the level of the terms (a), (b) and (f). It is the first direction for the next rule to vary (10 240 and beyond; the quadrature radii follow κ_max automatically).
+
+**11h. Mistakes and repairs in run 3.** (i) The rule's first draft took term (b) from a row S10/P5. I stopped that row before it finished, to free the cores for the rule's rows, and changed (b) to S10/P6 − S8/P6 before the rule was pushed; the pushed text is the only version. (ii) The command that stopped that row (`pkill -f` with a pattern) also matched its own shell and ended it before it could start the rule's rows; they were started by the next command, at 21:18:03. No row was affected. (iii) Terms (d) and (e) of the rule are measured at a base that is not converged, so u is about four times larger than the other terms justify; said in the rule before the push. (iv) Two docstrings of this run stated things that became wrong and are corrected with a note of what they said (`el2_pl2.py`: "no rule exists yet"; `el2_tail.py`: "about a quarter", now 0.3). (v) `el2_rule.py` got a table option (`--survey`) after the rule was pushed; the rule's text and functions were not touched. (vi) The new test file takes one to four minutes depending on load; it is marked slow. (vii) `el2_lean.py` set the environment variable OMP_NUM_THREADS when it used several processes, a side effect on whatever runs after it. The line was removed after the rows were computed; it enters no sum, and the test file passed again without it. (viii) The commit message of 5d71f13 says "about 30 times faster". Measured on the runner: about 20 times per basis function (0.06 s against 1.3 s), and 6 times for a whole vector of 310 functions, because the fields of ψ are a fixed cost.
+
+**11i. What the next run does (nothing below has been computed).**
+
+1. **Rule E2b for E_L2 of 2³S, second milestone (u ≤ 0.035).** Measure every direction at a converged base (S10/P6 or S10/P7), each row after the rule is pushed: the top of the ladder (10 240, 20 480; first), a ≤ 2, the half-step ladder, c ≤ 2, a spectator exponent 4 (the 2³S basis has a pair (4, 4)), functions with the vector on the electron that is not steep (R3c's 'x' channel), Ω_S = 12, Ω_P = 8. The rule must say that it was written knowing this run's comparison (ours − published = −0.018). Costs here: N = 720 takes about 10 minutes on two cores; N near 1000 should still fit 30 minutes on four.
+2. **The tail.** Term (f) is small only because the fit window reaches K = 2000. Either follow the tail further (the ladder top and Ω_P = 8), or derive the k^(−3/2) coefficient of helium's w (section 11d) in SymPy and fix p.
+3. **The no-repulsion test** (section 9f, item 3) is still open and is a condition for W3's final E_L2.
+4. **β_L2** in YPP22b's convention from this value (section 2), reported beside YPP22b Table 1; not counted twice.
+5. Then 2³P (A₂ of 2³P needs the three-component form; intermediate states ³S, ³Pᵉ, ³D), E_L3 (A₃ in both readings, P-134; D₃), E_L1, steps 5 and 6. `el2_lean.py` and `el2_pl2.py` carry over to E_L3's sources with new point vectors.

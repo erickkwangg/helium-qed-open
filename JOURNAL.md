@@ -3004,3 +3004,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: W3 run 3 writes the production script for E_L2 of 2³S, rule first: the new integration rule with an acceptance test, a larger basis grown until its built-in checks hold, the low-energy part in closed form, and the high-energy tail from a fit that must give back the four constants. `helium/w3/NOTES.md` section 10g lists the steps. If one computation cannot stay under 30 minutes, that run opens the `needs-spark` sub-task W3a with exact commands. For the expert, unchanged: the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-21 21:49 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 3)
+- Did: Third run of W3. The second of E_L's three parts (E_L2, from the correction to the electron current) now has a first value for the 2³S state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full run on main had passed (525b558). Nothing to fix.
+  - Made the slowest step fast: the new ingredient of the integrand, found by numerical integration for every basis function, now costs about a twentieth per function. A basis of 720 functions takes about ten minutes on the runner. No local machine was needed.
+  - Chose a basis that ordinary double-precision numbers can handle, and built three checks into every row: the integration against a vector we know exactly, the loss of digits in the response, and the eigenvalue step against a 512-bit solve. All rows pass.
+  - Ran a set of trial bases (trial D) to see how the answer converges. They give no value.
+  - Took most of the high-energy tail from the exactly known response of He⁺ (run 1), scaled by the electron density at the nucleus, and extrapolated the rest.
+  - Wrote the rule for the value and its uncertainty and pushed it. Then computed its two new rows, pushed the number, and only then ran the comparison.
+- Found:
+  - **E_L2 of 2³S = 335.849 α⁷m with u = 0.39 (an estimate, at our first accuracy milestone). The published value is 335.8675(36). Difference −0.018: agree.** Claim P-136.
+  - This is one of three parts of E_L, for one of two states. It is an intermediate row, not the preregistered total. If it holds up under the checker, an error of the anomaly's size (about 3.5 α⁷m) is not in E_L2 of 2³S.
+  - u is cautious. Two of its terms (0.15 and 0.16) were measured on a small basis that is itself not converged; the rule said so before it was pushed. The other terms sum to 0.085.
+  - Our own response gives back the four constants of run 2 when they are left free in a fit (the plan's check C5): A₂ to 5 × 10⁻⁷ and D₂ to 0.005. For D₂ this is the first test that does not go through the 2018 paper's formula.
+  - A finding about the method: at high photon energy, helium's response is not just the hydrogen-like one scaled by the density at the nucleus. The next term is about 1.3 times larger. The plan had hoped for a plain scaling; that is now tested and false, so this term must be fitted or derived.
+  - After the comparison, two extra rows probed directions that the rule does not cover. More powers of the electron–electron distance: +0.011. Without the steepest functions of the basis: −0.043. So the top of the basis ladder is the next thing to vary. Neither row changes the value or its u.
+  - Not done: the plan's "no-repulsion" test (a condition for the final value), the second milestone (u at most 0.035), E_L3, E_L1 and the 2³P state.
+  - Tests: the fast set passed (1056 passed, 6 skipped, one run of 15 minutes; it started while the task list and the claims were still being written). The three W3 test files passed in full on the final code (31 tests, 3.4 minutes), and the new file once more after the last code change (8 tests, 2.6 minutes, marked slow). The four test files that read the task list, the claims or the journal were run again on the final text (26 passed).
+  - My mistakes: one trial row (S10/P5) was stopped before it finished, to free the cores; the rule's Ω_S term was written for rows that exist (S10/P6 against S8/P6) before the rule was pushed. A command that stopped that row also ended its own shell; the rule's rows were started by the next command and were not affected. One commit message says "about 30 times faster"; measured, it is about 20 times per basis function and 6 times for a whole vector of 310. Two docstrings stated things that later became wrong; both are corrected and say what they said. The fast evaluator set an environment variable as a side effect; removed, with the test file run again.
+  - Spend: W3 had $39.13 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: W3 run 4 writes rule E2b for the second milestone of E_L2 (2³S): every direction measured on a converged basis, the ladder's top first, written knowing today's comparison. Then the no-repulsion test, E_L2 of 2³P, E_L3 and E_L1. `helium/w3/NOTES.md` section 11i lists the steps. No `needs-spark` sub-task is open. For the expert, unchanged: the A₃ formula (P-134).
+- Status: in progress
