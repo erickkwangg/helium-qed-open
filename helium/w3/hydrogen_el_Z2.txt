@@ -1,0 +1,31 @@
+W3 step 2: relativistic Bethe logarithm of the hydrogen-like 1s state, Z = 2 (estimates; rule H)
+atomic units, alpha^7 m dropped; cut at k = 1 a.u. (YPP18's convention)
+
+E_L1 = -41.329518597933842795   u = 1.0e-12
+   steps: K_to_100 9.91e-51, order_to_32 1.47e-40, fit_J_minus_1 1.74e-13, prec_to_128 8.76e-23
+   pieces (K = 10): low -106.94891700450689257, mid -243.15854499999699071, tail -8.5561012130075997841, bracket -163.90279521200394488, prefactor 0.21220659078919378102
+   tail fit: J = 8, 320 points, residual 7.8e-27; free-fit residual 3.1e-36
+   C5 A: exact -32.0, fit - exact -1.2481e-22 (tolerance 3.2e-9) reproduced
+   C5 B: exact 45.2548339959390415616, fit - exact 2.2312e-17 (tolerance 4.5255e-9) reproduced
+   C5 C: exact 64.0, fit - exact -1.2923e-12 (tolerance 9.5533e-9) reproduced
+   C5 D: exact -130.19290222081750098, fit - exact 3.1603e-11 (tolerance 2.1295e-7) reproduced
+E_L2 = 313.60999318917969982   u = 1.0e-12
+   steps: K_to_100 2.84e-50, order_to_32 9.52e-40, fit_J_minus_1 1.51e-17, prec_to_128 4.56e-25
+   pieces (K = 10): low 98.2512293772559410321, mid 131.136243088556507432, tail 0.23914648455575025843, bracket -509.29951907123582943, prefactor 0.42441318157838756205
+   tail fit: J = 12, 320 points, residual 1.79e-19; free-fit residual 2.42e-27
+   C5 A: exact 40.0, fit - exact 2.8382e-23 (tolerance 4.0e-9) reproduced
+   C5 B: exact -181.01933598375616624, fit - exact -3.4589e-19 (tolerance 1.8102e-8) reproduced
+   C5 C: exact 128.0, fit - exact 5.5273e-16 (tolerance 1.28e-8) reproduced
+   C5 D: exact -45.059873781710997237, fit - exact -8.742e-15 (tolerance 4.506e-9) reproduced
+E_L3 = -1057.387608934300159   u = 1.0e-12
+   steps: K_to_100 9.57e-50, order_to_32 3.98e-39, fit_J_minus_1 6.28e-18, prec_to_128 6.28e-18
+   pieces (K = 10): low 33.3039057101813554463, mid -1843.1506397746312047, tail -8.3440141787899848857, bracket 3164.63096809407206790, prefactor 0.21220659078919378102
+   tail fit: J = 12, 320 points, residual 1.33e-19; free-fit residual 5.02e-28
+   C5 G: exact 0.0, fit - exact 1.6857e-36 (tolerance 1.0e-10) reproduced
+   C5 F: exact 2.0, fit - exact -2.1014e-29 (tolerance 2.0e-10) reproduced
+   C5 A: exact -48.0, fit - exact 4.1511e-22 (tolerance 4.8e-9) reproduced
+   C5 B: exact 362.038671967512332493, fit - exact -2.6906e-18 (tolerance 3.6204e-8) reproduced
+   C5 C: exact -512.0, fit - exact 2.7042e-15 (tolerance 5.12e-8) reproduced
+   C5 D: exact 1134.45678223345999210, fit - exact -4.0574e-14 (tolerance 1.1345e-7) reproduced
+
+E_L = E_L1 + E_L2 + E_L3 = -785.10713434305430198   u = 3.0e-12
