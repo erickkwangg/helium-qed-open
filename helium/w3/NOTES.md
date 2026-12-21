@@ -102,3 +102,47 @@ Wave functions: the project's Hylleraas functions with exact rational matrices (
 ## 8. Spend
 
 W3's cap is $2,000 (PREREGISTRATION.md section 5); the stop rule applies at twice that. Each journal entry adds this task's spend from `runs/log.jsonl`.
+
+## 9. Run 1 (2026-12-21, GitHub Actions run 50874969386): steps 1 and 2 done; helium not started
+
+**Order kept (rule R0).** Plan 011f65f → code and rule H's details in the docstring of `hydrogen_el_rule.py` 8a93ade → Z = 1 values 17e0d1d → Z = 2 values 393105c → the comparison, run once, 662f29a. `compare_hydrogen.py` was committed with 17e0d1d but not run before 393105c was on `main`.
+
+**9a. Values under rule H** (`hydrogen_el_Z1.json`, `hydrogen_el_Z2.json` and the `.txt` tables; atomic units, α⁷m dropped, cut at k = 1 a.u.; estimates). All four steps of the rule were below 2 × 10⁻¹³, so every u is the floor 10⁻¹²; u(E_L) = 3 × 10⁻¹² (R2).
+
+| | E_L1 | E_L2 | E_L3 | E_L |
+|---|---|---|---|---|
+| H(1s), Z = 1 | −1.040 304 575 796 | 5.301 556 333 582 | −12.938 350 440 083 | −8.677 098 682 298 |
+| He⁺(1s), Z = 2 | −41.329 518 597 934 | 313.609 993 189 180 | −1057.387 608 934 300 | **−785.107 134 343 054** |
+
+Z = 2 was computed at Z = 2, not scaled. The scaling law E_Li(Z) = Z⁶ E_Li(1) − c_i [(C_i/2) ln²Z² + D_i ln Z²] (c_i of section 2; C_i, D_i at charge Z) then holds to 5 × 10⁻¹⁶. What the K step tests: that the bracket of section 2 is the integral of the subtracted terms (it moved the values by 10⁻⁵⁰); it does not test P_Li itself. Those are tested in `tests/test_w3_hydrogen.py` against a Slater-basis Galerkin solve and quadrature, which share nothing with the Sturmian sums.
+
+**9b. Check C5.** A free fit of k P_Li on 2000 ≤ k ≤ 10⁶ gives back every constant: Z = 1, fit minus exact: A₁ 2 × 10⁻²⁶, B₁ −5 × 10⁻²¹, C₁ 3 × 10⁻¹⁶, D₁ −7 × 10⁻¹⁵; A₂ 3 × 10⁻²⁸, B₂ −4 × 10⁻²⁴, C₂ 7 × 10⁻²¹, D₂ −1 × 10⁻¹⁹; G₃ 2 × 10⁻⁴¹, F₃ −3 × 10⁻³⁴, A₃ 5 × 10⁻²⁷, B₃, C₃ below 4 × 10⁻²⁰, D₃ −5 × 10⁻¹⁹. Exact values (SymPy, `python helium/w3/hydrogen_el.py --constants`): A₁ = −2Z⁴, A₂ = 5Z⁴/2, G₃ = 0, F₃ = Z²/2, A₃ = −3Z⁴, B₁ = √2 Z⁵, C₁ = Z⁶, B₂ = −4√2 Z⁵, C₂ = 2Z⁶, B₃ = 8√2 Z⁵, C₃ = −8Z⁶, D₁ = Z⁶(ln(16384/Z⁴) − 11)/2, D₂ = Z⁶(9 − ln(1024 Z⁴)), D₃ = 2Z⁶(ln(4096 Z⁸) − 5). The sum rules of section 3 hold exactly: C₁ + 2C₂ + C₃ = −3Z⁶ and, at Z = 1, D₁ + 2D₂ + D₃ = 5/2 + 11 ln 2, which is what PYP21's He⁺ formula (lines 683–685) needs.
+
+**9c. Comparison** (`compare_hydrogen.py`, `compare_hydrogen_output.txt`; section 2 rule; β_i = π E_Li at Z = 1):
+
+| Quantity | Ours | Reference | Difference | U | Verdict |
+|---|---|---|---|---|---|
+| β₁(1S) = π E_L1 | −3.268 213 212 818 | −3.268 213 21(1), JCP05 Table I | −2.8 × 10⁻⁹ | 1.0 × 10⁻⁸ | agree |
+| β₂(1S) = π E_L3 | −40.647 026 692 136 | −40.647 026 69(1) | −2.1 × 10⁻⁹ | 1.0 × 10⁻⁸ | agree |
+| β₃(1S) = π E_L2 | 16.655 330 430 173 | 16.655 330 43(1) | 1.7 × 10⁻¹⁰ | 1.0 × 10⁻⁸ | agree |
+| 𝓛(1S) = π E_L | −27.259 909 474 781 | −27.259 909 48(1) | 5.2 × 10⁻⁹ | 1.0 × 10⁻⁸ | agree |
+| E_L(He⁺, 1S) | −785.107 134 343 | −785.107, PYP21 Table 5 | −1.3 × 10⁻⁴ | 5 × 10⁻⁴ (half the last digit) | agree |
+
+So the definitions of section 2 are the published ones: the prefactors 2/3π and 4/3π, the subtraction, the cut at 1 a.u., and the map β₁ ↔ E_L1, β₂ ↔ E_L3, β₃ ↔ E_L2. JCP05's four numbers are typed in `compare_hydrogen.py` with their source line; they are not in `reference_values.yaml` and have had no blind transcription (W3c should re-type them).
+
+**9d. Findings.**
+
+1. **YPP18's printed formula for A₃ (lines 893–905) does not have the right one-electron limit.** Of its terms only −(4/5)(E − V)² and −2πZ δ³(r_a) survive for one electron, and with the printed overall factor 1/10 they give −3Z⁴/10. Our A₃ is −3Z⁴: from the exact moments ⟨(H − E)²⟩ of the 1s sources (SymPy), and independently from the free fit (to 5 × 10⁻²⁷). So in the printed formula at least these two terms should stand outside the 1/10. This looks like a misprint in the formula, not an error in YPP18's numbers: F₃ = ⟨E − V − 1/(5r)⟩ and G₃ have the right limit, and a rough estimate in run 1 (not kept as a script; do not rely on it) put −(4/5)⟨(E − V)²⟩ − D near Table 1's A₃ = −49.768 for 2³S. Whether the remaining two-electron terms keep the 1/10 cannot be seen from hydrogen. **Open, for the next run:** evaluate the printed formula for 2³S in both readings by script (all its operators are bulk integrands of Ψ, ∇Ψ and the Hessian, as in H5's `helium/checks/h5/table4_ops.py`), and derive A₃ for two electrons in SymPy. Not a claim of an error in the paper; a question for the expert.
+2. **The reading of ⟨p⃗ 4πδ³(r) p⃗⟩ in D₁, D₂, D₃** (YPP18 lines 1119–1122: only the L = 0 part, so zero for a 1s state) is confirmed by the free fit and by the D sum rule.
+3. **Deviation from rule H's wording.** Section 4 says the constants A to G come from YPP18's formulas. Because of finding 1, A_i, F₃, G₃ come from our own SymPy moments and B_i, C_i, D_i from YPP18's formulas in the one-electron limit. This was written in the docstring of `hydrogen_el_rule.py` before any row (8a93ade). A₂, F₃, G₃ equal YPP18's printed formulas in this limit (tested in SymPy); A₁ is YPP18's definition (label `A1`) evaluated with our perturbed 1s function; only A₃ differs.
+4. **The tail beyond YPP18's constants** (exploratory; `hydrogen_tail_forms.py`): with y = (k/Z²)^(−1/2), l = ln(k/Z²), w₁ = Z⁴{y³[−2√2 l + √2(13/12 + π²/12 + (14/3) ln 2)] + y⁴[l² + …]}, w₂ = Z⁴{√2(π²/6 − 1) y³ + y⁴[2l + …]}, w₃ = Z⁴{−√2(10 + 4π²/3) y³ + y⁴[12 l + …]}. Recognized numerically from the Z = 1 fit (not derived); the Z = 2 fit agrees to its own accuracy. So the helium tails start at k^(−3/2) and E_L1's has logarithms up to l^(j−2) at order y^j: the fit forms of `hydrogen_el_rule.py` (`_tail_terms`) are the ones to start from.
+
+**9e. Mistakes and repairs in run 1.** (i) I first downloaded physics/0506227 for JCP05; that is another paper (the g factor). C8's report gave the right ID, physics/0603123. (ii) SymPy's limit for the regularized ⟨1/r³⟩ returned a spurious iπ; the code now uses γR(0)² − ∫(R²)′ ln r dr, with a test of the definition. (iii) The test file's comment said it takes a minute and marked it slow; it takes 13 s, so the mark was removed (2545565). (iv) Two bugs in my own test of the angular reduction (a derivative with respect to an expression; a Python `bool` times a SymPy sum), fixed before the test was committed.
+
+**9f. What the next run does (step 3, 2³S; nothing below has been computed).**
+
+1. **E_L2 first.** P_L2 = ⟨δj⃗ G P⃗⟩ = −⟨D⃗ψ|G|(∇₁ + ∇₂)ψ⟩ for real ψ, with D^i = −½ Σ_a ∂_a^i ∇_a² + ½ (δ^ij/r + r^i r^j/r³)(∂₁^j + ∂₂^j) (to be derived in SymPy, not taken from this line; its one-electron limit is the form `hydrogen_el.py` uses). Source vectors over a ³Pᵒ basis: ⟨Φ|P⃗ψ⟩ exists (`helium/w2/bethe_log.py`). For ⟨Φ|δj⃗ψ⟩ move one derivative to Φ, ⟨Φ^i|∂_a^i ∇_a² ψ⟩ = −⟨∇_a·Φ⃗|∇_a² ψ⟩: then no integrand is more singular than 1/r² where the electrons meet, which is integrable (the Breit part has (∇₁ + ∇₂)ψ, which has no r derivative, times 1/r). As monomials these integrands still hold r⁻² and r⁻³ (a factor 1/r from each side; r̂ r̂ written with r₁² − r₂² + r²), so the exact rational integrals (`helium/wavefunctions/integrals.py`, powers ≥ −1) do not cover them: use the quadrature, as H5's `second_order.py` does for vectors of this kind over ³S and ³P functions, with the change between two quadrature orders in u. Linear solves at Gauss–Legendre nodes in k as in R3c's `lk_he.py`; rule in the script's docstring first.
+2. **Constants for helium:** B_i, C_i from ⟨δ³(r₁) + δ³(r₂)⟩ (section 3); A₂, D₂ from YPP18 Appendix B as first-order expectation values (H3/H5 operators where they exist); each must come back from the free fit (C5).
+3. **The no-repulsion test** (section 5, item 5) needs the hydrogen-like 2s response as well. `hydrogen_el.Sturm` assumes sources e^(−Zr); for 2s the source exponent is Z/2 while the resolvent keeps Z, so the two roles of Z in `_series` (ν = Z/κ in s and q) and in the eigenvalue κ(n + l + 1) − Z must be separated. The 1s2s product state also has exchange terms between the two orbitals; derive them in code before comparing.
+4. **Then E_L3** (F₃ = ⟨E − V − 1/(5r)⟩ is a quick first check of the conventions; A₃ as in finding 1), **then E_L1**, then 2³P, step 5 with our own E_L(He⁺) = −785.107 134 343, step 6.
+5. Cost of step 2 for scale: one set of hydrogen rows (800 nodes in k: 20 panels of order 40, 256 bits) takes 1 to 2 minutes on the runner's 4 cores. Helium at the published accuracy will need the `needs-spark` sub-task of section 5; open it (W3a) when the first helium script exists.

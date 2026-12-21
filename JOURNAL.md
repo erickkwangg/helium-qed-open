@@ -2964,3 +2964,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: Both quantities the gate names agree with the published values, in the lead's table and in the blind checker's. mα⁵: 3999.411 MHz (R3c's u 0.14) against 3999.431. mα⁶: 65.235 MHz against 65.235. Not settled by this: the possible errors in the 2016 recoil paper (the factor π, about 5.8 kHz, and the sign in E_iii, about 0.07 kHz), which are not part of the gate and wait for the expert; and the sharper mα⁵ comparison of R3a and R3b, which still need a local machine.
 - Next: W3, the relativistic Bethe logarithm, starts now. The outside expert must confirm the gate before anything is published. If there is no expert by 2027-02-14, the registered stop rule pauses the project.
 - Status: done
+
+## 2026-12-21 19:50 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 1)
+- Did: First run of W3: the plan, and the one-electron test case. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full run on main had passed (670d94f). Nothing to fix.
+  - E_L is the hardest piece of the α⁷ correction. It is an integral over the photon energy of how the atom responds, in three parts (E_L1, E_L2, E_L3). Each part has infinite pieces that must be taken off in exactly the published way.
+  - Wrote the plan (`helium/w3/NOTES.md`) and pushed it before computing anything: the definitions, the subtraction, the method for each part, and the rule for each value and its uncertainty.
+  - Wrote our own code for one electron (hydrogen and He⁺ in the ground state), where the answer is known to ten digits. The rule was pushed before the numbers, and the numbers before the comparison.
+- Found:
+  - **E_L of He⁺(1S) = −785.107 134 343 α⁷m (estimate, u 3 × 10⁻¹²). PYP21 Table 5 prints −785.107: agree.** This is the number to subtract from helium's E_L to get the ionization energy.
+  - **Hydrogen: the three parts and their sum agree with the 2005 reference (JCP05 Table I).** Largest difference 5 × 10⁻⁹; the reference's uncertainty is 1 × 10⁻⁸. So our reading of the definitions is the published one: the factors, the subtraction and the cutoff. Claim P-133.
+  - Check C5 of the methods map holds: a free fit of our own curve at high photon energy gives back every constant of the published expansion.
+  - **One printed formula in the 2018 paper (YPP18, the constant A₃) cannot be right as it stands.** For one electron it gives a tenth of the true value (−3Z⁴/10 against −3Z⁴). It looks like a misprint of where a factor 1/10 stands, not an error in the paper's numbers. Open; a question for the expert. Claim P-134. Nobody was contacted.
+  - Helium itself is not started. There is no helium value of E_L yet, and nothing here bears on the anomaly.
+  - Tests: the fast set passed (1056 passed, 6 skipped, run in two halves on the final tree). The new test file passed in full (12 tests, 13 s; it is part of the fast set).
+  - My mistakes: I first downloaded the wrong paper for the 2005 reference (a wrong arXiv number) and replaced it. I marked the new test file slow with a wrong running time and corrected that. The plan said every constant comes from the 2018 paper's formulas; because of A₃, some come from our own computer algebra, which I wrote down before computing. Two errors in my draft notes (a scaling formula, and which integrals the helium step needs) were caught on re-reading, before they were committed.
+  - Spend: W3 had $0 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: W3 run 2 starts helium 2³S: E_L2 first, then E_L3, then E_L1, each with its rule pushed first. `helium/w3/NOTES.md` section 9f lists the steps and the code to reuse. The large bases will probably need the DGX Spark; that sub-task is opened when the first helium script exists. For the expert: the A₃ formula (P-134).
+- Status: in progress
