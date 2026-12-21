@@ -3027,3 +3027,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: W3 run 4 writes rule E2b for the second milestone of E_L2 (2³S): every direction measured on a converged basis, the ladder's top first, written knowing today's comparison. Then the no-repulsion test, E_L2 of 2³P, E_L3 and E_L1. `helium/w3/NOTES.md` section 11i lists the steps. No `needs-spark` sub-task is open. For the expert, unchanged: the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-21 22:51 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 4)
+- Did: Fourth run of W3. A second, tighter value of E_L2 (the second of E_L's three parts) for the 2³S state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full run on main had passed (a21ed85). Nothing to fix.
+  - Wrote a new rule (E2b) and pushed it before computing anything. It keeps run 3's method and measures each way of enlarging the basis from a basis that is already good in the other ways. Run 3 had measured two of them from a basis that was too small, which inflated its uncertainty.
+  - Computed the rule's six new rows (12 minutes on the runner), applied the rule once, pushed the number, and only then ran the comparison.
+  - Put the result into the convention of the 2022 paper (YPP22b) as well, under a rule pushed before the value existed, and compared it with that paper's table.
+  - After the comparisons: tables of all rows, and nine extra rows that probe what the rule leaves out. These are exploratory and change neither the value nor its uncertainty.
+- Found:
+  - **E_L2 of 2³S = 335.855 α⁷m with u = 0.159 (an estimate). Published: 335.8675(36). Difference −0.012: agree.** Claim P-137. Run 3 had 335.849 with u 0.39.
+  - **The same number in the 2022 paper's convention: β_L2 = 16.9629 (u 0.0075) against 16.96335: agree.** It is the same quantity, so it is not a second test. It shows that our conversion between the two papers is right. The two papers' own values differ by 0.0025, inside their stated uncertainty.
+  - Not blind: I knew the published value when I wrote the rule, and the rule says so. That is why it changes nothing in the method and only chooses rows.
+  - This is one of three parts of E_L, for one of two states: an intermediate row, not the preregistered total. An error of the anomaly's size (about 3.5 α⁷m) is not in E_L2 of 2³S.
+  - Our target of u ≤ 0.035 (the second milestone) is not reached.
+  - **The rule's u has a known gap.** It left out three ways of enlarging the basis, and said so. Measured afterwards, two of them matter: one more group of functions at a low exponent adds +0.025, and a second arrangement of the two electrons adds +0.005. Counted like the others, they would raise u from 0.159 to 0.22. The comparison's difference is far inside either figure.
+  - The basis had one gap, and now we know where: between its ordinary functions and the first of its steep ones. One group of 40 functions there does as much as 140 or 360 functions added elsewhere. Once it is filled, three enlargements that had added 0.013 to 0.025 add only 0.001 to 0.002. This should make the next value cheaper and sharper.
+  - Every enlargement moved the value up. So our value is more likely a little low than high.
+  - Why the last digits are hard: up to a photon energy of 1000 atomic units the larger bases agree to 0.002. The rest comes from the high-energy tail, whose leading coefficient the fit must find. A gap in the basis shifts that coefficient, and the shift is multiplied by five in the result.
+  - The size of the wave-function basis no longer matters (+0.0005 from the last step).
+  - A correction to run 3: its check of the constant D₂ by a free fit looked ten times better than it is ("one part in 10⁴"; over the larger bases it is one part in 10³). The constant itself is not in doubt: it agrees with the paper's value.
+  - The runner is faster than run 3 assumed: a basis of 1032 functions takes 7 minutes. No local machine was needed.
+  - Tests: the fast set passed on the final code (1062 passed, 6 skipped, 10 minutes), and once before, on the tree with both rules (1060 passed). The new test file (6 tests, 12 s, in the fast set) and the test file of the driver I changed (8 tests, marked slow) passed on the final code. The four test files that read the task list, the claims or the journal were run again on the final text.
+  - My mistakes: a shell command started only one of two exploratory rows; the other was started two minutes later. A new test asserted a size I had guessed; measured, it was smaller, and the test was corrected before it was committed. One test run failed because I edited a script while the run was reading it; it passed when run again. The rule left three directions out "for lack of time", relying on run 3's cost figure, which was more than twice too high; they were measured afterwards as exploratory rows. One commit message says the guards are unchanged; one limit is looser (10⁻⁷ instead of 10⁻⁹), as the rule's text says, and no row came near it.
+  - Spend: W3 had $56.11 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: Run 5, first: a new rule (E2c) for E_L2 on the repaired basis, with every step taken at the largest row. It is short (about eight rows, 40 minutes of the runner) and closes the known gap; my estimate is u between 0.03 and 0.04. Then E_L3 (the third part) for 2³S, with the same repair in its basis: the first milestone is on the total E_L, and E_L3 and E_L1 have no helium value yet. `helium/w3/NOTES.md` section 12g lists the steps. Still open: the no-repulsion test. No `needs-spark` sub-task is open. For the expert, unchanged: the A₃ formula (P-134).
+- Status: in progress
