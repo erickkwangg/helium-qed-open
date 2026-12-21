@@ -3,8 +3,9 @@
 
     python helium/w3/compare_el2_constants.py      # writes helium/w3/compare_el2_constants_output.txt
 
-Run only after el2_a2_23S.json is committed and pushed (rule R0 of NOTES.md). A_2 is an intermediate row
-of the preregistered E_L (NOTES.md section 2, "What is compared"), not the confirmatory total.
+Run only after el2_a2_23S.json and el2_d2_23S.json are committed and pushed (rule R0 of NOTES.md). A_2 and
+D_2 are intermediate rows of the preregistered E_L (NOTES.md section 2, "What is compared"), not the
+confirmatory total. B_2 and C_2 are multiples of <delta(r1) + delta(r2)> and have no row in Table 1.
 
 Rule (PREREGISTRATION.md section 2): U = u(ours) + u(reference); agree if |ours - reference| <= U,
 disagree if > 3U, otherwise "in between". u(reference) is the printed uncertainty, or half a unit of the last
@@ -20,7 +21,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "w2"))
 import compare_w2  # noqa: E402
 
-ROWS = [("A_2 (2^3S)", "el2_a2_23S.json", "row '$A_2$', column '2^3S'", "2^3S")]
+ROWS = [("A_2 (2^3S)", "el2_a2_23S.json", "rule", "row '$A_2$', column '2^3S'", "2^3S"),
+        ("D_2 (2^3S)", "el2_d2_23S.json", "D2", "row '$D_2$', column '2^3S'", "2^3S")]
 
 
 def main():
@@ -28,8 +30,8 @@ def main():
     lines = ["W3 step 3: large-k constants of P_L2 against YPP18 Table 1 (section 2 rule; estimates)", "",
              "%-12s %-16s %-9s %-16s %-10s %-11s %-9s %s" % ("quantity", "ours", "u(ours)", "reference", "u(ref)",
                                                             "difference", "U", "verdict")]
-    for name, file, location, state in ROWS:
-        rule = json.loads((HERE / file).read_text())["rule"]
+    for name, file, key, location, state in ROWS:
+        rule = json.loads((HERE / file).read_text())[key]
         if rule["value"] is None:
             lines.append("%-12s the rule gives no value: %s" % (name, rule["why"]))
             continue

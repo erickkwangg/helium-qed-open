@@ -2,4 +2,5 @@ W3 step 3: large-k constants of P_L2 against YPP18 Table 1 (section 2 rule; esti
 
 quantity     ours             u(ours)   reference        u(ref)     difference  U         verdict
 A_2 (2^3S)   42.692779715     2.8e-05   42.692780038     5.0e-10 *  -3.23e-07   2.8e-05   agree
+D_2 (2^3S)   -53.768700493    1.7e-04   -53.768709997    3.0e-09    9.50e-06    1.7e-04   agree
   * no printed uncertainty: half a unit of the last printed digit
