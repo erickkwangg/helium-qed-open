@@ -21,7 +21,8 @@ so only the 3D basis changes. Rows of run 6 are repeated for reference. Names: D
 of the (4, 4) sets>][_x].
 Columns: E0(K) of el3_rule.py at five K; est = form L on grid M; the spread of rule E3a's four fit variants; check
 C5's joint fit minus exact for C_3 and D_3 (run 6's guard G3 failed on D_3), with seven terms (J = 7, the rule's
-form) and with six (J = 6, without the k^-2 term).
+form) and with six (J = 6, without the k^-2 term); 'est with m K' is rule E3b's estimator (el3_rule_b.est: form LW
+on its grid G9), a column added after that rule was pushed.
 
 Second table: one step in each direction from the base B = D5_b5 (Omega_D = 5, rungs as at 5, the (4, 4) sets to
 5; 662 functions). Third: the other channels ('x') with the (4, 4) sets present, and the 3P channel with its own
@@ -37,6 +38,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import el3_pl3  # noqa: E402
 import el3_rule  # noqa: E402
+import el3_rule_b  # noqa: E402
 
 OLD = ["S8_D4", "S8_D7_r4", "S8_D8_r4", "S8_D9_r4", "S8_D7_r5", "S8_P5_D5", "S8_D4_x"]
 KS = [50, 200, 1000, 2000, 5000]
@@ -52,7 +54,8 @@ def line(name, T, r, c):
     c5, c56 = el3_rule.c5(pair, c), el3_rule.c5(pair, c, drop_last=True)
     return ("%-16s %5d %8.1e %12.6f" % (name, r["N_D"], max(abs(v) for v in r["check3_D_spectrum_minus_solve_relative"]), mass(r))
             + "".join("%11.4f" % el3_rule.e0(pair, K, c) for K in KS)
-            + "  %10.4f %7.4f  %+8.4f %+8.3f %+8.3f" % (forms[0], max(forms) - min(forms), c5["C"], c5["D"], c56["D"])), forms[0]
+            + "  %10.4f %7.4f  %+8.4f %+8.3f %+8.3f  %10.4f" % (forms[0], max(forms) - min(forms), c5["C"], c5["D"], c56["D"],
+                                                                  el3_rule_b.est(pair, c))), forms[0]
 
 
 STEPS = [("S8_D6_r5_b5", "bulk sets (5/2, 4/5) to Omega_D = 6"), ("S8_D5_r6_b5", "rungs as at Omega_D = 6"),
@@ -68,7 +71,7 @@ def main():
     T = rows["S8_P5_D5"]
     new = sorted(n for n, r in rows.items() if r.get("bulk44") is not None and r["omega_s"] == 8 and r["N_D"])
     head = ("%-16s %5s %8s %12s" % ("3D row", "N_D", "check 3", "D weight") + "".join("%11g" % K for K in KS)
-            + "         est  spread   C5: C_3      D_3  D_3(J=6)")
+            + "         est  spread   C5: C_3      D_3  D_3(J=6)  est with m K")
     L = ["W3 run 7, exploratory: the 3D basis varied under the 3P channel of S8/P5/D5; estimates; no value of E_L3",
          "", "rows of run 6 (no (4, 4) bulk sets)", head]
     est = {}
@@ -81,11 +84,16 @@ def main():
         text, est[name] = line(name, T, rows[name], c)
         L.append(text)
     if "S8_D5_b5" in est:
-        L += ["", "one step from the base B = S8_D5_b5 (est %.4f, N_D = %d)" % (est["S8_D5_b5"], rows["S8_D5_b5"]["N_D"])]
+        L += ["", "one step from the base B = S8_D5_b5 (est %.4f, N_D = %d); 'with m K': rule E3b's estimator, 3P channel S8_P5_pb5"
+              % (est["S8_D5_b5"], rows["S8_D5_b5"]["N_D"])]
+        PB = rows.get("S8_P5_pb5", T)
+        wb = el3_rule_b.est(el3_pl3.weights(PB, rows["S8_D5_b5"]), c)
+        L.append("   %-58s N_D = %4d   with m K: %.4f" % ("the base B", rows["S8_D5_b5"]["N_D"], wb))
         for name, what in STEPS:
             if name in est:
-                L.append("   %-58s N_D = %4d   est - est(B) = %+.4f   weight - weight(B) = %+.2e"
-                         % (what, rows[name]["N_D"], est[name] - est["S8_D5_b5"], mass(rows[name]) - mass(rows["S8_D5_b5"])))
+                L.append("   %-58s N_D = %4d   est - est(B) = %+.4f   weight - weight(B) = %+.2e   with m K: %+.4f"
+                         % (what, rows[name]["N_D"], est[name] - est["S8_D5_b5"], mass(rows[name]) - mass(rows["S8_D5_b5"]),
+                            el3_rule_b.est(el3_pl3.weights(PB, rows[name]), c) - wb))
     L += ["", "the (4, 4) sets on the smallest family (Omega_D = 4): est"]
     chain = [n for n in ("S8_D4", "S8_D4_b4", "S8_D4_b6", "S8_D4_b8", "S8_D4_b10") if n in est]
     L.append("   " + ", ".join("%s %.4f" % (n[3:], est[n]) for n in chain)
@@ -101,13 +109,20 @@ def main():
         for name in ("S8_D5_b5", "S8_D7_r5_b6"):
             if name in rows:
                 e2 = el3_rule.est(el3_pl3.weights(rows["S8_P5_pb5"], rows[name]), c)
-                L.append("   with %-12s est %.4f   change %+.4f" % (name, e2, e2 - est[name]))
+                w2 = el3_rule_b.est(el3_pl3.weights(rows["S8_P5_pb5"], rows[name]), c)
+                w1 = el3_rule_b.est(el3_pl3.weights(T, rows[name]), c)
+                L.append("   with %-12s est %.4f   change %+.4f;   with m K: %.4f   change %+.4f" % (name, e2, e2 - est[name], w2, w2 - w1))
     L += ["", "the missing-weight picture: E0(1000) of two rows against (2/3 pi) x (difference of the D weights) x 1000"]
     for a, b in (("S8_D4", "S8_D4_b4"), ("S8_D4_b4", "S8_D4_b6"), ("S8_D4", "S8_D9_r4"), ("S8_P5_D5", "S8_D5_b5"), ("S8_D5_b5", "S8_D7_r5_b6")):
         if a in rows and b in rows:
             dE = el3_rule.e0(el3_pl3.weights(T, rows[a]), 1000, c) - el3_rule.e0(el3_pl3.weights(T, rows[b]), 1000, c)
             L.append("   %-10s minus %-12s E0(1000): %+.4f    from the weights: %+.4f"
                      % (a[3:], b[3:], dE, el3_rule.PREF * (mass(rows[a]) - mass(rows[b])) * 1000))
+    L += ["", "run 6's rule pairs at Omega_S = 10 (no (4, 4) sets): rule E3a's form, and with m K"]
+    for pn, dn in (("S10_P7", "S10_D7"), ("S10_P6", "S10_D6"), ("S10_P5_D5", "S10_P5_D5")):
+        if pn in rows and dn in rows:
+            pair = el3_pl3.weights(rows[pn], rows[dn])
+            L.append("   %-10s with %-10s %.4f   %.4f" % (pn, dn, el3_rule.est(pair, c), el3_rule_b.est(pair, c)))
     text = "\n".join(L) + "\n"
     print(text)
     (HERE / "el3_explore_run7.txt").write_text(text)
