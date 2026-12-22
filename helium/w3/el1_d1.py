@@ -105,7 +105,57 @@ RULE D1b (run 9, pushed with rule S2c, before rule S2c's new row exists)
   my own reading of the two-electron terms, which is still untested. The script prints the verdict by the
   numbers; the notes say this.
 
+OUTCOME of rules S2c and D1b (applied once, 03:42 UTC on 2026-12-22): NO value from either. Rule S2c's new row
+(Omega = 12, order 12, N = 658) fails two of rule S2's guards: <chi_wt|psi> = -5.9e-7 (limit 1e-7) and
+<chi_wt|W psi> from the vectors against the pointwise sum, 5.4e-6 (limit 1e-6). The rules above are unchanged.
+For the record, not a value: the failed row's S_2 is -50.762 803 3, +1.6e-5 from Omega = 10.
+
+CORRECTION (run 9, after the outcome; the rules' values, u and guards do not depend on it). Rule S2c's "What I
+knew" says that S_2 alone would have to move by -8.4e-5 to close the gap in D_1; run 8's notes and one of its
+commit messages say the same. THE SIGN IS WRONG. D_1 = -2Z S_2 + ..., and ours is 3.35e-4 ABOVE the published
+value, so S_2 would have to move by +8.4e-5: the direction of every basis step so far (+1.6e-4, +1.9e-5). So S_2
+is a more natural suspect than those texts say, although its clean steps shrink too fast to supply +8.4e-5
+(NOTES.md section 17 has the numbers).
+
+RULE S2d (run 9, pushed before its two new rows; rule R0: a new rule that says what it knows)
+- Why: rule S2c gave no value, because at Omega = 12 the row is too noisy for rule S2's guards. What the stored
+  rows say about that noise (looked at after rule S2c's outcome): at Omega = 10, changing only the block size
+  (the order of the additions) moves the smooth part by 4.6e-8 and the guards from 1e-10 to 1e-8, while going
+  from order 10 to order 12 lowers the quadrature error of the vectors two hundred times and moves neither. So
+  the noise is rounding of the double-precision vectors, amplified by the solve; a higher order would not help.
+  From Omega = 10 to 12 it grows about a thousand times. A row at Omega = 11 should still pass the guards.
+- What I knew: every row so far, with the failed one (Omega = 12, order 12: S_2 = -50.762 803 3, +1.57e-5 from
+  Omega = 10, all of it in the smooth part, which is where the noise sits); the published D_1 and rule D1's
+  outcome; the corrected sign (S_2 would have to move by +8.4e-5 to close the gap). And an exploratory row at
+  Omega = 12, order 12 with blocks of 7000, started after rule S2c's outcome, which finished while this rule
+  was being written: S_2 = -50.762 901 6, that is 9.8e-5 from the same row with blocks of 20 000, with
+  <chi_wt|psi> = 6.4e-5. So at Omega = 12 the rounding noise is about 1e-4, two thousand times that at
+  Omega = 10 (4.6e-8), and the failed row's step of +1.57e-5 means nothing. Midway (the geometric mean) the
+  noise at Omega = 11 would be about 2e-6.
+- Rows: rule S2b's rows, and TWO NEW rows (`s2_row` unchanged): Omega = 11 at order 12, with blocks of 20 000
+  and with blocks of 7000.
+- Value: S_2 at Omega = 11, order 12, blocks of 20 000. u = 2 |S_2(Omega = 11) - S_2(Omega = 10)| at order 12,
+  plus |S_2(order 12) - S_2(order 10)| at Omega = 10, plus |the change with the other block size| AT OMEGA = 11
+  (the rounding where the value is taken). The basis step is one unit of Omega, not two as before: twice it
+  covers the rest only if the steps keep shrinking as they did (each about a third of the last per unit).
+- Guards: rule S2's, with rule S2's limits, on every row this rule uses (any failure: no value).
+- What I expect, written before the rows: a step near +2e-6 if the steps keep shrinking as from 6 to 10; a
+  rounding term of about 2e-6, so u near 7e-6 and a step that is barely resolved; and perhaps an even chance
+  that a guard fails on one of the two rows (<chi_wt|psi> between 1e-8 and 3e-7 against the limit 1e-7), in
+  which case there is no value and the next step is vectors in extended precision (NOTES.md section 17).
+
+RULE D1c (run 9, pushed with rule S2d): rule D1 with S_2 and its u from rule S2d (el1_s2_23S_d.json) and the
+guard on E4 at rule S2d's value row; nothing else changed. What I know: as for rule D1b. If rule S2d gives what
+I expect, D_1 would be near -132.157 915 with u near 1.1e-4 (Q56 0.8e-4, S_2 0.3e-4), about 3.3e-4 above the
+published value: close to three times the allowed difference, on one side or the other of the section 2 limit.
+A lead's row cannot be "disagree" (section 2 asks for the checker and the expert), and my own reading of the
+two-electron terms is still untested.
+
     python helium/w3/el1_d1.py --check
+    python helium/w3/el1_d1.py --rows --omegas 11 --orders 12 --out helium/w3/el1_s2_rows/rows_11_12.json   (S2d)
+    python helium/w3/el1_d1.py --rows --omegas 11 --orders 12 --block 7000 --out helium/w3/el1_s2_rows/rows_11_12_block.json
+    python helium/w3/el1_d1.py --assemble helium/w3/el1_s2_rows/*.json --rule d --out helium/w3/el1_s2_23S_d.json
+    python helium/w3/el1_d1.py --d1 --s2 d --out helium/w3/el1_d1_23S_c.json             (rule D1c)
     python helium/w3/el1_d1.py --rows --omegas 12 --orders 12 --out helium/w3/el1_s2_rows/rows_12_12.json   (S2c)
     python helium/w3/el1_d1.py --assemble helium/w3/el1_s2_rows/*.json --rule c --out helium/w3/el1_s2_23S_c.json
     python helium/w3/el1_d1.py --d1 --s2 c --out helium/w3/el1_d1_23S_b.json             (rule D1b)
@@ -352,6 +402,31 @@ def apply_rule_s2c(rows):
             "guards_at_the_value_row": {k: by[(12, 12)][k] for k in S2_LIMITS}}
 
 
+def apply_rule_s2d(rows):
+    """Rule S2d of the docstring. 'value' is None if the rule gives none."""
+    by = {(r["omega"], r["order"]): r for r in rows if r["block"] == 20000}
+    alt = {(r["omega"], r["order"]): r for r in rows if r["block"] == 7000}
+    need = [(6, 10), (8, 10), (10, 10), (10, 12), (11, 12)]
+    missing = [k for k in need if k not in by] + [f"{k} with blocks of 7000" for k in ((10, 10), (11, 12)) if k not in alt]
+    used = [by[k] for k in need if k in by] + [alt[k] for k in ((10, 10), (11, 12)) if k in alt]
+    bad = {str((r["omega"], r["order"], r["block"])): s2_guards(r) for r in used if s2_guards(r)}
+    if missing or bad:
+        return {"value": None, "why": {"missing rows": missing, "failed guards": bad}}
+    v, v10, v1010 = by[(11, 12)]["S2"], by[(10, 12)]["S2"], by[(10, 10)]["S2"]
+    budget = {"basis": 2 * abs(v - v10), "quadrature": abs(v10 - v1010), "rounding": abs(v - alt[(11, 12)]["S2"])}
+    return {"value": v, "u": sum(budget.values()), "budget": budget,
+            "label": "estimate; rule S2d of el1_d1.py: Omega = 11 at order 12; u = twice the change from Omega = 10 "
+                     "(order 12) plus the change from order 10 to 12 (Omega = 10) plus the change with the other "
+                     "block size at Omega = 11",
+            "steps": {"Omega 6 -> 8 (order 10)": by[(8, 10)]["S2"] - by[(6, 10)]["S2"],
+                      "Omega 8 -> 10 (order 10)": v1010 - by[(8, 10)]["S2"],
+                      "Omega 10 -> 11 (order 12)": v - v10, "order 10 -> 12 (Omega 10)": v10 - v1010,
+                      "blocks 20000 -> 7000 (Omega 10, order 10)": alt[(10, 10)]["S2"] - v1010,
+                      "blocks 20000 -> 7000 (Omega 11, order 12)": alt[(11, 12)]["S2"] - v},
+            "minus_2Z_S2": -2 * Z * v,
+            "guards_at_the_value_row": {k: by[(11, 12)][k] for k in S2_LIMITS}}
+
+
 D1_INPUTS = ("Q1", "Q3", "Q4", "Q7", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q21", "Q22", "Q24", "Q28",
              "Q51", "Q53", "Q56")
 
@@ -385,7 +460,8 @@ def d1_assemble(E, Z, q, ln2, e4, s2, electrons=2):
 
 
 S2_SOURCES = {"b": ("el1_s2_23S_b.json", (10, 12), "rule D1 of el1_d1.py: YPP18's D_1 with rule S2b's S_2"),
-              "c": ("el1_s2_23S_c.json", (12, 12), "rule D1b of el1_d1.py: YPP18's D_1 with rule S2c's S_2")}
+              "c": ("el1_s2_23S_c.json", (12, 12), "rule D1b of el1_d1.py: YPP18's D_1 with rule S2c's S_2"),
+              "d": ("el1_s2_23S_d.json", (11, 12), "rule D1c of el1_d1.py: YPP18's D_1 with rule S2d's S_2")}
 
 
 def helium_d1(Z=2.0, s2_rule="b"):
@@ -440,9 +516,9 @@ if __name__ == "__main__":
     ap.add_argument("--omegas", type=int, nargs="+", default=[6, 8, 10])
     ap.add_argument("--orders", type=int, nargs="+", default=[10])
     ap.add_argument("--block", type=int, default=20000)
-    ap.add_argument("--rule", default="a", choices=("a", "b", "c"))
+    ap.add_argument("--rule", default="a", choices=("a", "b", "c", "d"))
     ap.add_argument("--d1", action="store_true")
-    ap.add_argument("--s2", default="b", choices=("b", "c"), help="with --d1: rule D1 (b) or rule D1b (c)")
+    ap.add_argument("--s2", default="b", choices=("b", "c", "d"), help="with --d1: rule D1 (b), D1b (c) or D1c (d)")
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.d1:
@@ -459,7 +535,8 @@ if __name__ == "__main__":
         rows = [r for f in args.assemble for r in json.loads(pathlib.Path(f).read_text())["rows"]]
         rows.sort(key=lambda r: (r["omega"], r["order"], -r["block"]))
         out = {"state": "2^3S", "quantity": "S_2 = <H_A G' W>, the second-order term of D_1 (a.u.)",
-               "rule": {"a": apply_rule_s2, "b": apply_rule_s2b, "c": apply_rule_s2c}[args.rule](rows), "rows": rows}
+               "rule": {"a": apply_rule_s2, "b": apply_rule_s2b, "c": apply_rule_s2c, "d": apply_rule_s2d}[args.rule](rows),
+               "rows": rows}
         pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps(out["rule"], indent=1))
     elif args.rows:

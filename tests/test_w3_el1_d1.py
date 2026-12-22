@@ -160,3 +160,20 @@ def test_rule_c_logic():
     assert el1_d1.apply_rule_s2b(rows + [_row(12, 12, -50.7601225)])["value"] == -50.7601205
     bad = el1_d1.apply_rule_s2c(rows + [_row(12, 12, -50.7601225, chi_psi=2e-7)])
     assert bad["value"] is None and bad["why"]["failed guards"] == {"(12, 12, 20000)": ["chi_psi"]}
+
+
+def test_rule_d_logic():
+    """Rule S2d (run 9): the row at Omega = 11, order 12 is the value; its rounding term is the change with the
+    other block size at Omega = 11; the failed row at Omega = 12 is not used; rule S2's limits on every row it
+    uses; rules S2b and S2c are unchanged by the new rows."""
+    rows = [_row(6, 10, -50.76), _row(8, 10, -50.7601), _row(10, 10, -50.76012), _row(10, 8, -50.7602, vec_psi=4e-7),
+            _row(10, 10, -50.760123, block=7000), _row(10, 12, -50.7601205), _row(12, 12, -50.76, chi_psi=6e-7)]
+    assert el1_d1.apply_rule_s2c(rows)["value"] is None
+    assert el1_d1.apply_rule_s2d(rows)["why"]["missing rows"] == [(11, 12), "(11, 12) with blocks of 7000"]
+    new = [_row(11, 12, -50.7601225), _row(11, 12, -50.7601229, block=7000)]
+    out = el1_d1.apply_rule_s2d(rows + new)
+    assert out["value"] == -50.7601225
+    assert out["u"] == pytest.approx(2 * 2e-6 + 5e-7 + 4e-7, rel=1e-6)
+    assert el1_d1.apply_rule_s2b(rows + new)["value"] == -50.7601205
+    bad = el1_d1.apply_rule_s2d(rows + [new[0], dict(new[1], chi_w_rel=2e-6)])
+    assert bad["value"] is None and bad["why"]["failed guards"] == {"(11, 12, 7000)": ["chi_w_rel"]}
