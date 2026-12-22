@@ -16,7 +16,8 @@ give what el3_p_pl3.build gives for each selection (tested against the stored ro
     python helium/w3/el3_p_chain.py chain /tmp/Fo_T10.pkl --chain T --chain C --chain A:t<=8 --out helium/w3/el3_p_chain_rows/S6_Fo_b55.json
     python helium/w3/el3_p_chain.py table helium/w3/el3_p_chain_rows/S6_Fo_b55.json
 
-THE SUPERSET (`superset`). One odd family (3D^o or 3F^o): run 18's selection on the rungs (BASE_SPEC; with
+THE SUPERSET (`superset`). One family (3D^o or 3F^o; since run 22 also 3P^o and the even families 3S^e, 3P^e,
+3D^e, see RUN 22 below): run 18's selection on the rungs (BASE_SPEC; with
 `--spectator` one more spectator exponent, to which the rule any:any:1 of the selection applies), bulk sets
 at Omega = 3, and every function of the pair `--pair` (default the state's second pair, 5/2 5/2) with
 a + b + c <= `--tmax` (el3_p_pl3.families with --bulk-spec FAMILY ALPHA BETA any:any:TMAX; the base's functions
@@ -52,6 +53,20 @@ Cholesky factor and spectra:
   change of every reading when the second vector is used in place of the first. No model: a measurement.
 A cut is `read` if the noise (and the gap, if there is one) of its fitted limit (LW on G9) is at most READ_SHARE
 of the step from the cut before, and every cut before it is read (run 20's criterion, 5 %).
+
+RUN 22: THE OTHER FOUR FAMILIES (NOTES.md 30).
+- 3P^o: an odd family like the two above (the vector of S). On an exponent pair its d-wave vector q1 is left out
+  wherever the family holds the four plain functions it is a combination of (el3_p_pl3.bulk_selection), and
+  that depends on the selection: a cut of a superset that holds q1 functions need not be the family that its
+  rule builds. So the superset of 3P^o takes the plain functions only: `superset --family Po --rule 1k:any:T...`
+  (required; the cuts' rules then carry the channel 1k). Its lowest pseudostate is the 2^3P state itself, with
+  omega within 1e-7 of zero and of either sign (el3_p_pl3.py's docstring, (b)).
+- 3S^e, 3P^e, 3D^e: the exact matrices come from pfam.exact_components, and the weights are
+  W_n = +(2/10) alpha^u_n alpha^v_n from the TWO source vectors of u and v. They have no sign: a cut may add or
+  remove weight, and the closure sum_n alpha^u_n alpha^v_n need not grow. The file stores `closure_uv` and
+  `direct_uv` in the place of `closure_SS` and `direct_SS`. The guard changes both vectors: the noise with
+  independent draws for u and for v (as check 7 of el3_p_pl3.build), the gap with the second superset's u and v.
+  3S^e has one negative omega, the 2^3S state below 2^3P; the low integral is the principal value.
 """
 import argparse
 import json
@@ -70,8 +85,11 @@ import el3_p_explore_run19 as ex  # noqa: E402
 
 KS = ex.KS
 RUNGS = ["5", "10", "20", "40", "80", "160", "320", "640", "1280", "2560", "5120"]
-BASE_SPEC = {"Do": ["any:any:1", "n1k:3/5:2:1:1"], "Fo": ["any:any:1", "112k:3/5:4:1:1"]}      # run 18 (NOTES.md 26b)
+BASE_SPEC = {"Po": ["any:any:1", "q1k:3/5:4:1:1"], "Do": ["any:any:1", "n1k:3/5:2:1:1"],          # run 18 (NOTES.md 26b)
+             "Fo": ["any:any:1", "112k:3/5:4:1:1"], "Se": ["any:any:2", "dk:3/5:5:3:2"],
+             "Pe": ["any:any:1", "Ak:3/5:4:1:1"], "De": ["any:any:1", "12k:3/5:4:1:1"]}
 KEYS = ("t", "a", "b", "c")
+CLOSURE_KEY = {False: "SS", True: "uv"}      # the closure stored with a cut: sum sigma^2 (odd), sum alpha_u alpha_v (even)
 READ_SHARE = 0.05      # a cut is read if the noise of its fitted limit is at most this share of its step (NOTES.md 28d)
 
 
@@ -191,28 +209,64 @@ def chain_spectra(S, H, E, vectors, cuts, prec=512):
         flint.ctx.prec = old
 
 
+def vector_names(fam):
+    """The source vectors whose projections make a family's weights: S (odd), u and v (even)."""
+    return ("S",) if fam in drv.ODD else ("u", "v")
+
+
+def family_part(fam, om, sg):
+    """A family's entry of a row, as el3_p_pl3.weights reads it. sg: the projections of S (an odd family), or
+    the pair (of u, of v) for an even one."""
+    part = {"omegas": [float(x) for x in om]}
+    if fam in drv.ODD:
+        part["sigma"] = [float(x) for x in sg]
+    else:
+        part["alpha_u"], part["alpha_v"] = ([float(x) for x in p] for p in sg)
+    return part
+
+
+def plain_closure(fam, sg):
+    """sum sigma^2 (odd: the squared norm of the source's projection on the family's functions, which cannot
+    fall when functions are added) or sum alpha_u alpha_v (even: no sign)."""
+    if fam in drv.ODD:
+        return float(np.sum(np.square(sg)))
+    return float(np.sum(np.asarray(sg[0]) * np.asarray(sg[1])))
+
+
+def closure(fam, sg):
+    """The family's part of the closure of A_3 from its projections: -(3/10) sum sigma^2 (odd),
+    +(2/10) sum alpha_u alpha_v (even)."""
+    return (-0.3 if fam in drv.ODD else 0.2) * plain_closure(fam, sg)
+
+
 def reading(fam, om, sg, om0, sg0):
-    """One cut against the base: differences of two partial rows (no E0, no fit of a row, no value)."""
-    row = {"families": {fam: {"omegas": [float(x) for x in om], "sigma": [float(x) for x in sg]}}}
-    base = {"families": {fam: {"omegas": [float(x) for x in om0], "sigma": [float(x) for x in sg0]}}}
+    """One cut against the base: differences of two partial rows (no E0, no fit of a row, no value). sg, sg0:
+    the projections of S for an odd family, the pairs (of u, of v) for an even one."""
+    row = {"families": {fam: family_part(fam, om, sg)}}
+    base = {"families": {fam: family_part(fam, om0, sg0)}}
     return {"lowest_omega": float(np.min(om)),
             "dkPt": [float(v) for v in ex.family_kpt(row, fam, KS) - ex.family_kpt(base, fam, KS)],
-            "dclosure": float(-0.3 * (np.sum(np.square(sg)) - np.sum(np.square(sg0)))),
+            "dclosure": float((-0.3 if fam in drv.ODD else 0.2) * (plain_closure(fam, sg) - plain_closure(fam, sg0))),
             "k_half": ex.k_half(row, base, fam),
             "dE0_3000": drv.PREF * (drv.low_integral(row, 3000, family=fam) - drv.low_integral(base, 3000, family=fam)),
             "fitted_LW_G9": float(drv.fitted_step(row, base, "LW", "G9", family=fam)),
             "fitted_L_M": float(drv.fitted_step(row, base, "L", "M", family=fam))}
 
 
-def reading_change(om, sg, dsg, om0, sg0, dsg0):
+def reading_change(om, sg, dsg, om0, sg0, dsg0, even=False):
     """For each perturbation of the projections (rows of dsg, dsg0: the cut's and the base's), the (linear,
     quadratic) parts of the change of the weights of the cut MINUS the base, on the poles of both: what
     el3_p_pl3.noise_summary and linear_readings take. The readings of a cut against its base are linear in
-    these weights (tested against `reading`)."""
+    these weights (tested against `reading`). even (run 22): sg, sg0 and every perturbation are pairs
+    (of u, of v), and the weights are (2/10) alpha_u alpha_v."""
     poles = np.concatenate([np.asarray(om, float), np.asarray(om0, float)])
     changes = []
     for d, d0 in zip(dsg, dsg0):
-        (l, q), (l0, q0) = drv.weight_changes(sg, d), drv.weight_changes(sg0, d0)
+        if even:
+            l, q = drv.weight_changes(sg[0], d[0], sg[1], d[1], factor=0.2)
+            l0, q0 = drv.weight_changes(sg0[0], d0[0], sg0[1], d0[1], factor=0.2)
+        else:
+            (l, q), (l0, q0) = drv.weight_changes(sg, d), drv.weight_changes(sg0, d0)
         changes.append((np.concatenate([l, -l0]), np.concatenate([q, -q0])))
     return poles, changes
 
@@ -252,40 +306,57 @@ def run_chain(text):
     order, cuts = chain_order(cache["basis"], n0, text, cache["tmax"], [tuple(c) for c in cache.get("caps", ())])
     S = exact_matrix(cache["S"], nfull, order)
     H = exact_matrix(cache["H"], nfull, order)
-    vS = np.asarray(cache["vectors"]["S"], float)[order]
+    names, even = vector_names(fam), fam in drv.EVEN
+    m = len(names)
+    vs = [np.asarray(cache["vectors"][k], float)[order] for k in names]
     unit = cache["unit"]
-    # the guard: model errors of the vector, and the vector of a second superset (another quadrature order)
+    # the guard: model errors of the vector(s), and the vector(s) of a second superset (another quadrature
+    # order, or another order of summation). An even family has two vectors, u and v: independent draws for
+    # each (the seeds NOISE_SEED and NOISE_SEED + 1, as check 7 of el3_p_pl3.build), and both of the second's.
     second, eps, draws = _CACHE.get("second"), _CACHE.get("noise_eps", 0), _CACHE.get("noise_draws", drv.NOISE_DRAWS)
     delta = None
     if second is not None:
-        # sigma of the second superset minus sigma of the first, both in the first's unit
-        delta = np.asarray(second["vectors"]["S"], float)[order] * (second["unit"] / unit) - vS
+        # the second superset's projections minus the first's, both in the first's unit
+        delta = [np.asarray(second["vectors"][k], float)[order] * (second["unit"] / unit) - v for k, v in zip(names, vs)]
     if eps == "second":
         if delta is None:
             raise ValueError("--noise-eps second needs --second")
-        noise = drv.noise_vectors(np.ones_like(vS), np.abs(delta), draws)
+        noise = [drv.noise_vectors(np.ones_like(v), np.abs(dl), draws, seed=drv.NOISE_SEED + i)
+                 for i, (v, dl) in enumerate(zip(vs, delta))]
     else:
-        noise = drv.noise_vectors(vS, eps, draws) if eps else []
-    extra = noise + ([delta] if delta is not None else [])
-    spectra, info = chain_spectra(S, H, flint.arb(cache["E_str"]), [vS] + extra, [n0] + [c["N"] for c in cuts],
+        noise = [drv.noise_vectors(v, eps, draws, seed=drv.NOISE_SEED + i) for i, v in enumerate(vs)] if eps else []
+    extra = [x for group in noise for x in group] + (delta if delta is not None else [])
+    spectra, info = chain_spectra(S, H, flint.arb(cache["E_str"]), vs + extra, [n0] + [c["N"] for c in cuts],
                                   prec=_CACHE.get("prec", 512))
-    om0, sg0 = spectra[0][0], spectra[0][1][0] * unit
-    d0 = [x * unit for x in spectra[0][1][1:]]
+
+    def split(proj):
+        """(the projections of the family's vectors; one perturbation per draw; the second superset's change):
+        for an even family each of them is a pair (of u, of v)."""
+        p = [x * unit for x in proj]
+        groups = [p[m + i * draws:m + (i + 1) * draws] for i in range(m)] if noise else []
+        gap = p[len(p) - m:] if delta is not None else None
+        if not even:
+            return p[0], (groups[0] if noise else []), (gap[0] if gap is not None else None)
+        return tuple(p[:m]), (list(zip(*groups)) if noise else []), (tuple(gap) if gap is not None else None)
+
+    om0 = spectra[0][0]
+    sg0, d0, g0 = split(spectra[0][1])
     for cut, (om, proj) in zip(cuts, spectra[1:]):
-        sg = proj[0] * unit
+        sg, d, g = split(proj)
         cut.update(reading(fam, om, sg, om0, sg0))
         cut["negative_omegas"] = int(np.sum(om < 0))
-        cut["closure_SS"] = float(np.sum(sg**2))
-        d = [x * unit for x in proj[1:]]
+        cut["closure_" + CLOSURE_KEY[even]] = plain_closure(fam, sg)
         if noise:
-            poles, changes = reading_change(om, sg, d[:len(noise)], om0, sg0, d0[:len(noise)])
+            poles, changes = reading_change(om, sg, d, om0, sg0, d0, even=even)
             cut["noise"] = drv.noise_summary(poles, changes, KS)
         if delta is not None:
-            poles, changes = reading_change(om, sg, d[-1:], om0, sg0, d0[-1:])
+            poles, changes = reading_change(om, sg, [g], om0, sg0, [g0], even=even)
             cut["gap"] = drv.linear_readings(poles, changes[0][0] + changes[0][1], KS)
     out = {"chain": text, "N": len(order), "orthonormality": info["orthonormality"], "prec": _CACHE.get("prec", 512),
            "seconds": time.time() - t0,
-           "base": {"N": n0, "lowest_omega": float(om0.min()), "closure_SS": float(np.sum(sg0**2))}, "cuts": cuts}
+           "base": {"N": n0, "lowest_omega": float(om0.min()), "negative_omegas": int(np.sum(om0 < 0)),
+                    "closure_" + CLOSURE_KEY[even]: plain_closure(fam, sg0)},
+           "cuts": cuts}
     if noise:
         out["noise"] = {"eps": eps, "draws": draws, "seed": drv.NOISE_SEED}
     if delta is not None:
@@ -322,7 +393,8 @@ def chains(args):
     out.update({"label": "convergence data (estimates): differences of partial rows; no value of E_L3",
                 "driver": "el3_p_chain.py", "family": cache["family"], "pair": cache["pair"], "tmax": cache["tmax"],
                 "superset_rule": cache.get("rule", f"any:any:{cache['tmax']}"),
-                "base_N": cache["n0"], "superset_N": len(cache["basis"]), "direct_SS": cache["direct"]["SS"],
+                "base_N": cache["n0"], "superset_N": len(cache["basis"]),
+                "direct_" + CLOSURE_KEY[cache["family"] in drv.EVEN]: cache["direct"][CLOSURE_KEY[cache["family"] in drv.EVEN]],
                 "ks": [float(k) for k in KS], "superset_seconds": cache["seconds"], "chains": results})
     if args.out:
         path = pathlib.Path(args.out)
@@ -348,15 +420,19 @@ def superset(args):
     from states import solve_state
     fam = args.family
     if fam not in BASE_SPEC:
-        raise ValueError("superset: the family is Do or Fo")
+        raise ValueError(f"superset: the family is one of {', '.join(BASE_SPEC)}")
     t0 = time.time()
-    st = solve_state("2^3P", args.omega_s)
-    s = float(st.s.mid())
     rung_spec = {fam: list(BASE_SPEC[fam])}
     rule_text = args.rule or f"any:any:{args.tmax}"
     channel, spectator, tmax, cap_a, cap_c, cap_b = (drv.parse_rung_rule(rule_text) + (None,))[:6]
     if spectator != "any":
         raise ValueError("superset --rule: the spectator is 'any' (the pair is given by --pair)")
+    if fam == "Po" and channel != "1k":
+        # a q1 function is left out where the family holds the four plain functions it is a combination of, and
+        # that depends on the selection: with q1 on the pair a cut would not be the family that its rule builds
+        raise ValueError("superset --family Po: give --rule 1k:any:T[:A[:C[:B]]] (the plain functions only; the docstring)")
+    st = solve_state("2^3P", args.omega_s)
+    s = float(st.s.mid())
     caps = ([("kind", "=", channel[:-1])] if channel != "any" else []) \
         + [(name, "<=", cap) for name, cap in (("a", cap_a), ("c", cap_c), ("b", cap_b)) if cap is not None]
     args.tmax = tmax
@@ -386,7 +462,11 @@ def superset(args):
             raise ValueError("--matrices-from: that superset holds other functions")
         tri_S, tri_H = other["S"], other["H"]
     else:
-        S, T, V, W = sym.exact_components(fam, full, workers=args.workers)
+        if fam in drv.EVEN:
+            import pfam
+            S, T, V, W = pfam.exact_components(drv.PFAM_NAME[fam], full, workers=args.workers)
+        else:
+            S, T, V, W = sym.exact_components(fam, full, workers=args.workers)
         H = T - drv.Z * V + W
         tri_S = [(int(S[i, j].p), int(S[i, j].q)) for i in range(n) for j in range(i, n)]
         tri_H = [(int(H[i, j].p), int(H[i, j].q)) for i in range(n) for j in range(i, n)]
@@ -404,7 +484,8 @@ def superset(args):
              "rule": rule_text, "caps": caps,
              "basis": entries, "S": tri_S, "H": tri_H,
              "vectors": {name: np.asarray(v[fam], float) for name, v in src["vectors"].items() if fam in v},
-             "direct": {k: src["direct"][k][fam] / norm for k in ("tt", "tS", "SS")},
+             "direct": {k: src["direct"][k][fam] / norm
+                        for k in (("tt", "tS", "SS") if fam in drv.ODD else ("wd", "wv", "uv", "ud"))},
              "unit": float(np.sqrt(drv.FACTOR[fam] / (drv.TWO_PI2 * c * norm))), "contraction": c,
              "E_str": st.energy.mid().str(120, radius=False),
              "seconds": {"vectors": t1 - t0, "matrices": t2 - t1}}
@@ -424,7 +505,9 @@ def table(path, out=None):
          "value of E_L3, nothing compared with a published number.",
          f"State 2^3P at Omega = {d['omega_s']} ({d['N_state']} functions); base family {d['base_N']} functions (run 18's selection,",
          f"spectators {', '.join(d['spectators'])}; bulk sets at Omega = {d['omega']}); superset {d['superset_N']} functions (the pair with the rule {d.get('superset_rule', 'any:any:%d' % d['tmax'])}); the family's direct",
-         f"part of <S|S> is {d['direct_SS']:.6f}. Build: vectors {d['superset_seconds']['vectors']:.0f} s, matrices {d['superset_seconds']['matrices']:.0f} s.",
+         (f"part of <S|S> is {d['direct_SS']:.6f}." if "direct_SS" in d else
+          f"part of <u|v> is {d['direct_uv']:.6f} (an even family: the weights (2/10) alpha_u alpha_v have no sign).")
+         + f" Build: vectors {d['superset_seconds']['vectors']:.0f} s, matrices {d['superset_seconds']['matrices']:.0f} s.",
          "Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the",
          "family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of",
          "(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and",

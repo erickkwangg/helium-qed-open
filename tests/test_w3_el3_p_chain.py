@@ -139,23 +139,34 @@ def test_stored_chains_add_weight_cut_by_cut_and_agree_on_the_whole_set(path):
     assert d["driver"] == "el3_p_chain.py" and "no value" in d["label"]
     assert abs(d["norm_check"]) < 1e-7 and abs(d["L2"] - 2) < 1e-10 and d["split_error"] < 1e-12
     whole = []
+    fam = d["family"]
+    even = fam in drv.EVEN                  # run 22: the weights (2/10) alpha_u alpha_v of an even family have no sign
+    key = "uv" if even else "SS"
     for c in d["chains"]:
         # the factor is used in doubles: 1e-40 is far below their rounding (the chains to power 24 reach 9e-49
         # at 256 bits and give the same doubles at 512, S6_Fo_b55_T24a2b2_p512.json)
         assert c["orthonormality"] < 1e-40 and c["base"]["N"] == d["base_N"]
         ns = [d["base_N"]] + [x["N"] for x in c["cuts"]]
         assert all(a < b for a, b in zip(ns, ns[1:])) and ns[-1] == c["N"] <= d["superset_N"]
-        closure = [c["base"]["closure_SS"]] + [x["closure_SS"] for x in c["cuts"]]
+        closure = [c["base"]["closure_" + key]] + [x["closure_" + key] for x in c["cuts"]]
         lowest = [c["base"]["lowest_omega"]] + [x["lowest_omega"] for x in c["cuts"]]
-        # each cut holds the one before: the squared norm of the projection grows, the lowest state does not rise,
-        # and the family never holds more than its direct part of <S|S>
-        assert all(b >= a * (1 - 1e-11) for a, b in zip(closure, closure[1:])) and closure[-1] <= d["direct_SS"] * (1 + 1e-9)
-        # (the eigenvalues come from eigh in doubles on a spectrum that reaches 1e8, so a lowest omega is good
-        # to about 1e-8 only: two orderings of one set of functions differ by that much)
+        if not even:
+            # each cut holds the one before: the squared norm of the projection grows, and the family never holds
+            # more than its direct part of <S|S>
+            assert all(b >= a * (1 - 1e-11) for a, b in zip(closure, closure[1:])) and closure[-1] <= d["direct_SS"] * (1 + 1e-9)
+        # the lowest state does not rise (the eigenvalues come from eigh in doubles on a spectrum that reaches
+        # 1e8, so a lowest omega is good to about 1e-8 only: two orderings of one set of functions differ by that much)
         assert all(b <= a + 1e-7 for a, b in zip(lowest, lowest[1:]))
         for x in c["cuts"]:
-            assert x["negative_omegas"] == 0 and x["dclosure"] <= 1e-12
-            assert abs(x["dkPt"][-1] - x["dclosure"]) < 0.2 * abs(x["dclosure"]) + 1e-7
+            if fam == "Se":                 # the 2^3S state lies below 2^3P: one negative omega, and only one
+                assert x["negative_omegas"] == 1 and -0.05 < x["lowest_omega"] < -0.03
+            elif fam == "Po":               # the 2^3P state itself, within 1e-7 of zero, on either side
+                assert x["negative_omegas"] <= 1 and abs(x["lowest_omega"]) < 1e-7
+            else:
+                assert x["negative_omegas"] == 0
+            if not even:
+                assert x["dclosure"] <= 1e-12
+                assert abs(x["dkPt"][-1] - x["dclosure"]) < 0.2 * abs(x["dclosure"]) + 1e-7
         if c["N"] == d["superset_N"]:
             whole.append(c["cuts"][-1])
     # every chain that ends with the whole superset describes the same space; the orderings differ by the
@@ -548,3 +559,148 @@ def test_run_21_addendum_in_3Do_caps_of_3_on_the_electrons_hold_what_caps_of_4_h
     assert all(0.8 < b / a < 0.9 for a, b in zip(steps[-5:], steps[-4:]))
     assert all(ch["read_to"] == 16 for ch in d["chains"])
     assert all(max(c["noise"]["rms"]["fitted_LW_G9"], abs(c["gap"]["fitted_LW_G9"])) < 0.01 * s for c, s in zip(wide[1:], steps))
+
+
+# ------------------------------------------------------------------------------------------------
+# Run 22: the chain tool for 3P^o and the even families (NOTES.md section 30)
+# ------------------------------------------------------------------------------------------------
+OTHER_FOUR = {"Po": "1k:any:6", "Se": "any:any:6", "Pe": "any:any:6", "De": "any:any:6"}
+
+
+def other_family(fam, rule):
+    spec = {fam: list(ch.BASE_SPEC[fam])}
+    base = drv.families(3, ["5"], which=(fam,), rung_spec=spec)[fam]
+    full = drv.families(3, ["5"], which=(fam,), rung_spec=spec, bulk_spec={fam: [["5/2", "5/2", rule]]})[fam]
+    return spec, base, full
+
+
+@pytest.mark.parametrize("text", ["t", "c", "a", "b", "t:a<=1,b<=2", "c:t<=5", "t:c<=2"])
+@pytest.mark.parametrize("fam", sorted(OTHER_FOUR))
+def test_run_22_every_cut_of_a_chain_of_the_other_four_families_is_the_family_that_its_rule_builds(fam, text):
+    """As for 3D^o and 3F^o: the first N functions of a chain are the family that el3_p_pl3.py build makes with
+    --bulk-spec FAMILY 5/2 5/2 and the cut's rule. For 3P^o the superset holds the plain functions only (the
+    channel 1k), and every cut's rule carries that channel."""
+    spec, base, full = other_family(fam, OTHER_FOUR[fam])
+    assert full[:len(base)] == base and len(full) > len(base)
+    entries = as_entries(full)
+    caps = [("kind", "=", "1")] if fam == "Po" else []
+    order, cuts = ch.chain_order(entries, len(base), text, 6, caps=caps)
+    assert order[:len(base)] == list(range(len(base))) and len(set(order)) == len(order)
+    assert cuts and all(a["N"] < b["N"] for a, b in zip(cuts, cuts[1:])) and cuts[-1]["N"] == len(order)
+    for cut in cuts:
+        assert (cut["rule"].split(":")[0] == "1k") == (fam == "Po")
+        got = drv.families(3, ["5"], which=(fam,), rung_spec=spec, bulk_spec={fam: [["5/2", "5/2", cut["rule"]]]})[fam]
+        assert set(as_entries(got)) == {entries[i] for i in order[:cut["N"]]} and len(got) == cut["N"]
+
+
+def test_run_22_a_superset_of_3Po_with_q1_functions_on_the_pair_is_refused():
+    """With the d-wave vector q1 on the pair, which q1 functions a family holds depends on its plain functions
+    (a q1 function is left out where the four plain functions it is a combination of are there): the rule
+    any:any:6 holds fewer q1 functions than the rule any:any:5 does at total power 3, so the smaller family is
+    not a part of the larger one and a chain could not read it. `superset` asks for the plain functions."""
+    import argparse
+    spec, base, full6 = other_family("Po", "any:any:6")
+    _, _, full5 = other_family("Po", "any:any:5")
+    q6 = {e for e in as_entries(full6[len(base):]) if e[0] == "q1"}
+    q5 = {e for e in as_entries(full5[len(base):]) if e[0] == "q1"}
+    assert q5 - q6, "the smaller selection holds q1 functions that the larger one leaves out"
+    args = argparse.Namespace(family="Po", omega_s=6, omega=3, rungs=["5"], pair=["5/2", "5/2"], tmax=6, rule="any:any:6",
+                              spectator=[], order=8, chunk=10000, workers=1, matrices_from=None, out="/nonexistent/x.pkl")
+    with pytest.raises(ValueError, match="plain functions only"):
+        ch.superset(args)
+    args.family = "Xx"
+    with pytest.raises(ValueError, match="one of"):
+        ch.superset(args)
+    assert set(ch.BASE_SPEC) == set(drv.ODD + drv.EVEN)
+
+
+def test_run_22_the_reading_of_an_even_family_is_linear_in_the_weights_of_u_and_v():
+    """An even family's weights are (2/10) alpha_u alpha_v, of either sign, and 3S^e has a pole below zero (the
+    2^3S state): the low integral is the principal value. `reading` on made-up poles against the linear readings
+    of the weights, and `reading_change` with changes of both vectors."""
+    rng = np.random.default_rng(22)
+    om0 = np.concatenate([[-0.04], np.sort(rng.uniform(0.1, 50, 5))])
+    om = np.concatenate([[-0.041], np.sort(rng.uniform(0.1, 5000, 8))])
+    u0, v0, u, v = rng.normal(size=6), rng.normal(size=6), rng.normal(size=9), rng.normal(size=9)
+    r = ch.reading("Se", om, (u, v), om0, (u0, v0))
+    lr = drv.linear_readings(np.concatenate([om, om0]), np.concatenate([0.2 * u * v, -0.2 * u0 * v0]), ch.KS)
+    assert np.allclose(r["dkPt"], lr["kPt"], rtol=1e-12, atol=1e-12)
+    for a, b in (("dclosure", "closure"), ("dE0_3000", "E0_3000"), ("fitted_LW_G9", "fitted_LW_G9"), ("fitted_L_M", "fitted_L_M")):
+        assert abs(r[a] - lr[b]) < 1e-10 * max(1.0, abs(r[a]))
+    assert abs(r["dclosure"] - 0.2 * (np.sum(u * v) - np.sum(u0 * v0))) < 1e-14 and r["lowest_omega"] == -0.041
+    assert ch.plain_closure("Se", (u, v)) == float(np.sum(u * v)) and ch.plain_closure("Fo", u) == float(np.sum(u**2))
+    assert ch.vector_names("Se") == ("u", "v") and ch.vector_names("Po") == ("S",)
+    # changes of both vectors: the linear and the quadratic part together are the change of the reading
+    du, dv, du0, dv0 = (1e-3 * rng.normal(size=n) for n in (9, 9, 6, 6))
+    poles, changes = ch.reading_change(om, (u, v), [(du, dv)], om0, (u0, v0), [(du0, dv0)], even=True)
+    r2 = ch.reading("Se", om, (u + du, v + dv), om0, (u0 + du0, v0 + dv0))
+    both = drv.linear_readings(poles, changes[0][0] + changes[0][1], ch.KS)
+    assert np.allclose(np.array(r2["dkPt"]) - np.array(r["dkPt"]), both["kPt"], rtol=1e-9, atol=1e-12)
+    assert abs((r2["fitted_LW_G9"] - r["fitted_LW_G9"]) - both["fitted_LW_G9"]) < 1e-9 * abs(r["fitted_LW_G9"])
+    assert abs((r2["dE0_3000"] - r["dE0_3000"]) - both["E0_3000"]) < 1e-9 * abs(r["dE0_3000"])
+    # the quadratic part alone is (2/10) du dv on the cut's poles and minus that on the base's
+    assert np.allclose(changes[0][1], np.concatenate([0.2 * du * dv, -0.2 * du0 * dv0]), rtol=1e-12, atol=0)
+
+
+def made_up_even_superset(u, v, n0=3):
+    """The Hilbert chain as a superset file of an even family: two source vectors, u and v."""
+    cache = made_up_superset(u, n0)
+    cache["family"] = "Se"
+    cache["basis"] = [("d",) + tuple(e[1:]) for e in cache["basis"]]
+    cache["vectors"] = {"u": np.asarray(u, float), "v": np.asarray(v, float)}
+    cache["direct"] = {"uv": 1.0}
+    return cache
+
+
+def test_run_22_the_guard_of_a_chain_of_an_even_family_on_a_made_up_superset(tmp_path):
+    """The whole path of `chain` for an even family, on the Hilbert chain with two vectors (the midpoint sums of
+    1/(1 + x) and of 1/(2 + x) against the monomials). (a) The readings are those of the weights
+    (2/10) alpha_u alpha_v, from spectra computed here on their own. (b) `gap` is the change of each reading when
+    BOTH vectors of the second superset are used: the same chain run on the second superset gives it by
+    subtraction. (c) The noise changes both vectors: it is not the noise of u alone. (d) The file stores
+    closure_uv and direct_uv, and the table prints them."""
+    import argparse
+    import pickle
+    S, H, u, cuts = hilbert_chain()
+    x = (np.arange(20000) + 0.5) / 20000
+    v = np.array([np.mean(x**i / (2 + x)) for i in range(u.size)])
+    rng = np.random.default_rng(9)
+    u2, v2 = u * (1 + 1e-7 * rng.standard_normal(u.size)), v * (1 + 1e-7 * rng.standard_normal(v.size))
+    paths = []
+    for name, (a, b) in (("first", (u, v)), ("second", (u2, v2)), ("u_only", (u2, v))):
+        paths.append(tmp_path / f"{name}.pkl")
+        paths[-1].write_bytes(pickle.dumps(made_up_even_superset(a, b)))
+
+    def run(cache, second, eps, out):
+        return ch.chains(argparse.Namespace(cache=str(cache), chain=["t"], workers=1, prec=256, noise_eps=eps, noise_draws=8,
+                                            second=second and str(second), append=False, out=str(tmp_path / out)))
+
+    fa = run(paths[0], paths[1], "1e-9", "a.json")
+    a = fa["chains"][0]
+    b = run(paths[1], None, "0", "b.json")["chains"][0]
+    assert fa["direct_uv"] == 1.0 and "direct_SS" not in fa and "closure_uv" in a["base"] and "closure_SS" not in a["cuts"][0]
+    # (a) against spectra computed on their own
+    spectra, _ = ch.chain_spectra(S, H, -0.5, [u, v], cuts, prec=256)
+    om0, (pu0, pv0) = spectra[0]
+    for cut, (om, (pu, pv)) in zip(a["cuts"], spectra[1:]):
+        want = ch.reading("Se", om, (pu, pv), om0, (pu0, pv0))
+        assert np.allclose(cut["dkPt"], want["dkPt"], rtol=1e-9, atol=1e-13)
+        assert abs(cut["fitted_LW_G9"] - want["fitted_LW_G9"]) < 1e-9 * abs(want["fitted_LW_G9"]) + 1e-13
+        assert abs(cut["closure_uv"] / float(np.sum(pu * pv)) - 1) < 1e-9
+    # (b) the gap, by subtraction of two chains
+    for p, q in zip(a["cuts"], b["cuts"]):
+        assert p["rule"] == q["rule"] and isinstance(p["read"], bool)
+        for key, name in (("fitted_LW_G9", "fitted_LW_G9"), ("fitted_L_M", "fitted_L_M"), ("dE0_3000", "E0_3000"), ("dclosure", "closure")):
+            assert abs((q[key] - p[key]) - p["gap"][name]) < 5e-12 + 1e-3 * abs(p["gap"][name]), (p["value"], key)
+        assert p["noise"]["rms"]["fitted_LW_G9"] > 0
+    # (c) the gap with a second superset that differs in u only is another one, and so is the noise of a chain
+    # whose v carries no error (a superset whose two vectors are scaled copies would have the same draws for both)
+    c = run(paths[0], paths[2], "1e-9", "c.json")["chains"][0]
+    assert abs(c["cuts"][-1]["gap"]["closure"] - a["cuts"][-1]["gap"]["closure"]) > 0.05 * abs(a["cuts"][-1]["gap"]["closure"])
+    assert c["cuts"][-1]["noise"] == a["cuts"][-1]["noise"]              # the noise model does not look at the second
+    d = run(paths[0], paths[2], "second", "d.json")["chains"][0]          # sizes from the differences: v has none
+    assert d["cuts"][-1]["noise"]["rms"]["closure"] != a["cuts"][-1]["noise"]["rms"]["closure"]
+    assert all(abs(x) < 1e-300 for x in [d["cuts"][-1]["noise"]["bias"]["closure"]])   # du dv = 0 when dv = 0
+    # (d)
+    text = ch.table(tmp_path / "a.json")
+    assert "<u|v>" in text and "guard" in text and "read to t = " in text
