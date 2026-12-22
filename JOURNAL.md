@@ -3596,3 +3596,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: (1) Measure the ³D set with the wider selection (one short calculation), and extend the cut-by-cut program to the remaining four sets. (2) Write rule E3P, the rule for the value and its uncertainty, and push it before any value is formed; it now includes a limit on the new check. Then the value, then E_L1 of 2³P, then the total. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 17:49 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 21, addendum)
+- Did: After the entry above was pushed, one more short calculation, the one that entry named as the next step. The ³D set was enlarged again, this time letting two of the three powers go to 4 instead of 2, up to level 16. Three narrower selections were read from the same calculation. Still no value of this part, and nothing compared with a published number. Details: `helium/w3/NOTES.md` section 29j.
+- Found:
+  - **Letting those two powers go to 3 is enough.** At level 16 it moves the number we follow by 0.001636; letting them go to 4 gives 0.001647. Stopping at 2, as for the ³F set, gives 0.001518.
+  - So the ³D set for the value's calculation is fixed: 204 added functions.
+  - It converges like the ³F set: each level adds about 0.85 of the one before. What lies beyond level 16 is guessed at 0.0002 to 0.0004.
+  - Rounding is no issue here: the new check predicts that it moves the result by 0.0000001, and a direct measurement finds half of that.
+  - Two different calculations of the narrowest selection give the same numbers to eight decimal places.
+  - A test reads the new results. The test file passes in full (50 passed), and the test files that read the task list, the claims and the journal pass on the final text.
+  - I changed three things in this run's earlier text: one clause in the list of next steps (it said to measure this; that is done), one number in the task's status line (0.0016 with the wider selection, in place of 0.0015), and one line of claim P-156's list of what is not shown. The claim has one more item.
+- Next: Extend the cut-by-cut program to the remaining four sets. Then rule E3P, pushed before any value is formed. The rest as in the entry above.
+- Status: in progress

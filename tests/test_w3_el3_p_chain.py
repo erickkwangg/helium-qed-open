@@ -521,3 +521,30 @@ def test_run_21_the_second_pair_of_3Do_needs_high_powers_of_r12_and_more_of_the_
     assert all(max(c["noise"]["rms"]["fitted_LW_G9"], abs(c["gap"]["fitted_LW_G9"])) < 0.002 * s for c, s in zip(t["cuts"][1:], steps))
     for x, y in zip(chains["t:a<=2,b<=2"]["cuts"], t["cuts"]):
         assert x["rule"] == y["rule"] and x["N"] - 280 == y["N"] - 280 and abs(x["fitted_LW_G9"] - y["fitted_LW_G9"]) < 1e-7
+
+
+def test_run_21_addendum_in_3Do_caps_of_3_on_the_electrons_hold_what_caps_of_4_hold():
+    """3D^o's second pair to total power 16 with both electrons' powers capped at 4 (585 functions in all;
+    differences of partial rows at the state Omega = 6; no value), with the chains capped at (4, 3), (3, 3) and
+    (2, 2) read from the same build. Caps of 4 hold 98 % of what every function holds at power 8; caps of 3
+    hold the fitted limit of the caps of 4 to 2e-5 at power 16, caps of 2 fall short by 1.3e-4. The steps fall
+    by 0.8 to 0.9 per power at the end, every cut is read, and the chain capped at (2, 2) is the one of the
+    superset that was built with those caps."""
+    d = json.loads((CHAIN_ROWS / "S6_Do_b55_T16a4b4_guard.json").read_text())
+    chains = {c["chain"]: c for c in d["chains"]}
+    wide, mid, narrow = (chains[k]["cuts"] for k in ("t", "t:a<=3,b<=3", "t:a<=2,b<=2"))
+    assert d["superset_N"] == 585 and d["base_N"] == 280 and [c["value"] for c in wide] == list(range(4, 17))
+    assert abs(wide[-1]["fitted_LW_G9"] - 0.001647) < 2e-6 and abs(wide[-1]["dkPt"][-1] + 2.833e-5) < 1e-8
+    assert abs(mid[-1]["fitted_LW_G9"] - wide[-1]["fitted_LW_G9"]) < 2e-5 and mid[-1]["N"] - 280 == 204
+    assert abs(chains["t:b<=3"]["cuts"][-1]["fitted_LW_G9"] - wide[-1]["fitted_LW_G9"]) < 1e-5
+    assert 1.0e-4 < wide[-1]["fitted_LW_G9"] - narrow[-1]["fitted_LW_G9"] < 1.5e-4
+    full = next(c for c in json.loads((CHAIN_ROWS / "S6_Do_b55_T8.json").read_text())["chains"] if c["chain"] == "t")["cuts"][-1]
+    w8 = next(c for c in wide if c["value"] == 8)
+    assert 0.975 < w8["fitted_LW_G9"] / full["fitted_LW_G9"] < 0.99 and 0.975 < w8["dkPt"][-1] / full["dkPt"][-1] < 0.99
+    old = next(c for c in json.loads((CHAIN_ROWS / "S6_Do_b55_T16a2b2_guard.json").read_text())["chains"] if c["chain"] == "t")["cuts"]
+    assert all(a["N"] == b["N"] and abs(a["fitted_LW_G9"] - b["fitted_LW_G9"]) < 1e-7 for a, b in zip(old, narrow))
+    f = [c["fitted_LW_G9"] for c in wide]
+    steps = [b - a for a, b in zip(f, f[1:])]
+    assert all(0.8 < b / a < 0.9 for a, b in zip(steps[-5:], steps[-4:]))
+    assert all(ch["read_to"] == 16 for ch in d["chains"])
+    assert all(max(c["noise"]["rms"]["fitted_LW_G9"], abs(c["gap"]["fitted_LW_G9"])) < 0.01 * s for c, s in zip(wide[1:], steps))

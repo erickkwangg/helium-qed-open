@@ -2147,3 +2147,25 @@ The change of the fitted limit (LW on G9) of each cut (`el3_p_explore_run21.txt`
 2. **The value's ³Fᵒ family** stays `--bulk-spec Fo 5/2 5/2 any:any:18:2:any:2`. **For ³Dᵒ**: caps of 4 on electron 1 and 3 or 4 on electron 2 (29e), read cut by cut on one superset, for example `superset --family Do --rule any:any:14:4:any:4` with the chains `t` and `t:b<=3`; the set capped at (2, 2) reaches +0.0015 at power 16 but loses a tenth to a fifth. The term of u for the powers beyond the last one read: a few times 10⁻⁴ for ³Dᵒ, +0.004 to +0.013 for ³Fᵒ, one-sided.
 3. Sums beyond double precision for the source vectors: only if a rule needs the powers beyond 18. Not before rule E3P.
 4. The chain tool for ³Pᵒ and the even families (a small extension: their supersets come from other routines), with the guard on.
+
+**29j. Addendum (after the record of this run was pushed): ³Dᵒ's second pair with wider caps.** One more build: the pair (5/2, 5/2) to total power 16 with both electrons' powers capped at 4 (`el3_p_chain_rows/S6_Do_b55_T16a4b4_guard.txt`; 305 functions on the pair, 585 in all; 93 s on three workers; a second vector summed in another order for the gap), and from it the chains capped at (4, 3), (3, 3) and (2, 2). Estimates; differences of partial rows at the state Ω = 6; no E0(K), no fit of a row, no value. This does item 2 of 29i for ³Dᵒ.
+
+| to power | 4 | 6 | 8 | 10 | 12 | 14 | 16 |
+|---|---|---|---|---|---|---|---|
+| functions added, caps (4, 4) | 15 | 56 | 105 | 155 | 205 | 255 | 305 |
+| change of kPt at k = 10⁵ | −1.16 × 10⁻⁵ | −2.11 | −2.52 | −2.68 | −2.76 | −2.81 | −2.83 |
+| fitted limit (LW on G9), caps (4, 4) | +0.000 370 | +0.000 880 | +0.001 192 | +0.001 379 | +0.001 498 | +0.001 585 | **+0.001 647** |
+| caps (4, 3) (250 functions at 16) | +0.000 383 | +0.000 890 | +0.001 184 | +0.001 371 | +0.001 491 | +0.001 578 | +0.001 642 |
+| **caps (3, 3) (204 functions at 16)** | +0.000 398 | +0.000 901 | +0.001 178 | +0.001 361 | +0.001 488 | +0.001 574 | **+0.001 636** |
+| caps (2, 2) (117 functions at 16) | +0.000 343 | +0.000 800 | +0.001 064 | +0.001 232 | +0.001 359 | +0.001 452 | +0.001 518 |
+| noise, caps (4, 4) | 2.2 × 10⁻¹³ | 5.2 × 10⁻¹³ | 6.1 × 10⁻¹² | 9.1 × 10⁻¹¹ | 1.4 × 10⁻⁹ | 1.5 × 10⁻⁸ | 1.4 × 10⁻⁷ |
+| size of the gap between two summations, caps (4, 4) | 1.6 × 10⁻¹³ | 1.7 × 10⁻¹³ | 3.1 × 10⁻¹² | 9.7 × 10⁻¹² | 5.4 × 10⁻¹⁰ | 4.9 × 10⁻⁹ | 6.9 × 10⁻⁸ |
+
+- **Caps of 3 on both electrons hold what caps of 4 hold**: +0.001 636 against +0.001 647 at power 16, with two thirds of the functions. Caps of 2 fall short by 0.000 13 (8 %).
+- Caps of 4 hold 98 % of what every function of the pair holds at power 8 (+0.001 192 of +0.001 215; −2.52 of −2.57 × 10⁻⁵).
+- The last steps with the caps (4, 4) are 5.5, 4.7, 4.0, 3.4, 2.8 × 10⁻⁵, each 0.83 to 0.86 of the one before. Guesses of what lies beyond 16 (run 20's two laws): +0.000 16 and +0.000 31; with the caps (3, 3): +0.000 18 and +0.000 38.
+- Every cut of the four chains is read. At power 16 the noise is 1.4 × 10⁻⁷ and the measured gap 0.7 × 10⁻⁷, half a percent of the step.
+- The chain capped at (2, 2), read from this build, gives the chain of 29e's first build again (3 × 10⁻⁹ in the fitted limit): two supersets, one answer.
+- The fitted limit is not monotonic in the set of functions (at powers 4 to 7 the caps (4, 3) and (3, 3) give more than the caps (4, 4)); the weight is, at every power.
+- **So the value's ³Dᵒ family is `--bulk-spec Do 5/2 5/2 any:any:16:3:any:3`** (204 functions on the pair, 484 in all): +0.0016 in a fitted limit, noise 10⁻⁷. Its terms of u, one-sided: what lies beyond power 16 (+0.0002 to +0.0004), and what the caps leave out (+0.000 01 to caps of 4, and about +0.000 02 beyond those, measured at power 8 only). This replaces the ³Dᵒ part of item 2 of 29i.
+- A test reads these chains (`test_run_21_addendum_in_3Do_caps_of_3_on_the_electrons_hold_what_caps_of_4_hold`). The chain test file in full: 50 passed.
