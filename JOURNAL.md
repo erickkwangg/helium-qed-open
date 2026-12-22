@@ -3348,3 +3348,11 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - My mistake: I started the response row for the too-close choice before the larger wave function had shown the problem. On the small wave function its guards hold, so the row stands, with a noise check a hundred times larger than on the others.
 - Next: As in the entry above, with one change: the rule for E_L2 of 2³P should take the uncertainty from the wave function from two different kinds of wave function, the standard one with 910 functions and one with a third set of exponents and 495 functions.
 - Status: in progress
+
+## 2026-12-22 10:05 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 14, second addendum)
+- Did: Ran the fast test set once more, on the final state of the repository, because the addendum above changed code after the first run. One correction to this run's first entry.
+- Found:
+  - Tests: the fast set passed on the final code (1106 passed, 6 skipped, 11 minutes). That is the 1072 of run 13 and the 34 tests of this run's new fast file.
+  - Correction: this run's first entry says the new program "gives the trial rows again, digit for digit". That was too broad. One trial row was compared, the one made with the same basis. Its energies agree in every stored digit and its response agrees to 2 parts in 10¹⁵.
+- Next: As in the two entries above.
+- Status: in progress
