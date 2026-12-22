@@ -92,31 +92,34 @@ SMOKE = {"omega": 4, "N": 70, "order": 8, "points": 2094432, "norm": -9.31128729
          "F3": 3.7470733773581344e-06, "u_d_minus_w_v": 4.12309728581306e-07}
 
 
-def one_electron_2p(charge):
-    """SymPy, hydrogen-like 2p (psi = z exp(-Z r/2), E = -Z^2/8): (G_3, F_3, A_3, <L^2>) from the definitions
-    of el3_a3.py's docstring on that function, with G_3 = -m0/10 - <L^2>/4. Exact. By rotation each of the
-    three components gives the same full contractions, so one component is enough.
+def _one_electron(charge, state):
+    """SymPy, exact, for the hydrogen-like function `state` ('1s': exp(-Z r), E = -Z^2/2; '2p': z exp(-Z r/2),
+    E = -Z^2/8): the moments (G_3, F_3, A_3, <L^2>) from the definitions of el3_a3.py's docstring, with
+    G_3 = -m0/10 - <L^2>/4, and the two one-electron terms of YPP18's printed A_3, <(E - V)^2> and
+    pi Z <delta^3(r)>. By rotation each of the three 2p components gives the same full contractions, so one
+    component is enough.
 
     How the integrals are done (no formula for t, S, w, u, d, v is typed in): r is a symbol R and
-    f = exp(-Z R/2) a symbol, with the chain rule d/dx = d/dx|_(R, f) + (x/R) [d/dR - (Z/2) f d/df]. Every
-    integrand is then f^2 times a polynomial in x, y, z and powers of R, and
+    f = exp(-q R) a symbol (q = Z or Z/2), with the chain rule d/dx = d/dx|_(R, f) + (x/R) [d/dR - q f d/df].
+    Every integrand is then f^2 times a polynomial in x, y, z and powers of R, and
     int x^a y^b z^c dOmega = 2 Gamma((a+1)/2) Gamma((b+1)/2) Gamma((c+1)/2) / Gamma((a+b+c+3)/2) R^(a+b+c)
-    for even a, b, c (0 otherwise), int_0^oo R^n exp(-Z R) dR = n!/Z^(n+1)."""
+    for even a, b, c (0 otherwise), int_0^oo R^n exp(-2 q R) dR = n!/(2 q)^(n+1)."""
     import sympy as sp
     x, y, z, R, f = sp.symbols("x y z R f", positive=True)
     X = (x, y, z)
     Zs = sp.Integer(charge)
+    q, pre, E = {"1s": (Zs, sp.Integer(1), -Zs**2 / 2), "2p": (Zs / 2, z, -Zs**2 / 8)}[state]
 
     def D(g, s):
-        return sp.diff(g, s) + s / R * (sp.diff(g, R) - Zs / 2 * f * sp.diff(g, f))
+        return sp.diff(g, s) + s / R * (sp.diff(g, R) - q * f * sp.diff(g, f))
 
-    psi = z * f
+    psi = pre * f
     V = -Zs / R
     lap = lambda g: sum(D(D(g, s), s) for s in X)             # noqa: E731
-    Hm = lambda g: sp.expand(-lap(g) / 2 + V * g + Zs**2 / 8 * g)       # noqa: E731  (H - E)
+    Hm = lambda g: sp.expand(-lap(g) / 2 + V * g - E * g)     # noqa: E731  (H - E)
     tr = lambda M: (M + M.T) / 2 - sp.eye(3) * M.trace() / 3    # noqa: E731
     t = tr(sp.Matrix(3, 3, lambda i, j: X[j] * D(psi, X[i])))
-    w = sp.Matrix([2 * R**2 * D(psi, s) - s * sum(q * D(psi, q) for q in X) for s in X])
+    w = sp.Matrix([2 * R**2 * D(psi, s) - s * sum(c * D(psi, c) for c in X) for s in X])
     d = sp.Matrix([D(psi, s) for s in X])
     S, u, v = t.applyfunc(Hm), w.applyfunc(Hm), d.applyfunc(Hm)
     Lpsi = sp.Matrix(X).cross(d)
@@ -126,23 +129,50 @@ def one_electron_2p(charge):
         poly = sp.Poly(sp.expand(expr * R**shift), x, y, z, R, f)
         total = sp.Integer(0)
         for (a, b, c, n, nf), coeff in poly.terms():
-            assert nf == 2, "every integrand is quadratic in exp(-Z r/2)"
+            if coeff == 0:                                      # a zero integrand (L psi of the 1s function)
+                continue
+            assert nf == 2, "every integrand is quadratic in the exponential"
             if a % 2 or b % 2 or c % 2:
                 continue
             ang = (2 * sp.gamma(sp.Rational(a + 1, 2)) * sp.gamma(sp.Rational(b + 1, 2))
                    * sp.gamma(sp.Rational(c + 1, 2)) / sp.gamma(sp.Rational(a + b + c + 3, 2)))
             power = a + b + c + n - shift + 2                   # of R under the radial integral
             assert power >= 0, "the radial integral must converge at the nucleus"
-            total += coeff * ang * sp.factorial(power) / Zs**(power + 1)
+            total += coeff * ang * sp.factorial(power) / (2 * q)**(power + 1)
         return sp.simplify(total)
 
-    dot = lambda p, q: sum(pi * qi for pi, qi in zip(p, q))    # noqa: E731
+    dot = lambda g, h: sum(gi * hi for gi, hi in zip(g, h))    # noqa: E731
     norm = integral(psi**2)
     L2 = sp.simplify(integral(dot(Lpsi, Lpsi)) / norm)
     m0 = integral(3 * dot(t, t) - 2 * dot(w, d)) / norm
     m1 = integral(3 * dot(t, S) - 2 * dot(w, v)) / norm
     m2 = integral(3 * dot(S, S) - 2 * dot(u, v)) / norm
-    return sp.simplify(-m0 / 10 - L2 / 4), sp.simplify(m1 / 10), sp.simplify(-m2 / 10), L2
+    ev2 = sp.simplify(integral(psi**2 * (E - V)**2) / norm)
+    at_origin = psi.subs({x: 0, y: 0, z: 0, f: 1})**2           # |psi(0)|^2: 1 for 1s, 0 for 2p
+    return {"G3": sp.simplify(-m0 / 10 - L2 / 4), "F3": sp.simplify(m1 / 10), "A3": sp.simplify(-m2 / 10),
+            "L2": L2, "E_minus_V_squared": ev2, "pi_Z_delta": sp.simplify(sp.pi * Zs * at_origin / norm)}
+
+
+def one_electron_2p(charge):
+    """(G_3, F_3, A_3, <L^2>) of the hydrogen-like 2p function, exact (SymPy; `_one_electron`)."""
+    r = _one_electron(charge, "2p")
+    return r["G3"], r["F3"], r["A3"], r["L2"]
+
+
+def printed_one_electron_coefficients(charge=1):
+    """Added after rule A3P was pushed; no part of the rule. YPP18's printed A_3 (lines 889-905) has, for one
+    electron, only the terms with (E - V)^2 and with delta^3(r_a); the others hold r_12 or both momenta. With
+    free coefficients, A_3 = a <(E - V)^2> + b pi Z <delta^3(r)>, the exact moments of the 1s and the 2p
+    function give two linear equations. Returns (a, b), exact. As printed, inside the overall 1/10, they would
+    be (-4/50, -2/10); run 1 found from 1s alone that this cannot be right (claim P-134)."""
+    import sympy as sp
+    a, b = sp.symbols("a b")
+    eqs = []
+    for state in ("1s", "2p"):
+        r = _one_electron(charge, state)
+        eqs.append(sp.Eq(a * r["E_minus_V_squared"] + b * r["pi_Z_delta"], r["A3"]))
+    sol = sp.solve(eqs, (a, b), dict=True)[0]
+    return sol[a], sol[b]
 
 
 def a3_row_p(state, n=12, chunk=20000):
