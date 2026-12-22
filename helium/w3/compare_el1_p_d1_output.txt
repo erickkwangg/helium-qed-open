@@ -1,0 +1,5 @@
+W3 step 4: D_1 of 2^3P against YPP18 Table 1 (section 2 rule; estimates)
+
+quantity     ours             u(ours)   reference        u(ref)     difference  U         verdict
+D_1 (2^3P)   -127.498111611   1.2e-03   -127.49849392    1.0e-07    3.82e-04    1.2e-03   agree
+  * no printed uncertainty: half a unit of the last printed digit

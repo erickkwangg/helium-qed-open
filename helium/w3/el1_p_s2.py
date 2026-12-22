@@ -232,8 +232,11 @@ def prepare_p(state):
     return {"S": S, "H": T - Z * V + W, "Sx": Sf @ xf, "s": float(state.s.mid())}
 
 
-def s2_row_p(state, n=8, block=20000, chunk=20000, prep=None):
-    """One row of rule S2P: S_2 = <H_A G' W> of a 3P^o state by the formula of the docstring (estimates)."""
+def s2_row_p(state, n=8, block=20000, chunk=20000, prep=None, w_mult=None):
+    """One row of rule S2P: S_2 = <H_A G' W> of a 3P^o state by the formula of the docstring (estimates).
+    `w_mult` (added after the rule was applied, for the diagnostics of NOTES.md 33f; the rule's rows use the
+    default, W_SIDE): another triple (lam0, lam1, mu) for the multiplier on the W side."""
+    w_mult = W_SIDE if w_mult is None else tuple(w_mult)
     import ea_prime
     import quadrature as qd
     from el1_a1 import coefficient_dict, integrands
@@ -269,7 +272,7 @@ def s2_row_p(state, n=8, block=20000, chunk=20000, prep=None):
             psi, grad, hess = A[:, m] + B[:, m], gA[:, m] + gB[:, m], hA[:, m] + hB[:, m]
             part = (A[:, m], gA[:, m], hA[:, m], B[:, m], gB[:, m], hB[:, m], x1, x2, xr, E0)
             qa, _, _, _, ga = multiplied(*part, *A_SIDE)
-            qw, qwgrad, qwl1, qwl2, gw = multiplied(*part, *W_SIDE)
+            qw, qwgrad, qwl1, qwl2, gw = multiplied(*part, *w_mult)
             Wpsi = w_field(grad, x1, x2, a1, a2)
             qwhess = np.zeros_like(hess)                      # only the two Laplacians of Q_W psi are used
             qwhess[:, 0, 0], qwhess[:, 3, 3] = qwl1, qwl2
@@ -312,7 +315,8 @@ def s2_row_p(state, n=8, block=20000, chunk=20000, prep=None):
               "s": (q["chi_ha"] - q["chi_gs"]) + w_side - (q["qL_w"] - q["w"] * q["qL"]) + q["gs_qW"],
               "plain": q["chi_ha"] + w_side}
     norm_rel = norm / (3 * 2 * math.pi**2 * s) - 1
-    return {"omega": state.omega, "N": N, "order": n, "block": block, "points": int(r1.size), "E": E0,
+    extra = {} if w_mult == W_SIDE else {"w_side": list(w_mult)}
+    return {**extra, "omega": state.omega, "N": N, "order": n, "block": block, "points": int(r1.size), "E": E0,
             "S2": routes["parts"], "S2_s": routes["s"], "S2_plain": routes["plain"],
             "smooth_part": q["chi_ha"] - q["chi_gA"], "H_A_mean": q["ha"], "W_mean": q["w"],
             "pieces": {k: q[k] for k in ("chi_ha", "chi_gA", "chi_gs", "qW_ha", "qW", "qA", "qL", "qA_w", "qL_w",
@@ -324,6 +328,8 @@ def s2_row_p(state, n=8, block=20000, chunk=20000, prep=None):
             "seconds": round(time.time() - t0)}
 
 
+# diagnostics (NOTES.md 33f): "s" is run 8's multiplier 2Z(ln r1 + ln r2) on the whole function, "none" no multiplier
+W_VARIANTS = {"parts": W_SIDE, "s": (2.0 * Z, 2.0 * Z, 0.0), "none": (0.0, 0.0, 0.0)}
 GUARD_KEYS = ("norm_rel", "vec_psi", "chi_psi", "chi_w_rel", "sym_g")
 REPORT_KEYS = ("psi_gA", "psi_gW", "psi_gs")
 LIMITS = {"norm_rel": 1e-8, "vec_psi": 1e-7, "chi_psi": 3e-7, "chi_w_rel": 1e-6, "sym_g": 1e-6}
@@ -454,6 +460,8 @@ def main():
     ap.add_argument("--assemble", nargs="+", help="row files of --rows: apply rule S2P and write --out")
     ap.add_argument("--d1", action="store_true", help="rule D1P from --s2 (default helium/w3/el1_s2_23P.json)")
     ap.add_argument("--s2")
+    ap.add_argument("--w-side", default="parts", choices=sorted(W_VARIANTS),
+                    help="diagnostics only (NOTES.md 33f): the multiplier on the W side")
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.check:
@@ -476,7 +484,7 @@ def main():
         rows = []
         for n in (args.orders if args.rows else [args.order]):
             for block in args.blocks:
-                rows.append(s2_row_p(st, n, block=block, prep=prep))
+                rows.append(s2_row_p(st, n, block=block, prep=prep, w_mult=W_VARIANTS[args.w_side]))
                 if args.smoke:
                     print(json.dumps(smoke_view(rows[-1]), indent=1), flush=True)
                 else:

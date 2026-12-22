@@ -1,0 +1,26 @@
+W3 run 25: rule S2P's rows and rule D1P's comparison, read AFTER the comparison (no value is formed or changed)
+
+1. S_2 of 2^3P at order 10, blocks of 20000 (three routes on the H_A side, the same chi_wt)
+Omega  N    parts            s                plain            <H_A>            <W>
+6      168  -47.699517782    -47.699902608    -47.696591497    -1.967304914     -15.819450219
+7      240  -47.699799526    -47.699969490    -47.697445981    -1.967384254     -15.819244505
+8      330  -47.699643990    -47.699860220    -47.697429912    -1.967348122     -15.819334248
+9      440  -47.699695729    -47.699863174    -47.697743524    -1.967363807     -15.819295956
+10     572  -47.699650008    -47.699813393    -47.697863677    -1.967356133     -15.819314255
+unit steps, parts : -2.817e-04  +1.555e-04  -5.174e-05  +4.572e-05
+unit steps, s     : -6.688e-05  +1.093e-04  -2.954e-06  +4.978e-05
+unit steps, plain : -8.545e-04  +1.607e-05  -3.136e-04  -1.202e-04
+means of neighbours, parts : -47.699658654  -47.699721758  -47.699669860  -47.699672868
+means of neighbours, s     : -47.699936049  -47.699914855  -47.699861697  -47.699838283
+
+2. D_1 against YPP18 Table 1, and the change of S_2 alone that would close the gap
+2^3P: ours -127.498111611 (u 1.18e-03), published -127.498493920, ours - published +3.823e-04; S_2 -47.699650008 (u 2.0e-04) would have to change by +9.558e-05
+2^3S: ours -132.157907569 (u 2.42e-04), published -132.158242690, ours - published +3.351e-04; S_2 -50.762818949 (u 3.9e-05) would have to change by +8.378e-05
+
+3. <H_A> of the value row against E4 of 2^3P from P06 Table III (helium/w2/check_eq_formula_output.txt)
+ours -1.967356133 (u 1.6e-05), from P06 -1.967358367, ours - that +2.234e-06, worth +2.025e-05 in D_1
+
+4. Diagnostic rows with another multiplier on the W side (after the comparison), minus the rule's row (route parts) of the same size
+w_none_8.json  Omega 8  W side [0.0, 0.0, 0.0]  parts -1.802e-03   s -4.702e-03   plain +3.171e+00   guards {'norm_rel': -2.6e-11, 'vec_psi': 4.6e-09, 'chi_psi': -1.1e-08, 'chi_w_rel': 2.6e-11, 'sym_g': 0.0}
+w_s_10.json    Omega 10 W side [4.0, 4.0, 0.0]  parts -1.605e-04   s -2.203e-03   plain +1.648e-04   guards {'norm_rel': -2.6e-11, 'vec_psi': 1e-08, 'chi_psi': -7.2e-10, 'chi_w_rel': 3.8e-10, 'sym_g': 1.6e-10}
+w_s_8.json     Omega 8  W side [4.0, 4.0, 0.0]  parts -2.009e-04   s -2.703e-03   plain +2.602e-04   guards {'norm_rel': -2.6e-11, 'vec_psi': 4.6e-09, 'chi_psi': -6.5e-10, 'chi_w_rel': -2.5e-12, 'sym_g': 1.6e-10}

@@ -136,15 +136,25 @@ def test_basis_parts_rebuild_the_p_function():
 # ------------------------------------------------------------------------------------------------
 @pytest.mark.slow
 def test_smoke_row_of_2_3P():
+    """One row at Omega = 4, order 6, with the code as it is now, against the smoke row of the same size that
+    was stored before rule S2P was pushed: the same guard quantities and the same differences between routes.
+    (The row function gained an optional argument for the diagnostics after the rule was applied; this pins
+    that its default path still gives what the pushed code gave.)"""
     from states import solve_state
-    row = mod.s2_row_p(solve_state("2^3P", 3), n=6)
+    row = mod.s2_row_p(solve_state("2^3P", 4), n=6)
     view = mod.smoke_view(row)
-    assert "S2" not in view and not any(k.startswith("S2") for k in view)
-    assert row["N"] == 36 and row["order"] == 6
-    assert abs(view["norm_rel"]) < 1e-5 and abs(view["vec_psi"]) < 1e-4 and abs(view["chi_psi"]) < 1e-3
+    assert "S2" not in view and not any(k.startswith("S2") for k in view) and "w_side" not in row
+    stored = [r for r in json.loads((W3 / "el1_p_s2_smoke.json").read_text())["rows"] if (r["omega"], r["order"]) == (4, 6)][0]
+    assert row["N"] == stored["N"] == 70 and row["points"] == stored["points"]
+    for key in ("norm_rel", "vec_psi", "chi_psi", "sym_g", "psi_gA", "psi_gW", "psi_gs", "s_minus_parts", "plain_minus_parts"):
+        assert view[key] == pytest.approx(stored[key], rel=1e-7, abs=1e-12), key
     assert abs(view["chi_w_rel"]) < 1e-10               # the same sum in two orders: rounding only, at this size
-    assert abs(view["sym_g"]) < 1e-3
     assert 1e-4 < abs(view["s_minus_parts"]) < 0.1 and 1e-4 < abs(view["plain_minus_parts"]) < 0.1
+
+
+def test_w_variants_of_the_diagnostics():
+    assert mod.W_VARIANTS["parts"] == mod.W_SIDE and mod.W_VARIANTS["s"] == (4.0, 4.0, 0.0)
+    assert mod.W_VARIANTS["none"] == (0.0, 0.0, 0.0)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -237,3 +247,89 @@ def test_rule_d1p_arithmetic_on_made_up_rows(tmp_path):
         r["W_mean"] += 1e-3
     f.write_text(json.dumps({"rule": mod.apply_rule_s2p(rows), "rows": rows}))
     assert mod.helium_d1_p(f)["value"] is None
+
+
+# ------------------------------------------------------------------------------------------------
+# The stored output (added after rules S2P and D1P were applied, pushed and compared)
+# ------------------------------------------------------------------------------------------------
+def test_stored_rows_follow_the_formula_and_pass_the_guards():
+    stored = json.loads((W3 / "el1_s2_23P.json").read_text())
+    rows = stored["rows"]
+    assert sorted((r["omega"], r["order"], r["block"]) for r in rows) == sorted(mod.BASE + mod.ROUNDING + [mod.QUADRATURE])
+    for r in rows:
+        p, ha, w = r["pieces"], r["H_A_mean"], r["W_mean"]
+        w_side = -(p["qW_ha"] - ha * p["qW"])
+        assert r["S2"] == pytest.approx((p["chi_ha"] - p["chi_gA"]) + w_side - (p["qA_w"] - w * p["qA"]) + p["gA_qW"], abs=1e-12)
+        assert r["S2_s"] == pytest.approx((p["chi_ha"] - p["chi_gs"]) + w_side - (p["qL_w"] - w * p["qL"]) + p["gs_qW"], abs=1e-12)
+        assert r["S2_plain"] == pytest.approx(p["chi_ha"] + w_side, abs=1e-12)
+        assert mod.guards(r) == [] and "w_side" not in r
+        assert abs(r["psi_gs"]) < 1e-9                   # an identity for the whole-function multiplier
+
+
+def test_stored_output_of_rule_s2p():
+    stored = json.loads((W3 / "el1_s2_23P.json").read_text())
+    rule = stored["rule"]
+    assert mod.apply_rule_s2p(stored["rows"]) == rule      # the rule's code still gives the stored output
+    assert rule["top"] == 10 and rule["failed guards on rows not used"] == {}
+    assert rule["value"] == pytest.approx(-47.699650008, abs=5e-10)
+    assert rule["u"] == pytest.approx(2.0060e-4, rel=1e-4)
+    b = rule["budget"]
+    assert b["basis"] == pytest.approx(3.611e-5, rel=1e-3) and b["routes"] == pytest.approx(1.6338e-4, rel=1e-4)
+    assert b["quadrature"] == pytest.approx(1.05e-6, rel=1e-2) and b["rounding"] == pytest.approx(5.8e-8, rel=2e-2)
+    steps = list(rule["unit_steps"].values())
+    assert [s > 0 for s in steps] == [False, True, False, True]          # the unit steps alternate
+    assert [abs(s) for s in steps] == sorted((abs(s) for s in steps), reverse=True)
+    gaps = [abs(rule["s_minus_parts"][str(om)]) for om in (7, 8, 9, 10)]
+    assert max(gaps) < 1.4 * min(gaps)                    # the gap between the two multipliers has stopped shrinking
+    assert rule["minus_2Z_S2"] == pytest.approx(190.798600, abs=1e-6)
+
+
+def test_stored_output_of_rule_d1p_and_its_comparison():
+    stored = json.loads((W3 / "el1_d1_23P.json").read_text())["rule"]
+    again = mod.helium_d1_p()
+    assert again["value"] == stored["value"] and again["u"] == stored["u"] and stored["guards_pass"] is True
+    assert stored["value"] == pytest.approx(-127.498111611, abs=5e-9)
+    assert stored["u"] == pytest.approx(1.17952e-3, rel=1e-4)
+    assert stored["budget"]["S2"] == pytest.approx(4 * 2.0060e-4, rel=1e-4)
+    assert stored["budget"]["Q56"] == pytest.approx(2.098e-4, rel=1e-3) and stored["budget"]["E4"] == pytest.approx(1.453e-4, rel=1e-3)
+    assert stored["parts"]["E4_term"] == pytest.approx(-17.835931, abs=1e-6)
+    assert stored["parts"]["first_order"] == pytest.approx(-300.460780, abs=1e-6)
+    assert abs(stored["guards"]["W_mean_plus_Q1"]) < 1e-5
+    text = (W3 / "compare_el1_p_d1_output.txt").read_text()
+    line = [ln for ln in text.splitlines() if ln.startswith("D_1 (2^3P)")][0]
+    assert "-127.49849392" in line and "3.82e-04" in line and line.rstrip().endswith("agree")
+    # the same sign and nearly the same size as the difference of D_1 of 2^3S (NOTES.md 16d', 33e)
+    s_state = json.loads((W3 / "el1_d1_23S.json").read_text())["rule"]["value"]
+    assert s_state - (-132.15824269) == pytest.approx(3.35e-4, abs=2e-6)
+    assert stored["value"] - (-127.49849392) == pytest.approx(3.82e-4, abs=2e-6)
+
+
+def test_smoke_file_holds_no_s2():
+    smoke = json.loads((W3 / "el1_p_s2_smoke.json").read_text())
+    assert len(smoke["rows"]) == 5
+    for row in smoke["rows"]:
+        assert not any(k.startswith("S2") or k in ("pieces", "smooth_part", "H_A_mean") for k in row)
+
+
+def test_reading_made_after_the_comparison_and_the_diagnostic_rows():
+    """el1_p_s2_reading.py gives its stored output again; the numbers the notes quote (NOTES.md 33e, 33f)."""
+    import el1_p_s2_reading as rd
+    out = json.loads(json.dumps(rd.reading()))
+    assert out == json.loads((W3 / "el1_p_s2_reading.json").read_text())
+    assert out["d1"]["2^3P"]["S2_change_that_would_close_it"] == pytest.approx(9.56e-5, rel=5e-3)
+    assert out["d1"]["2^3S"]["S2_change_that_would_close_it"] == pytest.approx(8.38e-5, rel=5e-3)
+    assert out["e4"]["ours_minus_that"] == pytest.approx(2.23e-6, rel=2e-2)
+    assert out["e4"]["worth_in_D1"] == pytest.approx(2.0e-5, rel=3e-2)
+    means = out["pair_means_parts"]
+    assert max(means[2:]) - min(means[2:]) < 5e-6                       # flat from Omega = 8 on, as means of neighbours
+    assert out["pair_means_s"] == sorted(out["pair_means_s"])            # the route "s" still rises
+    ex = {(x["omega"], tuple(x["w_side"])): x for x in out["explore"]}
+    assert len(ex) == 3
+    both_s = {om: ex[(om, (4.0, 4.0, 0.0))] for om in (8, 10)}
+    assert both_s[8]["s_minus_rule_row"] == pytest.approx(-2.703e-3, rel=1e-3)      # run 8's formula as it is
+    assert both_s[10]["s_minus_rule_row"] == pytest.approx(-2.203e-3, rel=1e-3)
+    assert both_s[8]["parts_minus_rule_row"] == pytest.approx(-2.009e-4, rel=1e-3)
+    assert both_s[10]["parts_minus_rule_row"] == pytest.approx(-1.605e-4, rel=1e-3)
+    assert ex[(8, (0.0, 0.0, 0.0))]["plain_minus_rule_row"] == pytest.approx(3.171, rel=1e-3)   # no multiplier at all
+    for x in out["explore"]:
+        assert all(abs(x["guards"][k]) <= lim for k, lim in mod.LIMITS.items())
