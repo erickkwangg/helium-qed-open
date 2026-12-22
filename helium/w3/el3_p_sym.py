@@ -439,6 +439,8 @@ def main():
     c.add_argument("--workers", type=int, default=1)
     c.add_argument("--rungs", nargs="*", default=[], help="steep exponents, a first look (run 16)")
     c.add_argument("--rung-omega", type=int, default=1)
+    c.add_argument("--po-d-omega", type=int, default=None,
+                   help="the d-wave vector 'q1' on the 3P^o rungs, a + b + c <= this (NOTES.md 24i)")
     c.add_argument("--out")
     args = ap.parse_args()
     if args.cmd == "refweight":
@@ -448,7 +450,7 @@ def main():
             pathlib.Path(args.out).write_text(json.dumps(rows, indent=1) + "\n")
         return
     row = closure_row(args.omega_state, args.omega, args.order, args.workers, rungs=tuple(args.rungs),
-                      rung_omega=args.rung_omega)
+                      rung_omega=args.rung_omega, po_d_omega=args.po_d_omega)
     print(json.dumps(row, indent=1))
     if args.out:
         pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)

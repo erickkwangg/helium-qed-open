@@ -3417,3 +3417,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: the two new test files were run again in full after these changes (27 and 11 tests, all passed). The test files that read the task list, the claims or the journal were run again on the final text. The fast set was not run again: every change since its run is in files that this run created.
 - Next: As in the entry above. The response program should use the added function from the start.
 - Status: in progress
+
+## 2026-12-22 12:09 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 16, second addendum)
+- Did: One more row, with all six kinds of intermediate states at once and the functions the two entries above found to be needed. Details: `helium/w3/NOTES.md` section 24j.
+- Found:
+  - The six kinds together now give back all three known constants of this part: the first to 0.00002 (it is −0.0644), the second to 0.002 (it is 2.08), the third to 98.4 %.
+  - The kind of state that is now least complete is one of the old ones (81 % of its share). Run 12 met the same weakness in another part and named the cure. I did not try it here.
+  - Still no value of E_L3 for 2³P, and nothing compared with a published number.
+  - Tests: the changed test file passed in full on the final code (12 tests). The test files that read the task list, the claims or the journal were run again on the final text.
+- Next: As in the first entry of this run.
+- Status: in progress

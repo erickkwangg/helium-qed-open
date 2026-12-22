@@ -229,3 +229,23 @@ def test_contraction_of_a_p_odd_basis_with_the_d_wave_vector():
     assert es.contraction_of("Po", plain) == 3 and es.contraction_of("Po", mixed) == 1
     assert {k for k, _ in mixed} == {"1", "q1"} and len(mixed) == len(plain) + 4 + 2
     assert es.contraction_of("Fo", es.family_basis("Fo", 1)) == 1
+
+
+def test_six_families_with_rungs_give_the_constants_of_the_moments():
+    """Second addendum of run 16, stored facts of one diagnostic row: all six families with rungs 5 to 160 and
+    the d-wave vector on the 3P^o rungs. The closure forms of G_3, F_3, A_3 against the moments on the same
+    state; the 3S^e family is then the least complete."""
+    row = _rows()["S4_O3_n8_rungs_d1.json"]
+    assert row["po_d_omega"] == 1 and sum(f["N"] for f in row["families"].values()) == 1059
+    d, c = row["constants_direct"], row["constants_closure"]
+    assert abs(c["G3"] - d["G3"]) < 5e-5
+    assert abs(c["F3"] - d["F3"]) < 3e-3
+    assert 0.98 < c["A3"] / d["A3"] < 1
+    for fam in es.FACTOR:
+        f = row["families"][fam]
+        assert 0.985 < f["closure"]["SS"] / f["direct"]["SS"] < 1, fam
+    held = {fam: row["families"][fam]["closure"]["uv"] / row["families"][fam]["direct"]["uv"] for fam in es.EVEN}
+    assert min(held, key=held.get) == "Se" and 0.75 < held["Se"] < 0.85 < 0.97 < min(held["Pe"], held["De"])
+    # the 3P^o part of this row is the row of the family alone
+    alone = _rows()["S4_O3_n8_rungs_Po_r1_d1.json"]["families"]["Po"]["closure"]
+    assert abs(alone["SS"] - row["families"]["Po"]["closure"]["SS"]) < 1e-9

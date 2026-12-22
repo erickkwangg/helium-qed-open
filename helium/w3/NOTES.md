@@ -1557,3 +1557,15 @@ In the odd families the energy-weighted sum lies below the mixed closure, which 
   The vector has the steep exponent on its d electron. Twelve functions do most of it. With 204 functions the ³Pᵒ family is as complete as the ³Dᵒ and ³Fᵒ families are with their rungs (98.8 %).
 - For the driver (24h item 2): give the ³Pᵒ rungs the vector `q1`. A ³Pᵒ basis with it takes its matrices from `odd_states.py` (all components summed, contraction 1; `el3_p_sym.contraction_of`), not from `pstate.py` (contraction 3).
 - Tests after the addendum: `tests/test_w3_odd_states.py` 27 tests (146 s, marked slow); `tests/test_w3_el3_p_sym.py` 11 tests (9 in the fast set).
+
+**24j. Second addendum (same run): all six families with rungs, one row** (`el3_p_sym_rows/S4_O3_n8_rungs_d1.json`; a diagnostic; 204 + 156 + 312 + 75 + 81 + 231 = 1059 functions, 235 s with three workers for the matrices). The row of 24e with the vector `q1` on the ³Pᵒ rungs (24i). The constants from the six closures against the moments on the same state (Ω = 4):
+
+| | from the closures | moments |
+|---|---|---|
+| G₃ | −0.064 359 | −0.064 381 |
+| F₃ | 2.081 6 | 2.079 84 |
+| A₃ | −46.710 | −47.459 |
+
+- G₃ is met to 2 × 10⁻⁵. A₃ stands at 98.4 %: each odd family holds 98.8 % of its part of ⟨S|S⟩, and the even families 81 %, 98 %, 98 % of their parts of ⟨u|v⟩.
+- **The ³Sᵉ family is now the least complete** (81 % of ⟨u|v⟩; its mixed closure of ⟨w|v⟩ is 0.213 of 0.233, which is what puts F₃ off by 0.002). Run 12 found the same for P_L2: the ³Sᵉ ladder needs c ≤ 2 (20g). Not tried here.
+- These are closures at one size, not a response: the driver's own closure check (24h item 1) will repeat them per row.
