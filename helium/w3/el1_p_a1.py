@@ -50,6 +50,9 @@ FOR THE NEXT CONSTANT, S_2 = <H_A G' W> with W = r1vec/r1^3 . grad1 + r2vec/r2^3
 is run 8's 2Z ln r. For l >= 1 it is 1/r WITHOUT a logarithm, and exactly so: [H, 1/r] = W + 2 pi delta^3(r),
 hence W psi = (H - E)(psi/r) on an eigenfunction that vanishes at the nucleus. So the part of G' W psi that
 the basis lacks is -psi_l/r for a p wave and -2Z ln r psi_0 for an s wave.
+`one_electron_s2`: S_2 of the nodeless 2p and 3d functions, exact, by two routes with two different perturbed
+functions in closed form (G'(W - <W>) psi = -(1/r - <1/r>) psi; G'(H_A - <H_A>) psi = (al/r + be ln r + ga r
++ de) psi with al = Z/4, be = -Z^2/(2l+1)): S_2(2p) = 5 Z^5/384, the test case for the helium code of S_2.
 
 FOR HELIUM 2^3P (`parts_derivatives`, `part_terms`, `prepare_p`, `a1_row_p`; estimates; before rule A1P
 was pushed the only helium output was --smoke, which prints guard quantities and differences between the
@@ -147,7 +150,7 @@ LAURENT = 12        # negative powers of r down to r^-12 are handled
 def _terms(expr, a):
     """expr = exp(-a r) * sum c r^k (ln r)^j  ->  [((k, j), c), ...] (exact). Raises if expr has another form."""
     e = sp.expand(sp.expand(expr * sp.exp(a * _r)).subs(sp.log(_r), _L))
-    if e.has(sp.exp) or e.has(sp.log):
+    if e.has(sp.exp) or any(t.has(_r) for t in e.atoms(sp.log)):       # a constant like ln 2 may stay
         raise ValueError("not exp(-a r) times a polynomial in r, 1/r and ln r")
     poly = sp.Poly(sp.expand(e * _r**LAURENT), _r, _L)
     return [((k - LAURENT, j), c) for (k, j), c in poly.terms()]
@@ -275,6 +278,41 @@ def w_identity(charge, l):
     lap = lambda f: sp.diff(f, _r, 2) + 2 * sp.diff(f, _r) / _r - l * (l + 1) * f / _r**2      # noqa: E731
     f = R / _r
     return sp.simplify(sp.diff(R, _r) / _r**2 - (-lap(f) / 2 - Zs / _r * f - E * f))
+
+
+def one_electron_s2(charge, l):
+    """Exact S_2 = <H_A G' W> for the nodeless function r^l exp(-Z r/(l+1)) Y_l with l >= 1, by two routes with
+    two different perturbed functions, both in closed form:
+    W side:   chi_W = G'(W - <W>) psi = -(1/r - <1/r>) psi   (`w_identity`),          S_2 = <chi_W|H_A psi>;
+    H_A side: phi_A = G'(H_A - <H_A>) psi = (al/r + be ln r + ga r + de) psi, the coefficients solved exactly
+              from its equation (al = Z/4 and be = -Z^2/(2l+1) are the local terms of the docstring),
+              S_2 = <phi_A|W psi>.
+    Returns both S_2, the two residuals (0), the solved coefficients, <H_A> (= E4) and <W> (= 0 for l >= 1)."""
+    if l < 1:
+        raise ValueError("l >= 1 (the 1s case is el1_d1.one_electron_s2)")
+    Zs, n = sp.Integer(charge), l + 1
+    a = 2 * Zs / n
+    R = _r**l * sp.exp(-Zs * _r / n)
+    E = -Zs**2 / (2 * sp.Integer(n)**2)
+    lap = lambda f: sp.diff(f, _r, 2) + 2 * sp.diff(f, _r) / _r - l * (l + 1) * f / _r**2      # noqa: E731
+    norm = radial_integral(R**2, a)
+    avg = lambda f: sp.simplify(radial_integral(f, a) / norm)                                  # noqa: E731
+    hA = -sp.Rational(1, 2) * (E + Zs / _r)**2 * R - (Zs / 4) * sp.diff(R, _r) / _r**2
+    wR = sp.diff(R, _r) / _r**2
+    hA_mean, w_mean = avg(R * hA), avg(R * wR)
+    chiW = -(1 / _r - avg(R * R / _r)) * R
+    res_w = sp.simplify(E * chiW + lap(chiW) / 2 + Zs / _r * chiW - (wR - w_mean * R))
+    al, be, ga, de = sp.symbols("al be ga de")
+    phi = (al / _r + be * sp.log(_r) + ga * _r + de) * R
+    eqs = [c for _, c in _terms(sp.expand(E * phi + lap(phi) / 2 + Zs / _r * phi - (hA - hA_mean * R)), a / 2)]
+    sol = sp.solve(eqs, [al, be, ga], dict=True)
+    if len(sol) != 1:
+        raise ArithmeticError("the ansatz for phi_A does not close")
+    phi = phi.subs(sol[0])
+    phi = phi.subs(de, sp.solve(sp.Eq(radial_integral(phi * R, a), 0), de)[0])
+    res_a = sp.simplify(sp.expand(E * phi + lap(phi) / 2 + Zs / _r * phi - (hA - hA_mean * R)))
+    return {"S2_W_side": sp.simplify(avg(chiW * hA)), "S2_HA_side": sp.simplify(avg(phi * wR)), "residual_W": res_w,
+            "residual_HA": res_a, "phi_A": {str(k): v for k, v in sol[0].items()}, "HA_mean": hA_mean, "W_mean": w_mean}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -468,6 +506,12 @@ def check():
         print("W, l = %d: W psi_l -> (%s) r^(l-3) + (%s) r^(l-2);  (H - E) q^W_l psi_l -> %s, %s%s" % (
             l, w[0], w[1], g[0].subs(_L, 0), g[1].subs(_L, 0),
             "" if l == 0 else ";  W psi - (H - E)(psi/r) on the nodeless function: %s" % w_identity(2, l)))
+    for l in (1, 2):
+        for charge in (1, 2):
+            res = one_electron_s2(charge, l)
+            print("S_2, l = %d, Z = %d: W side %s, H_A side %s; residuals %s, %s; phi_A %s; <H_A> %s; <W> %s" % (
+                l, charge, res["S2_W_side"], res["S2_HA_side"], res["residual_W"], res["residual_HA"], res["phi_A"],
+                res["HA_mean"], res["W_mean"]))
 
 
 def main():

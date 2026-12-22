@@ -3682,3 +3682,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the second constant of E_L1 of 2³P (S₂ and D₁; both sides need the new treatment), then the response on its three sets of intermediate states, rule E1P, E_L1 and the total E_L of 2³P. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 21:19 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P
+- Did: Run 24, an addendum after the entry above was pushed. Used the time left to prepare the next input constant of E_L1 of 2³P, whose hard part is called S₂. Worked out in code, exactly, the value of S₂ for the one-electron 2p and 3d states, by two different routes. No helium number of S₂ was computed. Read what else that constant will need.
+- Found: **S₂ = 5Z⁵/384 for 2p and Z⁵/2916 for 3d**, the same by both routes. This is the exactly known case that the helium program for S₂ must reproduce before it is trusted. The exact solution also contains the two terms that the entry above found by a local analysis, with the same coefficients. One more slip of mine: the text of rule A1P understates how much room its limits left (it says a factor of 16 to 300; the trial rows show 30 to 3600). The limits and the result are unaffected, and the rule's text is left as pushed. The notes (32k) list what the constant needs besides S₂; one term that vanishes for S states does not vanish for a P state. Tests: the changed test file passes in full (28 passed); the tests that read the task list, the claims and the journal passed on the final text.
+- Next: as in the entry above. W3 had $445.71 logged before this run (23 runs; cap $2,000).
+- Status: in progress

@@ -112,6 +112,23 @@ def test_w_is_a_commutator_on_a_function_that_vanishes_at_the_nucleus(l):
         mod.w_identity(2, 0)
 
 
+@pytest.mark.parametrize("l,coef", [(1, sp.Rational(5, 384)), (2, sp.Rational(1, 2916))])
+def test_one_electron_s2_by_two_routes(l, coef):
+    """S_2 = <H_A G' W> of 2p and 3d, exact: the perturbed function on the W side, -(1/r - <1/r>) psi, and the one
+    on the H_A side, (al/r + be ln r + ga r + de) psi with al = Z/4 and be = -Z^2/(2l+1), give the same number,
+    5 Z^5/384 and Z^5/2916; <H_A> is the m alpha^4 energy and <W> is zero."""
+    for charge in (1, 2):
+        res = mod.one_electron_s2(charge, l)
+        Zc = sp.Integer(charge)
+        assert res["S2_W_side"] == res["S2_HA_side"] == coef * Zc**5
+        assert res["residual_W"] == 0 and res["residual_HA"] == 0 and res["W_mean"] == 0
+        assert res["phi_A"]["al"] == Zc / 4 and res["phi_A"]["be"] == -Zc**2 / (2 * l + 1)
+        e4, _, Z = mod.closed_form(l)
+        assert res["HA_mean"] == e4.subs(Z, charge)
+    with pytest.raises(ValueError):
+        mod.one_electron_s2(2, 0)
+
+
 # ------------------------------------------------------------------------------------------------
 # Helium: the typed pieces against SymPy, pointwise (no quadrature, no state)
 # ------------------------------------------------------------------------------------------------
