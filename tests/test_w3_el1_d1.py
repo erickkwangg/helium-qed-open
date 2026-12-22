@@ -90,3 +90,17 @@ def test_rule_logic():
     assert el1_d1.apply_rule_s2(rows[1:])["value"] is None
     broken = [dict(r, vec_psi=1e-6) if r["omega"] == 8 else r for r in rows]
     assert el1_d1.apply_rule_s2(broken)["why"]["failed guards"] == {"(8, 10, 20000)": ["vec_psi"]}
+
+
+def test_rule_b_logic():
+    """Rule S2b: the order-12 row is the value, the order-8 row is not used, rule S2's limits apply to the rows
+    it uses."""
+    rows = [_row(6, 10, -50.76), _row(8, 10, -50.7601), _row(10, 10, -50.76012), _row(10, 8, -50.7602, vec_psi=4e-7),
+            _row(10, 10, -50.760123, block=7000)]
+    assert el1_d1.apply_rule_s2(rows)["value"] is None
+    assert el1_d1.apply_rule_s2b(rows)["why"]["missing rows"] == [(10, 12)]
+    out = el1_d1.apply_rule_s2b(rows + [_row(10, 12, -50.7601205)])
+    assert out["value"] == -50.7601205
+    assert out["u"] == pytest.approx(2 * 2e-5 + 5e-7 + 3e-6, rel=1e-6)
+    bad = el1_d1.apply_rule_s2b(rows + [_row(10, 12, -50.7601205, vec_psi=2e-7)])
+    assert bad["value"] is None and bad["why"]["failed guards"] == {"(10, 12, 20000)": ["vec_psi"]}
