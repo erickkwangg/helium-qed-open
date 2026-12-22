@@ -1,0 +1,83 @@
+W3 run 18: diagnostics of the rows with selected rung functions (el3_p_explore_run18.py). Estimates; pointwise
+quantities and differences of two rows only: no E0(K), no fit of a row, no value of E_L3, nothing compared with a
+published number. w_H is our own exact response of He+(1s) (run 1).
+
+rho = B_3(2^3P)/B_3(He+) = 0.988707
+k:                             100         300        1000        3000       10000       30000      100000
+rho w_H k^1.5:            -3075.95    -3368.67    -3617.03    -3783.42    -3911.88    -3991.59    -4049.56
+
+state Omega = 6 (3D^o to total power 4): N_state = 168; families 456 + 368 + 604 + 478 + 253 + 483
+   norm 2.0e-12; <L^2> - 2 4.4e-16; checks 1, 2, 3: 3.5e-11, 3.6e-10, 2.4e-08; Thomas-Reiche-Kuhn 1.99997677; negative omegas {'Po': 0, 'Do': 0, 'Fo': 0, 'Se': 1, 'Pe': 0, 'De': 0}
+   reference state in 3P^o: omega +8.62e-07, overlap 0.999999764, W_ref -2.2e-11
+   closures against moments: G3 -0.064918 of -0.064923; F3 2.081673 of 2.079836; A3 -47.434357 of -47.453903
+   closure minus direct, by family (A_3, F_3, G_3): Po +0.003198 -0.000007 +0.0000029; Do +0.005274 -0.000001 +0.0000002; Fo +0.007699 -0.000008 +0.0000051; Se -0.000038 +0.001856 -0.0000001; Pe +0.001375 -0.000046 -0.0000001; De +0.002037 +0.000043 -0.0000032
+   w k^1.5:                  -3075.55    -3367.35    -3610.08    -3757.64    -3824.59    -3781.70    -3712.68
+   (w - rho w_H) k^1.5:         0.396       1.324       6.952      25.779      87.287     209.891     336.877
+   w - rho w_H:              3.96e-04    2.55e-04    2.20e-04    1.57e-04    8.73e-05    4.04e-05    1.07e-05
+   direct form / kPt - 1 at k = 0.01, 0.1, 1, 3, 10: 8.8e-04 9.1e-04 9.9e-04 1.2e-03 1.7e-03
+
+state Omega = 6: N_state = 168; families 456 + 280 + 604 + 478 + 253 + 483
+   norm 2.0e-12; <L^2> - 2 4.4e-16; checks 1, 2, 3: 3.5e-11, 3.6e-10, 2.4e-08; Thomas-Reiche-Kuhn 1.99997677; negative omegas {'Po': 0, 'Do': 0, 'Fo': 0, 'Se': 1, 'Pe': 0, 'De': 0}
+   reference state in 3P^o: omega +8.62e-07, overlap 0.999999764, W_ref -2.2e-11
+   closures against moments: G3 -0.064918 of -0.064923; F3 2.081673 of 2.079836; A3 -47.434352 of -47.453903
+   closure minus direct, by family (A_3, F_3, G_3): Po +0.003198 -0.000007 +0.0000029; Do +0.005279 -0.000001 +0.0000002; Fo +0.007699 -0.000008 +0.0000051; Se -0.000038 +0.001856 -0.0000001; Pe +0.001375 -0.000046 -0.0000001; De +0.002037 +0.000043 -0.0000032
+   w k^1.5:                  -3075.55    -3367.33    -3609.96    -3756.99    -3820.46    -3759.69    -3576.50
+   (w - rho w_H) k^1.5:         0.399       1.340       7.067      26.427      91.417     231.905     473.061
+   w - rho w_H:              3.99e-04    2.58e-04    2.23e-04    1.61e-04    9.14e-05    4.46e-05    1.50e-05
+   direct form / kPt - 1 at k = 0.01, 0.1, 1, 3, 10: 8.8e-04 9.1e-04 9.9e-04 1.2e-03 1.7e-03
+
+state Omega = 10: N_state = 572; families 456 + 280 + 604 + 478 + 253 + 483
+   norm 2.0e-12; <L^2> - 2 3.6e-15; checks 1, 2, 3: 3.5e-11, 9.0e-11, 2.4e-08; Thomas-Reiche-Kuhn 1.99997646; negative omegas {'Po': 0, 'Do': 0, 'Fo': 0, 'Se': 1, 'Pe': 0, 'De': 0}
+   reference state in 3P^o: omega +8.70e-07, overlap 0.999999764, W_ref -2.3e-12
+   closures against moments: G3 -0.065010 of -0.065015; F3 2.081768 of 2.079836; A3 -47.433937 of -47.453411
+   closure minus direct, by family (A_3, F_3, G_3): Po +0.003198 -0.000007 +0.0000029; Do +0.005279 -0.000001 +0.0000002; Fo +0.007699 -0.000008 +0.0000051; Se -0.000036 +0.001876 +0.0000000; Pe +0.001357 -0.000039 -0.0000001; De +0.001977 +0.000112 -0.0000032
+   w k^1.5:                  -3075.51    -3366.86    -3604.06    -3711.64    -3465.17    -1651.01    10370.59
+   (w - rho w_H) k^1.5:         0.431       1.812      12.963      71.777     446.703    2340.586   14420.146
+   w - rho w_H:              4.31e-04    3.49e-04    4.10e-04    4.37e-04    4.47e-04    4.50e-04    4.56e-04
+   direct form / kPt - 1 at k = 0.01, 0.1, 1, 3, 10: 9.4e-04 9.5e-04 1.0e-03 1.2e-03 1.8e-03
+
+state Omega = 12: N_state = 910; families 456 + 280 + 604 + 478 + 253 + 483
+   norm 2.7e-13; <L^2> - 2 2.0e-15; checks 1, 2, 3: 7.8e-11, 5.5e-10, 2.4e-08; Thomas-Reiche-Kuhn 1.99997646; negative omegas {'Po': 0, 'Do': 0, 'Fo': 0, 'Se': 1, 'Pe': 0, 'De': 0}
+   reference state in 3P^o: omega +8.70e-07, overlap 0.999999764, W_ref -2.1e-12
+   closures against moments: G3 -0.065013 of -0.065018; F3 2.081747 of 2.079836; A3 -47.433925 of -47.453395
+   closure minus direct, by family (A_3, F_3, G_3): Po +0.003198 -0.000007 +0.0000029; Do +0.005279 -0.000001 +0.0000002; Fo +0.007699 -0.000008 +0.0000051; Se -0.000037 +0.001864 +0.0000000; Pe +0.001356 -0.000043 -0.0000001; De +0.001975 +0.000107 -0.0000032
+   w k^1.5:                  -3075.51    -3366.85    -3603.94    -3710.48    -3455.06    -1587.72    10803.13
+   (w - rho w_H) k^1.5:         0.431       1.820      13.091      72.941     456.813    2403.874   14852.691
+   w - rho w_H:              4.31e-04    3.50e-04    4.14e-04    4.44e-04    4.57e-04    4.63e-04    4.70e-04
+   direct form / kPt - 1 at k = 0.01, 0.1, 1, 3, 10: 9.3e-04 9.4e-04 1.0e-03 1.2e-03 1.7e-03
+
+the state's step Omega 6 -> 10 on the same families (alpha^7 m)
+   change of kPt at k = 0.01, 0.1, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000:
+      3.98e-07 -9.20e-08 2.25e-06 3.34e-06 3.69e-06 6.80e-06 3.18e-05 9.09e-05 1.86e-04 2.76e-04 3.55e-04 4.06e-04 4.41e-04
+   change of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 2000, 3000: +0.00301 +0.02479 +0.07123 +0.12669
+   change of a fitted limit: L on M +0.39694; Q on M +0.32134; L on lo +0.26881; L on hi +0.71686; LW on G9 -0.15720; QW on G9 -0.13188; LW on hi -0.21068
+   Po: K = 3000 +0.02202; LW on G9 -0.02563; QW on G9 -0.02161; L on M +0.06911
+   Do: K = 3000 +0.04712; LW on G9 -0.04316; QW on G9 -0.03647; L on M +0.14517
+   Fo: K = 3000 +0.05703; LW on G9 -0.06019; QW on G9 -0.05079; L on M +0.17759
+   Se: K = 3000 -0.00440; LW on G9 -0.00289; QW on G9 -0.00232; L on M -0.01225
+   Pe: K = 3000 +0.00701; LW on G9 -0.00958; QW on G9 -0.00785; L on M +0.02120
+   De: K = 3000 -0.00209; LW on G9 -0.01576; QW on G9 -0.01285; L on M -0.00387
+
+the state's step Omega 10 -> 12 on the same families (alpha^7 m)
+   change of kPt at k = 0.01, 0.1, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000:
+      9.93e-09 1.43e-08 6.12e-08 8.81e-08 1.03e-07 9.08e-08 2.86e-07 1.40e-06 4.04e-06 7.08e-06 1.01e-05 1.22e-05 1.37e-05
+   change of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 2000, 3000: +0.00004 +0.00047 +0.00155 +0.00294
+   change of a fitted limit: L on M +0.00933; Q on M +0.00747; L on lo +0.00602; L on hi +0.01793; LW on G9 -0.00535; QW on G9 -0.00443; LW on hi -0.00744
+   Po: K = 3000 +0.00039; LW on G9 -0.00085; QW on G9 -0.00071; L on M +0.00127
+   Do: K = 3000 +0.00144; LW on G9 -0.00163; QW on G9 -0.00137; L on M +0.00446
+   Fo: K = 3000 +0.00131; LW on G9 -0.00211; QW on G9 -0.00175; L on M +0.00417
+   Se: K = 3000 -0.00022; LW on G9 -0.00002; QW on G9 -0.00001; L on M -0.00066
+   Pe: K = 3000 +0.00024; LW on G9 -0.00034; QW on G9 -0.00027; L on M +0.00071
+   De: K = 3000 -0.00022; LW on G9 -0.00040; QW on G9 -0.00031; L on M -0.00062
+
+the state's step Omega 6 -> 12 on the same families (alpha^7 m)
+   change of kPt at k = 0.01, 0.1, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000:
+      4.08e-07 -7.77e-08 2.31e-06 3.42e-06 3.79e-06 6.90e-06 3.21e-05 9.23e-05 1.90e-04 2.83e-04 3.65e-04 4.18e-04 4.55e-04
+   change of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 2000, 3000: +0.00305 +0.02525 +0.07278 +0.12962
+   change of a fitted limit: L on M +0.40627; Q on M +0.32881; L on lo +0.27483; L on hi +0.73480; LW on G9 -0.16256; QW on G9 -0.13631; LW on hi -0.21812
+   Po: K = 3000 +0.02241; LW on G9 -0.02648; QW on G9 -0.02232; L on M +0.07038
+   Do: K = 3000 +0.04856; LW on G9 -0.04480; QW on G9 -0.03784; L on M +0.14963
+   Fo: K = 3000 +0.05835; LW on G9 -0.06230; QW on G9 -0.05255; L on M +0.18176
+   Se: K = 3000 -0.00463; LW on G9 -0.00291; QW on G9 -0.00233; L on M -0.01291
+   Pe: K = 3000 +0.00725; LW on G9 -0.00991; QW on G9 -0.00812; L on M +0.02191
+   De: K = 3000 -0.00230; LW on G9 -0.01616; QW on G9 -0.01316; L on M -0.00450

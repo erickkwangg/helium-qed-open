@@ -3463,3 +3463,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: the new test file was run again in full with the added rows (24 fast tests passed, and its 2 slow ones). The test files that read the task list, the claims or the journal were run again on the final text (27 passed).
 - Next: As in the entry above.
 - Status: in progress
+
+## 2026-12-22 14:24 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 18)
+- Did: Eighteenth run of W3. Found out which functions the calculation of E_L3 for 2³P was missing, and built much smaller sets that hold them. E_L3 is the second of the three parts of E_L for that state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full test run had passed (e2ce6d4). Nothing to fix.
+  - Run 17 had found that the sets of functions were far too small. Enlarging them wholesale would have taken about 6,000 functions. This run asked which of the added functions do the work.
+  - The program can now pick functions on the fine scale this needs (`helium/w3/el3_p_pl3.py --rung-spec`).
+  - Then I measured the other ways of enlarging the sets, one at a time, and used the two largest wave functions of the 2³P state for the first time in this part.
+  - I know the published E_L3 of 2³P (run 7). So I formed no value and nothing that leads to one: only checks, and differences between two rows.
+- Found:
+  - **There is still no value of E_L3 for 2³P, not even a rough one.** Nothing here bears on the anomaly. Nothing was compared with a published number.
+  - **A small part of the added functions does all the work.** For one of the six kinds of intermediate states, 44 functions move an extrapolated result by 0.2865 α⁷m. Run 17's 264 functions moved it by 0.2870. The same holds for all six kinds, to 0.002 or better.
+  - **The reason is simple.** When the atom absorbs a high-energy photon, the inner electron takes it and the outer one stays behind. The old sets described the electron left behind too crudely. One more power of its distance from the nucleus repairs that.
+  - One kind of state had a gap that run 17 could not see, because it never enlarged that part: 0.04 α⁷m.
+  - **With the right functions in place, the other enlargements hardly matter.** For the one kind where I measured them, each moves the result by 0.0004 to 0.0008. Run 17 had measured nearly twenty times more for one of them; those functions had been standing in for the missing ones.
+  - The six sets together now have about 2,600 functions.
+  - **The wave function of 2³P.** Going from the second-largest to the largest one moves the result by 0.005 α⁷m. So the largest one is good enough, as for the part computed in run 15.
+  - **A good sign.** At high photon energy helium's response in this part follows that of the He⁺ ion, which we know exactly, scaled by one number. Run 15's part did not behave so simply. If this holds up, the step to infinite photon energy will be much easier here.
+  - **A problem, found by the same comparison and not solved.** With the largest wave functions, our response sits above the He⁺ curve by a small constant amount (4 parts in 10,000 of a unit; one part in 100,000 of the response). The curve's shape cannot explain a constant. The likely cause: the sets still lack a little weight at low energy. That would be worth about 0.3 α⁷m before extrapolation, in a form that the extrapolation can absorb. I did not find where the weight is missing. With the smallest wave function the gap was hidden by an error of the opposite sign.
+  - All built-in checks pass on every one of the 22 new rows.
+  - Tests: the fast set passed (1144 passed, 6 skipped, 21 minutes). It ran at the start, on the code before this run's changes. The changed test file was then run in full on the final code (51 passed, 76 seconds; two of them are marked slow). The test files that read the task list, the claims or the journal were run on the final text (27 passed).
+  - My mistakes: (1) I ran up to seven calculations at once on four processors. The results are right, but my timings are only upper limits. (2) One commit message says that one extra power is enough in every kind of state. I measured that for one kind only; for the other five I added three powers and did not test fewer. (3) My first reading of the He⁺ comparison was too rosy: I took the agreement at moderate energies for the whole story. The larger wave functions showed the constant gap. I corrected my notes before committing them. (4) One of my new tests was wrong and failed; repaired before its commit.
+  - Spend: W3 had $312.96 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: Find where the missing weight sits, with the He⁺ comparison as the measuring tool (`helium/w3/NOTES.md` section 26j lists the steps). Measure the remaining enlargements on the other five kinds of states. Then a rule pushed before its rows, the value, its push, and only then the comparison. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
+- Status: in progress
