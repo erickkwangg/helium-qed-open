@@ -239,3 +239,22 @@ def test_run_20_the_cuts_at_high_powers_of_r12_are_read_only_as_far_as_two_quadr
     # 1 only (594 functions against 198) to 1e-4
     alone = out[("S6_Fo_b55_T14a2", "t")]
     assert abs(alone["fitted"][-1] - wide["fitted_8"][p.index(14)]) < 1e-4
+
+
+def test_run_20_the_source_vectors_of_two_quadrature_orders_differ_far_above_rounding():
+    """What limits the cuts at high powers of r12 (the test above): the source vectors of the superset to power 24
+    at quadrature orders 8 and 10, compared entry by entry (el3_p_explore_run20.vector_orders; the supersets are
+    outside the repository, the comparison is stored). At every total power the relative difference is between
+    1e-12 and 1e-8, far above the rounding of doubles, and it grows with the power: the error is the quadrature
+    rule's."""
+    import el3_p_explore_run20 as ex20
+    d = json.loads(ex20.VECTORS.read_text())
+    assert d["orders"] == [8, 10] and d["superset_N"] == 982 and d["base_N"] == 604 and "no value" in d["label"]
+    assert abs(d["norm_check"][0]) < 1e-11 and abs(d["norm_check"][1]) < 1e-12
+    for v in d["vectors"].values():
+        powers = sorted(v["added"], key=int)
+        assert powers == [str(t) for t in range(4, 25)]
+        assert all(1e-12 < v["added"][t]["median"] <= v["added"][t]["largest"] < 1e-8 for t in powers)
+        assert v["added"]["24"]["median"] > 10 * v["added"]["4"]["median"]
+        assert 1e-12 < v["base"]["median"] < 1e-10
+    assert ex20.vector_summary()

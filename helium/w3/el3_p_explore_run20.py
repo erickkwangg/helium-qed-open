@@ -208,12 +208,72 @@ def main():
     L += ["", "Part 3. The nested selections of the 3F^o family on the pair (5/2, 5/2) (el3_p_chain_rows/; state at Omega = 6;",
           "changes against the family without added functions).", ""]
     L3, summary = chain_summary()
-    L += L3 + [""]
+    L += L3 + vector_summary() + [""]
     text = "\n".join(L)
     print(text)
     (HERE / "el3_p_explore_run20.txt").write_text(text)
     return steps, offs, summary
 
 
+VECTORS = HERE / "el3_p_explore_run20_vectors.json"
+
+
+def vector_orders(path8, path10):
+    """The source vectors of one superset at two quadrature orders (el3_p_chain.py superset, --order 8 and
+    --order 10 with --matrices-from; those files are outside the repository), compared entry by entry: the
+    largest and the median relative difference among the added functions of each total power, and among the
+    base's functions. Writes el3_p_explore_run20_vectors.json. A check of the quadrature; no value.
+
+        python helium/w3/el3_p_explore_run20.py vectors SUPERSET_ORDER_8.pkl SUPERSET_ORDER_10.pkl
+    """
+    import json
+    import pickle
+    import numpy as np
+    a, b = (pickle.load(open(q, "rb")) for q in (path8, path10))
+    assert a["basis"] == b["basis"] and a["n0"] == b["n0"]
+    n0, basis = a["n0"], a["basis"]
+    power = np.array([e[1] + e[2] + e[3] for e in basis])
+    out = {"label": "relative differences of source vectors at two quadrature orders; a check, no value",
+           "supersets": [pathlib.Path(q).name for q in (path8, path10)],
+           "orders": [a["header"]["order"], b["header"]["order"]], "points": [a["header"]["points"], b["header"]["points"]],
+           "norm_check": [a["header"]["norm_check"], b["header"]["norm_check"]],
+           "family": a["family"], "pair": a["pair"], "rule": a.get("rule"), "base_N": n0, "superset_N": len(basis), "vectors": {}}
+    for key in a["vectors"]:
+        v, w = (np.asarray(x["vectors"][key], dtype=float) for x in (a, b))
+        rel = np.abs(v - w) / np.maximum(np.abs(v), 1e-300)
+        added = {}
+        for t in sorted(set(power[n0:].tolist())):
+            idx = [i for i in range(n0, len(basis)) if power[i] == t]
+            added[str(t)] = {"functions": len(idx), "largest": float(rel[idx].max()), "median": float(np.median(rel[idx]))}
+        out["vectors"][key] = {"base": {"functions": n0, "largest": float(rel[:n0].max()), "median": float(np.median(rel[:n0]))},
+                               "added": added}
+    VECTORS.write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
+def vector_summary():
+    """The stored comparison of vector_orders, as lines of the table (nothing if it was not made)."""
+    import json
+    if not VECTORS.exists():
+        return []
+    d = json.loads(VECTORS.read_text())
+    keys = list(d["vectors"])
+    L = ["", f"The source vectors of the superset to power 24 at quadrature orders {d['orders'][0]} and {d['orders'][1]}, entry by entry: the relative",
+         "difference among the functions of one total power (rounding in doubles would be 1e-16):",
+         "   total power  functions" + "".join(f"   vector {k}: largest    median" for k in keys)]
+    first = d["vectors"][keys[0]]
+    for t in first["added"]:
+        L.append("   %11s %10d" % (t, first["added"][t]["functions"])
+                 + "".join("   %19.1e %9.1e" % (d["vectors"][k]["added"][t]["largest"], d["vectors"][k]["added"][t]["median"]) for k in keys))
+    L.append("   %11s %10d" % ("base", first["base"]["functions"])
+             + "".join("   %19.1e %9.1e" % (d["vectors"][k]["base"]["largest"], d["vectors"][k]["base"]["median"]) for k in keys))
+    L += ["   The vectors of the two orders differ by 1e-11 to 4e-9 of their size, more at higher powers: the error is the",
+          "   quadrature rule's, seven orders of magnitude above rounding, and the higher order does not remove it."]
+    return L
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 4 and sys.argv[1] == "vectors":
+        vector_orders(sys.argv[2], sys.argv[3])
+    else:
+        main()

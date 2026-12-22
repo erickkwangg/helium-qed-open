@@ -147,3 +147,31 @@ A third spectator exponent 5/2 on the 3F^o rungs (176 functions) against the pai
    the pair alone:      -3.107e-04, +0.0254
    the pair on top of the spectator: -2.757e-04, +0.0219
    so both together -3.115e-04, +0.0255: what the spectator adds to the pair is -7.9e-07 and +0.0001.
+
+The source vectors of the superset to power 24 at quadrature orders 8 and 10, entry by entry: the relative
+difference among the functions of one total power (rounding in doubles would be 1e-16):
+   total power  functions   vector t: largest    median   vector S: largest    median
+             4         18               2.1e-11   7.3e-12               5.8e-11   2.0e-11
+             5         18               3.8e-11   1.4e-11               5.6e-11   3.5e-11
+             6         18               8.6e-11   5.7e-11               9.7e-11   3.8e-11
+             7         18               1.2e-10   9.4e-11               1.2e-10   5.0e-11
+             8         18               1.3e-10   1.0e-10               1.1e-10   6.5e-11
+             9         18               1.2e-10   7.2e-11               8.1e-11   5.8e-11
+            10         18               1.5e-10   7.8e-11               1.9e-10   3.3e-11
+            11         18               1.9e-10   1.7e-10               2.2e-10   1.6e-10
+            12         18               2.4e-10   1.6e-10               2.7e-10   2.0e-10
+            13         18               2.0e-10   8.3e-11               3.0e-10   1.5e-10
+            14         18               1.3e-10   8.3e-11               2.3e-10   1.2e-10
+            15         18               1.7e-10   1.4e-10               1.8e-10   7.7e-11
+            16         18               3.1e-10   1.5e-10               3.3e-10   1.1e-10
+            17         18               3.7e-10   2.9e-10               4.2e-10   1.9e-10
+            18         18               4.7e-10   3.9e-10               4.8e-10   3.3e-10
+            19         18               1.2e-09   4.2e-10               8.4e-10   3.7e-10
+            20         18               1.6e-09   9.6e-10               1.7e-09   4.0e-10
+            21         18               1.7e-09   1.5e-09               1.9e-09   1.2e-09
+            22         18               1.8e-09   1.5e-09               2.0e-09   1.6e-09
+            23         18               2.3e-09   1.0e-09               1.8e-09   1.4e-09
+            24         18               4.0e-09   1.6e-09               3.4e-09   1.0e-09
+          base        604               2.4e-08   2.7e-11               6.8e-09   1.7e-11
+   The vectors of the two orders differ by 1e-11 to 4e-9 of their size, more at higher powers: the error is the
+   quadrature rule's, seven orders of magnitude above rounding, and the higher order does not remove it.
