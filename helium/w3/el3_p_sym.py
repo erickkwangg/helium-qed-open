@@ -137,29 +137,38 @@ def primitives_at(prims, r1, r2, r):
     return phi, phit
 
 
-def family_basis(family, omega, pairs=(("3/5", "2"), ("5/2", "5/2"))):
+def family_basis(family, omega, pairs=(("3/5", "2"), ("5/2", "5/2")), rungs=(), rung_omega=1,
+                 spectators=("3/5", "2")):
     """A plain trial basis on the state's exponent pairs: every kind a basis needs, both orders of an unequal
-    pair, a + b + c <= omega. A list of (kind, Primitive)."""
+    pair, a + b + c <= omega. A list of (kind, Primitive). `rungs` (a first look, run 16): for every steep
+    exponent kappa and each spectator exponent, the same sets on the pair (kappa, spectator) with
+    a + b + c <= rung_omega."""
     out = []
-    for alpha, beta in pairs:
+
+    def add(alpha, beta, om):
         orders = [(alpha, beta)] if alpha == beta else [(alpha, beta), (beta, alpha)]
         if family == "Se":                               # phi - phi~: the other order gives the same functions
-            out += [("d", f) for f in hylleraas_set(omega, alpha, beta, triplet=True)]
-            continue
+            return [("d", f) for f in hylleraas_set(om, alpha, beta, triplet=True)]
         if family == "Pe":                               # A (phi + phi~): likewise
-            out += [("A", f) for f in pe.pe_set(omega, alpha, beta, 1)]
-            continue
+            return [("A", f) for f in pe.pe_set(om, alpha, beta, 1)]
+        new = []
         if family == "De":                               # as de_states.de_basis: '11' in both orders, '12' in one
             for al, be in orders:
-                out += de.de_set(omega, al, be, "11")
-            out += de.de_set(omega, alpha, beta, "12")
-            continue
+                new += de.de_set(om, al, be, "11")
+            return new + de.de_set(om, alpha, beta, "12")
         for al, be in orders:
             if family == "Po":
-                out += [("1", f) for f in pstate_set(omega, al, be)]
+                new += [("1", f) for f in pstate_set(om, al, be)]
             else:
                 for kind in od.BASIS_KINDS[family]:
-                    out += od.odd_set(omega, al, be, kind)
+                    new += od.odd_set(om, al, be, kind)
+        return new
+
+    for alpha, beta in pairs:
+        out += add(alpha, beta, omega)
+    for kappa in rungs:
+        for other in spectators:
+            out += add(str(kappa), other, rung_omega)
     return out
 
 
@@ -326,17 +335,18 @@ def constants(tt, tS, SS, wd, wv, uv, L2=2.0):
 
 
 def closure_row(omega_state, omega, order=8, workers=1, limit=None, pairs=(("3/5", "2"), ("5/2", "5/2")),
-                families=tuple(FACTOR) + EVEN):
+                families=tuple(FACTOR) + EVEN, rungs=(), rung_omega=1):
     from states import solve_state
     t0 = time.time()
     state = solve_state("2^3P", omega_state)
-    bases = {fam: family_basis(fam, omega, pairs) for fam in families}
+    bases = {fam: family_basis(fam, omega, pairs, rungs, rung_omega) for fam in families}
     rows = source_rows(state, bases, order=order, limit=limit)
     norm = rows["norm"]
     exact_norm = 3 * TWO_PI2 * float(state.s.mid())
     names = tuple(SYMMETRIC_PAIRS) + tuple(VECTOR_PAIRS)
     out = {"state": "2^3P", "omega_state": omega_state, "omega": omega, "order": order, "points": rows["points"],
-           "pairs": [list(p) for p in pairs], "norm_check": norm / exact_norm - 1,
+           "pairs": [list(p) for p in pairs], "rungs": [str(k) for k in rungs], "rung_omega": rung_omega,
+           "norm_check": norm / exact_norm - 1,
            "split_error": rows["split_error"], "L2": rows["L2"] / norm,
            "total": {k: rows[k] / norm for k in names}, "families": {}}
     for fam, basis in bases.items():
@@ -371,9 +381,12 @@ def main():
     c.add_argument("--omega", type=int, default=3)
     c.add_argument("--order", type=int, default=8)
     c.add_argument("--workers", type=int, default=1)
+    c.add_argument("--rungs", nargs="*", default=[], help="steep exponents, a first look (run 16)")
+    c.add_argument("--rung-omega", type=int, default=1)
     c.add_argument("--out")
     args = ap.parse_args()
-    row = closure_row(args.omega_state, args.omega, args.order, args.workers)
+    row = closure_row(args.omega_state, args.omega, args.order, args.workers, rungs=tuple(args.rungs),
+                      rung_omega=args.rung_omega)
     print(json.dumps(row, indent=1))
     if args.out:
         pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)

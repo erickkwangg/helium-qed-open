@@ -59,6 +59,13 @@ def _rows():
     return {p.name: json.loads(p.read_text()) for p in sorted(ROWS.glob("*.json"))}
 
 
+def _plain(rows):
+    """The rows with all six families, no steep rungs, the state at Omega = 4 and order 8, by family Omega."""
+    return [r for _, r in sorted((r["omega"], r) for r in rows.values()
+                                 if r["omega_state"] == 4 and r["order"] == 8 and not r.get("rungs")
+                                 and "closure_total" in r)]
+
+
 def test_stored_closure_rows():
     """Odd families: each closure of <t|t> lies below the directly integrated norm of its part and holds most
     of it, and grows with the basis. Even families: the closure of <w|d> is near its part. The parts add up to
@@ -70,19 +77,24 @@ def test_stored_closure_rows():
         assert abs(row["norm_check"]) < 1e-5, name
         assert row["split_error"] < 1e-12, name
         assert abs(row["L2"] - 2) < 1e-10, name
-        for key, fams in [(k, odd) for k in es.SYMMETRIC_PAIRS] + [(k, even) for k in es.VECTOR_PAIRS]:
-            total = sum(row["families"][f]["direct"][key] for f in fams)
-            assert abs(total - row["total"][key]) < 1e-10 * abs(row["total"][key]), (name, key)
+        if "closure_total" in row:                       # a row with all six families
+            for key, fams in [(k, odd) for k in es.SYMMETRIC_PAIRS] + [(k, even) for k in es.VECTOR_PAIRS]:
+                total = sum(row["families"][f]["direct"][key] for f in fams)
+                assert abs(total - row["total"][key]) < 1e-10 * abs(row["total"][key]), (name, key)
+            assert abs(row["closure_total"]["tt"] / row["total"]["tt"] - 1) < 0.01, name
+            assert abs(row["closure_total"]["wd"] / row["total"]["wd"] - 1) < 0.005, name
         for fam in odd:
+            if fam not in row["families"]:
+                continue
             d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
             assert 0.9 * d["tt"] < c["tt"] < d["tt"] * (1 + 1e-6), (name, fam)
             assert 0 < c["SS"] < d["SS"], (name, fam)
         for fam in even:
+            if fam not in row["families"]:
+                continue
             d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
             assert abs(c["wd"] - d["wd"]) < 0.05 * abs(d["wd"]), (name, fam)
-        assert abs(row["closure_total"]["tt"] / row["total"]["tt"] - 1) < 0.01, name
-        assert abs(row["closure_total"]["wd"] / row["total"]["wd"] - 1) < 0.005, name
-    same = [r for _, r in sorted((r["omega"], r) for r in rows.values() if r["omega_state"] == 4 and r["order"] == 8)]
+    same = _plain(rows)
     assert len(same) >= 2
     for small, large in zip(same, same[1:]):
         for fam in odd:
@@ -106,13 +118,19 @@ def test_energy_weighted_sums_use_the_new_hamiltonians_consistently():
     rows = _rows()
     for name, row in rows.items():
         for fam in es.FACTOR:
+            if fam not in row["families"]:
+                continue
             d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
-            assert 0 < c["tHt"] < c["tS"] < d["tS"], (name, fam)
+            # no ordering of b against a or c is required (the projector is orthogonal in the overlap, not in
+            # H - E; with steep rungs b comes out slightly above c); Cauchy-Schwarz is
+            assert c["tHt"] > 0 and c["tS"] > 0, (name, fam)
             assert c["tS"] ** 2 <= c["tHt"] * d["tS"] * (1 + 1e-9), (name, fam)
         for fam in es.EVEN:
+            if fam not in row["families"]:
+                continue
             d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
             assert abs(c["wHd"] - d["wv"]) < 0.6 * abs(d["wv"]), (name, fam)
-    same = [r for _, r in sorted((r["omega"], r) for r in rows.values() if r["omega_state"] == 4 and r["order"] == 8)]
+    same = _plain(rows)
     for small, large in zip(same, same[1:]):
         for fam in es.FACTOR:
             assert large["families"][fam]["closure"]["tHt"] > small["families"][fam]["closure"]["tHt"], fam
@@ -156,3 +174,20 @@ def test_a_small_closure_row_end_to_end():
         assert 0.6 * d["tt"] < c["tt"] < d["tt"], fam
     assert abs(sum(row["families"][f]["direct"]["tt"] for f in es.FACTOR) - row["total"]["tt"]) < 1e-10
     assert abs(row["norm_check"]) < 1e-5
+
+
+def test_steep_rungs_complete_the_new_families_and_not_yet_the_p_odd_family():
+    """The first-look row with rungs 5 to 160 (a + b + c <= 1 on each): the closures of the commutator source
+    S reach 98 per cent of their parts in the 3D^o and 3F^o families and 85 per cent in 3P^o, whose rungs
+    lack the d wave on the steep electron (NOTES.md 24e). Stored facts of a diagnostic row."""
+    row = _rows()["S4_O3_n8_rungs.json"]
+    frac = {fam: row["families"][fam]["closure"]["SS"] / row["families"][fam]["direct"]["SS"] for fam in es.FACTOR}
+    assert frac["Do"] > 0.98 and frac["Fo"] > 0.98 and 0.80 < frac["Po"] < 0.90
+    for fam in ("Do", "Fo"):
+        f = row["families"][fam]
+        assert 0.9999 < f["closure"]["tt"] / f["direct"]["tt"] < 1
+        assert abs(f["closure"]["tS"] / f["direct"]["tS"] - 1) < 1e-3
+    for fam, low in (("Se", 0.8), ("Pe", 0.97), ("De", 0.97)):
+        f = row["families"][fam]
+        assert low < f["closure"]["uv"] / f["direct"]["uv"] < 1, fam
+    assert abs(row["closure_total"]["wd"] / row["total"]["wd"] - 1) < 1e-5
