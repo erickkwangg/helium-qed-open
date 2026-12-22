@@ -363,6 +363,25 @@ def low_integrals(row):
     return out
 
 
+def _closed_first(x):
+    """x - ln(1 + x) = int_0^x t/(1 + t) dt, without the cancellation at small x (the series
+    x^2/2 - x^3/3 + x^4/4 - ... below 0.01)."""
+    x = np.asarray(x, float)
+    xs = np.minimum(x, 0.01)
+    series = sum((-1) ** n / n * xs**n for n in range(2, 12))
+    return np.where(x < 0.01, series, x - np.log1p(x))
+
+
+def pwf_low_integral(row, K):
+    """F_pwf(K) = int_0^K k P_pwf dk of a stored row of el1_pwf.py, in closed form from its pseudostates:
+    k P_pwf = -(6/s) k sum_n alpha_n beta_n/(omega_n + k) (el1_pwf.kp_row), so
+    F_pwf(K) = -(6/s) sum_n alpha_n beta_n omega_n [K/omega_n - ln(1 + K/omega_n)].
+    The partner of `low_integrals`'s F_ver(K) in the low integral of the rule for E_L1 (NOTES.md 18i). Written at
+    the end of run 10 and tested on made-up pseudostates only: run 10 did not apply it to a helium row."""
+    om, al, be = (np.array(row[key], float) for key in ("omegas", "alpha", "beta"))
+    return float(-6 / row["s"] * np.sum(al * be * om * _closed_first(K / om)))
+
+
 def assemble(ks, omegas, beta, exact, sums, qy_w, Y, s, energy, e4, p2_exact, charge=Z):
     """P_ver(k) on the grid from the exact pieces and the pointwise H_B sums. Returns a dict of lists.
     exact: {"V": V', "W": W'} whitened; beta = Y^T M b; qy_w = M qy (whitened)."""

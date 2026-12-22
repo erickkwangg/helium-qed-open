@@ -215,3 +215,26 @@ def test_stored_pwf_rows_pass_their_checks():
         gap.setdefault(row["N_P"], []).append(d)
     assert all(max(v) - min(v) < 1e-10 for v in own.values())
     assert all(max(v) - min(v) < 1e-5 for v in gap.values())
+
+
+def test_pwf_low_integral_on_made_up_pseudostates():
+    """`pwf_low_integral`: the closed form of int_0^K k P_pwf dk against the k quadrature of the same response
+    (made-up pseudostates with energies from 0.05 to 2e9; no helium row), and the small-x branch against mpmath."""
+    import mpmath as mp
+    om = np.array([0.05, 0.7, 9.0, 400.0, 3.0e5, 2.0e9])
+    al, be, s = np.array([0.4, 1.1, 0.8, 0.3, 0.05, 0.002]), np.array([0.3, 1.0, 0.5, 0.2, 0.1, 0.01]), 1.3
+    row = {"omegas": list(om), "alpha": list(al), "beta": list(be), "s": s}
+    k, w, last = el1_ver.gl_grid(n=5)
+    import el1_pwf
+    kp = el1_pwf.kp_row(row, k)                      # the function that the tables of P_pwf use
+    assert np.allclose(kp, -6 * k * np.sum(al * be / (om + k[:, None]), axis=1) / s, rtol=1e-13)
+    for j, K in enumerate(el1_ver.EDGES):
+        assert abs(np.sum(w[:last[j]] * kp[:last[j]]) / el1_ver.pwf_low_integral(row, K) - 1) < 1e-7, K
+    mp.mp.dps = 40
+    for K in (0.001, 1.0, 3000.0):
+        exact = -6 / mp.mpf(s) * sum(mp.mpf(float(a)) * mp.mpf(float(b)) * (K - mp.mpf(float(o)) * mp.log1p(K / mp.mpf(float(o))))
+                                     for a, b, o in zip(al, be, om))
+        assert abs(el1_ver.pwf_low_integral(row, K) / float(exact) - 1) < 1e-12, K
+    x = np.array([1e-12, 1e-6, 0.00999, 0.01, 0.0101, 0.5, 30.0])
+    ref = np.array([float(mp.mpf(float(v)) - mp.log1p(mp.mpf(float(v)))) for v in x])
+    assert np.max(np.abs(el1_ver._closed_first(x) / ref - 1)) < 1e-12
