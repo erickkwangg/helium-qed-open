@@ -148,7 +148,7 @@ def main():
     tot = {"trk": 0.0, "sum_w": 0.0, "sum_w_omega": 0.0, "closure_ab": 0.0}
     for fam, basis in bases.items():
         t1 = time.time()
-        S, T, V, W = pfam.exact_components(fam, basis)
+        S, T, V, W = pfam.exact_components(fam, basis, workers=args.workers)
         t2 = time.time()
         vec = pfam.source_vectors(st, fam, basis, rule, workers=args.workers)
         t3 = time.time()

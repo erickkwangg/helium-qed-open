@@ -3276,3 +3276,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Next: As in the two entries above.
 - Status: in progress
 
+## 2026-12-22 07:45 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 12, third addendum)
+- Did: With time left, I made the slowest step of the new 2³P code run on several processor cores: building the exact matrices for two of the three kinds of intermediate state. Details: `helium/w3/NOTES.md` section 20j.
+- Found:
+  - The matrices built on several cores are identical, entry for entry, to the ones built on one core. They are exact fractions, so the comparison is exact.
+  - With three cores the two steps take 12 and 47 seconds in place of 34 and 102.
+  - Tests: the fast set was run again at the end, on the final code: 1072 passed, 6 skipped (the 1069 of the start of the run and this run's three new fast tests, one of them for this step). The slow test file of this run was run again in full, because the code it tests changed: 12 passed. The test files that read the task list, the claims or the journal were run once more on the final text.
+- Next: As in the entries above.
+- Status: in progress
+

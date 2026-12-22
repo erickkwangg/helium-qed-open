@@ -146,13 +146,61 @@ def family_set(family, omega, alpha, beta, kind=None):
     return de.de_set(omega, alpha, beta, kind, -1)
 
 
-def exact_components(family, basis):
-    """(S, T, V, W) as fmpq_mat in the convention of the family's own module; H = T - Z V + W."""
+_PE = {}
+
+
+def _rows_pe(span):
+    basis, el = _PE["basis"], _PE["el"]
+    el.tables.clear()
+    out = []
+    for i in range(*span):
+        f, row = basis[i], []
+        for j in range(i, len(basis)):
+            g = basis[j]
+            dd = el.pair(f, g)
+            ee = el.pair(f, g.swapped())
+            row.append(tuple((int((x + y).p), int((x + y).q)) for x, y in zip(dd, ee)))
+        out.append((i, row))
+    return out
+
+
+def components_pe(prims, workers=1):
+    """(S, T, V, W) as fmpq_mat, equal to pe_states.build_components_pe(prims, sigma=+1), on several cores
+    (the design of el3_pl3.components_d: rows in spans of one exponent pair, at most 24 rows each)."""
+    import parallel_build
+    _PE.clear()
+    _PE.update(basis=prims, el=pe._PeElements(max(f.a + f.b + f.c for f in prims)))
+    n = len(prims)
+    mats = tuple(flint.fmpq_mat(n, n) for _ in range(4))
+    spans, start = [], 0
+    for i in range(1, n + 1):
+        if i == n or (prims[i].alpha, prims[i].beta) != (prims[start].alpha, prims[start].beta) or i - start >= 24:
+            spans.append((start, i))
+            start = i
+    try:
+        for i, row in parallel_build._run(_rows_pe, spans, workers):
+            for offset, entry in enumerate(row):
+                for M, (pp, qq) in zip(mats, entry):
+                    M[i, i + offset] = M[i + offset, i] = flint.fmpq(pp, qq)
+    finally:
+        _PE.clear()
+    return mats
+
+
+def exact_components(family, basis, workers=1):
+    """(S, T, V, W) as fmpq_mat in the convention of the family's own module; H = T - Z V + W.
+    workers > 1 (added at the end of run 12): the 3P^e and 3D^e matrices on several cores, entry for entry
+    the serial ones (tests/test_w3_pfam_parallel.py); the 3S^e matrices are quick and stay serial."""
     if family == "S":
         comp = build_components([f for _, f in basis], triplet=True)
         return comp.S, comp.T, comp.V, comp.W
     if family == "Pe":
+        if workers > 1:
+            return components_pe([f for _, f in basis], workers)
         return pe.build_components_pe([f for _, f in basis], 1)
+    if workers > 1:
+        import el3_pl3
+        return el3_pl3.components_d(basis, workers)
     return de.build_components_de(basis, -1)
 
 
