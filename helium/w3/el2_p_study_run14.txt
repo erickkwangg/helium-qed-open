@@ -1,0 +1,190 @@
+W3 run 14: the basis study of P_L2(k) of 2^3P, by el2_p_pl2.py steps (six calls; each prints its own heading).
+Rows of el2_p_trial_rows/ are from el2_p_trial.py (no check 3); rows of el2_p_pl2_rows/ from el2_p_pl2.py.
+Every number is a difference between two rows: no E0(K), no fit of a row and no value of E_L2 of 2^3P was formed.
+
+==== 1. one direction each, from the family with bulk Omega = 5 (state Omega = 6) ====
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S6_O5_r11_xb: state Omega = 6, bulk Omega = 5, 11 rungs 5 to 5120; N = 525 + 266 + 598
+   checks 1, 2, 3: 1.1e-11, 1.6e-10, not run;  Thomas-Reiche-Kuhn 2.00000025;  closure of a.b 40.245859 of own A_2 40.253717
+S6_O6_s5: state Omega = 6, bulk Omega = 6, steep Omega = 5, 11 rungs 5 to 5120; N = 577 + 310 + 722
+   checks 1, 2, 3: 7.5e-12, 1.6e-10, 2.5e-09;  Thomas-Reiche-Kuhn 2.00000032;  closure of a.b 40.246031 of own A_2 40.253717
+S6_O6_r11_xb: state Omega = 6, bulk Omega = 6, 11 rungs 5 to 5120; N = 687 + 354 + 810
+   checks 1, 2, 3: 7.5e-12, 1.6e-10, not run;  Thomas-Reiche-Kuhn 2.00000028;  closure of a.b 40.246060 of own A_2 40.253717
+S6_O5_r11_cross_xb: state Omega = 6, bulk Omega = 5, 11 rungs 5 to 5120, cross; N = 580 + 442 + 950
+   checks 1, 2, 3: 1.1e-11, 1.6e-10, not run;  Thomas-Reiche-Kuhn 2.00000023;  closure of a.b 40.245962 of own A_2 40.253717
+S6_O5_a2: state Omega = 6, bulk Omega = 5, 11 rungs 5 to 5120, a <= 2; N = 646 + 321 + 708
+   checks 1, 2, 3: 1.1e-11, 1.6e-10, 2.6e-09;  Thomas-Reiche-Kuhn 2.00000027;  closure of a.b 40.248445 of own A_2 40.253717
+S6_O5_c1: state Omega = 6, bulk Omega = 5, 11 rungs 5 to 5120, c + 1; N = 613 + 321 + 708
+   checks 1, 2, 3: 1.1e-11, 1.6e-10, 1.8e-09;  Thomas-Reiche-Kuhn 2.00000026;  closure of a.b 40.246020 of own A_2 40.253717
+S6_O5_r13_xb: state Omega = 6, bulk Omega = 5, 13 rungs 5 to 20480; N = 599 + 298 + 662
+   checks 1, 2, 3: 1.1e-11, 1.6e-10, not run;  Thomas-Reiche-Kuhn 2.00000115;  closure of a.b 40.251350 of own A_2 40.253717
+S6_O5_r12low_xb: state Omega = 6, bulk Omega = 5, 12 rungs 5/2 to 5120; N = 562 + 282 + 630
+   checks 1, 2, 3: 1.1e-11, 4.6e-04, not run;  Thomas-Reiche-Kuhn 2.00000029;  closure of a.b 40.246145 of own A_2 40.253717
+
+change of k P_L2(k) from S6_O5_r11_xb
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S6_O6_s5                    -3.10e-10   1.50e-09   1.64e-08   5.01e-08   1.60e-07   4.88e-07   1.73e-06   3.19e-06   4.17e-06   4.65e-06   5.15e-06
+S6_O6_r11_xb                 2.32e-10   1.85e-09   1.92e-08   5.67e-08   1.88e-07   6.50e-07   3.05e-06   7.64e-06   1.33e-05   1.74e-05   2.06e-05
+S6_O5_r11_cross_xb           3.18e-11  -7.40e-11   7.62e-09   3.40e-08   1.32e-07   5.68e-07   3.33e-06   9.08e-06   1.64e-05   2.18e-05   2.58e-05
+S6_O5_a2                     7.53e-12   1.12e-10   4.64e-10   5.53e-09   4.42e-08   1.30e-07   3.47e-07   6.90e-07   1.26e-06   2.10e-06   3.66e-06
+S6_O5_c1                     4.42e-11   2.24e-10   1.59e-09   2.56e-09   1.57e-09   1.94e-08   1.16e-07   2.29e-07   3.15e-07   3.77e-07   4.74e-07
+S6_O5_r13_xb                 6.10e-09   1.41e-08   6.59e-09   6.55e-09   2.10e-08   5.42e-08   1.44e-07   3.27e-07   7.10e-07   1.33e-06   2.53e-06
+S6_O5_r12low_xb             -3.66e-10  -7.34e-10   1.42e-09   1.28e-08   7.88e-08   2.76e-07   7.42e-07   1.15e-06   1.52e-06   1.95e-06   2.69e-06
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S6_O5_r11_xb (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S6_O6_s5                     +0.00004   +0.00026   +0.00140   +0.00325   +0.00520
+S6_O6_r11_xb                 +0.00006   +0.00054   +0.00382   +0.01012   +0.01723
+S6_O5_r11_cross_xb           +0.00006   +0.00061   +0.00463   +0.01249   +0.02142
+S6_O5_a2                     +0.00001   +0.00005   +0.00036   +0.00100   +0.00182
+S6_O5_c1                     +0.00000   +0.00002   +0.00010   +0.00025   +0.00040
+S6_O5_r13_xb                 +0.00000   +0.00002   +0.00018   +0.00056   +0.00107
+S6_O5_r12low_xb              +0.00002   +0.00010   +0.00051   +0.00121   +0.00201
+
+change of the fitted limit from S6_O5_r11_xb (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S6_O6_s5                     +0.01556   +0.01288   +0.01140   +0.02527   -0.00169   -0.00150   -0.00208
+S6_O6_r11_xb                 +0.05346   +0.04363   +0.03741   +0.09213   -0.01441   -0.01233   -0.01829
+S6_O5_r11_cross_xb           +0.06679   +0.05443   +0.04654   +0.11561   -0.01887   -0.01616   -0.02382
+S6_O5_a2                     +0.00550   +0.00444   +0.00366   +0.01052   -0.00296   -0.00240   -0.00467
+S6_O5_c1                     +0.00120   +0.00099   +0.00087   +0.00202   -0.00022   -0.00019   -0.00030
+S6_O5_r13_xb                 +0.00325   +0.00261   +0.00210   +0.00651   -0.00218   -0.00176   -0.00352
+S6_O5_r12low_xb              +0.00596   +0.00490   +0.00423   +0.01027   -0.00151   -0.00125   -0.00222
+
+==== 2. the steep powers alone: the row with bulk and steep Omega = 6 from the row with bulk Omega = 6 and steep Omega = 5 ====
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S6_O6_s5: state Omega = 6, bulk Omega = 6, steep Omega = 5, 11 rungs 5 to 5120; N = 577 + 310 + 722
+   checks 1, 2, 3: 7.5e-12, 1.6e-10, 2.5e-09;  Thomas-Reiche-Kuhn 2.00000032;  closure of a.b 40.246031 of own A_2 40.253717
+S6_O6_r11_xb: state Omega = 6, bulk Omega = 6, 11 rungs 5 to 5120; N = 687 + 354 + 810
+   checks 1, 2, 3: 7.5e-12, 1.6e-10, not run;  Thomas-Reiche-Kuhn 2.00000028;  closure of a.b 40.246060 of own A_2 40.253717
+
+change of k P_L2(k) from S6_O6_s5
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S6_O6_r11_xb                 5.42e-10   3.53e-10   2.84e-09   6.61e-09   2.81e-08   1.62e-07   1.32e-06   4.45e-06   9.09e-06   1.27e-05   1.54e-05
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S6_O6_s5 (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S6_O6_r11_xb                 +0.00002   +0.00028   +0.00242   +0.00687   +0.01203
+
+change of the fitted limit from S6_O6_s5 (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S6_O6_r11_xb                 +0.03790   +0.03075   +0.02601   +0.06686   -0.01271   -0.01083   -0.01621
+
+==== 3. the state: Omega = 6, 8, 10 on the family with bulk Omega = 4; and that family's step to bulk Omega = 5 ====
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S6_O4: state Omega = 6, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.8e-11, 1.6e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999971;  closure of a.b 40.245365 of own A_2 40.253717
+S8_O4_r11_xb: state Omega = 8, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.7e-11, 1.6e-10, not run;  Thomas-Reiche-Kuhn 1.99999943;  closure of a.b 40.244902 of own A_2 40.253252
+S10_O4: state Omega = 10, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 2.0e-11, 1.7e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244825 of own A_2 40.253171
+S6_O5_r11_xb: state Omega = 6, bulk Omega = 5, 11 rungs 5 to 5120; N = 525 + 266 + 598
+   checks 1, 2, 3: 1.1e-11, 1.6e-10, not run;  Thomas-Reiche-Kuhn 2.00000025;  closure of a.b 40.245859 of own A_2 40.253717
+
+change of k P_L2(k) from S6_O4
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S8_O4_r11_xb                 2.49e-07  -1.72e-06  -2.19e-06  -2.99e-06  -4.72e-06  -1.58e-05  -5.76e-05  -1.28e-04  -2.21e-04  -2.98e-04  -3.61e-04
+S10_O4                       2.81e-07  -1.96e-06  -2.48e-06  -3.38e-06  -5.18e-06  -1.71e-05  -6.35e-05  -1.44e-04  -2.53e-04  -3.44e-04  -4.20e-04
+S6_O5_r11_xb                 8.36e-09   4.01e-08   2.24e-07   7.44e-07   3.31e-06   1.16e-05   3.45e-05   6.59e-05   9.82e-05   1.20e-04   1.35e-04
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S6_O4 (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S8_O4_r11_xb                 -0.00122   -0.00946   -0.06401   -0.16998   -0.29129
+S10_O4                       -0.00133   -0.01054   -0.07264   -0.19440   -0.33438
+S6_O5_r11_xb                 +0.00078   +0.00526   +0.03077   +0.07595   +0.12536
+
+change of the fitted limit from S6_O4 (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S8_O4_r11_xb                 -0.90100   -0.73448   -0.62634   -1.57100   +0.26958   +0.22837   +0.35266
+S10_O4                       -1.03573   -0.84371   -0.71811   -1.81238   +0.31997   +0.27074   +0.41978
+S6_O5_r11_xb                 +0.38191   +0.31369   +0.27291   +0.64110   -0.07536   -0.06500   -0.09510
+
+the same with each row's own A_2 in the bracket (rows of another state than the base)
+S8_O4_r11_xb                 +0.76495   +0.66230   +0.63282   +1.02487   +0.26958   +0.22837   +0.35266
+S10_O4                       +0.91763   +0.79404   +0.75827   +1.23133   +0.31997   +0.27074   +0.41978
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S8_O4_r11_xb: state Omega = 8, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.7e-11, 1.6e-10, not run;  Thomas-Reiche-Kuhn 1.99999943;  closure of a.b 40.244902 of own A_2 40.253252
+S10_O4: state Omega = 10, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 2.0e-11, 1.7e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244825 of own A_2 40.253171
+
+change of k P_L2(k) from S8_O4_r11_xb
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S10_O4                       3.23e-08  -2.38e-07  -2.91e-07  -3.92e-07  -4.64e-07  -1.21e-06  -5.89e-06  -1.61e-05  -3.20e-05  -4.63e-05  -5.88e-05
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S8_O4_r11_xb (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S10_O4                       -0.00011   -0.00109   -0.00864   -0.02442   -0.04309
+
+change of the fitted limit from S8_O4_r11_xb (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S10_O4                       -0.13473   -0.10923   -0.09177   -0.24138   +0.05039   +0.04237   +0.06713
+
+the same with each row's own A_2 in the bracket (rows of another state than the base)
+S10_O4                       +0.15268   +0.13175   +0.12546   +0.20646   +0.05039   +0.04237   +0.06713
+
+==== 4. the quadrature order 8 -> 10 (state Omega = 6, bulk Omega = 4) ====
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S6_O4: state Omega = 6, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.8e-11, 1.6e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999971;  closure of a.b 40.245365 of own A_2 40.253717
+S6_O4_n10: state Omega = 6, bulk Omega = 4, 11 rungs 5 to 5120, order 10; N = 375 + 189 + 417
+   checks 1, 2, 3: 3.9e-13, 6.1e-12, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999971;  closure of a.b 40.245365 of own A_2 40.253717
+
+change of k P_L2(k) from S6_O4
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S6_O4_n10                    2.23e-13   1.27e-12   5.59e-12   4.83e-12   8.31e-13  -4.90e-12  -1.10e-11  -1.82e-11  -1.96e-11  -2.04e-11  -1.77e-11
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S6_O4 (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S6_O4_n10                    -0.00000   -0.00000   -0.00000   -0.00000   -0.00000
+
+change of the fitted limit from S6_O4 (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S6_O4_n10                    -0.00000   -0.00000   -0.00000   -0.00000   +0.00000   +0.00000   -0.00000
+
+==== 5. the state: Omega = 12 from Omega = 10 (bulk Omega = 4) ====
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S10_O4: state Omega = 10, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 2.0e-11, 1.7e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244825 of own A_2 40.253171
+S12_O4: state Omega = 12, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.7e-10, 4.4e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244806 of own A_2 40.253154
+
+change of k P_L2(k) from S10_O4
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S12_O4                       7.43e-09  -2.47e-08  -1.76e-08  -2.76e-08  -3.13e-08  -8.87e-08  -7.34e-07  -2.59e-06  -5.93e-06  -9.23e-06  -1.22e-05
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S10_O4 (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S12_O4                       -0.00001   -0.00016   -0.00150   -0.00452   -0.00820
+
+change of the fitted limit from S10_O4 (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S12_O4                       -0.02586   -0.02085   -0.01726   -0.04757   +0.01160   +0.00969   +0.01569
+
+the same with each row's own A_2 in the bracket (rows of another state than the base)
+S12_O4                       +0.03714   +0.03197   +0.03036   +0.05059   +0.01160   +0.00969   +0.01569
+
