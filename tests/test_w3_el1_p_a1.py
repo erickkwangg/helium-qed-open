@@ -92,6 +92,26 @@ def test_partial_wave_coefficients(l):
     assert sp.simplify(g[0] - ha[0]) == 0 and sp.simplify(g[1] - ha[1]) == 0
 
 
+@pytest.mark.parametrize("l", [0, 1, 2, 3])
+def test_partial_wave_coefficients_of_w(l):
+    """For S_2: W psi_l starts with l r^(l-3) - Z r^(l-2), and (H - E)(q^W_l psi_l) with q^W_0 = 2Z ln r and
+    q^W_l = 1/r (l >= 1, no logarithm) has the same two terms."""
+    Z = sp.symbols("Z", positive=True)
+    w, g = mod.partial_wave_w(l)
+    assert sp.simplify(w[0] - l) == 0 and sp.simplify(w[1] + Z) == 0
+    assert sp.simplify(g[0] - w[0]) == 0 and sp.simplify(g[1] - w[1]) == 0
+    assert mod.multiplier_w(2, l) == (4 * sp.log(mod._r) if l == 0 else 1 / mod._r)
+
+
+@pytest.mark.parametrize("l", [1, 2, 3])
+def test_w_is_a_commutator_on_a_function_that_vanishes_at_the_nucleus(l):
+    """[H, 1/r] = W + 2 pi delta: on the nodeless eigenfunctions with l >= 1, W psi = (H - E)(psi/r) for every r."""
+    for charge in (1, 2):
+        assert mod.w_identity(charge, l) == 0
+    with pytest.raises(ValueError):
+        mod.w_identity(2, 0)
+
+
 # ------------------------------------------------------------------------------------------------
 # Helium: the typed pieces against SymPy, pointwise (no quadrature, no state)
 # ------------------------------------------------------------------------------------------------

@@ -45,6 +45,12 @@ nodeless hydrogen-like functions r^l exp(-Z r/(l+1)) Y_l, l = 0, 1, 2 (1s, 2p, 3
   of H^(4) is zero and E4 = -<p^4>/8, computed with Z as a symbol: A_1(2p) = -7 Z^4/48, A_1(3d) = -Z^4/45
   (E4 = -7 Z^4/384 and -Z^4/360). For 1s, A_1 = -2 Z^4 (run 1, P-133; el1_a1.one_electron_a1).
 
+FOR THE NEXT CONSTANT, S_2 = <H_A G' W> with W = r1vec/r1^3 . grad1 + r2vec/r2^3 . grad2 (`partial_wave_w`,
+`w_identity`; exact; nothing of helium). W psi_l starts with l r^(l-3) - Z r^(l-2). For l = 0 the multiplier
+is run 8's 2Z ln r. For l >= 1 it is 1/r WITHOUT a logarithm, and exactly so: [H, 1/r] = W + 2 pi delta^3(r),
+hence W psi = (H - E)(psi/r) on an eigenfunction that vanishes at the nucleus. So the part of G' W psi that
+the basis lacks is -psi_l/r for a p wave and -2Z ln r psi_0 for an s wave.
+
 FOR HELIUM 2^3P (`parts_derivatives`, `part_terms`, `prepare_p`, `a1_row_p`; estimates; before rule A1P
 was pushed the only helium output was --smoke, which prints guard quantities and differences between the
 three routes, never an A_1). psi_m = A_m + B_m with A_m = r_1m F(r1, r2, r12) and
@@ -236,6 +242,42 @@ def partial_wave(l):
 
 
 # ------------------------------------------------------------------------------------------------
+# For S_2 = <H_A G' W> (the next constant; nothing of helium here): the local terms of W psi, exact
+# ------------------------------------------------------------------------------------------------
+def multiplier_w(charge, l):
+    """q^W_l(r) for W = rvec/r^3 . grad: 2Z ln r for l = 0 (run 8's Q_W = (4/Z) Q_L, NOTES.md 16d) and 1/r for
+    l >= 1, WITHOUT a logarithm: [H, 1/r] = W + 2 pi delta^3(r), so on an eigenfunction that vanishes at the
+    nucleus W psi = (H - E)(psi/r) exactly (`w_identity`)."""
+    return 2 * sp.Integer(charge) * sp.log(_r) if l == 0 else 1 / _r
+
+
+def partial_wave_w(l):
+    """`partial_wave` for W: (coefficients of r^(l-3) and r^(l-2) in W psi_l, the same for (H - E)(q^W_l psi_l)),
+    Z a symbol, psi_l = r^l (1 - Z r/(l+1)), terms with E or the other electron left out."""
+    Z = sp.symbols("Z", positive=True)
+    R = _r**l * (1 - Z * _r / (l + 1))
+    lap = lambda f: sp.diff(f, _r, 2) + 2 * sp.diff(f, _r) / _r - l * (l + 1) * f / _r**2      # noqa: E731
+    w = sp.expand(sp.diff(R, _r) / _r**2)
+    q = 2 * Z * sp.log(_r) if l == 0 else 1 / _r
+    g = sp.expand((-lap(q * R) / 2 - Z / _r * q * R).subs(sp.log(_r), _L))
+    pick = lambda f, k: sp.simplify(sp.expand(f * _r**(3 - l)).coeff(_r, k + 3 - l))           # noqa: E731
+    return [pick(w, l - 3), pick(w, l - 2)], [pick(g, l - 3), pick(g, l - 2)]
+
+
+def w_identity(charge, l):
+    """Exact, for the nodeless function r^l exp(-Z r/(l+1)) Y_l with l >= 1: W psi - (H - E)(psi/r) as a function
+    of r > 0. It must be 0 identically."""
+    if l < 1:
+        raise ValueError("l >= 1: for an s state the identity has a delta function at the nucleus")
+    Zs, n = sp.Integer(charge), l + 1
+    R = _r**l * sp.exp(-Zs * _r / n)
+    E = -Zs**2 / (2 * sp.Integer(n)**2)
+    lap = lambda f: sp.diff(f, _r, 2) + 2 * sp.diff(f, _r) / _r - l * (l + 1) * f / _r**2      # noqa: E731
+    f = R / _r
+    return sp.simplify(sp.diff(R, _r) / _r**2 - (-lap(f) / 2 - Zs / _r * f - E * f))
+
+
+# ------------------------------------------------------------------------------------------------
 # Helium 2^3P (estimates): the two parts of psi, the multiplier by part, one row
 # ------------------------------------------------------------------------------------------------
 def parts_derivatives(ev, r1, r2, r12):
@@ -421,6 +463,11 @@ def check():
     for l in (1, 2):
         e4, a1, _ = closed_form(l)
         print("closed form, l = %d: E4 = %s, A_1 = 2 Z dE4/dZ = %s" % (l, e4, a1))
+    for l in (0, 1, 2):
+        w, g = partial_wave_w(l)
+        print("W, l = %d: W psi_l -> (%s) r^(l-3) + (%s) r^(l-2);  (H - E) q^W_l psi_l -> %s, %s%s" % (
+            l, w[0], w[1], g[0].subs(_L, 0), g[1].subs(_L, 0),
+            "" if l == 0 else ";  W psi - (H - E)(psi/r) on the nodeless function: %s" % w_identity(2, l)))
 
 
 def main():

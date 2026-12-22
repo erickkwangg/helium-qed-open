@@ -29,6 +29,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 - Run 21 (2026-12-22, GitHub Actions): E_L3 of 2³P, a guard for nearly dependent families; no value. Both tools now measure what an error of the source vector does to every reading (`el3_p_pl3.py build`: check 7 on every row; `el3_p_chain.py chain`: `noise` for every cut, and `gap` against a second vector). **What limits the cuts at high powers of r₁₂ is the rounding of the sums in doubles, not the quadrature rule's error**: the same rule summed in another order changes the vector's entries by 3 × 10⁻¹⁶ and the cuts by as much as the other quadrature order does (10⁻⁵ at power 18, 0.05 to 0.13 at 24), while independent errors of the size of the difference between the orders (10⁻¹⁰) would spoil every cut beyond power 9. This corrects run 20's attribution; its readings stand. With errors of 5 × 10⁻¹⁶ the guard reads the chain to power 18 without a second build. ³Dᵒ's second pair, cut by cut to power 16, follows ³Fᵒ's slow law at a twentieth of the size (+0.0015; +0.0002 to +0.0004 guessed beyond). The ³Fᵒ family proposed for the value (the pair to power 18) is the first row with check 7: noise 1.3 × 10⁻⁵ in a fitted limit. Not yet: rule E3P, any value of E_L3 or E_L1 of 2³P (section 29).
 - Run 22 (2026-12-22, GitHub Actions): E_L3 of 2³P, the second exponent pair of the last four families; no value. The cut-by-cut tool (`el3_p_chain.py`) now takes ³Pᵒ and the even families ³Sᵉ, ³Pᵉ, ³Dᵉ (two source vectors and weights without a sign; the guard changes both vectors). **³Pᵒ follows the slow law of ³Dᵒ and ³Fᵒ**: with the pair (5/2, 5/2) to total power 16 a fitted limit with the linear term moves by +0.001 14, the steps still fall by about 0.8 each, and caps of 3 on both electrons' powers hold it; the weight sits at low photon energy (half of it below k = 2). **The even families follow no law**: their cuts move a fitted limit by less than 0.002 with either sign, and three selections differ by 0.0005 (³Sᵉ), 0.0013 (³Pᵉ), 0.0019 (³Dᵉ): a scatter for a two-sided term of u, and no functions to add. The guard's model agrees with re-summed vectors on all four (³Pᵒ: 9 × 10⁻⁸ against 8 × 10⁻⁸ at power 16). Two rows built by the row driver on their own are the chains' cuts to 5 × 10⁻⁹. **The bulk sets of the value's row are now fixed for all six families** (section 30). With the value's ³Fᵒ family on a whole row at the state Ω = 10 the offset of run 18 is down to 0.50 × 10⁻⁴ (0.98 in run 20), a third of the u of our A₃; with the value's ³Pᵒ and ³Dᵒ families in that row as well, 0.43 × 10⁻⁴ (the addendum, 30j). Not yet: the remaining directions family by family, rule E3P, any value of E_L3 or E_L1 of 2³P.
 - Run 23 (2026-12-22, GitHub Actions): E_L3 of 2³P, **rule E3P pushed before its rows**; no value yet. The rule's form on the exactly known case: its error is 1.47 × 10⁻⁴ per unit of the fitted p, so the rule reads that term at the row's own p. One step in each direction on all six families (17 new partial rows at the state Ω = 6): twice the absolute steps sum to 0.047; the bulk sets at Ω = 4 add nothing to the value's odd families (−0.000 05 for ³Fᵒ). ³Sᵉ cannot take a ladder twice as dense in double precision (two rows broke down; a third, on a family 24.4 away from the value's, is read and not counted); two stand-in rows are counted instead. The whole row at the state Ω = 10 with the value's six families exists. Rule E3P (`el3_p_rule.py`, commit 95233d5) fixes the estimator, the value's row at the state Ω = 12, eleven kinds of terms of u, seven guards and what was seen; the value's three rows at the state Ω = 12 were built after the push. Addendum: the rule applied once, pushed, then compared by script: **E_L3(2³P) = −1045.2786 (u 0.0862); it agrees with the published −1045.271(8)** (section 31; 31i for the value).
+- Run 24 (2026-12-22, GitHub Actions): two things. (1) Rule E3P's budget read against its comparison, by script and after the comparison (no value is formed or changed): if the published E_L3 of 2³P is right, our error lies between −0.016 and +0.0004, a fifth of our u; the stored signs of the 32 direction steps and the one-sided tails point to a limit 0.005 to 0.019 above our value, the side the comparison shows; the value changes by −2.02 per unit of D₃, which our response confirms to 0.57 by the free fit and to about 0.01 if helium's remainder is the scaled He⁺ one. (2) E_L1 of 2³P begun with A₁. New for a P state: the electron that is a p wave at its nucleus gives G′H_Aψ a term (Z/4)ψ/r and a logarithm with the coefficient Z²/3 (Z²/2 for an s wave); exact tests on 1s, 2p and 3d (A₁ = −2Z⁴, −7Z⁴/48, −Z⁴/45, with an independent closed form); a multiplier by part for helium. **A₁ of 2³P = −31.977 542 76 (u 2.74 × 10⁻⁴) under rule A1P, pushed before its rows; it agrees with YPP18 Table 1's −31.977 565 646.** The plain route of run 8 would have been off by 1.75 × 10⁻³ at Ω = 10. B₁ = 44.743 762 41, C₁ = 63.277 235 63. Not yet: S₂ and D₁ of 2³P, the response of E_L1 on its three families, E_L1 and the total E_L of 2³P (section 32).
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -2414,3 +2415,132 @@ Step 4, E_L3 of 2³P. The lead is **not blind**: the published E_L3 of 2³P is p
 - One observation, not a test: the one-sided term (d) says the limit should lie above the value by up to 0.0137, because every power of r₁₂ added on the second pair raised the fitted limit. The published number lies 0.0076 above ours.
 - **What this is**: the second of the three parts of E_L for 2³P, at E_L3's share of the first precision target. It is an intermediate row, not the confirmatory total, and the lead was not blind. Agreement inside a u that is eleven times the published one tests our response and constants at the level of 0.09, no finer.
 - Not done in this addendum: the reading that 31h, item 2, asks for (each term against what the comparison allows; what C5 says), and item 3 (what the u does not cover and could be measured). A test pins the stored output and the two verdicts (`test_stored_output_of_the_rule_and_its_comparison`).
+
+## 32. Run 24 (2026-12-22, GitHub Actions run 51161856274): rule E3P's budget read against its comparison; E_L1 of 2³P begun with A₁: its form for a P state, exact tests, rule A1P
+
+**What I knew.** Everything in sections 9 to 31: the published E_L3 of 2³P and its comparison with ours (31i), and all of YPP18's Table 1 for 2³P (section 16 prints its A₁, D₁ and E_L1; I read that section today, so the published A₁ of 2³P, −31.977 565 646, was before me). CI first: the latest full test run had passed (commit 6c54d2b); nothing to fix.
+
+**32a. The reading of rule E3P's budget against its comparison** (`el3_p_reading.py`, with `el3_p_reading.txt` and `.json`; 20 s). This is the reading that 31i left open. It was made **after** the comparison and uses the published value through the difference. It forms no value of E_L3, corrects none and changes no u: the value and u of E_L3 of 2³P stay rule E3P's. A sharper value needs a new rule that says it knows the comparison and this reading.
+
+- **The comparison as a bound.** Ours minus published is −0.0076. If the published value is right within its u (0.008), our error (ours minus true) lies between −0.0156 and +0.0004. Our u, 0.0862, is 5.5 times the largest error that allows.
+- **The budget by kind** (each added linearly by the rule; 49 single terms):
+
+| Kind | Term | Share of u |
+|---|---|---|
+| (a) the state, twice the step Ω 10 → 12 | 0.0107 | 12.4 % |
+| (b) 32 directions, twice each step | 0.0469 | 54.4 % |
+| (d) tails of the second pair (one-sided) | 0.0137 | 15.9 % |
+| (d′) outside the caps | 0.0007 | 0.8 % |
+| (e) the even families' scatter | 0.0037 | 4.3 % |
+| (f) five forms and grids | 0.0056 | 6.5 % |
+| (g) the constants | 0.0035 | 4.1 % |
+| (t) the exactly known case | 0.0015 | 1.7 % |
+| (c), (h), (n) | below 0.000 02 | 0.0 % |
+
+- **How much of u is the adding.** The linear sum is 0.0862. The root of the sum of squares of the 49 terms is 0.0226. The second is not a u of this project (rule R1 adds linearly); it shows that three quarters of the linear sum comes from adding many small terms of either sign as if they all pulled one way. The six largest single terms: 0.0126 (the tail of ³Fᵒ's second pair), 0.0107 (the state), 0.0102 (³Sᵉ, three rungs for two), 0.0056 (the forms), 0.0041 (³Sᵉ, every function to 3 in place of the selection), 0.0035 (the constants).
+- **The signs** (the rule stored each step with its sign; single steps at the state Ω = 6, most on other families than the value's, so they are not additive facts):
+
+| Family | Twice the absolute steps | Signed sum | Rows |
+|---|---|---|---|
+| ³Pᵒ | 0.0019 | −0.0009 | 5 |
+| ³Dᵒ | 0.0030 | +0.0014 | 5 |
+| ³Fᵒ | 0.0065 | +0.0032 | 5 |
+| ³Sᵉ | 0.0167 | −0.0064 | 7 |
+| ³Pᵉ | 0.0093 | +0.0047 | 5 |
+| ³Dᵉ | 0.0095 | +0.0027 | 5 |
+| all 32 | 0.0469 | +0.0047 | 32 |
+
+  The functions outside the caps add +0.0003, the one-sided tails between 0 and +0.0137. So **the measured single steps point to a limit 0.0050 to 0.0187 above our value, and the comparison allows the true value to lie from 0.0004 below to 0.0156 above it.** The two intervals overlap from +0.0050 to +0.0156; neither holds the other. Both say our value is low by about 0.01, the side the one-sided term named before the push. The state pulls the other way: its last step (Ω 10 → 12) was −0.0054, and a further step is not measured.
+- **What the comparison supports, given the published value.** (i) Not counting the +0.067 step of the smallest ³Sᵉ family (31c): a limit 0.067 above our value would lie 0.059 above the published one, seven times its u. The rule left that step out before the push because that family is no model of the value's; the comparison agrees. (ii) The law of the tails (d): what it predicts (up to +0.0137) and what the comparison allows (up to +0.0156) are of one size.
+- **What it does not show.** No single term is tested: the comparison bounds the sum of everything, with cancellations. And an error that our value shares with the published one is not bounded at all (32b).
+
+**32b. The constants in the value, and what our response says about them** (the same script; `weights`, 20 s on the value's three rows).
+
+| Constant | Ours | u | Free fit minus ours (7 terms; 6 terms) | Change of the value per unit | Value moves by (7; 6) |
+|---|---|---|---|---|---|
+| A₃ | −47.453 411 1 | 1.4 × 10⁻⁴ | +7.9 × 10⁻⁵; +7.3 × 10⁻⁵ | 0 | 0; 0 |
+| B₃ | 357.950 099 3 | 6.3 × 10⁻⁷ | −0.0044; −0.0032 | −25.69 | +0.114; +0.081 |
+| C₃ | −506.217 885 0 | 8.9 × 10⁻⁷ | +0.084; +0.055 | −8.913 | −0.747; −0.487 |
+| D₃ | 1121.203 046 8 | 1.7 × 10⁻³ | −0.57; −0.36 | −2.022 | +1.146; +0.738 |
+
+- A₃ does not enter the value: the estimator's linear term removes any constant in kPt. The free fit puts A₃ at +0.54 of its u.
+- **Check C5 (the joint free fit) is a weak test.** If one constant at a time were moved by the fit's deviation, the value would move by +0.11, −0.75 and +1.15 (together +0.51; with six terms +0.33). The three deviations are strongly tied to each other and to the fit's free tail terms. So the free fit confirms D₃ only to 0.6 (5 parts in 10⁴), worth 1.1 in E_L3: the same as for 2³S (section 15).
+- **Guard G6 read as a line is a sharper test, under one assumption.** Δ(k) = k [kPt − our large-k form − ρ w_H] at k = 300, 1000, 3000 is 0.0088, 0.0396, 0.1500. A line a + b k through the three points has a = −0.0098, b = +5.3 × 10⁻⁵, largest residual 0.0036. b is a constant left in kPt: 0.37 of the u of our A₃, or weight still missing (run 22's offset of 0.43 × 10⁻⁴ at the state Ω = 10); the value does not feel it. a is what an error of D₃ would add: **if helium's remainder is the scaled one of He⁺(1s), an error of D₃ is bounded near 0.01, worth 0.02 in E_L3.** That is sixty times sharper than C5. The assumption matters: a different coefficient of k^(−3/2) in helium would add a term δ/√k, and three points cannot tell that from a.
+- **What the agreement of E_L3 does not test.** D₃ comes from YPP18's formula with our operator values. If the formula lacked a term δD for a P state, our value and the published one would both move by −2.02 δD and still agree. Our response bounds δD at 0.57 without any assumption and near 0.01 with the scaled remainder.
+
+**32c. What rule E3P's u does not cover, after the comparison.** The rule's own list stands (`el3_p_rule.py`, "WHAT THIS RULE'S u DOES NOT COVER"). Given the published value, everything on it that moves our value alone sums to at most 0.016 on the low side and 0.0004 on the high side, unless parts cancel. Still worth measuring, largest expected first: (1) a state of another kind (for E_L2 it gave a smaller step than the standard sequence); (2) a second step in ³Sᵉ's two largest directions (0.0102 and 0.0041 of u; the dense ladder needs more than double precision); (3) the tail of ³Fᵒ's second pair with sums beyond doubles (0.0126 of u, one-sided); (4) the quadrature order for ³Pᵒ and the even families; (5) the response with the repulsion switched off, which this value has not passed. None of these is needed for the first target of E_L; all are for the second.
+
+**32d. A₁ for a P state: what is new** (`el1_p_a1.py`; the one-electron part is exact, SymPy). The formulas are run 8's (16a): A₁ = −2⟨H_A G′ P²⟩ + 2⟨(Q_Y − ⟨Q_Y⟩)P²⟩ with χ = G′(P² − ⟨P²⟩)ψ from exact matrices, the plain route ⟨χ|H_Aψ⟩, and a transformed route that takes off, with g = (H − E)Qψ, the part of G′H_Aψ that the basis describes poorly.
+
+- **The local terms by partial wave** (`partial_wave`, Z as a symbol). Near a nucleus write the part of ψ with angular momentum l of the electron that is there as ψ_l = r^l (1 − Z r/(l+1)) Y_l. For l = 0, H_Aψ₀ starts with −(Z²/4) r⁻²: G′H_Aψ₀ holds −(Z²/2) ln r ψ₀, run 8's logarithm. For l ≥ 1, H_Aψ_l starts with −(Z l/4) r^(l−3) − (Z²/4) r^(l−2), and G′H_Aψ_l holds **+(Z/4) ψ_l/r − (Z²/(2l+1)) ln r ψ_l**. So a p wave brings a logarithm with another coefficient (Z²/3, not Z²/2) and a term (Z/4)ψ₁/r: a function that is finite at the nucleus and depends on the direction there. The basis functions of a ³Pᵒ state hold no such term (it would need the power −1 of r₁).
+- For 2³S such p-wave terms come only from the dependence on r₁₂ and are small (17c′). **In 2³P one electron is a p wave at its nucleus at leading order.**
+- **The multiplier** that takes both terms off a partial wave: q₀(r) = (Z²/2) ln r and q_l(r) = (Z²/(2l+1)) ln r − (Z/4)/r for l ≥ 1. With g = (H − E)(q_l ψ_l), the difference H_Aψ_l − g has no term more singular than ψ_l/r (checked for l = 0 to 3).
+- **Exact tests on the nodeless hydrogen-like functions 1s, 2p, 3d** (`one_electron`, Z = 1 and 2): χ = (2Z/(l+1))(r − ⟨r⟩)ψ solves its equation with residual 0; the plain and the transformed route give the same A₁; H_Aψ has the terms above and H_Aψ − g has none of them. **A₁(1s) = −2Z⁴ (run 1's value), A₁(2p) = −7Z⁴/48, A₁(3d) = −Z⁴/45.**
+- **An independent closed form** (`closed_form`): because p² = 2(H − V) and V scales with Z, χ = −2Z ∂ψ/∂Z (made orthogonal to ψ), so for l ≥ 1 A₁ = 2Z dE⁽⁴⁾/dZ with E⁽⁴⁾ = −⟨p⁴⟩/8. With Z as a symbol: E⁽⁴⁾(2p) = −7Z⁴/384 and E⁽⁴⁾(3d) = −Z⁴/360, the known mα⁴ energies, and A₁ as above.
+- A test that can fail: with the s-wave multiplier on the 2p function the two routes still agree (they do for any multiplier), but the remainder keeps its ψ/r³ term.
+- **For the next constant, S₂ = ⟨H_A G′ W⟩** (`partial_wave_w`, `w_identity`; exact; nothing of helium): Wψ_l starts with l r^(l−3) − Z r^(l−2). For l = 0 the multiplier is run 8's 2Z ln r. For l ≥ 1 it is 1/r **without a logarithm**, and exactly so: [H, 1/r] = W + 2πδ³(r), hence Wψ = (H − E)(ψ/r) on an eigenfunction that vanishes at the nucleus (checked on 2p, 3d, 4f: the difference is 0 for every r). So the part of G′Wψ that the basis lacks is −ψ_l/r for a p wave and −2Z ln r ψ₀ for an s wave.
+- An exact integrator for the terms that occur (r^k (ln r)^j e^(−ar), j ≤ 1) replaces sympy.integrate, which did not finish on the logarithms in five minutes; it is tested against numerical quadrature to 20 digits.
+
+**32e. The pieces for helium 2³P, and four smoke rows** (`parts_derivatives`, `part_terms`, `prepare_p`, `a1_row_p`; `el1_p_a1_smoke.json`). ψ_m = A_m + B_m with A_m = r₁ₘ F(r₁, r₂, r₁₂) and B_m = −r₂ₘ F(r₂, r₁, r₁₂). At nucleus 1, A is a p wave at leading order and B an s wave; at nucleus 2 the other way round. So the multiplier acts by part: Qψ = [q₁(r₁) + q₀(r₂)] A + [q₀(r₁) + q₁(r₂)] B, antisymmetric like ψ, and g = (H − E)Qψ pointwise from the two parts with their first and second derivatives. χ comes from the exact matrices of the ³Pᵒ basis, with P² = 2T + 2 p₁·p₂ (R3's `mass_polarization.components_p`).
+
+- Three routes on every row: "plain"; "s" (run 8's multiplier (Z²/2)(ln r₁ + ln r₂) on the whole function, right for the s waves only); "parts" (the multiplier above).
+- **What "parts" leaves in**: B's p wave at nucleus 1, of relative order r₁ from its dependence on r₁₂, gets q₀ in place of q₁ (and the same for A at nucleus 2). That is the kind of term a 2³S state has.
+- Tests without quadrature: `part_terms` against SymPy at random points on functions that are eigenfunctions of nothing (g, ⟨Qψ|ψ⟩, the gradient form of ⟨Qψ|P²ψ⟩, (H − E)χ); the two parts add up to the function of `hessian.cartesian_derivatives`.
+- A new guard: ⟨χ|g⟩ against ⟨(H − E)χ|Qψ⟩ with (H − E)χ formed pointwise. The two are equal for any χ and ψ, so their difference tests the typed g and the quadrature at the nuclei.
+- **Smoke rows, read through `smoke_view`: guard quantities and differences between routes only; no A₁ of helium was printed, read or stored before the rule was pushed.**
+
+| Ω | N | order | norm | the new guard | plain − parts | s − parts |
+|---|---|---|---|---|---|---|
+| 4 | 70 | 6 | −2.2 × 10⁻⁶ | −1.6 × 10⁻⁴ | 0.052 55 | 5.18 × 10⁻⁴ |
+| 4 | 70 | 8 | −9.3 × 10⁻⁹ | −2.3 × 10⁻⁶ | 0.052 44 | 5.18 × 10⁻⁴ |
+| 4 | 70 | 10 | −2.7 × 10⁻¹¹ | −3.4 × 10⁻⁸ | 0.052 44 | 5.18 × 10⁻⁴ |
+| 6 | 168 | 8 | −9.2 × 10⁻⁹ | −2.6 × 10⁻⁶ | 0.017 11 | 1.33 × 10⁻⁴ |
+
+- The new guard falls by 70 per step of the order: the typed g is right, and what is left is the quadrature. The other guards (⟨χ|ψ⟩, ⟨Dχ·Dψ⟩, ⟨Q_Y⟩, ⟨P²⟩ against the exact matrices) are at most 3 × 10⁻⁸ at order 8 and 6 × 10⁻¹¹ at order 10; the last two confirm the matrix 2T + 2 p₁·p₂.
+- **The plain route is far off for a P state**: 0.017 at Ω = 6, against 6.7 × 10⁻⁶ for 2³S at the same Ω (16b). Run 8's multiplier takes off 99 % of that; the multiplier by part moves the result by a further 5.2 × 10⁻⁴ (Ω = 4) and 1.3 × 10⁻⁴ (Ω = 6). All three routes come together as the basis grows.
+- ⟨ψ|g⟩ of the multiplier by part is not an identity (g keeps the terms with (H − E) on each part, so it holds the state's own residual): −5.9 × 10⁻⁵ at Ω = 4, −4.2 × 10⁻⁶ at Ω = 6. Reported, not a guard.
+
+**32f. Rule A1P** (`el1_p_a1.py`; commit a86a39a, pushed at 21:00:34 UTC; its four rows were started at 21:00:45).
+
+- Rows (Ω, order) = (6, 10), (8, 10), (10, 8), (10, 10) on H3's double basis with `ea_prime.log_rule`; the largest basis chosen from timings only.
+- Value: A₁ by the route "parts" at Ω = 10, order 10. u, added linearly: twice the step from Ω = 8; the step from order 8; and |route "s" − route "parts"| at the value's row.
+- Guards on every row: eight identities, with limits for order 10 and wider ones for the order-8 row, set after the smoke rows (rule A1's limit for the norm, 10⁻⁸, would pass at order 8 by a hair). Two guards over the rows: both gaps between routes must be smaller at Ω = 10 than at Ω = 6.
+- Not blind, and the rule says so. It expected u between 2 × 10⁻⁵ and 3 × 10⁻⁴ and said that a guard may fail, because no row above Ω = 6 had been seen.
+- Tests on made-up rows: the arithmetic of the value and u, a missing row, each guard, the routes not coming together (`tests/test_w3_el1_p_a1.py`).
+
+**32g. Rule A1P applied: A₁ of 2³P, and the comparison** (`el1_a1_23P.json`, rows in `el1_p_a1_rows/`). Order kept (rule R0):
+
+| Step | Commit | Time (UTC) |
+|---|---|---|
+| Rule A1P | a86a39a | pushed 21:00:34 |
+| Its four rows started; the last stored | | 21:00:45; 21:07:59 |
+| Rule A1P applied, once, with its code unchanged: the value | edcbf7a | 21:08:10; pushed 21:08:18 |
+| `compare_el1_p_constants.py`, run once | 8b33c9f | 21:08:18 |
+
+| Ω | N | order | A₁, route by parts | s − parts | plain − parts |
+|---|---|---|---|---|---|
+| 6 | 168 | 10 | −31.976 766 080 | +1.33 × 10⁻⁴ | +0.017 107 |
+| 8 | 330 | 10 | −31.977 413 273 | +4.35 × 10⁻⁵ | +0.005 496 |
+| 10 | 572 | 8 | −31.977 542 968 | +1.50 × 10⁻⁵ | +0.001 753 |
+| 10 | 572 | 10 | −31.977 542 756 | +1.50 × 10⁻⁵ | +0.001 752 |
+
+**A₁(2³P) = −31.977 542 76, u = 2.74 × 10⁻⁴ (estimate).** u = twice the step from Ω = 8 (2.59 × 10⁻⁴) plus the step from order 8 (2.1 × 10⁻⁷) plus the gap between the two multipliers at the value's row (1.50 × 10⁻⁵). The steps in Ω are −6.47 × 10⁻⁴ and −1.29 × 10⁻⁴. All guards pass on all four rows. At the value's row: norm −2.6 × 10⁻¹¹, ⟨χ|ψ⟩ 1.4 × 10⁻¹⁰, ⟨Dχ·Dψ⟩ −4 × 10⁻¹², ⟨Q_Y⟩ −3.0 × 10⁻¹¹, ⟨P²⟩ −1.3 × 10⁻¹², ⟨ψ|g⟩ of the multiplier s 6.1 × 10⁻¹¹, the new identity −4.6 × 10⁻⁸ (limit 10⁻⁶; −2.7 × 10⁻⁶ on the order-8 row, limit 2 × 10⁻⁵). Both gaps between routes fall by about 3 per step of Ω. I had expected u between 2 × 10⁻⁵ and 3 × 10⁻⁴.
+
+**Compared after the push** (`compare_el1_p_constants_output.txt`; section 2 rule): YPP18 Table 1 (arXiv:1808.00806v3), row A₁, column 2³P: −31.977 565 646. Ours minus theirs +2.29 × 10⁻⁵, U = 2.74 × 10⁻⁴: **agree**. An intermediate row of the preregistered E_L, not the confirmatory total; not blind. So YPP18's printed A₁ holds for the P state as printed, and our H_A, Q_Y and P² are theirs on a ³Pᵒ function.
+
+Read after the comparison (no new value):
+- The steps fall by a factor 5.0. If they kept that ratio, the rest beyond Ω = 10 would be −3.2 × 10⁻⁵. The published value lies 2.3 × 10⁻⁵ below ours. The difference is 0.08 of u: twice the last step overstates what is left.
+- **The plain route would have been wrong by six of our u's**: at Ω = 10 it lies 1.75 × 10⁻³ above the route by parts, and its own steps are thirty times larger. For 2³S the two routes differed by 9 × 10⁻⁸ at Ω = 10.
+- Run 8's multiplier (s) lies 1.5 × 10⁻⁵ above the route by parts, on the far side from the published value. The p-wave terms of 32d are worth that much at Ω = 10. Both lie inside u.
+- u is 850 times that of A₁ of 2³S (3.2 × 10⁻⁷, at Ω = 14). The rows took 84 to 162 s each, so Ω = 12 and 14 are affordable. A sharper A₁ needs a new rule that says it knows this comparison. Whether E_L1 needs it depends on its rule: with a linear term in the fitting form, as in rules E3b and E3P, A₁ does not enter the value at all.
+
+**32h. By-products.** B₁ = √2 Z²π⟨δ³(r₁) + δ³(r₂)⟩ = 44.743 762 41 (u 7.8 × 10⁻⁸) and C₁ = Z³π⟨…⟩ = 63.277 235 63 (u 1.1 × 10⁻⁷) of 2³P, from Q1 of `helium/checks/h5/assemble_h5.json` (`el1_b1_c1_23P.json`; they are B₃/8 and −C₃/8 of rule D3; no row in Table 1). δ₂E = ⟨P²G′P²⟩ = −8.835 035 13 and ⟨P²⟩ = 4.137 183 66 at Ω = 10 (exact matrices of that basis; no published value is known to me).
+
+**32i. Mistakes and repairs in run 24.** (i) The reading script first printed 52 single terms of the budget; there are 49. Its test caught it. (ii) My first one-electron check used sympy.integrate on integrands with ln r and did not finish in five minutes; so did the first version of one test. Both now use an exact integrator for the terms that occur, tested against numerical quadrature. (iii) To stop that first check I used a pattern that also matched my own shell, so the command stopped itself. Nothing else was stopped. (iv) The fast test set was started before rule A1P and the tests of its stored output were added, and it ran beside the rule's rows (five processes on four cores for two minutes, so the rows' recorded seconds are long). The new test file was run in full afterwards. (v) I estimated the rows at up to nine minutes each and therefore stopped the rule at Ω = 10. They took under three. With a better estimate the rule would have gone to Ω = 12 and u would be smaller.
+
+**32j. What the next run does.**
+
+1. **E_L1 of 2³P, the second constant: S₂ = ⟨H_A G′ W⟩ and D₁.** Here both sides are singular at a nucleus, so both perturbed functions get a multiplier by part: q_l of 32d on the H_A side, and on the W side 2Z ln r where a part is an s wave and 1/r where it is a p wave (32d, last but one item; no logarithm there). Write run 8's formula for S₂ (16d) with these two multipliers by part, test it on 1s and 2p in SymPy (χ_W of 2p in closed form first), then a rule with rows to Ω = 12 at least: a row of this run took under three minutes, the state and the exact matrices at Ω = 10 four and a half (beside other jobs).
+2. **P_pwf and P_ver on the three even families** (³Sᵉ, ³Pᵉ, ³Dᵉ), with the pieces of `pfam.py` and of runs 9 and 10. The perturbed function of P_pwf is G′H_Aψ itself: its part outside the basis is −Qψ of 32e, known in closed form.
+3. Rule E1P and the total. If the form of E_L1's rule has no linear term, take A₁ at Ω = 12 or 14 first under a new rule.
+4. Left from before, unchanged: rule E2Pb, rule E1b for 2³S, the constants D₁ and D₃, the no-repulsion test, steps 5 and 6 (the task's list).
