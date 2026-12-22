@@ -128,11 +128,6 @@ def test_constants_of_23P_and_bracket():
     d2 = json.loads((W3 / "el2_d2_23P.json").read_text())
     assert c == {"A2": a2["value"], "B2": d2["B2"]["value"], "C2": d2["C2"]["value"], "D2": d2["D2"]["value"]}
     assert all(0 < cu[k] < 1e-3 for k in c)
-    # B_2 and C_2 are multiples of one expectation value (YPP18 Appendix B): their ratio is the one of He+(1s)
-    import el2_tail
-    h = el2_tail.hydrogen_constants()
-    assert c["B2"] / c["C2"] == pytest.approx(h["B"] / h["C"], rel=1e-12)
-    assert 0.95 < el2_tail.rho(c["B2"]) < 1.0            # the 2p electron adds almost no density at the nucleus
     K = 500.0
     assert m.bracket(c, K) == pytest.approx(c["A2"] * K + 2 * c["B2"] * K**0.5 + c["C2"] / 2 * np.log(K) ** 2
                                             + c["D2"] * np.log(K), rel=1e-15)
@@ -159,3 +154,39 @@ def test_stored_rows_are_read_as_they_were_written(name):
         assert c3 is not None and c3 < 1e-7
     else:
         assert c3 is None
+
+
+def test_production_driver_reproduces_the_trial_row_of_the_same_basis():
+    """S6_O4.json (el2_p_pl2.py, run 14) has the family of run 12's S6_O4_r11_xb.json (el2_p_trial.py)."""
+    new = json.loads((ROWS / "S6_O4.json").read_text())
+    old = json.loads((TRIAL / "S6_O4_r11_xb.json").read_text())
+    assert new["rungs"] == old["rungs"] == m.LADDER and new["omega"] == old["omega"] == 4 and new["steep_omega"] == 4
+    assert new["k_PL2"] == pytest.approx(old["k_PL2"], rel=1e-12)
+    for fam in ("S", "Pe", "D"):
+        a, b = new["families"][fam], old["families"][fam]
+        assert a["N"] == b["N"]
+        assert a["omegas"] == pytest.approx(b["omegas"], rel=1e-9, abs=1e-9)
+        assert a["closure_ab"] == pytest.approx(b["closure_ab"], rel=1e-10)
+        assert max(abs(v) for v in a["check3_J_spectrum_minus_solve_relative"]) < 1e-8
+    for K in (300.0, 3000.0):
+        assert m.low_integral(new, K) == pytest.approx(m.low_integral(old, K), rel=1e-12)
+        assert abs(m.step(new, old)["E0"][int(K)]) < 1e-9
+    assert all(abs(m.fitted_step(new, old, form, grid)) < 1e-7 for form, grid in m.FITS)
+
+
+def test_fitted_step_is_the_fit_of_the_difference():
+    row, base = _made_up_row(), _made_up_row()
+    base["families"]["D"]["alpha"] = [1.01 * a for a in base["families"]["D"]["alpha"]]
+    base["A2_own"] = 1.002
+    for form, grid in m.FITS:
+        Ks = np.array(m.GRIDS[grid], float)
+        ya = np.array([m.PREF * m.low_integral(row, K) for K in Ks])
+        yb = np.array([m.PREF * m.low_integral(base, K) for K in Ks])
+        want = m.fit(Ks, ya, form)[0] - m.fit(Ks, yb, form)[0]
+        assert m.fitted_step(row, base, form, grid) == pytest.approx(want, rel=1e-6, abs=1e-9)
+        # each row's own A_2 in the bracket: a term linear in K, which a form with m K/1000 takes out whole
+        own = m.fitted_step(row, base, form, grid, own=True)
+        if form in ("LW", "QW"):
+            assert own == pytest.approx(m.fitted_step(row, base, form, grid), abs=1e-7)
+        else:
+            assert own != pytest.approx(m.fitted_step(row, base, form, grid), abs=1e-7)

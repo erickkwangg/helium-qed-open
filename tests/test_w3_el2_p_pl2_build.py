@@ -67,3 +67,14 @@ def test_estimator_is_rule_E2a_on_a_stored_2S_row():
     assert m.e0(as_family, K, c, own_a2=True) == pytest.approx(el2_rule.e0(row, K, c), rel=1e-12)
     moved = dict(as_family, A2_own=c["A2"] + 1e-3)
     assert m.e0(moved, K, c, own_a2=True) - m.e0(as_family, K, c) == pytest.approx(-m.PREF * 1e-3 * K, rel=1e-9)
+
+
+def test_tail_model_of_23P_is_the_scaled_one_electron_one():
+    """B_2 and C_2 of 2^3P are multiples of one expectation value, so their ratio is that of He+(1s), and
+    rho = B_2(2^3P)/B_2(He+ 1s) removes both terms from k P_L2 - rho k P_L2(He+). (Slow only because the
+    one-electron constants are derived in SymPy.)"""
+    import el2_tail
+    c, _ = m.constants()
+    h = el2_tail.hydrogen_constants()
+    assert c["B2"] / c["C2"] == pytest.approx(h["B"] / h["C"], rel=1e-12)
+    assert 0.95 < el2_tail.rho(c["B2"]) < 1.0            # the 2p electron adds almost no density at the nucleus

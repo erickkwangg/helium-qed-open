@@ -63,7 +63,9 @@ LADDER = ["5", "10", "20", "40", "80", "160", "320", "640", "1280", "2560", "512
 BULK = (("3/5", "2"), ("5/2", "5/2"))
 GRIDS = {"M": [200, 300, 500, 700, 1000, 1500, 2000],          # rule E2a's three grids
          "lo": [150, 200, 300, 500, 700, 1000, 1500],
-         "hi": [300, 500, 700, 1000, 1500, 2000, 3000]}
+         "hi": [300, 500, 700, 1000, 1500, 2000, 3000],
+         "G9": [150, 200, 300, 500, 700, 1000, 1500, 2000, 3000]}      # rule E3b's grid for the forms with m K
+FITS = (("L", "M"), ("Q", "M"), ("L", "lo"), ("L", "hi"), ("LW", "G9"), ("QW", "G9"), ("LW", "hi"))
 
 
 # ------------------------------------------------------------------------------------------------
@@ -298,6 +300,18 @@ def step(row, base, Ks=(100, 300, 1000, 2000, 3000)):
             "E0": {K: PREF * (low_integral(row, K) - low_integral(base, K)) for K in Ks}}
 
 
+def fitted_step(row, base, form="L", grid="M", own=False):
+    """The change of the fitted limit E between two rows. A least-squares fit is linear in its data, so this is
+    the fit of the DIFFERENCE of the two rows' E0(K): (4/3 pi) times the difference of their low integrals
+    (every other term of E0 is the same for one state and one set of constants). No E0 and no value is formed.
+    own: for rows of different states, each with its own A_2 in the bracket (e0(..., own_a2=True))."""
+    Ks = np.array(GRIDS[grid], float)
+    y = np.array([PREF * (low_integral(row, K) - low_integral(base, K)) for K in Ks])
+    if own:
+        y = y - PREF * (row["A2_own"] - base["A2_own"]) * Ks
+    return fit(Ks, y, form)[0]
+
+
 def describe(r):
     fam = r["families"]
     text = (f"state Omega = {r['omega_s']}, bulk Omega = {r['omega']}"
@@ -334,6 +348,17 @@ def steps_table(base_file, files, out=None):
           "%-26s" % "row" + "".join("%11g" % K for K in Ks)]
     for name, _ in rows:
         L.append("%-26s" % name + "".join("%+11.5f" % st[name]["E0"][K] for K in Ks))
+    L += ["", f"change of the fitted limit from {bname} (alpha^7 m): the fit of the difference of the two rows' E0(K);",
+          "forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS",
+          "%-26s" % "row" + "".join("%11s" % f"{form} on {grid}" for form, grid in FITS)]
+    for name, r in rows:
+        st[name]["fitted"] = {f"{form} on {grid}": fitted_step(r, base, form, grid) for form, grid in FITS}
+        L.append("%-26s" % name + "".join("%+11.5f" % v for v in st[name]["fitted"].values()))
+    if any(r["omega_s"] != base["omega_s"] for _, r in rows):
+        L += ["", "the same with each row's own A_2 in the bracket (rows of another state than the base)"]
+        for name, r in rows:
+            if r["omega_s"] != base["omega_s"]:
+                L.append("%-26s" % name + "".join("%+11.5f" % fitted_step(r, base, form, grid, own=True) for form, grid in FITS))
     text = "\n".join(L) + "\n"
     print(text)
     if out:
