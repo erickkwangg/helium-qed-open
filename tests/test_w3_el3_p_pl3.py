@@ -341,6 +341,47 @@ def test_bulk_selection_refuses_what_would_make_a_family_dependent():
     assert sym.exact_overlap("Po", kept).det() != 0
 
 
+def test_k_half_of_one_added_pole_is_its_omega():
+    """Run 19's reading (el3_p_explore_run19.py): a pole of weight dW at omega_0 changes its family's part of
+    kPt by dW k/(omega_0 + k), half of the limit at k = omega_0; the limit is the change of the closure."""
+    import el3_p_explore_run19 as ex
+    base = made_up_row()
+    row = json.loads(json.dumps(base))
+    part = row["families"]["Fo"]
+    part["omegas"].append(46.5)
+    part["sigma"].append(0.02)
+    part["tau"].append(0.02 / 46.5)
+    part["closure"]["SS"] += 0.02**2
+    assert abs(ex.k_half(row, base, "Fo", top=1e9) / 46.5 - 1) < 1e-6
+    d = ex.family_kpt(row, "Fo", [1e5, 1e12]) - ex.family_kpt(base, "Fo", [1e5, 1e12])
+    assert abs(d[0] / (-0.3 * 0.02**2 * 1e5 / (46.5 + 1e5)) - 1) < 1e-9
+    assert abs(d[1] / (ex.closure_a3_part(part, "Fo") - ex.closure_a3_part(base["families"]["Fo"], "Fo")) - 1) < 1e-9
+    assert ex.k_half(base, base, "Fo") is None
+    # the other families' parts are untouched
+    assert np.all(ex.family_kpt(row, "Do", [3.0, 100.0]) == ex.family_kpt(base, "Do", [3.0, 100.0]))
+
+
+def test_stored_bulk_steps_of_run_19_add_weight_and_never_take_it_away():
+    """Differences of stored partial rows (no E0, no fit, no value). Each row of an odd family holds every
+    function of its base, so the squared norm of the source's projection cannot fall: the family's part of the
+    closure of A_3 does not rise, and the change of kPt at k = 1e5 is that change up to the weight that the
+    added functions move above k = 1e5 (a tenth of the change in one row)."""
+    import el3_p_explore_run19 as ex
+    steps = ex.bulk_steps()
+    names = {s["row"] for s in steps}
+    assert {"S6_Fo_bulk4_dp35_T4", "S6_Fo_bulk5_dp35_T4", "S6_Po_bulk5_dp35_T4", "S6_Pe_bulk5_pp35_T4"} <= names
+    for s in steps:
+        assert s["N"][1] > s["N"][0] and s["check3"] < 1e-7
+        if s["family"] in drv.ODD:
+            assert s["dclosure"] <= 1e-9
+            assert abs(s["dkPt"][-1] - s["dclosure"]) < 0.2 * abs(s["dclosure"]) + 1e-6
+            assert s["lowest_omega"][1] <= s["lowest_omega"][0] + 1e-6      # Hylleraas-Undheim-MacDonald
+    by = {s["row"]: s for s in steps}
+    # run 18's reading of the 3F^o step, and the next step of the same direction
+    assert abs(by["S6_Fo_bulk4_dp35_T4"]["dkPt"][-1] + 1.35e-4) < 2e-6
+    assert by["S6_Fo_bulk5_dp35_T4"]["dkPt"][-1] < by["S6_Fo_bulk4_dp35_T4"]["dkPt"][-1] < 0
+
+
 def test_add_sums_everything_but_the_split_error():
     a = {"norm": 1.0, "split_error": 3e-16, "direct": {"tt": {"Po": 1.0}}, "vectors": {"t": {"Po": np.array([1.0, 2.0])}}}
     b = {"norm": 2.0, "split_error": 1e-16, "direct": {"tt": {"Po": 0.5}}, "vectors": {"t": {"Po": np.array([0.5, 0.5])}}}
