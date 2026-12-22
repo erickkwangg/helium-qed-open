@@ -7,7 +7,8 @@ rows; it must be pushed before its rows and before any E0(K) of a 2^3P row is lo
 seen the published E_L3 of 2^3P (run 7).
 
     python helium/w3/el3_p_pl3.py build --omega-s 4 --omega 3 --rungs 5 10 20 40 80 160 --out helium/w3/el3_p_pl3_rows/S4_O3_r160.json
-    python helium/w3/el3_p_pl3.py steps BASE.json ROW.json [ROW.json ...]
+    python helium/w3/el3_p_pl3.py steps BASE.json ROW.json [ROW.json ...]        (whole rows)
+    python helium/w3/el3_p_pl3.py famsteps BASE.json ROW.json [ROW.json ...]     (family by family)
 
 WHAT IS COMPUTED (el3_pl3.py's docstring for an S state; NOTES.md 13e, 21a, 24b). With the sources t, w, d of
 P_L3 (YPP18 = arXiv:1808.00806v3, label `eq:PL3c`) and their commutators S = (H - E) t, u = (H - E) w,
@@ -107,8 +108,15 @@ def families(omega, rungs, rung_omega=1, po_d_omega=1, omega_family=None, rung_o
     ro = dict.fromkeys(which, rung_omega)
     ro.update(rung_omega_family or {})
     pd = None if po_d_omega is None or po_d_omega < 0 else po_d_omega
-    return {fam: sym.family_basis(fam, om[fam], BULK, tuple(rungs), ro[fam], spectators=tuple(spectators),
-                                  po_d_omega=pd) for fam in which}
+    out = {fam: sym.family_basis(fam, om[fam], BULK, tuple(rungs), ro[fam], spectators=tuple(spectators),
+                                 po_d_omega=pd) for fam in which}
+    if "Po" in out:
+        # r1.r2 = (r1^2 + r2^2 - r12^2)/2, so the d-wave vector q1 times a primitive of total power n is a
+        # combination of plain 3P^o functions of total power n + 2 on the same exponent pair: with plain rungs to
+        # rung Omega, the q1 functions of total power <= rung Omega - 2 are linearly dependent on them (found in
+        # run 17: an exactly singular overlap matrix) and are left out.
+        out["Po"] = [(k, f) for k, f in out["Po"] if not (k == "q1" and f.a + f.b + f.c <= ro["Po"] - 2)]
+    return out
 
 
 # ------------------------------------------------------------------------------------------------
@@ -299,11 +307,15 @@ def _arr(part, *keys):
     return (np.array(part[k], float) for k in keys)
 
 
-def weights(row, drop_reference=False):
+def weights(row, drop_reference=False, family=None):
     """(omega_n, W_n) over the six families: kPt(k) = k sum_n W_n/(omega_n + k). drop_reference: without the
-    pseudostate of the 3P^o family that is the reference state itself (docstring, (b))."""
+    pseudostate of the 3P^o family that is the reference state itself (docstring, (b)). family: the terms of
+    that one family only (the response is a sum over the families, so a change of one family's basis changes
+    only its own terms)."""
     om, W = [], []
     for fam, part in row["families"].items():
+        if family is not None and fam != family:
+            continue
         o = np.array(part["omegas"], float)
         if fam in ODD:
             (sg,) = _arr(part, "sigma")
@@ -333,9 +345,9 @@ def pv_kernel(om, K):
     return np.where(tiny, K, el2_p_pl2.pv_kernel(np.where(tiny, 1.0, om), K))
 
 
-def low_integral(row, K, drop_reference=False):
-    """The principal value of int_0^K kPt dk of a stored row, in closed form."""
-    om, W = weights(row, drop_reference)
+def low_integral(row, K, drop_reference=False, family=None):
+    """The principal value of int_0^K kPt dk of a stored row, in closed form (of one family's terms if named)."""
+    om, W = weights(row, drop_reference, family)
     return float(np.sum(W * pv_kernel(om, K)))
 
 
@@ -381,6 +393,19 @@ def constants():
     return c, cu
 
 
+def asymptote(c, ks):
+    """A_3 + B_3/sqrt(k) + C_3 ln k/k + D_3/k: the large-k form of kPt (NOTES.md section 3)."""
+    ks = np.atleast_1d(np.asarray(ks, float))
+    return c["A3"] + c["B3"] / np.sqrt(ks) + c["C3"] * np.log(ks) / ks + c["D3"] / ks
+
+
+def remainder(row, ks, c=None):
+    """kPt(k) minus its large-k form with our constants: a pointwise diagnostic of the high-energy end of a
+    row (it falls like k^-3/2 where the basis follows the response). Not an E0(K) and not a fit."""
+    c = c or constants()[0]
+    return kpt(row, ks) - asymptote(c, ks)
+
+
 def checks(row):
     """The largest of each built-in check over the families, and the reference state's numbers."""
     fam = row["families"]
@@ -409,13 +434,86 @@ def step(row, base, Ks=(100, 300, 1000, 2000, 3000)):
             "E0": {K: PREF * (low_integral(row, K) - low_integral(base, K)) for K in Ks}}
 
 
-def fitted_step(row, base, form="LW", grid="G9"):
+def fitted_step(row, base, form="LW", grid="G9", family=None):
     """The change of a fitted limit between two rows of one state: the fit of the DIFFERENCE of their low
-    integrals (a least-squares fit is linear in its data; el2_p_pl2.fit's forms). No E0 and no value."""
+    integrals (a least-squares fit is linear in its data; el2_p_pl2.fit's forms). No E0 and no value.
+    family: the part of the change that comes from that family's terms."""
     import el2_p_pl2
     Ks = np.array(GRIDS[grid], float)
-    y = np.array([PREF * (low_integral(row, K) - low_integral(base, K)) for K in Ks])
+    y = np.array([PREF * (low_integral(row, K, family=family) - low_integral(base, K, family=family)) for K in Ks])
     return el2_p_pl2.fit(Ks, y, form)[0]
+
+
+def family_steps(row, base, Ks=(300, 1000, 3000), fits=(("LW", "G9"), ("L", "M")), other_rule=False):
+    """Per family whose basis differs between the two rows (one state, one rule): the change of its part of
+    (2/3 pi) PV int_0^K kPt dk and of the fitted limits. One row may enlarge different directions in different
+    families; the families do not mix, so each family's step is that of its own direction.
+    other_rule: allow rows on different quadrature rules (a longer ladder brings its own break points; then
+    every family is listed, and the step holds the change of the rule as well)."""
+    if row["omega_s"] != base["omega_s"]:
+        raise ValueError("the two rows differ in the state")
+    if not other_rule and (row["points"], row["order"]) != (base["points"], base["order"]):
+        raise ValueError("the two rows differ in the quadrature rule")
+    out = {}
+    for fam in row["families"]:
+        a, b = row["families"][fam], base["families"][fam]
+        if a["N"] == b["N"] and a["omegas"] == b["omegas"]:
+            continue
+        out[fam] = {"N": [b["N"], a["N"]],
+                    "E0": {K: PREF * (low_integral(row, K, family=fam) - low_integral(base, K, family=fam)) for K in Ks},
+                    "fitted": {f"{form} on {grid}": fitted_step(row, base, form, grid, family=fam) for form, grid in fits},
+                    "closure_A3_part": [_a3_part(b, fam), _a3_part(a, fam)]}
+    return out
+
+
+def merge(base, other, fams):
+    """A row with the families `fams` taken from `other` and everything else from `base`. The response is a sum
+    over the families, each from its own basis and matrices, so this is the row a build with those bases would
+    give; both rows must have the state and the quadrature rule in common. The closures, the Thomas-Reiche-Kuhn
+    sum and kPt on the grid are formed again; `merged_from` records what was taken."""
+    same = ("omega_s", "N_state", "points", "order", "rungs", "plain_rule")
+    if any(base[k] != other[k] for k in same):
+        raise ValueError("the two rows differ in the state or in the quadrature rule")
+    row = {k: v for k, v in base.items() if k != "families"}
+    row["families"] = {fam: (other if fam in fams else base)["families"][fam] for fam in base["families"]}
+    row["merged_from"] = {fam: {"N": other["families"][fam]["N"]} for fam in fams}
+    row["trk"] = sum(row["families"][fam]["trk"] for fam in EVEN)
+    row["closure"] = closures(row)
+    row["kPt"] = [float(x) for x in kpt(row, row["kgrid"])]
+    return row
+
+
+def _a3_part(part, fam):
+    """A family's part of the closure of A_3, as a fraction of its direct part (1 for a complete basis)."""
+    key = "SS" if fam in ODD else "uv"
+    return part["closure"][key] / part["direct"][key]
+
+
+def family_steps_table(base_file, files, out=None, other_rule=False):
+    base = json.loads(pathlib.Path(base_file).read_text())
+    bname = pathlib.Path(base_file).stem
+    L = ["W3 run 17: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,",
+         "estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a",
+         "published number. Columns: functions before -> after; the family's share of its part of the closure of A_3",
+         "before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);",
+         "the change of a fitted limit with the linear term (LW on G9) and without (L on M).", "",
+         f"base {bname}: {describe(base)}"]
+    result = {}
+    for f in files:
+        r = json.loads(pathlib.Path(f).read_text())
+        name = pathlib.Path(f).stem
+        L += ["", f"{name}: {describe(r)}"]
+        result[name] = family_steps(r, base, other_rule=other_rule)
+        for fam, v in result[name].items():
+            L.append(f"   {fam}: {v['N'][0]:4d} -> {v['N'][1]:4d};  {v['closure_A3_part'][0]:.4f} -> {v['closure_A3_part'][1]:.4f};  "
+                     + "  ".join("%+9.5f" % x for x in v["E0"].values())
+                     + ";  " + "  ".join("%+9.5f" % x for x in v["fitted"].values()))
+    text = "\n".join(L) + "\n"
+    print(text)
+    if out:
+        with open(out, "a") as fh:
+            fh.write(text + "\n")
+    return result
 
 
 def describe(r):
@@ -487,15 +585,19 @@ def main():
     b.add_argument("--workers", type=int, default=2)
     b.add_argument("--check3-prec", type=int, default=512, help="bits of the solves of check 3 (0: skip it)")
     b.add_argument("--out")
-    t = sub.add_parser("steps")
-    t.add_argument("base")
-    t.add_argument("files", nargs="+")
-    t.add_argument("--out", help="append the table to this file")
+    for name in ("steps", "famsteps"):
+        t = sub.add_parser(name)
+        t.add_argument("base")
+        t.add_argument("files", nargs="+")
+        t.add_argument("--out", help="append the table to this file")
+        t.add_argument("--other-rule", action="store_true", help="famsteps: rows on different quadrature rules")
     args = ap.parse_args()
     if args.cmd == "build":
         build(args)
-    else:
+    elif args.cmd == "steps":
         steps_table(args.base, args.files, args.out)
+    else:
+        family_steps_table(args.base, args.files, args.out, other_rule=args.other_rule)
 
 
 if __name__ == "__main__":

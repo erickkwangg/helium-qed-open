@@ -119,6 +119,65 @@ def test_steps_are_linear_and_vanish_for_equal_rows():
         assert abs(a + b - c) < 1e-9 * (abs(a) + abs(b) + 1e-30)
 
 
+def test_family_steps_see_only_the_families_that_changed_and_add_up():
+    base, row = made_up_row(), made_up_row()
+    for r in (base, row):
+        r.update(points=1000, order=8)
+        for name, part in r["families"].items():
+            part["N"] = len(part["omegas"])
+            key = "SS" if name in drv.ODD else "uv"
+            part["direct"] = {key: 1.1 * part["closure"][key]}
+    # enlarge two families of `row`: one more pseudostate each
+    fo, se = row["families"]["Fo"], row["families"]["Se"]
+    fo["omegas"].append(400.0), fo["sigma"].append(0.7), fo["tau"].append(0.7 / 400.0)
+    se["omegas"].append(900.0), se["alpha_u"].append(0.4), se["alpha_v"].append(-0.9)
+    se["alpha_w"].append(0.4 / 900.0), se["beta_d"].append(-0.001)
+    fo["N"] += 1
+    se["N"] += 1
+    steps = drv.family_steps(row, base)
+    assert sorted(steps) == ["Fo", "Se"]
+    # one pseudostate more: its own term, by hand
+    K = 1000
+    assert abs(steps["Fo"]["E0"][K] - drv.PREF * (-0.3 * 0.49) * (K - 400.0 * math.log1p(K / 400.0))) < 1e-12
+    assert abs(steps["Se"]["E0"][K] - drv.PREF * (0.2 * 0.4 * -0.9) * (K - 900.0 * math.log1p(K / 900.0))) < 1e-12
+    # the families' steps add up to the step of the whole row, for the integral and for every fit
+    whole = drv.step(row, base, Ks=(300, 1000, 3000))
+    for K in (300, 1000, 3000):
+        assert abs(steps["Fo"]["E0"][K] + steps["Se"]["E0"][K] - whole["E0"][K]) < 1e-10 * abs(whole["E0"][K])
+    for form, grid in (("LW", "G9"), ("L", "M")):
+        parts = steps["Fo"]["fitted"][f"{form} on {grid}"] + steps["Se"]["fitted"][f"{form} on {grid}"]
+        assert abs(parts - drv.fitted_step(row, base, form, grid)) < 1e-9 * abs(parts)
+    # rows of different rules are refused unless asked for; rows of different states always
+    row["points"] = 999
+    with pytest.raises(ValueError):
+        drv.family_steps(row, base)
+    assert sorted(drv.family_steps(row, base, other_rule=True)) == ["Fo", "Se"]
+    row["omega_s"] = 8
+    with pytest.raises(ValueError):
+        drv.family_steps(row, base, other_rule=True)
+
+
+def test_merge_takes_one_family_from_another_row():
+    base = json.loads((ROWS / "S6_O3.json").read_text())
+    other = json.loads((ROWS / "S6_O3_oddbulk4_SePe_r2.json").read_text())
+    row = drv.merge(base, other, ("Se",))
+    assert row["families"]["Se"] == other["families"]["Se"]
+    assert all(row["families"][k] == base["families"][k] for k in ("Po", "Do", "Fo", "Pe", "De"))
+    steps = drv.family_steps(row, base)
+    assert list(steps) == ["Se"]
+    assert steps["Se"] == drv.family_steps(other, base)["Se"]
+    ks = np.array([1.0, 100.0, 3000.0])
+    assert np.allclose(drv.kpt(row, ks) - drv.kpt(base, ks),
+                       drv.kpt(other, ks) * 0 + ks * (np.sum(drv.weights(other, family="Se")[1] / (drv.weights(other, family="Se")[0] + ks[:, None]), axis=1)
+                                                    - np.sum(drv.weights(base, family="Se")[1] / (drv.weights(base, family="Se")[0] + ks[:, None]), axis=1)),
+                       rtol=1e-9, atol=1e-12)
+    assert abs(row["trk"] - (base["trk"] - base["families"]["Se"]["trk"] + other["families"]["Se"]["trk"])) < 1e-14
+    assert abs(row["closure"]["A3"] - drv.weights(row)[1].sum()) < 1e-10
+    plain = json.loads((ROWS / "S4_O3_r160_plain.json").read_text())
+    with pytest.raises(ValueError):
+        drv.merge(base, plain, ("Se",))
+
+
 def test_families_are_el3_p_sym_families_and_one_option_moves_one_family():
     import el3_p_sym as sym
     rungs = ("5", "10", "20", "40", "80", "160")
@@ -138,6 +197,23 @@ def test_families_are_el3_p_sym_families_and_one_option_moves_one_family():
     assert all(len(more[k]) > len(fam[k]) for k in fam)
 
 
+def test_d_wave_vector_depends_on_plain_functions_two_powers_higher_exactly():
+    """Found in run 17 by a singular matrix: r1.r2 = (r1^2 + r2^2 - r12^2)/2, so the vector q1 times a primitive
+    of total power n is a combination of plain 3P^o functions of total power n + 2. Exact (rational overlap
+    matrices): with plain rungs to rung Omega = 2 the basis with q1 of power 0 is singular, and the driver's
+    family, which leaves those functions out, is not."""
+    import el3_p_sym as sym
+    raw = sym.family_basis("Po", 0, rungs=("5",), rung_omega=2, spectators=("2",), po_d_omega=1)
+    kept = drv.families(0, ["5"], rung_omega=2, po_d_omega=1, spectators=("2",), which=("Po",))["Po"]
+    dropped = [x for x in raw if x not in kept]
+    assert len(dropped) == 1 and dropped[0][0] == "q1" and dropped[0][1].a + dropped[0][1].b + dropped[0][1].c == 0
+    assert sym.exact_overlap("Po", raw).det() == 0
+    assert sym.exact_overlap("Po", kept).det() != 0
+    # with rungs to rung Omega = 1 nothing is dropped (run 16's family)
+    assert drv.families(0, ["5"], rung_omega=1, po_d_omega=1, which=("Po",))["Po"] == sym.family_basis(
+        "Po", 0, rungs=("5",), rung_omega=1, po_d_omega=1)
+
+
 def test_add_sums_everything_but_the_split_error():
     a = {"norm": 1.0, "split_error": 3e-16, "direct": {"tt": {"Po": 1.0}}, "vectors": {"t": {"Po": np.array([1.0, 2.0])}}}
     b = {"norm": 2.0, "split_error": 1e-16, "direct": {"tt": {"Po": 0.5}}, "vectors": {"t": {"Po": np.array([0.5, 0.5])}}}
@@ -152,6 +228,16 @@ def test_constants_are_our_rule_values():
     assert c["A3"] == a3["value"] and cu["A3"] == a3["u"]
     assert set(c) == set(cu) == {"A3", "B3", "C3", "D3", "G3", "F3"}
     assert c["B3"] > 0 > c["C3"] and c["D3"] > 1000 and abs(c["G3"]) < 0.1 and abs(c["F3"] - 2.08) < 0.01
+
+
+def test_remainder_is_kpt_minus_the_large_k_form():
+    row = made_up_row()
+    c = {"A3": -47.0, "B3": 358.0, "C3": -506.0, "D3": 1121.0}
+    ks = np.array([100.0, 1000.0])
+    by_hand = drv.kpt(row, ks) - (c["A3"] + c["B3"] / np.sqrt(ks) + c["C3"] * np.log(ks) / ks + c["D3"] / ks)
+    assert np.allclose(drv.remainder(row, ks, c), by_hand, rtol=1e-14)
+    # a response that is exactly the large-k form has no remainder
+    assert np.allclose(drv.asymptote(c, [1e30]), c["A3"])
 
 
 def stored_rows():
@@ -223,22 +309,24 @@ def build_args(**kw):
 
 
 @pytest.mark.slow
-def test_a_small_row_built_here_passes_its_checks_and_agrees_with_the_closure_solves():
-    import el2_helium as el2
-    import el2_pl2
+def test_a_small_row_built_here_passes_its_checks_and_agrees_with_the_closure_solves(monkeypatch):
     import el3_p_sym as sym
-    from states import solve_state
-    row = drv.build(build_args())
+    seen = {}
+    original = drv.sources
+
+    def keep(state, bases, rule, **kw):
+        seen.update(src=original(state, bases, rule, **kw), bases=bases)
+        return seen["src"]
+
+    monkeypatch.setattr(drv, "sources", keep)
+    row = drv.build(build_args(workers=2))
     ch = drv.checks(row)
     assert ch["norm"] < 1e-7 and ch["check1"] < 1e-7 and ch["check3"] < 1e-9
     assert ch["negative_omegas"]["Se"] == 1 and sum(ch["negative_omegas"].values()) == 1
     assert ch["reference"]["overlap"] > 0.999
-    # the same closures by el3_p_sym's route (512-bit solves with the exact overlap) on the same rule
-    st = solve_state("2^3P", 4)
-    bases = drv.families(1, ["5"], 1, 0)
-    rule = el2.steep_rule(6, el2_pl2.steep_radii(["5", "2"]))
-    src = drv.sources(st, bases, rule, workers=2)
-    assert abs(src["norm"] / (3 * drv.TWO_PI2 * float(st.s.mid())) - 1 - row["norm_check"]) < 1e-12
+    # the same closures by el3_p_sym's route (512-bit solves with the exact overlap) from the row's own vectors
+    src, bases = seen["src"], seen["bases"]
+    assert bases == drv.families(1, ["5"], 1, 0)
     for name, basis in bases.items():
         which = sym.SYMMETRIC_PAIRS if name in sym.FACTOR else sym.VECTOR_PAIRS
         vectors = {k: src["vectors"][k][name] for k in {x for pair in which.values() for x in pair}}
