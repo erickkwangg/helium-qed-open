@@ -1,0 +1,502 @@
+#!/usr/bin/env python3
+"""W3 step 4 (helium 2^3P, E_L3), run 17 (2026-12-22): the response of E_L3 of 2^3P from its six families of
+intermediate states. Every number from this file is an **estimate** (double-precision quadrature and
+diagonalization). `build` rows are convergence data: this script forms no value of E_L3, no E0(K) and no fit of
+a row, and compares nothing with a published number. A later rule (E3P, not written yet) does that from these
+rows; it must be pushed before its rows and before any E0(K) of a 2^3P row is looked at, because the lead has
+seen the published E_L3 of 2^3P (run 7).
+
+    python helium/w3/el3_p_pl3.py build --omega-s 4 --omega 3 --rungs 5 10 20 40 80 160 --out helium/w3/el3_p_pl3_rows/S4_O3_r160.json
+    python helium/w3/el3_p_pl3.py steps BASE.json ROW.json [ROW.json ...]
+
+WHAT IS COMPUTED (el3_pl3.py's docstring for an S state; NOTES.md 13e, 21a, 24b). With the sources t, w, d of
+P_L3 (YPP18 = arXiv:1808.00806v3, label `eq:PL3c`) and their commutators S = (H - E) t, u = (H - E) w,
+v = (H - E) d, summed over the three Cartesian components of the P state and divided by the summed norm,
+    k P_L3(k) = G_3 k^2 + F_3 k + kPt(k),     kPt(k) = (k/10) [3 <S|G|S> - 2 <u|G|v>]  ->  A_3  (k -> oo),
+    E_L3 = (2/3 pi) lim_K { PV int_0^K kPt dk - [A_3 K + 2 B_3 sqrt K + (C_3/2) ln^2 K + D_3 ln K] },
+with G = 1/(E - H - k); the term -<L^2>/(4k) of P_L3 is the -<L^2>/4 in G_3 and does not enter kPt.
+
+SIX FAMILIES (el3_p_sym.py, tested there by closures; pfam.py; odd_states.py).
+- The symmetric source X^ijk = S^ij[psi_k] splits into a vector, a symmetric traceless rank-2 and a symmetric
+  traceless rank-3 part (YPP18's identity of label `30`), which go to 3P^o, 3D^o and 3F^o intermediate states:
+      <S|G|S> = (20/3) (3P^o) + 6 (3D^o) + (3F^o).
+- The vector sources u_i[psi_m], v_i[psi_m] split into trace, antisymmetric and symmetric traceless parts,
+  which go to 3S^e, 3P^e and 3D^e:  <u|G|v> = (3S^e) + (3P^e) + (3D^e).
+For each family f, with the stored exact matrices S_f, H_f = T - Z V + W (2 pi^2 dropped; the full contraction
+is c_f times the stored matrix), pseudostates c_n (c_n^T S_f c_n = 1), omega_n = E_n - E, and the raw
+quadrature vectors s_N = sum over components and points of w B_N . source:
+    part of <a|G|b> = - F_f sum_n (c_n.a)(c_n.b) / [2 pi^2 c_f N (omega_n + k)],     N = sum_m <psi_m|psi_m>,
+F_f = 20/3, 6, 1 for the odd families and 1 for the even ones. A row stores the projections already scaled
+by sqrt(F_f/(2 pi^2 c_f N)): `sigma`, `tau` (of S and t; odd families) and `alpha_u`, `alpha_v`, `alpha_w`,
+`beta_d` (even families), so that
+    kPt(k) = k sum_n W_n/(omega_n + k),      W_n = -(3/10) sigma_n^2  (odd),   +(2/10) alpha^u_n alpha^v_n  (even),
+and the closures are plain sums:  G_3 <- -(1/10)[3 sum tau^2 - 2 sum alpha^w beta^d] - <L^2>/4,
+F_3 <- (1/10)[3 sum tau sigma - 2 sum alpha^w alpha^v],  A_3 <- -(1/10)[3 sum sigma^2 - 2 sum alpha^u alpha^v].
+
+TWO THINGS THAT AN S STATE DOES NOT HAVE (NOTES.md 24h).
+(a) The 2^3S state lies below 2^3P, so the 3S^e family has one negative omega and kPt a pole at k = -omega.
+    The energy shift is the principal value (el2_p_pl2.py's docstring): per pseudostate
+    PV int_0^K k dk/(omega + k) = K - omega ln|1 + K/omega|.
+(b) The 3P^o family contains the reference state itself, a pseudostate with omega near 0. For an exact state
+    its weights vanish: <psi|T^i[t]> = 0 and <psi|T^i[S]> = 0. Every row measures it (`reference`): the
+    pseudostate with the largest overlap with psi (the vector <B_N|psi> by the same quadrature), its omega, its
+    overlap, its weights in <t|t> and <S|S>, and W_ref, its term in kPt. The reading functions keep it by
+    default and drop it with drop_reference=True; a rule must say which it uses and bound the difference.
+
+THE FAMILY OF BASIS FUNCTIONS (el3_p_sym.family_basis; one direction per option). Bulk sets on the state's two
+exponent pairs with a + b + c <= Omega (`--omega`, or per family `--omega-family Po 4 ...`); for every steep
+exponent of `--rungs` and each spectator exponent (3/5 and 2; `--spectator` adds one) the same sets with
+a + b + c <= `--rung-omega` (per family: `--rung-omega-family Se 2 ...`); on the 3P^o rungs also the d-wave
+vector `q1` of odd_states.py with a + b + c <= `--po-d-omega` (NOTES.md 24i; -1: without it).
+
+BUILT-IN CHECKS OF EVERY ROW (printed, stored)
+ 0. the quadrature norm against the exact one; <L^2> - 2; the split of the symmetric sources rebuilt;
+ 1. even families: the vector of d by quadrature against the exact dipole vector (pfam.dipole_vector_exact);
+ 2. even families: the dipole response J(k) with the quadrature vector in place of the exact one, on the k
+    grid; the Thomas-Reiche-Kuhn sum (2 for a complete basis; it uses the exact vector and the exact norm);
+ 3. the double-precision spectrum against high-precision linear solves at k = 0.1, 100, 1e4: J(k) for the even
+    families, s^T [H - E + k]^-1 s with the vector of S for the odd ones;
+ 4. the closures of G_3, F_3, A_3 against the moments of the same state on the same points (`moments`: direct
+    integrals), family by family (`direct` holds each family's own part), and against our rule values
+    (`constants()`); the closure of A_3 converges slowly (the weights fall like omega^-3/2);
+ 5. the identity S = (H - E) t state by state for the lowest pseudostates: sigma_n/(omega_n tau_n),
+    alpha^u_n/(omega_n alpha^w_n), alpha^v_n/(omega_n beta^d_n) (1 only for a complete basis and an exact psi);
+ 6. the reference state inside the 3P^o family, as in (b).
+"""
+import argparse
+import json
+import math
+import multiprocessing
+import pathlib
+import sys
+import time
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+for sub in ("helium/w3", "helium/wavefunctions", "helium/checks/h5", "helium/w2"):
+    sys.path.insert(0, str(ROOT / sub))
+
+Z = 2
+PREF = 2 / (3 * math.pi)
+TWO_PI2 = 2 * math.pi**2
+ODD = ("Po", "Do", "Fo")
+EVEN = ("Se", "Pe", "De")
+FACTOR = {"Po": 20.0 / 3.0, "Do": 6.0, "Fo": 1.0, "Se": 1.0, "Pe": 1.0, "De": 1.0}
+PFAM_NAME = {"Se": "S", "Pe": "Pe", "De": "D"}            # pfam.py's names of the even families
+KGRID = [0.01, 0.1, 1, 3, 10, 30, 100, 300, 1000, 3000, 1e4, 3e4, 1e5]
+KCHECK = [0.1, 100.0, 1e4]
+BULK = (("3/5", "2"), ("5/2", "5/2"))
+SPECTATORS = ("3/5", "2")
+GRIDS = {"M": [200, 300, 500, 700, 1000, 1500, 2000], "lo": [150, 200, 300, 500, 700, 1000, 1500],
+         "hi": [300, 500, 700, 1000, 1500, 2000, 3000], "G9": [150, 200, 300, 500, 700, 1000, 1500, 2000, 3000]}
+FITS = (("L", "M"), ("Q", "M"), ("L", "lo"), ("L", "hi"), ("LW", "G9"), ("QW", "G9"), ("LW", "hi"))
+
+
+# ------------------------------------------------------------------------------------------------
+# The families
+# ------------------------------------------------------------------------------------------------
+def families(omega, rungs, rung_omega=1, po_d_omega=1, omega_family=None, rung_omega_family=None,
+             spectators=SPECTATORS, which=ODD + EVEN):
+    """{family: [(kind, Primitive)]}: el3_p_sym.family_basis for each family, with the options of the
+    docstring. po_d_omega = -1 (or None): no d-wave vector on the 3P^o rungs."""
+    import el3_p_sym as sym
+    om = dict.fromkeys(which, omega)
+    om.update(omega_family or {})
+    ro = dict.fromkeys(which, rung_omega)
+    ro.update(rung_omega_family or {})
+    pd = None if po_d_omega is None or po_d_omega < 0 else po_d_omega
+    return {fam: sym.family_basis(fam, om[fam], BULK, tuple(rungs), ro[fam], spectators=tuple(spectators),
+                                  po_d_omega=pd) for fam in which}
+
+
+# ------------------------------------------------------------------------------------------------
+# The source vectors on several cores (el3_p_sym.source_rows on slices of the rule)
+# ------------------------------------------------------------------------------------------------
+_SRC = {}
+
+
+def _src_worker(span):
+    import el3_p_sym as sym
+    lo, hi = span
+    rule = tuple(a[lo:hi] for a in _SRC["rule"])
+    return sym.source_rows(_SRC["state"], _SRC["bases"], chunk=_SRC["chunk"], rule=rule)
+
+
+def _add(a, b):
+    """Sum two results of source_rows (every entry is additive except split_error, a maximum)."""
+    out = {}
+    for key, va in a.items():
+        vb = b[key]
+        if key == "split_error":
+            out[key] = max(va, vb)
+        elif isinstance(va, dict):
+            out[key] = _add(va, vb)
+        else:
+            out[key] = va + vb
+    return out
+
+
+def sources(state, bases, rule, workers=1, chunk=10000):
+    """el3_p_sym.source_rows over the whole rule, in 4 * workers slices on `workers` processes."""
+    import el3_p_sym as sym
+    rule = tuple(rule[:4])
+    n = rule[0].size
+    if workers <= 1:
+        return sym.source_rows(state, bases, chunk=chunk, rule=rule)
+    _SRC.update(state=state, bases=bases, rule=rule, chunk=chunk)
+    edges = np.linspace(0, n, 4 * workers + 1).astype(int)
+    try:
+        with multiprocessing.get_context("fork").Pool(workers) as pool:
+            parts = pool.map(_src_worker, [(int(lo), int(hi)) for lo, hi in zip(edges[:-1], edges[1:])], chunksize=1)
+    finally:
+        _SRC.clear()
+    total = parts[0]
+    for p in parts[1:]:
+        total = _add(total, p)
+    return total
+
+
+# ------------------------------------------------------------------------------------------------
+# One row
+# ------------------------------------------------------------------------------------------------
+def build(args):
+    import el2_helium as el2
+    import el2_pl2
+    import el3_p_sym as sym
+    import el3_pl3
+    import pfam
+    import quadrature as qd
+    from states import solve_state
+    t0 = time.time()
+    st = solve_state("2^3P", args.omega_s)
+    s = float(st.s.mid())
+    omega_family = dict(zip(args.omega_family[::2], map(int, args.omega_family[1::2])))
+    rung_omega_family = dict(zip(args.rung_omega_family[::2], map(int, args.rung_omega_family[1::2])))
+    spectators = SPECTATORS + tuple(args.spectator)
+    which = tuple(args.families) if args.families else ODD + EVEN
+    bases = families(args.omega, args.rungs, args.rung_omega, args.po_d_omega, omega_family, rung_omega_family,
+                     spectators, which)
+    if args.plain or not args.rungs:
+        rule = qd.symmetric_rule(args.order)[:4]
+    else:
+        rule = el2.steep_rule(args.order, el2_pl2.steep_radii(list(args.rungs) + ["2"]))
+    print(f"2^3P Omega = {args.omega_s} (N = {len(st.basis)}); families "
+          + ", ".join(f"{fam} {len(b)}" for fam, b in bases.items())
+          + f"; order {args.order}, {rule[0].size} points ({'plain' if args.plain or not args.rungs else 'steep'} rule)",
+          flush=True)
+    src = sources(st, bases, rule, workers=args.workers, chunk=args.chunk)
+    norm = src["norm"]
+    t1 = time.time()
+    print(f"source vectors: {t1 - t0:.0f} s", flush=True)
+    pairs = ("tt", "tS", "SS", "wd", "wv", "uv", "ud")
+    total = {k: src[k] / norm for k in pairs}
+    L2 = src["L2"] / norm
+    row = {"label": "convergence data (estimates); no value of E_L3", "driver": "el3_p_pl3.py",
+           "state": "2^3P", "omega_s": args.omega_s, "N_state": len(st.basis), "E": float(st.energy.mid()), "s": s,
+           "omega": args.omega, "rungs": [str(k) for k in args.rungs], "rung_omega": args.rung_omega,
+           "po_d_omega": args.po_d_omega, "omega_family": omega_family, "rung_omega_family": rung_omega_family,
+           "spectators": list(spectators), "order": args.order, "plain_rule": bool(args.plain or not args.rungs),
+           "points": int(rule[0].size), "norm_check": norm / (3 * TWO_PI2 * s) - 1, "L2": L2,
+           "split_error": src["split_error"], "total": total,
+           "moments": sym.constants(*(total[k] for k in ("tt", "tS", "SS", "wd", "wv", "uv")), L2=L2),
+           "kcheck": KCHECK, "check3_prec": args.check3_prec, "seconds": {"vectors": t1 - t0}, "families": {}}
+    ks = np.array(KGRID)
+    trk = 0.0
+    for fam, basis in bases.items():
+        t2 = time.time()
+        if fam in EVEN:
+            S, T, V, W = pfam.exact_components(PFAM_NAME[fam], basis, workers=args.workers)
+        else:
+            S, T, V, W = sym.exact_components(fam, basis, workers=args.workers)
+        H = T - Z * V + W
+        c = sym.contraction_of(fam, basis)
+        unit = math.sqrt(FACTOR[fam] / (TWO_PI2 * c * norm))
+        t3 = time.time()
+        vec = {name: v[fam] for name, v in src["vectors"].items() if fam in v}
+        part = {"N": len(basis), "contraction": c}
+        if fam in ODD:
+            names = ["S", "t"] + (["psi"] if fam == "Po" else [])
+            om, proj, info = el2_pl2.spectrum(H, S, st.energy, [list(vec[k]) for k in names])
+            sg, ta = proj[0] * unit, proj[1] * unit
+            if args.check3_prec:
+                direct = el3_pl3.direct_form(H, S, st.energy, vec["S"], KCHECK, prec=args.check3_prec)
+                spec = [float(np.sum(proj[0]**2 / (om + k))) for k in KCHECK]
+                part["check3_spectrum_minus_solve_relative"] = [a / b - 1 for a, b in zip(spec, direct)]
+            part.update({"direct": {k: src["direct"][k][fam] / norm for k in ("tt", "tS", "SS")},
+                         "closure": {"tt": float(np.sum(ta**2)), "tS": float(np.sum(ta * sg)), "SS": float(np.sum(sg**2))},
+                         "sigma": [float(x) for x in sg], "tau": [float(x) for x in ta]})
+            n5 = min(6, om.size)
+            part["check5_sigma_over_omega_tau"] = [float(sg[i] / (om[i] * ta[i])) if ta[i] != 0 else None for i in range(n5)]
+            if fam == "Po":
+                ov = proj[2]**2 / (TWO_PI2 * c * norm)           # the weight of psi in each pseudostate; sums to 1
+                i0 = int(np.argmax(ov))
+                part["reference"] = {"index": i0, "omega": float(om[i0]), "overlap": float(ov[i0]),
+                                     "closure_psi": float(np.sum(ov)), "weight_tt": float(ta[i0]**2),
+                                     "weight_SS": float(sg[i0]**2), "W": float(-0.3 * sg[i0]**2)}
+        else:
+            bx = pfam.dipole_vector_exact(basis, st)
+            bxf = np.array([float(v.mid()) for v in bx])
+            dq = vec["d"] / TWO_PI2
+            om, proj, info = el2_pl2.spectrum(H, S, st.energy, [list(vec["u"]), list(vec["v"]), list(vec["w"]),
+                                                               list(vec["d"]), bx, list(dq)])
+            au, av, aw, bd = (p * unit for p in proj[:4])
+            be, bq = proj[4], proj[5]
+            jq = np.sum(bq**2 / (om + ks[:, None]), axis=1) / np.sum(be**2 / (om + ks[:, None]), axis=1) - 1
+            part.update({"check1_d_quadrature_error": float(np.max(np.abs(dq - bxf)) / np.max(np.abs(bxf))),
+                         "check2_J_quadrature_d_relative": float(np.max(np.abs(jq))),
+                         "trk": (2 / 3) * float(np.sum(be**2 / om)) / (3 * s * c)})
+            trk += part["trk"]
+            if args.check3_prec:
+                j_direct = el2_pl2.direct_j(H, S, st.energy, bx, KCHECK, st.s, prec=args.check3_prec)
+                j_spec = [float(3 * np.sum(be**2 / (om + k)) / s) for k in KCHECK]
+                part["check3_spectrum_minus_solve_relative"] = [a / b - 1 for a, b in zip(j_spec, j_direct)]
+            part.update({"direct": {k: src["direct"][k][fam] / norm for k in ("wd", "wv", "uv", "ud")},
+                         "closure": {"wd": float(np.sum(aw * bd)), "wv": float(np.sum(aw * av)),
+                                     "uv": float(np.sum(au * av)), "ud": float(np.sum(au * bd))},
+                         "alpha_u": [float(x) for x in au], "alpha_v": [float(x) for x in av],
+                         "alpha_w": [float(x) for x in aw], "beta_d": [float(x) for x in bd]})
+            n5 = min(6, om.size)
+            part["check5_alpha_u_over_omega_alpha_w"] = [float(au[i] / (om[i] * aw[i])) for i in range(n5)]
+            part["check5_alpha_v_over_omega_beta_d"] = [float(av[i] / (om[i] * bd[i])) for i in range(n5)]
+        t4 = time.time()
+        part.update({"omegas": [float(x) for x in om], "lowest_omega": float(om.min()), "highest_omega": float(om.max()),
+                     "negative_omegas": int(np.sum(om < 0)), "orthonormality": info["orthonormality"],
+                     "seconds": {"matrices": t3 - t2, "spectrum_and_checks": t4 - t3}})
+        row["families"][fam] = part
+        c3 = part.get("check3_spectrum_minus_solve_relative")
+        key = "SS" if fam in ODD else "uv"
+        print(f"{fam}: N = {part['N']}, omega from {part['lowest_omega']:+.6f} to {part['highest_omega']:.3e} "
+              f"({part['negative_omegas']} negative); check 3 {'not run' if c3 is None else '%.1e' % max(abs(v) for v in c3)}"
+              + (f"; check 1 {part['check1_d_quadrature_error']:.1e}, check 2 {part['check2_J_quadrature_d_relative']:.1e}"
+                 if fam in EVEN else "")
+              + f"; closure of {key} {part['closure'][key]:.5f} of {part['direct'][key]:.5f}; seconds "
+              f"{t3 - t2:.0f} + {t4 - t3:.0f}", flush=True)
+    if set(row["families"]) == set(ODD + EVEN):
+        row["trk"] = trk
+        row["closure"] = closures(row)
+        row["kgrid"], row["kPt"] = KGRID, [float(x) for x in kpt(row, KGRID)]
+        ref = row["families"]["Po"]["reference"]
+        print(f"norm check {row['norm_check']:.1e}; <L^2> - 2 = {L2 - 2:.1e}; Thomas-Reiche-Kuhn {trk:.8f} (2)")
+        print("closures against the moments of the same state:  "
+              + ";  ".join(f"{k} {row['closure'][k]:.6f} of {row['moments'][k]:.6f}" for k in ("G3", "F3", "A3")))
+        print(f"reference state in 3P^o: pseudostate {ref['index']} at omega = {ref['omega']:+.3e}, overlap "
+              f"{ref['overlap']:.9f}, weight in <t|t> {ref['weight_tt']:.1e}, in <S|S> {ref['weight_SS']:.1e}, "
+              f"W_ref = {ref['W']:.1e}")
+    row["seconds"]["total"] = time.time() - t0
+    print(f"total {row['seconds']['total']:.0f} s", flush=True)
+    if args.out:
+        pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        pathlib.Path(args.out).write_text(json.dumps(row) + "\n")
+    return row
+
+
+# ------------------------------------------------------------------------------------------------
+# Reading a stored row
+# ------------------------------------------------------------------------------------------------
+def _arr(part, *keys):
+    return (np.array(part[k], float) for k in keys)
+
+
+def weights(row, drop_reference=False):
+    """(omega_n, W_n) over the six families: kPt(k) = k sum_n W_n/(omega_n + k). drop_reference: without the
+    pseudostate of the 3P^o family that is the reference state itself (docstring, (b))."""
+    om, W = [], []
+    for fam, part in row["families"].items():
+        o = np.array(part["omegas"], float)
+        if fam in ODD:
+            (sg,) = _arr(part, "sigma")
+            w = -0.3 * sg**2
+            if fam == "Po" and drop_reference:
+                w[part["reference"]["index"]] = 0.0
+        else:
+            au, av = _arr(part, "alpha_u", "alpha_v")
+            w = 0.2 * au * av
+        om.append(o)
+        W.append(w)
+    return np.concatenate(om), np.concatenate(W)
+
+
+def kpt(row, ks, drop_reference=False):
+    """kPt(k) of a stored row (not at a pole k = -omega of the 3S^e family)."""
+    om, W = weights(row, drop_reference)
+    ks = np.atleast_1d(np.asarray(ks, float))
+    return ks * np.sum(W / (om + ks[:, None]), axis=1)
+
+
+def pv_kernel(om, K):
+    """PV int_0^K k dk/(omega + k) = K - omega ln|1 + K/omega| for either sign of omega; K at omega = 0."""
+    import el2_p_pl2
+    om = np.asarray(om, float)
+    tiny = np.abs(om) < 1e-200
+    return np.where(tiny, K, el2_p_pl2.pv_kernel(np.where(tiny, 1.0, om), K))
+
+
+def low_integral(row, K, drop_reference=False):
+    """The principal value of int_0^K kPt dk of a stored row, in closed form."""
+    om, W = weights(row, drop_reference)
+    return float(np.sum(W * pv_kernel(om, K)))
+
+
+def closures(row):
+    """Check 4: G_3, F_3, A_3 from the six families' sums, with the row's own <L^2>."""
+    f = row["families"]
+    tt, tS, SS = (sum(f[k]["closure"][name] for k in ODD) for name in ("tt", "tS", "SS"))
+    wd, wv, uv = (sum(f[k]["closure"][name] for k in EVEN) for name in ("wd", "wv", "uv"))
+    return {"G3": -(3 * tt - 2 * wd) / 10 - row["L2"] / 4, "F3": (3 * tS - 2 * wv) / 10, "A3": -(3 * SS - 2 * uv) / 10}
+
+
+def direct_kpt(row, ks):
+    """Check 5, second form: (k^3/10)[3 <t|G|t> - 2 <w|G|d>] minus its own k^2 and k terms, from the same row;
+    it equals kPt only if sigma_n = omega_n tau_n state by state, and it loses digits as k grows."""
+    ks = np.atleast_1d(np.asarray(ks, float))
+    full = np.zeros_like(ks)
+    g, f = 0.0, 0.0
+    for fam, part in row["families"].items():
+        o = np.array(part["omegas"], float)
+        if fam in ODD:
+            sg, ta = _arr(part, "sigma", "tau")
+            full += ks**3 * np.sum(-0.3 * ta**2 / (o + ks[:, None]), axis=1)
+            g += -0.3 * float(np.sum(ta**2))
+            f += 0.3 * float(np.sum(ta * sg))
+        else:
+            aw, bd, av = _arr(part, "alpha_w", "beta_d", "alpha_v")
+            full += ks**3 * np.sum(0.2 * aw * bd / (o + ks[:, None]), axis=1)
+            g += 0.2 * float(np.sum(aw * bd))
+            f += -0.2 * float(np.sum(aw * av))
+    return full - g * ks**2 - f * ks
+
+
+def constants():
+    """(c, cu): our large-k constants of P_L3 for 2^3P and their u: A_3 of rule A3P (run 13), B_3, C_3, D_3 of
+    rule D3 (run 5), G_3 of rule G3P (run 12), F_3 of rule F3 (run 2)."""
+    a3 = json.loads((HERE / "el3_a3_23P.json").read_text())["rule"]
+    d3 = json.loads((HERE / "el3_d3_23P.json").read_text())
+    g3 = json.loads((HERE / "el2_a2_g3_23P.json").read_text())["rules"]["G3"]
+    f3 = json.loads((HERE / "el3_f3.json").read_text())["2^3P"]["F3"]
+    c = {"A3": a3["value"], "B3": d3["B3"]["value"], "C3": d3["C3"]["value"], "D3": d3["D3"]["value"],
+         "G3": g3["value"], "F3": f3["value"]}
+    cu = {"A3": a3["u"], "B3": d3["B3"]["u"], "C3": d3["C3"]["u"], "D3": d3["D3"]["u"], "G3": g3["u"], "F3": f3["u"]}
+    return c, cu
+
+
+def checks(row):
+    """The largest of each built-in check over the families, and the reference state's numbers."""
+    fam = row["families"]
+    c3 = [p.get("check3_spectrum_minus_solve_relative") for p in fam.values()]
+    out = {"norm": abs(row["norm_check"]), "L2": abs(row["L2"] - 2), "split": row["split_error"],
+           "check1": max(fam[k]["check1_d_quadrature_error"] for k in EVEN if k in fam),
+           "check2": max(fam[k]["check2_J_quadrature_d_relative"] for k in EVEN if k in fam),
+           "check3": None if any(v is None for v in c3) else max(abs(x) for v in c3 for x in v),
+           "orthonormality": max(p["orthonormality"] for p in fam.values()),
+           "negative_omegas": {k: p["negative_omegas"] for k, p in fam.items()}}
+    if "trk" in row:
+        out["trk"] = row["trk"]
+    if "Po" in fam:
+        out["reference"] = {k: fam["Po"]["reference"][k] for k in ("omega", "overlap", "weight_SS", "W")}
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
+# Steps between rows (differences only; no value)
+# ------------------------------------------------------------------------------------------------
+def step(row, base, Ks=(100, 300, 1000, 2000, 3000)):
+    """What a change of basis does: the change of kPt on the grid and of (2/3 pi) PV int_0^K kPt dk
+    (alpha^7 m; the change of E0(K) for one state and one set of constants). No value of E_L3."""
+    ks = np.array(KGRID)
+    return {"kPt": [float(v) for v in (kpt(row, ks) - kpt(base, ks))],
+            "E0": {K: PREF * (low_integral(row, K) - low_integral(base, K)) for K in Ks}}
+
+
+def fitted_step(row, base, form="LW", grid="G9"):
+    """The change of a fitted limit between two rows of one state: the fit of the DIFFERENCE of their low
+    integrals (a least-squares fit is linear in its data; el2_p_pl2.fit's forms). No E0 and no value."""
+    import el2_p_pl2
+    Ks = np.array(GRIDS[grid], float)
+    y = np.array([PREF * (low_integral(row, K) - low_integral(base, K)) for K in Ks])
+    return el2_p_pl2.fit(Ks, y, form)[0]
+
+
+def describe(r):
+    fam = r["families"]
+    return (f"state Omega = {r['omega_s']}, bulk Omega = {r['omega']}"
+            + (f" (by family {r['omega_family']})" if r.get("omega_family") else "")
+            + (f", rungs {r['rungs'][0]} to {r['rungs'][-1]} ({len(r['rungs'])}) at rung Omega = {r['rung_omega']}"
+               if r["rungs"] else ", no rungs")
+            + (f" (by family {r['rung_omega_family']})" if r.get("rung_omega_family") else "")
+            + f", q1 on the 3P^o rungs to {r['po_d_omega']}"
+            + (f", spectators {r['spectators']}" if list(r["spectators"]) != list(SPECTATORS) else "")
+            + f", order {r['order']}; N = " + " + ".join(f"{fam[k]['N']}" for k in fam))
+
+
+def steps_table(base_file, files, out=None):
+    Ks = (100, 300, 1000, 2000, 3000)
+    base = json.loads(pathlib.Path(base_file).read_text())
+    bname = pathlib.Path(base_file).stem
+    rows = [(pathlib.Path(f).stem, json.loads(pathlib.Path(f).read_text())) for f in files]
+    L = ["W3 run 17: steps of kPt(k) of 2^3P (the response of E_L3) between stored rows (el3_p_pl3.py steps).",
+         "Convergence data, estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row,",
+         "nothing compared with a published number.", ""]
+    for name, r in [(bname, base)] + rows:
+        ch = checks(r)
+        L.append(f"{name}: {describe(r)}")
+        L.append(f"   norm {ch['norm']:.1e}; checks 1, 2, 3: {ch['check1']:.1e}, {ch['check2']:.1e}, "
+                 + ("not run" if ch["check3"] is None else f"{ch['check3']:.1e}")
+                 + f"; Thomas-Reiche-Kuhn {r['trk']:.8f}; closures G3 {r['closure']['G3']:.6f}, F3 {r['closure']['F3']:.5f}, "
+                 f"A3 {r['closure']['A3']:.4f} (moments {r['moments']['G3']:.6f}, {r['moments']['F3']:.5f}, {r['moments']['A3']:.4f})")
+        ref = ch["reference"]
+        L.append(f"   reference state in 3P^o: omega {ref['omega']:+.2e}, overlap {ref['overlap']:.9f}, W_ref {ref['W']:.1e} "
+                 f"((2/3 pi) W_ref K at K = 3000: {PREF * ref['W'] * 3000:.1e})")
+    L += ["", f"change of kPt(k) from {bname}", "%-28s" % "row" + "".join("%11g" % k for k in KGRID)]
+    st = {name: step(r, base, Ks) for name, r in rows}
+    for name, _ in rows:
+        L.append("%-28s" % name + "".join("%11.2e" % v for v in st[name]["kPt"]))
+    L += ["", f"change of (2/3 pi) PV int_0^K kPt dk from {bname} (alpha^7 m)", "%-28s" % "row" + "".join("%11g" % K for K in Ks)]
+    for name, _ in rows:
+        L.append("%-28s" % name + "".join("%+11.5f" % st[name]["E0"][K] for K in Ks))
+    L += ["", f"change of a fitted limit from {bname} (alpha^7 m): the fit of the difference of the two rows' low integrals",
+          "%-28s" % "row" + "".join("%11s" % f"{form} on {grid}" for form, grid in FITS)]
+    for name, r in rows:
+        st[name]["fitted"] = {f"{form} on {grid}": fitted_step(r, base, form, grid) for form, grid in FITS}
+        L.append("%-28s" % name + "".join("%+11.5f" % v for v in st[name]["fitted"].values()))
+    text = "\n".join(L) + "\n"
+    print(text)
+    if out:
+        with open(out, "a") as fh:
+            fh.write(text + "\n")
+    return st
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--omega-s", type=int, default=4, help="Omega of the 2^3P state")
+    b.add_argument("--omega", type=int, default=3, help="Omega of the bulk sets")
+    b.add_argument("--omega-family", nargs="*", default=[], help="pairs: family Omega, e.g. Po 4 Se 4")
+    b.add_argument("--rungs", nargs="*", default=["5", "10", "20", "40", "80", "160"])
+    b.add_argument("--rung-omega", type=int, default=1)
+    b.add_argument("--rung-omega-family", nargs="*", default=[], help="pairs: family Omega of its rungs, e.g. Se 2")
+    b.add_argument("--po-d-omega", type=int, default=1, help="the d-wave vector q1 on the 3P^o rungs (-1: none)")
+    b.add_argument("--spectator", action="append", default=[], help="one more spectator exponent on the rungs")
+    b.add_argument("--families", nargs="*", help="only these families (a partial row: no closures, no kPt)")
+    b.add_argument("--order", type=int, default=8)
+    b.add_argument("--plain", action="store_true", help="quadrature.symmetric_rule, as el3_p_sym.py's rows")
+    b.add_argument("--chunk", type=int, default=10000)
+    b.add_argument("--workers", type=int, default=2)
+    b.add_argument("--check3-prec", type=int, default=512, help="bits of the solves of check 3 (0: skip it)")
+    b.add_argument("--out")
+    t = sub.add_parser("steps")
+    t.add_argument("base")
+    t.add_argument("files", nargs="+")
+    t.add_argument("--out", help="append the table to this file")
+    args = ap.parse_args()
+    if args.cmd == "build":
+        build(args)
+    else:
+        steps_table(args.base, args.files, args.out)
+
+
+if __name__ == "__main__":
+    main()

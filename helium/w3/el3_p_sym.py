@@ -229,11 +229,17 @@ def _project(basis, x1, x2, phi, phit, src, w):
     return out
 
 
-def source_rows(state, bases, order=8, chunk=20000, limit=None):
+def source_rows(state, bases, order=8, chunk=20000, limit=None, rule=None):
     """The norm, the directly integrated norms of the three parts of t and of S (with their factors), and the
-    source vectors of t and S on each family's basis. `bases`: {family: [(kind, Primitive)]}."""
+    source vectors of t and S on each family's basis. `bases`: {family: [(kind, Primitive)]}.
+    rule (run 17, for el3_p_pl3.py): the points and weights (r1, r2, r12, w) in place of
+    quadrature.symmetric_rule(order), e.g. el2_helium.steep_rule or a slice of one. Also new in run 17: the
+    vector of the reference state itself on the 3P^o basis, vectors['psi']['Po'] = sum_m <B_N,m|psi_m>."""
     ev = Evaluator2(state.float_coefficients())
-    r1, r2, r, wq, *_ = qd.symmetric_rule(order)
+    if rule is None:
+        r1, r2, r, wq, *_ = qd.symmetric_rule(order)
+    else:
+        r1, r2, r, wq = rule[:4]
     if limit:
         r1, r2, r, wq = r1[:limit], r2[:limit], r[:limit], wq[:limit]
     out = {"norm": 0.0, "points": int(r1.size), "tt": 0.0, "SS": 0.0, "tS": 0.0, "split_error": 0.0,
@@ -242,6 +248,8 @@ def source_rows(state, bases, order=8, chunk=20000, limit=None):
     direct.update({name: dict.fromkeys(EVEN, 0.0) for name in VECTOR_PAIRS})
     vec = {name: {fam: np.zeros(len(b)) for fam, b in bases.items() if (fam in FACTOR) == (name in ("t", "S"))}
            for name in ("t", "S", "w", "d", "u", "v")}
+    if "Po" in bases:
+        vec["psi"] = {"Po": np.zeros(len(bases["Po"]))}
     for s in range(0, r1.size, chunk):
         sl = slice(s, s + chunk)
         psi, grad, hess = cartesian_derivatives(ev, "P", r1[sl], r2[sl], r[sl])
@@ -280,6 +288,8 @@ def source_rows(state, bases, order=8, chunk=20000, limit=None):
             if fam in FACTOR:
                 vec["t"][fam] += _project(basis, x1, x2, phi, phit, _sources(fam, *pt), ww)
                 vec["S"][fam] += _project(basis, x1, x2, phi, phit, _sources(fam, *pS), ww)
+                if fam == "Po":
+                    vec["psi"][fam] += _project(basis, x1, x2, phi, phit, psi, ww)
             else:                                       # the basis tensor picks its own part of the 3 x 3 source
                 for name in ("w", "d", "u", "v"):
                     vec[name][fam] += _project(basis, x1, x2, phi, phit, V[name].reshape(n, 9), ww)

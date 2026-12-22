@@ -1,0 +1,266 @@
+"""W3 run 17: the response driver of E_L3 of 2^3P (helium/w3/el3_p_pl3.py).
+
+The tests read stored rows and made-up rows; none forms an E0(K), a fit of a row or a value of E_L3, and none
+compares anything with a published number. Two tests build small rows and are marked slow.
+"""
+import argparse
+import json
+import math
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+for sub in ("helium/w3", "helium/wavefunctions", "helium/checks/h5", "helium/w2"):
+    sys.path.insert(0, str(ROOT / sub))
+import el3_p_pl3 as drv  # noqa: E402
+
+ROWS = ROOT / "helium/w3/el3_p_pl3_rows"
+SYM_ROWS = ROOT / "helium/w3/el3_p_sym_rows"
+
+
+def made_up_row():
+    rng = np.random.default_rng(7)
+    fam = {}
+    for name, n in (("Po", 5), ("Do", 4), ("Fo", 6)):
+        om = np.sort(rng.uniform(0.05, 50.0, n))
+        if name == "Po":
+            om[0] = 3e-3          # the reference pseudostate (nearer zero in a real row)
+        sg = rng.normal(size=n)
+        ta = sg / om
+        part = {"omegas": om.tolist(), "sigma": sg.tolist(), "tau": ta.tolist(),
+                "closure": {"tt": float(ta @ ta), "tS": float(ta @ sg), "SS": float(sg @ sg)}}
+        if name == "Po":
+            part["reference"] = {"index": 0, "omega": 3e-3, "overlap": 0.999999, "weight_SS": float(sg[0]**2),
+                                 "W": float(-0.3 * sg[0]**2)}
+        fam[name] = part
+    for name, n in (("Se", 4), ("Pe", 3), ("De", 5)):
+        om = np.sort(rng.uniform(0.05, 50.0, n))
+        if name == "Se":
+            om[0] = -0.042
+        aw, bd = rng.normal(size=n), rng.normal(size=n)
+        au, av = om * aw, om * bd
+        fam[name] = {"omegas": om.tolist(), "alpha_u": au.tolist(), "alpha_v": av.tolist(), "alpha_w": aw.tolist(),
+                     "beta_d": bd.tolist(),
+                     "closure": {"wd": float(aw @ bd), "wv": float(aw @ av), "uv": float(au @ av), "ud": float(au @ bd)}}
+    return {"families": fam, "L2": 2.0, "omega_s": 4}
+
+
+def test_weights_and_kpt_of_a_made_up_row():
+    row = made_up_row()
+    om, W = drv.weights(row)
+    assert om.size == W.size == 27
+    # by hand: -(3/10) sigma^2 for the odd families, +(2/10) alpha_u alpha_v for the even ones
+    by_hand = 0.0
+    k = 7.0
+    for name, part in row["families"].items():
+        o = np.array(part["omegas"])
+        if name in drv.ODD:
+            by_hand += k * np.sum(-0.3 * np.array(part["sigma"])**2 / (o + k))
+        else:
+            by_hand += k * np.sum(0.2 * np.array(part["alpha_u"]) * np.array(part["alpha_v"]) / (o + k))
+    assert abs(drv.kpt(row, [k])[0] - by_hand) < 1e-13 * abs(by_hand)
+    # the closure of A_3 is the sum of the weights, and the limit of kPt
+    assert abs(drv.closures(row)["A3"] - W.sum()) < 1e-12 * abs(W).sum()
+    assert abs(drv.kpt(row, [1e12])[0] - W.sum()) < 1e-9 * abs(W).sum()
+    # drop_reference removes exactly the term of the reference pseudostate
+    ref = row["families"]["Po"]["reference"]
+    diff = drv.kpt(row, [k])[0] - drv.kpt(row, [k], drop_reference=True)[0]
+    assert abs(diff - k * ref["W"] / (ref["omega"] + k)) < 1e-13
+
+
+def test_direct_form_equals_kpt_when_the_identity_holds():
+    # the made-up row has sigma = omega tau, alpha_u = omega alpha_w, alpha_v = omega beta_d state by state,
+    # so (k^3/10)[3 <t|G|t> - 2 <w|G|d>] minus its k^2 and k terms is kPt (the operator identity of the docstring)
+    row = made_up_row()
+    ks = np.array([0.3, 1.0, 4.0])
+    a, b = drv.direct_kpt(row, ks), drv.kpt(row, ks)
+    assert np.max(np.abs(a - b)) < 1e-9 * np.max(np.abs(b))
+    # and a wrong factor is seen
+    row["families"]["Fo"]["tau"] = (1.01 * np.array(row["families"]["Fo"]["tau"])).tolist()
+    assert np.max(np.abs(drv.direct_kpt(row, ks) - b)) > 1e-5 * np.max(np.abs(b))
+
+
+def test_principal_value_of_the_low_integral():
+    mp = pytest.importorskip("mpmath")
+    mp.mp.dps = 30
+    for om in (-0.042, 3e-6, 0.7, 40.0):
+        for K in (0.5, 30.0, 2000.0):
+            if om < 0:      # principal value: split symmetrically around the pole
+                pole = -om
+                eps = mp.mpf(10) ** -12
+                f = lambda k: k / (om + k)                                   # noqa: E731
+                exact = mp.quad(f, [0, pole / 2, pole - eps]) + mp.quad(f, [pole + eps, 2 * pole, K / 2 + pole, K])
+            else:
+                exact = mp.quad(lambda k: k / (om + k), mp.linspace(0, K, 12))
+            got = float(drv.pv_kernel(np.array([om]), K)[0])
+            assert abs(got - float(exact)) < 5e-9 * max(K, 1.0), (om, K)
+    assert float(drv.pv_kernel(np.array([0.0]), 10.0)[0]) == 10.0
+    # the derivative of the closed form is kPt (away from the pole)
+    row = made_up_row()
+    for K in (0.5, 30.0, 700.0):
+        h = 1e-4 * K
+        num = (drv.low_integral(row, K + h) - drv.low_integral(row, K - h)) / (2 * h)
+        assert abs(num - drv.kpt(row, [K])[0]) < 1e-6 * abs(drv.kpt(row, [K])[0])
+
+
+def test_steps_are_linear_and_vanish_for_equal_rows():
+    base, row, third = made_up_row(), made_up_row(), made_up_row()
+    assert all(v == 0 for v in drv.step(base, row)["kPt"])
+    assert drv.fitted_step(row, base) == 0
+    row["families"]["Fo"]["sigma"] = (1.001 * np.array(row["families"]["Fo"]["sigma"])).tolist()
+    third["families"]["De"]["alpha_u"] = (1.002 * np.array(third["families"]["De"]["alpha_u"])).tolist()
+    for form, grid in drv.FITS:
+        a = drv.fitted_step(row, base, form, grid)
+        b = drv.fitted_step(third, row, form, grid)
+        c = drv.fitted_step(third, base, form, grid)
+        assert abs(a + b - c) < 1e-9 * (abs(a) + abs(b) + 1e-30)
+
+
+def test_families_are_el3_p_sym_families_and_one_option_moves_one_family():
+    import el3_p_sym as sym
+    rungs = ("5", "10", "20", "40", "80", "160")
+    fam = drv.families(3, rungs)
+    # the six-family row of run 16 (el3_p_sym_rows/S4_O3_n8_rungs_d1.json) has these sizes
+    stored = json.loads((SYM_ROWS / "S4_O3_n8_rungs_d1.json").read_text())
+    assert {k: len(v) for k, v in fam.items()} == {k: v["N"] for k, v in stored["families"].items()}
+    for name, basis in fam.items():
+        assert basis == sym.family_basis(name, 3, rungs=rungs, rung_omega=1, po_d_omega=1 if name == "Po" else None)
+    one = drv.families(3, rungs, rung_omega_family={"Se": 2})
+    assert [k for k in fam if len(one[k]) != len(fam[k])] == ["Se"]
+    two = drv.families(3, rungs, omega_family={"Fo": 4})
+    assert [k for k in fam if len(two[k]) != len(fam[k])] == ["Fo"]
+    none = drv.families(3, rungs, po_d_omega=-1)
+    assert all(kind == "1" for kind, _ in none["Po"]) and any(kind == "q1" for kind, _ in fam["Po"])
+    more = drv.families(3, rungs, spectators=("3/5", "2", "5/2"))
+    assert all(len(more[k]) > len(fam[k]) for k in fam)
+
+
+def test_add_sums_everything_but_the_split_error():
+    a = {"norm": 1.0, "split_error": 3e-16, "direct": {"tt": {"Po": 1.0}}, "vectors": {"t": {"Po": np.array([1.0, 2.0])}}}
+    b = {"norm": 2.0, "split_error": 1e-16, "direct": {"tt": {"Po": 0.5}}, "vectors": {"t": {"Po": np.array([0.5, 0.5])}}}
+    c = drv._add(a, b)
+    assert c["norm"] == 3.0 and c["split_error"] == 3e-16 and c["direct"]["tt"]["Po"] == 1.5
+    assert c["vectors"]["t"]["Po"].tolist() == [1.5, 2.5]
+
+
+def test_constants_are_our_rule_values():
+    c, cu = drv.constants()
+    a3 = json.loads((ROOT / "helium/w3/el3_a3_23P.json").read_text())["rule"]
+    assert c["A3"] == a3["value"] and cu["A3"] == a3["u"]
+    assert set(c) == set(cu) == {"A3", "B3", "C3", "D3", "G3", "F3"}
+    assert c["B3"] > 0 > c["C3"] and c["D3"] > 1000 and abs(c["G3"]) < 0.1 and abs(c["F3"] - 2.08) < 0.01
+
+
+def stored_rows():
+    return sorted(ROWS.glob("*.json"))
+
+
+@pytest.mark.parametrize("path", stored_rows(), ids=lambda p: p.stem)
+def test_stored_rows_pass_their_built_in_checks(path):
+    row = json.loads(path.read_text())
+    ch = drv.checks(row)
+    assert row["driver"] == "el3_p_pl3.py" and "no value" in row["label"]
+    assert ch["norm"] < 1e-7 and ch["L2"] < 1e-10 and ch["split"] < 1e-12
+    # the plain rule (kept only for the row that repeats run 16's) is less exact on the steep functions
+    assert ch["check1"] < (1e-6 if row["plain_rule"] else 1e-7) and ch["check2"] < (3e-6 if row["plain_rule"] else 1e-6)
+    assert ch["check3"] is not None and ch["check3"] < 1e-7
+    assert ch["orthonormality"] < 1e-100
+    # 2^3S below 2^3P: one negative omega, in the 3S^e family, and none elsewhere
+    assert ch["negative_omegas"] == {"Po": 0, "Do": 0, "Fo": 0, "Se": 1, "Pe": 0, "De": 0}
+    assert -0.0425 < row["families"]["Se"]["lowest_omega"] < -0.0415
+    # the reference state inside the 3P^o family: found, and without weight
+    ref = row["families"]["Po"]["reference"]
+    assert ref["overlap"] > 0.99999 and abs(ref["omega"]) < 1e-4 and abs(ref["closure_psi"] - 1) < 1e-4
+    assert ref["weight_SS"] < 1e-7 and abs(drv.PREF * ref["W"] * 3000) < 1e-4
+    # the stored kPt is the reading function's
+    assert np.allclose(drv.kpt(row, row["kgrid"]), row["kPt"], rtol=1e-12, atol=0)
+    # every family's closure of <t|t> and <S|S> lies below its own part (a norm) and holds most of it
+    for name in drv.ODD:
+        part = row["families"][name]
+        for key in ("tt", "SS"):
+            assert part["closure"][key] <= part["direct"][key] * (1 + 1e-9)
+        assert part["closure"]["tt"] > 0.99 * part["direct"]["tt"]
+    # the closures tend to the moments of the same state (G_3 is a small difference of large numbers)
+    assert abs(row["closure"]["G3"] - row["moments"]["G3"]) < 5e-3
+    assert abs(row["closure"]["F3"] / row["moments"]["F3"] - 1) < 0.05
+    assert 0.8 < row["closure"]["A3"] / row["moments"]["A3"] <= 1.0 + 1e-9
+    assert abs(row["trk"] - 2) < 0.01
+    # kPt rises in magnitude toward its closure and never passes it
+    k = np.array(row["kPt"])
+    assert np.all(np.diff(k) < 0) and abs(k[-1]) < abs(row["closure"]["A3"])
+
+
+def test_plain_row_gives_run_16s_closure_row_again():
+    """The row S4_O3_r160_plain has the basis, the state and the points of el3_p_sym.py's stored six-family row
+    (run 16). There the closures are a G^-1 b by 512-bit solves; here they are sums over the pseudostates of a
+    double-precision diagonalization. The moments (direct integrals) must agree to rounding."""
+    path = ROWS / "S4_O3_r160_plain.json"
+    if not path.exists():
+        pytest.skip("row not stored")
+    row = json.loads(path.read_text())
+    old = json.loads((SYM_ROWS / "S4_O3_n8_rungs_d1.json").read_text())
+    assert row["points"] == old["points"] and row["plain_rule"]
+    for key in ("tt", "tS", "SS", "wd", "wv", "uv"):
+        assert abs(row["total"][key] / old["total"][key] - 1) < 1e-11
+    for name, part in row["families"].items():
+        assert part["N"] == old["families"][name]["N"]
+        for key, val in part["closure"].items():
+            ref = old["families"][name]["closure"][key]
+            scale = max(abs(old["families"][name]["direct"][key]), abs(ref))
+            assert abs(val - ref) < 2e-8 * scale, (name, key, val, ref)
+    for key in ("G3", "F3", "A3"):
+        assert abs(row["closure"][key] - old["constants_closure"][key]) < 1e-7 * max(1.0, abs(old["constants_closure"][key]))
+
+
+def build_args(**kw):
+    base = dict(omega_s=4, omega=1, omega_family=[], rungs=["5"], rung_omega=1, rung_omega_family=[], po_d_omega=0,
+                spectator=[], families=None, order=6, plain=False, chunk=10000, workers=1, check3_prec=256, out=None)
+    base.update(kw)
+    return argparse.Namespace(**base)
+
+
+@pytest.mark.slow
+def test_a_small_row_built_here_passes_its_checks_and_agrees_with_the_closure_solves():
+    import el2_helium as el2
+    import el2_pl2
+    import el3_p_sym as sym
+    from states import solve_state
+    row = drv.build(build_args())
+    ch = drv.checks(row)
+    assert ch["norm"] < 1e-7 and ch["check1"] < 1e-7 and ch["check3"] < 1e-9
+    assert ch["negative_omegas"]["Se"] == 1 and sum(ch["negative_omegas"].values()) == 1
+    assert ch["reference"]["overlap"] > 0.999
+    # the same closures by el3_p_sym's route (512-bit solves with the exact overlap) on the same rule
+    st = solve_state("2^3P", 4)
+    bases = drv.families(1, ["5"], 1, 0)
+    rule = el2.steep_rule(6, el2_pl2.steep_radii(["5", "2"]))
+    src = drv.sources(st, bases, rule, workers=2)
+    assert abs(src["norm"] / (3 * drv.TWO_PI2 * float(st.s.mid())) - 1 - row["norm_check"]) < 1e-12
+    for name, basis in bases.items():
+        which = sym.SYMMETRIC_PAIRS if name in sym.FACTOR else sym.VECTOR_PAIRS
+        vectors = {k: src["vectors"][k][name] for k in {x for pair in which.values() for x in pair}}
+        found = sym.closures(name, sym.exact_overlap(name, basis), vectors, which,
+                             contraction=sym.contraction_of(name, basis))
+        for key in row["families"][name]["closure"]:
+            assert abs(found[key] / src["norm"] - row["families"][name]["closure"][key]) < 1e-9 * max(
+                1.0, abs(row["families"][name]["direct"][key])), (name, key)
+
+
+@pytest.mark.slow
+def test_sources_on_two_workers_equal_the_serial_ones():
+    import quadrature as qd
+    from states import solve_state
+    st = solve_state("2^3P", 4)
+    bases = drv.families(1, ["5"], 1, 0)
+    rule = tuple(a[:60000] for a in qd.symmetric_rule(6)[:4])
+    one = drv.sources(st, bases, rule, workers=1)
+    two = drv.sources(st, bases, rule, workers=2, chunk=7000)
+    assert one["points"] == two["points"] == 60000
+    for key in ("norm", "tt", "SS", "tS", "wd", "uv", "L2"):
+        assert abs(one[key] - two[key]) < 1e-11 * abs(one[key])
+    for name, per in one["vectors"].items():
+        for fam, v in per.items():
+            assert np.max(np.abs(v - two["vectors"][name][fam])) < 1e-10 * np.max(np.abs(v))
