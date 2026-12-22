@@ -315,6 +315,54 @@ def primitive_coefficients(M, Yc, prec=512):
         flint.ctx.prec = old
 
 
+EDGES = [1e-3, 3e-3, 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, 50, 70, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 3000]
+
+
+def gl_grid(edges=EDGES, n=5):
+    """Gauss-Legendre nodes for int_0^K f(k) dk at every K of `edges`: one panel [0, edges[0]] in k, then one
+    panel in ln k between neighbouring edges. Returns (k, w, last) with
+    sum(w[:last[j]] * f(k[:last[j]])) ~ int_0^edges[j] f dk."""
+    x, wx = np.polynomial.legendre.leggauss(n)
+    ks, ws, last = list(0.5 * edges[0] * (x + 1)), list(0.5 * edges[0] * wx), [n]
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        a, b = math.log(lo), math.log(hi)
+        k = np.exp(0.5 * (b - a) * x + 0.5 * (b + a))
+        ks += list(k)
+        ws += list(0.5 * (b - a) * wx * k)                             # dk = k dt
+        last.append(len(ks))
+    return np.array(ks), np.array(ws), last
+
+
+def _closed(x):
+    """ln(1 + x) + 1/(1 + x) - 1 = int_0^x t/(1 + t)^2 dt, without the cancellation at small x (the series
+    x^2/2 - 2 x^3/3 + 3 x^4/4 - ... below 0.01). The first version of `low_integrals` used the plain formula; its
+    rounding, times omega^2, showed as 7e-6 in the guard at K = 0.001 (run 10, NOTES.md 18g)."""
+    x = np.asarray(x, float)
+    xs = np.minimum(x, 0.01)
+    series = sum((-1) ** n * (n - 1) / n * xs**n for n in range(2, 12))
+    return np.where(x < 0.01, series, np.log1p(x) + 1 / (1 + x) - 1)
+
+
+def low_integrals(row):
+    """F_ver(K) = int_0^K k P_ver dk at the edges of a row built with --gl, by its Gauss-Legendre weights; and
+    the same quadrature on two pieces whose integral is known in closed form from the pseudostates,
+    int_0^K k sum_n beta_n^2 f_n/(omega_n + k)^2 dk = sum_n beta_n^2 f_n [ln(1 + K/omega_n) + omega_n/(omega_n + K) - 1]
+    with f_n = omega_n^2 (the square term) and f_n = 1 (<u|u>): the guards of the k quadrature (relative)."""
+    g = row["gl"]
+    k, w = np.array(row["k"]), np.array(g["weights"])
+    om, be = np.array(row["omegas"]), np.array(row["beta"])
+    kp = np.array(row["k_P_ver"])
+    out = {"K": g["edges"], "F_ver": [], "guard_square": [], "guard_uu": []}
+    sq = k * np.sum((be[None, :] * om[None, :] / (om[None, :] + k[:, None]))**2, axis=1)
+    uu = k * np.sum((be[None, :] / (om[None, :] + k[:, None]))**2, axis=1)
+    for K, m in zip(g["edges"], g["last"]):
+        closed = _closed(K / om)
+        out["F_ver"].append(float(np.sum(w[:m] * kp[:m])))
+        out["guard_square"].append(float(np.sum(w[:m] * sq[:m]) / np.sum(be**2 * om**2 * closed) - 1))
+        out["guard_uu"].append(float(np.sum(w[:m] * uu[:m]) / np.sum(be**2 * closed) - 1))
+    return out
+
+
 def assemble(ks, omegas, beta, exact, sums, qy_w, Y, s, energy, e4, p2_exact, charge=Z):
     """P_ver(k) on the grid from the exact pieces and the pointwise H_B sums. Returns a dict of lists.
     exact: {"V": V', "W": W'} whitened; beta = Y^T M b; qy_w = M qy (whitened)."""
@@ -385,7 +433,12 @@ def build(args):
     vals, Y = np.linalg.eigh(Hw)
     omegas = vals - energy
     beta = Y.T @ bw
-    ks = np.array(args.kgrid if args.kgrid else KGRID, float)
+    gl = None
+    if getattr(args, "gl", None):
+        ks, gw, last = gl_grid(n=args.gl)
+        gl = {"edges": EDGES, "n": args.gl, "weights": [float(v) for v in gw], "last": last}
+    else:
+        ks = np.array(args.kgrid if args.kgrid else KGRID, float)
     amp = -beta[None, :] / (omegas[None, :] + ks[:, None])
     C = primitive_coefficients(M, Y @ amp.T)
     t2 = time.time()
@@ -416,7 +469,15 @@ def build(args):
            "N_P": NP, "order": args.order, "points": npts, "reach": args.reach, "orthonormality": ortho,
            "max_abs_C": float(np.max(np.abs(C))), "checks": checks,
            "hb_sums": {name: [float(v) for v in 3 / s * sums[name]] for name in NAMES if name.startswith("hb")},
-           "seconds": {"matrices": t1 - t0, "pseudostates": t2 - t1, "pointwise": t3 - t2}, **res}
+           "seconds": {"matrices": t1 - t0, "pseudostates": t2 - t1, "pointwise": t3 - t2}, **res,
+           "omegas": [float(v) for v in omegas], "beta": [float(v) for v in beta]}
+    if gl:
+        row["gl"] = gl
+        row["low_integrals"] = low_integrals(row)
+        print("  F_ver(K) = int_0^K k P_ver dk at K = 100, 300, 1000, 3000:",
+              [round(row["low_integrals"]["F_ver"][EDGES.index(K)], 6) for K in (100, 300, 1000, 3000)])
+        print("  guards of the k quadrature (largest relative error, square term and <u|u>):",
+              max(abs(v) for v in row["low_integrals"]["guard_square"]), max(abs(v) for v in row["low_integrals"]["guard_uu"]))
     worst = {k: (v if isinstance(v, float) else float(np.max(np.abs(v)))) for k, v in checks.items()}
     print("  checks (largest relative difference from the exact matrices over the k grid):", worst, flush=True)
     print(f"  closure of <P^2>: {res['closure_P2']:.9f}; exact: {p2_exact:.9f}; defect {res['defect_delta']:.2e}")
@@ -435,6 +496,7 @@ def table(files, out=None):
     import flint
     import hydrogen_el as hel
     rows = [json.loads(pathlib.Path(f).read_text()) for f in files]
+    rows = [r for r in rows if "gl" not in r]                # rows on Gauss-Legendre nodes: see low_integrals
     rows.sort(key=lambda r: (r["omega_s"], r["N_P"], r["order"]))
     b1 = float(json.loads((HERE / "el1_a1_23S.json").read_text())["B1_C1"]["B1"]["value"])
     ratio = b1 / (math.sqrt(2) * Z**5)
@@ -529,6 +591,8 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
+    rg = sub.add_parser("reguard")
+    rg.add_argument("files", nargs="+")
     st = sub.add_parser("sum")
     st.add_argument("pwf")
     st.add_argument("ver")
@@ -550,6 +614,7 @@ def main():
     b.add_argument("--chunk", type=int, default=600)
     b.add_argument("--workers", type=int, default=4)
     b.add_argument("--kgrid", type=float, nargs="*")
+    b.add_argument("--gl", type=int, help="Gauss-Legendre nodes per panel of EDGES instead of a k grid; stores F_ver(K)")
     b.add_argument("--out")
     args = ap.parse_args()
     if args.cmd == "check":
@@ -560,6 +625,13 @@ def main():
         table(args.files, args.out)
     elif args.cmd == "sum":
         sum_table(args.pwf, args.ver, args.out)
+    elif args.cmd == "reguard":
+        for f in args.files:                      # recompute F_ver and the guards of stored --gl rows (no new points)
+            row = json.loads(pathlib.Path(f).read_text())
+            row["low_integrals"] = low_integrals(row)
+            pathlib.Path(f).write_text(json.dumps(row) + "\n")
+            li = row["low_integrals"]
+            print(f, "largest guards:", max(abs(v) for v in li["guard_square"]), max(abs(v) for v in li["guard_uu"]))
     else:
         build(args)
 

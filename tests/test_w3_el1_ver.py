@@ -124,3 +124,57 @@ def test_stored_trial_rows_pass_their_checks():
         assert c["b_quadrature_error"] < 1e-7, f.name
         for key in ("uu", "ne", "ee", "T_from_gradients", "T_from_laplacians"):
             assert max(abs(v) for v in c[key]) < 1e-7, (f.name, key)
+
+
+def test_gl_grid_on_a_rational_function():
+    """The k quadrature (one panel in k, then panels in ln k) on a function with the poles of a response."""
+    import math
+    k, w, last = el1_ver.gl_grid(n=5)
+    assert len(k) == last[-1] == 5 * len(el1_ver.EDGES)
+    f = k * (1 / (0.04 + k) ** 2 + 3 / (2 + k) ** 2 + 50 / (300 + k) ** 2)
+    for j, K in enumerate(el1_ver.EDGES):
+        exact = sum(c * (math.log(1 + K / o) + o / (o + K) - 1) for c, o in ((1, 0.04), (3, 2), (50, 300)))
+        assert abs(np.sum(w[:last[j]] * f[:last[j]]) / exact - 1) < 1e-7, K
+
+
+def test_low_integrals_on_a_synthetic_row():
+    """`low_integrals` on a row whose k P_ver is one of the closed-form pieces: F_ver is its closed form."""
+    k, w, last = el1_ver.gl_grid(n=5)
+    om, be = np.array([0.05, 0.7, 9.0, 400.0]), np.array([0.3, -1.0, 0.5, 0.2])
+    kp = k * np.sum((be[None, :] * om[None, :] / (om[None, :] + k[:, None]))**2, axis=1)
+    row = {"k": list(k), "k_P_ver": list(kp), "omegas": list(om), "beta": list(be),
+           "gl": {"edges": el1_ver.EDGES, "n": 5, "weights": list(w), "last": last}}
+    out = el1_ver.low_integrals(row)
+    K = el1_ver.EDGES[-1]
+    closed = float(np.sum(be**2 * om**2 * (np.log1p(K / om) + om / (om + K) - 1)))
+    assert abs(out["F_ver"][-1] / closed - 1) < 1e-7
+    assert max(abs(v) for v in out["guard_square"]) < 1e-7 and max(abs(v) for v in out["guard_uu"]) < 1e-7
+
+
+def test_stored_gl_rows_pass_the_k_quadrature_guards():
+    files = sorted((ROOT / "helium" / "w3" / "el1_ver_rows").glob("*gl*.json"))
+    for f in files:
+        row = json.loads(f.read_text())
+        li = row["low_integrals"]
+        assert max(abs(v) for v in li["guard_square"]) < 1e-6 and max(abs(v) for v in li["guard_uu"]) < 1e-6, f.name
+
+
+def test_estimator_test_identities():
+    """el1_estimator_test.py: every form is recovered exactly from data of its own shape, and for lam = 1 the
+    'helium' is He+ itself, so E0(K) is the exact E_L1(He+) at any K."""
+    import el1_estimator_test as et
+    import el1_tail
+    Ks = np.array(et.GRIDS["G9"], float)
+    x = Ks ** -0.5
+    for form, y in (("L", -41.0 - 6 * x - x**2 * (3 + 2 * np.log(Ks))), ("Q", -41.0 - 6 * x - 3 * x**2 - 7 * x**3),
+                    ("LW", -41.0 - 6 * x - x**2 * (3 + 2 * np.log(Ks)) + 0.01 * Ks / 1000),
+                    ("P", -41.0 - x * (6 + 0.5 * np.log(Ks)) - 3 * x**2),
+                    ("PW", -41.0 - x * (6 + 0.5 * np.log(Ks)) - 3 * x**2 + 0.01 * Ks / 1000),
+                    ("N", -41.0 - x * (6 + 0.5 * np.log(Ks)) - x**2 * (3 + 2 * np.log(Ks)))):
+        E, p, m, res = et.fit(Ks, y, form)
+        assert abs(E + 41.0) < 1e-7 and abs(p - 6) < 1e-5 and res < 1e-9, form
+        assert m is None or abs(m - 0.01) < 1e-7, form
+    assert abs(et.exact_e(1.0) - el1_tail.el1_hydrogen()) < 1e-14
+    assert abs(et.e0(1.0, 100.0) - el1_tail.el1_hydrogen()) < 1e-10
+    c = el1_tail.hydrogen_constants()
+    assert c["A"] == -32.0 and c["C"] == 64.0 and abs(c["B"] - 32 * 2**0.5) < 1e-12

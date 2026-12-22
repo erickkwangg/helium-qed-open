@@ -1,0 +1,83 @@
+W3 run 10: the estimator planned for E_L1 on an exactly known one-electron case (estimates; no helium number)
+lam = 4/Z'^2; 'helium' = the 1s state of charge Z', its tail model = He+(1s) scaled by rho' = lam^-5/2
+
+lam = 1.01 (Z' = 1.9901): exact E = -40.380192;  E0(K) - exact at K = 30, 100, 300, 1000, 3000: -0.29624, -0.27985, -0.23652, -0.18030, -0.13281
+    L on M     E - exact = -0.032074   p = +7.5561                            largest residual 7.2e-05
+    Q on M     E - exact = -0.042001   p = +6.0639                            largest residual 1.4e-04
+    L on lo    E - exact = -0.037191   p = +7.0792                            largest residual 9.5e-05
+    L on hi    E - exact = -0.025371   p = +8.3021                            largest residual 5.5e-05
+    LW on G9   E - exact = -0.047825   p = +6.4852   m = +0.001702 (exact 0)   largest residual 5.2e-05
+    QW on G9   E - exact = -0.061864   p = +5.0494   m = +0.002563 (exact 0)   largest residual 9.1e-05
+    LW on M    E - exact = -0.048341   p = +6.5021   m = +0.001927 (exact 0)   largest residual 1.2e-05
+    LW on hi   E - exact = -0.038772   p = +7.2169   m = +0.001019 (exact 0)   largest residual 7.7e-06
+    L on low9  E - exact = -0.069572   p = +4.9568                            largest residual 5.4e-04
+    LW on low9 E - exact = -0.104464   p = +3.9082   m = +0.016503 (exact 0)   largest residual 1.3e-04
+    P on G9    E - exact = -0.001941   p = -4.9718                            largest residual 2.7e-05
+    N on G9    E - exact = +0.001480   p = -6.4342                            largest residual 9.0e-07
+    PW on G9   E - exact = -0.005167   p = -4.6767   m = +0.000226 (exact 0)   largest residual 8.5e-06
+    P on M     E - exact = -0.001900   p = -5.0044                            largest residual 7.4e-06
+    P on hi    E - exact = -0.000731   p = -5.2188                            largest residual 4.1e-06
+    P on low9  E - exact = -0.015628   p = -3.7375                            largest residual 1.4e-04
+    N on low9  E - exact = +0.001838   p = -6.5902                            largest residual 1.7e-06
+    the first ten variants (no term x ln K): spread 0.079093; largest |E - exact| 0.104464
+    the seven variants with a term x ln K:      spread 0.017466; largest |E - exact| 0.015628
+lam = 1.02 (Z' = 1.9803): exact E = -39.458766;  E0(K) - exact at K = 30, 100, 300, 1000, 3000: -0.57387, -0.54176, -0.45770, -0.34879, -0.25686
+    L on M     E - exact = -0.061967   p = +14.6158                            largest residual 1.4e-04
+    Q on M     E - exact = -0.081153   p = +11.7318                            largest residual 2.6e-04
+    L on lo    E - exact = -0.071852   p = +13.6945                            largest residual 1.8e-04
+    L on hi    E - exact = -0.049017   p = +16.0570                            largest residual 1.1e-04
+    LW on G9   E - exact = -0.092396   p = +12.5469   m = +0.003288 (exact 0)   largest residual 1.0e-04
+    QW on G9   E - exact = -0.119534   p = +9.7714   m = +0.004952 (exact 0)   largest residual 1.8e-04
+    LW on M    E - exact = -0.093394   p = +12.5796   m = +0.003723 (exact 0)   largest residual 2.3e-05
+    LW on hi   E - exact = -0.074905   p = +13.9605   m = +0.001968 (exact 0)   largest residual 1.5e-05
+    L on low9  E - exact = -0.134420   p = +9.5936                            largest residual 1.0e-03
+    LW on low9 E - exact = -0.201846   p = +7.5673   m = +0.031891 (exact 0)   largest residual 2.6e-04
+    P on G9    E - exact = -0.003728   p = -9.5976                            largest residual 5.2e-05
+    N on G9    E - exact = +0.002858   p = -12.4129                            largest residual 1.7e-06
+    PW on G9   E - exact = -0.009937   p = -9.0296   m = +0.000436 (exact 0)   largest residual 1.6e-05
+    P on M     E - exact = -0.003647   p = -9.6605                            largest residual 1.4e-05
+    P on hi    E - exact = -0.001398   p = -10.0731                            largest residual 7.8e-06
+    P on low9  E - exact = -0.030108   p = -7.2190                            largest residual 2.8e-04
+    N on low9  E - exact = +0.003574   p = -12.7201                            largest residual 3.3e-06
+    the first ten variants (no term x ln K): spread 0.152828; largest |E - exact| 0.201846
+    the seven variants with a term x ln K:      spread 0.033682; largest |E - exact| 0.030108
+lam = 0.98 (Z' = 2.0203): exact E = -43.315913;  E0(K) - exact at K = 30, 100, 300, 1000, 3000: +0.65319, +0.61834, +0.52324, +0.39925, +0.29428
+    L on M     E - exact = +0.071315   p = -16.7381                            largest residual 1.6e-04
+    Q on M     E - exact = +0.093359   p = -13.4245                            largest residual 3.0e-04
+    L on lo    E - exact = +0.082690   p = -15.6778                            largest residual 2.1e-04
+    L on hi    E - exact = +0.056411   p = -18.3968                            largest residual 1.2e-04
+    LW on G9   E - exact = +0.106335   p = -14.3570   m = -0.003784 (exact 0)   largest residual 1.2e-04
+    QW on G9   E - exact = +0.137496   p = -11.1700   m = -0.005695 (exact 0)   largest residual 2.0e-04
+    LW on M    E - exact = +0.107485   p = -14.3945   m = -0.004285 (exact 0)   largest residual 2.7e-05
+    LW on hi   E - exact = +0.086207   p = -15.9837   m = -0.002265 (exact 0)   largest residual 1.7e-05
+    L on low9  E - exact = +0.154659   p = -10.9606                            largest residual 1.2e-03
+    LW on low9 E - exact = +0.232187   p = -8.6307   m = -0.036669 (exact 0)   largest residual 3.0e-04
+    P on G9    E - exact = +0.004398   p = +11.0815                            largest residual 6.1e-05
+    N on G9    E - exact = -0.003293   p = +14.3690                            largest residual 2.0e-06
+    PW on G9   E - exact = +0.011651   p = +10.4180   m = -0.000509 (exact 0)   largest residual 1.9e-05
+    P on M     E - exact = +0.004306   p = +11.1545                            largest residual 1.7e-05
+    P on hi    E - exact = +0.001677   p = +11.6369                            largest residual 9.2e-06
+    P on low9  E - exact = +0.035054   p = +8.3163                            largest residual 3.2e-04
+    N on low9  E - exact = -0.004003   p = +14.6952                            largest residual 3.9e-06
+    the first ten variants (no term x ln K): spread 0.175776; largest |E - exact| 0.232187
+    the seven variants with a term x ln K:      spread 0.039057; largest |E - exact| 0.035054
+lam = 1.05 (Z' = 1.9518): exact E = -36.852451;  E0(K) - exact at K = 30, 100, 300, 1000, 3000: -1.30606, -1.23058, -1.03841, -0.79060, -0.58188
+    L on M     E - exact = -0.139923   p = +33.1189                            largest residual 3.1e-04
+    Q on M     E - exact = -0.183296   p = +26.5992                            largest residual 6.0e-04
+    L on lo    E - exact = -0.162243   p = +31.0384                            largest residual 4.2e-04
+    L on hi    E - exact = -0.110684   p = +36.3728                            largest residual 2.4e-04
+    LW on G9   E - exact = -0.208631   p = +28.4472   m = +0.007424 (exact 0)   largest residual 2.3e-04
+    QW on G9   E - exact = -0.270007   p = +22.1700   m = +0.011188 (exact 0)   largest residual 4.0e-04
+    LW on M    E - exact = -0.210882   p = +28.5212   m = +0.008406 (exact 0)   largest residual 5.3e-05
+    LW on hi   E - exact = -0.169135   p = +31.6393   m = +0.004444 (exact 0)   largest residual 3.4e-05
+    L on low9  E - exact = -0.303574   p = +21.7754                            largest residual 2.4e-03
+    LW on low9 E - exact = -0.455918   p = +17.1971   m = +0.072056 (exact 0)   largest residual 5.9e-04
+    P on G9    E - exact = -0.008267   p = -21.6202                            largest residual 1.2e-04
+    N on G9    E - exact = +0.006449   p = -27.9108                            largest residual 3.9e-06
+    PW on G9   E - exact = -0.022140   p = -20.3512   m = +0.000973 (exact 0)   largest residual 3.7e-05
+    P on M     E - exact = -0.008083   p = -21.7614                            largest residual 3.2e-05
+    P on hi    E - exact = -0.003064   p = -22.6823                            largest residual 1.7e-05
+    P on low9  E - exact = -0.067419   p = -16.2882                            largest residual 6.2e-04
+    N on low9  E - exact = +0.008221   p = -28.6421                            largest residual 7.1e-06
+    the first ten variants (no term x ln K): spread 0.345234; largest |E - exact| 0.455918
+    the seven variants with a term x ln K:      spread 0.075640; largest |E - exact| 0.067419
