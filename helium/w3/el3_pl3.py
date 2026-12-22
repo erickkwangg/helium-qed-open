@@ -80,8 +80,10 @@ def d_family(omega_d, ladder, amax=1, cmax=1, spectators=("4/5", "5/2"), xchanne
     for kap in ladder:
         for other in spectators:
             fs += [(k, f) for k, f in de.de_set(omega_d - 1, kap, other, "11") if f.a <= amax and f.c <= cmax]
-            if xchannel:
+            # after rule E3a's outcome (exploratory): xchannel may also be "11" or "12", one of the two parts alone
+            if xchannel and xchannel != "12":
                 fs += [(k, f) for k, f in de.de_set(omega_d - 1, other, kap, "11") if f.b <= amax and f.c <= cmax]
+            if xchannel and xchannel != "11":
                 fs += [(k, f) for k, f in de.de_set(omega_d - 1, kap, other, "12") if f.a <= amax and f.c <= cmax]
     return fs
 
@@ -233,7 +235,7 @@ def build(args):
     if args.ladder == "half":
         ladder = sorted(set(ladder) | set(el2_pl2.LADDER_HALF), key=lambda k: float(eval(k)))
     pb = el2_pl2.family_basis(args.omega_p, ladder, args.amax, args.cmax, xchannel=args.xchannel) if args.omega_p else None
-    db = d_family(args.omega_d, ladder, args.amax, args.cmax, xchannel=args.xchannel) if args.omega_d else None
+    db = d_family(args.omega_d, ladder, args.amax, args.cmax, xchannel=args.xpart or args.xchannel) if args.omega_d else None
     s = float(st.s.mid())
     print(f"2^3S Omega_S = {args.omega_s} (N = {len(st.basis)}); ladder {ladder[0]} to {ladder[-1]} ({len(ladder)} rungs), "
           f"a <= {args.amax}, c <= {args.cmax}; 3P Omega_P = {args.omega_p}: N = {len(pb) if pb else 0}; "
@@ -241,7 +243,7 @@ def build(args):
     row = {"label": "convergence data (estimates); no value of E_L3",
            "omega_s": args.omega_s, "N_S": len(st.basis), "E": float(st.energy.mid()), "s": s,
            "omega_p": args.omega_p, "omega_d": args.omega_d, "ladder": ladder, "amax": args.amax, "cmax": args.cmax,
-           "xchannel": bool(args.xchannel), "order": args.order, "reach": args.reach,
+           "xchannel": bool(args.xchannel), "xpart": args.xpart, "order": args.order, "reach": args.reach,
            "N_P": len(pb) if pb else 0, "N_D": len(db) if db else 0,
            "delta_sum_4pi": 2 * float(st.Q1().mid()), "kgrid": KGRID, "seconds": {}}
     rule = el2.steep_rule(args.order, el2_pl2.steep_radii(ladder, args.reach))
@@ -368,6 +370,7 @@ def main():
     b.add_argument("--no-low", dest="low", action="store_false")
     b.add_argument("--ladder", choices=("dense", "half"), default="dense")
     b.add_argument("--xchannel", action="store_true")
+    b.add_argument("--xpart", choices=("11", "12"), help="3D family: only one part of --xchannel (exploratory, after rule E3a)")
     b.add_argument("--amax", type=int, default=1)
     b.add_argument("--cmax", type=int, default=1)
     b.add_argument("--order", type=int, default=8)

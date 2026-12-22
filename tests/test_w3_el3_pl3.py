@@ -77,7 +77,7 @@ def test_components_d_equal_serial():
 def test_small_row_checks_and_closures(small_row):
     """Both channels on a small basis: the built-in checks, and the three closures against our G_3, F_3, A_3. The
     closures test the normalization of both channels, the factors 3 and -2 and every sign at once: G_3 is a
-    difference of two terms near 2.6 that leaves 0.033."""
+    difference of two terms near 1.4 that leaves 0.033."""
     r = small_row
     assert r["N_P"] == 136 and r["N_D"] == 156
     assert max(r["check1_d_quadrature_error"].values()) < 1e-6
@@ -104,8 +104,17 @@ def test_small_row_identity(small_row):
     ks = np.array([0.1, 1.0, 3.0])
     kpt = el3_pl3.kpt(om, W, ks)
     direct = el3_pl3.direct_kpt(r, ks, r["closure_G3"], r["closure_F3"])     # this basis's own G_3, F_3
-    assert np.all(np.abs(direct - kpt) < 1e-9 * (1 + np.abs(kpt)))
+    assert np.all(np.abs(direct - kpt) < 0.08 * np.abs(kpt))                 # 3 to 4 per cent on this small basis
     assert np.all(kpt < 0) and el3_pl3.low_integral(om, W, 10.0) < 0
+    # the same identity with sigma, alpha^v replaced by omega tau, omega beta^d is exact in any basis (algebra):
+    # it tests direct_kpt against the weights' form
+    s = r["s"]
+    ta, omd = np.array(r["tau"]), np.array(r["omegas_D"])
+    aw, be, omp = np.array(r["alpha_w"]), np.array(r["beta_d"]), np.array(r["omegas_P"])
+    f_own = (3 * np.sum(ta**2 * omd) - 6 * np.sum(aw * be * omp)) / (10 * s)
+    W2 = np.concatenate([6 * (omp * aw) * (omp * be), -3 * (omd * ta)**2]) / (10 * s)
+    want = el3_pl3.kpt(np.concatenate([omp, omd]), W2, ks)
+    assert np.allclose(el3_pl3.direct_kpt(r, ks, r["closure_G3"], f_own), want, rtol=1e-7, atol=1e-9)
 
 
 def test_tail_module():
