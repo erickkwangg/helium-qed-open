@@ -59,3 +59,31 @@ change of a fitted limit from S6_O3_Se_r2_merged (alpha^7 m): the fit of the dif
 row                              L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
 S8_O3_Se_r2                    +0.32489   +0.26308   +0.22025   +0.58603   -0.12754   -0.10703   -0.17101
 
+ADDENDUM (same run): the 3S^e family measured again from a sound family (rungs to a + b + c <= 2: the 3S^e family of
+S6_O3_oddbulk4_SePe_r2), and the rungs of 3F^o and 3D^e from the base row; partial rows (build --families ...).
+
+W3 run 17: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,
+estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a
+published number. Columns: functions before -> after; the family's share of its part of the closure of A_3
+before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);
+the change of a fitted limit with the linear term (LW on G9) and without (L on M).
+
+base S6_O3_oddbulk4_SePe_r2: state Omega = 6, bulk Omega = 3 (by family {'Po': 4, 'Do': 4, 'Fo': 4}), rungs 5 to 5120 (11) at rung Omega = 1 (by family {'Se': 2, 'Pe': 2}), q1 on the 3P^o rungs to 1, order 8; N = 369 + 281 + 562 + 247 + 253 + 351
+
+S6_Se_bulk4_r2: state Omega = 6, bulk Omega = 3 (by family {'Se': 4}), rungs 5 to 5120 (11) at rung Omega = 1 (by family {'Se': 2}), q1 on the 3P^o rungs to 1, order 8; N = 268
+   Se:  247 ->  268;  0.9956 -> 0.9979;   -0.01930   -0.06404   -0.19506;   +0.00147   -0.55563
+
+S6_Se_r3: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1 (by family {'Se': 3}), q1 on the 3P^o rungs to 1, order 8; N = 467
+   Se:  247 ->  467;  0.9956 -> 1.0000;   -0.06660   -0.28960   -1.02701;   +0.33557   -3.03567
+
+W3 run 17: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,
+estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a
+published number. Columns: functions before -> after; the family's share of its part of the closure of A_3
+before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);
+the change of a fitted limit with the linear term (LW on G9) and without (L on M).
+
+base S6_O3_oddbulk4_SePe_r2: state Omega = 6, bulk Omega = 3 (by family {'Po': 4, 'Do': 4, 'Fo': 4}), rungs 5 to 5120 (11) at rung Omega = 1 (by family {'Se': 2, 'Pe': 2}), q1 on the 3P^o rungs to 1, order 8; N = 369 + 281 + 562 + 247 + 253 + 351
+
+S6_Se_r2_top20480: state Omega = 6, bulk Omega = 3, rungs 5 to 20480 (13) at rung Omega = 1 (by family {'Se': 2}), q1 on the 3P^o rungs to 1, order 8; N = 287
+   Se:  247 ->  287;  0.9956 -> 0.9960;   -0.00002   -0.00012   -0.00065;   +0.00099   -0.00208
+

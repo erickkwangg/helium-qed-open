@@ -412,8 +412,8 @@ def checks(row):
     fam = row["families"]
     c3 = [p.get("check3_spectrum_minus_solve_relative") for p in fam.values()]
     out = {"norm": abs(row["norm_check"]), "L2": abs(row["L2"] - 2), "split": row["split_error"],
-           "check1": max(fam[k]["check1_d_quadrature_error"] for k in EVEN if k in fam),
-           "check2": max(fam[k]["check2_J_quadrature_d_relative"] for k in EVEN if k in fam),
+           "check1": max((fam[k]["check1_d_quadrature_error"] for k in EVEN if k in fam), default=None),
+           "check2": max((fam[k]["check2_J_quadrature_d_relative"] for k in EVEN if k in fam), default=None),
            "check3": None if any(v is None for v in c3) else max(abs(x) for v in c3 for x in v),
            "orthonormality": max(p["orthonormality"] for p in fam.values()),
            "negative_omegas": {k: p["negative_omegas"] for k, p in fam.items()}}

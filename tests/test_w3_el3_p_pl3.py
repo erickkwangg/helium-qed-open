@@ -260,6 +260,15 @@ def test_stored_rows_pass_their_built_in_checks(path):
     ch = drv.checks(row)
     assert row["driver"] == "el3_p_pl3.py" and "no value" in row["label"]
     assert ch["norm"] < 1e-7 and ch["L2"] < 1e-10 and ch["split"] < 1e-12
+    if set(row["families"]) != set(drv.ODD + drv.EVEN):
+        # a partial row (build --families ...): only its own families' checks; no closures, no kPt
+        assert "kPt" not in row and "closure" not in row
+        assert ch["check3"] is not None and ch["check3"] < 1e-7 and ch["orthonormality"] < 1e-100
+        if ch["check1"] is not None:
+            assert ch["check1"] < 1e-7 and ch["check2"] < 1e-6
+        for name, n in ch["negative_omegas"].items():
+            assert n == (1 if name == "Se" else 0)
+        return
     # the plain rule (kept only for the row that repeats run 16's) is less exact on the steep functions
     assert ch["check1"] < (1e-6 if row["plain_rule"] else 1e-7) and ch["check2"] < (3e-6 if row["plain_rule"] else 1e-6)
     assert ch["check3"] is not None and ch["check3"] < 1e-7
