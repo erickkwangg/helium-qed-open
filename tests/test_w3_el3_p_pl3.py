@@ -287,6 +287,60 @@ def test_rung_selection_drops_a_q1_function_only_if_its_four_plain_functions_are
     assert sym.exact_overlap("Po", with_all + q1).det() == 0
 
 
+def test_bulk_selection_adds_each_function_once_and_gives_a_raised_bulk_set_again():
+    """Run 19: --bulk-spec. Both bulk pairs with the rule any:any:4 give the family with bulk sets at Omega = 4,
+    function for function, after the older functions and in either order of an unequal pair; a diffuse pair is
+    all new; a rule with a channel adds that channel only; only the named family changes."""
+    import el3_p_sym as sym
+    from integrals import to_fmpq
+    spec = {"Fo": ["any:any:1", "112k:3/5:4:1:1"]}
+    base = drv.families(3, RUNGS11, which=("Fo", "Se"), rung_spec=spec)
+    raised = drv.families(4, RUNGS11, which=("Fo", "Se"), rung_spec=spec)
+    for first in (("3/5", "2"), ("2", "3/5")):
+        both = drv.families(3, RUNGS11, which=("Fo", "Se"), rung_spec=spec,
+                            bulk_spec={"Fo": [first + ("any:any:4",), ("5/2", "5/2", "any:any:4")],
+                                       "Do": [("1/4", "2", "any:any:3")]})
+        assert both["Se"] == base["Se"] and set(both) == {"Fo", "Se"}
+        assert both["Fo"][:len(base["Fo"])] == base["Fo"] and len(set(both["Fo"])) == len(both["Fo"]) == 694
+        assert set(both["Fo"]) == set(raised["Fo"])
+    diffuse = drv.families(3, RUNGS11, which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [("1/4", "2", "any:any:3")]})["Fo"]
+    new = diffuse[len(base["Fo"]):]
+    assert sorted(new, key=repr) == sorted(sym.family_basis("Fo", 3, pairs=(("1/4", "2"),)), key=repr) and len(new) == 80
+    # one channel: the d wave on the exponent 2 with the p wave on 3/5, powers 4 and 5 (the bulk sets hold 0 to 3)
+    one = drv.families(3, RUNGS11, which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [("2", "3/5", "112k:any:5")]})["Fo"]
+    added = one[len(base["Fo"]):]
+    assert len(added) == 15 + 21 and one[:len(base["Fo"])] == base["Fo"]
+    assert all(kind == "112" and f.alpha == 2 and f.beta == to_fmpq("3/5") and f.a + f.b + f.c in (4, 5) for kind, f in added)
+    # two items for one family are applied one after the other
+    two = drv.families(3, RUNGS11, which=("Fo",), rung_spec=spec,
+                       bulk_spec={"Fo": [("2", "3/5", "112k:any:5"), ("2", "3/5", "112k:any:4", "111s:any:4")]})["Fo"]
+    assert len(two) == len(one) + 15 and len(set(two)) == len(two)
+
+
+def test_bulk_selection_refuses_what_would_make_a_family_dependent():
+    """An even family holds the same functions for either order of an unequal pair, as different primitives:
+    the other order of a bulk pair is refused. A q1 function of 3P^o is left out if the family holds the four
+    plain functions it is a combination of (exact: the overlap matrix with it is singular)."""
+    import el3_p_sym as sym
+    for fam in ("Se", "Pe", "De"):
+        with pytest.raises(ValueError):
+            drv.families(3, RUNGS11, which=(fam,), bulk_spec={fam: [("2", "3/5", "any:any:4")]})
+        got = drv.families(3, RUNGS11, which=(fam,), bulk_spec={fam: [("3/5", "2", "any:any:4")]})[fam]
+        base = drv.families(3, RUNGS11, which=(fam,))[fam]
+        assert len(set(got)) == len(got) == len(base) + len(sym.family_basis(fam, 4, pairs=(("3/5", "2"),))) - len(
+            sym.family_basis(fam, 3, pairs=(("3/5", "2"),)))
+    base = drv.families(2, [], which=("Po",))["Po"]
+    assert all(kind == "1" for kind, _ in base)
+    # q1 of power 0 on (3/5, 2): its four plain functions have power 2 and are in the bulk sets at Omega = 2
+    assert drv.families(2, [], which=("Po",), bulk_spec={"Po": [("3/5", "2", "q1k:any:0")]})["Po"] == base
+    q1 = drv.rung_selection("Po", ["3/5"], ("2",), ["q1k:any:0"])
+    assert len(q1) == 1 and sym.exact_overlap("Po", base + q1).det() == 0
+    # with the bulk sets at Omega = 1 they are not there: q1 is kept, and the family is not singular
+    kept = drv.families(1, [], which=("Po",), bulk_spec={"Po": [("3/5", "2", "q1k:any:0")]})["Po"]
+    assert kept[-1] == q1[0] and len(kept) == len(drv.families(1, [], which=("Po",))["Po"]) + 1
+    assert sym.exact_overlap("Po", kept).det() != 0
+
+
 def test_add_sums_everything_but_the_split_error():
     a = {"norm": 1.0, "split_error": 3e-16, "direct": {"tt": {"Po": 1.0}}, "vectors": {"t": {"Po": np.array([1.0, 2.0])}}}
     b = {"norm": 2.0, "split_error": 1e-16, "direct": {"tt": {"Po": 0.5}}, "vectors": {"t": {"Po": np.array([0.5, 0.5])}}}
