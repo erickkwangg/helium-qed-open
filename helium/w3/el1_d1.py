@@ -55,7 +55,31 @@ RULE S2b (run 8, pushed before its one new row; rule R0: a new rule that says wh
 - Guards: rule S2's, with rule S2's limits, on every row this rule uses (any failure: no value).
 - What I expect, written before the row: a value near -50.762 82, an order step below 2e-6, u near 4e-5.
 
+RULE D1 (run 8, pushed before any helium D_1 is formed; rule R0)
+D_1 = -2 Z S_2 + E4 (<2/r> - 4 E) + 2 x (the first-order bracket of YPP18 lines 744-750), by `d1_assemble`.
+- What I know when writing this: I HAVE SEEN THE PUBLISHED D_1 of 2^3S (YPP18 Table 1: -132.158 242 69(5)).
+  No D_1 of ours exists: `d1_assemble` has run only on the exact one-electron values of its test (where it gives
+  run 1's exact D_1 of 1s for Z = 1, 2, 3). I know the inputs one by one (H5's Table 4 values, E, E4, S_2) but I
+  have not combined them, in code or otherwise, and have not estimated the sum.
+- The reading of the first-order terms (docstring of `d1_first_order_per_electron`) is tested only in the
+  one-electron limit: the two-electron terms (Q3, Q4, Q7, Q12-Q17, Q21, Q24, Q28) and the convention of Q51
+  (YPP18 project p delta p on L = 0; in the 1s test it is zero) are untested. If the comparison disagrees, these
+  are the suspects; the rule and the reading are not changed after the number exists (a new rule would say so).
+- Inputs: q = the column `ours` of helium/checks/h5/assemble_h5.json (2^3S) for D1_INPUTS, with its u (where
+  the stored u is exactly 0, for Q7 and Q53, a floor of 1e-8, above the u of every other Coulomb average
+  without a squared singularity); E = the energy at Omega = 18 of results_h5_23S.json with u = 2 |E(18) - E(16)|
+  (as rule D2); E4 = values.E4 of helium/w2/eq_23S.json with its u (R3); S_2 and its u from rule S2b
+  (el1_s2_23S_b.json); Z = 2.
+- Value: d1_assemble on these inputs. u = sum over all inputs of |dD_1/d input| u(input), the derivatives by
+  central differences (exact: D_1 is of degree two at most in each input).
+- Guards (a failure means no value): every input is finite; E4 is within 1e-3 of <H_A> of rule S2b's value row
+  (the same quantity by two codes; the limit only catches a different definition: the orbit-orbit term alone is
+  3.3e-3, and the trial row at Omega = 4 was already within 1e-4).
+- What I expect: u near 2.4e-4 (S_2: 1.6e-4; Q56: 0.8e-4). Then, after the push, the section 2 comparison with
+  Table 1 (compare_el1_constants.py).
+
     python helium/w3/el1_d1.py --check
+    python helium/w3/el1_d1.py --d1 --out helium/w3/el1_d1_23S.json                     (rule D1)
     python helium/w3/el1_d1.py --rows --omegas 10 --orders 12 --out rows_10_12.json      (rule S2b's new row)
     python helium/w3/el1_d1.py --assemble rows*.json --rule b --out helium/w3/el1_s2_23S_b.json
     python helium/w3/el1_d1.py --rows --omegas 10 --orders 8 10 --out rows_10.json
@@ -276,6 +300,77 @@ def apply_rule_s2b(rows):
             "guards_at_the_value_row": {k: by[(10, 12)][k] for k in S2_LIMITS}}
 
 
+D1_INPUTS = ("Q1", "Q3", "Q4", "Q7", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q21", "Q22", "Q24", "Q28",
+             "Q51", "Q53", "Q56")
+
+
+def d1_first_order_per_electron(E, Z, q, ln2):
+    """The first-order bracket of YPP18's D_1 (arXiv:1808.00806v3, lines 744-750) for electron 1, in the
+    operators of PYP21 Table 4 (definitions: the `quantity` strings of the Table 4 records in
+    helium/targets/reference_values.yaml). Works with floats or SymPy. Term by term:
+      (Z/2) p1 pi delta(r1) p1                          = (Z/8) Q51
+      (Z/r1)(E - V)^2, V = -Z/r1 - Z/r2 + 1/r           = Z [E^2 Q53 + Z^2 Q56 + 3 Z^2 Q15 + Q17 + 2 E Z Q11
+                                                             + 2 E Z Q12 - 2 E Q13 - 2 Z Q16 - 2 Z Q14]
+        (<1/(r1 r2^2)> = <1/(r1^2 r2)> = Q15 by the symmetry of the state; Z^3/r1^3 is Q56, as in rule D2)
+      -X_1/2, X_1 as in el2_d2.py                       = -(Z^2/2) [E Q11 + Z Q56 + Z Q15 - Q16 - Q21/2 - Q22/2]
+      -(1/2) p1^2 (Z/r1) p2^2                           = -(Z/2) Q28
+      p1^i (Z/r1)(delta^ij/r + r^i r^j/r^3) p2^j        = Z Q24
+      [E - (Z+1)/r2 + p2^2/2 + <1/r> + Z^2(9 ln 2 - 7)] pi Z delta(r1)
+                                                        = (Z/4) [(E + Q7 + Z^2(9 ln 2 - 7)) Q1 - (Z+1) Q3 + Q4/2]
+    RUN 8: THIS READING IS TESTED ONLY IN THE ONE-ELECTRON LIMIT (tests/test_w3_el1_d1.py: the terms with Q1, Q11,
+    Q22, Q53, Q56 and E; Q51 is zero there, and no two-electron term is tested). It has not been run on helium
+    values: no D_1 of helium exists, and rule D1 must be pushed before one is formed."""
+    ev2 = (E**2 * q["Q53"] + Z**2 * q["Q56"] + 3 * Z**2 * q["Q15"] + q["Q17"] + 2 * E * Z * q["Q11"]
+           + 2 * E * Z * q["Q12"] - 2 * E * q["Q13"] - 2 * Z * q["Q16"] - 2 * Z * q["Q14"])
+    x1 = Z**2 * (E * q["Q11"] + Z * q["Q56"] + Z * q["Q15"] - q["Q16"] - q["Q21"] / 2 - q["Q22"] / 2)
+    delta = (Z / 4) * ((E + q["Q7"] + Z**2 * (9 * ln2 - 7)) * q["Q1"] - (Z + 1) * q["Q3"] + q["Q4"] / 2)
+    return (Z / 8) * q["Q51"] + Z * ev2 - x1 / 2 - (Z / 2) * q["Q28"] + Z * q["Q24"] + delta
+
+
+def d1_assemble(E, Z, q, ln2, e4, s2, electrons=2):
+    """YPP18's D_1 = -2 Z S_2 + E4 (<2/r> - 4 E) + electrons x (the first-order bracket); <1/r> = Q7."""
+    return -2 * Z * s2 + e4 * (2 * q["Q7"] - 4 * E) + electrons * d1_first_order_per_electron(E, Z, q, ln2)
+
+
+def helium_d1(Z=2.0):
+    """Rule D1 (module docstring): D_1 of 2^3S from stored inputs. Returns the rule's outcome."""
+    here = pathlib.Path(__file__).resolve().parent
+    h5 = here.parents[0] / "checks" / "h5"
+    ops = json.loads((h5 / "assemble_h5.json").read_text())["2^3S"]["operators"]
+    res = json.loads((h5 / "results_h5_23S.json").read_text())
+    energies = {r["omega"]: float(r["E"]) for r in res["runs"]}
+    eq = json.loads((here.parents[0] / "w2" / "eq_23S.json").read_text())
+    s2 = json.loads((here / "el1_s2_23S_b.json").read_text())
+    x = {k: float(ops[k]["ours"]) for k in D1_INPUTS}
+    u = {k: float(ops[k]["u"]) or 1e-8 for k in D1_INPUTS}
+    x.update(E=energies[18], E4=float(eq["values"]["E4"]), S2=float(s2["rule"]["value"]))
+    u.update(E=2 * abs(energies[18] - energies[16]), E4=float(eq["u"]["E4"]), S2=float(s2["rule"]["u"]))
+    ln2 = math.log(2)
+
+    def f(v):
+        return d1_assemble(v["E"], Z, v, ln2, v["E4"], v["S2"], electrons=2)
+
+    row = [r for r in s2["rows"] if (r["omega"], r["order"]) == (10, 12)][0]
+    guards = {"finite": all(math.isfinite(v) for v in list(x.values()) + list(u.values())),
+              "E4_minus_H_A_mean": x["E4"] - float(row["H_A_mean"])}
+    ok = guards["finite"] and abs(guards["E4_minus_H_A_mean"]) < 1e-3
+    out = {"label": "estimate; rule D1 of el1_d1.py: YPP18's D_1 with rule S2b's S_2, R3's E4 and H5's Table 4 "
+                    "values; u = sum of |dD_1/d input| u(input)",
+           "guards": guards, "guards_pass": ok, "value": None, "u": None}
+    if not ok:
+        return out
+    coeff = {}
+    for k in x:
+        h = 1e-4 * max(1.0, abs(x[k]))
+        coeff[k] = (f(dict(x, **{k: x[k] + h})) - f(dict(x, **{k: x[k] - h}))) / (2 * h)
+    budget = {k: abs(coeff[k]) * u[k] for k in x}
+    out.update(value=f(x), u=sum(budget.values()), budget=budget,
+               inputs={k: {"value": x[k], "u": u[k], "coefficient": coeff[k]} for k in x},
+               parts={"minus_2Z_S2": -2 * Z * x["S2"], "E4_term": x["E4"] * (2 * x["Q7"] - 4 * x["E"]),
+                      "first_order": 2 * d1_first_order_per_electron(x["E"], Z, x, ln2)})
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -285,8 +380,15 @@ if __name__ == "__main__":
     ap.add_argument("--orders", type=int, nargs="+", default=[10])
     ap.add_argument("--block", type=int, default=20000)
     ap.add_argument("--rule", default="a", choices=("a", "b"))
+    ap.add_argument("--d1", action="store_true")
     ap.add_argument("--out")
     args = ap.parse_args()
+    if args.d1:
+        out = {"state": "2^3S", "quantity": "D_1, the 1/k constant of the large-k expansion of k P_L1 (a.u.)",
+               "rule": helium_d1()}
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps({k: out["rule"][k] for k in ("value", "u", "guards", "guards_pass")}, indent=1))
+        sys.exit(0)
     if args.check:
         for z in (1, 2):
             print(f"hydrogen-like 1s, Z = {z}: (S_2 direct, S_2 transformed, -2Z S_2 by run 1's form, residuals) =",

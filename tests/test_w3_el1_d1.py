@@ -104,3 +104,29 @@ def test_rule_b_logic():
     assert out["u"] == pytest.approx(2 * 2e-5 + 5e-7 + 3e-6, rel=1e-6)
     bad = el1_d1.apply_rule_s2b(rows + [_row(10, 12, -50.7601205, vec_psi=2e-7)])
     assert bad["value"] is None and bad["why"]["failed guards"] == {"(10, 12, 20000)": ["vec_psi"]}
+
+
+def test_d1_first_order_one_electron_limit():
+    """The reading of YPP18's first-order terms of D_1 in el1_d1.d1_first_order_per_electron: with the exact
+    values of a hydrogen-like 1s state (SymPy; the two-electron operators set to zero, <p delta p> = 0 as in
+    run 1, one electron) and S_2 = -3 Z^5/2 (test_one_electron_s2), d1_assemble is run 1's exact D_1 of
+    hydrogen_el.py. Tests the terms with Q1, Q11, Q22, Q53, Q56 and E only; no helium value is formed."""
+    import sympy as sp
+    import hydrogen_el as hel
+
+    r = sp.symbols("r", positive=True)
+    for Z in (1, 2, 3):
+        Zs = sp.Integer(Z)
+        dens = Zs**3 * sp.exp(-2 * Zs * r) / sp.pi                     # psi^2
+        f = 4 * sp.pi * dens                                           # <g> = int f g r^2 dr
+        q = dict.fromkeys(el1_d1.D1_INPUTS, sp.Integer(0))
+        q["Q1"] = 4 * sp.pi * dens.subs(r, 0)
+        q["Q53"] = sp.integrate(f * r, (r, 0, sp.oo))
+        q["Q11"] = sp.integrate(f, (r, 0, sp.oo))
+        q["Q56"] = sp.EulerGamma * f.subs(r, 0) - sp.integrate(sp.diff(f, r) * sp.log(r), (r, 0, sp.oo))
+        q["Q22"] = sp.integrate(4 * sp.pi * Zs**2 * dens, (r, 0, sp.oo))    # <p (1/r^2) p>
+        e4 = -Zs**4 / 8                                                # -<p^4>/8 + pi Z <delta>/2 of 1s
+        assert sp.simplify(e4 - hel.derive()["E4"].subs(hel._Z, Zs)) == 0
+        got = el1_d1.d1_assemble(-Zs**2 / 2, Zs, q, sp.log(2), e4, -3 * Zs**5 / 2, electrons=1)
+        want = hel.constants(Z)[1]["D"]
+        assert sp.simplify(sp.expand_log(got - want, force=True)) == 0
