@@ -50,6 +50,9 @@ exponent pairs with a + b + c <= Omega (`--omega`, or per family `--omega-family
 exponent of `--rungs` and each spectator exponent (3/5 and 2; `--spectator` adds one) the same sets with
 a + b + c <= `--rung-omega` (per family: `--rung-omega-family Se 2 ...`); on the 3P^o rungs also the d-wave
 vector `q1` of odd_states.py with a + b + c <= `--po-d-omega` (NOTES.md 24i; -1: without it).
+Run 18: `--rung-spec FAMILY RULE [RULE ...]` selects the functions on one family's rungs by channel (which
+tensor, and which of its electrons is the steep one), spectator exponent, total power, and caps on the powers
+of the steep electron and of r12 (`parse_rung_rule`); the row stores the rules as `rung_spec`.
 
 BUILT-IN CHECKS OF EVERY ROW (printed, stored)
  0. the quadrature norm against the exact one; <L^2> - 2; the split of the symmetric sources rebuilt;
@@ -99,19 +102,82 @@ FITS = (("L", "M"), ("Q", "M"), ("L", "lo"), ("L", "hi"), ("LW", "G9"), ("QW", "
 # ------------------------------------------------------------------------------------------------
 # The families
 # ------------------------------------------------------------------------------------------------
+def parse_rung_rule(text):
+    """'channel:spectator:T[:A[:C]]' -> (channel, spectator, T, A, C). One rule of a rung selection (run 18):
+    on every steep rung, the functions of that channel on that spectator exponent with a + b + c <= T, the
+    power of the steep electron <= A and the power of r12 <= C (no cap if left out). 'any' stands for every
+    channel or every spectator. A channel is a kind of the family followed by 'k' (the steep exponent sits on
+    electron 1 of the primitive) or 's' (on electron 2):
+        Po: 1k (steep p, spectator s), 1s (steep s, spectator p), q1k (steep d, spectator p);
+        Do: n1k (steep d, spectator p), n1s (steep p, spectator d);
+        Fo: 111k (steep f, spectator s), 111s (steep s, spectator f), 112k (steep d, spectator p),
+            112s (steep p, spectator d);
+        Se: dk;   Pe: Ak;   De: 11k (steep d, spectator s), 11s (steep s, spectator d), 12k (p and p)."""
+    parts = text.split(":")
+    if not 3 <= len(parts) <= 5:
+        raise ValueError(f"a rung rule is channel:spectator:T[:A[:C]], not {text!r}")
+    cap = [None if len(parts) <= i or parts[i] in ("", "any") else int(parts[i]) for i in (3, 4)]
+    return parts[0], parts[1], int(parts[2]), cap[0], cap[1]
+
+
+def rung_selection(fam, rungs, spectators, rules):
+    """The functions of one family on its steep rungs under a selection: a list of (kind, Primitive), in the
+    order el3_p_sym.family_basis would give them. A function is kept if one rule admits it. With one rule
+    'any:any:T' this is family_basis's set with a + b + c <= T on every rung (tested).
+    On the 3P^o rungs a q1 function is left out if the selection holds the four plain functions it is a
+    combination of (NOTES.md 25d): for powers (a, b, c) on the pair (kappa, s) these are the kind-1 functions
+    (a+2, b, c), (a, b+2, c), (a, b, c+2) on (kappa, s) and (b, a+2, c) on (s, kappa)."""
+    import el3_p_sym as sym
+    import odd_states as od
+    from integrals import to_fmpq
+    rules = [parse_rung_rule(r) if isinstance(r, str) else tuple(r) for r in rules]
+    tmax = max(r[2] for r in rules)
+    out = []
+    for kappa in rungs:
+        kap = to_fmpq(str(kappa))
+        for other in spectators:
+            full = sym.family_basis(fam, tmax, pairs=((str(kappa), other),))
+            if fam == "Po":
+                full = full + od.odd_set(tmax, str(kappa), other, "q1")
+            sp_ = to_fmpq(other)
+            kept = []
+            for kind, f in full:
+                first = f.alpha == kap
+                steep, total = (f.a if first else f.b), f.a + f.b + f.c
+                channel = kind + ("k" if first else "s")
+                for ch, spec, T, A, C in rules:
+                    if (ch in ("any", channel) and (spec == "any" or to_fmpq(spec) == sp_) and total <= T
+                            and (A is None or steep <= A) and (C is None or f.c <= C)):
+                        kept.append((kind, f))
+                        break
+            if fam == "Po":
+                plain = {(f.a, f.b, f.c, f.alpha == kap) for kind, f in kept if kind == "1"}
+                kept = [(kind, f) for kind, f in kept
+                        if not (kind == "q1" and {(f.a + 2, f.b, f.c, True), (f.a, f.b + 2, f.c, True),
+                                                  (f.a, f.b, f.c + 2, True), (f.b, f.a + 2, f.c, False)} <= plain)]
+            out += kept
+    return out
+
+
 def families(omega, rungs, rung_omega=1, po_d_omega=1, omega_family=None, rung_omega_family=None,
-             spectators=SPECTATORS, which=ODD + EVEN):
+             spectators=SPECTATORS, which=ODD + EVEN, rung_spec=None):
     """{family: [(kind, Primitive)]}: el3_p_sym.family_basis for each family, with the options of the
-    docstring. po_d_omega = -1 (or None): no d-wave vector on the 3P^o rungs."""
+    docstring. po_d_omega = -1 (or None): no d-wave vector on the 3P^o rungs. rung_spec (run 18):
+    {family: [rule, ...]}, a selection of the functions on that family's rungs (parse_rung_rule); for such a
+    family rung_omega, rung_omega_family and po_d_omega are not used."""
     import el3_p_sym as sym
     om = dict.fromkeys(which, omega)
     om.update(omega_family or {})
     ro = dict.fromkeys(which, rung_omega)
     ro.update(rung_omega_family or {})
     pd = None if po_d_omega is None or po_d_omega < 0 else po_d_omega
+    rung_spec = {fam: rules for fam, rules in (rung_spec or {}).items() if fam in which}
     out = {fam: sym.family_basis(fam, om[fam], BULK, tuple(rungs), ro[fam], spectators=tuple(spectators),
-                                 po_d_omega=pd) for fam in which}
-    if "Po" in out:
+                                 po_d_omega=pd) for fam in which if fam not in rung_spec}
+    for fam, rules in rung_spec.items():
+        out[fam] = sym.family_basis(fam, om[fam], BULK) + rung_selection(fam, rungs, spectators, rules)
+    out = {fam: out[fam] for fam in which}
+    if "Po" in out and "Po" not in rung_spec:
         # r1.r2 = (r1^2 + r2^2 - r12^2)/2, so the d-wave vector q1 times a primitive of total power n is a
         # combination of plain 3P^o functions of total power n + 2 on the same exponent pair: with plain rungs to
         # rung Omega, the q1 functions of total power <= rung Omega - 2 are linearly dependent on them (found in
@@ -185,8 +251,9 @@ def build(args):
     rung_omega_family = dict(zip(args.rung_omega_family[::2], map(int, args.rung_omega_family[1::2])))
     spectators = SPECTATORS + tuple(args.spectator)
     which = tuple(args.families) if args.families else ODD + EVEN
+    rung_spec = {item[0]: list(item[1:]) for item in (getattr(args, "rung_spec", None) or [])}
     bases = families(args.omega, args.rungs, args.rung_omega, args.po_d_omega, omega_family, rung_omega_family,
-                     spectators, which)
+                     spectators, which, rung_spec)
     if args.plain or not args.rungs:
         rule = qd.symmetric_rule(args.order)[:4]
     else:
@@ -206,6 +273,7 @@ def build(args):
            "state": "2^3P", "omega_s": args.omega_s, "N_state": len(st.basis), "E": float(st.energy.mid()), "s": s,
            "omega": args.omega, "rungs": [str(k) for k in args.rungs], "rung_omega": args.rung_omega,
            "po_d_omega": args.po_d_omega, "omega_family": omega_family, "rung_omega_family": rung_omega_family,
+           "rung_spec": {fam: rules for fam, rules in rung_spec.items() if fam in which},
            "spectators": list(spectators), "order": args.order, "plain_rule": bool(args.plain or not args.rungs),
            "points": int(rule[0].size), "norm_check": norm / (3 * TWO_PI2 * s) - 1, "L2": L2,
            "split_error": src["split_error"], "total": total,
@@ -527,6 +595,7 @@ def describe(r):
             + (f", rungs {r['rungs'][0]} to {r['rungs'][-1]} ({len(r['rungs'])}) at rung Omega = {r['rung_omega']}"
                if r["rungs"] else ", no rungs")
             + (f" (by family {r['rung_omega_family']})" if r.get("rung_omega_family") else "")
+            + (f", rung selection {r['rung_spec']}" if r.get("rung_spec") else "")
             + f", q1 on the 3P^o rungs to {r['po_d_omega']}"
             + (f", spectators {r['spectators']}" if list(r["spectators"]) != list(SPECTATORS) else "")
             + f", order {r['order']}; N = " + " + ".join(f"{fam[k]['N']}" for k in fam)
@@ -583,6 +652,9 @@ def main():
     b.add_argument("--rung-omega-family", nargs="*", default=[], help="pairs: family Omega of its rungs, e.g. Se 2")
     b.add_argument("--po-d-omega", type=int, default=1, help="the d-wave vector q1 on the 3P^o rungs (-1: none)")
     b.add_argument("--spectator", action="append", default=[], help="one more spectator exponent on the rungs")
+    b.add_argument("--rung-spec", action="append", nargs="+", default=[], metavar="FAMILY_OR_RULE",
+                   help="a selection on one family's rungs: the family, then rules channel:spectator:T[:A[:C]] "
+                        "(parse_rung_rule), e.g. --rung-spec Do any:any:1 n1k:3/5:4:1:1")
     b.add_argument("--families", nargs="*", help="only these families (a partial row: no closures, no kPt)")
     b.add_argument("--order", type=int, default=8)
     b.add_argument("--plain", action="store_true", help="quadrature.symmetric_rule, as el3_p_sym.py's rows")

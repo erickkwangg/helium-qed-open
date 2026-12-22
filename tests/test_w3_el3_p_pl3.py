@@ -224,6 +224,62 @@ def test_d_wave_vector_depends_on_plain_functions_two_powers_higher_exactly():
         "Po", 0, rungs=("5",), rung_omega=1, po_d_omega=1)
 
 
+RUNGS11 = ("5", "10", "20", "40", "80", "160", "320", "640", "1280", "2560", "5120")
+
+
+def test_rung_selection_with_plain_rules_is_the_family_of_the_older_options():
+    """Run 18: a selection by rules. One rule 'any:any:T' is the set with a + b + c <= T on every rung, in the
+    same order; for 3P^o the general test for a dependent q1 function drops what run 17's rule dropped."""
+    base = drv.families(3, RUNGS11)
+    assert {k: len(v) for k, v in base.items()} == {"Po": 324, "Do": 236, "Fo": 472, "Se": 115, "Pe": 121, "De": 351}
+    assert drv.families(3, RUNGS11, rung_spec={f: ["any:any:1"] for f in base}) == base
+    two = drv.families(3, RUNGS11, rung_omega_family={"Po": 2, "Do": 2, "Se": 2, "De": 2}, po_d_omega=1)
+    spec = drv.families(3, RUNGS11, rung_spec={"Po": ["1k:any:2", "1s:any:2", "q1k:any:1"], "Do": ["any:any:2"],
+                                               "Se": ["any:any:2"], "De": ["11k:any:2", "11s:any:2", "12k:any:2"]})
+    assert spec == two and len(two["Po"]) == 566
+    # a family that is not built takes no notice of its rule
+    assert drv.families(3, RUNGS11, rung_spec={"Do": ["any:any:2"]}, which=("Se",)) == {"Se": base["Se"]}
+
+
+def test_rung_selection_keeps_one_channel_one_spectator_and_caps_two_powers():
+    from integrals import to_fmpq
+    base = drv.families(3, RUNGS11, which=("Do", "Fo", "Se"))
+    sel = drv.families(3, RUNGS11, which=("Do", "Fo", "Se"),
+                       rung_spec={"Do": ["any:any:1", "n1k:3/5:4:1:1"], "Fo": ["any:any:1", "112k:3/5:3:1:1"],
+                                  "Se": ["any:any:2", "dk:3/5:4:any:2"]})
+    full = drv.families(3, RUNGS11, rung_omega=4, which=("Do", "Fo", "Se"))
+    # a + b + c <= 4 with a <= 1 and c <= 1: 16 functions, 4 of them in the base; <= 3: 12
+    assert len(sel["Do"]) == 236 + 11 * 12 and len(sel["Fo"]) == 472 + 11 * 8
+    for fam, kind in (("Do", "n1"), ("Fo", "112")):
+        added = [x for x in sel[fam] if x not in base[fam]]
+        assert len(added) == len(sel[fam]) - len(base[fam]) and all(x in full[fam] for x in sel[fam])
+        for k, f in added:
+            assert k == kind and f.beta == to_fmpq("3/5") and f.alpha >= 5 and f.a <= 1 and f.c <= 1
+            assert 2 <= f.a + f.b + f.c <= (4 if fam == "Do" else 3)
+    # 3S^e: the cap on r12 alone; the spectator 2 keeps a + b + c <= 2
+    added = [f for _, f in sel["Se"] if f.alpha >= 5 and f.a + f.b + f.c > 2]
+    assert added and all(f.beta == to_fmpq("3/5") and f.c <= 2 for f in added)
+    assert len(sel["Se"]) == 27 + 11 * 10 + 11 * (35 - 4)          # 35 with a + b + c <= 4; c = 3 (3) and c = 4 (1) left out
+    with pytest.raises(ValueError):
+        drv.parse_rung_rule("n1k:3/5")
+    assert drv.parse_rung_rule("n1k:3/5:4:1") == ("n1k", "3/5", 4, 1, None)
+    assert drv.parse_rung_rule("any:any:2:any:1") == ("any", "any", 2, None, 1)
+
+
+def test_rung_selection_drops_a_q1_function_only_if_its_four_plain_functions_are_there():
+    """Exact (rational overlap matrices). q1 of power 0 on the pair (5, 2) is a combination of the plain functions
+    (2,0,0), (0,2,0), (0,0,2) on (5, 2) and (0,2,0) on (2, 5). With all four the selection leaves q1 out; with
+    the last one missing q1 is kept, and the overlap matrix is not singular."""
+    import el3_p_sym as sym
+    with_all = drv.rung_selection("Po", ["5"], ("2",), ["1k:any:2", "1s:any:2", "q1k:any:0"])
+    assert all(kind == "1" for kind, _ in with_all) and len(with_all) == 20
+    without = drv.rung_selection("Po", ["5"], ("2",), ["1k:any:2", "q1k:any:0"])
+    assert [kind for kind, _ in without].count("q1") == 1 and len(without) == 11
+    assert sym.exact_overlap("Po", without).det() != 0
+    q1 = [x for x in without if x[0] == "q1"]
+    assert sym.exact_overlap("Po", with_all + q1).det() == 0
+
+
 def test_add_sums_everything_but_the_split_error():
     a = {"norm": 1.0, "split_error": 3e-16, "direct": {"tt": {"Po": 1.0}}, "vectors": {"t": {"Po": np.array([1.0, 2.0])}}}
     b = {"norm": 2.0, "split_error": 1e-16, "direct": {"tt": {"Po": 0.5}}, "vectors": {"t": {"Po": np.array([0.5, 0.5])}}}
