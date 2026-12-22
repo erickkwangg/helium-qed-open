@@ -1,0 +1,77 @@
+W3 run 23: the estimator of rule E3P on an exactly known one-electron case (estimates; no helium number)
+lam = 4/Z'^2; 'helium' = the 1s state of charge Z', its tail model = He+(1s) scaled by rho' = lam^-5/2
+
+lam = 0.98 (Z' = 2.02031): exact E = -1128.646828
+    LW on G9   E - exact = +0.00553   p = -37.582   m = -0.000315 (exact 0)   largest residual 1.5e-05
+    QW on G9   E - exact = +0.02154   p = -35.938   m = -0.001289 (exact 0)   largest residual 6.3e-05
+    LW on M    E - exact = +0.00544   p = -37.602   m = -0.000350 (exact 0)   largest residual 3.2e-06
+    LW on hi   E - exact = +0.00317   p = -37.773   m = -0.000135 (exact 0)   largest residual 1.6e-06
+    LW on wide E - exact = +0.00244   p = -37.831   m = -0.000078 (exact 0)   largest residual 3.4e-06
+    L on M     E - exact = +0.00248   p = -37.794    largest residual 1.4e-05   (reported; not read by the rule)
+    Q on M     E - exact = +0.01125   p = -36.471    largest residual 7.1e-05   (reported; not read by the rule)
+    spread of the rule's five estimates 0.01910; LW on G9: error per unit of p -1.471e-04; spread per unit of |p| 5.082e-04
+lam = 0.99 (Z' = 2.01008): exact E = -1092.253631
+    LW on G9   E - exact = +0.00266   p = -18.136   m = -0.000151 (exact 0)   largest residual 7.3e-06
+    QW on G9   E - exact = +0.01037   p = -17.344   m = -0.000621 (exact 0)   largest residual 3.0e-05
+    LW on M    E - exact = +0.00261   p = -18.146   m = -0.000168 (exact 0)   largest residual 1.6e-06
+    LW on hi   E - exact = +0.00152   p = -18.228   m = -0.000065 (exact 0)   largest residual 7.5e-07
+    LW on wide E - exact = +0.00117   p = -18.256   m = -0.000037 (exact 0)   largest residual 1.6e-06
+    L on M     E - exact = +0.00119   p = -18.238    largest residual 6.8e-06   (reported; not read by the rule)
+    Q on M     E - exact = +0.00541   p = -17.601    largest residual 3.4e-05   (reported; not read by the rule)
+    spread of the rule's five estimates 0.00920; LW on G9: error per unit of p -1.465e-04; spread per unit of |p| 5.071e-04
+lam = 0.995 (Z' = 2.00502): exact E = -1074.634747
+    LW on G9   E - exact = +0.00130   p = -8.910   m = -0.000074 (exact 0)   largest residual 3.6e-06
+    QW on G9   E - exact = +0.00509   p = -8.521   m = -0.000305 (exact 0)   largest residual 1.5e-05
+    LW on M    E - exact = +0.00128   p = -8.915   m = -0.000083 (exact 0)   largest residual 7.6e-07
+    LW on hi   E - exact = +0.00075   p = -8.955   m = -0.000032 (exact 0)   largest residual 3.7e-07
+    LW on wide E - exact = +0.00057   p = -8.969   m = -0.000018 (exact 0)   largest residual 8.1e-07
+    L on M     E - exact = +0.00059   p = -8.960    largest residual 3.3e-06   (reported; not read by the rule)
+    Q on M     E - exact = +0.00266   p = -8.647    largest residual 1.7e-05   (reported; not read by the rule)
+    spread of the rule's five estimates 0.00451; LW on G9: error per unit of p -1.463e-04; spread per unit of |p| 5.066e-04
+lam = 0.999 (Z' = 2.00100): exact E = -1060.807765
+    LW on G9   E - exact = +0.00026   p = -1.757   m = -0.000015 (exact 0)   largest residual 7.1e-07
+    QW on G9   E - exact = +0.00100   p = -1.681   m = -0.000060 (exact 0)   largest residual 2.9e-06
+    LW on M    E - exact = +0.00025   p = -1.758   m = -0.000016 (exact 0)   largest residual 1.5e-07
+    LW on hi   E - exact = +0.00015   p = -1.766   m = -0.000006 (exact 0)   largest residual 7.3e-08
+    LW on wide E - exact = +0.00011   p = -1.769   m = -0.000004 (exact 0)   largest residual 1.6e-07
+    L on M     E - exact = +0.00012   p = -1.767    largest residual 6.5e-07   (reported; not read by the rule)
+    Q on M     E - exact = +0.00052   p = -1.705    largest residual 3.3e-06   (reported; not read by the rule)
+    spread of the rule's five estimates 0.00089; LW on G9: error per unit of p -1.460e-04; spread per unit of |p| 5.061e-04
+lam = 1.001 (Z' = 1.99900): exact E = -1053.981935
+    LW on G9   E - exact = -0.00025   p = +1.745   m = +0.000014 (exact 0)   largest residual 7.0e-07
+    QW on G9   E - exact = -0.00099   p = +1.669   m = +0.000060 (exact 0)   largest residual 2.9e-06
+    LW on M    E - exact = -0.00025   p = +1.746   m = +0.000016 (exact 0)   largest residual 1.5e-07
+    LW on hi   E - exact = -0.00015   p = +1.754   m = +0.000006 (exact 0)   largest residual 7.2e-08
+    LW on wide E - exact = -0.00011   p = +1.756   m = +0.000004 (exact 0)   largest residual 1.6e-07
+    L on M     E - exact = -0.00011   p = +1.755    largest residual 6.5e-07   (reported; not read by the rule)
+    Q on M     E - exact = -0.00052   p = +1.694    largest residual 3.3e-06   (reported; not read by the rule)
+    spread of the rule's five estimates 0.00088; LW on G9: error per unit of p -1.459e-04; spread per unit of |p| 5.059e-04
+lam = 1.005 (Z' = 1.99502): exact E = -1040.502557
+    LW on G9   E - exact = -0.00125   p = +8.604   m = +0.000071 (exact 0)   largest residual 3.5e-06
+    QW on G9   E - exact = -0.00490   p = +8.229   m = +0.000293 (exact 0)   largest residual 1.4e-05
+    LW on M    E - exact = -0.00123   p = +8.609   m = +0.000079 (exact 0)   largest residual 7.3e-07
+    LW on hi   E - exact = -0.00072   p = +8.647   m = +0.000031 (exact 0)   largest residual 3.5e-07
+    LW on wide E - exact = -0.00055   p = +8.660   m = +0.000018 (exact 0)   largest residual 7.8e-07
+    L on M     E - exact = -0.00056   p = +8.652    largest residual 3.2e-06   (reported; not read by the rule)
+    Q on M     E - exact = -0.00256   p = +8.351    largest residual 1.6e-05   (reported; not read by the rule)
+    spread of the rule's five estimates 0.00435; LW on G9: error per unit of p -1.457e-04; spread per unit of |p| 5.055e-04
+lam = 1.01 (Z' = 1.99007): exact E = -1023.970231
+    LW on G9   E - exact = -0.00246   p = +16.912   m = +0.000140 (exact 0)   largest residual 6.8e-06
+    QW on G9   E - exact = -0.00962   p = +16.177   m = +0.000576 (exact 0)   largest residual 2.8e-05
+    LW on M    E - exact = -0.00242   p = +16.921   m = +0.000156 (exact 0)   largest residual 1.4e-06
+    LW on hi   E - exact = -0.00141   p = +16.997   m = +0.000060 (exact 0)   largest residual 7.0e-07
+    LW on wide E - exact = -0.00108   p = +17.023   m = +0.000035 (exact 0)   largest residual 1.5e-06
+    L on M     E - exact = -0.00110   p = +17.006    largest residual 6.2e-06   (reported; not read by the rule)
+    Q on M     E - exact = -0.00502   p = +16.415    largest residual 3.2e-05   (reported; not read by the rule)
+    spread of the rule's five estimates 0.00854; LW on G9: error per unit of p -1.454e-04; spread per unit of |p| 5.049e-04
+lam = 1.02 (Z' = 1.98030): exact E = -991.927731
+    LW on G9   E - exact = -0.00473   p = +32.680   m = +0.000270 (exact 0)   largest residual 1.3e-05
+    QW on G9   E - exact = -0.01855   p = +31.261   m = +0.001111 (exact 0)   largest residual 5.4e-05
+    LW on M    E - exact = -0.00466   p = +32.697   m = +0.000300 (exact 0)   largest residual 2.8e-06
+    LW on hi   E - exact = -0.00271   p = +32.843   m = +0.000116 (exact 0)   largest residual 1.3e-06
+    LW on wide E - exact = -0.00208   p = +32.893   m = +0.000067 (exact 0)   largest residual 2.9e-06
+    L on M     E - exact = -0.00213   p = +32.861    largest residual 1.2e-05   (reported; not read by the rule)
+    Q on M     E - exact = -0.00969   p = +31.720    largest residual 6.2e-05   (reported; not read by the rule)
+    spread of the rule's five estimates 0.01647; LW on G9: error per unit of p -1.449e-04; spread per unit of |p| 5.039e-04
+
+largest |error of LW on G9| per unit of |p| over the cases: 1.471e-04
