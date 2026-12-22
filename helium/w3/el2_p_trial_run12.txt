@@ -1,0 +1,45 @@
+W3 run 12: trial rows of P_L2(k) of 2^3P (el2_p_trial.py; diagnostics, estimates; no rule, no value of E_L2,
+no F(K), nothing compared with a published number). b is the exact dipole vector unless the row says otherwise.
+
+S6_O4_r11_xb: state Omega = 6 (N = 168), bulk Omega = 4, 11 rungs to 5120, cross = False; N = 375 + 189 + 417
+   Thomas-Reiche-Kuhn 1.99999971;  sum w 4.1371934 of 4.1371943;  sum w omega 31.62968 of Z Q1 31.63890;  closure of a.b 40.245365 of own A_2 40.253717
+   b by quadrature against the exact b: 1.8e-11, 2.5e-12, 1.3e-12;  shares of sum w omega: 1.000 : 3.051 : 5.016
+S6_O5_r11_xb: state Omega = 6 (N = 168), bulk Omega = 5, 11 rungs to 5120, cross = False; N = 525 + 266 + 598
+   Thomas-Reiche-Kuhn 2.00000025;  sum w 4.1371942 of 4.1371943;  sum w omega 31.62976 of Z Q1 31.63890;  closure of a.b 40.245859 of own A_2 40.253717
+   b by quadrature against the exact b: 1.1e-11, 6.5e-13, 8.2e-13;  shares of sum w omega: 1.000 : 3.052 : 5.017
+S8_O4_r11_xb: state Omega = 8 (N = 330), bulk Omega = 4, 11 rungs to 5120, cross = False; N = 375 + 189 + 417
+   Thomas-Reiche-Kuhn 1.99999943;  sum w 4.1371839 of 4.1371848;  sum w omega 31.62923 of Z Q1 31.63867;  closure of a.b 40.244902 of own A_2 40.253252
+   b by quadrature against the exact b: 1.7e-11, 2.5e-12, 1.3e-12;  shares of sum w omega: 1.000 : 3.051 : 5.016
+S6_O4_r11_cross_xb: state Omega = 6 (N = 168), bulk Omega = 4, 11 rungs to 5120, cross = True; N = 408 + 321 + 681
+   Thomas-Reiche-Kuhn 1.99999983;  sum w 4.1371938 of 4.1371943;  sum w omega 31.62985 of Z Q1 31.63890;  closure of a.b 40.245625 of own A_2 40.253717
+   b by quadrature against the exact b: 1.8e-11, 2.5e-12, 1.3e-12;  shares of sum w omega: 1.000 : 3.051 : 5.017
+S6_O4_r6: state Omega = 6 (N = 168), bulk Omega = 4, 6 rungs to 160, cross = False; N = 240 + 129 + 297
+   Thomas-Reiche-Kuhn 1.99999971;  sum w 4.1371930 of 4.1371943;  sum w omega 31.35975 of Z Q1 31.63890;  closure of a.b 40.021546 of own A_2 40.253717
+   (made with the quadrature b, before the exact b existed)
+S6_O4_r11: state Omega = 6 (N = 168), bulk Omega = 4, 11 rungs to 5120, cross = False; N = 375 + 189 + 417
+   Thomas-Reiche-Kuhn 1.99999971;  sum w 4.1371934 of 4.1371943;  sum w omega 31.62968 of Z Q1 31.63890;  closure of a.b 40.245365 of own A_2 40.253717
+   (made with the quadrature b, before the exact b existed)
+
+k P_L2(k)
+row                             0.01         0.1           1           3          10          30         100         300        1000        3000       10000
+S6_O4_r11_xb                0.058500    0.517866    3.959985    8.361743   15.114279   21.673164   27.906763   32.199661   35.423803   37.307862   38.575383
+S6_O5_r11_xb                0.058500    0.517866    3.959985    8.361743   15.114282   21.673176   27.906798   32.199727   35.423901   37.307982   38.575518
+S8_O4_r11_xb                0.058500    0.517864    3.959983    8.361740   15.114274   21.673148   27.906706   32.199533   35.423582   37.307564   38.575022
+S6_O4_r11_cross_xb          0.058500    0.517866    3.959985    8.361743   15.114280   21.673169   27.906786   32.199714   35.423890   37.307971   38.575508
+S6_O4_r6                    0.058500    0.517866    3.959985    8.361742   15.114276   21.673158   27.906747   32.199626   35.423730   37.307722   38.575085
+S6_O4_r11                   0.058500    0.517866    3.959985    8.361743   15.114279   21.673164   27.906763   32.199661   35.423803   37.307862   38.575383
+
+change of k P_L2(k) from the row S6_O4_r11_xb
+row                             0.01         0.1           1           3          10          30         100         300        1000        3000       10000
+S6_O5_r11_xb                8.36e-09    4.01e-08    2.24e-07    7.44e-07    3.31e-06    1.16e-05    3.45e-05    6.59e-05    9.82e-05    1.20e-04    1.35e-04
+S8_O4_r11_xb                2.49e-07   -1.72e-06   -2.19e-06   -2.99e-06   -4.72e-06   -1.58e-05   -5.76e-05   -1.28e-04   -2.21e-04   -2.98e-04   -3.61e-04
+S6_O4_r11_cross_xb          4.90e-09    3.49e-08    1.53e-07    3.14e-07    1.01e-06    4.82e-06    2.31e-05    5.32e-05    8.65e-05    1.09e-04    1.25e-04
+S6_O4_r6                   -1.66e-10    3.78e-09    2.09e-08   -3.76e-07   -2.88e-06   -6.72e-06   -1.64e-05   -3.48e-05   -7.27e-05   -1.41e-04   -2.98e-04
+S6_O4_r11                  -1.16e-13    1.17e-13   -9.53e-13    3.36e-12    2.57e-11    2.78e-11    4.07e-12   -7.01e-11   -2.30e-10   -5.20e-10   -1.13e-09
+
+k P_L2 minus [A_2 + B_2/sqrt k + C_2 ln k/k + D_2/k] with our constants of 2^3P (rows that stored it)
+row                             0.01         0.1           1           3          10          30         100         300        1000        3000       10000
+S6_O4_r11_xb             65056.09266  3942.86281   192.94237    41.84862     7.34381     1.42370     0.22567     0.04104     0.00639     0.00134     0.00045
+S6_O5_r11_xb             65056.09266  3942.86281   192.94237    41.84862     7.34382     1.42371     0.22571     0.04111     0.00649     0.00146     0.00058
+S8_O4_r11_xb             65056.09266  3942.86281   192.94237    41.84861     7.34381     1.42368     0.22562     0.04092     0.00617     0.00104     0.00009
+S6_O4_r11_cross_xb       65056.09266  3942.86281   192.94237    41.84862     7.34381     1.42370     0.22570     0.04110     0.00648     0.00145     0.00057

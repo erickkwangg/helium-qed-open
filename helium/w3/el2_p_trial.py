@@ -80,8 +80,45 @@ def constants():
     return {"A2": a2, "B2": d2["B2"]["value"], "C2": d2["C2"]["value"], "D2": d2["D2"]["value"]}
 
 
+def table(files, out=None):
+    """The stored trial rows side by side: sizes, sum rules, k P_L2 on the grid, and the change of k P_L2
+    from the first row (convergence data; no value)."""
+    rows = [(pathlib.Path(f).stem, json.loads(pathlib.Path(f).read_text())) for f in files]
+    L = ["W3 run 12: trial rows of P_L2(k) of 2^3P (el2_p_trial.py; diagnostics, estimates; no rule, no value of E_L2,",
+         "no F(K), nothing compared with a published number). b is the exact dipole vector unless the row says otherwise.", ""]
+    for name, r in rows:
+        fam = r["families"]
+        L.append(f"{name}: state Omega = {r['omega_s']} (N = {r['N_state']}), bulk Omega = {r['omega']}, {len(r['rungs'])} rungs to "
+                 f"{r['rungs'][-1]}, cross = {r.get('cross', False)}; N = " + " + ".join(str(fam[k]["N"]) for k in fam))
+        L.append(f"   Thomas-Reiche-Kuhn {r['trk']:.8f};  sum w {r['sum_w']:.7f} of {r['channel_norms']['P2']:.7f};  sum w omega "
+                 f"{r['sum_w_omega']:.5f} of Z Q1 {r['Z_Q1']:.5f};  closure of a.b {r['closure_ab']:.6f} of own A_2 {r['A2_own']:.6f}")
+        if "check1_b_quadrature_error" in fam["S"]:
+            L.append("   b by quadrature against the exact b: " + ", ".join(f"{fam[k]['check1_b_quadrature_error']:.1e}" for k in fam)
+                     + ";  shares of sum w omega: " + " : ".join(f"{fam[k]['sum_w_omega'] / fam['S']['sum_w_omega']:.3f}" for k in fam))
+        else:
+            L.append("   (made with the quadrature b, before the exact b existed)")
+    ks = rows[0][1]["kgrid"]
+    L += ["", "k P_L2(k)", "%-24s" % "row" + "".join("%12g" % k for k in ks)]
+    for name, r in rows:
+        L.append("%-24s" % name + "".join("%12.6f" % v for v in r["k_PL2"]))
+    L += ["", f"change of k P_L2(k) from the row {rows[0][0]}", "%-24s" % "row" + "".join("%12g" % k for k in ks)]
+    base = np.array(rows[0][1]["k_PL2"])
+    for name, r in rows[1:]:
+        L.append("%-24s" % name + "".join("%12.2e" % v for v in (np.array(r["k_PL2"]) - base)))
+    L += ["", "k P_L2 minus [A_2 + B_2/sqrt k + C_2 ln k/k + D_2/k] with our constants of 2^3P (rows that stored it)",
+          "%-24s" % "row" + "".join("%12g" % k for k in ks)]
+    for name, r in rows:
+        if "k_PL2_minus_large_k_form" in r:
+            L.append("%-24s" % name + "".join("%12.5f" % v for v in r["k_PL2_minus_large_k_form"]))
+    text = "\n".join(L) + "\n"
+    print(text)
+    if out:
+        pathlib.Path(out).write_text(text)
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--table", nargs="+", help="stored rows: print them side by side (and write --out)")
     ap.add_argument("--omega-s", type=int, default=6, help="Omega of the 2^3P state")
     ap.add_argument("--omega", type=int, default=4)
     ap.add_argument("--rungs", nargs="*", default=["5", "10", "20", "40", "80", "160"])
@@ -90,6 +127,9 @@ def main():
     ap.add_argument("--cross", action="store_true", help="steep functions with the other spectator too (exploratory)")
     ap.add_argument("--out")
     args = ap.parse_args()
+    if args.table:
+        table(args.table, args.out)
+        return
     t0 = time.time()
     st = solve_state("2^3P", args.omega_s)
     s = float(st.s.mid())
