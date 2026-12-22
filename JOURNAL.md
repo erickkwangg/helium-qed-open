@@ -3256,3 +3256,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_L2 of 2³P. First a production version of the trial script, then a study of the basis one direction at a time, then a rule pushed before its rows (`helium/w3/NOTES.md` section 20g lists the steps). After that E_L3 and E_L1 of 2³P. E_L3 may need two more kinds of intermediate state, for which the project has no code yet; the paper has an identity for P states that should be read first. Unchanged from run 11: a sharper E_L1 for 2³S, and the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveat about D₁ and D₃ (run 11), the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 07:27 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 12, addendum)
+- Did: After the entry above, I read what the 2018 paper says about a 2³P atom's intermediate states, to settle a point the entry left open. I downloaded the paper's source again (the same file as in run 1, by its checksum) and printed only the passages on this, which hold no results. Then I checked the paper's two formulas by computer algebra (`helium/w3/el3_p_identity.py`). Details: `helium/w3/NOTES.md` section 20h.
+- Found:
+  - The paper splits the response of a 2³P atom into the same three kinds of state as the code I wrote earlier in this run, with the same weights. I had built mine before reading those lines, so this is an independent agreement.
+  - The paper's formula for the hardest piece (inside E_L3) holds as printed. It confirms what the entry above feared: for 2³P that piece needs two more kinds of intermediate state (called ³Dᵒ and ³Fᵒ), for which the project has no code yet. The entry said the paper's formula might remove part of this need. It does not.
+  - Three numerical factors that the paper attaches to these kinds of state are not yet checked.
+  - Tests: two more in the new test file (12 in all, about three minutes, marked slow); it passed in full on the final code. The test files that read the task list, the claims or the journal were run again on the final text.
+- Next: As in the entry above. For E_L3 of 2³P, first the exact matrices for the two new kinds of state, with tests on cases whose answers are known.
+- Status: in progress
+

@@ -172,3 +172,20 @@ def test_stored_trial_row_of_pl2_of_23p():
     k = np.array(row["kgrid"])
     rest = np.abs(np.array(row["k_PL2_minus_large_k_form"]))
     assert rest[k == 1000][0] < 0.02 and rest[k == 1e4][0] < 0.005
+
+
+def test_paper_identities_for_a_p_reference_state():
+    """YPP18's two angular identities for a 3P^o state hold as printed (helium/w3/el3_p_identity.py): the
+    split of j^i phi^k, whose three norms carry the factors 1/3, 1/2, 1/4 (pfam's 1/3, 1/2 and 1 for half of
+    Psi_2), and the rank-3 identity of label `30`, which sends the <T G T> term to 3P^o, 3D^o and 3F^o."""
+    import el3_p_identity as ident
+    assert set(ident.vector_identity()) == {0}
+    resid, props = ident.rank3_identity()
+    assert len(resid) == 27 and set(resid) == {0}
+    assert set(props) == {0}
+
+
+def test_pfam_factors_are_the_papers():
+    """1/c_f of pfam.FAMILIES is the paper's factor of each part: 1/3 for Psi_0, 1/2 for Psi_1, and 1/4 for
+    Psi_2 = twice the symmetric traceless part (so 1 for the part itself)."""
+    assert [1 / pfam.FAMILIES[f]["contraction"] for f in ("S", "Pe", "D")] == [1 / 3, 1 / 2, 1]
