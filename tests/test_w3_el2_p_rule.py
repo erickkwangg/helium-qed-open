@@ -10,6 +10,8 @@ import sys
 import numpy as np
 import pytest
 
+pytestmark = pytest.mark.slow          # 26 s: every test needs the exact He+ tail at the twelve K of the grids
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 W3 = ROOT / "helium" / "w3"
 sys.path.insert(0, str(W3))
@@ -212,3 +214,34 @@ def test_stored_rows_of_the_rule_are_the_bases_it_names(stored):
     assert rows["S12_O5"]["E"] == pytest.approx(rows["S12_O4"]["E"], abs=1e-13)
     scan = json.loads((W3 / "state_p_scan_rows" / "O8_1_1.json").read_text())
     assert rows["S8t_1_1_O4"]["E"] == pytest.approx(scan["E"], abs=1e-12)
+
+
+# ------------------------------------------------------------------------------------------------
+# The exactly known case: term (t) of the rule, and the cases computed after the comparison
+# ------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("file, lam", [("el2_estimator_test.json", 1.01), ("el2_estimator_test_after.json", 0.85)])
+def test_exact_case_is_formed_again(file, lam):
+    import el2_estimator_test as t
+    stored = json.loads((W3 / file).read_text())["%.2f" % lam]
+    assert stored["exact"] == pytest.approx(t.exact_e(lam), rel=1e-13)
+    g9 = rule.GRIDS["G9"]
+    E, coef, _ = m.fit(g9, [t.e0(lam, K) for K in g9], "LW")
+    assert E - t.exact_e(lam) == pytest.approx(stored["LW on G9 minus exact"], abs=1e-7)
+    assert coef[1] == pytest.approx(stored["LW on G9 p"], abs=1e-5)
+
+
+def test_term_t_was_calibrated_below_the_size_of_the_rows_remainder(stored):
+    """What run 15 found after the comparison (NOTES.md 23e(i)): the rule read cases with |p| <= 2.5, the value's
+    row has p = 28; at that size the form's error on the exactly known case is about 0.034, not 0.0029."""
+    cal = json.loads((W3 / "el2_estimator_test.json").read_text())
+    after = json.loads((W3 / "el2_estimator_test_after.json").read_text())
+    p_row = stored["rule"]["fit_LW_on_G9"]["coefficients E, p, q, s, m"][1]
+    assert max(abs(cal[k]["LW on G9 p"]) for k in rule.CAL_LAMS) < 2.5 < 28 < p_row < 28.3
+    assert stored["rule"]["budget"]["(t) estimator on the exactly known case"] == pytest.approx(0.0029, abs=5e-5)
+    lo, hi = after["0.90"], after["0.85"]
+    assert lo["LW on G9 p"] < p_row < hi["LW on G9 p"]
+    w = (p_row - lo["LW on G9 p"]) / (hi["LW on G9 p"] - lo["LW on G9 p"])
+    at_row = lo["LW on G9 minus exact"] + w * (hi["LW on G9 minus exact"] - lo["LW on G9 minus exact"])
+    assert at_row == pytest.approx(0.0345, abs=5e-4)
+    u_would_be = stored["rule"]["u"] - stored["rule"]["budget"]["(t) estimator on the exactly known case"] + at_row
+    assert u_would_be == pytest.approx(0.238, abs=1e-3)
