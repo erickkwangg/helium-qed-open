@@ -1,0 +1,178 @@
+"""W3 run 24: tests of helium/w3/el1_p_a1.py (the form of the large-k constant A_1 of P_L1 for a P state, its
+exact one-electron tests, and the pointwise pieces for helium 2^3P). No test looks at a published value, and no
+test forms an A_1 of helium: the one helium row here (slow) is read through `smoke_view`, which shows guard
+quantities and differences between routes only."""
+import math
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+import sympy as sp
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+for p in ("wavefunctions", "w2", "checks/h5", "w3"):
+    sys.path.insert(0, str(ROOT / "helium" / p))
+import el1_p_a1 as mod  # noqa: E402
+
+
+# ------------------------------------------------------------------------------------------------
+# Exact, one electron
+# ------------------------------------------------------------------------------------------------
+def test_radial_integral_against_numerical_quadrature():
+    """The exact integrator against mpmath's quadrature at 30 digits (sympy.integrate takes minutes on the
+    logarithm), and against the elementary m!/a^(m+1)."""
+    import mpmath
+    r = mod._r
+    assert mod.radial_integral(r**3 * sp.exp(-3 * r), 3) == sp.Rational(120, 3**6)
+    mpmath.mp.dps = 30
+    for expr, a in ((sp.log(r) * r * sp.exp(-r / 2) / r**2, sp.Rational(1, 2)),
+                    ((2 - r + 5 * r**2 * sp.log(r)) * sp.exp(-2 * r), 2), (sp.log(r) * sp.exp(-r) / r**2, 1)):
+        f = sp.lambdify(r, expr * r**2, "mpmath")
+        direct = mpmath.quad(f, [0, 0.5, 1, 2, 5, 10, 20, 50, mpmath.inf])
+        assert abs(mpmath.mpf(sp.N(mod.radial_integral(expr, a), 30)) - direct) < mpmath.mpf(10)**-20
+    with pytest.raises(ValueError):
+        mod.radial_integral(sp.exp(-r) / r**3, 1)                  # not integrable with the weight r^2
+    with pytest.raises(ValueError):
+        mod.radial_integral(sp.exp(-r) * sp.exp(-r**2), 1)         # not of the form the routine knows
+
+
+@pytest.mark.parametrize("l", [0, 1, 2])
+def test_one_electron_routes_agree_and_chi_solves_its_equation(l):
+    """1s, 2p, 3d: the plain and the transformed route (with q_l) give the same A_1 exactly; chi's closed form
+    has residual 0 and is orthogonal to psi; the values are -2 Z^4, -7 Z^4/48, -Z^4/45."""
+    exact = {0: lambda Z: -2 * Z**4, 1: lambda Z: -sp.Rational(7, 48) * Z**4, 2: lambda Z: -sp.Rational(1, 45) * Z**4}[l]
+    for charge in (1, 2):
+        res = mod.one_electron(charge, l)
+        assert res["residual"] == 0 and res["chi_psi"] == 0
+        assert res["plain"] == res["transformed"] == exact(sp.Integer(charge))
+        assert res["p2"] == sp.Integer(charge)**2 / (l + 1)**2      # <p^2> = -2E for a Coulomb state
+        # H_A psi has the terms below psi/r; with g = (H - E)(q_l psi) taken off, none is left, and no logarithm
+        terms, log = res["singular_HA"]
+        assert not log and set(terms) == ({-2} if l == 0 else {-3, -2})
+        if l:
+            assert terms[-3] == -sp.Integer(charge) * l / 4
+        assert res["singular_rest"] == ({}, False)
+
+
+def test_wrong_multiplier_leaves_a_singular_term():
+    """The test above can fail: with the s-wave multiplier on a p wave (no 1/r term, Z^2/2 for Z^2/3) the
+    remainder keeps its psi/r^3 term, although both routes still agree (they are equal for any multiplier)."""
+    orig = mod.multiplier
+    try:
+        mod.multiplier = lambda charge, l: orig(charge, 0)
+        res = mod.one_electron(2, 1)
+    finally:
+        mod.multiplier = orig
+    assert res["plain"] == res["transformed"] == -sp.Rational(7, 3)
+    assert res["singular_rest"][0].get(-3) == -sp.Rational(1, 2)
+
+
+@pytest.mark.parametrize("l,e4,a1", [(1, -sp.Rational(7, 384), -sp.Rational(7, 48)), (2, -sp.Rational(1, 360), -sp.Rational(1, 45))])
+def test_closed_form_from_the_scaling_with_Z(l, e4, a1):
+    """A_1 = 2 Z dE4/dZ for l >= 1, an independent route: E4 = -<p^4>/8 is the known m alpha^4 energy of the
+    nodeless state, -(Z^4/(2 n^3)) (1/(l + 1/2) - 3/(4n)) with n = l + 1."""
+    E4, A1, Z = mod.closed_form(l)
+    n = l + 1
+    assert sp.simplify(E4 - e4 * Z**4) == 0 and sp.simplify(A1 - a1 * Z**4) == 0
+    assert sp.simplify(E4 + Z**4 / (2 * n**3) * (1 / (l + sp.Rational(1, 2)) - sp.Rational(3, 4 * n))) == 0
+    for charge in (1, 2):
+        assert mod.one_electron(charge, l)["plain"] == a1 * charge**4
+    with pytest.raises(ValueError):
+        mod.closed_form(0)
+
+
+@pytest.mark.parametrize("l", [0, 1, 2, 3])
+def test_partial_wave_coefficients(l):
+    """The two lowest powers of H_A psi_l at a nucleus, -(Z l/4) r^(l-3) - (Z^2/4) r^(l-2), are those of
+    (H - E)(q_l psi_l), with the logarithm's coefficient Z^2/(2l+1) (Z^2/2 for l = 0)."""
+    Z = sp.symbols("Z", positive=True)
+    ha, g = mod.partial_wave(l)
+    assert sp.simplify(ha[0] + Z * l / 4) == 0 and sp.simplify(ha[1] + Z**2 / 4) == 0
+    assert sp.simplify(g[0] - ha[0]) == 0 and sp.simplify(g[1] - ha[1]) == 0
+
+
+# ------------------------------------------------------------------------------------------------
+# Helium: the typed pieces against SymPy, pointwise (no quadrature, no state)
+# ------------------------------------------------------------------------------------------------
+def _symbolic_case():
+    X = sp.symbols("x1 y1 z1 x2 y2 z2", real=True)
+    c1, c2 = X[:3], X[3:]
+    r1, r2 = sp.sqrt(sum(s**2 for s in c1)), sp.sqrt(sum(s**2 for s in c2))
+    r = sp.sqrt(sum((a - b)**2 for a, b in zip(c1, c2)))
+    F = sp.exp(-sp.Rational(3, 2) * r1 - sp.Rational(4, 5) * r2) * (1 + r / 3 + r1 * r2 / 5)
+    G = sp.exp(-sp.Rational(4, 5) * r1 - sp.Rational(3, 2) * r2) * (1 + r / 3 + r1 * r2 / 5) + r**2 * sp.exp(-r1 - r2) / 7
+    A, B = c1[2] * F, -c2[2] * G                       # the z components of two parts that are no eigenfunctions
+    chi = sp.exp(-r1 - sp.Rational(6, 5) * r2) * (c1[2] * (1 + r) - c2[2] * r1 / 2)
+    return X, c1, c2, r1, r2, r, A, B, chi
+
+
+def test_part_terms_against_sympy():
+    """g = (H - E)(Q psi) with the multiplier by part, <Q psi|psi>, the gradient form of <Q psi|P^2 psi> and
+    (H - E) chi, as typed in `part_terms`, against SymPy at random points."""
+    X, c1, c2, r1, r2, r, A, B, chi = _symbolic_case()
+    Zs, E = sp.Integer(2), sp.Rational(-11, 5)
+    V = -Zs / r1 - Zs / r2 + 1 / r
+    lap6 = lambda f: sum(sp.diff(f, s, 2) for s in X)                          # noqa: E731
+    q0 = lambda t: Zs**2 / 2 * sp.log(t)                                       # noqa: E731
+    q1 = lambda t: Zs**2 / 3 * sp.log(t) - Zs / (4 * t)                        # noqa: E731
+    Qpsi = (q1(r1) + q0(r2)) * A + (q0(r1) + q1(r2)) * B
+    psi = A + B
+    hE = lambda f: -lap6(f) / 2 + (V - E) * f                                  # noqa: E731
+    D = lambda f: [sp.diff(f, a) + sp.diff(f, b) for a, b in zip(c1, c2)]      # noqa: E731
+    want = {"chi_gq": chi * hE(Qpsi), "psi_gq": psi * hE(Qpsi), "q": Qpsi * psi,
+            "q_p2": sum(a * b for a, b in zip(D(Qpsi), D(psi))), "hchi_q": hE(chi) * Qpsi}
+    grad = lambda f: [sp.diff(f, s) for s in X]                                # noqa: E731
+    hess = lambda f: [[sp.diff(f, s, t) for t in X] for s in X]                # noqa: E731
+    fn = sp.lambdify(X, [A, grad(A), hess(A), B, grad(B), hess(B), chi, grad(chi), hess(chi), [want[k] for k in sorted(want)]], "numpy")
+    rng = np.random.default_rng(24)
+    for _ in range(6):
+        pt = rng.uniform(-1.5, 1.5, 6)
+        a, ga, ha, b, gb, hb, ch, gc, hc, ref = fn(*pt)
+        arr = lambda v, shape: np.asarray(v, float).reshape(shape)             # noqa: E731
+        x1, x2 = pt[None, :3], pt[None, 3:]
+        got = mod.part_terms(arr(a, (1,)), arr(ga, (1, 6)), arr(ha, (1, 6, 6)), arr(b, (1,)), arr(gb, (1, 6)), arr(hb, (1, 6, 6)),
+                             arr(ch, (1,)), arr(gc, (1, 6)), arr(hc, (1, 6, 6)), x1, x2, x1 - x2, float(E), charge=2)
+        for k, v in zip(sorted(want), ref):
+            assert got[k][0] == pytest.approx(float(v), rel=1e-10, abs=1e-12), k
+
+
+def test_parts_sum_to_the_p_function():
+    """A + B of `parts_derivatives` is hessian.cartesian_derivatives(ev, "P"): values, gradients, Hessians; and
+    each part is a coordinate times a scalar (A_m/x_1m is the same for the two components that are not zero)."""
+    from fractions import Fraction
+
+    from hessian import Evaluator2, cartesian_derivatives
+    ev = Evaluator2({(Fraction(3, 2), Fraction(3, 5)): {(0, 0, 0): 1.0, (1, 0, 1): -0.3, (0, 2, 0): 0.2, (0, 0, 2): 0.05},
+                     (Fraction(5, 2), Fraction(5, 2)): {(0, 1, 0): 0.7, (1, 1, 1): 0.1}})
+    rng = np.random.default_rng(7)
+    r1, r2 = rng.uniform(0.2, 3.0, 40), rng.uniform(0.2, 3.0, 40)
+    r12 = np.abs(r1 - r2) + rng.uniform(0.05, 0.95, 40) * (r1 + r2 - np.abs(r1 - r2))
+    (A, gA, hA), (B, gB, hB) = mod.parts_derivatives(ev, r1, r2, r12)
+    psi, grad, hess = cartesian_derivatives(ev, "P", r1, r2, r12)
+    assert np.allclose(A + B, psi, rtol=1e-13, atol=1e-15) and np.allclose(gA + gB, grad, rtol=1e-13, atol=1e-15)
+    assert np.allclose(hA + hB, hess, rtol=1e-12, atol=1e-14)
+    assert np.all(A[:, 1] == 0) and np.all(B[:, 1] == 0)           # the frame has y = 0 for both electrons
+    assert np.all(A[:, 0] == 0)                                    # and r1 along z
+    assert np.max(np.abs(A[:, 2])) > 0.01 and np.max(np.abs(B[:, 0])) > 0.01
+
+
+# ------------------------------------------------------------------------------------------------
+# Helium: one small row, read through smoke_view (guards and differences between routes; no A_1)
+# ------------------------------------------------------------------------------------------------
+@pytest.mark.slow
+def test_smoke_row_of_2_3P():
+    from states import solve_state
+    row = mod.a1_row_p(solve_state("2^3P", 4), 6)
+    view = mod.smoke_view(row)
+    assert not any(k.startswith("A1") for k in view) and "QY_term" not in view
+    assert view["N"] == 70 and view["points"] == 919656
+    # quadrature of order 6 against the exact matrices: a few 1e-6 (order 8 and 10 are in the notes)
+    for k in ("norm_rel", "chi_p2_rel", "qy_minus_exact", "p2_minus_exact"):
+        assert abs(view[k]) < 1e-5, k
+    assert abs(view["chi_psi"]) < 2e-5 and view["ortho_arb"] < 1e-20
+    # the typed g against (H - E) chi formed pointwise: equal up to the quadrature at the nuclei
+    assert abs(view["g_identity"]) < 1e-3
+    # the routes: the plain one is far from the two with a multiplier, which lie close together
+    assert 0.01 < abs(view["plain_minus_parts"]) < 0.2 and abs(view["s_minus_parts"]) < 0.01 * abs(view["plain_minus_parts"]) * 5
+    assert math.isfinite(row["A1"]) and math.isfinite(row["A1_s"]) and math.isfinite(row["A1_plain"])
