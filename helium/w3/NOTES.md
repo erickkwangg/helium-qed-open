@@ -25,6 +25,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 - Run 17 (2026-12-22, GitHub Actions): E_L3 of 2³P, the response driver; no value. **`el3_p_pl3.py` computes the response of E_L3 of 2³P from its six families of intermediate states**, with built-in checks on every row (the quadrature against the exact dipole vector, each family's spectrum against 512-bit solves, the closures, the principal value for the one negative ω, and the reference state inside the ³Pᵒ family). It gives run 16's closures again by another route (4 × 10⁻¹²). First rows on the steep quadrature rule (state at Ω = 6; 1619 to 2236 functions): every check passes; the large-k form with our constants holds and the rest falls like k^(−3/2); the reference state carries no weight that matters (3 × 10⁻⁸ α⁷m at K = 3000). Steps family by family, as differences of rows: **the ³Sᵉ rungs need the second power of r₁₂** (−64.6 α⁷m at K = 3000 without it); every other measured step moves a fitted limit by 0.003 to 0.29 with the linear term and ten to a hundred times more without it; the ladder's top is a small direction; the state's step Ω 6 → 8 is −0.13, half of E_L2's. Found by a singular matrix and now an exact test: on the ³Pᵒ rungs the d-wave vector is a combination of plain functions two powers higher. No E0(K), no fit of a row, no value or estimate of E_L3 of 2³P; nothing compared with a published number (section 25). Not yet: families large enough for a value, rule E3P and its rows, E_L1 of 2³P, the total of 2³P, and everything of run 15's list.
 - Run 18 (2026-12-22, GitHub Actions): E_L3 of 2³P, the families of intermediate states; no value. **Which functions the steep rungs lacked is found**: in each of the six families one channel on one spectator exponent, the electron left behind as a p wave on the exponent 3/5 with one or two more powers. A selection by rules (`el3_p_pl3.py --rung-spec`) gives run 17's steps with a sixth to a third of the added functions in the three largest families (³Dᵒ: 44 functions give +0.2865 of the +0.2870 that 264 gave); ³Pᵒ had a direction run 17 had not tried (+0.040). With the selected rungs every other direction measured on ³Dᵒ moves a fitted limit by 0.0004 to 0.0008, the bulk sets included. The state at Ω = 10 and 12 for the first time in this part: its step 10 → 12 is −0.005. A whole row from the selected families follows the large-k form to k = 10⁵, and its remainder is that of He⁺(1s), scaled, up to a constant offset of 4.4 × 10⁻⁴ in kPt that the larger states uncovered: weight missing at low energy, not yet located. No E0(K), no fit of a row, no value or estimate of E_L3 of 2³P; nothing compared with a published number (section 26). Not yet: the missing weight, the other directions on five families, rule E3P and its rows, E_L1 of 2³P, the total of 2³P, and everything of run 15's list.
 - Run 19 (2026-12-22, GitHub Actions): E_L3 of 2³P, the weight behind run 18's offset; no value. **Most of it is located**: the families' functions on the state's second exponent pair, (5/2, 5/2), stopped at total power 3, and the symmetric source needs more, above all in ³Fᵒ. A new option adds functions on one bulk pair (`el3_p_pl3.py --bulk-spec`). In ³Fᵒ, 30 functions of power 4 on that pair change kPt by −1.20 × 10⁻⁴ (the whole bulk step Ω 3 → 4, 90 functions: −1.35), both kinds to power 6 (128 functions) by −2.38 × 10⁻⁴, with half of it reached at k = 61, and a fitted limit with the linear term by +0.0157; the direction is not converged. With the state at Ω = 10 the step is the same to three digits, and **the offset itself falls from 4.5 to 2.1 × 10⁻⁴**, and to 1.6 × 10⁻⁴ with the pair to power 8 (290 functions; a fitted limit +0.0216; section 27k). ³Dᵒ and ³Pᵒ hold 0.2 and 0.4 × 10⁻⁴, the even families nothing; the low end of ³Fᵒ, where run 18's addendum looked first, 0.07 × 10⁻⁴, so its diffuse pair was not run. What would be left, about 1.0 × 10⁻⁴, is below the u of our A₃: the offset was missing weight. Differences of rows and pointwise diagnostics only: no E0(K), no fit of a row, **no value of E_L3 of 2³P**, nothing compared with a published number (section 27).
+- Run 20 (2026-12-22, GitHub Actions): E_L3 of 2³P, the second exponent pair cut by cut; no value. A new tool reads many nested selections of one family from one build (`el3_p_chain.py`; its cuts give run 19's rows again to 10⁻⁸). In ³Fᵒ's pair (5/2, 5/2) **the powers that must be high are those of r₁₂**: a cap of 2 on either electron's power keeps 98 to 99 % of the weight, a cap of 2 on the power of r₁₂ keeps 58 %. With both electrons capped at 2 the direction is read to total power 18 (270 functions): a fitted limit with the linear term moves by +0.0329, and each further power still adds 0.9 of the one before (+0.004 to +0.013 guessed beyond). **From power 19 on the cuts cannot be read**: two quadrature orders stop agreeing (6 × 10⁻⁵ at power 19, 0.08 at 24), because the source vectors come from a quadrature that is good to about 10⁻¹⁰ of their size (the two orders differ by 10⁻¹¹ to 4 × 10⁻⁹) and these functions are nearly dependent; 512 bits in the exact part change nothing, and the tool's own checks do not see it. A third spectator exponent on the rungs is redundant beside the pair. ³Pᵒ's two selections of run 19 hold the same weight. **One whole row with the three odd families enlarged leaves an offset of 0.98 × 10⁻⁴ at k = 10⁴**, below the u of our A₃. For run 18's ³Dᵒ and ³Fᵒ families the quadrature order changes a fitted limit by 2 × 10⁻⁸ at most. Differences of rows and pointwise diagnostics only: no E0(K), no fit of a row, **no value of E_L3 of 2³P**, nothing compared with a published number (section 28).
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -1894,3 +1895,146 @@ The channels, written (steep electron, other electron): ³Pᵒ `1k` (p, s), `1s`
 - **For the value's ³Fᵒ family**: the pair to power 8 costs 290 functions and ten minutes on two workers at the state Ω = 10. Whether a part of them carries the step (caps on the powers; the second half of item 1 of 27j) is not measured. For rule E3P's one-sided term the last step is +0.0059 in the fitted limit.
 - Checks: both rows pass (norm 2 × 10⁻¹², check 3 4.6 × 10⁻¹⁰, no negative ω).
 - A mistake of the addendum: I had started the row with powers to 7 as well, then chose to stop it in favour of the row at Ω = 10. My stop command matched its own shell and ended it, so the launch after it did not run; I saw that within a minute and launched it again. No row with powers to 7 is stored.
+
+## 28. Run 20 (2026-12-22, GitHub Actions run 51099398134): the second pair cut by cut from one build; how far the powers of r₁₂ can be read; the three odd families on one row
+
+**What I knew.** Everything in sections 9 to 27. For 2³P the lead is not blind: run 7 saw the published E_L3 of 2³P, run 8 the whole 2³P column of YPP18's Table 1. In this run no published number was before me. **This run forms no E0(K), no fit of a row and no value or estimate of E_L3 of 2³P, and compares nothing with a published number.** It does items 1 and 2 of 27j. Every number below is an **estimate**: a difference of two partial rows at the state Ω = 6 unless a line says otherwise, or one pointwise reading.
+
+**28a. Many selections from one build** (`el3_p_chain.py`; tests in `tests/test_w3_el3_p_chain.py`). Run 19 gave each selection of functions its own partial row of 4 to 13 minutes. But a family that is a part of a larger one has exact matrices that are principal submatrices of the larger one's, and source vectors that are sub-vectors. If the functions are ordered so that the selections are nested, one Cholesky factor serves them all: for S = L Lᵀ and M = L⁻¹, the leading n × n block of M is the M of the leading block of S, so the orthonormalized Hamiltonian of the first n functions is the leading block of M H Mᵀ.
+
+- `superset` builds one family once (source vectors and exact matrices, as `el3_p_pl3.py build` does) and keeps them in a file outside the repository. `chain` orders the added functions by a key (total power t, the power a of electron 1 of the primitive, the power b of electron 2, the power c of r₁₂), with filters, and reads every cut as run 19 read a row. Each cut is a family that `build --bulk-spec` builds with the rule printed beside it (tested on lists of functions). For cuts with a cap on electron 2 the rules got a sixth field in this run, `channel:spectator:T:A:C:B` (`el3_p_pl3.parse_rung_rule`; rules of five fields select what they did).
+- **Tested against run 19's rows**: the cuts at total power 4, 6 and 8 give the readings of `S6_Fo_dp35_T4_b55_4`, `_6`, `_8`, each built on its own: kPt to 5 × 10⁻¹⁰, the low integral at K = 3000 to 9 × 10⁻⁹, the fitted limits to 1.1 × 10⁻⁸. Two orderings of one set of functions agree to 1.5 × 10⁻⁹ in kPt and 5 × 10⁻⁸ in a fitted limit: the rounding of the diagonalization in doubles on a spectrum that reaches 10⁸ (a lowest ω is good to about 10⁻⁸).
+- Cost: the ³Fᵒ family with the pair (5/2, 5/2) to total power 10 (1136 functions) builds in 293 s on three workers; a chain of 7 to 21 cuts takes 60 to 200 s on one core (Cholesky at 256 bits; the doubles are the same as at 512, 28d). This run made six supersets (four sets of functions; two of them again at quadrature order 10) and 15 orderings with 199 cuts (125 at order 8 and 256 bits; the rest are the same cuts at order 10 or at 512 bits).
+- `superset --matrices-from` takes the exact matrices from another superset of the same functions (they depend neither on the state nor on the quadrature rule).
+
+**28b. ³Fᵒ, the pair (5/2, 5/2) by total power, to 10** (`el3_p_chain_rows/S6_Fo_b55_T10.txt`; every function of the pair; the change against run 18's family of 604 functions).
+
+| to power | functions added | change of kPt at k = 100 | at 10³ | at 10⁵ | k_half | lowest ω | low integral at K = 3000 | fitted limit (LW on G9) | (L on M) |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 30 | −0.82 × 10⁻⁴ | −1.15 × 10⁻⁴ | −1.20 × 10⁻⁴ | 48 | 0.104 242 | −0.0716 | +0.0065 | −0.207 |
+| 5 | 72 | −1.27 | −1.85 | −1.94 | 55 | 0.104 015 | −0.1149 | +0.0117 | −0.334 |
+| 6 | 128 | −1.50 | −2.26 | −2.38 | 61 | 0.103 786 | −0.1404 | +0.0157 | −0.409 |
+| 7 | 200 | −1.64 | −2.54 | −2.69 | 65 | 0.103 570 | −0.1574 | +0.0190 | −0.459 |
+| 8 | 290 | −1.72 | −2.72 | −2.90 | 69 | 0.103 366 | −0.1689 | +0.0216 | −0.494 |
+| 9 | 400 | −1.78 | −2.85 | −3.05 | 72 | 0.103 179 | −0.1771 | +0.0238 | −0.518 |
+| 10 | 532 | −1.81 | −2.95 | −3.16 | 75 | 0.103 010 | −0.1829 | +0.0256 | −0.536 |
+
+- Step by step the weight is −1.20, −0.74, −0.45, −0.30, −0.21, −0.15, −0.11 × 10⁻⁴ and the fitted limit +0.0065, +0.0052, +0.0040, +0.0032, +0.0026, +0.0022, +0.0018. **Each step of the fitted limit is about 0.8 of the one before: the direction is not converged at power 10.** k_half keeps rising: the later functions hold weight at higher energy.
+
+**28c. Which of the pair's functions hold it** (the same build, other orderings; at total power 10, of the −3.16 × 10⁻⁴ and +0.0256 that all 532 functions give).
+
+| cap | functions | change of kPt at 10⁵ | share | fitted limit (LW on G9) |
+|---|---|---|---|---|
+| power of r₁₂ at most 0, 1, 2 | 112, 210, 294 | −0.39, −1.03, −1.82 × 10⁻⁴ | 12 %, 32 %, 58 % | +0.0036, +0.0090, +0.0150 |
+| power of r₁₂ at most 4, 6 | 420, 492 | −2.88, −3.12 × 10⁻⁴ | 91 %, 98.8 % | +0.0229, +0.0251 |
+| power of electron 1 at most 0, 1 | 112, 210 | −2.19, −2.96 × 10⁻⁴ | 69 %, 94 % | +0.0191, +0.0246 |
+| **power of electron 1 at most 2**, 3 | 294, 364 | −3.11, −3.14 × 10⁻⁴ | **98.4 %**, 99.6 % | **+0.0254**, +0.0255 |
+| power of electron 2 at most 0, 1 | 112, 210 | −2.51, −3.06 × 10⁻⁴ | 80 %, 97 % | +0.0208, +0.0249 |
+| power of electron 2 at most 2 | 294 | −3.13 × 10⁻⁴ | 99.1 % | +0.0254 |
+
+- Electron 1 of a primitive is the f wave of the kind `111` and the d wave of `112`; electron 2 is the s wave or the p wave.
+- **The powers that must be high are those of r₁₂.** A cap of 2 on either electron's power loses 1 to 2 % of the weight; a cap of 2 on the power of r₁₂ loses 42 %.
+- With the cap 2 on electron 1 (`any:any:T:2`) the fitted limit is within 0.0002 of the full set's at every total power from 4 to 10, with 55 % of the functions; with the cap 1, within 0.0010 with 39 %.
+- **A reading, not a result.** These functions hold both electrons within about a bohr of the nucleus and describe how the response depends on the distance between them. Steps that fall off this slowly, at ever higher energy, are what an expansion in powers gives for a dependence that is not smooth at short distance. The published calculation used exponentials in r₁₂, which our integrals do not have (YPP18's bases; A4 section 2). Not tested here.
+
+**28d. The same direction to powers 14 and 24, with caps** (`el3_p_chain_rows/S6_Fo_b55_T14a2.txt`: the power of electron 1 at most 2, 594 functions on the pair, 1198 in all, one build of 403 s. `S6_Fo_b55_T24a2b2.txt`: the powers of both electrons at most 2, rule `any:any:24:2:any:2`, 378 functions on the pair, 982 in all, 290 s. Both again at quadrature order 10, `…_o10`, with the same exact matrices.)
+
+| to power | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|
+| functions added (cap 2 on electron 1) | 294 | 360 | 432 | 510 | 594 |
+| change of kPt at 10⁵ | −3.11 × 10⁻⁴ | −3.19 | −3.26 | −3.31 | −3.36 |
+| k_half | 76 | 78 | 80 | 81 | 82 |
+| fitted limit (LW on G9) | +0.0254 | +0.0269 | +0.0282 | +0.0293 | +0.0302 |
+| the same with the cap 1 (418 functions at 14) | +0.0246 | +0.0262 | +0.0275 | +0.0286 | +0.0296 |
+| the same with both electrons capped at 2 (198 functions at 14) | +0.0253 | +0.0268 | +0.0281 | +0.0292 | +0.0302 |
+
+- The last four steps of the fitted limit are +0.0015, +0.0013, +0.0011, +0.0010: each 0.83 to 0.90 of the one before, and the ratio creeps up.
+- **With both electrons capped at 2 the pair holds the same fitted limit with a third of the functions** (+0.0302 at power 14 with 198 functions against 594; the weight at k = 10⁵ is −3.29 against −3.36 × 10⁻⁴). That set went on to power 24:
+
+| to power | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| functions added (both caps 2) | 198 | 216 | 234 | 252 | 270 | 288 | 306 | 324 | 342 | 360 | 378 |
+| fitted limit (LW on G9), order 8 | +0.030178 | +0.030980 | +0.031721 | +0.032351 | +0.032913 | +0.033453 | +0.033927 | +0.034478 | +0.035268 | +0.040547 | +0.141137 |
+| its step | 0.00099 | 0.00080 | 0.00074 | 0.00063 | 0.00056 | 0.00054 | 0.00047 | 0.00055 | 0.00079 | 0.0053 | 0.1006 |
+| order 10 minus order 8 | −1.6 × 10⁻⁷ | +3.1 × 10⁻⁷ | +1.1 × 10⁻⁶ | +3.1 × 10⁻⁶ | +1.3 × 10⁻⁵ | +6.2 × 10⁻⁵ | +2.8 × 10⁻⁴ | +1.3 × 10⁻³ | +5.1 × 10⁻³ | +1.2 × 10⁻² | −7.8 × 10⁻² |
+| read? | yes | yes | yes | yes | yes | no | no | no | no | no | no |
+
+- **Read to power 18, the direction does not close**: +0.0310, +0.0317, +0.0324, +0.0329 at powers 15 to 18, with steps of 8.0, 7.4, 6.3, 5.6 × 10⁻⁴, each about 0.9 of the one before.
+- **From power 19 on the cuts cannot be read.** The two quadrature orders agree on the fitted limit to 3 × 10⁻⁷ at power 15 and to 1.3 × 10⁻⁵ at 18. Then the difference grows by a factor of 4 to 5 per power: at 20 it is more than half of the step, at 24 it is 0.08. The last cuts show steps that are not there: +0.10 at power 24 at order 8, +0.0015 to +0.012 from power 21 on at order 10. I read a cut only where the two orders agree to 5 % of its step (`el3_p_explore_run20.py`, part 3).
+- **The exact part is not the cause.** With the Cholesky factor at 512 bits in place of 256 no reading changes in any digit (`S6_Fo_b55_T24a2b2_p512.json`). The source vectors are the cause: they come from a quadrature. High powers of r₁₂ on one exponent pair are nearly dependent (the orthonormality check at 256 bits falls to 9 × 10⁻⁴⁹), and the part of a source vector along a nearly dependent combination is divided by a very small number. Once that part dominates, an error of the vector appears as extra weight: the term that is quadratic in the error has one sign.
+- **The vectors' error is the quadrature rule's, not rounding.** Entry by entry, the vectors of the two orders differ by 2 × 10⁻¹¹ of their size at power 4, 10⁻¹⁰ at power 10, 5 × 10⁻¹⁰ at 18 and up to 4 × 10⁻⁹ at 24 (`el3_p_explore_run20_vectors.json`, and the last table of `el3_p_explore_run20.txt`; rounding in doubles would be 10⁻¹⁶). The norm check of the state, 2 × 10⁻¹² and 2 × 10⁻¹⁴, does not show this: it tests a smoother integrand. Order 10 is not clean either: its steps stop falling at power 19, those of order 8 at power 21. So going from order 8 to 10 is no remedy. Not tested: a still higher order, another rule for this exponent pair, exact integrals.
+- With both caps at 1 (168 functions to power 24; the chain `t:a<=1,b<=1`) the orders agree to 5 % of a step up to power 19: +0.0288 at power 14, +0.0316 at 18, +0.0321 at 19 (steps of 5.4 and 5.1 × 10⁻⁴).
+- **What the powers beyond 18 would add is not measured.** Two guesses from the last four steps that are read: +0.0044 if the steps keep their mean ratio (0.89), +0.0103 if they fall like the power −1.96 of the total power, which fits them as well. From the chain with both caps at 1, beyond 19: +0.0048 and +0.0126. In weight at k = 10⁵: −0.07 to −0.13 × 10⁻⁴.
+- So this one direction has moved a fitted limit by +0.033 so far (run 19 had +0.0216 at power 8) and has perhaps +0.004 to +0.013 left. That will be the largest basis term of this part's u, unless the source vectors of these functions are computed to more digits or the dependence on r₁₂ gets another kind of function.
+
+**28e. A third spectator exponent on the ³Fᵒ rungs** (rows `S6_Fo_dp35_T4_sp52`, `S6_Fo_dp35_T4_sp1`; `el3_p_chain_rows/S6_Fo_sp52_b55_T10a2.txt`).
+
+| third spectator exponent | functions added | change of kPt at 10⁵ | k_half | fitted limit (LW on G9) | (L on M) | check 3 | build |
+|---|---|---|---|---|---|---|---|
+| 5/2 | 176 | −3.58 × 10⁻⁵ | 108 | +0.0036 | −0.060 | 7.4 × 10⁻¹¹ | 630 s |
+| 1 | 176 | −7.4 × 10⁻⁶ | 119 | +0.0009 | −0.012 | 2.8 × 10⁻¹⁰ | 508 s |
+
+- Run 18's rungs carry the spectator exponents 3/5 and 2, the state's first pair. A third one of 5/2, from the state's second pair, was my guess for a cheaper way to the weight of 28b: 176 functions instead of several hundred.
+- **It is redundant.** On top of it the pair's functions (cap 2 on electron 1, to power 10) still give −2.757 × 10⁻⁴ and +0.0219. Both together: −3.115 × 10⁻⁴ and +0.0255, against −3.107 × 10⁻⁴ and +0.0254 for the pair alone. What the spectator holds is a part of what the pair's powers hold; beside them it adds −8 × 10⁻⁷ and +0.0001.
+- A third spectator of 1 gives a fifth of that. It was not measured on top of the pair.
+
+**28f. ³Pᵒ and ³Dᵒ** (`el3_p_explore_run20.txt`, part 1).
+
+| row | functions | change of kPt at 10⁵ | k_half | fitted limit (LW on G9) |
+|---|---|---|---|---|
+| ³Pᵒ, (5/2, 5/2) to power 6 (run 19) | 456 → 520 | −3.55 × 10⁻⁵ | 1.9 | +0.0005 |
+| ³Pᵒ, the outer p wave on 3/5 to power 6 (run 19) | 456 → 520 | −1.97 × 10⁻⁵ | 0.75 | −0.0005 |
+| **³Pᵒ, both together** | 456 → 584 | **−3.94 × 10⁻⁵** | 1.4 | +0.0003 |
+| ³Pᵒ, both together, the state at Ω = 10 | 456 → 584 | −3.93 × 10⁻⁵ | 1.4 | +0.0003 |
+| ³Dᵒ, (5/2, 5/2) to power 6, the state at Ω = 10 | 280 → 344 | −2.14 × 10⁻⁵ | 31 | +0.0009 |
+
+- **The two ³Pᵒ selections hold the same weight.** Together they give −3.94 × 10⁻⁵, not the −5.5 × 10⁻⁵ of their sum; the second pair alone gives nine tenths of it. This answers the question 27e left open.
+- Both steps are the same at the states Ω = 6 and 10, to three digits (³Dᵒ: −2.15 and −2.14 × 10⁻⁵).
+- In the ³Pᵒ row at the state Ω = 6 the reference pseudostate lies at ω = −6.4 × 10⁻⁹ (overlap 0.999 999 998, W_ref = −1.1 × 10⁻¹¹): the case of 27g again, which the stored-row test allows. At Ω = 10 it lies at +8 × 10⁻¹⁰.
+
+**28g. The offset on one whole row, with the state at Ω = 10** (run 18's six families at Ω = 10 with ³Fᵒ's pair to power 8, run 19's row, and the enlarged ³Pᵒ and ³Dᵒ of 28f; put together by `merge`; pointwise, no fit). kPt minus (our large-k form + ρ w_H):
+
+| row | k = 100 | 300 | 10³ | 3 × 10³ | 10⁴ | 3 × 10⁴ | 10⁵ |
+|---|---|---|---|---|---|---|---|
+| run 18's families (26f) | 4.31 × 10⁻⁴ | 3.49 | 4.10 | 4.37 | 4.47 | 4.50 | 4.56 |
+| with ³Fᵒ's pair to power 8 (27k) | 2.58 × 10⁻⁴ | 1.11 | 1.38 | 1.53 | 1.59 | 1.61 | 1.67 |
+| **with that and the enlarged ³Pᵒ and ³Dᵒ** | 2.06 × 10⁻⁴ | 0.53 | 0.78 | 0.93 | **0.98** | 1.01 | 1.06 |
+
+- **One row now shows what 27k added by hand: 0.98 × 10⁻⁴ is left at k = 10⁴**, below rule A3P's u for A₃ (1.45 × 10⁻⁴). The row passes its checks (check 3 at most 2.4 × 10⁻⁸, Thomas–Reiche–Kuhn 1.999 976, one negative ω, in ³Sᵉ).
+- With ³Fᵒ's pair to power 14 (28d) the family's step is −3.36 instead of −2.90 × 10⁻⁴. Since the steps carry over between the states, about 0.5 × 10⁻⁴ of the offset would then be left, and less with the powers beyond. Indicative; no such row was built.
+- So nothing points at A₃ any more. Item 2 of 27j ("if it stays above that, look at A₃") does not apply.
+
+**28h. The quadrature order** (rows `S6_Do_dp35_T2_o10`, `S6_Fo_dp35_T4_o10`: run 18's ³Dᵒ and ³Fᵒ families at order 10, 4.9 million points, against order 8, 2.5 million; and the chains of 28d at both orders).
+
+| family | functions | largest change of kPt on the grid | low integral at K = 3000 | fitted limit (LW on G9) |
+|---|---|---|---|---|
+| ³Dᵒ | 280 | 5 × 10⁻¹⁰ | +1.8 × 10⁻⁸ | +1.8 × 10⁻⁸ |
+| ³Fᵒ | 604 | 2 × 10⁻¹⁰ | −4.9 × 10⁻⁸ | −5 × 10⁻⁹ |
+| ³Fᵒ with the pair to power 14, cap 2 on electron 1 (the steps of its 11 cuts) | 604 + 594 | 1.2 × 10⁻⁹ | 6.7 × 10⁻⁷ | 1.7 × 10⁻⁷ |
+| ³Fᵒ with the pair to power 18, both caps 2 | 604 + 270 | 7 × 10⁻⁸ (at k = 10⁵) | 3.8 × 10⁻⁵ | 1.3 × 10⁻⁵ |
+
+- **For run 18's two families, and for the pair up to power 14, the quadrature order does not matter** (2 × 10⁻⁷ in a fitted limit at most). The norm check goes from 2 × 10⁻¹² to 2 × 10⁻¹⁴.
+- **For the high powers of r₁₂ it sets the limit** (28d): 1.3 × 10⁻⁵ at power 18, 2.8 × 10⁻⁴ at 20.
+- Not measured: ³Pᵒ and the three even families.
+
+**28i. Checks and cost.** Every new partial row passes its built-in checks (norm 2 × 10⁻¹² at order 8; check 3 at most 4.4 × 10⁻¹⁰; no negative ω except the reference state of 28f). The chains carry their own checks: the orthonormality of each Cholesky factor (9 × 10⁻⁴⁹ or better at 256 bits), weight that only grows from cut to cut, a lowest ω that does not rise, and the agreement of every ordering on the whole set. **None of these checks sees the spurious weight of 28d**: it is weight, it only grows, and it passes. Only the comparison of two quadrature orders shows it. Rows: ³Pᵒ and ³Dᵒ together at the state Ω = 10, 359 s on two workers; ³Pᵒ (584 functions) 291 s on one; ³Fᵒ with a third spectator (780 functions) 630 s and 508 s on one; ³Dᵒ at order 10, 263 s; ³Fᵒ at order 10, 458 s. Up to five processes ran on the four cores at times, so the timings are upper limits.
+
+**28j. What this does and does not show.**
+
+- The second exponent pair of ³Fᵒ is now measured cut by cut to total power 18. It converges slowly, like a power of the total power, and what it needs are high powers of r₁₂, not of either electron.
+- A selection for the value's ³Fᵒ family exists: `--bulk-spec Fo 5/2 5/2 any:any:18:2:any:2` (270 functions on the pair, 874 in all). It gives +0.0329 in a fitted limit with the linear term, the same at both quadrature orders to 1.3 × 10⁻⁵. The set `any:any:14:2` (594 functions) gives +0.0302; all functions of the pair to power 10 give +0.0256.
+- A third spectator exponent of 5/2 is not needed beside it.
+- The three enlarged odd families on one row leave an offset of 0.98 × 10⁻⁴, below the u of our A₃.
+- **The accuracy of the source vectors, about 10⁻¹⁰ of their size from the quadrature, limits how nearly dependent a family may be.** Every earlier row of this part that was tested is far from that limit (order 10 against 8: 2 × 10⁻⁷ or less). The rows with high powers of r₁₂ reach it at power 19. No program has a guard for it yet (28l, item 1).
+- **Not shown: any value.** No E0(K), no fit of a row, no estimate of E_L3 of 2³P.
+- **Not shown: what the powers of r₁₂ beyond 18 hold.** The guesses of 28d differ by a factor of two to three. A rule needs source vectors to more digits for these functions, or another kind of function for the dependence on r₁₂, or a one-sided term as large as the larger guess (+0.013).
+- Not shown: why the dependence on r₁₂ converges so slowly (28c's reading is a conjecture); whether a higher quadrature order, another rule or exact integrals for the source vectors move the limit beyond power 19; the same direction in ³Dᵒ and ³Pᵒ beyond power 6 (their steps at power 6 are a tenth of ³Fᵒ's) and in the even families; a third spectator of 1 on top of the pair; the directions of 26c on the other five families; the quadrature order on four families; the estimator; the response with the repulsion switched off.
+
+**28k. Mistakes and repairs in run 20.** (i) The first version of the chain tool refused a correct Cholesky factor. Its test for "lower triangular" was absolute, and the inverse leaves entries of 10⁻¹⁵⁰ above the diagonal; the threshold now scales with the precision. (ii) My first tests of stored chains assumed eigenvalues good to 10⁻¹⁰. The diagonalization in doubles on a spectrum that reaches 10⁸ gives 10⁻⁸; the tolerances say so now. (iii) I ran the cut by the power of electron 2 last. Had it been in the first batch, the build to power 14 would have capped both electrons and cost a third. (iv) I spent a ten-minute row on the guess of a third spectator of 5/2, and a second on the exponent 1, before the chain on top of the first showed that it is redundant. (v) **The build to power 24 went past what the accuracy of the source vectors supports, and I saw it from a jump in the last cuts, not from a check**: the chain's own checks pass on spurious weight. I then ran the same chains at order 10 and at 512 bits; the comparison is a regression test now, and a guard inside the tools is item 1 of 28l. Before that comparison I had read the order-8 cuts as clean up to power 20; they are clean to 18. I also first put the error down to rounding in doubles, and the commit message of those chains (83279c1) says "quadratures in doubles"; the vectors compared entry by entry show the rule's own error, 10⁻¹¹ to 10⁻⁹ (28d). (vi) The stored-chain test asked for an orthonormality below 10⁻⁵⁰; the chains to power 24 give 9 × 10⁻⁴⁹ at 256 bits. The threshold is 10⁻⁴⁰ now, still far below the rounding of the doubles that the factor is used in. (vii) The fast test set ran at the start of the run, on the code before this run's changes (1192 passed, 6 skipped). I ran it again at the end on the final code (1232 passed, 6 skipped), with the new test file and the driver's test file in full (115 passed) and the files that read the task list, the claims and the journal. (viii) Up to five processes ran on the four cores at times; the timings are upper limits.
+
+**28l. What the next run does** (this list replaces items 1 to 4 of 27j; items 2 to 5 of 26j stand).
+
+1. **A guard for nearly dependent families**, in `el3_p_chain.py` and in `el3_p_pl3.py build`, before any row with high powers of r₁₂ is used for a value: the same row at two quadrature orders (as in 28d; `superset --order 10 --matrices-from` costs only the vectors), or an estimate of the noise from the accuracy of the vector (10⁻¹⁰ of its size, 28d) and the smallest eigenvalues of the overlap matrix. And a better source vector for these functions: a higher order or another rule for the pair (5/2, 5/2), or exact integrals. If the vectors can be had to more digits, the chain goes on beyond power 18.
+2. **The value's ³Fᵒ family**: run 18's selection with `--bulk-spec Fo 5/2 5/2 any:any:18:2:any:2` (874 functions), or `any:any:14:2` (1198). For ³Dᵒ `--bulk-spec Do 5/2 5/2 any:any:6` and for ³Pᵒ `--bulk-spec Po 5/2 5/2 1k:any:6` (the outer p wave of 27e adds a tenth to it and is not needed). One chain each for ³Dᵒ (the tool takes it as it is) and, after a small extension, ³Pᵒ and the even families would show whether their second pair also needs the high powers of r₁₂.
+3. **Rule E3P's term for this direction**: one-sided, from the last steps that are read, under a stated law (28d: +0.004 to +0.013), unless item 1 lets the chain go further.
+4. Items 2 to 5 of 26j as they stand (the directions of 26c on the other five families; rule E3P; E_L1 of 2³P; the total). For ³Fᵒ a third spectator is measured (28e). The quadrature order is measured for ³Dᵒ and ³Fᵒ (28h).
