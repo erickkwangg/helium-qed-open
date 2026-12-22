@@ -92,6 +92,9 @@ WHOLES = [
     ("3F^o's pair to power 8, 3P^o and 3D^o enlarged to power 6 (run 20)", ["S10_Fo_dp35_T4_b55_8", "S10_PoDo_dp35_b55_6_b1s6"]),
     ("3F^o's pair to power 18 with caps of 2 (the value's 3F^o family), 3P^o and 3D^o as before",
      ["S10_Fo_dp35_T4_b55_18a2b2", "S10_PoDo_dp35_b55_6_b1s6"]),
+    # the three odd families proposed for the value (3P^o: the plain functions of the pair only)
+    ("3F^o's pair to power 18 (caps of 2), 3P^o's and 3D^o's to power 16 (caps of 3)",
+     ["S10_Fo_dp35_T4_b55_18a2b2", "S10_PoDo_dp35_T4_b55_16a3b3"]),
 ]
 
 

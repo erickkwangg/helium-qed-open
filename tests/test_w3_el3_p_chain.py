@@ -812,9 +812,9 @@ def test_run_22_the_offset_at_the_state_omega_10_falls_by_half_with_the_values_3
     import el3_p_explore_run19 as ex
     import el3_p_explore_run22 as r22
     off = r22.offsets()
-    if len(off) != 2:
+    if len(off) < 2:
         pytest.skip("the stored rows at the state Omega = 10 are not all there")
-    before, after = (np.array(o["offset"]) for o in off)
+    before, after = (np.array(o["offset"]) for o in off[:2])
     assert list(ex.KOFF) == [100, 300, 1000, 3000, 1e4, 3e4, 1e5]
     assert off[1]["N"] == {"Po": 584, "Do": 344, "Fo": 874, "Se": 478, "Pe": 253, "De": 483}
     assert abs(before[4] - 0.981e-4) < 1e-6 and abs(after[4] - 0.505e-4) < 1e-6
@@ -833,3 +833,60 @@ def test_run_22_the_offset_at_the_state_omega_10_falls_by_half_with_the_values_3
     assert np.allclose(k10, k6, rtol=1e-3, atol=1e-9) and abs(f10 - f6) < 5e-5 and abs(f10 - 0.032933) < 2e-6
     chk = drv.checks(r10)
     assert chk["norm"] < 1e-10 and chk["check3"] < 1e-9 and 0.5e-5 < chk["noise_fitted_LW_G9"] < 3e-5
+
+
+def test_run_22_addendum_the_offset_at_the_state_omega_10_with_the_values_three_odd_families():
+    """Addendum: one more partial row, the 3P^o and 3D^o families proposed for the value (the pair to total power
+    16 with both electrons' powers capped at 3: 660 and 484 functions) with the state at Omega = 10. On the whole
+    row with the value's 3F^o family the offset (run 18's pointwise diagnostic; no fit, no E0(K), no value) is
+    0.43e-4 at k = 1e4, three tenths of rule A3P's u for A_3. The two families lower it by 0.025e-4 (3P^o) and
+    0.051e-4 (3D^o) from the row before, and it stays positive at every k. The even families and the rungs are
+    those of run 18's merged row at that state (3S^e there with 478 functions, not the 599 of the chain's base).
+    Each family's step is the one measured with the state at Omega = 6 (3P^o: the row; 3D^o: the chain's cut),
+    to 1 %."""
+    import el3_p_explore_run19 as ex
+    import el3_p_explore_run22 as r22
+    off = r22.offsets()
+    if len(off) != 3:
+        pytest.skip("the stored rows at the state Omega = 10 are not all there")
+    before, after = (np.array(o["offset"]) for o in off[1:])
+    assert off[2]["N"] == {"Po": 660, "Do": 484, "Fo": 874, "Se": 478, "Pe": 253, "De": 483}
+    assert abs(before[4] - 0.505e-4) < 1e-6 and abs(after[4] - 0.429e-4) < 1e-6
+    assert all(0 < a < b for a, b in zip(after, before)) and all(0.25e-4 < v < 0.50e-4 for v in after[1:])
+    assert after[4] < 0.30 * 1.45e-4
+    rows = ROOT / "helium/w3/el3_p_pl3_rows"
+
+    def load(name):
+        return json.loads((rows / f"{name}.json").read_text())
+
+    new, old, base = load("S10_PoDo_dp35_T4_b55_16a3b3"), load("S10_PoDo_dp35_b55_6_b1s6"), load("S10_PoDoFo_dp35")
+    assert (new["omega_s"], new["points"], new["order"]) == (10, base["points"], 8)
+    assert new["bulk_spec"] == {"Po": [["5/2", "5/2", "1k:any:16:3:any:3"]], "Do": [["5/2", "5/2", "any:any:16:3:any:3"]]}
+    assert new["rung_spec"] == {f: ch.BASE_SPEC[f] for f in ("Po", "Do")} == {f: base["rung_spec"][f] for f in ("Po", "Do")}
+    # the offset's change is the two families' change of kPt, nothing else
+    k4 = np.array([1e4])
+    d = {f: float((ex.family_kpt(new, f, k4) - ex.family_kpt(old, f, k4))[0]) for f in ("Po", "Do")}
+    assert abs(d["Po"] + 2.45e-6) < 2e-8 and abs(d["Do"] + 5.09e-6) < 2e-8
+    assert abs((after[4] - before[4]) - (d["Po"] + d["Do"])) < 1e-9
+    # each family's step from run 18's selection, against the same step with the state at Omega = 6
+    f10 = {f: drv.fitted_step(new, base, "LW", "G9", family=f) for f in ("Po", "Do")}
+    p6 = drv.fitted_step(load("S6_Po_dp35_T4_b55_16a3b3"), load("S6_Po_dp35_T4"), "LW", "G9", family="Po")
+    chains = json.loads((CHAIN_ROWS / "S6_Do_b55_T16a4b4_guard.json").read_text())
+    cut = next(c for c in chains["chains"] if c["chain"] == "t:a<=3,b<=3")["cuts"][-1]
+    assert cut["rule"] == "any:any:16:3:any:3" and cut["N"] == new["families"]["Do"]["N"] == 484
+    assert abs(f10["Po"] - 0.001147940) < 1e-8 and abs(f10["Po"] / p6 - 1) < 0.01
+    assert abs(f10["Do"] - 0.001632585) < 1e-8 and abs(f10["Do"] / cut["fitted_LW_G9"] - 1) < 0.01
+    ks = np.array(chains["ks"])
+    assert np.allclose(ex.family_kpt(new, "Do", ks) - ex.family_kpt(base, "Do", ks), cut["dkPt"], rtol=2e-3, atol=1e-8)
+    chk = drv.checks(new)
+    assert chk["norm"] < 1e-10 and chk["check3"] < 5e-9 and chk["negative_omegas"] == {"Po": 0, "Do": 0}
+    assert chk["noise_fitted_LW_G9"] < 1e-6
+    assert abs(chk["reference"]["omega"]) < 1e-6 and abs(chk["reference"]["W"]) < 1e-10
+    # the 3S^e family of the whole rows at Omega = 10 is run 18's earlier selection (478 functions); with the state
+    # at Omega = 6 the selection of the chains' base and of the value's row (599) differs from it by +2.6e-6 in kPt
+    # at k = 1e4, which is what the offset above would gain (an estimate from the smaller state)
+    se4, se5 = load("S6_Se_pp35_T4"), load("S6_Se_pp35_T5")
+    assert (se4["families"]["Se"]["N"], se5["families"]["Se"]["N"]) == (478, 599)
+    assert se4["rung_spec"]["Se"] == ["any:any:2", "dk:3/5:4:any:2"] and se5["rung_spec"]["Se"] == ch.BASE_SPEC["Se"]
+    assert load("S10_O3_sel_merged")["rung_spec"]["Se"] == se4["rung_spec"]["Se"]
+    assert abs(float((ex.family_kpt(se5, "Se", k4) - ex.family_kpt(se4, "Se", k4))[0]) - 2.57e-6) < 2e-8

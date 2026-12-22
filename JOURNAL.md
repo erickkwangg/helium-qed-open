@@ -3637,3 +3637,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: (1) Measure the remaining small directions on five of the six sets, one calculation each. (2) Write rule E3P, the rule for the value and its uncertainty, and push it before any value is formed. Then the value, then E_L1 of 2³P, then the total. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 19:08 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 22, addendum)
+- Did: One more calculation in the time left, after the entry above was pushed. That entry forecast that the gap of run 18 would be about 0.4 once the two smaller sets (³P odd and ³D) were at their final size. I ran that calculation with the larger wave function and read the gap again. Still no value of E_L3 for 2³P, and nothing compared with a published number: it is the same pointwise check as before.
+- Found:
+  - **The gap is 0.43 parts in 10,000 of a unit**, as forecast. It was 0.50 before this calculation and 4.5 before run 19. Our own uncertainty on the constant A₃ is 1.45, so the gap is three tenths of it. Nothing points at an error in A₃.
+  - The two sets give the same gain with the larger wave function as with the smaller one, to better than 1 %.
+  - **A caveat I found while writing this up.** This is not yet the final calculation. It uses the wave function one size below the final one. And one of the six sets (³S even) sits in an older, smaller selection in every calculation of this size so far, not in the selection chosen for the final one. With the chosen selection the gap would read about 0.46, judging from the smaller wave function. That is still a third of our uncertainty. The notes and the task list now say that this one calculation is missing.
+  - My mistake: the notes had forecast the share of the ³D set as 0.07. I had read it from the wrong selection (a wider one than the one chosen). The right figure was 0.05, and that is what came out. Corrected in the notes (30f) and listed with the other mistakes (30h).
+  - A second slip: I built this calculation and added its test while a test run was going, so that run no longer tested one fixed set of files. I stopped it and ran the fast tests again.
+  - Tests: the fast set, run again on the final programs and data: 1293 passed, 6 skipped, 9 minutes. The test file I changed passes in full (90 passed; one new test, to which I added one more assertion while the fast set ran). The test files that read the task list, the claims and the journal passed on the final text.
+  - Earlier text changed, all of it this run's own: the wrong 0.07 in the notes; two places that listed this check as still to do (notes 30i and the first item of the task's list) now say what is done and what is missing; claim P-157 gained an item (h), and its list of what is not shown was brought in line.
+- Next: as in the entry above. One addition: the ³S even set needs one calculation with the chosen selection at the wave function below the final one, before the effect of the wave function's size can be measured.
+- Status: in progress

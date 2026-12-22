@@ -258,4 +258,5 @@ The offset on whole rows at the state Omega = 10: kPt - (large-k form with our c
 row                                                                                                 100        300       1000       3000      10000      30000     100000
 3F^o's pair to power 8, 3P^o and 3D^o enlarged to power 6 (run 20)                             2.06e-04   5.34e-05   7.78e-05   9.26e-05   9.81e-05   1.01e-04   1.06e-04
 3F^o's pair to power 18 with caps of 2 (the value's 3F^o family), 3P^o and 3D^o as before      1.98e-04   3.00e-05   3.95e-05   4.77e-05   5.05e-05   5.22e-05   5.71e-05
+3F^o's pair to power 18 (caps of 2), 3P^o's and 3D^o's to power 16 (caps of 3)                 1.97e-04   2.58e-05   3.32e-05   4.05e-05   4.29e-05   4.45e-05   4.94e-05
 
