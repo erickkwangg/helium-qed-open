@@ -156,12 +156,13 @@ def test_stored_chains_add_weight_cut_by_cut_and_agree_on_the_whole_set(path):
             assert all(b >= a * (1 - 1e-11) for a, b in zip(closure, closure[1:])) and closure[-1] <= d["direct_SS"] * (1 + 1e-9)
         # the lowest state does not rise (the eigenvalues come from eigh in doubles on a spectrum that reaches
         # 1e8, so a lowest omega is good to about 1e-8 only: two orderings of one set of functions differ by that much)
-        assert all(b <= a + 1e-7 for a, b in zip(lowest, lowest[1:]))
+        assert all(b <= a + (1e-6 if fam == "Po" else 1e-7) for a, b in zip(lowest, lowest[1:]))
         for x in c["cuts"]:
             if fam == "Se":                 # the 2^3S state lies below 2^3P: one negative omega, and only one
                 assert x["negative_omegas"] == 1 and -0.05 < x["lowest_omega"] < -0.03
-            elif fam == "Po":               # the 2^3P state itself, within 1e-7 of zero, on either side
-                assert x["negative_omegas"] <= 1 and abs(x["lowest_omega"]) < 1e-7
+            elif fam == "Po":               # the 2^3P state itself, at zero within the rounding of eigh in doubles
+                # (measured: -3e-10 to +2e-7 on a spectrum that reaches 1e9), on either side
+                assert x["negative_omegas"] <= 1 and abs(x["lowest_omega"]) < 1e-6
             else:
                 assert x["negative_omegas"] == 0
             if not even:
@@ -704,3 +705,98 @@ def test_run_22_the_guard_of_a_chain_of_an_even_family_on_a_made_up_superset(tmp
     # (d)
     text = ch.table(tmp_path / "a.json")
     assert "<u|v>" in text and "guard" in text and "read to t = " in text
+
+
+def test_run_22_the_second_pair_of_3Po_follows_the_slow_law_and_the_even_families_only_scatter():
+    """The stored chains of run 22 (el3_p_explore_run22.summary; NOTES.md 30): the pair (5/2, 5/2) to total power
+    16 with both electrons' powers capped at 4, in 3P^o and in the three even families. Differences of partial
+    rows at the state Omega = 6 and of two summations of the source vectors; no E0(K), no fit of a row, no value.
+    (a) 3P^o: every cut adds weight, at low photon energy (k_half below 3.5; 3F^o: 48 to 88), and a fitted limit
+    with the linear term rises to +0.001 145 at power 16 by steps that still fall slowly; caps of 3 on both
+    electrons hold that limit (+0.001 139) with nine tenths of the weight, caps of 2 do not (+0.000 911); a cap of
+    2 on the power of r12 holds three fifths of the weight at total power 8. (b) The even families: no cut moves
+    a fitted limit by more than 0.002, the cuts from power 10 on take both signs, and the three selections differ
+    by 0.0005 (3S^e), 0.0013 (3P^e), 0.0019 (3D^e): a scatter, no slow law. Together they change kPt at k = 100
+    by less than 1e-6 (the offset of run 18 was 4.4e-4). (c) The guard: the noise model lies within a factor of 6
+    of the measured gap on the 3P^o cuts from power 10 on, and both stay below 1e-7 there and 5e-6 everywhere."""
+    import el3_p_explore_run22 as r22
+    s = r22.summary()
+    if set(s) != {"Po", "Se", "Pe", "De"}:
+        pytest.skip("the stored chain files of run 22 are not all there")
+    t44, t33, t22, byc = (s["Po"]["chains"][k] for k in ("t", "t:a<=3,b<=3", "t:a<=2,b<=2", "c:t<=8"))
+    # (a)
+    for e in (t44, t33, t22):
+        assert e["values"] == list(range(4, 17)) and e["read_to"] == 16
+        assert all(b < a < 0 for a, b in zip(e["kPt"], e["kPt"][1:])) and all(st > 0 for st in e["step"])
+        assert all(k is not None and k < 3.5 for k in e["k_half"])
+        assert max(e["noise"]) < 1e-7 and max(e["gap"]) < 1e-7
+        late = [n / g for v, n, g in zip(e["values"], e["noise"], e["gap"]) if v >= 10]
+        assert 0.3 < min(late) and max(late) < 6
+    assert abs(t44["fitted"][-1] - 0.001145) < 2e-6 and abs(t33["fitted"][-1] - 0.001139) < 2e-6
+    assert abs(t22["fitted"][-1] - 0.000911) < 2e-6
+    assert abs(t44["kPt"][-1] / -4.652e-5 - 1) < 1e-3
+    assert abs(t33["kPt"][-1] / t44["kPt"][-1] - 0.899) < 2e-3 and abs(t22["kPt"][-1] / t44["kPt"][-1] - 0.567) < 2e-3
+    assert all(abs(a - b) < 4e-5 for v, a, b in zip(t44["values"], t44["fitted"], t33["fitted"]) if v >= 8)
+    # the steps fall slowly and unevenly: the guesses of what lies beyond power 16 scatter
+    assert all(0.55 < b / a < 1.25 for a, b in zip(t44["step"][6:], t44["step"][7:]))
+    assert abs(t44["tails"]["geometric"] - 7.3e-5) < 3e-6 and abs(t44["tails"]["power_law"] - 1.15e-4) < 5e-6
+    assert abs(t44["tails"]["geometric6"] - 1.03e-4) < 3e-6 and abs(t33["tails"]["geometric6"] - 2.26e-4) < 5e-6
+    assert abs(t33["tails"]["geometric"] - 7.0e-4) < 2e-5 and t33["tails"]["exponent"] < 1
+    share = [k / byc["kPt"][-1] for k in byc["kPt"]]
+    assert byc["values"] == list(range(9)) and abs(share[2] - 0.599) < 5e-3 and abs(share[4] - 0.920) < 5e-3
+    assert abs(byc["fitted"][2] - 0.000083) < 2e-6 and abs(byc["fitted"][-1] - 0.000777) < 2e-6
+    # (b)
+    low = 0.0
+    for fam, spread in (("Se", 4.9e-4), ("Pe", 1.30e-3), ("De", 1.89e-3)):
+        res = s[fam]
+        assert res["even"] and abs(res["spread_all"] / spread - 1) < 0.03, (fam, res["spread_all"])
+        late = []
+        for text in ("t", "t:a<=3,b<=3", "t:a<=2,b<=2"):
+            e = res["chains"][text]
+            assert e["values"] == list(range(4, 17)) and e["tails"] is None
+            assert max(abs(f) for f in e["fitted"]) < 2e-3 and max(abs(k) for k in e["kPt"]) < 1.5e-5
+            assert max(e["noise"]) < 5e-6 and max(e["gap"]) < 5e-6
+            late += [f for v, f in zip(e["values"], e["fitted"]) if v >= 10]
+        assert min(late) < 0 < max(late)
+        low += res["chains"]["t"]["kPt_100"][-1]
+    assert abs(low) < 1e-6
+    assert s["Se"]["chains"]["t"]["negative_omegas"] == [1] and abs(s["Se"]["chains"]["t"]["lowest_omega"] + 0.042065) < 1e-6
+
+
+@pytest.mark.parametrize("fam,base,row", [("Po", "S6_Po_dp35_T4", "S6_Po_dp35_T4_b55_16a3b3"),
+                                          ("Pe", "S6_Pe_pp35_T4", "S6_Pe_pp35_T4_b55_16a3b3")])
+def test_run_22_a_row_built_on_its_own_is_the_cut_of_the_chain(fam, base, row):
+    """The new paths of the chain tool against the row driver, end to end: el3_p_pl3.py build made a partial row
+    of the 3P^o family and one of the 3P^e family with --bulk-spec FAMILY 5/2 5/2 and the rule of the chain's cut
+    at total power 16 with both electrons' powers capped at 3. The driver selects the functions by another
+    route, solves each family on its own and, for the even family, forms alpha_u and alpha_v in its own code.
+    Against run 18's row of the same family the step is the chain's cut (measured: 5e-9 and 2e-10 in the fitted
+    limit, 4e-10 and 1e-11 in kPt), and check 7 of the row is the chain's noise. Differences of partial rows;
+    no E0(K), no fit of a row, no value."""
+    import el3_p_explore_run19 as ex
+    rows = ROOT / "helium/w3/el3_p_pl3_rows"
+    chain_file = CHAIN_ROWS / f"S6_{fam}_b55_T16a4b4_guard.json"
+    if not ((rows / f"{row}.json").exists() and chain_file.exists()):
+        pytest.skip("the stored row or chain of run 22 is not there")
+    ra, rb = (json.loads((rows / f"{n}.json").read_text()) for n in (base, row))
+    d = json.loads(chain_file.read_text())
+    cut = next(c for c in d["chains"] if c["chain"] == "t:a<=3,b<=3")["cuts"][-1]
+    assert cut["value"] == 16 and cut["rule"] == ("1k" if fam == "Po" else "any") + ":any:16:3:any:3"
+    assert rb["bulk_spec"] == {fam: [["5/2", "5/2", cut["rule"]]]} and rb["families"][fam]["N"] == cut["N"]
+    assert rb["rung_spec"] == ra["rung_spec"] == {fam: ch.BASE_SPEC[fam]} and ra["families"][fam]["N"] == d["base_N"]
+    assert (rb["omega_s"], rb["points"], rb["order"]) == (d["omega_s"], d["points"], d["order"]) == (6, ra["points"], 8)
+    ks = np.array(d["ks"])
+    dk = ex.family_kpt(rb, fam, ks) - ex.family_kpt(ra, fam, ks)
+    assert np.allclose(dk, cut["dkPt"], rtol=1e-6, atol=5e-9)
+    assert abs(drv.fitted_step(rb, ra, "LW", "G9", family=fam) - cut["fitted_LW_G9"]) < 1e-7
+    assert abs(drv.fitted_step(rb, ra, "L", "M", family=fam) - cut["fitted_L_M"]) < 1e-6
+    e0 = drv.PREF * (drv.low_integral(rb, 3000, family=fam) - drv.low_integral(ra, 3000, family=fam))
+    assert abs(e0 - cut["dE0_3000"]) < 1e-7
+    chk = drv.checks(rb)
+    assert chk["norm"] < 1e-10 and chk["check3"] < 5e-9 and chk["negative_omegas"][fam] == 0
+    # check 7 (the family under an error of its vectors) against the chain's noise (the cut minus the base under
+    # the same error): the base's own noise is far below, so the two agree (measured: to 5 and 4 digits)
+    nz = rb["families"][fam]["noise"]["rms"]["fitted_LW_G9"]
+    assert 0.5 < nz / cut["noise"]["rms"]["fitted_LW_G9"] < 2 and chk["noise_fitted_LW_G9"] == nz < 1e-6
+    if fam == "Po":         # the reference state inside the family, at zero within the rounding of eigh
+        assert abs(chk["reference"]["omega"]) < 1e-6 and abs(chk["reference"]["W"]) < 1e-10
