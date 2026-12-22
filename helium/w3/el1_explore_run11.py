@@ -43,6 +43,29 @@ def coefficients(Ks, y, form):
     return dict(zip(names, (float(v) for v in coef)))
 
 
+def split_table(pwf, ver, c):
+    """5. The 3P step 369 -> 772 taken apart, on exploratory rows made after the comparison (el1_explore_rows/;
+    Omega_S = 6, S side at order 10): one of the three changes at a time, against the 369-function pair."""
+    D = HERE / "el1_explore_rows"
+    ref = R.make_pair(pwf["S6_P4_low_b4_so10"], ver["S6_P4_low_b4_o6_gl5"])
+    cc = dict(c, A1=el1_pwf.own_a1(6))
+    Ks = (300, 1000, 2000, 3000)
+    L = ["", "5. The 3P step taken apart (exploratory rows at Omega_S = 6, S side at order 10; own A_1 in E0(K))",
+         "%-34s %5s" % ("3P family", "N_P") + "".join("%12s" % ("E0(%g)" % K) for K in Ks) + "%12s%12s" % ("PW/G9", "P/G9*")]
+
+    def line(name, pair):
+        return ("%-34s %5d" % (name, pair[0]["N_P"]) + "".join("%12.5f" % R.e0(pair, K, cc) for K in Ks)
+                + "%12.5f%12.5f" % (R.est(pair, c)[0], R.est(pair, c, "G9", "P", "own")[0]))
+    L.append(line("369 functions (the reference)", ref))
+    for tag, name in (("S6_P4_low_b4_x2", "ladder to 20480"), ("S6_P4_low_b6", "(4, 4) set to 6"), ("S6_P6_low_b4", "Omega_P = 6")):
+        fp, fv = D / ("pwf_%s_so10.json" % tag), D / ("ver_%s_o6_gl5.json" % tag)
+        if fp.exists() and fv.exists():
+            L.append(line(name, R.make_pair(json.loads(fp.read_text()), json.loads(fv.read_text()))))
+        else:
+            L.append("%-34s (row not computed)" % name)
+    return L
+
+
 def main():
     pwf = {p.stem: json.loads(p.read_text()) for p in sorted((HERE / "el1_pwf_rows").glob("*.json"))}
     ver = {p.stem: json.loads(p.read_text()) for p in sorted((HERE / "el1_ver_rows").glob("*.json"))}
@@ -71,6 +94,7 @@ def main():
     L += ["", "4. E0(K) - est(V) on the value's row with its own A_1 (what the fit has to find; 18e expected +0.19 at",
           "   K = 1000 and +0.11 at K = 3000 from the pointwise difference to the scaled He+ response)",
           "   " + "  ".join("K = %g: %+.4f" % (K, R.e0(P["V"], K, cc) - value) for K in (100, 300, 1000, 3000))]
+    L += split_table(pwf, ver, c)
     text = "\n".join(L) + "\n"
     print(text)
     (HERE / "el1_explore_run11.txt").write_text(text)

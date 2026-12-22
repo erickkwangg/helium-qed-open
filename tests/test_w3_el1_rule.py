@@ -92,3 +92,27 @@ def test_stored_outcome_if_present():
     tot = json.loads((ROOT / "helium" / "w3" / "el_23S.json").read_text())["rule"]
     assert abs(tot["value"] - sum(p["value"] for p in tot["parts"].values())) < 1e-12
     assert abs(tot["u"] - sum(p["u"] for p in tot["parts"].values())) < 1e-12
+
+
+def test_explore_script_fit_names_its_coefficients():
+    """el1_explore_run11.coefficients is the rule's fit with every coefficient named: on made-up data of the form
+    PW it returns the coefficients put in, and its E equals the rule's."""
+    import el1_estimator_test as et
+    import el1_explore_run11 as ex
+    Ks = np.array(el1_rule.G9, float)
+    x = Ks ** -0.5
+    y = -45.0 - x * (-5.0 + 0.3 * np.log(Ks)) - 8.0 * x**2 + 0.002 * Ks / 1000
+    co = ex.coefficients(Ks, y, "PW")
+    assert abs(co["E"] + 45.0) < 1e-8 and abs(co["p"] + 5.0) < 1e-6 and abs(co["t"] - 0.3) < 1e-6
+    assert abs(co["q"] - 8.0) < 1e-5 and abs(co["m"] - 0.002) < 1e-8
+    assert abs(et.fit(Ks, y, "PW")[0] - co["E"]) < 1e-9
+
+
+def test_stored_s_side_vectors_carry_their_labels():
+    """The S-side vectors of P_pwf stored in run 11 (helium/w3/el1_s_cache/) load, and each carries the Omega_S and
+    the order that el1_pwf.build checks before it uses a cache."""
+    cache = ROOT / "helium" / "w3" / "el1_s_cache"
+    for name, omega, order, n in (("S10_order8.npz", 10, 8, 411), ("S6_order10.npz", 6, 10, 118)):
+        z = np.load(cache / name)
+        assert int(z["omega_s"]) == omega and int(z["s_order"]) == order
+        assert z["b"].shape == (n,) and z["gv"].shape == (n,) and np.all(np.isfinite(z["b"])) and float(z["sum_norm"]) > 0
