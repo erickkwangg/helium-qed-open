@@ -1539,3 +1539,21 @@ In the odd families the energy-weighted sum lies below the mixed closure, which 
 2. **The families**: bulk sets on the state's exponent pairs plus steep rungs, each direction measured one step at a time as in runs 7 and 14. 24e is a first look only: one ladder (5 to 160), one Ω_r, no spectator or ladder-top study. The ³Pᵒ rungs need the second power of r₁₂ or an explicit d-wave vector.
 3. **Rule E3P**, pushed before its rows. It must say that the lead has seen the published E_L3 of 2³P (run 7). The state: the standard one at Ω = 12, as for E_L2. The cases of the exactly-known-case term chosen from the size of remainder that rule E3b's fit found for 2³S.
 4. No `needs-spark` sub-task is open: a closure row with 420 + 258 functions took under four minutes with one worker.
+
+**24i. Addendum (same run, after the journal entry): the ³Pᵒ family in the general routine, and the d-wave vector on its rungs** (`odd_states.py`, family `Po`; two more rows; diagnostics, nothing compared with a published number).
+
+- `odd_states.py` gains the ³Pᵒ family: kind `1` (r₁ⁱ, partner `2`), which is `pstate.py`'s function, and kind `q1`, the vector r₁ⁱ(r⃗₁·r⃗₂) − r₂ⁱr₁²/3 (partner `q2`): a d wave on one electron and a p wave on the other, coupled to L = 1.
+- **Exact: with kind `1` the general routine gives `pstate.py`'s four matrices again, times 3** (24 functions on three exponent pairs; all three components are summed here, one is stored there). `pstate.py` derives its kernels by another route, so this is a second independent test of the routine, besides the ³Dᵉ one of 24a.
+- Exact, without the repulsion: 2p1s (−5Z²/8; kind `1`) and 3d2p (−13Z²/72; kind `q1`) are eigenfunctions in every row of bases of 18 and 28 functions. All sixteen kernels of the family equal the Cartesian derivative at a point (10⁻³⁰).
+- **On the rungs the vector does what 24e guessed.** ³Pᵒ family, bulk Ω_f = 3, rungs 5 to 160, state Ω = 4, order 8:
+
+| ³Pᵒ rungs | functions | ⟨t\|t⟩ part held (of 0.709 03) | ⟨S\|S⟩ part held (of 27.463) |
+|---|---|---|---|
+| plain, a + b + c ≤ 1 (24e) | 156 | 0.706 66 | 23.338 (85.0 %) |
+| the same, and `q1` alone on each rung | 168 | 0.708 80 | 26.912 (98.0 %) |
+| the same, and `q1` with a + b + c ≤ 1 | 204 | 0.708 98 | 27.126 (98.8 %) |
+| plain, a + b + c ≤ 2 (24e) | 300 | 0.708 88 | 27.043 (98.5 %) |
+
+  The vector has the steep exponent on its d electron. Twelve functions do most of it. With 204 functions the ³Pᵒ family is as complete as the ³Dᵒ and ³Fᵒ families are with their rungs (98.8 %).
+- For the driver (24h item 2): give the ³Pᵒ rungs the vector `q1`. A ³Pᵒ basis with it takes its matrices from `odd_states.py` (all components summed, contraction 1; `el3_p_sym.contraction_of`), not from `pstate.py` (contraction 3).
+- Tests after the addendum: `tests/test_w3_odd_states.py` 27 tests (146 s, marked slow); `tests/test_w3_el3_p_sym.py` 11 tests (9 in the fast set).

@@ -206,3 +206,26 @@ def test_the_reference_state_carries_no_weight_in_the_p_odd_part():
     # the same part of <t|t> as in the closure rows
     row = _rows()["S4_O4_n8.json"]
     assert abs(by[4]["part_tt"] - row["families"]["Po"]["direct"]["tt"]) < 1e-9
+
+
+def test_the_d_wave_vector_on_the_rungs_completes_the_p_odd_family():
+    """Addendum of run 16, stored facts of diagnostic rows: with odd_states.py's vector 'q1' on each rung the
+    3P^o closure of <S|S> reaches the level of the other two families with fewer functions than rungs with
+    a + b + c <= 2 need (204 against 300)."""
+    rows = _rows()
+    frac = {}
+    for key, name in (("r1", "S4_O3_n8_rungs.json"), ("r2", "S4_O3_n8_rungs_Po_r2.json"),
+                      ("d0", "S4_O3_n8_rungs_Po_r1_d0.json"), ("d1", "S4_O3_n8_rungs_Po_r1_d1.json")):
+        f = rows[name]["families"]["Po"]
+        frac[key] = (f["N"], f["closure"]["SS"] / f["direct"]["SS"], f["closure"]["tt"] / f["direct"]["tt"])
+    assert [frac[k][0] for k in ("r1", "d0", "d1", "r2")] == [156, 168, 204, 300]
+    assert frac["r1"][1] < 0.86 < 0.975 < frac["d0"][1] < frac["r2"][1] < frac["d1"][1] < 1
+    assert frac["d1"][2] > 0.9999 and frac["d0"][2] > 0.9995
+
+
+def test_contraction_of_a_p_odd_basis_with_the_d_wave_vector():
+    plain = es.family_basis("Po", 1)
+    mixed = es.family_basis("Po", 1, rungs=("5",), rung_omega=0, po_d_omega=0)
+    assert es.contraction_of("Po", plain) == 3 and es.contraction_of("Po", mixed) == 1
+    assert {k for k, _ in mixed} == {"1", "q1"} and len(mixed) == len(plain) + 4 + 2
+    assert es.contraction_of("Fo", es.family_basis("Fo", 1)) == 1

@@ -39,7 +39,8 @@ with the repulsion on the state it is meant for.
     python helium/w3/el3_p_sym.py closure --omega-state 4 --omega 3 --order 8
     python helium/w3/el3_p_sym.py closure --omega-state 4 --omega 3 --order 8 --rungs 5 10 20 40 80 160 --rung-omega 1
     python helium/w3/el3_p_sym.py refweight --omega-states 4 6 --out helium/w3/el3_p_sym_refweight.json
-The rows of one family alone (S4_O*_n8_rungs_Po_r*.json) were made with closure_row(..., families=("Po",), rungs=..., rung_omega=...).
+The rows of one family alone (S4_O*_n8_rungs_Po_r*.json) were made with closure_row(..., families=("Po",), rungs=..., rung_omega=...),
+and those with the d-wave vector on the 3P^o rungs (..._Po_r1_d*.json) with po_d_omega = 0 or 1 besides.
 """
 import argparse
 import json
@@ -141,7 +142,7 @@ def primitives_at(prims, r1, r2, r):
 
 
 def family_basis(family, omega, pairs=(("3/5", "2"), ("5/2", "5/2")), rungs=(), rung_omega=1,
-                 spectators=("3/5", "2")):
+                 spectators=("3/5", "2"), po_d_omega=None):
     """A plain trial basis on the state's exponent pairs: every kind a basis needs, both orders of an unequal
     pair, a + b + c <= omega. A list of (kind, Primitive). `rungs` (a first look, run 16): for every steep
     exponent kappa and each spectator exponent, the same sets on the pair (kappa, spectator) with
@@ -172,12 +173,18 @@ def family_basis(family, omega, pairs=(("3/5", "2"), ("5/2", "5/2")), rungs=(), 
     for kappa in rungs:
         for other in spectators:
             out += add(str(kappa), other, rung_omega)
+            if family == "Po" and po_d_omega is not None:
+                # addendum of run 16: the d-wave vector of odd_states.py (kind 'q1') with the steep exponent on
+                # its d electron, a + b + c <= po_d_omega
+                out += od.odd_set(po_d_omega, str(kappa), other, "q1")
     return out
 
 
 def exact_components(family, basis, workers=1):
     """(S, T, V, W) of a family's basis, exact, in the stored convention of its module."""
     prims = [f for _, f in basis]
+    if family == "Po" and any(k != "1" for k, _ in basis):
+        return od.build_components(basis, workers=workers)       # all three components summed: contraction 1
     if family == "Po":
         return build_components_p(prims)
     if family == "Se":
@@ -281,7 +288,13 @@ def source_rows(state, bases, order=8, chunk=20000, limit=None):
     return out
 
 
-def closures(family, overlap, vectors, pairs, prec=512, shifted=None, weighted=None):
+def contraction_of(family, basis):
+    """Full contraction / stored exact matrix for this basis: CONTRACTION, except for a 3P^o basis with the
+    d-wave vector, whose matrices come from odd_states.py (all components summed)."""
+    return 1 if family == "Po" and any(k != "1" for k, _ in basis) else CONTRACTION[family]
+
+
+def closures(family, overlap, vectors, pairs, prec=512, shifted=None, weighted=None, contraction=None):
     """{pair: a G^-1 b} times the family's factor, for the named pairs of source vectors, with
     G = 2 pi^2 c (stored exact overlap); solved at `prec` bits. With `shifted` = the exact H - E S (an arb_mat)
     and `weighted` = {name: (left, right)}: also the energy-weighted sums a G^-1 (H - E) G^-1 b, which are
@@ -297,7 +310,7 @@ def closures(family, overlap, vectors, pairs, prec=512, shifted=None, weighted=N
             needed |= {x for pair in weighted.values() for x in pair}
         for name in needed:
             solved[name] = G.solve(flint.arb_mat([[flint.arb(float(x))] for x in vectors[name]]))
-        scale = FACTOR.get(family, 1.0) / (TWO_PI2 * CONTRACTION[family])
+        scale = FACTOR.get(family, 1.0) / (TWO_PI2 * (contraction or CONTRACTION[family]))
         out = {name: scale * float(sum(float(vectors[left][i]) * solved[right][i, 0] for i in range(n)).mid())
                for name, (left, right) in pairs.items()}
         for name, (left, right) in (weighted or {}).items():
@@ -338,17 +351,18 @@ def constants(tt, tS, SS, wd, wv, uv, L2=2.0):
 
 
 def closure_row(omega_state, omega, order=8, workers=1, limit=None, pairs=(("3/5", "2"), ("5/2", "5/2")),
-                families=tuple(FACTOR) + EVEN, rungs=(), rung_omega=1):
+                families=tuple(FACTOR) + EVEN, rungs=(), rung_omega=1, po_d_omega=None):
     from states import solve_state
     t0 = time.time()
     state = solve_state("2^3P", omega_state)
-    bases = {fam: family_basis(fam, omega, pairs, rungs, rung_omega) for fam in families}
+    bases = {fam: family_basis(fam, omega, pairs, rungs, rung_omega, po_d_omega=po_d_omega) for fam in families}
     rows = source_rows(state, bases, order=order, limit=limit)
     norm = rows["norm"]
     exact_norm = 3 * TWO_PI2 * float(state.s.mid())
     names = tuple(SYMMETRIC_PAIRS) + tuple(VECTOR_PAIRS)
     out = {"state": "2^3P", "omega_state": omega_state, "omega": omega, "order": order, "points": rows["points"],
            "pairs": [list(p) for p in pairs], "rungs": [str(k) for k in rungs], "rung_omega": rung_omega,
+           "po_d_omega": po_d_omega,
            "norm_check": norm / exact_norm - 1,
            "split_error": rows["split_error"], "L2": rows["L2"] / norm,
            "total": {k: rows[k] / norm for k in names}, "families": {}}
@@ -361,7 +375,8 @@ def closure_row(omega_state, omega, order=8, workers=1, limit=None, pairs=(("3/5
         flint.ctx.prec = 512
         try:
             shifted = flint.arb_mat(T) - 2 * flint.arb_mat(V) + flint.arb_mat(W) - state.energy * flint.arb_mat(S)
-            found = closures(fam, S, vectors, which, shifted=shifted, weighted=weighted)
+            found = closures(fam, S, vectors, which, shifted=shifted, weighted=weighted,
+                             contraction=contraction_of(fam, basis))
         finally:
             flint.ctx.prec = old
         out["families"][fam] = {"N": len(basis),

@@ -3406,3 +3406,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: The program that computes the response for E_L3 of 2³P from these pieces, with the built-in checks the other parts have (`helium/w3/NOTES.md` section 24h lists them). Then a study of the function sets, one direction at a time. Then a rule pushed before its rows, the value, its push, and only then the comparison. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 12:04 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 16, addendum)
+- Did: The entry above found that one kind of intermediate state lacked a certain function near the nucleus, and cured it the expensive way, with many more functions. There was time to try the cheap way: add that one function itself. Details: `helium/w3/NOTES.md` section 24i.
+- Found:
+  - **The cheap cure works.** Twelve added functions lift that kind of state from 85 % to 98.0 % of what it must hold. With 48 added functions it reaches 98.8 %, the level of the two new kinds. That takes 204 functions where the expensive way needed 300.
+  - To do this I put the third kind of state into the new general code as well. **For that kind the new code reproduces the matrices of the project's older code exactly**, entry for entry. The older code was written by a different method, so this is a second independent test of the new code.
+  - Two more textbook states come out exactly, as fractions.
+  - Still no value of E_L3 for 2³P, and nothing compared with a published number.
+  - Tests: the two new test files were run again in full after these changes (27 and 11 tests, all passed). The test files that read the task list, the claims or the journal were run again on the final text. The fast set was not run again: every change since its run is in files that this run created.
+- Next: As in the entry above. The response program should use the added function from the start.
+- Status: in progress

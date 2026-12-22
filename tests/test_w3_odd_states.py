@@ -167,3 +167,59 @@ def test_with_the_repulsion_the_lowest_states_are_where_a_screened_orbital_pictu
     do = od.odd_set(2, "1/3", "1", "n1") + od.odd_set(2, "1", "1/3", "n1")
     e_d = _lowest(do)
     assert -0.60 < e_d < -0.54
+
+
+# ---- addendum of run 16: the 3P^o family in the same routine --------------------------------------------------
+@pytest.mark.parametrize("kind", ["1", "2", "q1", "q2"])
+def test_p_odd_vectors_are_harmonic_and_exchange_as_stated(kind):
+    checks = od.tensor_checks(kind)
+    assert checks["laplacian"] and all(v == 0 for v in checks["laplacian"])
+    assert checks["exchange"] and all(v == 0 for v in checks["exchange"])
+    assert len(od.tensor(kind)) == 3 and any(t != 0 for t in od.tensor(kind))
+
+
+def test_kind_1_gives_pstate_matrices_times_three():
+    """pstate.py derives its kernels by another route (Gram matrices of r1, r2 and z, one component). The
+    general routine with the vector r1^i, summed over three components, must give 3 times each matrix."""
+    from pstate import build_components_p, pstate_set
+    prims = pstate_set(2, "3/5", "2") + pstate_set(2, "2", "3/5") + pstate_set(1, "5/2", "5/2")
+    mine = od.build_components([("1", f) for f in prims])
+    ref = build_components_p(prims)
+    n = len(prims)
+    assert n == 24
+    for A, B in zip(mine, ref):
+        assert all(A[i, j] == 3 * B[i, j] for i in range(n) for j in range(n))
+
+
+P_CASES = {
+    "Po 2p1s": ([("1", 2, "1/2", "1"), ("q1", 1, "1/2", "1"), ("1", 1, "1", "1/2")],
+                {("1", 0, 0, 0, "1/2", "1"): 1}, "-5/8"),
+    "Po 3d2p": ([("q1", 2, "1/3", "1/2"), ("1", 2, "1/3", "1/2"), ("1", 1, "1/2", "1/3"), ("q1", 1, "1/2", "1/3")],
+                {("q1", 0, 0, 0, "1/3", "1/2"): 1}, "-13/72"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(P_CASES))
+def test_p_odd_orbital_products_are_exact_eigenfunctions(name):
+    sets, coefficients, energy = P_CASES[name]
+    basis = []
+    for kind, omega, alpha, beta in sets:
+        basis += od.odd_set(omega, zq(alpha), zq(beta), kind)
+    c = {_index(basis, k[0], k[1], k[2], k[3], zq(k[4]), zq(k[5])): v for k, v in coefficients.items()}
+    e = to_fmpq(energy) * Z * Z
+    res = od.residual(basis, c, Z, e)
+    assert len(res) == len(basis) >= 18
+    assert all(r == 0 for r in res)
+    assert any(r != 0 for r in od.residual(basis, c, Z, e + flint.fmpq(1, 1000)))
+
+
+def test_p_odd_kinetic_kernels_against_the_cartesian_derivative():
+    f = (2, 1, 3, sp.Rational(7, 5), sp.Rational(3, 4))
+    g = (1, 3, 2, sp.Rational(5, 3), sp.Rational(9, 7))
+    point = (sp.Rational(3, 10), sp.Rational(-7, 10), sp.Rational(11, 10),
+             sp.Rational(-13, 10), sp.Rational(2, 5), sp.Rational(9, 10))
+    for X in od.FAMILIES["Po"]:
+        for Y in od.FAMILIES["Po"]:
+            direct, (r1, r2, r12) = od.cartesian_kernel(X, Y, f, g, point)
+            stored = od.kernel_value("Po", X, Y, f, g, r1, r2, r12)
+            assert abs(sp.N(direct - stored, 40)) < sp.Float("1e-30") * (1 + abs(sp.N(direct, 40))), (X, Y)

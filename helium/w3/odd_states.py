@@ -38,6 +38,12 @@ by hand:
 Everything reduces to the S-state integrals of helium/wavefunctions/integrals.py (exact rationals). As in
 solver.py, pstate.py, pe_states.py and de_states.py the common factor 2 pi^2 is dropped.
 
+Addendum (same run): the 3P^o family in the same routine, kinds '1' (r1^i, with partner '2': pstate.py's
+functions r1^i phi - r2^i phi~) and 'q1' (the d-wave vector [r1 r1]^(2).r2 = r1^i (r1.r2) - r2^i r1^2/3, with
+partner 'q2'). Kind '1' alone gives pstate.py's exact matrices again, times 3 (all three components are
+summed here, one is stored there). Kind 'q1' is new: a plain Hylleraas 3P^o function can form this vector
+only with the second power of r12, which the steep rungs of a response basis lack (NOTES.md 24e).
+
 Tests (tests/test_w3_odd_states.py):
   - the general kernel routine applied to de_states.py's three 3D^e tensors gives de_states.kernels() again,
     term for term (exact);
@@ -47,6 +53,8 @@ Tests (tests/test_w3_odd_states.py):
     functions or sums of two, and (T - Z V - E S) c must vanish in every row of a larger basis:
         3D^o:  3d2p  -13 Z^2/72,   3d3p  -Z^2/9,   4d2p  -5 Z^2/32;
         3F^o:  4f1s  -17 Z^2/32,   4f2s  -5 Z^2/32,   3d2p  -13 Z^2/72,   3d3p  -Z^2/9;
+        3P^o:  2p1s  -5 Z^2/8 (kind '1'),   3d2p  -13 Z^2/72 (kind 'q1');
+  - kind '1' against pstate.build_components_p: all four matrices equal, times 3 (exact);
   - with the repulsion (helium, an estimate): the lowest 3F^o eigenvalue lies near the screened hydrogen-like
     value -2 - 1/32 of 1s4f, and the lowest 3D^o eigenvalue near -1/2 - 1/18 of 2p3d.
 
@@ -75,13 +83,16 @@ __all__ = ["FAMILIES", "BASIS_KINDS", "SWAPPED", "SIGN", "tensor", "tensor_check
            "build_components", "cartesian_kernel", "kernel_value"]
 
 # every tensor of a family (the kernels need the exchange partners too)
-FAMILIES = {"Do": ("n1", "n2"), "Fo": ("111", "112", "122", "222"), "De": ("11", "22", "12")}
+FAMILIES = {"Do": ("n1", "n2"), "Fo": ("111", "112", "122", "222"), "De": ("11", "22", "12"),
+            "Po": ("1", "2", "q1", "q2")}
 # the kinds a basis needs (the others are these with the electrons swapped)
-BASIS_KINDS = {"Do": ("n1",), "Fo": ("111", "112"), "De": ("11", "12")}
+BASIS_KINDS = {"Do": ("n1",), "Fo": ("111", "112"), "De": ("11", "12"), "Po": ("1", "q1")}
 SWAPPED = {"n1": "n2", "n2": "n1", "111": "222", "222": "111", "112": "122", "122": "112",
-           "11": "22", "22": "11", "12": "12"}
-SIGN = {"n1": -1, "n2": -1, "111": 1, "222": 1, "112": 1, "122": 1, "11": 1, "22": 1, "12": 1}
-RANK = {"n1": 2, "n2": 2, "111": 3, "222": 3, "112": 3, "122": 3, "11": 2, "22": 2, "12": 2}
+           "11": "22", "22": "11", "12": "12", "1": "2", "2": "1", "q1": "q2", "q2": "q1"}
+SIGN = {"n1": -1, "n2": -1, "111": 1, "222": 1, "112": 1, "122": 1, "11": 1, "22": 1, "12": 1,
+        "1": 1, "2": 1, "q1": 1, "q2": 1}
+RANK = {"n1": 2, "n2": 2, "111": 3, "222": 3, "112": 3, "122": 3, "11": 2, "22": 2, "12": 2,
+        "1": 1, "2": 1, "q1": 1, "q2": 1}
 _D = sp.symbols("D1 D2 D12")
 _E = sp.symbols("E1 E2 E12")
 
@@ -108,6 +119,11 @@ def tensor(kind):
     if kind in ("n1", "n2"):
         u = vec[kind[1]]
         return tuple(sp.expand(n[i] * u[j] + n[j] * u[i]) for i in range(3) for j in range(3))
+    if kind in ("1", "2"):                               # 3P^o: pstate.py's vector
+        return tuple(vec[kind])
+    if kind in ("q1", "q2"):                             # 3P^o: a d wave on one electron, a p wave on the other
+        u, v = (v1, v2) if kind == "q1" else (v2, v1)
+        return tuple(sp.expand(u[i] * u.dot(v) - v[i] * u.dot(u) / 3) for i in range(3))
     if kind in ("11", "22", "12"):
         T = de.tensor(kind)
         return tuple(sp.expand(T[i, j]) for i in range(3) for j in range(3))
