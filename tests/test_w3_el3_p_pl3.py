@@ -515,6 +515,14 @@ def test_a_small_row_built_here_passes_its_checks_and_agrees_with_the_closure_so
     assert ch["norm"] < 1e-7 and ch["check1"] < 1e-7 and ch["check3"] < 1e-9
     assert ch["negative_omegas"]["Se"] == 1 and sum(ch["negative_omegas"].values()) == 1
     assert ch["reference"]["overlap"] > 0.999
+    # check 7 (run 21): every family carries the noise of its source vectors, and on these small, well
+    # conditioned families rounding-sized errors change no reading by more than 1e-9
+    for name, part in row["families"].items():
+        nz = part["noise"]
+        assert nz["eps"] == drv.NOISE_EPS and nz["draws"] == drv.NOISE_DRAWS and len(nz["rms"]["kPt"]) == len(drv.KGRID)
+        assert 0 < max(nz["rms"]["kPt"]) < 1e-9 and 0 < nz["rms"]["fitted_LW_G9"] < 1e-9, (name, nz["rms"])
+        assert nz["largest"]["E0_3000"] >= nz["rms"]["E0_3000"] > 0
+    assert 0 < ch["noise_kPt"] < 1e-9 and 0 < ch["noise_fitted_LW_G9"] < 6e-9
     # the same closures by el3_p_sym's route (512-bit solves with the exact overlap) from the row's own vectors
     src, bases = seen["src"], seen["bases"]
     assert bases == drv.families(1, ["5"], 1, 0)

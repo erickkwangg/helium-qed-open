@@ -1,0 +1,38 @@
+W3: nested selections of the Fo family's functions on the pair (5/2, 5/2),
+from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no
+value of E_L3, nothing compared with a published number.
+State 2^3P at Omega = 6 (168 functions); base family 604 functions (run 18's selection,
+spectators 3/5, 2; bulk sets at Omega = 3); superset 982 functions (the pair with the rule any:any:24:2:any:2); the family's direct
+part of <S|S> is 64.309309. Build: vectors 50 s, matrices 171 s.
+Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the
+family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of
+(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and
+without (L on M).
+
+chain t (982 functions; orthonormality 9e-49; 61 s)
+  guard: `noise` is the root mean square change of the fitted limit (LW on G9) over 8 draws of an error of
+  each entry of the source vector, of the size of its difference to the second quadrature order; `bias` is the mean of the part quadratic in the error.
+  guard: `gap` is the change of the fitted limit with a second source vector (quadrature order 10, 4929120 points) in place of the first (order 8, 2524592 points).
+  A cut is read if noise and gap are at most 5% of its step and every cut before it is read: read to t = 10; by the noise alone to 10; by the gap alone to 18.
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M      noise      bias        gap  read
+  any:any:4:2:any:2         18  -7.151e-05  -1.032e-04  -1.081e-04    53.9   0.104353   -0.0642   +0.0063    -0.186    4.8e-08  +3.6e-10   -3.6e-10   yes
+  any:any:5:2:any:2         36  -1.174e-04  -1.740e-04  -1.831e-04    58.2   0.104246   -0.1082   +0.0115    -0.315    1.2e-07  +4.7e-10   -7.2e-10   yes
+  any:any:6:2:any:2         54  -1.408e-04  -2.152e-04  -2.275e-04    63.7   0.104172   -0.1336   +0.0155    -0.390    4.8e-07  +8.2e-10   +5.7e-10   yes
+  any:any:7:2:any:2         72  -1.558e-04  -2.439e-04  -2.589e-04      68   0.104155   -0.1514   +0.0187    -0.442    1.3e-06  +3.6e-09   +2.7e-09   yes
+  any:any:8:2:any:2         90  -1.640e-04  -2.623e-04  -2.795e-04      72   0.104122   -0.1627   +0.0213    -0.476    5.6e-06  +3.7e-08   -2.1e-09   yes
+  any:any:9:2:any:2        108  -1.691e-04  -2.752e-04  -2.944e-04    75.3   0.104095   -0.1707   +0.0235    -0.500    2.3e-05  +4.1e-07   -1.5e-08   yes
+  any:any:10:2:any:2       126  -1.727e-04  -2.848e-04  -3.056e-04    77.9   0.104078   -0.1767   +0.0253    -0.518    8.9e-05  +5.0e-06   -1.2e-08   yes
+  any:any:11:2:any:2       144  -1.749e-04  -2.916e-04  -3.137e-04    80.2   0.104068   -0.1808   +0.0268    -0.531    3.3e-04  +6.2e-05   +1.2e-08    no
+  any:any:12:2:any:2       162  -1.767e-04  -2.970e-04  -3.204e-04      82   0.104055   -0.1842   +0.0281    -0.541    1.6e-03  +9.9e-04   -4.4e-08    no
+  any:any:13:2:any:2       180  -1.776e-04  -3.007e-04  -3.250e-04    83.5   0.104042   -0.1865   +0.0292    -0.548    2.3e-02  +1.9e-02   -2.4e-07    no
+  any:any:14:2:any:2       198  -1.784e-04  -3.038e-04  -3.291e-04    84.8   0.104032   -0.1885   +0.0302    -0.554    4.3e-01  +4.0e-01   -3.5e-07    no
+  any:any:15:2:any:2       216  -1.789e-04  -3.060e-04  -3.320e-04    85.9   0.104026   -0.1898   +0.0310    -0.559    9.9e+00  +8.8e+00   -5.8e-08    no
+  any:any:16:2:any:2       234  -1.793e-04  -3.078e-04  -3.345e-04    86.8   0.104022   -0.1910   +0.0317    -0.562    2.0e+02  +1.8e+02   +7.3e-07    no
+  any:any:17:2:any:2       252  -1.796e-04  -3.092e-04  -3.365e-04    87.6   0.104017   -0.1919   +0.0324    -0.565    3.5e+03  +3.2e+03   +4.1e-06    no
+  any:any:18:2:any:2       270  -1.798e-04  -3.103e-04  -3.381e-04    88.3   0.104011   -0.1926   +0.0329    -0.567    5.1e+04  +4.5e+04   +2.3e-05    no
+  any:any:19:2:any:2       288  -1.800e-04  -3.114e-04  -3.398e-04    88.9   0.104004   -0.1933   +0.0335    -0.569    6.3e+05  +5.3e+05   +1.1e-04    no
+  any:any:20:2:any:2       306  -1.802e-04  -3.123e-04  -3.411e-04    89.4   0.103999   -0.1939   +0.0339    -0.571    6.5e+06  +5.2e+06   +5.2e-04    no
+  any:any:21:2:any:2       324  -1.806e-04  -3.136e-04  -3.430e-04    89.9   0.103995   -0.1947   +0.0345    -0.574    5.9e+07  +4.6e+07   +2.5e-03    no
+  any:any:22:2:any:2       342  -1.822e-04  -3.168e-04  -3.469e-04    90.3   0.103992   -0.1967   +0.0353    -0.580    5.0e+08  +3.8e+08   +1.1e-02    no
+  any:any:23:2:any:2       360  -2.113e-04  -3.612e-04  -3.960e-04      87   0.103989   -0.2245   +0.0405    -0.661    4.3e+09  +3.2e+09   +3.8e-02    no
+  any:any:24:2:any:2       378  -9.645e-04  -1.446e-03  -1.569e-03    55.8   0.103986   -0.9038   +0.1411    -2.642    4.0e+10  +3.0e+10   -1.0e-03    no

@@ -1,0 +1,50 @@
+W3: nested selections of the Do family's functions on the pair (5/2, 5/2),
+from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no
+value of E_L3, nothing compared with a published number.
+State 2^3P at Omega = 6 (168 functions); base family 280 functions (run 18's selection,
+spectators 3/5, 2; bulk sets at Omega = 3); superset 397 functions (the pair with the rule any:any:16:2:any:2); the family's direct
+part of <S|S> is 45.677730. Build: vectors 53 s, matrices 65 s.
+Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the
+family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of
+(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and
+without (L on M).
+
+chain t (397 functions; orthonormality 6e-59; 7 s)
+  guard: `noise` is the root mean square change of the fitted limit (LW on G9) over 8 draws of an error of
+  each entry of the source vector, 5e-16 of its size; `bias` is the mean of the part quadratic in the error.
+  guard: `gap` is the change of the fitted limit with a second source vector (quadrature order 8, 2524592 points) in place of the first (order 8, 2524592 points).
+  A cut is read if noise and gap are at most 5% of its step and every cut before it is read: read to t = 16; by the noise alone to 16; by the gap alone to 16.
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M      noise      bias        gap  read
+  any:any:4:2:any:2          9  -7.415e-06  -9.367e-06  -9.630e-06    29.2   1.580393   -0.0059   +0.0003    -0.017    8.5e-14  +2.5e-22   -6.0e-14   yes
+  any:any:5:2:any:2         18  -1.079e-05  -1.395e-05  -1.440e-05    33.1   1.580081   -0.0087   +0.0006    -0.025    1.1e-13  +5.4e-22   -6.7e-14   yes
+  any:any:6:2:any:2         27  -1.283e-05  -1.689e-05  -1.749e-05    36.2   1.579970   -0.0105   +0.0008    -0.030    2.8e-13  +1.0e-21   +2.4e-14   yes
+  any:any:7:2:any:2         36  -1.377e-05  -1.849e-05  -1.921e-05    39.4   1.579916   -0.0115   +0.0010    -0.033    7.7e-13  +2.7e-21   +3.6e-13   yes
+  any:any:8:2:any:2         45  -1.447e-05  -1.968e-05  -2.049e-05    41.3   1.579897   -0.0123   +0.0011    -0.036    2.0e-12  +1.6e-20   +1.2e-12   yes
+  any:any:9:2:any:2         54  -1.490e-05  -2.050e-05  -2.140e-05      43   1.579866   -0.0128   +0.0012    -0.037    5.6e-12  +2.3e-19   +2.9e-12   yes
+  any:any:10:2:any:2        63  -1.514e-05  -2.103e-05  -2.199e-05    44.4   1.579836   -0.0131   +0.0012    -0.038    1.6e-11  +3.7e-18   +2.7e-12   yes
+  any:any:11:2:any:2        72  -1.538e-05  -2.151e-05  -2.253e-05    45.5   1.579821   -0.0134   +0.0013    -0.039    6.6e-11  +5.5e-17   -6.7e-12   yes
+  any:any:12:2:any:2        81  -1.552e-05  -2.185e-05  -2.292e-05    46.4   1.579801   -0.0136   +0.0014    -0.040    2.4e-10  +8.9e-16   -6.2e-11   yes
+  any:any:13:2:any:2        90  -1.564e-05  -2.213e-05  -2.324e-05    47.2   1.579760   -0.0138   +0.0014    -0.040    9.6e-10  +1.5e-14   -2.8e-10   yes
+  any:any:14:2:any:2        99  -1.570e-05  -2.229e-05  -2.345e-05    47.8   1.579687   -0.0139   +0.0015    -0.040    3.4e-09  +2.5e-13   -7.8e-10   yes
+  any:any:15:2:any:2       108  -1.575e-05  -2.244e-05  -2.363e-05    48.3   1.579592   -0.0140   +0.0015    -0.041    1.1e-08  +3.7e-12   -3.1e-09   yes
+  any:any:16:2:any:2       117  -1.580e-05  -2.256e-05  -2.378e-05    48.6   1.579496   -0.0141   +0.0015    -0.041    3.6e-08  +4.9e-11   -1.2e-08   yes
+
+chain t:a<=1,b<=1 (332 functions; orthonormality 3e-52; 5 s)
+  guard: `noise` is the root mean square change of the fitted limit (LW on G9) over 8 draws of an error of
+  each entry of the source vector, 5e-16 of its size; `bias` is the mean of the part quadratic in the error.
+  guard: `gap` is the change of the fitted limit with a second source vector (quadrature order 8, 2524592 points) in place of the first (order 8, 2524592 points).
+  A cut is read if noise and gap are at most 5% of its step and every cut before it is read: read to t = 16; by the noise alone to 16; by the gap alone to 16.
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M      noise      bias        gap  read
+  any:any:4:1:any:1          4  -4.393e-06  -5.956e-06  -6.197e-06      43   1.580556   -0.0037   +0.0003    -0.011    9.6e-14  +2.0e-23   -6.3e-15   yes
+  any:any:5:1:any:1          8  -5.108e-06  -7.190e-06  -7.525e-06    49.2   1.580553   -0.0045   +0.0004    -0.013    8.5e-14  +3.3e-23   -2.6e-14   yes
+  any:any:6:1:any:1         12  -6.429e-06  -9.289e-06  -9.755e-06    53.3   1.580543   -0.0058   +0.0006    -0.017    1.5e-13  +9.8e-23   +7.2e-14   yes
+  any:any:7:1:any:1         16  -6.674e-06  -9.852e-06  -1.038e-05    56.9   1.580539   -0.0061   +0.0007    -0.018    2.2e-13  +2.1e-22   +2.1e-14   yes
+  any:any:8:1:any:1         20  -7.176e-06  -1.076e-05  -1.138e-05    59.5   1.580536   -0.0067   +0.0008    -0.019    6.9e-13  +2.3e-21   -2.4e-13   yes
+  any:any:9:1:any:1         24  -7.308e-06  -1.111e-05  -1.177e-05    61.9   1.580525   -0.0069   +0.0008    -0.020    2.4e-12  +2.8e-20   -1.9e-12   yes
+  any:any:10:1:any:1        28  -7.507e-06  -1.151e-05  -1.222e-05    63.5   1.580513   -0.0072   +0.0009    -0.021    7.8e-12  +3.0e-19   -7.2e-12   yes
+  any:any:11:1:any:1        32  -7.602e-06  -1.176e-05  -1.251e-05    65.1   1.580508   -0.0073   +0.0009    -0.021    2.2e-11  +3.3e-18   -2.7e-11   yes
+  any:any:12:1:any:1        36  -7.650e-06  -1.190e-05  -1.268e-05    66.1   1.580503   -0.0074   +0.0010    -0.022    5.8e-11  +3.6e-17   -6.9e-11   yes
+  any:any:13:1:any:1        40  -7.723e-06  -1.208e-05  -1.290e-05    67.2   1.580488   -0.0075   +0.0010    -0.022    1.6e-10  +3.7e-16   -1.7e-10   yes
+  any:any:14:1:any:1        44  -7.729e-06  -1.212e-05  -1.296e-05    67.8   1.580456   -0.0075   +0.0010    -0.022    4.0e-10  +3.6e-15   -3.4e-10   yes
+  any:any:15:1:any:1        48  -7.785e-06  -1.226e-05  -1.312e-05    68.6   1.580415   -0.0076   +0.0010    -0.022    1.2e-09  +3.1e-14   -6.8e-10   yes
+  any:any:16:1:any:1        52  -7.790e-06  -1.228e-05  -1.316e-05    68.8   1.580369   -0.0076   +0.0011    -0.022    3.4e-09  +2.6e-13   -1.6e-09   yes

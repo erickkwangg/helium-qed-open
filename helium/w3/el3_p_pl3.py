@@ -71,6 +71,12 @@ BUILT-IN CHECKS OF EVERY ROW (printed, stored)
  5. the identity S = (H - E) t state by state for the lowest pseudostates: sigma_n/(omega_n tau_n),
     alpha^u_n/(omega_n alpha^w_n), alpha^v_n/(omega_n beta^d_n) (1 only for a complete basis and an exact psi);
  6. the reference state inside the 3P^o family, as in (b).
+ 7. (run 21) the noise of the source vectors: what independent errors of the entries of a quadrature vector,
+    NOISE_EPS of each entry times a standard normal number (the rounding of the sums; `--noise-eps`,
+    `--noise-draws`; NOTES.md 29), do to the family's part of kPt, of the low integral and of the fitted limits
+    (`noise`: the root mean square over the draws, and the mean of the part that is quadratic in the error,
+    which is spurious weight of one sign). A family of nearly dependent functions divides such errors by small
+    numbers; checks 0 to 6 pass on it. A model, tested against re-summed vectors (29c); not a bound.
 """
 import argparse
 import json
@@ -291,6 +297,7 @@ def build(args):
     rung_omega_family = dict(zip(args.rung_omega_family[::2], map(int, args.rung_omega_family[1::2])))
     spectators = SPECTATORS + tuple(args.spectator)
     which = tuple(args.families) if args.families else ODD + EVEN
+    noise_eps, noise_draws = getattr(args, "noise_eps", NOISE_EPS), getattr(args, "noise_draws", NOISE_DRAWS)
     rung_spec = {item[0]: list(item[1:]) for item in (getattr(args, "rung_spec", None) or [])}
     bulk_spec = {}
     for item in (getattr(args, "bulk_spec", None) or []):
@@ -341,8 +348,11 @@ def build(args):
         part = {"N": len(basis), "contraction": c}
         if fam in ODD:
             names = ["S", "t"] + (["psi"] if fam == "Po" else [])
-            om, proj, info = el2_pl2.spectrum(H, S, st.energy, [list(vec[k]) for k in names])
+            draws = noise_vectors(vec["S"], noise_eps, noise_draws) if noise_eps else []
+            om, proj, info = el2_pl2.spectrum(H, S, st.energy, [list(vec[k]) for k in names] + [list(x) for x in draws])
             sg, ta = proj[0] * unit, proj[1] * unit
+            if draws:
+                part["noise"] = noise_summary(om, [weight_changes(sg, x * unit) for x in proj[len(names):]])
             if args.check3_prec:
                 direct = el3_pl3.direct_form(H, S, st.energy, vec["S"], KCHECK, prec=args.check3_prec)
                 spec = [float(np.sum(proj[0]**2 / (om + k))) for k in KCHECK]
@@ -362,9 +372,15 @@ def build(args):
             bx = pfam.dipole_vector_exact(basis, st)
             bxf = np.array([float(v.mid()) for v in bx])
             dq = vec["d"] / TWO_PI2
+            draws = (noise_vectors(vec["u"], noise_eps, noise_draws)
+                     + noise_vectors(vec["v"], noise_eps, noise_draws, seed=NOISE_SEED + 1)) if noise_eps else []
             om, proj, info = el2_pl2.spectrum(H, S, st.energy, [list(vec["u"]), list(vec["v"]), list(vec["w"]),
-                                                               list(vec["d"]), bx, list(dq)])
+                                                               list(vec["d"]), bx, list(dq)] + [list(x) for x in draws])
             au, av, aw, bd = (p * unit for p in proj[:4])
+            if draws:
+                nd = len(draws) // 2
+                part["noise"] = noise_summary(om, [weight_changes(au, proj[6 + i] * unit, av, proj[6 + nd + i] * unit, factor=0.2)
+                                                   for i in range(nd)])
             be, bq = proj[4], proj[5]
             jq = np.sum(bq**2 / (om + ks[:, None]), axis=1) / np.sum(be**2 / (om + ks[:, None]), axis=1) - 1
             part.update({"check1_d_quadrature_error": float(np.max(np.abs(dq - bxf)) / np.max(np.abs(bxf))),
@@ -396,6 +412,13 @@ def build(args):
                  if fam in EVEN else "")
               + f"; closure of {key} {part['closure'][key]:.5f} of {part['direct'][key]:.5f}; seconds "
               f"{t3 - t2:.0f} + {t4 - t3:.0f}", flush=True)
+        if "noise" in part:
+            part["noise"].update({"eps": noise_eps, "seed": NOISE_SEED})
+            nz = part["noise"]["rms"]
+            print(f"   check 7, the noise of the source vectors (eps {noise_eps:.0e}, {noise_draws} draws): kPt "
+                  f"{max(nz['kPt']):.1e}, low integral at K = 3000 {nz['E0_3000']:.1e}, fitted limit (LW on G9) "
+                  f"{nz['fitted_LW_G9']:.1e}" + ("   <-- ABOVE %.0e: nearly dependent functions" % NOISE_WARN
+                                               if nz["fitted_LW_G9"] > NOISE_WARN else ""), flush=True)
     if set(row["families"]) == set(ODD + EVEN):
         row["trk"] = trk
         row["closure"] = closures(row)
@@ -530,11 +553,83 @@ def checks(row):
            "check2": max((fam[k]["check2_J_quadrature_d_relative"] for k in EVEN if k in fam), default=None),
            "check3": None if any(v is None for v in c3) else max(abs(x) for v in c3 for x in v),
            "orthonormality": max(p["orthonormality"] for p in fam.values()),
-           "negative_omegas": {k: p["negative_omegas"] for k, p in fam.items()}}
+           "negative_omegas": {k: p["negative_omegas"] for k, p in fam.items()},
+           # check 7 (rows from run 21 on): the largest noise over the families, and the sum of their noises of
+           # the fitted limit (linear: the families' errors are not independent of each other by any test)
+           "noise_kPt": None if any("noise" not in p for p in fam.values())
+           else max(max(p["noise"]["rms"]["kPt"]) for p in fam.values()),
+           "noise_fitted_LW_G9": None if any("noise" not in p for p in fam.values())
+           else sum(p["noise"]["rms"]["fitted_LW_G9"] for p in fam.values())}
     if "trk" in row:
         out["trk"] = row["trk"]
     if "Po" in fam:
         out["reference"] = {k: fam["Po"]["reference"][k] for k in ("omega", "overlap", "weight_SS", "W")}
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
+# Check 7 (run 21): the noise of the source vectors in a family of nearly dependent functions
+# ------------------------------------------------------------------------------------------------
+NOISE_EPS = 5e-16      # the size of the INDEPENDENT part of the error of one entry of a source vector, as a part
+#                        of the entry: the rounding of the sums over the quadrature points. Measured in run 21
+#                        (NOTES.md 29c): one rule summed in two orders gives entries that differ by 2 to 5e-16
+#                        (median), and independent errors of that size reproduce the change of the readings. The
+#                        rule's own error is a million times larger (1e-11 to 1e-9 between orders 8 and 10) but
+#                        it is common to nearly dependent functions and is not amplified (29b): do not put it here.
+NOISE_DRAWS = 8
+NOISE_SEED = 21
+NOISE_WARN = 1e-4      # build prints a warning if the noise of a family's fitted limit (LW on G9) is above this
+
+
+def noise_vectors(v, eps=NOISE_EPS, draws=NOISE_DRAWS, seed=NOISE_SEED):
+    """`draws` model errors of the quadrature vector v: entry i is |eps_i v_i| times a standard normal number
+    (eps: one number, or one per entry). A model, not a bound: independent errors, as the rounding of the sums
+    gives them (two summations of one rule differ by about NOISE_EPS). The same seed gives the same draws."""
+    rng = np.random.default_rng(seed)
+    v = np.asarray(v, float)
+    size = np.abs(np.broadcast_to(np.asarray(eps, float), v.shape) * v)
+    return [size * rng.standard_normal(v.size) for _ in range(draws)]
+
+
+def linear_readings(om, W, ks=None):
+    """The readings that are linear in the weights W_n of poles at omega_n, kPt(k) = k sum_n W_n/(omega_n + k):
+    kPt on the grid ks (KGRID), the closure sum_n W_n, (2/3 pi) PV int_0^K kPt dk at K = 3000 and the fitted
+    limits of that integral (LW on G9, L on M; a least-squares fit is linear in its data). Meant for CHANGES of
+    weights (a perturbed vector minus the vector itself, a cut minus its base): no E0(K) and no value."""
+    import el2_p_pl2
+    om, W = np.asarray(om, float), np.asarray(W, float)
+    ks = np.array(KGRID if ks is None else ks, float)
+    low = {K: PREF * float(np.sum(W * pv_kernel(om, K))) for K in sorted(set(GRIDS["G9"]) | set(GRIDS["M"]) | {3000})}
+    return {"kPt": [float(x) for x in ks * np.sum(W / (om + ks[:, None]), axis=1)], "closure": float(np.sum(W)),
+            "E0_3000": low[3000],
+            "fitted_LW_G9": el2_p_pl2.fit(GRIDS["G9"], [low[K] for K in GRIDS["G9"]], "LW")[0],
+            "fitted_L_M": el2_p_pl2.fit(GRIDS["M"], [low[K] for K in GRIDS["M"]], "L")[0]}
+
+
+def weight_changes(a, da, b=None, db=None, factor=-0.3):
+    """(linear part, quadratic part) of the change of the weights factor * a_n b_n when the projections a, b
+    change by da, db. Odd families: W = -(3/10) sigma^2 (b = a, the default); even: W = (2/10) alpha_u alpha_v."""
+    a, da = np.asarray(a, float), np.asarray(da, float)
+    if b is None:
+        return 2 * factor * a * da, factor * da**2
+    b, db = np.asarray(b, float), np.asarray(db, float)
+    return factor * (a * db + da * b), factor * da * db
+
+
+def noise_summary(om, changes, ks=None):
+    """changes: for each draw the (linear part, quadratic part) of the change of the weights at the poles om.
+    -> {"draws", "rms": the root mean square over the draws of each linear reading of the whole change,
+        "bias": the mean over the draws of the readings of the quadratic part alone (for an odd family it is
+        spurious weight of one sign), "largest": the largest |reading| of the whole change over the draws}."""
+    lin = [linear_readings(om, a, ks) for a, _ in changes]
+    quad = [linear_readings(om, b, ks) for _, b in changes]
+    out = {"draws": len(changes), "rms": {}, "bias": {}, "largest": {}}
+    for key, sample in lin[0].items():
+        tot = np.array([np.atleast_1d(l[key]) + np.atleast_1d(q[key]) for l, q in zip(lin, quad)])
+        qd = np.array([np.atleast_1d(q[key]) for q in quad])
+        vals = {"rms": np.sqrt(np.mean(tot**2, axis=0)), "bias": np.mean(qd, axis=0), "largest": np.max(np.abs(tot), axis=0)}
+        for name, x in vals.items():
+            out[name][key] = [float(t) for t in x] if isinstance(sample, list) else float(x[0])
     return out
 
 
@@ -716,6 +811,9 @@ def main():
     b.add_argument("--chunk", type=int, default=10000)
     b.add_argument("--workers", type=int, default=2)
     b.add_argument("--check3-prec", type=int, default=512, help="bits of the solves of check 3 (0: skip it)")
+    b.add_argument("--noise-eps", type=float, default=NOISE_EPS,
+                   help="check 7: the accuracy of an entry of a source vector as a part of its size (0: skip it)")
+    b.add_argument("--noise-draws", type=int, default=NOISE_DRAWS, help="check 7: the number of random draws")
     b.add_argument("--out")
     for name in ("steps", "famsteps"):
         t = sub.add_parser(name)

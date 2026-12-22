@@ -242,11 +242,13 @@ def test_run_20_the_cuts_at_high_powers_of_r12_are_read_only_as_far_as_two_quadr
 
 
 def test_run_20_the_source_vectors_of_two_quadrature_orders_differ_far_above_rounding():
-    """What limits the cuts at high powers of r12 (the test above): the source vectors of the superset to power 24
-    at quadrature orders 8 and 10, compared entry by entry (el3_p_explore_run20.vector_orders; the supersets are
-    outside the repository, the comparison is stored). At every total power the relative difference is between
-    1e-12 and 1e-8, far above the rounding of doubles, and it grows with the power: the error is the quadrature
-    rule's."""
+    """The source vectors of the superset to power 24 at quadrature orders 8 and 10, compared entry by entry
+    (el3_p_explore_run20.vector_orders; the supersets are outside the repository, the comparison is stored). At
+    every total power the relative difference is between 1e-12 and 1e-8, far above the rounding of doubles, and
+    it grows with the power: this difference is the quadrature rule's error.
+    Run 20 took it for what limits the cuts at high powers of r12 (the test above). Run 21 found that wrong: the
+    rule's error is common to nearly dependent functions and is not amplified; the rounding of the sums is (the
+    test of run 21 at the end of this file)."""
     import el3_p_explore_run20 as ex20
     d = json.loads(ex20.VECTORS.read_text())
     assert d["orders"] == [8, 10] and d["superset_N"] == 982 and d["base_N"] == 604 and "no value" in d["label"]
@@ -258,3 +260,225 @@ def test_run_20_the_source_vectors_of_two_quadrature_orders_differ_far_above_rou
         assert v["added"]["24"]["median"] > 10 * v["added"]["4"]["median"]
         assert 1e-12 < v["base"]["median"] < 1e-10
     assert ex20.vector_summary()
+
+
+# ------------------------------------------------------------------------------------------------
+# Run 21: the guard for nearly dependent families (the noise of the source vector; NOTES.md section 29)
+# ------------------------------------------------------------------------------------------------
+def hilbert_chain(n=9, n0=3):
+    """A made-up nearly dependent family: the monomials x^0 .. x^(n-1) on [0, 1] (the overlap is the Hilbert
+    matrix, exact; H is the multiplication by x, whose pseudo-energies lie between 0 and 1), E = -1/2, and the
+    source vector of the function 1/(1 + x) by a midpoint sum."""
+    import flint
+    S = flint.fmpq_mat(n, n, [flint.fmpq(1, i + j + 1) for i in range(n) for j in range(n)])
+    H = flint.fmpq_mat(n, n, [flint.fmpq(1, i + j + 2) for i in range(n) for j in range(n)])
+    x = (np.arange(20000) + 0.5) / 20000
+    v = np.array([np.mean(x**i / (1 + x)) for i in range(n)])
+    return S, H, v, list(range(n0, n + 1))
+
+
+def test_linear_readings_are_the_readings_of_a_cut_against_its_base():
+    """The guard propagates changes of weights through el3_p_pl3.linear_readings. On made-up poles it gives what
+    `reading` gives for a cut against a base: both are linear in the weights -(3/10) sigma^2."""
+    rng = np.random.default_rng(21)
+    om0, sg0 = np.sort(rng.uniform(0.1, 50, 6)), rng.normal(size=6)
+    om, sg = np.sort(rng.uniform(0.1, 5000, 9)), rng.normal(size=9)
+    r = ch.reading("Fo", om, sg, om0, sg0)
+    lr = drv.linear_readings(np.concatenate([om, om0]), np.concatenate([-0.3 * sg**2, 0.3 * sg0**2]), ch.KS)
+    assert np.allclose(r["dkPt"], lr["kPt"], rtol=1e-12, atol=1e-12)
+    for a, b in (("dclosure", "closure"), ("dE0_3000", "E0_3000"), ("fitted_LW_G9", "fitted_LW_G9"), ("fitted_L_M", "fitted_L_M")):
+        assert abs(r[a] - lr[b]) < 1e-10 * max(1.0, abs(r[a]))
+    # and a change of the projections: the linear and the quadratic part together are the change of the reading
+    dsg, dsg0 = 1e-3 * rng.normal(size=9), 1e-3 * rng.normal(size=6)
+    poles, changes = ch.reading_change(om, sg, [dsg], om0, sg0, [dsg0])
+    r2 = ch.reading("Fo", om, sg + dsg, om0, sg0 + dsg0)
+    both = drv.linear_readings(poles, changes[0][0] + changes[0][1], ch.KS)
+    assert np.allclose(np.array(r2["dkPt"]) - np.array(r["dkPt"]), both["kPt"], rtol=1e-9, atol=1e-12)
+    assert abs((r2["fitted_LW_G9"] - r["fitted_LW_G9"]) - both["fitted_LW_G9"]) < 1e-9 * abs(r["fitted_LW_G9"])
+    # an even family's weights (2/10) alpha_u alpha_v
+    lin, quad = drv.weight_changes(sg, dsg, om, 2 * dsg, factor=0.2)
+    assert np.allclose(lin + quad, 0.2 * ((sg + dsg) * (om + 2 * dsg) - sg * om), rtol=1e-12, atol=1e-15)
+
+
+def test_the_noise_of_a_nearly_dependent_family_is_the_exactly_known_one():
+    """On the Hilbert matrix the closure's noise is known in closed form from the exact inverse: for independent
+    errors eps v_i xi_i of the vector, the part linear in the error has the variance
+    4 eps^2 sum_i v_i^2 (g_i - g0_i)^2 with g = S^-1 v of the cut and g0 of the base, and the quadratic part has
+    the mean eps^2 sum_i v_i^2 [(S^-1)_ii - (S0^-1)_ii] (times the -(3/10) of the weights). The chain's Monte
+    Carlo estimate (many draws here) gives both; the quadratic part grows by orders of magnitude from cut to cut."""
+    import flint
+    S, H, v, cuts = hilbert_chain()
+    eps, draws = 1e-9, 600
+    noise = drv.noise_vectors(v, eps, draws, seed=3)
+    spectra, info = ch.chain_spectra(S, H, -0.5, [v] + noise, cuts, prec=512)
+    om0, sg0, d0 = spectra[0][0], spectra[0][1][0], spectra[0][1][1:]
+    n0 = cuts[0]
+    S0inv = flint.fmpq_mat(n0, n0, [S[i, j] for i in range(n0) for j in range(n0)]).inv()
+    g0 = np.array([float(sum(S0inv[i, j] * flint.fmpq(*float(v[j]).as_integer_ratio()) for j in range(n0))) for i in range(n0)])
+    seen = []
+    for k, (om, proj) in zip(cuts[1:], spectra[1:]):
+        poles, changes = ch.reading_change(om, proj[0], proj[1:], om0, sg0, d0)
+        nz = drv.noise_summary(poles, changes, ch.KS)
+        Sinv = flint.fmpq_mat(k, k, [S[i, j] for i in range(k) for j in range(k)]).inv()
+        g = np.array([float(sum(Sinv[i, j] * flint.fmpq(*float(v[j]).as_integer_ratio()) for j in range(k))) for i in range(k)])
+        g[:n0] -= g0
+        diag = np.array([float(Sinv[i, i]) for i in range(k)])
+        diag[:n0] -= np.array([float(S0inv[i, i]) for i in range(n0)])
+        linear = 0.3 * 2 * eps * np.sqrt(np.sum(v[:k]**2 * g**2))
+        bias = -0.3 * eps**2 * np.sum(v[:k]**2 * diag)
+        assert abs(nz["bias"]["closure"] / bias - 1) < 0.15, (k, nz["bias"]["closure"], bias)
+        # the root mean square of the whole change: the linear part and the quadratic part, whose own root mean
+        # square lies between its mean (many directions) and sqrt(3) times it (one nearly dependent direction)
+        low, high = np.hypot(linear, bias), np.hypot(linear, np.sqrt(3) * bias)
+        assert 0.85 * low < nz["rms"]["closure"] < 1.15 * high, (k, nz["rms"]["closure"], linear, bias)
+        assert nz["bias"]["closure"] < 0 and nz["largest"]["closure"] >= nz["rms"]["closure"]
+        seen.append((nz["rms"]["closure"], abs(bias)))
+    # the part linear in the error grows slowly (the projection of a smooth function has moderate coefficients);
+    # the quadratic part, the spurious weight, is multiplied by more than 10 by each further monomial and takes
+    # over at the last cut
+    assert all(b[1] > 10 * a[1] for a, b in zip(seen, seen[1:])) and seen[-1][1] > 1e5 * seen[0][1]
+    assert seen[0][0] > 1e4 * seen[0][1] and seen[-1][0] < 3 * seen[-1][1] and seen[-1][0] > 5 * seen[0][0]
+    # the same seed gives the same draws; another size of the error scales them
+    again = drv.noise_vectors(v, eps, 3, seed=3)
+    assert all(np.array_equal(a, b) for a, b in zip(again, noise[:3]))
+    assert np.allclose(drv.noise_vectors(v, 10 * eps, 3, seed=3)[2], 10 * noise[2], rtol=1e-12)
+
+
+def test_a_cut_is_read_only_while_noise_and_gap_stay_below_a_share_of_its_step():
+    cuts = [{"value": 4, "fitted_LW_G9": 0.0100, "noise": {"rms": {"fitted_LW_G9": 1e-6}}},
+            {"value": 5, "fitted_LW_G9": 0.0150, "noise": {"rms": {"fitted_LW_G9": 1e-5}}, "gap": {"fitted_LW_G9": -2e-4}},
+            {"value": 6, "fitted_LW_G9": 0.0180, "noise": {"rms": {"fitted_LW_G9": 2e-4}}},
+            {"value": 7, "fitted_LW_G9": 0.0380, "noise": {"rms": {"fitted_LW_G9": 2e-4}}}]
+    assert ch.mark_read(cuts) == 5 and [c["read"] for c in cuts] == [True, True, False, False]
+    cuts[1]["gap"]["fitted_LW_G9"] = -3e-4                    # the measured gap alone stops the reading
+    assert ch.mark_read(cuts) == 4 and [c["read"] for c in cuts] == [True, False, False, False]
+    # each measure alone (a cut without the measure is passed over); the marks stay as they were
+    assert ch.mark_read(cuts, use=("noise",), mark=False) == 5 and ch.mark_read(cuts, use=("gap",), mark=False) is None
+    cuts[0]["gap"] = {"fitted_LW_G9": 1e-7}
+    assert ch.mark_read(cuts, use=("gap",), mark=False) == 4
+    assert [c["read"] for c in cuts] == [True, False, False, False]
+    plain = [{"value": 4, "fitted_LW_G9": 0.01}]
+    assert ch.mark_read(plain) is None and "read" not in plain[0]
+
+
+def made_up_superset(v, n0=3):
+    """The Hilbert chain as a superset file of el3_p_chain.py: three base functions and one added function for
+    each total power 4, 5, ... (the made-up functions carry only powers of r12)."""
+    S, H, _, _ = hilbert_chain(len(v), n0)
+    n = len(v)
+    tri = lambda A: [(int(A[i, j].p), int(A[i, j].q)) for i in range(n) for j in range(i, n)]  # noqa: E731
+    basis = [("111", 0, 0, i, "5/2", "5/2") for i in range(n0)] + [("111", 0, 0, 4 + i, "5/2", "5/2") for i in range(n - n0)]
+    return {"header": {"state": "made up", "omega_s": 0, "N_state": 1, "omega": 0, "spectators": ["none"], "order": 8,
+                       "points": 20000, "norm_check": 0.0},
+            "family": "Fo", "pair": ["5/2", "5/2"], "tmax": 3 + n - n0, "n0": n0, "rule": "any:any:%d" % (3 + n - n0),
+            "caps": [], "basis": basis, "S": tri(S), "H": tri(H), "vectors": {"S": np.asarray(v, float)},
+            "direct": {"SS": 1.0}, "unit": 1.0, "contraction": 1, "E_str": "-0.5", "seconds": {"vectors": 0.0, "matrices": 0.0}}
+
+
+def test_the_guard_of_a_chain_on_a_made_up_superset(tmp_path):
+    """The whole path of `chain` with the guard, on the Hilbert chain: a second vector of the same functions
+    (--second) and model errors (--noise-eps). (a) `gap` is the change of each reading when the second vector is
+    used in place of the first: the same chain run on the second vector gives it by subtraction. (b) With
+    --noise-eps second the model errors have the sizes of the entries' differences. (c) Every cut is marked read
+    or not, the limits by each measure alone are stored, and the table prints them."""
+    import argparse
+    import pickle
+    S, H, v, cuts = hilbert_chain()
+    rng = np.random.default_rng(8)
+    v2 = v * (1 + 1e-7 * rng.standard_normal(v.size))
+    paths = []
+    for name, vec in (("first", v), ("second", v2)):
+        paths.append(tmp_path / f"{name}.pkl")
+        paths[-1].write_bytes(pickle.dumps(made_up_superset(vec)))
+
+    def run(cache, second, eps, out):
+        return ch.chains(argparse.Namespace(cache=str(cache), chain=["t"], workers=1, prec=256, noise_eps=eps, noise_draws=8,
+                                            second=second and str(second), append=False, out=str(tmp_path / out)))
+
+    a = run(paths[0], paths[1], "1e-9", "a.json")["chains"][0]
+    b = run(paths[1], None, "0", "b.json")["chains"][0]
+    assert len(a["cuts"]) == len(cuts) - 1 and "noise" not in b and "read_to" not in b and "read" not in b["cuts"][0]
+    assert a["noise"] == {"eps": 1e-9, "draws": 8, "seed": drv.NOISE_SEED} and a["second"]["order"] == 8
+    for x, y in zip(a["cuts"], b["cuts"]):
+        assert x["rule"] == y["rule"] and isinstance(x["read"], bool)
+        for key, name in (("fitted_LW_G9", "fitted_LW_G9"), ("fitted_L_M", "fitted_L_M"), ("dE0_3000", "E0_3000"), ("dclosure", "closure")):
+            # (the subtraction of two readings is good to the rounding of the fits, about 1e-13 here)
+            assert abs((y[key] - x[key]) - x["gap"][name]) < 5e-12 + 1e-3 * abs(x["gap"][name]), (x["value"], key)
+        assert np.allclose(np.array(y["dkPt"]) - np.array(x["dkPt"]), x["gap"]["kPt"], rtol=1e-3, atol=5e-12)
+        assert x["noise"]["rms"]["fitted_LW_G9"] > 0 and x["noise"]["bias"]["closure"] < 0
+    assert set(a["read_to_by"]) == {"noise", "gap"} and a["read_to"] in [None] + [c["value"] for c in a["cuts"]]
+    # the model with the entries' own differences as sizes: the same order of magnitude as the measured gap of
+    # the closure at the last cut, where one nearly dependent direction holds the error
+    c = run(paths[0], paths[1], "second", "c.json")["chains"][0]
+    assert c["noise"]["eps"] == "second"
+    last = c["cuts"][-1]
+    assert 0.03 < last["noise"]["rms"]["closure"] / abs(last["gap"]["closure"]) < 30
+    with pytest.raises(ValueError, match="needs --second"):
+        run(paths[0], None, "second", "d.json")
+    text = ch.table(tmp_path / "a.json")
+    assert "guard" in text and "noise" in text and "gap" in text and "read to t = " in text
+    other = made_up_superset(v[:-1])
+    (tmp_path / "other.pkl").write_bytes(pickle.dumps(other))
+    with pytest.raises(ValueError, match="other functions"):
+        run(paths[0], tmp_path / "other.pkl", "1e-9", "e.json")
+
+
+def test_run_21_the_rounding_of_the_sums_limits_the_cuts_and_the_rules_own_error_does_not():
+    """Run 20's chain of 3F^o's second pair to total power 24, read with the guard (el3_p_explore_run21.summary;
+    differences of partial rows and of source vectors, no value). The source vector was computed four times: at
+    quadrature orders 8 and 10, each summed in two orders.
+    (a) Two summations of one rule differ by rounding (below 1e-15 of an entry); the two orders differ by 1e-12
+        to 1e-8, a million times more.
+    (b) If the difference between the orders were independent from entry to entry, the cuts would be useless
+        from power 10 on: that model overshoots the measured change between the orders by more than 100 at
+        every power and by more than 1e8 at power 18. The rule's error is common to nearly dependent functions.
+    (c) The same rule summed in another order changes the fitted limit by 1e-5 at power 18 and by more than
+        0.01 at power 24: 0.1 to 2 of what the other order does, so that change is rounding too. Independent
+        errors of the size of the entries' differences give it within a factor of 50 at every power from 8 on.
+    (d) Two builds of order 10 against the same order 8: the changes agree where they are small (to 3 % up to
+        power 7: the rule's error, below 1e-8) and differ by more than a quarter of their size from power 16 on.
+    (e) The guard's default, independent errors of 5e-16 of each entry, is within a factor of 5 of the measured
+        change between two summations at every power from 10 to 20, and reads the chain as far as run 20 read it
+        by comparing two orders: to power 18, and to 19 with both electrons' powers capped at 1."""
+    import el3_p_explore_run21 as ex21
+    d = json.loads(ex21.VECTORS.read_text())
+    assert d["superset_N"] == 982 and d["base_N"] == 604 and "no value" in d["label"]
+    for pair, low, high in (("o8:o8b", 1e-17, 1e-15), ("o10:o10b", 1e-17, 1e-15), ("o8:o10", 1e-12, 1e-8), ("o8b:o10b", 1e-12, 1e-8)):
+        assert not d["pairs"][pair]["same_bits"]
+        assert all(low < v["median"] < high for v in d["pairs"][pair]["added"].values()), pair
+    s = ex21.summary("t")
+    p = s["order"]["powers"]
+    assert p == list(range(4, 25))
+    ratio = {k: np.array(v["noise"]) / np.abs(np.array(v["gap"])) for k, v in s.items()}
+    gap = {k: np.abs(np.array(v["gap"])) for k, v in s.items()}
+    for key in ("order", "order_sizes"):                                                         # (b)
+        assert ratio[key].min() > 100 and ratio[key][p.index(18)] > 1e8
+        assert s[key]["read_to_noise"] in (9, 10) and s[key]["read_to_gap"] == 18
+    assert s["order"]["eps"] == 1e-10 and s["order_sizes"]["eps"] == "second"
+    for key in ("sum8", "sum10"):                                                                # (c)
+        assert gap[key][p.index(10)] < 1e-8 and 5e-6 < gap[key][p.index(18)] < 5e-5 and gap[key][p.index(24)] > 1e-2
+        assert 0.3 < ratio[key][p.index(8):].min() and ratio[key][p.index(8):].max() < 50
+        assert s[key]["read_to_noise"] == 18 and s[key]["read_to_gap"] in (18, 19)
+    # the change of order is itself rounding at high powers: from power 20 to 23 the two summations of order 10
+    # differ by 0.5 to 2 of the change from order 8 to (one of) them, and the two summations of order 8 by 0.1
+    # to 1.5 of the change from order 8 to the other one
+    for t in (20, 21, 22, 23):
+        assert 0.5 < gap["sum10"][p.index(t)] / gap["order"][p.index(t)] < 2
+        assert 0.1 < gap["sum8"][p.index(t)] / gap["order_b"][p.index(t)] < 1.5
+    a, b = np.array(s["order"]["gap"]), np.array(s["order_b"]["gap"])                            # (d)
+    rel = np.abs(a - b) / np.maximum(np.abs(a), np.abs(b))
+    assert rel[:p.index(8)].max() < 0.03 and np.abs(a[:p.index(8)]).max() < 1e-8 and rel[p.index(16):].min() > 0.25
+    assert s["order_b"]["eps"] == drv.NOISE_EPS == 5e-16                                         # (e)
+    flat = np.array(s["order_b"]["noise"])
+    for key in ("sum8", "sum10"):
+        r = flat[p.index(10):p.index(20) + 1] / gap[key][p.index(10):p.index(20) + 1]
+        assert 0.2 < r.min() and r.max() < 5, (key, r)
+    assert 1e-5 < flat[p.index(18)] < 3e-5 and flat[p.index(24)] > 0.1
+    assert s["order_b"]["read_to_noise"] == 18 and ex21.summary("t:a<=1,b<=1")["order_b"]["read_to_noise"] == 19
+    # every file holds run 20's cuts: the fitted limits to power 18 agree with run 20's stored chain to 3e-5
+    import el3_p_explore_run20 as ex20
+    old = [c["fitted_LW_G9"] for c in ex20.chain("S6_Fo_b55_T24a2b2", "t")["cuts"]]
+    for key, v in s.items():
+        assert max(abs(x - y) for x, y in zip(v["fitted"][:p.index(18) + 1], old)) < 3e-5, key
+    assert max(abs(x - y) for x, y in zip(s["order"]["fitted"], old)) < 1e-7        # the same bits of the order-8 vector
+    assert ex21.main()
