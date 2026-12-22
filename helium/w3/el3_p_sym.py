@@ -27,6 +27,13 @@ overlap matrices of the two new families and their exchange signs, the conventio
 three factors, and the source vectors. The same is done for the commutator source S = (H - E) t (the source of
 the response that E_L3 uses), whose closure converges more slowly, and for the mixed closure <t|S>.
 
+The Hamiltonian of each family, in place. Within a basis, <t|(H - E)|t> is s_t^T G^-1 (H - E G) G^-1 s_t (the
+sum over its pseudostates of omega_n times the weight of t), stored as `tHt`. For an exact state it tends to
+the directly integrated <t|S>, S = (H - E) t, as the mixed closure does, but from the other matrices: it uses
+the exact kinetic, nuclear and repulsion matrices of the family and the state's energy. The same for the
+vector sources: `wHd` tends to <w|v> (and to <u|d>). This is the first use of the new families' Hamiltonian
+with the repulsion on the state it is meant for.
+
 `gram_check` compares the exact overlap matrix of a small basis with the same contraction done by quadrature.
 
     python helium/w3/el3_p_sym.py closure --omega-state 4 --omega 3 --order 8
@@ -156,17 +163,23 @@ def family_basis(family, omega, pairs=(("3/5", "2"), ("5/2", "5/2"))):
     return out
 
 
-def exact_overlap(family, basis, workers=1):
+def exact_components(family, basis, workers=1):
+    """(S, T, V, W) of a family's basis, exact, in the stored convention of its module."""
     prims = [f for _, f in basis]
     if family == "Po":
-        return build_components_p(prims)[0]
+        return build_components_p(prims)
     if family == "Se":
-        return build_components_s(prims, triplet=True).S
+        comp = build_components_s(prims, triplet=True)
+        return comp.S, comp.T, comp.V, comp.W
     if family == "Pe":
-        return pe.build_components_pe(prims, 1)[0]
+        return pe.build_components_pe(prims, 1)
     if family == "De":
-        return de.build_components_de(basis, sigma=-1)[0]
-    return od.build_components(basis, workers=workers)[0]
+        return de.build_components_de(basis, sigma=-1)
+    return od.build_components(basis, workers=workers)
+
+
+def exact_overlap(family, basis, workers=1):
+    return exact_components(family, basis, workers)[0]
 
 
 def vector_parts(M):
@@ -256,21 +269,28 @@ def source_rows(state, bases, order=8, chunk=20000, limit=None):
     return out
 
 
-def closures(family, overlap, vectors, pairs, prec=512):
+def closures(family, overlap, vectors, pairs, prec=512, shifted=None, weighted=None):
     """{pair: a G^-1 b} times the family's factor, for the named pairs of source vectors, with
-    G = 2 pi^2 c (stored exact overlap); solved at `prec` bits."""
+    G = 2 pi^2 c (stored exact overlap); solved at `prec` bits. With `shifted` = the exact H - E S (an arb_mat)
+    and `weighted` = {name: (left, right)}: also the energy-weighted sums a G^-1 (H - E) G^-1 b, which are
+    <a|(H - E)|b> within the basis: sum over the pseudostates of omega_n times the two weights."""
     old = flint.ctx.prec
     flint.ctx.prec = prec
     try:
         n = overlap.nrows()
         G = flint.arb_mat(overlap)
         solved = {}
-        for _, right in pairs.values():
-            if right not in solved:
-                solved[right] = G.solve(flint.arb_mat([[flint.arb(float(x))] for x in vectors[right]]))
+        needed = {right for _, right in pairs.values()}
+        if weighted:
+            needed |= {x for pair in weighted.values() for x in pair}
+        for name in needed:
+            solved[name] = G.solve(flint.arb_mat([[flint.arb(float(x))] for x in vectors[name]]))
         scale = FACTOR.get(family, 1.0) / (TWO_PI2 * CONTRACTION[family])
-        return {name: scale * float(sum(float(vectors[left][i]) * solved[right][i, 0] for i in range(n)).mid())
-                for name, (left, right) in pairs.items()}
+        out = {name: scale * float(sum(float(vectors[left][i]) * solved[right][i, 0] for i in range(n)).mid())
+               for name, (left, right) in pairs.items()}
+        for name, (left, right) in (weighted or {}).items():
+            out[name] = scale * float((solved[left].transpose() * shifted * solved[right])[0, 0].mid())
+        return out
     finally:
         flint.ctx.prec = old
 
@@ -320,10 +340,17 @@ def closure_row(omega_state, omega, order=8, workers=1, limit=None, pairs=(("3/5
            "split_error": rows["split_error"], "L2": rows["L2"] / norm,
            "total": {k: rows[k] / norm for k in names}, "families": {}}
     for fam, basis in bases.items():
-        S = exact_overlap(fam, basis, workers=workers)
+        S, T, V, W = exact_components(fam, basis, workers=workers)
         which = SYMMETRIC_PAIRS if fam in FACTOR else VECTOR_PAIRS
+        weighted = {"tHt": ("t", "t")} if fam in FACTOR else {"wHd": ("w", "d")}
         vectors = {name: rows["vectors"][name][fam] for name in {x for pair in which.values() for x in pair}}
-        found = closures(fam, S, vectors, which)
+        old = flint.ctx.prec
+        flint.ctx.prec = 512
+        try:
+            shifted = flint.arb_mat(T) - 2 * flint.arb_mat(V) + flint.arb_mat(W) - state.energy * flint.arb_mat(S)
+            found = closures(fam, S, vectors, which, shifted=shifted, weighted=weighted)
+        finally:
+            flint.ctx.prec = old
         out["families"][fam] = {"N": len(basis),
                                 "direct": {k: rows["direct"][k][fam] / norm for k in which},
                                 "closure": {k: v / norm for k, v in found.items()}}

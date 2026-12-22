@@ -98,6 +98,45 @@ def test_stored_closure_rows():
         assert abs(row["constants_direct"]["F3"] - float(f3_rule) - el3_p_a3.SMOKE["F3"]) < 1e-9
 
 
+def test_energy_weighted_sums_use_the_new_hamiltonians_consistently():
+    """Within a basis, tHt = <t|(H - E)|t> from the family's exact kinetic, nuclear and repulsion matrices.
+    H - E is positive on the 3D^o and 3F^o families (and on 3P^o up to the state's own variational error), so
+    with a = the mixed closure of <t|S>, b = tHt and c = the direct <t|S>: a^2 <= b c (Cauchy-Schwarz), and
+    b rises toward c with the basis. For the vector sources wHd tends to the direct <w|v>."""
+    rows = _rows()
+    for name, row in rows.items():
+        for fam in es.FACTOR:
+            d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
+            assert 0 < c["tHt"] < c["tS"] < d["tS"], (name, fam)
+            assert c["tS"] ** 2 <= c["tHt"] * d["tS"] * (1 + 1e-9), (name, fam)
+        for fam in es.EVEN:
+            d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
+            assert abs(c["wHd"] - d["wv"]) < 0.6 * abs(d["wv"]), (name, fam)
+    same = [r for _, r in sorted((r["omega"], r) for r in rows.values() if r["omega_state"] == 4 and r["order"] == 8)]
+    for small, large in zip(same, same[1:]):
+        for fam in es.FACTOR:
+            assert large["families"][fam]["closure"]["tHt"] > small["families"][fam]["closure"]["tHt"], fam
+        for fam in es.EVEN:
+            gap = lambda r: abs(r["families"][fam]["closure"]["wHd"] - r["families"][fam]["direct"]["wv"])   # noqa: E731
+            assert gap(large) < gap(small), fam
+
+
+def test_moments_of_the_larger_state_are_rule_a3p_rows():
+    """The row with the state at Omega = 6 (order 8) against the stored row of rule A3P at Omega = 6 (order 12,
+    el3_a3_23P.json): the same G_3, F_3, A_3 and <w|v> up to the quadrature order. Our own numbers on both sides."""
+    row = _rows()["S6_O3_n8.json"]
+    ref = [r for r in json.loads((ROOT / "helium" / "w3" / "el3_a3_23P.json").read_text())["rows"]
+           if r["omega"] == 6 and r["order"] == 12][0]
+    assert abs(row["constants_direct"]["G3"] - ref["G3"]) < 1e-7
+    assert abs(row["constants_direct"]["F3"] - ref["F3"]) < 1e-7
+    assert abs(row["constants_direct"]["A3"] - ref["A3"]) < 2e-5
+    assert abs(row["total"]["wv"] - ref["w_v"]) < 1e-6 and abs(row["total"]["ud"] - ref["u_d"]) < 1e-6
+    # the closures do not depend on the state beyond its own error: the same family bases at state Omega = 4
+    small = _rows()["S4_O3_n8.json"]
+    for fam in es.FACTOR:
+        assert abs(row["families"][fam]["closure"]["tt"] - small["families"][fam]["closure"]["tt"]) < 1e-4
+
+
 @pytest.mark.slow
 def test_exact_overlap_matrices_against_quadrature():
     """The full contraction of the overlap by quadrature equals 2 pi^2 c times the stored exact matrix, c = 3
