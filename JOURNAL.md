@@ -3427,3 +3427,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: the changed test file passed in full on the final code (12 tests). The test files that read the task list, the claims or the journal were run again on the final text.
 - Next: As in the first entry of this run.
 - Status: in progress
+
+## 2026-12-22 13:05 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 17)
+- Did: Seventeenth run of W3. Wrote and tested the program that computes the response for E_L3 of 2³P, the second of the three parts of E_L for that state. Then measured how the response moves when the sets of functions are enlarged. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full test run had passed (e79d5d2). Nothing to fix.
+  - The response is a sum over six kinds of intermediate states of the atom. Run 16 had built the pieces. This run's program (`helium/w3/el3_p_pl3.py`) puts them together, with built-in checks on every row it computes.
+  - I know the published E_L3 of 2³P (run 7). So I formed no value and nothing that leads to one: only checks, and differences between two rows.
+- Found:
+  - **There is still no value of E_L3 for 2³P, not even a rough one.** Nothing here bears on the anomaly. Nothing was compared with a published number.
+  - **The program agrees with run 16's independent numbers.** On the same state, functions and points, 21 sums come out the same to 11 digits or better. Run 16 got them by solving equations at high precision; the new program gets them from its list of intermediate states.
+  - **Every built-in check passes on the five real rows.** The integration reproduces an exactly known vector to 10 digits. Each of the six lists of states agrees with a high-precision solve to 7 digits or better. A textbook sum rule gives 1.99996 to 1.999999, where 2 is exact.
+  - **At high photon energy the response has the expected shape.** With the six constants from earlier runs taken off, what is left falls like the photon energy to the power −3/2, as theory says it must.
+  - One check concerned the 2³P state itself, which sits among the intermediate states of one kind and must not contribute. The program finds it on every row. Its share is 0.00000003 α⁷m: nothing.
+  - **The sets of functions used so far are much too small.** Enlarging one kind of state in one way moves an extrapolated result by 0.003 to 0.29 α⁷m. The same part for the first state reached an uncertainty of 0.04.
+  - **One kind of state needs a certain function near the nucleus, or the row is useless.** Without it that kind holds 81 % of what it must; with it 99.6 %, and the running total moves by 65 α⁷m. Run 12 had met the same need in another part, and run 16 had named it. I still left it out of my first row.
+  - Two of my measurements were made on that crippled row and have to be repeated.
+  - The wave function of 2³P matters about half as much here as for the part computed in run 15. The value will again need the largest wave function (910 functions).
+  - **An exact fact, found by accident.** One row stopped with a matrix that could not be inverted. The reason: a special function that run 16 added is, exactly, a mixture of four ordinary functions two powers higher. So adding both makes the set redundant. The program now leaves the redundant ones out, and a test shows the redundancy in exact arithmetic.
+  - Tests: the fast set passed (1120 passed, 6 skipped, 14 minutes). It ran at the start, before this run's files existed. The new test file and the one changed code file's tests were then run in full on the final code (33 passed, under two minutes; two of the new tests are marked slow). The test files that read the task list, the claims or the journal were run on the final text.
+  - My mistakes: (1) The crippled first row, above. (2) The matrix that could not be inverted cost six minutes of computing; run 16's own table should have warned me. (3) One of my tests failed on rounding in made-up data, and one repeated a long calculation for no reason; both are repaired.
+  - Spend: W3 had $294.06 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: Larger sets of functions for all six kinds of states, starting from a first row that has the needed function. Each enlargement measured one at a time, as differences (`helium/w3/NOTES.md` section 25j lists them). Then a rule pushed before its rows, the value, its push, and only then the comparison. The value's row is too long for one computation on the runner; the program can now build it in parts and join them. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
+- Status: in progress

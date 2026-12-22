@@ -176,6 +176,16 @@ def test_merge_takes_one_family_from_another_row():
     plain = json.loads((ROWS / "S4_O3_r160_plain.json").read_text())
     with pytest.raises(ValueError):
         drv.merge(base, plain, ("Se",))
+    # partial rows (build --families ...) put together give the full row again
+    def partial(row, fams):
+        out = {k: v for k, v in row.items() if k not in ("families", "trk", "closure", "kgrid", "kPt")}
+        out["families"] = {k: row["families"][k] for k in fams}
+        return out
+    whole = drv.merge(drv.merge(partial(base, ("Po", "Do")), partial(base, ("Fo", "Se")), ("Fo", "Se")),
+                      partial(base, ("Pe", "De")), ("Pe", "De"))
+    assert list(whole["families"]) == list(base["families"]) and whole["families"] == base["families"]
+    assert whole["kPt"] == base["kPt"] and whole["closure"] == base["closure"] and whole["trk"] == base["trk"]
+    assert "kPt" not in drv.merge(partial(base, ("Po",)), partial(base, ("Se",)), ("Se",))
 
 
 def test_families_are_el3_p_sym_families_and_one_option_moves_one_family():

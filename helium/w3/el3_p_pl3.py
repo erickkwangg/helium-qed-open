@@ -9,6 +9,7 @@ seen the published E_L3 of 2^3P (run 7).
     python helium/w3/el3_p_pl3.py build --omega-s 4 --omega 3 --rungs 5 10 20 40 80 160 --out helium/w3/el3_p_pl3_rows/S4_O3_r160.json
     python helium/w3/el3_p_pl3.py steps BASE.json ROW.json [ROW.json ...]        (whole rows)
     python helium/w3/el3_p_pl3.py famsteps BASE.json ROW.json [ROW.json ...]     (family by family)
+    python helium/w3/el3_p_pl3.py merge BASE.json OTHER.json --families Se --out MERGED.json
 
 WHAT IS COMPUTED (el3_pl3.py's docstring for an S state; NOTES.md 13e, 21a, 24b). With the sources t, w, d of
 P_L3 (YPP18 = arXiv:1808.00806v3, label `eq:PL3c`) and their commutators S = (H - E) t, u = (H - E) w,
@@ -471,15 +472,18 @@ def merge(base, other, fams):
     over the families, each from its own basis and matrices, so this is the row a build with those bases would
     give; both rows must have the state and the quadrature rule in common. The closures, the Thomas-Reiche-Kuhn
     sum and kPt on the grid are formed again; `merged_from` records what was taken."""
-    same = ("omega_s", "N_state", "points", "order", "rungs", "plain_rule")
+    same = ("omega_s", "N_state", "points", "order", "plain_rule")
     if any(base[k] != other[k] for k in same):
         raise ValueError("the two rows differ in the state or in the quadrature rule")
     row = {k: v for k, v in base.items() if k != "families"}
-    row["families"] = {fam: (other if fam in fams else base)["families"][fam] for fam in base["families"]}
-    row["merged_from"] = {fam: {"N": other["families"][fam]["N"]} for fam in fams}
-    row["trk"] = sum(row["families"][fam]["trk"] for fam in EVEN)
-    row["closure"] = closures(row)
-    row["kPt"] = [float(x) for x in kpt(row, row["kgrid"])]
+    got = dict(base["families"])
+    got.update({fam: other["families"][fam] for fam in fams})
+    row["families"] = {fam: got[fam] for fam in ODD + EVEN if fam in got}
+    row["merged_from"] = dict(base.get("merged_from", {}), **{fam: {"N": other["families"][fam]["N"]} for fam in fams})
+    if set(row["families"]) == set(ODD + EVEN):     # either row may be a partial one (build --families ...)
+        row["trk"] = sum(row["families"][fam]["trk"] for fam in EVEN)
+        row["closure"] = closures(row)
+        row["kgrid"], row["kPt"] = KGRID, [float(x) for x in kpt(row, KGRID)]
     return row
 
 
@@ -525,7 +529,8 @@ def describe(r):
             + (f" (by family {r['rung_omega_family']})" if r.get("rung_omega_family") else "")
             + f", q1 on the 3P^o rungs to {r['po_d_omega']}"
             + (f", spectators {r['spectators']}" if list(r["spectators"]) != list(SPECTATORS) else "")
-            + f", order {r['order']}; N = " + " + ".join(f"{fam[k]['N']}" for k in fam))
+            + f", order {r['order']}; N = " + " + ".join(f"{fam[k]['N']}" for k in fam)
+            + (f"; families {[k for k in r['merged_from'] if k != 'files']} merged in from another row" if r.get("merged_from") else ""))
 
 
 def steps_table(base_file, files, out=None):
@@ -591,9 +596,20 @@ def main():
         t.add_argument("files", nargs="+")
         t.add_argument("--out", help="append the table to this file")
         t.add_argument("--other-rule", action="store_true", help="famsteps: rows on different quadrature rules")
+    m = sub.add_parser("merge", help="a row with some families taken from another row of the same state and rule")
+    m.add_argument("base")
+    m.add_argument("other")
+    m.add_argument("--families", nargs="+", required=True)
+    m.add_argument("--out", required=True)
     args = ap.parse_args()
     if args.cmd == "build":
         build(args)
+    elif args.cmd == "merge":
+        row = merge(json.loads(pathlib.Path(args.base).read_text()), json.loads(pathlib.Path(args.other).read_text()),
+                    tuple(args.families))
+        row["merged_from"]["files"] = [pathlib.Path(args.base).name, pathlib.Path(args.other).name]
+        pathlib.Path(args.out).write_text(json.dumps(row) + "\n")
+        print(f"{args.out}: {describe(row)}; families {args.families} from {args.other}")
     elif args.cmd == "steps":
         steps_table(args.base, args.files, args.out)
     else:
