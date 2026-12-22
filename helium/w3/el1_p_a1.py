@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """W3 step 4 (helium 2^3P), E_L1: the large-k constant A_1 of P_L1 for a P state. Run 24 (2026-12-22):
-THE FORM AND ITS EXACT ONE-ELECTRON TEST ONLY. No helium row of A_1 is computed by this file yet, and it
-holds no rule yet. Every number is exact (SymPy, rational arithmetic) unless a line says estimate.
+the form, its exact one-electron tests, the pieces for helium 2^3P, and RULE A1P (below). The one-electron
+part is exact (SymPy, rational arithmetic); every helium number is an **estimate**.
 
 SOURCE. YPP18 = arXiv:1808.00806v3 (bethe_rel_v4.tex): A_1 (label `A1`, lines 664-667), H_A (label `eq:HA`,
 lines 359-372). The formulas are el1_a1.py's (run 8), which name no state:
@@ -45,9 +45,9 @@ nodeless hydrogen-like functions r^l exp(-Z r/(l+1)) Y_l, l = 0, 1, 2 (1s, 2p, 3
   of H^(4) is zero and E4 = -<p^4>/8, computed with Z as a symbol: A_1(2p) = -7 Z^4/48, A_1(3d) = -Z^4/45
   (E4 = -7 Z^4/384 and -Z^4/360). For 1s, A_1 = -2 Z^4 (run 1, P-133; el1_a1.one_electron_a1).
 
-FOR HELIUM 2^3P (`parts_derivatives`, `part_terms`, `prepare_p`, `a1_row_p`; estimates; NO RULE YET, and
-the only helium output so far is --smoke, which prints guard quantities and differences between the three
-routes, never an A_1). psi_m = A_m + B_m with A_m = r_1m F(r1, r2, r12) and
+FOR HELIUM 2^3P (`parts_derivatives`, `part_terms`, `prepare_p`, `a1_row_p`; estimates; before rule A1P
+was pushed the only helium output was --smoke, which prints guard quantities and differences between the
+three routes, never an A_1). psi_m = A_m + B_m with A_m = r_1m F(r1, r2, r12) and
 B_m = -r_2m F(r2, r1, r12) (pstate.py). At nucleus 1, A is a p wave at leading order and B an s wave; at
 nucleus 2 the other way round. So the multiplier acts by part:
     Q psi = [q_1(r1) + q_0(r2)] A + [q_0(r1) + q_1(r2)] B          (antisymmetric under exchange, like psi),
@@ -55,8 +55,7 @@ nucleus 2 the other way round. So the multiplier acts by part:
         (hessian.cartesian_derivatives builds psi from exactly these two parts).
 What this leaves in: B's p wave at nucleus 1 (of relative order r1, from its dependence on r12) with q_0 in
 place of q_1, the same kind of term as in a 2^3S state. chi needs the exact matrix of P^2 on the 3P^o basis:
-P^2 = 2 T + 2 p1.p2 with mass_polarization.components_p (R3). A rule (A1P) must be written and pushed
-before any helium row of A_1 of 2^3P is computed: the lead has seen the published value (run 8).
+P^2 = 2 T + 2 p1.p2 with mass_polarization.components_p (R3).
 
 The three routes of a row: "plain"; "s" (run 8's multiplier Q_L = (Z^2/2)(ln r1 + ln r2) on the whole
 function, el1_a1.integrands: right for the s waves only); "parts" (the multiplier by part above).
@@ -66,8 +65,57 @@ exact one; <chi|psi> = 0; <D chi . D psi> against the exact c^T P2 x; <Q_Y> agai
 <chi|g> against <(H - E) chi|Q psi> with (H - E) chi formed pointwise from chi's second derivatives: the
 two are equal for ANY chi and psi, so their difference tests the typed g and the quadrature at the nuclei.
 
+RULE A1P (fixed here; pushed before any helium row of A_1 of 2^3P is computed or read; rule R0 of NOTES.md;
+the recipe of rules A1 and A3P)
+- State: 2^3P on H3's double basis (states.STATE_SETUPS). `ea_prime.log_rule`. Four rows (Omega, order):
+  (6, 10), (8, 10), (10, 8), (10, 10). The largest basis is chosen from timings only (the smoke rows below
+  took 52 s at Omega = 6, order 8, and 87 s at Omega = 4, order 10).
+- Value: A_1 by the route "parts" at Omega = 10, order 10.
+- u, added linearly: 2 |A_1(Omega = 10) - A_1(Omega = 8)| at order 10 (route "parts");
+  plus |A_1(order 10) - A_1(order 8)| at Omega = 10 (route "parts");
+  plus |A_1 by route "s" - A_1 by route "parts"| at the value's row. The routes have the same limit and
+  differ by how much of the perturbed function's error they let through; the third term counts in full
+  what the choice of multiplier still matters at the value's row.
+- Guards, each row (any failure: no value). All compare a quadrature with an exact matrix value, with zero,
+  or with another quadrature of the same thing; none looks at a published number. Limits for order 10, and
+  in brackets for the order-8 row:
+  (i) quadrature norm / exact norm - 1 within 1e-9 [5e-8];   (ii) <chi|psi>/<psi|psi> within 1e-8 [1e-6];
+  (iii) <D chi . D psi> within 1e-8 [1e-6] (relative) of the exact c^T P2 x;
+  (iv) <Q_Y> within 1e-8 [1e-6] of the exact -(1/4)(2Z Q53 - 2 Q7);
+  (v) <P^2> by quadrature within 1e-8 [1e-6] of the exact x^T P2 x;
+  (vi) <psi|g> of the multiplier "s" within 1e-8 [1e-6] of zero (an identity for any psi: the quadrature at
+       the nuclei);
+  (vii) <chi|g> - <(H - E) chi|Q psi> for the multiplier by part within 1e-6 [2e-5] (an identity for any chi
+       and psi: the typed g and the quadrature at the nuclei);
+  (viii) the orthogonality of chi to psi in the 512-bit solve below 1e-20.
+  And two guards over the rows, at order 10: (ix) |plain - parts| at Omega = 10 is below the same at
+  Omega = 6; (x) |s - parts| at Omega = 10 is below the same at Omega = 6 (the routes must come together).
+- Reported, not guards: the plain route and the route "s" on every row; <psi|g> of the multiplier by part
+  (not an identity: it holds the state's own residual; -5.9e-5 at Omega = 4, -4.2e-6 at Omega = 6);
+  delta_2 E = <P^2 G' P^2>.
+- Then, and only after the value is pushed: compare_el1_p_constants.py compares it with YPP18 Table 1's A_1
+  of 2^3P under the section 2 rule. An intermediate row of the preregistered E_L, not the confirmatory total.
+- WHAT I KNEW when this rule was written. NOT BLIND: run 8 printed all of YPP18's Table 1, and the notes of
+  that run (NOTES.md section 16), which I read today, print the published A_1 of 2^3P: -31.977 565 646.
+  The rule uses none of it: the formula is YPP18's printed one, the multiplier is derived above and tested
+  exactly on 1s, 2p, 3d, the typed integrands are tested against SymPy pointwise, and the guards are
+  identities.
+- Our own rows seen before the push (el1_p_a1_smoke.json; `smoke_view`: guard quantities and DIFFERENCES
+  between the routes, no A_1 of helium was printed, read or stored): Omega = 4 at orders 6, 8, 10 and
+  Omega = 6 at order 8. Seen: norm -2.2e-6, -9.3e-9, -2.7e-11 at orders 6, 8, 10 (-9.2e-9 at Omega = 6,
+  order 8: rule A1's limit of 1e-8 would pass by a hair, so the order-8 limits above are set wider, from
+  these rows); the identity (vii) -1.6e-4, -2.3e-6, -3.4e-8 (-2.6e-6 at Omega = 6, order 8); (ii) to (vi)
+  at order 8 at most 3.0e-8 and at order 10 at most 6.2e-11; plain - parts 0.0524 (Omega = 4) and 0.0171
+  (Omega = 6); s - parts 5.2e-4 and 1.3e-4. The limits were set after seeing these, with a factor of
+  5 to 30 of room at order 8 and 16 to 300 at order 10.
+- What I expect: s - parts fell by 3.9 from Omega = 4 to 6, so about 1e-5 at Omega = 10; the steps in Omega
+  are not seen (for A_3 of 2^3P they gave u = 1.45e-4, for A_2 3.9e-6). So u between 2e-5 and 3e-4. A guard
+  may fail: I have seen no row above Omega = 6 and no order-10 row above Omega = 4.
+
     python helium/w3/el1_p_a1.py --check
     python helium/w3/el1_p_a1.py --smoke        # Omega = 4, order 6: guards and route differences only
+    python helium/w3/el1_p_a1.py --rows --omegas 10 --orders 8 10 --out rows_10.json      (one Omega per call)
+    python helium/w3/el1_p_a1.py --assemble rows*.json --out helium/w3/el1_a1_23P.json
 """
 import argparse
 import json
@@ -310,6 +358,47 @@ GUARD_KEYS = ("norm_rel", "chi_psi", "chi_p2_rel", "qy_minus_exact", "p2_minus_e
               "g_identity", "ortho_arb")
 
 
+NEED = [(6, 10), (8, 10), (10, 8), (10, 10)]
+TOP = 10
+LIMITS = {10: {"norm_rel": 1e-9, "chi_psi": 1e-8, "chi_p2_rel": 1e-8, "qy_minus_exact": 1e-8, "p2_minus_exact": 1e-8,
+               "psi_g_s": 1e-8, "g_identity": 1e-6, "ortho_arb": 1e-20},
+          8: {"norm_rel": 5e-8, "chi_psi": 1e-6, "chi_p2_rel": 1e-6, "qy_minus_exact": 1e-6, "p2_minus_exact": 1e-6,
+              "psi_g_s": 1e-6, "g_identity": 2e-5, "ortho_arb": 1e-20}}
+
+
+def guards(row):
+    """The names of the per-row guards (i) to (viii) of rule A1P that fail on a row (empty: all pass)."""
+    lim = LIMITS[row["order"]]
+    return sorted(k for k in lim if not abs(row[k]) <= lim[k])
+
+
+def apply_rule_a1p(rows):
+    """Rule A1P of the docstring on rows of `a1_row_p`. 'value' is None if the rule gives none."""
+    by = {(r["omega"], r["order"]): r for r in rows}
+    missing = [k for k in NEED if k not in by]
+    bad = {str(k): guards(by[k]) for k in NEED if k in by and guards(by[k])}
+    if missing or bad:
+        return {"value": None, "why": {"missing rows": missing, "failed guards": bad}}
+    gap_plain = {om: abs(by[(om, 10)]["A1_plain"] - by[(om, 10)]["A1"]) for om in (6, 8, TOP)}
+    gap_s = {om: abs(by[(om, 10)]["A1_s"] - by[(om, 10)]["A1"]) for om in (6, 8, TOP)}
+    if not (gap_plain[TOP] < gap_plain[6] and gap_s[TOP] < gap_s[6]):
+        return {"value": None, "why": {"missing rows": [], "failed guards": {"routes": {"plain": gap_plain, "s": gap_s}}}}
+    top = by[(TOP, 10)]
+    v = top["A1"]
+    u_basis = 2 * abs(v - by[(TOP - 2, 10)]["A1"])
+    u_quad = abs(v - by[(TOP, 8)]["A1"])
+    u_routes = gap_s[TOP]
+    return {"value": v, "u": u_basis + u_quad + u_routes, "u_basis": u_basis, "u_quadrature": u_quad, "u_routes": u_routes,
+            "label": "estimate; rule A1P of el1_p_a1.py: the route 'parts' at Omega = 10, order 10; u = twice the change "
+                     "from Omega = 8, plus the change from order 8, plus |route 's' - route 'parts'| at the value's row",
+            "steps": {"Omega %d -> %d (order 10)" % (a, a + 2): by[(a + 2, 10)]["A1"] - by[(a, 10)]["A1"] for a in (6, 8)},
+            "plain_minus_parts": {str(om): by[(om, 10)]["A1_plain"] - by[(om, 10)]["A1"] for om in (6, 8, TOP)},
+            "s_minus_parts": {str(om): by[(om, 10)]["A1_s"] - by[(om, 10)]["A1"] for om in (6, 8, TOP)},
+            "psi_g_parts": {str(om): by[(om, 10)]["psi_g_parts"] for om in (6, 8, TOP)},
+            "delta2E_P2_G_P2": top["delta2E"], "P2": top["P2_exact"],
+            "guards_at_the_value_row": {k: top[k] for k in LIMITS[10]}}
+
+
 def smoke_view(row):
     """What --smoke may show of a row: its shape, the guard quantities, and differences between routes. No A_1."""
     out = {k: row[k] for k in ("omega", "N", "order", "points", "seconds")}
@@ -340,8 +429,31 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="helium 2^3P, Omega = 4, order 6: guards and route differences only")
     ap.add_argument("--omega", type=int, default=4)
     ap.add_argument("--order", type=int, default=6)
+    ap.add_argument("--rows", action="store_true", help="rows of rule A1P: --omegas (one per call is best) and --orders")
+    ap.add_argument("--omegas", type=int, nargs="+", default=[6])
+    ap.add_argument("--orders", type=int, nargs="+", default=[10])
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--assemble", nargs="+", help="row files of --rows: apply rule A1P and write --out")
+    ap.add_argument("--out")
     args = ap.parse_args()
-    if args.check:
+    if args.assemble:
+        rows = [r for f in args.assemble for r in json.loads(pathlib.Path(f).read_text())["rows"]]
+        rows.sort(key=lambda r: (r["omega"], r["order"]))
+        out = {"state": "2^3P", "quantity": "A_1 (YPP18 label A1; a.u.)", "rule": apply_rule_a1p(rows), "rows": rows}
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out["rule"], indent=1))
+    elif args.rows:
+        from states import solve_state
+        rows = []
+        for omega in args.omegas:
+            st = solve_state("2^3P", omega)
+            prep = prepare_p(st, workers=args.workers)
+            for n in args.orders:
+                rows.append(a1_row_p(st, n, prep=prep))
+                print(json.dumps({"omega": omega, "order": n, "failed guards": guards(rows[-1]) if n in LIMITS else None,
+                                  "seconds": rows[-1]["seconds"]}), flush=True)
+                pathlib.Path(args.out).write_text(json.dumps({"state": "2^3P", "rows": rows}, indent=1) + "\n")
+    elif args.check:
         check()
     elif args.smoke:
         from states import solve_state

@@ -176,3 +176,51 @@ def test_smoke_row_of_2_3P():
     # the routes: the plain one is far from the two with a multiplier, which lie close together
     assert 0.01 < abs(view["plain_minus_parts"]) < 0.2 and abs(view["s_minus_parts"]) < 0.01 * abs(view["plain_minus_parts"]) * 5
     assert math.isfinite(row["A1"]) and math.isfinite(row["A1_s"]) and math.isfinite(row["A1_plain"])
+
+
+# ------------------------------------------------------------------------------------------------
+# Rule A1P on made-up rows (no helium number): the arithmetic of the value and u, and every guard
+# ------------------------------------------------------------------------------------------------
+def _made_up_rows():
+    rows = []
+    for (omega, order), a1, s, plain in (((6, 10), -3.10, 2e-4, 2e-2), ((8, 10), -3.14, 5e-5, 6e-3),
+                                         ((10, 8), -3.14158, 1.1e-5, 2e-3), ((10, 10), -3.14159, 1e-5, 2e-3)):
+        row = {"omega": omega, "order": order, "A1": a1, "A1_s": a1 + s, "A1_plain": a1 + plain, "psi_g_parts": 1e-6,
+               "delta2E": -9.0, "P2_exact": 4.2}
+        row.update({k: 0.1 * v for k, v in mod.LIMITS[order].items()})
+        rows.append(row)
+    return rows
+
+
+def test_rule_a1p_value_and_u_on_made_up_rows():
+    res = mod.apply_rule_a1p(_made_up_rows())
+    assert res["value"] == -3.14159
+    assert res["u_basis"] == pytest.approx(2 * 0.00159, rel=1e-9) and res["u_quadrature"] == pytest.approx(1e-5, rel=1e-6)
+    assert res["u_routes"] == pytest.approx(1e-5, rel=1e-6) and res["u"] == pytest.approx(2 * 0.00159 + 2e-5, rel=1e-9)
+    assert res["steps"]["Omega 8 -> 10 (order 10)"] == pytest.approx(-0.00159, rel=1e-9)
+    assert mod.NEED == [(6, 10), (8, 10), (10, 8), (10, 10)] and mod.TOP == 10
+
+
+def test_rule_a1p_gives_no_value_when_a_row_is_missing_or_a_guard_fails():
+    rows = _made_up_rows()
+    res = mod.apply_rule_a1p(rows[:-1])
+    assert res["value"] is None and res["why"]["missing rows"] == [(10, 10)]
+    for key in mod.LIMITS[10]:
+        spoiled = _made_up_rows()
+        spoiled[1][key] = -2.0 * mod.LIMITS[10][key]              # the row (8, 10), either sign
+        res = mod.apply_rule_a1p(spoiled)
+        assert res["value"] is None and res["why"]["failed guards"] == {"(8, 10)": [key]}, key
+    # the order-8 row has its own, wider limits: what would fail at order 10 passes there, and its limit fails
+    wide = _made_up_rows()
+    wide[2]["norm_rel"] = 4e-8
+    assert mod.apply_rule_a1p(wide)["value"] is not None
+    wide[2]["norm_rel"] = 6e-8
+    assert mod.apply_rule_a1p(wide)["value"] is None
+
+
+def test_rule_a1p_gives_no_value_when_the_routes_do_not_come_together():
+    for key, where in (("A1_plain", "plain"), ("A1_s", "s")):
+        rows = _made_up_rows()
+        rows[3][key] = rows[3]["A1"] + 2 * abs(rows[0][key] - rows[0]["A1"])
+        res = mod.apply_rule_a1p(rows)
+        assert res["value"] is None and where in res["why"]["failed guards"]["routes"]
