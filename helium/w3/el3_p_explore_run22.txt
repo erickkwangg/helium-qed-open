@@ -253,3 +253,9 @@ De: base 483 functions, superset 911 (an even family: weights of either sign)
         8   148  +1.509e-06  +8.727e-07       23  +0.000062  -9.91e-05  1.4e-09  9.8e-10
   over the cuts from power 10 on of the three chains by total power: mean +0.000160, spread 1.89e-03
 
+The offset on whole rows at the state Omega = 10: kPt - (large-k form with our constants) - rho w_H
+(pointwise; no fit, no E0(K), no value). Rule A3P's u for A_3 is 1.45e-4.
+row                                                                                                 100        300       1000       3000      10000      30000     100000
+3F^o's pair to power 8, 3P^o and 3D^o enlarged to power 6 (run 20)                             2.06e-04   5.34e-05   7.78e-05   9.26e-05   9.81e-05   1.01e-04   1.06e-04
+3F^o's pair to power 18 with caps of 2 (the value's 3F^o family), 3P^o and 3D^o as before      1.98e-04   3.00e-05   3.95e-05   4.77e-05   5.05e-05   5.22e-05   5.71e-05
+

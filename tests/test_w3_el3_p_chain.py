@@ -800,3 +800,36 @@ def test_run_22_a_row_built_on_its_own_is_the_cut_of_the_chain(fam, base, row):
     assert 0.5 < nz / cut["noise"]["rms"]["fitted_LW_G9"] < 2 and chk["noise_fitted_LW_G9"] == nz < 1e-6
     if fam == "Po":         # the reference state inside the family, at zero within the rounding of eigh
         assert abs(chk["reference"]["omega"]) < 1e-6 and abs(chk["reference"]["W"]) < 1e-10
+
+
+def test_run_22_the_offset_at_the_state_omega_10_falls_by_half_with_the_values_3Fo_family():
+    """One more partial row: the 3F^o family proposed for the value (its second pair to total power 18 with both
+    electrons' powers capped at 2; 874 functions) with the state at Omega = 10. A pointwise reading on the whole
+    row (run 18's diagnostic: kPt minus our large-k form minus the scaled He+ remainder; no fit, no E0(K), no
+    value): the offset falls from 0.98e-4 (the pair to power 8, run 20) to 0.50e-4 at k = 1e4, a third of rule
+    A3P's u for A_3, and stays positive at every k (the odd families' weights have one sign, so a larger family
+    can only lower it). The family's step is the one measured with the state at Omega = 6."""
+    import el3_p_explore_run19 as ex
+    import el3_p_explore_run22 as r22
+    off = r22.offsets()
+    if len(off) != 2:
+        pytest.skip("the stored rows at the state Omega = 10 are not all there")
+    before, after = (np.array(o["offset"]) for o in off)
+    assert list(ex.KOFF) == [100, 300, 1000, 3000, 1e4, 3e4, 1e5]
+    assert off[1]["N"] == {"Po": 584, "Do": 344, "Fo": 874, "Se": 478, "Pe": 253, "De": 483}
+    assert abs(before[4] - 0.981e-4) < 1e-6 and abs(after[4] - 0.505e-4) < 1e-6
+    assert all(0 < a < b for a, b in zip(after, before)) and all(0.29e-4 < v < 0.58e-4 for v in after[1:])
+    assert after[4] < 0.35 * 1.45e-4
+    rows = ROOT / "helium/w3/el3_p_pl3_rows"
+
+    def step(base, row):
+        ra, rb = (json.loads((rows / f"{n}.json").read_text()) for n in (base, row))
+        return ex.family_kpt(rb, "Fo", ex.KS) - ex.family_kpt(ra, "Fo", ex.KS), drv.fitted_step(rb, ra, "LW", "G9", family="Fo"), rb
+
+    k10, f10, r10 = step("S10_PoDoFo_dp35", "S10_Fo_dp35_T4_b55_18a2b2")
+    k6, f6, r6 = step("S6_Fo_dp35_T4", "S6_Fo_dp35_T4_b55_18a2b2")
+    assert r10["bulk_spec"] == r6["bulk_spec"] == {"Fo": [["5/2", "5/2", "any:any:18:2:any:2"]]}
+    assert (r10["omega_s"], r6["omega_s"], r10["families"]["Fo"]["N"]) == (10, 6, 874)
+    assert np.allclose(k10, k6, rtol=1e-3, atol=1e-9) and abs(f10 - f6) < 5e-5 and abs(f10 - 0.032933) < 2e-6
+    chk = drv.checks(r10)
+    assert chk["norm"] < 1e-10 and chk["check3"] < 1e-9 and 0.5e-5 < chk["noise_fitted_LW_G9"] < 3e-5

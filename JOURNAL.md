@@ -3609,3 +3609,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - I changed three things in this run's earlier text: one clause in the list of next steps (it said to measure this; that is done), one number in the task's status line (0.0016 with the wider selection, in place of 0.0015), and one line of claim P-156's list of what is not shown. The claim has one more item.
 - Next: Extend the cut-by-cut program to the remaining four sets. Then rule E3P, pushed before any value is formed. The rest as in the entry above.
 - Status: in progress
+
+## 2026-12-22 18:45 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 22)
+- Did: Twenty-second run of W3. Finished the search for missing functions in the calculation of E_L3 for 2³P, by examining the four sets of functions that had not yet been examined level by level. E_L3 is the second of the three parts of E_L for that state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full test run had passed (a5eb946). Nothing to fix.
+  - Background. The calculation uses six sets of functions. Runs 20 and 21 found that two of them (called ³F and ³D) need many more functions of one kind, and that the gain shrinks only slowly from level to level. The program that measures this level by level could handle only those two sets.
+  - It now handles all six (`helium/w3/el3_p_chain.py`). Three of the new four are of another type, called "even". There a contribution can have either sign, and two input lists are needed in place of one. The program and its safety check were extended for that.
+  - Four calculations, one per set, each up to level 16. For each, the input numbers were computed a second time for the safety check.
+  - Two more calculations with the older program, to cross-check the new parts.
+  - One more calculation with the larger wave function, to read the gap of run 18 again.
+  - I know the published E_L3 of 2³P (run 7). So I formed no value and nothing that leads to one: only checks, and differences between two calculations.
+- Found:
+  - **There is still no value of E_L3 for 2³P, not even a rough one.** Nothing here bears on the anomaly. Nothing was compared with a published number.
+  - **The fourth set (³P odd) behaves like ³D.** Enlarged to level 16 it moves the number we follow by 0.0011. Each level adds about 0.8 of the one before, unevenly. What lies beyond is guessed at 0.0001 to 0.0007.
+  - The same shortcut works as for ³D: two of the three powers can stop at 3. That leaves 204 added functions.
+  - **The three "even" sets need nothing more.** Adding these functions moves the number by less than 0.002, sometimes up and sometimes down, with no trend. Three different selections disagree by 0.0005, 0.0013 and 0.0019 in the three sets. That is not a gain to collect. It is a small uncertainty to carry.
+  - This agrees with run 19, which had found nothing missing in the even sets by a cruder test.
+  - **The list of functions for the final calculation is now fixed for all six sets.** That was the open item since run 19.
+  - **The gap of run 18 has halved again.** With the enlarged ³F set and the larger wave function it is 0.50 parts in 10,000 of a unit. It was 0.98 in run 20 and 4.5 before run 19. Run 20 had predicted about 0.5. Our own uncertainty on the constant A₃ is 1.45, so the gap is now a third of it. The two smaller sets are not yet at full size in that calculation; with them about 0.4 is expected.
+  - **The safety check of run 21 works on the new sets too.** Its prediction and a direct measurement agree within a factor of 2 to 3 in the typical case. Rounding is no issue in any of the four sets: it moves the results by 0.000003 at most.
+  - **The new parts of the program agree with the older program.** Two calculations done the old way give the same numbers to eight decimal places.
+  - One limit of the safety check showed up. It marks a result as unreadable when the change from one level to the next is small compared with the rounding. In one even set the changes became small because the result had settled, not because the rounding had grown. The notes say how to read that case.
+  - Tests: the fast set passed on the final programs (1289 passed, 6 skipped, 12 minutes). The test file I changed passes in full (89 passed). One test and one small function of the summary script were added after the fast set had run; the test file passed in full again with them. The test files that read the task list, the claims and the journal passed on the final text.
+  - My mistakes: (1) One commit message gives two figures too loosely: the largest rounding effect in one set is 5 parts in ten million, not 3, and "within a factor of a few" hides single cases of a factor of 70. The notes have the exact figures. (2) One of my new test limits was too tight and would have failed on a correct result; loosened, with the reason. (3) My summary script first printed forecasts for the even sets, where a forecast makes no sense; removed. (4) For a few minutes I ran six jobs on four processors, so some recorded timings are longer than they should be. Details in NOTES.md, section 30h.
+  - I changed earlier text in the task's list of next steps only: its first item is done and now names the functions chosen for all six sets, and its third item names the uncertainty terms measured in this run.
+  - Spend: W3 had $394.29 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: (1) Measure the remaining small directions on five of the six sets, one calculation each. (2) Write rule E3P, the rule for the value and its uncertainty, and push it before any value is formed. Then the value, then E_L1 of 2³P, then the total. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
+- Status: in progress

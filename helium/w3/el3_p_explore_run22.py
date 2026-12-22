@@ -88,6 +88,28 @@ def summary():
     return out
 
 
+WHOLES = [
+    ("3F^o's pair to power 8, 3P^o and 3D^o enlarged to power 6 (run 20)", ["S10_Fo_dp35_T4_b55_8", "S10_PoDo_dp35_b55_6_b1s6"]),
+    ("3F^o's pair to power 18 with caps of 2 (the value's 3F^o family), 3P^o and 3D^o as before",
+     ["S10_Fo_dp35_T4_b55_18a2b2", "S10_PoDo_dp35_b55_6_b1s6"]),
+]
+
+
+def offsets():
+    """Run 18's pointwise diagnostic on whole rows at the state Omega = 10 (el3_p_explore_run20.offset: kPt minus
+    our large-k form minus the scaled He+ remainder, on el3_p_explore_run19.KOFF; no fit, no E0(K), no value),
+    with the three even families and the rungs of run 18's merged row and the odd families of `parts`."""
+    import el3_p_explore_run19 as ex
+    out = []
+    for label, parts in WHOLES:
+        if not all((ex.B / f"{n}.json").exists() for n in ["S10_O3_sel_merged"] + parts):
+            continue
+        row = ex.merged("S10_O3_sel_merged", parts)
+        out.append({"label": label, "N": {f: q["N"] for f, q in row["families"].items()},
+                    "offset": [float(v) for v in r20.offset(row)], "checks": drv.checks(row)})
+    return out
+
+
 def main():
     s = summary()
     L = ["W3 run 22 (2^3P, E_L3): the second exponent pair (5/2, 5/2) of 3P^o and of the even families, cut by cut",
@@ -125,6 +147,15 @@ def main():
         if "spread_all" in res:
             L.append(f"  over the cuts from power {SETTLED_FROM} on of the three chains by total power: mean "
                      f"{res['mean_all']:+.6f}, spread {res['spread_all']:.2e}")
+        L.append("")
+    off = offsets()
+    if off:
+        import el3_p_explore_run19 as ex
+        L += ["The offset on whole rows at the state Omega = 10: kPt - (large-k form with our constants) - rho w_H",
+              "(pointwise; no fit, no E0(K), no value). Rule A3P's u for A_3 is 1.45e-4.",
+              "%-92s" % "row" + "".join("%11g" % k for k in ex.KOFF)]
+        for o in off:
+            L.append("%-92s" % o["label"] + "".join("%11.2e" % v for v in o["offset"]))
         L.append("")
     text = "\n".join(L)
     print(text)
