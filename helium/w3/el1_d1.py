@@ -38,7 +38,26 @@ RULE S2 for S_2 of helium 2^3S (fixed here, pushed before any helium row of S_2 
   mistake recorded in el1_a1.py), the one-electron S_2 = -3 Z^5/2, and one trial row at Omega = 4, order 6
   (run to see that the code runs; not a row of the rule).
 
+OUTCOME of rule S2 (03:02 UTC): NO value. One guard failed on one row: the vector <Phi_n|psi> of the row
+Omega = 10 at order 8 is 4.5e-7 from S x (limit 1e-7; at order 10: 3.3e-9). Rule S2 above is unchanged.
+
+RULE S2b (run 8, pushed before its one new row; rule R0: a new rule that says what it knows)
+- What I knew: all five rows of rule S2 (el1_s2_23S.json). S_2 = -50.762 999, -50.762 837, -50.762 818 at
+  Omega = 6, 8, 10 (order 10); -50.762 799 at Omega = 10, order 8; the other block size changes it by 4.5e-8.
+  Between orders 8 and 10 the part that the vectors feed (the smooth part) moves by 7e-8; the change of S_2,
+  1.9e-5, sits in the three logarithmic integrals qf, qW, qg. I had set the vector limit without having seen an
+  order-8 vector. No published S_2 exists; I have seen the published D_1 and have not formed our D_1.
+- This rule loosens nothing. It does not use the order-8 row. Its rows: rule S2's four rows at order 10
+  (Omega = 6, 8, 10, and Omega = 10 with blocks of 7000) and ONE NEW row, Omega = 10 at order 12, which does not
+  exist when this is pushed.
+- Value: S_2 at Omega = 10, order 12. u = 2 |S_2(Omega = 10) - S_2(Omega = 8)| at order 10, plus
+  |S_2(order 12) - S_2(order 10)| at Omega = 10, plus |the change with the other block size| at order 10.
+- Guards: rule S2's, with rule S2's limits, on every row this rule uses (any failure: no value).
+- What I expect, written before the row: a value near -50.762 82, an order step below 2e-6, u near 4e-5.
+
     python helium/w3/el1_d1.py --check
+    python helium/w3/el1_d1.py --rows --omegas 10 --orders 12 --out rows_10_12.json      (rule S2b's new row)
+    python helium/w3/el1_d1.py --assemble rows*.json --rule b --out helium/w3/el1_s2_23S_b.json
     python helium/w3/el1_d1.py --rows --omegas 10 --orders 8 10 --out rows_10.json
     python helium/w3/el1_d1.py --rows --omegas 10 --orders 10 --block 7000 --out rows_10_block.json
     python helium/w3/el1_d1.py --assemble rows*.json --out helium/w3/el1_s2_23S.json
@@ -236,6 +255,27 @@ def one_electron_s2(charge):
     return sp.simplify(direct), sp.simplify(transformed), sp.simplify(sec), (res_W, res_wt, res_A)
 
 
+def apply_rule_s2b(rows):
+    """Rule S2b of the docstring. 'value' is None if the rule gives none."""
+    by = {(r["omega"], r["order"]): r for r in rows if r["block"] == 20000}
+    other = [r for r in rows if (r["omega"], r["order"]) == (10, 10) and r["block"] == 7000]
+    need = [(6, 10), (8, 10), (10, 10), (10, 12)]
+    missing = [k for k in need if k not in by] + ([] if other else ["(10, 10) with blocks of 7000"])
+    used = [by[k] for k in need if k in by] + other
+    bad = {str((r["omega"], r["order"], r["block"])): s2_guards(r) for r in used if s2_guards(r)}
+    if missing or bad:
+        return {"value": None, "why": {"missing rows": missing, "failed guards": bad}}
+    v, v10 = by[(10, 12)]["S2"], by[(10, 10)]["S2"]
+    budget = {"basis": 2 * abs(v10 - by[(8, 10)]["S2"]), "quadrature": abs(v - v10), "rounding": abs(v10 - other[0]["S2"])}
+    return {"value": v, "u": sum(budget.values()), "budget": budget,
+            "label": "estimate; rule S2b of el1_d1.py: Omega = 10 at order 12; u = twice the change from Omega = 8 "
+                     "(order 10) plus the change from order 10 plus the change with the other block size",
+            "steps": {"Omega 6 -> 8 (order 10)": by[(8, 10)]["S2"] - by[(6, 10)]["S2"],
+                      "Omega 8 -> 10 (order 10)": v10 - by[(8, 10)]["S2"], "order 10 -> 12 (Omega 10)": v - v10},
+            "minus_2Z_S2": -2 * Z * v,
+            "guards_at_the_value_row": {k: by[(10, 12)][k] for k in S2_LIMITS}}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -244,6 +284,7 @@ if __name__ == "__main__":
     ap.add_argument("--omegas", type=int, nargs="+", default=[6, 8, 10])
     ap.add_argument("--orders", type=int, nargs="+", default=[10])
     ap.add_argument("--block", type=int, default=20000)
+    ap.add_argument("--rule", default="a", choices=("a", "b"))
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.check:
@@ -254,7 +295,7 @@ if __name__ == "__main__":
         rows = [r for f in args.assemble for r in json.loads(pathlib.Path(f).read_text())["rows"]]
         rows.sort(key=lambda r: (r["omega"], r["order"], -r["block"]))
         out = {"state": "2^3S", "quantity": "S_2 = <H_A G' W>, the second-order term of D_1 (a.u.)",
-               "rule": apply_rule_s2(rows), "rows": rows}
+               "rule": (apply_rule_s2b if args.rule == "b" else apply_rule_s2)(rows), "rows": rows}
         pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps(out["rule"], indent=1))
     elif args.rows:
