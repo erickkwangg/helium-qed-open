@@ -1,0 +1,13 @@
+{
+ "state": "2^3S",
+ "quantity": "D_1, the 1/k constant of the large-k expansion of k P_L1 (a.u.)",
+ "rule": {
+  "label": "estimate; rule D1c of el1_d1.py: YPP18's D_1 with rule S2d's S_2",
+  "guards": {
+   "S2": "its rule gave no value"
+  },
+  "guards_pass": false,
+  "value": null,
+  "u": null
+ }
+}
