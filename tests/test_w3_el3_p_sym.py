@@ -1,0 +1,119 @@
+"""W3 run 16: the symmetric source of P_L3 of 2^3P on its three families of intermediate states
+(helium/w3/el3_p_sym.py). Diagnostics only: no response, no value of E_L3, no published number."""
+import json
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+for sub in ("helium/w3", "helium/wavefunctions", "helium/w2"):
+    sys.path.insert(0, str(ROOT / sub))
+import el3_p_sym as es  # noqa: E402
+import odd_states as od  # noqa: E402
+
+ROWS = ROOT / "helium" / "w3" / "el3_p_sym_rows"
+
+
+def _random_x(n=7, seed=3):
+    rng = np.random.default_rng(seed)
+    X = rng.normal(size=(n, 3, 3, 3))
+    X = (X + X.transpose(0, 2, 1, 3)) / 2
+    return X - np.einsum("ij,nk->nijk", np.eye(3), np.einsum("nllk->nk", X)) / 3
+
+
+def test_the_three_parts_rebuild_the_tensor_and_carry_the_factors_20_3_6_1():
+    """Numerically, on random tensors that are symmetric and traceless in (i, j): identity `30` (checked in
+    SymPy in el3_p_identity.py) and the norms with the factors of rank3_norms."""
+    X = _random_x()
+    T1, T2, T3 = es.parts(X)
+    assert np.max(np.abs(es.rebuild(T1, T2, T3) - X)) < 1e-14
+    n0 = np.einsum("nijk,nijk->n", X, X)
+    n1, n2, n3 = (np.einsum("nc,nc->n", t.reshape(7, -1), t.reshape(7, -1)) for t in (T1, T2, T3))
+    assert np.max(np.abs(n0 - es.FACTOR["Po"] * n1 - es.FACTOR["Do"] * n2 - es.FACTOR["Fo"] * n3)) < 1e-13
+    assert min(n1.min(), n2.min(), n3.min()) > 1e-3
+    # T2 is symmetric and traceless; T3 is symmetric in every pair and traceless
+    assert np.max(np.abs(T2 - T2.transpose(0, 2, 1))) < 1e-15 and np.max(np.abs(np.einsum("nii->n", T2))) < 1e-15
+    assert np.max(np.abs(T3 - T3.transpose(0, 2, 1, 3))) < 1e-15
+    assert np.max(np.abs(T3 - T3.transpose(0, 1, 3, 2))) < 1e-15
+    assert np.max(np.abs(np.einsum("nllk->nk", T3))) < 1e-15
+
+
+def test_the_parts_are_orthogonal_to_the_other_families_tensors():
+    """A 3F^o basis tensor contracted with X sees only T^ijk; a wrong split would show here."""
+    X = _random_x(4, seed=5)
+    T1, T2, T3 = es.parts(X)
+    rng = np.random.default_rng(8)
+    x1, x2 = rng.normal(size=(4, 3)), rng.normal(size=(4, 3))
+    for kind in ("111", "112", "122", "222"):
+        t = es.tensor_at(kind, x1, x2)
+        assert t.shape == (4, 27)
+        assert np.max(np.abs(np.einsum("nc,nc->n", t, X.reshape(4, 27))
+                             - np.einsum("nc,nc->n", t, T3.reshape(4, 27)))) < 1e-12
+    for kind in ("n1", "n2"):
+        assert es.tensor_at(kind, x1, x2).shape == (4, 9)
+
+
+def _rows():
+    return {p.name: json.loads(p.read_text()) for p in sorted(ROWS.glob("*.json"))}
+
+
+def test_stored_closure_rows():
+    """Odd families: each closure of <t|t> lies below the directly integrated norm of its part and holds most
+    of it, and grows with the basis. Even families: the closure of <w|d> is near its part. The parts add up to
+    the totals. The moments formed here are those of el3_p_a3.py's stored smoke row (the same state and order)."""
+    rows = _rows()
+    assert len(rows) >= 3
+    odd, even = tuple(es.FACTOR), es.EVEN
+    for name, row in rows.items():
+        assert abs(row["norm_check"]) < 1e-5, name
+        assert row["split_error"] < 1e-12, name
+        assert abs(row["L2"] - 2) < 1e-10, name
+        for key, fams in [(k, odd) for k in es.SYMMETRIC_PAIRS] + [(k, even) for k in es.VECTOR_PAIRS]:
+            total = sum(row["families"][f]["direct"][key] for f in fams)
+            assert abs(total - row["total"][key]) < 1e-10 * abs(row["total"][key]), (name, key)
+        for fam in odd:
+            d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
+            assert 0.9 * d["tt"] < c["tt"] < d["tt"] * (1 + 1e-6), (name, fam)
+            assert 0 < c["SS"] < d["SS"], (name, fam)
+        for fam in even:
+            d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
+            assert abs(c["wd"] - d["wd"]) < 0.05 * abs(d["wd"]), (name, fam)
+        assert abs(row["closure_total"]["tt"] / row["total"]["tt"] - 1) < 0.01, name
+        assert abs(row["closure_total"]["wd"] / row["total"]["wd"] - 1) < 0.005, name
+    same = [r for _, r in sorted((r["omega"], r) for r in rows.values() if r["omega_state"] == 4 and r["order"] == 8)]
+    assert len(same) >= 2
+    for small, large in zip(same, same[1:]):
+        for fam in odd:
+            for key in ("tt", "SS"):
+                assert large["families"][fam]["closure"][key] > small["families"][fam]["closure"][key], (fam, key)
+        for const in ("G3", "F3", "A3"):
+            gap = lambda r: abs(r["constants_closure"][const] - r["constants_direct"][const])     # noqa: E731
+            assert gap(large) < gap(small), const
+    # the direct moments against el3_p_a3.py's smoke row (Omega = 4, order 8): F_3 minus rule F3's value
+    import el3_p_a3
+    f3_rule = json.loads((ROOT / "helium" / "w3" / "el3_f3.json").read_text())["2^3P"]["F3"]["value"]
+    for row in same:
+        assert abs(row["constants_direct"]["F3"] - float(f3_rule) - el3_p_a3.SMOKE["F3"]) < 1e-9
+
+
+@pytest.mark.slow
+def test_exact_overlap_matrices_against_quadrature():
+    """The full contraction of the overlap by quadrature equals 2 pi^2 c times the stored exact matrix, c = 3
+    (3P^o, pstate.py's one component), 1 (3D^o), 1 (3F^o): the exchange signs and the contraction convention."""
+    cases = {"Po": [("1", f) for f in es.pstate_set(1, "3/5", "2")],
+             "Do": od.odd_set(1, "3/5", "2", "n1") + od.odd_set(1, "2", "3/5", "n1"),
+             "Fo": od.odd_set(1, "3/5", "2", "111") + od.odd_set(1, "2", "3/5", "112")}
+    for family, basis in cases.items():
+        assert es.gram_check(family, basis, order=6) < 1e-4, family
+
+
+@pytest.mark.slow
+def test_a_small_closure_row_end_to_end():
+    row = es.closure_row(4, 1, order=6)
+    for fam in es.FACTOR:
+        d, c = row["families"][fam]["direct"], row["families"][fam]["closure"]
+        assert 0.6 * d["tt"] < c["tt"] < d["tt"], fam
+    assert abs(sum(row["families"][f]["direct"]["tt"] for f in es.FACTOR) - row["total"]["tt"]) < 1e-10
+    assert abs(row["norm_check"]) < 1e-5
