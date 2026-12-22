@@ -130,3 +130,17 @@ def test_d1_first_order_one_electron_limit():
         got = el1_d1.d1_assemble(-Zs**2 / 2, Zs, q, sp.log(2), e4, -3 * Zs**5 / 2, electrons=1)
         want = hel.constants(Z)[1]["D"]
         assert sp.simplify(sp.expand_log(got - want, force=True)) == 0
+
+
+def test_rule_d1_stored_outcome():
+    """Rule D1's stored outcome (el1_d1_23S.json) is what helium_d1 gives from the stored inputs; its parts add up
+    to the value; u is the sum of its budget; the S_2 term of the budget is 2 Z u(S_2). No published value."""
+    stored = json.loads((pathlib.Path(el1_d1.__file__).resolve().parent / "el1_d1_23S.json").read_text())["rule"]
+    again = el1_d1.helium_d1()
+    assert again["guards_pass"] and stored["guards_pass"]
+    assert again["value"] == pytest.approx(stored["value"], rel=1e-13)
+    assert again["u"] == pytest.approx(stored["u"], rel=1e-9)
+    assert sum(stored["parts"].values()) == pytest.approx(stored["value"], rel=1e-13)
+    assert sum(stored["budget"].values()) == pytest.approx(stored["u"], rel=1e-12)
+    assert stored["budget"]["S2"] == pytest.approx(4 * stored["inputs"]["S2"]["u"], rel=1e-6)
+    assert set(stored["inputs"]) == set(el1_d1.D1_INPUTS) | {"E", "E4", "S2"}
