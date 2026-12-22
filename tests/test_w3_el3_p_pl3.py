@@ -380,6 +380,13 @@ def test_stored_bulk_steps_of_run_19_add_weight_and_never_take_it_away():
     # run 18's reading of the 3F^o step, and the next step of the same direction
     assert abs(by["S6_Fo_bulk4_dp35_T4"]["dkPt"][-1] + 1.35e-4) < 2e-6
     assert by["S6_Fo_bulk5_dp35_T4"]["dkPt"][-1] < by["S6_Fo_bulk4_dp35_T4"]["dkPt"][-1] < 0
+    # the second pair of 3F^o: each row holds the one before, so the weight grows with the power
+    chain = [by[n]["dclosure"] for n in ("S6_Fo_dp35_T4_b55_4", "S6_Fo_dp35_T4_b55_6", "S6_Fo_dp35_T4_b55_8") if n in by]
+    assert len(chain) >= 2 and all(b < a < 0 for a, b in zip(chain, chain[1:]))
+    if "S10_Fo_dp35_T4_b55_8" in by:
+        assert by["S10_Fo_dp35_T4_b55_8"]["dclosure"] < by["S10_Fo_dp35_T4_b55_6"]["dclosure"] < 0
+    # the same family at the states Omega = 6 and 10: the same step
+    assert abs(by["S10_Fo_dp35_T4_b55_6"]["dkPt"][-1] / by["S6_Fo_dp35_T4_b55_6"]["dkPt"][-1] - 1) < 5e-3
 
 
 def test_add_sums_everything_but_the_split_error():

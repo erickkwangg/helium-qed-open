@@ -41,6 +41,8 @@ PAIRS = [
     ("Fo", "S6_Fo_dp35_T4", "S6_Fo_dp35_T4_b55_111_6"),        # (5/2, 5/2): the kind 111 (f, s), powers 4 to 6
     ("Fo", "S6_Fo_dp35_T4", "S6_Fo_dp35_T4_b55_6"),            # (5/2, 5/2): both kinds, powers 4 to 6
     ("Fo", "S10_PoDoFo_dp35", "S10_Fo_dp35_T4_b55_6"),         # the same with the state at Omega = 10
+    ("Fo", "S6_Fo_dp35_T4", "S6_Fo_dp35_T4_b55_8"),            # (5/2, 5/2): both kinds, powers 4 to 8 (addendum)
+    ("Fo", "S10_PoDoFo_dp35", "S10_Fo_dp35_T4_b55_8"),         # the same with the state at Omega = 10 (addendum)
     ("Po", "S6_Po_dp35_T4", "S6_Po_bulk5_dp35_T4"),
     ("Po", "S6_Po_dp35_T4", "S6_Po_dp35_T4_b1s6"),             # (3/5, 2): the s wave on 2, the p wave on 3/5, powers 4 to 6
     ("Po", "S6_Po_dp35_T4", "S6_Po_dp35_T4_b55_6"),            # (5/2, 5/2): powers 4 to 6
@@ -163,6 +165,7 @@ def main():
                ["S6_Do_dp35_T2_b55_6", "S6_Fo_dp35_T4_b55_6", "S6_Po_dp35_T4_b55_6"]),
               ("state Omega = 10, run 18's selected families", "S10_O3_sel_merged", []),
               ("state Omega = 10, with (5/2, 5/2) to 6 in 3F^o", "S10_O3_sel_merged", ["S10_Fo_dp35_T4_b55_6"]),
+              ("state Omega = 10, with (5/2, 5/2) to 8 in 3F^o (addendum)", "S10_O3_sel_merged", ["S10_Fo_dp35_T4_b55_8"]),
               ("state Omega = 12, run 18's selected families", "S12_O3_sel_merged", [])]
     L += ["Part 2. The offset on whole rows: kPt - (large-k form with our constants) - rho w_H (pointwise; no fit).",
           "%-72s" % "row" + "".join("%11g" % k for k in KOFF)]

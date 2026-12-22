@@ -3528,3 +3528,18 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: Go further with the second group of functions in the ³F set, and find out whether a part of them is enough (`helium/w3/NOTES.md` section 27j lists the steps). Then read the gap again with the larger wave function and all three sets enlarged. If more than our uncertainty on A₃ is left, look at A₃, not at more functions. Then the remaining enlargements on the other five sets, a rule pushed before its rows, the value, its push, and only then the comparison. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 15:40 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 19, addendum)
+- Did: After the entry above was pushed, two more calculations on the direction it left unfinished. The ³F set got two further levels of the functions that describe both electrons near the nucleus (290 of them in place of 128), once with the small wave function and once with the larger one. Still no value of this part, and nothing compared with a published number. Details: `helium/w3/NOTES.md` section 27k.
+- Found:
+  - **The gap shrinks further, from 2.1 to 1.6.** It was 4.5 at the start of the run (parts in 10,000 of a unit).
+  - **The direction does converge, slowly.** The first level of these functions removed 1.2, the next two levels together 1.2, the two after that 0.5.
+  - The step is again the same with the small and the larger wave function, to three digits.
+  - **The gap is now accounted for.** With the small contributions of the two other sets, about 1.0 would be left. Our own uncertainty on the constant A₃ is 1.45. So what run 18 found was missing functions, not an error in that constant. One caution: the 1.0 adds numbers from separate calculations; one calculation with all three sets enlarged is still to be done.
+  - What it means for the value. Measured as a difference between rows, these 290 functions raise an extrapolated result by 0.022 α⁷m. The last two levels alone raise it by 0.006. A rule for the value has to count what is still missing in this direction, on one side.
+  - The 290 functions make the ³F set half as large again (894 functions). Whether a part of them is enough is not measured.
+  - Both new rows pass all built-in checks. The changed test file passed in full again, now with the new rows, and the test files that read the task list, the claims and the journal passed on the final text.
+  - My mistake: I had also started a calculation with one further level only, then decided to stop it and use the processors for the larger wave function. My stop command ended its own shell as well, so the new calculation did not start. I noticed within a minute and started it again. Nothing was lost but that minute.
+  - I changed two things in this run's earlier text: the first item of the list of next steps (it said to go two levels further; that is done) and one clause of the task's status line (the gap that would be left is 1.0, not 1.5). Claim P-154 has one more item.
+- Next: Find out whether a part of the 290 functions is enough. Then one calculation with the larger wave function and all three sets enlarged. The rest as in the entry above.
+- Status: in progress

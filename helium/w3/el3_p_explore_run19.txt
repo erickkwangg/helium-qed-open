@@ -55,6 +55,16 @@ Fo: S10_PoDoFo_dp35 -> S10_Fo_dp35_T4_b55_6 (604 -> 732 functions; bulk selectio
    change of kPt:  -8.50e-06  -3.32e-05  -7.68e-05  -1.50e-04  -2.01e-04  -2.26e-04  -2.37e-04  -2.38e-04    k_half = 60.6
    change of the family's part of the closure of A_3: -2.389e-04
    lowest omega 0.104453 -> 0.103786; low integral at K = 3000 -0.14033; fitted limit +0.01571 (LW on G9), -0.40876 (L on M); check 3 2.1e-10; 552 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b55_8 (604 -> 894 functions; bulk selection [['5/2', '5/2', 'any:any:8']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -8.93e-06  -3.59e-05  -8.49e-05  -1.72e-04  -2.38e-04  -2.72e-04  -2.88e-04  -2.90e-04    k_half = 69.2
+   change of the family's part of the closure of A_3: -2.908e-04
+   lowest omega 0.104453 -> 0.103366; low integral at K = 3000 -0.16893; fitted limit +0.02158 (LW on G9), -0.49380 (L on M); check 3 4.6e-10; 596 s
+Fo: S10_PoDoFo_dp35 -> S10_Fo_dp35_T4_b55_8 (604 -> 894 functions; bulk selection [['5/2', '5/2', 'any:any:8']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -8.93e-06  -3.59e-05  -8.49e-05  -1.72e-04  -2.38e-04  -2.72e-04  -2.88e-04  -2.89e-04    k_half = 69.2
+   change of the family's part of the closure of A_3: -2.907e-04
+   lowest omega 0.104453 -> 0.103366; low integral at K = 3000 -0.16887; fitted limit +0.02157 (LW on G9), -0.49362 (L on M); check 3 4.6e-10; 579 s
 Po: S6_Po_dp35_T4 -> S6_Po_bulk5_dp35_T4 (456 -> 564 functions; bulk Omega 3 -> 5)
    k:                      1         10         30        100        300       1000      10000     100000
    change of kPt:  -1.69e-05  -3.32e-05  -3.38e-05  -3.60e-05  -3.72e-05  -3.75e-05  -3.73e-05  -3.71e-05    k_half = 1.13
@@ -105,4 +115,5 @@ state Omega = 6, with (5/2, 5/2) to 6 in 3F^o                              2.49e
 state Omega = 6, with (5/2, 5/2) to 6 in 3F^o, 3D^o, 3P^o                  2.01e-04   3.71e-06  -5.86e-05  -1.30e-04  -2.03e-04  -2.50e-04  -2.80e-04
 state Omega = 10, run 18's selected families                               4.31e-04   3.49e-04   4.10e-04   4.37e-04   4.47e-04   4.50e-04   4.56e-04
 state Omega = 10, with (5/2, 5/2) to 6 in 3F^o                             2.81e-04   1.48e-04   1.84e-04   2.03e-04   2.10e-04   2.12e-04   2.18e-04
+state Omega = 10, with (5/2, 5/2) to 8 in 3F^o (addendum)                  2.58e-04   1.11e-04   1.38e-04   1.53e-04   1.59e-04   1.61e-04   1.67e-04
 state Omega = 12, run 18's selected families                               4.31e-04   3.50e-04   4.14e-04   4.44e-04   4.57e-04   4.63e-04   4.70e-04
