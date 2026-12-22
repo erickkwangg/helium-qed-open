@@ -8,6 +8,12 @@ lam = 1.01 (Z' = 1.9901): exact E = -1023.970231
     L on hi  E = -1023.970846   E - exact = -0.0006   p = +17.061   largest residual 3.2e-06
     spread of the four variants 0.0044; est (L on M) - exact = -0.0011; E0(K) - exact at K = 200, 1000, 2000: -1.0087, -0.4886, -0.3538
     check C5's fit, fit - exact: J = 7: A -1.1e-05, B +0.0031, C -0.1032, D +0.8108 (k^-3/2 coefficient +31.2);  J = 6: D -1.7232
+    with the linear term: LW on G9   E - exact = -0.0025   m = +0.00014 (exact 0)   largest residual 6.8e-06
+    with the linear term: QW on G9   E - exact = -0.0096   m = +0.00058 (exact 0)   largest residual 2.8e-05
+    with the linear term: LW on M    E - exact = -0.0024   m = +0.00016 (exact 0)   largest residual 1.4e-06
+    with the linear term: LW on hi   E - exact = -0.0014   m = +0.00006 (exact 0)   largest residual 7.0e-07
+    with the linear term: LW on wide E - exact = -0.0011   m = +0.00003 (exact 0)   largest residual 1.5e-06
+    with the linear term: spread of the five variants 0.0085
 lam = 1.02 (Z' = 1.9803): exact E = -991.927731
     L on M   E = -991.929856   E - exact = -0.0021   p = +32.861   largest residual 1.2e-05
     Q on M   E = -991.937417   E - exact = -0.0097   p = +31.720   largest residual 6.2e-05
@@ -15,6 +21,12 @@ lam = 1.02 (Z' = 1.9803): exact E = -991.927731
     L on hi  E = -991.928915   E - exact = -0.0012   p = +32.967   largest residual 6.2e-06
     spread of the four variants 0.0085; est (L on M) - exact = -0.0021; E0(K) - exact at K = 200, 1000, 2000: -1.9496, -0.9443, -0.6837
     check C5's fit, fit - exact: J = 7: A -2.0e-05, B +0.0060, C -0.1990, D +1.5625 (k^-3/2 coefficient +60.3);  J = 6: D -3.3412
+    with the linear term: LW on G9   E - exact = -0.0047   m = +0.00027 (exact 0)   largest residual 1.3e-05
+    with the linear term: QW on G9   E - exact = -0.0186   m = +0.00111 (exact 0)   largest residual 5.4e-05
+    with the linear term: LW on M    E - exact = -0.0047   m = +0.00030 (exact 0)   largest residual 2.8e-06
+    with the linear term: LW on hi   E - exact = -0.0027   m = +0.00012 (exact 0)   largest residual 1.3e-06
+    with the linear term: LW on wide E - exact = -0.0021   m = +0.00007 (exact 0)   largest residual 2.9e-06
+    with the linear term: spread of the five variants 0.0165
 lam = 0.98 (Z' = 2.0203): exact E = -1128.646828
     L on M   E = -1128.644344   E - exact = +0.0025   p = -37.794   largest residual 1.4e-05
     Q on M   E = -1128.635581   E - exact = +0.0112   p = -36.471   largest residual 7.1e-05
@@ -22,6 +34,12 @@ lam = 0.98 (Z' = 2.0203): exact E = -1128.646828
     L on hi  E = -1128.645444   E - exact = +0.0014   p = -37.917   largest residual 7.2e-06
     spread of the four variants 0.0099; est (L on M) - exact = +0.0025; E0(K) - exact at K = 200, 1000, 2000: +2.2398, +1.0854, +0.7860
     check C5's fit, fit - exact: J = 7: A +2.4e-05, B -0.0070, C +0.2312, D -1.8165 (k^-3/2 coefficient -69.1);  J = 6: D +3.7882
+    with the linear term: LW on G9   E - exact = +0.0055   m = -0.00031 (exact 0)   largest residual 1.5e-05
+    with the linear term: QW on G9   E - exact = +0.0215   m = -0.00129 (exact 0)   largest residual 6.3e-05
+    with the linear term: LW on M    E - exact = +0.0054   m = -0.00035 (exact 0)   largest residual 3.2e-06
+    with the linear term: LW on hi   E - exact = +0.0032   m = -0.00014 (exact 0)   largest residual 1.6e-06
+    with the linear term: LW on wide E - exact = +0.0024   m = -0.00008 (exact 0)   largest residual 3.4e-06
+    with the linear term: spread of the five variants 0.0191
 lam = 1.05 (Z' = 1.9518): exact E = -903.376502
     L on M   E = -903.381249   E - exact = -0.0047   p = +74.236   largest residual 2.7e-05
     Q on M   E = -903.398235   E - exact = -0.0217   p = +71.673   largest residual 1.4e-04
@@ -29,3 +47,9 @@ lam = 1.05 (Z' = 1.9518): exact E = -903.376502
     L on hi  E = -903.379145   E - exact = -0.0026   p = +74.471   largest residual 1.4e-05
     spread of the four variants 0.0191; est (L on M) - exact = -0.0047; E0(K) - exact at K = 200, 1000, 2000: -4.4077, -2.1341, -1.5451
     check C5's fit, fit - exact: J = 7: A -4.6e-05, B +0.0135, C -0.4461, D +3.5028 (k^-3/2 coefficient +136.5);  J = 6: D -7.6242
+    with the linear term: LW on G9   E - exact = -0.0106   m = +0.00060 (exact 0)   largest residual 2.9e-05
+    with the linear term: QW on G9   E - exact = -0.0416   m = +0.00249 (exact 0)   largest residual 1.2e-04
+    with the linear term: LW on M    E - exact = -0.0104   m = +0.00067 (exact 0)   largest residual 6.2e-06
+    with the linear term: LW on hi   E - exact = -0.0060   m = +0.00026 (exact 0)   largest residual 3.0e-06
+    with the linear term: LW on wide E - exact = -0.0047   m = +0.00015 (exact 0)   largest residual 6.6e-06
+    with the linear term: spread of the five variants 0.0370

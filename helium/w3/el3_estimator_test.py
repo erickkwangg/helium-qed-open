@@ -20,7 +20,12 @@ shape that the one-electron expansion in 1/sqrt k produces.
 
 Also: check C5's fit (el3_rule.c5's seven terms on 24 points in [100, 2000]) applied to
 kPt_lam - rho' kPt_H, whose A, B, C, D differences are known exactly.
+
+Added for rule E3b (el3_rule_b.py): the forms with a linear term m K/1000 (LW, QW) on that rule's grids. No weight
+is missing in this case, so the exact m is zero and the error shows what the extra parameter costs. The numbers
+rule E3b reads are written to el3_estimator_test.json.
 """
+import json
 import math
 import pathlib
 import sys
@@ -30,6 +35,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import el3_rule  # noqa: E402
+import el3_rule_b  # noqa: E402
 import el3_tail  # noqa: E402
 
 PREF = el3_tail.C3PREF
@@ -58,6 +64,16 @@ def fits(lam):
     return out
 
 
+def fits_w(lam):
+    """Rule E3b's forms (with the linear term) on its grids."""
+    out = {}
+    for grid, form in (("G9", "LW"), ("G9", "QW"), ("M", "LW"), ("hi", "LW"), ("wide", "LW")):
+        Ks = el3_rule_b.GRIDS[grid]
+        E, coef, res = el3_rule_b.fit_w(Ks, [e0(lam, K) for K in Ks], form)
+        out[f"{form} on {grid}"] = (E, coef[4], max(abs(v) for v in res))
+    return out
+
+
 def c5(lam, drop_last=False):
     h = el3_tail.hydrogen_constants()
     ks = np.geomspace(100, 2000, 24)
@@ -77,6 +93,7 @@ def c5(lam, drop_last=False):
 def main():
     L = ["W3 run 7: the estimator of rules E3a/E3b and check C5's fit on an exactly known one-electron case (estimates)",
          "lam = 4/Z'^2; 'helium' = the 1s state of charge Z', its tail model = He+(1s) scaled by rho' = lam^-5/2", ""]
+    store = {}
     for lam in (1.01, 1.02, 0.98, 1.05):
         ex = exact_e(lam)
         f = fits(lam)
@@ -90,9 +107,18 @@ def main():
         d6, c6 = c5(lam, drop_last=True)
         L.append("    check C5's fit, fit - exact: J = 7: A %+.1e, B %+.4f, C %+.4f, D %+.4f (k^-3/2 coefficient %+.1f);  J = 6: D %+.4f"
                  % (*d7, c7, d6[3]))
+        fw = fits_w(lam)
+        for k, (e, m, res) in fw.items():
+            L.append("    with the linear term: %-10s E - exact = %+.4f   m = %+.5f (exact 0)   largest residual %.1e" % (k, e - ex, m, res))
+        wv = [v[0] for v in fw.values()]
+        L.append("    with the linear term: spread of the five variants %.4f" % (max(wv) - min(wv)))
+        store["%.2f" % lam] = {"exact": ex, "L on M minus exact": f["L on M"][0] - ex, "LW on G9 minus exact": fw["LW on G9"][0] - ex,
+                               "W variants minus exact": {k: v[0] - ex for k, v in fw.items()},
+                               "c5_joint_fit_minus_exact_ABCD": d7, "c5_six_terms_D": d6[3], "c5_k32_coefficient": c7}
     text = "\n".join(L) + "\n"
     print(text)
     (HERE / "el3_estimator_test.txt").write_text(text)
+    (HERE / "el3_estimator_test.json").write_text(json.dumps(store, indent=1) + "\n")
 
 
 if __name__ == "__main__":

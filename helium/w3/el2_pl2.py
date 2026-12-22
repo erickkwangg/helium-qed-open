@@ -169,7 +169,7 @@ def build(args):
     if args.rung:                     # run 4 (exploratory): any further rungs, sorted into the ladder
         ladder = sorted(set(ladder) | set(args.rung), key=lambda k: float(eval(k)))
     spectators = ("4/5", "5/2") + tuple(args.spectator)
-    pb = family_basis(args.omega_p, ladder, args.amax, args.cmax, spectators, args.xchannel)
+    pb = family_basis(args.omega_p, ladder, args.amax, args.cmax, spectators, args.xchannel, bulk44=args.bulk44)
     N = len(pb)
     print(f"2^3S Omega_S = {args.omega_s} (N = {len(st.basis)}), 3P basis Omega_P = {args.omega_p}, ladder to {ladder[-1]}, "
           f"a <= {args.amax}, c <= {args.cmax}: N = {N}", flush=True)
@@ -205,7 +205,7 @@ def build(args):
     row = {"label": "convergence data (estimates); no value of E_L2",
            "omega_s": args.omega_s, "N_S": len(st.basis), "E": float(st.energy.mid()), "s": s,
            "omega_p": args.omega_p, "ladder": ladder, "amax": args.amax, "cmax": args.cmax, "N_P": N,
-           "spectators": list(spectators), "xchannel": bool(args.xchannel),
+           "spectators": list(spectators), "xchannel": bool(args.xchannel), "bulk44": args.bulk44,
            "order": args.order, "points": vec["points"], "reach": args.reach,
            "delta_sum_4pi": 2 * float(st.Q1().mid()),
            "check1_b_quadrature_error": b_err,
@@ -309,6 +309,8 @@ def main():
     b.add_argument("--rung", action="append", default=[], help="one more rung, e.g. 7/2 (run 4, exploratory)")
     b.add_argument("--spectator", action="append", default=[], help="one more spectator exponent (run 4, exploratory)")
     b.add_argument("--xchannel", action="store_true", help="the steep pairs in the other order too (run 4, exploratory)")
+    b.add_argument("--bulk44", type=int, help="also the bulk set with the state's second exponent pair (4, 4), to this Omega "
+                                              "(W3 run 7, exploratory)")
     b.add_argument("--amax", type=int, default=1)
     b.add_argument("--cmax", type=int, default=1)
     b.add_argument("--order", type=int, default=8)
