@@ -191,3 +191,18 @@ def test_steep_rungs_complete_the_new_families_and_not_yet_the_p_odd_family():
         f = row["families"][fam]
         assert low < f["closure"]["uv"] / f["direct"]["uv"] < 1, fam
     assert abs(row["closure_total"]["wd"] / row["total"]["wd"] - 1) < 1e-5
+
+
+def test_the_reference_state_carries_no_weight_in_the_p_odd_part():
+    """Stored output of `el3_p_sym.py refweight`: the 2^3P state itself, the pseudostate at omega = 0 of the
+    3P^o family, has a vanishing weight in t and in S, falling with the state's own error."""
+    rows = json.loads((ROOT / "helium" / "w3" / "el3_p_sym_refweight.json").read_text())
+    by = {r["omega_state"]: r for r in rows}
+    for r in rows:
+        assert r["weight_t"] < 1e-12 * r["part_tt"]
+        assert r["weight_S"] < 1e-8 * r["part_SS"]
+        assert abs(r["part_tt"] - 0.70903) < 2e-5
+    assert by[6]["weight_S"] < by[4]["weight_S"]
+    # the same part of <t|t> as in the closure rows
+    row = _rows()["S4_O4_n8.json"]
+    assert abs(by[4]["part_tt"] - row["families"]["Po"]["direct"]["tt"]) < 1e-9

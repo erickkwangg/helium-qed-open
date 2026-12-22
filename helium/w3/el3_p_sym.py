@@ -37,6 +37,9 @@ with the repulsion on the state it is meant for.
 `gram_check` compares the exact overlap matrix of a small basis with the same contraction done by quadrature.
 
     python helium/w3/el3_p_sym.py closure --omega-state 4 --omega 3 --order 8
+    python helium/w3/el3_p_sym.py closure --omega-state 4 --omega 3 --order 8 --rungs 5 10 20 40 80 160 --rung-omega 1
+    python helium/w3/el3_p_sym.py refweight --omega-states 4 6 --out helium/w3/el3_p_sym_refweight.json
+The rows of one family alone (S4_O*_n8_rungs_Po_r*.json) were made with closure_row(..., families=("Po",), rungs=..., rung_omega=...).
 """
 import argparse
 import json
@@ -373,9 +376,47 @@ def closure_row(omega_state, omega, order=8, workers=1, limit=None, pairs=(("3/5
     return out
 
 
+def reference_weight(omega_state, order=8, chunk=20000):
+    """The weight of the reference state itself in the 3P^o part of the sources t and S. The 3P^o family holds
+    the 2^3P state, a pseudostate at omega = 0; for an exact state <psi_i|T^i[t]> and <psi_i|T^i[S]> vanish.
+    Returns the two overlaps over the norm, and (20/3) times their squares beside the 3P^o parts of <t|t> and
+    <S|S> (direct integrals)."""
+    from states import solve_state
+    state = solve_state("2^3P", omega_state)
+    ev = Evaluator2(state.float_coefficients())
+    r1, r2, r, wq, *_ = qd.symmetric_rule(order)
+    acc = dict.fromkeys(("norm", "t", "S", "tt", "SS"), 0.0)
+    for s in range(0, r1.size, chunk):
+        sl = slice(s, s + chunk)
+        psi, grad, hess = cartesian_derivatives(ev, "P", r1[sl], r2[sl], r[sl])
+        x1, x2, _ = qd.frame(r1[sl], r2[sl], r[sl])
+        dV = el3_a3.potential_gradients(x1, x2)
+        n = x1.shape[0]
+        Xt, XS = np.zeros((n, 3, 3, 3)), np.zeros((n, 3, 3, 3))
+        for m in range(3):
+            t, S, *_ = el3_a3.pieces(psi[:, m], grad[:, m], hess[:, m], x1, x2, *dV)
+            Xt[:, :, :, m], XS[:, :, :, m] = t, S
+        T1t, T1S = parts(Xt)[0], parts(XS)[0]
+        ww = wq[sl]
+        acc["norm"] += float(np.sum(ww * np.einsum("nm,nm->n", psi, psi)))
+        acc["t"] += float(np.sum(ww * np.einsum("ni,ni->n", psi, T1t)))
+        acc["S"] += float(np.sum(ww * np.einsum("ni,ni->n", psi, T1S)))
+        acc["tt"] += float(np.sum(ww * np.einsum("ni,ni->n", T1t, T1t)))
+        acc["SS"] += float(np.sum(ww * np.einsum("ni,ni->n", T1S, T1S)))
+    N = acc["norm"]
+    return {"omega_state": omega_state, "order": order, "points": int(r1.size),
+            "overlap_t": acc["t"] / N, "overlap_S": acc["S"] / N,
+            "weight_t": FACTOR["Po"] * (acc["t"] / N) ** 2, "part_tt": FACTOR["Po"] * acc["tt"] / N,
+            "weight_S": FACTOR["Po"] * (acc["S"] / N) ** 2, "part_SS": FACTOR["Po"] * acc["SS"] / N}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    w = sub.add_parser("refweight")
+    w.add_argument("--omega-states", type=int, nargs="+", default=[4, 6])
+    w.add_argument("--order", type=int, default=8)
+    w.add_argument("--out")
     c = sub.add_parser("closure")
     c.add_argument("--omega-state", type=int, default=4)
     c.add_argument("--omega", type=int, default=3)
@@ -385,6 +426,12 @@ def main():
     c.add_argument("--rung-omega", type=int, default=1)
     c.add_argument("--out")
     args = ap.parse_args()
+    if args.cmd == "refweight":
+        rows = [reference_weight(om, args.order) for om in args.omega_states]
+        print(json.dumps(rows, indent=1))
+        if args.out:
+            pathlib.Path(args.out).write_text(json.dumps(rows, indent=1) + "\n")
+        return
     row = closure_row(args.omega_state, args.omega, args.order, args.workers, rungs=tuple(args.rungs),
                       rung_omega=args.rung_omega)
     print(json.dumps(row, indent=1))
