@@ -2496,7 +2496,7 @@ Step 4, E_L3 of 2³P. The lead is **not blind**: the published E_L3 of 2³P is p
 | 4 | 70 | 10 | −2.7 × 10⁻¹¹ | −3.4 × 10⁻⁸ | 0.052 44 | 5.18 × 10⁻⁴ |
 | 6 | 168 | 8 | −9.2 × 10⁻⁹ | −2.6 × 10⁻⁶ | 0.017 11 | 1.33 × 10⁻⁴ |
 
-- The new guard falls by 70 per step of the order: the typed g is right, and what is left is the quadrature. The other guards (⟨χ|ψ⟩, ⟨Dχ·Dψ⟩, ⟨Q_Y⟩, ⟨P²⟩ against the exact matrices) are at most 3 × 10⁻⁸ at order 8 and 6 × 10⁻¹¹ at order 10; the last two confirm the matrix 2T + 2 p₁·p₂.
+- The new guard falls by 70 per step of the order: the typed g is right, and what is left is the quadrature. The other guards (⟨χ|ψ⟩, ⟨Dχ·Dψ⟩, ⟨Q_Y⟩, ⟨P²⟩ against the exact matrices) are at most 3 × 10⁻⁸ at order 8 and 6 × 10⁻¹¹ at order 10; ⟨Dχ·Dψ⟩ and ⟨P²⟩ are the two that confirm the matrix 2T + 2 p₁·p₂ (this sentence first said "the last two", which named ⟨Q_Y⟩ in place of ⟨Dχ·Dψ⟩).
 - **The plain route is far off for a P state**: 0.017 at Ω = 6, against 6.7 × 10⁻⁶ for 2³S at the same Ω (16b). Run 8's multiplier takes off 99 % of that; the multiplier by part moves the result by a further 5.2 × 10⁻⁴ (Ω = 4) and 1.3 × 10⁻⁴ (Ω = 6). All three routes come together as the basis grows.
 - ⟨ψ|g⟩ of the multiplier by part is not an identity (g keeps the terms with (H − E) on each part, so it holds the state's own residual): −5.9 × 10⁻⁵ at Ω = 4, −4.2 × 10⁻⁶ at Ω = 6. Reported, not a guard.
 
