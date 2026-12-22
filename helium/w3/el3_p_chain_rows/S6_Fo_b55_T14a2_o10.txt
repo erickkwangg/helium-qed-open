@@ -1,0 +1,24 @@
+W3 run 20: nested selections of the Fo family's functions on the pair (5/2, 5/2),
+from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no
+value of E_L3, nothing compared with a published number.
+State 2^3P at Omega = 6 (168 functions); base family 604 functions (run 18's selection,
+spectators 3/5, 2; bulk sets at Omega = 3); superset 1198 functions (the pair with the rule any:any:14:2); the family's direct
+part of <S|S> is 64.309309. Build: vectors 220 s, matrices 0 s.
+Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the
+family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of
+(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and
+without (L on M).
+
+chain t (1198 functions; orthonormality 7e-57; 189 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:4:2:any           24  -7.168e-05  -1.034e-04  -1.083e-04    53.8   0.104350   -0.0643   +0.0063    -0.187
+  any:any:5:2:any           54  -1.180e-04  -1.747e-04  -1.837e-04      58   0.104241   -0.1086   +0.0115    -0.316
+  any:any:6:2:any           90  -1.422e-04  -2.170e-04  -2.293e-04    63.3   0.104150   -0.1347   +0.0155    -0.393
+  any:any:7:2:any          132  -1.581e-04  -2.466e-04  -2.616e-04    67.2   0.104120   -0.1531   +0.0188    -0.447
+  any:any:8:2:any          180  -1.674e-04  -2.663e-04  -2.836e-04    70.8   0.104065   -0.1653   +0.0214    -0.483
+  any:any:9:2:any          234  -1.731e-04  -2.797e-04  -2.988e-04    73.8   0.104013   -0.1735   +0.0236    -0.508
+  any:any:10:2:any         294  -1.773e-04  -2.899e-04  -3.107e-04    76.1   0.103975   -0.1799   +0.0254    -0.527
+  any:any:11:2:any         360  -1.800e-04  -2.972e-04  -3.193e-04    78.1   0.103949   -0.1844   +0.0269    -0.541
+  any:any:12:2:any         432  -1.821e-04  -3.029e-04  -3.262e-04    79.7   0.103924   -0.1880   +0.0282    -0.552
+  any:any:13:2:any         510  -1.834e-04  -3.070e-04  -3.313e-04      81   0.103886   -0.1905   +0.0293    -0.560
+  any:any:14:2:any         594  -1.844e-04  -3.103e-04  -3.355e-04    82.2   0.103848   -0.1926   +0.0302    -0.566

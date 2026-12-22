@@ -125,6 +125,40 @@ def chain_summary():
         out["order"] = {"dkPt": dk, "fitted": dfit, "dE0_3000": de0}
         L += ["", f"Quadrature order 8 against 10 on the 11 cuts with the cap 2 (the same exact matrices): the steps of kPt agree to",
               f"   {dk:.1e}, of the low integral at K = 3000 to {de0:.1e}, of the fitted limit to {dfit:.1e}."]
+    # the chains to total power 24 with caps on both electrons: where the two quadrature orders stop agreeing
+    for text, label in (("t", "powers of both electrons at most 2"), ("t:a<=1,b<=1", "powers of both electrons at most 1")):
+        a, b = chain("S6_Fo_b55_T24a2b2", text), chain("S6_Fo_b55_T24a2b2_o10", text)
+        if not (a and b):
+            continue
+        powers = [x["value"] for x in a["cuts"]]
+        f8, f10 = ([x["fitted_LW_G9"] for x in c["cuts"]] for c in (a, b))
+        w8, w10 = ([x["dkPt"][-1] for x in c["cuts"]] for c in (a, b))
+        n = [x["N"] - a["base"]["N"] for x in a["cuts"]]
+        step = [f8[0]] + [y - x for x, y in zip(f8, f8[1:])]
+        gap = [abs(x - y) for x, y in zip(f8, f10)]
+        # the cuts are read only as far as the two orders agree on the fitted limit to 5 % of the step of that power
+        clean = next((i for i, (g, st) in enumerate(zip(gap, step)) if g > 0.05 * abs(st)), len(powers))
+        tf = tails(step[:clean], powers[:clean])
+        tw = tails([w8[0]] + [y - x for x, y in zip(w8, w8[1:])][:clean - 1], powers[:clean])
+        out[("S6_Fo_b55_T24a2b2", text)] = {
+            "powers": powers, "functions": n, "fitted_8": f8, "fitted_10": f10, "weight_8": w8, "weight_10": w10,
+            "gap": gap, "clean_to": powers[clean - 1], "tail_fitted": tf, "tail_weight": tw}
+        L += ["", f"S6_Fo_b55_T24a2b2, chain {text}: {label}, total power 4 to 24, at quadrature orders 8 and 10",
+              "   power  functions  kPt at 1e5 (1e-4)   fitted limit, order 8   order 10   difference   step (order 8)"]
+        L += ["   %5d %9d %15.4f %19.6f %14.6f %12.1e %12.6f%s" % (
+            t, m, w * 1e4, x, y, g, st, "" if i < clean else "   not read")
+            for i, (t, m, w, x, y, g, st) in enumerate(zip(powers, n, w8, f8, f10, gap, step))]
+        L += [f"   The two orders agree to 5 % of the step up to power {powers[clean - 1]}; beyond it the difference grows by a factor of 4 to 5",
+              f"   per power and the cuts are not read. Last four steps read: mean ratio {tf['ratio']:.2f}; if the steps kept it, the powers",
+              f"   beyond {powers[clean - 1]} would add {tf['geometric']:+.4f} to the fitted limit ({tw['geometric'] * 1e4:+.2f}e-4 to the weight); if they fell like the power",
+              f"   -{tf['exponent']:.2f} of the total power, {tf['power_law']:+.4f} ({tw['power_law'] * 1e4:+.2f}e-4). Guesses, not measurements."]
+    a, b = chain("S6_Fo_b55_T24a2b2", "t"), chain("S6_Fo_b55_T24a2b2_p512", "t")
+    if a and b:
+        d = max(abs(x - y) for ca, cb in zip(a["cuts"], b["cuts"]) for x, y in zip(ca["dkPt"] + [ca["fitted_LW_G9"]], cb["dkPt"] + [cb["fitted_LW_G9"]]))
+        out["precision"] = d
+        L += ["", f"The same order-8 chain with the exact part at 512 bits in place of 256: every cut's readings change by at most {d:.1e}",
+              "   (the jump at the highest powers is not in the exact matrices or the Cholesky factor; it is in the source vectors,",
+              "   which are quadratures in doubles)."]
     # the third spectator 5/2 on the rungs against the pair's powers
     import json
     x_path, base_path = ex.B / "S6_Fo_dp35_T4_sp52.json", ex.B / "S6_Fo_dp35_T4.json"

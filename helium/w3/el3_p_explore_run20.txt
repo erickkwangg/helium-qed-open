@@ -71,6 +71,76 @@ S6_Fo_b55_T14a2, chain t:a<=1: power of electron 1 at most 1, total power 4 to 1
    last four steps: mean ratio 0.78 (weight), 0.86 (fitted limit); if the steps kept it, the powers
    beyond 14 would add -0.17e-4 and +0.0060; if they fell like the power -3.04 and
    -1.88 of the total power, -0.30e-4 and +0.0152. Guesses, not measurements.
+S6_Fo_b55_T14a2_o10, chain t: the same as the second, at quadrature order 10
+   power:                              4        5        6        7        8        9       10       11       12       13       14
+   kPt at 1e5 (1e-4), step:       -1.083   -0.754   -0.456   -0.324   -0.219   -0.153   -0.118   -0.087   -0.069   -0.051   -0.042
+   fitted limit (LW on G9), step: 0.0063   0.0052   0.0040   0.0032   0.0026   0.0021   0.0018   0.0015   0.0013   0.0011   0.0010
+   last four steps: mean ratio 0.79 (weight), 0.87 (fitted limit); if the steps kept it, the powers
+   beyond 14 would add -0.16e-4 and +0.0064; if they fell like the power -2.97 and
+   -1.78 of the total power, -0.28e-4 and +0.0171. Guesses, not measurements.
+
+Quadrature order 8 against 10 on the 11 cuts with the cap 2 (the same exact matrices): the steps of kPt agree to
+   1.2e-09, of the low integral at K = 3000 to 6.7e-07, of the fitted limit to 1.7e-07.
+
+S6_Fo_b55_T24a2b2, chain t: powers of both electrons at most 2, total power 4 to 24, at quadrature orders 8 and 10
+   power  functions  kPt at 1e5 (1e-4)   fitted limit, order 8   order 10   difference   step (order 8)
+       4        18         -1.0810            0.006319       0.006319      3.6e-10     0.006319
+       5        36         -1.8306            0.011506       0.011506      7.5e-10     0.005187
+       6        54         -2.2745            0.015465       0.015465      5.8e-10     0.003959
+       7        72         -2.5893            0.018700       0.018700      2.7e-09     0.003235
+       8        90         -2.7955            0.021309       0.021309      2.0e-09     0.002609
+       9       108         -2.9435            0.023462       0.023462      1.5e-08     0.002153
+      10       126         -3.0559            0.025278       0.025278      9.4e-09     0.001816
+      11       144         -3.1369            0.026787       0.026787      2.1e-08     0.001509
+      12       162         -3.2036            0.028108       0.028108      1.8e-08     0.001321
+      13       180         -3.2502            0.029191       0.029191      1.7e-07     0.001082
+      14       198         -3.2909            0.030178       0.030178      1.6e-07     0.000988
+      15       216         -3.3198            0.030980       0.030981      3.1e-07     0.000802
+      16       234         -3.3450            0.031721       0.031722      1.1e-06     0.000740
+      17       252         -3.3650            0.032351       0.032354      3.1e-06     0.000631
+      18       270         -3.3814            0.032913       0.032926      1.3e-05     0.000561
+      19       288         -3.3978            0.033453       0.033515      6.2e-05     0.000540   not read
+      20       306         -3.4114            0.033927       0.034208      2.8e-04     0.000474   not read
+      21       324         -3.4296            0.034478       0.035746      1.3e-03     0.000551   not read
+      22       342         -3.4687            0.035268       0.040390      5.1e-03     0.000790   not read
+      23       360         -3.9601            0.040547       0.052471      1.2e-02     0.005279   not read
+      24       378        -15.6879            0.141137       0.063164      7.8e-02     0.100590   not read
+   The two orders agree to 5 % of the step up to power 18; beyond it the difference grows by a factor of 4 to 5
+   per power and the cuts are not read. Last four steps read: mean ratio 0.89; if the steps kept it, the powers
+   beyond 18 would add +0.0044 to the fitted limit (-0.08e-4 to the weight); if they fell like the power
+   -1.96 of the total power, +0.0103 (-0.13e-4). Guesses, not measurements.
+
+S6_Fo_b55_T24a2b2, chain t:a<=1,b<=1: powers of both electrons at most 1, total power 4 to 24, at quadrature orders 8 and 10
+   power  functions  kPt at 1e5 (1e-4)   fitted limit, order 8   order 10   difference   step (order 8)
+       4         8         -1.0130            0.006086       0.006086      5.4e-10     0.006086
+       5        16         -1.6395            0.010795       0.010795      2.9e-10     0.004708
+       6        24         -2.0278            0.014441       0.014441      9.5e-10     0.003646
+       7        32         -2.3293            0.017583       0.017583      2.2e-09     0.003142
+       8        40         -2.5169            0.019972       0.019972      9.3e-10     0.002389
+       9        48         -2.6811            0.022169       0.022169      1.2e-08     0.002196
+      10        56         -2.7876            0.023894       0.023894      1.2e-08     0.001725
+      11        64         -2.8786            0.025471       0.025471      1.3e-08     0.001577
+      12        72         -2.9434            0.026749       0.026749      8.7e-09     0.001278
+      13        80         -2.9964            0.027915       0.027915      8.3e-08     0.001166
+      14        88         -3.0361            0.028846       0.028846      1.0e-07     0.000931
+      15        96         -3.0694            0.029726       0.029726      2.2e-07     0.000880
+      16       104         -3.0942            0.030415       0.030416      8.3e-07     0.000689
+      17       112         -3.1157            0.031081       0.031082      1.5e-06     0.000666
+      18       120         -3.1320            0.031618       0.031621      3.4e-06     0.000537
+      19       128         -3.1464            0.032127       0.032139      1.2e-05     0.000510
+      20       136         -3.1584            0.032572       0.032613      4.2e-05     0.000444   not read
+      21       144         -3.1694            0.032988       0.033118      1.3e-04     0.000417   not read
+      22       152         -3.1808            0.033410       0.033774      3.6e-04     0.000421   not read
+      23       160         -3.2032            0.033992       0.034816      8.2e-04     0.000583   not read
+      24       168         -3.3506            0.036188       0.036538      3.5e-04     0.002195   not read
+   The two orders agree to 5 % of the step up to power 19; beyond it the difference grows by a factor of 4 to 5
+   per power and the cuts are not read. Last four steps read: mean ratio 0.90; if the steps kept it, the powers
+   beyond 19 would add +0.0048 to the fitted limit (-0.07e-4 to the weight); if they fell like the power
+   -1.75 of the total power, +0.0126 (-0.12e-4). Guesses, not measurements.
+
+The same order-8 chain with the exact part at 512 bits in place of 256: every cut's readings change by at most 0.0e+00
+   (the jump at the highest powers is not in the exact matrices or the Cholesky factor; it is in the source vectors,
+   which are quadratures in doubles).
 
 A third spectator exponent 5/2 on the 3F^o rungs (176 functions) against the pair's powers (cap 2, to power 10):
    the spectator alone: kPt at 1e5 -3.581e-05, fitted limit +0.0036, k_half 108

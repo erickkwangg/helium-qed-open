@@ -140,7 +140,9 @@ def test_stored_chains_add_weight_cut_by_cut_and_agree_on_the_whole_set(path):
     assert abs(d["norm_check"]) < 1e-7 and abs(d["L2"] - 2) < 1e-10 and d["split_error"] < 1e-12
     whole = []
     for c in d["chains"]:
-        assert c["orthonormality"] < 1e-50 and c["base"]["N"] == d["base_N"]
+        # the factor is used in doubles: 1e-40 is far below their rounding (the chains to power 24 reach 9e-49
+        # at 256 bits and give the same doubles at 512, S6_Fo_b55_T24a2b2_p512.json)
+        assert c["orthonormality"] < 1e-40 and c["base"]["N"] == d["base_N"]
         ns = [d["base_N"]] + [x["N"] for x in c["cuts"]]
         assert all(a < b for a, b in zip(ns, ns[1:])) and ns[-1] == c["N"] <= d["superset_N"]
         closure = [c["base"]["closure_SS"]] + [x["closure_SS"] for x in c["cuts"]]
@@ -210,3 +212,30 @@ def test_run_20_the_two_selections_of_3Po_hold_the_same_weight_and_the_offset_is
     for o in offs:
         assert o["checks"]["check3"] < 1e-7 and abs(o["checks"]["trk"] - 2) < 1e-3
         assert o["checks"]["negative_omegas"] == {"Po": 0, "Do": 0, "Fo": 0, "Se": 1, "Pe": 0, "De": 0}
+
+
+def test_run_20_the_cuts_at_high_powers_of_r12_are_read_only_as_far_as_two_quadrature_orders_agree():
+    """The chains of 3F^o's second pair to total power 24 (powers of both electrons capped), at quadrature orders
+    8 and 10 with the same exact matrices (el3_p_explore_run20.chain_summary; differences of partial rows, no
+    value). Up to power 18 the two orders agree on the fitted limit to 2e-5; from there the difference grows by a
+    factor of 4 to 5 per power and at power 20 it is more than half of the step itself, so those cuts are not
+    read. The exact part at 512 bits in place of 256 changes nothing: the limit is in the source vectors, which
+    are quadratures in doubles. Inside the range that is read the steps keep falling slowly (each at least 0.75
+    of the one before): the direction is not closed at power 18."""
+    import el3_p_explore_run20 as ex20
+    _, out = ex20.chain_summary()
+    wide, narrow = out[("S6_Fo_b55_T24a2b2", "t")], out[("S6_Fo_b55_T24a2b2", "t:a<=1,b<=1")]
+    assert (wide["clean_to"], narrow["clean_to"]) == (18, 19)
+    p = wide["powers"]
+    assert max(wide["gap"][:p.index(18) + 1]) < 2e-5 and max(narrow["gap"][:p.index(19) + 1]) < 2e-5
+    assert wide["gap"][p.index(20)] > 2e-4 and wide["gap"][p.index(24)] > 5e-2
+    growth = [b / a for a, b in zip(wide["gap"][p.index(16):], wide["gap"][p.index(17):p.index(23)])]
+    assert all(2.5 < g < 6 for g in growth)
+    assert out["precision"] < 1e-12
+    f = wide["fitted_8"][:p.index(18) + 1]
+    steps = [b - a for a, b in zip(f, f[1:])]
+    assert all(0.75 * a < b < a for a, b in zip(steps, steps[1:])) and steps[-1] > 5e-4
+    # with both electrons capped at 2 the pair holds, at power 14, the fitted limit of the set capped on electron
+    # 1 only (594 functions against 198) to 1e-4
+    alone = out[("S6_Fo_b55_T14a2", "t")]
+    assert abs(alone["fitted"][-1] - wide["fitted_8"][p.index(14)]) < 1e-4
