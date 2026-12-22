@@ -46,3 +46,34 @@ with (5/2, 5/2) to 8 in 3F^o (run 19)                      2.58e-04   1.11e-04  
     functions Po 456, Do 280, Fo 894, Se 478, Pe 253, De 483; check 3 2.4e-08; Thomas-Reiche-Kuhn 1.999976; closure of A_3 -47.43423 of the state's moment -47.45341
 with that and the enlarged 3P^o and 3D^o (one row)         2.06e-04   5.34e-05   7.78e-05   9.26e-05   9.81e-05   1.01e-04   1.06e-04
     functions Po 584, Do 344, Fo 894, Se 478, Pe 253, De 483; check 3 2.4e-08; Thomas-Reiche-Kuhn 1.999976; closure of A_3 -47.43429 of the state's moment -47.45341
+
+Part 3. The nested selections of the 3F^o family on the pair (5/2, 5/2) (el3_p_chain_rows/; state at Omega = 6;
+changes against the family without added functions).
+
+S6_Fo_b55_T10, chain t: every function of the pair, total power 4 to 10
+   power:                              4        5        6        7        8        9       10
+   kPt at 1e5 (1e-4), step:       -1.199   -0.739   -0.446   -0.303   -0.208   -0.151   -0.109
+   fitted limit (LW on G9), step: 0.0065   0.0052   0.0040   0.0032   0.0026   0.0022   0.0018
+   last four steps: mean ratio 0.71 (weight), 0.82 (fitted limit); if the steps kept it, the powers
+   beyond 10 would add -0.27e-4 and +0.0083; if they fell like the power -2.85 and
+   -1.65 of the total power, -0.54e-4 and +0.0269. Guesses, not measurements.
+S6_Fo_b55_T14a2, chain t: power of electron 1 at most 2, total power 4 to 14
+   power:                              4        5        6        7        8        9       10       11       12       13       14
+   kPt at 1e5 (1e-4), step:       -1.083   -0.754   -0.456   -0.324   -0.219   -0.153   -0.118   -0.087   -0.069   -0.051   -0.042
+   fitted limit (LW on G9), step: 0.0063   0.0052   0.0040   0.0032   0.0026   0.0021   0.0018   0.0015   0.0013   0.0011   0.0010
+   last four steps: mean ratio 0.79 (weight), 0.87 (fitted limit); if the steps kept it, the powers
+   beyond 14 would add -0.16e-4 and +0.0064; if they fell like the power -2.97 and
+   -1.78 of the total power, -0.28e-4 and +0.0171. Guesses, not measurements.
+S6_Fo_b55_T14a2, chain t:a<=1: power of electron 1 at most 1, total power 4 to 14
+   power:                              4        5        6        7        8        9       10       11       12       13       14
+   kPt at 1e5 (1e-4), step:       -1.039   -0.672   -0.408   -0.323   -0.216   -0.176   -0.125   -0.099   -0.074   -0.057   -0.048
+   fitted limit (LW on G9), step: 0.0062   0.0049   0.0038   0.0032   0.0025   0.0022   0.0018   0.0015   0.0013   0.0011   0.0010
+   last four steps: mean ratio 0.78 (weight), 0.86 (fitted limit); if the steps kept it, the powers
+   beyond 14 would add -0.17e-4 and +0.0060; if they fell like the power -3.04 and
+   -1.88 of the total power, -0.30e-4 and +0.0152. Guesses, not measurements.
+
+A third spectator exponent 5/2 on the 3F^o rungs (176 functions) against the pair's powers (cap 2, to power 10):
+   the spectator alone: kPt at 1e5 -3.581e-05, fitted limit +0.0036, k_half 108
+   the pair alone:      -3.107e-04, +0.0254
+   the pair on top of the spectator: -2.757e-04, +0.0219
+   so both together -3.115e-04, +0.0255: what the spectator adds to the pair is -7.9e-07 and +0.0001.

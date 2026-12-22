@@ -61,7 +61,8 @@ def as_entries(basis):
     return [(kind, f.a, f.b, f.c, str(f.alpha), str(f.beta)) for kind, f in basis]
 
 
-@pytest.mark.parametrize("text", ["t", "c", "a", "a:t<=5", "t:c<=1", "c:kind=112", "a:c<=2,t<=5", "t:a<=1,c<=1,kind=111"])
+@pytest.mark.parametrize("text", ["t", "c", "a", "b", "a:t<=5", "t:c<=1", "c:kind=112", "a:c<=2,t<=5", "t:a<=1,c<=1,kind=111",
+                                  "t:a<=1,b<=1", "c:b<=0,kind=111"])
 def test_every_cut_of_a_chain_is_the_family_that_its_rule_builds(text):
     base, full = small_family()
     assert full[:len(base)] == base and len(full) == len(base) + 2 * sum((t + 1) * (t + 2) // 2 for t in (4, 5, 6))
@@ -76,18 +77,25 @@ def test_every_cut_of_a_chain_is_the_family_that_its_rule_builds(text):
 
 
 @pytest.mark.parametrize("text", ["t", "c", "a", "t:c<=1", "c:t<=5,kind=111"])
-def test_cuts_of_a_superset_built_with_caps_carry_the_caps_in_their_rules(text):
-    """superset --rule any:any:6:1 holds only the functions with the power of electron 1 at most 1; every cut
-    of a chain on it is the family of a rule with that cap."""
+@pytest.mark.parametrize("rule,caps,per_power", [("any:any:6:1", [("a", "<=", 1)], lambda t: 2 * t + 1),
+                                                 ("any:any:6:1:any:1", [("a", "<=", 1), ("b", "<=", 1)], lambda t: 4)])
+def test_cuts_of_a_superset_built_with_caps_carry_the_caps_in_their_rules(text, rule, caps, per_power):
+    """superset --rule any:any:6:1 holds only the functions with the power of electron 1 at most 1 (with the
+    sixth field: of both electrons at most 1, four functions of each kind per total power); every cut of a
+    chain on it is the family of a rule with those caps."""
     spec = {"Fo": list(ch.BASE_SPEC["Fo"])}
     base = drv.families(3, ["5"], which=("Fo",), rung_spec=spec)["Fo"]
-    full = drv.families(3, ["5"], which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [["5/2", "5/2", "any:any:6:1"]]})["Fo"]
-    assert full[:len(base)] == base and len(full) == len(base) + 2 * sum(2 * t + 1 for t in (4, 5, 6))
+    full = drv.families(3, ["5"], which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [["5/2", "5/2", rule]]})["Fo"]
+    assert full[:len(base)] == base and len(full) == len(base) + 2 * sum(per_power(t) for t in (4, 5, 6))
     entries = as_entries(full)
-    order, cuts = ch.chain_order(entries, len(base), text, 6, caps=[("a", "<=", 1)])
+    order, cuts = ch.chain_order(entries, len(base), text, 6, caps=caps)
+    if len(caps) == 2 and text == "t:c<=1":
+        # all three powers at most 1: nothing of total power 4 or more is left, so the chain has no cut
+        assert cuts == [] and order == list(range(len(base)))
+        return
     assert cuts and cuts[-1]["N"] == len(order)
     for cut in cuts:
-        assert cut["rule"].split(":")[3] in ("0", "1")
+        assert cut["rule"].split(":")[3] in ("0", "1") and len(cut["rule"].split(":")) == 5 + (len(caps) - 1)
         fam = drv.families(3, ["5"], which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [["5/2", "5/2", cut["rule"]]]})["Fo"]
         assert set(as_entries(fam)) == {entries[i] for i in order[:cut["N"]]} and len(fam) == cut["N"]
 
@@ -97,7 +105,8 @@ def test_chain_rules_and_filters():
     assert ch.rule_of("t", 7, [("c", "<=", 1)], 10) == "any:any:7:any:1"
     assert ch.rule_of("c", 2, [("t", "<=", 8), ("kind", "=", "112")], 10) == "112k:any:8:any:2"
     assert ch.rule_of("a", 0, [], 10) == "any:any:10:0:any"
-    assert ch.rule_of("t", 7, [("b", "<=", 1)], 10) is None          # the rules have no cap on electron 2
+    assert ch.rule_of("t", 7, [("b", "<=", 1)], 10) == "any:any:7:any:any:1"       # the sixth field caps electron 2
+    assert ch.rule_of("b", 0, [("a", "<=", 1)], 10) == "any:any:10:1:any:0"
     for bad in ("x", "t:c<1", "t:kindd=1", "t:q<=2"):
         with pytest.raises(ValueError):
             ch.parse_chain(bad)

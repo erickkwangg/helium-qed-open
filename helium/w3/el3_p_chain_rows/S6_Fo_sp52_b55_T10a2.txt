@@ -1,0 +1,20 @@
+W3 run 20: nested selections of the Fo family's functions on the pair (5/2, 5/2),
+from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no
+value of E_L3, nothing compared with a published number.
+State 2^3P at Omega = 6 (168 functions); base family 780 functions (run 18's selection,
+spectators 3/5, 2, 5/2; bulk sets at Omega = 3); superset 1074 functions (the pair with the rule any:any:10:2); the family's direct
+part of <S|S> is 64.309309. Build: vectors 127 s, matrices 239 s.
+Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the
+family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of
+(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and
+without (L on M).
+
+chain t (1074 functions; orthonormality 2e-55; 159 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:4:2:any           24  -6.489e-05  -9.026e-05  -9.407e-05    47.4   0.104319   -0.0562   +0.0050    -0.163
+  any:any:5:2:any           54  -1.049e-04  -1.511e-04  -1.583e-04    52.9   0.104219   -0.0940   +0.0093    -0.273
+  any:any:6:2:any           90  -1.271e-04  -1.889e-04  -1.989e-04    58.3   0.104138   -0.1174   +0.0127    -0.342
+  any:any:7:2:any          132  -1.421e-04  -2.166e-04  -2.290e-04    62.6   0.104110   -0.1345   +0.0157    -0.392
+  any:any:8:2:any          180  -1.509e-04  -2.349e-04  -2.494e-04    66.5   0.104055   -0.1459   +0.0181    -0.426
+  any:any:9:2:any          234  -1.565e-04  -2.479e-04  -2.642e-04    69.7   0.104003   -0.1539   +0.0201    -0.450
+  any:any:10:2:any         294  -1.605e-04  -2.578e-04  -2.757e-04    72.3   0.103967   -0.1600   +0.0219    -0.469

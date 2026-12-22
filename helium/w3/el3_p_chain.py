@@ -27,8 +27,8 @@ A CHAIN (`chain`). 'KEY[:FILTER,...]': the added functions that pass the filters
 after every value of KEY. KEY is one of t (a + b + c), a (the power of electron 1 of the primitive: the f wave
 of the kind 111, the d wave of 112 and n1), c (the power of r12), b (the power of electron 2). A filter is
 t<=N, a<=N, b<=N, c<=N or kind=NAME. Every cut is a family that `el3_p_pl3.py build --bulk-spec FAMILY ALPHA
-BETA RULE` builds with the rule printed beside it, channel:any:T:A:C (tested: the same functions), unless a
-filter on b is used, for which the rules have no cap.
+BETA RULE` builds with the rule printed beside it, channel:any:T:A:C or, with a cap on electron 2,
+channel:any:T:A:C:B (tested: the same functions). `superset --rule` builds the superset itself with such caps.
 
 THE READING of each cut against the base (the family without added functions), as el3_p_explore_run19.py's:
 the change of the family's part of kPt(k) on a grid, k_half, the lowest omega, the change of the family's part
@@ -89,15 +89,15 @@ def parse_chain(text):
 
 
 def rule_of(key, value, filters, tmax):
-    """The --bulk-spec rule channel:any:T:A:C that selects a cut (None if a filter on b is used: no such cap)."""
+    """The --bulk-spec rule channel:any:T:A:C that selects a cut, with a sixth field B if the power of
+    electron 2 is capped (el3_p_pl3.parse_rung_rule)."""
     caps = {"t": tmax, "a": None, "b": None, "c": None, "kind": None}
     for name, _, v in filters:
         caps[name] = v if caps[name] is None or name == "kind" else min(caps[name], v)
     caps[key] = value if caps[key] is None else min(caps[key], value)
-    if caps["b"] is not None:
-        return None
     channel = "any" if caps["kind"] is None else f"{caps['kind']}k"
-    return ":".join([channel, "any", str(caps["t"])] + ["any" if caps[k] is None else str(caps[k]) for k in ("a", "c")])
+    return ":".join([channel, "any", str(caps["t"])] + ["any" if caps[k] is None else str(caps[k]) for k in ("a", "c")]
+                    + ([str(caps["b"])] if caps["b"] is not None else []))
 
 
 def chain_order(basis, n0, text, tmax, caps=()):
@@ -259,11 +259,11 @@ def superset(args):
     s = float(st.s.mid())
     rung_spec = {fam: list(BASE_SPEC[fam])}
     rule_text = args.rule or f"any:any:{args.tmax}"
-    channel, spectator, tmax, cap_a, cap_c = drv.parse_rung_rule(rule_text)
+    channel, spectator, tmax, cap_a, cap_c, cap_b = (drv.parse_rung_rule(rule_text) + (None,))[:6]
     if spectator != "any":
         raise ValueError("superset --rule: the spectator is 'any' (the pair is given by --pair)")
     caps = ([("kind", "=", channel[:-1])] if channel != "any" else []) \
-        + [(name, "<=", cap) for name, cap in (("a", cap_a), ("c", cap_c)) if cap is not None]
+        + [(name, "<=", cap) for name, cap in (("a", cap_a), ("c", cap_c), ("b", cap_b)) if cap is not None]
     args.tmax = tmax
     bulk_spec = {fam: [[args.pair[0], args.pair[1], rule_text]]}
     spectators = drv.SPECTATORS + tuple(args.spectator)
@@ -280,12 +280,23 @@ def superset(args):
     norm = src["norm"]
     t1 = time.time()
     print(f"source vectors: {t1 - t0:.0f} s", flush=True)
-    S, T, V, W = sym.exact_components(fam, full, workers=args.workers)
-    H = T - drv.Z * V + W
-    c = sym.contraction_of(fam, full)
-    t2 = time.time()
-    print(f"exact matrices: {t2 - t1:.0f} s", flush=True)
     n = len(full)
+    entries = [(kind, f.a, f.b, f.c, str(f.alpha), str(f.beta)) for kind, f in full]
+    c = sym.contraction_of(fam, full)
+    if args.matrices_from:
+        # the exact matrices do not depend on the state or on the quadrature rule: take them from another
+        # superset of the same functions (for the same family at another state or quadrature order)
+        other = pickle.loads(pathlib.Path(args.matrices_from).read_bytes())
+        if other["basis"] != entries or other["family"] != fam or other["contraction"] != c:
+            raise ValueError("--matrices-from: that superset holds other functions")
+        tri_S, tri_H = other["S"], other["H"]
+    else:
+        S, T, V, W = sym.exact_components(fam, full, workers=args.workers)
+        H = T - drv.Z * V + W
+        tri_S = [(int(S[i, j].p), int(S[i, j].q)) for i in range(n) for j in range(i, n)]
+        tri_H = [(int(H[i, j].p), int(H[i, j].q)) for i in range(n) for j in range(i, n)]
+    t2 = time.time()
+    print(f"exact matrices: {t2 - t1:.0f} s" + (" (taken from another superset)" if args.matrices_from else ""), flush=True)
     pairs = ("tt", "tS", "SS", "wd", "wv", "uv", "ud")
     total = {k: src[k] / norm for k in pairs}
     L2 = src["L2"] / norm
@@ -296,9 +307,7 @@ def superset(args):
               "moments": sym.constants(*(total[k] for k in ("tt", "tS", "SS", "wd", "wv", "uv")), L2=L2)}
     cache = {"header": header, "family": fam, "pair": list(args.pair), "tmax": args.tmax, "n0": len(base),
              "rule": rule_text, "caps": caps,
-             "basis": [(kind, f.a, f.b, f.c, str(f.alpha), str(f.beta)) for kind, f in full],
-             "S": [(int(S[i, j].p), int(S[i, j].q)) for i in range(n) for j in range(i, n)],
-             "H": [(int(H[i, j].p), int(H[i, j].q)) for i in range(n) for j in range(i, n)],
+             "basis": entries, "S": tri_S, "H": tri_H,
              "vectors": {name: np.asarray(v[fam], float) for name, v in src["vectors"].items() if fam in v},
              "direct": {k: src["direct"][k][fam] / norm for k in ("tt", "tS", "SS")},
              "unit": float(np.sqrt(drv.FACTOR[fam] / (drv.TWO_PI2 * c * norm))), "contraction": c,
@@ -354,12 +363,13 @@ def main():
     s.add_argument("--rungs", nargs="*", default=RUNGS)
     s.add_argument("--pair", nargs=2, default=["5/2", "5/2"])
     s.add_argument("--tmax", type=int, default=8)
-    s.add_argument("--rule", help="the superset's rule on the pair, channel:any:T[:A[:C]] (default any:any:TMAX)")
+    s.add_argument("--rule", help="the superset's rule on the pair, channel:any:T[:A[:C[:B]]] (default any:any:TMAX)")
     s.add_argument("--spectator", action="append", default=[],
                    help="one more spectator exponent on the base's rungs (as el3_p_pl3.py build --spectator)")
     s.add_argument("--order", type=int, default=8)
     s.add_argument("--chunk", type=int, default=10000)
     s.add_argument("--workers", type=int, default=2)
+    s.add_argument("--matrices-from", help="a superset pickle of the same functions: its exact matrices are used")
     s.add_argument("--out", required=True)
     c = sub.add_parser("chain")
     c.add_argument("cache")

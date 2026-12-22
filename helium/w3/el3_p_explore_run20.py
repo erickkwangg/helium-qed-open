@@ -67,6 +67,85 @@ def offsets():
     return out
 
 
+CHAINS = HERE / "el3_p_chain_rows"
+
+
+def chain(name, text):
+    import json
+    path = CHAINS / f"{name}.json"
+    if not path.exists():
+        return None
+    return next((c for c in json.loads(path.read_text())["chains"] if c["chain"] == text), None)
+
+
+def tails(steps, powers):
+    """Two guesses of what the powers beyond the last one would add to a quantity whose steps per power are
+    `steps` (the last four are used): steps that keep their mean ratio (a geometric series), and steps that fall
+    like a power of the total power (fitted to the first and the last of the four; summed by an integral).
+    Guesses from differences of rows, not measurements; no value."""
+    import math
+    s4, p4 = steps[-4:], powers[-4:]
+    r = (s4[-1] / s4[0]) ** (1 / 3)
+    geometric = s4[-1] * r / (1 - r)
+    q = math.log(s4[0] / s4[-1]) / math.log(p4[-1] / p4[0])
+    power_law = s4[-1] * p4[-1] ** q * (p4[-1] + 0.5) ** (1 - q) / (q - 1) if q > 1 else float("inf")
+    return {"ratio": r, "geometric": geometric, "exponent": q, "power_law": power_law}
+
+
+def chain_summary():
+    """Part 3: the nested selections of the 3F^o family (el3_p_chain.py), read cut against cut."""
+    L, out = [], {}
+    for name, text, label in (("S6_Fo_b55_T10", "t", "every function of the pair, total power 4 to 10"),
+                              ("S6_Fo_b55_T14a2", "t", "power of electron 1 at most 2, total power 4 to 14"),
+                              ("S6_Fo_b55_T14a2", "t:a<=1", "power of electron 1 at most 1, total power 4 to 14"),
+                              ("S6_Fo_b55_T14a2_o10", "t", "the same as the second, at quadrature order 10")):
+        c = chain(name, text)
+        if c is None:
+            continue
+        powers = [x["value"] for x in c["cuts"]]
+        w = [x["dkPt"][-1] for x in c["cuts"]]
+        f = [x["fitted_LW_G9"] for x in c["cuts"]]
+        dw = [w[0]] + [b - a for a, b in zip(w, w[1:])]
+        df = [f[0]] + [b - a for a, b in zip(f, f[1:])]
+        tw, tf = tails(dw, powers), tails(df, powers)
+        out[(name, text)] = {"powers": powers, "weight": w, "fitted": f, "weight_steps": dw, "fitted_steps": df,
+                             "tail_weight": tw, "tail_fitted": tf}
+        L += [f"{name}, chain {text}: {label}",
+              "   power:                      " + "".join("%9d" % v for v in powers),
+              "   kPt at 1e5 (1e-4), step:    " + "".join("%9.3f" % (v * 1e4) for v in dw),
+              "   fitted limit (LW on G9), step:" + "".join("%9.4f" % v for v in df)[2:],
+              f"   last four steps: mean ratio {tw['ratio']:.2f} (weight), {tf['ratio']:.2f} (fitted limit); if the steps kept it, the powers",
+              f"   beyond {powers[-1]} would add {tw['geometric'] * 1e4:+.2f}e-4 and {tf['geometric']:+.4f}; if they fell like the power -{tw['exponent']:.2f} and",
+              f"   -{tf['exponent']:.2f} of the total power, {tw['power_law'] * 1e4:+.2f}e-4 and {tf['power_law']:+.4f}. Guesses, not measurements."]
+    a, b = chain("S6_Fo_b55_T14a2", "t"), chain("S6_Fo_b55_T14a2_o10", "t")
+    if a and b:
+        dk = max(abs(x - y) for ca, cb in zip(a["cuts"], b["cuts"]) for x, y in zip(ca["dkPt"], cb["dkPt"]))
+        dfit = max(abs(ca["fitted_LW_G9"] - cb["fitted_LW_G9"]) for ca, cb in zip(a["cuts"], b["cuts"]))
+        de0 = max(abs(ca["dE0_3000"] - cb["dE0_3000"]) for ca, cb in zip(a["cuts"], b["cuts"]))
+        out["order"] = {"dkPt": dk, "fitted": dfit, "dE0_3000": de0}
+        L += ["", f"Quadrature order 8 against 10 on the 11 cuts with the cap 2 (the same exact matrices): the steps of kPt agree to",
+              f"   {dk:.1e}, of the low integral at K = 3000 to {de0:.1e}, of the fitted limit to {dfit:.1e}."]
+    # the third spectator 5/2 on the rungs against the pair's powers
+    import json
+    x_path, base_path = ex.B / "S6_Fo_dp35_T4_sp52.json", ex.B / "S6_Fo_dp35_T4.json"
+    on_x, alone = chain("S6_Fo_sp52_b55_T10a2", "t"), chain("S6_Fo_b55_T14a2", "t")
+    if x_path.exists() and on_x and alone:
+        x, base = json.loads(x_path.read_text()), json.loads(base_path.read_text())
+        xs = {"dkPt": float((ex.family_kpt(x, "Fo", 1e5) - ex.family_kpt(base, "Fo", 1e5))[0]),
+              "fitted": float(drv.fitted_step(x, base, "LW", "G9", family="Fo")), "k_half": ex.k_half(x, base, "Fo")}
+        pair = next(c for c in alone["cuts"] if c["value"] == 10)
+        both = on_x["cuts"][-1]
+        out["spectator"] = {"alone": xs, "pair": {"dkPt": pair["dkPt"][-1], "fitted": pair["fitted_LW_G9"]},
+                            "pair_on_spectator": {"dkPt": both["dkPt"][-1], "fitted": both["fitted_LW_G9"]}}
+        L += ["", "A third spectator exponent 5/2 on the 3F^o rungs (176 functions) against the pair's powers (cap 2, to power 10):",
+              f"   the spectator alone: kPt at 1e5 {xs['dkPt']:+.3e}, fitted limit {xs['fitted']:+.4f}, k_half {xs['k_half']:.0f}",
+              f"   the pair alone:      {pair['dkPt'][-1]:+.3e}, {pair['fitted_LW_G9']:+.4f}",
+              f"   the pair on top of the spectator: {both['dkPt'][-1]:+.3e}, {both['fitted_LW_G9']:+.4f}",
+              f"   so both together {xs['dkPt'] + both['dkPt'][-1]:+.3e}, {xs['fitted'] + both['fitted_LW_G9']:+.4f}: what the spectator adds to the pair is "
+              f"{xs['dkPt'] + both['dkPt'][-1] - pair['dkPt'][-1]:+.1e} and {xs['fitted'] + both['fitted_LW_G9'] - pair['fitted_LW_G9']:+.4f}."]
+    return L, out
+
+
 def main():
     L = ["W3 run 20: the enlarged odd families together (el3_p_explore_run20.py). Estimates; pointwise quantities and",
          "differences of two rows only: no E0(K), no fit of a row, no value of E_L3, nothing compared with a published number.", "",
@@ -92,11 +171,14 @@ def main():
         L.append("    functions " + ", ".join(f"{f} {n}" for f, n in o["N"].items())
                  + f"; check 3 {o['checks']['check3']:.1e}; Thomas-Reiche-Kuhn {o['checks']['trk']:.6f}; "
                  f"closure of A_3 {o['closure_A3']:.5f} of the state's moment {o['moment_A3']:.5f}")
-    L.append("")
+    L += ["", "Part 3. The nested selections of the 3F^o family on the pair (5/2, 5/2) (el3_p_chain_rows/; state at Omega = 6;",
+          "changes against the family without added functions).", ""]
+    L3, summary = chain_summary()
+    L += L3 + [""]
     text = "\n".join(L)
     print(text)
     (HERE / "el3_p_explore_run20.txt").write_text(text)
-    return steps, offs
+    return steps, offs, summary
 
 
 if __name__ == "__main__":

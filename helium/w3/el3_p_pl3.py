@@ -116,12 +116,16 @@ def parse_rung_rule(text):
         Do: n1k (steep d, spectator p), n1s (steep p, spectator d);
         Fo: 111k (steep f, spectator s), 111s (steep s, spectator f), 112k (steep d, spectator p),
             112s (steep p, spectator d);
-        Se: dk;   Pe: Ak;   De: 11k (steep d, spectator s), 11s (steep s, spectator d), 12k (p and p)."""
+        Se: dk;   Pe: Ak;   De: 11k (steep d, spectator s), 11s (steep s, spectator d), 12k (p and p).
+    Run 20: a sixth field, 'channel:spectator:T:A:C:B', caps the power of the other electron (the spectator's)
+    at B; the result then has six entries. With `--bulk-spec` on the pair (5/2, 5/2) the rule any:any:T:1:any:1
+    keeps both electrons' powers at most 1 and lets the power of r12 run to T (NOTES.md 28c)."""
     parts = text.split(":")
-    if not 3 <= len(parts) <= 5:
-        raise ValueError(f"a rung rule is channel:spectator:T[:A[:C]], not {text!r}")
-    cap = [None if len(parts) <= i or parts[i] in ("", "any") else int(parts[i]) for i in (3, 4)]
-    return parts[0], parts[1], int(parts[2]), cap[0], cap[1]
+    if not 3 <= len(parts) <= 6:
+        raise ValueError(f"a rung rule is channel:spectator:T[:A[:C[:B]]], not {text!r}")
+    cap = [None if len(parts) <= i or parts[i] in ("", "any") else int(parts[i]) for i in (3, 4, 5)]
+    out = (parts[0], parts[1], int(parts[2]), cap[0], cap[1])
+    return out if len(parts) < 6 else out + (cap[2],)
 
 
 def rung_selection(fam, rungs, spectators, rules):
@@ -135,6 +139,7 @@ def rung_selection(fam, rungs, spectators, rules):
     import odd_states as od
     from integrals import to_fmpq
     rules = [parse_rung_rule(r) if isinstance(r, str) else tuple(r) for r in rules]
+    rules = [r + (None,) * (6 - len(r)) for r in rules]
     tmax = max(r[2] for r in rules)
     out = []
     for kappa in rungs:
@@ -148,10 +153,12 @@ def rung_selection(fam, rungs, spectators, rules):
             for kind, f in full:
                 first = f.alpha == kap
                 steep, total = (f.a if first else f.b), f.a + f.b + f.c
+                other_power = f.b if first else f.a
                 channel = kind + ("k" if first else "s")
-                for ch, spec, T, A, C in rules:
+                for ch, spec, T, A, C, B in rules:
                     if (ch in ("any", channel) and (spec == "any" or to_fmpq(spec) == sp_) and total <= T
-                            and (A is None or steep <= A) and (C is None or f.c <= C)):
+                            and (A is None or steep <= A) and (C is None or f.c <= C)
+                            and (B is None or other_power <= B)):
                         kept.append((kind, f))
                         break
             if fam == "Po":
