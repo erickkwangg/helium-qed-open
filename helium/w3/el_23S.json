@@ -1,0 +1,28 @@
+{
+ "state": "2^3S",
+ "quantity": "E_L = E_L1 + E_L2 + E_L3 (alpha^7 m; PYP21 Table 5's row E_L)",
+ "rule": {
+  "value": -804.3212316639408,
+  "u": 0.143921070168753,
+  "parts": {
+   "E_L1 (rule E1a)": {
+    "value": -45.12619995842111,
+    "u": 0.08071533602729154
+   },
+   "E_L2 (rule E2c)": {
+    "value": 335.8601459585248,
+    "u": 0.02343412552751506
+   },
+   "E_L3 (rule E3b)": {
+    "value": -1095.0551776640445,
+    "u": 0.03977160861394641
+   }
+  },
+  "minus_He+": {
+   "value": -19.21409732088648,
+   "u": 0.14392107017175299,
+   "E_L(He+ 1s), rule H": "-785.10713434305430198"
+  },
+  "label": "estimate; rule ELa of el1_rule.py: the sum of rules E1a, E2c and E3b, u added linearly"
+ }
+}
