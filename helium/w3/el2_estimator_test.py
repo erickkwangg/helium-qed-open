@@ -4,6 +4,9 @@ is an **estimate** (floats from ball arithmetic); no helium number is used or fo
 (run 7) for the response of E_L2, written and run BEFORE rule E2P was pushed; the rule reads its JSON.
 
     python helium/w3/el2_estimator_test.py            # writes helium/w3/el2_estimator_test.txt and .json
+    python helium/w3/el2_estimator_test.py --lams 0.85 0.9 --stem el2_estimator_test_after
+        # added AFTER rule E2P was applied and compared: other lam, written to other files; the rule's files
+        # (el2_estimator_test.txt and .json) are not touched by this form
 
 THE CASE. For one electron, k P_L2(k; Z) = Z^4 g(k/Z^2). With lam = 4/Z'^2, the response of a 1s state of charge Z' is
     kP_lam(k) = lam^-2 kP_H(lam k)         (kP_H: He+(1s), el2_tail._kp_h),
@@ -71,11 +74,11 @@ def c5(lam, drop_last=False, free=(0, 1, 2, 3)):
     return {"ABCD"[i]: float(coef[n] - exact[i]) for n, i in enumerate(free)}, float(coef[len(free)])
 
 
-def main():
+def main(lams=LAMS, stem="el2_estimator_test"):
     L = ["W3 run 15: the estimator of rule E2P and check C5's fit on an exactly known one-electron case (estimates)",
          "lam = 4/Z'^2; 'helium' = the 1s state of charge Z', its tail model = He+(1s) scaled by rho' = lam^-5/2", ""]
     store = {}
-    for lam in LAMS:
+    for lam in lams:
         ex = exact_e(lam)
         L.append("lam = %.2f (Z' = %.4f): exact E = %.6f" % (lam, 2 / math.sqrt(lam), ex))
         rec = {"exact": ex}
@@ -103,10 +106,17 @@ def main():
         L.append("    spread of rule E2P's seven estimates (the five with the linear term, A1, A7): %.4f" % rec["spread of the rule's seven estimates"])
         store["%.2f" % lam] = rec
     text = "\n".join(L) + "\n"
-    (HERE / "el2_estimator_test.txt").write_text(text)
-    (HERE / "el2_estimator_test.json").write_text(json.dumps(store, indent=1) + "\n")
+    (HERE / f"{stem}.txt").write_text(text)
+    (HERE / f"{stem}.json").write_text(json.dumps(store, indent=1) + "\n")
     print(text)
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lams", nargs="*", type=float)
+    ap.add_argument("--stem", default="el2_estimator_test")
+    a = ap.parse_args()
+    if a.lams and a.stem == "el2_estimator_test":
+        sys.exit("other lam go to other files: give --stem")
+    main(tuple(a.lams) if a.lams else LAMS, a.stem)
