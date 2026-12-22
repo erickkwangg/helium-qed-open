@@ -13,6 +13,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 - Run 5 (2026-12-21, GitHub Actions): rule E2c, on the family with the rung at 5 and the ladder to 20 480, every named direction measured on it: **E_L2(2³S) = 335.8601 (u 0.0234); it agrees with the published 335.8675(36)**; β_L2 = 16.963 12 (u 0.0011) agrees with YPP22b's 16.963 35; the second milestone (u ≤ 0.035) is reached for E_L2 of 2³S (section 13). For E_L3: B₃, C₃ and **D₃ of both states (1175.043 930 6 and 1121.203 046 8), which agree with YPP18 Table 1**; a script and a rule for A₃ as a moment (tested on hydrogen; no helium row yet). Not yet: the no-repulsion test, A₃, the rows of E_L3, E_L1, 2³P.
 - Run 6 (2026-12-21/22, GitHub Actions): **A₃ of 2³S = −49.768 158 5 (u 2.5 × 10⁻⁵) under rule A3; it agrees with YPP18 Table 1's −49.768 158 799**, so the table's A₃ is right; the misprint, if it is one, is in the printed formula only (P-134; the printed formula is not yet evaluated for helium). The response of E_L3 from a ³P and a ³D basis without subtracting its k² and k terms (`el3_pl3.py`; the closures give back G₃, F₃, A₃), the He⁺-like tail of the third part, and rule E3a: **it gives no value** (its check C5 misses D₃: 0.525 against a tolerance of 0.490), because the ³D basis is not converged. Nothing was compared; the lead has not seen the published E_L3 (section 14). Not yet: a value of E_L3, the no-repulsion test, E_L1, 2³P.
 - Run 7 (2026-12-22, GitHub Actions): the gap in the ³D family found (the state's second exponent pair, (4, 4), had no bulk set), why it mattered (missing weight gives a term linear in K), an estimator that fits that term, tested on an exactly known one-electron case, and rule E3b: **E_L3(2³S) = −1095.0552 (u 0.0398); it agrees with the published −1095.0439** (section 15). The rule's check on D₃ is looser than run 6's, for stated reasons; our response confirms the printed D₃ only to 5 parts in 10⁴. Not yet: E_L1, the no-repulsion test, 2³P.
+- Run 8 (2026-12-22, GitHub Actions): E_L1 begun with its large-k constants. **A₁ of 2³S = −33.989 031 786 (u 3.2 × 10⁻⁷) under rule A1; it agrees with YPP18 Table 1's −33.989 031 782(2)**; B₁ = 46.929 464 562, C₁ = 66.368 285 259. The second-order term of D₁, S₂ = ⟨H_A G′ W⟩: rule S2 gave no value (one guard on its order-8 row); **S₂ = −50.762 818 9 (u 3.9 × 10⁻⁵) under rule S2b** (nothing published to compare it with). **D₁ of 2³S = −132.157 908 (u 2.4 × 10⁻⁴) under rule D1; against YPP18 Table 1's −132.158 242 69(5) the verdict is "in between"** (3.4 × 10⁻⁴ apart, 1.4 times the allowed difference; the cause is not found). The response P_L1(k) is not done: no E_L1 yet. By a mistake of this run the lead has now seen all of YPP18's Table 1, E_L1 included (section 16). Not yet: the open question on D₁, the response of E_L1, the no-repulsion test, 2³P.
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -732,3 +733,92 @@ Looked at after the comparison (exploratory): every enlargement of the ³D basis
 2. **For E_L3 of 2³S, if wanted:** the three largest terms of u are cheap to shrink (a value row at Ω_S = 12 or a step 10 → 12; the (4, 4) sets to 8 on the value row; the form spread falls with the missing weight). A derivation of D₃ of our own would close the gap of 15d; it is the one part of E_L3 that our numbers do not test. The no-repulsion test is still open for E_L2 and E_L3.
 3. **2³P** (E_L2 and E_L3 need the three-component sources; A₂ and A₃ of 2³P are not done), then steps 5 and 6.
 4. No `needs-spark` sub-task is open. Timings (four cores, one row per core, loaded): a ³D row of 894 functions at Ω_S = 10 takes 15 minutes, one of 662 takes 10.
+
+## 16. Run 8 (2026-12-22, GitHub Actions run 50952731729): E_L1 begun: A₁, B₁, C₁ of 2³S; D₁ with its second-order term (in between)
+
+**What I knew.** Everything in sections 9 to 15. **And, by a mistake of this run, all of YPP18's Table 1.** To read the numerical details of E_L1 I printed lines 560–636 of `bethe_rel_v4.tex`; Table 1 is inside that range. So before any rule of this run was written I had seen, for both states, A₁, D₁ and E_L1 (2³S: −33.989 031 782(2), −132.158 242 69(5), −45.129 1(35); 2³P: −31.977 565 646, −127.498 493 92(10), −41.717 5(40)) and the rest of the 2³P column (A₂ 40.253 149 916, G₃ −0.065 018 180, A₃ −47.453 391 8(3), with D₂, E_L2, D₃, E_L3 seen before). Earlier runs had kept E_L1 unseen. Consequences: every rule for E_L1, and for anything of 2³P, is written knowing its published value and must say so; and the three parts of Table 1 add up to −804.305 5 for 2³S, so the lead in effect knows the published total E_L, although PYP21 Table 5's row has still not been opened. The blind checker (W3c) is not affected.
+
+**16a. A₁ of 2³S: the form used** (`el1_a1.py`). YPP18's printed form (label `A1`, lines 664–667): A₁ = −2⟨H⁽⁴⁾G′P²⟩ = −2⟨H_A G′ P²⟩ + 2⟨(Q_Y − ⟨Q_Y⟩)P²⟩, G′ = 1/(E − H)′, Q_Y = −¼(Z/r₁ + Z/r₂ − 2/r), H_A the regularized Breit operator of label `eq:HA` (R3's H′_A: the same operator, read again from YPP18).
+
+- The perturbed function is taken on the P² side: χ = G′(P² − ⟨P²⟩)ψ. P²ψ is no more singular than Vψ, so χ has no logarithm at a nucleus, and its equation has an exact right-hand side in the state's own basis: (E S − H + S x xᵀS)c = P2 x − ⟨P²⟩S x with R3's exact matrix of P² (`recoil_e5.p2_matrix`), solved in 512-bit arb. No basis function is integrated numerically.
+- Plain route: ⟨H_A G′ P²⟩ = ⟨χ|H_Aψ⟩, one quadrature with the derivatives of χ and ψ at the points and the two integrations by parts of H5's `second_order.vectors`.
+- Transformed route (the value): H_Aψ → −(Z²/4)ψ/r₁² at a nucleus, so G′H_Aψ holds −(Z²/2) ln r₁ ψ and the plain route's error is the product of that function's error and χ's. With Q_L = (Z²/2)(ln r₁ + ln r₂) and g = (H − E)Q_Lψ (R3's device for E′_A), exactly ⟨χ|g⟩ = −[⟨Q_Lψ|P²ψ⟩ − ⟨Q_L⟩⟨P²⟩], so ⟨H_A G′ P²⟩ = [⟨χ|H_Aψ⟩ − ⟨χ|g⟩] − [⟨Q_Lψ|P²ψ⟩ − ⟨Q_L⟩⟨P²⟩]; the logarithm sits in an expectation value, integrated with `ea_prime.log_rule`.
+- Checks before any helium row of the rule: the same formulas on the hydrogen-like 1s state, where χ = 2Z(r − ⟨r⟩)ψ, give A₁ = −2Z⁴ by both routes (SymPy, exact; run 1's value, P-133); every integrand typed in `integrands` against SymPy at random points on two functions that are eigenfunctions of nothing. After the comparison: the pointwise sums against R3's vector code on the same basis and rule (⟨χ|H_Aψ⟩ = b·c/s and ⟨χ|g⟩ = gv·c/s to 10⁻⁹; Ω = 4, order 6).
+
+**16b. Rule A1 and its outcome** (`el1_a1.py`, `el1_a1_23S.json`, rows in `el1_a1_rows/`). Order kept (rule R0):
+
+| Step | Commit | Time (UTC) |
+|---|---|---|
+| One trial row, Ω = 4 at order 6 (`el1_a1_trial.json`: −33.979 0, plain −33.982 0), and timings of the exact matrices and of ψ at 10⁵ points (no A₁) | | 02:28 to 02:31 |
+| Rule A1 | a12d15a | pushed 02:32:04 |
+| Its six rows started; the last stored | | 02:32:12 and 02:32:21; 02:42:32 |
+| Rule A1 applied, once: the value | 4155b25 | 02:43:44; pushed 02:43:59 |
+| `compare_el1_constants.py`, run once | cdec639 | 02:43:59 |
+
+| Ω | N | order | A₁, transformed | plain − transformed |
+|---|---|---|---|---|
+| 6 | 118 | 10 | −33.989 268 168 | −6.7 × 10⁻⁶ |
+| 8 | 235 | 10 | −33.989 007 222 | −4.9 × 10⁻⁷ |
+| 10 | 411 | 10 | −33.989 033 013 | +8.8 × 10⁻⁸ |
+| 12 | 658 | 10 | −33.989 031 706 | −4.1 × 10⁻⁹ |
+| 14 | 988 | 8 | −33.989 031 951 | +6.9 × 10⁻⁸ |
+| 14 | 988 | 10 | −33.989 031 786 | +3.8 × 10⁻¹⁰ |
+
+**A₁(2³S) = −33.989 031 786, u = 3.2 × 10⁻⁷ (estimate).** u = twice the step from Ω = 12 (1.6 × 10⁻⁷) plus the step from order 8 (1.6 × 10⁻⁷). The steps in Ω are +2.6 × 10⁻⁴, −2.6 × 10⁻⁵, +1.3 × 10⁻⁶, −8.0 × 10⁻⁸. All guards pass: at the value's row every quadrature agrees with its exact matrix value to 2 × 10⁻¹¹ or better (norm, ⟨χ|ψ⟩, ⟨Dχ·Dψ⟩ against cᵀP2 x, ⟨Q_Y⟩, ⟨ψ|g⟩, ⟨P²⟩), and the two routes come together. The first draft of the rule stopped at Ω = 10; it was extended to 14 before the push, from timings alone.
+
+**Compared after the push** (`compare_el1_constants.py`, `compare_el1_constants_output.txt`; section 2 rule): YPP18 Table 1 (arXiv:1808.00806v3), row A₁, column 2³S: −33.989 031 782(2). Difference −4.4 × 10⁻⁹, U = 3.3 × 10⁻⁷: **agree**. An intermediate row of the preregistered E_L, not the confirmatory total; not blind (above). So YPP18's printed A₁ is right as printed, and our reading of H_A and Q is theirs. The difference is seventy times smaller than u: the order-8 step overstates the quadrature error at order 10.
+
+**16c. By-products.** B₁ = √2 Z²π⟨δ³(r₁) + δ³(r₂)⟩ = 46.929 464 562 (u 1.8 × 10⁻¹⁰) and C₁ = Z³π⟨…⟩ = 66.368 285 259 (u 2.6 × 10⁻¹⁰), from Q1 of `helium/checks/h5/assemble_h5.json` (they are B₃/8 and −C₃/8 of rule D3; no row in Table 1). δ₂E = ⟨P²G′P²⟩ = −8.990 440 566 (exact matrices; the same at Ω = 10, 12, 14 to the digits given), the quantity YPP18 optimize a basis on (line 546); no published value is known to me.
+
+**16d. Toward D₁: its second-order term S₂ = ⟨H_A G′ W⟩, W = r⃗₁/r₁³·∇₁ + r⃗₂/r₂³·∇₂** (`el1_d1.py`). YPP18's final D₁ (lines 738–753) is −2Z S₂ + E⁽⁴⁾(⟨2/r⟩ − 4E) + first-order terms. Here both sides are singular at a nucleus (Wψ → −Zψ/r₁²), so neither perturbed function comes from exact matrices. The logarithm is taken off both sides: with Q_W = (4/Z)Q_L, f = (H_A − ⟨H_A⟩)ψ = ft + g and (W − ⟨W⟩)ψ = wt + (4/Z)g,
+
+S₂ = ⟨χ_wt|ft⟩ − (4/Z)(qf − ⟨H_A⟩q) − (qW − ⟨W⟩q) + (4/Z)qg,  χ_wt = G′wt,
+
+with qf = ⟨Q_Lψ|H_Aψ⟩, q = ⟨Q_L⟩, qW = ⟨Q_Lψ|Wψ⟩, qg = ⟨Q_Lψ|g⟩. χ_wt is smooth. Its right-hand side ⟨Φ_n|wt⟩ needs only the values of the basis functions at the points (`basis_values`: no derivatives, so a row at Ω = 10 and order 10 takes five minutes), and ⟨χ_wt|ft⟩ is `el1_a1.integrands` again. Checked exactly on the hydrogen-like 1s state (`one_electron_s2`, SymPy): χ_W = (−2Z ln r − 2Z²r + c)ψ in closed form, the formula equals the direct ⟨χ_W|H_Aψ⟩ = −3Z⁵/2, and −2Z S₂ = 3Z⁶ is the second-order term of run 1's exact D₁ of 1s. On helium a trial row (Ω = 4, order 6; `el1_s2_trial.json`) gives qf, qg, ⟨Q_L⟩ and ⟨H_A⟩ equal to R3's stored row of the same basis and rule to ten digits (a test).
+
+Rule S2 (pushed 913175b at 02:53:17, before its five rows; applied once at 03:02:27; `el1_s2_23S.json`): **no value.** One guard failed on one row: the vector ⟨Φ_n|ψ⟩ of the row Ω = 10 at order 8 is 4.5 × 10⁻⁷ from the exact S x, against a limit of 10⁻⁷ that I had set without having seen an order-8 vector (order 10: 3.3 × 10⁻⁹). The rule is not changed. Its rows:
+
+| Ω | N | order | blocks | S₂ |
+|---|---|---|---|---|
+| 6 | 118 | 10 | 20 000 | −50.762 998 807 |
+| 8 | 235 | 10 | 20 000 | −50.762 836 937 |
+| 10 | 411 | 8 | 20 000 | −50.762 798 600 |
+| 10 | 411 | 10 | 20 000 | −50.762 817 952 |
+| 10 | 411 | 10 | 7 000 | −50.762 817 997 |
+
+Between orders 8 and 10 the smooth part (the only part the vectors feed) moves by 7 × 10⁻⁸; the change of S₂, 1.9 × 10⁻⁵, sits in the three logarithmic integrals. Rule S2b (pushed 5496713 at 03:03:36, before its one new row; it says what I knew and what I expected) loosens nothing: it drops the order-8 row and takes the value and the quadrature term from a new row, Ω = 10 at order 12, under rule S2's limits. Its row started at 03:03:40 and was stored at 03:09:11; the rule was applied once, at 03:09:56, and the value pushed at 03:10:05 (47545d2; `el1_s2_23S_b.json`): **S₂(2³S) = −50.762 818 9, u = 3.9 × 10⁻⁵ (estimate)**: twice the step from Ω = 8 (3.8 × 10⁻⁵), the step from order 10 to 12 (1.0 × 10⁻⁶) and the change with the other block size (4.6 × 10⁻⁸). All guards pass on the rows it uses (the new row: norm 8 × 10⁻¹⁵, ⟨χ_wt|ψ⟩ 2 × 10⁻¹⁰, the vector against S x 1.6 × 10⁻¹¹). I had expected a value near −50.762 82, an order step below 2 × 10⁻⁶ and u near 4 × 10⁻⁵; all three held. So −2Z S₂ = 203.051 276.
+
+There is no published S₂, so nothing was compared.
+
+**16d′. D₁ of 2³S: rule D1 and its outcome** (`el1_d1.py`: `d1_first_order_per_electron`, `d1_assemble`, `helium_d1`; `el1_d1_23S.json`). With time left after S₂, I wrote YPP18's first-order terms (lines 744–750) in PYP21 Table 4's operators; the docstring of `d1_first_order_per_electron` has the reading term by term. Per electron: (Z/8)Q51 + Z[E²Q53 + Z²Q56 + 3Z²Q15 + Q17 + 2EZ Q11 + 2EZ Q12 − 2E Q13 − 2Z Q16 − 2Z Q14] − X₁/2 (X₁ as in `el2_d2.py`) − (Z/2)Q28 + Z Q24 + (Z/4)[(E + Q7 + Z²(9 ln 2 − 7))Q1 − (Z + 1)Q3 + ½Q4]; D₁ = −2Z S₂ + E⁽⁴⁾(2Q7 − 4E) + twice that. Test before any helium number: with the exact values of the hydrogen-like 1s state (SymPy; one electron, two-electron operators zero, S₂ = −3Z⁵/2) `d1_assemble` gives run 1's exact D₁ for Z = 1, 2, 3. That tests the terms with Q1, Q11, Q22, Q53, Q56 and E only: no two-electron term, and not the convention of Q51.
+
+| Step | Commit | Time (UTC) |
+|---|---|---|
+| Rule D1, with the reading and its one-electron test (`helium_d1` not yet run) | f8320dc | pushed 03:18:03 |
+| Rule D1 applied, once, to stored inputs: the value | f0caa0e | 03:18:15; pushed 03:20:20 |
+| `compare_el1_constants.py` (the D₁ row added after that push) | c1e8e13 | 03:20:27 |
+
+Inputs: the column `ours` of `assemble_h5.json` for the eighteen operators, E at Ω = 18, E⁽⁴⁾ = −2.164 478 003 of `helium/w2/eq_23S.json` (R3), S₂ of rule S2b. **D₁(2³S) = −132.157 907 6, u = 2.4 × 10⁻⁴ (estimate).** Parts: −2Z S₂ = 203.051 276; E⁽⁴⁾(⟨2/r⟩ − 4E) = −19.993 961; first-order terms −315.215 222. u = Σ|∂D₁/∂input| u(input): S₂ 1.56 × 10⁻⁴, Q56 0.83 × 10⁻⁴, everything else 3 × 10⁻⁶ together; the rule had expected u near 2.4 × 10⁻⁴. Both guards pass (E⁽⁴⁾ against ⟨H_A⟩ of rule S2b's value row: 3.0 × 10⁻⁹).
+
+**Compared after the push** (section 2 rule): YPP18 Table 1, row D₁, column 2³S: −132.158 242 69(5). Difference +3.35 × 10⁻⁴, U = 2.4 × 10⁻⁴: **in between** (more than U, less than 3U; neither "agree" nor "disagree"). Not blind: I had seen the published D₁, and so knew the verdict when I pushed the value (its commit message says so). The rule is not changed and the value stands as computed.
+
+Looked at after the comparison, as diagnostics only (nothing was changed by them):
+- Each of the eighteen inputs agrees with PYP21 Table 4 by H5's stored verdicts (all within 5.2 × 10⁻⁷ of the printed six decimals; the commit message of c1e8e13 says "equals the printed digits", which is loose: Q22 rounds to one unit more in the last digit); putting the printed values in place of ours moves D₁ by −4 × 10⁻⁵, which is the table's rounding. In particular Q56 is within 5 × 10⁻⁷ of the table, so its share of u (0.83 × 10⁻⁴) overstates, and it cannot explain the difference.
+- The exact identity ⟨W⟩ = −Q1 holds on the S₂ rows to 8 × 10⁻⁸ at Ω = 10 (6 × 10⁻⁵ at Ω = 6).
+- S₂ alone would have to move by −8.4 × 10⁻⁵ (2.1 of its u) to close the gap. Its steps in the basis are +1.6 × 10⁻⁴ and +1.9 × 10⁻⁵ (Ω = 6, 8, 10), and its pieces (the smooth part, qf, qW) each change by 3 × 10⁻⁵ or less in the last step; A₁, computed with the same code for ⟨χ|H_Aψ⟩, had steps of the same size at these Ω and ended 4 × 10⁻⁹ from the published value. So an error of that size in S₂ would be a surprise, but S₂ has no row above Ω = 10 and no published value.
+- The other candidates: a two-electron term of my reading (untested; but every coefficient of the budget is the one I meant, and the terms are of order 1 to 100, so a wrong coefficient would show at a far larger size, except for the small terms Z Q24 (0.011) and (Z/8)Q51 (0.005), where a difference of 3 × 10⁻⁴ would need a convention I do not know of), and YPP18's printed formula (P-134 found one misprint in this paper, in A₃).
+I do not know which it is.
+
+**16e. Mistakes and repairs in run 8.** (i) I printed a range of YPP18's source that holds Table 1 (above); the lead is no longer blind to any number of that table. (ii) Twice, two of three background processes did not start (a redirect failed before Python ran); each time they were started by a second command about ten seconds later. No row was computed twice or lost. (iii) Rule S2's vector limit was a guess that the order-8 quadrature cannot meet; the rule gave no value, and rule S2b replaces the row instead of the limit. (iv) A new test compared numbers with R3's stored strings and failed on its first run; corrected before it was committed. (v) Half of rule A1's u is a quadrature step that overstates (16b); I leave u as the rule gives it. (vi) The test of rule D1's stored outcome failed on its first run with a NameError (a path variable the test file does not define); corrected before it was committed. (vii) Rule D1 was written fast, late in the run; its u for Q56 is H5's stored u, which the table shows to be far too wide, and its u for S₂ rests on three basis sizes.
+
+**16f. What the next run does.**
+
+1. **D₁ of 2³S: find the 3.4 × 10⁻⁴** (16d′). The value stands; any new value needs a new rule that says the lead knows the published D₁ and this run's outcome. In order of cost: (a) S₂ at Ω = 12 (one row at order 10 or 12, about fifteen minutes; `s2_row` as it is): if S₂ moves by about −8 × 10⁻⁵ the question is closed, and if it moves by 10⁻⁶ S₂ is cleared. (b) A test of the two-electron terms of the reading that uses no published number: the same D₁ formula on two electrons without repulsion (a product of hydrogen-like orbitals, where D₁ is the sum of the one-electron values and every operator is a product of one-electron integrals; SymPy), which tests Q3, Q4, Q12, Q15, Q21, Q28 and the E-dependence, though not the terms with 1/r. (c) Once the response P_L1(k) exists: D₁ from a fit of its large-k tail, as run 1 did for 1s; that tests the printed formula itself. How much a difference of this size in D₁ matters for E_L1 depends on how the tail of the integral is treated; that has not been worked out.
+2. **The response P_L1 = P_pwf + P_ver** (YPP18 lines 376–402), P_pwf = 2⟨H_A G′ P⃗ G(k) P⃗⟩ − 2⟨(Q_Y − ⟨Q_Y⟩)P⃗ G(k) P⃗⟩, P_ver = ⟨P⃗ G [H_B − 2kQ_B − k²/2 − ⟨H_B⟩] G P⃗⟩ − ⟨(2P⃗Q_B + kP⃗) G P⃗⟩ − ½⟨P²⟩. A design that reuses this run's code:
+   - P_pwf, first term: for each ³P pseudostate n, the S function ξ_n = P⃗·|n⟩ projected on the S basis (the exact S–P dipole matrix), then χ_n = G′ξ_n from exact matrices as in 16a, then ⟨χ_n|H_Aψ⟩ from a vector b_n′ = ⟨Φ_n′|H_Aψ⟩ on the S basis computed once (R3's `ea_prime.vectors_regularized`, with gv and the logarithmic terms as in 16a: exactly ⟨χ|g⟩ = −⟨Q_Lψ|ξ − ⟨ξ⟩ψ⟩). Large k must give back A₁ of 16b: that is this part's check C5.
+   - P_pwf, second term and P_ver's Q_B terms: Q_Y and Q_B are Coulomb potentials; the vector ⟨Φ^P|P⃗|Q_Yψ⟩ by quadrature (`el2_lean.py`'s kind of evaluator), the matrix of Q_B on the ³P basis exact (the solver's V and W).
+   - P_ver: the matrix of H_B on the ³P basis by quadrature, accumulated with matrix products over blocks of points (values, gradients and Laplacians of the basis functions: `second_order.basis_fields` with sym "P"); the steep rungs need `el2_helium.steep_rule`.
+   - First the one-electron test: run 1's `hydrogen_el.responses` returns `pwf` and `ver` of the 1s state at any k.
+   - Bases: bulk sets for both exponent pairs of the state, (5/2, 4/5) and (4, 4), in every family; the estimator of rule E3b (the linear term), tested on the exactly known one-electron case before any helium row.
+3. **2³P.** A₁ of 2³P is harder than this run's: near r₁ = 0 the p-wave part of H_Aψ behaves like r̂₁ⁱ/r₁², and its perturbed function holds a term r̂₁ⁱ that the basis r₁ⁱ × powers cannot follow, besides the logarithm; the transformation of 16a removes only the logarithm. YPP18 say the same of this state (lines 533–540).
+4. No `needs-spark` sub-task is open. Timings (one row per core): an A₁ row at Ω = 14 and order 10 takes about six minutes with its state; an S₂ row at Ω = 10 and order 10 five to six.
