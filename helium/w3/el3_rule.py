@@ -251,11 +251,21 @@ def survey(rows, c, out=None):
     both = {n: r for n, r in rows.items() if r["N_P"] and r["N_D"]}
     L += ["", "E0(K) = (2/3 pi) [F_N(K) + rho T_H(K)] and its extrapolations (rule E2a's forms)",
           "%-16s" % "row" + "".join("%11g" % K for K in Ks) + "    L on M     Q on M     L on lo    L on hi    resid"]
-    for name, r in both.items():
-        p = el3_pl3.weights(r)
+    pairs = {name: el3_pl3.weights(r) for name, r in both.items()}
+    # added after the rule was pushed (the rule's text and functions are unchanged): the rule's pairs of files too
+    pairs.update({"%s = %s + %s" % (k, a, b): el3_pl3.weights(rows[a], rows[b]) for k, (a, b) in PAIRS.items()
+                  if a != b and a in rows and b in rows})
+    for name, p in pairs.items():
         f = [fit(p, c, g, form)[0] for g, form in (("M", "L"), ("M", "Q"), ("lo", "L"), ("hi", "L"))]
         L.append("%-16s" % name + "".join("%11.4f" % e0(p, K, c) for K in Ks)
                  + "  %10.4f %10.4f %10.4f %10.4f  %.0e" % (*f, max(abs(v) for v in fit(p, c)[2])))
+    ks = [10, 30, 100, 300, 1000, 3000, 1e4, 3e4, 1e5]
+    L += ["", "k [kPt - A_3 - B_3/sqrt k - C_3 ln k/k]   (tends to D_3 = %.4f plus k w(k) where the bases follow the tail)" % c["D3"],
+          "%-16s" % "row" + "".join("%11g" % k for k in ks)]
+    for name, (om, W) in pairs.items():
+        kk = np.array(ks, float)
+        L.append("%-16s" % name + "".join("%11.3f" % v for v in kk * (el3_pl3.kpt(om, W, kk) - c["A3"] - c["B3"] / np.sqrt(kk)
+                                                                      - c["C3"] * np.log(kk) / kk)))
     text = "\n".join(L) + "\n"
     print(text)
     if out:
