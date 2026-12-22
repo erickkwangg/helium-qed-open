@@ -1,0 +1,108 @@
+W3 run 19: the bulk functions and the constant offset of run 18 (el3_p_explore_run19.py). Estimates; pointwise
+quantities and differences of two rows only: no E0(K), no fit of a row, no value of E_L3, nothing compared with a
+published number. The offset to remove is about +4.4e-4 in kPt, flat from k = 100 to 1e5.
+
+Part 1. Change of one family's part of kPt between two partial rows (the state at Omega = 6 unless the name says
+otherwise). k_half: the k where half of the change at k = 1e5 is reached (one pole at omega_0: k_half = omega_0).
+
+Fo: S6_Fo_dp35_T4 -> S6_Fo_bulk4_dp35_T4 (604 -> 694 functions; bulk Omega 3 -> 4)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -7.67e-06  -2.50e-05  -5.19e-05  -9.21e-05  -1.17e-04  -1.29e-04  -1.34e-04  -1.35e-04    k_half = 47.5
+   change of the family's part of the closure of A_3: -1.355e-04
+   lowest omega 0.104453 -> 0.102840; low integral at K = 3000 -0.08042; fitted limit +0.00731 (LW on G9), -0.23302 (L on M); check 3 3.4e-10; 412 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_bulk5_dp35_T4 (604 -> 820 functions; bulk Omega 3 -> 5)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -8.77e-06  -3.26e-05  -7.23e-05  -1.36e-04  -1.79e-04  -2.00e-04  -2.10e-04  -2.10e-04    k_half = 55.8
+   change of the family's part of the closure of A_3: -2.119e-04
+   lowest omega 0.104453 -> 0.102223; low integral at K = 3000 -0.12460; fitted limit +0.01300 (LW on G9), -0.36228 (L on M); check 3 2.1e-10; 789 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b112k5 (604 -> 640 functions; bulk selection [['2', '3/5', '112k:any:5']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.44e-06  -3.11e-06  -4.78e-06  -7.52e-06  -9.38e-06  -1.03e-05  -1.06e-05  -1.06e-05    k_half = 38.1
+   change of the family's part of the closure of A_3: -1.175e-05
+   lowest omega 0.104453 -> 0.104437; low integral at K = 3000 -0.00641; fitted limit +0.00050 (LW on G9), -0.01853 (L on M); check 3 1.2e-10; 605 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b111s5 (604 -> 640 functions; bulk selection [['2', '3/5', '111s:any:5']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -5.00e-06  -5.50e-06  -5.49e-06  -5.95e-06  -6.31e-06  -6.48e-06  -6.55e-06  -6.55e-06    k_half = 0.415
+   change of the family's part of the closure of A_3: -6.585e-06
+   lowest omega 0.104453 -> 0.102324; low integral at K = 3000 -0.00410; fitted limit +0.00010 (LW on G9), -0.01163 (L on M); check 3 3.2e-10; 558 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_bcross4 (604 -> 634 functions; bulk selection [['2', '3/5', '112s:any:4', '111k:any:4']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -2.76e-06  -3.19e-06  -4.18e-06  -6.60e-06  -8.27e-06  -9.07e-06  -9.41e-06  -9.44e-06    k_half = 40.4
+   change of the family's part of the closure of A_3: -9.511e-06
+   lowest omega 0.104453 -> 0.104371; low integral at K = 3000 -0.00566; fitted limit +0.00048 (LW on G9), -0.01637 (L on M); check 3 2.7e-10; 604 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b55_4 (604 -> 634 functions; bulk selection [['5/2', '5/2', 'any:any:4']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -5.67e-06  -2.12e-05  -4.58e-05  -8.21e-05  -1.04e-04  -1.15e-04  -1.19e-04  -1.20e-04    k_half = 47.6
+   change of the family's part of the closure of A_3: -1.201e-04
+   lowest omega 0.104453 -> 0.104242; low integral at K = 3000 -0.07158; fitted limit +0.00652 (LW on G9), -0.20740 (L on M); check 3 8.5e-11; 456 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b55_112_6 (604 -> 668 functions; bulk selection [['5/2', '5/2', '112k:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -3.65e-06  -1.70e-05  -3.80e-05  -7.21e-05  -9.53e-05  -1.07e-04  -1.12e-04  -1.13e-04    k_half = 57.6
+   change of the family's part of the closure of A_3: -1.132e-04
+   lowest omega 0.104453 -> 0.104411; low integral at K = 3000 -0.06650; fitted limit +0.00720 (LW on G9), -0.19350 (L on M); check 3 4.5e-10; 613 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b55_111_6 (604 -> 668 functions; bulk selection [['5/2', '5/2', '111k:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -6.96e-06  -1.96e-05  -4.03e-05  -7.26e-05  -9.33e-05  -1.03e-04  -1.08e-04  -1.08e-04    k_half = 50.2
+   change of the family's part of the closure of A_3: -1.083e-04
+   lowest omega 0.104453 -> 0.103794; low integral at K = 3000 -0.06435; fitted limit +0.00623 (LW on G9), -0.18668 (L on M); check 3 6.1e-10; 620 s
+Fo: S6_Fo_dp35_T4 -> S6_Fo_dp35_T4_b55_6 (604 -> 732 functions; bulk selection [['5/2', '5/2', 'any:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -8.50e-06  -3.32e-05  -7.68e-05  -1.50e-04  -2.01e-04  -2.26e-04  -2.37e-04  -2.38e-04    k_half = 60.6
+   change of the family's part of the closure of A_3: -2.390e-04
+   lowest omega 0.104453 -> 0.103786; low integral at K = 3000 -0.14041; fitted limit +0.01572 (LW on G9), -0.40899 (L on M); check 3 2.1e-10; 622 s
+Fo: S10_PoDoFo_dp35 -> S10_Fo_dp35_T4_b55_6 (604 -> 732 functions; bulk selection [['5/2', '5/2', 'any:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -8.50e-06  -3.32e-05  -7.68e-05  -1.50e-04  -2.01e-04  -2.26e-04  -2.37e-04  -2.38e-04    k_half = 60.6
+   change of the family's part of the closure of A_3: -2.389e-04
+   lowest omega 0.104453 -> 0.103786; low integral at K = 3000 -0.14033; fitted limit +0.01571 (LW on G9), -0.40876 (L on M); check 3 2.1e-10; 552 s
+Po: S6_Po_dp35_T4 -> S6_Po_bulk5_dp35_T4 (456 -> 564 functions; bulk Omega 3 -> 5)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.69e-05  -3.32e-05  -3.38e-05  -3.60e-05  -3.72e-05  -3.75e-05  -3.73e-05  -3.71e-05    k_half = 1.13
+   change of the family's part of the closure of A_3: -3.821e-05
+   lowest omega 0.000001 -> -0.000000; low integral at K = 3000 -0.02377; fitted limit -0.00010 (LW on G9), -0.06712 (L on M); check 3 6.9e-10; 433 s
+Po: S6_Po_dp35_T4 -> S6_Po_dp35_T4_b1s6 (456 -> 520 functions; bulk selection [['2', '3/5', '1s:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.24e-05  -2.32e-05  -2.18e-05  -2.11e-05  -2.07e-05  -2.03e-05  -1.98e-05  -1.97e-05    k_half = 0.753
+   change of the family's part of the closure of A_3: -2.029e-05
+   lowest omega 0.000001 -> 0.000000; low integral at K = 3000 -0.01291; fitted limit -0.00046 (LW on G9), -0.03614 (L on M); check 3 6.2e-10; 335 s
+Po: S6_Po_dp35_T4 -> S6_Po_dp35_T4_b55_6 (456 -> 520 functions; bulk selection [['5/2', '5/2', '1k:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.15e-05  -2.42e-05  -2.72e-05  -3.17e-05  -3.43e-05  -3.53e-05  -3.55e-05  -3.55e-05    k_half = 1.9
+   change of the family's part of the closure of A_3: -3.588e-05
+   lowest omega 0.000001 -> 0.000000; low integral at K = 3000 -0.02226; fitted limit +0.00048 (LW on G9), -0.06326 (L on M); check 3 4.7e-10; 287 s
+Do: S6_Do_dp35_T2 -> S6_Do_dp35_T2_b55_6 (280 -> 344 functions; bulk selection [['5/2', '5/2', 'any:any:6']])
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.05e-06  -5.68e-06  -1.06e-05  -1.62e-05  -1.93e-05  -2.08e-05  -2.14e-05  -2.15e-05    k_half = 30.6
+   change of the family's part of the closure of A_3: -2.170e-05
+   lowest omega 1.580562 -> 1.579304; low integral at K = 3000 -0.01299; fitted limit +0.00088 (LW on G9), -0.03741 (L on M); check 3 4.4e-10; 240 s
+Pe: S6_Pe_pp35_T4 -> S6_Pe_bulk5_pp35_T4 (253 -> 310 functions; bulk Omega 3 -> 5)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.46e-07  -6.37e-07  -5.98e-07  -7.36e-07  -9.66e-07  -1.31e-06  -2.66e-06  -6.79e-06    k_half = 1.9e+04
+   change of the family's part of the closure of A_3: -3.521e-04
+   lowest omega 1.423107 -> 1.422670; low integral at K = 3000 -0.00089; fitted limit +0.00083 (LW on G9), -0.00263 (L on M); check 3 2.1e-11, check 1 6.5e-13; 235 s
+Do: S6_Do_dp35_T2 -> S6_Do_bulk5_dp35_T2 (280 -> 388 functions; bulk Omega 3 -> 5)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -1.42e-06  -6.96e-06  -1.15e-05  -1.66e-05  -1.94e-05  -2.05e-05  -2.10e-05  -2.10e-05    k_half = 24
+   change of the family's part of the closure of A_3: -2.196e-05
+   lowest omega 1.580562 -> 1.574490; low integral at K = 3000 -0.01287; fitted limit +0.00075 (LW on G9), -0.03694 (L on M); check 3 1.6e-10; 491 s
+Se: S6_Se_pp35_T5 -> S6_Se_bulk5_pp35_T5 (599 -> 650 functions; bulk Omega 3 -> 5)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:  -5.36e-08  -6.10e-07  -9.28e-07  -1.05e-06  -1.03e-06  -1.01e-06  -9.18e-07  -6.84e-07    k_half = 4.36
+   change of the family's part of the closure of A_3: +3.284e-05
+   lowest omega -0.042065 -> -0.042065; low integral at K = 3000 -0.00063; fitted limit -0.00005 (LW on G9), -0.00179 (L on M); check 3 2.8e-09, check 1 1.8e-11; 389 s
+De: S6_De_pp35_T4 -> S6_De_bulk4_pp35_T4 (483 -> 549 functions; bulk Omega 3 -> 4)
+   k:                      1         10         30        100        300       1000      10000     100000
+   change of kPt:   3.61e-07   1.35e-07   6.49e-07   1.39e-06   1.57e-06   1.40e-06  -5.60e-08  -4.83e-06    k_half = 4.31e+04
+   change of the family's part of the closure of A_3: -4.062e-04
+   lowest omega 0.077726 -> 0.077556; low integral at K = 3000 +0.00080; fitted limit +0.00078 (LW on G9), +0.00224 (L on M); check 3 5.8e-10, check 1 1.3e-12; 432 s
+
+Part 2. The offset on whole rows: kPt - (large-k form with our constants) - rho w_H (pointwise; no fit).
+row                                                                             100        300       1000       3000      10000      30000     100000
+state Omega = 6, run 18's selected families (3D^o to total power 2)        3.99e-04   2.58e-04   2.23e-04   1.61e-04   9.14e-05   4.46e-05   1.50e-05
+state Omega = 6, with 3F^o at bulk Omega = 5                               2.62e-04   7.86e-05   2.31e-05  -4.63e-05  -1.18e-04  -1.66e-04  -1.96e-04
+state Omega = 6, with 3F^o and 3P^o at bulk Omega = 5                      2.26e-04   4.14e-05  -1.44e-05  -8.38e-05  -1.55e-04  -2.03e-04  -2.33e-04
+state Omega = 6, with (5/2, 5/2) to 6 in 3F^o                              2.49e-04   5.73e-05  -2.49e-06  -7.34e-05  -1.46e-04  -1.93e-04  -2.23e-04
+state Omega = 6, with (5/2, 5/2) to 6 in 3F^o, 3D^o, 3P^o                  2.01e-04   3.71e-06  -5.86e-05  -1.30e-04  -2.03e-04  -2.50e-04  -2.80e-04
+state Omega = 10, run 18's selected families                               4.31e-04   3.49e-04   4.10e-04   4.37e-04   4.47e-04   4.50e-04   4.56e-04
+state Omega = 10, with (5/2, 5/2) to 6 in 3F^o                             2.81e-04   1.48e-04   1.84e-04   2.03e-04   2.10e-04   2.12e-04   2.18e-04
+state Omega = 12, run 18's selected families                               4.31e-04   3.50e-04   4.14e-04   4.44e-04   4.57e-04   4.63e-04   4.70e-04

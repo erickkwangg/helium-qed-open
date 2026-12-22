@@ -425,6 +425,13 @@ def test_stored_rows_pass_their_built_in_checks(path):
         if ch["check1"] is not None:
             assert ch["check1"] < 1e-7 and ch["check2"] < 1e-6
         for name, n in ch["negative_omegas"].items():
+            if name == "Po" and n == 1:
+                # run 19: a 3P^o family that describes the state better than the state's own basis puts the
+                # reference pseudostate a little below it (S6_Po_bulk5_dp35_T4: omega = -4.6e-9, state Omega = 6)
+                ref = row["families"]["Po"]["reference"]
+                assert -1e-7 < ref["omega"] < 0 and ref["omega"] == row["families"]["Po"]["lowest_omega"]
+                assert ref["overlap"] > 0.999999 and abs(ref["W"]) < 1e-9 and row["omega_s"] == 6
+                continue
             assert n == (1 if name == "Se" else 0)
         return
     # the plain rule (kept only for the row that repeats run 16's) is less exact on the steep functions

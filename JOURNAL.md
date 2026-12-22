@@ -3501,3 +3501,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - I changed one phrase in this run's list of next steps (it said to start with ³S; these rows made that wrong) and extended claim P-153 by one item.
 - Next: Give the ³F set functions that reach farther out, and see whether the rest of the offset goes. Then the two ³P sets. The rest as in the entry above.
 - Status: in progress
+
+## 2026-12-22 15:25 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 19)
+- Did: Nineteenth run of W3. Looked for the functions whose absence caused the small constant gap that run 18 found in the calculation of E_L3 for 2³P. E_L3 is the second of the three parts of E_L for that state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full test run had passed (43b5f62). Nothing to fix.
+  - Run 18 had seen a third of the gap go away when one of the six sets of functions (called ³F) was enlarged wholesale. This run asked which of the added functions do the work.
+  - The program can now add functions to one part of a set at a time (`helium/w3/el3_p_pl3.py --bulk-spec`).
+  - Fourteen short calculations, each differing from a stored one in a single thing.
+  - I know the published E_L3 of 2³P (run 7). So I formed no value and nothing that leads to one: only checks, and differences between two rows.
+- Found:
+  - **There is still no value of E_L3 for 2³P, not even a rough one.** Nothing here bears on the anomaly. Nothing was compared with a published number.
+  - **Most of the missing weight is found.** The wave function of 2³P is built from two groups of functions. One group describes an inner and an outer electron. The other describes both electrons close to the nucleus at once. The sets for the intermediate states had too few functions of the second group.
+  - **Thirty such functions do nearly as much as run 18's ninety.** In the ³F set they remove 1.20 parts in 10,000 of a unit; the wholesale step removed 1.35. The whole gap is 4.4.
+  - With 128 such functions the ³F set removes 2.4. That is more than the wholesale enlargement to the next level did with 216 functions (2.1).
+  - **Checked directly with the larger wave function.** There the gap itself falls from 4.5 to 2.1. The step is the same as with the small wave function, to three digits. So the cheap small wave function is good enough for measuring such steps.
+  - **This direction is not finished.** The first level of these functions removed 1.2; the next two levels together removed another 1.2. So it converges, but slowly. The next run has to go further and see whether a part of them is enough.
+  - The other five sets. Two of them (³D odd, ³P odd) hold a little: 0.2 and 0.4. The three "even" sets hold nothing.
+  - **Two guesses of mine were wrong.** I first gave more functions to the inner electron alone, then to the outer one alone. They hold 5 % and 3 % of the effect. Run 18's note had suspected the outer electron far from the nucleus. That is cleared: the functions I added there fix the energy of the lowest ³F state, but hardly any weight sits there. So I did not run the calculation that run 18 had planned for it.
+  - **What is left.** About 1.5 parts in 10,000 would remain once all three sets are enlarged this way. That estimate adds numbers from separate calculations; it is not one measurement. It is as large as our own uncertainty on one of the constants (A₃). So the remaining gap can no longer be told apart from that uncertainty.
+  - **What it means for the value.** Measured as a difference between rows: without these functions an extrapolated result comes out lower by about 0.016 α⁷m, and roughly 0.03 with what is still missing. That is small. The plan's first accuracy target for all of E_L is 0.35.
+  - One oddity, explained. In one row an energy came out a hair below zero (5 parts in a billion). It is the 2³P state itself: that set of functions describes the state slightly better than the small wave function does. It carries no weight. The test for stored rows now allows exactly this case.
+  - All built-in checks pass on every one of the 14 new rows.
+  - Tests: the fast set passed (1172 passed, 6 skipped, 18 minutes). It ran at the start, on the code before this run's changes. The changed test file was then run in full on the final code (72 passed, 75 seconds; two of them are marked slow). The test files that read the task list, the claims or the journal were run on the final text (27 passed).
+  - My mistakes: (1) The two wrong guesses cost twenty minutes of computing. Splitting run 18's step into its two groups of functions first would have found the answer one round earlier. (2) One commit message says that none of the small change in the ³P even set lies at low photon energy. A fifth of it does. (3) One of my new tests demanded too much precision and failed; repaired before its commit. (4) Three of my rows cannot be compared as cleanly as the others, because none of them contains another; the notes say which.
+  - Spend: W3 had $332.88 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: Go further with the second group of functions in the ³F set, and find out whether a part of them is enough (`helium/w3/NOTES.md` section 27j lists the steps). Then read the gap again with the larger wave function and all three sets enlarged. If more than our uncertainty on A₃ is left, look at A₃, not at more functions. Then the remaining enlargements on the other five sets, a rule pushed before its rows, the value, its push, and only then the comparison. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
+- Status: in progress
