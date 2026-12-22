@@ -1,0 +1,499 @@
+{
+ "state": "2^3P",
+ "quantity": "E_L3 (alpha^7 m; YPP18 label eqL3)",
+ "rule": {
+  "value": -1045.2785672053285,
+  "u": 0.08622467682817282,
+  "est_V": -1045.2785672053285,
+  "sum_of_budget": 0.08622467682817282,
+  "budget": {
+   "(a) the state": 0.010711551155509369,
+   "(b) Po: half steps of the ladder": 0.0008092913738370419,
+   "(b) Po: a third spectator exponent": 0.00021423363160552993,
+   "(b) Po: bulk sets 3 -> 4 on the value's family": 0.000395774156749868,
+   "(b) Po: the plain functions to 2 on the rungs": 0.0003948738029516025,
+   "(b) Po: the ladder's top to 20480": 5.135875641215358e-05,
+   "(b) Do: half steps of the ladder": 0.0007084846922101683,
+   "(b) Do: a third spectator exponent": 0.0010661498112612524,
+   "(b) Do: bulk sets 3 -> 4 on the value's family": 7.908859073255338e-05,
+   "(b) Do: the selected channel on the rungs to total power 4": 0.0010758469874675087,
+   "(b) Do: the ladder's top to 20480": 5.804428335388204e-05,
+   "(b) Fo: half steps of the ladder": 0.0014712847554304365,
+   "(b) Fo: a third spectator exponent": 0.0017117910497665464,
+   "(b) Fo: bulk sets 3 -> 4 on the value's family": 0.00010060726528547922,
+   "(b) Fo: every function to 2 on the rungs in place of the selection": 0.003177504894810053,
+   "(b) Fo: the ladder's top to 20480": 8.202656345968997e-05,
+   "(b) Se: in place of half steps, three rungs for two (16 rungs) on the family with every function to 2": 0.010213450145597252,
+   "(b) Se: in place of half steps, the selected family's ladder moved by half a step (3.75 to 7680)": 4.4809348218680694e-05,
+   "(b) Se: a third spectator exponent": 6.633853493118554e-05,
+   "(b) Se: bulk sets 3 -> 5": 9.844616125192316e-05,
+   "(b) Se: every function to 3 on the rungs in place of the selection": 0.004059105573213921,
+   "(b) Se: every function to 3 on the rungs with the selection": 0.00019625720947748392,
+   "(b) Se: the ladder's top to 20480": 0.0019745168152333725,
+   "(b) Pe: half steps of the ladder": 0.0018323170492738966,
+   "(b) Pe: a third spectator exponent": 0.000225862570417902,
+   "(b) Pe: bulk sets 3 -> 5": 0.0016601081997435962,
+   "(b) Pe: every function to 2 on the rungs with the selection": 0.0025953688499156203,
+   "(b) Pe: the ladder's top to 20480": 0.003032505913867974,
+   "(b) De: half steps of the ladder": 0.0028905838303021135,
+   "(b) De: a third spectator exponent": 0.0017498048037390764,
+   "(b) De: bulk sets 3 -> 4": 0.0015690138949875504,
+   "(b) De: every function to 2 on the rungs in place of the selection": 0.0011879599741666947,
+   "(b) De: the ladder's top to 20480": 0.002073718822560406,
+   "(c) Do: quadrature order 10": 1.838092059946714e-08,
+   "(c) Fo: quadrature order 10": 4.749222979523322e-09,
+   "(d) Fo: the second pair beyond the last power read": 0.012593532390283255,
+   "(d) Do: the second pair beyond the last power read": 0.00038320186146728163,
+   "(d) Po: the second pair beyond the last power read": 0.0006998979034961849,
+   "(d') Fo: outside the caps": 0.0005686672048027253,
+   "(d') Do: outside the caps": 7.485693250607831e-05,
+   "(d') Po: outside the caps": 1.2051634134195143e-05,
+   "(e) Se: the functions of the second pair": 0.0004903447557342372,
+   "(e) Pe: the functions of the second pair": 0.0012959742689063185,
+   "(e) De: the functions of the second pair": 0.0018910843701163385,
+   "(f) forms and grids": 0.0056286175777131575,
+   "(g) constants": 0.0035238447042047483,
+   "(h) E_L3(He+)": 9.88706806730035e-13,
+   "(n) the noise of the source vectors": 1.3279714730168978e-05,
+   "(t) estimator on the exactly known case": 0.0014712209112040622
+  },
+  "steps_signed": {
+   "V - W": -0.0053557755777546845,
+   "Po: half steps of the ladder": -0.00040464568691852095,
+   "Po: a third spectator exponent": -0.00010711681580276496,
+   "Po: bulk sets 3 -> 4 on the value's family": -0.000197887078374934,
+   "Po: the plain functions to 2 on the rungs": -0.00019743690147580126,
+   "Po: the ladder's top to 20480": 2.567937820607679e-05,
+   "Do: half steps of the ladder": 0.00035424234610508415,
+   "Do: a third spectator exponent": 0.0005330749056306262,
+   "Do: bulk sets 3 -> 4 on the value's family": -3.954429536627669e-05,
+   "Do: the selected channel on the rungs to total power 4": 0.0005379234937337543,
+   "Do: the ladder's top to 20480": 2.902214167694102e-05,
+   "Fo: half steps of the ladder": 0.0007356423777152183,
+   "Fo: a third spectator exponent": 0.0008558955248832732,
+   "Fo: bulk sets 3 -> 4 on the value's family": -5.030363264273961e-05,
+   "Fo: every function to 2 on the rungs in place of the selection": 0.0015887524474050266,
+   "Fo: the ladder's top to 20480": 4.101328172984499e-05,
+   "Se: in place of half steps, three rungs for two (16 rungs) on the family with every function to 2": -0.005106725072798626,
+   "Se: in place of half steps, the selected family's ladder moved by half a step (3.75 to 7680)": -2.2404674109340347e-05,
+   "Se: a third spectator exponent": -3.316926746559277e-05,
+   "Se: bulk sets 3 -> 5": -4.922308062596158e-05,
+   "Se: every function to 3 on the rungs in place of the selection": -0.0020295527866069606,
+   "Se: every function to 3 on the rungs with the selection": -9.812860473874196e-05,
+   "Se: the ladder's top to 20480": 0.0009872584076166863,
+   "Pe: half steps of the ladder": 0.0009161585246369483,
+   "Pe: a third spectator exponent": 0.000112931285208951,
+   "Pe: bulk sets 3 -> 5": 0.0008300540998717981,
+   "Pe: every function to 2 on the rungs with the selection": 0.0012976844249578102,
+   "Pe: the ladder's top to 20480": 0.001516252956933987,
+   "De: half steps of the ladder": 0.0014452919151510567,
+   "De: a third spectator exponent": 0.0008749024018695382,
+   "De: bulk sets 3 -> 4": 0.0007845069474937752,
+   "De: every function to 2 on the rungs in place of the selection": 0.0005939799870833474,
+   "De: the ladder's top to 20480": -0.001036859411280203,
+   "Do: quadrature order 10": 1.838092059946714e-08,
+   "Fo: quadrature order 10": -4.749222979523322e-09
+  },
+  "forms": {
+   "LW on G9": -1045.2785672053285,
+   "QW on G9": -1045.2769707860584,
+   "LW on M": -1045.2781761833733,
+   "LW on hi": -1045.2808822814038,
+   "LW on wide": -1045.2825994036361
+  },
+  "fit_LW_on_G9": {
+   "coefficients E, p, q, s, m": [
+    -1045.2785672053285,
+    -0.6133889187363581,
+    -1.9141665419412428,
+    1.4374323284200266,
+    0.011524427918517188
+   ],
+   "residuals": [
+    4.186808837403078e-06,
+    -1.1061938948841998e-05,
+    7.303335223696195e-06,
+    8.3405529949232e-06,
+    -4.6361599288502475e-06,
+    -1.1484576816656045e-05,
+    1.4311058293969836e-07,
+    1.1888296739925863e-05,
+    -4.6794255013082875e-06
+   ]
+  },
+  "tails": {
+   "Fo": {
+    "S6_Fo_b55_T24a2b2_guard_sum8 t": {
+     "read_to": 18,
+     "last_step": 0.0005612517195966518,
+     "G4": 0.004441588162712829,
+     "ratio4": 0.8878133754427577,
+     "P4": 0.010272509907825664,
+     "exponent4": 1.9579756166972384,
+     "G6": 0.0039985174382694,
+     "ratio6": 0.8769122514396508,
+     "tail": 0.010272509907825664
+    },
+    "S6_Fo_b55_T24a2b2_guard_sum8 t:a<=1,b<=1": {
+     "read_to": 19,
+     "last_step": 0.0005095231950343337,
+     "G4": 0.004821169460489275,
+     "ratio4": 0.9044170752357349,
+     "P4": 0.012593532390283255,
+     "exponent4": 1.7538174287115005,
+     "G6": 0.003973844303785698,
+     "ratio6": 0.8863525697662674,
+     "tail": 0.012593532390283255
+    }
+   },
+   "Do": {
+    "S6_Do_b55_T16a4b4_guard t:a<=3,b<=3": {
+     "read_to": 16,
+     "last_step": 2.970525064684864e-05,
+     "G4": 0.0001810075899443444,
+     "ratio4": 0.8590249622970049,
+     "P4": 0.00038320186146728163,
+     "exponent4": 2.195498399813683,
+     "G6": 0.00015689453859658655,
+     "ratio6": 0.8408076945462375,
+     "tail": 0.00038320186146728163
+    }
+   },
+   "Po": {
+    "S6_Po_b55_T16a4b4_guard t:a<=3,b<=3": {
+     "read_to": 16,
+     "last_step": 3.3478756989863134e-05,
+     "G4": 0.0006998979034961849,
+     "ratio4": 0.9543498466835924,
+     "P4": null,
+     "exponent4": 0.6750881636471122,
+     "G6": 0.0002261822142983902,
+     "ratio6": 0.871067427562312,
+     "tail": 0.0006998979034961849
+    }
+   }
+  },
+  "outside_the_caps_signed": {
+   "Fo": 0.00028433360240136263,
+   "Do": 3.7428466253039156e-05,
+   "Po": 6.0258170670975716e-06
+  },
+  "even_scatter": {
+   "Se": {
+    "spread": 0.0004903447557342372,
+    "largest": 0.00032742087394144876,
+    "term": 0.0004903447557342372,
+    "cuts": 21
+   },
+   "Pe": {
+    "spread": 0.0012959742689063185,
+    "largest": 0.0008355217139602455,
+    "term": 0.0012959742689063185,
+    "cuts": 21
+   },
+   "De": {
+    "spread": 0.0018910843701163385,
+    "largest": 0.001171207666931145,
+    "term": 0.0018910843701163385,
+    "cuts": 21
+   }
+  },
+  "directions_not_measured": {
+   "terms set to twice the largest measured term of (b)": [],
+   "rows that failed G1 or G3": {}
+  },
+  "exact_case": {
+   "kappa": 0.00014712209112040622,
+   "p_floor": 10.0,
+   "p_of_V": -0.6133889187363581,
+   "cases_p": {
+    "0.98": -37.58231514575126,
+    "0.99": -18.136346310237812,
+    "0.995": -8.909967118796919,
+    "0.999": -1.7571898985302754,
+    "1.001": 1.7449545611687771,
+    "1.005": 8.604053245906224,
+    "1.01": 16.91231344528684,
+    "1.02": 32.68014037538047
+   }
+  },
+  "noise_of_V_by_family": {
+   "Se": 4.4516991784841745e-07,
+   "Pe": 1.8572786811050584e-09,
+   "De": 2.1967398715645675e-09,
+   "Po": 6.390322041529083e-08,
+   "Do": 1.0943002603039297e-07,
+   "Fo": 1.2657157547322206e-05
+  },
+  "est_W": -1045.2732114297507,
+  "E0_of_V": {
+   "150": -1045.262014949895,
+   "200": -1045.2613871420465,
+   "300": -1045.2606519371577,
+   "500": -1045.2594195696377,
+   "700": -1045.2580295021376,
+   "1000": -1045.255649496299,
+   "1500": -1045.2511751346929,
+   "2000": -1045.246320252788,
+   "3000": -1045.2359884922478,
+   "5000": -1045.2140922095052
+  },
+  "G6_delta_at_300_1000_3000": [
+   0.008804531860717724,
+   0.0395844251447619,
+   0.15003753690856492
+  ],
+  "reference_state": {
+   "V": {
+    "index": 0,
+    "omega": 3.93300982892697e-08,
+    "overlap": 0.9999999829712016,
+    "closure_psi": 0.9999999930478508,
+    "weight_tt": 1.3436142862348008e-12,
+    "weight_SS": 5.395361157953732e-15,
+    "W": -1.6186083473861194e-15
+   },
+   "W": {
+    "index": 0,
+    "omega": 3.931667702516961e-08,
+    "overlap": 0.999999982956258,
+    "closure_psi": 0.9999999930451166,
+    "weight_tt": 1.2156982741690294e-12,
+    "weight_SS": 3.7917639645605835e-14,
+    "W": -1.137529189368175e-14
+   }
+  },
+  "check_C5_joint_reported": {
+   "A": {
+    "fit_minus_exact": 7.865911378606132e-05,
+    "six_terms": 7.301423617639673e-05
+   },
+   "B": {
+    "fit_minus_exact": -0.00443940987309856,
+    "six_terms": -0.003156432718534335
+   },
+   "C": {
+    "fit_minus_exact": 0.08377247595823259,
+    "six_terms": 0.05468378839128678
+   },
+   "D": {
+    "fit_minus_exact": -0.5670361436616094,
+    "six_terms": -0.36480910147244117
+   }
+  },
+  "checks": {
+   "V": {
+    "norm": 3.013145288832675e-13,
+    "L2": 1.7763568394002505e-15,
+    "split": 3.927873043178728e-16,
+    "check1": 3.3744363572924877e-10,
+    "check2": 4.709062029206734e-10,
+    "check3": 8.645263172013529e-09,
+    "orthonormality": 2.3275804406314547e-121,
+    "negative_omegas": {
+     "Po": 0,
+     "Do": 0,
+     "Fo": 0,
+     "Se": 1,
+     "Pe": 0,
+     "De": 0
+    },
+    "noise_kPt": 6.163689016942732e-08,
+    "noise_fitted_LW_G9": 1.3279714730168978e-05,
+    "trk": 1.9999849080781837,
+    "reference": {
+     "omega": 3.93300982892697e-08,
+     "overlap": 0.9999999829712016,
+     "weight_SS": 5.395361157953732e-15,
+     "W": -1.6186083473861194e-15
+    }
+   },
+   "W": {
+    "norm": 1.974975738505691e-12,
+    "L2": 3.552713678800501e-15,
+    "split": 2.808694513007844e-16,
+    "check1": 1.058730114075959e-11,
+    "check2": 1.8853452132816528e-10,
+    "check3": 8.645196225565144e-09,
+    "orthonormality": 2.3275804406314547e-121,
+    "negative_omegas": {
+     "Po": 0,
+     "Do": 0,
+     "Fo": 0,
+     "Se": 1,
+     "Pe": 0,
+     "De": 0
+    },
+    "noise_kPt": null,
+    "noise_fitted_LW_G9": null,
+    "trk": 1.9999849119210253,
+    "reference": {
+     "omega": 3.931667702516961e-08,
+     "overlap": 0.999999982956258,
+     "weight_SS": 3.7917639645605835e-14,
+     "W": -1.137529189368175e-14
+    }
+   }
+  },
+  "closure_A3_of_V": -47.434147532576254,
+  "moment_A3_of_V_state": -47.453395234675185,
+  "label": "estimate; rule E3P of el3_p_rule.py (see the rule's list of what its u does not cover)"
+ },
+ "rows_needed": [
+  "S10_Fo_dp35_T4_b55_18a2b2",
+  "S10_PoDo_dp35_T4_b55_16a3b3",
+  "S10_SePeDe_pp35_T4",
+  "S10_Se_pp35_T5",
+  "S12_Fo_dp35_T4_b55_18a2b2",
+  "S12_PoDo_dp35_T4_b55_16a3b3",
+  "S12_SePeDe_pp35_T5",
+  "S6_De_bulk4_pp35_T4",
+  "S6_De_pp35_T4",
+  "S6_De_pp35_T4_half",
+  "S6_De_pp35_T4_sp1",
+  "S6_De_r2",
+  "S6_Do_bulk4_dp35_T2_b55_16a3b3",
+  "S6_Do_dp35_T2",
+  "S6_Do_dp35_T2_b55_16a3b3",
+  "S6_Do_dp35_T2_half",
+  "S6_Do_dp35_T2_o10",
+  "S6_Do_dp35_T2_sp1",
+  "S6_Do_dp35_T4",
+  "S6_Fo_bulk4_dp35_T4_b55_18a2b2",
+  "S6_Fo_dp35_T4",
+  "S6_Fo_dp35_T4_b55_18a2b2",
+  "S6_Fo_dp35_T4_half",
+  "S6_Fo_dp35_T4_o10",
+  "S6_Fo_dp35_T4_sp1",
+  "S6_Fo_r2",
+  "S6_O3",
+  "S6_O3_oddbulk4_SePe_r2",
+  "S6_O3_top20480",
+  "S6_Pe_bulk5_pp35_T4",
+  "S6_Pe_pp35_T4",
+  "S6_Pe_pp35_T4_half",
+  "S6_Pe_pp35_T4_sp1",
+  "S6_Pe_r2_pp35_T4",
+  "S6_Po_bulk4_dp35_T4_b55_16a3b3",
+  "S6_Po_dp35_T4",
+  "S6_Po_dp35_T4_b55_16a3b3",
+  "S6_Po_dp35_T4_half",
+  "S6_Po_dp35_T4_plain2",
+  "S6_Po_dp35_T4_sp1",
+  "S6_Se_bulk5_pp35_T5",
+  "S6_Se_pp35_T5",
+  "S6_Se_pp35_T5_shift",
+  "S6_Se_pp35_T5_sp1",
+  "S6_Se_r2_dense",
+  "S6_Se_r2_top20480",
+  "S6_Se_r3",
+  "S6_Se_r3_pp35_T5"
+ ],
+ "chains_needed": [
+  "S6_De_b55_T16a4b4_guard",
+  "S6_Do_b55_T16a4b4_guard",
+  "S6_Do_b55_T8",
+  "S6_Fo_b55_T10",
+  "S6_Fo_b55_T24a2b2_guard_sum8",
+  "S6_Pe_b55_T16a4b4_guard",
+  "S6_Po_b55_T16a4b4_guard",
+  "S6_Se_b55_T16a4b4_guard"
+ ],
+ "V_parts": [
+  [
+   "S12_SePeDe_pp35_T5",
+   [
+    "Se",
+    "Pe",
+    "De"
+   ]
+  ],
+  [
+   "S12_PoDo_dp35_T4_b55_16a3b3",
+   [
+    "Po",
+    "Do"
+   ]
+  ],
+  [
+   "S12_Fo_dp35_T4_b55_18a2b2",
+   [
+    "Fo"
+   ]
+  ]
+ ],
+ "W_parts": [
+  [
+   "S10_SePeDe_pp35_T4",
+   [
+    "Pe",
+    "De"
+   ]
+  ],
+  [
+   "S10_Se_pp35_T5",
+   [
+    "Se"
+   ]
+  ],
+  [
+   "S10_PoDo_dp35_T4_b55_16a3b3",
+   [
+    "Po",
+    "Do"
+   ]
+  ],
+  [
+   "S10_Fo_dp35_T4_b55_18a2b2",
+   [
+    "Fo"
+   ]
+  ]
+ ],
+ "constants": {
+  "A3": -47.453411125283814,
+  "B3": 357.95009927378186,
+  "C3": -506.217885045778,
+  "D3": 1121.2030468095898,
+  "G3": -0.06501538808940723,
+  "F3": 2.079835929091104
+ },
+ "constants_u": {
+  "A3": 0.00014494750136861967,
+  "B3": 6.269234387317404e-07,
+  "C3": 8.866036296240054e-07,
+  "D3": 0.001731034591531848,
+  "G3": 2.975917018448182e-05,
+  "F3": 1.0675904604795505e-12
+ },
+ "rho": 0.9887068067300352,
+ "E_L3_He+": -1057.3876089343003,
+ "limits": {
+  "norm": 1e-09,
+  "L2": 1e-12,
+  "split": 1e-12,
+  "check1": 1e-09,
+  "check2": 1e-07,
+  "check3": 1e-07,
+  "noise": 0.0001,
+  "omega_2S": -0.042065,
+  "omega_2S_window": 1e-06,
+  "reference_omega": 1e-06,
+  "reference_overlap": 0.999999,
+  "reference_term": 1e-06,
+  "residual": 0.001,
+  "delta": 1.0
+ },
+ "seen_terms_before_the_push": {
+  "(b) the directions stored at the push": 0.0454,
+  "(d) Fo": 0.0126,
+  "(d) Do": 0.00038,
+  "(d) Po": 0.0007,
+  "(d') Fo": 0.00057,
+  "(d') Do": 7.5e-05,
+  "(d') Po": 1.2e-05,
+  "(e) Se": 0.00049,
+  "(e) Pe": 0.0013,
+  "(e) De": 0.00189
+ }
+}
