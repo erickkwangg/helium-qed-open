@@ -215,7 +215,12 @@ def s_side(state, order=10, chunk=4000, workers=1, comps=None):
         flint.ctx.prec = old
     qy_exact = -0.25 * (2 * Z * float(state.exact["Q53"].mid()) - 2 * float(state.exact["Q7"].mid()))
     second = 2 * (q["qy_p2"] - q["qy"] * p2)
-    x_parts = chi_p2 - (q["qA_p2"] - q["qA"] * p2)
+    # chi_ft's term over the QUADRATURE norm, like the other terms (hv and gv are quadrature sums): only then is
+    # the number rule A1P's in the same basis at any order. The six rows of run 26 were built before this line
+    # had the factor: their stored A1_HA_side used the exact norm here, a difference of 2 |c^T P2 x/s| |norm_rel|
+    # (6.5e-13 at order 10, below the scatter of 2e-12 between builds that sum in another order; 1.8e-10 on
+    # the first small row at order 8); found by the slow test at order 6, where it is 4e-8.
+    x_parts = chi_p2 / (1 + norm_rel) - (q["qA_p2"] - q["qA"] * p2)
     return {"c": c, "omega": state.omega, "N": N, "order": order, "points": int(n), "E": E0, "s": s,
             "QA_mean": q["qA"], "QY_mean": q["qy"], "Q_mean": q["qA"] + q["qy"], "H_A_mean": q["ha"], "P2_exact": p2,
             "A1_HA_side": -2 * x_parts + second, "QY_term": second, "chi_ft_P2": chi_p2,

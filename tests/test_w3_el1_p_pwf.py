@@ -156,8 +156,52 @@ def test_stored_row_passes_its_checks(path):
     assert row["closure"] == pytest.approx(sum(p["closure"] for p in fams.values()), abs=1e-12)
     assert np.allclose(mod.kp(row, row["kgrid"]), row["k_P_pwf"], rtol=1e-12)
     assert mod.kp(row, 1e13)[0] == pytest.approx(row["closure"], abs=1e-6)
-    # the closure tends to this state's own A_1 from above in size: families that are not complete lack weight
-    assert abs(row["closure_minus_A1_HA_side"]) < 0.5 / (row["rungs"] and float(row["rungs"][-1]) ** 0.25 or 1)
+    # families that are not complete lack the weight above their ladder's top: the closure is short of this
+    # state's own A_1 by 0.0042 or less with the ladder to 5120 (0.12 on the first small row, ladder to 160)
+    assert 0 < row["closure_minus_A1_HA_side"] < (0.2 if float(row["rungs"][-1]) < 1000 else 0.01)
+
+
+def _row(name):
+    return json.loads((W3 / "el1_p_pwf_rows" / f"{name}.json").read_text())
+
+
+def test_readings_of_run_26():
+    """The numbers of NOTES.md section 34: identities, closures and differences of rows (no value of E_L1)."""
+    a, b, c, t, d = (_row(n) for n in ("S6_O4", "S6_O5", "S8_O4", "S6_O4_top20480", "S10_O5"))
+    # A_1 from the H_A side is rule A1P's A_1 of the same basis (the perturbed function on the other side)
+    for row, lim in ((a, 1e-11), (b, 1e-11), (t, 1e-11), (c, 2e-10), (d, 1e-8)):
+        assert row["s_order"] == 10 and abs(row["s_side"]["A1_HA_side"] - row["A1_own_rule_A1P_row"]) < lim
+    assert a["A1_own_rule_A1P_row"] == pytest.approx(-31.976766080221573, abs=1e-13)
+    assert d["A1_own_rule_A1P_row"] == pytest.approx(-31.97754275645096, abs=1e-13)      # rule A1P's value row
+    # the closure against that A_1: 1.3 parts in 1e4 with the ladder to 5120, at both states; 2.9 times less
+    # with the ladder to 20 480
+    for row, lo, hi in ((a, 0.0041, 0.0043), (c, 0.0041, 0.0043), (b, 0.0039, 0.0040), (t, 0.0014, 0.0015)):
+        assert lo < row["closure_minus_A1_HA_side"] < hi
+    assert a["closure_minus_A1_HA_side"] / t["closure_minus_A1_HA_side"] == pytest.approx(2.93, abs=0.01)
+    assert t["rungs"][-1] == "20480" and t["families"]["D"]["highest_omega"] > 15 * a["families"]["D"]["highest_omega"]
+    ks = [10, 100, 1000, 1e4, 1e5]
+    assert np.max(np.abs(mod.kp(t, ks) - mod.kp(a, ks))) < 1e-5            # the ladder's top does not matter below 1e5
+    step_f = mod.kp(b, ks) - mod.kp(a, ks)                                 # the families, Omega_f 4 -> 5
+    assert np.all(step_f < 0) and np.max(np.abs(step_f)) < 1.01e-4
+    step_s = mod.kp(c, ks) - mod.kp(a, ks)                                 # the state, Omega 6 -> 8
+    own = c["s_side"]["A1_HA_side"] - a["s_side"]["A1_HA_side"]
+    assert own == pytest.approx(-6.472e-4, abs=1e-7)
+    assert np.all(np.abs(step_s - own) < 1.0e-4) and step_s[2] == pytest.approx(-7.08e-4, abs=1e-6)
+    # where A_1 comes from: the closed-form part carries nearly all of it
+    assert a["closure_minus_Q_psi"] == pytest.approx(-33.3526, abs=1e-4) and a["closure_chi_ft"] == pytest.approx(-0.02396, abs=1e-5)
+    fam = a["families"]
+    assert fam["Pe"]["closure"] / fam["S"]["closure"] == pytest.approx(2.84, abs=0.01)
+    assert fam["D"]["closure"] / fam["S"]["closure"] == pytest.approx(4.84, abs=0.01)
+
+
+def test_stored_table_lists_every_row():
+    text = (W3 / "el1_p_pwf_trial.txt").read_text()
+    assert "no value of" in text and "no F(K), no fit" in text
+    for path in ROWS:
+        row = json.loads(path.read_text())
+        assert path.stem + ":" in text and "%.6f" % row["closure"] in text
+        assert "%.9f" % row["s_side"]["A1_HA_side"] in text
+    assert "He+(1s), scaled" in text and "times 0.988707" in text
 
 
 # ------------------------------------------------------------------------------------------------

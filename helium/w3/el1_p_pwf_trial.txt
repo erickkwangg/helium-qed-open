@@ -13,6 +13,12 @@ S6_O4: state Omega = 6 (N = 168, order 10); families Omega = 4, rungs 5 to 5120,
    check 1 (b by quadrature against the exact b): S 1.8e-11, Pe 2.5e-12, D 1.3e-12;  Thomas-Reiche-Kuhn 1.99999971;  lowest omega -0.042065
    closure -2 sum alpha beta/(3 s c_f) = -31.972565 (S -3.682195, Pe -10.462994, D -17.827376);  closure - A_1 from the H_A side = +0.004201
    closure by parts: chi_ft -0.023964, -(Q psi) -33.352618, <Q> term 1.404017
+S6_O4_top20480: state Omega = 6 (N = 168, order 10); families Omega = 4, rungs 5 to 20480, N = 429 + 213 + 465 (order 8); 621 s
+   S side: norm -2.7e-11, <Phi|psi> against S x 1.7e-09, x.hv against <H_A> -4.0e-15, x.gv against <psi|g_A> 1.4e-15, <chi_ft|psi> -8.8e-26
+   A_1 from the H_A side -31.976766080;  rule A1P's row of this Omega -31.976766080;  difference +6.4e-14
+   check 1 (b by quadrature against the exact b): S 1.8e-11, Pe 2.5e-12, D 1.3e-12;  Thomas-Reiche-Kuhn 1.99999966;  lowest omega -0.042065
+   closure -2 sum alpha beta/(3 s c_f) = -31.975331 (S -3.682496, Pe -10.463920, D -17.828915);  closure - A_1 from the H_A side = +0.001435
+   closure by parts: chi_ft -0.023964, -(Q psi) -33.355384, <Q> term 1.404017
 S6_O5: state Omega = 6 (N = 168, order 10); families Omega = 5, rungs 5 to 5120, N = 525 + 266 + 598 (order 8); 520 s
    S side: norm -2.7e-11, <Phi|psi> against S x 1.7e-09, x.hv against <H_A> -1.0e-15, x.gv against <psi|g_A> 3.2e-15, <chi_ft|psi> -8.8e-26
    A_1 from the H_A side -31.976766080;  rule A1P's row of this Omega -31.976766080;  difference -5.7e-14
@@ -25,19 +31,29 @@ S8_O4: state Omega = 8 (N = 330, order 10); families Omega = 4, rungs 5 to 5120,
    check 1 (b by quadrature against the exact b): S 1.7e-11, Pe 2.5e-12, D 1.3e-12;  Thomas-Reiche-Kuhn 1.99999943;  lowest omega -0.042065
    closure -2 sum alpha beta/(3 s c_f) = -31.973210 (S -3.682227, Pe -10.463267, D -17.827716);  closure - A_1 from the H_A side = +0.004203
    closure by parts: chi_ft -0.024733, -(Q psi) -33.352500, <Q> term 1.404023
+S10_O5: state Omega = 10 (N = 572, order 10); families Omega = 5, rungs 5 to 5120, N = 525 + 266 + 598 (order 8); 779 s
+   S side: norm -2.6e-11, <Phi|psi> against S x 1.0e-08, x.hv against <H_A> -2.4e-13, x.gv against <psi|g_A> -3.5e-13, <chi_ft|psi> -2.3e-24
+   A_1 from the H_A side -31.977542756;  rule A1P's row of this Omega -31.977542756;  difference -6.7e-12
+   check 1 (b by quadrature against the exact b): S 1.6e-11, Pe 9.4e-13, D 4.7e-12;  Thomas-Reiche-Kuhn 1.99999996;  lowest omega -0.042065
+   closure -2 sum alpha beta/(3 s c_f) = -31.973609 (S -3.682227, Pe -10.463453, D -17.827928);  closure - A_1 from the H_A side = +0.003934
+   closure by parts: chi_ft -0.024878, -(Q psi) -33.352756, <Q> term 1.404025
 
 k P_pwf(k)
 row                               1           10          100         1000        10000       100000
 S4_O3_r160                -2.661302   -12.066706   -23.344795   -29.050883   -31.050898   -31.678484
 S6_O4                     -2.662070   -12.069978   -23.350873   -29.058030   -31.058105   -31.689772
+S6_O4_top20480            -2.662070   -12.069978   -23.350873   -29.058031   -31.058107   -31.689778
 S6_O5                     -2.662069   -12.069980   -23.350903   -29.058100   -31.058196   -31.689872
 S8_O4                     -2.662360   -12.070553   -23.351612   -29.058738   -31.058778   -31.690429
+S10_O5                    -2.662422   -12.070670   -23.351808   -29.058956   -31.059004   -31.690660
 He+(1s), exact            -2.563021   -11.927573   -23.284696   -29.049151   -31.071105   -31.709875
 
 (A_1 from the H_A side of the row's state) - k P_pwf(k): the part still to come above k; He+: -2 Z^4 - k P_pwf, times 0.988707
 row                               1           10          100         1000        10000       100000
 S4_O3_r160               -29.312286   -19.906882    -8.628793    -2.922705    -0.922690    -0.295104
 S6_O4                    -29.314696   -19.906788    -8.625893    -2.918736    -0.918661    -0.286994
+S6_O4_top20480           -29.314696   -19.906788    -8.625893    -2.918736    -0.918659    -0.286988
 S6_O5                    -29.314697   -19.906786    -8.625863    -2.918666    -0.918570    -0.286894
 S8_O4                    -29.315053   -19.906861    -8.625802    -2.918676    -0.918635    -0.286984
+S10_O5                   -29.315121   -19.906873    -8.625734    -2.918587    -0.918538    -0.286883
 He+(1s), scaled          -29.104542   -19.845745    -8.616880    -2.917524    -0.918405    -0.286849
