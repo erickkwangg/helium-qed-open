@@ -171,3 +171,44 @@ def test_the_rule_names_rows_that_the_driver_can_build():
         elif key not in rule.NEW:
             assert name in driver
     assert not trial & driver
+
+
+# ------------------------------------------------------------------------------------------------
+# The stored result of the rule (el2_23P.json): read, and formed again from the stored rows
+# ------------------------------------------------------------------------------------------------
+STORED = W3 / "el2_23P.json"
+
+
+@pytest.fixture(scope="module")
+def stored():
+    if not STORED.exists():
+        pytest.skip("rule E2P has not been applied yet")
+    return json.loads(STORED.read_text())
+
+
+def test_stored_result_is_the_rule_applied_to_the_stored_rows(stored):
+    c, cu = m.constants()
+    assert stored["rows_needed"] == rule.NEED and stored["constants"] == c and stored["limits"] == rule.LIMITS
+    again = rule.apply_rule(rule.load_rows(), c, cu)
+    got = stored["rule"]
+    assert ("why" in again) == ("why" in got)
+    for key in ("value", "u", "est_V", "sum_of_budget"):
+        if got[key] is None:
+            assert again[key] is None
+        else:
+            assert again[key] == pytest.approx(got[key], abs=1e-9)
+    assert again["budget"] == pytest.approx(got["budget"], abs=1e-9)
+    assert again["forms"] == pytest.approx(got["forms"], abs=1e-9)
+    assert got["sum_of_budget"] == pytest.approx(sum(got["budget"].values()), rel=1e-12)
+
+
+def test_stored_rows_of_the_rule_are_the_bases_it_names(stored):
+    rows = rule.load_rows()
+    for key in rule.NEW:
+        row = rows[rule.NEED[key]]
+        assert rule.shape(row) == rule.EXPECT[key]
+        assert row["driver"] == "el2_p_pl2.py" and row["check3_prec"] == 512
+    # the value's row and the row T have the states the rule names: the energies of run 14's rows and scan
+    assert rows["S12_O5"]["E"] == pytest.approx(rows["S12_O4"]["E"], abs=1e-13)
+    scan = json.loads((W3 / "state_p_scan_rows" / "O8_1_1.json").read_text())
+    assert rows["S8t_1_1_O4"]["E"] == pytest.approx(scan["E"], abs=1e-12)
