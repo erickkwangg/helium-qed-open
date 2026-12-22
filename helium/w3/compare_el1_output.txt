@@ -1,0 +1,8 @@
+W3 step 3: E_L1 of 2^3S under rule E1a, and the total E_L of 2^3S under rule ELa, against the published
+values (section 2 rule; estimates; the lead was not blind)
+
+quantity     source  ours           u(ours)   reference      u(ref)     difference  U         verdict
+E_L1 (2^3S)  YPP18   -45.126200     8.1e-02   -45.1291       3.5e-03    2.90e-03    8.4e-02   agree
+E_L1 (2^3S)  PYP21   -45.126200     8.1e-02   -45.1291       3.5e-03    2.90e-03    8.4e-02   agree
+E_L (2^3S)   PYP21   -804.321232    1.4e-01   -804.306       5.0e-03    -1.52e-02   1.5e-01   agree
+  * no printed uncertainty: half a unit of the last printed digit
