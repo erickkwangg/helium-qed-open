@@ -117,3 +117,24 @@ def test_b1_c1():
     bc = el1_a1.b1_c1()
     assert bc["B1"]["value"] == pytest.approx(d3["B3"]["value"] / 8, rel=1e-14)
     assert bc["C1"]["value"] == pytest.approx(-d3["C3"]["value"] / 8, rel=1e-14)
+
+
+def test_against_r3_vectors():
+    """The pointwise sums of a row against R3's vectors on the same basis and the same quadrature rule (an
+    independent code for the same integrals: `ea_prime.vectors_regularized` evaluates every basis function at
+    the points, this script evaluates chi): <chi|H_A psi> = b.c/s and <chi|g> = gv.c/s, and <Q_L>. Added after
+    the comparison of A_1; Omega = 4 at order 6, not a row of the rule."""
+    for p in ("wavefunctions", "w2", "checks/h5"):
+        sys.path.insert(0, str(ROOT / "helium" / p))
+    import ea_prime
+    from states import solve_state
+    st = solve_state("2^3S", 4)
+    prep = el1_a1.prepare(st)
+    row = el1_a1.a1_row(st, 6, prep=prep)
+    b, gv, sums = ea_prime.vectors_regularized(st, st.energy, n=6, rule="log")
+    c, s = prep["c"], prep["s"]
+    # the vectors are normalized like the matrices (s = x^T S x); the row divides by the quadrature norm instead
+    ratio = 1 + row["norm_rel"]
+    assert float(b @ c) / s / ratio == pytest.approx(row["HA_G_P2_plain"], rel=1e-9)
+    assert float(gv @ c) / s / ratio == pytest.approx(row["HA_G_P2_plain"] - row["smooth_part"], rel=1e-9)
+    assert sums["q"] / sums["norm"] == pytest.approx(row["QL_mean"], rel=1e-11)

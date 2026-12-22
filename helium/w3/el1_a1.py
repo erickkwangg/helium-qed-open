@@ -181,7 +181,8 @@ def prepare(state):
         raise ArithmeticError("the two exact overlap matrices differ")
     c, p2, d2e, ortho, s = perturbed_function(comp.S, comp.hamiltonian(Z), M, state.x, state.energy)
     return {"ev_psi": Evaluator2(state.float_coefficients()), "ev_chi": Evaluator2(coefficient_dict(state.basis, c)),
-            "p2": float(p2.mid()), "d2e": float(d2e.mid()), "ortho": float(abs(ortho).mid()), "s": float(s.mid())}
+            "p2": float(p2.mid()), "d2e": float(d2e.mid()), "ortho": float(abs(ortho).mid()), "s": float(s.mid()),
+            "c": np.array([float(v.mid()) for v in c])}
 
 
 def a1_row(state, n=8, chunk=20000, rule="log", prep=None):
