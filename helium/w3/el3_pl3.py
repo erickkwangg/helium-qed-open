@@ -73,15 +73,24 @@ PVEC = ("u", "v", "w", "d")
 DVEC = ("S", "t")
 
 
-def d_family(omega_d, ladder, amax=1, cmax=1, spectators=("4/5", "5/2"), xchannel=False, rung_omega=None):
+def d_family(omega_d, ladder, amax=1, cmax=1, spectators=("4/5", "5/2"), xchannel=False, rung_omega=None, bulk44=None,
+             xrungs=None):
     """The 3D family of the docstring, a list of (kind, Primitive). xchannel: also the steep pairs in the other
     order (the d wave on the electron that is not steep) and kind '12' on the rungs (a p wave on each).
-    rung_omega (exploratory, after rule E3a's outcome): the rungs as at this Omega_D, the bulk sets at omega_d."""
+    rung_omega (exploratory, after rule E3a's outcome): the rungs as at this Omega_D, the bulk sets at omega_d.
+    bulk44 (run 7): also the bulk sets of the state's second exponent pair, kinds '11' and '12' with (4, 4), to this
+    Omega. The 2^3S state is a double basis, (5/2, 4/5) and (4, 4) (states.STATE_SETUPS), so the smooth part of the
+    source S has terms with exp(-4 r1 - 4 r2), which the sets above reach only through high powers.
+    xrungs (run 7): the other channels of `xchannel` only on the first `xrungs` rungs (the lowest exponents)."""
     fs = de.de_set(omega_d, "5/2", "4/5", "11") + de.de_set(omega_d, "4/5", "5/2", "11") + de.de_set(omega_d, "5/2", "4/5", "12")
+    if bulk44 is not None:
+        fs += de.de_set(bulk44, "4", "4", "11") + de.de_set(bulk44, "4", "4", "12")
     top = (rung_omega or omega_d) - 1
-    for kap in ladder:
+    for n, kap in enumerate(ladder):
         for other in spectators:
             fs += [(k, f) for k, f in de.de_set(top, kap, other, "11") if f.a <= amax and f.c <= cmax]
+            if xrungs is not None and n >= xrungs:
+                continue
             # after rule E3a's outcome (exploratory): xchannel may also be "11" or "12", one of the two parts alone
             if xchannel and xchannel != "12":
                 fs += [(k, f) for k, f in de.de_set(top, other, kap, "11") if f.b <= amax and f.c <= cmax]
@@ -236,8 +245,11 @@ def build(args):
         ladder = ["5"] + ladder
     if args.ladder == "half":
         ladder = sorted(set(ladder) | set(el2_pl2.LADDER_HALF), key=lambda k: float(eval(k)))
-    pb = el2_pl2.family_basis(args.omega_p, ladder, args.amax, args.cmax, xchannel=args.xchannel) if args.omega_p else None
-    db = (d_family(args.omega_d, ladder, args.amax, args.cmax, xchannel=args.xpart or args.xchannel, rung_omega=args.rung_omega)
+    pb = (el2_pl2.family_basis(args.omega_p, ladder, args.amax, args.cmax, xchannel=args.xchannel, bulk44=args.bulk44_p)
+          if args.omega_p else None)
+    db = (d_family(args.omega_d, ladder, args.amax, args.cmax, xchannel=args.xpart or args.xchannel, rung_omega=args.rung_omega,
+                   bulk44=args.bulk44, xrungs=args.xrungs,
+                   spectators=("4/5", "5/2", "4") if args.spectator4 else ("4/5", "5/2"))
           if args.omega_d else None)
     s = float(st.s.mid())
     print(f"2^3S Omega_S = {args.omega_s} (N = {len(st.basis)}); ladder {ladder[0]} to {ladder[-1]} ({len(ladder)} rungs), "
@@ -246,7 +258,8 @@ def build(args):
     row = {"label": "convergence data (estimates); no value of E_L3",
            "omega_s": args.omega_s, "N_S": len(st.basis), "E": float(st.energy.mid()), "s": s,
            "omega_p": args.omega_p, "omega_d": args.omega_d, "ladder": ladder, "amax": args.amax, "cmax": args.cmax,
-           "xchannel": bool(args.xchannel), "xpart": args.xpart, "rung_omega": args.rung_omega, "order": args.order, "reach": args.reach,
+           "xchannel": bool(args.xchannel), "xpart": args.xpart, "rung_omega": args.rung_omega, "bulk44": args.bulk44, "bulk44_p": args.bulk44_p, "xrungs": args.xrungs, "spectator4": bool(args.spectator4),
+           "order": args.order, "reach": args.reach,
            "N_P": len(pb) if pb else 0, "N_D": len(db) if db else 0,
            "delta_sum_4pi": 2 * float(st.Q1().mid()), "kgrid": KGRID, "seconds": {}}
     rule = el2.steep_rule(args.order, el2_pl2.steep_radii(ladder, args.reach))
@@ -375,6 +388,10 @@ def main():
     b.add_argument("--xchannel", action="store_true")
     b.add_argument("--xpart", choices=("11", "12"), help="3D family: only one part of --xchannel (exploratory, after rule E3a)")
     b.add_argument("--rung-omega", type=int, help="3D family: the rungs as at this Omega_D (exploratory, after rule E3a)")
+    b.add_argument("--bulk44", type=int, help="3D family: also the bulk sets with the state's second exponent pair (4, 4), to this Omega (run 7)")
+    b.add_argument("--spectator4", action="store_true", help="3D family: a third spectator exponent, 4, on the rungs (run 7)")
+    b.add_argument("--xrungs", type=int, help="3D family: --xchannel only on the first XRUNGS rungs (run 7)")
+    b.add_argument("--bulk44-p", type=int, help="3P family: also the bulk set with the pair (4, 4), to this Omega (run 7)")
     b.add_argument("--amax", type=int, default=1)
     b.add_argument("--cmax", type=int, default=1)
     b.add_argument("--order", type=int, default=8)

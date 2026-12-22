@@ -62,11 +62,14 @@ LADDER_HALF = sorted(LADDER + ["15", "30", "60", "120", "240", "480", "960", "19
 KGRID = [0.01, 0.1, 1, 3, 10, 30, 100, 300, 1000, 3000, 1e4, 3e4, 1e5]
 
 
-def family_basis(omega_p, ladder=LADDER, amax=1, cmax=1, spectators=("4/5", "5/2"), xchannel=False):
+def family_basis(omega_p, ladder=LADDER, amax=1, cmax=1, spectators=("4/5", "5/2"), xchannel=False, bulk44=None):
     """Run 4 added two options for exploratory rows; the defaults give the family of the docstring unchanged.
     spectators: the exponents of the electron that is not steep. xchannel: also the pairs in the other order,
-    (other, kappa) with b <= amax, c <= cmax: the vector on the electron that is not steep (R3c's 'x' channel)."""
+    (other, kappa) with b <= amax, c <= cmax: the vector on the electron that is not steep (R3c's 'x' channel).
+    bulk44 (W3 run 7): also the bulk set of the 2^3S state's second exponent pair, (4, 4), to this Omega."""
     fs = pstate_set(omega_p, "5/2", "4/5") + pstate_set(omega_p, "4/5", "5/2")
+    if bulk44 is not None:
+        fs += pstate_set(bulk44, "4", "4")
     for kap in ladder:
         for other in spectators:
             fs += [f for f in pstate_set(omega_p - 1, kap, other) if f.a <= amax and f.c <= cmax]
