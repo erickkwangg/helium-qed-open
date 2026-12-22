@@ -151,6 +151,15 @@ published value: close to three times the allowed difference, on one side or the
 A lead's row cannot be "disagree" (section 2 asks for the checker and the expert), and my own reading of the
 two-electron terms is still untested.
 
+OUTCOME of rules S2d and D1c (applied once, 04:08 UTC on 2026-12-22): NO value from either. One guard fails on
+one row, narrowly: <chi_wt|psi> of the row with blocks of 7000 is -1.0046e-7 (limit 1e-7; the other row -2.1e-8;
+every other guard passes on both rows). The rules above are unchanged. For the record, not a value: the two rows
+give S_2 = -50.762 808 081 and -50.762 808 077 (3e-9 apart), +1.09e-5 from Omega = 10. I had expected +2e-6 and
+noise of 2e-6; both expectations were wrong. S_2 is not converged at Omega = 10: its slow part has the size and
+sign that R3's records predict for the direction-dependent 1/r1^2 term at each nucleus, which this file leaves
+in on both sides (H_A's third piece is -(Z/4) W; R3's P-088 (g), P-089; NOTES.md section 17c). The next rule
+for S_2 should take that term out as R3 did for E'_A, and should not take u from twice the last step alone.
+
     python helium/w3/el1_d1.py --check
     python helium/w3/el1_d1.py --rows --omegas 11 --orders 12 --out helium/w3/el1_s2_rows/rows_11_12.json   (S2d)
     python helium/w3/el1_d1.py --rows --omegas 11 --orders 12 --block 7000 --out helium/w3/el1_s2_rows/rows_11_12_block.json
