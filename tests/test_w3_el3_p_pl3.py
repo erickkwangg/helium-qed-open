@@ -147,7 +147,7 @@ def test_family_steps_see_only_the_families_that_changed_and_add_up():
     for form, grid in (("LW", "G9"), ("L", "M")):
         parts = steps["Fo"]["fitted"][f"{form} on {grid}"] + steps["Se"]["fitted"][f"{form} on {grid}"]
         assert abs(parts - drv.fitted_step(row, base, form, grid)) < 1e-9 * abs(parts)
-    # rows of different rules are refused unless asked for; rows of different states always
+    # rows of different rules or of different states are refused unless asked for
     row["points"] = 999
     with pytest.raises(ValueError):
         drv.family_steps(row, base)
@@ -155,6 +155,13 @@ def test_family_steps_see_only_the_families_that_changed_and_add_up():
     row["omega_s"] = 8
     with pytest.raises(ValueError):
         drv.family_steps(row, base, other_rule=True)
+    # run 18: the state's step, family by family, also from a partial row (only the families both rows hold)
+    both = drv.family_steps(row, base, other_rule=True, other_state=True)
+    assert sorted(both) == ["Fo", "Se"] and both["Fo"]["E0"] == steps["Fo"]["E0"]
+    part = dict(row, families={"Se": row["families"]["Se"]})
+    assert list(drv.family_steps(part, base, other_rule=True, other_state=True)) == ["Se"]
+    assert list(drv.family_steps(row, dict(base, families={"Fo": base["families"]["Fo"]}), other_rule=True,
+                                 other_state=True)) == ["Fo"]
 
 
 def test_merge_takes_one_family_from_another_row():

@@ -513,18 +513,23 @@ def fitted_step(row, base, form="LW", grid="G9", family=None):
     return el2_p_pl2.fit(Ks, y, form)[0]
 
 
-def family_steps(row, base, Ks=(300, 1000, 3000), fits=(("LW", "G9"), ("L", "M")), other_rule=False):
+def family_steps(row, base, Ks=(300, 1000, 3000), fits=(("LW", "G9"), ("L", "M")), other_rule=False,
+                 other_state=False):
     """Per family whose basis differs between the two rows (one state, one rule): the change of its part of
     (2/3 pi) PV int_0^K kPt dk and of the fitted limits. One row may enlarge different directions in different
     families; the families do not mix, so each family's step is that of its own direction.
     other_rule: allow rows on different quadrature rules (a longer ladder brings its own break points; then
-    every family is listed, and the step holds the change of the rule as well)."""
-    if row["omega_s"] != base["omega_s"]:
+    every family is listed, and the step holds the change of the rule as well).
+    other_state (run 18): allow rows that differ in the 2^3P state; then every family that both rows hold is
+    listed, and its step is the state's step on that family's basis (or both changes at once)."""
+    if not other_state and row["omega_s"] != base["omega_s"]:
         raise ValueError("the two rows differ in the state")
     if not other_rule and (row["points"], row["order"]) != (base["points"], base["order"]):
         raise ValueError("the two rows differ in the quadrature rule")
     out = {}
     for fam in row["families"]:
+        if fam not in base["families"]:
+            continue
         a, b = row["families"][fam], base["families"][fam]
         if a["N"] == b["N"] and a["omegas"] == b["omegas"]:
             continue
@@ -561,10 +566,10 @@ def _a3_part(part, fam):
     return part["closure"][key] / part["direct"][key]
 
 
-def family_steps_table(base_file, files, out=None, other_rule=False):
+def family_steps_table(base_file, files, out=None, other_rule=False, other_state=False):
     base = json.loads(pathlib.Path(base_file).read_text())
     bname = pathlib.Path(base_file).stem
-    L = ["W3 run 17: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,",
+    L = ["W3: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,",
          "estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a",
          "published number. Columns: functions before -> after; the family's share of its part of the closure of A_3",
          "before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);",
@@ -575,7 +580,7 @@ def family_steps_table(base_file, files, out=None, other_rule=False):
         r = json.loads(pathlib.Path(f).read_text())
         name = pathlib.Path(f).stem
         L += ["", f"{name}: {describe(r)}"]
-        result[name] = family_steps(r, base, other_rule=other_rule)
+        result[name] = family_steps(r, base, other_rule=other_rule, other_state=other_state)
         for fam, v in result[name].items():
             L.append(f"   {fam}: {v['N'][0]:4d} -> {v['N'][1]:4d};  {v['closure_A3_part'][0]:.4f} -> {v['closure_A3_part'][1]:.4f};  "
                      + "  ".join("%+9.5f" % x for x in v["E0"].values())
@@ -607,7 +612,7 @@ def steps_table(base_file, files, out=None):
     base = json.loads(pathlib.Path(base_file).read_text())
     bname = pathlib.Path(base_file).stem
     rows = [(pathlib.Path(f).stem, json.loads(pathlib.Path(f).read_text())) for f in files]
-    L = ["W3 run 17: steps of kPt(k) of 2^3P (the response of E_L3) between stored rows (el3_p_pl3.py steps).",
+    L = ["W3: steps of kPt(k) of 2^3P (the response of E_L3) between stored rows (el3_p_pl3.py steps).",
          "Convergence data, estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row,",
          "nothing compared with a published number.", ""]
     for name, r in [(bname, base)] + rows:
@@ -668,6 +673,7 @@ def main():
         t.add_argument("files", nargs="+")
         t.add_argument("--out", help="append the table to this file")
         t.add_argument("--other-rule", action="store_true", help="famsteps: rows on different quadrature rules")
+        t.add_argument("--other-state", action="store_true", help="famsteps: rows that differ in the 2^3P state")
     m = sub.add_parser("merge", help="a row with some families taken from another row of the same state and rule")
     m.add_argument("base")
     m.add_argument("other")
@@ -685,7 +691,7 @@ def main():
     elif args.cmd == "steps":
         steps_table(args.base, args.files, args.out)
     else:
-        family_steps_table(args.base, args.files, args.out, other_rule=args.other_rule)
+        family_steps_table(args.base, args.files, args.out, other_rule=args.other_rule, other_state=args.other_state)
 
 
 if __name__ == "__main__":
