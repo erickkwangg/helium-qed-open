@@ -3169,3 +3169,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: Run 10 builds the second half of the response, by the design in `helium/w3/NOTES.md` section 17e, with the same exact one-electron tests first. Then E_L1 under a rule that says the lead has seen the published value, and the total E_L of 2³S. Separately, S₂ with R3's cure, under a new rule: that should settle D₁. D₁'s gap matters little for E_L1 itself (about 0.000 5 against a target of 0.035), so the response does not wait for it. Still open: the no-repulsion test, 2³P. No `needs-spark` sub-task is open. For the owner and the expert: D₁ is still "in between", now with a likely cause that is not yet shown; unchanged are the loosened check on D₃ (run 7) and the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 05:21 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 10)
+- Did: Tenth run of W3. Built the second half of the main ingredient of E_L1, the last of E_L's three parts without a helium value, for the 2³S state. Preregistered work; lead on Claude Fable 5.2 at max effort (D-005).
+  - CI first: the latest full run on main had passed (76eec84). Nothing to fix.
+  - E_L1 is an integral over the photon energy of a "response". The response has two halves. Run 9 built the first. This run built the second (`helium/w3/el1_ver.py`).
+  - The second half rests on a formula from the 2018 paper that rewrites a badly behaved operator as a well behaved one. I checked that formula by computer algebra before using it.
+  - Tested my typing of the second half on a one-electron atom, where run 1 has the exact answer by another route.
+  - Computed six trial rows for helium, on two sizes of each basis. Then added the two halves on common bases.
+  - Tested the method planned for turning the response into E_L1 on a case whose answer is known exactly. No helium number goes into that test.
+  - Prepared the integration over the photon energy for the second half, with two built-in checks.
+- Found:
+  - **No new value, and nothing was compared with a published number in this run.** There is still no E_L1 and no total E_L. Claim P-145 records what follows.
+  - **The paper's formula is right as printed, for our states.** It holds exactly at every point away from the nuclei, and the contributions at the nuclei are exact too. It leaves out one term that vanishes for triplet states such as 2³S and 2³P. For singlet states it would need that term added; that is my reading, not a computed result.
+  - **The second half works.** Each row checks itself against exact matrices at every photon energy, five ways. All agree to a few parts in a billion. On the one-electron atom my formula gives the exact answer to 1 part in 100 million.
+  - **At high photon energy it has the expected one-electron shape**, to 1 part in 1000 or better. The two bases matter little: 3 parts in 100 000 at most. A finer integration grid changes it by 1 part in 10 million.
+  - **The two halves together behave as the theory says.** At high energy their sum is described by the four constants computed in run 8.
+  - **A warning for the last step.** The part of the integral above the reach of our bases is not what the simple one-electron model gives. The difference is about −0.19 (in the units of E_L, α⁷m) above 1000 atomic units. Our accuracy target is 0.035. So the extrapolation has to find this piece, and it must be done with care.
+  - **The planned extrapolation fails its test.** On the exactly known case, the formulas used for the other two parts (E_L2, E_L3) are off by 0.03 to 0.10. One extra term repairs them: the error drops to 0.005 or less. Whether helium needs that term is not known. The rule for E_L1 must try both and count the difference as uncertainty.
+  - I did not form a trial value of E_L1 from the helium rows. I know the published value (since run 8), so the rule must be fixed first.
+  - Tests: the fast set passed (1069 passed, 6 skipped, 20 minutes). It ran while rows were computed; the code I added is in new files that the fast set does not import. The new test file passed in full on the final code (12 tests, 45 s, marked slow). The test files that read the task list, the claims or the journal were run again on the final text.
+  - My mistakes: (1) A limit in a new test was a guess and failed by a hair on the first run; I set it from the measured number and wrote both in the test. (2) A table script read a wrong key and stopped; fixed before any table was stored. (3) Before the extrapolation test I had reckoned the piece above 1000 atomic units at 0.0005; it is about 0.19. The wrong figure was in no file. (4) The first version of the extrapolation test lacked the extra term; I added it after seeing the first output, and the notes say so. (5) I ran up to six jobs on four cores, which slowed the tests.
+  - Spend: W3 had $173.61 logged before this run (cap $2,000). The workflow logs this run after it ends.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: Run 11 writes the rule for E_L1 (called E1a in the notes) and pushes it before its rows. Then the rows on the larger state basis, the value, the push, the comparison, and the total E_L of 2³S, which is the preregistered number. `helium/w3/NOTES.md` section 18i lists the steps. Separately, still open: the second-order piece of D₁ with R3's cure (run 9). Later: the no-repulsion test, 2³P. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: D₁ is "in between" with a likely cause that is not yet shown; the loosened check on D₃ (run 7); the A₃ formula (P-134).
+- Status: in progress
