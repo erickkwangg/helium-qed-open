@@ -192,6 +192,13 @@ def test_readings_of_run_26():
     fam = a["families"]
     assert fam["Pe"]["closure"] / fam["S"]["closure"] == pytest.approx(2.84, abs=0.01)
     assert fam["D"]["closure"] / fam["S"]["closure"] == pytest.approx(4.84, abs=0.01)
+    # the quadrature order of q_N, 8 -> 10: the same row again (built after the repair of s_side's normalization)
+    o = _row("S6_O4_o10")
+    assert a["order"] == 8 and o["order"] == 10 and o["points"] > 1.9 * a["points"]
+    assert np.max(np.abs(mod.kp(o, [1] + ks) - mod.kp(a, [1] + ks))) < 1.5e-10
+    assert abs(o["closure"] - a["closure"]) < 1.5e-10
+    assert abs(o["s_side"]["A1_HA_side"] - o["A1_own_rule_A1P_row"]) < 1e-11
+    assert max(o["families"][f]["check1_b_quadrature_error"] for f in ("S", "Pe", "D")) < 1e-12
 
 
 def test_stored_table_lists_every_row():
