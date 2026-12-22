@@ -3267,3 +3267,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Next: As in the entry above. For E_L3 of 2³P, first the exact matrices for the two new kinds of state, with tests on cases whose answers are known.
 - Status: in progress
 
+## 2026-12-22 07:31 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 12, second addendum)
+- Did: The addendum above left three numerical factors of the 2018 paper unchecked. I checked them by computer algebra (`helium/w3/el3_p_identity.py`, the function `rank3_norms`; `helium/w3/NOTES.md` section 20i).
+- Found:
+  - The three factors (4/3, 6/5 and 1/5) are right as printed, on one stated reading of how the paper normalizes its sums. The same reading makes the paper's simpler formula, checked in the addendum above, come out as printed too.
+  - This removes one item from the list for E_L3 of 2³P. What is still missing there is the code for the two new kinds of intermediate state.
+  - Tests: a new test file for this check (2 tests, a few seconds, in the fast set) passed. The test files that read the task list, the claims or the journal were run again on the final text. The slow test file of this run was not changed by this addendum.
+- Next: As in the two entries above.
+- Status: in progress
+

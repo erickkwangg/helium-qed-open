@@ -22,7 +22,8 @@ NOTES.md section 1, fetched again in run 12).
    `rank3_identity` checks it for a generic tensor X symmetric in its first two indices (18 symbols), with
    T^ijk built as the fully symmetrized X minus its traces. So the <T G T> term of E_L3 of 2^3P needs
    intermediate states of the symmetries 3P^o, 3D^o and 3F^o (the paper's lines 487-496 give their factors,
-   (3 k^2/2) times 4/3, 6/5, 1/5; those factors are NOT checked here). The paper's appendix (lines
+   (3 k^2/2) times 4/3, 6/5, 1/5; `rank3_norms`, added later in the same run, checks them. This sentence
+   first said that the factors are not checked here). The paper's appendix (lines
    1124-1160) writes the 3D^o functions as (n^i r1^j + n^j r1^i) F with n = r1 x r2, and the 3F^o
    functions with the rank-3 traceless tensors of (r1, r1, r1) and (r1, r1, r2).
 
@@ -82,8 +83,49 @@ def rank3_identity():
     return resid, props
 
 
+def rank3_norms():
+    """The factors of the three parts (added after the first addendum of run 12). For a generic X^ijk that is
+    symmetric and TRACELESS in (i, j) (the operator of P_L3 is the traceless part of sum_a p_a^i r_a^j), with
+    T^i, T^ij, T^ijk of identity 2 built from it:
+        sum_ijk (X^ijk)^2 = (20/3) sum_i (T^i)^2 + 6 sum_ij (T^ij)^2 + sum_ijk (T^ijk)^2 .
+    Times the 3 k^2/10 of P_L3 = (k^2/10) [3 <T G T> - ...] this is (3 k^2/2) times 4/3, 6/5, 1/5: the paper's
+    factors of the 3P^o, 3D^o and 3F^o parts (lines 493-495), if its <T|G|T> are summed over all Cartesian
+    indices and its reference state is normalized as sum_k <phi^k|phi^k> = 1. Returns the residual of the
+    displayed equation, the residual of T'^k = -(2/3) T^k (which holds for a traceless X), and the three
+    factors found."""
+    R = range(3)
+    base = {}
+    for i, jj, k in itertools.product(R, R, R):
+        a, b = sorted((i, jj))
+        base[(i, jj, k)] = sp.Symbol(f"X{a}{b}{k}", real=True)
+    trace = {k: sum(base[(l, l, k)] for l in R) for k in R}
+    d = sp.KroneckerDelta
+    eps = sp.LeviCivita
+    X = {key: base[key] - d(key[0], key[1]) * trace[key[2]] / 3 for key in base}        # traceless in (i, j)
+    T2 = {(i, jj): sp.Rational(1, 6) * sum(eps(jj, l, m) * X[(i, l, m)] + eps(i, l, m) * X[(jj, l, m)]
+                                           for l in R for m in R) for i in R for jj in R}
+    T1 = {i: sp.Rational(1, 10) * (3 * sum(X[(i, l, l)] for l in R) - sum(X[(l, l, i)] for l in R)) for i in R}
+    T1p = {i: sp.Rational(1, 10) * (4 * sum(X[(l, l, i)] for l in R) - 2 * sum(X[(i, l, l)] for l in R)) for i in R}
+    S = {(i, jj, k): (X[(i, jj, k)] + X[(i, k, jj)] + X[(jj, k, i)]) / 3 for i, jj, k in itertools.product(R, R, R)}
+    V = {k: sum(S[(l, l, k)] for l in R) for k in R}
+    T3 = {(i, jj, k): S[(i, jj, k)] - (d(i, jj) * V[k] + d(i, k) * V[jj] + d(jj, k) * V[i]) / 5
+          for i, jj, k in itertools.product(R, R, R)}
+    n0 = sp.expand(sum(v**2 for v in X.values()))
+    n1 = sp.expand(sum(v**2 for v in T1.values()))
+    n2 = sp.expand(sum(v**2 for v in T2.values()))
+    n3 = sp.expand(sum(v**2 for v in T3.values()))
+    c1, c2, c3 = sp.Rational(20, 3), sp.Integer(6), sp.Integer(1)
+    resid = sp.expand(n0 - c1 * n1 - c2 * n2 - c3 * n3)
+    prime = [sp.expand(T1p[i] + sp.Rational(2, 3) * T1[i]) for i in R]
+    factors = [sp.Rational(3, 10) * c / sp.Rational(3, 2) for c in (c1, c2, c3)]
+    return resid, prime, factors
+
+
 if __name__ == "__main__":
     print("identity 1 (vector operators), residuals:", set(vector_identity()))
     r, p = rank3_identity()
     print("identity 2 (label 30), residuals of the 27 entries:", set(r))
     print("T^ijk and T^ij symmetric and traceless, residuals:", set(p))
+    resid, prime, factors = rank3_norms()
+    print("norms of the three parts of a traceless X: residual", resid, "; T' + (2/3) T:", set(prime),
+          "; factors of (3 k^2/2):", factors)
