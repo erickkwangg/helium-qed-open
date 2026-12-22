@@ -12,7 +12,8 @@ steep, the steep electron in an s wave), 'x12' = kind '12' (a p wave on each ele
 at Omega_D = 4, one step each: 'a2' = powers a <= 2 of the steep electron, 'c2' = powers c <= 2 of r12, 'half' =
 the ladder with half steps (el3_pl3.py's options --amax, --cmax, --ladder half). And two rows that separate the
 rungs from the bulk sets (--rung-omega): 'D4_r7' = the bulk sets at Omega_D = 4 with the rungs as at Omega_D = 7;
-'D7_r4' = the bulk sets at Omega_D = 7 with the rungs as at Omega_D = 4.
+'D7_r4' = the bulk sets at Omega_D = 7 with the rungs as at Omega_D = 4. Three more of that kind, added after the
+run's journal entry was written: 'D8_r4', 'D9_r4' (larger bulk sets, the same rungs) and 'D7_r5'.
 Columns: E0(K) of el3_rule.py at five K, and est = form L on grid M.
 """
 import json
@@ -25,7 +26,7 @@ import el3_pl3  # noqa: E402
 import el3_rule  # noqa: E402
 
 DROWS = ["S8_D3", "S8_D3_x", "S8_D4", "S8_D4_x11", "S8_D4_x12", "S8_D4_x", "S8_D4_a2", "S8_D4_c2", "S8_D4_half", "S8_D4_r7",
-         "S8_D7_r4", "S8_P5_D5"]
+         "S8_D7_r4", "S8_D8_r4", "S8_D9_r4", "S8_D7_r5", "S8_P5_D5"]
 KS = [50, 200, 1000, 2000, 5000]
 
 
@@ -60,6 +61,13 @@ def main():
                        ("S8_D7_r4", "the bulk sets as at Omega_D = 7 (rungs at 4)")):
         if name in est and "S8_D4" in est:
             L.append("at Omega_D = 4: %s %+.4f (N_D = %d)" % (what, est[name] - est["S8_D4"], rows[name]["N_D"]))
+    chain = [n for n in ("S8_D4", "S8_D7_r4", "S8_D8_r4", "S8_D9_r4") if n in est]
+    if len(chain) > 1:
+        L.append("bulk sets at Omega_D = 4, 7, 8, 9 with the rungs as at 4: " + ", ".join("%.4f" % est[n] for n in chain)
+                 + ";  steps " + ", ".join("%+.4f" % (est[b] - est[a]) for a, b in zip(chain[:-1], chain[1:])))
+    if "S8_D7_r5" in est and "S8_D7_r4" in est:
+        L.append("bulk sets at Omega_D = 7: the rungs as at 5 instead of 4: %+.4f (N_D = %d)"
+                 % (est["S8_D7_r5"] - est["S8_D7_r4"], rows["S8_D7_r5"]["N_D"]))
     text = "\n".join(L) + "\n"
     print(text)
     (HERE / "el3_explore_run6.txt").write_text(text)
