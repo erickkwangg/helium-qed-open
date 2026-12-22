@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+"""W3 step 4 (helium 2^3P, E_L3), run 20 (2026-12-22): many selections of one family's bulk functions from ONE
+build. Every number is an **estimate**. Differences of partial rows only: this script forms no E0(K), fits no
+row, gives no value or estimate of E_L3 and compares nothing with a published number.
+
+WHY. Run 19 measured each selection of functions with its own partial row of 4 to 13 minutes. But a family that
+is a part of a larger one has exact matrices that are principal submatrices of the larger one's, and source
+vectors that are sub-vectors. And if the functions are ordered so that the selections are nested (each one the
+first n functions of the next), ONE Cholesky factor serves them all: for S = L L^T and M = L^-1 (lower
+triangular), the leading n x n block of M is the M of the leading block of S, so the orthonormalized Hamiltonian
+of the first n functions is the leading block of M H M^T, and the projections are the first n entries of M v.
+One build of the largest family, one Cholesky per ordering (a "chain") and one eigh in doubles per selection
+give what el3_p_pl3.build gives for each selection (tested against the stored rows of run 19).
+
+    python helium/w3/el3_p_chain.py superset --family Fo --tmax 10 --out /tmp/Fo_T10.pkl
+    python helium/w3/el3_p_chain.py chain /tmp/Fo_T10.pkl --chain T --chain C --chain A:t<=8 --out helium/w3/el3_p_chain_rows/S6_Fo_b55.json
+    python helium/w3/el3_p_chain.py table helium/w3/el3_p_chain_rows/S6_Fo_b55.json
+
+THE SUPERSET (`superset`). One odd family (3D^o or 3F^o): run 18's selection on the rungs (BASE_SPEC), bulk sets
+at Omega = 3, and every function of the pair `--pair` (default the state's second pair, 5/2 5/2) with
+a + b + c <= `--tmax` (el3_p_pl3.families with --bulk-spec FAMILY ALPHA BETA any:any:TMAX; the base's functions
+come first). It computes the source vectors of S and t on the steep rule and the exact matrices, as build does,
+and writes them to a pickle (large; not stored in git).
+
+A CHAIN (`chain`). 'KEY[:FILTER,...]': the added functions that pass the filters, sorted by KEY, with a cut
+after every value of KEY. KEY is one of t (a + b + c), a (the power of electron 1 of the primitive: the f wave
+of the kind 111, the d wave of 112 and n1), c (the power of r12), b (the power of electron 2). A filter is
+t<=N, a<=N, b<=N, c<=N or kind=NAME. Every cut is a family that `el3_p_pl3.py build --bulk-spec FAMILY ALPHA
+BETA RULE` builds with the rule printed beside it, channel:any:T:A:C (tested: the same functions), unless a
+filter on b is used, for which the rules have no cap.
+
+THE READING of each cut against the base (the family without added functions), as el3_p_explore_run19.py's:
+the change of the family's part of kPt(k) on a grid, k_half, the lowest omega, the change of the family's part
+of (2/3 pi) PV int_0^K kPt dk at K = 3000 and of a fitted limit with the linear term (LW on G9) and without
+(L on M). All of them are differences of two partial rows.
+"""
+import argparse
+import json
+import multiprocessing
+import pathlib
+import pickle
+import sys
+import time
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import el3_p_pl3 as drv  # noqa: E402
+import el3_p_explore_run19 as ex  # noqa: E402
+
+KS = ex.KS
+RUNGS = ["5", "10", "20", "40", "80", "160", "320", "640", "1280", "2560", "5120"]
+BASE_SPEC = {"Do": ["any:any:1", "n1k:3/5:2:1:1"], "Fo": ["any:any:1", "112k:3/5:4:1:1"]}      # run 18 (NOTES.md 26b)
+KEYS = ("t", "a", "b", "c")
+
+
+# ------------------------------------------------------------------------------------------------
+# Chains: orderings of the added functions with cuts
+# ------------------------------------------------------------------------------------------------
+def attributes(entry):
+    """entry = (kind, a, b, c, alpha, beta) of one function."""
+    kind, a, b, c = entry[:4]
+    return {"kind": kind, "a": a, "b": b, "c": c, "t": a + b + c}
+
+
+def parse_chain(text):
+    """'KEY[:FILTER,...]' -> (key, [(name, op, value), ...]); see the docstring."""
+    key, _, rest = text.partition(":")
+    key = key.lower()
+    if key not in KEYS:
+        raise ValueError(f"a chain's key is one of {KEYS}, not {key!r}")
+    filters = []
+    for item in filter(None, rest.split(",")):
+        if "<=" in item:
+            name, value = item.split("<=")
+            if name not in KEYS:
+                raise ValueError(f"unknown filter {item!r}")
+            filters.append((name, "<=", int(value)))
+        elif "=" in item:
+            name, value = item.split("=")
+            if name != "kind":
+                raise ValueError(f"unknown filter {item!r}")
+            filters.append((name, "=", value))
+        else:
+            raise ValueError(f"unknown filter {item!r}")
+    return key, filters
+
+
+def rule_of(key, value, filters, tmax):
+    """The --bulk-spec rule channel:any:T:A:C that selects a cut (None if a filter on b is used: no such cap)."""
+    caps = {"t": tmax, "a": None, "b": None, "c": None, "kind": None}
+    for name, _, v in filters:
+        caps[name] = v if caps[name] is None or name == "kind" else min(caps[name], v)
+    caps[key] = value if caps[key] is None else min(caps[key], value)
+    if caps["b"] is not None:
+        return None
+    channel = "any" if caps["kind"] is None else f"{caps['kind']}k"
+    return ":".join([channel, "any", str(caps["t"])] + ["any" if caps[k] is None else str(caps[k]) for k in ("a", "c")])
+
+
+def chain_order(basis, n0, text, tmax):
+    """(order, cuts): the indices of the base's functions followed by the added ones that pass the chain's
+    filters, sorted by its key (ties in the stored order), and for each value of the key the cut
+    {"value", "N", "rule"}: the first N functions are the family that the rule selects."""
+    key, filters = parse_chain(text)
+    added = []
+    for i in range(n0, len(basis)):
+        at = attributes(basis[i])
+        if all((at[name] <= v) if op == "<=" else (at[name] == v) for name, op, v in filters):
+            added.append((at[key], i))
+    added.sort()
+    cuts = []
+    for value in sorted({v for v, _ in added}):
+        cuts.append({"value": value, "N": n0 + sum(1 for w, _ in added if w <= value),
+                     "rule": rule_of(key, value, filters, tmax)})
+    return list(range(n0)) + [i for _, i in added], cuts
+
+
+# ------------------------------------------------------------------------------------------------
+# One Cholesky for a chain
+# ------------------------------------------------------------------------------------------------
+def tri_index(i, j, n):
+    """The place of (i, j) in the upper triangle stored row by row."""
+    if i > j:
+        i, j = j, i
+    return i * n - i * (i - 1) // 2 + (j - i)
+
+
+def exact_matrix(tri, nfull, order):
+    """The fmpq_mat of the functions `order` from the stored upper triangle of (p, q) pairs."""
+    import flint
+    n = len(order)
+    return flint.fmpq_mat(n, n, [flint.fmpq(*tri[tri_index(order[i], order[j], nfull)]) for i in range(n) for j in range(n)])
+
+
+def chain_spectra(S, H, E, vectors, cuts, prec=512):
+    """For each n in `cuts`: (omega, [projections of each vector]) of the first n functions, as
+    el2_pl2.spectrum(H[:n, :n], S[:n, :n], E, [v[:n] ...]) gives them, from one Cholesky of the whole S.
+    S, H: fmpq_mat (or anything arb_mat takes); E: an arb or a float; returns (results, info)."""
+    import flint
+    import el2_pl2
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        Sa, Ha = flint.arb_mat(S), flint.arb_mat(H)
+        n = Sa.nrows()
+        M = el2_pl2.chol_inverse(Sa)
+        # M is lower triangular up to the rounding of arb's inversion in chol_inverse's leaves (1e-150 at 512 bits)
+        upper = max((abs(float(M[i, j].mid())) for i in range(n) for j in range(i + 1, n)), default=0.0)
+        scale = max(abs(float(M[i, i].mid())) for i in range(n))
+        if upper > 2.0 ** (-0.75 * prec) * scale:
+            raise ValueError("the inverse Cholesky factor is not lower triangular")
+        resid = (M * Sa * M.transpose()).mid()
+        ortho = max(abs(float((resid[i, j] - (1 if i == j else 0)).mid())) for i in range(n) for j in range(n))
+        Hp = (M * Ha * M.transpose()).mid()
+        Hd = np.array([[float(Hp[i, j].mid()) for j in range(n)] for i in range(n)])
+        Hd = 0.5 * (Hd + Hd.T)
+        mv = []
+        for v in vectors:
+            col = M * el2_pl2._col(list(v))
+            mv.append(np.array([float(col[i, 0].mid()) for i in range(n)]))
+        e = float(E.mid()) if hasattr(E, "mid") else float(E)
+        out = []
+        for k in cuts:
+            vals, Y = np.linalg.eigh(Hd[:k, :k])
+            out.append((vals - e, [Y.T @ m[:k] for m in mv]))
+        return out, {"orthonormality": ortho}
+    finally:
+        flint.ctx.prec = old
+
+
+def reading(fam, om, sg, om0, sg0):
+    """One cut against the base: differences of two partial rows (no E0, no fit of a row, no value)."""
+    row = {"families": {fam: {"omegas": [float(x) for x in om], "sigma": [float(x) for x in sg]}}}
+    base = {"families": {fam: {"omegas": [float(x) for x in om0], "sigma": [float(x) for x in sg0]}}}
+    return {"lowest_omega": float(np.min(om)),
+            "dkPt": [float(v) for v in ex.family_kpt(row, fam, KS) - ex.family_kpt(base, fam, KS)],
+            "dclosure": float(-0.3 * (np.sum(np.square(sg)) - np.sum(np.square(sg0)))),
+            "k_half": ex.k_half(row, base, fam),
+            "dE0_3000": drv.PREF * (drv.low_integral(row, 3000, family=fam) - drv.low_integral(base, 3000, family=fam)),
+            "fitted_LW_G9": float(drv.fitted_step(row, base, "LW", "G9", family=fam)),
+            "fitted_L_M": float(drv.fitted_step(row, base, "L", "M", family=fam))}
+
+
+_CACHE = {}
+
+
+def run_chain(text):
+    """One chain of the loaded superset: {"chain", "N", "orthonormality", "seconds", "cuts": [...]}."""
+    import flint
+    cache = _CACHE["cache"]
+    fam, n0, nfull = cache["family"], cache["n0"], len(cache["basis"])
+    t0 = time.time()
+    order, cuts = chain_order(cache["basis"], n0, text, cache["tmax"])
+    S = exact_matrix(cache["S"], nfull, order)
+    H = exact_matrix(cache["H"], nfull, order)
+    vS = np.asarray(cache["vectors"]["S"], float)[order]
+    spectra, info = chain_spectra(S, H, flint.arb(cache["E_str"]), [vS], [n0] + [c["N"] for c in cuts],
+                                  prec=_CACHE.get("prec", 512))
+    om0, sg0 = spectra[0][0], spectra[0][1][0] * cache["unit"]
+    for cut, (om, proj) in zip(cuts, spectra[1:]):
+        sg = proj[0] * cache["unit"]
+        cut.update(reading(fam, om, sg, om0, sg0))
+        cut["negative_omegas"] = int(np.sum(om < 0))
+        cut["closure_SS"] = float(np.sum(sg**2))
+    out = {"chain": text, "N": len(order), "orthonormality": info["orthonormality"], "prec": _CACHE.get("prec", 512),
+           "seconds": time.time() - t0,
+           "base": {"N": n0, "lowest_omega": float(om0.min()), "closure_SS": float(np.sum(sg0**2))}, "cuts": cuts}
+    print(f"chain {text}: {len(order)} functions, {len(cuts)} cuts, {out['seconds']:.0f} s", flush=True)
+    return out
+
+
+def chains(args):
+    cache = pickle.loads(pathlib.Path(args.cache).read_bytes())
+    _CACHE["cache"] = cache
+    _CACHE["prec"] = args.prec
+    texts = list(args.chain)
+    if args.workers > 1 and len(texts) > 1:
+        with multiprocessing.get_context("fork").Pool(min(args.workers, len(texts))) as pool:
+            results = pool.map(run_chain, texts, chunksize=1)
+    else:
+        results = [run_chain(t) for t in texts]
+    out = dict(cache["header"])
+    out.update({"label": "convergence data (estimates): differences of partial rows; no value of E_L3",
+                "driver": "el3_p_chain.py", "family": cache["family"], "pair": cache["pair"], "tmax": cache["tmax"],
+                "base_N": cache["n0"], "superset_N": len(cache["basis"]), "direct_SS": cache["direct"]["SS"],
+                "ks": [float(k) for k in KS], "superset_seconds": cache["seconds"], "chains": results})
+    if args.out:
+        path = pathlib.Path(args.out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        old = json.loads(path.read_text()) if path.exists() and args.append else None
+        if old is not None:
+            same = ("family", "pair", "tmax", "base_N", "superset_N", "omega_s", "points", "order")
+            if any(old[k] != out[k] for k in same):
+                raise ValueError("--append: the stored file is of another superset")
+            have = {c["chain"] for c in results}
+            out["chains"] = [c for c in old["chains"] if c["chain"] not in have] + results
+        path.write_text(json.dumps(out) + "\n")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
+# The superset: one build
+# ------------------------------------------------------------------------------------------------
+def superset(args):
+    import el2_helium as el2
+    import el2_pl2
+    import el3_p_sym as sym
+    from states import solve_state
+    fam = args.family
+    if fam not in BASE_SPEC:
+        raise ValueError("superset: the family is Do or Fo")
+    t0 = time.time()
+    st = solve_state("2^3P", args.omega_s)
+    s = float(st.s.mid())
+    rung_spec = {fam: list(BASE_SPEC[fam])}
+    bulk_spec = {fam: [[args.pair[0], args.pair[1], f"any:any:{args.tmax}"]]}
+    base = drv.families(args.omega, args.rungs, which=(fam,), rung_spec=rung_spec)[fam]
+    full = drv.families(args.omega, args.rungs, which=(fam,), rung_spec=rung_spec, bulk_spec=bulk_spec)[fam]
+    if full[:len(base)] != base:
+        raise ValueError("the base's functions do not come first")
+    rule = el2.steep_rule(args.order, el2_pl2.steep_radii(list(args.rungs) + ["2"]))
+    print(f"2^3P Omega = {args.omega_s} (N = {len(st.basis)}); {fam}: base {len(base)}, superset {len(full)} "
+          f"(pair {args.pair[0]}, {args.pair[1]} to total power {args.tmax}); order {args.order}, {rule[0].size} points",
+          flush=True)
+    src = drv.sources(st, {fam: full}, rule, workers=args.workers, chunk=args.chunk)
+    norm = src["norm"]
+    t1 = time.time()
+    print(f"source vectors: {t1 - t0:.0f} s", flush=True)
+    S, T, V, W = sym.exact_components(fam, full, workers=args.workers)
+    H = T - drv.Z * V + W
+    c = sym.contraction_of(fam, full)
+    t2 = time.time()
+    print(f"exact matrices: {t2 - t1:.0f} s", flush=True)
+    n = len(full)
+    pairs = ("tt", "tS", "SS", "wd", "wv", "uv", "ud")
+    total = {k: src[k] / norm for k in pairs}
+    L2 = src["L2"] / norm
+    header = {"state": "2^3P", "omega_s": args.omega_s, "N_state": len(st.basis), "E": float(st.energy.mid()), "s": s,
+              "omega": args.omega, "rungs": [str(k) for k in args.rungs], "rung_spec": rung_spec,
+              "spectators": list(drv.SPECTATORS), "order": args.order, "plain_rule": False, "points": int(rule[0].size),
+              "norm_check": norm / (3 * drv.TWO_PI2 * s) - 1, "L2": L2, "split_error": src["split_error"], "total": total,
+              "moments": sym.constants(*(total[k] for k in ("tt", "tS", "SS", "wd", "wv", "uv")), L2=L2)}
+    cache = {"header": header, "family": fam, "pair": list(args.pair), "tmax": args.tmax, "n0": len(base),
+             "basis": [(kind, f.a, f.b, f.c, str(f.alpha), str(f.beta)) for kind, f in full],
+             "S": [(int(S[i, j].p), int(S[i, j].q)) for i in range(n) for j in range(i, n)],
+             "H": [(int(H[i, j].p), int(H[i, j].q)) for i in range(n) for j in range(i, n)],
+             "vectors": {name: np.asarray(v[fam], float) for name, v in src["vectors"].items() if fam in v},
+             "direct": {k: src["direct"][k][fam] / norm for k in ("tt", "tS", "SS")},
+             "unit": float(np.sqrt(drv.FACTOR[fam] / (drv.TWO_PI2 * c * norm))), "contraction": c,
+             "E_str": st.energy.mid().str(120, radius=False),
+             "seconds": {"vectors": t1 - t0, "matrices": t2 - t1}}
+    pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(args.out).write_bytes(pickle.dumps(cache, protocol=pickle.HIGHEST_PROTOCOL))
+    print(f"total {time.time() - t0:.0f} s; written {args.out}", flush=True)
+    return cache
+
+
+# ------------------------------------------------------------------------------------------------
+# The table
+# ------------------------------------------------------------------------------------------------
+def table(path, out=None):
+    d = json.loads(pathlib.Path(path).read_text())
+    L = [f"W3 run 20: nested selections of the {d['family']} family's functions on the pair ({d['pair'][0]}, {d['pair'][1]}),",
+         "from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no",
+         "value of E_L3, nothing compared with a published number.",
+         f"State 2^3P at Omega = {d['omega_s']} ({d['N_state']} functions); base family {d['base_N']} functions (run 18's selection,",
+         f"bulk sets at Omega = {d['omega']}); superset {d['superset_N']} functions (the pair to total power {d['tmax']}); the family's direct",
+         f"part of <S|S> is {d['direct_SS']:.6f}. Build: vectors {d['superset_seconds']['vectors']:.0f} s, matrices {d['superset_seconds']['matrices']:.0f} s.",
+         "Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the",
+         "family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of",
+         "(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and",
+         "without (L on M).", ""]
+    for ch in d["chains"]:
+        L.append(f"chain {ch['chain']} ({ch['N']} functions; orthonormality {ch['orthonormality']:.0e}; {ch['seconds']:.0f} s)")
+        L.append("  %-22s %5s %11s %11s %11s %7s %10s %9s %9s %9s" % ("rule", "added", "dkPt(100)", "dkPt(1e3)", "dkPt(1e5)",
+                                                                    "k_half", "lowest om", "dE0(3000)", "LW on G9", "L on M"))
+        for c in ch["cuts"]:
+            ks = d["ks"]
+            v = [c["dkPt"][ks.index(k)] for k in (100.0, 1000.0, 1e5)]
+            L.append("  %-22s %5d %11.3e %11.3e %11.3e %7s %10.6f %+9.4f %+9.4f %+9.3f"
+                     % (c["rule"] or f"({ch['chain']} = {c['value']}: no rule)", c["N"] - d["base_N"], v[0], v[1], v[2],
+                        "-" if c["k_half"] is None else "%.3g" % c["k_half"], c["lowest_omega"], c["dE0_3000"],
+                        c["fitted_LW_G9"], c["fitted_L_M"]))
+        L.append("")
+    text = "\n".join(L)
+    print(text)
+    if out:
+        pathlib.Path(out).write_text(text)
+    return text
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("superset")
+    s.add_argument("--family", default="Fo")
+    s.add_argument("--omega-s", type=int, default=6)
+    s.add_argument("--omega", type=int, default=3)
+    s.add_argument("--rungs", nargs="*", default=RUNGS)
+    s.add_argument("--pair", nargs=2, default=["5/2", "5/2"])
+    s.add_argument("--tmax", type=int, default=8)
+    s.add_argument("--order", type=int, default=8)
+    s.add_argument("--chunk", type=int, default=10000)
+    s.add_argument("--workers", type=int, default=2)
+    s.add_argument("--out", required=True)
+    c = sub.add_parser("chain")
+    c.add_argument("cache")
+    c.add_argument("--chain", action="append", required=True)
+    c.add_argument("--workers", type=int, default=1)
+    c.add_argument("--prec", type=int, default=512, help="bits of the Cholesky factor (build uses 512)")
+    c.add_argument("--append", action="store_true", help="keep the chains already in --out")
+    c.add_argument("--out")
+    t = sub.add_parser("table")
+    t.add_argument("file")
+    t.add_argument("--out")
+    args = ap.parse_args()
+    if args.cmd == "superset":
+        superset(args)
+    elif args.cmd == "chain":
+        chains(args)
+    else:
+        table(args.file, args.out)
+
+
+if __name__ == "__main__":
+    main()

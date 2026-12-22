@@ -1,0 +1,154 @@
+"""W3 run 20: nested selections of one family's functions from one build (helium/w3/el3_p_chain.py).
+
+The tests use made-up matrices, lists of basis functions and the stored readings; none forms an E0(K), a fit of
+a row or a value of E_L3, and none compares anything with a published number.
+"""
+import json
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+for sub in ("helium/w3", "helium/wavefunctions", "helium/checks/h5", "helium/w2"):
+    sys.path.insert(0, str(ROOT / sub))
+import el3_p_chain as ch  # noqa: E402
+import el3_p_pl3 as drv  # noqa: E402
+
+CHAIN_ROWS = ROOT / "helium/w3/el3_p_chain_rows"
+
+
+def test_one_cholesky_gives_the_spectrum_of_every_leading_block():
+    """The fact the script rests on: with M the inverse Cholesky factor of the whole overlap matrix, the leading
+    block of M H M^T and the first entries of M v are those of the leading blocks themselves."""
+    import flint
+    import el2_pl2
+    rng = np.random.default_rng(20)
+    n = 14
+    A = rng.integers(-5, 6, size=(n, n))
+    S = A @ A.T + 3 * np.eye(n, dtype=int)
+    H = rng.integers(-9, 10, size=(n, n))
+    H = H + H.T
+    Sq = flint.fmpq_mat(n, n, [flint.fmpq(int(x), 7) for x in S.ravel()])
+    Hq = flint.fmpq_mat(n, n, [flint.fmpq(int(x), 3) for x in H.ravel()])
+    v = [rng.normal(size=n), rng.normal(size=n)]
+    cuts = [5, 9, 14]
+    got, info = ch.chain_spectra(Sq, Hq, 0.37, v, cuts)
+    assert info["orthonormality"] < 1e-100
+    for k, (om, proj) in zip(cuts, got):
+        Sk = flint.fmpq_mat(k, k, [Sq[i, j] for i in range(k) for j in range(k)])
+        Hk = flint.fmpq_mat(k, k, [Hq[i, j] for i in range(k) for j in range(k)])
+        om_ref, proj_ref, _ = el2_pl2.spectrum(Hk, Sk, flint.arb("0.37"), [list(x[:k]) for x in v])
+        assert np.allclose(om, om_ref, rtol=1e-12, atol=1e-12)
+        for a, b in zip(proj, proj_ref):
+            assert np.allclose(np.abs(a), np.abs(b), rtol=1e-9, atol=1e-11)
+            # the response is the same: sum of squared projections over (omega + k)
+            assert abs(np.sum(a**2 / (om + 2.0)) / np.sum(b**2 / (om_ref + 2.0)) - 1) < 1e-11
+    # at 256 bits the doubles are the same
+    got256, _ = ch.chain_spectra(Sq, Hq, 0.37, v, cuts, prec=256)
+    assert all(np.allclose(a[0], b[0], rtol=1e-13, atol=1e-13) for a, b in zip(got, got256))
+
+
+def small_family(tmax=6):
+    spec = {"Fo": list(ch.BASE_SPEC["Fo"])}
+    base = drv.families(3, ["5"], which=("Fo",), rung_spec=spec)["Fo"]
+    full = drv.families(3, ["5"], which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [["5/2", "5/2", f"any:any:{tmax}"]]})["Fo"]
+    return base, full
+
+
+def as_entries(basis):
+    return [(kind, f.a, f.b, f.c, str(f.alpha), str(f.beta)) for kind, f in basis]
+
+
+@pytest.mark.parametrize("text", ["t", "c", "a", "a:t<=5", "t:c<=1", "c:kind=112", "a:c<=2,t<=5", "t:a<=1,c<=1,kind=111"])
+def test_every_cut_of_a_chain_is_the_family_that_its_rule_builds(text):
+    base, full = small_family()
+    assert full[:len(base)] == base and len(full) == len(base) + 2 * sum((t + 1) * (t + 2) // 2 for t in (4, 5, 6))
+    entries = as_entries(full)
+    order, cuts = ch.chain_order(entries, len(base), text, 6)
+    assert order[:len(base)] == list(range(len(base))) and len(set(order)) == len(order)
+    assert cuts and all(a["N"] < b["N"] for a, b in zip(cuts, cuts[1:])) and cuts[-1]["N"] == len(order)
+    for cut in cuts:
+        fam = drv.families(3, ["5"], which=("Fo",), rung_spec={"Fo": list(ch.BASE_SPEC["Fo"])},
+                           bulk_spec={"Fo": [["5/2", "5/2", cut["rule"]]]})["Fo"]
+        assert set(as_entries(fam)) == {entries[i] for i in order[:cut["N"]]} and len(fam) == cut["N"]
+
+
+def test_chain_rules_and_filters():
+    assert ch.parse_chain("T:c<=1,kind=111") == ("t", [("c", "<=", 1), ("kind", "=", "111")])
+    assert ch.rule_of("t", 7, [("c", "<=", 1)], 10) == "any:any:7:any:1"
+    assert ch.rule_of("c", 2, [("t", "<=", 8), ("kind", "=", "112")], 10) == "112k:any:8:any:2"
+    assert ch.rule_of("a", 0, [], 10) == "any:any:10:0:any"
+    assert ch.rule_of("t", 7, [("b", "<=", 1)], 10) is None          # the rules have no cap on electron 2
+    for bad in ("x", "t:c<1", "t:kindd=1", "t:q<=2"):
+        with pytest.raises(ValueError):
+            ch.parse_chain(bad)
+    # the stored upper triangle
+    n = 5
+    tri = [(i, j) for i in range(n) for j in range(i, n)]
+    assert all(tri[ch.tri_index(i, j, n)] == (min(i, j), max(i, j)) for i in range(n) for j in range(n))
+
+
+def test_reading_of_one_added_pole():
+    """A cut that adds one pole of weight -0.3 sigma^2 at omega_0 to the base: the change of kPt is
+    -0.3 sigma^2 k/(omega_0 + k), and k_half is omega_0."""
+    om0, sg0 = np.array([0.5, 3.0, 40.0]), np.array([0.1, -0.2, 0.05])
+    om, sg = np.append(om0, 61.0), np.append(sg0, 0.02)
+    r = ch.reading("Fo", om, sg, om0, sg0)
+    want = -0.3 * 0.02**2 * ch.KS / (61.0 + ch.KS)
+    assert np.allclose(r["dkPt"], want, rtol=1e-9, atol=0)
+    assert abs(r["dclosure"] / (-0.3 * 0.02**2) - 1) < 1e-9 and abs(r["lowest_omega"] - 0.5) < 1e-15
+    assert abs(ch.ex.k_half({"families": {"Fo": {"omegas": om.tolist(), "sigma": sg.tolist()}}},
+                            {"families": {"Fo": {"omegas": om0.tolist(), "sigma": sg0.tolist()}}}, "Fo", top=1e9) / 61.0 - 1) < 1e-6
+
+
+def stored():
+    return sorted(CHAIN_ROWS.glob("*.json"))
+
+
+@pytest.mark.parametrize("path", stored(), ids=lambda p: p.stem)
+def test_stored_chains_add_weight_cut_by_cut_and_agree_on_the_whole_set(path):
+    d = json.loads(path.read_text())
+    assert d["driver"] == "el3_p_chain.py" and "no value" in d["label"]
+    assert abs(d["norm_check"]) < 1e-7 and abs(d["L2"] - 2) < 1e-10 and d["split_error"] < 1e-12
+    whole = []
+    for c in d["chains"]:
+        assert c["orthonormality"] < 1e-50 and c["base"]["N"] == d["base_N"]
+        ns = [d["base_N"]] + [x["N"] for x in c["cuts"]]
+        assert all(a < b for a, b in zip(ns, ns[1:])) and ns[-1] == c["N"] <= d["superset_N"]
+        closure = [c["base"]["closure_SS"]] + [x["closure_SS"] for x in c["cuts"]]
+        lowest = [c["base"]["lowest_omega"]] + [x["lowest_omega"] for x in c["cuts"]]
+        # each cut holds the one before: the squared norm of the projection grows, the lowest state does not rise,
+        # and the family never holds more than its direct part of <S|S>
+        assert all(b >= a * (1 - 1e-11) for a, b in zip(closure, closure[1:])) and closure[-1] <= d["direct_SS"] * (1 + 1e-9)
+        assert all(b <= a + 1e-9 for a, b in zip(lowest, lowest[1:]))
+        for x in c["cuts"]:
+            assert x["negative_omegas"] == 0 and x["dclosure"] <= 1e-12
+            assert abs(x["dkPt"][-1] - x["dclosure"]) < 0.2 * abs(x["dclosure"]) + 1e-7
+        if c["N"] == d["superset_N"]:
+            whole.append(c["cuts"][-1])
+    # every chain that ends with the whole superset describes the same space
+    for x in whole[1:]:
+        assert np.allclose(x["dkPt"], whole[0]["dkPt"], rtol=1e-7, atol=1e-12)
+        assert abs(x["fitted_LW_G9"] - whole[0]["fitted_LW_G9"]) < 1e-8 and abs(x["lowest_omega"] - whole[0]["lowest_omega"]) < 1e-10
+
+
+def test_the_chain_by_total_power_gives_run_19s_rows_again():
+    """The cuts at total power 4, 6 and 8 of the 3F^o chain are the families of run 19's partial rows
+    S6_Fo_dp35_T4_b55_4, _6, _8, each built by el3_p_pl3.build on its own: the same readings."""
+    path = CHAIN_ROWS / "S6_Fo_b55_T10.json"
+    if not path.exists():
+        pytest.skip("the stored chain file of run 20 is not there")
+    import el3_p_explore_run19 as ex
+    d = json.loads(path.read_text())
+    chain = next(c for c in d["chains"] if c["chain"] == "t")
+    by = {x["value"]: x for x in chain["cuts"]}
+    steps = {s["row"]: s for s in ex.bulk_steps()}
+    for power, added in ((4, 30), (6, 128), (8, 290)):
+        s, x = steps[f"S6_Fo_dp35_T4_b55_{power}"], by[power]
+        assert x["N"] - d["base_N"] == added == s["N"][1] - s["N"][0] and x["rule"] == f"any:any:{power}:any:any"
+        assert np.allclose(x["dkPt"], s["dkPt"], rtol=1e-6, atol=1e-12)
+        assert abs(x["lowest_omega"] - s["lowest_omega"][1]) < 1e-9 and abs(chain["base"]["lowest_omega"] - s["lowest_omega"][0]) < 1e-9
+        assert abs(x["fitted_LW_G9"] - s["fitted_LW_G9"]) < 1e-7 and abs(x["fitted_L_M"] - s["fitted_L_M"]) < 1e-6
+        assert abs(x["dE0_3000"] - s["dE0_3000"]) < 1e-8
