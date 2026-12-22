@@ -531,3 +531,72 @@ def test_stored_output_of_the_rule_and_its_comparison():
     text = (W3 / "compare_el3_p_output.txt").read_text().splitlines()
     rows = [line for line in text if line.startswith("E_L3 (2^3P)")]
     assert len(rows) == 2 and all(line.split()[-1] == "agree" and "-1045.271" in line for line in rows)
+
+
+# ------------------------------------------------------------------------------------------------
+# Run 24: the reading of the budget against the comparison (el3_p_reading.py; made after the comparison)
+# ------------------------------------------------------------------------------------------------
+def test_reading_of_the_budget_is_arithmetic_on_the_stored_output():
+    import el3_p_reading as rd
+    out = json.loads((W3 / "el3_23P.json").read_text())
+    stored = json.loads((W3 / "el3_p_reading.json").read_text())
+    r = rd.reading(out, -1045.271, 0.008)
+    assert json.loads(json.dumps(r)) == stored["reading"]            # the stored reading is this function's output
+    res = out["rule"]
+    # 1. the comparison's interval for our error, and how much wider our u is
+    assert r["difference"] == pytest.approx(-0.007567, abs=2e-6)
+    assert r["error_interval_if_reference_is_right"] == pytest.approx([-0.015567, 0.000433], abs=2e-6)
+    assert r["u_over_largest_allowed_error"] == pytest.approx(0.086225 / 0.015567, rel=1e-3)
+    # 2. the kinds add up to the rule's u; every budget line belongs to one kind; the root of the sum of squares
+    assert sum(r["by_kind"].values()) == pytest.approx(res["u"], rel=1e-12) and set(map(rd.kind_of, res["budget"])) == set(rd.KINDS)
+    assert r["root_sum_of_squares"] == pytest.approx(math.sqrt(sum(v * v for v in res["budget"].values())), rel=1e-12)
+    assert 0.0225 < r["root_sum_of_squares"] < 0.0227 and r["single_terms"] == len(res["budget"]) == 49
+    # 3. the signed steps: recomputed here from the row names of the rule, family by family
+    total = 0.0
+    for fam in rd.FAMILIES:
+        steps = [v for k, v in res["steps_signed"].items() if k.startswith(fam + ": ") and "quadrature" not in k]
+        f = r["directions_by_family"][fam]
+        assert f["rows"] == len(steps) and f["signed"] == pytest.approx(sum(steps), abs=1e-15)
+        assert f["twice_abs"] == pytest.approx(2 * sum(map(abs, steps)), rel=1e-12)
+        total += sum(steps)
+    assert sum(f["rows"] for f in r["directions_by_family"].values()) == len(rule.DIRECTIONS) == 32
+    s = r["signed"]
+    assert s["directions"] == pytest.approx(total, abs=1e-15) and s["directions"] == pytest.approx(0.004687, abs=2e-6)
+    assert s["tails_one_sided_up_to"] == pytest.approx(0.013677, abs=2e-6) and s["outside_the_caps"] == pytest.approx(0.000328, abs=2e-6)
+    lo, hi = s["single_steps_point_to"]
+    a_lo, a_hi = r["allowed_for_true_minus_ours"]
+    assert lo == pytest.approx(0.005015, abs=3e-6) and hi == pytest.approx(0.018692, abs=3e-6)
+    assert a_lo < lo < a_hi < hi                                     # the two intervals overlap; neither holds the other
+    # 4. the line through G6's three points
+    g = r["G6_line"]
+    assert g["a"] == pytest.approx(-0.0098, abs=2e-4) and g["b"] == pytest.approx(5.295e-5, rel=2e-3)
+    assert g["b_over_u_A3"] == pytest.approx(0.365, abs=0.005) and g["largest_residual"] < 0.004
+    # the text names the reading as made after the comparison and as no value
+    text = (W3 / "el3_p_reading.txt").read_text()
+    assert "AFTER the comparison" in text and "No value of E_L3 is formed" in text
+
+
+def test_line_through_gives_back_a_known_line():
+    import el3_p_reading as rd
+    a, b, resid = rd.line_through((300.0, 1000.0, 3000.0), [0.25 + 2e-4 * k for k in (300.0, 1000.0, 3000.0)])
+    assert a == pytest.approx(0.25, abs=1e-12) and b == pytest.approx(2e-4, rel=1e-10) and resid < 1e-12
+
+
+@pytest.mark.slow
+def test_weights_of_the_constants_in_the_value():
+    """Recomputed from the value's three rows (20 s): the weights of B_3, C_3, D_3 against the estimator's own
+    bracket, and A_3's weight zero (the linear term)."""
+    import el3_p_reading as rd
+    out = json.loads((W3 / "el3_23P.json").read_text())
+    w = rd.weights(out)
+    stored = json.loads((W3 / "el3_p_reading.json").read_text())["weights"]
+    for name in "ABCD":
+        for k in ("per_unit", "moved_by_C5", "moved_by_C5_six"):
+            assert w[name][k] == pytest.approx(stored[name][k], abs=1e-7), (name, k)
+    assert abs(w["A"]["per_unit"]) < 1e-6
+    assert w["B"]["per_unit"] == pytest.approx(-25.69, abs=0.01) and w["C"]["per_unit"] == pytest.approx(-8.913, abs=0.002)
+    assert w["D"]["per_unit"] == pytest.approx(-2.0218, abs=0.0005)
+    # the estimator is linear in the constants: C5's deviation times the weight
+    c5 = out["rule"]["check_C5_joint_reported"]
+    for name in "BCD":
+        assert w[name]["moved_by_C5"] == pytest.approx(w[name]["per_unit"] * c5[name]["fit_minus_exact"], rel=1e-5)

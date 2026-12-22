@@ -1,0 +1,48 @@
+W3 step 4 (2^3P): rule E3P's budget read against its comparison (el3_p_reading.py; run 24; estimates).
+A reading made AFTER the comparison. No value of E_L3 is formed, corrected or sharpened here.
+
+1. The comparison
+   ours -1045.278567 (u 0.0862), published -1045.271 (u 0.008): ours - published = -0.0076
+   if the published value is right within its u, ours - true lies in [-0.0156, +0.0004];
+   our u is 5.5 times the largest error that allows.
+
+2. The budget by kind (each added linearly by the rule)
+   kind   term      share of u
+   (a)    0.010712   12.4 %   the state, twice the step Omega 10 -> 12
+   (b)    0.046867   54.4 %   32 directions, twice each step
+   (c)    0.000000    0.0 %   quadrature order (Do, Fo)
+   (d)    0.013677   15.9 %   tails of the second pair (one-sided)
+   (d')   0.000656    0.8 %   outside the caps
+   (e)    0.003677    4.3 %   even families' scatter
+   (f)    0.005629    6.5 %   five forms and grids
+   (g)    0.003524    4.1 %   constants
+   (h)    0.000000    0.0 %   E_L3(He+)
+   (n)    0.000013    0.0 %   noise of the source vectors
+   (t)    0.001471    1.7 %   the exactly known case
+   linear sum (the rule's u) 0.0862; root of the sum of squares of the 49 single terms 0.0226 (not a u)
+   the six largest single terms: 0.0126 (d) Fo: the second pair beyond the last power read; 0.0107 (a) the state; 0.0102 (b) Se: in place of half steps, three rungs for two (16 rungs) on the family with every function to 2; 0.0056 (f) forms and grids; 0.0041 (b) Se: every function to 3 on the rungs in place of the selection; 0.0035 (g) constants
+
+3. The signs (single steps at the state Omega = 6; not additive facts)
+   family  twice |steps|  signed sum  rows
+   Po      0.001866       -0.000881   5
+   Do      0.002988       +0.001415   5
+   Fo      0.006543       +0.003171   5
+   Se      0.016653       -0.006352   7
+   Pe      0.009346       +0.004673   5
+   De      0.009471       +0.002662   5
+   all 32 directions, signed: +0.004687; outside the caps: +0.000328; tails: between 0 and +0.013677
+   the state's last step (V - W): -0.005356 (a further step of the state is not measured)
+   the measured single steps point to a limit +0.0050 to +0.0187 from our value;
+   the comparison allows true - ours in [-0.0004, +0.0156].
+
+4. Guard G6 as a line: Delta(k) = a + b k through k = 300, 1000, 3000 (assumes the scaled He+ remainder)
+   a = -0.0098 (what an error of D_3 would add), b = +5.295e-05 (0.37 of u(A_3); a constant in kPt),
+   largest residual of the line 0.0036
+
+5. Check C5 (joint free fit; no remainder assumed) and 6. the weight of each constant in the value
+   constant  ours            u         fit - exact (7 terms, 6 terms)   in u    d est/d const  est moves by (7, 6)
+   A_3       -47.4534111     1.4e-04   +7.866e-05  +7.301e-05          0.543   +0.0000        +0.0000  +0.0000
+   B_3       357.9500993     6.3e-07   -4.439e-03  -3.156e-03          7.08e+03 -25.6879        +0.1140  +0.0811
+   C_3       -506.2178850    8.9e-07   +8.377e-02  +5.468e-02          9.45e+04 -8.9130        -0.7467  -0.4874
+   D_3       1121.2030468    1.7e-03   -5.670e-01  -3.648e-01          328     -2.0218        +1.1464  +0.7376
+   (A_3 does not enter the value: the estimator's linear term removes any constant in kPt.)
