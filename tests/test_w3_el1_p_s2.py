@@ -321,7 +321,7 @@ def test_reading_made_after_the_comparison_and_the_diagnostic_rows():
     assert out["e4"]["ours_minus_that"] == pytest.approx(2.23e-6, rel=2e-2)
     assert out["e4"]["worth_in_D1"] == pytest.approx(2.0e-5, rel=3e-2)
     means = out["pair_means_parts"]
-    assert max(means[2:]) - min(means[2:]) < 5e-6                       # flat from Omega = 8 on, as means of neighbours
+    assert max(means[2:]) - min(means[2:]) < 5e-6          # the rule's rows: the two means from Omega = 8 on agree
     assert out["pair_means_s"] == sorted(out["pair_means_s"])            # the route "s" still rises
     ex = {(x["omega"], tuple(x["w_side"])): x for x in out["explore"]}
     assert len(ex) == 3
@@ -333,3 +333,11 @@ def test_reading_made_after_the_comparison_and_the_diagnostic_rows():
     assert ex[(8, (0.0, 0.0, 0.0))]["plain_minus_rule_row"] == pytest.approx(3.171, rel=1e-3)   # no multiplier at all
     for x in out["explore"]:
         assert all(abs(x["guards"][k]) <= lim for k, lim in mod.LIMITS.items())
+    # two exploratory rows on larger bases, with the rule's multipliers: Omega = 11 passes, Omega = 12 does not
+    assert rd.LIMITS == mod.LIMITS
+    big = {x["omega"]: x for x in out["larger"]}
+    assert sorted(big) == [11, 12] and big[11]["N"] == 728 and big[12]["N"] == 910
+    assert big[11]["failed_guards"] == [] and big[12]["failed_guards"] == ["chi_psi", "chi_w_rel"]
+    assert big[11]["unit_step"] == pytest.approx(-7.74e-6, rel=1e-2)
+    assert big[11]["mean_with_the_row_below"] - means[2] == pytest.approx(1.6e-5, rel=3e-2)   # 0.8e-5 per unit, two units
+    assert "unit_step" not in big[12]

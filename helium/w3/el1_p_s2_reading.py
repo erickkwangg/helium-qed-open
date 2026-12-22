@@ -16,7 +16,10 @@ What it prints:
    (arXiv:physics/0610122v3; helium/w2/check_eq_formula_output.txt; published inputs only), and what the
    difference is worth in D_1;
 4. the diagnostic rows of el1_p_s2_explore/ (other multipliers on the W side; computed after the comparison)
-   against the rule's rows of the same size.
+   against the rule's rows of the same size;
+5. two exploratory rows on larger bases (el1_p_s2_explore/more_11.json and more_12.json; the rule's own
+   multipliers; computed after the comparison, under no rule): which guards of rule S2P they pass, and, for a
+   row that passes them all, the unit step and the mean with the row below.
 """
 import json
 import pathlib
@@ -29,6 +32,7 @@ sys.path.insert(0, str(ROOT / "helium" / "w2"))
 import compare_w2  # noqa: E402
 
 Z = 2
+LIMITS = {"norm_rel": 1e-8, "vec_psi": 1e-7, "chi_psi": 3e-7, "chi_w_rel": 1e-6, "sym_g": 1e-6}     # rule S2P's (a test compares)
 LOCATIONS = {"2^3P": "row '$D_1$', column '2^3P'", "2^3S": "row '$D_1$', column '2^3S'"}
 
 
@@ -69,7 +73,19 @@ def reading():
     out["e4"] = {"ours": e4["value"], "u": e4["u"], "from_P06_Table_III": e4_pub, "ours_minus_that": e4["value"] - e4_pub,
                  "worth_in_D1": e4["coefficient"] * (e4["value"] - e4_pub)}
     out["explore"] = []
-    for f in sorted((HERE / "el1_p_s2_explore").glob("*.json")):
+    out["larger"] = []
+    for f in sorted((HERE / "el1_p_s2_explore").glob("more_*.json")):
+        for r in json.loads(f.read_text())["rows"]:
+            failed = sorted(k for k, lim in LIMITS.items() if not abs(r[k]) <= lim)
+            row = {"file": f.name, "omega": r["omega"], "N": r["N"], "failed_guards": failed,
+                   "guards": {k: r[k] for k in LIMITS}, "parts": r["S2"], "s_minus_parts": r["S2_s"] - r["S2"],
+                   "plain_minus_parts": r["S2_plain"] - r["S2"], "H_A_mean": r["H_A_mean"]}
+            below = by.get((r["omega"] - 1, 10, 20000)) or next((x for x in out["larger"] if x["omega"] == r["omega"] - 1), None)
+            if not failed and below is not None:
+                b = below["S2"] if "S2" in below else below["parts"]
+                row.update(unit_step=r["S2"] - b, mean_with_the_row_below=(r["S2"] + b) / 2)
+            out["larger"].append(row)
+    for f in sorted((HERE / "el1_p_s2_explore").glob("w_*.json")):
         for r in json.loads(f.read_text())["rows"]:
             base = by[(r["omega"], r["order"], r["block"])]
             out["explore"].append({"file": f.name, "omega": r["omega"], "w_side": r["w_side"],
@@ -105,6 +121,17 @@ def text(out):
         lines.append("%-14s Omega %-2d W side %-16s parts %+.3e   s %+.3e   plain %+.3e   guards %s" % (
             x["file"], x["omega"], x["w_side"], x["parts_minus_rule_row"], x["s_minus_rule_row"], x["plain_minus_rule_row"],
             {k: float("%.1e" % v) for k, v in x["guards"].items()}))
+    lines += ["", "5. Exploratory rows on larger bases (after the comparison; under no rule; the rule's multipliers)"]
+    for x in out["larger"]:
+        if x["failed_guards"]:
+            lines.append("Omega %-2d N %-4d fails %s (%s): not read" % (
+                x["omega"], x["N"], ", ".join(x["failed_guards"]),
+                ", ".join("%s %.1e" % (k, x["guards"][k]) for k in x["failed_guards"])))
+        else:
+            lines.append("Omega %-2d N %-4d all guards pass: parts %.9f, s - parts %+.3e, plain - parts %+.3e, unit step %+.3e, "
+                         "mean with the row below %.9f, <H_A> %.9f" % (x["omega"], x["N"], x["parts"], x["s_minus_parts"],
+                                                                        x["plain_minus_parts"], x["unit_step"],
+                                                                        x["mean_with_the_row_below"], x["H_A_mean"]))
     return "\n".join(lines) + "\n"
 
 

@@ -24,3 +24,7 @@ ours -1.967356133 (u 1.6e-05), from P06 -1.967358367, ours - that +2.234e-06, wo
 w_none_8.json  Omega 8  W side [0.0, 0.0, 0.0]  parts -1.802e-03   s -4.702e-03   plain +3.171e+00   guards {'norm_rel': -2.6e-11, 'vec_psi': 4.6e-09, 'chi_psi': -1.1e-08, 'chi_w_rel': 2.6e-11, 'sym_g': 0.0}
 w_s_10.json    Omega 10 W side [4.0, 4.0, 0.0]  parts -1.605e-04   s -2.203e-03   plain +1.648e-04   guards {'norm_rel': -2.6e-11, 'vec_psi': 1e-08, 'chi_psi': -7.2e-10, 'chi_w_rel': 3.8e-10, 'sym_g': 1.6e-10}
 w_s_8.json     Omega 8  W side [4.0, 4.0, 0.0]  parts -2.009e-04   s -2.703e-03   plain +2.602e-04   guards {'norm_rel': -2.6e-11, 'vec_psi': 4.6e-09, 'chi_psi': -6.5e-10, 'chi_w_rel': -2.5e-12, 'sym_g': 1.6e-10}
+
+5. Exploratory rows on larger bases (after the comparison; under no rule; the rule's multipliers)
+Omega 11 N 728  all guards pass: parts -47.699657748, s - parts -1.443e-04, plain - parts +1.613e-03, unit step -7.740e-06, mean with the row below -47.699653878, <H_A> -1.967359543
+Omega 12 N 910  fails chi_psi, chi_w_rel (chi_psi -1.3e-06, chi_w_rel 3.3e-06): not read
