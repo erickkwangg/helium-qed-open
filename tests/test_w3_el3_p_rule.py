@@ -503,3 +503,31 @@ def test_stored_rows_of_the_rule_exist_and_pass_its_row_guards():
             continue
         assert fam in rows[row]["families"] and fam in rows[base]["families"], label
         assert rows[row]["omega_s"] == rows[base]["omega_s"] == 6, label
+
+
+# ------------------------------------------------------------------------------------------------
+# The rule's stored output (run 23's addendum: applied once, pushed, then compared by script)
+# ------------------------------------------------------------------------------------------------
+def test_stored_output_of_the_rule_and_its_comparison():
+    out = json.loads((W3 / "el3_23P.json").read_text())
+    res = out["rule"]
+    assert "why" not in res and res["value"] == res["est_V"] == res["forms"]["LW on G9"]
+    assert res["value"] == pytest.approx(-1045.278567, abs=2e-6) and res["u"] == pytest.approx(0.086225, abs=2e-6)
+    b = res["budget"]
+    assert res["u"] == pytest.approx(sum(b.values()), rel=1e-12) and len(b) == 1 + len(rule.DIRECTIONS) + len(rule.ORDER) + 3 + 3 + 3 + 5
+    assert b["(a) the state"] == pytest.approx(2 * abs(res["value"] - res["est_W"]), rel=1e-12) == pytest.approx(0.010712, abs=2e-6)
+    assert sum(v for k, v in b.items() if k.startswith("(b) ")) == pytest.approx(0.046867, abs=5e-6)
+    assert sum(v for k, v in b.items() if k.startswith("(d) ")) == pytest.approx(0.013677, abs=5e-6)
+    assert b["(f) forms and grids"] == pytest.approx(0.005629, abs=2e-6) and b["(g) constants"] == pytest.approx(0.003524, abs=2e-6)
+    # the fitted p is small, so the floor at |p| = 10 sets the exactly-known-case term
+    p = res["fit_LW_on_G9"]["coefficients E, p, q, s, m"][1]
+    assert p == pytest.approx(-0.6134, abs=1e-4) and b["(t) estimator on the exactly known case"] == pytest.approx(1.4712e-3, rel=1e-3)
+    # the guards that read the fit and the response, with their margins
+    assert max(map(abs, res["fit_LW_on_G9"]["residuals"])) < 1.3e-5 < rule.LIMITS["residual"]
+    assert max(map(abs, res["G6_delta_at_300_1000_3000"])) == pytest.approx(0.1500, abs=1e-3) and rule.LIMITS["delta"] == 1.0
+    assert res["directions_not_measured"]["rows that failed G1 or G3"] == {}
+    assert out["rows_needed"] == rule.needed_rows() and out["limits"] == rule.LIMITS
+    # the comparison was made by script after the push: both published rows agree under the section 2 rule
+    text = (W3 / "compare_el3_p_output.txt").read_text().splitlines()
+    rows = [line for line in text if line.startswith("E_L3 (2^3P)")]
+    assert len(rows) == 2 and all(line.split()[-1] == "agree" and "-1045.271" in line for line in rows)

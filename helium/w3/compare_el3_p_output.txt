@@ -1,0 +1,6 @@
+W3 step 4: E_L3 of 2^3P under rule E3P against the published values (section 2 rule; estimates)
+
+quantity     source  ours           u(ours)   reference      u(ref)     difference  U         verdict
+E_L3 (2^3P)  YPP18   -1045.278567   8.6e-02   -1045.271      8.0e-03    -7.57e-03   9.4e-02   agree
+E_L3 (2^3P)  PYP21   -1045.278567   8.6e-02   -1045.271      8.0e-03    -7.57e-03   9.4e-02   agree
+  * no printed uncertainty: half a unit of the last printed digit
