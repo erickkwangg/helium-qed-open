@@ -1,0 +1,13 @@
+{
+ "state": "2^3P",
+ "what": "B_1 = sqrt(2) Z^2 pi <delta(r1) + delta(r2)> and C_1 = Z^3 pi <...> (YPP18 lines 715, 720) from Q1 of helium/checks/h5/assemble_h5.json, by el1_a1.b1_c1('2^3P'); estimates; no row in YPP18 Table 1. Run 24.",
+ "B1": {
+  "value": 44.74376240922273,
+  "u": 7.836542984146755e-08
+ },
+ "C1": {
+  "value": 63.27723563072225,
+  "u": 1.1082545370300068e-07
+ },
+ "label": "estimates; multiples of Q1 of helium/checks/h5/assemble_h5.json; no row in YPP18 Table 1"
+}

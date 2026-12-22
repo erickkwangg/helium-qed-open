@@ -224,3 +224,48 @@ def test_rule_a1p_gives_no_value_when_the_routes_do_not_come_together():
         rows[3][key] = rows[3]["A1"] + 2 * abs(rows[0][key] - rows[0]["A1"])
         res = mod.apply_rule_a1p(rows)
         assert res["value"] is None and where in res["why"]["failed guards"]["routes"]
+
+
+# ------------------------------------------------------------------------------------------------
+# The rule's stored output (applied once after its four rows; pushed; then compared by script)
+# ------------------------------------------------------------------------------------------------
+def test_stored_output_of_rule_a1p_and_its_comparison():
+    import json
+    W3 = ROOT / "helium" / "w3"
+    out = json.loads((W3 / "el1_a1_23P.json").read_text())
+    res = out["rule"]
+    assert sorted((r["omega"], r["order"]) for r in out["rows"]) == sorted(mod.NEED)
+    assert all(mod.guards(r) == [] for r in out["rows"])
+    again = mod.apply_rule_a1p(out["rows"])                         # the stored rule output is the rule on the stored rows
+    assert again == res
+    assert res["value"] == pytest.approx(-31.977542756, abs=2e-9) and res["u"] == pytest.approx(2.742e-4, rel=1e-3)
+    assert res["u"] == pytest.approx(res["u_basis"] + res["u_quadrature"] + res["u_routes"], rel=1e-12)
+    assert res["u_basis"] == pytest.approx(2.590e-4, rel=1e-3) and res["u_routes"] == pytest.approx(1.504e-5, rel=1e-3)
+    assert res["u_quadrature"] < 3e-7
+    # the three routes come together as the basis grows, the plain one slowly
+    for key, at10 in (("plain_minus_parts", 1.752e-3), ("s_minus_parts", 1.504e-5)):
+        gap = res[key]
+        assert gap["6"] > gap["8"] > gap["10"] > 0 and gap["10"] == pytest.approx(at10, rel=1e-3)
+    # the state's sizes, and <P^2> = 2 T + 2 <p1.p2> of the exact matrices beside the quadrature
+    assert [r["N"] for r in sorted(out["rows"], key=lambda r: (r["omega"], r["order"]))] == [168, 330, 572, 572]
+    assert abs(res["guards_at_the_value_row"]["p2_minus_exact"]) < 1e-11
+    # the comparison was made by script after the push: the published row agrees under the section 2 rule
+    lines = [x for x in (W3 / "compare_el1_p_constants_output.txt").read_text().splitlines() if x.startswith("A_1 (2^3P)")]
+    assert len(lines) == 1 and lines[0].split()[-1] == "agree" and "-31.977565646" in lines[0]
+    # B_1 and C_1 of 2^3P are B_3/8 and -C_3/8 of rule D3 (the same Q1)
+    bc = json.loads((W3 / "el1_b1_c1_23P.json").read_text())
+    d3 = json.loads((W3 / "el3_d3_23P.json").read_text())
+    assert bc["B1"]["value"] == pytest.approx(d3["B3"]["value"] / 8, rel=1e-14) == pytest.approx(44.743762409, abs=1e-8)
+    assert bc["C1"]["value"] == pytest.approx(-d3["C3"]["value"] / 8, rel=1e-14) == pytest.approx(63.277235631, abs=1e-8)
+
+
+def test_smoke_file_holds_no_a1():
+    import json
+    smoke = json.loads((ROOT / "helium" / "w3" / "el1_p_a1_smoke.json").read_text())
+    assert len(smoke["rows"]) == 4 and all(not any(k.startswith("A1") for k in r) for r in smoke["rows"])
+    by = {(r["omega"], r["order"]): r for r in smoke["rows"]}
+    # the identity for the typed g falls with the quadrature order; the gaps between routes do not
+    g = [abs(by[(4, n)]["g_identity"]) for n in (6, 8, 10)]
+    assert g[0] > 50 * g[1] > 50 * 50 * g[2] * 0.9
+    assert by[(4, 6)]["plain_minus_parts"] == pytest.approx(by[(4, 10)]["plain_minus_parts"], rel=3e-3)
+    assert by[(6, 8)]["s_minus_parts"] < by[(4, 8)]["s_minus_parts"] / 3
