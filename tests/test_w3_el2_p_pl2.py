@@ -190,3 +190,23 @@ def test_fitted_step_is_the_fit_of_the_difference():
             assert own == pytest.approx(m.fitted_step(row, base, form, grid), abs=1e-7)
         else:
             assert own != pytest.approx(m.fitted_step(row, base, form, grid), abs=1e-7)
+
+
+def test_state_scan_rows_and_their_guards():
+    """Run 14's addendum (state_p_scan.py): the stored rows of the 2^3P state with a third exponent pair."""
+    import state_p_scan
+    files = sorted((W3 / "state_p_scan_rows").glob("*.json"))
+    rows = {p.stem: json.loads(p.read_text()) for p in files}
+    a2p = json.loads((W3 / "el2_a2_g3_23P.json").read_text())
+    own6 = [r["A2"] for r in a2p["rows"] if r["omega"] == 6][0]          # rule A2P's row of the standard state
+    std = rows["O6_standard"]
+    assert std["N"] == 168 and len(std["sets"]) == 2 and std["A2_own"] == pytest.approx(own6, abs=5e-7)
+    for name, r in rows.items():
+        assert r["A2_own_minus_rule_A2P"] == pytest.approx(r["A2_own"] - state_p_scan.a2_value(), abs=1e-12)
+        holds = abs(r["norm_rel"]) < 1e-7 and abs(r["T_minus_exact"]) < 1e-6
+        assert holds == (name != "O8_5_2_2")          # the pair (5/2, 2) nearly repeats (5/2, 5/2): fails at Omega = 8
+        if name != "O6_standard":
+            assert len(r["sets"]) == 3 and r["N"] == {6: 252, 8: 495}[r["omega"]]
+            assert r["E"] < std["E"]                   # a larger basis: a lower variational energy
+    text = state_p_scan.table(files)
+    assert text.count("\n") == len(files) + 4 and "(1,1)" in text

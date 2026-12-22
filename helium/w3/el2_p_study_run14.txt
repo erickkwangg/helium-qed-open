@@ -1,4 +1,4 @@
-W3 run 14: the basis study of P_L2(k) of 2^3P, by el2_p_pl2.py steps (six calls; each prints its own heading).
+W3 run 14: the basis study of P_L2(k) of 2^3P, by el2_p_pl2.py steps (seven calls; each prints its own heading).
 Rows of el2_p_trial_rows/ are from el2_p_trial.py (no check 3); rows of el2_p_pl2_rows/ from el2_p_pl2.py.
 Every number is a difference between two rows: no E0(K), no fit of a row and no value of E_L2 of 2^3P was formed.
 
@@ -187,4 +187,48 @@ S12_O4                       -0.02586   -0.02085   -0.01726   -0.04757   +0.0116
 
 the same with each row's own A_2 in the bracket (rows of another state than the base)
 S12_O4                       +0.03714   +0.03197   +0.03036   +0.05059   +0.01160   +0.00969   +0.01569
+
+==== 6. addendum: states with a third exponent pair at Omega = 6 (252 functions), and the standard states, from the standard state at Omega = 12 (bulk Omega = 4) ====
+
+W3 run 14: steps of P_L2(k) of 2^3P between stored rows (el2_p_pl2.py steps). Convergence data, estimates:
+differences of rows only; no value of E_L2, no E0(K), no fit, nothing compared with a published number.
+
+base S12_O4: state Omega = 12, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.7e-10, 4.4e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244806 of own A_2 40.253154
+S6t_1_1_O4: state Omega = 6 with the third pair (1, 1), bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.8e-11, 1.6e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244779 of own A_2 40.253127
+S6t_5_2_2_O4: state Omega = 6 with the third pair (5/2, 2), bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.8e-11, 1.2e-08, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244796 of own A_2 40.253145
+S10_O4: state Omega = 10, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 2.0e-11, 1.7e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999941;  closure of a.b 40.244825 of own A_2 40.253171
+S6_O4: state Omega = 6, bulk Omega = 4, 11 rungs 5 to 5120; N = 375 + 189 + 417
+   checks 1, 2, 3: 1.8e-11, 1.6e-10, 2.5e-09;  Thomas-Reiche-Kuhn 1.99999971;  closure of a.b 40.245365 of own A_2 40.253717
+
+change of k P_L2(k) from S12_O4
+row                              0.01        0.1          1          3         10         30        100        300       1000       3000      10000
+S6t_1_1_O4                   4.13e-09  -1.15e-07  -1.49e-07  -1.41e-07  -1.10e-07   2.76e-08  -7.02e-08  -1.88e-06  -6.50e-06  -1.18e-05  -1.69e-05
+S6t_5_2_2_O4                 3.13e-10   1.32e-07   2.61e-07   3.14e-07   4.05e-07   9.34e-07   2.18e-06   2.60e-06   1.16e-06  -1.25e-06  -3.89e-06
+S10_O4                      -7.43e-09   2.47e-08   1.76e-08   2.76e-08   3.13e-08   8.87e-08   7.34e-07   2.59e-06   5.93e-06   9.23e-06   1.22e-05
+S6_O4                       -2.88e-07   1.98e-06   2.49e-06   3.41e-06   5.21e-06   1.71e-05   6.42e-05   1.47e-04   2.59e-04   3.53e-04   4.32e-04
+
+change of (4/3 pi) PV int_0^K k P_L2 dk from S12_O4 (alpha^7 m; the change of E0(K) for one state)
+row                               100        300       1000       2000       3000
+S6t_1_1_O4                   +0.00000   -0.00008   -0.00141   -0.00494   -0.00956
+S6t_5_2_2_O4                 +0.00006   +0.00027   +0.00084   +0.00099   +0.00065
+S10_O4                       +0.00001   +0.00016   +0.00150   +0.00452   +0.00820
+S6_O4                        +0.00134   +0.01070   +0.07414   +0.19892   +0.34258
+
+change of the fitted limit from S12_O4 (alpha^7 m): the fit of the difference of the two rows' E0(K);
+forms L, Q (rule E2a) and LW, QW (with m K/1000, rule E3b) on the grids M, lo, hi, G9 of el2_p_pl2.GRIDS
+row                            L on M     Q on M    L on lo    L on hi   LW on G9   QW on G9   LW on hi
+S6t_1_1_O4                   -0.03061   -0.02443   -0.01955   -0.05947   +0.01858   +0.01538   +0.02572
+S6t_5_2_2_O4                 +0.00084   +0.00119   +0.00220   -0.00416   +0.00847   +0.00689   +0.01221
+S10_O4                       +0.02586   +0.02085   +0.01726   +0.04757   -0.01160   -0.00969   -0.01569
+S6_O4                        +1.06158   +0.86456   +0.73537   +1.85995   -0.33157   -0.28043   -0.43548
+
+the same with each row's own A_2 in the bracket (rows of another state than the base)
+S6t_1_1_O4                   +0.06477   +0.05555   +0.05254   +0.08916   +0.01858   +0.01538   +0.02572
+S6t_5_2_2_O4                 +0.03300   +0.02815   +0.02651   +0.04595   +0.00847   +0.00689   +0.01221
+S10_O4                       -0.03714   -0.03197   -0.03036   -0.05059   -0.01160   -0.00969   -0.01569
+S6_O4                        -0.95478   -0.82601   -0.78863   -1.28192   -0.33157   -0.28043   -0.43548
 

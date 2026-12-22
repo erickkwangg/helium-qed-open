@@ -132,7 +132,13 @@ def build(args):
     from states import solve_state
     assert {k: v["contraction"] for k, v in pfam.FAMILIES.items()} == CONTRACTION
     t0 = time.time()
-    st = solve_state("2^3P", args.omega_s)
+    third = getattr(args, "third", None)
+    sets = None
+    if third:                         # run 14 (addendum): a third exponent pair for the state (state_p_scan.py)
+        from fractions import Fraction
+        from states import STATE_SETUPS
+        sets = list(STATE_SETUPS["2^3P"]["sets"]) + [tuple(Fraction(x) for x in third)]
+    st = solve_state("2^3P", args.omega_s, sets=sets)
     s = float(st.s.mid())
     omega_family = dict(zip(args.omega_family[::2], map(int, args.omega_family[1::2])))
     bases = families(args.omega, args.rungs, cross=args.cross, steep_omega=args.steep_omega, amax=args.amax,
@@ -143,6 +149,7 @@ def build(args):
     norms = pfam.channel_norms(st, rule)
     row = {"label": "convergence data (estimates); no value of E_L2", "driver": "el2_p_pl2.py",
            "omega_s": args.omega_s, "N_state": len(st.basis), "E": float(st.energy.mid()), "s": s,
+           "state_sets": [[str(a), str(b)] for a, b in st.sets],
            "omega": args.omega, "steep_omega": args.omega if args.steep_omega is None else args.steep_omega,
            "rungs": args.rungs, "order": args.order, "cross": bool(args.cross), "amax": args.amax,
            "cplus": args.cplus, "spectators": list(args.spectator), "omega_family": omega_family,
@@ -314,7 +321,9 @@ def fitted_step(row, base, form="L", grid="M", own=False):
 
 def describe(r):
     fam = r["families"]
-    text = (f"state Omega = {r['omega_s']}, bulk Omega = {r['omega']}"
+    text = (f"state Omega = {r['omega_s']}"
+            + (f" with the third pair ({', '.join(r['state_sets'][2])})" if len(r.get("state_sets", [])) > 2 else "")
+            + f", bulk Omega = {r['omega']}"
             + (f", steep Omega = {r['steep_omega']}" if r.get("steep_omega", r["omega"]) != r["omega"] else "")
             + f", {len(r['rungs'])} rungs {r['rungs'][0]} to {r['rungs'][-1]}"
             + (", cross" if r.get("cross") else "") + (f", a <= {r['amax']}" if r.get("amax", 1) != 1 else "")
@@ -372,6 +381,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--omega-s", type=int, default=6, help="Omega of the 2^3P state")
+    b.add_argument("--third", nargs=2, help="a third exponent pair for the state, e.g. 5/2 2 (run 14, addendum)")
     b.add_argument("--omega", type=int, default=4, help="Omega of the bulk sets (3S^e: one more)")
     b.add_argument("--steep-omega", type=int, help="the steep sets have a + b + c <= this - 1 (default: --omega)")
     b.add_argument("--rungs", nargs="*", default=LADDER)
