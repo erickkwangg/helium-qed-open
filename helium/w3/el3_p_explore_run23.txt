@@ -13,7 +13,7 @@ direction                                                                       
 (b) Do: bulk sets 3 -> 4 on the value's family                                      484 ->  516   -0.000040  -0.000031  -0.000043   9.7e-08  0.000079  pass
 (b) Do: the selected channel on the rungs to total power 4                          280 ->  368   +0.000538  +0.000465  +0.000693         -  0.001076  pass
 (b) Do: the ladder's top to 20480                                                   236 ->  268   +0.000029  +0.000023  +0.000049         -  0.000058  pass
-(b) Fo: half steps of the ladder                                                   not stored: S6_Fo_dp35_T4_half
+(b) Fo: half steps of the ladder                                                    604 -> 1044   +0.000736  +0.000654  +0.000939   1.1e-07  0.001471  pass
 (b) Fo: a third spectator exponent                                                  604 ->  780   +0.000856  +0.000789  +0.000936         -  0.001712  pass
 (b) Fo: bulk sets 3 -> 4 on the value's family                                      874 ->  946   -0.000050  -0.000039  -0.000056   2.3e-05  0.000101  pass
 (b) Fo: every function to 2 on the rungs in place of the selection                  604 -> 1000   +0.001589  +0.001476  +0.001727         -  0.003178  pass
@@ -39,6 +39,6 @@ direction                                                                       
 (c) Fo: quadrature order 10                                                         604 ->  604   -0.000000  -0.000000  -0.000000         -  0.000000  pass
 not used: Se: half steps of the ladder on its smallest family (every function to 1 on the rungs)  115 ->  195   +0.066812  +0.058748  +0.268911   3.5e-09  0.000000  pass
 
-Term (b), the sum of twice the absolute steps of the stored directions: Po 0.00187, Do 0.00299, Fo 0.00507, Se 0.01665, Pe 0.00935, De 0.00947; in all 0.04540
-Directions of the rule stored: 33 of 34.
+Term (b), the sum of twice the absolute steps of the stored directions: Po 0.00187, Do 0.00299, Fo 0.00654, Se 0.01665, Pe 0.00935, De 0.00947; in all 0.04687
+Directions of the rule stored: 34 of 34.
 Closure of the two source vectors of 3S^e (of -3.84512), base -> row: S6_Se_r2_dense -3.8282 -> -3.8265; S6_Se_pp35_T5_shift -3.8444 -> -3.8448; S6_Se_pp35_T5_sp1 -3.8444 -> -3.8443; S6_Se_bulk5_pp35_T5 -3.8444 -> -3.8443; S6_Se_r3 -3.8444 -> -3.8452; S6_Se_r3_pp35_T5 -3.8444 -> -3.8440; S6_Se_r2_top20480 -3.8282 -> -3.8297; S6_Se_r1_half -3.1190 -> -3.1522
