@@ -482,3 +482,42 @@ def test_run_21_the_rounding_of_the_sums_limits_the_cuts_and_the_rules_own_error
         assert max(abs(x - y) for x, y in zip(v["fitted"][:p.index(18) + 1], old)) < 3e-5, key
     assert max(abs(x - y) for x, y in zip(s["order"]["fitted"], old)) < 1e-7        # the same bits of the order-8 vector
     assert ex21.main()
+
+
+def test_run_21_the_second_pair_of_3Do_needs_high_powers_of_r12_and_more_of_the_electrons_than_3Fo():
+    """3D^o's functions on the pair (5/2, 5/2), read with the guard on (differences of partial rows at the
+    state Omega = 6; no value). (a) The chain tool on this family gives run 19's partial row again: the cut at
+    total power 6 of every function of the pair is S6_Do_dp35_T2_b55_6, built on its own. (b) At total power 8
+    a cap of 2 on the power of r12 holds half of the weight; a cap of 2 on either electron's power holds 89 to
+    90 % (in 3F^o 98 to 99 %), a cap of 4 at least 98 %. (c) With both electrons capped at 2 the direction is
+    read to total power 16: +0.00152 in the fitted limit, the last steps each 0.8 to 0.9 of the one before, the
+    noise below 0.2 % of every step; its cuts to power 8 are those of the full superset under the same caps."""
+    d = json.loads((CHAIN_ROWS / "S6_Do_b55_T8.json").read_text())
+    assert d["family"] == "Do" and d["base_N"] == 280 and d["superset_N"] == 425
+    chains = {c["chain"]: c for c in d["chains"]}
+    full = chains["t"]["cuts"]
+    rows = ROOT / "helium/w3/el3_p_pl3_rows"
+    row, base = (json.loads((rows / f"{n}.json").read_text()) for n in ("S6_Do_dp35_T2_b55_6", "S6_Do_dp35_T2"))
+    cut6 = next(c for c in full if c["value"] == 6)
+    assert cut6["N"] == row["families"]["Do"]["N"] == 344 and cut6["rule"] == "any:any:6:any:any"                # (a)
+    assert abs(cut6["fitted_LW_G9"] - drv.fitted_step(row, base, "LW", "G9", family="Do")) < 1e-7
+    assert abs(cut6["dE0_3000"] - drv.PREF * (drv.low_integral(row, 3000, family="Do") - drv.low_integral(base, 3000, family="Do"))) < 1e-7
+
+    def share(text, value):
+        return next(c for c in chains[text]["cuts"] if c["value"] == value)["dkPt"][-1] / full[-1]["dkPt"][-1]
+
+    assert abs(full[-1]["dkPt"][-1] + 2.566e-5) < 1e-8 and abs(full[-1]["fitted_LW_G9"] - 0.001215) < 1e-6      # (b)
+    assert 0.45 < share("c", 2) < 0.55 and 0.90 < share("c", 4) < 0.95 and share("c", 6) > 0.99
+    assert 0.87 < share("a", 2) < 0.90 and 0.89 < share("b", 2) < 0.92
+    assert share("a", 4) > 0.98 and share("b", 4) > 0.98 and 0.78 < share("t:a<=2,b<=2", 8) < 0.82
+    assert all(c["read"] for ch in d["chains"] for c in ch["cuts"])
+    g = json.loads((CHAIN_ROWS / "S6_Do_b55_T16a2b2_guard.json").read_text())                                    # (c)
+    t = next(c for c in g["chains"] if c["chain"] == "t")
+    f = [c["fitted_LW_G9"] for c in t["cuts"]]
+    steps = [b - a for a, b in zip(f, f[1:])]
+    assert [c["value"] for c in t["cuts"]] == list(range(4, 17)) and abs(f[-1] - 0.001518) < 2e-6
+    assert all(0.8 < b / a < 0.9 for a, b in zip(steps[-4:], steps[-3:]))
+    assert t["read_to"] == 16 and t["read_to_by"] == {"noise": 16, "gap": 16}
+    assert all(max(c["noise"]["rms"]["fitted_LW_G9"], abs(c["gap"]["fitted_LW_G9"])) < 0.002 * s for c, s in zip(t["cuts"][1:], steps))
+    for x, y in zip(chains["t:a<=2,b<=2"]["cuts"], t["cuts"]):
+        assert x["rule"] == y["rule"] and x["N"] - 280 == y["N"] - 280 and abs(x["fitted_LW_G9"] - y["fitted_LW_G9"]) < 1e-7
