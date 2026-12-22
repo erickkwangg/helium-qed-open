@@ -1,0 +1,7 @@
+W3 step 4: A_2 and G_3 of 2^3P against YPP18 Table 1 (section 2 rule; estimates)
+
+quantity     ours             u(ours)   reference        u(ref)     difference  U         verdict
+A_2 (2^3P)   40.253151121     3.9e-06   40.253149916     5.0e-10 *  1.21e-06    3.9e-06   agree
+A_2, direct  40.253171272     1.6e-04   40.253149916     5.0e-10 *  2.14e-05    1.6e-04   agree
+G_3 (2^3P)   -0.065015388     3.0e-05   -0.065018180     5.0e-10 *  2.79e-06    3.0e-05   agree
+  * no printed uncertainty: half a unit of the last printed digit
