@@ -78,7 +78,37 @@ D_1 = -2 Z S_2 + E4 (<2/r> - 4 E) + 2 x (the first-order bracket of YPP18 lines 
 - What I expect: u near 2.4e-4 (S_2: 1.6e-4; Q56: 0.8e-4). Then, after the push, the section 2 comparison with
   Table 1 (compare_el1_constants.py).
 
+RULE S2c (run 9, 2026-12-22, pushed before its one new row; rule R0: a new rule that says what it knows)
+- Why: rule D1's value is 3.35e-4 above the published D_1, 1.4 times the allowed difference ("in between").
+  S_2 has no row above Omega = 10. This rule adds one.
+- What I knew: everything in rule S2b and rule D1 and their outcomes (S_2 = -50.762 818 9, u 3.9e-5;
+  D_1 = -132.157 907 6, u 2.4e-4; published D_1 -132.158 242 69(5)). I know that S_2 alone would have to move by
+  -8.4e-5 to close the gap. No row at Omega = 12 exists when this is pushed.
+- Rows: rule S2b's rows (order 10 at Omega = 6, 8, 10; Omega = 10 at order 12; Omega = 10 at order 10 with
+  blocks of 7000) and ONE NEW row, Omega = 12 at order 12 (`s2_row` unchanged).
+- Value: S_2 at Omega = 12, order 12. u = 2 |S_2(Omega = 12) - S_2(Omega = 10)| at order 12, plus
+  |S_2(order 12) - S_2(order 10)| at Omega = 10, plus |the change with the other block size| (Omega = 10,
+  order 10).
+- Guards: rule S2's, with rule S2's limits, on every row this rule uses (any failure: no value).
+- What I expect, written before the row: the steps in Omega were +1.6e-4 and +1.9e-5, so a step near +2e-6
+  (between +1e-6 and +5e-6), a value near -50.762 817, u near 5e-6. If that holds, S_2 is NOT the cause of the
+  gap in D_1.
+
+RULE D1b (run 9, pushed with rule S2c, before rule S2c's new row exists)
+- Rule D1 with one change: S_2 and its u come from rule S2c (el1_s2_23S_c.json), and the guard on E4 uses rule
+  S2c's value row. The reading, the other inputs, their u (H5's stored u, also for Q56, although the comparison
+  with Table 4 shows that one to be far too wide) and the guards are rule D1's, unchanged.
+- What I know: the published D_1 and rule D1's outcome. If rule S2c gives what I expect, this rule gives
+  D_1 near -132.157 916 with u near 1.1e-4 (Q56 0.8e-4, S_2 0.2e-4), about 3.3e-4 above the published value:
+  near three times the allowed difference, on one side or the other of the section 2 limit 3U. Whichever side:
+  a lead's row cannot be "disagree" (section 2 asks for the checker and the expert), and the first suspect is
+  my own reading of the two-electron terms, which is still untested. The script prints the verdict by the
+  numbers; the notes say this.
+
     python helium/w3/el1_d1.py --check
+    python helium/w3/el1_d1.py --rows --omegas 12 --orders 12 --out helium/w3/el1_s2_rows/rows_12_12.json   (S2c)
+    python helium/w3/el1_d1.py --assemble helium/w3/el1_s2_rows/*.json --rule c --out helium/w3/el1_s2_23S_c.json
+    python helium/w3/el1_d1.py --d1 --s2 c --out helium/w3/el1_d1_23S_b.json             (rule D1b)
     python helium/w3/el1_d1.py --d1 --out helium/w3/el1_d1_23S.json                     (rule D1)
     python helium/w3/el1_d1.py --rows --omegas 10 --orders 12 --out rows_10_12.json      (rule S2b's new row)
     python helium/w3/el1_d1.py --assemble rows*.json --rule b --out helium/w3/el1_s2_23S_b.json
@@ -300,6 +330,28 @@ def apply_rule_s2b(rows):
             "guards_at_the_value_row": {k: by[(10, 12)][k] for k in S2_LIMITS}}
 
 
+def apply_rule_s2c(rows):
+    """Rule S2c of the docstring. 'value' is None if the rule gives none."""
+    by = {(r["omega"], r["order"]): r for r in rows if r["block"] == 20000}
+    other = [r for r in rows if (r["omega"], r["order"]) == (10, 10) and r["block"] == 7000]
+    need = [(6, 10), (8, 10), (10, 10), (10, 12), (12, 12)]
+    missing = [k for k in need if k not in by] + ([] if other else ["(10, 10) with blocks of 7000"])
+    used = [by[k] for k in need if k in by] + other
+    bad = {str((r["omega"], r["order"], r["block"])): s2_guards(r) for r in used if s2_guards(r)}
+    if missing or bad:
+        return {"value": None, "why": {"missing rows": missing, "failed guards": bad}}
+    v, v10, v1010 = by[(12, 12)]["S2"], by[(10, 12)]["S2"], by[(10, 10)]["S2"]
+    budget = {"basis": 2 * abs(v - v10), "quadrature": abs(v10 - v1010), "rounding": abs(v1010 - other[0]["S2"])}
+    return {"value": v, "u": sum(budget.values()), "budget": budget,
+            "label": "estimate; rule S2c of el1_d1.py: Omega = 12 at order 12; u = twice the change from Omega = 10 "
+                     "(order 12) plus the change from order 10 (Omega = 10) plus the change with the other block size",
+            "steps": {"Omega 6 -> 8 (order 10)": by[(8, 10)]["S2"] - by[(6, 10)]["S2"],
+                      "Omega 8 -> 10 (order 10)": v1010 - by[(8, 10)]["S2"],
+                      "Omega 10 -> 12 (order 12)": v - v10, "order 10 -> 12 (Omega 10)": v10 - v1010},
+            "minus_2Z_S2": -2 * Z * v,
+            "guards_at_the_value_row": {k: by[(12, 12)][k] for k in S2_LIMITS}}
+
+
 D1_INPUTS = ("Q1", "Q3", "Q4", "Q7", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q21", "Q22", "Q24", "Q28",
              "Q51", "Q53", "Q56")
 
@@ -332,15 +384,24 @@ def d1_assemble(E, Z, q, ln2, e4, s2, electrons=2):
     return -2 * Z * s2 + e4 * (2 * q["Q7"] - 4 * E) + electrons * d1_first_order_per_electron(E, Z, q, ln2)
 
 
-def helium_d1(Z=2.0):
-    """Rule D1 (module docstring): D_1 of 2^3S from stored inputs. Returns the rule's outcome."""
+S2_SOURCES = {"b": ("el1_s2_23S_b.json", (10, 12), "rule D1 of el1_d1.py: YPP18's D_1 with rule S2b's S_2"),
+              "c": ("el1_s2_23S_c.json", (12, 12), "rule D1b of el1_d1.py: YPP18's D_1 with rule S2c's S_2")}
+
+
+def helium_d1(Z=2.0, s2_rule="b"):
+    """Rule D1 (s2_rule "b") or rule D1b (s2_rule "c") of the module docstring: D_1 of 2^3S from stored inputs.
+    Returns the rule's outcome."""
+    s2_file, s2_key, s2_label = S2_SOURCES[s2_rule]
     here = pathlib.Path(__file__).resolve().parent
     h5 = here.parents[0] / "checks" / "h5"
     ops = json.loads((h5 / "assemble_h5.json").read_text())["2^3S"]["operators"]
     res = json.loads((h5 / "results_h5_23S.json").read_text())
     energies = {r["omega"]: float(r["E"]) for r in res["runs"]}
     eq = json.loads((here.parents[0] / "w2" / "eq_23S.json").read_text())
-    s2 = json.loads((here / "el1_s2_23S_b.json").read_text())
+    s2 = json.loads((here / s2_file).read_text())
+    if s2["rule"]["value"] is None:
+        return {"label": "estimate; " + s2_label, "guards": {"S2": "its rule gave no value"}, "guards_pass": False,
+                "value": None, "u": None}
     x = {k: float(ops[k]["ours"]) for k in D1_INPUTS}
     u = {k: float(ops[k]["u"]) or 1e-8 for k in D1_INPUTS}
     x.update(E=energies[18], E4=float(eq["values"]["E4"]), S2=float(s2["rule"]["value"]))
@@ -350,11 +411,11 @@ def helium_d1(Z=2.0):
     def f(v):
         return d1_assemble(v["E"], Z, v, ln2, v["E4"], v["S2"], electrons=2)
 
-    row = [r for r in s2["rows"] if (r["omega"], r["order"]) == (10, 12)][0]
+    row = [r for r in s2["rows"] if (r["omega"], r["order"]) == s2_key and r["block"] == 20000][0]
     guards = {"finite": all(math.isfinite(v) for v in list(x.values()) + list(u.values())),
               "E4_minus_H_A_mean": x["E4"] - float(row["H_A_mean"])}
     ok = guards["finite"] and abs(guards["E4_minus_H_A_mean"]) < 1e-3
-    out = {"label": "estimate; rule D1 of el1_d1.py: YPP18's D_1 with rule S2b's S_2, R3's E4 and H5's Table 4 "
+    out = {"label": "estimate; " + s2_label + ", R3's E4 and H5's Table 4 "
                     "values; u = sum of |dD_1/d input| u(input)",
            "guards": guards, "guards_pass": ok, "value": None, "u": None}
     if not ok:
@@ -379,13 +440,14 @@ if __name__ == "__main__":
     ap.add_argument("--omegas", type=int, nargs="+", default=[6, 8, 10])
     ap.add_argument("--orders", type=int, nargs="+", default=[10])
     ap.add_argument("--block", type=int, default=20000)
-    ap.add_argument("--rule", default="a", choices=("a", "b"))
+    ap.add_argument("--rule", default="a", choices=("a", "b", "c"))
     ap.add_argument("--d1", action="store_true")
+    ap.add_argument("--s2", default="b", choices=("b", "c"), help="with --d1: rule D1 (b) or rule D1b (c)")
     ap.add_argument("--out")
     args = ap.parse_args()
     if args.d1:
         out = {"state": "2^3S", "quantity": "D_1, the 1/k constant of the large-k expansion of k P_L1 (a.u.)",
-               "rule": helium_d1()}
+               "rule": helium_d1(s2_rule=args.s2)}
         pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps({k: out["rule"][k] for k in ("value", "u", "guards", "guards_pass")}, indent=1))
         sys.exit(0)
@@ -397,7 +459,7 @@ if __name__ == "__main__":
         rows = [r for f in args.assemble for r in json.loads(pathlib.Path(f).read_text())["rows"]]
         rows.sort(key=lambda r: (r["omega"], r["order"], -r["block"]))
         out = {"state": "2^3S", "quantity": "S_2 = <H_A G' W>, the second-order term of D_1 (a.u.)",
-               "rule": (apply_rule_s2b if args.rule == "b" else apply_rule_s2)(rows), "rows": rows}
+               "rule": {"a": apply_rule_s2, "b": apply_rule_s2b, "c": apply_rule_s2c}[args.rule](rows), "rows": rows}
         pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps(out["rule"], indent=1))
     elif args.rows:

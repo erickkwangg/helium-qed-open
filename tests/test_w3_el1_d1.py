@@ -144,3 +144,19 @@ def test_rule_d1_stored_outcome():
     assert sum(stored["budget"].values()) == pytest.approx(stored["u"], rel=1e-12)
     assert stored["budget"]["S2"] == pytest.approx(4 * stored["inputs"]["S2"]["u"], rel=1e-6)
     assert set(stored["inputs"]) == set(el1_d1.D1_INPUTS) | {"E", "E4", "S2"}
+
+
+def test_rule_c_logic():
+    """Rule S2c (run 9): the row at Omega = 12, order 12 is the value; u = twice its change from Omega = 10 at
+    order 12, plus the order step and the block step at Omega = 10; rule S2's limits on every row it uses; rule
+    S2b is unchanged by the new row."""
+    rows = [_row(6, 10, -50.76), _row(8, 10, -50.7601), _row(10, 10, -50.76012), _row(10, 8, -50.7602, vec_psi=4e-7),
+            _row(10, 10, -50.760123, block=7000), _row(10, 12, -50.7601205)]
+    assert el1_d1.apply_rule_s2c(rows)["why"]["missing rows"] == [(12, 12)]
+    out = el1_d1.apply_rule_s2c(rows + [_row(12, 12, -50.7601225)])
+    assert out["value"] == -50.7601225
+    assert out["u"] == pytest.approx(2 * 2e-6 + 5e-7 + 3e-6, rel=1e-6)
+    assert out["minus_2Z_S2"] == pytest.approx(4 * 50.7601225)
+    assert el1_d1.apply_rule_s2b(rows + [_row(12, 12, -50.7601225)])["value"] == -50.7601205
+    bad = el1_d1.apply_rule_s2c(rows + [_row(12, 12, -50.7601225, chi_psi=2e-7)])
+    assert bad["value"] is None and bad["why"]["failed guards"] == {"(12, 12, 20000)": ["chi_psi"]}
