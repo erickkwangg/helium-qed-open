@@ -3450,3 +3450,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: Larger sets of functions for all six kinds of states, starting from a first row that has the needed function. Each enlargement measured one at a time, as differences (`helium/w3/NOTES.md` section 25j lists them). Then a rule pushed before its rows, the value, its push, and only then the comparison. The value's row is too long for one computation on the runner; the program can now build it in parts and join them. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 13:18 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 17, addendum)
+- Did: The entry above said that two measurements were made on a crippled row and had to be repeated. There was time to repeat them, and to measure three more enlargements. The program can compute one kind of intermediate state by itself; that turned out to be quick. Details: `helium/w3/NOTES.md` section 25k.
+- Found:
+  - **The kind of state that needed the extra function needs still more of them.** One more power on its functions near the nucleus moves an extrapolated result by 0.34 α⁷m. That is more than the largest such step in the entry above (0.29).
+  - Its two repeated measurements now look like those of the other kinds: 0.0015 and 0.0010 α⁷m.
+  - **The largest step of the run.** Two kinds of state had not been tried with one more power near the nucleus, because they are large. For the largest kind (1000 functions) that step moves an extrapolated result by 0.40 α⁷m. For the other (747 functions) by 0.11.
+  - **The pattern across all kinds measured**: functions near the nucleus with higher powers matter most (0.02 to 0.40 per step), the ordinary functions little (0.015 or less), and the steepest functions least (0.0015 or less). The next run should spend its functions accordingly.
+  - A correction to my notes: I had written that computing one kind of state by itself costs nearly as much as a whole row. I had not measured it. It costs about its share.
+  - Still no value of E_L3 for 2³P, and nothing compared with a published number.
+  - Tests: the new test file was run again in full with the added rows (24 fast tests passed, and its 2 slow ones). The test files that read the task list, the claims or the journal were run again on the final text (27 passed).
+- Next: As in the entry above.
+- Status: in progress

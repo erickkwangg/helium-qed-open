@@ -87,3 +87,17 @@ base S6_O3_oddbulk4_SePe_r2: state Omega = 6, bulk Omega = 3 (by family {'Po': 4
 S6_Se_r2_top20480: state Omega = 6, bulk Omega = 3, rungs 5 to 20480 (13) at rung Omega = 1 (by family {'Se': 2}), q1 on the 3P^o rungs to 1, order 8; N = 287
    Se:  247 ->  287;  0.9956 -> 0.9960;   -0.00002   -0.00012   -0.00065;   +0.00099   -0.00208
 
+W3 run 17: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,
+estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a
+published number. Columns: functions before -> after; the family's share of its part of the closure of A_3
+before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);
+the change of a fitted limit with the linear term (LW on G9) and without (L on M).
+
+base S6_O3: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1, q1 on the 3P^o rungs to 1, order 8; N = 324 + 236 + 472 + 115 + 121 + 351
+
+S6_Fo_r2: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1 (by family {'Fo': 2}), q1 on the 3P^o rungs to 1, order 8; N = 1000
+   Fo:  472 -> 1000;  0.9995 -> 0.9997;   -0.07369   -0.33292   -1.18898;   +0.39785   -3.51560
+
+S6_De_r2: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1 (by family {'De': 2}), q1 on the 3P^o rungs to 1, order 8; N = 747
+   De:  351 ->  747;  0.9995 -> 0.9997;   -0.02091   -0.09465   -0.33847;   +0.11485   -1.00103
+
