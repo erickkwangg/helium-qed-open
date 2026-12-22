@@ -14,7 +14,7 @@ import sys
 
 import pytest
 
-pytestmark = pytest.mark.slow          # about a minute (SymPy and the small helium row)
+pytestmark = pytest.mark.slow          # 21 s on a free runner (SymPy and the small helium row)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 W3 = ROOT / "helium" / "w3"
