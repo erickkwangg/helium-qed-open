@@ -102,5 +102,43 @@ def main():
     (HERE / "el1_estimator_test.json").write_text(json.dumps(store, indent=1) + "\n")
 
 
+def weights(Ks, form):
+    """The fitted E is linear in the data, E = sum_i w_i y_i. The weights w_i, from `fit` itself on unit vectors."""
+    n = len(Ks)
+    return np.array([fit(Ks, np.eye(n)[i], form)[0] for i in range(n)])
+
+
+WEIGHT_VARIANTS = (("M", "L"), ("M", "Q"), ("hi", "L"), ("M", "P"), ("hi", "P"), ("G9", "P"), ("G10", "P"), ("G9", "N"),
+                   ("M", "LW"), ("hi", "LW"), ("G9", "LW"), ("G10", "LW"), ("G9", "QW"),
+                   ("M", "PW"), ("hi", "PW"), ("G9", "PW"), ("G10", "PW"), ("G9", "NW"))
+
+
+def weights_table():
+    """How each variant carries errors of its input into E (added at the end of run 10; no helium number).
+    sum |w| bounds the effect of errors of unit size at every K (noise of the rows); the other columns are the
+    shift of E when the data contain a term of that shape with unit coefficient: K/1000 is what a slope left in
+    k P_L1 by the basis does (the basis's own A_1 is not the exact A_1), ln K what an error of D_1 does, and
+    x ln K the shape the forms L and Q do not have."""
+    grids = dict(GRIDS)
+    grids["G10"] = [100] + GRIDS["G9"]
+    L = ["W3 run 10: the weights of the fits of el1_estimator_test.py (E = sum_i w_i E0(K_i); no helium number)",
+         "grids: " + "; ".join("%s = %s" % (g, grids[g]) for g in ("M", "hi", "G9", "G10")), "",
+         "%-11s %9s %14s %12s %14s" % ("variant", "sum |w|", "from K/1000", "from ln K", "from x ln K")]
+    out = {}
+    for grid, form in WEIGHT_VARIANTS:
+        Ks = np.array(grids[grid], float)
+        w = weights(Ks, form)
+        row = (float(np.sum(np.abs(w))), float(w @ (Ks / 1000)), float(w @ np.log(Ks)), float(w @ (Ks**-0.5 * np.log(Ks))))
+        out[f"{form} on {grid}"] = row
+        L.append("%-11s %9.1f %+14.4f %+12.4f %+14.4f" % ((f"{form} on {grid}",) + row))
+    text = "\n".join(L) + "\n"
+    print(text)
+    (HERE / "el1_fit_weights.txt").write_text(text)
+    return out
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "weights":
+        weights_table()
+    else:
+        main()

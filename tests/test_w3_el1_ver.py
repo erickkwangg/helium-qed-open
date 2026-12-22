@@ -178,3 +178,40 @@ def test_estimator_test_identities():
     assert abs(et.e0(1.0, 100.0) - el1_tail.el1_hydrogen()) < 1e-10
     c = el1_tail.hydrogen_constants()
     assert c["A"] == -32.0 and c["C"] == 64.0 and abs(c["B"] - 32 * 2**0.5) < 1e-12
+
+
+def test_fit_weights():
+    """el1_estimator_test.weights: the fitted E is the weighted sum of the data; the weights add up to 1; a form
+    with W is blind to a term K/1000, a form with x ln K to that term, and a form without them is not."""
+    import el1_estimator_test as et
+    rng = np.random.default_rng(5)
+    for grid, form in (("M", "L"), ("G9", "LW"), ("G9", "P"), ("G9", "PW"), ("hi", "Q")):
+        Ks = np.array(et.GRIDS[grid], float)
+        w = et.weights(Ks, form)
+        y = -41.0 + rng.normal(size=len(Ks))
+        assert abs(w @ y - et.fit(Ks, y, form)[0]) < 1e-8 * np.sum(np.abs(w)), (grid, form)
+        assert abs(np.sum(w) - 1) < 1e-8 * np.sum(np.abs(w)), (grid, form)
+        slope, xlog = w @ (Ks / 1000), w @ (Ks**-0.5 * np.log(Ks))
+        assert (abs(slope) < 1e-8 * np.sum(np.abs(w))) == form.endswith("W"), (grid, form, slope)
+        assert (abs(xlog) < 1e-8 * np.sum(np.abs(w))) == (form[0] in "PN"), (grid, form, xlog)
+
+
+def test_stored_pwf_rows_pass_their_checks():
+    """The stored trial rows of P_pwf (run 9's three and the one added at the end of run 10): b by quadrature agrees
+    with the exact vector; the TRK sum is 2 as far as the 3P family reaches; rows of one S basis share its own A_1;
+    the closure misses that A_1 by an amount that belongs to the 3P family (4.1e-3 with 369 functions, 1.1e-3 with
+    772; measured, NOTES.md 17d and 18j)."""
+    files = sorted((ROOT / "helium" / "w3" / "el1_pwf_rows").glob("*.json"))
+    assert len(files) >= 4
+    own, gap = {}, {}
+    for f in files:
+        row = json.loads(f.read_text())
+        assert row["label"].startswith("TRIAL"), f.name
+        assert abs(row["check1_b_quadrature_error"]) < 1e-10, f.name
+        assert abs(row["check4_trk"] - 2) < 2e-4, f.name
+        d = row["check2_closure"] - row["check2_own_A1"]
+        assert 0 < d < 5e-3, f.name
+        own.setdefault(row["omega_s"], []).append(row["check2_own_A1"])
+        gap.setdefault(row["N_P"], []).append(d)
+    assert all(max(v) - min(v) < 1e-10 for v in own.values())
+    assert all(max(v) - min(v) < 1e-5 for v in gap.values())
