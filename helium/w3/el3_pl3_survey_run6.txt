@@ -11,10 +11,28 @@ S10_P6: N_P = 688, N_D = 0, 2527664 points, seconds vectors 83, P 143
    checks: check1 1.7e-11, check2 7.9e-12, check3_P 1.2e-08; TRK 1.999999259
 S10_P7: N_P = 864, N_D = 0, 2527664 points, seconds vectors 110, P 324
    checks: check1 2.0e-11, check2 7.9e-12, check3_P 5.4e-09; TRK 2.000000112
+S8_D3: N_P = 0, N_D = 268, 2527664 points, seconds vectors 50, D 50
+   checks: check3_D 4.8e-09
+S8_D3_x: N_P = 0, N_D = 684, 2527664 points, seconds vectors 82, D 255
+   checks: check3_D 8.9e-10
 S8_D4: N_P = 0, N_D = 417, 2527664 points, seconds vectors 54, D 63
    checks: check3_D 1.0e-08
+S8_D4_a2: N_P = 0, N_D = 495, 2527664 points, seconds vectors 62, D 123
+   checks: check3_D 3.5e-09
+S8_D4_c2: N_P = 0, N_D = 495, 2527664 points, seconds vectors 61, D 127
+   checks: check3_D 3.0e-09
+S8_D4_half: N_P = 0, N_D = 633, 2527664 points, seconds vectors 70, D 229
+   checks: check3_D 4.5e-09
+S8_D4_r7: N_P = 0, N_D = 729, 2527664 points, seconds vectors 54, D 197
+   checks: check3_D 8.0e-09
 S8_D4_x: N_P = 0, N_D = 1041, 2527664 points, seconds vectors 111, D 658
    checks: check3_D 1.5e-08
+S8_D4_x11: N_P = 0, N_D = 729, 2527664 points, seconds vectors 84, D 274
+   checks: check3_D 1.7e-08
+S8_D4_x12: N_P = 0, N_D = 729, 2527664 points, seconds vectors 85, D 256
+   checks: check3_D 3.1e-09
+S8_D7_r4: N_P = 0, N_D = 672, 2527664 points, seconds vectors 46, D 182
+   checks: check3_D 1.3e-09
 S8_P5_D5: N_P = 528, N_D = 584, 2527664 points, seconds vectors 101, P 42, D 68
    checks: check1 4.3e-11, check2 8.0e-12, check3_P 6.3e-10, check3_D 3.7e-10; TRK 1.999981085
    closures: G_3 0.032570918, F_3 2.1212462, A_3 -49.76293

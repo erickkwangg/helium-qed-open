@@ -11,6 +11,7 @@ All numbers in this file are **estimates** unless a line says "exact".
 - Run 3 (2026-12-21, GitHub Actions): a fast evaluator for the source vector, a production driver for P_L2(k), trial D, and rule E2a: **E_L2(2³S) = 335.849 (u 0.39), a first-milestone estimate; it agrees with the published 335.8675(36)** (section 11). Not yet: the second milestone, the no-repulsion test, 2³P, E_L3, E_L1.
 - Run 4 (2026-12-21, GitHub Actions): rule E2b, with each direction of the ³P basis measured at a base converged in the others: **E_L2(2³S) = 335.855 (u 0.159); it agrees with the published 335.8675(36)**; β_L2 = 16.9629 (u 0.0075) agrees with YPP22b's 16.963 35 (section 12). The second milestone (u ≤ 0.035) is not reached. Exploratory rows afterwards: the ladder lacks a rung below 10 (one at 5 does what a ≤ 2, half steps, Ω_P or the ladder top do, with 40 functions; with it every extension adds 0.002 or less), and u would be 0.22 with the two directions the rule left out. Not yet: the no-repulsion test, 2³P, E_L3, E_L1.
 - Run 5 (2026-12-21, GitHub Actions): rule E2c, on the family with the rung at 5 and the ladder to 20 480, every named direction measured on it: **E_L2(2³S) = 335.8601 (u 0.0234); it agrees with the published 335.8675(36)**; β_L2 = 16.963 12 (u 0.0011) agrees with YPP22b's 16.963 35; the second milestone (u ≤ 0.035) is reached for E_L2 of 2³S (section 13). For E_L3: B₃, C₃ and **D₃ of both states (1175.043 930 6 and 1121.203 046 8), which agree with YPP18 Table 1**; a script and a rule for A₃ as a moment (tested on hydrogen; no helium row yet). Not yet: the no-repulsion test, A₃, the rows of E_L3, E_L1, 2³P.
+- Run 6 (2026-12-21/22, GitHub Actions): **A₃ of 2³S = −49.768 158 5 (u 2.5 × 10⁻⁵) under rule A3; it agrees with YPP18 Table 1's −49.768 158 799**, so the table's A₃ is right; the misprint, if it is one, is in the printed formula only (P-134; the printed formula is not yet evaluated for helium). The response of E_L3 from a ³P and a ³D basis without subtracting its k² and k terms (`el3_pl3.py`; the closures give back G₃, F₃, A₃), the He⁺-like tail of the third part, and rule E3a: **it gives no value** (its check C5 misses D₃: 0.525 against a tolerance of 0.490), because the ³D basis is not converged. Nothing was compared; the lead has not seen the published E_L3 (section 14). Not yet: a value of E_L3, the no-repulsion test, E_L1, 2³P.
 
 ## 1. Sources (versions and checksums of the files read in run 1)
 
@@ -488,3 +489,108 @@ where S = (H − E)t, u = (H − E)w, v = (H − E)d are commutators on an eigen
 3. **E_L2 of 2³S further**, if wanted: u is now set by the fit forms (0.0095), the constants (0.0025) and the doubled direction steps (0.011 together). To go below 0.02: derive the k^(−3/2) coefficient of helium's w, which fixes p (the short-distance expansion one order beyond D₂, in SymPy; hydrogen's 2⁷√2(π²/6 − 1) at Z = 2 is the check); or fit on a window that reaches K = 5000 or more, which needs a ladder beyond 20 480 and so the eigenvalue step in higher precision (check 3 reached 6 × 10⁻⁸ here, against the guard's 10⁻⁷). A new rule must list this run's rows and the exploratory table of 13c as seen.
 4. **The no-repulsion test** (section 9f, item 3) is still open and is a condition for W3's final E_L2. It needs the hydrogen-like 2s response.
 5. Then E_L1, 2³P (A₂ and A₃ of 2³P need the three-component forms; intermediate states ³S, ³Pᵉ, ³D), steps 5 and 6. No `needs-spark` sub-task is open. Plan rows with this run's timings: on the runner, N = 864 takes 15 minutes and N = 1208 half an hour when three rows share the four cores; two at a time is faster per row.
+
+## 14. Run 6 (2026-12-21/22, GitHub Actions run 50929925847): A₃ of 2³S; the response of E_L3 from a ³P and a ³D basis; rule E3a
+
+**Order kept (rule R0).**
+
+| Step | Commit | Time (UTC) |
+|---|---|---|
+| Rule A3 (run 5's, unchanged, cfc4866); its six rows; the rule applied once; `el3_a3_23S.json` | 23c5001 | rows 23:58:24 to 23:59:40; pushed 23:59:54 |
+| `compare_el3_constants.py` with a row for A₃, run once | 6bb5ae1 | 00:00:06 |
+| Trial rows of `el3_pl3.py` (diagnostics; a debugging row, then T = S8/P5/D5) | | 00:04:38; 00:05 to 00:09 |
+| Rule E3a, in the docstring of `el3_rule.py`, with the driver, the tail module and row T | cc46d19 | pushed 00:11:49 |
+| Its eight new rows started; the last one stored | | 00:12:09; 00:28:04 |
+| Rule E3a applied, once: **no value** (guard G3 fails for D₃); `el3_23S.json` | bf6108d | 00:28:08; pushed 00:29:00 |
+| `compare_el3.py` (written, in bf6108d) | | **not run** |
+| Exploratory: nine more ³D rows; `el3_explore_run6.txt`, `el3_pl3_survey_run6.txt` | 5fdda96 and the commit of these notes | rows 00:29:58 to 00:49:56 |
+
+**What I knew.** Of YPP18's Table 1: A₃ of 2³S to five digits (−49.768, run 1's notes), and G₃, F₃, D₃ (compared in runs 2 and 5). I had not seen the published E_L3 of 2³S (YPP18 Table 1, PYP21 Table 1) when rule E3a was written, in this run or, by these notes, in any earlier one; nor E_L1 or E_L of helium. Our own E_L3(He⁺ 1s) = −1057.388 and ρ = 1.0370 I knew, so a value near ρ E_L3(He⁺) = −1096.5 was to be expected. Of the trial row T (S8/P5/D5) I had seen everything that `el3_rule.py --survey` prints; the rule's docstring lists the numbers.
+
+**14a. A₃ of 2³S under rule A3** (`el3_a3.py`, `el3_a3_23S.json`; the rule is run 5's, unchanged). The first attempt at the rows failed at once: `moments` formed its sums with `np.einsum("n...,n...->n", a, b)`, which numpy rejects, and none of run 5's four tests called that function. The same sum is now written out (`np.sum(a * b, axis=…)`), with a test of all five sums against explicit loops (`tests/test_w3_el3_pl3.py::test_moments_on_arrays`). No row had been produced by the failed attempt.
+
+| Ω | order | A₃ | G₃ | F₃ | norm/exact − 1 | ⟨T⟩ − exact |
+|---|---|---|---|---|---|---|
+| 6 | 8 | −49.767 938 188 | 0.032 569 423 8 | 2.121 590 054 1 | −3.6e-9 | 2.0e-8 |
+| 6 | 10 | −49.767 938 019 | 0.032 569 442 9 | 2.121 590 029 7 | −5.9e-12 | 3.7e-11 |
+| 8 | 8 | −49.768 171 314 | 0.032 569 605 3 | 2.121 589 831 6 | −3.6e-9 | 2.0e-8 |
+| 8 | 10 | −49.768 171 146 | 0.032 569 624 4 | 2.121 589 807 3 | −6.0e-12 | 3.7e-11 |
+| 10 | 8 | −49.768 158 676 | 0.032 569 605 5 | 2.121 589 831 5 | −3.6e-9 | 2.0e-8 |
+| 10 | 10 | −49.768 158 507 | 0.032 569 624 5 | 2.121 589 807 2 | −6.0e-12 | 3.7e-11 |
+
+**A₃(2³S) = −49.768 158 507, u = 2.5 × 10⁻⁵ (estimate):** the row of Ω = 10 at order 10; u = twice the step from Ω = 8 (1.26 × 10⁻⁵) plus the step from order 8 (1.7 × 10⁻⁷). All guards pass; at the value's row G₃ equals rule G3's value to rounding and F₃ differs from rule F3's by 4.7 × 10⁻¹¹; ⟨u|d⟩ − ⟨w|v⟩ = 3.8 × 10⁻¹⁰ (both 4.618 656 612). Compared after the push (`compare_el3_constants.py`): YPP18 Table 1 prints −49.768 158 799; difference +2.9 × 10⁻⁷, U = 2.5 × 10⁻⁵: **agree**. So Table 1's A₃ is the coefficient that the definition of P_L3 gives, to 3 × 10⁻⁷. That sharpens P-134: the number in the table is right. The formula printed for it (lines 893–905) fails already for one electron, so it is very unlikely to be the formula that produced the table; but we have not evaluated the printed formula for helium (13g item 1, second half: four new first-order operators), so which reading of it is right is still open.
+
+**14b. The response of E_L3 from two bases** (`el3_pl3.py`). The identity of 13e, now used: with S = (H − E)t, u = (H − E)w, v = (H − E)d,
+
+k P_L3(k) = G₃k² + F₃k + kP̃(k),  kP̃(k) = (k/10)[3⟨S|G|S⟩ − 2⟨u|G|v⟩] → A₃,  E_L3 = (2/3π) lim_K {∫₀^K kP̃ dk − [A₃K + 2B₃√K + (C₃/2) ln²K + D₃ ln K]},
+
+so E_L3 is computed like E_L2, and G₃ and F₃ do not enter. Two channels:
+
+- ³Pᵒ, sources u and v: run 5's ³P family (`el2_pl2.family_basis`, with the rung at 5 and the ladder to 20 480), exact matrices, the vectors (1/3)⟨Φ_N,i|fⁱ⟩/(2π²) for f = u, v, w, d by quadrature on `el2_helium.steep_rule`, and the exact d vector for check 1. ⟨u|G|v⟩ = −(3/s) Σ_n α_n^u α_n^v/(ω_n + k).
+- ³Dᵉ, source S: functions Φⁱʲ = T_Xⁱʲ φ − T_X̄ⁱʲ φ̃ of `helium/w2/de_states.py` (kinds '11': T(r⃗₁, r⃗₁), '12': T(r⃗₁, r⃗₂); T(a⃗, b⃗) the symmetric traceless product), exact matrices summed over all nine ij (built on several cores, equal to the serial builder entry by entry), and the vector Σ_ij⟨Φ_Nⁱʲ|Sⁱʲ⟩/(2π²) by quadrature: T(a⃗, b⃗):M = a⃗·M·b⃗ for a symmetric traceless M, so a point needs only r⃗₁·S·r⃗₁, r⃗₂·S·r⃗₂ and r⃗₁·S·r⃗₂. ⟨S|G|S⟩ = −(1/s) Σ_m σ_m²/(ω_m + k). The ³D family mirrors the ³P one: kind '11' with (5/2, 4/5) and (4/5, 5/2) and kind '12' with (5/2, 4/5) to Ω_D; on each rung κ the kind '11' pairs (κ, 4/5), (κ, 5/2) with a ≤ 1, c ≤ 1, a + b + c ≤ Ω_D − 1 (the d wave on the steep electron). Why a ladder is needed here too: at a nucleus S ≈ −2Zψ(0, r⃗₂)[x̂ⁱx̂ʲ]⁽²⁾/r₁, a d wave that is singular as 1/r₁, and v ≈ −Z r⃗₁ψ/r₁³, as singular as the source of E_L2.
+
+Both 2³S channels lie above the state (³Pᵒ from 2³P, ³Dᵉ from 3³D), so every ω is positive. A row stores the pseudostate energies and the weights W_n of kP̃(k) = k Σ_n W_n/(ω_n + k): W_n = (6/10s) α_n^u α_n^v (³P), −(3/10s) σ_m² (³D). The two channels are independent sums, so a "row" of the rule is a pair (³P file, ³D file) of the same state.
+
+Built-in checks of every row: (1) the d vector by quadrature against the exact one; (2) the dipole response with the quadrature d; (3) each channel's double-precision spectrum against 512-bit solves; (4) three closures, −(1/10)[(3/s)Στ² − (6/s)Σα^wβ^d] → G₃, (1/10)[(3/s)Στσ − (6/s)Σα^wα^v] → F₃, −(1/10)[(3/s)Σσ² − (6/s)Σα^uα^v] → A₃, which test the normalization of both channels, the factors 3 and −2 and every sign at once (G₃ = 0.033 is what is left of two terms near 1.4); (5) the identity state by state (σ_m against ω_mτ_m and so on, for the lowest pseudostates) and the direct form (k³/10)[3⟨t|G|t⟩ − 2⟨w|G|d⟩] − G₃k² − F₃k against kP̃ at small k.
+
+Trial rows (diagnostics; no value). A debugging row (Ω_S = 6, Ω_P = Ω_D = 3, six rungs, order 6; 34 s): closures 0.033 01, 2.050, −49.10. T = S8/P5/D5 (N_P = 528, N_D = 584; 3.5 minutes): closures 0.032 570 918, 2.121 246, −49.762 93 against our 0.032 569 625, 2.121 589 807, −49.768 159; checks 1 to 3 at 4 × 10⁻¹¹, 8 × 10⁻¹², 6 × 10⁻¹⁰; the ratios of check 5 are 1 within 5 × 10⁻⁴ for the five lowest ³D states and for v (for u up to 12% on the fifth ³P state: w = r²∂ψ reaches far out, where this basis is thin), and the direct form differs from kP̃ by 7 × 10⁻⁷ at k = 0.1 and 8 × 10⁻⁶ at k = 1 (kP̃ = −0.211, −1.997). Of A₃, the ³D channel carries 43.2 and the ³P channel 6.6. So the identity holds in code, and the code's normalizations are right.
+
+**14c. The He⁺-like tail of the third part** (`el3_tail.py`; `el2_tail.py`'s construction). kP̃ of He⁺(1s) from run 1's response in ball arithmetic (the subtraction of F k = 2k costs no digits), its constants G = 0, F = 2, A = −48, B = 362.039, C = −512, D = 1134.457, and T_H(K) = (3π/2)E_L3(He⁺) − F_H(K): −704.34 at K = 100, −245.37 at 1000, −81.19 at 10⁴. He⁺'s k^(−3/2) coefficient is near −4000 (√K T_H/2 = −4059 and K^(3/2) w_H = −3957 at K = 10⁴), against +117 for E_L2: **the tail of E_L3 is about 35 times that of E_L2**, so everything that depends on the tail is 35 times harder.
+
+**14d. Rule E3a and its outcome: no value** (`el3_rule.py`, `el3_23S.json`). The estimator is rule E2a's, for the third part: E0(K) = (2/3π)[F_N(K) + ρ T_H(K)] with our own constants (A₃ of 14a; B₃, C₃, D₃ of 13d), the forms L and Q on rule E2a's three grids, est = form L on grid M. Rows (order 8, a ≤ 1, c ≤ 1, the rung at 5, the ladder to 20 480): V = S10/P7 with S10/D7 (N_P = 864, N_D = 984), W = S10/P6 with S10/D6, W5 = S10/P5/D5, T = S8/P5/D5 (seen), O = T at order 10, and at Ω_S = 8 the ³D rows D4 and D4 with the other ³D channels on the rungs (N_D = 417 and 1041), each paired with T's ³P channel. Guard G3 (check C5) was written with two basis steps in its tolerance, decided before any of these rows.
+
+**The rule gives no value: guard G3 fails for D₃.** Every built-in check passes (check 1 at most 4.3 × 10⁻¹¹, check 2 8.0 × 10⁻¹², check 3 2.5 × 10⁻⁸); guard G2 passes (residuals at most 0.0015 against 0.02). Check C5 on V, joint fit minus exact against the tolerance: A₃ +1.7 × 10⁻⁴ (3.6 × 10⁻⁴, reproduced), B₃ +0.0017 (0.0031, reproduced), C₃ −0.067 (0.068, reproduced), **D₃ +0.525 (0.490, not reproduced)**. With one constant free: A₃ +1.7 × 10⁻⁴, B₃ +0.009, C₃ +0.077, D₃ +0.75. The plan says what this means (section 3): a constant that our own response does not give back blocks that part's value. The rule is not changed. `compare_el3.py` exists and was **not run**: there is nothing to compare, and I have still not seen the published E_L3.
+
+What the rule's rows give, for the record. **None of this is a value of E_L3.**
+
+| Pair | est (form L on grid M) | Step |
+|---|---|---|
+| V = P7 with D7 | −1094.7600 | V − W = −0.1051 |
+| W = P6 with D6 | −1094.6549 | W − W5 = −0.1913 |
+| W5 = S10/P5/D5 | −1094.4636 | W5 − T = +0.0069 |
+| T = S8/P5/D5 | −1094.4705 | |
+| O = T at order 10 | −1094.4705 | O − T = −5 × 10⁻⁷ |
+| P7 with D6 | −1094.6557 | − W = −0.0007 |
+| P6 with D7 | −1094.7593 | − W = −0.1044 |
+| T's ³P with S8/D4 | −1093.7026 | |
+| T's ³P with S8/D4 and the other ³D channels | −1094.0664 | −0.3638 |
+
+The budget would have been 1.24: Ω_P and Ω_D 0.210, Ω_S 0.014, quadrature 5 × 10⁻⁷, the other ³D channels 0.728, tail forms and grids 0.243 (L on M −1094.7600, Q on M −1094.8106, L on lo −1094.8338, L on hi −1094.5909), constants 0.047. Fit on V: p = 25.0, q = 228, s = −87.
+
+**14e. What the rows show** (`el3_pl3_survey_run6.txt`, the table of every stored row and pair).
+
+1. *The ³P channel is converged, the ³D channel is not.* One step in Ω_P moves the estimate by −0.0007; one step in Ω_D by −0.104, and the step before by about −0.19. The other ³D channels move it by −0.36 at Ω_D = 4.
+2. *The rows agree at low K and fan out with K.* At K = 50 all pairs lie within 0.003; at K = 1000, V, W and W5 are −1095.176, −1095.165, −1095.144; at K = 5000, −1094.955, −1094.893, −1094.780. So what is missing is in the high-energy response of the ³D channel, and it enters the estimate through the extrapolation.
+3. *Every enlargement of the ³D basis moves the estimate down*, as it must for a symmetric form (⟨S|G|S⟩ ≤ 0 grows in size with the basis). So −1094.76 is more likely too high than too low; by how much, these rows cannot say.
+4. *The state and the quadrature do not matter at this level:* Ω_S 8 → 10 moves the estimate by +0.007, order 8 → 10 by 5 × 10⁻⁷.
+5. *The double-precision spectrum:* check 3 of one basis changed from 6 × 10⁻¹⁰ to 2.5 × 10⁻⁸ between two rows that differ in the quadrature order (which check 3 does not use) and in the number of threads numpy used; both are inside the limit of 10⁻⁷. Check 3 is a noise figure, not a property of the basis alone.
+
+**14f. Exploratory rows after the rule's outcome** (`el3_explore_run6.py`, `el3_explore_run6.txt`; nine more ³D rows at Ω_S = 8, each paired with T's ³P channel, so that only the ³D basis changes; estimates; none of this is a value, and nothing is compared).
+
+| ³D basis (Ω_S = 8) | N_D | est | Change |
+|---|---|---|---|
+| Ω_D = 3 | 268 | −1067.949 | |
+| Ω_D = 3 with the other channels | 684 | −1072.757 | −4.808 |
+| Ω_D = 4 | 417 | −1093.7026 | −25.753 from Ω_D = 3 |
+| Ω_D = 4, a ≤ 2 | 495 | −1093.7593 | −0.0567 |
+| Ω_D = 4, c ≤ 2 | 495 | −1093.7315 | −0.0289 |
+| Ω_D = 4, half-step ladder | 633 | −1093.7573 | −0.0547 |
+| Ω_D = 4, the d wave on the electron that is not steep ('x11') | 729 | −1093.9213 | −0.2187 |
+| Ω_D = 4, a p wave on each electron ('x12') | 729 | −1093.9052 | −0.2025 |
+| Ω_D = 4, both of these (the rule's 'other channels') | 1041 | −1094.0664 | −0.3638 |
+| Ω_D = 4 with the rungs as at Ω_D = 7 | 729 | −1094.2659 | −0.5633 |
+| Ω_D = 4 with the bulk sets as at Ω_D = 7 | 672 | −1094.4966 | −0.7940 |
+| Ω_D = 5 (row T) | 584 | −1094.4705 | −0.768 from Ω_D = 4 |
+
+1. *Ω_D is the main direction, and it converges slowly.* Its steps are −25.75 and −0.77 (here), then −0.19 and −0.105 (rule E3a's rows at Ω_S = 10): the ratios are 0.03, 0.25, 0.55. Such a sequence cannot be extrapolated, and Ω_D = 7 is not its end. *Both the bulk sets and the rungs carry it, and they overlap:* from Ω_D = 4, the rungs alone raised to their size at Ω_D = 7 give −0.56, the bulk sets alone raised to theirs give −0.79, and both together about −1.06 (the steps 4 → 5 → 6 → 7 added, the last two at Ω_S = 10). My first reading, written before these two rows, was that Ω_D acts through the power b of the spectator electron on the rungs (there a ≤ 1, c ≤ 1, so Ω_D raises only b); the rows do not support it: the bulk sets do more than the rungs. How functions that are not steep change the estimate is not understood yet. They change E0(K) by 0.003 at K = 50 and by 0.09 at K = 1000.
+2. *The other channels matter, both parts about equally and nearly additively* (−0.22 and −0.20 alone, −0.36 together). They do not replace Ω_D: with them the step 3 → 4 is still −21.3.
+3. *More powers of the steep electron, more powers of r₁₂ and half steps are small* at Ω_D = 4 (−0.03 to −0.06). So the ³D ladder has no missing rung of the kind run 4 found in the ³P ladder.
+4. Every step is downward. The closures of the largest pair (V): G₃ 0.032 569 687, F₃ 2.121 595 8, A₃ −49.763 10, against 0.032 569 625, 2.121 589 807, −49.768 159: G₃ and F₃ to 2 and 3 parts in 10⁶; A₃, which needs the whole tail, to 1 part in 10⁴.
+
+**14g. Mistakes and repairs in run 6.** (i) Run 5 handed over `el3_a3.py` as ready; its `moments` could not run (an `einsum` numpy rejects), because no test called it. Found at the first row, repaired, tested (14a). (ii) Rule E3a took its 'other channels' step at Ω_D = 4 and paired it with T's ³P channel, because the row with those channels at Ω_D = 5 (1416 functions) does not fit the run; it had no row for the powers a and c or the ladder's density in the ³D family, and said so. Those three were measured afterwards as exploratory rows (14f). (iii) I first wrote a test that asserted the direct form and the commutator form to be equal to 10⁻⁹ on a small basis. They are equal only for a complete basis (3 to 4% apart on that basis); the test was corrected before it was first run, and now also checks the part of the identity that is exact in any basis. (iv) The test's docstring and my draft of these notes said the two terms of G₃ are "near 2.6"; they are near 1.4. Corrected before either was committed, except in the commit bf6108d's copy of the test file, where the wrong test of (iii) and the wrong figure stand; the next commit replaces both. (v) Check 3 of the same basis differs between two rows by a factor of 40 (6 × 10⁻¹⁰ and 2.5 × 10⁻⁸). The only difference I know of that can act on it is the number of threads numpy used (one for the rule's rows, the default for the trial row); I did not test that. Both are inside the limit; I had read check 3 as a property of the basis, and it is not. (vi) My first reading of the Ω_D steps (the spectator's powers on the rungs) was a guess; two exploratory rows contradicted it, and 14f says so. It was in my drafts of these notes and of the journal, and in no commit.
+
+**14h. What the next run does (nothing below has been computed).**
+
+1. **Rule E3b for E_L3 of 2³S, on a better ³D family.** Do not run `compare_el3.py` and do not open the E_L3 rows of `reference_values.yaml` or of the papers' Table 1 before the value is pushed: the lead has not seen the published E_L3, and that is worth keeping. The rule must list as seen every row of `el3_pl3_rows/` and both tables of this run. What the rows say about the family (14e, 14f): the ³P side is done (Ω_P = 6 or 7 on run 5's family); the ³D side needs the other channels on its rungs (both parts) and more than a ≤ 1, c ≤ 1, a + b + c ≤ Ω_D − 1 gives at Ω_D = 7. First find what the ³D family lacks, as run 4 did for the ³P ladder (there one rung at 5 did what three other enlargements did). The bulk sets and the rungs both matter and overlap (14f), and the bulk sets are cheap (360 functions at Ω_D = 7, 495 at 8): try cheap rows at Ω_S = 8 with the bulk sets at Ω_D = 7 to 9 and the rungs at 4 to 5 (`--rung-omega`), other exponents for the bulk sets, and rungs below 5 or between the bulk exponents and 10; then add the other channels. Then size the rule's rows: a ³D row of 1041 functions takes 11 minutes on one core, one of 1416 would take about 27; the 512-bit Cholesky step is single-threaded and grows as N³.
+2. **The tail.** E_L3's tail is 35 times E_L2's, and the fit forms alone spread over 0.24 on the largest row. A derived k^(−3/2) coefficient for helium (the short-distance expansion one order beyond D₃; He⁺'s is near −4000; the fitted remainder, p = 25 on V and 44 on T, says that helium's differs from ρ times it by a per cent or two) would remove most of that. Check C5's tolerance for D₃ was missed by 7%; with a converged ³D basis it should pass as written. Do not loosen it.
+3. **Then:** E_L1 (the first target is on the total E_L); the no-repulsion test (for E_L2 and E_L3; needs the hydrogen-like 2s response); the second reading of YPP18's printed A₃ (P-134; four new first-order operators); 2³P; steps 5 and 6. No `needs-spark` sub-task is open: every row so far fits the runner. Timings of this run (four cores, one row per core): ³P row of 864 functions 7 minutes, ³D row of 984 functions 12 minutes, the whole of rule E3a's eight rows 16 minutes.

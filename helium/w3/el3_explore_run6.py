@@ -10,7 +10,9 @@ only the 3D basis changes: Omega_D = 3, 4, 5 on the family of rule E3a, and at O
 the other 3D channels on the rungs: 'x11' = kind '11' in the other order (the d wave on the electron that is not
 steep, the steep electron in an s wave), 'x12' = kind '12' (a p wave on each electron), 'x' = both. Three more rows
 at Omega_D = 4, one step each: 'a2' = powers a <= 2 of the steep electron, 'c2' = powers c <= 2 of r12, 'half' =
-the ladder with half steps (el3_pl3.py's options --amax, --cmax, --ladder half).
+the ladder with half steps (el3_pl3.py's options --amax, --cmax, --ladder half). And two rows that separate the
+rungs from the bulk sets (--rung-omega): 'D4_r7' = the bulk sets at Omega_D = 4 with the rungs as at Omega_D = 7;
+'D7_r4' = the bulk sets at Omega_D = 7 with the rungs as at Omega_D = 4.
 Columns: E0(K) of el3_rule.py at five K, and est = form L on grid M.
 """
 import json
@@ -22,7 +24,8 @@ sys.path.insert(0, str(HERE))
 import el3_pl3  # noqa: E402
 import el3_rule  # noqa: E402
 
-DROWS = ["S8_D3", "S8_D3_x", "S8_D4", "S8_D4_x11", "S8_D4_x12", "S8_D4_x", "S8_D4_a2", "S8_D4_c2", "S8_D4_half", "S8_P5_D5"]
+DROWS = ["S8_D3", "S8_D3_x", "S8_D4", "S8_D4_x11", "S8_D4_x12", "S8_D4_x", "S8_D4_a2", "S8_D4_c2", "S8_D4_half", "S8_D4_r7",
+         "S8_D7_r4", "S8_P5_D5"]
 KS = [50, 200, 1000, 2000, 5000]
 
 
@@ -52,7 +55,9 @@ def main():
     if {"S8_D4", "S8_D4_x11", "S8_D4_x12", "S8_D4_x"} <= set(est):
         L.append("at Omega_D = 4: x11 alone %+.4f, x12 alone %+.4f, both %+.4f"
                  % (est["S8_D4_x11"] - est["S8_D4"], est["S8_D4_x12"] - est["S8_D4"], est["S8_D4_x"] - est["S8_D4"]))
-    for name, what in (("S8_D4_a2", "a <= 2"), ("S8_D4_c2", "c <= 2"), ("S8_D4_half", "the half-step ladder")):
+    for name, what in (("S8_D4_a2", "a <= 2"), ("S8_D4_c2", "c <= 2"), ("S8_D4_half", "the half-step ladder"),
+                       ("S8_D4_r7", "the rungs as at Omega_D = 7 (bulk at 4)"),
+                       ("S8_D7_r4", "the bulk sets as at Omega_D = 7 (rungs at 4)")):
         if name in est and "S8_D4" in est:
             L.append("at Omega_D = 4: %s %+.4f (N_D = %d)" % (what, est[name] - est["S8_D4"], rows[name]["N_D"]))
     text = "\n".join(L) + "\n"
