@@ -16,7 +16,8 @@ give what el3_p_pl3.build gives for each selection (tested against the stored ro
     python helium/w3/el3_p_chain.py chain /tmp/Fo_T10.pkl --chain T --chain C --chain A:t<=8 --out helium/w3/el3_p_chain_rows/S6_Fo_b55.json
     python helium/w3/el3_p_chain.py table helium/w3/el3_p_chain_rows/S6_Fo_b55.json
 
-THE SUPERSET (`superset`). One odd family (3D^o or 3F^o): run 18's selection on the rungs (BASE_SPEC), bulk sets
+THE SUPERSET (`superset`). One odd family (3D^o or 3F^o): run 18's selection on the rungs (BASE_SPEC; with
+`--spectator` one more spectator exponent, to which the rule any:any:1 of the selection applies), bulk sets
 at Omega = 3, and every function of the pair `--pair` (default the state's second pair, 5/2 5/2) with
 a + b + c <= `--tmax` (el3_p_pl3.families with --bulk-spec FAMILY ALPHA BETA any:any:TMAX; the base's functions
 come first). It computes the source vectors of S and t on the steep rule and the exact matrices, as build does,
@@ -99,10 +100,11 @@ def rule_of(key, value, filters, tmax):
     return ":".join([channel, "any", str(caps["t"])] + ["any" if caps[k] is None else str(caps[k]) for k in ("a", "c")])
 
 
-def chain_order(basis, n0, text, tmax):
+def chain_order(basis, n0, text, tmax, caps=()):
     """(order, cuts): the indices of the base's functions followed by the added ones that pass the chain's
     filters, sorted by its key (ties in the stored order), and for each value of the key the cut
-    {"value", "N", "rule"}: the first N functions are the family that the rule selects."""
+    {"value", "N", "rule"}: the first N functions are the family that the rule selects. caps: the filters that
+    the superset itself was built with (superset --rule); they enter the rules of the cuts."""
     key, filters = parse_chain(text)
     added = []
     for i in range(n0, len(basis)):
@@ -113,7 +115,7 @@ def chain_order(basis, n0, text, tmax):
     cuts = []
     for value in sorted({v for v, _ in added}):
         cuts.append({"value": value, "N": n0 + sum(1 for w, _ in added if w <= value),
-                     "rule": rule_of(key, value, filters, tmax)})
+                     "rule": rule_of(key, value, filters + list(caps), tmax)})
     return list(range(n0)) + [i for _, i in added], cuts
 
 
@@ -192,7 +194,7 @@ def run_chain(text):
     cache = _CACHE["cache"]
     fam, n0, nfull = cache["family"], cache["n0"], len(cache["basis"])
     t0 = time.time()
-    order, cuts = chain_order(cache["basis"], n0, text, cache["tmax"])
+    order, cuts = chain_order(cache["basis"], n0, text, cache["tmax"], [tuple(c) for c in cache.get("caps", ())])
     S = exact_matrix(cache["S"], nfull, order)
     H = exact_matrix(cache["H"], nfull, order)
     vS = np.asarray(cache["vectors"]["S"], float)[order]
@@ -224,6 +226,7 @@ def chains(args):
     out = dict(cache["header"])
     out.update({"label": "convergence data (estimates): differences of partial rows; no value of E_L3",
                 "driver": "el3_p_chain.py", "family": cache["family"], "pair": cache["pair"], "tmax": cache["tmax"],
+                "superset_rule": cache.get("rule", f"any:any:{cache['tmax']}"),
                 "base_N": cache["n0"], "superset_N": len(cache["basis"]), "direct_SS": cache["direct"]["SS"],
                 "ks": [float(k) for k in KS], "superset_seconds": cache["seconds"], "chains": results})
     if args.out:
@@ -255,14 +258,23 @@ def superset(args):
     st = solve_state("2^3P", args.omega_s)
     s = float(st.s.mid())
     rung_spec = {fam: list(BASE_SPEC[fam])}
-    bulk_spec = {fam: [[args.pair[0], args.pair[1], f"any:any:{args.tmax}"]]}
-    base = drv.families(args.omega, args.rungs, which=(fam,), rung_spec=rung_spec)[fam]
-    full = drv.families(args.omega, args.rungs, which=(fam,), rung_spec=rung_spec, bulk_spec=bulk_spec)[fam]
+    rule_text = args.rule or f"any:any:{args.tmax}"
+    channel, spectator, tmax, cap_a, cap_c = drv.parse_rung_rule(rule_text)
+    if spectator != "any":
+        raise ValueError("superset --rule: the spectator is 'any' (the pair is given by --pair)")
+    caps = ([("kind", "=", channel[:-1])] if channel != "any" else []) \
+        + [(name, "<=", cap) for name, cap in (("a", cap_a), ("c", cap_c)) if cap is not None]
+    args.tmax = tmax
+    bulk_spec = {fam: [[args.pair[0], args.pair[1], rule_text]]}
+    spectators = drv.SPECTATORS + tuple(args.spectator)
+    base = drv.families(args.omega, args.rungs, which=(fam,), rung_spec=rung_spec, spectators=spectators)[fam]
+    full = drv.families(args.omega, args.rungs, which=(fam,), rung_spec=rung_spec, spectators=spectators,
+                        bulk_spec=bulk_spec)[fam]
     if full[:len(base)] != base:
         raise ValueError("the base's functions do not come first")
     rule = el2.steep_rule(args.order, el2_pl2.steep_radii(list(args.rungs) + ["2"]))
     print(f"2^3P Omega = {args.omega_s} (N = {len(st.basis)}); {fam}: base {len(base)}, superset {len(full)} "
-          f"(pair {args.pair[0]}, {args.pair[1]} to total power {args.tmax}); order {args.order}, {rule[0].size} points",
+          f"(pair {args.pair[0]}, {args.pair[1]}, rule {rule_text}); order {args.order}, {rule[0].size} points",
           flush=True)
     src = drv.sources(st, {fam: full}, rule, workers=args.workers, chunk=args.chunk)
     norm = src["norm"]
@@ -279,10 +291,11 @@ def superset(args):
     L2 = src["L2"] / norm
     header = {"state": "2^3P", "omega_s": args.omega_s, "N_state": len(st.basis), "E": float(st.energy.mid()), "s": s,
               "omega": args.omega, "rungs": [str(k) for k in args.rungs], "rung_spec": rung_spec,
-              "spectators": list(drv.SPECTATORS), "order": args.order, "plain_rule": False, "points": int(rule[0].size),
+              "spectators": list(spectators), "order": args.order, "plain_rule": False, "points": int(rule[0].size),
               "norm_check": norm / (3 * drv.TWO_PI2 * s) - 1, "L2": L2, "split_error": src["split_error"], "total": total,
               "moments": sym.constants(*(total[k] for k in ("tt", "tS", "SS", "wd", "wv", "uv")), L2=L2)}
     cache = {"header": header, "family": fam, "pair": list(args.pair), "tmax": args.tmax, "n0": len(base),
+             "rule": rule_text, "caps": caps,
              "basis": [(kind, f.a, f.b, f.c, str(f.alpha), str(f.beta)) for kind, f in full],
              "S": [(int(S[i, j].p), int(S[i, j].q)) for i in range(n) for j in range(i, n)],
              "H": [(int(H[i, j].p), int(H[i, j].q)) for i in range(n) for j in range(i, n)],
@@ -306,7 +319,7 @@ def table(path, out=None):
          "from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no",
          "value of E_L3, nothing compared with a published number.",
          f"State 2^3P at Omega = {d['omega_s']} ({d['N_state']} functions); base family {d['base_N']} functions (run 18's selection,",
-         f"bulk sets at Omega = {d['omega']}); superset {d['superset_N']} functions (the pair to total power {d['tmax']}); the family's direct",
+         f"spectators {', '.join(d['spectators'])}; bulk sets at Omega = {d['omega']}); superset {d['superset_N']} functions (the pair with the rule {d.get('superset_rule', 'any:any:%d' % d['tmax'])}); the family's direct",
          f"part of <S|S> is {d['direct_SS']:.6f}. Build: vectors {d['superset_seconds']['vectors']:.0f} s, matrices {d['superset_seconds']['matrices']:.0f} s.",
          "Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the",
          "family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of",
@@ -341,6 +354,9 @@ def main():
     s.add_argument("--rungs", nargs="*", default=RUNGS)
     s.add_argument("--pair", nargs=2, default=["5/2", "5/2"])
     s.add_argument("--tmax", type=int, default=8)
+    s.add_argument("--rule", help="the superset's rule on the pair, channel:any:T[:A[:C]] (default any:any:TMAX)")
+    s.add_argument("--spectator", action="append", default=[],
+                   help="one more spectator exponent on the base's rungs (as el3_p_pl3.py build --spectator)")
     s.add_argument("--order", type=int, default=8)
     s.add_argument("--chunk", type=int, default=10000)
     s.add_argument("--workers", type=int, default=2)

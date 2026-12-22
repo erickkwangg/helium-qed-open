@@ -75,6 +75,23 @@ def test_every_cut_of_a_chain_is_the_family_that_its_rule_builds(text):
         assert set(as_entries(fam)) == {entries[i] for i in order[:cut["N"]]} and len(fam) == cut["N"]
 
 
+@pytest.mark.parametrize("text", ["t", "c", "a", "t:c<=1", "c:t<=5,kind=111"])
+def test_cuts_of_a_superset_built_with_caps_carry_the_caps_in_their_rules(text):
+    """superset --rule any:any:6:1 holds only the functions with the power of electron 1 at most 1; every cut
+    of a chain on it is the family of a rule with that cap."""
+    spec = {"Fo": list(ch.BASE_SPEC["Fo"])}
+    base = drv.families(3, ["5"], which=("Fo",), rung_spec=spec)["Fo"]
+    full = drv.families(3, ["5"], which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [["5/2", "5/2", "any:any:6:1"]]})["Fo"]
+    assert full[:len(base)] == base and len(full) == len(base) + 2 * sum(2 * t + 1 for t in (4, 5, 6))
+    entries = as_entries(full)
+    order, cuts = ch.chain_order(entries, len(base), text, 6, caps=[("a", "<=", 1)])
+    assert cuts and cuts[-1]["N"] == len(order)
+    for cut in cuts:
+        assert cut["rule"].split(":")[3] in ("0", "1")
+        fam = drv.families(3, ["5"], which=("Fo",), rung_spec=spec, bulk_spec={"Fo": [["5/2", "5/2", cut["rule"]]]})["Fo"]
+        assert set(as_entries(fam)) == {entries[i] for i in order[:cut["N"]]} and len(fam) == cut["N"]
+
+
 def test_chain_rules_and_filters():
     assert ch.parse_chain("T:c<=1,kind=111") == ("t", [("c", "<=", 1), ("kind", "=", "111")])
     assert ch.rule_of("t", 7, [("c", "<=", 1)], 10) == "any:any:7:any:1"
@@ -122,16 +139,19 @@ def test_stored_chains_add_weight_cut_by_cut_and_agree_on_the_whole_set(path):
         # each cut holds the one before: the squared norm of the projection grows, the lowest state does not rise,
         # and the family never holds more than its direct part of <S|S>
         assert all(b >= a * (1 - 1e-11) for a, b in zip(closure, closure[1:])) and closure[-1] <= d["direct_SS"] * (1 + 1e-9)
-        assert all(b <= a + 1e-9 for a, b in zip(lowest, lowest[1:]))
+        # (the eigenvalues come from eigh in doubles on a spectrum that reaches 1e8, so a lowest omega is good
+        # to about 1e-8 only: two orderings of one set of functions differ by that much)
+        assert all(b <= a + 1e-7 for a, b in zip(lowest, lowest[1:]))
         for x in c["cuts"]:
             assert x["negative_omegas"] == 0 and x["dclosure"] <= 1e-12
             assert abs(x["dkPt"][-1] - x["dclosure"]) < 0.2 * abs(x["dclosure"]) + 1e-7
         if c["N"] == d["superset_N"]:
             whole.append(c["cuts"][-1])
-    # every chain that ends with the whole superset describes the same space
+    # every chain that ends with the whole superset describes the same space; the orderings differ by the
+    # rounding of eigh in doubles (measured: 1.5e-9 in kPt, 5e-8 in a fitted limit)
     for x in whole[1:]:
-        assert np.allclose(x["dkPt"], whole[0]["dkPt"], rtol=1e-7, atol=1e-12)
-        assert abs(x["fitted_LW_G9"] - whole[0]["fitted_LW_G9"]) < 1e-8 and abs(x["lowest_omega"] - whole[0]["lowest_omega"]) < 1e-10
+        assert np.allclose(x["dkPt"], whole[0]["dkPt"], rtol=1e-6, atol=2e-8)
+        assert abs(x["fitted_LW_G9"] - whole[0]["fitted_LW_G9"]) < 1e-6 and abs(x["lowest_omega"] - whole[0]["lowest_omega"]) < 1e-7
 
 
 def test_the_chain_by_total_power_gives_run_19s_rows_again():
@@ -148,7 +168,7 @@ def test_the_chain_by_total_power_gives_run_19s_rows_again():
     for power, added in ((4, 30), (6, 128), (8, 290)):
         s, x = steps[f"S6_Fo_dp35_T4_b55_{power}"], by[power]
         assert x["N"] - d["base_N"] == added == s["N"][1] - s["N"][0] and x["rule"] == f"any:any:{power}:any:any"
-        assert np.allclose(x["dkPt"], s["dkPt"], rtol=1e-6, atol=1e-12)
-        assert abs(x["lowest_omega"] - s["lowest_omega"][1]) < 1e-9 and abs(chain["base"]["lowest_omega"] - s["lowest_omega"][0]) < 1e-9
-        assert abs(x["fitted_LW_G9"] - s["fitted_LW_G9"]) < 1e-7 and abs(x["fitted_L_M"] - s["fitted_L_M"]) < 1e-6
-        assert abs(x["dE0_3000"] - s["dE0_3000"]) < 1e-8
+        assert np.allclose(x["dkPt"], s["dkPt"], rtol=1e-6, atol=5e-9)        # measured: 5e-10 at most
+        assert abs(x["lowest_omega"] - s["lowest_omega"][1]) < 1e-7 and abs(chain["base"]["lowest_omega"] - s["lowest_omega"][0]) < 1e-7
+        assert abs(x["fitted_LW_G9"] - s["fitted_LW_G9"]) < 1e-6 and abs(x["fitted_L_M"] - s["fitted_L_M"]) < 1e-6
+        assert abs(x["dE0_3000"] - s["dE0_3000"]) < 1e-6                       # measured: 1e-8

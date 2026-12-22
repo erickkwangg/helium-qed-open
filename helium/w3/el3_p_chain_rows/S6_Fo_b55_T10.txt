@@ -1,0 +1,68 @@
+W3 run 20: nested selections of the Fo family's functions on the pair (5/2, 5/2),
+from one build (el3_p_chain.py). Estimates; differences of partial rows only: no E0(K), no fit of a row, no
+value of E_L3, nothing compared with a published number.
+State 2^3P at Omega = 6 (168 functions); base family 604 functions (run 18's selection,
+spectators 3/5, 2; bulk sets at Omega = 3); superset 1136 functions (the pair with the rule any:any:10); the family's direct
+part of <S|S> is 64.309309. Build: vectors 106 s, matrices 185 s.
+Columns: the rule of `el3_p_pl3.py build --bulk-spec` that selects the cut; functions added; the change of the
+family's part of kPt at k = 100, 1000, 1e5; k_half; the lowest omega; the change of the family's part of
+(2/3 pi) PV int_0^K kPt dk at K = 3000; the change of a fitted limit with the linear term (LW on G9) and
+without (L on M).
+
+chain t (1136 functions; orthonormality 1e-55; 157 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:4:any:any         30  -8.212e-05  -1.149e-04  -1.199e-04    47.6   0.104242   -0.0716   +0.0065    -0.207
+  any:any:5:any:any         72  -1.269e-04  -1.847e-04  -1.938e-04    54.5   0.104015   -0.1149   +0.0117    -0.334
+  any:any:6:any:any        128  -1.501e-04  -2.260e-04  -2.384e-04    60.6   0.103786   -0.1404   +0.0157    -0.409
+  any:any:7:any:any        200  -1.640e-04  -2.535e-04  -2.687e-04    65.3   0.103570   -0.1574   +0.0190    -0.459
+  any:any:8:any:any        290  -1.724e-04  -2.721e-04  -2.895e-04    69.2   0.103366   -0.1689   +0.0216    -0.494
+  any:any:9:any:any        400  -1.778e-04  -2.854e-04  -3.046e-04    72.3   0.103179   -0.1771   +0.0238    -0.518
+  any:any:10:any:any       532  -1.812e-04  -2.947e-04  -3.156e-04    74.9   0.103010   -0.1829   +0.0256    -0.536
+
+chain c (1136 functions; orthonormality 1e-55; 176 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:10:any:0         112  -2.037e-05  -3.602e-05  -3.891e-05    91.6   0.103024   -0.0223   +0.0036    -0.066
+  any:any:10:any:1         210  -5.521e-05  -9.511e-05  -1.025e-04    86.6   0.103013   -0.0589   +0.0090    -0.173
+  any:any:10:any:2         294  -1.028e-04  -1.698e-04  -1.820e-04    78.1   0.103011   -0.1053   +0.0150    -0.309
+  any:any:10:any:3         364  -1.397e-04  -2.278e-04  -2.438e-04    75.5   0.103011   -0.1413   +0.0197    -0.414
+  any:any:10:any:4         420  -1.669e-04  -2.691e-04  -2.877e-04    73.3   0.103011   -0.1670   +0.0229    -0.489
+  any:any:10:any:5         462  -1.761e-04  -2.848e-04  -3.047e-04    73.9   0.103011   -0.1768   +0.0244    -0.518
+  any:any:10:any:6         492  -1.795e-04  -2.912e-04  -3.117e-04    74.5   0.103011   -0.1807   +0.0251    -0.530
+  any:any:10:any:7         512  -1.807e-04  -2.936e-04  -3.144e-04    74.8   0.103011   -0.1822   +0.0254    -0.534
+  any:any:10:any:8         524  -1.811e-04  -2.945e-04  -3.153e-04    74.9   0.103010   -0.1827   +0.0255    -0.535
+  any:any:10:any:9         530  -1.812e-04  -2.947e-04  -3.155e-04    74.9   0.103010   -0.1829   +0.0256    -0.536
+  any:any:10:any:10        532  -1.812e-04  -2.947e-04  -3.156e-04    74.9   0.103010   -0.1829   +0.0256    -0.536
+
+chain a (1136 functions; orthonormality 1e-55; 186 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:10:0:any         112  -1.189e-04  -2.031e-04  -2.189e-04    85.2   0.104349   -0.1259   +0.0191    -0.370
+  any:any:10:1:any         210  -1.666e-04  -2.757e-04  -2.959e-04    78.6   0.104191   -0.1710   +0.0246    -0.502
+  any:any:10:2:any         294  -1.773e-04  -2.899e-04  -3.107e-04    76.1   0.103975   -0.1799   +0.0254    -0.527
+  any:any:10:3:any         364  -1.801e-04  -2.934e-04  -3.142e-04    75.3   0.103736   -0.1821   +0.0255    -0.533
+  any:any:10:4:any         420  -1.809e-04  -2.943e-04  -3.152e-04      75   0.103476   -0.1827   +0.0255    -0.535
+  any:any:10:5:any         462  -1.812e-04  -2.946e-04  -3.155e-04    74.9   0.103208   -0.1828   +0.0256    -0.536
+  any:any:10:6:any         492  -1.812e-04  -2.947e-04  -3.155e-04    74.9   0.103065   -0.1829   +0.0256    -0.536
+  any:any:10:7:any         512  -1.812e-04  -2.947e-04  -3.155e-04    74.9   0.103021   -0.1829   +0.0256    -0.536
+  any:any:10:8:any         524  -1.812e-04  -2.947e-04  -3.156e-04    74.9   0.103013   -0.1829   +0.0256    -0.536
+  any:any:10:9:any         530  -1.812e-04  -2.947e-04  -3.156e-04    74.9   0.103011   -0.1829   +0.0256    -0.536
+  any:any:10:10:any        532  -1.812e-04  -2.947e-04  -3.156e-04    74.9   0.103010   -0.1829   +0.0256    -0.536
+
+chain t:a<=1 (814 functions; orthonormality 1e-59; 100 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:4:1:any           18  -6.800e-05  -9.906e-05  -1.039e-04    55.6   0.104414   -0.0616   +0.0062    -0.179
+  any:any:5:1:any           40  -1.076e-04  -1.623e-04  -1.711e-04    61.7   0.104341   -0.1008   +0.0111    -0.294
+  any:any:6:1:any           66  -1.285e-04  -2.001e-04  -2.119e-04    67.3   0.104301   -0.1242   +0.0149    -0.362
+  any:any:7:1:any           96  -1.447e-04  -2.297e-04  -2.443e-04    70.8   0.104278   -0.1425   +0.0181    -0.417
+  any:any:8:1:any          130  -1.541e-04  -2.491e-04  -2.658e-04    74.1   0.104231   -0.1545   +0.0206    -0.452
+  any:any:9:1:any          168  -1.619e-04  -2.648e-04  -2.834e-04    76.4   0.104210   -0.1643   +0.0228    -0.481
+  any:any:10:1:any         210  -1.666e-04  -2.757e-04  -2.959e-04    78.6   0.104191   -0.1710   +0.0246    -0.502
+
+chain t:a<=2 (898 functions; orthonormality 3e-57; 129 s)
+  rule                   added   dkPt(100)   dkPt(1e3)   dkPt(1e5)  k_half  lowest om dE0(3000)  LW on G9    L on M
+  any:any:4:2:any           24  -7.168e-05  -1.034e-04  -1.083e-04    53.8   0.104350   -0.0643   +0.0063    -0.187
+  any:any:5:2:any           54  -1.180e-04  -1.747e-04  -1.837e-04      58   0.104241   -0.1086   +0.0115    -0.316
+  any:any:6:2:any           90  -1.422e-04  -2.170e-04  -2.293e-04    63.3   0.104150   -0.1347   +0.0155    -0.393
+  any:any:7:2:any          132  -1.581e-04  -2.466e-04  -2.616e-04    67.2   0.104120   -0.1531   +0.0188    -0.447
+  any:any:8:2:any          180  -1.674e-04  -2.663e-04  -2.836e-04    70.8   0.104065   -0.1653   +0.0214    -0.483
+  any:any:9:2:any          234  -1.731e-04  -2.797e-04  -2.988e-04    73.8   0.104013   -0.1735   +0.0236    -0.508
+  any:any:10:2:any         294  -1.773e-04  -2.899e-04  -3.107e-04    76.1   0.103975   -0.1799   +0.0254    -0.527
