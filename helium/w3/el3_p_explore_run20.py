@@ -42,6 +42,19 @@ WHOLES = [
 ]
 
 
+_TAIL = {}
+
+
+def offset(row):
+    """run 19's reading, el3_p_explore_run19.offset, with the one-electron remainder computed once."""
+    import numpy as np
+    if not _TAIL:
+        import el3_tail
+        c, _ = drv.constants()
+        _TAIL["rho_wh"] = el3_tail.rho(c["B3"]) * np.array([el3_tail.w_hydrogen(float(k)) for k in ex.KOFF])
+    return drv.remainder(row, ex.KOFF) - _TAIL["rho_wh"]
+
+
 def offsets():
     out = []
     for label, base, parts in WHOLES:
@@ -49,7 +62,7 @@ def offsets():
             continue
         row = ex.merged(base, parts)
         out.append({"label": label, "N": {f: p["N"] for f, p in row["families"].items()},
-                    "offset": [float(v) for v in ex.offset(row)], "checks": drv.checks(row),
+                    "offset": [float(v) for v in offset(row)], "checks": drv.checks(row),
                     "closure_A3": row["closure"]["A3"], "moment_A3": row["moments"]["A3"]})
     return out
 

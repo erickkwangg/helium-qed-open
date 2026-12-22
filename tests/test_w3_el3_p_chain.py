@@ -172,3 +172,32 @@ def test_the_chain_by_total_power_gives_run_19s_rows_again():
         assert abs(x["lowest_omega"] - s["lowest_omega"][1]) < 1e-7 and abs(chain["base"]["lowest_omega"] - s["lowest_omega"][0]) < 1e-7
         assert abs(x["fitted_LW_G9"] - s["fitted_LW_G9"]) < 1e-6 and abs(x["fitted_L_M"] - s["fitted_L_M"]) < 1e-6
         assert abs(x["dE0_3000"] - s["dE0_3000"]) < 1e-6                       # measured: 1e-8
+
+
+def test_run_20_the_two_selections_of_3Po_hold_the_same_weight_and_the_offset_is_below_the_u_of_A3():
+    """Differences of stored partial rows and one pointwise reading (el3_p_explore_run20.py); no E0(K), no fit of
+    a row, no value. The 3P^o family with both of run 19's selections holds each of them, so it holds at least
+    the weight of either; it holds far less than their sum (the two pick up the same weight). The steps are the
+    same at the states Omega = 6 and 10. On the whole row at Omega = 10 with the three odd families enlarged the
+    offset of run 18 is below rule A3P's u for A_3."""
+    import el3_p_explore_run20 as ex20
+    steps = {(s["base"], s["row"], s["family"]): s for s in ex20.ex.bulk_steps(ex20.PAIRS)}
+    both = steps[("S6_Po_dp35_T4", "S6_Po_dp35_T4_b55_6_b1s6", "Po")]
+    one = steps[("S6_Po_dp35_T4", "S6_Po_dp35_T4_b55_6", "Po")]
+    two = steps[("S6_Po_dp35_T4", "S6_Po_dp35_T4_b1s6", "Po")]
+    assert both["dclosure"] <= min(one["dclosure"], two["dclosure"]) + 1e-12 < 0
+    assert abs(both["dkPt"][-1]) < 0.75 * abs(one["dkPt"][-1] + two["dkPt"][-1])
+    for fam, lo in (("Po", both), ("Do", steps[("S6_Do_dp35_T2", "S6_Do_dp35_T2_b55_6", "Do")])):
+        hi = steps[("S10_PoDoFo_dp35", "S10_PoDo_dp35_b55_6_b1s6", fam)]
+        assert abs(hi["dkPt"][-1] / lo["dkPt"][-1] - 1) < 1e-2 and hi["negative_omegas"] == 0
+    offs = ex20.offsets()
+    assert len(offs) >= 3
+    k = list(ex20.ex.KOFF)
+    at = [o["offset"][k.index(1e4)] for o in offs]
+    assert all(b < a for a, b in zip(at, at[1:])) and at[-1] > 0
+    _, cu = drv.constants()
+    assert at[0] > 3 * cu["A3"] and at[2] < cu["A3"]
+    # every whole row passes the built-in checks of its parts
+    for o in offs:
+        assert o["checks"]["check3"] < 1e-7 and abs(o["checks"]["trk"] - 2) < 1e-3
+        assert o["checks"]["negative_omegas"] == {"Po": 0, "Do": 0, "Fo": 0, "Se": 1, "Pe": 0, "De": 0}
