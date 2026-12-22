@@ -27,6 +27,13 @@ def _poly(monos, x1, x2, x):
     return sum(float(v) * x1 ** p * x2 ** q * x ** s for (p, q, s), v in monos.items())
 
 
+# W3 run 13 (2026-12-22), a repair of the full test run, not a change of what is tested: the sums over the
+# quadrature points are taken in blocks. With all 3 194 880 points of the rule (16, 16, 24, 24) at once, the
+# fields of the eight functions took more than 9 GB (measured on a 16 GB runner), and the CI machine of this
+# file's shard was shut down three times in eight runs while or just after this file ran.
+CHUNK = 200_000
+
+
 def _quad_matrix(basis, k, quad):
     arrs = ed_sing._arrays(basis)
     kinds, a, b, c, al, be = arrs
@@ -34,18 +41,20 @@ def _quad_matrix(basis, k, quad):
     n = len(basis)
     out = np.zeros((n, n))
     for X1, X2 in ((r1q, r2q), (r2q, r1q)):
-        x1, x2, x, wt = X1, X2, rq, wq
-        g = ed_sing.mp_channels(arrs, x1, x2, x, k)
-        ph = ed_sing._phi(a, b, c, al, be, x1, x2, x)["0"]
-        ps = ed_sing._phi(b, a, c, be, al, x1, x2, x)["0"]
-        C = {key: _poly(m, x1, x2, x) for key, m in de.CONTRACTIONS.items()}
-        for i, (ka, _) in enumerate(basis):
-            if ka == 1:
-                left = [C[(1, cc)] * ph[i] - C[(2, cc)] * ps[i] for cc in (1, 2, 3)]
-            else:
-                left = [C[(3, cc)] * (ph[i] - ps[i]) for cc in (1, 2, 3)]
-            for j in range(n):
-                out[i, j] += wt @ sum(left[t] * g[t][j] for t in range(3))
+        for s in range(0, rq.size, CHUNK):
+            sl = slice(s, s + CHUNK)
+            x1, x2, x, wt = X1[sl], X2[sl], rq[sl], wq[sl]
+            g = ed_sing.mp_channels(arrs, x1, x2, x, k)
+            ph = ed_sing._phi(a, b, c, al, be, x1, x2, x)["0"]
+            ps = ed_sing._phi(b, a, c, be, al, x1, x2, x)["0"]
+            C = {key: _poly(m, x1, x2, x) for key, m in de.CONTRACTIONS.items()}
+            for i, (ka, _) in enumerate(basis):
+                if ka == 1:
+                    left = [C[(1, cc)] * ph[i] - C[(2, cc)] * ps[i] for cc in (1, 2, 3)]
+                else:
+                    left = [C[(3, cc)] * (ph[i] - ps[i]) for cc in (1, 2, 3)]
+                for j in range(n):
+                    out[i, j] += wt @ sum(left[t] * g[t][j] for t in range(3))
     return out
 
 
@@ -120,11 +129,13 @@ def test_mp_cross_greens_identity_and_family(tmp_path):
     qf = ops.rule(nR=16, nq=16, nr=24, q_levels=24)
     plain = np.zeros((4, 4))
     for X1, X2 in ((qf[0], qf[1]), (qf[1], qf[0])):
-        vecs = ed_sing.frame(X1, X2, qf[2])
-        fs = [ed_sing.basis_field(kd, f, X1, X2, qf[2], vecs) for kd, f in sub]
-        for i in range(4):
-            for j in range(4):
-                plain[i, j] += qf[3] @ ed_sing.mp_density(fs[i], fs[j], k)
+        for s in range(0, qf[2].size, CHUNK):                  # in blocks, as in _quad_matrix
+            sl = slice(s, s + CHUNK)
+            vecs = ed_sing.frame(X1[sl], X2[sl], qf[2][sl])
+            fs = [ed_sing.basis_field(kd, f, X1[sl], X2[sl], qf[2][sl], vecs) for kd, f in sub]
+            for i in range(4):
+                for j in range(4):
+                    plain[i, j] += qf[3][sl] @ ed_sing.mp_density(fs[i], fs[j], k)
     want = _exact(sub, k)
     assert np.max(np.abs(plain - want)) <= 1e-9 * np.max(np.abs(want))
     _ = _m
