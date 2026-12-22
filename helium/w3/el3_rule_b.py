@@ -103,6 +103,13 @@ WHAT THIS RULE'S u DOES NOT COVER (known gaps)
 THEN, and only after el3_23S_b.json with the value is pushed: compare_el3.py --rule b compares it with YPP18
 Table 1 and PYP21 Table 1 under the section 2 rule (an intermediate row of the preregistered E_L, not the
 confirmatory total).
+
+CORRECTION, added after the rule was applied and compared (the rule's rows, functions and limits are unchanged).
+Guard G3's text above says that on every row seen the six-term fit gives D_3 + 0.47 to + 0.67. Counted afterwards
+on the 25 rows seen with Omega_D >= 4 (T's 3P channel): + 0.29 to + 0.69. The three lowest, 0.29 to 0.37, are run
+6's rows with the other channels on all rungs and without the (4, 4) sets; the rest lie between 0.43 and 0.69.
+The two rows at Omega_D = 3 are far from converged and give nothing meaningful (-1.8, -5.0). NOTES.md 15d has the
+table's range; the argument does not change.
 """
 import argparse
 import json
