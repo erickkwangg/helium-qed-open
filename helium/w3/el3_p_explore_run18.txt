@@ -81,3 +81,11 @@ the state's step Omega 6 -> 12 on the same families (alpha^7 m)
    Se: K = 3000 -0.00463; LW on G9 -0.00291; QW on G9 -0.00233; L on M -0.01291
    Pe: K = 3000 +0.00725; LW on G9 -0.00991; QW on G9 -0.00812; L on M +0.02191
    De: K = 3000 -0.00230; LW on G9 -0.01616; QW on G9 -0.01316; L on M -0.00450
+
+the bulk sets and the offset: change of one family's part of kPt between two rows (state at Omega = 6)
+family: row -> row                                                 100         300        1000        3000       10000       30000      100000
+Do: S6_Do_dp35_T2 -> S6_Do_bulk4_dp35_T2 (280 -> 325)        -1.15e-05   -1.31e-05   -1.37e-05   -1.39e-05   -1.40e-05   -1.40e-05   -1.39e-05
+Do: S6_Do_dp35_T2 -> S6_Do_bulk5_dp35_T2 (280 -> 388)        -1.66e-05   -1.94e-05   -2.05e-05   -2.09e-05   -2.10e-05   -2.10e-05   -2.10e-05
+Se: S6_Se_pp35_T5 -> S6_Se_bulk5_pp35_T5 (599 -> 650)        -1.05e-06   -1.03e-06   -1.01e-06   -9.75e-07   -9.18e-07   -8.47e-07   -6.84e-07
+Fo: S6_Fo_dp35_T4 -> S6_Fo_bulk4_dp35_T4 (604 -> 694)        -9.21e-05   -1.17e-04   -1.29e-04   -1.33e-04   -1.34e-04   -1.35e-04   -1.35e-04
+De: S6_De_pp35_T4 -> S6_De_bulk4_pp35_T4 (483 -> 549)         1.39e-06    1.57e-06    1.40e-06    9.44e-07   -5.60e-08   -1.66e-06   -4.83e-06

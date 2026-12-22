@@ -58,6 +58,13 @@ def closure_gaps(row):
     return out
 
 
+def family_kpt(row, fam, ks):
+    """One family's part of kPt(k) of a row (whole or partial)."""
+    om, W = drv.weights(row, family=fam)
+    ks = np.atleast_1d(np.asarray(ks, float))
+    return ks * np.sum(W / (om + ks[:, None]), axis=1)
+
+
 def main():
     L = ["W3 run 18: diagnostics of the rows with selected rung functions (el3_p_explore_run18.py). Estimates; pointwise",
          "quantities and differences of two rows only: no E0(K), no fit of a row, no value of E_L3, nothing compared with a",
@@ -103,6 +110,22 @@ def main():
                      f" LW on G9 {drv.fitted_step(rb, ra, 'LW', 'G9', family=fam):+.5f}; QW on G9 {drv.fitted_step(rb, ra, 'QW', 'G9', family=fam):+.5f};"
                      f" L on M {drv.fitted_step(rb, ra, 'L', 'M', family=fam):+.5f}")
         L.append("")
+    # Addendum: does a family's bulk direction remove the constant offset? The change of that family's part of
+    # kPt itself between two rows of one state (pointwise; the offset to remove is about +4.4e-4, so a family that
+    # holds the missing weight must change kPt by about -4.4e-4 from k = 100 to 1e5).
+    pairs = [("Do", "S6_Do_dp35_T2.json", "S6_Do_bulk4_dp35_T2.json"), ("Do", "S6_Do_dp35_T2.json", "S6_Do_bulk5_dp35_T2.json"),
+             ("Se", "S6_Se_pp35_T5.json", "S6_Se_bulk5_pp35_T5.json"), ("Fo", "S6_Fo_dp35_T4.json", "S6_Fo_bulk4_dp35_T4.json"),
+             ("De", "S6_De_pp35_T4.json", "S6_De_bulk4_pp35_T4.json")]
+    L += ["the bulk sets and the offset: change of one family's part of kPt between two rows (state at Omega = 6)",
+          "%-58s" % "family: row -> row" + "".join("%12g" % k for k in KS)]
+    for fam, a, b in pairs:
+        if not ((B / a).exists() and (B / b).exists()):
+            continue
+        ra, rb = load(a), load(b)
+        d = family_kpt(rb, fam, KS) - family_kpt(ra, fam, KS)
+        L.append("%-58s" % f"{fam}: {a[:-5]} -> {b[:-5]} ({ra['families'][fam]['N']} -> {rb['families'][fam]['N']})"
+                 + "".join("%12.2e" % v for v in d))
+    L.append("")
     text = "\n".join(L)
     print(text)
     (HERE / "el3_p_explore_run18.txt").write_text(text)

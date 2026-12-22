@@ -3488,3 +3488,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: Find where the missing weight sits, with the He⁺ comparison as the measuring tool (`helium/w3/NOTES.md` section 26j lists the steps). Measure the remaining enlargements on the other five kinds of states. Then a rule pushed before its rows, the value, its push, and only then the comparison. After that E_L1 of 2³P and the total for 2³P. Unchanged: a sharper E_L2 of 2³P under a new rule; a sharper E_L1 for 2³S; the open questions about the constants D₁ and D₃. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-22 14:38 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P (run 18, addendum)
+- Did: After the entry above was pushed, three more short calculations, to look for the missing low-energy weight that the entry leaves open. Each one enlarges the general-purpose functions of one set of intermediate states (³S even, ³F odd, ³D even), and I read how much the response falls. Still no value of this part, and nothing compared with a published number.
+- Found:
+  - **About a third of the missing weight sits in the ³F set.** One enlargement step lowers the response by 1.35 parts in 10,000 of a unit, the same at every high photon energy. That is the signature I was looking for; the whole offset is 4.4.
+  - The lowest ³F state in our set is still moving: its energy fell by 0.0016 with this step. In that state one electron is far from the nucleus, and our functions are too compact to describe it well.
+  - Not in the ³S set. The hint in the entry above pointed there, and it led nowhere. Not in the ³D even set either. The ³D odd set holds a twentieth.
+  - The entry above says the other enlargements hardly matter, for the one kind where I measured them. For ³F that is not true: one step moves the result by 0.007 α⁷m with the form that allows for missing weight, and by 0.23 without it.
+  - Not looked at yet: the two ³P sets, and wider functions for ³F.
+  - All built-in checks pass on the three new rows. The changed test file passed in full again, now with the new rows (54 passed, 75 seconds), and the test files that read the task list, the claims and the journal passed on the final text (27 passed).
+  - I changed one phrase in this run's list of next steps (it said to start with ³S; these rows made that wrong) and extended claim P-153 by one item.
+- Next: Give the ³F set functions that reach farther out, and see whether the rest of the offset goes. Then the two ³P sets. The rest as in the entry above.
+- Status: in progress

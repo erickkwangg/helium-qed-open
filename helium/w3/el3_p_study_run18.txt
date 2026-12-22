@@ -217,3 +217,39 @@ S12_SePeDe_pp35_T4: state Omega = 12, bulk Omega = 3, rungs 5 to 5120 (11) at ru
    Pe:  253 ->  253;  0.9993 -> 0.9993;   +0.00001   +0.00005   +0.00024;   -0.00034   +0.00071
    De:  483 ->  483;  0.9994 -> 0.9994;   -0.00002   -0.00009   -0.00022;   -0.00040   -0.00062
 
+PART 5 (addendum). The bulk sets of three more families, each from its selected family: 3S^e Omega 3 -> 5, 3F^o and
+3D^e Omega 3 -> 4. The change of kPt itself is in el3_p_explore_run18.txt (the bulk sets and the offset).
+
+W3: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,
+estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a
+published number. Columns: functions before -> after; the family's share of its part of the closure of A_3
+before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);
+the change of a fitted limit with the linear term (LW on G9) and without (L on M).
+
+base S6_Se_pp35_T5: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1, rung selection {'Se': ['any:any:2', 'dk:3/5:5:3:2']}, q1 on the 3P^o rungs to 1, order 8; N = 599
+
+S6_Se_bulk5_pp35_T5: state Omega = 6, bulk Omega = 5, rungs 5 to 5120 (11) at rung Omega = 1, rung selection {'Se': ['any:any:2', 'dk:3/5:5:3:2']}, q1 on the 3P^o rungs to 1, order 8; N = 650
+   Se:  599 ->  650;  0.9998 -> 0.9998;   -0.00006   -0.00021   -0.00063;   -0.00005   -0.00179
+
+W3: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,
+estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a
+published number. Columns: functions before -> after; the family's share of its part of the closure of A_3
+before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);
+the change of a fitted limit with the linear term (LW on G9) and without (L on M).
+
+base S6_Fo_dp35_T4: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1, rung selection {'Fo': ['any:any:1', '112k:3/5:4:1:1']}, q1 on the 3P^o rungs to 1, order 8; N = 604
+
+S6_Fo_bulk4_dp35_T4: state Omega = 6, bulk Omega = 4, rungs 5 to 5120 (11) at rung Omega = 1, rung selection {'Fo': ['any:any:1', '112k:3/5:4:1:1']}, q1 on the 3P^o rungs to 1, order 8; N = 694
+   Fo:  604 ->  694;  0.9996 -> 0.9996;   -0.00593   -0.02454   -0.08042;   +0.00731   -0.23302
+
+W3: steps of the response of E_L3 of 2^3P, family by family (el3_p_pl3.py famsteps). Convergence data,
+estimates: differences of rows only; no value of E_L3, no E0(K), no fit of a row, nothing compared with a
+published number. Columns: functions before -> after; the family's share of its part of the closure of A_3
+before -> after; the change of its part of (2/3 pi) PV int_0^K kPt dk at K = 300, 1000, 3000 (alpha^7 m);
+the change of a fitted limit with the linear term (LW on G9) and without (L on M).
+
+base S6_De_pp35_T4: state Omega = 6, bulk Omega = 3, rungs 5 to 5120 (11) at rung Omega = 1, rung selection {'De': ['any:any:1', '12k:3/5:4:1:1']}, q1 on the 3P^o rungs to 1, order 8; N = 483
+
+S6_De_bulk4_pp35_T4: state Omega = 6, bulk Omega = 4, rungs 5 to 5120 (11) at rung Omega = 1, rung selection {'De': ['any:any:1', '12k:3/5:4:1:1']}, q1 on the 3P^o rungs to 1, order 8; N = 549
+   De:  483 ->  549;  0.9994 -> 0.9995;   +0.00008   +0.00030   +0.00080;   +0.00078   +0.00224
+
