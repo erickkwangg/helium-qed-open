@@ -2289,8 +2289,9 @@ an estimate except the exact checks.
 ## 30. Run 20: ψ's own D₃ of P_L3 for 2³S by finite parts (blind; constants only, no integral over k, no value of E_L3)
 
 Run 20 is blind to the lead (section 0). Code `he_d3_own.py` and `hyd_s_pl3_parts.py`, outputs `he_d3_own_output.txt`
-and `hyd_s_pl3_parts_output.txt`, test `tests/test_w3c_he_d3_own.py` (5 tests, about 50 s, marked slow). Every number is an estimate (exact algebra, then a
-double-precision quadrature on a finite trial function), except the product-state check, whose targets are exact.
+and `hyd_s_pl3_parts_output.txt`, test `tests/test_w3c_he_d3_own.py` (5 tests, about 50 s, marked slow). Every number
+is an estimate (exact algebra, then a double-precision quadrature on a finite trial function), except the product-state
+check, whose targets are exact.
 
 - **The form.** Section 29's one-electron form, written for two electrons:
   D₃(ψ) = (1/10)FP[3⟨a_X|(H − E)|a_X⟩ − 2⟨(H − E)a_Y|a_v⟩]/N + κΛ, κ = 4/5 + ½ ln 2 − γ carried over unchanged (as
@@ -2330,13 +2331,15 @@ double-precision quadrature on a finite trial function), except the product-stat
   | 4 | 574.264 | 1 061.528 | 1 178.654 | 1 178.379 | 1 174.736 | +3.643 |
   | 5 | 569.714 | 1 062.283 | 1 174.533 | 1 174.482 | 1 175.100 | −0.618 |
   | 6 | 570.550 | 1 061.867 | 1 175.132 | 1 175.135 | 1 175.037 | +0.098 |
-  | 7 | 570.399 | 1 061.883 | 1 174.991 | 1 174.997 | | |
+  | 7 | 570.399 | 1 061.883 | 1 174.991 | 1 174.997 | 1 175.041 | −0.044 |
 
-  (The printed value at ω_ψ = 7 needs run 6's averages there, about 30 minutes; not done.) D₃(ψ) − printed alternates in
-  sign and shrinks by about 6 each step (per part: −21.9, +3.6, −0.62, +0.098), as P_L2's D(ψ) − D₂ did in section 17
-  (12.9, −1.9, 0.38, −0.05). That is the pattern of ψ's residual: the printed formula assumes Hψ = Eψ. So **the printed
-  D₃ (either reading) is supported to about 0.1 on 2³S**, an estimate, and with it the terms of first and second order
-  in the e-e coupling that section 29 could not test. From ω_ψ = 5 to 7, D₃(ψ) per part moves by +0.653 and −0.138.
+  (The printed value at ω_ψ = 7 came at the end of the run: run 6's averages there, `he_d2.py 7` (1 056 s), appended to
+  `he_d2_output.txt`, then `he_d3.py 7`, appended to `he_d3_output.txt`; reading (b) gives 1 175.047.) D₃(ψ) − printed
+  alternates in sign and shrinks (per part: −21.9, +3.6, −0.62, +0.098, −0.044), by about 6 per step up to ω_ψ = 6, as
+  P_L2's D(ψ) − D₂ did in section 17 (12.9, −1.9, 0.38, −0.05). That is the pattern of ψ's residual: the printed formula
+  assumes Hψ = Eψ. The last step shrank only 2.2-fold, so a small floor like A₃'s (section 28, about 4 × 10⁻⁴) is
+  possible. So **the printed D₃ (either reading) is supported to about 0.05 on 2³S**, an estimate, and with it the terms
+  of first and second order in the e-e coupling that section 29 could not test. From ω_ψ = 5 to 7, D₃(ψ) per part moves by +0.653 and −0.138.
 - **The rows with D₃(ψ) fixed** (`he_d3_own.py rows`; section 29's `densex` rows, A₃, B₃, C₃ fixed as there). The
   remainder √k(D_eff − D₃(ψ)) holds the next terms, (E ln k + F)/k^(3/2) in kR/10. At ω_ψ = 7 it is −3 076, −3 483,
   −3 776, −3 866, −3 888, −3 886, −3 740, −3 152 and +4 095 at k = 64, 256, 1 024, 2 048, 2 896, 4 096, 8 192, 16 384
@@ -2369,5 +2372,6 @@ double-precision quadrature on a finite trial function), except the product-stat
 - **For rule HE-E3.** ψ's own A₃ (section 28), B₃ and C₃ (the form's, or section 29's, which agree to the cusp error)
   and now D₃ (per part) are available at each ω_ψ, D₃ to about 10⁻⁵ in the quadrature. The split of κ between the parts
   is fitted to about 10⁻⁴; since its weighted mean is κ exactly, that moves D₃ by about 10⁻⁴|Λ_X − 4Λ_Y|, below 10⁻⁵ at
-  ω_ψ ≥ 6. One assumption remains: the one-electron constants carry over to two electrons (as γ did in section 17). With D₃(ψ) fixed, the rows show next terms of order
-  3 × 10³ k^(−3/2) below k ≈ 3 × 10³, and a basis error above. The rule must treat both, as rule HE-E2 did for P_L2.
+  ω_ψ ≥ 6. One assumption remains: the one-electron constants carry over to two electrons (as γ did in section 17).
+  With D₃(ψ) fixed, the rows show next terms of order 3 × 10³ k^(−3/2) below k ≈ 3 × 10³, and a basis error above. The
+  rule must treat both, as rule HE-E2 did for P_L2.

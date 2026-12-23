@@ -129,3 +129,31 @@ omega_psi 5  cusp ratio c = 2.00018106605  (Kato: Z = 2)  conjectured B(psi)/B2 
 omega_psi 6  cusp ratio c = 1.99998409729  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = -1.55498e-5
 omega_psi 7  cusp ratio c = 2.00001057235  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = 1.05873e-5
 omega_psi 8  cusp ratio c = 2.00000222636  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = 2.23918e-6
+
+# W3c run 20 adds omega_psi 7 (for he_d3.py's printed D3 there; NOTES.md section 30). GitHub Actions runner, 2026-12-23.
+$ OMP_NUM_THREADS=1 python helium/checks/w3c/he_d2.py 7
+omega_psi 7  N_psi 120  non-standard integrals (quad_I, radial) (1704, 852) in 1055.7 s; other seconds (3.2, 1.1, 34.8)
+  E          -2.17522936781381
+  A2         42.6928388244029
+  A2_kin     41.851217094173
+  A2_breit   0.841621730229938
+  r1m2       4.17044572719692
+  r1m2_r2m1  1.2427050921559
+  r1m2_rm1   1.16459993603438
+  r1m3_reg   -23.0225878416766
+  g1_r1m2    16.7205078999895
+  g2_r1m2    0.75191531116173
+  d0         16.5920855433726
+  d1         4.64873290761247
+  dp         2.09576302230683
+  Q62        -0.0176873606151707
+  Q18        0.0113306149851208
+  X1         -250.129012253295
+  D2_tensor  0.0176873606151707
+  D2_delta   446.448416356994
+  D2_X1      -500.25802450659
+  D2_q18     0.0226612299702416
+  D2         -53.7692595590106
+  B2         -187.718019227937
+  C2         132.736684346981
+  checks: H3 norm ratio 1.000000000000; <1/r> exact 0.268197918873 H3 0.268197918873; <1/r1> exact 1.15466418325 H3 1.154664183245

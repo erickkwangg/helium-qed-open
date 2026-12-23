@@ -108,3 +108,35 @@ D_eff on run 18's three ladders at omega_psi 5 (dense, ext, densex) and extrapol
      65536  1205.63645  1204.46694  1203.94533   extrapolated 1203.42372 (minus densex -0.522)
     262144  1336.92604  1327.15989  1322.95525   extrapolated 1318.75062 (minus densex -4.2)
    1048576  1873.19349  1787.26859  1752.69597   extrapolated 1718.12335 (minus densex -34.6)
+
+# W3c run 20 adds omega_psi 7 (NOTES.md section 30).
+$ OMP_NUM_THREADS=1 python helium/checks/w3c/he_d3.py 7
+consistency of the final D3 with D3^L + D3^H and the identity (exact rationals; per-electron terms once):
+  p4pi_d(r)p             from D3^L     -3/5   final     -3/5   equal
+  1/r^4                  from D3^L     16/5   final     16/5   equal
+  Z r1.r/(r1^3 r^3)      from D3^L    -14/5   final    -14/5   equal
+  Z tensor(r1) rr/r^3    from D3^L      2/5   final      2/5   equal
+  p1 4piZ d(r1) p1       from D3^L     3/20   final     3/20   equal
+  (Z^2/r1^2)(E - V)      from D3^L       -4   final       -4   equal
+  p1 (Z^2/r1^2) p1       from D3^L        2   final        2   equal
+  p2^2 Z^2/r1^2          from D3^L        2   final        2   equal
+  E 4piZ d(r1)           from D3^L     7/10   final     7/10   equal
+  (Z/r2) 4piZ d(r1)      from D3^L     7/10   final     7/10   equal
+  p2^2 4piZ d(r1)        from D3^L    -7/20   final    -7/20   equal
+  (1/r2) 4piZ d(r1)      from D3^L   -23/30   final   -23/30   equal
+
+omega_psi 7  N_psi 120  E -2.17522936781381  (exact part 1.1 s, quadrature orders 12 and 16 48.6 s)
+  exact: d0 16.5920855433726 (from the profile 16.5920855433726), d1 4.64873290761247, dp 2.09576302230683
+  exact: Q6T = <p 4pi d3(r) p> 0.0281161026841895;  <4pi d3(r) psi_r^2 at r1 = r2> 0.0 (zero for a triplet)
+  exact: P1b = <4pi d3(r1) psi_r(0,r2,r2)^2> 0.0100020015264128;  P1c = <4pi d3(r1) psi_1(0,r2,r2)^2> 66.3690448340863 (Z^2 d0 = 66.3683421734906); cusp 2.00001057235
+  quadrature order 12: Q10 0.026567109265  Q62 -0.017687360575  Q18 0.011330614985  <pTp> 0.002743919492  norm ratio - 1 -5.7e-15
+  quadrature order 16: Q10 0.026567109265  Q62 -0.017687360615  Q18 0.011330614985  <pTp> 0.002743919492  norm ratio - 1 -8.9e-16
+  checks: <1/r> exact 0.268197918873 quadrature 0.2681979188730
+  identity on psi: <p^i(d^ij/r^3 - 3r^ir^j/r^5)p^j> 0.0027439195   Q6T/6 - <1/r^4>/2 + (Z/2) Q18 0.0027330775   difference 1.08e-05
+  stored d0 16.5920855433726 (recomputed minus stored 4.3e-14)
+  stored d1 4.64873290761247 (recomputed minus stored 2.42e-15)
+  stored dp 2.09576302230683 (recomputed minus stored 3.77e-15)
+  stored Q62 -0.0176873606151707, Q18 0.0113306149851208 (this run's order 16 minus stored: -6.9e-18, -1.4e-17);  <X1> -250.129012253295
+  D3 (a) total L = 0     1175.04105933   parts: pdp_r -0.0168696616  r4 0.0850147496  tensor -0.028299777  X1 2001.0321  q18 -0.126902888  delta -825.903981  pdp1 0.0
+  D3 (b) l1 = 0          1175.04706053   parts: pdp_r -0.0168696616  r4 0.0850147496  tensor -0.028299777  X1 2001.0321  q18 -0.126902888  delta -825.903981  pdp1 0.00600120092
+  D3 no projection       1214.86848743   parts: pdp_r -0.0168696616  r4 0.0850147496  tensor -0.028299777  X1 2001.0321  q18 -0.126902888  delta -825.903981  pdp1 39.8274281
