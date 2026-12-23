@@ -2163,7 +2163,7 @@ otherwise; the bases are ω_D = ω_P = 5.
 Run 19 is blind to the lead (section 0). Code `he_d3.py` (appendix C's final D₃ on ψ; the rows' D₃ under three fit
 forms) and `hyd_s_pl3.py` (the subtracted P_L3 of any hydrogen-like s state; D₃ of 2s against the printed formula);
 outputs `he_d3_output.txt`, `hyd_s_pl3_output.txt`; `he_pl3_reach_output.txt` gains the `densex` rows at ω_ψ = 7
-(447 s); test `tests/test_w3c_he_d3.py` (6 tests, 12 s alone and 18 s beside other jobs, marked slow). YPP18's
+(447 s); test `tests/test_w3c_he_d3.py` (7 tests, 13 s alone and 18 s beside other jobs, marked slow). YPP18's
 source downloaded again (the same sha256 as section 1), appendix C's D₃ at source lines 1053 to 1123. Every number is
 an estimate except the exact checks.
 
@@ -2251,3 +2251,15 @@ an estimate except the exact checks.
   be tested on trial functions that are not eigenstates, where it should give ψ's own D₃ (section 16 did this for P_L2 on
   12 trial functions; the rows then need ψ's own B₃ and C₃, for example from the ε⁻¹ and ln ε coefficients). After that,
   written for two electrons, it gives what rule HE-E3 needs.
+- **The form gives ψ's own D₃ for trial functions that are not eigenstates** (`hyd_s_pl3.py trial`, the end of the run;
+  test `test_own_constants_of_trial_functions`). `own_constants` adds ψ's own B₃ = (5√2/7)P₁ and C₃ = −Λ/2, where P₁
+  is the 1/ε coefficient of the same pairing; 5√2/7 is fixed on 1s and is exact on 2s and 3s. The trial functions are
+  e^(−ζr) with ζ = 0.9, 1.1, 1.2 (Z = 1, E = ⟨H⟩), whose cusp is wrong. They give B₃ = 8√2ζ⁵ and C₃ = −8ζ⁵, that is
+  2√2c²⟨4πδ⟩ and −2Zc²⟨4πδ⟩ with c = ζ the cusp: these are the cusp factors that sections 15 and 28 had assumed. With
+  these A₃, B₃, C₃ fixed, the rows' D₃ (n = 96, two windows) is 8.333 019 9 and 8.332 994 7 (ζ = 1.1), 4.704 121 1 and
+  4.704 103 9 (0.9), 8.964 633 3 and 8.964 623 5 (1.2). The form gives 8.332 990 6, 4.704 097 7 and 8.964 613 8. They
+  agree to 4 × 10⁻⁶ to 3 × 10⁻⁵, as the exact 1s state does (section 6's fits, 5 × 10⁻⁶ to 3 × 10⁻⁵). So for one electron
+  ψ's own D₃ of P_L3 is D₃(ψ) = (1/10)FP[3⟨a_X|(H − E)|a_X⟩ − 2⟨(H − E)a_Y|a_v⟩] + (4/5 + ½ ln 2 − γ)Λ, an estimate
+  supported on three eigenstates exactly and three trial functions to the fits' precision. Written for two electrons
+  (X, Y, v of section 27, with the angles taken first around each nucleus, as section 17 did), it is what rule HE-E3
+  needs; that is the next step.

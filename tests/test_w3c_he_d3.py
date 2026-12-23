@@ -86,3 +86,18 @@ def test_own_d3_finite_parts_reproduce_printed_d3_on_2s_and_3s():
         assert sp.simplify(t["pred1_" + n] - t["printed_" + n]) != 0
     for n in ("1s", "2s", "3s"):
         assert sp.simplify(t["parts"][n]["Lam2"] + 2 * t["C3_" + n]) == 0
+
+
+def test_own_constants_of_trial_functions():
+    """psi's own A3, B3 = (5 sqrt 2/7) P1, C3 = -Lam/2 and D3 of the finite-part form: exact on 2s and 3s; on the trial
+    function e^(-1.1 r) (Z = 1, not an eigenstate) B3 = 8 sqrt 2 zeta^5, C3 = -8 zeta^5, and D3 as stored in
+    hyd_s_pl3_output.txt, where the rows (n = 96) meet it to 3e-5."""
+    for n in ("2s", "3s"):
+        oc, ex = hyd_s_pl3.own_constants(n, 1), hyd_s_pl3.constants(n, 1)
+        for key in ("A3", "B3", "C3", "D3"):
+            assert sp.simplify(oc[key] - ex[key]) == 0, (n, key)
+    oc = hyd_s_pl3.own_constants("t1s:11/10", 1)
+    z = sp.Rational(11, 10)
+    assert sp.simplify(oc["B3"] - 8 * sp.sqrt(2) * z ** 5) == 0
+    assert sp.simplify(oc["C3"] + 8 * z ** 5) == 0
+    assert abs(float(sp.N(oc["D3"], 20)) - 8.33299064115) < 1e-10

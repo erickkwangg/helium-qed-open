@@ -26,8 +26,10 @@ Later in run 19 (own_d3_parts, own_d3_table): psi's own D3 in finite-part form, 
 hyd_own_d.py was for P_L2's D): D3 = (1/10) FP[3 <a_X|(H - E)|a_X> - 2 <(H - E) a_Y|a_v>] + kappa Lam over r > eps, Lam
 the coefficient of ln eps. On 1s, 2s and 3s Lam = -2 C3 exactly; kappa fixed on 1s is 4/5 + (1/2) ln 2 - gamma, and the
 form then gives the printed D3 exactly on 2s and 3s (SymPy). With H - E on a_v instead it misses them (by 3/16 and
-16/243); the ordering was chosen on 2s, so 3s is the independent check. Still to be tested on trial functions that are
-not eigenstates.
+16/243); the ordering was chosen on 2s, so 3s is the independent check. own_constants adds psi's own B3 = (5 sqrt 2/7) P1
+(P1 the 1/eps coefficient of the same pairing; 5 sqrt 2/7 fixed on 1s, exact on 2s and 3s) and C3 = -Lam/2. On the
+trial functions e^(-zeta r) (zeta = 0.9, 1.1, 1.2, Z = 1; not eigenstates; E = <H>) the rows' D3, fitted with these A3,
+B3, C3, meets the form's D3 to 4e-6 to 3e-5, as the exact 1s state does.
 
 Every row is an estimate on a finite basis (mpmath, DPS digits); the D3 fit is a reading of the rows, as in hyd_pl3.fit_d3.
 
@@ -35,6 +37,7 @@ Run:  python helium/checks/w3c/hyd_s_pl3.py      (hyd_s_pl3_output.txt)
       python helium/checks/w3c/hyd_s_pl3.py split   (dD3(2s)/da for a misprinted split that keeps 1s)
       python helium/checks/w3c/hyd_s_pl3.py own     (psi's own D3 from finite parts, kappa fixed on 1s; 2s and 3s)
       python helium/checks/w3c/hyd_s_pl3.py rows 3s [n,z0,g ...]   (the 3s rows' D3; default ladders n = 72, 96)
+      python helium/checks/w3c/hyd_s_pl3.py trial NAME ...   (psi's own constants; for t1s:ZETA also the rows' D3, n = 96)
 """
 import os
 import sys
@@ -58,6 +61,9 @@ def state(name, Z):
         return sp.sqrt(Z ** 3 / sp.pi) * sp.exp(-Z * r), -Z ** 2 / 2
     if name == "2s":
         return sp.sqrt(Z ** 3 / (8 * sp.pi)) * (1 - Z * r / 2) * sp.exp(-Z * r / 2), -Z ** 2 / 8
+    if name.startswith("t1s:"):                       # a trial function e^(-zeta r), not an eigenstate; E = <H>
+        zeta = sp.nsimplify(name[4:])
+        return sp.sqrt(zeta ** 3 / sp.pi) * sp.exp(-zeta * r), zeta ** 2 / 2 - Z * zeta
     if name == "3s":
         return (sp.sqrt(Z ** 3 / (27 * sp.pi)) * (1 - 2 * Z * r / 3 + 2 * Z ** 2 * r ** 2 / 27) * sp.exp(-Z * r / 3),
                 -Z ** 2 / 18)
@@ -191,6 +197,42 @@ def fp_int(expr):
     return sp.simplify(fp), sp.simplify(lncoef)
 
 
+def pole1(expr):
+    """Coefficient of 1/eps in Int_eps^inf expr dr (expr = sum c r^m e^(-b r)): from the r^(-n) terms, n >= 2,
+    c (-b)^(n-2)/(n-2)!."""
+    tot = 0
+    for (m, b), c in _terms(sp.expand(expr)).items():
+        if m <= -2:
+            n = -m
+            tot += c * (-b) ** (n - 2) / sp.factorial(n - 2)
+    return sp.simplify(tot)
+
+
+def own_constants(name, Z=1):
+    """psi's own A3 (convergent norms), C3 = -Lam/2 and B3 = c_B P1 (P1 the 1/eps coefficient of the same finite-part
+    pairing, c_B fixed on 1s by B3 = 8 sqrt 2 Z^5) and D3 = FP2 + kappa2 Lam2 (kappa2 fixed on 1s), for any s function."""
+    def pieces(n):
+        f, E = state(n, Z)
+        Zs = sp.Integer(Z)
+        L = lambda u, l: -(sp.diff(u, r, 2) + 2 * (l + 1) * sp.diff(u, r) / r) / 2 - Zs * u / r - E * u
+        fp = sp.diff(f, r)
+        aX, aY, av = -L(-fp / r, 2), -L(-fp * r, 1), -L(-fp / r, 1)
+        eX = 8 * sp.pi / 3 * r ** 6 * aX * L(aX, 2)
+        eY = 4 * sp.pi * r ** 4 * L(aY, 1) * av
+        fX, lX = fp_int(eX)
+        fY, lY = fp_int(eY)
+        a3 = -(3 * fp_int(8 * sp.pi / 3 * r ** 6 * aX ** 2)[0] - 2 * fp_int(4 * sp.pi * r ** 4 * aY * av)[0]) / 10
+        return {"A3": sp.simplify(a3), "FP2": sp.simplify((3 * fX - 2 * fY) / 10), "Lam2": sp.simplify((3 * lX - 2 * lY) / 10),
+                "P1": sp.simplify((3 * pole1(eX) - 2 * pole1(eY)) / 10)}
+    one = pieces("1s")
+    Zs = sp.Integer(Z)
+    cB = sp.simplify(8 * sp.sqrt(2) * Zs ** 5 / one["P1"])
+    kappa = sp.Rational(4, 5) + sp.log(2) / 2 - sp.EulerGamma
+    p = pieces(name)
+    return {"A3": p["A3"], "B3": sp.simplify(cB * p["P1"]), "C3": sp.simplify(-p["Lam2"] / 2),
+            "D3": sp.simplify(sp.expand_log(p["FP2"] + kappa * p["Lam2"], force=True)), "cB": cB, "P1": p["P1"]}
+
+
 def own_d3_parts(name, Z=1):
     """The finite parts behind psi's own D3 of an s state (a reading to be tested, as hyd_own_d.py's for P_L2):
     with a_X = (E - H) X, a_Y, a_v as in SRows (radial parts, times -i) and L_l the radial H - E,
@@ -298,6 +340,16 @@ if __name__ == "__main__":
             fits = [fit_d3(rows, ex, lo, hi) for lo, hi in ((12, 22), (14, 24), (10, 20))]
             print(f"  ladder {lad}: D3 fits (k 10^3 to 10^5.5, 10^3.5 to 10^6, 10^2.5 to 10^5): "
                   + ", ".join(mp.nstr(x, 10) for x in fits), flush=True)
+    elif len(sys.argv) > 1 and sys.argv[1] == "trial":
+        for name in sys.argv[2:]:
+            oc = own_constants(name, 1)
+            print(f"{name}: psi's own " + ", ".join(f"{k} = {v} = {sp.N(v, 12)}" for k, v in oc.items()), flush=True)
+            if not name.startswith("t"):
+                continue
+            rows = SRows(name, 1, hyd_pl3.LADDERS[2])
+            fits = [fit_d3(rows, oc, lo, hi) for lo, hi in ((12, 22), (14, 24))]
+            print(f"  ladder {hyd_pl3.LADDERS[2]}: D3 fits with psi's own A3, B3, C3 (k 10^3 to 10^5.5, 10^3.5 to 10^6): "
+                  + ", ".join(mp.nstr(x, 10) for x in fits) + f";  the form's D3 {sp.N(oc['D3'], 12)}", flush=True)
     elif len(sys.argv) > 1 and sys.argv[1] == "split":
         sens = split_sensitivity(1)
         print("dD3/da with -a/2 + b fixed (a: coefficient of E 4 pi Z delta, b: of Z^2 4 pi Z delta), Z = 1: "

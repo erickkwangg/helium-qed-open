@@ -34,3 +34,19 @@ $ python helium/checks/w3c/hyd_s_pl3.py own
 3s A3 = -17/135, FP1 = -16*log(3)/27 - 194/3645 + 16*EulerGamma/27 + 16*log(2)/27, FP2 = -16*log(3)/27 - 142/729 + 16*EulerGamma/27 + 16*log(2)/27, Lam1 = 16/27, Lam2 = 16/27 , C3 = -8/27
 ordering 1: kappa (fixed on 1s) = -EulerGamma + log(2)/2 + 9/20; 2s: predicted -9/160 + log(2) = 0.636897180560, printed 21/160 + log(2) = 0.824397180560; 3s: predicted -16*log(3)/27 + 778/3645 + 8*log(2)/9 = 0.178544395471, printed -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870
 ordering 2: kappa (fixed on 1s) = -EulerGamma + log(2)/2 + 4/5; 2s: predicted 21/160 + log(2) = 0.824397180560, printed 21/160 + log(2) = 0.824397180560; 3s: predicted -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870, printed -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870
+
+$ python helium/checks/w3c/hyd_s_pl3.py trial 2s 3s      (the finite-part constants on eigenstates: exact)
+2s: psi's own A3 = -33/80 = -0.412500000000, B3 = sqrt(2) = 1.41421356237, C3 = -1 = -1.00000000000, D3 = 21/160 + log(2) = 0.824397180560, cB = 5*sqrt(2)/7 = 1.01015254455, P1 = 7/5 = 1.40000000000
+3s: psi's own A3 = -17/135 = -0.125925925926, B3 = 8*sqrt(2)/27 = 0.419026240703, C3 = -8/27 = -0.296296296296, D3 = -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870, cB = 5*sqrt(2)/7 = 1.01015254455, P1 = 56/135 = 0.414814814815
+
+$ python helium/checks/w3c/hyd_s_pl3.py trial t1s:11/10      (a trial function e^(-zeta r), Z = 1, E = <H>; three run side by side)
+t1s:11/10: psi's own A3 = -43923/10000 = -4.39230000000, B3 = 161051*sqrt(2)/12500 = 18.2208406747, C3 = -161051/12500 = -12.8840800000, D3 = -161051*log(5)/6250 - 41829337/2000000 + 161051*log(2)/12500 + 161051*log(11)/6250 = 8.33299064115, cB = 5*sqrt(2)/7 = 1.01015254455, P1 = 1127357/62500 = 18.0377120000
+  ladder (96, '0.01', '1.22'): D3 fits with psi's own A3, B3, C3 (k 10^3 to 10^5.5, 10^3.5 to 10^6): 8.333019879, 8.33299468;  the form's D3 8.33299064115
+
+$ python helium/checks/w3c/hyd_s_pl3.py trial t1s:9/10      (a trial function e^(-zeta r), Z = 1, E = <H>; three run side by side)
+t1s:9/10: psi's own A3 = -19683/10000 = -1.96830000000, B3 = 59049*sqrt(2)/12500 = 6.68063173157, C3 = -59049/12500 = -4.72392000000, D3 = -59049*log(5)/6250 - 8247177/2000000 + 59049*log(2)/12500 + 59049*log(3)/3125 = 4.70409769332, cB = 5*sqrt(2)/7 = 1.01015254455, P1 = 413343/62500 = 6.61348800000
+  ladder (96, '0.01', '1.22'): D3 fits with psi's own A3, B3, C3 (k 10^3 to 10^5.5, 10^3.5 to 10^6): 4.704121074, 4.70410393;  the form's D3 4.70409769332
+
+$ python helium/checks/w3c/hyd_s_pl3.py trial t1s:6/5      (a trial function e^(-zeta r), Z = 1, E = <H>; three run side by side)
+t1s:6/5: psi's own A3 = -3888/625 = -6.22080000000, B3 = 62208*sqrt(2)/3125 = 28.1521271322, C3 = -62208/3125 = -19.9065600000, D3 = -124416*log(5)/3125 - 620136/15625 + 62208*log(2)/3125 + 124416*log(12)/3125 = 8.96461383517, cB = 5*sqrt(2)/7 = 1.01015254455, P1 = 435456/15625 = 27.8691840000
+  ladder (96, '0.01', '1.22'): D3 fits with psi's own A3, B3, C3 (k 10^3 to 10^5.5, 10^3.5 to 10^6): 8.964633287, 8.964623495;  the form's D3 8.96461383517
