@@ -120,6 +120,44 @@ def test_one_electron_current_nuclear_identity_sympy():
     assert sp.simplify(sp.expand(lhs - sum(sp.diff(flux[i], c[i]) for i in range(3)))) == 0
 
 
+def test_integration_by_parts_step_sympy():
+    """The step behind P3_D_cross: (grad L).F psi = div(L F psi) - L (div F) psi - L F.grad psi for any L, psi and
+    vector field F; and div_1 of r/r^3 (the electron-electron part of grad_2 V) vanishes away from r = 0, so only
+    4 pi delta^3(r) is left, which a triplet state does not see (zero_check tests that on the quadrature)."""
+    x, y, z = c = sp.symbols("x y z", real=True)
+    Lf, psi = sp.Function("L")(x, y, z), sp.Function("psi")(x, y, z)
+    F = [sp.Function(f"F{i}")(x, y, z) for i in range(3)]
+    lhs = sum(sp.diff(Lf, c[i]) * F[i] * psi for i in range(3))
+    rhs = (sum(sp.diff(Lf * F[i] * psi, c[i]) for i in range(3)) - Lf * psi * sum(sp.diff(F[i], c[i]) for i in range(3))
+           - Lf * sum(F[i] * sp.diff(psi, c[i]) for i in range(3)))
+    assert sp.simplify(sp.expand(lhs - rhs)) == 0
+    r = sp.sqrt(x**2 + y**2 + z**2)
+    assert sp.simplify(sum(sp.diff(c[i] / r**3, c[i]) for i in range(3))) == 0
+
+
+def test_antisymmetric_states_cannot_tell_the_labels_apart_sympy():
+    """NOTES 37a, claim P-167 (e): for an antisymmetric psi, <Phi|d_1 psi> = <Phi|d_2 psi> on any antisymmetric Phi
+    and <Phi|d_1 psi> = -<Phi|d_2 psi> on any symmetric Phi (relabel the electrons). So rows whose intermediate
+    states are antisymmetric weight 'the same electron' and 'the other electron' alike, and the label-resolved
+    cross part needs the symmetric sector. Exact, on a model with one coordinate per electron and functions with
+    no other symmetry; both projections are checked to be non-zero."""
+    x1, x2 = sp.symbols("x1 x2", real=True)
+
+    def swap(f):
+        return f.subs({x1: x2, x2: x1}, simultaneous=True)
+
+    def integral(f):
+        return sp.integrate(sp.integrate(sp.expand(f), (x1, -sp.oo, sp.oo)), (x2, -sp.oo, sp.oo))
+
+    g = sp.exp(-(x1**2 + 2 * x2**2)) * (1 + x1)
+    h = sp.exp(-(3 * x1**2 + x2**2) / 2) * (x1 + 2 * x2**2 + x1 * x2)
+    psi, phi_a, phi_s = g - swap(g), h - swap(h), h + swap(h)
+    a1, a2 = integral(phi_a * sp.diff(psi, x1)), integral(phi_a * sp.diff(psi, x2))
+    s1, s2 = integral(phi_s * sp.diff(psi, x1)), integral(phi_s * sp.diff(psi, x2))
+    assert sp.simplify(a1 - a2) == 0 and abs(float(a1)) > 0.1
+    assert sp.simplify(s1 + s2) == 0 and abs(float(s1)) > 0.1
+
+
 def test_label_strengths_on_a_small_state():
     """From scratch (state Omega = 4, order 6; a few seconds): the two labels add up to the unlabelled values, and the
     nuclear part of the cross strength alone is D_K2 (the identity above, here to the quadrature's accuracy)."""

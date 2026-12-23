@@ -3827,3 +3827,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The stored comparison has its lines in the test file, which was run again in full (11 passed), with the tests that read the task list, the claims and the journal.
 - Next: unchanged from the entry above.
 - Status: in progress
+
+## 2026-12-23 02:36 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P
+- Did: Run 29, last entry. I read my record of this run against the stored numbers, corrected three things in it, and added two tests. No row was built and no value changed.
+- Found:
+  - Three statements of mine were wrong or too loose. They are corrected in the notes (section 37), the task list and claim P-167. The two entries above did not contain them.
+    1. The first piece of the uncertainty of the two-electron part (the state) was written 0.0003. It is 0.00025, so 0.0002. The total, 0.0159, was right.
+    2. "The rows give the directly computed strengths back to 6 × 10⁻⁸ and 4 × 10⁻⁵" was true of three of the five rows only. The other two (the denser ladder and the smallest basis) reach 1 × 10⁻⁴ and 5 × 10⁻⁴ in the second number. All five are inside the limit fixed beforehand (2 × 10⁻²).
+    3. The notes said the 2³P programs do not keep the two-electron part apart. They do compute it apart; only the last step adds the two parts. So the same split for 2³P needs less new code than I had written.
+  - Two more tests, both exact (SymPy). One checks the integration-by-parts step behind the one number that has no sum check (the one-electron term's cross strength). The other checks, on a small model, the statement the "plan was wrong" finding rests on: in-between states that change sign under exchange of the electrons cannot tell which electron acted.
+  - The new test file now has 13 tests (the entries above say 11, true when written): 13 passed, 12 seconds.
+  - The fast set, run once more with every program final: 1433 passed, 6 skipped, in 9 minutes. It started before the two tests were added, so it holds 11 of that file's 13.
+- Next: unchanged from the 02:19 entry.
+- Status: in progress
