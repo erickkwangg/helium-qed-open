@@ -3939,3 +3939,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: helium 2³S in the order E_L2, E_L3, E_L1, each under a rule pushed first, with section 12's question settled first. **For the owner:** four W3c runs in a row broke the blind rule with their first command. Run 3's proposal still stands: one line in the workflow's prompt for this task, "before any other command, run `python3 helium/checks/w3c/print_entry.py W3c` and follow the blind rule it prints", would stop it. W3c stays the next eligible task.
 - Status: in progress
+
+## 2026-12-23 07:19 UTC — W3c Blind check of W3 (run 5)
+- Did: Run 5 (GitHub Actions run 51263863324; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (f086d88), so nothing to fix.
+  - **This run was blind to the lead, the first W3c run that is.** My first command again ran `git log` before I had read the blind rule. But W3c's own commits now fill the last twenty, so it printed nothing of the lead's. The checker's notes (`helium/checks/w3c/NOTES.md`, section 0) record the slip.
+  - Started helium 2³S with E_L2, the "current" part of the relativistic Bethe logarithm. Wrote `helium/checks/w3c/he_pl2.py`: the integrand P_L2(k) at any photon energy k, on an exact basis of intermediate states (R3c's code, written before W3 started).
+  - The new piece is the current operator acting on the 2³S state. It needs two-electron integrals that the project's exact table does not cover (powers of 1/r₁₂ down to −3). They come from a one-dimensional quadrature at 80 digits, checked against the exact table.
+  - Formed no integral over k and no value of E_L2: that waits for a rule pushed first.
+- Found: (estimates, except where called exact)
+  - **An exact check passes.** At k = 0 the integrand must equal (5/4)⟨p₁² + p₂²⟩ + 2⟨1/r₁₂⟩ for any state. I derived this in SymPy. The code meets it to 25 digits, separately for both parts of the current.
+  - With a real basis solve, P_L2(0) approaches that value as the helium state improves: the gap is 1.2 × 10⁻², 7 × 10⁻⁴, 8 × 10⁻⁵, 1.2 × 10⁻⁶ and 6 × 10⁻⁷ for basis sizes ω = 3 to 7. At k = 1 the integrand is 4.384 914, steady to 5 × 10⁻⁶ from ω = 6 to 7.
+  - **Large k.** Large photon energies need very steep basis functions, and with them the quadrature was too slow: about 9 200 integrals for a basis of 272 functions. So I derived closed forms for two of the three kinds (`k3_exact`, an exact rational; `r2_exact`, a rational plus logarithms). Each agrees with the quadrature to all 40 digits compared, and that also checks the quadrature. About 1 400 integrals still need it: under 4 minutes on four cores.
+  - **On that steep basis (R3c's T1), the rows follow YPP18's high-energy constant B₂ for helium to within 1 %.** B₂ comes from the delta-function averages of my own 2³S state. The basis cannot fix the next two constants, A₂ and D₂, well enough for a rule. They must come from their formulas.
+  - A slip of my own: to speed it up I lowered the quadrature to 32 digits, and for steep exponents it was then off by up to 5 × 10⁻⁵. The test against the exact table caught it; the code now uses 80 digits.
+  - Tests: the fast set passed at the start of the run (1085 passed, 6 skipped, 13.5 minutes, without W3's own test files, as the blind rule requires). It passed again on the final code: 1094 passed, 6 skipped, in four parallel shards, again without W3's files. The new `tests/test_w3c_he_pl2.py` passed in full: 9 tests, 12 s.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: A₂ from its formula (YPP18 appendix B) and D₂ for 2³S from appendix B with our own averages (D₂ needs a regularized ⟨1/r₁³⟩ and two tensor-type averages); then rule HE-E2, pushed before any integral over k; then E_L2(2³S) on R3c's steep ladders. **For the owner:** the workflow-prompt line proposed in runs 3 and 4 ("first run `print_entry.py`") is still worth adding. This run was saved only by the commit count. W3c stays the next eligible task.
+- Status: in progress
