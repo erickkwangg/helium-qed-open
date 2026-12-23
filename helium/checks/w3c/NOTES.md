@@ -386,3 +386,97 @@ the nucleus, or YPP18's regularized forms with H_A. Then the hydrogen total agai
 total (E_L2 and E_L3 at Z = 2 by the rules as written, E_L1 under a new rule) against PYP21 Table 5's He⁺ row, under a
 rule pushed first. Then helium 2³S. A one-electron 2s test (JCP05 Table I, n = 2) would test a state with a node. Its
 2p partner is degenerate with it, so the k = 0 end needs care.
+
+## 9. Run 3: P_L1(k) of a hydrogen-like 1s state (one electron only; no value of E_L1 here)
+
+Code `hyd_pl1.py` (the formulas in its docstring), output `hyd_pl1_output.txt` (Z = 1), tests `tests/test_w3c_hyd_pl1.py`
+(9 tests with section 10's: 8 fast, about 20 s together, and 1 marked slow, 27 s).
+Every exact step is derived again in SymPy in the test file. All numbers below are estimates on finite bases (mpmath,
+60 digits), on the three ladders of section 4 (n = 48, 72, 96; l = 1 only). Z = 1; atomic units.
+
+- **The perturbed function, in closed form.** YPP18's `eq:HA` for one electron has Q = −Z/(4r) and
+  H_Aφ = [Z²/(4r²) − (E − V)²/2]φ. The delta functions of −p⁴/8 (−πZδ), of the Darwin term (+πZ/2 δ) and of
+  {H − E, Q} (−πZ/2 δ) cancel in H_A (SymPy, from the 1/r behaviour at the nucleus). The H_A equation then has the exact
+  solution δφ_A = −(Z²/2)(ln r − ⟨ln r⟩)φ, so δφ = [Z/(4r) − (Z²/2) ln r + c₀]φ with ⟨φ|δφ⟩ = 0. The ln r is the
+  logarithm at the nucleus that section 3 expected. For one electron it is exact, so no s-wave basis is needed; for
+  helium the perturbed function must be solved for.
+- **Route.** One l = 1 solve per k, on the ladders of P_L2. The first term pairs pδφ with the solve; its source vector
+  holds the 1/r² and ln r parts exactly. The second term is ⟨ψ|−p⁴/8 + Z⁴/8|ψ⟩ on the solve ψ; the delta function
+  vanishes on p waves.
+- **k = 0.** P_L1(0) = −5Z²/4 exactly: from p = i[H, r] it is −½⟨[rᵃ, [rᵃ, H⁽⁴⁾]]⟩ = −(5/4)⟨p²⟩. Its two terms are
+  −3Z²/4 and −Z²/2 (SymPy). The rows give it to 6.9 × 10⁻¹¹ on n = 96 and 1.0 × 10⁻⁶ on n = 72; n = 48 is 0.52 off.
+- **The p⁴ term converges slowly with the basis.** The first term agrees between n = 72 and 96 to 10⁻¹¹ in k P_L1 up
+  to k = 10⁷. The second does not: on n = 72 it carries a near-constant error of 4.6 × 10⁻⁸ in k P_L1 from k = 10³ to
+  10⁷. Its second form, −½‖(E − k − V)ψ − pφ‖² (exact for the exact ψ), is closer on n = 72 at low k and worse at high k,
+  where its error grows like k (the basis cannot hold pφ itself). On n = 96 the two forms agree to 2.5 × 10⁻¹² in
+  k P_L1 up to k = 10⁷. This is why rule H-E1 compares n = 96 with a finer ladder, not with n = 72.
+- **A₁ = −2Z⁴** (YPP18 `A1` for one electron, −2⟨δφ|p²φ⟩; SymPy). k P_L1 − A₁ is 4.5 × 10⁻⁴ at k = 10⁷.
+- **B₁ = √2 Z⁵ and C₁ = Z⁶**, as printed (⟨πδ(r)⟩ = Z³). (k P_L1 − A₁)√k is 1.41910 at k = 10⁷; minus C₁ ln k/√k it is
+  1.41400, against 1.41421. The local slopes of the remainder (k P_L1 − A₁ − B₁/√k)k against ln k are 1.0925, 1.0823,
+  1.0454, 1.0206 and 1.0085 over the decades from 10² to 10⁷ (n = 96).
+- **D₁ = Z⁶(−11/2 + 7 ln 2 − 2 ln Z)** (−0.647 970 for Z = 1). This is appendix A's final D₁ read for one electron:
+  every term with electron 2 or r₁₂ dropped, E⁽⁴⁾(⟨2/r⟩ − 4E) → −4E E⁽⁴⁾, and the regularized ⟨1/r³⟩ = −4Z³ ln 2Z. Its
+  terms (SymPy) are 3Z⁶ (the second-order term, exact from δφ_A), −Z⁶/4, Z⁶(−7/4 − 4 ln 2Z) from ⟨(Z/r)(E − V)²⟩,
+  Z⁶(1 + 2 ln 2Z) from −X₁/2, and Z⁶(−15/2 + 9 ln 2) from the delta bracket. The last term, (Z/2)⟨p πδ(r) p⟩ = Z⁶/2
+  (|∇φ(0)|² = Z⁵/π), is left out: it is projected onto L = 0 between the p's, which makes it zero on 1s. Appendix C
+  prescribes that projection for its own p δ p term (source line 1121, section 6); appendix A says nothing about one.
+  The rows decide. `fit_d1` on n = 96 gives −0.647 478, −0.647 807, −0.647 919 and −0.647 957 for windows of 2.5 decades
+  starting at 10^2.5, 10³, 10^3.5 and 10⁴: 4.9 × 10⁻⁴, 1.6 × 10⁻⁴, 5.1 × 10⁻⁵ and 1.3 × 10⁻⁵ above the projected
+  reading, falling as the window moves out. The plain reading, Z⁶(−5 + 7 ln 2 − 2 ln Z) = −0.147 970, is 0.5 above
+  every fit. **So for one electron appendix A's D₁ holds only with the same projection as appendix C's D₃.** The
+  consequence for helium is the same as in section 6, and not checked here: the term vanishes on S states and not on
+  P states. The ln Z of D₁ cancels 2C₁ ln Z when k is scaled by Z².
+- **What it rests on.** Which terms of the two-electron formula survive for one electron is a reading, as for D₂ and D₃.
+
+## 10. Run 3: E_L1 of hydrogen 1s (rule H-E1; Z = 1 only) and the hydrogen total against JCP05
+
+Rule H-E1 (the docstring of `hyd_el1.py`: estimator, u, guards) was pushed in c739cd3 (05:07:20 UTC). No integral of P_L1
+over k existed then. JCP05's β₁ had been seen, in `jcp05_values.py` (section 0, run 3); the rule says so, and nothing in
+it depends on a value of the integral. Only a smoke run on a 16-function ladder preceded the push, with nothing printed
+but "finite". The rule was applied once, from 05:07:29 to 05:29:35 UTC, with its code unchanged since the push
+(`git diff c739cd3` on hyd_el1.py, hyd_pl1.py, hyd_el2.py, compare_hyd.py and jcp05_values.py is empty). Output:
+`hyd_el1_output.txt`. Units: α⁷m with YPP18's conventions (`eqL1`: prefactor 2/3π, θ(k − 1) at 1 hartree). An estimate,
+with u per the rule (terms added linearly).
+
+| Z | I₁ | E_L1 = (2/3π) I₁ | u(E_L1) | all guards |
+|---|---|---|---|---|
+| 1 | −4.902 349 569 | −1.040 310 889 | 0.001 59 | pass |
+
+- Parts: Q1 = −1.225 556 (k < 1), Q2 = −3.601 991 (1 < k < 10⁶), T = −0.074 80 (k > 10⁶, the fitted model).
+- What sets u: the rule's floor |T|/10 = 0.007 48 in I₁. The measured terms are far smaller. The step from n = 96 to
+  n = 120 is 2.4 × 10⁻⁶ (u_basis 4.9 × 10⁻⁶). The second form of the p⁴ term moves I₁ by 1.4 × 10⁻⁶. More nodes change
+  nothing at 60 digits. The tail moved half a decade inward changes I₁ by 5.8 × 10⁻⁵. As in rules H-E2 and H-E3, u is
+  probably generous by ten or more.
+- Guards: P_L1(0) = −5/4 to 6.9 × 10⁻¹¹; the slope from 10⁵ to 10⁶ is 1.0206 (C₁ = 1); the fitted D₁ is −0.647 957,
+  against the rule's −0.647 970; |T| = 0.075 < 0.2.
+- **The one-electron test, by script** (`compare_hyd.py`, extended before this value existed and pushed with the rule;
+  output `compare_hyd_output.txt`). Reference: JCP05 Table I, n = 1, over π, as mapped in section 7, with
+  u(ref) = 10⁻⁸/π. The rule is PREREGISTRATION.md section 2's. The total's u is the sum of the three u's.
+
+  | part | ours (rule) | u | JCP05/π | ours − ref | U | verdict |
+  |---|---|---|---|---|---|---|
+  | E_L1 | −1.040 311 (H-E1, run 3) | 0.001 59 | −1.040 305 (β₁/π) | −6.3 × 10⁻⁶ | 0.001 59 | agree |
+  | E_L2 | 5.301 551 (H-E2, run 1) | 0.000 26 | 5.301 556 (β₃/π) | −5.4 × 10⁻⁶ | 0.000 26 | agree |
+  | E_L3 | −12.938 351 (H-E3, run 2) | 0.001 45 | −12.938 350 (β₂/π) | −5.4 × 10⁻⁷ | 0.001 45 | agree |
+  | E_L | −8.677 111 (sum) | 0.003 3 | −8.677 099 (𝓛/π) | −1.2 × 10⁻⁵ | 0.003 3 | agree |
+
+  What the E_L1 row adds to section 8's test: the perturbed function and its logarithm at the nucleus, the p⁴ term
+  on the intermediate states, and appendix A's A₁, B₁, C₁ and D₁ for one electron, with D₁ read as in section 9. With
+  the plain D₁ (0.5 higher) the integral would grow like ln K: about 0.5 × ln(10⁶) × (2/3π) = 1.5 in E_L1 at the rule's K.
+  What it does not test: every two-electron term, and W3. The reference is still my own typing, not checked against a
+  second one (section 7).
+- **The one-electron route is now complete for 1s**: all three parts of hydrogen's E_L agree with JCP05, each under a
+  rule pushed before its value. The differences, 5 × 10⁻⁷ to 6 × 10⁻⁶, are far inside U.
+- **Not done here, on purpose.** No He⁺ (Z = 2) value of E_L1 or of the total is formed, though the scaling law of
+  rule H-E3's docstring, which holds for I₁ too (I₁(Z) = Z⁶[I₁(1) + 2C₁(1) ln²Z − 2D₁(1) ln Z]), would give one. What run
+  3 saw holds no one-electron number of the lead's, but the He⁺ test is the first comparison with a number PYP21 also
+  uses for helium (Table 5), so it is left to a blind run.
+
+**Next (for a blind run):** (1) the He⁺(1S) total, from the three Z = 1 integrals by the scaling law (E_L2 also directly,
+run 1), against PYP21 Table 5's He⁺ row. Read PYP21's definition of that row first (arXiv:2103.01037v2), then push a
+rule and the comparison script before opening the row in `helium/targets/reference_values.yaml`. (2) Helium 2³S in the
+order E_L2, E_L3, E_L1: ³Pᵒ intermediate states on a two-electron basis (`helium/wavefunctions/`, R3c's code), the large-k
+constants from appendices A to C with our own averages, and for E_L1 the perturbed 2³S function, for which YPP18's
+regularized forms (P_pwf and P_ver, `eq:HA`) will be needed: for helium there is no closed form. Derive A₃ for two
+electrons (section 6) and decide the p δ p projection of D₁ and D₃ from a derivation, not only from the one-electron rows,
+before any 2³P row.

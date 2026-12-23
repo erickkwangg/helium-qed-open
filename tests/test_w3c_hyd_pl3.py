@@ -244,7 +244,9 @@ def test_el3_rule_output_and_comparison_stored():
         ref, uref = j.value(1, key)
         assert compare_hyd.verdict(val - ref / mp.pi, u + uref / mp.pi) == "agree"
     cmp_out = open(os.path.join(w3c, "compare_hyd_output.txt"), encoding="utf-8").read()
-    assert cmp_out.count(" agree ") == 2
+    # run 3 added the rows E_L1 and E_L (the total) to the stored table; the rows of run 2 are checked by name
+    rows = {line.split()[0]: line for line in cmp_out.splitlines() if line.split()}
+    assert " agree " in rows["E_L2"] and " agree " in rows["E_L3"]
 
 
 def test_d3_projected_reading():
