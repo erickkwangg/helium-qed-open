@@ -1,0 +1,41 @@
+W3c run 22: hyd_pl1_ver.py (YPP18's printed P_ver against run 3's direct second term of P_L1, hydrogen 1s, Z = 1).
+Made by: python helium/checks/w3c/hyd_pl1_ver.py 1 (GitHub Actions runner, 2026-12-23 22:22 UTC). Estimates on finite bases (mpmath, 60 digits);
+at k = 0 the columns show the values themselves (k is replaced by 1).
+
+Z = 1; YPP18's P_ver against run 3's direct second term of P_L1 (hyd_pl1.py), k in units of Z^2
+ladder n = 48 (z0 0.03, ratio 1.5)
+  k     0   k*second       -1.0222168785961   k*(P_ver - second)      0.522   control k*(.)      0.522
+  k  0.01   k*second    -0.0098486146022604   k*(P_ver - second)     0.0049   control k*(.)    0.00504
+  k   0.1   k*second     -0.069335975739735   k*(P_ver - second)     0.0245   control k*(.)     0.0341
+  k     1   k*second      -0.21966220766745   k*(P_ver - second)     0.0165   control k*(.)      0.138
+  k    10   k*second      -0.23029369678389   k*(P_ver - second)     0.0025   control k*(.)      0.157
+  k   100   k*second      -0.11382191982638   k*(P_ver - second)   0.000708   control k*(.)     0.0589
+  k   1e3   k*second     -0.042425510711143   k*(P_ver - second)   0.000818   control k*(.)     0.0135
+  k   1e4   k*second     -0.014608869136036   k*(P_ver - second)   0.000782   control k*(.)    0.00288
+  k   1e5   k*second    -0.0052109644256396   k*(P_ver - second)   0.000709   control k*(.)    0.00101
+  k   1e6   k*second    -0.0021897468859487   k*(P_ver - second)   0.000153   control k*(.)   0.000192
+  k   1e7   k*second    -0.0012211715711231   k*(P_ver - second)   -0.00549   control k*(.)   -0.00548
+ladder n = 72 (z0 0.02, ratio 1.3)
+  k     0   k*second      -0.50000099860389   k*(P_ver - second)    9.99e-7   control k*(.)    9.99e-7
+  k  0.01   k*second    -0.0049495385955503   k*(P_ver - second)    6.13e-9   control k*(.)   0.000143
+  k   0.1   k*second      -0.04485562267761   k*(P_ver - second)    5.64e-8   control k*(.)    0.00961
+  k     1   k*second      -0.20320034158508   k*(P_ver - second)    5.39e-8   control k*(.)      0.122
+  k    10   k*second      -0.22779648799398   k*(P_ver - second)    7.44e-8   control k*(.)      0.154
+  k   100   k*second      -0.11311379613282   k*(P_ver - second)    5.05e-8   control k*(.)     0.0582
+  k   1e3   k*second     -0.041606638406712   k*(P_ver - second)    4.66e-8   control k*(.)     0.0127
+  k   1e4   k*second     -0.013820186922996   k*(P_ver - second)     4.6e-8   control k*(.)     0.0021
+  k   1e5   k*second    -0.0044396264341837   k*(P_ver - second)    4.34e-8   control k*(.)   0.000299
+  k   1e6   k*second    -0.0014109924866182   k*(P_ver - second)    1.79e-8   control k*(.)     3.9e-5
+  k   1e7   k*second   -0.00044693248699358   k*(P_ver - second)   -2.36e-7   control k*(.)    4.58e-6
+ladder n = 96 (z0 0.01, ratio 1.22)
+  k     0   k*second      -0.50000000006871   k*(P_ver - second)   6.87e-11   control k*(.)   6.87e-11
+  k  0.01   k*second    -0.0049495324643538   k*(P_ver - second)   8.69e-13   control k*(.)   0.000143
+  k   0.1   k*second     -0.044855566315844   k*(P_ver - second)   1.76e-11   control k*(.)    0.00961
+  k     1   k*second      -0.20320028766438   k*(P_ver - second)   3.14e-12   control k*(.)      0.122
+  k    10   k*second      -0.22779641358858   k*(P_ver - second)   8.34e-13   control k*(.)      0.154
+  k   100   k*second      -0.11311374563459   k*(P_ver - second)   6.47e-13   control k*(.)     0.0582
+  k   1e3   k*second     -0.041606591813541   k*(P_ver - second)   5.76e-13   control k*(.)     0.0127
+  k   1e4   k*second     -0.013820140642344   k*(P_ver - second)   5.49e-13   control k*(.)     0.0021
+  k   1e5   k*second    -0.0044395802286673   k*(P_ver - second)   5.03e-13   control k*(.)   0.000299
+  k   1e6   k*second    -0.0014109464019592   k*(P_ver - second)   1.94e-13   control k*(.)     3.9e-5
+  k   1e7   k*second   -0.00044688650914802   k*(P_ver - second)  -2.52e-12   control k*(.)    4.82e-6

@@ -1,0 +1,85 @@
+W3c run 22: he_pl1_ops.py (YPP18 arXiv:1808.00806v3; E_L1 groundwork for 2³S, no integral over k, no value of E_L1).
+Made by: python helium/checks/w3c/he_pl1_ops.py checks; OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ops.py psi 3 4 5 6 7
+(GitHub Actions runner, 2026-12-23 22:15 UTC). The values on psi are estimates on finite bases.
+
+identity A : the residual is exactly zero after expansion (1 s)
+identity B : the residual is exactly zero after expansion (0 s)
+identity k0: the residual is exactly zero after expansion (2 s)
+delta parts (pi d3(r1), pi d3(r2), pi d3(r)) times f:  (A) [0, 0, 1]   (B) [0, 0, 1]
+control A   (H_A with -(Z/2) for -(Z/4) on r_a.grad_a / r_a^3): largest coefficient 0.3727 over 7 derivatives of f
+control B   (H_B with (E - 2/r) for (E - 1/r)): largest coefficient 0.4815 over 1 derivatives of f
+control k0  ([R,[R,H4]] with -2 lap for -(5/2) lap): largest coefficient 0.5000 over 7 derivatives of f
+control k0b ([R,[R,H4]] with 3/r for 4/r): largest coefficient 0.6949 over 1 derivatives of f
+
+omega_psi 3  N_psi 20  (0.2 s)
+  E            -2.17483645399758
+  r1m1         1.15737552791119
+  rm1          0.270751168151611
+  p2           4.36782897899118
+  virial       1.00417412329158
+  PL1_0_p4     -5.45978622373897
+  PL1_0_breit  -0.541502336303222
+  PL1_0        -6.00128856004219
+  d0           16.6675640675258
+  B1           47.1429903120349
+  C1           66.6702562701031
+omega_psi 4  N_psi 35  (0.1 s)
+  E            -2.17520430669379
+  r1m1         1.15490454262997
+  rm1          0.268443033002213
+  p2           4.35194166164774
+  virial       1.00035239178578
+  PL1_0_p4     -5.43992707705967
+  PL1_0_breit  -0.536886066004427
+  PL1_0        -5.9768131430641
+  d0           16.5921992598423
+  B1           46.9298264457317
+  C1           66.3687970393693
+omega_psi 5  N_psi 56  (0.2 s)
+  E            -2.1752279956866
+  r1m1         1.15468001975206
+  rm1          0.268215670388552
+  p2           4.35055282586621
+  virial       1.00002225846974
+  PL1_0_p4     -5.43819103233277
+  PL1_0_breit  -0.536431340777104
+  PL1_0        -5.97462237310987
+  d0           16.5924486445743
+  B1           46.9305318122721
+  C1           66.3697945782972
+omega_psi 6  N_psi 84  (0.4 s)
+  E            -2.17522931701304
+  r1m1         1.15466487846206
+  rm1          0.268198662073223
+  p2           4.35046306952399
+  virial       1.0000010195472
+  PL1_0_p4     -5.43807883690498
+  PL1_0_breit  -0.536397324146447
+  PL1_0        -5.97447616105143
+  d0           16.5920798166726
+  B1           46.9294886094305
+  C1           66.3683192666903
+omega_psi 7  N_psi 120  (0.9 s)
+  E            -2.17522936781381
+  r1m1         1.15466418324544
+  rm1          0.268197918873018
+  p2           4.35045889258985
+  virial       1.00000003607947
+  PL1_0_p4     -5.43807361573731
+  PL1_0_breit  -0.536395837746036
+  PL1_0        -5.97446945348335
+  d0           16.5920855433726
+  B1           46.9295048069843
+  C1           66.3683421734906
+omega_psi 8  N_psi 165  (1.6 s)
+  E            -2.17522937584029
+  r1m1         1.15466414356032
+  rm1          0.268197850599207
+  p2           4.35045869560357
+  virial       0.999999987110093
+  PL1_0_p4     -5.43807336950446
+  PL1_0_breit  -0.536395701198414
+  PL1_0        -5.97446907070288
+  d0           16.5920756126776
+  B1           46.9294767187371
+  C1           66.3683024507104

@@ -514,6 +514,31 @@ progress lines and summaries were printed.
 pushes it before any row of its bases on its grid exists; then it computes the rows, pushes them, and applies the rule
 once (section 32). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 22 (2026-12-23, start 22:00 UTC): the same slip as runs 5 to 21, nothing of the lead's seen
+
+Run 22's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 19 to 21 and their log lines, and the top-level names. Then the
+line counts of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`
+(`wc -l` only), the last 10 headings of `JOURNAL.md` (all W3c's), by line range the start of W3c's run 14 entry (the
+rest of that printout went to a file not read) and W3c's run 19 to 21 entries, the names in `tools/`, in `helium/` and `helium/checks/` (folder names only) and in this folder;
+this file's headings and sections 0 (runs 1 and 21), 1 to 3 and 9 to 11; then `print_entry.py` (its head and its
+output, W3c's entry only), and from there on the rule was kept. Also seen, all allowed: the file names in
+`helium/wavefunctions/` and `helium/checks/r3c/`; the head of `he_pl2.py`, parts of `he_d2.py` and of
+`he_d2_output.txt`; R3c's notes (headings, sections 4, 4q and 4r: its own E'_A for 2³S, a W2 check, not W3's), the
+head of R3c's `run_ea.py`, the function names of four R3c files and the names in `r3c/out/`; YPP18's source lines 192 to
+255, 345 to 416 and 645 to 768 (not its Table 1); the dates and hashes of the last commits of six R3c files and the
+subjects of the first three commits of `run_ea.py` (R3c's runs 1 and 2); and **the date of the first commit that
+touches `helium/w3/`** (`git log --format=%ad --reverse -- helium/w3 | head -1`, which prints a date and nothing else:
+2026-12-21 19:09 UTC), to confirm that R3c's E'_A code (2026-12-16) was written before W3 started. That is new for this
+task; it shows no file, subject, number or method of the lead's. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's
+or W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's
+rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests ran in four shards
+without `tests/test_w3_*.py`, and only their summaries were printed.
+
+**Decision for run 22.** Blind, like runs 5 to 11 and 14 to 21. It starts E_L1 of 2³S with groundwork that needs no
+perturbed function and no rows (section 33): no integral over k, no value of E_L1. Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2506,3 +2531,70 @@ both fast. Everything here is an estimate, not a proof.
   (corrected there).
 - **Not covered:** E_L1 and E_L of 2³S; 2³P. No comparison with W3 or with any published value was made. That is the
   task's last step, by a script written before it is run, after all of the checker's values are pushed.
+
+## 33. Run 22: E_L1 of 2³S, groundwork: YPP18's regularized forms checked, P_L1 at k = 0, B₁ and C₁ on ψ (blind; no integral over k, no value of E_L1)
+
+Code `he_pl1_ops.py` (formulas and derivation in its docstring), output `he_pl1_ops_output.txt`, tests
+`tests/test_w3c_pl1_ops.py` (10 tests, 22 s in full; the four controls, 19 s, are marked slow). Source: YPP18 v3, lines
+205 to 249 (E_L1: `eqL12`, `H4`, `eq:PL1`, `eqL1`), 352 to 404 (`eq:HA`, P_pwf, P_ver) and 645 to 768 (appendix A).
+Values on ψ are estimates on finite bases; the identities are exact symbolic checks.
+
+- **YPP18's two regularized forms hold for triplet states.** (A) H⁽⁴⁾φ = H_Aφ + {H − E, Q}φ for Hφ = Eφ, and (B)
+  H⁽⁴⁾ = H_B + {H − E, Q_B} − ½(H − E)² for any state, with YPP18's printed H_A, H_B, Q and Q_B. SymPy, on a generic
+  function f of the six coordinates, with the Breit term (the same on both sides) left out: the classical parts cancel
+  exactly after expansion, (A) up to ¼(∇₁² + ∇₂²)g − ½(E − V)g − 2Qg with g = (H − E)f, which is zero on an eigenstate,
+  and (B) for every f. Delta functions come only from ∇² acting on 1/r₁, 1/r₂ and 1/r. Counted in code, both forms
+  leave +πδ³(r)f and nothing at the nuclei. That term is zero on ψ and on the ³Pᵒ states, which vanish at r₁ = r₂. So
+  the forms hold for the triplets YPP18 treats; a singlet would need another Q. Controls: −Z/2 for −Z/4 in H_A, E − 2/r
+  for E − 1/r in H_B, and wrong coefficients in the commutator below leave coefficients of 0.37 to 0.69.
+- **P_pwf and P_ver, read.** From (A), δψ = (E − H)'⁻¹(H⁽⁴⁾ − ⟨H⁽⁴⁾⟩)ψ = δψ_A − (Q − ⟨Q⟩)ψ with
+  δψ_A = (E − H)'⁻¹(H_A − ⟨H_A⟩)ψ, which gives P_pwf. From (B) and (H − E)χ_k = −Pψ − kχ_k for χ_k = (E − H − k)⁻¹Pψ,
+  with ⟨H⁽⁴⁾⟩ = ⟨H_B⟩ on the eigenstate, it gives P_ver as printed. These steps are short, but they are not yet code.
+  Only the sum P_pwf + P_ver equals P_L1.
+- **The printed P_ver holds for hydrogen 1s at every k** (`hyd_pl1_ver.py`, output `hyd_pl1_ver_output.txt`, tests
+  `tests/test_w3c_hyd_pl1_ver.py`, 2 tests, 10 s). For one electron, H_B = −½E(E + Z/r) − (Z/4)p(1/r)p and
+  Q_B = −E/2 − Z/(4r). On run 3's ladders (section 9), P_ver(k) meets run 3's direct second term of P_L1 (−p⁴/8 + Z⁴/8
+  on the solve) to 1.8 × 10⁻¹¹ or better in k·P_L1 from k = 0.01 to 10⁷ on n = 96 (3 × 10⁻¹² or better from k = 1
+  on), and to 2.4 × 10⁻⁷ on n = 72. At k = 0
+  it gives −Z²/2 to 4 × 10⁻¹⁶ on n = 96, where the direct form is off by 7 × 10⁻¹¹. With the sign of −2kQ_B flipped (the control),
+  it misses by up to 0.15. This matters because the k-dependent terms (−2kQ_B, −k²/2, kP) vanish at k = 0, so the
+  helium guard below cannot test them. The new matrix elements are derived in SymPy in the test. In one electron
+  P_pwf is run 3's first term by construction (its δφ is δφ_A − (Q − ⟨Q⟩)φ). So both of YPP18's forms are now
+  confirmed for one electron; their e-e terms are not.
+- **P_L1 at k = 0 has a closed form.** P_L1(0) = −½⟨[R^a, [R^a, H⁽⁴⁾]]⟩ = −(5/4)⟨p₁² + p₂²⟩ − 2⟨1/r⟩, with
+  R = r₁ + r₂. The derivation is in the docstring, and SymPy checks the double commutator. The −2⟨1/r⟩ comes from the
+  Breit term. For one electron it is run 3's −5Z²/4, which the hydrogen rows met to 7 × 10⁻¹¹ (section 9). On ψ,
+  ⟨p₁² + p₂²⟩ = 2(E − ⟨V⟩) exactly, since ψ is an eigenvector of its basis.
+
+  | ω_ψ | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|
+  | P_L1(0) on ψ | −6.001 289 | −5.976 813 | −5.974 622 | −5.974 476 | −5.974 469 | −5.974 469 |
+
+  The steps from ω_ψ = 5 shrink by about 20 each: +1.5 × 10⁻⁴, +6.7 × 10⁻⁶, +3.8 × 10⁻⁷. At ω_ψ = 8 the p⁴ part is
+  −5.438 073 and the Breit part −0.536 396. So the rows of a later rule must give P_L1(0) = −5.974 469 to about 10⁻⁶ on
+  ψ of ω_ψ = 7 or 8. That tests δψ_A, the two forms and their assembly together, at k = 0.
+- **B₁ and C₁ as printed** (appendix A): B₁ = √2 Z²⟨π[δ³(r₁) + δ³(r₂)]⟩ = 46.929 48 and C₁ = Z³⟨…⟩ = 66.368 30 at
+  ω_ψ = 8, from d₀ = ⟨4πδ³(r₁)⟩ = 16.592 08. d₀ is he_d2.py's at ω_ψ = 5 (to 10⁻¹²) and is settled to 10⁻⁵ from
+  ω_ψ = 6. For P_L2 and P_L3 the rows followed ψ's own constants, not the printed ones (sections 15, 28 to 30). For P_L1
+  ψ's own also depend on δψ at the nucleus. Not derived yet.
+- **What E_L1(2³S) still needs, in order** (a plan; nothing below is done):
+  1. **δψ_A in a ³S basis** that follows its ln r₁ at each nucleus. For one electron δφ_A = −(Z²/2)(ln r − ⟨ln r⟩)φ
+     (section 9). R3c's E'_A code solves this equation for 2³S (`run_ea.py`, `ea_cond.py`, `ea_rule5.py`). It was
+     written on 2026-12-16, before W3's first commit (2026-12-21), so the blind rule allows it. Its b comes from double
+     or long double quadrature, and its E'_A = −17.189 817 with u 2.2 × 10⁻⁴ (R3c's rule EA-5, section 4r of its
+     notes; R3c's own result, not the lead's). By (A), E'_A = ⟨(H_A − ⟨H_A⟩)ψ|δψ_A⟩, so it checks δψ_A. My route: b at
+     40 digits or more with he_d2.py's and he_pl2.py's integrals (r₁⁻² by the radial route, r⁻² in closed form) on
+     R3c's ³S families plus deep pairs. Check E'_A against R3c's.
+  2. **P_pwf(k):** the vector ⟨F_m|P|δψ_A⟩. It is linear in δψ_A's expansion, so R3c's `b_vector` serves term by
+     term. Also ⟨F_m|P|(Q − ⟨Q⟩)ψ⟩, which is new: an extra 1/r₁, 1/r₂ or 1/r on ψ, like the x₁/r₁ integrals of
+     section 19.
+  3. **P_ver(k):** new ³Pᵒ matrices. Q_B is exact (S7 table). H_B needs (E − V)(E − 1/r), with r⁻² and r₁⁻¹r⁻¹;
+     ¼∇₁²∇₂² as ⟨∇₁²F|∇₂²F⟩; p_a(1/r₁ + 1/r₂)p_a; and the Breit term as in he_pl2.a_entry. Plus the source
+     ⟨F_m|Q_B|Pψ⟩.
+  4. **Guards:** P_L1(0) above; B₁ and C₁; A₁ = −2⟨δψ|P²ψ⟩ against the rows' limit. Each form's k = 0 value is also
+     closed form on ψ, since G(0)Pψ = −iRψ and R·∇ψ = −½(H − E)R²ψ − 3ψ (∇ = ∇₁ + ∇₂). For example,
+     P_pwf(0) = −2⟨δψ_A|R·∇ψ⟩ + 2⟨(Q − ⟨Q⟩)ψ|R·∇ψ⟩, with ⟨δψ_A|R·∇ψ⟩ = ½⟨(H_A − ⟨H_A⟩)ψ|R²ψ⟩. These are to be
+     derived in code before use.
+  5. **D₁:** appendix A's final D₁ holds for one electron only with its p πδ³(r₁) p term projected onto L = 0
+     (section 9). For 2³S both readings are to be evaluated, as for D₃ (section 29). Its second-order term needs δψ_A.
+  Then rule HE-E1, pushed before its rows.
