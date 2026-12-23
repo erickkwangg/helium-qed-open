@@ -12,7 +12,8 @@ C3 = -2 Z^3 <4 pi [delta(r1) + delta(r2)]> (source lines 1078 to 1089, both exac
 times 1 + rho for psi's own cusp (he_d2.own_b_ratio, the conjecture that section 15 confirmed for P_L2's B; rho = 1.8e-4
 at omega_psi 5, so it moves A3 by under 1e-3). A3, D3, E and F are then solved on four neighbouring nodes (k in steps of
 about sqrt 2), window by window; a window whose A3 and D3 agree with its neighbours is where the rows follow the form.
-A second table frees B3 as well (five nodes, C3 fixed), a direct test of the printed B3 on helium.
+A second table fixes A3 at psi's own value from he_a3_own.py (run 18, later) and solves D3, E, F on three nodes; a
+third frees B3 as well (five nodes, C3 fixed), a direct test of the printed B3 on helium.
 
 Run:  python helium/checks/w3c/he_pl3_tail.py [OUTPUT_FILE]
 """
@@ -75,6 +76,32 @@ def fit_b(rows, win, C):
     return mp.lu_solve(M, y)
 
 
+def own_a3(path=None):
+    """{omega_psi: A3(psi)} from he_a3_own_output.txt (the last value printed for each omega_psi, the highest quadrature
+    order; the run without the partition is skipped)."""
+    path = path or os.path.join(HERE, "he_a3_own_output.txt")
+    out, om = {}, None
+    for line in open(path, encoding="utf-8"):
+        m = re.match(r"omega_psi (\d+)\s+E ", line)
+        if m:
+            om = int(m.group(1))
+        m = re.match(r"\s+A3\(psi\) (\S+)\s+\(T part .*\)\s*$", line)
+        if m and om is not None and "no partition" not in line:
+            out[om] = mp.mpf(m.group(1))
+    return out
+
+
+def fit_d(rows, win, A, B, C):
+    """D3, E, F on three nodes with A3, B3 and C3 fixed."""
+    funcs = [lambda k: 1 / k, lambda k: mp.log(k) / k ** 1.5, lambda k: 1 / k ** 1.5]
+    M = mp.matrix([[f(mp.mpf(k)) for f in funcs] for k in win])
+    y = mp.matrix([rows[k] - A - B / mp.sqrt(k) - C * mp.log(k) / k for k in win])
+    return mp.lu_solve(M, y)
+
+
+WINDOWS_D = [[256, 362, 512], [512, 724, 1024], [1024, 1448, 2048], [2048, 2896, 4096], [4096, 5793, 8192],
+             [8192, 11585, 16384], [16384, 23170, 32768], [23170, 32768, 46341]]
+
 WINDOWS_B = [[512, 724, 1024, 1448, 2048], [1024, 1448, 2048, 2896, 4096], [2048, 2896, 4096, 5793, 8192],
              [4096, 5793, 8192, 11585, 16384], [8192, 11585, 16384, 23170, 32768]]
 
@@ -98,6 +125,12 @@ def main(path):
             x0 = fit(rows, w, B0, C0)
             print(f"  {str(w):30s}  {mp.nstr(x1[0], 10):>18s}  {mp.nstr(x1[1], 8):>10s}  {mp.nstr(x0[0], 10):>18s}  "
                   f"{mp.nstr(x0[1], 8):>10s}")
+        a3own = own_a3().get(om)
+        if a3own is not None:
+            print(f"  A3 fixed at psi's own {mp.nstr(a3own, 12)} (he_a3_own_output.txt), B3 and C3 of psi: D3, E, F on three nodes:")
+            for w in [w for w in WINDOWS_D if all(k in rows for k in w)]:
+                x = fit_d(rows, w, a3own, B0 * (1 + rho), C0 * (1 + rho))
+                print(f"  {str(w):24s}  D3 {mp.nstr(x[0], 10):>14s}  E {mp.nstr(x[1], 8):>12s}  F {mp.nstr(x[2], 8):>12s}")
         print("  B3 free (C3 of psi fixed; A3, B3, D3, E, F on five nodes):")
         for w in [w for w in WINDOWS_B if all(k in rows for k in w)]:
             x = fit_b(rows, w, C0 * (1 + rho))

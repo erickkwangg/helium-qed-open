@@ -2118,3 +2118,11 @@ otherwise; the bases are ω_D = ω_P = 5.
   at ω_ψ = 6: the residual of ψ, shrinking. **So rule HE-E3 can subtract A₃(ψ) from this quadrature**: its order
   dependence is 10⁻¹², far below the 10⁻⁷ the k integral to 10⁴ needs; it is still an estimate (double precision, not
   interval arithmetic). With A₃(ψ) fixed, the fits of D₃ can be redone with one fewer unknown.
+- **D₃ with A₃(ψ) fixed** (`he_pl3_tail.py`'s second table, after the item above; D₃, E, F on three neighbouring k,
+  B₃ and C₃ of ψ fixed): D₃ = 1 191.3, 1 191.0, 1 194.0 on the windows from k = 256 to 2 048 at ω_ψ = 5, and 1 188.2,
+  1 185.9, 1 186.5 at ω_ψ = 6. From k ≈ 4 × 10³ on the fitted D₃ climbs (1 202, 1 219, 1 251, … at ω_ψ = 5) and E, F
+  grow by orders of magnitude: with the constant pinned, the rows show a basis error there that the free-A₃ fits had
+  absorbed into A₃ (their 3 to 6 × 10⁻⁴ bias). So `densex` follows kR/10 to its large-k form up to about 2 × 10³ at the
+  level D₃ needs, and a rule for E_L3 will need the rows' error above that measured, for example by the ladder's reach
+  as in rule HE-E2. D₃ ≈ 1 190 ± 5 is a first estimate for the comparison with appendix C's D₃ under section 12's two
+  readings.
