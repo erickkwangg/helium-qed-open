@@ -795,7 +795,7 @@ estimate on a finite basis unless called exact.
 ## 15. Run 7: a steep basis that follows P_L2 of 2³S past k = 10³, and ψ's own B and D (blind; pointwise, no integral over k, no value of E_L2)
 
 Code `he_pl2_ladder.py` (bases, diagnostics and fits in its docstring), output `he_pl2_ladder_output.txt`, tests
-`tests/test_w3c_he_ladder.py` (10, about 2 s). Run 7 is blind to the lead (section 0). ψ is section 13's (R3c's single pair
+`tests/test_w3c_he_ladder.py` (11, about 2 s). Run 7 is blind to the lead (section 0). ψ is section 13's (R3c's single pair
 (5/2, 4/5), shared solver). Everything below is an estimate on a finite basis unless called exact. No integral over k
 was formed.
 
@@ -851,6 +851,8 @@ was formed.
   | 3 | 0.013 53 | 13.01 | 10.98 | 8.06 |
   | 4 | −0.001 25 | −2.16 | −3.89 | −6.62 |
   | 5 | 0.000 18 | 0.25 | −1.40 | −4.02 |
+  | 3, half ladder | 0.013 53 | 13.24 | 12.97 | 12.69 |
+  | 4, half ladder | −0.001 25 | −1.94 | −1.97 | −2.16 |
   | 5, half ladder | 0.000 18 | 0.45 | 0.41 | 0.26 |
 
   Each window has its own bias: the next terms at its low end, the basis's deficit at its high end (a deficit of 10⁻⁴ at
@@ -860,8 +862,9 @@ was formed.
   fits cannot separate. This matters for the rule: an error δD in the subtracted D moves the k integral by δD ln K. At
   ω = 6, 7, 8 (ρ = −1.6 × 10⁻⁵, 1.1 × 10⁻⁵, 2.2 × 10⁻⁶), δD would be up to about 0.03, 0.02 and 0.004 if it scales
   like this, or 0.3, 0.2 and 0.05 in I₂ at K = 10⁵. That is too much to leave out of u, and too uncertain to correct by a fit.
-  On the half ladder (last row) the high windows lose most of their bias, and the three agree to 0.2: at ω = 5, ψ's own
-  D lies about 0.3 to 0.45 above the formula's, against the 0.2 to 0.3 that 10³ρ to 2 × 10³ρ would give.
+  On the half ladder (last three rows) the windows lose most of their bias and agree to 0.55, 0.22 and 0.19: ψ's own D
+  lies about 13.0, −2.0 and 0.37 from the formula's at ω = 3, 4, 5 (means of the windows), that is 960ρ, 1620ρ and
+  2020ρ. These three are the helium targets for a derivation of ψ's own D.
 - **The one-electron model shows the same** (`hyd_cusp_d.py`, output `hyd_cusp_d_output.txt`; trial e^(−cr) in −Z/r on
   the 96-function ladder, A, B, C the trial's own, D fitted on k = 10³ to 10⁷). At c = Z = 1 the rows' D agrees with
   appendix B's formula to 8 × 10⁻⁶. At c ≠ Z it does not: with ρ = c²/Z² − 1, D − D_f = 0.147, −0.136, 2.10 and −0.575

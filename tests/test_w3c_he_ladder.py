@@ -151,3 +151,17 @@ def test_second_order_coefficient_of_an_s_state_at_the_nucleus():
     lhs = sp.expand(-(sp.diff(R, r, 2) + 2 * sp.diff(R, r) / r) / 2 - Z * R / r - E * R)
     assert sp.simplify(lhs.coeff(r, -1)) == 0                      # the cusp: the 1/r terms cancel for slope -Z
     assert sp.solve(lhs.coeff(r, 0), a2) == [(Z ** 2 - E) / 3]
+
+
+def test_stored_half_ladder_d_fits_agree_across_windows():
+    """On the half ladder, psi's own D (A2(psi), B(psi), C(psi) fixed) agrees across the three windows to 0.6 at
+    omega_psi = 3, 4, 5, and D - D2 changes sign with rho between omega_psi = 3 and 4."""
+    import re
+    text = open(OUT).read()
+    means = {}
+    for om in (3, 4, 5):
+        blk = _block(text, f"ladder half steep degree 4 max_a 1 max_c 1 xb -1: N 720; psi omega {om} ")
+        dd = [float(x) for x in re.findall(r"D fit k \S+ with A2\(psi\), B\(psi\), C\(psi\): D \S+\s+D - D2 (\S+)", blk)]
+        assert len(dd) == 3 and max(dd) - min(dd) < 0.6
+        means[om] = sum(dd) / 3
+    assert means[3] > 12 and -2.5 < means[4] < -1.5 and 0 < means[5] < 1
