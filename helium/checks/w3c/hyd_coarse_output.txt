@@ -1,0 +1,35 @@
+W3c run 12: run 11's helium finding about x1/r1 functions, posed in the one-electron model (no helium number).
+
+Run 11 (NOTES.md section 19) added 12 x1/r1 functions (constant times r1-hat at nucleus 1, zeta = 3 and 6 for Z = 2)
+to the helium 3Po ladders. On the ratio-2 ladder they cut the error at k <= 300 by 20 to 100 times, but from k = 100 on
+the error grew about like k with the other sign (an overshoot), and the basis's own k -> infinity limit moved above the
+exact one by about 12/kappa_max. On the ratio-sqrt(2) ladder the overshoot at 1e4 was about 100 times smaller. Run 11's
+reading: the steep functions must cancel the new functions' constant between r ~ 1/sqrt(2k) and 1/zeta, which a coarse
+ladder does poorly. Section 19 proposed a ladder of zeta for the new functions as the remedy.
+
+Here the same question in the l = 1 channel of hyd_adjoint.py (exact closed-form matrix elements, 1s, Z = 1), where the
+exact rows are known to far better than the effects in question: the reference is run 10's full 96-function ladder plus
+four a = 0 functions (zeta = 0.5, 1, 2, 4; it holds p phi exactly). Its own error is not measured here; in run 10 the
+truncated ladders with the same four functions agreed with each other to about 1e-19 at k = 100 and 1e-17 at 1e6, so rows
+below that are not resolved.
+Ladders, each with r^1 and r^2 per zeta (the one-electron form of the helium ladders' x1 r1^a, a = 0, 1), zeta from
+1/8 to kappa_max = 4096: 'coarse' (ratio 2) and 'half' (ratio sqrt 2). Added a = 0 functions r^0 exp(-zeta r):
+'two' (zeta = 1.5 and 3, the helium choice scaled to Z = 1; neither holds p phi exactly), and 'ladder' (zeta = 1.5 2^j
+up to kappa_max). Printed: k P_N(k) - k P_ref(k) at k = 10 to 1e6, and the basis's own limit minus 5/2. Every number
+is an estimate on a finite basis (mpmath, 80 digits); none is a helium number.
+
+ ladder   a = 0    N  limit - 5/2       k = 10      k = 100     k = 1000    k = 10000   k = 100000  k = 1000000
+ coarse    none   32    -0.000431     -8.48e-8     -1.82e-7      -4.2e-7     -1.11e-6     -3.24e-6     -1.01e-5
+ coarse     two   34    -0.000355     2.89e-10     -3.58e-9      -1.7e-8     -1.52e-7     -1.58e-6     -1.19e-5
+ coarse  ladder   44     -1.85e-5     6.37e-12     5.45e-12     5.13e-12     4.79e-12     5.36e-12     7.39e-12
+   half    none   62    -0.000188    -9.97e-14    -3.16e-13    -9.85e-13    -3.09e-12    -9.76e-12    -3.13e-11
+   half     two   64    -1.38e-10      1.5e-19    -6.26e-20    -1.04e-18    -6.55e-18    -5.01e-17    -4.52e-16
+   half  ladder   74    -5.66e-11     6.16e-20     1.63e-19     4.56e-19     1.19e-18     1.58e-18    -1.64e-17
+
+the same rows divided by sqrt(k):
+ coarse    none   32                  -2.68e-8     -1.82e-8     -1.33e-8     -1.11e-8     -1.03e-8     -1.01e-8
+ coarse     two   34                  9.15e-11    -3.58e-10    -5.39e-10     -1.52e-9     -4.99e-9     -1.19e-8
+ coarse  ladder   44                  2.01e-12     5.45e-13     1.62e-13     4.79e-14      1.7e-14     7.39e-15
+   half    none   62                 -3.15e-14    -3.16e-14    -3.12e-14    -3.09e-14    -3.09e-14    -3.13e-14
+   half     two   64                  4.75e-20    -6.26e-21    -3.29e-20    -6.55e-20    -1.58e-19    -4.52e-19
+   half  ladder   74                  1.95e-20     1.63e-20     1.44e-20     1.19e-20     4.99e-21    -1.64e-20
