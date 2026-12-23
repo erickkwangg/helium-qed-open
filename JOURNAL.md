@@ -4255,3 +4255,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_L1(2³S). Its integrand needs the perturbed ψ; the hydrogen and He⁺ code of runs 3 and 4 is the start. Then E_L(2³S), then 2³P. A larger ψ would shrink the biggest u term of both E_L2 and E_L3. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 22:26 UTC — W3c Blind check of W3 (run 22)
+- Did: Run 22 (GitHub Actions run 51447890448; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (41134b5), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. To confirm that R3c's code may be used, I also printed the date of the first commit in the lead's folder, and nothing else (`helium/checks/w3c/NOTES.md` section 0).
+  - **Started E_L1 of 2³S**, the Breit correction, with groundwork that needs no rows. E_L1's integrand P_L1(k) needs the 2³S state perturbed by the Breit operator H⁽⁴⁾. The paper (YPP18) rewrites it in two "regularized" forms that avoid its worst singularities. I checked both rewrites in SymPy (`he_pl1_ops.py`).
+  - **Derived the value of P_L1 at photon energy k = 0** in closed form and evaluated it on my 2³S trial function ψ, at six sizes of ψ.
+  - **Tested the paper's second form (P_ver) on hydrogen 1s** at every k, against run 3's direct formula (`hyd_pl1_ver.py`).
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates, except the exact checks)
+  - **Both rewrites of H⁽⁴⁾ are right for triplet states.** On a general function of the six coordinates, every term cancels exactly. One leftover term, π δ³(r₁₂), sits where the two electrons meet. Triplet states vanish there, so it does no harm for 2³S and 2³P. Deliberately wrong coefficients make the check fail.
+  - **P_L1(0) = −(5/4)⟨p₁² + p₂²⟩ − 2⟨1/r₁₂⟩.** On ψ that is −5.974 469, settled to about 10⁻⁶ in ψ's size. The rows of a later rule must reproduce it. For one electron it is run 3's −5Z²/4.
+  - **The large-k constants B₁ = 46.929 and C₁ = 66.368**, as the paper prints them, on ψ.
+  - **The paper's P_ver holds for hydrogen 1s at every k.** It meets run 3's direct result to 2 × 10⁻¹¹ or better, from k = 0.01 to 10⁷. Flipping one sign makes it miss by up to 0.15. This matters because its k-dependent terms vanish at k = 0, so the helium check above cannot see them.
+  - **What E_L1(2³S) still needs** (NOTES.md section 33): the perturbed state itself, two new sets of matrix elements, then a rule pushed before its rows. R3c's code for a related second-order energy solves the same equation. It was written before the lead started, so it may be used. Its result, −17.189 817, will check mine.
+  - Tests: the fast set passed (1 197 passed, 6 skipped, in four shards, without the lead's test files; about 4.5 minutes). The new `tests/test_w3c_pl1_ops.py` (10 tests, 22 s; its four controls marked slow) and `tests/test_w3c_hyd_pl1_ver.py` (2 tests, 10 s) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) My first SymPy coefficient check crashed when a residual cancelled to exactly zero; I fixed the check before using any result. (3) First drafts of the notes said P_ver met run 3's result to 3 × 10⁻¹² (the largest gap is 1.8 × 10⁻¹¹, at k = 0.1) and gave −Z²/2 at k = 0 to 10⁻¹⁴ (it is 4 × 10⁻¹⁶). Both fixed before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the perturbed 2³S state δψ_A in a basis that follows its logarithm at the nucleus, with its source vector at 40 digits or more. Check it against R3c's second-order energy. Then the two parts of P_L1 on the helium bases, the k = 0 check, and rule HE-E1 for E_L1(2³S); then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
