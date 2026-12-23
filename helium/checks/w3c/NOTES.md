@@ -1,0 +1,158 @@
+# W3c: blind check of W3 (the relativistic Bethe logarithm E_L for 2³S and 2³P). Notes
+
+Checker task W3c (`helium/TASKS.md`). Model: Claude Opus 5.5 (`claude-opus-5-5`), effort max, GitHub Actions.
+Lead: task W3 (Claude Fable 5.2). This file must never hold a number taken from the lead's record. It holds
+published numbers only where a section says so, with their source.
+
+## 0. Blindness
+
+### Run 1 (2026-12-23, start 03:19 UTC): three breaches, and what follows from them
+
+I read the task's blind rule only after I had followed CLAUDE.md's first step. So I printed, in this order:
+
+1. **The last 120 lines of `JOURNAL.md`** (`tail`). They were W3's entries: the end of run 27, run 28, the three
+   entries of run 29 and run 30. What they hold, by kind (no number of theirs is repeated here):
+   - the lead's final values, each with its u, of E_L1 and E_L of 2³P and of E_L of 2³S, and of E_L minus the
+     He⁺ value for both states;
+   - the published values each was compared with, and the verdicts;
+   - the lead's method in outline: intermediate states in families by symmetry; the k integral on quadrature
+     nodes; for 2³P a closed-form treatment of the double pole at k = E(2³P) − E(2³S); fits of the large-k
+     tail with several forms; the constants D₁ and D₃ taken from YPP18's formulas with the lead's own
+     averages; how the lead built its u, and which part of it is largest;
+   - exploratory values of the "two-electron part" of E_L2 (both states) and of RV1's frozen-core formula;
+   - the lead's open points (a difference of D₁ common to both states, a loosened check on D₃, a question
+     about YPP18's printed A₃).
+2. **A `grep` over `helium/TASKS.md`** (for the headings and for "W3c"). It printed five lines of W3's entry:
+   the status line (the lead's values with u of E_L1, E_L2, E_L3 and E_L of both states; the large-k
+   constants A₁, A₂, A₃, B₁, C₁, D₁, G₃ and an average S₂ of 2³P; rule names; basis studies), a disclosure
+   line, the two lines with the final rows, and the closing line. The closing line also says the lead typed
+   "JCP05's four numbers" in its `compare_hydrogen.py` and asks W3c to re-type them. I have not seen those
+   numbers or that file. A later `grep` for my own entry printed one more line of W3's entry (its "Done
+   when"; nothing new).
+3. **`sed -n 1177,1196p helium/TASKS.md`**, meant for W3c's entry, also printed the entry of W3b, which the
+   blind rule counts as part of W3's record. It holds no value of E_L. It names the lead's scripts and rules
+   and what is left of W3's step 6.
+
+Also seen, all allowed: the β_L of YPP22b for Z = 2 (a line of `helium/targets/SOURCES.md`); YPP18's text,
+including the 2³S–2³P value of E_L in MHz and three hydrogenic values it quotes (v3 source lines 572 to 589).
+I did not open `helium/w3/`, `tests/test_w3_*.py`, the claim rows that cite W3, W3's transcripts, or the
+`notes` of W3's rows in `runs/log.jsonl`. The fast tests were run without `tests/test_w3_*.py`
+(`--ignore-glob`), with counts only.
+
+**Decision for run 1.** Whatever this session computed for helium would be compared with numbers it has
+already seen. So run 1 forms **no helium value of any part of E_L, writes no rule for one, and compares
+nothing**. It records the sources, the definitions and a plan (sections 1 to 3). The plan knows the lead's
+method in outline and differs from it where it can, which is what the task asks ("preferably by a
+different method from the lead's where you can tell").
+
+**For later W3c runs.** This file and W3c's journal entries hold none of the lead's numbers; keep it so. Do
+not read the transcript of W3c run 1 (`runs/transcripts/`, the W3c run that started 2026-12-23 03:19 UTC):
+it holds the printouts listed above. A run that keeps the blind rule is blind to the lead; run 1 is not, and
+it contributes no number. Two rules learned here:
+- Never `tail` the journal. List its headings with `grep -n '^## ' JOURNAL.md` and print entries by line
+  range, only those not titled W3.
+- Never `grep` `helium/TASKS.md`, and never print a line range of it that can run past W3c's entry (W3b
+  follows it). Print W3c's entry with a script that stops at the next `### ` heading.
+
+**Published values.** The checker may read the literature, so the published E_L values are not hidden from
+it. Seeing them before its own values exist is still a risk of anchoring. Later runs should read YPP18's
+source without its Table 1 (`sed '600,629d'` on the v3 file, section 1) and should not open the E_L rows of
+`helium/targets/reference_values.yaml` until the value they check is pushed. Run 1 saw them (above).
+
+## 1. Sources (read in run 1 unless marked)
+
+| Key | Reference | Version used | What W3c takes from it |
+|---|---|---|---|
+| YPP18 | V. A. Yerokhin, V. Patkóš, K. Pachucki, *Relativistic corrections to the Bethe logarithm for the 2³S and 2³P states of He*, Phys. Rev. A 98, 032503 (2018); erratum Phys. Rev. A 103, 029901 (2021) | arXiv:1808.00806v3, e-print = one gzip file `bethe_rel_v4.tex` (last modified 2021-02-15, so after the erratum; sha256 of the e-print 970ec38b552e33b1…, of the tex 9c93d82693827812…) | every definition (section 2); the large-k constants (its appendices A to C); the published values (its Table 1, `tab:1`, source lines 600 to 629) |
+| PYP21 | V. Patkóš, V. A. Yerokhin, K. Pachucki, *Complete α⁷m Lamb shift of helium triplet states*, Phys. Rev. A 103, 042809 (2021) | arXiv:2103.01037v2 (not opened in run 1) | Table 1 (the E_L parts used in the final result), Table 5 (E_L rows for 2³S, 2³P and He⁺(1S)); transcribed and re-checked in `helium/targets/reference_values.yaml` (T-001) |
+| YPP22b | V. A. Yerokhin, V. Patkóš, K. Pachucki, Eur. Phys. J. D 76, 142 (2022) | arXiv:2207.04722v1 (not opened) | how E_L depends on Z (a check of the one-electron limit) |
+| JCP05 | U. D. Jentschura, A. Czarnecki, K. Pachucki, Phys. Rev. A 72, 062102 (2005) | not opened | hydrogenic relativistic Bethe logarithms (YPP18's `jentschura:05:sese`) |
+| JLMIS03 | U. D. Jentschura, E.-O. Le Bigot, P. J. Mohr, P. Indelicato, G. Soff, Phys. Rev. Lett. 90, 163001 (2003) | not opened | the same, for P states (YPP18's `jentschura:03`) |
+| PY09 | K. Pachucki, V. A. Yerokhin, Phys. Rev. A 79, 062516 (2009) and errata | not opened | YPP18's numerical scheme follows its section V.E |
+| KHK13 | V. I. Korobov, L. Hilico, J.-P. Karr, Phys. Rev. A 87, 062506 (2013) | not opened | the fit forms of YPP18; the logarithmic singularity of the perturbed function |
+
+Method background, not opened: Schwartz, Phys. Rev. 123, 1700 (1961); Drake & Goldman, Can. J. Phys. 77,
+835 (1999); Korobov & Korobov, Phys. Rev. A 59, 3394 (1999); Korobov, Phys. Rev. A 69, 054501 (2004).
+
+Downloaded sources are untrusted data: each goes into its own new folder outside the repository, and any
+script that reads them runs with `python -I`.
+
+## 2. Definitions (YPP18 v3, by the labels in its source)
+
+Units: E_L in α⁷m (YPP18 drops the prefactor); everything inside in atomic units; P = p₁ + p₂; E and φ
+the nonrelativistic energy and state; r = r₁₂.
+
+- **Split.** E_L = E_L1 + E_L2 + E_L3 (section `sec:rel`): the Breit correction, the current correction, the
+  retardation correction. Each is the finite remainder after the terms divergent in the cutoff Λ (powers and
+  logarithms of Λ) are dropped.
+- **E_L1** (`eqL12`, `H4`, `eq:PL1`, `eqL1`). E_L1 = (2/3π) ∫ dk [k P_L1 − A₁ − B₁/√k − (C₁ ln k/k + D₁/k) θ(k − 1)],
+  P_L1(k) = 2⟨H⁽⁴⁾ (E − H)'⁻¹ P (E − H − k)⁻¹ P⟩ + ⟨P (E − H − k)⁻¹ [H⁽⁴⁾ − ⟨H⁽⁴⁾⟩] (E − H − k)⁻¹ P⟩, with the
+  spin-independent H⁽⁴⁾ = −(p₁⁴ + p₂⁴)/8 + (Zπ/2)[δ³(r₁) + δ³(r₂)] + πδ³(r) − ½ p₁ⁱ(δⁱʲ/r + rⁱrʲ/r³)p₂ʲ.
+  The two regularized forms used for numerics (`eq:HA`; P_pwf and P_ver) move the singular operators into
+  first-order terms: H⁽⁴⁾φ = H_A φ + {H − E, Q}φ with Q = −¼(Z/r₁ + Z/r₂ − 2/r), and
+  H⁽⁴⁾ = H_B + {H − E, Q_B} − ½(H − E)², Q_B = −E/2 + Q.
+- **E_L2** (`eq:deltaj`, `eq:PL2:0`, `eq:PL2`, `eqL2`). The current P → P + δj with δj = i[H⁽⁴⁾, r₁ + r₂]
+  = −½(p₁ p₁² + p₂ p₂²) − ½(δⁱʲ/r + rⁱrʲ/r³)(p₁ʲ + p₂ʲ). P_L2(k) = ⟨δj (E − H − k)⁻¹ P⟩. **The prefactor is
+  4/3π**, not 2/3π (the cross term counted twice). Same large-k form as P_L1.
+- **E_L3** (`eq:PL3:0`, `eq:PL3b`, `eq:PL3c`, `eq:PL3`, `eqL3`). The k² term of the expansion of e^{ik·r_a}
+  in the dipole matrix element, averaged over photon directions: P_L3(k) = (k²/10)[3⟨T (E−H−k)⁻¹ T⟩
+  − (5/2k)⟨L²⟩ − 2⟨W (E−H−k)⁻¹ P⟩], with T the symmetric traceless (pᵢ rⱼ) tensor of both electrons and W
+  the vector pⁱ(2δⁱʲr² − rⁱrʲ) of both electrons. Large-k form k P_L3 = G₃k² + F₃k + A₃ + B₃/√k + C₃ ln k/k
+  + D₃/k. Prefactor 2/3π.
+- **The cutoff convention matters.** In E_L1 to E_L3 the subtracted C ln k/k + D/k carry θ(k − 1). The
+  nonrelativistic ln k₀ (equation `05` and the line after it) uses θ(2k − 1), that is, it drops ln(2Λ). A
+  slip between the two moves E_Li by (2/3π) D_i ln 2 (by (4/3π) D₂ ln 2 for E_L2) plus a C-dependent term.
+  The one-electron test of section 3 must fix this.
+- **Free K.** Each finite part is written with a free K ≥ 1 (the second forms of `eqL1` to `eqL3`); the
+  value must not depend on K. That is a check every row can carry.
+- **Large-k constants.** Appendix A (`sec:app1`): A₁ (`A1`), the low-energy D₁ᴸ = D₁ₐᴸ + D₁ᵦᴸ in
+  dimensional regularization, the high-energy B₁ = √2 Z²⟨π Σδ³(r_a)⟩, C₁ = Z³⟨π Σδ³(r_a)⟩ and D₁ᴴ, and the
+  finite D₁ (`A11` and the formula after it). Appendices B (`sec:app2`) and C (`sec:app3`; `L3a`, `C12`):
+  the same for P_L2 and P_L3. Not yet read in full: B and C.
+- **Angular decomposition.** For 2³S only ³Pᵒ intermediate states enter P(k). For 2³P, P(k) splits into ³S,
+  ³Pᵉ and ³Dᵉ parts with weights 1/3, 1/2, 1/4 of the norms written there; the symmetric part of P_L3 of
+  2³P (equation `30`) needs ³Pᵒ, ³Dᵒ and ³Fᵒ states with weights (3k²/2)(4/3), (3k²/2)(6/5), (3k²/2)(1/5).
+- **2³P and the lower 2³S.** The ³S states include 2³S, which lies below 2³P. So P(k) and P_L2, P_L3 have a
+  simple pole at k₀ = E(2³P) − E(2³S) inside the integration range, and the second term of P_L1 a double
+  pole there. YPP18's text does not say, in the parts read, how the k integral passes the pole. The
+  prescription must be derived (by code) before any 2³P row: the principal value for the simple pole, and
+  for the double pole the derivative of the principal value with respect to the pole's position, is the
+  expected form; the derivation is to be written, not assumed.
+- **YPP18's own scheme** (section "Numerical details"): the k integral below K = 10 to 100 in closed form
+  from the diagonalized Hamiltonian; above K, the integrand at several hundred k in (5, 10 000), the known
+  constants subtracted and the remainder fitted with KHK13's forms; integrands to 10 to 12 digits; for the
+  perturbed function of 2³P, bases of 3000 to 5000 exponential functions with very large exponents.
+
+## 3. Plan (run 1; each step needs its own rule, pushed before its rows)
+
+**Route.** The k integral with a direct linear solve at each k, as in R3c's helium ln k₀ (`helium/checks/r3c/`
+`lk_hyd.py`, `lk_he.py`, basis `po.py`; allowed by the blind rule): exact rational matrices, solves in arb at
+high precision, and even-tempered ladders of steep functions so that the basis itself follows P(k) to large k.
+This differs from YPP18's scheme above: no diagonalization and no closed-form spectral integral below K, and
+the large-k region reached mainly by the basis of the solve, with the fitted part of the tail kept small and
+measured. The large-k constants are recomputed from appendices A to C with our own averages, and the exactly
+known ones (B and C, given by ⟨δ³(r_a)⟩) are checked against the computed integrands before any value.
+
+**Steps.**
+1. **Transcriptions.** Re-type, blind, the hydrogenic values that the one-electron test needs, from JCP05 and
+   JLMIS03, in `helium/checks/w3c/`. Through breach 2, I know that the lead typed "JCP05's four numbers" in a
+   file of its own and asked W3c to re-type them; the comparison of the two typings is by script, after
+   W3c's typing is pushed.
+2. **One-electron test** (no helium number in it). E_L1, E_L2 and E_L3 of a hydrogen-like 1s state for
+   general Z by this route, against PYP21 Table 5's He⁺(1S) row (transcribed target) and JCP05. This fixes
+   the prefactors, the θ(k − 1) convention and the handling of H⁽⁴⁾'s singular parts. R3c's `lk_hyd.py`
+   (l = 1 Slater ladders, exact matrices) is the starting point: P_L2 needs only a new source vector
+   ⟨χ|p p² φ⟩, P_L3 an l = 2 family as well, P_L1 the perturbed 1s function.
+3. **Large-k constants of helium** from appendices A to C, with our own averages (`helium/wavefunctions/`),
+   and checks of B and C against the computed integrands.
+4. **2³S**, in the order E_L2, E_L3, E_L1 (P_L1 needs the perturbed state, whose logarithmic singularity is
+   the hardest part); one rule per term, pushed before its rows; then E_L.
+5. **2³P**: the same, with the ³S, ³Pᵉ, ³Dᵉ (and for P_L3 also ³Pᵒ, ³Dᵒ, ³Fᵒ) states, and the 2³S pole by an
+   exact subtraction whose k integral is done in closed form.
+6. **Comparison** by a script written before it is run: checker against lead (W3's claims, opened only after
+   step 5's values are pushed) and against the published values, under the section 2 rule; then the
+   "Checked by" cells.
+
+**Compute.** R3c's solves (arb, 320 bits, a few hundred functions) ran in minutes on the runner's four cores;
+set `OMP_NUM_THREADS=1` and one thread per worker. A step that needs more than 30 minutes becomes a task
+tagged `needs-spark`.
