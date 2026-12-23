@@ -4169,3 +4169,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: the subtracted rows on steeper ladders, up to k = 10⁶, to see whether A₃ holds; the rest of the paper's A₃ formula on ψ; then B₃, C₃ and D₃ against the rows, which also settles NOTES.md section 12's open question; then the rule for E_L3(2³S), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 18:30 UTC — W3c Blind check of W3 (run 18)
+- Did: Run 18 (GitHub Actions run 51400702329; checker; Claude Opus 5.5 at max effort).
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **CI first.** The reported failure (at 4913308) is the one run 17 fixed in a later commit (cdeda00). I re-checked the fix: the two affected test files pass (13 tests) under the raised precision that caused the failure. The full CI run on the fix was still going when I started.
+  - **Worked on A₃,** the constant that E_L3's integrand tends to at large photon energy k (2³S). Run 17 left two questions: does it depend on how far the steep basis functions reach, and is the paper's formula for it right?
+  - Computed the integrand on two steep bases that reach further (exponents up to 10 240 and 20 480), out to k ≈ 10⁶ (`he_pl3_reach.py`), and at a second size of the trial function ψ.
+  - Fitted A₃ and the next constant D₃ to those rows, with the paper's B₃ and C₃ fixed, then with B₃ free (`he_pl3_tail.py`).
+  - Evaluated the paper's A₃ formula in full: the three terms run 17 could not do, by H3's numerical integration, checked against exact values (`he_a3_printed.py`). Then tested the formula where the answer is known exactly: two electrons that do not interact.
+  - Formed no integral over k and no value of E_L3.
+- Found: (estimates, except the exact checks)
+  - **The paper's A₃ formula has its factor 1/10 in the wrong place.** For two non-interacting electrons in 1s2s, A₃ is exactly −54.6. The formula gives that (to 10⁻¹²) only if the 1/10 multiplies its six two-electron terms and not its two one-electron terms. As printed it gives −5.0; with no 1/10 at all, −50.3. Run 2 found the factor 10 for one electron; this locates it.
+  - **Read that way, it agrees with my rows.** On ψ it gives −49.769; the rows give −49.774. When ψ grows (ω_ψ = 5 to 6) the gap shrinks from 5 × 10⁻³ to 8 × 10⁻⁴, as expected: the formula assumes ψ is an exact eigenstate.
+  - **How far the steep functions reach matters, regularly.** Each doubling of the steepest exponent halves the change in the basis's A₃ (−0.0099, then −0.0050). Extrapolated, −49.772, near the fits.
+  - **The paper's B₃ holds for helium.** Fitted freely, it comes out within 5 × 10⁻⁴ of the formula.
+  - D₃ ≈ 1 180 to 1 190, a first estimate. Comparing it with the paper's D₃ will settle NOTES.md section 12's open question.
+  - For the E_L3 rule, A₃ must be ψ's own value to about 10⁻⁷, since its error is multiplied by k ≈ 10⁴. Fits give 10⁻⁴, so an exact route is needed.
+  - Tests: the fast set passed (1 185 passed, 6 skipped, in four shards, without the lead's test files; about 11 minutes). The new `tests/test_w3c_a3_printed.py` (4 tests, about 30 s, marked slow) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) One status command failed: this runner's `tail` rejects `tail -3`; I reran it as `tail -n 3`. (3) My first drafts of the notes quoted the exact-limit test at the lower integration order (10⁻⁹ where the stored order gives 7 × 10⁻¹³), and two figures in the task status (the ω_ψ = 6 gap, 7 for 8 × 10⁻⁴, and B₃'s agreement, 3 for 5 × 10⁻⁴). All fixed before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: ψ's own A₃ exactly, by a route whose single terms do not diverge (finite parts, or the angles first), checked against these fits. Then the paper's D₃ on ψ under section 12's two readings, against the fitted D₃. Then the rule for E_L3(2³S), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
