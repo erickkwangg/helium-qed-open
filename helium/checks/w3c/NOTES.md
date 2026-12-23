@@ -380,7 +380,7 @@ sections 2, 3, 5, 12 and 22 to 24; W3c's own code (`he_el2_rows.py`, `he_el2.py`
 `d_own_of` of `he_own_d.py` and two lines of its output, the head of `tests/test_w3c_el2_rule.py`); the head of
 `tools/test_shards.py`; `CLAIMS.md`'s headings, table headers and largest claim ID (printed by a script that printed
 nothing else) and W3c's own row P-172; `PREREGISTRATION.md`'s headings and its section 2 (Uncertainties, Decision rule)
-and section 6; `git log` only with the path filter `-- helium/checks/w3c`. Not opened: `helium/w3/`,
+and section 6; the docstring and output of `tools/agent_preflight.py` (W3c is next); `git log` only with the path filter `-- helium/checks/w3c`. Not opened: `helium/w3/`,
 `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, the
 `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
 
@@ -1694,6 +1694,13 @@ g1 and g4, and `he_el2.py` run again prints the same numbers. Everything here is
     below run 10's 3.37 to 3.42 (F = 0, same ω_ψ, other rows and nodes).
   - Q0 (k < 1) agrees on all four ω_ψ = 5 bases to 10⁻⁹ and with x₁/r₁ to 7 × 10⁻⁸: below k = 1 the steep functions do
     not matter, as expected.
+- **A diagnostic after the rule's application, not part of it** (`he_el2_omega8.py`, output `he_el2_omega8_output.txt`;
+  rows `he_el2_rows/half_w8.json`: N 938, 1 181 new quadratures, not added to the committed cache; 406 s setup, 432 s
+  rows, largest radius 1.4 × 10⁻⁶²). The `half` ladder at ω_ψ = 8 gives I2 = 791.260 298 (g1 1.7 × 10⁻⁸, fit rms 0.067),
+  so Δ₈ = +0.143 in I2 (+0.061 in E_L2): inside u_ω = 0.761, by a factor 5. The steps keep alternating, +2.23, −0.38,
+  +0.14, but the ratio grows from −0.17 to −0.38, so ω converges more slowly than Δ₇/Δ₆ suggested. If −0.38 held, the
+  `half` ladder's limit in ω would lie 0.10 above its ω_ψ = 7 value in I2, 0.04 in E_L2 (a reading). The rule's value
+  and u stand as printed; nothing here changes them.
 - **Not covered:** E_L1 and E_L3 of 2³S, E_L of 2³S, all of 2³P. No comparison with W3 or with any published value was
   made; that is the task's last step, by a script written before it is run, after all of the checker's values are
   pushed.

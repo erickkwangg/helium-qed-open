@@ -1,0 +1,9 @@
+# python helium/checks/w3c/he_el2_omega8.py   (W3c run 15, 2026-12-23, GitHub Actions run 51362548134; a diagnostic after rule HE-E2's one application, not part of the rule)
+diagnostic, not rule HE-E2: the half ladder at omega_psi 5 to 8 (estimates; I2 in the units of the k integral)
+  omega_psi 5: N 720  Q0 335.237408963  Q12 450.733526732  T 3.30163  I2 789.272565736  (fit rms 0.121; g1 5.8e-5; largest radius 1.7e-61)
+  omega_psi 6: N 776  Q0 335.155500343  Q12 452.971267418  T 3.3708023  I2 791.497570074  (fit rms 0.137; g1 2.5e-6; largest radius 1.2e-61)
+  omega_psi 7: N 848  Q0 335.165412234  Q12 452.544804376  T 3.40689  I2 791.117106594  (fit rms 0.084; g1 2.4e-7; largest radius 3.1e-62)
+  omega_psi 8: N 938  Q0 335.162094416  Q12 452.666298292  T 3.4319048  I2 791.260297528  (fit rms 0.0667; g1 1.7e-8; largest radius 1.4e-62)
+  steps in I2: Delta_6 2.225, Delta_7 -0.380463, Delta_8 0.143191;  ratios Delta_7/Delta_6 -0.171, Delta_8/Delta_7 -0.376
+  rule HE-E2's u_omega = 2|Delta_7| = 0.7609 in I2; |Delta_8| = 0.1432 (inside it)
+  the rule's omega correction I2[7] - I2[5] = 1.8445409; with omega 8, I2[8] - I2[5] = 1.9877318 (in E_L2 the difference is 0.06077)

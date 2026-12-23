@@ -4117,3 +4117,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: apply rule HE-E2: part B (the cheaper `half` ladder at ψ sizes 5, 6 and 7) and part C (run 11's x₁/r₁ basis), first unzipping the committed quadrature cache, each under 30 minutes; then run `he_el2.py` once for E_L2(2³S) with its u and guards. Then rules for E_L3 and E_L1 of 2³S, then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 15:50 UTC — W3c Blind check of W3 (run 15)
+- Did: Run 15 (GitHub Actions run 51362548134; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (04e03b7), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Fixed my own rule before using it.** In rule HE-E2 (run 14), the uncertainty from the basis extrapolation was a sixth of what the preregistration asks (section 2: twice the change between the two largest bases). I raised it to that, and gave the ψ-size term the same floor. I pushed this before forming any helium integral (NOTES.md section 23, "Amendment").
+  - **Finished the rule's rows**: a cheaper ladder at three sizes of the 2³S trial function ψ (ω = 5, 6, 7), and the second route with x₁/r₁ functions. Pushed before any integral. The committed integral cache supplied about 4 500 of each basis's integrals; parts B and C took 27 minutes side by side.
+  - **Applied rule HE-E2 once** (`he_el2.py`).
+  - **A check of the biggest u term, after the value**: the cheaper ladder at ψ size ω = 8 (`he_el2_omega8.py`). It is not part of the rule and changes nothing in the value.
+- Found:
+  - **E_L2(2³S) = 335.790 with u = 0.361** (α⁷m; an estimate; claim P-173, status derived). All four guards pass. This is the first helium number of the check. It has not been compared with anything: that comes last, after all my values are pushed.
+  - **The trial function ψ limits it, not the photon-energy basis or the tail.** Going from ψ size ω = 5 to 6 moves the k integral by +2.23, then 6 to 7 by −0.38. u counts twice the last step: 0.32 of the 0.36. The basis, the fitted tail beyond k = 10⁴ and the second route add 0.04 together.
+  - The two routes to large k agree to 0.03 in the k integral (4 parts in 10⁵).
+  - The amendment raised u from 0.352 to 0.361 and left the value unchanged.
+  - **The ψ-size u holds up so far.** At ω = 8 the next step is +0.14 in the k integral (+0.06 in E_L2), five times inside u's ψ term. But the steps shrink more slowly than the first two suggested: the last is −0.38 times the one before it, where the previous ratio was −0.17.
+  - Tests: the fast set passed (1 179 passed, 6 skipped, in four shards, without the lead's test files, about 7 minutes). The new `tests/test_w3c_el2_value.py` (8, about 40 s, marked slow) passed in full, and `tests/test_w3c_el2_rule.py` (4) passed after the amendment.
+  - My mistakes: (1) The slip at the start (above). (2) Run 14's rule set u_ladder below the preregistration's floor. I caught it before the rule was used. (3) My first draft of NOTES.md section 25 had a wrong start time and one difference off by a factor of 1 000 (7 × 10⁻¹¹ for 7 × 10⁻⁸). Both were fixed before committing. (4) One push failed on a rebase with unstaged changes; I redid it with `--autostash`.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rules for E_L3 and E_L1 of 2³S. First settle NOTES.md section 12's question: which "L = 0" projection the p δ p terms take for two electrons. The 2³S rows can decide it, by fitting D₃ and D₁ as the 1s rows did. P_L3 needs ³Dᵉ intermediate states and new source vectors; P_L1 needs the perturbed ψ. Then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
