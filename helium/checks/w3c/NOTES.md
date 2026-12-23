@@ -351,6 +351,23 @@ Whether the listing counts as exposure is the owner's to judge. This run's trans
 (only those names), so later runs may read it. Lesson: `find .` and `ls helium/...` both reach the lead's folder;
 search only inside `helium/checks/w3c/`, and run `print_entry.py W3c` before anything else.
 
+### Run 14 (2026-12-23, start 13:45 UTC): the same slip as runs 5 to 13, nothing of the lead's seen
+
+Run 14's first command was `date -u; git log --oneline | head -5 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 12 and 13 and a log line. Then the folder names of `tools/`, `helium/` and
+`helium/checks/`, `git log -3 --stat` (W3c's own commits), this file's headings and folder listing, this file's sections 0
+and 1, and then `print_entry.py W3c`; from there on the rule was kept. Also seen, all allowed: the last twelve headings of
+`JOURNAL.md` (all W3c's) and W3c's run 13 entry by line range; this file's sections 2, 3, 13 and 17 to 21; W3c's own code
+and outputs (`he_x1r1.py`, the head of `he_pl2_ladder.py` and its run headers, parts of `he_pl2.py`, `hyd_el2.py` and its
+output, the head of `hyd_pl2.py`, the head of `he_tail_model.py`, parts of `he_own_d.py`, `he_d2.py` and their outputs);
+R3c's ladder lists (`lk_he.py`) and `po.build_matrices`; `solver.lowest_eigenvalue` (task S7). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (run 14 adds no claim), W3's transcripts,
+the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 14.** Blind, like runs 5 to 11. It fixes the k grid below K (section 22) and writes rule HE-E2
+(section 23) before any integral of helium rows over k exists. Its transcript holds no number of the lead's, so later
+runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -1491,3 +1508,89 @@ estimate.
 - **Next (blind runs).** On helium's half ladder, two separate tests: more partners (b up to 5, a third β) with ζ = 3
   and 6; then a ratio-4 or ratio-8 ladder of ζ up to κ_max. Then section 18's list: F = 0 for two electrons, the second
   basis error near 10⁵, the k grid, rule HE-E2 pushed before any integral of helium rows over k, and E_L2(2³S).
+
+## 22. Run 14: the k grid below K = 10⁴ (blind; differences between grids only, no integral of helium rows printed)
+
+Code `he_kgrid.py` (output `he_kgrid_output.txt`, about 12 minutes on four cores), test `tests/test_w3c_kgrid.py` (5, about
+a second). Run 14 is blind to the lead (section 0). Everything here is an estimate; nothing is proved.
+
+- **Why.** Below K the rule integrates the rows numerically. On the steep helium ladders each row is one solve of 25 to 40 s
+  (N = 848 to 976), so rule H-E2's grid (40 nodes on [0, 1] and 24 per decade, about 140 rows to 10⁴) costs too much.
+- **The grid G(n).** P_N(k) = Σ w_n/(Δ_n + k) on any basis, with poles only on the negative axis, the nearest at
+  −Δ₁ = −(E(2³P) − E(2³S)) = −0.04207 for 2³S (on the ω = 5 base: 0.0420660). Three panels with n Gauss-Legendre nodes
+  each: P0, k ∈ [0, 1], in s = ln(k + d₀) with d₀ = 1/25, just below Δ₁; P1, [1, 10²], and P2, [10², 10⁴], in s = ln k.
+  In s every pole lies on Im s = π, so the error falls geometrically, about ρ^(−2n) with ρ ≈ 3 to 4. The subtracted terms
+  of the integrand are entire in s (P1, P2) or integrated in closed form (P0), so the grid's error is that of ∫kP dk.
+- **Tests** (differences of ∫kP dk over each panel, in the units of the k integral before 4/3π):
+  1. He⁺, exact rows on rule H-E2's ladder L96 (96 functions, steep to 10⁸ and beyond), against G(32). At n = 12 the
+     panels are off by 3.7 × 10⁻¹⁶, 5.8 × 10⁻¹³ and 6.4 × 10⁻¹⁵. On [0, 10⁴] G(12) is 5.7 × 10⁻¹³ from rule H-E2's own
+     grid, and G(32) agrees with it to 7 × 10⁻²⁸: two unrelated grids give the same integral.
+  2. Helium 2³S, ψ at ω = 5, on the base basis (ψ's pair in both orders to ω = 5, N = 112: 2³P, 3³P and the low
+     pseudo-continuum), against G(24): at n = 12, 4.7 × 10⁻¹⁶ (P0), 1.2 × 10⁻⁹ (P1) and 2.6 × 10⁻¹² (P2); at n = 10,
+     9.3 × 10⁻⁸ in P1; at n = 8, 5.3 × 10⁻⁶. P1 converges slowest, because the base basis puts many pseudostates there.
+  3. The same ψ on R3c's T1 (`std`: the base plus steep pairs, κ = 10 to 2 560, N = 272), against G(24): at n = 12,
+     4.7 × 10⁻¹⁶ (P0), 3.1 × 10⁻¹⁰ (P1) and 5.2 × 10⁻⁹ (P2), the largest of all; at n = 8, 2.8 × 10⁻⁴ in P2. The steep
+     pseudostates make P2 the slowest panel here.
+  In every case G(32) and G(24) agree to 10⁻²⁰ or better, so the references are sound. The rows' arb radii are below
+  10⁻⁷⁸.
+- **Choice.** G(12): 36 rows per basis, its error at most 5 × 10⁻⁹ in the k integral on the cases above, far below
+  the other errors expected, of order 10⁻² from the tail and the basis (sections 18, 19). G(10) would save 6 rows
+  but is 9 × 10⁻⁸ off in P1 on the base basis; G(8) is 3 × 10⁻⁴ off in P2 on `std`. The steeper ladders of the rule
+  (`halfx`, `halfx2`) were not tested; their poles lie on the same line Im s = π, and rule HE-E2 allows 200 times the
+  largest error seen.
+- **The run.** The first call stopped in part 3 on a bug of mine: `he_x1r1.fill_quad`, called a second time in one
+  process, took the first call's cache lookup for the real quadrature. Fixed (`_REAL_QUAD`); part 3 was rerun alone, and
+  parts 1 and 2 never reach that code. `he_kgrid_output.txt` holds both calls.
+
+## 23. Rule HE-E2: E_L2 of helium 2³S (run 14; fixed before any integral of helium rows over k, pushed before its rows)
+
+Written blind (section 0, run 14). No row of the rule's bases on its grid, and no integral of helium rows over k, existed
+when it was pushed (section 22 computed rows on two other bases and printed only differences between grids). A change after its first application is a deviation, to be recorded with its reason. Everything it produces is an
+estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, built as below, its terms added linearly.
+
+- **Definition** (section 2; YPP18 `eqL2`). E_L2 = (4/3π) I2 in units of α⁷m, with
+  I2 = ∫₀^∞ dk [kP − A − B/√k − (C ln k + D)/k θ(k − 1)], θ at k = 1 hartree (as rule H-E2, which met JCP05 and PYP21).
+- **ψ.** 2³S on R3c's single pair (5/2, 4/5) at ω_ψ (`he_pl2.solve_psi`). Main value at ω_ψ = 5; ω_ψ = 6 and 7 for u_ω.
+- **Constants of each ψ** (its own, so that the integral converges for that ψ): A = A₂(ψ) = ⟨a|v⟩/⟨ψ|ψ⟩ (`he_d2`, run 6, or
+  `he_own_d`'s ⟨a|v⟩/N, which agrees with it to 3 × 10⁻¹¹; an error δA moves I2 by about K δA);
+  B = B₂(ψ)(1 + ρ) and C = C₂(ψ)(1 + ρ), with B₂ = −√2 Z² 4π⟨δ³(r₁) + δ³(r₂)⟩, C₂ = (Z³/2) 4π⟨δ³(r₁) + δ³(r₂)⟩ on ψ and
+  ρ = `he_d2.own_b_ratio(ω_ψ)` (sections 14, 15); D = D(ψ) from `he_own_d.d_own_of` (section 17). At ω_ψ = 5 these are
+  the values printed in `he_own_d_output.txt` (`omega_psi 5: A2(psi) …`); at 6 and 7 the same functions give them.
+- **Bases and rows.** kP_L(k) = k × `he_pl2.PL2(ω_ψ, fb).P(k)` (arb, 320 bits; the midpoint), fb =
+  `he_pl2_ladder.basis(max(5, ω_ψ), L, 4, 1, 1)`:
+  - main: L = `halfx` (κ_max 20 480, N 848) and `halfx2` (81 920, N 976) at ω_ψ = 5, and the rows extrapolated in
+    1/κ_max (section 18), kP_ext = kP_halfx2 + (kP_halfx2 − kP_halfx)/3;
+  - ω study: L = `half` (κ_max 5 120) at ω_ψ = 5, 6 and 7;
+  - second route: `he_x1r1.PL2X(5, half, new_set(("3", "6"), ("4/5", "5/2"), (1, 2, 3)))`, run 11's half ladder with its
+    12 x₁/r₁ functions (N 732), at ω_ψ = 5.
+- **Grid.** G(12) of section 22 (`he_kgrid.nodes`): 12 Gauss-Legendre nodes on each of P0 = [0, 1] (in ln(k + 1/25)),
+  P1 = [1, 10²] and P2 = [10², 10⁴] (in ln k); 36 rows per basis, plus k = 0 for guard g1. K = 10⁴.
+- **Estimator, for one set of rows.** R(k) = kP − A − B/√k − (C ln k + D)/k.
+  - Q0 = Σ_P0 w (kP − A) − 2B;  Q12 = Σ_(P1, P2) w R(k).
+  - T, the part beyond K: least squares, equal weights, of y = k^1.5 R(k) = E + (G + H ln k)/√k + I/k (the form EGHI of
+    section 18, F = 0) on the 8 nodes of P2 with k ≥ 300 (k ≈ 429 to 9 584); T = 2E/√K + (G + H(ln K + 1))/K + 2I/(3K^1.5).
+  - I2 = Q0 + Q12 + T.
+- **Value.** I2* = I2[ext] + (I2[half, ω_ψ 7] − I2[half, ω_ψ 5]);  E_L2(2³S) = (4/3π) I2*.
+- **u** (in I2; E_L2's u is (4/3π) times their sum):
+  - u_quad = 1 × 10⁻⁶ (fixed; about 200 times the largest error of G(12) found in section 22, 5.2 × 10⁻⁹);
+  - u_ladder = |I2[ext] − I2[halfx2]| (the whole extrapolation);
+  - u_route = |I2[half + x₁/r₁] − I2[ext]| (section 19: the two routes differ by 0.5 in y at 10⁴; this carries that
+    into I2, through the fit);
+  - u_tail = max(|T_a − T|, |T_b − T|) + 0.005|T|, on the ext rows: T_a from the P2 nodes with k ≥ 700 (7 nodes), T_b from
+    those with 300 ≤ k ≤ 6 000 (6 nodes); 0.005 is the bias bound of EGHI in the He⁺ calibration (section 18);
+  - u_ω: with Δ₆ = I2[half, 6] − I2[half, 5] and Δ₇ = I2[half, 7] − I2[half, 6], u_ω = 2|Δ₇| if |Δ₇| ≤ |Δ₆|/2, else
+    |Δ₆| + |Δ₇| (and the output says that ω does not converge geometrically);
+  - u_const = 1 × 10⁻⁵ (fixed; D(ψ) is good to about 10⁻⁷, section 17, and enters as D ln K).
+- **Guards**, printed with the value. If one fails, the value is labelled exploratory and is not compared until a deviation
+  says why it may be: g1, |P_N(0) − P(0)| < 10⁻³ on every basis, P(0) the exact identity of section 13
+  (`PL2.guards()['P0_exact']`); g2, the 1/κ_max law: (kP_halfx2 − kP_halfx)/√k at the top node of P2 (k ≈ 9 584) over the same at
+  the node k ≈ 1 334 lies between 0.67 and 1.5; g3, the rms residual of the main EGHI fit < 1 (in y); g4, every row's arb
+  radius < 10⁻³⁰.
+- **Assumptions, stated.** F = 0: no ln k/k^(3/2) term in two-electron kP (shown for one electron, section 18; not
+  derived for helium). B and C scale with ψ's cusp as 1 + ρ (sections 14, 15). The ladders' error is c₀√k/κ_max
+  (section 18). The second basis error near 10⁵ (section 18) lies beyond K; inside it, u_route is its measure.
+- **Not covered:** E_L3, E_L1, E_L, 2³P; the comparison (task step 6, by a script written before it is run).
+- **Compute.** Rows are stored per basis (k as a 45-digit string, kP's midpoint and radius) in `he_el2_rows/` by
+  `he_el2_rows.py` (run 14); a script
+  then forms the value from the stored rows only. Three parts, each under 30 minutes on four cores (quadratures included):
+  A = `halfx` and `halfx2` at ω_ψ 5; B = `half` at ω_ψ 5, 6, 7 (split by ω_ψ if needed); C = the second route.

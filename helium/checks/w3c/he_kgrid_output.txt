@@ -1,0 +1,26 @@
+# he_kgrid.py, run 14, in two calls (docstring): 'he_kgrid.py 4' stopped in part 'std' on a bug since fixed (its traceback is cut here), then 'he_kgrid.py 4 std'.
+d0 = 0.04; lowest gap on the base basis E(2³P) - E(2³S) = 0.0420660459658
+1. He+ (Z = 2), exact rows on L96 (96 functions), 60 digits; 484 rows in 477.2 s
+   int_panel k P dk: G(n) - G(32)   [the integrals themselves are one-electron values; not printed]
+   panel        n = 6       n = 8      n = 10      n = 12      n = 16      n = 24
+   P0        -7.16e-8     4.0e-11    1.83e-13   -3.65e-16    1.94e-21   -1.58e-32
+   P1        -3.54e-5      2.6e-9     2.7e-11   -5.78e-13     1.8e-17    1.68e-25
+   P2        -0.00346    -1.38e-7   -1.83e-12    6.38e-15    7.78e-18   -4.95e-21
+   [0, 1e4]: G(8) - rule H-E2's grid (40 + 24 per decade): -1.35e-7
+   [0, 1e4]: G(10) - rule H-E2's grid (40 + 24 per decade): 2.53e-11
+   [0, 1e4]: G(12) - rule H-E2's grid (40 + 24 per decade): -5.72e-13
+   [0, 1e4]: G(16) - rule H-E2's grid (40 + 24 per decade): 2.58e-17
+   G(32) - rule H-E2's grid: -7.12e-28
+2. helium 2³S, psi omega 5, basis 'base' N 112: 291 quadratures (291 new) and setup in 12.8 s; 324 rows in 15.4 s; largest arb radius of kP 2.1e-80
+   int_panel k P dk: G(n) - G(24)   [differences only]
+   panel        n = 6       n = 8      n = 10      n = 12      n = 16      n = 32
+   P0        -7.56e-8    3.48e-11    1.86e-13   -4.69e-16    5.33e-21   -2.82e-32
+   P1         0.00106     5.33e-6    -9.26e-8    -1.19e-9   -1.93e-14    1.13e-23
+   P2         -0.0029    -1.15e-7    3.26e-10   -2.64e-12   -8.22e-17     3.2e-26
+2. helium 2³S, psi omega 5, basis 'std' N 272: 1411 quadratures (1120 new) and setup in 230.1 s; 276 rows in 142.8 s; largest arb radius of kP 1.3e-79
+   int_panel k P dk: G(n) - G(24)   [differences only]
+   panel        n = 8      n = 12      n = 16      n = 32
+   P0        3.58e-11   -4.69e-16    4.68e-21    -3.1e-32
+   P1        -1.18e-7    3.09e-10    1.15e-13   -5.07e-23
+   P2        -0.00028    -5.17e-9    2.57e-12   -7.23e-21
+total seconds 372.9
