@@ -975,8 +975,8 @@ E = ⟨H⟩, not an eigenstate; a = −½∇∇²ψ, c = −∇ψ, N = ⟨ψ|ψ�
 - **Run 5's route cannot carry it as it stands** (`he_fp_inventory.py`, output `he_fp_inventory_output.txt`; integrals
   stubbed, nothing evaluated). Fed the two vectors of the split for ψ at ω = 3, `he_pl2.a_entry` would ask for 344 and 611
   distinct index classes (i, j, k, e). Of these, 115 and 226 lie outside every existing route: r₁⁻⁴ and r₁⁻³ with every
-  r₁₂ kernel (including the e = 2 kernel), and, for ∇_P R, 80 r₁₂⁻⁴ classes, which diverge one by one and are finite only
-  in combination. So the next run should not integrate monomial by monomial. A route that should work: integrate the
+  r₁₂ kernel (including the e = 2 kernel), and, for ∇_P R, 80 classes with r₁₂⁻⁴. The 44 of those without the e = 2 kernel
+  diverge one by one where the electrons meet, and are finite only in combination. So the next run should not integrate monomial by monomial. A route that should work: integrate the
   combined integrand a·[(H − E)c] in Hylleraas coordinates (both vectors written as x₁α₁ + x₂α₂, with x₁·x₂ =
   (r₁² + r₂² − r₁₂²)/2), numerically, at high enough precision. Subtract its r₁ → 0 part, 16π²r₂²(c₋₄(r₂)/r₁² +
   c₋₃(r₂)/r₁) after the angles, where c₋₄ and c₋₃ follow exactly from the monomials and Sack's monopole expanded in
