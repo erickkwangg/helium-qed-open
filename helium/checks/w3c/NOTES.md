@@ -431,6 +431,28 @@ titles); YPP18's source, downloaded again (the same sha256 as section 1), lines 
 (section 27) and builds the subtracted form of P_L3(k) of 2³S, pointwise only. It forms no integral of P_L3 over k and
 no value of E_L3. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 18 (2026-12-23, start 17:59 UTC): the same slip as runs 5 to 17, nothing of the lead's seen
+
+Run 18's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 16 and 17 and their log lines. Then the
+line counts of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (`wc -l` only), the last 15 headings of `JOURNAL.md` (all
+W3c's), W3c's run 10 to 17 entries by line range (4029 to 4171, all W3c's), the names in `tools/` and in this folder,
+`print_entry.py`'s head, this file's headings and section 0's run 16 and 17 parts; then `print_entry.py W3c`, and from
+there on the rule was kept. Also seen, all allowed: `gh run list` for the tests workflow (run IDs, commit hashes and
+conclusions, no titles); the names of `tests/test_w3c_*`; the CI fix cdeda00 and the head of
+`tests/test_w3c_el2_value.py`; `tools/test_shards.py`'s head (the fast tests ran on its shards with `tests/test_w3_*`
+filtered out by `grep -v` before pytest saw them; no shard's list was printed); this file's sections 1 to 3, 6 to 8, 12,
+14 (part), 15 (a search of its lines), 26 (none) and 27; parts of `he_pl3_sub.py`, `he_pl3.py`, `he_pl2.py`, `he_d2.py`
+and their outputs; R3c's `de.py` (head and `couplings`) and `lk_he.py`'s ladder lists; `helium/wavefunctions/`'s names
+and parts of `quadrature.py` (task H3's code, allowed); YPP18's source, downloaded again (the same sha256 as section 1),
+lines 852 to 1123 only (appendix C), not its Table 1. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` (run 18 adds no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 18.** Blind, like runs 5 to 11 and 14 to 17. It works on A₃ of P_L3 for 2³S (section 28), pointwise
+and constants only. It forms no integral of P_L3 over k and no value of E_L3. Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -1987,3 +2009,90 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   about −450 before the 1/10, against −48.3 from the five evaluated ones; without it, about −1.4. That points to the
   same factor 10 as for one electron, but it is not shown until the other terms are evaluated and A₃,N has converged
   in the ladder too.
+
+## 28. Run 18: A₃ of P_L3 for 2³S: the ladder's reach, fits to the rows, and appendix C's printed A₃ in full (blind; pointwise only, no integral over k, no value of E_L3)
+
+Run 18 is blind to the lead (section 0). Code `he_pl3_reach.py` (the subtracted rows on ladders of longer reach),
+`he_pl3_tail.py` (fits of A₃ and D₃ to them) and `he_a3_printed.py` (appendix C's printed A₃, all eight terms, by task
+H3's double-precision quadrature, and an exact limit that fixes how to read it); outputs `he_pl3_reach_output.txt`,
+`he_pl3_tail_output.txt`, `he_a3_printed_output.txt`; test `tests/test_w3c_a3_printed.py` (4 tests, about 30 s, marked
+slow). Every number is an estimate except the exact checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said
+otherwise; the bases are ω_D = ω_P = 5.
+
+- **CI first.** The failure reported for 4913308 (`tests/test_w3c_el2_value.py`, six stored bases and the re-run) is the
+  one run 17 fixed in cdeda00, which came after 4913308; the full run on the fix (238c6de) was in progress at the start.
+  Checked again here: `tests/test_w3c_el2_value.py` and `tests/test_w3c_kgrid.py` pass (13 of 13) with `mp.dps = 60`
+  set before collection.
+- **The ladder's reach** (`he_pl3_reach.py`; run 17 varied only the density, and every ladder stopped at κ_max = 5 120).
+  Two ladders that contain `dense` and reach further: `ext` (dense + 10 240, R3c's `STEEP_EXT`; N 520, 464) and `densex`
+  (dense + 10 240 + 20 480; N 552, 496):
+
+  | ladder | κ_max | A₃,N | T part | W part | step in A₃,N |
+  |---|---|---|---|---|---|
+  | dense | 5 120 | −49.752 489 | −43.153 357 | −6.599 131 | |
+  | ext | 10 240 | −49.762 392 | −43.161 613 | −6.600 780 | −0.009 903 |
+  | densex | 20 480 | −49.767 387 | −43.165 741 | −6.601 646 | −0.004 995 |
+
+  The step halves as κ_max doubles (ratio 0.504), so the basis error is c/κ_max with c ≈ 102, the law of a part of
+  (H − E)X that is singular at the nucleus; extrapolated, 2A₃,N(densex) − A₃,N(ext) = −49.772 382. The T part grows in
+  size, as it must. The plateau at k = 0 (section 27's estimate of ψ's F₃, 2.121 664 7) does not move (1.4 × 10⁻⁸).
+  The rows kR_N(k)/10 of the three ladders agree to 7 × 10⁻⁶ up to k = 4 096 and to 1.2 × 10⁻⁴ at k = 2²⁰ = 1 048 576.
+  There kR_N/10 = −49.413, still 0.35 above A₃,N: the rows reach the basis's own limit only far above 10⁶, and up to
+  10⁶ they follow ψ's B₃/√k (next item).
+- **ψ's own A₃ and D₃ from the rows** (`he_pl3_tail.py`, on `densex`'s rows at 21 k from 64 to 65 536 in steps of about
+  √2, and at 4ʲ up to 2²⁰). The large-k form kR/10 = A₃ + B₃/√k + C₃ ln k/k + D₃/k + (E ln k + F)/k^(3/2), with
+  appendix C's B₃ = 2√2Z²⟨4π[δ(r₁) + δ(r₂)]⟩ and C₃ = −2Z³⟨4π[δ(r₁) + δ(r₂)]⟩ (source lines 1078 to 1089) times 1 + ρ
+  for ψ's own cusp (ρ = 1.84 × 10⁻⁴, `he_d2.own_b_ratio`; section 15 found P_L2's rows follow that), and A₃, D₃, E, F
+  solved on four neighbouring k: **A₃ = −49.774 14 to −49.774 21 on every window from k = 1 024 to 46 341** (spread
+  8 × 10⁻⁵), D₃ = 1 185 to 1 194 there. With the printed B₃ and C₃ (ρ = 0) A₃ moves by 3 × 10⁻⁴ and D₃ drifts from 1 191
+  to 1 216 over the same windows, so the rows prefer ψ's own B₃ and C₃, as P_L2's did. **B₃ free** (five k, C₃ fixed):
+  375.38 to 375.56 against B₃(ψ) = 375.513 (−3.4 × 10⁻⁴ to +1.3 × 10⁻⁴ relative): appendix C's B₃ holds for helium to
+  about 3 × 10⁻⁴. The fitted A₃ lies 1.8 × 10⁻³ below the reach-extrapolated basis limit; run 17's density step (`half`
+  − `dense` = −0.008 at κ_max 5 120) has the same sign and size, so the two routes agree. (D₃ is a first estimate; it
+  decides section 12's question only once appendix C's D₃ is evaluated on ψ under both readings.)
+- **Appendix C's printed A₃, all eight terms** (`he_a3_printed.py`, source lines 889 to 905). Run 17 evaluated five terms
+  exactly. The other three, each before the printed 1/10, with their exchange partners: (i) Z²⟨[4(r⃗₁·r⃗₂)r² − 2(r⃗₁·r⃗)
+  (r⃗₂·r⃗)]/(r₁³r₂³)⟩ = −0.307 837 307, (ii) ⟨p₂ʲ(Zr₁ⁱ/r₁³ − rⁱ/r³)(3δⁱᵏrʲ + 3δⁱʲrᵏ − 2δʲᵏrⁱ)p₂ᵏ⟩ + (1 ↔ 2) =
+  +0.014 008 489 (nuclear part +0.178 608, e-e part −0.164 599), (iii) ⟨2Zr⃗₁·r⃗/(r₁³r)⟩ + (1 ↔ 2) = +1.981 722 141. (i)
+  and (iii) converge only conditionally at the nucleus (their leading part is cos θ₁₂/r₁²); H3's rule takes the angle
+  first there (inner variable r₂ at fixed r and r₁), and (i), singular at both nuclei, is split by the smooth partition
+  χ = r₂⁴/(r₁⁴ + r₂⁴) and doubled. Checks: (iii) has an exact route by parts, ⟨r⃗₁·r⃗/(r₁³r)⟩ = ⟨ψψ₁(r₁² + r² −
+  r₂²)/(r₁²r) + 2ψψ_r/r₁ + 2ψ²/(r₁r)⟩/N (every monomial integrable), which the quadrature meets to 4 × 10⁻¹⁵; the norm,
+  ⟨1/r²⟩, ⟨1/r₁²⟩ and ⟨(E − V)²⟩ agree with the exact ones to 2 × 10⁻¹⁴; orders 12 and 16 agree to 10⁻¹². With all eight:
+  **as printed (1/10 on everything) −4.666, all at face value −46.659; neither is the rows' −49.774.**
+- **An exact limit fixes where the 1/10 belongs** (`he_a3_printed.py product`). Switch the e-e interaction off and take
+  ψ = 1s(1)2s(2) − 2s(1)1s(2) (hydrogenic, Z = 2). T⁺ψ, W⁺ψ and Pψ of the two orbitals are d and p waves, the orbitals s
+  waves, so nothing mixes and A₃ = A₃(1s) + A₃(2s) exactly, each the one-electron −(4/5)⟨(E_n − V)²⟩ − 2πZ⟨δ⟩ of
+  section 6 (exact for any s eigenstate): −3Z⁴ − (33/80)Z⁴ = −54.6. The printed terms of zeroth order in the e-e
+  coupling (by scaling, a term of order n goes as Z^(4−n): (i), the nuclear part of (ii), −(4/5)(E − V)², the δ term and
+  −6(p⃗₁·p⃗₂)² + 6p₁²p₂²) give: −(4/5)⟨(E − V)²⟩ = −19.076 269, −2πZ⟨δ⟩ = −36, −6⟨(p⃗₁·p⃗₂)²⟩ + 6⟨p₁²p₂²⟩ = +4.762 689,
+  (i) and the nuclear (ii) zero (5 × 10⁻¹²). As printed or at face value they miss −54.6 by 49.6 and 4.29. **With the
+  1/10 on the two-electron terms only they give −54.6 to 7 × 10⁻¹³.** The reason: −(4/5)(E − V)² =
+  −(4/5)(T₁ + T₂)² holds a cross term −(2/5)p₁²p₂², which (1/10)(−6(p⃗₁·p⃗₂)² + 6p₁²p₂²) = (2/5)p₁²p₂² on s waves
+  cancels. So appendix C's A₃ should read **A₃ = ⟨−(4/5)(E − V)² − 2πZ[δ³(r₁) + δ³(r₂)]⟩ + (1/10)⟨the other six
+  terms⟩**: the one-electron terms are ten times the printed, as section 6 found for one electron, and the
+  two-electron terms are as printed. This limit tests only the terms of order zero in the e-e coupling; (iii), the e-e
+  part of (ii) and −2/r² are tested only by the helium rows (next item).
+- **On ψ under that reading:** −50.114 600 + 3.455 889/10 = **−49.769 011** at ω_ψ = 5 (with ⟨T²⟩ = ¼⟨(p₁² + p₂²)²⟩ in
+  place of ⟨(E − V)²⟩, equal for an eigenstate but 21.162 607 against 21.162 128 on ψ: −49.769 394), −49.768 19 at
+  ω_ψ = 6. The rows' −49.774 14 at ω_ψ = 5 is 5.1 × 10⁻³ below it (1.0 × 10⁻⁴ relative).
+- **ψ's size.** The same `densex` rows at ω_ψ = 6 (N 552, 496): A₃,N = −49.760 977 (+0.006 4 from ω_ψ = 5; without the
+  ladder run 17 saw only 10⁻³, so the nuclear region, where ψ's cusp lives, carries it), and the fits give
+  A₃ = −49.767 5 to −49.767 3 on the windows from k = 1 024 to 46 341 (a drift of 2 × 10⁻⁴ there, against 8 × 10⁻⁵ at
+  ω_ψ = 5), D₃ = 1 182 to 1 174; ρ = −1.6 × 10⁻⁵, so ψ's own and the printed B₃ and C₃ give A₃ within 3 × 10⁻⁵ of each
+  other, and B₃ free comes out within 5 × 10⁻⁴ of the formula. The corrected printed A₃ moves only from −49.769 01 to
+  −49.768 19. So rows minus formula is −5.1 × 10⁻³ at ω_ψ = 5 and +8 × 10⁻⁴ at ω_ψ = 6: the gap shrinks, with the sign
+  changing, as ψ's residual should make it (the formula uses Hψ = Eψ; ⟨T²⟩ − ⟨(E − V)²⟩ falls from 4.8 × 10⁻⁴ to
+  4 × 10⁻⁶ over the same step). **So appendix C's A₃, with the 1/10 on the two-electron terms only, is supported for
+  helium to about 10⁻³ (2 × 10⁻⁵ relative)**, terms of first and second order in the e-e coupling included; an estimate,
+  not a proof.
+- **What it means for rule HE-E3.** E_L3's integrand is kR(k)/10 − A₃ − B₃/√k − (C₃ ln k/k + D₃/k)θ(k − 1); its k
+  integral to K ≈ 10⁴ multiplies any error in A₃ by K. The rule must therefore subtract ψ's own A₃, known to about 10⁻⁷,
+  as HE-E2 subtracted A₂(ψ) exactly (section 14). The fits (10⁻⁴), the reach extrapolation (10⁻³) and the corrected
+  formula (exact only for an eigenstate) do not give that; they are checks of it. The direct route is
+  A₃(ψ) = −(3‖(H − E)X‖² − 2⟨(H − E)Y|(H − E)v⟩)/(10N) with X, Y, v as in section 27: (H − E)X is square integrable,
+  but its monomials diverge one by one at the nucleus and at r = 0, so the integrals need finite parts that cancel, or
+  the angles first (as here and in section 17). (H − E)v is not square integrable (about r̂₁/r₁² at the nucleus), so its
+  pairing with (H − E)Y must be taken as a whole. The B₃ of ψ (1 + ρ) is supported by the rows to 5 × 10⁻⁴; C₃ is
+  fixed with it. D₃ ≈ 1 180 to 1 190 is a first estimate; appendix C's D₃ (source lines 1105 to 1123) on ψ under section
+  12's two readings, against it, is the next check, and it settles that question.

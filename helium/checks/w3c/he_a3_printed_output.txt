@@ -1,0 +1,40 @@
+# W3c run 18: he_a3_printed.py (NOTES.md section 28). The three terms of YPP18 appendix C's printed A3 that run 17 left
+# out, by task H3's double-precision quadrature (estimates; checked against exact values on the same psi), the
+# assembled printed A3 under three readings, and the e-e-off product test. GitHub Actions runner, 2026-12-23.
+
+$ python helium/checks/w3c/he_a3_printed.py 5 12 16
+omega_psi 5  E -2.1752279956866  (exact parts 48.4 s)
+  exact: <1/r^2> 0.0889147494268112  <1/r1^2> 4.17048503571231  <1/r1> 1.15468001975206  <1/r> 0.268215670388552
+  exact: <(E - V)^2> 21.1621280994594  <T^2> 21.1626067613352  4 pi <delta(r1) + delta(r2)> 33.1848972891486  <p1^2 p2^2> 0.488323742244293  <(p1.p2)^2> 0.164019566948057
+  exact, by parts: <r1.r/(r1^3 r)> 0.247715267681248  so (iii) = 4Z<...> = 1.98172214144998
+  quadrature n 12 (3534156 points, 14.4 s): norm / exact - 1 -5.44e-15;  <1/r^2> 0.088914749426812 (4.0e-16)  <1/r1^2> 4.170485035712328 (2.0e-14)  <(E - V)^2> 21.162128099459 (5.0e-14)
+    (i) -0.307837306950   (ii) 0.014008488912   (iii) 1.981722141450 (by parts 1.981722141450, difference 2.0e-14)   (i)+(ii)+(iii) 1.687893323412
+  quadrature n 16 (8382736 points, 29.5 s): norm / exact - 1 -1.22e-15;  <1/r^2> 0.088914749426811 (2.8e-17)  <1/r1^2> 4.170485035712312 (4.4e-15)  <(E - V)^2> 21.162128099459 (2.1e-14)
+    (i) -0.307837306949   (ii) 0.014008488912   (iii) 1.981722141450 (by parts 1.981722141450, difference 3.6e-15)   (i)+(ii)+(iii) 1.687893323413
+  (ii) split at n 16: nuclear part (lam = 0) 0.178607683906, e-e part -0.164599194993
+  one-electron terms -(4/5)<(E - V)^2> - 2 pi Z <delta(r1) + delta(r2)> -50.1145997687 (with <T^2> for <(E - V)^2>: -50.1149826982);  the other six terms together 3.45588887634
+  A3 as printed (1/10 on everything) -4.665871089;  all at face value -46.65871089;  the 1/10 on the six two-electron terms only (product_test's reading) -49.76901088 (with <T^2>: -49.76939381)
+seconds 130.3
+
+$ python helium/checks/w3c/he_a3_printed.py 6 12
+omega_psi 6  E -2.17522931701304  (exact parts 91.3 s)
+  exact: <1/r^2> 0.0889063606615186  <1/r1^2> 4.17044854522819  <1/r1> 1.15466487846206  <1/r> 0.268198662073223
+  exact: <(E - V)^2> 21.1618899139562  <T^2> 21.161885583608  4 pi <delta(r1) + delta(r2)> 33.1841596333451  <p1^2 p2^2> 0.488200544176215  <(p1.p2)^2> 0.163968244754136
+  exact, by parts: <r1.r/(r1^3 r)> 0.24768722776129  so (iii) = 4Z<...> = 1.98149782209032
+  quadrature n 12 (3534156 points, 20.7 s): norm / exact - 1 -5.77e-15;  <1/r^2> 0.088906360661519 (4.7e-16)  <1/r1^2> 4.170448545228216 (2.2e-14)  <(E - V)^2> 21.161889913956 (4.3e-14)
+    (i) -0.307681260036   (ii) 0.013375686900   (iii) 1.981497822090 (by parts 1.981497822090, difference 2.5e-14)   (i)+(ii)+(iii) 1.687192248954
+  (ii) split at n 12: nuclear part (lam = 0) 0.177951850994, e-e part -0.164576164094
+  one-electron terms -(4/5)<(E - V)^2> - 2 pi Z <delta(r1) + delta(r2)> -50.1136715645 (with <T^2> for <(E - V)^2>: -50.1136681002);  the other six terms together 3.45477332416
+  A3 as printed (1/10 on everything) -4.665889824;  all at face value -46.65889824;  the 1/10 on the six two-electron terms only (product_test's reading) -49.76819423 (with <T^2>: -49.76819077)
+seconds 134.7
+
+$ python helium/checks/w3c/he_a3_printed.py product 12
+product test (e-e off, 1s2s triplet, Z = 2; quadrature n 12, norm / exact - 1 4.4e-16):
+  -(4/5)<(E-V)^2>    -19.0762688615
+  -2 pi Z <delta>    -36.0
+  -6<(p1.p2)^2>      -2.38134430727
+  6<p1^2 p2^2>       7.14403292181
+  (i)                -4.61980512522e-12
+  (ii), Z part       -1.94203135273e-12
+  printed formula (no 1/10) -50.3135802469   exact A3(1s) + A3(2s) -54.6   difference 4.2864198;  -(8/5)<T1 T2> = -(2/5)<p1^2 p2^2> -0.4762688615
+  with the 1/10 on the two-electron terms only: -54.6000000000007  (difference -6.56e-13);  as printed, 1/10 on all: -5.031358025
