@@ -1,0 +1,39 @@
+Z = 1; exact: P_L1(0) = -1.25, A1 = -2.0, B1 = 1.41421356237, C1 = 1.0, D1_plain = -0.14796973608, D1_projected = -0.64796973608
+
+ladder (48, '0.03', '1.5') (largest zeta 5.668e+6):
+  P_L1(0) = -1.77221950108946316  minus exact -0.522;  terms -0.750002622493 (exact -3Z^2/4), -1.0222168786 (exact -Z^2/2)
+  k = 1e1 Z^2: k P_L1 - A1 = 0.562793961318;  (k P_L1 - A1) sqrt k = 1.77971077115 (tends to B1)
+  k = 1e3 Z^2: k P_L1 - A1 = 0.0497890554167;  (k P_L1 - A1) sqrt k = 1.57446817665 (tends to B1)
+  k = 1e5 Z^2: k P_L1 - A1 = 0.00380861424829;  (k P_L1 - A1) sqrt k = 1.20438957536 (tends to B1)
+  k = 1e7 Z^2: k P_L1 - A1 = -0.000325519746518;  (k P_L1 - A1) sqrt k = -1.02938382236 (tends to B1)
+  slope of remainder against ln k, 1e2 .. 1e3 Z^2: 0.767597273 (tends to C1)
+  slope of remainder against ln k, 1e3 .. 1e4 Z^2: -1.987431102 (tends to C1)
+  slope of remainder against ln k, 1e4 .. 1e5 Z^2: -29.02982283 (tends to C1)
+  slope of remainder against ln k, 1e5 .. 1e6 Z^2: -303.7058591 (tends to C1)
+  slope of remainder against ln k, 1e6 .. 1e7 Z^2: -3023.416024 (tends to C1)
+
+ladder (72, '0.02', '1.3') (largest zeta 2.46e+6):
+  P_L1(0) = -1.250000998612683  minus exact -9.99e-7;  terms -0.750000000009 (exact -3Z^2/4), -0.500000998604 (exact -Z^2/2)
+  k = 1e1 Z^2: k P_L1 - A1 = 0.565291165048;  (k P_L1 - A1) sqrt k = 1.78760762272 (tends to B1)
+  k = 1e3 Z^2: k P_L1 - A1 = 0.0506079233801;  (k P_L1 - A1) sqrt k = 1.60036305532 (tends to B1)
+  k = 1e5 Z^2: k P_L1 - A1 = 0.00457994737964;  (k P_L1 - A1) sqrt k = 1.44830652834 (tends to B1)
+  k = 1e7 Z^2: k P_L1 - A1 = 0.000448713444772;  (k P_L1 - A1) sqrt k = 1.41895650222 (tends to B1)
+  slope of remainder against ln k, 1e2 .. 1e3 Z^2: 1.092473894 (tends to C1)
+  slope of remainder against ln k, 1e3 .. 1e4 Z^2: 1.082126379 (tends to C1)
+  slope of remainder against ln k, 1e4 .. 1e5 Z^2: 1.043562113 (tends to C1)
+  slope of remainder against ln k, 1e5 .. 1e6 Z^2: 1.002630655 (tends to C1)
+  slope of remainder against ln k, 1e6 .. 1e7 Z^2: 0.8289412918 (tends to C1)
+  fit_d1 (1e3 .. 1e5.5 Z^2): D1 = -0.696178890394;  minus plain reading -0.5482;  minus projected reading -0.04821
+
+ladder (96, '0.01', '1.22') (largest zeta 1.6e+6):
+  P_L1(0) = -1.25000000006870873  minus exact -6.87e-11;  terms -0.75 (exact -3Z^2/4), -0.500000000069 (exact -Z^2/2)
+  k = 1e1 Z^2: k P_L1 - A1 = 0.565291239454;  (k P_L1 - A1) sqrt k = 1.78760785801 (tends to B1)
+  k = 1e3 Z^2: k P_L1 - A1 = 0.0506079699731;  (k P_L1 - A1) sqrt k = 1.60036452872 (tends to B1)
+  k = 1e5 Z^2: k P_L1 - A1 = 0.0045799935828;  (k P_L1 - A1) sqrt k = 1.44832113906 (tends to B1)
+  k = 1e7 Z^2: k P_L1 - A1 = 0.00044875939802;  (k P_L1 - A1) sqrt k = 1.41910181915 (tends to B1)
+  slope of remainder against ln k, 1e2 .. 1e3 Z^2: 1.092491936 (tends to C1)
+  slope of remainder against ln k, 1e3 .. 1e4 Z^2: 1.082307135 (tends to C1)
+  slope of remainder against ln k, 1e4 .. 1e5 Z^2: 1.0453677 (tends to C1)
+  slope of remainder against ln k, 1e5 .. 1e6 Z^2: 1.020635047 (tends to C1)
+  slope of remainder against ln k, 1e6 .. 1e7 Z^2: 1.008502738 (tends to C1)
+  fit_d1 (1e3 .. 1e5.5 Z^2): D1 = -0.64780683619;  minus plain reading -0.4998;  minus projected reading 0.0001629

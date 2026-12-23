@@ -86,6 +86,35 @@ printed large-k formulas (section 6). Breach 2 showed the lead's open points, so
 independent of the lead's record is yours to judge from this run's transcript. **For later W3c runs:** do not read
 the transcript of W3c run 2 (the W3c run that started 2026-12-23 04:06 UTC).
 
+### Run 3 (2026-12-23, start 04:51 UTC): two more breaches at the start, and what follows from them
+
+Run 3 also broke the rule before reading it:
+
+1. **`git log --oneline | head -20`**, the first command of the run, the same command as run 2's breach 1. W3 has not
+   committed since, so it printed the same subjects of W3's last commits (runs 29 and 30, and their log lines). What they
+   hold, by kind (no number of theirs is repeated here): exploratory values of W3's step 6 with their u for both states,
+   the values of a model formula beside them, coefficients of a logarithm part by part for one state, a relation between
+   a large-k strength and Table 4's operators, names of the lead's scripts, and step 6's method in outline.
+2. **`sed -n 1177,1240p helium/TASKS.md`**, meant for W3c's entry, whose first line came from the allowed heading list.
+   The range ran past W3c's entry and printed W3b's entry in full, as run 1's breach 3 did (and the entries of W5, W5c,
+   W4 and W4c, which are allowed). By kind: what is left of W3's step 6, exact forms of some large-k strengths of the
+   cross part in Table 4's operators, the lead's script names and notes sections. No value of E_L.
+
+What they did not show: none of the lead's final values of E_L1, E_L2, E_L3 or E_L for either state, no He⁺ value of
+the lead's, no published value. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's entry, W3's journal entries, the
+claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`. Also seen, all allowed: W3c's
+two journal entries, this file, and JCP05's typed values in `jcp05_values.py`, among them β₁ and 𝓛 for 1S, read before
+rule H-E1 existed. That is a risk of anchoring for E_L1 of hydrogen only; rule H-E1's docstring says so.
+
+**Decision for run 3, as for runs 1 and 2.** This session has seen exploratory helium values of the lead. So run 3
+forms **no helium value of any part of E_L, writes no rule for one, and compares nothing with W3 or with a published
+helium value.** It works on hydrogen (Z = 1): P_L1 and E_L1 of 1s (sections 9 and 10) and the hydrogen total against
+JCP05. Nothing it saw holds a one-electron number. Run 3 contributes no number to the comparison with W3. **For later
+W3c runs:** do not read the transcript of W3c run 3 (the W3c run that started 2026-12-23 04:51 UTC). The lesson, now
+learned three times: before any other command, print W3c's entry with a script that stops at the next `### ` heading,
+read its blind rule, and only then go on. Never run `git log` without a path filter (`-- helium/checks/w3c`), and never
+print a line range of `helium/TASKS.md` whose end was guessed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |

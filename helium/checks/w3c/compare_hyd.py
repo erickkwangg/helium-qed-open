@@ -10,6 +10,11 @@ Reference: JCP05 Table I, n = 1 (jcp05_values.py; typed by W3c run 2, not yet ch
 with the map of NOTES.md section 7: E_L2(YPP18) = beta_3/pi and E_L3(YPP18) = beta_2/pi for n = 1, Z = 1, in units
 of alpha^7 m; u(reference) = the printed (1) in the last digit, divided by pi (the authors' own estimate).
 
+Run 3 (written before rule H-E1's value existed, pushed with the rule): the row E_L1 (hyd_el1_output.txt, rule
+H-E1, against beta_1/pi) and the total E_L = E_L1 + E_L2 + E_L3 against L/pi (JCP05's script-L, `defcalL`), with
+u(total) = the sum of the three u's (linear, as for the terms of one estimate) and u(ref) = L's printed (1)/pi. The
+total row is printed only when all three parts exist.
+
 Run:  python helium/checks/w3c/compare_hyd.py      (prints the table; compare_hyd_output.txt stores it)
 """
 import os
@@ -44,7 +49,8 @@ def verdict(d, U):
     return "in between"
 
 
-ROWS = [("E_L2", "hyd_el2_output.txt", "beta3", "rule H-E2 (run 1)"),
+ROWS = [("E_L1", "hyd_el1_output.txt", "beta1", "rule H-E1 (run 3)"),
+        ("E_L2", "hyd_el2_output.txt", "beta3", "rule H-E2 (run 1)"),
         ("E_L3", "hyd_el3_output.txt", "beta2", "rule H-E3 (run 2)")]
 
 
@@ -52,6 +58,7 @@ def main():
     mp.mp.dps = 30
     print("One-electron test, hydrogen 1s (Z = 1), units alpha^7 m; reference JCP05 Table I (n = 1) over pi")
     print(f"{'part':5} {'ours':>14} {'u(ours)':>9} {'JCP05/pi':>14} {'u(ref)':>9} {'ours - ref':>11} {'U':>9}  verdict")
+    found = []
     for part, fname, key, rule in ROWS:
         o = ours(fname, part)
         ref, uref = j.value(1, key)
@@ -60,10 +67,20 @@ def main():
             print(f"{part:5} {'(no value)':>14}  {rule}: output missing or no value reported")
             continue
         val, u = o
+        found.append((val, u))
         d = val - ref
         U = u + uref
         print(f"{part:5} {mp.nstr(val, 10):>14} {mp.nstr(u, 3):>9} {mp.nstr(ref, 10):>14} {mp.nstr(uref, 2):>9} "
               f"{mp.nstr(d, 3):>11} {mp.nstr(U, 3):>9}  {verdict(d, U)}   ({rule}; {key}/pi)")
+    if len(found) == len(ROWS):
+        val = sum(v for v, _ in found)
+        u = sum(w for _, w in found)
+        ref, uref = j.value(1, "L")
+        ref, uref = ref / mp.pi, uref / mp.pi
+        d = val - ref
+        U = u + uref
+        print(f"{'E_L':5} {mp.nstr(val, 10):>14} {mp.nstr(u, 3):>9} {mp.nstr(ref, 10):>14} {mp.nstr(uref, 2):>9} "
+              f"{mp.nstr(d, 3):>11} {mp.nstr(U, 3):>9}  {verdict(d, U)}   (sum of the three rules; L/pi)")
 
 
 if __name__ == "__main__":
