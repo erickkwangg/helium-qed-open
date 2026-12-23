@@ -3,7 +3,7 @@ blind; pointwise rows only, no integral over k, no value of E_L2). NOTES.md sect
 
 Input: he_x1r1_output.txt, four runs of he_x1r1.py at psi omega 5: the ladders 'dense' (kappa_max 5120) and 'ext'
 (dense plus 10240), each alone ('none') and with the 12 functions r1^-1 r2^b exp(-zeta r1 - beta r2), zeta 3, 6,
-beta 4/5, 5/2, b 1, 2, 3 ('new'). Printed:
+beta 4/5, 5/2, b 1, 2, 3 ('new'); and a fifth, the 'half' ladder (ratio sqrt 2, kappa_max 5120) with them. Printed:
 
 1. 'dense none' against run 7's 'dense' rows (he_pl2_ladder_output.txt), which it must reproduce.
 2. The step ext - dense of k P_N, without and with the new functions, over sqrt(k). Without them run 10's law predicts
@@ -13,6 +13,8 @@ beta 4/5, 5/2, b 1, 2, 3 ('new'). Printed:
    in proportion to 1/kappa_max on the ladders alone; in the one-electron model the r-hat function removes it).
 4. k^1.5 delta, delta = kP - [A2 + B/sqrt k + (C ln k + D)/k] with psi's own constants (he_own_d_output.txt), for the
    four runs and for run 10's rows extrapolated in 1/kappa_max (halfx2 + (halfx2 - halfx)/3).
+5. If the output also holds the 'half' ladder with the new functions (a fifth run): its k^1.5 delta against the half
+   ladder alone (run 7) and run 10's extrapolated rows.
 Estimates; nothing here is proved.
 
 Run:  python helium/checks/w3c/he_x1r1_compare.py        (output: he_x1r1_compare_output.txt)
@@ -27,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import he_tail_model  # noqa: E402
 
-RUNS = (("dense", "none"), ("dense", "new"), ("ext", "none"), ("ext", "new"))
+RUNS = (("dense", "none"), ("dense", "new"), ("ext", "none"), ("ext", "new"))      # the four runs of part 2 to 4
 
 
 def runs(path=os.path.join(HERE, "he_x1r1_output.txt")):
@@ -76,6 +78,16 @@ def main():
     e10 = dict(zip(kt, he_tail_model.k15_delta(kt, ext10, c)))
     for i, k in enumerate(ks):
         print(f"{k:9.0f} " + " ".join(f"{col[i]:14.3f}" for col in cols) + f" {e10.get(k, float('nan')):14.3f}")
+    if ("half", "new") in r:
+        kh, rh, a2h = r[("half", "new")]
+        assert np.array_equal(kh, kt)
+        print(f"\n5. The half ladder (ratio sqrt 2, kappa_max 5120) with the same 12 functions: A2N - A2(psi) {a2h - c[0]: .4e}"
+              f" (alone, run 7: see he_pl2_ladder_output.txt). k^1.5 delta:")
+        print(f"{'k':>9} {'half alone':>14} {'half new':>14} {'run 10 extrap.':>14} {'new - extrap.':>14}")
+        alone = he_tail_model.k15_delta(kt, rt[0], c)
+        withn = he_tail_model.k15_delta(kt, rh, c)
+        for i, k in enumerate(kt):
+            print(f"{k:9.0f} {alone[i]:14.3f} {withn[i]:14.3f} {e10[k]:14.3f} {withn[i] - e10[k]:14.3f}")
 
 
 if __name__ == "__main__":

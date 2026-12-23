@@ -108,3 +108,25 @@ def test_ladder_runs_with_and_without_the_new_functions():
     assert -0.013 < lim[("dense", "none")] < -0.012 and -0.009 < lim[("ext", "none")] < -0.008
     for (ladder, kind), kap in ((("dense", "new"), 5120), (("ext", "new"), 10240)):
         assert 11 < lim[(ladder, kind)] * kap < 13
+
+
+def test_half_ladder_with_the_new_functions_follows_the_extrapolated_rows_to_1e4():
+    """Part 5 of he_x1r1_compare: on the half ladder (ratio sqrt 2) the 12 functions give k^1.5 delta within 0.02 of run
+    10's rows extrapolated in 1/kappa_max up to k = 1e3 and within 0.6 at 1e4, above them, with the overshoot growing
+    beyond (more than 50 at 1e5); the half ladder alone lies below them; the basis limit overshoots A2(psi)."""
+    import numpy as np
+    import he_tail_model
+    import he_x1r1_compare as C
+    r = C.runs()
+    c = he_tail_model.own_constants()[5]
+    kt, rt = he_tail_model.ladder_rows(5)
+    ext = he_tail_model.k15_delta(kt, he_tail_model.extrapolated(rt)[0], c)
+    kh, rh, a2h = r[("half", "new")]
+    assert np.array_equal(kh, kt)
+    new = he_tail_model.k15_delta(kt, rh, c) - ext
+    alone = he_tail_model.k15_delta(kt, rt[0], c) - ext
+    assert np.all(np.abs(new[kt <= 1000]) < 0.02)
+    m = (kt >= 1000) & (kt <= 10000)
+    assert np.all(new[m] > 0) and np.all(alone[m] < 0) and np.all(np.abs(new[m]) < np.abs(alone[m]))
+    assert 0.4 < new[kt == 10000][0] < 0.6 and new[kt == 100000][0] > 50
+    assert 0.003 < a2h - c[0] < 0.005

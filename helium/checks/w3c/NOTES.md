@@ -1211,7 +1211,8 @@ proved. k^1.5 δ is as in section 17: δ = kP − [A₂(ψ) + B(ψ)/√k + (C(ψ
 ## 19. Run 11: x₁/r₁ functions in the helium basis (blind; pointwise rows only, no integral over k, no value of E_L2)
 
 Code `he_x1r1.py` (output `he_x1r1_output.txt`) and `he_x1r1_compare.py` (output `he_x1r1_compare_output.txt`), tests
-`tests/test_w3c_x1r1.py` (4, about 30 s alone; marked slow). Blind to the lead (section 0). Everything here is an
+`tests/test_w3c_x1r1.py` (6: four computed on small bases, about 30 s alone, and two that read the committed runs;
+marked slow). Blind to the lead (section 0). Everything here is an
 estimate; nothing is proved.
 
 - **The functions.** F = x₁φ − x₂φ̃ with φ = r₁⁻¹ r₂^b e^(−ζr₁ − βr₂), b ≥ 1, c = 0. So x₁φ = r̂₁ r₂^b e^(…) is finite
@@ -1265,11 +1266,20 @@ estimate; nothing is proved.
   is. Only S and H of the new functions were checked both ways; their a entries come from `he_pl2.a_vector`'s
   by-parts formula, which needs no boundary term for r̂₁ (F·r̂₁ is finite and ∇₁²ψ ≈ −2Zψ(0, r₂)/r₁, so the surface
   term goes as ε), but no independent check of them was run.
-- **Consequence.** The new functions do not yet give better rows above k ≈ 10³ on the dense ladder. For the rule, the
-  ladders alone, extrapolated in 1/κ_max (section 18), stay the route until a test shows otherwise.
-- **Next (blind runs).** (1) The half ladder (ratio √2) with the same 12 functions, `he_x1r1.py 5 half 4 3,6 1,2,3`
-  (about 20 minutes), against run 10's extrapolated rows: if the overshoot shrinks with a denser ladder, the reading
-  holds. (2) A ladder of ζ for the new functions (say ζ = 3 × 2^j up to κ_max), so that r̂₁ times a short-range h can
+- **The half ladder with them** (ratio √2, κ_max = 5120, N 732; `he_x1r1.py 5 half 4 3,6 1,2,3`, 12 minutes with
+  the dense runs' cache; part 5 of the comparison). Against run 10's rows extrapolated in 1/κ_max, its k^1.5 δ lies
+  within 0.01 up to k = 10³, then 0.03 above at 2 × 10³, 0.06 at 3 × 10³ and 0.52 at 10⁴, but 4.9 at 3 × 10⁴ and 73 at
+  10⁵. The half ladder alone (run 7) lies below them by 0.013, 0.050, 0.11 and 1.2 at 10³ to 10⁴. So the denser ladder
+  shrinks the overshoot at 10⁴ about 100 times (from 56 to 60 on dense and ext to 0.5), which supports the reading,
+  and from 10³ to 10⁴ its rows lie 1.3 to 2.3 times closer to the extrapolated rows than the half ladder alone, on the
+  other side. Which of the two is nearer the truth at 10⁴ (they differ by 0.5, that is 5 × 10⁻⁷ in kP) is open. The
+  basis limit is no better: A2N − A2(ψ) = +0.0040, against −0.0052 for the half ladder alone. So the constant is still
+  cancelled badly at the shortest scales.
+- **Consequence.** On the ratio-2 ladder the new functions make the rows worse above k ≈ 10³. On the half ladder they
+  give rows close to run 10's extrapolated ones up to 10⁴, by another route, and worse rows beyond 3 × 10⁴. For the
+  rule, the ladders alone, extrapolated in 1/κ_max (section 18), stay the route; the 0.5 between the two routes at 10⁴
+  is a first measure of the rows' systematic error there.
+- **Next (blind runs).** (1) Done in this run: the half ladder (above). (2) A ladder of ζ for the new functions (say ζ = 3 × 2^j up to κ_max), so that r̂₁ times a short-range h can
   be built from functions with h(0) ≠ 0. In one electron, four ζ from 0.7 to 5.6 did it on a 96-function ladder.
   (3) More partners (b up to 5, a third β). (4) An independent check of the new functions' a entries: a product state
   with λ = 0, whose P_L2 is the sum of the one-electron P_L2 of its two orbitals. (5) Then section 18's list: F = 0
