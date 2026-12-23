@@ -453,6 +453,26 @@ entries, W3's journal entries, `CLAIMS.md` (run 18 adds no claim), W3's transcri
 and constants only. It forms no integral of P_L3 over k and no value of E_L3. Its transcript holds no number of the
 lead's, so later runs may read it.
 
+### Run 19 (2026-12-23, start 18:52 UTC): the same slip as runs 5 to 18, nothing of the lead's seen
+
+Run 19's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 16 to 18 and their log lines, and the top-level names. Then the
+line counts of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (`wc -l` only), the last 15 headings of `JOURNAL.md` (all
+W3c's), W3c's run 13 to 18 entries by line range (4085 to 4195, all W3c's), the names in `tools/`, in `helium/checks/`
+(folder names only) and in this folder; then `print_entry.py` (its head and its output, W3c's entry only), and from
+there on the rule was kept. Also seen, all allowed: this file's headings, head, section 0's run 17 and 18 parts and
+sections 1 (part), 2, 3, 6, 12 and 28; parts of `he_d2.py`, `he_pl2.py`, `hyd_d3.py`, `hyd_pl3.py`, `he_pl3_tail.py`,
+`he_pl3_reach.py` and their outputs; parts of H3's `quadrature.py` and the names in `helium/wavefunctions/`; R3c's
+`pe.py` helpers; `tools/test_shards.py`'s head; YPP18's source, downloaded again (the same sha256 as section 1), lines
+212 to 225, 740 to 770 and 1040 to 1130, and two `grep`s of it for `X_1`, `\vec{p}` and `P^i` that printed 28 lines
+(none in its Table 1, lines 600 to 629). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` (run 19 adds no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L
+rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 19.** Blind, like runs 5 to 11 and 14 to 18. It evaluates appendix C's D₃ for 2³S under section 12's
+readings, refits the rows' D₃ and tests the printed one-electron D₃ on hydrogen 2s (section 29), constants only. It forms
+no integral of P_L3 over k and no value of E_L3. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2137,3 +2157,82 @@ otherwise; the bases are ω_D = ω_P = 5.
   one of the terms of first or second order in the e-e coupling (which the e-e-off limit does not test), a small term
   missing from the print, or an error of mine, is open. The corrected formula is supported to about 4 × 10⁻⁴, not
   better. Rule HE-E3 uses A₃(ψ), not the formula, so this does not hold the rule up.
+
+## 29. Run 19: appendix C's D₃ on ψ for 2³S under section 12's two readings, the rows' D₃, and the printed D₃ on hydrogen 2s (blind; constants only, no integral over k, no value of E_L3)
+
+Run 19 is blind to the lead (section 0). Code `he_d3.py` (appendix C's final D₃ on ψ; the rows' D₃ under three fit
+forms) and `hyd_s_pl3.py` (the subtracted P_L3 of any hydrogen-like s state; D₃ of 2s against the printed formula);
+outputs `he_d3_output.txt`, `hyd_s_pl3_output.txt`; `he_pl3_reach_output.txt` gains the `densex` rows at ω_ψ = 7
+(447 s); test `tests/test_w3c_he_d3.py` (5 tests, marked slow). YPP18's source downloaded again (the same sha256 as
+section 1), appendix C's D₃ at source lines 1053 to 1123. Every number is an estimate except the exact checks.
+
+- **The printed D₃ agrees with its own derivation.** In exact rationals (`he_d3.consistency`), D₃ᴸ (source lines 1057 to
+  1068) plus D₃ᴴ (lines 1092 to 1097), after the identity of lines 1100 to 1105, gives the final formula's coefficient of
+  each of its twelve operators other than the constants times 4πZδ³(r₁), which carry the 1/ε poles (the 1s rows fixed
+  those, section 6). The identity, pⁱ(δⁱʲ/r³ − 3rⁱrʲ/r⁵)pʲ = (2π/3)p⃗δ³(r)p⃗ − 1/(2r⁴) + ¼(Zr⃗₁/r₁³ − Zr⃗₂/r₂³)·r⃗/r³,
+  holds for an eigenstate. On ψ it holds to 1.6 × 10⁻⁵ and 2.3 × 10⁻⁵ at ω_ψ = 5 and 6, with each side about 0.0027 and
+  its terms up to 0.013. Its left side comes from H3's quadrature, angles first around r = 0. This supports
+  p⃗ = (p⃗₁ − p⃗₂)/2, as in H3's `quadrature.py`.
+- **The printed D₃ on ψ.** The formula is evaluated under section 12's two readings and without projection. ⟨X₁⟩ comes
+  from run 6's `he_d2_output.txt`. The δ terms are exact (recomputed; they agree with run 6's to 3 × 10⁻¹⁴). Q62, Q18
+  and ⟨1/r⁴⟩ come from H3's quadrature; orders 12 and 16 agree to 4 × 10⁻¹¹, and the norm and ⟨1/r⟩ meet the exact
+  values to 10⁻¹⁴. ⟨p⃗4πδ³(r)p⃗⟩ = 16∫R²ψ₁(R, R, 0)²dR/n is exact: for a triplet, ∇_rψ at r = 0 is ψ₁(R, R, 0)R̂.
+
+  | ω_ψ | (a) total L = 0 | (b) l₁ = 0 | no projection |
+  |---|---|---|---|
+  | 3 | 1 184.389 | 1 184.395 | 1 224.938 |
+  | 4 | 1 174.736 | 1 174.741 | 1 214.513 |
+  | 5 | 1 175.100 | 1 175.106 | 1 214.935 |
+  | 6 | 1 175.037 | 1 175.043 | 1 214.863 |
+
+  It has settled to about 0.1 (last steps +0.36, −0.06). Its parts at ω_ψ = 6: −8⟨X₁⟩ = 2 001.027, the δ terms
+  −825.903, −(28/5)Z Q18 = −0.127, (16/5)⟨1/r⁴⟩ = +0.085 (⟨1/r⁴⟩ = 0.026 568), the tensor −0.028, and
+  −(3/5)⟨p⃗4πδ³(r)p⃗⟩ = −0.017 (⟨p⃗4πδ³(r)p⃗⟩ = 0.028 140).
+- **On 2³S the two readings differ by 6 × 10⁻³.** Reading (b) keeps (3/10)Z⟨4πδ³(r₁)ψ_r(0, r₂, r₂)²⟩ = 0.0060, where
+  ψ_r = ∂ψ/∂r₁₂ and the average is 0.0097 to 0.0102 for ω_ψ = 3 to 6. Reading (a) gives zero. Without any projection the
+  term is 39.83, the cusp part: ⟨4πδ³(r₁)ψ₁(0, r₂, r₂)²⟩ = 66.37, which equals Z²⟨4πδ³(r₁)⟩ to 2 × 10⁻⁵ relative at
+  ω_ψ = 6. So 2³S cannot settle section 12's question: its rows would need D₃ to 10⁻³. The question matters for 2³P,
+  where reading (a) keeps a cusp term of the 1s electron (section 12).
+- **The printed one-electron D₃ holds for hydrogen 2s** (`hyd_s_pl3.py`). On 1s, E = −Z²/2, so the 1s rows (section 6)
+  fix only one combination of the formula's coefficients of E·4πZδ and Z²·4πZδ. On 2s, E = −Z²/8, so the two
+  coefficients enter differently. The new code takes any s state f(r); its source vectors come from SymPy. On 1s it
+  reproduces `hyd_pl3.Rows` on the same ladder to 10⁻⁵⁹, and its D₃ fits match section 6's (6.635 561, 6.635 537,
+  6.635 678 on n = 96, against −10 + 24 ln 2 = 6.635 532). For 2s (Z = 1) the exact constants are A₃ = −33/80 (as in
+  section 28's 1s2s limit), B₃ = √2, C₃ = −1, ⟨r⁻³⟩_reg = −3/8, ⟨X₁⟩ = −9/16. The printed D₃, with the p⃗δp⃗ term
+  projected out as on 1s, is **21/160 + ln 2 = 0.824 397 2**. The 2s rows give 0.824 399 6, 0.824 399 3 and 0.824 408 0
+  on n = 96 (k from 10³ to 10^5.5, 10^3.5 to 10⁶, 10^2.5 to 10⁵). The n = 72 ladder gives 0.824 460, 0.824 739 and
+  0.824 419. So the printed one-electron D₃ holds for 2s to 2.4 × 10⁻⁶ (1.1 × 10⁻⁵ on the third window). A misprinted split that kept 1s right would
+  move 2s's D₃ by 3/80 per unit change of the E coefficient (`hyd_s_pl3.split_sensitivity`). The rows therefore fix the
+  E coefficient, 7/2, to about 3 × 10⁻⁴. Helium 2³S without the e-e interaction is 1s2s, so this covers every term of order
+  zero in the e-e coupling.
+- **The rows' D₃ depends on the fitted form** (`he_d3.py rows`). The rows are `densex`'s at ω_ψ = 5, 6 and (new) 7,
+  with A₃(ψ), B₃(ψ) and C₃(ψ) fixed. D₃ is solved with two to four further terms on neighbouring nodes, on windows from
+  k = 64 to 2 896:
+
+  | ω_ψ | D, E ln k/k^1.5, F/k^1.5 | + G/k² | + H ln k/k² |
+  |---|---|---|---|
+  | 5 | 1 190.8 to 1 198.2 | 1 188.6 to 1 205.4 | 1 185.6 to 1 220.7 |
+  | 6 | 1 185.8 to 1 197.2 | 1 183.4 to 1 192.4 | 1 180.8 to 1 202.6 |
+  | 7 | 1 185.2 to 1 196.9 | 1 182.8 to 1 191.3 | 1 180.1 to 1 201.1 |
+
+  ψ's size moves the rows' D₃ by about −4.5 from ω_ψ = 5 to 6 and −0.5 from 6 to 7. The lowest window of each form falls
+  as terms are added (1 185.2, 1 182.8, 1 180.1 at ω_ψ = 7) and has not settled. So run 18's "D₃ ≈ 1 190 ± 5"
+  understated how much the result depends on the form.
+- **The ladder's reach does not explain why D_eff rises above k ≈ 4 × 10³.** Here D_eff = k(kR/10 − A₃ − B₃/√k −
+  C₃ ln k/k). Extrapolated in 1/κ_max (2 densex − ext, ω_ψ = 5), D_eff moves by 8 × 10⁻³ at k = 4 096, 0.07 at 16 384
+  and 0.5 at 65 536. Over the same range it rises from 1 117 to 1 157 to 1 203. So the cause is a second basis error, like
+  P_L2's near 10⁵ (section 18), or higher terms of the form.
+- **The printed D₃ against the rows.** The projected value, 1 175.04 under either reading, lies 5 to 22 below the rows'
+  D₃ at ω_ψ = 7. The unprojected value, 1 214.86, lies 14 to 35 above. Neither fits the rows. The projected reading is
+  the closer one. Its one-electron part is now confirmed on 1s and 2s. So the gap points to the terms of first and
+  second order in the e-e coupling, or to ψ's residual (the formula assumes an exact eigenstate; the rows follow ψ's own
+  D₃). The rows' fits cannot tell which. Two e-e parts are large: the −1/r in X₁'s E − V, worth +37.3, and
+  −(23/6)(1/r₂)4πZδ³(r₁), worth −14.3. The cause is open.
+- **What it means for rule HE-E3.** E_L3's integrand subtracts (C₃ ln k/k + D₃/k)θ(k − 1). An error ΔD₃ leaves ΔD₃/k in
+  the remainder. That term integrates to ΔD₃ ln K below K, and a tail fitted in powers of k^(−3/2) cannot absorb it. So
+  ΔD₃ moves E_L3 by about (2/3π)ΔD₃ ln K, or 2ΔD₃ for K = 10⁴. Rule HE-E3 therefore needs ψ's own D₃ to about 10⁻²,
+  as rule HE-E2 had ψ's own D of P_L2 (section 17). The fits spread by about 10, and the formula gives an exact-state
+  value whose residual on ψ is unknown, so neither is enough. The next step is to derive ψ's own D₃ as section 17
+  derived P_L2's: the finite parts of ⟨AX|(E − H)|AX⟩ and ⟨AY|(E − H)|Av⟩ (A = E − H, X, Y, v as in section 27), plus γ
+  terms fixed on 1s. `hyd_s_pl3.py` gives 2s as a second exact check. The result will also decide whether the gap
+  above is ψ's residual or the formula.
