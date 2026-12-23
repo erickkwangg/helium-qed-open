@@ -1,0 +1,75 @@
+# W3c run 21 (blind): diagnostics before rule HE-E3 (NOTES.md section 31). Pointwise rows at k off the rule's grid, and He+'s exact rows; no integral of helium rows over k.
+
+$ python helium/checks/w3c/he_el3.py calib   (He+, Z = 2, exact rows: tail forms on the P2 nodes against the true tail beyond 1e4)
+He+ (Z = 2): exact rows (hyd_el3 L96) at the 36 nodes of G(12); I3 by rule H-E3's scaling law -4982.82187877
+  Q0 -677.050800801  Q12 -4224.5829539  true tail beyond 1e4 -81.18812407
+  P2 nodes, y = k^1.5 Rs: 104.34: -3123.7, 124.7: -3175.695, 169.86: -3261.868, 258.63: -3370.924, 428.71: -3489.486, 749.49: -3604.922, 1334.2: -3707.752, 2332.6: -3792.706, 3866.5: -3858.303, 5887.1: -3905.524, 8018.9: -3936.372, 9584.3: -3952.792
+  EGHI  window (300, 10000): n 8  T -81.183497  T - true 0.00463 (5.7e-5 rel)  rms 0.00565  coefficients -4191.37, -4284.51, 3000.44, 13090.8
+  EGHI  window (700, 10000): n 7  T -81.185314  T - true 0.00281 (3.5e-5 rel)  rms 0.00161  coefficients -4191.69, -4417.96, 3017.45, 13907.8
+  EGHI  window (300, 6000): n 6  T -81.181561  T - true 0.00656 (8.1e-5 rel)  rms 0.00365  coefficients -4191.12, -4219.99, 2991.35, 12788.7
+  EGHI  window (300, 4000): n 5  T -81.17935  T - true 0.00877 (0.00011 rel)  rms 0.00196  coefficients -4190.85, -4157.9, 2982.43, 12508.9
+  EGHI  window (100, 4000): n 9  T -81.157424  T - true 0.0307 (0.00038 rel)  rms 0.0446  coefficients -4188.28, -3595.89, 2900.01, 10136.9
+  EGHI  window (100, 10000): n 12  T -81.171515  T - true 0.0166 (0.0002 rel)  rms 0.068  coefficients -4189.62, -3769.92, 2929.12, 10676.0
+  EGH   window (300, 10000): n 8  T -81.134335  T - true 0.0538 (0.00066 rel)  rms 0.218  coefficients -4183.75, -1747.55, 2659.48
+  EGH   window (700, 10000): n 7  T -81.151447  T - true 0.0367 (0.00045 rel)  rms 0.092  coefficients -4185.89, -2087.69, 2717.91
+  EGH   window (300, 6000): n 6  T -81.114523  T - true 0.0736 (0.00091 rel)  rms 0.166  coefficients -4181.96, -1600.99, 2629.47
+  EGH   window (300, 4000): n 5  T -81.094951  T - true 0.0932 (0.0011 rel)  rms 0.117  coefficients -4180.26, -1474.78, 2603.01
+  EGH   window (100, 4000): n 9  T -80.953409  T - true 0.235 (0.0029 rel)  rms 0.888  coefficients -4167.56, -483.055, 2395.74
+  EGH   window (100, 10000): n 12  T -81.047353  T - true 0.141 (0.0017 rel)  rms 1.23  coefficients -4174.39, -723.583, 2461.07
+  EGI   window (300, 10000): n 8  T -80.738199  T - true 0.45 (0.0055 rel)  rms 1.9  coefficients -4123.27, 17941.4, -100352.0
+  EGI   window (700, 10000): n 7  T -80.837507  T - true 0.351 (0.0043 rel)  rms 0.922  coefficients -4132.68, 18992.0, -124789.0
+  EGI   window (300, 6000): n 6  T -80.615693  T - true 0.572 (0.0071 rel)  rms 1.36  coefficients -4114.51, 17356.8, -91740.5
+  EGI   window (300, 4000): n 5  T -80.506666  T - true 0.681 (0.0084 rel)  rms 0.916  coefficients -4106.92, 16884.3, -85063.9
+  EGI   window (100, 4000): n 9  T -79.939654  T - true 1.25 (0.015 rel)  rms 5.05  coefficients -4066.26, 14167.5, -46933.8
+  EGI   window (100, 10000): n 12  T -80.349362  T - true 0.839 (0.01 rel)  rms 7.56  coefficients -4091.12, 15092.4, -54172.2
+  eFGH  window (300, 10000): n 8  T -81.282936  T - true -0.0948 (-0.0012 rel)  rms 0.0335  coefficients -7.3458, -4098.12, -703.643, 2347.41
+  eFGH  window (700, 10000): n 7  T -81.252308  T - true -0.0642 (-0.00079 rel)  rms 0.0111  coefficients -5.57454, -4119.42, -1058.79, 2440.42
+  eFGH  window (300, 6000): n 6  T -81.317153  T - true -0.129 (-0.0016 rel)  rms 0.0203  coefficients -8.75393, -4082.22, -546.23, 2296.32
+  eFGH  window (300, 4000): n 5  T -81.355387  T - true -0.167 (-0.0021 rel)  rms 0.0103  coefficients -10.1892, -4066.31, -405.618, 2248.47
+  eFGH  window (100, 4000): n 9  T -81.611904  T - true -0.424 (-0.0052 rel)  rms 0.158  coefficients -19.6781, -3961.55, 450.217, 1945.18
+  eFGH  window (100, 10000): n 12  T -81.432606  T - true -0.244 (-0.003 rel)  rms 0.274  coefficients -14.5429, -4014.76, 227.004, 2057.31
+
+$ python helium/checks/w3c/he_el3.py hep   (He+: the rule estimator, without and with an added offset; U_CAL)
+He+ (Z = 2), exact rows at G(12); I3 by rule H-E3's scaling law -4982.82187877; rule HE-E3's estimator:
+  exact rows: I3 -4982.80983365  I3 - ref 0.012  (delta0 -1.27049e-7, T -81.177349, rms 0.00194; windows a, b: I3 - ref 0.00709, 0.0138)
+  rows + 0.0005 k/(k + 6): I3 -4982.83834494  I3 - ref -0.0165  (delta0 0.000499819, T -81.18464, rms 0.00224; windows a, b: I3 - ref -0.0222, -0.0144)
+  U_CAL = 2 x the larger |I3 - ref| = 0.0329
+
+$ python helium/checks/w3c/he_el3_diag.py fits
+densex, omega 5, omega_psi 7 (stored rows), psi's own constants: y = k^1.5 Rs
+  64: -3076.237  91: -3189.269  128: -3292.58  181: -3390.855  256: -3482.212  362: -3566.267  512: -3642.79  724: -3711.165  1024: -3770.561  1448: -3819.26  2048: -3854.414  2896: -3870.915  4096: -3860.021  5793: -3806.719  8192: -3685.632  11585: -3453.737  16384: -3038.224  23170: -2316.195  32768: -1080.076  46341: 1019.728  65536: 4573.88
+  EGHI   k 300 to 4100 (n 8): E -3206.701  G 177031.0  H -25042.2  I -691896.0  delta0 -  rms 3.54
+  EGHI+d k 300 to 4100 (n 8): E -4331.59  G -4130.96  H 3052.34  I 12190.5  delta0 0.000520477  rms 0.00197
+  EGHI   k 300 to 8192 (n 10): E -2174.062  G 411024.0  H -58977.2  I -1.717e+6  delta0 -  rms 17.8
+  EGHI+d k 300 to 8192 (n 10): E -4334.213  G -4555.5  H 3118.12  I 13843.0  delta0 0.000521659  rms 0.00837
+  EGHI   k 300 to 16384 (n 12): E -82.49668  G 960796.0  H -136489.0  I -4.25941e+6  delta0 -  rms 73.4
+  EGHI+d k 300 to 16384 (n 12): E -4335.986  G -4905.32  H 3170.13  I 15312.7  delta0 0.000522037  rms 0.0224
+  EGHI   k 700 to 16384 (n 10): E 1778.131  G 1.83085e+6  H -245384.0  I -9.78256e+6  delta0 -  rms 50.3
+  EGHI+d k 700 to 16384 (n 10): E -4338.126  G -5593.02  H 3262.01  I 19093.2  delta0 0.000522194  rms 0.0133
+  EGHI   k 300 to 65536 (n 16): E 13465.21  G 5.42941e+6  H -741763.0  I -2.65574e+7  delta0 -  rms 931.0
+  EGHI+d k 300 to 65536 (n 16): E -4373.691  G -14490.2  H 4527.26  I 59445.6  delta0 0.000524852  rms 1.08
+  EGHI   k 128 to 65536 (n 19): E 7258.599  G 2.19271e+6  H -335554.0  I -7.83907e+6  delta0 -  rms 1.13e+3
+  EGHI+d k 128 to 65536 (n 19): E -4355.31  G -7726.63  H 3631.34  I 24131.6  delta0 0.000524478  rms 1.37
+
+$ OMP_NUM_THREADS=1 python helium/checks/w3c/he_el3_diag.py rows 6 7 densex   (run as /tmp/w3c/diag_rows.py 6 7 densex, the same code)
+omega_psi 7  omega_D 6  omega_P 6  ladder densex (kappa 10 to 20480, 12 values)  N_D 732  N_P 648  (source vectors 92.0 s, all 525.2 s)
+  basis A3_N -49.7617571921  (T part -43.16466612, W part -6.597091070)
+  k          R_N(k)/10                k R_N(k)/10          k R_N/10 - A3_N      R_N T part        R_N W part
+  1024       -0.03964582188990214     -40.59732161525979        9.164435577    -0.349706779887   -0.0467514390120
+  2896       -0.01514920499047346     -43.87209765241115        5.889659540    -0.132748428652   -0.0187436212527
+  4096       -0.01091502293081748     -44.70793392462841        5.053823267   -0.0954956410559   -0.0136545882523
+  5793      -0.007843136201865057     -45.43528801740427        4.326469175   -0.0685286200165  -0.00990274200220
+  8192      -0.005623241321213564     -46.06559290338152        3.696164289   -0.0490772942133  -0.00715511899880
+  16384     -0.002873483600998897     -47.07915531876593        2.682601873   -0.0250344888185  -0.00370034719150
+  65536    -0.0007381154129897781     -48.37313170569810        1.388625486  -0.00641676025815 -0.000964393871747
+seconds 755.9
+
+$ OMP_NUM_THREADS=1 python helium/checks/w3c/he_el3_diag.py rows 5 7 halfx   (run as /tmp/w3c/diag_rows.py 5 7 halfx, the same code)
+omega_psi 7  omega_D 5  omega_P 5  ladder halfx (kappa 10 to 20480, 23 values)  N_D 904  N_P 848  (source vectors 112.1 s, all 765.7 s)
+  basis A3_N -49.7642818225  (T part -43.16596472, W part -6.598317099)
+  k          R_N(k)/10                k R_N(k)/10          k R_N/10 - A3_N      R_N T part        R_N W part
+  1024       -0.03964576183564107     -40.59726011969646        9.167021703    -0.349706204860   -0.0467514134963
+  2896       -0.01514918338369606     -43.87203507918378        5.892246743    -0.132748222864   -0.0187436109727
+  4096       -0.01091500759875273     -44.70787112449120        5.056410698   -0.0954954950897   -0.0136545808979
+  5793      -0.007843125343806972     -45.43522511667379        4.329056706   -0.0685285165973  -0.00990273684076
+  8192      -0.005623233640664079     -46.06552998432013        3.698751838   -0.0490772209743  -0.00715511543234

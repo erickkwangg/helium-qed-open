@@ -492,6 +492,24 @@ was printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entri
 (section 30), constants only. It forms no integral of P_L3 over k and no value of E_L3. Its transcript holds no number
 of the lead's, so later runs may read it.
 
+### Run 21 (2026-12-23, start 20:41 UTC): the same slip as runs 5 to 20, nothing of the lead's seen
+
+Run 21's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 18 to 20 and their log lines, and the top-level names. Then the
+line counts of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`
+(`wc -l` only), the last 15 headings of `JOURNAL.md` (all W3c's), W3c's run 14 to 20 entries by line range (4104 to
+the end, all W3c's), the names in `tools/`, in `helium/` and `helium/checks/` (folder names only) and in this folder;
+then `print_entry.py` (its head and its output, W3c's entry only), and from there on the rule was kept. Also seen, all
+allowed: this file's headings and sections 0 (run 20), 2, 3, 8, 23 to 25 and 30; `hyd_el3.py`, `he_el2.py`,
+`he_el2_rows.py`, `he_kgrid.py`, parts of `he_pl3.py`, `he_pl3_sub.py`, `he_pl3_reach.py` and R3c's `lk_he.py`
+(ladder names); W3c's stored outputs. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, `CLAIMS.md`, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 21.** Blind, like runs 5 to 11 and 14 to 20. It writes rule HE-E3 for E_L3(2³S) (section 31) and
+pushes it before any row of its bases on its grid exists. Its transcript holds no number of the lead's, so later runs
+may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2375,3 +2393,51 @@ check, whose targets are exact.
   ω_ψ ≥ 6. One assumption remains: the one-electron constants carry over to two electrons (as γ did in section 17).
   With D₃(ψ) fixed, the rows show next terms of order 3 × 10³ k^(−3/2) below k ≈ 3 × 10³, and a basis error above. The
   rule must treat both, as rule HE-E2 did for P_L2.
+
+## 31. Rule HE-E3: E_L3 of helium 2³S (run 21; fixed before any integral of helium rows over k, pushed before its rows)
+
+Written blind (section 0, run 21). When it was pushed, no row of its bases on its grid existed and no integral of
+helium rows over k had been formed. What preceded it: pointwise rows at k off its grid (`he_pl3_reach_output.txt`, runs
+18 and 19; run 21's diagnostics below) and He⁺'s exact rows. The rule in full, with every formula, is the docstring of
+`he_el3.py`; this section states it in words and gives the evidence behind its two new choices. A change after its
+first application is a deviation, to be recorded with its reason. Everything it produces is an estimate
+(PREREGISTRATION.md section 2); u is a numerical uncertainty, its terms added linearly.
+
+- **Why a new element.** Section 30 found the `densex` rows drifting from the large-k form above k ≈ 3 × 10³. Run 21
+  located the cause (`he_el3_diag.py`, output `he_el3_diag_output.txt`; pointwise rows only, at k = 1 024 to 65 536,
+  ω_ψ = 7). With the partner basis one size larger (ω_D = ω_P = 6, N_D 732, N_P 648), k R_N/10 drops by −2.159,
+  −2.152, −2.150, −2.149, −2.147, −2.144 and −2.149 × 10⁻⁴ at k = 1 024, 2 896, 4 096, 5 793, 8 192, 16 384 and
+  65 536: a constant, 97 % of it in the ³Dᵉ (T) part. A denser ladder (`halfx`, ratio about √2 up to 20 480, N_D 904)
+  gives the same kind of step, −1.544, −1.527, −1.522, −1.520, −1.518 × 10⁻⁴ from 1 024 to 8 192. So the rows carry a
+  basis error that is a constant δ₀ in k R_N/10 over this range, not a ladder-reach error (the reach moves the rows by
+  under 10⁻⁵ there, sections 28 and 29). A constant in k R_N/10 is a term δ₀k^1.5 in y = k^1.5 Rs, which is what bent
+  the rows away. With that term added, the stored ω_ψ = 7 rows (ω = 5) follow E + (G + H ln k)/√k + I/k + δ₀k^1.5 with
+  rms 0.002, 0.008 and 0.022 on k = 300 to 4 096, 8 192 and 16 384 (without it, 3.5, 18 and 73), with E = −4 331.6,
+  −4 334.2, −4 336.0 and δ₀ = 5.205, 5.217, 5.220 × 10⁻⁴. Up to 65 536 the rms grows to 1.1 (the reach starts to
+  matter there).
+- **The tail's shape, calibrated on He⁺** (`he_el3.py calib`; He⁺'s exact rows on rule H-E3's L96 at the 36 nodes;
+  the true tail beyond 10⁴ is I3(He⁺) by rule H-E3's scaling law minus Q0 + Q12, −81.188). y(k) of He⁺ settles towards
+  a constant (−3 111 at 10², −3 957 at 10⁴, −4 169 at 3 × 10⁶): no ln k/k^1.5 term, as for P_L2 (section 18). On the 8 P2
+  nodes from k = 300, EGHI misses the tail by +0.0046 (6 × 10⁻⁵ relative), EGH by +0.054, EGI by +0.45 and rule H-E3's
+  form with e ln k by −0.095; EGHI is kept. The helium fit's E (−4 334) is 1.034 times He⁺'s (−4 191), as A₃ to D₃ are
+  (1.036 to 1.037 times He⁺'s), so the shape carries over plausibly; that is not a test.
+- **The rule** (details in `he_el3.py`): E_L3 = (2/3π)I3 with I3 = ∫₀^∞ [kR/10 − A₃ − B₃/√k − (C₃ ln k + D₃)/k θ(k − 1)]
+  dk; ψ at ω_ψ = 7 (5 and 6 for u_ω); ψ's own A₃ (section 28, `he_a3_own`) and the per-part B₃, C₃, D₃ of section 30;
+  rows of k R_N/10 on `densex` at the 36 nodes of G(12) and k = 0 (`he_el3_rows.py`): o6w7 (ω 6, the value), o5w7
+  (ω 5), ext (reach 10 240), o5w5 and o5w6. For each set: Q0 and Q12 on the grid; the fit EGHI + δ₀k^1.5 on the 8 P2
+  nodes with k ≥ 300; the offset removed from k ≥ 1, −δ₀(K − 1); T, the fitted shape beyond K = 10⁴ without the
+  offset; I3 = Q0 + Q12 − δ₀(K − 1) + T. Value I3* = I3[o6w7].
+- **u** (in I3): u_basis = 2|I3[o6w7] − I3[o5w7]|; u_ladder = 2|I3[o5w7] − I3[ext]|; u_ω from the ω_ψ steps on ω = 5
+  rows as in rule HE-E2; u_fit, the larger change from two sub-windows (k ≥ 700; 300 ≤ k ≤ 8 100); u_onset = 300|δ₀|
+  (below k = 300 the offset is not measured; it is assumed to build up monotonically within [0, δ₀]); u_const, the
+  change with the alternative constants (A₃ of `he_d3_own`, the cusp-scaled B₃ = 2√2S and C₃ = −2ZS of sections 28
+  and 29, D₃ with one κ); u_cal = 0.033, fixed by `he_el3.py hep` before any helium row: twice the larger error of the
+  estimator on He⁺'s exact rows, +0.012 as they are and −0.0165 with an added offset 5 × 10⁻⁴ k/(k + 6) (whose fitted
+  δ₀ is 4.998 × 10⁻⁴; the error comes from the offset not being constant near k = 300, which u_onset bounds).
+- **Guards**: g1, the k = 0 plateaus of o6w7 and o5w7 within 10⁻³; g2, every main fit's rms < 1 in y; g3,
+  0 < δ₀[o6w7] < δ₀[o5w7]; g4, every arb radius < 10⁻³⁰. If one fails, the value is exploratory until a deviation
+  says why it may be used.
+- **Assumptions, stated**: the EGHI shape beyond K; the rows' basis error constant in k R_N/10 on the fit window; the
+  one-electron per-part constants carried over (section 30). What a skeptic should check: that two bases with
+  different offsets (ω = 5 and 6) give the same I3 within u. u_basis is exactly that test.
+- **Not covered**: E_L1, E_L of 2³S; 2³P; the comparison (task step 6, by a script written before it is run).
