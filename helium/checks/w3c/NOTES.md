@@ -144,6 +144,27 @@ yours to judge. If not, discard section 11's verdict; `hion_el.py` reads only st
 it in seconds. **For later W3c runs:** do not read the transcript of W3c run 4 (the W3c run that started 2026-12-23
 05:44 UTC).
 
+### Run 5 (2026-12-23, start 06:15 UTC): one slip of procedure, nothing of the lead's seen
+
+Run 5's first command was `date -u; git log --oneline | head -20; ls`, so `git log` ran without a path filter and before
+`print_entry.py`, against the rule of run 4. This time it printed only W3c's own record: the twenty subjects were the
+commits of W3c's runs 1 to 4 and the three log lines of those runs (`Log agent run … (W3c)`), because W3c has made more
+than twenty commits since W3's last one. No subject of W3 or W3b appeared. Then `print_entry.py` printed W3c's entry, and
+the rule was kept from there on.
+
+What run 5 saw, all allowed: W3c's entry, the headings list of `JOURNAL.md` (W3's headings show only the task title), W3c's
+run 4 journal entry, this file, the first twelve lines of `CLAIMS.md` (the header), the code of R3c (`po.py`, `pe.py`,
+`lk_he.py`, `solve_states.py`, `ops.py`'s docstring; all written before W3 started), the docstrings of
+`helium/wavefunctions/integrals.py`, `solver.py` and `quadrature.py`, and YPP18's source lines 250 to 296 and 648 to 852
+(the definition of E_L2, appendices A and B; not its Table 1, lines 600 to 629). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests ran
+without `tests/test_w3_*.py` (`--ignore-glob`), with counts only.
+
+**Decision for run 5.** Nothing of the lead's was seen, so run 5 is blind, the first W3c run that is. It starts helium
+2³S (section 13). It forms no value of E_L2, E_L3 or E_L1 of helium and no integral of P_L2 over k: those wait for rules
+pushed first.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -598,3 +619,49 @@ coefficient that 2³P needs. That takes l = 0 and l = 2 intermediate states (and
 Their size on 2p (SymPy, `tests/test_w3c_hion.py::test_pdeltap_terms_on_hydrogen_2p`): |∇φ(0)|² = Z⁵/32π, so the term is
 Z⁶/64 in D₁ and 3Z⁶/160 in D₃, about 0.016 and 0.019 for Z = 1. That is some 500 times the precision the 1s fits reached
 (sections 6 and 9), so 2p rows of that quality can resolve it.
+
+## 13. Run 5: P_L2(k) of helium 2³S (blind; pointwise only, no integral over k, no value of E_L2)
+
+Code `he_pl2.py` (formulas in its docstring), output `he_pl2_output.txt`, tests `tests/test_w3c_he_pl2.py` (7, fast, about
+12 s). Run 5 is blind to the lead (section 0). Everything below is an estimate on a finite basis unless called exact.
+
+- **Form.** For real ψ, Pψ = i c and δj ψ = i a with real vectors, so P_L2(k) = ⟨a|(E − H − k)⁻¹|c⟩, with c = −(∇₁ + ∇₂)ψ
+  and a = −½(∇₁∇₁² + ∇₂∇₂²)ψ + ½B(∇₁ + ∇₂)ψ (`eq:deltaj`). On R3c's ³Pᵒ basis F = x₁φ − x₂φ̃ (`po.py`: exact H, S and
+  b = ⟨F|(∇₁ + ∇₂)ψ⟩, written before W3 started), P_L2,N(k) = aᵀ[H − (E − k)S]⁻¹b/⟨ψ|ψ⟩ with the new vector
+  a_m = ⟨F_m|a⟩. Its kinetic part is taken by parts, ∫(∇₁·F)(∇₁²ψ), after exchange symmetry; its Breit part is
+  ½∫[F·v/r + τσ/r³] with τ = F·r⃗, σ = v·r⃗, split so that the only r⁻³ left is (r₁² − r₂²)²/r³, which is integrable.
+- **Integrals.** Where all indices are ≥ −1, the exact table of S7. The rest (r₁₂⁻², r₁⁻² and the (r₁² − r₂²)²/r³ kernel)
+  are finite but involve logarithms of the exponents, so they come from a one-dimensional quadrature in t after the
+  angular average and an exact ρ integral (docstring). At 80 digits it agrees with the exact table to 1 × 10⁻⁴¹ wherever
+  both apply, steep exponents included. At 32 digits steep cases came out wrong by up to 5 × 10⁻⁵, at 50 by up to
+  5 × 10⁻¹⁶ (found in this run; the code uses 80, and the test asks 10⁻¹⁶).
+- **The k = 0 identity, exact.** P_L2(0) = −i⟨δj·R⟩ = ½Σ⟨[Rᵃ, [Rᵃ, H⁽⁴⁾]]⟩ = (5/4)⟨p₁² + p₂²⟩ + 2⟨1/r⟩ for any real ψ
+  (derived in SymPy in the test file; for one electron it is section 4's 5Z²/4). With ρ the coefficients of Rψ on the
+  basis (exact, since the basis holds ψ's primitives in both orders), −a·ρ/⟨ψ|ψ⟩ meets it to 25 digits, the kinetic
+  part (5/4)⟨p₁² + p₂²⟩ and the Breit part 2⟨1/r⟩ separately. The Breit part is where the r₁₂⁻² integrals and the
+  (r₁² − r₂²)²/r³ kernel enter, so this tests them in place.
+- **The basis solve at k = 0** differs from the identity only by the residual of the variational ψ. On bases of ψ's pair
+  (5/2, 4/5) in both orders, full to ω (no steep functions), with ψ to the same ω:
+
+  | ω | N | E(2³S) | P_L2,N(0) − identity | P_L2,N(1) | P_L2,N(16) | k P_L2,N at k = 1024 |
+  |---|---|---|---|---|---|---|
+  | 3 | 40 | -2.174836453 | 0.012 | 4.40195097 | 1.19088239 | 29.20855 |
+  | 4 | 70 | -2.175204306 | -0.00073 | 4.38611776 | 1.19995208 | 31.25351 |
+  | 5 | 112 | -2.175227995 | -8.3e-5 | 4.38500028 | 1.20303236 | 32.70716 |
+  | 6 | 168 | -2.175229317 | -1.2e-6 | 4.38491947 | 1.20398852 | 33.76642 |
+  | 7 | 240 | -2.175229367 | 5.8e-7 | 4.38491444 | 1.20427915 | 34.55923 |
+
+  At k ≤ 16 the rows converge (P_L2(1) moves by 8 × 10⁻⁵ from ω = 5 to 6). At large k they cannot: with no steep
+  functions the basis's own limit k P_L2,N → aᵀS⁻¹b/⟨ψ|ψ⟩ grows with ω (31.7, 33.3, 34.5 for ω = 4, 5, 6), as R3c found for
+  ln k₀. The large-k region needs R3c's steep ladders.
+- **Large-k constants available now** (YPP18 appendix B, our averages): A₂ is the true limit; B₂ = −√2 Z² 4π⟨δ³(r₁) + δ³(r₂)⟩
+  and C₂ = (Z³/2) 4π⟨δ³(r₁) + δ³(r₂)⟩, with 4π⟨δ³(r₁) + δ³(r₂)⟩ = 33.1841710 (ω = 7) on the largest ψ here. D₂ needs ⟨X₁⟩ (with
+  YPP18's regularized ⟨1/r₁³⟩), the tensor term (Z/4)⟨B^{ij}(3r₁ⁱr₁ʲ − δⁱʲr₁²)/r₁⁵⟩, (Z/2)⟨r⃗₁·r⃗/(r₁³r³)⟩ and the
+  δ³(r₁) averages with 1/r₂ and p₂²: not computed yet.
+- **What stopped run 5.** One quadrature at 80 digits takes 0.1 to 0.5 s for steep exponents, and a steep basis needs
+  thousands of distinct ones: too slow for a run. **Next (blind runs):** (1) closed forms for the three non-standard
+  kinds. The (r₁² − r₂²)²/r³ kernel is rational: in the variable s the powers are all ≤ −3, so no logarithm appears. The
+  r₁₂⁻² integrals are a rational plus rationals times logarithms (powers ≤ −2 of s, elementary). The r₁⁻² ones have the same
+  structure in the other variable. Test each against the quadrature here. (2) P_L2 on R3c's steep ladders (`lk_he.basis_lk`,
+  labels T1, T1d), with the k = 0 identity as a guard and B₂ and C₂ checked against the rows. (3) D₂ from appendix B with our
+  own averages, checked against a fit of the rows. (4) Rule HE-E2 for E_L2(2³S), pushed before any integral over k exists.
