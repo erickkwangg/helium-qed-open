@@ -1,4 +1,6 @@
 One-electron test, hydrogen 1s (Z = 1), units alpha^7 m; reference JCP05 Table I (n = 1) over pi
 part            ours   u(ours)       JCP05/pi    u(ref)  ours - ref         U  verdict
+E_L1    -1.040310889   0.00159   -1.040304575    3.2e-9    -6.31e-6   0.00159  agree   (rule H-E1 (run 3); beta1/pi)
 E_L2      5.30155089  0.000255    5.301556334    3.2e-9    -5.44e-6  0.000255  agree   (rule H-E2 (run 1); beta3/pi)
 E_L3    -12.93835098   0.00145   -12.93835044    3.2e-9    -5.39e-7   0.00145  agree   (rule H-E3 (run 2); beta2/pi)
+E_L     -8.677110978   0.00329   -8.677098684    3.2e-9    -1.23e-5    0.0033  agree   (sum of the three rules; L/pi)

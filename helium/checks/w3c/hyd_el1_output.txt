@@ -1,0 +1,6 @@
+Z = 1: I1 = -4.9023495691618  (Q1 = -1.22555613696, Q2 = -3.60199091289, T = -0.0748025)
+   L120: -4.9023471361242;  more nodes: -4.9023495691618;  tail from 10^5.5: -4.9024076667072;  eom form: -4.9023482088763
+   u terms (in I1): basis 4.87e-6, quadrature 4.35e-30, tail 0.00748, form 1.36e-6
+   guards: P_L1(0) = -1.250000000068709 True; slope 1e5..1e6 1.020635 True; fitted D1 -0.647956703 True; |T| True
+   E_L1(1s, Z = 1) = -1.04031088893  u = 0.00159  (alpha^7 m; an estimate)
+exit 0
