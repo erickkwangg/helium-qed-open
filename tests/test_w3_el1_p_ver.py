@@ -224,3 +224,133 @@ def test_stored_zero_k_comparisons(name, limits):
     again = mod.zero_k_check(row, d["orders"]["8"]["identity"])
     for key in limits:
         assert abs(again[key][2] - got[key][2]) < 1e-12 * max(1.0, abs(got[key][0]))
+
+
+# ------------------------------------------------------------------------------------------------
+# Run 28: the k integral across the double pole
+# ------------------------------------------------------------------------------------------------
+def _made_up_row(n_nodes):
+    """A row with the fields `low_integrals` reads, from made-up pseudostates: a family with one omega < 0 (the
+    pole) and a family without. Returns (row, direct): direct(f, k) is the family's P_ver at any complex k,
+    typed in mpmath from the docstring's formula, with no split at the pole and no kernel in it."""
+    import mpmath as mp
+    import el1_ver
+    rng = np.random.default_rng(28)
+    energy, e4, s = -2.13, -1.97, 0.7
+    spec = {"S": np.array([-0.042065, 0.0645, 0.31, 4.2, 61.0, 930.0]), "Pe": np.array([0.071, 1.1, 29.0, 720.0])}
+    ks, wg, last = el1_ver.gl_grid(n=n_nodes)
+    row = {"s": s, "k": [float(k) for k in ks], "families": {},
+           "gl": {"n": n_nodes, "edges": [float(e) for e in el1_ver.EDGES], "last": [int(m) for m in last],
+                  "weights": [float(x) for x in wg]}}
+    made = {}
+    for fam, om in spec.items():
+        n = om.size
+        sym = lambda: (lambda a: (a + a.T) / 2)(rng.normal(size=(n, n)))          # noqa: E731
+        HB, V, W, T = sym(), sym(), sym(), sym()
+        beta, qyp = rng.normal(size=n) + 2.0, rng.normal(size=n)
+        Y = np.eye(n)
+        cf3s = mod.CONTRACTION[fam] * 3 * s
+        amp, yc, ex = mod.exact_forms(ks, om, beta, Y, V, W, T)
+        hb = np.einsum("ik,ij,jk->k", yc, HB, yc)
+        pver, _ = mod.assemble_family(ks, om, beta, ex, hb, amp @ qyp, cf3s, energy, e4)
+        part = {"omegas": [float(x) for x in om], "beta": [float(x) for x in beta], "P_ver": [float(x) for x in pver]}
+        if fam == "S":
+            reg = lambda k: -beta[1:] / (om[1:] + k)                              # noqa: E731
+            cr = np.array([reg(k) for k in ks])                                    # (K, n - 1)
+            hb_rr = np.einsum("ki,ij,kj->k", cr, HB[1:, 1:], cr)
+            hb_r1 = cr @ HB[1:, 0]
+            k0 = -om[0]
+            cp = reg(k0)
+            tp = float(np.sqrt(np.sum(cp**2)))
+            hp = (float(cp @ HB[1:, 1:] @ cp), float(cp @ HB[1:, 1:] @ cp + 2 * tp * (cp @ HB[1:, 0]) + tp**2 * HB[0, 0]))
+            part["pole"] = {"omega_1": float(om[0]), "beta_1": float(beta[0]),
+                            "split": mod.pole_split(ks, om, beta, Y, V, W, qyp, hb_rr, hb_r1, float(HB[0, 0]), energy, e4,
+                                                    pver * cf3s, hb_pole=hp)}
+        row["families"][fam] = part
+        made[fam] = (om, beta, qyp, HB, V, W, cf3s)
+
+    def direct(fam, k):
+        om, beta, qyp, HB, V, W, cf3s = made[fam]
+        n = len(om)
+        amp = [-mp.mpf(float(beta[i])) / (mp.mpf(float(om[i])) + k) for i in range(n)]
+        form = lambda A: sum(amp[i] * mp.mpf(float(A[i, j])) * amp[j] for i in range(n) for j in range(n))   # noqa: E731
+        uu = sum(a * a for a in amp)
+        qb = -mp.mpf(energy) / 2 * uu - mp.mpf(mod.Z) / 4 * form(V) + form(W) / 2
+        bu = sum(amp[i] * mp.mpf(float(beta[i])) for i in range(n))
+        qyu = sum(amp[i] * mp.mpf(float(qyp[i])) for i in range(n))
+        square = sum((mp.mpf(float(beta[i])) * mp.mpf(float(om[i])) / (mp.mpf(float(om[i])) + k))**2 for i in range(n)) / 2
+        return (form(HB) - mp.mpf(e4) * uu - 2 * k * qb + mp.mpf(energy) * bu - 2 * qyu - square) / cf3s
+    return row, direct
+
+
+def test_pole_split_equals_the_direct_assembly():
+    """Check 5 on made-up pseudostates: R + amp_1 L + amp_1^2 (Q0 + Q1 k) is the family's part as
+    `assemble_family` gives it, at every node (also at nodes 6 % from the pole)."""
+    row, _ = _made_up_row(5)
+    assert max(abs(x) for x in row["families"]["S"]["pole"]["split"]["check5_split_rel"]) < 1e-12
+
+
+@pytest.mark.parametrize("n_nodes,tol", [(5, 2e-7), (8, 2e-10)])
+def test_low_integrals_against_the_finite_part_by_a_complex_path(n_nodes, tol):
+    """F_ver(K) of a made-up row with one pseudostate below the reference state, against Hadamard's finite part
+    taken another way: the real part of the integral of the direct, unsplit k P_ver along a path that passes the
+    double pole in the upper half plane (for a real-analytic integrand that is the finite part: the double
+    pole's antiderivative is single-valued and the simple pole gives the principal value). mpmath, 30 digits.
+    No split, no kernel and no node rule is in the reference."""
+    import mpmath as mp
+    mp.mp.dps = 30
+    row, direct = _made_up_row(n_nodes)
+    li = mod.low_integrals(row)
+    k0 = mp.mpf(0.042065)
+    for j, K in enumerate(li["K"]):
+        if K not in (0.03, 0.1, 1.0, 100.0, 3000.0):
+            continue
+        for fam in ("S", "Pe"):
+            f = lambda z: z * direct(fam, z)                                       # noqa: E731
+            if fam == "S" and K > k0:
+                path = [0, mp.mpf("0.02"), mp.mpc(k0, 0.02), mp.mpf("0.07")] + [x for x in (0.1, 1, 10, 100, 1000) if 0.07 < x < K] + [K]
+                if K < 0.07:
+                    path = [0, mp.mpc(k0 / 2, 0.01), mp.mpc((k0 + K) / 2, 0.005), K]
+            else:
+                path = [0] + [x for x in (0.01, 0.1, 1, 10, 100, 1000) if x < K] + [K]
+            ref = mp.re(mp.quad(f, path))
+            assert abs(li["families"][fam][j] - ref) < tol * max(1, abs(ref)), (fam, K, li["families"][fam][j], ref)
+    for name, v in li["guards"].items():
+        assert max(abs(x) for x in v) < tol, (name, v)
+
+
+GL_ROWS = [f for f in ROWS if f.name.endswith("_gl5.json")]
+
+
+@pytest.mark.skipif(not GL_ROWS, reason="no stored rows on nodes")
+def test_stored_rows_on_nodes():
+    """Rows built with --gl 5 (run 28): check 5 (the whole 3S^e part split at the pole against the direct one),
+    the four guards of the k quadrature at every edge, and the stored low integrals against a new reading."""
+    for f in GL_ROWS:
+        r = json.loads(f.read_text())
+        split = r["families"]["S"]["pole"]["split"]
+        assert max(abs(x) for x in split["check5_split_rel"]) < 1e-9, f.name
+        li = mod.low_integrals(r)
+        assert set(li["guards"]) == {"square", "uu", "cross_1", "cross_w"}
+        for name, v in li["guards"].items():
+            assert max(abs(x) for x in v) < 1e-7, (f.name, name)
+        assert np.allclose(li["F_ver"], r["low_integrals"]["F_ver"], rtol=1e-13, atol=0)
+        assert len(r["k"]) == 110 and r["gl"]["last"][-1] == 110 and r["gl"]["edges"][-1] == 3000.0
+        k0 = -r["families"]["S"]["pole"]["omega_1"]
+        assert min(abs(k / k0 - 1) for k in r["k"]) > 0.05                       # no node near the pole
+
+
+@pytest.mark.slow
+def test_small_row_rebuilt_on_nodes():
+    """The --gl path from scratch on a tiny case (two nodes per panel, order 4): the pole node's columns, check 5,
+    and the low integrals (their guards are coarse with two nodes; only their presence and size are asked)."""
+    args = types.SimpleNamespace(omega_s=4, omega=2, rungs=["5", "20", "80"], steep_omega=None, amax=1, cplus=0,
+                                 cross=False, spectator=[], order=4, kgrid=None, gl=2, e4=None, chunk=400,
+                                 workers=1, out=None)
+    r = mod.build(args)
+    split = r["families"]["S"]["pole"]["split"]
+    assert max(abs(x) for x in split["check5_split_rel"]) < 1e-9 and np.isfinite(split["L_pole"])
+    assert mod.row_checks(r)["check3"] < 1e-9
+    li = r["low_integrals"]
+    assert len(li["F_ver"]) == 22 and all(np.isfinite(li["F_ver"]))
+    assert max(abs(x) for v in li["guards"].values() for x in v) < 0.05

@@ -246,6 +246,11 @@ def build(args):
     bases = el2_p_pl2.families(args.omega, args.rungs, cross=args.cross, steep_omega=args.steep_omega, amax=args.amax,
                                cplus=args.cplus, spectators=tuple(args.spectator))
     ks = np.array(args.kgrid if args.kgrid else KGRID, float)
+    gl = None
+    if getattr(args, "gl", None):                      # run 28: nodes for the k integral (el1_ver.gl_grid)
+        ks, wg, last = el1_ver.gl_grid(n=args.gl)
+        gl = {"n": args.gl, "edges": [float(e) for e in el1_ver.EDGES], "last": [int(m) for m in last],
+              "weights": [float(x) for x in wg]}
     K = ks.size
     old = flint.ctx.prec
     fam_data, coeffs = {}, {}
@@ -264,6 +269,10 @@ def build(args):
             reg = Y[:, 1:] @ amp[:, 1:].T
             tk = np.sqrt(np.sum(amp[:, 1:]**2, axis=1))
             cols += [reg, reg + Y[:, :1] * tk[None, :], Y[:, :1]]
+            if gl:                                        # the pole node k = -omega_1: u_reg and u_reg + t |1> there
+                amp_p = -beta[1:] / (omegas[1:] - omegas[0])
+                reg_p = (Y[:, 1:] @ amp_p)[:, None]
+                cols += [reg_p, reg_p + Y[:, :1] * float(np.sqrt(np.sum(amp_p**2)))]
         C = el1_ver.primitive_coefficients(M, np.concatenate(cols, axis=1))
         coeffs[fam] = C
         fam_data[fam] = dict(M=M, Y=Y, omegas=omegas, beta=beta, amp=amp, yc=yc, ex=ex, ortho=ortho, bxf=np.array([float(v.mid()) for v in bx]),
@@ -327,7 +336,13 @@ def build(args):
                             "H4_of_state_1": hb_11 + 2 * om1 * qb11 - om1**2 / 2,
                             "check4_H4_of_state_1_minus_E4_23S": hb_11 + 2 * om1 * qb11 - om1**2 / 2 - e4_s,
                             "double_pole_coefficient": hb_11 + 2 * om1 * qb11 - om1**2 / 2 - e4}
+            part["pole"]["split"] = pole_split(ks, d["omegas"], d["beta"], d["Y"], d["Vw"], d["Ww"], qyp, hb_rr, hb_r1,
+                                               hb_11, energy, e4, pver * cf3s,
+                                               hb_pole=(float(hb_all[3 * K + 1]), float(hb_all[3 * K + 2])) if gl else None)
         row["families"][fam] = part
+    if gl:
+        row["gl"] = gl
+        row["label"] = "TRIAL row (estimates, diagnostics) on Gauss-Legendre nodes; no value of E_L1; P_ver only"
     row.update({"P_ver": [float(v) for v in total], "k_P_ver": [float(v) for v in ks * total],
                 "parts": {name: [float(x) for x in v] for name, v in tot_parts.items()}, "closure_P2": closure,
                 "seconds": {"exact": t2 - t0, "pointwise": t3 - t2}})
@@ -338,12 +353,122 @@ def build(args):
     print(f"  check 3 (pole split against the direct sum): {max(abs(x) for x in pole['check3_split_rel']):.1e}")
     print(f"  check 4: <1|H4|1> = {pole['H4_of_state_1']:.8f} (omega_1 = {pole['omega_1']:+.6f}); R3's E4(2^3S) {e4_s:.8f}; "
           f"difference {pole['check4_H4_of_state_1_minus_E4_23S']:+.2e}; double-pole coefficient {pole['double_pole_coefficient']:+.6f}")
-    print("  k:        " + "".join("%12g" % k for k in ks))
-    print("  k P_ver:  " + "".join("%12.5f" % v for v in row["k_P_ver"]), flush=True)
+    print(f"  check 5 (the whole 3S^e part split at the pole against the direct one): "
+          f"{max(abs(x) for x in pole['split']['check5_split_rel']):.1e}")
+    if gl:
+        li = low_integrals(row)
+        row["low_integrals"] = li
+        print("  guards of the k quadrature (worst over the edges K): " +
+              ", ".join(f"{name} {max(abs(x) for x in v):.1e}" for name, v in li["guards"].items()), flush=True)
+    else:
+        print("  k:        " + "".join("%12g" % k for k in ks))
+        print("  k P_ver:  " + "".join("%12.5f" % v for v in row["k_P_ver"]), flush=True)
     if args.out:
         pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(args.out).write_text(json.dumps(row) + "\n")
     return row
+
+
+def pole_split(ks, omegas, beta, Y, Vw, Ww, qyp, hb_rr, hb_r1, hb_11, energy, e4, direct, hb_pole=None, charge=Z):
+    """Run 28. The whole 3S^e part of P_ver split at the pole of its lowest pseudostate |1> (omega_1 < 0):
+        c_f 3 s P_ver^S(k) = R(k) + amp_1 L(k) + amp_1^2 (Q0 + Q1 k),      amp_1 = -beta_1/(omega_1 + k),
+    with u_reg = sum_{n>1} amp_n y_n and the forms of the docstring's formula taken apart:
+        R  = hb_rr - E4 uu_rr - 2 k qb_rr + E bu_r - 2 qyu_r - (1/2) sum_{n>1} beta_n^2 omega_n^2/(omega_n + k)^2,
+        L  = 2 hb_r1 - 4 k qb_r1 + E beta_1 - 2 (y_1.qy'),          qb_r1 = -(Z/4) <1|V|u_reg> + (1/2) <1|W|u_reg>,
+        Q0 = hb_11 - E4 - omega_1^2/2,   Q1 = -2 <1|Q_B|1>
+    (<1|u_reg> = 0, so the terms with E4 and with the constant of Q_B have no cross part). R and L are smooth
+    in k across the pole. `direct` is c_f 3 s P_ver^S(k) as the row assembles it: check 5 is the sum against it.
+    hb_pole = (hb of u_reg, hb of u_reg + t|1>) at k = -omega_1 gives L at the pole (rows on nodes only)."""
+    om1, be1, y1 = float(omegas[0]), float(beta[0]), Y[:, 0]
+    form = lambda A, c: np.einsum("ik,ij,jk->k", c, A, c)                         # noqa: E731
+    amp = -beta[None, 1:] / (omegas[None, 1:] + ks[:, None])
+    regc = Y[:, 1:] @ amp.T
+    uu_r = np.sum(amp**2, axis=1)
+    qb_rr = -energy / 2 * uu_r - charge / 4 * form(Vw, regc) + form(Ww, regc) / 2
+    cross = lambda c: -charge / 4 * (y1 @ Vw @ c) + (y1 @ Ww @ c) / 2             # noqa: E731
+    R = (hb_rr - e4 * uu_r - 2 * ks * qb_rr + energy * (amp @ beta[1:]) - 2 * (amp @ qyp[1:])
+         - 0.5 * np.sum((beta[None, 1:] * omegas[None, 1:] / (omegas[None, 1:] + ks[:, None]))**2, axis=1))
+    const = energy * be1 - 2 * float(qyp[0])
+    L = 2 * hb_r1 - 4 * ks * cross(regc) + const
+    qb11 = -energy / 2 - charge / 4 * float(y1 @ Vw @ y1) + float(y1 @ Ww @ y1) / 2
+    Q0, Q1 = hb_11 - e4 - om1**2 / 2, -2 * qb11
+    amp1 = -be1 / (om1 + ks)
+    out = {"R": [float(x) for x in R], "L": [float(x) for x in L], "Q0": float(Q0), "Q1": float(Q1),
+           "check5_split_rel": [float(x) for x in (R + amp1 * L + amp1**2 * (Q0 + Q1 * ks) - direct)
+                                / (np.abs(R) + np.abs(amp1 * L) + np.abs(amp1**2 * (Q0 + Q1 * ks)))]}
+    if hb_pole is not None:
+        kp = -om1
+        amp_p = -beta[1:] / (omegas[1:] + kp)
+        tp = float(np.sqrt(np.sum(amp_p**2)))
+        hb_r1_p = (hb_pole[1] - hb_pole[0] - tp**2 * hb_11) / (2 * tp)
+        out.update(L_pole=float(2 * hb_r1_p - 4 * kp * cross(Y[:, 1:] @ amp_p) + const), hb_r1_pole=float(hb_r1_p),
+                   hb_rr_pole=float(hb_pole[0]))
+    return out
+
+
+def low_integrals(row):
+    """Run 28. F_ver(K) = f.p. int_0^K k P_ver(k) dk at the edges K of a row built with --gl.
+    The families without a pole and the smooth part R of 3S^e: the row's Gauss-Legendre weights (nodes in ln k).
+    The pole terms of 3S^e (omega_1 < 0, k0 = -omega_1; `pole_split`), with I1, I2, I3 = double_pole_kernels:
+        int k amp_1 L dk            = -beta_1 [ sum_nodes w k (L(k) - L(k0))/(k - k0) + L(k0) I1(K) ]   (principal value),
+        int k amp_1^2 (Q0 + Q1 k) dk = beta_1^2 [ Q0 I2(K) + Q1 I3(K) ]                                   (finite part).
+    GUARDS (relative), the same node quadrature on pieces whose integral is known in closed form from the
+    pseudostates: `square` and `uu` as el1_ver.low_integrals, over the pseudostates with omega > 0 of all
+    families; `cross_1` and `cross_w`, the subtraction at the pole applied to L_t(k) = sum_{n>1} g_n/(omega_n + k)
+    with g_n = beta_n^2 and beta_n^2 omega_n (the form L has), against
+        P.V. int_0^K k L_t/(omega_1 + k) dk = sum_{n>1} g_n [omega_1 ln|1 + K/omega_1| - omega_n ln(1 + K/omega_n)]/(omega_1 - omega_n).
+    Returns {"K", "F_ver", "families": {f: [...]}, "pole_terms": {...}, "guards": {name: [...]}}; all in the
+    units of k P_ver (already divided by 3 s c_f)."""
+    from el1_ver import _closed
+    g = row["gl"]
+    k, w = np.array(row["k"], float), np.array(g["weights"], float)
+    edges, last = g["edges"], g["last"]
+    s = row["s"]
+    fam_F = {}
+    sq_q, sq_c, uu_q, uu_c = (np.zeros(len(edges)) for _ in range(4))
+    pole_terms, guards = {}, {}
+    for fam, p in row["families"].items():
+        cf3s = CONTRACTION[fam] * 3 * s
+        om, be = np.array(p["omegas"], float), np.array(p["beta"], float)
+        reg = om > 0
+        sq = k * np.sum((be[None, reg] * om[None, reg] / (om[None, reg] + k[:, None]))**2, axis=1)
+        uu = k * np.sum((be[None, reg] / (om[None, reg] + k[:, None]))**2, axis=1)
+        for j, (K, m) in enumerate(zip(edges, last)):
+            closed = _closed(K / om[reg])
+            sq_q[j] += np.sum(w[:m] * sq[:m]) / cf3s
+            sq_c[j] += np.sum(be[reg]**2 * om[reg]**2 * closed) / cf3s
+            uu_q[j] += np.sum(w[:m] * uu[:m]) / cf3s
+            uu_c[j] += np.sum(be[reg]**2 * closed) / cf3s
+        if int(np.sum(~reg)) == 0:
+            fam_F[fam] = [float(np.sum(w[:m] * k[:m] * np.array(p["P_ver"])[:m])) for m in last]
+            continue
+        assert int(np.sum(~reg)) == 1 and om[0] < 0, "one pseudostate below the reference state is expected"
+        sp_ = p["pole"]["split"]
+        om1, be1, k0 = float(om[0]), float(be[0]), -float(om[0])
+        assert np.min(np.abs(k / k0 - 1)) > 1e-3, "a node sits on the pole"
+        R, L, Lp = np.array(sp_["R"]), np.array(sp_["L"]), sp_["L_pole"]
+        quot = (L - Lp) / (k - k0)
+        tests = {"cross_1": be[1:]**2, "cross_w": be[1:]**2 * om[1:]}
+        tq = {name: (np.sum(gn[None, :] / (om[None, 1:] + k[:, None]), axis=1) - np.sum(gn / (om[1:] + k0))) / (k - k0)
+              for name, gn in tests.items()}
+        smooth, cross, double = [], [], []
+        guards.update({name: [] for name in tests})
+        for K, m in zip(edges, last):
+            i1, i2, i3 = (float(x) for x in double_pole_kernels(om1, K))
+            smooth.append(float(np.sum(w[:m] * k[:m] * R[:m]) / cf3s))
+            cross.append(float(-be1 * (np.sum(w[:m] * k[:m] * quot[:m]) + Lp * i1) / cf3s))
+            double.append(float(be1**2 * (sp_["Q0"] * i2 + sp_["Q1"] * i3) / cf3s))
+            lg1 = math.log(abs(1 + K / om1))
+            for name, gn in tests.items():
+                closed = np.sum(gn * (om1 * lg1 - om[1:] * np.log1p(K / om[1:])) / (om1 - om[1:]))
+                quad = np.sum(w[:m] * k[:m] * tq[name][:m]) + np.sum(gn / (om[1:] + k0)) * i1
+                guards[name].append(float(quad / closed - 1))
+        pole_terms = {"smooth": smooth, "cross": cross, "double": double, "omega_1": om1, "beta_1": be1, "L_pole": Lp}
+        fam_F[fam] = [a + b + c for a, b, c in zip(smooth, cross, double)]
+    guards["square"] = [float(x) for x in sq_q / sq_c - 1]
+    guards["uu"] = [float(x) for x in uu_q / uu_c - 1]
+    return {"K": [float(e) for e in edges], "F_ver": [float(sum(fam_F[f][j] for f in fam_F)) for j in range(len(edges))],
+            "families": fam_F, "pole_terms": pole_terms, "guards": guards}
 
 
 def row_checks(row):
@@ -592,6 +717,8 @@ def main():
     b.add_argument("--spectator", nargs="*", default=[])
     b.add_argument("--order", type=int, default=6, help="order of el2_helium.steep_rule")
     b.add_argument("--kgrid", nargs="*", type=float)
+    b.add_argument("--gl", type=int, help="Gauss-Legendre nodes per panel of el1_ver.EDGES in place of a k grid (run 28); "
+                   "stores the row's low integrals F_ver(K) with the pole terms in closed form")
     b.add_argument("--e4", type=float, help="<H4> of 2^3P (default: the E4 of rule D1P, el1_d1_23P.json)")
     b.add_argument("--chunk", type=int, default=400)
     b.add_argument("--workers", type=int, default=1)
