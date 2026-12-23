@@ -218,6 +218,28 @@ transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `heli
 **Decision for run 8.** Blind, like runs 5 to 7. It derives ψ's own D for one electron (section 16). It forms no helium
 number, no value of E_L2 and no integral of P_L2 over k.
 
+### Run 9 (2026-12-23, start 09:36 UTC): the same slip as runs 5 to 8, nothing of the lead's seen
+
+Run 9's first command was `date -u; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 5 to 8 and W3c's log lines. No subject of W3 or W3b appeared. Then `wc -l`
+of six top-level files (line counts only), the last fifteen headings of `JOURNAL.md` (W3's show only the task title and
+time, which the rule allows), W3c's journal entries (runs 1 to 8; the tool kept that output in a file and showed only the
+start of run 1's entry), the headings of `helium/TASKS.md`, W3c's entry by its line range, and `print_entry.py`; from
+there on the rule was kept. One more near-slip: the first fast-test run collected `tests/test_w3_*.py` as well, whose
+failure messages could print W3's numbers. It was stopped at 9 % with only dots and skips printed, and rerun with
+`--ignore-glob='tests/test_w3_*'`, as run 8 had done. No output of W3's tests was seen.
+
+What run 9 saw, all allowed: W3c's entry, this file's sections 0 (run 8), 1 to 3 and 13 to 16, W3c's own code and outputs
+(`he_pl2.py`'s docstring, function list and function algebra, `he_d2.py`'s `fprod`, `cusp_ratio` and `own_b_ratio`,
+`hyd_own_d.py`'s finite-part code, the head of `he_fp_inventory.py`, `he_d2_output.txt`, part of
+`he_pl2_ladder_output.txt`, the head of `tests/test_w3c_hyd_own_d.py`), R3c's `pe.py` helpers and `lk_he.py`'s ladder
+lists, `tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` (run 9 adds no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 9.** Blind, like runs 5 to 8. It derives ψ's own D for two electrons and evaluates it on the helium ψ
+(section 17). It forms no value of E_L2 and no integral of P_L2 over k.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -989,3 +1011,69 @@ E = ⟨H⟩, not an eigenstate; a = −½∇∇²ψ, c = −∇ψ, N = ⟨ψ|ψ�
   through the same code path (Z = 1, 2), then against section 15's three helium targets. Then evaluate it at ω = 6 to 8.
   (2) R3c's quarter ladder against the half one, to size the basis's part of u. (3) Rule HE-E2, pushed before any
   integral over k: the half ladder up to K, then the tail with ψ's own A₂(ψ), B(ψ), C(ψ) and D(ψ). Then E_L2(2³S).
+
+## 17. Run 9: ψ's own large-k D of P_L2 for two electrons, coded and checked on helium (blind; no integral over k, no value of E_L2)
+
+Code `he_own_d.py` (route in its docstring), output `he_own_d_output.txt`, tests `tests/test_w3c_he_own_d.py` (12, about
+3 s). Run 9 is blind to the lead (section 0). Everything below is an estimate: a double-precision quadrature on finite
+bases. Nothing is proved.
+
+- **The route** (section 16's plan, with one change). a and w = (H − E)c are built exactly as x₁A + x₂B, with A and B sums
+  of monomials r₁^p r₂^q r^s e^(−αr₁−βr₂) (fmpq coefficients). a·w is formed exactly as such a sum: 2 557 monomials at
+  ω = 3, 11 394 at ω = 8. The change: section 16 planned a numerical integral in all three Hylleraas coordinates. Instead,
+  each monomial's angular average is taken in closed form, ⟨r^s⟩ = r₂^s m_s(r₁/r₂) for r₁ < r₂. That leaves a
+  two-dimensional quadrature in (r₁, r₂): Gauss-Legendre on graded panels, over both halves r₁ < r₂ and r₂ < r₁. Only the
+  monomials with p = −4 and −3 are singular at the nucleus (asserted). So the coefficients c₂(r₂) and c₁(r₂) of 1/r₁² and
+  1/r₁ are exact sums. They are subtracted term by term, without cancellation, and added back as −c₂/r₂ + c₁ ln r₂ (FP over
+  r₁ > ε). Where the electrons meet, single monomials diverge, but for the antisymmetric ψ their sum is finite and smooth.
+  Panels graded to 10⁻², 10⁻³ or 10⁻⁴ from r₁ = r₂ give the same value to 10⁻⁹. Deeper grading only adds round-off: graded
+  to 10⁻¹¹, the value at ω = 3 moves by 5 × 10⁻³ and the halves part by 10⁻⁴. The default grid stops at 10⁻³.
+- **Checks.** (1) Section 16 planned this test on one electron: a product state φ(r₁)φ(r₂), with the electron-electron
+  terms and the Breit part switched off, run through the same code. It gives D = 2D(φ), run 8's exact one-electron
+  formula, to 4 × 10⁻¹⁴ at Z = 1 (one and two exponentials) and 2 × 10⁻¹² at Z = 2. (2) On helium, every row passes these:
+  - ⟨ψ|R⟩/N ≤ 8 × 10⁻¹² (E = ⟨H⟩).
+  - ⟨a|v⟩/N equals run 6's A₂(ψ) to 3 × 10⁻¹¹ (ω = 3 to 6). Run 6 used run 5's route, by parts, so this checks the
+    kinetic and Breit parts of a independently.
+  - The integrals of c₂ and c₁ equal −4πΣ∫g² and 4πZΣ∫g², the 1/ε and ln ε terms behind run 8's B and C: to 10⁻¹³ at
+    ω ≤ 5 and 10⁻¹⁰ at ω = 8.
+  - The two halves agree to 10⁻¹¹ (relative) at ω ≤ 7 and 3 × 10⁻¹⁰ at ω = 8.
+  - Finer grids change the finite part by at most 3 × 10⁻¹³ (relative, ω = 3 to 5).
+
+  So D(ψ)'s numerical error is about 10⁻⁷ or less.
+- **The helium targets are met.** D(ψ) − D₂, with D₂ = appendix B's formula on the same ψ (run 6):
+
+  | ω_ψ | N_ψ | D(ψ) | D₂ (run 6) | D(ψ) − D₂ | run 7's half-ladder fits, D free (three windows) |
+  |---|---|---|---|---|---|
+  | 3 | 20 | −42.166 304 | −55.044 543 | 12.878 | 13.239, 12.965, 12.690 |
+  | 4 | 35 | −55.636 709 | −53.704 749 | −1.932 | −1.937, −1.967, −2.158 |
+  | 5 | 56 | −53.401 767 | −53.778 238 | 0.376 | 0.451, 0.410, 0.256 |
+  | 6 | 84 | −53.821 178 | −53.768 514 | −0.053 | |
+  | 7 | 120 | −53.744 164 | | | |
+  | 8 | 165 | −53.765 104 | | | |
+
+  At ω = 3, 4 and 5, where D(ψ) − D₂ spans 15, each derived value lies inside the spread of run 7's three fits. **So ψ's
+  own D is derived for two electrons and confirmed on the helium rows**, with run 8's one-electron γ = γ_E − (3/2) ln 2
+  carried over unchanged. From ω = 5 to 8, D(ψ) moves by −0.419, +0.077 and −0.021: not monotonic, following the cusp error
+  ρ (1.8 × 10⁻⁴, −1.6 × 10⁻⁵, 1.1 × 10⁻⁵, 2.2 × 10⁻⁶). At ω = 6, D(ψ) − D₂ is about 3 300ρ. A rule subtracts each ψ's own
+  D, so this slow convergence costs it nothing.
+- **Run 7's rows with D(ψ) fixed** (end of the output). δ = kP_N − [A₂(ψ) + B(ψ)/√k + (C(ψ) ln k + D(ψ))/k] on the half
+  ladder. k^1.5 δ is smooth from k = 100 to 10⁴; at ω = 5 it is 237, 229, 223, 216, 207, 198, 193 and 179 at
+  k = 100, 200, 300, 500, 10³, 2 × 10³, 3 × 10³ and 10⁴. On every window inside 100 to 10⁴ it fits E + F ln k (+ G/√k) with
+  rms 0.02 to 0.3; at ω = 5, E is 274 to 314 and F is −10.4 to −15.2. Windows that reach 3 × 10⁴ fit worse (rms 0.9 to 3.8),
+  and beyond 10⁵ k^1.5 δ falls to −10⁴. At this level the half ladder follows P_L2 only to about 10⁴, less far than
+  section 15's δ_own suggested, because δ_own still had appendix B's D in it.
+- **Consequence for rule HE-E2.** Each fit gives a tail beyond K, ∫_K^∞ (E + F ln k) k^(−3/2) dk =
+  2(E + F(ln K + 2))/√K. At ω = 5, over all windows inside 10⁴, it is 10.7 to 12.8 at K = 10³, 2.8 to 3.3 at K = 10⁴ and
+  1.4 to 1.7 at 3 × 10⁴ (times 4/3π in E_L2). With D exact, the tail and the basis's reach are now the main parts of u. At
+  K = 10⁴ the spread of the fits alone is about ±0.25 in the integral, or ±0.1 in E_L2. A rule needs either a basis that
+  follows P_L2 to k ≈ 10⁵ to 10⁶, which brings the tail below about 0.3 and its spread toward 0.03, or a derived
+  k^(−3/2) coefficient.
+- **Speed.** The exact build takes 0.5 s at ω = 3 and 13 s at ω = 8, the quadrature 0.6 to 7 s. No arbitrary-precision
+  quadrature is needed.
+- **Next (blind runs).** (1) A ladder that follows P_L2 to 10⁵ or 10⁶, judged by k^1.5 δ with D(ψ) fixed. Candidates:
+  R3c's quarter ladder T1q (37 steep exponents, about 1 300 functions; its new quadratures, and by N³ scaling from run 7
+  about 2 minutes per k), or the half ladder extended beyond κ = 5 120. (2) The k grid for the integral: Gauss-Legendre in
+  ln k per decade, its error measured by halving. (3) Rule HE-E2, pushed before any integral over k: the integral up to K
+  with A₂(ψ), B(ψ), C(ψ) and this section's D(ψ) subtracted; the tail from fits of E and F below K; u from the windows,
+  the ladders and ψ's ω. Then E_L2(2³S). (4) E_L3 and E_L1 will need the same test, whether their D follows ψ's local
+  error, before their rules.

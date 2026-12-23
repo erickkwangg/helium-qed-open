@@ -1,0 +1,220 @@
+W3c run 9: psi's own large-k constant D of P_L2 for helium 2³S (he_own_d.py, NOTES.md section 17). Blind to the lead.
+D(psi) = FP <a|(H - E)|c>/N + 2 gamma C(psi), gamma = gamma_E - (3/2) ln 2 (run 8's one-electron constant); the integral
+by the closed angular average and Gauss-Legendre in (r1, r2), the nuclear 1/r1^2 and 1/r1 parts subtracted exactly.
+psi on R3c's single pair (5/2, 4/5), shared solver. Estimates (double-precision quadrature); no integral over k, no value
+of E_L2. Checks per row: <psi|R>/N = 0; A2(psi) = <a|v>/N against run 6; the integrals of the two singular coefficients
+against -4 pi sum Int g^2 and 4 pi Z sum Int g^2 (relative deviation printed); the two halves r1 < r2 and r2 < r1.
+Grid: 16 nodes per panel, t panels graded to 1e-3 at both ends, r2 panels from 1e-8 to 80 (the defaults of fp_region;
+deeper grading toward r1 = r2 only adds round-off there, NOTES.md section 17).
+Made by  python helium/checks/w3c/he_own_d.py
+
+product state, Z = 1, ls = (1, Fraction(1, 2)), cs = (Fraction(6, 5), Fraction(3, 5)): one-electron D(phi) = 1.965384850100, E(phi) = -0.484137931034
+  N          95.3280578866769
+  psiR/N     1.8634144854937983e-17
+  A2(psi)    3.430377931034482
+  FP/N       6.609497203703645
+  C(psi)     2.895889655172414
+  D(psi)     3.930769700200864
+  c2 check   -2.220446049250313e-16
+  c1 check   -4.440892098500626e-16
+  halves     (315.03526601824507, 315.0352660182451)
+  monomials  292
+  build s    0.0040667057037353516
+  quad s     0.16420435905456543
+  D(product)/2 - D(phi) = 1.754e-14
+product state, Z = 1, ls = (1,), cs = (Fraction(11, 10),): one-electron D(phi) = 4.327903351657, E(phi) = -0.495000000000
+  N          5.571134384358965
+  psiR/N     3.487423133336569e-17
+  A2(psi)    7.320500000000001
+  FP/N       14.614759488633451
+  C(psi)     6.442040000000002
+  D(psi)     8.655806703314822
+  c2 check   -2.220446049250313e-16
+  c1 check   -2.220446049250313e-16
+  halves     (40.71039455313113, 40.71039455313113)
+  monomials  33
+  build s    0.0005176067352294922
+  quad s     0.0675966739654541
+  D(product)/2 - D(phi) = 3.908e-14
+product state, Z = 2, ls = (1, Fraction(1, 2)), cs = (Fraction(5, 2), Fraction(3, 2)): one-electron D(phi) = 16.697556984515, E(phi) = -1.993787836126
+  N          0.6830552700038964
+  psiR/N     1.7777572130829735e-17
+  A2(psi)    89.83330106997045
+  FP/N       330.5105297647335
+  C(psi)     321.2023088835704
+  D(psi)     33.3951139690343
+  c2 check   -2.220446049250313e-16
+  c1 check   0.0
+  halves     (112.87847957379046, 112.87847957379046)
+  monomials  297
+  build s    0.003060579299926758
+  quad s     0.15686583518981934
+  D(product)/2 - D(phi) = 1.993e-12
+
+helium 2³S, psi omega 3 (N_psi 20), E = -2.174836453997579
+  N          56.30131082755263
+  psiR/N     5.4905954919221287e-17
+  A2(psi)    42.977386690755765
+  FP/N       82.84400593973892
+  C(psi)     135.1447892621875
+  D(psi)     -42.16630420971856
+  c2 check   -1.1102230246251565e-16
+  c1 check   -3.3306690738754696e-16
+  halves     (2332.1130643064303, 2332.113064306428)
+  monomials  2557
+  build s    0.4884960651397705
+  quad s     0.5327003002166748
+  D(psi) - D2 (appendix B on psi, run 6) = 12.878239;  run 7's half-ladder fits: 13.239, 12.965, 12.690 (mean 12.965)
+helium 2³S, psi omega 4 (N_psi 35), E = -2.175204306693791
+  N          59.99606975629602
+  psiR/N     2.6518141858624163e-15
+  A2(psi)    42.691558403165196
+  FP/N       66.99388710044693
+  C(psi)     132.5721533093331
+  D(psi)     -55.63670852117892
+  c2 check   1.509903313490213e-14
+  c1 check   4.951594689828198e-14
+  halves     (2009.6849618619021, 2009.6849618619317)
+  monomials  3750
+  build s    1.1226108074188232
+  quad s     0.8639228343963623
+  D(psi) - D2 (appendix B on psi, run 6) = -1.931959;  run 7's half-ladder fits: -1.937, -1.967, -2.158 (mean -2.021)
+helium 2³S, psi omega 5 (N_psi 56), E = -2.175227995686597
+  N          324.0733181567921
+  psiR/N     2.7332502744969975e-14
+  A2(psi)    42.69424143746683
+  FP/N       69.40630998801586
+  C(psi)     132.7640232014339
+  D(psi)     -53.40176724315492
+  c2 check   1.0302869668521453e-13
+  c1 check   1.2456702336294256e-13
+  halves     (11246.366589417397, 11246.366589417805)
+  monomials  5205
+  build s    2.3345565795898438
+  quad s     1.5131957530975342
+  D(psi) - D2 (appendix B on psi, run 6) = 0.376471;  run 7's half-ladder fits: 0.451, 0.410, 0.256 (mean 0.372)
+helium 2³S, psi omega 6 (N_psi 84), E = -2.175229317013039
+  N          147.78799809281819
+  psiR/N     4.12999615841796e-13
+  A2(psi)    42.69281045989433
+  FP/N       68.95965852617816
+  C(psi)     132.73457450539433
+  D(psi)     -53.82117836042957
+  c2 check   -9.117151478221786e-13
+  c1 check   -1.57862611871451e-12
+  halves     (5095.704941373449, 5095.704941374761)
+  monomials  6948
+  build s    4.309250831604004
+  quad s     2.593127965927124
+  D(psi) - D2 (appendix B on psi, run 6) = -0.052664
+helium 2³S, psi omega 7 (N_psi 120), E = -2.17522936781381
+  N          156.77185009621826
+  psiR/N     8.313070350052731e-13
+  A2(psi)    42.69283882462515
+  FP/N       69.03992478448014
+  C(psi)     132.73808966816188
+  D(psi)     -53.744163663583976
+  c2 check   1.110467273690574e-11
+  c1 check   2.5863089447852872e-11
+  halves     (5411.758369460569, 5411.758369506134)
+  monomials  9003
+  build s    7.521913766860962
+  quad s     4.382584571838379
+helium 2³S, psi omega 8 (N_psi 165), E = -2.175229375840289
+  N          21.05662189087666
+  psiR/N     8.09689491136987e-12
+  A2(psi)    42.692797957926935
+  FP/N       69.01788635500343
+  C(psi)     132.73690212215266
+  D(psi)     -53.76510360087508
+  c2 check   -5.3724136250821175e-11
+  c1 check   -9.938760925365386e-11
+  halves     (726.6417684344349, 726.6417682503677)
+  monomials  11394
+  build s    12.631776571273804
+  quad s     7.2908854484558105
+
+the half-ladder rows of run 7 against psi's own constants (A2(psi), B(psi) = B2 (1 + rho), C(psi), D(psi)):
+delta = k P_N - [A2(psi) + B(psi)/sqrt(k) + (C(psi) ln k + D(psi))/k];  k^1.5 delta is the next terms, E + F ln k,
+while the basis follows P_L2, and turns down where the basis's own limit A2N < A2(psi) comes in.
+omega_psi 3: A2(psi) 42.9773866908  B(psi) -191.1235939  C(psi) 135.1447893  D(psi) -42.166304
+  k         1  delta  1.9471e+02  k^1.5 delta  194.715
+  k        10  delta  6.8767e+00  k^1.5 delta  217.459
+  k       100  delta  1.8254e-01  k^1.5 delta  182.542
+  k       200  delta  5.8851e-02  k^1.5 delta  166.455
+  k       300  delta  3.0193e-02  k^1.5 delta  156.887
+  k       500  delta  1.2974e-02  k^1.5 delta  145.059
+  k      1000  delta  4.1079e-03  k^1.5 delta  129.903
+  k      2000  delta  1.2986e-03  k^1.5 delta  116.150
+  k      3000  delta  6.6197e-04  k^1.5 delta  108.773
+  k     10000  delta  8.7826e-05  k^1.5 delta  87.826
+  k     30000  delta  1.0153e-05  k^1.5 delta  52.754
+  k    100000  delta -5.6425e-06  k^1.5 delta -178.433
+  k    300000  delta -1.1770e-05  k^1.5 delta -1933.950
+  k   1000000  delta -2.0551e-05  k^1.5 delta -20551.054
+omega_psi 4: A2(psi) 42.6915584032  B(psi) -187.4853372  C(psi) 132.5721533  D(psi) -55.636709
+  k         1  delta  2.0482e+02  k^1.5 delta  204.817
+  k        10  delta  7.9080e+00  k^1.5 delta  250.073
+  k       100  delta  2.4955e-01  k^1.5 delta  249.546
+  k       200  delta  8.6037e-02  k^1.5 delta  243.348
+  k       300  delta  4.6018e-02  k^1.5 delta  239.117
+  k       500  delta  2.0881e-02  k^1.5 delta  233.457
+  k      1000  delta  7.1350e-03  k^1.5 delta  225.628
+  k      2000  delta  2.4376e-03  k^1.5 delta  218.030
+  k      3000  delta  1.3009e-03  k^1.5 delta  213.762
+  k     10000  delta  2.0062e-04  k^1.5 delta  200.621
+  k     30000  delta  3.3538e-05  k^1.5 delta  174.270
+  k    100000  delta -5.8331e-07  k^1.5 delta -18.446
+  k    300000  delta -9.3001e-06  k^1.5 delta -1528.164
+  k   1000000  delta -1.7810e-05  k^1.5 delta -17810.430
+omega_psi 5: A2(psi) 42.6942414375  B(psi) -187.7566822  C(psi) 132.7640232  D(psi) -53.401767
+  k         1  delta  2.0285e+02  k^1.5 delta  202.849
+  k        10  delta  7.7199e+00  k^1.5 delta  244.124
+  k       100  delta  2.3689e-01  k^1.5 delta  236.894
+  k       200  delta  8.0844e-02  k^1.5 delta  228.662
+  k       300  delta  4.2978e-02  k^1.5 delta  223.322
+  k       500  delta  1.9353e-02  k^1.5 delta  216.374
+  k      1000  delta  6.5464e-03  k^1.5 delta  207.015
+  k      2000  delta  2.2155e-03  k^1.5 delta  198.157
+  k      3000  delta  1.1763e-03  k^1.5 delta  193.288
+  k     10000  delta  1.7929e-04  k^1.5 delta  179.289
+  k     30000  delta  3.0187e-05  k^1.5 delta  156.856
+  k    100000  delta  4.2567e-07  k^1.5 delta  13.461
+  k    300000  delta -6.5745e-06  k^1.5 delta -1080.303
+  k   1000000  delta -1.2761e-05  k^1.5 delta -12761.275
+
+fits of the next terms with psi's own A2, B, C, D fixed (k^1.5 delta = E + F ln k [+ G/sqrt k]), rms of the fit,
+and the tail beyond K = 1e3, 1e4, 3e4 that each fit implies:
+omega_psi 3
+  k   100- 1000 E + F ln k             E   287.89 F  -22.92 G      0.0  rms  0.28  tails   5.2930   0.6181   0.0661
+  k   100- 1000 E + F ln k + G/sqrt k  E   275.47 F  -21.34 G     53.9  rms  0.15  tails   5.8291   0.7810   0.1688
+  k   200- 2000 E + F ln k             E   281.79 F  -21.89 G      0.0  rms  0.62  tails   5.4893   0.7278   0.1425
+  k   200- 2000 E + F ln k + G/sqrt k  E   243.55 F  -17.41 G    215.7  rms  0.14  tails   7.3017   1.1881   0.4193
+  k   300- 3000 E + F ln k             E   275.34 F  -20.91 G      0.0  rms  0.71  tails   5.6350   0.8191   0.2077
+  k   300- 3000 E + F ln k + G/sqrt k  E   226.95 F  -15.50 G    319.1  rms  0.11  tails   8.1447   1.3896   0.5378
+  k  1000-10000 E + F ln k             E   254.80 F  -18.17 G      0.0  rms  0.53  tails   5.8766   1.0214   0.3592
+  k  1000-10000 E + F ln k + G/sqrt k  E   220.77 F  -14.83 G    365.6  rms  0.05  tails   8.4986   1.4637   0.5792
+  k  2000-30000 E + F ln k             E   292.34 F  -22.88 G      0.0  rms  3.80  tails   5.5966   0.7159   0.1230
+  k  2000-30000 E + F ln k + G/sqrt k  E   512.69 F  -42.74 G  -3262.9  rms  1.46  tails -17.4550  -2.6600  -1.3845
+omega_psi 4
+  k   100- 1000 E + F ln k             E   298.27 F  -10.45 G      0.0  rms  0.44  tails  12.9764   3.6222   1.9587
+  k   100- 1000 E + F ln k + G/sqrt k  E   321.90 F  -13.47 G   -102.7  rms  0.07  tails  11.9559   3.3122   1.7632
+  k   200- 2000 E + F ln k             E   302.02 F  -11.05 G      0.0  rms  0.10  tails  12.8768   3.5632   1.9170
+  k   200- 2000 E + F ln k + G/sqrt k  E   305.73 F  -11.48 G    -20.9  rms  0.08  tails  12.7011   3.5185   1.8902
+  k   300- 3000 E + F ln k             E   302.06 F  -11.05 G      0.0  rms  0.10  tails  12.8816   3.5649   1.9181
+  k   300- 3000 E + F ln k + G/sqrt k  E   296.86 F  -10.46 G     34.3  rms  0.06  tails  13.1513   3.6262   1.9535
+  k  1000-10000 E + F ln k             E   300.57 F  -10.85 G      0.0  rms  0.05  tails  12.8968   3.5787   1.9285
+  k  1000-10000 E + F ln k + G/sqrt k  E   300.80 F  -10.87 G     -2.5  rms  0.05  tails  12.8789   3.5756   1.9270
+  k  2000-30000 E + F ln k             E   339.85 F  -15.73 G      0.0  rms  3.49  tails  12.6293   3.2691   1.6878
+  k  2000-30000 E + F ln k + G/sqrt k  E   545.19 F  -34.24 G  -3040.8  rms  1.22  tails  -8.8528   0.1230   0.2830
+omega_psi 5
+  k   100- 1000 E + F ln k             E   297.38 F  -13.04 G      0.0  rms  0.32  tails  11.4614   3.0239   1.5804
+  k   100- 1000 E + F ln k + G/sqrt k  E   313.93 F  -15.16 G    -71.9  rms  0.09  tails  10.7466   2.8067   1.4435
+  k   200- 2000 E + F ln k             E   299.11 F  -13.30 G      0.0  rms  0.13  tails  11.4233   2.9998   1.5632
+  k   200- 2000 E + F ln k + G/sqrt k  E   293.80 F  -12.68 G     30.0  rms  0.09  tails  11.6750   3.0637   1.6016
+  k   300- 3000 E + F ln k             E   297.69 F  -13.08 G      0.0  rms  0.23  tails  11.4602   3.0218   1.5788
+  k   300- 3000 E + F ln k + G/sqrt k  E   282.52 F  -11.38 G    100.0  rms  0.08  tails  12.2470   3.2007   1.6823
+  k  1000-10000 E + F ln k             E   289.57 F  -11.99 G      0.0  rms  0.25  tails  11.5566   3.1022   1.6389
+  k  1000-10000 E + F ln k + G/sqrt k  E   273.50 F  -10.42 G    172.6  rms  0.02  tails  12.7945   3.3109   1.7428
+  k  2000-30000 E + F ln k             E   313.08 F  -14.94 G      0.0  rms  2.31  tails  11.3851   2.9124   1.4920
+  k  2000-30000 E + F ln k + G/sqrt k  E   447.10 F  -27.01 G  -1984.6  rms  0.87  tails  -2.6353   0.8591   0.5751
