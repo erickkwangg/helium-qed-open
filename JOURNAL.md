@@ -4015,13 +4015,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Coded run 8's plan for ψ's own large-k constant D of P_L2 with two electrons (`he_own_d.py`, NOTES.md section 17). The integrand is built exactly as a sum of simple terms, each averaged over angles in closed form, then integrated numerically in two dimensions. The parts that blow up at each nucleus are removed exactly.
   - Checked it on two independent electrons (a product state), where the answer must be twice run 8's exact one-electron D.
   - Ran it on the helium 2³S wavefunctions of size ω = 3 to 8. Then refitted run 7's basis rows with this D held fixed.
-  - Built a steeper version of that basis, with four more exponents up to 20 480 (848 functions), and recomputed the integrand on it (23 minutes).
+  - Built two steeper versions of that basis, with exponents up to 20 480 and 81 920 (848 and 976 functions), and recomputed the integrand on each (23 and 14 minutes).
   - Fast tests, without the lead's files: 1144 passed, 6 skipped. The two changed test files pass in full (23 tests).
 - Found: (estimates; helium 2³S; no integral over k, no value of E_L2; nothing compared with W3 or a published value)
   - The product-state check agrees to 2 × 10⁻¹².
   - **ψ's own D meets all three helium targets** that run 7 measured: D(ψ) minus appendix B's formula is 12.878, −1.932 and 0.376 at ω = 3, 4 and 5. Each lies inside the spread of run 7's fits (12.69 to 13.24, −2.16 to −1.94, 0.26 to 0.45). So the two-electron D is derived and confirmed.
   - D(ψ) at ω = 5 to 8 is −53.402, −53.821, −53.744 and −53.765. Its numerical error is about 10⁻⁷.
   - With D fixed, run 7's best basis (the half ladder) follows the integrand only to k ≈ 10⁴. The tail of the k integral beyond 10⁴ is 2.8 to 3.3, depending on the fit (about 1.2 to 1.4 in E_L2). That spread is now the main uncertainty for E_L2.
-  - The steeper basis follows the integrand to k ≈ 3 × 10⁴, half a decade further, but its tail fits spread just as much: 2.5 to 3.5 beyond 10⁴. A basis must reach about k = 10⁶ before the tail is small; by a rough extrapolation, exponents near 10⁶ (about 1 300 functions).
-- Next: a basis that follows the integrand to k ≈ 10⁶ (the steeper ladder extended toward exponents near 10⁶), or a derived next coefficient of the tail, judged with D(ψ) fixed; then the k grid; then rule HE-E2, pushed before any integral over k, and E_L2(2³S).
+  - The steeper bases follow the integrand a little further, to k ≈ 3 × 10⁴ to 5 × 10⁴, with less gain from the second than from the first. Their tail fits spread just as much: 2.5 to 3.5 beyond 10⁴. So steepness has stopped helping, and something else limits the basis near k = 10⁵. A basis must reach about k = 10⁶ before the tail is small.
+- Next: find what limits the basis near k = 10⁵ (its density at the top, or its partner functions), or derive the next coefficient of the tail, judged with D(ψ) fixed; then the k grid; then rule HE-E2, pushed before any integral over k, and E_L2(2³S).
 - Status: in progress

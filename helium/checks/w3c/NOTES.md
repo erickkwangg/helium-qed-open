@@ -1073,17 +1073,20 @@ bases. Nothing is proved.
   quadratures in 872 s on three workers, 1 370 s in all. The basis's own limit comes 3.3 times closer:
   A₂N − A₂(ψ) = −0.001 56, against −0.005 2 for the half ladder. Its rows lie above the half ladder's by 1 × 10⁻⁷ at
   k = 100, 9 × 10⁻⁷ at 10⁴ and 2.8 × 10⁻⁶ at 10⁵. With D(ψ) fixed, k^1.5 δ follows the trend to 3 × 10⁴ (165, where the half
-  ladder gave 157) and breaks by 10⁵ (103, where the trend gives about 150). So a factor 4 in κ_max carried the reach in k
-  by about 3. The tail fits on `halfx` (windows inside 3 × 10⁴) give 2.5 to 3.5 at K = 10⁴ and 1.4 to 1.8 at 3 × 10⁴. The
-  spread is not smaller, because the extra half decade does not pin E and F. To make the tail small, a ladder must follow
-  P_L2 to about 10⁶. Extrapolating roughly from these two ladders, that needs κ_max near 10⁶: about 13 more exponents at
-  ratio √2, N about 1 300. The alternative is to derive the k^(−3/2) coefficient.
+  ladder gave 157) and breaks by 10⁵ (103, where the trend gives about 150). A second step, `halfx2` (κ up to 81 920,
+  N = 976; 896 new quadratures in 150 s, 862 s in all), brings the basis's limit 2.5 times closer again (−0.000 61). But it
+  moves k^1.5 δ much less: 180.4, 166.9 and 124 at k = 10⁴, 3 × 10⁴ and 10⁵, where `halfx` gave 180.2, 164.9 and 103. So
+  steepness alone now gives diminishing returns. The deficit near 10⁵ comes from something else in the basis, perhaps its
+  density at the top or the partner degree, and the next run must find it. The tail fits on both ladders (windows inside
+  3 × 10⁴) give 2.5 to 3.5 at K = 10⁴ and 1.4 to 1.9 at 3 × 10⁴. The spread is not smaller, because the extra reach does
+  not pin E and F. To make the tail small, a ladder must follow P_L2 to about 10⁶, or the k^(−3/2) coefficient must be
+  derived.
 - **Speed.** The exact build takes 0.5 s at ω = 3 and 13 s at ω = 8, the quadrature 0.6 to 7 s. No arbitrary-precision
   quadrature is needed.
-- **Next (blind runs).** (1) A ladder that follows P_L2 to about 10⁶, judged by k^1.5 δ with D(ψ) fixed: `halfx` extended
-  at ratio √2 toward κ near 10⁶ (N about 1 300; by N³ scaling from run 7, about 2 minutes per k on one core). R3c's quarter
-  ladder T1q (37 exponents, about 1 300 functions) is denser but no steeper than 5 120, and steepness is what moved the
-  reach. Or derive the k^(−3/2) coefficient instead. (2) The k grid for the integral: Gauss-Legendre in
+- **Next (blind runs).** (1) Find what limits the steep ladders near k = 10⁵, now that more steepness has stopped helping
+  (`halfx2`). Candidates: a denser top (ratio 2^(1/4) above κ = 5 120), a higher partner degree, or the 'x' pairs (XB ≥ 0)
+  on `halfx2`. Judge each by k^1.5 δ with D(ψ) fixed; a solve at N = 976 takes about 40 s per k on one core. Or derive the
+  k^(−3/2) coefficient instead. (2) The k grid for the integral: Gauss-Legendre in
   ln k per decade, its error measured by halving. (3) Rule HE-E2, pushed before any integral over k: the integral up to K
   with A₂(ψ), B(ψ), C(ψ) and this section's D(ψ) subtracted; the tail from fits of E and F below K; u from the windows,
   the ladders and ψ's ω. Then E_L2(2³S). (4) E_L3 and E_L1 will need the same test, whether their D follows ψ's local

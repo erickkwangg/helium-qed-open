@@ -252,3 +252,36 @@ D fit k 300-3000 with A2(psi), B(psi), C(psi): D -53.32263  D - D2 0.45561  E 30
 D fit k 1000-30000 with A2(psi), B(psi), C(psi): D -53.31932  D - D2 0.45892  E 302.77  F -14.238
 D fit k 2000-100000 with A2(psi), B(psi), C(psi): D -53.39931  D - D2 0.37893  E 287.51  F -11.767
 total seconds 1370.1
+
+W3c run 9: the half ladder made steeper again (LADDER halfx2: halfx plus kappa = 28960, 40960, 57920, 81920), psi at omega 5, made by
+OMP_NUM_THREADS=1 python -u helium/checks/w3c/he_pl2_ladder.py 5 5 halfx2 4 1 1 4  (quadrature cache of the halfx run)
+
+basis omega 5 ladder halfx2 steep degree 4 max_a 1 max_c 1 xb -1: N 976; psi omega 5 E -2.175227995686597; 6339 non-standard integrals (896 new) in 149.9 s
+A2(psi) 42.6942414375  A2N 42.6936269813  A2N - A2(psi) -0.000614456
+A2N parts: kinetic 41.8519301891, Breit 0.841696792283
+P(0): identity 5.9746223731099  basis 5.9745640411489
+rho = B(psi)/B2 - 1 0.000184075  B2 -187.7221272  B(psi) -187.7566822  C2 132.7395892  C(psi) 132.7640232  D2 -53.77823804
+k        1  kP 4.385000308755778  rad 5.6e-61  delta 203.191  delta_own 203.226
+k       10  kP 16.27011835591381  rad 3.9e-60  delta 7.75223  delta_own 7.75753
+k      100  kP 29.73545852908823  rad 1.1e-59  delta 0.238328  delta_own 0.240658
+k      200  kP 32.74880427490932  rad 1.5e-59  delta 0.0809306  delta_own 0.0827267
+k      300  kP 34.24326734058671  rad 1.8e-59  delta 0.042703  delta_own 0.0442334
+k      500  kP 35.86020993452493  rad 2.3e-59  delta 0.0188647  delta_own 0.0201063
+k     1000  kP 37.62710021826226  rad 3.2e-59  delta 0.00599931  delta_own 0.00692325
+k     2000  kP 38.97595269361958  rad 4.4e-59  delta 0.00172441  delta_own 0.00240423
+k     3000  kP 39.60398464916232  rad 5.3e-59  delta 0.000736765  delta_own 0.00130244
+k    10000  kP 40.93379504255437  rad 9.3e-59  delta -0.000104978  delta_own 0.000218067
+k    30000  kP 41.65410172057264  rad 1.5e-58  delta -0.00014644  delta_own 4.46668e-5
+k   100000  kP 42.11525760715853  rad 2.5e-58  delta -9.87686e-5  delta_own 7.69073e-6
+k   300000  kP 42.35684887506787  rad 4.0e-58  delta -6.13239e-5  delta_own 7.37319e-7
+k  1000000  kP 42.50826390659656  rad 6.6e-58  delta -3.54906e-5  delta_own -1.27319e-6
+fit k 100-1000 with C2: B -187.73659  B/B2 - 1 7.705e-5  B/B(psi) - 1 -0.000107  D -54.9264
+fit k 100-1000 with C(psi): B -187.73727  B/B2 - 1 8.067e-5  B/B(psi) - 1 -0.0001034  D -55.115
+fit k 200-2000 with C2: B -187.74972  B/B2 - 1 0.000147  B/B(psi) - 1 -3.706e-5  D -53.8336
+fit k 200-2000 with C(psi): B -187.75023  B/B2 - 1 0.0001497  B/B(psi) - 1 -3.437e-5  D -54.0367
+fit k 300-3000 with C2: B -187.75405  B/B2 - 1 0.0001701  B/B(psi) - 1 -1.402e-5  D -53.3615
+fit k 300-3000 with C(psi): B -187.75446  B/B2 - 1 0.0001722  B/B(psi) - 1 -1.185e-5  D -53.5752
+D fit k 300-3000 with A2(psi), B(psi), C(psi): D -53.32163  D - D2 0.45661  E 304.19  F -14.421
+D fit k 1000-30000 with A2(psi), B(psi), C(psi): D -53.30751  D - D2 0.47073  E 303.93  F -14.46
+D fit k 2000-100000 with A2(psi), B(psi), C(psi): D -53.36955  D - D2 0.40869  E 291.98  F -12.528
+total seconds 861.7

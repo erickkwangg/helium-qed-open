@@ -22,7 +22,7 @@ which moves delta by 0.03 / sqrt(k), below 10^-3 for k >= 10³.
 Variants (all with psi's pair (5/2, 4/5) in both orders, full to OMEGA):
     LADDER  std = R3c's STEEP (10 ... 2560, ratio 4), dense = STEEP_DENSE (10 ... 5120, ratio 2),
             ext = STEEP_EXT (dense plus 10240), half = STEEP_HALF (10 ... 5120, ratio about sqrt 2),
-            halfx = half plus 7240, 10240, 14480, 20480 (run 9)
+            halfx = half plus 7240, 10240, 14480, 20480 (run 9); halfx2 = halfx plus 28960 ... 81920 (run 9)
     DEG     total degree a + b + c of the steep pairs (T1 has OMEGA - 1)
     MAXA, MAXC   the largest a and c of the steep pairs (T1 has 1, 1)
     XB      if >= 0, also the steep pairs in the other order, (4/5, kappa) and (5/2, kappa), with the steep power b <= XB
@@ -56,7 +56,8 @@ FIT_WINDOWS = (("100", "200", "300", "500", "1000"), ("200", "300", "500", "1000
 D_WINDOWS = (("300", "500", "1000", "2000", "3000"), ("1000", "2000", "3000", "10000", "30000"),
              ("2000", "3000", "10000", "30000", "100000"))
 LADDERS = {"std": lk_he.STEEP, "dense": lk_he.STEEP_DENSE, "ext": lk_he.STEEP_EXT, "half": lk_he.STEEP_HALF,
-           "halfx": lk_he.STEEP_HALF + ["7240", "10240", "14480", "20480"]}    # run 9: the half ladder made steeper
+           "halfx": lk_he.STEEP_HALF + ["7240", "10240", "14480", "20480"],   # run 9: the half ladder made steeper
+           "halfx2": lk_he.STEEP_HALF + ["7240", "10240", "14480", "20480", "28960", "40960", "57920", "81920"]}
 CACHE = os.environ.get("W3C_QCACHE", "/tmp/w3c_quad_cache.json")
 
 

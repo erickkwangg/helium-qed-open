@@ -392,17 +392,20 @@ def table(oms=(3, 4, 5, 6, 7, 8)):
             d = kp - (o["A2(psi)"] + B / math.sqrt(k) + (o["C(psi)"] * math.log(k) + o["D(psi)"]) / k)
             print(f"  k {k:9.0f}  delta {d: .4e}  k^1.5 delta {d * k ** 1.5: .3f}")
     tail_fits(res, rows)
-    rows_x = half_rows(ladder="halfx")
-    if rows_x and 5 in res:
+    for ladder, text in (("halfx", "half plus kappa = 7240 to 20480, N 848"),
+                         ("halfx2", "halfx plus kappa = 28960 to 81920, N 976")):
+        rows_x = half_rows(ladder=ladder)
+        if not rows_x or 5 not in res:
+            continue
         o = res[5]
         B = -2 * math.sqrt(2) * o["C(psi)"] / 2
         print()
-        print("run 9's steeper half ladder (halfx: half plus kappa = 7240 to 20480, N 848), psi at omega 5, same delta:")
+        print(f"run 9's steeper half ladder ({ladder}: {text}), psi at omega 5, same delta:")
         for (k, kp), (k0, kp0) in zip(rows_x[5]["rows"], rows[5]["rows"]):
             d = kp - (o["A2(psi)"] + B / math.sqrt(k) + (o["C(psi)"] * math.log(k) + o["D(psi)"]) / k)
-            print(f"  k {k:9.0f}  delta {d: .4e}  k^1.5 delta {d * k ** 1.5: 10.3f}   halfx - half rows {kp - kp0: .3e}")
+            print(f"  k {k:9.0f}  delta {d: .4e}  k^1.5 delta {d * k ** 1.5: 10.3f}   {ladder} - half rows {kp - kp0: .3e}")
         tail_fits({5: o}, rows_x, windows=((100, 1000), (300, 3000), (1000, 10000), (2000, 30000), (1000, 30000),
-                                           (3000, 100000)))
+                                           (3000, 100000), (10000, 300000)))
     return res
 
 
