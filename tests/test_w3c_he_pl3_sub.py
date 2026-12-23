@@ -1,6 +1,6 @@
 """W3c run 17: the subtracted form of P_L3(k) for helium 2³S (helium/checks/w3c/he_pl3_sub.py, NOTES.md section 27).
 
-Code checks only, on small bases, plus two properties that hold on any basis. About 30 s, so marked slow. No integral
+Code checks only, on small bases, plus two properties that hold on any basis. About 20 to 30 s, so marked slow. No integral
 over k, no value of E_L3.
 """
 import os
@@ -18,7 +18,17 @@ from solver import Primitive  # noqa: E402
 
 h3, hp, de, po = S.h3, S.hp, S.de, S.po
 
-pytestmark = pytest.mark.slow           # about 30 s
+pytestmark = pytest.mark.slow           # about 20 to 30 s
+
+
+@pytest.fixture(autouse=True)
+def _real_quadrature():
+    """Use he_pl2's own quadrature in these tests, whatever an earlier test in the same process pointed it at
+    (he_x1r1.fill_quad, for one, leaves it on a cache), and put back what was there."""
+    saved = hp.quad_I
+    hp.quad_I = S._REAL_QUAD
+    yield
+    hp.quad_I = saved
 
 
 @pytest.fixture(scope="module")
