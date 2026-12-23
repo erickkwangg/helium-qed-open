@@ -1,0 +1,64 @@
+# W3c run 20: hyd_s_pl3_parts.py (NOTES.md section 30). GitHub Actions runner, 2026-12-23. Three runs, one state each.
+
+$ python helium/checks/w3c/hyd_s_pl3_parts.py 1s
+W3c run 20: hyd_s_pl3_parts.py (NOTES.md section 30). Each part of k R/10 fitted separately at large k with
+its exact A fixed; B/P1 (5 sqrt2/7 = 1.01015254455 for the sum), -C/Lam (1/2 for the sum) and kappa = (D - FP)/Lam
+(0.569357925378 for the sum, = 4/5 + ln2/2 - gamma). k = 10^(e/4), e in the window; 6 or 7 free terms. Estimates.
+
+1s, ladder n = 96
+  part X: A -2.6  FP -2.53935557809308  P1 9.6  Lam 12.8
+    e 12-22, 6 terms: B/P1 0.9428088315  -C/Lam 0.4999224728  kappa 0.6433396162  (D 5.69539150903)
+    e 12-22, 7 terms: B/P1 0.9428090669  -C/Lam 0.5000145322  kappa 0.6445643681  (D 5.71106833365)
+    e 14-24, 6 terms: B/P1 0.942809027  -C/Lam 0.49999082  kappa 0.6442278873  (D 5.70676137917)
+    e 14-24, 7 terms: B/P1 0.9428090445  -C/Lam 0.5000029232  kappa 0.6444027672  (D 5.70899984184)
+    e 10-20, 6 terms: B/P1 0.9428054396  -C/Lam 0.4992195372  kappa 0.6349169175  (D 5.5875809661)
+    e 10-20, 7 terms: B/P1 0.9428092513  -C/Lam 0.5000682257  kappa 0.6452501753  (D 5.71984666523)
+  part Y: A -0.4  FP 0.0651611054767301  P1 1.6  Lam 3.2
+    e 12-22, 6 terms: B/P1 1.41421325  -C/Lam 0.499920995  kappa 0.2683134493  (D 0.923764143254)
+    e 12-22, 7 terms: B/P1 1.414213581  -C/Lam 0.5000072944  kappa 0.2694615698  (D 0.927438128866)
+    e 14-24, 6 terms: B/P1 1.414213533  -C/Lam 0.4999871348  kappa 0.2691735099  (D 0.926516337003)
+    e 14-24, 7 terms: B/P1 1.414213564  -C/Lam 0.5000011376  kappa 0.2693758372  (D 0.927163784484)
+    e 10-20, 6 terms: B/P1 1.414208921  -C/Lam 0.49932213  kappa 0.2611361549  (D 0.900796801211)
+    e 10-20, 7 terms: B/P1 1.414213727  -C/Lam 0.5000355876  kappa 0.2698229004  (D 0.928594386895)
+
+$ python helium/checks/w3c/hyd_s_pl3_parts.py 2s
+W3c run 20: hyd_s_pl3_parts.py (NOTES.md section 30). Each part of k R/10 fitted separately at large k with
+its exact A fixed; B/P1 (5 sqrt2/7 = 1.01015254455 for the sum), -C/Lam (1/2 for the sum) and kappa = (D - FP)/Lam
+(0.569357925378 for the sum, = 4/5 + ln2/2 - gamma). k = 10^(e/4), e in the window; 6 or 7 free terms. Estimates.
+
+2s, ladder n = 96
+  part X: A -0.3375  FP -0.370204936157547  P1 1.2  Lam 1.6
+    e 12-22, 6 terms: B/P1 0.9428087867  -C/Lam 0.499902751  kappa 0.6430710527  (D 0.658708748222)
+    e 12-22, 7 terms: B/P1 0.9428090552  -C/Lam 0.5000077694  kappa 0.6444682105  (D 0.660944200583)
+    e 14-24, 6 terms: B/P1 0.9428090174  -C/Lam 0.4999837303  kappa 0.6441241843  (D 0.660393758644)
+    e 14-24, 7 terms: B/P1 0.9428090431  -C/Lam 0.5000015201  kappa 0.6443812307  (D 0.660805032962)
+    e 10-20, 6 terms: B/P1 0.9428053304  -C/Lam 0.4991855129  kappa 0.6344747472  (D 0.644954659296)
+    e 10-20, 7 terms: B/P1 0.9428091591  -C/Lam 0.5000379951  kappa 0.6448541952  (D 0.661561776116)
+  part Y: A -0.075  FP 0.0558862659606131  P1 0.2  Lam 0.4
+    e 12-22, 6 terms: B/P1 1.414213182  -C/Lam 0.4999028179  kappa 0.2680713223  (D 0.163114794864)
+    e 12-22, 7 terms: B/P1 1.414213588  -C/Lam 0.5000086445  kappa 0.2694792322  (D 0.163677958831)
+    e 14-24, 6 terms: B/P1 1.414213536  -C/Lam 0.4999857002  kappa 0.269149393  (D 0.163546023176)
+    e 14-24, 7 terms: B/P1 1.414213581  -C/Lam 0.5000066501  kappa 0.2694520999  (D 0.163667105918)
+    e 10-20, 6 terms: B/P1 1.414207985  -C/Lam 0.4991837995  kappa 0.2594536322  (D 0.159667718823)
+    e 10-20, 7 terms: B/P1 1.41421374  -C/Lam 0.5000380146  kappa 0.26985418  (D 0.163827937979)
+
+$ python helium/checks/w3c/hyd_s_pl3_parts.py t1s:1.1
+W3c run 20: hyd_s_pl3_parts.py (NOTES.md section 30). Each part of k R/10 fitted separately at large k with
+its exact A fixed; B/P1 (5 sqrt2/7 = 1.01015254455 for the sum), -C/Lam (1/2 for the sum) and kappa = (D - FP)/Lam
+(0.569357925378 for the sum, = 4/5 + ln2/2 - gamma). k = 10^(e/4), e in the window; 6 or 7 free terms. Estimates.
+
+t1s:1.1, ladder n = 96
+  part X: A -3.78246  FP -5.8365097818134  P1 15.460896  Lam 20.614528
+    e 12-22, 6 terms: B/P1 0.9428088442  -C/Lam 0.499926015  kappa 0.6433827179  (D 7.42652127136)
+    e 12-22, 7 terms: B/P1 0.9428090592  -C/Lam 0.5000100755  kappa 0.6445010539  (D 7.44957523936)
+    e 14-24, 6 terms: B/P1 0.9428090255  -C/Lam 0.4999895253  kappa 0.6442083793  (D 7.44354189136)
+    e 14-24, 7 terms: B/P1 0.9428090436  -C/Lam 0.5000020262  kappa 0.6443890057  (D 7.44726541902)
+    e 10-20, 6 terms: B/P1 0.9428059027  -C/Lam 0.4993160467  kappa 0.6360731125  (D 7.27583720686)
+    e 10-20, 7 terms: B/P1 0.9428091871  -C/Lam 0.500047341  kappa 0.6449770309  (D 7.45938728004)
+  part Y: A -0.60984  FP -0.501805695453349  P1 2.576816  Lam 5.153632
+    e 12-22, 6 terms: B/P1 1.414213295  -C/Lam 0.4999304629  kappa 0.2684334928  (D 0.881601742678)
+    e 12-22, 7 terms: B/P1 1.414213564  -C/Lam 0.5000006768  kappa 0.269367613  (D 0.886415854584)
+    e 14-24, 6 terms: B/P1 1.414213532  -C/Lam 0.4999860543  kappa 0.2691567815  (D 0.885329306506)
+    e 14-24, 7 terms: B/P1 1.414213561  -C/Lam 0.4999997453  kappa 0.2693546042  (D 0.886348812261)
+    e 10-20, 6 terms: B/P1 1.414210161  -C/Lam 0.4994963629  kappa 0.2632292932  (D 0.854781213309)
+    e 10-20, 7 terms: B/P1 1.414213581  -C/Lam 0.5000040313  kappa 0.2694104408  (D 0.886636573142)

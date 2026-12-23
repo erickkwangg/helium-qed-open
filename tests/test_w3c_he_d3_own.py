@@ -85,3 +85,20 @@ def test_helium_omega5_a3_and_poles():
     assert abs(g["P1 (eps^-1)"] / (2.8 * S) - 1) < 3e-4
     assert abs(g["Lam (ln eps)"] / (8 * S) - 1) < 3e-4
     assert math.isfinite(g["D3"])
+
+
+def test_part_constants_on_s_states_keep_the_one_electron_ratios():
+    """hyd_s_pl3_parts: on s states the l = 2 and l = 1 parts' poles stand in the ratios 6 (1/eps) and 4 (ln eps), the
+    parts add up to section 29's sums, and the per-part constants average back to kappa and 5 sqrt2/7."""
+    import hyd_s_pl3 as S
+    import hyd_s_pl3_parts as HP
+    mp.mp.dps = 60
+    for name in ("1s", "2s"):
+        c = HP.part_constants(name)
+        assert abs(c["X"]["P1"] / c["Y"]["P1"] - 6) < mp.mpf(10) ** -40
+        assert abs(c["X"]["Lam"] / c["Y"]["Lam"] - 4) < mp.mpf(10) ** -40
+        tot = S.own_d3_parts(name)
+        assert abs(c["X"]["FP"] + c["Y"]["FP"] - mp.mpf(S.sp.N(tot["FP2"], 50))) < mp.mpf(10) ** -40
+        assert abs(c["X"]["Lam"] + c["Y"]["Lam"] - mp.mpf(S.sp.N(tot["Lam2"], 50))) < mp.mpf(10) ** -40
+    assert abs((4 * m.KAPPA_X + m.KAPPA_Y) / 5 - m.KAPPA) < 1e-15
+    assert abs((6 * m.CB_X + m.CB_Y) / 7 - 5 * math.sqrt(2) / 7) < 1e-15

@@ -1,0 +1,380 @@
+# W3c run 20: he_d3_own.py (NOTES.md section 30). GitHub Actions runner, 2026-12-23.
+
+$ python helium/checks/w3c/he_d3_own.py
+W3c run 20: psi's own D3 of P_L3 for helium 2³S by finite parts (he_d3_own.py, NOTES.md section 30). Blind to
+the lead. D3(psi) = (1/10) FP[3 <a_X|(H - E)|a_X> - 2 <(H - E) a_Y|a_v>]/N + kappa Lam, kappa = 4/5 + ln2/2 - gamma
+(run 19's one-electron constant, carried over); B3 = (5 sqrt2/7) P1, C3 = -Lam/2; A3 = -(3||a_X||^2 - 2<a_Y|a_v>)/(10 N).
+Exact algebra; closed angular averages; Gauss-Legendre in (r1, r2) with the r1 -> 0 Laurent terms subtracted exactly.
+Grid 0: 16 nodes per panel, t panels at 0.1, 0.5, 0.9 (tdepth 2), r2 as he_own_d; grid 1: 32 nodes in t, 24 in r2.
+(Finer grading toward t = r1/r2 = 1 only adds round-off: single monomials go like r12^-6 there and cancel in sum.)
+Estimates (double precision); no integral over k, no value of E_L3.
+Made by  python helium/checks/w3c/he_d3_own.py
+
+product state 1s(r1) 2s(r2), Z = 1, no e-e interaction: exact A3 -3.4125, B3 9 sqrt 2, C3 -9, D3 = -10 + 24 ln 2 + 21/160 + ln 2 = 7.459929513999
+  grid 0 {'tdepth': 2}:
+    N                78.95683520871488
+    ||X||^2/N        5.000000000000005
+    <Y|v>/N          7.500000000000003
+    A3               -3.412500000000002
+    A3 poles         {0: 3.159857839625593e-16, 1: 0.0, 2: 0.0}
+    FP/N             -2.7885131428132808
+    poles eps^-o, o >= 2 {2: 0.0}
+    P1 (eps^-1)      12.599999999999998
+    Lam (ln eps)     17.999999999999996
+    B3               12.727922061357853
+    C3               -8.999999999999998
+    D3               7.459929513998635
+    X part (FP, P1, Lam) (-2.909560514250624, 10.799999999999997, 14.399999999999997)
+    Y part (FP, P1, Lam) (0.121047371437343, 1.7999999999999996, 3.599999999999999)
+    cusp S           4.499999999999999
+    B3 - 2 sqrt2 S   0.0
+    C3 + 2 Z S       0.0
+    halves           (-2.4654588017034182, -0.32305434110986264)
+    quad s           0.1
+  grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                78.95683520871486
+    ||X||^2/N        5.0000000000000036
+    <Y|v>/N          7.5
+    A3               -3.4124999999999988
+    A3 poles         {0: 2.285587941894579e-15, 1: 0.0, 2: 0.0}
+    FP/N             -2.7885131428132857
+    poles eps^-o, o >= 2 {2: 0.0}
+    P1 (eps^-1)      12.599999999999998
+    Lam (ln eps)     18.0
+    B3               12.727922061357853
+    C3               -9.0
+    D3               7.459929513998632
+    X part (FP, P1, Lam) (-2.9095605142506287, 10.799999999999997, 14.4)
+    Y part (FP, P1, Lam) (0.12104737143734329, 1.8, 3.6)
+    cusp S           4.5
+    B3 - 2 sqrt2 S   -3.552713678800501e-15
+    C3 + 2 Z S       0.0
+    halves           (-2.4654588017034222, -0.32305434110986314)
+    quad s           0.3
+  build 0.0 s, D3 pairing 105 monomials
+  grid 0: A3 - exact -1.78e-15  B3 - exact -3.55e-15  C3 - exact 1.78e-15  D3 - exact 3.55e-15
+  grid 1: A3 - exact 1.33e-15  B3 - exact -3.55e-15  C3 - exact 0.00e+00  D3 - exact 8.88e-16
+
+helium 2³S, psi omega 3 (N_psi 20), E = -2.174836453997579
+  grid 0 {'tdepth': 2}:
+    N                56.30131082755263
+    ||X||^2/N        4.7152870838606695
+    <Y|v>/N          7.2307816463288255
+    A3               -49.951323759601735
+    A3 poles         {0: 5.6199480134577655e-12, 1: 3.9432271827765123e-13, 2: 0.0}
+    FP/N             548.2069534058995
+    poles eps^-o, o >= 2 {2: 2.7140733111879424e-12, 3: -9.929335261996218e-13}
+    P1 (eps^-1)      377.1667191136197
+    Lam (ln eps)     1076.1677721126375
+    B3               380.99592103303195
+    C3               -538.0838860563188
+    D3               1160.9316034950884
+    X part (FP, P1, Lam) (405.4127516816133, 324.3474942292447, 865.1598684645562)
+    Y part (FP, P1, Lam) (142.79420172428618, 52.819224884375025, 211.00790364808137)
+    cusp S           135.1447892621875
+    B3 - 2 sqrt2 S   -1.2512666842468434
+    C3 + 2 Z S       2.4952709924311876
+    halves           (274.1034766968706, 274.1034767090289)
+    quad s           1.6
+  grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                56.30131082755265
+    ||X||^2/N        4.715287083860645
+    <Y|v>/N          7.230781646328816
+    A3               -49.95132375960296
+    A3 poles         {0: 5.201650980989125e-12, 1: 3.5135358343797795e-13, 2: 0.0}
+    FP/N             548.206953554735
+    poles eps^-o, o >= 2 {2: 1.8820698647975053e-12, 3: -8.295508235664102e-13}
+    P1 (eps^-1)      377.1667191136297
+    Lam (ln eps)     1076.1677721126641
+    B3               380.995921033042
+    C3               -538.0838860563321
+    D3               1160.931603643939
+    X part (FP, P1, Lam) (405.41274526342016, 324.3474942292529, 865.1598684645796)
+    Y part (FP, P1, Lam) (142.79420829131493, 52.8192248843768, 211.0079036480844)
+    cusp S           135.14478926218743
+    B3 - 2 sqrt2 S   -1.2512666842366116
+    C3 + 2 Z S       2.495270992417659
+    halves           (274.1034767331017, 274.10347682163336)
+    quad s           5.1
+  build 6.6 s, D3 pairing 11146 monomials
+
+helium 2³S, psi omega 4 (N_psi 35), E = -2.175204306693791
+  grid 0 {'tdepth': 2}:
+    N                59.99606975629607
+    ||X||^2/N        4.6538900566770165
+    <Y|v>/N          7.142865523262005
+    A3               -49.782114090911875
+    A3 poles         {0: 8.2387998889286e-11, 1: 1.3000378419842745e-11, 2: 0.0}
+    FP/N             574.2639842309117
+    poles eps^-o, o >= 2 {2: -8.590441975019612e-10, 3: 1.341447964935605e-10}
+    P1 (eps^-1)      371.4432581728434
+    Lam (ln eps)     1061.5284444441447
+    B3               375.2143524000615
+    C3               -530.7642222220724
+    D3               1178.6536170898323
+    X part (FP, P1, Lam) (422.59270732519127, 318.1731679450555, 848.4913401836926)
+    Y part (FP, P1, Lam) (151.6712769057204, 53.27009022778786, 213.03710426045214)
+    cusp S           132.57215330933298
+    B3 - 2 sqrt2 S   0.2436779939337157
+    C3 + 2 Z S       -0.475608984740461
+    halves           (287.131992119219, 287.1319921116926)
+    quad s           1.9
+  grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                59.996069756296095
+    ||X||^2/N        4.653890056677095
+    <Y|v>/N          7.142865523262192
+    A3               -49.782114091200256
+    A3 poles         {0: -9.275202099573369e-11, 1: -2.2580190296281252e-11, 2: 0.0}
+    FP/N             574.2639884990937
+    poles eps^-o, o >= 2 {2: -7.501135624534908e-10, 3: 1.172774535378345e-10}
+    P1 (eps^-1)      371.4432581722159
+    Lam (ln eps)     1061.52844444233
+    B3               375.2143523994277
+    C3               -530.764222221165
+    D3               1178.6536213569811
+    X part (FP, P1, Lam) (422.5927082714024, 318.1731679445379, 848.4913401822438)
+    Y part (FP, P1, Lam) (151.6712802276913, 53.27009022767797, 213.0371042600863)
+    cusp S           132.57215330933292
+    B3 - 2 sqrt2 S   0.24367799330002526
+    C3 + 2 Z S       -0.4756089838333537
+    halves           (287.1319939261574, 287.1319945729363)
+    quad s           6.2
+  build 14.8 s, D3 pairing 15450 monomials
+
+helium 2³S, psi omega 5 (N_psi 56), E = -2.175227995686597
+  grid 0 {'tdepth': 2}:
+    N                324.0733181567937
+    ||X||^2/N        4.6423068986066705
+    <Y|v>/N          7.125995546806783
+    A3               -49.774771859454695
+    A3 poles         {0: 2.8874482620875885e-09, 1: 8.138194241819912e-10, 2: 0.0}
+    FP/N             569.7137618685965
+    poles eps^-o, o >= 2 {2: 1.617620145569153e-08, 3: -1.2198458925768028e-09}
+    P1 (eps^-1)      371.7819030584997
+    Lam (ln eps)     1062.282676187246
+    B3               375.5564353930069
+    C3               -531.141338093623
+    D3               1174.532822548024
+    X part (FP, P1, Lam) (418.8549043878441, 318.6336555835254, 849.6908122228075)
+    Y part (FP, P1, Lam) (150.85885748075245, 53.148247474974276, 212.59186396443852)
+    cusp S           132.76402320143325
+    B3 - 2 sqrt2 S   0.043070979640560836
+    C3 + 2 Z S       -0.08524528788996122
+    halves           (284.85688094839514, 284.85688092020143)
+    quad s           2.2
+  grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                324.073318156794
+    ||X||^2/N        4.642306898606647
+    <Y|v>/N          7.125995546808449
+    A3               -49.77477185876699
+    A3 poles         {0: 3.464907750975956e-09, 1: 9.172687837384753e-10, 2: 0.0}
+    FP/N             569.7137716214736
+    poles eps^-o, o >= 2 {2: 1.1469104438766792e-08, 3: -7.005244551570076e-10}
+    P1 (eps^-1)      371.7819030872861
+    Lam (ln eps)     1062.2826762544632
+    B3               375.5564354220855
+    C3               -531.1413381272316
+    D3               1174.5328323391718
+    X part (FP, P1, Lam) (418.85491600474535, 318.6336556143062, 849.6908122940508)
+    Y part (FP, P1, Lam) (150.85885561672825, 53.14824747297994, 212.59186396041233)
+    cusp S           132.7640232014331
+    B3 - 2 sqrt2 S   0.04307100871955072
+    C3 + 2 Z S       -0.08524532149920105
+    halves           (284.85688551637276, 284.8568861051009)
+    quad s           6.8
+  build 29.9 s, D3 pairing 20448 monomials
+  grid 0: A3 here - A3 of he_a3_own.py (run 18, H3's 3-D rule) 2.92e-09
+  grid 1: A3 here - A3 of he_a3_own.py (run 18, H3's 3-D rule) 3.61e-09
+
+helium 2³S, psi omega 6 (N_psi 84), E = -2.175229317013039
+  grid 0 {'tdepth': 2}:
+    N                147.78799809280798
+    ||X||^2/N        4.640697427563392
+    <Y|v>/N          7.123900336312483
+    A3               -49.76785630359728
+    A3 poles         {0: -2.5655379035517328e-08, 1: -1.1654959705771821e-08, 2: 0.0}
+    FP/N             570.5496039962981
+    poles eps^-o, o >= 2 {2: 1.3474540559787653e-07, 3: -7.392230126546858e-10}
+    P1 (eps^-1)      371.65449000686453
+    Lam (ln eps)     1061.8671554131377
+    B3               375.42772877468843
+    C3               -530.9335777065688
+    D3               1175.1320846298277
+    X part (FP, P1, Lam) (419.5694999625412, 318.5629774048393, 849.5015741869385)
+    Y part (FP, P1, Lam) (150.98010403375682, 53.09151260202528, 212.3655812261991)
+    cusp S           132.73457450540351
+    B3 - 2 sqrt2 S   -0.0023421480390197758
+    C3 + 2 Z S       0.004720315045233292
+    halves           (285.27480201833225, 285.2748019779658)
+    quad s           2.6
+  grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                147.78799809281028
+    ||X||^2/N        4.6406974276040796
+    <Y|v>/N          7.123900336252093
+    A3               -49.76785630452597
+    A3 poles         {0: -2.367292622069321e-08, 1: -1.1288888024095437e-08, 2: 0.0}
+    FP/N             570.5496131424142
+    poles eps^-o, o >= 2 {2: 1.0421015431361544e-07, 3: 3.767506326350028e-09}
+    P1 (eps^-1)      371.6544901882891
+    Lam (ln eps)     1061.8671554922826
+    B3               375.4277289579549
+    C3               -530.9335777461413
+    D3               1175.1320938210054
+    X part (FP, P1, Lam) (419.5694962303338, 318.5629776043674, 849.5015742859729)
+    Y part (FP, P1, Lam) (150.98011691208032, 53.091512583921684, 212.36558120630954)
+    cusp S           132.73457450540144
+    B3 - 2 sqrt2 S   -0.0023419647666287347
+    C3 + 2 Z S       0.004720275464478618
+    halves           (285.2748062593545, 285.2748068830596)
+    quad s           7.9
+  build 55.2 s, D3 pairing 26214 monomials
+  grid 0: A3 here - A3 of he_a3_own.py (run 18, H3's 3-D rule) 3.80e-09
+  grid 1: A3 here - A3 of he_a3_own.py (run 18, H3's 3-D rule) 2.88e-09
+
+helium 2³S, psi omega 7 (N_psi 120), E = -2.17522936781381
+  grid 0 {'tdepth': 2}:
+    N                156.7718500961858
+    ||X||^2/N        4.640610938150779
+    <Y|v>/N          7.123758321458103
+    A3               -49.76780121404293
+    A3 poles         {0: 4.82724339305006e-07, 1: 1.0768131304798245e-07, 2: 0.0}
+    FP/N             570.3993692344512
+    poles eps^-o, o >= 2 {2: 4.4296758917183746e-07, 3: 7.143068692480831e-09}
+    P1 (eps^-1)      371.66112423765566
+    Lam (ln eps)     1061.882666035964
+    B3               375.43443035980323
+    C3               -530.941333017982
+    D3               1174.9906809640142
+    X part (FP, P1, Lam) (419.43682793806977, 318.5714115534467, 849.5237864250817)
+    Y part (FP, P1, Lam) (150.96254129638137, 53.08971268420893, 212.35887961088227)
+    cusp S           132.73808966818933
+    B3 - 2 sqrt2 S   -0.005582944695504466
+    C3 + 2 Z S       0.011025654775380644
+    halves           (285.19968468394023, 285.1996845505108)
+    quad s           3.0
+  grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                156.77185009618546
+    ||X||^2/N        4.640610938037213
+    <Y|v>/N          7.123758321551479
+    A3               -49.76780115560575
+    A3 poles         {0: 4.989326019821748e-07, 1: 1.1198965799442258e-07, 2: 0.0}
+    FP/N             570.3993673408874
+    poles eps^-o, o >= 2 {2: 5.834981690401206e-07, 3: -1.1626797849148533e-08}
+    P1 (eps^-1)      371.6611234115464
+    Lam (ln eps)     1061.8826645061033
+    B3               375.4344295253068
+    C3               -530.9413322530517
+    D3               1174.9906781994123
+    X part (FP, P1, Lam) (419.43683544679874, 318.57141070456765, 849.5237849420885)
+    Y part (FP, P1, Lam) (150.96253189408864, 53.08971270697876, 212.35887956401484)
+    cusp S           132.73808966818964
+    B3 - 2 sqrt2 S   -0.005583779192818383
+    C3 + 2 Z S       0.011026419706922752
+    halves           (285.19968376373384, 285.1996835771535)
+    quad s           8.1
+  build 98.7 s, D3 pairing 32796 monomials
+  grid 0: A3 here - A3 of he_a3_own.py (run 18, H3's 3-D rule) 5.13e-07
+  grid 1: A3 here - A3 of he_a3_own.py (run 18, H3's 3-D rule) 5.71e-07
+
+
+$ python helium/checks/w3c/he_d3_own.py rows 5:1174.5328 6:1175.1321 7:1174.9907
+rows of densex at omega_psi 5 against psi's own D3 = 1174.5328 (A3, B3, C3 as in he_d3.rows_fits):
+  k      64  D_eff    790.639  D_eff - D3(psi)  -383.893  sqrt(k)(D_eff - D3(psi))   -3071.15
+  k      91  D_eff    840.877  D_eff - D3(psi)  -333.655  sqrt(k)(D_eff - D3(psi))   -3182.87
+  k     128  D_eff    884.224  D_eff - D3(psi)  -290.309  sqrt(k)(D_eff - D3(psi))   -3284.47
+  k     181  D_eff    923.272  D_eff - D3(psi)  -251.261  sqrt(k)(D_eff - D3(psi))   -3380.37
+  k     256  D_eff    957.758  D_eff - D3(psi)  -216.774  sqrt(k)(D_eff - D3(psi))   -3468.39
+  k     362  D_eff    988.069  D_eff - D3(psi)  -186.464  sqrt(k)(D_eff - D3(psi))   -3547.71
+  k     512  D_eff   1014.662  D_eff - D3(psi)  -159.871  sqrt(k)(D_eff - D3(psi))   -3617.46
+  k     724  D_eff   1037.912  D_eff - D3(psi)  -136.621  sqrt(k)(D_eff - D3(psi))   -3676.10
+  k    1024  D_eff   1058.237  D_eff - D3(psi)  -116.296  sqrt(k)(D_eff - D3(psi))   -3721.46
+  k    1448  D_eff   1075.985  D_eff - D3(psi)   -98.548  sqrt(k)(D_eff - D3(psi))   -3750.00
+  k    2048  D_eff   1091.532  D_eff - D3(psi)   -83.001  sqrt(k)(D_eff - D3(psi))   -3756.20
+  k    2896  D_eff   1105.196  D_eff - D3(psi)   -69.337  sqrt(k)(D_eff - D3(psi))   -3731.33
+  k    4096  D_eff   1117.322  D_eff - D3(psi)   -57.210  sqrt(k)(D_eff - D3(psi))   -3661.47
+  k    5793  D_eff   1128.225  D_eff - D3(psi)   -46.308  sqrt(k)(D_eff - D3(psi))   -3524.56
+  k    8192  D_eff   1138.232  D_eff - D3(psi)   -36.300  sqrt(k)(D_eff - D3(psi))   -3285.54
+  k   11585  D_eff   1147.700  D_eff - D3(psi)   -26.833  sqrt(k)(D_eff - D3(psi))   -2888.14
+  k   16384  D_eff   1157.019  D_eff - D3(psi)   -17.514  sqrt(k)(D_eff - D3(psi))   -2241.74
+  k   23170  D_eff   1166.650  D_eff - D3(psi)    -7.883  sqrt(k)(D_eff - D3(psi))   -1199.95
+  k   32768  D_eff   1177.159  D_eff - D3(psi)     2.626  sqrt(k)(D_eff - D3(psi))     475.44
+  k   46341  D_eff   1189.271  D_eff - D3(psi)    14.738  sqrt(k)(D_eff - D3(psi))    3172.61
+  k   65536  D_eff   1203.945  D_eff - D3(psi)    29.413  sqrt(k)(D_eff - D3(psi))    7529.61
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 64-512 (7 rows): E   -263.34  F  -1995.45  rms  13.917
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 128-1024 (7 rows): E   -211.41  F  -2282.46  rms  17.314
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 256-2048 (7 rows): E   -141.38  F  -2717.20  rms  24.840
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 512-4096 (7 rows): E    -28.57  F  -3494.09  rms  43.420
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 1024-8192 (7 rows): E    190.99  F  -5155.32  rms  90.220
+rows of densex at omega_psi 6 against psi's own D3 = 1175.1321 (A3, B3, C3 as in he_d3.rows_fits):
+  k      64  D_eff    790.474  D_eff - D3(psi)  -384.658  sqrt(k)(D_eff - D3(psi))   -3077.27
+  k      91  D_eff    840.679  D_eff - D3(psi)  -334.453  sqrt(k)(D_eff - D3(psi))   -3190.48
+  k     128  D_eff    883.982  D_eff - D3(psi)  -291.150  sqrt(k)(D_eff - D3(psi))   -3293.99
+  k     181  D_eff    922.968  D_eff - D3(psi)  -252.164  sqrt(k)(D_eff - D3(psi))   -3392.51
+  k     256  D_eff    957.371  D_eff - D3(psi)  -217.761  sqrt(k)(D_eff - D3(psi))   -3484.18
+  k     362  D_eff    987.569  D_eff - D3(psi)  -187.563  sqrt(k)(D_eff - D3(psi))   -3568.62
+  k     512  D_eff   1014.015  D_eff - D3(psi)  -161.117  sqrt(k)(D_eff - D3(psi))   -3645.66
+  k     724  D_eff   1037.076  D_eff - D3(psi)  -138.056  sqrt(k)(D_eff - D3(psi))   -3714.72
+  k    1024  D_eff   1057.162  D_eff - D3(psi)  -117.971  sqrt(k)(D_eff - D3(psi))   -3775.06
+  k    1448  D_eff   1074.611  D_eff - D3(psi)  -100.521  sqrt(k)(D_eff - D3(psi))   -3825.08
+  k    2048  D_eff   1089.791  D_eff - D3(psi)   -85.341  sqrt(k)(D_eff - D3(psi))   -3862.10
+  k    2896  D_eff   1103.009  D_eff - D3(psi)   -72.123  sqrt(k)(D_eff - D3(psi))   -3881.27
+  k    4096  D_eff   1114.598  D_eff - D3(psi)   -60.534  sqrt(k)(D_eff - D3(psi))   -3874.20
+  k    5793  D_eff   1124.859  D_eff - D3(psi)   -50.273  sqrt(k)(D_eff - D3(psi))   -3826.37
+  k    8192  D_eff   1134.107  D_eff - D3(psi)   -41.025  sqrt(k)(D_eff - D3(psi))   -3713.12
+  k   11585  D_eff   1142.685  D_eff - D3(psi)   -32.448  sqrt(k)(D_eff - D3(psi))   -3492.45
+  k   16384  D_eff   1150.968  D_eff - D3(psi)   -24.164  sqrt(k)(D_eff - D3(psi))   -3092.99
+  k   23170  D_eff   1159.405  D_eff - D3(psi)   -15.727  sqrt(k)(D_eff - D3(psi))   -2393.92
+  k   32768  D_eff   1168.554  D_eff - D3(psi)    -6.578  sqrt(k)(D_eff - D3(psi))   -1190.70
+  k   46341  D_eff   1179.136  D_eff - D3(psi)     4.004  sqrt(k)(D_eff - D3(psi))     861.90
+  k   65536  D_eff   1192.117  D_eff - D3(psi)    16.985  sqrt(k)(D_eff - D3(psi))    4348.23
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 64-512 (7 rows): E   -273.56  F  -1956.61  rms  11.965
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 128-1024 (7 rows): E   -231.77  F  -2188.03  rms  13.155
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 256-2048 (7 rows): E   -183.02  F  -2491.30  rms  16.119
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 512-4096 (7 rows): E   -113.95  F  -2967.55  rms  25.568
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 1024-8192 (7 rows): E     17.64  F  -3963.03  rms  54.621
+rows of densex at omega_psi 7 against psi's own D3 = 1174.9907 (A3, B3, C3 as in he_d3.rows_fits):
+  k      64  D_eff    790.451  D_eff - D3(psi)  -384.540  sqrt(k)(D_eff - D3(psi))   -3076.32
+  k      91  D_eff    840.646  D_eff - D3(psi)  -334.344  sqrt(k)(D_eff - D3(psi))   -3189.44
+  k     128  D_eff    883.937  D_eff - D3(psi)  -291.054  sqrt(k)(D_eff - D3(psi))   -3292.90
+  k     181  D_eff    922.909  D_eff - D3(psi)  -252.081  sqrt(k)(D_eff - D3(psi))   -3391.41
+  k     256  D_eff    957.295  D_eff - D3(psi)  -217.696  sqrt(k)(D_eff - D3(psi))   -3483.13
+  k     362  D_eff    987.475  D_eff - D3(psi)  -187.516  sqrt(k)(D_eff - D3(psi))   -3567.73
+  k     512  D_eff   1013.899  D_eff - D3(psi)  -161.092  sqrt(k)(D_eff - D3(psi))   -3645.08
+  k     724  D_eff   1036.935  D_eff - D3(psi)  -138.055  sqrt(k)(D_eff - D3(psi))   -3714.69
+  k    1024  D_eff   1056.994  D_eff - D3(psi)  -117.997  sqrt(k)(D_eff - D3(psi))   -3775.91
+  k    1448  D_eff   1074.412  D_eff - D3(psi)  -100.578  sqrt(k)(D_eff - D3(psi))   -3827.27
+  k    2048  D_eff   1089.556  D_eff - D3(psi)   -85.434  sqrt(k)(D_eff - D3(psi))   -3866.31
+  k    2896  D_eff   1102.734  D_eff - D3(psi)   -72.257  sqrt(k)(D_eff - D3(psi))   -3888.46
+  k    4096  D_eff   1114.276  D_eff - D3(psi)   -60.715  sqrt(k)(D_eff - D3(psi))   -3885.74
+  k    5793  D_eff   1124.483  D_eff - D3(psi)   -50.507  sqrt(k)(D_eff - D3(psi))   -3844.21
+  k    8192  D_eff   1133.669  D_eff - D3(psi)   -41.322  sqrt(k)(D_eff - D3(psi))   -3740.06
+  k   11585  D_eff   1142.171  D_eff - D3(psi)   -32.819  sqrt(k)(D_eff - D3(psi))   -3532.45
+  k   16384  D_eff   1150.368  D_eff - D3(psi)   -24.623  sqrt(k)(D_eff - D3(psi))   -3151.71
+  k   23170  D_eff   1158.702  D_eff - D3(psi)   -16.288  sqrt(k)(D_eff - D3(psi))   -2479.38
+  k   32768  D_eff   1167.731  D_eff - D3(psi)    -7.260  sqrt(k)(D_eff - D3(psi))   -1314.19
+  k   46341  D_eff   1178.171  D_eff - D3(psi)     3.180  sqrt(k)(D_eff - D3(psi))     684.53
+  k   65536  D_eff   1190.986  D_eff - D3(psi)    15.995  sqrt(k)(D_eff - D3(psi))    4094.76
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 64-512 (7 rows): E   -273.71  F  -1954.88  rms  11.830
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 128-1024 (7 rows): E   -232.64  F  -2182.34  rms  12.857
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 256-2048 (7 rows): E   -185.43  F  -2476.12  rms  15.490
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 512-4096 (7 rows): E   -119.53  F  -2930.58  rms  24.272
+  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = 1024-8192 (7 rows): E      5.59  F  -3877.13  rms  51.985
+
+$ python helium/checks/w3c/he_d3_own.py rdep
+products with an r12 factor: P1/((14/5) S) - 1 and Lam/(4 Z S) - 1 (zero when only the cusp enters)
+  1s1s (1 + r/2)           Z 1 e-e off  P1/((14/5)S) - 1 -1.923e-02   Lam/(4ZS) - 1 -2.692e-02
+  1s1s (1 + r/2)           Z 2 e-e on   P1/((14/5)S) - 1 -1.665e-15   Lam/(4ZS) - 1 -2.692e-02
+  1s2s (1 + r)             Z 1 e-e off  P1/((14/5)S) - 1 -3.236e-02   Lam/(4ZS) - 1 -4.530e-02
+  1s2s (1 + r)             Z 2 e-e on   P1/((14/5)S) - 1 -5.129e-14   Lam/(4ZS) - 1 -4.530e-02
+  e^(-r1-r2) (r1 - r2) r   Z 1 e-e off  P1/((14/5)S) - 1 -4.277e-02   Lam/(4ZS) - 1 -7.346e-02
+  e^(-r1-r2) (r1 - r2) r   Z 2 e-e on   P1/((14/5)S) - 1 -1.411e-02   Lam/(4ZS) - 1 -3.025e-02
+
+$ python helium/checks/w3c/he_d3_own.py parts
+one constant per part (kappa_X = kappa + 3/40, kappa_Y = kappa - 3/10; B/P1 = 2 sqrt2/3 and sqrt2), from the
+grid-0 numbers stored above:
+  product  D3 one kappa 7.459930  D3 per part 7.459930  B3 one constant 12.727922  B3 per part 12.727922  2 sqrt2 S 12.727922  Lam_X - 4 Lam_Y 0.000000  P1_X - 6 P1_Y 0.000000
+  3        D3 one kappa 1160.931603  D3 per part 1162.516223  B3 one constant 380.995921  B3 per part 380.495414  2 sqrt2 S 382.247188  Lam_X - 4 Lam_Y 21.128254  P1_X - 6 P1_Y 7.432145
+  4        D3 one kappa 1178.653617  D3 per part 1178.379336  B3 one constant 375.214352  B3 per part 375.311824  2 sqrt2 S 374.970674  Lam_X - 4 Lam_Y -3.657077  P1_X - 6 P1_Y -1.447373
+  5        D3 one kappa 1174.532823  D3 per part 1174.482074  B3 one constant 375.556435  B3 per part 375.573664  2 sqrt2 S 375.513364  Lam_X - 4 Lam_Y -0.676644  P1_X - 6 P1_Y -0.255829
+  6        D3 one kappa 1175.132085  D3 per part 1175.135028  B3 one constant 375.427729  B3 per part 375.426793  2 sqrt2 S 375.430071  Lam_X - 4 Lam_Y 0.039249  P1_X - 6 P1_Y 0.013902
+  7        D3 one kappa 1174.990681  D3 per part 1174.997301  B3 one constant 375.434430  B3 per part 375.432199  2 sqrt2 S 375.440013  Lam_X - 4 Lam_Y 0.088268  P1_X - 6 P1_Y 0.033135

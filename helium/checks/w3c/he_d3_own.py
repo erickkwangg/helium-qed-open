@@ -36,7 +36,11 @@ and two grids.
 Run:  python helium/checks/w3c/he_d3_own.py product          (check 1)
       python helium/checks/w3c/he_d3_own.py OMEGA_PSI ...     (helium 2³S)
       python helium/checks/w3c/he_d3_own.py                   (both; he_d3_own_output.txt)
+      python helium/checks/w3c/he_d3_own.py rows OMEGA:D3 ...  (run 19's densex rows against psi's own D3)
+      python helium/checks/w3c/he_d3_own.py rdep               (poles against the cusp sum on products with an r12 factor)
+      python helium/checks/w3c/he_d3_own.py parts              (D3, B3 with one constant per part, from the stored output)
 """
+import ast
 import math
 import os
 import sys
@@ -57,6 +61,11 @@ from he_d2 import fprod  # noqa: E402
 hp, de = h3.hp, h3.de
 Q = hp.Q
 KAPPA = 0.8 + 0.5 * math.log(2.0) - 0.57721566490153286061
+# one constant per part (hyd_s_pl3_parts.py, run 20): fitted on hydrogen 1s, 2s and a trial function, the l = 2 part
+# (X) needs kappa_X = kappa + 3/40 and B/P1 = 2 sqrt2/3, the l = 1 part (Y, v) kappa_Y = kappa - 3/10 and B/P1 = sqrt2
+# (candidates read off the fits, to about 2e-4; they average back to kappa and 5 sqrt2/7 at the s-state ratios 4 and 6)
+KAPPA_X, KAPPA_Y = KAPPA + 3 / 40, KAPPA - 3 / 10
+CB_X, CB_Y = 2 * math.sqrt(2) / 3, math.sqrt(2)
 
 
 def _m(a, b, c, v=1):
@@ -336,6 +345,8 @@ def constants(psi, E, Z, ee=True, grids=GRIDS, verbose=True):
                "P1 (eps^-1)": pd[1] / N, "Lam (ln eps)": lam,
                "B3": 5 * math.sqrt(2) / 7 * pd[1] / N, "C3": -lam / 2, "D3": d3 / N + KAPPA * lam,
                "X part (FP, P1, Lam)": (dX / N, pX[1] / N, pX[0] / N), "Y part (FP, P1, Lam)": (dY / N, pY[1] / N, pY[0] / N),
+               "D3 per part": d3 / N + KAPPA_X * pX[0] / N + KAPPA_Y * pY[0] / N,
+               "B3 per part": CB_X * pX[1] / N + CB_Y * pY[1] / N,
                "cusp S": S, "B3 - 2 sqrt2 S": 5 * math.sqrt(2) / 7 * pd[1] / N - 2 * math.sqrt(2) * S,
                "C3 + 2 Z S": -lam / 2 + 2 * float(Z) * S, "halves": (halves[0] / N, halves[1] / N),
                "quad s": round(time.time() - t1, 1)}
@@ -396,6 +407,93 @@ def helium_case(om, verbose=True, **kw):
     return res
 
 
+def per_part_from_output(path=os.path.join(HERE, "he_d3_own_output.txt")):
+    """D3 and B3 with one constant per part, from the grid-0 numbers stored in he_d3_own_output.txt (its main block was
+    made before the per-part lines were added to constants())."""
+    out, om, grid = {}, None, None
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("helium 2"):
+            om = int(line.split()[4])
+        elif line.startswith("product state"):
+            om = "product"
+        elif line.strip().startswith("grid 0 {"):
+            grid = 0
+        elif line.strip().startswith("grid 1 {"):
+            grid = 1
+        elif om is not None and grid == 0 and line.startswith("    ") and not line.startswith("     "):
+            key, val = line[4:20].strip(), line[21:].strip()          # constants() prints f"    {k:16s} {v}"
+            if key in ("FP/N", "D3", "B3", "cusp S"):
+                out.setdefault(om, {})[key] = float(val)
+            elif key.startswith("X part") or key.startswith("Y part"):
+                key, val = line[4:24].strip(), line[25:].strip()
+                out.setdefault(om, {})[key] = ast.literal_eval(val)
+    res = {}
+    for om, d in out.items():
+        if "X part (FP, P1, Lam)" not in d:
+            continue
+        fx, px, lx = d["X part (FP, P1, Lam)"]
+        fy, py, ly = d["Y part (FP, P1, Lam)"]
+        res[om] = {"D3 one kappa": d["D3"], "D3 per part": fx + fy + KAPPA_X * lx + KAPPA_Y * ly,
+                   "B3 one constant": d["B3"], "B3 per part": CB_X * px + CB_Y * py,
+                   "2 sqrt2 S": 2 * math.sqrt(2) * d["cusp S"], "Lam_X - 4 Lam_Y": lx - 4 * ly, "P1_X - 6 P1_Y": px - 6 * py}
+    return res
+
+
+def rdep_cases():
+    """Products with an r12 factor (not eigenstates): the 1/eps and ln eps coefficients against the cusp sum S. They
+    differ, because electron 2's W operator puts x1 (-2 r2^2 psi_r/r) into Y near r1 = 0, a term linear in r1 that the
+    nuclear potential turns into a cusp-like Z r1^ term of a_Y (NOTES.md section 30). E only enters at higher order;
+    -1/2 is used throughout."""
+    cases = {"1s1s (1 + r/2)": {(Q(1), Q(1)): {(0, 0, 0): Q(1), (0, 0, 1): Q(1, 2)}},
+             "1s2s (1 + r)": {(Q(1), Q(1, 2)): {(0, 0, 0): Q(1), (0, 1, 0): Q(-1, 2), (0, 0, 1): Q(1), (0, 1, 1): Q(-1, 2)}},
+             "e^(-r1-r2) (r1 - r2) r": {(Q(1), Q(1)): {(1, 0, 1): Q(1), (0, 1, 1): Q(-1)}}}
+    out = []
+    for name, psi in cases.items():
+        for Z, ee in ((1, False), (2, True)):
+            I = integrands(psi, Fraction(-1, 2), Z, ee)
+            N = fp_integral(I["norm"])[0]
+            pX, pY = fp_integral(I["D3X"])[1], fp_integral(I["D3Y"])[1]
+            S = cusp_sum(psi) / N
+            out.append((name, Z, ee, (pX[1] + pY[1]) / N / (2.8 * S) - 1, (pX[0] + pY[0]) / N / (4 * Z * S) - 1))
+    return out
+
+
+def rows_against_own(omega_psi, d3_own, windows=((64, 512), (128, 1024), (256, 2048), (512, 4096), (1024, 8192))):
+    """The densex rows of he_pl3_reach_output.txt with A3, B3, C3 fixed as in he_d3.rows_fits (run 19) and D3 = psi's
+    own from this file: D_eff(k) - D3(psi), D_eff = k (k R/10 - A3 - B3/sqrt k - C3 ln k/k), and least-squares fits of
+    sqrt(k) (D_eff - D3(psi)) = E ln k + F (the next terms, k^-1.5 ln k and k^-1.5) on windows, with their rms."""
+    import he_d3
+    mp.mp.dps = 40
+    rows, A, B, C, _ = he_d3._rows_setup(omega_psi)
+    ks = sorted(k for k in rows if 64 <= k <= 65536)
+    pts = []
+    for k in ks:
+        kk = mp.mpf(k)
+        deff = float(kk * (rows[k] - A - B / mp.sqrt(kk) - C * mp.log(kk) / kk))
+        pts.append((k, deff, deff - d3_own, (deff - d3_own) * math.sqrt(k)))
+    fits = []
+    for lo, hi in windows:
+        sel = [(k, y) for k, _, _, y in pts if lo <= k <= hi]
+        if len(sel) < 3:
+            continue
+        X = np.array([[math.log(k), 1.0] for k, _ in sel])
+        y = np.array([v for _, v in sel])
+        coef = np.linalg.lstsq(X, y, rcond=None)[0]
+        fits.append((lo, hi, coef[0], coef[1], float(np.sqrt(np.mean((X @ coef - y) ** 2))), len(sel)))
+    return pts, fits
+
+
+def main_rows(pairs):
+    for om, d3 in pairs:
+        pts, fits = rows_against_own(om, d3)
+        print(f"rows of densex at omega_psi {om} against psi's own D3 = {d3:.4f} (A3, B3, C3 as in he_d3.rows_fits):")
+        for k, deff, dd, y in pts:
+            print(f"  k {k:7d}  D_eff {deff:10.3f}  D_eff - D3(psi) {dd:9.3f}  sqrt(k)(D_eff - D3(psi)) {y:10.2f}")
+        for lo, hi, E, F, rms, n in fits:
+            print(f"  fit sqrt(k)(D_eff - D3(psi)) = E ln k + F on k = {lo}-{hi} ({n} rows): E {E:9.2f}  F {F:9.2f}  "
+                  f"rms {rms:7.3f}")
+
+
 HEADER = """W3c run 20: psi's own D3 of P_L3 for helium 2³S by finite parts (he_d3_own.py, NOTES.md section 30). Blind to
 the lead. D3(psi) = (1/10) FP[3 <a_X|(H - E)|a_X> - 2 <(H - E) a_Y|a_v>]/N + kappa Lam, kappa = 4/5 + ln2/2 - gamma
 (run 19's one-electron constant, carried over); B3 = (5 sqrt2/7) P1, C3 = -Lam/2; A3 = -(3||a_X||^2 - 2<a_Y|a_v>)/(10 N).
@@ -415,6 +513,20 @@ def main(argv):
         for om in (3, 4, 5, 6, 7):
             helium_case(om)
             print()
+        return
+    if argv[0] == "parts":
+        print("one constant per part (kappa_X = kappa + 3/40, kappa_Y = kappa - 3/10; B/P1 = 2 sqrt2/3 and sqrt2), from the")
+        print("grid-0 numbers stored above:")
+        for om, d in per_part_from_output().items():
+            print(f"  {str(om):8s} " + "  ".join(f"{k} {v:.6f}" for k, v in d.items()))
+        return
+    if argv[0] == "rdep":
+        print("products with an r12 factor: P1/((14/5) S) - 1 and Lam/(4 Z S) - 1 (zero when only the cusp enters)")
+        for name, Z, ee, a, b in rdep_cases():
+            print(f"  {name:24s} Z {Z} e-e {'on ' if ee else 'off'}  P1/((14/5)S) - 1 {a: .3e}   Lam/(4ZS) - 1 {b: .3e}")
+        return
+    if argv[0] == "rows":
+        main_rows([(int(a.split(":")[0]), float(a.split(":")[1])) for a in argv[1:]])
         return
     for a in argv:
         if a == "product":

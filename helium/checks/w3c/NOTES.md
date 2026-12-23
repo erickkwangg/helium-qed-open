@@ -473,6 +473,25 @@ rows of `helium/targets/reference_values.yaml`.
 readings, refits the rows' D₃ and tests the printed one-electron D₃ on hydrogen 2s (section 29), constants only. It forms
 no integral of P_L3 over k and no value of E_L3. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 20 (2026-12-23, start 19:43 UTC): the same slip as runs 5 to 19, nothing of the lead's seen
+
+Run 20's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 17 to 19 and their log lines, and the top-level names. Then the
+line counts of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (`wc -l` only), the last 8 headings of `JOURNAL.md` (all
+W3c's), W3c's run 14 to 19 entries by line range (4104 to 4217, all W3c's), the names in `tools/`, in `helium/` and
+`helium/checks/` (folder names only) and in this folder; then `print_entry.py` (its head and its output, W3c's entry
+only), and from there on the rule was kept. Also seen, all allowed: this file's headings, section 0's run 18 and 19
+parts and sections 17 and 29; `he_a3_own.py` and the head of its output, `he_own_d.py`, the head of `he_pl3.py`, parts
+of `hyd_s_pl3.py`, `he_d3.py` and `he_pl2.py`; R3c's `de.py` (`CONTRACTIONS`); `he_d2.fprod`; H3's `triangle_rule`; the
+head of `tests/test_w3c_he_d3.py`. The fast tests ran with `--ignore-glob='tests/test_w3_*'`, and only their summary
+was printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`
+(run 20 adds no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 20.** Blind, like runs 5 to 11 and 14 to 19. It computes ψ's own D₃ of P_L3 for 2³S by finite parts
+(section 30), constants only. It forms no integral of P_L3 over k and no value of E_L3. Its transcript holds no number
+of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2266,3 +2285,88 @@ an estimate except the exact checks.
   supported on three eigenstates exactly and three trial functions to the fits' precision. Written for two electrons
   (X, Y, v of section 27, with the angles taken first around each nucleus, as section 17 did), it is what rule HE-E3
   needs; that is the next step.
+
+## 30. Run 20: ψ's own D₃ of P_L3 for 2³S by finite parts (blind; constants only, no integral over k, no value of E_L3)
+
+Run 20 is blind to the lead (section 0). Code `he_d3_own.py` and `hyd_s_pl3_parts.py`, outputs `he_d3_own_output.txt`
+and `hyd_s_pl3_parts_output.txt`, test `tests/test_w3c_he_d3_own.py` (5 tests, about 50 s, marked slow). Every number is an estimate (exact algebra, then a
+double-precision quadrature on a finite trial function), except the product-state check, whose targets are exact.
+
+- **The form.** Section 29's one-electron form, written for two electrons:
+  D₃(ψ) = (1/10)FP[3⟨a_X|(H − E)|a_X⟩ − 2⟨(H − E)a_Y|a_v⟩]/N + κΛ, κ = 4/5 + ½ ln 2 − γ carried over unchanged (as
+  section 17 carried over section 16's γ), Λ the ln ε coefficient of the same normalized pairing, FP over r₁ > ε and
+  r₂ > ε with the angles taken first around each nucleus. The same pairing gives B₃ = (5√2/7)P₁ (P₁ the 1/ε
+  coefficient) and C₃ = −Λ/2, and the convergent A₃ = −(3‖a_X‖² − 2⟨a_Y|a_v⟩)/(10N).
+- **The route.** As section 17's. a_X, (H − E)a_X, a_Y, (H − E)a_Y and a_v are exact function dicts (H on the ³Dᵉ
+  channels by R3c's couplings, on the ³Pᵒ vectors by po.py's identity, as `he_a3_own.a_channels`, here with Z and the
+  e-e term as parameters). The pairings are exact sums of monomials (de.CONTRACTIONS; r₁·r₂): 11 146 at ω_ψ = 3,
+  32 796 at 7. Each monomial's angular average is closed; then Gauss-Legendre in (r₁, r₂) over both halves. New: monomials
+  down to r₁⁻⁶ occur (P[t₁]:P[t₂] has r₁⁰ monomials whose average vanishes only at leading order), so the subtraction
+  at r₁ → 0 is general in the power. The Laurent terms of e^(−Ar₁)m_s(r₁/r₂) up to r₁⁻¹ (with the measure) are
+  subtracted and their finite parts added back exactly. The coefficients of every 1/εⁿ and of ln ε are kept; those of
+  1/ε² and 1/ε³ must vanish.
+- **The e-e diagonal limits the grid.** In the D₃ pairing single monomials go like r₁₂⁻⁶ and cancel only in sum. After the
+  angular average they blow up like (1 − t)⁻⁴ as t = r₁/r₂ → 1. Grading the t panels toward t = 1 then adds round-off.
+  At ω_ψ = 3 the finite part (FP/N) reads 548.2070, 548.2069, 548.2060, 548.112 and 547.17 as the grading deepens (to
+  10⁻¹; to 10⁻² with 16 and 24 nodes; to 10⁻³ with 16 and 24), and the two halves part. A first run on section 17's
+  grid (to 10⁻³) and one graded to 10⁻⁴ differed by 336; neither is used. Panels at t = 0.1, 0.5, 0.9 only give
+  548.206 953, 548.206 956 and 548.206 952 with 16, 24 and 32 nodes, with the halves equal to 10⁻⁹ (relative). That
+  grid is used (grid 0), with 32 nodes in t and 24 in r₂ as a check (grid 1).
+- **Checks.** (1) The product 1s(r₁)2s(r₂), Z = 1, no e-e term. Here every constant is the sum of the one-electron ones
+  (X, Y, v are sums of one-electron operators, and the non-interacting H keeps each electron's l). A₃, B₃, C₃ and D₃
+  equal −3 − 33/80, 9√2, −9 and (−10 + 24 ln 2) + (21/160 + ln 2) = 7.459 930 to 10⁻¹⁴. This covers the algebra, the
+  angular reduction and the finite parts, but not monomials below r₁⁻⁴ or the e-e diagonal (this ψ has no r₁₂).
+  (2) On helium, A₃(ψ) by this route meets run 18's `he_a3_own.py` (H3's 3-D rule, another route) to 3 × 10⁻⁹ at
+  ω_ψ = 5 and 6 and 5 × 10⁻⁷ at 7. The 1/ε² and 1/ε³ coefficients are at most 6 × 10⁻⁷ (P₁ is about 372). The halves agree
+  to 10⁻⁸ (relative), and the two grids agree on D₃ to 10⁻⁵.
+- **ψ's own D₃** (grid 0; Λ and FP/N of the normalized pairing; "one κ" uses the single κ, "per part" the constants of
+  the item below; the printed column is section 29's appendix C D₃ on the same ψ, reading (a); reading (b) is 0.006
+  higher):
+
+  | ω_ψ | FP/N | Λ | D₃(ψ), one κ | D₃(ψ), per part | printed on ψ | per part − printed |
+  |---|---|---|---|---|---|---|
+  | 3 | 548.207 | 1 076.168 | 1 160.932 | 1 162.516 | 1 184.389 | −21.873 |
+  | 4 | 574.264 | 1 061.528 | 1 178.654 | 1 178.379 | 1 174.736 | +3.643 |
+  | 5 | 569.714 | 1 062.283 | 1 174.533 | 1 174.482 | 1 175.100 | −0.618 |
+  | 6 | 570.550 | 1 061.867 | 1 175.132 | 1 175.135 | 1 175.037 | +0.098 |
+  | 7 | 570.399 | 1 061.883 | 1 174.991 | 1 174.997 | | |
+
+  (The printed value at ω_ψ = 7 needs run 6's averages there, about 30 minutes; not done.) D₃(ψ) − printed alternates in
+  sign and shrinks by about 6 each step (per part: −21.9, +3.6, −0.62, +0.098), as P_L2's D(ψ) − D₂ did in section 17
+  (12.9, −1.9, 0.38, −0.05). That is the pattern of ψ's residual: the printed formula assumes Hψ = Eψ. So **the printed
+  D₃ (either reading) is supported to about 0.1 on 2³S**, an estimate, and with it the terms of first and second order
+  in the e-e coupling that section 29 could not test. From ω_ψ = 5 to 7, D₃(ψ) per part moves by +0.653 and −0.138.
+- **The rows with D₃(ψ) fixed** (`he_d3_own.py rows`; section 29's `densex` rows, A₃, B₃, C₃ fixed as there). The
+  remainder √k(D_eff − D₃(ψ)) holds the next terms, (E ln k + F)/k^(3/2) in kR/10. At ω_ψ = 7 it is −3 076, −3 483,
+  −3 776, −3 866, −3 888, −3 886, −3 740, −3 152 and +4 095 at k = 64, 256, 1 024, 2 048, 2 896, 4 096, 8 192, 16 384
+  and 65 536. So the next terms are large (D_eff is still 61 below D₃(ψ) at k = 4 096), and the rows turn away above
+  about 3 × 10³ (section 29's rise of D_eff). Fits of E ln k + F on windows from 64 to 8 192 leave rms 12 to 52, and E
+  drifts from −274 to +6 as the window rises. With terms this large, a fitted D₃ takes up whatever the form misses:
+  that is how section 29's three forms gave 1 180 to 1 201 at ω_ψ = 7, 5 to 26 above D₃(ψ). The rows do not contradict
+  D₃(ψ), but they cannot fix D₃ to better than about ±10.
+- **The poles against ψ's cusp.** With S = 4πΣ_a∫(∂ψ/∂r_a at r_a = 0)²/N (section 29's c² scaling), B₃ − 2√2S is
+  +0.043, −0.0023 and −0.0056 at ω_ψ = 5, 6, 7, and C₃ + 2ZS is −0.085, +0.0047 and +0.011: relative 1.1 × 10⁻⁴,
+  6 × 10⁻⁶, 1.5 × 10⁻⁵ and 1.6 × 10⁻⁴, 9 × 10⁻⁶, 2 × 10⁻⁵, about the size of ψ's cusp error ρ (1.8 × 10⁻⁴,
+  −1.6 × 10⁻⁵, 1.1 × 10⁻⁵). At ω_ψ = 3 they are −1.25 and +2.50 (0.3 and 0.5 %). So on these trial functions the B₃
+  and C₃ that sections 28 and 29 used agree with the form's to the cusp error. On products with an r₁₂ factor
+  (`he_d3_own.py rdep`; not eigenstates) they differ by 1 to 7 %: the antisymmetric e^(−r₁−r₂)(r₁ − r₂)r gives
+  P₁/((14/5)S) − 1 = −4.3 × 10⁻² and −1.4 × 10⁻² at Z = 1 and 2, and Λ/(4ZS) − 1 = −7.3 × 10⁻² and −3.0 × 10⁻². So the
+  poles depend on more than the cusp. A candidate, not shown: electron 2's part of W puts x₁(−2r₂²ψ_r/r₁₂) into Y near
+  r₁ = 0. That term is linear in r⃗₁, and the nuclear potential turns it into a cusp-like Zr̂₁ term of a_Y.
+- **One constant per part** (`hyd_s_pl3_parts.py`, later in the run). κ and 5√2/7 were fixed on one-electron states,
+  where the ³Dᵉ part (X) and the ³Pᵒ part (Y, v) of the poles stand in fixed ratios: P₁ 6 to 1 and Λ 4 to 1 (exact on
+  the product state and on every s state). On helium the ratios move a little. So each part's rows, the l = 2 and l = 1
+  terms of `hyd_s_pl3`'s R(k), were fitted separately at large k (n = 96, k = 10^2.5 to 10⁶, A of the part exact, six or
+  seven free terms). On hydrogen 1s, 2s and the trial function e^(−1.1r) alike: B_X/P₁,X = 0.942 809 04 (2√2/3) and
+  B_Y/P₁,Y = 1.414 213 6 (√2) to 10⁻⁸ and 10⁻⁷; −C/Λ = 0.500 00 for both parts; κ_X = 0.644 40, 0.644 38, 0.644 39 and
+  κ_Y = 0.269 38, 0.269 45, 0.269 35 on the best windows (7 terms, k = 10^3.5 to 10⁶; the other windows spread by about
+  5 × 10⁻⁴). These are κ + 3/40 = 7/8 + ½ ln 2 − γ = 0.644 358 and κ − 3/10 = ½ + ½ ln 2 − γ = 0.269 358 to 10⁻⁴,
+  candidates read off fits, not derived. At the s-state ratios they average back to κ and 5√2/7. So the two-electron D₃
+  is Σ_part (FP_part + κ_part Λ_part), and B₃ = (2√2/3)P₁,X + √2 P₁,Y. On helium the change from one κ is
+  (3/40)(Λ_X − 4Λ_Y) = −0.051, +0.003 and +0.007 at ω_ψ = 5, 6, 7 (Λ_X − 4Λ_Y = −0.677, +0.039, +0.088; it is 21.1 at
+  ω_ψ = 3). The table above has both.
+- **For rule HE-E3.** ψ's own A₃ (section 28), B₃ and C₃ (the form's, or section 29's, which agree to the cusp error)
+  and now D₃ (per part) are available at each ω_ψ, D₃ to about 10⁻⁵ in the quadrature. The split of κ between the parts
+  is fitted to about 10⁻⁴; since its weighted mean is κ exactly, that moves D₃ by about 10⁻⁴|Λ_X − 4Λ_Y|, below 10⁻⁵ at
+  ω_ψ ≥ 6. One assumption remains: the one-electron constants carry over to two electrons (as γ did in section 17). With D₃(ψ) fixed, the rows show next terms of order
+  3 × 10³ k^(−3/2) below k ≈ 3 × 10³, and a basis error above. The rule must treat both, as rule HE-E2 did for P_L2.
