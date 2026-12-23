@@ -1811,6 +1811,22 @@ said otherwise; E = −2.175 227 995 69).
   but it is what the basis cannot hold: it needs P[r⊗r]r⁻¹φ(r₁, r₂), and the basis has c ≥ 0 only. Single c = −1
   functions of kind 1 or 3 would have infinite kinetic energy; only the r⊗r combination is regular, so it would be a
   new kind of function, with its own matrix elements.
+- **The same for the W part** (`he_pl3.py split_p`, ³Pᵒ bases): v = Pψ/(−i) = r₁u + r₂w carries the nuclear cusp
+  (u ≈ −2ψ/r₁), W⁺ψ/(−i) does not (r₁A_W ~ r₁² there) but reaches far out (r_a² weights: ‖W⁺ψ‖² = 6 159.2 against
+  ‖v‖² = 143.34, /π²). Relative deficits:
+
+  | ³Pᵒ basis | N | v | W⁺ψ |
+  |---|---|---|---|
+  | ω = 2 | 20 | 3.1 × 10⁻² | 5.7 × 10⁻² |
+  | ω = 3 | 40 | 1.5 × 10⁻² | 6.3 × 10⁻³ |
+  | ω = 4 | 70 | 8.2 × 10⁻³ | 3.9 × 10⁻⁴ |
+  | ω = 5 | 112 | 5.0 × 10⁻³ | 7.1 × 10⁻⁶ |
+  | ω = 6 | 168 | 3.3 × 10⁻³ | 3.0 × 10⁻⁸ |
+  | ω = 4, `dense` | 310 | 2.3 × 10⁻⁶ | 2.9 × 10⁻⁴ |
+  | ω = 5, `dense` | 432 | 1.4 × 10⁻⁷ | 4.4 × 10⁻⁶ |
+
+  So Pψ needs the steep ladder and W⁺ψ needs ω (its deficit falls by 50 per step of ω and barely feels the ladder). The
+  W part of F₃,N pairs the two through E − H, so it needs both: ω ≥ 6 with the ladder is the next basis to try.
 - **Rows** (direct form, P_L3,N(k)):
 
   | k | ω = 5 | ω = 6 | ω = 4, `dense` | ω = 5, `dense` |

@@ -247,3 +247,16 @@ $ python helium/checks/w3c/he_pl3.py split 5 dense 4 5
 omega_psi 5: exact ||X||^2/pi^2: {'X_n': '158.452491188188', 'X_e': '0.28033796628705', 'sum': '152.432431877641'}
   omega_D 4 ladder dense N 345:  X_n 2.500e-6  X_e 0.0004271  sum 3.206e-6
   omega_D 5 ladder dense N 488:  X_n 3.238e-7  X_e 0.0001489  sum 6.121e-7
+
+$ python helium/checks/w3c/he_pl3.py split_p 5 none 2 3 4 5 6
+omega_psi 5: exact ||v||^2/pi^2 143.341313634849  ||W+psi||^2/pi^2 6159.16914044964
+  omega_P 2 ladder None N 20:  v 0.03107  W+psi 0.05678
+  omega_P 3 ladder None N 40:  v 0.01468  W+psi 0.006274
+  omega_P 4 ladder None N 70:  v 0.008168  W+psi 0.0003890
+  omega_P 5 ladder None N 112:  v 0.005044  W+psi 7.143e-6
+  omega_P 6 ladder None N 168:  v 0.003333  W+psi 3.032e-8
+
+$ python helium/checks/w3c/he_pl3.py split_p 5 dense 4 5
+omega_psi 5: exact ||v||^2/pi^2 143.341313634849  ||W+psi||^2/pi^2 6159.16914044964
+  omega_P 4 ladder dense N 310:  v 2.263e-6  W+psi 0.0002943
+  omega_P 5 ladder dense N 432:  v 1.446e-7  W+psi 4.431e-6

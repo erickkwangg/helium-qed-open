@@ -40,6 +40,7 @@ basis holds T+ psi and W+ psi; the direct form P_L3,N tends to G3_N k + F3_N at 
 
 Run:  python helium/checks/w3c/he_pl3.py OMEGA_D OMEGA_P [OMEGA_PSI [LADDER]]   (the checks and a few rows; writes nothing)
       python helium/checks/w3c/he_pl3.py split OMEGA_PSI LADDER|none OMEGA_D...  (how well the ³Dᵉ basis holds T+ psi's parts)
+      python helium/checks/w3c/he_pl3.py split_p OMEGA_PSI LADDER|none OMEGA_P...  (the same for P psi and W+ psi in ³Pᵒ)
 """
 import os
 import sys
@@ -291,6 +292,29 @@ def split(omega_ds, omega_psi, ladder=None):
         print(line)
 
 
+def split_p(omega_ps, omega_psi, ladder=None):
+    """How well the ³Pᵒ basis holds the two vectors of the W part: P psi / (-i) = v = r1 u + r2 w (with the nuclear cusp,
+    u ~ -2 psi / r1) and W+ psi / (-i) = r1 A_W + r2 B_W. Prints each exact norm and the relative deficit
+    1 - ||Pi X||^2 / ||X||^2 of its S-orthogonal projection on p_basis(omega, ladder, omega - 1)."""
+    mp.mp.dps = hp.DPS
+    basis_psi, x, E = hp.solve_psi(omega_psi)
+    psi, _, _, _ = hp.psi_functions(basis_psi, x)
+    ch = channels(psi)
+    nv = vec_pair(ch["u"], ch["w"], ch["u"], ch["w"])
+    ny = vec_pair(ch["AW"], ch["BW"], ch["AW"], ch["BW"])
+    print(f"omega_psi {omega_psi}: exact ||v||^2/pi^2 {mp.nstr(nv, 15)}  ||W+psi||^2/pi^2 {mp.nstr(ny, 15)}")
+    flint.ctx.prec = 320
+    for om in omega_ps:
+        pbasis = p_basis(om, ladder, om - 1)
+        _, SP = po.build_matrices(pbasis, 2, sign=-1, lam=1, upper_only=True)
+        S = flint.arb_mat(SP)
+        b = flint.arb_mat([[_arb(t)] for t in po.b_vector(pbasis, basis_psi, x)])
+        o = flint.arb_mat([[_arb(t)] for t in omega_vector(pbasis, ch)])
+        dv = 1 - (b.transpose() * S.solve(b))[0, 0] / _arb(nv)
+        dy = 1 - (o.transpose() * S.solve(o))[0, 0] / _arb(ny)
+        print(f"  omega_P {om} ladder {ladder} N {len(pbasis)}:  v {dv.str(4, radius=False)}  W+psi {dy.str(4, radius=False)}")
+
+
 def main(omega_d, omega_p, omega_psi, ladder=None):
     t0 = time.time()
     s = PL3(omega_psi, omega_d, omega_p, ladder=ladder, verbose=True)
@@ -317,6 +341,9 @@ def main(omega_d, omega_p, omega_psi, ladder=None):
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "split":           # split OMEGA_PSI LADDER|none OMEGA_D...
         split([int(a) for a in sys.argv[4:]], int(sys.argv[2]), None if sys.argv[3] == "none" else sys.argv[3])
+        sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == "split_p":         # split_p OMEGA_PSI LADDER|none OMEGA_P...
+        split_p([int(a) for a in sys.argv[4:]], int(sys.argv[2]), None if sys.argv[3] == "none" else sys.argv[3])
         sys.exit(0)
     od = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     opp = int(sys.argv[2]) if len(sys.argv) > 2 else 3
