@@ -33,8 +33,8 @@ Exact checks (derived in the docstring's terms; each is a one-line integral):
   (3) the next terms, k P_L2 = A_2 + B_2/sqrt(k) + C_2 ln(k)/k + D_2/k + ..., with YPP18 appendix B's
       B_2 = -sqrt(2) Z^2 <4 pi delta(r)> = -4 sqrt(2) Z^5 and C_2 = (Z^3/2) <4 pi delta(r)> = 2 Z^6
       (<pi delta(r)> = Z^3 for 1s). B_2 was also derived independently in run 1 from the free resolvent and
-      the large-q forms of dj phi and grad(V) phi (NOTES.md section 4). D_2 is read off by a fit and printed
-      as a diagnostic only; its one-electron formula is not derived yet.
+      the large-q forms of dj phi and grad(V) phi (NOTES.md section 4). D_2 is read off by a fit (fit_d2) and
+      compared with hyd_d2.py's exact value of appendix B's D_2 as read for one electron, Z^6 (9 - 10 ln 2 - 4 ln Z).
 
 Run:  python helium/checks/w3c/hyd_pl2.py [Z]      (prints the checks; writes nothing)
 """
@@ -112,6 +112,20 @@ def slopes(H, S, v, w, Z, exps):
     return out
 
 
+def fit_d2(H, S, v, w, Z, e_lo=12, e_hi=22):
+    """D2 from remainder(k) - C2 ln k = D2 + (E ln k + F) k^-1/2 + (G ln k + H) k^-1, least squares on
+    k = 10^(e/4) Z^2 for e = e_lo .. e_hi (10^3 .. 10^5.5 by default, where the run-1 ladders agree). A reading:
+    the model is the next terms' expected form, not derived."""
+    ex = exact(Z)
+    rows, rhs = [], []
+    for e in range(e_lo, e_hi + 1):
+        k = mp.mpf(10) ** (mp.mpf(e) / 4) * Z ** 2
+        L = mp.log(k)
+        rows.append([1, L / mp.sqrt(k), 1 / mp.sqrt(k), L / k, 1 / k])
+        rhs.append(remainder(H, S, v, w, Z, k) - ex["C2"] * L)
+    return mp.qr_solve(mp.matrix(rows), mp.matrix(rhs))[0]
+
+
 LADDERS = [(48, "0.03", "1.5"), (72, "0.02", "1.3"), (96, "0.01", "1.22")]
 
 
@@ -141,6 +155,11 @@ def main():
         sol = fit_c_d(H, S, v, w, Z, ks)
         print(f"  fit on k = 1e2 .. 1e6 Z^2: C2 = {mp.nstr(sol[0], 10)} (exact {mp.nstr(ex['C2'], 10)}), "
               f"D2 = {mp.nstr(sol[1], 10)} (diagnostic)")
+        if n >= 72:
+            d2 = fit_d2(H, S, v, w, Z)[0]
+            ref = Z ** 6 * (9 - 10 * mp.log(2) - 4 * mp.log(Z))
+            print(f"  fit_d2 on k = 1e3 .. 1e5.5 Z^2: D2 = {mp.nstr(d2, 12)}; minus Z^6 (9 - 10 ln 2 - 4 ln Z) "
+                  f"(hyd_d2.py): {mp.nstr(d2 - ref, 3)}")
 
 
 if __name__ == "__main__":

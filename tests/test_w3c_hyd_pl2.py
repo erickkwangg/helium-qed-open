@@ -111,10 +111,20 @@ def test_numerical_large_k_constants():
     assert abs(sl - ex["C2"]) < mp.mpf("2e-3")
 
 
-def test_d2_diagnostic_one_electron():
-    """Diagnostic only (no claim): remainder - C_2 ln k at k = 1e6 lies within 2e-3 of 9 - 10 ln 2, a reduction
-    of YPP18 appendix B's D_2 to one electron made by hand in run 1 and not yet derived by code (NOTES.md 4)."""
+def test_d2_reading_exact():
+    """hyd_d2.py: YPP18 appendix B's D_2 as read for one electron is Z^6 (9 - 10 ln 2 - 4 ln Z) on 1s, and the
+    regularized <1/r^3> is -4 Z^3 ln(2Z)."""
+    import hyd_d2
+    d2, inv_r3 = hyd_d2.one_electron_d2()
+    Zs = hyd_d2.Z
+    assert sp.simplify(sp.expand_log(d2 - Zs ** 6 * (9 - 10 * sp.log(2) - 4 * sp.log(Zs)), force=True)) == 0
+    assert sp.simplify(sp.expand_log(inv_r3 + 4 * Zs ** 3 * sp.log(2 * Zs), force=True)) == 0
+    assert abs(hyd_d2.check_cut()) < mp.mpf("1e-25")
+
+
+def test_d2_fit_matches_reading():
+    """The rows' D_2 (fit_d2 on the n = 72 ladder, k = 1e3 .. 1e5.5) lies within 2e-5 of the reading's value
+    (run 1: -1.1e-6 on this ladder, +9e-6 on the n = 96 ladder)."""
     H, S, v, w = _setup(1)
-    k = mp.mpf(10) ** 6
-    d = h.remainder(H, S, v, w, 1, k) - 2 * mp.log(k)
-    assert abs(d - (9 - 10 * mp.log(2))) < mp.mpf("2e-3")
+    d2 = h.fit_d2(H, S, v, w, 1)[0]
+    assert abs(d2 - (9 - 10 * mp.log(2))) < mp.mpf("2e-5")

@@ -1,0 +1,4 @@
+E_1 form of the cut integral minus quadrature (Z = 1, a = 0.1): 0.0
+<1/r^3>_reg on 1s = -log((2*Z)**(4*Z**3))
+D_2 (one electron, the reading) = Z**6*(9 - log(1024*Z**4))
+at Z = 1: 2.06852819440055
