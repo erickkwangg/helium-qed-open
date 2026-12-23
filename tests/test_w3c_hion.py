@@ -85,3 +85,70 @@ def test_reference_row_found_and_transcriptions_agree():
     printed, v, uref, how = compare_hion.reference()
     assert uref > 0
     assert how in ("printed uncertainty", "none printed: half a unit in the last digit")
+
+
+# --- added after rule HI-E's value was pushed (8881877) and compared (run 4) ---
+
+def test_stored_output_matches_rule():
+    """hion_el_output.txt is what rule HI-E prints from the stored Z = 1 outputs."""
+    import re
+    mp.mp.dps = 60
+    res = hion_el.rule()
+    assert all(res["guards"].values())
+    text = open(os.path.join(HERE, "hion_el_output.txt"), encoding="utf-8").read()
+    for part in ("E_L1", "E_L2", "E_L3"):
+        m = re.search(rf"{part}\(He\+, 1S\) = (\S+)\s+u = (\S+)", text)
+        assert abs(mp.mpf(m.group(1)) - res["parts"][part]["E"]) < mp.mpf("1e-8")
+        assert abs(mp.mpf(m.group(2)) - res["parts"][part]["u"]) <= mp.mpf("5e-3") * res["parts"][part]["u"]  # 3 digits
+    m = re.search(r"E_L\(He\+, 1S\) = (\S+)\s+u = (\S+)", text)
+    assert abs(mp.mpf(m.group(1)) - res["E_L"]) < mp.mpf("1e-8")
+    assert text.rstrip().endswith("exit 0")
+
+
+def test_stored_comparison_matches_script(capsys):
+    import compare_hion
+    assert compare_hion.main() == 0
+    out = capsys.readouterr().out
+    stored = open(os.path.join(HERE, "compare_hion_output.txt"), encoding="utf-8").read()
+    assert stored.rstrip().endswith("exit 0")
+    assert out.rstrip() == stored.rstrip()[: -len("exit 0")].rstrip()
+    assert "agree   (rule HI-E; PYP21 Table 5)" in out
+
+
+def test_law_matches_pyp21_hydrogenic_formula():
+    """PYP21 (arXiv:2103.01037v2, section Results, the unnumbered align after "as follows", source lines 683 to 685 of
+    hea7lamb_v2.tex): E_L(He+, 1S) = (Z^6/pi) {beta + (5/3 + 22/3 ln 2) ln[Lambda/(Z alpha)^2] - ln^2[Lambda/(Z alpha)^2]},
+    with Lambda -> alpha^2, so ln[...] = -2 ln Z. Rule HI-E's law gives Z^6 {beta/pi + sum_i p_i (2 c_i ln^2 Z
+    - 2 d_i ln Z)}. The coefficients agree exactly with the rules' (L = 0 projected) D1 and D3; with the plain readings
+    (D1 + 1/2, D3 + 3/5, NOTES.md sections 6 and 9) they would not."""
+    Z = sp.symbols("Z", positive=True)
+    l2 = sp.log(2)
+    p = {1: sp.Rational(2, 3) / sp.pi, 2: sp.Rational(4, 3) / sp.pi, 3: sp.Rational(2, 3) / sp.pi}
+    c = {1: 1, 2: 2, 3: -8}
+    d = {1: -sp.Rational(11, 2) + 7 * l2, 2: 9 - 10 * l2, 3: -10 + 24 * l2}
+    ours = sum(p[i] * (2 * c[i] * sp.log(Z) ** 2 - 2 * d[i] * sp.log(Z)) for i in (1, 2, 3))
+    x = -2 * sp.log(Z)
+    pyp21 = ((sp.Rational(5, 3) + sp.Rational(22, 3) * l2) * x - x ** 2) / sp.pi
+    assert sp.simplify(sp.expand(ours - pyp21)) == 0
+    d_plain = {1: d[1] + sp.Rational(1, 2), 2: d[2], 3: d[3] + sp.Rational(3, 5)}
+    plain = sum(p[i] * (2 * c[i] * sp.log(Z) ** 2 - 2 * d_plain[i] * sp.log(Z)) for i in (1, 2, 3))
+    assert sp.simplify(sp.expand(plain - pyp21)) != 0
+
+
+def test_pyp21_beta_sign():
+    """PYP21's text prints beta = beta_1 + beta_2 + beta_3 = 27.25990948 (no sign). Its Table 5 He+ row follows from the
+    formula only with beta = -27.25990948, JCP05 Table I's L for 1S (jcp05_values.py): -785.10713 against the printed
+    -785.107; +27.25990948 gives about +325.6."""
+    import compare_hion
+    import jcp05_values as j
+    mp.mp.dps = 30
+    printed, v, uref, how = compare_hion.reference()
+    ref = mp.mpf(str(v))
+    x = -2 * mp.log(2)
+    rest = (mp.mpf(5) / 3 + mp.mpf(22) / 3 * mp.log(2)) * x - x ** 2
+    L, _ = j.value(1, "L")
+    assert L < 0
+    with_minus = 64 / mp.pi * (L + rest)
+    with_plus = 64 / mp.pi * (-L + rest)
+    assert abs(with_minus - ref) <= mp.mpf(str(uref))
+    assert abs(with_plus - ref) > 1000

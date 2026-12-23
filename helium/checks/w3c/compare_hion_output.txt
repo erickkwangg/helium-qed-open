@@ -1,0 +1,10 @@
+He+(1S) test (Z = 2), units alpha^7 m: rule HI-E against PYP21 Table 5 (tab:ma7), row E_L^(7), column He+(1S)
+   reference: printed '-785.107'; value -785.107; u(ref) = 0.0005 (none printed: half a unit in the last digit); S3 and S4 transcriptions agree
+part              ours   u(ours)        reference    u(ref)  ours - ref         U  verdict
+E_L     -785.107921239     0.211         -785.107    0.0005   -0.000921     0.211  agree   (rule HI-E; PYP21 Table 5)
+   diagnostic, no verdict: JCP05 Table I (n = 1) over pi, carried to Z = 2 by rule HI-E's law
+     E_L1: -41.3295185405;  ours - this = -0.000404
+     E_L2: 313.609993186;  ours - this = -0.000348
+     E_L3: -1057.38760889;  ours - this = -3.45e-5
+     E_L: -785.107134449 (from L; the sum of the three lines is -785.107134246);  ours - this = -0.000787;  reference - this = 0.000134
+exit 0

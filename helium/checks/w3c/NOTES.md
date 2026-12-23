@@ -509,3 +509,88 @@ constants from appendices A to C with our own averages, and for E_L1 the perturb
 regularized forms (P_pwf and P_ver, `eq:HA`) will be needed: for helium there is no closed form. Derive A₃ for two
 electrons (section 6) and decide the p δ p projection of D₁ and D₃ from a derivation, not only from the one-electron rows,
 before any 2³P row.
+
+## 11. Run 4: E_L of He⁺(1S) (rule HI-E; Z = 2, one electron) and the test against PYP21 Table 5
+
+Rule HI-E (the docstring of `hion_el.py`: the law, the estimator, u and guards) was pushed in 7c5a8be (05:55:54 UTC) with
+the comparison script `compare_hion.py`. At that point no He⁺ value of E_L1, E_L3 or E_L existed. PYP21's He⁺ row and its
+formula for that row had not been read; only its definitions (source lines 107 to 198) had. The smoke runs before the
+push touched only the guards and the parsers, and formed no value. The rule was applied once at 05:55:59 UTC, with its code
+unchanged since the push, and its value pushed in 8881877 (05:56:07) before the comparison ran. Outputs:
+`hion_el_output.txt`, `compare_hion_output.txt`. Units: α⁷m in PYP21's convention. Estimates, with u per the rule.
+
+- **The definition.** PYP21 is arXiv:2103.01037v2. Its e-print (sha256 baae273ad400cb3a…) is one gzip file,
+  `hea7lamb_v2.tex` (sha256 df23ca822e693bfa…, 1065 lines), read outside the repository. In it,
+  E_L^(7) = E_L1 + E_L2 + E_L3, each the remainder after the terms in λ², λ, ln λ and ln²λ are dropped, with Λ = λα², that is
+  λ hartree for every Z. That is the cut of rules H-E1 to H-E3 (θ(k − 1) at 1 hartree). JCP05 cuts at λZ² hartree, so
+  for Z ≠ 1 the two conventions differ by logarithms of Z.
+- **The law.** For one electron, k P_Li(k; Z) = Z⁴ g_i(k/Z²). So I_i(Z) = Z⁶[I_i(1) + 2c_i ln²Z − 2d_i ln Z], exactly
+  (SymPy, `tests/test_w3c_hion.py`), with c_i and d_i the Z = 1 values of C_i and D_i that rules H-E1 to H-E3 use. Guard g3:
+  on a 24-function ladder, each module's subtracted integrand obeys Rs(k; 2) = 16 Rs(k/4; 1) to 1.3 × 10⁻⁵⁸. Guard g2: the
+  law turns rule H-E2's Z = 1 integral into its direct Z = 2 one to 1.2 × 10⁻¹¹ (the 14-digit rounding of the stored lines).
+
+  | part | I(1), stored | 2c ln²2 − 2d ln 2 | I(2) | E(He⁺, 1S) | u |
+  |---|---|---|---|---|---|
+  | E_L1 | −4.902 349 569 | 1.859 182 819 | −194.762 672 (law) | −41.329 923 | 0.102 |
+  | E_L2 | 12.491 484 997 | −0.945 776 916 | 738.925 317 (direct, rule H-E2) | 313.609 645 | 0.016 |
+  | E_L3 | −60.970 542 576 | −16.886 049 280 | −4 982.821 879 (law) | −1 057.387 643 | 0.093 |
+  | E_L | | | | **−785.107 921** | **0.211** |
+
+  So E_L(He⁺) = 64 × E_L(H) + the law's terms = −555.335 103 − 229.772 819. Under JCP05's cut it would be −555.3.
+- **The test, by script** (`compare_hion.py`). The reference is PYP21 Table 5 (`tab:ma7`), row E_L^(7), column He⁺(1S),
+  read from `helium/targets/reference_values.yaml` (S3) and `reference_values_check.yaml` (S4); the script requires the
+  two transcriptions to agree. No uncertainty is printed, so u(ref) is half a unit in the last printed digit.
+
+  | | ours (rule HI-E) | u | PYP21 | u(ref) | ours − ref | U | verdict |
+  |---|---|---|---|---|---|---|---|
+  | E_L(He⁺, 1S) | −785.107 921 | 0.211 | −785.107 | 0.000 5 | −9.2 × 10⁻⁴ | 0.211 | agree |
+
+  The difference is 0.4 % of U. Most of it is 64 times the hydrogen total's difference (section 10). JCP05's 𝓛/π, carried
+  to Z = 2 by the same law, gives −785.107 134 (the script's diagnostic lines), 1.3 × 10⁻⁴ from the printed row. So u is
+  generous again: it is the rules' floors on the tails, times 64. What the test adds to section 10: PYP21's He⁺ row uses
+  the cut at 1 hartree, as our rules do, and the law's terms come out right, so the sums of the C's and D's for one
+  electron are right too. What it does not test: any two-electron term, and W3.
+- **PYP21's own formula for the row, read after the comparison** (section "Results", the unnumbered `align` after "as
+  follows", source lines 683 to 685): E_L(He⁺, 1S) = (Z⁶/π){β + (5/3 + 22/3 ln 2) ln[Λ/(Zα)²] − ln²[Λ/(Zα)²]}, with
+  Λ → α² and β = β₁ + β₂ + β₃. With ln[Λ/(Zα)²] = −2 ln Z, its log terms are exactly those of the law: Σ p_i 2c_i = −4/π
+  and d₁ + 2d₂ + d₃ = 5/2 + 11 ln 2 (SymPy, test). **This holds only with D₁ and D₃ projected onto L = 0, as sections 6
+  and 9 read them from the integrands. The plain readings would change the ln Z coefficient by −(4/3π)(1/2 + 3/5), which
+  is −20.7 in E_L(He⁺).** So PYP21's hydrogenic formula, which does not use YPP18's appendices, supports the
+  projections, though only in sum: it is one equation for three d's.
+- **A sign slip in PYP21's text.** It prints "β = β₁ + β₂ + β₃ = 27.25990948" with no minus sign. JCP05 Table I has
+  𝓛(1S) = −27.25990948 (W3c's typing, section 7), and our own hydrogen total is negative too (section 10). Table 5's
+  −785.107 follows from the formula only with the minus sign, (64/π)(−27.259 909 − 11.278 947) = −785.107 13. With the
+  plus sign it would be +325.56 (test). So the row is right, and the text has dropped β's sign. The project uses the row
+  (T-002), so this changes nothing here.
+- Section 10's "Next" item (1) is now done. **Next, for a blind run:** item (2), helium 2³S in the order E_L2, E_L3,
+  E_L1. The He⁺ value above is the one to subtract from helium's E_L, under PYP21's convention.
+
+## 12. Run 4: an open point for helium, which "L = 0" projection (an argument to be settled in code; no helium number)
+
+Sections 6 and 9 found that D₃ and D₁ match the one-electron rows only with their p δ p terms projected onto L = 0 (YPP18's
+remark at its source line 1121). Section 11 found PYP21's hydrogenic formula consistent with that, in sum. For one electron
+"L = 0" can only mean the electron's s-wave. For two electrons it can mean two things, which no one-electron test separates:
+
+- **(a) total L = 0** of the two-electron function between the p's. Then the term vanishes on every S state (p_aφ has total
+  L = 1), as section 6 noted.
+- **(b) l_a = 0**, the s-wave of electron a about the nucleus, which is what δ³(r_a) selects. Near r_a = 0, ∇_aφ is
+  −Z r̂_a φ(0, r_b) (the cusp: direction-dependent, no s-wave) plus a part regular at r_a = 0. Reading (b) keeps only the
+  regular part. For a function of r₁, r₂ and r₁₂ that part includes −r̂_b ∂φ/∂r₁₂ at r_a = 0 (from r₁₂ ≈ r_b − r_a·r̂_b).
+
+They differ. On 2³S, (b) leaves a correlation term, likely small, where (a) gives zero. On 2³P, (a) keeps a cusp term of the
+1s electron (its −Z r̂ φ coupled with the 2p electron to total L = 0). That is the kind of term section 9 showed must not
+count for one electron; (b) drops it.
+
+**A check that decides between them with no helium number:** two electrons with the e-e interaction switched off, in a
+product state such as 1s(r₁)2p(r₂). There P(k) is exactly the sum of the one-electron P(k) of 1s and of 2p (the cross terms
+vanish because ⟨1s|p|1s⟩ = ⟨2p|p|2p⟩ = 0). So the 1s electron contributes no p δ p term, as section 9 found for it alone,
+and reading (a) would give it one. So (b) is the reading consistent with that limit, provided YPP18's other terms reduce
+to the one-electron ones there. That proviso is to be shown in code, not assumed. **The helium rows decide it too**, as
+the hydrogen rows did: fit D₁ and D₃ from each state's rows and compare them with the formula under (a) and under (b),
+before forming any value of E_L1 or E_L3. A wrong D makes the k integral drift like ln K.
+
+**A gap this leaves, testable on one electron.** The 1s rows showed only that the p δ p term must vanish on 1s; they never
+tested its coefficient, (Z/2)π in D₁ and (3/20)4πZ in D₃. On hydrogen 2p the term is nonzero under every reading, since pφ
+has an s-wave that is regular at the origin, and 2p has no cusp. So D₁ and D₃ fitted from 2p rows at large k would test the
+coefficient that 2³P needs. That takes l = 0 and l = 2 intermediate states (and l = 1, 3 for T), and for D₁ the perturbed
+2p function. The poles at small k (1s below, 2s degenerate) do not affect the large-k fit.
