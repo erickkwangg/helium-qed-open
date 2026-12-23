@@ -1787,7 +1787,7 @@ said otherwise; E = −2.175 227 995 69).
   | 7 | −57.321 336 | −57.322 290 | 0.000 95 | 114.642 672 | 114.642 482 | 0.000 19 |
 
   So the rows pass this guard once ψ is good, which checks τ, ω and both solves at k = 0. The analogue for P_L2 is guard
-  g1 (section 23). Two consequences: P_L3 ≈ (k²/10)(−T0) at small k, about 0.573 k²; and rows meant for E_L3 should use
+  g1 (section 23). Two consequences: P_L3 ≈ (k²/10)(−T0), about 5.73 k², for k well below the 2³P − 2³S gap (0.04); and rows meant for E_L3 should use
   ω_ψ ≥ 6, or carry this gap in their u. On the same ψ sizes G₃ = 0.032 406 1, 0.032 507 0, 0.032 570 8, 0.032 568 4
   (ω_ψ = 4 to 7; the identity holds on each, to 10⁻³⁴ or better), and the printed F₃ = 2.122 282, 2.121 633, 2.121 592,
   2.121 590. The ω = 6 bases' G₃,N and F₃,N barely move with ω_ψ from 5 to 7 (F₃,N 2.060 98, 2.060 97, 2.060 98): F₃,N's
