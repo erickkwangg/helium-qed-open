@@ -2,8 +2,8 @@
 J against two other routes, lap2 against lap1 mirrored, the normalization of the overlap vector, K1 by parts on a
 small psi (steep function included), and E'_A on psi = S(6) with response S(6) against R3c's own P06-form route on
 its std quadrature (helium/checks/r3c/run_ea.py, written before W3 started; run in W3c run 23, output in
-he_ea_output.txt), and three entries of a stored source vector recomputed. The last two tests take about 40 s each,
-so they are marked slow."""
+he_ea_output.txt), three entries of a stored source vector recomputed, and the stored rows against R3c's stored
+points. Two tests take about 45 s each, so they are marked slow."""
 import os
 import sys
 
@@ -77,3 +77,17 @@ def test_stored_b_rows():
                                Q(*map(int, (k[4] + "/1").split("/")[:2])))
         v = he_ea.b_entry(he_ea.basis_fn(prim), ps)
         assert abs(v - stored[k]) <= mp.mpf("1e-40") * max(1, abs(v))
+
+
+def test_comparisons_with_r3c_stored_points():
+    """The stored rows of he_ea_output.txt against R3c's stored points (he_ea.compare, compare_psi): at equal psi and
+    response, S(10) on R(10; 8) + D4, R3c's rule EA-3 point A; on R(12; 8) + Dk with psi = S(8), a constant offset from
+    R3c's psi = S(14) and the same depth steps."""
+    import json
+    mine, r3c = he_ea.compare()
+    for k in range(6):
+        assert abs(mine[(12, k)] - r3c[(12, k)] - 1.458e-5) < 1e-8
+    rows, ref = he_ea.compare_psi()
+    with open(os.path.join(ROOT, "helium", "checks", "r3c", "out", "ea_rule3.json")) as fh:
+        a = json.load(fh)["points"]["A"]["E'_A"]
+    assert abs(rows[10][4] - a) < 1e-10

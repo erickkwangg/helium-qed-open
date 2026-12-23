@@ -115,3 +115,39 @@ depth series F(12; 8; Dk): mine, R3c, mine - R3c, step d_k mine / R3c, d_k / d_(
   D3  -17.1895933716  -17.1896079479  +1.458e-05  d -1.9476e-04 / -1.9476e-04  ratio 0.2541 / 0.2541
   D4  -17.1896427694  -17.1896573457  +1.458e-05  d -4.9398e-05 / -4.9398e-05  ratio 0.2536 / 0.2536
   D5  -17.1896552803  -17.1896698566  +1.458e-05  d -1.2511e-05 / -1.2511e-05  ratio 0.2533 / 0.2533
+
+## python helium/checks/w3c/he_ea.py resp 9 10   (later in run 23)
+psi S(9): union N 472, b in 348 s
+  <psi|H_A|psi>/<psi|psi> = -2.164477167771634
+  F(9; 8; D4)  N 394  -17.1896029005  (15 s)
+  F(10; 8; D4)  N 460  -17.1896197494  (22 s)
+  F(10; 8; D0)  N 412  -17.1855930012  (16 s)
+  F(10; 8; D1)  N 424  -17.1886071942  (17 s)
+  F(10; 8; D2)  N 436  -17.1893752029  (19 s)
+  F(10; 8; D3)  N 448  -17.1895702783  (21 s)
+  F(10; 8; D4)  N 460  -17.1896197494  (22 s)
+  F(10; 8; D5)  N 472  -17.1896322770  (24 s)
+
+## python helium/checks/w3c/he_ea.py resp 10 10   (later in run 23)
+psi S(10): union N 472, b in 397 s
+  <psi|H_A|psi>/<psi|psi> = -2.164477557641994
+  F(10; 8; D4)  N 460  -17.1896259099  (21 s)
+  F(10; 8; D0)  N 412  -17.1855991614  (16 s)
+  F(10; 8; D1)  N 424  -17.1886133547  (17 s)
+  F(10; 8; D2)  N 436  -17.1893813635  (19 s)
+  F(10; 8; D3)  N 448  -17.1895764388  (21 s)
+  F(10; 8; D4)  N 460  -17.1896259099  (22 s)
+  F(10; 8; D5)  N 472  -17.1896384375  (24 s)
+
+## python helium/checks/w3c/he_ea.py compare_psi   (later in run 23)
+equal psi and response, S(10) on R(10; 8) + D4: mine -17.1896259099, R3c's point A -17.189625909897 (its noise 4.0e-11), mine - R3c -3.2e-12
+F(10; 8; D4) by psi, R3c's at psi S(14) -17.1896315612:
+  psi S( 7)  -17.1895036765  minus R3c +1.279e-04
+  psi S( 8)  -17.1896172692  minus R3c +1.429e-05  psi step -1.136e-04
+  psi S( 9)  -17.1896197494  minus R3c +1.181e-05  psi step -2.480e-06
+  psi S(10)  -17.1896259099  minus R3c +5.651e-06  psi step -6.160e-06
+F(10; 8; D0) by psi, R3c's at psi S(14) -17.1856048116:
+  psi S( 7)  -17.1854769596  minus R3c +1.279e-04
+  psi S( 8)  -17.1855905169  minus R3c +1.429e-05  psi step -1.136e-04
+  psi S( 9)  -17.1855930012  minus R3c +1.181e-05  psi step -2.484e-06
+  psi S(10)  -17.1855991614  minus R3c +5.650e-06  psi step -6.160e-06

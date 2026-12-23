@@ -48,6 +48,8 @@ Run:  python helium/checks/w3c/he_ea.py check            (the code checks, small
                                                             then F(m; 8; D4) for m up to MMAX and F(MMAX; 8; Dk))
       python helium/checks/w3c/he_ea.py compare            (the resp 8 12 rows of he_ea_output.txt against R3c's
                                                             stored rule EA-5 points; a diagnostic, no value formed)
+      python helium/checks/w3c/he_ea.py compare_psi        (F(10; 8; D4) and F(10; 8; D0) for psi = S(7) to S(10)
+                                                            against R3c's at its psi = S(14); a diagnostic)
 """
 import math
 import os
@@ -509,6 +511,34 @@ def compare(path=None):
     return mine, r3c
 
 
+def compare_psi(path=None):
+    """F(10; 8; Dk) for psi = S(7) to S(10) (the resp OMEGA_PSI 10 blocks of he_ea_output.txt) against R3c's F10 (k = 4)
+    and F10_D0 at its psi = S(14): the differences and the psi steps. Diagnostic; no value is formed."""
+    import json
+    import re
+    path = path or os.path.join(HERE, "he_ea_output.txt")
+    txt = open(path, encoding="utf-8").read()
+    with open(os.path.join(HERE, "..", "r3c", "out", "ea_rule5_points.json")) as fh:
+        pts = json.load(fh)["points"]
+    ref = {4: pts["F10"][0], 0: pts["F10_D0"][0]}
+    rows = {}
+    for om in (7, 8, 9, 10):
+        block = txt.split(f"## python helium/checks/w3c/he_ea.py resp {om} 10")[1].split("\n## ")[0]
+        rows[om] = {int(k): float(v) for k, v in re.findall(r"F\(10; 8; D(\d)\)\s+N \d+\s+(-[\d.]+)", block)}
+    with open(os.path.join(HERE, "..", "r3c", "out", "ea_rule3.json")) as fh:
+        A = json.load(fh)["points"]["A"]          # R3c's rule EA-3 point A: psi = S(10), response R(10; 8) + D4
+    print(f"equal psi and response, S(10) on R(10; 8) + D4: mine {rows[10][4]:.10f}, R3c's point A {A[chr(69) + chr(39) + '_A']:.12f}"
+          f" (its noise {A['noise shift']:.1e}), mine - R3c {rows[10][4] - A[chr(69) + chr(39) + '_A']:+.1e}")
+    for k in (4, 0):
+        print(f"F(10; 8; D{k}) by psi, R3c's at psi S(14) {ref[k]:.10f}:")
+        for om in (7, 8, 9, 10):
+            line = f"  psi S({om:2d})  {rows[om][k]:.10f}  minus R3c {rows[om][k] - ref[k]:+.3e}"
+            if om > 7:
+                line += f"  psi step {rows[om][k] - rows[om - 1][k]:+.3e}"
+            print(line)
+    return rows, ref
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "check":
         check()
@@ -519,3 +549,5 @@ if __name__ == "__main__":
         response(int(sys.argv[2]), int(sys.argv[3]))
     elif sys.argv[1] == "compare":
         compare()
+    elif sys.argv[1] == "compare_psi":
+        compare_psi()

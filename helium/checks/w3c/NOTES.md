@@ -2649,7 +2649,7 @@ Values on ψ are estimates on finite bases; the identities are exact symbolic ch
 ## 34. Run 23: δψ_A of 2³S on R3c's response family, its source vector at 50 digits, and E'_A against R3c (blind; no integral over k, no value of E_L1)
 
 Code `he_ea.py` (formulas in its docstring), output `he_ea_output.txt`, stored source vectors `he_ea_rows/`, tests
-`tests/test_w3c_ea.py` (5 tests; the R3c comparison and the stored-vector check, about 45 s each, are marked slow). This is item 1 of section 33's plan.
+`tests/test_w3c_ea.py` (6 tests; the R3c comparison and the stored-vector check, about 45 s each, are marked slow). This is item 1 of section 33's plan.
 Values on finite bases are estimates; the checks compare two routes to the same exact quantity.
 
 - **The source vector b_i = ⟨φ_i|H_Aψ⟩**, with YPP18's H_A (section 33) and ψ = S(ω_ψ) of he_pl2.solve_psi, for any ³S
@@ -2704,8 +2704,17 @@ Values on finite bases are estimates; the checks compare two routes to the same 
   of its notes), its step from S(8) to S(10) is not in its record, and R3c found its response steps differ by under
   0.3 % between S(12) and S(14). Also, my ψ lies in the response and R3c's does not. ψ = S(7) on the same family
   (`resp 7 10`): F(m; 8; D4) lies 1.13 × 10⁻⁴ above ψ = S(8)'s at m = 8 to 10, the same at every m, and its depth steps
-  match too. So the offset is very likely ψ's, but that is not shown: a test at equal ψ needs ψ = S(14) here, about
-  half an hour for b (not done).
+  match too. So the offset is ψ's, as the next item shows. (The first version of this item, pushed in 3c49f16, said
+  that was not shown and needed ψ = S(14) here; the test at equal ψ came later in the run, with ψ = S(10).)
+- **At equal ψ and equal response the two routes agree to 3 × 10⁻¹²** (later in run 23; `resp 9 10`, `resp 10 10`,
+  `he_ea.py compare_psi`). R3c stored E'_A for ψ = S(10) on R(10; 8) + D4 (N = 460), the four deep pairs included:
+  −17.189 625 909 897 with noise 4 × 10⁻¹¹ (its rule EA-3 point A, `r3c/out/ea_rule3.json`), first order
+  −2.164 477 557 641 90. Mine on the same ψ and basis: −17.189 625 909 9 and −2.164 477 557 641 99. So my source vector
+  and solve reproduce R3c's double-and-long-double route on the steep and deep functions too, to its noise. At m = 10,
+  ψ = S(7), S(8), S(9), S(10) lie +1.279 × 10⁻⁴, +1.429 × 10⁻⁵, +1.181 × 10⁻⁵, +5.651 × 10⁻⁶ above R3c's at its
+  ψ = S(14). The last equals minus R3c's own ψ steps from S(10) to S(14) at this response (−4.315 × 10⁻⁶ − 1.336 × 10⁻⁶).
+  The ψ steps of the series are irregular (−1.136 × 10⁻⁴, −2.48 × 10⁻⁶, −6.16 × 10⁻⁶), the same with or without the
+  deep pairs. For E_L1, ψ = S(10) has a stored b (`he_ea_rows/b_psi10_R10_8_D5.json`; also S(9)).
 - **What this gives E_L1.** δψ_A = Σcᵢφᵢ on R(12; 8) + D5 with ψ = S(8) (or S(7)), from a stored b and a solve of about
   a minute. Its E'_A reproduces R3c's within the offset above, which is 1.5 × 10⁻⁵ against R3c's u of 2.2 × 10⁻⁴.
   The basis follows δψ_A's ln r₁ at the nuclei only through the deep ladder (steps of ratio 0.253, as for R3c).
