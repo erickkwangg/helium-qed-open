@@ -1,0 +1,3 @@
+He+ (Z = 2), exact rows on L96 at the 36 nodes of G(12), He+'s exact A, B, C, D; rule HE-E2's estimator:
+  Q0 324.102092766173  Q12 412.155387820862  T 2.670453484  (fit on 8 nodes, rms 0.00222; T_a 2.669741 on 7, T_b 2.6712161 on 6)
+  I2 738.927934071113; rule H-E2's I2 738.92531715524; difference 0.002617; this rule's u_tail on these rows 0.01411
