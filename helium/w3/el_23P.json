@@ -1,0 +1,30 @@
+{
+ "state": "2^3P",
+ "quantity": "E_L = E_L1 + E_L2 + E_L3 (alpha^7 m; PYP21 Table 5, row E_L)",
+ "rule": {
+  "value": -767.7807028906319,
+  "u": 0.5135424368751499,
+  "parts": {
+   "E_L1 (rule E1P)": {
+    "value": -41.67344815715859,
+    "u": 0.1900916796091108
+   },
+   "E_L2 (rule E2P; u with its term (t) replaced by 0.034, run 15)": {
+    "value": 319.1713124718552,
+    "u": 0.23722608043786622,
+    "u_of_rule_E2P": 0.2061089913666702
+   },
+   "E_L3 (rule E3P)": {
+    "value": -1045.2785672053285,
+    "u": 0.08622467682817282
+   }
+  },
+  "minus_He+": {
+   "value": 17.326431452422412,
+   "u": 0.5135424368781499,
+   "E_L(He+ 1s), rule H": "-785.10713434305430198"
+  },
+  "label": "estimate; rule ELP of el1_p_rule.py: the sum of rules E1P, E2P and E3P, u added linearly"
+ },
+ "label": "estimate; rule ELP of helium/w3/el1_p_rule.py; the preregistered row of W3 for 2^3P"
+}
