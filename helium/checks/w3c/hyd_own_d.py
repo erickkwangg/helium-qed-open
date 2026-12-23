@@ -243,7 +243,11 @@ def read_rows(path=os.path.join(HERE, "hyd_cusp_d_output.txt")):
 
 
 def table(dps=30):
-    mp.mp.dps = dps
+    with mp.workdps(dps):                                 # local precision: no global side effect on other code
+        return _table(dps)
+
+
+def _table(dps):
     out, seen = [], set()
     for row in read_rows():
         key = (tuple(row["cs"]), tuple(row["ls"]), row["Z"])
