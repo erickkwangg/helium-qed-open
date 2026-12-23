@@ -201,6 +201,23 @@ run 3 to 6 journal entries, this file's sections 0 (runs 5, 6), 1 to 3 and 12 to
 **Decision for run 7.** Blind, like runs 5 and 6. It finds a steep basis that follows P_L2 past k = 10³ and measures ψ's
 own B and D on the rows (section 15). It forms no value of E_L2 and no integral of P_L2 over k.
 
+### Run 8 (2026-12-23, start 09:06 UTC): the same slip as runs 5 to 7, nothing of the lead's seen
+
+Run 8's first command was `date -u; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 4 to 7 and W3c's log lines. No subject of W3 or W3b appeared. Then `wc -l`
+of five top-level files (line counts only), the last fifteen headings of `JOURNAL.md` (W3's show only the task title and
+time, which the rule allows), W3c's journal entries (runs 1 to 7), and `print_entry.py`; from there on the rule was kept.
+
+What run 8 saw, all allowed: W3c's entry, W3c's run 1 to 7 journal entries, this file's sections 0 (run 7), 1 to 3 and 13
+to 15, W3c's own code and outputs (`hyd_cusp_d.py` and its output, the head of `hyd_cusp.py`, `hyd_d2.py` and its output,
+`he_d2.py`'s docstring, integration routines and `own_b_ratio`, the function list of `he_pl2.py`, the head of
+`tests/test_w3c_he_ladder.py`), `tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py` (left out of the
+fast-test shards by name), W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (run 8 adds no claim), W3's
+transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 8.** Blind, like runs 5 to 7. It derives ψ's own D for one electron (section 16). It forms no helium
+number, no value of E_L2 and no integral of P_L2 over k.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -901,3 +918,71 @@ was formed.
 - **Next (blind runs).** (1) Option (a) for D: derive the trial's own D for one electron and check it on
   `hyd_cusp_d_output.txt`, then for two electrons on the ω = 3, 4, 5 rows here. (2) R3c's quarter ladder (T1q) against
   the half one, to size the basis's part of u. (3) Then rule HE-E2, pushed before any integral over k, and E_L2(2³S).
+
+## 16. Run 8: ψ's own large-k constant D of P_L2, derived for one electron (blind; no helium number)
+
+Code `hyd_own_d.py` (derivation steps in its docstring), output `hyd_own_d_output.txt`, tests `tests/test_w3c_hyd_own_d.py`
+(12, about 10 s; one of them runs `he_fp_inventory.py`). Run 8 is blind to the lead (section 0). Model: run 6's and run 7's, ψ = Σ lᵢ e^(−cᵢr) in −Z/r with
+E = ⟨H⟩, not an eigenstate; a = −½∇∇²ψ, c = −∇ψ, N = ⟨ψ|ψ⟩, g = −ψ'(0) = Σ lᵢcᵢ.
+
+- **The result.** D(ψ) = {FP⟨a|(H − E)|c⟩ + (γ_E − (3/2) ln 2) 4πZg²}/N, with
+  FP⟨a|(H − E)|c⟩ = −¼ FP∫|∇∇²ψ|² d³r + FP∫V a·c d³r − E∫a·c d³r, where FP takes the integral over r > ε and drops its 1/ε
+  and ln ε terms. For one exponential it is D = 10c⁶ − Zc⁵ − 4Zc⁵ ln c − 10Zc⁵ ln 2, which is Z⁶(9 − 10 ln 2 − 4 ln Z) at
+  c = Z. Since C(ψ) = 2πZg²/N, the constant term is 2γC(ψ) with γ = γ_E − (3/2) ln 2. In YPP18's regularization of
+  ⟨1/r³⟩ (which adds γ_E times the δ coefficient), the γ_E goes into the regularized ⟨V a·c⟩ and the constant is −(3/2) ln 2 alone.
+- **How it is derived** (each step in code unless marked argued):
+  1. The formal expansion k(E − H − k)⁻¹ = −1 − (E − H)/k − … makes ⟨a|(H − E)|c⟩ the 1/k coefficient. It diverges at
+     r → 0, linearly in the kinetic part (the B/√k term) and logarithmically in V a·c (the C ln k/k term). The code
+     asserts that these are the only divergences: 1/ε coefficient 16πg² in ∫|∇∇²ψ|², no ln ε there, ln ε coefficient
+     −4πZg² in ∫V a·c, ∫a·c finite.
+  2. The free-resolvent part is exact. In momentum space kP₀ = ∫F(p) k/(p²/2 + k − E) dp, with F = p⁶ψ̃²/(4π²) =
+     16g²/p² + O(p⁻⁴) in even powers. That gives A − 16g²π/(2κ) − [∫(p²F − 16g²)dp − 2EA]/κ², κ² = 2(k − E), with no
+     further constant. SymPy checks this by expanding the exact integral, for one exponential at two (c, E). The
+     momentum-space finite part of ⟨p⁶⟩ equals the coordinate FP of ∫|∇∇²ψ|² exactly (two two-exponential ψ). It must be
+     taken in that form: an integration by parts adds a finite surface term at r = ε.
+  3. One Coulomb potential (argued, by power counting at r ~ k^(−1/2), where V ~ Z√k, a ~ gk and c ~ g): it gives
+     (C ln k + FP∫V a·c + γ·4πZg²)/k. The constant γ is universal, because only ψ's slope at the nucleus reaches that
+     region at this order. Two potentials give k^(−3/2). The r² term of ψ is smooth and has no tail; the r³ term enters
+     at k^(−3/2).
+  4. γ is fixed once, by the exact 1s state (appendix B's D, which run 1's rows confirmed to 8 × 10⁻⁶). SymPy gives
+     γ = γ_E − (3/2) ln 2 for every Z. Nothing else is fitted.
+- **The test: run 7's twelve trial functions** (`hyd_cusp_d_output.txt`: five one-exponential at Z = 1, three at Z = 2,
+  four two-exponential at Z = 1, two of them with Kato's cusp exact). Run 7's fitted D minus this D is the same number for
+  every trial of a given Z: 8.0 × 10⁻⁶ at Z = 1 and 0.003 40 at Z = 2, the offset the fits already had at the exact state.
+  After that offset the residuals are at most 8.6 × 10⁻⁶ (c = 1.1, the largest ρ = 0.21) and 1.6 × 10⁻⁶ for the
+  two-exponential trials at Z = 1, and ±5.5 × 10⁻⁶ at Z = 2. Appendix B's formula on the same ψ misses by up to 2.1,
+  and by 0.40 and 0.58 on the two trials with the exact cusp. **So for one electron, ψ's own D is derived and checked.**
+  The slope at the exact state, for one exponential, is d(D − D_f)/dρ = 2Z⁶(7 − ln(32Z²)) exactly: 7.07 at Z = 1, 274.9 at
+  Z = 2. These are run 7's rough readings "about 7ρ" and "about 275ρ". Run 7's reading through ψ's r² coefficient (e₂)
+  is superseded: D − D_f also holds global terms (FP⟨p⁶⟩, E⟨p⁴⟩), so no local correction such as an imposed cusp can
+  remove it, as run 7's cusp-exact trials showed.
+- **Two electrons, the plan (argued; to be coded and tested on section 15's helium rows).**
+  D(ψ) = FP⟨a|(H − E)|c⟩/N + 2γC(ψ), with C(ψ) = 2πZ Σᵢ ∫g_i(r⃗_j)² d³r_j / N = C₂(1 + ρ) (ρ from `he_d2.own_b_ratio`,
+  g₁ = −[∂ψ/∂r₁] at r₁ = 0, spherically averaged, as that function takes it) and FP over r₁ > ε and r₂ > ε. Why the
+  same γ: at r₁ ~ k^(−1/2), electron 2's operators (p₂²/2, −Z/r₂, 1/r₁₂) and E are O(1) against k, so they enter at
+  k^(−3/2). The Breit part of a and the r₁-linear part of ∇₂ψ are small against g/r₁², and their leading products with the
+  s-wave tail are odd in r̂₁, so they vanish at order 1/k. The form to compute: P commutes with the kinetic energy and
+  with 1/r₁₂, so (H − E)c = −∇_P R + Z(r⃗₁/r₁³ + r⃗₂/r₂³)ψ pointwise, with R = (H − E)ψ and ∇_P R = r̂₁∂₁R + r̂₂∂₂R
+  (no r₁₂ derivative). So FP⟨a|(H − E)|c⟩ = Z·FP⟨a·(r⃗₁/r₁³ + r⃗₂/r₂³)ψ⟩ − FP⟨a·∇_P R⟩, two values of ⟨a|x₁A + x₂B⟩: one
+  with A = Zψ/r₁³, B = Zψ/r₂³, one with A = ∂₁R/r₁, B = ∂₂R/r₂. The split is checked for one electron, pointwise and in
+  the FP (`residual_split_check`, exact). **Caution:** `he_pl2.a_entry` takes a's kinetic part by parts. For these
+  singular vectors that drops a surface term at r₁ = ε, whose finite part depends on ψ's coefficients at r₁ = 0
+  (ψ₀(r₂), g(r₂), the r₁² term), so that term would have to be added. The next bullet shows a second obstacle.
+  The new integrals are r₁⁻⁴ monomials: the radial route with F'(0)r₁ subtracted and F'(0)·A(γ_E + ln A − 1) added,
+  which is `fp_power`'s n = −2 rule. The r₁⁻³ monomials use `he_d2`'s regularized route minus γ_E times their δ
+  coefficient. The targets are section 15's: ψ's own D − D_f = 13.0, −2.0 and 0.37 at ω = 3, 4, 5, with windows agreeing
+  to 0.55, 0.22 and 0.19.
+- **Run 5's route cannot carry it as it stands** (`he_fp_inventory.py`, output `he_fp_inventory_output.txt`; integrals
+  stubbed, nothing evaluated). Fed the two vectors of the split for ψ at ω = 3, `he_pl2.a_entry` would ask for 344 and 611
+  distinct index classes (i, j, k, e). Of these, 115 and 226 lie outside every existing route: r₁⁻⁴ and r₁⁻³ with every
+  r₁₂ kernel (including the e = 2 kernel), and, for ∇_P R, 80 r₁₂⁻⁴ classes, which diverge one by one and are finite only
+  in combination. So the next run should not integrate monomial by monomial. A route that should work: integrate the
+  combined integrand a·[(H − E)c] in Hylleraas coordinates (both vectors written as x₁α₁ + x₂α₂, with x₁·x₂ =
+  (r₁² + r₂² − r₁₂²)/2), numerically, at high enough precision. Subtract its r₁ → 0 part, 16π²r₂²(c₋₄(r₂)/r₁² +
+  c₋₃(r₂)/r₁) after the angles, where c₋₄ and c₋₃ follow exactly from the monomials and Sack's monopole expanded in
+  r₁. Add that part back with `fp_power`'s rules, and do the same at r₂ → 0. First check the route on one electron,
+  where `hyd_own_d.py` gives the exact values.
+- **Next (blind runs).** (1) Code the two-electron FP⟨a|(H − E)|c⟩ by the route just described. Test it on one electron
+  through the same code path (Z = 1, 2), then against section 15's three helium targets. Then evaluate it at ω = 6 to 8.
+  (2) R3c's quarter ladder against the half one, to size the basis's part of u. (3) Rule HE-E2, pushed before any
+  integral over k: the half ladder up to K, then the tail with ψ's own A₂(ψ), B(ψ), C(ψ) and D(ψ). Then E_L2(2³S).

@@ -3989,3 +3989,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: derive the trial wave function's own D, first for one electron (checked against both tables of `hyd_cusp_d_output.txt`), then for two electrons (checked against this run's helium fits). A helium wave function with the exact slope alone would not be enough. Then compare R3c's quarter ladder with the half one, then rule HE-E2, pushed before any integral over k, and E_L2(2³S). **For the owner:** the workflow-prompt line proposed in runs 3 to 6 ("first run `print_entry.py`") would have prevented this run's slip too. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 09:33 UTC — W3c Blind check of W3 (run 8)
+- Did: Run 8 (GitHub Actions run 51293676228; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (8e052aa), so nothing to fix.
+  - **Blind to the lead, like runs 5 to 7.** My first command again ran `git log` before I had read the blind rule. It printed only W3c's own commits. The checker's notes (`helium/checks/w3c/NOTES.md`, section 0) record the slip.
+  - Run 7 found that one of the integrand's large-k constants, D, depends on the errors of the trial wave function, so the published formula cannot supply it. This run derived D for a trial wave function of one electron (`helium/checks/w3c/hyd_own_d.py`: SymPy, every integral in closed form).
+  - Tested the result on the 12 trial functions whose D run 7 had measured.
+  - Listed which integrals the two-electron version would need on run 5's code (`he_fp_inventory.py`), to choose a route for the next run.
+  - Formed no helium number, no integral over k and no value of E_L2.
+- Found: (exact, except run 7's measured D values, which are fits)
+  - **D for one electron:** D = [FP⟨a|(H − E)|c⟩ + (γ_E − (3/2) ln 2)·4πZg²]/⟨ψ|ψ⟩. FP⟨…⟩ is the naive 1/k term with its divergence at the nucleus cut off; g is the wave function's slope at the nucleus. The one constant was fixed once, by the exact hydrogen ground state; nothing else was fitted.
+  - **It matches all 12 trial functions.** Run 7's measured D minus this formula is the same for every trial of a given nuclear charge: 8 × 10⁻⁶ at Z = 1 and 0.0034 at Z = 2. That is the measurement's own offset, which the exact state shows too. Beyond it, at most 9 × 10⁻⁶ is left. The published formula, evaluated on the same trials, misses by up to 2.1. On the two trials whose slope at the nucleus is exactly right, it still misses by 0.40 and 0.58.
+  - Run 7's rough readings, that D moves by about 7ρ at Z = 1 and 275ρ at Z = 2, are now exact: 2Z⁶(7 − ln(32Z²)), that is 7.07 and 274.9.
+  - The gap to the published formula includes terms that depend on the whole wave function. So fixing the slope at the nucleus cannot close it.
+  - **For helium**, the notes (section 16) give the two-electron form and the argument for it. An identity splits the hard matrix element into two simpler ones; SymPy confirms the split for one electron. But run 5's code cannot evaluate the pieces term by term: of the integral types it would need, 115 and 226 are covered by no existing route, and 80 of them diverge one by one. The notes propose integrating the combined integrand instead, with the singular part at each nucleus subtracted exactly.
+  - Tests: the fast set passed (1120 passed, 6 skipped, in four shards, without W3's own test files, as the blind rule requires). The new `tests/test_w3c_hyd_own_d.py` passed in full: 12 tests, about 10 s.
+  - My mistakes: (1) The slip at the start. (2) My first SymPy solve for the constant failed because I had declared the unknown positive; it is negative. I fixed it before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: the two-electron FP by the route in section 16, checked on one electron through the same code, then on run 7's three helium targets (ψ's own D lies 13.0, −2.0 and 0.37 from the published formula at ω = 3, 4, 5). Then R3c's quarter ladder against the half one, then rule HE-E2, pushed before any integral over k, and E_L2(2³S). **For the owner:** the workflow-prompt line proposed in runs 3 to 7 ("first run `print_entry.py`") would have prevented this run's slip too. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

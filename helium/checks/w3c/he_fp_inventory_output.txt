@@ -1,0 +1,63 @@
+W3c run 8: index classes (i, j, k, e) that he_pl2.a_entry would request for the two vectors of section 16's split, psi at omega = 3 (stubbed; no integral evaluated). Mirror classes are folded (i <= j).
+
+V1 = Z (x1/r1^3 + x2/r2^3) psi: 46684 requests, 344 distinct (i, j, k, e)
+  NEW                                    i -4  k -2  e 0: 36
+  NEW                                    i -4  k -2  e 2: 192
+  NEW                                    i -4  k -3  e 2: 128
+  NEW                                    i -4  k >= -1  e 0: 2696
+  NEW                                    i -4  k >= -1  e 2: 480
+  NEW                                    i -3  k -2  e 0: 120
+  NEW                                    i -3  k -2  e 2: 328
+  NEW                                    i -3  k -3  e 2: 224
+  NEW                                    i -3  k >= -1  e 0: 64
+  NEW                                    i -3  k >= -1  e 2: 728
+  quad_I if finite                       i -2  k -2  e 0: 172
+  quad_I if finite                       i -2  k -2  e 2: 352
+  quad_I if finite                       i -2  k -3  e 2: 256
+  quad_I if finite                       i -2  k >= -1  e 0: 96
+  quad_I if finite                       i -2  k >= -1  e 2: 592
+  r2_exact                               i <= -1  k -2  e 0: 660
+  r2_exact                               i <= -1  k -2  e 2: 484
+  radial route                           i -2  k >= -1  e 0: 10448
+  radial route (i = -3 regularized)      i -3  k >= -1  e 0: 7448
+  table                                  i <= -1  k >= -1  e 0: 20264
+  table/k3_exact                         i <= -1  k -3  e 2: 456
+  table/k3_exact                         i <= -1  k >= -1  e 2: 460
+  NEW classes by (min(i, j), k, e): [(-4, -3, 2), (-4, -2, 0), (-4, -2, 2), (-4, -1, 0), (-4, -1, 2), (-4, 0, 0), (-4, 0, 2), (-4, 1, 0), (-4, 1, 2), (-4, 2, 0), (-4, 2, 2), (-4, 3, 0), (-4, 3, 2), (-4, 4, 0), (-4, 5, 0), (-4, 6, 0), (-4, 7, 0), (-3, -3, 2), (-3, -2, 0), (-3, -2, 2), (-3, -1, 2), (-3, 0, 2), (-3, 1, 2), (-3, 2, 0), (-3, 2, 2), (-3, 3, 0), (-3, 3, 2), (-3, 4, 0), (-3, 5, 0), (-3, 6, 0), (-3, 7, 0), (-3, 8, 0)]
+
+V2 = grad_P R: 105792 requests, 611 distinct (i, j, k, e)
+  NEW                                    i -4  k -2  e 0: 276
+  NEW                                    i -4  k -2  e 2: 240
+  NEW                                    i -4  k -3  e 0: 48
+  NEW                                    i -4  k -3  e 2: 200
+  NEW                                    i -4  k -4  e 0: 36
+  NEW                                    i -4  k -4  e 2: 96
+  NEW                                    i -4  k >= -1  e 0: 3474
+  NEW                                    i -4  k >= -1  e 2: 464
+  NEW                                    i -3  k -2  e 0: 776
+  NEW                                    i -3  k -2  e 2: 480
+  NEW                                    i -3  k -3  e 0: 156
+  NEW                                    i -3  k -3  e 2: 400
+  NEW                                    i -3  k -4  e 0: 132
+  NEW                                    i -3  k -4  e 2: 192
+  NEW                                    i -3  k >= -1  e 0: 56
+  NEW                                    i -3  k >= -1  e 2: 928
+  NEW                                    i -2  k -4  e 0: 216
+  NEW                                    i -2  k -4  e 2: 296
+  NEW                                    i <= -1  k -4  e 0: 1384
+  NEW                                    i <= -1  k -4  e 2: 872
+  quad_I if finite                       i -2  k -2  e 0: 1364
+  quad_I if finite                       i -2  k -2  e 2: 712
+  quad_I if finite                       i -2  k -3  e 0: 256
+  quad_I if finite                       i -2  k -3  e 2: 600
+  quad_I if finite                       i -2  k >= -1  e 0: 98
+  quad_I if finite                       i -2  k >= -1  e 2: 1432
+  quad_I if finite                       i <= -1  k -3  e 0: 1444
+  r2_exact                               i <= -1  k -2  e 0: 6728
+  r2_exact                               i <= -1  k -2  e 2: 1436
+  radial route                           i -2  k >= -1  e 0: 17462
+  radial route (i = -3 regularized)      i -3  k >= -1  e 0: 9970
+  table                                  i <= -1  k >= -1  e 0: 50156
+  table/k3_exact                         i <= -1  k -3  e 2: 1472
+  table/k3_exact                         i <= -1  k >= -1  e 2: 1940
+  NEW classes by (min(i, j), k, e): [(-4, -4, 0), (-4, -4, 2), (-4, -3, 0), (-4, -3, 2), (-4, -2, 0), (-4, -2, 2), (-4, -1, 0), (-4, -1, 2), (-4, 0, 0), (-4, 0, 2), (-4, 1, 0), (-4, 1, 2), (-4, 2, 0), (-4, 2, 2), (-4, 3, 0), (-4, 3, 2), (-4, 4, 0), (-4, 5, 0), (-4, 6, 0), (-4, 7, 0), (-4, 8, 0), (-3, -4, 0), (-3, -4, 2), (-3, -3, 0), (-3, -3, 2), (-3, -2, 0), (-3, -2, 2), (-3, -1, 2), (-3, 0, 2), (-3, 1, 2), (-3, 2, 0), (-3, 2, 2), (-3, 3, 0), (-3, 3, 2), (-3, 4, 0), (-3, 5, 0), (-3, 6, 0), (-3, 7, 0), (-3, 8, 0), (-2, -4, 0), (-2, -4, 2), (-1, -4, 0), (-1, -4, 2), (0, -4, 0), (0, -4, 2), (1, -4, 0), (1, -4, 2), (2, -4, 0), (2, -4, 2), (3, -4, 0)]

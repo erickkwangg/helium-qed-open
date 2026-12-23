@@ -110,3 +110,15 @@ def test_residual_split_planned_for_two_electrons():
                       ((1, sp.Rational(-2, 3)), (sp.Rational(5, 2), sp.Rational(4, 5)), 2)):
         pointwise, fp = H.residual_split_check(ls, cs, Z)
         assert pointwise == 0 and fp == 0
+
+
+def test_inventory_of_run_5s_route_is_stubbed_and_leaves_no_state():
+    import he_fp_inventory as inv
+    import he_pl2 as P
+    real, before = P.integral, dict(P.PSI_FN)
+    out = inv.inventory(3)
+    assert P.integral is real and P.PSI_FN == before
+    for cnt in out.values():
+        new = [key for key in cnt if inv.classify(*key) == "NEW"]
+        assert any(min(i, j) == -4 for i, j, k, e in new)          # r1^-4 classes appear on both vectors
+    assert inv.classify(-1, 0, -1, 0) == "table" and inv.classify(-3, 0, 0, 0).startswith("radial")
