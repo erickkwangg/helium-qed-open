@@ -1,0 +1,5 @@
+<(E - V)^2> on 1s = 5*Z**4/4
+A_3 from eq:PL3:0 (one electron) = -3*Z**4 ; printed appendix C formula read for one electron = -3*Z**4/10
+<X_1> on 1s = 2*Z**6*(-log(4*Z**2) - 1)
+D_3 (one electron, the reading) = Z**6*(log(1329227995784915872903807060280344576*Z**80) - 47)/5
+at Z = 1: 7.23553233343869

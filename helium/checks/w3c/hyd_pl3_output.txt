@@ -1,0 +1,89 @@
+Z = 1; exact: F3 = 0.5, A3 = -3.0, B3 = 11.313708499, C3 = -8.0, D3 = 7.23553233344, A3_printed_1e = -0.3, R(0) = -5.0
+
+basis n = 48, zeta = 0.03 Z * 1.5^i:
+  k = 0: R parts (l = 2, l = 1) = -6.99999983779476, 2.00000069189505 (exact -7 Z^2, 2 Z^2); R(0) + 5 Z^2 = 8.54e-7
+  k = 0, direct parts: -7.49995838082486, 15.0000120250524 (exact -7.5/Z^2, 15/Z^2)
+  k = 0.3 Z^2: P_L3 subtracted 0.0302508763113632, direct 0.0302506016319182
+  k = 3 Z^2: P_L3 subtracted 0.244055822041647, direct 0.244055995651743
+  k = 30 Z^2: P_L3 subtracted 0.440977550993855, direct 0.440979128083872
+  k = 1e2 Z^2: k P_L3 - F3 k = -2.19782825814 (tends to A3 = -3.0); (that - A3) sqrt(k) = 8.021717419 (tends to B3)
+  k = 1e3 Z^2: k P_L3 - F3 k = -2.69180983435 (tends to A3 = -3.0); (that - A3) sqrt(k) = 9.745828759 (tends to B3)
+  k = 1e4 Z^2: k P_L3 - F3 k = -2.89359930635 (tends to A3 = -3.0); (that - A3) sqrt(k) = 10.64006936 (tends to B3)
+  k = 1e5 Z^2: k P_L3 - F3 k = -2.96507859623 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.0431175 (tends to B3)
+  k = 1e6 Z^2: k P_L3 - F3 k = -2.98879021281 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.20978719 (tends to B3)
+  k = 1e7 Z^2: k P_L3 - F3 k = -2.99643448772 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.27513982 (tends to B3)
+  slope of remainder against ln k, k = 1e2 .. 1e3 Z^2: -7.23569348 (tends to C3)
+  slope of remainder against ln k, k = 1e3 .. 1e4 Z^2: -7.723146792 (tends to C3)
+  slope of remainder against ln k, k = 1e4 .. 1e5 Z^2: -7.906102367 (tends to C3)
+  slope of remainder against ln k, k = 1e5 .. 1e6 Z^2: -7.970573737 (tends to C3)
+  slope of remainder against ln k, k = 1e6 .. 1e7 Z^2: -7.836216272 (tends to C3)
+  k = 1e3 Z^2: remainder - C3 ln k = 5.681331484 (diagnostic; tends to D3)
+  k = 1e4 Z^2: remainder - C3 ln k = 6.318809555 (diagnostic; tends to D3)
+  k = 1e5 Z^2: remainder - C3 ln k = 6.535016846 (diagnostic; tends to D3)
+  k = 1e6 Z^2: remainder - C3 ln k = 6.60277332 (diagnostic; tends to D3)
+  k = 1e7 Z^2: remainder - C3 ln k = 6.97989929 (diagnostic; tends to D3)
+
+basis n = 72, zeta = 0.02 Z * 1.3^i:
+  k = 0: R parts (l = 2, l = 1) = -6.9999999999737, 2.00000000003728 (exact -7 Z^2, 2 Z^2); R(0) + 5 Z^2 = 6.36e-11
+  k = 0, direct parts: -7.49999999990824, 14.9999999998386 (exact -7.5/Z^2, 15/Z^2)
+  k = 0.3 Z^2: P_L3 subtracted 0.0302505486790731, direct 0.0302505486836847
+  k = 3 Z^2: P_L3 subtracted 0.244055812627499, direct 0.244055812648028
+  k = 30 Z^2: P_L3 subtracted 0.440977550231767, direct 0.440977550354129
+  k = 1e2 Z^2: k P_L3 - F3 k = -2.19782827249 (tends to A3 = -3.0); (that - A3) sqrt(k) = 8.021717275 (tends to B3)
+  k = 1e3 Z^2: k P_L3 - F3 k = -2.69180983914 (tends to A3 = -3.0); (that - A3) sqrt(k) = 9.745828608 (tends to B3)
+  k = 1e4 Z^2: k P_L3 - F3 k = -2.89359930302 (tends to A3 = -3.0); (that - A3) sqrt(k) = 10.6400697 (tends to B3)
+  k = 1e5 Z^2: k P_L3 - F3 k = -2.96507861322 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.04311213 (tends to B3)
+  k = 1e6 Z^2: k P_L3 - F3 k = -2.98879021261 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.20978739 (tends to B3)
+  k = 1e7 Z^2: k P_L3 - F3 k = -2.9964345231 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.27502794 (tends to B3)
+  slope of remainder against ln k, k = 1e2 .. 1e3 Z^2: -7.235694937 (tends to C3)
+  slope of remainder against ln k, k = 1e3 .. 1e4 Z^2: -7.723130242 (tends to C3)
+  slope of remainder against ln k, k = 1e4 .. 1e5 Z^2: -7.90685461 (tends to C3)
+  slope of remainder against ln k, k = 1e5 .. 1e6 Z^2: -7.969749752 (tends to C3)
+  slope of remainder against ln k, k = 1e6 .. 1e7 Z^2: -7.989954858 (tends to C3)
+  k = 1e3 Z^2: remainder - C3 ln k = 5.681326693 (diagnostic; tends to D3)
+  k = 1e4 Z^2: remainder - C3 ln k = 6.31884287 (diagnostic; tends to D3)
+  k = 1e5 Z^2: remainder - C3 ln k = 6.533318056 (diagnostic; tends to D3)
+  k = 1e6 Z^2: remainder - C3 ln k = 6.602971827 (diagnostic; tends to D3)
+  k = 1e7 Z^2: remainder - C3 ln k = 6.626101621 (diagnostic; tends to D3)
+  fit_d3 on k = 1e3 .. 1e5.5 Z^2: D3 = [   6.63558035477]
+[-0.0149032608295]
+[  -32.5714137028]
+[   10.6389741055]
+[   5.50885191012]; minus the reading Z^6 (-47/5 + 24 ln 2 + 16 ln Z): [ -0.6]
+[-7.25]
+[-39.8]
+[  3.4]
+[-1.73]
+
+basis n = 96, zeta = 0.01 Z * 1.22^i:
+  k = 0: R parts (l = 2, l = 1) = -7.0, 2.00000000000005 (exact -7 Z^2, 2 Z^2); R(0) + 5 Z^2 = 4.83e-14
+  k = 0, direct parts: -7.49999999999999, 15.0 (exact -7.5/Z^2, 15/Z^2)
+  k = 0.3 Z^2: P_L3 subtracted 0.0302505486790275, direct 0.0302505486790279
+  k = 3 Z^2: P_L3 subtracted 0.24405581262749, direct 0.244055812627491
+  k = 30 Z^2: P_L3 subtracted 0.440977550231762, direct 0.440977550231764
+  k = 1e2 Z^2: k P_L3 - F3 k = -2.19782827249 (tends to A3 = -3.0); (that - A3) sqrt(k) = 8.021717275 (tends to B3)
+  k = 1e3 Z^2: k P_L3 - F3 k = -2.69180983914 (tends to A3 = -3.0); (that - A3) sqrt(k) = 9.745828608 (tends to B3)
+  k = 1e4 Z^2: k P_L3 - F3 k = -2.89359930302 (tends to A3 = -3.0); (that - A3) sqrt(k) = 10.6400697 (tends to B3)
+  k = 1e5 Z^2: k P_L3 - F3 k = -2.96507861323 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.04311213 (tends to B3)
+  k = 1e6 Z^2: k P_L3 - F3 k = -2.98879021264 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.20978736 (tends to B3)
+  k = 1e7 Z^2: k P_L3 - F3 k = -2.99643452319 (tends to A3 = -3.0); (that - A3) sqrt(k) = 11.27502765 (tends to B3)
+  slope of remainder against ln k, k = 1e2 .. 1e3 Z^2: -7.235694938 (tends to C3)
+  slope of remainder against ln k, k = 1e3 .. 1e4 Z^2: -7.723130254 (tends to C3)
+  slope of remainder against ln k, k = 1e4 .. 1e5 Z^2: -7.906854994 (tends to C3)
+  slope of remainder against ln k, k = 1e5 .. 1e6 Z^2: -7.969761905 (tends to C3)
+  slope of remainder against ln k, k = 1e6 .. 1e7 Z^2: -7.990339226 (tends to C3)
+  k = 1e3 Z^2: remainder - C3 ln k = 5.681326692 (diagnostic; tends to D3)
+  k = 1e4 Z^2: remainder - C3 ln k = 6.318842841 (diagnostic; tends to D3)
+  k = 1e5 Z^2: remainder - C3 ln k = 6.533317142 (diagnostic; tends to D3)
+  k = 1e6 Z^2: remainder - C3 ln k = 6.602942929 (diagnostic; tends to D3)
+  k = 1e7 Z^2: remainder - C3 ln k = 6.625187684 (diagnostic; tends to D3)
+  fit_d3 on k = 1e3 .. 1e5.5 Z^2: D3 = [   6.63556145335]
+[-0.0117368431722]
+[  -32.6052322708]
+[   10.7510898186]
+[   5.13095638683]; minus the reading Z^6 (-47/5 + 24 ln 2 + 16 ln Z): [ -0.6]
+[-7.25]
+[-39.8]
+[ 3.52]
+[ -2.1]
+exit 0
