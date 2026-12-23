@@ -1,0 +1,106 @@
+W3c run 10: the k^(-3/2) terms of k P_L2 in the one-electron model, exact 1s and trial functions (blind; no helium
+number). NOTES.md section 18.
+
+Run 9 fitted helium's next terms as k^1.5 delta = E + F ln k, with delta = k P - [A + B/sqrt k + (C ln k + D)/k] and
+psi's own A, B, C, D, and found F of about -12 at omega_psi = 5. Is a ln k / k^(3/2) term part of the large-k form? Here
+the same delta on run 7's one-electron model (hyd_cusp.py: psi = exp(-c r) in V = -Z/r, E = <H> = c^2/2 - Z c, the
+96-function l = 1 ladder of hyd_pl2.py, mpmath at 60 digits), with psi's own constants, all exact:
+    A = 5 c^4 / 2,  B = -4 sqrt(2) c^5,  C = 2 Z c^5,  D = D(psi) of run 8 (hyd_own_d.d_own_one_exponential),
+and a least-squares fit of  k^1.5 delta = E + F ln k + (G + H ln k)/sqrt(k)  on k = 10^(j/4) in three windows.
+c = Z is the exact 1s state; c != Z are trial functions that are not eigenstates, with a wrong cusp. The fit with
+F = 0 forced, and the fit without the (G + H ln k) terms (run 9's form), are printed too. Last, hep_calibration: He+
+(Z = 2) on helium's own k grid and windows, each form's tail beyond K against the true tail of the rows. Estimates on
+a finite basis.
+
+c 1 Z 1 (rho = c^2/Z^2 - 1 = 0.0), D(psi) 2.0685281944
+  k^1.5 delta at k = 1e3, 1e4, 1e5, 1e6: 1.2101255, 1.04975487, 0.969891593, 0.934856545
+  k 10^3.00-10^5.00 EFGH: E   0.9331998  F   -0.001466  G  -2.70093  H  1.70496  rms 3.6e-5
+  k 10^3.00-10^5.00 EGH : E   0.9137936  F         0.0  G   -3.2837  H  1.83123  rms 0.00014
+  k 10^3.00-10^5.00 EF  : E   1.5407592  F    -0.05148  G       0.0  H      0.0  rms 0.015
+  k 10^3.50-10^5.50 EFGH: E  0.92011305  F  -0.0005189  G  -3.32871  H  1.82086  rms 1.2e-5
+  k 10^3.50-10^5.50 EGH : E  0.91264678  F         0.0  G  -3.78703  H  1.90034  rms 5.0e-5
+  k 10^3.50-10^5.50 EF  : E   1.3880875  F      -0.036  G       0.0  H      0.0  rms 0.011
+  k 10^4.00-10^6.00 EFGH: E  0.91696226  F  -0.0003084  G  -3.62876  H   1.8666  rms 3.6e-6
+  k 10^4.00-10^6.00 EGH : E   0.9121699  F         0.0  G  -4.20983  H   1.9506  rms 2.9e-5
+  k 10^4.00-10^6.00 EF  : E   1.2594767  F    -0.02435  G       0.0  H      0.0  rms 0.0083
+c 1.01 Z 1 (rho = c^2/Z^2 - 1 = 0.0201), D(psi) 2.23731333533
+  k^1.5 delta at k = 1e3, 1e4, 1e5, 1e6: 1.11353195, 0.932524143, 0.843047123, 0.803954323
+  k 10^3.00-10^5.00 EFGH: E  0.80142798  F   -0.001584  G  -2.83601  H  1.88928  rms 3.9e-5
+  k 10^3.00-10^5.00 EGH : E  0.78045908  F         0.0  G  -3.46571  H  2.02572  rms 0.00015
+  k 10^3.00-10^5.00 EF  : E   1.4851808  F    -0.05793  G       0.0  H      0.0  rms 0.017
+  k 10^3.50-10^5.50 EFGH: E  0.78727347  F  -0.0005597  G  -3.51501  H  2.01464  rms 1.3e-5
+  k 10^3.50-10^5.50 EGH : E  0.77922049  F         0.0  G  -4.00934  H  2.10036  rms 5.4e-5
+  k 10^3.50-10^5.50 EF  : E   1.3120137  F    -0.04037  G       0.0  H      0.0  rms 0.013
+  k 10^4.00-10^6.00 EFGH: E  0.78377665  F   -0.000326  G  -3.84806  H  2.06541  rms 3.7e-6
+  k 10^4.00-10^6.00 EGH : E  0.77870988  F         0.0  G  -4.46241  H  2.15421  rms 3.0e-5
+  k 10^4.00-10^6.00 EF  : E   1.1670258  F    -0.02724  G       0.0  H      0.0  rms 0.0093
+c 0.99 Z 1 (rho = c^2/Z^2 - 1 = -0.0199), D(psi) 1.9102818034
+  k^1.5 delta at k = 1e3, 1e4, 1e5, 1e6: 1.29149539, 1.15003002, 1.07899803, 1.04769299
+  k 10^3.00-10^5.00 EFGH: E   1.0468094  F   -0.001355  G  -2.56949  H  1.53485  rms 3.3e-5
+  k 10^3.00-10^5.00 EGH : E   1.0288721  F         0.0  G  -3.10815  H  1.65156  rms 0.00013
+  k 10^3.00-10^5.00 EF  : E      1.5845  F    -0.04557  G       0.0  H      0.0  rms 0.013
+  k 10^3.50-10^5.50 EFGH: E   1.0347349  F  -0.0004812  G  -3.14872  H  1.64178  rms 1.1e-5
+  k 10^3.50-10^5.50 EGH : E   1.0278112  F         0.0  G  -3.57373  H  1.71548  rms 4.6e-5
+  k 10^3.50-10^5.50 EF  : E   1.4505728  F    -0.03199  G       0.0  H      0.0  rms 0.01
+  k 10^4.00-10^6.00 EFGH: E   1.0319993  F  -0.0002984  G  -3.40911  H  1.68149  rms 3.9e-6
+  k 10^4.00-10^6.00 EGH : E   1.0273619  F         0.0  G  -3.97141  H  1.76277  rms 2.8e-5
+  k 10^4.00-10^6.00 EF  : E   1.3369763  F    -0.02169  G       0.0  H      0.0  rms 0.0073
+c 1.1 Z 1 (rho = c^2/Z^2 - 1 = 0.21), D(psi) 4.32790335166
+  k^1.5 delta at k = 1e3, 1e4, 1e5, 1e6: -0.672837392, -1.13964914, -1.36059481, -1.45474735
+  k 10^3.00-10^5.00 EFGH: E   -1.471366  F   -0.003012  G  -4.18512  H  4.35641  rms 7.4e-5
+  k 10^3.00-10^5.00 EGH : E  -1.5112376  F         0.0  G  -5.38248  H  4.61583  rms 0.00029
+  k 10^3.00-10^5.00 EF  : E  0.26298541  F     -0.1467  G       0.0  H      0.0  rms 0.045
+  k 10^3.50-10^5.50 EFGH: E  -1.4984751  F    -0.00105  G  -5.48549  H  4.59648  rms 2.5e-5
+  k 10^3.50-10^5.50 EGH : E  -1.5135846  F         0.0  G  -6.41299  H  4.75731  rms 0.0001
+  k 10^3.50-10^5.50 EF  : E -0.19617169  F     -0.1002  G       0.0  H      0.0  rms 0.033
+  k 10^4.00-10^6.00 EFGH: E  -1.5062676  F  -0.0005295  G  -6.22831  H  4.70966  rms 4.8e-6
+  k 10^4.00-10^6.00 EGH : E  -1.5144958  F         0.0  G  -7.22598  H  4.85388  rms 4.9e-5
+  k 10^4.00-10^6.00 EF  : E -0.56754858  F    -0.06661  G       0.0  H      0.0  rms 0.023
+c 0.95 Z 1 (rho = c^2/Z^2 - 1 = -0.0975), D(psi) 1.37245631043
+  k^1.5 delta at k = 1e3, 1e4, 1e5, 1e6: 1.48768243, 1.40671633, 1.3641567, 1.34494853
+  k 10^3.00-10^5.00 EFGH: E   1.3462821  F  -0.0009751  G  -2.08235  H  0.97952  rms 2.4e-5
+  k 10^3.00-10^5.00 EGH : E   1.3333732  F         0.0  G  -2.47001  H  1.06351  rms 9.3e-5
+  k 10^3.00-10^5.00 EF  : E   1.6597826  F     -0.0266  G       0.0  H      0.0  rms 0.007
+  k 10^3.50-10^5.50 EFGH: E   1.3376236  F  -0.0003485  G  -2.49773  H   1.0562  rms 8.0e-6
+  k 10^3.50-10^5.50 EGH : E   1.3326084  F         0.0  G  -2.80558  H  1.10959  rms 3.3e-5
+  k 10^3.50-10^5.50 EF  : E   1.5855675  F    -0.01906  G       0.0  H      0.0  rms 0.0057
+  k 10^4.00-10^6.00 EFGH: E   1.3358425  F  -0.0002295  G  -2.66715  H  1.08205  rms 3.4e-6
+  k 10^4.00-10^6.00 EGH : E   1.3322753  F         0.0  G  -3.09967  H  1.14457  rms 2.2e-5
+  k 10^4.00-10^6.00 EF  : E   1.5200479  F    -0.01312  G       0.0  H      0.0  rms 0.0043
+
+ladder check, exact 1s: 72- minus 96-function rows of k^1.5 delta at k = 1e3, 1e4, 1e5, 1e6: -1.53e-8, -1.55e-6, -0.000156, -0.0156
+72-function EFGH fit, k = 10^3.5-10^5.5: E 0.95847356  F -0.003321  G -1.57274  H 1.49332
+
+He+ (exact 1s, Z = 2) on helium's k grid, as a calibration of he_tail_model.py's forms (one electron).
+  true tail Int_K^inf delta dk: K = 1e4 2.66801, K = 3e4 1.47680 (rows integrated to 4.0e+7, then the EFGH fit on k = 4e4 to 4e7: E 127.5772 F -0.628; its part beyond 4.0e+7: 0.03656)
+  k^1.5 delta on the grid: 100 208.175, 200 198.182, 300 191.925, 500 183.940, 1000 173.386, 2000 163.606, 3000 158.370, 10000 145.213, 30000 136.274
+  k   100- 3000 EF    E   276.28 F  -14.80  rms  0.386  tail 1e4  2.2063 (fit - true -0.4617, -17.3 %)  tail 3e4  1.0860 (-26.5 %)
+  k   100- 3000 EFG   E   270.37 F  -14.11  rms  0.332  tail 1e4  2.2473 (fit - true -0.4207, -15.8 %)  tail 3e4  1.1178 (-24.3 %)
+  k   100- 3000 EGH   E   124.41 F    0.00  rms  0.217  tail 1e4  2.7428 (fit - true  0.0748,  2.8 %)  tail 3e4  1.5326 ( 3.8 %)
+  k   100- 3000 EGHI  E   118.40 F    0.00  rms  0.012  tail 1e4  2.6815 (fit - true  0.0135,  0.5 %)  tail 3e4  1.4876 ( 0.7 %)
+  k   100- 3000 EFGH  E   182.11 F   -5.59  rms  0.028  tail 1e4  2.5448 (fit - true -0.1232, -4.6 %)  tail 3e4  1.3671 (-7.4 %)
+  k   300-10000 EF    E   267.15 F  -13.44  rms  1.274  tail 1e4  2.3303 (fit - true -0.3378, -12.7 %)  tail 3e4  1.1749 (-20.4 %)
+  k   300-10000 EFG   E   228.50 F   -9.39  rms  0.315  tail 1e4  2.4942 (fit - true -0.1738, -6.5 %)  tail 3e4  1.3136 (-11.1 %)
+  k   300-10000 EGH   E   119.72 F    0.00  rms  0.117  tail 1e4  2.6878 (fit - true  0.0198,  0.7 %)  tail 3e4  1.4939 ( 1.2 %)
+  k   300-10000 EGHI  E   117.24 F    0.00  rms  0.004  tail 1e4  2.6710 (fit - true  0.0030,  0.1 %)  tail 3e4  1.4796 ( 0.2 %)
+  k   300-10000 EFGH  E   149.23 F   -2.56  rms  0.014  tail 1e4  2.6341 (fit - true -0.0339, -1.3 %)  tail 3e4  1.4441 (-2.2 %)
+  k   100-10000 EF    E   271.53 F  -14.00  rms  1.357  tail 1e4  2.2927 (fit - true -0.3753, -14.1 %)  tail 3e4  1.1461 (-22.4 %)
+  k   100-10000 EFG   E   250.84 F  -11.71  rms  0.814  tail 1e4  2.4035 (fit - true -0.2645, -9.9 %)  tail 3e4  1.2361 (-16.3 %)
+  k   100-10000 EGH   E   122.28 F    0.00  rms  0.400  tail 1e4  2.7134 (fit - true  0.0454,  1.7 %)  tail 3e4  1.5131 ( 2.5 %)
+  k   100-10000 EGHI  E   117.73 F    0.00  rms  0.026  tail 1e4  2.6744 (fit - true  0.0064,  0.2 %)  tail 3e4  1.4825 ( 0.4 %)
+  k   100-10000 EFGH  E   164.75 F   -3.89  rms  0.070  tail 1e4  2.6068 (fit - true -0.0612, -2.3 %)  tail 3e4  1.4186 (-3.9 %)
+  k   300-30000 EF    E   258.66 F  -12.19  rms  2.241  tail 1e4  2.4392 (fit - true -0.2288, -8.6 %)  tail 3e4  1.2536 (-15.1 %)
+  k   300-30000 EFG   E   214.92 F   -7.91  rms  0.574  tail 1e4  2.5649 (fit - true -0.1031, -3.9 %)  tail 3e4  1.3710 (-7.2 %)
+  k   300-30000 EGH   E   118.89 F    0.00  rms  0.166  tail 1e4  2.6783 (fit - true  0.0103,  0.4 %)  tail 3e4  1.4871 ( 0.7 %)
+  k   300-30000 EGHI  E   117.07 F    0.00  rms  0.009  tail 1e4  2.6697 (fit - true  0.0017,  0.1 %)  tail 3e4  1.4786 ( 0.1 %)
+  k   300-30000 EFGH  E   140.23 F   -1.77  rms  0.040  tail 1e4  2.6520 (fit - true -0.0160, -0.6 %)  tail 3e4  1.4604 (-1.1 %)
+  k  1000-30000 EF    E   246.47 F  -10.84  rms  1.384  tail 1e4  2.4998 (fit - true -0.1682, -6.3 %)  tail 3e4  1.3058 (-11.6 %)
+  k  1000-30000 EFG   E   196.10 F   -6.17  rms  0.224  tail 1e4  2.6011 (fit - true -0.0669, -2.5 %)  tail 3e4  1.4079 (-4.7 %)
+  k  1000-30000 EGH   E   117.92 F    0.00  rms  0.040  tail 1e4  2.6728 (fit - true  0.0048,  0.2 %)  tail 3e4  1.4818 ( 0.3 %)
+  k  1000-30000 EGHI  E   116.86 F    0.00  rms  0.001  tail 1e4  2.6690 (fit - true  0.0009,  0.0 %)  tail 3e4  1.4778 ( 0.1 %)
+  k  1000-30000 EFGH  E   129.88 F   -0.95  rms  0.004  tail 1e4  2.6616 (fit - true -0.0065, -0.2 %)  tail 3e4  1.4703 (-0.4 %)
+  k   100-30000 EF    E   265.20 F  -12.96  rms  2.520  tail 1e4  2.3978 (fit - true -0.2702, -10.1 %)  tail 3e4  1.2199 (-17.4 %)
+  k   100-30000 EFG   E   235.54 F   -9.90  rms  1.264  tail 1e4  2.5106 (fit - true -0.1574, -5.9 %)  tail 3e4  1.3191 (-10.7 %)
+  k   100-30000 EGH   E   120.83 F    0.00  rms  0.531  tail 1e4  2.6939 (fit - true  0.0259,  1.0 %)  tail 3e4  1.5001 ( 1.6 %)
+  k   100-30000 EGHI  E   117.42 F    0.00  rms  0.037  tail 1e4  2.6714 (fit - true  0.0034,  0.1 %)  tail 3e4  1.4803 ( 0.2 %)
+  k   100-30000 EFGH  E   154.73 F   -2.96  rms  0.126  tail 1e4  2.6356 (fit - true -0.0324, -1.2 %)  tail 3e4  1.4434 (-2.3 %)

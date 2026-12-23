@@ -1,0 +1,90 @@
+W3c run 10: what limits the steep half ladders near k = 10^5, and which large-k form the tail of P_L2 has (helium 2³S,
+blind; pointwise rows only, no integral over k, no value of E_L2). NOTES.md section 18.
+
+Input: the rows k P_N(k) of the three half ladders at psi omega 5 (he_pl2_ladder_output.txt: 'half', top exponent
+kappa_max = 5120; 'halfx', 20480; 'halfx2', 81920; each step multiplies kappa_max by 4) and psi's own A2, B, C, D
+(he_own_d_output.txt, run 9). No new quadrature or solve.
+
+1. The ladder error. The step between two ladders, Delta(k) = kP(next) - kP(this), is printed against sqrt(k), and the
+   ratio of the two steps. If each ladder's error is c0 sqrt(k)/kappa_max, Delta/sqrt(k) is the same at every k and
+   the ratio is 4.
+2. The rows extrapolated in 1/kappa_max: halfx2 + (halfx2 - halfx)/3, and with the measured ratio q instead of 4
+   (halfx2 + (halfx2 - halfx)/(q - 1), Aitken). Printed as k^1.5 delta, delta = kP - [A2 + B/sqrt k + (C ln k + D)/k].
+3. Least-squares fits of k^1.5 delta on the extrapolated rows, in windows of k, with five forms:
+      EF       E + F ln k                       (run 9's form)
+      EFG      E + F ln k + G/sqrt k            (run 9's second form)
+      EGH      E + (G + H ln k)/sqrt k          (F = 0: the one-electron form, hyd_e32.py)
+      EGHI     E + (G + H ln k)/sqrt k + I/k    (F = 0, one more order)
+      EFGH     E + F ln k + (G + H ln k)/sqrt k (F free)
+   and the tail each fit implies beyond K, Int_K^inf k^-1.5 [k^1.5 delta] dk
+      = 2 (E + F (ln K + 2))/sqrt K + (G + H (ln K + 1))/K + 2 I/(3 K^1.5),
+   at K = 10^4 and 3 x 10^4 (the k integral's part beyond K, before the factor 4/3 pi of E_L2), and each fit's value at
+   k = 3 x 10^4 and 10^5 against the extrapolated row there.
+Estimates; nothing here is proved.
+
+1. ladder steps at psi omega 5 (rows k P_N):
+         k   halfx - half   /sqrt k     halfx2 - halfx  /sqrt k     ratio
+          1  -9.4539e-10  -9.4539e-10  -2.1731e-10  -2.1731e-10   4.350
+         10   7.7785e-09   2.4598e-09   1.8280e-09   5.7806e-10   4.255
+        100   1.1182e-07   1.1182e-08   2.7015e-08   2.7015e-09   4.139
+        200   1.5066e-07   1.0653e-08   3.6410e-08   2.5746e-09   4.138
+        300   1.7989e-07   1.0386e-08   4.3481e-08   2.5104e-09   4.137
+        500   2.2563e-07   1.0090e-08   5.4541e-08   2.4391e-09   4.137
+       1000   3.0842e-07   9.7532e-09   7.4560e-08   2.3578e-09   4.137
+       2000   4.2429e-07   9.4874e-09   1.0257e-07   2.2935e-09   4.137
+       3000   5.1283e-07   9.3630e-09   1.2396e-07   2.2632e-09   4.137
+      10000   9.1063e-07   9.1063e-09   2.2002e-07   2.2002e-09   4.139
+      30000   1.5555e-06   8.9806e-09   3.7548e-07   2.1678e-09   4.143
+     100000   2.8208e-06   8.9201e-09   6.7958e-07   2.1490e-09   4.151
+     300000   4.8842e-06   8.9173e-09   1.1727e-06   2.1411e-09   4.165
+    1000000   8.9722e-06   8.9722e-09   2.1395e-06   2.1395e-09   4.194
+
+2. k^1.5 delta with psi's own A2, B, C, D (omega 5), on each ladder and extrapolated in 1/kappa_max:
+         k       half      halfx     halfx2   extrap(4)  extrap(q)
+          1    202.849    202.849    202.849    202.849    202.849
+         10    244.124    244.124    244.124    244.124    244.124
+        100    236.894    236.894    236.894    236.894    236.894
+        200    228.662    228.662    228.662    228.662    228.662
+        300    223.322    223.323    223.323    223.323    223.323
+        500    216.374    216.377    216.377    216.378    216.378
+       1000    207.015    207.025    207.027    207.028    207.028
+       2000    198.157    198.195    198.204    198.207    198.207
+       3000    193.288    193.372    193.393    193.399    193.399
+      10000    179.289    180.199    180.419    180.493    180.490
+      30000    156.855    164.938    166.889    167.539    167.509
+     100000     13.459    102.660    124.150    131.313    130.970
+     300000  -1080.310   -277.757    -85.056    -20.822    -24.167
+    1000000 -12761.315  -3789.165  -1649.701   -936.546   -979.787
+
+3. fits on the rows extrapolated with ratio 4; tails beyond K = 1e4 and 3e4 (k integral, before 4/3 pi), and each
+   fit's value at k = 3e4 and 1e5 (extrapolated rows there: 167.54 and 131.31):
+  k   100- 3000 (7 k) EF    E   297.00 F  -12.97 G       0.0 H      0.0 I         0  rms  0.298  tail 1e4  3.032  3e4  1.586  at 3e4  163.28  1e5  147.66
+  k   100- 3000 (7 k) EFG   E   299.43 F  -13.26 G     -12.5 H      0.0 I         0  rms  0.287  tail 1e4  3.015  3e4  1.573  at 3e4  162.69  1e5  146.76
+  k   100- 3000 (7 k) EGH   E   162.29 F    0.00 G    -575.1 H    286.5 I         0  rms  0.227  tail 1e4  3.481  3e4  1.963  at 3e4  176.03  1e5  170.91
+  k   100- 3000 (7 k) EGHI  E   156.02 F    0.00 G   -1445.1 H    430.1 I      2730  rms  0.020  tail 1e4  3.417  3e4  1.916  at 3e4  173.37  1e5  167.14
+  k   100- 3000 (7 k) EFGH  E   222.91 F   -5.87 G    -331.2 H    161.0 I         0  rms  0.021  tail 1e4  3.273  3e4  1.789  at 3e4  170.04  1e5  160.12
+  k   300-10000 (6 k) EF    E   292.54 F  -12.29 G       0.0 H      0.0 I         0  rms  0.808  tail 1e4  3.095  3e4  1.631  at 3e4  165.83  1e5  151.04
+  k   300-10000 (6 k) EFG   E   268.08 F   -9.73 G     189.7 H      0.0 I         0  rms  0.205  tail 1e4  3.199  3e4  1.719  at 3e4  168.86  1e5  156.65
+  k   300-10000 (6 k) EGH   E   155.52 F    0.00 G   -1023.3 H    384.7 I         0  rms  0.241  tail 1e4  3.401  3e4  1.907  at 3e4  172.51  1e5  166.29
+  k   300-10000 (6 k) EGHI  E   150.50 F    0.00 G   -2533.2 H    593.2 I      7128  rms  0.047  tail 1e4  3.367  3e4  1.878  at 3e4  171.41  1e5  164.15
+  k   300-10000 (6 k) EFGH  E   216.62 F   -5.29 G    -374.8 H    177.8 I         0  rms  0.010  tail 1e4  3.290  3e4  1.804  at 3e4  170.47  1e5  160.97
+  k   100-10000 (8 k) EF    E   294.33 F  -12.52 G       0.0 H      0.0 I         0  rms  0.784  tail 1e4  3.080  3e4  1.620  at 3e4  165.29  1e5  150.22
+  k   100-10000 (8 k) EFG   E   285.07 F  -11.49 G      54.3 H      0.0 I         0  rms  0.615  tail 1e4  3.130  3e4  1.660  at 3e4  166.89  1e5  152.91
+  k   100-10000 (8 k) EGH   E   159.08 F    0.00 G    -684.2 H    316.5 I         0  rms  0.564  tail 1e4  3.436  3e4  1.933  at 3e4  173.97  1e5  168.44
+  k   100-10000 (8 k) EGHI  E   152.78 F    0.00 G   -1853.0 H    498.9 I      3968  rms  0.117  tail 1e4  3.382  3e4  1.891  at 3e4  171.91  1e5  165.13
+  k   100-10000 (8 k) EFGH  E   219.82 F   -5.57 G    -342.9 H    167.2 I         0  rms  0.023  tail 1e4  3.284  3e4  1.798  at 3e4  170.37  1e5  160.69
+  k   300-30000 (7 k) EF    E   290.65 F  -12.01 G       0.0 H      0.0 I         0  rms  0.860  tail 1e4  3.119  3e4  1.649  at 3e4  166.80  1e5  152.33
+  k   300-30000 (7 k) EFG   E   274.35 F  -10.42 G     146.5 H      0.0 I         0  rms  0.297  tail 1e4  3.166  3e4  1.692  at 3e4  167.81  1e5  154.89
+  k   300-30000 (7 k) EGH   E   148.56 F    0.00 G   -1532.7 H    493.6 I         0  rms  1.072  tail 1e4  3.322  3e4  1.850  at 3e4  169.09  1e5  161.68
+  k   300-30000 (7 k) EGHI  E   138.57 F    0.00 G   -5534.6 H   1021.7 I     20412  rms  0.564  tail 1e4  3.275  3e4  1.803  at 3e4  168.11  1e5  158.47
+  k   300-30000 (7 k) EFGH  E   285.05 F  -11.30 G     297.1 H    -43.4 I         0  rms  0.285  tail 1e4  3.154  3e4  1.679  at 3e4  167.73  1e5  154.36
+  k  1000-30000 (5 k) EF    E   285.64 F  -11.46 G       0.0 H      0.0 I         0  rms  0.401  tail 1e4  3.144  3e4  1.670  at 3e4  167.54  1e5  153.75
+  k  1000-30000 (5 k) EFG   E   276.89 F  -10.65 G     110.4 H      0.0 I         0  rms  0.324  tail 1e4  3.162  3e4  1.688  at 3e4  167.78  1e5  154.67
+  k  1000-30000 (5 k) EGH   E   142.82 F    0.00 G   -2824.1 H    701.1 I         0  rms  0.766  tail 1e4  3.290  3e4  1.819  at 3e4  168.25  1e5  159.42
+  k  1000-30000 (5 k) EGHI  E   123.15 F    0.00 G  -14623.8 H   2118.2 I     83655  rms  0.166  tail 1e4  3.219  3e4  1.744  at 3e4  167.58  1e5  154.86
+  k  1000-30000 (5 k) EFGH  E   369.94 F  -17.99 G    2250.4 H   -502.5 I         0  rms  0.077  tail 1e4  3.077  3e4  1.600  at 3e4  167.55  1e5  151.63
+  k   100-30000 (9 k) EF    E   292.76 F  -12.26 G       0.0 H      0.0 I         0  rms  0.916  tail 1e4  3.106  3e4  1.638  at 3e4  166.37  1e5  151.61
+  k   100-30000 (9 k) EFG   E   283.25 F  -11.28 G      63.4 H      0.0 I         0  rms  0.592  tail 1e4  3.143  3e4  1.670  at 3e4  167.34  1e5  153.60
+  k   100-30000 (9 k) EGH   E   153.43 F    0.00 G    -901.2 H    374.2 I         0  rms  1.549  tail 1e4  3.361  3e4  1.883  at 3e4  170.50  1e5  164.21
+  k   100-30000 (9 k) EGHI  E   144.70 F    0.00 G   -3039.7 H    693.1 I      7718  rms  0.746  tail 1e4  3.303  3e4  1.832  at 3e4  168.66  1e5  160.40
+  k   100-30000 (9 k) EFGH  E   252.55 F   -8.64 G    -183.3 H     92.5 I         0  rms  0.350  tail 1e4  3.190  3e4  1.717  at 3e4  167.93  1e5  155.87

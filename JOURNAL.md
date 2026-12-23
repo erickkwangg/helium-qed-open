@@ -4025,3 +4025,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The steeper bases follow the integrand a little further, to k ≈ 3 × 10⁴ to 5 × 10⁴, with less gain from the second than from the first. Their tail fits spread just as much: 2.5 to 3.5 beyond 10⁴. So steepness has stopped helping, and something else limits the basis near k = 10⁵. A basis must reach about k = 10⁶ before the tail is small.
 - Next: find what limits the basis near k = 10⁵ (its density at the top, or its partner functions), or derive the next coefficient of the tail, judged with D(ψ) fixed; then the k grid; then rule HE-E2, pushed before any integral over k, and E_L2(2³S).
 - Status: in progress
+
+## 2026-12-23 11:24 UTC — W3c Blind check of W3 (run 10)
+- Did: Run 10 (GitHub Actions run 51312363787; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (1d37e73), so nothing to fix.
+  - **Blind to the lead**, like runs 5 to 9. My first command again ran `git log` before `print_entry.py`. I also printed the end of the journal before listing its headings. Both showed only W3c's own work (`helium/checks/w3c/NOTES.md` section 0).
+  - Run 9 fitted the next large-k terms of the helium integrand with a ln k/k^(3/2) term. Its estimate of the integral's tail beyond k = 10⁴ then spread by ±0.25. I tested whether that term exists at all, on the one-electron model, which can be computed far out (`hyd_e32.py`).
+  - Calibrated the fit forms on He⁺, where the exact answer is known, using helium's own k values and windows.
+  - Compared run 9's three steep bases with each other, to see how their error grows with k (`he_tail_model.py`). No new helium computation.
+  - Formed no value of E_L2 and no integral of helium rows over k.
+- Found: (estimates)
+  - **One electron has no ln k/k^(3/2) term.** For the exact hydrogen state and four trial functions that are not eigenstates, its coefficient is below 6 × 10⁻⁴ on k = 10⁴ to 10⁶. It shrinks as the fit window moves up. The next terms are (G + H ln k)/k².
+  - **Run 9's fit form invents one.** On He⁺, at helium's k values, the form E + F ln k gives F = −11 to −15, as it does on helium. Its tail beyond k = 10⁴ is then 6 to 17 % too low. The form without F, but with the next terms, gets the tail within 0.5 %.
+  - **What limits the steep bases.** Each one's error grows like √k and shrinks in proportion to its steepest exponent: the gaps between successive bases are in the ratio 4.14 at every k from 100 to 10⁶. So the rows can be extrapolated to an infinitely steep basis. Beyond about k = 10⁵ a second error remains, which steepness does not fix.
+  - **The helium tail.** If helium has no ln k/k^(3/2) term either, the tail beyond 10⁴ at ω = 5 is 3.37 to 3.42 (±0.03 between windows). That is expected from a power-counting argument, not yet derived. Run 9's form gives 3.03 to 3.10 on the same rows, so E_L2 would move by about 0.13.
+  - Tests: the fast set passed (1144 passed, 6 skipped, in four shards, without W3's own test files). The new `tests/test_w3c_tail.py` passed in full: 10 tests, about 13 s.
+  - My mistakes: (1) The two slips at the start. (2) A test bound I first wrote from a rough reading of the rows (a ratio under 1.25) would have failed at 1.25 to 1.26. I fixed it before the first run, and a sentence in the notes that used the same rough reading. (3) My first formula for one term of the tail was wrong: the I/k term integrates to 2I/(3K^(3/2)), and I had written I/(2K^(3/2)). The new test that integrates the form numerically caught it before any commit. Fixing it moved the helium tails by at most 0.014, and the conclusions did not change.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: show whether helium has a ln k/k^(3/2) term (derive it, or test the helium code on two independent electrons); find the second basis error near k = 10⁵; the k grid; then rule HE-E2, pushed before any integral over k, and E_L2(2³S). **For the owner:** the workflow-prompt line proposed in runs 3 to 9 ("first run `print_entry.py`") would have prevented this run's slips too. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

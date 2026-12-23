@@ -240,6 +240,25 @@ entries, `CLAIMS.md` (run 9 adds no claim), W3's transcripts, the `notes` of W3'
 **Decision for run 9.** Blind, like runs 5 to 8. It derives ψ's own D for two electrons and evaluates it on the helium ψ
 (section 17). It forms no value of E_L2 and no integral of P_L2 over k.
 
+### Run 10 (2026-12-23, start 10:44 UTC): the same slip as runs 5 to 9, nothing of the lead's seen
+
+Run 10's first command was `date -u; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 7 to 9 and W3c's log lines. The second slip: `wc -l` of five top-level files,
+then `tail -c 15000 JOURNAL.md` before the journal's headings were listed. That printed only W3c entries: the end of run
+5's and runs 6 to 9 in full, no W3 or W3b entry. From there on the rule was kept: `print_entry.py W3c`; this file's
+section 0 (run 9), sections 1 to 5 and 17; W3c's own code and outputs (`he_pl2_ladder.py` and its output's headers,
+`he_own_d.py`'s row reader, table and fits, the fits in `he_own_d_output.txt`, `hyd_pl2.py`, `hyd_cusp.py`,
+`hyd_cusp_d.py` and its output, `hyd_own_d.py`'s D functions, `hyd_pl2_output.txt`, `hyd_d2_output.txt`); R3c's `po.py`
+docstring and `po_set`, `lk_he.py`'s ladder lists; `he_pl2.quad_I`; `tools/test_shards.py`. The fast tests ran on the shard
+lists with `tests/test_w3_*` removed by `grep -v`; the lists were not printed. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (run 10 adds no claim), W3's transcripts,
+the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 10.** Blind, like runs 5 to 9. It tests the large-k form of P_L2's tail on the one-electron model and
+on run 9's rows, and finds what limits the ladders (section 18). It forms no value of E_L2 and no integral of helium rows
+over k. As a calibration it integrates the remainder δ of He⁺'s exact rows beyond K = 10⁴. That is one electron, and
+He⁺'s E_L2 has been on record since run 1 (rule H-E2).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -1091,3 +1110,70 @@ bases. Nothing is proved.
   with A₂(ψ), B(ψ), C(ψ) and this section's D(ψ) subtracted; the tail from fits of E and F below K; u from the windows,
   the ladders and ψ's ω. Then E_L2(2³S). (4) E_L3 and E_L1 will need the same test, whether their D follows ψ's local
   error, before their rules.
+
+## 18. Run 10: no ln k/k^(3/2) term in the one-electron tail, the tail forms calibrated on He⁺, and the ladders' error law (blind; no integral of helium rows over k, no value of E_L2)
+
+Code `hyd_e32.py` (output `hyd_e32_output.txt`) and `he_tail_model.py` (output `he_tail_model_output.txt`), tests
+`tests/test_w3c_tail.py` (10, about 20 s). Blind to the lead (section 0). Everything here is an estimate; nothing is
+proved. k^1.5 δ is as in section 17: δ = kP − [A₂(ψ) + B(ψ)/√k + (C(ψ) ln k + D(ψ))/k], with ψ's own constants.
+
+- **The question.** Run 9 fitted the helium rows' next terms as k^1.5 δ = E + F ln k and found F ≈ −12 at ω = 5, with a
+  tail beyond K = 10⁴ of 2.8 to 3.3 (±0.25 between fits). Does the large-k form have a ln k/k^(3/2) term at all?
+- **One electron: no.** Run 7's model (ψ = e^(−cr) in −Z/r; 96-function ladder; 60 digits), with ψ's own A, B, C and run
+  8's exact D(ψ). The fit E + F ln k + (G + H ln k)/√k (called EFGH) gives, for the exact 1s state, |F| = 0.0015, 0.0005
+  and 0.0003 on k = 10³ to 10⁵, 10^3.5 to 10^5.5 and 10⁴ to 10⁶. Four trial functions that are not eigenstates
+  (c/Z = 1.01, 0.99, 1.1, 0.95) give the same: |F| ≤ 0.003, falling as the window moves up. E, from 10⁴ to 10⁶, is 0.917
+  (exact), 0.784, 1.032, −1.506 and 1.336. So F = 0 for exact and trial states alike, and the next terms of kP are
+  (G + H ln k)/k² (H = 1.87 at the exact state, 4.7 at c = 1.1). Run 9's form E + F ln k leaves those out. It returns a
+  spurious F (−0.013 to −0.15) and an E far off (1.26 to 1.54 for the exact state).
+- **Why helium should have F = 0 too** (an argument, not yet code). A ln k at a half-integer power of 1/k can only come
+  from the region near a nucleus, from the Coulomb potential there. The energy, the next terms of ψ near the nucleus, the
+  Breit part of δj and the other electron enter that region without a logarithm. One Coulomb exchange gives C ln k/k. Two
+  exchanges are the only source of ln k/k^(3/2), and that term has the same form for helium as for one electron, times ψ's
+  amplitude at the nucleus. In one electron it vanishes for all five values of c tried, so it should vanish for helium
+  too. A rule may use this only once it is derived, or tested on the helium code with a product state and λ = 0 (then
+  F = 0 exactly).
+- **Calibration on He⁺** (`hyd_e32.hep_calibration`). He⁺ (exact 1s, Z = 2) on helium's own k grid (100 to 3 × 10⁴) and
+  windows. Each form's tail beyond K is compared with the true tail: the rows integrated by Gauss-Legendre in ln k to
+  4 × 10⁷, plus the EFGH fit's part beyond (0.037). The true tail is 2.668 at K = 10⁴ and 1.477 at 3 × 10⁴. Then:
+  - Run 9's form E + F ln k (EF) gives F = −11 to −15, as on helium, and a tail at 10⁴ that is 6 to 17 % too low.
+  - E + (G + H ln k)/√k + I/k (F = 0; EGHI) gets the tail within 0.5 % in every window, and within 0.1 % on the windows
+    that start at k = 300 or above.
+  - EGH, without the I/k term, is within 0.2 to 2.8 %.
+  - EFGH, with F free, gives F = −1 to −5.6 and a tail 0.2 to 4.6 % too low.
+
+  He⁺'s k^1.5 δ (208 at k = 100 down to 136 at 3 × 10⁴) runs close to helium's (237 down to 167).
+- **The ladders' error law** (`he_tail_model.py`, part 1; run 9's rows, nothing new computed). The step between two
+  successive half ladders, Δ(k) = kP(next) − kP(this), grows almost as √k from k = 100 to 10⁶. Δ/√k is 1.12 × 10⁻⁸ at k
+  = 100 and 8.9 to 9.1 × 10⁻⁹ from 10⁴ to 10⁶ (half to halfx); 2.7 × 10⁻⁹ at 100 and 2.14 to 2.20 × 10⁻⁹ from 10⁴ on
+  (halfx to halfx2). From k = 100 to 10⁶ the two steps are in the ratio 4.14 (4.137 to 4.19), the ratio of the top
+  exponents. So each ladder's error is about c₀√k/κ_max, with c₀ ≈ 6 × 10⁻⁵, and the rows can be extrapolated in
+  1/κ_max: halfx2 + (halfx2 − halfx)/3. That moves k^1.5 δ by 0.07 at 10⁴ and 0.65 at 3 × 10⁴. A plausible cause, not
+  tested: the adjoint solution, (E − H − k)⁻¹ δjψ, tends to a constant times r̂₁ at the nucleus (δjψ goes as r̂₁/r₁²
+  there). Basis functions x₁r₁^a e^(−κr₁) with a ≥ 0 cannot follow that below r₁ ≈ 1/κ_max.
+- **A second basis error, which sets in near 10⁵.** The extrapolated rows still fall away: k^1.5 δ = 131 at 10⁵, −21 at
+  3 × 10⁵ and −937 at 10⁶. If the true values are near 150, kP is about 10⁻⁶ too low from 3 × 10⁵ on. This error does not
+  depend on κ_max, which is why `halfx2` gained so little over `halfx` at 10⁵. Candidates for the next run: the partner
+  degree, the x pairs, or vector functions x₁/r₁ (a = −1), which a constant times r̂₁ at the nucleus needs. Another sign:
+  the A₂ limit's deficit falls only 3.3 and 2.5 times per step, not 4.
+- **The helium tail with F = 0** (`he_tail_model.py`, part 3; ω = 5, rows extrapolated in 1/κ_max). The tail beyond
+  K = 10⁴, in the k integral before the factor 4/3π:
+
+  | form | windows inside 10⁴ | windows that reach 3 × 10⁴ |
+  |---|---|---|
+  | EF (run 9's) | 3.03 to 3.10 | 3.11 to 3.14 |
+  | EGH (F = 0) | 3.40 to 3.48 | 3.29 to 3.36 |
+  | EGHI (F = 0) | 3.37 to 3.42 | 3.22 to 3.30 |
+  | EFGH (F free) | 3.27 to 3.29 | 3.08 to 3.19 |
+
+  The He⁺ calibration makes EGHI, on windows inside 10⁴, the reliable form. Its spread there is ±0.03, against run 9's
+  ±0.25. The windows that reach 3 × 10⁴ give lower tails, as the second basis error would make them. If F = 0 holds for
+  helium, the tail beyond 10⁴ at ω = 5 is 3.37 to 3.42. That is about 0.3 above the EF form's value on the same rows, or
+  0.13 in E_L2.
+- **Consequence for rule HE-E2.** The tail beyond K: EGHI (F = 0) on rows extrapolated in 1/κ_max, on windows inside
+  10⁴. Its u: the spread of the windows; the He⁺ calibration's bias (0.0 to 0.5 %); the second basis error's effect
+  inside 10⁴; and ψ's ω. The rule must state F = 0 as an assumption until it is derived.
+- **Next (blind runs).** (1) F = 0 for two electrons: derive the two-exchange term near the nucleus, or test on
+  `he_pl2.py` with a product state and λ = 0 on the same ladders. (2) Find the second basis error (partner degree, x
+  pairs, x₁/r₁ functions), judged by the extrapolated rows at 10⁵ to 10⁶. (3) The k grid. (4) Rule HE-E2, pushed before
+  any integral of helium rows over k, then E_L2(2³S).
