@@ -114,6 +114,29 @@ def test_quadrature_matches_the_exact_table():
     assert worst < 1e-16
 
 
+def test_exact_kernel_r12_minus_3_matches_the_quadrature():
+    """k3_exact (rational, by the ordered integrals W) against the 80-digit quadrature, steep exponents included."""
+    mp.mp.dps = he_pl2.DPS
+    worst = mp.mpf(0)
+    for A, B, cases in [("33/10", "33/10", [(-1, -1), (2, -1)]), ("5", "8/5", [(0, 0)]),
+                        ("5125/2", "8/5", [(1, 5)]), ("8/5", "2565/2", [(-1, 3)])]:
+        for i, j in cases:
+            ex = he_pl2._mpf(he_pl2.k3_exact(i, j, A, B))
+            worst = max(worst, abs(he_pl2.quad_I(i, j, -3, 2, A, B) / ex - 1))
+    assert worst < 1e-30
+
+
+def test_exact_r12_minus_2_integrals_match_the_quadrature():
+    """r2_exact (a rational plus rationals times ln A, ln B) against the 80-digit quadrature, steep and near-equal exponents."""
+    mp.mp.dps = he_pl2.DPS
+    worst = mp.mpf(0)
+    for A, B, cases in [("33/10", "33/10", [(-1, -1), (2, 1)]), ("5", "8/5", [(0, 0), (-1, 3)]),
+                        ("5125/2", "8/5", [(2, -1)]), ("41/10", "33/10", [(1, 5)])]:
+        for i, j in cases:
+            worst = max(worst, abs(he_pl2.quad_I(i, j, -2, 0, A, B) / he_pl2.r2_exact(i, j, A, B) - 1))
+    assert worst < 1e-30
+
+
 def test_quadrature_of_a_logarithmic_case_with_equal_exponents():
     """I(0, 0, -2; a, a) / pi^2 = 4 * 3! / a^4 * Int_-1^1 x (1 - x) (-ln|t|) dt, x = (1 + t)/2, and with equal exponents the
     t integral is elementary: 2 * (1/4) * Int_0^1 (1 - t^2)(-ln t) dt = (1/2)(1 - 1/9). Tests the quadrature of the

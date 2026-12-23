@@ -7,6 +7,7 @@ Steps: (1) a pass with the quadrature stubbed out lists the distinct non-standar
 P_L2,N(k) solved at the k below in arb.
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl2_steep.py OMEGA_PSI OMEGA LABEL [WORKERS]
+      python helium/checks/w3c/he_pl2_steep.py fit OUTPUT_FILE       (the B2 diagnostic of run 5 on stored rows)
 """
 import multiprocessing as mpc
 import os
@@ -76,5 +77,27 @@ def main(om_psi, om, label, workers=4):
     print("total seconds", round(time.time() - t0, 1))
 
 
+
+
+def fit_b2(path):
+    """Run 5's diagnostic, from a stored output: k P = A + B / sqrt(k) + (C2 ln k + D)/k solved for A, B, D on three k of a
+    window, with C2 fixed at YPP18 appendix B's value; B against appendix B's B2. Prints one line per window."""
+    import re
+    mp.mp.dps = 30
+    t = open(path).read()
+    kp = {mp.mpf(k): mp.mpf(v) for k, v in re.findall(r"k (\d+)\s+kP (\S+)", t)}
+    B2 = mp.mpf(re.search(r"B2 (\S+)", t).group(1))
+    C2 = mp.mpf(re.search(r"C2 (\S+)", t).group(1))
+    for ks in ([100, 1000, 10000], [1000, 3000, 10000], [3000, 10000, 30000], [1000, 10000, 100000]):
+        ks = [mp.mpf(k) for k in ks]
+        M = mp.matrix([[1, 1 / mp.sqrt(k), 1 / k] for k in ks])
+        A, B, D = mp.lu_solve(M, mp.matrix([kp[k] - C2 * mp.log(k) / k for k in ks]))
+        print("fit k =", [int(k) for k in ks], " A", mp.nstr(A, 8), " B", mp.nstr(B, 8), " B/B2", mp.nstr(B / B2, 6),
+              " D", mp.nstr(D, 5))
+
+
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 4)
+    if sys.argv[1] == "fit":
+        fit_b2(sys.argv[2])
+    else:
+        main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 4)

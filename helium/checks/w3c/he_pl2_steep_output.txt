@@ -1,0 +1,25 @@
+W3c run 5: P_L2(k) of helium 2³S on R3c's steep basis T1 (lk_he.basis_lk, omega 5: psi's pair in both orders plus
+steep pairs (kappa, 4/5), (kappa, 5/2), kappa = 10, 40, 160, 640, 2560), psi on (5/2, 4/5) to omega 5. Made by
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl2_steep.py 5 5 T1 4 (with k3_exact and r2_exact in place), then
+python helium/checks/w3c/he_pl2_steep.py fit <this file> for the last four lines. Pointwise estimates; no integral
+over k. A2N is the basis's own limit of k P, not the true A2. B2, C2: YPP18 appendix B with this psi's delta averages.
+
+basis T1 omega 5 N 272; psi omega 5 (56 functions) E -2.175227995686597; 1411 non-standard integrals in 221.3 s on 4 workers
+P(0): identity 5.974622373109873  basis 5.974569907084325
+4pi<d(r1)+d(r2)> 33.1848972891486  B2 -187.722127249  C2 132.739589157
+A2N = lim kP 42.56323016168395
+k 1  kP 4.385001873539525  (kP - A2N) sqrt(k) -38.17822829
+k 10  kP 16.27006440631053  (kP - A2N) sqrt(k) -83.14629068
+k 100  kP 29.73422332732947  (kP - A2N) sqrt(k) -128.2900683
+k 1000  kP 37.61892651385918  (kP - A2N) sqrt(k) -156.3526097
+k 3000  kP 39.59135500703915  (kP - A2N) sqrt(k) -162.7763060
+k 10000  kP 40.91751157581944  (kP - A2N) sqrt(k) -164.5718586
+k 30000  kP 41.63363323052366  (kP - A2N) sqrt(k) -161.0109115
+k 100000  kP 42.09020420535196  (kP - A2N) sqrt(k) -149.5839414
+k 300000  kP 42.32765002214270  (kP - A2N) sqrt(k) -129.0325565
+k 1000000  kP 42.47053029403407  (kP - A2N) sqrt(k) -92.69986765
+total seconds 248.7
+fit k = [100, 1000, 10000]  A 42.681265  B -188.37905  B/B2 1.0035  D -22.202
+fit k = [1000, 3000, 10000]  A 42.673951  B -187.41647  B/B2 0.998372  D -45.328
+fit k = [3000, 10000, 30000]  A 42.665746  B -186.14652  B/B2 0.991607  D -90.271
+fit k = [1000, 10000, 100000]  A 42.664343  B -186.15173  B/B2 0.991634  D -75.714

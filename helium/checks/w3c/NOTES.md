@@ -654,14 +654,30 @@ Code `he_pl2.py` (formulas in its docstring), output `he_pl2_output.txt`, tests 
   At k ≤ 16 the rows converge (P_L2(1) moves by 8 × 10⁻⁵ from ω = 5 to 6). At large k they cannot: with no steep
   functions the basis's own limit k P_L2,N → aᵀS⁻¹b/⟨ψ|ψ⟩ grows with ω (31.7, 33.3, 34.5 for ω = 4, 5, 6), as R3c found for
   ln k₀. The large-k region needs R3c's steep ladders.
+- **A steep basis, at the end of run 5** (`he_pl2_steep.py`, output `he_pl2_steep_output.txt`). This is R3c's T1 at ω = 5
+  (N = 272: ψ's pair in both orders plus steep pairs with κ = 10 to 2560), with ψ to ω = 5 and the closed forms below in
+  place. The 1 411 remaining quadratures took 221 s on four cores. The basis solve at k = 0 is 5.2 × 10⁻⁵ from the
+  identity. With C₂ fixed at appendix B's value, a fit of k P = A + B/√k + (C₂ ln k + D)/k through three k of a window
+  gives B/B₂ = 1.0035, 0.9984, 0.9916 and 0.9916 for windows from 10²–10⁴ to 10³–10⁵, against appendix B's
+  B₂ = −√2 Z² 4π⟨δ³(r₁) + δ³(r₂)⟩ = −187.72 for this ψ. **So the rows follow appendix B's B₂ for helium to within 1 %.**
+  The fitted A is 42.66 to 42.68, above the basis's own limit 42.563, and D scatters from −90 to −22. So this basis cannot
+  give A₂ or D₂ to the accuracy a rule needs: A₂ must come from its formula, and D₂ from appendix B. These are pointwise
+  diagnostics. No integral over k was formed.
 - **Large-k constants available now** (YPP18 appendix B, our averages): A₂ is the true limit; B₂ = −√2 Z² 4π⟨δ³(r₁) + δ³(r₂)⟩
   and C₂ = (Z³/2) 4π⟨δ³(r₁) + δ³(r₂)⟩, with 4π⟨δ³(r₁) + δ³(r₂)⟩ = 33.1841710 (ω = 7) on the largest ψ here. D₂ needs ⟨X₁⟩ (with
   YPP18's regularized ⟨1/r₁³⟩), the tensor term (Z/4)⟨B^{ij}(3r₁ⁱr₁ʲ − δⁱʲr₁²)/r₁⁵⟩, (Z/2)⟨r⃗₁·r⃗/(r₁³r³)⟩ and the
   δ³(r₁) averages with 1/r₂ and p₂²: not computed yet.
-- **What stopped run 5.** One quadrature at 80 digits takes 0.1 to 0.5 s for steep exponents, and a steep basis needs
-  thousands of distinct ones: too slow for a run. **Next (blind runs):** (1) closed forms for the three non-standard
-  kinds. The (r₁² − r₂²)²/r³ kernel is rational: in the variable s the powers are all ≤ −3, so no logarithm appears. The
-  r₁₂⁻² integrals are a rational plus rationals times logarithms (powers ≤ −2 of s, elementary). The r₁⁻² ones have the same
-  structure in the other variable. Test each against the quadrature here. (2) P_L2 on R3c's steep ladders (`lk_he.basis_lk`,
-  labels T1, T1d), with the k = 0 identity as a guard and B₂ and C₂ checked against the rows. (3) D₂ from appendix B with our
-  own averages, checked against a fit of the rows. (4) Rule HE-E2 for E_L2(2³S), pushed before any integral over k exists.
+- **Speed.** One quadrature at 80 digits takes 0.1 to 0.5 s for steep exponents, and a steep basis needs thousands of
+  distinct ones. A steep basis of 272 functions (R3c's T1 at ω = 5) needs 9 166 distinct
+  non-standard integrals: 4 826 of the (r₁² − r₂²)²/r³ kernel, 2 929 with r₁₂⁻², 1 411 with r₁⁻² or r₂⁻² (counted with the
+  quadrature stubbed out; the rest of the build then takes 8 s). **Done at the end of run 5:** two of the three kinds in closed form. The
+  kernel, `k3_exact`, is rational: Sack's monopole with n = −1 and the ordered integrals W of S7. The r₁₂⁻² integrals,
+  `r2_exact`, are a rational plus rationals times ln A and ln B: the ln|r₁ − r₂| part by u = r₁ − r₂ and
+  ∫uˡ ln u e^(−au) du = l!/a^(l+1) (H_l − γ − ln a), the ln(r₁ + r₂) part by ρ and s = B + (A − B)x, where every power of
+  s is ≤ −2; Euler's γ cancels. Both agree with the quadrature to 1 × 10⁻⁴¹, or to all 40 digits compared, steep and
+  near-equal exponents included (tests), and `integral` uses them for i, j ≥ −1. The two routes are independent, so this
+  also checks the quadrature. **Next (blind runs):** (1) the third kind (r₁⁻² or r₂⁻²) in closed form, or kept on the
+  quadrature: 1 411 integrals for T1 at ω = 5, 221 s on four cores. (2) A₂ from its formula (appendix B) and D₂ for 2³S from appendix B with
+  our own averages: the regularized ⟨1/r₁³⟩ inside ⟨X₁⟩, the tensor term, (Z/2)⟨r⃗₁·r⃗/(r₁³r³)⟩ and the δ³(r₁) averages.
+  Check both against fits of the rows on denser ladders (T1d) and larger ω, with B₂ and C₂ fixed. (3) Rule HE-E2 for
+  E_L2(2³S), pushed before any integral over k exists.

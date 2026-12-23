@@ -33,7 +33,9 @@ r1 = rho (1 + t)/2, r2 = rho (1 - t)/2 with the rho integral done exactly:
     x = (1 + t)/2, p = i + 1, q = j + 1, n = k + 2, N = i + j + k + 2e + 5, s = A x + B (1 - x),
     m_n(t) = (1 - |t|^n) / n  (n != 0),   m_0(t) = -ln|t|.
 
-`quad_I` evaluates it with mpmath (tanh-sinh at 80 digits, up to 10 levels) on the two halves t < 0 and t > 0, each
+The kernel Dl^2 / r^3 itself (e = 2, k = -3, i, j >= -1) is rational: `k3_exact`; the r^-2 integrals with i, j >= -1
+are a rational plus rationals times ln A and ln B: `r2_exact` (both added in run 5 after the rows of he_pl2_output.txt
+were made; they agree with the quadrature to 1e-41 and to all 40 digits compared). `quad_I` evaluates the rest with mpmath (tanh-sinh at 80 digits, up to 10 levels) on the two halves t < 0 and t > 0, each
 in the distance z = (1 - |t|)/2 to its end, so that m_n and x, 1 - x are computed without cancellation near t = -1, 1
 (log1p, expm1); for steep exponents each half is split at z = 10^-m / 2, m = 1..8, where s^(-N-1) peaks. The tests compare it with the exact table wherever
 both apply, steep exponents included. Every number this file prints is an estimate on a finite basis.
@@ -120,6 +122,90 @@ def quad_I(i, j, k, e, A, B):
 
 
 @lru_cache(maxsize=None)
+def _W(a, b, al, be):
+    """W(a, b) = Int_0^inf r2^b e^(-be r2) Int_r2^inf r1^a e^(-al r1) dr1 dr2 (exact; recurrence of integrals.py)."""
+    s_ = al + be
+    if a == 0:
+        return Q(math.factorial(b)) / (al * s_ ** (b + 1))
+    return (Q(math.factorial(a + b)) / s_ ** (a + b + 1) + a * _W(a - 1, b, al, be)) / al
+
+
+def k3_exact(i, j, A, B):
+    """I_2(i, j, -3) / pi^2 = Int r1^i r2^j (r1^2 - r2^2)^2 / r^3 e^(-A r1 - B r2) / pi^2 for i, j >= -1, exactly:
+    8 Int Int r1^p r2^q [(r1 + r2)^2 |r1 - r2| - (r1 - r2)^2 (r1 + r2)] e^(...) dr1 dr2 (Sack's monopole with n = -1),
+    p = i + 1, q = j + 1; the |r1 - r2| parts by the ordered integrals W, the rest by factorials. Rational."""
+    al = Q(Fraction(A).numerator, Fraction(A).denominator)
+    be = Q(Fraction(B).numerator, Fraction(B).denominator)
+    p, q = i + 1, j + 1
+
+    def G(n, x):
+        return Q(math.factorial(n)) / x ** (n + 1)
+
+    def J1(a, b):           # Int Int r1^a r2^b |r1 - r2| e^(...)
+        return _W(a + 1, b, al, be) - _W(a, b + 1, al, be) + _W(b + 1, a, be, al) - _W(b, a + 1, be, al)
+    t1 = J1(p + 2, q) + 2 * J1(p + 1, q + 1) + J1(p, q + 2)
+    t2 = G(p + 3, al) * G(q, be) - G(p + 2, al) * G(q + 1, be) - G(p + 1, al) * G(q + 2, be) + G(p, al) * G(q + 3, be)
+    return 8 * (t1 - t2)
+
+
+def r2_exact(i, j, A, B, dps=200):
+    """I(i, j, -2) / pi^2 = Int r1^i r2^j r^-2 e^(-A r1 - B r2) / pi^2 for i, j >= -1, in closed form:
+    8 Int Int r1^p r2^q [ln(r1 + r2) - ln|r1 - r2|] e^(...) dr1 dr2 (Sack's monopole, n -> 0), p = i + 1, q = j + 1.
+    ln|r1 - r2|: r1 = r2 + u (and the mirror), Int u^l ln u e^(-a u) du = l!/a^(l+1) (H_l - gamma - ln a).
+    ln(r1 + r2): r1 = rho x, r2 = rho (1 - x), the rho integral exact, then x -> s = B + (A - B) x, where every power of
+    s is <= -2, so the s integral is elementary. Euler's gamma cancels between the two. The result is a rational plus
+    rationals times ln A and ln B; the rationals are exact (fmpq) and only the final sum is taken at `dps` digits."""
+    al = Q(Fraction(A).numerator, Fraction(A).denominator)
+    be = Q(Fraction(B).numerator, Fraction(B).denominator)
+    p, q = i + 1, j + 1
+    M = p + q + 2
+    H = [Q(0)]
+    for n in range(1, M + 2):
+        H.append(H[-1] + Q(1, n))
+    # -Int ln|r1 - r2| ... without gamma: rational part r_B and coefficients of ln A, ln B
+    rB, lnA, lnB = Q(0), Q(0), Q(0)
+    for l in range(p + 1):
+        f = Q(math.comb(p, l) * math.factorial(p - l + q)) / (al + be) ** (p - l + q + 1) * Q(math.factorial(l)) / al ** (l + 1)
+        rB -= f * H[l]
+        lnA += f
+    for l in range(q + 1):
+        f = Q(math.comb(q, l) * math.factorial(q - l + p)) / (al + be) ** (q - l + p + 1) * Q(math.factorial(l)) / be ** (l + 1)
+        rB -= f * H[l]
+        lnB += f
+    # + Int ln(r1 + r2) ... without gamma: (p+q+1)! Int_0^1 x^p (1-x)^q s^-M (H_{p+q+1} - ln s) dx
+    c = H[p + q + 1]
+    rA, lnA2, lnB2 = Q(0), Q(0), Q(0)
+    fac = Q(math.factorial(p + q + 1))
+    if al == be:
+        w = Q(math.factorial(p) * math.factorial(q)) / al ** M
+        rA, lnA2 = w * c, -w
+    else:
+        poly = {0: Q(1)}                       # (s - be)^p (al - s)^q as {power: coefficient}
+        for _ in range(p):
+            poly = _polymul(poly, {1: Q(1), 0: -be})
+        for _ in range(q):
+            poly = _polymul(poly, {1: Q(-1), 0: al})
+        scale = fac / (al - be) ** (p + q + 1)
+        for m, cm in poly.items():
+            e1 = m - M + 1                     # <= -1, never 0
+            # Int s^(e1-1) (c - ln s) ds = s^e1 [(c - ln s)/e1 + 1/e1^2], between be and al
+            rA += scale * cm * ((al ** e1 - be ** e1) * (c / e1 + Q(1, e1 * e1)))
+            lnA2 += -scale * cm * al ** e1 / e1
+            lnB2 += scale * cm * be ** e1 / e1
+    with mp.workdps(dps):
+        tot = (_mpf(rA + rB) + _mpf(lnA2 + lnA) * mp.log(_mpf(al)) + _mpf(lnB2 + lnB) * mp.log(_mpf(be)))
+        return +(8 * tot)
+
+
+def _polymul(f, g):
+    out = {}
+    for a, x in f.items():
+        for b, y in g.items():
+            out[a + b] = out.get(a + b, Q(0)) + x * y
+    return out
+
+
+@lru_cache(maxsize=None)
 def integral(i, j, k, e, A, B):
     """I_e(i, j, k) / pi^2 as an mpf (A, B as strings)."""
     if e == 0 and i >= -1 and j >= -1 and k >= -1:
@@ -127,6 +213,12 @@ def integral(i, j, k, e, A, B):
                            Q(Fraction(B).numerator, Fraction(B).denominator)).value(i, j, k))
     if e == 2 and i >= -1 and j >= -1 and k >= -1:
         return integral(i + 4, j, k, 0, A, B) - 2 * integral(i + 2, j + 2, k, 0, A, B) + integral(i, j + 4, k, 0, A, B)
+    if e == 2 and k == -3 and i >= -1 and j >= -1:
+        return _mpf(k3_exact(i, j, A, B))
+    if e == 0 and k == -2 and i >= -1 and j >= -1:
+        return r2_exact(i, j, A, B)
+    if e == 2 and k == -2 and i >= -1 and j >= -1:
+        return r2_exact(i + 4, j, A, B) - 2 * r2_exact(i + 2, j + 2, A, B) + r2_exact(i, j + 4, A, B)
     return quad_I(i, j, k, e, A, B)
 
 
