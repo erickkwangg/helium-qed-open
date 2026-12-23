@@ -1756,7 +1756,7 @@ said otherwise; E = −2.175 227 995 69).
   equation (only the a ≠ b terms of the k² coefficient survive), so it tests the channel forms as coded and the printed
   formula, not ψ. So appendix C prints G₃ right, where its A₃'s one-electron terms are a factor 10 too small (section 6).
   G₃ is a pure two-electron term (zero for one electron, section 6), so this is its first test.
-- **F₃ is not tested yet.** Appendix C (source lines 882 to 885) prints F₃ = ⟨E − V − 1/(5r)⟩: 2.121 633 278 86 on ψ
+- **F₃, supported but not proved.** Appendix C (source lines 882 to 885) prints F₃ = ⟨E − V − 1/(5r)⟩: 2.121 633 278 86 on ψ
   (⟨1/r⟩ = 0.268 215 670 39, ⟨1/r₁⟩ = 1.154 680 019 75). That form uses Hψ = Eψ, which the trial ψ meets only
   approximately, and ψ's own F₃ (the definition above) has not been computed exactly. On the bases, the same pairings
   with S⁻¹ in place of the identity (F₃,N) give:
@@ -1768,9 +1768,12 @@ said otherwise; E = −2.175 227 995 69).
   | ω = 6 | 252, 168 | 0.032 704 | 2.060 98 | 2.990 54 | −0.929 56 |
   | ω = 4, `dense` | 345, 310 | 0.032 476 | 2.078 54 | 3.054 29 | −0.975 75 |
   | ω = 5, `dense` | 488, 432 | 0.032 510 | 2.128 17 | 3.046 95 | −0.918 79 |
+  | ω = 6, `dense` | 652, 568 | 0.032 507 | 2.122 05 | 3.045 73 | −0.923 69 |
 
-  G₃,N tends to ψ's exact G₃ (within 3 × 10⁻⁶ on the largest basis). F₃,N does not settle: the last step is 0.05, so the
-  printed F₃ is neither confirmed nor contradicted. Both parts move: without the ladder mostly the T part (+0.064 from
+  G₃,N tends to ψ's exact G₃ (within 3 × 10⁻⁷ on the largest basis). With the ladder, F₃,N goes 2.0785, 2.1282, 2.1220
+  (steps +0.050, then −0.006), and the last is within 4 × 10⁻⁴ of the printed F₃ on ψ (2.1216). That supports the
+  printed formula, including its −⟨1/(5r)⟩ (0.054), to about 1 % of that term: an estimate, not a proof, since ψ's own
+  F₃ is not computed exactly and its residual (H − E)ψ separates the two at some level. Both parts move: without the ladder mostly the T part (+0.064 from
   ω = 4 to 6), with it the W part (+0.057 from ω = 4 to 5, after −0.039 when the ladder was added at ω = 4). They are
   pairings of projections through E − H, with no variational bound, so their steps need not shrink steadily.
 - **A guard at k = 0** (`k0_identity`). For an exact eigenstate, T⁺ = (i/2)[H, P[t₁] + P[t₂]] and P = i[H, r₁ + r₂] give
@@ -1826,7 +1829,8 @@ said otherwise; E = −2.175 227 995 69).
   | ω = 5, `dense` | 432 | 1.4 × 10⁻⁷ | 4.4 × 10⁻⁶ |
 
   So Pψ needs the steep ladder and W⁺ψ needs ω (its deficit falls by 50 per step of ω and barely feels the ladder). The
-  W part of F₃,N pairs the two through E − H, so it needs both: ω ≥ 6 with the ladder is the next basis to try.
+  W part of F₃,N pairs the two through E − H, so it needs both; on ω = 6 with the ladder (run after this split) it
+  moved by only −0.005, after +0.057 from ω = 4 to 5.
 - **Rows** (direct form, P_L3,N(k)):
 
   | k | ω = 5 | ω = 6 | ω = 4, `dense` | ω = 5, `dense` |
