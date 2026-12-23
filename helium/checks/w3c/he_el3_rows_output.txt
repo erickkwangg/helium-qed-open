@@ -1,0 +1,6 @@
+# W3c run 21: the rows of rule HE-E3 (he_el3_rows.py; OMP_NUM_THREADS=1; WORKERS 2 for the first two, 1 for the rest, all side by side on four cores). Only these summary lines were printed.
+densex omega 5 omega_psi 7: N_D 552 N_P 496; setup 414.2 s, rows 706.7 s; largest radius 1.9e-77; wrote he_el3_rows/densex_o5_w7.json
+densex omega 6 omega_psi 7: N_D 732 N_P 648; setup 721.6 s, rows 1353.8 s; largest radius 6.0e-75; wrote he_el3_rows/densex_o6_w7.json
+ext omega 5 omega_psi 7: N_D 520 N_P 464; setup 742.4 s, rows 980.0 s; largest radius 9.7e-78; wrote he_el3_rows/ext_o5_w7.json
+densex omega 5 omega_psi 5: N_D 552 N_P 496; setup 707.3 s, rows 1057.5 s; largest radius 3.1e-77; wrote he_el3_rows/densex_o5_w5.json
+densex omega 5 omega_psi 6: N_D 552 N_P 496; setup 762.9 s, rows 1034.6 s; largest radius 1.7e-77; wrote he_el3_rows/densex_o5_w6.json
