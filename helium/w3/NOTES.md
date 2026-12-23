@@ -2813,3 +2813,15 @@ uu = Σ amp², qb = −(E/2) uu − (Z/4) ne + ee/2, bu = Σ amp β, qyu = Σ am
 2. Before the rule: the rounding of χ_ft at the state Ω = 12 (34e); the family's other directions for both halves.
 3. **Rule E1P** (33i item 1: state at Ω = 12, a form with the linear term and the forms with x ln K of 18f, u(D₁) = 1.18 × 10⁻³), pushed before its rows; then E_L1 and the total E_L of 2³P.
 4. Unchanged: the common difference in D₁ (33g), rule E2Pb, rule E1b for 2³S, D₃, the no-repulsion test, steps 5 and 6. No `needs-spark` sub-task is open. Timings on four cores: a P_ver row with 981 functions at order 6 and 13 k takes 140 s (exact matrices and pseudostates) + 90 s (pointwise, four workers); with 1389 functions 340 s + 140 s at the state Ω = 6 and 460 s + 150 s at Ω = 10; the state's averages for the k = 0 test take 90 s at Ω = 6 and order 8.
+
+**35j. Addendum (00:30 UTC, after the record was pushed): the k = 0 test at the state Ω = 10.** A ninth row, `el1_p_ver_rows/S10_O4_k0.json` (state Ω = 10, the Ω_f = 4 families of 35e with 981 functions, order 6, k = 0 and 0.01 only; 260 s + 75 s), and `el1_p_ver_zero_k_S10.json` (the state's averages at order 8, where ⟨Rψ|T|Rψ⟩ from the gradients and from the Laplacians agree to 1.3 × 10⁻⁷). No program changed; the test of the stored comparisons got the new file's line. The row's checks 1 to 4: 3.4 × 10⁻⁹, 1.7 × 10⁻⁹, 7 × 10⁻¹⁵, −1.4 × 10⁻⁷.
+
+| piece at k = 0 | families, state Ω = 10 | state alone, Ω = 10 | relative difference | the same at Ω = 6 | at Ω = 8 |
+|---|---|---|---|---|---|
+| ⟨u\|u⟩ | 26.204 184 8 | 26.204 167 8 | +6.5 × 10⁻⁷ | +6.5 × 10⁻⁵ | +8.1 × 10⁻⁶ |
+| ⟨u\|H_B\|u⟩ | −54.413 181 5 | −54.413 087 0 | +1.7 × 10⁻⁶ | +4.7 × 10⁻⁵ | +7.2 × 10⁻⁶ |
+| ⟨dψ\|u⟩ | −2.999 999 15 | −2.999 999 96 | −2.7 × 10⁻⁷ | −1.2 × 10⁻⁷ | −2.6 × 10⁻⁷ |
+| ⟨Q_Y dψ\|u⟩ | 2.482 616 3 | 2.482 617 1 | −3.4 × 10⁻⁷ | −3.8 × 10⁻⁶ | −7.9 × 10⁻⁷ |
+
+- With the families unchanged, the differences in ⟨u|u⟩ and ⟨u|H_B|u⟩ fall by another 12 and 4.1 from the state at Ω = 8 to Ω = 10. 35e's reading holds: they come from the state's own (H − E)ψ.
+- ⟨dψ|u⟩ does not fall with the state: the families give −2.999 999 59, −2.999 999 17 and −2.999 999 15 at Ω = 6, 8 and 10. Its family side is built from the exact vectors β alone (no quadrature), so the 8 × 10⁻⁷ at Ω = 8 and 10 is not the quadrature's and, by this evidence, not the state's. The falls of ⟨u|H_B|u⟩ and ⟨Q_Y dψ|u⟩ also slow (6.5 then 4.1; 4.8 then 2.3). A part near 10⁻⁶ that belongs to the families at Ω_f = 4 would look like this. Not separated here: a row with Ω_f = 5 and k = 0 in its grid would show it (about 10 minutes at the state Ω = 10).

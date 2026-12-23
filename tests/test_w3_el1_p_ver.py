@@ -206,7 +206,8 @@ def test_zero_k_identity_on_a_small_state():
 
 
 @pytest.mark.parametrize("name,limits", [("el1_p_ver_zero_k.json", {"uu": 1e-4, "hb": 1e-4, "bu": 1e-6, "qy": 1e-5}),
-                                         ("el1_p_ver_zero_k_S8.json", {"uu": 1e-4, "hb": 1e-4, "bu": 1e-6, "qy": 1e-5})])
+                                         ("el1_p_ver_zero_k_S8.json", {"uu": 1e-4, "hb": 1e-4, "bu": 1e-6, "qy": 1e-5}),
+                                         ("el1_p_ver_zero_k_S10.json", {"uu": 5e-6, "hb": 5e-6, "bu": 1e-6, "qy": 2e-6})])
 def test_stored_zero_k_comparisons(name, limits):
     """The stored comparison of a row with k = 0 in its grid against the averages on its state alone (order 8):
     the families give <R psi|R psi>, <R psi|H_B|R psi>, <d psi|R psi> and <Q_Y d psi|R psi> back within the

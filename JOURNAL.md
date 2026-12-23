@@ -3758,3 +3758,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the integral of P_ver over k, with the double pole in closed form, tested on a made-up case first. Then the rounding test at basis size 12, rule E1P (pushed before its rows), E_L1 and the total E_L of 2³P. Separately, the common gap in D₁. No `needs-spark` sub-task is open. For the owner and the expert, unchanged: the caveats about D₁, D₂ and D₃, the loosened check on D₃ (run 7), the A₃ formula (P-134).
 - Status: in progress
+
+## 2026-12-23 00:32 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P
+- Did: Run 27, addendum, after the entry above was pushed. No program changed. One more trial row of P_ver of 2³P: the largest state (basis size 10) with the smaller sets of intermediate states, at photon energy zero. It repeats the test at zero photon energy, where the answer is known from the state alone.
+- Found: (estimates; no value of E_L1; nothing compared with a published number)
+  - The gap between the two ways keeps shrinking as the state gets better. For the first piece: 6.5 parts in 10⁵ at basis size 6, 8 in 10⁶ at size 8, now 6.5 in 10⁷ at size 10. For the piece with the Breit operator: 4.7 in 10⁵, 7 in 10⁶, now 1.7 in 10⁶. So that gap came from the state, not from the new program.
+  - One small piece (the sum rule) stays about 2.7 parts in 10⁷ off at sizes 8 and 10. By this evidence that one does not come from the state. A row with the larger sets at zero photon energy would show whether the sets' size causes it. Not run.
+  - The new row passes the same built-in checks as the other eight. The stored comparison has its line in the test file, which was run again in full (12 tests), with the tests that read the task list, the claims and the journal.
+- Next: unchanged from the entry above.
+- Status: in progress
