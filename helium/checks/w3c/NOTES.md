@@ -183,6 +183,24 @@ cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L
 **Decision for run 6.** Blind, like run 5. It computes the large-k constants A₂ and D₂ of 2³S (section 14). It forms no
 value of E_L2 and no integral of P_L2 over k.
 
+### Run 7 (2026-12-23, start 08:14 UTC): the same slip as runs 5 and 6, nothing of the lead's seen
+
+Run 7's first command was `date -u; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 2 to 6 and five of W3c's log lines. No subject of W3 or W3b appeared. Then
+`find` (the path of `print_entry.py`), the folder names in `helium/` and `tools/`, and `print_entry.py` itself; from
+there on the rule was kept.
+
+What run 7 saw, all allowed: W3c's entry, the last thirty headings of `JOURNAL.md` (W3's show only the task title), W3c's
+run 3 to 6 journal entries, this file's sections 0 (runs 5, 6), 1 to 3 and 12 to 14, W3c's own code and outputs
+(`he_pl2.py`, `he_pl2_steep.py`, `he_d2.py`, `hyd_el2.py`'s docstring, `hyd_cusp_output.txt`), W3c's test
+`tests/test_w3c_he_d2.py`, R3c's `lk_he.py` (`basis_lk`, the ladders, its three commits of 2026-12-17) and `po.po_set`,
+`tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (run 7 adds no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 7.** Blind, like runs 5 and 6. It finds a steep basis that follows P_L2 past k = 10³ and measures ψ's
+own B and D on the rows (section 15). It forms no value of E_L2 and no integral of P_L2 over k.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
