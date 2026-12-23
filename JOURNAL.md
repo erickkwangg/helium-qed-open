@@ -4136,3 +4136,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rules for E_L3 and E_L1 of 2³S. First settle NOTES.md section 12's question: which "L = 0" projection the p δ p terms take for two electrons. The 2³S rows can decide it, by fitting D₃ and D₁ as the 1s rows did. P_L3 needs ³Dᵉ intermediate states and new source vectors; P_L1 needs the perturbed ψ. Then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 16:26 UTC — W3c Blind check of W3 (run 16)
+- Did: Run 16 (GitHub Actions run 51374013547; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (08da941), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Started the third part of the check, E_L3 (the retardation correction), for 2³S.** Its integrand P_L3(k) needs two kinds of excited states. For the D-wave kind I reused R3c's exact basis (`helium/checks/r3c/de.py`, written before W3 started). The new code, `he_pl3.py`, computes P_L3 at single photon energies k. No integral over k and no value of E_L3 yet.
+  - Checked the code four ways: SymPy for the operator algebra, an exact identity for the leading large-k constant G₃, the bases against exact norms, and two exact relations at k = 0.
+- Found:
+  - **YPP18's printed formula for G₃ is right.** G₃ is the k² term of k·P_L3 at large k, a purely two-electron quantity. On my trial functions the definition and the paper's appendix C agree to 33 digits or better (G₃ = 0.032 57 for the largest). Earlier (run 2) the same appendix's next-but-one constant, A₃, turned out a factor 10 too small for one electron, so this check was worth making.
+  - **The next constant, F₃, is still open.** The paper's formula gives 2.1216. My bases give 2.079 and then 2.128 as they grow, so they are not converged yet. The next step is an exact value for my trial function.
+  - **Steep functions near the nucleus fix most of the basis error**, as they did for E_L2: the missing part of the tensor function drops from about 3 × 10⁻⁴ to 6 × 10⁻⁷. A small piece tied to the electron–electron distance is not helped. It needs a kind of function the basis lacks.
+  - **The rows pass a k = 0 check once the trial function is good.** Two exact relations for an exact eigenstate give their k = 0 values. The gap shrinks from 0.6 to 0.001 as the trial function grows (ω_ψ = 4 to 7), so rows for E_L3 should use ω_ψ ≥ 6.
+  - The rows of the larger bases agree to 10⁻⁴ up to k = 16 and spread by 0.5 % at k = 256. Large k needs the "subtracted" form of the formula, which is next.
+  - Tests: the fast set passed (1 184 passed, 6 skipped, in four shards, without the lead's test files). The new `tests/test_w3c_he_pl3.py` (6 tests, 2 s) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) A first test assumed P_L3/k² flat between k = 0.001 and 0.01. It is not: the 2³P level lies only 0.04 above. The test now compares with the k → 0 limit. (3) A first draft of the notes said the T part of F₃ moves most; with the steep ladder the W part does. Fixed before committing. (4) One batch of runs never started: the folder they wrote to was created in a background step, so they raced it. Rerun.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: an exact F₃ for the trial function, which needs integrals the code does not yet have. Then the subtracted form of P_L3 for large k; A₃, B₃ and C₃ against the rows; and D₃ fits to settle which "L = 0" reading holds (NOTES.md section 12), before writing the rule for E_L3(2³S). W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

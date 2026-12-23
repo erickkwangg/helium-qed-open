@@ -388,6 +388,28 @@ and section 6; the docstring and output of `tools/agent_preflight.py` (W3c is ne
 before the rule's first application (section 23, "Amendment"), completes the rule's rows and applies it once
 (section 25). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 16 (2026-12-23, start 15:52 UTC): the same slip as runs 5 to 15, nothing of the lead's seen
+
+Run 16's first command was `date -u; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 11 to 15 and their log lines. Then the
+folder names at the top level, of `tools/` and of `helium/`, and `git ls-files` filtered for `print_entry` and for `w3c`
+(only paths in this folder were printed); then `print_entry.py W3c`, and from there on the rule was kept. Also seen, all
+allowed: this file's headings, section 0, sections 1 to 3, 6, 12 and 25; the last ten headings of `JOURNAL.md` (all
+W3c's) and W3c's run 14 and 15 entries by line range; the folder names of `helium/checks/`, `helium/checks/r3c/` and this
+folder; R3c's `de.py` (all of it), the head of `pe.py`, `po.py`'s function lines, `lk_he.py`'s ladder lists and
+`basis_lk`, and the history of `de.py` and `derive_de.py` (`git log` with those paths only: R3c's runs 10 and 24, before
+W3 started); W3c's own code (`he_pl2.py`'s docstring, function algebra and `PL2`, `hyd_pl3.py`'s docstring and `build`,
+`he_pl2_ladder.py`'s ladder lists and `basis`, the head of `tests/test_w3c_he_d2.py`, the names of W3c's tests); YPP18's
+source lines 291 to 349 (the E_L3 definitions) and 852 to 960 (appendix C up to `C12`), not its Table 1 (lines 600 to
+629). Near the end, a `grep` of `JOURNAL.md` meant for this run's own heading also printed three other headings ending
+in "(run 16)" (R3's, R3c's and W3's: titles and times only, which the rule allows). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (run 16 adds no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 16.** Blind, like runs 5 to 11, 14 and 15. It starts P_L3(k) of 2³S, pointwise only (section 26). It
+forms no integral of P_L3 over k and no value of E_L3. Its transcript holds no number of the lead's, so later runs may
+read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -1704,3 +1726,113 @@ g1 and g4, and `he_el2.py` run again prints the same numbers. Everything here is
 - **Not covered:** E_L1 and E_L3 of 2³S, E_L of 2³S, all of 2³P. No comparison with W3 or with any published value was
   made; that is the task's last step, by a script written before it is run, after all of the checker's values are
   pushed.
+
+## 26. Run 16: P_L3(k) of helium 2³S in the direct form, and G₃ checked exactly (blind; pointwise only, no integral over k, no value of E_L3)
+
+Run 16 is blind to the lead (section 0). Code `he_pl3.py`, output `he_pl3_output.txt`, test `tests/test_w3c_he_pl3.py`
+(6 tests, about 2 s). Every number is an estimate on a finite basis, except the identities, which are exact on the trial
+ψ up to the working precision (40 digits). ψ is he_pl2's 2³S function (`solve_psi`, ψ's pair (5/2, 4/5), ω_ψ = 5 unless
+said otherwise; E = −2.175 227 995 69).
+
+- **Form.** YPP18 `eq:PL3c` (source lines 306 to 324): P_L3(k) = (k²/10)[3⟨T G T⁺⟩ − (5/2k)⟨L²⟩ − 2⟨W G P⟩], with L the
+  total angular momentum (so ⟨L²⟩ = 0 on 2³S), T⁺ = (r₁ʲp₁ⁱ + r₂ʲp₂ⁱ)⁽²⁾ (symmetric traceless) and
+  W = Σ_a p_aⁱ(2δⁱʲr_a² − r_aⁱr_aʲ). T⁺ψ is a ³Dᵉ tensor, W⁺ψ and Pψ are ³Pᵒ vectors. With u = ψ₁/r₁, w = ψ₂/r₂,
+  q = ψ_r/r, d = r₁·r₂ and the channels t₁ = r₁r₁, t₂ = r₂r₂, t₃ = r₁r₂ + r₂r₁ (P[·] the traceless part):
+  T⁺ψ = −i{P[t₁](u + q) + P[t₂](w + q) − P[t₃]q}, W⁺ψ = −i(r₁A_W + r₂B_W) with A_W = r₁²(u + q) + dq − 2r₂²q and
+  B_W = r₂²(w + q) + dq − 2r₁²q, and Pψ = −i(r₁u + r₂w). SymPy confirms all three on Cartesian coordinates for a test
+  function with the kinds of terms ψ has, and R3c's contractions P[t_a]:P[t_b] (test).
+- **Bases.** R3c's ³Dᵉ set (`helium/checks/r3c/de.py`, run 10 of R3c, before W3 started; exact rational S and H): kind 1
+  in both orders of ψ's pair and kind 3, full to ω. The ³Pᵒ set of `he_pl2.py` (`po.py`, both orders, full to ω). New
+  here: the source vectors τ_k = ⟨F_k|T⁺ψ⟩ and ω_m = ⟨F_m|W⁺ψ⟩, exact integrals of task S7 at 40 digits; b is R3c's
+  `po.b_vector`. Option `dense`: steep pairs (κ, 4/5) and (κ, 5/2), κ on R3c's dense ladder (10 to 5 120, ratio 2),
+  a ≤ 1, c ≤ 1, degree ≤ ω − 1; in ³Dᵉ only kind 1 (P[t₁] on the steep electron), in ³Pᵒ as R3c's `basis_lk`.
+- **Direct form.** P_L3,N(k) = −(k²/10)[3τᵀ(H_D − (E − k)S_D)⁻¹τ − 2ωᵀ(H_P − (E − k)S_P)⁻¹b]/⟨ψ|ψ⟩, solved in arb at
+  320 bits (radii below 10⁻³⁰).
+- **G₃ exactly.** Splitting G = −1/k − (E − H)/k² + (E − H)G(E − H)/k² gives P_L3 = G₃k + F₃ + R(k)/10 exactly, with
+  G₃ = −(3‖T⁺ψ‖² − 2⟨W⁺ψ|Pψ⟩)/(10⟨ψ|ψ⟩) and F₃ = −(3⟨T⁺ψ|(E − H)|T⁺ψ⟩ − 2⟨W⁺ψ|(E − H)|Pψ⟩)/(10⟨ψ|ψ⟩). Appendix C
+  (source lines 872 to 875) prints G₃ = (1/5)⟨p₁ⁱ(2δⁱʲr² − rⁱrʲ)p₂ʲ⟩. On ψ the two agree to 1.3 × 10⁻⁴⁰ at ω_ψ = 3
+  and 5.9 × 10⁻³⁷ at ω_ψ = 5, the working precision: **G₃ = 0.032 507 039 784 868 47 on ψ (ω_ψ = 5)**, with
+  ‖T⁺ψ‖²/⟨ψ|ψ⟩ = 4.642 306 898 590 29 and ⟨W⁺ψ|Pψ⟩/⟨ψ|ψ⟩ = 7.125 995 546 809 77. The identity needs no Schrödinger
+  equation (only the a ≠ b terms of the k² coefficient survive), so it tests the channel forms as coded and the printed
+  formula, not ψ. So appendix C prints G₃ right, where its A₃'s one-electron terms are a factor 10 too small (section 6).
+  G₃ is a pure two-electron term (zero for one electron, section 6), so this is its first test.
+- **F₃ is not tested yet.** Appendix C (source lines 882 to 885) prints F₃ = ⟨E − V − 1/(5r)⟩: 2.121 633 278 86 on ψ
+  (⟨1/r⟩ = 0.268 215 670 39, ⟨1/r₁⟩ = 1.154 680 019 75). That form uses Hψ = Eψ, which the trial ψ meets only
+  approximately, and ψ's own F₃ (the definition above) has not been computed exactly. On the bases, the same pairings
+  with S⁻¹ in place of the identity (F₃,N) give:
+
+  | basis | N_D, N_P | G₃,N | F₃,N | its T part | its W part |
+  |---|---|---|---|---|---|
+  | ω = 4 | 105, 70 | 0.033 158 | 1.989 21 | 2.926 32 | −0.937 11 |
+  | ω = 5 | 168, 112 | 0.032 893 | 2.033 82 | 2.966 58 | −0.932 77 |
+  | ω = 6 | 252, 168 | 0.032 704 | 2.060 98 | 2.990 54 | −0.929 56 |
+  | ω = 4, `dense` | 345, 310 | 0.032 476 | 2.078 54 | 3.054 29 | −0.975 75 |
+  | ω = 5, `dense` | 488, 432 | 0.032 510 | 2.128 17 | 3.046 95 | −0.918 79 |
+
+  G₃,N tends to ψ's exact G₃ (within 3 × 10⁻⁶ on the largest basis). F₃,N does not settle: the last step is 0.05, so the
+  printed F₃ is neither confirmed nor contradicted. Both parts move: without the ladder mostly the T part (+0.064 from
+  ω = 4 to 6), with it the W part (+0.057 from ω = 4 to 5, after −0.039 when the ladder was added at ω = 4). They are
+  pairings of projections through E − H, with no variational bound, so their steps need not shrink steadily.
+- **A guard at k = 0** (`k0_identity`). For an exact eigenstate, T⁺ = (i/2)[H, P[t₁] + P[t₂]] and P = i[H, r₁ + r₂] give
+  (E − H)⁻¹T⁺ψ = −(i/2)(P[t₁] + P[t₂])ψ and (E − H)⁻¹Pψ = −i(r₁ + r₂)ψ, as for one electron (section 6). Then
+  T0 = 3⟨T G(0) T⁺⟩ and W0 = −2⟨W G(0) P⟩ reduce by parts to expectation values, with W0 = −2T0 for any ψ (one electron:
+  −15/(2Z²) and 15/Z²; on ψ to all digits printed). On a trial ψ they hold only up to its residual (H − E)ψ, so the gap
+  between them and the rows at k = 0 should close as ψ grows; it does (ω = 6 bases, no ladder):
+
+  | ω_ψ | T0, identity | T0, rows | gap | W0, identity | W0, rows | gap |
+  |---|---|---|---|---|---|---|
+  | 4 | −56.985 918 | −57.573 724 | 0.59 | 113.971 836 | 115.167 985 | 1.20 |
+  | 5 | −57.285 852 | −57.369 316 | 0.083 | 114.571 704 | 114.718 496 | 0.15 |
+  | 6 | −57.319 595 | −57.324 940 | 0.0053 | 114.639 190 | 114.647 121 | 0.0079 |
+  | 7 | −57.321 336 | −57.322 290 | 0.000 95 | 114.642 672 | 114.642 482 | 0.000 19 |
+
+  So the rows pass this guard once ψ is good, which checks τ, ω and both solves at k = 0. The analogue for P_L2 is guard
+  g1 (section 23). Two consequences: P_L3 ≈ (k²/10)(−T0) at small k, about 0.573 k²; and rows meant for E_L3 should use
+  ω_ψ ≥ 6, or carry this gap in their u. On the same ψ sizes G₃ = 0.032 406 1, 0.032 507 0, 0.032 570 8, 0.032 568 4
+  (ω_ψ = 4 to 7; the identity holds on each, to 10⁻³⁴ or better), and the printed F₃ = 2.122 282, 2.121 633, 2.121 592,
+  2.121 590. The ω = 6 bases' G₃,N and F₃,N barely move with ω_ψ from 5 to 7 (F₃,N 2.060 98, 2.060 97, 2.060 98): F₃,N's
+  slow convergence is the basis of the intermediate states, not ψ.
+- **How well the bases hold T⁺ψ** (`he_pl3.py split`). Since t₁ + t₂ − t₃ = r⊗r (r the vector r₁ − r₂),
+  T⁺ψ/(−i) = X_n + X_e with X_n = P[t₁]u + P[t₂]w, the nuclear part (u ≈ −2ψ/r₁ near r₁ = 0), and X_e = P[r⊗r]q, from
+  ψ's odd powers of r (q ~ 1/r term by term). ‖X_n‖² = 158.45, ‖X_e‖² = 0.280, ‖X_n + X_e‖² = 152.43 (/π², not divided
+  by ⟨ψ|ψ⟩). Relative deficits 1 − ‖ΠX‖²/‖X‖² of the S-orthogonal projections Π:
+
+  | ³Dᵉ basis | N | X_n | X_e | sum |
+  |---|---|---|---|---|
+  | ω = 2 | 30 | 5.1 × 10⁻³ | 5.3 × 10⁻³ | 5.3 × 10⁻³ |
+  | ω = 3 | 60 | 1.4 × 10⁻³ | 1.5 × 10⁻³ | 1.5 × 10⁻³ |
+  | ω = 4 | 105 | 5.4 × 10⁻⁴ | 4.4 × 10⁻⁴ | 5.7 × 10⁻⁴ |
+  | ω = 5 | 168 | 2.6 × 10⁻⁴ | 1.6 × 10⁻⁴ | 2.7 × 10⁻⁴ |
+  | ω = 6 | 252 | 1.4 × 10⁻⁴ | 6.2 × 10⁻⁵ | 1.4 × 10⁻⁴ |
+  | ω = 4, `dense` | 345 | 2.5 × 10⁻⁶ | 4.3 × 10⁻⁴ | 3.2 × 10⁻⁶ |
+  | ω = 5, `dense` | 488 | 3.2 × 10⁻⁷ | 1.5 × 10⁻⁴ | 6.1 × 10⁻⁷ |
+
+  So the steep ladder fixes the nuclear part, as it did for P_L2, and leaves the r₁₂ part where it was. X_e is small,
+  but it is what the basis cannot hold: it needs P[r⊗r]r⁻¹φ(r₁, r₂), and the basis has c ≥ 0 only. Single c = −1
+  functions of kind 1 or 3 would have infinite kinetic energy; only the r⊗r combination is regular, so it would be a
+  new kind of function, with its own matrix elements.
+- **Rows** (direct form, P_L3,N(k)):
+
+  | k | ω = 5 | ω = 6 | ω = 4, `dense` | ω = 5, `dense` |
+  |---|---|---|---|---|
+  | 0.01 | 0.000 436 519 28 | 0.000 436 660 92 | 0.000 434 986 71 | 0.000 436 549 80 |
+  | 0.1 | 0.011 805 876 | 0.011 807 427 | 0.011 783 460 | 0.011 806 366 |
+  | 1 | 0.157 023 150 | 0.157 024 445 | 0.156 988 022 | 0.157 025 274 |
+  | 4 | 0.656 076 218 | 0.656 042 636 | 0.655 734 761 | 0.656 062 296 |
+  | 16 | 1.719 608 66 | 1.719 444 85 | 1.718 461 35 | 1.719 515 35 |
+  | 64 | 3.814 231 5 | 3.812 194 6 | 3.808 954 8 | 3.811 881 3 |
+  | 256 | 10.357 838 | 10.329 388 | 10.301 461 | 10.311 276 |
+
+  The ω = 4 `dense` rows lie below the others by 2 × 10⁻⁴ to 4 × 10⁻³ relative, most at small k, where its smaller
+  ³Pᵒ set (full to ω = 4) limits it (ψ is the same, so this is the basis of the intermediate states). The three larger
+  bases agree to 2 × 10⁻⁵ (relative) at k = 1 and to 1 × 10⁻⁴ at k = 16, and spread by 0.5 % at k = 256. At small k
+  the ³Pᵒ part dominates and varies on the scale of the 2³P − 2³S gap (about 0.04), so P_L3/k² is not flat below
+  k ≈ 0.1. At large k the direct form tends to G₃,N k + F₃,N, the basis's constants, not ψ's: the large-k rows need the
+  subtracted form.
+- **Next** (P_L3 of 2³S, before any rule for E_L3): (1) ψ's own F₃ exactly. It needs ⟨T⁺ψ|H|T⁺ψ⟩ and ⟨W⁺ψ|H|Pψ⟩ with
+  the terms grouped in the channels t₁, t₂ and r⊗r, so that each is integrable on its own (term by term in t₃, q's 1/r
+  gives r⁻⁴); then the printed F₃ against it. (2) The subtracted form, P_L3 = G₃k + F₃ + R(k)/10 with
+  R(k) = 3⟨(H − E)T⁺ψ|G|(H − E)T⁺ψ⟩ − 2⟨(H − E)W⁺ψ|G|(H − E)Pψ⟩, the basis side as ⟨(H − E)χ|X⟩. (3) A₃ by section 6's
+  two routes written for two electrons, against appendix C's printed A₃ (section 6's factor 10). (4) B₃ and C₃ against
+  the rows; then D₃ fitted under section 12's readings (a) and (b), which decides that question. (5) Whether X_e's slow
+  convergence matters at large k.
