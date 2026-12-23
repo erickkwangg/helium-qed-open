@@ -1,0 +1,27 @@
+W3c run 8: psi's own large-k constant D of P_L2 for one electron (hyd_own_d.py; formulas in its docstring).
+No helium number. Exact unless marked; the 'rows' D are run 7's fits (hyd_cusp_d_output.txt).
+
+FP rules of int_eps^inf r^n exp(-s r) dr against SymPy's expansion (n = -1, -2), remainders: [0, 0]
+gamma from the exact 1s state (all Z): EulerGamma - 3*log(2)/2  = gamma_E - (3/2) ln 2: True
+D(psi) for psi = exp(-c r) in -Z/r: c**5*(-Z + 10*c - log(2**(10*Z)*c**(4*Z)))
+free part, psi = exp(-3r/2), E = -2/5: (A, B, D0) from the exact integral: (15*pi/4, -9*sqrt(2)*pi, 897*pi/32)
+                                      from the formula of step 2:        (15*pi/4, -9*sqrt(2)*pi, 897*pi/32)
+FP <p^6>, psi = [1, 1/2] x exp(-[6/5, 3/5] r): momentum -1721*pi/20, coordinate -1721*pi/20, equal: True
+FP <p^6>, psi = [1, 5/2] x exp(-[3/2, 4/5] r): momentum -233856371*pi/486680, coordinate -233856371*pi/486680, equal: True
+(H - E) c = -grad R + Z rhat psi/r^2 (two exponentials): pointwise difference 0 ; FP difference 0
+d(D_own - D_f)/d rho at the exact state, psi = exp(-c r), rho = c^2/Z^2 - 1: 2*Z**6*(7 - log(32*Z**2)) ; at Z = 1: 7.0685282 ; at Z = 2: 274.94013
+
+The test against run 7's rows (D from the basis solve, fitted on k = 1e3 to 1e7; D_f = appendix B on psi):
+c's, l's, Z, cusp, D (rows), D (psi's own, this formula), rows - own, rows - D_f
+c ['1'] l ['1'] Z 1  cusp 1.0  D 2.0685362  D_own 2.068528194  rows - own 8.01e-6  rows - D_f 8.006e-6
+c ['1.01'] l ['1'] Z 1  cusp 1.01  D 2.237321994  D_own 2.237313335  rows - own 8.66e-6  rows - D_f 0.147226
+c ['0.99'] l ['1'] Z 1  cusp 0.99  D 1.910289191  D_own 1.910281803  rows - own 7.39e-6  rows - D_f -0.135712
+c ['1.1'] l ['1'] Z 1  cusp 1.1  D 4.327919935  D_own 4.327903352  rows - own 1.66e-5  rows - D_f 2.09545
+c ['0.95'] l ['1'] Z 1  cusp 0.95  D 1.372461608  D_own 1.37245631  rows - own 5.3e-6  rows - D_f -0.57481
+c ['2'] l ['1'] Z 2  cusp 2.0  D -45.05647027  D_own -45.05987378  rows - own 0.0034  rows - D_f 0.00340351
+c ['2.0004'] l ['1'] Z 2  cusp 2.0004  D -45.02466077  D_own -45.02806973  rows - own 0.00341  rows - D_f 0.113483
+c ['1.9996'] l ['1'] Z 2  cusp 1.9996  D -45.08815198  D_own -45.09155004  rows - own 0.0034  rows - D_f -0.106481
+c ['1.2', '0.6'] l ['1', '0.5'] Z 1  cusp 1.0  D 1.965392179  D_own 1.96538485  rows - own 7.33e-6  rows - D_f 0.404963
+c ['1.2', '0.6'] l ['1', '0.4'] Z 1  cusp 1.0285714  D 2.410306917  D_own 2.410297902  rows - own 9.01e-6  rows - D_f 0.761514
+c ['1.5', '0.8'] l ['1', '2.5'] Z 1  cusp 1.0  D 2.252619222  D_own 2.252611439  rows - own 7.78e-6  rows - D_f 0.576648
+c ['1.5', '0.8'] l ['1', '2'] Z 1  cusp 1.0333333  D 2.811609999  D_own 2.811600382  rows - own 9.62e-6  rows - D_f 1.10642
