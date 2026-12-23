@@ -791,3 +791,98 @@ estimate on a finite basis unless called exact.
   check whether D also moves with the cusp. (2) A basis that follows P_L2 well past k = 10³ (denser and steeper ladders than
   T1). (3) D₂ to about 10⁻³ (larger ω or more exponent pairs). (4) Rule HE-E2, pushed before any integral over k, and
   E_L2(2³S).
+
+## 15. Run 7: a steep basis that follows P_L2 of 2³S past k = 10³, and ψ's own B and D (blind; pointwise, no integral over k, no value of E_L2)
+
+Code `he_pl2_ladder.py` (bases, diagnostics and fits in its docstring), output `he_pl2_ladder_output.txt`, tests
+`tests/test_w3c_he_ladder.py` (8, about 2 s). Run 7 is blind to the lead (section 0). ψ is section 13's (R3c's single pair
+(5/2, 4/5), shared solver). Everything below is an estimate on a finite basis unless called exact. No integral over k
+was formed.
+
+- **The diagnostic.** δ(k) = kP_N(k) − [A₂(ψ) + B₂/√k + (C₂ ln k + D₂)/k], with run 6's A₂(ψ) (exact for ψ) and appendix
+  B's B₂, C₂, D₂ on ψ; δ_own is the same with ψ's own B and C (below). The next terms are of order k^(−3/2) ln k, so on a
+  basis that follows P_L2, δ_own shrinks with k; a deficit that grows with k is the basis failing. Every basis keeps ψ's
+  pair in both orders, full to ω = 5 (112 functions), and adds steep pairs (κ, 4/5) and (κ, 5/2). On R3c's T1 the script
+  reproduces run 5's rows to all 16 digits printed (test).
+
+  | basis (ψ at ω = 5) | N | A_N − A₂(ψ) | δ(10³) | δ(10⁴) | δ(10⁵) | δ(10⁶) |
+  |---|---|---|---|---|---|---|
+  | T1: κ = 10 to 2560, ratio 4; a ≤ 1, c ≤ 1, a + b + c ≤ 4 | 272 | −0.1310 | −0.0022 | −0.0164 | −0.0252 | −0.0378 |
+  | T1 with a + b + c ≤ 5 | 312 | −0.1310 | −0.0022 | −0.0164 | −0.0251 | −0.0378 |
+  | dense (R3c's T1d): κ = 10 to 5120, ratio 2; a + b + c ≤ 4 | 432 | −0.0125 | 0.0060 | −0.0001 | −0.0002 | −0.0003 |
+  | half (R3c's T1h): κ = 10 to 5120, ratio about √2; a + b + c ≤ 4 | 720 | −0.0052 | 0.0060 | −0.0001 | −0.0001 | −0.000 05 |
+
+  **The ladder's density was the problem, not the partner degree** (section 14 named both as candidates). Degree 5 moves
+  nothing by more than 5 × 10⁻⁵ (A_N; the rows by 2 × 10⁻⁵). On the dense ladder the basis's own limit comes ten times
+  closer, and from k = 10⁴ to 10⁶ δ_own stays within 3 × 10⁻⁴ (2 × 10⁻⁴, −1 × 10⁻⁵, −9 × 10⁻⁵, −1.6 × 10⁻⁴, −2.8 × 10⁻⁴
+  at k = 10⁴, 3 × 10⁴, 10⁵, 3 × 10⁵, 10⁶). The slow drift below zero at the top is the basis's own limit, 0.0125 below,
+  coming in. T1's rows lie below the dense ones by 0.0012 at k = 100 and 0.008 at k = 10³, so T1 was already off there:
+  section 14's "T1 follows P_L2 to about k = 10³" was too generous. The half ladder (ratio about √2) brings the basis's
+  own limit closer again (0.0052 below) and holds δ_own within 4 × 10⁻⁵ from k = 3 × 10⁴ to 10⁶ (2.2 × 10⁻⁴, 4.3 × 10⁻⁵,
+  4.2 × 10⁻⁶, −5.3 × 10⁻⁶, −1.2 × 10⁻⁵ at k = 10⁴ to 10⁶). Its rows lie above the dense ones by 1.4 × 10⁻⁵ at k = 100,
+  1.9 × 10⁻⁵ at 10³, 3.7 × 10⁻⁵ at 10⁴, 9 × 10⁻⁵ at 10⁵ and 2.7 × 10⁻⁴ at 10⁶. So the half ladder is what rule HE-E2
+  should start from, with the half-minus- dense differences as a first measure of the basis's part of u.
+- **ψ's own B, derived** (SymPy, `test_b_follows_the_trial_functions_own_slope_at_the_nucleus`). For one electron with the
+  free resolvent, ã*·c̃ = −½p⁴ψ̃², and the k^(−1/2) term of kP comes only from the p⁻⁴ tail of ψ̃, 8πg/p⁴ with
+  g = −ψ'(0): B = −4√2πg²/⟨ψ|ψ⟩ exactly, for ψ any sum of exponentials. That is appendix B's −√2Z²⟨4πδ⟩ only when
+  ψ'(0) = −Zψ(0) (Kato). That the potential in the resolvent leaves B alone is run 6's numerical finding (to 2 × 10⁻⁷ on
+  three trial cusps). For two electrons, the tail in p₁ at fixed r₂ is 8πg(r₂)/p₁⁴ with g(r₂) = −∂ψ/∂r₁ at r₁ = 0 (the
+  r⃗₁·r̂₂ part of ψ near r₁ = 0 is analytic and has no tail), and electron 2's motion enters at relative order 1/k. So
+  B(ψ) = −√2·4π⟨[(∂ψ/∂r₁)²]_(r₁=0) + (1 ↔ 2)⟩/⟨ψ|ψ⟩, section 14's conjecture. The two-electron step is an argument
+  written here, not code; the helium rows test it.
+- **The helium rows follow ψ's own B.** ρ = B(ψ)/B₂ − 1 (`he_d2.own_b_ratio`, exact) is 0.013 53, −0.001 25 and
+  0.000 18 for ψ at ω = 3, 4, 5. On the dense ladder, fits of kP − A₂(ψ) − C ln k/k = B/√k + D/k + (E + F ln k)k^(−3/2)
+  through five k, with C = C(ψ) = C₂(1 + ρ) (C scaling like B is run 6's one-electron finding), give:
+
+  | ω_ψ | ρ | B/B(ψ) − 1, windows k = 100–1000, 200–2000, 300–3000 | B/B₂ − 1, same windows |
+  |---|---|---|---|
+  | 3 | 0.013 53 | −7.0 × 10⁻⁵, 3.9 × 10⁻⁶, 3.0 × 10⁻⁵ | 0.013 46, 0.013 54, 0.013 56 |
+  | 4 | −0.001 25 | −9.3 × 10⁻⁵, −1.8 × 10⁻⁵, 1.3 × 10⁻⁵ | −0.001 34, −0.001 26, −0.001 23 |
+  | 5 | 0.000 18 | −9.2 × 10⁻⁵, −1.6 × 10⁻⁵, 1.4 × 10⁻⁵ | 0.000 09, 0.000 17, 0.000 20 |
+
+  **So the rows follow ψ's own B to about 10⁻⁴, and not appendix B's B₂**, clearly at ω = 3, where the two differ by
+  1.35 %. With C₂ in place of C(ψ), the ω = 3 fits lie 1.3 to 3.3 × 10⁻⁴ from B(ψ); C(ψ) fits a little better.
+- **ψ's own D moves too, by about a thousand times ρ.** With A₂(ψ), B(ψ) and C(ψ) fixed, least-squares fits of
+  kP − A₂(ψ) − B(ψ)/√k − C(ψ) ln k/k = D/k + (E + F ln k)k^(−3/2) on five k give D − D₂ (D₂ = appendix B's formula on the
+  same ψ, run 6):
+
+  | ω_ψ | ρ | k 300–3000 | k 1000–30 000 | k 2000–10⁵ |
+  |---|---|---|---|---|
+  | 3 | 0.013 53 | 13.01 | 10.98 | 8.06 |
+  | 4 | −0.001 25 | −2.16 | −3.89 | −6.62 |
+  | 5 | 0.000 18 | 0.25 | −1.40 | −4.02 |
+  | 5, half ladder | 0.000 18 | 0.45 | 0.41 | 0.26 |
+
+  Each window has its own bias: the next terms at its low end, the basis's deficit at its high end (a deficit of 10⁻⁴ at
+  k = 10⁵ moves D by 10). But the bias is nearly the same for every ψ. From ω = 3 to 4, D − D₂ changes by 15.2, 14.9 and
+  14.7 in the three windows, about 1010 Δρ; from ω = 4 to 5 by 2.4, 2.5 and 2.6, about 1700 to 1800 Δρ. So ψ's own D
+  differs from appendix B's formula on ψ by roughly 10³ρ to 2 × 10³ρ, plus a part from ψ's other local errors that these
+  fits cannot separate. This matters for the rule: an error δD in the subtracted D moves the k integral by δD ln K. At
+  ω = 6, 7, 8 (ρ = −1.6 × 10⁻⁵, 1.1 × 10⁻⁵, 2.2 × 10⁻⁶), δD would be up to about 0.03, 0.02 and 0.004 if it scales
+  like this, or 0.3, 0.2 and 0.05 in I₂ at K = 10⁵. That is too much to leave out of u, and too uncertain to correct by a fit.
+  On the half ladder (last row) the high windows lose most of their bias, and the three agree to 0.2: at ω = 5, ψ's own
+  D lies about 0.3 to 0.45 above the formula's, against the 0.2 to 0.3 that 10³ρ to 2 × 10³ρ would give.
+- **The one-electron model shows the same** (`hyd_cusp_d.py`, output `hyd_cusp_d_output.txt`; trial e^(−cr) in −Z/r on
+  the 96-function ladder, A, B, C the trial's own, D fitted on k = 10³ to 10⁷). At c = Z = 1 the rows' D agrees with
+  appendix B's formula to 8 × 10⁻⁶. At c ≠ Z it does not: with ρ = c²/Z² − 1, D − D_f = 0.147, −0.136, 2.10 and −0.575
+  for c = 1.01, 0.99, 1.1 and 0.95 (Z = 1), that is 7.3ρ, 6.8ρ, 10.0ρ and 5.9ρ, about 7ρ near ρ = 0 and not linear.
+  D_f is the formula on the trial ψ (its own E, ⟨δ⟩, ⟨r⁻²⟩, ⟨r⁻³⟩_reg); the 72-function ladder gives the same D to
+  2 × 10⁻⁵. At Z = 2 the fit is less sharp (D − D_f = 0.0034 at c = Z); for c = 2.0004 and 1.9996 (ρ = ±4 × 10⁻⁴),
+  D − D_f = 0.113 and −0.106, about 275ρ after that offset. Two electrons at Z = 2 would give twice that if only the
+  cusp counted; helium's 10³ρ to 2 × 10³ρ is of that order, the rest presumably from ψ's other local errors. So for one
+  electron too the rows' D carries the trial's local error, and the model can be used to derive ψ's own D before
+  helium.
+- **What this means for rule HE-E2.** (1) Start from the half ladder (or a denser one). (2) Subtract A₂(ψ) (exact) and
+  B(ψ), C(ψ) from the derived formula. (3) D is now the open point. Neither appendix B's formula on the single-pair ψ nor a
+  fit of the rows gives ψ's own D to the 10⁻⁴ the integral needs. Options, in order: (a) derive ψ's own D, first for one
+  electron (trial e^(−cr) in −Z/r, where the rows reach 10⁷ and D can be fitted to about 10⁻⁵, run 6's `hyd_cusp.py`),
+  then for two electrons, and test it on the ω = 3, 4, 5 rows above, which fix the change of D between them to about ±0.3;
+  (b) a ψ that meets Kato's cusp exactly (a linear constraint on its coefficients), so that B(ψ) = B₂ and C(ψ) = C₂ by
+  construction, then measure what is left of δD; (c) H3's multi-pair 2³S states, if their cusps are much closer to Kato's;
+  (d) extrapolation in ρ over ω = 6 to 8, with the nonlinearity seen above counted in u.
+- **Speed.** T1's 1 411 quadratures took 141 s on four workers; the dense ladder's 1 120 more, 150 s; the half ladder's
+  2 016 more, 367 s on three workers beside the fast tests. A solve at N = 432
+  takes about 5 s per k. The runs share a disk cache of the quadratures (in `/tmp`, not stored).
+- **Next (blind runs).** (1) Option (a) for D: derive the trial's own D for one electron and check it on
+  `hyd_cusp_d_output.txt`, then for two electrons on the ω = 3, 4, 5 rows here. (2) R3c's quarter ladder (T1q) against
+  the half one, to size the basis's part of u. (3) Then rule HE-E2, pushed before any integral over k, and E_L2(2³S).

@@ -10,6 +10,7 @@ the large-k constant B of P_L2 for a trial function whose cusp is not Kato's (NO
   * the constants of run 6 are read from he_d2_output.txt as printed there.
   * the stored output (he_pl2_ladder_output.txt): T1's rows are run 5's; the dense ladder follows the large-k form from
     k = 1e4 to 1e6 and T1 does not; at omega_psi = 3 the fitted B is psi's own, not appendix B's.
+  * hyd_cusp_d.d_formula (appendix B's D2 for one electron on a trial exp(-c r)) at c = Z and written out at c != Z.
 """
 import os
 import sys
@@ -110,3 +111,20 @@ def test_stored_fits_follow_psis_own_b():
     assert len(fits) == 3
     for to_b2, to_own in fits:
         assert abs(float(to_own)) < 1e-4 and float(to_b2) > 0.013
+
+
+def test_one_electron_d_formula_on_the_trial_function():
+    """hyd_cusp_d.d_formula, appendix B's D2 read for one electron (hyd_d2.py) on psi = exp(-c r): at c = Z it is
+    Z^6 (9 - 10 ln 2 - 4 ln Z) (run 1); at c = 1.1, Z = 1 it is the same formula with psi's own averages, written out."""
+    import hyd_cusp_d
+    mp.mp.dps = 30
+    for Z in (1, 2, 3):
+        Zm = mp.mpf(Z)
+        assert abs(hyd_cusp_d.d_formula(Z, Z) - Zm ** 6 * (9 - 10 * mp.log(2) - 4 * mp.log(Zm))) < mp.mpf(10) ** -25
+    c, Z = mp.mpf("1.1"), mp.mpf(1)
+    E = c ** 2 / 2 - Z * c
+    delta4, inv_r2, inv_r3 = 4 * c ** 3, 2 * c ** 2, -4 * c ** 3 * mp.log(2 * c)     # <4 pi delta>, <r^-2>, <r^-3>_reg
+    p_r2_p = Z ** 2 * c ** 2 * inv_r2                                                  # <p (Z^2/r^2) p>, |grad psi|^2 = c^2 psi^2
+    by_hand = (-(E / 2 - Z ** 2 * (5 - 3 * mp.log(2)) / 2) * Z * delta4 + Z ** 2 * E * inv_r2 + Z ** 3 * inv_r3
+               - p_r2_p / 2)
+    assert abs(hyd_cusp_d.d_formula(c, Z) - by_hand) < mp.mpf(10) ** -25

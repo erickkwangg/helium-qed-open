@@ -1,0 +1,15 @@
+W3c run 7: the large-k constant D of P_L2 in the one-electron model of hyd_cusp.py (psi = exp(-c r) in -Z/r,
+E = c^2/2 - Z c): D fitted from the rows (96- and 72-function ladders of hyd_pl2.py, k = 10^3 to 10^7) with psi's own
+A, B, C fixed, against appendix B's D2 read for one electron (hyd_d2.py) evaluated on psi (D_f). rho = c^2/Z^2 - 1 is
+B(psi)/B2 - 1. Made by  python helium/checks/w3c/hyd_cusp_d.py  (mpmath, 60 digits). Estimates on finite bases; no
+helium number.
+
+c, Z, rho = c^2/Z^2 - 1, D (rows, 96 functions), D (rows, 72 functions), D_f (appendix B on psi), D - D_f, (D - D_f)/rho
+c 1 Z 1  rho 0.0  D 2.0685362  D72 2.068518841  D_f 2.068528194  D - D_f 8.00564e-6  ratio -
+c 1.01 Z 1  rho 0.0201  D 2.237321994  D72 2.237304109  D_f 2.090096294  D - D_f 0.147226  ratio 7.32466
+c 0.99 Z 1  rho -0.0199  D 1.910289191  D72 1.910273406  D_f 2.046001132  D - D_f -0.135712  ratio 6.8197
+c 1.1 Z 1  rho 0.21  D 4.327919935  D72 4.327896824  D_f 2.232469629  D - D_f 2.09545  ratio 9.97833
+c 0.95 Z 1  rho -0.0975  D 1.372461608  D72 1.372453184  D_f 1.947271276  D - D_f -0.57481  ratio 5.89548
+c 2 Z 2  rho 0.0  D -45.05647027  D72 -45.05660911  D_f -45.05987378  D - D_f 0.00340351  ratio -
+c 2.0004 Z 2  rho 0.00040004  D -45.02466077  D72 -45.02479969  D_f -45.13814328  D - D_f 0.113483  ratio 283.678
+c 1.9996 Z 2  rho -0.00039996  D -45.08815198  D72 -45.08829058  D_f -44.98167142  D - D_f -0.106481  ratio 266.228
