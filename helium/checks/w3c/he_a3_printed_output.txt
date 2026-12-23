@@ -38,3 +38,15 @@ product test (e-e off, 1s2s triplet, Z = 2; quadrature n 12, norm / exact - 1 4.
   (ii), Z part       -1.94203135273e-12
   printed formula (no 1/10) -50.3135802469   exact A3(1s) + A3(2s) -54.6   difference 4.2864198;  -(8/5)<T1 T2> = -(2/5)<p1^2 p2^2> -0.4762688615
   with the 1/10 on the two-electron terms only: -54.6000000000007  (difference -6.56e-13);  as printed, 1/10 on all: -5.031358025
+
+$ python helium/checks/w3c/he_a3_printed.py 7 12
+omega_psi 7  E -2.17522936781381  (exact parts 109.7 s)
+  exact: <1/r^2> 0.0889060671297662  <1/r1^2> 4.17044572719692  <1/r1> 1.15466418324544  <1/r> 0.268197918873018
+  exact: <(E - V)^2> 21.1618708872036  <T^2> 21.161898267927  4 pi <delta(r1) + delta(r2)> 33.1841710867453  <p1^2 p2^2> 0.488197931189895  <(p1.p2)^2> 0.163968553853498
+  exact, by parts: <r1.r/(r1^3 r)> 0.247687486316625  so (iii) = 4Z<...> = 1.981499890533
+  quadrature n 12 (3534156 points, 34.1 s): norm / exact - 1 -5.66e-15;  <1/r^2> 0.088906067129767 (3.9e-16)  <1/r1^2> 4.170445727196937 (2.0e-14)  <(E - V)^2> 21.161870887204 (3.9e-14)
+    (i) -0.307693226441   (ii) 0.013427409874   (iii) 1.981499890533 (by parts 1.981499890533, difference 2.0e-14)   (i)+(ii)+(iii) 1.687234073966
+  (ii) split at n 12: nuclear part (lam = 0) 0.178001097264, e-e part -0.164573687390
+  one-electron terms -(4/5)<(E - V)^2> - 2 pi Z <delta(r1) + delta(r2)> -50.1136677965 (with <T^2> for <(E - V)^2>: -50.1136897011);  the other six terms together 3.45479820372
+  A3 as printed (1/10 on everything) -4.665886959;  all at face value -46.65886959;  the 1/10 on the six two-electron terms only (product_test's reading) -49.76818798 (with <T^2>: -49.76820988)
+seconds 163.5

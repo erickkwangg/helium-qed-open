@@ -2020,7 +2020,8 @@ item's, about 50 s, marked slow). Every number is an estimate except the exact c
 otherwise; the bases are ω_D = ω_P = 5.
 
 - **CI first.** The failure reported for 4913308 (`tests/test_w3c_el2_value.py`, six stored bases and the re-run) is the
-  one run 17 fixed in cdeda00, which came after 4913308; the full run on the fix (238c6de) was in progress at the start.
+  one run 17 fixed in cdeda00, which came after 4913308; the full run on the fix (238c6de) was in progress at the start
+  and passed (all four shards) during the run.
   Checked again here: `tests/test_w3c_el2_value.py` and `tests/test_w3c_kgrid.py` pass (13 of 13) with `mp.dps = 60`
   set before collection.
 - **The ladder's reach** (`he_pl3_reach.py`; run 17 varied only the density, and every ladder stopped at κ_max = 5 120).
@@ -2110,6 +2111,7 @@ otherwise; the bases are ω_D = ω_P = 5.
   |---|---|---|---|---|---|---|
   | 5 | −49.774 771 862 | −43.170 379 598 | −6.604 392 265 | −49.774 14 to −49.774 21 | −49.769 011 | −49.767 387 |
   | 6 | −49.767 856 307 | −43.169 048 631 | −6.598 807 676 | −49.767 54 to −49.767 34 | −49.768 194 | −49.760 977 |
+  | 7 | −49.767 801 727 | −43.169 096 473 | −6.598 705 254 | | −49.768 188 | |
 
   The T part lies beyond the basis's (−43.165 741 at ω_ψ = 5), as the bound requires, and 5 × 10⁻⁴ beyond the
   reach-extrapolated −43.169 87, which is about the density step run 17 saw. The fits sit 6 × 10⁻⁴ (ω_ψ = 5) and 3 to
@@ -2126,3 +2128,12 @@ otherwise; the bases are ω_D = ω_P = 5.
   level D₃ needs, and a rule for E_L3 will need the rows' error above that measured, for example by the ladder's reach
   as in rule HE-E2. D₃ ≈ 1 190 ± 5 is a first estimate for the comparison with appendix C's D₃ under section 12's two
   readings.
+- **ω_ψ = 7, added at the end of the run, corrects one reading above.** ψ's own A₃ at ω_ψ = 7 is −49.767 801 727
+  (orders 12 and 16 agree to 10⁻¹²; table): the step from ω_ψ = 6 is +5.5 × 10⁻⁵, after +6.9 × 10⁻³ from 5 to 6, so
+  A₃(ψ) has settled to about 10⁻⁴. The corrected printed formula gives −49.768 188 there (−49.768 210 with ⟨T²⟩), so
+  formula minus A₃(ψ) is +5.8 × 10⁻³, −3.4 × 10⁻⁴, −3.9 × 10⁻⁴ for ω_ψ = 5, 6, 7: the gap does not keep shrinking. The
+  items above read the step from 5 to 6 as ψ's residual dying away; that holds for most of the 5.8 × 10⁻³, but about
+  −4 × 10⁻⁴ (8 × 10⁻⁶ relative) remains as ψ converges. It is 4 × 10⁻³ inside the printed 1/10. Whether it is a slip in
+  one of the terms of first or second order in the e-e coupling (which the e-e-off limit does not test), a small term
+  missing from the print, or an error of mine, is open. The corrected formula is supported to about 4 × 10⁻⁴, not
+  better. Rule HE-E3 uses A₃(ψ), not the formula, so this does not hold the rule up.

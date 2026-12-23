@@ -28,3 +28,12 @@ omega_psi 6  E -2.17522931701304  monomials per group [483, 483]  contractions c
   quadrature n 16 (8382736 points, 69.3 s): norm / exact - 1 -2.2e-16;  ||X||^2/N 4.64069742786982 (-3.6e-14)  <Y|v>/N 7.12390033614234 (-5.3e-15)
     A3(psi) -49.767856307402  (T part -43.169048631166, W part -6.598807676236)
 seconds 112.0
+
+$ python helium/checks/w3c/he_a3_own.py 7 12 16
+omega_psi 7  E -2.17522936781381  monomials per group [615, 615]  contractions check 8.9e-16  (setup 5.4 s)
+  exact: ||X||^2/N 4.6406109376608  <Y|v>/N 7.12375832127107
+  quadrature n 12 (3534156 points, 45.0 s): norm / exact - 1 -5.8e-15;  ||X||^2/N 4.64061093766053 (-2.7e-13)  <Y|v>/N 7.12375832127019 (-8.7e-13)
+    A3(psi) -49.767801726756  (T part -43.169096472738, W part -6.598705254017)
+  quadrature n 16 (8382736 points, 103.4 s): norm / exact - 1 -1.8e-15;  ||X||^2/N 4.64061093766075 (-5.0e-14)  <Y|v>/N 7.12375832127114 (6.6e-14)
+    A3(psi) -49.767801726755  (T part -43.169096472739, W part -6.598705254017)
+seconds 153.7
