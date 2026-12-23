@@ -1,0 +1,12 @@
+Z = 1: I2 = 12.491484996593  (Q1 = 9.17687533155, Q2 = 3.30865133004, T = 0.00595834)
+   L72: 12.491482613929;  more nodes: 12.491484996593;  tail from 10^4.5: 12.491435945976
+   u terms (in I2): basis 4.77e-6, quadrature 1.39e-34, tail 0.000596
+   guards: P_L2(0) True, slope 1.996773 True, |T| True
+   E_L2(1s, Z = 1) = 5.30155089004  u = 0.000255  (alpha^7 m; an estimate)
+Z = 2: I2 = 738.92531715524  (Q1 = 324.102092766, Q2 = 414.441890948, T = 0.381333)
+   L72: 738.92516466473;  more nodes: 738.92531715524;  tail from 10^4.5: 738.92217791574
+   u terms (in I2): basis 0.000305, quadrature 8.89e-33, tail 0.0381
+   guards: P_L2(0) True, slope 127.79347 True, |T| True
+   E_L2(1s, Z = 2) = 313.609644803  u = 0.0163  (alpha^7 m; an estimate)
+scaling check: I2(Z = 2) = 738.92531715524; from I2(1): 738.92531715524; difference -2.13e-14
+exit 0

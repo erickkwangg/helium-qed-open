@@ -8,6 +8,7 @@ import os
 import sys
 
 import mpmath as mp
+import pytest
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,9 +123,68 @@ def test_d2_reading_exact():
     assert abs(hyd_d2.check_cut()) < mp.mpf("1e-25")
 
 
+@pytest.mark.slow                       # about 4 to 7 s; the file's other tests take about 5 s together
 def test_d2_fit_matches_reading():
     """The rows' D_2 (fit_d2 on the n = 72 ladder, k = 1e3 .. 1e5.5) lies within 2e-5 of the reading's value
     (run 1: -1.1e-6 on this ladder, +9e-6 on the n = 96 ladder)."""
     H, S, v, w = _setup(1)
     d2 = h.fit_d2(H, S, v, w, 1)[0]
     assert abs(d2 - (9 - 10 * mp.log(2))) < mp.mpf("2e-5")
+
+
+# ---- hyd_el2.py (rule H-E2): its parts, on cheap cases; the rule's own output is checked below when it exists
+
+
+def test_el2_gauss_legendre_exact():
+    import hyd_el2 as e
+    mp.mp.dps = 40
+    x, w = e.gl(12)
+    for p in range(0, 23, 2):                       # exact for polynomials of degree <= 23
+        assert abs(sum(wi * xi ** p for xi, wi in zip(x, w)) - mp.mpf(2) / (p + 1)) < mp.mpf("1e-35")
+
+
+def test_el2_tail_closed_form():
+    """The closed form of T equals the integral of the fitted model (made-up coefficients, exact data)."""
+    import hyd_el2 as e
+    mp.mp.dps = 30
+    c = [mp.mpf("0.3"), mp.mpf("-1.7"), mp.mpf("2.2"), mp.mpf("0.9")]
+
+    class Fake:
+        Z = 1
+
+        def R(self, k):
+            L = mp.log(k)
+            return (c[0] * L + c[1]) * k ** mp.mpf(-1.5) + (c[2] * L + c[3]) / k ** 2
+
+    logK = mp.log(mp.mpf(10) ** 5)
+    t = e.tail(Fake(), logK, 12, 20)
+    # in u = ln k (a direct quadrature in k over [K, inf) is good to only 3e-16 here; run 1)
+    direct = mp.quad(lambda u: Fake().R(mp.exp(u)) * mp.exp(u), [logK, logK + 5, logK + 20, logK + 60, logK + 200])
+    assert abs(t - direct) < mp.mpf("1e-20")
+
+
+@pytest.mark.slow                       # about 4 to 7 s; the file's other tests take about 5 s together
+def test_el2_scaling_on_small_ladder():
+    """I2(Z = 2) = 64 [I2(1) + 4 ln^2 2 - 2 (9 - 10 ln 2) ln 2] for the same (scaled) ladder, to the quadrature's
+    accuracy: a test of the theta(k - 1) bookkeeping, not of the value."""
+    import hyd_el2 as e
+    mp.mp.dps = 40
+    lad = (20, "0.05", "1.8")
+    i1, _ = e.i2(e.Rows(1, lad), n1=24, n2=16)
+    i2z, _ = e.i2(e.Rows(2, lad), n1=24, n2=16)
+    pred = 64 * (i1 + 4 * mp.log(2) ** 2 - 2 * (9 - 10 * mp.log(2)) * mp.log(2))
+    assert abs(i2z - pred) < mp.mpf("1e-6") * 64
+
+
+def test_el2_rule_output_stored():
+    """Rule H-E2's one application (hyd_el2_output.txt, run 1): every guard passed for Z = 1 and 2, the Z scaling
+    holds to 1e-10, and the stored values are the ones NOTES.md section 5 quotes."""
+    path = os.path.join(HERE, "..", "helium", "checks", "w3c", "hyd_el2_output.txt")
+    text = open(path, encoding="utf-8").read()
+    assert text.count("guards: P_L2(0) True") == 2 and text.count("|T| True") == 2
+    assert text.count("slope") == 2 and "False" not in text
+    assert "E_L2(1s, Z = 1) = 5.30155089004  u = 0.000255" in text
+    assert "E_L2(1s, Z = 2) = 313.609644803  u = 0.0163" in text
+    diff = float(text.split("difference")[1].split()[0])
+    assert abs(diff) < 1e-10
+    assert text.strip().endswith("exit 0")

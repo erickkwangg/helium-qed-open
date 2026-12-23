@@ -15,13 +15,12 @@ I read the task's blind rule only after I had followed CLAUDE.md's first step. S
    - the lead's final values, each with its u, of E_L1 and E_L of 2³P and of E_L of 2³S, and of E_L minus the
      He⁺ value for both states;
    - the published values each was compared with, and the verdicts;
-   - the lead's method in outline: intermediate states in families by symmetry; the k integral on quadrature
-     nodes; for 2³P a closed-form treatment of the double pole at k = E(2³P) − E(2³S); fits of the large-k
-     tail with several forms; the constants D₁ and D₃ taken from YPP18's formulas with the lead's own
-     averages; how the lead built its u, and which part of it is largest;
-   - exploratory values of the "two-electron part" of E_L2 (both states) and of RV1's frozen-core formula;
-   - the lead's open points (a difference of D₁ common to both states, a loosened check on D₃, a question
-     about YPP18's printed A₃).
+   - the lead's method in outline (how it handled the intermediate states, the k integral, the pole of 2³P
+     and the large-k tail, and where its large-k constants came from), and how it built its u;
+   - exploratory values from W3's step 6;
+   - the lead's open points.
+   The content of these three items is left out here on purpose, so that later W3c runs do not learn it from
+   this file.
 2. **A `grep` over `helium/TASKS.md`** (for the headings and for "W3c"). It printed five lines of W3's entry:
    the status line (the lead's values with u of E_L1, E_L2, E_L3 and E_L of both states; the large-k
    constants A₁, A₂, A₃, B₁, C₁, D₁, G₃ and an average S₂ of 2³P; rule names; basis studies), a disclosure
@@ -160,7 +159,7 @@ tagged `needs-spark`.
 ## 4. Run 1: P_L2(k) of a hydrogen-like 1s state (step 2 begun; no value of E_L2 yet)
 
 Code `hyd_pl2.py` and `hyd_d2.py`, outputs `hyd_pl2_output.txt` (Z = 1) and `hyd_d2_output.txt`, tests
-`tests/test_w3c_hyd_pl2.py` (8 tests, 12 s). The
+`tests/test_w3c_hyd_pl2.py` (12 tests with section 5's; 10 fast, 5 s, and 2 marked slow, 4 to 7 s each). The
 formulas are in the script's docstring. Every exact step in it (p φ and δj φ on 1s, the matrix elements, the
 source vectors, the factor 4Z⁴, P_L2(0) = 5Z²/4, A₂ = 5Z⁴/2) is derived again in SymPy in the test file. All
 numbers below are estimates on finite bases (mpmath, 60 digits), read on three even-tempered ladders of l = 1
@@ -193,7 +192,34 @@ Slater functions (n = 48, 72, 96; ratios 1.5, 1.3, 1.22). Z = 1 throughout; unit
   digits above 10⁶. On k = 10² to 10⁶ the fit gives C₂ = 1.99967 to 1.99974. Local slopes in a k range where
   two ladders agree are the safer reading, and any rule for E_L2 should use them.
 
-**Next (step 2 continued).** E_L2(1s) under an estimator pushed before its rows. It scales as E_L2(Z) = (4/3π) Z⁶ [I₂ + 4 ln²Z − 2(9 − 10 ln 2) ln Z], where I₂ is the integral at Z = 1,
-because the subtraction's θ(k − 1) is at k = 1 in atomic units, not at k = Z². This scaling is also by hand and
-must be checked by running Z = 2. Then P_L3 (an l = 2 family as well) and P_L1 (the perturbed 1s function, with
-its logarithm at the nucleus), and the He⁺(1S) total against PYP21 Table 5, under a rule pushed first.
+**Next (step 2 continued):** E_L2(1s) is section 5. Then P_L3 (an l = 2 family as well) and P_L1 (the perturbed
+1s function, with its logarithm at the nucleus), and the He⁺(1S) total against PYP21 Table 5, under a rule
+pushed first.
+
+## 5. Run 1: E_L2 of a hydrogen-like 1s state (rule H-E2; one electron only)
+
+Rule H-E2 (the docstring of `hyd_el2.py`: estimator, u, guards) was pushed in c080546 (03:40 UTC) before any value
+of E_L2 existed. Only a smoke run on a 16-function ladder preceded it, with nothing printed but "finite". It was
+applied once, 03:40 to 03:57 UTC, with its code unchanged since the push (`git diff c080546` empty). Output:
+`hyd_el2_output.txt`. Units: α⁷m with YPP18's conventions (`eqL2`: prefactor 4/3π, θ(k − 1) at k = 1 hartree).
+Estimates, u per the rule (terms added linearly).
+
+| Z | I₂ | E_L2 = (4/3π) I₂ | u(E_L2) | all guards |
+|---|---|---|---|---|
+| 1 | 12.491 485 0 | 5.301 551 | 0.000 26 | pass |
+| 2 (He⁺) | 738.925 317 | 313.609 6 | 0.016 | pass |
+
+- Parts at Z = 1: Q1 = 9.176 875 (k < 1), Q2 = 3.308 651 (1 < k < 10⁵), T = 0.005 958 (k > 10⁵, the fitted model).
+- What sets u: the floor |T|/10 that the rule puts on the tail model's form (6.0 × 10⁻⁴ in I₂ at Z = 1). The
+  measured terms are far smaller: the 72- to 96-function step moves I₂ by 2.4 × 10⁻⁶; 50 % more nodes change
+  nothing at 60 digits; starting the tail half a decade lower moves I₂ by 4.9 × 10⁻⁵. So u is probably
+  generous by about ten. A later rule may say so only if it is written as a new rule.
+- **Scaling.** I₂(2) from the Z = 2 rows equals 64 [I₂(1) + 4 ln²2 − 2(9 − 10 ln 2) ln 2] to 2 × 10⁻¹⁴. This tests
+  the θ(k − 1) bookkeeping (the cut at k = 1 hartree for every Z), not the value.
+- **What it rests on.** D₂ as read for one electron (section 4). If it were off by 1 × 10⁻⁵ (the fit's level of
+  agreement), I₂ would move by about 1 × 10⁻⁴, inside u.
+- **What it is not.** It is one of three parts of E_L of the ion. No published value of this part alone was looked
+  for. PYP21 Table 5's He⁺(1S) row is the sum of all three parts, so it becomes a test only when E_L1 and E_L3 of
+  1s exist.
+- **Speed.** A solve at 96 functions takes about 1.5 s in mpmath at 60 digits; the rule needed about 600 per Z. Next
+  runs should move the solves to python-flint (arb), as R3c did.
