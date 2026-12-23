@@ -1,0 +1,26 @@
+W3c run 13: how sparse a ladder of r^0 functions may be, in the one-electron model (no helium number).
+
+Run 12 (hyd_coarse.py, NOTES.md section 20) found that a ladder of r^0 exp(-zeta r) functions (the one-electron
+analogue of the helium x1/r1 functions), zeta = 1.5 2^j up to kappa_max (12 functions), removes the coarse ladder's
+error at every k up to 1e6, where with two fixed ones it grows about like k from k ~ 1e3 and at 1e6 exceeds the error
+without them. In helium each zeta costs six functions (b = 1, 2, 3 and two beta) and their matrix elements are the
+slow ones, so the next helium step needs to know how few zeta will do. Here the same l = 1 channel (hyd_adjoint.py,
+exact matrix elements, 1s, Z = 1) and the same reference and ladders as hyd_coarse.py ('coarse', ratio 2, and 'half',
+ratio sqrt 2, r^1 and r^2 per zeta from 1/8 to kappa_max = 4096), with r^0 sets: ratio 2, 4 and 8 from zeta = 1.5 up
+to kappa_max; ratio 2 stopped at kappa_max / 16 and at kappa_max / 256; two fixed ones plus one at the top. Printed:
+k P_N(k) - k P_ref(k) at k = 10 to 1e6, and the basis's own limit minus 5/2. Every number is an estimate on a finite
+basis (mpmath, 80 digits); none is a helium number.
+
+ ladder      r^0 set  r^0    N  limit - 5/2       k = 10      k = 100     k = 1000    k = 10000   k = 100000  k = 1000000
+ coarse           x2   12   44     -1.85e-5     6.37e-12     5.45e-12     5.13e-12     4.79e-12     5.36e-12     7.39e-12
+ coarse           x4    6   38     -6.18e-5     5.58e-10     4.99e-11     1.38e-10     2.04e-10    -1.62e-10      1.42e-9
+ coarse           x8    4   36     -8.58e-5      2.41e-9      1.85e-9    -5.66e-10    -4.66e-10      3.54e-9    -1.38e-10
+ coarse   x2 to K/16    8   40     -1.55e-5     6.71e-12     5.96e-12      6.3e-12     7.33e-12     -2.1e-10      -5.7e-9
+ coarse  x2 to K/256    4   36    -0.000398     1.49e-11     3.12e-11     -1.06e-9     -1.25e-8     -1.19e-7     -1.17e-6
+ coarse    two + top    3   35      3.81e-5     9.39e-11     -1.56e-9     -5.03e-9     -9.62e-9     -1.52e-8     -2.41e-8
+   half           x2   12   74    -5.66e-11     6.16e-20     1.63e-19     4.56e-19     1.19e-18     1.58e-18    -1.64e-17
+   half           x4    6   68    -2.24e-10     3.82e-19     8.25e-19     2.41e-18     7.08e-18      2.0e-17     4.38e-17
+   half           x8    4   66    -3.25e-10     8.42e-19     1.57e-18      4.0e-18      1.2e-17     3.46e-17     8.52e-17
+   half   x2 to K/16    8   70    -4.89e-11     6.84e-20     1.81e-19     5.11e-19     1.36e-18     2.04e-18    -1.62e-17
+   half  x2 to K/256    4   66    -5.63e-11      7.8e-20     2.08e-19     4.02e-19     3.89e-19    -2.75e-18    -4.23e-17
+   half    two + top    3   65      4.4e-10    -7.18e-19    -1.23e-18     -5.7e-18    -3.33e-17    -8.76e-17    -1.99e-16
