@@ -410,6 +410,27 @@ in "(run 16)" (R3's, R3c's and W3's: titles and times only, which the rule allow
 forms no integral of P_L3 over k and no value of E_L3. Its transcript holds no number of the lead's, so later runs may
 read it.
 
+### Run 17 (2026-12-23, start 16:48 UTC): the same slip as runs 5 to 16, nothing of the lead's seen
+
+Run 17's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 13 to 16 and their log lines. Then the
+sizes of six top-level files and the top-level names; `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` in full; the
+last 30 headings of `JOURNAL.md` (W3's and W3c's titles and times, which the rule allows) and W3c's run 11 to 16 entries
+by line range (4049 to 4160, all W3c's); the names in this folder and in `tools/`; `print_entry.py`'s source; then
+`print_entry.py W3c`, and from there on the rule was kept. Also seen, all allowed: `tests/test_w3c_el2_value.py`,
+`.github/workflows/tests.yml` and `tools/test_shards.py` (code only; no shard's list of files was printed), parts of
+`he_el2.py`, `he_el2_rows.py`, `he_kgrid.py`, `hyd_el2.py`, `he_pl2.py`, `he_pl2_ladder.py` and `he_x1r1.py`, all of
+`he_pl3.py` and of R3c's `de.py` and `po.py`, `pe.py`'s `MP_action`; this file's headings, section 0's run 16 part and
+sections 1 to 3, 6 to 8, 12 and 26; `gh run list` for the tests workflow (run IDs, commit hashes and conclusions, no
+titles); YPP18's source, downloaded again (the same sha256 as section 1), lines 852 to 960 only (appendix C up to
+`C12`), not its Table 1. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (run 17 adds no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 17.** Blind, like runs 5 to 11 and 14 to 16. It fixes the CI failure of `tests/test_w3c_el2_value.py`
+(section 27) and builds the subtracted form of P_L3(k) of 2³S, pointwise only. It forms no integral of P_L3 over k and
+no value of E_L3. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -1856,3 +1877,70 @@ said otherwise; E = −2.175 227 995 69).
   two routes written for two electrons, against appendix C's printed A₃ (section 6's factor 10). (4) B₃ and C₃ against
   the rows; then D₃ fitted under section 12's readings (a) and (b), which decides that question. (5) Whether X_e's slow
   convergence matters at large k.
+
+## 27. Run 17: the subtracted form of P_L3(k) for 2³S, and ψ's own F₃ estimated from it (blind; pointwise only, no integral over k, no value of E_L3)
+
+Run 17 is blind to the lead (section 0). Code `he_pl3_sub.py`, output `he_pl3_sub_output.txt`, test
+`tests/test_w3c_he_pl3_sub.py` (4 tests, about 30 s, marked slow). Every number is an estimate on a finite basis, except
+the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise.
+
+- **First, a CI fix.** The full test run at c2d6854 failed in `tests/test_w3c_el2_value.py` (all six stored bases, and
+  the re-run of `he_el2.py`). Cause: `he_kgrid.D0 = mp.mpf(1) / 25` was formed at the mpmath precision active when the
+  module was first imported. As a script that is 53 bits, which every stored row used; in a CI shard an earlier test had
+  raised `mp.dps`, so the 12 nodes of panel P0 came out different in their last digits and no longer matched the
+  stored rows' k strings (24 of 36 matched at import precision 60). D0 is now fixed at 53 bits (cdeda00); 36 of 36 match
+  at import precision 15, 60 and 200, and the three affected test files pass with `mp.dps = 60` set before collection.
+  No stored row, output or value changes.
+- **Why the subtracted form.** E_L3 subtracts G₃k² + F₃k from kP_L3 exactly (`eqL3`). With section 26's split,
+  P_L3 = G₃k + F₃ + R(k)/10 and R(k) = [3⟨AX|G|AX⟩ − 2⟨AY|G|Av⟩]/N (A = E − H; X, Y, v as in section 26). So the k
+  integral of E_L3 needs only kR(k)/10 and its large-k constants A₃ to D₃: G₃ and F₃ drop out, and with them the direct
+  form's basis error G₃,N − G₃, which grows like k² in kP_L3. This is item (2) of section 26's list.
+- **Route.** New source vectors σ_k = ⟨F_k|A|X⟩ = Eτ_k − ⟨HF_k|X⟩ on R3c's ³Dᵉ basis, η_m = Eω_m − ⟨HF_m|Y⟩ and
+  ζ_m = Eb_m − ⟨HF_m|v⟩ on the ³Pᵒ basis. H acts on the basis function, which is regular: by de.py's couplings,
+  H(P[t_b]g) = Σ_c P[t_c]K_bc g, and by po.py's identity (2), H(x₁g) = x₁(K0g − g₁/r₁ − g_r/r) + x₂g_r/r. So no derivative
+  of ψ's singular channel functions (u, w ~ 1/r_a, q ~ 1/r) is needed, and every product is integrable term by term
+  (r⁻² at worst, which he_pl2's `r2_exact` does exactly). Then
+  R_N(k) = −[3σᵀ(H_D − (E − k)S_D)⁻¹σ − 2ηᵀ(H_P − (E − k)S_P)⁻¹ζ]/N, solved in arb at 320 bits.
+- **Code checks.** (1) With H replaced by the identity, the same code gives he_pl3's τ and ω and po's b, to 10⁻³⁸.
+  (2) With X, Y or v replaced by a basis function F_l, ⟨HF_k|F_l⟩ through this route equals de.py's and po.py's exact
+  rational H_kl: to 1.4 × 10⁻³⁷ (³Dᵉ, N 30) and 1.2 × 10⁻³⁸ (³Pᵒ, N 20), and to 2.7 × 10⁻³⁸ and 6.7 × 10⁻⁴⁰ on small
+  sets that mix exponents 640 and 5 120 with ordinary ones. So the new H-action and its integrals are right, steep
+  functions included. (3) The plateau below.
+- **The plateau, and ψ's own F₃.** P_N(k) − G₃k − R_N(k)/10, with G₃ ψ's exact value (section 26), should be flat in k
+  wherever both forms are converged, at ψ's own F₃, which section 26 could not compute exactly. At k = 0, P_N(0) = 0, so
+  the plateau is −R_N(0)/10. Its T part, 3σᵀ(H_D − ES_D)⁻¹σ/(10N), is a lower bound on the T part of ψ's F₃ that grows
+  with nested bases (H − E > 0 on ³Dᵉ, so the basis value of ⟨f|(H − E)⁻¹|f⟩ for f = (H − E)X is variational from
+  below). Bases without the steep ladder:
+
+  | bases | N_D, N_P | −R_N(0)/10 | T part | W part | plateau at k = 1 | at k = 16 | section 26's F₃,N |
+  |---|---|---|---|---|---|---|---|
+  | ω = 4 | 105, 70 | 2.079 129 | 3.001 772 | −0.922 643 | 2.077 055 | 2.059 585 | 1.989 21 |
+  | ω = 5 | 168, 112 | 2.093 699 | 3.017 528 | −0.923 829 | 2.092 932 | 2.085 005 | 2.033 82 |
+  | ω = 6 | 252, 168 | 2.102 800 | 3.026 520 | −0.923 721 | 2.102 310 | 2.097 590 | 2.060 98 |
+  | ω = 6, ψ at ω_ψ = 7 | 252, 168 | 2.102 738 | 3.026 432 | −0.923 694 | 2.102 236 | 2.097 484 | 2.060 98 |
+
+  The T part grows with the basis, as the bound says it must; the W part has settled to about 10⁻⁴. The estimate is
+  closer to appendix C's printed F₃ on ψ (2.121 633; 2.121 590 at ω_ψ = 7) than section 26's projections at every size,
+  and moves by +0.0146, then +0.0091. A geometric continuation of those two steps (ratio 0.62) would end near 2.118, which
+  is a reading, not a result. ψ's size barely matters (6 × 10⁻⁵ from ω_ψ = 5 to 7), so, as in section 26, the basis of
+  the intermediate states limits it. The plateau is flat to 2 × 10⁻³ from k = 0 to 1 on ω = 4 and to 5 × 10⁻⁴ on
+  ω = 6, while R_N/10 itself moves by 0.13 there. At large k it rises, as it must: it tends to (G₃,N − G₃)k + F₃,N, the
+  direct form's limit (for ω = 4 at k = 4 096 that is 6.513 × 10⁻⁴ × 4 096 + 1.989 21 = 4.6567 against 4.6574
+  printed; for ω = 6, 2.8670 against 2.8676; the rest is of order 1/k), which is one more check that R_N(k)/10 tends to
+  zero there as it should.
+- **A₃ on the bases.** The basis's limit of kR_N(k)/10 is A₃,N = −(3σᵀS⁻¹σ − 2ηᵀS⁻¹ζ)/(10N). Its T part again only
+  grows in size with the basis (it is a squared norm of a projection), so ψ's own A₃ has a T part at or below the last
+  value. Without the ladder: A₃,N = −26.19, −28.92, −31.09 for ω = 4, 5, 6 (T parts −23.57, −25.78, −27.54; W parts
+  −2.62, −3.14, −3.55); ω_ψ = 7 changes the last by 10⁻³. These move by −2.7, then −2.2, so they are far from
+  converged: (H − E)X near the nucleus needs the steep functions, as P_L2's source did. kR_N(k)/10 at k = 4 096 is
+  −30.90 on ω = 6, approaching A₃,N from above.
+- **Appendix C's printed A₃** (source lines 889 to 905), the terms integrable monomial by monomial, on ψ
+  (`he_pl3_sub.py a3`): −(4/5)⟨(E − V)²⟩ = −16.930 and −2πZ⟨δ(r₁) + δ(r₂)⟩ = −33.185 (4π⟨δ(r₁) + δ(r₂)⟩ = 33.185), sum
+  −50.115; under the printed overall 1/10 they give −5.011. −2⟨1/r²⟩ = −0.178. The other terms (the Z² one over r₁³r₂³,
+  −6(p₁·p₂)² + 6p₁²p₂², the p₂ ⋯ p₂ one and 2Zr₁·r/(r₁³r), each with its exchange partner) are not evaluated: single
+  monomials of them diverge (r₁⁻³), so they need the angular average done first, as section 17 did for D(ψ). For one
+  electron these two terms are all of A₃, and section 6 found them a factor 10 too small as printed. For helium, the
+  bases give A₃,N = −31.1 without the ladder, and its T part (−27.5) can only grow in size. If the printed 1/10
+  multiplied these two terms and the W part stayed near −3.5, the unevaluated terms would have to supply about −26 after
+  the 1/10, against −5.0 from these. That points to the same factor 10 as for one electron, but it is not shown until
+  the other terms are evaluated and the bases' A₃,N has converged.
