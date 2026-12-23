@@ -1,0 +1,10 @@
+He+(1S), Z = 2, by rule HI-E from the stored Z = 1 rules (units alpha^7 m; estimates)
+   I1: I(1) = -4.9023495691618;  2 c ln^2 2 - 2 d ln 2 = 1.859182819141;  I(2) = -194.76267200133 (by the law)
+   I2: I(1) = 12.491484996593;  2 c ln^2 2 - 2 d ln 2 = -0.94577691604218;  I(2) = 738.92531715524 (direct (rule H-E2))
+   I3: I(1) = -60.970542576217;  2 c ln^2 2 - 2 d ln 2 = -16.886049279566;  I(2) = -4982.8218787701 (by the law)
+   g1 True; g2: I2(2) by the law 738.92531715525, direct 738.92531715524, difference 1.24e-11 True; g3: worst relative difference 1.33e-58 True
+   E_L1(He+, 1S) = -41.3299226384  u = 0.102
+   E_L2(He+, 1S) = 313.609644803  u = 0.0163
+   E_L3(He+, 1S) = -1057.3876434  u = 0.0928
+   E_L(He+, 1S) = -785.107921239  u = 0.211  (alpha^7 m; an estimate)
+exit 0
