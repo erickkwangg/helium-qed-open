@@ -1212,8 +1212,7 @@ proved. k^1.5 δ is as in section 17: δ = kP − [A₂(ψ) + B(ψ)/√k + (C(ψ
 
 Code `he_x1r1.py` (output `he_x1r1_output.txt`) and `he_x1r1_compare.py` (output `he_x1r1_compare_output.txt`), tests
 `tests/test_w3c_x1r1.py` (6: four computed on small bases, about 30 s alone, and two that read the committed runs;
-marked slow). Blind to the lead (section 0). Everything here is an
-estimate; nothing is proved.
+marked slow). Blind to the lead (section 0). Everything here is an estimate; nothing is proved.
 
 - **The functions.** F = x₁φ − x₂φ̃ with φ = r₁⁻¹ r₂^b e^(−ζr₁ − βr₂), b ≥ 1, c = 0. So x₁φ = r̂₁ r₂^b e^(…) is finite
   and non-zero at r₁ = 0, the analogue of run 10's r⁰e^(−3r)Y₁. This run used ζ = 3, 6, β = 4/5, 5/2 (ψ's pair) and
@@ -1231,8 +1230,9 @@ estimate; nothing is proved.
   stored to 45 (he_pl2_ladder's cache). b stays exact (no index below −1); a is `he_pl2.a_vector`'s.
 - **Checks.** (1) H computed both ways agrees to 6 × 10⁻⁶² (relative) between new functions, to 3 × 10⁻⁵⁹ between
   new functions and old ones with b ≥ 1 on a small basis, and to 8 × 10⁻⁶¹ against the steepest old functions
-  (κ = 640 and 5120, b ≥ 1). In the ladder runs the new block is symmetric to 8 × 10⁻⁴⁶, the cache's precision. (2) With λ = 0 and Z = 2, on a basis that holds 1s2p exactly, the
-  lowest ³Pᵒ value stays −5/2 to 30 digits with the new functions; wrong elements would pull it below. With λ = 1
+  (κ = 640 and 5120, b ≥ 1). In the ladder runs the new block is symmetric to 8 × 10⁻⁴⁶, the cache's precision.
+  (2) With λ = 0 and Z = 2, on a basis that holds 1s2p exactly, the lowest ³Pᵒ value stays −5/2 to 30 digits with
+  the new functions; wrong elements would pull it below. With λ = 1
   they lower it, from −2.11887 to −2.11980 on that small basis. (3) The 'dense' ladder alone, through the new code,
   reproduces run 7's rows to the 16 digits printed there.
 - **The test** (`he_x1r1_compare.py`; ψ at ω = 5). Two ladders, R3c's `dense` (ratio 2, κ_max = 5120, N 432) and
@@ -1254,14 +1254,13 @@ estimate; nothing is proved.
   So up to k = 300 the step is 20 to 100 times smaller. But it has the other sign and, from k = 100 on, grows about
   like k: a factor 8 to 18 per decade, larger than without them from k = 10⁵ on. The basis limit with them is above
   A2(ψ): +0.00228 (dense) and +0.00120 (ext), close to +12/κ_max (11.7, 12.2); as c/κ_max + constant the constant is
-  only 1 × 10⁻⁴. In k^1.5 δ (ψ's own constants),
-  the rows with them agree with each other to 0.02 up to k = 10³. They lie 0.24 above run 10's extrapolated half-ladder
+  only 1 × 10⁻⁴. In k^1.5 δ (ψ's own constants), the rows with them agree with each other to 0.02 up to k = 10³. They lie 0.24 above run 10's extrapolated half-ladder
   rows at 10³, 1.2 to 3.4 above them at 2 × 10³ to 3 × 10³, and far above from 10⁴ on (237 to 241 against 180.5 at
   10⁴; 1.3 to 1.4 × 10⁴ at 10⁵).
-- **A reading, not tested.** Near nucleus 1 the adjoint is r̂₁ h(r₁), with h(0) ≠ 0 and h falling off within
+- **A reading, tested in part by the half ladder below.** Near nucleus 1 the adjoint is r̂₁ h(r₁), with h(0) ≠ 0 and h falling off within
   r₁ ≈ 1/√(2k). Without the new functions the basis misses h(0) below r₁ ≈ 1/κ_max, hence c√k/κ_max. With them, the
   constant comes from r̂₁e^(−ζr₁) out to r₁ ≈ 1/ζ, and the ladder must cancel it between 1/√(2k) and 1/ζ. That range
-  widens with k, and a ratio-2 ladder cancels a constant poorly. Run 10's one-electron ladder was 96 functions dense.
+  widens with k, and a ratio-2 ladder cancels a constant poorly. Run 10's one-electron ladder had 96 functions.
   The partners (b = 1 to 3, two β) also cover ψ(0, r₂) only in part, and the part they miss may be what the +12/κ_max
   is. Only S and H of the new functions were checked both ways; their a entries come from `he_pl2.a_vector`'s
   by-parts formula, which needs no boundary term for r̂₁ (F·r̂₁ is finite and ∇₁²ψ ≈ −2Zψ(0, r₂)/r₁, so the surface
@@ -1279,8 +1278,8 @@ estimate; nothing is proved.
   give rows close to run 10's extrapolated ones up to 10⁴, by another route, and worse rows beyond 3 × 10⁴. For the
   rule, the ladders alone, extrapolated in 1/κ_max (section 18), stay the route; the 0.5 between the two routes at 10⁴
   is a first measure of the rows' systematic error there.
-- **Next (blind runs).** (1) Done in this run: the half ladder (above). (2) A ladder of ζ for the new functions (say ζ = 3 × 2^j up to κ_max), so that r̂₁ times a short-range h can
-  be built from functions with h(0) ≠ 0. In one electron, four ζ from 0.7 to 5.6 did it on a 96-function ladder.
+- **Next (blind runs).** (1) Done in this run: the half ladder (above). (2) A ladder of ζ for the new functions (say
+  ζ = 3 × 2^j up to κ_max), so that r̂₁ times a short-range h can be built from functions with h(0) ≠ 0. In one electron, four ζ from 0.7 to 5.6 did it on a 96-function ladder.
   (3) More partners (b up to 5, a third β). (4) An independent check of the new functions' a entries: a product state
   with λ = 0, whose P_L2 is the sum of the one-electron P_L2 of its two orbitals. (5) Then section 18's list: F = 0
   for two electrons, the second basis error near 10⁵, the k grid, rule HE-E2 pushed before any integral of helium rows
