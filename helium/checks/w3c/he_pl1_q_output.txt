@@ -1,0 +1,22 @@
+W3c run 22: he_pl1_q.py (the Q part of P_pwf for 2³S: its source vector on psi's pair in both orders, and two checks).
+Made by: OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_q.py OMEGA_PSI OMEGA (GitHub Actions runner, 2026-12-23).
+route_err: the largest |b(route, Q -> 1) - b(R3c, exact)|; TQ0_basis: -2 c'.rho/N; TQ0_closed: 2 <(Q - <Q>) psi|R.grad psi>/N;
+A1_Q: 2 <(Q - <Q>) psi|P^2 psi>/N (A1's Q term). Estimates on small psi; no rows over k, no integral over k.
+
+omega_psi 2  omega 2  N 20  (260.0 s)
+  E           -2.1704846597513404678
+  Qav         -1.0330396871357987374
+  route_err   3.0305713732137099815e-39
+  TQ0_basis   -1.1039138976339145988
+  TQ0_closed  -1.1039138976339145988
+  A1_Q        -16.207707912508791807
+  TQ0_basis - TQ0_closed  -5.74e-39
+
+omega_psi 1  omega 1  N 8  (110.7 s)
+  E           -2.1294842601587358547
+  Qav         -1.098786984801413251
+  route_err   5.0509522886895166358e-40
+  TQ0_basis   -1.1599925286800764386
+  TQ0_closed  -1.1599925286800764386
+  A1_Q        -18.305990286975003569
+  TQ0_basis - TQ0_closed  1.31e-39
