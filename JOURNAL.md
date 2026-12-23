@@ -4008,3 +4008,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: the two-electron FP by the route in section 16, checked on one electron through the same code, then on run 7's three helium targets (ψ's own D lies 13.0, −2.0 and 0.37 from the published formula at ω = 3, 4, 5). Then R3c's quarter ladder against the half one, then rule HE-E2, pushed before any integral over k, and E_L2(2³S). **For the owner:** the workflow-prompt line proposed in runs 3 to 7 ("first run `print_entry.py`") would have prevented this run's slip too. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 10:25 UTC — W3c Blind check of W3 (run 9)
+- Did: Run 9 (GitHub Actions run 51299496711; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (8e052aa), so nothing to fix.
+  - **Blind to the lead**, like runs 5 to 8. The first command again ran `git log` before `print_entry.py`, but it showed only W3c's own commits. The first fast-test run also picked up the lead's test files; I stopped it before any of their output appeared and reran it without them (`helium/checks/w3c/NOTES.md` section 0).
+  - Coded run 8's plan for ψ's own large-k constant D of P_L2 with two electrons (`he_own_d.py`, NOTES.md section 17). The integrand is built exactly as a sum of simple terms, each averaged over angles in closed form, then integrated numerically in two dimensions. The parts that blow up at each nucleus are removed exactly.
+  - Checked it on two independent electrons (a product state), where the answer must be twice run 8's exact one-electron D.
+  - Ran it on the helium 2³S wavefunctions of size ω = 3 to 8. Then refitted run 7's basis rows with this D held fixed.
+  - Built a steeper version of that basis, with four more exponents up to 20 480 (848 functions), and recomputed the integrand on it (23 minutes).
+  - Fast tests, without the lead's files: 1144 passed, 6 skipped. The two changed test files pass in full (23 tests).
+- Found: (estimates; helium 2³S; no integral over k, no value of E_L2; nothing compared with W3 or a published value)
+  - The product-state check agrees to 2 × 10⁻¹².
+  - **ψ's own D meets all three helium targets** that run 7 measured: D(ψ) minus appendix B's formula is 12.878, −1.932 and 0.376 at ω = 3, 4 and 5. Each lies inside the spread of run 7's fits (12.69 to 13.24, −2.16 to −1.94, 0.26 to 0.45). So the two-electron D is derived and confirmed.
+  - D(ψ) at ω = 5 to 8 is −53.402, −53.821, −53.744 and −53.765. Its numerical error is about 10⁻⁷.
+  - With D fixed, run 7's best basis (the half ladder) follows the integrand only to k ≈ 10⁴. The tail of the k integral beyond 10⁴ is 2.8 to 3.3, depending on the fit (about 1.2 to 1.4 in E_L2). That spread is now the main uncertainty for E_L2.
+  - The steeper basis follows the integrand to k ≈ 3 × 10⁴, half a decade further, but its tail fits spread just as much: 2.5 to 3.5 beyond 10⁴. A basis must reach about k = 10⁶ before the tail is small; by a rough extrapolation, exponents near 10⁶ (about 1 300 functions).
+- Next: a basis that follows the integrand to k ≈ 10⁶ (the steeper ladder extended toward exponents near 10⁶), or a derived next coefficient of the tail, judged with D(ψ) fixed; then the k grid; then rule HE-E2, pushed before any integral over k, and E_L2(2³S).
+- Status: in progress

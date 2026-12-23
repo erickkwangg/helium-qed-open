@@ -347,12 +347,13 @@ def d2_formula(path=os.path.join(HERE, "he_d2_output.txt")):
     return out
 
 
-def half_rows(path=os.path.join(HERE, "he_pl2_ladder_output.txt")):
-    """Run 7's half-ladder rows k P_N(k) by omega_psi, with the D windows it fitted."""
+def half_rows(path=os.path.join(HERE, "he_pl2_ladder_output.txt"), ladder="half"):
+    """The rows k P_N(k) of one ladder of he_pl2_ladder_output.txt by omega_psi (run 7's half ladder by default; run 9's
+    steeper 'halfx' at omega_psi 5), with the D windows fitted there."""
     out, om = {}, None
     for line in open(path):
         parts = line.split()
-        if line.startswith("basis") and "ladder half" in line:
+        if line.startswith("basis") and f"ladder {ladder} steep" in line:
             om = int(parts[parts.index("psi") + 2])
             out[om] = {"rows": [], "fits": []}
         elif line.startswith("basis"):
@@ -391,6 +392,17 @@ def table(oms=(3, 4, 5, 6, 7, 8)):
             d = kp - (o["A2(psi)"] + B / math.sqrt(k) + (o["C(psi)"] * math.log(k) + o["D(psi)"]) / k)
             print(f"  k {k:9.0f}  delta {d: .4e}  k^1.5 delta {d * k ** 1.5: .3f}")
     tail_fits(res, rows)
+    rows_x = half_rows(ladder="halfx")
+    if rows_x and 5 in res:
+        o = res[5]
+        B = -2 * math.sqrt(2) * o["C(psi)"] / 2
+        print()
+        print("run 9's steeper half ladder (halfx: half plus kappa = 7240 to 20480, N 848), psi at omega 5, same delta:")
+        for (k, kp), (k0, kp0) in zip(rows_x[5]["rows"], rows[5]["rows"]):
+            d = kp - (o["A2(psi)"] + B / math.sqrt(k) + (o["C(psi)"] * math.log(k) + o["D(psi)"]) / k)
+            print(f"  k {k:9.0f}  delta {d: .4e}  k^1.5 delta {d * k ** 1.5: 10.3f}   halfx - half rows {kp - kp0: .3e}")
+        tail_fits({5: o}, rows_x, windows=((100, 1000), (300, 3000), (1000, 10000), (2000, 30000), (1000, 30000),
+                                           (3000, 100000)))
     return res
 
 

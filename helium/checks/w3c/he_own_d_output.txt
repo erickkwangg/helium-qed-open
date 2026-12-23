@@ -19,8 +19,8 @@ product state, Z = 1, ls = (1, Fraction(1, 2)), cs = (Fraction(6, 5), Fraction(3
   c1 check   -4.440892098500626e-16
   halves     (315.03526601824507, 315.0352660182451)
   monomials  292
-  build s    0.0040667057037353516
-  quad s     0.16420435905456543
+  build s    0.0032515525817871094
+  quad s     0.1592702865600586
   D(product)/2 - D(phi) = 1.754e-14
 product state, Z = 1, ls = (1,), cs = (Fraction(11, 10),): one-electron D(phi) = 4.327903351657, E(phi) = -0.495000000000
   N          5.571134384358965
@@ -33,8 +33,8 @@ product state, Z = 1, ls = (1,), cs = (Fraction(11, 10),): one-electron D(phi) =
   c1 check   -2.220446049250313e-16
   halves     (40.71039455313113, 40.71039455313113)
   monomials  33
-  build s    0.0005176067352294922
-  quad s     0.0675966739654541
+  build s    0.0005338191986083984
+  quad s     0.06707000732421875
   D(product)/2 - D(phi) = 3.908e-14
 product state, Z = 2, ls = (1, Fraction(1, 2)), cs = (Fraction(5, 2), Fraction(3, 2)): one-electron D(phi) = 16.697556984515, E(phi) = -1.993787836126
   N          0.6830552700038964
@@ -47,8 +47,8 @@ product state, Z = 2, ls = (1, Fraction(1, 2)), cs = (Fraction(5, 2), Fraction(3
   c1 check   0.0
   halves     (112.87847957379046, 112.87847957379046)
   monomials  297
-  build s    0.003060579299926758
-  quad s     0.15686583518981934
+  build s    0.0030498504638671875
+  quad s     0.15492844581604004
   D(product)/2 - D(phi) = 1.993e-12
 
 helium 2³S, psi omega 3 (N_psi 20), E = -2.174836453997579
@@ -62,8 +62,8 @@ helium 2³S, psi omega 3 (N_psi 20), E = -2.174836453997579
   c1 check   -3.3306690738754696e-16
   halves     (2332.1130643064303, 2332.113064306428)
   monomials  2557
-  build s    0.4884960651397705
-  quad s     0.5327003002166748
+  build s    0.49041199684143066
+  quad s     0.5078654289245605
   D(psi) - D2 (appendix B on psi, run 6) = 12.878239;  run 7's half-ladder fits: 13.239, 12.965, 12.690 (mean 12.965)
 helium 2³S, psi omega 4 (N_psi 35), E = -2.175204306693791
   N          59.99606975629602
@@ -76,8 +76,8 @@ helium 2³S, psi omega 4 (N_psi 35), E = -2.175204306693791
   c1 check   4.951594689828198e-14
   halves     (2009.6849618619021, 2009.6849618619317)
   monomials  3750
-  build s    1.1226108074188232
-  quad s     0.8639228343963623
+  build s    1.1154005527496338
+  quad s     0.8774456977844238
   D(psi) - D2 (appendix B on psi, run 6) = -1.931959;  run 7's half-ladder fits: -1.937, -1.967, -2.158 (mean -2.021)
 helium 2³S, psi omega 5 (N_psi 56), E = -2.175227995686597
   N          324.0733181567921
@@ -90,8 +90,8 @@ helium 2³S, psi omega 5 (N_psi 56), E = -2.175227995686597
   c1 check   1.2456702336294256e-13
   halves     (11246.366589417397, 11246.366589417805)
   monomials  5205
-  build s    2.3345565795898438
-  quad s     1.5131957530975342
+  build s    2.318056106567383
+  quad s     1.4869792461395264
   D(psi) - D2 (appendix B on psi, run 6) = 0.376471;  run 7's half-ladder fits: 0.451, 0.410, 0.256 (mean 0.372)
 helium 2³S, psi omega 6 (N_psi 84), E = -2.175229317013039
   N          147.78799809281819
@@ -104,8 +104,8 @@ helium 2³S, psi omega 6 (N_psi 84), E = -2.175229317013039
   c1 check   -1.57862611871451e-12
   halves     (5095.704941373449, 5095.704941374761)
   monomials  6948
-  build s    4.309250831604004
-  quad s     2.593127965927124
+  build s    4.303774118423462
+  quad s     2.676961660385132
   D(psi) - D2 (appendix B on psi, run 6) = -0.052664
 helium 2³S, psi omega 7 (N_psi 120), E = -2.17522936781381
   N          156.77185009621826
@@ -118,8 +118,8 @@ helium 2³S, psi omega 7 (N_psi 120), E = -2.17522936781381
   c1 check   2.5863089447852872e-11
   halves     (5411.758369460569, 5411.758369506134)
   monomials  9003
-  build s    7.521913766860962
-  quad s     4.382584571838379
+  build s    7.610076904296875
+  quad s     4.4682111740112305
 helium 2³S, psi omega 8 (N_psi 165), E = -2.175229375840289
   N          21.05662189087666
   psiR/N     8.09689491136987e-12
@@ -131,8 +131,8 @@ helium 2³S, psi omega 8 (N_psi 165), E = -2.175229375840289
   c1 check   -9.938760925365386e-11
   halves     (726.6417684344349, 726.6417682503677)
   monomials  11394
-  build s    12.631776571273804
-  quad s     7.2908854484558105
+  build s    12.785035371780396
+  quad s     7.291102647781372
 
 the half-ladder rows of run 7 against psi's own constants (A2(psi), B(psi) = B2 (1 + rho), C(psi), D(psi)):
 delta = k P_N - [A2(psi) + B(psi)/sqrt(k) + (C(psi) ln k + D(psi))/k];  k^1.5 delta is the next terms, E + F ln k,
@@ -218,3 +218,35 @@ omega_psi 5
   k  1000-10000 E + F ln k + G/sqrt k  E   273.50 F  -10.42 G    172.6  rms  0.02  tails  12.7945   3.3109   1.7428
   k  2000-30000 E + F ln k             E   313.08 F  -14.94 G      0.0  rms  2.31  tails  11.3851   2.9124   1.4920
   k  2000-30000 E + F ln k + G/sqrt k  E   447.10 F  -27.01 G  -1984.6  rms  0.87  tails  -2.6353   0.8591   0.5751
+
+run 9's steeper half ladder (halfx: half plus kappa = 7240 to 20480, N 848), psi at omega 5, same delta:
+  k         1  delta  2.0285e+02  k^1.5 delta    202.849   halfx - half rows -9.454e-10
+  k        10  delta  7.7199e+00  k^1.5 delta    244.124   halfx - half rows  7.778e-09
+  k       100  delta  2.3689e-01  k^1.5 delta    236.894   halfx - half rows  1.118e-07
+  k       200  delta  8.0844e-02  k^1.5 delta    228.662   halfx - half rows  1.507e-07
+  k       300  delta  4.2978e-02  k^1.5 delta    223.323   halfx - half rows  1.799e-07
+  k       500  delta  1.9353e-02  k^1.5 delta    216.377   halfx - half rows  2.256e-07
+  k      1000  delta  6.5467e-03  k^1.5 delta    207.025   halfx - half rows  3.084e-07
+  k      2000  delta  2.2159e-03  k^1.5 delta    198.195   halfx - half rows  4.243e-07
+  k      3000  delta  1.1768e-03  k^1.5 delta    193.372   halfx - half rows  5.128e-07
+  k     10000  delta  1.8020e-04  k^1.5 delta    180.200   halfx - half rows  9.106e-07
+  k     30000  delta  3.1742e-05  k^1.5 delta    164.938   halfx - half rows  1.555e-06
+  k    100000  delta  3.2464e-06  k^1.5 delta    102.662   halfx - half rows  2.821e-06
+  k    300000  delta -1.6903e-06  k^1.5 delta   -277.749   halfx - half rows  4.884e-06
+  k   1000000  delta -3.7891e-06  k^1.5 delta  -3789.125   halfx - half rows  8.972e-06
+
+fits of the next terms with psi's own A2, B, C, D fixed (k^1.5 delta = E + F ln k [+ G/sqrt k]), rms of the fit,
+and the tail beyond K = 1e3, 1e4, 3e4 that each fit implies:
+omega_psi 5
+  k   100- 1000 E + F ln k             E   297.36 F  -13.04 G      0.0  rms  0.32  tails  11.4624   3.0243   1.5807
+  k   100- 1000 E + F ln k + G/sqrt k  E   313.82 F  -15.14 G    -71.5  rms  0.09  tails  10.7515   2.8084   1.4446
+  k   300- 3000 E + F ln k             E   297.49 F  -13.04 G      0.0  rms  0.25  tails  11.4661   3.0252   1.5811
+  k   300- 3000 E + F ln k + G/sqrt k  E   281.41 F  -11.25 G    106.0  rms  0.08  tails  12.2997   3.2147   1.6908
+  k  1000-10000 E + F ln k             E   286.57 F  -11.58 G      0.0  rms  0.40  tails  11.5984   3.1343   1.6626
+  k  1000-10000 E + F ln k + G/sqrt k  E   260.72 F   -9.04 G    277.7  rms  0.01  tails  13.5899   3.4702   1.8298
+  k  2000-30000 E + F ln k             E   290.78 F  -12.14 G      0.0  rms  0.73  tails  11.5515   3.0939   1.6322
+  k  2000-30000 E + F ln k + G/sqrt k  E   330.49 F  -15.72 G   -588.0  rms  0.37  tails   7.3972   2.4854   1.3606
+  k  1000-30000 E + F ln k             E   290.98 F  -12.16 G      0.0  rms  0.65  tails  11.5521   3.0931   1.6315
+  k  1000-30000 E + F ln k + G/sqrt k  E   299.27 F  -12.93 G   -104.7  rms  0.61  tails  10.8167   2.9800   1.5788
+  k  3000-100000 E + F ln k             E   402.32 F  -24.80 G      0.0  rms 13.05  tails  11.4739   2.4864   1.1209
+  k  3000-100000 E + F ln k + G/sqrt k  E   819.82 F  -59.76 G  -8200.4  rms  5.87  tails -46.6662  -5.3760  -2.1192

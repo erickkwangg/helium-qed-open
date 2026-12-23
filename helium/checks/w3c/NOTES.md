@@ -1068,11 +1068,22 @@ bases. Nothing is proved.
   K = 10⁴ the spread of the fits alone is about ±0.25 in the integral, or ±0.1 in E_L2. A rule needs either a basis that
   follows P_L2 to k ≈ 10⁵ to 10⁶, which brings the tail below about 0.3 and its spread toward 0.03, or a derived
   k^(−3/2) coefficient.
+- **A steeper half ladder, at the end of run 9.** This is `he_pl2_ladder.py`'s new ladder `halfx`: the half ladder plus
+  κ = 7 240, 10 240, 14 480 and 20 480, N = 848, ψ at ω = 5. Its block is at the end of `he_pl2_ladder_output.txt`: 5 443
+  quadratures in 872 s on three workers, 1 370 s in all. The basis's own limit comes 3.3 times closer:
+  A₂N − A₂(ψ) = −0.001 56, against −0.005 2 for the half ladder. Its rows lie above the half ladder's by 1 × 10⁻⁷ at
+  k = 100, 9 × 10⁻⁷ at 10⁴ and 2.8 × 10⁻⁶ at 10⁵. With D(ψ) fixed, k^1.5 δ follows the trend to 3 × 10⁴ (165, where the half
+  ladder gave 157) and breaks by 10⁵ (103, where the trend gives about 150). So a factor 4 in κ_max carried the reach in k
+  by about 3. The tail fits on `halfx` (windows inside 3 × 10⁴) give 2.5 to 3.5 at K = 10⁴ and 1.4 to 1.8 at 3 × 10⁴. The
+  spread is not smaller, because the extra half decade does not pin E and F. To make the tail small, a ladder must follow
+  P_L2 to about 10⁶. Extrapolating roughly from these two ladders, that needs κ_max near 10⁶: about 13 more exponents at
+  ratio √2, N about 1 300. The alternative is to derive the k^(−3/2) coefficient.
 - **Speed.** The exact build takes 0.5 s at ω = 3 and 13 s at ω = 8, the quadrature 0.6 to 7 s. No arbitrary-precision
   quadrature is needed.
-- **Next (blind runs).** (1) A ladder that follows P_L2 to 10⁵ or 10⁶, judged by k^1.5 δ with D(ψ) fixed. Candidates:
-  R3c's quarter ladder T1q (37 steep exponents, about 1 300 functions; its new quadratures, and by N³ scaling from run 7
-  about 2 minutes per k), or the half ladder extended beyond κ = 5 120. (2) The k grid for the integral: Gauss-Legendre in
+- **Next (blind runs).** (1) A ladder that follows P_L2 to about 10⁶, judged by k^1.5 δ with D(ψ) fixed: `halfx` extended
+  at ratio √2 toward κ near 10⁶ (N about 1 300; by N³ scaling from run 7, about 2 minutes per k on one core). R3c's quarter
+  ladder T1q (37 exponents, about 1 300 functions) is denser but no steeper than 5 120, and steepness is what moved the
+  reach. Or derive the k^(−3/2) coefficient instead. (2) The k grid for the integral: Gauss-Legendre in
   ln k per decade, its error measured by halving. (3) Rule HE-E2, pushed before any integral over k: the integral up to K
   with A₂(ψ), B(ψ), C(ψ) and this section's D(ψ) subtracted; the tail from fits of E and F below K; u from the windows,
   the ladders and ψ's ω. Then E_L2(2³S). (4) E_L3 and E_L1 will need the same test, whether their D follows ψ's local
