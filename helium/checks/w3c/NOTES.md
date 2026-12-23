@@ -1444,6 +1444,15 @@ estimate.
   x₁/r₁ functions and for old functions with and without r₁₂. With section 20, the a and b entries of every kind of
   function in the helium ³Pᵒ basis are now checked against a route that shares no code with `he_pl2` or `po`. Run 11's
   overshoot does not come from these entries.
+- **The S and H elements of the x₁/r₁ functions** (`x1r1_sh_direct.py`, output `x1r1_sh_direct_output.txt`, under a
+  minute; test `tests/test_w3c_x1r1_sh_direct.py`, 2, about 5 s). Run 11 checked them only against themselves (H on
+  the bra or on the ket, the same `po.py` formulas) and by the λ = 0 test, which does not reach the 1/r₁₂ term. The
+  same route gives them directly: for G = x₁C + x₂E, HG = x₁C′ + x₂E′ from ∇²(x f) = x∇²f + 2∇f, with
+  V = −Z/r₁ − Z/r₂ + λ/r₁₂ (Z = 2, λ = 1). Nine pairs, as `he_x1r1.new_rows` forms them (H on the ket; for a new bra
+  and an old ket, H on the old one): new with new (five, one of them both ways round, one with ζ = 5120) and new with
+  old (four, with c = 0 and 1, one with ζ = 640). All agree with `he_x1r1.pair_SH` to 1.8 × 10⁻⁴² (S) and
+  1.7 × 10⁻⁴² (H). So every input of run 11's rows with x₁/r₁ functions (S, H, a, b) has now been checked by a second
+  route, and the overshoot of section 19 comes from the basis, not from a coding error in those inputs.
 - **How few r⁰ functions** (`hyd_r0_sparse.py`). The l = 1 channel of `hyd_adjoint.py` with section 20's reference and
   ladders (r¹ and r² per ζ from 1/8 to κ_max = 4096; coarse: ratio 2, half: ratio √2). r⁰e^(−ζr) sets: ζ = 1.5 × 2^j,
   1.5 × 4^j or 1.5 × 8^j, each up to κ_max (12, 6 and 4 functions; the last stops at 768); 1.5 × 2^j stopped early, at
