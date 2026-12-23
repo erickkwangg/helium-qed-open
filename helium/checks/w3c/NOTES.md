@@ -2255,7 +2255,10 @@ an estimate except the exact checks.
   test `test_own_constants_of_trial_functions`). `own_constants` adds ψ's own B₃ = (5√2/7)P₁ and C₃ = −Λ/2, where P₁
   is the 1/ε coefficient of the same pairing; 5√2/7 is fixed on 1s and is exact on 2s and 3s. The trial functions are
   e^(−ζr) with ζ = 0.9, 1.1, 1.2 (Z = 1, E = ⟨H⟩), whose cusp is wrong. They give B₃ = 8√2ζ⁵ and C₃ = −8ζ⁵, that is
-  2√2c²⟨4πδ⟩ and −2Zc²⟨4πδ⟩ with c = ζ the cusp: these are the cusp factors that sections 15 and 28 had assumed. With
+  2√2c²⟨4πδ⟩ and −2Zc²⟨4πδ⟩ with c = ζ the cusp. For helium the matching factor is
+  ⟨4πδ³(r₁)ψ₁²⟩/(Z²⟨4πδ³(r₁)ψ²⟩), computed from P1c and d0 in `he_d3_output.txt`. It is 1 + 1.840 75 × 10⁻⁴ at
+  ω_ψ = 5 and 1 − 1.554 98 × 10⁻⁵ at ω_ψ = 6, equal to all printed digits to the factor 1 + ρ that sections 28 and 29
+  applied to B₃ and C₃ (`he_d2.own_b_ratio`). So the helium fits used the B₃ and C₃ that this form gives. With
   these A₃, B₃, C₃ fixed, the rows' D₃ (n = 96, two windows) is 8.333 019 9 and 8.332 994 7 (ζ = 1.1), 4.704 121 1 and
   4.704 103 9 (0.9), 8.964 633 3 and 8.964 623 5 (1.2). The form gives 8.332 990 6, 4.704 097 7 and 8.964 613 8. They
   agree to 4 × 10⁻⁶ to 3 × 10⁻⁵, as the exact 1s state does (section 6's fits, 5 × 10⁻⁶ to 3 × 10⁻⁵). So for one electron

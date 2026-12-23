@@ -4193,3 +4193,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the paper's D₃ on ψ under section 12's two readings, against the fitted D₃. The rows' error above k ≈ 2 000, measured by the ladder's reach as for E_L2. Then the rule for E_L3(2³S), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 19:36 UTC — W3c Blind check of W3 (run 19)
+- Did: Run 19 (GitHub Actions run 51411726407; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (238c6de), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Evaluated the paper's formula for D₃ on my 2³S trial function ψ** (`he_d3.py`). D₃ is the 1/k coefficient of E_L3's integrand at large photon energy k. I used both readings of the paper's remark on one of its terms (NOTES.md section 12), at four sizes of ψ.
+  - **Refitted the rows' D₃** with three fit forms, at three sizes of ψ. For the third size (ω_ψ = 7) I computed new rows (7.5 minutes).
+  - **Tested the paper's one-electron D₃ on hydrogen 2s and 3s** (`hyd_s_pl3.py`, new code for any s state). The 1s test of run 2 could not check how the formula splits two of its coefficients; 2s and 3s can.
+  - **Then took the first step toward ψ's own D₃**, which the E_L3 rule needs: a formula built from finite parts of the source integrals, as run 8 did for E_L2. I tested it on hydrogen states and on trial functions that are not eigenstates.
+  - Formed no integral over k and no value of E_L3.
+- Found: (estimates, except the exact checks)
+  - **On 2³S the two readings differ by only 0.006.** The formula gives D₃ = 1 175.04 under reading (a) and 0.006 more under (b), settled to about 0.1 in ψ's size. So 2³S cannot settle section 12's question; 2³P must. Without the paper's projection the value would be 40 higher.
+  - **The paper's one-electron D₃ holds for 2s and 3s.** The rows give 0.824 399 6 (2s) and 0.244 390 8 (3s); the formula gives 0.824 397 2 and 0.244 388 0. A misprint that 1s could hide would show in 2s at 3/80 per unit.
+  - **The formula's own steps check out.** Its final form follows from its two parts and a printed identity, coefficient by coefficient, in exact fractions. The identity holds on ψ to 2 × 10⁻⁵.
+  - **But the 2³S rows do not match the formula well.** Their D₃ is 1 180 to 1 201 at ω_ψ = 7, depending on the fit form; it moved only −0.5 from ω_ψ = 6. The formula's 1 175.04 lies 5 to 22 below. Its one-electron part is now confirmed, so the gap points at the electron-electron terms or at ψ's own residual. The cause is open.
+  - Run 18's "D₃ ≈ 1 190 ± 5" understated how much the fit form matters.
+  - **This matters for the E_L3 rule.** An error in D₃ moves E_L3 by about twice that error. So the rule needs ψ's own D₃ to about 0.01. Neither the fits nor the formula give that.
+  - **A formula for ψ's own D₃ works for one electron.** Finite parts of two source integrals, plus one constant fixed on 1s (4/5 + ½ ln 2 − γ). It gives the paper's D₃ exactly on 2s and 3s. It also fits the rows of three trial functions with the wrong cusp, to 3 × 10⁻⁵, as well as for the exact 1s. Its by-products B₃ and C₃ scale with the cusp squared. For helium, that is exactly the correction runs 18 and 19 used in their fits.
+  - Tests: the fast set passed (1 185 passed, 6 skipped, in four shards, without the lead's test files, about 4.5 minutes). The new `tests/test_w3c_he_d3.py` (7 tests, 13 s, marked slow) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) My first `he_d3.py` had two placeholder lines; I replaced them before the first run. (3) The first 2s constants used a SymPy limit that came out complex; I rewrote them as explicit sums before using any result. (4) The first 2s printout showed whole fit vectors instead of D₃; I fixed it and reran for the stored output. (5) First drafts of the notes miscounted the lines I printed from the paper's source (24 for 28), gave one average as "0.0100 at every size" (it is 0.0097 to 0.0102), and said the 2s rows fix one coefficient to 10⁻⁴ (it is 3 × 10⁻⁴). All fixed before committing. (6) Two later commits corrected the test count in NOTES.md section 29 (5, then 6, now 7) as tests were added.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: write the ψ's-own-D₃ formula for two electrons and evaluate it on the 2³S trial function. That also decides whether the gap above is ψ's residual or the paper's electron-electron terms. Then the rows' error above k ≈ 2 000, then rule HE-E3 for E_L3(2³S), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
