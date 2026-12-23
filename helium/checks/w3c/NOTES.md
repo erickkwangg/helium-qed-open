@@ -821,7 +821,7 @@ was formed.
   own limit closer again (0.0052 below) and holds δ_own within 4 × 10⁻⁵ from k = 3 × 10⁴ to 10⁶ (2.2 × 10⁻⁴, 4.3 × 10⁻⁵,
   4.2 × 10⁻⁶, −5.3 × 10⁻⁶, −1.2 × 10⁻⁵ at k = 10⁴ to 10⁶). Its rows lie above the dense ones by 1.4 × 10⁻⁵ at k = 100,
   1.9 × 10⁻⁵ at 10³, 3.7 × 10⁻⁵ at 10⁴, 9 × 10⁻⁵ at 10⁵ and 2.7 × 10⁻⁴ at 10⁶. So the half ladder is what rule HE-E2
-  should start from, with the half-minus- dense differences as a first measure of the basis's part of u.
+  should start from, with the half-minus-dense differences as a first measure of the basis's part of u.
 - **ψ's own B, derived** (SymPy, `test_b_follows_the_trial_functions_own_slope_at_the_nucleus`). For one electron with the
   free resolvent, ã*·c̃ = −½p⁴ψ̃², and the k^(−1/2) term of kP comes only from the p⁻⁴ tail of ψ̃, 8πg/p⁴ with
   g = −ψ'(0): B = −4√2πg²/⟨ψ|ψ⟩ exactly, for ψ any sum of exponentials. That is appendix B's −√2Z²⟨4πδ⟩ only when
@@ -885,17 +885,19 @@ was formed.
   cusp error are nearly equal, so the split rests on the two cusp-exact rows; it is a reading, not a derivation. It
   means option (b) below, a ψ with Kato's cusp imposed, would not by itself make appendix B's D right: ψ's local energy
   at the nucleus matters too.
-- **What this means for rule HE-E2.** (1) Start from the half ladder (or a denser one). (2) Subtract A₂(ψ) (exact) and
-  B(ψ), C(ψ) from the derived formula. (3) D is now the open point. Neither appendix B's formula on the single-pair ψ nor a
-  fit of the rows gives ψ's own D to the 10⁻⁴ the integral needs. Options, in order: (a) derive ψ's own D, first for one
+- **What this means for rule HE-E2.** (1) Start from the half ladder (or a denser one). (2) Subtract A₂(ψ) (exact), B(ψ)
+  from the derived formula and C(ψ) = C₂(1 + ρ) (run 6's one-electron finding, not derived; the helium B fits come
+  out a little closer with it). (3) D is now the open point. Neither appendix B's formula on the single-pair ψ nor a fit of
+  the rows gives ψ's own D to the 10⁻⁴ the integral needs. Options, in order: (a) derive ψ's own D, first for one
   electron (trial e^(−cr) in −Z/r, where the rows reach 10⁷ and D can be fitted to about 10⁻⁵, run 6's `hyd_cusp.py`),
-  then for two electrons, and test it on the ω = 3, 4, 5 rows above, which fix the change of D between them to about ±0.3;
-  (b) a ψ that meets Kato's cusp exactly (a linear constraint on its coefficients), so that B(ψ) = B₂ and C(ψ) = C₂ by
-  construction, then measure what is left of δD (the one-electron test above says a part will be left); (c) H3's multi-pair 2³S states, if their cusps are much closer to Kato's;
-  (d) extrapolation in ρ over ω = 6 to 8, with the nonlinearity seen above counted in u.
+  then for two electrons, and test it on the ω = 3, 4, 5 rows above, which fix the change of D between them to about
+  ±0.3; (b) a ψ that meets Kato's cusp exactly (a linear constraint on its coefficients), so that B(ψ) = B₂ and C(ψ) =
+  C₂ by construction, then measure what is left of δD (the one-electron test above says a part will be left); (c) H3's
+  multi-pair 2³S states, if their cusps and local energies at the nucleus are much closer to the exact ones; (d)
+  extrapolation in ρ over ω = 6 to 8, with the nonlinearity seen above counted in u.
 - **Speed.** T1's 1 411 quadratures took 141 s on four workers; the dense ladder's 1 120 more, 150 s; the half ladder's
-  2 016 more, 367 s on three workers beside the fast tests. A solve at N = 432
-  takes about 5 s per k. The runs share a disk cache of the quadratures (in `/tmp`, not stored).
+  2 016 more, 367 s on three workers beside the fast tests. A solve at N = 432 takes about 5 s per k. The runs share a
+  disk cache of the quadratures (in `/tmp`, not stored).
 - **Next (blind runs).** (1) Option (a) for D: derive the trial's own D for one electron and check it on
   `hyd_cusp_d_output.txt`, then for two electrons on the ω = 3, 4, 5 rows here. (2) R3c's quarter ladder (T1q) against
   the half one, to size the basis's part of u. (3) Then rule HE-E2, pushed before any integral over k, and E_L2(2³S).
