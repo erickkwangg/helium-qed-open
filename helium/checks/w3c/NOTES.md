@@ -960,8 +960,11 @@ E = ⟨H⟩, not an eigenstate; a = −½∇∇²ψ, c = −∇ψ, N = ⟨ψ|ψ�
   D(ψ) = FP⟨a|(H − E)|c⟩/N + 2γC(ψ), with C(ψ) = 2πZ Σᵢ ∫g_i(r⃗_j)² d³r_j / N = C₂(1 + ρ) (ρ from `he_d2.own_b_ratio`,
   g₁ = −[∂ψ/∂r₁] at r₁ = 0, spherically averaged, as that function takes it) and FP over r₁ > ε and r₂ > ε. Why the
   same γ: at r₁ ~ k^(−1/2), electron 2's operators (p₂²/2, −Z/r₂, 1/r₁₂) and E are O(1) against k, so they enter at
-  k^(−3/2). The Breit part of a and the r₁-linear part of ∇₂ψ are small against g/r₁², and their leading products with the
-  s-wave tail are odd in r̂₁, so they vanish at order 1/k. The form to compute: P commutes with the kinetic energy and
+  k^(−3/2). The Breit part of a is O(g) near r₁ = 0, smaller than a's g/r₁² by r₁², so it too enters only at k^(−3/2).
+  The r₁-linear part of ∇₂ψ is smaller than c by r₁, but its product with the s-wave tail is odd in r̂₁, so it vanishes at
+  order 1/k. The coalescence of the electrons adds nothing at these orders for a triplet: P = p₁ + p₂ does not act on
+  r₁₂, and ψ vanishes at r₁₂ = 0, so its part that is not smooth there is of order r₁₂² (r₁₂ times r⃗₁₂·w⃗), a p⁻⁶ tail,
+  for the trial ψ as well, since every r₁₂ power sits on an antisymmetrized pair. The form to compute: P commutes with the kinetic energy and
   with 1/r₁₂, so (H − E)c = −∇_P R + Z(r⃗₁/r₁³ + r⃗₂/r₂³)ψ pointwise, with R = (H − E)ψ and ∇_P R = r̂₁∂₁R + r̂₂∂₂R
   (no r₁₂ derivative). So FP⟨a|(H − E)|c⟩ = Z·FP⟨a·(r⃗₁/r₁³ + r⃗₂/r₂³)ψ⟩ − FP⟨a·∇_P R⟩, two values of ⟨a|x₁A + x₂B⟩: one
   with A = Zψ/r₁³, B = Zψ/r₂³, one with A = ∂₁R/r₁, B = ∂₂R/r₂. The split is checked for one electron, pointwise and in
