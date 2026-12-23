@@ -44,8 +44,14 @@ sys.path.insert(0, HERE)
 
 import hyd_el2  # noqa: E402
 
-D0 = mp.mpf(1) / 25
-PANELS = (("P0", 0, 1), ("P1", 1, 100), ("P2", 100, 10000))
+# d0 is the double nearest 1/25, fixed at 53 bits (W3c run 17). Until then this line was `mp.mpf(1) / 25` at whatever
+# precision mpmath had when the module was imported: 53 bits when run as a script, as for every stored row, but more
+# when an earlier test in the same pytest process had raised mp.dps, so the 12 P0 nodes no longer matched the stored
+# rows' k strings (the CI failure of tests/test_w3c_el2_value.py at c2d6854). Any d0 is a valid substitution; this one
+# is the grid every stored row and output already used.
+with mp.workprec(53):
+    D0 = mp.mpf(1) / 25
+PANELS =(("P0", 0, 1), ("P1", 1, 100), ("P2", 100, 10000))
 NS = (6, 8, 10, 12, 16)
 
 _gl_cache = {}
