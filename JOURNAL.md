@@ -3956,3 +3956,18 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: A₂ from its formula (YPP18 appendix B) and D₂ for 2³S from appendix B with our own averages (D₂ needs a regularized ⟨1/r₁³⟩ and two tensor-type averages); then rule HE-E2, pushed before any integral over k; then E_L2(2³S) on R3c's steep ladders. **For the owner:** the workflow-prompt line proposed in runs 3 and 4 ("first run `print_entry.py`") is still worth adding. This run was saved only by the commit count. W3c stays the next eligible task.
 - Status: in progress
+
+## 2026-12-23 08:11 UTC — W3c Blind check of W3 (run 6)
+- Did: Run 6 (GitHub Actions run 51274772854; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (e3b2d41), so nothing to fix.
+  - **Blind to the lead, like run 5.** My first command again ran `git log` before I had read the blind rule, but it printed only W3c's own commits. The checker's notes (`helium/checks/w3c/NOTES.md`, section 0) record the slip.
+  - Computed two of the four large-k constants that the helium 2³S integral for E_L2 needs, from YPP18's appendix B with my own averages on my own 2³S wave function (`helium/checks/w3c/he_d2.py`): A₂, the limit the integrand tends to, and D₂, its 1/k term.
+  - A₂ comes out exactly for the wave function used, from the same code that builds the integrand. D₂ needs averages that are singular at the nucleus, among them a regularized ⟨1/r₁³⟩. I wrote a new one-dimensional route for those and checked it against two existing routes to 30 digits. Two angle-dependent averages come from task H3's quadrature.
+  - Formed no integral over k and no value of E_L2.
+- Found: (estimates, except where called exact)
+  - At basis size ω = 6: A₂ = 42.6928 and D₂ = −53.769. D₂ moved by 0.074 from ω = 4 to 5 and by 0.010 from 5 to 6; a rule will need it to about 0.001.
+  - Run 5's steep basis follows the integrand only up to photon energies of about 1000 hartree. Beyond that it bends toward its own limit, 0.13 below the true A₂. A rule needs a basis that reaches much further.
+  - **A trap for the rule, found on a one-electron model** (`hyd_cusp.py`). The integrand's 1/√k constant B follows the trial wave function's own cusp at the nucleus, B = −√2 c²⟨4πδ⟩, not the formula's Z²; the agreement is 2 × 10⁻⁷ for three trial cusps. My helium wave function's cusp is slightly off (by 9 × 10⁻⁵ at ω = 5, 1 × 10⁻⁶ at ω = 8). Subtracting the formula's B would then leave an error that grows like √K in the k integral: about 7 at K = 10⁴ for ω = 5. So the rule must use the wave function's own B and C, or a wave function with an almost exact cusp. Runs 1 to 4 used exact one-electron states, so they could not see this.
+  - Tests: the new `tests/test_w3c_he_d2.py` passed in full (17 tests, 2 marked slow). The fast set passed: 1109 passed, 6 skipped, in four shards, without W3's own test files, as the blind rule requires.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: derive the wave function's own B and C for two electrons and check them on two non-interacting electrons; a basis that follows the integrand well past 1000 hartree; D₂ to about 0.001; then rule HE-E2, pushed before any integral over k, and E_L2(2³S). **For the owner:** the workflow-prompt line proposed in runs 3 to 5 ("first run `print_entry.py`") would have prevented this run's slip too. W3c stays the next eligible task.
+- Status: in progress

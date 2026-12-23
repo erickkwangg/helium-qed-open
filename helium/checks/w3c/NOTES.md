@@ -165,6 +165,24 @@ without `tests/test_w3_*.py` (`--ignore-glob`), with counts only.
 2³S (section 13). It forms no value of E_L2, E_L3 or E_L1 of helium and no integral of P_L2 over k: those wait for rules
 pushed first.
 
+### Run 6 (2026-12-23, start 07:20 UTC): the same slip as run 5, nothing of the lead's seen
+
+Run 6's first command was again `date -u; git log --oneline | head -20; ls`, before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 2 to 5 and four of W3c's log lines. No subject of W3 or W3b appeared. Then
+`print_entry.py` printed W3c's entry, and the rule was kept from there on.
+
+What run 6 saw, all allowed: W3c's entry, the last twelve headings of `JOURNAL.md` (W3's show only the task title), W3c's
+run 5 journal entry, this file, the first twelve lines of `CLAIMS.md`, the folder names in `helium/` and
+`helium/checks/`, the docstrings and function names of `helium/wavefunctions/` `states.py`, `quadrature.py`,
+`integrals.py` and `solver.py` and the code of `quadrature.py`'s `_integrands` and `expectation_values` (task H3), the
+head of R3c's `pe.py`, run 5's `he_pl2_steep.py` and its output, and YPP18's source lines 647 to 852 (appendices A and
+B). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim rows that
+cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 6.** Blind, like run 5. It computes the large-k constants A₂ and D₂ of 2³S (section 14). It forms no
+value of E_L2 and no integral of P_L2 over k.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -681,3 +699,74 @@ Code `he_pl2.py` (formulas in its docstring), output `he_pl2_output.txt`, tests 
   our own averages: the regularized ⟨1/r₁³⟩ inside ⟨X₁⟩, the tensor term, (Z/2)⟨r⃗₁·r⃗/(r₁³r³)⟩ and the δ³(r₁) averages.
   Check both against fits of the rows on denser ladders (T1d) and larger ω, with B₂ and C₂ fixed. (3) Rule HE-E2 for
   E_L2(2³S), pushed before any integral over k exists.
+
+## 14. Run 6: the large-k constants A₂ and D₂ of P_L2 for helium 2³S (blind; no integral over k, no value of E_L2)
+
+Code `he_d2.py` (formulas in its docstring), output `he_d2_output.txt`, tests `tests/test_w3c_he_d2.py`. Run 6 is blind to
+the lead (section 0). ψ is section 13's: R3c's single pair (5/2, 4/5), shared solver, ω = 3 to 6. Everything below is an
+estimate on a finite basis unless called exact.
+
+- **A₂ of the variational ψ, exactly.** P_L2 = ⟨a|(E − H − k)⁻¹|c⟩ with c = −v, so k P_L2 → A₂(ψ) = ⟨a|v⟩/⟨ψ|ψ⟩ for the ψ
+  the rows are made with. It is computed with run 5's `a_entry` on V = v itself (v has the exchange symmetry `a_entry`
+  assumes), so the same code that builds the rows' vector a. For the exact state it equals appendix B's
+  ½⟨4(E − V)² − 2p₁²p₂² + 2(E − V)p⃗₁·p⃗₂ + B^{ij}P^iP^j⟩; for ψ the two differ by terms of the size of ψ's residual. A rule
+  must subtract A₂(ψ), since any error δA in it grows like δA·K in the k integral.
+- **D₂, appendix B's last equation, typed by run 6 from the v3 source (lines 768 to 852):** the tensor term
+  (Z/4)⟨B^{ij}(3r₁ⁱr₁ʲ − δ^{ij}r₁²)/r₁⁵⟩ = −(Z/4)⟨(1 − 3x²)/(r₁³r)⟩ (x = cos(r⃗₁, r⃗); H3's Q62), the delta bracket
+  −⟨(E/2 + (3Z − 1)/(6r₂) − Z²(5 − 3 ln 2)/2 − p₂²/4) 4πZδ³(r₁)⟩, ⟨X₁⟩ with appendix A's X₁ and its regularized ⟨1/r₁³⟩,
+  and (Z/2)⟨r⃗₁·r⃗/(r₁³r³)⟩ (H3's Q18), all plus (1 ↔ 2), which doubles them for 2³S. In the one-electron limit the coded
+  formula gives run 1's Z⁶(9 − 10 ln 2 − 4 ln Z) exactly (test), which the hydrogen rows confirmed (section 4).
+- **How the averages are computed.** The δ terms from g(r) = ψ(0, r, r), exactly. ⟨X₁⟩ needs ⟨r₁⁻²⟩, ⟨r₁⁻²r₂⁻¹⟩,
+  ⟨r₁⁻²r⁻¹⟩, the regularized ⟨r₁⁻³⟩, ⟨|∇₁ψ|²r₁⁻²⟩ and ⟨|∇₂ψ|²r₁⁻²⟩; their r₁⁻² and r₁⁻³ monomials go by a new radial
+  route (one integral over r₁ of a closed-form F(r₁), docstring), which agrees with S7's exact table and with run 5's
+  `quad_I` to 1 × 10⁻³⁰ or better (tests). For r₁⁻³ the route subtracts F'(0)r₁, and 8π²F'(0) is exactly the coefficient
+  of 4πδ³(r₁) on the same monomial, so the subtraction is appendix A's (γ + ln a) prescription; where the integral
+  factorizes it gives 16(−ln A)(j + 2)!/B^{j+3} exactly (test). The r₁⁻³ terms of |∇₁ψ|² come in (r² − r₂²) pairs whose
+  δ coefficients cancel. Q62 and Q18 come from task H3's double-precision quadrature (`helium/wavefunctions/quadrature.py`,
+  angles first around r₁ = 0, the order the conditionally convergent Q62 needs) on the same ψ; its norm, ⟨1/r⟩ and ⟨1/r₁⟩
+  agree with the exact ones to 12 digits. The integrals over |∇ψ|² without weight give ⟨T⟩ = E − ⟨V⟩ to 25 digits (test),
+  which checks the cross term of |∇_aψ|².
+- **Values** (`he_d2_output.txt`; c is ψ's cusp, defined below):
+
+  | ω | N_ψ | E(2³S) | c | A₂(ψ) | D₂ | tensor | δ bracket | X₁ | Q18 term |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 3 | 20 | −2.174 836 454 | 2.012 787 | 42.977 387 | −55.044 5 | 0.017 69 | 448.469 7 | −503.554 8 | 0.022 89 |
+  | 4 | 35 | −2.175 204 307 | 1.998 685 | 42.691 558 | −53.704 7 | 0.017 79 | 446.432 3 | −500.177 6 | 0.022 74 |
+  | 5 | 56 | −2.175 227 996 | 2.000 181 | 42.694 241 | −53.778 2 | 0.017 68 | 446.459 4 | −500.278 0 | 0.022 65 |
+  | 6 | 84 | −2.175 229 317 | 1.999 984 | 42.692 810 | −53.768 5 | 0.017 69 | 446.447 9 | −500.256 8 | 0.022 66 |
+
+  The averages at ω = 5: ⟨r₁⁻²⟩ 4.170 485, ⟨r₁⁻²r₂⁻¹⟩ 1.242 816, ⟨r₁⁻²r⁻¹⟩ 1.164 704, ⟨r₁⁻³⟩_reg −23.023 636,
+  ⟨|∇₁ψ|²r₁⁻²⟩ 16.721 095, ⟨|∇₂ψ|²r₁⁻²⟩ 0.752 199, ⟨4πδ³(r₁)⟩ 16.592 449, ⟨4πδ³(r₁)/r₂⟩ 4.649 432,
+  ⟨4πδ³(r₁)p₂²⟩ 2.099 069, Q62 −0.017 677, Q18 0.011 326; A₂(ψ) = 41.852 545 (kinetic) + 0.841 697 (Breit). B₂ and C₂ at
+  ω = 5 are run 5's to all printed digits. From ω = 4 to 5 to 6, A₂(ψ) moves by 2.7 × 10⁻³ and −1.4 × 10⁻³, D₂ by −0.074
+  and +0.010. D₂ is a small difference of two large parts (the δ bracket and ⟨X₁⟩, both set by ψ near the nucleus),
+  which one exponent pair converges slowly. An error δD in D₂ moves the k integral by about δD ln K, so a rule needs D₂ to about 10⁻³: from larger
+  ω, or from a ψ with more exponent pairs (task H3's 2³S states) for the averages alone.
+- **A check against run 5's rows** (`he_d2.py rows`; T1, ψ at ω = 5, A₂(ψ), B₂ and C₂ fixed). D_eff(k) = k(kP − A₂ − B₂/√k)
+  − C₂ ln k is −30.1, −56.0, −89.5 and −218 at k = 10², 10³, 3 × 10³ and 10⁴. Near k = 10³ it is close to D₂ = −53.8 (the
+  next terms are of order 1/√k there), and beyond it falls away like −0.13 k: T1's rows bend toward the basis's own limit
+  A_N = 42.563, which is 0.131 below A₂(ψ). So T1 follows P_L2 only to about k = 10³, and run 5's three-point fits of A
+  (42.66 to 42.68) were pulled low by the same bend. A rule needs a basis that follows P_L2 much further.
+- **Finding: the large-k B of the integrand follows ψ's own cusp, not appendix B's Z** (`hyd_cusp.py`, output
+  `hyd_cusp_output.txt`; one electron, no helium number). A trial ψ = e^(−cr) in −Z/r with c ≠ Z, on run 1's 96-function
+  ladder: the rows' (kP − A)√k tends to −√2 c²⟨4πδ(r)⟩_ψ = −4√2 c⁵, to 2 × 10⁻⁷ for c/Z = 1.1, 0.95 and 1.0002, and not to
+  appendix B's −√2 Z²⟨4πδ(r)⟩_ψ, which is already 4 × 10⁻⁴ off at c/Z = 1.0002. The fitted C follows (Zc²/2)⟨4πδ(r)⟩_ψ
+  = 2Zc⁵ to the 5 × 10⁻⁴ these fits reach, not (Z³/2)⟨4πδ(r)⟩_ψ. Appendix B assumes Kato's cusp, which the exact state has.
+  The variational ψ meets it only approximately: its cusp c = −⟨δ³(r₁) ψ ∂ψ/∂r₁⟩/⟨δ³(r₁) ψ²⟩ (`he_d2.py cusp`, exact;
+  the angular part of ∇₁ψ averages out at r₁ = 0) is 2.012 787, 1.998 685, 2.000 181, 1.999 984, 2.000 011 and 2.000 002 for
+  ω = 3 to 8. If 2³S behaves like the model, ψ's own B differs from appendix B's B₂ by about 2(c/Z − 1)B₂ = 0.034 at
+  ω = 5, and subtracting B₂ leaves that over √k in the integrand: 2ΔB√K in the k integral up to K, about 7 in I₂ at
+  K = 10⁴ (about 0.08 at ω = 8). So **rule HE-E2 must subtract ψ's own B and C**, or use a ψ whose cusp error is small
+  enough for its K and count 2ΔB√K in u. For two electrons the cusp is a function of r₂, so ψ's own B is presumably
+  −√2⟨4π[(∂ψ/∂r₁)²]_{r₁=0} + (1 ↔ 2)⟩/⟨ψ|ψ⟩, which reduces to B₂ when the cusp is exact; that is to be derived and checked
+  on the model with two non-interacting electrons before any rule uses it. The same question applies to D, and to E_L1
+  and E_L3. A is exact by construction (A₂(ψ) above). Runs 1 to 4 used the exact one-electron states (c = Z), so they
+  could not see this.
+- **Speed.** The non-standard integrals of A₂(ψ) and D₂ (`quad_I` for A₂'s, the radial route for D₂'s) number 684, 1 044,
+  1 476 and 1 980 at ω = 3 to 6 and took 150, 269, 418 and 997 s on four workers (ω = 6 shared the cores with the
+  fast tests); H3's quadrature takes about 30 s.
+- **Next (blind runs).** (1) ψ's own B and C for two electrons: derive them (the model suggests −√2⟨4π[(∂ψ/∂r₁)²]₀⟩ and
+  the like) and check them on two non-interacting electrons in a product state, where every term is one-electron; then
+  check whether D also moves with the cusp. (2) A basis that follows P_L2 well past k = 10³ (denser and steeper ladders than
+  T1). (3) D₂ to about 10⁻³ (larger ω or more exponent pairs). (4) Rule HE-E2, pushed before any integral over k, and
+  E_L2(2³S).

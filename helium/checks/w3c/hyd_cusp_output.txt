@@ -1,0 +1,4 @@
+c 1 Z 1: fitted B -5.656853948 (window 1e5-1e6: -5.656850971); C 1.99944;  -sqrt2 c^2 <4 pi d> -5.656854249 (B/that - 1 = -5.3e-8);  appendix B on psi -5.656854249 (B/that - 1 = -5.33e-8)
+c 1.1 Z 1: fitted B -9.110420778 (window 1e5-1e6: -9.110424066); C 3.22186;  -sqrt2 c^2 <4 pi d> -9.110420337 (B/that - 1 = 4.8e-8);  appendix B on psi -7.529273006 (B/that - 1 = 0.21)
+c 0.95 Z 1: fitted B -4.377165557 (window 1e5-1e6: -4.377161556); C 1.54676;  -sqrt2 c^2 <4 pi d> -4.377165984 (B/that - 1 = -9.8e-8);  appendix B on psi -4.850045412 (B/that - 1 = -0.0975)
+c 2.0004 Z 2: fitted B -181.2003874 (window 1e5-1e6: -181.1999753); C 128.054;  -sqrt2 c^2 <4 pi d> -181.2004277 (B/that - 1 = -2.2e-7);  appendix B on psi -181.1279693 (B/that - 1 = 0.0004)

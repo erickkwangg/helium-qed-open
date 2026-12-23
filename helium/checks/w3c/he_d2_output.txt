@@ -1,0 +1,131 @@
+W3c run 6: the large-k constants A2 and D2 of P_L2 for helium 2³S (YPP18 appendix B), with our own averages on psi
+(R3c's single pair (5/2, 4/5), shared solver) to omega_psi = 3 to 6. Made by
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_d2.py OMEGA (omega 3 and 4 each in a process of its own, 5 and 6 in one
+process after the cache fix), then the "rows" and "cusp" diagnostics (commands in the docstring). Estimates on finite
+bases; Q62 and Q18 from task H3's double-precision quadrature. B2, C2: appendix B with psi's delta average.
+D2 = D2_tensor + D2_delta + D2_X1 + D2_q18 (each with its (1 <-> 2) term). No integral over k; no value of E_L2.
+
+omega_psi 3  N_psi 20  non-standard integrals (quad_I, radial) (456, 228) in 149.8 s; other seconds (0.2, 0.0, 24.4)
+  E          -2.17483645399758
+  A2         42.9773866907557
+  A2_kin     42.1253585308753
+  A2_breit   0.852028159880454
+  r1m2       4.18040693890805
+  r1m2_r2m1  1.25729869490402
+  r1m2_rm1   1.17806214482576
+  r1m3_reg   -23.190430467195
+  g1_r1m2    16.8380943861568
+  g2_r1m2    0.778554090540235
+  d0         16.6675640675258
+  d1         4.71487704808507
+  dp         2.25872932864459
+  Q62        -0.0176869910098575
+  Q18        0.011447400669873
+  X1         -251.777405324151
+  D2_tensor  0.0176869910098575
+  D2_delta   448.46968610453
+  D2_X1      -503.554810648303
+  D2_q18     0.022894801339746
+  D2         -55.0445427514231
+  B2         -188.571961248139
+  C2         133.340512540206
+  checks: H3 norm ratio 1.000000000000; <1/r> exact 0.270751168152 H3 0.270751168152; <1/r1> exact 1.15737552791 H3 1.157375527911
+Wed Dec 23 07:33:15 UTC 2026
+omega_psi 4  N_psi 35  non-standard integrals (quad_I, radial) (696, 348) in 268.9 s; other seconds (0.4, 0.1, 26.1)
+  E          -2.17520430669379
+  A2         42.6915584031666
+  A2_kin     41.8490568478661
+  A2_breit   0.842501555300529
+  r1m2       4.17108631888193
+  r1m2_r2m1  1.24380394423272
+  r1m2_rm1   1.16559439160403
+  r1m3_reg   -23.0176434114791
+  g1_r1m2    16.7190966624474
+  g2_r1m2    0.752820892317059
+  d0         16.5921992598423
+  d1         4.65072759577347
+  dp         2.08397316406543
+  Q62        -0.0177879010053924
+  Q18        0.0113706809251056
+  X1         -250.088788111611
+  D2_tensor  0.0177879010053924
+  D2_delta   446.43229754361
+  D2_X1      -500.177576223221
+  D2_q18     0.0227413618502112
+  D2         -53.7047494167554
+  B2         -187.719305782927
+  C2         132.737594078739
+  checks: H3 norm ratio 1.000000000000; <1/r> exact 0.268443033002 H3 0.268443033002; <1/r1> exact 1.15490454263 H3 1.154904542630
+Traceback (most recent call last):
+omega_psi 5  N_psi 56  non-standard integrals (quad_I, radial) (984, 492) in 417.7 s; other seconds (0.9, 0.3, 28.6)
+  E          -2.1752279956866
+  A2         42.6942414374626
+  A2_kin     41.8525445216018
+  A2_breit   0.841696915860759
+  r1m2       4.17048503571231
+  r1m2_r2m1  1.24281572275514
+  r1m2_rm1   1.16470410214916
+  r1m3_reg   -23.0236360146646
+  g1_r1m2    16.7210945586371
+  g2_r1m2    0.75219877365104
+  d0         16.5924486445743
+  d1         4.64943213148064
+  dp         2.09906921663759
+  Q62        -0.0176766875190576
+  Q18        0.0113264679992073
+  X1         -250.138988629542
+  D2_tensor  0.0176766875190576
+  D2_delta   446.459409594278
+  D2_X1      -500.277977259085
+  D2_q18     0.0226529359984145
+  D2         -53.7782380412898
+  B2         -187.722127249088
+  C2         132.739589156594
+  checks: H3 norm ratio 1.000000000000; <1/r> exact 0.268215670389 H3 0.268215670389; <1/r1> exact 1.15468001975 H3 1.154680019752
+omega_psi 6  N_psi 84  non-standard integrals (quad_I, radial) (1320, 660) in 996.6 s; other seconds (1.7, 0.6, 30.2)
+  E          -2.17522931701304
+  A2         42.6928104599232
+  A2_kin     41.851186451176
+  A2_breit   0.841624008747243
+  r1m2       4.17044854522819
+  r1m2_r2m1  1.24270574641174
+  r1m2_rm1   1.16460023344093
+  r1m3_reg   -23.0225174784553
+  g1_r1m2    16.7204907446121
+  g2_r1m2    0.751898963374945
+  d0         16.5920798166726
+  d1         4.64867407713357
+  dp         2.09525145374753
+  Q62        -0.0176867019725946
+  Q18        0.0113311526795385
+  X1         -250.128401968785
+  D2_tensor  0.0176867019725946
+  D2_delta   446.44794048918
+  D2_X1      -500.25680393757
+  D2_q18     0.022662305359077
+  D2         -53.7685144410587
+  B2         -187.717954437722
+  C2         132.736638533381
+  checks: H3 norm ratio 1.000000000000; <1/r> exact 0.268198662073 H3 0.268198662073; <1/r1> exact 1.15466487846 H3 1.154664878462
+
+rows: run 5's T1 rows (he_pl2_steep_output.txt, psi omega 5) with A2(psi) = 42.6942414374626 fixed
+k 10  D_eff = k R(k) 23.74352
+k 100  D_eff = k R(k) -30.068937
+k 1000  D_eff = k R(k) -55.952628
+k 3000  D_eff = k R(k) -89.456869
+k 10000  D_eff = k R(k) -217.66269
+k 30000  D_eff = k R(k) -672.22614
+k 100000  D_eff = k R(k) -2568.9953
+k 300000  D_eff = k R(k) -8831.8313
+k 1000000  D_eff = k R(k) -37822.881
+fit k = [100, 1000, 10000]  D -396.28751  E 3083.56  F -10538.1
+fit k = [1000, 3000, 30000]  D -1501.4536  E 28788.6  F -153154.0
+fit k = [1000, 10000, 100000]  D -5212.1857  E 146096.0  F -846139.0
+
+cusp of psi (exact)
+omega_psi 3  cusp ratio c = 2.01278744911  (Kato: Z = 2)
+omega_psi 4  cusp ratio c = 1.99868491  (Kato: Z = 2)
+omega_psi 5  cusp ratio c = 2.00018106605  (Kato: Z = 2)
+omega_psi 6  cusp ratio c = 1.99998409729  (Kato: Z = 2)
+omega_psi 7  cusp ratio c = 2.00001057235  (Kato: Z = 2)
+omega_psi 8  cusp ratio c = 2.00000222636  (Kato: Z = 2)
