@@ -115,6 +115,60 @@ def direct_row(state, n=8, chunk=20000):
             "Q3": float(state.Q3().mid()), "Q1": float(state.Q1().mid()), "E": float(state.energy.mid())}
 
 
+def label_row(state, n=8, chunk=20000):
+    """ADDED AFTER THE FIRST ROWS WERE SEEN (run 29; first-order values on the state alone; no value of E changes).
+    The strengths of the K part by electron label. With D_K = D_K,1 + D_K,2, D_K,1 = -(1/2) K d_2 (what electron 2's
+    motion adds to electron 1's current) and [H, d_b] = -(grad_b V), grad_1 V = Z r_1/r_1^3 - r/r^3, grad_2 V =
+    Z r_2/r_2^3 + r/r^3 (r = r_1 - r_2; with labels the 1/r term does not cancel):
+        "cross"  (RV5: emitted by one electron, absorbed by the other: D_K,1 with d_2 and D_K,2 with d_1)
+            A = (1/2) sum_a <d_a psi|K|d_a psi>,          D = (1/2) sum_a <(K d_a psi).(grad_a V) psi>,
+        "direct" (D_K,1 with d_1 and D_K,2 with d_2)
+            A = <d_1 psi|K|d_2 psi>,                      D = (1/2) [<(K d_2 psi).(grad_1 V) psi> + <(K d_1 psi).(grad_2 V) psi>].
+    The two A add up to A_K and the two D to D_K2 of `direct_row` (checked in `read` and in the tests). The sums
+    over intermediate states behind these strengths run over both exchange symmetries."""
+    from hessian import cartesian_derivatives
+    ev = Evaluator2(state.float_coefficients())
+    r1, r2, r, w, *_ = qd.symmetric_rule(n)
+    sums = dict.fromkeys(("norm", "A_cross", "A_direct", "D_cross", "D_direct", "D_cross_nuclear"), 0.0)
+
+    def dot(x, y):
+        return np.einsum("ni,ni->n", x, y)
+
+    for s in range(0, r1.size, chunk):
+        sl = slice(s, s + chunk)
+        a1, a2, a12, ww = r1[sl], r2[sl], r[sl], w[sl]
+        psi, grad, _ = cartesian_derivatives(ev, "S", a1, a2, a12)
+        psi, g1, g2 = psi[:, 0], grad[:, 0, :3], grad[:, 0, 3:]
+        k1, k2 = el2._k_apply(g1, a1, a2, a12), el2._k_apply(g2, a1, a2, a12)
+        v1, v2, vr = qd.frame(a1, a2, a12)
+        n1, n2, ee = Z * v1 / a1[:, None]**3, Z * v2 / a2[:, None]**3, vr / a12[:, None]**3
+        sums["norm"] += float(np.sum(ww * psi**2))
+        sums["A_cross"] += float(np.sum(ww * 0.5 * (dot(g1, k1) + dot(g2, k2))))
+        sums["A_direct"] += float(np.sum(ww * dot(g1, k2)))
+        sums["D_cross"] += float(np.sum(ww * 0.5 * (dot(k1, n1 - ee) + dot(k2, n2 + ee)) * psi))
+        sums["D_direct"] += float(np.sum(ww * 0.5 * (dot(k2, n1 - ee) + dot(k1, n2 + ee)) * psi))
+        sums["D_cross_nuclear"] += float(np.sum(ww * 0.5 * (dot(k1, n1) + dot(k2, n2)) * psi))
+    norm = sums["norm"]
+    out = {k: v / norm for k, v in sums.items() if k != "norm"}
+    out.update(omega=state.omega, order=n, points=int(r1.size),
+               norm_rel=norm / (2 * math.pi**2 * float(state.s.mid())) - 1)
+    return out
+
+
+def labels(args):
+    rows = []
+    for omega in args.omegas:
+        st = solve_state("2^3S", omega)
+        for n in args.orders:
+            row = label_row(st, n)
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+    if args.out:
+        pathlib.Path(args.out).write_text(json.dumps(
+            {"state": "2^3S", "label": "estimates (quadrature); added after the first rows of el2_split.py were seen",
+             "rows": rows}, indent=1) + "\n")
+
+
 def direct(args):
     rows = []
     for omega in args.omegas:
@@ -312,8 +366,22 @@ def read(args):
                   f"   (8 Z/(9 pi)) Q_3 ln(Z^2 k_0/2) = {frozen:.4f}   with Q_3 = {d10['Q3']:.9f} (this state, exact) and our own "
                   f"ln k_0(1s) = {lnk0:.9f} Ry (1 - D/D_exact = {dloss:.1e})",
                   f"   E_L2,K minus the formula = {est['W10'] - frozen:+.4f}  ({(est['W10'] / frozen - 1) * 100:+.2f} %)"]
+            # a reading added after the first rows were seen (it forms no value): the formula is -(4/3 pi) D ln with
+            # D = -(2 Z/3) Q_3 and ln = ln(Z^2 k_0/2); ours is the same product with D_K2 and the row's ratio
+            d_f, l_f = -(2 * Z / 3) * d10["Q3"], lnk0 + math.log(Z * Z / 2)
+            L += [f"   in two factors: the strength D_K2 = {d10['D_K2']:.6f} against -(2 Z/3) Q_3 = {d_f:.6f} ({(d10['D_K2'] / d_f - 1) * 100:+.3f} %, "
+                  f"worth {-C2 * (d10['D_K2'] - d_f) * l_f:+.4f});",
+                  f"   the mean logarithm {s10['ratio']:.6f} against ln(Z^2 k_0/2) = {l_f:.6f} ({s10['ratio'] - l_f:+.6f}, "
+                  f"worth {-C2 * d10['D_K2'] * (s10['ratio'] - l_f):+.4f})"]
+            # a reading added after the rows were seen (no value formed): RV1's "non-contact" E_L from our own totals
+            el = json.loads((HERE / "el_23S.json").read_text())["rule"]
+            hep = float(json.loads((HERE / "hydrogen_el_Z2.json").read_text())["E_L"]["value"])
+            rho = 2 * d10["Q1"] / 32                    # <delta> of 2^3S over that of He+(1s): 2 Q_1/(4 pi) over 8/pi
+            nc = el["value"] - rho * hep
+            L += ["", f"RV1's 'non-contact' E_L from our own totals: E_L(2^3S) - rho E_L(He+) = {el['value']:.4f} - {rho:.7f} x ({hep:.4f}) = {nc:+.4f}"
+                  f" (u {el['u']:.4f}, rule ELa's);", f"   the K part of E_L2 is {est['W10']:.4f} of it; everything else non-contact sums to {nc - est['W10']:+.4f}"]
             out["value"] = {"E_L2_K": est["W10"], "u": u, "terms": terms, "frozen_core_formula": frozen, "lnk0_own": lnk0,
-                            "Q3": d10["Q3"], "E_L2_rule_E2c": total}
+                            "Q3": d10["Q3"], "E_L2_rule_E2c": total, "non_contact_E_L": nc, "rho": rho}
     else:
         L += ["", f"NO VALUE: rows present {sorted(rows)}, guards {guards}"]
     # the split
@@ -321,7 +389,7 @@ def read(args):
     mtot = sum(b["EL_cross"] for b in model)
     L += ["", "the split by the energy of the intermediate state (the part from pseudostates with omega_n >= w; ratio form:",
           "the row's partial sum times D_K2(direct)/D_K,N; w in Z^2 hartree, RV5 section 5.3's thresholds):",
-          "   w (Z^2 hartree)      " + "".join(f"{k:>12s}" for k in rows) + "   share on W10   RV5's model: above w, share"]
+          "   w (Z^2 hartree)      " + "".join(f"{k:>12s}" for k in rows) + "   share on W10   RV5's model: above w, share, above w x 10/11"]
     out["split"] = {}
     for cz in (0,) + CUTS_Z2 + (1000, 10000):
         vals = {}
@@ -332,12 +400,28 @@ def read(args):
         known = any(b["lo"] == cz for b in model)
         share = vals["W10"] / est["W10"] if "W10" in vals else float("nan")
         L.append(f"   {cz:8g}             " + "".join(f"{vals[k]:12.4f}" for k in rows) + f"   {share:8.1%}       "
-                 + (f"{mab:+8.4f}  {mab / mtot:6.1%}" if known else "       -"))
+                 + (f"{mab:+8.4f}  {mab / mtot:6.1%}  {mab * 10 / 11:+8.4f}" if known else "       -"))
         out["split"][str(cz)] = {"rows": vals, "share_W10": share, "model_above": mab if known else None,
-                                 "model_share": mab / mtot if known else None}
+                                 "model_share": mab / mtot if known else None,
+                                 "model_above_times_10_11": mab * 10 / 11 if known else None}
+    L += ["   (added after the rows were started, a reading only: RV5's model has the coefficient (44/(45 pi)) Z Q_3 for its cross part of",
+          "    E_L; the frozen-core formula of the K part has (8/(9 pi)) Z Q_3 = (40/(45 pi)) Z Q_3. So in the model the K part of E_L2 is",
+          f"    10/11 of the cross part: model total x 10/11 = {mtot * 10 / 11:.4f}, to be compared with the formula's number above.)"]
+    out["model_total"] = mtot
     L += ["", "how many pseudostates carry it (W10): " + ", ".join(
         f"{int(np.sum((np.array(rows['W10']['omegas']) >= a * 4) & (np.array(rows['W10']['omegas']) < b * 4)))} in [{a}, {b})"
         for a, b in ((0, 10), (10, 50), (50, 172), (172, 1000), (1000, 1e4), (1e4, 1e99))) + " Z^2 hartree"] if "W10" in rows else []
+    lab = HERE / "el2_split_labels.json"
+    if lab.exists():
+        lrows = json.loads(lab.read_text())["rows"]
+        out["labels"] = lrows
+        L += ["", "the K part's strengths by electron label (first-order values on the state alone; added after the first rows were seen;",
+              "'cross' = emitted by one electron, absorbed by the other; sums over intermediate states of both exchange symmetries):",
+              "   Omega order    A cross      A direct     sum - A_K     D cross       D direct     sum - D_K2    D cross/D_K2   norm"]
+        for r in lrows:
+            d = dk[(r["omega"], r["order"])]
+            L.append(f"   {r['omega']:4d} {r['order']:4d}   {r['A_cross']:.8f}  {r['A_direct']:+.8f}  {r['A_cross'] + r['A_direct'] - d['A_K']:+.1e}   "
+                     f"{r['D_cross']:.7f}  {r['D_direct']:+.7f}  {r['D_cross'] + r['D_direct'] - d['D_K2']:+.1e}   {r['D_cross'] / d['D_K2']:.6f}   {r['norm_rel']:+.1e}")
     L += ["", "NOTE. This is the K part of E_L2 (RV1's 'two-electron part of E_L2'), all of it. RV5's 'cross part of E_L'",
           "(photon emitted by one electron, absorbed by the other) is a different split: with labels, D_1 = (1/2) d_1 lap_1 - (1/2) K d_2,",
           "and the cross part is <D_1 G d_2> + <D_2 G d_1>. On an antisymmetric state <Phi|d_1 psi> = <Phi|d_2 psi> for every",
@@ -372,11 +456,15 @@ def main():
     b.add_argument("--reach", type=float, default=64.0)
     b.add_argument("--workers", type=int, default=4)
     b.add_argument("--out")
+    lb = sub.add_parser("labels")
+    lb.add_argument("--omegas", type=int, nargs="+", default=[8, 10])
+    lb.add_argument("--orders", type=int, nargs="+", default=[8, 10])
+    lb.add_argument("--out")
     r = sub.add_parser("read")
     r.add_argument("--out")
     r.add_argument("--text")
     args = ap.parse_args()
-    {"direct": direct, "build": build, "read": read}[args.cmd](args)
+    {"direct": direct, "build": build, "read": read, "labels": labels}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,69 @@
+W3 step 6 (run 29), EXPLORATORY: the two-electron (K) part of E_L2 of helium 2^3S, apart, and its split by the
+energy of the intermediate states. Estimates. Nothing here changes E_L2, E_L or a verdict. Units: alpha^7 m.
+
+direct values on the state alone (quadrature; A_K = (1/2)<d psi|K|d psi>, D_K2 = (Z/2)<(K d psi).(d V/Z) psi>):
+   Omega  8, order  8: A_K = 0.8416206917   D_K2 = -6.18061393   norm/exact - 1 = -3.6e-09
+   Omega  8, order 10: A_K = 0.8416206904   D_K2 = -6.18061391   norm/exact - 1 = -6.0e-12
+   Omega 10, order  8: A_K = 0.8416206897   D_K2 = -6.18061121   norm/exact - 1 = -3.6e-09
+   Omega 10, order 10: A_K = 0.8416206884   D_K2 = -6.18061119   norm/exact - 1 = -6.0e-12
+
+rows (the K part's sums; the last two columns are the two estimators):
+   row   N_P   checks 1, 2, 3              A_K,N/A_K - 1   D_K,N/D_K2 - 1     ratio       pure sum   ratio form
+   W10    688   1.7e-11 7.9e-12 1.2e-08   +3.945e-08      -3.655e-05    3.668412   9.622379   9.622731
+   W8     688   1.7e-11 7.9e-12 1.2e-08   +3.849e-08      -3.341e-05    3.668457   9.622534   9.622856
+   H8    1048   2.2e-11 3.9e-10 5.3e-08   +5.631e-08      +1.022e-04    3.670964   9.630415   9.629431
+   V10    864   2.0e-11 7.9e-12 5.4e-09   +1.395e-08      -3.488e-05    3.668446   9.622485   9.622820
+   P5     528   4.3e-11 8.0e-12 2.5e-08   -6.542e-08      +5.131e-04    3.676800   9.649688   9.644739
+
+the large-k form on W10: k [k P_K - A_K] must tend to D_K2 like k^-1/2 (no B/sqrt k: that would grow like sqrt k)
+   k                  10          30         100         300        1000        3000       10000       30000      100000
+   k[kP-A]      -2.18775    -3.13939    -4.08225    -4.76591    -5.30554    -5.63475    -5.86361    -5.99026    -6.07093
+   sqrt(k) (k[kP-A] - D_K2)   12.6265   16.6575   20.9836   24.5033   27.6723   29.8982   31.7004   32.9700   34.6847
+
+E_L2,K(2^3S) = 9.6227, u = 0.0159   (exploratory estimate; ratio form on W10; all guards pass)
+   (a) state, 2 |est(W10) - est(W8)|                              0.00025
+   (b) Omega_P, 2 |est(V10) - est(W10)|                           0.00018
+   (c) ladder density, 2 |est(H8) - est(W8)|                      0.01315
+   (d) estimator, |ratio form - pure sum| on W10                  0.00035
+   (e) missing weight, (4/3 pi) |D_K2 - D_K,N| ln(omega_max)      0.00199
+   (f) quadrature, (4/3 pi) |D_K2(10) - D_K2(8)| |ratio|          0.00000
+   the rest of E_L2 (one-electron current): rule E2c's E_L2 = 335.8601459585248 minus the K part = 326.2374
+
+the frozen-core formula (RV1's N4; a formula with our own inputs, not a run of this code on a product state):
+   (8 Z/(9 pi)) Q_3 ln(Z^2 k_0/2) = 9.6736   with Q_3 = 4.648724359 (this state, exact) and our own ln k_0(1s) = 2.984128590 Ry (1 - D/D_exact = -1.2e-09)
+   E_L2,K minus the formula = -0.0509  (-0.53 %)
+   in two factors: the strength D_K2 = -6.180611 against -(2 Z/3) Q_3 = -6.198299 (-0.285 %, worth -0.0276);
+   the mean logarithm 3.668412 against ln(Z^2 k_0/2) = 3.677276 (-0.008864, worth -0.0233)
+
+RV1's 'non-contact' E_L from our own totals: E_L(2^3S) - rho E_L(He+) = -804.3212 - 1.0370045 x (-785.1071) = +9.8384 (u 0.1439, rule ELa's);
+   the K part of E_L2 is 9.6227 of it; everything else non-contact sums to +0.2156
+
+the split by the energy of the intermediate state (the part from pseudostates with omega_n >= w; ratio form:
+the row's partial sum times D_K2(direct)/D_K,N; w in Z^2 hartree, RV5 section 5.3's thresholds):
+   w (Z^2 hartree)               W10          W8          H8         V10          P5   share on W10   RV5's model: above w, share, above w x 10/11
+          0                   9.6227      9.6229      9.6294      9.6228      9.6447     100.0%       +10.6409  100.0%   +9.6736
+         10                   6.7326      6.7327      6.8651      6.6064      6.9081      70.0%        +7.2851   68.5%   +6.6228
+         50                   4.1442      4.1443      4.5360      4.0889      4.2264      43.1%        +4.7389   44.5%   +4.3081
+        172                   2.6629      2.6630      2.7664      2.6430      2.7085      27.7%        +3.1584   29.7%   +2.8713
+       1000                   1.6081      1.6082      1.4136      1.6021      1.6401      16.7%        +1.6438   15.4%   +1.4944
+      10000                   0.5265      0.5267      0.6014      0.5262      0.5534       5.5%        +0.6499    6.1%   +0.5908
+   (added after the rows were started, a reading only: RV5's model has the coefficient (44/(45 pi)) Z Q_3 for its cross part of
+    E_L; the frozen-core formula of the K part has (8/(9 pi)) Z Q_3 = (40/(45 pi)) Z Q_3. So in the model the K part of E_L2 is
+    10/11 of the cross part: model total x 10/11 = 9.6736, to be compared with the formula's number above.)
+
+how many pseudostates carry it (W10): 213 in [0, 10), 55 in [10, 50), 39 in [50, 172), 47 in [172, 1000), 72 in [1000, 10000.0), 262 in [10000.0, 1e+99) Z^2 hartree
+
+the K part's strengths by electron label (first-order values on the state alone; added after the first rows were seen;
+'cross' = emitted by one electron, absorbed by the other; sums over intermediate states of both exchange symmetries):
+   Omega order    A cross      A direct     sum - A_K     D cross       D direct     sum - D_K2    D cross/D_K2   norm
+      8    8   0.83836383  +0.00325686  +4.4e-16   -6.2071807  +0.0265668  +1.8e-15   1.004298   -3.6e-09
+      8   10   0.83836383  +0.00325686  +5.6e-16   -6.2071807  +0.0265668  -8.9e-16   1.004298   -6.0e-12
+     10    8   0.83836383  +0.00325686  +2.2e-16   -6.2071780  +0.0265668  -3.6e-15   1.004298   -3.6e-09
+     10   10   0.83836383  +0.00325686  -3.3e-16   -6.2071780  +0.0265668  -8.9e-16   1.004298   -6.0e-12
+
+NOTE. This is the K part of E_L2 (RV1's 'two-electron part of E_L2'), all of it. RV5's 'cross part of E_L'
+(photon emitted by one electron, absorbed by the other) is a different split: with labels, D_1 = (1/2) d_1 lap_1 - (1/2) K d_2,
+and the cross part is <D_1 G d_2> + <D_2 G d_1>. On an antisymmetric state <Phi|d_1 psi> = <Phi|d_2 psi> for every
+antisymmetric Phi, so the stored rows cannot tell the two labels apart: the cross part needs G on the functions of the
+other exchange symmetry as well, and for P_L3 too. Not done (NOTES.md section 37). For a frozen 1s core and a distant,
+slow outer electron both splits tend to the same term, the formula above.
