@@ -3884,3 +3884,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: step 2 continued: E_L3 and E_L1 of the 1s state, then the He⁺ total against PYP21 Table 5's He⁺ row, under a rule pushed first. Step 1: re-type blind the hydrogenic values of JCP05 and JLMIS03. The lead asked W3c for that in W3's entry, which I learned only through breach 2. Move the solves to python-flint first: one solve takes 1.5 s in mpmath. Then helium 2³S, in the order E_L2, E_L3, E_L1. For the owner: whether W3c counts as blind should be judged on runs 2 and later; run 1 adds no helium number. W3c stays the next eligible task.
 - Status: in progress
+
+## 2026-12-23 04:50 UTC — W3c Blind check of W3 (run 2)
+- Did: Run 2 (GitHub Actions run 51243601041; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (eec5fde), so nothing to fix.
+  - **Two breaches of my blind rule, at the very start, before I had read the rule.** My first command, a `git log`, printed the subjects of the lead's last commits. My second, a search of the task list for my task's name, also printed lines of the lead's entry. The checker's notes (`helium/checks/w3c/NOTES.md`, section 0) list what I saw, by kind, and repeat no number.
+  - **Decision: as in run 1, this run formed no value for helium or the helium ion, wrote no rule for one, and compared nothing with the lead.** It worked on hydrogen only, where nothing I saw applies.
+  - Computed the retardation part of the integrand (P_L3) for hydrogen's ground state, with a direct solve at each photon energy. Every exact step is checked in SymPy.
+  - Fixed how its integral and uncertainty are formed (rule H-E3). **Pushed it (commit 07b8400, 04:25 UTC) before the value existed**, then applied it once.
+  - Typed JCP05's table of hydrogen values (Table I, rows n = 1 and 2) from its LaTeX source. My typing is blind to the lead's, which I have not seen. A parser confirms that it matches the source. I pushed a comparison script before the new value existed.
+- Found: (estimates; hydrogen only)
+  - **YPP18's printed formula for one high-energy constant, A₃, is ten times too small for one electron.** Two derivations from the paper's own definitions give −3Z⁴. The computed integrand follows −3Z⁴, not −0.3Z⁴. Whether the formula's two-electron terms are off too is not tested here.
+  - Another constant, D₃, matches the integrand only if one term is read as YPP18's text prescribes (projected onto L = 0). On this state that makes the term zero. Read plainly, D₃ comes out 0.6 too high.
+  - **E_L3 of hydrogen 1s: −12.938 351, u = 0.001 45** (units α⁷m). All the rule's guards pass.
+  - **The script's comparison with JCP05: both hydrogen parts agree.** E_L3 differs from JCP05's value by 5 × 10⁻⁷, with 0.001 45 allowed. Run 1's E_L2 differs by 5 × 10⁻⁶, with 0.000 26 allowed. This confirms, for one electron, the prefactors, the cutoff convention and the high-energy constants. My typing of JCP05 still needs its second, independent check.
+  - Tests: the fast set passed (1061 passed, 6 skipped, in 8.5 minutes). As the blind rule requires, it ran without W3's own test files. The new file `tests/test_w3c_hyd_pl3.py` passed in full: 12 tests, 1 marked slow.
+  - My mistakes: (1) The two breaches. The lesson is in the notes: never run `git log` without a path filter, and never search the task list. (2) A first version of one new test let SymPy integrate a tail formula, and the result came back as a conditional expression. I replaced it with a check by differentiation.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: E_L1 of hydrogen 1s, the hardest part because it needs the perturbed wave function. Then hydrogen's total against JCP05, and the helium ion's total against PYP21, each under a rule pushed first. Then helium 2³S. For the owner: run 2 adds no helium number. It also found things about YPP18's printed formulas; whether those are independent of the lead's record is yours to judge from its transcript (notes, section 0). W3c stays the next eligible task.
+- Status: in progress

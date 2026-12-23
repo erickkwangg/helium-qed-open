@@ -1,0 +1,6 @@
+Z = 1: I3 = -60.970542576217  (Q1 = -19.8385290498, Q2 = -41.0666815001, T = -0.065332)
+   L72: -60.970402515524;  more nodes: -60.970542576217;  tail from 10^5.5: -60.970548061466
+   u terms (in I3): basis 0.00028, quadrature 3.78e-33, tail 0.00653
+   guards: R(0) = -4.999999999999952 True; slope 1e5..1e6 -7.9697619 True; fitted D3 6.635561453 True; |T| True
+   E_L3(1s, Z = 1) = -12.9383509787  u = 0.00145  (alpha^7 m; an estimate)
+exit 0

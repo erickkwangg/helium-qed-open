@@ -60,6 +60,32 @@ it. Seeing them before its own values exist is still a risk of anchoring. Later 
 source without its Table 1 (`sed '600,629d'` on the v3 file, section 1) and should not open the E_L rows of
 `helium/targets/reference_values.yaml` until the value they check is pushed. Run 1 saw them (above).
 
+### Run 2 (2026-12-23, start 04:06 UTC): two more breaches at the start, and what follows from them
+
+Run 2 also broke the rule before reading it, with its first two commands:
+
+1. **`git log --oneline | head -20`.** The subjects of the last twenty commits, thirteen of them W3's (runs 29 and 30 and three log lines).
+   What they hold, by kind: exploratory values of W3's step 6 with their u, the values of a model formula beside them,
+   coefficients of a logarithm part by part, names of the lead's scripts, and that step's method in outline.
+   **Lesson: `git log` prints the lead's record too. Use `git log --format=%h -1`, or filter by path
+   (`git log --oneline -- helium/checks/w3c`).**
+2. **`grep -n "W3c" helium/TASKS.md`**, meant to find my own entry. It printed every line that names W3c, including
+   seven lines of W3's entry: the status line, the notes line, the "Done when", the disclosure line, the two lines with
+   the final rows, and the closing line. One line of W3b's entry came with them. By kind, they hold: the lead's final
+   values with u of every part of E_L and of E_L for both states; the published values each was compared with, and the
+   verdicts; the lead's E_L minus the He⁺ value for both states, so in effect its He⁺ value; several of its large-k
+   constants; its method in outline; its rule names; its open points. No number of theirs is repeated in this file.
+   This is the same rule run 1 wrote down (never `grep` `helium/TASKS.md`); run 2 read it only afterwards.
+
+**Decision for run 2, as for run 1.** This session has seen the lead's helium values and its He⁺ value. So run 2 forms
+**no helium value of any part of E_L, no He⁺ (Z = 2) value of E_L1, E_L3 or their sum, writes no rule for one, and
+compares nothing with W3 or with a published helium or He⁺ value.** It works on hydrogen (Z = 1) only: P_L3 and E_L3
+of 1s (sections 6 and 8) and the blind typing of JCP05's hydrogenic values (section 7). Those were not in what it saw.
+Run 2 contributes no number to the comparison with W3. **For the owner:** this run also derived things about YPP18's
+printed large-k formulas (section 6). Breach 2 showed the lead's open points, so whether those findings are
+independent of the lead's record is yours to judge from this run's transcript. **For later W3c runs:** do not read
+the transcript of W3c run 2 (the W3c run that started 2026-12-23 04:06 UTC).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -225,3 +251,109 @@ Estimates, u per the rule (terms added linearly).
   1s exist.
 - **Speed.** A solve at 96 functions takes about 1.5 s in mpmath at 60 digits; the rule needed about 600 per Z. Next
   runs should move the solves to python-flint (arb), as R3c did.
+
+## 6. Run 2: P_L3(k) of a hydrogen-like 1s state (one electron only; no value of E_L3 here)
+
+Code `hyd_pl3.py` (the formulas in its docstring) and `hyd_d3.py`, outputs `hyd_pl3_output.txt` (Z = 1) and
+`hyd_d3_output.txt`, tests `tests/test_w3c_hyd_pl3.py` (12 tests with sections 7 and 8's: 11 fast, 7 s together, and 1 marked slow, 25 s). Every
+exact step is derived again in SymPy in the test file: how T⁺, W⁺ and p act on 1s, and how H − E acts on the results;
+the radial integrals behind the matrices and the source vectors; the norms and pairings that give G₃, F₃, A₃ and R(0);
+the exact solutions at k = 0. All numbers below are estimates on finite bases (mpmath, 60 digits). They come from the
+three ladders of section 4 (n = 48, 72, 96), used now for both the l = 1 family and the l = 2 family. Z = 1; atomic units.
+
+- **Form.** YPP18's `eq:PL3c` for one electron: P_L3 = (k²/10)[3⟨T G T⁺⟩ − 2⟨W G p⟩] (⟨L²⟩ = 0 on 1s). T⁺φ is a d wave,
+  W⁺φ and pφ are p waves. Two exact terms of G = (E − H − k)⁻¹ are split off:
+  G = −1/k − (E − H)/k² + (E − H)G(E − H)/k². That gives **P_L3(k) = Z²/2 + R(k)/10**, where R pairs (H − E)T⁺φ and
+  (H − E)W⁺φ with (H − E)pφ, and the k² terms of the two families cancel exactly (G₃ = 0 for one electron). The direct
+  form, with no split, agrees with this one to 4 × 10⁻¹⁶ at k = 0.3, 3 and 30 on n = 96 (2 × 10⁻⁷ on n = 48).
+- **k = 0.** R(0) = −5Z² exactly (so P_L3(0) = 0). The rows give it to 8.5 × 10⁻⁷, 6.4 × 10⁻¹¹ and 4.8 × 10⁻¹⁴, with its
+  parts −7 (l = 2) and +2 (l = 1). The direct form's parts, −15/2 and 15, are exact too, from closed-form solutions.
+- **A₃ = −3Z⁴.** Two routes from the definitions give it exactly. Route one expands `eq:PL3:0`:
+  −(1/5)⟨p⁴⟩ − ⟨p(H − E)p⟩ = −(4/5)⟨(E − V)²⟩ − 2πZ⟨δ(r)⟩. Route two expands `eq:PL3c`:
+  −(1/10)[3‖(H − E)T⁺φ‖² − 2⟨(H − E)W⁺φ|(H − E)pφ⟩] = −(1/10)(26 + 4)Z⁴. **YPP18 appendix C's printed A₃, read for one
+  electron, is a tenth of this, −0.3Z⁴: its one-electron terms −(4/5)(E − V)² and −2πZδ(r) sit inside the overall
+  factor 1/10.** The rows follow −3. At k = 10⁷, k P_L3 − F₃k is −2.99643. Then (k P_L3 − F₃k − A₃)√k = 11.275 028, and
+  B₃ + (C₃ ln k + D₃)/√k = 11.275 031 there, so they cannot follow −0.3. What this tests: the one-electron terms of the
+  printed formula. Whether its two-electron terms carry the same factor 10 is not tested here: a later run must
+  derive helium's A₃ itself (the two routes above, written for two electrons) or check it against its own rows.
+- **B₃ = 8√2 Z⁵ and C₃ = −8Z⁶**, as printed (with 4π⟨δ(r)⟩ = 4Z³). The local slope of the remainder
+  (k P_L3 − F₃k − A₃ − B₃/√k)k against ln k is −7.9069, −7.9698 and −7.9903 for the decades from 10⁴ to 10⁷ (n = 96). The
+  72-function ladder agrees to 4 × 10⁻⁴.
+- **D₃ = Z⁶(−10 + 24 ln 2 + 16 ln Z)** (6.635 532 for Z = 1). The rows give 6.635 561 (n = 96) and 6.635 580 (n = 72), by
+  the five-term fit of section 4 (`fit_d3`, k = 10³ to 10^5.5). Appendix C's final D₃, read for one electron, gives
+  7.235 532 in `hyd_d3.py`, which is 0.599 97 above the rows. That reading keeps the term
+  (1/5)(3/4)⟨p 4πZδ(r) p⟩ = (3/5)Z⁶, with ⟨p 4πZδ(r) p⟩ = 4πZ|∇φ(0)|² = 4Z⁶. YPP18 says this operator must be taken
+  "with the implicit projection into the L = 0 state between the p operators". My reading of that remark: on 1s, pφ is a
+  pure p wave, so the projected term is zero. Without the term, D₃ is 6.635 532, which is 2.9 × 10⁻⁵ below the n = 96 fit.
+  The fit agreed with D₂ to 1 × 10⁻⁵ in run 1. A rational coefficient read wrongly would show up as a multiple of Z⁶,
+  not as 3 × 10⁻⁵. The ln Z of D₃ cancels 2C₃ ln Z, as it must when k is scaled by Z² (SymPy). `hyd_pl3.exact`
+  keeps the plain reading, which is the "reading" that `hyd_pl3_output.txt` subtracts; rule H-E3 (section 8)
+  uses the projected one. Consequence for helium,
+  not checked here: under this reading the term vanishes on S states (p₁φ has total L = 1) and not on P states.
+- **What it rests on.** Which terms of the two-electron formulas survive for one electron is a reading, as for D₂
+  (section 4). F₃ is built into the subtracted form, so it is tested only through the agreement of the two forms at
+  moderate k.
+
+## 7. Run 2: JCP05's hydrogenic values, typed blind, and how they map onto YPP18's parts
+
+- **Source.** JCP05 = Phys. Rev. A 72, 062102 (2005), DOI 10.1103/PhysRevA.72.062102, read from arXiv:physics/0603123v1.
+  The e-print (sha256 34edb8797464fe62…) is the tar file `0603123.tar`, whose source is `nrqed4.tex` (sha256
+  9004ca20a0632355…), 3373 lines. Title and authors match YPP18's `jentschura:05:sese`.
+- **Typed:** TABLE I (`\label{table1}`, source lines 1219 to 1250), rows n = 1 and n = 2, all seven columns: β₁, β₂, β₃,
+  𝓛, 𝓗 and A₆₀ (`jcp05_values.py`, pushed in dc109d9). A parser (`check_jcp05_typing.py`, run with `python -I` on the
+  downloaded file) finds all 12 typed values equal to the source text. In the printed digits, L − (β₁ + β₂ + β₃) is
+  1 × 10⁻⁸ for n = 1 (rounding) and 0 for n = 2, and A₆₀ − (𝓛 + 𝓗) is 0 for both. **This is the checker's typing,
+  blind to the lead's.** I have not seen the lead's typing, nor which four numbers it typed. The script that compares
+  the two typings waits until W3c's numbers are pushed (blind rule). Until then the typing is unchecked.
+- **The map, from JCP05's definitions** (`defbeta1`, `defbeta2`, `defbeta3`, and the equations before each). β₁ is the
+  first-order change of (2α/3π)∫dk k⟨p G p⟩ under H_R, which is YPP18's E_L1 with the same prefactor. β₂ is the
+  nonrelativistic quadrupole term, which is YPP18's E_L3: e²∫d³k/((2π)³2k) = (α/4π²)∫k dk dΩ and (2/3π)(3/8π) = 1/4π²,
+  and the bracket is the same as `eq:PL3b`. β₃ is the current correction, −(4α/3π)⟨(½p p²)G p⟩, which is YPP18's E_L2
+  with δj = −½p p² (the spin terms of JCP05's δj vanish on S states). JCP05 writes each as (α/π)(Zα)⁶/n³ β. It drops
+  the divergent terms in λ, with Λ = λ(Zα)²m = λZ² hartree, and keeps no ln 2 ("we subtract exactly the term
+  proportional to ln(λ), but not ln(2λ)"). For Z = 1 that is YPP18's cut θ(k − 1) at 1 hartree. **So for 1s and
+  Z = 1, E_L1, E_L2, E_L3 (YPP18, in α⁷m) = β₁/π, β₃/π, β₂/π, and E_L = 𝓛/π.**
+- **Not typed:** JLMIS03's P-state values (YPP18's `jentschura:03`), which the 1s test does not need.
+
+## 8. Run 2: E_L3 of hydrogen 1s (rule H-E3; Z = 1 only) and the one-electron test against JCP05
+
+Rule H-E3 (the docstring of `hyd_el3.py`: estimator, u, guards) was pushed in 07b8400 (04:25:46 UTC). No integral of
+P_L3 over k existed then, and JCP05 had not been opened (it was opened at about 04:27). Only a smoke run on a
+16-function ladder preceded the push, with nothing printed but "finite". The rule was applied once, from 04:25:55 to
+04:43:39 UTC, with its code unchanged since the push (`git diff 07b8400` on hyd_el3.py, hyd_pl3.py, hyd_el2.py and
+hyd_pl2.py is empty). Output: `hyd_el3_output.txt`. Units: α⁷m with YPP18's conventions (`eqL3`: prefactor 2/3π,
+θ(k − 1) at 1 hartree). An estimate, with u per the rule (terms added linearly).
+
+| Z | I₃ | E_L3 = (2/3π) I₃ | u(E_L3) | all guards |
+|---|---|---|---|---|
+| 1 | −60.970 542 6 | −12.938 351 0 | 0.001 45 | pass |
+
+- Parts: Q1 = −19.838 529 (k < 1), Q2 = −41.066 682 (1 < k < 10⁶), T = −0.065 332 (k > 10⁶, the fitted model).
+- What sets u: the rule's floor |T|/10 = 0.006 53 in I₃. The measured terms are far smaller. The 72- to 96-function step
+  is 1.4 × 10⁻⁴ (u_basis 2.8 × 10⁻⁴). More nodes change nothing at 60 digits. The tail moved half a decade inward changes
+  I₃ by 5.5 × 10⁻⁶. As in rule H-E2, u is probably generous by about ten or more.
+- Guards: R(0) = −5 to 4.8 × 10⁻¹⁴; the slope from 10⁵ to 10⁶ is −7.9698 (C₃ = −8); the fitted D₃ is 6.635 561, against
+  the rule's 6.635 532; |T| = 0.065 < 0.2.
+- **The one-electron test, by script** (`compare_hyd.py`, pushed in dc109d9 before this value existed; output
+  `compare_hyd_output.txt`). Reference: JCP05 Table I, n = 1, over π, as mapped in section 7, with u(ref) = 10⁻⁸/π.
+  The rule is PREREGISTRATION.md section 2's.
+
+  | part | ours (rule) | u | JCP05/π | ours − ref | U | verdict |
+  |---|---|---|---|---|---|---|
+  | E_L2 | 5.301 551 (H-E2, run 1) | 0.000 26 | 5.301 556 (β₃/π) | −5.4 × 10⁻⁶ | 0.000 26 | agree |
+  | E_L3 | −12.938 351 (H-E3, run 2) | 0.001 45 | −12.938 350 (β₂/π) | −5.4 × 10⁻⁷ | 0.001 45 | agree |
+
+  Both differences are far inside U, which says again that the u's are generous. What the agreement tests, for one
+  electron: the prefactors (4/3π and 2/3π), the cut θ(k − 1) against JCP05's ln λ, the handling of the large-k
+  constants, the D₂ reading of section 4, and the A₃ and D₃ of section 6. With the printed A₃ (a tenth) the k integral
+  would diverge. With the unprojected D₃ (0.6 higher) it would grow like ln K: about 0.6 × ln(10⁶)/π × (2/3) = 1.8 in
+  E_L3 at the rule's K. What it does not test: every two-electron term. It is also not a test of W3. The reference is
+  my own typing, not yet checked against a second one (section 7).
+- **Not done here, on purpose.** No He⁺ (Z = 2) value of E_L3 is formed. The scaling law in the rule's docstring would
+  give one from I₃(1), and a blind run should form it (section 0, run 2).
+
+**Next (step 2 continued, for a blind run):** P_L1 and E_L1 of 1s: the perturbed 1s function and its logarithm at
+the nucleus, or YPP18's regularized forms with H_A. Then the hydrogen total against JCP05's 𝓛(1S)/π. Then the He⁺(1S)
+total (E_L2 and E_L3 at Z = 2 by the rules as written, E_L1 under a new rule) against PYP21 Table 5's He⁺ row, under a
+rule pushed first. Then helium 2³S. A one-electron 2s test (JCP05 Table I, n = 2) would test a state with a node. Its
+2p partner is degenerate with it, so the k = 0 end needs care.

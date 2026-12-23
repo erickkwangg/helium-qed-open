@@ -211,3 +211,49 @@ def test_numerical_large_k_a3_b3_on_96():
     assert abs(t6 + 3) < 0.012
     b3 = (h.tail_a(rows, mp.mpf(10) ** 7) + 3) * mp.sqrt(mp.mpf(10) ** 7)
     assert abs(b3 - 8 * mp.sqrt(2)) < 0.05
+
+
+def test_jcp05_typing_consistency():
+    from fractions import Fraction as F
+    import jcp05_values as j
+    for n, row in j.TABLE1.items():
+        b = sum(F(row[k][0]) for k in ("beta1", "beta2", "beta3"))
+        assert abs(b - F(row["L"][0])) <= F(15, 10 ** 9)         # rounding of three printed values
+        assert F(row["L"][0]) + F(row["H"][0]) == F(row["A60"][0])
+    v, u = j.value(1, "beta2")
+    assert v == mp.mpf("-40.64702669") and u == mp.mpf("1e-8")
+
+
+def test_el3_tail_closed_form():
+    k, K, e, f, g, hh = sp.symbols("k K e f g h", positive=True)
+    integrand = (e * sp.log(k) + f) * k ** sp.Rational(-3, 2) + (g * sp.log(k) + hh) * k ** -2
+    closed = 2 / sp.sqrt(K) * (e * (sp.log(K) + 2) + f) + (g * (sp.log(K) + 1) + hh) / K
+    # int_K^inf F dk = closed(K) because d closed/dK = -F(K) and closed -> 0 as K -> infinity
+    assert sp.simplify(sp.diff(closed, K) + integrand.subs(k, K)) == 0
+    assert sp.limit(closed, K, sp.oo) == 0
+
+
+def test_el3_rule_output_and_comparison_stored():
+    w3c = os.path.join(HERE, "..", "helium", "checks", "w3c")
+    out = open(os.path.join(w3c, "hyd_el3_output.txt"), encoding="utf-8").read()
+    assert "guards: R(0) = " in out and out.count("True") == 4 and "E_L3(1s, Z = 1) = -12.9383509787" in out
+    import compare_hyd
+    o2, o3 = compare_hyd.ours("hyd_el2_output.txt", "E_L2"), compare_hyd.ours("hyd_el3_output.txt", "E_L3")
+    import jcp05_values as j
+    for (val, u), key in ((o2, "beta3"), (o3, "beta2")):
+        ref, uref = j.value(1, key)
+        assert compare_hyd.verdict(val - ref / mp.pi, u + uref / mp.pi) == "agree"
+    cmp_out = open(os.path.join(w3c, "compare_hyd_output.txt"), encoding="utf-8").read()
+    assert cmp_out.count(" agree ") == 2
+
+
+def test_d3_projected_reading():
+    # the p 4 pi Z delta p term projected onto L = 0 is zero on 1s: D_3 = plain reading - (1/5)(3/4)(4 Z^6)
+    import hyd_el3
+    d3, _ = hyd_d3.one_electron_d3()
+    Zs = hyd_d3.Z
+    proj = Zs ** 6 * (-10 + 24 * sp.log(2) + 16 * sp.log(Zs))
+    assert sp.simplify(sp.expand_log(d3 - sp.Rational(3, 5) * Zs ** 6 - proj, force=True)) == 0
+    mp.mp.dps = 30
+    assert abs(hyd_el3.constants(1)["D3"] - (-10 + 24 * mp.log(2))) < mp.mpf("1e-25")
+    assert abs(hyd_el3.constants(2)["D3"] - 64 * (-10 + 24 * mp.log(2) + 16 * mp.log(2))) < mp.mpf("1e-22")
