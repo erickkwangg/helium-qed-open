@@ -108,6 +108,18 @@ def test_K_is_transverse_sympy():
         assert sp.simplify(div) == 0
 
 
+def test_one_electron_current_nuclear_identity_sympy():
+    """(lap psi)(F . grad psi) is a total divergence for a constant vector F: d_i [d_i psi F_j d_j psi - (1/2) F_i |grad psi|^2].
+    With F = Z r_2/r_2^3 (constant in r_1) the nuclear part of the one-electron current's cross strength vanishes."""
+    x, y, z = c = sp.symbols("x y z", real=True)
+    F = sp.symbols("F1 F2 F3", real=True)
+    f = sp.Function("f")(x, y, z)
+    g = [sp.diff(f, u) for u in c]
+    lhs = sum(sp.diff(f, u, 2) for u in c) * sum(Fj * gj for Fj, gj in zip(F, g))
+    flux = [g[i] * sum(Fj * gj for Fj, gj in zip(F, g)) - sp.Rational(1, 2) * F[i] * sum(gj**2 for gj in g) for i in range(3)]
+    assert sp.simplify(sp.expand(lhs - sum(sp.diff(flux[i], c[i]) for i in range(3)))) == 0
+
+
 def test_label_strengths_on_a_small_state():
     """From scratch (state Omega = 4, order 6; a few seconds): the two labels add up to the unlabelled values, and the
     nuclear part of the cross strength alone is D_K2 (the identity above, here to the quadrature's accuracy)."""
@@ -118,6 +130,10 @@ def test_label_strengths_on_a_small_state():
     assert abs(lab["D_cross"] + lab["D_direct"] - d["D_K2"]) <= 1e-12
     assert abs(lab["D_cross_nuclear"] - d["D_K2"]) <= 1e-6
     assert abs(lab["D_direct"]) < 0.01 * abs(d["D_K2"]) and abs(lab["A_direct"]) < 0.01 * d["A_K"]
+    # the one-electron current's cross strength: its nuclear part and the zero check vanish (identities), to the
+    # accuracy of order 6 on the 1/r^2 singularities
+    assert abs(lab["P3_D_cross_nuclear"]) <= 1e-5 and abs(lab["zero_check"]) <= 1e-5
+    assert 0 < lab["P3_D_cross"] < 0.01 * abs(d["D_K2"])
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -177,11 +193,16 @@ def test_stored_outcome():
     assert abs(out["model_total"] * 10 / 11 - v["frozen_core_formula"]) <= 2e-4
     # the label-resolved strengths: both labels add up; the cross share of the strength is 1.0043
     dk = {(r["omega"], r["order"]): r for r in out["direct"]}
+    a2 = {(r["omega"], r["order"]): r["cross"] for r in json.loads((W3 / "el2_a2_23S.json").read_text())["rows"]}
     for r in out["labels"]:
         d = dk[(r["omega"], r["order"])]
         assert abs(r["A_cross"] + r["A_direct"] - d["A_K"]) <= 1e-12 and abs(r["D_cross"] + r["D_direct"] - d["D_K2"]) <= 1e-12
         assert abs(r["D_cross_nuclear"] - d["D_K2"]) <= 1e-8
         assert abs(r["D_cross"] / d["D_K2"] - 1.004298) <= 2e-6
+        # the one-electron current: rule A2's rows hold the same A (their 'cross'/2); the two identities; the size
+        assert abs(r["P3_A_cross"] - 0.5 * a2[(r["omega"], r["order"])]) <= 1e-12
+        assert abs(r["P3_D_cross_nuclear"]) <= 1e-7 and abs(r["zero_check"]) <= 1e-7
+        assert abs(r["P3_D_cross"] / d["D_K2"] + 0.0028) <= 2e-4
     # every row's partial sums at RV5's three thresholds lie within 0.45 of the model's numbers times 10/11
     for cz in ("10", "50", "172"):
         e = out["split"][cz]

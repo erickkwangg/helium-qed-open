@@ -61,6 +61,13 @@ the K part's strengths by electron label (first-order values on the state alone;
      10    8   0.83836383  +0.00325686  +2.2e-16   -6.2071780  +0.0265668  -3.6e-15   1.004298   -3.6e-09
      10   10   0.83836383  +0.00325686  -3.3e-16   -6.2071780  +0.0265668  -8.9e-16   1.004298   -6.0e-12
 
+the one-electron current's cross strength (same kind of value; the direct one diverges at the nuclei, so no sum check):
+   Omega order   A cross (= rule A2's 'cross'/2)   D cross      of which nuclear   D cross/D_K2   zero check
+      8    8   +0.015618557                  +0.0174599   +0.0000000       -0.002825     +1.9e-10
+      8   10   +0.015618562                  +0.0174599   +0.0000000       -0.002825     -2.6e-12
+     10    8   +0.015618550                  +0.0174601   +0.0000000       -0.002825     +1.9e-10
+     10   10   +0.015618554                  +0.0174601   +0.0000000       -0.002825     -2.6e-12
+
 NOTE. This is the K part of E_L2 (RV1's 'two-electron part of E_L2'), all of it. RV5's 'cross part of E_L'
 (photon emitted by one electron, absorbed by the other) is a different split: with labels, D_1 = (1/2) d_1 lap_1 - (1/2) K d_2,
 and the cross part is <D_1 G d_2> + <D_2 G d_1>. On an antisymmetric state <Phi|d_1 psi> = <Phi|d_2 psi> for every

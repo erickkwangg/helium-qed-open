@@ -129,7 +129,17 @@ def label_row(state, n=8, chunk=20000):
     from hessian import cartesian_derivatives
     ev = Evaluator2(state.float_coefficients())
     r1, r2, r, w, *_ = qd.symmetric_rule(n)
-    sums = dict.fromkeys(("norm", "A_cross", "A_direct", "D_cross", "D_direct", "D_cross_nuclear"), 0.0)
+    sums = dict.fromkeys(("norm", "A_cross", "A_direct", "D_cross", "D_direct", "D_cross_nuclear",
+                          "P3_A_cross", "P3_D_cross", "P3_D_cross_nuclear", "zero_check"), 0.0)
+    # The one-electron current by label (also added after the first rows; the same kind of value): D_p3,a = (1/2) d_a lap_a.
+    # Its cross strength is -(1/2) <(d_1 lap_1 psi).(grad_2 V) psi> - (1 <-> 2); one integration by parts in r_1
+    # (grad_1 . grad_2 V = 4 pi delta^3(r), which a triplet state does not see) gives
+    #     P3_D_cross = (1/2) [<lap_1 psi (grad_2 V).d_1 psi> + <lap_2 psi (grad_1 V).d_2 psi>],
+    # and the same step on A gives P3_A_cross = (1/2) <(lap_1 + lap_2) psi d_1.d_2 psi>, which is half the 'cross' of
+    # el2_helium.a2_row (a check of the fields). zero_check = <psi (grad_2 V).d_1 psi> must vanish for the same reason
+    # (it is -(1/2) <psi^2 grad_1.grad_2 V>): a test of this quadrature on the 1/r^2 singularity at r = 0.
+    # The DIRECT strength of the one-electron current diverges at the nuclei (that is where B_2 and C_2 come from),
+    # so there is no sum check for P3_D_cross: the formula rests on the two steps written here.
 
     def dot(x, y):
         return np.einsum("ni,ni->n", x, y)
@@ -137,8 +147,10 @@ def label_row(state, n=8, chunk=20000):
     for s in range(0, r1.size, chunk):
         sl = slice(s, s + chunk)
         a1, a2, a12, ww = r1[sl], r2[sl], r[sl], w[sl]
-        psi, grad, _ = cartesian_derivatives(ev, "S", a1, a2, a12)
-        psi, g1, g2 = psi[:, 0], grad[:, 0, :3], grad[:, 0, 3:]
+        psi, grad, hess = cartesian_derivatives(ev, "S", a1, a2, a12)
+        psi, g1, g2, hess = psi[:, 0], grad[:, 0, :3], grad[:, 0, 3:], hess[:, 0]
+        lap1, lap2 = np.einsum("nii->n", hess[:, :3, :3]), np.einsum("nii->n", hess[:, 3:, 3:])
+        mixed = np.einsum("nii->n", hess[:, :3, 3:])
         k1, k2 = el2._k_apply(g1, a1, a2, a12), el2._k_apply(g2, a1, a2, a12)
         v1, v2, vr = qd.frame(a1, a2, a12)
         n1, n2, ee = Z * v1 / a1[:, None]**3, Z * v2 / a2[:, None]**3, vr / a12[:, None]**3
@@ -148,6 +160,10 @@ def label_row(state, n=8, chunk=20000):
         sums["D_cross"] += float(np.sum(ww * 0.5 * (dot(k1, n1 - ee) + dot(k2, n2 + ee)) * psi))
         sums["D_direct"] += float(np.sum(ww * 0.5 * (dot(k2, n1 - ee) + dot(k1, n2 + ee)) * psi))
         sums["D_cross_nuclear"] += float(np.sum(ww * 0.5 * (dot(k1, n1) + dot(k2, n2)) * psi))
+        sums["P3_A_cross"] += float(np.sum(ww * 0.5 * (lap1 + lap2) * mixed))
+        sums["P3_D_cross"] += float(np.sum(ww * 0.5 * (lap1 * dot(n2 + ee, g1) + lap2 * dot(n1 - ee, g2))))
+        sums["P3_D_cross_nuclear"] += float(np.sum(ww * 0.5 * (lap1 * dot(n2, g1) + lap2 * dot(n1, g2))))
+        sums["zero_check"] += float(np.sum(ww * psi * dot(n2 + ee, g1)))
     norm = sums["norm"]
     out = {k: v / norm for k, v in sums.items() if k != "norm"}
     out.update(omega=state.omega, order=n, points=int(r1.size),
@@ -422,6 +438,13 @@ def read(args):
             d = dk[(r["omega"], r["order"])]
             L.append(f"   {r['omega']:4d} {r['order']:4d}   {r['A_cross']:.8f}  {r['A_direct']:+.8f}  {r['A_cross'] + r['A_direct'] - d['A_K']:+.1e}   "
                      f"{r['D_cross']:.7f}  {r['D_direct']:+.7f}  {r['D_cross'] + r['D_direct'] - d['D_K2']:+.1e}   {r['D_cross'] / d['D_K2']:.6f}   {r['norm_rel']:+.1e}")
+        if lrows and "P3_D_cross" in lrows[0]:
+            L += ["", "the one-electron current's cross strength (same kind of value; the direct one diverges at the nuclei, so no sum check):",
+                  "   Omega order   A cross (= rule A2's 'cross'/2)   D cross      of which nuclear   D cross/D_K2   zero check"]
+            for r in lrows:
+                d = dk[(r["omega"], r["order"])]
+                L.append(f"   {r['omega']:4d} {r['order']:4d}   {r['P3_A_cross']:+.9f}                  {r['P3_D_cross']:+.7f}   {r['P3_D_cross_nuclear']:+.7f}       "
+                         f"{r['P3_D_cross'] / d['D_K2']:+.6f}     {r['zero_check']:+.1e}")
     L += ["", "NOTE. This is the K part of E_L2 (RV1's 'two-electron part of E_L2'), all of it. RV5's 'cross part of E_L'",
           "(photon emitted by one electron, absorbed by the other) is a different split: with labels, D_1 = (1/2) d_1 lap_1 - (1/2) K d_2,",
           "and the cross part is <D_1 G d_2> + <D_2 G d_1>. On an antisymmetric state <Phi|d_1 psi> = <Phi|d_2 psi> for every",
