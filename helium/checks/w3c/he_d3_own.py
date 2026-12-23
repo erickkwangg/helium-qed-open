@@ -39,6 +39,7 @@ Run:  python helium/checks/w3c/he_d3_own.py product          (check 1)
       python helium/checks/w3c/he_d3_own.py rows OMEGA:D3 ...  (run 19's densex rows against psi's own D3)
       python helium/checks/w3c/he_d3_own.py rdep               (poles against the cusp sum on products with an r12 factor)
       python helium/checks/w3c/he_d3_own.py parts              (D3, B3 with one constant per part, from the stored output)
+      python helium/checks/w3c/he_d3_own.py grids OMEGA ...    (finer r2 grids: panels to 1e-10 and 1e-12, 24 and 32 nodes)
 """
 import ast
 import math
@@ -513,6 +514,18 @@ def main(argv):
         for om in (3, 4, 5, 6, 7):
             helium_case(om)
             print()
+        return
+    if argv[0] == "grids":
+        mp.mp.dps = hp.DPS
+        extra = ({"tdepth": 2, "nr": 24, "rdepth": 10}, {"tdepth": 2, "nt": 24, "nr": 32, "rdepth": 12})
+        for om in [int(a) for a in argv[1:]]:
+            basis, xs, E = hp.solve_psi(om)
+            psi, _, _, _ = hp.psi_functions(basis, xs)
+            res = constants(psi, Fraction(mp.nstr(E, 60)), 2, grids=extra, verbose=False)
+            for gi, kw in enumerate(extra):
+                o = res[f"grid {gi}"]
+                print(f"omega_psi {om}, r2 grid {kw}: D3 one kappa {o['D3']:.6f}  D3 per part {o['D3 per part']:.6f}  "
+                      f"A3 {o['A3']:.10f}  halves {o['halves'][0]:.6f} {o['halves'][1]:.6f}")
         return
     if argv[0] == "parts":
         print("one constant per part (kappa_X = kappa + 3/40, kappa_Y = kappa - 3/10; B/P1 = 2 sqrt2/3 and sqrt2), from the")

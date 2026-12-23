@@ -378,3 +378,9 @@ grid-0 numbers stored above:
   5        D3 one kappa 1174.532823  D3 per part 1174.482074  B3 one constant 375.556435  B3 per part 375.573664  2 sqrt2 S 375.513364  Lam_X - 4 Lam_Y -0.676644  P1_X - 6 P1_Y -0.255829
   6        D3 one kappa 1175.132085  D3 per part 1175.135028  B3 one constant 375.427729  B3 per part 375.426793  2 sqrt2 S 375.430071  Lam_X - 4 Lam_Y 0.039249  P1_X - 6 P1_Y 0.013902
   7        D3 one kappa 1174.990681  D3 per part 1174.997301  B3 one constant 375.434430  B3 per part 375.432199  2 sqrt2 S 375.440013  Lam_X - 4 Lam_Y 0.088268  P1_X - 6 P1_Y 0.033135
+
+$ python helium/checks/w3c/he_d3_own.py grids 6 7
+omega_psi 6, r2 grid {'tdepth': 2, 'nr': 24, 'rdepth': 10}: D3 one kappa 1175.132085  D3 per part 1175.135029  A3 -49.7678563075  halves 285.274802 285.274802
+omega_psi 6, r2 grid {'tdepth': 2, 'nt': 24, 'nr': 32, 'rdepth': 12}: D3 one kappa 1175.132089  D3 per part 1175.135033  A3 -49.7678563153  halves 285.274804 285.274804
+omega_psi 7, r2 grid {'tdepth': 2, 'nr': 24, 'rdepth': 10}: D3 one kappa 1174.990680  D3 per part 1174.997300  A3 -49.7678011695  halves 285.199684 285.199685
+omega_psi 7, r2 grid {'tdepth': 2, 'nt': 24, 'nr': 32, 'rdepth': 12}: D3 one kappa 1174.990683  D3 per part 1174.997303  A3 -49.7678012416  halves 285.199686 285.199686

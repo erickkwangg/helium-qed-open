@@ -2318,7 +2318,8 @@ double-precision quadrature on a finite trial function), except the product-stat
   angular reduction and the finite parts, but not monomials below r₁⁻⁴ or the e-e diagonal (this ψ has no r₁₂).
   (2) On helium, A₃(ψ) by this route meets run 18's `he_a3_own.py` (H3's 3-D rule, another route) to 3 × 10⁻⁹ at
   ω_ψ = 5 and 6 and 5 × 10⁻⁷ at 7. The 1/ε² and 1/ε³ coefficients are at most 6 × 10⁻⁷ (P₁ is about 372). The halves agree
-  to 10⁻⁸ (relative), and the two grids agree on D₃ to 10⁻⁵.
+  to 10⁻⁸ (relative), and the two grids agree on D₃ to 10⁻⁵. Finer r₂ grids (`he_d3_own.py grids`: panels down to
+  10⁻¹⁰ and 10⁻¹², 24 and 32 nodes) move D₃ at ω_ψ = 6 and 7 by at most 5 × 10⁻⁶.
 - **ψ's own D₃** (grid 0; Λ and FP/N of the normalized pairing; "one κ" uses the single κ, "per part" the constants of
   the item below; the printed column is section 29's appendix C D₃ on the same ψ, reading (a); reading (b) is 0.006
   higher):
