@@ -1,0 +1,11 @@
+# W3c run 21: rule HE-E3 applied once (he_el3.py unchanged since 9cd41e3; rows pushed in d7a7ebc). Started 21:47:27 UTC.
+rule HE-E3: E_L3 of helium 2³S (an estimate; NOTES.md section 31)
+  o6w7  Q0 -702.118792118  Q12 -4370.95511297  delta0 0.000307581  T -83.9699108  I3 -5160.11932226  (fit rms 0.00809; E -4336.546)
+  o5w7  Q0 -702.118786389  Q12 -4368.80914543  delta0 0.000521806  T -83.9537903  I3 -5160.09926211  (fit rms 0.00521; E -4335.008)
+  ext   Q0 -702.118786388  Q12 -4368.79302533  delta0 0.000525178  T -83.9955022  I3 -5160.15856675  (fit rms 0.0126; E -4339.135)
+  o5w5  Q0 -702.394786489  Q12 -4365.31976411  delta0 0.000477377  T -83.6299629  I3 -5156.11780825  (fit rms 0.00613; E -4314.401)
+  o5w6  Q0 -702.107919862  Q12 -4369.77720666  delta0 0.000520096  T -84.0469681  I3 -5161.13253579  (fit rms 0.0093; E -4341.482)
+  windows on o6w7: a -5160.14026772, b -5160.11300277;  ALT constants -5161.73760874
+  I3* = -5160.11932226;  u terms: basis 0.0401, ladder 0.119, omega 2.07, fit 0.0209, onset 0.0923, const 1.62, cal 0.033
+  guards: g1 1.81e-5 -> True;  g2 rms max 0.0126 -> True;  g3 delta0 0.0003076 < 0.0005218 -> True;  g4 6.0e-75 -> True
+  E_L3(2³S) = -1095.011329  u = 0.847  (alpha^7 m)

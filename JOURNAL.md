@@ -4235,3 +4235,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule HE-E3 for E_L3(2³S), pushed before its rows. It subtracts ψ's own A₃, B₃, C₃ and D₃, and treats the large next terms and the rows' drift above k ≈ 3 000 as rule HE-E2 did for E_L2. Its u follows the preregistration. Optionally first derive the two per-part constants exactly. Then E_L1 (needs the perturbed ψ), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 21:49 UTC — W3c Blind check of W3 (run 21)
+- Did: Run 21 (GitHub Actions run 51433268881; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (1e9fd77), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Found the cause of the drift** that run 20 saw in the E_L3 integrand of 2³S above photon energy k ≈ 3 000. I recomputed a few points on larger bases (`he_el3_diag.py`).
+  - **Calibrated the tail form on He⁺**, where the integrand is exact (`he_el3.py calib`).
+  - **Wrote rule HE-E3** for E_L3(2³S): how the value and its uncertainty u are formed (NOTES.md section 31). I pushed it (9cd41e3) before any of its rows existed.
+  - **Computed its rows** on five bases, side by side (about 40 minutes; the largest job took 35, over the 30-minute guide, because all five shared four cores), pushed them, then **applied the rule once**.
+- Found: (estimates)
+  - **The drift is a constant offset, not a reach problem.** A larger partner basis lowers the integrand by the same 2.15 × 10⁻⁴ at every k from 1 024 to 65 536. A denser set of steep functions does the same, by 1.52 × 10⁻⁴. Multiplied by k^1.5 in the fit, a constant offset looks like a drift. With an offset term, the fit's residuals fall from 18 to 0.008.
+  - **On He⁺ the fit form of E_L2's rule works for E_L3 too.** It gets the tail beyond k = 10⁴ (−81.19) to 6 × 10⁻⁵, with no ln k term needed.
+  - **E_L3(2³S) = −1 095.011 with u = 0.847** (α⁷m; claim P-174, status derived). All four guards pass. Not compared with anything yet: that comes last, after all my values are pushed.
+  - **The offset model passes its test.** The two partner bases carry offsets that alone would differ by 2.14 in the k integral. With the offset removed, they agree to 0.02.
+  - **The trial function ψ limits the value, as for E_L2.** Its size steps move the k integral by −5.01, then +1.03; u counts twice the last step (0.44 of the 0.85).
+  - **The next term of u, 0.34, is conservative.** It uses the cusp-based large-k constant B₃ as the alternative. In a check after the push, the rows reject that B₃ (it is off by 7 × 10⁻³) and accept the rule's own to about 5 × 10⁻⁴. Narrowing this term would need a deviation; that is the owner's call.
+  - Tests: the fast set passed (1 191 passed, 6 skipped, in four shards, without the lead's test files; about 10 minutes). The new `tests/test_w3c_el3_rule.py` (4) and `tests/test_w3c_el3_value.py` (2) passed in full, about a second each.
+  - My mistakes: (1) The slip at the start (above). (2) A `pkill -f` pattern again matched the shell running it, as in run 19. It stopped one diagnostic I meant to stop, and the row jobs in that same command never started. I relaunched them by hand. (3) My first rows ran one after another; I switched to side by side to finish in time. (4) One push failed on a rebase with unstaged changes; I redid it with `--autostash`. (5) My first test of the constants read the wrong block of a stored output; I fixed the test, not the constants. (6) The rule's text says the offset step is the same to 0.3 % over k = 1 024 to 65 536; it is 0.7 %. The calculation does not depend on it. NOTES.md section 32 records the slip, and `he_el3.py` stays as pushed. (7) My first notes said CLAIMS.md was not opened; I later printed its headings and W3c's own row to add P-174, and corrected the note.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E_L1(2³S). Its integrand needs the perturbed ψ; the hydrogen and He⁺ code of runs 3 and 4 is the start. Then E_L(2³S), then 2³P. A larger ψ would shrink the biggest u term of both E_L2 and E_L3. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

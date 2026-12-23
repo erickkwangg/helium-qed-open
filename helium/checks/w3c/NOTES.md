@@ -502,13 +502,17 @@ the end, all W3c's), the names in `tools/`, in `helium/` and `helium/checks/` (f
 then `print_entry.py` (its head and its output, W3c's entry only), and from there on the rule was kept. Also seen, all
 allowed: this file's headings and sections 0 (run 20), 2, 3, 8, 23 to 25 and 30; `hyd_el3.py`, `he_el2.py`,
 `he_el2_rows.py`, `he_kgrid.py`, parts of `he_pl3.py`, `he_pl3_sub.py`, `he_pl3_reach.py` and R3c's `lk_he.py`
-(ladder names); W3c's stored outputs. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
-journal entries, `CLAIMS.md`, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
-`helium/targets/reference_values.yaml`.
+(ladder names); W3c's stored outputs; later, to add claim P-174, `CLAIMS.md`'s headings, table headers and largest
+claim ID and W3c's own row P-173, printed by a script that printed nothing else (this sentence replaces the first
+version's "Not opened: … `CLAIMS.md`", which was written before that step); the output of `tools/agent_preflight.py`
+(W3c is next). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim
+rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests ran in four shards without `tests/test_w3_*.py`, and only their
+progress lines and summaries were printed.
 
 **Decision for run 21.** Blind, like runs 5 to 11 and 14 to 20. It writes rule HE-E3 for E_L3(2³S) (section 31) and
-pushes it before any row of its bases on its grid exists. Its transcript holds no number of the lead's, so later runs
-may read it.
+pushes it before any row of its bases on its grid exists; then it computes the rows, pushes them, and applies the rule
+once (section 32). Its transcript holds no number of the lead's, so later runs may read it.
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -2410,7 +2414,7 @@ first application is a deviation, to be recorded with its reason. Everything it 
   65 536: a constant, 97 % of it in the ³Dᵉ (T) part. A denser ladder (`halfx`, ratio about √2 up to 20 480, N_D 904)
   gives the same kind of step, −1.544, −1.527, −1.522, −1.520, −1.518 × 10⁻⁴ from 1 024 to 8 192. So the rows carry a
   basis error that is a constant δ₀ in k R_N/10 over this range, not a ladder-reach error (the reach moves the rows by
-  under 10⁻⁵ there, sections 28 and 29). A constant in k R_N/10 is a term δ₀k^1.5 in y = k^1.5 Rs, which is what bent
+  under 10⁻⁵ up to k = 16 384, sections 28 and 29). A constant in k R_N/10 is a term δ₀k^1.5 in y = k^1.5 Rs, which is what bent
   the rows away. With that term added, the stored ω_ψ = 7 rows (ω = 5) follow E + (G + H ln k)/√k + I/k + δ₀k^1.5 with
   rms 0.002, 0.008 and 0.022 on k = 300 to 4 096, 8 192 and 16 384 (without it, 3.5, 18 and 73), with E = −4 331.6,
   −4 334.2, −4 336.0 and δ₀ = 5.205, 5.217, 5.220 × 10⁻⁴. Up to 65 536 the rms grows to 1.1 (the reach starts to
@@ -2441,3 +2445,64 @@ first application is a deviation, to be recorded with its reason. Everything it 
   one-electron per-part constants carried over (section 30). What a skeptic should check: that two bases with
   different offsets (ω = 5 and 6) give the same I3 within u. u_basis is exactly that test.
 - **Not covered**: E_L1, E_L of 2³S; 2³P; the comparison (task step 6, by a script written before it is run).
+
+## 32. Run 21: rule HE-E3 applied: E_L3 of helium 2³S (blind; an estimate)
+
+Run 21 is blind to the lead (section 0). Rule HE-E3 (section 31; pushed in 9cd41e3) was applied once, at 21:47 UTC, with
+`he_el3.py` unchanged since that commit (`git diff 9cd41e3` on `he_el3.py`, `he_el2.py` and `he_kgrid.py` is empty), on the
+rows pushed in d7a7ebc. Output: `he_el3_output.txt`. Tests: `tests/test_w3c_el3_rule.py` (4) and
+`tests/test_w3c_el3_value.py` (2; the stored rows cover the grid, and `he_el3.py` run again prints the stored output),
+both fast. Everything here is an estimate, not a proof.
+
+- **Rows** (`he_el3_rows.py`, output `he_el3_rows_output.txt`; all five ran side by side on four cores, so the times are
+  about twice run 19's):
+
+  | rows | ladder | ω_D = ω_P | ω_ψ | N_D, N_P | setup, rows (s) | largest arb radius |
+  |---|---|---|---|---|---|---|
+  | o6w7 | densex | 6 | 7 | 732, 648 | 722, 1 354 | 6.0 × 10⁻⁷⁵ |
+  | o5w7 | densex | 5 | 7 | 552, 496 | 414, 707 | 1.9 × 10⁻⁷⁷ |
+  | ext | ext | 5 | 7 | 520, 464 | 742, 980 | 9.7 × 10⁻⁷⁸ |
+  | o5w5 | densex | 5 | 5 | 552, 496 | 707, 1 058 | 3.1 × 10⁻⁷⁷ |
+  | o5w6 | densex | 5 | 6 | 552, 496 | 763, 1 035 | 1.7 × 10⁻⁷⁷ |
+
+- **The value.** **E_L3(2³S) = −1 095.011 with u = 0.847** (α⁷m; I3* = −5 160.119 in the units of the k integral).
+
+  | rows | Q0 | Q12 | δ₀ | T (beyond 10⁴) | I3 | fit rms | E |
+  |---|---|---|---|---|---|---|---|
+  | o6w7 | −702.118 792 | −4 370.955 113 | 3.076 × 10⁻⁴ | −83.970 | −5 160.119 322 | 0.008 | −4 336.5 |
+  | o5w7 | −702.118 786 | −4 368.809 145 | 5.218 × 10⁻⁴ | −83.954 | −5 160.099 262 | 0.005 | −4 335.0 |
+  | ext | −702.118 786 | −4 368.793 025 | 5.252 × 10⁻⁴ | −83.996 | −5 160.158 567 | 0.013 | −4 339.1 |
+  | o5w5 | −702.394 786 | −4 365.319 764 | 4.774 × 10⁻⁴ | −83.630 | −5 156.117 808 | 0.006 | −4 314.4 |
+  | o5w6 | −702.107 920 | −4 369.777 207 | 5.201 × 10⁻⁴ | −84.047 | −5 161.132 536 | 0.009 | −4 341.5 |
+
+  Sub-windows on o6w7: −5 160.140 (k ≥ 700) and −5 160.113 (k ≤ 8 100). With the ALT constants: −5 161.738.
+- **u** (in I3; E_L3's u is 2/3π times the sum, 3.993 → 0.847): u_ω = 2.067 (Δ₆ = −5.015, Δ₇ = +1.033, so |Δ₇| ≤ |Δ₆|/2
+  and the rule calls it geometric), u_const = 1.618, u_ladder = 0.119, u_onset = 0.092, u_basis = 0.040, u_cal = 0.033,
+  u_fit = 0.021. In E_L3: 0.439 from ψ's ω, 0.343 from the constants, 0.065 from everything else.
+- **Guards:** all pass. g1: the k = 0 plateaus of o6w7 and o5w7 differ by 1.8 × 10⁻⁵; g2: largest rms 0.013 (ext);
+  g3: δ₀ = 3.08 × 10⁻⁴ (o6w7) < 5.22 × 10⁻⁴ (o5w7); g4: largest radius 6.0 × 10⁻⁷⁵.
+- **Readings** (estimates, not tested further this run):
+  - **The offset model passes its test.** The two partner bases carry offsets 2.14 × 10⁻⁴ apart, which alone would move
+    I3 by 2.14. With the offset fitted and removed, their I3 agree to 0.020 (4 × 10⁻⁶ relative). The fitted shape is
+    the same on all five sets (E = −4 314 to −4 341; −4 335 to −4 339 at ω_ψ = 7).
+  - **ψ's size limits the value, as for E_L2.** The ω_ψ steps alternate, −5.01 then +1.03 (ratio −0.21; E_L2's were
+    +2.23, −0.38). If the ratio held, the next step would be about 0.2 in I3, ten times inside u_ω. With three sizes
+    that is a reading, not a bound. The ω_ψ steps are taken on ω = 5 rows; on ω_ψ = 7 the two partner bases agree to
+    0.02, so the step is unlikely to depend much on the partner basis.
+  - **u_const is conservative.** It uses the cusp-scaled B₃ = 2√2S and C₃ = −2ZS of sections 28 and 29. A diagnostic
+    after the rule's push (`he_el3_diag.py beta`; stored rows off the grid, no integral) fits a free correction
+    β = B₃(true) − B₃(used) along with the rule's form. On k = 300 to 16 384 at ω_ψ = 7, the rule's per-part constants
+    give β = −3.8 × 10⁻⁴; the cusp-scaled set gives −7.4 × 10⁻³ (rms 0.42 without β, against 0.022). At ω_ψ = 6 the
+    two give −6.8 × 10⁻⁴ and −3.6 × 10⁻³. So the rows support the per-part B₃ to about 5 × 10⁻⁴ and reject the
+    cusp-scaled one. A B₃ error of 5 × 10⁻⁴ moves I3 by about 0.1 to 0.15, a tenth of u_const. The rule stands as written;
+    narrowing u_const would need a deviation, and that is the owner's call.
+  - The tail beyond 10⁴ is −83.97, 1.6 % of I3. On He⁺ the same estimator meets the true tail within the calibration
+    term (section 31). The ladder's reach (ext against densex) moves I3 by 0.059, mostly through the fit (T by −0.042).
+  - Q0 (k < 1) agrees on the three ω_ψ = 7 sets to 6 × 10⁻⁶. Below k = 1 the basis hardly matters, as for E_L2.
+- **A slip in the rule's prose, not in its estimator.** `he_el3.py`'s docstring says the ω 5 → 6 step is "the same to
+  0.3 % from k = 1 024 to 65 536" (also in 9cd41e3's commit message). The step runs from −2.159 to −2.144 × 10⁻⁴ there,
+  so it is the same to 0.7 % (0.4 % from k = 2 896). The file is left as pushed, so that the applied code is the pushed
+  code. Section 31 also said the reach moves the rows by under 10⁻⁵ over the whole range; that holds up to k = 16 384
+  (corrected there).
+- **Not covered:** E_L1 and E_L of 2³S; 2³P. No comparison with W3 or with any published value was made. That is the
+  task's last step, by a script written before it is run, after all of the checker's values are pushed.

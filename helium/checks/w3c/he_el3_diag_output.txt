@@ -73,3 +73,17 @@ omega_psi 7  omega_D 5  omega_P 5  ladder halfx (kappa 10 to 20480, 23 values)  
   4096       -0.01091500759875273     -44.70787112449120        5.056410698   -0.0954954950897   -0.0136545808979
   5793      -0.007843125343806972     -45.43522511667379        4.329056706   -0.0685285165973  -0.00990273684076
   8192      -0.005623233640664079     -46.06552998432013        3.698751838   -0.0490772209743  -0.00715511543234
+
+$ python helium/checks/w3c/he_el3_diag.py beta   (after the rule's push in 9cd41e3; stored rows off the rule's grid, no integral)
+omega_psi 7 rule's constants   k 300 to 16384 (n 12): beta -0.0003757  delta0 0.00052381  E -4329.36  rms 0.0068 (without beta 0.0224)
+omega_psi 7 rule's constants   k 128 to 16384 (n 15): beta -0.0005467  delta0 0.00052462  E -4326.37  rms 0.0154 (without beta 0.0647)
+omega_psi 7 rule's constants   k 300 to 32768 (n 14): beta -0.001133  delta0 0.00052734  E -4315.92  rms 0.0497 (without beta 0.218)
+omega_psi 7 ALT (cusp B3, C3)  k 300 to 16384 (n 12): beta -0.007386  delta0 0.00052148  E -4320.11  rms 0.00793 (without beta 0.42)
+omega_psi 7 ALT (cusp B3, C3)  k 128 to 16384 (n 15): beta -0.007429  delta0 0.00052169  E -4319.44  rms 0.00963 (without beta 0.854)
+omega_psi 7 ALT (cusp B3, C3)  k 300 to 32768 (n 14): beta -0.008282  delta0 0.00052566  E -4304.19  rms 0.0589 (without beta 1.56)
+omega_psi 6 rule's constants   k 300 to 16384 (n 12): beta -0.0006813  delta0 0.00052379  E -4331.48  rms 0.00628 (without beta 0.0392)
+omega_psi 6 rule's constants   k 128 to 16384 (n 15): beta -0.0008303  delta0 0.00052449  E -4328.88  rms 0.0138 (without beta 0.0965)
+omega_psi 6 rule's constants   k 300 to 32768 (n 14): beta -0.001358  delta0 0.00052696  E -4319.48  rms 0.044 (without beta 0.259)
+omega_psi 6 ALT (cusp B3, C3)  k 300 to 16384 (n 12): beta -0.003614  delta0 0.00052301  E -4327.5  rms 0.00663 (without beta 0.205)
+omega_psi 6 ALT (cusp B3, C3)  k 128 to 16384 (n 15): beta -0.003708  delta0 0.00052345  E -4325.9  rms 0.0109 (without beta 0.427)
+omega_psi 6 ALT (cusp B3, C3)  k 300 to 32768 (n 14): beta -0.004351  delta0 0.00052645  E -4314.45  rms 0.0479 (without beta 0.818)
