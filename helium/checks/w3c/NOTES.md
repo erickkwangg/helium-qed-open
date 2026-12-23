@@ -2163,8 +2163,9 @@ otherwise; the bases are ω_D = ω_P = 5.
 Run 19 is blind to the lead (section 0). Code `he_d3.py` (appendix C's final D₃ on ψ; the rows' D₃ under three fit
 forms) and `hyd_s_pl3.py` (the subtracted P_L3 of any hydrogen-like s state; D₃ of 2s against the printed formula);
 outputs `he_d3_output.txt`, `hyd_s_pl3_output.txt`; `he_pl3_reach_output.txt` gains the `densex` rows at ω_ψ = 7
-(447 s); test `tests/test_w3c_he_d3.py` (5 tests, marked slow). YPP18's source downloaded again (the same sha256 as
-section 1), appendix C's D₃ at source lines 1053 to 1123. Every number is an estimate except the exact checks.
+(447 s); test `tests/test_w3c_he_d3.py` (6 tests, 12 s alone and 18 s beside other jobs, marked slow). YPP18's
+source downloaded again (the same sha256 as section 1), appendix C's D₃ at source lines 1053 to 1123. Every number is
+an estimate except the exact checks.
 
 - **The printed D₃ agrees with its own derivation.** In exact rationals (`he_d3.consistency`), D₃ᴸ (source lines 1057 to
   1068) plus D₃ᴴ (lines 1092 to 1097), after the identity of lines 1100 to 1105, gives the final formula's coefficient of
@@ -2236,3 +2237,17 @@ section 1), appendix C's D₃ at source lines 1053 to 1123. Every number is an e
   derived P_L2's: the finite parts of ⟨AX|(E − H)|AX⟩ and ⟨AY|(E − H)|Av⟩ (A = E − H, X, Y, v as in section 27), plus γ
   terms fixed on 1s. `hyd_s_pl3.py` gives 2s as a second exact check. The result will also decide whether the gap
   above is ψ's residual or the formula.
+- **Done later in the run: a finite-part form for ψ's own D₃, exact on hydrogen 1s, 2s and 3s** (`hyd_s_pl3.py own`;
+  test `test_own_d3_finite_parts_reproduce_printed_d3_on_2s_and_3s`). This follows section 16's route for P_L2's D. Let
+  a_X = (E − H)X, a_Y and a_v be the radial sources of `SRows`. Over r > ε, take the Hadamard finite part (powers of 1/ε
+  and ln ε dropped) of (1/10)[3⟨a_X|(H − E)|a_X⟩ − 2⟨(H − E)a_Y|a_v⟩] and add κΛ, where Λ is the coefficient of ln ε.
+  On 1s, 2s and 3s, Λ = −2C₃ exactly, as ln ε ↔ −½ ln k requires. κ fixed on 1s (D₃ = −10 + 24 ln 2) is
+  **4/5 + ½ ln 2 − γ**. The form then gives exactly the printed one-electron D₃ on 2s (21/160 + ln 2) and on 3s
+  (−(16/27) ln 3 + 1018/3645 + (8/9) ln 2 = 0.244 388 0), in SymPy. With H − E acting on the more singular a_v instead,
+  κ = 9/20 + ½ ln 2 − γ, and the form misses 2s by 3/16 and 3s by 16/243. The ordering was chosen on 2s, so 3s is the
+  independent check. The 3s rows confirm the printed value: 0.244 390 8, 0.244 400 4 and 0.244 391 2 on n = 96 (the three
+  windows above; n = 72 gives 0.244 221, 0.243 442, 0.244 361). A₃(3s) = −17/135 by both routes of section 6. So the
+  printed one-electron D₃ now holds for 1s, 2s and 3s, and the finite-part form matches it on eigenstates. It must still
+  be tested on trial functions that are not eigenstates, where it should give ψ's own D₃ (section 16 did this for P_L2 on
+  12 trial functions; the rows then need ψ's own B₃ and C₃, for example from the ε⁻¹ and ln ε coefficients). After that,
+  written for two electrons, it gives what rule HE-E3 needs.

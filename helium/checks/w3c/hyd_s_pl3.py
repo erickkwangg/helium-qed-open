@@ -22,10 +22,19 @@ The printed D3 read for one electron, with the p 4 pi Z delta p term projected o
 Checks: on 1s the code reproduces hyd_pl3.Rows on the same ladder (R(k) to 1e-59, R(0) = -5 Z^2 as there) and its D3
 fits. On 2s, 2p is degenerate with 2s, so M1(k) is nearly singular as k -> 0; only k >= 10^2.5 is used.
 
+Later in run 19 (own_d3_parts, own_d3_table): psi's own D3 in finite-part form, the template for two electrons (as
+hyd_own_d.py was for P_L2's D): D3 = (1/10) FP[3 <a_X|(H - E)|a_X> - 2 <(H - E) a_Y|a_v>] + kappa Lam over r > eps, Lam
+the coefficient of ln eps. On 1s, 2s and 3s Lam = -2 C3 exactly; kappa fixed on 1s is 4/5 + (1/2) ln 2 - gamma, and the
+form then gives the printed D3 exactly on 2s and 3s (SymPy). With H - E on a_v instead it misses them (by 3/16 and
+16/243); the ordering was chosen on 2s, so 3s is the independent check. Still to be tested on trial functions that are
+not eigenstates.
+
 Every row is an estimate on a finite basis (mpmath, DPS digits); the D3 fit is a reading of the rows, as in hyd_pl3.fit_d3.
 
 Run:  python helium/checks/w3c/hyd_s_pl3.py      (hyd_s_pl3_output.txt)
       python helium/checks/w3c/hyd_s_pl3.py split   (dD3(2s)/da for a misprinted split that keeps 1s)
+      python helium/checks/w3c/hyd_s_pl3.py own     (psi's own D3 from finite parts, kappa fixed on 1s; 2s and 3s)
+      python helium/checks/w3c/hyd_s_pl3.py rows 3s [n,z0,g ...]   (the 3s rows' D3; default ladders n = 72, 96)
 """
 import os
 import sys
@@ -49,6 +58,9 @@ def state(name, Z):
         return sp.sqrt(Z ** 3 / sp.pi) * sp.exp(-Z * r), -Z ** 2 / 2
     if name == "2s":
         return sp.sqrt(Z ** 3 / (8 * sp.pi)) * (1 - Z * r / 2) * sp.exp(-Z * r / 2), -Z ** 2 / 8
+    if name == "3s":
+        return (sp.sqrt(Z ** 3 / (27 * sp.pi)) * (1 - 2 * Z * r / 3 + 2 * Z ** 2 * r ** 2 / 27) * sp.exp(-Z * r / 3),
+                -Z ** 2 / 18)
     raise ValueError(name)
 
 
@@ -164,6 +176,59 @@ def constants(name, Z):
             "D3_E_part": sp.simplify(eterm / 5), "D3_Z2_part": sp.simplify(sp.expand_log(zterm / 5, force=True))}
 
 
+def fp_int(expr):
+    """Hadamard finite part of Int_eps^inf expr dr as eps -> 0 (powers of 1/eps and ln eps dropped), and the
+    coefficient of ln eps, for expr = sum c r^m e^(-b r): for m = -n < 0 the finite part is
+    (-b)^(n-1)/(n-1)! (H_(n-1) - gamma - ln b) and the ln eps coefficient -(-b)^(n-1)/(n-1)!."""
+    fp, lncoef = 0, 0
+    for (m, b), c in _terms(sp.expand(expr)).items():
+        if m >= 0:
+            fp += c * sp.factorial(m) / b ** (m + 1)
+        else:
+            n = -m
+            fp += c * (-b) ** (n - 1) / sp.factorial(n - 1) * (sp.harmonic(n - 1) - sp.EulerGamma - sp.log(b))
+            lncoef += -c * (-b) ** (n - 1) / sp.factorial(n - 1)
+    return sp.simplify(fp), sp.simplify(lncoef)
+
+
+def own_d3_parts(name, Z=1):
+    """The finite parts behind psi's own D3 of an s state (a reading to be tested, as hyd_own_d.py's for P_L2):
+    with a_X = (E - H) X, a_Y, a_v as in SRows (radial parts, times -i) and L_l the radial H - E,
+        FP1 = (1/10) FP [3 <a_X|(H - E)|a_X> - 2 <a_Y|(H - E)|a_v>],
+        FP2 = (1/10) FP [3 <a_X|(H - E)|a_X> - 2 <(H - E) a_Y|a_v>]   (H - E on the less singular a_Y),
+        Lam = (1/10) [3 (ln eps coefficient of the first) - 2 (that of the second)],
+    over r > eps (angular sums 8 pi/3 for l = 2 and 4 pi for l = 1). Also A3 = -(3||a_X||^2 - 2<a_Y|a_v>)/10."""
+    f, E = state(name, Z)
+    Zs = sp.Integer(Z)
+    L = lambda u, l: -(sp.diff(u, r, 2) + 2 * (l + 1) * sp.diff(u, r) / r) / 2 - Zs * u / r - E * u
+    fp = sp.diff(f, r)
+    aX, aY, av = -L(-fp / r, 2), -L(-fp * r, 1), -L(-fp / r, 1)
+    fX, lX = fp_int(8 * sp.pi / 3 * r ** 6 * aX * L(aX, 2))
+    fY1, lY1 = fp_int(4 * sp.pi * r ** 4 * aY * L(av, 1))
+    fY2, lY2 = fp_int(4 * sp.pi * r ** 4 * L(aY, 1) * av)
+    a3 = -(3 * fp_int(8 * sp.pi / 3 * r ** 6 * aX ** 2)[0] - 2 * fp_int(4 * sp.pi * r ** 4 * aY * av)[0]) / 10
+    return {"A3": sp.simplify(a3), "FP1": sp.simplify((3 * fX - 2 * fY1) / 10),
+            "FP2": sp.simplify((3 * fX - 2 * fY2) / 10), "Lam1": sp.simplify((3 * lX - 2 * lY1) / 10),
+            "Lam2": sp.simplify((3 * lX - 2 * lY2) / 10)}
+
+
+def own_d3_table(Z=1):
+    """kappa fixed on 1s (D3(1s) = Z^6 (-10 + 24 ln 2 + 16 ln Z), section 6) for each ordering; predictions for 2s, 3s
+    against the printed one-electron D3 (constants())."""
+    parts = {n: own_d3_parts(n, Z) for n in ("1s", "2s", "3s")}
+    d1 = sp.Integer(Z) ** 6 * (-10 + 24 * sp.log(2) + 16 * sp.log(Z))
+    out = {"parts": parts}
+    for o in ("1", "2"):
+        kappa = sp.simplify((d1 - parts["1s"]["FP" + o]) / parts["1s"]["Lam" + o])
+        out["kappa" + o] = kappa
+        for n in ("2s", "3s"):
+            out[f"pred{o}_{n}"] = sp.simplify(sp.expand_log(parts[n]["FP" + o] + kappa * parts[n]["Lam" + o], force=True))
+    for n in ("1s", "2s", "3s"):
+        out["printed_" + n] = constants(n, Z)["D3"]
+        out["C3_" + n] = constants(n, Z)["C3"]
+    return out
+
+
 def split_sensitivity(Z=1):
     """How the printed one-electron D3 of 2s moves if the coefficient a of E 4 pi Z delta changes and the coefficient
     b of Z^2 4 pi Z delta changes with it so that 1s keeps its value (a E + b Z^2 fixed at E = -Z^2/2): dD3(2s)/da."""
@@ -214,7 +279,26 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "split":
+    if len(sys.argv) > 1 and sys.argv[1] == "own":
+        t = own_d3_table(1)
+        for n, p in t["parts"].items():
+            print(n, ", ".join(f"{k} = {v}" for k, v in p.items()), f", C3 = {t['C3_' + n]}", flush=True)
+        for o in ("1", "2"):
+            print(f"ordering {o}: kappa (fixed on 1s) = {t['kappa' + o]}; " + "; ".join(
+                f"{n}: predicted {t[f'pred{o}_{n}']} = {sp.N(t[f'pred{o}_{n}'], 12)}, printed {t['printed_' + n]} = "
+                f"{sp.N(t['printed_' + n], 12)}" for n in ("2s", "3s")), flush=True)
+    elif len(sys.argv) > 1 and sys.argv[1] == "rows":
+        name = sys.argv[2]
+        ex = constants(name, 1)
+        print(f"{name}, Z = 1: printed D3 (projected) {ex['D3']} = {sp.N(ex['D3'], 12)}; A3 {ex['A3']}, B3 {ex['B3']}, "
+              f"C3 {ex['C3']}", flush=True)
+        for lad in [tuple(x.split(",")) for x in sys.argv[3:]] or hyd_pl3.LADDERS[1:]:
+            lad = (int(lad[0]), lad[1], lad[2])
+            rows = SRows(name, 1, lad)
+            fits = [fit_d3(rows, ex, lo, hi) for lo, hi in ((12, 22), (14, 24), (10, 20))]
+            print(f"  ladder {lad}: D3 fits (k 10^3 to 10^5.5, 10^3.5 to 10^6, 10^2.5 to 10^5): "
+                  + ", ".join(mp.nstr(x, 10) for x in fits), flush=True)
+    elif len(sys.argv) > 1 and sys.argv[1] == "split":
         sens = split_sensitivity(1)
         print("dD3/da with -a/2 + b fixed (a: coefficient of E 4 pi Z delta, b: of Z^2 4 pi Z delta), Z = 1: "
               + ", ".join(f"{k} {v}" for k, v in sens.items()))

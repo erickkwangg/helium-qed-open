@@ -22,3 +22,15 @@ $ python helium/checks/w3c/hyd_s_pl3.py
 
 $ python helium/checks/w3c/hyd_s_pl3.py split
 dD3/da with -a/2 + b fixed (a: coefficient of E 4 pi Z delta, b: of Z^2 4 pi Z delta), Z = 1: 1s 0, 2s 3/80
+
+$ python helium/checks/w3c/hyd_s_pl3.py rows 3s      (ladders n = 72, 96; run 19, later)
+3s, Z = 1: printed D3 (projected) -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870; A3 -17/135, B3 8*sqrt(2)/27, C3 -8/27
+  ladder (72, '0.02', '1.3'): D3 fits (k 10^3 to 10^5.5, 10^3.5 to 10^6, 10^2.5 to 10^5): 0.2442210786, 0.2434422262, 0.2443612456
+  ladder (96, '0.01', '1.22'): D3 fits (k 10^3 to 10^5.5, 10^3.5 to 10^6, 10^2.5 to 10^5): 0.2443907536, 0.24440044, 0.2443912139
+
+$ python helium/checks/w3c/hyd_s_pl3.py own
+1s A3 = -3, FP1 = -86/5 + 16*EulerGamma + log(65536), FP2 = -114/5 + 16*EulerGamma + log(65536), Lam1 = 16, Lam2 = 16 , C3 = -8
+2s A3 = -33/80, FP1 = -153/160 + 2*EulerGamma, FP2 = -47/32 + 2*EulerGamma, Lam1 = 2, Lam2 = 2 , C3 = -1
+3s A3 = -17/135, FP1 = -16*log(3)/27 - 194/3645 + 16*EulerGamma/27 + 16*log(2)/27, FP2 = -16*log(3)/27 - 142/729 + 16*EulerGamma/27 + 16*log(2)/27, Lam1 = 16/27, Lam2 = 16/27 , C3 = -8/27
+ordering 1: kappa (fixed on 1s) = -EulerGamma + log(2)/2 + 9/20; 2s: predicted -9/160 + log(2) = 0.636897180560, printed 21/160 + log(2) = 0.824397180560; 3s: predicted -16*log(3)/27 + 778/3645 + 8*log(2)/9 = 0.178544395471, printed -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870
+ordering 2: kappa (fixed on 1s) = -EulerGamma + log(2)/2 + 4/5; 2s: predicted 21/160 + log(2) = 0.824397180560, printed 21/160 + log(2) = 0.824397180560; 3s: predicted -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870, printed -16*log(3)/27 + 1018/3645 + 8*log(2)/9 = 0.244388016870

@@ -1,5 +1,5 @@
 """W3c run 19: appendix C's final D3 on the 2³S trial function (helium/checks/w3c/he_d3.py) and the subtracted P_L3 of
-hydrogen-like s states (hyd_s_pl3.py). NOTES.md section 29. About 18 s together, most of it the quadrature test."""
+hydrogen-like s states (hyd_s_pl3.py). NOTES.md section 29. About 12 s alone (18 s beside other jobs), most of it the quadrature test."""
 import os
 import sys
 
@@ -74,3 +74,15 @@ def test_general_s_code_reproduces_hyd_pl3_on_1s():
     old, new = hyd_pl3.Rows(1, lad), hyd_s_pl3.SRows("1s", 1, lad)
     for k in ("0", "3", "300"):
         assert abs(new.R(mp.mpf(k)) - old.R(mp.mpf(k))) < mp.mpf(10) ** -45
+
+
+def test_own_d3_finite_parts_reproduce_printed_d3_on_2s_and_3s():
+    """psi's own D3 as (1/10) FP[3 <a_X|(H - E)|a_X> - 2 <(H - E) a_Y|a_v>] + kappa Lam (r > eps), kappa fixed on 1s:
+    exact on 2s and 3s; the ln eps coefficient Lam is -2 C3 on each state; the other ordering fails."""
+    t = hyd_s_pl3.own_d3_table(1)
+    assert sp.simplify(t["kappa2"] - (sp.Rational(4, 5) + sp.log(2) / 2 - sp.EulerGamma)) == 0
+    for n in ("2s", "3s"):
+        assert sp.simplify(t["pred2_" + n] - t["printed_" + n]) == 0
+        assert sp.simplify(t["pred1_" + n] - t["printed_" + n]) != 0
+    for n in ("1s", "2s", "3s"):
+        assert sp.simplify(t["parts"][n]["Lam2"] + 2 * t["C3_" + n]) == 0
