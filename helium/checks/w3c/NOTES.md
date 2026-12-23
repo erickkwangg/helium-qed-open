@@ -2552,7 +2552,7 @@ Values on ψ are estimates on finite bases; the identities are exact symbolic ch
   with ⟨H⁽⁴⁾⟩ = ⟨H_B⟩ on the eigenstate, it gives P_ver as printed. These steps are short, but they are not yet code.
   Only the sum P_pwf + P_ver equals P_L1.
 - **The printed P_ver holds for hydrogen 1s at every k** (`hyd_pl1_ver.py`, output `hyd_pl1_ver_output.txt`, tests
-  `tests/test_w3c_hyd_pl1_ver.py`, 2 tests, 10 s). For one electron, H_B = −½E(E + Z/r) − (Z/4)p(1/r)p and
+  `tests/test_w3c_hyd_pl1_ver.py`, 3 tests with item 4's below, 14 s). For one electron, H_B = −½E(E + Z/r) − (Z/4)p(1/r)p and
   Q_B = −E/2 − Z/(4r). On run 3's ladders (section 9), P_ver(k) meets run 3's direct second term of P_L1 (−p⁴/8 + Z⁴/8
   on the solve) to 1.8 × 10⁻¹¹ or better in k·P_L1 from k = 0.01 to 10⁷ on n = 96 (3 × 10⁻¹² or better from k = 1
   on), and to 2.4 × 10⁻⁷ on n = 72. At k = 0
@@ -2593,8 +2593,11 @@ Values on ψ are estimates on finite bases; the identities are exact symbolic ch
      ⟨F_m|Q_B|Pψ⟩.
   4. **Guards:** P_L1(0) above; B₁ and C₁; A₁ = −2⟨δψ|P²ψ⟩ against the rows' limit. Each form's k = 0 value is also
      closed form on ψ, since G(0)Pψ = −iRψ and R·∇ψ = −½(H − E)R²ψ − 3ψ (∇ = ∇₁ + ∇₂). For example,
-     P_pwf(0) = −2⟨δψ_A|R·∇ψ⟩ + 2⟨(Q − ⟨Q⟩)ψ|R·∇ψ⟩, with ⟨δψ_A|R·∇ψ⟩ = ½⟨(H_A − ⟨H_A⟩)ψ|R²ψ⟩. These are to be
-     derived in code before use.
+     P_pwf(0) = −2⟨δψ_A|R·∇ψ⟩ + 2⟨(Q − ⟨Q⟩)ψ|R·∇ψ⟩, with ⟨δψ_A|R·∇ψ⟩ = ½⟨(H_A − ⟨H_A⟩)ψ|R²ψ⟩, and
+     P_ver(0) = ⟨Rψ|H_B − ⟨H_B⟩|Rψ⟩ − 2⟨Q_Bψ|R·∇ψ⟩ − ½⟨P²⟩. Later in run 22 these were checked exactly on hydrogen 1s
+     (`hyd_pl1_ver.py k0`, SymPy, a third test): the identity holds with the exact δφ_A, ⟨H_A⟩ = ⟨H_B⟩ = −Z⁴/8, and the
+     closed forms give P_pwf(0) = −3Z²/4 and P_ver(0) = −Z²/2, run 3's two terms at k = 0. For helium they still need
+     the averages on ψ (the e-e terms of H_A and H_B on ψ and on Rψ).
   5. **D₁:** appendix A's final D₁ holds for one electron only with its p πδ³(r₁) p term projected onto L = 0
      (section 9). For 2³S both readings are to be evaluated, as for D₃ (section 29). Its second-order term needs δψ_A.
   Then rule HE-E1, pushed before its rows.

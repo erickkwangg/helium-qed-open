@@ -19,7 +19,15 @@ The exact second term is the same function of k, so on a basis that follows chi 
 Run 3's direct form (-p^4/8 + Z^4/8 on chi) and its equation-of-motion form agree to 2.5e-12 in k P_L1 up to k = 1e7
 on n = 96 (NOTES.md section 9). Control: the sign of -2 k Q_B flipped.
 
+The closed forms at k = 0 (k0_split, SymPy, exact; NOTES.md section 33, item 4). Since G(0) P psi = -i R psi and
+R.grad psi = -(1/2)(H - E) R^2 psi - 3 psi (grad = grad1 + grad2, R = r1 + r2; one electron: R = r),
+    P_pwf(0) = -2 <dpsi_A|R.grad psi> + 2 <(Q - <Q>) psi|R.grad psi>,   <dpsi_A|R.grad psi> = (1/2) <(H_A - <H_A>) psi|R^2 psi>,
+    P_ver(0) = <R psi|H_B - <H_B>|R psi> - 2 <Q_B psi|R.grad psi> - (1/2) <P^2>.
+On 1s they give -3 Z^2/4 and -Z^2/2, run 3's two terms at k = 0, and the identity for <dpsi_A|R.grad psi> holds with
+the exact dphi_A; <H_A> = <H_B> = -Z^4/8.
+
 Run:  python helium/checks/w3c/hyd_pl1_ver.py [Z]     (prints k, k * second term, k * (P_ver - second term), control)
+      python helium/checks/w3c/hyd_pl1_ver.py k0     (the exact k = 0 split)
 """
 import os
 import sys
@@ -77,7 +85,42 @@ class Ver:
         return t2, self.ver(k, x), self.ver(k, x, sign=-1)
 
 
+def k0_split():
+    """The k = 0 closed forms on hydrogen-like 1s, exactly in SymPy: a dict of the identity's two sides, <H_A>, <H_B>,
+    P_pwf(0) and P_ver(0) as functions of Z."""
+    import sympy as sp
+    r, Z = sp.symbols("r Z", positive=True)
+    E = -Z ** 2 / 2
+    phi = sp.exp(-Z * r) * sp.sqrt(Z ** 3 / sp.pi)
+    dphi = sp.diff(phi, r)
+
+    def ip(g, h):
+        return sp.simplify(sp.integrate(g * h * 4 * sp.pi * r ** 2, (r, 0, sp.oo)))
+
+    def av(f):
+        return ip(phi, f * phi)
+    dA = -Z ** 2 / 2 * (sp.log(r) - av(sp.log(r))) * phi       # exact dphi_A (section 9)
+    rgrad = r * dphi                                            # r.grad phi
+    HA = (Z ** 2 / (4 * r ** 2) - (E + Z / r) ** 2 / 2) * phi      # H_A phi for one electron
+    HAav = ip(phi, HA)
+    lhs = ip(dA, rgrad)
+    rhs = ip(HA - HAav * phi, r ** 2 * phi) / 2
+    Q = -Z / (4 * r)
+    pwf0 = sp.simplify(-2 * lhs + 2 * ip((Q - av(Q)) * phi, rgrad))
+    # sum_a <x^a phi| p (1/r) p |x^a phi> = Int (3 phi^2 + 2 r phi phi' + r^2 phi'^2) / r
+    prp = ip(1, (3 * phi ** 2 + 2 * r * phi * dphi + r ** 2 * dphi ** 2) / r)
+    HBav = sp.simplify(-E ** 2 / 2 - E * Z / 2 * av(1 / r) - Z / 4 * ip(1, dphi ** 2 / r))
+    RHBR = -E ** 2 / 2 * av(r ** 2) - E * Z / 2 * av(r) - Z / 4 * prp
+    QB = -E / 2 - Z / (4 * r)
+    ver0 = sp.simplify(RHBR - HBav * av(r ** 2) - 2 * ip(QB * phi, rgrad) - Z ** 2 / 2)
+    return {"lhs": sp.simplify(lhs), "rhs": sp.simplify(rhs), "HA": HAav, "HB": HBav, "Ppwf0": pwf0, "Pver0": ver0}
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "k0":
+        for key, val in k0_split().items():
+            print(f"{key:6s} {val}")
+        return
     Z = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     mp.mp.dps = hyd_pl1.DPS
     print(f"Z = {Z}; YPP18's P_ver against run 3's direct second term of P_L1 (hyd_pl1.py), k in units of Z^2")

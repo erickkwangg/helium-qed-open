@@ -1,5 +1,6 @@
 """W3c run 22: YPP18's printed P_ver on hydrogen 1s (hyd_pl1_ver.py; NOTES.md section 33). The new matrix elements in
-SymPy, and P_ver against run 3's direct second term of P_L1 on the n = 96 ladder, with the sign-flip control."""
+SymPy, P_ver against run 3's direct second term of P_L1 on the n = 96 ladder, with the sign-flip control, and the exact
+k = 0 closed forms of both regularized forms."""
 import os
 import sys
 
@@ -51,3 +52,14 @@ def test_ver_matches_direct_second_term():
             t2, pv, ctl = v.compare(k)
             assert abs(k * (pv - t2)) < mp.mpf("1e-10")
             assert abs(k * (ctl - t2)) > mp.mpf("1e-3")
+
+
+def test_k0_split_exact():
+    """P_pwf(0) = -3 Z^2/4 and P_ver(0) = -Z^2/2 from the closed forms (run 3's two terms at k = 0, sum -5 Z^2/4);
+    <dphi_A|r.grad phi> = (1/2) <(H_A - <H_A>) phi|r^2 phi>; <H_A> = <H_B> = -Z^4/8."""
+    o = hyd_pl1_ver.k0_split()
+    Z = sp.Symbol("Z", positive=True)
+    assert sp.simplify(o["lhs"] - o["rhs"]) == 0
+    assert sp.simplify(o["HA"] + Z ** 4 / 8) == 0 and sp.simplify(o["HB"] + Z ** 4 / 8) == 0
+    assert sp.simplify(o["Ppwf0"] + 3 * Z ** 2 / 4) == 0
+    assert sp.simplify(o["Pver0"] + Z ** 2 / 2) == 0

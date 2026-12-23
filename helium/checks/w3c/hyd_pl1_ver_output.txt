@@ -39,3 +39,11 @@ ladder n = 96 (z0 0.01, ratio 1.22)
   k   1e5   k*second    -0.0044395802286673   k*(P_ver - second)   5.03e-13   control k*(.)   0.000299
   k   1e6   k*second    -0.0014109464019592   k*(P_ver - second)   1.94e-13   control k*(.)     3.9e-5
   k   1e7   k*second   -0.00044688650914802   k*(P_ver - second)  -2.52e-12   control k*(.)    4.82e-6
+
+# k = 0 closed forms (python helium/checks/w3c/hyd_pl1_ver.py k0; SymPy, exact; added later in run 22, 22:28 UTC)
+lhs    Z**2/4
+rhs    Z**2/4
+HA     -Z**4/8
+HB     -Z**4/8
+Ppwf0  -3*Z**2/4
+Pver0  -Z**2/2
