@@ -1931,6 +1931,7 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   | ω = 8 | 495, 330 | 2.111 852 | 3.035 557 | −0.923 721 | 2.111 661 | 2.109 784 | |
   | ω = 5, `dense` | 488, 432 | 2.121 665 | 3.045 399 | −0.923 734 | 2.121 682 | 2.121 748 | 2.128 17 |
   | ω = 6, `dense` | 652, 568 | 2.121 686 | 3.045 407 | −0.923 721 | 2.121 684 | 2.121 686 | 2.122 05 |
+  | ω = 5, `std` | 328, 272 | 2.121 563 | 3.045 301 | −0.923 738 | 2.121 579 | 2.121 637 | |
 
   The T part grows with the basis, as the bound says it must; the W part has settled (−0.923 721 at ω = 6, 7 and 8, to
   10⁻⁶). The estimate is closer to appendix C's printed F₃ on ψ (2.121 633; 2.121 590 at ω_ψ = 7) than section 26's
@@ -1944,14 +1945,15 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   printed; for ω = 6, 2.8670 against 2.8676; the rest is of order 1/k), which is one more check that R_N(k)/10 tends to
   zero there as it should.
 
-  **With the steep ladder** (last two rows; section 26's `dense`, κ from 10 to 5 120) the T part jumps to 3.045 399
+  **With the steep ladder** (section 26's `dense`, κ from 10 to 5 120, ratio 2) the T part jumps to 3.045 399
   and 3.045 407, and the plateau is flat: to 3 × 10⁻⁵ from k = 0 to 4 on ω = 5, and to 2 × 10⁻⁶ from k = 0 to 16 on
   ω = 6 (1.2 × 10⁻⁵ up to k = 64). Its value at k = 0, 2.121 665 and 2.121 686, is 3.1 and 5.3 × 10⁻⁵ above the printed
   F₃ on ψ, 2.121 633. That gap is of the size of ψ's own size effect: the printed value moves by −4.3 × 10⁻⁵ from
   ω_ψ = 5 to 7, and the estimate without the ladder by −6 × 10⁻⁵ (table). So appendix C's F₃ = ⟨E − V − 1/(5r)⟩ is
   supported to about 2.5 × 10⁻⁵ relative, eight times closer than section 26's 4 × 10⁻⁴, and its −⟨1/(5r)⟩ (0.054)
   to 0.1 %. Still an estimate, not a proof: the printed form uses Hψ = Eψ, which the trial ψ meets only
-  approximately, and the T part, a lower bound, may still grow.
+  approximately, and the T part, a lower bound, may still grow. R3c's coarser `std` ladder (κ from 10 to 2 560, ratio
+  4; last row) gives 2.121 563, 1.0 × 10⁻⁴ lower: the plateau feels the ladder at the 10⁻⁴ level.
 - **A₃ on the bases.** The basis's limit of kR_N(k)/10 is A₃,N = −(3σᵀS⁻¹σ − 2ηᵀS⁻¹ζ)/(10N). Its T part again only
   grows in size with the basis (it is a squared norm of a projection), so ψ's own A₃ has a T part at or below the last
   value. Without the ladder: A₃,N = −26.19, −28.92, −31.09, −32.85, −34.30 for ω = 4 to 8 (T parts −23.57, −25.78,
@@ -1959,16 +1961,22 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   move by −2.7, −2.2, −1.8, −1.5, so they are far from converged: (H − E)X near the nucleus needs the steep functions,
   as P_L2's source did. **With the steep ladder**: A₃,N = −49.752 at ω = 5 (T part −43.153, W part −6.599), a jump of
   −20.8 from the same ω without it, and −49.754 at ω = 6 (T part −43.154, W part −6.600). So on this ladder A₃,N has
-  settled to 10⁻³ in ω; the ladder itself (its top exponent and spacing) has not been varied yet. kR_N(k)/10 at
+  settled to 10⁻³ in ω. The ladder matters more: on `std` at ω = 5, A₃,N = −49.588 (T part −43.036, W part −6.552),
+  0.164 above `dense`. So A₃ is about −49.75 with an uncertainty of a few tenths until a finer or steeper ladder
+  (R3c's `half`, ratio √2, was started and did not finish in this run) shows the next step. kR_N(k)/10 at
   k = 4 096 is −44.71 on both (−30.90 on ω = 6 without the ladder), approaching A₃,N from above, as the one-electron
   rows did (B₃ > 0 there).
 - **Appendix C's printed A₃** (source lines 889 to 905), the terms integrable monomial by monomial, on ψ
   (`he_pl3_sub.py a3`): −(4/5)⟨(E − V)²⟩ = −16.930 and −2πZ⟨δ(r₁) + δ(r₂)⟩ = −33.185 (4π⟨δ(r₁) + δ(r₂)⟩ = 33.185), sum
-  −50.115; under the printed overall 1/10 they give −5.011. −2⟨1/r²⟩ = −0.178. The other terms (the Z² one over r₁³r₂³,
-  −6(p₁·p₂)² + 6p₁²p₂², the p₂ ⋯ p₂ one and 2Zr₁·r/(r₁³r), each with its exchange partner) are not evaluated: single
-  monomials of them diverge (r₁⁻³), so they need the angular average done first, as section 17 did for D(ψ). For one
+  −50.115; under the printed overall 1/10 they give −5.011. −2⟨1/r²⟩ = −0.178. −6⟨(p₁·p₂)²⟩ + 6⟨p₁²p₂²⟩ = +1.946
+  (⟨(p₁·p₂)²⟩ = 0.164 020 as the squared norm of ∇₁·∇₂ψ, ⟨p₁²p₂²⟩ = 0.488 324 as ⟨∇₁²ψ|∇₂²ψ⟩; checks of the two
+  routes: ⟨p₁²⟩ = 2.175 276 against −E = 2.175 228, ⟨p₁·p₂⟩ = 0.007 443). These five together: −48.347 before the
+  1/10. The other terms (the Z² one over r₁³r₂³, the p₂ ⋯ p₂ one and 2Zr₁·r/(r₁³r), each with its exchange partner) are
+  not evaluated: single monomials of them diverge (r₁⁻³), so they need the angular average done first, as section 17
+  did for D(ψ). For one
   electron these two terms are all of A₃, and section 6 found them a factor 10 too small as printed. For helium, the
   ladder bases give A₃,N = −49.75 (ω = 5 and 6), close to these two terms at face value (−50.11), and the T part
-  (−43.15) can only grow in size. With the printed 1/10 on everything, the unevaluated terms would have to supply about
-  −45 after the 1/10 (−450 before it), against −5.0 from these two. That points to the same factor 10 as for one
-  electron, but it is not shown until the other terms are evaluated and A₃,N has converged in the ladder too.
+  (−43.15) can only grow in size. With the printed 1/10 on everything, the three unevaluated terms would have to supply
+  about −450 before the 1/10, against −48.3 from the five evaluated ones; without it, about −1.4. That points to the
+  same factor 10 as for one electron, but it is not shown until the other terms are evaluated and A₃,N has converged
+  in the ladder too.

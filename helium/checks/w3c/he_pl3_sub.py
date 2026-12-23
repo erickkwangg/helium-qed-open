@@ -263,11 +263,13 @@ def check_h(dbasis, pbasis):
     return worst_d, worst_p
 
 
-def printed_a3_simple(omega_psi):
+def printed_a3_simple(omega_psi, pp=True):
     """The terms of YPP18 appendix C's printed A3 (source lines 889 to 905) that are integrable monomial by monomial, on
-    psi: -(4/5)<(E - V)^2>, -2 pi Z <delta(r1) + delta(r2)> and -2 <1/r^2>, each as printed inside the overall 1/10 and
-    without it (section 6 found the first two a factor 10 too small for one electron). The other terms (the Z^2 one over
-    r1^3 r2^3, -6 (p1.p2)^2 + 6 p1^2 p2^2, the p2 ... p2 one and 2 Z r1.r / (r1^3 r)) are not evaluated here."""
+    psi: -(4/5)<(E - V)^2>, -2 pi Z <delta(r1) + delta(r2)>, -2 <1/r^2>, and -6 <(p1.p2)^2> + 6 <p1^2 p2^2> (as the
+    squared norm of grad1.grad2 psi and <lap1 psi|lap2 psi>), each before the printed overall 1/10 (section 6 found the
+    first two a factor 10 too small for one electron). The other terms (the Z^2 one over r1^3 r2^3, the p2 ... p2 one and
+    2 Z r1.r / (r1^3 r)) are not evaluated here. Also prints <p1^2> (= -E by the virial theorem for a scaled psi) and
+    <p1.p2> as checks of the two new routes."""
     mp.mp.dps = hp.DPS
     basis, x, E = hp.solve_psi(omega_psi)
     psi, _, _, _ = hp.psi_functions(basis, x)
@@ -284,7 +286,37 @@ def printed_a3_simple(omega_psi):
     print(f"omega_psi {omega_psi}: <(E-V)^2> {mp.nstr(ev2, 12)}  4pi<d(r1)+d(r2)> {mp.nstr(d4, 12)}  <1/r^2> {mp.nstr(i_rs, 12)}")
     print(f"  -(4/5)<(E-V)^2> {mp.nstr(ta, 10)}  -2 pi Z <d(r1)+d(r2)> {mp.nstr(tb, 10)}  sum {mp.nstr(ta + tb, 10)}"
           f"  (times 1/10: {mp.nstr((ta + tb) / 10, 10)});  -2<1/r^2> {mp.nstr(tc, 8)}")
-    return ta, tb, tc
+    if not pp:
+        return ta, tb, tc
+    use_exact_rm2()
+    L1 = hp.clean(hp.lap1(psi))
+    L2 = hp.clean(_swap(hp.lap1(_swap(psi))))
+    G = grad12(psi)
+    p2p2, pp2 = hp.pair_integral(L1, L2) / N, hp.pair_integral(G, G) / N
+    td = -6 * pp2 + 6 * p2p2
+    print(f"  <p1^2 p2^2> {mp.nstr(p2p2, 15)}  <(p1.p2)^2> {mp.nstr(pp2, 15)}  -6<(p1.p2)^2> + 6<p1^2 p2^2> {mp.nstr(td, 12)}"
+          f";  checks: <p1^2> {mp.nstr(-hp.pair_integral(psi, L1) / N, 15)} (-E {mp.nstr(-E, 15)}),"
+          f"  <p1.p2> {mp.nstr(-hp.pair_integral(psi, G) / N, 15)}")
+    print(f"  evaluated terms together, before the 1/10: {mp.nstr(ta + tb + tc + td, 10)}")
+    return ta, tb, tc, td
+
+
+def _swap(f):
+    """f(r2, r1, r) as a function dict."""
+    return {(B, A): {(q, p, s): v for (p, q, s), v in m.items()} for (A, B), m in f.items()}
+
+
+def grad12(f):
+    """grad1.grad2 f = C12 f_12 + C2 f_2r - 2 f_r/r - C1 f_1r - f_rr (pe.MP_action's bracket; C12 = r1^.r2^,
+    C1 = r1^.r^, C2 = r2^.r^ with r_vec = r1 - r2)."""
+    from pe import C1, C2, C12
+    f1, f2, fr = hp.fd1(f), hp.fd2(f), hp.fdr(f)
+    out = hp.fmulmono(hp.fd2(f1), C12)
+    out = hp.fadd(out, hp.fdr(fr), -1)
+    out = hp.fadd(out, hp.fmulmono(fr, mono(0, 0, -1)), -2)
+    out = hp.fadd(out, hp.fmulmono(hp.fdr(f1), C1), -1)
+    out = hp.fadd(out, hp.fmulmono(hp.fdr(f2), C2), 1)
+    return hp.clean(out)
 
 
 KS = ["0", "0.01", "0.1", "1", "4", "16", "64", "256", "1024", "4096"]
