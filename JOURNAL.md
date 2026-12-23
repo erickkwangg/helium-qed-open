@@ -3815,3 +3815,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: step 6 is half done. Left: what the model's other 1/11 stands for (a question for the owner and the reviewer), the cross part of the retardation term E_L3 (size unknown; more than one run), the finite value of E_L2's cross part (one run; its logarithm is known), the limit test on a made-up state, and the same for 2³P. The next lead chooses between that and a sharper 2³P first (its u is 0.51 against a target of 0.35), and says which. Open for the owner and the expert, unchanged: D₁ and D₃ are shared with the paper's formulas; the one-electron 2p test of P_ver is not done. No `needs-spark` sub-task is open. W3 itself stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-23 02:25 UTC — W3 The relativistic Bethe logarithm E_L for 2³S and 2³P
+- Did: Run 29, addendum, after the entry above was pushed. No row was built and no value formed. One more reading from numbers we already store: how much of the logarithm each part of E_L carries beyond what a bare He⁺ ion would (the subtraction the first review used, which scales the ion's number by the electron density at the nucleus).
+- Found: (estimates; exploratory)
+  - By part, in the units of the entry above: E_L1 +0.605; the two-electron part of E_L2 −2.623; the rest of E_L2 −0.365; E_L3 −0.296. Sum −2.679.
+  - **The two-electron part of E_L2 holds 97.9 % of it.** The other three pieces nearly cancel (together −0.056).
+  - The reviewer's model has −2.894 for its whole cross part, and −2.631 for the piece that corresponds to the two-electron part. So beside that piece the model expects −0.263, and the real atom shows −0.056 with this subtraction.
+  - **This is not a test of the model.** Whether this subtraction is the right counterpart of the model's number is itself open (the entry above says why the bookkeeping of that 1/11 is unclear). These are the real atom's numbers by part, for whoever settles it.
+  - Two of the three inputs (the constants D₁ and D₃) are the paper's formulas with our numbers, as noted in earlier entries.
+  - The stored comparison has its lines in the test file, which was run again in full (11 passed), with the tests that read the task list, the claims and the journal.
+- Next: unchanged from the entry above.
+- Status: in progress

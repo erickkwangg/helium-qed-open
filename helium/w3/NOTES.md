@@ -2978,3 +2978,15 @@ a sum of the kind of the ordinary Bethe logarithm. Direct values on the state al
 1. Finish step 6: first settle what the model's other 1/11 stands for (item 3 of 37g; a question, not a computation), then P_L3's cross part (item 2; more than one run), item 1 for P_L2's two small pieces (P_L2's cross part is the K part to 0.15 % of its logarithm), the K part of 2³P, the limit test.
 2. Or toward the first target for 2³P (36i, item 2), which matters for what W3c is compared against.
 Unchanged from 36i: items 2 and 3 there. No `needs-spark` sub-task is open. Timings on four cores: a row of `el2_split.py` on the family R takes 3.5 minutes (N_P = 688) to 7 minutes (the half-step ladder, 1048).
+
+**37j. Addendum (02:25 UTC, after the record above was pushed): the coefficient of the logarithm, part by part, with RV1's "non-contact" subtraction** (`el2_split.py read`, the block marked ADDENDUM; stored constants only; no value is formed). E_L's finite part holds −c_iD_i times a logarithm (c₁ = c₃ = 2/3π, c₂ = 4/3π). Taking c_i[D_i(2³S) − ρD_i(He⁺)] with ρ = 1.037 004 5, our D₁, D₂, D₃ of 2³S (rules D1, D2, D3) and our own He⁺ constants (rule H):
+
+| part | E_L1 | E_L2, the K part | E_L2, the one-electron current | E_L3 | sum |
+|---|---|---|---|---|---|
+| non-contact c_iD_i | +0.6054 | −2.6231 | −0.3653 | −0.2956 | −2.6787 |
+
+- For a frozen core the K part's formula has −(40/(45π))ZQ₃ = −2.6306 and RV5's model −(44/(45π))ZQ₃ = −2.8937.
+- **The K part holds 97.9 % of this sum.** The three other pieces are each several times larger than what they sum to (−0.0555), and E_L1's has the other sign.
+- This bears on item 3 of 37g without settling it. With this subtraction the real atom's E_L has no remainder of the model's size (−0.263) beside the K part: it has −0.056, made of +0.605, −0.365 and −0.296. Whether RV1's subtraction is the right counterpart of the model's coefficient is itself open: the subtraction removes what scales with the density at the nucleus, the model's coefficient is the one that cancels the cutoff of E_exch's three-body term, and E_SE takes part in that cancellation too (C1, P-016). **So these are the real atom's numbers by part, for whoever settles what the model's cross part stands for; they are not a test of the model.**
+- Caveats: D₁ and D₃ are the paper's formulas with our numbers (our responses confirm them to 0.2 and 0.6, which is c × 0.2 = 0.04 and c × 0.6 = 0.13 here); D₁ of 2³S is the value that sits "in between" against Table 1 (3.4 × 10⁻⁴ above it, nothing at this scale).
+

@@ -189,6 +189,12 @@ def test_stored_outcome():
     assert abs(out["rows"]["W10"]["est"] - v["E_L2_K"]) <= 1e-12
     assert abs(v["E_L2_K"] - 9.6227) <= 1e-4 and abs(v["u"] - 0.0159) <= 1e-4
     assert abs(v["frozen_core_formula"] - 9.6736) <= 1e-4 and abs(v["non_contact_E_L"] - 9.8384) <= 1e-4
+    # the addendum: the non-contact coefficient of the logarithm by part (stored constants)
+    ncl = v["non_contact_log"]
+    assert abs(ncl["E_L1"] + ncl["E_L2"] + ncl["E_L3"] - ncl["sum"]) <= 1e-12
+    for key, pin in (("E_L1", 0.6054), ("E_L2", -2.9885), ("E_L3", -0.2956), ("K", -2.6231), ("sum", -2.6787),
+                     ("frozen_K", -2.6306), ("model", -2.8937)):
+        assert abs(ncl[key] - pin) <= 1e-4, key
     # RV5's model total times 10/11 is the formula's number (the two printed coefficients, 44/45 pi and 40/45 pi)
     assert abs(out["model_total"] * 10 / 11 - v["frozen_core_formula"]) <= 2e-4
     # the label-resolved strengths: both labels add up; the cross share of the strength is 1.0043

@@ -38,6 +38,12 @@ the frozen-core formula (RV1's N4; a formula with our own inputs, not a run of t
 RV1's 'non-contact' E_L from our own totals: E_L(2^3S) - rho E_L(He+) = -804.3212 - 1.0370045 x (-785.1071) = +9.8384 (u 0.1439, rule ELa's);
    the K part of E_L2 is 9.6227 of it; everything else non-contact sums to +0.2156
 
+ADDENDUM: the non-contact coefficient of the logarithm, c_i [D_i(2^3S) - rho D_i(He+)], part by part (stored constants;
+D_1 and D_3 are the paper's formulas with our numbers):
+   E_L1 +0.6054   E_L2 -2.9885 (the K part -2.6231, the one-electron current -0.3653)   E_L3 -0.2956   sum -2.6787
+   the K part is 0.979 of the sum; the three other pieces sum to -0.0555
+   for a frozen core: the K part's formula -(40/(45 pi)) Z Q_3 = -2.6306; RV5's model, -(44/(45 pi)) Z Q_3 = -2.8937
+
 the split by the energy of the intermediate state (the part from pseudostates with omega_n >= w; ratio form:
 the row's partial sum times D_K2(direct)/D_K,N; w in Z^2 hartree, RV5 section 5.3's thresholds):
    w (Z^2 hartree)               W10          W8          H8         V10          P5   share on W10   RV5's model: above w, share, above w x 10/11

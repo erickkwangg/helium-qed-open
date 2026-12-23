@@ -396,8 +396,28 @@ def read(args):
             nc = el["value"] - rho * hep
             L += ["", f"RV1's 'non-contact' E_L from our own totals: E_L(2^3S) - rho E_L(He+) = {el['value']:.4f} - {rho:.7f} x ({hep:.4f}) = {nc:+.4f}"
                   f" (u {el['u']:.4f}, rule ELa's);", f"   the K part of E_L2 is {est['W10']:.4f} of it; everything else non-contact sums to {nc - est['W10']:+.4f}"]
+            # ADDENDUM (run 29, after the record was pushed; a reading of stored constants, no value formed): the same
+            # subtraction on the coefficient of the logarithm, part by part. E_L's finite part holds -c_i D_i times a
+            # logarithm; c_1 = c_3 = 2/3 pi, c_2 = 4/3 pi. D_1, D_3 are YPP18's formulas with our numbers (rules D1, D3).
+            hp = json.loads((HERE / "hydrogen_el_Z2.json").read_text())["parts"]
+            dhe = {i: float(hp[f"E_L{i}"]["constants"]["D"]) for i in (1, 2, 3)}
+            dst = {1: json.loads((HERE / "el1_d1_23S.json").read_text())["rule"]["value"],
+                   2: json.loads((HERE / "el2_d2_23S.json").read_text())["D2"]["value"],
+                   3: json.loads((HERE / "el3_d3_23S.json").read_text())["D3"]["value"]}
+            cc = {1: C2 / 2, 2: C2, 3: C2 / 2}
+            ncl = {i: cc[i] * (dst[i] - rho * dhe[i]) for i in (1, 2, 3)}
+            kl = C2 * d10["D_K2"]
+            zq = Z * d10["Q3"] / (45 * math.pi)
+            L += ["", "ADDENDUM: the non-contact coefficient of the logarithm, c_i [D_i(2^3S) - rho D_i(He+)], part by part (stored constants;",
+                  "D_1 and D_3 are the paper's formulas with our numbers):",
+                  f"   E_L1 {ncl[1]:+.4f}   E_L2 {ncl[2]:+.4f} (the K part {kl:+.4f}, the one-electron current {ncl[2] - kl:+.4f})   E_L3 {ncl[3]:+.4f}"
+                  f"   sum {sum(ncl.values()):+.4f}",
+                  f"   the K part is {kl / sum(ncl.values()):.3f} of the sum; the three other pieces sum to {sum(ncl.values()) - kl:+.4f}",
+                  f"   for a frozen core: the K part's formula -(40/(45 pi)) Z Q_3 = {-40 * zq:+.4f}; RV5's model, -(44/(45 pi)) Z Q_3 = {-44 * zq:+.4f}"]
             out["value"] = {"E_L2_K": est["W10"], "u": u, "terms": terms, "frozen_core_formula": frozen, "lnk0_own": lnk0,
-                            "Q3": d10["Q3"], "E_L2_rule_E2c": total, "non_contact_E_L": nc, "rho": rho}
+                            "Q3": d10["Q3"], "E_L2_rule_E2c": total, "non_contact_E_L": nc, "rho": rho,
+                            "non_contact_log": {"E_L1": ncl[1], "E_L2": ncl[2], "E_L3": ncl[3], "K": kl,
+                                                "sum": sum(ncl.values()), "frozen_K": -40 * zq, "model": -44 * zq}}
     else:
         L += ["", f"NO VALUE: rows present {sorted(rows)}, guards {guards}"]
     # the split
