@@ -34,8 +34,8 @@ Checks made here:
     4 pi Z d3(r1) (those carry the 1/eps poles and are fixed by the 1s rows, section 6);
   - the identity itself on psi, < p^i (d^ij/r^3 - 3 r^i r^j/r^5) p^j > = Q6T/6 - <1/r^4>/2 + (Z/2) Q18 (an identity for
     an eigenstate; on psi it holds up to psi's residual), its left side by the quadrature (angles first around r = 0);
-  - d0 from the profile psi(0, r, r) against he_d2.delta_terms; Q6T exact against the quadrature's fit of the gradient
-    density near r = 0; the quadrature's norm, <1/r> and <1/r1> against exact values; orders 12 and 16.
+  - d0 from the profile psi(0, r, r) against he_d2.delta_terms (and d0, d1, dp, Q62, Q18 against run 6's stored values);
+    the quadrature's norm and <1/r> against exact values; orders 12 and 16.
 
 Every number printed is an estimate on psi (double-precision quadrature for Q10, Q62, Q18 and the identity), except
 the exact rational consistency check. No integral over k; no value of E_L3.
