@@ -595,3 +595,6 @@ tested its coefficient, (Z/2)π in D₁ and (3/20)4πZ in D₃. On hydrogen 2p t
 has an s-wave that is regular at the origin, and 2p has no cusp. So D₁ and D₃ fitted from 2p rows at large k would test the
 coefficient that 2³P needs. That takes l = 0 and l = 2 intermediate states (and l = 1, 3 for T), and for D₁ the perturbed
 2p function. The poles at small k (1s below, 2s degenerate) do not affect the large-k fit.
+Their size on 2p (SymPy, `tests/test_w3c_hion.py::test_pdeltap_terms_on_hydrogen_2p`): |∇φ(0)|² = Z⁵/32π, so the term is
+Z⁶/64 in D₁ and 3Z⁶/160 in D₃, about 0.016 and 0.019 for Z = 1. That is some 500 times the precision the 1s fits reached
+(sections 6 and 9), so 2p rows of that quality can resolve it.

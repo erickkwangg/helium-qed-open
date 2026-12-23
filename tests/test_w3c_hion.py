@@ -152,3 +152,23 @@ def test_pyp21_beta_sign():
     with_plus = 64 / mp.pi * (-L + rest)
     assert abs(with_minus - ref) <= mp.mpf(str(uref))
     assert abs(with_plus - ref) > 1000
+
+
+def test_pdeltap_terms_on_hydrogen_2p():
+    """NOTES.md section 12: the size of the p delta p terms on hydrogen 2p, where every reading keeps them. phi = N z
+    exp(-Z r/2), normalized in SymPy; <p delta(r) p> = |grad phi(0)|^2 = Z^5/(32 pi). So (Z/2) pi <p delta p> in D1 is
+    Z^6/64 and (3/20) <p 4 pi Z delta p> in D3 is 3 Z^6/160."""
+    Z, r, th = sp.symbols("Z r theta", positive=True)
+    N = sp.symbols("N", positive=True)
+    norm = sp.integrate(sp.integrate((r * sp.cos(th)) ** 2 * sp.exp(-Z * r) * 2 * sp.pi * sp.sin(th) * r ** 2,
+                                     (th, 0, sp.pi)), (r, 0, sp.oo))
+    N2 = sp.simplify(1 / norm)
+    assert sp.simplify(N2 - Z ** 5 / (32 * sp.pi)) == 0
+    x, y, z = sp.symbols("x y z", real=True)
+    rr = sp.sqrt(x ** 2 + y ** 2 + z ** 2)
+    phi = N * z * sp.exp(-Z * rr / 2)
+    grad0 = [sp.limit(sp.limit(sp.limit(sp.diff(phi, v), x, 0), y, 0), z, 0) for v in (x, y, z)]
+    g2 = sp.simplify(sum(g ** 2 for g in grad0).subs(N, sp.sqrt(N2)))
+    assert sp.simplify(g2 - Z ** 5 / (32 * sp.pi)) == 0
+    assert sp.simplify(Z / 2 * sp.pi * g2 - Z ** 6 / 64) == 0
+    assert sp.simplify(sp.Rational(3, 20) * 4 * sp.pi * Z * g2 - 3 * Z ** 6 / 160) == 0
