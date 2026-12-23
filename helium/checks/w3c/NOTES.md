@@ -1594,3 +1594,20 @@ estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, built as 
   `he_el2_rows.py` (run 14); a script
   then forms the value from the stored rows only. Three parts, each under 30 minutes on four cores (quadratures included):
   A = `halfx` and `halfx2` at ω_ψ 5; B = `half` at ω_ψ 5, 6, 7 (split by ω_ψ if needed); C = the second route.
+
+## 24. Run 14: `he_el2.py` on He⁺, and the first rows of rule HE-E2 (no integral of helium rows formed)
+
+- **He⁺ test** (`he_el2.py hep`, output `he_el2_hep_output.txt`; test `tests/test_w3c_el2_rule.py`, 4, about a second).
+  The rule's estimator on He⁺'s exact rows at the 36 nodes of G(12), with He⁺'s exact A, B, C and D. Q0 = 324.102092766
+  equals rule H-E2's Q1 to 12 digits: the same integral on another grid. The tail T = 2.6705, where the true tail is
+  2.668 (section 18), so the EGHI fit on these 8 nodes is 0.1 % high. I2 = 738.92793 lies 0.0026 above rule H-E2's
+  738.92532 (u_tail 0.038 there), inside this rule's u_tail on the same rows (0.014). The test also checks the fit on
+  exact EGHI data, and Q0 + Q12 on a model with poles against mpmath's own quadrature (to 10⁻⁷).
+- **Rows** (`he_el2_rows.py`; stored in `he_el2_rows/`). Part A: `halfx_w5.json` (N 848; the 36 nodes of G(12) and k =
+  0; largest arb radius 6.5 × 10⁻⁶⁰; on four cores 1 145 s for quadratures and setup, 444 s for the rows) and
+  `halfx2_w5.json` (N 976; largest radius 9.1 × 10⁻⁵⁹; 456 s for the 896 new quadratures and the setup, 653 s for the
+  rows). So part A is complete. The quadrature cache, all 6 339 integrals of `halfx2` at ω_ψ = 5 (which include those of
+  `halfx`, `half`, `std` and the base), is committed as `quad_cache.json.gz` in `he_pl2_ladder`'s format; unzip it to
+  `/tmp/w3c_quad_cache.json` (or `$W3C_QCACHE`) before computing rows, which saves 15 to 25 minutes per basis. Only N,
+  the timings and the largest arb radius were printed. No row was read, and no integral of helium rows over k was
+  formed.

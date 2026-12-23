@@ -11,7 +11,9 @@ Output: he_el2_rows/<BASIS>_w<OMEGA_PSI>.json with the basis, N, E, the k = 0 id
 and for each node its panel, index, k (45 digits), and the midpoint and radius of k P_N(k) (arb, 320 bits).
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el2_rows.py BASIS OMEGA_PSI [WORKERS]
-      (one basis per process: he_x1r1.fill_quad may be called only once in a process)
+      (one basis per process: he_x1r1.fill_quad may be called only once in a process). Run 14's quadratures (6 339, all
+      those of halfx2 at OMEGA_PSI 5, which include halfx's and half's) are committed: first
+      gunzip -c helium/checks/w3c/he_el2_rows/quad_cache.json.gz > /tmp/w3c_quad_cache.json   (or to $W3C_QCACHE)
 """
 import json
 import multiprocessing as mpc
