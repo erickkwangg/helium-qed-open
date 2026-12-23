@@ -20,7 +20,9 @@ I read the task's blind rule only after I had followed CLAUDE.md's first step. S
    - exploratory values from W3's step 6;
    - the lead's open points.
    The content of these three items is left out here on purpose, so that later W3c runs do not learn it from
-   this file.
+   this file. **The first version of this file (commit 0b2a658) did describe them: later runs must not read
+   earlier versions of this file (`git log -p`, `git show`). W3c's task entry and journal entries never held that
+   content.**
 2. **A `grep` over `helium/TASKS.md`** (for the headings and for "W3c"). It printed five lines of W3's entry:
    the status line (the lead's values with u of E_L1, E_L2, E_L3 and E_L of both states; the large-k
    constants A₁, A₂, A₃, B₁, C₁, D₁, G₃ and an average S₂ of 2³P; rule names; basis studies), a disclosure
@@ -65,8 +67,8 @@ source without its Table 1 (`sed '600,629d'` on the v3 file, section 1) and shou
 | YPP18 | V. A. Yerokhin, V. Patkóš, K. Pachucki, *Relativistic corrections to the Bethe logarithm for the 2³S and 2³P states of He*, Phys. Rev. A 98, 032503 (2018); erratum Phys. Rev. A 103, 029901 (2021) | arXiv:1808.00806v3, e-print = one gzip file `bethe_rel_v4.tex` (last modified 2021-02-15, so after the erratum; sha256 of the e-print 970ec38b552e33b1…, of the tex 9c93d82693827812…) | every definition (section 2); the large-k constants (its appendices A to C); the published values (its Table 1, `tab:1`, source lines 600 to 629) |
 | PYP21 | V. Patkóš, V. A. Yerokhin, K. Pachucki, *Complete α⁷m Lamb shift of helium triplet states*, Phys. Rev. A 103, 042809 (2021) | arXiv:2103.01037v2 (not opened in run 1) | Table 1 (the E_L parts used in the final result), Table 5 (E_L rows for 2³S, 2³P and He⁺(1S)); transcribed and re-checked in `helium/targets/reference_values.yaml` (T-001) |
 | YPP22b | V. A. Yerokhin, V. Patkóš, K. Pachucki, Eur. Phys. J. D 76, 142 (2022) | arXiv:2207.04722v1 (not opened) | how E_L depends on Z (a check of the one-electron limit) |
-| JCP05 | U. D. Jentschura, A. Czarnecki, K. Pachucki, Phys. Rev. A 72, 062102 (2005) | not opened | hydrogenic relativistic Bethe logarithms (YPP18's `jentschura:05:sese`) |
-| JLMIS03 | U. D. Jentschura, E.-O. Le Bigot, P. J. Mohr, P. Indelicato, G. Soff, Phys. Rev. Lett. 90, 163001 (2003) | not opened | the same, for P states (YPP18's `jentschura:03`) |
+| JCP05 | U. D. Jentschura, A. Czarnecki, K. Pachucki, *Nonrelativistic QED approach to the Lamb shift*, Phys. Rev. A 72, 062102 (2005) | arXiv:physics/0603123v1 (found by the arXiv API's author search; not opened) | hydrogenic relativistic Bethe logarithms (YPP18's `jentschura:05:sese`) |
+| JLMIS03 | U. D. Jentschura, E.-O. Le Bigot, P. J. Mohr, P. Indelicato, G. Soff, Phys. Rev. Lett. 90, 163001 (2003) | arXiv ID not found yet (the API timed out); not opened | the same, for P states (YPP18's `jentschura:03`) |
 | PY09 | K. Pachucki, V. A. Yerokhin, Phys. Rev. A 79, 062516 (2009) and errata | not opened | YPP18's numerical scheme follows its section V.E |
 | KHK13 | V. I. Korobov, L. Hilico, J.-P. Karr, Phys. Rev. A 87, 062506 (2013) | not opened | the fit forms of YPP18; the logarithmic singularity of the perturbed function |
 
