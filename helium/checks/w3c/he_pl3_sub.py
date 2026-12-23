@@ -32,13 +32,18 @@ H - E > 0 on ³Dᵉ, is variational from below).
 Run:  python helium/checks/w3c/he_pl3_sub.py check OMEGA_D OMEGA_P OMEGA_PSI
       python helium/checks/w3c/he_pl3_sub.py a3 OMEGA_PSI...      (the simple terms of appendix C's printed A3 on psi)
       python helium/checks/w3c/he_pl3_sub.py OMEGA_D OMEGA_P OMEGA_PSI [LADDER|none [WORKERS]]
-      (with WORKERS > 1 the non-standard integrals of the source vectors are computed in parallel and cached in
-      he_pl2_ladder's file, W3C_QCACHE; first `gunzip -c helium/checks/w3c/he_el2_rows/quad_cache.json.gz >
-      /tmp/w3c_quad_cache.json` to reuse run 15's. Run 17's rows came from serial runs, WORKERS 1.)
+      (main takes the r2^-2 integrals in closed form, `use_exact_rm2`, which makes the steep ladder's source vectors
+      take seconds instead of hours; the rows without the ladder in he_pl3_sub_output.txt for omega 4 to 6 were made
+      before that, with the quadrature, which agrees to far more digits than are printed. With WORKERS > 1 the other
+      non-standard integrals are computed in parallel and cached in he_pl2_ladder's file, W3C_QCACHE; run 17 used
+      WORKERS 1 throughout.)
 """
+import math
 import os
 import sys
 import time
+from fractions import Fraction
+from functools import lru_cache
 
 import flint
 import mpmath as mp
@@ -53,6 +58,65 @@ from pe import lin, mono, mul  # noqa: E402
 Q = flint.fmpq
 Z = 2
 R1SQ, R2SQ, DOT = h3.R1SQ, h3.R2SQ, h3.DOT
+
+
+# --- the r2^-2 integrals in closed form (run 17) ---------------------------------------------------------------------
+# With H acting on a steep basis function, every non-standard integral the source vectors need has j = -2 (3 010 of
+# 3 010 on omega 1 + the dense ladder), and he_pl2's 80-digit quadrature took about 1.2 s each, hours for a ladder basis.
+# In Hylleraas coordinates I_0(i, -2, k) / pi^2 = 8 Int dr1 dr2 r1^(i+1) r2^-1 e^(-A r1 - B r2) F, with
+# F = [(r1 + r2)^n - |r1 - r2|^n] / n and n = k + 2 (the r integral done). Split at r2 = r1: for r2 < r1, F / r2 is a
+# polynomial; for r2 > r1, F = (2/n) sum_{m odd} C(n, m) r1^m r2^(n - m), so F / r2 has r2^-1 only when m = n. With
+# T2(p, q) = Int dr1 r1^p e^(-A r1) Int_{r1}^inf dr2 r2^q e^(-B r2): for q >= 0 a finite sum, and
+# T2(p, -1) = p!/A^(p+1) [ln(1 + A/B) - sum_{m=1..p} y^m / m] = p!/A^(p+1) sum_{m > p} y^m / m, y = A/(A + B)
+# (the second form when y < 1/2, which avoids the cancellation). The r2 < r1 part is the full product of Gamma
+# integrals minus T2. Worked at 200 digits; it agrees with the quadrature to 5e-63 or better (tests).
+
+def _t2(p, q, A, B):
+    if q >= 0:
+        return mp.fsum(mp.mpf(math.factorial(q)) / math.factorial(l) / B ** (q - l + 1)
+                       * math.factorial(p + l) / (A + B) ** (p + l + 1) for l in range(q + 1))
+    y = A / (A + B)
+    if y < mp.mpf(1) / 2:
+        br = mp.nsum(lambda m: y ** m / m, [p + 1, mp.inf])
+    else:
+        br = mp.log(1 + A / B) - mp.fsum(y ** m / m for m in range(1, p + 1))
+    return mp.mpf(math.factorial(p)) / A ** (p + 1) * br
+
+
+def rm2_exact(i, k, A, B, dps=200):
+    """I_0(i, -2, k) / pi^2 for i >= -1, k >= -1 (A, B strings 'p/q', as he_pl2.quad_I)."""
+    with mp.workdps(dps):
+        A = mp.mpf(Fraction(A).numerator) / Fraction(A).denominator
+        B = mp.mpf(Fraction(B).numerator) / Fraction(B).denominator
+        n = k + 2
+        tot = mp.mpf(0)
+        for m in range(1, n + 1, 2):
+            c = mp.mpf(2 * math.comb(n, m)) / n
+            p1, q1 = i + 1 + n - m, m - 1                      # r2 < r1
+            full = mp.mpf(math.factorial(p1) * math.factorial(q1)) / (A ** (p1 + 1) * B ** (q1 + 1))
+            tot += c * (full - _t2(p1, q1, A, B))
+            tot += c * _t2(i + 1 + m, n - m - 1, A, B)          # r2 > r1
+        return +(8 * tot)
+
+
+_REAL_QUAD = hp.quad_I
+
+
+@lru_cache(maxsize=None)
+def quad_exact_first(i, j, k, e, A, B):
+    """he_pl2.quad_I with the r2^-2 (and, by exchange, r1^-2) cases in closed form."""
+    if e == 0 and k >= -1:
+        if j == -2 and i >= -1:
+            return rm2_exact(i, k, A, B)
+        if i == -2 and j >= -1:
+            return rm2_exact(j, k, B, A)
+    return _REAL_QUAD(i, j, k, e, A, B)
+
+
+def use_exact_rm2():
+    hp.quad_I = quad_exact_first
+    hp.integral.cache_clear()
+    hp.contracted.cache_clear()
 
 
 def _fn(prim, monos):
@@ -226,8 +290,10 @@ def printed_a3_simple(omega_psi):
 KS = ["0", "0.01", "0.1", "1", "4", "16", "64", "256", "1024", "4096"]
 
 
-def main(omega_d, omega_p, omega_psi, ladder=None, ks=KS, workers=1):
+def main(omega_d, omega_p, omega_psi, ladder=None, ks=KS, workers=1, exact=True):
     t0 = time.time()
+    if exact:
+        use_exact_rm2()
     s = h3.PL3(omega_psi, omega_d, omega_p, ladder=ladder)
     ex = h3.exact_constants(s.psi, s.E, s.norm, s.ch)
     g3 = h3._arb(ex["G3_def"])

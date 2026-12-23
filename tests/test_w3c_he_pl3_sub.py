@@ -77,3 +77,16 @@ def test_plateau_and_variational_T_part():
         assert abs(float((plat[2] - plat[0]).mid())) < 0.03
         assert abs(float((plat[1] - plat[0]).mid())) < 0.015
     assert float(vals[1][1].mid()) > float(vals[0][1].mid())
+
+
+def test_rm2_exact_against_quadrature():
+    """The closed form of the r2^-2 integrals (and, through quad_exact_first, of r1^-2 by exchange) against he_pl2's
+    80-digit quadrature, ordinary and steep exponents (measured: 5e-63 relative or better)."""
+    mp.mp.dps = hp.DPS
+    cases = [(0, -1, "33/10", "8/5"), (2, 3, "33/10", "8/5"), (-1, 0, "5", "8/5"), (4, 2, "1621/10", "8/5"),
+             (3, 4, "51225/10", "8/5"), (0, 7, "33/10", "51233/10"), (7, -1, "8/5", "5"), (-1, -1, "33/10", "33/10")]
+    for i, k, A, B in cases:
+        q = S._REAL_QUAD(i, -2, k, 0, A, B)
+        assert abs(S.rm2_exact(i, k, A, B) - q) <= mp.mpf(10) ** -55 * abs(q)
+        q1 = S._REAL_QUAD(-2, i, k, 0, B, A)
+        assert abs(S.quad_exact_first(-2, i, k, 0, B, A) - q1) <= mp.mpf(10) ** -55 * abs(q1)

@@ -1901,6 +1901,15 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   of ψ's singular channel functions (u, w ~ 1/r_a, q ~ 1/r) is needed, and every product is integrable term by term
   (r⁻² at worst, which he_pl2's `r2_exact` does exactly). Then
   R_N(k) = −[3σᵀ(H_D − (E − k)S_D)⁻¹σ − 2ηᵀ(H_P − (E − k)S_P)⁻¹ζ]/N, solved in arb at 320 bits.
+- **The r₂⁻² integrals in closed form.** The first two runs on the steep ladder were stopped after 20 minutes: with H
+  acting on a steep basis function, the vectors need integrals that he_pl2 does by an 80-digit quadrature, 1.2 s each,
+  206 of them for six functions (cProfile). All of them have j = −2 (3 010 of 3 010 on ω = 1 plus the ladder), so
+  `rm2_exact` does them in closed form: with the r integral done, split the (r₁, r₂) quarter-plane at r₂ = r₁; the only
+  non-rational piece is ∫r₁ᵖe^(−Ar₁)E₁(Br₁)dr₁ = p!/A^(p+1)[ln(1 + A/B) − Σ_{m≤p} yᵐ/m], y = A/(A + B), taken as
+  Σ_{m>p} yᵐ/m when y < 1/2 to avoid cancellation. It agrees with the quadrature to 5 × 10⁻⁶³ relative or better on ten
+  cases (ordinary and steep exponents, both orders of the electrons) and is about 200 times faster (0.3 s against 66 s
+  for those six functions). The ladder rows above came from it (`use_exact_rm2`, the default of `main`); the rows
+  without the ladder came from the quadrature.
 - **Code checks.** (1) With H replaced by the identity, the same code gives he_pl3's τ and ω and po's b, to 10⁻³⁸.
   (2) With X, Y or v replaced by a basis function F_l, ⟨HF_k|F_l⟩ through this route equals de.py's and po.py's exact
   rational H_kl: to 1.4 × 10⁻³⁷ (³Dᵉ, N 30) and 1.2 × 10⁻³⁸ (³Pᵒ, N 20), and to 2.7 × 10⁻³⁸ and 6.7 × 10⁻⁴⁰ on small
@@ -1918,11 +1927,21 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   | ω = 5 | 168, 112 | 2.093 699 | 3.017 528 | −0.923 829 | 2.092 932 | 2.085 005 | 2.033 82 |
   | ω = 6 | 252, 168 | 2.102 800 | 3.026 520 | −0.923 721 | 2.102 310 | 2.097 590 | 2.060 98 |
   | ω = 6, ψ at ω_ψ = 7 | 252, 168 | 2.102 738 | 3.026 432 | −0.923 694 | 2.102 236 | 2.097 484 | 2.060 98 |
+  | ω = 7 | 360, 240 | 2.108 298 | 3.032 018 | −0.923 721 | 2.108 004 | 2.105 098 | |
+  | ω = 8 | 495, 330 | 2.111 852 | 3.035 557 | −0.923 721 | 2.111 661 | 2.109 784 | |
+  | ω = 5, `dense` | 488, 432 | 2.121 665 | 3.045 399 | −0.923 734 | 2.121 682 | 2.121 748 | 2.128 17 |
 
-  The T part grows with the basis, as the bound says it must; the W part has settled to about 10⁻⁴. The estimate is
-  closer to appendix C's printed F₃ on ψ (2.121 633; 2.121 590 at ω_ψ = 7) than section 26's projections at every size,
-  and moves by +0.0146, then +0.0091. A geometric continuation of those two steps (ratio 0.62) would end near 2.118, which
-  is a reading, not a result. ψ's size barely matters (6 × 10⁻⁵ from ω_ψ = 5 to 7), so, as in section 26, the basis of
+  The T part grows with the basis, as the bound says it must; the W part has settled (−0.923 721 at ω = 6, 7 and 8, to
+  10⁻⁶). The estimate is closer to appendix C's printed F₃ on ψ (2.121 633; 2.121 590 at ω_ψ = 7) than section 26's
+  projections at every size, and moves by +0.0146, +0.0091, +0.0055, +0.0036 from ω = 4 to 8 (ratios 0.62, 0.60, 0.65).
+  A geometric continuation would end near 2.118, 0.003 below the printed value; but these steps come from the nuclear
+  region, which needs the steep ladder (section 26), and may shrink more slowly than geometrically. A reading, not a
+  result. **With the steep ladder** (last row; section 26's `dense`, κ from 10 to 5 120) the T part jumps to 3.045 399
+  and the plateau is flat to 3 × 10⁻⁵ from k = 0 to 4 (2.121 665 to 2.121 696) and to 8 × 10⁻⁵ up to k = 16. Its value
+  at k = 0, 2.121 665, is 3.1 × 10⁻⁵ above the printed F₃ on ψ, 2.121 633. So appendix C's F₃ = ⟨E − V − 1/(5r)⟩ is
+  supported to 1.5 × 10⁻⁵ relative, 13 times closer than section 26's 4 × 10⁻⁴, and its −⟨1/(5r)⟩ (0.054) to 0.06 %.
+  Still an estimate, not a proof: the printed form uses Hψ = Eψ, which the trial ψ meets only approximately (the printed
+  value moves by 4 × 10⁻⁵ from ω_ψ = 5 to 7), and the T part, a lower bound, may still grow. ψ's size barely matters (6 × 10⁻⁵ from ω_ψ = 5 to 7), so, as in section 26, the basis of
   the intermediate states limits it. The plateau is flat to 2 × 10⁻³ from k = 0 to 1 on ω = 4 and to 5 × 10⁻⁴ on
   ω = 6, while R_N/10 itself moves by 0.13 there. At large k it rises, as it must: it tends to (G₃,N − G₃)k + F₃,N, the
   direct form's limit (for ω = 4 at k = 4 096 that is 6.513 × 10⁻⁴ × 4 096 + 1.989 21 = 4.6567 against 4.6574
@@ -1930,9 +1949,11 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   zero there as it should.
 - **A₃ on the bases.** The basis's limit of kR_N(k)/10 is A₃,N = −(3σᵀS⁻¹σ − 2ηᵀS⁻¹ζ)/(10N). Its T part again only
   grows in size with the basis (it is a squared norm of a projection), so ψ's own A₃ has a T part at or below the last
-  value. Without the ladder: A₃,N = −26.19, −28.92, −31.09 for ω = 4, 5, 6 (T parts −23.57, −25.78, −27.54; W parts
-  −2.62, −3.14, −3.55); ω_ψ = 7 changes the last by 10⁻³. These move by −2.7, then −2.2, so they are far from
-  converged: (H − E)X near the nucleus needs the steep functions, as P_L2's source did. kR_N(k)/10 at k = 4 096 is
+  value. Without the ladder: A₃,N = −26.19, −28.92, −31.09, −32.85, −34.30 for ω = 4 to 8 (T parts −23.57, −25.78,
+  −27.54, −28.97, −30.17; W parts −2.62, −3.14, −3.55, −3.87, −4.13); ω_ψ = 7 changes the ω = 6 value by 10⁻³. These
+  move by −2.7, −2.2, −1.8, −1.5, so they are far from converged: (H − E)X near the nucleus needs the steep functions,
+  as P_L2's source did. **With the steep ladder** at ω = 5: A₃,N = −49.752 (T part −43.153, W part −6.599), a jump of
+  −20.8 from the same ω without it. kR_N(k)/10 at k = 4 096 is −44.71 there, approaching it from above. kR_N(k)/10 at k = 4 096 is
   −30.90 on ω = 6, approaching A₃,N from above.
 - **Appendix C's printed A₃** (source lines 889 to 905), the terms integrable monomial by monomial, on ψ
   (`he_pl3_sub.py a3`): −(4/5)⟨(E − V)²⟩ = −16.930 and −2πZ⟨δ(r₁) + δ(r₂)⟩ = −33.185 (4π⟨δ(r₁) + δ(r₂)⟩ = 33.185), sum
@@ -1940,7 +1961,7 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   −6(p₁·p₂)² + 6p₁²p₂², the p₂ ⋯ p₂ one and 2Zr₁·r/(r₁³r), each with its exchange partner) are not evaluated: single
   monomials of them diverge (r₁⁻³), so they need the angular average done first, as section 17 did for D(ψ). For one
   electron these two terms are all of A₃, and section 6 found them a factor 10 too small as printed. For helium, the
-  bases give A₃,N = −31.1 without the ladder, and its T part (−27.5) can only grow in size. If the printed 1/10
-  multiplied these two terms and the W part stayed near −3.5, the unevaluated terms would have to supply about −26 after
-  the 1/10, against −5.0 from these. That points to the same factor 10 as for one electron, but it is not shown until
-  the other terms are evaluated and the bases' A₃,N has converged.
+  ladder basis gives A₃,N = −49.75, close to these two terms at face value (−50.11), and its T part (−43.15) can only
+  grow in size. With the printed 1/10 on everything, the unevaluated terms would have to supply about −45 after the
+  1/10 (−450 before it), against −5.0 from these two. That points to the same factor 10 as for one electron, but it is
+  not shown until the other terms are evaluated and A₃,N has converged.
