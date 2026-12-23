@@ -1,0 +1,25 @@
+W3: E_L1, E_L2, E_L3 and E_L of helium 2^3S and 2^3P under their rules, against the published values
+(section 2 rule; alpha^7 m; estimates; no comparison was blind; each row was first compared by its own
+script after its number was pushed; E_L is the preregistered row of each state)
+
+state  term  rule  source  ours            u(ours)   reference        u(ref)     difference  U         verdict
+2^3S   E_L1  E1a   YPP18   -45.126200      8.1e-02   -45.1291         3.5e-03    2.90e-03    8.4e-02   agree
+2^3S   E_L1  E1a   PYP21   -45.126200      8.1e-02   -45.1291         3.5e-03    2.90e-03    8.4e-02   agree
+2^3S   E_L2  E2c   YPP18   335.860146      2.3e-02   335.8675         3.6e-03    -7.35e-03   2.7e-02   agree
+2^3S   E_L2  E2c   PYP21   335.860146      2.3e-02   335.8675         3.6e-03    -7.35e-03   2.7e-02   agree
+2^3S   E_L3  E3b   YPP18   -1095.055178    4.0e-02   -1095.0439       3.0e-04    -1.13e-02   4.0e-02   agree
+2^3S   E_L3  E3b   PYP21   -1095.055178    4.0e-02   -1095.0439       3.0e-04    -1.13e-02   4.0e-02   agree
+2^3S   E_L   ELa   PYP21   -804.321232     1.4e-01   -804.306         5.0e-03    -1.52e-02   1.5e-01   agree
+2^3P   E_L1  E1P   YPP18   -41.673448      1.9e-01   -41.7175         4.0e-03    4.41e-02    1.9e-01   agree
+2^3P   E_L1  E1P   PYP21   -41.673448      1.9e-01   -41.7175         4.0e-03    4.41e-02    1.9e-01   agree
+2^3P   E_L2  E2P   YPP18   319.171312      2.1e-01   319.1601         3.6e-03    1.12e-02    2.1e-01   agree
+2^3P   E_L2  E2P   PYP21   319.171312      2.1e-01   319.1601         3.6e-03    1.12e-02    2.1e-01   agree
+2^3P   E_L3  E3P   YPP18   -1045.278567    8.6e-02   -1045.271        8.0e-03    -7.57e-03   9.4e-02   agree
+2^3P   E_L3  E3P   PYP21   -1045.278567    8.6e-02   -1045.271        8.0e-03    -7.57e-03   9.4e-02   agree
+2^3P   E_L   ELP   PYP21   -767.780703     5.1e-01   -767.828         1.0e-02    4.73e-02    5.2e-01   agree
+  * no printed uncertainty: half a unit of the last printed digit
+  The u of E_L(2^3P) holds E_L2's u as 0.2372 (run 15's finding after its comparison), not rule E2P's 0.2061.
+
+Step 5: E_L(He+ 1s) = -785.107134343 (u 3e-12, rule H) against PYP21 Table 5's -785.107: agree
+        E_L(2^3S) - E_L(He+ 1s) = -19.2141 (u 0.1439); not compared: no such row is printed
+        E_L(2^3P) - E_L(He+ 1s) = 17.3264 (u 0.5135); not compared: no such row is printed

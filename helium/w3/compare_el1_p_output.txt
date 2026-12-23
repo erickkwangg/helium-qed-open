@@ -1,0 +1,8 @@
+W3 step 4: E_L1 of 2^3P under rule E1P, and the total E_L of 2^3P under rule ELP, against the published
+values (section 2 rule; estimates; the lead was not blind)
+
+quantity     source  ours           u(ours)   reference      u(ref)     difference  U         verdict
+E_L1 (2^3P)  YPP18   -41.673448     1.9e-01   -41.7175       4.0e-03    4.41e-02    1.9e-01   agree
+E_L1 (2^3P)  PYP21   -41.673448     1.9e-01   -41.7175       4.0e-03    4.41e-02    1.9e-01   agree
+E_L (2^3P)   PYP21   -767.780703    5.1e-01   -767.828       1.0e-02    4.73e-02    5.2e-01   agree
+  * no printed uncertainty: half a unit of the last printed digit
