@@ -98,3 +98,27 @@ def test_hep_calibration_as_recorded():
 def test_forms_have_the_stated_columns(form, ncol):
     k = np.array([100.0, 1000.0, 10000.0, 30000.0, 100000.0])
     assert len(he_tail_model.columns(form, k)) == ncol
+
+
+def test_one_electron_ladder_error_and_the_constant_at_the_nucleus():
+    """hyd_adjoint.py: the build with a = 1 is hyd_pl2's; between two truncations of the 96-function ladder (zeta_max
+    6111 and 24580) the rows differ by c sqrt(k) (c the same at k = 1e3 and 1e5), and one added function
+    r^0 exp(-3 r) Y_1, a constant times r-hat at the nucleus, makes the two truncations agree 1e4 times better."""
+    import mpmath as mp
+    import hyd_adjoint
+    import hyd_pl2
+    with mp.workdps(60):
+        n, z0, g = hyd_pl2.LADDERS[2]
+        lad = hyd_pl2.ladder(n, z0, g)
+        H0, S0, v0, w0 = hyd_pl2.build(lad[:20], 1)
+        H1, S1, v1, w1 = hyd_adjoint.build([(1, z) for z in lad[:20]], 1)
+        assert max(abs(x - y) for x, y in zip(H0, H1)) < mp.mpf(10) ** -50
+        assert max(abs(x - y) for x, y in zip(v0, v1)) + max(abs(x - y) for x, y in zip(w0, w1)) < mp.mpf(10) ** -50
+        diffs = {}
+        for extra in ((), ((0, mp.mpf(3)),)):
+            bases = [hyd_adjoint.build([(1, z) for z in lad[:m]] + list(extra), 1) for m in (68, 75)]
+            diffs[extra] = [hyd_adjoint.kp(bases[1], 1, k) - hyd_adjoint.kp(bases[0], 1, k) for k in ("1000", "100000")]
+        d = diffs[()]
+        c3, c5 = d[0] / mp.sqrt(1000), d[1] / mp.sqrt(100000)
+        assert abs(c3 / c5 - 1) < 0.03
+        assert abs(diffs[((0, mp.mpf(3)),)][1]) < 1e-4 * abs(d[1])

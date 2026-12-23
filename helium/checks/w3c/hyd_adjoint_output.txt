@@ -1,0 +1,62 @@
+W3c run 10: the steep ladders' error law, c0 sqrt(k)/kappa_max (NOTES.md section 18), in the one-electron model, and
+a test of its suggested cause (blind; one electron, no helium number).
+
+Cause suggested in section 18: the adjoint solution (E - H - k)^-1 dj phi tends to a constant times r-hat at the nucleus
+(dj phi goes as r-hat/r^2 there), which l = 1 functions r^a exp(-zeta r) Y_1 with a >= 1 (the one-electron form of
+x1 r1^a', a' >= 0) can follow only down to r of about 1/zeta_max. If so, (1) truncating hyd_pl2's 96-function ladder at
+zeta_max must give the same law, rows off by c sqrt(k)/zeta_max for sqrt(2k) << zeta_max, steps in the ratio of the
+zeta_max; and (2) adding a few functions with a = 0, r^0 exp(-zeta r) Y_1 (a constant times r-hat at the nucleus, the
+analogue of x1/r1), with moderate zeta, must remove most of it. Three sets of a = 0 functions are tried; the first
+contains zeta = Z, so it holds p phi exactly, and the other two do not.
+
+Matrix elements for f_a = r^a exp(-zeta r) in the l = 1 channel, s = zeta_a + zeta_b, all exact closed forms:
+    S = (a+b+2)!/s^(a+b+3),
+    T = (1/2)[ab (a+b)!/s^(a+b+1) - (a zeta_b + b zeta_a)(a+b+1)!/s^(a+b+2) + zeta_a zeta_b (a+b+2)!/s^(a+b+3)
+              + 2 (a+b)!/s^(a+b+1)],    V = -Z (a+b+1)!/s^(a+b+2),
+and the source vectors of hyd_pl2 (p phi and dj phi on 1s, the same common factors), with t = zeta + Z:
+    v_a = (a+2)!/t^(a+3),   w_a = Z a!/t^(a+1) + Z^2 (a+1)!/t^(a+2) - Z^3 (a+2)!/(2 t^(a+3)).
+At a = 1 these are hyd_pl2.build's (checked to 1e-50 in main). P_L2 = 4 Z^4 w^T (H - (E - k) S)^-1 v, E = -Z^2/2.
+Estimates on finite bases (mpmath, 60 digits).
+
+check: build with a = 1 against hyd_pl2.build on the 96-function ladder, largest difference 2.04e-56
+exact 1s, Z = 1; rows of the full ladder (zeta_max 1.6e+6) as the reference
+
+truncated ladders, a = 1 only: kP(truncated) - kP(full ladder), and the basis's own limit minus 5/2
+  n 68 (zeta_max 6111.0), limit - 5/2 -0.0001522: k 100: -2.787e-13 (/sqrt k -2.787e-14)  k 1000: -8.335e-13 (/sqrt k -2.636e-14)  k 10000: -2.595e-12 (/sqrt k -2.595e-14)  k 100000: -8.195e-12 (/sqrt k -2.592e-14)  k 1000000: -2.616e-11 (/sqrt k -2.616e-14)
+  n 75 (zeta_max 2.458e+4), limit - 5/2 -3.785e-5: k 100: 6.62e-14 (/sqrt k 6.62e-15)  k 1000: 1.979e-13 (/sqrt k 6.259e-15)  k 10000: 6.159e-13 (/sqrt k 6.159e-15)  k 100000: 1.941e-12 (/sqrt k 6.137e-15)  k 1000000: 6.145e-12 (/sqrt k 6.145e-15)
+  n 82 (zeta_max 9.889e+4), limit - 5/2 -9.409e-6: k 100: -1.445e-14 (/sqrt k -1.445e-15)  k 1000: -4.321e-14 (/sqrt k -1.367e-15)  k 10000: -1.344e-13 (/sqrt k -1.344e-15)  k 100000: -4.235e-13 (/sqrt k -1.339e-15)  k 1000000: -1.339e-12 (/sqrt k -1.339e-15)
+  n 89 (zeta_max 3.978e+5), limit - 5/2 -2.338e-6: k 100: 4.414e-15 (/sqrt k 4.414e-16)  k 1000: 1.32e-14 (/sqrt k 4.173e-16)  k 10000: 4.106e-14 (/sqrt k 4.106e-16)  k 100000: 1.293e-13 (/sqrt k 4.089e-16)  k 1000000: 4.086e-13 (/sqrt k 4.086e-16)
+  ratio of successive truncation errors (n to n + 7), by k:
+    68 / 75: k 100: -4.21  k 1000: -4.211  k 10000: -4.214  k 100000: -4.223  k 1000000: -4.257
+    75 / 82: k 100: -4.58  k 1000: -4.58  k 10000: -4.581  k 100000: -4.583  k 1000000: -4.591
+    82 / 89: k 100: -3.274  k 1000: -3.274  k 10000: -3.274  k 100000: -3.275  k 1000000: -3.276
+
+truncated ladders, plus a = 0 functions, zeta = 0.5, 1, 2, 4: kP(truncated) - kP(full ladder), and the basis's own limit minus 5/2
+  n 68 (zeta_max 6111.0), limit - 5/2 0.0: k 100: 8.365e-16 (/sqrt k 8.365e-17)  k 1000: 2.502e-15 (/sqrt k 7.912e-17)  k 10000: 7.785e-15 (/sqrt k 7.785e-17)  k 100000: 2.452e-14 (/sqrt k 7.754e-17)  k 1000000: 7.75e-14 (/sqrt k 7.75e-17)
+  n 75 (zeta_max 2.458e+4), limit - 5/2 0.0: k 100: 8.364e-16 (/sqrt k 8.364e-17)  k 1000: 2.502e-15 (/sqrt k 7.912e-17)  k 10000: 7.784e-15 (/sqrt k 7.784e-17)  k 100000: 2.452e-14 (/sqrt k 7.754e-17)  k 1000000: 7.749e-14 (/sqrt k 7.749e-17)
+  n 82 (zeta_max 9.889e+4), limit - 5/2 0.0: k 100: 8.364e-16 (/sqrt k 8.364e-17)  k 1000: 2.502e-15 (/sqrt k 7.912e-17)  k 10000: 7.785e-15 (/sqrt k 7.785e-17)  k 100000: 2.452e-14 (/sqrt k 7.754e-17)  k 1000000: 7.749e-14 (/sqrt k 7.749e-17)
+  n 89 (zeta_max 3.978e+5), limit - 5/2 0.0: k 100: 8.364e-16 (/sqrt k 8.364e-17)  k 1000: 2.502e-15 (/sqrt k 7.912e-17)  k 10000: 7.785e-15 (/sqrt k 7.785e-17)  k 100000: 2.452e-14 (/sqrt k 7.754e-17)  k 1000000: 7.749e-14 (/sqrt k 7.749e-17)
+  ratio of successive truncation errors (n to n + 7), by k:
+    68 / 75: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+    75 / 82: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+    82 / 89: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+
+truncated ladders, plus a = 0 functions, zeta = 0.7, 1.4, 2.8, 5.6: kP(truncated) - kP(full ladder), and the basis's own limit minus 5/2
+  n 68 (zeta_max 6111.0), limit - 5/2 -2.489e-11: k 100: 8.364e-16 (/sqrt k 8.364e-17)  k 1000: 2.502e-15 (/sqrt k 7.914e-17)  k 10000: 7.791e-15 (/sqrt k 7.791e-17)  k 100000: 2.458e-14 (/sqrt k 7.774e-17)  k 1000000: 7.812e-14 (/sqrt k 7.812e-17)
+  n 75 (zeta_max 2.458e+4), limit - 5/2 3.717e-11: k 100: 8.365e-16 (/sqrt k 8.365e-17)  k 1000: 2.502e-15 (/sqrt k 7.913e-17)  k 10000: 7.791e-15 (/sqrt k 7.791e-17)  k 100000: 2.458e-14 (/sqrt k 7.773e-17)  k 1000000: 7.812e-14 (/sqrt k 7.812e-17)
+  n 82 (zeta_max 9.889e+4), limit - 5/2 1.81e-10: k 100: 8.365e-16 (/sqrt k 8.365e-17)  k 1000: 2.502e-15 (/sqrt k 7.914e-17)  k 10000: 7.791e-15 (/sqrt k 7.791e-17)  k 100000: 2.458e-14 (/sqrt k 7.773e-17)  k 1000000: 7.812e-14 (/sqrt k 7.812e-17)
+  n 89 (zeta_max 3.978e+5), limit - 5/2 3.325e-9: k 100: 8.365e-16 (/sqrt k 8.365e-17)  k 1000: 2.502e-15 (/sqrt k 7.914e-17)  k 10000: 7.791e-15 (/sqrt k 7.791e-17)  k 100000: 2.458e-14 (/sqrt k 7.773e-17)  k 1000000: 7.812e-14 (/sqrt k 7.812e-17)
+  ratio of successive truncation errors (n to n + 7), by k:
+    68 / 75: k 100: 0.9999  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+    75 / 82: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+    82 / 89: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+
+truncated ladders, plus a = 0 functions, zeta = 3: kP(truncated) - kP(full ladder), and the basis's own limit minus 5/2
+  n 68 (zeta_max 6111.0), limit - 5/2 1.228e-9: k 100: 8.39e-16 (/sqrt k 8.39e-17)  k 1000: 2.538e-15 (/sqrt k 8.026e-17)  k 10000: 8.19e-15 (/sqrt k 8.19e-17)  k 100000: 2.873e-14 (/sqrt k 9.084e-17)  k 1000000: 1.201e-13 (/sqrt k 1.201e-16)
+  n 75 (zeta_max 2.458e+4), limit - 5/2 -1.436e-10: k 100: 8.426e-16 (/sqrt k 8.426e-17)  k 1000: 2.549e-15 (/sqrt k 8.06e-17)  k 10000: 8.223e-15 (/sqrt k 8.223e-17)  k 100000: 2.883e-14 (/sqrt k 9.116e-17)  k 1000000: 1.203e-13 (/sqrt k 1.203e-16)
+  n 82 (zeta_max 9.889e+4), limit - 5/2 1.65e-8: k 100: 8.424e-16 (/sqrt k 8.424e-17)  k 1000: 2.548e-15 (/sqrt k 8.058e-17)  k 10000: 8.221e-15 (/sqrt k 8.221e-17)  k 100000: 2.882e-14 (/sqrt k 9.113e-17)  k 1000000: 1.203e-13 (/sqrt k 1.203e-16)
+  n 89 (zeta_max 3.978e+5), limit - 5/2 2.46e-7: k 100: 8.424e-16 (/sqrt k 8.424e-17)  k 1000: 2.548e-15 (/sqrt k 8.058e-17)  k 10000: 8.221e-15 (/sqrt k 8.221e-17)  k 100000: 2.882e-14 (/sqrt k 9.113e-17)  k 1000000: 1.203e-13 (/sqrt k 1.203e-16)
+  ratio of successive truncation errors (n to n + 7), by k:
+    68 / 75: k 100: 0.9957  k 1000: 0.9957  k 10000: 0.996  k 100000: 0.9966  k 1000000: 0.9978
+    75 / 82: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0
+    82 / 89: k 100: 1.0  k 1000: 1.0  k 10000: 1.0  k 100000: 1.0  k 1000000: 1.0

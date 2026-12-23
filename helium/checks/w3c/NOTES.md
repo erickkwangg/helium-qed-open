@@ -1113,8 +1113,8 @@ bases. Nothing is proved.
 
 ## 18. Run 10: no ln k/k^(3/2) term in the one-electron tail, the tail forms calibrated on He⁺, and the ladders' error law (blind; no integral of helium rows over k, no value of E_L2)
 
-Code `hyd_e32.py` (output `hyd_e32_output.txt`) and `he_tail_model.py` (output `he_tail_model_output.txt`), tests
-`tests/test_w3c_tail.py` (10, about 20 s). Blind to the lead (section 0). Everything here is an estimate; nothing is
+Code `hyd_e32.py` (output `hyd_e32_output.txt`), `he_tail_model.py` (output `he_tail_model_output.txt`) and
+`hyd_adjoint.py` (output `hyd_adjoint_output.txt`), tests `tests/test_w3c_tail.py` (11, about 18 s). Blind to the lead (section 0). Everything here is an estimate; nothing is
 proved. k^1.5 δ is as in section 17: δ = kP − [A₂(ψ) + B(ψ)/√k + (C(ψ) ln k + D(ψ))/k], with ψ's own constants.
 
 - **The question.** Run 9 fitted the helium rows' next terms as k^1.5 δ = E + F ln k and found F ≈ −12 at ω = 5, with a
@@ -1148,14 +1148,25 @@ proved. k^1.5 δ is as in section 17: δ = kP − [A₂(ψ) + B(ψ)/√k + (C(ψ
   = 100 and 8.9 to 9.1 × 10⁻⁹ from 10⁴ to 10⁶ (half to halfx); 2.7 × 10⁻⁹ at 100 and 2.14 to 2.20 × 10⁻⁹ from 10⁴ on
   (halfx to halfx2). From k = 100 to 10⁶ the two steps are in the ratio 4.14 (4.137 to 4.19), the ratio of the top
   exponents. So each ladder's error is about c₀√k/κ_max, with c₀ ≈ 6 × 10⁻⁵, and the rows can be extrapolated in
-  1/κ_max: halfx2 + (halfx2 − halfx)/3. That moves k^1.5 δ by 0.07 at 10⁴ and 0.65 at 3 × 10⁴. A plausible cause, not
-  tested: the adjoint solution, (E − H − k)⁻¹ δjψ, tends to a constant times r̂₁ at the nucleus (δjψ goes as r̂₁/r₁²
-  there). Basis functions x₁r₁^a e^(−κr₁) with a ≥ 0 cannot follow that below r₁ ≈ 1/κ_max.
+  1/κ_max: halfx2 + (halfx2 − halfx)/3. That moves k^1.5 δ by 0.07 at 10⁴ and 0.65 at 3 × 10⁴. The cause, tested on
+  one electron in the next item: the adjoint solution, (E − H − k)⁻¹ δjψ, tends to a constant times r̂₁ at the nucleus
+  (δjψ goes as r̂₁/r₁² there). Basis functions x₁r₁^a e^(−κr₁) with a ≥ 0 cannot follow that below r₁ ≈ 1/κ_max.
+- **The cause, in one electron** (`hyd_adjoint.py`, output `hyd_adjoint_output.txt`). The 96-function l = 1 ladder of
+  run 1 (functions r e^(−ζr) Y₁, the one-electron form of x₁ e^(−κr₁)), cut at ζ_max = 6.1 × 10³, 2.5 × 10⁴, 9.9 × 10⁴
+  and 4.0 × 10⁵, shows the same law. Each cut row minus the full ladder's is c√k, with c the same to 8 % from k = 100 to
+  10⁶ and to 2 % from 10³ on. Successive cuts differ by factors of 4.2, 4.6 and 3.3, with alternating sign, for a factor
+  of 4.02 in ζ_max. The basis's own k → ∞ limit misses 5/2 by 1.5 × 10⁻⁴ down to 2.3 × 10⁻⁶, in proportion to 1/ζ_max.
+  Adding a single function r⁰e^(−3r) Y₁ (a constant times r̂ at the nucleus, the analogue of x₁/r₁; it does not hold pφ,
+  which needs ζ = Z = 1) removes all of it. The four cuts then agree with each other to 0.4 % of the remaining
+  difference from the full ladder, which is the full ladder's own error, 8 × 10⁻¹⁷√k; the limit is right to 3 × 10⁻⁷ or
+  better (worse for larger n, probably from the overlap matrix's conditioning). Four such functions (ζ = 0.7 to 5.6) do
+  the same. So for helium, x₁/r₁ functions (a = −1) times partners should remove the c₀√k/κ_max error at its root, and
+  with it the need for very steep exponents. `he_pl2.quad_I` already takes powers of r₁ down to −2.
 - **A second basis error, which sets in near 10⁵.** The extrapolated rows still fall away: k^1.5 δ = 131 at 10⁵, −21 at
   3 × 10⁵ and −937 at 10⁶. If the true values are near 150, kP is about 10⁻⁶ too low from 3 × 10⁵ on. This error does not
   depend on κ_max, which is why `halfx2` gained so little over `halfx` at 10⁵. Candidates for the next run: the partner
-  degree, the x pairs, or vector functions x₁/r₁ (a = −1), which a constant times r̂₁ at the nucleus needs. Another sign:
-  the A₂ limit's deficit falls only 3.3 and 2.5 times per step, not 4.
+  degree and the x pairs; the one-electron model has no such second error. Another sign: the A₂ limit's deficit falls
+  only 3.3 and 2.5 times per step, not 4.
 - **The helium tail with F = 0** (`he_tail_model.py`, part 3; ω = 5, rows extrapolated in 1/κ_max). The tail beyond
   K = 10⁴, in the k integral before the factor 4/3π:
 
@@ -1174,6 +1185,7 @@ proved. k^1.5 δ is as in section 17: δ = kP − [A₂(ψ) + B(ψ)/√k + (C(ψ
   10⁴. Its u: the spread of the windows; the He⁺ calibration's bias (0.0 to 0.5 %); the second basis error's effect
   inside 10⁴; and ψ's ω. The rule must state F = 0 as an assumption until it is derived.
 - **Next (blind runs).** (1) F = 0 for two electrons: derive the two-exchange term near the nucleus, or test on
-  `he_pl2.py` with a product state and λ = 0 on the same ladders. (2) Find the second basis error (partner degree, x
-  pairs, x₁/r₁ functions), judged by the extrapolated rows at 10⁵ to 10⁶. (3) The k grid. (4) Rule HE-E2, pushed before
-  any integral of helium rows over k, then E_L2(2³S).
+  `he_pl2.py` with a product state and λ = 0 on the same ladders. (2) Add x₁/r₁ functions (a = −1) with the ψ-like
+  partners to the half ladder; check that the c₀√k/κ_max error and the A₂ limit's deficit go, as in one electron. Then
+  find the second basis error (partner degree, x pairs), judged by the rows at 10⁵ to 10⁶. (3) The k grid. (4) Rule
+  HE-E2, pushed before any integral of helium rows over k, then E_L2(2³S).
