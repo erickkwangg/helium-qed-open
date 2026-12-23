@@ -11,10 +11,13 @@ from rule H-E2. Every number it prints is an estimate.
           y = k^1.5 R = E + (G + H ln k)/sqrt k + I/k on the P2 nodes with k >= 300,
     I2  = Q0 + Q12 + T.
     Value: I2* = I2[ext] + I2[half, 7] - I2[half, 5], ext = halfx2 + (halfx2 - halfx)/3 row by row.
-    u (in I2, added linearly): u_quad 1e-6; u_ladder |I2[ext] - I2[halfx2]|; u_route |I2[half_x1r1] - I2[ext]|;
+    u (in I2, added linearly): u_quad 1e-6; u_ladder 2|I2[halfx2] - I2[halfx]|; u_route |I2[half_x1r1] - I2[ext]|;
       u_tail max(|T_a - T|, |T_b - T|) + 0.005 |T| (T_a: P2 nodes k >= 700; T_b: 300 <= k <= 6000; ext rows);
-      u_omega 2|D7| if |D7| <= |D6|/2 else |D6| + |D7| (D6 = I2[half,6] - I2[half,5], D7 = I2[half,7] - I2[half,6]);
-      u_const 1e-5.
+      u_omega 2|D7| if |D7| <= |D6|/2 else max(|D6| + |D7|, 2|D7|) (D6 = I2[half,6] - I2[half,5],
+      D7 = I2[half,7] - I2[half,6]); u_const 1e-5.
+    Amended in run 15 (NOTES.md section 23, "Amendment"), before the rule's first application and before any integral
+    of helium rows over k: u_ladder was |I2[ext] - I2[halfx2]|, a sixth of PREREGISTRATION.md section 2's "twice the
+    change between the two largest bases"; u_omega gains the floor 2|D7| for the same reason.
     Guards: g1 |P_N(0) - P0_exact| < 1e-3 on every basis; g2 0.67 < q < 1.5, q = (Delta/sqrt k at k ~ 9584) /
       (Delta/sqrt k at k ~ 1334), Delta = kP_halfx2 - kP_halfx; g3 rms of the main fit < 1; g4 every radius < 1e-30.
 
@@ -159,18 +162,18 @@ def helium():
     p2 = sorted((mp.mpf(k), k) for k, (p, _) in W.items() if p == "P2")
     k_top, k_mid = p2[-1], min(p2, key=lambda t: abs(t[0] - 1334))
     q = ((rx2[k_top[1]] - rx[k_top[1]]) / mp.sqrt(k_top[0])) / ((rx2[k_mid[1]] - rx[k_mid[1]]) / mp.sqrt(k_mid[0]))
-    res = {"ext": estimate(ext, consts[5]), "halfx2": estimate(rx2, consts[5]),
+    res = {"ext": estimate(ext, consts[5]), "halfx2": estimate(rx2, consts[5]), "halfx": estimate(rx, consts[5]),
            "route": estimate(data["half_x1r1_w5"][1], consts[5])}
     for om in (5, 6, 7):
         res[f"half{om}"] = estimate(data[f"half_w{om}"][1], consts[om])
     I2 = res["ext"]["I2"] + res["half7"]["I2"] - res["half5"]["I2"]
     D6, D7 = res["half6"]["I2"] - res["half5"]["I2"], res["half7"]["I2"] - res["half6"]["I2"]
     geometric = abs(D7) <= abs(D6) / 2
-    u = {"quad": U_QUAD, "ladder": abs(res["ext"]["I2"] - res["halfx2"]["I2"]),
+    u = {"quad": U_QUAD, "ladder": 2 * abs(res["halfx2"]["I2"] - res["halfx"]["I2"]),
          "route": abs(res["route"]["I2"] - res["ext"]["I2"]),
          "tail": max(abs(res["ext"]["T_a"] - res["ext"]["T"]), abs(res["ext"]["T_b"] - res["ext"]["T"]))
          + mp.mpf("0.005") * abs(res["ext"]["T"]),
-         "omega": 2 * abs(D7) if geometric else abs(D6) + abs(D7), "const": U_CONST}
+         "omega": 2 * abs(D7) if geometric else max(abs(D6) + abs(D7), 2 * abs(D7)), "const": U_CONST}
     pref = 4 / (3 * mp.pi)
     print("rule HE-E2: E_L2 of helium 2³S (an estimate; NOTES.md section 23)")
     for name, r in res.items():

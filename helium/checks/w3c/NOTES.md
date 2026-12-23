@@ -1594,6 +1594,15 @@ estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, built as 
   `he_el2_rows.py` (run 14); a script
   then forms the value from the stored rows only. Three parts, each under 30 minutes on four cores (quadratures included):
   A = `halfx` and `halfx2` at ω_ψ 5; B = `half` at ω_ψ 5, 6, 7 (split by ω_ψ if needed); C = the second route.
+- **Amendment (run 15, 15:20 UTC), before the rule's first application.** Pushed before any integral of helium rows over
+  k was formed and before any row was read; the rows of parts A and B existed, unread. What was wrong: u_ladder and u_ω
+  above were not checked against PREREGISTRATION.md section 2, which says an estimated u is "twice the change between the
+  two largest bases, or the spread between extrapolation methods if that is larger". u_ladder = |I2[ext] − I2[halfx2]| is
+  a sixth of twice the change between the two largest bases (ext − halfx2 = (halfx2 − halfx)/3). So now:
+  - u_ladder = 2|I2[halfx2] − I2[halfx]| (the value stays I2[ext]; u_route remains the spread between the two routes,
+    added, not maximized, so the sum is at least section 2's u);
+  - u_ω = 2|Δ₇| if |Δ₇| ≤ |Δ₆|/2, else max(|Δ₆| + |Δ₇|, 2|Δ₇|) (the old else-branch could fall below 2|Δ₇|).
+  Everything else is unchanged. `he_el2.py` implements the amended rule; it also forms I2[halfx] for u_ladder.
 
 ## 24. Run 14: `he_el2.py` on He⁺, and the first rows of rule HE-E2 (no integral of helium rows formed)
 
