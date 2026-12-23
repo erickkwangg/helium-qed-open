@@ -13,3 +13,13 @@ c 0.95 Z 1  rho -0.0975  D 1.372461608  D72 1.372453184  D_f 1.947271276  D - D_
 c 2 Z 2  rho 0.0  D -45.05647027  D72 -45.05660911  D_f -45.05987378  D - D_f 0.00340351  ratio -
 c 2.0004 Z 2  rho 0.00040004  D -45.02466077  D72 -45.02479969  D_f -45.13814328  D - D_f 0.113483  ratio 283.678
 c 1.9996 Z 2  rho -0.00039996  D -45.08815198  D72 -45.08829058  D_f -44.98167142  D - D_f -0.106481  ratio 266.228
+
+Two exponentials, psi = sum l exp(-c r) (python helium/checks/w3c/hyd_cusp_d.py mixed; Z = 1, 96 functions; the first
+two rows repeat one-exponential cases above). cusp = -psi'(0)/psi(0); E = <H> of psi.
+two exponentials: c's, l's, Z, cusp, E, D (rows, 96 functions), D_f (appendix B on psi), D - D_f
+c ('1',) l ('1',) Z 1  cusp 1.0  E -0.5  D 2.0685362  D_f 2.068528194  D - D_f 8.00564e-6
+c ('1.1',) l ('1',) Z 1  cusp 1.1  E -0.495  D 4.327919935  D_f 2.232469629  D - D_f 2.09545
+c ('1.2', '0.6') l ('1', '0.5') Z 1  cusp 1.0  E -0.484137931  D 1.965392179  D_f 1.560428804  D - D_f 0.404963
+c ('1.2', '0.6') l ('1', '0.4') Z 1  cusp 1.0285714  E -0.4888542036  D 2.410306917  D_f 1.648793155  D - D_f 0.761514
+c ('1.5', '0.8') l ('1', '2.5') Z 1  cusp 1.0  E -0.4926034273  D 2.252619222  D_f 1.675971399  D - D_f 0.576648
+c ('1.5', '0.8') l ('1', '2') Z 1  cusp 1.0333333  E -0.4942467093  D 2.811609999  D_f 1.705192545  D - D_f 1.10642

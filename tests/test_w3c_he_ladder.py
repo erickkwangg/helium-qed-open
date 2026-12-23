@@ -128,3 +128,26 @@ def test_one_electron_d_formula_on_the_trial_function():
     by_hand = (-(E / 2 - Z ** 2 * (5 - 3 * mp.log(2)) / 2) * Z * delta4 + Z ** 2 * E * inv_r2 + Z ** 3 * inv_r3
                - p_r2_p / 2)
     assert abs(hyd_cusp_d.d_formula(c, Z) - by_hand) < mp.mpf(10) ** -25
+
+
+def test_two_exponential_trial_reduces_to_one():
+    """hyd_cusp_d.mixed with one exponential gives one exponential's A = 5c^4/2, B = -4 sqrt(2) c^5, C = 2 Z c^5 and D_f
+    (no fit); and a two-exponential psi with l2 = (c1 - Z)/(Z - c2) has Kato's cusp exactly."""
+    import hyd_cusp_d
+    mp.mp.dps = 30
+    c = mp.mpf("1.1")
+    o = hyd_cusp_d.mixed(["1.1"], ["1"], 1, fit=False)
+    assert abs(o["A"] - 5 * c ** 4 / 2) < 1e-25 and abs(o["B"] + 4 * mp.sqrt(2) * c ** 5) < 1e-25
+    assert abs(o["C"] - 2 * c ** 5) < 1e-25 and abs(o["Df"] - hyd_cusp_d.d_formula(c, 1)) < 1e-25
+    o = hyd_cusp_d.mixed(["1.5", "0.8"], ["1", "2.5"], 1, fit=False)
+    assert abs(o["cusp"] - 1) < 1e-25 and abs(o["E"] + mp.mpf(1) / 2) > 1e-3
+
+
+def test_second_order_coefficient_of_an_s_state_at_the_nucleus():
+    """For an s state R = 1 - Z r + a2 r^2 + a3 r^3 + ... of -(1/2)(R'' + 2R'/r) - Z R/r = E R, the r^0 terms give
+    a2 = (Z^2 - E)/3 (NOTES.md section 15: the error e2 of a trial's r^2 coefficient against this)."""
+    r, Z, E, a2, a3 = sp.symbols("r Z E a2 a3")
+    R = 1 - Z * r + a2 * r ** 2 + a3 * r ** 3
+    lhs = sp.expand(-(sp.diff(R, r, 2) + 2 * sp.diff(R, r) / r) / 2 - Z * R / r - E * R)
+    assert sp.simplify(lhs.coeff(r, -1)) == 0                      # the cusp: the 1/r terms cancel for slope -Z
+    assert sp.solve(lhs.coeff(r, 0), a2) == [(Z ** 2 - E) / 3]

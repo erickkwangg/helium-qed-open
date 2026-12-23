@@ -795,7 +795,7 @@ estimate on a finite basis unless called exact.
 ## 15. Run 7: a steep basis that follows P_L2 of 2³S past k = 10³, and ψ's own B and D (blind; pointwise, no integral over k, no value of E_L2)
 
 Code `he_pl2_ladder.py` (bases, diagnostics and fits in its docstring), output `he_pl2_ladder_output.txt`, tests
-`tests/test_w3c_he_ladder.py` (8, about 2 s). Run 7 is blind to the lead (section 0). ψ is section 13's (R3c's single pair
+`tests/test_w3c_he_ladder.py` (10, about 2 s). Run 7 is blind to the lead (section 0). ψ is section 13's (R3c's single pair
 (5/2, 4/5), shared solver). Everything below is an estimate on a finite basis unless called exact. No integral over k
 was formed.
 
@@ -872,13 +872,23 @@ was formed.
   cusp counted; helium's 10³ρ to 2 × 10³ρ is of that order, the rest presumably from ψ's other local errors. So for one
   electron too the rows' D carries the trial's local error, and the model can be used to derive ψ's own D before
   helium.
+- **An exact cusp is not enough** (`hyd_cusp_d.py mixed`, the second table of its output). Two-exponential trials ψ =
+  e^(−c₁r) + l e^(−c₂r) in −1/r with l chosen so that −ψ'(0)/ψ(0) = Z exactly, but not eigenstates, still give D − D_f =
+  0.405 ((c₁, c₂, l) = (1.2, 0.6, 0.5)) and 0.577 ((1.5, 0.8, 2.5)). A rough reading of the Z = 1 rows (by script, not
+  stored): D − D_f follows mainly ψ's next coefficient at the nucleus, through the error e₂ = a₂/ψ(0) − (Z² − E)/3 of
+  its r² term (a₂ = Σ l c²/2; the Schrödinger equation fixes a₂/ψ(0) = (Z² − E)/3 for an s state). (D − D_f)/(⟨4πδ⟩e₂)
+  is 3.55, 3.52, 3.69, 3.47 for c = 1.01, 0.99, 1.1, 0.95 and 3.09, 3.54 for the two cusp-exact trials. A least-squares
+  fit on the four small-error rows gives ⟨4πδ⟩[0.17(cusp − Z) + 3.36e₂], residual 0.05. For one exponential e₂ and the
+  cusp error are nearly equal, so the split rests on the two cusp-exact rows; it is a reading, not a derivation. It
+  means option (b) below, a ψ with Kato's cusp imposed, would not by itself make appendix B's D right: ψ's local energy
+  at the nucleus matters too.
 - **What this means for rule HE-E2.** (1) Start from the half ladder (or a denser one). (2) Subtract A₂(ψ) (exact) and
   B(ψ), C(ψ) from the derived formula. (3) D is now the open point. Neither appendix B's formula on the single-pair ψ nor a
   fit of the rows gives ψ's own D to the 10⁻⁴ the integral needs. Options, in order: (a) derive ψ's own D, first for one
   electron (trial e^(−cr) in −Z/r, where the rows reach 10⁷ and D can be fitted to about 10⁻⁵, run 6's `hyd_cusp.py`),
   then for two electrons, and test it on the ω = 3, 4, 5 rows above, which fix the change of D between them to about ±0.3;
   (b) a ψ that meets Kato's cusp exactly (a linear constraint on its coefficients), so that B(ψ) = B₂ and C(ψ) = C₂ by
-  construction, then measure what is left of δD; (c) H3's multi-pair 2³S states, if their cusps are much closer to Kato's;
+  construction, then measure what is left of δD (the one-electron test above says a part will be left); (c) H3's multi-pair 2³S states, if their cusps are much closer to Kato's;
   (d) extrapolation in ρ over ω = 6 to 8, with the nonlinearity seen above counted in u.
 - **Speed.** T1's 1 411 quadratures took 141 s on four workers; the dense ladder's 1 120 more, 150 s; the half ladder's
   2 016 more, 367 s on three workers beside the fast tests. A solve at N = 432
