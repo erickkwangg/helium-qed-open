@@ -368,6 +368,26 @@ the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/re
 (section 23) before any integral of helium rows over k exists. Its transcript holds no number of the lead's, so later
 runs may read it.
 
+### Run 15 (2026-12-23, start 14:59 UTC): the same slip as runs 5 to 14, nothing of the lead's seen
+
+Run 15's first command was `date -u; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 9 to 14 and their log lines. Then the folder names of `tools/` and `helium/`,
+the line counts of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md` and `PREREGISTRATION.md`, the folder names of
+`helium/checks/`, and a `find` for `print_entry.py` that left out `helium/w3/` (it printed one path); then
+`print_entry.py W3c`, and from there on the rule was kept. Also seen, all allowed: the last eight headings of
+`JOURNAL.md` (all W3c's) and W3c's run 14 entry by line range; this file's headings, the start and end of section 0,
+sections 2, 3, 5, 12 and 22 to 24; W3c's own code (`he_el2_rows.py`, `he_el2.py`, `fill_quad` of `he_x1r1.py`,
+`d_own_of` of `he_own_d.py` and two lines of its output, the head of `tests/test_w3c_el2_rule.py`); the head of
+`tools/test_shards.py`; `CLAIMS.md`'s headings, table headers and largest claim ID (printed by a script that printed
+nothing else) and W3c's own row P-172; `PREREGISTRATION.md`'s headings and its section 2 (Uncertainties, Decision rule)
+and section 6; `git log` only with the path filter `-- helium/checks/w3c`. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 15.** Blind, like runs 5 to 11 and 14. It amends rule HE-E2's u to PREREGISTRATION.md section 2
+before the rule's first application (section 23, "Amendment"), completes the rule's rows and applies it once
+(section 25). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -1620,3 +1640,60 @@ estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, built as 
   `/tmp/w3c_quad_cache.json` (or `$W3C_QCACHE`) before computing rows, which saves 15 to 25 minutes per basis. Only N,
   the timings and the largest arb radius were printed. No row was read, and no integral of helium rows over k was
   formed.
+
+## 25. Run 15: rule HE-E2 applied: E_L2 of helium 2³S (blind; an estimate)
+
+Run 15 is blind to the lead (section 0). Rule HE-E2 (section 23, as amended in 9c0e2c0 before its first application)
+was applied once, at 15:31 UTC, with `he_el2.py` unchanged since that commit, on the rows pushed in 546dfc7. Output:
+`he_el2_output.txt`. Test: `tests/test_w3c_el2_value.py` (8, about 40 s, slow): the stored rows hold the 36 nodes, N,
+g1 and g4, and `he_el2.py` run again prints the same numbers. Everything here is an estimate, not a proof.
+
+- **Rows** (`he_el2_rows.py`; quadratures from the committed cache, the missing ones computed and added):
+
+  | basis | ω_ψ | N | new quadratures | setup, rows (s) | largest arb radius |
+  |---|---|---|---|---|---|
+  | `half` | 5 | 720 | 0 | 87, 239 | 1.7 × 10⁻⁶¹ |
+  | `half` | 6 | 776 | 1 005 | 242, 281 | 1.2 × 10⁻⁶¹ |
+  | `half` | 7 | 848 | 1 093 | 260, 346 | 3.1 × 10⁻⁶² |
+  | `half` + 12 x₁/r₁ | 5 | 732 | 4 973 | 1 219, 404 | 8.7 × 10⁻⁶² |
+
+  Parts B and C ran side by side on the four cores (C at lower priority), 15:03 to 15:30 UTC in all. The cache now
+  holds all 13 410 integrals of the rule's bases (`he_el2_rows/quad_cache.json.gz`).
+- **The value.** **E_L2(2³S) = 335.790 with u = 0.361** (α⁷m; I2* = 791.1866 in the units of the k integral).
+  I2 on each set of rows (Q0 + Q12 + T):
+
+  | rows | ω_ψ | Q0 | Q12 | T (beyond 10⁴) | I2 |
+  |---|---|---|---|---|---|
+  | ext (halfx2 + (halfx2 − halfx)/3) | 5 | 335.237 409 | 450.741 685 | 3.363 | 789.342 104 |
+  | halfx2 | 5 | 335.237 409 | 450.741 188 | 3.359 | 789.337 868 |
+  | halfx | 5 | 335.237 409 | 450.739 697 | 3.348 | 789.325 160 |
+  | half + x₁/r₁ (route) | 5 | 335.237 409 | 450.745 710 | 3.389 | 789.371 900 |
+  | half | 5 | 335.237 409 | 450.733 527 | 3.302 | 789.272 566 |
+  | half | 6 | 335.155 500 | 452.971 267 | 3.371 | 791.497 570 |
+  | half | 7 | 335.165 412 | 452.544 804 | 3.407 | 791.117 107 |
+
+  I2* = I2[ext] + (I2[half, 7] − I2[half, 5]) = 789.342 104 + 1.844 541.
+- **u** (in I2; E_L2's u is 4/3π times the sum, 0.851 45 → 0.361): u_ω = 0.761 (2|Δ₇|; Δ₆ = +2.225, Δ₇ = −0.380, so
+  |Δ₇| ≤ |Δ₆|/2 and the rule calls it geometric), u_tail = 0.035, u_route = 0.030, u_ladder = 0.025 (2 × 0.0127),
+  u_const = 10⁻⁵, u_quad = 10⁻⁶. In E_L2: 0.323 from ψ's ω and 0.038 from everything else.
+- **Guards:** all pass. g1: |P_N(0) − P(0)| = 5.8 × 10⁻⁵ on the ω_ψ = 5 bases (6.2 × 10⁻⁵ with x₁/r₁), 2.5 × 10⁻⁶ at
+  ω_ψ = 6 and 2.4 × 10⁻⁷ at 7; g2: q = 0.945; g3: rms 0.050; g4: largest radius 9.1 × 10⁻⁵⁹.
+- **The amendment's effect.** Run 14's u_ladder, |ext − halfx2| = 0.0042, would have given u = 0.352 in E_L2; section
+  2's 2|halfx2 − halfx| gives 0.361. The value is the same under both.
+- **Readings** (estimates, not tested further this run):
+  - **ψ, not the basis or the tail, limits the value.** The k basis and the tail together give 0.038 of u; the three ω
+    give 0.323. The ω steps alternate in sign (+2.23, then −0.38; ratio −0.17), almost all of it in Q12 (k = 1 to 10⁴):
+    Q0 moves by −0.082 and +0.010, T by +0.069 and +0.036. If the ratio held, the next step would be about 0.08, ten
+    times inside u_ω. With so few points that is a reading, not a bound.
+  - The ω correction (+1.845 in I2, +0.783 in E_L2) is taken on the `half` ladder (κ_max 5 120) and added to ext, which
+    assumes it does not depend on the ladder's reach. On ω_ψ = 5 the ladders differ by 0.07 in I2 (ext − half), so a
+    few percent of that correction is plausible; the rule has no separate term for it, and u_ω (0.76) is ten times
+    larger.
+  - The two routes to the large-k rows (ext, and the half ladder with x₁/r₁ functions) agree to 0.030 in I2, about 4 ×
+    10⁻⁵ relative: section 19's 0.5 in y at 10⁴ shows up as 0.026 in T. The tail beyond 10⁴ on ext, 3.363, lies just
+    below run 10's 3.37 to 3.42 (F = 0, same ω_ψ, other rows and nodes).
+  - Q0 (k < 1) agrees on all four ω_ψ = 5 bases to 10⁻⁹ and with x₁/r₁ to 7 × 10⁻⁸: below k = 1 the steep functions do
+    not matter, as expected.
+- **Not covered:** E_L1 and E_L3 of 2³S, E_L of 2³S, all of 2³P. No comparison with W3 or with any published value was
+  made; that is the task's last step, by a script written before it is run, after all of the checker's values are
+  pushed.

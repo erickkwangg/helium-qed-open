@@ -1,0 +1,12 @@
+# python helium/checks/w3c/he_el2.py   (W3c run 15, 2026-12-23, GitHub Actions run 51362548134; rule HE-E2 as amended in 9c0e2c0, rows of 546dfc7; applied once)
+rule HE-E2: E_L2 of helium 2³S (an estimate; NOTES.md section 23)
+  ext     Q0 335.237408963  Q12 450.741684938  T 3.3630096  I2 789.342103514  (fit rms 0.0496, T_a 3.3492777, T_b 3.3815178)
+  halfx2  Q0 335.237408963  Q12 450.741187899  T 3.3592708  I2 789.337867677  (fit rms 0.0539, T_a 3.3443971, T_b 3.379391)
+  halfx   Q0 335.237408963  Q12 450.739696784  T 3.3480544  I2 789.325160167  (fit rms 0.0669, T_a 3.3297552, T_b 3.3730103)
+  route   Q0 335.237408897  Q12 450.745710071  T 3.3887808  I2 789.371899724  (fit rms 0.0209, T_a 3.3826332, T_b 3.3965701)
+  half5   Q0 335.237408963  Q12 450.733526732  T 3.30163  I2 789.272565736  (fit rms 0.121, T_a 3.2691495, T_b 3.3466063)
+  half6   Q0 335.155500343  Q12 452.971267418  T 3.3708023  I2 791.497570074  (fit rms 0.137, T_a 3.3331916, T_b 3.4221009)
+  half7   Q0 335.165412234  Q12 452.544804376  T 3.40689  I2 791.117106594  (fit rms 0.084, T_a 3.3837665, T_b 3.4382765)
+  I2* = 791.186644372;  u terms: quad 1.0e-6, ladder 0.0254, route 0.0298, tail 0.0353, omega 0.761, const 1.0e-5
+  guards: g1 halfx_w5 5.8e-5, halfx2_w5 5.8e-5, half_w5 5.8e-5, half_w6 2.5e-6, half_w7 2.4e-7, half_x1r1_w5 6.2e-5 -> True;  g2 q = 0.9454 -> True;  g3 rms 0.0496 -> True;  g4 9.1e-59 -> True
+  E_L2(2³S) = 335.790041  u = 0.361  (alpha^7 m)
