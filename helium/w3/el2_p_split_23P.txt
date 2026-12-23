@@ -1,0 +1,42 @@
+W3 step 6 (run 30), EXPLORATORY: the two-electron (K) part of E_L2 of helium 2^3P, apart. Estimates.
+Nothing here changes E_L2, E_L or a verdict. Units: alpha^7 m.
+
+direct values on the state alone (quadrature; summed over the three components):
+   Omega  8, order 10: A_K = 0.7244006200   D_K2 = -5.74800998   norm/exact - 1 = -2.6e-11   Q3 = 4.349779111
+   Omega 10, order 10: A_K = 0.7244005492   D_K2 = -5.74799529   norm/exact - 1 = -2.6e-11   Q3 = 4.349768079
+   Omega 10, order 12: A_K = 0.7244005492   D_K2 = -5.74799529   norm/exact - 1 = -4.8e-15   Q3 = 4.349768079
+
+rows (the K part's sums; the last two columns are the two estimators):
+   row   N (S, Pe, D)        checks 1, 2, 3              A_K,N/A_K - 1   D_K,N/D_K2 - 1     ratio       pure sum   ratio form
+   W10   [375, 189, 417]     2.0e-11, 1.7e-10, 1.9e-09   3.2e-06        6.3e-04      3.696735   9.012619   9.018277
+   W8    [375, 189, 417]     1.7e-11, 1.6e-10, 1.9e-09   3.2e-06        6.3e-04      3.696757   9.012715   9.018354
+   V8    [525, 266, 598]     1.1e-11, 1.6e-10, 1.9e-09   8.8e-07        1.9e-04      3.702288   9.030157   9.031848
+   X8    [402, 201, 441]     2.2e-11, 4.8e-10, 4.6e-09   3.4e-06        6.1e-04      3.697123   9.013784   9.019248
+
+u terms: a_state 0.0002, b_families 0.0270, c_rungs 0.0018, d_estimator 0.0057, e_missing_weight 0.0284, f_quadrature 0.0000
+guards: all pass
+E_L2,K(2^3P) = 9.0183, u = 0.0630
+
+beside it, RV1's frozen-core formula with this state's Q_3 = 4.349768079 and our ln k_0 = 2.984128590:
+   (8Z/(9 pi)) Q_3 ln(Z^2 k_0/2) = 9.0515;  ours - formula = -0.0332 (-0.37 %)
+   strength: D_K2 = -5.747995 against -(2Z/3) Q_3 = -5.799691 (-0.891 %);  mean logarithm: 3.696735 against 3.677276 (+0.0195)
+
+the K part by family of intermediate states (W10; strength share and pure sum):
+   S   A_K,N +0.10773343   D_K,N -0.936651 ( 16.31 %)   pure sum +1.4924   mean logarithm 3.7541   negative omegas: 1
+   Pe  A_K,N +0.20059950   D_K,N -1.467793 ( 25.55 %)   pure sum +2.2515   mean logarithm 3.6142   negative omegas: 0
+   D   A_K,N +0.41606529   D_K,N -3.339946 ( 58.14 %)   pure sum +5.2688   mean logarithm 3.7169   negative omegas: 0
+
+the part from pseudostates above w (ratio form; Z^2 hartree), on each row; beside it RV5's model of the
+cross part for 2^3P (rv5_overlap_output.txt), whose K part is 10/11 of it for a frozen core:
+   w               W10        W8        V8        X8    share (W10)    model: above w, share, above w x 10/11
+   0            9.0183    9.0183    9.0318    9.0192     100.0 %          +9.9566  100.0 %    +9.0515
+   10           5.9013    5.9014    5.9601    6.3326      65.4 %          +6.8166   68.5 %    +6.1969
+   50           4.0116    4.0117    3.9869    3.7780      44.5 %          +4.4342   44.5 %    +4.0311
+   172          2.5248    2.5249    2.5242    2.4135      28.0 %          +2.9553   29.7 %    +2.6866
+   1000         1.4945    1.4945    1.5084    1.4227      16.6 %          +1.5381   15.4 %    +1.3983
+   10000        0.4658    0.4658    0.4839    0.5892       5.2 %          +0.6081    6.1 %    +0.5528
+   (the row 'w = 0' leaves out the one negative omega of the 3S^e family, whose term is +0.000023)
+
+the large-k form on W10: k [k P_K - A_K] (it must tend to D_K2 = -5.7480 with no B/sqrt(k) term):
+   10: -2.002  30: -2.896  100: -3.781  300: -4.423  1000: -4.931  3000: -5.244  10000: -5.474  30000: -5.640  100000: -5.881
+   sqrt(k) times the distance from D_K2: 11.8  15.6  19.7  22.9  25.8  27.6  27.4  18.6  -42.2

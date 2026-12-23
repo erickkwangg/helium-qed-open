@@ -265,6 +265,20 @@ def frozen_core(q3):
     return {"lnk0": lnk0, "log": log, "strength": -(2 * Z / 3) * q3, "value": (8 * Z / (9 * math.pi)) * q3 * log}
 
 
+def model_split(state="2^3P"):
+    """ADDED AFTER THE ROWS WERE STARTED (a reading; it forms no value): RV5's model of the cross part of E_L by
+    intermediate-state energy, parsed from the review's own output (reviews/RV5/rv5_overlap_output.txt; the block
+    'cross part of E_L in the model', the second one is 2^3P). {lower edge in Z^2 hartree: the part above it}."""
+    lines = (ROOT / "reviews" / "RV5" / "rv5_overlap_output.txt").read_text().splitlines()
+    starts = [i for i, line in enumerate(lines) if "cross part of E_L in the model" in line]
+    i = starts[{"2^3S": 0, "2^3P": 1}[state]]
+    out = {}
+    for line in lines[i + 1:i + 9]:
+        edge = float(line.split("..")[0])
+        out[edge] = float(line.split("above this bin's lower edge:")[1])
+    return out
+
+
 def read(args):
     direct_rows = json.loads((HERE / "el2_p_split_direct.json").read_text())["rows"]
     rows = {k: json.loads((ROWS / f"{v}.json").read_text()) for k, v in NAMES.items() if (ROWS / f"{v}.json").exists()}
@@ -307,15 +321,20 @@ def read(args):
             L.append(f"   {fam:3s} A_K,N {sf['A_K_N']:+.8f}   D_K,N {sf['D_K_N']:+.6f} ({sf['D_K_N'] / s10['D_K_N'] * 100:6.2f} %)   "
                      f"pure sum {sf['pure']:+.4f}   mean logarithm {sf['ratio']:.4f}   negative omegas: {sf['negative']}")
         out["above"] = {}
-        L += ["", "the part from pseudostates above w (ratio form; Z^2 hartree), on each row:",
-              "   w        " + "".join(f"{k:>10s}" for k in rows) + "    share (W10)"]
+        model = model_split("2^3P")
+        out["model_above"] = {str(int(k)): v for k, v in model.items()}
+        L += ["", "the part from pseudostates above w (ratio form; Z^2 hartree), on each row; beside it RV5's model of the",
+              "cross part for 2^3P (rv5_overlap_output.txt), whose K part is 10/11 of it for a frozen core:",
+              "   w        " + "".join(f"{k:>10s}" for k in rows) + "    share (W10)    model: above w, share, above w x 10/11"]
         dk = {(x["omega"], x["order"]): x for x in direct_rows}
         for wz in (0,) + CUTS_Z2 + (1000, 10000):
             vals = {k: above(r, wz * Z * Z if wz else 1e-300, dk[(r["omega_s"], 10)]["D_K2"] / res["rows"][k]["D_K_N"])
                     for k, r in rows.items()}
             out["above"][str(wz)] = vals
+            mv = model[float(wz)]
             L.append(f"   {wz:<8d} " + "".join(f"{v:10.4f}" for v in vals.values())
-                     + f"    {vals['W10'] / res['value_if_guards_pass'] * 100:6.1f} %")
+                     + f"    {vals['W10'] / res['value_if_guards_pass'] * 100:6.1f} %"
+                     + f"        {mv:+9.4f}  {mv / model[0.0] * 100:5.1f} %  {mv * 10 / 11:+9.4f}")
         L.append("   (the row 'w = 0' leaves out the one negative omega of the 3S^e family, whose term is "
                  f"{-C2 * scale * sum(t * o * math.log(abs(o)) for o, t in zip(*k_terms(row)) if o < 0):+.6f})")
         ks = [10, 30, 100, 300, 1000, 3000, 1e4, 3e4, 1e5]
