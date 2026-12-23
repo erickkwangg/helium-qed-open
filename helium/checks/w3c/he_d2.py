@@ -340,6 +340,26 @@ def cusp_ratio(omega_psi):
     return -mom(g, gd) / mom(g, g)
 
 
+def own_b_ratio(omega_psi):
+    """<d3(r1) (d psi/d r1)^2> / (Z^2 <d3(r1) psi^2>) - 1 (exact): if psi's own B of P_L2 is -sqrt(2) <4 pi [(d psi/d r1)^2]_0
+    + (1 <-> 2)>, the one-electron result of hyd_cusp.py carried to two electrons (a conjecture, not derived), this is
+    B(psi)/B2 - 1 with appendix B's B2 = -sqrt(2) Z^2 <4 pi (d3(r1) + d3(r2))>. A diagnostic for the next rule."""
+    mp.mp.dps = P.DPS
+    basis, xs, E = P.solve_psi(omega_psi)
+    psi, L1, u, w = P.psi_functions(basis, xs)
+    g, gd = {}, {}
+    for f, tgt in ((psi, g), (P.fd1(psi), gd)):
+        for (fa, fb), m in f.items():
+            for (p, q, s_), v in m.items():
+                if p == 0 and v != 0:
+                    tgt[(q + s_, fb)] = tgt.get((q + s_, fb), Q(0)) + v
+
+    def mom(a, b):
+        return mp.fsum(P._mpf(c1 * c2) * mp.factorial(n1 + n2 + 2) / (P._mpf(b1) + P._mpf(b2)) ** (n1 + n2 + 3)
+                       for (n1, b1), c1 in a.items() for (n2, b2), c2 in b.items())
+    return mom(gd, gd) / (Z ** 2 * mom(g, g)) - 1
+
+
 def rows_fit(path, A2):
     """A diagnostic on run 5's stored rows of P_L2,N(k) on the steep basis T1 (psi to omega 5): with A2 (this file,
     same psi), B2 and C2 (stored) fixed, R(k) = k P - A2 - B2/sqrt(k) - C2 ln k / k = D/k + (E ln k + F)/k^(3/2) solved for
@@ -372,7 +392,8 @@ if __name__ == "__main__":
         sys.exit()
     if sys.argv[1] == "cusp":
         for om in [int(a) for a in sys.argv[2:]]:
-            print(f"omega_psi {om}  cusp ratio c = {mp.nstr(cusp_ratio(om), 12)}  (Kato: Z = {Z})")
+            print(f"omega_psi {om}  cusp ratio c = {mp.nstr(cusp_ratio(om), 12)}  (Kato: Z = {Z})  "
+                  f"conjectured B(psi)/B2 - 1 = {mp.nstr(own_b_ratio(om), 6)}")
         sys.exit()
     for om in [int(a) for a in sys.argv[1:]] or [4]:
         show(constants(om))

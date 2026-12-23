@@ -121,6 +121,9 @@ def test_cusp_ratio_tends_to_kato():
     """psi's electron-nucleus cusp (exact) is within 2e-4 of Kato's Z = 2 at omega = 5 (it is 1.8e-4 off)."""
     c = he_d2.cusp_ratio(5)
     assert abs(c - 2) < 2e-4 and abs(c - 2) > 1e-5
+    # the conjectured own-B ratio is about twice the relative cusp error, as for one electron (hyd_cusp.py)
+    r = he_d2.own_b_ratio(5)
+    assert abs(r - 2 * (c / 2 - 1)) < 0.05 * abs(r)
 
 
 @pytest.mark.slow

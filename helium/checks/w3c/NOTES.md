@@ -759,7 +759,10 @@ estimate on a finite basis unless called exact.
   K = 10⁴ (about 0.08 at ω = 8). So **rule HE-E2 must subtract ψ's own B and C**, or use a ψ whose cusp error is small
   enough for its K and count 2ΔB√K in u. For two electrons the cusp is a function of r₂, so ψ's own B is presumably
   −√2⟨4π[(∂ψ/∂r₁)²]_{r₁=0} + (1 ↔ 2)⟩/⟨ψ|ψ⟩, which reduces to B₂ when the cusp is exact; that is to be derived and checked
-  on the model with two non-interacting electrons before any rule uses it. The same question applies to D, and to E_L1
+  on the model with two non-interacting electrons before any rule uses it. Evaluated on ψ (`he_d2.own_b_ratio`, exact),
+  that conjectured B differs from appendix B's B₂ by 1.8 × 10⁻⁴, −1.6 × 10⁻⁵, 1.1 × 10⁻⁵ and 2.2 × 10⁻⁶ (relative) at ω = 5
+  to 8, about twice c/Z − 1 as in the model; at ω = 6 that is 2ΔB√K ≈ 0.6 in I₂ at K = 10⁴, so even ω = 8 does not make
+  the difference negligible for K ≥ 10⁵. The same question applies to D, and to E_L1
   and E_L3. A is exact by construction (A₂(ψ) above). Runs 1 to 4 used the exact one-electron states (c = Z), so they
   could not see this.
 - **Speed.** The non-standard integrals of A₂(ψ) and D₂ (`quad_I` for A₂'s, the radial route for D₂'s) number 684, 1 044,

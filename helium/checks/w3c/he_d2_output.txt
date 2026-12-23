@@ -122,10 +122,10 @@ fit k = [100, 1000, 10000]  D -396.28751  E 3083.56  F -10538.1
 fit k = [1000, 3000, 30000]  D -1501.4536  E 28788.6  F -153154.0
 fit k = [1000, 10000, 100000]  D -5212.1857  E 146096.0  F -846139.0
 
-cusp of psi (exact)
-omega_psi 3  cusp ratio c = 2.01278744911  (Kato: Z = 2)
-omega_psi 4  cusp ratio c = 1.99868491  (Kato: Z = 2)
-omega_psi 5  cusp ratio c = 2.00018106605  (Kato: Z = 2)
-omega_psi 6  cusp ratio c = 1.99998409729  (Kato: Z = 2)
-omega_psi 7  cusp ratio c = 2.00001057235  (Kato: Z = 2)
-omega_psi 8  cusp ratio c = 2.00000222636  (Kato: Z = 2)
+cusp of psi (exact), and the conjectured B(psi)/B2 - 1 of he_d2.own_b_ratio (added after the first commit of run 6)
+omega_psi 3  cusp ratio c = 2.01278744911  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = 0.0135313
+omega_psi 4  cusp ratio c = 1.99868491  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = -0.00124637
+omega_psi 5  cusp ratio c = 2.00018106605  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = 0.000184075
+omega_psi 6  cusp ratio c = 1.99998409729  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = -1.55498e-5
+omega_psi 7  cusp ratio c = 2.00001057235  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = 1.05873e-5
+omega_psi 8  cusp ratio c = 2.00000222636  (Kato: Z = 2)  conjectured B(psi)/B2 - 1 = 2.23918e-6
