@@ -115,6 +115,35 @@ learned three times: before any other command, print W3c's entry with a script t
 read its blind rule, and only then go on. Never run `git log` without a path filter (`-- helium/checks/w3c`), and never
 print a line range of `helium/TASKS.md` whose end was guessed.
 
+### Run 4 (2026-12-23, start 05:44 UTC): one breach at the start, and what follows from it
+
+Run 4 also broke the rule before reading it, with its first command after `date`:
+
+1. **`git log --oneline | head -20`**, the same command as breach 1 of runs 2 and 3. W3c's runs 1 to 3 have added commits
+   since, so it printed fewer of W3's subjects than they saw: the four commits of W3's run 30 and their log line. What
+   they hold, by kind (no number of theirs is repeated here): an exploratory value of W3's step 6 with its u for one state,
+   the value of a model formula beside it, a relation between a large-k strength of the cross part and Table 4's operators
+   with how closely it holds for both states, names of the lead's scripts, a claim ID, and step 6's method in outline. All
+   of it is a subset of what run 3 saw.
+
+Then `print_entry.py` printed W3c's entry, and the rule was kept from there on. What the breach did not show: none of the
+lead's final values of E_L1, E_L2, E_L3 or E_L for either state, no He⁺ value of the lead's, no one-electron number, no
+published value. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's entry, W3's journal entries, the claim rows that
+cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`. Also seen, all allowed: W3c's three journal
+entries and their headings list, this file, W3c's own claim rows, the folder names in `helium/`, the field names and
+locations (no values) of the first records of `helium/targets/reference_values.yaml`, PYP21's source lines 107 to 198
+(definitions; its Table 1 starts at line 199 and was not printed), and `grep` lines of PYP21 with every digit masked.
+
+**Decision for run 4.** Like run 3's, this exposure holds exploratory helium values of the lead. So run 4 forms **no
+helium value of any part of E_L, writes no rule for one, and compares nothing with W3 or with a published helium value.**
+It does the He⁺(1S) test (section 11), which runs 2 and 3 left to a blind run, for three reasons: what run 4 saw holds no
+one-electron number and no He⁺ number of the lead's; the He⁺ value follows from the pushed Z = 1 integrals by an exact
+law, with no choice left once the rule is written; and the test compares with PYP21's published row, not with W3. A
+blind run can then go straight to helium. **For the owner:** whether a run with this exposure should do the He⁺ test is
+yours to judge. If not, discard section 11's verdict; `hion_el.py` reads only stored outputs, so any later run can redo
+it in seconds. **For later W3c runs:** do not read the transcript of W3c run 4 (the W3c run that started 2026-12-23
+05:44 UTC).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
