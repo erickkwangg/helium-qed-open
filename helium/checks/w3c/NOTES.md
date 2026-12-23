@@ -156,3 +156,38 @@ known ones (B and C, given by ⟨δ³(r_a)⟩) are checked against the computed 
 **Compute.** R3c's solves (arb, 320 bits, a few hundred functions) ran in minutes on the runner's four cores;
 set `OMP_NUM_THREADS=1` and one thread per worker. A step that needs more than 30 minutes becomes a task
 tagged `needs-spark`.
+
+## 4. Run 1: P_L2(k) of a hydrogen-like 1s state (step 2 begun; no value of E_L2 yet)
+
+Code `hyd_pl2.py`, output `hyd_pl2_output.txt` (Z = 1), tests `tests/test_w3c_hyd_pl2.py` (7 tests, 6 s). The
+formulas are in the script's docstring. Every exact step in it (p φ and δj φ on 1s, the matrix elements, the
+source vectors, the factor 4Z⁴, P_L2(0) = 5Z²/4, A₂ = 5Z⁴/2) is derived again in SymPy in the test file. All
+numbers below are estimates on finite bases (mpmath, 60 digits), read on three even-tempered ladders of l = 1
+Slater functions (n = 48, 72, 96; ratios 1.5, 1.3, 1.22). Z = 1 throughout; units atomic.
+
+- **k = 0.** P_L2(0) = 5/4 to 6 × 10⁻⁷, 2 × 10⁻¹² and 9 × 10⁻¹⁶ on the three ladders.
+- **A₂.** k P_L2 → 5/2 (YPP18 appendix B's A₂ reduced to one electron is ½⟨4(E − V)²⟩ = ⟨p⁴⟩/2 = 5Z⁴/2).
+- **B₂ = −4√2 Z²⟨πδ³(r)⟩** (= −4√2 for 1s; YPP18 appendix B writes −√2 Z²⟨4πΣδ³(r_a)⟩). (k P_L2 − A₂)√k is
+  −5.64601 at k = 10⁷; minus the next term C₂ ln k/√k it is −5.65620, against −5.65685; the rest, 6.5 × 10⁻⁴,
+  is the size of D₂/√k. I derived the same B₂ by hand from the free resolvent and the large-q forms of δjφ and
+  ∇Vφ before reading appendix B; that derivation is not code, so the numerical check is what counts.
+- **C₂ = 2Z³⟨πδ³(r)⟩** (= 2). The local slope of (k P_L2 − A₂ − B₂/√k) k against ln k over the decades from
+  10² to 10⁷ is 1.95303, 1.98794, 1.99677, 1.99907, 1.99951 (n = 72); n = 96 agrees to 6 × 10⁻⁵ or better.
+- **D₂, a diagnostic.** (k P_L2 − A₂ − B₂/√k) k − C₂ ln k is 2.10680, 2.07903, 2.07160, 2.06946, 2.06882 at
+  k = 10³ to 10⁷ (n = 96). A reduction of appendix B's D₂ to one electron, by hand, gives
+  Z⁶(9 − 10 ln 2 − 4 ln Z) = 2.068528 for Z = 1: drop every term with electron 2 or r₁₂, so that the
+  bracket (E/2 + (3Z − 1)/(6r₂) − p₂²/4) becomes E/2 with E = −Z²/2; and ⟨X₁⟩ = Z²E⟨r⁻²⟩ + Z³⟨r⁻³⟩ − ½Z⁴⟨r⁻²⟩
+  with YPP18's regularized ⟨r⁻³⟩ = −4Z³ ln(2Z) for 1s. The gap to the rows times √k is 1.21, 1.05, 0.97,
+  0.93, 0.91, the slowly varying k^(−1/2) term expected next. Its ln Z cancels the 2 ln Z² of C₂ ln k when
+  k is scaled by Z², as it must. **This is not yet a check**: the reduction must be redone by code (next run),
+  and its first step (which terms belong to "electron 2") is a reading, not a derivation.
+- **What failed.** A least-squares fit of C₂ and D₂ with three more terms over k = 10³ to 10⁸ gave C₂ = 5.6 and
+  1.8 on the two coarser ladders: the remainder multiplies the basis error by k², and the coarse ladders lose
+  digits above 10⁶. On k = 10² to 10⁶ the fit gives C₂ = 1.99967 to 1.99974. Local slopes in a k range where
+  two ladders agree are the safer reading, and any rule for E_L2 should use them.
+
+**Next (step 2 continued).** D₂ of one electron by code; then E_L2(1s) under an estimator pushed before its
+rows. It scales as E_L2(Z) = (4/3π) Z⁶ [I₂ + 4 ln²Z − 2(9 − 10 ln 2) ln Z], where I₂ is the integral at Z = 1,
+because the subtraction's θ(k − 1) is at k = 1 in atomic units, not at k = Z². This scaling is also by hand and
+must be checked by running Z = 2. Then P_L3 (an l = 2 family as well) and P_L1 (the perturbed 1s function, with
+its logarithm at the nucleus), and the He⁺(1S) total against PYP21 Table 5, under a rule pushed first.
