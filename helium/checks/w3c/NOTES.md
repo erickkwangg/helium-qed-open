@@ -1932,6 +1932,7 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   | ω = 5, `dense` | 488, 432 | 2.121 665 | 3.045 399 | −0.923 734 | 2.121 682 | 2.121 748 | 2.128 17 |
   | ω = 6, `dense` | 652, 568 | 2.121 686 | 3.045 407 | −0.923 721 | 2.121 684 | 2.121 686 | 2.122 05 |
   | ω = 5, `std` | 328, 272 | 2.121 563 | 3.045 301 | −0.923 738 | 2.121 579 | 2.121 637 | |
+  | ω = 5, `half` | 776, 720 | 2.121 678 | 3.045 405 | −0.923 727 | 2.121 686 | 2.121 715 | |
 
   The T part grows with the basis, as the bound says it must; the W part has settled (−0.923 721 at ω = 6, 7 and 8, to
   10⁻⁶). The estimate is closer to appendix C's printed F₃ on ψ (2.121 633; 2.121 590 at ω_ψ = 7) than section 26's
@@ -1953,7 +1954,10 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   supported to about 2.5 × 10⁻⁵ relative, eight times closer than section 26's 4 × 10⁻⁴, and its −⟨1/(5r)⟩ (0.054)
   to 0.1 %. Still an estimate, not a proof: the printed form uses Hψ = Eψ, which the trial ψ meets only
   approximately, and the T part, a lower bound, may still grow. R3c's coarser `std` ladder (κ from 10 to 2 560, ratio
-  4; last row) gives 2.121 563, 1.0 × 10⁻⁴ lower: the plateau feels the ladder at the 10⁻⁴ level.
+  4; second-last row) gives 2.121 563, 1.0 × 10⁻⁴ lower: the plateau feels the ladder at the 10⁻⁴ level.
+  R3c's finer `half` (κ from 10 to 5 120, ratio √2, which contains `dense`; last row) gives 2.121 678, 1.3 × 10⁻⁵
+  above `dense` and 4.5 × 10⁻⁵ above the printed F₃, flat to 4 × 10⁻⁵ from k = 0 to 16 (`dense`: 8 × 10⁻⁵); its T
+  part grew (3.045 399 to 3.045 405), as the bound requires.
 - **A₃ on the bases.** The basis's limit of kR_N(k)/10 is A₃,N = −(3σᵀS⁻¹σ − 2ηᵀS⁻¹ζ)/(10N). Its T part again only
   grows in size with the basis (it is a squared norm of a projection), so ψ's own A₃ has a T part at or below the last
   value. Without the ladder: A₃,N = −26.19, −28.92, −31.09, −32.85, −34.30 for ω = 4 to 8 (T parts −23.57, −25.78,
@@ -1962,8 +1966,11 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
   as P_L2's source did. **With the steep ladder**: A₃,N = −49.752 at ω = 5 (T part −43.153, W part −6.599), a jump of
   −20.8 from the same ω without it, and −49.754 at ω = 6 (T part −43.154, W part −6.600). So on this ladder A₃,N has
   settled to 10⁻³ in ω. The ladder matters more: on `std` at ω = 5, A₃,N = −49.588 (T part −43.036, W part −6.552),
-  0.164 above `dense`. So A₃ is about −49.75 with an uncertainty of a few tenths until a finer or steeper ladder
-  (R3c's `half`, ratio √2, was started and did not finish in this run) shows the next step. kR_N(k)/10 at
+  0.164 above `dense`. R3c's finer `half` ladder (κ from 10 to 5 120, ratio √2;
+  N 776, 720; 1 110 s) gives A₃,N = −49.760 (T part −43.159, W part −6.601), 0.008 below `dense`: the ladder steps
+  from `std` to `dense` to `half` are −0.164 and −0.008, and the T part grows in size, as it must (`half` contains
+  `dense`). So A₃,N on ψ at ω = 5 is −49.76, and twice the last step, 0.016, estimates the ladder density's part of
+  its uncertainty (PREREGISTRATION.md section 2's rule); the ladder's reach (κ_max 5 120) is not yet varied. kR_N(k)/10 at
   k = 4 096 is −44.71 on both (−30.90 on ω = 6 without the ladder), approaching A₃,N from above, as the one-electron
   rows did (B₃ > 0 there).
 - **Appendix C's printed A₃** (source lines 889 to 905), the terms integrable monomial by monomial, on ψ
