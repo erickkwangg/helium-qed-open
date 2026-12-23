@@ -1,0 +1,30 @@
+# W3c run 18: he_a3_own.py (NOTES.md section 28): psi's own A3 = -(3 ||(H - E)X||^2 - 2 <(H - E)Y|(H - E)v>)/(10 N) by
+# task H3's double-precision quadrature (an estimate; checked against he_pl3's exact ||X||^2 and <Y|v>). GitHub Actions
+# runner, 2026-12-23.
+
+$ python helium/checks/w3c/he_a3_own.py 5 8 12 16
+omega_psi 5  E -2.1752279956866  monomials per group [369, 369]  contractions check 8.9e-16  (setup 1.5 s)
+  exact: ||X||^2/N 4.64230689859029  <Y|v>/N 7.12599554680977
+  quadrature n 8 (1047216 points, 8.3 s): norm / exact - 1 -1.8e-09;  ||X||^2/N 4.64230686436548 (-3.4e-08)  <Y|v>/N 7.12599544781945 (-9.9e-08)
+    A3(psi) -49.774771943789  (T part -43.170379676289, W part -6.604392267500)
+  quadrature n 12 (3534156 points, 24.6 s): norm / exact - 1 -5.1e-15;  ||X||^2/N 4.64230689859008 (-2.1e-13)  <Y|v>/N 7.12599554680886 (-9.1e-13)
+    A3(psi) -49.774771862374  (T part -43.170379597734, W part -6.604392264639)
+  quadrature n 16 (8382736 points, 52.4 s): norm / exact - 1 -3.3e-16;  ||X||^2/N 4.64230689859029 (-8.9e-16)  <Y|v>/N 7.12599554680975 (-2.1e-14)
+    A3(psi) -49.774771862373  (T part -43.170379597734, W part -6.604392264639)
+seconds 86.8
+
+$ python helium/checks/w3c/he_a3_own.py 5 12 nopart      (without the partition chi: creeps with the order)
+omega_psi 5  E -2.1752279956866  monomials per group [369, 369]  contractions check 8.9e-16  (setup 1.5 s)
+  exact: ||X||^2/N 4.64230689859029  <Y|v>/N 7.12599554680977
+  quadrature n 12 (3534156 points, 33.9 s): norm / exact - 1 -5.1e-15;  ||X||^2/N 4.64230689859008 (-2.1e-13)  <Y|v>/N 7.12599554680886 (-9.1e-13)
+    A3(psi) -49.773765250189  (T part -43.169708147135, W part -6.604057103054)  (no partition)
+seconds 35.4
+
+$ python helium/checks/w3c/he_a3_own.py 6 12 16
+omega_psi 6  E -2.17522931701304  monomials per group [483, 483]  contractions check 8.9e-16  (setup 2.9 s)
+  exact: ||X||^2/N 4.64069742786985  <Y|v>/N 7.12390033614235
+  quadrature n 12 (3534156 points, 39.9 s): norm / exact - 1 -4.4e-15;  ||X||^2/N 4.64069742786960 (-2.5e-13)  <Y|v>/N 7.12390033614141 (-9.4e-13)
+    A3(psi) -49.767856307402  (T part -43.169048631166, W part -6.598807676236)
+  quadrature n 16 (8382736 points, 69.3 s): norm / exact - 1 -2.2e-16;  ||X||^2/N 4.64069742786982 (-3.6e-14)  <Y|v>/N 7.12390033614234 (-5.3e-15)
+    A3(psi) -49.767856307402  (T part -43.169048631166, W part -6.598807676236)
+seconds 112.0

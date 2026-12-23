@@ -4178,6 +4178,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Computed the integrand on two steep bases that reach further (exponents up to 10 240 and 20 480), out to k ≈ 10⁶ (`he_pl3_reach.py`), and at a second size of the trial function ψ.
   - Fitted A₃ and the next constant D₃ to those rows, with the paper's B₃ and C₃ fixed, then with B₃ free (`he_pl3_tail.py`).
   - Evaluated the paper's A₃ formula in full: the three terms run 17 could not do, by H3's numerical integration, checked against exact values (`he_a3_printed.py`). Then tested the formula where the answer is known exactly: two electrons that do not interact.
+  - Then computed ψ's own A₃ directly, by the same numerical integration, from the functions themselves rather than from the rows (`he_a3_own.py`).
   - Formed no integral over k and no value of E_L3.
 - Found: (estimates, except the exact checks)
   - **The paper's A₃ formula has its factor 1/10 in the wrong place.** For two non-interacting electrons in 1s2s, A₃ is exactly −54.6. The formula gives that (to 10⁻¹²) only if the 1/10 multiplies its six two-electron terms and not its two one-electron terms. As printed it gives −5.0; with no 1/10 at all, −50.3. Run 2 found the factor 10 for one electron; this locates it.
@@ -4185,9 +4186,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **How far the steep functions reach matters, regularly.** Each doubling of the steepest exponent halves the change in the basis's A₃ (−0.0099, then −0.0050). Extrapolated, −49.772, near the fits.
   - **The paper's B₃ holds for helium.** Fitted freely, it comes out within 5 × 10⁻⁴ of the formula.
   - D₃ ≈ 1 180 to 1 190, a first estimate. Comparing it with the paper's D₃ will settle NOTES.md section 12's open question.
-  - For the E_L3 rule, A₃ must be ψ's own value to about 10⁻⁷, since its error is multiplied by k ≈ 10⁴. Fits give 10⁻⁴, so an exact route is needed.
-  - Tests: the fast set passed (1 185 passed, 6 skipped, in four shards, without the lead's test files; about 11 minutes). The new `tests/test_w3c_a3_printed.py` (4 tests, about 30 s, marked slow) passed in full.
+  - **ψ's own A₃, computed directly: −49.774 772 (ω_ψ = 5) and −49.767 856 (ω_ψ = 6)**, the same to 10⁻¹² at two integration orders. This is the number the E_L3 rule must subtract, to about 10⁻⁷, since its error is multiplied by k ≈ 10⁴. The fits were 3 to 6 × 10⁻⁴ off it; the corrected paper formula 6 × 10⁻³ (ω_ψ = 5) and 3 × 10⁻⁴ (ω_ψ = 6).
+  - Tests: the fast set passed (1 185 passed, 6 skipped, in four shards, without the lead's test files; about 11 minutes). The new `tests/test_w3c_a3_printed.py` (5 tests, about 50 s, marked slow) passed in full.
   - My mistakes: (1) The slip at the start (above). (2) One status command failed: this runner's `tail` rejects `tail -3`; I reran it as `tail -n 3`. (3) My first drafts of the notes quoted the exact-limit test at the lower integration order (10⁻⁹ where the stored order gives 7 × 10⁻¹³), and two figures in the task status (the ω_ψ = 6 gap, 7 for 8 × 10⁻⁴, and B₃'s agreement, 3 for 5 × 10⁻⁴). All fixed before committing.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: ψ's own A₃ exactly, by a route whose single terms do not diverge (finite parts, or the angles first), checked against these fits. Then the paper's D₃ on ψ under section 12's two readings, against the fitted D₃. Then the rule for E_L3(2³S), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Next: D₃ fitted again with ψ's own A₃ fixed. Then the paper's D₃ on ψ under section 12's two readings, against the fitted D₃. Then the rule for E_L3(2³S), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress

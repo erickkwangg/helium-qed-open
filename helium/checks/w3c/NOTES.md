@@ -2015,8 +2015,8 @@ the code checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said otherwise
 Run 18 is blind to the lead (section 0). Code `he_pl3_reach.py` (the subtracted rows on ladders of longer reach),
 `he_pl3_tail.py` (fits of A₃ and D₃ to them) and `he_a3_printed.py` (appendix C's printed A₃, all eight terms, by task
 H3's double-precision quadrature, and an exact limit that fixes how to read it); outputs `he_pl3_reach_output.txt`,
-`he_pl3_tail_output.txt`, `he_a3_printed_output.txt`; test `tests/test_w3c_a3_printed.py` (4 tests, about 30 s, marked
-slow). Every number is an estimate except the exact checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said
+`he_pl3_tail_output.txt`, `he_a3_printed_output.txt`; test `tests/test_w3c_a3_printed.py` (5 tests with the last
+item's, about 50 s, marked slow). Every number is an estimate except the exact checks. ψ is he_pl2's 2³S function at ω_ψ = 5 unless said
 otherwise; the bases are ω_D = ω_P = 5.
 
 - **CI first.** The failure reported for 4913308 (`tests/test_w3c_el2_value.py`, six stored bases and the re-run) is the
@@ -2096,3 +2096,25 @@ otherwise; the bases are ω_D = ω_P = 5.
   pairing with (H − E)Y must be taken as a whole. The B₃ of ψ (1 + ρ) is supported by the rows to 5 × 10⁻⁴; C₃ is
   fixed with it. D₃ ≈ 1 180 to 1 190 is a first estimate; appendix C's D₃ (source lines 1105 to 1123) on ψ under section
   12's two readings, against it, is the next check, and it settles that question.
+- **ψ's own A₃ directly, done later in the run** (`he_a3_own.py`, output `he_a3_own_output.txt`, the fifth test). The
+  route of the item above, by H3's rule instead of finite parts: (H − E)X, (H − E)Y and (H − E)v as exact function dicts
+  (de.py's couplings K_bc and po.py's identity applied to ψ's channel functions), evaluated in double precision at the
+  rule's points; ‖(H − E)X‖² = Σ C_cd a_c a_d is then an absolutely convergent integral of a positive function (about
+  1/r₁² at the nucleus), and the pairing ⟨(H − E)Y|(H − E)v⟩ is formed point by point. Both are symmetric under 1 ↔ 2 and
+  singular at both nuclei, while the rule resolves only electron 1's, so they are taken as 2⟨χ …⟩ with (i)'s partition
+  χ = r₂⁴/(r₁⁴ + r₂⁴). Checks: ‖X‖² and ⟨Y|v⟩ by the same points meet he_pl3's exact values to 9 × 10⁻¹⁶ and 2 × 10⁻¹⁴
+  (order 16); the closed-form contractions meet de.CONTRACTIONS to 9 × 10⁻¹⁶. Without the partition the result creeps
+  with the order (−49.772 6, −49.773 8, −49.774 2 at orders 8, 12, 16); with it, orders 12 and 16 agree to 10⁻¹²:
+
+  | ω_ψ | A₃(ψ) | T part | W part | fits (he_pl3_tail) | corrected printed | basis densex |
+  |---|---|---|---|---|---|---|
+  | 5 | −49.774 771 862 | −43.170 379 598 | −6.604 392 265 | −49.774 14 to −49.774 21 | −49.769 011 | −49.767 387 |
+  | 6 | −49.767 856 307 | −43.169 048 631 | −6.598 807 676 | −49.767 54 to −49.767 34 | −49.768 194 | −49.760 977 |
+
+  The T part lies beyond the basis's (−43.165 741 at ω_ψ = 5), as the bound requires, and 5 × 10⁻⁴ beyond the
+  reach-extrapolated −43.169 87, which is about the density step run 17 saw. The fits sit 6 × 10⁻⁴ (ω_ψ = 5) and 3 to
+  5 × 10⁻⁴ (ω_ψ = 6) above A₃(ψ): flat in the window, but biased by that much, presumably by the truncated series or the
+  rows' basis error above 10⁴. The corrected printed formula is 5.8 × 10⁻³ above A₃(ψ) at ω_ψ = 5 and 3.4 × 10⁻⁴ below it
+  at ω_ψ = 6: the residual of ψ, shrinking. **So rule HE-E3 can subtract A₃(ψ) from this quadrature**: its order
+  dependence is 10⁻¹², far below the 10⁻⁷ the k integral to 10⁴ needs; it is still an estimate (double precision, not
+  interval arithmetic). With A₃(ψ) fixed, the fits of D₃ can be redone with one fewer unknown.

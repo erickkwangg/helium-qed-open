@@ -2,7 +2,8 @@
 
 helium/checks/w3c/he_a3_printed.py (the three terms run 17 left out, by H3's quadrature, and the e-e-off product test),
 he_pl3_reach.py (the subtracted rows on ladders of longer reach; its stored output) and he_pl3_tail.py (fits of A3 and
-D3 to the stored rows). About 30 to 40 s, so marked slow. No integral over k, no value of E_L3.
+D3 to the stored rows), and he_a3_own.py (psi's own A3 by quadrature). About 50 s, so marked slow. No integral over k,
+no value of E_L3.
 """
 import os
 import sys
@@ -19,7 +20,7 @@ import he_pl3_tail as TL  # noqa: E402
 
 hp = AP.hp
 
-pytestmark = pytest.mark.slow           # about 30 to 40 s
+pytestmark = pytest.mark.slow           # about 50 s
 
 REACH = os.path.join(W3C, "he_pl3_reach_output.txt")
 
@@ -95,3 +96,50 @@ def test_tail_fit_on_stored_rows():
     assert max(vals) - min(vals) < 1e-4
     ext_limit = 2 * (-49.7673873247) - (-49.7623922493)        # 2 A3_N(densex) - A3_N(ext), the stored values
     assert abs(float(vals[0]) - ext_limit) < 4e-3
+
+
+def test_own_a3_by_quadrature():
+    """he_a3_own.py on omega_psi 5 at quadrature order 8: ||X||^2 and <Y|v> against he_pl3's exact values, psi's own A3
+    within 1e-6 of the stored order-16 value, its T part beyond the basis bound (the densex ladder's -43.165 741) and the
+    whole within 1e-3 of the fits of he_pl3_tail.py."""
+    import he_a3_own as OW
+    import he_pl3 as h3
+    from flint import fmpq
+    mp.mp.dps = hp.DPS
+    basis, xs, E = hp.solve_psi(5)
+    psi, _, _, _ = hp.psi_functions(basis, xs)
+    ch = h3.channels(psi)
+    N = hp.psi_expect(psi, {(0, 0, 0): fmpq(1)})
+    HX, HY, Hv = OW.a_channels(ch, E)
+    ev = OW.Laurent([ch["h1"], ch["h2"], ch["h3"], HX[1], HX[2], HX[3], ch["AW"], ch["BW"], HY[0], HY[1], ch["u"],
+                     ch["w"], Hv[0], Hv[1], psi])
+    assert OW.check_contractions() < 1e-13
+    r1, r2, r, w, _, _, _ = OW.hq.triangle_rule(8)
+    Ef = float(E)
+    s = dict.fromkeys(("norm", "XX", "AXAX", "AYAv"), 0.0)
+    for st in range(0, r1.size, 5000):
+        sl = slice(st, st + 5000)
+        a1, a2, a, ww = r1[sl], r2[sl], r[sl], w[sl]
+        F = ev(a1, a2, a)
+        C = {cd: OW.contraction(cd, a1, a2, a) for cd in ((1, 1), (2, 2), (3, 3), (1, 2), (1, 3), (2, 3))}
+
+        def quad(x):
+            return (C[(1, 1)] * x[1] ** 2 + C[(2, 2)] * x[2] ** 2 + C[(3, 3)] * x[3] ** 2
+                    + 2 * (C[(1, 2)] * x[1] * x[2] + C[(1, 3)] * x[1] * x[3] + C[(2, 3)] * x[2] * x[3]))
+        p = (a1 ** 2 + (a2 - a) * (a2 + a)) / 2
+        w2 = 2 * ww * a2 ** 4 / (a1 ** 4 + a2 ** 4)
+        h = {1: F[:, 0], 2: F[:, 1], 3: F[:, 2]}
+        ax = {c: Ef * h[c] - F[:, 2 + c] for c in (1, 2, 3)}
+        AY = (Ef * F[:, 6] - F[:, 8], Ef * F[:, 7] - F[:, 9])
+        Av = (Ef * F[:, 10] - F[:, 12], Ef * F[:, 11] - F[:, 13])
+        s["norm"] += (ww * F[:, 14] ** 2).sum()
+        s["XX"] += (ww * quad(h)).sum()
+        s["AXAX"] += (w2 * quad(ax)).sum()
+        s["AYAv"] += (w2 * (a1 ** 2 * AY[0] * Av[0] + p * (AY[0] * Av[1] + AY[1] * Av[0]) + a2 ** 2 * AY[1] * Av[1])).sum()
+    nq = s["norm"]
+    assert abs(s["XX"] / nq - float(h3.norm_T(ch) / N)) < 1e-6
+    t = -3 * s["AXAX"] / (10 * nq)
+    a3 = t + 2 * s["AYAv"] / (10 * nq)
+    assert abs(a3 - (-49.774771862373)) < 1e-6
+    assert t < -43.165741
+    assert abs(a3 - (-49.77414)) < 1e-3
