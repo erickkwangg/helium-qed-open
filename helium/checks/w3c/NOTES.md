@@ -2535,7 +2535,7 @@ both fast. Everything here is an estimate, not a proof.
 ## 33. Run 22: E_L1 of 2³S, groundwork: YPP18's regularized forms checked, P_L1 at k = 0, B₁ and C₁ on ψ (blind; no integral over k, no value of E_L1)
 
 Code `he_pl1_ops.py` (formulas and derivation in its docstring), output `he_pl1_ops_output.txt`, tests
-`tests/test_w3c_pl1_ops.py` (10 tests, 22 s in full; the four controls, 19 s, are marked slow). Source: YPP18 v3, lines
+`tests/test_w3c_pl1_ops.py` (11 tests, 22 s in full; the four controls, 19 s, are marked slow). Source: YPP18 v3, lines
 205 to 249 (E_L1: `eqL12`, `H4`, `eq:PL1`, `eqL1`), 352 to 404 (`eq:HA`, P_pwf, P_ver) and 645 to 768 (appendix A).
 Values on ψ are estimates on finite bases; the identities are exact symbolic checks.
 
@@ -2570,7 +2570,9 @@ Values on ψ are estimates on finite bases; the identities are exact symbolic ch
   |---|---|---|---|---|---|---|
   | P_L1(0) on ψ | −6.001 289 | −5.976 813 | −5.974 622 | −5.974 476 | −5.974 469 | −5.974 469 |
 
-  The steps from ω_ψ = 5 shrink by about 20 each: +1.5 × 10⁻⁴, +6.7 × 10⁻⁶, +3.8 × 10⁻⁷. At ω_ψ = 8 the p⁴ part is
+  The steps from ω_ψ = 5 shrink by about 20 each: +1.5 × 10⁻⁴, +6.7 × 10⁻⁶, +3.8 × 10⁻⁷. They are exactly the
+  negatives of run 5's identity for P_L2(0) = +½⟨[R^a, [R^a, H⁽⁴⁾]]⟩ on the same ψ (section 13; `he_pl2_output.txt`,
+  to all 16 printed digits, a test), as the derivation says: P_L1(0) = −P_L2(0). At ω_ψ = 8 the p⁴ part is
   −5.438 073 and the Breit part −0.536 396. So the rows of a later rule must give P_L1(0) = −5.974 469 to about 10⁻⁶ on
   ψ of ω_ψ = 7 or 8. That tests δψ_A, the two forms and their assembly together, at k = 0.
 - **B₁ and C₁ as printed** (appendix A): B₁ = √2 Z²⟨π[δ³(r₁) + δ³(r₂)]⟩ = 46.929 48 and C₁ = Z³⟨…⟩ = 66.368 30 at

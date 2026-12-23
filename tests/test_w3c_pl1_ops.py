@@ -65,3 +65,14 @@ def test_k0_target_settles():
     v = {om: _stored(om) for om in (6, 7, 8)}
     assert abs(v[7]["PL1_0"] - v[6]["PL1_0"]) < 1e-5 and abs(v[8]["PL1_0"] - v[7]["PL1_0"]) < 1e-6
     assert abs(v[8]["virial"] - 1) < 1e-7
+
+
+def test_k0_is_minus_run5_pl2_identity():
+    """P_L1(0) = -(1/2)<[R,[R,H4]]> and run 5's P_L2(0) = +(1/2)<[R,[R,H4]]> (he_pl2_output.txt, 'identity') are
+    opposite on the same psi, at omega_psi = 3 to 7."""
+    text = open(os.path.join(W3C, "he_pl2_output.txt"), encoding="utf-8").read()
+    ident = {int(m.group(1)): float(m.group(2)) for m in
+             re.finditer(r"omega_psi (\d) omega \d N \d+.*?\nP\(0\): identity (\S+)", text)}
+    assert set(ident) >= {3, 4, 5, 6, 7}
+    for om in (3, 4, 5, 6, 7):
+        assert abs(_stored(om)["PL1_0"] + ident[om]) < 1e-13
