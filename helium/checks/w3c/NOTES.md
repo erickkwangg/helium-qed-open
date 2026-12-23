@@ -2580,12 +2580,12 @@ Values on ψ are estimates on finite bases; the identities are exact symbolic ch
   c_n = ⟨F_n|P(Q − ⟨Q⟩)ψ⟩ on the ³Pᵒ basis. For any f(r₁, r₂, r), (∇₁ + ∇₂)f = x₁f₁/r₁ + x₂f₂/r₂, so with f = Qψ
   the vector has the form of R3c's b and the same formula. Its integrals bring r₁⁻², r₂⁻² and pairs
   (r₁² − r²)/r₂³; these go through he_d2.py's radial route (r₂⁻³ relabelled to r₁⁻³ first). Two checks, on ψ's pair in
-  both orders at ω_ψ = ω = 1 and 2 (N = 8 and 20): with Q → 1 the route gives R3c's exact b to 3 × 10⁻³⁹; and at k = 0
-  the vector, contracted with the exact coefficients of Rψ, meets the closed form 2⟨(Q − ⟨Q⟩)ψ|R·∇ψ⟩/N to
+  both orders at ω_ψ = ω = 1, 2 and 3 (N = 8, 20 and 40): with Q → 1 the route gives R3c's exact b to 4 × 10⁻³⁸; and at
+  k = 0 the vector, contracted with the exact coefficients of Rψ, meets the closed form 2⟨(Q − ⟨Q⟩)ψ|R·∇ψ⟩/N to
   6 × 10⁻³⁹ (an integration by parts that tests every new integral). On these small ψ the k = 0 value of this term is
-  −1.160 and −1.104, and A₁'s Q term, 2⟨(Q − ⟨Q⟩)ψ|P²ψ⟩/N, is −18.31 and −16.21: estimates on ψ far from
-  converged, printed only as checks. The route is slow (260 s at ω = 2): the radial integrals run at 40 digits one
-  monomial at a time. Larger bases need a faster route for the r₁⁻² and r₂⁻² integrals.
+  −1.160, −1.104 and −1.092, and A₁'s Q term, 2⟨(Q − ⟨Q⟩)ψ|P²ψ⟩/N, is −18.31, −16.21 and −16.46: estimates on ψ far
+  from converged, printed only as checks. The route is slow (260 s at ω = 2, 501 s at ω = 3): the radial integrals
+  run at 40 digits one monomial at a time. Larger bases need a faster route for the r₁⁻² and r₂⁻² integrals.
 - **B₁ and C₁ as printed** (appendix A): B₁ = √2 Z²⟨π[δ³(r₁) + δ³(r₂)]⟩ = 46.929 48 and C₁ = Z³⟨…⟩ = 66.368 30 at
   ω_ψ = 8, from d₀ = ⟨4πδ³(r₁)⟩ = 16.592 08. d₀ is he_d2.py's at ω_ψ = 5 (to 10⁻¹²) and is settled to 10⁻⁵ from
   ω_ψ = 6. For P_L2 and P_L3 the rows followed ψ's own constants, not the printed ones (sections 15, 28 to 30). For P_L1
