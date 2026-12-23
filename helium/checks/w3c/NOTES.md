@@ -552,7 +552,8 @@ unchanged since the push, and its value pushed in 8881877 (05:56:07) before the 
   electron are right too. What it does not test: any two-electron term, and W3.
 - **PYP21's own formula for the row, read after the comparison** (section "Results", the unnumbered `align` after "as
   follows", source lines 683 to 685): E_L(He⁺, 1S) = (Z⁶/π){β + (5/3 + 22/3 ln 2) ln[Λ/(Zα)²] − ln²[Λ/(Zα)²]}, with
-  Λ → α² and β = β₁ + β₂ + β₃. With ln[Λ/(Zα)²] = −2 ln Z, its log terms are exactly those of the law: Σ p_i 2c_i = −4/π
+  Λ → α² and β = β₁ + β₂ + β₃ (typed by run 4 from the source; not yet re-typed by a second task, so unchecked under
+  CLAUDE.md's "Sources"). With ln[Λ/(Zα)²] = −2 ln Z, its log terms are exactly those of the law: Σ p_i 2c_i = −4/π
   and d₁ + 2d₂ + d₃ = 5/2 + 11 ln 2 (SymPy, test). **This holds only with D₁ and D₃ projected onto L = 0, as sections 6
   and 9 read them from the integrands. The plain readings would change the ln Z coefficient by −(4/3π)(1/2 + 3/5), which
   is −20.7 in E_L(He⁺).** So PYP21's hydrogenic formula, which does not use YPP18's appendices, supports the
