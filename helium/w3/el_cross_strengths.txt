@@ -1,0 +1,33 @@
+W3 step 6 (run 30), EXPLORATORY: the strength of the logarithm of the cross part of E_L in Table 4's
+operators (N2's P-042 and P-043 with H3's values), beside the same by quadrature. A reading of stored
+numbers; no value of E_L. YPP18's normalisation; c_2 = 4/(3 pi), c_3 = 2/(3 pi).
+
+2^3S:   Q3 = 4.648724407   Q10 = 0.026566783   Q18 = 0.011331123   Q62 = -0.017687950
+   strength                              operators (u)                 quadrature      difference
+   K term, all:   -(2Z/3)Q3 - (Z/2)Q62    -6.180611259 (1.2e-08)   -6.180611185   +7.3e-08
+   K term, cross: ... - Q10               -6.207178042 (1.2e-08)   -6.207177968   +7.3e-08
+   K term, direct: + Q10                  +0.026566783 (2.4e-10)   +0.026566783   +3.3e-10
+   E_L3, cross, Z part (P-043)            -1.236233418 (1.9e-08)   (not computed by quadrature)
+   the frozen-core strength -(2Z/3)Q3 = -6.198299209; D_K2 differs from it by -(Z/2)Q62 = +0.017687950 (-0.285 %)
+   coefficient of the logarithm (c_i D_i):        the atom        RV5's model (Z Q3 only)
+      K term of P_L2, cross                        -2.634408       -2.630640   (10/11)
+      E_L3, cross, Z part                          -0.262337       -0.263064   (1/11)
+      one-electron current of P_L2, cross          +0.007410       +0.000000   (run 29, by quadrature; no Z-dependent operator)
+      sum                                          -2.889335       -2.893704   (the atom / the model - 1 = -0.15 %)
+
+2^3P:   Q3 = 4.349766208   Q10 = 0.043348159   Q18 = 0.030283537   Q62 = -0.051695592
+   strength                              operators (u)                 quadrature      difference
+   K term, all:   -(2Z/3)Q3 - (Z/2)Q62    -5.747992685 (4.2e-07)   -5.747995285   -2.6e-06
+   K term, cross: ... - Q10               -5.791340844 (4.3e-07)   (not computed)
+   K term, direct: + Q10                  +0.043348159 (9.9e-09)   (not computed)
+   E_L3, cross, Z part (P-043)            -1.157856700 (4.2e-07)   (not computed by quadrature)
+   the frozen-core strength -(2Z/3)Q3 = -5.799688278; D_K2 differs from it by -(Z/2)Q62 = +0.051695592 (-0.891 %)
+   coefficient of the logarithm (c_i D_i):        the atom        RV5's model (Z Q3 only)
+      K term of P_L2, cross                        -2.457921       -2.461464   (10/11)
+      E_L3, cross, Z part                          -0.245705       -0.246146   (1/11)
+      sum                                          -2.703626       -2.707611   (the atom / the model - 1 = -0.15 %)
+
+Not included: the Z-independent electron-electron terms of D_3,cross (YPP18's T_5 to T_7; 5 % of the Z part at
+leading order in 1/Z, P-045); E_L1's cross part (no Z-dependent operator, P-042 (b); its electron-electron Breit
+term has -Q6T/2 at leading order, P-044); and, for 2^3P, the one-electron current's cross strength. So each sum is
+that of the pieces listed. No mean logarithm: these are strengths only.

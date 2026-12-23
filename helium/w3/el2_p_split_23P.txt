@@ -40,3 +40,5 @@ cross part for 2^3P (rv5_overlap_output.txt), whose K part is 10/11 of it for a 
 the large-k form on W10: k [k P_K - A_K] (it must tend to D_K2 = -5.7480 with no B/sqrt(k) term):
    10: -2.002  30: -2.896  100: -3.781  300: -4.423  1000: -4.931  3000: -5.244  10000: -5.474  30000: -5.640  100000: -5.881
    sqrt(k) times the distance from D_K2: 11.8  15.6  19.7  22.9  25.8  27.6  27.4  18.6  -42.2
+   the same with the row's own A_K,N and D_K,N (the row's closure misses A_K by -3.2e-06, and k times that takes over above 1e4):
+   sqrt(k) times the distance from D_K,N: 11.8  15.6  19.6  22.9  25.8  27.8  29.3  30.2  30.5

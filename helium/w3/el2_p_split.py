@@ -344,6 +344,14 @@ def read(args):
         L += ["", f"the large-k form on W10: k [k P_K - A_K] (it must tend to D_K2 = {d10['D_K2']:.4f} with no B/sqrt(k) term):",
               "   " + "  ".join(f"{k:g}: {v:.3f}" for k, v in zip(ks, tail)),
               "   sqrt(k) times the distance from D_K2: " + "  ".join(f"{math.sqrt(k) * (v - d10['D_K2']):.1f}" for k, v in zip(ks, tail))]
+        # ADDED AFTER THE ROWS WERE SEEN (a reading; it forms no value): the row's closure misses A_K by a few parts
+        # in 1e6, and k times that takes over above k = 1e4; with the row's own A_K,N and D_K,N the same law is read
+        # to the top of the table.
+        own = [k * (v - s10["A_K_N"]) for k, v in zip(ks, kp)]
+        out["large_k"]["own_sums"] = own
+        L += ["   the same with the row's own A_K,N and D_K,N (the row's closure misses A_K by "
+              f"{s10['A_K_N'] / d10['A_K'] - 1:+.1e}, and k times that takes over above 1e4):",
+              "   sqrt(k) times the distance from D_K,N: " + "  ".join(f"{math.sqrt(k) * (v - s10['D_K_N']):.1f}" for k, v in zip(ks, own))]
     else:
         L += ["", "NO VALUE: " + "; ".join(res["why"])]
     text = "\n".join(L) + "\n"
