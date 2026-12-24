@@ -1,10 +1,11 @@
-"""W3c run 35: how the k integral passes the 2³S pole of 2³P (pole_prescription.py, hyd_pole.py, he_2p_pole.py;
-NOTES.md section 48).
+"""W3c run 35: how the k integral passes the 2³S pole of 2³P (pole_prescription.py, hyd_pole.py, he_2p_pole.py,
+he_2p_s_residue.py; NOTES.md section 48).
 
 Fast: the SymPy identities (principal value for the simple pole, Hadamard's finite part, which is minus the
 derivative of the principal value, for the double pole), the stored outputs, and the one-electron model on a small
 basis: the deflated solves with PV + FP against the pseudostates differentiated by Richardson differences; the pole's
-position on the shared 2³S and 2³P states at small basis sizes.
+position on the shared 2³S and 2³P states at small basis sizes; R3c's po.py against the shared pstate.py (exact
+matrices), and the pole's residue in the velocity and length forms at omega 4.
 """
 import os
 import sys
@@ -16,6 +17,7 @@ W3C = os.path.join(ROOT, "helium", "checks", "w3c")
 sys.path.insert(0, W3C)
 
 import he_2p_pole  # noqa: E402
+import he_2p_s_residue  # noqa: E402
 import hyd_pole  # noqa: E402
 import pole_prescription  # noqa: E402
 
@@ -65,3 +67,13 @@ def test_pole_position_rows_reproduce_the_stored_output():
         line = next(l for l in text.splitlines() if l.startswith(f"omega {om}:"))
         assert f"w = {w.str(15)}" in line
         assert w > 0.04 and w < 0.043  # 2³S below 2³P: the pole lies inside the k integral
+
+
+def test_po_conventions_and_the_residue_at_omega_4():
+    (n, ds, dh), rows = he_2p_s_residue.main(omegas=(4,))
+    assert n == 20 and ds == 0 and dh == 0  # S_po = 6 S_pstate, H_po = 6 H_pstate exactly
+    r = rows[0]
+    assert abs(r["rel"]) < 3e-3  # V + k0 L -> 0: the velocity source and the length element agree as the states converge
+    text = open(os.path.join(W3C, "he_2p_s_residue_output.txt"), encoding="utf-8").read()
+    assert f"c^2 = |<2³S|P_z|2³P_z>|^2 = {r['c2'].str(12)}" in text
+    assert f"(V + k0 L)/V = {r['rel'].str(3)}" in text

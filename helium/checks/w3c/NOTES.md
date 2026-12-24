@@ -3895,7 +3895,8 @@ output `he_el_omega8_output.txt` (the diagnostic, then its `fp` mode); rows `he_
 ## 48. Run 35: the 2³S pole of 2³P: the prescription derived in code, and tested on a one-electron model (blind; no helium number)
 
 Code `pole_prescription.py` (SymPy; output `pole_prescription_output.txt`), `hyd_pole.py` (mpmath; output
-`hyd_pole_output.txt`) and `he_2p_pole.py` (output `he_2p_pole_output.txt`). Test `tests/test_w3c_pole.py` (5 tests, 8 s).
+`hyd_pole_output.txt`), `he_2p_pole.py` and `he_2p_s_residue.py` (outputs `he_2p_pole_output.txt`,
+`he_2p_s_residue_output.txt`). Test `tests/test_w3c_pole.py` (6 tests, 9 s).
 Section 2's point "2³P and the lower 2³S" asked for this before any 2³P row. Here k₀ is the pole's position (section 2's
 name); ω stays a basis size. A model and one electron only; no QED number for helium, no integral of helium rows.
 
@@ -3953,9 +3954,19 @@ name); ω stays a basis size. A model and one electron only; no QED number for h
 - **What 2³P needs next** (an inventory from the names and heads seen in this run).
   - The 2³P state itself: the shared `helium/wavefunctions/states.py`, `solve_state("2^3P", ω)` (task H3; `pstate.py`'s
     basis Φ_m = r1_m φ − r2_m φ̃, exponent pairs (3/5, 2) and (5/2, 5/2)).
-  - The ³S channel: the shared triplet S basis (`solver.py`), whose lowest state is the pole state. Its source ⟨χ_j|P|Ψ⟩
-    may come from R3c's `po.b_vector`, which gives the reverse element ⟨F(³Pᵒ)|∇ψ_S⟩. Since ∇ is anti-Hermitian the sign
-    flips. Also, po.py sums over the three components, while section 2's channel weights refer to YPP18's norms. Both
-    points are to be fixed in code, not assumed.
+  - The ³S channel: the shared triplet S basis (`solver.py`), whose lowest state is the pole state. Its source
+    ⟨χ_j|∇|Ψ⟩ can come from R3c's `po.b_vector`, which gives the reverse element ⟨F(³Pᵒ)|∇ψ_S⟩: with real functions and
+    ∇ anti-Hermitian, ⟨χ_j|∇|Ψ⟩ = −Σ_k x_k b_k(χ_j). `he_2p_s_residue.py` checks that route before any row uses it:
+    - po.py's functions F_k are the shared pstate.py functions: S_po = 6 S_pstate and H_po = 6 H_pstate exactly on the 2³P
+      basis at ω = 2 (20 functions). po.py sums over the three components and drops π²; pstate.py takes one component and
+      drops 2π².
+    - For eigenstates ⟨Ψ|∇|ψ_S⟩ = −k₀⟨Ψ|R|ψ_S⟩ (R = r1 + r2). The velocity element V from `po.b_vector` and the length
+      element L (po.py's overlap identity) on the shared states give (V + k₀L)/V = 2.4 × 10⁻³, 3.8 × 10⁻⁴, 9.3 × 10⁻⁵,
+      3.6 × 10⁻⁵, 1.1 × 10⁻⁵ and 4.4 × 10⁻⁶ for ω = 4 to 9. So the source, its signs and the states agree.
+    - The pole's residue in P(k): c² = |⟨2³S|P_z|2³P_z⟩|² = 0.011 338 48 at ω = 9 (normalized states, one component; steps
+      −5.8 × 10⁻⁷ and −1.6 × 10⁻⁷ from ω = 7). The oscillator strength in the length and velocity forms, printed as an
+      internal check only, differs by 4.7 × 10⁻⁶ at ω = 9 (f_L's last steps −5.9 × 10⁻⁷ and −2.0 × 10⁻⁷). No published
+      value is compared.
+    - Still open: section 2's channel weights (1/3, 1/2, 1/4 of YPP18's norms) against these per-component elements.
   - New: the ³Pᵉ and ³Dᵉ bases with their matrices and sources, and P_L3's ³Pᵒ, ³Dᵒ, ³Fᵒ channels (YPP18 equation `30`,
     to be read before coding, including how 2³P's own ³Pᵒ term enters).
