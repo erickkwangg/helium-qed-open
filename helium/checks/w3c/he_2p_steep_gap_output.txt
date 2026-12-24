@@ -1,0 +1,49 @@
+# python helium/checks/w3c/he_2p_steep_gap.py   (W3c run 39, after its trial was appended)
+he_2p_dj_rows_output.txt: python helium/checks/w3c/he_2p_dj.py rows OMEGA, OMEGA = 3, 4, 5, 6   (W3c run 37; arb at 384 bits, d at 40 digits; midpoints carry the digits, the radii come from E's)
+  omega 3: A_2 = 40.22944890486026305; A_2 - basis limit = 14.337989
+    A_2 - k P_L2(k): k = 10: 25.3441, k = 100: 16.4301, k = 1000: 14.5713, k = 10000: 14.3616
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 460.8, k = 10000: 1436.2
+he_2p_dj_rows_output.txt: python helium/checks/w3c/he_2p_dj.py rows OMEGA, OMEGA = 3, 4, 5, 6   (W3c run 37; arb at 384 bits, d at 40 digits; midpoints carry the digits, the radii come from E's)
+  omega 4: A_2 = 40.259306987911007513; A_2 - basis limit = 12.136622
+    A_2 - k P_L2(k): k = 10: 25.2201, k = 100: 14.9734, k = 1000: 12.4665, k = 10000: 12.1702
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 394.2, k = 10000: 1217.0
+he_2p_dj_rows_output.txt: python helium/checks/w3c/he_2p_dj.py rows OMEGA, OMEGA = 3, 4, 5, 6   (W3c run 37; arb at 384 bits, d at 40 digits; midpoints carry the digits, the radii come from E's)
+  omega 5: A_2 = 40.251298953999649899; A_2 - basis limit = 10.433445
+    A_2 - k P_L2(k): k = 10: 25.1614, k = 100: 14.0143, k = 1000: 10.8697, k = 10000: 10.4781
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 343.7, k = 10000: 1047.8
+he_2p_dj_rows_output.txt: python helium/checks/w3c/he_2p_dj.py rows OMEGA, OMEGA = 3, 4, 5, 6   (W3c run 37; arb at 384 bits, d at 40 digits; midpoints carry the digits, the radii come from E's)
+  omega 6: A_2 = 40.253716528222167235; A_2 - basis limit = 9.109270
+    A_2 - k P_L2(k): k = 10: 25.1474, k = 100: 13.4077, k = 1000: 9.6599, k = 10000: 9.1661
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 305.5, k = 10000: 916.6
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 4 10,40,160,640,2560   (W3c run 38; a trial outside any rule)
+  omega 4: A_2 = 40.259306987911007513; A_2 - basis limit = 0.142740
+    A_2 - k P_L2(k): k = 10: 25.1463, k = 100: 12.3601, k = 1000: 4.8528, k = 10000: 1.7100
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 153.5, k = 10000: 171.0
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 4 10,40,160,640,2560,10240 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 4: A_2 = 40.259306987911007513; A_2 - basis limit = 0.098716
+    A_2 - k P_L2(k): k = 10: 25.1463, k = 100: 12.3600, k = 1000: 4.8525, k = 10000: 1.7087, k = 100000: 0.5887, k = 1000000: 0.2189
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 153.4, k = 10000: 170.9, k = 100000: 186.2, k = 1000000: 218.9
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 3 10,40,160,640,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 3: A_2 = 40.22944890486026305; A_2 - basis limit = 0.220015
+    A_2 - k P_L2(k): k = 10: 25.1215, k = 100: 12.3498, k = 1000: 4.8619, k = 10000: 1.7310, k = 100000: 0.6215, k = 1000000: 0.2665
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 153.7, k = 10000: 173.1, k = 100000: 196.5, k = 1000000: 266.5
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 3 10,20,40,80,160,320,640,1280,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 3: A_2 = 40.22944890486026305; A_2 - basis limit = 0.082931
+    A_2 - k P_L2(k): k = 10: 25.1162, k = 100: 12.3308, k = 1000: 4.8248, k = 10000: 1.6803, k = 100000: 0.5582, k = 1000000: 0.1893
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 152.6, k = 10000: 168.0, k = 100000: 176.5, k = 1000000: 189.3
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 5 10,40,160,640,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 5: A_2 = 40.251298953999649899; A_2 - basis limit = 0.113537
+    A_2 - k P_L2(k): k = 10: 25.1373, k = 100: 12.3484, k = 1000: 4.8409, k = 10000: 1.6982, k = 100000: 0.5799, k = 1000000: 0.2154
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 153.1, k = 10000: 169.8, k = 100000: 183.4, k = 1000000: 215.4
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 3 10,40,160,640,2560,10240,40960 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 3: A_2 = 40.22944890486026305; A_2 - basis limit = 0.137883
+    A_2 - k P_L2(k): k = 10: 25.1215, k = 100: 12.3497, k = 1000: 4.8613, k = 10000: 1.7288, k = 100000: 0.6148, k = 1000000: 0.2468
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 153.7, k = 10000: 172.9, k = 100000: 194.4, k = 1000000: 246.8
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 4 10,20,40,80,160,320,640,1280,2560   (W3c run 38; a trial outside any rule)
+  omega 4: A_2 = 40.259306987911007513; A_2 - basis limit = 0.043519
+    A_2 - k P_L2(k): k = 10: 25.1450, k = 100: 12.3517, k = 1000: 4.8326, k = 10000: 1.6797
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 152.8, k = 10000: 168.0
+he_2p_dj_steep_output.txt: python helium/checks/w3c/he_2p_dj.py rows 3 10,15,20,30,40,60,80,120,160,240,320,480,640,960,1280,1920,2560 100000,1000000   (W3c run 39; a trial outside any rule)
+  omega 3: A_2 = 40.22944890486026305; A_2 - basis limit = 0.027524
+    A_2 - k P_L2(k): k = 10: 25.1152, k = 100: 12.3298, k = 1000: 4.8239, k = 10000: 1.6789, k = 100000: 0.5555, k = 1000000: 0.1824
+    sqrt(k) (A_2 - k P_L2(k)): k = 1000: 152.5, k = 10000: 167.9, k = 100000: 175.7, k = 1000000: 182.4

@@ -36,6 +36,8 @@ exact route evaluates the state at r1 = 0; this one integrates its gradient over
 Run:  python helium/checks/w3c/he_2p_b2.py [OMEGA ...]    (default 2 to 8; output he_2p_b2_output.txt)
       python helium/checks/w3c/he_2p_b2.py reading         (the stored rows of he_2p_dj_steep_output.txt against A_2, B, C;
                                                              output he_2p_b2_reading_output.txt)
+      python helium/checks/w3c/he_2p_b2.py diff I J        (k P_L2 of trial J minus trial I of he_2p_dj_steep_output.txt;
+                                                             appended to he_2p_b2_reading_output.txt)
       python helium/checks/w3c/he_2p_b2.py impact          (B_2 rho and C_2 rho carried into I_2 up to K = 1e4; appended to
                                                              he_2p_b2_output.txt)
 """
@@ -262,8 +264,22 @@ def impact(omegas=(3, 4, 5, 6, 7, 8), K=10 ** 4):
               f" dC (ln K)^2/2 = {mp.nstr(tC, 4)}, sum {mp.nstr(tB + tC, 4)}")
 
 
+def diff(i, j):
+    """k P_L2 of trial j minus trial i (their order in he_2p_dj_steep_output.txt, from 0) at every k both have, from 10^2."""
+    mp.mp.dps = 30
+    tr = parse_trials()
+    (hi, oi, ri), (hj, oj, rj) = tr[i], tr[j]
+    print(f"# python helium/checks/w3c/he_2p_b2.py diff {i} {j}   (W3c run 39)")
+    print(f"  from: {hi}\n  to:   {hj}")
+    print("  k P_L2 (to) - k P_L2 (from): " + ", ".join(f"k = {mp.nstr(mp.mpf(k.numerator) / k.denominator, 7)}: "
+                                                        f"{mp.nstr(rj[k] - ri[k], 5)}"
+                                                        for k in sorted(set(ri) & set(rj)) if k >= 100))
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["reading"]:
+    if sys.argv[1:2] == ["diff"]:
+        diff(int(sys.argv[2]), int(sys.argv[3]))
+    elif sys.argv[1:2] == ["reading"]:
         reading()
     elif sys.argv[1:2] == ["impact"]:
         impact()

@@ -1,0 +1,73 @@
+# python helium/checks/w3c/he_2p_b2.py reading   (W3c run 39; a reading of trials outside any rule)
+# python helium/checks/w3c/he_2p_dj.py rows 4 10,40,160,640,2560   (W3c run 38; a trial outside any rule)
+  omega 4: A2 = 40.25930699, B = B2 (1 + rho) = -179.0908403, C = 126.6363477
+    k =     100.0: k P_L2 = 27.8992250706; sqrt(k)(kP - A2) = -123.60082 (B: -179.09084); D_eff = -28.281721
+    k =    1000.0: k P_L2 = 35.4064810822; sqrt(k)(kP - A2) = -153.45983 (B: -179.09084); D_eff = -64.249169
+    k =   10000.0: k P_L2 = 38.5493553389; sqrt(k)(kP - A2) = -170.99516 (B: -179.09084); D_eff = -356.79632
+    steps of D_eff per decade of k: -35.967, -292.55; a k^(-1/2) fall from the first step would make the second -11.37
+# python helium/checks/w3c/he_2p_dj.py rows 4 10,40,160,640,2560,10240 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 4: A2 = 40.25930699, B = B2 (1 + rho) = -179.0908403, C = 126.6363477
+    k =     100.0: k P_L2 = 27.8992896399; sqrt(k)(kP - A2) = -123.60017 (B: -179.09084); D_eff = -28.275264
+    k =    1000.0: k P_L2 = 35.4068442076; sqrt(k)(kP - A2) = -153.44835 (B: -179.09084); D_eff = -63.886044
+    k =   10000.0: k P_L2 = 38.5506103202; sqrt(k)(kP - A2) = -170.86967 (B: -179.09084); D_eff = -344.24651
+    k =  100000.0: k P_L2 = 39.6705653028; sqrt(k)(kP - A2) = -186.17647 (B: -179.09084); D_eff = -3698.627
+    k = 1000000.0: k P_L2 = 40.0404020385; sqrt(k)(kP - A2) = -218.90495 (B: -179.09084); D_eff = -41563.655
+    steps of D_eff per decade of k: -35.611, -280.36, -3354.4, -37865.0; a k^(-1/2) fall from the first step would make the second -11.26
+# python helium/checks/w3c/he_2p_dj.py rows 3 10,40,160,640,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 3: A2 = 40.2294489, B = B2 (1 + rho) = -178.6034304, C = 126.2916968
+    k =     100.0: k P_L2 = 27.8796084465; sqrt(k)(kP - A2) = -123.4984 (B: -178.60343); D_eff = -30.544499
+    k =    1000.0: k P_L2 = 35.3675063802; sqrt(k)(kP - A2) = -153.74812 (B: -178.60343); D_eff = -86.398281
+    k =   10000.0: k P_L2 = 38.4984666144; sqrt(k)(kP - A2) = -173.09823 (B: -178.60343); D_eff = -612.66938
+    k =  100000.0: k P_L2 = 39.6079347152; sqrt(k)(kP - A2) = -196.54004 (B: -178.60343); D_eff = -7126.0421
+    k = 1000000.0: k P_L2 = 39.9629070381; sqrt(k)(kP - A2) = -266.54187 (B: -178.60343); D_eff = -89683.221
+    steps of D_eff per decade of k: -55.854, -526.27, -6513.4, -82557.0; a k^(-1/2) fall from the first step would make the second -17.66
+# python helium/checks/w3c/he_2p_dj.py rows 3 10,20,40,80,160,320,640,1280,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 3: A2 = 40.2294489, B = B2 (1 + rho) = -178.6034304, C = 126.2916968
+    k =     100.0: k P_L2 = 27.8986891222; sqrt(k)(kP - A2) = -123.3076 (B: -178.60343); D_eff = -28.636431
+    k =    1000.0: k P_L2 = 35.4046304221; sqrt(k)(kP - A2) = -152.57416 (B: -178.60343); D_eff = -49.274239
+    k =   10000.0: k P_L2 = 38.5491881232; sqrt(k)(kP - A2) = -168.02608 (B: -178.60343); D_eff = -105.45429
+    k =  100000.0: k P_L2 = 39.6712814493; sqrt(k)(kP - A2) = -176.50805 (B: -178.60343); D_eff = -791.36866
+    k = 1000000.0: k P_L2 = 40.0401664028; sqrt(k)(kP - A2) = -189.2825 (B: -178.60343); D_eff = -12423.856
+    steps of D_eff per decade of k: -20.638, -56.18, -685.91, -11632.0; a k^(-1/2) fall from the first step would make the second -6.526
+# python helium/checks/w3c/he_2p_dj.py rows 5 10,40,160,640,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 5: A2 = 40.25129895, B = B2 (1 + rho) = -178.9313838, C = 126.5235948
+    k =     100.0: k P_L2 = 27.9028946959; sqrt(k)(kP - A2) = -123.48404 (B: -178.93138); D_eff = -28.189275
+    k =    1000.0: k P_L2 = 35.4103931651; sqrt(k)(kP - A2) = -153.08288 (B: -178.93138); D_eff = -56.592643
+    k =   10000.0: k P_L2 = 38.5531171846; sqrt(k)(kP - A2) = -169.81818 (B: -178.93138); D_eff = -254.00469
+    k =  100000.0: k P_L2 = 39.6713846305; sqrt(k)(kP - A2) = -183.38501 (B: -178.93138); D_eff = -2865.0173
+    k = 1000000.0: k P_L2 = 40.0359319721; sqrt(k)(kP - A2) = -215.36698 (B: -178.93138); D_eff = -38183.586
+    steps of D_eff per decade of k: -28.403, -197.41, -2611.0, -35319.0; a k^(-1/2) fall from the first step would make the second -8.982
+# python helium/checks/w3c/he_2p_dj.py rows 3 10,40,160,640,2560,10240,40960 100000,1000000   (W3c run 38; a trial outside any rule)
+  omega 3: A2 = 40.2294489, B = B2 (1 + rho) = -178.6034304, C = 126.2916968
+    k =     100.0: k P_L2 = 27.8797668077; sqrt(k)(kP - A2) = -123.49682 (B: -178.60343); D_eff = -30.528663
+    k =    1000.0: k P_L2 = 35.3681940652; sqrt(k)(kP - A2) = -153.72638 (B: -178.60343); D_eff = -85.710596
+    k =   10000.0: k P_L2 = 38.5006876443; sqrt(k)(kP - A2) = -172.87613 (B: -178.60343); D_eff = -590.45908
+    k =  100000.0: k P_L2 = 39.614616135; sqrt(k)(kP - A2) = -194.42719 (B: -178.60343); D_eff = -6457.9001
+    k = 1000000.0: k P_L2 = 39.9826697001; sqrt(k)(kP - A2) = -246.7792 (B: -178.60343); D_eff = -69920.559
+    steps of D_eff per decade of k: -55.182, -504.75, -5867.4, -63463.0; a k^(-1/2) fall from the first step would make the second -17.45
+# python helium/checks/w3c/he_2p_dj.py rows 4 10,20,40,80,160,320,640,1280,2560   (W3c run 38; a trial outside any rule)
+  omega 4: A2 = 40.25930699, B = B2 (1 + rho) = -179.0908403, C = 126.6363477
+    k =     100.0: k P_L2 = 27.9076297925; sqrt(k)(kP - A2) = -123.51677 (B: -179.09084); D_eff = -27.441249
+    k =    1000.0: k P_L2 = 35.4267460825; sqrt(k)(kP - A2) = -152.81899 (B: -179.09084); D_eff = -43.984169
+    k =   10000.0: k P_L2 = 38.5795738471; sqrt(k)(kP - A2) = -167.97331 (B: -179.09084); D_eff = -54.611239
+    steps of D_eff per decade of k: -16.543, -10.627; a k^(-1/2) fall from the first step would make the second -5.231
+# python helium/checks/w3c/he_2p_dj.py rows 3 10,15,20,30,40,60,80,120,160,240,320,480,640,960,1280,1920,2560 100000,1000000   (W3c run 39; a trial outside any rule)
+  omega 3: A2 = 40.2294489, B = B2 (1 + rho) = -178.6034304, C = 126.2916968
+    k =     100.0: k P_L2 = 27.8996868265; sqrt(k)(kP - A2) = -123.29762 (B: -178.60343); D_eff = -28.536661
+    k =    1000.0: k P_L2 = 35.4055928296; sqrt(k)(kP - A2) = -152.54372 (B: -178.60343); D_eff = -48.311831
+    k =   10000.0: k P_L2 = 38.5505484068; sqrt(k)(kP - A2) = -167.89005 (B: -178.60343); D_eff = -91.851457
+    k =  100000.0: k P_L2 = 39.6739449539; sqrt(k)(kP - A2) = -175.66577 (B: -178.60343); D_eff = -525.0182
+    k = 1000000.0: k P_L2 = 40.0470541025; sqrt(k)(kP - A2) = -182.3948 (B: -178.60343); D_eff = -5536.1563
+    steps of D_eff per decade of k: -19.775, -43.54, -433.17, -5011.1; a k^(-1/2) fall from the first step would make the second -6.253
+# python helium/checks/w3c/he_2p_b2.py diff 2 3   (W3c run 39)
+  from: # python helium/checks/w3c/he_2p_dj.py rows 3 10,40,160,640,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  to:   # python helium/checks/w3c/he_2p_dj.py rows 3 10,20,40,80,160,320,640,1280,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  k P_L2 (to) - k P_L2 (from): k = 100.0: 0.019081, k = 1000.0: 0.037124, k = 10000.0: 0.050722, k = 100000.0: 0.063347, k = 1000000.0: 0.077259
+# python helium/checks/w3c/he_2p_b2.py diff 3 7   (W3c run 39)
+  from: # python helium/checks/w3c/he_2p_dj.py rows 3 10,20,40,80,160,320,640,1280,2560 100000,1000000   (W3c run 38; a trial outside any rule)
+  to:   # python helium/checks/w3c/he_2p_dj.py rows 3 10,15,20,30,40,60,80,120,160,240,320,480,640,960,1280,1920,2560 100000,1000000   (W3c run 39; a trial outside any rule)
+  k P_L2 (to) - k P_L2 (from): k = 100.0: 0.0009977, k = 1000.0: 0.00096241, k = 10000.0: 0.0013603, k = 100000.0: 0.0026635, k = 1000000.0: 0.0068877
+# python helium/checks/w3c/he_2p_b2.py diff 0 6   (W3c run 39)
+  from: # python helium/checks/w3c/he_2p_dj.py rows 4 10,40,160,640,2560   (W3c run 38; a trial outside any rule)
+  to:   # python helium/checks/w3c/he_2p_dj.py rows 4 10,20,40,80,160,320,640,1280,2560   (W3c run 38; a trial outside any rule)
+  k P_L2 (to) - k P_L2 (from): k = 100.0: 0.0084047, k = 1000.0: 0.020265, k = 10000.0: 0.030219
