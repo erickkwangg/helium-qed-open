@@ -1,0 +1,12 @@
+# python helium/checks/w3c/he_im2.py   (W3c run 38; 40 digits, the U(-1, s) forms at 80; times beside other jobs)
+A =      6/5, B =        4: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 9.36e-42  (5.7 s)
+A =        5, B =        5: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 8.41e-42  (5.2 s)
+A =        4, B =      6/5: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 8.08e-42  (6.5 s)
+A =  1613/10, B =      7/5: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 9.04e-42  (37.5 s)
+A =      7/5, B =  1613/10: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 9.69e-42  (47.3 s)
+A =     2563, B =     13/5: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 7.57e-42  (50.7 s)
+A =     13/5, B =     2563: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 9.62e-42  (49.0 s)
+A =     43/2, B =    29/10: max relative |closed form - quad_I| over j in (-1, 0, 2), k = -1..7: 9.6e-42  (5.3 s)
+all pairs: 9.69e-42; U(-1, s), s = 0..13, at 80 digits: max relative |series - log form| = 1.86e-81
+mirror I(i, -2, k) through integral(): max relative difference from quad_I 9.36e-42
+timing, 63 integrals on (1613/10, 7/5): quad_I 81.3 s, closed form 0.048 s  (total 392.8 s)

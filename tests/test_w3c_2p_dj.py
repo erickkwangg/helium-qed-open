@@ -10,11 +10,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "helium", "checks", "w3c"))
 
 import he_2p_dj as dj  # noqa: E402
+import he_im2 as im2  # noqa: E402
 import he_pl2 as hp  # noqa: E402
 
 
 def _clear():
-    for f in (hp.integral, hp.quad_I, hp.contracted):
+    for f in (hp.integral, hp.quad_I, hp.contracted, im2.im2_exact, im2.im2_parts, im2.contracted):
         if hasattr(f, "cache_clear"):
             f.cache_clear()
 

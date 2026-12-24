@@ -30,6 +30,8 @@ d_L[n] = sum_ij <Xi^ij|D^i Phi^j> in two parts:
            tau . sigma = r^2 Xi0 T0 + sum of products of two of r.r1 = (Dl + r^2)/2 and r.r2 = (Dl - r^2)/2 (Dl = r1^2 - r2^2)
            times regular functions, so tau . sigma / r^3 is a sum of Dl^2/r^3, Dl/r, r and 1/r terms, each integrable term by
            term (|Dl| <= r (r1 + r2)); the integrals are he_pl2.py's (exact table, k3_exact, r2_exact, quad_I).
+  Run 38: the kinetic part's I(-2, j, k), k >= -1 (every quad_I call of d_entry, NOTES.md section 51), now comes from
+  he_im2.py's closed form (QUAD = False); QUAD = True is run 37's path. Run 37's outputs were made with QUAD = True.
 
 Checks (`main`; tests/test_w3c_2p_dj.py):
   (U) with T = grad Phi in place of D Phi, sum_ij <Xi^ij|T^ij> equals run 36's velocity source (he_2p_channels.source_matrix,
@@ -44,8 +46,9 @@ Checks (`main`; tests/test_w3c_2p_dj.py):
 
 Run:  python helium/checks/w3c/he_2p_dj.py            (the checks U, K, J; output he_2p_dj_output.txt)
       python helium/checks/w3c/he_2p_dj.py sabotage      (the checks with one piece broken on purpose; each must fail)
-      python helium/checks/w3c/he_2p_dj.py rows OMEGA [KAPPA,...]   (P_L2(k) of the shared 2³P state at a few k, the 2³S
-                                                     pole deflated; with steep pairs as in he_2p_pk.py's ladder trial)
+      python helium/checks/w3c/he_2p_dj.py rows OMEGA [KAPPA,... [K,...]]   (P_L2(k) of the shared 2³P state at a few k, the
+                                                     2³S pole deflated; with steep pairs as in he_2p_pk.py's ladder trial,
+                                                     '-' for none; K,... extra k values after KS, run 38)
       python helium/checks/w3c/he_2p_dj.py a2 OMEGA ...  (A_2 = lim k P_L2 on a complete basis, from the state itself)
 """
 import os
@@ -60,6 +63,7 @@ import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
 import he_2p_channels as hc  # noqa: E402
 import he_pl2 as hp  # noqa: E402
+import he_im2 as im2  # noqa: E402
 from pe import mono, mul  # noqa: E402
 
 Q = flint.fmpq
@@ -156,17 +160,25 @@ def _tname(key):
 
 def register_state(p_basis, x):
     """Register the state's T, L and V with he_pl2 (names dj_T0, dj_T11, ..., dj_L1, dj_L2, dj_V1, dj_V2, apart from
-    he_pl2.a_vector's L1, u, w; registering clears he_pl2's contraction cache)."""
+    he_pl2.a_vector's L1, u, w; registering clears he_pl2's contraction cache, and here he_im2's too)."""
     T, L, V = state_functions(p_basis, x)
     for key, g in T.items():
         hp.register(_tname(key), g)
     for a in (1, 2):
         hp.register(f"dj_L{a}", L[a])
         hp.register(f"dj_V{a}", V[a])
+    im2.contracted.cache_clear()
+
+
+QUAD = False      # run 38: False takes I(-2, j, k) from he_im2's closed form; True is run 37's path (he_pl2.quad_I)
 
 
 def fi(f, name, extra, e=0):
-    return hp.fast_integral(f, name, e=e, extra=extra) if f else mp.mpf(0)
+    if not f:
+        return mp.mpf(0)
+    if QUAD:
+        return hp.fast_integral(f, name, e=e, extra=extra)
+    return im2.fast_integral(f, name, e=e, extra=extra)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -399,7 +411,7 @@ def sabotage():
 KS = ("0", "1/100", "1/10", "1", "10", "100", "1000", "10000")
 
 
-def rows(omega, prec=384, steep=()):
+def rows(omega, prec=384, steep=(), ks=KS):
     """P_L2(k) = -sum_L W_L d_L^T M_L(k)^-1 b_L / N, M = H - (E - k) S, on he_2p_pk.Channels (the shared 2³P state at omega,
     channels containing its length functions). In ³S the 2³S pole is deflated as in he_2p_pk.py: with s, c = s^T b,
     b_perp = b - S s c (he_2p_pk), c_D = s^T d and d_perp = d - S s c_D,
@@ -455,7 +467,7 @@ def rows(omega, prec=384, steep=()):
         mixed = sum((hc.WEIGHTS[L] * (dd[L].transpose() * ch.data[L]["S"].solve(ll[L]))[0, 0] for L in chan),
                     flint.arb(0)) / N
         guard = flint.arb(mp.nstr(mp.mpf(5) / 4 * p2 + 2 * ir, hp.DPS)) / N
-        for name in KS:
+        for name in ks:
             k = pk.kval(name, ch.k0)
             sm = smooth_s(k) + plain("Pe", k) + plain("De", k)
             tot = AD / (ch.k0 - k) + sm
@@ -506,7 +518,8 @@ if __name__ == "__main__":
             print(f"omega {om}: A_2 = -<delta_j . P>/N = {mp.nstr(a2, 20)};  (J) on the state's own R Phi: difference / N = "
                   f"{mp.nstr(jd, 3)}  ({sec:.1f} s)", flush=True)
     elif sys.argv[1:2] == ["rows"]:
-        rows(int(sys.argv[2]), steep=tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ())
+        rows(int(sys.argv[2]), steep=tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] != "-" else (),
+             ks=KS + tuple(sys.argv[4].split(",")) if len(sys.argv) > 4 else KS)
     elif sys.argv[1:2] == ["sabotage"]:
         t = time.time()
         for key, v in sabotage().items():
