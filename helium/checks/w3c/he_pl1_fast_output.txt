@@ -1,5 +1,5 @@
 # W3c run 27: he_pl1_fast.py (H_B and Q_B of P_ver by exact accumulation per element, split into the E-independent HB0, Qm and S; checked against run 26's route; one build on halfx2 at omega 7 for every basis of rule HE-E2). Estimates on finite bases, except the checks.
-# Made on the GitHub Actions runner, 2026-12-24 02:29 to 03:07 UTC (mpmath 50 digits, sums over monomials in arb at 240 bits, solves at 320 bits; 4 cores).
+# Made on the GitHub Actions runner, 2026-12-24 02:29 to 03:15 UTC (mpmath 50 digits, sums over monomials in arb at 240 bits, solves at 320 bits; 4 cores).
 
 ## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py check   (rerun with the final code, beside the halfx2 build below; its first run, before the timing mode's fix of an fmpz exponent, gave the same numbers)
 check: psi S(7) E = -2.1752293678138104018; ³Pᵒ halfx2 at omega 7, N 1104 (240 on psi's pair)
@@ -131,3 +131,33 @@ half at omega 5 (sub-matrix of the build): psi S(5) N_psi 56; ³Pᵒ N 720; seco
   k   1000  P_ver,N = -0.001287796723916156   k P_ver,N = -1.287796723916156
   k  10000  P_ver,N = -4.488519971570862e-5   k P_ver,N = -0.4488519971570862
   (233 s for this basis)
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py solvecost half 5 5   (later in run 27; side by side with the next)
+solvecost: half at omega 5, N 720; psi S(5); po.py's H, S and b in 33 s
+  320 bits default  k      1:  13.3 s   radius  7.01e-71   difference reference   b^T x / N = 1.2279119480013324117
+  320 bits default  k  10000:  13.6 s   radius  9.33e-71   difference reference   b^T x / N = 0.00043622892268547675547
+  320 bits approx   k      1:   2.6 s   radius    (none)   difference       0.0   b^T x / N = 1.2279119480013324117
+  320 bits approx   k  10000:   2.6 s   radius    (none)   difference       0.0   b^T x / N = 0.00043622892268547675547
+  256 bits default  k      1:  11.7 s   radius  1.29e-51   difference       0.0   b^T x / N = 1.2279119480013324117
+  256 bits default  k  10000:  11.8 s   radius  1.73e-51   difference       0.0   b^T x / N = 0.00043622892268547675547
+  192 bits default  k      1:   9.7 s   radius  2.38e-32   difference  1.68e-34   b^T x / N = 1.2279119480013324117
+  192 bits default  k  10000:   9.6 s   radius  3.17e-32   difference  2.67e-34   b^T x / N = 0.00043622892268547675547
+  192 bits approx   k      1:   2.2 s   radius    (none)   difference  3.05e-35   b^T x / N = 1.2279119480013324117
+  192 bits approx   k  10000:   2.2 s   radius    (none)   difference  2.75e-34   b^T x / N = 0.00043622892268547675547
+  128 bits default  k      1: singular at this precision (7 s)
+  128 bits default  k  10000: singular at this precision (6 s)
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py solvecost halfx 5 5
+solvecost: halfx at omega 5, N 848; psi S(5); po.py's H, S and b in 49 s
+  320 bits default  k      1:  20.8 s   radius  1.61e-69   difference reference   b^T x / N = 1.2279119481772284677
+  320 bits default  k  10000:  21.3 s   radius  2.34e-69   difference reference   b^T x / N = 0.00043622892269997219150
+  320 bits approx   k      1:   4.0 s   radius    (none)   difference       0.0   b^T x / N = 1.2279119481772284677
+  320 bits approx   k  10000:   4.1 s   radius    (none)   difference       0.0   b^T x / N = 0.00043622892269997219150
+  256 bits default  k      1:  18.3 s   radius  2.97e-50   difference  8.62e-52   b^T x / N = 1.2279119481772284677
+  256 bits default  k  10000:  18.2 s   radius  4.32e-50   difference   1.2e-51   b^T x / N = 0.00043622892269997219150
+  192 bits default  k      1:  14.6 s   radius  5.48e-31   difference  2.99e-34   b^T x / N = 1.2279119481772284677
+  192 bits default  k  10000:  15.1 s   radius  7.93e-31   difference  1.26e-33   b^T x / N = 0.00043622892269997219150
+  192 bits approx   k      1:   3.4 s   radius    (none)   difference  1.73e-33   b^T x / N = 1.2279119481772284677
+  192 bits approx   k  10000:   3.4 s   radius    (none)   difference  2.38e-33   b^T x / N = 0.00043622892269997219150
+  128 bits default  k      1: singular at this precision (9 s)
+  128 bits default  k  10000: singular at this precision (10 s)

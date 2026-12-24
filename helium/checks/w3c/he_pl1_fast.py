@@ -31,6 +31,8 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py check
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py timing
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py basis LADDER OMEGA WORKERS OMEGA_PSI [OMEGA_PSI ...]
           (HB0, Qm on he_pl2_ladder.basis(OMEGA, LADDER, 4, 1, 1), then P_ver,N(k) at he_pl1_ver.KS for each psi)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py solvecost LADDER OMEGA OMEGA_PSI
+          (the cost and accuracy of the 320-bit solves against lower precisions and flint's approximate solve)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py family [WORKERS]
           (one build on halfx2 at omega 7, then P_ver,N(k) at he_pl1_ver.KS on every basis of rule HE-E2 as
           sub-matrices, psi = S(max(5, omega)); at omega 7 on half and halfx also the k = 0 guard with run 24's P_pwf,N(0))
@@ -512,8 +514,57 @@ def family_run(workers=4, jobs=FAMILY):
     return mats
 
 
+def solvecost(ladder, omega, omega_psi, ks=("1", "10000")):
+    """Cost and accuracy of the solves x = [H - (E - k) S]^-1 b that every row of P_ver,N (and of P_pwf,N and P_L2,N)
+    needs, on one basis: arb_mat.solve at 320 bits (as in he_pl1_ver.on_basis and he_pl2.PL2; certified), at 256, 192
+    and 128 bits (certified), and with algorithm="approx" (no error bound) at 320 and 192 bits. Printed: seconds, the
+    largest radius of x relative to its largest entry (certified), the largest difference from the 320-bit x relative to
+    the same (approx and lower precision), and b^T x / N."""
+    import he_pl2_ladder as hl
+    mp.mp.dps = ea.DPS
+    t0 = time.time()
+    ps = ea.PsiSide(omega_psi)
+    fb = hl.basis(omega, ladder, 4, 1, 1)
+    H, S = po.build_matrices(fb, 2, sign=-1, lam=1, upper_only=True)
+    b = po.b_vector(fb, ps.basis, ps.x)
+    n = len(fb)
+    print(f"solvecost: {ladder} at omega {omega}, N {n}; psi S({omega_psi}); po.py's H, S and b in {time.time() - t0:.0f} s",
+          flush=True)
+    ref = {}
+    for prec, alg in ((320, None), (320, "approx"), (256, None), (192, None), (192, "approx"), (128, None)):
+        flint.ctx.prec = prec
+        Ha, Sa = flint.arb_mat(H), flint.arb_mat(S)
+        ba = flint.arb_mat([[b[i]] for i in range(n)])
+        Ea = flint.arb(mp.nstr(ps.E, ea.DPS + 5))
+        Na = flint.arb(mp.nstr(ps.norm, ea.DPS + 5))
+        for kk in ks:
+            k = flint.arb(kk)
+            t = time.time()
+            try:
+                x = (Ha - (Ea - k) * Sa).solve(ba, algorithm=alg)
+            except ZeroDivisionError:
+                print(f"  {prec} bits {alg or 'default':8s} k {kk:>6s}: singular at this precision ({time.time() - t:.0f} s)",
+                      flush=True)
+                continue
+            dt = time.time() - t
+            mids = [mp.mpf(x[i, 0].mid().str(60, radius=False)) for i in range(n)]
+            big = max(abs(v) for v in mids)
+            rad = max(mp.mpf(x[i, 0].rad().str(5, radius=False)) for i in range(n)) / big
+            v = (ba.transpose() * x)[0, 0] / Na
+            if (prec, alg) == (320, None):
+                ref[kk] = mids
+                dif = "reference"
+            else:
+                dif = mp.nstr(max(abs(a - c) for a, c in zip(mids, ref[kk])) / big, 3) if kk in ref else "n/a"
+            print(f"  {prec} bits {alg or 'default':8s} k {kk:>6s}: {dt:5.1f} s   radius {mp.nstr(rad, 3) if alg is None else '(none)':>9s}"
+                  f"   difference {dif:>9s}   b^T x / N = {v.str(20, radius=False)}", flush=True)
+    flint.ctx.prec = 320
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "family":
+    if sys.argv[1] == "solvecost":
+        solvecost(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif sys.argv[1] == "family":
         family_run(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
     elif sys.argv[1] == "check":
         check()

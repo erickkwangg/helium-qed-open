@@ -3102,8 +3102,18 @@ finite bases are estimates. The checks compare two routes to the same exact quan
   for all seven bases. Rule HE-E2's grid has 36 nodes. With k = 0 and bᵀS⁻¹b, 38 solves per basis would take about
   45 minutes on N 1 104 alone and about 3.4 hours of single-core time on all seven bases (about 50 minutes on four
   cores, plus 11 for the build). So rule HE-E1's rows must share each solve between P_pwf's two parts and P_ver (they
-  use the same x = [H − (E − k)S]⁻¹b), and be split across runs or bases, or become a `needs-spark` task. A lower
-  precision or a spectral route would need its own check first.
+  use the same x = [H − (E − k)S]⁻¹b).
+- **A cheaper solve gives the same x** (`solvecost`, later in the run, on `half` and `halfx` at ω 5, N 720 and 848,
+  ψ = S(5), at k = 1 and 10⁴; two runs side by side). The certified 320-bit solve (the default, as in every row so
+  far) bounds x to 9 × 10⁻⁷¹ (N 720) and 2.3 × 10⁻⁶⁹ (N 848) of its largest entry or better, so about 26 of its 96 digits
+  go to the conditioning.
+  flint's floating-point solve at the same 320 bits (`algorithm="approx"`, no error bound) gives the same x to all 60
+  digits compared, in 2.6 and 4.0 s against 13.3 to 13.6 and 20.8 to 21.3 s: five times faster. At 256 and 192 bits
+  the certified solve is only 1.1 and 1.4 times faster and bounds x to 4 × 10⁻⁵⁰ and 8 × 10⁻³¹; at 128 bits it fails
+  (numerically singular). So rule HE-E1's rows could take the 320-bit approximate solve at every node, with the
+  certified solve at one node per basis as the check. That would cut the solves to about 40 minutes of single-core
+  time for all seven bases, and the rows to about 25 minutes on four cores with the build (P_pwf's own vectors not
+  counted). Whether to do so is the rule's choice.
 - **No integral over k.** None of the six k is a node of rule HE-E2's grid (section 22), and no rule for E_L1 exists.
 - **For the next run.** The large-k constants of P_L1 (A₁ in full, now with P_ver's part; B₁, C₁ and D₁ under both
   readings, section 33) and rule HE-E1 (bases, grid, the choice above, how the solves are shared and split), pushed
