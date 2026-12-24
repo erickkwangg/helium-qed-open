@@ -690,6 +690,28 @@ choice; it also checks that P_ver has no part of A₁ and sets the stored P_L1 r
 (section 39): no integral over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may
 read it.
 
+### Run 29 (2026-12-24, start 03:58 UTC): the same slip as runs 5 to 28, nothing of the lead's seen
+
+Run 29's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 24 to 28 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md`,
+`CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (`wc -l` only), the last 15 headings of `JOURNAL.md`
+(all W3c's), W3c's run 22 to 28 entries by line range (4259 to the end, all W3c's; the tool saved the print to a file,
+read in full, all W3c's); the names in `helium/`, `helium/checks/` and this folder, this file's line count, headings and
+section 0's runs 1 to 4, 12, 13, 23, 27 and 28; then `print_entry.py`'s head and `print_entry.py W3c` (W3c's entry only,
+saved to `/tmp` and printed by line and character range), and from there on the rule was kept. Also seen, all allowed:
+this file's sections 2, 9, 31 to 33 and 39 and `grep` lines of it for ψ's own B; parts of `he_pl1_cn.py`, `he_pl1_a.py`,
+`he_pl1_fast.py` (`rows_on`), `he_d2.py` (`own_b_ratio`), the head of `he_kgrid.py` and the function lists of
+`he_pl1_ver.py`; parts of `he_pl1_a_output.txt` and `he_pl1_cn_output.txt`; the names in `he_ea_rows/`; the head of
+`tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (file lists built without
+them, never printed), counts only.
+
+**Decision for run 29.** Blind, like runs 5 to 11 and 14 to 28. It computes P_pwf's two parts T_A and T_Q at large k,
+off the grid of any rule, on two ladders, and sets each part of P_L1 against its own large-k form (section 40): no
+integral over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3216,3 +3238,60 @@ estimates; the identities are exact symbolic checks.
   for D₁ both readings of appendix A, section 33 item 5); the offset between P_pwf's basis limit and A₁ (2.4 × 10⁻³ on
   `half`, section 35), which the tail fit must carry as rule HE-E3 carries its offset; the tail form beyond K, calibrated
   on He⁺ as for E_L2 and E_L3; the grid, and the solve (certified, or approximate with one certified check per basis).
+
+## 40. Run 29: P_pwf's two parts at large k on two ladders, and how B₁ and C₁ split among the three parts of P_L1 (blind; off-grid rows, no integral over k, no value of E_L1)
+
+Code `he_pl1_parts.py` (new), output `he_pl1_parts_output.txt`, rows `he_pl1_parts_rows/` (json), tests
+`tests/test_w3c_pl1_parts.py` (4 tests, fast). Values on finite bases are estimates; `model` is an exact SymPy
+computation, but of a model.
+
+- **Rows.** T_A,N and T_Q,N (run 24's vectors, section 35; one certified 320-bit solve per k serves both parts) at
+  k = 10², 3 × 10², 10³, …, 10⁶, none of them a node of G(12), on `half` (N 848) and `halfx` (N 976) at ω 7, ψ = S(7),
+  δψ_A on R(10; 8) + D5: 654 s and 800 s, side by side. At 10², 10³ and 10⁴ they equal run 24's stored rows to
+  5 × 10⁻¹⁵ (a test); largest arb radius 3.9 × 10⁻⁶⁰.
+- **The two ladders agree up to k = 10⁶, so the offset of the basis limits does not reach the rows.** halfx − half in
+  kT_Q,N is −2.0 × 10⁻⁹ at 10², −7.3 × 10⁻⁹ at 10⁴ and −5.0 × 10⁻⁸ at 10⁶; in kT_A,N under 2.3 × 10⁻¹¹ throughout. Yet
+  the limits k → ∞ of kT_Q,N lie 2.444 × 10⁻³ (`half`) and 6.24 × 10⁻⁴ (`halfx`) from A₁'s Q part. So the part of
+  P(Q − ⟨Q⟩)ψ that the bases miss lies far above k = 10⁶, and up to there both follow the exact T_Q (next item). Rule
+  HE-E1 needs no offset term like rule HE-E3's δ₀ for K = 10⁴ (section 39 expected one). And A₁ must be ψ's own: with
+  the basis limits A₁,N in its place, the implied D₁ runs from −173.0 at 10² to −2 579 at 10⁶ on `half` (−759 on
+  `halfx`), against −172.8 to −134.3 with ψ's A₁.
+- **Each part has its own large-k form, and the three add up to appendix A's.** Fits of R_X = kX_N − A_X =
+  B/√k + (C ln k + D)/k + (E + F ln k)/k^1.5 on `half` (A_A, A_Q: A₁'s two parts on ψ directly, run 24; P_ver from run
+  28's rows with ⟨P²⟩_N, decades only, `half` only):
+
+  | part | B free (B/B₁), window | C with B fixed (C/C₁), window | D there |
+  |---|---|---|---|
+  | T_Q | 93.863 (2.0001), 10³–10⁵ | −66.370 (−1.0000) with B = 2B₁, 10³–10⁵ | −10.9 |
+  | T_A | −0.024 (−5 × 10⁻⁴), 10³–10⁵ | 133.00 (2.004) with B = 0 and F, 10³–10⁶ | −340.6 |
+  | P_ver | −46.939 (−1.0002), 10³–10⁶ | 0.034 (5 × 10⁻⁴) with B = −B₁, 10³–10⁶ | 214.9 |
+
+  So B₁ = 2B₁ (T_Q) + 0 (T_A) − B₁ (P_ver) and C₁ = −C₁ (T_Q) + 2C₁ (T_A) + 0 (P_ver), with appendix A's printed
+  B₁ = 46.929 50 and C₁ = 66.368 34 on ψ (run 22's d₀ on S(7)). The free B's add up to 0.9998 B₁; the C's match to
+  about 1 % (T_A's C is 2.02 to 2.14 C₁ without the F term, depending on the window). The fits' D and E move with the
+  window (T_A's D from −341 to −436, T_Q's from −1.4 to −36), so they are orientation only. T_Q's rows at 3 × 10⁵ and
+  10⁶ sit 1.0 × 10⁻⁶ and 1.4 × 10⁻⁶ above the 10³–10⁵ fit, on both ladders alike (over 10³–10⁶ the rms grows from 4.5
+  to 73 in units of R k^1.5): either both bases start to leave the exact T_Q there, or the form lacks a term. Not told
+  apart here; it is far above K = 10⁴.
+- **A model for two of the six numbers** (`model`, SymPy). Near the nucleus ψ ≈ ψ₀(1 − Zr₁) (Kato's cusp),
+  (Q − ⟨Q⟩)ψ ≈ −(Z/4)ψ₀/r₁ and δψ_A ≈ −(Z²/2)ψ₀ ln r₁ (section 9's one-electron solution). With the 3D Fourier
+  transforms 4π/p², −8π/p⁴ and −2π²/p³ of 1/r, r and ln r and the free propagator −1/(k + p²/2) at large p, T_Q gets
+  2√2 Z²πψ₀²/√k = 2B₁ per electron and T_A gets 2Z³πψ₀² ln k/k = 2C₁ and no 1/√k term, as the rows show. T_Q's −C₁ and
+  P_ver's −B₁ need the Coulomb correction to the propagator and P_ver's own terms; not derived.
+- **So the drift of the implied D₁ (section 39) comes from k^(−3/2) terms, not from B₁, C₁ or the basis.** With ψ's A₁
+  and the printed B₁, C₁ the implied D₁ is −172.8, −166.6, −151.4, −141.0 and −134.3 at k = 10² to 10⁶ (`half`; `halfx`
+  the same to 0.05). Minus the fitted k^(−3/2) terms of the three parts (the fits of the table) it is −134.5, −133.9,
+  −133.2 and −131.0 at 10³ to 10⁶, and the fitted D's add up to −136.6. So the rows' D₁ on this ψ is about −131 to
+  −137: orientation, not a value, and the number to set against appendix A's D₁ on ψ under both readings of section 33
+  item 5.
+- **T_A's form is not an artefact of δψ_A's response basis** (`rows half 4`: R(10; 8) + D4, without the deepest pair,
+  T_A only, 375 s). Its rows equal D5's to 1.6 × 10⁻⁹ in kT_A,N at every k from 10² to 10⁶, and kR_A − 2C₁ ln k is the
+  same to 4 × 10⁻⁴ (−353.7 at 10³, −350.1 at 10⁴, −339.6 at 10⁶ on both). So the slow rise of kR_A − 2C₁ ln k belongs
+  to T_A on this ψ (the fits read it as a ln k/k^1.5 term), not to how deep the response basis reaches.
+- **For rule HE-E1** (not written yet). Now settled, besides section 39's items: (1) A₁ is ψ's own, P_pwf's two parts
+  on ψ directly, not the basis limits; (2) B₁ and C₁ as printed with ψ's d₀, which the rows support part by part
+  (ψ's cusp moves B₁ by about 5 × 10⁻⁴, section 39); (3) no offset term below K = 10⁴, since both ladders follow the
+  exact parts to 10⁶ in P_pwf and to 10⁴ in P_ver (section 38); (4) the fit of the remainder needs k^(−3/2) terms,
+  (E + F ln k)/k^1.5, as for P_L2 and P_L3 (sections 15 and 31). Still open: appendix A's D₁ on ψ under both readings
+  (section 33 item 5), against the rows' −131 to −137; the tail's shape beyond K, calibrated on He⁺; the grid and the
+  solve; ψ's size as the main part of u, as for E_L2 and E_L3.

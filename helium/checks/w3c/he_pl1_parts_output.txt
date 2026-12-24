@@ -1,0 +1,113 @@
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_parts.py rows half   (run 29; side by side with the next and with two shards of the fast tests)
+rows: psi S(7) N_psi 120, response R(10; 8) + D5 (N 472), ³Pᵒ half at omega 7 (N 848); seconds: response 40, vectors 228
+  Q route with Q -> 1 against po.b_vector: max difference 3.8e-42;  <Q> = -1.020565223808929
+  lim k T_A,N = -2 d^T S^-1 b / N = -17.59004267494154   A_1's delta psi_A part (direct) = -17.59004308669912
+  lim k T_Q,N = 2 c'^T S^-1 b / N = -16.39644857781180
+  k     100  k T_A,N = -14.75285014888017   k T_Q,N = -10.17349591991277   (36 s)
+  k     300  k T_A,N = -16.22238132672346   k T_Q,N = -12.27250863801450   (38 s)
+  k    1000  k T_A,N = -17.02681112672604   k T_Q,N = -13.89861963420747   (37 s)
+  k    3000  k T_A,N = -17.35356873125478   k T_Q,N = -14.86567653139174   (39 s)
+  k   10000  k T_A,N = -17.50280304869193   k T_Q,N = -15.52246668862567   (38 s)
+  k   30000  k T_A,N = -17.55599078606828   k T_Q,N = -15.88015963263471   (38 s)
+  k  100000  k T_A,N = -17.57819765948583   k T_Q,N = -16.10983328122084   (39 s)
+  k  300000  k T_A,N = -17.58560103329464   k T_Q,N = -16.23035563191611   (41 s)
+  k 1000000  k T_A,N = -17.58854884418442   k T_Q,N = -16.30596011456283   (40 s)
+  largest arb radius 1.2e-61; total 654 s
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_parts.py rows halfx   (side by side with the one above)
+rows: psi S(7) N_psi 120, response R(10; 8) + D5 (N 472), ³Pᵒ halfx at omega 7 (N 976); seconds: response 40, vectors 286
+  Q route with Q -> 1 against po.b_vector: max difference 3.8e-42;  <Q> = -1.020565223808929
+  lim k T_A,N = -2 d^T S^-1 b / N = -17.59004289879719   A_1's delta psi_A part (direct) = -17.59004308669912
+  lim k T_Q,N = 2 c'^T S^-1 b / N = -16.39826834829837
+  k     100  k T_A,N = -14.75285014890324   k T_Q,N = -10.17349592186171   (54 s)
+  k     300  k T_A,N = -16.22238132672945   k T_Q,N = -12.27250864022774   (53 s)
+  k    1000  k T_A,N = -17.02681112673170   k T_Q,N = -13.89861963768917   (52 s)
+  k    3000  k T_A,N = -17.35356873126126   k T_Q,N = -14.86567653637467   (55 s)
+  k   10000  k T_A,N = -17.50280304869932   k T_Q,N = -15.52246669587142   (58 s)
+  k   30000  k T_A,N = -17.55599078607623   k T_Q,N = -15.88015964330905   (38 s)
+  k  100000  k T_A,N = -17.57819765949417   k T_Q,N = -16.10983329860409   (36 s)
+  k  300000  k T_A,N = -17.58560103330336   k T_Q,N = -16.23035566030558   (36 s)
+  k 1000000  k T_A,N = -17.58854884419355   k T_Q,N = -16.30596016487857   (36 s)
+  largest arb radius 3.9e-60; total 800 s
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_parts.py rows half 4   (after the two above; T_A only)
+rows: psi S(7) N_psi 120, response R(10; 8) + D4 (N 460), ³Pᵒ half at omega 7 (N 848); seconds: response 36, vectors 94
+  (T_Q skipped: it does not depend on delta psi_A's basis; its rows below print as 0)
+  lim k T_A,N = -2 d^T S^-1 b / N = -17.59004267516071   A_1's delta psi_A part (direct) = -17.59004308669932
+  lim k T_Q,N = 2 c'^T S^-1 b / N = 0
+  k     100  k T_A,N = -14.75285014890280   k T_Q,N = 0   (24 s)
+  k     300  k T_A,N = -16.22238132740859   k T_Q,N = 0   (23 s)
+  k    1000  k T_A,N = -17.02681112717092   k T_Q,N = 0   (24 s)
+  k    3000  k T_A,N = -17.35356873280468   k T_Q,N = 0   (25 s)
+  k   10000  k T_A,N = -17.50280305015113   k T_Q,N = 0   (25 s)
+  k   30000  k T_A,N = -17.55599078687143   k T_Q,N = 0   (24 s)
+  k  100000  k T_A,N = -17.57819766046870   k T_Q,N = 0   (24 s)
+  k  300000  k T_A,N = -17.58560103368169   k T_Q,N = 0   (26 s)
+  k 1000000  k T_A,N = -17.58854884455018   k T_Q,N = 0   (25 s)
+  largest arb radius 2.7e-63; total 375 s
+
+## python helium/checks/w3c/he_pl1_parts.py model
+model (SymPy): F[1/r] = 4*pi/p**2, F[r] = -8*pi/p**4, F[ln r] = -2*pi**2/p**3;  k T_Q - A_Q ~ 2*sqrt(2)*pi*Z**2*psi0**2/sqrt(k), so B_Q / B_1 = 2;  k T_A - A_A ~ log((2*k/p0**2 + 1)**(2*pi*Z**3*psi0**2/k)), so C_A / C_1 = 2 (and no 1/sqrt(k) term in T_A)
+
+## python helium/checks/w3c/he_pl1_parts.py table
+table: P_pwf's parts at large k on `half` and `halfx` at omega 7, psi = S(7) (estimates)
+  A_A = -17.5900430867 (A_1's delta psi_A part), A_Q = -16.3988927378 (its Q part), both on psi directly (run 24); printed B_1 = 46.92950481, C_1 = 66.36834217 (run 22's d_0 on S(7))
+  half (N 848): lim k T_A,N - A_A = 4.118e-7,  lim k T_Q,N - A_Q = 0.002444;  largest arb radius 1.2e-61
+  halfx (N 976): lim k T_A,N - A_A = 1.879e-7,  lim k T_Q,N - A_Q = 0.0006244;  largest arb radius 3.9e-60
+  check: these rows against run 24's stored ones at k = 10^2, 10^3, 10^4 (both parts, both ladders, as printed to 16 digits): max |difference| 4.96e-15
+  per part, R_X = k X_N - A_X and sqrt(k) R_X on `half`; then the ladder step halfx - half in k X_N:
+    k     100: R_A =    2.83719294  sqrt(k) R_A =   28.371929   R_Q =    6.22539682  sqrt(k) R_Q =   62.253968   step A  -2.31e-11  step Q   -1.95e-9
+    k     300: R_A =    1.36766176  sqrt(k) R_A =   23.688597   R_Q =     4.1263841  sqrt(k) R_Q =   71.471069   step A  -5.99e-12  step Q   -2.21e-9
+    k    1000: R_A =    0.56323196  sqrt(k) R_A =   17.810958   R_Q =     2.5002731  sqrt(k) R_Q =   79.065578   step A  -5.66e-12  step Q   -3.48e-9
+    k    3000: R_A =   0.236474355  sqrt(k) R_A =   12.952234   R_Q =    1.53321621  sqrt(k) R_Q =    83.97771   step A  -6.48e-12  step Q   -4.98e-9
+    k   10000: R_A =   0.087240038  sqrt(k) R_A =   8.7240038   R_Q =   0.876426049  sqrt(k) R_Q =   87.642605   step A  -7.38e-12  step Q   -7.25e-9
+    k   30000: R_A =  0.0340523006  sqrt(k) R_A =   5.8980315   R_Q =   0.518733105  sqrt(k) R_Q =   89.847209   step A  -7.95e-12  step Q   -1.07e-8
+    k  100000: R_A =  0.0118454272  sqrt(k) R_A =    3.745853   R_Q =   0.289059457  sqrt(k) R_Q =   91.408626   step A  -8.33e-12  step Q   -1.74e-8
+    k  300000: R_A =  0.0044420534  sqrt(k) R_A =   2.4330129   R_Q =   0.168537106  sqrt(k) R_Q =   92.311575   step A  -8.72e-12  step Q   -2.84e-8
+    k 1000000: R_A = 0.00149424251  sqrt(k) R_A =   1.4942425   R_Q =  0.0929326233  sqrt(k) R_Q =   92.932623   step A  -9.13e-12  step Q   -5.03e-8
+  the sum on `half` with run 28's k P_ver,N (<P^2>_N; decades only): k P_L1,N - A_1 and the implied D_1 = k (k P_L1,N - A_1 - B_1/sqrt(k)) - C_1 ln k, with A_1 = A_A + A_Q, and with the basis limits A_1,N instead:
+    k     100: k P_ver,N =  -3.04128643   half: k P_L1,N - A_1 =   6.02130332  D_1 implied -172.8022 (with A_1,N -173.0467)   halfx: D_1 implied -172.8022 (with A_1,N -172.8647)
+    k    1000: k P_ver,N =  -1.28763548   half: k P_L1,N - A_1 =   1.77586958  D_1 implied -166.6279 (with A_1,N -169.0725)   halfx: D_1 implied -166.6279 (with A_1,N -167.2525)
+    k   10000: k P_ver,N = -0.448385985   half: k P_L1,N - A_1 =  0.515280102  D_1 implied -151.4245 (with A_1,N -175.8702)   halfx: D_1 implied -151.4246 (with A_1,N -157.6703)
+    k  100000: k P_ver,N = -0.146269759   half: k P_L1,N - A_1 =  0.154635125  D_1 implied -140.9938 (with A_1,N -385.4509)   halfx: D_1 implied -140.9955 (with A_1,N -203.4532)
+    k 1000000: k P_ver,N = -0.046714709   half: k P_L1,N - A_1 = 0.0477121568  D_1 implied -134.2606 (with A_1,N -2578.832)   halfx: D_1 implied -134.3109 (with A_1,N -758.8883)
+  fits per part on `half` (R_X = B/sqrt(k) + (C ln k + D)/k + E/k^1.5; rms of R k^1.5; estimates):
+      A k 1000-100000 (5 k), free: B = -0.02358481  C = 139.1045  D = -410.887  E = 438.5855   (B/B_1 = -0.00050256  C/C_1 = 2.0959)   rms 4.45
+      A k 1000-100000 (5 k), B = 0 B_1: C = 135.7845  D = -379.0381  E = 105.4183   (C/C_1 = 2.0459)   rms 28.0
+      A k 3000-100000 (4 k), free: B = -0.003384289  C = 135.8074  D = -377.9245   (B/B_1 = -7.2114e-5  C/C_1 = 2.0463)   rms 11.0
+      A k 3000-100000 (4 k), B = 0 B_1: C = 135.3292  D = -373.3251  E = -50.01255   (C/C_1 = 2.0391)   rms 13.2
+      A k 300-30000 (5 k), free: B = -0.0558876  C = 141.9972  D = -436.355  E = 651.4314   (B/B_1 = -0.0011909  C/C_1 = 2.1395)   rms 2.55
+      A k 300-30000 (5 k), B = 0 B_1: C = 137.6626  D = -399.9081  E = 410.3131   (C/C_1 = 2.0742)   rms 21.7
+      A k 1000-1000000 (7 k), free: B = -0.004851879  C = 136.0927  D = -381.2007  E = 101.1316   (B/B_1 = -0.00010339  C/C_1 = 2.0506)   rms 30.9
+      A k 1000-1000000 (7 k), B = 0 B_1: C = 134.2892  D = -360.7269  E = -259.4193   (C/C_1 = 2.0234)   rms 93.2
+      A k 1000-1000000 (7 k), B = 0 B_1, with F: C = 133.0008  D = -340.5647  E = 1726.201  F = -317.8857   (C/C_1 = 2.004)   rms 2.48
+      Q k 1000-100000 (5 k), free: B = 93.86282  C = -66.90662  D = -5.798837  E = 1.753491   (B/B_1 = 2.0001  C/C_1 = -1.0081)   rms 0.559
+      Q k 1000-100000 (5 k), B = 2 B_1: C = -66.37019  D = -10.94466  E = 55.5832   (C/C_1 = -1.0)   rms 4.5
+      Q k 3000-100000 (4 k), free: B = 93.86295  C = -66.92511  D = -5.621953   (B/B_1 = 2.0001  C/C_1 = -1.0084)   rms 0.633
+      Q k 3000-100000 (4 k), B = 2 B_1: C = -66.29825  D = -11.84743  E = 80.14466   (C/C_1 = -0.99894)   rms 2.28
+      Q k 300-30000 (5 k), free: B = 93.8683  C = -67.40293  D = -1.415038  E = -35.35746   (B/B_1 = 2.0002  C/C_1 = -1.0156)   rms 0.661
+      Q k 300-30000 (5 k), B = 2 B_1: C = -66.68251  D = -7.472677  E = 4.717487   (C/C_1 = -1.0047)   rms 3.64
+      Q k 1000-1000000 (7 k), free: B = 93.86305  C = -66.99987  D = -4.772717  E = -13.50202   (B/B_1 = 2.0001  C/C_1 = -1.0095)   rms 3.91
+      Q k 1000-1000000 (7 k), B = 2 B_1: C = -65.49933  D = -21.80709  E = 286.4796   (C/C_1 = -0.98691)   rms 73.3
+      Q k 1000-1000000 (7 k), B = 2 B_1, with F: C = -64.56755  D = -36.38843  E = -1149.524  F = 229.8954   (C/C_1 = -0.97287)   rms 28.8
+    ver k 1000-1000000 (4 k), free: B = -46.93857  C = 3.24803  D = 178.986   (B/B_1 = -1.0002  C/C_1 = 0.048939)   rms 93.5
+    ver k 1000-1000000 (4 k), B = -1 B_1: C = 0.03426344  D = 214.9247  E = -601.4075   (C/C_1 = 0.00051626)   rms 8.52
+    ver k 100-100000 (4 k), free: B = -47.00413  C = 8.821424  D = 135.4708   (B/B_1 = -1.0016  C/C_1 = 0.13292)   rms 63.7
+    ver k 100-100000 (4 k), B = -1 B_1: C = 0.5223186  D = 208.9483  E = -480.4304   (C/C_1 = 0.00787)   rms 19.0
+  with the fits A: k 1000-1000000, B = 0 B_1, with F, Q: k 1000-100000, B = 2 B_1, ver: k 1000-1000000, B = -1 B_1: D_A + D_Q + D_ver = -340.565 + -10.9447 + 214.925 = -136.585; the implied D_1 minus the fitted k^-3/2 terms ((E + F ln k)/sqrt(k) summed over the parts):
+    k    1000: implied D_1 -166.6279, minus the k^-3/2 terms  -134.515
+    k   10000: implied D_1 -151.4245, minus the k^-3/2 terms -133.9499
+    k  100000: implied D_1 -140.9938, minus the k^-3/2 terms -133.1532
+    k 1000000: implied D_1 -134.2606, minus the k^-3/2 terms -131.0492
+  T_Q beyond its fit window (k 1000-100000, B = 2 B_1): at k 300000 R_Q - fit = 1.03e-6 (`half`), 9.99e-7 (`halfx`)
+  T_Q beyond its fit window (k 1000-100000, B = 2 B_1): at k 1000000 R_Q - fit = 1.44e-6 (`half`), 1.39e-6 (`halfx`)
+  delta psi_A's response basis, R(10; 8) + D4 against + D5 (T_A only, `half`): lim k T_A,N - A_A = 4.115e-7 (D4's own direct A_A -17.5900430867, D5's -17.5900430867); steps D5 - D4 in k T_A,N, and D4's k R_A - 2 C_1 ln k against D5's:
+    k     100: step   2.263e-11   D5 -327.5557   D4 -327.5557
+    k     300: step   6.851e-10   D5 -346.8026   D4 -346.8026
+    k    1000: step   4.449e-10   D5 -353.6806   D4 -353.6806
+    k    3000: step     1.55e-9   D5 -353.3156   D4 -353.3156
+    k   10000: step    1.459e-9   D5 -350.1497   D4 -350.1497
+    k   30000: step   8.031e-10   D5 -346.8072   D4 -346.8072
+    k  100000: step   9.829e-10   D5 -343.6448   D4 -343.6449
+    k  300000: step    3.87e-10   D5 -341.3977   D4 -341.3978
+    k 1000000: step   3.658e-10   D5 -339.5825   D4 -339.5829
