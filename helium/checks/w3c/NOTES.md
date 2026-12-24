@@ -740,6 +740,29 @@ tests were run without `tests/test_w3_*.py` (file lists built without them, neve
 by term, under section 12's readings, and sets it against the rows' D₁ of section 40 (section 41): constants only, no
 integral over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 31 (2026-12-24, start 05:17 UTC): the same slip as runs 5 to 30, nothing of the lead's seen
+
+Run 31's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 25 to 30 and their log lines (the session's
+own start-up context listed the same commits), and a clean working tree. Then the line counts of `JOURNAL.md`,
+`helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (`wc -l` only), the last 15
+headings of `JOURNAL.md` (all W3c's), W3c's run 21 to 30 entries by line range (4239 to the end, all W3c's; the tool saved
+that print to a file and showed only its first lines, of run 21's entry), then runs 27 to 30 by line range (4361 to the
+end); the first 100 names in this folder, this file's line count and headings, section 0's runs 1, 29 and 30; the names in
+`tools/` and a `find` for `print_entry.py` (its path only); then `print_entry.py`'s head and `print_entry.py W3c` (W3c's
+entry only, saved to `/tmp` and printed by line and character range), and from there on the rule was kept. Also seen,
+all allowed: this file's sections 1 to 3, 9 to 11, 18 and parts of 33 and 40, and a `grep` of it for "d₀"; `hyd_pl1.py`,
+`hyd_el1.py` and `hyd_el1_output.txt`, parts of `he_kgrid.py`, `he_el2.py` and `he_el3.py`, a `grep` of `hion_el.py`;
+the names in `he_el3_rows/`, `he_el2_rows/`, `he_pl1_parts_rows/` and `he_ea_rows/`; the head of `tools/test_shards.py`
+and of `tests/test_w3c_he_d1.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L
+rows of `helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (file lists built
+without them, never printed), counts only.
+
+**Decision for run 31.** Blind, like runs 5 to 11 and 14 to 30. It calibrates the tail of E_L1's integrand beyond K = 10⁴
+on He⁺, where every row is exact (section 42): one electron only, no helium number, no integral of helium rows over k.
+Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3398,3 +3421,68 @@ Code `he_d1.py` (new), output `he_d1_output.txt`, the K part of the source vecto
   0.38 and −0.05 at ω_ψ = 5 and 6 (section 17), for P_L3 it needed its own finite-part form (section 30). Not measured
   here for D₁. Options for the rule: ψ's own D₁ by finite parts (as sections 16, 17 and 30), or the printed value with a
   measured bound on the gap.
+
+## 42. Run 31: the tail of P_L1 beyond K = 10⁴ calibrated on He⁺: a ln k/k^1.5 term, the forms that hold it, and how the estimator answers errors in the constants (one electron; no helium number)
+
+Code `hep_el1_tail.py`, output `hep_el1_tail_output.txt`, rows `he_el1_rows/hep_z2_pl1.json` (125 rows of k P_L1 for He⁺,
+Z = 2, on rule H-E1's ladder L96 at 60 digits, in both forms of the p⁴ term: G(12)'s 36 nodes, 72 Gauss-Legendre nodes
+in ln k on [10⁴, 4 × 10⁶], and k = 10^(m/4) Z² for m = 12 to 28; about 1.5 minutes on four workers), tests
+`tests/test_w3c_hep_el1_tail.py` (6 tests, 11 s). One electron only: no helium number, no integral of helium rows over k.
+Every number is an estimate. y = k^1.5 R with R = kP_L1 − A₁ − B₁/√k − (C₁ ln k + D₁)/k and He⁺'s exact A₁ = −32,
+B₁ = 32√2, C₁ = 64, D₁ = −130.192 902 (section 9's projected D₁).
+
+- **The question.** Rule HE-E1 will integrate the rows on G(12) up to K = 10⁴ and fit the shape of y on the P2 nodes to
+  get the part beyond K, as rules HE-E2 and HE-E3 did. Their form EGHI, E + (G + H ln k)/√k + I/k, has no ln k term
+  (F = 0), as section 18 found for P_L2 of one electron. Section 40 saw a ln k/k^1.5 term in T_A on helium. So which form
+  gets P_L1's tail right?
+- **The true tail beyond 10⁴ is −51.569 69**, by two routes that differ only in their quadratures: (a) rule HI-E's law
+  from rule H-E1's I₁(1), minus Q0 = −60.693 298 and Q12 = −82.499 682 on G(12); (b) the rows integrated from 10⁴ to
+  4 × 10⁶ (−46.782 330) plus rule H-E1's own model beyond 4 × 10⁶ = 10⁶Z² (−4.787 361; exactly Z⁶ times rule H-E1's T,
+  since R(k; Z) dk = Z⁶R(k/Z²; 1) d(k/Z²) above k = Z², where the ln Z of D₁ cancels the one of C₁ ln k). (a) − (b) =
+  6.5 × 10⁻¹³. What limits the true tail is the model beyond 4 × 10⁶: rule H-E1's inward variant moves it by −0.003 7,
+  EFGHI fitted on 4 × 10⁴ or 10⁵ to 4 × 10⁶ by +0.001 2 and +0.001 3. So the true tail is −51.570 to about ±0.004, far
+  below the errors measured next.
+- **Above 10⁶Z² the rows are not used.** The two forms of the p⁴ term agree in y to 2.3 × 10⁻⁶ at k = 4 × 10³ and 0.025
+  at 4 × 10⁶, but part above it (−0.34 at 1.3 × 10⁷, −10 at 4 × 10⁷: L96's reach). A first table of this run fitted F on
+  rows up to 4 × 10⁷; it was replaced before anything was written down, and every fit here stops at 4 × 10⁶.
+- **P_L1's tail has a ln k/k^1.5 term, unlike P_L2's.** Fits of y on the high rows (k from 4 × 10³, 10⁴, 4 × 10⁴ or 10⁵
+  to 4 × 10⁶; 45 to 88 rows; forms EFGH, EFGHI, and EFGHI plus ln²k/√k or ln k/k) give F/Z⁷ = −2.830 to −2.855 (the eom
+  form of p⁴ the same to 4 × 10⁻³); the four fits with rms below 4 × 10⁻⁴ give −2.835 to −2.836. So F ≈ −363 at Z = 2, and
+  F ln k is −3 300 to −1 700 of y on the P2 nodes (y itself runs from −391 at k = 104 to −1 825 at 9 584). F/Z⁷ lies
+  near −2√2 = −2.828; not shown.
+- **The calibration** (T − true tail beyond 10⁴, in I₁; least squares with equal weights on the P2 nodes of the window):
+
+  | form of y | (300, 10⁴), 8 nodes | (700, 10⁴), 7 | (300, 6 000), 6 | (1 000, 10⁴), 6 | (100, 10⁴), 12 |
+  |---|---|---|---|---|---|
+  | EGHI (F = 0; rules HE-E2, HE-E3) | +5.05 (+9.8 %) | +4.45 | +5.77 | +3.89 | +6.86 |
+  | EGH (F = 0) | +7.56 | +6.74 | +8.68 | +5.95 | +10.0 |
+  | EFGH (rule H-E1's form) | −0.215 (−0.42 %) | −0.170 | −0.269 | −0.131 | −0.364 |
+  | EFG | −0.174 | −0.187 | −0.168 | −0.185 | −0.020 |
+  | EFGI | −0.203 | −0.177 | −0.237 | −0.149 | −0.253 |
+  | EFGHI | **−0.087 (−0.17 %)** | −0.064 | −0.112 | −0.046 | −0.181 |
+  | EGHI with F fixed at −362.998 (EFGHI on 10⁵ to 4 × 10⁶) | +0.074 (+0.14 %) | +0.055 | +0.096 | +0.040 | +0.156 |
+  | EFGHI + d₀k^1.5 (rule HE-E3's offset, removed from k ≥ 1) | −0.175 | −0.127 | (too few) | (too few) | −0.370 |
+
+  So F must be in the form: without it every window misses by 7.5 to 19 %. With F free, EFGHI on the 8 P2 nodes from
+  k = 300 is within 0.17 %; its sub-windows (k ≥ 700; k ≤ 6 000) spread by 0.025, less than its bias, so the bias itself
+  must enter a rule's u (as rule HE-E3's U_CAL did). F fixed at the high rows' value errs by about as much, with the
+  other sign; for helium F is not known.
+- **How the estimator answers errors in the subtracted constants** (EFGHI on (300, 10⁴); it is linear in each):
+  dI₁/dA₁ = −1.654 × 10⁵, dI₁/dB₁ = −1 226, dI₁/dC₁ = −99.7, dI₁/dD₁ = −14.48. The subtraction below K alone gives −K,
+  −2√K, −(ln K)²/2 and −ln K (−10⁴, −200, −42.4, −9.21); the rest is the fit's answer to the k^1.5, k, √k ln k and √k
+  that a wrong constant adds to y and no form holds. In E_L1 (times 2/3π): −0.035 per 10⁻⁶ in A₁, −0.26 per 10⁻³ in B₁,
+  −0.021 per 10⁻³ in C₁, −3.07 per unit of D₁. So section 41's estimate for D₁, 1.96 per unit from ln K alone, was low by
+  the fit's share. The other forms answer less (EGHI: −5.8 × 10⁴, −627, −75.1, −12.5). With the offset term, dI₁/dA₁ is
+  exactly −1 (the offset takes up the rest; a test) and dI₁/dB₁ = −607, at twice the bias on He⁺.
+- **For rule HE-E1** (not written yet): (1) the tail's form needs F ln k; EFGHI on the P2 nodes from k = 300 is the best
+  form on He⁺, with a bias of −0.087 in I₁ (−0.018 in E_L1). (2) Every subtracted constant must be ψ's own, consistent
+  with the rows: A₁ to about 10⁻⁷ (section 40 takes A₁ from ψ and δψ_A directly; the two ladders' rows agree to 5 × 10⁻⁸
+  up to 10⁶), B₁ to about 10⁻⁴ (section 40: ψ's cusp moves B₁ by about 5 × 10⁻⁴, which would be 0.6 in I₁ and 0.13 in
+  E_L1), D₁ to about 0.03 for 0.1 in E_L1 (ψ's own D₁ is not measured; section 41). (3) Or the offset term, which frees
+  the rule from A₁ at twice the tail bias. A reading, not shown: section 40's model gives T_Q's 2B₁ from Q's 1/r₁ paired
+  with ψ's slope at the nucleus, so T_Q's B goes with ψ₀ψ₁; if P_ver's −B₁ goes with ψ₁², as a term quadratic in Pψ's
+  cusp part would, ψ's cusp error cancels in B₁ = 2B₁ − B₁ at first order, and the printed B₁ with ψ's d₀ would be ψ's
+  own to second order. To be derived before the rule leans on it.
+- **Next, for a blind run:** ψ's own B₁ (the cusp's first-order effect per part, in code) and ψ's own D₁ or a measured
+  bound on its gap; then rule HE-E1 with EFGHI on the P2 nodes and this calibration's bias in its u, pushed before its
+  rows. Then E_L(2³S), then 2³P.
