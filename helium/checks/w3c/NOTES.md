@@ -4503,9 +4503,28 @@ No integral over k, no QED number, no rule, no published value. Numbers are quot
   - So B follows the squared cusp averaged over the other electron's position, m(h, h): section 52's ρ, the form section
     14 conjectured for 2³S. For the shared states ρ is about 2(c/Z − 1) (section 52), so the two forms differ there only at
     second order in the cusp's error; the rule takes ρ as defined.
+- **C on its own** (`reread`'s C fits, added after the trials: B held at B₂(1 + ρ), C, D and F fitted on three k at a
+  time). On k = 100 to 1 000, (C − C₂)/(C₂ρ) = 1.10 for b = 3/2 and 1.10 for b = 5/2 (1.27 and 1.02 on 316 to 3 162), and 1.04
+  for λ = 10; the control's C − C₂ is −0.85 there. For λ = 20, where C₂ρ is only 1.97, C − C₂(1 + ρ) = −0.69, the control's
+  size. So C = C₂(1 + ρ) holds to about 10 % of C₂ρ, and C₂ alone (ratio 0) is excluded. C is less sharp than B because
+  C ln k/k competes with D/k and with the ladder's drift; above k = 10³ every C fit, the control's included, drifts down.
+  For the shared states |ρ| ≤ 1.7 × 10⁻³ (section 52), so C₂ρ is small there and a 10 % error in this law matters little
+  (a reading).
+- **Two later trials** (rows in the output file, steps between bases by `reread`). (i) The λ = 20 sum with all four
+  exponents as steep partners (3/5, 2, 3/2, 5/2; sizes S 600, Pe 502, De 1436; 30 minutes): k P_L2 moves from the
+  two-partner run by 3.6 × 10⁻⁵ at k = 100, falling to 2.0 × 10⁻⁵ at 10⁵, and (B − B₂)/(B₂ρ) on the two lowest windows is
+  1.0125, 1.0132 (two partners: 1.0132, 1.0144). The partners of the s electron's steep functions are the p exponents, and
+  those were already there; the others do not matter for B. (ii) The control (b = 2) on ω 5, whose steep functions reach
+  degree 4 (sizes S 408, Pe 344, De 976; 11 minutes): B/B₂ − 1 = 4.3 × 10⁻⁵, 3.2 × 10⁻⁴, 7.7 × 10⁻⁴ on the three lowest
+  windows (ω 4: 2.5 × 10⁻⁴, 7.2 × 10⁻⁴, 1.6 × 10⁻³); D_eff −28.86, −46.15, −57.36, −160.98 at k = 10² to 10⁵ (ω 4: −28.93,
+  −46.79, −64.84, −278.15); basis-limit gap 0.0306 (ω 4: 0.0485). The step in k P_L2 from ω 4 to ω 5 is nearly constant,
+  6.4 × 10⁻⁴ to 6.9 × 10⁻⁴ from k = 100 to 3 162, rising to 1.2 × 10⁻³ at 10⁵. So steep functions of higher degree help
+  where the rows bend (above 10³), as section 52 read on the shared states; on this model even degree 4 still drifts by
+  −11 per decade from 10³ to 10⁴ (a reading, for the next run's ladder trials).
 - **For rule HE2P-E2.** Subtract B = B₂(1 + ρ) and C = C₂(1 + ρ) with section 52's ρ: the law now holds on rows of P states
   (five model states: the control with ρ = 0, and four with |ρ| from 0.02 to 0.56 and ρ − ((c/Z)² − 1) up to 0.025), to
   within the ladder's own error as the control measures it: |B − B₂(1 + ρ)| is 0.2 or less on the two lowest windows, except
-  b = 5/2's 0.75 on the lowest (its ratio is still 0.996). C = C₂(1 + ρ) is consistent with every D_eff here, but these fits do not test C on its own. The control's D_eff on
+  b = 5/2's 0.75 on the lowest (its ratio is still 0.996). C = C₂(1 + ρ) is consistent with every D_eff here and holds to
+  about 10 % of C₂ρ in the C fits. The control's D_eff on
   this ladder (−28.93, −46.79, −64.84 at 10², 10³, 10⁴) drifts like that of the shared ω 4 state on the same ladder (section
   52: −27.44, −43.98, −54.61), so cheap model states could stand in for it in ladder trials (a reading).

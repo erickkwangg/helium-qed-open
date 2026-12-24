@@ -26,6 +26,13 @@ moves like Delta B sqrt k. Also B_fit: k P_L2 - A_2 - C ln k / k fitted to B/sqr
 
 Run:  python helium/checks/w3c/he_2p_prod_b.py A B OMEGA KAPPA,KAPPA,...|- [K,K,...]
       (A, B as fractions, e.g. 3/5 3/2; OMEGA as in chan_for; KAPPA the steep ladder; K the k values, default below)
+      python helium/checks/w3c/he_2p_prod_b.py terms A:B:X,A:B:X OMEGA KAPPA,...|- PARTNER,PARTNER,... [K,...]
+      (a sum of products, coefficients X; PARTNER the steep pairs' second exponents)
+      python helium/checks/w3c/he_2p_prod_b.py guard     (the identity (J) on run 40's five states, omega 2 and 3)
+      python helium/checks/w3c/he_2p_prod_b.py reread [PATH]   (the fits of NOTES.md section 53 from the saved rows: B with C
+      held at C_2 (1 + rho), then C with B held at B_2 (1 + rho); output he_2p_prod_b_reading_output.txt)
+Run 40's outputs: he_2p_prod_b_output.txt holds `guard` and the trials as run (the reading lines in it are those the trial
+printed; the C fits were added afterwards and are only in the reread).
 """
 import os
 import sys
@@ -182,6 +189,14 @@ def fit_b(out, names, C):
     return sol[0], sol[1], sol[2]
 
 
+def fit_c(out, names, B):
+    """C, D, F from k P - A_2 - B/sqrt k = (C ln k + D)/k + F/k^(3/2) on the k in names (B held fixed)."""
+    A = mp.matrix([[mp.log(mp.mpf(n)) / mp.mpf(n), 1 / mp.mpf(n), mp.mpf(n) ** mp.mpf(-1.5)] for n in names])
+    y = mp.matrix([out["rows"][n] - out["A2"] - B / mp.sqrt(mp.mpf(n)) for n in names])
+    sol = mp.lu_solve(A.T * A, A.T * y)
+    return sol[0], sol[1], sol[2]
+
+
 def reading(out):
     rho = out["rho"]
     Bc, Cc = out["B2"] * (1 + rho), out["C2"] * (1 + rho)
@@ -269,6 +284,29 @@ def reread(path=os.path.join(HERE, "he_2p_prod_b_output.txt")):
             else:
                 line += f", B/B_2 - 1 = {mp.nstr(B / o['B2'] - 1, 4)}"
             print(line + f"; D = {mp.nstr(D, 6)}")
+        # C on its own (run 40, added after the trials): B held at B_2 (1 + rho), C, D, F fitted on three k at a time
+        for lo in range(len(names) - 2):
+            sel = names[lo:lo + 3]
+            C, D, _ = fit_c(o, sel, Bc)
+            line = (f"  C fit, B = B_2 (1 + rho), k = {sel[0]:>6s} to {sel[-1]:>6s}: C = {mp.nstr(C, 8)}, C - C_2 (1 + rho) = "
+                    f"{mp.nstr(C - Cc, 4)}")
+            if rho != 0:
+                line += f", (C - C_2)/(C_2 rho) = {mp.nstr((C - o['C2']) / (o['C2'] * rho), 5)}"
+            print(line + f"; D = {mp.nstr(D, 6)}")
+    # the same state on two bases (run 40: four steep partners against two; omega 5 against omega 4): the step in k P_L2
+    def key(cmd):
+        t = cmd.split()
+        return t[1] if t[0] == "terms" else " ".join(t[:2])
+    first = {}
+    for o in blocks:
+        k0 = key(o["cmd"])
+        if k0 not in first:
+            first[k0] = o
+            continue
+        f = first[k0]
+        common = [n for n in o["rows"] if n in f["rows"]]
+        print(f"step in k P_L2 from [{f['cmd']}] to [{o['cmd']}]: " +
+              ", ".join(f"k = {n}: {mp.nstr(o['rows'][n] - f['rows'][n], 3)}" for n in common))
 
 
 if __name__ == "__main__":

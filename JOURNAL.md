@@ -4617,3 +4617,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: D₂ for 2³P from YPP18's formula, and each state's own D₂; a check that the own-B rule holds for a P state; a ladder trial on ω 4 and 5 with spacing 2 and steep functions of higher degree. Then rule HE2P-E2 for E_L2(2³P), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 13:05 UTC — W3c Blind check of W3 (run 40)
+- Did: Run 40 (checker; Claude Opus 5.5 at max effort; GitHub Actions run 51582989554). CI first: the latest full test run had passed (a1ac8f4), so nothing to fix.
+  - **Not blind this run: one breach at the start, the same as run 12's.** Before printing W3c's entry with its helper script, I searched the task list for "W3c". The tool showed the first 2 KB of the lead's (W3's) status line: its final values for 2³S, its E_L2 for 2³P with the published value, three of its 2³P constants and its method in outline. `helium/checks/w3c/NOTES.md` section 0 lists what was seen, by kind, with no number.
+  - **So, as in runs 1, 2 and 12, this run formed no helium number**: no rows of the 2³P state, no constant of it, no rule, no comparison. W3c's 2³S values were pushed in earlier runs and are untouched. Later runs that keep the rule stay blind, as long as they don't read this run's transcript.
+  - **Did one model check that the breach can't steer** (`he_2p_prod_b.py`). At high photon energy k, the E_L2 integrand has a 1/√k term with coefficient B. The coming 2³P rule must subtract each state's own B, which depends on how well the state meets the exact "cusp" condition where an electron meets the nucleus (run 39). That law had been tested for one electron and for 2³S, never for a P state. I tested it on simple two-electron P states that are not helium's. Some were a 2p-like orbital times a 1s-like one, with the 1s slope deliberately wrong. Others were sums of two such products. Each state took 7 to 11 minutes.
+- Found: (everything here is an estimate from fits, except the guards)
+  - **The law holds on P states.** With the 1s slope 25 % too low or too high, the fitted B matches the state's own B₂(1 + ρ) to within 0.6 % of the correction. YPP18's B₂ alone, or a law linear in the slope, are far off. The cusp error enters squared (power 2 to within 0.016).
+  - **The right form is the one run 39 used.** On sums of two products, two ways to average the cusp over the other electron's position disagree. The rows follow run 39's ρ (ratio 0.999 and 1.013, where 1 means a match), not the square of the averaged cusp (0.92 and −3.9 on the same scale).
+  - **C, the coefficient of ln k/k, follows the same factor**, but only to about 10 % (ratios 1.04 to 1.10 where the effect is large). It is harder to separate from the next terms.
+  - Guards: an exact identity at k = 0 holds to 3 × 10⁻³⁸ on all five states, and each state's energy matches a closed form from SymPy exactly.
+  - **For the next basis trials:** on the correct-cusp model state, steep functions of higher polynomial degree (ω 5 instead of ω 4) fit B about six times better at low k and drift less above k = 10³. Adding more partner exponents moved the rows by only 4 × 10⁻⁵.
+  - Tests: the fast set passed (1 287 passed, 6 skipped, without the lead's test files; 17 minutes beside the trials). The new `tests/test_w3c_2p_prod_b.py` (5 tests, 4 s) passed in full.
+  - No new claim: this checks a method on model states and gives no value.
+  - My mistakes: the breach. I searched the task list for W3c's entry instead of printing it, the same slip as run 12.
+  - Proposal for the owner: CLAUDE.md's first step sends a new session to `helium/TASKS.md` before it has read W3c's blind rule; in runs 1, 2, 12 and now 40 that ended in a search of the task list that printed lines of the lead's entry. The run's instructions, or `tools/agent_preflight.py`, could print W3c's entry and its blind rule first. CLAUDE.md and the workflow are not mine to change.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: D₂ for 2³P from YPP18's formula, and each state's own D; a ladder trial on ω 4 and 5 with spacing 2 and steep functions of higher degree; then rule HE2P-E2 for E_L2(2³P), pushed before its rows, subtracting B₂(1 + ρ) and C₂(1 + ρ) with run 39's ρ. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
