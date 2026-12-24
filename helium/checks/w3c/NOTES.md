@@ -868,6 +868,37 @@ W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcrip
 2³P passes the pole of the lower 2³S state, and tests the scheme on a one-electron model with one lower state (section
 48). No helium number. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 36 (2026-12-24, start 09:02 UTC): the same slip as runs 5 to 35, and a `tail` of the journal; nothing of the lead's seen
+
+Run 36's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 31 to 35 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Its second command broke run 1's rule in form, as run 34's
+did: `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md` and `DEVIATIONS.md`, then
+`tail -c 15000 JOURNAL.md`. What that printed was W3c's own entries only: the end of run 32's and runs 33 to 35 in full (a
+script later checked, without printing any title, that the three headings in that byte range and the one before it are
+all W3c's). Then the names in `helium/`, `helium/checks/` and this folder (`w3` among them, not opened), this file's
+headings, its lines 1 to 80 (the head and section 0's runs 1 and 2) and runs 34 and 35, `print_entry.py`'s head, and
+`print_entry.py W3c` (W3c's entry only; saved to `/tmp`, then printed by line and character range); from there on the
+rule was kept, except once: late in the run, `tail -n 22 JOURNAL.md | head -n 3`, meant to check this run's new journal
+entry, printed the last three lines of run 35's entry (W3c's own). Also seen, all allowed: this file's sections 1 to 3
+and 48 and a `grep` of it for R3c's `pe.py` and `de.py`;
+the names in R3c's folder and in `helium/wavefunctions/` and the `def` lines of the latter; `pstate.py` in full,
+`solver.py`'s lines 1 to 145, `states.py`'s lines 1 to 63 and 100 to 265, `integrals.py`'s docstring and `IntegralTable`;
+R3c's `pe.py` in full, `de.py`'s lines 1 to 160, `po.py`'s lines 1 to 160, `po_mpol.py`'s head, and `lk_he.py`'s ladder
+lists and `basis_lk`; the commit dates of R3c's `pe.py`, `de.py`, `derive_pe.py` and `derive_de.py` (`git log` with those
+paths, hashes and dates only: 2026-12-16 and 17) and the date of the first commit under `helium/w3`
+(`git log --format=%ad --reverse -- helium/w3 | head -1`, one date and nothing else: 2026-12-21 19:09 UTC, as run 23
+found), to confirm that R3c's ³Pᵉ and ³Dᵉ code was written before W3 started; W3c's own `he_2p_s_residue.py`, the `def`
+lines and deflation code of `hyd_pole.py`, and the head and `def` lines of `he_pl2.py`. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run
+without `tests/test_w3_*.py` (file lists built without them, never printed), counts only.
+
+**Decision for run 36.** Blind, like runs 5 to 11 and 14 to 35. It builds the three intermediate-state channels of 2³P
+(³S, ³Pᵉ, ³Dᵉ) with their sources, checks them by exact identities and on the shared states, and assembles the
+nonrelativistic P(k) of 2³P with the 2³S pole deflated (section 49). No QED number. Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3983,3 +4014,69 @@ name); ω stays a basis size. A model and one electron only; no QED number for h
     (equation `30` and the three P_L3,L^sym with weights (3k²/2)(4/3), (3k²/2)(6/5), (3k²/2)(1/5)). In the ³Pᵒ channel
     2³P itself may be an intermediate state with E_n = E: a pole at k = 0 under the factor k², so no pole in the
     integrand; to be checked in code when that channel is built.
+
+## 49. Run 36: the three channels of 2³P (³S, ³Pᵉ, ³Dᵉ), their sources, and P(k) of 2³P with the 2³S pole deflated (blind; no QED number)
+
+Code `he_2p_channels.py` (output `he_2p_channels_output.txt`) and `he_2p_pk.py` (outputs `he_2p_pk_output.txt` and
+`he_2p_pk_ladder_output.txt`). Test `tests/test_w3c_2p_channels.py` (7 tests, 6 s). No integral over k, no QED number, no rule, no published value compared.
+
+- **What 2³P needs.** P = p1 + p2 takes the ³Pᵒ state Φʲ to even states, and Pⁱ Φʲ is a rank-2 tensor. Its trace (³S),
+  antisymmetric part (³Pᵉ) and symmetric traceless part (³Dᵉ) enter P(k), P_L1 and P_L2 with weights 1/3, 1/2, 1/4
+  (section 2; YPP18's "Angular decomposition", with Ψ₀ = P·Φ, Ψ₁ = P × Φ and Ψ₂ the symmetrized traceless tensor).
+- **Channel bases.** ³S: the shared triplet S functions (`solver.py`; its S and H doubled, since it drops 2π²). ³Pᵉ:
+  R3c's `pe.py` with sign +1, (r1 × r2)[φ(1,2) + φ(2,1)]. ³Dᵉ: R3c's `de.py`, kinds 1 and 3. R3c wrote both before W3
+  started (section 0, run 36). Every matrix and source is summed over the Cartesian components and divided by π².
+- **Sources**, derived in the docstring of `he_2p_channels.py`. In ∇ = ∇1 + ∇2 acting on φ(r1, r2, r12) the r12 parts
+  cancel, so ∇φ = φ₁ r̂1 + φ₂ r̂2. That gives the divergence (³S), the curl, −(r1 × r2)[φ₂/r2 + φ̃₁/r1] (³Pᵉ), and the
+  symmetric traceless gradient (³Dᵉ) of each 2³P function, and the same with R = r1 + r2 in place of ∇ (the length forms).
+  The velocity forms are the sources of the rows; the length forms serve the checks.
+- **Three exact identities** (rational arithmetic; each fails when a source or a weight is broken on purpose):
+  - (I1) the ³S source equals minus R3c's `po.b_vector` by parts (an independent code path), on 10 × 4 pairs: difference 0;
+  - (I3) for the non-interacting 1s2p state (an exact eigenstate of H0, E0 = −5/2), ∇ = −[H0, R] gives
+    b = −(H0 − E0 S)S⁻¹l in each channel: 0, 0 and 0. A doubled term in the ³Dᵉ source gives 1 148 545/236 196 instead;
+    a flipped sign in the ³Pᵉ source 8 960/6 561 (output lines S1 and S2);
+  - (I2) Σ_L W_L b_Lᵀ S_L⁻¹ l_L = −3N exactly, for any Φ whose length functions lie in the channel spans, since
+    Σ_ij ⟨∇ⁱΦʲ|RⁱΦʲ⟩ = −3N by parts. On a fixed rational P state at ω 1 (8 functions): difference 0. With 1/3 in place of
+    the ³Pᵉ weight 1/2 it is 11.7 (line S3). This checks YPP18's weights and every source's normalization together.
+- **On the shared 2³P states** (task H3, ω 3 to 7; channel bases with the state's exponent pairs, powers to ω + 2 for ³S
+  and to ω for ³Pᵉ and ³Dᵉ, so that they hold the length functions; 384 bits):
+  - k = 0 guard: Σ_L of the solves −W_L bᵀ(H − ES)⁻¹b/N is −3 − 1.76 × 10⁻⁴, −8.92 × 10⁻⁶, −2.22 × 10⁻⁶, −4.14 × 10⁻⁷ and
+    −1.02 × 10⁻⁷ for ω = 3 to 7; the mixed form W_L bᵀS⁻¹l/N sums to −3 exactly (I2). Per channel at ω 7, solve minus
+    mixed: 2.13 × 10⁻⁵ (³S), −3.20 × 10⁻⁵ (³Pᵉ), 1.06 × 10⁻⁵ (³Dᵉ). Both measure the 2³P state's residual.
+  - On each channel's lowest eigenvector u (energy E_u): (V + (E_u − E)L)/V, V = uᵀb, L = uᵀl, which is the residual of
+    the 2³P state only (u's own error drops out, since the length functions lie in the span): 2.86 × 10⁻³, 2.42 × 10⁻³,
+    1.07 × 10⁻³ at ω 3, and 3.61 × 10⁻⁵, 2.85 × 10⁻⁵, 1.75 × 10⁻⁵ at ω 7 (³S, ³Pᵉ, ³Dᵉ). The lowest states at ω 7:
+    −2.175 229 378 24 (2³S), −0.710 499 687 69 (³Pᵉ), −2.055 636 266 73 (³Dᵉ), on channel sizes 315, 190 and 410.
+- **P(k) of 2³P, with the 2³S pole deflated** (`he_2p_pk.py`; run 35's scheme, section 48, on helium's ³S channel).
+  The lowest ³S state s is refined by two inverse-iteration steps (`solver.lowest_eigenvalue` stops when the energy
+  settles; with its vector alone, the script's first version missed checks (a) and (b) below by up to 6.7 × 10⁻²⁴ and
+  1.5 × 10⁻²⁵, since c = sᵀb is first order in the vector's error). Then P(k) = A/(k₀ − k) + P_smooth(k) with
+  A = W_S c²/N. On ω 4 (channels 118, 57, 118 functions):
+  - the deflated form plus its pole equals the plain solves to 2.1 × 10⁻⁸⁵ at k = 0 and less at larger k (check a);
+  - A read off plain solves at k₀ ∓ 10⁻³⁰ equals W_S c²/N to 9.1 × 10⁻⁶¹ (check b, run 35's guard);
+  - A = 0.011 360 247 8, 0.011 345 557 9 and 0.011 340 459 7 at ω 4, 5, 6, towards run 35's c² = 0.011 338 48 (ω 9, on the
+    2³S state's own basis); k₀ = 0.042 065 728 8, 0.042 065 245 1 and 0.042 065 194 6. At ω 5 and 6, check (a) holds to
+    2.9 × 10⁻⁸¹ and 6.0 × 10⁻⁷⁷ over the eight k and check (b) to 9.1 × 10⁻⁶¹ at each ω (of order δ², as expected);
+  - P(0) = −3.000 008 917 (the k = 0 guard above), and −kP(k) = 3.910, 4.065, 4.081 at k = 10², 10³, 10⁴, towards the
+    basis's limit Σ_L W_L bᵀS⁻¹b/N = 4.083 407.
+- **⟨P²⟩ and what the channels miss at large k.** ⟨P²⟩ = 2⟨T⟩ + 2⟨p1·p2⟩ = 4.137 326 448 at ω 4 (⟨p1·p2⟩ = −0.064 504 59,
+  from R3c's `po_mpol.py` on the state's own functions). It equals Σ_L W_L‖Ψ_L‖²/N, and the basis's limit is at most that.
+  The gap is 0.053 92, 0.034 20 and 0.022 76 at ω 4, 5, 6: the part of the sources that bases with the state's own
+  exponents miss, the large-k part, which steep ladders must supply, as for 2³S (sections 15 and 23).
+- **A steep ladder, as a trial outside any rule** (`he_2p_pk.py ladder 4 10,40,160,640,2560`, output
+  `he_2p_pk_ladder_output.txt`; `he_2p_channels.chan_for`'s `steep`, after R3c's `lk_he.basis_lk`): pairs (κ, 3/5) and
+  (κ, 2) for κ = 10, 40, 160, 640, 2560, the steep electron's power ≤ 1, c ≤ 1, degree ≤ ω − 1; for ³Dᵉ also kind 1 in
+  the order (3/5 or 2, κ). On ω 4 (channels 238, 177, 478): the gap falls from 0.053 92 to 0.000 138 0, and A is unchanged
+  (0.011 360 247 84). ⟨P²⟩ − (−kP(k)) = 0.2092, 0.027 32, 0.003 146 and 0.000 450 8 at k = 10², 10³, 10⁴, 10⁵. My first
+  start also added kind 3 in the order (3/5 or 2, κ); that is kind 3 of (κ, 3/5 or 2) with a and b swapped, up to sign, so
+  S was singular and the run stopped. `chan_for` now leaves it out.
+- **For the 2³P rules, next.**
+  1. Ladders: choose them by the gap above and by −kP(k) at k = 10³ to 10⁶, as rule HE-E2 did for 2³S with R3c's ladders.
+  2. P_L2 needs the source of δj = −iD, D^k = ½[∇₁²∂₁^k + ∇₂²∂₂^k − A^{kj}∇^j] (A^{kj} = δ^{kj}/r + r^k r^j/r³), in all
+     three channels: P_L2(k) = Σ_L W_L ⟨(DΦ)_L|(E − H − k)⁻¹|(∇Φ)_L⟩/N. Every rank-2 tensor field built from r1 and r2
+     is δ^{kj}s₀ + Σ_ab r_a^k r_b^j s_ab; its trace is 3s₀ + r1²s₁₁ + d(s₁₂ + s₂₁) + r2²s₂₂, its curl
+     (r1 × r2)(s₁₂ − s₂₁), and twice its symmetric traceless part 2P[t1]s₁₁ + 2P[t2]s₂₂ + P[t3](s₁₂ + s₂₁). These give
+     this run's ∇ sources (s₀ = φ, s₁₁ = φ₁/r1, s₂₁ = φ₂/r2 for r1φ), so the same projections serve D. The Breit
+     kernel's integrals are not all rational: `he_pl2.py`'s quad_I, k3_exact and r2_exact handle them for 2³S. The ³S
+     part can be checked against `he_pl2.py`'s a-vector by parts, as (I1) here.
+  3. The pole: A/(k₀ − k) in closed form on [0, K] (section 48 (d)); in P_L2 its residue is W_S c c_D/N with c_D = sᵀb_D.
