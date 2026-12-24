@@ -1,4 +1,4 @@
-# python helium/checks/w3c/he_2p_own_d_shared.py reading   (W3c run 44; run 38's and 39's stored trials of the shared states read with the state's own A_2, B, C and D; readings, not part of any rule)
+# python helium/checks/w3c/he_2p_own_d_shared.py reading   (W3c run 44; run 38's, 39's and 44's stored trials of the shared states read with the state's own A_2, B, C and D; readings, not part of any rule)
   [# python helium/checks/w3c/he_2p_dj.py rows 4 10,40,160,640,2560   (W3c run 38; a trial outside any rule)]  omega 4: D(Phi) = -49.63531
     k:                         100      1000     10000
     D_eff(k):             -28.2817  -64.2492  -356.796
@@ -49,3 +49,8 @@
     D_eff(k):             -27.6506  -38.2726  -44.0182  -47.2517  -49.9213  -80.4549
     sqrt k (D_eff - D):     224.71    210.64    193.02     161.4    20.065   -9592.1
     D from D + (E + F ln k)/sqrt k on three k: 100-1000: -50.7041, 316-3162: -51.4227, 1000-10000: -55.8491, 3162-100000: -122.614
+  [# python helium/checks/w3c/he_2p_dj.py rows 7 10,20,40,80,160,320,640,1280,2560 316,3162,100000   (W3c run 44, by he_2p_own_d_shared.py trial; a trial outside any rule; approximate solves)]  omega 7: D(Phi) = -50.345867
+    k:                         100       316      1000      3162     10000    100000
+    D_eff(k):             -27.7265  -38.3774  -44.1273  -47.2705   -49.459  -66.3011
+    sqrt k (D_eff - D):     226.19    212.76    196.65    172.94    88.685   -5045.5
+    D from D + (E + F ln k)/sqrt k on three k: 100-1000: -50.7834, 316-3162: -51.053, 1000-10000: -53.506, 3162-100000: -88.93

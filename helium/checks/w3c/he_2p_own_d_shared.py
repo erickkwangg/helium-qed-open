@@ -138,13 +138,13 @@ def fine(omegas):
 
 
 def reading():
-    """Run 38's and 39's stored steep-ladder rows of the shared states (he_2p_dj_steep_output.txt), and run 44's trial
+    """Run 38's and 39's stored steep-ladder rows of the shared states (he_2p_dj_steep_output.txt), and run 44's trials
     (he_2p_own_d_shared_trial_output.txt), read with each state's own
-    A_2 (run 37's, as stored with the rows), B = B_2 (1 + rho), C(Phi) and D(Phi): y(k) = sqrt k [D_eff(k) - D(Phi)],
+    A_2 (run 37's, as stored with the rows; this file's own for omega 7 and 8), B = B_2 (1 + rho), C(Phi) and D(Phi): y(k) = sqrt k [D_eff(k) - D(Phi)],
     D_eff = k (k P - A_2 - B/sqrt k) - C ln k, and three-point fits D + (E + F ln k)/sqrt k with D free."""
     mp.mp.dps = 40
     data = json.load(open(JSON, encoding="utf-8"))
-    print("# python helium/checks/w3c/he_2p_own_d_shared.py reading   (W3c run 44; run 38's and 39's stored trials of the shared"
+    print("# python helium/checks/w3c/he_2p_own_d_shared.py reading   (W3c run 44; run 38's, 39's and 44's stored trials of the shared"
           " states read with the state's own A_2, B, C and D; readings, not part of any rule)")
     trials = b2.parse_trials()
     if os.path.exists(TRIAL):
@@ -153,7 +153,10 @@ def reading():
         d = data.get(str(om))
         if d is None:
             continue
-        A2 = b2.a2_of(om)
+        try:
+            A2 = b2.a2_of(om)                       # run 37's 20 digits, stored with the rows
+        except KeyError:
+            A2 = mp.mpf(d["A2"])                   # omega 7 and 8: this file's A_2 (equal to run 37's to 1e-13 where both exist)
         B, C, D = mp.mpf(d["B"]), mp.mpf(d["C"]), mp.mpf(d["D"])
         ks = [k for k in sorted(rows) if k >= 100]          # the large-k rows only
         kf = {k: mp.mpf(k.numerator) / k.denominator for k in ks}

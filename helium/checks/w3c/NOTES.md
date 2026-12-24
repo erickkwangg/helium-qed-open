@@ -1191,9 +1191,10 @@ with git's context text, the same line for both, `Conventions for all six tasks 
 
 **Decision for run 44.** Blind, like runs 5 to 11, 14 to 39: nothing of the lead's was seen. It computes each shared 2³P
 state's own A₂, B, C and D of P_L2 (ω 2 to 8), reads the stored steep-ladder rows of the shared states with them, and runs
-a trial of the shared ω 6 state with steep functions of degree 5 (section 57). No integral over k, no QED number. Its
-transcript holds no number of the lead's, so later runs may read it. Lesson, as run 43 wrote: `print_entry.py W3c` first;
-list the task file's headings only through the rule's own `grep -n '^### '`, never with a wider pattern.
+trials of the shared ω 5, 6 and 7 states with steep functions of degree 4, 5 and 6 (section 57). No integral over k, no
+QED number. Its transcript holds no number of the lead's, so later runs may read it. Lesson, as run 43 wrote:
+`print_entry.py W3c` first; list the task file's headings only through the rule's own `grep -n '^### '`, never with a wider
+pattern.
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -4910,7 +4911,7 @@ integral over k, no QED number, no rule, no published value.
 - **For the blind run.** The ω 6 and ω 7 ladder trials of section 55's plan now fit the cloud sandbox; the matrices are
   exactly those of R3c's builds, so nothing stored changes, and no earlier output needs to be redone.
 
-## 57. Run 44: the shared 2³P states' own A₂, B, C and D of P_L2, YPP18's printed D₂ on the same states, and a trial of the ω 6 state with steep functions of degree 5 (blind; no integral over k, no QED number)
+## 57. Run 44: the shared 2³P states' own A₂, B, C and D of P_L2, YPP18's printed D₂ on the same states, and trials of the ω 5, 6 and 7 states with steep functions of degree 4, 5 and 6 (blind; no integral over k, no QED number)
 
 Run 44 was blind to the lead (section 0). Code `he_2p_own_d_shared.py` (the shared states' own constants, a fine-grid check,
 the reading of stored rows, and a faster trial driver) and `he_2p_d2.py` (YPP18 appendix B's printed D₂ with the component
@@ -4987,6 +4988,7 @@ no QED number, no rule, no published value.
   | ω 5, ratio 4 (run 38) | 224.0 | | −189.9 | | −20 342 |
   | **ω 5, ratio 2 (run 44)** | **227.5** | **213.9** | **194.5** | **147.2** | **−115.8** |
   | **ω 6, ratio 2 (run 44)** | **224.7** | **210.6** | **193.0** | **161.4** | **20.1** |
+  | **ω 7, ratio 2 (run 44)** | **226.2** | **212.8** | **196.7** | **172.9** | **88.7** |
 
   - The new trial (`he_2p_own_d_shared.py trial 6 …`: run 38's ratio-2 ladder κ = 10 to 2 560, steep functions of degree
     5; channel sizes S 595, Pe 494, De 1 366; 12 minutes with three other jobs on the machine; guards: pole residue from
@@ -4998,10 +5000,17 @@ no QED number, no rule, no published value.
     about 3 × 10³ the rows bend down (y(10⁴) = 20, far below the trend), as every trial did.
   - The same ladder on the ω 5 state (degree 4; S 458, Pe 378, De 1 054; 5 minutes; basis-limit gap 0.0279): k P_L2 =
     27.906 397, 32.368 155, 35.422 551, 37.376 558, 38.573 343, 39.698 916 at the same k; three-point D −51.52 (k = 100 to
-    1 000) against D(Φ) = −50.59. With the ratio-2 rows of ω 4 (run 38), y(10⁴) goes −497.6, −115.8, 20.1 for degrees 3, 4,
-    5, steps shrinking by 0.36: the rows converge in the degree there, as on the model (section 55, 0.41 to 0.43), and a
-    geometric reading puts y(10⁴) near 95 (y(3 162) near 170). Below 10³ the three states' y differ by a few units in an
-    alternating way (y(100) = 221.9, 227.5, 224.7), so the next terms E + F ln k depend on the state a little, as D does.
+    1 000) against D(Φ) = −50.59.
+  - And on the ω 7 state (degree 6; S 747, Pe 622, De 1 706; 15 minutes; basis-limit gap 0.0177; guards: pole residue
+    2.8 × 10⁻⁶², the (a) identity 10⁻⁷⁰ or better, the mixed k = 0 form 2.2 × 10⁻³⁴): k P_L2 = 27.906 699, 32.368 763,
+    35.423 497, 37.377 804, 38.574 835, 39.700 860; three-point D −50.78 (k = 100 to 1 000) against D(Φ) = −50.35, so the
+    fits' gap to D(Φ) goes 0.93, 0.58, 0.43 for degrees 4, 5, 6.
+  - In the degree: with the ratio-2 rows of ω 4 (run 38), y(10⁴) goes −497.6, −115.8, 20.1, 88.7 for degrees 3 to 6 (steps
+    381.8, 135.9, 68.6: their ratio grew from 0.36 to 0.50), and y(3 162) goes 147.2, 161.4, 172.9 for degrees 4 to 6 (ratio
+    0.81). So the degree-6 rows still carry a basis error of several units in y at 3 × 10³ and more at 10⁴, and it is not yet
+    shrinking geometrically (a reading: ratio 0.5 would put y(10⁴) near 157). Each trial also changes the state (ω), and
+    below 10³ the states' y alternate by a few units (y(100) = 221.9, 227.5, 224.7, 226.2 for ω 4 to 7; y(10³) = 178.7,
+    194.5, 193.0, 196.7), the state's own next terms, as D(Φ) alternates; above 3 × 10³ the basis error dominates.
   - The trial driver differs from he_2p_dj.rows in two ways, both for speed: the ³Pᵉ and ³Dᵉ solves are done once per k
     (rows did each twice; the (a) identity then tests the ³S channel alone, where the pole lives), and every solve is FLINT's
     approximate one (no error bounds; run 43 found it equal to the certified solve to 10⁻⁹⁶ in k P_L2 on the model at ω 6).
@@ -5011,6 +5020,8 @@ no QED number, no rule, no published value.
   subtract each state's own A₂ (stored), B = B₂(1 + ρ), C = C(Φ) and D(Φ) (`he_2p_own_d_shared.json`); the rows follow P_L2
   on degree-5 ladders only to about k = 3 × 10³, so either the integral below K is cut near 10³ and the part above it comes
   from A₂ to D(Φ) plus (E + F ln k)/k^(3/2) fitted on rows below K (with an allowance for the curvature y shows between
-  100 and 1 000), or the rows are extrapolated in the degree (ω 7 and ω 8 trials). An error δ in k P_L2 between 10³ and 10⁴
-  moves I₂ by about 9 000 δ (section 52), so the ω 6 rows' bend at 10⁴ (δ ≈ 1.2 × 10⁻⁴ there) matters at the 1 level in I₂
-  if those rows are used as they are.
+  100 and 1 000), or the rows are extrapolated in the degree (run 44's ω 5 to 7 trials show that this extrapolation is not
+  yet geometric at 10⁴). An error δ in k P_L2 between 10³ and 10⁴ moves I₂ by about 9 000 δ (section 52); y relates to it by
+  δ(k P_L2) = δy/k^1.5, so a y error of 70 at k = 10⁴ (the ω 7 rows against the ratio-0.5 reading) is δ ≈ 7 × 10⁻⁵ there,
+  which matters at the 0.1 to 1 level in I₂ if those rows are used as they are. A trial of the ω 7 state with a finer
+  ladder (ratio √2) would separate the ladder's density from its degree, as run 39's half ladder did at ω 3.
