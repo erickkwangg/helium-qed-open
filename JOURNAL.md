@@ -4455,3 +4455,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: ψ's own D₁, or a bound on its gap to the printed value; then rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 06:42 UTC — W3c Blind check of W3 (run 32)
+- Did: Run 32 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (0553f1a), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Measured how far the paper's D₁ lies from our trial state's own D₁** (`he_d1_gap.py`). D₁ is the constant of the 1/k term in E_L1's integrand at high photon energy k. The rule for E_L1 must subtract it, and run 31 showed it cannot be fitted. The paper's formula assumes an exact state. Our ψ is a trial state, so its rows follow a slightly different D₁.
+  - On one ψ that gap hides among smaller terms. So I computed the integrand at 15 values of k for three trial states of growing size (S(5), S(6) and S(7)) on one basis. Then I fitted the differences between them, where those smaller terms cancel.
+  - **Checked the paper's D₁ itself.** I fitted each ψ's rows directly, and measured the same fit's bias on He⁺, where every row is exact.
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates)
+  - **The gap is small, and it follows ψ's error at the nucleus.** From S(5) to S(7) it changes by +0.145; from S(6) to S(7) by −0.029. The signs are opposite, like the error in ψ's cusp at the nucleus. Six simple models of that link give a gap of +0.005 to +0.012 on S(7), and about +0.002 on S(8). In E_L1 that is about −0.03.
+  - **The fit needed a term for the basis.** Above k ≈ 10⁴ a small offset between the trial states grows with k. It comes from the basis's error in one part of the integrand (P_ver). With a term for it, the fits agree across every window up to k = 10⁵.
+  - **The paper's D₁ holds for helium to about ±0.05.** Before this run it was tested only to ±3 (run 30). Fitted directly and corrected by the same fit's bias on He⁺, S(7)'s rows give the paper's value to within −0.05 to +0.04. This also tests the formula's electron–electron terms, which the differences cannot see. In E_L1, ±0.05 is ±0.15.
+  - **Run 31's model for B₁ and C₁ works on helium too.** Left free in the fits, the corrections to them come out within 1 % and 10 % of the model's change from S(5) to S(7).
+  - Checks: certified solves agree with the fast ones to 10⁻⁶². On S(7) the new rows equal the stored certified rows of runs 28 and 29. The new perturbed states give the stored E'_A rows exactly.
+  - Tests: the fast set passed (1 238 passed, 6 skipped, in three shards, without the lead's test files; about 7 minutes, partly beside the rows). The new `tests/test_w3c_d1_gap.py` (5 tests, 7 s) passed in full; it was written after the shard lists were built, so it ran separately.
+  - No new claim: these are constants for the coming rule, not a value.
+  - My mistakes: (1) The slip at the start (above). (2) One `tail` call failed, because this runner's `tail` wants `-n`; it had no effect. (3) A draft of the notes had four numbers I had worked out by hand (the offset, one model reading and two E_L1 equivalents). The script now prints them, and the notes quote it. (4) I left a dead line of code in the fit; I removed it, and the output stayed the same.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: rule HE-E1 for E_L1(2³S), pushed before its rows. It covers the bases, the k grid and ψ's own A₁, B₁ and C₁. D₁ is the paper's value plus this run's gap, with u from the gap's range and the ±0.05 check. The tail fit is run 31's, and the rule must test the basis offset. Then E_L(2³S), then 2³P. W3c stays the next task: CLAUDE.md picks an in-progress task first.
+- Status: in progress
