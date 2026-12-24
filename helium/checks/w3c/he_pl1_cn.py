@@ -27,6 +27,7 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_cn.py [WORKERS]   (the b
           on four cores; output in he_pl1_cn_output.txt)
       python helium/checks/w3c/he_pl1_cn.py table       (k P_ver,N with <P^2>_N from main's stored summary, and its steps)
       python helium/checks/w3c/he_pl1_cn.py identities  (the SymPy identities of the spectral form)
+      python helium/checks/w3c/he_pl1_cn.py cusp        (psi's nuclear cusp ratio, he_d2.own_b_ratio, at omega_psi 5 to 7)
       python helium/checks/w3c/he_pl1_cn.py tailcheck   (k P_L1,N = k T_A + k T_Q + k P_ver on `half` at omega 7, psi = S(7),
           from the stored rows of runs 24 and 27, against A_1 + B_1/sqrt(k) + (C_1 ln k + D_1)/k)
 Every number this file prints is an estimate on a finite basis, except the identities, which are exact.
@@ -235,6 +236,11 @@ if __name__ == "__main__":
         table()
     elif len(sys.argv) > 1 and sys.argv[1] == "tailcheck":
         tailcheck()
+    elif len(sys.argv) > 1 and sys.argv[1] == "cusp":
+        import he_d2
+        for om in (5, 6, 7):
+            print(f"cusp: psi S({om}): he_d2.own_b_ratio = <d3(r1) (d psi/d r1)^2> / (Z^2 <d3(r1) psi^2>) - 1 = "
+                  f"{mp.nstr(he_d2.own_b_ratio(om), 6)}")
     elif len(sys.argv) > 1 and sys.argv[1] == "identities":
         r = identities()
         print(f"identities: residuals (a) {r['ra']}, (c) {r['rc']}, (b) {r['rb']}; k^-2 coefficients (per |P_n|^2, per "

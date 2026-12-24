@@ -3205,7 +3205,11 @@ estimates; the identities are exact symbolic checks.
   (run 22's d₀ on S(7)), kP_L1,N − A₁ is 0.515 19 at k = 10⁴ against B₁/√k = 0.469 30. The D₁ that the rows imply,
   k(kP_L1,N − A₁ − B₁/√k) − C₁ ln k, is −172.8, −166.6 and −152.3 at k = 10², 10³ and 10⁴. It drifts, so the rows need
   ψ's own B₁ (a change of about 0.2, 0.5 %, would flatten it from 10³ to 10⁴) or a k^(−3/2) term, as P_L2 and P_L3
-  did (sections 15, 28). Orientation only: these are not ψ's own constants, and no D₁ is taken from this.
+  did (sections 15, 28). Orientation only: these are not ψ's own constants, and no D₁ is taken from this. Later in
+  the run (`cusp`): ψ's nuclear cusp is almost exact at ω_ψ 7 (`he_d2.own_b_ratio` 1.06 × 10⁻⁵; 1.84 × 10⁻⁴ at 5,
+  −1.55 × 10⁻⁵ at 6), so if B₁ followed ψ's cusp as B₂ does (section 15's conjecture) it would move by about 5 × 10⁻⁴,
+  not 0.2. The drift must come from elsewhere: δψ's part at the nucleus, a k^(−3/2) term, or both. On `halfx` the rows
+  up to k = 10⁴ differ from `half`'s by under 3 × 10⁻⁸ (sections 35, 38), so not from the ladder there.
 - **For rule HE-E1** (not written yet). Settled: A₁ is P_pwf's two parts on ψ, with no part from P_ver; P_ver,N is best
   taken with ⟨P²⟩_N (above); one solve per node and basis serves P_pwf's two parts and P_ver (section 38); the build
   takes 6 to 11 minutes. Still open: ψ's own B₁, C₁ and D₁ of P_L1 (for B₁ from ψ's cusp, as for P_L2 in section 14;

@@ -150,3 +150,8 @@ tailcheck: k P_L1,N on half at omega 7, psi = S(7), from the stored rows (estima
   k    100: k T_A =   -14.75285015  k T_Q =   -10.17349592  k P_ver =   -3.041287332  k P_L1 =    -27.9676334  k P_L1 - A_1 =    6.0213024  B_1/sqrt(k) =  4.6929505  implied D_1 = -172.802
   k   1000: k T_A =   -17.02681113  k T_Q =   -13.89861963  k P_ver =   -1.287644457  k P_L1 =   -32.21307522  k P_L1 - A_1 =    1.7758606  B_1/sqrt(k) =  1.4840412  implied D_1 = -166.637
   k  10000: k T_A =   -17.50280305  k T_Q =   -15.52246669  k P_ver =  -0.4484757108  k P_L1 =   -33.47374545  k P_L1 - A_1 =   0.51519038  B_1/sqrt(k) = 0.46929505  implied D_1 = -152.322
+
+## python helium/checks/w3c/he_pl1_cn.py cusp   (later in run 28: is the drift of tailcheck's implied D_1 psi's cusp?)
+cusp: psi S(5): he_d2.own_b_ratio = <d3(r1) (d psi/d r1)^2> / (Z^2 <d3(r1) psi^2>) - 1 = 0.000184075
+cusp: psi S(6): he_d2.own_b_ratio = <d3(r1) (d psi/d r1)^2> / (Z^2 <d3(r1) psi^2>) - 1 = -1.55498e-5
+cusp: psi S(7): he_d2.own_b_ratio = <d3(r1) (d psi/d r1)^2> / (Z^2 <d3(r1) psi^2>) - 1 = 1.05873e-5
