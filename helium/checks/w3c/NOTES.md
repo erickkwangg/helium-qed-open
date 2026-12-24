@@ -712,6 +712,34 @@ them, never printed), counts only.
 off the grid of any rule, on two ladders, and sets each part of P_L1 against its own large-k form (section 40): no
 integral over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 30 (2026-12-24, start 04:41 UTC): the same slip as runs 5 to 29, nothing of the lead's seen
+
+Run 30's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 24 to 29 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md`,
+`CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (`wc -l` only), the last 15 headings of `JOURNAL.md`
+(all W3c's), W3c's run 23 to 29 entries by line range (4281 to the end, all W3c's); the first 100 names in this folder,
+this file's line count and headings, section 0's runs 1 to 4 (with the first lines of run 5) and 28 to 29; the names in
+`tools/` and a `find` for `print_entry.py` (its path only); then `print_entry.py`'s head and `print_entry.py W3c` (W3c's
+entry only, saved to `/tmp` and printed by line and character range), and from there on the rule was kept. Also seen,
+all allowed: this file's sections 1 to 3, 9, 10, 12, 29, 33 and 40; YPP18's appendix A (source lines 645 to 770 of the v3
+file, downloaded again into a new folder outside the repository; the same sha256 as section 1); parts of `he_d2.py`,
+`he_pl2.py`, `he_ea.py`, `he_pl3_sub.py`, `he_d3.py` and `he_pl1_ver.py`; parts of `he_d2_output.txt`,
+`he_ea_output.txt`, `he_d3_output.txt` and `he_own_d_output.txt`; the names in `helium/wavefunctions/`, the head of its
+`quadrature.py` and a `grep` of that file for the names of the operators it returns; the names in `he_ea_rows/`; the head
+of `tests/test_w3c_pl1_parts.py` and the names of three W3c test files (an `ls tests/ | grep` for W3c names); the head of
+`tools/test_shards.py`. To check that this run's edit of `helium/TASKS.md` touched only W3c's entry, a `git diff -U0`
+of that file printed its hunk headers; git's context there is the nearest earlier line that starts with a letter, here
+one general sentence of the task list (it begins "Conventions for all six tasks"), which lies outside every task entry
+(entries are a `### ` heading and `- ` lines), so it is not W3's or W3b's entry. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's
+transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast
+tests were run without `tests/test_w3_*.py` (file lists built without them, never printed), counts only.
+
+**Decision for run 30.** Blind, like runs 5 to 11 and 14 to 29. It evaluates appendix A's printed D₁ on ψ for 2³S, term
+by term, under section 12's readings, and sets it against the rows' D₁ of section 40 (section 41): constants only, no
+integral over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3307,3 +3335,66 @@ rows `he_pl1_parts_rows/` (json), tests `tests/test_w3c_pl1_parts.py` (4 tests, 
   (E + F ln k)/k^1.5, as for P_L2 and P_L3 (sections 15 and 31). Still open: appendix A's D₁ on ψ under both readings
   (section 33 item 5), against the rows' −131 to −137; the tail's shape beyond K, calibrated on He⁺; the grid and the
   solve; ψ's size as the main part of u, as for E_L2 and E_L3.
+
+## 41. Run 30: appendix A's printed D₁ on ψ for 2³S under section 12's readings, against the rows' D₁ (blind; constants only, no integral over k, no value of E_L1)
+
+Code `he_d1.py` (new), output `he_d1_output.txt`, the K part of the source vector stored in
+`he_ea_rows/kK_psi7_R10_8_D5.json`, tests `tests/test_w3c_he_d1.py` (6 tests, 13 s). YPP18's source downloaded again
+(the same sha256 as section 1); appendix A's final D₁ at source lines 735 to 754 of the v3 file, its definitions of
+⟨1/r₁³⟩ and X₁ at lines 755 to 766. Every number is an estimate on a finite basis, except the exact checks.
+
+- **The formula, read for 2³S.** Each term with its (1 ↔ 2) term, which doubles it since |ψ|² is symmetric:
+  the second-order term −2Z⟨H_A(E − H)'⁻¹ Σ_a (r⃗_a/r_a³)·∇_a⟩ = −2Z⟨δψ_A|(K₁ + K₂)ψ⟩/⟨ψ|ψ⟩; E⁽⁴⁾(⟨2/r⟩ − 4E) with
+  E⁽⁴⁾ = ⟨H_A⟩ (once, outside the bracket); ⟨(Z/r₁)(E − V)²⟩, whose Z³/r₁³ takes appendix A's regularized ⟨1/r₁³⟩;
+  −X₁/2; −½⟨p₁²(Z/r₁)p₂²⟩ = −(Z/2)∫∇₁²ψ r₁⁻¹∇₂²ψ; ⟨p₁ⁱ(Z/r₁)(δⁱʲ/r + rⁱrʲ/r³)p₂ʲ⟩ = Z∫∇₁ψ·r₁⁻¹B·∇₂ψ, in
+  he_ea.b_entry's Breit form with φ = ψ; the δ bracket [E − (Z + 1)/r₂ + p₂²/2 + ⟨1/r⟩ + Z²(−7 + 9 ln 2)]πZδ³(r₁) from
+  he_d2's exact d₀, d₁, d_p; and (Z/2)⟨p₁πδ³(r₁)p₁⟩, which near r₁ = 0 is (Z/8)⟨4πδ³(r₁)(ψ₁² + ψ_r²)⟩ after the
+  direction average (ψ₁, ψ_r at (0, r₂, r₂): he_d3's P1c and P1b). Readings (section 12): (a) total L = 0, zero on an
+  S state; (b) l₁ = 0, which keeps (Z/8)⟨4πδ³(r₁)ψ_r²⟩; no projection. The second-order term uses run 23's δψ_A
+  (he_ea's bordered solve with the stored b) and the K part kk_i of the same source vector, he_ea.b_entry's
+  −(Z/4)⟨φ_i|(K₁ + K₂)ψ⟩/π² (run 23 checked it by parts to 2 × 10⁻⁴⁸): the term is 8Σc_i kk_i/N.
+- **Checks.** On one-electron input (every average with electron 2 or r set to zero, hydrogen-like 1s values for
+  electron 1) the code gives twice each of section 9's terms, and Z⁶/2 per electron for the unprojected p δ p term
+  (a test). For hydrogen 1s the second-order term is 3Z⁶ (section 9, exact). The closed-form r₁⁻² integrals
+  (he_pl3_sub) meet he_d2's radial route on ψ to 4 × 10⁻¹⁵ (its stored 15 digits) at ω_ψ = 3, 5, 6, 7, and to
+  10⁻²⁸ on single monomials (a test). Every E'_A of the second-order solves equals run 23's row on the same basis to all
+  12 printed digits (a test), and the second-order term on R(10; 8) + D5 came out the same in two separate runs.
+- **D₁ on ψ** (ω_ψ = 7; parts with their (1 ↔ 2) terms):
+
+  | part | value | He⁺ (Z = 2, one electron, section 9's terms) |
+  |---|---|---|
+  | second order | 203.050 05 | 192 |
+  | E⁽⁴⁾(⟨2/r⟩ − 4E) | −19.993 90 | −16 |
+  | ⟨(Z/r₁)(E − V)²⟩ | −467.074 12 | −466.891 36 |
+  | −X₁/2 | 250.129 01 | 241.445 68 |
+  | −½⟨p₁²(Z/r₁)p₂²⟩ | −3.195 51 | 0 |
+  | tensor | 0.011 01 | 0 |
+  | δ bracket | −95.091 08 | −80.747 22 |
+  | **D₁, (a) total L = 0** | **−132.164 55** | −130.192 90 |
+  | D₁, (b) l₁ = 0 | −132.159 55 | |
+  | D₁, no projection | −98.975 03 | |
+
+  The first-order part (all but the second-order term) is −336.807 65, −335.225 28, −335.213 75 and −335.214 60 at
+  ω_ψ = 3, 5, 6, 7 (steps +0.011 5 and −0.000 8). The second-order term on run 23's response series: 203.017 73,
+  203.041 85, 203.047 99, 203.049 55, 203.049 95 and 203.050 05 for D0 to D5 (steps falling about 4 times per deep pair,
+  the last 1.0 × 10⁻⁴), and 203.049 76 to 203.049 95 for m = 7 to 10 at D4 (steps 7 × 10⁻⁵ to 5 × 10⁻⁵).
+  With ψ = S(8), S(9) and S(10) (run 23's stored b; the first-order part not evaluated there, since he_d2 stored no
+  r₁⁻³ averages beyond ω_ψ = 7) the second-order term is 203.050 14, 203.050 18 and 203.050 20 (steps 9.2, 4.0 and
+  1.7 × 10⁻⁵ from S(7)), and each solve's E'_A equals run 23's row. So the printed D₁ on ψ is settled to about 10⁻³.
+- **Against the rows: the projected reading holds for helium too.** Section 40's rows imply D₁ ≈ −131.0 to −136.6 on
+  ψ = S(7) (with their fitted k^(−3/2) terms removed: −134.5, −133.9, −133.2, −131.0 at k = 10³ to 10⁶; the per-part
+  fits' D's add up to −136.6; raw at 10⁶: −134.3). Appendix A's D₁ with its p πδ³ p term projected, −132.16 under
+  either reading, lies inside that range; without projection, −98.98, it lies 32 to 38 above. So, as section 9 found for
+  one electron, appendix A's D₁ holds for 2³S only with that term projected out, now with every e-e term included. The
+  unprojected term is the cusp part, (Z/8)⟨4πδ³(r₁)ψ₁²⟩ × 2 = 33.18, with ⟨4πδ³(r₁)ψ₁²⟩ = 66.369 045 = Z²d₀(1 + 1.06 × 10⁻⁵).
+  2³S cannot tell reading (a) from (b): they differ by 0.005 (as for D₃, section 29). That question stays for 2³P.
+- **The e-e terms nearly cancel.** Against He⁺'s one-electron D₁ (−130.193, section 40's −130.19), helium's parts move by
+  +11.05 (second order), −3.99 (E⁽⁴⁾ term), −0.18, +8.68 (−X₁/2), −3.20 (p₁²p₂²), +0.01 (tensor) and −14.34 (δ bracket):
+  −1.97 net.
+- **What it means for rule HE-E1.** An error ΔD₁ in the subtracted D₁/k leaves ΔD₁/k in the remainder, which integrates to
+  about (2/3π)ΔD₁ ln K = 1.96 ΔD₁ in E_L1 at K = 10⁴ (section 29's argument for D₃). The rows' fits fix D₁ only to about
+  ±3, so the rule needs D₁ itself. The printed value on ψ is settled to about 10⁻³ in ψ's size and in δψ_A's basis, but
+  the rows on ψ follow ψ's own D₁, which differs from the printed value by terms of ψ's residual: for P_L2 that gap was
+  0.38 and −0.05 at ω_ψ = 5 and 6 (section 17), for P_L3 it needed its own finite-part form (section 30). Not measured
+  here for D₁. Options for the rule: ψ's own D₁ by finite parts (as sections 16, 17 and 30), or the printed value with a
+  measured bound on the gap.

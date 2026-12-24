@@ -4416,3 +4416,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the paper's own D₁ formula on ψ for 2³S under both readings (NOTES.md section 33 item 5), against the rows' −131 to −137; the tail form beyond K calibrated on He⁺; then rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 05:15 UTC — W3c Blind check of W3 (run 30)
+- Did: Run 30 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (e25cbd9), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Evaluated the paper's formula for D₁ on the 2³S trial state ψ** (`he_d1.py`). D₁ is the constant of the 1/k term in E_L1's integrand at high photon energy k. YPP18's appendix A writes it as a sum of averages over the state. One of them is second order: it needs the perturbed state δψ_A of run 23. Another, a p δ p term at the nucleus, can be read in three ways (NOTES.md section 12).
+  - Computed every term on ψ of four sizes, and the second-order term on run 23's series of bases and for four sizes of ψ.
+  - Set the result against the D₁ that run 29's rows imply, about −131 to −137.
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates, except the exact checks)
+  - **The paper's D₁ fits the rows only with its p δ p term projected out, as for hydrogen.** On the largest ψ it is −132.16 with that term projected (under either of two readings, which differ by 0.005) and −98.98 without projection. The rows give −131 to −137. So run 3's finding for one electron holds for helium 2³S too, now with every electron–electron term included.
+  - **The value is settled.** The second-order term is +203.05; it moves by 10⁻⁴ between the last two bases of δψ_A and by 2 × 10⁻⁵ between the last two ψ. The other terms move by 0.001 between the two largest ψ where they were computed.
+  - **The electron–electron terms nearly cancel.** Against He⁺ (one electron, −130.19) they move D₁ by −1.97 in all, though single terms move it by −14 to +11.
+  - **Checks.** On one-electron input the code gives run 3's hydrogen terms exactly. Two routes to the r₁⁻² averages agree to 15 digits. Every solve reproduces run 23's E'_A to all 12 printed digits.
+  - **For the rule.** An error of 1 in D₁ moves E_L1 by about 2. The rows fix D₁ only to about ±3, so the rule must take D₁ from a formula. The paper's formula assumes an exact state. The rows on ψ follow ψ's own D₁, and the gap between the two is not measured yet (for E_L2's similar constant it was 0.38 and −0.05 at the two largest ψ measured).
+  - Tests: the fast set passed (1 224 passed, 6 skipped, in three shards, without the lead's test files; about 12 minutes beside the helium jobs). The new `tests/test_w3c_he_d1.py` (6 tests, 10 to 13 s) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) My first run crashed: a helper returns a tuple, and I read it as a dictionary. Fixed before any number. (3) I first started a one-basis run of the second-order term and then the series that includes that basis; I stopped the first. (4) My first notes cited the formula at source lines 731 to 754; it starts at 735. Fixed before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: ψ's own D₁, or a measured bound on its gap to the paper's value; the tail's shape beyond K, calibrated on He⁺; then rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
