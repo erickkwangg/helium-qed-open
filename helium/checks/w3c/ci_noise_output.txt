@@ -1,0 +1,26 @@
+# W3c run 41 (2026-12-24), this sandbox: AMD EPYC 9V74 (AVX512). Two runs of 'ci_noise.py run', then 'ci_noise.py compare'.
+$ python helium/checks/w3c/ci_noise.py run
+numpy 2.5.5 paths: arctanh X86_V4, exp X86_V4, expm1 X86_V4, log1p X86_V4
+const 5 A 42.69424143746682887 B -187.75668220668407974 C 132.76402320143390057 D -53.401767243154921516
+const 6 A 42.692810459894332098 B -187.71503546135072279 C 132.73457450539433466 D -53.821178360429570375
+const 7 A 42.692838824625148675 B -187.72000665221052938 C 132.73808966816187649 D -53.744163663583975676
+rule HE-EL: 0 printed lines differ from he_el_output.txt; guards gA True, gB True, gC True
+$ NPY_DISABLE_CPU_FEATURES=X86_V4 python helium/checks/w3c/ci_noise.py run
+numpy 2.5.5 paths: arctanh baseline(X86_V2), exp X86_V3, expm1 baseline(X86_V2), log1p baseline(X86_V2)
+const 5 A 42.694241437466544653 B -187.75668220668420033 C 132.76402320143398583 D -53.401767243156271547
+const 6 A 42.692810459892207575 B -187.71503546135108454 C 132.73457450539459046 D -53.821178360335622415
+const 7 A 42.69283882463778923 B -187.72000665220864025 C 132.73808966816054067 D -53.74416366346682139
+rule HE-EL: 7 printed lines differ from he_el_output.txt; guards gA False, gB True, gC True
+  differs:   E_L2: 335.7900406  u 0.361  (its rule's psi term 0.323, the rest 0.0384)
+  differs:   E_L on each psi (the parts' omega-study rows: E_L1 h7sn, E_L2 half n, E_L3 o5wn): S(5) -804.5441107, S(6) -804.3798139, S(7) -804.3691403
+  differs:   steps of the sum: D6 = 0.164297, D7 = 0.0106736
+  differs:     E_L2(2³S) - E_L2(He+) = 22.1803958  u 0.378
+  differs:     E_L(2³S) - E_L(He+) = -19.2438119  u 1.13
+  differs:   guard gA (each part reproduces its stored output): E_L1 True, E_L2 False, E_L3 True -> FAIL
+  differs:   all guards do NOT all pass: the value is exploratory
+$ python helium/checks/w3c/ci_noise.py compare v4.txt v3.txt
+v4.txt: numpy 2.5.5 paths: arctanh X86_V4, exp X86_V4, expm1 X86_V4, log1p X86_V4
+v3.txt: numpy 2.5.5 paths: arctanh baseline(X86_V2), exp X86_V3, expm1 baseline(X86_V2), log1p baseline(X86_V2)
+omega_psi 5: |difference| A 2.8e-13, B 1.2e-13, C 8.5e-14, D 1.4e-12
+omega_psi 6: |difference| A 2.1e-12, B 3.6e-13, C 2.6e-13, D 9.4e-11
+omega_psi 7: |difference| A 1.3e-11, B 1.9e-12, C 1.3e-12, D 1.2e-10

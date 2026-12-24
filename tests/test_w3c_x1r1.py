@@ -20,6 +20,25 @@ import po  # noqa: E402
 
 pytestmark = pytest.mark.slow
 
+_REAL_QUAD = X.he_pl2.quad_I          # taken at collection, before any test body has swapped it
+
+
+@pytest.fixture(autouse=True)
+def _real_quad_and_empty_caches():
+    """W3c run 41: run alone, these tests meet 1e-50; run in one process after a test that called he_pl3_sub.use_exact_rm2
+    (or another swap of he_pl2.quad_I), test_new_block_and_new_old_elements_are_symmetric got 5.0e-41 (NOTES.md section
+    54): the swapped quad_I and he_pl2's integral and contracted are lru-caches keyed without the working precision, so
+    values made at 40 digits came back at 60. Each test here starts from the real quad_I and empty value caches; what was
+    installed before is put back after it."""
+    before = X.he_pl2.quad_I
+    X.he_pl2.quad_I = _REAL_QUAD
+    X.he_pl2.integral.cache_clear()
+    X.he_pl2.contracted.cache_clear()
+    yield
+    X.he_pl2.quad_I = before
+    X.he_pl2.integral.cache_clear()
+    X.he_pl2.contracted.cache_clear()
+
 
 def _mp(q):
     return mp.mpf(int(q.p)) / int(q.q)
