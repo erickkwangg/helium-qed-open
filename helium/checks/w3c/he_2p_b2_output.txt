@@ -1,0 +1,37 @@
+# python helium/checks/w3c/he_2p_b2.py 2 3 4 5 6 7 8   (W3c run 39)
+# d = 4 pi <delta^3(r1) + delta^3(r2)> (exact for the 60-digit rational vector); B2 = -sqrt(2) Z^2 d, C2 = Z^3 d / 2;
+# c = s-wave cusp at r1 = 0 (Kato: 2), rho = m(h,h)/(Z^2 m(g,g)) - 1; d_quad on H3's quadrature (n = 16, an estimate)
+omega 2: N_P 20, E -2.13309725190709; d = 31.6676655961377; B2 = -179.139368699; C2 = 126.6706623846
+    cusp c = 2.00150911404 (c/Z - 1 = 0.0007546); rho = 0.00151702; B2 rho = -0.2718, C2 rho = 0.1922
+    d_quad = 31.6676655961378 (d_quad - d = 4.62e-14); quadrature norm / exact - 1 = 0.00e+00   (0.8 s exact, 39.3 s quadrature)
+omega 3: N_P 40, E -2.13315828627374; d = 31.6267245367798; B2 = -178.9077710934; C2 = 126.5068981471
+    cusp c = 1.99829515353 (c/Z - 1 = -0.0008524); rho = -0.0017011; B2 rho = 0.3043, C2 rho = -0.2152
+    d_quad = 31.6267245367798 (d_quad - d = -1.07e-14); quadrature norm / exact - 1 = 4.44e-16   (0.4 s exact, 38.9 s quadrature)
+    step in d from omega 2: -0.04094
+omega 4: N_P 70, E -2.13316364919361; d = 31.6416750388091; B2 = -178.9923439043; C2 = 126.5667001552
+    cusp c = 2.00054937812 (c/Z - 1 = 0.0002747); rho = 0.000550283; B2 rho = -0.0985, C2 rho = 0.06965
+    d_quad = 31.6416750388092 (d_quad - d = 8.88e-14); quadrature norm / exact - 1 = -2.33e-15   (1.2 s exact, 35.9 s quadrature)
+    step in d from omega 3: 0.01495
+omega 5: N_P 112, E -2.13316413310936; d = 31.6376717251869; B2 = -178.9696977427; C2 = 126.5506869007
+    cusp c = 1.9997856163 (c/Z - 1 = -0.0001072); rho = -0.000214081; B2 rho = 0.03831, C2 rho = -0.02709
+    d_quad = 31.6376717251869 (d_quad - d = 0.00e+00); quadrature norm / exact - 1 = 1.11e-15   (3.2 s exact, 43.5 s quadrature)
+    step in d from omega 4: -0.004003
+omega 6: N_P 168, E -2.13316418358358; d = 31.6389004376787; B2 = -178.9766483901; C2 = 126.5556017507
+    cusp c = 2.00007397002 (c/Z - 1 = 3.699e-5); rho = 7.40055e-5; B2 rho = -0.01325, C2 rho = 0.009366
+    d_quad = 31.6389004376787 (d_quad - d = 1.42e-14); quadrature norm / exact - 1 = 0.00e+00   (7.5 s exact, 55.9 s quadrature)
+    step in d from omega 5: 0.001229
+omega 7: N_P 240, E -2.13316418939391; d = 31.6384890083242; B2 = -178.9743209943; C2 = 126.5539560333
+    cusp c = 1.99996080049 (c/Z - 1 = -1.96e-5); rho = -3.9183e-5; B2 rho = 0.007013, C2 rho = -0.004959
+    d_quad = 31.6384890083242 (d_quad - d = 3.55e-15); quadrature norm / exact - 1 = 2.22e-16   (15.5 s exact, 88.2 s quadrature)
+    step in d from omega 6: -0.0004114
+omega 8: N_P 330, E -2.13316419050923; d = 31.6386684950916; B2 = -178.9753363247; C2 = 126.5546739804
+    cusp c = 2.00001683022 (c/Z - 1 = 8.415e-6); rho = 1.68314e-5; B2 rho = -0.003012, C2 rho = 0.00213
+    d_quad = 31.6386684950916 (d_quad - d = 1.07e-14); quadrature norm / exact - 1 = -3.22e-15   (51.3 s exact, 110.7 s quadrature)
+    step in d from omega 7: 0.0001795
+# python helium/checks/w3c/he_2p_b2.py impact   (W3c run 39; K = 10000)
+omega 3: dB = 0.3043, dC = -0.2152; in I_2 up to K: 2 dB (sqrt K - 1) = 60.26, dC (ln K)^2/2 = -9.128, sum 51.13
+omega 4: dB = -0.0985, dC = 0.06965; in I_2 up to K: 2 dB (sqrt K - 1) = -19.5, dC (ln K)^2/2 = 2.954, sum -16.55
+omega 5: dB = 0.03831, dC = -0.02709; in I_2 up to K: 2 dB (sqrt K - 1) = 7.586, dC (ln K)^2/2 = -1.149, sum 6.437
+omega 6: dB = -0.01325, dC = 0.009366; in I_2 up to K: 2 dB (sqrt K - 1) = -2.623, dC (ln K)^2/2 = 0.3973, sum -2.225
+omega 7: dB = 0.007013, dC = -0.004959; in I_2 up to K: 2 dB (sqrt K - 1) = 1.389, dC (ln K)^2/2 = -0.2103, sum 1.178
+omega 8: dB = -0.003012, dC = 0.00213; in I_2 up to K: 2 dB (sqrt K - 1) = -0.5965, dC (ln K)^2/2 = 0.09035, sum -0.5061
