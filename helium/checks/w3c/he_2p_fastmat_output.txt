@@ -1,0 +1,30 @@
+# W3c run 43: outputs of he_2p_fastmat.py, one block per '# python' line (model bases only; no helium number). Times were taken with three or four jobs sharing four cores, so they are slower than on a quiet machine; the ratios hold.
+# python helium/checks/w3c/he_2p_fastmat.py 2 10,40   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+omega 2, steep 10,40, Pe size 26: by blocks 0.3 s (50 blocks, 21268 table lookups, 39 tables); symmetric H, S: True, True; R3c's build 0.7 s (ratio 2.3); equal entry by entry: H True, S True
+omega 2, steep 10,40, De size 68: by blocks 0.6 s (140 blocks, 53482 table lookups, 52 tables); symmetric H, S: True, True; R3c's build 3.3 s (ratio 6.0); equal entry by entry: H True, S True
+# python helium/checks/w3c/he_2p_fastmat.py 3 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+omega 3, steep 10,20,40,80,160,320,640,1280,2560, Pe size 164: by blocks 8.7 s (722 blocks, 746200 table lookups, 515 tables); symmetric H, S: True, True; R3c's build 26.1 s (ratio 3.0); equal entry by entry: H True, S True
+omega 3, steep 10,20,40,80,160,320,640,1280,2560, De size 472: by blocks 15.2 s (2128 blocks, 2129428 table lookups, 668 tables); symmetric H, S: True, True; R3c's build 127.5 s (ratio 8.4); equal entry by entry: H True, S True
+# python helium/checks/w3c/he_2p_fastmat.py 4 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+omega 4, steep 10,20,40,80,160,320,640,1280,2560, Pe size 251: by blocks 8.1 s (722 blocks, 1531602 table lookups, 515 tables); symmetric H, S: True, True; R3c's build 32.1 s (ratio 4.0); equal entry by entry: H True, S True
+omega 4, steep 10,20,40,80,160,320,640,1280,2560, De size 718: by blocks 21.4 s (2128 blocks, 4346678 table lookups, 668 tables); symmetric H, S: True, True; R3c's build 254.8 s (ratio 11.9); equal entry by entry: H True, S True
+# python helium/checks/w3c/he_2p_fastmat.py src 2 10,40   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+sources, omega 2, steep 10,40, S 64 x 20, vel: by blocks 0.21 s, he_2p_channels 0.25 s; equal entry by entry: True
+sources, omega 2, steep 10,40, S 64 x 20, len: by blocks 0.19 s, he_2p_channels 0.23 s; equal entry by entry: True
+sources, omega 2, steep 10,40, Pe 33 x 20, vel: by blocks 0.17 s, he_2p_channels 0.22 s; equal entry by entry: True
+sources, omega 2, steep 10,40, Pe 33 x 20, len: by blocks 0.16 s, he_2p_channels 0.21 s; equal entry by entry: True
+sources, omega 2, steep 10,40, De 81 x 20, vel: by blocks 0.30 s, he_2p_channels 0.51 s; equal entry by entry: True
+sources, omega 2, steep 10,40, De 81 x 20, len: by blocks 0.29 s, he_2p_channels 0.45 s; equal entry by entry: True
+# python helium/checks/w3c/he_2p_fastmat.py src 4 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+sources, omega 4, steep 10,20,40,80,160,320,640,1280,2560, S 334 x 70, vel: by blocks 1.49 s, he_2p_channels 2.55 s; equal entry by entry: True
+sources, omega 4, steep 10,20,40,80,160,320,640,1280,2560, S 334 x 70, len: by blocks 1.42 s, he_2p_channels 1.75 s; equal entry by entry: True
+sources, omega 4, steep 10,20,40,80,160,320,640,1280,2560, Pe 273 x 70, vel: by blocks 0.94 s, he_2p_channels 2.00 s; equal entry by entry: True
+sources, omega 4, steep 10,20,40,80,160,320,640,1280,2560, Pe 273 x 70, len: by blocks 0.94 s, he_2p_channels 1.72 s; equal entry by entry: True
+sources, omega 4, steep 10,20,40,80,160,320,640,1280,2560, De 766 x 70, vel: by blocks 1.99 s, he_2p_channels 6.28 s; equal entry by entry: True
+sources, omega 4, steep 10,20,40,80,160,320,640,1280,2560, De 766 x 70, len: by blocks 1.92 s, he_2p_channels 5.31 s; equal entry by entry: True
+# python helium/checks/w3c/he_2p_fastmat.py fast 5 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+omega 5, steep 10,20,40,80,160,320,640,1280,2560, Pe size 344: by blocks 12.6 s (722 blocks, 2641920 table lookups, 515 tables); symmetric H, S: True, True
+omega 5, steep 10,20,40,80,160,320,640,1280,2560, De size 976: by blocks 41.6 s (2128 blocks, 7438800 table lookups, 668 tables); symmetric H, S: True, True
+# python helium/checks/w3c/he_2p_fastmat.py fast 6 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+omega 6, steep 10,20,40,80,160,320,640,1280,2560, Pe size 444: by blocks 31.7 s (722 blocks, 4122984 table lookups, 515 tables); symmetric H, S: True, True
+omega 6, steep 10,20,40,80,160,320,640,1280,2560, De size 1248: by blocks 86.9 s (2128 blocks, 11502900 table lookups, 668 tables); symmetric H, S: True, True

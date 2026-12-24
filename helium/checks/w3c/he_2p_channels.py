@@ -163,11 +163,16 @@ def repulsion_matrix(channel, basis):
     return W
 
 
-def channel_matrices(channel, basis, Z=2):
-    """(H, S) as flint.fmpq_mat, divided by pi^2 and summed over components."""
+def channel_matrices(channel, basis, Z=2, fast=True):
+    """(H, S) as flint.fmpq_mat, divided by pi^2 and summed over components. Run 43: ³Pᵉ and ³Dᵉ by he_2p_fastmat's block
+    products, equal to R3c's builds entry by entry (tests/test_w3c_2p_fastmat.py; NOTES.md section 56); fast=False gives
+    R3c's builds."""
     if channel == "S":
         H, S = s_build(basis, Z, triplet=True)
         return 2 * H, 2 * S
+    if fast:
+        import he_2p_fastmat as fm
+        return fm.pe_matrices(basis, Z, +1) if channel == "Pe" else fm.de_matrices(basis, Z)
     if channel == "Pe":
         return pe.build_matrices(basis, Z, +1)
     return de.build_matrices(basis, Z)
