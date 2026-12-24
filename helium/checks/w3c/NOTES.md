@@ -3831,3 +3831,39 @@ the rule again, about 40 s, marked slow). Everything here is an estimate, not a 
     have failed here), and inside u_ψ. Section 47 measures E_L3's step.
 - **Not covered:** 2³P. No comparison with W3 or with any published value was made. That is the task's last step, by a
   script written before it is run, after all of the checker's values are pushed.
+
+## 47. Run 34: E_L3's ω_ψ = 8 step, a diagnostic after rule HE-EL's one application (blind; not part of any rule)
+
+Started after rule HE-EL was applied (section 46); nothing here changes any rule's value or u. Code `he_el_omega8.py`,
+output `he_el_omega8_output.txt` (the diagnostic, then its `fp` mode); rows `he_el3_rows/densex_o5_w8.json`
+(`he_el3_rows.py densex 5 8`, unchanged: N_D 552, N_P 496, setup 251 s, rows 232 s on four workers, largest arb radius
+2.1 × 10⁻⁷⁷); ψ's own A₃ at ω_ψ 8 by `he_a3_own.py 8 12 16` (129 s, appended to `he_a3_own_output.txt`). Test:
+`tests/test_w3c_el_value.py`'s third test (the stored rows cover the grid; the stored A₃). Estimates.
+
+- **Why E_L3.** Of the three parts' geometric remainders in rule HE-EL's u_ψ, E_L3's is the largest (0.057; E_L2's 0.033,
+  E_L1's 0.009). E_L2's ω_ψ = 8 step was already measured (run 15). E_L1's rows at S(8) need a new build and ψ's own D₁ at
+  S(8), so its step stays projected.
+- **ψ's own constants at ω_ψ 8**, by rule HE-E3's routes: A₃ = −49.768 129 240 384 (`he_a3_own`, H3's rule at n = 16, as
+  at ω_ψ 7; the finite-part route gives 1.03 × 10⁻⁵ more), B₃ = 375.435 665, C₃ = −530.946 236 and D₃ = 1 175.038 387 (the
+  finite-part route, one constant per part, grid 0). `he_d3_own.prepare` raised OverflowError at ω_ψ 8: it converts each
+  exact rational by float(p)/float(q), and some p and q now exceed the float range. The diagnostic replaces it, in its own
+  process only, by the correctly rounded p/q (`he_d3_own.py` is left as it is). At ω_ψ 7 the replaced route gives rule
+  HE-E3's constants to 1.3 × 10⁻⁶ (B₃), 6.4 × 10⁻⁷ (C₃) and 7.1 × 10⁻⁶ (D₃), and with them I3[o5w7] moves by −0.000 35:
+  the finite parts cancel large terms, so a last-bit change in the coefficients shows at that level.
+- **The finite-part route is less precise at ω_ψ 8.** Its own error measures, zero in exact arithmetic, grow 23 to 48
+  times from ω_ψ 7 to 8 (`he_el_omega8.py fp`): its A₃ against `he_a3_own`'s (−2.1 × 10⁻⁷, then 1.03 × 10⁻⁵), the poles of
+  A₃ and D₃ that must vanish, and the difference of the region's two halves (9.1 × 10⁻⁸, then −4.1 × 10⁻⁶). A
+  double-precision quadrature of large cancelling terms loses digits as ψ grows. If the constants' error in I3 grows in
+  the same proportion as these measures, it is a few per cent of E_L3's Δ₈ below. In the sum's Δ₈ it could be a sizeable
+  part of that small number, but nowhere near u_ψ. B₃, C₃ and D₃ at S(8) by an exact route, or at higher precision, would
+  settle it.
+- **The step.** I3[o5w8] = −5 160.396 063 (fit rms 0.006, δ₀ = 5.214 × 10⁻⁴; the k = 0 plateau moves by −1.2 × 10⁻⁶ from
+  o5w7). E_L3's steps in I3: Δ₆ = −5.015, Δ₇ = +1.033, Δ₈ = −0.297. The ratio grows from −0.206 to −0.287, as E_L2's did
+  (−0.171, then −0.376). Δ₈ is inside rule HE-E3's u_ω (2.067). In E_L3, Δ₈ = −0.063 (−0.045 projected).
+- **The sum's next step.** Δ₈ = +0.0078 (E_L1, projected) + 0.0608 (E_L2, measured in run 15) − 0.0630 (E_L3, measured
+  here) = **+0.0056** α⁷m. The sum's steps are +0.164, +0.011, +0.006: E_L2's and E_L3's steps cancel again, so the
+  cancellation is not an accident of one step. |Δ₈| is 2.8 % of u_ψ (0.199), and inside 2|Δ₇| (0.021). If E_L1's ratio grew
+  as E_L3's or E_L2's did, the sum's Δ₈ would be +0.011 or +0.016.
+- **Reading.** E_L's dependence on ψ looks much smaller than u_ψ allows: the measured steps support u_ψ, and suggest that the
+  rule's third term (the parts' remainders added without cancellation) is generous. The rule's value and u stand as
+  printed; narrowing u_ψ would need a deviation, and that is the owner's call.

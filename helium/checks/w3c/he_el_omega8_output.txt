@@ -1,0 +1,25 @@
+# W3c run 34: python helium/checks/w3c/he_el_omega8.py, a diagnostic after rule HE-EL's one application (not part of any rule). Started 08:00:40 UTC.
+diagnostic after rule HE-EL, not part of any rule: E_L3's omega_psi = 8 step (estimates)
+  psi's own constants at omega_psi 7 by the routes used here, against rule HE-E3's CONSTANTS[7]: A3 -3.24e-15, B3 1.29e-6, C3 6.41e-7, D3 -7.08e-6
+  psi's own constants at omega_psi 8: A3 -49.768129240384, B3 375.435664907626, C3 -530.946235816084, D3 1175.03838679028  (A3 of the finite-part route -49.768118980306, minus he_a3_own's 1.03e-5)
+  I3[o5w7] with the omega_psi 7 constants of this route minus with rule HE-E3's: -0.000352
+  o5w5  N_D 552 N_P 496  Q0 -702.394786489  Q12 -4365.31976411  delta0 0.000477377  T -83.6299629  I3 -5156.11780825  (fit rms 0.00613; E -4314.401; largest radius 3.1e-77; R_N(0)/10 -2.121664723)
+  o5w6  N_D 552 N_P 496  Q0 -702.107919862  Q12 -4369.77720666  delta0 0.000520096  T -84.0469681  I3 -5161.13253579  (fit rms 0.0093; E -4341.482; largest radius 1.7e-77; R_N(0)/10 -2.121568617)
+  o5w7  N_D 552 N_P 496  Q0 -702.118786389  Q12 -4368.80914543  delta0 0.000521806  T -83.9537903  I3 -5160.09926211  (fit rms 0.00521; E -4335.008; largest radius 1.9e-77; R_N(0)/10 -2.121568682)
+  o5w8  N_D 552 N_P 496  Q0 -702.125391432  Q12 -4369.07521358  delta0 0.000521438  T -83.9816006  I3 -5160.39606321  (fit rms 0.00583; E -4336.982; largest radius 2.1e-77; R_N(0)/10 -2.121569882)
+  k = 0 plateau R_N(0)/10: o5w8 minus o5w7 -1.2e-6
+  E_L3 steps in I3: D6 -5.01473, D7 1.03327, D8 -0.296801;  ratios D7/D6 -0.206, D8/D7 -0.2872;  rule HE-E3's u_omega 2|D7| = 2.067
+  in E_L3: D8 -0.062983 (projected by D7 r: -0.04518)
+  the sum's next step D8 = 0.007814 [E_L1 (projected)] + 0.06077 [E_L2 (measured, run 15)] + -0.06298 [E_L3 (measured here)] = 0.005603  (alpha^7 m)
+  the sum's steps: D6 0.164297, D7 0.0106739, D8 0.005603;  rule HE-EL's u_psi 0.1992, |D8|/u_psi = 0.0281, 2|D7| = 0.02135
+  reading: with E_L1's next step at the third ratio of E_L3's (-0.287): D8 of the sum 0.0113, E_L2's (-0.376): D8 of the sum 0.0155
+exit 0
+
+$ python helium/checks/w3c/he_el_omega8.py fp      (started 08:08:32 UTC)
+the finite-part route's error measures (zero for exact arithmetic), grid 0, with _prepare:
+  A3 - he_a3_own   omega_psi 7 -2.14e-07   omega_psi 8  1.03e-05   ratio |8/7| 48.0
+  A3 pole eps^0    omega_psi 7 -2.52e-07   omega_psi 8  8.77e-06   ratio |8/7| 34.8
+  A3 pole eps^-1   omega_psi 7 -7.59e-08   omega_psi 8  1.72e-06   ratio |8/7| 22.7
+  D3 pole eps^-2   omega_psi 7  1.72e-07   omega_psi 8 -6.39e-06   ratio |8/7| 37.2
+  halves differ    omega_psi 7  9.06e-08   omega_psi 8 -4.14e-06   ratio |8/7| 45.7
+exit 0
