@@ -70,6 +70,8 @@ def test_pole_position_rows_reproduce_the_stored_output():
 
 
 def test_po_conventions_and_the_residue_at_omega_4():
+    d1, d2 = he_2p_s_residue.ypp18_l0_weight()
+    assert d1 == 0 and d2 == 0  # YPP18's (1/3)|<2³S|Psi_0>|^2 with its vector norm is the per-component residue
     (n, ds, dh), rows = he_2p_s_residue.main(omegas=(4,))
     assert n == 20 and ds == 0 and dh == 0  # S_po = 6 S_pstate, H_po = 6 H_pstate exactly
     r = rows[0]

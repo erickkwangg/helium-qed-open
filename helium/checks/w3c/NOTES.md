@@ -3967,6 +3967,16 @@ name); ω stays a basis size. A model and one electron only; no QED number for h
       −5.8 × 10⁻⁷ and −1.6 × 10⁻⁷ from ω = 7). The oscillator strength in the length and velocity forms, printed as an
       internal check only, differs by 4.7 × 10⁻⁶ at ω = 9 (f_L's last steps −5.9 × 10⁻⁷ and −2.0 × 10⁻⁷). No published
       value is compared.
-    - Still open: section 2's channel weights (1/3, 1/2, 1/4 of YPP18's norms) against these per-component elements.
-  - New: the ³Pᵉ and ³Dᵉ bases with their matrices and sources, and P_L3's ³Pᵒ, ³Dᵒ, ³Fᵒ channels (YPP18 equation `30`,
-    to be read before coding, including how 2³P's own ³Pᵒ term enters).
+    - Section 2's channel weights. YPP18 (v3 source, subsection "Angular decomposition", lines 410 to 460, re-read in this
+      run from a fresh download with the same sha256 prefix, Table 1 left out) normalizes the vector state as
+      Σᵢ⟨φⁱ|φⁱ⟩ = 1 and writes the ³S part as (1/3)⟨Ψ₀|G|Ψ₀⟩ with Ψ₀ = P·φ. Its 2³S residue equals the per-component c²
+      above (`he_2p_s_residue.ypp18_l0_weight`, SymPy; both differences 0). The ³Pᵉ (1/2, Ψ₁ = P × φ) and ³Dᵉ (1/4, Ψ₂ the
+      symmetric traceless part) weights are to be checked the same way when those channels exist.
+    - YPP18 says nothing about the pole in the parts read. Its k integral below K = 10 to 100 is done on the diagonalized
+      spectrum (lines 512 to 514), where the principal value is implicit (a reading).
+  - New: the ³Pᵉ and ³Dᵉ bases with their matrices and sources (YPP18 appendix "Wave functions in Cartesian
+    coordinates", after Schwartz: r1 × r2 F for ³Pᵉ; for ³Dᵉ the traceless r1ⁱr1ʲ F plus the symmetrized traceless
+    r1ⁱr2ʲ G; each minus its exchange for triplets), and P_L3's ³Pᵒ, ³Dᵒ, ³Fᵒ channels
+    (equation `30` and the three P_L3,L^sym with weights (3k²/2)(4/3), (3k²/2)(6/5), (3k²/2)(1/5)). In the ³Pᵒ channel
+    2³P itself may be an intermediate state with E_n = E: a pole at k = 0 under the factor k², so no pole in the
+    integrand; to be checked in code when that channel is built.

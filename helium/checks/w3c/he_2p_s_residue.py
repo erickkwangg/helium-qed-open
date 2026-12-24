@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "r3c"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "wavefunctions"))
 
 import flint  # noqa: E402
+import sympy as sp  # noqa: E402
 from pe import lin, mono, mul  # noqa: E402
 import po  # noqa: E402
 from pstate import build_components_p, pstate_set  # noqa: E402
@@ -95,7 +96,24 @@ def residue(omega, prec=256):
     return out
 
 
+def ypp18_l0_weight():
+    """YPP18 (arXiv:1808.00806v3 source, subsection "Angular decomposition", lines 410 to 460): the reference vector
+    state is normalized as sum_i <phi^i|phi^i> = 1, and P_{L=0}(k) = (1/3) <Psi_0|(E - H - k)^-1_{³S}|Psi_0> with
+    Psi_0 = P . phi. Its 2³S residue (1/3)|<psi_S|Psi_0>|^2 against the per-component |<psi_S|P_z|Psi_z>|^2
+    (<Psi_z|Psi_z> = 1) and this script's V^2/(36 s_S s_P). Inputs: sum_i <psi_S|grad^i Psi_i> = -pi^2 V (po.py's V sums
+    the three components and drops pi^2; real functions, grad anti-Hermitian), the per-component element is a third of
+    it (rotational invariance), and the solvers' norms are 2 pi^2 s. Returns the two differences (both must be 0)."""
+    V, sS, sP = sp.symbols("V s_S s_P", positive=True)
+    pi2 = sp.pi ** 2
+    ypp = sp.Rational(1, 3) * (pi2 * V) ** 2 / ((2 * pi2 * sS) * (3 * 2 * pi2 * sP))
+    per_component = (pi2 * V / 3) ** 2 / ((2 * pi2 * sS) * (2 * pi2 * sP))
+    mine = V ** 2 / (36 * sS * sP)
+    return sp.simplify(ypp - mine), sp.simplify(per_component - mine)
+
+
 def main(omegas=(4, 5, 6, 7)):
+    d1, d2 = ypp18_l0_weight()
+    print(f"(0) YPP18's (1/3)|<2³S|Psi_0>|^2 minus V^2/(36 s_S s_P): {d1}; per component minus it: {d2}")
     t = time.time()
     n, ds, dh = convention_check(2)
     print(f"(1) po.py against pstate.py on the 2³P basis at omega 2 ({n} functions): max |S_po - 6 S| = {ds}, "
