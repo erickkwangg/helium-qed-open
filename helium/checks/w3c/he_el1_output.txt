@@ -1,0 +1,27 @@
+# W3c run 33: rule HE-E1 applied once (he_el1.py unchanged since e1383bc; rows pushed in b0021b6). Started 07:28:31 UTC.
+rule HE-E1 (he_el1.py, NOTES.md section 44): E_L1(2³S) = (2/3pi) I1; estimator EFGHI on the P2 nodes with k >= 300; rows from he_el1_rows/el1_<set>.json
+  x8    psi S(7) halfx omega 8 N 1066:  Q0 -62.3959980948  Q12 -96.4035896961  T -53.8726206  I1 -212.672208387  rms 0.0237  (E, F, G, H, I = 1578.33, -382.3935, -11202.87, 1368.533, 28470.85)
+        A1 -33.9889358245331  B1 46.9295041061  C1 66.3679893564  D1 -132.1560513 (D1,pr -132.1645513 + g 0.0085)
+  x7    psi S(7) halfx omega 7 N 976:  Q0 -62.3959980204  Q12 -96.401288387  T -53.8429093  I1 -212.640195724  rms 0.0251  (E, F, G, H, I = 1560.975, -380.9373, -11666.74, 1462.262, 29971.05)
+        A1 -33.9889358245331  B1 46.9295041061  C1 66.3679893564  D1 -132.1560513 (D1,pr -132.1645513 + g 0.0085)
+  h7s7  psi S(7) half omega 7 N 848:  Q0 -62.3959980201  Q12 -96.4011605662  T -53.8380641  I1 -212.63522265  rms 0.0256  (E, F, G, H, I = 1557.673, -380.666, -11764.6, 1481.476, 30296.68)
+        A1 -33.9889358245331  B1 46.9295041061  C1 66.3679893564  D1 -132.1560513 (D1,pr -132.1645513 + g 0.0085)
+  h7s6  psi S(6) half omega 7 N 848:  Q0 -62.3955904805  Q12 -96.2038713513  T -53.8137139  I1 -212.413175716  rms 0.0259  (E, F, G, H, I = 1553.756, -380.257, -11868.63, 1502.201, 30635.51)
+        A1 -33.9892575529557  B1 46.9294720477  C1 66.3688001409  D1 -132.1841696 (D1,pr -132.1634156 + g -0.020754)
+  h7s5  psi S(5) half omega 7 N 848:  Q0 -62.4000848758  Q12 -97.2764421419  T -54.0755976  I1 -213.752124609  rms 0.0168  (E, F, G, H, I = 1657.739, -389.3563, -9065.47, 938.4031, 21540.12)
+        A1 -33.9861782525763  B1 46.9303905989  C1 66.3633865083  D1 -132.027338 (D1,pr -132.180658 + g 0.15332)
+
+  I1* = I1[x8] = -212.672208387   u (in I1) = 1.747
+  **E_L1(2³S) = -45.1304443 with u 0.371** (alpha^7 m; an estimate)
+  u terms (in I1, then in E_L1): u_quad 1.0e-6 (2.12e-7); u_basis 0.064 (0.0136); u_ladder 0.00995 (0.00211); u_omega 0.444 (0.0942); u_tail 0.302 (0.0642); u_BC 0.036 (0.00765); u_D 0.89 (0.189)
+  omega_psi steps on half omega 7: D6 = 1.33895, D7 = -0.222047 (geometric by the rule)
+  sub-windows on x8: T = -53.7574113, -53.9999533 against -53.8726206;  I1 with the printed B1, C1 on psi's d0: -212.708243571;  dI1/dD1 = -14.4781, U_D1 = 0.0615
+  reading: x8 with EFGHI + d0 k^1.5 (offset removed from k >= 1): I1 -213.128078011, d0 2.756e-6, rms 0.00302 (on He+ this form errs by -0.175, section 42)
+  reading: x7 with EFGHI + d0 k^1.5 (offset removed from k >= 1): I1 -213.124283547, d0 2.927e-6, rms 0.00304 (on He+ this form errs by -0.175, section 42)
+  reading: h7s7 with EFGHI + d0 k^1.5 (offset removed from k >= 1): I1 -213.128031586, d0 2.98e-6, rms 0.00301 (on He+ this form errs by -0.175, section 42)
+  reading: x8's fitted E, F = 1578.33, -382.3935 against He+'s 1618.632, -374.7778 (ratios 0.9751, 1.02)
+  guard g1 (k = 0, |P_L1,N(0) - P_L1(0)| < 1e-3): x8 0.0003321, x7 0.0003271, h7s7 0.0003271 -> pass
+  guard g2 (fit rms < 1 in y): x8 0.0237, x7 0.0251, h7s7 0.0256, h7s6 0.0259, h7s5 0.0168 -> pass
+  guard g3 (certified against approx solve < 1e-40): x8 2.7e-62, x7 8.5e-61, h7s7 5.6e-63, h7s6 7.8e-64, h7s5 8.3e-63 -> pass
+  guard g4 (|kP[x8] - kP[x7]| < 1e-5 on P2): largest 3.45e-7 -> pass
+  all guards pass

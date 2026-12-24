@@ -789,6 +789,30 @@ fast tests were run without `tests/test_w3_*.py` (file lists built without them,
 printed D₁ on the helium rows, by differences between trial functions (section 43): constants only, no integral over k,
 no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 33 (2026-12-24, start 06:44 UTC): the same slip as runs 5 to 32, nothing of the lead's seen
+
+Run 33's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 27 to 32 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md`,
+`CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (`wc -l` only), the last 15 headings of `JOURNAL.md`
+(all W3c's), W3c's run 26 to 32 entries by line range (4342 to the end, all W3c's), the names in `helium/`,
+`helium/checks/` and this folder (`w3` among them, not opened), this file's headings and section 0's runs 1 to 13; then
+`print_entry.py W3c` (W3c's entry only; the tool saved it to a file outside the repository and showed its first 2 KB, of
+W3c's own entry; then printed by line and character range), and from there on the rule was kept. Also seen, all
+allowed: this file's sections 2, 23 to 25, 31 to 33, 38 and 42 to 43; parts of `he_d1_gap.py` and its output,
+`he_pl1_fast.py`, `he_pl2_ladder.py`, `he_pl1_a.py`, `he_ea.py`, `he_pl1_bown.py`, `he_el2.py`, `hep_el1_tail.py` and
+its output, `print_entry.py`, R3c's `po.build_matrices`; the names in `he_ea_rows/` and `he_el1_rows/`;
+`tests/test_w3c_el3_rule.py` and `tests/test_w3c_el3_value.py`; the head of `tools/test_shards.py`; the first 20 lines
+of `CLAIMS.md` (its header), the largest claim ID (by a `grep -o` of the IDs only) and W3c's own rows P-173 and P-174
+(by exact ID). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, the claim rows
+that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (file lists built without
+them, never printed), counts only.
+
+**Decision for run 33.** Blind, like runs 5 to 11 and 14 to 32. It writes rule HE-E1 for E_L1(2³S) and pushes it before
+its rows (section 44), then makes the rows and applies the rule once (section 45). Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3652,3 +3676,67 @@ produces is an estimate (PREREGISTRATION.md section 2); u is a numerical uncerta
 - **Test:** `tests/test_w3c_el1_rule.py` (4 tests, 5 s): EFGHI's exact form and tail on synthetic rows, He⁺'s error and
   U_CAL, the estimator's linear answers to the constants (section 42's, independent of the rows), and ψ's constants
   against run 32's table (section 43).
+
+## 45. Run 33: rule HE-E1 applied: E_L1 of helium 2³S (blind; an estimate)
+
+Run 33 is blind to the lead (section 0). Rule HE-E1 (section 44; pushed in e1383bc) was applied once, at 07:28 UTC, with
+`he_el1.py` and everything it reads unchanged since that commit (`git diff e1383bc` on `he_el1.py`, `he_el2.py`,
+`hep_el1_tail.py`, `he_kgrid.py`, `he_d1_gap.py`, `he_pl1_bown.py`, `he_d1_output.txt` and `d1_gap_second.json` is
+empty), on the rows pushed in b0021b6 before any integral of them. Output: `he_el1_output.txt`. Tests:
+`tests/test_w3c_el1_rule.py` (4) and `tests/test_w3c_el1_value.py` (2; the stored rows cover the grid, and `he_el1.py`
+run again prints the stored output), 6 tests in 5 s. Everything here is an estimate, not a proof.
+
+- **Rows** (`he_el1_rows.py`, log `he_el1_rows_output.txt`). One build of HB0, Qm and S on `halfx` ω 8 (N 1 066), 584 s
+  on four workers; po.py's exact H and S in 114 s; then each set from sub-matrices:
+
+  | set | ψ | ³Pᵒ basis | N | vectors, solves (s) | certified − approx | P_L1,N(0) − P_L1(0) |
+  |---|---|---|---|---|---|---|
+  | x8 | S(7) | `halfx` ω 8 | 1 066 | 382, 540 | 2.7 × 10⁻⁶² | 3.321 × 10⁻⁴ |
+  | x7 | S(7) | `halfx` ω 7 | 976 | 360, 432 | 8.5 × 10⁻⁶¹ | 3.271 × 10⁻⁴ |
+  | h7s7 | S(7) | `half` ω 7 | 848 | 330, 324 | 5.6 × 10⁻⁶³ | 3.271 × 10⁻⁴ |
+  | h7s6 | S(6) | `half` ω 7 | 848 | 250, 207 | 7.8 × 10⁻⁶⁴ | (not guarded) |
+  | h7s5 | S(5) | `half` ω 7 | 848 | 191, 199 | 8.3 × 10⁻⁶³ | (not guarded) |
+
+  On S(7), E'_A, A_A, A_Q, ⟨H_B⟩, ⟨P²⟩ and bᵀS⁻¹b/N on `half` ω 7 equal run 32's to all 16 printed digits. On `halfx` ω 8
+  the finite-basis constant ½(bᵀS⁻¹b/N − ⟨P²⟩) is −4.075 × 10⁻⁹ (`python`, from the printed 4.365 343 213 008 699 and
+  4.365 343 221 158 795; −8.97 × 10⁻⁹ at ω 7, section 38).
+- **A restart before any row.** The first start ran the five sets on four workers from 07:03. Each worker held about
+  2.5 GB before its arb matrices (copies of the exact H and S), so four of them risked the runner's 16 GB. The job was
+  stopped at 07:05, before any set had finished its vectors (no row file existed), and restarted at 07:06 from the stored
+  build with three workers, each now dropping its exact and string copies after conversion. No formula changed; the
+  change is in b0021b6 with the rows.
+- **The value.** **E_L1(2³S) = −45.130 444 with u = 0.371** (α⁷m; I1* = −212.672 208 in the units of the k integral).
+
+  | set | Q0 | Q12 | T (beyond 10⁴) | I1 | fit rms | E, F |
+  |---|---|---|---|---|---|---|
+  | x8 | −62.395 998 095 | −96.403 589 696 | −53.872 621 | −212.672 208 387 | 0.024 | 1 578.3, −382.39 |
+  | x7 | −62.395 998 020 | −96.401 288 387 | −53.842 909 | −212.640 195 724 | 0.025 | 1 561.0, −380.94 |
+  | h7s7 | −62.395 998 020 | −96.401 160 566 | −53.838 064 | −212.635 222 650 | 0.026 | 1 557.7, −380.67 |
+  | h7s6 | −62.395 590 481 | −96.203 871 351 | −53.813 714 | −212.413 175 716 | 0.026 | 1 553.8, −380.26 |
+  | h7s5 | −62.400 084 876 | −97.276 442 142 | −54.075 598 | −213.752 124 609 | 0.017 | 1 657.7, −389.36 |
+
+  Constants on S(7): A₁ = −33.988 935 82, B₁(ψ) = 46.929 504 1, C₁(ψ) = 66.367 989 4, D₁ = −132.156 051 (D₁,pr
+  −132.164 551 + g 0.0085).
+- **u** (in I1; E_L1's u is 2/3π times the sum, 1.747 → 0.371): u_D = 0.890 (0.189 in E_L1), u_ω = 0.444 (0.094; Δ₆ =
+  +1.339, Δ₇ = −0.222, so |Δ₇| ≤ |Δ₆|/2 and the rule calls it geometric), u_tail = 0.302 (0.064; sub-windows −53.757 and
+  −54.000 against −53.873, plus U_CAL 0.175), u_basis = 0.064 (0.014), u_BC = 0.036 (0.008), u_ladder = 0.010 (0.002),
+  u_quad 10⁻⁶. In E_L1: 0.189 from D₁'s formula, 0.094 from ψ's size, 0.064 from the tail, 0.023 from everything else (`python`).
+- **Guards:** all pass. g1: 3.32 × 10⁻⁴ (x8), 3.27 × 10⁻⁴ (x7, h7s7); g2: largest rms 0.026; g3: largest 8.5 × 10⁻⁶¹;
+  g4: largest |kP[x8] − kP[x7]| on P2 3.45 × 10⁻⁷.
+- **Readings** (estimates; not part of the value or its u):
+  - **The ³Pᵒ basis hardly matters.** ω 7 → 8 moves I1 by −0.032 (`python`: x8 − x7), the ladder by −0.005 (x7 − h7s7).
+    Q0 (k < 1) agrees on the three S(7) sets to 10⁻⁷. g4's 3.45 × 10⁻⁷ is below section 43's 10⁻⁶ seen between ψ.
+  - **ψ's size limits the value, with D₁'s formula**, as ψ's size did for E_L2 and E_L3. The ω_ψ steps alternate,
+    +1.339 then −0.222 (ratio −0.166 by `python`; E_L2's were +2.23, −0.38, E_L3's −5.01, +1.03). With three sizes that
+    is a reading, not a bound.
+  - **Rule HE-E3's offset form**, EFGHI + d₀k^1.5 with the offset removed from k ≥ 1, gives I1 = −213.128 on x8 (−213.124
+    on x7, −213.128 on h7s7), with d₀ = 2.8 to 3.0 × 10⁻⁶ on all three bases. The offset does not shrink with the basis,
+    so it is not P_ver's basis error (whose constant halves from ω 7 to 8); it is the fit taking up shape. That form errs by
+    −0.175 on He⁺ against EFGHI's −0.087. Each corrected by its He⁺ error, the two forms differ by −0.368 in I1 (−0.078 in
+    E_L1, by `python`), inside u (1.747) and close to u_tail (0.302).
+  - The fitted shape carries over from He⁺ plausibly: E and F on x8 are 0.975 and 1.02 times He⁺'s. That is not a test.
+  - The tail beyond 10⁴ is −53.87 of I1's −212.67; for He⁺ it is −51.57 of −194.76 (section 42). The fit, not the rows,
+    carries most of u_tail.
+- **Not covered:** E_L of 2³S (the sum of E_L1, E_L2 and E_L3 needs a rule for how their u combine; their ψ-size terms
+  are correlated); 2³P. No comparison with W3 or with any published value was made. That is the task's last step, by a
+  script written before it is run, after all of the checker's values are pushed.

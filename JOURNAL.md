@@ -4475,3 +4475,20 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: rule HE-E1 for E_L1(2³S), pushed before its rows. It covers the bases, the k grid and ψ's own A₁, B₁ and C₁. D₁ is the paper's value plus this run's gap, with u from the gap's range and the ±0.05 check. The tail fit is run 31's, and the rule must test the basis offset. Then E_L(2³S), then 2³P. W3c stays the next task: CLAUDE.md picks an in-progress task first.
 - Status: in progress
+
+## 2026-12-24 07:31 UTC — W3c Blind check of W3 (run 33)
+- Did: Run 33 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2997a43), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Wrote rule HE-E1 for E_L1 of 2³S and pushed it before its rows** (`he_el1.py`, NOTES.md section 44). E_L1 is the Breit part of the relativistic Bethe logarithm. The rule fixes, in advance, the bases, the photon-energy grid, the four constants subtracted at high energy (A₁ to D₁), the fit of the tail beyond k = 10⁴, every term of u and four guards. It uses the findings of runs 28 to 32. Its tail calibration came from He⁺'s exact rows, measured before the push.
+  - **Computed the rows** (`he_el1_rows.py`): 36 photon energies plus k = 0, on five basis and trial-state sets, from one build of the matrices on the largest basis (1 066 functions). Pushed them before forming any integral.
+  - **Applied the rule once.**
+- Found: (estimates)
+  - **E_L1(2³S) = −45.130 with u 0.371** (α⁷m; claim P-175, status derived). All four guards pass. No comparison with W3 or with any published value was made; that is the task's last step.
+  - **What limits it:** D₁'s formula, 0.189 of the u. An error of 1 in D₁ moves E_L1 by 3.1, and run 32's check of the formula through He⁺ fixes D₁ only to about ±0.06. Next, the size of the trial state ψ, 0.094: the steps alternate and shrink (+0.28, then −0.05 in E_L1), as for E_L2 and E_L3. Then the tail fit, 0.064.
+  - **The basis hardly matters.** A larger ³Pᵒ basis (ω 7 → 8) moves E_L1 by −0.007, and a longer ladder by −0.001. The k = 0 check misses its closed form by 3.3 × 10⁻⁴, ψ's own error, as in earlier runs.
+  - **One cross-check moves the value by −0.08, inside u.** Rule HE-E3's fit form, with an extra constant term, gives an E_L1 0.08 lower once each form's He⁺ error is taken off. Its extra term is the same on all three bases, so it is not the basis error that run 32 saw. It is a reading, not part of the value.
+  - Tests: the fast set passed (1 247 passed, 6 skipped, in two shards at low priority beside the rows, without the lead's test files; about 23 minutes). The new `tests/test_w3c_el1_rule.py` (4 tests) and `tests/test_w3c_el1_value.py` (2 tests) pass in 5 s.
+  - My mistakes: (1) The slip at the start (above). (2) My first start of the rows ran four workers at about 2.5 GB each, which risked the runner's 16 GB. I stopped it after 2 minutes, before any row existed, and restarted from the saved build with three workers that free their copies. No formula changed. (3) Draft notes had three numbers worked out by hand (a basis constant, a sum of u terms, a fraction). A script now gives the first two; I removed the third.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: E_L(2³S), the sum of E_L1, E_L2 and E_L3, under a rule pushed first that says how their u combine (all three depend on the same ψ). Then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
