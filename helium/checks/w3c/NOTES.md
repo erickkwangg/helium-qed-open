@@ -659,6 +659,37 @@ and independent of E, so that one build on `halfx2` at ω 7 serves every basis o
 P_ver,N(k) on all of them at a few k (section 38): no integral over k, no value of E_L1. Its transcript holds no number
 of the lead's, so later runs may read it.
 
+### Run 28 (2026-12-24, start 03:18 UTC): the same slip as runs 5 to 27, nothing of the lead's seen
+
+Run 28's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 22 to 27 and their log lines (the session's
+own start-up context listed the same commits). Then the names in the repository's root, the line counts of `JOURNAL.md`,
+`helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (`wc -l` only), the names in
+`helium/` and `tools/` and the first names in `tests/` (one `ls … | head -100`; they stop at `test_r3c_*`, before
+`tests/test_w3_*`); `PREREGISTRATION.md`,
+`README.md` and `DEVIATIONS.md` in full; the last 30 headings of `JOURNAL.md` (the first three are W3's headings, titles
+only), W3c's run 21 to 27 entries by line range (4239 to the end, all W3c's; the tool saved the first print and showed its
+first 2 KB); this file's line count, headings and section 0's runs 1, 4 and 24 to 27, a `grep` of this file for
+`print_entry` (five lines of section 0) and a `find` for it (its path only); then `print_entry.py`'s head and
+`print_entry.py W3c` (W3c's entry only, saved to `/tmp` and printed by line and character range), and from there on the
+rule was kept. For the CI failure: `gh run list` and the jobs of the two failed runs (51490810470 at 1a1804f, 51483692364
+at 20720d6), their failed logs saved to `/tmp` and printed only through `grep -v 'test_w3_'`, so no line naming one of
+the lead's test files was shown (the shard lists without them, the progress dots, W3c's own failure and the durations).
+Also seen, all allowed: this file's sections 2, 3, 23, 33 and 38; parts of `he_pl1_ver.py`, `he_pl2.py`, `he_ea.py`,
+`he_pl3_sub.py`, `he_pl1_hb.py` and `he_pl1_fast.py`; parts of `he_pl1_a_output.txt`, `he_pl1_fast_output.txt` and
+`he_pl1_ops_output.txt`; `tests/test_w3c_pl1_ver.py`, the head of `tests/test_w3c_pl1_hb.py` and `grep` lines of
+`tests/test_w3c_pl1_fast.py`; the head of `.github/workflows/tests.yml` and of `tools/test_shards.py`; the W3c keys of
+`tests/test_times.json` (none); the names in `helium/checks/`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
+W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's
+rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
+`tests/test_w3_*.py` (file lists built without them), counts only.
+
+**Decision for run 28.** Blind, like runs 5 to 11 and 14 to 27. It fixes the CI failure of W3c's own
+`tests/test_w3c_pl1_ver.py` (section 39) and measures where P_ver's finite-basis constant comes from, for rule HE-E1's
+choice; it also checks that P_ver has no part of A₁ and sets the stored P_L1 rows against YPP18's large-k form
+(section 39): no integral over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may
+read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3118,3 +3149,66 @@ finite bases are estimates. The checks compare two routes to the same exact quan
 - **For the next run.** The large-k constants of P_L1 (A₁ in full, now with P_ver's part; B₁, C₁ and D₁ under both
   readings, section 33) and rule HE-E1 (bases, grid, the choice above, how the solves are shared and split), pushed
   before its rows. The HB0 and Qm matrices are not stored (about 70 MB as text); a build takes 11 minutes.
+
+## 39. Run 28: a CI fix (value caches blind to precision), P_ver has no part of A₁, where P_ver's finite-basis constant comes from, and the stored P_L1 rows against the large-k form (blind; no integral over k, no value of E_L1)
+
+Code `he_pl1_cn.py` (new), output `he_pl1_cn_output.txt`, tests `tests/test_w3c_pl1_cn.py` (2 tests, 1 s, in the fast
+set); `he_pl1_ver.py` gains `clear_value_caches`, and `tests/test_w3c_pl1_ver.py` uses it. Values on finite bases are
+estimates; the identities are exact symbolic checks.
+
+- **The CI failure** (`tests/test_w3c_pl1_ver.py::test_kinetic_and_overlap_meet_po`, at 20720d6 and 1a1804f, in two
+  different shards: 6.68 × 10⁻⁴⁰ against the bound 10⁻⁴⁰, the same number both times). Cause: CI runs a shard's files in
+  one process, and `tests/test_w3c_he_pl2.py` (shard 1) or another user of `he_pl2` (shard 3) ran first. `he_pl2.integral`
+  is an `lru_cache` keyed by the indices and exponents only, so the values it had cached at `he_pl2.DPS` = 40 digits were
+  reused by `he_pl1_ver.check` at `he_ea.DPS` = 50; the check met po.py's exact H to 40 digits, not 46. Reproduced here:
+  `tests/test_w3c_he_pl2.py tests/test_w3c_pl1_ver.py` in one process gives exactly 6.68 × 10⁻⁴⁰. The other caches on the
+  same path (`he_pl2.quad_I`, `contracted`, `he_pl3_sub.quad_exact_first`, `he_ea._JC`, those of `he_pl1_hb` and
+  `he_pl1_fast`) have the same blind spot. Fix, no formula or value changed: `he_pl1_ver.clear_value_caches()` empties
+  all of them (the exact tables of rationals are kept); `check` calls it first, and the test file calls it before `k0` and
+  the scalar test and restores mpmath's and flint's precision after its module. The pair now passes in one process
+  (14 passed), and so do the `he_pl2`, `pl1_a`, `pl1_fast`, `pl1_hb`, `pl1_ver` and `ea` tests together (32 passed).
+  Production rows are unaffected: every row so far was made by a script in its own process at one precision, and 40
+  digits are far beyond what any printed row uses.
+- **P_ver has no part of A₁** (`he_pl1_cn.identities`, SymPy; a test). In the spectral form (χ = −Σₙ|n⟩Pₙ/(εₙ + k),
+  εₙ = Eₙ − E, Pₙ = ⟨n|Pψ⟩), the k-dependent scalar terms of P_ver per state are
+  −(k²/2)|χₙ|² − kPₙ*χₙ − ½|Pₙ|² = −½|Pₙ|²εₙ²/(εₙ + k)², the Q_B terms per pair −2kχₙ*Q_nm χₘ − 2Pₙ*Q_nm χₘ
+  = 2Pₙ*Q_nm Pₘ εₙ/((εₙ + k)(εₘ + k)), and the H_B term Pₙ*(H_B − ⟨H_B⟩)_nm Pₘ/((εₙ + k)(εₘ + k)). Each falls off as k⁻²
+  at fixed ε, so the exact P_ver has no 1/k term: A₁ is all P_pwf's, A₁ = −2⟨δψ_A|P²ψ⟩/N + 2⟨(Q − ⟨Q⟩)ψ|P²ψ⟩/N (run 24's
+  two parts, section 35), and P_ver enters only B₁, C₁ and D₁ (through the sums over n that diverge). The same algebra
+  gives section 36's finite-basis constant: on a basis, the part P⊥ of Pψ outside it keeps its −½|P⊥|²/N at every k when
+  ⟨P²⟩ is exact, so P_ver,N → c_N = ½(bᵀS⁻¹b/N − ⟨P²⟩). In the exact sum, that part would give
+  −½|P⊥|²/N · [ε⊥/(ε⊥ + k)]² instead: c_N for k ≪ ε⊥, 0 for k ≫ ε⊥.
+- **Where c_N comes from** (`he_pl1_cn.py`; one build on `half` at ω 7, N 848, 358 s on four workers; then six bases as
+  sub-matrices, ψ = S(5) on `half` at ω 5, 6 and 7, S(6) at ω 6 and 7, S(7) at ω 7, with rows at k = 0, 1, 10, 100, 10³,
+  10⁴, 10⁵ and 10⁶ and the certified 320-bit solves; 1 121 s in all). The rows of S(5), S(6) and S(7) on their own bases
+  equal run 27's to all printed digits. At fixed ψ the constant falls fast as the basis's ω grows: c_N = −3.93 × 10⁻⁸,
+  −8.63 × 10⁻⁹ and −2.22 × 10⁻⁹ for S(5) on ω 5, 6 and 7; −2.36 × 10⁻⁸ and −8.30 × 10⁻⁹ for S(6) on ω 6 and 7
+  (S(7) on ω 7: −8.97 × 10⁻⁹). And the rows move by almost exactly (c_big − c_small)k at every k from 10³ to 10⁶: for
+  S(5) from ω 5 to 6 by 3.27 × 10⁻⁵, 3.10 × 10⁻⁴, 3.07 × 10⁻³ and 3.07 × 10⁻² at k = 10³ to 10⁶, where
+  (c_big − c_small)k is 3.06 × 10⁻⁵ to 3.06 × 10⁻². So the added functions carry the missing part of Pψ at energies
+  far below 10³. Where the model's ε can be read off (S(6) from ω 6 to 7, at k = 100) it is about 35 hartree;
+  elsewhere the step slightly exceeds (c_big − c_small)k, by the real gain of the larger basis, and the model gives no
+  ε. By the model, that part's exact contribution has died out above k ≈ 10², and the exact ⟨P²⟩ keeps a spurious c_N·k
+  in every row above that.
+- **With ⟨P²⟩_N the rows converge in the basis** (`table`, from the stored rows). The steps at fixed ψ shrink 50 to 300
+  times. For S(5) from ω 5 to 6 they are 2.1 × 10⁻⁶, 3.4 × 10⁻⁶, 7.5 × 10⁻⁶ and 1.8 × 10⁻⁵ at k = 10³ to 10⁶; from ω 6
+  to 7, 4.4 × 10⁻⁷ to 3.7 × 10⁻⁶; for S(6) from ω 6 to 7, 3.7 × 10⁻⁷ to 2.3 × 10⁻⁶. At k = 10⁶, kP_ver,N with ⟨P²⟩_N
+  is −0.046 72 to −0.046 75 on all six; with the exact ⟨P²⟩ it is −0.049 to −0.086. So the evidence favours
+  ⟨P²⟩_N = bᵀS⁻¹b/N in P_ver,N for rule HE-E1. That choice moves P_ver,N by −c_N, at most 4 × 10⁻⁸, also at small k,
+  where the exact ⟨P²⟩ would be the better one; that is far below ψ's effect there. The rule must still make the choice
+  itself. With ⟨P²⟩_N, kP_ver,N falls like k^(−1/2) up to 10⁶: −0.448 386, −0.146 270 and −0.046 715 at k = 10⁴, 10⁵ and
+  10⁶ (S(7), ω 7), ratios 3.07 and 3.13 against √10 = 3.16. So P_ver's share of the B/√k term is near −47 (one basis;
+  the ladder's reach at 10⁵ and 10⁶ is not checked here).
+- **The stored P_L1 rows against the large-k form** (`tailcheck`: run 24's T_A,N and T_Q,N and run 27's P_ver,N on
+  `half` at ω 7, ψ = S(7), at the same k). kP_L1,N = −4.639, −17.169, −27.968, −32.213 and −33.474 at k = 1 to 10⁴. With
+  A₁ = −17.590 043 (δψ_A part) − 16.398 893 (Q part) = −33.988 936 on ψ, and B₁ = 46.929 50, C₁ = 66.368 34 as printed
+  (run 22's d₀ on S(7)), kP_L1,N − A₁ is 0.515 19 at k = 10⁴ against B₁/√k = 0.469 30. The D₁ that the rows imply,
+  k(kP_L1,N − A₁ − B₁/√k) − C₁ ln k, is −172.8, −166.6 and −152.3 at k = 10², 10³ and 10⁴. It drifts, so the rows need
+  ψ's own B₁ (a change of about 0.2, 0.5 %, would flatten it from 10³ to 10⁴) or a k^(−3/2) term, as P_L2 and P_L3
+  did (sections 15, 28). Orientation only: these are not ψ's own constants, and no D₁ is taken from this.
+- **For rule HE-E1** (not written yet). Settled: A₁ is P_pwf's two parts on ψ, with no part from P_ver; P_ver,N is best
+  taken with ⟨P²⟩_N (above); one solve per node and basis serves P_pwf's two parts and P_ver (section 38); the build
+  takes 6 to 11 minutes. Still open: ψ's own B₁, C₁ and D₁ of P_L1 (for B₁ from ψ's cusp, as for P_L2 in section 14;
+  for D₁ both readings of appendix A, section 33 item 5); the offset between P_pwf's basis limit and A₁ (2.4 × 10⁻³ on
+  `half`, section 35), which the tail fit must carry as rule HE-E3 carries its offset; the tail form beyond K, calibrated
+  on He⁺ as for E_L2 and E_L3; the grid, and the solve (certified, or approximate with one certified check per basis).

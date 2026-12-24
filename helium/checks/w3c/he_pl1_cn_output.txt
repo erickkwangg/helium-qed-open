@@ -1,0 +1,152 @@
+W3c run 28: he_pl1_cn.py (where P_ver's finite-basis constant comes from, for rule HE-E1; blind; no integral over k, no value of E_L1).
+Made by: OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_cn.py 4 (GitHub Actions runner, 2026-12-24 03:30 UTC; the build alone, then the six bases four at a time;
+the last two beside two shards of the fast tests). Every number is an estimate on a finite basis.
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_cn.py 4
+he_pl1_cn: one build on rule HE-E2's half ladder at omega 7, N 848; half at omega 5 and 6 lie inside it (checked on the primitives)
+  build: N 848, 359976 elements in 780 groups, 875 tasks, 4 workers
+    36600 of 359976 elements, 28 s
+    72660 of 359976 elements, 61 s
+    108060 of 359976 elements, 93 s
+    144120 of 359976 elements, 126 s
+    180216 of 359976 elements, 159 s
+    216056 of 359976 elements, 198 s
+    252152 of 359976 elements, 238 s
+    287992 of 359976 elements, 278 s
+    324088 of 359976 elements, 318 s
+    359976 of 359976 elements, 357 s
+  built in 358 s
+half at omega 5 (sub-matrix): psi S(5) N_psi 56; ³Pᵒ N 720; seconds: vectors and po 84, solves 216; built S against po.py's exact S: max |difference| 4.0e-44
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438174605394   (1/2)(b^T S^-1 b / N - <P^2>) = -7.8549e-8 / 2
+  k      0  P_ver,N = 0.2500468189349916   k P_ver,N = 0.2500468189349916
+  k      1  P_ver,N = -1.580674615210654   k P_ver,N = -1.580674615210654
+  k     10  P_ver,N = -0.4117735548651412   k P_ver,N = -4.117735548651412
+  k    100  P_ver,N = -0.03041333477840571   k P_ver,N = -3.041333477840571
+  k   1000  P_ver,N = -0.001287796723916156   k P_ver,N = -1.287796723916156
+  k  10000  P_ver,N = -4.488519971570862e-5   k P_ver,N = -0.4488519971570862
+  k 100000  P_ver,N = -1.502326301331735e-6   k P_ver,N = -0.1502326301331735
+  k 1000000  P_ver,N = -8.602043073445597e-8   k P_ver,N = -0.08602043073445597
+  (301 s for this basis)
+half at omega 6 (sub-matrix): psi S(5) N_psi 56; ³Pᵒ N 776; seconds: vectors and po 94, solves 266; built S against po.py's exact S: max |difference| 2.7e-42
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438235899960   (1/2)(b^T S^-1 b / N - <P^2>) = -1.7255e-8 / 2
+  k      0  P_ver,N = 0.2507551059868857   k P_ver,N = 0.2507551059868857
+  k      1  P_ver,N = -1.580670050549661   k P_ver,N = -1.580670050549661
+  k     10  P_ver,N = -0.4117734334497890   k P_ver,N = -4.117734334497890
+  k    100  P_ver,N = -0.03041329308283182   k P_ver,N = -3.041329308283182
+  k   1000  P_ver,N = -0.001287764030786774   k P_ver,N = -1.287764030786774
+  k  10000  P_ver,N = -4.485421480932576e-5   k P_ver,N = -0.4485421480932576
+  k 100000  P_ver,N = -1.471603642786399e-6   k P_ver,N = -0.1471603642786399
+  k 1000000  P_ver,N = -5.535473895850368e-8   k P_ver,N = -0.05535473895850368
+  (361 s for this basis)
+half at omega 7 (sub-matrix): psi S(5) N_psi 56; ³Pᵒ N 848; seconds: vectors and po 107, solves 316; built S against po.py's exact S: max |difference| 3.3e-40
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438248706452   (1/2)(b^T S^-1 b / N - <P^2>) = -4.4482e-9 / 2
+  k      0  P_ver,N = 0.2507449700096158   k P_ver,N = 0.2507449700096158
+  k      1  P_ver,N = -1.580669439593470   k P_ver,N = -1.580669439593470
+  k     10  P_ver,N = -0.4117733405950093   k P_ver,N = -4.117733405950093
+  k    100  P_ver,N = -0.03041328615617977   k P_ver,N = -3.041328615617977
+  k   1000  P_ver,N = -0.001287757184871564   k P_ver,N = -1.287757184871564
+  k  10000  P_ver,N = -4.484774413455945e-5   k P_ver,N = -0.4484774413455945
+  k 100000  P_ver,N = -1.465185103502578e-6   k P_ver,N = -0.1465185103502578
+  k 1000000  P_ver,N = -4.894773229538207e-8   k P_ver,N = -0.04894773229538207
+  (424 s for this basis)
+half at omega 6 (sub-matrix): psi S(6) N_psi 84; ³Pᵒ N 776; seconds: vectors and po 108, solves 270; built S against po.py's exact S: max |difference| 2.7e-42
+  <H_B> = -2.164481956985822   <P^2> = 4.365347409723651   b^T S^-1 b / N = 4.365347362512057   (1/2)(b^T S^-1 b / N - <P^2>) = -4.7212e-8 / 2
+  k      0  P_ver,N = 0.2489312692187532   k P_ver,N = 0.2489312692187532
+  k      1  P_ver,N = -1.580666261463621   k P_ver,N = -1.580666261463621
+  k     10  P_ver,N = -0.4117719484274170   k P_ver,N = -4.117719484274170
+  k    100  P_ver,N = -0.03041300049831773   k P_ver,N = -3.041300049831773
+  k   1000  P_ver,N = -0.001287650831673095   k P_ver,N = -1.287650831673095
+  k  10000  P_ver,N = -4.486141969406595e-5   k P_ver,N = -0.4486141969406595
+  k 100000  P_ver,N = -1.486276759361580e-6   k P_ver,N = -0.1486276759361580
+  k 1000000  P_ver,N = -7.032138787614388e-8   k P_ver,N = -0.07032138787614388
+  (378 s for this basis)
+half at omega 7 (sub-matrix): psi S(6) N_psi 84; ³Pᵒ N 848; seconds: vectors and po 117, solves 273; built S against po.py's exact S: max |difference| 3.3e-40
+  <H_B> = -2.164481956985822   <P^2> = 4.365347409723651   b^T S^-1 b / N = 4.365347393120005   (1/2)(b^T S^-1 b / N - <P^2>) = -1.6604e-8 / 2
+  k      0  P_ver,N = 0.2489107228258864   k P_ver,N = 0.2489107228258864
+  k      1  P_ver,N = -1.580667078291246   k P_ver,N = -1.580667078291246
+  k     10  P_ver,N = -0.4117718683141973   k P_ver,N = -4.117718683141973
+  k    100  P_ver,N = -0.03041298623589993   k P_ver,N = -3.041298623589993
+  k   1000  P_ver,N = -0.001287635157730653   k P_ver,N = -1.287635157730653
+  k  10000  P_ver,N = -4.484606066350281e-5   k P_ver,N = -0.4484606066350281
+  k 100000  P_ver,N = -1.470961597357780e-6   k P_ver,N = -0.1470961597357780
+  k 1000000  P_ver,N = -5.501484490630560e-8   k P_ver,N = -0.05501484490630560
+  (392 s for this basis)
+half at omega 7 (sub-matrix): psi S(7) N_psi 120; ³Pᵒ N 848; seconds: vectors and po 112, solves 289; built S against po.py's exact S: max |difference| 3.3e-40
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203213508   (1/2)(b^T S^-1 b / N - <P^2>) = -1.7945e-8 / 2
+  k      0  P_ver,N = 0.2487566175570297   k P_ver,N = 0.2487566175570297
+  k      1  P_ver,N = -1.580668817397267   k P_ver,N = -1.580668817397267
+  k     10  P_ver,N = -0.4117714934121985   k P_ver,N = -4.117714934121985
+  k    100  P_ver,N = -0.03041287331600242   k P_ver,N = -3.041287331600242
+  k   1000  P_ver,N = -0.001287644456883026   k P_ver,N = -1.287644456883026
+  k  10000  P_ver,N = -4.484757107583378e-5   k P_ver,N = -0.4484757107583378
+  k 100000  P_ver,N = -1.471670190540956e-6   k P_ver,N = -0.1471670190540956
+  k 1000000  P_ver,N = -5.568730888312833e-8   k P_ver,N = -0.05568730888312833
+  (402 s for this basis)
+
+k P_ver,N on half, psi fixed, basis enlarged (exact <P^2>); c = (1/2)(b^T S^-1 b / N - <P^2>):
+  psi S(5) basis omega 5 (N 720): c = -3.9275e-08   k 100: -3.041333477841   k 1000: -1.287796723916   k 10000: -0.448851997157   k 100000: -0.150232630133   k 1000000: -0.086020430734
+  psi S(5) basis omega 6 (N 776): c = -8.6274e-09   k 100: -3.041329308283   k 1000: -1.287764030787   k 10000: -0.448542148093   k 100000: -0.147160364279   k 1000000: -0.055354738959
+  psi S(5) basis omega 7 (N 848): c = -2.2241e-09   k 100: -3.041328615618   k 1000: -1.287757184872   k 10000: -0.448477441346   k 100000: -0.146518510350   k 1000000: -0.048947732295
+  psi S(6) basis omega 6 (N 776): c = -2.3606e-08   k 100: -3.041300049832   k 1000: -1.287650831673   k 10000: -0.448614196941   k 100000: -0.148627675936   k 1000000: -0.070321387876
+  psi S(6) basis omega 7 (N 848): c = -8.3018e-09   k 100: -3.041298623590   k 1000: -1.287635157731   k 10000: -0.448460606635   k 100000: -0.147096159736   k 1000000: -0.055014844906
+  psi S(7) basis omega 7 (N 848): c = -8.9726e-09   k 100: -3.041287331600   k 1000: -1.287644456883   k 10000: -0.448475710758   k 100000: -0.147167019054   k 1000000: -0.055687308883
+
+steps at fixed psi: d(kP) = kP_big - kP_small (exact <P^2>), against dc k = (c_big - c_small) k, the step if E_add << k; d(kP) - dc k is the step with <P^2>_N; E_add from the model where it applies:
+  psi S(5), omega 5 -> 6: dc = 3.0647e-08
+    k       1: d(kP) =  4.5647e-06   dc k =  3.0647e-08   d(kP) - dc k =  4.5340e-06   E_add = n/a
+    k      10: d(kP) =  1.2142e-06   dc k =  3.0647e-07   d(kP) - dc k =  9.0768e-07   E_add = n/a
+    k     100: d(kP) =  4.1696e-06   dc k =  3.0647e-06   d(kP) - dc k =  1.1048e-06   E_add = n/a
+    k    1000: d(kP) =  3.2693e-05   dc k =  3.0647e-05   d(kP) - dc k =  2.0458e-06   E_add = n/a
+    k   10000: d(kP) =  3.0985e-04   dc k =  3.0647e-04   d(kP) - dc k =  3.3762e-06   E_add = n/a
+    k  100000: d(kP) =  3.0723e-03   dc k =  3.0647e-03   d(kP) - dc k =  7.5375e-06   E_add = n/a
+    k 1000000: d(kP) =  3.0666e-02   dc k =  3.0647e-02   d(kP) - dc k =  1.8409e-05   E_add = n/a
+  psi S(5), omega 6 -> 7: dc = 6.4032e-09
+    k       1: d(kP) =  6.1096e-07   dc k =  6.4032e-09   d(kP) - dc k =  6.0455e-07   E_add = n/a
+    k      10: d(kP) =  9.2855e-07   dc k =  6.4032e-08   d(kP) - dc k =  8.6452e-07   E_add = n/a
+    k     100: d(kP) =  6.9267e-07   dc k =  6.4032e-07   d(kP) - dc k =  5.2341e-08   E_add = n/a
+    k    1000: d(kP) =  6.8459e-06   dc k =  6.4032e-06   d(kP) - dc k =  4.4267e-07   E_add = n/a
+    k   10000: d(kP) =  6.4707e-05   dc k =  6.4032e-05   d(kP) - dc k =  6.7429e-07   E_add = n/a
+    k  100000: d(kP) =  6.4185e-04   dc k =  6.4032e-04   d(kP) - dc k =  1.5293e-06   E_add = n/a
+    k 1000000: d(kP) =  6.4070e-03   dc k =  6.4032e-03   d(kP) - dc k =  3.7608e-06   E_add = n/a
+  psi S(5), omega 5 -> 7: dc = 3.7051e-08
+    k       1: d(kP) =  5.1756e-06   dc k =  3.7051e-08   d(kP) - dc k =  5.1386e-06   E_add = n/a
+    k      10: d(kP) =  2.1427e-06   dc k =  3.7051e-07   d(kP) - dc k =  1.7722e-06   E_add = n/a
+    k     100: d(kP) =  4.8622e-06   dc k =  3.7051e-06   d(kP) - dc k =  1.1572e-06   E_add = n/a
+    k    1000: d(kP) =  3.9539e-05   dc k =  3.7051e-05   d(kP) - dc k =  2.4885e-06   E_add = n/a
+    k   10000: d(kP) =  3.7456e-04   dc k =  3.7051e-04   d(kP) - dc k =  4.0505e-06   E_add = n/a
+    k  100000: d(kP) =  3.7141e-03   dc k =  3.7051e-03   d(kP) - dc k =  9.0669e-06   E_add = n/a
+    k 1000000: d(kP) =  3.7073e-02   dc k =  3.7051e-02   d(kP) - dc k =  2.2169e-05   E_add = n/a
+  psi S(6), omega 6 -> 7: dc = 1.5304e-08
+    k       1: d(kP) = -8.1683e-07   dc k =  1.5304e-08   d(kP) - dc k = -8.3213e-07   E_add = n/a
+    k      10: d(kP) =  8.0113e-07   dc k =  1.5304e-07   d(kP) - dc k =  6.4809e-07   E_add = n/a
+    k     100: d(kP) =  1.4262e-06   dc k =  1.5304e-06   d(kP) - dc k = -1.0416e-07   E_add = 35.3
+    k    1000: d(kP) =  1.5674e-05   dc k =  1.5304e-05   d(kP) - dc k =  3.6997e-07   E_add = n/a
+    k   10000: d(kP) =  1.5359e-04   dc k =  1.5304e-04   d(kP) - dc k =  5.5056e-07   E_add = n/a
+    k  100000: d(kP) =  1.5315e-03   dc k =  1.5304e-03   d(kP) - dc k =  1.1188e-06   E_add = n/a
+    k 1000000: d(kP) =  1.5307e-02   dc k =  1.5304e-02   d(kP) - dc k =  2.5687e-06   E_add = n/a
+
+total 1121 s
+
+## python helium/checks/w3c/he_pl1_cn.py table   (from the summary above; later in run 28)
+table: k P_ver,N with <P^2>_N = b^T S^-1 b / N, i.e. k (P_ver,N - c), from main's stored rows (estimates)
+  psi S(5) basis omega 5:  k 100: -3.041329550   k 1000: -1.287757449   k 10000: -0.448459247   k 100000: -0.146305130   k 1000000: -0.046745431
+  psi S(5) basis omega 6:  k 100: -3.041328446   k 1000: -1.287755403   k 10000: -0.448455874   k 100000: -0.146297624   k 1000000: -0.046727339
+  psi S(5) basis omega 7:  k 100: -3.041328393   k 1000: -1.287754961   k 10000: -0.448455200   k 100000: -0.146296100   k 1000000: -0.046723632
+  psi S(6) basis omega 6:  k 100: -3.041297689   k 1000: -1.287627226   k 10000: -0.448378137   k 100000: -0.146267076   k 1000000: -0.046715388
+  psi S(6) basis omega 7:  k 100: -3.041297793   k 1000: -1.287626856   k 10000: -0.448377589   k 100000: -0.146265980   k 1000000: -0.046713045
+  psi S(7) basis omega 7:  k 100: -3.041286434   k 1000: -1.287635484   k 10000: -0.448385985   k 100000: -0.146269759   k 1000000: -0.046714709
+  step psi S(5), omega 5 -> 6, with <P^2>_N (with the exact <P^2>):  k 100:  1.10e-06 ( 4.17e-06)   k 1000:  2.05e-06 ( 3.27e-05)   k 10000:  3.37e-06 ( 3.10e-04)   k 100000:  7.51e-06 ( 3.07e-03)   k 1000000:  1.81e-05 ( 3.07e-02)
+  step psi S(5), omega 6 -> 7, with <P^2>_N (with the exact <P^2>):  k 100:  5.23e-08 ( 6.93e-07)   k 1000:  4.43e-07 ( 6.85e-06)   k 10000:  6.74e-07 ( 6.47e-05)   k 100000:  1.52e-06 ( 6.42e-04)   k 1000000:  3.71e-06 ( 6.41e-03)
+  step psi S(6), omega 6 -> 7, with <P^2>_N (with the exact <P^2>):  k 100: -1.04e-07 ( 1.43e-06)   k 1000:  3.70e-07 ( 1.57e-05)   k 10000:  5.48e-07 ( 1.54e-04)   k 100000:  1.10e-06 ( 1.53e-03)   k 1000000:  2.34e-06 ( 1.53e-02)
+
+## python helium/checks/w3c/he_pl1_cn.py identities
+identities: residuals (a) 0, (c) 0, (b) 0; k^-2 coefficients (per |P_n|^2, per P_n* Q_nm P_m, per P_n* (H_B - <H_B>)_nm P_m): epsilon**2/2 (with a minus sign), 2*epsilon_n, 1
+
+## python helium/checks/w3c/he_pl1_cn.py tailcheck   (stored rows of he_pl1_a_output.txt, he_pl1_fast_output.txt, he_pl1_ops_output.txt)
+tailcheck: k P_L1,N on half at omega 7, psi = S(7), from the stored rows (estimates)
+  A_1 = -17.5900430867 (delta psi_A part) + -16.3988927378 (Q part) = -33.9889358245;  B_1 = 46.92950481, C_1 = 66.36834217 (printed forms, run 22's d_0 on S(7))
+  k      1: k T_A =   -2.195953445  k T_Q =   -0.862409206  k P_ver =   -1.580668817  k P_L1 =   -4.639031468  k P_L1 - A_1 =    29.349904  B_1/sqrt(k) =  46.929505  implied D_1 = -17.5796
+  k     10: k T_A =    -8.50718986  k T_Q =   -4.543932746  k P_ver =   -4.117714934  k P_L1 =   -17.16883754  k P_L1 - A_1 =    16.820098  B_1/sqrt(k) =  14.840412  implied D_1 = -133.022
+  k    100: k T_A =   -14.75285015  k T_Q =   -10.17349592  k P_ver =   -3.041287332  k P_L1 =    -27.9676334  k P_L1 - A_1 =    6.0213024  B_1/sqrt(k) =  4.6929505  implied D_1 = -172.802
+  k   1000: k T_A =   -17.02681113  k T_Q =   -13.89861963  k P_ver =   -1.287644457  k P_L1 =   -32.21307522  k P_L1 - A_1 =    1.7758606  B_1/sqrt(k) =  1.4840412  implied D_1 = -166.637
+  k  10000: k T_A =   -17.50280305  k T_Q =   -15.52246669  k P_ver =  -0.4484757108  k P_L1 =   -33.47374545  k P_L1 - A_1 =   0.51519038  B_1/sqrt(k) = 0.46929505  implied D_1 = -152.322

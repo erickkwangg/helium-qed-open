@@ -4380,3 +4380,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the large-k constants of E_L1's integrand for 2³S, then rule HE-E1: its bases, its photon-energy grid, how it treats the constant above, and which solve its rows use. Push the rule before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 03:55 UTC — W3c Blind check of W3 (run 28)
+- Did: Run 28 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the last two full test runs had failed (at 20720d6 and 1a1804f), both in one W3c test of my own, `tests/test_w3c_pl1_ver.py`. I fixed that first (below).
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. I read the CI logs only through a filter that hid every line naming one of the lead's test files. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Found and fixed the CI failure.** The test checks a matrix against an exact one to 40 digits. CI runs many test files in one process, and an earlier W3c test had already stored some integrals at 40 digits in a shared memory store (a cache), which does not record the precision. My test then reused those values at 50 digits, so the check missed by 6.7 × 10⁻⁴⁰ instead of 3 × 10⁻⁴⁶. I reproduced exactly that number, then made the check empty those stores first. No formula and no stored result changed.
+  - **Settled the open choice that run 25 flagged for rule HE-E1.** E_L1's integrand has a part P_ver that, on any finite basis, does not go to zero at high photon energy k but to a tiny constant. Multiplied by k, that matters. The rule can keep it or remove it by using the basis's own value of ⟨P²⟩. I tested which is right (`he_pl1_cn.py`, about 19 minutes): I held the trial state ψ fixed and enlarged the basis.
+  - **Showed in code (SymPy) that P_ver adds nothing to A₁**, the constant that E_L1's definition subtracts at large k.
+  - **Set the stored rows of the whole integrand** (runs 24 and 27) against its large-k form, as a first look.
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates, except the exact identities)
+  - **The constant comes from low-energy states, so it should be removed.** Enlarging the basis shifts the rows by almost exactly the change in the constant times k, at every k from 10³ to 10⁶ (for example 3.10 × 10⁻⁴ against 3.06 × 10⁻⁴ at k = 10⁴). So the part of the state the smaller basis misses lies far below k = 10³, about 35 hartree where it can be read off. With the basis's own ⟨P²⟩, the rows change 50 to 300 times less as the basis grows, and at k = 10⁶ all six bases agree to 3 × 10⁻⁵. This favours using the basis's own ⟨P²⟩ in rule HE-E1. The rule itself will make the choice.
+  - **A₁ comes only from the other part, P_pwf:** −33.988 936 on ψ = S(7), from run 24's two pieces.
+  - **The whole integrand behaves as expected, roughly.** Above k = 100 the rows minus A₁ approach the printed B₁/√k, but the next constant they imply drifts (−173, −167, −152 at k = 10², 10³, 10⁴). So ψ's own large-k constants are needed, as they were for E_L2 and E_L3. This is orientation only; nothing is taken from it.
+  - Tests: the fast set passed (1 214 passed, 6 skipped, in three shards, without the lead's test files; about 6 minutes, partly beside the P_ver job). The new `tests/test_w3c_pl1_cn.py` (3 tests, 1 s) passed. The repaired `tests/test_w3c_pl1_ver.py` passed alone and after the test that broke it (14 passed); six W3c test files run together in the worst order passed (32 passed).
+  - My mistakes: (1) The slip at the start (above). (2) My first table of the new rows skipped k = 100, a parsing slip; fixed before anything was written down.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: ψ's own large-k constants of E_L1's integrand for 2³S (B₁, C₁ and D₁; A₁ is settled), the offset between P_pwf's basis limit and A₁, and the tail form beyond K checked on He⁺. Then rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
