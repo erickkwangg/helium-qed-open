@@ -4294,3 +4294,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: E_L1's first part on the helium bases. That needs the vector of δψ_A on the P-wave bases, which R3c's `po.b_vector` gives from δψ_A's coefficients. Then the second part's new matrices, the k = 0 check and rule HE-E1. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 00:28 UTC — W3c Blind check of W3 (run 24)
+- Did: Run 24 (GitHub Actions run 51467535430; checker; Claude Opus 5.5 at max effort). CI first: the latest full test run had passed (908184e), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Built P_pwf for 2³S, point by point** (`he_pl1_a.py`). E_L1's integrand at photon energy k, P_L1(k), has two parts, P_pwf and P_ver. P_pwf has two terms: one uses run 23's perturbed state δψ_A, the other the function Qψ.
+  - **Checked both terms** with exact identities, and the second against run 22's slower code.
+  - Computed them at six values of k on two of rule HE-E2's intermediate-state bases, with trial functions ψ of two sizes.
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates, except the exact checks)
+  - **The new code passes two exact tests.** An integration by parts checks the new vector built from δψ_A. An identity from the Schrödinger equation checks the solve that gives δψ_A. Both hold to 10⁻³⁶ or better.
+  - **The δψ_A term at k = 0 is −5.1318.** A larger basis for δψ_A changes it by 10⁻⁷; a larger ψ (165 terms against 120) by 2 × 10⁻⁴. So the trial function again limits the accuracy, as for E_L2 and E_L3.
+  - **At large k the basis follows this term.** Its limit matches a direct calculation to 4 × 10⁻⁷.
+  - **The Q term now has a fast route.** Moving the derivative onto the basis function makes every integral finite. It agrees with run 22's route to 2 × 10⁻³⁸, 50 times faster. At k = 0 the term is −1.0913.
+  - **At large k the basis follows the Q term less well.** Its limit is 2.4 × 10⁻³ off on one ladder and 6.2 × 10⁻⁴ on a steeper one. So the rule must take this constant from ψ directly. I computed it: −16.3989 (it matches run 22's slow code on small ψ to 20 digits).
+  - **A prediction for the next part.** P_pwf at k = 0 is −6.2229. P_L1 at k = 0 is known in closed form, −5.9745 (run 22). So P_ver must come out near +0.248 at k = 0. That will test the P_ver code once it is written.
+  - Tests: the fast set passed (1 207 passed, 6 skipped, in three shards, without the lead's test files; about 7.5 minutes beside the helium jobs). The new `tests/test_w3c_pl1_a.py` (4 tests; one, about 30 s, marked slow) passed in full in 74 s.
+  - My mistakes: (1) The slip at the start (above). (2) My new test first failed in its shard. Another test file had filled a shared cache of integrals at 40 digits, and I had asked for 10⁻⁴⁰. I loosened it to 10⁻³⁴ (a wrong term misses by 10⁻³) and reran that shard. (3) The code's docstring first said ψ's own residual is zero to 60 digits; it is 4 × 10⁻²⁰, the eigensolver's accuracy. Fixed before committing. (4) The comparison with run 22's code was run from a scratch copy, which then became the `qcheck` mode; the output file says so.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: P_ver(k), the second part of P_L1. It needs new matrices of H_B and Q_B on the intermediate-state basis, and one new vector. Check it first by P_ver(0) ≈ +0.248. Then the large-k constants and rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

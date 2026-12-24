@@ -584,7 +584,10 @@ heads of `tests/test_w3c_ea.py` and `tools/test_shards.py`. Not opened: `helium/
 W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's
 rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests ran in three shards
 without `tests/test_w3_*.py` (removed by `grep -v` before pytest saw the lists; no list was printed), and only their
-summaries were read.
+summaries were read (and one failure message, of this run's own new test). Near the end, `git diff -U0` of
+`helium/TASKS.md` printed, as git's hunk context, one line from above the W tasks' entries ("Conventions for all six
+tasks (they follow R3's and R3c's practice):"): no number, not W3's entry. W3c's edited entry was checked by
+`print_entry.py` only.
 
 **Decision for run 24.** Blind, like runs 5 to 11 and 14 to 23 (run 23 broke only the rule's letter). It builds P_pwf
 of 2³S pointwise on the ³Pᵒ bases of rule HE-E2, its δψ_A part and its Q part (section 35): no integral over k, no
