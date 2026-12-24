@@ -941,7 +941,11 @@ only; saved to `/tmp`, then printed by line and character range). From there on 
 this file's section 50; W3c's own `he_pl2.py` (lines 1 to 340), `he_2p_dj.py` (in full), `he_2p_channels.py` (lines 120 to
 135 and 274 to 295, and a `grep` of it for `def` and `steep`), the head of `he_2p_pk_ladder_output.txt`, a `grep` of
 `he_2p_pk.py` for `steep` and its `kval`; `tests/test_w3c_2p_dj.py`; the head of `tools/test_shards.py`; the key format of
-`tests/test_times.json` (the number of keys, whether W3c's files are listed, the shape of one key; no name printed). Not
+`tests/test_times.json` (the number of keys, whether W3c's files are listed, the shape of one key; no name printed); the
+head of `he_d2.py` (its docstring); a `ps` listing whose command lines showed the first names of the two test-shard lists
+(other tasks' tests; the lists hold no `tests/test_w3_*.py` by construction); the hunk headers of `git diff -U0
+helium/TASKS.md` (line numbers 1178 and 1180, W3c's status and notes lines, and the nearest `##` heading of the file, a
+heading on conventions); `tools/agent_preflight.py`'s output, saved to `/tmp` and searched for "W3c" only. Not
 opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes no
 claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (file lists built without them,
@@ -4236,25 +4240,35 @@ value compared. Numbers are quoted from those outputs, or from two probe scripts
   | 4 | none (run 37) | 118, 57, 118 | 12.137 | 14.973, 12.467, 12.170 | |
   | 4 | 10 to 2560, ratio 4 | 238, 177, 478 | 0.1427 | 12.360, 4.853, 1.710 | |
   | 4 | 10 to 10240, ratio 4 | 262, 201, 550 | 0.0987 | 12.360, 4.853, 1.709 | 0.589, 0.219 |
+  | 4 | 10 to 2560, ratio 2 | 334, 273, 766 | 0.0435 | 12.352, 4.833, 1.680 | |
   | 5 | none (run 37) | 170, 90, 190 | 10.433 | 14.014, 10.870, 10.478 | |
   | 5 | 10 to 2560, ratio 4 | 330, 250, 670 | 0.1135 | 12.348, 4.841, 1.698 | 0.580, 0.215 |
 
   - **Steep functions carry A₂.** The gap of the basis limit falls from 10 to 14 to about 0.1 to 0.2.
   - **Below k = 10⁴ the top of the ladder hardly matters at ω 4.** Adding κ = 10240 raises k P_L2 by 0.000 065, 0.000 36
     and 0.001 25 at k = 10², 10³, 10⁴, and the basis limit by 0.044.
-  - **The density of the ladder matters at ω 3.** Ratio 2 instead of 4 (same κ range) raises k P_L2 by 0.019, 0.037, 0.051,
+  - **The density of the ladder matters, on ω 3 and on ω 4.** On ω 3, ratio 2 instead of 4 (same κ range) raises k P_L2 by 0.019, 0.037, 0.051,
     0.063 and 0.077 at k = 10² to 10⁶, and cuts the basis-limit gap from 0.220 to 0.083; for k ≤ 10⁴ the ratio-2 gaps at ω 3
     lie 0.028 to 0.029 below the ratio-4 gaps at ω 4 and 0.016 to 0.018 below those at ω 5. At ω 3 the top matters less
     than the density: κ = 10240 and 40960 added to the ratio-4 ladder raise k P_L2 by 0.000 16, 0.000 69, 0.002 22, 0.006 68
-    and 0.019 76 at k = 10² to 10⁶ and cut the gap only to 0.138. Whether ratio 4 is dense enough at ω ≥ 4 is open (an ω 4 ratio-2 trial was
-    started late in the run; see below).
+    and 0.019 76 at k = 10² to 10⁶ and cut the gap only to 0.138. On ω 4, ratio 2 instead of 4 (κ 10 to 2560) raises k P_L2 by 0.008 4,
+    0.020 3 and 0.030 2 at k = 10², 10³, 10⁴, and cuts the basis-limit gap from 0.143 to 0.044: smaller steps than on ω 3,
+    but 24 times the effect of κ = 10240 at k = 10⁴. So ratio 4 is not dense enough for a rule; ratio 2 or R3c's √2, with
+    a density study, is the next choice.
   - **√k (A₂ − k P_L2) is not flat** from 10³ to 10⁶ (153, 171, 186, 219 at ω 4 with κ to 10240; 153, 168, 177, 189 at ω 3
     with ratio 2), so at these k the rows are not yet A₂ + B₂/√k alone: the next terms (C₂ ln k/k, D₂/k) and the ladder's
     own error both enter. A reading only; the rule needs B₂, C₂, D₂ of a P state first.
   - The guards hold in every trial: deflated plus pole against the plain solves 6.1 × 10⁻⁸¹ or better; A_D read off plain
     solves at k₀ ∓ 10⁻³⁰ to 3.5 × 10⁻⁶²; the mixed k = 0 form against (5/4)⟨p1² + p2²⟩/N + 2⟨1/r⟩/N to 8 × 10⁻³⁸. The
-    solve's own k = 0 miss is the state's, as in run 37: 2.16 × 10⁻³ (ω 3), 1.84 × 10⁻⁴ (ω 4), 2.01 × 10⁻⁴ (ω 5). A_D moves in
-    its 6th significant digit with the ladder (ω 4: 0.006 372 820 3 with κ to 2560 or 10240, against 0.006 372 836 5
-    without steep functions, run 37).
-  - Cost (beside other jobs): the 893 d entries of the first ω 4 trial in 39.5 s; whole trials 230 s (ω 3, ratio 4) to
-    1 251 s (ω 5), most of it the channel matrices and the 384-bit solves, not d.
+    solve's own k = 0 miss is the state's, as in run 37: 2.16 × 10⁻³ (ω 3), 1.84 × 10⁻⁴ and 1.86 × 10⁻⁴ (ω 4, ratio 4 and
+    2), 2.01 × 10⁻⁴ (ω 5). A_D moves in
+    its 6th significant digit with the ladder (ω 4: 0.006 372 820 3 with κ to 2560 or 10240 in ratio 4, 0.006 372 817 4 in
+    ratio 2, against 0.006 372 836 5 without steep functions, run 37).
+  - Cost (beside other jobs): the 893 d entries of the first ω 4 trial in 39.5 s, the 1 373 of the ω 4 ratio-2 trial in
+    41.8 s; whole trials 230 s (ω 3, ratio 4) to 1 251 s (ω 5), most of it the channel matrices and the 384-bit solves,
+    not d. The ω 4 ratio-2 trial (sizes up to 766) took 908 s for eight values of k.
+- **For rule HE2P-E2, next.** (1) The ladder: ratio 2 or √2 (R3c's half ladder, as for 2³S), with a density study on ω 4
+  and 5 and κ_max at least 2560; d is no longer the cost, the 384-bit solves are (sizes near 800 at ω 4, ratio 2).
+  (2) P_L2's other large-k constants for a P state: B₂, C₂, D₂ from YPP18 appendix B with the component average, and the
+  state's own D₂ as `he_own_d.py` did for 2³S; they tell how far the rows follow the large-k form (the √k reading above).
+  (3) Then the rule, pushed before its rows, with the pole A_D/(k₀ − k) in closed form on [0, K] (section 48).
