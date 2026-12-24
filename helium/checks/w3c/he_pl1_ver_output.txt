@@ -1,0 +1,119 @@
+# W3c run 25: he_pl1_ver.py (P_ver of 2³S: the k = 0 closed form on psi, all three k = 0 closed forms against P_L1(0), code checks and P_ver,N(k) on small ³Pᵒ bases). Estimates on finite bases, except the code checks.
+# Made on the GitHub Actions runner, 2026-12-24 01:00 to 01:15 UTC (mpmath 50 digits).
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py check 1 1
+check: psi S(1) (N_psi 4), ³Pᵒ psi's pair in both orders to omega 1: N 8  (9 s)
+  kinetic (1/2) sum_e <grad_e F|grad_e F'> + <F|V|F'> against po.py's exact H: max difference 8.55e-50
+  overlap mult(F, F', 1) against po.py's exact S: max difference 3.34e-51
+  H_B part mult  : max |M - M^T| = 2.67e-51   max |M| = 52.482
+  H_B part lap   : max |M - M^T| = 1.34e-50   max |M| = 6.7146
+  H_B part pfp   : max |M - M^T| = 2.67e-51   max |M| = 125.88
+  H_B part breit : max |M - M^T| = 6.01e-51   max |M| = 0.29454
+  <H_B> = -2.75710021966558   <P^2> = 5.236129938718293   b^T S^-1 b / N = 4.810502826170895
+  closed form with R psi = sum rho_m F_m: -6.188835089206285655
+  k      0  P_ver,N = 198.9601689443083   k P_ver,N = 198.9601689443083   x + rho max 5.31
+  k      1  P_ver,N = -1.795720818348888   k P_ver,N = -1.795720818348888
+  k     10  P_ver,N = -0.5344173800373905   k P_ver,N = -5.344173800373905
+  k    100  P_ver,N = -0.2260407713975387   k P_ver,N = -22.60407713975387
+  k   1000  P_ver,N = -0.2136267491857473   k P_ver,N = -213.6267491857473
+  k  10000  P_ver,N = -0.2128891403260095   k P_ver,N = -2128.891403260095
+  total 15 s
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py check 3 3
+check: psi S(3) (N_psi 20), ³Pᵒ psi's pair in both orders to omega 3: N 40  (50 s)
+  kinetic (1/2) sum_e <grad_e F|grad_e F'> + <F|V|F'> against po.py's exact H: max difference 3.07e-46
+  overlap mult(F, F', 1) against po.py's exact S: max difference 6.16e-48
+  H_B part mult  : max |M - M^T| = 1.71e-49   max |M| = 37498.0
+  H_B part lap   : max |M - M^T| = 1.31e-46   max |M| = 2309.1
+  H_B part pfp   : max |M - M^T| = 5.47e-48   max |M| = 92138.0
+  H_B part breit : max |M - M^T| = 1.12e-47   max |M| = 38.42
+  <H_B> = -2.173499784151794   <P^2> = 4.382706014092634   b^T S^-1 b / N = 4.318023951716072
+  closed form with R psi = sum rho_m F_m: 0.0023424274345521531883
+  k      0  P_ver,N = 0.4273434830036416   k P_ver,N = 0.4273434830036416   x + rho max 1.87
+  k      1  P_ver,N = -1.580770711072488   k P_ver,N = -1.580770711072488
+  k     10  P_ver,N = -0.4103662974493241   k P_ver,N = -4.103662974493241
+  k    100  P_ver,N = -0.04914236817496142   k P_ver,N = -4.914236817496142
+  k   1000  P_ver,N = -0.03284434623078274   k P_ver,N = -32.84434623078274
+  k  10000  P_ver,N = -0.03237589599460778   k P_ver,N = -323.7589599460778
+  total 57 s
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py k0 3
+psi S(3) N_psi 20 E -2.17483645399757924  (18 s scalar, 11 s vector)
+  <H_B> = -2.173499784151794   parts: mult 2.68772539583, lap 0.1262129472, pfp -4.98576995163, breit -0.00166817555689, g11_minus_g22 -8.99587052583e-50
+  <P^2> = 4.382706014092634   <R psi|R psi>/N = 21.86580551445449   <R psi|Q_B|grad psi>/N = -0.7421270759587345
+  <R psi|H_B|R psi>/N = -46.81588228340854   parts: mult 52.3884610099, lap 4.01157254874, pfp -102.97837783, breit -0.237538011643
+  P_ver(0) closed form = 0.002342427434552153
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py guard 7   (four runs side by side)
+guard: psi S(7); response R(10; 8) + D5 (N 472), E'_A = -17.18951620402  (164 s)
+psi S(7) N_psi 120 E -2.1752293678138104  (27 s scalar, 19 s vector)
+  <H_B> = -2.164478666582465   parts: mult 2.6750551712, lap 0.122049482797, pfp -4.95995467775, breit -0.00162864283376, g11_minus_g22 -1.9528369131e-46
+  <H_A> (he_ea's source vector, stored) = -2.16447183195175   <H_B> - <H_A> = -6.83e-6
+  <P^2> = 4.365343221158795   <R psi|R psi>/N = 22.81098081147902   <R psi|Q_B|grad psi>/N = -0.7468162687758521
+  <R psi|H_B|R psi>/N = -48.43610927974559   parts: mult 53.9163666445, lap 3.91506292418, pfp -106.032039251, breit -0.235499597302
+  P_ver(0) closed form = 0.2487329774950233
+  T_A(0) = -5.131581684628   T_Q(0) = -1.091335776964   P_ver(0) = 0.248732977495
+  sum = -5.974184484097   P_L1(0) = -5.97446945348335   sum - P_L1(0) = 0.000285
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py guard 8   (four runs side by side)
+guard: psi S(8); response R(10; 8) + D5 (N 472), E'_A = -17.18962979680  (199 s)
+psi S(8) N_psi 165 E -2.17522937584028909  (26 s scalar, 24 s vector)
+  <H_B> = -2.164478314999199   parts: mult 2.67505491985, lap 0.122049345825, pfp -4.95995407134, breit -0.0016285093324, g11_minus_g22 8.10199232755e-45
+  <H_A> (he_ea's source vector, stored) = -2.164476302637249   <H_B> - <H_A> = -2.01e-6
+  <P^2> = 4.365342974324227   <R psi|R psi>/N = 22.81109562613966   <R psi|Q_B|grad psi>/N = -0.7468162578064808
+  <R psi|H_B|R psi>/N = -48.43633486235279   parts: mult 53.9165664918, lap 3.91504090185, pfp -106.032442209, breit -0.235500047013
+  P_ver(0) closed form = 0.2487479902504313
+  T_A(0) = -5.131804941691   T_Q(0) = -1.091335697656   P_ver(0) = 0.2487479902504
+  sum = -5.974392649096   P_L1(0) = -5.97446907070288   sum - P_L1(0) = 7.642e-5
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py guard 9   (four runs side by side)
+guard: psi S(9); response R(10; 8) + D5 (N 472), E'_A = -17.18963227699  (234 s)
+psi S(9) N_psi 220 E -2.17522937711461252  (27 s scalar, 21 s vector)
+  <H_B> = -2.164478111359267   parts: mult 2.67505493641, lap 0.122049373744, pfp -4.95995394992, breit -0.00162847158676, g11_minus_g22 3.35971641114e-45
+  <H_A> (he_ea's source vector, stored) = -2.164477167771634   <H_B> - <H_A> = -9.44e-7
+  <P^2> = 4.365343000541666   <R psi|R psi>/N = 22.81108767655213   <R psi|Q_B|grad psi>/N = -0.746816280625478
+  <R psi|H_B|R psi>/N = -48.43632222039771   parts: mult 53.9165506722, lap 3.91504264355, pfp -106.032415421, breit -0.235500115647
+  P_ver(0) closed form = 0.24873881277661
+  T_A(0) = -5.131850527155   T_Q(0) = -1.091335762811   P_ver(0) = 0.2487388127766
+  sum = -5.97444747719   P_L1(0) = -5.97446912558598   sum - P_L1(0) = 2.165e-5
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py guard 10   (four runs side by side)
+guard: psi S(10); response R(10; 8) + D5 (N 472), E'_A = -17.18963843754  (273 s)
+psi S(10) N_psi 286 E -2.17522937776148924  (33 s scalar, 36 s vector)
+  <H_B> = -2.164478043057253   parts: mult 2.67505493651, lap 0.122049381334, pfp -4.9599539103, breit -0.00162845060351, g11_minus_g22 -5.34673327491e-44
+  <H_A> (he_ea's source vector, stored) = -2.164477557641994   <H_B> - <H_A> = -4.85e-7
+  <P^2> = 4.365343008455474   <R psi|R psi>/N = 22.81108944750095   <R psi|Q_B|grad psi>/N = -0.7468162727942945
+  <R psi|H_B|R psi>/N = -48.43632538514023   parts: mult 53.9165538031, lap 3.91504218915, pfp -106.032421216, breit -0.23550016182
+  P_ver(0) closed form = 0.2487379035514422
+  T_A(0) = -5.131858720045   T_Q(0) = -1.091335755319   P_ver(0) = 0.2487379035514
+  sum = -5.974456571813   P_L1(0) = -5.97446914059686   sum - P_L1(0) = 1.257e-5
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py k0 5
+psi S(5) N_psi 56 E -2.17522799568659703  (59 s scalar, 33 s vector)
+  <H_B> = -2.164503943895658   parts: mult 2.6751297727, lap 0.122080935561, pfp -4.96008396371, breit -0.00163068844855, g11_minus_g22 8.231031409e-49
+  <P^2> = 4.365438253154701   <R psi|R psi>/N = 22.79685113839619   <R psi|Q_B|grad psi>/N = -0.7468075891766566
+  <R psi|H_B|R psi>/N = -48.41200057691449   parts: mult 53.8932852758, lap 3.91704325632, pfp -105.986831084, breit -0.235498025284
+  P_ver(0) closed form = 0.2427696723222423
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py basis 5 5 3   (stopped after its P_ver rows: no source vector is stored for psi = S(5), so no P_pwf part)
+basis: psi's pair in both orders to omega 5: psi S(5) N_psi 56; ³Pᵒ N 112; seconds: matrices 100 (3 workers), vectors and po 54, solves 1
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.343420995432327   (1/2)(b^T S^-1 b / N - <P^2>) = -0.022017 / 2
+  k      0  P_ver,N = 0.2497251683334916   k P_ver,N = 0.2497251683334916
+  k      1  P_ver,N = -1.580690537444874   k P_ver,N = -1.580690537444874
+  k     10  P_ver,N = -0.4116432327657207   k P_ver,N = -4.116432327657207
+  k    100  P_ver,N = -0.03326757168013954   k P_ver,N = -3.326757168013954
+  k   1000  P_ver,N = -0.01150193271982139   k P_ver,N = -11.50193271982139
+  k  10000  P_ver,N = -0.01103020626299835   k P_ver,N = -110.3020626299835
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py basis 7 7 3
+basis: psi's pair in both orders to omega 7: psi S(7) N_psi 120; ³Pᵒ N 240; seconds: matrices 400 (3 workers), vectors and po 135, solves 13
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.355230326553516   (1/2)(b^T S^-1 b / N - <P^2>) = -0.010113 / 2
+  k      0  P_ver,N = 0.2487593376717257   k P_ver,N = 0.2487593376717257
+  k      1  P_ver,N = -1.580672274959628   k P_ver,N = -1.580672274959628
+  k     10  P_ver,N = -0.4117646904444822   k P_ver,N = -4.117646904444822
+  k    100  P_ver,N = -0.03081076191352667   k P_ver,N = -3.081076191352667
+  k   1000  P_ver,N = -0.005616630995849295   k P_ver,N = -5.616630995849295
+  k  10000  P_ver,N = -0.005072830853387497   k P_ver,N = -50.72830853387497
+  P_pwf,N(0) = T_A,N(0) + T_Q,N(0) = -5.131565297793 + -1.091336257079   (delta psi_A on R(10; 8) + D5, N 472)
+  P_pwf,N(0) + P_ver,N(0) = -5.974142217200   P_L1(0) = -5.97446945348335   difference 0.0003272
+  total 617 s

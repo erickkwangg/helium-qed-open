@@ -2,8 +2,8 @@
 
 The rows were computed once by he_el2_rows.py (runs 14 and 15) and are stored in helium/checks/w3c/he_el2_rows/. These
 tests check that every stored basis has exactly the 36 nodes of the grid G(12), that guards g1 and g4 hold on them, and
-that he_el2.py, run again on them, prints the same numbers as the committed he_el2_output.txt (to 1e-9 relative, or one
-unit in the last printed digit, which a rounding flip needs; run 24). They
+that he_el2.py, run again on them, prints the same numbers as the committed he_el2_output.txt (to 1e-9 relative, one
+unit in the last printed digit, which a rounding flip needs (run 24), or NOISE absolute (run 25)). They
 form no new number. About 20 s, most of it the constants of psi at omega_psi 5, 6 and 7.
 """
 import contextlib
@@ -52,7 +52,15 @@ def test_value_reproduces_committed_output():
         assert NUM.sub("#", a) == NUM.sub("#", b)
         for sx, sy in zip(NUM.findall(a), NUM.findall(b)):
             x, y = float(sx), float(sy)
-            assert abs(x - y) <= max(1e-9 * max(abs(x), abs(y)), 1.01 * last_unit(sy)) + 1e-30, (a, b)
+            assert abs(x - y) <= max(1e-9 * max(abs(x), abs(y)), 1.01 * last_unit(sy), NOISE) + 1e-30, (a, b)
+
+
+# W3c run 25: on the GitHub Actions runner of run 25 the tail-fit numbers of one route line (half7: T, T_a, T_b, I2) and
+# the value line moved by up to 7.4e-7 from the stored output (E_L2 335.7900406 against 335.790041), more than one unit
+# in their 8th digit. They come from rule HE-E2's float64 least-squares fits, whose rounding depends on the machine. So the
+# test allows 5e-6 absolute: far below the value's printed 3 decimals (335.790) and its u (0.361), and far above the
+# noise seen (1e-7 in CI at dbde8fe, 7.4e-7 here). Any real change of the rule or of the rows moves these numbers by more.
+NOISE = 5e-6
 
 
 def last_unit(s):

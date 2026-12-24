@@ -593,6 +593,28 @@ tasks (they follow R3's and R3c's practice):"): no number, not W3's entry. W3c's
 of 2³S pointwise on the ³Pᵒ bases of rule HE-E2, its δψ_A part and its Q part (section 35): no integral over k, no
 value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 25 (2026-12-24, start 00:44 UTC): the same slip as runs 5 to 24, nothing of the lead's seen
+
+Run 25's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 22 to 24 and their log lines (the session's
+own start-up context listed the same commits). Then the line counts of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md`
+(`wc -l` only), the last 8 headings of `JOURNAL.md` (all W3c's), W3c's run 20 to 24 entries by line range (4219 to the
+end, all W3c's), the names in this folder and in `tools/`, this file's headings and section 0's runs 1, 23 and 24; then
+`print_entry.py` (its head, and its output, W3c's entry only, saved to `/tmp` and printed by line and character range),
+and from there on the rule was kept. Also seen, all allowed: this file's sections 2, 33 and 35; `hyd_pl1_ver.py`'s head,
+`he_pl1_ops.py`'s head, `he_pl1_a.py` in full, parts of `he_ea.py`, `he_pl2.py`, `he_pl3_sub.py` and `he_pl2_ladder.py`,
+the heads of `he_pl1_a_output.txt`, `hyd_pl1_ver_output.txt` and part of `he_pl1_ops_output.txt`; R3c's `po.py` (to
+`po_set`), the names in `helium/checks/r3c/` (the first 50) and of `pe.py`'s functions, `lk_he.STEEP_HALF`; the head of
+`tools/test_shards.py`; two `grep`s for the digits of the 2³S energy in `helium/targets/` and `helium/wavefunctions/`
+(they matched only `helium/wavefunctions/convergence.md` and `run_convergence.py`, task S8), and that file's first 14
+lines. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`, the
+claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 25.** Blind, like runs 5 to 11 and 14 to 24. It builds P_ver of 2³S (section 36): the k = 0 closed
+form on ψ and P_ver,N(k) on small ³Pᵒ bases, no integral over k, no value of E_L1. Its transcript holds no number of
+the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2826,3 +2848,75 @@ quantity.
 - **What is left for E_L1(2³S)** (section 33's items 3 to 5). P_ver(k) needs new ³Pᵒ matrices of H_B and Q_B and the
   source ⟨F_m|Q_B|Pψ⟩. The guards: P_L1(0); A₁ in full (T_A's direct part above, the Q part and P_ver's); B₁, C₁; D₁
   under both readings. Then rule HE-E1, pushed before its rows on rule HE-E2's grid. No value of E_L1 is formed here.
+
+## 36. Run 25: P_ver of 2³S: H_B and Q_B between ³Pᵒ functions, the k = 0 closed form, and the k = 0 guard on ψ (blind; no integral over k, no value of E_L1)
+
+Code `he_pl1_ver.py` (formulas in its docstring), output `he_pl1_ver_output.txt`, tests `tests/test_w3c_pl1_ver.py`
+(5 tests, marked slow). This begins item 3 of section 33's plan. Values on finite bases are estimates. The checks
+compare two routes to the same exact quantity.
+
+- **The forms.** H_B and Q_B act between ³Pᵒ vector functions V = x₁A + x₂B, summed over the three components as in
+  po.py. Every term is integrated by parts. That gives the gradient tensor of V for each electron, ¼⟨∇₁²V|∇₂²V′⟩, and
+  the Breit term ⟨∇₁V|B|∇₂V′⟩. The Breit term's r⁻³ part is grouped so that only Dl²/r³ (he_pl2's e = 2 kernel) and r⁻²
+  are left. So every integral has r₁⁻², r₂⁻² or r⁻² at worst. Products of monomial sums use flint's exact polynomial
+  multiplication (`integ`). On ψ = S(3) it gives he_pl2.pair_integral's values to all 16 printed digits.
+- **Code checks on small ³Pᵒ bases** (ψ's pair in both orders to ω: ψ = S(1) with ω = 1, N = 8; ψ = S(3) with ω = 3,
+  N = 40):
+  - The kinetic energy from the two gradient tensors, plus the potential, meets po.py's exact H to 9 × 10⁻⁵⁰ and
+    3 × 10⁻⁴⁶. The overlap meets po.py's S to 3 × 10⁻⁵¹ and 6 × 10⁻⁴⁸.
+  - Each part of the H_B matrix (multiplicative, lap, p f p, Breit) comes from a formula that is not symmetric, and
+    each is symmetric to 1.3 × 10⁻⁴⁶ or better.
+  - ⟨ψ|p₁fp₁|ψ⟩ = ⟨ψ|p₂fp₂|ψ⟩ (f = 1/r₁ + 1/r₂, two formulas) to 5 × 10⁻⁴⁴.
+  - With Rψ as one function, the k = 0 closed form equals ρᵀ(…)ρ on the basis (test, to 10⁻³⁵).
+- **⟨H_B⟩ on ψ against ⟨H_A⟩.** ⟨H_A⟩ comes from he_ea.py's stored source vectors, which are separate code. The two
+  are equal on an exact eigenstate. On ψ = S(7) to S(10), ⟨H_B⟩ − ⟨H_A⟩ = −6.8 × 10⁻⁶, −2.0 × 10⁻⁶, −9.4 × 10⁻⁷ and
+  −4.9 × 10⁻⁷. ⟨H_B⟩ = −2.164 478 04 at S(10).
+- **The closed form P_ver(0)** = [⟨Rψ|H_B − ⟨H_B⟩|Rψ⟩ − 2⟨Rψ|Q_B|∇ψ⟩]/N − ½⟨P²⟩ (section 33, item 4) on ψ:
+
+  | ψ | S(7) | S(8) | S(9) | S(10) |
+  |---|---|---|---|---|
+  | P_ver(0), closed form | 0.248 733 0 | 0.248 748 0 | 0.248 738 8 | 0.248 737 9 |
+  | T_A(0) = −2⟨R·∇ψ\|δψ_A⟩/N | −5.131 581 685 | −5.131 804 942 | −5.131 850 527 | −5.131 858 720 |
+  | T_Q(0) = 2⟨(Q − ⟨Q⟩)ψ\|R·∇ψ⟩/N | −1.091 335 777 | −1.091 335 698 | −1.091 335 763 | −1.091 335 755 |
+  | sum − P_L1(0) | 2.850 × 10⁻⁴ | 7.642 × 10⁻⁵ | 2.165 × 10⁻⁵ | 1.257 × 10⁻⁵ |
+  | (sum − P_L1(0)) / (E(ψ) − E_ABK) | 2.73 × 10⁴ | 3.19 × 10⁴ | 1.93 × 10⁴ | 2.65 × 10⁴ |
+
+  δψ_A is on R(10; 8) + D5, from the stored source vectors (section 34). P_L1(0) = −(5/4)⟨p₁² + p₂²⟩ − 2⟨1/r⟩ comes
+  from the double commutator of H⁽⁴⁾ itself (section 33). E_ABK = −2.175 229 378 236 791 is Aznabaev, Bekbaev and
+  Korobov, Phys. Rev. A 98, 012510 (2018), arXiv:1810.11288, Table II, as transcribed by task S8 in
+  `helium/wavefunctions/convergence.md`. It serves only as the scale of ψ's error.
+- **So the k = 0 guard holds up to ψ's error.** The three parts of P_L1(0) come from YPP18's two regularized forms.
+  Their sum misses the commutator value by an amount that stays at (1.9 to 3.2) × 10⁴ times ψ's energy error, from
+  S(7) to S(10). It falls with ψ and shows no floor. This is the first check, on helium, of YPP18's printed H_B with its
+  electron–electron terms, at k = 0 only. Large cancellations make it sensitive to ψ: at S(10),
+  ⟨Rψ|H_B|Rψ⟩/N = −48.436 325, ⟨H_B⟩⟨R²⟩ = −49.373 7 (⟨R²⟩ = 22.811 089), −2⟨Rψ|Q_B|∇ψ⟩/N = +1.493 633 and
+  −½⟨P²⟩ = −2.182 672.
+- **P_ver,N(k) on a basis, and the guard at basis level** (`basis`). The basis is ψ's pair in both orders, full to
+  ω = ω_ψ, so it holds Rψ exactly. There are no steep functions, so these rows test the code, not the large-k reach.
+  - ψ = S(5), N = 112: P_ver,N(0) = 0.249 725; the closed form on the same ψ is 0.242 770.
+  - ψ = S(7), N = 240: P_ver,N(0) = 0.248 759; the closed form is 0.248 733.
+  - On S(7), P_pwf,N(0) on the same basis (he_pl1_a.py: T_A,N(0) = −5.131 565 298, T_Q,N(0) = −1.091 336 257) gives
+    P_pwf,N(0) + P_ver,N(0) = −5.974 142 217. That is 3.27 × 10⁻⁴ from P_L1(0) = −5.974 469 453: the size of the
+    closed-form gap on this ψ (2.85 × 10⁻⁴), so again ψ's error.
+  - So on rule HE-E2's bases the k = 0 guard can be met only to about 3 × 10⁴ times ψ's energy error: about 3 × 10⁻⁴
+    at S(7), 8 × 10⁻⁵ at S(8). Run 24's predictions (+0.248 43, +0.248 67) assumed an exact guard, so they are off by
+    that much.
+  - kP_ver,N on S(7) is −1.581, −4.118, −3.081, −5.617 and −50.73 at k = 1, 10, 100, 10³ and 10⁴. The last two are
+    dominated by the basis constant below (−0.005 06 times k).
+- **A finding for the rule: the −½⟨P²⟩ constant.** On a finite basis P_ver,N(k) tends to ½(bᵀS⁻¹b/N − ⟨P²⟩) as
+  k → ∞, not to 0. The −k²/2 and k terms see only the basis's projection of ∇ψ, but −½⟨P²⟩ is exact. On the small
+  bases this constant is −0.213 (ω = 1), −0.032 (ω = 3) and −0.011 (ω = 5), and in kP_ver it grows like k. With
+  ⟨P²⟩_N = bᵀS⁻¹b/N in its place, the three terms are −½‖Π(Pψ + kχ)‖²/N, the projected ½(H − E)² term of identity (B),
+  which vanishes at large k. Rule HE-E1 must choose one of the two before its rows. The difference is a constant in
+  P_ver, ½(⟨P²⟩ − ⟨P²⟩_N), and is to be reported. No choice is made here.
+- **Cost.** In Python one matrix element costs 20 to 50 ms at ω = 3 to 5 (the ω = 5 basis, N = 112: 100 s on three
+  workers). Rule HE-E2's bases (N 848 to 1 066) would take 4 to 8 hours on one core. A faster matrix route comes first
+  next run. One option is po.py-like actions on the ket, so that the bra is one monomial. Another is to group the
+  elements by exponent pair.
+- **A second CI fix.** In run 25, `tests/test_w3c_el2_value.py` failed again on this run's runner. Run 24's fix allowed
+  one unit in the last printed digit, but the fit-derived numbers of the `half7` route line and the value line moved by
+  up to 7.4 × 10⁻⁷ from the stored output (T 3.406 889 4 against 3.406 89, T_a 3.383 765 8 against 3.383 766 5, I2 and
+  I2* by 7.4 × 10⁻⁷, E_L2 335.790 040 6 against 335.790 041). They come from rule HE-E2's float64 least-squares fits,
+  whose rounding depends on the machine. The test now also allows 5 × 10⁻⁶ absolute. That is far below the value's
+  3 printed decimals and its u (0.361), and well above the noise seen (10⁻⁷ in CI at dbde8fe, 7.4 × 10⁻⁷ here). The
+  rule's code and value are not touched. With the new allowance the test passed in full here (8 tests, 58 s).
