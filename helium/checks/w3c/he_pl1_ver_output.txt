@@ -117,3 +117,12 @@ basis: psi's pair in both orders to omega 7: psi S(7) N_psi 120; ³Pᵒ N 240; s
   P_pwf,N(0) = T_A,N(0) + T_Q,N(0) = -5.131565297793 + -1.091336257079   (delta psi_A on R(10; 8) + D5, N 472)
   P_pwf,N(0) + P_ver,N(0) = -5.974142217200   P_L1(0) = -5.97446945348335   difference 0.0003272
   total 617 s
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py timing   (run after the rows above; the cost of the H_B and Q_B elements on rule HE-E2's half basis, random pairs, seed 25)
+timing: psi S(7); ³Pᵒ half at omega 7, N 848 (240 on psi's pair)
+  psi's pair x psi's pair    first pass                    163 ms per element
+  psi's pair x psi's pair    again (new random pairs)       18 ms per element
+  steep x steep              first pass                    774 ms per element
+  steep x steep              again (new random pairs)      972 ms per element
+  psi's pair x steep         first pass                    447 ms per element
+  psi's pair x steep         again (new random pairs)      650 ms per element

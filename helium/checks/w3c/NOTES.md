@@ -2909,10 +2909,15 @@ compare two routes to the same exact quantity.
   ⟨P²⟩_N = bᵀS⁻¹b/N in its place, the three terms are −½‖Π(Pψ + kχ)‖²/N, the projected ½(H − E)² term of identity (B),
   which vanishes at large k. Rule HE-E1 must choose one of the two before its rows. The difference is a constant in
   P_ver, ½(⟨P²⟩ − ⟨P²⟩_N), and is to be reported. No choice is made here.
-- **Cost.** In Python one matrix element costs 20 to 50 ms at ω = 3 to 5 (the ω = 5 basis, N = 112: 100 s on three
-  workers). Rule HE-E2's bases (N 848 to 1 066) would take 4 to 8 hours on one core. A faster matrix route comes first
-  next run. One option is po.py-like actions on the ket, so that the bra is one monomial. Another is to group the
-  elements by exponent pair.
+- **Cost.** On ψ's pair one matrix element costs 20 to 50 ms in Python at ω = 3 to 5 (the ω = 5 basis, N = 112:
+  100 s on three workers; ω = 7, N = 240: 400 s). On rule HE-E2's `half` basis at ω 7 (N 848), timed later in the run
+  on random pairs, elements cost 18 ms (ψ's pair × ψ's pair), 0.45 to 0.65 s (ψ's pair × steep) and 0.8 to 1.0 s
+  (steep × steep). Almost all of it is the first evaluation, for each new exponent pair, of the integrals outside the
+  exact table: r⁻², r₁⁻², r₂⁻² and Dl²/r³, in closed form at 200 digits. So the full `half` matrix would need about
+  a day on one core. A first version of this bullet said 4 to 8 hours: it scaled from ψ's pair only. The next run needs
+  these integrals in batches, all indices of one exponent pair at once by recursion, as the exact table does for
+  k ≥ −1. A faster matrix loop alone would not do (po.py-like actions on the ket, so that the bra is one monomial, or
+  grouping the elements by exponent pair). If that is still too slow, it becomes a `needs-spark` job.
 - **A second CI fix.** In run 25, `tests/test_w3c_el2_value.py` failed again on this run's runner. Run 24's fix allowed
   one unit in the last printed digit, but the fit-derived numbers of the `half7` route line and the value line moved by
   up to 7.4 × 10⁻⁷ from the stored output (T 3.406 889 4 against 3.406 89, T_a 3.383 765 8 against 3.383 766 5, I2 and

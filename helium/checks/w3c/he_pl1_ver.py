@@ -60,6 +60,7 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py k0 OMEGA_PSI ... 
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py basis OMEGA_PSI OMEGA [WORKERS]   (P_ver,N(k) on psi's
           pair in both orders to OMEGA, matrices in parallel; then P_pwf,N(0) on the same basis with he_pl1_a.py and the
           k = 0 guard; the last part needs the stored source vector, as for guard)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_ver.py timing   (cost per matrix element on rule HE-E2's half basis)
 """
 import os
 import sys
@@ -548,8 +549,42 @@ def on_basis(omega_psi, fb, label, workers=4, ks=KS, prec=320, pwf=True):
     return out
 
 
+def timing(omega_psi=7, ladder="half", n=40, seed=25):
+    """Cost per matrix element (hb_form plus the Q_B element) on rule HE-E2's basis, on random pairs of three kinds."""
+    import random
+    import he_pl2_ladder as hl
+    mp.mp.dps = ea.DPS
+    ps = ea.PsiSide(omega_psi)
+    E = fq(ps.E)
+    fb = hl.basis(max(5, omega_psi), ladder, 4, 1, 1)
+    npair = len(po.po_set(max(5, omega_psi), "5/2", "4/5")) * 2
+    print(f"timing: psi S({omega_psi}); ³Pᵒ {ladder} at omega {max(5, omega_psi)}, N {len(fb)} ({npair} on psi's pair)")
+    random.seed(seed)
+    vecs = {}
+
+    def vec(i):
+        if i not in vecs:
+            vecs[i] = basis_vec(fb[i])
+        return vecs[i]
+    _, QB = mults(E)
+    kinds = (("psi's pair x psi's pair", lambda: (random.randrange(npair), random.randrange(npair))),
+             ("steep x steep", lambda: (random.randrange(npair, len(fb)), random.randrange(npair, len(fb)))),
+             ("psi's pair x steep", lambda: (random.randrange(npair), random.randrange(npair, len(fb)))))
+    for label, pick in kinds:
+        for rep in ("first pass", "again (new random pairs)"):
+            t = time.time()
+            m = n if rep == "first pass" else n // 2
+            for _ in range(m):
+                i, j = pick()
+                hb_form(vec(i), vec(j), E)
+                mult(vec(i), vec(j), QB)
+            print(f"  {label:26s} {rep:26s} {1000 * (time.time() - t) / m:6.0f} ms per element", flush=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "basis":
+    if sys.argv[1] == "timing":
+        timing()
+    elif sys.argv[1] == "basis":
         om_psi, om = int(sys.argv[2]), int(sys.argv[3])
         fbx = po.po_set(om, "5/2", "4/5") + po.po_set(om, "4/5", "5/2")
         on_basis(om_psi, fbx, f"basis: psi's pair in both orders to omega {om}", workers=int(sys.argv[4]) if len(sys.argv) > 4 else 4)
