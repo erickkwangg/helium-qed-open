@@ -1,0 +1,4 @@
+# python helium/checks/w3c/he_el2p.py hep   (W3c run 45)
+He+ (Z = 2), exact rows on L96 at the 36 nodes of rule HE2P-E2's grid (K = 1e3), He+'s exact A, B, C, D:
+  (1) Q0 324.102092766173  Q12 405.196099703973  T 9.662102829 (rms 0.00434; T_a 9.6475007, T_b 9.6846279); I2 738.960295299; rule H-E2's 738.925317155; difference 0.03498; u_tail 0.2158
+  (2) with a pole a = 0.00637 at k0 = 0.0420652: Q_pole -6.37269998422; I2 moves by -0.000849025681465332, a k0 ln k0 = -0.000849025684116444; difference 2.65e-12

@@ -1196,6 +1196,35 @@ trials of the shared ω 5, 6 and 7 states with steep functions of degree 4, 5 an
 `print_entry.py W3c` first; list the task file's headings only through the rule's own `grep -n '^### '`, never with a wider
 pattern.
 
+### Run 45 (2026-12-24, start 16:15 UTC): the slip of runs 5 to 44, and one `find` over the repository as in run 38; nothing of the lead's seen
+
+Run 45's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 42 to 44 and their log lines (the session's own start-up context listed the last
+five), and the names in the repository's root. Then `ls tools helium runs reviews tests | head -100; find . -name
+"print_entry*" -not -path "./.git/*"`: the directory names in `helium/` (`w3` among them; nothing inside `helium/w3/` was
+listed), the names in `reviews/` and `runs/`, the first test file names in alphabetical order (`conftest.py` to
+`test_r3c_check_contact.py`; none of them W3's; `tools/` was cut off by `head`), and a `find` over the whole repository for
+`print_entry*`, against the rule to search only W3c's folder (run 38's slip), which printed only W3c's own path. Then the
+names in `tools/`, `helium/checks/` and `helium/checks/w3c/`, `print_entry.py`'s source, and `print_entry.py W3c` (the tool
+saved its output outside the repository and showed its first 2 KB, the start of W3c's status line; then saved to `/tmp` and
+read by line and character range); from there on the rule was kept. Also seen, all allowed: this file's headings, section
+0's runs 1 (its first item) and 42 to 44, sections 2, 3, 22 to 24 and 57; the journal's last 30 headings (all W3c's, runs
+15 to 44) and W3c's run 42 to 44 entries by line range; W3c's own code (`he_2p_own_d_shared.py`'s docstring, imports and
+`trial`; `he_2p_pk.py`'s `Channels` and `kval`; `he_2p_channels.chan_for`; `he_el2.py` in full; `he_kgrid.py`'s `PANELS`
+and `nodes`; `hyd_el2.py`'s `Rows` and helpers; `he_el2_rows.py`'s head and `grid`; the heads of `he_2p_dj.py`'s
+`d_vector`, `state_scalars` and `set_state`), the header lines of run 44's trial output (a `grep` of W3c's own file), R3c's
+ladder names in `helium/checks/r3c/lk_he.py` (a `grep` of that file by path), the head of `tests/test_w3c_2p_d2.py` and of
+`tools/test_shards.py`, and python-flint's `arb_mat.solve` docstring. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's
+or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
+`tests/test_w3_*.py` (shard lists from `tools/test_shards.py` filtered by `grep -v` before anything was printed; the first
+200 characters of one filtered list were printed), counts only.
+
+**Decision for run 45.** Blind, like runs 5 to 11, 14 to 39 and 44: nothing of the lead's was seen. It ran the half-ladder
+trial of the ω 6 state, calibrated the tail estimator for a cut at K = 10³ on He⁺ and on W3c's own 2³S rows, and wrote,
+coded and pushed rule HE2P-E2 for E_L2(2³P) before any row of its bases on its grid (sections 58 and 59). Its transcript
+holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5038,3 +5067,118 @@ no QED number, no rule, no published value.
   ladder's density matters there as much as its degree, so (a reading) the rule's bases should be half ladders or denser,
   of degree 5 or more, with the rows extrapolated in the density as rule HE-E2 extrapolated in 1/κ_max. The next trial: the
   half ladder on the ω 6 or ω 7 state (about 3 × 10³ functions in ³Dᵉ; check time and memory first).
+
+## 58. Run 45: the tail fitted below K = 10³, calibrated on He⁺ and on W3c's own 2³S rows; rule HE2P-E2's estimator and row code; the ω 6 state on the half ladder (blind; no integral of 2³P rows over k, no QED number)
+
+Run 45 was blind to the lead (section 0). Code `he_2p_tail_calib.py` (output `he_2p_tail_calib_output.txt`), `he_el2p.py`
+(rule HE2P-E2's estimator, section 59; its He⁺ test, output `he_el2p_hep_output.txt`) and `he_el2p_rows.py` (the rule's
+rows); test `tests/test_w3c_el2p.py` (6 tests; the He⁺ one is marked slow, about 80 s). Everything here is an estimate;
+nothing is proved. No integral of 2³P rows over k, no QED number, no published value.
+
+- **Why a lower cut.** Run 44's steep bases follow P_L2 of 2³P only to about k = 3 × 10³ (section 57): above it every trial
+  falls away, by amounts that shrink slowly with the degree and as much with the ladder's density. Below 10³ the ratio-2 →
+  half step at degree 4 is 6 × 10⁻⁵ to 8 × 10⁻⁵ in k P_L2 (y by +0.06, +0.37 and +2.6 at k = 10², 316 and 10³). So rule
+  HE2P-E2 cuts the integral at K = 10³ and fits the part above it on rows below it. Above 10³ that part is about 12 in I₂
+  (2³S, below), against 3.4 above 10⁴ for rule HE-E2, so the fit's error had to be measured first.
+- **He⁺** (Z = 2; exact rows on rule H-E2's ladder L96, He⁺'s exact A, B, C, D; the true part beyond K is rule H-E2's I₂
+  minus the grid sums below K). EGHI fitted on the 12 Gauss-Legendre nodes of [10², K] in ln k, or on those with k ≥ 200 or
+  ≥ 300; fitted tail minus true tail:
+
+  | K | true tail | 12 nodes, k ≥ 100 | k ≥ 200 | k ≥ 300 |
+  |---|---|---|---|---|
+  | 10³ | 9.627 125 | +0.035 0 (0.36 %) | +0.020 4 (0.21 %) | +0.013 1 (0.14 %) |
+  | 10^3.5 | 5.030 491 | +0.015 4 (0.31 %) | +0.009 1 (0.18 %) | +0.005 0 (0.10 %) |
+  | 10⁴ | 2.667 837 | +0.007 1 (0.27 %) | +0.003 6 (0.14 %) | +0.002 6 (0.10 %) |
+
+  The fitted tail is high in every case, by 0.1 to 0.4 %; y's fitted limit E comes out 117.1 to 119.5.
+- **Helium 2³S** (rule HE-E2's stored rows, G(12) with P2 = [10², 10⁴]; rule HE-E2 was applied in run 15 and nothing of it
+  changes here). Reference: the part above 10³ that the rows and rule HE-E2's own tail give, Q2 − ∫_{10²}^{10³} R dk +
+  T(10⁴), the integral over [10², 10³] from the degree-11 interpolant through the 12 P2 nodes in ln k (checked on
+  ∫ k^−0.5 dk to 1.7 × 10⁻¹³). Against it, the EGHI fit on the P2 nodes below 10³ (6 nodes, k = 104 to 750, or 4 from 170;
+  four parameters on six points), integrated from 10³:
+
+  | rows | part above 10³ | fit on 6 nodes | fit on 4 nodes |
+  |---|---|---|---|
+  | ext (ω_ψ 5; rule HE-E2's main rows) | 11.823 17 | +0.096 (0.81 %) | +0.082 (0.70 %) |
+  | half, ω_ψ 5 | 11.753 91 | +0.163 (1.39 %) | +0.149 (1.26 %) |
+  | half, ω_ψ 6 | 12.005 01 | +0.199 (1.66 %) | +0.183 (1.52 %) |
+  | half, ω_ψ 7 | 12.011 58 | +0.137 (1.14 %) | +0.122 (1.02 %) |
+
+  So on helium the fitted tail is high by 0.7 to 1.7 %, more on the `half` rows (κ_max 5 120), whose rows above 10³ carry
+  the ladder's reach error (section 18), which this reference includes; ext's 0.8 % is the cleaner number. Rule HE2P-E2
+  allows 2 % of T for this bias. y of 2³S falls from 236 at k = 104 to 211 at 750 and 181 at 9 584, He⁺'s from 205 at 130 to
+  174 at 979 and 146 at 9 584, and 2³P's (run 44, ω 6) from 225 at 100 to 193 at 10³: the same shape, about 20 to 30 above
+  He⁺. This tests the estimator on our own rows; it is not a comparison with W3 or with a published value.
+- **Rule HE2P-E2's estimator** (`he_el2p.estimate`; section 59) on He⁺ at the rule's 36 nodes (`he_el2p.py hep`): (1)
+  without a pole, I₂ = 738.960 295 against rule H-E2's 738.925 317, +0.035 0, inside the rule's own u_tail on these rows
+  (0.216); (2) with a synthetic pole k a/(k₀ − k) added to the rows (a = 0.006 37, k₀ = 0.042 065 2; A shifted by −a and D by
+  −a k₀, as the pole's large-k expansion requires), the estimate moves by a k₀ ln k₀, the principal value's exact answer,
+  to 2.7 × 10⁻¹². So the closed-form pole part, the smooth rows and the subtractions fit together.
+- **The rule's row code** (`he_el2p_rows.py`): run 44's trial driver with the rows stored (k P and k S at 50 digits, A_D and
+  k₀ of the basis), guards (a), (b), (c) and (e), fork workers after one build, and panel splitting. Smoke-tested on a small
+  basis that is not the rule's (ω 2 with κ = 10 and 160, P0 only; 8 s; guards (a) −8.6 × 10⁻⁸⁸, (b) −1.9 × 10⁻⁶², (c)
+  mixed −1.6 × 10⁻³⁸); its rows were neither read nor integrated, and its file was deleted.
+
+## 59. Rule HE2P-E2: E_L2 of helium 2³P (run 45; fixed before any row of its bases on its grid, pushed before its rows)
+
+Written blind (section 0, run 45). When it was pushed, no row of its bases on its grid existed and no integral of 2³P rows
+over k had been formed. Trial rows of three of its bases exist at other k (runs 44 and 45: k = 0, 10⁻², k₀, 0.1, 1, 10,
+10², 316, 10³, 3 162, 10⁴ and 10⁵, none of them a node of this grid); they chose the bases and K and enter nothing else. A
+change after its first application is a deviation, to be recorded with its reason. Everything it produces is an estimate
+(PREREGISTRATION.md section 2); u is a numerical uncertainty, built as below, its terms added linearly.
+
+- **Definition** (section 2; YPP18 `eqL2`). E_L2(2³P) = (4/3π) I₂ in units of α⁷m, with
+  I₂ = PV ∫₀^∞ dk [k P_L2(k) − A − B/√k − (C ln k + D)/k θ(k − 1)], θ at k = 1 hartree (as rules H-E2 and HE-E2),
+  P_L2(k) = Σ_L W_L d_Lᵀ[(E − k)S_L − H_L]⁻¹b_L/N over the ³S, ³Pᵉ and ³Dᵉ channels, W = 1/3, 1/2, 1/4 (sections 49, 50),
+  and the principal value at the 2³S pole k₀ = E(2³P) − E(2³S) (section 48, derived in code).
+- **Φ.** The shared 2³P state at ω_Φ (`states.solve_state("2^3P", ω_Φ)`, 384 bits, as in `he_2p_pk.Channels`), ω_Φ = 5, 6, 7.
+- **Constants of each Φ** (its own, so that the integral converges for that Φ): A = A₂(Φ), B = B₂(1 + ρ), C = C(Φ),
+  D = D(Φ), the strings "A2", "B", "C" and "D" of `he_2p_own_d_shared.json` at ω_Φ (run 44, section 57; an error δA moves
+  I₂ by about K δA, an error δD by δD ln K).
+- **Rows** (`he_el2p_rows.py OMEGA LADDER`; run 44's trial driver, unchanged in substance): channels
+  `he_2p_channels.chan_for(ω_Φ, …, steep = LADDER)` (steep pairs (κ, 3/5) and (κ, 2), degree ≤ ω_Φ − 1), the δj source of
+  `he_2p_dj`, the 2³S pole of the ³S channel deflated, P_L2(k) = A_D/(k₀ − k) + S(k); stored at each node: k P_L2, its
+  smooth part k S, and A_D and k₀ of that basis. Every solve is FLINT's approximate one (algorithm "approx", 384 bits),
+  checked by guard (e).
+- **Bases.** `r2` (κ = 10, 20, …, 2 560, ratio 2; run 38's ladder) at ω_Φ = 5, 6 and 7 (the ω study; steep degree 4, 5,
+  6); `half` (R3c's STEEP_HALF up to 2 560, ratio √2; run 39's ladder) at ω_Φ = 6 (main).
+- **Grid.** 12 Gauss-Legendre nodes on each of P0 = [0, 1] (in ln(k + 1/25)), P1 = [1, 10²] and P2 = [10², 10³] (in ln k)
+  (`he_kgrid.nodes`; node strings at 50 digits, `he_el2p.grid`); 36 rows per basis, plus k = 0 for guard (c). K = 10³.
+- **Estimator, for one set of rows** (`he_el2p.estimate`):
+  - Q_pole = A_D[−K − k₀ ln((K − k₀)/k₀)] = PV ∫₀ᴷ k A_D/(k₀ − k) dk (section 48's closed form);
+  - Q0 = Σ_P0 w (kS − A) − 2B;  Q12 = Σ_(P1, P2) w [kS − A − B/√k − (C ln k + D)/k];
+  - T, the part beyond K: least squares, equal weights, of y = k^1.5 R(k), R = kP − A − B/√k − (C ln k + D)/k (the full
+    row), as E + (G + H ln k)/√k + I/k (form EGHI of section 18, F = 0) on the 12 nodes of P2 (k ≈ 102 to 979);
+    T = 2E/√K + (G + H(ln K + 1))/K + 2I/(3K^1.5);
+  - I₂ = Q_pole + Q0 + Q12 + T.
+- **Value.** I₂* = I₂[half, ω_Φ 6] + (I₂[r2, ω_Φ 7] − I₂[r2, ω_Φ 6]);  E_L2(2³P) = (4/3π) I₂*.
+- **u** (in I₂; E_L2's u is (4/3π) times their sum):
+  - u_quad = 1 × 10⁻⁵ (fixed; section 22's largest grid error was 5 × 10⁻⁹; S(k)'s nearest singularity, k ≈ −0.065 (3³S),
+    lies like 2³S's in the strip that ln(k + 1/25) and ln k map to Im s = π, and P2 is one decade, not two);
+  - u_dens = 2|I₂[half, 6] − I₂[r2, 6]| (PREREGISTRATION.md section 2: twice the change between the two largest bases; the
+    density is not extrapolated, as no law for it is known);
+  - u_ω: with Δ₆ = I₂[r2, 6] − I₂[r2, 5] and Δ₇ = I₂[r2, 7] − I₂[r2, 6], u_ω = 2|Δ₇| if |Δ₇| ≤ |Δ₆|/2, else
+    max(|Δ₆| + |Δ₇|, 2|Δ₇|) (rule HE-E2's amended form), and the output says when ω does not converge geometrically;
+  - u_tail = max(|T_a − T|, |T_b − T|) + 0.02|T| on the main rows (half, ω_Φ 6): T_a from the 8 P2 nodes with k ≥ 200, T_b
+    from the 8 with k ≤ 600; 0.02 is the bias allowance from section 58's calibration (the fitted tail beyond 10³ came out
+    high by 0.36 % on He⁺'s exact rows and by 0.8 % to 1.7 % on rule HE-E2's 2³S rows);
+  - u_const = 1 × 10⁻⁵ (fixed; A₂ is good to about 10⁻¹¹, which moves I₂ by 10⁻⁸; D(Φ) to about 10⁻⁹, entering as D ln K).
+- **Guards**, printed with the value. If one fails, the value is labelled exploratory and is not compared until a deviation
+  says why it may be. On every basis: (c) |P_L2(0) from the solve − [(5/4)⟨p₁² + p₂²⟩ + 2⟨1/r⟩]/N| < 10⁻³ (section 50's
+  k = 0 identity; the trials gave 2.0 × 10⁻⁴, −2.2 × 10⁻⁵ and 3.2 × 10⁻⁵ at ω_Φ 5, 6, 7) and the mixed form's < 10⁻²⁰;
+  (b) |A_D read off plain ³S solves at k₀ ∓ 10⁻³⁰ − A_D| < 10⁻⁴⁰; (a) |pole plus smooth − the plain solves| < 10⁻⁴⁰ at the
+  7th node of each panel; (e) |k P_L2 from certified solves − from the approximate ones| < 10⁻³⁰ at the top node of P2;
+  and (g6) the rms of the main fit (half, ω_Φ 6) < 1 in y.
+- **Assumptions, stated.** F = 0: no ln k/k^1.5 term in k P_L2 of 2³P (shown for one electron, section 18; not derived for
+  helium). B = B₂(1 + ρ) (run 40's law on model P states, section 53) and C = C₂(1 + ρ) (the state's own s-wave slope,
+  section 55). The EGHI fit on [10², 10³] predicts the integral beyond 10³ to within the bias found on He⁺ and on 2³S
+  (section 58), which 0.02|T| covers. The approximate solves equal the certified ones (run 43 on a model; guard (e) on each
+  basis). Below 10³ the rows follow P_L2 to the density error that u_dens measures (run 44: the ratio-2 → half step at
+  degree 4 is 6 × 10⁻⁵ to 8 × 10⁻⁵ in k P_L2 from 10² to 10³; above about 3 × 10³ the rows fall away, which is why K = 10³).
+- **Not covered:** E_L1, E_L3 and E_L of 2³P; the comparison (task step 6, by a script written before it is run).
+- **Compute.** Rows per basis in `he_el2p_rows/` by `OMP_NUM_THREADS=1 python helium/checks/w3c/he_el2p_rows.py OMEGA
+  LADDER WORKERS` (workers forked after one build). From the trials: the `half` ω 6 build takes about 10 minutes and 7 GB,
+  and each of its rows about 100 s on one core, so with three workers about 30 minutes, alone on the machine (it may be
+  split by panel, `… 6 half 3 P0,P1` and `… 6 half 3 P2`, and joined by `… merge 6 half`); `r2` at ω 5, 6, 7 take about 5,
+  10 and 15 minutes with three workers. Then `python helium/checks/w3c/he_el2p.py` forms the value from the stored rows
+  only, once.
