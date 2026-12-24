@@ -636,6 +636,29 @@ fast tests were run without `tests/test_w3_*.py` (file lists built without them)
 rule HE-E2's bases and computes P_ver,N(k) on `half` at a few k with the k = 0 guard there (section 37): no integral
 over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 27 (2026-12-24, start 02:23 UTC): the same slip as runs 5 to 26, nothing of the lead's seen
+
+Run 27's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 22 to 26 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md` and
+`CLAIMS.md` (`wc -l` only), the last 8 headings of `JOURNAL.md` (all W3c's), W3c's run 21 to 26 entries by line range
+(4239 to the end, all W3c's), the names in this folder, this file's line count and headings, section 0's runs 1 to 7
+and 24 to 26, a `grep` of this file for `print_entry`, and the names in `tools/`; then `print_entry.py`'s head and
+`print_entry.py W3c` (W3c's entry only, saved to `/tmp` and printed by line and character range), and from there on the
+rule was kept. Also seen, all allowed: this file's sections 33 and 37; `he_pl1_hb.py` and `he_pl1_ver.py` in full;
+parts of `he_pl2.py` (`integral`, the function-dict helpers, `PL2`), `he_ea.py` (`grep` lines), `he_el2_rows.py`'s head
+and `he_el2.py`'s function names; `he_pl1_a_output.txt`'s headings and P_pwf,N(0) lines; `he_pl1_hb_output.txt`; R3c's
+`pe.mono` and `pe.mul`; the head of `tests/test_w3c_pl1_hb.py`; `tools/test_shards.py`'s head and the shard lines of
+`.github/workflows/tests.yml`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the
+E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (file lists
+built without them), counts only.
+
+**Decision for run 27.** Blind, like runs 5 to 11 and 14 to 26. It makes P_ver's H_B and Q_B about five times faster
+and independent of E, so that one build on `halfx2` at ω 7 serves every basis of rule HE-E2 and every ψ, and computes
+P_ver,N(k) on all of them at a few k (section 38): no integral over k, no value of E_L1. Its transcript holds no number
+of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
