@@ -856,7 +856,10 @@ commit, spend); the heads of R3c's `lk_hyd.py`, `po.py` (and its lines 100 to 16
 in R3c's folder; the heads of W3c's `hyd_pl2.py` and `hyd_el2.py`; the head of `tools/test_shards.py`; the head of
 `tests/test_w3c_el_rule.py`; the shared `helium/wavefunctions/` (task H3: the names, `pstate.py`'s head and `def` lines,
 `states.py`'s lines 1 to 80 and 205 to 260, and a `grep` of that folder for 2³P, which printed lines of `states.py`
-only). The fast tests' shard logs showed progress dots and counts. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
+only); later, YPP18's v3 source from a fresh download (same sha256 prefix as section 1) with Table 1 removed first
+(`sed '600,629d'`): `grep` lines, its subsections "Angular decomposition" and "Numerical details" and its Cartesian
+wave-function appendix; and the task lines of `tools/agent_preflight.py`'s output (W3c). The fast tests' shard logs
+showed progress dots, counts and the one failure of this run's own new test. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
 W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in
 `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
 `tests/test_w3_*.py` (file lists built without them, never printed), counts only.

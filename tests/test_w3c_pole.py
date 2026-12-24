@@ -8,6 +8,7 @@ position on the shared 2³S and 2³P states at small basis sizes; R3c's po.py ag
 matrices), and the pole's residue in the velocity and length forms at omega 4.
 """
 import os
+import re
 import sys
 
 import mpmath as mp
@@ -65,7 +66,10 @@ def test_pole_position_rows_reproduce_the_stored_output():
     rows = he_2p_pole.main(omegas=(4, 5))
     for om, es, ep, w in rows:
         line = next(l for l in text.splitlines() if l.startswith(f"omega {om}:"))
-        assert f"w = {w.str(15)}" in line
+        # midpoints only: the printed radius depends on flint's working precision, which earlier tests in the same
+        # process may have changed (run 35's first full fast run failed on the radius string alone)
+        stored = float(re.search(r"w = \[([-0-9.e]+) ", line).group(1))
+        assert abs(float(w.mid()) - stored) < 1e-15
         assert w > 0.04 and w < 0.043  # 2³S below 2³P: the pole lies inside the k integral
 
 
@@ -77,5 +81,7 @@ def test_po_conventions_and_the_residue_at_omega_4():
     r = rows[0]
     assert abs(r["rel"]) < 3e-3  # V + k0 L -> 0: the velocity source and the length element agree as the states converge
     text = open(os.path.join(W3C, "he_2p_s_residue_output.txt"), encoding="utf-8").read()
-    assert f"c^2 = |<2³S|P_z|2³P_z>|^2 = {r['c2'].str(12)}" in text
-    assert f"(V + k0 L)/V = {r['rel'].str(3)}" in text
+    c2_stored = float(re.search(r"c\^2 = \|<2³S\|P_z\|2³P_z>\|\^2 = \[([-0-9.e]+) ", text).group(1))
+    rel_stored = float(re.search(r"\(V \+ k0 L\)/V = \[([-0-9.e]+) ", text).group(1))
+    assert abs(float(r["c2"].mid()) - c2_stored) < 1e-12  # the first (omega 4) row of the stored output
+    assert abs(float(r["rel"].mid()) - rel_stored) < 1e-5  # printed to three digits (0.00240)

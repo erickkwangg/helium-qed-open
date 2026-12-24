@@ -4511,3 +4511,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: 2³P. It needs new intermediate-state bases (³Pᵉ and ³Dᵉ; ³S and the 2³P state itself can build on R3c's code), and first a rule, derived in code, for the pole that the lower 2³S state puts inside the photon-energy integral. Optional: E_L1 at S(8), the one step the check still projects. Then the comparison with W3 and the published values (task step 6). W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 09:01 UTC — W3c Blind check of W3 (run 35)
+- Did: Run 35 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (a9f4d2b), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Started on 2³P with what blocks it: a pole inside the integral.** For 2³P, one intermediate state (2³S) lies lower in energy. So the integrand over the photon energy k blows up at one point, k₀ = E(2³P) − E(2³S). In E_L1 it blows up faster there (a double pole). The notes asked for the rule for passing it to be derived in code before any 2³P row.
+  - **Derived that rule in SymPy** (`pole_prescription.py`).
+  - **Tested the matching numerical scheme** on a one-electron model with one lower state (`hyd_pole.py`). The check is a second method that never meets the pole.
+  - **Checked R3c's code for the 2³S–2³P link** (`he_2p_s_residue.py`, `he_2p_pole.py`). I compared its functions with the shared 2³P code, and two forms of the transition element with each other. I also re-read YPP18's text on 2³P (Table 1 left out).
+  - Formed no QED number for helium.
+- Found: (the SymPy results are exact; the numbers are estimates)
+  - **The rule.** The energy is the real part of the self-energy. Taking its limit gives the principal value at a simple pole. At a double pole it gives Hadamard's finite part, which is minus the derivative of the principal value with respect to the pole's position. So expanding to first order in the relativistic correction before or after that limit gives the same answer.
+  - **The scheme works.** It removes the lower state from the source exactly, integrates the pole pieces in closed form and integrates the smooth rest numerically. On the model it matches the other method to 8 × 10⁻⁵¹. For the first-order (double-pole) part it matches to 3 × 10⁻²⁵, which is the other method's own step-size error. Leaving out the finite-part term would be off by 15 %.
+  - **A guard for later.** The pole's coefficients can also be read off the plain rows just either side of the pole. They agree with the scheme's to 10⁻²⁴. This check works for whatever form of the integrand a 2³P rule uses.
+  - **Where the pole is, and how strong** (from the shared wave functions): k₀ = 0.042 065 19 in atomic units, and its weight is c² = 0.011 338 5.
+  - **R3c's code can feed the 2³P rows.** It builds exactly the shared 2³P functions: its matrices are 6 times the shared ones, as the two conventions predict. Its transition element matches a second form of it to 4 × 10⁻⁶ on the largest basis. The paper's weight for this channel gives the same c² (SymPy).
+  - **The paper says nothing about the pole** in the parts read.
+  - Tests: the fast set passed twice, in three shards, without the lead's test files. During the run: 1 256 passed, 6 skipped (about 5 minutes). After all changes, with the new file: 1 262 passed, 6 skipped (the third shard run again after the fix in mistake 5; about 5 minutes). The new `tests/test_w3c_pole.py` (6 tests, 9 s) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) SymPy's first answers were wrong in two ways. It did not know the pole lies inside the interval, and taking the limit of a whole sum at once dropped terms. The script now states the interval and takes the limits term by term. (3) A first numerical test lost digits to cancellation; it now uses a safer cut. (4) My first notes had a percentage worked out by hand and a pole position from memory. Scripts now print both. (5) In the full fast run one new test failed, though it passed alone. It compared printed error radii, which depend on the working precision that earlier tests leave behind. It now compares the numbers themselves, and passes alone and in its shard.
+  - No new claim: these are tools and checks for the coming 2³P rules, not a value.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the 2³P rows of the ³S channel with the pole removed. Then the two new kinds of intermediate states (³Pᵉ and ³Dᵉ), with their bases and sources. Then E_L2 and E_L1 of 2³P, then E_L3, each under a rule pushed first. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
