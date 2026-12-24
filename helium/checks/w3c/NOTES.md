@@ -3567,8 +3567,8 @@ Code `he_d1_gap.py`, output `he_d1_gap_output.txt`, rows `he_el1_rows/d1_gap_hal
   (P_ver with ⟨P²⟩_N, section 39; one build of HB0, Qm and S in 606 s; flint's approx solve at 320 bits). A₁ from ψ
   and δψ_A directly (R(10; 8) + D5 for all three ψ), B₁(ψ) and C₁(ψ) by section 42's forms, D₁,pr from run 30's
   first-order parts plus the second-order term on the same δψ_A.
-- **Checks.** A certified solve at k = 10⁴ gives every part to 9.3 × 10⁻⁶³ or better of the approx solve. On S(7) the
-  rows of T_A and T_Q equal run 29's certified rows at all nine shared k (a test, to 10⁻²⁰), and k P_ver,N with the
+- **Checks.** At k = 10⁴ the parts from the approx solve differ from those of a certified solve by 9.3 × 10⁻⁶³ at
+  most. On S(7) the rows of T_A and T_Q equal run 29's certified rows at all nine shared k (a test, to 10⁻²⁰), and k P_ver,N with the
   exact ⟨P²⟩ equals run 28's rows for S(5), S(6) and S(7) (a test, to 10⁻¹⁴). A₁(S(7)) = −33.988 936 (section 39). The
   second-order solves give he_ea's E'_A rows (−17.186 249 67 for S(5), −17.190 125 41 for S(6)).
 - **The constants on the three ψ:**
@@ -3581,13 +3581,13 @@ Code `he_d1_gap.py`, output `he_d1_gap_output.txt`, rows `he_el1_rows/d1_gap_hal
 
 - **The differences.** dW(S(5) − S(7)) is 0.022, 0.066, 0.090, 0.011 and −0.98 at k = 100, 10³, 10⁴, 10⁵ and 10⁶;
   dW(S(6) − S(7)) is −0.004, −0.013, −0.021, −0.021 and +0.061. Above about 10⁴ a term linear in k takes over: the basis's
-  error of P_ver (section 39's steps with ⟨P²⟩_N), which acts as a small offset of kP between ψ (the fits' a = −1.06 × 10⁻⁶ for S(5) − S(7), about
-  +5 × 10⁻⁸ for S(6) − S(7)). So the fit needs an offset term a·k in W, as rule HE-E3's fit did. Without it, dD drifts with the window
-  (for example 0.118 to −0.162 for S(5) − S(7) with D + (E + F ln k)/√k + G/k). With it, the form
-  D + a k + (E + F ln k)/√k is steady on all six windows up to 10⁵ (rms 10⁻⁵ to 8 × 10⁻⁵):
+  error of P_ver (section 39's steps with ⟨P²⟩_N), which acts as a small offset of kP between ψ (the fits' a =
+  −1.06 × 10⁻⁶ for S(5) − S(7), about +5 × 10⁻⁸ for S(6) − S(7)). So the fit needs an offset term a·k in W, as rule
+  HE-E3's fit did. Without it, dD drifts with the window (for example 0.118 to −0.162 for S(5) − S(7) with D + (E + F ln k)/√k + G/k). With it, the form
+  D + a k + (E + F ln k)/√k is steady on all six windows up to 10⁵ (rms 2 × 10⁻⁶ to 8 × 10⁻⁵):
   **g(S(5)) − g(S(7)) = 0.1448 ± 0.0016 and g(S(6)) − g(S(7)) = −0.0293 ± 0.0012** (mean and half-spread of the
-  windows; dD_pr is −0.0161 and +0.0011). Windows that reach 10⁶ move them by 0.01 to 0.02 (by up to 0.04 with a G/k term
-  added).
+  windows; dD_pr is −0.0161 and +0.0011). Windows that reach 10⁶ move them by 0.01 to 0.02 (by up to 0.04 with a
+  G/k term added).
 - **The gap follows ψ's cusp error, roughly.** The two differences have opposite signs, as ρ(S(a)) − ρ(S(7)) has
   (+1.74 × 10⁻⁴ and −2.61 × 10⁻⁵). As g = κρ they give κ = 835 and 1 119, so the scaling holds only to about 30 %.
   Six simple models of g, each fixed on the two differences (κρ and κ(c/Z − 1) from either difference; κρ plus a term
@@ -3611,7 +3611,8 @@ Code `he_d1_gap.py`, output `he_d1_gap_output.txt`, rows `he_el1_rows/d1_gap_hal
   for D + (E + F ln k)/√k + G/k on (100, 3 000), (100, 10⁴) and (300, 10⁴). The windows that reach 10⁵ without the
   offset term miss by up to 0.27, from the basis's error above. S(5) and S(6) give the same residuals plus their
   measured differences (0.09 to 0.19 and −0.08 to +0.01 with the offset form). So the projected D₁,pr holds for 2³S to
-  about ±0.05, not only to section 41's ±3, now with every e-e term in it tested at that level. That is ±0.15 in E_L1 at −3.07 per unit.
+  about ±0.05, not only to section 41's ±3, now with every e-e term in it tested at that level. That is ±0.15 in E_L1
+  at −3.07 per unit.
 - **For rule HE-E1:** D₁ = D₁,pr(ψ) + g(ψ) with g(S(7)) = +0.005 to +0.012, or D₁,pr with ψ = S(8) (g about 0.002).
   The ±0.05 of the check through He⁺ bounds what the differences cannot see: a ψ-independent error of the formula. The rule
   must say which of the two enters its u. The rows' basis error, seen here as the offset between ψ, also sits in each
