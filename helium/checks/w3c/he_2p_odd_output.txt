@@ -1,0 +1,33 @@
+# W3c run 46: python helium/checks/w3c/he_2p_odd.py; then sabotage; then time 4 8,32,128 slow (after the fast tests had finished; 4 cores)
+Fo (slow build): model basis of 42 functions (the eigenstates plus omega 2 on (3/5, 2) and (1, 3/2)); 1.8 s
+  (O1) H symmetric True, H0 symmetric True, S symmetric True, S0 == S True, S positive definite True
+  (O2) 1s4f: max |(H0 - E S)| over its row and column = 0
+  (O2) 2p3d: max |(H0 - E S)| over its row and column = 0
+Fo (fast build): model basis of 42 functions (the eigenstates plus omega 2 on (3/5, 2) and (1, 3/2)); 0.3 s
+  (O1) H symmetric True, H0 symmetric True, S symmetric True, S0 == S True, S positive definite True
+  (O2) 1s4f: max |(H0 - E S)| over its row and column = 0
+  (O2) 2p3d: max |(H0 - E S)| over its row and column = 0
+  slow and fast builds equal entry by entry: True
+Do (slow build): model basis of 21 functions (the eigenstates plus omega 2 on (3/5, 2) and (1, 3/2)); 0.5 s
+  (O1) H symmetric True, H0 symmetric True, S symmetric True, S0 == S True, S positive definite True
+  (O2) 2p3d: max |(H0 - E S)| over its row and column = 0
+Do (fast build): model basis of 21 functions (the eigenstates plus omega 2 on (3/5, 2) and (1, 3/2)); 0.2 s
+  (O1) H symmetric True, H0 symmetric True, S symmetric True, S0 == S True, S positive definite True
+  (O2) 2p3d: max |(H0 - E S)| over its row and column = 0
+  slow and fast builds equal entry by entry: True
+(O3) Fo kind 1, (0, 0, 0; 3/5, 2): S = 13671875/4374, SymPy closed form 13671875/4374, equal True
+(O4) Fo, omega 1 on (1, 2), (2, 1), (3/5, 2) (24 functions): max |2 b + (H0 - E0 S) S^-1 l| = 0 (max |b| = 238); 0.1 s
+(O4) Fo, omega 2 on (1, 2), (2, 1), (3/5, 2) (60 functions): max |2 b + (H0 - E0 S) S^-1 l| = 0 (max |b| = 1.36e+03); 0.1 s
+(O4) Do, omega 1 on (1, 2), (2, 1), (3/5, 2) (12 functions): max |2 b + (H0 - E0 S) S^-1 l| = 0 (max |b| = 3.78); 0.0 s
+(O4) Do, omega 2 on (1, 2), (2, 1), (3/5, 2) (30 functions): max |2 b + (H0 - E0 S) S^-1 l| = 0 (max |b| = 10.2); 0.1 s
+(O4) Po (R3c's po basis), omega 2 on (1, 2), (2, 1), (3/5, 2) (30 functions): max |2 b + (H0 - E0 S) S^-1 l| = 0 (max |b| = 35.1); 0.1 s
+(O4) Po (R3c's po basis), omega 3 on (1, 2), (2, 1), (3/5, 2) (60 functions): max |2 b + (H0 - E0 S) S^-1 l| = 0 (max |b| = 210); 0.2 s
+sabotage Fo: LAP (3, 4): -4 -> -3: caught True
+sabotage Fo: LAP (1, 1): n1 6 -> 5: caught True
+sabotage Fo: LAP (4, 2): -6 -> -5: caught True
+sabotage Do: LAP (1, 2): -2 -> -1: caught True
+sabotage Do: LAP (1, 1): nr 6 -> 4: caught True
+sabotage Fo: C_13 times 11/10: caught True
+sabotage Do: C_12 times 11/10: caught True
+Fo: timing basis omega 4, steep ('8', '32', '128'): n = 260; fast build 2.6 s, slow build 33.6 s, equal True, H symmetric True, S symmetric True
+Do: timing basis omega 4, steep ('8', '32', '128'): n = 130; fast build 1.4 s, slow build 9.3 s, equal True, H symmetric True, S symmetric True

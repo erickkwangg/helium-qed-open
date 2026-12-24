@@ -1,0 +1,122 @@
+# W3c run 46: python helium/checks/w3c/derive_odd_channels.py
+Fo P[t_b] symmetric and traceless: OK
+Do P[t_b] symmetric and traceless: OK
+Fo exchange t_1 -> +1 t_2: OK
+Fo exchange t_2 -> +1 t_1: OK
+Fo exchange t_3 -> +1 t_4: OK
+Fo exchange t_4 -> +1 t_3: OK
+Do exchange t_1 -> -1 t_2: OK
+Do exchange t_2 -> -1 t_1: OK
+Fo contraction C_11 = 2*u**3/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_12 = -3*u*v*w/5 + w**3: OK (fitted in a plane, checked in general position)
+Fo contraction C_13 = 6*u**2*w/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_14 = -3*u**2*v/5 + 9*u*w**2/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_21 = -3*u*v*w/5 + w**3: OK (fitted in a plane, checked in general position)
+Fo contraction C_22 = 2*v**3/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_23 = -3*u*v**2/5 + 9*v*w**2/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_24 = 6*v**2*w/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_31 = 6*u**2*w/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_32 = -3*u*v**2/5 + 9*v*w**2/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_33 = 12*u**2*v/5 + 6*u*w**2/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_34 = 3*u*v*w + 3*w**3/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_41 = -3*u**2*v/5 + 9*u*w**2/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_42 = 6*v**2*w/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_43 = 3*u*v*w + 3*w**3/5: OK (fitted in a plane, checked in general position)
+Fo contraction C_44 = 12*u*v**2/5 + 6*v*w**2/5: OK (fitted in a plane, checked in general position)
+Do contraction C_11 = 2*u**2*v - 2*u*w**2: OK (fitted in a plane, checked in general position)
+Do contraction C_12 = 2*u*v*w - 2*w**3: OK (fitted in a plane, checked in general position)
+Do contraction C_21 = 2*u*v*w - 2*w**3: OK (fitted in a plane, checked in general position)
+Do contraction C_22 = 2*u*v**2 - 2*v*w**2: OK (fitted in a plane, checked in general position)
+Fo C_11 = 3!/5!! r1^6: OK
+Fo lap(P[t_1] f)[(0, 0, 0)]: OK
+Fo lap(P[t_1] f)[(0, 0, 1)]: OK
+Fo lap(P[t_1] f)[(0, 0, 2)]: OK
+Fo lap(P[t_1] f)[(0, 1, 1)]: OK
+Fo lap(P[t_1] f)[(0, 1, 2)]: OK
+Fo lap(P[t_1] f)[(0, 2, 2)]: OK
+Fo lap(P[t_1] f)[(1, 1, 1)]: OK
+Fo lap(P[t_1] f)[(1, 1, 2)]: OK
+Fo lap(P[t_1] f)[(1, 2, 2)]: OK
+Fo lap(P[t_1] f)[(2, 2, 2)]: OK
+Fo lap(P[t_2] f)[(0, 0, 0)]: OK
+Fo lap(P[t_2] f)[(0, 0, 1)]: OK
+Fo lap(P[t_2] f)[(0, 0, 2)]: OK
+Fo lap(P[t_2] f)[(0, 1, 1)]: OK
+Fo lap(P[t_2] f)[(0, 1, 2)]: OK
+Fo lap(P[t_2] f)[(0, 2, 2)]: OK
+Fo lap(P[t_2] f)[(1, 1, 1)]: OK
+Fo lap(P[t_2] f)[(1, 1, 2)]: OK
+Fo lap(P[t_2] f)[(1, 2, 2)]: OK
+Fo lap(P[t_2] f)[(2, 2, 2)]: OK
+Fo lap(P[t_3] f)[(0, 0, 0)]: OK
+Fo lap(P[t_3] f)[(0, 0, 1)]: OK
+Fo lap(P[t_3] f)[(0, 0, 2)]: OK
+Fo lap(P[t_3] f)[(0, 1, 1)]: OK
+Fo lap(P[t_3] f)[(0, 1, 2)]: OK
+Fo lap(P[t_3] f)[(0, 2, 2)]: OK
+Fo lap(P[t_3] f)[(1, 1, 1)]: OK
+Fo lap(P[t_3] f)[(1, 1, 2)]: OK
+Fo lap(P[t_3] f)[(1, 2, 2)]: OK
+Fo lap(P[t_3] f)[(2, 2, 2)]: OK
+Fo lap(P[t_4] f)[(0, 0, 0)]: OK
+Fo lap(P[t_4] f)[(0, 0, 1)]: OK
+Fo lap(P[t_4] f)[(0, 0, 2)]: OK
+Fo lap(P[t_4] f)[(0, 1, 1)]: OK
+Fo lap(P[t_4] f)[(0, 1, 2)]: OK
+Fo lap(P[t_4] f)[(0, 2, 2)]: OK
+Fo lap(P[t_4] f)[(1, 1, 1)]: OK
+Fo lap(P[t_4] f)[(1, 1, 2)]: OK
+Fo lap(P[t_4] f)[(1, 2, 2)]: OK
+Fo lap(P[t_4] f)[(2, 2, 2)]: OK
+Do lap(P[t_1] f)[(0, 0)]: OK
+Do lap(P[t_1] f)[(0, 1)]: OK
+Do lap(P[t_1] f)[(0, 2)]: OK
+Do lap(P[t_1] f)[(1, 1)]: OK
+Do lap(P[t_1] f)[(1, 2)]: OK
+Do lap(P[t_1] f)[(2, 2)]: OK
+Do lap(P[t_2] f)[(0, 0)]: OK
+Do lap(P[t_2] f)[(0, 1)]: OK
+Do lap(P[t_2] f)[(0, 2)]: OK
+Do lap(P[t_2] f)[(1, 1)]: OK
+Do lap(P[t_2] f)[(1, 2)]: OK
+Do lap(P[t_2] f)[(2, 2)]: OK
+weights (W3, W2, W1) = (1, 2/3, 3/5): OK
+exchange of the source functions (U <-> W, phi and q unchanged): OK
+T+ velocity X3[(0, 0, 0)]: OK
+T+ velocity X3[(0, 0, 1)]: OK
+T+ velocity X3[(0, 0, 2)]: OK
+T+ velocity X3[(0, 1, 1)]: OK
+T+ velocity X3[(0, 1, 2)]: OK
+T+ velocity X3[(0, 2, 2)]: OK
+T+ velocity X3[(1, 1, 1)]: OK
+T+ velocity X3[(1, 1, 2)]: OK
+T+ velocity X3[(1, 2, 2)]: OK
+T+ velocity X3[(2, 2, 2)]: OK
+T+ velocity Z[(0, 0)]: OK
+T+ velocity Z[(0, 1)]: OK
+T+ velocity Z[(0, 2)]: OK
+T+ velocity Z[(1, 1)]: OK
+T+ velocity Z[(1, 2)]: OK
+T+ velocity Z[(2, 2)]: OK
+T+ velocity Y[0]: OK
+T+ velocity Y[1]: OK
+T+ velocity Y[2]: OK
+T+ length X3[(0, 0, 0)]: OK
+T+ length X3[(0, 0, 1)]: OK
+T+ length X3[(0, 0, 2)]: OK
+T+ length X3[(0, 1, 1)]: OK
+T+ length X3[(0, 1, 2)]: OK
+T+ length X3[(0, 2, 2)]: OK
+T+ length X3[(1, 1, 1)]: OK
+T+ length X3[(1, 1, 2)]: OK
+T+ length X3[(1, 2, 2)]: OK
+T+ length X3[(2, 2, 2)]: OK
+T+ length Z[(0, 0)]: OK
+T+ length Z[(0, 1)]: OK
+T+ length Z[(0, 2)]: OK
+T+ length Z[(1, 1)]: OK
+T+ length Z[(1, 2)]: OK
+T+ length Z[(2, 2)]: OK
+T+ length Y[0]: OK
+T+ length Y[1]: OK
+T+ length Y[2]: OK
