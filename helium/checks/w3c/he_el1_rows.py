@@ -22,7 +22,10 @@ with one certified solve per set at the top node of P2 (k about 9 584) as a chec
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1_rows.py rows [GO_FILE]
           the build (about 10 minutes on four cores; HB0, Qm, S also kept in /tmp/w3c_el1_mats.pkl, not committed), then
           it waits until GO_FILE exists (default /tmp/w3c_el1_go; made by hand only after rule HE-E1 is pushed), then
-          the five sets on four workers; rows in he_el1_rows/el1_<set>.json, the log copied into he_el1_rows_output.txt
+          the five sets on three workers (run 33: four workers, each about 2.5 GB before its arb matrices, risked the
+          runner's 16 GB, so the first start was stopped before any row and restarted from the stored build with three,
+          and each worker now drops its exact and string copies after conversion; no formula changed); rows in
+          he_el1_rows/el1_<set>.json, the log copied into he_el1_rows_output.txt
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1_rows.py smoke   (a code test on a small basis; nothing stored)
 Every number this file prints is an estimate on a finite basis.
 """
@@ -122,7 +125,7 @@ def _set_job(label):
     Qma = flint.arb_mat([[flint.arb(x) for x in row] for row in mats["Qm"]])
     Sb = flint.arb_mat([[flint.arb(x) for x in row] for row in mats["S"]])
     serr = max(abs(float((Sb[i, j] - Sa[i, j]).mid())) for i in range(n) for j in range(n))
-    del Sb
+    del Sb, H, S, mats            # run 33: the exact and string copies are not needed after this (memory only)
     ba = flint.arb_mat([[b[i]] for i in range(n)])
     da = flint.arb_mat([[d[i]] for i in range(n)])
     ca = flint.arb_mat([[flint.arb(mp.nstr(cp[i], ea.DPS))] for i in range(n)])
@@ -181,7 +184,7 @@ def _set_job(label):
     return label, head + "\n" + "\n".join(lines) + "\n", buf.getvalue()
 
 
-def rows(go="/tmp/w3c_el1_go", workers=4, build_workers=4):
+def rows(go="/tmp/w3c_el1_go", workers=3, build_workers=4):
     import he_pl2_ladder as hl
     import he_pl1_a as pa
     po = pa.po

@@ -1,0 +1,53 @@
+# W3c run 33: the rows of rule HE-E1 (he_el1_rows.py rows; OMP_NUM_THREADS=1). Build on four workers (06:52 to 07:02 UTC, first start); the first start's row phase (four workers, 07:03) was stopped at 07:05 before any row existed (memory), and the job restarted at 07:06 from the stored build with three workers; this is the restart's log in full. Only these lines were printed before the rule was applied (no row at a node of the grid).
+## first start (build only)
+he_el1_rows: one build on halfx at omega 8, N 1066; every set's basis lies inside it (checked on the primitives); sets x8 = ('halfx', 8, 7), x7 = ('halfx', 7, 7), h7s7 = ('half', 7, 7), h7s6 = ('half', 7, 6), h7s5 = ('half', 7, 5)
+  build: N 1066, 568711 elements in 1128 groups, 1302 tasks, 4 workers
+    56895 of 568711 elements, 47 s
+    114195 of 568711 elements, 103 s
+    170775 of 568711 elements, 151 s
+    228855 of 568711 elements, 206 s
+    285435 of 568711 elements, 261 s
+    341271 of 568711 elements, 321 s
+    398103 of 568711 elements, 385 s
+    455191 of 568711 elements, 451 s
+    512023 of 568711 elements, 517 s
+    568711 of 568711 elements, 584 s
+  build of HB0, Qm, S in 584 s
+  po.py's H and S in 91 s
+  waited 0 s for /tmp/w3c_el1_go (rule HE-E1 pushed first)
+## restart
+he_el1_rows: one build on halfx at omega 8, N 1066; every set's basis lies inside it (checked on the primitives); sets x8 = ('halfx', 8, 7), x7 = ('halfx', 7, 7), h7s7 = ('half', 7, 7), h7s6 = ('half', 7, 6), h7s5 = ('half', 7, 5)
+  HB0, Qm, S read from /tmp/w3c_el1_mats.pkl
+  po.py's H and S in 114 s
+  waited 0 s for /tmp/w3c_el1_go (rule HE-E1 pushed first)
+set h7s7: psi S(7) N_psi 120; ³Pᵒ half at omega 7, N 848; seconds: vectors 330; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 3.8e-42
+  E'_A (response R(10; 8) + D5) = -17.18951620401672   A_A = -17.59004308669912   A_Q = -16.39889273783394   A_1 = -33.98893582453306
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203213508
+  k 0: T_A,N -5.131563242684850  T_Q,N -1.091335732132903  P_ver,N 0.2487566265296729  sum -5.974142348288  closed form P_L1(0) -5.974469453483  difference 0.0003271  (7 s)
+  certified solve at k 9584.3052: largest difference from the approx parts 5.6e-63, largest radius 2.5e-54 (30 s)
+  36 nodes, solves 324 s
+set x7: psi S(7) N_psi 120; ³Pᵒ halfx at omega 7, N 976; seconds: vectors 360; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 3.8e-42
+  E'_A (response R(10; 8) + D5) = -17.18951620401672   A_A = -17.59004308669912   A_Q = -16.39889273783394   A_1 = -33.98893582453306
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203221503
+  k 0: T_A,N -5.131563242129367  T_Q,N -1.091335732640784  P_ver,N 0.2487566102653625  sum -5.974142364505  closed form P_L1(0) -5.974469453483  difference 0.0003271  (9 s)
+  certified solve at k 9584.3052: largest difference from the approx parts 8.5e-61, largest radius 6.5e-52 (43 s)
+  36 nodes, solves 432 s
+set x8: psi S(7) N_psi 120; ³Pᵒ halfx at omega 8, N 1066; seconds: vectors 382; built S against po.py's exact S: max |difference| 9.0e-38; Q route with Q -> 1 against po.b_vector: 7.0e-41
+  E'_A (response R(10; 8) + D5) = -17.18951620401672   A_A = -17.59004308669912   A_Q = -16.39889273783394   A_1 = -33.98893582453306
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343213008699
+  k 0: T_A,N -5.131562405885450  T_Q,N -1.091335698091262  P_ver,N 0.2487607901706574  sum -5.974137313806  closed form P_L1(0) -5.974469453483  difference 0.0003321  (12 s)
+  certified solve at k 9584.3052: largest difference from the approx parts 2.7e-62, largest radius 2.8e-53 (45 s)
+  36 nodes, solves 540 s
+set h7s6: psi S(6) N_psi 84; ³Pᵒ half at omega 7, N 848; seconds: vectors 250; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 3.89e-42
+  E'_A (response R(10; 8) + D5) = -17.19012541446244   A_A = -17.59037267632651   A_Q = -16.39888487662919   A_1 = -33.9892575529557
+  <H_B> = -2.164481956985822   <P^2> = 4.365347409723651   b^T S^-1 b / N = 4.365347393120005
+  k 0: T_A,N -5.131412197119049  T_Q,N -1.091331358148097  P_ver,N 0.2489107311277092  sum -5.973832824139  closed form P_L1(0) -5.974476161051  difference 0.0006433  (4 s)
+  certified solve at k 9584.3052: largest difference from the approx parts 7.8e-64, largest radius 4.1e-54 (19 s)
+  36 nodes, solves 207 s
+set h7s5: psi S(5) N_psi 56; ³Pᵒ half at omega 7, N 848; seconds: vectors 191; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 7.97e-43
+  E'_A (response R(10; 8) + D5) = -17.18624967137742   A_A = -17.58699809246268   A_Q = -16.39918016011359   A_1 = -33.98617825257627
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438248706452
+  k 0: T_A,N -5.128846694982662  T_Q,N -1.091287339707131  P_ver,N 0.2507449722337403  sum -5.969389062456  closed form P_L1(0) -5.97462237311  difference 0.005233  (4 s)
+  certified solve at k 9584.3052: largest difference from the approx parts 8.3e-63, largest radius 5.0e-54 (19 s)
+  36 nodes, solves 199 s
+total 1298 s; rows stored in he_el1_rows/el1_*.json
