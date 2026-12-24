@@ -1,0 +1,48 @@
+# W3c run 26: he_pl1_hb.py (fast integrals for P_ver's H_B and Q_B, checked against run 25's route; the grouped builder; P_ver,N(k) on rule HE-E2's half basis at omega 7 and the k = 0 guard there). Estimates on finite bases, except the checks.
+# Made on the GitHub Actions runner, 2026-12-24 01:44 to 02:19 UTC (mpmath 50 digits; 4 cores).
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_hb.py check   (beside the half build below)
+check: T2(p, -1), p = 0 to 30 on 10 exponent pairs, fast series against he_pl3_sub's nsum at 200 digits: max relative difference 8.75e-106; against the series at 400 digits: series 1.65e-191, nsum 8.75e-106  (42 s)
+  run 25's route   steep x steep                698 ms per element (first pass)
+  run 25's route   psi's pair x steep           702 ms per element (first pass)
+  run 25's route   psi's pair x psi's pair       98 ms per element (first pass)
+  fast integrals   steep x steep                106 ms per element (first pass)
+  fast integrals   psi's pair x steep            99 ms per element (first pass)
+  fast integrals   psi's pair x psi's pair       36 ms per element (first pass)
+  steep x steep            4 elements (4 H_B parts and Q_B each): max |difference| 0.0, largest part 0.00262
+  psi's pair x steep       4 elements (4 H_B parts and Q_B each): max |difference| 0.0, largest part 0.226
+  psi's pair x psi's pair  4 elements (4 H_B parts and Q_B each): max |difference| 0.0, largest part 2.46e+7
+  total 51 s
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_hb.py timing   (beside three shards of the fast tests)
+timing: psi S(7); ³Pᵒ half at omega 7, N 848 (240 on psi's pair); fast integrals
+  psi's pair x psi's pair    first pass             29 ms per element
+  psi's pair x psi's pair    same pairs again       21 ms per element
+  steep x steep              first pass             69 ms per element
+  steep x steep              same pairs again       17 ms per element
+  psi's pair x steep         first pass             61 ms per element
+  psi's pair x steep         same pairs again       16 ms per element
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_hb.py basis 7 half 7 4
+  build: N 848, 359976 elements in 780 groups, 875 tasks, 4 workers
+    36600 of 359976 elements, 189 s
+    72660 of 359976 elements, 348 s
+    108060 of 359976 elements, 511 s
+    144120 of 359976 elements, 672 s
+    180216 of 359976 elements, 825 s
+    216056 of 359976 elements, 979 s
+    252152 of 359976 elements, 1135 s
+    287992 of 359976 elements, 1293 s
+    324088 of 359976 elements, 1453 s
+    359976 of 359976 elements, 1611 s
+basis: rule HE-E2's half ladder at omega 7 (fast integrals, by groups): psi S(7) N_psi 120; ³Pᵒ N 848; seconds: matrices 1612 (4 workers), vectors and po 84, solves 162
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203213508   (1/2)(b^T S^-1 b / N - <P^2>) = -1.7945e-8 / 2
+  k      0  P_ver,N = 0.2487566175570297   k P_ver,N = 0.2487566175570297
+  k      1  P_ver,N = -1.580668817397267   k P_ver,N = -1.580668817397267
+  k     10  P_ver,N = -0.4117714934121985   k P_ver,N = -4.117714934121985
+  k    100  P_ver,N = -0.03041287331600242   k P_ver,N = -3.041287331600242
+  k   1000  P_ver,N = -0.001287644456883026   k P_ver,N = -1.287644456883026
+  k  10000  P_ver,N = -4.484757107583378e-5   k P_ver,N = -0.4484757107583378
+  total 1858 s
+  P_pwf,N(0) on the same basis and psi (run 24, he_pl1_a_output.txt) = -6.222898974817753
+  P_pwf,N(0) + P_ver,N(0) = -5.974142357261   P_L1(0) = -5.974469453483   difference 0.0003271

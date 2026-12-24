@@ -471,9 +471,10 @@ def _row_worker(rows_idx):
     return out
 
 
-def on_basis(omega_psi, fb, label, workers=4, ks=KS, prec=320, pwf=True):
+def on_basis(omega_psi, fb, label, workers=4, ks=KS, prec=320, pwf=True, matrices=None):
     """P_ver,N(k) at ks on the ³Pᵒ basis fb, and (pwf) P_pwf,N(0) on the same basis with he_pl1_a (delta psi_A on
-    R(10; 8) + D5, stored source vector), so that the k = 0 rows can be tested against P_L1(0)."""
+    R(10; 8) + D5, stored source vector), so that the k = 0 rows can be tested against P_L1(0). `matrices`, if given,
+    builds H_B and Q_B instead of the row workers below (run 26: he_pl1_hb.build, fb, vecs, E, QB, workers)."""
     import json
     import multiprocessing as mpc
     import he_pl1_a as pa
@@ -485,14 +486,17 @@ def on_basis(omega_psi, fb, label, workers=4, ks=KS, prec=320, pwf=True):
     n = len(fb)
     vecs = [basis_vec(f) for f in fb]
     _, QB = mults(E)
-    _W.update({"vecs": vecs, "E": E, "QB": QB})
-    HB = mp.matrix(n, n)
-    QBm_ = mp.matrix(n, n)
-    with mpc.get_context("fork").Pool(workers) as pool:
-        for part in pool.imap_unordered(_row_worker, [list(range(w, n, workers)) for w in range(workers)]):
-            for i, j, h, qv in part:
-                HB[i, j] = HB[j, i] = mp.mpf(h)
-                QBm_[i, j] = QBm_[j, i] = mp.mpf(qv)
+    if matrices is not None:
+        HB, QBm_ = matrices(fb, vecs, E, QB, workers)
+    else:
+        _W.update({"vecs": vecs, "E": E, "QB": QB})
+        HB = mp.matrix(n, n)
+        QBm_ = mp.matrix(n, n)
+        with mpc.get_context("fork").Pool(workers) as pool:
+            for part in pool.imap_unordered(_row_worker, [list(range(w, n, workers)) for w in range(workers)]):
+                for i, j, h, qv in part:
+                    HB[i, j] = HB[j, i] = mp.mpf(h)
+                    QBm_[i, j] = QBm_[j, i] = mp.mpf(qv)
     t1 = time.time()
     hs = hb_scalar(ps.psi, E)
     HBav = mp.fsum(v for k, v in hs.items() if k != "g11_minus_g22") / N

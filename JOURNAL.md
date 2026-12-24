@@ -4338,3 +4338,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: batched special integrals and a fast route for the H_B and Q_B matrices on rule HE-E2's large bases, or a `needs-spark` job if still too slow. Then P_ver there, the k = 0 test on the same basis, the large-k constants, and rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 02:21 UTC — W3c Blind check of W3 (run 26)
+- Did: Run 26 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2e89408), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Found why run 25's matrices were so slow.** E_L1's integrand has a part P_ver that needs two operators, H_B and Q_B, as matrices on the basis of intermediate states. Run 25's code would have needed about a day for the rule's 848-function basis. A profile showed that 92 % of the time went to two things outside the physics formulas: rebuilding a large table of exact integrals for each new pair of exponents, and a slow general-purpose routine for one series.
+  - **Removed both** (`he_pl1_hb.py`), without changing any formula. The table is now built only as large as needed, and the series is summed directly. The matrices are built on four cores, in groups that reuse the same integrals.
+  - **Built both matrices on the 848-function basis** (rule HE-E2's `half`, trial function ψ = S(7)): 360 000 elements in 27 minutes. Then P_ver at six photon energies k there, and the k = 0 test on this basis.
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates, except the exact checks)
+  - **Same numbers, much faster.** Matrix elements come out identical to all 50 digits by the old and the new route. The new series is accurate to 10⁻¹⁹¹; the old routine was accurate to 10⁻¹⁰⁶, still far more than needed. A first evaluation now costs about 0.1 s instead of 0.7 s.
+  - **The k = 0 test passes on the rule's basis too.** P_ver at k = 0 is 0.248 757. Adding run 24's other part, P_pwf, gives −5.974 142, which should equal −5.974 469 from a closed form. The gap, 3.3 × 10⁻⁴, is the same as on the small basis of run 25, so it comes from ψ, not from the new matrices.
+  - **The two codes agree on the steep functions.** Adding them moves P_ver by −2.7 × 10⁻⁶ and P_pwf (separate code) by +2.6 × 10⁻⁶. The sum moves by only 1.4 × 10⁻⁷.
+  - **Run 25's trap for the rule is now small.** At large k, P_ver on a finite basis tends to a small constant instead of zero. On this basis it is −9 × 10⁻⁹, against −5 × 10⁻³ on run 25's small basis. It still grows when multiplied by k, so the rule must still deal with it.
+  - **One build could serve the whole rule.** Every basis of rule HE-E2 sits inside the largest one (1 104 functions), and the energy enters the matrices only in a simple way. So one build there would give every basis and every ψ. At today's speed it would take at least 46 minutes, over the 30-minute limit, so the elements need to get about twice as fast first.
+  - Tests: the fast set passed (1 208 passed, 6 skipped, in three shards, without the lead's test files; about 6 minutes). The new `tests/test_w3c_pl1_hb.py` (4 tests, 32 s beside the build, marked slow) passed in full. So did run 25's `tests/test_w3c_pl1_ver.py` (5 tests), since its file gained a small hook.
+  - My mistakes: (1) The slip at the start (above). (2) My new test first used a pair of exponents on the wrong side of the series' branch; its own check caught that, and I swapped the pair. (3) My first cost estimate for the full build (about 25 minutes) was a little low; it took 27 minutes, and 31 with the solves, just over the 30-minute guide.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: make the matrix elements about twice as fast, checked against this run's route; then build the matrices once on the largest basis (or a `needs-spark` task); then the large-k constants and rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

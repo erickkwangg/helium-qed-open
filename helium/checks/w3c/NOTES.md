@@ -615,6 +615,27 @@ claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in `runs/log
 form on ψ and P_ver,N(k) on small ³Pᵒ bases, no integral over k, no value of E_L1. Its transcript holds no number of
 the lead's, so later runs may read it.
 
+### Run 26 (2026-12-24, start 01:35 UTC): the same slip as runs 5 to 25, nothing of the lead's seen
+
+Run 26's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 22 to 25 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md` and
+`CLAIMS.md` (`wc -l` only), the last 10 headings of `JOURNAL.md` (all W3c's), W3c's run 19 to 25 entries by line range
+(4197 to the end, all W3c's; the tool saved the first print to a file and showed its first 2 KB), the names in this folder
+and in `tools/`, this file's headings and section 0's runs 1 to 4 (in part), 12 and 13, and a `grep` of this file for
+`print_entry`; then `print_entry.py W3c` (W3c's entry only, saved by the tool and printed by line and character range),
+and from there on the rule was kept. Also seen, all allowed: this file's sections 36 and 0 (run 25); `he_pl1_ver.py`
+(most of it), `he_pl2.py` to `integral`, parts of `he_ea.py`, `he_pl3_sub.py` and `he_pl2_ladder.py`, `grep` lines of
+`he_pl1_a_output.txt`; R3c's `lk_he.py` ladder lines; `integrals.IntegralTable` (task S7); `tools/test_shards.py`'s head
+and the shard lines of `.github/workflows/tests.yml`; the head of `tests/test_w3c_pl1_ver.py`. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's
+transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The
+fast tests were run without `tests/test_w3_*.py` (file lists built without them), counts only.
+
+**Decision for run 26.** Blind, like runs 5 to 11 and 14 to 25. It makes P_ver's H_B and Q_B matrices fast enough for
+rule HE-E2's bases and computes P_ver,N(k) on `half` at a few k with the k = 0 guard there (section 37): no integral
+over k, no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2925,3 +2946,64 @@ compare two routes to the same exact quantity.
   whose rounding depends on the machine. The test now also allows 5 × 10⁻⁶ absolute. That is far below the value's
   3 printed decimals and its u (0.361), and well above the noise seen (10⁻⁷ in CI at dbde8fe, 7.4 × 10⁻⁷ here). The
   rule's code and value are not touched. With the new allowance the test passed in full here (8 tests, 58 s).
+
+## 37. Run 26: H_B and Q_B fast enough for rule HE-E2's bases, and P_ver on `half` with the k = 0 guard there (blind; no integral over k, no value of E_L1)
+
+Code `he_pl1_hb.py` (no formula of `he_pl1_ver.py` changes; its `on_basis` gains a `matrices` argument), output
+`he_pl1_hb_output.txt`, tests `tests/test_w3c_pl1_hb.py` (4 tests, marked slow). This continues item 3 of section 33's
+plan. Values on finite bases are estimates. The checks compare two routes to the same exact quantity.
+
+- **Where run 25's time went.** A profile of six steep × steep elements of `half` (first pass, 4.3 s in all): 51 % in
+  building R3c's exact integral table (`integrals.IntegralTable`, at size 80 in `he_pl2._table`), once for each new
+  exponent pair; 41 % in `mpmath.nsum`, which summed one series of the r₂⁻² closed form at 200 digits
+  (T2(p, −1) in `he_pl3_sub._t2`); the rest in the elements' own algebra, 8 ms per element once every integral is cached.
+- **Two fixes; no formula changed.**
+  - The exact table is built at the size its indices need (max(i, j) + k + 3, at least 24) and rebuilt larger when a
+    later index needs more. Its entries are exact rationals, the same at any size. An index outside a table raises an
+    error, so a small table cannot give a wrong value (test).
+  - T2(p, −1) = p!/A^(p+1) Σ_{m>p} y^m/m with y = A/(A + B) < 1/2 is summed term by term to the working precision. Each
+    term is at most y < 1/2 times the one before. The other branch and T2(p, q ≥ 0) are `he_pl3_sub`'s own code.
+- **Checks** (`check`):
+  - T2(p, −1) for p = 0 to 30 on ten exponent pairs, steep ones included. Against the same series at 400 digits, the
+    series at 200 digits is good to 1.7 × 10⁻¹⁹¹ (relative) and nsum at 200 digits to 8.8 × 10⁻¹⁰⁶. So nsum was the
+    weaker route, though far beyond the 50 digits kept.
+  - Whole elements of `half`, four of each kind (steep × steep, ψ's pair × steep, ψ's pair × ψ's pair), every H_B part
+    and Q_B: run 25's route and the fast integrals, in the same process with caches cleared, agree exactly at 50 digits.
+  - The grouped builder gives run 25's row-worker matrices on a small basis with steep functions (κ 40 and 2 560), to
+    10⁻⁴⁵ (test).
+- **Cost now.** First pass, one element: 106, 99 and 36 ms (steep × steep, ψ's pair × steep, ψ's pair × ψ's pair),
+  against 698, 702 and 98 ms by run 25's route in the same process (timed beside the `half` build; an earlier, unsaved
+  run beside the tests gave 77, 71, 38 against 592, 589, 96). With the integrals cached: 16 to 21 ms (`timing`, beside
+  three test shards). What is left is Python overhead spread thin: mpmath arithmetic per monomial term, the operator's
+  monomial products rebuilt on every call, and the loops. No one change would halve it.
+- **The builder** (`build`). Two elements whose functions have the same two exponent classes need the same integrals.
+  So the elements are grouped by that pair of classes (780 groups on `half`), and each group, or chunk of at most 1 500
+  elements, goes to one worker, whose caches serve it.
+- **H_B and Q_B on `half` at ω 7** (rule HE-E2's ³Pᵒ basis, N 848; ψ = S(7)): 359 976 elements in 1 611 s on four
+  workers, 17.9 ms per element and worker on average, first evaluations included (`basis 7 half 7 4`; the run's total
+  1 858 s with R3c's exact H and S, the vectors and six solves at 320 bits). Run 25's route would have taken about a day.
+- **P_ver,N(k) there**, beside run 25's basis of ψ's pair alone (N 240, the same ψ; section 36):
+
+  | k | 0 | 1 | 10 | 100 | 10³ | 10⁴ |
+  |---|---|---|---|---|---|---|
+  | kP_ver,N, `half` (N 848) | 0.248 756 618 (P_ver,N) | −1.580 669 | −4.117 715 | −3.041 287 | −1.287 644 | −0.448 476 |
+  | kP_ver,N, ψ's pair (N 240) | 0.248 759 338 (P_ver,N) | −1.580 672 | −4.117 647 | −3.081 076 | −5.616 631 | −50.728 309 |
+
+  Up to k = 10 the steep functions change kP_ver,N by 7 × 10⁻⁵ or less; at k = 100 by 0.040. At 10³ and 10⁴ the small
+  basis was dominated by its large-k constant (next bullet).
+- **The large-k constant is now tiny.** ½(bᵀS⁻¹b/N − ⟨P²⟩) is −8.97 × 10⁻⁹ on `half`, against −5.06 × 10⁻³ on ψ's pair
+  (⟨P²⟩ = 4.365 343 221 on ψ; bᵀS⁻¹b/N = 4.365 343 203). In kP_ver,N that is −9 × 10⁻⁵ at k = 10⁴. Small, but it still
+  grows like k, so rule HE-E1 must still make section 36's choice (⟨P²⟩_N or a subtraction) before its rows.
+- **The k = 0 guard on the rule's basis.** With run 24's P_pwf,N(0) on the same basis and ψ (`he_pl1_a_output.txt`,
+  −6.222 898 974 8), P_pwf,N(0) + P_ver,N(0) = −5.974 142 357, against P_L1(0) = −5.974 469 453: 3.271 × 10⁻⁴ apart,
+  as on ψ's pair (3.272 × 10⁻⁴), so ψ's error again (section 36). The steep functions move P_ver,N(0) by −2.72 × 10⁻⁶
+  and P_pwf,N(0), from separate code, by +2.58 × 10⁻⁶; their sum moves by 1.4 × 10⁻⁷. So the two codes' steep elements
+  agree at k = 0 to about 5 % of their own effect there: a consistency check, not an exact one.
+- **No integral over k.** None of the six k is a node of rule HE-E2's grid (section 22), and no rule for E_L1 exists yet.
+- **For the next run.** E enters H_B and Q_B only through `mult` with the weights 1, V + 1/r and V/r (H_B's first term)
+  and 1 (Q_B's −E/2). And every basis of rule HE-E2 (`half` at ω 5, 6, 7; `halfx` and `halfx2` at ω 5 and 7) lies inside
+  `halfx2` at ω 7 (N 1 104; checked on the primitives). So one build of the E-independent parts on `halfx2` at ω 7 would
+  serve every basis and every ψ, as sub-matrices. At this run's rate it would take at least 46 minutes on four cores, over
+  the 30-minute limit. So first make the elements about twice as fast (memoize the operator's constant monomial
+  products; accumulate each element in exact rational coefficients per integral key, or in arb), each change checked
+  against this run's matrices on a small basis. Failing that, make it a `needs-spark` task.
