@@ -4398,3 +4398,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: ψ's own large-k constants of E_L1's integrand for 2³S (B₁, C₁ and D₁; A₁ is settled), the offset between P_pwf's basis limit and A₁, and the tail form beyond K checked on He⁺. Then rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 04:40 UTC — W3c Blind check of W3 (run 29)
+- Did: Run 29 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (e25cbd9), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Took E_L1's integrand apart at high photon energy k.** It has three parts: T_A and T_Q (together P_pwf) and P_ver. Run 28 saw the sum drift away from the paper's large-k formula. I computed T_A and T_Q from k = 100 to 10⁶ on two of the rule's bases (`he_pl1_parts.py`). Then I set each part, with run 28's P_ver, against its own large-k form.
+  - **Checked the same split on hydrogen-like 1s** (`hyd_pl1_parts.py`), where every part is known in closed form.
+  - **Wrote a small SymPy model** of where two of the large-k terms come from.
+  - Formed no integral over k and no value of E_L1.
+- Found: (estimates, except the SymPy results)
+  - **The two bases agree up to k = 10⁶,** to 5 × 10⁻⁸. Their limits at infinite k differ by 2 × 10⁻³, so that error lives far above 10⁶. The rows up to K = 10⁴, which the rule will use, are not affected. So rule HE-E1 needs no extra offset term, unlike rule HE-E3, and must use ψ's own A₁.
+  - **The paper's two large-k constants are sums of the parts.** The 1/√k constant B₁ splits as 2B₁ (T_Q), 0 (T_A) and −B₁ (P_ver). The ln k/k constant C₁ splits as −C₁, 2C₁ and 0. On helium the fits show this to 2 × 10⁻⁴ for B and about 1 % for C; on hydrogen to 4 × 10⁻⁸ and 5 × 10⁻⁵. The model gives T_Q's 2B₁ and T_A's 2C₁ from how ψ and δψ_A behave at the nucleus.
+  - **So run 28's drift comes from smaller terms** (of order k^(−3/2)), not from wrong constants or the basis. With those terms removed, the next constant D₁ that the rows imply is about −131 to −137 (raw: −167 to −134). That is orientation, not a value. On hydrogen the same sum of the parts meets the paper's D₁ (read as in run 3) to 5 × 10⁻⁴.
+  - **The perturbed state's basis does not matter here.** Without its steepest pair, T_A moves by at most 1.6 × 10⁻⁹.
+  - Tests: the fast set passed (1 215 passed, 6 skipped, in two shards, without the lead's test files; about 12 minutes beside the helium jobs). The new `tests/test_w3c_pl1_parts.py` (4 tests, 2 s) passed, also in one process with `tests/test_w3c_pl1_cn.py`. The new `tests/test_w3c_hyd_pl1_parts.py` (4 tests, 97 s, marked slow) passed in full.
+  - My mistakes: (1) The slip at the start (above). (2) My first parser for run 28's stored rows was garbled; I rewrote it and checked it on the stored file before any use. (3) A draft of the notes had a number I had worked out by hand; the script now computes it, and the notes give its values. (4) Two of the new hydrogen tests first failed: the test compared a SymPy fraction with an mpmath number, though the values were right. I fixed the test. That file takes over 20 s, so it is marked slow.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the paper's own D₁ formula on ψ for 2³S under both readings (NOTES.md section 33 item 5), against the rows' −131 to −137; the tail form beyond K calibrated on He⁺; then rule HE-E1, pushed before its rows. Then E_L(2³S), then 2³P. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

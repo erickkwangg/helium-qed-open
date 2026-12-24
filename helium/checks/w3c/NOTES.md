@@ -3241,9 +3241,9 @@ estimates; the identities are exact symbolic checks.
 
 ## 40. Run 29: P_pwf's two parts at large k on two ladders, and how B₁ and C₁ split among the three parts of P_L1 (blind; off-grid rows, no integral over k, no value of E_L1)
 
-Code `he_pl1_parts.py` (new), output `he_pl1_parts_output.txt`, rows `he_pl1_parts_rows/` (json), tests
-`tests/test_w3c_pl1_parts.py` (4 tests, fast). Values on finite bases are estimates; `model` is an exact SymPy
-computation, but of a model.
+Code `he_pl1_parts.py` and `hyd_pl1_parts.py` (new), outputs `he_pl1_parts_output.txt` and `hyd_pl1_parts_output.txt`,
+rows `he_pl1_parts_rows/` (json), tests `tests/test_w3c_pl1_parts.py` (4 tests, fast) and `tests/test_w3c_hyd_pl1_parts.py`
+(4 tests, slow). Values on finite bases are estimates; `model` is an exact SymPy computation, but of a model.
 
 - **Rows.** T_A,N and T_Q,N (run 24's vectors, section 35; one certified 320-bit solve per k serves both parts) at
   k = 10², 3 × 10², 10³, …, 10⁶, none of them a node of G(12), on `half` (N 848) and `halfx` (N 976) at ω 7, ψ = S(7),
@@ -3288,6 +3288,18 @@ computation, but of a model.
   T_A only, 375 s). Its rows equal D5's to 1.6 × 10⁻⁹ in kT_A,N at every k from 10² to 10⁶, and kR_A − 2C₁ ln k is the
   same to 4 × 10⁻⁴ (−353.7 at 10³, −350.1 at 10⁴, −339.6 at 10⁶ on both). So the slow rise of kR_A − 2C₁ ln k belongs
   to T_A on this ψ (the fits read it as a ln k/k^1.5 term), not to how deep the response basis reaches.
+- **The same split holds for one electron, where every part is known** (`hyd_pl1_parts.py`, output
+  `hyd_pl1_parts_output.txt`, tests `tests/test_w3c_hyd_pl1_parts.py`, 4 tests, slow). For a hydrogen-like 1s state
+  δφ = gφ with g_Q = Z/(4r) − Z²/4 (that is −(Q − ⟨Q⟩)) and g_A = −(Z²/2)(ln r − ⟨ln r⟩) (section 9), so run 3's
+  source vector splits term by term (the two pieces add up to it to 9 × 10⁻⁶¹), and P_ver is run 3's second term
+  (section 33). SymPy: A_Q = A_A = −Z⁴, each half of A₁ = −2Z⁴. On run 3's n = 96 ladder, fits over k = 10⁴ to 10⁷ Z²
+  give B = −1.6 × 10⁻⁸ B₁ (T_A), 2.000 000 0 B₁ (T_Q) and −0.999 999 96 B₁ (P_ver) when B is free, and C = 1.999 991,
+  −0.999 966 and −4.8 × 10⁻⁵ times C₁ when B is fixed at 0, 2B₁ and −B₁; at Z = 2 the ratios are the same (the scaling
+  is exact). The fitted D's (B fixed) are −2.386, −1.535 and 3.273 at Z = 1; they add up to −0.647 514, 4.6 × 10⁻⁴
+  from appendix A's D₁ read with section 9's projection (−0.647 970). At Z = 2 (He⁺) they are −330.2, −9.5 and 209.5,
+  sum −130.16 against −130.19. So for one electron the split is B = (0, 2, −1)B₁ and C = (2, −1, 0)C₁ for
+  (T_A, T_Q, P_ver), to the fits' accuracy, and the helium rows show it to 2 × 10⁻⁴ in B and about 1 % in C. Helium's
+  per-part D's (−340.6, −10.9, 214.9) lie near He⁺'s: a reading, not a test.
 - **For rule HE-E1** (not written yet). Now settled, besides section 39's items: (1) A₁ is ψ's own, P_pwf's two parts
   on ψ directly, not the basis limits; (2) B₁ and C₁ as printed with ψ's d₀, which the rows support part by part
   (ψ's cusp moves B₁ by about 5 × 10⁻⁴, section 39); (3) no offset term below K = 10⁴, since both ladders follow the
