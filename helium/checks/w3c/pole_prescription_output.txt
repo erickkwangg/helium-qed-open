@@ -1,0 +1,17 @@
+W3c run 35: the 2³S pole of 2³P, prescription checks (each residual must be 0)
+f = 1    (c1) Re lim - PV: 0;  Im lim + pi f(w): 0
+         (c2) Re lim - FP: 0;  FP + d/dw|_K PV: 0;  Im lim - pi f'(w): 0
+         (c3) eps form - FP: 0
+f = k    (c1) Re lim - PV: 0;  Im lim + pi f(w): 0
+         (c2) Re lim - FP: 0;  FP + d/dw|_K PV: 0;  Im lim - pi f'(w): 0
+         (c3) eps form - FP: 0
+f = k**2 (c1) Re lim - PV: 0;  Im lim + pi f(w): 0
+         (c2) Re lim - FP: 0;  FP + d/dw|_K PV: 0;  Im lim - pi f'(w): 0
+         (c3) eps form - FP: 0
+f = k**3 (c1) Re lim - PV: 0;  Im lim + pi f(w): 0
+         (c2) Re lim - FP: 0;  FP + d/dw|_K PV: 0;  Im lim - pi f'(w): 0
+         (c3) eps form - FP: 0
+(d)  PV int k/(w-k)       : residual 0;  = -d - w*log(d/w) - w
+(d)  FP int k/(w-k)^2     : residual 0;  = log(d/w) - (d + w)/d
+(c5) d/dl PV - (PV + FP)  : 0
+all residuals zero: True

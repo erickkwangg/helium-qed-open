@@ -841,6 +841,30 @@ entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, th
 and pushes it before its application (section 46), applies it once, then measures E_L3's next ψ step as a diagnostic
 (section 47). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 35 (2026-12-24, start 08:21 UTC): the same slip as runs 5 to 34, nothing of the lead's seen
+
+Run 35's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed
+only W3c's own record: the commits of W3c's runs 30 to 34 and their log lines (the session's own start-up context listed
+the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md` and
+`CLAIMS.md` (`wc -l` only), the last 15 headings of `JOURNAL.md` (`grep -n '^## '`, headings only; all W3c's, runs 20 to
+34), W3c's run 29 to 34 entries by line range (4402 to the end, all W3c's), the names in `helium/`, `helium/checks/` and
+this folder (`w3` among them, not opened), this file's headings, section 0's run 1 and runs 33 to 34, `print_entry.py`'s
+head, and `print_entry.py W3c` (W3c's entry only; saved to `/tmp`, then printed by line and character range); from there
+on the rule was kept. Also seen, all allowed: this file's sections 1 to 3 and 47; two lines of `README.md` (the OSF
+registration of the preregistration); the last lines of `tools/agent_preflight.py`'s output (model, effort, deadline,
+commit, spend); the heads of R3c's `lk_hyd.py`, `po.py` (and its lines 100 to 160) and `solve_states.py`, and the names
+in R3c's folder; the heads of W3c's `hyd_pl2.py` and `hyd_el2.py`; the head of `tools/test_shards.py`; the head of
+`tests/test_w3c_el_rule.py`; the shared `helium/wavefunctions/` (task H3: the names, `pstate.py`'s head and `def` lines,
+`states.py`'s lines 1 to 80 and 205 to 260, and a `grep` of that folder for 2³P, which printed lines of `states.py`
+only). The fast tests' shard logs showed progress dots and counts. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
+W3b's entries, W3's journal entries, the claim rows that cite W3, W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
+`tests/test_w3_*.py` (file lists built without them, never printed), counts only.
+
+**Decision for run 35.** Blind, like runs 5 to 11 and 14 to 34. It derives in code how the photon-energy integral of
+2³P passes the pole of the lower 2³S state, and tests the scheme on a one-electron model with one lower state (section
+48). No helium number. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3867,3 +3891,71 @@ output `he_el_omega8_output.txt` (the diagnostic, then its `fp` mode); rows `he_
 - **Reading.** E_L's dependence on ψ looks much smaller than u_ψ allows: the measured steps support u_ψ, and suggest that the
   rule's third term (the parts' remainders added without cancellation) is generous. The rule's value and u stand as
   printed; narrowing u_ψ would need a deviation, and that is the owner's call.
+
+## 48. Run 35: the 2³S pole of 2³P: the prescription derived in code, and tested on a one-electron model (blind; no helium number)
+
+Code `pole_prescription.py` (SymPy; output `pole_prescription_output.txt`), `hyd_pole.py` (mpmath; output
+`hyd_pole_output.txt`) and `he_2p_pole.py` (output `he_2p_pole_output.txt`). Test `tests/test_w3c_pole.py` (5 tests, 8 s).
+Section 2's point "2³P and the lower 2³S" asked for this before any 2³P row. Here k₀ is the pole's position (section 2's
+name); ω stays a basis size. A model and one electron only; no QED number for helium, no integral of helium rows.
+
+- **Where the pole is.** For 2³P the ³S intermediate states include 2³S, which lies below 2³P. The ³S resolvent holds
+  |s⟩⟨s|/(k₀ − k), k₀ = E(2³P) − E(2³S). So P(k), P_L2 and P_L3's ³S parts have a simple pole at k = k₀. P_L1's second
+  term has a double pole there, with coefficient |⟨s|P|φ⟩|²(⟨s|H⁽⁴⁾|s⟩ − ⟨H⁽⁴⁾⟩), and simple poles from its cross terms.
+  On the shared states of task H3 (`he_2p_pole.py`, ω = 4 to 9), k₀ = 0.042 065 187 5 at ω = 9; its steps from ω = 6 on are
+  −3.3 × 10⁻¹⁰, −9.5 × 10⁻¹⁰ and −1.9 × 10⁻¹⁰. Orientation only: each rule takes k₀ from its own bases.
+- **The argument.** The self-energy carries the causal +i0: (E − H − k + i0)⁻¹. Its real part is the energy shift; its
+  imaginary part is −Γ/2 (here the 2³P → 2³S decay). The Bethe logarithm of a state with lower states uses ln|E_n − E|,
+  the real part. E_L1 to E_L3 are the first-order terms of that same real part. The matrix elements are real, so what
+  matters is the limit η → 0 of Re (k₀ − k + iη)⁻¹ and Re (k₀ − k + iη)⁻², and whether "first order" and "η → 0" commute.
+- **What SymPy shows** (`pole_prescription.py`). Every residual is exactly 0, for f = 1, k, k² and k³, which covers every
+  smooth f (the docstring says why). For 0 < k₀ < K:
+  - (c1) lim Re ∫₀ᴷ f/(k₀ − k + iη) dk = PV ∫₀ᴷ f/(k₀ − k) dk (Cauchy's principal value);
+  - (c2) lim Re ∫₀ᴷ f/(k₀ − k + iη)² dk = FP ∫₀ᴷ f/(k₀ − k)² dk (Hadamard's finite part) = −∂/∂k₀ of the PV at fixed K;
+  - (c3) the FP is the limit ε → 0 of the integral over |k − k₀| > ε minus 2f(k₀)/ε;
+  - the imaginary parts tend to −πf(k₀) and +πf′(k₀) (the width and its change; not part of the energy);
+  - (c5) for a pole r(λ)/(k₀(λ) − k), the λ-derivative of the PV integral equals the first-order integrand integrated
+    with PV for the simple and FP for the double pole. So the two orders agree.
+  - (d) closed forms with the weight k: PV ∫₀ᴷ k/(k₀ − k) dk = −K − k₀ ln((K − k₀)/k₀) and
+    FP ∫₀ᴷ k/(k₀ − k)² dk = ln((K − k₀)/k₀) − K/(K − k₀).
+- **The scheme for the rows** (`hyd_pole.py`, path B).
+  - Find the lowest state s of the intermediate basis by inverse iteration, and set k₀ = E − E_s in the basis's own
+    energies.
+  - Remove s's part of the source exactly: c = sᵀb, b⊥ = b − S s c.
+  - Solve for y(k) = G(k)b⊥ with the s level moved away (the matrix M + μ S s sᵀ S gives the same y, since sᵀb⊥ = 0).
+    So y has no pole.
+  - Then P0 = c²/(k₀ − k) + b⊥ᵀy. The first-order row is P1 = α/(k₀ − k) + β/(k₀ − k)² + R(k), with β = c² sᵀH″s and
+    α = 2c sᵀδb + 2c sᵀH″y(k₀). Here H″ = V − E′S, δb is the source of the perturbed reference state, and R is smooth at
+    k₀.
+  - The pole parts get the closed forms (d) on [0, K]; R gets Gauss–Legendre. Above K the full row is used, far from the
+    pole.
+- **The test.** The model is chosen for the algebra, not the physics. The reference state is the lowest l = 1 state of
+  p²/2 − 1/r on a 16-function ladder. The intermediate states are the l = 0 states of p²/2 − 0.6/r on a 24-function
+  ladder, so exactly one lies below: k₀ = 0.055, and the next two are at −0.080 and −0.105. P = d/dz, and the
+  perturbation is V = −1/r in both channels. With K = 2 and 50 digits, the pseudostate sum (path A, no solve at any k) and
+  the deflated solves (path B) give:
+  - B(0) = PV ∫₀ᴷ k P0 dk = −0.177 525 848 650 552 541 407 300 9 both ways; (A) − (B) = 8.4 × 10⁻⁵¹.
+  - dB/dλ = −0.434 489 460 548 257 361 489 498. Path A takes Richardson differences of B at λ = ±h, ±2h (h = 10⁻⁶);
+    path B uses PV and FP. (A) − (B) = 3.3 × 10⁻²⁵. With 10h it is 3.3 × 10⁻²¹, a ratio of 1.0 × 10⁴, so the difference
+    is the step's h⁴ error. More Gauss nodes (n → 1.5n) move (B) by 5 × 10⁻⁵⁰.
+  - Without the FP term, path B would miss by −0.064 (14.8 % of dB/dλ). So the double pole matters, and the FP is right.
+  - Guard: α and β read off undeflated solves at k = k₀ ∓ 10⁻¹² (the Laurent expansion of the full row) agree with the
+    deflated values to 8 × 10⁻²⁵ and 9 × 10⁻²⁶, the O(δ²) error.
+- **For the 2³P rules.**
+  1. Each form of the integrand (direct, P_pwf, P_ver) has its own pole parts. Some numerators depend on k, for example
+     k c² Q_ss/(k₀ − k)² from P_ver's {H − E, Q_B} terms. Then the numerator's first-order Taylor term at k₀ moves into the
+     simple pole. PV and FP are linear, and two forms that agree at every k ≠ k₀ have the same Laurent coefficients. So
+     the value does not depend on the form, as long as each form's α and β come from its own expansion. The guard above
+     (α, β from undeflated rows at k₀ ∓ δ) checks that for whatever form a rule uses.
+  2. k₀, c, α and β are the basis's own, from the same matrices as the rows. The exact k₀ is not used.
+  3. The large-k constants are unchanged. The pole part is integrated in closed form on [0, K] only; above K the full row,
+     with 2³S's share in it, goes to the tail.
+- **What 2³P needs next** (an inventory from the names and heads seen in this run).
+  - The 2³P state itself: the shared `helium/wavefunctions/states.py`, `solve_state("2^3P", ω)` (task H3; `pstate.py`'s
+    basis Φ_m = r1_m φ − r2_m φ̃, exponent pairs (3/5, 2) and (5/2, 5/2)).
+  - The ³S channel: the shared triplet S basis (`solver.py`), whose lowest state is the pole state. Its source ⟨χ_j|P|Ψ⟩
+    may come from R3c's `po.b_vector`, which gives the reverse element ⟨F(³Pᵒ)|∇ψ_S⟩. Since ∇ is anti-Hermitian the sign
+    flips. Also, po.py sums over the three components, while section 2's channel weights refer to YPP18's norms. Both
+    points are to be fixed in code, not assumed.
+  - New: the ³Pᵉ and ³Dᵉ bases with their matrices and sources, and P_L3's ³Pᵒ, ³Dᵒ, ³Fᵒ channels (YPP18 equation `30`,
+    to be read before coding, including how 2³P's own ³Pᵒ term enters).

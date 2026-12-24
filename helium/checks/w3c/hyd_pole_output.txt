@@ -1,0 +1,13 @@
+model Zp = 1.0, Zs = 0.6, K = 2.0, 24 s and 16 p functions, 50 digits, h = 0.000001, GL 40 and 60 nodes on each of [0, '0.02', '0.05', '0.1', '0.3', 1, 2]
+E = -0.1249999978601102955  (exact for the complete basis: -0.125)
+w_n = E - E_n of the three lowest s pseudostates: ['0.0550000020035', '-0.0799999991059', '-0.105000052443']
+w (inverse iteration) = 0.055000002003479639942;  c^2 = |<s|P|phi>|^2 = 0.0725512466224807
+E' = <phi|V|phi> = -0.250000047398398, <s|V|s> = -0.599999998076697, phi^T S dphi = 3.71e-51
+alpha = 0.175881703549582, beta = c^2 (<s|V|s> - E') = -0.0253929327395174
+guard: alpha, beta from undeflated solves at k = w -+ 1.0e-12: differences 8.22e-25, 8.53e-26
+B(0):   (A) pseudostates -0.1775258486505525414073009
+        (B) deflated     -0.1775258486505525414073009   (A) - (B) = 8.35e-51; nodes n -> 1.5 n: 3.34e-51
+dB/dl:  (A) Richardson   -0.4344894605482573614894976
+        (B) PV + FP      -0.4344894605482573614894979   (A) - (B) = 3.26e-25; nodes n -> 1.5 n: -5.08e-50
+        (A) with 10 h    -0.4344894605482573614862409   (A, 10 h) - (B) = 3.26e-21 (ratio 1.0e+4; h^4 gives 1e4)
+        without the FP term (beta dropped): -0.370057270567719, off by -0.0644322 (14.8 % of dB/dl)
