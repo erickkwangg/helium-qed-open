@@ -195,6 +195,24 @@ def estimate_fixedF(R, c, form, window, F):
     return {"T": T, "I1": Q0 + Q12 + T, "sol": sol, "rms": rms, "n": len(sel)}
 
 
+D_FORMS = {"EFGHI+D": ("EFGHI", lambda k, s, L: [1, L, 1 / s, L / s, 1 / k, s]),
+           "EFGH+D": ("EFGH", lambda k, s, L: [1, L, 1 / s, L / s, s]),
+           "EFGI+D": ("EFGI", lambda k, s, L: [1, L, 1 / s, 1 / k, s]),
+           "EFG+D": ("EFG", lambda k, s, L: [1, L, 1 / s, s])}
+
+
+def estimate_fitD(R, c, name, window):
+    """D1's error fitted with the tail: y = (form) + dD sqrt k; dD/k removed from [1, K] (as the offset of rule HE-E3)."""
+    base, f = D_FORMS[name]
+    Q0, Q12, pts = grid_parts(R, c)
+    sel = [p for p in pts if window[0] <= p[0] <= window[1]]
+    A = mp.matrix([f(k, mp.sqrt(k), mp.log(k)) for k, _ in sel])
+    sol, res = mp.qr_solve(A, mp.matrix([v for _, v in sel]))
+    sol = list(sol)
+    T = t_beyond(base, sol[:-1], K)
+    return {"dD": sol[-1], "I1": Q0 + Q12 - sol[-1] * mp.log(K) + T, "rms": res / mp.sqrt(len(sel)), "n": len(sel)}
+
+
 def true_tail_direct(R, c, which=0):
     """int_K^(4e6) R dk on the high nodes, plus rule H-E1's model beyond 4e6 (window m = 16 .. 24)."""
     mid = sum(w * R_of(mp.mpf(ks), R[ks][which], c) for ks, w in high_nodes())
@@ -302,6 +320,14 @@ def main():
             sens[(form, name)] = d
             out.append(f"d/d{name} {mp.nstr(d, 6)}")
         print(f"  {form:7s} " + ";  ".join(out))
+    print("\n  D1 fitted with the tail instead (a sqrt k term in y; its dD/k removed from [1, K]); on these exact rows the "
+          "true dD is 0:")
+    ref_I1 = Q0 + Q12 + T_true
+    for name in D_FORMS:
+        for win in ((300, 10000), (100, 10000)):
+            e = estimate_fitD(R, c, name, win)
+            print(f"  {name:8s} {str(win):14s} n {e['n']:2d}  fitted dD {mp.nstr(e['dD'], 4):>9s}  I1 - true "
+                  f"{mp.nstr(e['I1'] - ref_I1, 3):>7s}  rms {mp.nstr(e['rms'], 2)}")
     return table, sens
 
 

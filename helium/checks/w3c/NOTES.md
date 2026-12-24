@@ -3427,7 +3427,7 @@ Code `he_d1.py` (new), output `he_d1_output.txt`, the K part of the source vecto
 Code `hep_el1_tail.py`, output `hep_el1_tail_output.txt`, rows `he_el1_rows/hep_z2_pl1.json` (125 rows of k P_L1 for He⁺,
 Z = 2, on rule H-E1's ladder L96 at 60 digits, in both forms of the p⁴ term: G(12)'s 36 nodes, 72 Gauss-Legendre nodes
 in ln k on [10⁴, 4 × 10⁶], and k = 10^(m/4) Z² for m = 12 to 28; about 1.5 minutes on four workers), tests
-`tests/test_w3c_hep_el1_tail.py` (6 tests, 11 s). One electron only: no helium number, no integral of helium rows over k.
+`tests/test_w3c_hep_el1_tail.py` (7 tests, 7 to 11 s). One electron only: no helium number, no integral of helium rows over k.
 Every number is an estimate. y = k^1.5 R with R = kP_L1 − A₁ − B₁/√k − (C₁ ln k + D₁)/k and He⁺'s exact A₁ = −32,
 B₁ = 32√2, C₁ = 64, D₁ = −130.192 902 (section 9's projected D₁).
 
@@ -3514,6 +3514,11 @@ B₁ = 32√2, C₁ = 64, D₁ = −130.192 902 (section 9's projected D₁).
   dependence of the region near the nucleus) is bounded here only by section 40's per-part fits on the helium rows
   (2 × 10⁻⁴ of B₁, about 1 % of C₁), far too loosely for the rule (2 × 10⁻⁴ of B₁ is 11 in I₁); in one electron the
   tests leave no room in the model's own terms (2 × 10⁻⁷ in B, 5 × 10⁻⁴ in C, the fits' own spread).
+- **Fitting D₁ with the tail does not work** (`hep_el1_tail.py`, its last table; one more test). With a √k term in y
+  for D₁'s error (its ΔD/k then removed from [1, K], as rule HE-E3 removed its offset), the P2 nodes return ΔD = 0.088
+  (EFGHI + √k, from k = 300) where the true ΔD is 0, and I₁ misses by −1.36; the other forms and windows give ΔD = −0.34
+  to +0.30 and I₁ off by 0.3 to 4.3. That is 3 to 50 times EFGHI's −0.087 with D₁ fixed. So rule HE-E1 must take D₁
+  from a formula (ψ's own, or the printed one with a measured gap), as section 41 concluded from the helium rows' ±3.
 - **Next, for a blind run:** ψ's own D₁, or a measured bound on its gap to the printed D₁ (section 41; dI₁/dD₁ = −14.5);
   then rule HE-E1 with EFGHI on the P2 nodes, A₁ from ψ and δψ_A, B₁ and C₁ of ψ by this section's forms, and this
   calibration's bias in its u, pushed before its rows. Then E_L(2³S), then 2³P.

@@ -116,3 +116,17 @@ def test_output_holds_the_numbers():
     for s in ("(b) direct -51.5696911541", "(a) - (b) 6.52e-13", "EGHI    (300, 10000)   n  8",
               "EFGHI   [1e+05, 4e6] n 45", "EFGHI   d/dA1 -165383.0", "EFGHI+d d/dA1 -1.0"):
         assert s in text, s
+
+
+def test_fitting_d1_with_the_tail_costs_more(data):
+    """A sqrt k term for D1's error, fitted on the P2 nodes with EFGHI, recovers dD = 0 only to 0.088 here and costs
+    1.36 in I1, 15 times EFGHI's bias with D1 fixed; the result does not depend on the subtracted D1 (it is absorbed)."""
+    R, c = data
+    Tt = T.true_tail_direct(R, c)[0]
+    Q0, Q12, _ = T.grid_parts(R, c)
+    e = T.estimate_fitD(R, c, "EFGHI+D", (300, 10000))
+    assert abs(e["dD"] - mp.mpf("0.08802")) < mp.mpf("1e-4")
+    assert abs(e["I1"] - (Q0 + Q12 + Tt)) > 1
+    c2 = dict(c)
+    c2["D1"] = c["D1"] + 1
+    assert abs(T.estimate_fitD(R, c2, "EFGHI+D", (300, 10000))["I1"] - e["I1"]) < mp.mpf("1e-20")

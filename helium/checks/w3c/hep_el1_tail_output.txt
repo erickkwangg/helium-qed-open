@@ -87,3 +87,13 @@ He+ (Z = 2), exact rows (hyd_el1 L96, 60 digits); constants A1 -32.0, B1 45.2548
   EFGI    d/dA1 -86857.2;  d/dB1 -832.263;  d/dC1 -86.5229;  d/dD1 -13.498
   EFGHI+d d/dA1 -1.0;  d/dB1 -607.411;  d/dC1 -85.084;  d/dD1 -13.4695
   EFGH+d  d/dA1 -1.0;  d/dB1 -453.06;  d/dC1 -76.2699;  d/dD1 -12.779
+
+  D1 fitted with the tail instead (a sqrt k term in y; its dD/k removed from [1, K]); on these exact rows the true dD is 0:
+  EFGHI+D  (300, 10000)   n  8  fitted dD   0.08802  I1 - true   -1.36  rms 0.00044
+  EFGHI+D  (100, 10000)   n 12  fitted dD     0.182  I1 - true   -2.71  rms 0.0087
+  EFGH+D   (300, 10000)   n  8  fitted dD    0.1908  I1 - true   -2.85  rms 0.0055
+  EFGH+D   (100, 10000)   n 12  fitted dD    0.2971  I1 - true   -4.32  rms 0.034
+  EFGI+D   (300, 10000)   n  8  fitted dD     0.118  I1 - true    -1.8  rms 0.0016
+  EFGI+D   (100, 10000)   n 12  fitted dD   0.08451  I1 - true   -1.35  rms 0.028
+  EFG+D    (300, 10000)   n  8  fitted dD  -0.03661  I1 - true   0.298  rms 0.062
+  EFG+D    (100, 10000)   n 12  fitted dD   -0.3438  I1 - true    4.26  rms 0.55
