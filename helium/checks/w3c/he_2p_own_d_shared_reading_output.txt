@@ -44,6 +44,11 @@
     D_eff(k):              -27.839   -38.557  -44.4351  -47.9699   -51.745  -111.831
     sqrt k (D_eff - D):     227.48    213.85    194.53    147.16   -115.81  -19367.0
     D from D + (E + F ln k)/sqrt k on three k: 100-1000: -51.5216, 316-3162: -53.1934, 1000-10000: -61.8412, 3162-100000: -196.085
+  [# python helium/checks/w3c/he_2p_dj.py rows 5 10,15,20,30,40,60,80,120,160,240,320,480,640,960,1280,1920,2560 316,3162,100000   (W3c run 44, by he_2p_own_d_shared.py trial; a trial outside any rule; approximate solves)]  omega 5: D(Phi) = -50.586813
+    k:                         100       316      1000      3162     10000    100000
+    D_eff(k):             -27.8331  -38.5363  -44.3529  -47.6049  -49.9888  -64.5634
+    sqrt k (D_eff - D):     227.54    214.21    197.14    167.68    59.803   -4419.8
+    D from D + (E + F ln k)/sqrt k on three k: 100-1000: -51.204, 316-3162: -51.7372, 1000-10000: -54.6801, 3162-100000: -83.7177
   [# python helium/checks/w3c/he_2p_dj.py rows 6 10,20,40,80,160,320,640,1280,2560 316,3162,100000   (W3c run 44, by he_2p_own_d_shared.py trial; a trial outside any rule; approximate solves)]  omega 6: D(Phi) = -50.121964
     k:                         100       316      1000      3162     10000    100000
     D_eff(k):             -27.6506  -38.2726  -44.0182  -47.2517  -49.9213  -80.4549
