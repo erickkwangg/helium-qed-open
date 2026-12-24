@@ -28,3 +28,15 @@ omega 5, steep 10,20,40,80,160,320,640,1280,2560, De size 976: by blocks 41.6 s 
 # python helium/checks/w3c/he_2p_fastmat.py fast 6 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
 omega 6, steep 10,20,40,80,160,320,640,1280,2560, Pe size 444: by blocks 31.7 s (722 blocks, 4122984 table lookups, 515 tables); symmetric H, S: True, True
 omega 6, steep 10,20,40,80,160,320,640,1280,2560, De size 1248: by blocks 86.9 s (2128 blocks, 11502900 table lookups, 668 tables); symmetric H, S: True, True
+# python helium/checks/w3c/he_2p_fastmat.py solves 2 10,40   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+solves, omega 2, k = 1000, S size 51 (matrices, sources and d in 2.6 s): default 0.0 s: [3.826317775053049 +/- 3.77e-16]; lu 0.0 s: [3.826317775053049 +/- 3.77e-16]; approx 0.0 s: [3.826317775053049 +/- 3.77e-16]
+solves, omega 2, k = 1000, Pe size 26 (matrices, sources and d in 0.7 s): default 0.0 s: [11.86782602506444 +/- 3.55e-15]; lu 0.0 s: [11.86782602506444 +/- 3.55e-15]; approx 0.0 s: [11.86782602506444 +/- 3.55e-15]
+solves, omega 2, k = 1000, De size 68 (matrices, sources and d in 1.1 s): default 0.1 s: [19.78127714048580 +/- 3.59e-15]; lu 0.0 s: [19.78127714048580 +/- 3.59e-15]; approx 0.0 s: [19.78127714048580 +/- 3.59e-15]
+solves, omega 2, k = 1000: k P_L2 by default [35.47542094060328 +/- 1.51e-15], by lu [35.47542094060328 +/- 1.51e-15], by approx 35.47542094060328; approx minus default 2.97e-104
+# python helium/checks/w3c/he_2p_fastmat.py solves 6 10,20,40,80,160,320,640,1280,2560   (W3c run 43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)
+solves, omega 6, k = 1000, S size 525 (matrices, sources and d in 66.7 s): default 14.9 s: [3.987134915114776 +/- 4.66e-16]; lu 1.4 s: failed (a pivot's ball contains 0); approx 3.1 s: [3.987134915114776 +/- 4.66e-16]
+solves, omega 6, k = 1000, Pe size 444 (matrices, sources and d in 47.1 s): default 10.5 s: [11.99045310797769 +/- 1.49e-15]; lu 0.7 s: failed (a pivot's ball contains 0); approx 1.7 s: [11.99045310797769 +/- 1.49e-15]
+solves, omega 6, k = 1000, De size 1248 (matrices, sources and d in 150.8 s): default 170.1 s: [19.96437155938832 +/- 1.62e-15]; lu 2.2 s: failed (a pivot's ball contains 0); approx 23.9 s: [19.96437155938832 +/- 1.62e-15]
+solves, omega 6, k = 1000: k P_L2 by default [35.94195958248079 +/- 4.34e-15], by lu failed, by approx 35.94195958248079; approx minus default 1.05e-96
+# python helium/checks/w3c/he_2p_fastmat.py same helium/checks/w3c/he_2p_fastmat_rows_output.txt helium/checks/w3c/he_2p_own_d_rows_output.txt   (W3c run 43; run 42's model trial against its rerun; no helium number)
+rows of he_2p_fastmat_rows_output.txt against he_2p_own_d_rows_output.txt: 8 lines in both, identical: 8; differing: []

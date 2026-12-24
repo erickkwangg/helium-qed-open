@@ -27,6 +27,7 @@ Run:  python helium/checks/w3c/he_2p_fastmat.py OMEGA [KAPPA,...]     (model bas
       python helium/checks/w3c/he_2p_fastmat.py fast OMEGA [KAPPA,...]   (the fast build only, timed)
       python helium/checks/w3c/he_2p_fastmat.py src OMEGA [KAPPA,...]    (the source matrices both ways, see source_check)
       python helium/checks/w3c/he_2p_fastmat.py same NEW OLD   (two he_2p_prod_b outputs: are their rows identical?)
+      python helium/checks/w3c/he_2p_fastmat.py solves OMEGA [KAPPA,...]   (one k's solves three ways, see solve_timing)
 
 Also here, by the same blocks: source_matrix, equal to he_2p_channels.source_matrix entry by entry (checked by `src` and the
 test). It is not made the default there: the sources took seconds, not minutes, in every model trial (section 56).
@@ -241,11 +242,64 @@ def same_rows(new, old):
     return all(a[k] == b[k] for k in common) and len(common) == len(b)
 
 
+def solve_timing(omega, steep, kname="1000", prec=384):
+    """Run 40's model control state (the product a = 3/5, b = 2; not helium's) on chan_for's bases, one k: each channel's
+    prec-bit solve of (H - (E - k) S) u = b by FLINT's default (certified balls), "lu" and "approx" (midpoints only, no
+    error bounds), timed, and the channel's part of k P_L2, -k W_L d^T u / N, by each (as he_2p_prod_b.rows forms it)."""
+    import mpmath as mp
+    import he_2p_b2 as b2
+    import he_2p_channels as hc
+    import he_2p_dj as dj
+    import he_2p_prod_b as pbm
+    import he_pl2 as hp
+    mp.mp.dps = hp.DPS
+    pb, x = pbm.terms_state([("3/5", "2", "1")])
+    N = b2.constants(pb, x)["N"]
+    E = pbm.energy(pb, x)
+    chan = model_bases(omega, steep)
+    dj.set_state(pb, x)
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        xa = flint.arb_mat([[flint.arb(v)] for v in x])
+        k = flint.arb(kname)
+        tot = {}
+        for L, basis in chan.items():
+            t0 = time.time()
+            H, S = hc.channel_matrices(L, basis)
+            b = flint.arb_mat(hc.source_matrix(L, basis, pb, "vel")) * xa
+            d = flint.arb_mat([[flint.arb(mp.nstr(v, hp.DPS + 5))] for v in dj.d_vector(L, basis)])
+            M = flint.arb_mat(H) - (flint.arb(E) - k) * flint.arb_mat(S)
+            tb = time.time() - t0
+            parts = []
+            for alg in (None, "lu", "approx"):
+                t0 = time.time()
+                try:
+                    u = M.solve(b, algorithm=alg)
+                except ZeroDivisionError:          # ball LU without preconditioning could not certify a pivot
+                    parts.append(f"{alg or 'default'} {time.time() - t0:.1f} s: failed (a pivot's ball contains 0)")
+                    tot[alg] = None
+                    continue
+                ts = time.time() - t0
+                v = -k * hc.WEIGHTS[L] * (d.transpose() * u)[0, 0] / flint.arb(N)
+                if tot.get(alg, 0) is not None:
+                    tot[alg] = tot.get(alg, flint.arb(0)) + v
+                parts.append(f"{alg or 'default'} {ts:.1f} s: {v.str(16)}")
+            print(f"solves, omega {omega}, k = {kname}, {L} size {len(basis)} (matrices, sources and d in {tb:.1f} s): "
+                  + "; ".join(parts), flush=True)
+        print(f"solves, omega {omega}, k = {kname}: k P_L2 by default {tot[None].str(16)}, by lu "
+              f"{tot['lu'].str(16) if tot['lu'] is not None else 'failed'}, by approx "
+              f"{tot['approx'].mid().str(16, radius=False)}; approx minus default "
+              f"{(tot['approx'].mid() - tot[None].mid()).str(3, radius=False)}", flush=True)
+    finally:
+        flint.ctx.prec = old
+
+
 def main(argv):
     if argv[:1] == ["same"]:
         same_rows(argv[1], argv[2])
         return
-    mode = argv[0] if argv[:1] in (["fast"], ["src"]) else "both"
+    mode = argv[0] if argv[:1] in (["fast"], ["src"], ["solves"]) else "both"
     if mode != "both":
         argv = argv[1:]
     omega = int(argv[0])
@@ -254,6 +308,9 @@ def main(argv):
           f"43; model bases on (3/5, 2), partners 3/5 and 2; no helium number)", flush=True)
     if mode == "src":
         source_check(omega, steep)
+        return
+    if mode == "solves":
+        solve_timing(omega, steep)
         return
     chan = model_bases(omega, steep)
     for L in ("Pe", "De"):
