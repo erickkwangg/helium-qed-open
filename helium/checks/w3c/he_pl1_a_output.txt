@@ -146,3 +146,57 @@ psi S(7) N_psi 120  (66 s)
 psi S(8) N_psi 165  (84 s)
   <grad psi|grad psi>/N = 4.3653429743242273015   <psi|lap_P psi>/N + that = 2.94e-45
   <Q> = -1.020565218260717   A1's Q part 2 <grad((Q - <Q>) psi)|grad psi> / N = -16.39888281773738365254222
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_a.py rows 8 12 half 5 q   (later in run 24; then rows 8 12 halfx 5 q, side by side; their T_A parts repeat the rows 8 12 half run above on half)
+  own residual max |<phi_j|(H - E) psi>| = 4.14e-20
+rows: psi S(8), response R(12; 8) + D5, ³Pᵒ half at omega 8
+  psi S(8) N_psi 165 E -2.1752293758402890916;  response N 641;  ³Pᵒ N 938;  seconds: response (41, 10), ³Pᵒ (56, 38, 187)
+  E'_A = -17.1896552803240   lambda = -2.16447615100904   s.c = 2.71e-42
+  (1) d.rho = -5.474306247079538354226925
+      -sum c_i t_i = -5.474306247079538354226925   difference 1.37e-37
+  (2) Galerkin (1/2)[y.b - lambda y.s + sum c_i r_i] = 5.474306247079538354226925
+      <R.grad psi|dA> = sum c_i t_i               = 5.474306247079538354226925   difference -8.44e-37
+  (4) closed form (1/2)<(H_A - <H_A>) psi|R^2 psi> = 5.474312781795756   minus direct 6.53e-6  (residual term (1/2) sum c_i r_i = -2.85e-6)
+  (3) T_A,N(0) = -5.131805661195332   2 d.rho / N = -5.131804836426948   difference -8.25e-7
+  (5) lim k T_A,N = -2 d^T S^-1 b / N = -17.59012293529474   direct -2 <grad dA|grad psi> / N = -17.59012331216923
+      k      1  T_A,N = -2.195988588782777   k T_A,N = -2.195988588782777
+      k     10  T_A,N = -0.8507246840505342   k T_A,N = -8.507246840505342
+      k    100  T_A,N = -0.1475292417356241   k T_A,N = -14.75292417356241
+      k   1000  T_A,N = -0.01702689037603519   k T_A,N = -17.02689037603519
+      k  10000  T_A,N = -0.001750288303902722   k T_A,N = -17.50288303902722
+  Q part (c by parts, 250 s): route with Q -> 1 against po.b_vector, max difference 8.59e-41;  <Q> = -1.020565218260717
+      T_Q,N(0) = -1.091335700521091   -2 c'.rho / N = 2 <(Q - <Q>) psi|R.grad psi> / N = -1.091335697656394
+      lim k T_Q,N = 2 c'^T S^-1 b / N = -16.39645036264899
+      k      1  T_Q,N = -0.8624093911946188   k T_Q,N = -0.8624093911946188
+      k     10  T_Q,N = -0.4543933035489777   k T_Q,N = -4.543933035489777
+      k    100  T_Q,N = -0.1017349744392306   k T_Q,N = -10.17349744392306
+      k   1000  T_Q,N = -0.01389861841742205   k T_Q,N = -13.89861841742205
+      k  10000  T_Q,N = -0.001552246087913695   k T_Q,N = -15.52246087913695
+  P_pwf,N(0) = T_A,N(0) + T_Q,N(0) = -6.223141361716423
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_a.py rows 8 12 halfx 5 q
+  own residual max |<phi_j|(H - E) psi>| = 4.14e-20
+rows: psi S(8), response R(12; 8) + D5, ³Pᵒ halfx at omega 8
+  psi S(8) N_psi 165 E -2.1752293758402890916;  response N 641;  ³Pᵒ N 1066;  seconds: response (41, 10), ³Pᵒ (79, 45, 258)
+  E'_A = -17.1896552803240   lambda = -2.16447615100904   s.c = 2.71e-42
+  (1) d.rho = -5.474306247079538354226925
+      -sum c_i t_i = -5.474306247079538354226925   difference 1.37e-37
+  (2) Galerkin (1/2)[y.b - lambda y.s + sum c_i r_i] = 5.474306247079538354226925
+      <R.grad psi|dA> = sum c_i t_i               = 5.474306247079538354226925   difference -8.44e-37
+  (4) closed form (1/2)<(H_A - <H_A>) psi|R^2 psi> = 5.474312781795756   minus direct 6.53e-6  (residual term (1/2) sum c_i r_i = -2.85e-6)
+  (3) T_A,N(0) = -5.131805661159641   2 d.rho / N = -5.131804836426948   difference -8.25e-7
+  (5) lim k T_A,N = -2 d^T S^-1 b / N = -17.59012315752647   direct -2 <grad dA|grad psi> / N = -17.59012331216923
+      k      1  T_A,N = -2.195988588746363   k T_A,N = -2.195988588746363
+      k     10  T_A,N = -0.8507246840499538   k T_A,N = -8.507246840499538
+      k    100  T_A,N = -0.1475292417355715   k T_A,N = -14.75292417355715
+      k   1000  T_A,N = -0.01702689037605909   k T_A,N = -17.02689037605909
+      k  10000  T_A,N = -0.001750288303905611   k T_A,N = -17.50288303905611
+  Q part (c by parts, 334 s): route with Q -> 1 against po.b_vector, max difference 8.59e-41;  <Q> = -1.020565218260717
+      T_Q,N(0) = -1.091335700589805   -2 c'.rho / N = 2 <(Q - <Q>) psi|R.grad psi> / N = -1.091335697656394
+      lim k T_Q,N = 2 c'^T S^-1 b / N = -16.39826941762261
+      k      1  T_Q,N = -0.8624093913280525   k T_Q,N = -0.8624093913280525
+      k     10  T_Q,N = -0.4543933035495231   k T_Q,N = -4.543933035495231
+      k    100  T_Q,N = -0.1017349744269003   k T_Q,N = -10.17349744269003
+      k   1000  T_Q,N = -0.01389861841050976   k T_Q,N = -13.89861841050976
+      k  10000  T_Q,N = -0.001552246085548846   k T_Q,N = -15.52246085548846
+  P_pwf,N(0) = T_A,N(0) + T_Q,N(0) = -6.223141361749447

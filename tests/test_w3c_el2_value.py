@@ -2,7 +2,8 @@
 
 The rows were computed once by he_el2_rows.py (runs 14 and 15) and are stored in helium/checks/w3c/he_el2_rows/. These
 tests check that every stored basis has exactly the 36 nodes of the grid G(12), that guards g1 and g4 hold on them, and
-that he_el2.py, run again on them, prints the same numbers as the committed he_el2_output.txt (to 1e-9 relative). They
+that he_el2.py, run again on them, prints the same numbers as the committed he_el2_output.txt (to 1e-9 relative, or one
+unit in the last printed digit, which a rounding flip needs; run 24). They
 form no new number. About 20 s, most of it the constants of psi at omega_psi 5, 6 and 7.
 """
 import contextlib
@@ -49,9 +50,18 @@ def test_value_reproduces_committed_output():
     assert len(new) == len(old)
     for a, b in zip(new, old):
         assert NUM.sub("#", a) == NUM.sub("#", b)
-        for x, y in zip(NUM.findall(a), NUM.findall(b)):
-            x, y = float(x), float(y)
-            assert abs(x - y) <= 1e-9 * max(abs(x), abs(y)) + 1e-30, (a, b)
+        for sx, sy in zip(NUM.findall(a), NUM.findall(b)):
+            x, y = float(sx), float(sy)
+            assert abs(x - y) <= max(1e-9 * max(abs(x), abs(y)), 1.01 * last_unit(sy)) + 1e-30, (a, b)
+
+
+def last_unit(s):
+    """One unit in the last printed digit of the number string s (W3c run 24: CI at dbde8fe saw T_b 3.3965702 against
+    the stored 3.3965701, a rounding flip from noise of a few 1e-9 in rule HE-E2's float fits, which 1e-9 relative
+    alone does not allow for numbers printed to 8 digits)."""
+    mant, _, exp = s.lower().partition("e")
+    dec = len(mant.split(".")[1]) if "." in mant else 0
+    return 10.0 ** (int(exp or 0) - dec)
 
 
 def test_quadrature_cache_covers_all_rows():

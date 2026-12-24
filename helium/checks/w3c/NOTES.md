@@ -2809,6 +2809,20 @@ quantity.
 - **P_pwf,N(0) = T_A,N(0) + T_Q,N(0) = −6.222 899** (ψ = S(7), `half`). The guard of section 33 is
   P_L1(0) = −5.974 469 on this ψ. So P_ver,N(0) on the same ψ must come out near +0.248 43, up to ψ's residual (10⁻⁵).
   That is a prediction for item 3 of section 33, the first test of the P_ver code once written.
+- **The same at ψ = S(8)** (later in the run; δψ_A on R(12; 8) + D5, `half`, N 938): ⟨Q⟩ = −1.020 565 218,
+  T_Q,N(0) = −1.091 335 701, 2.9 × 10⁻⁹ from its closed form; Q → 1 gives R3c's b to 9 × 10⁻⁴¹. P_pwf,N(0) =
+  −6.223 141, so P_ver,N(0) must come out near +0.248 67 on ψ = S(8). P_pwf(0) moves by −2.4 × 10⁻⁴ from S(7) to S(8),
+  almost all in T_A, while P_L1(0) moves by 4 × 10⁻⁷. So P_ver(0) must move by about +2.4 × 10⁻⁴ too: a second
+  prediction. E'_A's step from S(7) to S(8) is also large (−1.1 × 10⁻⁴; section 34), and its later steps are 20 to
+  50 times smaller. T_Q's basis limit is −16.396 450 on `half` and −16.398 269 on `halfx`, 2.43 × 10⁻³ and
+  6.1 × 10⁻⁴ from A₁'s Q part, as at S(7); `halfx` moves P_pwf,N(0) by 3 × 10⁻¹¹.
+- **A CI fix, found during this run.** CI at dbde8fe (run 23's last commit) failed in W3c's own
+  `tests/test_w3c_el2_value.py`. The test re-forms rule HE-E2's output from the stored rows and compares each printed
+  number to 10⁻⁹ relative. The `route` line's T_b came out 3.3965702 against the stored 3.3965701: a rounding flip of
+  the last of 8 printed digits, from noise of a few 10⁻⁹ (Q12 in the same line moved by 3 × 10⁻⁹). The same test
+  failed at 7aec779 (its message not read) and passed at 908184e, so the noise depends on the runner or the shard. The test now also allows
+  one unit in the last printed digit. The rule's value, printed to 3 decimals, is not touched. The noise's source is
+  not traced; the float64 fits of `he_el2.py` are the likely place.
 - **What is left for E_L1(2³S)** (section 33's items 3 to 5). P_ver(k) needs new ³Pᵒ matrices of H_B and Q_B and the
   source ⟨F_m|Q_B|Pψ⟩. The guards: P_L1(0); A₁ in full (T_A's direct part above, the Q part and P_ver's); B₁, C₁; D₁
   under both readings. Then rule HE-E1, pushed before its rows on rule HE-E2's grid. No value of E_L1 is formed here.
