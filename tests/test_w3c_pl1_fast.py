@@ -26,6 +26,7 @@ def num(x):
 
 @pytest.fixture(scope="module")
 def small():
+    old_dps, old_prec = mp.mp.dps, flint.ctx.prec
     mp.mp.dps = ea.DPS
     ps = ea.PsiSide(1)
     E = V.fq(ps.E)
@@ -36,6 +37,7 @@ def small():
     pvs = [F.PV(v) for v in vecs]
     yield {"E": E, "fb": fb, "vecs": vecs, "pvs": pvs}
     HB.uninstall()
+    mp.mp.dps, flint.ctx.prec = old_dps, old_prec      # rows_on and on_basis leave 320 bits set
 
 
 def test_elements_meet_run26_route(small):
