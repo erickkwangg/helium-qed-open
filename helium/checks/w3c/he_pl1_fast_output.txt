@@ -1,5 +1,5 @@
 # W3c run 27: he_pl1_fast.py (H_B and Q_B of P_ver by exact accumulation per element, split into the E-independent HB0, Qm and S; checked against run 26's route; one build on halfx2 at omega 7 for every basis of rule HE-E2). Estimates on finite bases, except the checks.
-# Made on the GitHub Actions runner, 2026-12-24 02:29 to 03:0x UTC (mpmath 50 digits, sums over monomials in arb at 240 bits, solves at 320 bits; 4 cores).
+# Made on the GitHub Actions runner, 2026-12-24 02:29 to 03:07 UTC (mpmath 50 digits, sums over monomials in arb at 240 bits, solves at 320 bits; 4 cores).
 
 ## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py check   (rerun with the final code, beside the halfx2 build below; its first run, before the timing mode's fix of an fmpz exponent, gave the same numbers)
 check: psi S(7) E = -2.1752293678138104018; ³Pᵒ halfx2 at omega 7, N 1104 (240 on psi's pair)
@@ -49,3 +49,85 @@ basis: rule HE-E2's half ladder at omega 7, N 848; HB0, Qm, S by groups (4 worke
   k    100  P_ver,N = -0.03041287331600242   k P_ver,N = -3.041287331600242
   k   1000  P_ver,N = -0.001287644456883026   k P_ver,N = -1.287644456883026
   k  10000  P_ver,N = -4.484757107583378e-5   k P_ver,N = -0.4484757107583378
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_pl1_fast.py family 4   (the build beside one shard of the fast tests for its first two minutes; the seven bases' rows four at a time)
+family: one build on rule HE-E2's halfx2 ladder at omega 7, N 1104; every basis of the rule lies inside it (checked on the primitives)
+  build: N 1104, 609960 elements in 1540 groups, 1667 tasks, 4 workers
+    61140 of 609960 elements, 63 s
+    122580 of 609960 elements, 123 s
+    184020 of 609960 elements, 178 s
+    244216 of 609960 elements, 233 s
+    305144 of 609960 elements, 299 s
+    366072 of 609960 elements, 366 s
+    427000 of 609960 elements, 433 s
+    488184 of 609960 elements, 501 s
+    549112 of 609960 elements, 570 s
+    609960 of 609960 elements, 640 s
+  built in 640 s (4.2 ms per element and worker)
+halfx2 at omega 7 (sub-matrix of the build): psi S(7) N_psi 120; ³Pᵒ N 1104; seconds: vectors and po 227, solves 502; built S against po.py's exact S: max |difference| 3.3e-40
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203222670   (1/2)(b^T S^-1 b / N - <P^2>) = -1.7936e-8 / 2
+  k      0  P_ver,N = 0.2487565976360842   k P_ver,N = 0.2487565976360842
+  k      1  P_ver,N = -1.580668817219482   k P_ver,N = -1.580668817219482
+  k     10  P_ver,N = -0.4117714933791447   k P_ver,N = -4.117714933791447
+  k    100  P_ver,N = -0.03041287331568401   k P_ver,N = -3.041287331568401
+  k   1000  P_ver,N = -0.001287644453719898   k P_ver,N = -1.287644453719898
+  k  10000  P_ver,N = -4.484756798037579e-5   k P_ver,N = -0.4484756798037579
+  (730 s for this basis)
+halfx at omega 7 (sub-matrix of the build): psi S(7) N_psi 120; ³Pᵒ N 976; seconds: vectors and po 179, solves 360; built S against po.py's exact S: max |difference| 3.3e-40
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203221503   (1/2)(b^T S^-1 b / N - <P^2>) = -1.7937e-8 / 2
+  k      0  P_ver,N = 0.2487566012967167   k P_ver,N = 0.2487566012967167
+  k      1  P_ver,N = -1.580668817350365   k P_ver,N = -1.580668817350365
+  k     10  P_ver,N = -0.4117714933873778   k P_ver,N = -4.117714933873778
+  k    100  P_ver,N = -0.03041287331588279   k P_ver,N = -3.041287331588279
+  k   1000  P_ver,N = -0.001287644454307822   k P_ver,N = -1.287644454307822
+  k  10000  P_ver,N = -4.484756853900616e-5   k P_ver,N = -0.4484756853900616
+  P_pwf,N(0) on the same basis and psi (run 24, he_pl1_a_output.txt) = -6.222898974770151
+  P_pwf,N(0) + P_ver,N(0) = -5.974142373473   P_L1(0) = -5.974469453483   difference 0.0003271
+  (542 s for this basis)
+half at omega 7 (sub-matrix of the build): psi S(7) N_psi 120; ³Pᵒ N 848; seconds: vectors and po 137, solves 256; built S against po.py's exact S: max |difference| 3.3e-40
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203213508   (1/2)(b^T S^-1 b / N - <P^2>) = -1.7945e-8 / 2
+  k      0  P_ver,N = 0.2487566175570297   k P_ver,N = 0.2487566175570297
+  k      1  P_ver,N = -1.580668817397267   k P_ver,N = -1.580668817397267
+  k     10  P_ver,N = -0.4117714934121985   k P_ver,N = -4.117714934121985
+  k    100  P_ver,N = -0.03041287331600242   k P_ver,N = -3.041287331600242
+  k   1000  P_ver,N = -0.001287644456883026   k P_ver,N = -1.287644456883026
+  k  10000  P_ver,N = -4.484757107583378e-5   k P_ver,N = -0.4484757107583378
+  P_pwf,N(0) on the same basis and psi (run 24, he_pl1_a_output.txt) = -6.222898974817753
+  P_pwf,N(0) + P_ver,N(0) = -5.974142357261   P_L1(0) = -5.974469453483   difference 0.0003271
+  (396 s for this basis)
+half at omega 6 (sub-matrix of the build): psi S(6) N_psi 84; ³Pᵒ N 776; seconds: vectors and po 107, solves 196; built S against po.py's exact S: max |difference| 2.7e-42
+  <H_B> = -2.164481956985822   <P^2> = 4.365347409723651   b^T S^-1 b / N = 4.365347362512057   (1/2)(b^T S^-1 b / N - <P^2>) = -4.7212e-8 / 2
+  k      0  P_ver,N = 0.2489312692187532   k P_ver,N = 0.2489312692187532
+  k      1  P_ver,N = -1.580666261463621   k P_ver,N = -1.580666261463621
+  k     10  P_ver,N = -0.4117719484274170   k P_ver,N = -4.117719484274170
+  k    100  P_ver,N = -0.03041300049831773   k P_ver,N = -3.041300049831773
+  k   1000  P_ver,N = -0.001287650831673095   k P_ver,N = -1.287650831673095
+  k  10000  P_ver,N = -4.486141969406595e-5   k P_ver,N = -0.4486141969406595
+  (304 s for this basis)
+halfx2 at omega 5 (sub-matrix of the build): psi S(5) N_psi 56; ³Pᵒ N 976; seconds: vectors and po 146, solves 350; built S against po.py's exact S: max |difference| 4.0e-44
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438174784315   (1/2)(b^T S^-1 b / N - <P^2>) = -7.8370e-8 / 2
+  k      0  P_ver,N = 0.2500472027168829   k P_ver,N = 0.2500472027168829
+  k      1  P_ver,N = -1.580674591385873   k P_ver,N = -1.580674591385873
+  k     10  P_ver,N = -0.4117735544313741   k P_ver,N = -4.117735544313741
+  k    100  P_ver,N = -0.03041333475351688   k P_ver,N = -3.041333475351688
+  k   1000  P_ver,N = -0.001287796642634057   k P_ver,N = -1.287796642634057
+  k  10000  P_ver,N = -4.488511334601890e-5   k P_ver,N = -0.4488511334601890
+  (496 s for this basis)
+halfx at omega 5 (sub-matrix of the build): psi S(5) N_psi 56; ³Pᵒ N 848; seconds: vectors and po 109, solves 261; built S against po.py's exact S: max |difference| 4.0e-44
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438174752827   (1/2)(b^T S^-1 b / N - <P^2>) = -7.8402e-8 / 2
+  k      0  P_ver,N = 0.2500471058146325   k P_ver,N = 0.2500471058146325
+  k      1  P_ver,N = -1.580674596514190   k P_ver,N = -1.580674596514190
+  k     10  P_ver,N = -0.4117735545830672   k P_ver,N = -4.117735545830672
+  k    100  P_ver,N = -0.03041333476360359   k P_ver,N = -3.041333476360359
+  k   1000  P_ver,N = -0.001287796657653898   k P_ver,N = -1.287796657653898
+  k  10000  P_ver,N = -4.488512889109860e-5   k P_ver,N = -0.4488512889109860
+  (371 s for this basis)
+half at omega 5 (sub-matrix of the build): psi S(5) N_psi 56; ³Pᵒ N 720; seconds: vectors and po 77, solves 155; built S against po.py's exact S: max |difference| 4.0e-44
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438174605394   (1/2)(b^T S^-1 b / N - <P^2>) = -7.8549e-8 / 2
+  k      0  P_ver,N = 0.2500468189349916   k P_ver,N = 0.2500468189349916
+  k      1  P_ver,N = -1.580674615210654   k P_ver,N = -1.580674615210654
+  k     10  P_ver,N = -0.4117735548651412   k P_ver,N = -4.117735548651412
+  k    100  P_ver,N = -0.03041333477840571   k P_ver,N = -3.041333477840571
+  k   1000  P_ver,N = -0.001287796723916156   k P_ver,N = -1.287796723916156
+  k  10000  P_ver,N = -4.488519971570862e-5   k P_ver,N = -0.4488519971570862
+  (233 s for this basis)

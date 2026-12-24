@@ -643,7 +643,7 @@ only W3c's own record: the commits of W3c's runs 22 to 26 and their log lines (t
 the same commits), and the names in the repository's root. Then the line counts of `JOURNAL.md`, `helium/TASKS.md` and
 `CLAIMS.md` (`wc -l` only), the last 8 headings of `JOURNAL.md` (all W3c's), W3c's run 21 to 26 entries by line range
 (4239 to the end, all W3c's), the names in this folder, this file's line count and headings, section 0's runs 1 to 7
-and 24 to 26, a `grep` of this file for `print_entry`, and the names in `tools/`; then `print_entry.py`'s head and
+(in part) and 24 to 26, a `grep` of this file for `print_entry`, and the names in `tools/`; then `print_entry.py`'s head and
 `print_entry.py W3c` (W3c's entry only, saved to `/tmp` and printed by line and character range), and from there on the
 rule was kept. Also seen, all allowed: this file's sections 33 and 37; `he_pl1_hb.py` and `he_pl1_ver.py` in full;
 parts of `he_pl2.py` (`integral`, the function-dict helpers, `PL2`), `he_ea.py` (`grep` lines), `he_el2_rows.py`'s head
@@ -3030,3 +3030,81 @@ plan. Values on finite bases are estimates. The checks compare two routes to the
   the 30-minute limit. So first make the elements about twice as fast (memoize the operator's constant monomial
   products; accumulate each element in exact rational coefficients per integral key, or in arb), each change checked
   against this run's matrices on a small basis. Failing that, make it a `needs-spark` task.
+
+## 38. Run 27: H_B and Q_B five times faster and independent of E, one build on `halfx2` for every basis of rule HE-E2, and P_ver on all of them (blind; no integral over k, no value of E_L1)
+
+Code `he_pl1_fast.py` (no formula of `he_pl1_ver.py` changes), output `he_pl1_fast_output.txt`, tests
+`tests/test_w3c_pl1_fast.py` (4 tests, 5 s, in the fast set). This continues item 3 of section 33's plan. Values on
+finite bases are estimates. The checks compare two routes to the same exact quantity.
+
+- **What was slow.** After run 26 (section 37), a cached element still cost 16 to 21 ms, all Python overhead: each
+  element made about 120 calls of `he_pl1_ver.integ`, and each call rebuilt its weight monomials, turned both functions
+  into flint polynomials, expanded the product and summed it monomial by monomial in mpmath.
+- **The new route; no formula changed.** Each form of `he_pl1_ver` (the multiplicative terms, the gradient form, the
+  two Breit parts, the Laplacian form) is written as a list of terms: a coefficient, a function of V, a weight, a
+  function of W, and the kernel (plain or Dl²/r³). The weights are flint polynomials built once; the functions of each
+  basis vector once per vector. Per element, the products are summed exactly (rational coefficients) into one
+  polynomial per exponent pair and kernel, so each distinct integral is used once per element, not once per term. The
+  sum over monomials is done in arb at 240 bits, with each integral (run 26's fast integrals, 50 digits) converted once.
+- **E drops out of the build.** E enters H_B only through −½(E − V)(E − 1/r) and Q_B only through −E/2. With
+  Qm = ⟨F|Q|F′⟩, Q = −(Z/4)(1/r₁ + 1/r₂) + 1/(2r), and HB0 = H_B at E = 0, exactly
+  H_B(E) = HB0 − (E²/2)S + 2E·Qm and Q_B(E) = Qm − (E/2)S. (The E-linear part of −½(E − V)(E − 1/r) is
+  (E/2)(V + 1/r) = 2E·Q.) So the matrix of P_ver,N(k) is M = HB0 + 2(E − k)Qm − [(E − k)²/2 + ⟨H_B⟩]S, and one build
+  of HB0 and Qm (with S) serves every ψ. Every basis of rule HE-E2 lies inside `halfx2` at ω 7 (section 37; asserted
+  again on the primitives), so its matrices are sub-matrices of one build there.
+- **Checks.**
+  - Twelve random elements of `halfx2` at ω 7, four of each kind (steep × steep, ψ's pair × steep, ψ's pair × ψ's
+    pair), at ψ = S(7)'s E: each of H_B's four parts and Q_B, re-formed from HB0, Qm and S, against run 26's route.
+    The worst gap is 1.5 × 10⁻⁴⁶ of the element's largest part, in one element (ψ's pair × steep; its pfp part, and
+    4 × 10⁻⁴⁸ in its lap part); the other eleven agree to 10⁻⁴⁹ or better. That is the size of 50-digit rounding where
+    terms cancel. S meets R3c's exact overlap (po.py) to 10⁻⁵⁰ of the element's largest part.
+  - The tests (run 26's small basis with κ 40 and 2 560): elements at ψ's E and at E + 3/10 (so the split holds for
+    any E), S on every pair, and P_ver,N(k) at the six k from one E-independent build against `he_pl1_ver.on_basis`
+    with run 26's builder (matrices built at ψ's E), to 10⁻³⁰; sub-matrices of a build equal a build on the sub-basis.
+  - End to end on `half` at ω 7 (N 848, ψ = S(7)): ⟨H_B⟩, ⟨P²⟩, bᵀS⁻¹b/N and P_ver,N(k) at all six k equal run 26's
+    (`he_pl1_hb_output.txt`) to all 16 printed digits. The built S meets po.py's exact S to 3.3 × 10⁻⁴⁰ (absolute;
+    the entries are kept to 50 digits).
+- **Cost.** Cached, 1.2 to 1.4 ms per element (run 26: 16 to 21 ms); first pass 6 ms (ψ's pair × ψ's pair) and 31 to
+  37 ms (with steep functions), now mostly first evaluations of new integrals (`timing`, on an idle runner). The build
+  on `half` at ω 7 took 344 s on four workers, 3.8 ms per element and worker (run 26: 1 611 s, 17.9 ms), so about 4.7
+  times faster in a real build. Its six solves at 320 bits took 243 s beside the fast tests (run 26: 162 s): the
+  solves, not the matrices, are now the larger cost.
+- **One build for every basis** (`family`). `halfx2` at ω 7 (N 1 104): 609 960 elements in 640 s on four workers,
+  4.2 ms per element and worker (at run 26's rate, at least 46 minutes). Then P_ver,N(k) at the six k on all seven
+  bases of rule HE-E2 from its sub-matrices, with ψ = S(max(5, ω)) as in that rule, four bases at a time. Columns k ≥ 1
+  are kP_ver,N; the last is the large-k constant ½(bᵀS⁻¹b/N − ⟨P²⟩) of section 36:
+
+  | basis | N | ψ | P_ver,N(0) | k = 1 | 10 | 100 | 10³ | 10⁴ | constant |
+  |---|---|---|---|---|---|---|---|---|---|
+  | `halfx2` ω 7 | 1 104 | S(7) | 0.248 756 598 | −1.580 668 817 | −4.117 714 934 | −3.041 287 332 | −1.287 644 454 | −0.448 475 680 | −8.97 × 10⁻⁹ |
+  | `halfx` ω 7 | 976 | S(7) | 0.248 756 601 | −1.580 668 817 | −4.117 714 934 | −3.041 287 332 | −1.287 644 454 | −0.448 475 685 | −8.97 × 10⁻⁹ |
+  | `half` ω 7 | 848 | S(7) | 0.248 756 618 | −1.580 668 817 | −4.117 714 934 | −3.041 287 332 | −1.287 644 457 | −0.448 475 711 | −8.97 × 10⁻⁹ |
+  | `half` ω 6 | 776 | S(6) | 0.248 931 269 | −1.580 666 261 | −4.117 719 484 | −3.041 300 050 | −1.287 650 832 | −0.448 614 197 | −2.36 × 10⁻⁸ |
+  | `halfx2` ω 5 | 976 | S(5) | 0.250 047 203 | −1.580 674 591 | −4.117 735 544 | −3.041 333 475 | −1.287 796 643 | −0.448 851 133 | −3.92 × 10⁻⁸ |
+  | `halfx` ω 5 | 848 | S(5) | 0.250 047 106 | −1.580 674 597 | −4.117 735 546 | −3.041 333 476 | −1.287 796 658 | −0.448 851 289 | −3.92 × 10⁻⁸ |
+  | `half` ω 5 | 720 | S(5) | 0.250 046 819 | −1.580 674 615 | −4.117 735 549 | −3.041 333 478 | −1.287 796 724 | −0.448 851 997 | −3.93 × 10⁻⁸ |
+
+- **Checks on these rows.** `half` at ω 7 from the sub-matrix equals the direct build above (and run 26) to all 16
+  printed digits. The built S meets po.py's exact S on every basis (3.3 × 10⁻⁴⁰ at ω 7, 4 × 10⁻⁴⁴ at ω 5, absolute).
+  The k = 0 guard on `halfx` at ω 7, with run 24's P_pwf,N(0) there (−6.222 898 974 8): −5.974 142 373 against
+  P_L1(0) = −5.974 469 453, 3.271 × 10⁻⁴ apart, as on `half` (ψ's error, section 36).
+- **The ladders hardly move P_ver; ψ does.** At ω 7, `halfx` moves kP_ver,N from `half` by 2.5 × 10⁻⁸ at k = 10⁴ and
+  2.6 × 10⁻⁹ at 10³, and `halfx2` by 5.6 × 10⁻⁹ and 5.9 × 10⁻¹⁰ more (P_ver,N(0): −1.6 × 10⁻⁸, then −3.7 × 10⁻⁹). At
+  ω 5 the steps are about 30 times larger (7.1 × 10⁻⁷, then 1.6 × 10⁻⁷ at 10⁴). The size of ψ (with the basis's ω)
+  moves the same rows by about 10⁻⁴: on `half` from S(5) to S(6) to S(7), +2.4 × 10⁻⁴ and then +1.4 × 10⁻⁴ at k = 10⁴, and −1.1 × 10⁻³ and
+  then −1.7 × 10⁻⁴ at k = 0. So, as for E_L2 and E_L3, ψ will limit P_ver's share of E_L1. Up to k = 10⁴ the ladders'
+  reach does not. (P_pwf's Q part does depend on the ladder at large k, section 35.)
+- **The large-k constant changes with ω and ψ, not with the ladder.** It is −8.97 × 10⁻⁹ on all three ladders at
+  ω 7, −2.36 × 10⁻⁸ at ω 6 and −3.92 × 10⁻⁸ at ω 5. So section 36's choice (⟨P²⟩_N = bᵀS⁻¹b/N, or a subtraction)
+  stays for rule HE-E1. At k = 10⁴ it adds −9 × 10⁻⁵ to kP_ver,N at ω 7, against ψ's last step there of 1.4 × 10⁻⁴.
+- **The solves are now the cost.** Per basis, beside three others: R3c's exact H and S and the vectors 77 to 227 s,
+  and seven solves at 320 bits 155 to 502 s (22 s per solve on N 720, 72 s on N 1 104); 3 062 s of single-core time
+  for all seven bases. Rule HE-E2's grid has 36 nodes. With k = 0 and bᵀS⁻¹b, 38 solves per basis would take about
+  45 minutes on N 1 104 alone and about 3.4 hours of single-core time on all seven bases (about 50 minutes on four
+  cores, plus 11 for the build). So rule HE-E1's rows must share each solve between P_pwf's two parts and P_ver (they
+  use the same x = [H − (E − k)S]⁻¹b), and be split across runs or bases, or become a `needs-spark` task. A lower
+  precision or a spectral route would need its own check first.
+- **No integral over k.** None of the six k is a node of rule HE-E2's grid (section 22), and no rule for E_L1 exists.
+- **For the next run.** The large-k constants of P_L1 (A₁ in full, now with P_ver's part; B₁, C₁ and D₁ under both
+  readings, section 33) and rule HE-E1 (bases, grid, the choice above, how the solves are shared and split), pushed
+  before its rows. The HB0 and Qm matrices are not stored (about 70 MB as text); a build takes 11 minutes.
