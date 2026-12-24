@@ -2,6 +2,10 @@
 
 psi = S(1) and R3c's ³Pᵒ basis on psi's pair in both orders to omega 1 (N = 8). The checks compare two routes to the
 same exact quantity; no physics value is tested here (NOTES.md section 36 has the values).
+
+W3c run 28: CI ran this file after tests/test_w3c_he_pl2.py in one process, which had filled he_pl2's integral caches at
+its 40 digits; the kinetic check then missed by 6.7e-40. Each computation here now starts from empty value caches
+(he_pl1_ver.clear_value_caches, also called by check), and the module restores mpmath's and flint's precision after it.
 """
 import os
 import sys
@@ -13,9 +17,17 @@ sys.path.insert(0, os.path.join(HERE, "..", "helium", "checks", "w3c"))
 
 pytestmark = pytest.mark.slow          # about 25 s in full
 
+import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 import he_pl1_ver as V  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _restore_precision():
+    old_dps, old_prec = mp.mp.dps, flint.ctx.prec
+    yield
+    mp.mp.dps, flint.ctx.prec = old_dps, old_prec
 
 
 @pytest.fixture(scope="module")
@@ -25,6 +37,7 @@ def small():
 
 @pytest.fixture(scope="module")
 def closed():
+    V.clear_value_caches()
     return V.k0(1)
 
 
@@ -49,6 +62,7 @@ def test_closed_form_two_routes(small, closed):
 
 def test_scalar_exchange_symmetry():
     """<psi|p1 f p1|psi> = <psi|p2 f p2|psi> for f = 1/r1 + 1/r2 (exchange symmetry), by two different formulas."""
+    V.clear_value_caches()
     mp.mp.dps = V.ea.DPS
     ps = V.ea.PsiSide(1)
     hs = V.hb_scalar(ps.psi, V.fq(ps.E))

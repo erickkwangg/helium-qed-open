@@ -336,8 +336,30 @@ def basis_vec(prim):
 KS = ["0", "1", "10", "100", "1000", "10000"]
 
 
+def clear_value_caches():
+    """Empty every cache of mpf (or arb) values that this file's integrals go through: he_pl2's integral, quad_I and
+    contracted, he_pl3_sub's quad_exact_first, he_ea's J table, this file's Q_B matrices, and those of he_pl1_hb and
+    he_pl1_fast if they are loaded. None of them is keyed by the working precision, so in one process values cached at
+    he_pl2's DPS = 40 by another caller are reused here at ea.DPS = 50. W3c run 28: CI ran tests/test_w3c_he_pl2.py
+    before tests/test_w3c_pl1_ver.py in one process, and the exact kinetic check below missed by 6.7e-40 instead of
+    3e-46. The exact tables (he_pl2._tables, he_pl2._W) hold rationals and are kept."""
+    for f in (hp.integral, hp.quad_I, hp.contracted, ea.hs.quad_exact_first, ea.hs._REAL_QUAD):
+        if hasattr(f, "cache_clear"):
+            f.cache_clear()
+    ea._JC.clear()
+    _QBM.clear()
+    hb = sys.modules.get("he_pl1_hb")
+    if hb is not None:
+        hb.clear_caches()
+    fast = sys.modules.get("he_pl1_fast")
+    if fast is not None:
+        fast._IC.clear()
+
+
 def check(omega_psi, omega):
-    """Code checks on psi's pair in both orders, full to omega (it holds R psi exactly), and P_ver,N(k) there."""
+    """Code checks on psi's pair in both orders, full to omega (it holds R psi exactly), and P_ver,N(k) there. It starts
+    from empty value caches (clear_value_caches), so that it compares at ea.DPS digits whatever ran before it."""
+    clear_value_caches()
     mp.mp.dps = ea.DPS
     t0 = time.time()
     ps = ea.PsiSide(omega_psi)
