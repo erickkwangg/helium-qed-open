@@ -3483,6 +3483,26 @@ B₁ = 32√2, C₁ = 64, D₁ = −130.192 902 (section 9's projected D₁).
   with ψ's slope at the nucleus, so T_Q's B goes with ψ₀ψ₁; if P_ver's −B₁ goes with ψ₁², as a term quadratic in Pψ's
   cusp part would, ψ's cusp error cancels in B₁ = 2B₁ − B₁ at first order, and the printed B₁ with ψ's d₀ would be ψ's
   own to second order. To be derived before the rule leans on it.
-- **Next, for a blind run:** ψ's own B₁ (the cusp's first-order effect per part, in code) and ψ's own D₁ or a measured
-  bound on its gap; then rule HE-E1 with EFGHI on the P2 nodes and this calibration's bias in its u, pushed before its
-  rows. Then E_L(2³S), then 2³P.
+- **Later in the run: ψ's own B₁ in a model, tested off Kato's point** (`he_pl1_bown.py`, `hyd_pl1_trial.py`, outputs
+  `he_pl1_bown_output.txt` and `hyd_pl1_trial_output.txt`, tests `tests/test_w3c_pl1_bown.py`, 5 tests, one marked
+  slow). Section 40's SymPy model with ψ ≈ ψ₀ + ψ₁r₁ at the nucleus (the s-wave slope ψ₁ free) and P_ver's leading
+  term added (H⁽⁴⁾ acts as −p⁴/8 between free propagators on Pψ's slope part; its δ functions and the ⟨H⁽⁴⁾⟩ term give
+  1/k) gives, per electron, B_Q/B₁ = −2ψ₁/(Zψ₀) and B_ver/B₁ = −ψ₁²/(Zψ₀)², so B(ψ)/B₁ = 1 − (ψ₁ + Zψ₀)²/(Zψ₀)²: a cusp
+  error enters B₁ only at second order (SymPy). The test: one-electron trial functions e^(−ζr) in −Z/r (L96, 60 digits,
+  the true H, E = ⟨H⟩; fits on k = 10⁴ to 10⁷) give B_Q/B₁ = 1.799 999 95 and 2.199 999 85 and B_ver/B₁ =
+  −0.809 999 91 and −1.209 999 78 at ζ/Z = 0.9 and 1.1, the model's 2ζ/Z and −ζ²/Z² to 2.2 × 10⁻⁷; the reading
+  B_ver = −B₁ misses by 0.19 and 0.21. At ζ = Z the code gives run 29's split and P_ver(0) = −Z²/2. Carried to helium
+  (averages over r₂ with 4πδ³(r₁): an assumption of the model), B₁(ψ)/B₁ − 1 = −⟨4πδ³(r₁)(ψ₁ + Zψ)²⟩/(Z²d₀) =
+  −3.0 × 10⁻⁶, −3.5 × 10⁻⁷, −1.5 × 10⁻⁸ and −1.3 × 10⁻⁸ for S(5) to S(8), where ψ's cusp ratio c/Z − 1 is 9.1 × 10⁻⁵,
+  −8.0 × 10⁻⁶, 5.3 × 10⁻⁶, 1.1 × 10⁻⁶ and ρ (he_d2.own_b_ratio) 1.8 × 10⁻⁴, −1.6 × 10⁻⁵, 1.06 × 10⁻⁵, 2.2 × 10⁻⁶. So on
+  S(7) the printed B₁ with ψ's d₀ is ψ's own to 7 × 10⁻⁷ (9 × 10⁻⁴ in I₁): section 40's 5 × 10⁻⁴, which assumed that B₁
+  follows ρ as P_L2's B does, does not hold for P_L1, and the reading in the bullet above holds in this model. **Not so
+  for C₁:** the same fits give C_Q/C₁ = −0.900, −1.000 and −1.100 at ζ/Z = 0.9, 1 and 1.1, so T_Q's −C₁ follows the
+  slope at first order (as −ψ₁/(Zψ₀)). T_A's 2C₁ was not tested (it needs a trial function's δφ_A), and how it follows
+  the slope depends on whether δψ_A's ln r₁ term goes with ψ₀ or with ψ₁ (H_A's r⃗₁/r₁³·∇₁ψ term would tie it to ψ₁).
+  Either way ψ's own C₁ differs from the printed one at first order in the cusp error, by a small multiple of c/Z − 1:
+  per unit of that multiple, 5.3 × 10⁻⁶ of C₁ on S(7) (0.035 in I₁) and 9.1 × 10⁻⁵ on S(5) (0.6 in I₁), which matters
+  for a rule's ψ-size series.
+- **Next, for a blind run:** ψ's own C₁ (T_A's part off Kato's point, from a trial function's δφ_A in one electron) and
+  ψ's own D₁, or a measured bound on its gap; then rule HE-E1 with EFGHI on the P2 nodes, B₁ as printed with ψ's d₀,
+  and this calibration's bias in its u, pushed before its rows. Then E_L(2³S), then 2³P.

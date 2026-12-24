@@ -1,0 +1,10 @@
+model (SymPy), per electron, psi ~ psi0 + psi1 r1 at the nucleus, free propagator:
+  k T_Q - A_Q ~ -2*sqrt(2)*pi*Z*psi0*psi1/sqrt(k);  k P_ver ~ -sqrt(2)*pi*psi1**2/sqrt(k)
+  B_Q/B_1 = -2*psi1/(Z*psi0),  B_ver/B_1 = -psi1**2/(Z**2*psi0**2);  Kato (psi1 = -Z psi0): 2 and -1 (section 40's split);
+  B(psi)/B_1 = B_Q/B_1 + B_ver/B_1 = 1 - (psi1 + Z psi0)^2/(Z psi0)^2 (checked in SymPy): second order in the cusp error
+
+helium 2³S, psi = S(omega_psi) (he_pl2.solve_psi, R3c's pair (5/2, 4/5)); exact sums, printed to 6 digits:
+  S(5): cusp c/Z - 1 = 9.0533e-5;  rho = <d psi1^2>/(Z^2 <d psi^2>) - 1 = 0.000184075;  B_1(psi)/B_1 - 1 = -<d (psi1 + Z psi)^2>/(Z^2 <d psi^2>) = -3.00899e-6  (if B_1 followed rho alone, as B_2 of P_L2 does: 0.000184)
+  S(6): cusp c/Z - 1 = -7.95135e-6;  rho = <d psi1^2>/(Z^2 <d psi^2>) - 1 = -1.55498e-5;  B_1(psi)/B_1 - 1 = -<d (psi1 + Z psi)^2>/(Z^2 <d psi^2>) = -3.52908e-7  (if B_1 followed rho alone, as B_2 of P_L2 does: -1.55e-5)
+  S(7): cusp c/Z - 1 = 5.28618e-6;  rho = <d psi1^2>/(Z^2 <d psi^2>) - 1 = 1.05873e-5;  B_1(psi)/B_1 - 1 = -<d (psi1 + Z psi)^2>/(Z^2 <d psi^2>) = -1.4935e-8  (if B_1 followed rho alone, as B_2 of P_L2 does: 1.06e-5)
+  S(8): cusp c/Z - 1 = 1.11318e-6;  rho = <d psi1^2>/(Z^2 <d psi^2>) - 1 = 2.23918e-6;  B_1(psi)/B_1 - 1 = -<d (psi1 + Z psi)^2>/(Z^2 <d psi^2>) = -1.28159e-8  (if B_1 followed rho alone, as B_2 of P_L2 does: 2.24e-6)

@@ -1,0 +1,7 @@
+one-electron trial functions phi = N e^(-zeta r) in -Z/r (Z = 1), ladder L96 at 60 digits; fits on k = 1e4 .. 1e7:
+  zeta/Z = 1: B_Q/B_1 = 1.99999991 (model 2 zeta/Z = 2.0, difference -9.1e-8);  B_ver/B_1 = -0.99999986 (model -zeta^2/Z^2 = -1.0, difference 1.4e-7; the reading -1 misses by 1.4e-7);  sum 1.00000005 (model 1 - (1 - zeta/Z)^2 = 1.0);  rms 5.4e-9, 8.7e-9;  T_Q(0), P_ver(0) = -0.25, -0.5000000001
+      C of the same fits (B free): C_Q/C_1 = -0.9997779, C_ver/C_1 = -0.000336 (section 40 at zeta = Z: -1 and 0; -1 times zeta/Z would be -1.0)
+  zeta/Z = 0.9: B_Q/B_1 = 1.79999995 (model 2 zeta/Z = 1.8, difference -4.8e-8);  B_ver/B_1 = -0.809999913 (model -zeta^2/Z^2 = -0.81, difference 8.7e-8; the reading -1 misses by 0.19);  sum 0.990000039 (model 1 - (1 - zeta/Z)^2 = 0.99);  rms 2.0e-9, 3.9e-9;  T_Q(0), P_ver(0) = -0.2356136339, -0.5456680076
+      C of the same fits (B free): C_Q/C_1 = -0.8998815, C_ver/C_1 = -0.0002092 (section 40 at zeta = Z: -1 and 0; -1 times zeta/Z would be -0.9)
+  zeta/Z = 1.1: B_Q/B_1 = 2.19999985 (model 2 zeta/Z = 2.2, difference -1.5e-7);  B_ver/B_1 = -1.20999978 (model -zeta^2/Z^2 = -1.21, difference 2.2e-7; the reading -1 misses by -0.21);  sum 0.990000068 (model 1 - (1 - zeta/Z)^2 = 0.99);  rms 1.2e-8, 1.8e-8;  T_Q(0), P_ver(0) = -0.2601823568, -0.3205802844
+      C of the same fits (B free): C_Q/C_1 = -1.099635, C_ver/C_1 = -0.0005222 (section 40 at zeta = Z: -1 and 0; -1 times zeta/Z would be -1.1)
