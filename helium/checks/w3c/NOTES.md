@@ -4763,3 +4763,8 @@ Numbers are quoted from those outputs.
   then ladder trials of degree 5 and 6 on the shared states, read by y(k); then the rule, pushed before its rows. Each ω 6
   trial of the model cost 34 minutes on one core, most of it in the exact channel matrices (he_2p_channels), which a rule's
   bases will need several times: worth a faster build (as run 27 did for H_B) or a `needs-spark` job.
+- **Cost on larger states** (timing only, printed nothing else; synthetic P states, not helium's: pstate primitives
+  r₁ⁱr₂ʲr₁₂ᵏ with i + j + k ≤ ω on the pairs (3/5, 2) and (5/2, 5/2), coefficients 1/(1 + i + 2j + 3k)): 20, 40, 70
+  primitives give 4 269, 6 545, 9 339 monomials in a·w, built in 0.8, 2.2, 5.5 s and integrated in 1.7, 2.5, 3.4 s; the
+  checks hold there too (⟨Φ|R⟩/N ≤ 2 × 10⁻¹⁶, singular coefficients ≤ 2.2 × 10⁻¹⁶, halves to 10⁻¹⁵, with r₁₂ powers up to
+  4). So the shared 2³P states up to ω 8 should take about a minute each, not hours.
