@@ -914,7 +914,9 @@ precision-blind caches, and `grep` lines of this file for "shard"; W3c's own `he
 `he_2p_pk.py` (in full), `he_pl2.py` (in full), the head of `he_d2.py`, `he_pl1_ver.clear_value_caches`, the head of
 `tests/test_w3c_2p_channels.py`, lines 25 to 40 of `tests/test_w3c_he_d1.py` and a `grep` of `tests/test_w3c_*.py` for cache
 clearing; the shared `solver.Primitive` and a `grep` of `states.py` for its state fields; a `grep` of R3c's `pe.py` and `de.py`
-for `pe_set`, `de_set`, `CONTRACTIONS` and `PARTNER`; the head of `tools/test_shards.py`. Not opened: `helium/w3/`,
+for `pe_set`, `de_set`, `CONTRACTIONS` and `PARTNER`; the head of `tools/test_shards.py`; later, the first lines of W3c's own
+`he_2p_pk_ladder_output.txt`, W3c's entry again through `print_entry.py` after editing it, and the task lines of
+`tools/agent_preflight.py`'s output (W3c). Not opened: `helium/w3/`,
 `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts,
 the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run
 without `tests/test_w3_*.py` (file lists built without them, never printed), counts only.
@@ -4109,7 +4111,7 @@ Code `he_2p_channels.py` (output `he_2p_channels_output.txt`) and `he_2p_pk.py` 
 ## 50. Run 37: the δj source of 2³P in its three channels, P_L2(k) of 2³P pointwise with the 2³S pole deflated, and A₂ (blind; no integral over k, no QED number)
 
 Code `he_2p_dj.py` (outputs `he_2p_dj_output.txt`: the checks and the sabotage runs; `he_2p_dj_rows_output.txt`: the rows;
-`he_2p_dj_a2_output.txt`: A₂; `he_2p_dj_ladder_output.txt`: the steep trial). Test `tests/test_w3c_2p_dj.py` (3 tests, 15 s).
+`he_2p_dj_a2_output.txt`: A₂). Test `tests/test_w3c_2p_dj.py` (3 tests, 15 s).
 No integral over k, no QED number, no rule, no published value compared. Every number below is quoted from those outputs.
 
 - **What P_L2 of 2³P needs.** δj = i[H⁽⁴⁾, R] = −iD with D^i = ½[∇₁^i∇₁² + ∇₂^i∇₂² − B^{ik}∇^k] (section 2), so for the
@@ -4149,8 +4151,15 @@ No integral over k, no QED number, no rule, no published value compared. Every n
   own T = ∇Φ in place of a channel tensor: 40.307 1, 40.229 4, 40.259 3, 40.251 3 and 40.253 7 at ω 2 to 6; the steps
   alternate and shrink (−0.077 65, +0.029 86, −0.008 01, +0.002 42). The bases with the state's own exponents reach 25.89,
   28.12, 29.82 and 31.14 of it (ω 3 to 6): gaps of 14.34, 12.14, 10.43 and 9.11, far larger than P(k)'s (⟨P²⟩ gap 0.02 to
-  0.05), since D weights high momenta. Steep functions must carry it (LADDER).
-- **For rule HE2P-E2, next.** (1) Steep ladders chosen by the A₂ gap and by k P_L2(k) up to 10⁶, as for 2³S (sections 15,
-  18 and 23). (2) The large-k constants of 2³P: A₂(Φ) here; B₂, C₂ and D₂ for a P state (YPP18 appendix B, with the
+  0.05), since D weights high momenta. Steep functions must carry it.
+- **Steep pairs are slow in this code.** A trial with run 36's ladder (`he_2p_dj.py rows 4 10,40,160,640,2560`, 893 channel
+  functions) had printed nothing after 42 minutes and was stopped. Timed on three steep functions per channel (ω 4 state;
+  a script outside the repository): `d_entry` takes 16 to 66 s when the function's exponent pair is new, against about
+  0.13 s per function on the state's own exponents (293 functions in 38.8 s), because each steep integral is a fresh
+  tanh-sinh quadrature at 80 digits (`he_pl2.quad_I`). The rule's ladders need a faster d first: the steep integrals in
+  closed form where they exist (`k3_exact`, `r2_exact` cover some), or the integrals for one exponent pair shared across
+  its monomials.
+- **For rule HE2P-E2, next.** (1) A faster d on steep pairs (above), then steep ladders chosen by the A₂ gap and by
+  k P_L2(k) up to 10⁶, as for 2³S (sections 15, 18 and 23). (2) The large-k constants of 2³P: A₂(Φ) here; B₂, C₂ and D₂ for a P state (YPP18 appendix B, with the
   component average) and the state's own D₂, as `he_own_d.py` did for 2³S. (3) The pole: A_D/(k₀ − k) in closed form on
   [0, K] (section 48), A_D from each rule's own bases.

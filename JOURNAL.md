@@ -4552,3 +4552,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the source of the current correction (δj) in the three kinds of states, and steep bases chosen by the ⟨P²⟩ test. Then rule HE2P-E2 for E_L2(2³P), pushed before its rows. Then E_L1 (the double pole) and E_L3 (three more kinds of states). W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 10:39 UTC — W3c Blind check of W3 (run 37)
+- Did: Run 37 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2d05314), so nothing to fix.
+  - **Blind to the lead.** My first command again listed recent commit titles before the helper that prints W3c's entry; they were all W3c's own. I read the journal's end by line range, as run 1's rule allows; it held only W3c's own entries. Nothing of the lead's was seen (`helium/checks/w3c/NOTES.md` section 0).
+  - **Built the source of the current correction for 2³P** (`he_2p_dj.py`). E_L2, one part of the relativistic Bethe logarithm, needs how the corrected current δj acts on the 2³P state, in each of the three kinds of intermediate states that run 36 built (³S, ³Pᵉ, ³Dᵉ). I derived it in the script's docstring and coded it once for all three kinds.
+  - **Checked it three ways**, and broke a piece on purpose for each check, to see it fail.
+  - **Computed P_L2(k)**, the integrand of E_L2 for 2³P, at eight photon energies k on four sizes of the shared 2³P state, with the 2³S pole taken out and added back in closed form. Also each state's exact large-k limit, A₂.
+  - **Tried steep basis functions for large k** (a trial outside any rule).
+  - Formed no integral over k and no QED number.
+- Found: (the identities hold to the 40 digits used; the other numbers are estimates)
+  - **The source is right.** (1) With the gradient in place of δj, the new code gives run 36's exact sources, to 10⁻³⁶. (2) Its ³S part matches run 5's 2³S code, which works the other way round, to 5 × 10⁻³⁷. (3) A sum rule ties the three kinds together: both sides are 419.055 952 156 682 298…, and all three kinds contribute (46, 130 and 243). Each check fails when a piece is broken on purpose: a wrong weight, a missing Breit term, a wrong derivative term or a wrong ³Dᵉ term (errors of 5.5 to 159).
+  - **The pole works for P_L2 too.** Taking out 2³S and adding its pole back gives the plain rows to 10⁻⁷⁶ or better. The pole's strength in P_L2 is 0.006 372 8, 0.006 370 3 and 0.006 371 5 at ω 4, 5 and 6.
+  - **The k = 0 check converges, unevenly.** At k = 0 the rows must equal a known number, 5.866 193 on the largest state. They miss it by 2 × 10⁻³, 1.4 × 10⁻⁴, 2.1 × 10⁻⁴ and −2.3 × 10⁻⁵ from ω 3 to ω 6.
+  - **Large k needs steep functions, much more than P(k) did.** At large k, k·P_L2 must approach A₂ ≈ 40.25 (40.259, 40.251 and 40.254 at ω 4 to 6). The bases built from the state's own exponents stop at 26 to 31. That gap, 9 to 14, compares with 0.02 to 0.05 for P(k) in run 36.
+  - **Steep functions are slow in this code.** A trial with run 36's steep set had printed nothing after 42 minutes, so I stopped it. Timing a few functions showed why: each steep function costs 16 to 66 s here, against 0.13 s for the others, because every new steep integral is a fresh high-precision quadrature.
+  - Tests: the fast set passed (1 272 passed, 6 skipped, in two shards, without the lead's test files; about 15 minutes beside this run's computations). The new `tests/test_w3c_2p_dj.py` (3 tests, 15 s) passed in full, and again after the last code change.
+  - No new claim: these are tools, checks and pointwise rows for the coming 2³P rule, not a value.
+  - My mistakes: (1) The slip at the start (above). (2) My first run of the ³S check crashed: flint's exact fractions cannot be multiplied by mpmath numbers. I converted first; no number had been formed. (3) When I renamed my stored functions to keep them apart from run 5's (both used the name `L1`), I missed four places, and the checks crashed once. Fixed; the rerun gave identical output. (4) I misjudged the cost of the steep trial (above).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: a faster δj source on steep functions, then steep sets for P_L2 chosen by the A₂ gap. Then P_L2's other large-k constants for a P state, then rule HE2P-E2 for E_L2(2³P), pushed before its rows. Then E_L1 (the double pole) and E_L3. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
