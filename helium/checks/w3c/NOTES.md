@@ -3617,3 +3617,38 @@ Code `he_d1_gap.py`, output `he_d1_gap_output.txt`, rows `he_el1_rows/d1_gap_hal
   The ±0.05 of the check through He⁺ bounds what the differences cannot see: a ψ-independent error of the formula. The rule
   must say which of the two enters its u. The rows' basis error, seen here as the offset between ψ, also sits in each
   ψ's own rows (about 10⁻⁶ in kP above 10⁴ on `half` at ω 7). Rule HE-E1 should test it on its ladders.
+
+## 44. Rule HE-E1: E_L1 of helium 2³S (run 33; fixed before any integral of helium rows over k, pushed before its rows)
+
+Written blind (section 0, run 33). When it was pushed, no row of its bases on its grid existed and no integral of helium
+rows over k had been formed. What preceded it: the matrices HB0, Qm and S of its largest basis, built but not used (no
+row); a smoke test of the row code on a 40-function basis (not a basis of the rule; nothing stored, no integral); He⁺'s
+exact rows (section 42). The rule in full, with every formula, is the docstring of `he_el1.py`; the rows are made by
+`he_el1_rows.py`. A change after its first application is a deviation, to be recorded with its reason. Everything it
+produces is an estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, its terms added linearly.
+
+- **Definition.** E_L1 = (2/3π) I1, I1 = ∫₀^∞ [kP_L1 − A₁ − B₁/√k − (C₁ ln k + D₁)/k θ(k − 1)] dk, θ at k = 1 (as rule
+  H-E1). kP_L1,N = k(T_A,N + T_Q,N + P_ver,N) from one solve per k, P_ver,N with ⟨P²⟩_N (section 39).
+- **Rows**, at G(12)'s 36 nodes (rules HE-E2 and HE-E3's grid, K = 10⁴) and k = 0, from one build of HB0, Qm, S on
+  `halfx` at ω 8 (N 1 066; every set's basis lies inside it): **x8**, ψ = S(7) on `halfx` ω 8, the value; **x7**, S(7)
+  on `halfx` ω 7 (N 976); **h7s7, h7s6, h7s5**, S(7), S(6), S(5) on `half` ω 7 (N 848). δψ_A on R(10; 8) + D5 for every ψ.
+  Solves: flint's approx solve at 320 bits, a certified one at P2's top node per set (section 38).
+- **Constants of each ψ** (its own): A₁ = A_A + A_Q on ψ and δψ_A; B₁(ψ), C₁(ψ) by section 42's forms; D₁ = D₁,pr + g,
+  with D₁,pr appendix A's D₁ in reading (a) (section 41) and g(S(7)) = 0.0085, the middle of section 43's +0.005 to
+  +0.012, and g(S(6)), g(S(5)) from section 43's measured differences (−0.029 254, +0.144 82).
+- **Estimator.** Q0 and Q12 on the grid; the tail beyond K by EFGHI, y = E + F ln k + (G + H ln k)/√k + I/k, on the 8
+  P2 nodes with k ≥ 300 (section 42's best form on He⁺; F is needed). Value I1* = I1[x8].
+- **u** (in I1): u_quad 10⁻⁶; u_basis = 2|I1[x8] − I1[x7]| (the ³Pᵒ basis's ω, the test of P_ver's basis error that
+  section 43 asked for); u_ladder = 2|I1[x7] − I1[h7s7]|; u_ω from the ω_ψ steps on `half` ω 7 as rule HE-E2 (amended);
+  u_tail, the larger change from two sub-windows plus U_CAL = 0.175 (twice EFGHI's error on He⁺'s exact rows, −0.0872,
+  `he_el1.py hep`, run before the push); u_BC, the change with the printed B₁ and C₁ on ψ's d₀ in place of section 42's;
+  u_D = |dI₁/dD₁| × 0.0615, the largest distance from the D₁ used (D₁,pr + 0.0085) to the ends of section 43's check
+  through He⁺ (−0.053 to +0.039 from D₁,pr), which holds g's own range. dI₁/dD₁ = −14.48 for any rows on this grid.
+- **Guards:** g1, |P_L1,N(0) − P_L1(0)| < 10⁻³ on the three S(7) sets; g2, every fit's rms < 1 in y; g3, certified
+  against approx solve to 10⁻⁴⁰; g4, |kP[x8] − kP[x7]| < 10⁻⁵ at every P2 node. If one fails, the value is exploratory.
+- **Assumptions, stated:** EFGHI's shape beyond K with He⁺'s error as its measure; section 42's B₁(ψ), C₁(ψ); section
+  43's g; δψ_A's response basis not varied (section 40: at most 1.6 × 10⁻⁹ in T_A's rows without D5).
+- **Not covered:** E_L of 2³S (the sum with E_L2 and E_L3, a later step); 2³P; the comparison (task step 6).
+- **Test:** `tests/test_w3c_el1_rule.py` (4 tests, 5 s): EFGHI's exact form and tail on synthetic rows, He⁺'s error and
+  U_CAL, the estimator's linear answers to the constants (section 42's, independent of the rows), and ψ's constants
+  against run 32's table (section 43).
