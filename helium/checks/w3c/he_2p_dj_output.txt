@@ -1,0 +1,18 @@
+# python helium/checks/w3c/he_2p_dj.py   (W3c run 37; 40 digits)
+(U) S : 27 channel functions, max |Xi : grad Phi - run 36's velocity source| = 6.74e-37 (largest entry 182.476)
+(U) Pe: 7 channel functions, max |Xi : grad Phi - run 36's velocity source| = 4.1e-37 (largest entry 119.836)
+(U) De: 13 channel functions, max |Xi : grad Phi - run 36's velocity source| = 9.4e-37 (largest entry 432.648)
+    (0.7 s)
+(K) ³S against he_pl2.a_vector (psi = chi_n, F = the 4 P functions, x rational): 10 channel functions, max |difference| = 5.33e-37 (largest entry 61.4179)  (5.3 s)
+(J) sum_L W_L d^T S^-1 l = 419.055952156682298185726599448
+    (5/4)<p1^2 + p2^2> + 2<1/r> = 419.055952156682298185726599448; difference 5.13e-36  (12.0 s)
+     S: 46.294599167921018549
+     Pe: 129.60813344862559485
+     De: 243.15321954013568479
+(J') the same with W_Pe = 1/3 (must fail): difference -43.2027  (0.6 s)
+
+# python helium/checks/w3c/he_2p_dj.py sabotage
+(S1) (J) difference = -5.54721
+(S2) (J) difference = -158.747
+(S3) (U) max |difference| = 39.8563
+(18.4 s)

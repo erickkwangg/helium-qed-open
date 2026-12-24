@@ -1,0 +1,6 @@
+# python helium/checks/w3c/he_2p_dj.py a2 2 3 4, then a2 5 6   (W3c run 37; 40 digits; A_2 of the shared 2³P state at each omega)
+omega 2: A_2 = -<delta_j . P>/N = 40.307103570659353213;  (J) on the state's own R Phi: difference / N = -1.83e-38  (46.6 s)
+omega 3: A_2 = -<delta_j . P>/N = 40.22944890486026305;  (J) on the state's own R Phi: difference / N = 4.28e-39  (29.9 s)
+omega 4: A_2 = -<delta_j . P>/N = 40.259306987911007513;  (J) on the state's own R Phi: difference / N = 4.18e-39  (65.4 s)
+omega 5: A_2 = -<delta_j . P>/N = 40.251298953999649899;  (J) on the state's own R Phi: difference / N = 2.93e-37  (204.1 s)
+omega 6: A_2 = -<delta_j . P>/N = 40.253716528222167235;  (J) on the state's own R Phi: difference / N = -2.09e-36  (68.4 s)

@@ -899,6 +899,31 @@ without `tests/test_w3_*.py` (file lists built without them, never printed), cou
 nonrelativistic P(k) of 2³P with the 2³S pole deflated (section 49). No QED number. Its transcript holds no number of the
 lead's, so later runs may read it.
 
+### Run 37 (2026-12-24, start 09:42 UTC): the same slip as runs 5 to 36, nothing of the lead's seen
+
+Run 37's first command was `date -u; cd …; git log --oneline | head -5 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 35 and 36 and their log lines (the session's own start-up context listed the
+same commits), and the names in the repository's root. Then `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`,
+`PREREGISTRATION.md` and `DEVIATIONS.md`, the last 8 headings of `JOURNAL.md` (`grep -n '^## ' | tail -8`, headings only;
+all W3c's, runs 29 to 36), and the journal by line range from 4440 to the end, which held W3c's own entries only (the end of
+run 31's and runs 32 to 36; run 1's rule allows entries by line range that are not titled W3). Then the names in this
+folder, this file's headings, its lines 1 to 62 (the head and section 0's run 1) and runs 35 and 36, the names in `tools/`,
+`print_entry.py`'s head, and `print_entry.py W3c` (W3c's entry only; saved to `/tmp`, then printed by line and character
+range); from there on the rule was kept. Also seen, all allowed: this file's sections 2 and 49, the line of section 39 on
+precision-blind caches, and `grep` lines of this file for "shard"; W3c's own `he_2p_channels.py` (lines 1 to 415),
+`he_2p_pk.py` (in full), `he_pl2.py` (in full), the head of `he_d2.py`, `he_pl1_ver.clear_value_caches`, the head of
+`tests/test_w3c_2p_channels.py`, lines 25 to 40 of `tests/test_w3c_he_d1.py` and a `grep` of `tests/test_w3c_*.py` for cache
+clearing; the shared `solver.Primitive` and a `grep` of `states.py` for its state fields; a `grep` of R3c's `pe.py` and `de.py`
+for `pe_set`, `de_set`, `CONTRACTIONS` and `PARTNER`; the head of `tools/test_shards.py`. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts,
+the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run
+without `tests/test_w3_*.py` (file lists built without them, never printed), counts only.
+
+**Decision for run 37.** Blind, like runs 5 to 11 and 14 to 36. It derives and codes the source of the current correction
+δj of 2³P in its three channels, checks it, and computes P_L2(k) of the shared 2³P states pointwise with the 2³S pole
+deflated, and the large-k constant A₂ of each state (section 50). No integral over k, no QED number. Its transcript holds
+no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -4080,3 +4105,52 @@ Code `he_2p_channels.py` (output `he_2p_channels_output.txt`) and `he_2p_pk.py` 
      kernel's integrals are not all rational: `he_pl2.py`'s quad_I, k3_exact and r2_exact handle them for 2³S. The ³S
      part can be checked against `he_pl2.py`'s a-vector by parts, as (I1) here.
   3. The pole: A/(k₀ − k) in closed form on [0, K] (section 48 (d)); in P_L2 its residue is W_S c c_D/N with c_D = sᵀb_D.
+
+## 50. Run 37: the δj source of 2³P in its three channels, P_L2(k) of 2³P pointwise with the 2³S pole deflated, and A₂ (blind; no integral over k, no QED number)
+
+Code `he_2p_dj.py` (outputs `he_2p_dj_output.txt`: the checks and the sabotage runs; `he_2p_dj_rows_output.txt`: the rows;
+`he_2p_dj_a2_output.txt`: A₂; `he_2p_dj_ladder_output.txt`: the steep trial). Test `tests/test_w3c_2p_dj.py` (3 tests, 15 s).
+No integral over k, no QED number, no rule, no published value compared. Every number below is quoted from those outputs.
+
+- **What P_L2 of 2³P needs.** δj = i[H⁽⁴⁾, R] = −iD with D^i = ½[∇₁^i∇₁² + ∇₂^i∇₂² − B^{ik}∇^k] (section 2), so for the
+  three Cartesian components j of the state, P_L2(k) = Σ_ij ⟨D^iΦ^j|(E − H − k)⁻¹|∇^iΦ^j⟩/N = Σ_L W_L d_Lᵀ[(E − k)S_L − H_L]⁻¹b_L/N,
+  with run 36's channels, weights and velocity sources b_L and the new d_L[n] = ⟨χ_n|(DΦ)_L⟩.
+- **One code for all three channels.** Each channel function enters as a tensor Ξ with ⟨χ_n|(X)_L⟩ = Σ_ij⟨Ξ^{ij}|X^{ij}⟩:
+  δ^{ij}χ (³S), (r1^i r2^j − r2^i r1^j)G (³Pᵉ, χ = (r1 × r2)G) and 2χ^{ij} (³Dᵉ). Tensors are δ^{ij}s₀ + Σ_ab r_a^i r_b^j s_ab.
+  The kinetic part is −⟨div₁Ξ|∇₁²Φ⟩ (exchange symmetry, then one step by parts); the Breit part −½∫[Ξ:T/r + τ·σ/r³] with
+  T = ∇Φ, τ = r·Ξ, σ = r·T, where τ·σ is written with r·r1 = (Dl + r²)/2 and r·r2 = (Dl − r²)/2 so that each term is
+  integrable (Dl²/r³, Dl/r, r, 1/r); the integrals are `he_pl2.py`'s, at its 40 digits. The derivation is in the docstring.
+- **Three checks, and each fails when a piece is broken on purpose.**
+  - (U) With ∇Φ in place of DΦ, the tensors give run 36's exact velocity sources: max differences 6.74 × 10⁻³⁷, 4.1 × 10⁻³⁷,
+    9.4 × 10⁻³⁷ (³S, ³Pᵉ, ³Dᵉ; entries up to 182, 120, 433). Halving the trace term of the ³Dᵉ kind-3 tensor gives 39.9 (S3).
+  - (K) ³S against run 5's 2³S code: ⟨χ|D·Φ⟩ = −⟨Dχ|Φ⟩ (D is anti-Hermitian), the right side from `he_pl2.a_vector` with
+    ψ = χ, which applies D to the scalar and takes the other step by parts. 10 channel functions, max difference 5.33 × 10⁻³⁷
+    (entries up to 61).
+  - (J) A sum rule over all three channels: Σ_L W_L d_Lᵀ S_L⁻¹ l_L = (5/4)⟨p1² + p2²⟩ + 2⟨1/r⟩ (summed over components)
+    for any real Φ whose length functions lie in the channel spans, since Σ_ij⟨D^iΦ^j|R^iΦ^j⟩ = ½⟨[[H⁽⁴⁾, R^i], R^i]⟩ and
+    the double commutator is (5/2)(p1² + p2²) + 4/r (`he_pl2.py`'s k = 0 guard of 2³S). On a rational P state at ω 1 both
+    sides are 419.055 952 156 682 298 185 7…, difference 5.13 × 10⁻³⁶; the channels give 46.3, 129.6 and 243.2, so each
+    matters. It fails with W_Pe = 1/3 (−43.2), with the τ·σ/r³ term left out (−5.55, S1) and with (∇₁·r1) = 2 in the
+    divergence (−158.7, S2; that branch serves ³Pᵉ and ³Dᵉ only, so (J) is what tests it). On the shared states' own R ⊗ Φ
+    (no basis at all) the same rule holds to 1.8 × 10⁻³⁸, 4.3 × 10⁻³⁹, 4.2 × 10⁻³⁹, 2.9 × 10⁻³⁷ and 2.1 × 10⁻³⁶ of N (ω 2 to 6).
+- **P_L2(k) of the shared 2³P states** (ω 3 to 6; channels as in run 36; x as 60-digit rationals, as `he_pl2.solve_psi`):
+  - the 2³S pole is deflated as for P(k) (section 49): −dᵀM⁻¹b = c c_D/(k₀ − k) − d_⊥ᵀy(k), so the residue of P_L2 is
+    A_D = W_S c c_D/N. Deflated plus pole equals the plain solves to 10⁻⁷⁶ or better at every k (check a); A_D read off
+    plain solves at k₀ ∓ 10⁻³⁰ agrees to 3.5 × 10⁻⁶² or better (check b);
+  - A_D = 0.006 319 38, 0.006 372 84, 0.006 370 26, 0.006 371 54 at ω 3, 4, 5, 6 (P(k)'s A: 0.011 409, 0.011 360, 0.011 346,
+    0.011 340);
+  - the k = 0 guard (5/4)⟨p1² + p2²⟩/N + 2⟨1/r⟩/N = 5.866 234, 5.866 201, 5.866 194, 5.866 193 3; the mixed form equals it
+    to 6 × 10⁻³⁹, 4 × 10⁻³⁹, 3 × 10⁻³⁷, 2 × 10⁻³⁶ (exact by (J)), the solve misses it by 2.09 × 10⁻³, 1.38 × 10⁻⁴, 2.10 × 10⁻⁴
+    and −2.32 × 10⁻⁵ (the state's residual; not monotonic, unlike P(k)'s guard in section 49);
+  - k P_L2(k) at k = 10⁴: 25.868, 28.089, 29.773, 31.088, against each basis's limit −Σ_L W_L dᵀS⁻¹b/N = 25.891, 28.123,
+    29.818, 31.144 (³Dᵉ gives more than half of it).
+- **A₂ and how much the channel bases miss.** A₂ = lim k P_L2 on a complete basis = −Σ_ij⟨D^iΦ^j|∇^iΦ^j⟩/N = −⟨δj·P⟩/N
+  (`he_d2.py`'s A₂(ψ) for 2³S, the variational state's own value, which the rows tend to), from `d_entry` with the state's
+  own T = ∇Φ in place of a channel tensor: 40.307 1, 40.229 4, 40.259 3, 40.251 3 and 40.253 7 at ω 2 to 6; the steps
+  alternate and shrink (−0.077 65, +0.029 86, −0.008 01, +0.002 42). The bases with the state's own exponents reach 25.89,
+  28.12, 29.82 and 31.14 of it (ω 3 to 6): gaps of 14.34, 12.14, 10.43 and 9.11, far larger than P(k)'s (⟨P²⟩ gap 0.02 to
+  0.05), since D weights high momenta. Steep functions must carry it (LADDER).
+- **For rule HE2P-E2, next.** (1) Steep ladders chosen by the A₂ gap and by k P_L2(k) up to 10⁶, as for 2³S (sections 15,
+  18 and 23). (2) The large-k constants of 2³P: A₂(Φ) here; B₂, C₂ and D₂ for a P state (YPP18 appendix B, with the
+  component average) and the state's own D₂, as `he_own_d.py` did for 2³S. (3) The pole: A_D/(k₀ − k) in closed form on
+  [0, K] (section 48), A_D from each rule's own bases.
