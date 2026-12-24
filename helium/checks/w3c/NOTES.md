@@ -1161,6 +1161,40 @@ W3c run that started 2026-12-24 14:47 UTC). Later runs that keep the blind rule 
 entries hold none of the lead's numbers. Lesson, the third time for this slip (runs 12, 40, 43): never search the task
 list; `python3 helium/checks/w3c/print_entry.py W3c` must come before anything that reads `helium/TASKS.md`.
 
+### Run 44 (2026-12-24, start 15:24 UTC): the same slip as runs 5 to 39, and a heading list of the task file by `grep`; nothing of the lead's seen
+
+Run 44's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only
+W3c's own record: the commits of W3c's runs 39 to 43 and their log lines (the session's own start-up context listed the
+same commits), and the names in the repository's root. Then `ls tools helium` (the names in `tools/` and the directory
+names in `helium/`, `w3` among them; nothing inside `helium/w3/` was listed). Then `grep -n "^#" helium/TASKS.md`, a search
+of the task file, against run 43's lesson; its pattern matches headings only (the blind rule's own heading list is
+`grep -n '^### '`; `^#` adds the file's `#` and `##` lines), and it printed only headings: task IDs and titles, W3's and
+W3b's among them, no line of any entry. Then W3c's entry by its line range from that list, 1177 to 1184 (W3b's heading is
+1185): once through the tool, which saved the 104 KB output under the session's own folder outside the repository and showed
+its first 2 KB (the start of W3c's status line), then the lengths of its lines, then its lines 1179 and 1181 to 1184, then
+its notes (line 1180) and its status (line 1178) in pieces. `print_entry.py` was not run. Then the journal's last 6
+headings (`grep -n '^## ' | tail -6`, headings only; all W3c's, runs 38 to 43) and W3c's run 43 entry by line range (4677
+to 4694). Also seen, all allowed: this file's headings, lines 1 to 8, section 0's runs 37, 39 and 43 (its end), and section
+55; W3c's own `he_2p_own_d.py` (docstring, `tensors` to `d_own_p`, `model_state` to the end), `he_2p_b2.py` (docstring to
+`main`, `parse_trials`, `a2_of`), `he_2p_dj.py` (`state_functions`, `rows`, the `__main__` block, a `grep` for `KS`),
+`he_own_d.py` (`fp_integral`, `d_own_of`, `t_nodes`, `r_nodes`, `prepare`, `fp_region`'s head), the docstring of
+`he_d2.py`, a `grep` of `he_2p_pk.py` (`Channels`, `kval`), `he_2p_fastmat.py` and W3c's `*.py` for `approx` and
+`algorithm`, `he_2p_b2_output.txt`, `he_2p_dj_a2_output.txt` and the command lines of `he_2p_dj_steep_output.txt`; the
+shared `helium/wavefunctions/` names and `quadrature.py` (its functions list and lines 160 to 282); the head of
+`tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (file lists built without
+them, never printed), counts only. Late in the run, to confirm that only W3c's lines of the task file had changed, I ran
+`git diff -U0 helium/TASKS.md | grep '^@@'`: it printed the two hunk headers (lines 1178 and 1180, W3c's status and notes)
+with git's context text, the same line for both, `Conventions for all six tasks (they follow R3's and R3c's practice):`
+(a line of the file above W3's heading, by its wording the shared conventions of the mα⁷ tasks); no number.
+
+**Decision for run 44.** Blind, like runs 5 to 11, 14 to 39: nothing of the lead's was seen. It computes each shared 2³P
+state's own A₂, B, C and D of P_L2 (ω 2 to 8), reads the stored steep-ladder rows of the shared states with them, and runs
+a trial of the shared ω 6 state with steep functions of degree 5 (section 57). No integral over k, no QED number. Its
+transcript holds no number of the lead's, so later runs may read it. Lesson, as run 43 wrote: `print_entry.py W3c` first;
+list the task file's headings only through the rule's own `grep -n '^### '`, never with a wider pattern.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -4875,3 +4909,108 @@ integral over k, no QED number, no rule, no published value.
   unchanged.
 - **For the blind run.** The ω 6 and ω 7 ladder trials of section 55's plan now fit the cloud sandbox; the matrices are
   exactly those of R3c's builds, so nothing stored changes, and no earlier output needs to be redone.
+
+## 57. Run 44: the shared 2³P states' own A₂, B, C and D of P_L2, YPP18's printed D₂ on the same states, and a trial of the ω 6 state with steep functions of degree 5 (blind; no integral over k, no QED number)
+
+Run 44 was blind to the lead (section 0). Code `he_2p_own_d_shared.py` (the shared states' own constants, a fine-grid check,
+the reading of stored rows, and a faster trial driver) and `he_2p_d2.py` (YPP18 appendix B's printed D₂ with the component
+average); outputs `he_2p_own_d_shared_output.txt`, `he_2p_d2_output.txt`, `he_2p_own_d_shared_trial_output.txt` (trials),
+`he_2p_own_d_shared_reading_output.txt` (readings); the constants as strings in `he_2p_own_d_shared.json` (run 41's
+proposal); tests `tests/test_w3c_2p_own_d_shared.py` and `tests/test_w3c_2p_d2.py` (fast). Numbers are quoted from those
+outputs. Everything here is an estimate (double-precision quadrature, finite bases); nothing is proved. No integral over k,
+no QED number, no rule, no published value.
+
+- **Each shared state's own constants** (section 55's route, `he_2p_own_d.d_own_p` unchanged, run on the shared solver's
+  2³P state at each ω, 60-digit rational vector, E its eigenvalue). A₂ and D in a.u. of P_L2's expansion
+  k P_L2 = A₂ + B/√k + (C ln k + D)/k + …; B = B₂(1 + ρ) and C = C₂(1 + ρ) with section 52's ρ.
+
+  | ω | N_P | A₂ | B | C | FP/N | D(Φ) | step in D |
+  |---|---|---|---|---|---|---|---|
+  | 2 | 20 | 40.307 103 571 | −179.411 127 | 126.862 824 | 67.107 785 | −50.241 623 | |
+  | 3 | 40 | 40.229 448 905 | −178.603 430 | 126.291 697 | 65.288 603 | −51.532 507 | −1.291 |
+  | 4 | 70 | 40.259 306 988 | −179.090 840 | 126.636 348 | 67.504 605 | −49.635 310 | +1.897 |
+  | 5 | 112 | 40.251 298 954 | −178.931 384 | 126.523 595 | 66.448 805 | −50.586 813 | −0.952 |
+  | 6 | 168 | 40.253 716 528 | −178.989 894 | 126.564 968 | 66.951 923 | −50.121 964 | +0.465 |
+  | 7 | 240 | 40.252 897 893 | −178.967 308 | 126.548 997 | 66.713 248 | −50.345 867 | −0.224 |
+  | 8 | 330 | 40.253 251 529 | −178.978 349 | 126.556 804 | 66.846 622 | −50.219 714 | +0.126 |
+
+  - Checks, every ω: A₂ against run 37's he_2p_dj route (ω 2 to 6) to 4.3 × 10⁻¹⁴ or better (ω 6: 5.6 × 10⁻¹²); C against
+    he_2p_b2's exact C₂(1 + ρ) to 5.7 × 10⁻¹⁴ (ω 2 to 5), 2 × 10⁻¹³, 7 × 10⁻¹² and 2.2 × 10⁻⁹ (ω 6, 7, 8); ⟨Φ|R⟩/N ≤ 1.1 ×
+    10⁻¹⁵ up to ω 5 and 3.2 × 10⁻¹¹ at ω 8; the halves r₁ < r₂ and r₂ < r₁ agree to 10⁻¹¹ relative or better; the singular
+    coefficients against −4πS and 4πZS to 10⁻⁹ or better. The checks lose digits as ω grows (double-precision sums over up to
+    26 685 monomials), but stay far below what the rule needs (D to about 10⁻²).
+  - Quadrature: a finer grid (24 nodes per panel instead of 16, panel depths 6 and 10 instead of 4 and 8) moves D by
+    9.4 × 10⁻¹¹, −2.3 × 10⁻¹⁰ and 1.1 × 10⁻⁹ at ω 3, 5, 7.
+  - Cost: 8 s at ω 3; at ω 8, 35 s for the state, 153 s to build the contraction (26 685 monomials) and 10 s of quadrature.
+  - D(Φ) alternates in ω with steps shrinking by a factor of about 0.5 (ratios −0.50, −0.49, −0.48, −0.56 from ω 4 on), as
+    2³S's D(ψ) did (section 17). A geometric reading of ω 6, 7, 8 puts the limit near −50.265 (a reading, not part of any
+    rule). The rule must subtract each state's own D(Φ), not a limit: on a given state the rows tend to D(Φ).
+- **YPP18's printed D₂ on the same states** (`he_2p_d2.py`; he_d2.py's transcription of appendix B, its operators all
+  scalars, so the component average; δ terms exact from g = φ̃(0, r₂, r₂): ⟨4πδ³(r₁)⟩ = 16 m₄(g, g)/N_b, ⟨4πδ³(r₁)/r₂⟩ =
+  16 m₃(g, g)/N_b, ⟨4πδ³(r₁)p₂²⟩ = 16[3m₂(g, g) + 2m₃(g, g′) + m₄(g′, g′)]/N_b, since Σⱼ|∇₂(r₂ʲg)|² = 3g² + 2r₂gg′ + r₂²g′²;
+  ⟨X₁⟩ by he_own_d's finite-part quadrature with ⟨r₁⁻³⟩_reg = (FP + γ_E K)/N; Q62 and Q18 by H3's quadrature, n = 16).
+  - **Exact check (S):** on the non-interacting 1s(Z)2p(Z) determinant with the e-e terms dropped (Q62, Q18, the −1 of
+    3Z − 1, ⟨r₁⁻²r⁻¹⟩), the code gives D(1s) + D(2p) = Z⁶(9 − 10 ln 2 − 4 ln Z) − Z⁶/48 to 1.3 × 10⁻¹⁵ (Z = 1) and 7.1 ×
+    10⁻¹⁵ (Z = 2), and ⟨r₁⁻³⟩_reg = ½(−4Z³ ln 2Z + Z³/24) to 4 × 10⁻¹⁶; K/N equals d₀ and the gradient terms have no
+    singular part. D(1s) is run 1's value and −Z⁶/48 is run 42's D(2p) from P_L2's own large-k form (SymPy); the printed
+    formula's own one-electron 2p value, ⟨X₁⟩ of hydrogenic 2p (no δ term there), is −Z⁶/48 in SymPy too (`x1_2p_sympy`),
+    and the regularized ⟨r₁⁻³⟩ target is SymPy's (`r3_sympy`, through E₁). So the printed formula holds for a p electron,
+    without e-e terms.
+  - On the helium states, d₀ equals half of he_2p_b2's d exactly (rationals) and K/N − d₀ = 0 to 10⁻¹⁴:
+
+  | ω | D₂ (printed formula) | step | D(Φ) − D₂ |
+  |---|---|---|---|
+  | 2 | −50.466 964 | | +0.225 |
+  | 3 | −50.107 772 | +0.359 | −1.425 |
+  | 4 | −50.302 354 | −0.195 | +0.667 |
+  | 5 | −50.245 911 | +0.056 | −0.341 |
+  | 6 | −50.265 052 | −0.019 | +0.143 |
+  | 7 | −50.258 200 | +0.007 | −0.088 |
+
+  - D₂ settles fast (steps shrink by about 0.35 per ω, toward about −50.260), D(Φ) slowly (about 0.5), and their gap
+    alternates and shrinks by about half per step, as ψ's residual should (the formula assumes Hψ = Eψ; on 2³S the gap was
+    12.9, −1.9, 0.38 at ω 3, 4, 5, section 17). So the printed D₂ with the component average is supported for 2³P to about
+    0.01 (2 × 10⁻⁴ relative; an estimate from the two limits, −50.260 and −50.265), including its e-e terms, which only the
+    helium states test. This is a check of a printed formula against our own route, not a comparison with W3 or with a
+    published value of E_L.
+- **Stored rows read with each state's own constants** (`he_2p_own_d_shared.py reading`): y(k) = √k [D_eff(k) − D(Φ)],
+  D_eff = k(kP − A₂ − B/√k) − C ln k, A₂ as stored with the rows (run 37's). Where a basis follows P_L2, y is the next terms,
+  E + F ln k.
+
+  | trial (ladder of κ, degree ≤ ω − 1) | y(100) | y(316) | y(1 000) | y(3 162) | y(10⁴) |
+  |---|---|---|---|---|---|
+  | ω 3, ratio 4 (run 38) | 209.9 | | −1 102.6 | | −56 114 |
+  | ω 3, ratio 2 (run 38) | 229.0 | | 71.4 | | −5 392 |
+  | ω 3, half ladder (run 39) | 230.0 | | 101.9 | | −4 032 |
+  | ω 4, ratio 4 (run 38) | 213.5 | | −462.1 | | −30 716 |
+  | ω 4, ratio 2 (run 38) | 221.9 | | 178.7 | | −497.6 |
+  | ω 5, ratio 4 (run 38) | 224.0 | | −189.9 | | −20 342 |
+  | **ω 5, ratio 2 (run 44)** | **227.5** | **213.9** | **194.5** | **147.2** | **−115.8** |
+  | **ω 6, ratio 2 (run 44)** | **224.7** | **210.6** | **193.0** | **161.4** | **20.1** |
+
+  - The new trial (`he_2p_own_d_shared.py trial 6 …`: run 38's ratio-2 ladder κ = 10 to 2 560, steep functions of degree
+    5; channel sizes S 595, Pe 494, De 1 366; 12 minutes with three other jobs on the machine; guards: pole residue from
+    plain solves 2.8 × 10⁻⁶², the (a) identity 10⁻⁷⁵ or better, the mixed k = 0 form 9.9 × 10⁻³⁷; basis-limit gap A₂ −
+    40.232 775 = 0.0209): k P_L2 = 27.906 754, 32.368 934, 35.423 821, 37.378 268, 38.575 396 and 39.701 468 at k = 10², 316,
+    10³, 3 162, 10⁴ and 10⁵. From k = 100 to 1 000, y falls by 13.8 per unit of ln k (224.7 to 193.0), as on the model
+    (13.8, section 55) and on 2³S (F = −10 to −15, section 17), so the rows meet D(Φ) with 2³S-like next terms; three-point
+    fits with D free give −50.70 (k = 100 to 1 000) and −51.42 (316 to 3 162), 0.58 and 1.30 below D(Φ) = −50.12. Above
+    about 3 × 10³ the rows bend down (y(10⁴) = 20, far below the trend), as every trial did.
+  - The same ladder on the ω 5 state (degree 4; S 458, Pe 378, De 1 054; 5 minutes; basis-limit gap 0.0279): k P_L2 =
+    27.906 397, 32.368 155, 35.422 551, 37.376 558, 38.573 343, 39.698 916 at the same k; three-point D −51.52 (k = 100 to
+    1 000) against D(Φ) = −50.59. With the ratio-2 rows of ω 4 (run 38), y(10⁴) goes −497.6, −115.8, 20.1 for degrees 3, 4,
+    5, steps shrinking by 0.36: the rows converge in the degree there, as on the model (section 55, 0.41 to 0.43), and a
+    geometric reading puts y(10⁴) near 95 (y(3 162) near 170). Below 10³ the three states' y differ by a few units in an
+    alternating way (y(100) = 221.9, 227.5, 224.7), so the next terms E + F ln k depend on the state a little, as D does.
+  - The trial driver differs from he_2p_dj.rows in two ways, both for speed: the ³Pᵉ and ³Dᵉ solves are done once per k
+    (rows did each twice; the (a) identity then tests the ³S channel alone, where the pole lives), and every solve is FLINT's
+    approximate one (no error bounds; run 43 found it equal to the certified solve to 10⁻⁹⁶ in k P_L2 on the model at ω 6).
+    The radii printed with these rows are those of the inputs only. A rule that uses such rows must say so, or use the
+    certified solve (about 6 times slower).
+- **For rule HE2P-E2** (readings, not decisions; the rule is for a later blind run, pushed before its rows):
+  subtract each state's own A₂ (stored), B = B₂(1 + ρ), C = C(Φ) and D(Φ) (`he_2p_own_d_shared.json`); the rows follow P_L2
+  on degree-5 ladders only to about k = 3 × 10³, so either the integral below K is cut near 10³ and the part above it comes
+  from A₂ to D(Φ) plus (E + F ln k)/k^(3/2) fitted on rows below K (with an allowance for the curvature y shows between
+  100 and 1 000), or the rows are extrapolated in the degree (ω 7 and ω 8 trials). An error δ in k P_L2 between 10³ and 10⁴
+  moves I₂ by about 9 000 δ (section 52), so the ω 6 rows' bend at 10⁴ (δ ≈ 1.2 × 10⁻⁴ there) matters at the 1 level in I₂
+  if those rows are used as they are.
