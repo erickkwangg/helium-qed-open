@@ -4673,3 +4673,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: the own D and YPP18's D₂ on the shared 2³P states; ladder trials with steep functions of degree 5 or more, read with the own D; then rule HE2P-E2 for E_L2(2³P), pushed before its rows. For the owner: whether the listings of runs 13, 41 and 42 count as exposure. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 15:23 UTC — W3c Blind check of W3 (run 43)
+- Did: Run 43 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (ac9a99c), so nothing to fix.
+  - **Not blind this run: the same breach as runs 12 and 40.** Before printing W3c's entry with its helper script, I searched the task list for "W3c". The tool showed the first 2 KB of the lead's (W3's) status line: its final values for 2³S, its E_L2 for 2³P with the published value, three of its 2³P constants and its method in outline. `helium/checks/w3c/NOTES.md` section 0 lists what was seen, by kind, with no number.
+  - **So, as in runs 1, 2, 12 and 40, this run formed no helium number**: no rows, constants or matrices of a 2³P state, no rule, no comparison. W3c's 2³S values were pushed in earlier runs and are untouched.
+  - **Sped up the slowest step of the 2³P work, and checked it exactly** (`he_2p_fastmat.py`). The coming 2³P trials need large exact matrices for three groups ("channels") of intermediate states. Run 42's richest trial spent 21 of its 34 minutes building them. The old code (from task R3c) repeated the same work for every pair of basis functions. The new code groups that work into blocks and lets the FLINT library multiply exact rational matrices in C. It is now the default for every W3c 2³P script; the old builder stays available.
+  - Checked and timed only on model bases that are not helium's.
+- Found:
+  - **Identical matrices.** On every model basis tried (up to 718 functions), the new matrices equal the old ones entry by entry, as exact fractions, and both are exactly symmetric. A test confirms that a formula broken on purpose is caught. The source matrices built the same way are identical too.
+  - **Much faster.** The largest channel builds 8 to 12 times faster (254.8 s down to 21.4 s at ω 4), the next one 3 to 4 times faster. At ω 6 the whole build takes about a minute and a half instead of about 21 minutes.
+  - **End to end.** Run 42's ω 6 trial of the model state, rerun with the new code, printed the same rows, digit for digit and with the same error bounds. Its matrix stage took 88 s instead of 1 262 s, and the whole trial 22 minutes instead of 34, with other jobs sharing the machine.
+  - **The next cost is the solves**: about 94 s per photon energy at ω 6 in run 42. On the same model, FLINT's approximate solve, which gives no error bounds, was about 6 times faster and agreed to 10⁻⁹⁶. Whether a rule may give up the bounds is for a blind run to decide, so the default is unchanged.
+  - Tests: the fast set passed (1 299 passed, 6 skipped, without the lead's test files; three shards, 12 to 14 minutes each beside the trials). The W3c 2³P test files whose code path changed passed in full, slow ones included (39 tests, 2 min 16 s), and the new `tests/test_w3c_2p_fastmat.py` (6 tests, under 10 s) passed.
+  - No new claim: no value was formed.
+  - My mistakes: the breach, the third time for this slip (runs 12, 40, 43). I searched the task list for W3c's entry instead of first printing it with `print_entry.py`.
+  - Proposal for the owner (repeated from runs 40 and 42): the run's instructions, or `tools/agent_preflight.py`, could print W3c's entry and its blind rule before anything else.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: each shared 2³P state's own D and YPP18's D₂; ladder trials with steep functions of degree 5 and 6 on the shared states (now mostly solve time), read with the own D; then rule HE2P-E2 for E_L2(2³P), pushed before its rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
