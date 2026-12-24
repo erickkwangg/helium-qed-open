@@ -989,6 +989,53 @@ run 38 entry, nothing else.
 the shared 2³P states, reads run 38's steep-ladder rows against them, and runs a half-ladder (ratio about √2) trial on ω 3
 (section 52). No integral over k, no QED number. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 40 (2026-12-24, start 12:17 UTC): one breach at the start, the same as run 12's, and what follows from it
+
+Run 40's first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 39. It printed only W3c's own record: the
+   commits of W3c's runs 35 to 39 and their log lines (the session's start-up context listed the last five of them), and
+   the names in the repository's root.
+2. `ls tools helium` and `git log -1 --format=%H`: the names in `tools/` and the folder names in `helium/`, and one hash.
+3. **`grep -n "W3c" helium/TASKS.md | head -30`**, meant to find W3c's entry: the breach. It is the command of run 2's breach
+   2 and of run 12's breach, which run 1's rule forbids. Its output was too long for the tool, which saved it to a file
+   outside the repository and showed its first 2 KB: the start of W3's status line. As far as I can tell from run 12's
+   description, it is the same 2 KB that run 12 saw. What it holds, by kind (no number of theirs is repeated here): the
+   lead's final values with u of E_L2, E_L3, E_L1 and E_L of 2³S, with its rule names; how far its two precision targets
+   are met; how closely its own response confirms two large-k constants it shares with the paper's formulas, and what
+   that is worth in E_L; its E_L minus the He⁺ value for 2³S with u; three large-k constants of 2³P with u (one of P_L2's,
+   two of P_L3's), and that they agree with YPP18 Table 1, and which of P_L1's it then lacked; its method for 2³P in
+   outline (a production driver, a principal value for the low integral, a basis study over the size of the 2³P state
+   with the steps it found, the size its rule would take and the u it expected); and its E_L2 of 2³P with u, the
+   published value it was compared with, and the verdict. The saved file was not opened.
+
+Then the heading list of `helium/TASKS.md` (headings only), W3c's entry by its line range from that list (1177 to 1184,
+W3b's heading at 1185; each line cut at 6 000 characters), and `print_entry.py W3c` (saved to `/tmp`, then printed by line
+and character range); from there on the rule was kept. Also seen, all allowed: this file's section 0 for runs 1, 12, 13 and
+39, section 52 and lines of section 14; the last six headings of `JOURNAL.md` (all W3c's) and W3c's run 39 entry by line
+range; W3c's own code (`he_2p_dj.py`: docstring, `state_functions` to `set_state`, `d_entry`, `rows`, `a2_exact`; `he_2p_pk.py`;
+`he_2p_channels.py`: `channel_basis`, `channel_matrices`, `source_matrix`, `p_norm_matrix`, `p_basis_of`, `chan_for`;
+`he_2p_b2.py`: `norm_n`, `constants`), `tests/test_w3c_2p_b2.py`, and W3c's own `he_2p_dj_steep_output.txt` (command lines
+and run 38's ω 4 ratio-2 rows); the shared `pstate.py` (function list, `build_matrices_p`) and the 2³P line of `states.py`.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries (beyond the breach), W3's journal entries, `CLAIMS.md`
+(this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 40, as for runs 1, 2 and 12.** This session has seen the lead's final 2³S values and the lead's E_L2 of
+2³P with the published value. W3c's 2³S values were pushed before this run (claims P-173 to P-176) and are not touched here.
+For 2³P any helium number this run made could be steered, if only through choices of basis, fit or rule, toward numbers it
+has seen. So run 40 forms **no helium number at all** (no rows of the 2³P state, no constant of it, no value of any part of
+E_L), writes no rule, and compares nothing with W3 or with a published value. It does one model check, on product states
+that are not helium's (section 53): whether the large-k B of P_L2 follows a P state's own s-wave cusp. Nothing seen bears on
+it: the lead's numbers are of the helium states, and the check's targets are exact rationals of the products. Whether a run
+with this exposure should do even that is the owner's to judge; each trial takes 7 to 11 minutes, so any later run can redo
+it. **For later W3c runs:** do not read the transcript of W3c run 40 (the W3c run that started 2026-12-24 12:17 UTC). Later
+runs that keep the blind rule stay blind: this file and W3c's journal entries hold none of the lead's numbers. Lesson, the
+same as run 12's: the breach came from searching for W3c's entry instead of printing it. CLAUDE.md's first step ("read
+helium/TASKS.md") pulls a new session toward a search of the task list before it has read the blind rule; the run's
+instructions or `tools/agent_preflight.py` could print W3c's entry and its rule first (a proposal for the owner, in the
+journal).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -4399,3 +4446,66 @@ are quoted from those outputs.
   did for 2³S. (2) A check that B(ψ) = B₂(1 + ρ) holds for a P state, on rows of a product state with a wrong 1s cusp. (3)
   The ladder: ratio 2 or denser at ω ≥ 4, chosen with (1) in hand. (4) Then the rule, pushed before its rows, with the pole
   A_D/(k₀ − k) in closed form on [0, K] (section 48).
+
+## 53. Run 40: the large-k B of P_L2 follows a P state's own s-wave cusp, B = B₂(1 + ρ), on rows of model states (products and sums of two products; no helium number)
+
+Run 40 was exposed at its start (section 0), so it formed no helium number. It checked, on model P states that are not
+helium's, the law that section 52 carries to 2³P from one electron (section 14) and from 2³S (sections 15 and 23): the
+coefficient B of k^(−1/2) in k P_L2(k) is the state's own B₂(1 + ρ), not YPP18's B₂, with ρ = m(h, h)/(Z²m(g, g)) − 1
+(section 52). Code `he_2p_prod_b.py` (formulas in its docstring); output `he_2p_prod_b_output.txt` (the k = 0 guard, then the
+trials) and `he_2p_prod_b_reading_output.txt` (`reread`: the fits below); test `tests/test_w3c_2p_prod_b.py` (5 tests, 4 s).
+No integral over k, no QED number, no rule, no published value. Numbers are quoted from those outputs.
+
+- **The model.** Φʲ = Σ_t x_t[r₁ʲe^(−a_t r₁ − b_t r₂) − (1 ↔ 2)]: a 2p-like orbital times a 1s-like one, triplet, no
+  correlation; helium's Hamiltonian (Z = 2, 1/r₁₂ included), so these are not eigenstates. E = ⟨H⟩ exactly (pstate.py; the
+  test checks it against SymPy's ε_s + ε_p + J − K with K = G¹/3); E enters k P_L2 first at order 1/k. For one product g ∝ e^(−a r₂),
+  h = −b g, so c = b and ρ = b²/Z² − 1 = (c/Z)² − 1 exactly (run 39's test). Rows as `he_2p_dj.rows` makes them for the shared
+  state (plain solves; no pole matters at k ≥ 100): channels `chan_for(4, the terms' pairs)` plus the ratio-2 steep ladder
+  κ = 10 to 2560 that section 52 found best on ω 4, with partners named per trial; A₂ = −⟨δj·P⟩/N from the state's own
+  gradient (`a2_exact`'s route); B₂, C₂, ρ from `he_2p_b2.constants`.
+- **Guard.** The k = 0 identity (J) of `he_2p_dj.py` on all five model states, on the regular channel bases of ω 2 and 3:
+  difference 3.0 × 10⁻³⁸ or better (`guard`; the δj source of these states in all three channels).
+- **Products** (a = 3/5; partners (3/5, b); channel sizes S 300, Pe 251, De 718; 6 to 8 minutes each, three in parallel).
+  B from k P_L2 − A₂ − C ln k/k = B/√k + D/k + F/k^(3/2) on three k at a time (C = C₂(1 + ρ)); the two lowest windows
+  (k = 100 to 1 000 and 316 to 3 162):
+
+  | b | ρ | B₂ | B₂(1 + ρ) | A₂ − basis limit | B − B₂(1 + ρ) | (B − B₂)/(B₂ρ) | n in B = B₂(c/Z)ⁿ |
+  |---|---|---|---|---|---|---|---|
+  | 2 | 0 | −181.019 336 | −181.019 336 | 0.0485 | −0.045, −0.131 | (B/B₂ − 1 = 2.5 × 10⁻⁴, 7.2 × 10⁻⁴) | |
+  | 3/2 | −7/16 | −76.367 532 | −42.956 737 | 0.0309 | −0.126, −0.193 | 0.996 22, 0.994 21 | 1.990, 1.984 |
+  | 5/2 | 9/16 | −353.553 391 | −552.427 173 | 0.0769 | +0.752, +0.105 | 0.996 22, 0.999 47 | 1.994, 1.999 |
+
+  - B₂ alone would give a ratio 0, and a law linear in the cusp (B = B₂c/Z) 1/(1 + c/Z) = 0.5714 and 0.4444: both are far
+    off. The rows give B = B₂(1 + ρ) to about 0.6 % of B₂ρ on these two windows, and the power of the cusp as 2 to within
+    0.016.
+  - In the higher windows the fits drift by the same amount on all three states (B − B₂(1 + ρ) = −0.29, −0.37, −0.21 at
+    k = 10³ to 10⁴; −1.57, −1.65, −1.45 at 10⁴ to 10⁵), the control included, so that drift is the ladder's (as on the
+    shared states, section 52), not the cusp law.
+  - D_eff(k) = k(k P_L2 − A₂ − B/√k) − C ln k at k = 10², 10³, 10⁴: with (B, C) = (B₂, C₂)(1 + ρ), b = 2: −28.93, −46.79,
+    −64.84; b = 3/2: −21.89, −31.19, −50.83; b = 5/2: 106.88, 126.93, 133.83 (each moves by less than 40 from 10² to 10⁴,
+    as the control does). With B₂ and C₂ alone, b = 3/2: 203.4, 862.2, 3 072.7; b = 5/2: −1 234, −5 191, −18 458, growing
+    like (ΔB)√k.
+- **Sums of two products: section 52's ρ, not the square of the mean cusp.** For one product ρ = (c/Z)² − 1, so the products
+  cannot tell ρ = m(h, h)/(Z²m(g, g)) − 1 from (c/Z)² − 1 with c = −m(g, h)/m(g, g). With two terms whose p exponents differ,
+  h/g varies with r₂ and the two differ. Φ = [a, b] = [3/5, 3/2] plus λ[2, 5/2]; partners (3/5, 2); channel sizes S 384,
+  Pe 286, De 788; 11 minutes each, two in parallel. Fits as above; with C = C₂(1 + ρ) unless marked:
+
+  | λ | ρ | (c/Z)² − 1 | B₂(1 + ρ) | B₂(c/Z)² | B (k = 100 to 1 000) | (B − B₂)/(B₂ρ) | (B − B₂)/(B₂((c/Z)² − 1)), C = C₂(c/Z)² |
+  |---|---|---|---|---|---|---|---|
+  | 10 | −0.196 762 | −0.214 788 | −82.932 887 | −81.071 701 | −82.961 896 | 0.998 57, 0.998 95 | 0.917 93, 0.916 89 |
+  | 20 | 0.020 248 | −0.004 976 | −140.028 797 | −136.566 684 | −140.065 523 | 1.013 2, 1.014 4 | −3.931 7, −4.019 9 |
+
+  - Under (c/Z)² − 1 the last column would be 1. It is 0.92 where the two forms differ by 9 % (λ = 10) and −4 where they
+    differ in sign (λ = 20). Under ρ the ratio is 1 to 0.15 % and 1.4 %; in absolute terms B − B₂(1 + ρ) = −0.029 and
+    −0.037 on the lowest window, the size of the control's −0.045.
+  - D_eff at k = 10², 10³, 10⁴: λ = 20 with ρ −25.75, −41.93, −50.49; with (c/Z)² −49.10, −134.50, −374.15; with B₂ and C₂
+    alone −44.49, −116.23, −310.30. λ = 10 with ρ −23.58, −34.71, −40.00; with (c/Z)² −36.13, −84.48, −214.00.
+  - So B follows the squared cusp averaged over the other electron's position, m(h, h): section 52's ρ, the form section
+    14 conjectured for 2³S. For the shared states ρ is about 2(c/Z − 1) (section 52), so the two forms differ there only at
+    second order in the cusp's error; the rule takes ρ as defined.
+- **For rule HE2P-E2.** Subtract B = B₂(1 + ρ) and C = C₂(1 + ρ) with section 52's ρ: the law now holds on rows of P states
+  (five model states: the control with ρ = 0, and four with |ρ| from 0.02 to 0.56 and ρ − ((c/Z)² − 1) up to 0.025), to
+  within the ladder's own error as the control measures it: |B − B₂(1 + ρ)| is 0.2 or less on the two lowest windows, except
+  b = 5/2's 0.75 on the lowest (its ratio is still 0.996). C = C₂(1 + ρ) is consistent with every D_eff here, but these fits do not test C on its own. The control's D_eff on
+  this ladder (−28.93, −46.79, −64.84 at 10², 10³, 10⁴) drifts like that of the shared ω 4 state on the same ladder (section
+  52: −27.44, −43.98, −54.61), so cheap model states could stand in for it in ladder trials (a reading).
