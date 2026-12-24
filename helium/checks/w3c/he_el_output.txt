@@ -1,0 +1,27 @@
+# W3c run 34: rule HE-EL applied once (he_el.py unchanged since 3029135; the parts' rows and scripts unchanged). Started 07:41:12 UTC.
+rule HE-EL (he_el.py, NOTES.md section 46): E_L(2³S) = E_L1 + E_L2 + E_L3 (alpha^7 m; estimates)
+  E_L1: -45.1304443  u 0.371  (its rule's psi term 0.0942, the rest 0.276)
+  E_L2: 335.790041  u 0.361  (its rule's psi term 0.323, the rest 0.0384)
+  E_L3: -1095.011329  u 0.847  (its rule's psi term 0.439, the rest 0.408)
+  E_L on each psi (the parts' omega-study rows: E_L1 h7sn, E_L2 half n, E_L3 o5wn): S(5) -804.5441107, S(6) -804.379814, S(7) -804.36914
+  steps of the sum: D6 = 0.164297, D7 = 0.0106739
+    E_L1: D6 0.284134, D7 -0.0471198, ratio -0.1658, geometric remainder t 0.009368
+    E_L2: D6 0.944321, D7 -0.161474, ratio -0.171, geometric remainder t 0.03331
+    E_L3: D6 -1.06416, D7 0.219267, ratio -0.206, geometric remainder t 0.0569
+  u_psi = max(|D6| + |D7| = 0.175, 2|D7| = 0.02135, 2 sum t = 0.1992) = 0.1992
+  u_rest = 0.723: E_L1 u_quad 2.12e-7; E_L1 u_basis 0.0136; E_L1 u_ladder 0.00211; E_L1 u_tail 0.0642; E_L1 u_BC 0.00765; E_L1 u_D 0.189; E_L2 quad 4.24e-7; E_L2 ladder 0.0108; E_L2 route 0.0126; E_L2 tail 0.015; E_L2 const 4.24e-6; E_L3 basis 0.00851; E_L3 ladder 0.0252; E_L3 fit 0.00444; E_L3 onset 0.0196; E_L3 const 0.343; E_L3 cal 0.007
+
+  **E_L(2³S) = -804.351733 with u 0.922** (alpha^7 m; an estimate)
+  u = u_psi 0.199 + u_rest 0.723
+  minus He+(1S) (rule HI-E, hion_el_output.txt; u added linearly):
+    E_L1(2³S) - E_L1(He+) = -3.80052166  u 0.473
+    E_L2(2³S) - E_L2(He+) = 22.1803962  u 0.378
+    E_L3(2³S) - E_L3(He+) = -37.623686  u 0.939
+    E_L(2³S) - E_L(He+) = -19.2438115  u 1.13
+  guard gA (each part reproduces its stored output): E_L1 True, E_L2 True, E_L3 True -> pass
+  guard gB (each part's own guards): E_L1 True, E_L2 True, E_L3 True -> pass
+  guard gC (same psi, stored energies agree < 1e-25): S(5) 6.97e-31, S(6) 1.31e-30, S(7) 3.39e-31, 7v 3.39e-31 -> pass
+  all guards pass
+  reading: u_psi by the geometric branch alone, 2|D7|, 0.0213; with the parts' psi terms added linearly, 0.856 (u would be 0.744 and 1.58)
+  reading: next steps D8 (E_L2 measured, diagnostic; E_L1 and E_L3 projected as D7 r): E_L1 0.007814, E_L2 0.06077, E_L3 -0.04518; sum 0.02341
+exit 0
