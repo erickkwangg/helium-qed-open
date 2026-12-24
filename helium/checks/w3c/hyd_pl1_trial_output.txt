@@ -5,3 +5,8 @@ one-electron trial functions phi = N e^(-zeta r) in -Z/r (Z = 1), ladder L96 at 
       C of the same fits (B free): C_Q/C_1 = -0.8998815, C_ver/C_1 = -0.0002092 (section 40 at zeta = Z: -1 and 0; -1 times zeta/Z would be -0.9)
   zeta/Z = 1.1: B_Q/B_1 = 2.19999985 (model 2 zeta/Z = 2.2, difference -1.5e-7);  B_ver/B_1 = -1.20999978 (model -zeta^2/Z^2 = -1.21, difference 2.2e-7; the reading -1 misses by -0.21);  sum 0.990000068 (model 1 - (1 - zeta/Z)^2 = 0.99);  rms 1.2e-8, 1.8e-8;  T_Q(0), P_ver(0) = -0.2601823568, -0.3205802844
       C of the same fits (B free): C_Q/C_1 = -1.099635, C_ver/C_1 = -0.0005222 (section 40 at zeta = Z: -1 and 0; -1 times zeta/Z would be -1.1)
+
+T_A of the same trial functions (delta phi_A by he_ea's H_A and bordered solve on the s-wave ladder; fits of k T_A - A_A on k = 1e4 .. 1e7, A_A psi's own):
+  zeta/Z = 1: A_A = -1.0 (exact at zeta = Z: -Z^4);  T_A(0) = -0.5;  B/B_1 = -1.45e-7;  C_A/C_1 = 2.000266 (model x(2 - x) times 2 = 2.0; if the log followed psi0 only: 2.0, psi1 only: 2.0);  rms 1.2e-8
+  zeta/Z = 0.9: A_A = -0.946065413128 (exact at zeta = Z: -Z^4);  T_A(0) = -0.5836652564;  B/B_1 = -5.12e-8;  C_A/C_1 = 1.980041 (model x(2 - x) times 2 = 1.98; if the log followed psi0 only: 1.8, psi1 only: 1.62);  rms 5.0e-9
+  zeta/Z = 1.1: A_A = -1.0440460594 (exact at zeta = Z: -Z^4);  T_A(0) = -0.4309368935;  B/B_1 = -2.2e-7;  C_A/C_1 = 1.98045 (model x(2 - x) times 2 = 1.98; if the log followed psi0 only: 2.2, psi1 only: 2.42);  rms 2.3e-8

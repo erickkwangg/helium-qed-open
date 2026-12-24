@@ -20,6 +20,11 @@ a cusp error enters only at second order. For two electrons psi0, psi1 depend on
     B_1(psi) = B_1 [1 - <4 pi d3(r1) (psi1 + Z psi)^2> / (Z^2 <4 pi d3(r1) psi^2>)]   (both electrons alike for 2³S),
 computed here exactly from psi's coefficients (as he_d2.own_b_ratio does) for psi = S(5) to S(8).
 
+C_1 (added later in run 31, `c_model`): T_Q's -C_1 follows the slope, -x C_1 with x = -psi1/(Z psi0) (hyd_pl1_trial.py's
+fits on trial functions), and T_A's 2 C_1 goes as 2 x (2 - x), since he_ea's H_A puts -(Z^2/2) psi0 - (Z/4) psi1 on the
+1/r1^2 of the source and so on delta psi_A's ln r1 (tested on trial functions: hyd_pl1_trial.py ta). So per electron
+C(psi)/C_1 = 3x - 2x^2 and C_1(psi) = C_1 [3 c/Z - 2 (1 + rho)], c the cusp ratio and rho he_d2.own_b_ratio: first order.
+
 Run:  python helium/checks/w3c/he_pl1_bown.py        (the model, then the averages on psi; about a minute)
 """
 import os
@@ -49,6 +54,29 @@ def model():
     assert sp.simplify(bq.subs(kato) - 2) == 0 and sp.simplify(bv.subs(kato) + 1) == 0
     assert sp.simplify(bq + bv - (1 - (psi1 + Z * psi0) ** 2 / (Z * psi0) ** 2)) == 0
     return iQ, iV, bq, bv
+
+
+def c_model():
+    """SymPy: psi's own C_1 per electron as a function of x = -psi1/(Z psi0). T_A: he_ea's H_A puts -(Z^2/2) psi0 - (Z/4) psi1
+    on 1/r1^2 in H_A psi (from -(1/2)(Z/r1)^2 psi and -(Z/4)(r1/r1^3).grad1 psi); (E - H) acts on L psi0 ln r1 as
+    (1/2) lap = L psi0/(2 r1^2) at leading order, so L = 2 s/psi0, and T_A's C, which section 40's model gives as 2 C_1 for
+    L = -Z^2/2 and Kato's slope, scales as (L/(-Z^2/2)) x. T_Q's C = -x C_1 is taken from hyd_pl1_trial.py's fits (the model
+    has no Coulomb-corrected propagator; P_ver has no C, section 40). Returns (C_A/C_1, C_Q/C_1, C/C_1) in x."""
+    import sympy as sp
+    Z, psi0, x = sp.symbols("Z psi0 x", positive=True)
+    psi1 = -x * Z * psi0
+    r = sp.symbols("r", positive=True)
+    L = sp.symbols("L")
+    s_coef = -Z ** 2 * psi0 / 2 - Z * psi1 / 4
+    lap_ln = sp.simplify(sp.diff(r ** 2 * sp.diff(sp.log(r), r), r) / r ** 2)          # 3D Laplacian of ln r
+    assert sp.simplify(lap_ln - 1 / r ** 2) == 0
+    Lsol = sp.solve(sp.Eq(L * psi0 * lap_ln / 2, s_coef / r ** 2), L)[0]
+    assert sp.simplify(Lsol.subs(x, 1) + Z ** 2 / 2) == 0                              # section 9: -(Z^2/2) ln r
+    cA = sp.simplify(2 * (Lsol / (-Z ** 2 / 2)) * x)
+    cQ = -x
+    tot = sp.expand(cA + cQ)
+    assert sp.simplify(cA - 2 * x * (2 - x)) == 0 and sp.simplify(tot - (3 * x - 2 * x ** 2)) == 0
+    return cA, cQ, tot
 
 
 def moments(omega_psi):
@@ -83,6 +111,10 @@ def main():
           "cusp error")
     import he_d2
     Z = he_d2.Z
+    cA, cQ, ctot = c_model()
+    print(f"C_1 (SymPy, x = -psi1/(Z psi0)): T_A {cA}, T_Q {cQ} (from hyd_pl1_trial.py's fits), P_ver 0; sum {ctot}, so per "
+          "electron C(psi)/C_1 = 3x - 2x^2, first order in the cusp error; averaged with 4 pi d3(r1) over r2, "
+          "C_1(psi)/C_1 = 3 c/Z - 2 (1 + rho)")
     print("\nhelium 2³S, psi = S(omega_psi) (he_pl2.solve_psi, R3c's pair (5/2, 4/5)); exact sums, printed to 6 digits:")
     for om in (5, 6, 7, 8):
         m00, m01, m11, E = moments(om)
@@ -91,7 +123,8 @@ def main():
         dev = (m11 + 2 * Z * m01 + Z ** 2 * m00) / (Z ** 2 * m00)
         print(f"  S({om}): cusp c/Z - 1 = {mp.nstr(c / Z - 1, 6)};  rho = <d psi1^2>/(Z^2 <d psi^2>) - 1 = "
               f"{mp.nstr(rho, 6)};  B_1(psi)/B_1 - 1 = -<d (psi1 + Z psi)^2>/(Z^2 <d psi^2>) = {mp.nstr(-dev, 6)}  "
-              f"(if B_1 followed rho alone, as B_2 of P_L2 does: {mp.nstr(rho, 3)})")
+              f"(if B_1 followed rho alone, as B_2 of P_L2 does: {mp.nstr(rho, 3)});  C_1(psi)/C_1 - 1 = 3 (c/Z - 1) - 2 rho = "
+              f"{mp.nstr(3 * (c / Z - 1) - 2 * rho, 6)}")
 
 
 if __name__ == "__main__":

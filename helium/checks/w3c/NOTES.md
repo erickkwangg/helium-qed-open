@@ -3498,11 +3498,22 @@ B₁ = 32√2, C₁ = 64, D₁ = −130.192 902 (section 9's projected D₁).
   S(7) the printed B₁ with ψ's d₀ is ψ's own to 7 × 10⁻⁷ (9 × 10⁻⁴ in I₁): section 40's 5 × 10⁻⁴, which assumed that B₁
   follows ρ as P_L2's B does, does not hold for P_L1, and the reading in the bullet above holds in this model. **Not so
   for C₁:** the same fits give C_Q/C₁ = −0.900, −1.000 and −1.100 at ζ/Z = 0.9, 1 and 1.1, so T_Q's −C₁ follows the
-  slope at first order (as −ψ₁/(Zψ₀)). T_A's 2C₁ was not tested (it needs a trial function's δφ_A), and how it follows
-  the slope depends on whether δψ_A's ln r₁ term goes with ψ₀ or with ψ₁ (H_A's r⃗₁/r₁³·∇₁ψ term would tie it to ψ₁).
-  Either way ψ's own C₁ differs from the printed one at first order in the cusp error, by a small multiple of c/Z − 1:
-  per unit of that multiple, 5.3 × 10⁻⁶ of C₁ on S(7) (0.035 in I₁) and 9.1 × 10⁻⁵ on S(5) (0.6 in I₁), which matters
-  for a rule's ψ-size series.
-- **Next, for a blind run:** ψ's own C₁ (T_A's part off Kato's point, from a trial function's δφ_A in one electron) and
-  ψ's own D₁, or a measured bound on its gap; then rule HE-E1 with EFGHI on the P2 nodes, B₁ as printed with ψ's d₀,
-  and this calibration's bias in its u, pushed before its rows. Then E_L(2³S), then 2³P.
+  slope at first order (as x = −ψ₁/(Zψ₀)).
+- **Then T_A's C₁ off Kato's point** (`hyd_pl1_trial.py ta`, `he_pl1_bown.c_model`; 3 more tests in the same file, one
+  slow). he_ea's H_A puts −(Z²/2)ψ₀ − (Z/4)ψ₁ on the 1/r₁² of H_Aψ (from −½(Z/r₁)²ψ and −(Z/4)(r⃗₁/r₁³)·∇₁ψ), so
+  δψ_A's ln r₁ coefficient is −(Z²/2)(2 − x), and T_A's C, section 40's 2C₁ for Kato, should go as 2x(2 − x) (SymPy).
+  The test: the trial function's δφ_A by he_ea's H_A and bordered solve on the s-wave ladder (same exponents), then
+  T_A's rows; fits on k = 10⁴ to 10⁷ give C_A/C₁ = 1.980 04 and 1.980 45 at ζ/Z = 0.9 and 1.1 (model 1.98; the log
+  following ψ₀ alone would give 1.8 and 2.2, ψ₁ alone 1.62 and 2.42), and at ζ = Z A_A = −Z⁴, T_A(0) = −½ (with
+  T_Q(0), P_pwf(0) = −¾ as in section 33) and C_A/C₁ = 2.000 3; B is zero to 2 × 10⁻⁷ of B₁. So per electron
+  C(ψ)/C₁ = 2x(2 − x) − x + 0 = 3x − 2x², first order in the cusp error, and on helium (the same averages over r₂)
+  **C₁(ψ) = C₁ [3c/Z − 2(1 + ρ)]**: C₁(ψ)/C₁ − 1 = −9.66 × 10⁻⁵, +7.25 × 10⁻⁶, −5.32 × 10⁻⁶ and −1.14 × 10⁻⁶ for S(5)
+  to S(8) (`he_pl1_bown_output.txt`). With section 42's dI₁/dC₁ = −99.7, the printed C₁ in place of ψ's own would move
+  I₁ by about 0.64, 0.048, 0.035 and 0.008 (0.14, 0.010, 0.0075, 0.0016 in E_L1): small on S(7), not on S(5). Both
+  B₁(ψ) and C₁(ψ) need only c and ρ, exact sums on ψ. What the model leaves out for helium (the e-e terms, the r₂
+  dependence of the region near the nucleus) is bounded here only by section 40's per-part fits on the helium rows
+  (2 × 10⁻⁴ of B₁, about 1 % of C₁), far too loosely for the rule (2 × 10⁻⁴ of B₁ is 11 in I₁); in one electron the
+  tests leave no room in the model's own terms (2 × 10⁻⁷ in B, 5 × 10⁻⁴ in C, the fits' own spread).
+- **Next, for a blind run:** ψ's own D₁, or a measured bound on its gap to the printed D₁ (section 41; dI₁/dD₁ = −14.5);
+  then rule HE-E1 with EFGHI on the P2 nodes, A₁ from ψ and δψ_A, B₁ and C₁ of ψ by this section's forms, and this
+  calibration's bias in its u, pushed before its rows. Then E_L(2³S), then 2³P.

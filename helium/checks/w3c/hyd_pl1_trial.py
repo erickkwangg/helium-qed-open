@@ -57,6 +57,61 @@ class Trial:
         return tq, pv
 
 
+class TrialA(Trial):
+    """T_A for the trial function: delta phi_A = (E - H)'^-1 (H_A - <H_A>) phi by the bordered solve of he_ea.py, with
+    he_ea's H_A for one electron, H_A = -(1/2)(E - V)^2 - (Z/4)(r/r^3).grad, on the s-wave ladder e^(-z_i r) (the same
+    zetas as the l = 1 ladder). H_A phi = [-E^2/2 - E Z/r + (Z zeta/4 - Z^2/2)/r^2] phi, so near the nucleus the source's
+    1/r^2 coefficient is -(Z^2/2) psi0 - (Z/4) psi1 (psi1 = -zeta psi0). Integrals with all factors (s = z_i + zeta):
+        S_ij = 8 pi/(z_i + z_j)^3, H_ij = 4 pi z_i z_j/(z_i + z_j)^3 - 4 pi Z/(z_i + z_j)^2, s_i = <e^(-z_i r)|phi> = 8 pi N/s^3,
+        b_i = 4 pi N [(-E^2/2 - <H_A>) 2/s^3 - E Z/s^2 + (Z zeta/4 - Z^2/2)/s],
+        <H_A> = -E^2/2 - E Z zeta + (Z zeta/4 - Z^2/2) 2 zeta^2,
+        [E S - H, s; s^T, 0] [c; lam] = [b; 0];
+    then <chi_j^a | p^a delta phi_A> = i (4 pi/3) d_j, d_j = sum_i c_i z_i 6/(z_j + z_i)^4, and
+        T_A(k) = 2 <P delta phi_A | (E - H - k)^-1 | P phi> = -8 pi zeta N d.x,   A_A = -2 <grad delta phi_A|grad phi>
+               = -2 sum_i c_i N z_i zeta 8 pi/(z_i + zeta)^3 (psi's own, from the same delta phi_A).
+    For zeta = Z, delta phi_A = -(Z^2/2)(ln r - <ln r>) phi (NOTES.md section 9) and A_A = -Z^4 (section 40)."""
+
+    def __init__(self, Z, zeta, lad=h.LADDERS[2]):
+        super().__init__(Z, zeta, lad)
+        Zm, zt, E = self.Z, self.zeta, self.E
+        N = mp.sqrt(zt ** 3 / mp.pi)
+        self.N = N
+        z = self.zetas
+        n = len(z)
+        HA = -E ** 2 / 2 - E * Zm * zt + (Zm * zt / 4 - Zm ** 2 / 2) * 2 * zt ** 2
+        M = mp.matrix(n + 1, n + 1)
+        rhs = mp.matrix(n + 1, 1)
+        for i in range(n):
+            for j in range(n):
+                a = z[i] + z[j]
+                M[i, j] = E * 8 * mp.pi / a ** 3 - (4 * mp.pi * z[i] * z[j] / a ** 3 - 4 * mp.pi * Zm / a ** 2)
+            si = z[i] + zt
+            M[i, n] = M[n, i] = 8 * mp.pi * N / si ** 3
+            rhs[i] = 4 * mp.pi * N * ((-E ** 2 / 2 - HA) * 2 / si ** 3 - E * Zm / si ** 2 + (Zm * zt / 4 - Zm ** 2 / 2) / si)
+        sol = mp.lu_solve(M, rhs)
+        self.c = [sol[i] for i in range(n)]
+        self.d = mp.matrix([sum(self.c[i] * z[i] * 6 / (z[j] + z[i]) ** 4 for i in range(n)) for j in range(n)])
+        self.A_A = -2 * sum(self.c[i] * N * z[i] * zt * 8 * mp.pi / (z[i] + zt) ** 3 for i in range(n))
+        self.HA = HA
+
+    def ta(self, k):
+        k = mp.mpf(k)
+        x = mp.lu_solve(self.H + (k - self.E) * self.S, self.v)
+        return -8 * mp.pi * self.zeta * self.N * sum(self.d[i] * x[i] for i in range(len(x)))
+
+
+def run_a(Z, zeta):
+    t = TrialA(Z, zeta)
+    ks = [mp.mpf(10) ** (mp.mpf(m) / 4) * mp.mpf(Z) ** 2 for m in range(16, 29)]
+    ra = [k * t.ta(k) - t.A_A for k in ks]
+    sa, rms = fit_b(ks, ra)
+    B1 = mp.sqrt(2) * mp.mpf(Z) ** 2 * t.zeta ** 3
+    C1 = mp.mpf(Z) ** 3 * t.zeta ** 3
+    x = t.zeta / Z
+    return {"A_A": t.A_A, "B": sa[0] / B1, "C": sa[1] / C1, "rms": rms, "T_A(0)": t.ta(0), "x": x,
+            "model": 2 * x * (2 - x), "if_psi0": 2 * x, "if_psi1": 2 * x ** 2}
+
+
 def fit_b(ks, rs):
     """B, C, D, E, F of (k X - A) sqrt(k) = B + (C ln k + D)/sqrt(k) + (E ln k + F)/k, least squares."""
     A = mp.matrix([[1, mp.log(k) / mp.sqrt(k), 1 / mp.sqrt(k), mp.log(k) / k, 1 / k] for k in ks])
@@ -98,5 +153,21 @@ def main():
               f"(section 40 at zeta = Z: -1 and 0; -1 times zeta/Z would be {mp.nstr(-mp.mpf(zeta), 4)})")
 
 
+def main_a():
+    mp.mp.dps = h.DPS
+    Z = 1
+    print("\nT_A of the same trial functions (delta phi_A by he_ea's H_A and bordered solve on the s-wave ladder; fits of "
+          "k T_A - A_A on k = 1e4 .. 1e7, A_A psi's own):")
+    for zeta in ("1", "0.9", "1.1"):
+        r = run_a(Z, mp.mpf(zeta))
+        print(f"  zeta/Z = {zeta}: A_A = {mp.nstr(r['A_A'], 12)} (exact at zeta = Z: -Z^4);  T_A(0) = {mp.nstr(r['T_A(0)'], 10)};  "
+              f"B/B_1 = {mp.nstr(r['B'], 3)};  C_A/C_1 = {mp.nstr(r['C'], 7)} (model x(2 - x) times 2 = {mp.nstr(r['model'], 6)}; "
+              f"if the log followed psi0 only: {mp.nstr(r['if_psi0'], 4)}, psi1 only: {mp.nstr(r['if_psi1'], 4)});  rms "
+              f"{mp.nstr(r['rms'], 2)}")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["ta"]:
+        main_a()
+    else:
+        main()
