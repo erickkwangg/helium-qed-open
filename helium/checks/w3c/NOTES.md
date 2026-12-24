@@ -1218,7 +1218,10 @@ ladder names in `helium/checks/r3c/lk_he.py` (a `grep` of that file by path), th
 or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in
 `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
 `tests/test_w3_*.py` (shard lists from `tools/test_shards.py` filtered by `grep -v` before anything was printed; the first
-200 characters of one filtered list were printed), counts only.
+200 characters of one filtered list were printed), counts only. Late in the run, to confirm that only W3c's lines of the
+task file had changed, `git diff -U0 helium/TASKS.md | grep '^@@' | cut -c1-40` printed the two hunk headers (lines 1178
+and 1180, W3c's status and notes) with the start of git's context text, `Conventions for all si`, the line run 44 saw (a
+line above W3's heading); no number.
 
 **Decision for run 45.** Blind, like runs 5 to 11, 14 to 39 and 44: nothing of the lead's was seen. It ran the half-ladder
 trial of the ω 6 state, calibrated the tail estimator for a cut at K = 10³ on He⁺ and on W3c's own 2³S rows, and wrote,
@@ -5118,6 +5121,39 @@ nothing is proved. No integral of 2³P rows over k, no QED number, no published 
   k₀ of the basis), guards (a), (b), (c) and (e), fork workers after one build, and panel splitting. Smoke-tested on a small
   basis that is not the rule's (ω 2 with κ = 10 and 160, P0 only; 8 s; guards (a) −8.6 × 10⁻⁸⁸, (b) −1.9 × 10⁻⁶², (c)
   mixed −1.6 × 10⁻³⁸); its rows were neither read nor integrated, and its file was deleted.
+- **The ω 6 state on the half ladder** (a trial outside any rule, started before the rule was pushed, at none of its nodes;
+  `he_2p_own_d_shared.py trial 6` with R3c's STEEP_HALF to 2 560, ratio √2, 17 levels, steep degree 5; appended to
+  `he_2p_own_d_shared_trial_output.txt`, its header line's run number corrected from 44 to 45 by `sed`, since the driver's
+  label was fixed; the driver now takes it from `W3C_RUN`). Channel sizes S 915, Pe 814, De 2 326; state and matrices 442 s,
+  d vectors 169 s, rows 106 to 194 s each (the machine shared with the fast tests and the rule's first rows), 2 485 s in all,
+  about 8 GB. Guards: (b) 3.8 × 10⁻⁶², (a) 2.9 × 10⁻⁶¹ or better, (c) solve −2.24 × 10⁻⁵ (as on ratio 2), mixed
+  −9.9 × 10⁻³⁷; basis limit 40.243 698, 0.0100 below A₂ (ratio 2: 0.0209). Half minus ratio 2 on the same state
+  (`he_2p_own_d_shared.py density`, output `he_2p_own_d_shared_density_output.txt`):
+
+  | k | 10 | 10² | 316 | 10³ | 3 162 | 10⁴ | 10⁵ |
+  |---|---|---|---|---|---|---|---|
+  | ω 6, degree 5, in k P_L2 | 4.5 × 10⁻⁶ | 1.89 × 10⁻⁵ | 2.38 × 10⁻⁵ | 3.31 × 10⁻⁵ | 4.99 × 10⁻⁵ | 7.97 × 10⁻⁵ | 2.26 × 10⁻⁴ |
+  | ω 5, degree 4 (run 44) | 2.49 × 10⁻⁵ | 5.91 × 10⁻⁵ | 6.54 × 10⁻⁵ | 8.22 × 10⁻⁵ | 1.15 × 10⁻⁴ | 1.76 × 10⁻⁴ | 4.73 × 10⁻⁴ |
+  | ratio | 0.18 | 0.32 | 0.36 | 0.40 | 0.43 | 0.45 | 0.48 |
+  | ω 6, in y | 1.4 × 10⁻⁴ | 0.019 | 0.13 | 1.05 | 8.9 | 79.7 | 7 147 |
+
+  Below k = 1 the two ladders differ by 2.3 × 10⁻⁹ or less (with the other sign). So one degree more cuts the density step
+  to about a third below 10³ and to about half above it. With each state's own constants (`reading`, output regenerated),
+  y = 224.73, 210.77, 194.06, 170.27, 99.79 at k = 10², 316, 10³, 3 162, 10⁴ (ratio 2: 224.7, 210.6, 193.0, 161.4, 20.1), and
+  the three-point D on k = 10² to 10³ is −50.57 (ratio 2: −50.70), 0.45 from D(Φ) = −50.12. Readings for the rule (not part
+  of it): at K = 10³ the density step is 1.0 in y and 3.3 × 10⁻⁵ in k P_L2, so it moves the integral over [10², 10³] by
+  about 0.03 directly and the fitted tail through y; above 3 × 10³ it is still 9 to 80 in y, which supports the cut at
+  10³.
+- **The rule's first rows** (after commit 3040fdd pushed the rule): `he_el2p_rows.py 5 r2 2`, the ratio-2 ladder at ω_Φ 5,
+  36 rows stored in `he_el2p_rows/r2_w5.json` (927 s with two workers on a shared machine: state and matrices 183 s, d
+  vectors 151 s). Only N, the timings and the guards were printed: (b) 2.8 × 10⁻⁶², (c) solve 2.0 × 10⁻⁴ and mixed
+  7.6 × 10⁻³⁸, (a) 1.6 × 10⁻⁸⁰ or better, (e) −7.7 × 10⁻¹⁰¹ (the certified solve's radius 4.6 × 10⁻⁹⁴; 86 s for that
+  row), all inside the rule's limits. Then `he_el2p_rows.py 6 r2 2`, the ratio-2 ladder at ω_Φ 6 (`he_el2p_rows/r2_w6.json`;
+  1 424 s beside two other jobs: state and matrices 199 s, d vectors 127 s): (b) 2.8 × 10⁻⁶², (c) solve −2.2 × 10⁻⁵ and
+  mixed −9.9 × 10⁻³⁷, (a) 1.0 × 10⁻⁷⁵ or better, (e) −4.0 × 10⁻⁹⁵ (radius 6.7 × 10⁻⁸⁹; 214 s for that row), all inside the
+  limits. No row was read and no integral was formed. `he_el2p_rows.py 7 r2 2` ran beside it from
+  17:00 UTC but had not finished its 36 rows at the run's wrap-up time (a file is written only at the end), so it was stopped
+  at 17:33 and nothing of it was kept; with three workers and the machine to itself it should take about 20 minutes.
 
 ## 59. Rule HE2P-E2: E_L2 of helium 2³P (run 45; fixed before any row of its bases on its grid, pushed before its rows)
 

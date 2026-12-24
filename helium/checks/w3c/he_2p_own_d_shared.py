@@ -21,6 +21,7 @@ Run:  python helium/checks/w3c/he_2p_own_d_shared.py [OMEGA ...]        (default
       python helium/checks/w3c/he_2p_own_d_shared.py fine OMEGA ...     (the same on a finer quadrature grid; appended)
       python helium/checks/w3c/he_2p_own_d_shared.py reading            (run 38's and 39's stored rows of the shared states
                                                                         read with each state's own D; appended)
+      python helium/checks/w3c/he_2p_own_d_shared.py density            (run 45: half against ratio-2 rows, same state)
       python helium/checks/w3c/he_2p_own_d_shared.py trial OMEGA STEEP KS  (he_2p_dj.rows with approximate solves, each
                                                                         channel solved once per k; output
                                                                         he_2p_own_d_shared_trial_output.txt)
@@ -144,8 +145,9 @@ def reading():
     D_eff = k (k P - A_2 - B/sqrt k) - C ln k, and three-point fits D + (E + F ln k)/sqrt k with D free."""
     mp.mp.dps = 40
     data = json.load(open(JSON, encoding="utf-8"))
-    print("# python helium/checks/w3c/he_2p_own_d_shared.py reading   (W3c run 44; run 38's, 39's and 44's stored trials of the shared"
-          " states read with the state's own A_2, B, C and D; readings, not part of any rule)")
+    print(f"# python helium/checks/w3c/he_2p_own_d_shared.py reading   (W3c run {os.environ.get('W3C_RUN', '44')}; run 38's, 39's"
+          " and later stored trials of the shared states read with the state's own A_2, B, C and D; readings, not part of any"
+          " rule)")
     trials = b2.parse_trials()
     if os.path.exists(TRIAL):
         trials += b2.parse_trials(TRIAL)
@@ -173,6 +175,30 @@ def reading():
             fits.append((sel, sol[0]))
         print("    D from D + (E + F ln k)/sqrt k on three k: "
               + ", ".join(f"{s[0]}-{s[-1]}: {mp.nstr(v, 6)}" for s, v in fits), flush=True)
+
+
+def density():
+    """Run 45: the half ladder against the ratio-2 ladder on the same state (omega 5 and 6, run 44's and 45's trials):
+    k P_L2(half) - k P_L2(r2) at each common k, and the same in y = k^1.5 (k P - ...), i.e. times k^1.5."""
+    mp.mp.dps = 40
+    trials = b2.parse_trials(TRIAL)
+    by = {}
+    for header, om, rows in trials:
+        lad = "half" if ",15," in header else "r2" if ",20,40," in header else None
+        if lad:
+            by[(om, lad)] = rows
+    print(f"# python helium/checks/w3c/he_2p_own_d_shared.py density   (W3c run {os.environ.get('W3C_RUN', '45')}; the half"
+          " ladder against the ratio-2 ladder on the same state, from the stored trials; readings, not part of any rule)")
+    for om in sorted({o for o, _ in by}):
+        if (om, "half") not in by or (om, "r2") not in by:
+            continue
+        h, r = by[(om, "half")], by[(om, "r2")]
+        ks = sorted(set(h) & set(r))
+        print(f"  omega {om} (steep degree {om - 1}): k, half - r2 in k P_L2, and in y = k^1.5 (k P_L2 - ...)")
+        for k in ks:
+            kf = mp.mpf(k.numerator) / k.denominator
+            d = h[k] - r[k]
+            print(f"    k = {str(k):>7s}: {mp.nstr(d, 4):>11s}   y: {mp.nstr(d * kf ** mp.mpf('1.5'), 4):>10s}", flush=True)
 
 
 def trial(omega, steep, ks, alg="approx", prec=384):
@@ -261,8 +287,11 @@ if __name__ == "__main__":
         fine([int(a) for a in args[1:]])
     elif args and args[0] == "reading":
         reading()
+    elif args and args[0] == "density":
+        density()
     elif args and args[0] == "trial":
-        print(f"# python helium/checks/w3c/he_2p_dj.py rows {args[1]} {args[2]} {args[3]}   (W3c run 44, by"
+        print(f"# python helium/checks/w3c/he_2p_dj.py rows {args[1]} {args[2]} {args[3]}   (W3c run "
+              f"{os.environ.get('W3C_RUN', '44')}, by"
               f" he_2p_own_d_shared.py trial; a trial outside any rule; approximate solves)", flush=True)
         trial(int(args[1]), tuple(args[2].split(",")), dj.KS + tuple(args[3].split(",")))
     else:

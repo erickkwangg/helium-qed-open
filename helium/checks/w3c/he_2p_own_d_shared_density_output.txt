@@ -1,0 +1,23 @@
+# python helium/checks/w3c/he_2p_own_d_shared.py density   (W3c run 45; the half ladder against the ratio-2 ladder on the same state, from the stored trials; readings, not part of any rule)
+  omega 5 (steep degree 4): k, half - r2 in k P_L2, and in y = k^1.5 (k P_L2 - ...)
+    k =   1/100:   5.407e-10   y:  5.407e-13
+    k =    1/10:    4.792e-9   y:  1.515e-10
+    k =       1:     2.65e-8   y:    2.65e-8
+    k =      10:    2.489e-5   y:   0.000787
+    k =     100:    5.912e-5   y:    0.05912
+    k =     316:    6.537e-5   y:     0.3672
+    k =    1000:    8.224e-5   y:      2.601
+    k =    3162:   0.0001154   y:      20.52
+    k =   10000:   0.0001756   y:      175.6
+    k =  100000:   0.0004727   y:   1.495e+4
+  omega 6 (steep degree 5): k, half - r2 in k P_L2, and in y = k^1.5 (k P_L2 - ...)
+    k =   1/100:   -5.35e-11   y:  -5.35e-14
+    k =    1/10:   -5.12e-10   y: -1.619e-11
+    k =       1:    -2.28e-9   y:   -2.28e-9
+    k =      10:    4.472e-6   y:  0.0001414
+    k =     100:    1.887e-5   y:    0.01887
+    k =     316:    2.381e-5   y:     0.1337
+    k =    1000:     3.31e-5   y:      1.047
+    k =    3162:     4.99e-5   y:      8.872
+    k =   10000:    7.972e-5   y:      79.72
+    k =  100000:    0.000226   y:     7147.0
