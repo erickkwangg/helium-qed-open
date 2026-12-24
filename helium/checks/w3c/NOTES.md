@@ -1262,7 +1262,10 @@ files; the head of `tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test
 the breach), W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
 `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run
 without `tests/test_w3_*.py` (shard lists from `tools/test_shards.py` filtered by `grep -v` before anything was printed;
-only their total line count was printed), counts only.
+only their total line count was printed), counts only. Late in the run, to see how the journal ended before appending to
+it, `tail -c 300 JOURNAL.md`, against run 34's rule again: it held only the end of W3c's own run 45 entry. To confirm that
+only W3c's lines of the task file had changed, `git diff -U0 helium/TASKS.md | grep '^@@' | cut -c1-30` printed the two
+hunk headers (lines 1178 and 1180) with the start of git's context text, `Conventions`, as in runs 44 and 45; no number.
 
 **Decision for run 46, as for runs 1, 2, 12, 40 and 43.** This session has seen the lead's final 2³S values and the
 lead's E_L2 of 2³P with the published value. W3c's 2³S values (claims P-173 to P-176) and rule HE2P-E2 with its first
