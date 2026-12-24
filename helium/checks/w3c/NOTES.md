@@ -4208,3 +4208,53 @@ value compared. Numbers are quoted from those outputs, or from two probe scripts
   rational is U(−1, s) = ∫ r2^s e^(−B r2) E₁(A r2) dr2 (m = n, odd n only) = s!/B^(s+1) [ln((A + B)/A) − Σ_{l ≤ s} x^l/l]
   = s!/(A + B)^(s+1) Σ_l x^l/(s + 1 + l), x = B/(A + B): the series for x < 1/2, the log form otherwise. Even n gives a
   rational. I(i, −2, k) is the mirror (A and B exchanged).
+- **Checks** (`he_im2_output.txt`). Against `quad_I` on 8 exponent pairs (6/5 and 4, 5 and 5, 4 and 6/5, 43/2 and 29/10,
+  and the steep 1613/10 and 7/5, 2563 and 13/5 with their mirrors), j ∈ {−1, 0, 2}, k = −1 to 7: largest relative difference
+  9.7 × 10⁻⁴²; the mirror I(i, −2, k) through `he_im2.integral` 9.4 × 10⁻⁴²; the two forms of U(−1, s), s = 0 to 13, at 80
+  digits: 1.9 × 10⁻⁸¹. Exactly, in the test: k = 0 and k = 2 against the elementary products 16 (j + 2)!/(A B^(j+3)) and
+  16 [2 (j + 2)!/(A³ B^(j+3)) + (j + 4)!/(A B^(j+5))] (the angular averages of r⁰ and r² are 1 and r1² + r2²), and
+  U(−1, 0) = ln((A + B)/A)/B. Speed: 63 integrals on (1613/10, 7/5) took 81.3 s by quadrature and 0.048 s in closed form
+  (beside other jobs).
+- **d with the closed form.** `he_2p_dj.fi` now takes I(−2, j, k) from `he_im2` (`QUAD = False`; `True` is run 37's path;
+  `he_im2.contracted` mirrors `he_pl2.contracted`, and `register_state` clears both caches). (U), (K), (J) and the sabotage
+  runs print run 37's numbers except (J)'s difference, now 1.93 × 10⁻³⁶ (run 37: 5.13 × 10⁻³⁶); (J) took 1.0 s instead of
+  12.0 s. A second probe (outside the repository; ω 3, κ = 160): all 16, 16 and 48 steep functions of ³S, ³Pᵉ and ³Dᵉ in
+  1.7, 0.8 and 0.3 s; run 37's path on the first two of each took 59.4, 41.3 and 17.6 s, and the two paths agree to
+  7.3 × 10⁻³⁶, 6.6 × 10⁻³⁶ and 8.0 × 10⁻³⁹ (relative). `he_2p_dj_rows_output.txt` and `he_2p_dj_a2_output.txt` (run 37)
+  were made on run 37's path and are not regenerated.
+- **Steep-ladder trials of P_L2(k)** (outside any rule; rows in `he_2p_dj_steep_output.txt`). Run 36's ladder after R3c's
+  `lk_he.basis_lk`: pairs (κ, 3/5) and (κ, 2), the steep electron's power ≤ 1, c ≤ 1, total degree ≤ ω − 1 (so ω 3 has
+  fewer steep functions per κ than ω 4 and 5). Gaps printed by `he_2p_steep_gap.py` against run 37's A₂ of each state
+  (40.229 45, 40.259 31, 40.251 30 at ω 3, 4, 5):
+
+  | ω | κ | sizes ³S, ³Pᵉ, ³Dᵉ | A₂ − basis limit | A₂ − k P_L2 at k = 10², 10³, 10⁴ | at 10⁵, 10⁶ |
+  |---|---|---|---|---|---|
+  | 3 | none (run 37) | 78, 33, 67 | 14.338 | 16.430, 14.571, 14.362 | |
+  | 3 | 10 to 2560, ratio 4 | 158, 113, 307 | 0.2200 | 12.350, 4.862, 1.731 | 0.622, 0.267 |
+  | 3 | 10 to 2560, ratio 2 | 222, 177, 499 | 0.0829 | 12.331, 4.825, 1.680 | 0.558, 0.189 |
+  | 3 | 10 to 40960, ratio 4 | 190, 145, 403 | 0.1379 | 12.350, 4.861, 1.729 | 0.615, 0.247 |
+  | 4 | none (run 37) | 118, 57, 118 | 12.137 | 14.973, 12.467, 12.170 | |
+  | 4 | 10 to 2560, ratio 4 | 238, 177, 478 | 0.1427 | 12.360, 4.853, 1.710 | |
+  | 4 | 10 to 10240, ratio 4 | 262, 201, 550 | 0.0987 | 12.360, 4.853, 1.709 | 0.589, 0.219 |
+  | 5 | none (run 37) | 170, 90, 190 | 10.433 | 14.014, 10.870, 10.478 | |
+  | 5 | 10 to 2560, ratio 4 | 330, 250, 670 | 0.1135 | 12.348, 4.841, 1.698 | 0.580, 0.215 |
+
+  - **Steep functions carry A₂.** The gap of the basis limit falls from 10 to 14 to about 0.1 to 0.2.
+  - **Below k = 10⁴ the top of the ladder hardly matters at ω 4.** Adding κ = 10240 raises k P_L2 by 0.000 065, 0.000 36
+    and 0.001 25 at k = 10², 10³, 10⁴, and the basis limit by 0.044.
+  - **The density of the ladder matters at ω 3.** Ratio 2 instead of 4 (same κ range) raises k P_L2 by 0.019, 0.037, 0.051,
+    0.063 and 0.077 at k = 10² to 10⁶, and cuts the basis-limit gap from 0.220 to 0.083; for k ≤ 10⁴ the ratio-2 gaps at ω 3
+    lie 0.028 to 0.029 below the ratio-4 gaps at ω 4 and 0.016 to 0.018 below those at ω 5. At ω 3 the top matters less
+    than the density: κ = 10240 and 40960 added to the ratio-4 ladder raise k P_L2 by 0.000 16, 0.000 69, 0.002 22, 0.006 68
+    and 0.019 76 at k = 10² to 10⁶ and cut the gap only to 0.138. Whether ratio 4 is dense enough at ω ≥ 4 is open (an ω 4 ratio-2 trial was
+    started late in the run; see below).
+  - **√k (A₂ − k P_L2) is not flat** from 10³ to 10⁶ (153, 171, 186, 219 at ω 4 with κ to 10240; 153, 168, 177, 189 at ω 3
+    with ratio 2), so at these k the rows are not yet A₂ + B₂/√k alone: the next terms (C₂ ln k/k, D₂/k) and the ladder's
+    own error both enter. A reading only; the rule needs B₂, C₂, D₂ of a P state first.
+  - The guards hold in every trial: deflated plus pole against the plain solves 6.1 × 10⁻⁸¹ or better; A_D read off plain
+    solves at k₀ ∓ 10⁻³⁰ to 3.5 × 10⁻⁶²; the mixed k = 0 form against (5/4)⟨p1² + p2²⟩/N + 2⟨1/r⟩/N to 8 × 10⁻³⁸. The
+    solve's own k = 0 miss is the state's, as in run 37: 2.16 × 10⁻³ (ω 3), 1.84 × 10⁻⁴ (ω 4), 2.01 × 10⁻⁴ (ω 5). A_D moves in
+    its 6th significant digit with the ladder (ω 4: 0.006 372 820 3 with κ to 2560 or 10240, against 0.006 372 836 5
+    without steep functions, run 37).
+  - Cost (beside other jobs): the 893 d entries of the first ω 4 trial in 39.5 s; whole trials 230 s (ω 3, ratio 4) to
+    1 251 s (ω 5), most of it the channel matrices and the 384-bit solves, not d.

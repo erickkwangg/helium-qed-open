@@ -1,8 +1,9 @@
 """W3c (blind checker), run 38: how much of A_2 the steep-ladder trials of P_L2(k) for 2³P reach (NOTES.md section 51).
 
 Reads A_2 of each shared 2³P state from he_2p_dj_a2_output.txt (run 37) and the trial rows from he_2p_dj_steep_output.txt and
-he_2p_dj_rows_output.txt (run 37, the state's own exponents only), and prints A_2 - (basis limit of k P_L2) and
-A_2 - k P_L2(k) at each k. Trials outside any rule; no integral over k, no QED number.
+he_2p_dj_rows_output.txt (run 37, the state's own exponents only), and prints A_2 - (basis limit of k P_L2),
+A_2 - k P_L2(k) at each k, and sqrt(k) times the latter from k = 1000 (a B_2/sqrt(k) term of the large-k form would make it
+flat). Trials outside any rule; no integral over k, no QED number.
 
 Run:  python helium/checks/w3c/he_2p_steep_gap.py
 """
@@ -51,8 +52,10 @@ def main():
         for header, om, kp, lim in trials(name):
             print(f"{name}: {header}")
             print(f"  omega {om}: A_2 = {a2[om]}; A_2 - basis limit = {a2[om] - lim:.6f}")
-            print("    A_2 - k P_L2(k): " + ", ".join(f"k = {k}: {a2[om] - v:.4f}" for k, v in kp.items()
-                                                    if k not in ("1/100", "1/10", "1")))
+            big = [(k, v) for k, v in kp.items() if k not in ("1/100", "1/10", "1")]
+            print("    A_2 - k P_L2(k): " + ", ".join(f"k = {k}: {a2[om] - v:.4f}" for k, v in big))
+            print("    sqrt(k) (A_2 - k P_L2(k)): " + ", ".join(f"k = {k}: {(a2[om] - v) * Decimal(k).sqrt():.1f}"
+                                                            for k, v in big if Decimal(k) >= 1000))
 
 
 if __name__ == "__main__":
