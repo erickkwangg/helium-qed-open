@@ -570,6 +570,26 @@ R3c's E'_A (section 34): no integral over k, no value of E_L1. Whether the logge
 output depends on how the workflow stores tool outputs, so **later W3c runs should not read run 23's transcript.**
 Lesson, as in run 12: never `grep` `helium/TASKS.md`, even to find a line number; `print_entry.py W3c` first.
 
+### Run 24 (2026-12-23, start 23:53 UTC): the same slip as runs 5 to 23, nothing of the lead's seen
+
+Run 24's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 20 to 23 and their log lines, and the top-level names. Then the
+line counts of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (`wc -l` only), the last 15 headings of `JOURNAL.md` (all
+W3c's), W3c's run 18 to 23 entries by line range (4173 to the end, all W3c's), the first 100 names in this folder, this
+file's headings and all of section 0; then `print_entry.py` (its head, and its output, W3c's entry only, saved to `/tmp`
+and printed by line and character range), and from there on the rule was kept. Also seen, all allowed: this file's
+sections 33 and 34; parts of `he_ea.py`, `he_pl1_q.py`, `he_pl2.py`, `he_pl2_ladder.py` and `he_el2_rows.py`, the head
+of `he_ea_output.txt` and three of its lines; R3c's `po.py` (its head to `build_matrices`, `b_vector`, `po_set`); the
+heads of `tests/test_w3c_ea.py` and `tools/test_shards.py`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
+W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's transcripts, the `notes` of W3's
+rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests ran in three shards
+without `tests/test_w3_*.py` (removed by `grep -v` before pytest saw the lists; no list was printed), and only their
+summaries were read.
+
+**Decision for run 24.** Blind, like runs 5 to 11 and 14 to 23 (run 23 broke only the rule's letter). It builds P_pwf
+of 2³S pointwise on the ³Pᵒ bases of rule HE-E2, its δψ_A part and its Q part (section 35): no integral over k, no
+value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -2721,3 +2741,71 @@ Values on finite bases are estimates; the checks compare two routes to the same 
   Not done: plan items 2 to 5 of section 33. Item 2 is the vector ⟨F_m|P|δψ_A⟩ on the ³Pᵒ bases. R3c's `po.b_vector`
   takes arb coefficients, so it is that function with δψ_A's c. Then P_ver, the guards and rule HE-E1. Every number here
   is an estimate; no value of E_L1 is formed.
+
+## 35. Run 24: P_pwf of 2³S pointwise: δψ_A's vector on the ³Pᵒ bases, and the Q part by parts (blind; no integral over k, no value of E_L1)
+
+Code `he_pl1_a.py` (formulas and checks in its docstring), output `he_pl1_a_output.txt`, tests
+`tests/test_w3c_pl1_a.py` (4 tests, 74 s in full; the comparison with `he_pl1_q.py`'s route, about 30 s, is marked
+slow). This is
+item 2 of section 33's plan. Values on finite bases are estimates; the checks compare two routes to the same exact
+quantity.
+
+- **The δψ_A term of P_pwf**, T_A(k) = 2⟨δψ_A|PGP|ψ⟩/N = −2dᵀ[H − (E − k)S]⁻¹b/N on R3c's ³Pᵒ basis F_m. Here
+  d_m = ⟨F_m|∇δψ_A⟩/π² (∇ = ∇₁ + ∇₂) is R3c's `po.b_vector` applied to δψ_A's coefficients on its ³S response basis
+  (section 34's bordered solve, arb at 640 bits). The ³Pᵒ bases are rule HE-E2's,
+  `he_pl2_ladder.basis(max(5, ω_ψ), LADDER, 4, 1, 1)`.
+- **Two exact checks**, exact in the integrals for the solved coefficients:
+  1. *By parts:* d·ρ = −⟨R·∇ψ|δψ_A⟩/π², with ρ the coefficients of Rψ (R = r₁ + r₂) on the ³Pᵒ basis. This tests d.
+  2. *Galerkin:* from [H, R²]ψ = −6ψ − 2R·∇ψ, on a response basis that contains R²ψ (S(m) with m ≥ ω_ψ + 2),
+     ⟨R·∇ψ|δψ_A⟩ = ½[⟨R²ψ|H_Aψ⟩ − λ⟨R²ψ|ψ⟩ + ⟨R²(H − E)ψ|δψ_A⟩], with λ the border's multiplier. This tests the
+     solve: the solver's exact H on the steep and deep functions against (H − E) acting on R²ψ as a function.
+
+  Both hold to 10⁻³⁶ or better on every basis below, and to 3 × 10⁻⁴⁶ on the small case (ψ = S(3), response S(5)).
+  The test asks only 10⁻³⁴: `he_pl2.integral` is cached per process, and an earlier test file may fill it at 40
+  digits. ψ's own residual ⟨φ_j|(H − E)ψ⟩ on its basis is at most 4 × 10⁻²⁰ (ω_ψ = 8), the eigensolver's accuracy.
+- **Rows** (`rows`; each E'_A equals section 34's stored value to all 12 printed digits):
+
+  | ψ | response (N) | ³Pᵒ (N) | T_A,N(0) | 2d·ρ/N | lim kT_A,N | −2⟨∇δψ_A\|∇ψ⟩/N | kT_A,N(10⁴) |
+  |---|---|---|---|---|---|---|---|
+  | S(7) | R(10; 8) + D5 (472) | half (848) | −5.131 563 243 | −5.131 581 685 | −17.590 042 675 | −17.590 043 087 | −17.502 803 05 |
+  | S(8) | R(10; 8) + D5 (472) | half (938) | −5.131 805 769 | −5.131 804 942 | −17.590 123 027 | −17.590 123 389 | −17.502 883 33 |
+  | S(8) | R(12; 8) + D5 (641) | half (938) | −5.131 805 661 | −5.131 804 836 | −17.590 122 935 | −17.590 123 312 | −17.502 883 04 |
+
+  - The response basis moves T_A by about 10⁻⁷ at every k (R(10) to R(12) at ψ = S(8)). ψ moves it by −2.4 × 10⁻⁴
+    at k = 0 and −8 × 10⁻⁵ at k = 10⁴ (S(7) to S(8)). So ψ's size dominates again, as for E_L2 and E_L3.
+  - At k = 0 the solve and the exact-state value 2d·ρ/N differ by ψ's residual: 1.8 × 10⁻⁵ (S(7)), −8 × 10⁻⁷ (S(8)).
+    The closed form ½⟨(H_A − ⟨H_A⟩)ψ|R²ψ⟩ (section 33, item 4) meets ⟨R·∇ψ|δψ_A⟩ to 3 × 10⁻⁶ (S(7)) and
+    1.2 × 10⁻⁶ (S(8)), relative.
+  - At large k the `half` ladder's limit −2dᵀS⁻¹b/N meets the direct −2⟨∇δψ_A|∇ψ⟩/N, A₁'s δψ_A part, to 4 × 10⁻⁷. So
+    this basis follows the δψ_A part of PGP at large k, as it followed P_L2. The rows approach the limit slowly:
+    kT_A,N − lim is 2.84, 0.563 and 0.0872 at k = 10², 10³ and 10⁴ (ψ = S(8), R(12)). Times k that is 284, 563 and
+    872, rising by about 280 and 310 per decade. So a ln k/k term of about 130 seems to dominate there, with little
+    1/√k. That is a reading of three points, not a fit.
+- **The Q part, by parts** (`q_side`). The second term of P_pwf is T_Q(k) = 2c′ᵀ[H − (E − k)S]⁻¹b/N with
+  c′ = c − ⟨Q⟩b and c_n = ⟨F_n|∇(Qψ)⟩/π² (`he_pl1_q.py`'s convention). Moving ∇ onto F_n gives
+  c_n = −2∫div(x₁φ_n)·Qψ/π², with div(x₁φ) = 3φ + r₁φ₁ + dφ₂/r₂ (the φ_r terms cancel; d = r₁·r₂). Every integral is
+  then finite term by term, with r₁⁻², r₂⁻² or r⁻² at worst. `he_pl1_q.py`'s direct route needs the divergent pairs
+  (r₁² − r²)/r₂³ and is slow. Checks: the two routes agree to 1.5 × 10⁻³⁹ and 2.2 × 10⁻³⁸ (ψ = S(1), S(2); a steep
+  pair included; `he_pl1_q.py` works at 40 digits), 2.6 s against 135 s. With Q → 1, the route gives R3c's exact b to
+  8 × 10⁻⁴¹ there and to 4 × 10⁻⁴² on all 848 functions of `half` at ω 7, steep ones included.
+- **Q-part rows**, ψ = S(7) on `half` (N 848): ⟨Q⟩ = −1.020 565 224. T_Q,N(0) = −1.091 335 732 against the
+  exact-state closed form 2⟨(Q − ⟨Q⟩)ψ|R·∇ψ⟩/N = −1.091 335 777 (4.5 × 10⁻⁸ apart: ψ's residual). The basis limit
+  is lim kT_Q,N = −16.396 449. Here the rows approach it like 1/√k: (kT_Q,N − lim)√k is 62, 79 and 87 at k = 10², 10³
+  and 10⁴. That is expected, since Qψ has 1/r₁ at the nucleus.
+- **The steeper ladder** (`halfx`, κ up to 20 480; ψ = S(7), same response) moves the rows very little. T_A,N and
+  T_Q,N change by 5 × 10⁻¹⁰ at k = 0 and by under 10⁻⁸ in kT up to k = 10⁴. T_A's limit moves to
+  −17.590 042 899, 1.9 × 10⁻⁷ from the direct value (`half`: 4.1 × 10⁻⁷). T_Q's limit moves by −1.8 × 10⁻³, to
+  −16.398 268, so the basis limit of the Q part is not settled.
+- **A₁'s Q part from ψ directly** (`a1q`), 2⟨∇((Q − ⟨Q⟩)ψ)|∇ψ⟩/N = 2[−⟨Qψ|(∇₁ + ∇₂)²ψ⟩ − ⟨Q⟩⟨∇ψ|∇ψ⟩]/N, by parts.
+  (∇₁ + ∇₂)²ψ = 3(u + w) + r₁u₁ + r₂w₂ + d(u₂/r₂ + w₁/r₁) has only 1/r₁ and 1/r₂, so every integral is finite term
+  by term. Checks: ⟨ψ|(∇₁ + ∇₂)²ψ⟩ = −⟨∇ψ|∇ψ⟩ to 3 × 10⁻⁴⁵, and on ω_ψ = 1, 2, 3 it equals `he_pl1_q.py`'s A1_Q (a
+  route with no integration by parts) to all 20 stored digits. On ψ: **−16.398 892 74 (S(7)) and −16.398 882 82
+  (S(8))**, an estimate (ψ step 1.0 × 10⁻⁵). Against it the basis limits at ψ = S(7) are 2.44 × 10⁻³ off on `half`
+  (κ_max 5 120) and 6.2 × 10⁻⁴ off on `halfx` (κ_max 20 480): about 1/κ_max, the ladders' law for P_L2 (section 18).
+  So the rule should take A₁ from ψ directly, as it took A₂ and A₃.
+- **P_pwf,N(0) = T_A,N(0) + T_Q,N(0) = −6.222 899** (ψ = S(7), `half`). The guard of section 33 is
+  P_L1(0) = −5.974 469 on this ψ. So P_ver,N(0) on the same ψ must come out near +0.248 43, up to ψ's residual (10⁻⁵).
+  That is a prediction for item 3 of section 33, the first test of the P_ver code once written.
+- **What is left for E_L1(2³S)** (section 33's items 3 to 5). P_ver(k) needs new ³Pᵒ matrices of H_B and Q_B and the
+  source ⟨F_m|Q_B|Pψ⟩. The guards: P_L1(0); A₁ in full (T_A's direct part above, the Q part and P_ver's); B₁, C₁; D₁
+  under both readings. Then rule HE-E1, pushed before its rows on rule HE-E2's grid. No value of E_L1 is formed here.
