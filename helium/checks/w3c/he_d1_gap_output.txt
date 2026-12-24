@@ -1,0 +1,314 @@
+W3c run 32: he_d1_gap.py (the gap between psi's own D_1 of P_L1 and appendix A's printed D_1, by differences of the helium rows between trial functions; blind; no integral over k, no value of E_L1).
+GitHub Actions runner, 2026-12-24 06:13 to 06:40 UTC. Every number is an estimate on a finite basis.
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_d1_gap.py rows   (the build on four workers beside he_ea.py resp 6 10 and he_d1_gap.py second 5 6; the three psi on three workers)
+he_d1_gap rows: rule HE-E2's half ladder at omega 7, N 848; psi = S(5), S(6), S(7); k = 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000, 100000, 300000, 1000000
+  build: N 848, 359976 elements in 780 groups, 875 tasks, 4 workers
+  build of HB0, Qm, S in 606 s
+  po.py's H and S in 52 s
+psi S(5) N_psi 56; ³Pᵒ half at omega 7, N 848; seconds: vectors 164, solves 217; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 7.97e-43
+  E'_A (response R(10; 8) + D5) = -17.18624967137742   A_A = -17.58699809246268   A_Q = -16.39918016011359   A_1 = -33.98617825257627
+  <H_B> = -2.164503943895658   <P^2> = 4.365438253154701   b^T S^-1 b / N = 4.365438248706452
+  k     100  k T_A,N = -14.74998199425800   k T_Q,N = -10.17346411695375   k P_ver,N(<P^2>_N) = -3.041328393205517   (9 s)
+  k     200  k T_A,N = -15.77839239554015   k T_Q,N = -11.56745917634995   k P_ver,N(<P^2>_N) = -2.432153290828284   (9 s)
+  k     300  k T_A,N = -16.21940495067117   k T_Q,N = -12.27252064541626   k P_ver,N(<P^2>_N) = -2.098952847567916   (9 s)
+  k     500  k T_A,N = -16.63934316036007   k T_Q,N = -13.04468393126745   k P_ver,N(<P^2>_N) = -1.719799696221860   (9 s)
+  k    1000  k T_A,N = -17.02378746570724   k T_Q,N = -13.89870417106257   k P_ver,N(<P^2>_N) = -1.287754960746967   (9 s)
+  k    2000  k T_A,N = -17.25949500208015   k T_Q,N = -14.55732674860661   k P_ver,N(<P^2>_N) = -0.9486803393673567   (9 s)
+  k    3000  k T_A,N = -17.35053053768221   k T_Q,N = -14.86582531074387   k P_ver,N(<P^2>_N) = -0.7889052489969982   (9 s)
+  k    5000  k T_A,N = -17.43132303494340   k T_Q,N = -15.18677162435770   k P_ver,N(<P^2>_N) = -0.6224688030711112   (9 s)
+  k   10000  k T_A,N = -17.49975993512863   k T_Q,N = -15.52266941533290   k P_ver,N(<P^2>_N) = -0.4484552000996229   (10 s)
+    certified solve at k 10000: largest difference from the approx parts 9.3e-63, largest radius 5.2e-54 (41 s)
+  k   20000  k T_A,N = -17.53867203697588   k T_Q,N = -15.76882754531861   k P_ver,N(<P^2>_N) = -0.3213468026293496   (9 s)
+  k   30000  k T_A,N = -17.55294640457184   k T_Q,N = -15.88039545356950   k P_ver,N(<P^2>_N) = -0.2639327030522111   (10 s)
+  k   50000  k T_A,N = -17.56518240730134   k T_Q,N = -15.99396630496712   k P_ver,N(<P^2>_N) = -0.2056585904722431   (7 s)
+  k  100000  k T_A,N = -17.57515289683493   k T_Q,N = -16.11009174310440   k P_ver,N(<P^2>_N) = -0.1462960978905419   (7 s)
+  k  300000  k T_A,N = -17.58255618201939   k T_Q,N = -16.23062637742001   k P_ver,N(<P^2>_N) = -0.08498310297162411   (6 s)
+  k 1000000  k T_A,N = -17.58550396881122   k T_Q,N = -16.30623863680628   k P_ver,N(<P^2>_N) = -0.04672360769822289   (6 s)
+psi S(6) N_psi 84; ³Pᵒ half at omega 7, N 848; seconds: vectors 159, solves 211; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 3.89e-42
+  E'_A (response R(10; 8) + D5) = -17.19012541446244   A_A = -17.59037267632651   A_Q = -16.39888487662919   A_1 = -33.9892575529557
+  <H_B> = -2.164481956985822   <P^2> = 4.365347409723651   b^T S^-1 b / N = 4.365347393120005
+  k     100  k T_A,N = -14.75314997235782   k T_Q,N = -10.17350816017072   k P_ver,N(<P^2>_N) = -3.041297793407720   (9 s)
+  k     200  k T_A,N = -15.78165073734333   k T_Q,N = -11.56748220955749   k P_ver,N(<P^2>_N) = -2.432075535232857   (8 s)
+  k     300  k T_A,N = -16.22269850125235   k T_Q,N = -12.27252428549552   k P_ver,N(<P^2>_N) = -2.098852138723932   (8 s)
+  k     500  k T_A,N = -16.64266744806218   k T_Q,N = -13.04465775968550   k P_ver,N(<P^2>_N) = -1.719679682564256   (8 s)
+  k    1000  k T_A,N = -17.02713657991993   k T_Q,N = -13.89863274796637   k P_ver,N(<P^2>_N) = -1.287626855907918   (9 s)
+  k    2000  k T_A,N = -17.26285706352358   k T_Q,N = -14.55721034677237   k P_ver,N(<P^2>_N) = -0.9485602527018192   (9 s)
+  k    3000  k T_A,N = -17.35389693788116   k T_Q,N = -14.86568453461330   k P_ver,N(<P^2>_N) = -0.7887943580595501   (9 s)
+  k    5000  k T_A,N = -17.43469286523942   k T_Q,N = -15.18660312669094   k P_ver,N(<P^2>_N) = -0.6223717109286246   (9 s)
+  k   10000  k T_A,N = -17.50313225948215   k T_Q,N = -15.52246923442192   k P_ver,N(<P^2>_N) = -0.4483775884076715   (9 s)
+    certified solve at k 10000: largest difference from the approx parts 6.8e-63, largest radius 4.2e-54 (41 s)
+  k   20000  k T_A,N = -17.54204554184006   k T_Q,N = -15.76860236869855   k P_ver,N(<P^2>_N) = -0.3212869605950686   (10 s)
+  k   30000  k T_A,N = -17.55632028076024   k T_Q,N = -15.88015844759563   k P_ver,N(<P^2>_N) = -0.2638819244111040   (9 s)
+  k   50000  k T_A,N = -17.56855656530132   k T_Q,N = -15.99371693772210   k P_ver,N(<P^2>_N) = -0.2056176920651258   (9 s)
+  k  100000  k T_A,N = -17.57852725062134   k T_Q,N = -16.10982941031647   k P_ver,N(<P^2>_N) = -0.1462659774622124   (9 s)
+  k  300000  k T_A,N = -17.58593065107022   k T_Q,N = -16.23035027205966   k P_ver,N(<P^2>_N) = -0.08496484284166650   (7 s)
+  k 1000000  k T_A,N = -17.58887847102643   k T_Q,N = -16.30595381938259   k P_ver,N(<P^2>_N) = -0.04671302217064971   (6 s)
+psi S(7) N_psi 120; ³Pᵒ half at omega 7, N 848; seconds: vectors 159, solves 195; built S against po.py's exact S: max |difference| 3.3e-40; Q route with Q -> 1 against po.b_vector: 3.8e-42
+  E'_A (response R(10; 8) + D5) = -17.18951620401672   A_A = -17.59004308669912   A_Q = -16.39889273783394   A_1 = -33.98893582453306
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343203213508
+  k     100  k T_A,N = -14.75285014888017   k T_Q,N = -10.17349591991277   k P_ver,N(<P^2>_N) = -3.041286434335922   (6 s)
+  k     200  k T_A,N = -15.78133856906842   k T_Q,N = -11.56746712853955   k P_ver,N(<P^2>_N) = -2.432070791952332   (6 s)
+  k     300  k T_A,N = -16.22238132672346   k T_Q,N = -12.27250863801450   k P_ver,N(<P^2>_N) = -2.098851719763642   (6 s)
+  k     500  k T_A,N = -16.64234576806570   k T_Q,N = -13.04464252589408   k P_ver,N(<P^2>_N) = -1.719684035071248   (6 s)
+  k    1000  k T_A,N = -17.02681112672604   k T_Q,N = -13.89861963420747   k P_ver,N(<P^2>_N) = -1.287635484239830   (6 s)
+  k    2000  k T_A,N = -17.26252956417851   k T_Q,N = -14.55720035988234   k P_ver,N(<P^2>_N) = -0.9485705512594302   (6 s)
+  k    3000  k T_A,N = -17.35356873125478   k T_Q,N = -14.86567653139174   k P_ver,N(<P^2>_N) = -0.7888047052359105   (8 s)
+  k    5000  k T_A,N = -17.43436408553466   k T_Q,N = -15.18659757218170   k P_ver,N(<P^2>_N) = -0.6223814866756789   (9 s)
+  k   10000  k T_A,N = -17.50280304869193   k T_Q,N = -15.52246668862567   k P_ver,N(<P^2>_N) = -0.4483859843263747   (9 s)
+    certified solve at k 10000: largest difference from the approx parts 1.9e-63, largest radius 2.6e-54 (40 s)
+  k   20000  k T_A,N = -17.54171611741715   k T_Q,N = -15.76860233073017   k P_ver,N(<P^2>_N) = -0.3212937789093086   (10 s)
+  k   30000  k T_A,N = -17.55599078606828   k T_Q,N = -15.88015963263471   k P_ver,N(<P^2>_N) = -0.2638878591964890   (9 s)
+  k   50000  k T_A,N = -17.56822701509307   k T_Q,N = -15.99371942306146   k P_ver,N(<P^2>_N) = -0.2056226166620592   (9 s)
+  k  100000  k T_A,N = -17.57819765948583   k T_Q,N = -16.10983328122084   k P_ver,N(<P^2>_N) = -0.1462697547344648   (9 s)
+  k  300000  k T_A,N = -17.58560103329464   k T_Q,N = -16.23035563191611   k P_ver,N(<P^2>_N) = -0.08496732069474941   (9 s)
+  k 1000000  k T_A,N = -17.58854884418442   k T_Q,N = -16.30596011456283   k P_ver,N(<P^2>_N) = -0.04671466568682110   (10 s)
+total 1041 s; rows stored in he_el1_rows/d1_gap_half7.json
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_d1_gap.py second 5 6   (D_1,pr's second-order term; S(7)'s is run 30's, he_d1_output.txt)
+psi S(5) on R(10; 8) + D5: N_resp 472, E'_A -17.18624967137742, T1 203.044617014616, seconds [245.2, 60.1]
+psi S(6) on R(10; 8) + D5: N_resp 472, E'_A -17.19012541446244, T1 203.0503341228363, seconds [45.9, 49.7]
+
+## OMP_NUM_THREADS=1 python helium/checks/w3c/he_d1_gap.py hep   (He+ exact rows at the same k, for the calibration in fit)
+He+ rows at 15 k in 45 s; stored in he_el1_rows/d1_gap_hep.json
+
+## python helium/checks/w3c/he_d1_gap.py fit
+he_d1_gap fit: W(k) = k [k P_L1,N - A_1(psi) - B_1(psi)/sqrt(k) - C_1(psi) ln k / k] on half at omega 7, <P^2>_N in P_ver,N
+  S(5): A_1 = -33.9861782525763  B_1(psi) = 46.9303905989  C_1(psi) = 66.3633865083  (d0 16.5924486446; c/Z - 1 9.053e-5, rho 0.0001841);  D_1,pr = -132.180658 (first-order part -335.225275, T1 203.044617);  certified check at k 10000: 9.3e-63
+  S(6): A_1 = -33.9892575529557  B_1(psi) = 46.9294720477  C_1(psi) = 66.3688001409  (d0 16.5920798167; c/Z - 1 -7.951e-6, rho -1.555e-5);  D_1,pr = -132.1634156 (first-order part -335.2137498, T1 203.0503341);  certified check at k 10000: 6.8e-63
+  S(7): A_1 = -33.9889358245331  B_1(psi) = 46.9295041061  C_1(psi) = 66.3679893564  (d0 16.5920855434; c/Z - 1 5.286e-6, rho 1.059e-5);  D_1,pr = -132.1645513 (first-order part -335.2145978, T1 203.0500465);  certified check at k 10000: 1.9e-63
+
+  k                   W, S(5)           W, S(6)           W, S(7)     W(S(5)) - W(S(7))     W(S(6)) - W(S(7))
+       100       -172.7782202      -172.8041775      -172.8005948           0.022374647         -0.0035826546
+       200        -173.675554      -173.7161107      -173.7102154           0.034661426         -0.0058952488
+       300       -172.7905876      -172.8407105      -172.8331874           0.042599806         -0.0075230341
+       500       -170.6421428       -170.704648      -170.6949097           0.052766928         -0.0097382884
+      1000       -166.5596362       -166.638271      -166.6254738           0.065837685          -0.012797122
+      2000       -161.8601745      -161.9527892      -161.9371417           0.076967256          -0.015647506
+      3000       -159.0615563       -159.160887      -159.1437487           0.082192392          -0.017138272
+      5000       -155.6355763      -155.7414344      -155.7226455           0.087069155          -0.018788956
+     10000       -151.3314177      -151.4417377      -151.4211535           0.089735779          -0.020584208
+     20000       -147.5511064      -147.6585341      -147.6367252           0.085618756          -0.021808934
+     30000       -145.6083621       -145.708809        -145.68661           0.078247962             -0.022199
+     50000       -143.4439954      -143.5267738      -143.5045774           0.060581937          -0.022196489
+    100000       -140.9778252      -141.0096996      -140.9890493           0.011224061          -0.020650357
+    300000       -138.0008684      -137.8069857      -137.7988266            -0.2020418         -0.0081591309
+   1000000       -135.1954053      -134.1505307      -134.2116648           -0.98374053           0.061134075
+
+fits of dW(k) = W(S(a)) - W(S(7)) on the rows of each window (equal weights); dD_pr = D_1,pr(S(a)) - D_1,pr(S(7)); dg = dD - dD_pr
+  S(5) - S(7): dD_pr = -0.0161067;  rho(S(5)) - rho(S(7)) = 0.0001735
+    D + E/sqrt(k)                    k   100 to    3000 ( 7 rows): dD =  0.0906232   dg =    0.10673   kappa = dg/d(rho) =     615.2   rms 0.0044
+    D + E/sqrt(k)                    k   100 to   10000 ( 9 rows): dD =  0.0943271   dg =    0.11043   kappa = dg/d(rho) =    636.55   rms 0.0045
+    D + E/sqrt(k)                    k   300 to   10000 ( 7 rows): dD =   0.100246   dg =    0.11635   kappa = dg/d(rho) =    670.67   rms 0.0013
+    D + E/sqrt(k)                    k   300 to   30000 ( 9 rows): dD =  0.0939311   dg =    0.11004   kappa = dg/d(rho) =    634.27   rms 0.0047
+    D + E/sqrt(k)                    k  1000 to  100000 ( 9 rows): dD =  0.0615977   dg =   0.077704   kappa = dg/d(rho) =     447.9   rms 0.022
+    D + E/sqrt(k)                    k   100 to  100000 (13 rows): dD =  0.0756377   dg =   0.091744   kappa = dg/d(rho) =    528.82   rms 0.021
+    D + E/sqrt(k)                    k  1000 to 1000000 (11 rows): dD =  -0.203636   dg =   -0.18753   kappa = dg/d(rho) =   -1080.9   rms 0.28
+    D + E/sqrt(k)                    k  3000 to 1000000 ( 9 rows): dD =  -0.310494   dg =   -0.29439   kappa = dg/d(rho) =   -1696.9   rms 0.28
+    D + (E + F ln k)/sqrt(k)         k   100 to    3000 ( 7 rows): dD =   0.121862   dg =    0.13797   kappa = dg/d(rho) =    795.26   rms 0.00019
+    D + (E + F ln k)/sqrt(k)         k   100 to   10000 ( 9 rows): dD =   0.114096   dg =     0.1302   kappa = dg/d(rho) =     750.5   rms 0.0014
+    D + (E + F ln k)/sqrt(k)         k   300 to   10000 ( 7 rows): dD =   0.106371   dg =    0.12248   kappa = dg/d(rho) =    705.97   rms 0.00098
+    D + (E + F ln k)/sqrt(k)         k   300 to   30000 ( 9 rows): dD =  0.0813453   dg =   0.097452   kappa = dg/d(rho) =    561.72   rms 0.0038
+    D + (E + F ln k)/sqrt(k)         k  1000 to  100000 ( 9 rows): dD = -0.0176709   dg = -0.0015642   kappa = dg/d(rho) =   -9.0161   rms 0.014
+    D + (E + F ln k)/sqrt(k)         k   100 to  100000 (13 rows): dD =   0.054001   dg =   0.070108   kappa = dg/d(rho) =    404.11   rms 0.019
+    D + (E + F ln k)/sqrt(k)         k  1000 to 1000000 (11 rows): dD =  -0.705877   dg =   -0.68977   kappa = dg/d(rho) =   -3975.9   rms 0.2
+    D + (E + F ln k)/sqrt(k)         k  3000 to 1000000 ( 9 rows): dD =   -1.05718   dg =    -1.0411   kappa = dg/d(rho) =   -6000.8   rms 0.17
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to    3000 ( 7 rows): dD =   0.117727   dg =    0.13383   kappa = dg/d(rho) =    771.43   rms 0.00013
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to   10000 ( 9 rows): dD =   0.100312   dg =    0.11642   kappa = dg/d(rho) =    671.05   rms 0.00073
+    D + (E + F ln k)/sqrt(k) + G/k   k   300 to   10000 ( 7 rows): dD =  0.0854623   dg =    0.10157   kappa = dg/d(rho) =    585.45   rms 0.00036
+    D + (E + F ln k)/sqrt(k) + G/k   k   300 to   30000 ( 9 rows): dD =  0.0456423   dg =   0.061749   kappa = dg/d(rho) =    355.93   rms 0.0019
+    D + (E + F ln k)/sqrt(k) + G/k   k  1000 to  100000 ( 9 rows): dD =   -0.16152   dg =   -0.14541   kappa = dg/d(rho) =   -838.18   rms 0.0068
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to  100000 (13 rows): dD = 0.000690969   dg =   0.016798   kappa = dg/d(rho) =    96.823   rms 0.013
+    D + (E + F ln k)/sqrt(k) + G/k   k  1000 to 1000000 (11 rows): dD =   -1.34064   dg =    -1.3245   kappa = dg/d(rho) =   -7634.7   rms 0.14
+    D + (E + F ln k)/sqrt(k) + G/k   k  3000 to 1000000 ( 9 rows): dD =   -1.89755   dg =    -1.8814   kappa = dg/d(rho) =  -10845.0   rms 0.11
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to    3000 ( 7 rows): dD =  0.0992249   dg =    0.11533   kappa = dg/d(rho) =    664.78   rms 2.8e-5
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to   10000 ( 9 rows): dD =  0.0712212   dg =   0.087328   kappa = dg/d(rho) =    503.37   rms 0.00024
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   300 to   10000 ( 7 rows): dD =  0.0465188   dg =   0.062625   kappa = dg/d(rho) =    360.98   rms 9.6e-5
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   300 to   30000 ( 9 rows): dD = -0.0282351   dg =  -0.012128   kappa = dg/d(rho) =   -69.909   rms 0.00082
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  1000 to  100000 ( 9 rows): dD =  -0.425903   dg =    -0.4098   kappa = dg/d(rho) =   -2362.1   rms 0.0026
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to  100000 (13 rows): dD =  -0.112681   dg =  -0.096574   kappa = dg/d(rho) =   -556.66   rms 0.0082
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  1000 to 1000000 (11 rows): dD =   -2.47041   dg =    -2.4543   kappa = dg/d(rho) =  -14147.0   rms 0.08
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  3000 to 1000000 ( 9 rows): dD =   -3.56453   dg =    -3.5484   kappa = dg/d(rho) =  -20453.0   rms 0.053
+    D + a k + E/sqrt(k)              k   100 to    3000 ( 7 rows): dD =  0.0741005   dg =   0.090207   kappa = dg/d(rho) =    519.96   rms 0.0019   a = 6.58e-6
+    D + a k + E/sqrt(k)              k   100 to   10000 ( 9 rows): dD =  0.0876531   dg =    0.10376   kappa = dg/d(rho) =    598.08   rms 0.0036   a = 1.21e-6
+    D + a k + E/sqrt(k)              k   300 to   10000 ( 7 rows): dD =  0.0991738   dg =    0.11528   kappa = dg/d(rho) =    664.49   rms 0.0012   a = 1.44e-7
+    D + a k + E/sqrt(k)              k   300 to   30000 ( 9 rows): dD =    0.10453   dg =    0.12064   kappa = dg/d(rho) =    695.36   rms 0.0019   a = -6.08e-7
+    D + a k + E/sqrt(k)              k  1000 to  100000 ( 9 rows): dD =   0.115899   dg =    0.13201   kappa = dg/d(rho) =    760.89   rms 0.0012   a = -9.86e-7
+    D + a k + E/sqrt(k)              k   100 to  100000 (13 rows): dD =   0.102174   dg =    0.11828   kappa = dg/d(rho) =    681.78   rms 0.0059   a = -8.27e-7
+    D + a k + E/sqrt(k)              k  1000 to 1000000 (11 rows): dD =   0.124043   dg =    0.14015   kappa = dg/d(rho) =    807.84   rms 0.0038   a = -1.1e-6
+    D + a k + E/sqrt(k)              k  3000 to 1000000 ( 9 rows): dD =   0.128279   dg =    0.14439   kappa = dg/d(rho) =    832.25   rms 0.0029   a = -1.11e-6
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to    3000 ( 7 rows): dD =   0.126824   dg =    0.14293   kappa = dg/d(rho) =    823.86   rms 6.3e-5   a = -7.73e-7
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to   10000 ( 9 rows): dD =   0.128576   dg =    0.14468   kappa = dg/d(rho) =    833.97   rms 8.2e-5   a = -1.04e-6
+    D + a k + (E + F ln k)/sqrt(k)   k   300 to   10000 ( 7 rows): dD =   0.129974   dg =    0.14608   kappa = dg/d(rho) =    842.02   rms 1.4e-5   a = -1.1e-6
+    D + a k + (E + F ln k)/sqrt(k)   k   300 to   30000 ( 9 rows): dD =   0.129062   dg =    0.14517   kappa = dg/d(rho) =    836.77   rms 4.0e-5   a = -1.06e-6
+    D + a k + (E + F ln k)/sqrt(k)   k  1000 to  100000 ( 9 rows): dD =   0.128969   dg =    0.14508   kappa = dg/d(rho) =    836.23   rms 5.3e-5   a = -1.06e-6
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to  100000 (13 rows): dD =   0.128851   dg =    0.14496   kappa = dg/d(rho) =    835.55   rms 8.3e-5   a = -1.06e-6
+    D + a k + (E + F ln k)/sqrt(k)   k  1000 to 1000000 (11 rows): dD =   0.140859   dg =    0.15697   kappa = dg/d(rho) =    904.77   rms 0.0015   a = -1.12e-6
+    D + a k + (E + F ln k)/sqrt(k)   k  3000 to 1000000 ( 9 rows): dD =   0.148698   dg =     0.1648   kappa = dg/d(rho) =    949.95   rms 0.0011   a = -1.12e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to    3000 ( 7 rows): dD =   0.135749   dg =    0.15186   kappa = dg/d(rho) =    875.31   rms 8.7e-6   a = -1.43e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to   10000 ( 9 rows): dD =   0.131852   dg =    0.14796   kappa = dg/d(rho) =    852.85   rms 3.1e-5   a = -1.15e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   300 to   10000 ( 7 rows): dD =   0.128527   dg =    0.14463   kappa = dg/d(rho) =    833.68   rms 6.1e-6   a = -1.07e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   300 to   30000 ( 9 rows): dD =   0.127458   dg =    0.14357   kappa = dg/d(rho) =    827.52   rms 9.8e-6   a = -1.04e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  1000 to  100000 ( 9 rows): dD =   0.130658   dg =    0.14676   kappa = dg/d(rho) =    845.97   rms 3.5e-5   a = -1.06e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to  100000 (13 rows): dD =   0.129373   dg =    0.14548   kappa = dg/d(rho) =    838.56   rms 6.4e-5   a = -1.06e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  1000 to 1000000 (11 rows): dD =   0.154975   dg =    0.17108   kappa = dg/d(rho) =    986.13   rms 0.00085   a = -1.12e-6
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  3000 to 1000000 ( 9 rows): dD =   0.167836   dg =    0.18394   kappa = dg/d(rho) =    1060.3   rms 0.0005   a = -1.13e-6
+  S(6) - S(7): dD_pr = 0.00113564;  rho(S(6)) - rho(S(7)) = -2.614e-5
+    D + E/sqrt(k)                    k   100 to    3000 ( 7 rows): dD = -0.0185789   dg =  -0.019715   kappa = dg/d(rho) =    754.28   rms 0.0013
+    D + E/sqrt(k)                    k   100 to   10000 ( 9 rows): dD = -0.0203065   dg =  -0.021442   kappa = dg/d(rho) =    820.37   rms 0.0016
+    D + E/sqrt(k)                    k   300 to   10000 ( 7 rows): dD = -0.0223294   dg =  -0.023465   kappa = dg/d(rho) =    897.77   rms 0.00069
+    D + E/sqrt(k)                    k   300 to   30000 ( 9 rows): dD = -0.0230902   dg =  -0.024226   kappa = dg/d(rho) =    926.88   rms 0.00078
+    D + E/sqrt(k)                    k  1000 to  100000 ( 9 rows): dD = -0.0234512   dg =  -0.024587   kappa = dg/d(rho) =    940.69   rms 0.0007
+    D + E/sqrt(k)                    k   100 to  100000 (13 rows): dD = -0.0216882   dg =  -0.022824   kappa = dg/d(rho) =    873.24   rms 0.0017
+    D + E/sqrt(k)                    k  1000 to 1000000 (11 rows): dD = -0.00338611   dg = -0.0045217   kappa = dg/d(rho) =     173.0   rms 0.022
+    D + E/sqrt(k)                    k  3000 to 1000000 ( 9 rows): dD = 0.00408965   dg =   0.002954   kappa = dg/d(rho) =   -113.02   rms 0.023
+    D + (E + F ln k)/sqrt(k)         k   100 to    3000 ( 7 rows): dD = -0.0275863   dg =  -0.028722   kappa = dg/d(rho) =    1098.9   rms 4.4e-5
+    D + (E + F ln k)/sqrt(k)         k   100 to   10000 ( 9 rows): dD = -0.0275283   dg =  -0.028664   kappa = dg/d(rho) =    1096.7   rms 4.6e-5
+    D + (E + F ln k)/sqrt(k)         k   300 to   10000 ( 7 rows): dD = -0.0275578   dg =  -0.028693   kappa = dg/d(rho) =    1097.8   rms 4.2e-5
+    D + (E + F ln k)/sqrt(k)         k   300 to   30000 ( 9 rows): dD =  -0.026553   dg =  -0.027689   kappa = dg/d(rho) =    1059.4   rms 0.00015
+    D + (E + F ln k)/sqrt(k)         k  1000 to  100000 ( 9 rows): dD = -0.0221289   dg =  -0.023265   kappa = dg/d(rho) =     890.1   rms 0.00064
+    D + (E + F ln k)/sqrt(k)         k   100 to  100000 (13 rows): dD = -0.0251469   dg =  -0.026282   kappa = dg/d(rho) =    1005.6   rms 0.0008
+    D + (E + F ln k)/sqrt(k)         k  1000 to 1000000 (11 rows): dD =  0.0335346   dg =   0.032399   kappa = dg/d(rho) =   -1239.6   rms 0.017
+    D + (E + F ln k)/sqrt(k)         k  3000 to 1000000 ( 9 rows): dD =  0.0617316   dg =   0.060596   kappa = dg/d(rho) =   -2318.4   rms 0.016
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to    3000 ( 7 rows): dD = -0.0287634   dg =  -0.029899   kappa = dg/d(rho) =    1143.9   rms 1.2e-5
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to   10000 ( 9 rows): dD = -0.0276299   dg =  -0.028765   kappa = dg/d(rho) =    1100.6   rms 4.5e-5
+    D + (E + F ln k)/sqrt(k) + G/k   k   300 to   10000 ( 7 rows): dD = -0.0266864   dg =  -0.027822   kappa = dg/d(rho) =    1064.5   rms 1.7e-5
+    D + (E + F ln k)/sqrt(k) + G/k   k   300 to   30000 ( 9 rows): dD = -0.0251118   dg =  -0.026247   kappa = dg/d(rho) =    1004.2   rms 7.7e-5
+    D + (E + F ln k)/sqrt(k) + G/k   k  1000 to  100000 ( 9 rows): dD = -0.0155554   dg =  -0.016691   kappa = dg/d(rho) =     638.6   rms 0.00034
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to  100000 (13 rows): dD = -0.0230665   dg =  -0.024202   kappa = dg/d(rho) =    925.97   rms 0.00063
+    D + (E + F ln k)/sqrt(k) + G/k   k  1000 to 1000000 (11 rows): dD =  0.0850134   dg =   0.083878   kappa = dg/d(rho) =   -3209.1   rms 0.012
+    D + (E + F ln k)/sqrt(k) + G/k   k  3000 to 1000000 ( 9 rows): dD =   0.133464   dg =    0.13233   kappa = dg/d(rho) =   -5062.8   rms 0.01
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to    3000 ( 7 rows): dD = -0.0269335   dg =  -0.028069   kappa = dg/d(rho) =    1073.9   rms 1.9e-6
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to   10000 ( 9 rows): dD = -0.0257566   dg =  -0.026892   kappa = dg/d(rho) =    1028.9   rms 9.6e-6
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   300 to   10000 ( 7 rows): dD = -0.0248041   dg =   -0.02594   kappa = dg/d(rho) =    992.45   rms 3.0e-6
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   300 to   30000 ( 9 rows): dD = -0.0221355   dg =  -0.023271   kappa = dg/d(rho) =    890.35   rms 3.0e-5
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  1000 to  100000 ( 9 rows): dD = -0.00263787   dg = -0.0037735   kappa = dg/d(rho) =    144.37   rms 0.00014
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to  100000 (13 rows): dD =  -0.017758   dg =  -0.018894   kappa = dg/d(rho) =    722.87   rms 0.00039
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  1000 to 1000000 (11 rows): dD =   0.184185   dg =    0.18305   kappa = dg/d(rho) =   -7003.4   rms 0.0079
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  3000 to 1000000 ( 9 rows): dD =   0.288693   dg =    0.28756   kappa = dg/d(rho) =  -11002.0   rms 0.0055
+    D + a k + E/sqrt(k)              k   100 to    3000 ( 7 rows): dD = -0.0136655   dg =  -0.014801   kappa = dg/d(rho) =    566.29   rms 0.00047   a = -1.96e-6
+    D + a k + E/sqrt(k)              k   100 to   10000 ( 9 rows): dD = -0.0171776   dg =  -0.018313   kappa = dg/d(rho) =    700.66   rms 0.00093   a = -5.68e-7
+    D + a k + E/sqrt(k)              k   300 to   10000 ( 7 rows): dD = -0.0201379   dg =  -0.021274   kappa = dg/d(rho) =    813.92   rms 0.00034   a = -2.94e-7
+    D + a k + E/sqrt(k)              k   300 to   30000 ( 9 rows): dD = -0.0216407   dg =  -0.022776   kappa = dg/d(rho) =    871.42   rms 0.00052   a = -8.32e-8
+    D + a k + E/sqrt(k)              k  1000 to  100000 ( 9 rows): dD = -0.0249491   dg =  -0.026085   kappa = dg/d(rho) =     998.0   rms 0.00036   a = 2.72e-8
+    D + a k + E/sqrt(k)              k   100 to  100000 (13 rows): dD = -0.0211479   dg =  -0.022284   kappa = dg/d(rho) =    852.57   rms 0.0016   a = -1.68e-8
+    D + a k + E/sqrt(k)              k  1000 to 1000000 (11 rows): dD = -0.0295923   dg =  -0.030728   kappa = dg/d(rho) =    1175.6   rms 0.0024   a = 8.82e-8
+    D + a k + E/sqrt(k)              k  3000 to 1000000 ( 9 rows): dD =  -0.031791   dg =  -0.032927   kappa = dg/d(rho) =    1259.8   rms 0.0022   a = 9.06e-8
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to    3000 ( 7 rows): dD = -0.0266454   dg =  -0.027781   kappa = dg/d(rho) =    1062.9   rms 2.7e-5   a = -1.47e-7
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to   10000 ( 9 rows): dD = -0.0276834   dg =  -0.028819   kappa = dg/d(rho) =    1102.6   rms 4.4e-5   a = 1.12e-8
+    D + a k + (E + F ln k)/sqrt(k)   k   300 to   10000 ( 7 rows): dD = -0.0285594   dg =  -0.029695   kappa = dg/d(rho) =    1136.1   rms 2.3e-6   a = 4.68e-8
+    D + a k + (E + F ln k)/sqrt(k)   k   300 to   30000 ( 9 rows): dD = -0.0284708   dg =  -0.029606   kappa = dg/d(rho) =    1132.7   rms 4.1e-6   a = 4.26e-8
+    D + a k + (E + F ln k)/sqrt(k)   k  1000 to  100000 ( 9 rows): dD = -0.0289755   dg =  -0.030111   kappa = dg/d(rho) =    1152.0   rms 3.2e-5   a = 4.94e-8
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to  100000 (13 rows): dD = -0.0283776   dg =  -0.029513   kappa = dg/d(rho) =    1129.2   rms 8.1e-5   a = 4.56e-8
+    D + a k + (E + F ln k)/sqrt(k)   k  1000 to 1000000 (11 rows): dD = -0.0390235   dg =  -0.040159   kappa = dg/d(rho) =    1536.5   rms 0.0014   a = 9.57e-8
+    D + a k + (E + F ln k)/sqrt(k)   k  3000 to 1000000 ( 9 rows): dD = -0.0459037   dg =  -0.047039   kappa = dg/d(rho) =    1799.7   rms 0.0011   a = 1.0e-7
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to    3000 ( 7 rows): dD = -0.0305087   dg =  -0.031644   kappa = dg/d(rho) =    1210.7   rms 1.7e-6   a = 1.39e-7
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to   10000 ( 9 rows): dD = -0.0295612   dg =  -0.030697   kappa = dg/d(rho) =    1174.5   rms 7.8e-6   a = 7.03e-8
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   300 to   10000 ( 7 rows): dD = -0.0287133   dg =  -0.029849   kappa = dg/d(rho) =    1142.0   rms 1.9e-6   a = 5.03e-8
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   300 to   30000 ( 9 rows): dD = -0.0283609   dg =  -0.029497   kappa = dg/d(rho) =    1128.5   rms 3.2e-6   a = 4.14e-8
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  1000 to  100000 ( 9 rows): dD = -0.0301104   dg =  -0.031246   kappa = dg/d(rho) =    1195.5   rms 1.9e-5   a = 5.3e-8
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to  100000 (13 rows): dD = -0.0291214   dg =  -0.030257   kappa = dg/d(rho) =    1157.6   rms 2.6e-5   a = 4.99e-8
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  1000 to 1000000 (11 rows): dD =  -0.051506   dg =  -0.052642   kappa = dg/d(rho) =    2014.1   rms 0.00083   a = 1.03e-7
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  3000 to 1000000 ( 9 rows): dD = -0.0636361   dg =  -0.064772   kappa = dg/d(rho) =    2478.2   rms 0.00054   a = 1.08e-7
+
+the model's dB_1 and dC_1 tested: the same differences with a free c ln k (an error in dC_1) and b sqrt(k) (an error in dB_1) added to the offset form; section 42's model predicts c = b = 0
+  S(5) - S(7): the model's dB_1 = 0.00088649, dC_1 = -0.0046028
+    + c ln k               k   100 to   10000: dD =   0.101105   c = 0.00277   rms 4.6e-5   dg = 0.1172, so kappa rho gives g(S(7)) = 0.00715
+    + c ln k               k   100 to   30000: dD =   0.123111   c = 0.000534   rms 6.9e-5   dg = 0.1392, so kappa rho gives g(S(7)) = 0.0085
+    + c ln k               k   300 to  100000: dD =   0.129119   c = -2.92e-6   rms 5.1e-5   dg = 0.1452, so kappa rho gives g(S(7)) = 0.00886
+    + c ln k               k   100 to  100000: dD =   0.124484   c = 0.000395   rms 7.0e-5   dg = 0.1406, so kappa rho gives g(S(7)) = 0.00858
+    + b sqrt(k)            k   100 to   10000: dD =   0.123363   b = 7.6e-5   rms 5.2e-5   dg = 0.1395, so kappa rho gives g(S(7)) = 0.00851
+    + b sqrt(k)            k   100 to   30000: dD =   0.127928   b = 7.96e-6   rms 7.2e-5   dg = 0.144, so kappa rho gives g(S(7)) = 0.00879
+    + b sqrt(k)            k   300 to  100000: dD =   0.128829   b = 1.47e-6   rms 5.1e-5   dg = 0.1449, so kappa rho gives g(S(7)) = 0.00884
+    + b sqrt(k)            k   100 to  100000: dD =   0.128064   b = 5.75e-6   rms 7.1e-5   dg = 0.1442, so kappa rho gives g(S(7)) = 0.0088
+    + c ln k + b sqrt(k)   k   100 to   10000: dD = -0.0343352   c = 0.02   b = -0.000511   rms 1.2e-5   dg = -0.01823, so kappa rho gives g(S(7)) = -0.00111
+    + c ln k + b sqrt(k)   k   100 to   30000: dD =  0.0617742   c = 0.00783   b = -0.000157   rms 3.6e-5   dg = 0.07788, so kappa rho gives g(S(7)) = 0.00475
+    + c ln k + b sqrt(k)   k   300 to  100000: dD =   0.183923   c = -0.00576   b = 7.07e-5   rms 1.2e-5   dg = 0.2, so kappa rho gives g(S(7)) = 0.0122
+    + c ln k + b sqrt(k)   k   100 to  100000: dD =   0.120851   c = 0.000801   b = -6.24e-6   rms 6.9e-5   dg = 0.137, so kappa rho gives g(S(7)) = 0.00836
+  S(6) - S(7): the model's dB_1 = -3.2058e-5, dC_1 = 0.00081078
+    + c ln k               k   100 to   10000: dD = -0.0111325   c = -0.00167   rms 1.6e-5   dg = -0.01227, so kappa rho gives g(S(7)) = 0.00497
+    + c ln k               k   100 to   30000: dD = -0.0202482   c = -0.000744   rms 2.7e-5   dg = -0.02138, so kappa rho gives g(S(7)) = 0.00866
+    + c ln k               k   300 to  100000: dD = -0.0233591   c = -0.000464   rms 2.2e-5   dg = -0.02449, so kappa rho gives g(S(7)) = 0.00992
+    + c ln k               k   100 to  100000: dD = -0.0211573   c = -0.000653   rms 2.9e-5   dg = -0.02229, so kappa rho gives g(S(7)) = 0.00903
+    + b sqrt(k)            k   100 to   10000: dD = -0.0244502   b = -4.71e-5   rms 2.0e-5   dg = -0.02559, so kappa rho gives g(S(7)) = 0.0104
+    + b sqrt(k)            k   100 to   30000: dD = -0.0266627   b = -1.43e-5   rms 3.2e-5   dg = -0.0278, so kappa rho gives g(S(7)) = 0.0113
+    + b sqrt(k)            k   300 to  100000: dD = -0.0276982   b = -6.2e-6   rms 1.8e-5   dg = -0.02883, so kappa rho gives g(S(7)) = 0.0117
+    + b sqrt(k)            k   100 to  100000: dD = -0.0270506   b = -9.69e-6   rms 3.3e-5   dg = -0.02819, so kappa rho gives g(S(7)) = 0.0114
+    + c ln k + b sqrt(k)   k   100 to   10000: dD =   0.037297   c = -0.00783   b = 0.000183   rms 3.6e-6   dg = 0.03616, so kappa rho gives g(S(7)) = -0.0146
+    + c ln k + b sqrt(k)   k   100 to   30000: dD = 0.00534956   c = -0.00379   b = 6.57e-5   rms 1.2e-5   dg = 0.004214, so kappa rho gives g(S(7)) = -0.00171
+    + c ln k + b sqrt(k)   k   300 to  100000: dD = -0.0455162   c = 0.00186   b = -2.86e-5   rms 7.7e-6   dg = -0.04665, so kappa rho gives g(S(7)) = 0.0189
+    + c ln k + b sqrt(k)   k   100 to  100000: dD = -0.0191914   c = -0.000872   b = 3.38e-6   rms 2.8e-5   dg = -0.02033, so kappa rho gives g(S(7)) = 0.00823
+
+g(psi) from the two differences (D + a k + (E + F ln k)/sqrt(k), the 6 windows up to k = 100000: mean and half-spread):
+  g(S(5)) - g(S(7)) = 0.14482 +- 0.0016
+  g(S(6)) - g(S(7)) = -0.029254 +- 0.0012
+  E(S(5)) - E(S(7)) = 1.3721e-6, E(S(6)) - E(S(7)) = 5.0801e-8, E(S(7)) - E(S(8)) = 8.0265e-9;  S(8): c/Z - 1 = 1.113e-6, rho = 2.239e-6
+  (E(S(7)) - E_exact = 2.03e-9 from the geometric tail of psi's energies, ratio 0.0384)
+  model kappa rho (kappa from S(5) - S(7) = 834.7)                    : g(S(7)) =  0.008838   g(S(8)) =  0.001869
+  model kappa rho (kappa from S(6) - S(7) = 1119.0)                   : g(S(7)) =   0.01185   g(S(8)) =  0.002506
+  model kappa (c/Z - 1) (kappa from S(5) - S(7) = 1699.0)             : g(S(7)) =   0.00898   g(S(8)) =  0.001891
+  model kappa (c/Z - 1) (kappa from S(6) - S(7) = 2210.0)             : g(S(7)) =   0.01168   g(S(8)) =   0.00246
+  model kappa rho + lambda (E - E_exact) (1063.0, -2.888e+4)          : g(S(7)) =    0.0112   g(S(8)) =  0.002554
+  model alpha (c/Z - 1) + beta rho (1.885e+4, -8428.0)                : g(S(7)) =   0.01042   g(S(8)) =  0.002113
+  over the models: g(S(7)) from 0.008838 to 0.01185
+  so psi's own D_1(S(7)) = D_1,pr(S(7)) + g(S(7)) = -132.155714 to -132.152701 (D_1,pr(S(7)) = -132.164551, reading (a))
+  in E_L1 at section 42's -3.07 per unit of D_1: the printed D_1 in place of psi's own on S(7) moves E_L1 by -0.027 to -0.036 (0.005 in g: -0.015; 0.05 in D_1: -0.15)
+
+direct fits of W(k) itself (no difference). He+ (Z = 2, exact rows, exact A_1, B_1, C_1; true D_1 = -130.1929022): the fit's D_1 - true D_1, its bias; helium: the fit's D_1 - D_1,pr(psi) and, in brackets, that minus He+'s bias
+  W(k) on He+: 100: -168.33952  200: -169.42027  300: -168.68278  500: -166.74417  1000: -162.96345  2000: -158.55814  3000: -155.91943  5000: -152.67849  10000: -148.5965  20000: -145.00331  30000: -143.15009  50000: -141.0761  100000: -138.7025  300000: -135.85064  1000000: -133.73732
+    D + E/sqrt(k)                    k   100 to    3000: He+ bias     -26.68 (rms 2.8)   S(5)    -27.73 (-1.05)   S(6)    -27.85 (-1.17)   S(7)    -27.83 (-1.15)
+    D + E/sqrt(k)                    k   100 to   10000: He+ bias     -22.21 (rms 3.8)   S(5)    -23.05 (-0.835)   S(6)    -23.18 (-0.967)   S(7)    -23.16 (-0.946)
+    D + E/sqrt(k)                    k   300 to   10000: He+ bias     -17.43 (rms 2.0)   S(5)    -18.03 (-0.602)   S(6)    -18.17 (-0.742)   S(7)    -18.15 (-0.719)
+    D + E/sqrt(k)                    k   300 to   30000: He+ bias     -14.13 (rms 2.8)   S(5)    -14.59 (-0.459)   S(6)    -14.72 (-0.593)   S(7)     -14.7 (-0.569)
+    D + E/sqrt(k)                    k  1000 to  100000: He+ bias     -8.284 (rms 1.7)   S(5)    -8.502 (-0.218)   S(6)    -8.604 (-0.32)   S(7)     -8.58 (-0.296)
+    D + E/sqrt(k)                    k   100 to  100000: He+ bias     -15.46 (rms 5.5)   S(5)     -16.0 (-0.538)   S(6)    -16.12 (-0.653)   S(7)    -16.09 (-0.63)
+    D + E/sqrt(k)                    k  1000 to 1000000: He+ bias     -6.324 (rms 2.3)   S(5)    -6.352 (-0.0279)   S(6)    -6.169 (0.155)   S(7)    -6.164 (0.16)
+    D + E/sqrt(k)                    k  3000 to 1000000: He+ bias     -4.437 (rms 1.3)   S(5)    -4.349 (0.0883)   S(6)    -4.052 (0.386)   S(7)    -4.055 (0.383)
+    D + (E + F ln k)/sqrt(k)         k   100 to    3000: He+ bias     -6.737 (rms 0.2)   S(5)    -6.784 (-0.0466)   S(6)     -6.95 (-0.213)   S(7)    -6.922 (-0.185)
+    D + (E + F ln k)/sqrt(k)         k   100 to   10000: He+ bias     -4.764 (rms 0.35)   S(5)    -4.756 (0.00811)   S(6)    -4.915 (-0.151)   S(7)    -4.886 (-0.122)
+    D + (E + F ln k)/sqrt(k)         k   300 to   10000: He+ bias     -2.467 (rms 0.1)   S(5)    -2.392 (0.0745)   S(6)    -2.543 (-0.0767)   S(7)    -2.515 (-0.048)
+    D + (E + F ln k)/sqrt(k)         k   300 to   30000: He+ bias     -1.634 (rms 0.14)   S(5)     -1.54 (0.0938)   S(6)    -1.665 (-0.0314)   S(7)    -1.638 (-0.00367)
+    D + (E + F ln k)/sqrt(k)         k  1000 to  100000: He+ bias    -0.5294 (rms 0.049)   S(5)   -0.4531 (0.0763)   S(6)   -0.4748 (0.0546)   S(7)   -0.4516 (0.0778)
+    D + (E + F ln k)/sqrt(k)         k   100 to  100000: He+ bias     -2.454 (rms 0.55)   S(5)    -2.402 (0.052)   S(6)    -2.499 (-0.0443)   S(7)    -2.473 (-0.0181)
+    D + (E + F ln k)/sqrt(k)         k  1000 to 1000000: He+ bias     -0.271 (rms 0.073)   S(5)    0.1524 (0.423)   S(6)    0.8746 (1.15)   S(7)    0.8422 (1.11)
+    D + (E + F ln k)/sqrt(k)         k  3000 to 1000000: He+ bias   -0.08479 (rms 0.019)   S(5)    0.5124 (0.597)   S(6)     1.614 (1.7)   S(7)     1.553 (1.64)
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to    3000: He+ bias      -1.11 (rms 0.01)   S(5)   -0.9715 (0.138)   S(6)    -1.135 (-0.0253)   S(7)    -1.105 (0.00457)
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to   10000: He+ bias    -0.5714 (rms 0.021)   S(5)   -0.4406 (0.131)   S(6)   -0.5857 (-0.0144)   S(7)    -0.557 (0.0144)
+    D + (E + F ln k)/sqrt(k) + G/k   k   300 to   10000: He+ bias    -0.1442 (rms 0.0034)   S(5)  -0.01826 (0.126)   S(6)   -0.1476 (-0.0034)   S(7)   -0.1198 (0.0244)
+    D + (E + F ln k)/sqrt(k) + G/k   k   300 to   30000: He+ bias   -0.04621 (rms 0.0051)   S(5)   0.08261 (0.129)   S(6)  -0.00539 (0.0408)   S(7)   0.02086 (0.0671)
+    D + (E + F ln k)/sqrt(k) + G/k   k  1000 to  100000: He+ bias    0.05714 (rms 0.00024)   S(5)   0.07938 (0.0222)   S(6)    0.2081 (0.151)   S(7)    0.2248 (0.168)
+    D + (E + F ln k)/sqrt(k) + G/k   k   100 to  100000: He+ bias    -0.1865 (rms 0.034)   S(5)  -0.08992 (0.0966)   S(6)   -0.1309 (0.0556)   S(7)   -0.1067 (0.0798)
+    D + (E + F ln k)/sqrt(k) + G/k   k  1000 to 1000000: He+ bias     0.0402 (rms 0.0016)   S(5)    0.7926 (0.752)   S(6)     2.201 (2.16)   S(7)     2.117 (2.08)
+    D + (E + F ln k)/sqrt(k) + G/k   k  3000 to 1000000: He+ bias    0.03282 (rms 0.0011)   S(5)     1.158 (1.13)   S(6)     3.172 (3.14)   S(7)     3.039 (3.01)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to    3000: He+ bias     0.4488 (rms 0.00019)   S(5)    0.5624 (0.114)   S(6)     0.419 (-0.0298)   S(7)    0.4471 (-0.00172)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to   10000: He+ bias     0.3302 (rms 0.00092)   S(5)    0.4532 (0.123)   S(6)     0.339 (0.0088)   S(7)    0.3659 (0.0357)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   300 to   10000: He+ bias     0.2378 (rms 0.00022)   S(5)    0.3875 (0.15)   S(6)    0.2989 (0.0611)   S(7)    0.3248 (0.0871)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   300 to   30000: He+ bias     0.1654 (rms 0.0007)   S(5)    0.2941 (0.129)   S(6)    0.2829 (0.118)   S(7)    0.3062 (0.141)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  1000 to  100000: He+ bias    0.05639 (rms 0.00024)   S(5)  -0.08159 (-0.138)   S(6)    0.3244 (0.268)   S(7)    0.3282 (0.272)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k   100 to  100000: He+ bias      0.176 (rms 0.0044)   S(5)    0.2243 (0.0483)   S(6)     0.302 (0.126)   S(7)    0.3209 (0.145)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  1000 to 1000000: He+ bias    0.02621 (rms 0.00081)   S(5)     1.564 (1.54)   S(6)     4.202 (4.18)   S(7)     4.019 (3.99)
+    D + (E + F ln k)/sqrt(k) + (G + H ln k)/k k  3000 to 1000000: He+ bias    0.01382 (rms 0.00022)   S(5)     2.589 (2.57)   S(6)     6.425 (6.41)   S(7)     6.137 (6.12)
+    D + a k + E/sqrt(k)              k   100 to    3000: He+ bias     -37.76 (rms 0.94)   S(5)    -39.35 (-1.59)   S(6)    -39.46 (-1.7)   S(7)    -39.44 (-1.68)
+    D + a k + E/sqrt(k)              k   100 to   10000: He+ bias     -30.27 (rms 2.0)   S(5)    -31.49 (-1.22)   S(6)    -31.61 (-1.34)   S(7)    -31.59 (-1.32)
+    D + a k + E/sqrt(k)              k   300 to   10000: He+ bias     -24.05 (rms 0.77)   S(5)    -24.95 (-0.898)   S(6)    -25.08 (-1.03)   S(7)    -25.06 (-1.01)
+    D + a k + E/sqrt(k)              k   300 to   30000: He+ bias     -20.19 (rms 1.3)   S(5)    -20.91 (-0.723)   S(6)    -21.06 (-0.866)   S(7)    -21.03 (-0.843)
+    D + a k + E/sqrt(k)              k  1000 to  100000: He+ bias     -11.73 (rms 0.95)   S(5)    -12.07 (-0.338)   S(6)    -12.22 (-0.496)   S(7)     -12.2 (-0.47)
+    D + a k + E/sqrt(k)              k   100 to  100000: He+ bias     -20.85 (rms 3.8)   S(5)    -21.62 (-0.768)   S(6)    -21.76 (-0.908)   S(7)    -21.74 (-0.886)
+    D + a k + E/sqrt(k)              k  1000 to 1000000: He+ bias     -8.223 (rms 1.6)   S(5)    -8.502 (-0.279)   S(6)    -8.673 (-0.45)   S(7)    -8.642 (-0.419)
+    D + a k + E/sqrt(k)              k  3000 to 1000000: He+ bias     -6.038 (rms 0.78)   S(5)     -6.26 (-0.222)   S(6)    -6.438 (-0.399)   S(7)    -6.405 (-0.366)
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to    3000: He+ bias      -11.9 (rms 0.065)   S(5)    -12.12 (-0.211)   S(6)    -12.29 (-0.382)   S(7)    -12.26 (-0.354)
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to   10000: He+ bias      -8.11 (rms 0.15)   S(5)    -8.196 (-0.0864)   S(6)     -8.37 (-0.26)   S(7)    -8.341 (-0.231)
+    D + a k + (E + F ln k)/sqrt(k)   k   300 to   10000: He+ bias     -4.749 (rms 0.036)   S(5)    -4.727 (0.0218)   S(6)    -4.903 (-0.154)   S(7)    -4.873 (-0.124)
+    D + a k + (E + F ln k)/sqrt(k)   k   300 to   30000: He+ bias     -3.211 (rms 0.072)   S(5)    -3.149 (0.0613)   S(6)    -3.324 (-0.114)   S(7)    -3.295 (-0.0839)
+    D + a k + (E + F ln k)/sqrt(k)   k  1000 to  100000: He+ bias    -0.9826 (rms 0.024)   S(5)   -0.8448 (0.138)   S(6)     -1.02 (-0.0374)   S(7)   -0.9899 (-0.00726)
+    D + a k + (E + F ln k)/sqrt(k)   k   100 to  100000: He+ bias     -4.066 (rms 0.38)   S(5)    -4.027 (0.0396)   S(6)    -4.201 (-0.135)   S(7)    -4.172 (-0.105)
+    D + a k + (E + F ln k)/sqrt(k)   k  1000 to 1000000: He+ bias    -0.4945 (rms 0.05)   S(5)   -0.6204 (-0.126)   S(6)   -0.8175 (-0.323)   S(7)   -0.7773 (-0.283)
+    D + a k + (E + F ln k)/sqrt(k)   k  3000 to 1000000: He+ bias    -0.1837 (rms 0.013)   S(5)   -0.4901 (-0.306)   S(6)   -0.7019 (-0.518)   S(7)   -0.6549 (-0.471)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to    3000: He+ bias     -2.521 (rms 0.0032)   S(5)    -2.354 (0.167)   S(6)    -2.537 (-0.0161)   S(7)    -2.506 (0.0155)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to   10000: He+ bias     -1.412 (rms 0.0088)   S(5)    -1.278 (0.134)   S(6)    -1.457 (-0.0447)   S(7)    -1.426 (-0.014)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   300 to   10000: He+ bias    -0.5282 (rms 0.0012)   S(5)   -0.4369 (0.0913)   S(6)   -0.6114 (-0.0832)   S(7)   -0.5816 (-0.0533)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   300 to   30000: He+ bias    -0.2265 (rms 0.0028)   S(5)  -0.08714 (0.139)   S(6)   -0.2602 (-0.0337)   S(7)   -0.2307 (-0.00418)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  1000 to  100000: He+ bias    0.06164 (rms 0.00022)   S(5)    0.2471 (0.185)   S(6)   0.06904 (0.0074)   S(7)    0.1003 (0.0386)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k   100 to  100000: He+ bias    -0.4177 (rms 0.024)   S(5)   -0.2616 (0.156)   S(6)   -0.4373 (-0.0197)   S(7)   -0.4071 (0.0106)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  1000 to 1000000: He+ bias    0.05703 (rms 0.00041)   S(5)   -0.3981 (-0.455)   S(6)   -0.6219 (-0.679)   S(7)   -0.5692 (-0.626)
+    D + a k + (E + F ln k)/sqrt(k) + G/k k  3000 to 1000000: He+ bias    0.05276 (rms 0.00035)   S(5)   -0.7654 (-0.818)   S(6)    -1.014 (-1.07)   S(7)   -0.9494 (-1.0)

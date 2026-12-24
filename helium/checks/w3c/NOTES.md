@@ -763,6 +763,32 @@ without them, never printed), counts only.
 on He⁺, where every row is exact (section 42): one electron only, no helium number, no integral of helium rows over k.
 Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 32 (2026-12-24, start 06:00 UTC): the same slip as runs 5 to 31, nothing of the lead's seen
+
+Run 32's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 27 to 31 and their log lines (the session's
+own start-up context listed the same commits), and a clean working tree. Then the line counts of `JOURNAL.md`,
+`helium/TASKS.md` and `CLAIMS.md` (`wc -l` only), the names in the repository's root and in `helium/` (folder names
+only; `w3` among them, not opened), the last 12 headings of `JOURNAL.md` (all W3c's), W3c's run 25 to 31 entries by line
+range (4320 to the end, all W3c's); the names in `tools/`, in `helium/checks/` and in this folder (in two prints),
+this file's line count and headings, section 0's runs 1 to 3 (with the first lines of run 4), a `grep` of this file for
+"print_entry" and "helper"; then `print_entry.py`'s head and `print_entry.py W3c` (W3c's entry only; the tool saved that
+print to a file outside the repository and showed its first 2 KB, of W3c's own entry; then saved to `/tmp` and printed by
+line and character range), and from there on the rule was kept. Also seen, all allowed: this file's section 0 (runs 30
+and 31) and sections 16, 17, 33, 41 and 42; parts of `he_pl1_parts.py`, `he_ea.py`, `he_pl1_cn.py`, `he_pl1_fast.py`,
+`he_pl1_a.py`, `he_pl1_bown.py`, `he_d1.py`, `he_d2.py`, `he_pl1_ver.py`, `he_pl2_ladder.py`, `hep_el1_tail.py` and
+`hyd_el1.py`; parts of `he_ea_output.txt`, `he_pl1_cn_output.txt`, `he_pl1_a_output.txt`, `he_pl1_bown_output.txt`,
+`he_pl1_parts_output.txt` and `he_d1_output.txt`; the keys of `he_pl1_parts_rows/half.json` and
+`he_el1_rows/hep_z2_pl1.json`; the names in `he_ea_rows/`, `he_pl1_parts_rows/` and `he_el1_rows/`; the root
+`.gitignore`; the heads of `tests/test_w3c_pl1_parts.py` and `tools/test_shards.py`. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`, the claim rows that cite W3, W3's
+transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The
+fast tests were run without `tests/test_w3_*.py` (file lists built without them, never printed), counts only.
+
+**Decision for run 32.** Blind, like runs 5 to 11 and 14 to 31. It measures the gap between ψ's own D₁ and appendix A's
+printed D₁ on the helium rows, by differences between trial functions (section 43): constants only, no integral over k,
+no value of E_L1. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -3522,3 +3548,71 @@ B₁ = 32√2, C₁ = 64, D₁ = −130.192 902 (section 9's projected D₁).
 - **Next, for a blind run:** ψ's own D₁, or a measured bound on its gap to the printed D₁ (section 41; dI₁/dD₁ = −14.5);
   then rule HE-E1 with EFGHI on the P2 nodes, A₁ from ψ and δψ_A, B₁ and C₁ of ψ by this section's forms, and this
   calibration's bias in its u, pushed before its rows. Then E_L(2³S), then 2³P.
+
+## 43. Run 32: the gap between ψ's own D₁ and appendix A's printed D₁, measured by differences of the helium rows between trial functions (blind; constants only, no integral over k, no value of E_L1)
+
+Code `he_d1_gap.py`, output `he_d1_gap_output.txt`, rows `he_el1_rows/d1_gap_half7.json` (helium),
+`he_el1_rows/d1_gap_second.json` (second-order terms) and `he_el1_rows/d1_gap_hep.json` (He⁺), δψ_A's source vectors
+`he_ea_rows/b_psi5_R10_8_D5.json` and `b_psi6_R10_8_D5.json` (`he_ea.py resp 5 10` and `resp 6 10`, appended to
+`he_ea_output.txt`), tests `tests/test_w3c_d1_gap.py` (5 tests, 7 s). Every number is an estimate on a finite basis.
+
+- **The question.** Rule HE-E1 must subtract D₁/k and cannot fit it (section 42), and an error of 1 in D₁ moves E_L1 by
+  about 3.1. Appendix A's D₁ (section 41) assumes an eigenstate; the rows on a trial function ψ follow ψ's own
+  D₁(ψ) = D₁,pr(ψ) + g(ψ). For P_L2 the same gap was 12.9, −1.93, 0.376 and −0.053 at ω_ψ 3 to 6 (section 17).
+- **The method.** With ψ's own A₁, B₁ and C₁, W(k) = k[kP_L1,N − A₁(ψ) − B₁(ψ)/√k − C₁(ψ) ln k/k] tends to
+  D₁(ψ) + (E + F ln k)/√k + …. On one ψ those k^(−3/2) terms hide D₁ (W runs from −172.8 at k = 100 to −151.4 at 10⁴ on
+  S(7)). Between two ψ on the same basis they nearly cancel, and so does most of the basis's error. So the difference
+  dW between ψ = S(a) and S(7) is fitted, and dg = dD − [D₁,pr(S(a)) − D₁,pr(S(7))]. Rows: all three parts of P_L1,N
+  from one solve per k, on rule HE-E2's `half` at ω 7 (N 848), for S(5), S(6) and S(7), at 15 k from 100 to 10⁶
+  (P_ver with ⟨P²⟩_N, section 39; one build of HB0, Qm and S in 606 s; flint's approx solve at 320 bits). A₁ from ψ
+  and δψ_A directly (R(10; 8) + D5 for all three ψ), B₁(ψ) and C₁(ψ) by section 42's forms, D₁,pr from run 30's
+  first-order parts plus the second-order term on the same δψ_A.
+- **Checks.** A certified solve at k = 10⁴ gives every part to 9.3 × 10⁻⁶³ or better of the approx solve. On S(7) the
+  rows of T_A and T_Q equal run 29's certified rows at all nine shared k (a test, to 10⁻²⁰), and k P_ver,N with the
+  exact ⟨P²⟩ equals run 28's rows for S(5), S(6) and S(7) (a test, to 10⁻¹⁴). A₁(S(7)) = −33.988 936 (section 39). The
+  second-order solves give he_ea's E'_A rows (−17.186 249 67 for S(5), −17.190 125 41 for S(6)).
+- **The constants on the three ψ:**
+
+  | ψ | A₁(ψ) | B₁(ψ) | C₁(ψ) | D₁,pr(ψ) (first-order part + second-order term) | ρ |
+  |---|---|---|---|---|---|
+  | S(5) | −33.986 178 25 | 46.930 390 6 | 66.363 386 5 | −132.180 658 (−335.225 275 + 203.044 617) | 1.84 × 10⁻⁴ |
+  | S(6) | −33.989 257 55 | 46.929 472 0 | 66.368 800 1 | −132.163 416 (−335.213 750 + 203.050 334) | −1.55 × 10⁻⁵ |
+  | S(7) | −33.988 935 82 | 46.929 504 1 | 66.367 989 4 | −132.164 551 (−335.214 598 + 203.050 047) | 1.06 × 10⁻⁵ |
+
+- **The differences.** dW(S(5) − S(7)) is 0.022, 0.066, 0.090, 0.011 and −0.98 at k = 100, 10³, 10⁴, 10⁵ and 10⁶;
+  dW(S(6) − S(7)) is −0.004, −0.013, −0.021, −0.021 and +0.061. Above about 10⁴ a term linear in k takes over: the basis's
+  error of P_ver (section 39's steps with ⟨P²⟩_N), which acts as a small offset of kP between ψ (the fits' a = −1.06 × 10⁻⁶ for S(5) − S(7), about
+  +5 × 10⁻⁸ for S(6) − S(7)). So the fit needs an offset term a·k in W, as rule HE-E3's fit did. Without it, dD drifts with the window
+  (for example 0.118 to −0.162 for S(5) − S(7) with D + (E + F ln k)/√k + G/k). With it, the form
+  D + a k + (E + F ln k)/√k is steady on all six windows up to 10⁵ (rms 10⁻⁵ to 8 × 10⁻⁵):
+  **g(S(5)) − g(S(7)) = 0.1448 ± 0.0016 and g(S(6)) − g(S(7)) = −0.0293 ± 0.0012** (mean and half-spread of the
+  windows; dD_pr is −0.0161 and +0.0011). Windows that reach 10⁶ move them by 0.01 to 0.02 (by up to 0.04 with a G/k term
+  added).
+- **The gap follows ψ's cusp error, roughly.** The two differences have opposite signs, as ρ(S(a)) − ρ(S(7)) has
+  (+1.74 × 10⁻⁴ and −2.61 × 10⁻⁵). As g = κρ they give κ = 835 and 1 119, so the scaling holds only to about 30 %.
+  Six simple models of g, each fixed on the two differences (κρ and κ(c/Z − 1) from either difference; κρ plus a term
+  in ψ's energy error; α(c/Z − 1) + βρ; ψ's energy differences are exact sums, E(S(7)) − E_exact from the geometric tail
+  of ψ's energies), give **g(S(7)) = +0.0088 to +0.0119** and g(S(8)) = +0.0019 to +0.0026. So ψ's own
+  D₁(S(7)) = −132.1557 to −132.1527 against D₁,pr(S(7)) = −132.1646 (reading (a)). At section 42's −3.07 per unit
+  of D₁, the printed D₁ in place of ψ's own would move E_L1 by −0.027 to −0.036.
+  For comparison, P_L2's gap was about 3 300ρ at ω_ψ 6 (section 17). P_L1's gap, about 1 000ρ, is smaller in that
+  ratio.
+- **Section 42's B₁(ψ) and C₁(ψ), tested on helium.** With a free c ln k or b√k added to the offset form, the fits
+  return c = −3 × 10⁻⁶ to 2.8 × 10⁻³ and b = 1.5 × 10⁻⁶ to 7.6 × 10⁻⁵ for S(5) − S(7). The model's own changes there are
+  dC₁ = −4.60 × 10⁻³ and dB₁ = 8.86 × 10⁻⁴. On windows to 10⁵ that is within about 10 % of dC₁ and 1 % of dB₁. For
+  S(6) − S(7), where the model's changes are small (dC₁ = 8.1 × 10⁻⁴, dB₁ = −3.2 × 10⁻⁵), c = −4.6 × 10⁻⁴ to −1.7 × 10⁻³ and
+  b = −6 × 10⁻⁶ to −4.7 × 10⁻⁵. So the model holds there only to about its own size, a few 10⁻⁴ in C₁ (about 0.01 in E_L1
+  through section 42's dI₁/dC₁). With c free, g(S(6)) − g(S(7)) moves to −0.012 to −0.024 on the four windows, and the
+  κρ reading of those gives g(S(7)) = 0.0050 to 0.0099. So **g(S(7)) = +0.005 to +0.012** is the fair range.
+- **The printed D₁ itself, checked through He⁺.** The same forms fitted to W itself (no difference) are biased by the
+  k^(−3/2) terms, but the bias can be measured on He⁺, whose rows (rule H-E1's L96, 60 digits, at the same 15 k) and
+  D₁ = −130.192 902 are exact. On S(7), the fitted D₁ minus D₁,pr minus He⁺'s bias for the same form and window is
+  −0.053 to +0.039 for D + a k + (E + F ln k)/√k + G/k on the six windows up to 10⁵. It is +0.005, +0.014 and +0.024
+  for D + (E + F ln k)/√k + G/k on (100, 3 000), (100, 10⁴) and (300, 10⁴). The windows that reach 10⁵ without the
+  offset term miss by up to 0.27, from the basis's error above. S(5) and S(6) give the same residuals plus their
+  measured differences (0.09 to 0.19 and −0.08 to +0.01 with the offset form). So the projected D₁,pr holds for 2³S to
+  about ±0.05, not only to section 41's ±3, now with every e-e term in it tested at that level. That is ±0.15 in E_L1 at −3.07 per unit.
+- **For rule HE-E1:** D₁ = D₁,pr(ψ) + g(ψ) with g(S(7)) = +0.005 to +0.012, or D₁,pr with ψ = S(8) (g about 0.002).
+  The ±0.05 of the check through He⁺ bounds what the differences cannot see: a ψ-independent error of the formula. The rule
+  must say which of the two enters its u. The rows' basis error, seen here as the offset between ψ, also sits in each
+  ψ's own rows (about 10⁻⁶ in kP above 10⁴ on `half` at ω 7). Rule HE-E1 should test it on its ladders.
