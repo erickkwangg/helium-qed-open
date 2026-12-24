@@ -4655,3 +4655,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: D₂ of 2³P from YPP18's formula and each state's own D (stored as strings with the rows); a ladder trial on ω 4 and 5 with spacing 2 and steep functions of higher degree; then rule HE2P-E2 for E_L2(2³P), pushed before its rows. For the owner: whether rule HE-EL's guard gA may compare numbers to a tolerance (a deviation), and whether this run's listing of the lead's file names counts as exposure. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 14:45 UTC — W3c Blind check of W3 (run 42)
+- Did: Run 42 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (6a95132), so nothing to fix.
+  - **Not fully blind this run: the same slip as runs 13 and 41.** Before printing W3c's entry, I listed the file names in the lead's folder (`helium/w3/`, all of them) and the test file names containing "w3". No file was opened and no name holds a result. As runs 13 and 41 did, this run formed no helium number, wrote no rule and compared nothing. `helium/checks/w3c/NOTES.md` section 0 lists what was seen, by kind.
+  - **Built the next tool for 2³P: each state's own large-k constant D** (`he_2p_own_d.py`). At high photon energy k, the E_L2 integrand goes like A + B/√k + (C ln k + D)/k, and a rule must subtract the state's own constants, as rule HE-E2 did for 2³S. The 2³S code (run 9) handled a one-component state; a P state has three components and the current has a direction, so the same formula now runs on 3 × 3 tensors.
+  - **Checked it only on states that are not helium's**: run 40's five model states, a non-interacting 1s2p state that can be solved exactly, run 40's stored rows, and one new row trial of run 40's control state with a richer basis (ω 6; 34 minutes).
+- Found: (everything here is on model states; estimates unless marked exact)
+  - **The code is right wherever it can be checked exactly.** Pointwise against Cartesian derivatives by SymPy: agreement to 40 digits. A₂ against the separate route of run 37: 1 × 10⁻¹⁴. C against the exact C₂(1 + ρ) of run 39: 6 × 10⁻¹⁴.
+  - **The whole route, exactly, on a state with a p electron.** For the non-interacting 1s2p state, D must be the one-electron D of 1s plus that of 2p plus a Pauli-blocking term. The two-electron code meets that sum to 2 × 10⁻¹⁴ (Z = 1) and 1.5 × 10⁻¹² (Z = 2). D(2p) = −Z⁶/48, and the Pauli term turns out to be zero by symmetry.
+  - **The rows support the formula's D.** With each state's own D subtracted, the remainder in run 40's rows falls off like 1/√k from k = 100 to 316, as it did for 2³S. On the control state, richer bases (ω 4, 5, 6) move the rows towards the formula, each step about 0.43 of the one before. The fitted D goes −56.7, −54.4, −53.5 and extrapolates to −52.7, against the formula's −52.0.
+  - **The limit for 2³P is the basis at high k.** Above k ≈ 3000 even the ω 6 rows bend away. Its exact channel matrices took 21 of the 34 minutes, so a 2³P rule's bases may need a faster build or a DGX Spark job.
+  - Tests: the fast set passed (1 293 passed, 6 skipped, without the lead's test files; three shards, about 15 minutes). The new `tests/test_w3c_2p_own_d.py` (7 tests; two marked slow) passed in full.
+  - No new claim: no value was formed.
+  - My mistakes: the slip at the start, the third of its kind. The first command after `git log` must print W3c's entry.
+  - Proposal for the owner (repeated from run 40): the run's instructions or `tools/agent_preflight.py` could print W3c's entry and its blind rule first.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: the own D and YPP18's D₂ on the shared 2³P states; ladder trials with steep functions of degree 5 or more, read with the own D; then rule HE2P-E2 for E_L2(2³P), pushed before its rows. For the owner: whether the listings of runs 13, 41 and 42 count as exposure. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

@@ -4735,3 +4735,31 @@ Numbers are quoted from those outputs.
     drift that section 53 saw on every state, here read against an exact D instead of the fits' D.
   - b = 5/2 (cusp 25 % too high, ρ = 0.56) has much larger next terms: y grows in size like a large F ln k (−532 to −1 391);
     its three-point fit gives 162.95 against D(Φ) = 160.05 (1.8 %).
+- **Run 42's trial: the control on ω 6** (steep functions of degree 5, the ratio-2 ladder κ = 10 to 2 560; channel sizes
+  S 525, Pe 444, De 1 248; 34 minutes, 21 of them for the exact matrices; `he_2p_own_d_rows_output.txt`, made by
+  he_2p_prod_b.rows from a driver whose header line is in the file). Basis-limit gap 0.0225 (ω 4: 0.0485, ω 5: 0.0306); B
+  fits on the two lowest windows B/B₂ − 1 = −4.7 × 10⁻⁵ and 1.4 × 10⁻⁴ (ω 5: 4.3 × 10⁻⁵, 3.2 × 10⁻⁴). With D(Φ):
+
+  | control | D_eff(10²) | D_eff(10³) | D_eff(10⁴) | y(100) | y(316) | y(1 000) | y(3 162) | three-point D (k = 100 to 1 000) |
+  |---|---|---|---|---|---|---|---|---|
+  | ω 4 | −28.93 | −46.79 | −64.84 | 230.82 | 212.13 | 165.24 | −41.77 | −56.659 |
+  | ω 5 | −28.86 | −46.15 | −57.36 | 231.51 | 215.74 | 185.35 | 76.96 | −54.420 |
+  | ω 6 | −28.83 | −45.88 | −54.14 | 231.79 | 217.27 | 193.94 | 127.96 | −53.462 |
+  | geometric limit (a reading) | | | −51.7 | 232.0 | 218.4 | 200.3 | 166.4 | −52.74 |
+
+  - From ω 4 to 5 to 6 every row steps in a ratio of 0.41 to 0.43 (k = 100 to 10⁴), so the degree of the steep functions,
+    not their density or top, drives the convergence here, and a geometric limit is a fair reading. The three-point D fits
+    (E and F free) go −56.66, −54.42, −53.46 (steps +2.24, +0.96), towards −52.74, which is 0.73 from D(Φ) = −52.01.
+  - With D = D(Φ), the limit y falls by 13.8 per unit of ln k from k = 100 to 10³ (232.0 to 200.3), as 2³S's rows did with
+    its derived D (section 17: 237, 223, 207 at k = 100, 300, 1 000; F = −10 to −15). A y flat in ln k would instead need
+    D ≈ −53.5. So the rows agree with D(Φ) to about 0.7 if the next terms are free, and exactly if they are 2³S-like (a
+    reading; an estimate, not a proof).
+  - Beyond k ≈ 3 × 10³ even the ω 6 rows bend down (y(10⁴) = −212.5), so the 2³P rule needs ladders of degree ≥ 5 and its
+    tail fits must start below about 10³ on such bases, or bases that reach further (the 2³S half ladders followed P_L2 to
+    about 10⁴ with degree 4, section 17).
+- **For rule HE2P-E2.** Subtract each state's own A₂, B = B₂(1 + ρ), C = C(Φ) = C₂(1 + ρ) (section 53) and D(Φ) (this
+  section); the code is ready for the shared 2³P states and was not run on them (run 42 forms no helium number). Next, in a
+  blind run: D(Φ) and YPP18's D₂ on the shared states (their gap is the state's residual, as for 2³S), timed at ω 3 first;
+  then ladder trials of degree 5 and 6 on the shared states, read by y(k); then the rule, pushed before its rows. Each ω 6
+  trial of the model cost 34 minutes on one core, most of it in the exact channel matrices (he_2p_channels), which a rule's
+  bases will need several times: worth a faster build (as run 27 did for H_B) or a `needs-spark` job.
