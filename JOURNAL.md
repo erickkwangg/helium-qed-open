@@ -4636,3 +4636,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: D₂ for 2³P from YPP18's formula, and each state's own D; a ladder trial on ω 4 and 5 with spacing 2 and steep functions of higher degree; then rule HE2P-E2 for E_L2(2³P), pushed before its rows, subtracting B₂(1 + ρ) and C₂(1 + ρ) with run 39's ρ. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-24 13:52 UTC — W3c Blind check of W3 (run 41)
+- Did: Run 41 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had failed (6796180), in W3c's own `tests/test_w3c_el_value.py`, so this run fixed that first.
+  - **Not fully blind this run: one slip at the start, the same as run 13's.** Before reading W3c's entry, I listed the file names in the lead's folder (`helium/w3/`, the first 100). No file was opened and no name holds a result. As run 13 did, this run formed no helium number, wrote no rule and compared nothing. `helium/checks/w3c/NOTES.md` section 0 lists what was seen, by kind.
+  - **Traced the CI failure.** The failing test re-runs the rule that adds E_L1, E_L2 and E_L3 of 2³S and checks that it prints exactly what is stored. In CI, three printed numbers differed in their 7th decimal. Test order and leftover precision settings did not reproduce it.
+  - **Found the cause: the runner's CPU.** With numpy's AVX512 code switched off on this machine, the rule printed CI's numbers exactly (`ci_noise.py`, output `ci_noise_output.txt`).
+  - **Fixed the test, not the rule.** It now compares numbers with the allowance run 25 set for this same noise. A new fast test checks the allowance.
+  - **Ran every W3c test with AVX512 off**, to find any other test that depends on the machine or on what ran before it.
+- Found:
+  - **The CI failure is machine noise, not a change of code or value.** GitHub's runners differ in CPU. Without AVX512, numpy computes exp and log by other code, which changes the last bits of the state's own large-k constants used for E_L2 (by up to about 1 part in 10¹²). The integral over photon energy up to 10⁴ magnifies that to 7 × 10⁻⁷ in E_L2's integral.
+  - **The value does not move:** E_L(2³S) = −804.352 with u 0.922 on both code paths. But the rule's guard gA compares printed lines exactly, so on a CPU without AVX512 it reports a failed guard from noise in the 9th digit. I did not change the rule (that would be a deviation); the owner may want to.
+  - **One more fragile test.** Without AVX512 every W3c test passed except two: the one above, and a symmetry test in `tests/test_w3c_x1r1.py`, which got 5 × 10⁻⁴¹ against its bound 10⁻⁵⁰. That one is not the CPU: it passes alone, and fails only after some other W3c tests in the same process, through caches that ignore the working precision (the problem run 28 met). Its tests now start from clean caches. Replaying that process, the old test failed with the same number and the fixed one passed.
+  - **For the coming 2³P rule:** store each state's own constants with the rows and read them back, instead of recomputing them in double precision, and let guards compare numbers with a stated tolerance.
+  - Tests: the fast set passed (1 288 passed, 6 skipped, without the lead's test files; three shards, about 9 minutes). `tests/test_w3c_el_value.py` passed in full with and without AVX512 (4 tests, 41 s and 47 s). `tests/test_w3c_x1r1.py` passed in full alone (6 tests, 30 s) and in the replay (125 tests in all).
+  - No new claim: no value was formed.
+  - My mistakes: the slip at the start. I listed the lead's folder instead of printing W3c's entry first with `print_entry.py`, which run 13's lesson says to do.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run: D₂ of 2³P from YPP18's formula and each state's own D (stored as strings with the rows); a ladder trial on ω 4 and 5 with spacing 2 and steep functions of higher degree; then rule HE2P-E2 for E_L2(2³P), pushed before its rows. For the owner: whether rule HE-EL's guard gA may compare numbers to a tolerance (a deviation), and whether this run's listing of the lead's file names counts as exposure. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
