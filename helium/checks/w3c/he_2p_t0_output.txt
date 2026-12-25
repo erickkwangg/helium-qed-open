@@ -1,0 +1,8 @@
+(T0) omega 1: 8 P primitives; channels Po 60, Do 12, Fo 24; max |C + C^T + (10/3) M| = 0 (max |M| = 8136.98)  (1.4 s)
+(T0) omega 2: 10 P primitives; channels Po 70, Do 20, Fo 40; max |C + C^T + (10/3) M| = 0 (max |M| = 2092.29)  (0.6 s)
+(T0) sabotage, weight of Po times 11/10: max residual 436 (caught)
+(T0) sabotage, weight of Do times 11/10: max residual 18.1 (caught)
+(T0) sabotage, weight of Fo times 11/10: max residual 2.26e+03 (caught)
+(T0) shared 2³P at omega 3 (N_P 40): Po (N 168) [-7.09406274768 +/- 3.63e-13], Do (N 60) [-0.421287780487 +/- 2.25e-13], Fo (N 120) [-36.5259847162 +/- 5.95e-13]; sum [-44.0413352443677 +/- 3.20e-14]; -(5/3)<r1^2 + r2^2> = [-44.0413352443677 +/- 3.20e-14]; difference [+/- 2.76e-101]  (7.5 s)
+(T0) shared 2³P at omega 4 (N_P 70): Po (N 252) [-7.09397141108 +/- 3.39e-12], Do (N 105) [-0.421453607995 +/- 4.5e-16], Fo (N 210) [-36.5241088187 +/- 3.78e-11]; sum [-44.0395338377406 +/- 6.90e-15]; -(5/3)<r1^2 + r2^2> = [-44.0395338377406 +/- 6.90e-15]; difference [+/- 1.95e-98]  (20.6 s)
+(T0) shared 2³P at omega 5 (N_P 112): Po (N 360) [-7.09398972030 +/- 3.36e-12], Do (N 168) [-0.421521567304 +/- 3.58e-13], Fo (N 336) [-36.5236442215 +/- 1.73e-11]; sum [-44.0391555090837 +/- 1.51e-14]; -(5/3)<r1^2 + r2^2> = [-44.0391555090837 +/- 1.51e-14]; difference [+/- 2.30e-95]  (49.2 s)

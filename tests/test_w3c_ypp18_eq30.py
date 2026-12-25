@@ -1,6 +1,7 @@
-"""W3c run 50: YPP18 equation 30 and P_L3's 2³P weights (helium/checks/w3c/ypp18_eq30.py), and the W source of P_L3 in
-the even channels of 2³P with its exact by-parts identity (helium/checks/w3c/he_2p_w.py). Model states, and two tests on
-the shared 2³P state at omega 3 (marked slow, about 8 s together); about 19 s in all."""
+"""W3c run 50: YPP18 equation 30 and P_L3's 2³P weights (helium/checks/w3c/ypp18_eq30.py), the W source of P_L3 in the
+even channels of 2³P with its exact by-parts identity (helium/checks/w3c/he_2p_w.py), and the T+ weights end to end
+(helium/checks/w3c/he_2p_t0.py). Model states, and two tests on the shared 2³P state at omega 3 (marked slow, about 8 s
+together); about 21 s in all, the fast ones about 13 s."""
 import os
 import sys
 from fractions import Fraction
@@ -133,3 +134,20 @@ def test_w_term_pointwise_with_the_pole_deflated_omega3():
     assert abs(o["Aw"] - o["Aw_plain"]) < flint.arb("1e-10") and o["Aw"] > 0
     assert abs(o["rows"][0]["total"] - o["w0_solve"]) < tiny
     assert abs(-10000 * o["rows"][2]["total"] - o["limit"]) < flint.arb("0.01")
+
+
+def test_tplus_by_parts_identity_pointwise():
+    yq.check_tplus_by_parts()
+
+
+def test_t0_exact_on_two_model_bases_and_each_weight_matters():
+    import he_2p_t0 as t0
+    for om, sets in ((1, hw.SETS), (2, [(Fraction(1), Fraction(2))])):
+        worst, m = t0.identity_t0(hc.p_basis_of(om, sets), t0.t_chan(om, sets))
+        assert worst == 0 and m > 0
+    pb, ch = hc.p_basis_of(1, hw.SETS), t0.t_chan(1, hw.SETS)
+    terms = t0.channel_terms(pb, ch)
+    for L in ("Po", "Do", "Fo"):
+        bad = dict(t0.TWEIGHTS)
+        bad[L] = t0.TWEIGHTS[L] * hc.Q(11, 10)
+        assert t0.identity_t0(pb, ch, bad, terms)[0] != 0

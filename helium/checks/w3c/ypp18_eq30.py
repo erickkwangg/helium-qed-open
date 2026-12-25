@@ -35,6 +35,9 @@ equation `30` with T^ijk, T^ij, T^i and T'^i (lines 466 to 486), and the weights
     (E4) The by-parts identity he_2p_w.py tests on channel bases, pointwise: for any vector function Phi,
         2 sum_ij (w^i Phi^j)(R^i Phi^j) + 5 (r1^2 + r2^2) Phi.Phi = sum_a d_a^l [M_a^il R^i Phi.Phi]   (R = r1 + r2),
     a total divergence; so sum_ij <w^i Phi^j|R^i Phi'^j> + <R^i Phi^j|w^i Phi'^j> = -5 <Phi|r1^2 + r2^2|Phi'>.
+(F) The same for T+ (he_2p_t0.py): with X^ij = sum_a (r_a^j d_a^i)^(2) and Q^ij = sum_a (r_a^i r_a^j)^(2),
+        2 sum_ijk (X^ij Phi^k)(Q^ij Phi^k) + (10/3)(r1^2 + r2^2) Phi.Phi = sum_a d_a^i [Q^ij r_a^j Phi.Phi],
+    so sum <X Phi|Q Phi'> + <Q Phi|X Phi'> = -(10/3) <Phi|r1^2 + r2^2|Phi'>.
 
 Run:  python helium/checks/w3c/ypp18_eq30.py     (prints each identity and OK, or raises)
 """
@@ -330,6 +333,29 @@ def check_by_parts():
     P.check("(E4) 2 sum (w^i Phi^j)(R^i Phi^j) + 5 (r1^2 + r2^2) Phi.Phi = a total divergence", lhs, div)
 
 
+def check_tplus_by_parts():
+    """(F) the by-parts identity of he_2p_t0.py, pointwise: with X^ij = sum_a (r_a^j d_a^i)^(2) (run 46's velocity form of
+    T+) and Q^ij = sum_a (r_a^i r_a^j)^(2) (its length form), on Phi^k = r1^k f + r2^k g (two generic functions),
+        2 sum_ijk (X^ij Phi^k)(Q^ij Phi^k) + (10/3)(r1^2 + r2^2) Phi.Phi = sum_a d_a^i [Q^ij r_a^j Phi.Phi]."""
+    f, g = P.d(0, 0, 0), sp.Symbol("d555")          # g: a second generic function, as in check_by_parts
+    r1v, r2v = P.R1v, P.R2v
+    Phi = [r1v[k] * f + r2v[k] * g for k in range(3)]
+    rr = r1v.dot(r1v) + r2v.dot(r2v)
+    Qm = {(i, j): r1v[i] * r1v[j] + r2v[i] * r2v[j] - sp.Rational(1, 3) * delta(i, j) * rr for (i, j) in IDX2}
+
+    def X(expr, i, j):
+        def raw(a, b):
+            return r1v[b] * P.diff(expr, P.X[a]) + r2v[b] * P.diff(expr, P.X[3 + a])
+        tr = sum(raw(m, m) for m in range(3))
+        return (raw(i, j) + raw(j, i)) / 2 - (tr / 3 if i == j else 0)
+    lhs = 2 * sum(X(Phi[k], i, j) * Qm[(i, j)] * Phi[k] for (i, j) in IDX2 for k in range(3))
+    pp = sum(v * v for v in Phi)
+    lhs += sp.Rational(10, 3) * rr * pp
+    div = sum(P.diff(sum(Qm[(i, j)] * rv[j] for j in range(3)) * pp, P.X[off + i])
+              for off, rv in ((0, r1v), (3, r2v)) for i in range(3))
+    P.check("(F) 2 sum (X^ij Phi^k)(Q^ij Phi^k) + (10/3)(r1^2 + r2^2) Phi.Phi = a total divergence", lhs, div)
+
+
 def main():
     check_eq30()
     check_relation()
@@ -337,6 +363,7 @@ def main():
     check_l2()
     check_w()
     check_by_parts()
+    check_tplus_by_parts()
     print("all identities: OK")
 
 

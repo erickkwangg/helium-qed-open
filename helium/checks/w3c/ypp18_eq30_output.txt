@@ -64,4 +64,5 @@
 (E3) half 2: L = 2 part (2, 1): OK
 (E3) half 2: L = 2 part (2, 2): OK
 (E4) 2 sum (w^i Phi^j)(R^i Phi^j) + 5 (r1^2 + r2^2) Phi.Phi = a total divergence: OK
+(F) 2 sum (X^ij Phi^k)(Q^ij Phi^k) + (10/3)(r1^2 + r2^2) Phi.Phi = a total divergence: OK
 all identities: OK
