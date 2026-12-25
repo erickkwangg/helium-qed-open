@@ -1869,7 +1869,10 @@ status and notes lines by a script that printed only whether every other line wa
 characters of the new status line; this run's journal entry, appended), `git diff --stat`, and `tools/agent_preflight.py`
 once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset, only its `run`, `task` and `role` lines printed. Before the
 journal entry, `tail -c 200 JOURNAL.md | od -c | tail -n 3`, to see how the file ends: a second `tail` of the journal,
-which showed the last bytes of W3c's own run 60 entry ("Status: in progress").
+which showed the last bytes of W3c's own run 60 entry ("Status: in progress"). After the first push (`git pull` and
+`git push` wrote their output to files of which only the byte counts were printed): three more fast jobs with the rung
+163840 (this run's own outputs), section 74 item 6, and one phrase in W3c's status line and one bullet in this run's
+journal entry, by scripts as above.
 
 **Decision for run 61.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 60: nothing of the lead's
 was seen. It gave the subtracted form's rows a fast route without ball solves, checked it against the ball solves, and
@@ -7471,8 +7474,27 @@ solves per channel for A₃,N and C_N). So a rule's 36 nodes on ω 6 and 7 bases
 - The approach to A₃,N keeps its 1/√k shape: (A₃,N − kR_N/10)√k = −276, −315, −322 and −292 at k = 10³ to 10⁶ on ω 7
   (ω 6: −276, −315, −322, −291; ω 3: −275, −313, −320, −287).
 
-**Next, for a blind run, before rule HE2P-E3:** (1) the reach term from rows on ω 3 or 4 with rungs past 40960 (item 5:
-it hardly depends on Φ), by `fastrows`; (2) appendix C's A₃ to D₃ for 2³P and ψ's own A₃, for the tail beyond K; (3) the
+**6. After the first push: the next rung, 163840, on ω 3** (`fastrows 3 … 40960 163840`, 408, 204, 456; 222, 177, 499
+functions; and `fastcheck 2 … 40960 163840`, 204, 102, 249; 120, 89, 249 functions; estimates):
+
+| k | step of the 10240 rung | of the 40960 rung | of the 163840 rung | ratios |
+|---|---|---|---|---|
+| 10³ | −7.77 × 10⁻⁵ | −1.25 × 10⁻⁵ | −2.40 × 10⁻⁶ | 0.16, 0.19 |
+| 10⁴ | −3.63 × 10⁻⁴ | −6.07 × 10⁻⁵ | −1.12 × 10⁻⁵ | 0.17, 0.18 |
+| 10⁵ | −1.20 × 10⁻³ | −1.94 × 10⁻⁴ | −3.53 × 10⁻⁵ | 0.16, 0.18 |
+| 10⁶ | −3.65 × 10⁻³ | −5.52 × 10⁻⁴ | −9.96 × 10⁻⁵ | 0.15, 0.18 |
+| A₃,N | −0.0430 | −0.0127 | −0.0048 | 0.29, 0.38 |
+
+- The steps of kR_N/10 keep falling by about a sixth per rung (the ratio creeping up from 0.17 to 0.18). If it holds, a
+  ladder to 163840 misses about 2.5 × 10⁻⁶ at k = 10⁴ and 2.2 × 10⁻⁵ at 10⁶ (geometric estimates, not bounds); A₃,N
+  converges more slowly (ratio 0.38), which matters only for the tail beyond K.
+- At k ≤ 1 the 163840 rung moves the rows by 2.1 × 10⁻⁹ or less.
+- The fast route on ω 3 with rungs to 40960 gives run 60's ball rows to every printed digit (12), and on ω 2 with rungs
+  to 163840 the fast values equal the ball ones to 2.6 × 10⁻¹⁰⁴ (384 and 256 bits; est 8.8 × 10⁻¹¹¹ at 384; the ball
+  route's own deflated − plain gap 2.2 × 10⁻⁸⁷; ball 42.0 s, fast 11.8 s).
+
+**Next, for a blind run, before rule HE2P-E3:** (1) the reach term: rows on ω 3 or 4 with the rung 655360 to confirm
+item 6's ratio, by `fastrows`; (2) appendix C's A₃ to D₃ for 2³P and ψ's own A₃, for the tail beyond K; (3) the
 2³S pole in the k integral of E_L3 (section 48's prescription, carried over); (4) section 72's open gap; (5) Φ's size
 term: rows at ω 8 if the shared states allow it, else the steps above; trials; then the rule (one job per panel, item
 4), its rows and one application.
