@@ -1,0 +1,54 @@
+W3c run 59 (blind; NOTES.md section 72): he_2p_sub_fast.py, he_2p_sub's sigma, b and ³Pᵒ's H and S by block products
+and the r2^-2 closed form with its series tail summed directly. Checks (F1) and (F2) against he_2p_sub's element route,
+R3c's po.build_matrices and he_2p_odd's builds, then readings on the shared 2³P states, compared by script with
+he_2p_sub's stored readings (he_2p_sub_readings2_output.txt). Estimates on finite bases; no integral over k. Up to four
+jobs ran side by side on 4 cores (the fast tests among them at first); wall times and peak memory from /usr/bin/time.
+
+== python he_2p_sub_fast.py
+(F1) Fo model (26 x 8): exact parts equal True, singular parts max |difference| [+/- 1.28e-108] (largest |singular part| [6.35e+3 +/- 2.07], 1640 singular monomials in the element route); element route 28.3 s, blocks 1.3 s; rm2_fast against rm2_exact on 276 values: max relative 0.0; distinct singular integrals {'r^-2': 198, 'r2^-2': 276} (element route), {'r^-2': 198, 'r2^-2': 276} (blocks)
+(F2) Fo model: b_vel True, b_len True, S_lam1 True, H_lam1 True, S_lam0 True, H_lam0 True
+(F1) Do model (13 x 8): exact parts equal True, singular parts max |difference| [+/- 4.61e-109] (largest |singular part| [2.69e+3 +/- 3.76], 736 singular monomials in the element route); element route 28.7 s, blocks 0.6 s; rm2_fast against rm2_exact on 138 values: max relative 0.0; distinct singular integrals {'r^-2': 184, 'r2^-2': 138} (element route), {'r^-2': 184, 'r2^-2': 138} (blocks)
+(F2) Do model: b_vel True, b_len True, S_lam1 True, H_lam1 True, S_lam0 True, H_lam0 True
+(F1) Po model (24 x 8): exact parts equal True, singular parts max |difference| [+/- 4.76e-110] (largest |singular part| [6.36e+2 +/- 0.455], 960 singular monomials in the element route); element route 29.9 s, blocks 0.5 s; rm2_fast against rm2_exact on 117 values: max relative 0.0; distinct singular integrals {'r^-2': 184, 'r2^-2': 117} (element route), {'r^-2': 184, 'r2^-2': 117} (blocks)
+(F2) Po model: b_vel True, b_len True, S_lam1 True, H_lam1 True, S_lam0 True, H_lam0 True
+model checks pass (95.0 s)
+
+== python he_2p_sub_fast.py helium 2 Fo 5 10 40 160 640 2560
+(F1), (F2) on the shared 2³P state at omega 2, odd bases of he_2p_t0.t_chan with steep 5, 10, 40, 160, 640, 2560:
+  Fo (156 functions): exact parts equal True, singular parts max |difference| [+/- 2.19e-106] (largest |singular part| [4.04e+5 +/- 2.91e+2]); rm2_fast against rm2_exact on 1500 values: max relative 0.0; element route 50.4 s, blocks 6.9 s; distinct singular integrals {'r^-2': 1122, 'r2^-2': 1500} and {'r^-2': 1122, 'r2^-2': 1500}; b_vel True, b_len True, S_lam1 True, H_lam1 True
+
+== python he_2p_sub_fast.py helium 2 Do 5 10 40 160 640 2560
+(F1), (F2) on the shared 2³P state at omega 2, odd bases of he_2p_t0.t_chan with steep 5, 10, 40, 160, 640, 2560:
+  Do (78 functions): exact parts equal True, singular parts max |difference| [+/- 9.03e-107] (largest |singular part| [1.49e+5 +/- 2.58e+2]); rm2_fast against rm2_exact on 1046 values: max relative 0.0; element route 46.7 s, blocks 3.7 s; distinct singular integrals {'r2^-2': 1046, 'r^-2': 1044} and {'r^-2': 1044, 'r2^-2': 1046}; b_vel True, b_len True, S_lam1 True, H_lam1 True
+
+== python he_2p_sub_fast.py helium 2 Po 5 10 40 160 640 2560
+(F1), (F2) on the shared 2³P state at omega 2, odd bases of he_2p_t0.t_chan with steep 5, 10, 40, 160, 640, 2560:
+  Po (201 functions): exact parts equal True, singular parts max |difference| [+/- 1.28e-106] (largest |singular part| [2.55e+5 +/- 4.20e+2]); rm2_fast against rm2_exact on 1596 values: max relative 0.0; element route 139.2 s, blocks 4.7 s; distinct singular integrals {'r^-2': 1633, 'r2^-2': 1596} and {'r^-2': 1633, 'r2^-2': 1596}; b_vel True, b_len True, S_lam1 True, H_lam1 True
+
+== python he_2p_sub_fast.py readch 6 Fo,Do 5 10 40 160 640 2560
+omega 6, steep 5, 10, 40, 160, 640, 2560, channels Fo, Do, by blocks (he_2p_sub_fast; each channel printed when done)
+  Fo (984 functions; matrices and b 71.2 s, sigma 46.4 s, 227703 singular entries of M, patterns {'r^-2': 6162, 'r2^-2': 4776}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49517240312 +/- 4.35e-12], direct (3/10) w y^T (H - E S) y / N = [1.49529447041 +/- 3.19e-12], difference [0.00012207 +/- 2.71e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-19.2565111053 +/- 3.25e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16889787182 +/- 3.90e-12]
+  Do (492 functions; matrices and b 41.5 s, sigma 27.0 s, 130740 singular entries of M, patterns {'r^-2': 6084, 'r2^-2': 3362}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924169007187 +/- 2.25e-13], direct (3/10) w y^T (H - E S) y / N = [0.924326406921 +/- 2.42e-14], difference [0.00015740 +/- 2.67e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6719056963 +/- 2.18e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199680692735 +/- 2.83e-13]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+wall 6:06.97
+max RSS 2105184
+
+== python he_2p_sub_fast.py readch 6 Po 5 10 40 160 640 2560
+omega 6, steep 5, 10, 40, 160, 640, 2560, channels Po, by blocks (he_2p_sub_fast; each channel printed when done)
+  Po (975 functions; matrices and b 62.1 s, sigma 31.0 s, 236616 singular entries of M, patterns {'r^-2': 9769, 'r2^-2': 6024}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567074078177 +/- 1.29e-13], direct (3/10) w y^T (H - E S) y / N = [0.567271878550 +/- 1.26e-14], difference [0.00019780 +/- 3.73e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21679027540 +/- 3.41e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212704960646 +/- 1.19e-13]
+    own level: k_p = [7.18837e-9 +/- 4.80e-15], u^T b = [-1.46692e-5 +/- 3.39e-11], u^T sigma = [-3.68933e-10 +/- 4.64e-16], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-2.42377e-13 +/- 4.55e-19]; the reading without it [0.567074078177 +/- 3.72e-13]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+wall 6:24.22
+max RSS 2501660
+
+== python he_2p_sub_fast.py same he_2p_sub_fast_output.txt 'python he_2p_sub_fast.py readch 6 Fo,Do 5 10 40 160 640 2560' 'python he_2p_sub.py readch 6 Fo,Do 5 10 40 160 640 2560'
+'python he_2p_sub_fast.py readch 6 Fo,Do 5 10 40 160 640 2560' against 'python he_2p_sub.py readch 6 Fo,Do 5 10 40 160 640 2560' (he_2p_sub_readings2_output.txt):
+  Fo (984 and 984 functions): sub0 |new - old| 0.0, dir0 |new - old| 0.0, a3t |new - old| 0.0, g3t |new - old| 0.0; within the printed radii + 2e-12: True
+  Do (492 and 492 functions): sub0 |new - old| 0.0, dir0 |new - old| 0.0, a3t |new - old| 0.0, g3t |new - old| 0.0; within the printed radii + 2e-12: True
+  all agree: True
+
+== python he_2p_sub_fast.py same he_2p_sub_fast_output.txt 'python he_2p_sub_fast.py readch 6 Po 5 10 40 160 640 2560' 'python he_2p_sub.py readch 6 Po 5 10 40 160 640 2560'
+'python he_2p_sub_fast.py readch 6 Po 5 10 40 160 640 2560' against 'python he_2p_sub.py readch 6 Po 5 10 40 160 640 2560' (he_2p_sub_readings2_output.txt):
+  Po (975 and 975 functions): sub0 |new - old| 0.0, dir0 |new - old| 0.0, a3t |new - old| 0.0, g3t |new - old| 0.0; within the printed radii + 2e-12: True
+  all agree: True
+
