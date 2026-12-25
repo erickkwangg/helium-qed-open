@@ -4815,3 +4815,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: compute P_L3's first term pointwise on the shared states, with the 2³P state taken out of its odd channel, and assemble P_L3(k) of 2³P from its three pieces. Compute G₃ and F₃ by the paper's formulas on the shared states and read the large-k rows against them. Then the remaining constants, trials, rule HE2P-E3, its rows and one application; P_L1 of 2³P (double pole) after that. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 08:38 UTC — W3c Blind check of W3 (run 51)
+- Did: Run 51 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (bbe46b3), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Put together the integrand of E_L3 for 2³P** (`he_2p_pl3.py`). E_L3 is the retardation part of the relativistic Bethe logarithm. Its integrand P_L3(k), at photon energy k, has three pieces: a tensor term over three groups of odd states, a term from the state's angular momentum (exactly −k/2), and a vector ("W") term over three groups of even states. Runs 46 and 50 built and checked the pieces. This run adds them up at each k from 0 to 10⁵, on the shared 2³P wavefunctions (ω 2 to 6). No integral over k.
+  - **Took out a false pole.** One odd group contains the 2³P state itself. On a finite basis this puts a tiny pole very close to k = 0. The code now removes it exactly, as it already did for the real pole from the lower 2³S state.
+  - **Computed the paper's formula for G₃**, the leading large-k constant of P_L3 (`he_2p_g3.py`), and its F₃, the next one. G₃ needed a new exact matrix element, checked three ways.
+- Found:
+  - **The false pole must be dropped, not integrated.** Its strength falls 5 to 15 times per basis step, but its effect at k = 0 does not shrink: 0.0006 to 0.0013 at every size from ω 3 on. With it removed, a k = 0 identity that an exact state must satisfy is met better at each step (gap 0.0023, 0.00016, 0.00007, 0.00002 at ω 3 to 6). With it kept, the gap does not shrink (0.0014, 0.0005, 0.0008, 0.0013). In the integrand itself its effect is negligible.
+  - **The pieces cancel strongly.** At k = 10⁴ they are about −15 806, −5 000 and +20 163; the sum is −643. The arithmetic's error bounds stay below 10⁻¹².
+  - **The rows behave as they should at large k.** They approach each basis's own G₃ and F₃, with the gap falling as 1/k.
+  - **The paper's G₃ formula is supported for 2³P.** On ω 2 to 7 it gives −0.0669, −0.0630, −0.0644, −0.0648, −0.0649, −0.0650, settling near −0.0650. The gap between it and each basis's own G₃ halves at each step (0.0086, 0.0033, 0.0016, 0.0008, 0.0004). The new matrix element passed all three checks: SymPy agrees with it at a point, the matrix is exactly symmetric, and the overlap built the same way is exact. SymPy's check caught all nine planted errors.
+  - **F₃ needs richer bases.** The paper's F₃ is 2.0798 on these wavefunctions. Each basis's own value climbs slowly toward it (1.62, 1.79, 1.89, 1.95, 1.99), as it did for 2³S before steep functions were added.
+  - Tests: the fast set passed (1 377 passed, 6 skipped, without the lead's test files; two shards, 15 and 16 minutes beside other jobs). It includes the new `tests/test_w3c_2p_pl3.py` (6 tests, 17 s) and `tests/test_w3c_2p_g3.py` (6 tests, about 10 s).
+  - No new claim: no value of E_L3 was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: compute G₃'s and F₃'s definitions exactly on each wavefunction, so the G₃ check becomes exact; add steep functions to the odd and even groups; then the other large-k constants, trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

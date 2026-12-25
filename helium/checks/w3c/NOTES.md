@@ -1395,6 +1395,41 @@ were printed (true, W3c, checker).
 YPP18 equation `30`, tied P_L3's 2³P weights to run 46's, and built and tested the W source of P_L3 in the even channels
 (section 63). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 51 (2026-12-25, start 08:06 UTC): the slip of runs 5 to 50, nothing of the lead's seen
+
+Run 51's first command was `date -u; cd …; git log --oneline | head -20 && git status | head -20`, again before
+`print_entry.py`. It printed only W3c's own record: the commits of W3c's runs 47 to 50 and the log lines of runs 47, 49
+and 50 (the session's start-up context listed the last five, all W3c's run 50), and a clean working tree. Then the byte
+counts of the journal, the task file, `CLAIMS.md`, `PREREGISTRATION.md`, `README.md` and `DEVIATIONS.md`, the names in
+the repository's root and in `helium/` (folder names only), and the journal's last 15 headings by
+`grep -n "^## " JOURNAL.md | tail -15` (all W3c's, runs 35 to 50). Then W3c's run 43 to 50 entries by line range
+(`sed -n 4677,4900p`; all titled W3c). Then the names in `helium/checks/` and W3c's folder, `print_entry.py`'s head and
+`print_entry.py W3c` (its byte count, then its first 30 000 characters, which the tool saved outside the repository and
+showed only the first 2 KB of, the start of W3c's status line; then saved to `/tmp`, read by line and character range:
+lines 1, 3 and 5 to 8, the first 6 000 and last 9 000 characters of the notes line, the last 7 000 of the status line);
+from there on the rule was kept. Also seen, all allowed: this file's size, its last 40 headings, its lines for runs 49
+and 50 by a `grep` of this file, section 0 for run 50, sections 2, 26 (in part) and 63, its first 30 lines (cut at 250
+characters), and its last 300 bytes (the end of section 63); W3c's own code (`he_2p_t0.py`, `he_2p_pk.py`, parts of
+`he_2p_w.py`, `he_2p_odd.py` and `he_pl3.py`) and two of its outputs (`he_2p_t0_output.txt`, the head of
+`he_2p_w_pointwise_output.txt`); R3c's `po.py` (`Elements`, `build_matrices`' head and return, `po_set`) and `pe.py`'s
+polynomial helpers, each read by path with a `grep` of that one file; the shared `solver.py` (`lowest_eigenvalue`'s head,
+`Primitive`) and `states.py` (`STATE_SETUPS`, `solve_state`, `load_cached_state`), and the names in
+`helium/wavefunctions/`; the head of `tests/test_w3c_ypp18_eq30.py`. The fast tests were run without
+`tests/test_w3_*.py` (shard lists made by `ls tests/test_*.py | grep -v "^tests/test_w3_"` and split by a script, never
+printed; only their counts and a count of lead files in them, zero). Not opened: `helium/w3/`, `tests/test_w3_*.py`,
+W3's or W3b's entries, W3's journal entries, W3's claim rows, W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. Every `git pull` and `git push` wrote its output to a file in `/tmp` that was not printed (only the exit codes
+were). The task-file edit was made by a script that changed only W3c's entry and printed only whether every line
+outside it was unchanged (true); the journal entry was appended by a script, without printing the journal's end. A
+`ps` listing of the running jobs showed the first few file names of each test shard's list (none of the lead's). The
+helper `tools/agent_preflight.py` was run once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset and its output
+saved to `/tmp`; only its `run`, `task` and `role` lines were printed (true, W3c, checker).
+
+**Decision for run 51.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 and 50: nothing of the lead's was seen. It
+assembled P_L3(k) of the shared 2³P states pointwise with the ³Pᵒ channel's own level deflated, computed appendix C's G₃
+and F₃ on the same states, and read the large-k rows against the bases' own constants (section 64). Its transcript holds
+no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5703,3 +5738,99 @@ G₃ and F₃ rows (section 0), so a later comparison of these two constants wit
 ³Fᵒ with the weights above, the ³Pᵒ channel's own near-zero pole deflated; −k/2 from ⟨L²⟩; the W term of (WK)); compute G₃ and F₃ by
 appendix C's formulas on the shared states (G₃ needs a new matrix element, F₃ only the state's own V and 1/r) and read the
 large-k rows against them; then A₃ to D₃ of 2³P, trials, the rule, its rows and one application.
+
+## 64. Run 51: P_L3(k) of 2³P assembled pointwise with the ³Pᵒ channel's own level deflated, and appendix C's G₃ and F₃ on the shared states against the bases' own constants (blind; no integral over k, no QED number)
+
+Run 51 is blind to the lead (section 0). Code: `he_2p_pl3.py` (`TChannels`, `PL3`) and `he_2p_g3.py` (appendix C's G₃,
+exact rationals); outputs `he_2p_pl3_output.txt` (ω 2 to 6) and `he_2p_g3_output.txt` (checks; ω 2 to 7); tests
+`tests/test_w3c_2p_pl3.py` (6 tests, about 17 s, on ω 2) and `tests/test_w3c_2p_g3.py` (6 tests, about 10 s). Every
+number below is on a finite basis and is an estimate, except the identities, which are exact (rational) or hold to the
+working precision (arb, 384 bits).
+
+**Assembly** (`PL3`). From `eq:PL3c` with sections 60 and 63:
+P_L3(k) = (3k²/10) Σ_L w_L T_L(k) − k/2 − (k²/5)⟨W G P⟩, with T_L(k) = −b_Lᵀ(H_L − (E − k)S_L)⁻¹b_L/N on `he_2p_t0.t_chan`'s
+odd bases (w = 3/5, 2/3, 1 on ³Pᵒ, ³Dᵒ, ³Fᵒ; velocity sources of run 46), −k/2 from ⟨L²⟩ = 2, and ⟨W G P⟩ from
+`he_2p_w.WChannels` (even channels, 2³S pole deflated). The ³Pᵒ channel's own lowest level s (section 63, (T0p)) is
+deflated as the 2³S pole is: T_Po(k) = A_p/(k_p − k) + T_Po,smooth(k), A_p = w_Po c²/N, c = sᵀb. Checks, on every state:
+(a) the deflated sum equals the plain solves at every k from 0 to 10⁵, to a relative 1.3 × 10⁻⁷⁰ or better (the worst at
+k = 0 on ω 6, where the ³Pᵒ solve is nearly singular; 4.3 × 10⁻⁷⁷ or better elsewhere); (b) A_p read off plain solves
+at k_p ∓ 10⁻¹² equals w_Po c²/N to all printed digits; (T0) the identity value of the k = 0 guard below,
+Σ_L (1/2) w_L bᵀS⁻¹l/N, equals −(5/6)⟨r1² + r2²⟩ to 4.6 × 10⁻⁹⁴ or better on ω 2 to 5 (run 50's (T0) on this object; a
+10 % change of the ³Fᵒ weight breaks it, test). The rerun of ω 3 to 5 that printed (T0) gave rows identical to the first.
+
+**The ³Pᵒ own level at k = 0.** For an exact state, T⁺ = (i/2)[H, Q] gives T_L(0) = (1/2)w_L bᵀS⁻¹l/N (the identity
+value). Gaps to it, per channel and summed, with the plain ³Pᵒ solve and with the deflated one:
+
+| ω | po basis | k_p | A_p | A_p/k_p | ³Pᵒ plain − id. | ³Pᵒ deflated − id. | ³Dᵒ | ³Fᵒ | sum, deflated − id. |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 105 | 6.68 × 10⁻⁵ | 2.6 × 10⁻⁷ | 3.95 × 10⁻³ | +3.06 × 10⁻³ | −8.9 × 10⁻⁴ | −2.5 × 10⁻⁴ | +5.1 × 10⁻³ | +4.0 × 10⁻³ |
+| 3 | 168 | 5.90 × 10⁻⁶ | 5.0 × 10⁻⁹ | 8.49 × 10⁻⁴ | −1.41 × 10⁻³ | −2.26 × 10⁻³ | −1.9 × 10⁻⁴ | −2.4 × 10⁻³ | −4.8 × 10⁻³ |
+| 4 | 252 | 5.41 × 10⁻⁷ | 3.4 × 10⁻¹⁰ | 6.30 × 10⁻⁴ | +4.75 × 10⁻⁴ | −1.55 × 10⁻⁴ | −9.3 × 10⁻⁵ | +5.9 × 10⁻⁵ | −1.9 × 10⁻⁴ |
+| 5 | 360 | 5.76 × 10⁻⁸ | 4.8 × 10⁻¹¹ | 8.38 × 10⁻⁴ | +7.72 × 10⁻⁴ | −6.6 × 10⁻⁵ | −4.6 × 10⁻⁵ | +1.3 × 10⁻⁵ | −1.0 × 10⁻⁴ |
+| 6 | 495 | 7.18 × 10⁻⁹ | 9.2 × 10⁻¹² | 1.28 × 10⁻³ | +1.25 × 10⁻³ | −2.5 × 10⁻⁵ | −2.6 × 10⁻⁵ | +9.3 × 10⁻⁶ | −4.2 × 10⁻⁵ |
+
+(the identity value, summed: −22.059 725, −22.020 668, −22.019 767, −22.019 578, −22.019 567). **A_p falls by factors
+of 15, 7 and 5 per ω step from ω 3 on, and k_p by 11, 9 and 8, but A_p/k_p does not fall** (6 × 10⁻⁴ to 1.3 × 10⁻³
+from ω 3 on): c is first order in the state's residual and k_p second order. So the plain ³Pᵒ solve stays off the identity by about A_p/k_p, while the deflated one converges with the other
+channels. Since ⟨Φ|T⁺Φ⟩ = 0 for every real Φ, the exact residue is zero: **a rule HE2P-E3 should drop the pole part
+A_p/(k_p − k) and keep T_Po,smooth**, not take a principal value of it. In P_L3 itself the choice is tiny: the pole part
+there is (3k²/10)A_p/(k_p − k), about −(3/10)A_p k for k ≫ k_p (−1.5 × 10⁻⁵ at k = 10⁴ on ω 3, −2.8 × 10⁻⁸ on ω 6).
+
+**Rows** (P_L3(k) itself; the T, ⟨L²⟩ and W terms each grow like k, and cancel):
+
+| ω | k = 1 | 10 | 10² | 10³ | 10⁴ |
+|---|---|---|---|---|---|
+| 3 | 0.094 822 | 0.346 524 | −4.331 070 | −57.913 4 | −595.057 |
+| 4 | 0.093 970 | 0.334 554 | −4.568 332 | −60.963 2 | −626.463 |
+| 5 | 0.093 704 | 0.330 918 | −4.642 044 | −62.047 4 | −637.827 |
+| 6 | 0.093 590 | 0.329 363 | −4.672 066 | −62.537 7 | −643.052 |
+
+At k = 10⁴ on ω 6 the terms are −15 805.7 (T), −5 000 (⟨L²⟩) and +20 162.7 (W); arb's radii stay below 10⁻¹². The
+steps in ω shrink by factors 0.31 to 0.46 per step at k ≥ 10² (at 10⁴: −31.4, −11.4, −5.2). No integral over k was formed.
+
+**The bases' own large-k constants** (`PL3.constants_N`; as `he_pl3.PL3.constants_N` for 2³S): G₃,N = −(3/10)‖T‖²_N − 1/2
++ (1/5)⟨W·P⟩_N and F₃,N = −(3/10)⟨T(E − H)T⟩_N + (1/5)⟨W(E − H)P⟩_N, the pairings with S⁻¹ in place of the identity. On
+every state the rows approach them as 1/k: k P_L3/k² − G₃,N and (k P_L3 − G₃,N k²)/k − F₃,N fall tenfold from k = 10⁴ to
+10⁵, and the rest, k P_L3 − G₃,N k² − F₃,N k, is a constant of each basis at k ≥ 10⁴ (−12.5, −16.6, −20.0, −22.8, −25.3
+at ω 2 to 6), which grows with the basis, as A₃ did for 2³S (section 28). **Appendix C's G₃** (`he_2p_g3.py`, below) and
+**F₃ = ⟨E − V − 1/(5r)⟩** (= E + 4⟨1/r1⟩ − (6/5)⟨1/r⟩ from the state's exact expectation values; it uses HΦ = EΦ):
+
+| ω | N_P | ‖T‖²_N | ⟨W·P⟩_N | G₃,N | G₃, appendix C | G₃,N − G₃ | F₃,N | F₃, appendix C | F₃ − F₃,N |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 20 | 5.244 100 | 10.074 682 | −0.058 294 | −0.066 935 80 | 8.64 × 10⁻³ | 1.618 02 | 2.080 002 | 0.462 |
+| 3 | 40 | 5.260 265 | 10.091 976 | −0.059 684 | −0.062 979 92 | 3.30 × 10⁻³ | 1.787 21 | 2.079 860 | 0.293 |
+| 4 | 70 | 5.265 888 | 10.084 656 | −0.062 835 | −0.064 381 08 | 1.55 × 10⁻³ | 1.891 74 | 2.079 840 | 0.188 |
+| 5 | 112 | 5.268 376 | 10.082 675 | −0.063 978 | −0.064 753 87 | 7.8 × 10⁻⁴ | 1.952 82 | 2.079 836 | 0.127 |
+| 6 | 168 | 5.269 549 | 10.081 803 | −0.064 504 | −0.064 922 99 | 4.2 × 10⁻⁴ | 1.991 16 | 2.079 836 | 0.089 |
+| 7 | 240 | | | | −0.064 971 95 | | | | |
+
+- **G₃.** Appendix C's G₃ steps by +3.96 × 10⁻³, −1.40 × 10⁻³, −3.7 × 10⁻⁴, −1.7 × 10⁻⁴, −4.9 × 10⁻⁵ (ω 2 to 7), so it
+  settles near −0.0650 (an estimate). The gap between the bases' projection of the definition and the printed formula
+  halves at each step (ratios 0.38, 0.47, 0.50, 0.54), as the odd and even channel bases grow. That supports the printed
+  G₃ for 2³P, but it does not prove it:
+  unlike 2³S (section 26), the definition side here is a basis projection, not an exact pairing on Φ. G₃,N is far from
+  settled on these bases; for 2³S the steep ladder took G₃,N to within 3 × 10⁻⁷ of the exact one.
+- **F₃.** The printed F₃ barely moves with Φ (2.079 84 at ω 4 to 6), while F₃,N climbs slowly toward it (gap ratios 0.63,
+  0.64, 0.68, 0.70). As for 2³S without the ladder (section 26), F₃,N is limited by the channel bases, not by Φ.
+
+**G₃ by appendix C** (`he_2p_g3.py`). G₃ = (1/5)⟨p1ⁱ Mⁱʲ p2ʲ⟩, M = 2δⁱʲr² − rⁱrʲ; ∂ᵢMⁱʲ = 0 makes p1ⁱMⁱʲp2ʲ Hermitian, and
+by parts ⟨p1ⁱMⁱʲp2ʲ⟩N = Σ_k ∫(∂1ⁱΦᵏ)Mⁱʲ(∂2ʲΦᵏ). With ∂1h = r1U1 + r2U2 and ∂2h = r1V1 + r2V2 on each primitive, the sum
+over k between primitives f (bra) and g (ket) is nine scalar terms (the module's docstring), integrated with R3c's exact
+tables (`po.Elements`). Checks:
+- (GP) SymPy applies ∂1 and ∂2 to explicit Cartesian Φ_fᵏ = r1ᵏφ_f(1, 2) − r2ᵏφ_f(2, 1) for three primitives (c up to 2, so
+  the q terms are used), contracts with M directly, and agrees with the nine terms at one point to 40 digits (difference
+  0) on all nine ordered pairs. Each of the nine terms doubled on purpose is caught (relative differences 0.66 to 15.7).
+- (GS) the matrix G_fg is exactly symmetric on the model basis and on every shared basis (ω 2 to 7). The nine terms treat
+  bra and ket differently, so this tests them (exchange antisymmetry of Φ); it catches six of the nine planted errors
+  (terms 1, 5 and 6 map to themselves under exchange).
+- (GN) the same decomposition of Σ_k Φ_fᵏΦ_gᵏ equals 6S of `pstate.py` exactly on every basis (normalization and the
+  pairing of the exponentials).
+- Time: 76 s at ω 6, 177 s at ω 7 (one core). The output's ω 7 line comes from `shared_state_g3(7)` called directly
+  (the function `he_2p_g3.py 7` runs, without repeating the model checks). The ω 6 block of `he_2p_pl3_output.txt`
+  was made before the (T0) line was added to the printout, so it lacks that one line; everything else is the same code.
+
+**Next, for a blind run, before rule HE2P-E3:** (1) the definition side of G₃ and F₃ exactly on Φ, ‖T⁺Φ‖² and ⟨wΦ|∇Φ⟩ (and
+their (E − H) forms) as direct integrals, as `he_pl3.exact_constants` did for 2³S, so that the G₃ identity is exact on each
+Φ; (2) steep functions in the odd channels and in the W term's even channels (as `he_pl3`'s `dense` and the 2³P P_L2
+ladders), read against G₃ and F₃; (3) A₃ to D₃ of 2³P (appendix C), trials, then the rule (³Pᵒ own level deflated and
+its pole part dropped; the 2³S pole of the W term by principal value, as for P_L2), its rows and one application.
