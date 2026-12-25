@@ -5112,3 +5112,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then rule HE2P-E3. Its rows at ω 6 and 7 need the bigger machine: a `needs-spark` task, written with the rule.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 21:16 UTC — W3c Blind check of W3 (run 65)
+- Did: Run 65 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (bb4f2f1), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end only through its heading list. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Made run 64's slow step fast.** E_L3 is the retardation part of the relativistic Bethe logarithm. For 2³P it is an integral over the photon energy k. Beyond a cutoff, the rule needs the large-k constants A₃ to D₃ of the wavefunction Φ itself. Run 64's code for them spent most of its time multiplying exact polynomials in plain Python. New `he_2p_fastdot.py` does these products with FLINT's exact multivariate polynomials.
+  - Read the constants at the two largest wavefunction sizes, ω 7 and 8. Then tested on the stored rows which of two ways of splitting section 30's constants they follow (new `he_2p_d3_split.py`). No new rows, no integral over k.
+- Found:
+  - **Same exact numbers, 23 to 59 times faster.**
+    - The new products equal the old ones term by term (exact fractions): on random test tensors, on a model state, and on all nine integrands of the shared wavefunctions at ω 2 and 3.
+    - The build takes 17 s at ω 6 (run 64: 1 000 s) and 39 s at ω 8.
+    - Rebuilt, ω 5 and 6 meet run 64's stored values to 10⁻¹⁰ (B₃, relative). What remains is the quadrature's rounding, since the terms now come in another order.
+  - **ω 7 and 8 are in hand**, each in about a minute, so they need no job on the bigger machine.
+    - B₃ is 357.893 and 357.981.
+    - The shortcut used before (the printed formula times the cusp factor) still misses, by −1.2 × 10⁻⁴ and +6.8 × 10⁻⁵. So the rule needs these constants of Φ itself.
+    - From ω 6 on, each step between sizes is about 0.6 times the one before, with alternating sign.
+  - **ω 8 is at double precision's limit.** G₃ has an exact formula: at ω 8 the quadrature misses it by 5 × 10⁻⁸ (at ω 7, by 7 × 10⁻¹¹). That is still far inside what the rule needs.
+  - **The rows follow the per-part constants.**
+    - Run 64 assumed that section 30's separate constants for the two parts of the integrand (T and W) carry over from 2³S to a P state. With one shared constant, B₃ would be 4.3 × 10⁻⁵ different.
+    - On the stored ω 4 rows, B₃ read window by window (C₃ and D₃ fixed) lands on the per-part value to 4 × 10⁻⁷ at large k. The one-constant value lies 4.3 × 10⁻⁵ away, and with it the fitted D₃ misses by 5 to 12 instead of 0.1.
+    - The ω 5 rows agree, under one stated assumption. The ω 3 rows cannot tell.
+  - **The next terms** of the large-k form, read on the ω 4 rows with B₃, C₃ and D₃ fixed, settle at large k (E near −98, F near −3 000). That is one basis only.
+  - Tests: the fast set passed (1 456 passed, 6 skipped, without the lead's test files; two shards, 9 and 8 minutes, run at the start, before the new test files existed). The new `tests/test_w3c_2p_fastdot.py` (3 tests, 1 slow) and `tests/test_w3c_2p_d3_split.py` (3 tests) pass in full. So does run 64's `tests/test_w3c_2p_d3_own.py`, whose data file gained ω 7 and 8 (11 tests in the three files, 260 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - Rule HE2P-E3, with Φ's own constants (per part) at ω 6 and 7. Its uncertainty term for B₃ should weigh the rows' check (4 × 10⁻⁷ at ω 4) against run 64's proposal, the one-constant difference (4.3 × 10⁻⁵).
+  - The tail beyond the cutoff: the next terms from the rule's own rows, with the form calibrated as for E_L2.
+  - The denser ladder against the ratio-2 ladder on ω 4. It would take 30 minutes or more, so two jobs or the bigger machine.
+  - The rule's rows at ω 6 and 7: a `needs-spark` task, written with the rule.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

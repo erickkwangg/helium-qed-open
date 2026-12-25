@@ -1,0 +1,182 @@
+# W3c run 65 (blind; NOTES.md section 78): he_2p_fastdot.py, the exact products of he_2p_d3_own by FLINT's fmpq_mpoly.
+# Estimates only (exact algebra, then he_d3_own's double-precision quadrature on a finite trial function); no integral over k, no QED number.
+# Jobs ran beside the fast tests (two shards) and each other, on a 4-core runner; times are wall clock.
+
+== python helium/checks/w3c/he_2p_fastdot.py compare 2
+omega 2 (N_P 20): old build 75.5 s, fast build 3.2 s
+    norm  equal True  (370 monomials)
+    XX    equal True  (1573 monomials)
+    Yv    equal True  (1514 monomials)
+    XaX   equal True  (3534 monomials)
+    YaV   equal True  (3009 monomials)
+    A3X   equal True  (5471 monomials)
+    A3Y   equal True  (5206 monomials)
+    D3X   equal True  (9629 monomials)
+    D3Y   equal True  (8746 monomials)
+
+== python helium/checks/w3c/he_2p_fastdot.py compare 3
+omega 3 (N_P 40): old build 155.2 s, fast build 4.8 s
+    norm  equal True  (792 monomials)
+    XX    equal True  (2681 monomials)
+    Yv    equal True  (2610 monomials)
+    XaX   equal True  (5590 monomials)
+    YaV   equal True  (4839 monomials)
+    A3X   equal True  (8231 monomials)
+    A3Y   equal True  (7898 monomials)
+    D3X   equal True  (13821 monomials)
+    D3Y   equal True  (12742 monomials)
+
+== python helium/checks/w3c/he_2p_fastdot.py 7   (recorded in he_2p_d3_own.json)
+shared 2³P state, omega 7 (N_P 240), E = -2.1331641893939097; state 9.0 s
+  omega 7 grid 0 {'tdepth': 2}:
+    N                                129.05131827291922
+    G3 = -(3XX - 2Yv)/10 - 1/2       -0.06497194602047679
+    F3 = -(3<X|aX> - 2<Y|av>)/10     2.0797845439488754
+    A3                               -47.45045742460729
+    A3 T part                        -41.2334808486021
+    A3 W part                        -6.216976576005193
+    A3 poles                         {0: -7.011716360159556e-08, 1: 1.713011388009625e-08, 2: 0.0}
+    FP/N                             544.9860416325698
+    FP T, W                          (401.7022511353176, 143.28379049725223)
+    P1 T, W                          (303.71759430954813, 50.59015410976351)
+    Lam T, W                         (809.9135904395775, 202.3606671892908)
+    poles eps^-o, o >= 2             {2: 1.5057856775579978e-07, 3: -8.65343899830887e-08}
+    B3 per part                      357.8929760671676
+    B3 one constant                  357.9048736203322
+    C3                               -506.13712881443416
+    D3 per part                      1121.3677319963235
+    D3 one kappa                     1121.3324128701427
+    P1 ratio T/W                     6.00349217459555
+    Lam ratio T/W                    4.002327140392228
+    halves D3 (FP)                   (272.4930208566966, 272.4930207758733)
+    quad s                           12.3
+  omega 7 grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                                129.0513182729229
+    G3 = -(3XX - 2Yv)/10 - 1/2       -0.06497194606314222
+    F3 = -(3<X|aX> - 2<Y|av>)/10     2.079784555187559
+    A3                               -47.450457440371395
+    A3 T part                        -41.2334807440428
+    A3 W part                        -6.216976696328596
+    A3 poles                         {0: -1.5714624251251674e-07, 1: -2.1824733811279206e-08, 2: 0.0}
+    FP/N                             544.986044751432
+    FP T, W                          (401.7022585132298, 143.28378623820214)
+    P1 T, W                          (303.7175967147256, 50.59015438115867)
+    Lam T, W                         (809.913593247676, 202.36066780874154)
+    poles eps^-o, o >= 2             {2: -5.105765096477918e-07, 3: 1.748007036864517e-08}
+    B3 per part                      357.89297871860134
+    B3 one constant                  357.9048763240788
+    C3                               -506.1371305282088
+    D3 per part                      1121.3677370914604
+    D3 one kappa                     1121.3324179405072
+    P1 ratio T/W                     6.003492189931711
+    Lam ratio T/W                    4.002327142017315
+    halves D3 (FP)                   (272.49302284856213, 272.4930219028698)
+    quad s                           28.4
+  omega 7 build 37.9 s, D3 pairings 74411 monomials
+  omega 7 grid 0: B3/(-2B2) - 1 -1.555e-04, B3/(-2B2(1+rho)) - 1 -1.163e-04, C3/(sqrt2 Z B2) - 1 -1.555e-04, C3/(sqrt2 Z B2 (1+rho)) - 1 -1.163e-04, rho -3.918e-05
+  omega 7 grid 1: B3/(-2B2) - 1 -1.555e-04, B3/(-2B2(1+rho)) - 1 -1.163e-04, C3/(sqrt2 Z B2) - 1 -1.555e-04, C3/(sqrt2 Z B2 (1+rho)) - 1 -1.163e-04, rho -3.918e-05
+
+== python helium/checks/w3c/he_2p_fastdot.py 8   (recorded in he_2p_d3_own.json)
+shared 2³P state, omega 8 (N_P 330), E = -2.1331641905092340; state 19.5 s
+  omega 8 grid 0 {'tdepth': 2}:
+    N                                106.80810844169949
+    G3 = -(3XX - 2Yv)/10 - 1/2       -0.0650004564448684
+    F3 = -(3<X|aX> - 2<Y|av>)/10     2.07982648197376
+    A3                               -47.45489406112104
+    A3 T part                        -41.2338950002191
+    A3 W part                        -6.220999060901932
+    A3 poles                         {0: -1.0922694315969522e-05, 1: -1.6742149448598257e-06, 2: 0.0}
+    FP/N                             544.6397627177051
+    FP T, W                          (401.4859674934215, 143.1537952242836)
+    P1 T, W                          (303.7370686949602, 50.63953164382954)
+    Lam T, W                         (809.9646895835249, 202.55816382869358)
+    poles eps^-o, o >= 2             {2: -0.0001547827928883289, 3: 2.0804762213280864e-05}
+    B3 per part                      357.98116707216604
+    B3 one constant                  357.97442456199036
+    C3                               -506.2614267061092
+    D3 per part                      1121.1075765049002
+    D3 one kappa                     1121.127673934744
+    P1 ratio T/W                     5.998022865441939
+    Lam ratio T/W                    3.9986770924154107
+    halves D3 (FP)                   (272.31984809696036, 272.3199146207448)
+    quad s                           10.3
+  omega 8 grid 1 {'nt': 32, 'nr': 24, 'tdepth': 2}:
+    N                                106.80810844191527
+    G3 = -(3XX - 2Yv)/10 - 1/2       -0.06500048005863412
+    F3 = -(3<X|aX> - 2<Y|av>)/10     2.0798266227232167
+    A3                               -47.45489766157644
+    A3 T part                        -41.233893780303504
+    A3 W part                        -6.22100388127293
+    A3 poles                         {0: -1.480750684428919e-05, 1: -2.1570561704072734e-06, 2: 0.0}
+    FP/N                             544.6396449293195
+    FP T, W                          (401.4858155470539, 143.15382938226554)
+    P1 T, W                          (303.73707435024835, 50.63950014049678)
+    Lam T, W                         (809.9647105710889, 202.55811781838412)
+    poles eps^-o, o >= 2             {2: -0.00014170414746061594, 3: 1.776089226050868e-05}
+    B3 per part                      357.9811278515824
+    B3 one constant                  357.9743984515223
+    C3                               -506.2614141947365
+    D3 per part                      1121.1074598467765
+    D3 one kappa                     1121.12754189946
+    P1 ratio T/W                     5.998026708548562
+    Lam ratio T/W                    3.9986781043123254
+    halves D3 (FP)                   (272.3198210665812, 272.31982386273825)
+    quad s                           25.5
+  omega 8 build 39.4 s, D3 pairings 90633 monomials
+  omega 8 grid 0: B3/(-2B2) - 1 8.519e-05, B3/(-2B2(1+rho)) - 1 6.836e-05, C3/(sqrt2 Z B2) - 1 8.441e-05, C3/(sqrt2 Z B2 (1+rho)) - 1 6.758e-05, rho 1.683e-05
+  omega 8 grid 1: B3/(-2B2) - 1 8.508e-05, B3/(-2B2(1+rho)) - 1 6.825e-05, C3/(sqrt2 Z B2) - 1 8.439e-05, C3/(sqrt2 Z B2 (1+rho)) - 1 6.755e-05, rho 1.683e-05
+
+== he_2p_g3.shared_state_g3(8) (appendix C's exact route, he_2p_g3_output.txt's method; by python -c)
+G3 by appendix C, shared 2³P at omega 8: {'G3': [-0.0650005086250283 +/- 3.78e-17], 'GS': 0, 'GN': 0, 'n_p': 330} (118.4 s)
+
+== python helium/checks/w3c/he_2p_fastdot.py recheck 2 4 5 6   (only the recheck tables kept; he_2p_d3_own.json not written)
+recheck omega 2 (fast build 2.3 s) against he_2p_d3_own.json (run 64, old products):
+    A3                           stored -47.8477438182751        fast -47.84774381827405       difference 1.05e-12
+    B3 per part                  stored 361.02963066105315       fast 361.02963066104314       difference -1.00e-11
+    C3                           stored -510.5760412175963       fast -510.5760412175864       difference 9.89e-12
+    D3 per part                  stored 1131.6219950184925       fast 1131.6219951344137       difference 1.16e-07
+    D3 one kappa                 stored 1133.4957984555426       fast 1133.495798571466        difference 1.16e-07
+    B3 one constant              stored 360.39895144431915       fast 360.398951444308         difference -1.11e-11
+    FP/N                         stored 552.0947673043679        fast 552.0947674203023        difference 1.16e-07
+    G3 = -(3XX - 2Yv)/10 - 1/2   stored -0.06693579781119541     fast -0.06693579781117459     difference 2.08e-14
+    grid 1 D3 per part           stored 1131.6219972239808       fast 1131.6220024510706       difference 5.23e-06
+    grid 1 B3 per part           stored 361.02963066105184       fast 361.0296306610428        difference -9.04e-12
+shared 2³P state, omega 4 (N_P 70), E = -2.1331636491936115; state 0.5 s
+--
+recheck omega 4 (fast build 6.8 s) against he_2p_d3_own.json (run 64, old products):
+    A3                           stored -47.46993802918673       fast -47.469938029203924      difference -1.72e-11
+    B3 per part                  stored 358.23582012487185       fast 358.23582012471286       difference -1.59e-10
+    C3                           stored -506.6216306398069       fast -506.6216306396499       difference 1.57e-10
+    D3 per part                  stored 1120.6129423822874       fast 1120.6129429221658       difference 5.40e-07
+    D3 one kappa                 stored 1120.6585871696848       fast 1120.6585877095629       difference 5.40e-07
+    B3 one constant              stored 358.22035171339763       fast 358.22035171324427       difference -1.53e-10
+    FP/N                         stored 543.7605060238394        fast 543.7605065638962        difference 5.40e-07
+    G3 = -(3XX - 2Yv)/10 - 1/2   stored -0.06438108101189749     fast -0.06438108101201473     difference -1.17e-13
+    grid 1 D3 per part           stored 1120.612904356367        fast 1120.612939432323        difference 3.51e-05
+    grid 1 B3 per part           stored 358.2358201248567        fast 358.2358201247183        difference -1.38e-10
+shared 2³P state, omega 5 (N_P 112), E = -2.1331641331093558; state 1.3 s
+--
+recheck omega 5 (fast build 10.7 s) against he_2p_d3_own.json (run 64, old products):
+    A3                           stored -47.445354730751305      fast -47.44535473080288       difference -5.16e-11
+    B3 per part                  stored 357.802507637849         fast 357.8025076398551        difference 2.01e-09
+    C3                           stored -506.00927303507547      fast -506.00927303702093      difference -1.95e-09
+    D3 per part                  stored 1121.6313495068027       fast 1121.6313495337113       difference 2.69e-08
+    D3 one kappa                 stored 1121.5802530882609       fast 1121.5802531151858       difference 2.69e-08
+    B3 one constant              stored 357.8197247544016        fast 357.8197247563667        difference 1.97e-09
+    FP/N                         stored 545.3794732532547        fast 545.3794732779643        difference 2.47e-08
+    G3 = -(3XX - 2Yv)/10 - 1/2   stored -0.06475386675044525     fast -0.06475386675089023     difference -4.45e-13
+    grid 1 D3 per part           stored 1121.6313790003276       fast 1121.6313784084587       difference -5.92e-07
+    grid 1 B3 per part           stored 357.80250763724285       fast 357.802507636931         difference -3.12e-10
+shared 2³P state, omega 6 (N_P 168), E = -2.1331641835835828; state 2.8 s
+--
+recheck omega 6 (fast build 17.0 s) against he_2p_d3_own.json (run 64, old products):
+    A3                           stored -47.45822574491994       fast -47.45822574344776       difference 1.47e-09
+    B3 per part                  stored 358.0363289304943        fast 358.03632890206427       difference -2.84e-08
+    C3                           stored -506.3397740219595       fast -506.3397739985801       difference 2.34e-08
+    D3 per part                  stored 1121.0087695608945       fast 1121.0087694924          difference -6.85e-08
+    D3 one kappa                 stored 1121.0567080585615       fast 1121.0567079948787       difference -6.37e-08
+    B3 one constant              stored 358.02017414358033       fast 358.0201741125356        difference -3.10e-08
+    FP/N                         stored 544.4795815110996        fast 544.4795814740395        difference -3.71e-08
+    G3 = -(3XX - 2Yv)/10 - 1/2   stored -0.06492298687062698     fast -0.06492298687248699     difference -1.86e-12
+    grid 1 D3 per part           stored 1121.0087905216706       fast 1121.0087893768432       difference -1.14e-06
+    grid 1 B3 per part           stored 358.0363289725308        fast 358.0363289944047        difference 2.19e-08
