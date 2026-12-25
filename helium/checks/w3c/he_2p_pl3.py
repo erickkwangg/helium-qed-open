@@ -63,12 +63,12 @@ class TChannels:
     """The T+ part of P_L3 for the shared 2³P state at omega: the odd channels ³Pᵒ, ³Dᵒ, ³Fᵒ on he_2p_t0.t_chan's bases,
     velocity and length sources, exact H and S, and the ³Pᵒ channel's own lowest level s deflated (arb, prec bits)."""
 
-    def __init__(self, omega, prec=384, st=None, shift=Fraction(-2134, 1000)):
+    def __init__(self, omega, prec=384, st=None, shift=Fraction(-2134, 1000), steep=()):
         from solver import lowest_eigenvalue
         from states import STATE_SETUPS, solve_state
         self.prec = prec
         self.st = st if st is not None else solve_state("2^3P", omega, prec=prec)
-        chan = t0.t_chan(omega, STATE_SETUPS["2^3P"]["sets"])
+        chan = t0.t_chan(omega, STATE_SETUPS["2^3P"]["sets"], steep=steep)
         self.sizes = {L: len(b) for L, b in chan.items()}
         exact = {}
         for L, basis in chan.items():
@@ -178,10 +178,12 @@ def w_constants_N(wc):
 class PL3:
     """P_L3(k) of the shared 2³P state at omega, pointwise: T part (TChannels), L^2 part, W part (he_2p_w.WChannels)."""
 
-    def __init__(self, omega, prec=384):
+    def __init__(self, omega, prec=384, steep=(), steep_w=None):
+        """steep: the odd channels' steep ladder (he_2p_t0.t_chan); steep_w: the even channels' (he_2p_channels.chan_for),
+        the same as steep when None (run 52)."""
         self.prec = prec
-        self.wc = hw.WChannels(omega, prec=prec)
-        self.tc = TChannels(omega, prec=prec, st=self.wc.ch.st)
+        self.wc = hw.WChannels(omega, prec=prec, steep=steep if steep_w is None else steep_w)
+        self.tc = TChannels(omega, prec=prec, st=self.wc.ch.st, steep=steep)
         self.E, self.N = self.tc.E, self.tc.N
 
     def parts(self, k):

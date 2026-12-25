@@ -256,12 +256,12 @@ class WChannels:
     c = s^T b, b_perp = b - S s c, y(k) = (M(k) + mu S s s^T S)^-1 b_v,perp (no pole); the ³Pᵉ and ³Dᵉ channels by plain
     solves. P_L3's W term is -(k^2/5) <W G P>. Pointwise values only: no integral over k."""
 
-    def __init__(self, omega, prec=384):
+    def __init__(self, omega, prec=384, steep=()):
         import he_2p_pk as pk
         from states import STATE_SETUPS
-        self.ch = ch = pk.Channels(omega, prec=prec)
+        self.ch = ch = pk.Channels(omega, prec=prec, steep=steep)
         self.prec, self.k0, self.N, self.E = prec, ch.k0, ch.N, ch.E
-        chan = hc.chan_for(omega, STATE_SETUPS["2^3P"]["sets"])
+        chan = hc.chan_for(omega, STATE_SETUPS["2^3P"]["sets"], steep=steep)
         with ch._ctx():
             xa = flint.arb_mat([[v] for v in ch.st.x])
             for L, basis in chan.items():

@@ -42,9 +42,15 @@ Q = flint.fmpq
 TWEIGHTS = {"Po": Q(3, 5), "Do": Q(2, 3), "Fo": Q(1)}
 
 
-def t_chan(p_omega, sets):
+def t_chan(p_omega, sets, steep=(), others=("3/5", "2")):
     """Odd channel bases that contain the length functions of a P state on pstate_set(p_omega) with these pairs: ³Fᵒ and
-    ³Dᵒ by he_2p_odd.odd_set at p_omega, ³Pᵒ by po.po_set at p_omega + 2 (r1^2, r2^2 and d), each pair in both orders."""
+    ³Dᵒ by he_2p_odd.odd_set at p_omega, ³Pᵒ by po.po_set at p_omega + 2 (r1^2, r2^2 and d), each pair in both orders.
+
+    Run 52: with steep = [kappa, ...] each channel also gets steep pairs (kappa, o), o in others, as he_2p_channels.chan_for
+    does for the even channels: total degree <= p_omega - 1, the steep electron's power a <= 1 and c <= 1 (every kind of
+    ³Fᵒ and ³Dᵒ, with the tensor's first factor on the steep electron); for ³Pᵒ also the order (o, kappa) with b <= 1,
+    c <= 1 (the vector on the other electron, the steep one in an s-like state, as R3c's lk_he labels ending in x).
+    Supersets of the bases above, so they still hold the length functions and (T0) stays exact on them."""
     pairs = []
     for al, be in sets:
         al, be = to_fmpq(al), to_fmpq(be)
@@ -56,6 +62,13 @@ def t_chan(p_omega, sets):
         chan["Fo"] += odd.odd_set("Fo", p_omega, al, be)
         chan["Do"] += odd.odd_set("Do", p_omega, al, be)
         chan["Po"] += po.po_set(p_omega + 2, al, be)
+    top = p_omega - 1
+    for kap in steep:
+        for o in others:
+            chan["Fo"] += [(k, f) for k, f in odd.odd_set("Fo", top, kap, o) if f.a <= 1 and f.c <= 1]
+            chan["Do"] += [(k, f) for k, f in odd.odd_set("Do", top, kap, o) if f.a <= 1 and f.c <= 1]
+            chan["Po"] += po.po_set(top, kap, o, max_a=1, max_c=1)
+            chan["Po"] += [f for f in po.po_set(top, o, kap, max_c=1) if f.b <= 1]
     return chan
 
 
