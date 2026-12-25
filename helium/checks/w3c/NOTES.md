@@ -6237,3 +6237,40 @@ to (S3) and an inventory; (3) σ, η and ζ by block products; (4) R_N(k) on the
 P_N(k) − G₃k − R_N(k)/10 against appendix C's F₃, and A₃,N; (5) appendix C's A₃ to D₃ for 2³P; trials; then the rule
 (the ³Pᵒ own level deflated or shown negligible, the 2³S pole of the W term by principal value, as for P_L2), its rows
 and one application.
+
+**5. After the first push: first trials of the ³Fᵒ puzzle** (`he_2p_t0.t_chan` gains `steep_max_c` and `steep_both`,
+both off by default, so every earlier basis is unchanged; `he_2p_sub.py readc2` and `readboth`; outputs appended to
+`he_2p_sub_readings_output.txt`; ω 3, std5 unless said; estimates, trials outside any rule):
+
+| steep functions in ³Fᵒ | functions | sub | dir | A₃,N T part |
+|---|---|---|---|---|
+| c ≤ 1 (item 3) | 312 | 1.495 093 | 1.495 601 | −39.94 |
+| c ≤ 1, steep pairs in both orders | 504 | 1.495 095 | 1.495 848 | −39.94 |
+| c ≤ 2, rungs 5 and 10 only | 192 | 1.494 327 | 1.492 423 | −15.79 |
+| c ≤ 2, rungs 5 to 40 | 228 | 1.495 056 | 1.494 963 | −18.16 |
+| c ≤ 2, rungs 5 to 160 | 264 | 1.495 086 | 1.495 223 | −18.96 |
+| c ≤ 2, rungs 5 to 640 | 300 | 1.495 120 | 1.495 390 | −25.33 |
+| c ≤ 2, rungs 5 to 2 560 | 336 | **2.000 510** | 1.495 576 | **−1 552 366** |
+
+- **The second electron's order is not the cause**: steep pairs in both orders leave the A₃,N T part at −39.94.
+- **With c ≤ 2, the A₃,N T part grows with the ladder's top rung** (−15.8, −18.2, −19.0, −25.3 for tops 10 to 640), and
+  the rung at 2 560 makes it −1.55 × 10⁶ while "sub" jumps from 1.4951 to 2.0005 and "dir" does not move. The same digits
+  come out at 768 bits (`prec`), so arb's arithmetic is not the cause, and again with the closed-form integrals at 400
+digits instead of 200 (sub 2.000 509 778 16, A₃,N T part −1 552 366.073 84, 366 s; a trial script that set the default
+`dps` of `Integrator` and `_arb` to 400 and called `readings(3, std5, channels=("Fo",), steep_max_c=2)`, not kept), so
+their precision is not the cause either. No entry of σ is large on its own: the largest
+  |σ_n|/√S_nn on that basis is 18, on κ = 5 and 10 functions, and at that row the closed-form integrals equal the
+  quadrature (a diagnostic script, not kept). So the growth comes through near-linear combinations of the steep
+  functions. For a σ that is exactly ⟨F_n|g⟩ with g in L², σᵀS⁻¹σ ≤ ‖g‖² on every basis, so either (E − H)X is not square
+  integrable in ³Fᵒ (then A₃ is not finite there and kR(k) has no constant limit), or σ is wrong for the steep c = 2
+  functions in a way that (S1), (S2) and (S4) do not see. Not settled in this run.
+- **³Dᵒ moves too**: with c ≤ 2 its A₃,N T part is −16.27 (168 functions), against −13.66 with c ≤ 1, so item 3's
+  "settles in ³Dᵒ" holds on c ≤ 1 bases only. That sentence of item 3 claimed more than its data showed; corrected here
+  rather than there.
+
+This changes the plan's first step. **Next (1), replacing the (1) of the list above:** decide whether ‖(E − H)X‖ is finite in ³Fᵒ and
+³Dᵒ for a 2³P state: from X's behaviour at the nucleus and at r → 0 (in code, by series in SymPy), and on the bases by
+S's lowest eigenvectors on the steep c = 2 functions and σ's components along them, with σ at rung 2 560 also by
+quadrature of the whole integrand. If it is infinite, the subtracted form's A₃ to D₃ are not the right large-k
+constants for 2³P, and the rule must use the form YPP18 gives for P states (to be read again) or subtract the
+singular part exactly.

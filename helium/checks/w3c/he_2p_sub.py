@@ -491,13 +491,14 @@ def checks(verbose=True):
 # ------------------------------------------------------------------------------------------------------------------
 # readings on the shared 2³P states (estimates)
 
-def readings(omega, steep=(), prec=384, channels=("Fo", "Do", "Po"), st=None, show=None):
+def readings(omega, steep=(), prec=384, channels=("Fo", "Do", "Po"), st=None, show=None, steep_max_c=1,
+             steep_both=False):
     """Per channel the readings of the docstring; show(L, d) is called as each channel is done (so a run stopped part
     way keeps what it made)."""
     import he_2p_t0 as t0
     from states import STATE_SETUPS, solve_state
     st = solve_state("2^3P", omega, prec=prec) if st is None else st
-    chan = t0.t_chan(omega, STATE_SETUPS["2^3P"]["sets"], steep=steep)
+    chan = t0.t_chan(omega, STATE_SETUPS["2^3P"]["sets"], steep=steep, steep_max_c=steep_max_c, steep_both=steep_both)
     out = dict(omega=omega, steep=steep, n_p=len(st.basis), E=st.energy, ch={})
     for L in channels:
         basis = chan[L]
@@ -585,10 +586,17 @@ def print_channel(L, d):
 
 
 def main(argv):
-    if argv and argv[0] == "read":
-        omega, steep = int(argv[1]), tuple(argv[2:])
-        print(f"omega {omega}, steep {', '.join(steep) or 'none'} (each channel printed when done)", flush=True)
-        r = readings(omega, steep, show=print_channel)
+    if argv and argv[0] in ("read", "readc2", "readboth"):
+        # readc2 / readboth OMEGA CHANNEL[,CHANNEL] KAPPA ...: trials of section 67 in ³Fᵒ and ³Dᵒ: steep functions with
+        # c <= 2, or steep pairs in both orders (c <= 1)
+        if argv[0] in ("readc2", "readboth"):
+            omega, chans, steep = int(argv[1]), tuple(argv[2].split(",")), tuple(argv[3:])
+            mc, both = (2, False) if argv[0] == "readc2" else (1, True)
+        else:
+            omega, chans, steep, mc, both = int(argv[1]), ("Fo", "Do", "Po"), tuple(argv[2:]), 1, False
+        print(f"omega {omega}, steep {', '.join(steep) or 'none'}, steep c <= {mc} in ³Fᵒ and ³Dᵒ, both orders {both}, "
+              f"channels {', '.join(chans)} (each channel printed when done)", flush=True)
+        r = readings(omega, steep, channels=chans, show=print_channel, steep_max_c=mc, steep_both=both)
         print(f"  (N_P {r['n_p']}; E = {r['E'].str(15)})", flush=True)
         return
     t = time.time()

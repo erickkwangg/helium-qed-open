@@ -54,3 +54,50 @@ omega 3, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560 (each channel printe
   Po (488 functions; matrices 53.1 s, sigma 219.3 s, 91480 singular monomials {'r^-2': 5195, 'r2^-2': 4195}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.566924920709 +/- 1.36e-14], direct (3/10) w y^T (H - E S) y / N = [0.567312361241 +/- 6.40e-15], difference [0.00038744 +/- 5.33e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21039315241 +/- 4.90e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212735077866 +/- 3.18e-13]
   (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
 wall 587.21 s, max RSS 821744 kB
+
+Run 54, after the first push: trials of the ³Fᵒ puzzle (NOTES.md section 67 item 5); he_2p_t0.t_chan's steep_max_c and
+steep_both (defaults unchanged), he_2p_sub.py readc2 / readboth, and short scripts that call he_2p_sub.readings with
+prec = 768 or with the closed forms at 400 digits (Integrator's dps).
+
+== python he_2p_sub.py readboth 3 Fo 5 10 40 160 640 2560
+omega 3, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders True, channels Fo (each channel printed when done)
+  Fo (504 functions; matrices 14.9 s, sigma 325.6 s, 153774 singular monomials {'r^-2': 3984, 'r2^-2': 4614}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49509481960 +/- 1.34e-12], direct (3/10) w y^T (H - E S) y / N = [1.49584781385 +/- 3.81e-12], difference [0.00075299 +/- 4.26e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-39.9406473284 +/- 3.38e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895264644 +/- 4.13e-12]
+  (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
+wall 363.04 s, max RSS 643608 kB
+
+== python he_2p_sub.py readc2 3 Fo,Do 5 10 40 160 640 2560
+omega 3, steep 5, 10, 40, 160, 640, 2560, steep c <= 2 in ³Fᵒ and ³Dᵒ, channels Fo, Do (each channel printed when done)
+  Fo (336 functions; matrices 10.0 s, sigma 65.3 s, 94629 singular monomials {'r^-2': 2184, 'r2^-2': 2562}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [2.00050977816 +/- 9.60e-14], direct (3/10) w y^T (H - E S) y / N = [1.49557614923 +/- 4.11e-12], difference [-0.50493 +/- 3.63e-6]; A3 T part -(3/10) w s^T S^-1 s / N = [-1552366.07384 +/- 4.19e-6]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895227264 +/- 1.47e-12]
+  Do (168 functions; matrices 6.3 s, sigma 55.3 s, 40952 singular monomials {'r2^-2': 1781, 'r^-2': 2106}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924216000924 +/- 1.44e-13], direct (3/10) w y^T (H - E S) y / N = [0.924693279862 +/- 3.63e-13], difference [0.00047728 +/- 1.07e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-16.2653009877 +/- 7.59e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199697117226 +/- 3.92e-14]
+  (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
+wall 147.09 s, max RSS 373200 kB
+
+== python he_2p_sub.py readc2 3 Fo 5 10
+omega 3, steep 5, 10, steep c <= 2 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo (each channel printed when done)
+  Fo (192 functions; matrices 5.9 s, sigma 99.1 s, 52989 singular monomials {'r^-2': 984, 'r2^-2': 1146}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49432712836 +/- 3.82e-12], direct (3/10) w y^T (H - E S) y / N = [1.49242283456 +/- 4.95e-12], difference [-0.0019043 +/- 6.21e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-15.7899276797 +/- 1.16e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895033917 +/- 2.41e-12]
+  (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
+wall 111.06 s, max RSS 170000 kB
+
+== python he_2p_sub.py readc2 3 Fo 5 10 40
+omega 3, steep 5, 10, 40, steep c <= 2 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo (each channel printed when done)
+  Fo (228 functions; matrices 7.7 s, sigma 104.0 s, 63399 singular monomials {'r^-2': 1284, 'r2^-2': 1500}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49505558086 +/- 2.14e-12], direct (3/10) w y^T (H - E S) y / N = [1.49496339266 +/- 1.50e-12], difference [-9.2188e-5 +/- 2.04e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-18.1557487751 +/- 1.06e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895222833 +/- 1.73e-12]
+  (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
+wall 118.51 s, max RSS 204324 kB
+
+== python he_2p_sub.py readc2 3 Fo 5 10 40 160
+omega 3, steep 5, 10, 40, 160, steep c <= 2 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo (each channel printed when done)
+  Fo (264 functions; matrices 10.7 s, sigma 106.9 s, 73809 singular monomials {'r^-2': 1584, 'r2^-2': 1854}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49508601912 +/- 2.04e-12], direct (3/10) w y^T (H - E S) y / N = [1.49522302291 +/- 2.36e-12], difference [0.00013700 +/- 3.80e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-18.9591774202 +/- 3.28e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895226995 +/- 1.63e-12]
+  (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
+wall 125.97 s, max RSS 248196 kB
+
+== Fo only, omega 3, steep 5, 10, 40, 160, 640, steep c <= 2, prec 384 bits
+  Fo (300 functions; matrices 7.4 s, sigma 82.8 s, 84219 singular monomials {'r^-2': 1884, 'r2^-2': 2208}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49511964906 +/- 1.60e-12], direct (3/10) w y^T (H - E S) y / N = [1.49539036802 +/- 3.83e-12], difference [0.00027072 +/- 1.05e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-25.3275718143 +/- 1.93e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895227248 +/- 4.32e-13]
+wall 97.15 s
+
+== Fo only, omega 3, steep 5, 10, 40, 160, 640, 2560, steep c <= 2, prec 768 bits
+  Fo (336 functions; matrices 14.2 s, sigma 66.9 s, 94629 singular monomials {'r^-2': 2184, 'r2^-2': 2562}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [2.00050977816 +/- 9.60e-14], direct (3/10) w y^T (H - E S) y / N = [1.49557614923 +/- 4.11e-12], difference [-0.50493 +/- 3.63e-6]; A3 T part -(3/10) w s^T S^-1 s / N = [-1552366.07384 +/- 4.19e-6]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895227264 +/- 1.47e-12]
+wall 98.84 s
+
+== Fo only, omega 3, steep 5, 10, 40, 160, 640, 2560, steep c <= 2, closed forms at 400 digits
+  Fo (336 functions; matrices 9.6 s, sigma 347.8 s, 94629 singular monomials {'r^-2': 2184, 'r2^-2': 2562}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [2.00050977816 +/- 9.60e-14], direct (3/10) w y^T (H - E S) y / N = [1.49557614923 +/- 4.11e-12], difference [-0.50493 +/- 3.63e-6]; A3 T part -(3/10) w s^T S^-1 s / N = [-1552366.07384 +/- 4.19e-6]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16895227264 +/- 1.47e-12]
+wall 366.06 s
