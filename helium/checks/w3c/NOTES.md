@@ -1682,7 +1682,9 @@ line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows
 the appended journal entry, `tail -n 22 JOURNAL.md | head -3`: the `tail` that the rule forbids (runs 34, 36, 39, 50
 and 56). It printed three lines of W3c's own run 56 entry; the entry was then read by its heading's line number.
 `tools/agent_preflight.py` ran once, with both workflow variables unset and its output saved to `/tmp`; only its
-`run`, `task` and `role` lines were printed.
+`run`, `task` and `role` lines were printed. After the first push: the ω 4 and 5 readings of section 70 item 4 (this
+run's own outputs) and the edits that added them to section 70, W3c's status and this run's journal entry, made by
+scripts that changed only those texts (the task-file script printed only whether every other line was unchanged).
 
 **Decision for run 57.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56: nothing of the lead's was
 seen. It coded and checked the subtracted form's W-term sources η and ζ in the even channels and took first readings of
@@ -6760,10 +6762,30 @@ k = 0 is far from that pole (k₀ ≈ 0.042). In ³Pᵉ and ³Dᵉ the W part is
   2.075 936 at ω 3 (F₃ 2.079 860, difference −0.0039). The W part moves by −0.0196 from ω 2 to 3 (³S −0.0065, ³Pᵉ −0.0085,
   ³Dᵉ −0.0046) and the T part by +0.0053, while F₃ moves by −1.4 × 10⁻⁴: the readings follow Φ, which at ω 2 and 3 is far
   from HΦ = EΦ, on which appendix C's formula rests. For 2³S the two met to 3 × 10⁻⁵ at ω 5 and 6 with the ladder. ω 4
-  and 5 here would show whether the gap closes; not run (time).
+  and 5: item 4 (this bullet first said they were not run; they were, after the first push).
 
-**Next, for a blind run, before rule HE2P-E3** (section 69's list, (2) now done): the even channels' readings at ω 4 and
-5 with std5, and T + W against appendix C's F₃ there; (3) σ, η and ζ by block products (section 67 item 4), since η and ζ
+**4. After the first push: ω 4 and 5 without the ladder** (`readings(OMEGA, (), channels=…)`, two jobs side by side, 98 to
+167 s per channel; appended to `he_2p_sub_even_readings_output.txt`). At ω 2 and 3 the ladder moved Σ_L "sub" by only
+−1.8 × 10⁻⁴ and −9.9 × 10⁻⁵, so these stand in for std5 here, an estimate:
+
+| ω | ³S sub | ³Pᵉ sub | ³Dᵉ sub | Σ_L sub (W) | Σ_L T sub (section 69, std5) | T + W | appendix C's F₃ | T + W − F₃ | 5 Σ_L G₃,N W part |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | −0.046 542 487 | −0.370 735 696 | −0.489 557 976 | −0.906 836 | 2.986 436 | 2.079 600 | 2.079 840 | −2.4 × 10⁻⁴ | 10.084 656 |
+| 5 | −0.046 611 186 | −0.370 588 457 | −0.489 684 321 | −0.906 884 | 2.986 415 | 2.079 531 | 2.079 836 | −3.1 × 10⁻⁴ | 10.082 675 |
+
+- 5 Σ_L G₃,N W part is again section 64's ⟨W·P⟩_N to every printed digit (10.084 656, 10.082 675).
+- **T + W − F₃ over ω 2 to 5: +0.0102, −0.0039, −2.4 × 10⁻⁴, −3.1 × 10⁻⁴.** From ω 4 to 5 the W sum moves by −4.8 × 10⁻⁵ and
+  the T sum by −2.1 × 10⁻⁵, against F₃'s −4 × 10⁻⁶, so the subtracted form's plateau at k = 0 now sits about 3 × 10⁻⁴
+  (1.5 × 10⁻⁴ relative) below appendix C's F₃ on the same Φ. With the ladder's −1 × 10⁻⁴ (item 3) it would be nearer
+  −4 × 10⁻⁴. For 2³S the plateau sat 3 to 5 × 10⁻⁵ above the printed F₃ (section 27). Not explained here. Candidates,
+  untested: the even channels' bases (`chan_for` ties their size to ω; its `extra` adds more), the odd ones (r2b moved
+  the T sum by +5 × 10⁻⁵ at ω 3, section 69), Φ itself (appendix C's F₃ assumes HΦ = EΦ), and the 2³S level in ³S. An
+  estimate, not a test of any published number.
+- A₃,N's W part without the ladder keeps moving with ω (Σ_L −0.378, −1.161, −1.899, −2.441 at ω 2 to 5), as the T part
+  did without it (section 27): the ladder is needed for A₃, not for F₃.
+
+**Next, for a blind run, before rule HE2P-E3** (section 69's list, (2) now done): the gap of item 4 (the even channels
+with `extra` and with std5 at ω 4 and 5, the odd ones on r2b, and ω 6); (3) σ, η and ζ by block products (section 67 item 4), since η and ζ
 by this route take 2.5 to 10 minutes per channel at ω 2 and 3 with std5, and the rule's bases are larger; (4) R_N(k) on
 the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 item 3) and the ³S 2³S pole handled (its
 residue in the subtracted form is (uᵀη)(uᵀζ)/N times W_S/5, to be deflated as in `he_2p_pk.py` and taken by principal
