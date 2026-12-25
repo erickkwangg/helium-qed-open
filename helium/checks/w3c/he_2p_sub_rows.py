@@ -43,6 +43,8 @@ And (`plateau`): (R6) P_N^dir(k) + Q_N(k) - G3 k on the same bases, which should
 Run:  python helium/checks/w3c/he_2p_sub_rows.py OMEGA [KAPPA ...]   (the checks and rows on the shared 2³P state at
       OMEGA, both parities' bases with these steep rungs, e.g. 5 10 40 160 640 2560 for std5)
       python helium/checks/w3c/he_2p_sub_rows.py plateau OMEGA [KAPPA ...]   ((R6) on the same bases)
+      python helium/checks/w3c/he_2p_sub_rows.py eigtrial OMEGA CHANNEL[,CHANNEL] [KAPPA ...]   (the pseudostate route,
+          timed, against the plain solves)
 """
 import os
 import sys
@@ -333,9 +335,53 @@ def plateau(omega, steep=(), prec=384, ks=("0", "1/100", "1/10", "1", "10")):
     return out
 
 
+def eig_trial(omega, steep=(), channels=("S",), prec=384, ks=("0", "1/10", "1", "100", "10000", "1000000")):
+    """A pseudostate route, timed (run 60, after its second push): A = S^-1 H, FLINT's approximate eigen-decomposition of
+    A (eig, algorithm "approx": midpoints, no error bounds), the real right eigenvectors S-normalized, and then
+    Q_L(k) = c_L sum_n (r_n^T u)(r_n^T v) / ((lambda_n - E + k) N) at every k for O(n) each; against the plain solves
+    of SubRows at the same k. Returns {L: dict(n, t_inv, t_eig, t_norm, t_solve, rows=[(k, eig, plain)])}."""
+    sr = SubRows(omega, steep, prec, channels)
+    out = {}
+    print(f"== python he_2p_sub_rows.py eigtrial {omega} {','.join(channels)} {' '.join(steep)}".rstrip(), flush=True)
+    with sr._ctx():
+        for L in channels:
+            d = sr.data[L]
+            n = d["n"]
+            t = time.time()
+            A = d["S"].solve(d["H"])
+            t1 = time.time()
+            lam, Rm = A.eig(right=True, algorithm="approx")
+            t2 = time.time()
+            cols = []
+            for j in range(n):
+                r = flint.arb_mat([[Rm[i, j].real.mid()] for i in range(n)])
+                r = r * (1 / (r.transpose() * d["S"] * r)[0, 0].sqrt())
+                cols.append((lam[j].real.mid(), (r.transpose() * d["u"])[0, 0], (r.transpose() * d["v"])[0, 0]))
+            t3 = time.time()
+            rows = []
+            for name in ks:
+                k = kval(name)
+                q = d["c"] * sum((cu * cv / (lv - sr.E + k) for lv, cu, cv in cols), flint.arb(0)) / sr.N
+                rows.append((name, q, sr.plain(L, k)))
+            tp = time.time()
+            sr.plain(L, kval("1"))
+            tp = time.time() - tp
+            out[L] = dict(n=n, t_inv=t1 - t, t_eig=t2 - t1, t_norm=t3 - t2, t_solve=tp, rows=rows)
+            dmax = max((abs((q - p).mid()) for _, q, p in rows), key=lambda x: x)
+            rel = max((abs((q - p).mid()) / abs(p.mid()) for _, q, p in rows), key=lambda x: x)
+            print(f"  {L} ({n} functions): S^-1 H {t1 - t:.1f} s, eig (approx) {t2 - t1:.1f} s, S-normalizing {t3 - t2:.1f} s; "
+                  f"one plain solve {tp:.1f} s; at k = {', '.join(ks)}: max |eig - plain| {dmax.str(3, radius=False)}, max "
+                  f"relative {rel.str(3, radius=False)}; Q_L(1) {rows[2][1].mid().str(15, radius=False)}" if len(rows) > 2
+                  else "", flush=True)
+    return out
+
+
 def main(argv):
     if not argv:
         raise SystemExit(__doc__)
+    if argv[0] == "eigtrial":
+        eig_trial(int(argv[1]), tuple(argv[3:]), tuple(argv[2].split(",")))
+        return
     if argv[0] == "plateau":
         plateau(int(argv[1]), tuple(argv[2:]))
         return

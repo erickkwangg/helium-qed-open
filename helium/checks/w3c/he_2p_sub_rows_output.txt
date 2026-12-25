@@ -4,7 +4,7 @@
 # The blocks 'he_2p_sub_rows.py 2', '2 5 10 40 160 640 2560' and '3 5 10 40 160 640 2560' ran before three later edits of the
 # module (a wider lookup of stored readings, a line for channels without one, the plateau command), none of which changes
 # a printed number of those cases. Up to five jobs ran side by side on 4 cores, so the times are long. The last block
-# (rungs to 40960) ran alone, after the first push.
+# (rungs to 40960) ran alone, after the first push; the two eigtrial blocks after the second push, beside the test file.
 == python he_2p_sub_rows.py 2
   Fo (60 functions; built in 4.7 s): A3_N part [-6.69621575733 +/- 4.13e-13], C_N part [44.05679127 +/- 1.32e-9]
   Do (30 functions; built in 2.4 s): A3_N part [-4.61968453125 +/- 3.39e-12], C_N part [29.66207417 +/- 7.18e-10]
@@ -184,3 +184,9 @@
   (R4) k = 100000000000000: k (k R_N/10 - A3_N) = [-7905475.21008 +/- 2.69e-6], minus C_N [397.9 +/- 0.0226]
   (R4) k = 10000000000000000: k (k R_N/10 - A3_N) = [-7905869.10865 +/- 1.79e-6], minus C_N [3.979 +/- 1.24e-4]
   (498.7 s)
+== python he_2p_sub_rows.py eigtrial 2 S,Po
+  S (48 functions): S^-1 H 0.0 s, eig (approx) 0.5 s, S-normalizing 0.0 s; one plain solve 0.0 s; at k = 0, 1/10, 1, 100, 10000, 1000000: max |eig - plain| 2.73e-109, max relative 6.63e-108; Q_L(1) -0.0217436656372837
+  Po (105 functions): S^-1 H 0.1 s, eig (approx) 2.0 s, S-normalizing 0.1 s; one plain solve 0.1 s; at k = 0, 1/10, 1, 100, 10000, 1000000: max |eig - plain| 3.45e-107, max relative 6.35e-107; Q_L(1) 0.441068880970156
+== python he_2p_sub_rows.py eigtrial 3 Po,De 5 10 40 160 640 2560
+  Po (360 functions): S^-1 H 3.5 s, eig (approx) 148.4 s, S-normalizing 3.4 s; one plain solve 3.0 s; at k = 0, 1/10, 1, 100, 10000, 1000000: max |eig - plain| 4.16e-89, max relative 9.30e-89; Q_L(1) 0.465615146540945
+  De (355 functions): S^-1 H 3.7 s, eig (approx) 168.8 s, S-normalizing 3.0 s; one plain solve 3.1 s; at k = 0, 1/10, 1, 100, 10000, 1000000: max |eig - plain| 1.92e-86, max relative 3.18e-85; Q_L(1) -0.213134400457938

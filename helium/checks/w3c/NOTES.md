@@ -1828,7 +1828,9 @@ unchanged, and the first 300 characters of the new status line through `print_en
 appended, and two of its phrases corrected by a script before any commit), `git diff --stat`, `tests/test_agent_tools.py`
 and `tests/test_w2_gate_summary.py` (counts only), and `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and
 `GITHUB_STEP_SUMMARY` unset, its printout saved to `/tmp` and only its `run`, `task` and `role` lines printed (true, W3c,
-checker).
+checker). After the second push: `python3 -c` listings of python-flint's version and `arb_mat`'s methods; a trial script
+in `/tmp` (outside the repository) and then `he_2p_sub_rows.py eigtrial` at ω 2 and 3 (this run's own outputs); the new
+test file's fast tests with `--durations`, and the file in full; these edits.
 
 **Decision for run 60.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 59: nothing of the lead's
 was seen. It built the subtracted form's rows of P_L3 for 2³P at k > 0 and read them on trial bases (section 73). Its
@@ -7214,7 +7216,8 @@ and Φ's part from W's steps in ω); (3) appendix C's A₃ to D₃ for 2³P; tri
 ## 73. Run 60: the subtracted form's rows −R_N(k)/10 of P_L3 for 2³P at k > 0, the six channels together, with the ³Pᵒ own level and the ³S channel's 2³S pole deflated; checked against the stored k = 0 readings, the large-k expansion and the direct form (blind; trials, no integral over k, no QED number)
 
 Run 60 is blind to the lead (section 0). Code: new `he_2p_sub_rows.py`. Output: new `he_2p_sub_rows_output.txt`. Test:
-new `tests/test_w3c_2p_sub_rows.py` (2 tests, 1 slow; 104 s in full beside other jobs, the fast one 13 s). Every helium
+new `tests/test_w3c_2p_sub_rows.py` (2 tests, 1 slow; 104 s in full beside other jobs, the fast one 13 s; after the second
+push 3 tests, 1 slow, 62 s in full, the two fast ones 9 s). Every helium
 number below is on a finite basis and is an estimate; nothing was integrated over k. The bases are trial bases (ω 2 and
 3), not a rule's.
 
@@ -7314,8 +7317,30 @@ solves per channel and 11 deflated ones in ³Pᵒ and ³S (384 bits). At ω 6 an
 functions takes minutes (section 72 item 9), so a rule's 36 nodes need one eigen-decomposition (or factorization) per
 channel, checked against this module's rows.
 
-**Next, for a blind run, before rule HE2P-E3:** (1) the rows by a pseudostate sum (one generalized eigen-decomposition
-per channel), checked against this module's rows at ω 2 and 3, then rows at ω 6 and 7 with a ladder past 2560; (2) the
+**8. After the second push: a pseudostate route, timed** (`python he_2p_sub_rows.py eigtrial OMEGA CHANNELS [KAPPA
+...]`; A = S⁻¹H, FLINT's approximate eigen-decomposition (`eig`, algorithm "approx": midpoints, no error bounds), the real
+right eigenvectors S-normalized, then Q_L(k) = c_L Σ_n (r_nᵀu)(r_nᵀv)/((λ_n − E + k)N) at O(n) per k; against the plain
+solves at k = 0, 1/10, 1, 100, 10⁴ and 10⁶; one job beside the test file):
+
+| case | channel | functions | eig | one plain solve | max relative \|eig − plain\| |
+|---|---|---|---|---|---|
+| ω 2, none | ³S | 48 | 0.5 s | 0.0 s | 6.6 × 10⁻¹⁰⁸ |
+| ω 2, none | ³Pᵒ | 105 | 2.0 s | 0.1 s | 6.4 × 10⁻¹⁰⁷ |
+| ω 3, std5 | ³Pᵒ | 360 | 148.4 s | 3.0 s | 9.3 × 10⁻⁸⁹ |
+| ω 3, std5 | ³Dᵉ | 355 | 168.8 s | 3.1 s | 3.2 × 10⁻⁸⁵ |
+
+- The sum over eigenvectors reproduces the plain rows (so it is a second route for them), but one decomposition costs
+  about 50 plain solves at n ≈ 360, and from n 105 to 360 its time grew about as n^3.5. At n ≈ 1 300 (ω 7) that is hours
+  per channel, more than a rule's 36 plain solves (about 1.5 to 2.5 min each there, section 72). So it is not the fast
+  route.
+- An estimate of what the plain route costs a rule (an extrapolation by n³ from 3 s at n 360, not measured): 36 nodes ×
+  about 140 s per channel at n ≈ 1 300, about 85 min per channel; that fits the sandbox only as one job per node or per
+  few nodes, or as a `needs-spark` task.
+
+**Next, for a blind run, before rule HE2P-E3:** (1) a faster route for the rows at ω 6 and 7: not item 8's; try a
+tridiagonal reduction (S's Cholesky factor L by hand in arb, Householder on L⁻¹HL⁻ᵀ, a few solves' cost once, then O(n)
+per k), or one LU per node at fewer bits, each checked against this module's rows at ω 2 and 3; else a `needs-spark`
+task; then rows at ω 6 and 7 with a ladder past 2560; (2) the
 reach term for the rule's u, from rows with and without the top rung (item 5: a ladder to 40960 looks enough at k ≤ 10⁴); (3) appendix
 C's A₃ to D₃ for 2³P and ψ's own A₃, for the tail beyond K; (4) the 2³S pole in the k integral of E_L3 (section 48's
 prescription, carried over); (5) section 72's open gap; trials; then the rule, its rows and one application.

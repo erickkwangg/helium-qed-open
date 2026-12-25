@@ -4,7 +4,8 @@ with the ³Pᵒ own level and the ³S channel's 2³S pole deflated (NOTES.md sec
 On the shared 2³P state at omega 2 without steep functions (fast) and with std5 (slow): (R1) the k = 0 values and the
 A3_N parts equal the stored readings of the same bases; (R2) deflated = plain solve at each k; (R3) the residues equal
 those read off plain solves on both sides of each pole; (R4) k (k R_N/10 - A3_N) tends to C_N like 1/k; (R5) in ³S the
-subtracted residue's factors are k_s times the plain sources' to 1 %.
+subtracted residue's factors are k_s times the plain sources' to 1 %. And the pseudostate trial (eig_trial) at omega 2
+in ³S: the sum over approximate eigenvectors equals the plain solves to 1e-90 relative (fast).
 """
 import os
 import sys
@@ -54,3 +55,11 @@ def test_rows_omega2_std5():
     out = R.case(2, STD5, ks=("0", "1/100", "1", "100000"),
                  big=("1000000000000", "100000000000000", "10000000000000000"))
     _check(out)
+
+
+def test_eig_trial_omega2():
+    out = R.eig_trial(2, (), ("S",))
+    rows = out["S"]["rows"]
+    assert len(rows) == 6
+    for name, q, p in rows:
+        assert abs((q - p).mid()) < abs(p.mid()) * flint.arb("1e-90"), name
