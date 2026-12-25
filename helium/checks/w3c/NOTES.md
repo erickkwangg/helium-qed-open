@@ -1312,6 +1312,48 @@ claim rows, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the 
 HE2P-E2's rows for r2 at ω_Φ 7 and for the P0 panel of half at ω_Φ 6, printing only their guards and timings (section
 61); no row was read, no integral formed. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 48 (2026-12-25, between 01:10 and 01:38 UTC): rows pushed, no record left
+
+Run 48 left one commit, 363cc48 (01:37 UTC), which adds `he_el2p_rows/half_w6_P1.json`, the P1 panel of rule HE2P-E2's
+half basis at ω_Φ 6, and nothing else: no journal entry, no line in this file or in W3c's task entry, and no row in
+`runs/log.jsonl` (the run ended before its wrap-up, and its transcript is not in the repository). Its commit title says
+it was blind and printed only guards. What it saw cannot be checked. Its rows do not depend on it: each is one
+deterministic job of `he_el2p_rows.py`, unchanged since the rule's commit 3040fdd, and the file's build keys (N_P,
+sizes, E, k0, A_D, the k = 0 guards) equal the P0 panel's, as `tests/test_w3c_el2p_rows.py` checks. Run 49 used them as
+the rule allows.
+
+### Run 49 (2026-12-25, start 06:17 UTC): the slip of runs 5 to 47, nothing of the lead's seen
+
+Run 49's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 43 to 48 and the log lines of runs 42 to 47 (the session's
+start-up context listed the last five), and the names in the repository's root. Then the line counts of the journal, the
+task file, `CLAIMS.md`, `DEVIATIONS.md`, `README.md` and `PREREGISTRATION.md`, and the journal's last 15 headings by
+`grep -n "^## " JOURNAL.md | tail -15` (all W3c's, runs 33 to 47). Then W3c's run 39 to 47 entries by line range (`sed
+-n 4600,4771p`; the tool saved the output outside the repository and showed its first 2 KB, the start of W3c's run 39
+entry), and W3c's runs 45 to 47 again by line range. Then the names in W3c's folder, `print_entry.py`'s source and
+`print_entry.py W3c` (saved to `/tmp`, read by line and character range, and searched there, in W3c's own entry, for the
+recent runs and the plan); from there on the rule was kept. Also seen, all allowed: this file's first 6 lines, its last
+30 headings (sections 32 to 61), section 0 for runs 46 and 47, sections 49 (its start), 59 and 61; W3c's own code
+(`he_el2p_rows.py`, `he_el2p.py`, `pool_swap_guard.sh` in full), `tests/test_w3c_el2p_rows.py` and
+`tests/test_w3c_el2_value.py` in full, the head of `tests/test_w3c_el2p.py`, the names of W3c's test files, the guards
+and timings of the stored half panels P0 and P1; `git show --stat` of run 48's commit and `git log` of W3c's three rule
+files (paths filtered); `tests/conftest.py`'s first 60 lines and the first three entries of `tests/test_times.json`; the
+run's `GITHUB_RUN_ID`; `git log -3` of W3c's folder and `runs/log.jsonl` (paths filtered; it printed W3c's run 47 and 48
+commits and run 47's log line); the rule's grid nodes; the timing fields of the stored r2 files; W3c's own new outputs
+(`he_el2p_output.txt`, `he_el2p_diag_output.txt`, the guard (e) lines); `runs/log.jsonl` through a filter that printed
+its row count, its keys, and the run ID, outcome and the first 200 characters of the notes of W3c's last three rows
+(runs 45 to 47; none for run 48); `CLAIMS.md` through a filter that printed only the largest P number, the two table
+headers and W3c's own rows P-173 and P-176. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, W3's claim rows, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (shard lists made by `ls
+tests/test_*.py | grep -v "^tests/test_w3_"`, never printed; only their line counts and a count of lead files in each,
+zero), counts only. Every `git pull` and `git push` wrote its output to a file in `/tmp` that was not printed (only the
+exit codes were).
+
+**Decision for run 49.** Blind, like runs 5 to 11, 14 to 39, 44, 45 and 47: nothing of the lead's was seen. It computed
+the last panel of rule HE2P-E2's rows, merged and pushed them, and only then applied the rule once (section 62). Its
+transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5415,3 +5457,76 @@ panel). Everything here is an estimate.
   rows are the parts' rows), push the rows, and only then `python helium/checks/w3c/he_el2p.py >
   helium/checks/w3c/he_el2p_output.txt`, once: E_L2(2³P) with u, its guards, and its claim, with a value test modelled
   on `tests/test_w3c_el2_value.py`.
+
+## 62. Runs 48 and 49: rule HE2P-E2's last rows, and the rule applied once: E_L2 of helium 2³P (blind; an estimate)
+
+Run 49 is blind to the lead (section 0); run 48 left only its rows (section 0). The rows are `he_el2p_rows.py`'s and the
+value is `he_el2p.py`'s, both unchanged since the rule's commit 3040fdd. Everything here is an estimate (PREREGISTRATION.md
+section 2). Nothing is compared with W3 or with a published value.
+
+- **half at ω_Φ 6, panel P1** (run 48; `he_el2p_rows.py 6 half 3 P1`, `he_el2p_rows/half_w6_P1.json`, pushed in
+  363cc48): the 12 rows from k = 1 to 10². 1 422 s with three workers (state and matrices 552 s, d vectors 144 s; rows
+  79 to 224 s each). Guards inside the rule's limits: (b) 3.8 × 10⁻⁶², (c) as P0's (the same build), (a) 1.2 × 10⁻⁶³;
+  largest radius 3.0 × 10⁻⁹⁹.
+- **half at ω_Φ 6, panel P2** (run 49; `… 6 half 3 P2`, `he_el2p_rows/half_w6_P2.json`, pushed in 8094270), first in the
+  run, with run 47's 6 GB swap file and `pool_swap_guard.sh`; the fast tests ran beside its single-core build only. The
+  12 rows from k = 10² to 10³: 1 928 s (32 minutes; state and matrices 432 s, d vectors 179 s; plain rows 109 to 221 s
+  each on a worker, the (e) row 596 s). Memory: the three workers ran with 2 to 4.6 GB in swap; during the (e) row's
+  certified solves its worker grew to 8.4 GB and swap use passed 7 GB of 9.2, so at 06:49 UTC a second swap file (8 GB)
+  was added on the runner (removed at the end). The guard never stopped a worker. Guards inside the rule's limits: (b)
+  3.8 × 10⁻⁶², (c) as P0's, (a) 2.6 × 10⁻⁶⁵, (e) −1.7 × 10⁻⁸¹ (certified radius 7.2 × 10⁻⁷⁶); largest radius 8.9 × 10⁻⁹⁹.
+- **Merged** (`he_el2p_rows.py merge 6 half`, `he_el2p_rows/half_w6.json`, pushed with P2 in 8094270): 36 rows.
+  `tests/test_w3c_el2p_rows.py` passes (9 tests): every file holds the rule's nodes and guards, the three parts agree on
+  everything the build fixes, and the merged rows are exactly the parts' rows.
+- **The rule applied once** (`python helium/checks/w3c/he_el2p.py`, output `he_el2p_output.txt`, pushed in 9e927f6 after
+  the rows). In I₂, with E_L2 = (4/3π) I₂:
+
+  | basis | Q_pole | Q0 | Q12 | T | I₂ | fit rms |
+  |---|---|---|---|---|---|---|
+  | r2, ω_Φ 5 | −6.37297 | 319.78726 | 428.54151 | 10.29073 | 752.24652 | 0.137 |
+  | r2, ω_Φ 6 | −6.37424 | 319.90184 | 426.39192 | 10.58492 | 750.50444 | 0.0745 |
+  | r2, ω_Φ 7 | −6.37488 | 319.85749 | 427.54887 | 11.04184 | 752.07331 | 0.0455 |
+  | half, ω_Φ 6 | −6.37424 | 319.90184 | 426.41777 | 10.82420 | 750.76957 | 0.0467 |
+
+  I₂* = I₂[half, 6] + (I₂[r2, 7] − I₂[r2, 6]) = 752.33845, so **E_L2(2³P) = 319.302 with u 1.81** (α⁷m, an estimate;
+  claim P-177). The terms of u, in E_L2: u_ω 1.405 (in I₂ the ω steps are D6 = −1.742 and D7 = +1.569; they alternate
+  and do not halve, so the rule takes |D6| + |D7| = 3.311, and its output says that ω does not converge geometrically);
+  u_dens 0.225 (twice the r2 → half step at ω_Φ 6, 0.265 in I₂); u_tail 0.180 (T_a 10.648 and T_b 11.033 against T
+  10.824, plus 2 % of T); u_quad and u_const 4 × 10⁻⁶ each. All guards pass on all four bases, and g6 (the main fit's
+  rms, 0.0467, below 1).
+- **Guard (e)'s node: the rule's text and its code differ** (found after the application, while reading the rows for
+  the diagnostic below). Section 59 and the docstrings of `he_el2p_rows.py` and `tests/test_w3c_el2p_rows.py` put guard
+  (e) "at the top node of P2". The code flags the node with the last index of P2 (`i == N_GRID - 1`), and
+  `he_kgrid.nodes` lists each panel's nodes from the top down, so every stored (e) row is at k ≈ 102.1, P2's lowest
+  node. (Guard (a)'s "7th node of each panel", index 6, is k ≈ 0.126, 7.50 and 273.8.) So the application did not
+  evaluate the guard as the text places it. The guard checks the approximate solves: at k ≈ 102 they agree with
+  certified ones to 2 × 10⁻⁸¹ or better on every basis, against the limit 10⁻³⁰ and the rows' need of about 10⁻¹⁰.
+  `he_el2p_guard_e.py` evaluates it at k ≈ 979.0 with the rule's own build and row code, and also checks that the
+  approximate row it recomputes there equals the stored one digit for digit. Nothing of the rule, its code, rows or value
+  was changed. The value stands as the rule's coded application, all of whose guards pass; if the guard at the text's
+  node fails on any basis, the value becomes exploratory, as the rule says.
+- **Guard (e) at k ≈ 979.0** (`he_el2p_guard_e.py OMEGA LADDER`, output `he_el2p_guard_e_output.txt`; run 49, after
+  the application, jobs two or three at a time). r2 at ω_Φ 5: 5.8 × 10⁻¹⁰¹ (certified radius 1.3 × 10⁻⁹⁴); ω_Φ 6:
+  9.1 × 10⁻⁹⁵ (9.7 × 10⁻⁹⁰); ω_Φ 7: −2.2 × 10⁻⁸⁹ (5.5 × 10⁻⁸⁴); each far inside the limit 10⁻³⁰. On each basis the
+  recomputed approximate row at k ≈ 979 equals the stored row digit for digit (k P and k S at 50 digits), so the stored
+  rows are reproduced by the rule's code. half at ω_Φ 6 (started beside the r2 ω_Φ 7 job, alone after 07:09 UTC; build 521 s, the certified row 510 s): 4.0 × 10⁻⁸¹ (certified radius 1.2 × 10⁻⁷⁵), also inside the limit, and its recomputed row equals the stored one. So guard (e) holds at the text's node on all four bases, and the mismatch changes nothing in the value; the text and the code still differ, which a later rule should avoid by naming nodes by index and k.
+- **Where the ω steps come from** (`he_el2p_diag.py`, output `he_el2p_diag_output.txt`; a diagnostic after the
+  application, not part of any rule). Q12, the part from k = 1 to 10³, carries the alternation: its steps are −2.150 and
+  +1.157, against Q0's +0.115 and −0.044, T's +0.294 and +0.457 and Q_pole's −0.0013 and −0.0006. Split further, Q12's
+  step is the rows' part (Σ w k S: +0.880 and −0.205) plus the subtracted constants' part (−Σ w sub: −3.030 and +1.362).
+  So it comes from each Φ's own A, B, C and D, which settle with alternating steps (A₂ 40.25130, 40.25372, 40.25290; D
+  −50.587, −50.122, −50.346 at ω_Φ 5, 6, 7; run 39 saw the same in the density at the nucleus). The rows hardly follow
+  them below k ≈ 10³: near k = 10² the full row k P moves by 3.4 × 10⁻⁴ and −5.1 × 10⁻⁵ between states, while the
+  subtracted form moves by 3.3 × 10⁻³ and −1.6 × 10⁻³; only at k ≈ 979 do the two moves come close (1.26 × 10⁻³
+  against 1.31 × 10⁻³, and −3.2 × 10⁻⁴ against −4.4 × 10⁻⁴). The density step, by contrast, is almost all in T (0.239
+  of 0.265). A reading, not tested: each Φ's constants are local at the nucleus, while the rows below 10³ probe the
+  state at distances of about 1/√(2k) or more, which settle sooner with ω; the part of the integrand that carries the
+  constants' change then lies mostly above 10³, where the rule fits instead of computing. So the ω steps of I₂ partly
+  measure how well the fitted tail carries that change. u_ω (the steps' sum) covers what was seen. For E_L1 and E_L3 of
+  2³P, whose rules are still to be written, the same may hold; a rule could test it, for example by the ω steps of
+  the state's own constants against those of the tail fit.
+- **Tests**: the fast set passed (1 338 passed, 6 skipped, without the lead's test files; two shards, 8 and 10 minutes,
+  beside the P2 build). `tests/test_w3c_el2p_rows.py` (9 tests) and the new `tests/test_w3c_el2p_value.py` (3 tests:
+  `he_el2p.py` reproduces its committed output number by number, every guard passes, claim P-177's value and u are the
+  estimator's, and the guard (e) lines at k ≈ 979 all pass) passed in full, under a second.
+- **Next**: the 2³P terms E_L1 and E_L3, each under its own rule pushed first (the plan in W3c's task entry).

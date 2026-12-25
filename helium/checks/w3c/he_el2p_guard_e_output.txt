@@ -1,0 +1,6 @@
+W3c run 49: rule HE2P-E2's guard (e) at the node its text names, the top node of P2 (k ≈ 979.0), one line per basis
+(he_el2p_guard_e.py OMEGA LADDER; NOTES.md section 62). Jobs run in parallel, two or three at a time.
+r2_w5: guard (e) at the top node of P2 (k = 978.99464693): 5.8198e-101 (certified radius 1.3312e-94) -> True; the approximate row equals the stored one: True; build 157 s, row 69.1 s
+r2_w6: guard (e) at the top node of P2 (k = 978.99464693): 9.1189e-95 (certified radius 9.6686e-90) -> True; the approximate row equals the stored one: True; build 293 s, row 134.4 s
+r2_w7: guard (e) at the top node of P2 (k = 978.99464693): -2.2498e-89 (certified radius 5.4641e-84) -> True; the approximate row equals the stored one: True; build 454 s, row 241.5 s
+half_w6: guard (e) at the top node of P2 (k = 978.99464693): 4.0055e-81 (certified radius 1.2131e-75) -> True; the approximate row equals the stored one: True; build 521 s, row 510.4 s

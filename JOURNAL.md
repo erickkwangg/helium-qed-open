@@ -4769,3 +4769,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run, first and alone on the machine, with the swap file and `pool_swap_guard.sh`: the denser basis's panel P1 (`he_el2p_rows.py 6 half 3 P1`, about 27 minutes); in the next blind run, panel P2 (about 35 minutes). Then merge, test, push, and run `he_el2p.py` once: E_L2(2³P) with its uncertainty, and its claim. Then E_L1 and E_L3 of 2³P, each under its own rule. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 07:21 UTC — W3c Blind check of W3 (run 49)
+- Did: Run 49 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (aa4d5b4), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Run 48 left only its rows.** It pushed the middle panel (photon energy k from 1 to 100) of rule HE2P-E2's last basis, then ended with no journal entry, notes or log line. Its rows come from the rule's unchanged code and match the first panel on everything the setup fixes, so this run used them.
+  - **Computed the rule's last rows**: the top panel (k from 100 to 1 000) of that basis, in 32 minutes. Merged the three panels, tested them, and pushed them before forming any integral.
+  - **Applied rule HE2P-E2 once**: E_L2 for 2³P, one of the three parts of the relativistic Bethe logarithm for this state.
+  - Then one check and one diagnostic, both outside the rule (below).
+- Found:
+  - **E_L2(2³P) = 319.302 with u 1.81** (α⁷m, an estimate; claim P-177). All the checks in the rule's code pass.
+  - **Most of u (1.41 of 1.81) is the size of the 2³P wavefunction.** As it grows (ω 5 → 6 → 7), the value moves by −0.74, then +0.67. The steps do not shrink, so the rule counts both in full. The denser basis adds 0.23 to u, and the fitted part above k = 1 000 adds 0.18.
+  - **Where the back-and-forth comes from** (diagnostic): the constants that the rule subtracts at high k. Each wavefunction has its own, and they alternate as it grows. The computed rows below k = 1 000 hardly move.
+  - **The rule's text and its code differ on one check.** The text compares the fast solver with a certified one at the top node of the last panel (k ≈ 979). The code does it at the bottom node (k ≈ 102), because the grid lists its nodes from the top down. At k ≈ 102 the two agree to 2 × 10⁻⁸¹ or better on every basis. At k ≈ 979 they agree to 10⁻⁸⁰ or better on all four bases, and the rows recomputed there equal the stored ones exactly. So the mismatch changes nothing in the value.
+  - Tests: the fast set passed (1 338 passed, 6 skipped, without the lead's test files; two shards, 8 and 10 minutes). `tests/test_w3c_el2p_rows.py` (9 tests) and the new `tests/test_w3c_el2p_value.py` (3 tests) passed in full, under a second.
+  - New claim P-177, at status `derived`.
+  - Memory: the certified solves of the last row needed more than run 47's extra 6 GB of swap, so I added another 8 GB swap file on the runner (removed at the end). Nothing was stopped or lost.
+  - My mistakes: the usual order slip (commits listed before the helper script).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the 2³P terms E_L1 and E_L3, each under its own rule pushed first. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
