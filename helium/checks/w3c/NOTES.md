@@ -6284,3 +6284,19 @@ functions alone, and on each of them with the c ≤ 1 basis, against "dir" (if a
 limit, find the row whose σ disagrees with a quadrature of ⟨F_n|(E − H)X⟩ done another way). If ‖(E − H)X‖ is infinite, the subtracted form's A₃ to D₃ are not the right large-k
 constants for 2³P, and the rule must use the form YPP18 gives for P states (to be read again) or subtract the
 singular part exactly.
+
+**6. The subset test (end of run 54; `he_2p_sub_subset_trial.py`, output `he_2p_sub_subset_trial_output.txt`, 95 s;
+the ³Fᵒ basis of item 5's last row, 336 functions; a first run grouped the steep functions by β instead of α and found
+none, then the grouping was fixed):**
+- No single function breaks the bound: the largest one-function value (3/10) w σ_n²/((H − ES)_nn N) is 1.038 (#131,
+  kind 3, (a, b, c) = (1, 0, 0), exponents (5, 3/5)), below "dir" 1.4956.
+- Each rung's four c = 2 steep functions alone give 0.82 (rung 5), 0.25, 0.0072, 1.3 × 10⁻⁴, 2.1 × 10⁻⁶ and
+  3.3 × 10⁻⁸ (rung 2 560).
+- Without rung 2 560's four c = 2 functions "sub" is 1.495 126, below "dir" as on every other basis; with them it is
+  2.000 510. Without rung 640's it is 1.999 188, and without any one of rungs 5 to 160 still 2.000 51.
+- So the excess is in no single row or rung: it lies in combinations of rung 2 560's c = 2 functions with the rest of
+  the basis, near-dependent directions where any mismatch between σ and (H, S) is amplified. The arithmetic is not the
+  cause (item 5), so if the bound argument is right, some formula (σ's, or H's or S's) is not consistent with the
+  others on those functions. (S2) compares σ's H with the exact H on c = 2 functions with κ = 10 only.
+- **Next:** (S2) on the rung-2 560 functions with c ≤ 2; then (H − ES)'s lowest eigenvectors on rung 2 560's functions
+  and σ along them, also by an independent quadrature of ⟨v|(E − H)X⟩.

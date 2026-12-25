@@ -1,0 +1,20 @@
+Fo, omega 3, steep 5, 10, 40, 160, 640, 2560, steep c <= 2: 336 functions, built in 75.3 s
+c = 2 steep functions per rung: {'5': 4, '10': 4, '40': 4, '160': 4, '640': 4, '2560': 4}
+  whole basis: sub 2.00050977816, dir 1.49557614923
+  without rung 5's c = 2 functions (332): sub 2.00050967157; those 4 alone: sub 0.819513986648
+  without rung 10's c = 2 functions (332): sub 2.00050970263; those 4 alone: sub 0.253964064051
+  without rung 40's c = 2 functions (332): sub 2.00050940269; those 4 alone: sub 0.00723366149446
+  without rung 160's c = 2 functions (332): sub 2.00050700120; those 4 alone: sub 0.000129179204789
+  without rung 640's c = 2 functions (332): sub 1.99918769165; those 4 alone: sub 2.08372491407e-6
+  without rung 2560's c = 2 functions (332): sub 1.49512593294; those 4 alone: sub 3.28147986059e-8
+  largest one-function values (3/10) w s_n^2 / ((H - E S)_nn N):
+    1.0379997  #131 kind 3 (a, b, c) = (1, 0, 0) exponents (5, 3/5)
+    0.96329900  #136 kind 3 (a, b, c) = (1, 0, 1) exponents (5, 3/5)
+    0.95489817  #134 kind 3 (a, b, c) = (1, 1, 0) exponents (5, 3/5)
+    0.89107995  #129 kind 3 (a, b, c) = (0, 0, 0) exponents (5, 3/5)
+    0.87776066  #60 kind 3 (a, b, c) = (0, 0, 0) exponents (2, 3/5)
+    0.82731228  #132 kind 3 (a, b, c) = (0, 0, 1) exponents (5, 3/5)
+    0.81964388  #130 kind 3 (a, b, c) = (0, 1, 0) exponents (5, 3/5)
+    0.79854577  #61 kind 3 (a, b, c) = (0, 1, 0) exponents (2, 3/5)
+total 94.2 s
+wall 94.67 s
