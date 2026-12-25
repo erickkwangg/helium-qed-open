@@ -5088,7 +5088,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Did: Run 64 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (865682d), so nothing to fix.
   - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end only through its heading list. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
   - **The 2³P state's own large-k constants.** E_L3 is the retardation part of the relativistic Bethe logarithm. For 2³P it is an integral over the photon energy k. Beyond a cutoff, the rule needs the integrand's large-k form, whose constants A₃, B₃, C₃ and D₃ belong to the wavefunction Φ itself. Run 63 found that B₃ must be known to about 1 part in 10⁵. New `he_2p_d3_own.py` derives all four directly from Φ, by the "finite part" route that served 2³S (section 30). It is written in Cartesian tensors, so a P state's three components need no separate channels.
-  - Read them on the shared 2³P wavefunctions at sizes ω 2 to 5. Then compared them with the stored rows (no new rows, no integral over k).
+  - Read them on the shared 2³P wavefunctions at sizes ω 2 to 5, and ω 6 after the first push. Then compared them with the stored rows (no new rows, no integral over k).
 - Found:
   - **The code passes four independent checks.**
     - Its Hamiltonian on random test tensors matches SymPy's direct derivatives to 2 × 10⁻³⁰.
@@ -5097,6 +5097,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - On a product of a 1s and a 2p orbital, A₃ and D₃ equal the exact 1s values plus the 2p values from separate SymPy code (new `hyd_2p_pl3.py`), to 3 × 10⁻¹⁴.
   - **B₃ is not the printed formula times the cusp factor (1 + ρ), the shortcut used so far.** The difference is 6 × 10⁻³, 1.3 × 10⁻³, 1.5 × 10⁻⁴ and 1.7 × 10⁻⁴ at ω 2 to 5. It did not shrink from ω 4 to 5, and at ω 3 to 5 it is 15 to 130 times what the rule can afford. So the rule needs these new constants.
   - **The stored rows confirm the new constants.** On ω 4 with the denser ladder, fixing the new B₃ and C₃ makes the fitted D₃ settle on the new D₃ to about 0.1 at large k. With the old shortcut it came out 9 to 17 too high (40 on the widest window). With B₃ free, the fit lands within 1.3 × 10⁻⁴ of the new B₃. On ω 3 the rows lie 5.5 × 10⁻⁴ below it, at the fits' known resolution.
+  - **After the first push: ω 6**, the size the rule will use. B₃ again differs from the shortcut by 1.6 × 10⁻⁴. So from ω 4 to 6 the gap stays near that size, changing sign each step: the shortcut is no stand-in for the new constants, which are now in hand for ω 2 to 6.
   - Tests: the fast set passed (1 452 passed, 6 skipped, without the lead's test files; two shards, 12 and 11 minutes, run before the new test existed). The new `tests/test_w3c_2p_d3_own.py` passed in full (5 tests, 1 slow; 235 s; its fast tests again after a fix below).
   - No new claim: no value was formed.
   - My mistakes:
@@ -5105,7 +5106,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - The ω 5 job failed after a 12-minute build: the older 2³S code turns exact fractions into decimals in a way that overflows for very large numerators. My new module now does it by exact integer division, and I reran ω 5. I stopped the ω 6 job, which would have failed the same way, and restarted it. ω 2 to 4 ran before the fix; rerunning ω 2 after it moved its results by 10⁻⁷ or less.
   - Nothing in any paper or file asked me to act outside the rules.
 - Next:
-  - The new constants at ω 6 and 7, the rule's sizes. First make the exact products fast (they take 85 % of the build); otherwise these are jobs for the bigger machine.
+  - The new constants at ω 7 (ω 6 is done). First make the exact products fast (they take 85 % of the build); otherwise these are jobs for the bigger machine.
   - A test of how the constants split between the two parts for a P state: the split moves B₃ by about 5 × 10⁻⁵.
   - The next large-k terms and the tail beyond the cutoff, now that D₃ is known.
   - Then rule HE2P-E3. Its rows at ω 6 and 7 need the bigger machine: a `needs-spark` task, written with the rule.

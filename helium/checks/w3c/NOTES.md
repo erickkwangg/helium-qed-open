@@ -7983,7 +7983,7 @@ k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
 3. HALF − R2 on ω 4 or 5: does the √2 step shrink with ω like the ratio-2 step?
 4. D₃ and the tail form beyond K, calibrated as in section 58.
 
-## 77. Run 64: the 2³P state's own A₃, B₃, C₃ and D₃ of P_L3 by finite parts, in Cartesian tensors (section 30's route for a vector state); checked on the non-interacting 1s2p state, on 1s(r₁)·2p(r₂), on random tensors with an r₁₂ factor and against appendix C's G₃; read on the shared states at ω 2 to 5 and against the stored rows (blind; no integral over k, no QED number)
+## 77. Run 64: the 2³P state's own A₃, B₃, C₃ and D₃ of P_L3 by finite parts, in Cartesian tensors (section 30's route for a vector state); checked on the non-interacting 1s2p state, on 1s(r₁)·2p(r₂), on random tensors with an r₁₂ factor and against appendix C's G₃; read on the shared states at ω 2 to 6 and against the stored rows (blind; no integral over k, no QED number)
 
 Run 64 is blind to the lead (section 0). Code: new `he_2p_d3_own.py` (output `he_2p_d3_own_output.txt`, constants in
 `he_2p_d3_own.json`) and `hyd_2p_pl3.py` (output `hyd_2p_pl3_output.txt`). Test: `tests/test_w3c_2p_d3_own.py`
@@ -8043,6 +8043,7 @@ B₃ = −2B₂ and C₃ = √2ZB₂; made by `/tmp` scripts calling `shared` an
 | 3 | 40 | -47.358695 | 356.72872 | -1.339e-03 | -504.49131 | 1120.539 | 1120.134 | 356.86533 | -1.701e-03 | 3.2e-14 |
 | 4 | 70 | -47.469938 | 358.23582 | +1.512e-04 | -506.62163 | 1120.613 | 1120.659 | 358.22035 | +5.503e-04 | 7.9e-14 |
 | 5 | 112 | -47.445355 | 357.80251 | -1.684e-04 | -506.00927 | 1121.631 | 1121.580 | 357.81972 | -2.141e-04 | 1.9e-13 |
+| 6 | 168 | -47.458226 | 358.03633 | +1.579e-04 | -506.33977 | 1121.009 | 1121.057 | 358.02017 | +7.401e-05 | 2.9e-11 |
 
 - **Quadrature.** The 1/ε² and 1/ε³ coefficients are at most 3 × 10⁻⁹ (ω 5; 6 × 10⁻¹² at ω 2 to 4), against P₁ of
   about 300. The two halves of the D₃ pairing agree to 10⁻¹⁰ or better on grid 0 and 4 × 10⁻⁹ on grid 1 (relative).
@@ -8095,8 +8096,23 @@ B₃ = −2B₂ and C₃ = √2ZB₂; made by `/tmp` scripts calling `shared` an
   the contractions (`pe.mul` through `he_d2.fprod`); applying H takes under 1 s. ω 6 (168 functions) was still
   building after 16 minutes when this was written.
 
+**6. After the first push: ω 6**, the rule's own Φ (168 functions; built in 1 000 s beside one other job, 1 032 s in
+all; the table's last row was added then):
+- A₃(Φ) = −47.458 226, B₃ = 358.036 33, C₃ = −506.339 77 and D₃ per part 1 121.009 (one κ: 1 121.057).
+- B₃/(−2B₂(1 + ρ)) − 1 = +1.58 × 10⁻⁴ (ρ = +7.4 × 10⁻⁵), and B₃/(−2B₂) − 1 = +2.32 × 10⁻⁴. So the gap to B₃(1 + ρ)
+  stays near 1.6 × 10⁻⁴ from ω 4 to 6 (+1.51, −1.68, +1.58 × 10⁻⁴), changing sign each step. Φ's own B₃ approaches
+  the printed one slowly (B₃/(−2B₂) − 1 falls by 0.55 and 0.61 per step from ω 4), more slowly than ρ (0.39 and 0.35).
+  So B₃(1 + ρ) is no proxy for Φ's own B₃ at the rule's sizes: at ω 6 it misses by 16 times the rule's 10⁻⁵.
+- The one-constant B₃ differs by −4.5 × 10⁻⁵ and D₃ by +0.048. The T/W ratios are 5.995 and 3.997.
+- Quadrature: the 1/ε² coefficient is 1.6 × 10⁻⁸, the halves agree to 8 × 10⁻¹¹ (grid 0), the second grid moves D₃ by
+  2.1 × 10⁻⁵ and B₃ by 1.2 × 10⁻¹⁰ (relative), and G₃ meets appendix C's to 2.9 × 10⁻¹¹ (the grids differ by 5 × 10⁻¹²).
+- A₃,N on the ω 6 R2 rows (section 76 item 4) is −47.455 04, 0.003 2 above A₃(Φ). Those rows hold only three k, too
+  few for the fits of item 4.
+- ω 7 (240 functions) would take about 25 to 30 minutes to build at this growth (×1.5 and ×1.8 in the last two
+  steps), at the sandbox's 30-minute guideline: Next (1).
+
 **Next, for a blind run, before rule HE2P-E3:**
-1. Φ's own constants at ω 6 and 7. Make the products fast first: one FLINT multivariate polynomial (fmpq_mpoly) per
+1. Φ's own constants at ω 7 (ω 6: item 6). Make the products fast first: one FLINT multivariate polynomial (fmpq_mpoly) per
    exponent pair, with the negative powers shifted. Otherwise each is a `needs-spark` job.
 2. The per-part constants for a P state. The split moves B₃ by 4 × 10⁻⁵ and D₃ by 0.05 at ω 4. Test the carry-over as
    section 30 found the constants: one-electron rows at large k for an s electron with a cusp error, with a p spectator.
