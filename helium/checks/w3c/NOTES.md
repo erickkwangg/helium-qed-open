@@ -7843,8 +7843,8 @@ k ≤ 65 536 the reach part is under 3 × 10⁻⁵.
 
 - **The density step shrinks with ω, but slowly, and more slowly at each step.** At k ≥ 4 096 the ratio per ω step went
   from about 0.8 to about 0.9. If it stayed at 0.9, R2 − R4 at ω 7 would still be about −0.036 at k = 16 384 and
-  −0.05 in A₃,N. That is an extrapolation, not a measurement. Its growth with k is the same on all three Φ: about a
-  factor 4 from k = 256 to 65 536.
+  −0.05 in A₃,N. That is an extrapolation, not a measurement. The step grows with k on all three Φ, by factors 2.8,
+  4.5 and 5.1 from k = 256 to 65 536: it shrinks with ω most at small k.
 - So rows on ratio-4 ladders (std5, R4) stay unusable for rule HE2P-E3 above k ≈ 10² on every Φ the rule can afford.
   Section 74's ω 6 and 7 rows and section 75's ω 8 rows carry several × 10⁻² there. That confirms section 75 item 4's
   conclusion on the larger Φ. The rule needs ratio-2 rows at least.
@@ -7872,13 +7872,13 @@ steps are −0.139, +0.018 and −0.018: they alternate, and ω 4 and ω 6 agree
 | ω 6: R2 − R4 | −0.016 1 | −0.037 3 | −0.057 1 |
 | ratio ω 6/ω 5 | about 0.83 | about 0.92 | 0.92 |
 
-- The ratios at k = 10³ and 10⁴ use ω 5's step interpolated linearly in ln k between its rows (−0.019 4 and −0.040 8),
+- The ratios at k = 10³ and 10⁴ use ω 5's step interpolated linearly in ln k between its rows (−0.019 4 and −0.040 7),
   an estimate. In A₃,N the ratio per ω step has been 0.80, 0.90 and 0.92. At large k it creeps towards 1, so the
   density step declines slowly, not geometrically.
 - **So on the rule's own Φ the ratio-4 rows miss by 0.016 to 0.037 at k = 10³ to 10⁴**, and by 0.057 in A₃,N. Rule
   HE2P-E3's rows must be on R2 or denser ladders at every Φ it uses.
-- The job ran 2 329 s beside up to four other jobs. That is past the sandbox's 30-minute guideline (its CPU time was
-  about 38 minutes). R2 on ω 7 and HALF on ω 6 are larger still.
+- The job ran 2 329 s beside up to four other jobs. That is past the sandbox's 30-minute guideline (at the 70 to 80 %
+  of a core that `ps` showed, about 30 minutes of CPU). R2 on ω 7 and HALF on ω 6 are larger still.
 
 **5. B₃ fitted on the rows, against appendix C's B₃ times 1 + ρ** (`b3_free`: A₃, B₃, D₃, E and F solved on the five
 k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
@@ -7892,9 +7892,10 @@ k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
 | ω 4, R4 / ω 5, R4 | 355.31 / 354.85 | | −8.0 / −8.4 × 10⁻³ | |
 
 - On ω 4 the 19 k allow section 75's window fits (output appended). With B₃ and C₃ of Φ fixed, A₃ is −47.468 25 to
-  −47.468 37 on every window from k = 1 024 on, and D₃ 1 130 to 1 138: steadier than on ω 3 (section 75 item 3). That
-  A₃ lies 0.001 8 to 0.001 9 below A₃,N, as the T part's bound allows (on ω 3 it lay above). With B₃ free, B₃ drifts
-  with the window from 358.050 to 358.221, −3.7 × 10⁻⁴ to +1.1 × 10⁻⁴ from Φ's own 358.182.
+  −47.468 37 on every window from k = 1 024 on, and D₃ 1 130 to 1 138 (1 161 on the widest window, up to 2²⁰):
+  steadier than on ω 3 (section 75 item 3). That A₃ lies 0.001 8 to 0.001 9 below A₃,N, as the T part's bound allows.
+  With B₃ free, B₃ drifts with the window from 358.050 to 358.221, −3.7 × 10⁻⁴ to +1.1 × 10⁻⁴ from Φ's own 358.182,
+  and A₃ lies 0.001 1 to 0.001 9 below A₃,N (on ω 3 the B₃-free fits lay 0.000 6 to 0.001 7 above it).
 - **So the fits resolve B₃ only to about 5 × 10⁻⁴** (relative): that is the window-to-window spread on ω 3 (356.36 to
   356.59) and on ω 4. The five spread nodes of W5 give a value inside that spread on both. HALF gives R2's B₃ to
   1.5 × 10⁻⁵ on ω 3, so the density beyond R2 does not move it.
@@ -7906,9 +7907,10 @@ k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
 
 **6. How the estimator answers an error in A₃ or B₃** (`a3_shift`; rule HE-E3's own `he_el3.estimate` on its stored
 2³S rows o6w7 with its own constants; only differences of I₃ are printed, and no value of E_L3 is formed).
-- Shift A₃ by ΔA = ±0.01 or ±0.1. Then δ₀ moves by exactly −ΔA (to 10⁻⁴⁰), T does not move (10⁻³⁸), and I₃ moves by
-  exactly −ΔA (to 4 × 10⁻²⁰). The fit's offset column k^1.5 takes −ΔA k^1.5 whole. So the offset removal
-  −δ₀(K − 1) gives back what Q₁₂ lost, and only [0, 1] keeps the shift. The panel weights integrate a constant to 10⁻¹⁸.
+- Shift A₃ by ΔA = ±0.01 or ±0.1. Then δ₀ moves by exactly −ΔA (to 3 × 10⁻⁴⁰), T does not move (5 × 10⁻³⁸), and I₃
+  moves by exactly −ΔA (to 4 × 10⁻²⁰). The fit's offset column k^1.5 takes −ΔA k^1.5 whole. So the offset removal
+  −δ₀(K − 1) gives back what Q₁₂ lost, and only [0, 1] keeps the shift. The panel weights integrate a constant to
+  10⁻¹⁸.
 - Shift B₃ by the same relative amount instead (ΔB = −0.075 for ΔA = +0.01). Then I₃ moves by +22.96, so
   dI₃/dB₃ ≈ −304: the term −ΔB k in y is not a column of the fit.
 - After the first push, `bcd_slopes`: I₃ is linear in each constant, with dI₃/dB₃ = −304.4, dI₃/dC₃ = −62.09 and
@@ -7931,8 +7933,8 @@ k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
    (H − E)a_X, a_Y, (H − E)a_Y and a_v of 2³P as exact function dicts). Check it against the fits of item 5 and section
    75 item 3, and against appendix C's B₃ on the exact non-interacting 1s2p state, as section 71 did for F₃.
 2. The rule's cost. ω 6 on R2 took 1 947 s to build and about 2 minutes per k beside other jobs (item 4), so a rule's
-   36 nodes on it take about 1.5 hours. R2 on ω 7, and HALF on ω 6 (about 2 600 to 3 400 functions per channel),
-   cost more. So when the rule is written, its rows at ω 6 and 7 go to a `needs-spark` task, unless a cheaper design
+   36 nodes on it take about 1.2 hours after the build. R2 on ω 7, and HALF on ω 6 (about 2 600 to 3 400 functions
+   per channel), cost more. So when the rule is written, its rows at ω 6 and 7 go to a `needs-spark` task, unless a cheaper design
    is found (for example R2 rows with HALF − R2 measured on a smaller Φ, if item 3 allows it).
 3. HALF − R2 on ω 4 or 5: does the √2 step shrink with ω like the ratio-2 step?
 4. D₃ and the tail form beyond K, calibrated as in section 58.

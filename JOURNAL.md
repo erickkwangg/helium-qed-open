@@ -5073,7 +5073,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - My mistakes:
     - The usual order slip (commits listed before the helper script).
     - My first stop of a job killed only its shell wrapper, so two copies of the ω 6 job ran for 3 minutes until I stopped the older one by its process number.
-    - The ω 6 job ran 39 minutes beside four other jobs (about 38 minutes of CPU), past the 30-minute guideline. I had misjudged its build time.
+    - The ω 6 job ran 39 minutes beside four other jobs (about 30 minutes of CPU), past the 30-minute guideline. I had misjudged its build time.
     - My first reading of the B₃ fits trusted a single five-point fit. Windowed fits on ω 4 showed its spread; corrected before any commit.
   - Nothing in any paper or file asked me to act outside the rules.
 - Next:
