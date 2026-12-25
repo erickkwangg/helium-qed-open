@@ -20,7 +20,9 @@ Printed per (omega, ladder), all on the same shared state Phi (states.solve_stat
   optionally rows of k P_L3 at large k and their rest k P_L3 - G3_N k^2 - F3_N k.
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pl3_steep.py OMEGA LADDER [LADDER_W] [rows]
-      LADDER (odd channels) and LADDER_W (even channels, default LADDER) are names in LADDERS (none, std, r2, half)
+      LADDER (odd channels) and LADDER_W (even channels, default LADDER) are names in LADDERS (none, std, r2, half,
+      and r2b and std5, which add a rung at 5 to r2 and std: the ladders above start at 10, four times the state's
+      largest exponent 5/2, and that gap limits G3_N and F3_N most; section 65)
       python helium/checks/w3c/he_2p_pl3_steep.py summary [OUTPUT]   (section 65's table from the stored output)
 """
 import os
@@ -41,7 +43,8 @@ LADDERS = {"none": (),
            "r2": ("10", "20", "40", "80", "160", "320", "640", "1280", "2560"),         # rule HE2P-E2's r2 (ratio 2)
            "half": ("10", "15", "20", "30", "40", "60", "80", "120", "160", "240", "320", "480", "640", "960", "1280",
                     "1920", "2560"),                                                   # rule HE2P-E2's half
-           "r2b": ("5", "10", "20", "40", "80", "160", "320", "640", "1280", "2560")}   # r2 with a rung at 5 (run 52)
+           "r2b": ("5", "10", "20", "40", "80", "160", "320", "640", "1280", "2560"),   # r2 with a rung at 5 (run 52)
+           "std5": ("5", "10", "40", "160", "640", "2560")}                            # std with a rung at 5 (run 52)
 ROW_KS = ("1000", "10000", "100000")
 
 
@@ -151,6 +154,10 @@ def print_trial(o):
         print(f"    k {ks:>6}: k P_L3 = {fmt(v, 14)}, k P_L3 - G3_N k^2 - F3_N k = {fmt(rest, 8)}")
 
 
+def _f3(x):
+    return f"{x:+.4f}" if abs(x) >= 1e-3 else f"{x:+.2e}"
+
+
 def summary(path=os.path.join(HERE, "he_2p_pl3_steep_output.txt")):
     """The table of NOTES.md section 65 from the stored output (its printed digits): per trial G3_N - G3 and F3_N - F3
     against appendix C, the T and W parts of ||T||^2_N and <W.P>_N, and the rows' rest against appendix C's constants,
@@ -182,7 +189,7 @@ def summary(path=os.path.join(HERE, "he_2p_pl3_steep_output.txt")):
     for r in rows:
         rest = {k: v[1] + (r["G3N"] - r["G3"]) * k * k + (r["F3N"] - r["F3"]) * k for k, v in r["rows"].items()}
         print(f"| {r['omega']} | {r['ladder']}/{r['ladder_w']} | {r['n_odd']} | {r['n_even']} | {r['T2']:.9f} | "
-              f"{r['WP']:.9f} | {r['G3N'] - r['G3']:.3e} | {r['F3N'] - r['F3']:+.4f} | "
+              f"{r['WP']:.9f} | {r['G3N'] - r['G3']:.3e} | {_f3(r['F3N'] - r['F3'])} | "
               + " | ".join(f"{rest[k]:.1f}" for k in sorted(rest)) + " |")
     return rows
 

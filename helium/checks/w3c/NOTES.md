@@ -1432,6 +1432,41 @@ assembled P_L3(k) of the shared 2³P states pointwise with the ³Pᵒ channel's 
 and F₃ on the same states, and read the large-k rows against the bases' own constants (section 64). Its transcript holds
 no number of the lead's, so later runs may read it.
 
+### Run 52 (2026-12-25, start 08:47 UTC): the slip of runs 5 to 51, nothing of the lead's seen
+
+Run 52's first command was `date -u; cd …; git log --oneline | head -5 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's run 51 and its log line (the session's start-up context listed the
+same five; its `git status` was unavailable), and the names in the repository's root. Then the line counts of the
+journal, the task file, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`, and the journal's last 15
+headings by `grep -n "^## " JOURNAL.md | tail -15` (all W3c's, runs 36 to 51). Then W3c's run 46 to 51 entries by line
+range (`sed -n 4733,4837p`; all titled W3c). Then the names in W3c's folder and in `tools/`, `print_entry.py`'s head and
+`print_entry.py W3c`: its byte count, then its first 30 000 characters, which the tool saved outside the repository and
+showed the first 2 KB of; that saved file was then read whole (W3c's status line only); then the entry was saved to
+`/tmp` and read by line and character range: each line's first 150 characters, lines 5 to 7, the last 9 000 characters
+of the status line and the whole notes line in two parts. From there on the rule was kept. Also seen, all allowed:
+this file's size, its last 30 headings, its lines for runs 50 and 51 in section 0 (an `awk` of this file), section 0's
+run 51 record and section 64; W3c's own code (`he_2p_pl3.py`, `he_2p_t0.py`, and parts of `he_2p_odd.py`, `he_2p_w.py`,
+`he_2p_pk.py`, `he_2p_channels.py`, `he_pl3.py`, `he_el2p_rows.py` and `he_2p_g3.py`) and outputs (the heads of
+`he_2p_pl3_output.txt` and `he_2p_pk_ladder_output.txt`, and some lines of `he_2p_own_d_shared_trial_output.txt`); R3c's
+`lk_he.py` (its ladders and `basis_lk`) and `po.py` (`po_set`), each by path with a `grep` of that one file; the 2³P
+setup of the shared `states.py` (printed by Python); the heads of `tests/test_w3c_2p_pl3.py`, `tests/conftest.py` and
+`tools/test_shards.py`, lines 60 to 96 of `tests/test_w3c_ypp18_eq30.py`, and the key count of `tests/test_times.json`.
+The fast tests were run without `tests/test_w3_*.py`: the shard lists were made by a script from `tests/test_*.py`
+without `test_w3_*`, never printed; only their counts (137 and 137) and the count of lead files in them (zero) were. Not
+opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, W3's claim rows (`CLAIMS.md` was
+not read in this run), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. Every `git pull` and `git push` wrote its output to a file in `/tmp` that was not
+printed (only the exit codes were). The task-file edit was made by a script that changed only W3c's entry and printed
+only whether every line outside it was unchanged (true); the journal entry was appended by a script, without printing
+the journal's end; to check it, the journal's last two headings and then W3c's own run 52 entry, by its line range,
+were printed at the end of the run. `ps` listings showed only this run's own jobs. The helper
+`tools/agent_preflight.py` was run once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset and its output saved to
+`/tmp`; only its `run`, `task` and `role` lines were printed.
+
+**Decision for run 52.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47 and 49 to 51: nothing of the lead's was seen.
+It added steep functions to P_L3's odd and even channels of 2³P and read the bases' constants and rows against
+appendix C's G₃ and F₃ (section 65). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5850,3 +5885,82 @@ integrals with an index −2 or the sources' pairing moved to one side by parts;
 pairings, whose printed form uses HΦ = EΦ; (2) steep functions in the odd channels and in the W term's even channels (as `he_pl3`'s `dense` and the 2³P P_L2
 ladders), read against G₃ and F₃; (3) A₃ to D₃ of 2³P (appendix C), trials, then the rule (³Pᵒ own level deflated and
 its pole part dropped; the 2³S pole of the W term by principal value, as for P_L2), its rows and one application.
+
+## 65. Run 52: steep functions in P_L3's odd and even channels of 2³P, read against appendix C's G₃ and F₃ (blind; trials, no integral over k, no QED number)
+
+Run 52 is blind to the lead (section 0). Code: `he_2p_pl3_steep.py` (the trials, and `summary`, which makes the table
+below from the stored output), with a `steep=` option added to `he_2p_t0.t_chan`, `he_2p_w.WChannels` and
+`he_2p_pl3.TChannels` and `PL3` (defaults unchanged: run 51's ω 2 constants and rows come out digit for digit); output
+`he_2p_pl3_steep_output.txt`; test `tests/test_w3c_2p_pl3_steep.py` (10 tests: the 4 that use its one build, about
+17 s, are marked slow; the other 6 take about 3 s). Every number below is on a finite basis and is an estimate, except
+the identities, which are exact or hold to the working precision (arb, 384 bits). These are trials outside any rule.
+
+**The steep sets.** For each κ of a ladder and each o in (3/5, 2): pairs (κ, o) with total degree ≤ ω − 1 and the steep
+electron's powers a ≤ 1, c ≤ 1, in ³Fᵒ (both kinds), ³Dᵒ (kind 1) and ³Pᵒ (R3c's po set); in ³Pᵒ also the order
+(o, κ) with b ≤ 1, c ≤ 1 (the vector on the other electron, as R3c's `lk_he` labels ending in x). The even channels
+get `chan_for`'s steep sets, those of rule HE2P-E2. The ladders all end at 2 560: std (10, 40, …; ratio 4), r2 (10, 20,
+…; ratio 2), half (ratio √2), and two added in this run, r2b (r2 with one more rung at 5) and std5 (std with one
+more rung at 5).
+
+**Guards, and what they do not test.** On every steep build, (T0), (IW) and (I2) hold to 10⁻⁹⁵ or better, and the
+³Pᵒ deflation's check (a) to 10⁻⁸⁴. But these identities cannot see the steep functions' velocity or W sources.
+S⁻¹l is the length function's own coefficient vector, which lies on the old functions, so bᵀS⁻¹l never reads a steep
+entry of b. (The test shows it: a changed steep entry of l breaks (T0), a changed steep entry of b does not.) So the
+steep rows were tested on their own:
+- run 46's (O4) on the non-interacting 1s2p state, 2b + (H₀ − E₀S)S⁻¹l = 0 row by row, holds exactly on model bases
+  with steep pairs ((10, 3/5) and (160, 2) in ³Fᵒ and ³Dᵒ; (10, 3/5) and (3/5, 10) in ³Pᵒ), steep rows included, and
+  a change of 1/1000 in one steep row of b is caught (test). As in section 60, (O4) does not see the q (r₁₂) terms.
+- run 50's (IW) is exactly zero on model P bases that contain a steep pair, [(3/5, 2), (10, 3/5)] and
+  [(3/5, 2), (3/5, 160)], so the W sources' integrals hold at steep exponents in every slot.
+
+**Results** (`he_2p_pl3_steep.py summary`, from the stored output's printed digits; the odd and even ladders are the same in every trial; "rest" is k P_L3 − G₃k² − F₃k with appendix C's G₃ and F₃ on the same Φ, an estimate):
+
+| ω | ladder | odd functions | even functions | ‖T‖²_N | ⟨W·P⟩_N | G₃,N − G₃ | F₃,N − F₃ | rest at k = 10³ | 10⁴ | 10⁵ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | none | 195 | 98 | 5.244099884 | 10.074682125 | 8.642 × 10⁻³ | −0.4620 | 8167.8 | 859593.4 | 86376363.8 |
+| 2 | std | 395 | 298 | 5.267773570 | 10.074429844 | 1.490 × 10⁻³ | +0.4304 | 1477.1 | 149542.0 | 14909046.2 |
+| 3 | std | 748 | 578 | 5.270824506 | 10.092051772 | 1.429 × 10⁻⁴ | +0.0817 | 104.4 | 14331.5 | 1431314.6 |
+| 3 | r2 | 1068 | 898 | 5.271130509 | 10.092061023 | 5.298 × 10⁻⁵ | +0.1022 | 13.3 | 5292.2 | 531210.9 |
+| 3 | half | 1708 | 1538 | 5.271264594 | 10.092065986 | 1.374 × 10⁻⁵ | +0.0263 | −28.3 | 1303.0 | 137325.5 |
+| 3 | std5 | 828 | 658 | 5.271280878 | 10.092066930 | 9.048 × 10⁻⁶ | −0.0030 | −33.5 | 821.8 | 90057.6 |
+| 3 | r2b | 1148 | 978 | 5.271283424 | 10.092067378 | 8.373 × 10⁻⁶ | −0.0031 | −34.1 | 754.3 | 83305.9 |
+| 4 | std | 1167 | 893 | 5.270924029 | 10.084624738 | 2.882 × 10⁻⁵ | +0.0290 | −9.3 | 2869.3 | 288889.9 |
+| 4 | r2 | 1647 | 1373 | 5.270996027 | 10.084623706 | 7.014 × 10⁻⁶ | +0.0203 | −31.3 | 670.0 | 70431.0 |
+| 4 | r2b | 1767 | 1493 | 5.271016377 | 10.084623136 | 7.950 × 10⁻⁷ | −2.37 × 10⁻⁵ | −38.0 | 34.0 | 7892.0 |
+| 5 | std | 1664 | 1250 | 5.270940199 | 10.082677298 | 7.267 × 10⁻⁶ | +0.0101 | −31.6 | 688.9 | 72840.2 |
+
+Findings:
+- **Steep functions close most of G₃'s gap, and the rung at 5 does most of it.** At ω 3, G₃,N − G₃ is 3.30 × 10⁻³
+  without steep functions (run 51), 1.43 × 10⁻⁴ with std, 5.3 × 10⁻⁵ with r2, 1.37 × 10⁻⁵ with half, and 9.0 × 10⁻⁶
+  with std5 and 8.4 × 10⁻⁶ with r2b. The ladders without the rung at 5 jump from the state's largest exponent (5/2)
+  straight to 10, a ratio of 4. Filling that one gap does more than a ladder three times denser: std5's 6 rungs beat
+  half's 17. With std, the gap falls with ω: 1.49 × 10⁻³, 1.43 × 10⁻⁴, 2.88 × 10⁻⁵, 7.27 × 10⁻⁶ at ω 2 to 5 (at ω 5
+  that is 107 times below run 51's 7.8 × 10⁻⁴); with r2 it is 7.0 × 10⁻⁶ at ω 4. With r2b at ω 4 it is 7.95 × 10⁻⁷: nine times below r2 on the same state, and ten times below r2b at
+  ω 3.
+- **The odd (T) channels carry it.** Adding the rung at 5 to r2 at ω 3 raises the T channels' w_L bᵀS⁻¹b/N by
+  2.7 × 10⁻⁵ (³Pᵒ), 5.2 × 10⁻⁵ (³Dᵒ) and 7.4 × 10⁻⁵ (³Fᵒ), which moves G₃,N by −4.6 × 10⁻⁵, and the even (W) channels'
+  W_L b_wᵀS⁻¹b/N by 6 × 10⁻⁶ in all, which moves it by +1.3 × 10⁻⁶.
+- **F₃: an overshoot that came from the ladder's gap, not from Φ.** Without the rung at 5, F₃,N lies above appendix C's
+  F₃: +0.43, +0.082, +0.029, +0.010 at ω 2 to 5 (std), +0.102 and +0.020 at ω 3 and 4 (r2), +0.026 at ω 3 (half). I
+  first read this as Φ's own error (the printed F₃ uses HΦ = EΦ), since it shrinks with ω. That reading was wrong:
+  with the rung at 5, F₃,N lies 0.003 below the printed F₃ at ω 3 (std5 −0.0030, r2b −0.0031) and 2.4 × 10⁻⁵ below
+  it at ω 4 (r2b), so it approaches from below, as without steep functions (−0.293 at ω 3). An L² projection whose exponents have a gap does not bound
+  ⟨T(E − H)T⟩ from either side.
+- **The rows still see the gap, already at k = 10⁴.** Against appendix C's constants, the rest
+  k P_L3 − G₃k² − F₃k on ω 3 r2b is −34, +754 and +83 306 at k = 10³, 10⁴ and 10⁵, while (G₃,N − G₃)k² is 8, 837 and
+  83 730; on ω 4 r2b it is −38, +34 and +7 892, against 0.8, 80 and 7 950. So the part of T⁺Φ that the bases still miss lies at energies well below 10⁴, where k = 10⁴ already counts
+  it in full; it is not beyond the ladder's top. Against each basis's own constants, the rest is flat only with the
+  rung at 5 (−39, −52, −121 on ω 3 r2b and −38.7, −45.3, −56.0 on ω 4 r2b, against −443, −3 731, −30 947 on ω 2
+  std): without it, the basis's own large-k regime starts far above 10⁵.
+- **What this means for the coming rule** (an estimate of scale, not a rule): a gap δG in G₃ changes k P_L3 by about
+  δG k², so the rows at k = 10³ carry about 8 from the gap on ω 3 r2b, 7 on ω 5 std and 0.8 on ω 4 r2b. The rows, not the bases'
+  constants, are what a rule integrates, so the bases must close the gap further, or the rule must subtract the exact
+  G₃k² and F₃k from the rows and measure the rest's dependence on the basis.
+- Time: builds of 56 s (ω 3 std) to 497 s (ω 3 half), constants and rows 34 s to 600 s; most trials ran beside each
+  other and beside the fast tests on 4 cores, so the times are long by up to about 1.5.
+
+**Next, for a blind run, before rule HE2P-E3:** (1) the rung at 5 on ω 5 and 6 (r2b; ω 4 took 6 minutes to build and
+6 for the constants; at ω 6 the even channels alone needed about 9 GB with the half ladder in run 47, so plan the
+memory), and a second rung below 10 (say 3.5 or 7) to see whether the gap at the ladder's bottom is closed; (2) the per-channel parts against ω on those bases; (3) appendix C's
+A₃ to D₃ for 2³P, trials, then the rule (³Pᵒ own level deflated and its pole part dropped; the 2³S pole of the W term by
+principal value, as for P_L2), its rows and one application.
