@@ -5576,9 +5576,10 @@ section 2). Nothing is compared with W3 or with a published value.
 
 Groundwork for a rule HE2P-E3 (E_L3 of 2³P). Section 60 left, among others, three items: YPP18 equation `30`'s weights
 related to section 60's (1, 2/3, 3/5) by code, ⟨L²⟩ of the 2³P state, and the source of P_L3's W term in the even
-channels. All three are done here, exactly. Code: `ypp18_eq30.py` (SymPy, 66 identities, 3.4 s) and `he_2p_w.py` (exact
-rationals and arb); outputs `ypp18_eq30_output.txt`, `he_2p_w_output.txt`, `he_2p_w_pointwise_output.txt`; test
-`tests/test_w3c_ypp18_eq30.py` (22 tests, 2 of them slow; about 19 s in all, the fast ones 12 s).
+channels. All three are done here, exactly. Code: `ypp18_eq30.py` (SymPy, 66 identities, 4 s), `he_2p_w.py` and `he_2p_t0.py`
+(exact rationals and arb); outputs `ypp18_eq30_output.txt`, `he_2p_w_output.txt`, `he_2p_w_pointwise_output.txt`,
+`he_2p_t0_output.txt`; test `tests/test_w3c_ypp18_eq30.py` (24 tests, 2 of them slow; about 22 s in all, the fast ones
+15 s).
 
 **Source.** YPP18's e-print, arXiv:1808.00806v3, downloaded again (sha256 as in section 1): `eq:PL3c` (source lines 306
 to 322), the normalization ⟨φ^i|φ^i⟩ = 1 (line 421, W3c's division by N = Σ_j ⟨Φ^j|Φ^j⟩), equation `30` with T^ijk,
@@ -5664,12 +5665,31 @@ A_w's steps, −1.32 × 10⁻³, −3.92 × 10⁻⁴, −1.35 × 10⁻⁴, shrin
 the limit on every state, and ten and a hundred times that at 10³ and 10², so the gap goes as c/k with c ≈ 4.7. These are rows of the W term only, at none of
 a rule's nodes; P_L3's W term is −(k²/5)⟨W G P⟩, so its pole part is −(k²/5)A_w/(k0 − k).
 
+**(T0): the T+ weights tested end to end** (`he_2p_t0.py`; `ypp18_eq30.py` (F)). The same by-parts route works for T+:
+with X^ij = Σ_a (r_a^j ∂_a^i)^(2) (run 46's velocity form) and Q^ij = Σ_a (r_a^i r_a^j)^(2) (its length form),
+2 Σ_ijk (X^ij Φ^k)(Q^ij Φ^k) + (10/3)(r1² + r2²) Φ·Φ is a total divergence (SymPy, two generic functions). With (C)'s
+weights this gives C_T + C_T^T = −(10/3) M, C_T = Σ_L w_L B_L[vel]^T S_L^-1 B_L[len] over ³Pᵒ (w 3/5, R3c's po basis),
+³Dᵒ (2/3) and ³Fᵒ (1) with run 46's sources and matrices, exact when the odd bases contain the length functions
+(`t_chan`: `odd_set` at ω and `po_set` at ω + 2, each exponent pair in both orders). Run 46's (O4) tests each channel
+alone; (T0) ties the three together through the weights. Results:
+- exact, max |C_T + C_T^T + (10/3)M| = 0, on the two model bases of (IW) (odd bases ³Pᵒ 60, ³Dᵒ 12, ³Fᵒ 24 and 70, 20, 40);
+- a weight changed by 10 % is caught in each channel (residuals 436, 18.1 and 2.3 × 10³ for ³Pᵒ, ³Dᵒ, ³Fᵒ);
+- on the shared 2³P states the mixed sum Σ_L w_L b_vel^T S^-1 l/N equals −(5/3)⟨r1² + r2²⟩ to 3 × 10⁻¹⁰¹, 2 × 10⁻⁹⁸
+  and 2 × 10⁻⁹⁵ at ω 3, 4, 5: −44.041 335, −44.039 534, −44.039 156, which is (W0)'s ⟨r1² + r2²⟩ again. By channel at ω 5:
+  ³Pᵒ −7.093 990, ³Dᵒ −0.421 522, ³Fᵒ −36.523 644 (³Fᵒ carries 83 %).
+- Caution for the rule, not yet checked: the ³Pᵒ channel's span contains the 2³P state's own space, so its lowest
+  eigenvalue lies at or slightly below E, and G(k) there has a pole at k ≈ 0 (at E − E_low ≥ 0). For an exact state its
+  residue vanishes (for a real state ⟨Φ|r^j ∂^i Φ⟩ = −δ^ij ⟨Φ|Φ⟩/2 by parts, whose traceless part is 0; a reading,
+  not yet checked in code), but in a basis it need not;
+  the T+ rows of ³Pᵒ will need that state deflated as the 2³S pole is in ³S. That is also why (T0) uses the mixed form
+  only (no solve with H − ES at k = 0).
+
 **Also read: appendix C's first two constants** (lines 872 to 889): G₃ = (1/5)⟨p1^i(2δ^ij r² − r^i r^j)p2^j⟩ (r = r1 − r2;
 only the cross terms a ≠ b of the photon exponentials survive) and F₃ = ⟨E − V − 1/(5r)⟩. Both are expectation values on
 the state, so they give exact large-k checks of an assembled P_L3 of 2³P. The search that found them also printed Table 1's
 G₃ and F₃ rows (section 0), so a later comparison of these two constants with the printed ones is not blind to them.
 
 **Next, for a blind run, before rule HE2P-E3:** assemble P_L3(k) of 2³P pointwise from the three pieces (T+ in ³Pᵒ, ³Dᵒ,
-³Fᵒ with the weights above, still to be put on the shared states; −k/2 from ⟨L²⟩; the W term of (WK)); compute G₃ and F₃ by
+³Fᵒ with the weights above, the ³Pᵒ channel's own near-zero pole deflated; −k/2 from ⟨L²⟩; the W term of (WK)); compute G₃ and F₃ by
 appendix C's formulas on the shared states (G₃ needs a new matrix element, F₃ only the state's own V and 1/r) and read the
 large-k rows against them; then A₃ to D₃ of 2³P, trials, the rule, its rows and one application.
