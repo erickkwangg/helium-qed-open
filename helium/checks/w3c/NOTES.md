@@ -1777,6 +1777,11 @@ once, **with the workflow's `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` set** (run
 them): it appended its key=value lines and its summary to this step's two workflow files, outside the repository, which
 were not opened or changed afterwards; its printout was saved to `/tmp` and only its `run`, `task` and `role` lines were
 printed (true, W3c, checker); then `echo` of the two variables' paths and a `grep` of `tools/agent_preflight.py` for them.
+After the second push: the r2b readings of section 72 item 10 and the even channels' r2b jobs (this run's own outputs),
+the edits that added them to the outputs, section 72, W3c's status line and this run's journal entry (by scripts that
+changed only those texts; the task-file script printed only whether every other line was unchanged), the basis sizes of
+`chan_for` and `t_chan` on r2b, and `tests/test_w3c_2p_sub_gap.py` again; after the third push the even r2b readings
+(section 72 item 11), added the same way, and the same test again.
 
 **Decision for run 59.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 58: nothing of the lead's
 was seen. It built σ, b and ³Pᵒ's H and S by block products and read the odd channels at ω 6 and 7 with them (section
@@ -7140,11 +7145,22 @@ to `he_2p_sub_readings2_output.txt`, and the gap table remade). "sub" (estimates
   is not derived).
 - With W on std5, T + W − F₃ = −4.0 × 10⁻⁵ at ω 6 (`he_2p_sub_gap_output.txt`): **what is left is the W part's**,
   W − W_split = −4.1 × 10⁻⁵. Item 8's candidates narrow to the even channels (their ladder's density, as for T, or Φ)
-  and appendix C's F₃ itself; the even channels on r2b at ω 6 were started at the end of the run (below).
+  and appendix C's F₃ itself; item 11 tests the first.
 - The A₃,N T parts grow in size with the density, as the ladder's reach does (section 69): ³Fᵒ −19.278, ³Dᵒ −13.693,
   ³Pᵒ −8.231 (std5: −19.257, −13.672, −8.217).
 
+**11. After the third push: the even channels on r2b at ω 6** (`evenread 6 0 L 5 10 20 40 80 160 320 640 1280 2560`,
+one job per channel; 635, 534 and 1 486 functions; wall 2.4, 2.2 and 11.6 min, peak 4.7 GB; appended to
+`he_2p_sub_even_readings_output.txt`, and the gap table remade). "sub" (estimates): ³S −0.046 530 211, ³Pᵉ −0.370 565 671,
+³Dᵉ −0.489 538 834, so the denser ladder moves them by −1.1 × 10⁻⁸, −1.5 × 10⁻⁸ and −1.3 × 10⁻⁷ from std5: W =
+−0.906 634 716, W − W_split = −4.08 × 10⁻⁵, and with r2b in all six channels T + W − F₃ = −4.01 × 10⁻⁵ at ω 6.
+- **So the gap left is no ladder's**: the even part has settled in the ladder to 10⁻⁷ and the odd part meets its split to
+  7 × 10⁻⁷. Left open: Φ (the W part's steps in ω, item 8) and appendix C's F₃ itself (its −1/(5r) term, untested at
+  λ 1). A reading.
+- A₃,N's W parts on r2b: −0.769 73, −1.901 50, −3.546 61 (std5: −0.767 08, −1.892 71, −3.538 29), growing in size with the
+  density like the T parts (item 10).
+
 **Next, for a blind run, before rule HE2P-E3:** (1) R_N(k) on the steep bases, T and W parts together, with the ³Pᵒ own
 level (section 67 item 3) and the ³S 2³S pole handled (section 70's Next), and A₃,N with the top rung's reach, now with
-`he_2p_sub_fast`; (2) the open gap of items 8 and 10, now in W only (the even channels on r2b at ω 6 and 7, and appendix C's
-−1/(5r) term on a model state); (3) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.
+`he_2p_sub_fast`; (2) the open gap of items 8, 10 and 11, now in W and no ladder's (appendix C's −1/(5r) term on a model state,
+and Φ's part from W's steps in ω); (3) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.

@@ -1,6 +1,6 @@
 # W3c run 58 (blind): python he_2p_sub_gap.py (the table from W3c's own outputs, then split_values on the shared states), and the plateau on the exact 1s2p state (he_2p_sub_gap.py exact OMEGA [KAPPA ...]; the last run by plateau_1s2p(4, r2b ladder, channels Fo, Do, Po) called directly). NOTES.md section 71. Estimates on finite bases; no integral over k, no QED number. Lines in parentheses (s) are wall times per channel with up to nine jobs on 4 cores. The table was remade after the first push, with the omega 7 W readings (section 71 item 5).
 
-== python he_2p_sub_gap.py   (remade in run 59 with run 59's readings added to the two input files: omega 7 in the odd channels and omega 6 and 7 with std5 in the even ones, by he_2p_sub_fast.py, and after the second push omega 6 on r2b in the odd channels; NOTES.md section 72)
+== python he_2p_sub_gap.py   (remade in run 59 with run 59's readings added to the two input files: omega 7 in the odd channels and omega 6 and 7 with std5 in the even ones, by he_2p_sub_fast.py, and after the second and third pushes omega 6 on r2b in the odd and even channels; NOTES.md section 72)
 W3c run 58: T + W, the subtracted form's plateau of P_L3 at k = 0 for 2³P, against appendix C's F3 on the same Phi (estimates; from W3c's own outputs, he_2p_sub_gap.py)
 T sums (odd channels, c <= 1, one order):
   Phi of omega 2, odd bases of omega 2, ladder none: T = 2.806644371  [Fo 1.405211137 (60), Do 0.8578073904 (30), Po 0.5436258426 (105)]
@@ -25,6 +25,7 @@ W sums (even channels):
   Phi of omega 5, even bases of omega 5 + extra 0, ladder none: W = -0.9068839638  [S -0.04661118569 (170), Pe -0.3705884575 (90), De -0.4896843207 (190)]
   Phi of omega 5, even bases of omega 5 + extra 1, ladder none: W = -0.906861786  [S -0.0466043886 (235), Pe -0.3706307558 (134), De -0.4896266416 (286)]
   Phi of omega 6, even bases of omega 6 + extra 0, ladder none: W = -0.9066222472  [S -0.04652826851 (235), Pe -0.3705725432 (134), De -0.4895214355 (286)]
+  Phi of omega 6, even bases of omega 6 + extra 0, ladder r2b: W = -0.9066347161  [S -0.0465302108 (635), Pe -0.3705656712 (534), De -0.4895388341 (1486)]
   Phi of omega 6, even bases of omega 6 + extra 0, ladder std5: W = -0.9066345576  [S -0.04653019942 (475), Pe -0.3705656558 (374), De -0.4895387023 (1006)]
   Phi of omega 7, even bases of omega 7 + extra 0, ladder none: W = -0.906653583  [S -0.04653714606 (315), Pe -0.3705817866 (190), De -0.4895346504 (410)]
   Phi of omega 7, even bases of omega 7 + extra 0, ladder std5: W = -0.9066471294  [S -0.04653627528 (603), Pe -0.3705838581 (478), De -0.4895269961 (1274)]
@@ -49,8 +50,10 @@ T + W - F3 (Phi's omega; T: odd bases' omega and ladder; W: even bases' extra an
   Phi omega 5; T bases omega 6 std5; W extra 0 none: T + W = 2.0795388, F3 = 2.07983643, T + W - F3 = -0.000298
   Phi omega 5; T bases omega 6 std5; W extra 1 none: T + W = 2.07956097, F3 = 2.07983643, T + W - F3 = -0.000275
   Phi omega 6; T bases omega 6 r2b; W extra 0 none: T + W = 2.07980839, F3 = 2.079836, T + W - F3 = -2.76e-5
+  Phi omega 6; T bases omega 6 r2b; W extra 0 r2b: T + W = 2.07979592, F3 = 2.079836, T + W - F3 = -4.01e-5
   Phi omega 6; T bases omega 6 r2b; W extra 0 std5: T + W = 2.07979608, F3 = 2.079836, T + W - F3 = -3.99e-5
   Phi omega 6; T bases omega 6 std5; W extra 0 none: T + W = 2.07979324, F3 = 2.079836, T + W - F3 = -4.28e-5
+  Phi omega 6; T bases omega 6 std5; W extra 0 r2b: T + W = 2.07978077, F3 = 2.079836, T + W - F3 = -5.52e-5
   Phi omega 6; T bases omega 6 std5; W extra 0 std5: T + W = 2.07978093, F3 = 2.079836, T + W - F3 = -5.51e-5
 The empirical split of F3 on Phi (split_values): T_split = E - (6/5)<V>, W_split = (1/5)<V_nuc>:
   omega 2: E = [-2.13309725190709 +/- 1.02e-15], F3 = [2.08000224621 +/- 1.96e-12] (parsed 2.08000224621), T_split = [2.98658716859 +/- 3.04e-12], W_split = [-0.906584922375 +/- 8.45e-15]
@@ -79,6 +82,7 @@ Readings against the split (T - T_split per T basis; W - W_split per W basis):
   W, Phi omega 5, even bases omega 5 + extra 0 none: W - W_split = -0.00029
   W, Phi omega 5, even bases omega 5 + extra 1 none: W - W_split = -0.000268
   W, Phi omega 6, even bases omega 6 + extra 0 none: W - W_split = -2.83e-5
+  W, Phi omega 6, even bases omega 6 + extra 0 r2b: W - W_split = -4.08e-5
   W, Phi omega 6, even bases omega 6 + extra 0 std5: W - W_split = -4.06e-5
   W, Phi omega 7, even bases omega 7 + extra 0 none: W - W_split = -5.96e-5
   W, Phi omega 7, even bases omega 7 + extra 0 std5: W - W_split = -5.32e-5

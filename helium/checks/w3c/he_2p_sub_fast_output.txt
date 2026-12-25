@@ -122,3 +122,11 @@ omega 6, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560, steep c <= 1 in ³F
   (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
 wall 684.72 s, max RSS 4400624 kB
 
+
+(after the third push) the even channels on the r2b ladder at omega 6, also appended to he_2p_sub_even_readings_output.txt:
+== python he_2p_sub_fast.py evenread 6 0 S 5 10 20 40 80 160 320 640 1280 2560
+  omega 6, steep ['5', '10', '20', '40', '80', '160', '320', '640', '1280', '2560'], extra 0, S: 635 functions; sub [-0.0465302107982 +/- 2.11e-15], dir [-0.0465290287868 +/- 2.80e-14], dir - sub [1.1820e-6 +/- 1.15e-11]; A3_N W part [-0.7697263882 +/- 4.23e-11]; G3_N W part [0.1584161963 +/- 4.76e-11]; by blocks: matrices 26.4 s, sources 42.2 s, {'r^-2': 8090, 'r2^-2': 3210, 'r1^-2': 4696} (137.7 s)
+== python he_2p_sub_fast.py evenread 6 0 Pe 5 10 20 40 80 160 320 640 1280 2560
+  omega 6, steep ['5', '10', '20', '40', '80', '160', '320', '640', '1280', '2560'], extra 0, Pe: 534 functions; sub [-0.370565671199 +/- 4.49e-13], dir [-0.370565671731 +/- 4.71e-13], dir - sub [-5.3292e-10 +/- 1.66e-15]; A3_N W part [-1.901498051 +/- 4.68e-10]; G3_N W part [0.2705560328 +/- 4.01e-11]; by blocks: matrices 31.8 s, sources 40.7 s, {'r^-2': 9285, 'r2^-2': 3888, 'r1^-2': 5612} (122.3 s)
+== python he_2p_sub_fast.py evenread 6 0 De 5 10 20 40 80 160 320 640 1280 2560
+  omega 6, steep ['5', '10', '20', '40', '80', '160', '320', '640', '1280', '2560'], extra 0, De: 1486 functions; sub [-0.489538834087 +/- 4.31e-13], dir [-0.489541574685 +/- 3.31e-13], dir - sub [-2.7406e-6 +/- 2.77e-12]; A3_N W part [-3.546609200 +/- 2.58e-10]; G3_N W part [1.587388428 +/- 3.47e-10]; by blocks: matrices 85.2 s, sources 98.8 s, {'r^-2': 17725, 'r2^-2': 12965, 'r1^-2': 5576} (688.5 s)
