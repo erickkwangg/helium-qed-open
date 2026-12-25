@@ -1,6 +1,6 @@
 """W3c run 50: YPP18 equation 30 and P_L3's 2³P weights (helium/checks/w3c/ypp18_eq30.py), and the W source of P_L3 in
-the even channels of 2³P with its exact by-parts identity (helium/checks/w3c/he_2p_w.py). Model states only; a few
-seconds in all."""
+the even channels of 2³P with its exact by-parts identity (helium/checks/w3c/he_2p_w.py). Model states, and two tests on
+the shared 2³P state at omega 3 (marked slow, about 8 s together); about 19 s in all."""
 import os
 import sys
 from fractions import Fraction
@@ -93,6 +93,7 @@ def test_iw_catches_a_wrong_weight_and_a_wrong_half(monkeypatch):
     assert hw.identity_iw(pb, chan)[0] != 0
 
 
+@pytest.mark.slow
 def test_w0_identity_on_the_shared_omega3_state():
     """(W0): on the shared 2³P state at omega 3 the mixed forms sum to -(5/2)<r1^2 + r2^2> exactly (arb), and the solve
     forms differ from the mixed ones per channel by the state's own error only (run 50: 0.032, -0.0023, -0.045)."""
@@ -118,3 +119,17 @@ def test_builder_pointwise_catches_a_swapped_de_kind(monkeypatch):
         return src
     monkeypatch.setattr(hw, "w_sources", bad)
     assert hw.check_builder_pointwise(cases=((1, 0, 1, "3/5", "2"),)) > 1e-3
+
+
+@pytest.mark.slow
+def test_w_term_pointwise_with_the_pole_deflated_omega3():
+    """(WK) on the shared state at omega 3: deflated = plain solve, the residue A_w from plain solves at k0 -+ 1e-12, the
+    k = 0 value equal to (W0)'s solve form, and -k <W G P> near its large-k limit at k = 1e4."""
+    import flint
+    o = hw.w_pointwise(3, ks=("0", "1", "10000"))
+    tiny = flint.arb("1e-60")
+    for r in o["rows"]:
+        assert abs(r["total"] - r["plain"]) < tiny
+    assert abs(o["Aw"] - o["Aw_plain"]) < flint.arb("1e-10") and o["Aw"] > 0
+    assert abs(o["rows"][0]["total"] - o["w0_solve"]) < tiny
+    assert abs(-10000 * o["rows"][2]["total"] - o["limit"]) < flint.arb("0.01")

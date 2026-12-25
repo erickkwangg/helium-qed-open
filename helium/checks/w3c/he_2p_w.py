@@ -27,8 +27,11 @@ he_2p_channels's checked length source. A wrong coefficient in W_TERMS breaks (I
 so (WP) also checks the builder pointwise: SymPy applies w to explicit primitives and the three parts are compared at one
 point (`check_builder_pointwise`). (W0) is (IW)'s k = 0 form on the shared 2³P states (`shared_state_w0`).
 
-Run:  python helium/checks/w3c/he_2p_w.py [omega ...]   (IW on two model bases, the sabotage cases, then the k = 0
+(WK) is <W G(k) P> pointwise with the 2³S pole deflated (`WChannels`, `w_pointwise`).
+
+Run:  python helium/checks/w3c/he_2p_w.py [omega ...]   (WP, IW on two model bases, the sabotage cases, then the k = 0
                                                       identity (W0) on the shared 2³P states at these omega)
+      python helium/checks/w3c/he_2p_w.py pointwise omega ...   ((WK) on the shared 2³P states)
 """
 import os
 import sys
@@ -244,6 +247,94 @@ def check_builder_pointwise(cases=((0, 0, 0, "1", "2"), (1, 0, 1, "3/5", "2"), (
     return worst
 
 
+class WChannels:
+    """<W G(k) P> of the shared 2³P state at omega, pointwise in k, with the 2³S pole of the ³S channel deflated as
+    he_2p_pk.Channels does for P(k) (NOTES.md section 49), on the same channel bases and the same deflation vector s:
+
+        -W_S b_w^T M(k)^-1 b_v / N = A_w/(k0 - k) - W_S b_w,perp^T y(k) / N,   A_w = W_S c_w c_v / N,
+
+    c = s^T b, b_perp = b - S s c, y(k) = (M(k) + mu S s s^T S)^-1 b_v,perp (no pole); the ³Pᵉ and ³Dᵉ channels by plain
+    solves. P_L3's W term is -(k^2/5) <W G P>. Pointwise values only: no integral over k."""
+
+    def __init__(self, omega, prec=384):
+        import he_2p_pk as pk
+        from states import STATE_SETUPS
+        self.ch = ch = pk.Channels(omega, prec=prec)
+        self.prec, self.k0, self.N, self.E = prec, ch.k0, ch.N, ch.E
+        chan = hc.chan_for(omega, STATE_SETUPS["2^3P"]["sets"])
+        with ch._ctx():
+            xa = flint.arb_mat([[v] for v in ch.st.x])
+            for L, basis in chan.items():
+                if len(basis) != ch.data[L]["n"]:
+                    raise AssertionError("channel bases differ from he_2p_pk's")
+                ch.data[L]["bw"] = flint.arb_mat(w_source_matrix(L, basis, ch.st.basis)) * xa
+            d = ch.data["S"]
+            d["cw"] = (d["s"].transpose() * d["bw"])[0, 0]
+            d["bwperp"] = d["bw"] - d["Ss"] * d["cw"]
+            self.Aw = WEIGHTS["S"] * d["cw"] * d["c"] / self.N
+
+    def plain(self, L, k):
+        with self.ch._ctx():
+            d = self.ch.data[L]
+            M = d["H"] - (self.E - k) * d["S"]
+            return -WEIGHTS[L] * (d["bw"].transpose() * M.solve(d["b"]))[0, 0] / self.N
+
+    def s_smooth(self, k, mu=1):
+        with self.ch._ctx():
+            d = self.ch.data["S"]
+            M = d["H"] - (self.E - k) * d["S"] + mu * d["Ss"] * d["Ss"].transpose()
+            y = M.solve(d["bperp"])
+            return -WEIGHTS["S"] * (d["bwperp"].transpose() * y)[0, 0] / self.N
+
+    def total(self, k, at_pole=False):
+        """(pole part A_w/(k0 - k), or None when at_pole, and the smooth part)."""
+        with self.ch._ctx():
+            smooth = self.s_smooth(k) + self.plain("Pe", k) + self.plain("De", k)
+            return (None if at_pole else self.Aw / (self.k0 - k)), smooth
+
+    def large_k_limit(self):
+        """lim -k <W G P> on the basis: sum_L W_L b_w^T S^-1 b_v / N."""
+        with self.ch._ctx():
+            return sum((WEIGHTS[L] * (d["bw"].transpose() * d["S"].solve(d["b"]))[0, 0] / self.N
+                        for L, d in self.ch.data.items()), flint.arb(0))
+
+
+def w_pointwise(omega, ks=("0", "1/10", "1", "10", "100", "1000", "10000"), delta="1e-12"):
+    """Checks of WChannels on the shared state: (a) deflated = plain at each k; (b) A_w from plain solves at k0 -+ delta;
+    (c) the k = 0 value equals the solve forms of (W0); (d) -k <W G P> against its large-k limit."""
+    wc = WChannels(omega)
+    with wc.ch._ctx():
+        out = dict(n_p=len(wc.ch.st.basis), k0=wc.k0, Aw=wc.Aw, rows=[])
+        dl = flint.arb(delta)
+        side = [(wc.k0 - k) * wc.plain("S", k) for k in (wc.k0 - dl, wc.k0 + dl)]
+        out["Aw_plain"] = (side[0] + side[1]) / 2
+        for name in ks:
+            k = flint.arb(flint.fmpq(*[int(v) for v in (name.split("/") + ["1"])[:2]]))
+            pole, smooth = wc.total(k)
+            plain = sum((wc.plain(L, k) for L in ("S", "Pe", "De")), flint.arb(0))
+            out["rows"].append(dict(k=name, total=pole + smooth, smooth=smooth, plain=plain))
+        out["limit"] = wc.large_k_limit()
+        st, rows, msum, target = shared_state_w0(omega)
+        out["w0_solve"] = sum((r["solve0"] for r in rows.values()), flint.arb(0))
+    return out
+
+
+def print_pointwise(omegas):
+    for om in omegas:
+        t = time.time()
+        o = w_pointwise(om)
+        print(f"(WK) shared 2³P at omega {om} (N_P {o['n_p']}): k0 = {o['k0'].str(12)}; A_w = W_S c_w c_v/N = "
+              f"{o['Aw'].str(15)}, from plain solves at k0 -+ 1e-12: {o['Aw_plain'].str(15)}; k = 0 value minus (W0)'s "
+              f"solve form: {(o['rows'][0]['total'] - o['w0_solve']).str(3)}; large-k limit sum_L W_L b_w^T S^-1 b_v/N = "
+              f"{o['limit'].str(12)}  ({time.time() - t:.1f} s)", flush=True)
+        for r in o["rows"]:
+            num_, _, den = r["k"].partition("/")
+            kk = flint.arb(int(num_)) / int(den or 1)
+            tail = f"  -k <W G P> {(-kk * r['total']).str(12)}" if r["k"] != "0" else ""
+            print(f"    k {r['k']:>6}: <W G P> {r['total'].str(15)}  deflated - plain {(r['total'] - r['plain']).str(3)}"
+                  f"{tail}", flush=True)
+
+
 SETS = [(Fraction(3, 5), Fraction(2)), (Fraction(5, 2), Fraction(5, 2))]
 
 
@@ -260,6 +351,9 @@ def sabotage_tables():
 
 
 def main(argv=()):
+    if argv and argv[0] == "pointwise":
+        print_pointwise([int(a) for a in argv[1:]])
+        return
     t = time.time()
     wp = check_builder_pointwise()
     print(f"(WP) builder against SymPy's w on explicit primitives (4 primitives, one point, 13 components each): "
