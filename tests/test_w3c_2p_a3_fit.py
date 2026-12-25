@@ -121,3 +121,12 @@ def test_b3_free_on_five_spread_nodes():
     assert abs(out[(3, F.HALF)][0] - b3) < mp.mpf("0.01")
     assert abs(out[(4, F.R2)][2]) < mp.mpf("1e-4")
     assert out[(4, F.R4)][2] < -0.005
+
+
+def test_bcd_slopes_of_the_estimator():
+    """Run 63: on rule HE-E3's stored 2³S rows, I3 is linear in B3, C3 and D3 with slopes about -304, -62 and -11.5,
+    and D3 + 1 raises the fit's rms about twelvefold."""
+    mp.mp.dps = 40
+    out, rms0 = F.bcd_slopes(show=False)
+    assert abs(out["B3"][0] + 304.4) < 1 and abs(out["C3"][0] + 62.09) < 0.1 and abs(out["D3"][0] + 11.46) < 0.05
+    assert out["D3"][1] > 10 * rms0

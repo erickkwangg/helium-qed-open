@@ -1961,7 +1961,9 @@ line's last 3 500). From there on the rule was kept. Also seen, all allowed:
   lines of W3c's run 62 entry), and `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY`
   unset (only its `run`, `task` and `role` lines printed: W3c, checker). W3c's status and notes lines were changed by a
   script that printed only which lines changed and the first 300 characters of the new status line; the journal entry
-  was appended by a script that checked the file's last heading without printing the file.
+  was appended by a script that checked the file's last heading without printing the file. After the first commit,
+  `git pull` and `git push` wrote their output to files of which only the byte counts were printed. Then the
+  `bcd_slopes` addition, edited into section 76, W3c's status line and this run's journal entry by scripts as above.
 
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, and the E_L rows of
@@ -7806,9 +7808,10 @@ machine (a `needs-spark` task for the rule's rows), or a density correction meas
 ## 76. Run 63: the ladder's density step on ω 5 and 6, the ω steps on the ratio-2 ladder, B₃ fitted on ω 4 and 5 against appendix C's B₃ times 1 + ρ, and how rule HE-E3's estimator answers an error in A₃ or B₃ (blind; no integral of 2³P rows over k, no QED number)
 
 Run 63 is blind to the lead (section 0). Code: `he_2p_a3_fit.py` gains `stored` (it reads the row blocks of its own
-output and the fastrows blocks of `he_2p_sub_rows_output.txt`), `density`, `b3_free` and `a3_shift`.
+output and the fastrows blocks of `he_2p_sub_rows_output.txt`), `density`, `b3_free`, `a3_shift` and, after the first
+push, `bcd_slopes`.
 `python he_2p_a3_fit.py density` and `… a3shift` print the tables below. Their output and the new rows are appended to
-`he_2p_a3_fit_output.txt`. Tests: `tests/test_w3c_2p_a3_fit.py`, now 7 tests, all fast (under 2 s). Names used below,
+`he_2p_a3_fit_output.txt`. Tests: `tests/test_w3c_2p_a3_fit.py`, now 8 tests, all fast (under 2 s). Names used below,
 all with κ up to 40 960: R4 = std5 + 10240 + 40960 (ratio 4), R2 = r2b + 5120 … 40960 (ratio 2), HALF = R2 +
 15·2ʲ up to 30720 (ratio √2). New rows (fast route, `he_2p_a3_fit.rows`, called from a script in /tmp; up to five jobs
 on 4 cores):
@@ -7908,6 +7911,11 @@ k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
   −δ₀(K − 1) gives back what Q₁₂ lost, and only [0, 1] keeps the shift. The panel weights integrate a constant to 10⁻¹⁸.
 - Shift B₃ by the same relative amount instead (ΔB = −0.075 for ΔA = +0.01). Then I₃ moves by +22.96, so
   dI₃/dB₃ ≈ −304: the term −ΔB k in y is not a column of the fit.
+- After the first push, `bcd_slopes`: I₃ is linear in each constant, with dI₃/dB₃ = −304.4, dI₃/dC₃ = −62.09 and
+  dI₃/dD₃ = −11.46 per unit on these rows. D₃ + 1 also raises the fit's rms from 0.008 to 0.11; guard g2 (rms < 1)
+  would see only errors from about 10 up. So for 1 in I₃ (0.2 in E_L3) the rule needs B₃ to 0.003, C₃ to 0.016 and
+  D₃ to 0.09: 10⁻⁵, 3 × 10⁻⁵ and 8 × 10⁻⁵ of their sizes. The fits' D₃ (section 75 item 3; item 5 here) spread by 10
+  or more, and C₃'s factor 1 + ρ (7 × 10⁻⁵ at ω 6) is itself at that level.
 - **For rule HE2P-E3 with this estimator:**
   - Φ's own A₃ matters for the value only through ΔA itself, about 0.2ΔA in E_L3. Section 75's Next (2), Φ's own A₃
     by a direct route, is not needed for that. It still matters for u_onset = 300|δ₀|, which an error ΔA inflates by

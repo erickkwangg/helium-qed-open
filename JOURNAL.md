@@ -5065,9 +5065,10 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The estimator is very sensitive to B₃, and not at all to A₃.**
     - An error in the constant A₃ shifts the result by exactly that error: the fitted offset absorbs it.
     - A relative error of 10⁻⁵ in B₃ shifts E_L3 by about 0.2.
-    - So rule HE2P-E3 needs the wavefunction's own B₃ and D₃ from a derivation, as 2³S had, rather than from the cusp-corrected formula or a fit. This reorders the next steps.
+    - After the first push: the result is just as sensitive to the next two constants, C₃ and D₃. Each must be known to a few parts in 10⁵ for 0.2 in E_L3.
+    - So rule HE2P-E3 needs the wavefunction's own B₃, C₃ and D₃ from a derivation, as 2³S had, rather than from the cusp-corrected formula or a fit. This reorders the next steps.
   - One number in run 62's notes needed a label: its large-k density step on ω 3 (−0.080 5) was taken against a longer sparse ladder, as its table said. With the same reach it is −0.085 2.
-  - Tests: the fast set passed (1 447 passed, 6 skipped, without the lead's test files; two shards, 18 and 20 minutes beside the row jobs, run at the start). `tests/test_w3c_2p_a3_fit.py` passes in full (7 tests, under 2 s; 4 new).
+  - Tests: the fast set passed (1 447 passed, 6 skipped, without the lead's test files; two shards, 18 and 20 minutes beside the row jobs, run at the start). `tests/test_w3c_2p_a3_fit.py` passes in full (8 tests, under 2 s; 5 new, one after the first push).
   - No new claim: no value was formed.
   - My mistakes:
     - The usual order slip (commits listed before the helper script).

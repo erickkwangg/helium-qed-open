@@ -229,11 +229,31 @@ def a3_shift(deltas=("1e-2", "-1e-2", "1e-1", "-1e-1"), show=True):
     return out
 
 
+def bcd_slopes(show=True):
+    """dI3/dB3, dI3/dC3 and dI3/dD3 of rule HE-E3's estimator on its stored 2³S rows o6w7 (run 63, after the first push;
+    NOTES.md section 76 item 6): I3 is linear in each constant (Q0, Q12 and the least-squares fit are linear in the
+    rows less the subtracted terms), so one unit shift gives the slope; also the fit's rms with D3 + 1, which guard g2
+    (rms < 1) sees. Only differences of I3 are printed."""
+    import he_el3 as R
+    _, rows, _ = R.load("densex_o6_w7")
+    c = R.consts(7)
+    base = R.estimate(rows, c)
+    out = {}
+    for name in ("B3", "C3", "D3"):
+        r = R.estimate(rows, dict(c, **{name: c[name] + 1}))
+        out[name] = (r["I3"] - base["I3"], r["rms"])
+    if show:
+        print("  per unit of each constant: " + ";  ".join(f"dI3/d{n} {mp.nstr(v[0], 6)}" for n, v in out.items())
+              + f";  fit rms {mp.nstr(base['rms'], 3)} -> {mp.nstr(out['D3'][1], 3)} with D3 + 1")
+    return out, base["rms"]
+
+
 def main(argv):
     if argv and argv[0] == "a3shift":
         mp.mp.dps = 40
         print("== python he_2p_a3_fit.py a3shift", flush=True)
         a3_shift()
+        bcd_slopes()
         return
     if argv and argv[0] == "density":
         mp.mp.dps = 40

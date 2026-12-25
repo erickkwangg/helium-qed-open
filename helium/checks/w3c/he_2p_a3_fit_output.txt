@@ -235,3 +235,6 @@
   dA  -0.01: I3 shift + dA -3.57e-21;  delta0 shift + dA -1.76e-40;  T shift -1.47e-38;  B3 times (1 + dA/A3): I3 shift -22.9641
   dA    0.1: I3 shift + dA 3.57e-20;  delta0 shift + dA 2.93e-40;  T shift 3.23e-38;  B3 times (1 + dA/A3): I3 shift 229.641
   dA   -0.1: I3 shift + dA -3.57e-20;  delta0 shift + dA -2.93e-40;  T shift -5.0e-38;  B3 times (1 + dA/A3): I3 shift -229.641
+# W3c run 63, after the first push (NOTES.md section 76 item 6): bcd_slopes, the slopes of rule HE-E3's I3 in B3, C3 and D3 on its stored 2³S rows (differences of I3 only; no value of E_L3).
+== python he_2p_a3_fit.py a3shift (bcd_slopes only)
+  per unit of each constant: dI3/dB3 -304.416;  dI3/dC3 -62.0859;  dI3/dD3 -11.4622;  fit rms 0.00809 -> 0.111 with D3 + 1
