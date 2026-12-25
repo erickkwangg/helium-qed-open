@@ -5172,3 +5172,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **For the owner (proposal):** this slip has now happened six times. It always comes from searching the task file before running `python3 helium/checks/w3c/print_entry.py W3c`. One option: add that command as the first line of the W3c run's instructions, or have `tools/agent_preflight.py` print W3c's blind rule.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 22:45 UTC — W3c Blind check of W3 (run 67)
+- Did: Run 67 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (008df7f), so nothing to fix.
+  - **Broke the letter of the blind rule at the start, as runs 13, 41 and 42 did.** Before running the helper script that prints W3c's entry, I listed the lead's (W3's) folder, `helium/w3/`. That showed its 241 file names, but no file content and no number. `helium/checks/w3c/NOTES.md` section 0 records it.
+  - So, as in those runs, this run formed **no helium number**, wrote no rule, and compared nothing with W3 or a published value. It did one-electron work with an exact answer instead.
+  - Run 66 found by fitting that the 2p electron's part of E_L3's integrand has a k^(−3/2) term, with coefficient E = −(5√2/3)·Z²·⟨p·4πδ(r)p⟩. It did not derive it (NOTES section 79, Next 3).
+  - New `hyd_2p_e_regions.py` derives it in exact SymPy by the "method of regions". At large photon energy k only the wavefunction right at the nucleus matters, and the answer splits into a few pieces that can each be computed exactly.
+- Found:
+  - **The derivation gives exactly −5√2/3.** It is the sum of three pieces (in units of Z²⟨p·4πδp⟩): the free-electron piece −13√2/6, one Coulomb exchange +4√2/3, and two exchanges −5√2/6.
+  - So for a p state the free piece alone is 30 % off. For an s state it is the whole answer: the same code gives 1s's known B₃ = 8√2 Z⁵ exactly, which checks the method's normalization.
+  - **Independent test on functions with the wrong cusp.** On x·e^(−βr) with β ≠ Z/2 the three pieces scale differently. Run 66's unchanged code made exact-basis rows for β = Z/4 and β = Z, and their fits match the derivation to 1 × 10⁻⁵ and 7 × 10⁻⁸. With run 66's match at β = Z/2, that confirms each piece separately.
+  - The result holds for every hydrogen-like p state: it depends only on the wavefunction's slope and cusp at the nucleus. Not derived: the next term (ln k/k²).
+  - Tests: the fast set passed (1 472 passed, 6 skipped, without the lead's test files; two shards, 8 and 5 minutes, run at the start, before the new file existed). The new `tests/test_w3c_hyd_2p_e_regions.py` (5 tests, 2 slow) passes in full (48 s).
+  - My mistakes: the order slip above. A `pkill -f` pattern matched my own shell and stopped one command (nothing lost). A test first ran at mpmath's default 15 digits; the fit needs 40, now set in the helper.
+  - No new claim: no value was formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind run: rule HE2P-E3 (NOTES section 78, Next 1), with its tail shape EGHI and section 79's calibration.
+  - The rule's rows at ω 6 and 7: a `needs-spark` task, written with the rule.
+  - **For the owner:** this run's slip supports run 66's proposal: make `python3 helium/checks/w3c/print_entry.py W3c` the first line of W3c's run instructions, or have `tools/agent_preflight.py` print W3c's blind rule.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

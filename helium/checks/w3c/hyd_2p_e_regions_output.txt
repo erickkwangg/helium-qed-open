@@ -1,0 +1,17 @@
+W3c (blind checker), run 67: the k^(-3/2) coefficient E of the one-electron 2p tail of P_L3, by the method of regions
+
+1s: B3 / (Z^2 <4 pi delta>), by region (T0 free; T1 one V; T2 two V's), and by pair (3 XX, -2 Yv):
+  T0    = 2*sqrt(2)   (3XX: 8*sqrt(2)/5;  -2Yv: 2*sqrt(2)/5)
+  T1    = 0   (3XX: 0;  -2Yv: 0)
+  T2    = 0   (3XX: 0;  -2Yv: 0)
+  total = 2*sqrt(2)   (3XX: 8*sqrt(2)/5;  -2Yv: 2*sqrt(2)/5)
+  closed form (hyd_pl3's exact B3 = 8 sqrt2 Z^5): 2*sqrt(2);  total - closed form = 0
+
+2p: E / (Z^2 <p.4pi delta p>), by region (T0 free; T1 one V; T2 two V's), and by pair (3 XX, -2 Yv):
+  T0    = -13*sqrt(2)/6   (3XX: -53*sqrt(2)/30;  -2Yv: -2*sqrt(2)/5)
+  T1    = 4*sqrt(2)/3   (3XX: 7*sqrt(2)/15;  -2Yv: 13*sqrt(2)/15)
+  T2    = -5*sqrt(2)/6   (3XX: -sqrt(2)/6;  -2Yv: -2*sqrt(2)/3)
+  total = -5*sqrt(2)/3   (3XX: -22*sqrt(2)/15;  -2Yv: -sqrt(2)/5)
+  closed form (section 79's observed E): -5*sqrt(2)/3;  total - closed form = 0
+
+(18.4 s)
