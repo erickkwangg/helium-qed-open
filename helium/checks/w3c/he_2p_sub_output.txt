@@ -1,0 +1,27 @@
+python he_2p_sub.py   (the checks (S1) to (S4); run 54)
+Fo: model basis 18 functions, model P state 8 primitives (21.9 s)
+  (S1) identity in place of H gives source_matrix exactly: velocity True, length True
+  (S2) <H F_n|F_l> by this route equals fast_matrices' H exactly: lam 1 True, lam 0 True
+  (S3) 1s2p (24 functions): c^T sigma = [5.90000000000000000000000000000 +/- 3e-34], 2<X|X> = [5.90000000000000000000000000000 +/- 3e-34], difference [+/- 5.36e-115]; singular monomials 104 in sigma, 0 in <X|X>, patterns {'r2^-2': 59}
+Do: model basis 9 functions, model P state 8 primitives (10.7 s)
+  (S1) identity in place of H gives source_matrix exactly: velocity True, length True
+  (S2) <H F_n|F_l> by this route equals fast_matrices' H exactly: lam 1 True, lam 0 True
+  (S3) 1s2p (12 functions): c^T sigma = 1.50000000000000000000000000000, 2<X|X> = 1.50000000000000000000000000000, difference 0; singular monomials 43 in sigma, 0 in <X|X>, patterns {'r2^-2': 35}
+Po: R3c's po basis, omega 2 on (1, 2) and (3/5, 2), 20 functions, model P state 8 primitives (18.1 s)
+  (S1) identity in place of H gives po_source_vector exactly: velocity True, length True
+  (S2) <H F_n|F_l> by this route equals po.build_matrices' H exactly: lam 1 True, lam 0 True
+  (S3) 1s2p on tplus_po_identity's basis (30 functions): c^T sigma = [1.83333333333333333333333333333 +/- 3.34e-30], 2<Y|Y> = [1.83333333333333333333333333333 +/- 3.34e-30], difference [+/- 2.95e-115]; singular monomials 74 in sigma, 0 in <Y|Y>, patterns {'r2^-2': 53}
+(S4) r^-2 (-1, 8, -2) at (A, B) = (11, 13/5): closed form against quadrature, relative 0.0
+(S4) r^-2 (-1, 8, -2) at (A, B) = (12, 6/5): closed form against quadrature, relative 0.0
+(S4) r^-2 (-1, 8, -2) at (A, B) = (12, 8/5): closed form against quadrature, relative 7.78e-62
+(S4) r^-2 (-1, 8, -2) at (A, B) = (13/5, 13/5): closed form against quadrature, relative 0.0
+(S4) r^-2 (-1, 8, -2) at (A, B) = (13/5, 3): closed form against quadrature, relative 0.0
+(S4) r^-2 (-1, 8, -2) at (A, B) = (2, 7/2): closed form against quadrature, relative 7.78e-62
+(S4) r2^-2 (0, -2, 6) at (A, B) = (11, 13/5): closed form against quadrature, relative 0.0
+(S4) r2^-2 (0, -2, 6) at (A, B) = (12, 6/5): closed form against quadrature, relative 0.0
+(S4) r2^-2 (0, -2, 6) at (A, B) = (12, 8/5): closed form against quadrature, relative 0.0
+(S4) r2^-2 (0, -2, 6) at (A, B) = (13/5, 13/5): closed form against quadrature, relative 0.0
+(S4) r2^-2 (0, -2, 6) at (A, B) = (13/5, 3): closed form against quadrature, relative 0.0
+(S4) r2^-2 (0, -2, 6) at (A, B) = (2, 7/2): closed form against quadrature, relative 0.0
+(S4) patterns evaluated on the model bases with a steep pair (10, 3/5): {'r^-2': 198, 'r2^-2': 276}; 113.4 s in all
+wall 114.47 s, max RSS 102588 kB

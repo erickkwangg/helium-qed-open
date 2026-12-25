@@ -1504,6 +1504,40 @@ It measured how the direct form's rows of P_L3 for 2³P carry their basis's G₃
 the subtracted form, listed the integrals that form needs in ³Fᵒ and ³Dᵒ, and ran the rung at 5 on ω 4 and 5
 (section 66). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 54 (2026-12-25, start 10:34 UTC): the slip of runs 5 to 53, nothing of the lead's seen
+
+Run 54 (checker, Claude Opus 5.5 at max effort, GitHub Actions run 51771206180). Its first command was `date -u; cd …;
+git log --oneline | head -20 && ls`, again before `print_entry.py`. It printed only W3c's own commits. Then: the sizes of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`,
+`DEVIATIONS.md` and `README.md`; the journal's last 15 headings (all W3c's) and W3c's own entries of runs 46 to 53 by
+line range; the listings of `helium/checks/w3c/` and `tools/`; the head of `print_entry.py`, then `print_entry.py W3c`,
+whose output the tool saved outside the repository and showed the first 2 KB of (W3c's status line only); that saved
+file was not opened. Then the entry was saved to `/tmp` and read by line and character range: each line's length, lines
+3 to 7 (their first 3 000 characters each), the notes line's first 12 000 and last 16 000 characters, and the status
+line's first 6 000 and last 15 000 characters. From there on the rule was kept. Also seen, all allowed: this file's
+size and last 50 headings, sections 27 and 66 and the end of this section by line range; W3c's own code
+(`he_2p_odd.py`, `he_2p_sub_inventory.py`, `he_pl3_sub.py`, `he_2p_t0.py` and `he_2p_pl3.py` in full; `he_pl2.py`'s
+`r2_exact` and the head of `quad_I`; `he_pl3.py`'s `_arb` and imports; `derive_odd_channels.py`'s T⁺ tables; the
+ladders of `he_2p_pl3_steep.py`) and the output `he_2p_sub_inventory_output.txt`; the shared `integrals.py` (its head
+and `IntegralTable`) and `solver.py` (`Primitive.swapped`), by path; R3c's `po.py` (its head and H actions), `pe.py`
+(its names) and `lk_he.py` (its ladders), by path; the head of `tests/test_w3c_2p_sub_inventory.py`, two `grep` lines
+each of `tests/test_w3c_he_pl3_sub.py` and `tests/test_w3c_he_pl2.py`, and a listing of `tests/` filtered to four W3c
+names; the head of `tools/test_shards.py`. The fast tests ran without `tests/test_w3_*.py`: their two shard lists were
+made by a script that dropped those names, and only the lists' word count and their count of `test_w3_` (0) were
+printed; only the tests' progress lines and summaries were printed. `uptime`, `nproc`, `free` and `ps` showed only
+the machine, this run's own jobs and system processes. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, W3's claim rows
+(`CLAIMS.md` was not read in this run), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. Every `git pull` and `git push` wrote its output to a file in `/tmp` that was not
+printed (only the exit codes were). The task-file edit was made by a script that changed only W3c's entry and printed
+only whether every line outside it was unchanged (true, twice); the journal entry was appended by a script, without
+printing the journal's end; to check it, the journal's last two headings and then lines 4870 to 4880 (the end of W3c's
+own run 53 entry and the start of run 54's) were printed. The helper `tools/agent_preflight.py` was run once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset
+and its output saved to `/tmp`; only its `run`, `task` and `role` lines were printed.
+
+**Decision for run 54.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47 and 49 to 53: nothing of the lead's was seen.
+It coded the subtracted form's T⁺ sources σ in ³Fᵒ, ³Dᵒ and ³Pᵒ, checked them exactly on model bases and on 1s2p, and
+took first readings of the odd channels' parts on the shared states (section 67). Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -6101,3 +6135,105 @@ gives the exact H_nl of `he_2p_odd.fast_matrices`; then (O4)'s analogue on 1s2p;
 R_N(k)/10 at small k against appendix C's F₃, and A₃,N = lim kR_N/10; (4) appendix C's A₃ to D₃ for 2³P; trials; then
 the rule (the ³Pᵒ own level deflated and its pole part dropped; the 2³S pole of the W term by principal value, as for
 P_L2), its rows and one application.
+
+## 67. Run 54: the subtracted form's T⁺ sources σ in ³Fᵒ, ³Dᵒ and ³Pᵒ for 2³P, checked exactly; first readings of the odd channels' parts at k = 0 and of A₃,N (blind; no integral over k, no QED number)
+
+Run 54 is blind to the lead (section 0). Code: new `he_2p_sub.py`. Outputs: `he_2p_sub_output.txt` (the checks) and
+`he_2p_sub_readings_output.txt` (the readings). Test: new `tests/test_w3c_2p_sub.py` (19 tests, 8 of them slow; 30 s in
+all, the 11 fast ones 3 s). Every helium number below is on a finite basis and is an estimate; nothing was
+integrated over k.
+
+**1. Route.** σ_n = ⟨F_n|(E − H)|X_f⟩ = E b_n − ⟨HF_n|X_f⟩ (section 66, item 3), with H acting on the regular basis
+function. In ³Fᵒ and ³Dᵒ, ⟨HF_n|X⟩ = 2 Σ_{c,c'} ∫ C_(c,c')(K_{kn,c}φ_n)s_c' (`he_2p_odd.couplings` and
+`contractions`; X from `tplus_source`). In ³Pᵒ, on R3c's po basis as `he_2p_t0.t_chan` builds it, po.py's identity (2)
+gives the first half of HF_k as x₁a_k + x₂b_k, with a = K₀φ − φ₁/r₁ − φ_r/r and b = φ_r/r, paired with the source
+x₁A + x₂B as ∫[a(r₁²A + dB) + b(dA + r₂²B)] (the route of `he_pl3_sub.p_vectors` for 2³S). Integrals:
+`IntegralTable` exactly for i, j, k ≥ −1; r₂⁻² by `he_pl3_sub.rm2_exact` and r⁻² by `he_pl2.r2_exact`, at 200 digits;
+r₁⁻² by exchange, I(−2, j, k; A, B) = I(j, −2, k; B, A); any other pattern raises. On every basis of this run, model
+and shared, only r₂⁻² and r⁻² occurred, in ³Pᵒ too (run 53's inventory covered ³Fᵒ and ³Dᵒ only). σ[n, f] is kept per
+P-state primitive and contracted with Φ's coefficients in arb at 384 bits.
+
+**2. Checks** (`python he_2p_sub.py`; exact rationals unless said):
+
+| check | ³Fᵒ | ³Dᵒ | ³Pᵒ |
+|---|---|---|---|
+| (S1) the identity in place of H gives b, velocity and length forms | equal | equal | equal (`po_source_vector`) |
+| (S2) a basis function F_l in place of X gives H[n, l], λ = 1 and λ = 0 | equal | equal | equal (`po.build_matrices`) |
+| (S3) 1s2p, λ = 0: cᵀσ = 2⟨X\|X⟩ | 59/10 on both sides, difference 5 × 10⁻¹¹⁵ | 3/2 on both, difference 0 | 11/6 on both, difference 3 × 10⁻¹¹⁵ |
+
+Model bases: `odd_set` at ω 1 on (3/5, 2) and (1, 3/2) with the non-interacting eigenstates (³Fᵒ 18 functions, ³Dᵒ 9),
+`po_set` at ω 2 on (1, 2) and (3/5, 2) (20), against a model P state of 8 primitives; (S3) on (O4)'s bases (24, 12 and
+30 functions). (S3) uses T⁺ = (i/2)[Q₂, H₀] on 1s2p: X = −½(H₀ − E₀)L with L = Q₂Φ₀ in the basis, L = Σ c_n F_n,
+c = S⁻¹l, so cᵀσ = ⟨(E₀ − H₀)L|X⟩ = 2⟨X|X⟩, with ⟨X|X⟩ from the same pairing of X with its own first half. (S4): the
+singular integrals as dispatched, on the model bases with a steep pair (10, 3/5) (474 of them), against
+`he_pl2.quad_I`'s 80-digit quadrature: six of each pattern agree to 8 × 10⁻⁶² or better, and the tests add I(−2, 3, 1),
+the exchange case. Planted errors are caught: a changed coupling (³Fᵒ's LAP (3, 4), −4 → −3) breaks (S2), and a
+changed T⁺ coefficient (³Dᵒ, the W term on kind 2, −1/2 → −11/20) breaks (S3).
+
+What these checks do not see. (S2) has no singular integral, since both functions are regular. In (S3), c is nonzero
+only on the basis functions that make up L; in ³Fᵒ and ³Dᵒ those rows of σ carry no singular monomial, so there (S3)
+tests only the exact part; in ³Pᵒ two of its five rows carry three each. And where singular integrals enter both sides
+of (S3), they do so through the same monomials, so (S3) cannot test their values; (S4) and the closed forms' own tests
+(`tests/test_w3c_he_pl3_sub.py`, `tests/test_w3c_he_pl2.py`) do. A row-by-row form of (S3),
+σ_n = ½⟨(H₀ − E₀)F_n|(H₀ − E₀)L⟩ for every n, with the ket (H₀ − E₀)L from the couplings, would test every row's H
+action against the T⁺ tables, singular rows included; it was not done.
+
+**3. Readings on the shared 2³P states** (`python he_2p_sub.py read OMEGA [KAPPA ...]`, on `he_2p_t0.t_chan`'s odd
+bases; estimates). Per channel: at k = 0 the subtracted form's (3/10)w σᵀ(H − ES)⁻¹σ/N ("sub"), against the direct
+form's (3/10)w yᵀ(H − ES)y/N with y = S⁻¹b ("dir"). Both tend to that channel's T part of F₃, (3/10)w⟨X|(H − E)|X⟩/N;
+"sub" is a lower bound on it in ³Fᵒ and ³Dᵒ (H − E > 0 there), and grows on nested bases for a fixed Φ. Also the
+subtracted form's −(3/10)w σᵀS⁻¹σ/N, the channel's T part of A₃,N = lim kR_N(k)/10, which can only grow in size on
+nested bases, and the direct form's −(3/10)w bᵀS⁻¹b/N, its T part of G₃,N. Ladders as in `he_2p_pl3_steep.LADDERS`
+(std5: 5, 10, 40, 160, 640, 2 560; r2b: 5 and 10 to 2 560 by factors of 2).
+
+| ω | ladder | channel | functions | sub | dir | dir − sub | A₃,N T part | G₃,N T part | σ (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | none | ³Fᵒ | 60 | 1.405 211 | 1.289 866 | −0.115 35 | −6.696 | −1.164 619 | 29 |
+| 2 | none | ³Dᵒ | 30 | 0.857 807 | 0.773 910 | −0.083 90 | −4.620 | −0.196 628 | 29 |
+| 2 | none | ³Pᵒ | 105 | 0.543 626 | 0.513 459 | −0.030 17 | −3.499 | −0.211 984 | 75 |
+| 3 | none | ³Fᵒ | 120 | 1.444 343 | 1.369 970 | −0.074 37 | −8.258 | −1.167 279 | 75 |
+| 3 | none | ³Dᵒ | 60 | 0.885 806 | 0.830 575 | −0.055 23 | −5.702 | −0.198 412 | 67 |
+| 3 | none | ³Pᵒ | 168 | 0.552 660 | 0.532 257 | −0.020 40 | −4.046 | −0.212 388 | 130 |
+| 2 | std5 | ³Fᵒ | 156 | 1.494 840 | 1.497 614 | +0.002 77 | −19.419 | −1.168 897 | 55 |
+| 2 | std5 | ³Dᵒ | 78 | 0.924 332 | 0.925 490 | +0.001 16 | −13.678 | −0.199 729 | 59 |
+| 2 | std5 | ³Pᵒ | 201 | 0.561 721 | 0.560 404 | −0.001 32 | −7.240 | −0.212 556 | 149 |
+| 3 | std5 | ³Fᵒ | 312 | 1.495 093 | 1.495 601 | +0.000 508 | −39.940 | −1.168 952 | 128 |
+| 3 | std5 | ³Dᵒ | 156 | 0.924 215 | 0.924 720 | +0.000 505 | −13.658 | −0.199 697 | 99 |
+| 3 | std5 | ³Pᵒ | 360 | 0.566 905 | 0.567 589 | +0.000 683 | −8.188 | −0.212 735 | 300 |
+| 3 | r2b | ³Fᵒ | 440 | 1.495 116 | 1.495 651 | +0.000 535 | −61.885 | −1.168 953 | 143 |
+| 3 | r2b | ³Dᵒ | 220 | 0.924 228 | 0.924 298 | +0.000 070 | −13.684 | −0.199 697 | 66 |
+| 3 | r2b | ³Pᵒ | 488 | 0.566 925 | 0.567 312 | +0.000 387 | −8.210 | −0.212 735 | 219 |
+
+- **With the steep ladder the two forms meet at k = 0.** Without steep functions "dir" lies 0.02 to 0.12 below "sub";
+  with std5 at ω 3 the two agree to 5 to 7 × 10⁻⁴ in every channel, and with r2b to 5.3 × 10⁻⁴ (³Fᵒ), 7 × 10⁻⁵ (³Dᵒ)
+  and 3.9 × 10⁻⁴ (³Pᵒ). At fixed Φ (ω 3), "sub" grows from none to std5 to r2b in each channel, as the bound requires:
+  ³Fᵒ 1.444 343, 1.495 093, 1.495 116; ³Dᵒ 0.885 806, 0.924 215, 0.924 228; ³Pᵒ 0.552 660, 0.566 905, 0.566 925.
+  Their sum at ω 3 on r2b, 2.986 27, is the odd channels' T part of F₃ on this Φ, an estimate; appendix C's F₃ (2.0798,
+  section 64) also holds the W part, not computed here, so nothing is compared yet.
+- **A₃,N's T part settles in ³Dᵒ but not in ³Fᵒ.** ³Dᵒ: −13.678, −13.658, −13.684 (ω 2 std5, ω 3 std5, ω 3 r2b);
+  ³Pᵒ: −7.240, −8.188, −8.210 (settled in the ladder, not yet in ω); **³Fᵒ: −19.42, −39.94, −61.89**, growing in size
+  with ω and with the ladder's density (std5 → r2b: −21.9). For 2³S, A₃,N moved by −0.16 from std to dense (section 27).
+  Not explained here. One possible cause, untested: near the nucleus (E − H)X in ³Fᵒ has parts like r₁⁻¹Y₃(r̂₁) times the
+  other electron's p wave (l₁ = 3 coupled to l₂ = 1), which a kind-1 function r₁r₁r₁ φ reaches only through (r₁·r₂), that
+  is through r² (c = 2), while `t_chan`'s steep functions have c ≤ 1; ³Dᵒ's kinds (r₁c + cr₁, c = r₁ × r₂) carry r₂ in
+  the tensor itself, and that channel settles. Another, also untested: a ‖(E − H)X‖² in ³Fᵒ that is infinite, so that
+  kR(k) has no constant limit there. The G₃,N T parts (direct form) barely move (³Fᵒ −1.168 95 on std5 and r2b).
+- **³Pᵒ's own level is harmless in the subtracted form** (`po_own_level`, the 'Po only' blocks): its part of the k = 0
+  reading, −(3/10)w(uᵀσ)²/(k_p N), is −1.8 × 10⁻⁹ (ω 2), −4.2 × 10⁻⁸ (ω 3) and −5.4 × 10⁻¹⁰ (ω 3 std5), against the
+  direct form's A_p/k_p of 6 × 10⁻⁴ to 1.3 × 10⁻³ (section 64): uᵀσ is 2 × 10⁻⁶ to 4 × 10⁻⁷, while uᵀb is 2.6 × 10⁻⁴ to
+  1.6 × 10⁻³, with k_p 6.7 × 10⁻⁵, 5.9 × 10⁻⁶, 5.9 × 10⁻⁶. (uᵀσ is not k_p uᵀb: u is an eigenvector of the projected H
+  only. A first sentence of this run's docstring said it was; corrected before any commit.)
+
+**4. Cost.** σ by this route is a Python loop over monomials: 29 to 300 s per channel at ω 2 and 3 with std5 and r2b,
+beside other jobs (table), 0.1 to 0.8 GB. For the rule's bases (ω 5 to 7 with a ladder, about 900 to 1 300 functions per
+odd channel against 112 to 240 P primitives) that would be hours per channel. The rule needs σ by block products, as
+`he_2p_fastmat` builds the matrices: `odd_ket`'s form with Kφ_n in place of φ_n on the bra side, and the r₂⁻² and r⁻²
+monomials as extra blocks.
+
+**Next, for a blind run, before rule HE2P-E3:** (1) find why ³Fᵒ's A₃,N T part does not settle: a trial with steep
+functions of c ≤ 2 in ³Fᵒ (and steep pairs in both orders), a reach trial, and the rows kR_N(k)/10 in ³Fᵒ at large k;
+(2) η = ⟨F|A|Y⟩ and ζ = ⟨F|A|v⟩ in ³S, ³Pᵉ and ³Dᵉ (de.py's couplings, `he_2p_fastmat.de_ket`), each with its own (S1)
+to (S3) and an inventory; (3) σ, η and ζ by block products; (4) R_N(k) on the steep bases, the plateau
+P_N(k) − G₃k − R_N(k)/10 against appendix C's F₃, and A₃,N; (5) appendix C's A₃ to D₃ for 2³P; trials; then the rule
+(the ³Pᵒ own level deflated or shown negligible, the 2³S pole of the W term by principal value, as for P_L2), its rows
+and one application.
