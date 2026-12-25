@@ -1789,6 +1789,52 @@ was seen. It built σ, b and ³Pᵒ's H and S by block products and read the odd
 run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (`env -u GITHUB_OUTPUT -u GITHUB_STEP_SUMMARY
 python3 tools/agent_preflight.py`).
 
+### Run 60 (2026-12-25, start 16:22 UTC): the slip of runs 5 to 59, and one `find` over the repository as in runs 38 and 45; nothing of the lead's seen
+
+Run 60 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git status | head -20 && git log --oneline | head -5`, the slip of runs 5 to 59. It printed a clean
+   working tree and only W3c's own record: the five newest commits, W3c's run 59 commits and its log line (the session's
+   start-up context listed the same five).
+2. `wc -l` of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`, and
+   `grep -n "^## " JOURNAL.md | tail -8`: the journal's last 8 headings, all W3c's (runs 52 to 59).
+3. `sed -n 4897,4996p JOURNAL.md`: W3c's entries of runs 55 to 59 by line range (their headings were read first; 4996 is
+   the journal's last line).
+4. The first 100 names in W3c's folder, this file's line count and its first 120 headings, its lines 1 to 8 and 1739 to
+   1792 (section 0's run 59 record), and a `find` over the repository for `print_entry.py` (the slip of runs 38 and 45),
+   which printed only W3c's own path.
+
+Then `print_entry.py`'s first 40 lines and `print_entry.py W3c` saved to `/tmp`, read by line and character range: each
+line's length and first 200 characters, lines 5 to 7 in full, the status line's first 4 000 characters, and the notes
+line's first 6 000 and last 9 000 characters. From there on the rule was kept. Also seen, all allowed: this file's
+headings of sections 59 to 72, section 72 in full, sections 27 (its first 62 lines) and 31, a `grep` of this file for
+"R_N" and one for `densex`; W3c's own code (`he_2p_sub_fast.py` lines 1 to 77, 95 to 147, 450 to 499 and 615 to 825 and
+its definitions; `he_2p_sub.py` lines 125 to 190 and `po_own_level`; `he_2p_pl3.py` lines 1 to 219; `he_2p_fastmat.py`'s
+`solve_timing` and definitions; `he_2p_w.py`'s `WChannels`; a `grep` of `he_2p_pk.py`'s deflation lines; `he_2p_pole.py`;
+`he_2p_g3.py` lines 299 to 330 and a `grep`; `grep`s for `mp.dps` in four modules; the weights in `he_2p_t0.py` and
+`he_2p_channels.py` and the head of `channel_matrices`); the shared `states.py` (lines 95 to 120 and 250 to 262) and the
+radii of its 2³P states at ω 2, 3 and 6; the heads of `tools/test_shards.py` and `tests/test_w3c_2p_sub_fast.py`; the
+stored outputs' headers (`grep -n "^== "` of `he_2p_sub_readings2_output.txt`, `grep`s of
+`he_2p_sub_even_readings_output.txt` for ω 2 and 3 with std5); `nproc`, `free`, `date` and `ps` of this run's jobs;
+`git status --short` and `git log --format=%h -1`; this run's own outputs in `/tmp`. `git pull` and `git push` wrote
+their output to files of which only the byte counts were printed (0). Not opened: `helium/w3/`, `tests/test_w3_*.py`,
+W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's
+transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The
+fast tests were run in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only
+the shards' file counts, 140 and 141, and their count of `test_w3_` (0) were printed), and only their progress lines and
+summaries were read. After the first push: the 40960 rows (this run's own output), added to the output file and to
+section 73; then the write-up (W3c's status and notes lines by a script that printed only whether every other line was
+unchanged, and the first 300 characters of the new status line through `print_entry.py`; this run's journal entry,
+appended, and two of its phrases corrected by a script before any commit), `git diff --stat`, `tests/test_agent_tools.py`
+and `tests/test_w2_gate_summary.py` (counts only), and `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset, its printout saved to `/tmp` and only its `run`, `task` and `role` lines printed (true, W3c,
+checker).
+
+**Decision for run 60.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 59: nothing of the lead's
+was seen. It built the subtracted form's rows of P_L3 for 2³P at k > 0 and read them on trial bases (section 73). Its
+transcript holds no number of the lead's, so later runs may read it. The rule of run 4 stands, and run 56's (the
+preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -7164,3 +7210,112 @@ one job per channel; 635, 534 and 1 486 functions; wall 2.4, 2.2 and 11.6 min, p
 level (section 67 item 3) and the ³S 2³S pole handled (section 70's Next), and A₃,N with the top rung's reach, now with
 `he_2p_sub_fast`; (2) the open gap of items 8, 10 and 11, now in W and no ladder's (appendix C's −1/(5r) term on a model state,
 and Φ's part from W's steps in ω); (3) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.
+
+## 73. Run 60: the subtracted form's rows −R_N(k)/10 of P_L3 for 2³P at k > 0, the six channels together, with the ³Pᵒ own level and the ³S channel's 2³S pole deflated; checked against the stored k = 0 readings, the large-k expansion and the direct form (blind; trials, no integral over k, no QED number)
+
+Run 60 is blind to the lead (section 0). Code: new `he_2p_sub_rows.py`. Output: new `he_2p_sub_rows_output.txt`. Test:
+new `tests/test_w3c_2p_sub_rows.py` (2 tests, 1 slow; 104 s in full beside other jobs, the fast one 13 s). Every helium
+number below is on a finite basis and is an estimate; nothing was integrated over k. The bases are trial bases (ω 2 and
+3), not a rule's.
+
+**1. Why** (section 72's Next (1)). Rule HE2P-E3 will integrate kR(k)/10 over k, as rule HE-E3 did for 2³S (section 31).
+Until now the subtracted form of 2³P was read only at k = 0 (the plateau) and in its large-k limit A₃,N (sections 67 to
+72).
+
+**2. What.** Q_N(k) = −R_N(k)/10 = Σ_L c_L uᵀ(H − (E − k)S)⁻¹v/N over the six channels: c_L = (3/10)w_L and u = v = σx in
+³Fᵒ, ³Dᵒ, ³Pᵒ; c_L = −w_L/5, u = ηx, v = ζx in ³S, ³Pᵉ, ³Dᵉ. These are the formulas of `he_2p_sub_fast.readings` and
+`even_readings` at k = 0, on the same bases (`t_chan`, `chan_for`), built by `he_2p_sub_fast`. Two levels give poles at
+k > 0, each split off as A_L/(k_L − k) plus a smooth rest, as `he_2p_pl3.TChannels` and `he_2p_w.WChannels` do for the
+direct form: ³Pᵒ's own level (k_p = E − E_z) and the ³S channel's 2³S level (k_s). On a basis kR_N/10 = A₃,N + C_N/k +
+O(1/k²), C_N = Σ_L c_L uᵀS⁻¹(H − ES)S⁻¹v/N. (R6) ties the rows to the direct form through appendix C's exact G₃ (section
+64): for an exact state P_L3(k) = G₃k + F₃ − Q(k), so P_N^dir(k) + Q_N(k) − G₃k should stay flat where both forms have
+converged.
+
+**3. Checks** (`python he_2p_sub_rows.py OMEGA [KAPPA ...]`; functions per channel ³Fᵒ, ³Dᵒ, ³Pᵒ; ³S, ³Pᵉ, ³Dᵉ):
+
+| case | functions | (R1) k = 0 and A₃,N parts against the stored readings | (R2) deflated − plain | (R3) residue − plain solves at k_L ∓ 10⁻⁸k_L (³S; ³Pᵒ) | (R4) k(kR_N/10 − A₃,N) − C_N at k = 10¹², 10¹⁴, 10¹⁶ | (R5) ³S ratios |
+|---|---|---|---|---|---|---|
+| ω 2, none | 60, 30, 105; 48, 17, 33 | all within the printed radii (max 1.9 × 10⁻¹², 4.9 × 10⁻¹¹) | ≤ 1.7 × 10⁻⁸⁹ | 6.0 × 10⁻²¹; 9.6 × 10⁻²⁶ | −1.208 × 10⁻⁹, −1.208 × 10⁻¹¹, −1.208 × 10⁻¹³ (C_N 124.198) | 1.000 004, 0.996 63 |
+| ω 2, std5 | 156, 78, 201; 96, 65, 177 | all within (1.6 × 10⁻¹², 3.9 × 10⁻¹⁰) | ≤ 2.6 × 10⁻⁸⁸ | 6.0 × 10⁻²¹; 9.5 × 10⁻²⁶ | −0.8716, −0.008 716, −8.716 × 10⁻⁵ (C_N 576 544.887) | 1.000 005, 0.999 13 |
+| ω 3, std5 | 312, 156, 360; 174, 129, 355 | all within (6.3 × 10⁻¹³, 2.8 × 10⁻¹⁰) | ≤ 2.4 × 10⁻⁸⁸ | 6.2 × 10⁻²¹; 7.4 × 10⁻²⁸ | −2.676, −0.026 76, −2.676 × 10⁻⁴ (C_N 752 331.53) | 1.000 000 7, 1.000 051 |
+| ω 3, std5 + 10240 | 344, 172, 392; 190, 145, 403 | odd channels within (3.9 × 10⁻¹², 4.8 × 10⁻¹¹); no stored even readings | ≤ 7.6 × 10⁻⁸⁸ | 6.2 × 10⁻²¹; 7.4 × 10⁻²⁸ | +36.26, +0.3628, +0.003 628 (C_N 1 740 200.05) | 1.000 000 7, 1.000 051 |
+| ω 3, std5 + 10240 + 40960 | 376, 188, 424; 206, 161, 451 | no stored readings | ≤ 9.3 × 10⁻⁸⁸ | 6.2 × 10⁻²¹; 7.4 × 10⁻²⁸ | +3.969 × 10⁴, +397.9, +3.979 (C_N −7 905 873.09) | 1.000 000 7, 1.000 051 |
+
+- (R4)'s gap falls by exactly 100 for each factor 100 in k, as an O(1/k) remainder must; C_N grows with the top rung
+  (the basis's spectrum ends higher), so the rows reach A₃,N + C_N/k only far beyond k = 10⁶.
+- (R5): z^T η/(k_s z^T b_w) and z^T ζ/(k_s z^T b_vel) are 1 to 10⁻³ or better, so the subtracted form's 2³S residue is
+  k_s² times the direct form's, as it must be for an exact level. In ³Pᵒ the same ratio is −18, −191 and 247: both factors
+  are tiny there (for an exact state ⟨Φ|T⁺Φ⟩ = 0) and z is not exact, so the ratio means nothing; the residue itself,
+  A_p = −1.2 × 10⁻¹³, −1.3 × 10⁻¹¹ and −3.2 × 10⁻¹⁵, is negligible.
+- **A slip, caught by (R4).** The first version formed N = 6s outside the 384-bit context, at FLINT's default 53 bits,
+  so N carried a relative radius of about 10⁻¹⁶ and (R4)'s cancellation lost every digit (a radius of 70 at k = 10¹⁶).
+  I first blamed the solver's radius on E; E and x have radius 0 (checked at ω 2, 3 and 6). Fixed before any output was
+  kept; the stored readings (sections 69 to 72) form N inside the context and are not affected. Run 55's lesson again.
+
+**4. Poles** (estimates): k_s = 0.042 132 1 (ω 2), 0.042 071 1 (ω 3), A_S = 2.0637 × 10⁻⁴ (ω 2, std5) and 2.0445 × 10⁻⁴
+(ω 3); k_p = 6.69 × 10⁻⁵ and 5.90 × 10⁻⁶. The pole terms give 0.004 90 (ω 2, std5) and 0.004 86 (ω 3) of Q_N(0); at
+k = 1/10 they are −0.003 5.
+
+**5. Rows** (kR_N/10, estimates; at k = 0 the plateau −R_N/10; A₃,N the basis's limit):
+
+| k | ω 2, std5 | ω 3, std5 | ω 3, std5 + 10240 | ω 3: the extra rung's change |
+|---|---|---|---|---|
+| 0 (−R_N/10) | 2.090 181 677 | 2.075 935 815 | 2.075 935 776 | −4.0 × 10⁻⁸ |
+| 1/10 | −0.207 804 132 | −0.206 419 830 | −0.206 419 826 | +4.1 × 10⁻⁹ |
+| 1 | −1.929 976 076 | −1.918 134 757 | −1.918 134 727 | +3.0 × 10⁻⁸ |
+| 10 | −11.021 891 56 | −10.995 599 06 | −10.995 599 32 | −2.6 × 10⁻⁷ |
+| 100 | −26.623 967 35 | −26.780 645 29 | −26.780 649 57 | −4.3 × 10⁻⁶ |
+| 10³ | −38.061 971 90 | −38.507 573 43 | −38.507 651 17 | −7.8 × 10⁻⁵ |
+| 10⁴ | −43.498 659 55 | −44.073 399 23 | −44.073 762 65 | −3.6 × 10⁻⁴ |
+| 10⁵ | −45.564 960 52 | −46.191 872 02 | −46.193 073 10 | −1.2 × 10⁻³ |
+| 10⁶ | −46.270 204 46 | −46.916 686 13 | −46.920 331 59 | −3.6 × 10⁻³ |
+| A₃,N | −46.538 548 81 | −47.203 292 91 | −47.246 289 54 | −0.043 |
+
+- **The rows approach A₃,N like 1/√k**: (A₃,N − kR_N/10)√k is −268, −304, −308 and −268 at k = 10³ to 10⁶ (ω 2) and
+  −275, −313, −320 and −287 (ω 3), so kR_N/10 ≈ A₃,N + 300/√k there, the shape of the exact function's B₃/√k, bending
+  away near 10⁶ where the basis's spectrum ends. At k = 10⁶ the rows are still 0.27 and 0.29 above A₃,N (2³S: 0.35 at
+  2²⁰, section 28). So, as for 2³S, the rule needs the large-k form beyond a cutoff K and ψ's own A₃ to D₃ there.
+- **ω 2 → 3** moves the rows by at most 0.026 up to k = 10 and by −0.57 to −0.65 from 10⁴ on, mostly A₃,N's change
+  (−0.66; section 69's ³Pᵒ step from −7.24 to −8.19).
+- **The top rung matters more than for 2³S.** Adding 10240 to std5 moves kR_N/10 by −7.8 × 10⁻⁵ at k = 10³ and −3.6 × 10⁻⁴
+  at 10⁴, growing roughly like √k (by 4.7, 3.3 and 3.0 per decade); in Q_N itself the change is below 8 × 10⁻⁸ at every k.
+  For 2³S the reach moved the rows by under 10⁻⁵ up to 16 384 (sections 28, 29 and 31; rule HE-E3's `densex` reached
+  20 480). So rule HE2P-E3 needs a ladder past 2560 and a reach term in its u, from rows with and without the top rung.
+- **The next rung's step is about a sixth of this one's** (ω 3, 40960 added to std5 + 10240, after the first push): kR_N/10
+  moves by −1.25 × 10⁻⁵ at k = 10³, −6.1 × 10⁻⁵ at 10⁴, −1.9 × 10⁻⁴ at 10⁵ and −5.5 × 10⁻⁴ at 10⁶, ratios 0.16, 0.17, 0.16
+  and 0.15 to the 10240 rung's steps (0.27 at k ≤ 1, where the steps are 10⁻⁸ or less); A₃,N moves by −0.0127 (ratio
+  0.29, near section 69's quarter rule). If the ratio holds, what a ladder to 40960 still misses at k = 10⁴ is about
+  1.2 × 10⁻⁵ (a geometric estimate, not a bound). kR_N/10 there: −38.507 663 64 (10³), −44.073 823 29 (10⁴),
+  −46.193 266 66 (10⁵), −46.920 883 14 (10⁶), A₃,N −47.258 968 29.
+
+**6. (R6): the direct form against these rows** (`python he_2p_sub_rows.py plateau OMEGA [KAPPA ...]`; P_N^dir from
+`he_2p_pl3.PL3`, the plain velocity sources b with its own deflations; G₃ exact on Φ, −0.066 935 798 (ω 2) and
+−0.062 979 925 (ω 3); estimates):
+
+| k | ω 2, none | ω 2, std5 | ω 3, std5 |
+|---|---|---|---|
+| 0 | 1.916 109 602 | 2.090 181 677 | 2.075 935 815 |
+| 1/100 | 1.915 971 318 | 2.090 185 087 | 2.075 935 390 |
+| 1/10 | 1.914 767 482 | 2.090 189 865 | 2.075 934 637 |
+| 1 | 1.900 640 523 | 2.090 257 816 | 2.075 937 808 |
+| 10 | 1.848 047 004 | 2.092 665 961 | 2.075 974 667 |
+| appendix C's F₃ on Φ | 2.080 002 246 | 2.080 002 246 | 2.079 860 388 |
+
+- With the ladder the two forms meet: P_N^dir + Q_N − G₃k stays at its k = 0 value to 8 × 10⁻⁶ up to k = 1/10 (ω 2) and
+  to 1.2 × 10⁻⁶ up to 1/10 and 2.0 × 10⁻⁶ at k = 1 (ω 3); at k = 10 it moves by 2.5 × 10⁻³ and 3.9 × 10⁻⁵, the direct
+  form's basis error (section 66). Without the ladder it drifts by 0.07 by k = 10. So the new rows' k-dependence agrees
+  with independent code (different sources, its own deflations) where both are converged.
+- The flat value is section 70's plateau (T + W at k = 0); its gap to appendix C's F₃ on Φ (+0.010 at ω 2, −0.0039 at
+  ω 3) is section 72's open question, which shrinks with Φ.
+
+**7. Cost.** Beside four other jobs: ω 2 with std5 196 s, ω 3 with std5 604 s and with 10240 660 s (with 40960, alone,
+499 s), each for 16 plain
+solves per channel and 11 deflated ones in ³Pᵒ and ³S (384 bits). At ω 6 and 7 one such solve of 1 000 to 1 500
+functions takes minutes (section 72 item 9), so a rule's 36 nodes need one eigen-decomposition (or factorization) per
+channel, checked against this module's rows.
+
+**Next, for a blind run, before rule HE2P-E3:** (1) the rows by a pseudostate sum (one generalized eigen-decomposition
+per channel), checked against this module's rows at ω 2 and 3, then rows at ω 6 and 7 with a ladder past 2560; (2) the
+reach term for the rule's u, from rows with and without the top rung (item 5: a ladder to 40960 looks enough at k ≤ 10⁴); (3) appendix
+C's A₃ to D₃ for 2³P and ψ's own A₃, for the tail beyond K; (4) the 2³S pole in the k integral of E_L3 (section 48's
+prescription, carried over); (5) section 72's open gap; trials; then the rule, its rows and one application.
