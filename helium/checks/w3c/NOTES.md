@@ -1932,6 +1932,49 @@ later runs may read it. The rule of run 4 stands, and run 56's: run the prefligh
 `GITHUB_STEP_SUMMARY` unset. And never `tail` the journal: runs 61 and 62 did, and it showed only W3c's own entries
 because they were the newest.
 
+### Run 63 (2026-12-25, start 19:08 UTC): the slip of runs 5 to 62, nothing of the lead's seen
+
+Run 63 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 62. It printed only W3c's own record: the
+   commits of W3c's run 62 and the log lines of runs 61 and 62 (the session's start-up context listed the same five),
+   and the repository's top-level names.
+2. `wc -l` of the journal, the task list, `CLAIMS.md`, `DEVIATIONS.md` and `README.md`, and the last eight lines of
+   `grep -n '^## ' JOURNAL.md`, the heading list the blind rule allows. All eight were W3c's (runs 55 to 62). Then
+   that line range of the journal, W3c's run 57 to 62 entries only. No `tail` of the journal itself.
+3. W3c's folder (its first 100 names, then the rest), this file's line count and its headings, and
+   `print_entry.py`'s first 40 lines.
+
+Then `print_entry.py W3c`: its first 20 000 characters (W3c's status line), then the whole entry saved to `/tmp` and
+read by line and character range (each line's first 300 characters, lines 3 to 7 cut at 6 000 characters, the notes
+line's last 3 500). From there on the rule was kept. Also seen, all allowed:
+- This file: section 0's run 62 record, sections 75 and 31 in full, section 30's first 30 lines, and lines 7 020 to
+  7 040 (section 70) and a `grep` of it for `u_dens`.
+- W3c's own code: `he_2p_a3_fit.py` (all), `he_pl3_tail.py` (lines 1 to 110), `he_2p_sub_rows.py`'s definitions,
+  `he_a3_own.py`'s docstring and definitions, `he_el3.py` (lines 1 to 40, 92 to 165 and 251 to 300), the stored values
+  of `he_2p_own_d_shared.json`, `tests/test_w3c_2p_a3_fit.py`.
+- W3c's own outputs: the headers of `he_2p_sub_rows_output.txt` and its lines 284 to 330, 357 to 440 and 465 to 490;
+  lines 1 to 12 and 120 to 145 of `he_2p_a3_fit_output.txt`; the end of `he_a3_own_output.txt`; the names in
+  `he_el3_rows/`.
+- Other files: `tools/test_shards.py` (lines 1 to 40); `nproc`, `free`, `ps` and `date`, and this run's own outputs in
+  `/tmp`. After the edits: `git diff --stat`, `git status --short`, the head of `git diff JOURNAL.md` (three context
+  lines of W3c's run 62 entry), and `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY`
+  unset (only its `run`, `task` and `role` lines printed: W3c, checker). W3c's status and notes lines were changed by a
+  script that printed only which lines changed and the first 300 characters of the new status line; the journal entry
+  was appended by a script that checked the file's last heading without printing the file.
+
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, and the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests ran in two shards from `tools/test_shards.py`, with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 142 and 142, and their count of
+`test_w3_`, 0, were printed). Only their progress lines and summaries were read.
+
+**Decision for run 63.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 62: nothing of the lead's
+was seen. It measured the density step on ω 5, the ω steps on R2, B₃ fitted on ω 4 and 5, and the estimator's
+response to errors in A₃ and B₃ (section 76). Its transcript holds no number of the lead's, so later runs may read it.
+The rule of run 4 stands, and run 56's: run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset. Read
+the journal's end only through the heading list, as this run did.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -7759,3 +7802,129 @@ std5 + 10240 + 40960 (594, 297, 636; 310, 249, 694 functions), and ratio 2, r2b 
 
 Then the rule. Dense ladders at ω 6 and 7 hold about 1 600 to 2 400 functions per channel, which may need the bigger
 machine (a `needs-spark` task for the rule's rows), or a density correction measured on small Φ.
+
+## 76. Run 63: the ladder's density step on ω 5 and 6, the ω steps on the ratio-2 ladder, B₃ fitted on ω 4 and 5 against appendix C's B₃ times 1 + ρ, and how rule HE-E3's estimator answers an error in A₃ or B₃ (blind; no integral of 2³P rows over k, no QED number)
+
+Run 63 is blind to the lead (section 0). Code: `he_2p_a3_fit.py` gains `stored` (it reads the row blocks of its own
+output and the fastrows blocks of `he_2p_sub_rows_output.txt`), `density`, `b3_free` and `a3_shift`.
+`python he_2p_a3_fit.py density` and `… a3shift` print the tables below. Their output and the new rows are appended to
+`he_2p_a3_fit_output.txt`. Tests: `tests/test_w3c_2p_a3_fit.py`, now 7 tests, all fast (under 2 s). Names used below,
+all with κ up to 40 960: R4 = std5 + 10240 + 40960 (ratio 4), R2 = r2b + 5120 … 40960 (ratio 2), HALF = R2 +
+15·2ʲ up to 30720 (ratio √2). New rows (fast route, `he_2p_a3_fit.rows`, called from a script in /tmp; up to five jobs
+on 4 cores):
+- ω 5 on R4 and on R2, at the five k of run 62 (W5 = 256, 1 024, 4 096, 16 384, 65 536). Bases: 848, 424, 872; 426,
+  346, 958 functions on R4 (built in 802 s, about 50 s per k), and 1 232, 616, 1 256; 618, 538, 1 534 on R2 (1 368 s,
+  61 to 98 s per k).
+- ω 6 on R2 at k = 1 000, 4 096 and 10 000: 1 624, 812, 1 615; 795, 694, 1 966 functions, built in 1 947 s, 118 to
+  132 s per k. These k meet section 74's ω 6 rows on R4 (1 000 and 10⁴) and the ω 5 rows on R2 (4 096).
+- ω 4 on R2 at the 19 k of the fits (`python he_2p_a3_fit.py 4 R2`). Its A₃,N and rows at W5 equal run 62's stored ones
+  to every printed digit.
+No helium row was integrated over k. Every helium number is on a finite basis and is an estimate.
+
+**1. The tables by code.** Run 62 formed its density tables with one-off scripts. `density()` now forms them from the
+stored rows and gives section 75's items 4, 5 and 7 to every printed digit (the test checks this). One number of item
+4 needs a label: its A₃,N step, −0.080 5, is R2 against R4 + 163840, as the table's row says, so it includes the reach
+step 40960 → 163840 (−0.004 8 in A₃,N). With the same reach (R4's A₃,N from section 74's fastrows block) the step is
+−0.085 2, and the ratio ω 4/ω 3 for A₃,N is 0.80, in line with the rows' 0.77 to 0.82 at k ≥ 4 096. In the rows at
+k ≤ 65 536 the reach part is under 3 × 10⁻⁵.
+
+**2. The density step on ω 5** (Next (1) of section 75):
+
+| k | 256 | 1 024 | 4 096 | 16 384 | 65 536 | A₃,N |
+|---|---|---|---|---|---|---|
+| ω 3: R2 − R4 | −0.024 2 | −0.038 3 | −0.052 4 | −0.062 2 | −0.068 2 | −0.085 2 |
+| ω 4: R2 − R4 | −0.012 5 | −0.023 8 | −0.040 1 | −0.049 4 | −0.056 0 | −0.068 4 |
+| ω 5: R2 − R4 | −0.009 9 | −0.019 7 | −0.034 9 | −0.044 0 | −0.050 5 | −0.061 8 |
+| ratio ω 4/ω 3 | 0.52 | 0.62 | 0.77 | 0.80 | 0.82 | 0.80 |
+| ratio ω 5/ω 4 | 0.79 | 0.83 | 0.87 | 0.89 | 0.90 | 0.90 |
+
+- **The density step shrinks with ω, but slowly, and more slowly at each step.** At k ≥ 4 096 the ratio per ω step went
+  from about 0.8 to about 0.9. If it stayed at 0.9, R2 − R4 at ω 7 would still be about −0.036 at k = 16 384 and
+  −0.05 in A₃,N. That is an extrapolation, not a measurement. Its growth with k is the same on all three Φ: about a
+  factor 4 from k = 256 to 65 536.
+- So rows on ratio-4 ladders (std5, R4) stay unusable for rule HE2P-E3 above k ≈ 10² on every Φ the rule can afford.
+  Section 74's ω 6 and 7 rows and section 75's ω 8 rows carry several × 10⁻² there. That confirms section 75 item 4's
+  conclusion on the larger Φ. The rule needs ratio-2 rows at least.
+
+**3. The ω steps.** A₃,N on R4 is −47.258 97, −47.398 00, −47.379 68 and −47.397 99 at ω 3, 4, 5 and 6. So on R4 the ω
+steps are −0.139, +0.018 and −0.018: they alternate, and ω 4 and ω 6 agree to 6 × 10⁻⁶. On R2:
+
+| k | 256 | 1 024 | 4 096 | 16 384 | 65 536 | A₃,N |
+|---|---|---|---|---|---|---|
+| R2: ω 3 → 4 | −0.065 8 | −0.087 6 | −0.103 4 | −0.113 2 | −0.118 7 | −0.122 3 |
+| R2: ω 4 → 5 | +0.010 6 | +0.015 0 | +0.018 6 | +0.021 0 | +0.022 4 | +0.025 0 |
+| R2: ω 5 → 6 | | | −0.010 3 | | | −0.013 6 |
+
+- On R2 the ω steps also change sign each time. In A₃,N they shrink by factors 0.20 and 0.54 (at k = 4 096 by 0.18 and
+  0.55). The first two grow with k (by factors 1.8 and 2.1 from k = 256 to 65 536). So they are not a constant offset
+  that rule HE-E3's δ₀ would absorb, and u_ω will need the rows of the two largest Φ on dense ladders.
+- Φ's cusp ratio ρ also alternates in sign with ω (−1.7 × 10⁻³, +5.5 × 10⁻⁴, −2.1 × 10⁻⁴, +7.4 × 10⁻⁵, −3.9 × 10⁻⁵ at ω
+  3 to 7; `he_2p_own_d_shared.json`). But B₃ρ/√k (item 5) falls with k, while these steps grow with k. So ρ is not what
+  drives them.
+
+**4. The density step on ω 6**, the rule's own Φ (R4 rows from section 74's fastrows block):
+
+| | k = 1 000 | k = 10 000 | A₃,N |
+|---|---|---|---|
+| ω 6: R2 − R4 | −0.016 1 | −0.037 3 | −0.057 1 |
+| ratio ω 6/ω 5 | about 0.83 | about 0.92 | 0.92 |
+
+- The ratios at k = 10³ and 10⁴ use ω 5's step interpolated linearly in ln k between its rows (−0.019 4 and −0.040 8),
+  an estimate. In A₃,N the ratio per ω step has been 0.80, 0.90 and 0.92. At large k it creeps towards 1, so the
+  density step declines slowly, not geometrically.
+- **So on the rule's own Φ the ratio-4 rows miss by 0.016 to 0.037 at k = 10³ to 10⁴**, and by 0.057 in A₃,N. Rule
+  HE2P-E3's rows must be on R2 or denser ladders at every Φ it uses.
+- The job ran 2 329 s beside up to four other jobs. That is past the sandbox's 30-minute guideline (its CPU time was
+  about 38 minutes). R2 on ω 7 and HALF on ω 6 are larger still.
+
+**5. B₃ fitted on the rows, against appendix C's B₃ times 1 + ρ** (`b3_free`: A₃, B₃, D₃, E and F solved on the five
+k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
+
+| Φ, ladder | B₃ free | / printed − 1 | / (1 + ρ) printed − 1 | ρ |
+|---|---|---|---|---|
+| ω 3, R2 | 356.542 0 | −3.56 × 10⁻³ | −1.86 × 10⁻³ | −1.70 × 10⁻³ |
+| ω 3, HALF | 356.536 6 | −3.57 × 10⁻³ | −1.88 × 10⁻³ | |
+| ω 4, R2 | 358.190 0 | +5.74 × 10⁻⁴ | +2.3 × 10⁻⁵ | +5.50 × 10⁻⁴ |
+| ω 5, R2 | 357.760 0 | −5.01 × 10⁻⁴ | −2.87 × 10⁻⁴ | −2.14 × 10⁻⁴ |
+| ω 4, R4 / ω 5, R4 | 355.31 / 354.85 | | −8.0 / −8.4 × 10⁻³ | |
+
+- On ω 4 the 19 k allow section 75's window fits (output appended). With B₃ and C₃ of Φ fixed, A₃ is −47.468 25 to
+  −47.468 37 on every window from k = 1 024 on, and D₃ 1 130 to 1 138: steadier than on ω 3 (section 75 item 3). That
+  A₃ lies 0.001 8 to 0.001 9 below A₃,N, as the T part's bound allows (on ω 3 it lay above). With B₃ free, B₃ drifts
+  with the window from 358.050 to 358.221, −3.7 × 10⁻⁴ to +1.1 × 10⁻⁴ from Φ's own 358.182.
+- **So the fits resolve B₃ only to about 5 × 10⁻⁴** (relative): that is the window-to-window spread on ω 3 (356.36 to
+  356.59) and on ω 4. The five spread nodes of W5 give a value inside that spread on both. HALF gives R2's B₃ to
+  1.5 × 10⁻⁵ on ω 3, so the density beyond R2 does not move it.
+- On R2, B₃ free − printed B₃ is −1.27, +0.205 and −0.179 at ω 3, 4 and 5, and B₃ρ is −0.609, +0.197 and −0.077.
+  Within the fits' resolution the rows follow appendix C's B₃ times 1 + ρ on ω 4 and 5 (+2 × 10⁻⁵ and −2.9 × 10⁻⁴).
+  On ω 3 they do not (−1.9 × 10⁻³). The law was found for P_L2 (section 53). For P_L3 these fits test it only at the
+  10⁻³ level, far from what the rule needs (item 6).
+- On R4 the fits miss by about −0.8 %: the ratio-4 rows do not follow the large-k form (section 75 item 3).
+
+**6. How the estimator answers an error in A₃ or B₃** (`a3_shift`; rule HE-E3's own `he_el3.estimate` on its stored
+2³S rows o6w7 with its own constants; only differences of I₃ are printed, and no value of E_L3 is formed).
+- Shift A₃ by ΔA = ±0.01 or ±0.1. Then δ₀ moves by exactly −ΔA (to 10⁻⁴⁰), T does not move (10⁻³⁸), and I₃ moves by
+  exactly −ΔA (to 4 × 10⁻²⁰). The fit's offset column k^1.5 takes −ΔA k^1.5 whole. So the offset removal
+  −δ₀(K − 1) gives back what Q₁₂ lost, and only [0, 1] keeps the shift. The panel weights integrate a constant to 10⁻¹⁸.
+- Shift B₃ by the same relative amount instead (ΔB = −0.075 for ΔA = +0.01). Then I₃ moves by +22.96, so
+  dI₃/dB₃ ≈ −304: the term −ΔB k in y is not a column of the fit.
+- **For rule HE2P-E3 with this estimator:**
+  - Φ's own A₃ matters for the value only through ΔA itself, about 0.2ΔA in E_L3. Section 75's Next (2), Φ's own A₃
+    by a direct route, is not needed for that. It still matters for u_onset = 300|δ₀|, which an error ΔA inflates by
+    300|ΔA|, and for a guard on δ₀'s sign.
+  - B₃ must be Φ's own to about 10⁻⁵ (relative): an error ε moves I₃ by about −304 × 358 ε, so 10⁻⁵ gives about 1.1
+    in I₃ and 0.23 in E_L3 (times 2/3π). Item 5's fits resolve B₃ to 5 × 10⁻⁴ only, worth about 50 in I₃. So the
+    rule cannot rest on fitted values, nor on B₃(1 + ρ), which they test only to 10⁻³. It needs Φ's own B₃ (and D₃:
+    a D₃ error adds −ΔD√k to y, also not a column) from the finite-part pairing of section 30, the 2³P analog of
+    `he_d3_own.py`. That route gives A₃, B₃, C₃ and D₃ of Φ together, as it did for 2³S.
+
+**Next, for a blind run, before rule HE2P-E3:**
+1. Φ's own A₃, B₃, C₃ and D₃ for 2³P by the finite-part pairing (section 30's route; the channel functions a_X,
+   (H − E)a_X, a_Y, (H − E)a_Y and a_v of 2³P as exact function dicts). Check it against the fits of item 5 and section
+   75 item 3, and against appendix C's B₃ on the exact non-interacting 1s2p state, as section 71 did for F₃.
+2. The rule's cost. ω 6 on R2 took 1 947 s to build and about 2 minutes per k beside other jobs (item 4), so a rule's
+   36 nodes on it take about 1.5 hours. R2 on ω 7, and HALF on ω 6 (about 2 600 to 3 400 functions per channel),
+   cost more. So when the rule is written, its rows at ω 6 and 7 go to a `needs-spark` task, unless a cheaper design
+   is found (for example R2 rows with HALF − R2 measured on a smaller Φ, if item 3 allows it).
+3. HALF − R2 on ω 4 or 5: does the √2 step shrink with ω like the ratio-2 step?
+4. D₃ and the tail form beyond K, calibrated as in section 58.

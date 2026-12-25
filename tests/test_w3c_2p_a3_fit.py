@@ -52,3 +52,72 @@ def test_stored_output_has_both_ladders():
     # every window's A3 (B3, C3 of Phi) is a number near -47.3
     a3 = [mp.mpf(m) for m in re.findall(r"^  \[[0-9, ]+\]\s+(-4[67]\.[0-9]+)\s", text, flags=re.M)]
     assert len(a3) >= 2 * 8 and all(-47.6 < x < -47.1 for x in a3)
+
+
+def test_stored_parser_merges_blocks_and_catches_disagreement(tmp_path):
+    """Run 63: stored() reads both files' row blocks, merges one (omega, ladder) and refuses a disagreement."""
+    mp.mp.dps = 40
+    a = tmp_path / "a.txt"
+    b = tmp_path / "b.txt"
+    a.write_text("== he_2p_a3_fit.rows(5, 5 10 40, ks = 256, 1024)\n"
+                 "  bases Fo 1, Do 1; A3_N = [-47.25 +/- 1e-11]; built in 1 s\n"
+                 "  k = 256: k R_N/10 = -32.5 (1 s)\n  k = 1024: k R_N/10 = -38.75 (1 s)\n"
+                 "== python he_2p_a3_fit.py density\n  k = 4096: k R_N/10 = -1 (1 s)\n", encoding="utf-8")
+    b.write_text("== python he_2p_sub_rows.py fastrows 5 5 10 40 (fprec 384)\n"
+                 "  Fo (1 functions; built in 1 s): A3_N part [-19.0 +/- 1e-12] (est 0)\n"
+                 "  A3_N = [-47.25 +/- 2e-11] (T parts [-41.0 +/- 1e-9]); built in 1 s\n"
+                 "  k = 0: -R_N/10 = [2.0 +/- 1e-15] (T [3.0 +/- 1e-15]); k R_N/10 = 0; max est 1e-100\n"
+                 "  k = 1/10: -R_N/10 = [2.0 +/- 1e-15]; k R_N/10 = [-0.2 +/- 1e-15]; max est 1e-100\n"
+                 "  k = 1000: -R_N/10 = [0.0386 +/- 1e-17] (T [0.03 +/- 1e-14]); k R_N/10 = [-38.6 +/- 3e-11]; max\n",
+                 encoding="utf-8")
+    st = F.stored((str(a), str(b)))
+    assert list(st) == [(5, ("5", "10", "40"))]
+    assert st[(5, ("5", "10", "40"))] == {"A3N": mp.mpf("-47.25"), 256: mp.mpf("-32.5"), 1024: mp.mpf("-38.75"),
+                                          1000: mp.mpf("-38.6")}
+    b.write_text("== python he_2p_sub_rows.py fastrows 5 5 10 40 (fprec 384)\n  A3_N = [-47.26 +/- 2e-11] (T\n",
+                 encoding="utf-8")
+    try:
+        F.stored((str(a), str(b)))
+        assert False, "a disagreement must raise"
+    except ValueError:
+        pass
+
+
+def test_density_table_reproduces_section_75():
+    """Run 63: density() on the stored rows gives section 75's items 4, 5 and 7 (and section 76's same-reach A3_N)."""
+    mp.mp.dps = 40
+    res = F.density(show=False)
+    s3, s4 = res["r2r4"][3], res["r2r4"][4]
+    for k, v in {256: "-0.0242", 1024: "-0.0383", 4096: "-0.0524", 16384: "-0.0622", 65536: "-0.0682",
+                 1048576: "-0.0719"}.items():
+        assert abs(s3[k] - mp.mpf(v)) < mp.mpf("6e-5") and res["mark"][(3, k)] == "+"
+    assert abs(s3["A3N"] - mp.mpf("-0.085212")) < mp.mpf("1e-6") and (3, "A3N") not in res["mark"]
+    for k, v in {256: "-0.0125", 1024: "-0.0238", 4096: "-0.0401", 16384: "-0.0494", 65536: "-0.0560",
+                 "A3N": "-0.0684"}.items():
+        assert abs(s4[k] - mp.mpf(v)) < mp.mpf("6e-5")
+    for k, v in {256: "0.52", 1024: "0.62", 4096: "0.77", 16384: "0.80", 65536: "0.82"}.items():
+        assert abs(res["ratio"][4][k] - mp.mpf(v)) < mp.mpf("6e-3")
+    h3 = res["halfr2"][3]
+    assert abs(h3[256] - mp.mpf("-2.39e-4")) < mp.mpf("6e-7") and abs(h3["A3N"] - mp.mpf("-0.002044")) < mp.mpf("1e-6")
+
+
+def test_a3_error_is_absorbed_by_the_offset_but_b3_error_is_not():
+    """Run 63: on rule HE-E3's stored 2³S rows, an error dA in A3 moves delta0 by -dA and I3 by exactly -dA (the
+    panels' weights integrate constants to 1e-18), and leaves T; the same relative error in B3 moves I3 by far more."""
+    mp.mp.dps = 40
+    for dA, dI, dd0, dT, dIB in F.a3_shift(("1e-2", "-1e-1"), show=False):
+        assert abs(dI + dA) < mp.mpf("1e-15") * abs(dA)
+        assert abs(dd0 + dA) < mp.mpf("1e-30") and abs(dT) < mp.mpf("1e-30")
+        assert abs(dIB) > 1000 * abs(dA)
+
+
+def test_b3_free_on_five_spread_nodes():
+    """Run 63: B3 fitted on the five k of W5. On omega 3's R2 rows it matches section 75's window fits (356.36 to
+    356.59); on omega 4's R2 rows it meets appendix C's B3 times 1 + rho to 1e-4; ratio-4 rows miss by over 0.5 %."""
+    mp.mp.dps = 40
+    out = F.b3_free(show=False)
+    b3, _, own3, _ = out[(3, F.R2)]
+    assert 356.3 < b3 < 356.6 and -0.0020 < own3 < -0.0017
+    assert abs(out[(3, F.HALF)][0] - b3) < mp.mpf("0.01")
+    assert abs(out[(4, F.R2)][2]) < mp.mpf("1e-4")
+    assert out[(4, F.R4)][2] < -0.005

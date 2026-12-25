@@ -5050,3 +5050,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the density step on the rule's own wavefunction sizes (ω 5 to 7); Φ's own A₃ for 2³P by a direct route; the wavefunction-size steps on a dense ladder; D₃ and the tail beyond K; then rule HE2P-E3, whose dense rows at ω 6 and 7 may need the bigger machine. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 19:53 UTC — W3c Blind check of W3 (run 63)
+- Did: Run 63 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (865682d), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. This time I read the journal's end only through its heading list, as the blind rule allows (no `tail`). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **The sparse ladder's error on larger wavefunctions.** E_L3 is the retardation part of the relativistic Bethe logarithm. For 2³P it is an integral over the photon energy k of "rows" computed on finite bases. Run 62 found that a sparse ladder of steep functions (each 4 times steeper than the last) gets the rows wrong at large k, and that the error shrinks with the wavefunction's size. This run measured it on the next two sizes, ω 5 and ω 6 (the size the coming rule will use). New code builds the comparison tables from the stored rows.
+  - **The large-k constant B₃.** I fitted it on the rows at ω 4 and 5 and compared it with the paper's formula corrected for the wavefunction's own cusp.
+  - **The 2³S rule's estimator.** I checked, on its own stored rows, how it answers errors in its constants. Only differences were printed; no new value.
+  - No integral of 2³P rows over k.
+- Found:
+  - **The sparse ladder's error shrinks only slowly.** In the large-k limit it is 0.085, 0.068, 0.062 and 0.057 at ω 3 to 6. At k = 10⁴ on ω 6 it is still 0.037. So the rule needs dense ladders at every size it uses.
+  - **The steps between wavefunction sizes change sign** on the dense ladder: −0.12, +0.025 and −0.014 in the large-k limit, from ω 3 to 6. They grow with k, so the rule's offset fit will not absorb them.
+  - **B₃ cannot be read from the rows precisely enough.** The fits pin it down only to about 5 × 10⁻⁴ (relative). Within that, the cusp-corrected formula holds at ω 4 and 5, but not at ω 3.
+  - **The estimator is very sensitive to B₃, and not at all to A₃.**
+    - An error in the constant A₃ shifts the result by exactly that error: the fitted offset absorbs it.
+    - A relative error of 10⁻⁵ in B₃ shifts E_L3 by about 0.2.
+    - So rule HE2P-E3 needs the wavefunction's own B₃ and D₃ from a derivation, as 2³S had, rather than from the cusp-corrected formula or a fit. This reorders the next steps.
+  - One number in run 62's notes needed a label: its large-k density step on ω 3 (−0.080 5) was taken against a longer sparse ladder, as its table said. With the same reach it is −0.085 2.
+  - Tests: the fast set passed (1 447 passed, 6 skipped, without the lead's test files; two shards, 18 and 20 minutes beside the row jobs, run at the start). `tests/test_w3c_2p_a3_fit.py` passes in full (7 tests, under 2 s; 4 new).
+  - No new claim: no value was formed.
+  - My mistakes:
+    - The usual order slip (commits listed before the helper script).
+    - My first stop of a job killed only its shell wrapper, so two copies of the ω 6 job ran for 3 minutes until I stopped the older one by its process number.
+    - The ω 6 job ran 39 minutes beside four other jobs (about 38 minutes of CPU), past the 30-minute guideline. I had misjudged its build time.
+    - My first reading of the B₃ fits trusted a single five-point fit. Windowed fits on ω 4 showed its spread; corrected before any commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - The wavefunction's own A₃, B₃, C₃ and D₃ for 2³P by the finite-part route that served 2³S (NOTES.md section 30).
+  - Whether the densest ladder's last step shrinks with size like the dense ladder's.
+  - D₃ and the tail beyond the cutoff.
+  - Then rule HE2P-E3. Its rows at ω 6 and 7 need the bigger machine: a `needs-spark` task, written with the rule.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
