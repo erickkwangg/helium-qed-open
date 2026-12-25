@@ -124,3 +124,10 @@ omega 5, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, bot
   Do (360 functions; matrices 12.2 s, sigma 84.5 s, 191826 singular monomials {'r2^-2': 2783, 'r^-2': 4626}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924174104139 +/- 3.02e-13], direct (3/10) w y^T (H - E S) y / N = [0.924383987155 +/- 8.09e-14], difference [0.00020988 +/- 3.02e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6694281018 +/- 4.98e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199683154432 +/- 1.59e-13]
   (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
 wall 281.22 s, max RSS 1192052 kB
+
+== python he_2p_sub.py readch 5 Po 5 10 40 160 640 2560
+omega 5, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Po (each channel printed when done)
+  Po (744 functions; matrices 84.2 s, sigma 251.0 s, 312552 singular monomials {'r^-2': 7375, 'r2^-2': 4797}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567071382074 +/- 1.06e-13], direct (3/10) w y^T (H - E S) y / N = [0.567349517462 +/- 3.01e-13], difference [0.00027814 +/- 4.62e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21496051386 +/- 3.38e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212705650018 +/- 6.01e-14]
+    own level: k_p = [5.76448e-8 +/- 3.03e-14], u^T b = [-3.42911e-5 +/- 6.93e-12], u^T sigma = [-1.31188e-9 +/- 4.74e-15], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-3.67675e-13 +/- 2.52e-20]; the reading without it [0.567071382074 +/- 4.73e-13]
+  (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
+wall 410.85 s, max RSS 1438192 kB

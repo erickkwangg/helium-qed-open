@@ -1630,6 +1630,8 @@ of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_valu
 their count of `test_w3_` (0) were printed, and then only the tests' progress lines and summaries). Every `git pull` and
 `git push` wrote its output to a file in `/tmp` that was not printed (only the exit codes were). The task-file edit was
 made by a script that changed only W3c's entry and printed only whether every other line was unchanged.
+At the end `tools/agent_preflight.py` ran once more, with both variables unset and its output saved to `/tmp`; only its
+`run`, `task` and `role` lines were printed.
 
 **Decision for run 56.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47 and 49 to 54: nothing of the lead's was seen.
 It redid section 67's σ readings on the shared 2³P states with run 55's fix (section 69). Its transcript holds no number
@@ -6519,6 +6521,7 @@ section 67 to every printed digit):
 | 4 | std5 | ³Pᵒ | 540 | 0.567 070 04 | +0.000 403 | −8.215 (new, `readch 4 Po …`) |
 | 5 | std5 | ³Fᵒ | 720 | 1.495 169 90 | +0.000 158 | −19.254 (new, end of run, `readch 5 Fo,Do …`) |
 | 5 | std5 | ³Dᵒ | 360 | 0.924 174 10 | +0.000 210 | −13.669 (new, end of run) |
+| 5 | std5 | ³Pᵒ | 744 | 0.567 071 38 | +0.000 278 | −8.215 (new, end of run, `readch 5 Po …`) |
 
 **2. Section 67 item 5's trials with the fixed σ** (ω 3, std5's rungs up to the top shown, steep functions with c ≤ 2 in
 ³Fᵒ; the last row adds a rung at 10 240, new; "step" is the change of the A₃,N T part from the row above):
@@ -6563,9 +6566,9 @@ part −19.236 [−39.941]; the second electron's order adds −0.000 17 to it.
 - **³Dᵒ's settles too**: −13.678, −13.658, −13.671, −13.669 at ω 2 to 5 (std5); −13.684 on r2b; −13.658 with c ≤ 2
   (section 67's −16.27 was the rounding's).
 - **³Pᵒ was barely affected by the rounding** ("sub" the same to 12 digits, the A₃,N T part within 1.5 × 10⁻⁸): −7.240,
-  −8.188 at ω 2 and 3 (std5), −8.210
-  on r2b, −8.215 at ω 4. From ω 3 to 4 it moves by −0.027 (from ω 2 to 3 by −0.95), so it settles in ω too. Its own
-  level's part of the k = 0 reading is −2.3 × 10⁻¹² at ω 4 (k_p 5.4 × 10⁻⁷).
+  −8.188, −8.215, −8.215 at ω 2 to 5 (std5), −8.210 on r2b. From ω 3 on it moves by −0.027 and −0.000 05 (from ω 2
+  to 3 by −0.95), so it settles in ω too. Its own level's part of the k = 0 reading is −2.3 × 10⁻¹² at ω 4 (k_p
+  5.4 × 10⁻⁷).
 - **Where the rounding mattered**: in ³Fᵒ on every steep basis, and in ³Dᵒ with c ≤ 2. The rounded "sub" was too large
   by 6 × 10⁻⁸ (ω 2 std5), 5.8 × 10⁻⁶ (ω 3 std5), 1.1 × 10⁻⁵ (r2b), 3.2 × 10⁻⁵ (c ≤ 2 to 640) and 0.505 (c ≤ 2 to
   2 560), in ³Dᵒ with c ≤ 2 by 1.0 × 10⁻⁶; the rounded A₃,N T parts too large in size by 0.16 (ω 2 std5) up to
