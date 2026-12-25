@@ -41,6 +41,8 @@ rows with a second ladder.
 Run:  python helium/checks/w3c/hyd_2p_tail.py            (output hyd_2p_tail_output.txt; about 2 minutes)
       python helium/checks/w3c/hyd_2p_tail.py cutoffs    (output hyd_2p_tail_cutoffs_output.txt; the same estimator with
       K = 10^3, 10^3.5 and 10^4, fitted on 12 Gauss-Legendre nodes in ln k on [1e2, K] as in section 58; about a minute)
+      python helium/checks/w3c/hyd_2p_tail.py pstates    (output hyd_2p_tail_pstates_output.txt; added after the first
+      push: the k^-3/2 coefficient E of the 2p and 3p tails against -(5 sqrt2/3) Z^2 <p 4pi delta p>; under a minute)
 """
 import functools
 import os
@@ -94,15 +96,15 @@ def state(name, Z):
     """Exact data of the one-electron state: E, N/4pi, and per part ('X', 'Y', 'v') the list of (l, g, w_l/4pi)."""
     Z = sp.Integer(Z)
     W = weights()
-    if name == "2p":
-        f = sp.exp(-Z * r / 2)
+    if name in ("2p", "3p"):
+        f = sp.exp(-Z * r / 2) if name == "2p" else (1 - Z * r / 6) * sp.exp(-Z * r / 3)
         fp = sp.diff(f, r)
-        E = -Z ** 2 / 8
+        E = -Z ** 2 / 8 if name == "2p" else -Z ** 2 / 18
         N = sp.integrate(f ** 2 * r ** 4, (r, 0, sp.oo)) * W["V1"]
         parts = {"X": [(1, f / 2 + r * fp / 5, W["X1"]), (3, fp / r, W["X3"])],
                  "Y": [(0, r ** 2 * (5 * f + r * fp) / 3, W["D0"]), (2, r * fp - f, W["H2"])],
                  "v": [(0, f + r * fp / 3, W["D0"]), (2, fp / r, W["H2"])]}
-        beta = Z / 2
+        beta = Z / 2 if name == "2p" else Z / 3
     elif name == "1s":
         f = sp.exp(-Z * r)
         fp = sp.diff(f, r)
@@ -160,7 +162,7 @@ def exact_constants(st):
     Z, E, beta = st["Z"], st["E"], st["beta"]
     A = 0
     D = 0
-    two_p = st["name"] == "2p"      # 1s's D3 pairing needs finite parts (hyd_s_pl3.py); its closed form is used
+    two_p = st["name"] in ("2p", "3p")      # 1s's D3 pairing needs finite parts (hyd_s_pl3.py); its closed form is used
     for l, c in ch.items():
         w = c["w"]
         if "X" in c:
@@ -174,7 +176,7 @@ def exact_constants(st):
                 hy = laurent(-a_op(sp.exp(-beta * r) * sum(q * r ** p for p, q in c["Y"].items()), l, Z, E), beta)
                 D -= 2 * w * pair(hy, c["v"], l, 2 * beta)
     A3 = sp.nsimplify(-A / (10 * st["N"]))
-    if st["name"] == "2p":
+    if two_p:
         return {"A3": A3, "B3": sp.Integer(0), "C3": sp.Integer(0), "D3": sp.nsimplify(D / (10 * st["N"]))}
     Z = st["Z"]
     return {"A3": A3, "B3": 8 * sp.sqrt(2) * Z ** 5, "C3": -8 * Z ** 6,     # hyd_el3.constants (its docstring)
@@ -182,9 +184,9 @@ def exact_constants(st):
 
 
 def p_delta_p(st):
-    """<p . 4 pi delta(r) p> on the m-averaged 2p state, sum_m |grad phi^m(0)|^2 4 pi / N, exact."""
-    f0 = sp.limit(sp.exp(-st["beta"] * r), r, 0)
-    return sp.nsimplify(3 * f0 ** 2 / st["N"])
+    """<p . 4 pi delta(r) p> on the m-averaged p state, sum_m |grad phi^m(0)|^2 4 pi / N = 3 f(0)^2/(N/4pi), exact."""
+    g = st["parts"]["v"][0][1]          # the l = 0 part of v = grad phi is f + r f'/3, which is f(0) at r = 0
+    return sp.nsimplify(3 * sp.limit(g, r, 0) ** 2 / st["N"])
 
 
 # --- rows on a ladder, by arb solves -----------------------------------------------------------------------------------
@@ -438,8 +440,35 @@ def cutoffs():
     print(f"done in {time.time() - t0:.0f} s")
 
 
+def p_states():
+    """The k^-3/2 coefficient E of y on the 2p and 3p states (Z = 2) at large k, against -(5 sqrt2/3) Z^2 <p 4pi delta p>
+    (section 79 item 2's observation): A3, D3 exact, rows on L96 and L120, EGHI fits at half decades."""
+    mp.mp.dps = 40
+    t0 = time.time()
+    for nm in ("2p", "3p"):
+        st = state(nm, 2)
+        cx = exact_constants(st)
+        c = {k: mp.mpf(sp.N(v, 50)) for k, v in cx.items()}
+        pdp = p_delta_p(st)
+        conj = mp.mpf(sp.N(-5 * sp.sqrt(2) / 3 * st["Z"] ** 2 * pdp, 40))
+        print(f"{nm} (Z = 2): A3 {cx['A3']}, D3 {cx['D3']}, <p 4pi delta p> {pdp}, -(5 sqrt2/3) Z^2 <p 4pi delta p> "
+              f"{mp.nstr(conj, 10)}")
+        R = {lad: Rows(st, LADDERS[lad]) for lad in ("L96", "L120")}
+        for e in (4, 6, 8, 10):
+            k = mp.mpf(10) ** e
+            ys = [k ** mp.mpf("1.5") * rs_of(to_mp(R[lad].kr(10 ** e)), k, c) for lad in ("L96", "L120")]
+            print(f"  k 1e{e}: y L96 {mp.nstr(ys[0], 10)}, L120 {mp.nstr(ys[1], 10)}")
+        for lad, (lo, hi) in (("L120", (8, 20)), ("L120", (12, 20)), ("L96", (8, 18))):
+            sol, rms = fit_high(R[lad], c, lo, hi)
+            print(f"  EGHI on {lad}, k = 10^{lo / 2:.0f} to 10^{hi / 2:.0f}: E {mp.nstr(sol[0], 10)} (E/conjecture - 1 = "
+                  f"{mp.nstr(sol[0] / conj - 1, 2)}), G {mp.nstr(sol[1], 6)}, H {mp.nstr(sol[2], 6)}, rms {mp.nstr(rms, 2)}")
+    print(f"done in {time.time() - t0:.0f} s")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "cutoffs":
         cutoffs()
+    elif len(sys.argv) > 1 and sys.argv[1] == "pstates":
+        p_states()
     else:
         main()

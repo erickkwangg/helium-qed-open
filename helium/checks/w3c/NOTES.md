@@ -8342,8 +8342,8 @@ only, and the tail form beyond the rule's cutoff still needs its calibration (se
 
 Run 66 broke the blind rule at its start (section 0). So it formed no helium number, wrote no rule and compared nothing.
 This section is one-electron work only. The model's answers are fixed by the one-electron problem, and the estimator is
-rule HE-E3's own code, unchanged. Code: new `hyd_2p_tail.py` (outputs `hyd_2p_tail_output.txt` and
-`hyd_2p_tail_cutoffs_output.txt`); test `tests/test_w3c_hyd_2p_tail.py` (10 tests, 1 slow). Every number is an
+rule HE-E3's own code, unchanged. Code: new `hyd_2p_tail.py` (outputs `hyd_2p_tail_output.txt`,
+`hyd_2p_tail_cutoffs_output.txt` and, after the first push, `hyd_2p_tail_pstates_output.txt`); test `tests/test_w3c_hyd_2p_tail.py` (11 tests, 1 slow; 10 before the first push). Every number is an
 estimate (a finite basis; the solves are FLINT ball arithmetic at 400 bits, radii under 10⁻⁹⁰). Why: rule HE-E3 took its
 tail shape beyond K = 10⁴ from He⁺(1s)'s exact rows (section 31). A 2³P state also has a 2p electron, and that part of
 the tail had never been calibrated (section 78, Next (2)).
@@ -8410,9 +8410,21 @@ truth = item 3's tail plus the rows' integral over [K, 10⁴]). EGHI's T − tru
   still. That is a rough argument, not a test.
 - Not covered: exchange and correlation (the product state has neither), and the 2³S pole (it sits far below 10²).
 
+**6. After the first push: the observed E on 3p** (`pstates`; Z = 2). The hydrogen-like 3p state,
+φᵐ = xᵐ(1 − Zr/6)e^(−Zr/3), runs through the same code. It has lower states (1s, 2s, 2p), but their poles lie below
+k = 2, far under the fits.
+- Exact: A₃ = −16/81, D₃ = 7 936/3 645 and ⟨p·4πδp⟩ = 1 024/729. That is 256/729 of 2p's value, the hydrogenic ratio
+  of (n² − 1)/n⁵. The rows confirm A₃ and D₃: on L120, y settles as E + (G + H ln k)/√k does (−13.026 at k = 10⁶,
+  −13.213 at 10⁸, −13.239 at 10¹⁰). A wrong D₃ would make y run like √k (10⁵ times the error at 10¹⁰).
+- An EGHI fit on L120 at half decades from 10⁴ to 10¹⁰ gives E = −13.243 07 (from 10⁶: −13.242 72). Against
+  −(5√2/3)Z²⟨p·4πδp⟩ = −13.243 30, that is −1.7 × 10⁻⁵ (−4.4 × 10⁻⁵) relative. On 2p in the same run the match is
+  −5.7 × 10⁻⁷. The 3p rows are less converged at high k: L96 and L120 differ by 0.11 in y at 10¹⁰.
+- So the observation holds on two states whose ⟨p·4πδp⟩ differ by a non-trivial factor, to the precision the bases
+  allow. It is still a fit, not a derivation.
+
 **Next, for a blind run** (section 78's list; its item 2's calibration is now in hand on one electron):
 1. Rule HE2P-E3, as section 78's Next (1).
 2. Its tail: EGHI, as here, with u_cal from 1s + 2p (item 3 or 4, by the rule's own cut K).
-3. Optionally, derive the E observed in this section's item 2 in SymPy (the finite part of the l = 0 channel of pφ),
-   and check it on 3p.
+3. Optionally, derive the E observed in this section's items 2 and 6 in SymPy (the finite part of the l = 0 channel
+   of pφ). (This item also asked for a 3p check; item 6 has done it since.)
 4. The rule's rows at ω 6 and 7: a `needs-spark` task, written with the rule.

@@ -5157,11 +5157,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The 1s calibration reproduces run 21's.** EGHI, the shape rule HE-E3 used, misses the true He⁺ tail by +0.0046. The other shapes miss by more (+0.054, +0.45, −0.095). These are the same digits as run 21's.
   - **The 2p part fits the same shape.** It adds a k^(−3/2) term and a ln k/k² term, both inside EGHI, and nothing else.
     - The k^(−3/2) coefficient matches −(5√2/3)Z²⟨p·4πδ(r)p⟩ to 6 × 10⁻⁷. That is my observation from fits, not a derivation.
+    - After the first push I tested this on a second state, hydrogen-like 3p: it holds there too, to 2 × 10⁻⁵ (as far as the basis allows).
   - **The 2p error is small.** On the exact rows the estimator misses the 2p tail by +9.4 × 10⁻⁵ (1s: +0.0046). With the offset term the rule used, it misses by +2.5 × 10⁻⁴ (1s: +0.012).
     - With a lower cut (K = 10³ or 10^3.5) both errors grow about 7-fold, and the 2p error stays about 2 % of the 1s one.
     - So, in this one-electron model, a 2p electron hardly changes how well the tail is estimated. What the 2³P rule takes from this is for a blind run to decide.
   - A slip of mine, caught in the run: I first used an older reading of the 1s constant D₃ (from YPP18's printed formula), which is off by 3Z⁶/5. The fit then went visibly wrong. The script now takes the checked value and asserts it.
-  - Tests: the fast set passed (1 462 passed, 6 skipped, without the lead's test files; two shards of about 10 minutes each). The new `tests/test_w3c_hyd_2p_tail.py` (10 tests, 1 slow) passes in full (32 s).
+  - Tests: the fast set passed (1 462 passed, 6 skipped, without the lead's test files; two shards of about 10 minutes each). The new `tests/test_w3c_hyd_2p_tail.py` (11 tests, 1 slow, one of them added after the first push) passes in full (34 s).
   - No new claim: no value was formed.
   - Nothing in any paper or file asked me to act outside the rules.
 - Next:

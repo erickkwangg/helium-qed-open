@@ -87,3 +87,17 @@ def test_t_of_K_equals_rule_form_at_1e4():
     sol = [mp.mpf("-4191.4"), mp.mpf("-4284.5"), mp.mpf("3000.4"), mp.mpf("13090.8")]
     assert abs(h.t_of_K(sol, 10 ** 4) - he_el3.t_of("EGHI", sol)) < mp.mpf(10) ** -35
     assert abs(h.t_of_K(sol[:3], 10 ** 4, "EGH") - he_el3.t_of("EGH", sol[:3])) < mp.mpf(10) ** -35
+
+
+def test_3p_constants_and_rows():
+    """3p (added after run 66's first push): exact A3, D3 and <p 4pi delta p>, and y at k = 1e6 on L96
+    (hyd_2p_tail_pstates_output.txt)."""
+    mp.mp.dps = 40
+    st = h.state("3p", 2)
+    cx = h.exact_constants(st)
+    assert cx["A3"] == sp.Rational(-16, 81) and cx["D3"] == sp.Rational(7936, 3645)
+    assert h.p_delta_p(st) == sp.Rational(1024, 729)
+    c = {k: mp.mpf(sp.N(v, 50)) for k, v in cx.items()}
+    k = mp.mpf(10) ** 6
+    y = k ** mp.mpf("1.5") * h.rs_of(h.to_mp(h.Rows(st).kr(10 ** 6)), k, c)
+    assert abs(y - mp.mpf("-13.02600385")) < mp.mpf("1e-7")
