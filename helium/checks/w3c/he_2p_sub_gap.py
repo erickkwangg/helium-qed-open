@@ -174,10 +174,13 @@ def main(split=True):
               f"{mp.nstr(r['TW'], 9)}, F3 = {mp.nstr(r['F3'], 9)}, T + W - F3 = {mp.nstr(r['gap'], 3)}")
     if not split:
         return
-    sv = split_values(sorted(f3))
+    # every state that has a reading or an F3 line (run 58: omega 7's W readings have no he_2p_pl3 line; split_values
+    # forms F3 from the state's own expectation values there)
+    sv = split_values(sorted(set(f3) | {k[0] for k in ws} | {k[0] for k in ts}))
     print("The empirical split of F3 on Phi (split_values): T_split = E - (6/5)<V>, W_split = (1/5)<V_nuc>:")
     for om, d in sorted(sv.items()):
-        print(f"  omega {om}: E = {d['E'].str(15)}, F3 = {d['F3'].str(12)} (parsed {mp.nstr(f3[om], 12)}), "
+        parsed = mp.nstr(f3[om], 12) if om in f3 else "none"
+        print(f"  omega {om}: E = {d['E'].str(15)}, F3 = {d['F3'].str(12)} (parsed {parsed}), "
               f"T_split = {d['T'].str(12)}, W_split = {d['W'].str(12)}")
     print("Readings against the split (T - T_split per T basis; W - W_split per W basis):")
     for (om, omb, lad, mc, both), (tsum, tn, _) in sorted(ts.items()):

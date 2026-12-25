@@ -1725,6 +1725,10 @@ entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transc
 `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run in two shards from
 `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' word counts and their
 count of `test_w3_` (0) were printed), and only their progress lines and summaries were read.
+After the first push: `tools/agent_preflight.py` once, with both workflow variables unset and its output saved to `/tmp`
+(only its `run`, `task` and `role` lines printed); the ω 7 readings of section 71 item 5 (this run's own outputs) and
+the edits that added them to section 71, W3c's status line and this run's journal entry, made by scripts that changed
+only those texts (the task-file script printed only whether every other line was unchanged).
 
 **Decision for run 58.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 and 57: nothing of the lead's
 was seen. It traced section 70's plateau gap (section 71). Its transcript holds no number of the lead's, so later runs may
@@ -6844,7 +6848,7 @@ and `readw`, readings on the odd bases of one ω with the state of another and o
 on the 1s2p state; `split_values`). Outputs: new `he_2p_sub_gap_output.txt` (the table and the 1s2p runs); the new
 helium readings appended to `he_2p_sub_readings2_output.txt` (T) and `he_2p_sub_even_readings_output.txt` (W). Test: new
 `tests/test_w3c_2p_sub_gap.py` (4 tests, 1 slow). Every helium number below is on a finite basis and is an estimate;
-nothing was integrated over k. Up to nine jobs ran side by side on 4 cores, five of them beside the fast tests.
+nothing was integrated over k. Up to nine processes ran side by side on 4 cores, the fast tests among them.
 
 **1. The question.** Section 70 item 4: the subtracted form's plateau at k = 0, T + W, lies 2.4 × 10⁻⁴ and 3.1 × 10⁻⁴ below
 appendix C's F₃ = ⟨E − V − 1/(5r)⟩ on the same Φ at ω 4 and 5. The split of P_L3 behind the plateau is an identity on any
@@ -6907,22 +6911,34 @@ On the shared 2³P states (std5 in the odd channels, no ladder in the even ones)
 | 4 | −2.133 163 649 | 2.986 434 103 | −0.906 594 486 | +2.0 × 10⁻⁶ | −2.42 × 10⁻⁴ | −2.40 × 10⁻⁴ |
 | 5 | −2.133 164 133 | 2.986 430 472 | −0.906 594 038 | −1.5 × 10⁻⁵ | −2.90 × 10⁻⁴ | −3.05 × 10⁻⁴ |
 | 6 | −2.133 164 184 | 2.986 429 952 | −0.906 593 954 | −1.45 × 10⁻⁵ | −2.8 × 10⁻⁵ | −4.28 × 10⁻⁵ |
+| 7 | −2.133 164 189 | 2.986 429 882 | −0.906 593 941 | (no reading) | −6.0 × 10⁻⁵ (item 5) | |
 
 - **So the gap sits in the even channels' W part, and it follows Φ**: W − W_split is −2.4 × 10⁻⁴, −2.9 × 10⁻⁴ and −2.8 × 10⁻⁵
   at ω 4, 5 and 6, of the size of Φ's own error (the square roots of the energy steps E(ω) − E(ω + 1) are 7.0 × 10⁻⁴
-  at ω 4 and 2.2 × 10⁻⁴ at ω 5), as a term first order in (H − E)Φ would be; the bases moved W by 2 × 10⁻⁵ (ω 5's
+  at ω 4 and 2.2 × 10⁻⁴ at ω 5), as a term first order in (H − E)Φ would be; at ω 7 (item 5, after the first push) it
+  is −6.0 × 10⁻⁵, so from ω 6 on a few × 10⁻⁵ remain, of the size of 2³S's 3.7 × 10⁻⁵, not falling further on these
+  bases (this bullet first ended at ω 6); the bases moved W by 2 × 10⁻⁵ (ω 5's
   to ω 6's) and 5.6 × 10⁻⁵ (ω 4's to ω 5's, section 70). The T part stays within 1.5 × 10⁻⁵ of T_split at ω 4 to 6.
-- So run 57's candidates (section 70 item 4) are settled for this gap: the larger even bases and the 2³S level are small;
-  Φ (appendix C's F₃ assumes HΦ = EΦ) is what moves it. No sign of an error in σ, η or ζ: on the exact state the plateau
+- So run 57's candidates (section 70 item 4) are settled for the gap at ω 4 and 5: the larger even bases and the 2³S
+  level are small; Φ (appendix C's F₃ assumes HΦ = EΦ) is what moves it. The few × 10⁻⁵ left at ω 6 and 7 are not
+  explained (the even bases without the ladder, Φ, or the split itself, which is not derived). No sign of an error in σ, η or ζ: on the exact state the plateau
   tends to F₃.
 - **For rule HE2P-E3** (a reading, not a rule): R_N(k)'s W part uses the same η and ζ, so it likely inherits this first-order
   dependence on Φ. The rule should use Φ at ω ≥ 6 and take Φ's part of u from its ω steps; the W part of A₃,N is the
   place to look first (section 70: −1.9, −2.4 without the ladder at ω 4 and 5).
-- Not done: the even channels with std5 at ω 4 and 5 (section 70's Next), ω 7, and a derivation of the split (it would
-  need the commutator algebra of appendix C in code, with the channel weights).
+- Not done: the even channels with std5 at ω 4 to 7 (section 70's Next), the T part at ω 7, and a derivation of the split
+  (it would need the commutator algebra of appendix C in code, with the channel weights).
 
-**Next, for a blind run, before rule HE2P-E3:** (1) optional: W at ω 7 (even channels without the ladder, about 10 to 15
-minutes per channel at 168 to 240 primitives) to see W − W_split keep falling; (2) σ, η and ζ by block products (section 67
+**5. After the first push: W at ω 7** (`he_2p_sub_gap.py readw 7 0 S` and Pe, De, three jobs side by side, 208 to 363 s
+each; appended to `he_2p_sub_even_readings_output.txt`; 240 primitives, even bases of 315, 190 and 410 functions): ³S
+−0.046 537 146, ³Pᵉ −0.370 581 787, ³Dᵉ −0.489 534 650, W = −0.906 653 583, against W_split = −0.906 593 941 (E =
+−2.133 164 189): W − W_split = −6.0 × 10⁻⁵. From ω 6 to 7 W moves by −3.1 × 10⁻⁵ (³S −8.9 × 10⁻⁶, ³Pᵉ −9.2 × 10⁻⁶,
+³Dᵉ −1.3 × 10⁻⁵), W_split by 1.3 × 10⁻⁸. So the W part's steps in ω are −4.8 × 10⁻⁵, +2.6 × 10⁻⁴, −3.1 × 10⁻⁵ from
+ω 4 on: the large one at ω 5 → 6, the others a few × 10⁻⁵. A reading; no T part at ω 7 (its odd bases with std5 would
+take about an hour per channel here).
+
+**Next, for a blind run, before rule HE2P-E3:** (1) optional: the even channels with std5 at ω 6 and 7, to see whether
+the few × 10⁻⁵ left in W are the bases'; (2) σ, η and ζ by block products (section 67
 item 4); (3) R_N(k) on the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 item 3) and the ³S 2³S
 pole handled (section 70's Next), and A₃,N with the top rung's reach; (4) appendix C's A₃ to D₃ for 2³P; trials; then the
 rule, its rows and one application.

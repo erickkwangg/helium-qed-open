@@ -4958,19 +4958,19 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
   - **Chased the small gap run 57 left open.** E_L3 is the retardation part of the relativistic Bethe logarithm. In the "subtracted form" I am building for 2³P, one constant (the plateau at photon energy k = 0) should equal a simple formula in the paper (appendix C's F₃), but only on an exact wavefunction. On the shared 2³P wavefunctions it came out 3 × 10⁻⁴ too low. I ran three tests:
     - the same plateau on a state known exactly: 1s2p without the repulsion between the electrons;
-    - the shared wavefunction one size up (ω 6);
+    - the shared wavefunction one size up (ω 6), and, after the first push, the W part at ω 7;
     - ω 6's bases with the ω 5 wavefunction, to tell the bases' effect from the wavefunction's.
   - New script `he_2p_sub_gap.py` builds the comparison table from my own outputs and runs these tests. No integral over k.
 - Found:
   - **On the exact state the plateau meets the formula.** The gap falls from −0.17 to −0.0026, −0.000 17 and −0.000 07 as the bases grow (−0.000 05 on a denser ladder). Its W part is exactly −1 on every basis. Its T part rises toward 7/2 from below, as it must. So my code and the paper's P-state weights pass together, on a state where the formula's assumption holds exactly.
   - **On helium the gap shrinks to 4 × 10⁻⁵ at ω 6** (from 2.4 and 3.1 × 10⁻⁴ at ω 4 and 5).
   - **It sits in the W part, which follows the wavefunction.** Changing only the wavefunction (ω 5 → 6) moves the W part by 2.4 × 10⁻⁴; changing only the bases moves it by 2 × 10⁻⁵. The T part moves by under 10⁻⁵.
-  - **A split of the formula** that the exact state suggests (W = one fifth of the average nuclear attraction, T = the rest) holds for T to 1.5 × 10⁻⁵ at ω 4 to 6. W misses it by 2.4, 2.9 and 0.3 × 10⁻⁴. For my 2³S numbers it held to 4 × 10⁻⁵. This split is a pattern in the numbers, not derived.
-  - So the gap comes from the wavefunction (the formula assumes an exact one), not from my code or the bases.
+  - **A split of the formula** that the exact state suggests (W = one fifth of the average nuclear attraction, T = the rest) holds for T to 1.5 × 10⁻⁵ at ω 4 to 6. W misses it by 2.4, 2.9 and 0.3 × 10⁻⁴ at ω 4, 5 and 6, and by 0.6 × 10⁻⁴ at ω 7 (read after the first push). For my 2³S numbers it held to 4 × 10⁻⁵. This split is a pattern in the numbers, not derived.
+  - So most of the gap at ω 4 and 5 came from the wavefunction (the formula assumes an exact one), not from my code or the bases. A few × 10⁻⁵ remain at ω 6 and 7, not yet explained. (This bullet first said the whole gap was the wavefunction's; the ω 7 reading showed a small part is not.)
   - For the coming rule: the W part reacts strongly to the wavefunction, so the rule should use the largest shared wavefunctions (ω 6 or more) and take the wavefunction's part of the uncertainty from its size steps.
   - Tests: the fast set passed (1 424 passed, 6 skipped, without the lead's test files; two shards, 16 and 23 minutes beside the readings). The new `tests/test_w3c_2p_sub_gap.py`, written after the shards were made, passed in full (4 tests, 1 slow).
   - No new claim: no value was formed.
   - My mistakes: the usual order slip (commits listed before the helper script). Two background jobs started in the wrong folder and failed at once; I restarted them, and nothing was lost. The first version of the new table had two printing faults (the comparison crashed; a partial 1s2p call printed a misleading total); both were fixed and rerun before any commit.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: optionally the W part at ω 7; then a fast build of σ, η and ζ; R_N(k) on the steep bases with the 2³S pole and the ³Pᵒ own level handled; the paper's A₃ to D₃ for 2³P; trials; rule HE2P-E3 and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Next: optionally the even channels with the steep ladder at ω 6 and 7, to see whether the few × 10⁻⁵ left are the bases'; then a fast build of σ, η and ζ; R_N(k) on the steep bases with the 2³S pole and the ³Pᵒ own level handled; the paper's A₃ to D₃ for 2³P; trials; rule HE2P-E3 and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress

@@ -1,4 +1,4 @@
-# W3c run 58 (blind): python he_2p_sub_gap.py (the table from W3c's own outputs, then split_values on the shared states), and the plateau on the exact 1s2p state (he_2p_sub_gap.py exact OMEGA [KAPPA ...]; the last run by plateau_1s2p(4, r2b ladder, channels Fo, Do, Po) called directly). NOTES.md section 71. Estimates on finite bases; no integral over k, no QED number. Lines in parentheses (s) are wall times per channel with up to nine jobs on 4 cores.
+# W3c run 58 (blind): python he_2p_sub_gap.py (the table from W3c's own outputs, then split_values on the shared states), and the plateau on the exact 1s2p state (he_2p_sub_gap.py exact OMEGA [KAPPA ...]; the last run by plateau_1s2p(4, r2b ladder, channels Fo, Do, Po) called directly). NOTES.md section 71. Estimates on finite bases; no integral over k, no QED number. Lines in parentheses (s) are wall times per channel with up to nine jobs on 4 cores. The table was remade after the first push, with the omega 7 W readings (section 71 item 5).
 
 == python he_2p_sub_gap.py
 W3c run 58: T + W, the subtracted form's plateau of P_L3 at k = 0 for 2³P, against appendix C's F3 on the same Phi (estimates; from W3c's own outputs, he_2p_sub_gap.py)
@@ -23,6 +23,7 @@ W sums (even channels):
   Phi of omega 5, even bases of omega 5 + extra 0, ladder none: W = -0.9068839638  [S -0.04661118569 (170), Pe -0.3705884575 (90), De -0.4896843207 (190)]
   Phi of omega 5, even bases of omega 5 + extra 1, ladder none: W = -0.906861786  [S -0.0466043886 (235), Pe -0.3706307558 (134), De -0.4896266416 (286)]
   Phi of omega 6, even bases of omega 6 + extra 0, ladder none: W = -0.9066222472  [S -0.04652826851 (235), Pe -0.3705725432 (134), De -0.4895214355 (286)]
+  Phi of omega 7, even bases of omega 7 + extra 0, ladder none: W = -0.906653583  [S -0.04653714606 (315), Pe -0.3705817866 (190), De -0.4895346504 (410)]
 appendix C's F3 on Phi: omega 2 2.080002246, omega 3 2.079860388, omega 4 2.079839617, omega 5 2.079836435, omega 6 2.079835998
 T + W - F3 (Phi's omega; T: odd bases' omega and ladder; W: even bases' extra and ladder):
   Phi omega 2; T bases omega 2 none; W extra 0 none: T + W = 1.9161096, F3 = 2.08000225, T + W - F3 = -0.164
@@ -50,6 +51,7 @@ The empirical split of F3 on Phi (split_values): T_split = E - (6/5)<V>, W_split
   omega 4: E = [-2.13316364919361 +/- 1.28e-15], F3 = [2.07983961742 +/- 6.04e-13] (parsed 2.07983961742), T_split = [2.98643410294 +/- 3.87e-12], W_split = [-0.906594485517 +/- 2.60e-13]
   omega 5: E = [-2.13316413310936 +/- 4.01e-15], F3 = [2.07983643457 +/- 4.30e-12] (parsed 2.07983643457), T_split = [2.98643047243 +/- 4.67e-12], W_split = [-0.906594037860 +/- 3.73e-13]
   omega 6: E = [-2.13316418358358 +/- 2.74e-15], F3 = [2.07983599798 +/- 3.03e-12] (parsed 2.07983599798), T_split = [2.98642995238 +/- 1.24e-12], W_split = [-0.906593954396 +/- 2.64e-13]
+  omega 7: E = [-2.13316418939391 +/- 8.43e-17], F3 = [2.07983594031 +/- 1.91e-13] (parsed none), T_split = [2.98642988152 +/- 4.92e-12], W_split = [-0.906593941205 +/- 1.03e-13]
 Readings against the split (T - T_split per T basis; W - W_split per W basis):
   T, Phi omega 2, odd bases omega 2 std5: T - T_split = -0.00569
   T, Phi omega 3, odd bases omega 3 5,10,40,160,640,2560,10240: T - T_split = -0.000248
@@ -68,6 +70,7 @@ Readings against the split (T - T_split per T basis; W - W_split per W basis):
   W, Phi omega 5, even bases omega 5 + extra 0 none: W - W_split = -0.00029
   W, Phi omega 5, even bases omega 5 + extra 1 none: W - W_split = -0.000268
   W, Phi omega 6, even bases omega 6 + extra 0 none: W - W_split = -2.83e-5
+  W, Phi omega 7, even bases omega 7 + extra 0 none: W - W_split = -5.96e-5
 
 == python he_2p_sub_gap.py exact 2
   1s2p, omega 2, steep none (others 1, 2), Fo: 40 functions; plateau part [1.87975547197 +/- 4.33e-12]; exact levels 0, |u^T source| - (32.1 s)
