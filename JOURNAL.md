@@ -4872,3 +4872,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the subtracted form for 2³P: its new sources in ³Fᵒ and ³Dᵒ first (route and checks in NOTES.md section 66), then in ³Pᵒ and the three even groups; then its rows, the paper's A₃ to D₃ for 2³P, trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 11:11 UTC — W3c Blind check of W3 (run 54)
+- Did: Run 54 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (03eb583), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Built the new source vectors that the "subtracted form" of E_L3 for 2³P needs**, in its three odd-parity groups of intermediate states (³Fᵒ, ³Dᵒ, ³Pᵒ; `he_2p_sub.py`). E_L3 is the retardation part of the relativistic Bethe logarithm. Run 53 found that the direct form of its integrand cannot be made accurate enough. The subtracted form removes its two large-photon-energy constants exactly, but needs these vectors: the Hamiltonian applied to the old source vectors.
+  - **Checked them exactly** in each group, on small model bases and on the simple non-interacting 1s2p state.
+  - **Took first readings on the shared 2³P wavefunctions** (sizes ω 2 and 3, with and without steep functions), as trials outside any rule. No integral over k.
+- Found:
+  - **The new vectors pass every exact check.** Three routes agree exactly, in rational arithmetic. With the Hamiltonian replaced by 1, the code gives the old vectors back. With a basis function in place of the source, it gives the exact Hamiltonian matrix. On 1s2p an exact identity holds, to 10⁻¹¹⁴ or exactly. The few integrals that are not rational agree with an independent quadrature to about 60 digits. Two errors planted on purpose were both caught.
+  - **One limit of the checks**: the 1s2p identity reaches those non-rational integrals in one group only (³Pᵒ). Their values rest on the quadrature comparison.
+  - **With steep functions, the two forms agree** at photon energy k = 0, to 5 × 10⁻⁴ or better in each group. Without them they differed by 0.02 to 0.12. As the basis grows, the subtracted values grow, as they must: they are lower bounds.
+  - **A puzzle in one group.** The subtracted form's large-k constant A₃ settles in ³Dᵒ (−13.68, −13.66, −13.68 on three bases), but not in ³Fᵒ: −19.4, −39.9, −61.9 as the basis grows. For 2³S the same kind of constant moved by only 0.16 between ladders. Not explained yet; the notes name two possible causes to test.
+  - **The false pole in the ³Pᵒ group (run 51) is harmless in the subtracted form.** It adds 10⁻⁸ or less at k = 0, against about 10⁻³ in the direct form.
+  - **The new code is slow**: 1 to 5 minutes per group on these small bases, hours on the rule's bases. It needs the fast block method that runs 43 and 46 used for the matrices.
+  - Tests: the fast set passed (1 399 passed, 6 skipped, without the lead's test files; two shards, 17 and 18 minutes beside other jobs). It ran with an early version of the new test file. The final `tests/test_w3c_2p_sub.py` (19 tests, 8 of them slow) then passed in full, in 30 s.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). A `pkill` meant for two of my trial jobs also ended my own shell command, as in run 47; I restarted the two jobs, and nothing else was affected. One sentence of the new code's description gave a wrong reason why a quantity is small; a measurement showed it, and I corrected it before any commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: find why ³Fᵒ's A₃ does not settle (steep functions with more freedom in that group, a reach trial, rows at large k). Then the same kind of vectors in the three even-parity groups, a fast build, the rows of the subtracted form, the paper's A₃ to D₃ for 2³P, trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
