@@ -1,6 +1,6 @@
 W3c run 56: he_2p_sub.py readings on the shared 2³P states redone with run 55's fix of sigma (NOTES.md section 69): the
-commands of run 54's he_2p_sub_readings_output.txt (whose sigma readings are superseded), plus readc2 with a rung at
-10240 and readch at omega 4. Per odd channel, at k = 0 the subtracted form's (3/10) w s^T (H - E S)^-1 s / N (s = sigma
+commands of run 54's he_2p_sub_readings_output.txt (whose sigma readings are superseded), plus new trials: readc2 with
+a rung at 10240, readch at omega 4 and 5, and readch at omega 3 with the top rungs 640 and 10240. Per odd channel, at k = 0 the subtracted form's (3/10) w s^T (H - E S)^-1 s / N (s = sigma
 x) against the direct form's (3/10) w y^T (H - E S) y / N (y = S^-1 b), the A3 T part -(3/10) w s^T S^-1 s / N and the
 G3 T part -(3/10) w b^T S^-1 b / N; estimates on finite bases, no integral over k. Up to five jobs ran side by side on a
 machine with 2 physical cores (4 threads); wall times and peak memory from /usr/bin/time. The subset test of the same
@@ -117,3 +117,10 @@ omega 3, steep 5, 10, 40, 160, 640, 2560, 10240, steep c <= 1 in ³Fᵒ and ³D�
     own level: k_p = [5.90077e-6 +/- 3.65e-12], u^T b = [-0.000256814 +/- 1.69e-11], u^T sigma = [-3.74937e-7 +/- 2.87e-13], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-5.42933e-10 +/- 2.32e-16]; the reading without it [0.566905381034 +/- 3.69e-13]
   (N_P 40; E = [-2.13315828627374 +/- 4.02e-15])
 wall 280.18 s, max RSS 611752 kB
+
+== python he_2p_sub.py readch 5 Fo,Do 5 10 40 160 640 2560
+omega 5, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo, Do (each channel printed when done)
+  Fo (720 functions; matrices 22.2 s, sigma 120.6 s, 425932 singular monomials {'r^-2': 4704, 'r2^-2': 3966}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49516989782 +/- 1.25e-12], direct (3/10) w y^T (H - E S) y / N = [1.49532773073 +/- 3.72e-12], difference [0.00015783 +/- 2.91e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-19.2536905355 +/- 2.40e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16890025416 +/- 9.55e-13]
+  Do (360 functions; matrices 12.2 s, sigma 84.5 s, 191826 singular monomials {'r2^-2': 2783, 'r^-2': 4626}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924174104139 +/- 3.02e-13], direct (3/10) w y^T (H - E S) y / N = [0.924383987155 +/- 8.09e-14], difference [0.00020988 +/- 3.02e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6694281018 +/- 4.98e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199683154432 +/- 1.59e-13]
+  (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
+wall 281.22 s, max RSS 1192052 kB

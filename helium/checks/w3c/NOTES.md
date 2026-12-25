@@ -1597,8 +1597,8 @@ Lesson, the fifth time for this slip (runs 12, 40, 43, 46, 55): the first comman
 Run 56 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
 
 1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 55. It printed only
-   W3c's own record: the commits of W3c's runs 52 to 55 and their log lines (the session's start-up context listed the
-   last five of them), and a clean tree.
+   W3c's own record: the commits of W3c's runs 52 to 55 and the log lines of runs 51 to 55 (the session's start-up
+   context listed the last five commits), and a clean tree.
 2. `wc -l` of the journal, the task list and `CLAIMS.md`, and the names in the repository's root and in `helium/` (among
    them the name of the lead's folder, not opened).
 3. `python3 tools/agent_preflight.py`, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` set as the workflow sets them (runs
@@ -6517,6 +6517,8 @@ section 67 to every printed digit):
 | 4 | std5 | ³Fᵒ | 498 | 1.495 181 26 | +0.000 222 | −19.256 (new, `readch 4 Fo,Do …`) |
 | 4 | std5 | ³Dᵒ | 249 | 0.924 184 85 | +0.000 300 | −13.671 (new) |
 | 4 | std5 | ³Pᵒ | 540 | 0.567 070 04 | +0.000 403 | −8.215 (new, `readch 4 Po …`) |
+| 5 | std5 | ³Fᵒ | 720 | 1.495 169 90 | +0.000 158 | −19.254 (new, end of run, `readch 5 Fo,Do …`) |
+| 5 | std5 | ³Dᵒ | 360 | 0.924 174 10 | +0.000 210 | −13.669 (new, end of run) |
 
 **2. Section 67 item 5's trials with the fixed σ** (ω 3, std5's rungs up to the top shown, steep functions with c ≤ 2 in
 ³Fᵒ; the last row adds a rung at 10 240, new; "step" is the change of the A₃,N T part from the row above):
@@ -6542,10 +6544,11 @@ part −19.236 [−39.941]; the second electron's order adds −0.000 17 to it.
   whose ladder reaches 160 or more, "sub" lies below "dir", by 7 × 10⁻⁵ to 2.8 × 10⁻³, except in ³Pᵒ at ω 2 std5
   (−1.3 × 10⁻³). That is no contradiction: "dir" is no bound on any basis, and in ³Pᵒ, where H − E is not positive
   (2³P's own space), "sub" is none either. Section 67's jump to 2.0005 is gone: 1.495 087 69 on the same basis.
-- **³Fᵒ's A₃,N T part settles**: −19.258, −19.236, −19.256 at ω 2, 3, 4 (std5, c ≤ 1); −19.265 on r2b (ω 3);
-  −19.236 with c ≤ 2, −19.251 with the rung at 10 240. Section 67's growth (−19.4, −39.9, −61.9, then −1.55 × 10⁶) was the
-  rounding's. Its spread: 0.022 over ω 2 to 4, −0.029 from std5 to r2b (ladder density), −0.014 from the top rung 2 560
-  to 10 240 (reach). For 2³S, A₃,N moved by −0.16 from std to dense (section 27).
+- **³Fᵒ's A₃,N T part settles**: −19.258, −19.236, −19.256, −19.254 at ω 2 to 5 (std5, c ≤ 1); −19.265 on r2b
+  (ω 3); −19.236 with c ≤ 2, −19.251 with the rung at 10 240. Section 67's growth (−19.4, −39.9, −61.9, then
+  −1.55 × 10⁶) was the rounding's. Its spread: 0.022 over ω 2 to 5 (+0.003 from ω 4 to 5), −0.029 from std5 to r2b
+  (ladder density), −0.014 from the top rung 2 560 to 10 240 (reach). For 2³S, A₃,N moved by −0.16 from std to dense
+  (section 27).
 - **The ladder's reach falls as 1/κ_top.** Each new top rung, four times the last, adds about a quarter of the step
   before (ratios 0.339, 0.274, 0.259, 0.253 in table 2). A one-variable model in code says what that means
   (`he_2p_sub_reach_model.py`): a target r^s e^(−r), projected on r^(2+a) e^(−κr) (a = 0, 1, 2; the l₁ = 2 part of
@@ -6557,8 +6560,8 @@ part −19.236 [−39.941]; the second electron's order adds −0.000 17 to it.
   extrapolation). So (E − H)X looks square integrable in ³Fᵒ, with a 1/r singularity at the nucleus; the first
   alternative of section 67 item 5 falls away, and the subtracted form's A₃ is finite there. (The behaviour of
   (E − H)X at the nucleus was not derived in code; the model only maps a ratio to a power.)
-- **³Dᵒ's settles too**: −13.678, −13.658, −13.671 at ω 2, 3, 4 (std5); −13.684 on r2b; −13.658 with c ≤ 2 (section
-  67's −16.27 was the rounding's).
+- **³Dᵒ's settles too**: −13.678, −13.658, −13.671, −13.669 at ω 2 to 5 (std5); −13.684 on r2b; −13.658 with c ≤ 2
+  (section 67's −16.27 was the rounding's).
 - **³Pᵒ was barely affected by the rounding** ("sub" the same to 12 digits, the A₃,N T part within 1.5 × 10⁻⁸): −7.240,
   −8.188 at ω 2 and 3 (std5), −8.210
   on r2b, −8.215 at ω 4. From ω 3 to 4 it moves by −0.027 (from ω 2 to 3 by −0.95), so it settles in ω too. Its own
