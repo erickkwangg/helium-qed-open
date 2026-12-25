@@ -5578,8 +5578,8 @@ Groundwork for a rule HE2P-E3 (E_L3 of 2³P). Section 60 left, among others, thr
 related to section 60's (1, 2/3, 3/5) by code, ⟨L²⟩ of the 2³P state, and the source of P_L3's W term in the even
 channels. All three are done here, exactly. Code: `ypp18_eq30.py` (SymPy, 66 identities, 4 s), `he_2p_w.py` and `he_2p_t0.py`
 (exact rationals and arb); outputs `ypp18_eq30_output.txt`, `he_2p_w_output.txt`, `he_2p_w_pointwise_output.txt`,
-`he_2p_t0_output.txt`; test `tests/test_w3c_ypp18_eq30.py` (24 tests, 2 of them slow; about 22 s in all, the fast ones
-15 s).
+`he_2p_t0_output.txt`; test `tests/test_w3c_ypp18_eq30.py` (25 tests, 3 of them slow; about 25 s in all, the fast ones
+about 13 s).
 
 **Source.** YPP18's e-print, arXiv:1808.00806v3, downloaded again (sha256 as in section 1): `eq:PL3c` (source lines 306
 to 322), the normalization ⟨φ^i|φ^i⟩ = 1 (line 421, W3c's division by N = Σ_j ⟨Φ^j|Φ^j⟩), equation `30` with T^ijk,
@@ -5677,12 +5677,22 @@ alone; (T0) ties the three together through the weights. Results:
 - on the shared 2³P states the mixed sum Σ_L w_L b_vel^T S^-1 l/N equals −(5/3)⟨r1² + r2²⟩ to 3 × 10⁻¹⁰¹, 2 × 10⁻⁹⁸
   and 2 × 10⁻⁹⁵ at ω 3, 4, 5: −44.041 335, −44.039 534, −44.039 156, which is (W0)'s ⟨r1² + r2²⟩ again. By channel at ω 5:
   ³Pᵒ −7.093 990, ³Dᵒ −0.421 522, ³Fᵒ −36.523 644 (³Fᵒ carries 83 %).
-- Caution for the rule, not yet checked: the ³Pᵒ channel's span contains the 2³P state's own space, so its lowest
-  eigenvalue lies at or slightly below E, and G(k) there has a pole at k ≈ 0 (at E − E_low ≥ 0). For an exact state its
-  residue vanishes (for a real state ⟨Φ|r^j ∂^i Φ⟩ = −δ^ij ⟨Φ|Φ⟩/2 by parts, whose traceless part is 0; a reading,
-  not yet checked in code), but in a basis it need not;
-  the T+ rows of ³Pᵒ will need that state deflated as the 2³S pole is in ³S. That is also why (T0) uses the mixed form
-  only (no solve with H − ES at k = 0).
+- **(T0p): the ³Pᵒ channel holds the 2³P state itself** (`po_self_pole`, the same run of `he_2p_t0.py 3 4 5`). Its
+  span contains the state's own space, so (a) the overlap of the ³Pᵒ source with the state, ⟨Φ|Y_vel(Φ)⟩/N, vanishes:
+  0 to 10⁻¹¹⁴ at ω 3, 4, 5 (for every real Φ, since X^ij is antisymmetric as a real operator and symmetric in i, j);
+  and (b) on the larger po basis the channel's lowest level lies a little below E, so G(k) has a pole at
+  k_p = E − E_low > 0 with residue w_Po c²/N, c = s^T b:
+
+  | ω | po basis | k_p | c | residue | ⟨s|Φ⟩/√N |
+  |---|---|---|---|---|---|
+  | 3 | 168 | 5.90 × 10⁻⁶ | −2.57 × 10⁻⁴ | 5.0 × 10⁻⁹ | −0.999 999 09 |
+  | 4 | 252 | 5.41 × 10⁻⁷ | −8.82 × 10⁻⁵ | 3.4 × 10⁻¹⁰ | −0.999 999 92 |
+  | 5 | 360 | 5.76 × 10⁻⁸ | −3.43 × 10⁻⁵ | 4.8 × 10⁻¹¹ | −0.999 999 99 |
+
+  Both fall about tenfold per ω step. At k ≫ k_p the pole adds about −residue/k to ⟨T|G|T⟩ (10⁻⁸ or less at k = 0.5),
+  and P_L3's 3k²/10 makes it smaller still; but rows within a few k_p of it are ill-conditioned, so a rule HE2P-E3 should
+  deflate s as the 2³S pole is deflated in ³S, or keep its nodes far from k_p. (T0) uses only the mixed form, with no
+  solve at k = 0.
 
 **Also read: appendix C's first two constants** (lines 872 to 889): G₃ = (1/5)⟨p1^i(2δ^ij r² − r^i r^j)p2^j⟩ (r = r1 − r2;
 only the cross terms a ≠ b of the photon exponentials survive) and F₃ = ⟨E − V − 1/(5r)⟩. Both are expectation values on
