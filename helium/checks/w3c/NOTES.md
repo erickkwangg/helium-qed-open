@@ -1592,6 +1592,51 @@ UTC). Later runs that keep the blind rule stay blind: this file and W3c's journa
 Lesson, the fifth time for this slip (runs 12, 40, 43, 46, 55): the first command that reads `helium/TASKS.md` must be
 `python3 helium/checks/w3c/print_entry.py W3c`.
 
+### Run 56 (2026-12-25, start 12:20 UTC): the slip of runs 5 to 55, a `tail` of the journal as in runs 34, 36 and 39, and the preflight run with the workflow's files set; nothing of the lead's seen
+
+Run 56 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 55. It printed only
+   W3c's own record: the commits of W3c's runs 52 to 55 and their log lines (the session's start-up context listed the
+   last five of them), and a clean tree.
+2. `wc -l` of the journal, the task list and `CLAIMS.md`, and the names in the repository's root and in `helium/` (among
+   them the name of the lead's folder, not opened).
+3. `python3 tools/agent_preflight.py`, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` set as the workflow sets them (runs
+   54 and 55 unset them). It printed its nine lines (run, reason, task, role, model, effort, deadline, the commit before
+   and the spend so far) and appended them to this job step's output file and summary file. Both files held only those
+   lines (180 and 133 bytes, written at 12:20:10; created at the step's start), so I emptied them again; the step now
+   publishes no output or summary of its own from that call. The two files were read once, to check this.
+4. `tail -c 30000 JOURNAL.md`, a `tail` of the journal: the slip of runs 34, 36 and 39 (and run 50's 200 bytes). It
+   printed the end of W3c's run 47 entry and W3c's entries of runs 49 to 55 in full, all W3c's; no W3 entry.
+
+Then the names in `helium/checks/` and in W3c's folder, this file's line count and first 120 headings, `print_entry.py`
+in full, section 0 for runs 1, 54 and 55 by line range, the preflight's `write_github_files` and argument parser (lines
+236 to 262) and a `grep` of it for the two variables, and `print_entry.py W3c` saved to `/tmp`, then read by line and
+character range: each line's length, lines 1, 3 and 5 to 7, the status line's first 3 000 and last 9 000 characters,
+the notes line's first 400 and last 3 500 characters, and a `grep -o` of both lines for their "Run 5x (…" labels. From
+there on the rule was kept. Also seen, all allowed: this file's last six headings, section 66 (items 3 and 4 and its
+Next) and sections 67 and 68 by line range; W3c's own code (`he_2p_sub.py`'s docstring, `_arb`, `h_source_parts` to
+`sigma_matrix`, `po_parts`, `po_sigma_matrix`, `readings` to `main` and a `grep` of its function names;
+`he_2p_sub_subset_trial.py` in full; the docstrings of `he_2p_odd.py`, `he_pl3_sub.py` and `he_2p_w.py`; a `grep` of
+`he_2p_odd.py` for its source functions; line counts of four more W3c modules); the outputs `he_2p_sub_readings_output.txt`
+and `he_2p_sub_subset_trial_output.txt` (lines cut to 200 to 260 characters, and parsed by a script in `/tmp`); the head
+and test names of `tests/test_w3c_2p_sub.py`; the head of `tools/test_shards.py`; `nproc`, `free`, `lscpu`, `uptime`
+and `ps` (this run's jobs and system processes only); this run's own job outputs in `/tmp`, `grep`s of W3c's two
+readings outputs, and, from a copy of the task file in `/tmp` after the edit, W3c's new run 56 paragraph and Next.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes`
+of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
+`tests/test_w3_*.py` (two shard lists from `tools/test_shards.py` filtered by `grep -v`; only their word counts and
+their count of `test_w3_` (0) were printed, and then only the tests' progress lines and summaries). Every `git pull` and
+`git push` wrote its output to a file in `/tmp` that was not printed (only the exit codes were). The task-file edit was
+made by a script that changed only W3c's entry and printed only whether every other line was unchanged.
+
+**Decision for run 56.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47 and 49 to 54: nothing of the lead's was seen.
+It redid section 67's σ readings on the shared 2³P states with run 55's fix (section 69). Its transcript holds no number
+of the lead's, so later runs may read it. **Lessons:** run `tools/agent_preflight.py` with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset, as runs 54 and 55 did (`env -u GITHUB_OUTPUT -u GITHUB_STEP_SUMMARY`); and never `tail`
+the journal: list its headings first.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -6435,3 +6480,123 @@ it was the second, σ wrong on those functions, by rounding rather than by formu
 A₃,N T part settles with c ≤ 1 and with c ≤ 2, and whether "sub" stays below "dir" there. (2) to (5) as in section 67's
 list (η and ζ in the even channels with their own (S1) to (S3), the fast build, R_N(k), appendix C's A₃ to D₃, trials,
 the rule). Route B of (C2) is a row-by-row check of σ that the even channels' sources can copy.
+
+## 69. Run 56: section 67's σ readings redone with run 55's fix: nothing breaks the k = 0 bound, and the odd channels' A₃,N T parts settle (³Fᵒ near −19.25), the ladder's reach falling as 1/κ_top (blind; no integral over k, no QED number)
+
+Run 56 is blind to the lead (section 0). Code: `he_2p_sub.py` gains `readch` (`read`'s bases in the given channels
+only), and its docstring now lists `readc2`, `readboth` and `readch` (it named only `read`); σ's code is unchanged since
+run 55's fix. New `he_2p_sub_reach_model.py`, a one-variable model (item 3). Tests: `tests/test_w3c_2p_sub.py` gains 4
+fast tests that `main` passes each read command's channels, rungs and options to `readings`; new
+`tests/test_w3c_2p_sub_reach_model.py` (2 tests, under a second). Outputs: new `he_2p_sub_readings2_output.txt` and
+`he_2p_sub_reach_model_output.txt`; the subset test again, appended to `he_2p_sub_subset_trial_output.txt`. The
+quantities are section 67 item 3's ("sub", "dir", the A₃,N and G₃,N T parts). Every helium number below is on a finite
+basis and is an estimate; nothing was integrated over k. Up to five jobs ran side by side with the fast tests, on 2
+physical cores (4 threads), 1 to 8 minutes each.
+
+**1. Section 67's readings with the fixed σ** (the same commands and bases; in brackets section 67's value with the
+rounded σ, where it differs in the digits shown; "dir" and the G₃,N T parts, which use no closed form, came out as in
+section 67 to every printed digit):
+
+| ω | ladder | channel | functions | sub | dir − sub | A₃,N T part |
+|---|---|---|---|---|---|---|
+| 2 | none | ³Fᵒ | 60 | 1.405 211 14 | −0.115 35 | −6.696 |
+| 2 | none | ³Dᵒ | 30 | 0.857 807 39 | −0.083 90 | −4.620 |
+| 2 | none | ³Pᵒ | 105 | 0.543 625 84 | −0.030 17 | −3.499 |
+| 3 | none | ³Fᵒ | 120 | 1.444 342 50 | −0.074 37 | −8.258 |
+| 3 | none | ³Dᵒ | 60 | 0.885 806 42 | −0.055 23 | −5.702 |
+| 3 | none | ³Pᵒ | 168 | 0.552 659 87 | −0.020 40 | −4.046 |
+| 2 | std5 | ³Fᵒ | 156 | 1.494 840 25 [1.494 840 31] | +0.002 773 | −19.258 [−19.419] |
+| 2 | std5 | ³Dᵒ | 78 | 0.924 332 39 | +0.001 158 | −13.678 |
+| 2 | std5 | ³Pᵒ | 201 | 0.561 720 72 | −0.001 317 | −7.240 |
+| 3 | std5 | ³Fᵒ | 312 | 1.495 087 39 [1.495 093 24] | +0.000 514 | −19.236 [−39.940] |
+| 3 | std5 | ³Dᵒ | 156 | 0.924 214 92 | +0.000 505 | −13.658 |
+| 3 | std5 | ³Pᵒ | 360 | 0.566 905 37 | +0.000 683 | −8.188 |
+| 3 | r2b | ³Fᵒ | 440 | 1.495 104 70 [1.495 115 84] | +0.000 546 | −19.265 [−61.885] |
+| 3 | r2b | ³Dᵒ | 220 | 0.924 228 16 | +0.000 070 | −13.684 |
+| 3 | r2b | ³Pᵒ | 488 | 0.566 924 92 | +0.000 387 | −8.210 |
+| 4 | std5 | ³Fᵒ | 498 | 1.495 181 26 | +0.000 222 | −19.256 (new, `readch 4 Fo,Do …`) |
+| 4 | std5 | ³Dᵒ | 249 | 0.924 184 85 | +0.000 300 | −13.671 (new) |
+| 4 | std5 | ³Pᵒ | 540 | 0.567 070 04 | +0.000 403 | −8.215 (new, `readch 4 Po …`) |
+
+**2. Section 67 item 5's trials with the fixed σ** (ω 3, std5's rungs up to the top shown, steep functions with c ≤ 2 in
+³Fᵒ; the last row adds a rung at 10 240, new; "step" is the change of the A₃,N T part from the row above):
+
+| top rung | functions | sub | dir | A₃,N T part | step | step / step above |
+|---|---|---|---|---|---|---|
+| 10 | 192 | 1.494 327 13 | 1.492 422 83 | −15.790 | | |
+| 40 | 228 | 1.495 055 58 | 1.494 963 39 | −18.156 | −2.366 | |
+| 160 | 264 | 1.495 086 02 | 1.495 223 02 | −18.959 | −0.803 | 0.339 |
+| 640 | 300 | 1.495 087 59 [1.495 119 65] | 1.495 390 37 | −19.179 [−25.33] | −0.220 | 0.274 |
+| 2 560 | 336 | 1.495 087 69 [**2.000 510**] | 1.495 576 15 | −19.236 [**−1 552 366**] | −0.057 | 0.259 |
+| 10 240 | 372 | 1.495 087 70 | 1.495 795 32 | −19.251 | −0.0144 | 0.253 |
+
+With c ≤ 2 in ³Dᵒ (std5, 168 functions): sub 0.924 215 00 [0.924 216 00], A₃,N T part −13.658 [−16.265]. Item 5's
+second row, steep pairs in both orders in ³Fᵒ (`readboth`, 504 functions): sub 1.495 088 98 [1.495 094 82], A₃,N T
+part −19.236 [−39.941]; the second electron's order adds −0.000 17 to it.
+
+**3. What the readings show.**
+- **Nothing breaks the k = 0 bound now.** "sub" grows on every nested sequence, as it must for a fixed Φ: at ω 3 from
+  none to std5 to r2b in each channel (³Fᵒ 1.444 342 50, 1.495 087 39, 1.495 104 70; ³Dᵒ 0.885 806 42,
+  0.924 214 92, 0.924 228 16; ³Pᵒ 0.552 659 87, 0.566 905 37, 0.566 924 92), from c ≤ 1 to c ≤ 2 to the rung at
+  10 240 in ³Fᵒ (1.495 087 39, 1.495 087 69, 1.495 087 70), and with each new top rung (table 2). On every basis
+  whose ladder reaches 160 or more, "sub" lies below "dir", by 7 × 10⁻⁵ to 2.8 × 10⁻³, except in ³Pᵒ at ω 2 std5
+  (−1.3 × 10⁻³). That is no contradiction: "dir" is no bound on any basis, and in ³Pᵒ, where H − E is not positive
+  (2³P's own space), "sub" is none either. Section 67's jump to 2.0005 is gone: 1.495 087 69 on the same basis.
+- **³Fᵒ's A₃,N T part settles**: −19.258, −19.236, −19.256 at ω 2, 3, 4 (std5, c ≤ 1); −19.265 on r2b (ω 3);
+  −19.236 with c ≤ 2, −19.251 with the rung at 10 240. Section 67's growth (−19.4, −39.9, −61.9, then −1.55 × 10⁶) was the
+  rounding's. Its spread: 0.022 over ω 2 to 4, −0.029 from std5 to r2b (ladder density), −0.014 from the top rung 2 560
+  to 10 240 (reach). For 2³S, A₃,N moved by −0.16 from std to dense (section 27).
+- **The ladder's reach falls as 1/κ_top.** Each new top rung, four times the last, adds about a quarter of the step
+  before (ratios 0.339, 0.274, 0.259, 0.253 in table 2). A one-variable model in code says what that means
+  (`he_2p_sub_reach_model.py`): a target r^s e^(−r), projected on r^(2+a) e^(−κr) (a = 0, 1, 2; the l₁ = 2 part of
+  ³Fᵒ's kind-3 functions) on the exponents 1 and 2 plus the same ladder, in the norm ∫ u v r² dr. The ratio tends to
+  4^−(2s+3), since the part the ladder misses lies within about 1/κ_top of the origin: for s = −1 (a 1/r singularity)
+  0.687, 0.320, 0.261, 0.252, 0.250, 0.250 for the tops 40 to 40 960, about 1/16 for s = −1/2. The helium ratios
+  follow the s = −1 sequence. In the model the rest after a rung is a third of the last step (7.28 × 10⁻⁵ against
+  7.22 × 10⁻⁵ at 10 240), so on the helium basis the rest beyond 10 240 is about 0.0144/3 = 0.005 (an estimate by this
+  extrapolation). So (E − H)X looks square integrable in ³Fᵒ, with a 1/r singularity at the nucleus; the first
+  alternative of section 67 item 5 falls away, and the subtracted form's A₃ is finite there. (The behaviour of
+  (E − H)X at the nucleus was not derived in code; the model only maps a ratio to a power.)
+- **³Dᵒ's settles too**: −13.678, −13.658, −13.671 at ω 2, 3, 4 (std5); −13.684 on r2b; −13.658 with c ≤ 2 (section
+  67's −16.27 was the rounding's).
+- **³Pᵒ was barely affected by the rounding** ("sub" the same to 12 digits, the A₃,N T part within 1.5 × 10⁻⁸): −7.240,
+  −8.188 at ω 2 and 3 (std5), −8.210
+  on r2b, −8.215 at ω 4. From ω 3 to 4 it moves by −0.027 (from ω 2 to 3 by −0.95), so it settles in ω too. Its own
+  level's part of the k = 0 reading is −2.3 × 10⁻¹² at ω 4 (k_p 5.4 × 10⁻⁷).
+- **Where the rounding mattered**: in ³Fᵒ on every steep basis, and in ³Dᵒ with c ≤ 2. The rounded "sub" was too large
+  by 6 × 10⁻⁸ (ω 2 std5), 5.8 × 10⁻⁶ (ω 3 std5), 1.1 × 10⁻⁵ (r2b), 3.2 × 10⁻⁵ (c ≤ 2 to 640) and 0.505 (c ≤ 2 to
+  2 560), in ³Dᵒ with c ≤ 2 by 1.0 × 10⁻⁶; the rounded A₃,N T parts too large in size by 0.16 (ω 2 std5) up to
+  1.55 × 10⁶, in ³Dᵒ with c ≤ 2 by 2.6. The bases without steep functions came out the same to every printed digit
+  (12); on the steep bases ³Dᵒ with c ≤ 1 and ³Pᵒ kept "sub" to 12 digits and moved their A₃,N T parts by 3.2 × 10⁻⁷
+  or less. So section 68's model result holds on the shared states: the rounding made section 67's puzzle in full.
+
+**4. The top rung's reach in each channel with c ≤ 1** (ω 3, std5's rungs up to the top shown: `readch 3 Do,Po 5 10 40
+160 640`, item 1's `read 3 …` and `readch 3 Fo,Do,Po 5 … 2560 10240`; new; A₃,N T parts, and in brackets the step
+from the column before):
+
+| channel | top 640 | top 2 560 | top 10 240 | step / step before |
+|---|---|---|---|---|
+| ³Fᵒ | | −19.236 | −19.250 [−0.014 45] | (c ≤ 2, table 2: 0.253) |
+| ³Dᵒ | −13.616 | −13.658 [−0.042 19] | −13.669 [−0.010 92] | 0.259 |
+| ³Pᵒ | −8.162 | −8.188 [−0.025 20] | −8.194 [−0.006 51] | 0.258 |
+
+In all three channels each fourfold rung adds about a quarter of the step before, as in table 2 and in the model (item
+3). By the same extrapolation the rest beyond 10 240 is about 0.005 (³Fᵒ), 0.004 (³Dᵒ) and 0.002 (³Pᵒ); estimates.
+"sub" grows by about 10⁻⁸ with the rung at 10 240 (³Fᵒ 1.495 087 394 → 402, ³Dᵒ 0.924 214 916 → 925, ³Pᵒ
+0.566 905 369 → 380), while "dir" rises in each channel (by 2.4 × 10⁻⁴, 4.7 × 10⁻⁴ and 1.6 × 10⁻³), as it did with
+each top rung in table 2 (+1.9 × 10⁻⁴ and +2.2 × 10⁻⁴ for 2 560 and 10 240). The direct form is no bound, and on these
+ladders its k = 0 reading does not settle in the top rung. So section 67 item 3's "the two forms meet at k = 0" held
+only to the 5 × 10⁻⁴ seen there, at the top rung 2 560; the subtracted form is the one that settles.
+
+**5. The subset test again** (`he_2p_sub_subset_trial.py`, the basis of table 2's 2 560 row, 99 s): the whole basis gives
+"sub" 1.495 087 692 05 ("dir" 1.495 576 149 23, as before). Without each rung's four c = 2 functions "sub" is
+1.495 087 584, 619, 602, 659, 688 and 691 (rungs 5 to 2 560), each below the whole basis, as a subset must be; rung
+2 560's four add 6 × 10⁻¹⁰ (section 67 item 6: 0.505). The four functions alone give 0.82 down to 3.3 × 10⁻⁸, and the
+largest one-function value is 1.038 (#131), all as in section 67: on so few functions the rounding did not show.
+
+**Next, for a blind run, before rule HE2P-E3** (section 67's list, (1) now done): (2) η = ⟨F|A|Y⟩ and ζ = ⟨F|A|v⟩ in ³S,
+³Pᵉ and ³Dᵉ (R3c's de.py couplings, `he_2p_fastmat.de_ket`), each with its own (S1) to (S3) and a row-by-row route B
+as in section 68's (C2); (3) σ, η and ζ by block products (section 67 item 4), since σ by this route costs 1 to 8
+minutes per channel at ω 2 to 4, and the rule's bases are larger; (4) R_N(k) on the steep bases, the plateau against
+appendix C's F₃, and A₃,N, with the top rung's reach read by the 1/κ_top law above; (5) appendix C's A₃ to D₃ for 2³P;
+trials; then the rule, its rows and one application.
