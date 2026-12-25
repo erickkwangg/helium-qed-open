@@ -1354,6 +1354,47 @@ exit codes were).
 the last panel of rule HE2P-E2's rows, merged and pushed them, and only then applied the rule once (section 62). Its
 transcript holds no number of the lead's, so later runs may read it.
 
+### Run 50 (2026-12-25, start 07:23 UTC): the slip of runs 5 to 49, nothing of the lead's seen
+
+Run 50's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 44 to 49 and the log lines of runs 45 to 49 (the session's
+start-up context listed the last five), and the names in the repository's root. Then the line counts of the journal, the
+task file, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md`, `README.md` and `POLICIES.md`, and the journal's last 15
+headings by `grep -n "^## " JOURNAL.md | tail -15` (all W3c's, runs 34 to 49). Then W3c's run 39 to 49 entries by line
+range (`sed -n 4600,4791p`; the tool saved the output outside the repository and showed its first 2 KB, the start of
+W3c's run 39 entry), and W3c's runs 47 and 49 again by line range. Then the names in `tools/`, `helium/` (folder names
+only), `helium/checks/` and W3c's folder, `print_entry.py`'s head and `print_entry.py W3c` (saved to `/tmp`, read by line
+and character range); from there on the rule was kept. Also seen, all allowed: this file's size, its first 30 headings
+and last 40 headings, its first 30 lines (cut at 600 characters), section 0's run headings 42 to 49, section 0 for runs
+47 to 49, sections 1 to 3, 60 and the end of 62; W3c's own code (`derive_odd_channels.py`'s head, `parts` and `weights`;
+`he_2p_channels.py`'s header, sources, matrices, identities and `shared_state_rows`; `he_2p_pk.py`'s head; function names
+of `he_2p_dj.py` and `he_2p_odd.py` and a `grep` of the latter for its weights); R3c's `derive_pe.py` helpers, `pe.py`'s
+monomial helpers and `Elements.integral`, `po.py`'s `Elements`, `de.py`'s `integral`; the shared `pstate.py` (its set,
+elements and `build_components_p`) and `solver.py`'s `Primitive`; `tools/test_shards.py`'s head; the names and `SETS` in
+`tests/test_w3c_2p_channels.py`; `CLAIMS.md` through a filter that printed only its count of P rows, the largest P number
+and W3c's own rows P-173 to P-177 cut at 160 characters; the run's `GITHUB_RUN_ID`. YPP18's e-print (arXiv:1808.00806v3)
+was downloaded again into its own folder in `/tmp` (sha256 as in section 1) and read at source lines 280 to 350, 420 to
+520 and 853 to 905. **One search of it, a `grep` for `G_3` and `F_3`, also printed source lines 621 and 622: the rows of
+YPP18's Table 1 that give the published G₃ and F₃ of 2³S and 2³P.** These are published constants, not the lead's, so
+the blind rule is kept; but W3c has not yet computed G₃ or F₃ for 2³P, so a later comparison of those two constants with
+the printed ones is not blind to them (the numbers are not repeated here). Not opened: `helium/w3/`, `tests/test_w3_*.py`,
+W3's or W3b's entries, W3's journal entries, W3's claim rows, W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
+`tests/test_w3_*.py` (shard lists made by `ls tests/test_*.py | grep -v "^tests/test_w3_"` and split by a script, never
+printed; only their counts and a count of lead files in each, zero), counts only. Every `git pull` and `git push` wrote
+its output to a file in `/tmp` that was not printed (only the exit codes were). Checking that the task-file edit stayed
+inside W3c's entry, `git diff -U0 helium/TASKS.md | grep '^@@'` printed two hunk headers, and git's header context showed
+one line from outside W3c's entry: the preamble line "Conventions for all six tasks (they follow R3's and R3c's practice):"
+(no number; nothing of W3's or W3b's entries). Late in the run, before appending its journal entry, it printed the
+journal's last 200 bytes with `tail -c 200` (run 39's slip, against the rule never to `tail` the journal); they held only
+the end of W3c's own run 49 entry (its "Next" and "Status" lines). The helper `tools/agent_preflight.py` was run once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset and its output saved to `/tmp`; only its `run`, `task` and `role` lines
+were printed (true, W3c, checker).
+
+**Decision for run 50.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47 and 49: nothing of the lead's was seen. It checked
+YPP18 equation `30`, tied P_L3's 2³P weights to run 46's, and built and tested the W source of P_L3 in the even channels
+(section 63). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5530,3 +5571,86 @@ section 2). Nothing is compared with W3 or with a published value.
   `he_el2p.py` reproduces its committed output number by number, every guard passes, claim P-177's value and u are the
   estimator's, and the guard (e) lines at k ≈ 979 all pass) passed in full, under a second.
 - **Next**: the 2³P terms E_L1 and E_L3, each under its own rule pushed first (the plan in W3c's task entry).
+
+## 63. Run 50: YPP18 equation `30` checked and P_L3's 2³P weights tied to run 46's; ⟨L²⟩; the W source of P_L3 in the even channels, with an exact by-parts identity and its k = 0 form on the shared states (blind; no integral over k, no QED number)
+
+Groundwork for a rule HE2P-E3 (E_L3 of 2³P). Section 60 left, among others, three items: YPP18 equation `30`'s weights
+related to section 60's (1, 2/3, 3/5) by code, ⟨L²⟩ of the 2³P state, and the source of P_L3's W term in the even
+channels. All three are done here, exactly. Code: `ypp18_eq30.py` (SymPy, 66 identities, 3.4 s) and `he_2p_w.py` (exact
+rationals and arb); outputs `ypp18_eq30_output.txt`, `he_2p_w_output.txt`; test `tests/test_w3c_ypp18_eq30.py` (21 tests,
+about 14 s).
+
+**Source.** YPP18's e-print, arXiv:1808.00806v3, downloaded again (sha256 as in section 1): `eq:PL3c` (source lines 306
+to 322), the normalization ⟨φ^i|φ^i⟩ = 1 (line 421, W3c's division by N = Σ_j ⟨Φ^j|Φ^j⟩), equation `30` with T^ijk,
+T^ij, T^i and T'^i (lines 466 to 486), the weights of P^sym_L3,1..3 (lines 494 to 496), and appendix C's G₃ and F₃
+(lines 872 to 889).
+
+**Equation `30` and the weights** (`ypp18_eq30.py` (A) to (C)):
+- Equation `30` holds as printed on a general tensor A^ijk = Σ_a r_a^i p_a^j φ^k (27 symbols, factor order kept); T^ijk
+  and T^ij are symmetric and traceless. A changed coefficient in T^i breaks it (test).
+- On X, the part of the left side traceless in (i, j) (built by run 46's own `_sym_traceless_ij`), run 46's parts are
+  YPP18's tensors up to constants: **T^ijk = X3, T^ij = Z/3, T^i = (3/10) Y**, and T'^k = (A^llk − 2T^k)/3. The trace part
+  of A has no T^ijk, T^ij or T^i, so the traceless T+ of `eq:PL3c` and YPP18's tensors agree.
+- On two general tensors (bilinear; unique solution): Σ X·X' = T3·T3' + 6 T2·T2' + (20/3) T1·T1' = X3·X3' + (2/3) Z·Z'
+  + (3/5) Y·Y', the latter equal to run 46's `weights()`. Bilinear on general tensors means it holds with any operator G
+  that acts on the functions only (checked also on three random rational tensors and a random symmetric G).
+- `eq:PL3c`'s first term is (k²/10) 3 Σ⟨X|G|X⟩, so the L = 1, 2, 3 weights are (3/10)(20/3, 6, 1) k² = (2, 9/5, 3/10) k²
+  on YPP18's T^i, T^ij, T^ijk: **exactly YPP18's printed (3k²/2)(4/3, 6/5, 1/5)**. On run 46's parts, the weights that a
+  2³P P_L3 code must use are **(9/50, 1/5, 3/10) k² on (Y in ³Pᵒ, Z in ³Dᵒ, X3 in ³Fᵒ), divided by N**. No normalization
+  of the paper's is left open.
+
+**⟨L²⟩** ((D)): L²(r1^k f) = 2 r1^k f and L²(r2^k f) = 2 r2^k f for a generic f(r1, r2, r). So for 2³P the second term of
+`eq:PL3c` is −(k²/10)(5/(2k))·2 = −k/2, and **k P_L3 gets exactly −k²/2 from it** (nothing for 2³S).
+
+**The W operator** ((E1) to (E4)). With M_a^ij = 2δ^ij r_a² − r_a^i r_a^j: ∂_a^i M_a^ij = 0, so p_a^i M_a^ij = M_a^ij p_a^i
+and W^j = Σ_a M_a^ij p_a^i = −i w^j is Hermitian. On one half of a ³Pᵒ state, checked component by component:
+w^i(r1^j φ) = δ^ij 2r1² φ + r1^i r1^j α + r2^i r1^j β, with **α = r1 φ_1 − φ + (r1² + d − 2r2²) q and
+β = r2 φ_2 + (r2² + d − 2r1²) q** (q = φ_r/r, d = r1·r2); the second half by exchange (α~, β~). Their parts: ³S, the trace
+6r1²φ + r1²α + dβ; ³Pᵉ, −(r1 × r2) β; ³Dᵉ, 2P[t1] α + P[t3] β (second half: 6r2²φ~ + r2²α~ + dβ~, +(r1 × r2) β~, 2P[t2] α~ +
+P[t3] β~). One table, `W_TERMS`, feeds both the SymPy checks and the source builder `he_2p_w.w_sources`. P_L3's W term for
+2³P is then −(k²/5) Σ_L W_L ⟨Ψ_L[w]|G_L|Ψ_L[∇]⟩/N = (k²/5) Σ_L W_L b_L[w]^T (H_L − (E − k) S_L)^-1 b_L[vel]/N, W_L = 1/3,
+1/2, 1/4 (the phases of W and P cancel). In the ³S channel it has the 2³S pole, with residue W_S c_w c_v/N (c = s^T b),
+to be deflated as in `he_2p_pk.py`.
+
+**Identity (IW)** ((E4) pointwise, then by parts): 2 Σ_ij (w^i Φ^j)(R^i Φ^j) + 5(r1² + r2²) Φ·Φ is a total divergence
+(SymPy, two generic functions), so C + C^T = −5M with C = Σ_L W_L B_L[w]^T S_L^-1 B_L[len] and M_fg = Σ_j ⟨Φ_f^j|(r1² +
+r2²)|Φ_g^j⟩/π², every entry, when the channel bases contain the length functions. M comes from `pstate.py`'s overlaps of
+the primitives with r1² and r2² moved into their powers (another code path). Results:
+- exact, max |C + C^T + 5M| = 0, on 8 P primitives at ω 1 (two exponent pairs; channels ³S 27, ³Pᵉ 7, ³Dᵉ 13) and on 10
+  at ω 2 (one pair; 35, 10, 20), so the q terms (c ≥ 1) are exercised;
+- each of the nine coefficients of `W_TERMS` changed by one is caught (residuals 23 to 7 × 10⁴), and so are a ³Dᵉ weight
+  of 1/3 and a wrong sign on the ³Pᵉ second half (tests).
+- Limit: (IW) tests the symmetric part of C only; an error that changed only C − C^T would pass it. So the builder is
+  also checked pointwise, (WP): on four explicit primitives (a, b, c up to 2, so q is exercised) at one point in general
+  position, SymPy applies w directly to Φ_f^j = r1^j φ_f(1, 2) − r2^j φ_f(2, 1) and forms the trace, the ε contraction and
+  the symmetric traceless part; the builder's ³S, ³Pᵉ and ³Dᵉ functions equal them to a relative 6 × 10⁻¹⁷³ (40-digit
+  evaluation; 13 components each, 3.7 s). This path uses neither `W_TERMS`' SymPy checks nor any integral. It catches a
+  changed coefficient of β (relative difference 0.71), a wrong sign on the ³Pᵉ second half (0.99) and the ³Dᵉ kinds 1
+  and 2 swapped (4.3).
+
+**(W0): the W term at k = 0 on the shared 2³P states** (`he_2p_w.py 3 4 5 6`, 75 s; channel bases from
+`he_2p_channels.chan_for`). With P = i[H, R], G(0)PΦ = −iRΦ on the span, so for an exact state ⟨W G(0) P⟩ =
+Σ⟨w^iΦ^j|R^iΦ^j⟩/N, which by (IW) is −(5/2)⟨r1² + r2²⟩. The mixed forms W_L b_w^T S^-1 l/N sum to it exactly for any x;
+the solve forms −W_L b_w^T (H − ES)^-1 b_vel/N differ from them by the state's own error only.
+
+| ω | N_P | −(5/2)⟨r1² + r2²⟩ | mixed − that | solve − mixed: ³S | ³Pᵉ | ³Dᵉ | Σ solve − that |
+|---|---|---|---|---|---|---|---|
+| 3 | 40 | −66.062 003 | 2.5 × 10⁻⁹¹ | 0.031 9 | −0.002 33 | −0.044 9 | −0.015 3 |
+| 4 | 70 | −66.059 301 | 9 × 10⁻¹⁰⁰ | 0.012 6 | −0.000 98 | −0.010 2 | +0.001 40 |
+| 5 | 112 | −66.058 733 | 1.2 × 10⁻⁹⁶ | 0.004 20 | −0.000 36 | −0.005 29 | −0.001 45 |
+| 6 | 168 | −66.058 702 | 2.0 × 10⁻⁹³ | 0.001 31 | −0.000 13 | −0.002 26 | −0.001 08 |
+
+(arb at 384 bits; "mixed − that" is the radius of a ball that contains 0.) Per channel the gap falls by a factor 1.9 to 4.4
+per ω step; the sum does not fall steadily, because ³S and ³Dᵉ have opposite signs. ⟨r1² + r2²⟩ of the 2³P state is
+26.4235 at ω 6. For a rule HE2P-E3, the mixed sum is an exact guard of the W term's sources, weights and normalization
+(as −3 is for P(k), section 49), and the solve − mixed gap measures the state's error in the W term at k = 0.
+
+**Also read: appendix C's first two constants** (lines 872 to 889): G₃ = (1/5)⟨p1^i(2δ^ij r² − r^i r^j)p2^j⟩ (r = r1 − r2;
+only the cross terms a ≠ b of the photon exponentials survive) and F₃ = ⟨E − V − 1/(5r)⟩. Both are expectation values on
+the state, so they give exact large-k checks of an assembled P_L3 of 2³P. The search that found them also printed Table 1's
+G₃ and F₃ rows (section 0), so a later comparison of these two constants with the printed ones is not blind to them.
+
+**Next, for a blind run, before rule HE2P-E3:** assemble P_L3(k) of 2³P pointwise from the three pieces (T+ in ³Pᵒ, ³Dᵒ,
+³Fᵒ with the weights above; −k/2 from ⟨L²⟩; the W term in the even channels, the 2³S pole deflated); compute G₃ and F₃ by
+appendix C's formulas on the shared states (G₃ needs a new matrix element, F₃ only the state's own V and 1/r) and read the
+large-k rows against them; then A₃ to D₃ of 2³P, trials, the rule, its rows and one application.

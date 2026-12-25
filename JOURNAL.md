@@ -4789,3 +4789,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the 2³P terms E_L1 and E_L3, each under its own rule pushed first. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 07:48 UTC — W3c Blind check of W3 (run 50)
+- Did: Run 50 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (aa4d5b4), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Groundwork for E_L3 of 2³P**, the retardation part of the relativistic Bethe logarithm. Three pieces were missing; all are now done, exactly, with no QED number:
+    - **The paper's equation 30.** It splits the photon's tensor operator on a P state by angular momentum. Checked in SymPy, and its weights tied to the ones run 46 derived for its own code.
+    - **⟨L²⟩ = 2** on any P state, so one term of P_L3 is exactly −k²/2.
+    - **The source of P_L3's third ("W") term** in the three even channels, with an exact identity, derived by parts, that tests it. A pointwise check against SymPy covers what that identity cannot see.
+  - Ran the identity's k = 0 form on the shared 2³P states (ω 3 to 6), as a guard for the coming rule.
+- Found:
+  - **Equation 30 holds as printed.** The paper's weights (3k²/2)(4/3, 6/5, 1/5) follow exactly from its definition of P_L3. Run 46's code can use them as (9/50, 1/5, 3/10) k², divided by the state's norm.
+  - **The W source passes every check.** The identity is exact on two model bases. Nine deliberately changed coefficients, a wrong weight and a wrong sign are all caught. The pointwise check agrees to 10⁻¹⁷² and catches three planted errors.
+  - **On the shared 2³P states the k = 0 identity holds** to 10⁻⁹¹ or better. The remaining gap is the state's own error; in each channel it falls by 2 to 4 per ω step.
+  - Read the paper's formulas for the two leading large-k constants of P_L3 (G₃ and F₃); they give exact checks for the next step. The same search also printed the paper's published values of those two constants (the paper's, not the lead's). Section 0 records it: a later comparison of those two constants is not blind.
+  - Tests: the fast set passed (1 343 passed, 6 skipped, without the lead's test files; two shards, 5 and 6 minutes). The new `tests/test_w3c_ypp18_eq30.py` (21 tests) passed in full in 14 s.
+  - No new claim: no value was formed.
+  - Corrected: the "Next" in W3c's task entry still listed the W source and equation 30's weights as needed; it now lists what remains.
+  - My mistakes: the usual order slip (commits listed before the helper script). Near the end I printed the journal's last 200 bytes with `tail`, which W3c's rule forbids (run 39's slip); they were the end of my own run 49 entry.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: assemble P_L3(k) of 2³P from its three pieces, with the 2³S pole deflated. Compute G₃ and F₃ by the paper's formulas on the shared states and read the large-k rows against them. Then the remaining constants, trials, rule HE2P-E3, its rows and one application; P_L1 of 2³P (double pole) after that. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
