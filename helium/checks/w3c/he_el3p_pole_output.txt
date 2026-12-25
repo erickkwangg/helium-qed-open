@@ -1,0 +1,30 @@
+# W3c run 62 (blind; NOTES.md section 75): python helium/checks/w3c/he_el3p_pole.py (no helium row integrated over k; no QED number)
+(S1) SymPy residuals (each must be 0):
+  P1, 0 < k0 < K: 0
+  P1, k0 < 0: 0
+  P1, d/dK: 0
+  P2, k_p -> 0+: 0
+  P2, k_p -> 0-: 0
+  P3: 0
+(M1) one-electron model (hyd_pole.Model, Zs = 0.6; K = 1000; 50 digits); E = -0.1249999978601102955
+  channel S (24 functions): lowest E - E_n 0.055, -0.08, -0.105; deflated level k0 = 0.0550000020035, A = 3.2320740935e-6
+    (M2) z^T u/(k0 z^T b_u) - 1 = 0.0, z^T v/(k0 z^T b_v) - 1 = 2.67e-51
+    path A (pseudostates) I = 0.01150726527826092714600404
+    path B, 12 nodes per panel: pole (P1) 0.00323381762536, smooth 0.0082734476528968275146, I = 0.01150726527826089474307358; B - A = -3.24e-17; plain rows through the pole (no split) - A = 9.91e-8
+    path B, 24 nodes per panel: pole (P1) 0.00323381762536, smooth 0.0082734476528968599175, I = 0.01150726527826092714600404; B - A = 8.03e-29; plain rows through the pole (no split) - A = 3.85e-7
+  channel P (20 functions): lowest E - E_n 1.94383e-9, -0.0694444, -0.0937502; deflated level k0 = 1.94383395931e-9, A = -1.52389756463e-20
+    (M2) z^T u/(k0 z^T b_u) - 1 = 7.92e-44, z^T v/(k0 z^T b_v) - 1 = 7.92e-44
+    path A (pseudostates) I = -5.458630828016941396473205
+    path B, 12 nodes per panel: pole (P1) -1.52389756471e-17, smooth -5.4586308280169270421, I = -5.458630828016927057339591; B - A = 1.43e-14; plain rows through the pole (no split) - A = 1.43e-14
+    path B, 24 nodes per panel: pole (P1) -1.52389756471e-17, smooth -5.4586308280169413812, I = -5.458630828016941396473205; B - A = 3.55e-26; plain rows through the pole (no split) - A = 3.58e-26
+(R) omega 3, ladders std5 (+ 10240, 40960, 163840, 655360), from he_2p_sub_rows_output.txt: steps of k R_N/10 (and A3_N) per rung, ratios of successive steps, and for the ladders to 163840 and to 655360 twice the last step against the geometric tail r/(1 - r) |last step| (estimates)
+  k = 1000: value on the top ladder -38.5076664726; steps -7.77e-5, -1.25e-5, -2.4e-6, -4.36e-7; ratios 0.16, 0.192, 0.182
+    to 163840: twice the last step 4.8e-6, geometric tail 5.72e-7 (ratio 8.39); to 655360: 8.72e-7, 9.68e-8 (ratio 9.01)
+  k = 10000: value on the top ladder -44.0738365759; steps -0.000363, -6.06e-5, -1.12e-5, -2.09e-6; ratios 0.167, 0.185, 0.186
+    to 163840: twice the last step 2.24e-5, geometric tail 2.53e-6 (ratio 8.84); to 655360: 4.17e-6, 4.78e-7 (ratio 8.73)
+  k = 100000: value on the top ladder -46.1933085114; steps -0.0012, -0.000194, -3.53e-5, -6.53e-6; ratios 0.161, 0.182, 0.185
+    to 163840: twice the last step 7.06e-5, geometric tail 7.88e-6 (ratio 8.96); to 655360: 1.31e-5, 1.48e-6 (ratio 8.81)
+  k = 1000000: value on the top ladder -46.9210009518; steps -0.00365, -0.000552, -9.96e-5, -1.82e-5; ratios 0.151, 0.181, 0.183
+    to 163840: twice the last step 0.000199, geometric tail 2.19e-5 (ratio 9.08); to 655360: 3.64e-5, 4.08e-6 (ratio 8.93)
+  A3_N: value on the top ladder -47.2656051839; steps -0.043, -0.0127, -0.00476, -0.00188; ratios 0.295, 0.376, 0.394
+    to 163840: twice the last step 0.00952, geometric tail 0.00286 (ratio 3.33); to 655360: 0.00375, 0.00122 (ratio 3.08)

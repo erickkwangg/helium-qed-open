@@ -1880,6 +1880,40 @@ read the rows on trial bases at ω 6 and 7 (section 74). Its transcript holds no
 read it. The rule of run 4 stands, and run 56's (the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset);
 never `tail` the journal (run 61 did; it showed only W3c's own entries because they were the newest).
 
+### Run 62 (2026-12-25, start 18:01 UTC): the slip of runs 5 to 61, and a `tail` of the journal as in runs 1 and 61; nothing of the lead's seen
+
+Run 62 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 61. It printed a
+   clean working tree and only W3c's own record: the commits of W3c's runs 57 to 61 and their log lines (the session's
+   start-up context listed the last five, run 61's and its log line).
+2. `wc -l` of the journal, the task list and `CLAIMS.md`, and `tail -c 12000 JOURNAL.md`, a `tail` of the journal (run
+   1's slip, which the task's notes forbid; run 61 made it too). It printed the end of W3c's run 59 entry and W3c's run
+   60 and 61 entries, only W3c's own.
+3. W3c's folder (its first 100 names), this file's line count and its headings, its lines 1 to 120 and 1780 to 1882
+   (section 0's runs 1 to 4 and 59 to 61 records), the rest of W3c's folder's names, and `print_entry.py`'s first 40
+   lines.
+
+Then `print_entry.py W3c` saved to `/tmp` and read by line and character range: each line's length and first 300
+characters, lines 4 to 6 in full, the status line's first 5 000 characters, and the notes line's first 3 500 and last
+7 000 characters. From there on the rule was kept. Also seen, all allowed:
+- This file: sections 74, 31, 32, 59 and 48 in full, and section 28's first 60 lines.
+- W3c's own code: `he_2p_sub_rows.py` (lines 1 to 140, 180 to 330 and 593 to 700, and its definitions),
+  `he_a3_own.py` and `he_a3_printed.py` (their docstrings), `pole_prescription.py` (lines 1 to 60) and `hyd_pole.py`
+  (lines 1 to 230), `he_kgrid.py` (lines 40 to 84), `he_el2p.py`'s `grid` and constants, `he_pl3_tail.py` (lines 1 to
+  140), `he_2p_b2.py`'s docstring, a `grep` of `he_2p_own_d_shared.py`, the stored values of
+  `he_2p_own_d_shared.json`, and the head of `tests/test_w3c_2p_sub_rows.py`.
+- W3c's own outputs: the headers of `he_2p_sub_rows_output.txt`, and its lines 101 to 131 and 421 to 441.
+- Other files: a `grep` of `PREREGISTRATION.md` for its basis rule (line 75), a `grep` of the shared `states.py`, the
+  names in `helium/wavefunctions/`, and the head of `tools/test_shards.py`.
+- `nproc`, `free` and `date`, and this run's own outputs in `/tmp`.
+
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, and the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run in two shards from `tools/test_shards.py`, with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 141 and 141, and their count of `test_w3_`,
+0, were printed). Only their progress lines and summaries were read.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -7503,3 +7537,126 @@ the last step, as PREREGISTRATION.md section 2 asks, is several times the geomet
 2³S pole in the k integral of E_L3 (section 48's prescription, carried over); (4) section 72's open gap; (5) Φ's size
 term: rows at ω 8 if the shared states allow it, else the steps above; trials; then the rule (one job per panel, item
 4), its rows and one application.
+
+## 75. Run 62: the two poles of the subtracted rows in the k integral of E_L3 (section 48 carried over, derived in SymPy, tested on a one-electron model); the ladder's reach term; appendix C's B₃ and C₃ on Φ against the rows (blind; no integral of helium rows over k, no QED number)
+
+Run 62 is blind to the lead (section 0). Code: new `he_el3p_pole.py` (output `he_el3p_pole_output.txt`) and
+`he_2p_a3_fit.py` (output `he_2p_a3_fit_output.txt`). Tests: `tests/test_w3c_el3p_pole.py` (4 tests, 16 s) and
+`tests/test_w3c_2p_a3_fit.py` (3 tests, under 1 s), both fast. No helium row was integrated over k. Every helium number
+is on a finite basis and is an estimate.
+
+**1. The poles in the k integral** (section 74's Next (3)). The integrand of E_L3 is kR(k)/10 = −kQ_N(k). In ³Pᵒ and ³S
+the rows split as Q_L(k) = A_L/(k_L − k) + Q_L,smooth(k) (section 73). Q_N is linear in the resolvent: there is no
+perturbed reference state, as there is in P_L1's second term. So both poles are simple, and section 48's (c1) gives
+the energy as the principal value. The pole part has the closed form
+
+  PV ∫₀ᴷ −kA/(k₀ − k) dk = A[K + k₀ ln|(K − k₀)/k₀|]   (P1)
+
+for any real k₀ other than 0 and K. For k₀ < 0, the case of a ³Pᵒ basis whose own level lies above E, it is the plain
+integral. The subtracted sources are u = (ES − H)x_u and v = (ES − H)x_v, with b = Sx the plain ones. So on any basis
+
+  uᵀM(k)⁻¹v = k²b_uᵀM(k)⁻¹b_v − k x_uᵀb_v − x_uᵀ(ES − H)x_v   (P3).
+
+The subtracted rows are therefore k² times the direct ones less a linear polynomial in k. They have the direct rows'
+poles and no others, with residues A_L = k_L²A_L^dir. The own level's term in (P1) is then
+k_p²A^dir[K + k_p ln|…|], which tends to 0 with k_p (P2). For the exact state the own level contributes nothing.
+
+- (S1) SymPy, exactly: (P1) as the limit ε → 0⁺ of the integral with [k₀ − ε, k₀ + ε] cut out, and as the plain
+  integral for k₀ < 0; its K-derivative; (P2) from both sides; and (P3) on symbolic 2 × 2 matrices. Every residual is 0,
+  and a wrong sign in (P1) leaves a nonzero one (checked once by hand in this run; not stored). The test also meets
+  mpmath's integral with the pole cut out, extrapolated in ε, to 10⁻¹⁸.
+- (M1) The one-electron model of section 48 (`hyd_pole.Model`; 50 digits) gets subtracted sources made as in (P3).
+  - The "³S" channel (24 functions) has one level below E, at k₀ = 0.055; the next lies at −0.080, where helium's 3³S
+    lies at −0.065. Its sources are u = (ES − H)S⁻¹Dφ and v = (ES − H)S⁻¹Dχ, with c = −1/15.
+  - The "own level" channel holds the reference's own Hamiltonian on another ladder (20 functions). Its lowest level
+    lies at k₀ = 1.9 × 10⁻⁹, and its source is X = z e^(−1.3r), with c = 9/50.
+  - Path A is the pseudostate sum, every level's term in closed form. Path B is a rule's estimator: deflate as in
+    `he_2p_sub_rows`, (P1) for the pole, and Gauss–Legendre for −kQ_smooth on rule HE2P-E2's panels (P0 in
+    ln(k + 1/25), P1 and P2 in ln k, K = 10³).
+  - Results, B − A: in "³S", −3.2 × 10⁻¹⁷ with 12 nodes per panel and 8 × 10⁻²⁹ with 24 (I = 0.011 507; the pole's
+    (P1) term is 0.003 234 of it, 28 %). In the own-level channel, 1.4 × 10⁻¹⁴ and 3.6 × 10⁻²⁶ (I = −5.459; the pole
+    term is −1.5 × 10⁻¹⁷).
+  - The plain rows integrated through the ³S pole by the same nodes miss by 9.9 × 10⁻⁸ (12 nodes) and 3.9 × 10⁻⁷ (24).
+    That error does not shrink with more nodes, so the split is needed. With the own level left in the smooth part
+    nothing changes (k₀² small).
+  - (M2) zᵀu/(k₀zᵀb_u) − 1 is below 10⁻⁴³, as (P3) requires for an eigenpair of the basis.
+- **For rule HE2P-E3:** take k_L and A_L of both poles from the same build as the rows (`SubRows.data[L]["kpole"]`,
+  `["A"]`). Add Σ_L A_L[K + k_L ln|(K − k_L)/k_L|] to the quadrature of −kQ_smooth on [0, K]. Above K the full row
+  goes to the tail (section 48, point 3). On ω 3 with the long ladder, k_p = 5.9 × 10⁻⁶ and A_p = −3.2 × 10⁻¹⁵, so
+  the own level's term there is about 3 × 10⁻¹¹ K.
+
+**2. The reach term** (section 74's Next (1); `he_el3p_pole.py reach`). The stored ω 3 rows on the ladders std5,
++10240, … +655360 parse into section 74 item 6's steps; the first block of each ladder is used, since run 61 found fast
+and ball blocks equal. From the 40960 rung on, successive steps of kR_N/10 fall by 0.18 to 0.19 at k = 10³ to 10⁶, and
+those of A₃,N by 0.38 to 0.39.
+
+- PREREGISTRATION.md section 2's u for a basis is twice the change between the two largest bases. For kR_N/10 that is
+  8.4 to 9.1 times the geometric tail r/(1 − r)|last step|, on the ladders to 163840 and to 655360 alike. For A₃,N it
+  is 3.1 to 3.3 times. At k = 10⁴ on the ladder to 655360 it is 4.2 × 10⁻⁶ (geometric tail 4.8 × 10⁻⁷).
+- So the rule's reach term can be u_reach = 2|I₃[top] − I₃[top − 1 rung]|. That costs one more set of rows per main
+  basis, about 1.25 times cheaper than the top set.
+- A size estimate from the pointwise steps, not an integral of rows: |step| grows about as √k (2.8 to 4.8 times per
+  decade). So twice the last step integrated to K is about (4/3)|step(K)|K: about 0.03 in I₃ for K = 10⁴ and 0.9 for
+  K = 10⁵ (2³S's whole u in I₃ was 4.0, section 32). The reach therefore allows K up to about 10⁴ with the 655360
+  ladder.
+
+**3. Appendix C's B₃ and C₃ on Φ, and Φ's own A₃ and D₃ fitted to the rows** (section 74's Next (2), begun;
+`he_2p_a3_fit.py`, the 2³P analog of section 28's `he_pl3_tail.py`).
+
+- Appendix C gives B₃ = 2√2Z²⟨4π[δ(r₁) + δ(r₂)]⟩ and C₃ = −2Z³⟨…⟩ (section 28). Appendix B gives B₂ = −√2Z²⟨…⟩
+  (`he_2p_b2.py`). So B₃ = −2B₂ and C₃ = √2ZB₂ exactly, for a P state as for an S state, since δ³ is a scalar.
+  `he_2p_own_d_shared.json` holds B₂ and Φ's s-wave cusp ratio ρ at ω 2 to 8 (run 44).
+- At ω 3: B₂ = −178.907 771, ρ = −0.001 701. That gives B₃ = 357.815 542 and C₃ = −506.027 593 as printed, and
+  357.206 861 and −505.166 787 times 1 + ρ ("Φ's own", as for 2³S and for P_L2 of 2³P).
+- Rows kR_N/10 by the fast route at section 28's 19 integer k (256 to 2²⁰, steps of about √2), on ω 3. Two jobs on the
+  ratio-4 ladder: std5 + 10240 + 40960 + 163840, and the same + 655360 (408, 204, 456; 222, 177, 499 functions, and
+  440, 220, 488; 238, 193, 547). One on a ratio-2 ladder, "r2 to 40960": r2b + 5120 + 10240 + 20480 + 40960, which
+  contains std5 + 10240 + 40960 (568, 284, 616; 302, 257, 739 functions; 12 to 19 s per k beside three other jobs).
+- The fits: A₃, D₃, E, F solved on four neighbouring nodes with B₃ and C₃ fixed. Then B₃ free on five nodes, C₃ fixed.
+
+| window (k) | ratio 4, to 655360: A₃ (Φ's B₃, C₃) | D₃ | ratio 2, to 40960: A₃ | D₃ |
+|---|---|---|---|---|
+| 256 to 724 | −47.317 137 | 1 146.0 | −47.351 549 | 1 117.9 |
+| 512 to 1 448 | −47.288 509 | 977.6 | −47.348 767 | 1 102.3 |
+| 1 024 to 2 896 | −47.265 992 | 738.7 | −47.347 017 | 1 083.0 |
+| 2 048 to 5 793 | −47.278 582 | 1 046.5 | −47.345 933 | 1 058.7 |
+| 4 096 to 11 585 | −47.285 032 | 1 284.6 | −47.345 241 | 1 028.0 |
+| 8 192 to 23 170 | −47.271 891 | 72.0 | −47.344 739 | 982.7 |
+| 16 384 to 46 341 | −47.266 651 | −750.1 | −47.344 375 | 918.2 |
+
+- **On the ratio-4 ladder the rows do not follow the large-k form.** A₃ wanders by 0.05 from window to window, and D₃
+  jumps from +1 285 to −750. With B₃ free, B₃ comes out 341.4 to 368.6, −4.4 % to +3.2 % from Φ's own. The ladder to
+  655360 gives the same fits as the one to 163840 to 10⁻⁵, so this is not the reach.
+  - A least-squares fit of the standard form on k = 512 to 65 536 leaves residuals of 3 to 7 × 10⁻⁴ that change sign
+    four times. Adding a free C₃, a ln k/√k, a ln²k/k or a 1/k² term leaves the rms at 2 to 7 × 10⁻⁴, with wild
+    coefficients (a one-off script in this run; not stored).
+- **On the ratio-2 ladder they do.**
+  - With B₃ and C₃ fixed, A₃ and D₃ drift smoothly and slowly: A₃ from −47.3515 to −47.3444, D₃ from 1 118 to 918.
+  - With B₃ free, B₃ = 356.360, 356.505, 356.543, 356.592 and 356.508 on the five windows from 512 to 32 768. That is
+    −0.24 % to −0.17 % from Φ's own 357.207 (−0.40 % to −0.34 % from the printed 357.816), the same on every window
+    to 6 × 10⁻⁴. A₃ comes out −47.3425 to −47.3436 and D₃ 1 130 to 1 152.
+  - So appendix C's B₃ holds on 2³P's rows to about 0.2 % on ω 3. The remaining 0.2 % may be the ladder's density,
+    item 4.
+- **The fitted A₃ lies above the basis's own A₃,N** (−47.344 180 on the ratio-2 ladder), by +0.000 6 to +0.001 7 with
+  B₃ free. Yet the T part of A₃,N can only fall as the basis grows (a bound, section 28). The reach to 40960 also
+  still misses about −0.008 in A₃,N, judged from the ratio-4 ladder's steps (section 74 item 6). So the fits' A₃ is
+  biased at the 10⁻² level. Φ's own A₃ for the rule still needs a direct route (section 28's `he_a3_own.py` for 2³S;
+  for 2³P not yet built), or rows on a denser and longer ladder.
+
+**4. The ladder's density** (new; `he_2p_a3_fit_output.txt`, differences by a one-off script from the three jobs'
+rows). The ratio-2 ladder lowers kR_N/10 against the ratio-4 one by:
+
+| k | 256 | 1 024 | 4 096 | 16 384 | 65 536 | 2²⁰ | A₃,N |
+|---|---|---|---|---|---|---|---|
+| ratio 2 (to 40960) − ratio 4 (to 163840) | −0.024 2 | −0.038 3 | −0.052 4 | −0.062 2 | −0.068 2 | −0.071 9 | −0.080 5 |
+| reach: ratio 4 to 655360 − to 163840 | −1.1 × 10⁻⁷ | −4.4 × 10⁻⁷ | −1.2 × 10⁻⁶ | −2.7 × 10⁻⁶ | −5.3 × 10⁻⁶ | −1.9 × 10⁻⁵ | −0.001 9 |
+
+- The density step is 10⁴ to 10⁵ times the reach step. Its increments between neighbouring nodes swing with a period of
+  about 16 in k, a factor 4 in κ ∼ √(2k), which is the ratio-4 ladder's own period. That is the wander of item 3.
+- The T part's bound fixes the sign: the ratio-2 ladder contains the ratio-4 one up to 40960, and both rows and A₃,N fall.
+- Size, a design estimate from pointwise steps and not an integral of rows: a step of 0.04 to 0.06 over 10³ to 10⁴ is
+  worth several hundred in I₃ (2³S's whole I₃ was −5 160). **So rows on std5 (ratio 4) cannot serve rule HE2P-E3
+  above k ≈ 10², and section 74's ω 6 and ω 7 rows, all on std5, carry this error.** Section 74's ω and reach steps
+  are differences on one ladder; the density error is not in them.
+- 2³S's rules used dense ladders from the start (section 28: `densex`, ratio 2 with midpoints), and E_L2 of 2³P used
+  `half` (ratio √2) with `r2` for u_dens (section 59).
