@@ -17,8 +17,11 @@ sources (source_matrix for ³Dᵒ and ³Fᵒ, po_source_vector for ³Pᵒ on R3c
 r2sum_matrix (pstate.py). The identity ties the three channels together through the weights, which run 46's (O4) (each
 channel alone) does not. On a shared state x it reads x^T C x / N = -(5/3) <r1^2 + r2^2>.
 
-Run:  python helium/checks/w3c/he_2p_t0.py [omega ...]   ((T0) on two model bases, each weight changed by 10 %, then the
-                                                          mixed form on the shared 2³P states at these omega)
+(T0p) po_self_pole: the ³Pᵒ channel holds the 2³P state's own space; <Phi|Y_vel(Phi)> = 0 for every real Phi, and the
+channel's lowest level, a little below E on the larger basis, puts a pole at a small k_p = E - E_low with a small residue.
+
+Run:  python helium/checks/w3c/he_2p_t0.py [omega ...]   ((T0) on two model bases, each weight changed by 10 %, then (T0p)
+                                                          and the mixed form on the shared 2³P states at these omega)
 """
 import os
 import sys
@@ -111,6 +114,43 @@ def shared_state_t0(omega, prec=384):
     return st, rows, tot, target
 
 
+def po_self_pole(omega, prec=384, shift=Fraction(-2134, 1000)):
+    """The ³Pᵒ channel's own state, on t_chan's po basis for the shared 2³P state at omega: (a) c_self = <Phi|Y_vel(Phi)>/N
+    with Phi itself (its primitives are po functions), which vanishes for every real Phi (X^ij is antisymmetric as a real
+    operator and symmetric in i, j); (b) the channel's lowest eigenvalue E_low (inverse iteration from shift), the pole's
+    position k_p = E - E_low >= 0 and its residue w_Po c^2/N with c = s^T b_vel (s the S-normalized lowest eigenvector)."""
+    from solver import lowest_eigenvalue
+    from states import STATE_SETUPS, solve_state
+    st = solve_state("2^3P", omega, prec=prec)
+    basis = t_chan(omega, STATE_SETUPS["2^3P"]["sets"])["Po"]
+    index = {(f.a, f.b, f.c, f.alpha, f.beta): i for i, f in enumerate(basis)}
+    H, S = po.build_matrices(basis, 2, sign=-1)
+    Bv = flint.fmpq_mat(len(basis), len(st.basis))
+    for j, f in enumerate(st.basis):
+        cv = odd.po_source_vector(basis, f, "vel")
+        for i in range(len(basis)):
+            Bv[i, j] = cv[i, 0]
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        xa = flint.arb_mat([[v] for v in st.x])
+        N = 6 * st.s
+        b = flint.arb_mat(Bv) * xa
+        emb = flint.arb_mat(len(basis), 1)
+        for v, f in zip(st.x, st.basis):
+            emb[index[(f.a, f.b, f.c, f.alpha, f.beta)], 0] += v
+        c_self = (emb.transpose() * b)[0, 0] / N
+        Elow, u = lowest_eigenvalue(H, S, shift, prec=prec)
+        Sa = flint.arb_mat(S)
+        sv = u * (1 / (u.transpose() * Sa * u)[0, 0].sqrt())
+        c = (sv.transpose() * b)[0, 0]
+        overlap = (sv.transpose() * Sa * emb)[0, 0] / N.sqrt()
+    finally:
+        flint.ctx.prec = old
+    return dict(n=len(basis), E=st.energy, Elow=Elow, kp=st.energy - Elow, c_self=c_self, c=c,
+                residue=TWEIGHTS["Po"] * c * c / N, overlap=overlap)
+
+
 def main(argv=()):
     for om, sets in ((1, hw.SETS), (2, [(Fraction(1), Fraction(2))])):
         t = time.time()
@@ -132,6 +172,12 @@ def main(argv=()):
         if worst == 0:
             raise AssertionError("sabotage not caught")
     for om in [int(a) for a in argv if a.isdigit()]:
+        t = time.time()
+        r = po_self_pole(om)
+        print(f"(T0p) ³Pᵒ own state, shared 2³P at omega {om} (po basis {r['n']}): <Phi|Y_vel(Phi)>/N = {r['c_self'].str(3)}; "
+              f"E_low = {r['Elow'].str(15)} (E = {r['E'].str(15)}), pole at k_p = E - E_low = {r['kp'].str(5)}, "
+              f"c = s^T b = {r['c'].str(5)}, residue w_Po c^2/N = {r['residue'].str(5)}, <s|Phi>/sqrt(N) = "
+              f"{r['overlap'].str(12)}  ({time.time() - t:.1f} s)", flush=True)
         t = time.time()
         st, rows, tot, target = shared_state_t0(om)
         print(f"(T0) shared 2³P at omega {om} (N_P {len(st.basis)}): " + ", ".join(
