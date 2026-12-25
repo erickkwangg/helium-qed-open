@@ -1,0 +1,67 @@
+(A) equation 30 on a general tensor (27 components): OK
+(A) T^ijk fully symmetric: OK
+(A) T^ijk traceless: OK
+(A) T^ij symmetric and traceless: OK
+(B) T^ijk = X3: OK
+(B) T^ij = Z/3: OK
+(B) T^i = (3/10) Y: OK
+(B) T'^k = (A^llk - 2 T^k)/3: OK
+(B) the trace part has no T^ijk, T^ij or T^i: OK
+(B) ... and its T'^k is tau^k: OK
+(C) sum X.X' = 1 T3.T3' + 6 T2.T2' + 20/3 T1.T1' = 1 X3.X3' + 2/3 Z.Z' + 3/5 Y.Y' (unique; equals run 46's weights()): OK
+(C) P_L3^sym weights on (T^i, T^ij, T^ijk): (3/10)(20/3, 6, 1) = (2, 9/5, 3/10) = YPP18's printed (3/2)(4/3, 6/5, 1/5): OK
+(C) P_L3^sym weights on run 46's (Y, Z, X3): (3/10)(3/5, 2/3, 1) = (9/50, 1/5, 3/10) (times k^2, divided by N)
+(C) operator form, X^c = sum_n x_n^c f_n with 3 random rational tensors and a random symmetric G: sum_c <X^c|G|X^c> = -40837/28 = sum_L w_L <T_L|G|T_L>: OK
+(D) L^2 (r1^0 f) = 2 r1^0 f: OK
+(D) L^2 (r1^1 f) = 2 r1^1 f: OK
+(D) L^2 (r1^2 f) = 2 r1^2 f: OK
+(D) L^2 (r2^0 f) = 2 r2^0 f: OK
+(D) L^2 (r2^1 f) = 2 r2^1 f: OK
+(D) L^2 (r2^2 f) = 2 r2^2 f: OK
+(E1) d^i (2 delta^ij r^2 - r^i r^j) = 0 for every j, so W is Hermitian: OK
+(E2) half 1: w^0 (r1^0 f): OK
+(E2) half 1: w^0 (r1^1 f): OK
+(E2) half 1: w^0 (r1^2 f): OK
+(E2) half 1: w^1 (r1^0 f): OK
+(E2) half 1: w^1 (r1^1 f): OK
+(E2) half 1: w^1 (r1^2 f): OK
+(E2) half 1: w^2 (r1^0 f): OK
+(E2) half 1: w^2 (r1^1 f): OK
+(E2) half 1: w^2 (r1^2 f): OK
+(E3) half 1: L = 0 part: OK
+(E3) half 1: L = 1 part, component 0: OK
+(E3) half 1: L = 1 part, component 1: OK
+(E3) half 1: L = 1 part, component 2: OK
+(E3) half 1: L = 2 part (0, 0): OK
+(E3) half 1: L = 2 part (0, 1): OK
+(E3) half 1: L = 2 part (0, 2): OK
+(E3) half 1: L = 2 part (1, 0): OK
+(E3) half 1: L = 2 part (1, 1): OK
+(E3) half 1: L = 2 part (1, 2): OK
+(E3) half 1: L = 2 part (2, 0): OK
+(E3) half 1: L = 2 part (2, 1): OK
+(E3) half 1: L = 2 part (2, 2): OK
+(E2) half 2: w^0 (r2^0 f): OK
+(E2) half 2: w^0 (r2^1 f): OK
+(E2) half 2: w^0 (r2^2 f): OK
+(E2) half 2: w^1 (r2^0 f): OK
+(E2) half 2: w^1 (r2^1 f): OK
+(E2) half 2: w^1 (r2^2 f): OK
+(E2) half 2: w^2 (r2^0 f): OK
+(E2) half 2: w^2 (r2^1 f): OK
+(E2) half 2: w^2 (r2^2 f): OK
+(E3) half 2: L = 0 part: OK
+(E3) half 2: L = 1 part, component 0: OK
+(E3) half 2: L = 1 part, component 1: OK
+(E3) half 2: L = 1 part, component 2: OK
+(E3) half 2: L = 2 part (0, 0): OK
+(E3) half 2: L = 2 part (0, 1): OK
+(E3) half 2: L = 2 part (0, 2): OK
+(E3) half 2: L = 2 part (1, 0): OK
+(E3) half 2: L = 2 part (1, 1): OK
+(E3) half 2: L = 2 part (1, 2): OK
+(E3) half 2: L = 2 part (2, 0): OK
+(E3) half 2: L = 2 part (2, 1): OK
+(E3) half 2: L = 2 part (2, 2): OK
+(E4) 2 sum (w^i Phi^j)(R^i Phi^j) + 5 (r1^2 + r2^2) Phi.Phi = a total divergence: OK
+all identities: OK
