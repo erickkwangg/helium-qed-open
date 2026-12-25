@@ -171,3 +171,44 @@ omega 5, odd ladder std, even ladder std: sizes Po 680, Do 328, Fo 656; S 330, P
     k 100000: k P_L3 = -647257843.69358, k P_L3 - G3_N k^2 - F3_N k = -833.05033
 real	17m44.297s
 
+
+W3c run 53: three more trials (NOTES.md section 66), by the same code; 'main' now prints the constants first and
+each row when it is done. Run on a machine with 2 physical cores (4 threads) beside each other and the fast tests, so the
+wall times are long by up to about 2. The ω 5 r2b trial ran without rows. A fourth, ω 6 std5, was stopped after 12
+minutes, before it printed anything.
+
+omega 4, odd ladder std5, even ladder std5: sizes Po 540, Do 249, Fo 498; S 262, Pe 201, De 550; build 342.7 s
+  (T0) -22.0197669188703 against -22.0197669188703: difference [+/- 9.72e-99]
+  (IW) -66.0593007566109 against -66.0593007566109: difference [+/- 9.46e-100]
+  (I2) -3.00000000000000 against -3.00000000000000: difference [+/- 3.02e-101]
+  ³Pᵒ own level: k_p = 5.41392e-7, A_p = 3.40884e-10, A_p/k_p = 0.000629644; (a) at k = 1, (deflated - plain)/plain = [-5.05e-89 +/- 2.47e-92]; 2³S pole of W: k0 0.0420657289038, A_w 0.576209123077
+  per channel (b^T S^-1 b part, (E - H) part): Po (0.7090249447, -1.891575302); Do (0.6656347119, -3.081614887); Fo (3.896356193, -4.984676785); S (0.7930649085, -0.2327769458); Pe (1.352713931, -1.852731902); De (7.938844385, -2.447969328)
+  ||T||^2_N 5.27101584980, <W.P>_N 10.0846232249, <T(E-H)T>_N -9.95786697349, <W(E-H)P>_N -4.53347817555
+  G3_N -0.0643801099647, appendix C G3 -0.0643810810120, G3_N - G3 9.710e-7; F3_N 2.08066445694, appendix C F3 2.07983961742, F3 - F3_N -0.0008248  (294.9 s)
+    k   1000: k P_L3 = -62339.076182798, k P_L3 - G3_N k^2 - F3_N k = -39.630675
+    k  10000: k P_L3 = -6417258.0869028, k P_L3 - G3_N k^2 - F3_N k = -53.735004
+    k 100000: k P_L3 = -643593161.21736, k P_L3 - G3_N k^2 - F3_N k = -128.01622
+real	13m0.410s   (peak memory 1.06 GB)
+
+omega 5, odd ladder std5, even ladder std5: sizes Po 744, Do 360, Fo 720; S 362, Pe 282, De 766; build 609.7 s
+  (T0) -22.0195777545419 against -22.0195777545419: difference [+/- 1.16e-95]
+  (IW) -66.0587332636256 against -66.0587332636256: difference [+/- 1.20e-96]
+  (I2) -3.00000000000000 against -3.00000000000000: difference [+/- 2.16e-98]
+  ³Pᵒ own level: k_p = 5.76448e-8, A_p = 4.82703e-11, A_p/k_p = 0.000837376; (a) at k = 1, (deflated - plain)/plain = [7.19e-85 +/- 1.73e-88]; 2³S pole of W: k0 0.0420652451175, A_w 0.575816863441
+  per channel (b^T S^-1 b part, (E - H) part): Po (0.7090188334, -1.891165058); Do (0.6656105148, -3.081279957); Fo (3.896334181, -4.984425769); S (0.7923631652, -0.2330246253); Pe (1.352793903, -1.853036147); De (7.937520236, -2.447956049)
+  ||T||^2_N 5.27096352870, <W.P>_N 10.0826773046, <T(E-H)T>_N -9.95687078448, <W(E-H)P>_N -4.53401682097
+  G3_N -0.0647535976956, appendix C G3 -0.0647538667506, G3_N - G3 2.691e-7; F3_N 2.08025787115, appendix C F3 2.07983643457, F3 - F3_N -0.0004214  (597.1 s)
+    k   1000: k P_L3 = -62712.690621748, k P_L3 - G3_N k^2 - F3_N k = -39.350797
+    k  10000: k P_L3 = -6454608.4427231, k P_L3 - G3_N k^2 - F3_N k = -51.251873
+    k 100000: k P_L3 = -647328058.02546, k P_L3 - G3_N k^2 - F3_N k = -106.85637
+real	24m16.270s   (peak memory 1.93 GB)
+
+omega 5, odd ladder r2b, even ladder r2b: sizes Po 1000, Do 488, Fo 976; S 490, Pe 410, De 1150; build 1141.3 s
+  (T0) -22.0195777545419 against -22.0195777545419: difference [+/- 1.16e-95]
+  (IW) -66.0587332636256 against -66.0587332636256: difference [+/- 1.23e-96]
+  (I2) -3.00000000000000 against -3.00000000000000: difference [+/- 2.27e-98]
+  ³Pᵒ own level: k_p = 5.76457e-8, A_p = 4.82704e-11, A_p/k_p = 0.000837363; (a) at k = 1, (deflated - plain)/plain = [1.39e-84 +/- 4.19e-87]; 2³S pole of W: k0 0.0420652451185, A_w 0.575816863445
+  per channel (b^T S^-1 b part, (E - H) part): Po (0.7090188806, -1.890236982); Do (0.6656106185, -3.080608165); Fo (3.896334310, -4.983934814); S (0.7923631654, -0.2330464410); Pe (1.352793897, -1.853128341); De (7.937520213, -2.448379656)
+  ||T||^2_N 5.27096380868, <W.P>_N 10.0826772753, <T(E-H)T>_N -9.95477996086, <W(E-H)P>_N -4.53455443773
+  G3_N -0.0647536875419, appendix C G3 -0.0647538667506, G3_N - G3 1.792e-7; F3_N 2.07952310071, appendix C F3 2.07983643457, F3 - F3_N 0.0003133  (1189.1 s)
+real	38m51.250s   (peak memory 3.62 GB)

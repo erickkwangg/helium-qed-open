@@ -156,3 +156,27 @@ def test_steep_odd_matrices_exactly_symmetric():
     H, S = odd.fast_matrices("Fo", basis, 2)
     assert odd.is_symmetric(H) and odd.is_symmetric(S)
     assert odd.positive_definite(S)
+
+
+@pytest.mark.slow
+def test_rows_printed_one_at_a_time_are_read_by_summary(trial, capsys, tmp_path):
+    # run 53: main prints the constants first and then each row when it is done (row_values, print_row); summary must
+    # still read those rows into the trial's block, and each must equal k P_L3 and its rest against G3_N, F3_N
+    p, o = trial
+    rows = list(ps.row_values(p, o, ("1000",)))
+    k = pl3.kval("1000")
+    with p.tc._ctx():
+        v = k * p.value(k)
+    c = o["const"]
+    assert rows[0][0] == "1000"
+    # two separate evaluations: their midpoints agree within arb's radii (about 5e-16 relative here, run 53)
+    assert abs(_f(rows[0][1][0] - v)) <= 1e-12 * abs(_f(v))
+    assert abs(_f(rows[0][1][1] - (v - c["G3"] * k * k - c["F3"] * k))) <= 1e-12 * abs(_f(v))
+    capsys.readouterr()
+    ps.print_trial(o)
+    ps.print_row(*rows[0])
+    out = tmp_path / "out.txt"
+    out.write_text(capsys.readouterr().out, encoding="utf-8")
+    parsed = ps.summary(str(out))
+    assert len(parsed) == 1 and set(parsed[0]["rows"]) == {1000}
+    assert abs(parsed[0]["rows"][1000][0] - _f(v)) <= 1e-9 * abs(_f(v))
