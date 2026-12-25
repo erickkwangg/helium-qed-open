@@ -21,8 +21,15 @@ checks on every matrix built: (GS) the matrix is exactly symmetric, G_fg = G_gf 
 terms treat bra and ket differently, so this is a real test); (GN) the same decomposition of sum_k Phi_f^k Phi_g^k
 reproduces 6 S of pstate.py exactly (the normalization and the pairing of the exponentials).
 
-Run:  python helium/checks/w3c/he_2p_g3.py [omega ...]   ((GP), (GS), (GN) on a model basis, then G3 on the shared 2³P
-                                                          states at these omega)
+(GD) the definition side: k P_L3 -> G3 k^2 gives G3 = -(3/10) ||T||^2 - <L^2>/4 + (1/5) <W.P> (`eq:PL3c`), and the printed
+G3 needs no Schrodinger equation, so the two must agree as quadratic forms on any P functions. ||T||^2 and <W.P> come
+from pairing the source tables directly (Pairer: run 46's T+ sources in ³Pᵒ, ³Dᵒ, ³Fᵒ with weights 3/5, 2/3, 1; run 50's
+W sources against he_2p_channels' velocity sources in ³S, ³Pᵉ, ³Dᵉ with weights 1/3, 1/2, 1/4), <L^2> = 2 times the
+overlap 6 S. identity_gd checks sym(-(3/10) P_T + (1/5) Q_W - (1/2) 6 S - (1/5) G) = 0 entry by entry, in rationals, on
+gd_basis() (a, b, c >= 2, where every product of two sources has non-negative powers; the tables need indices >= -1).
+
+Run:  python helium/checks/w3c/he_2p_g3.py [omega ...]   ((GP), (GS), (GN), (GD) and their sabotage cases on model bases,
+                                                          then G3 on the shared 2³P states at these omega)
 """
 import os
 import sys
@@ -189,6 +196,106 @@ def check_pointwise(cases=((1, 0, 1, "3/5", "2"), (0, 2, 1, "5/2", "5/2"), (2, 1
     return worst
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# (GD) the definition side exactly: ||T+ Phi||^2 and <w Phi|grad Phi> by pairing the source tables directly (run 51)
+
+VW = {(1, 1): R1SQ, (1, 2): DOT, (2, 1): DOT, (2, 2): R2SQ}          # (r_v . r_w) for the ³Pᵒ vector sources
+
+
+def _grouped(items):
+    """[(monos, ket)] -> the same function with the monomials of each exponential summed."""
+    out = {}
+    for monos, ket in items:
+        key = (ket.alpha, ket.beta)
+        out[key] = (lin((1, out[key][0]), (1, monos)), out[key][1]) if key in out else (monos, ket)
+    return list(out.values())
+
+
+class Pairer:
+    """<A|B> / pi^2 of two source functions in one channel's own convention (the convention of its S matrix and of its
+    source vectors b = <basis|source>, so that b^T S^-1 b tends to <A|A>): ³S scalar (po.Elements), ³Pᵉ (r1 x r2) times
+    a scalar (pe.Elements, which carries |r1 x r2|^2), ³Dᵉ, ³Dᵒ, ³Fᵒ sums of P[t_c] s_c (contractions C_cd), ³Pᵒ
+    r1 A + r2 B."""
+
+    def __init__(self, max_power):
+        import de
+        import he_2p_odd as odd
+        import pe
+        self.de_mod = de
+        self.el = {"S": po.Elements(max_power), "Pe": pe.Elements(max_power), "De": de.Elements(max_power),
+                   "Fo": odd.Elements("Fo", max_power), "Do": odd.Elements("Do", max_power)}
+
+    @staticmethod
+    def _scalar(fn, A, B, weight=None):
+        tot = Q(0)
+        for ma, ka in _grouped(A):
+            b0 = Primitive(0, 0, 0, ka.alpha, ka.beta)
+            for mb, kb in _grouped(B):
+                m = mul(ma, mb)
+                tot += fn(b0, m if weight is None else mul(weight, m), kb)
+        return tot
+
+    def pair(self, L, A, B):
+        if L in ("S", "Pe"):
+            return self._scalar(self.el[L].integral, A, B)
+        if L == "Po":
+            return sum((self._scalar(self.el["S"].integral, A[v], B[w], VW[(v, w)]) for v in (1, 2) for w in (1, 2)),
+                       Q(0))
+        el = self.el[L]
+        C = self.de_mod.CONTRACTIONS if L == "De" else el.C
+        tot = Q(0)
+        for c, ia in A.items():
+            for d, ib in B.items():
+                tot += self._scalar(lambda b0, m, kb, w=C[(c, d)]: el.integral(b0, w, m, kb), ia, ib)
+        return tot
+
+
+def gd_basis():
+    """Primitives with a, b, c >= 2 (two exponent pairs): every product of two sources then has non-negative powers. On
+    pstate.py's own sets (a, b or c = 0, 1) such products reach r^-2 or r1^-2, below the integral tables' range (>= -1)."""
+    return [Primitive(a, b, c, al, be) for (a, b, c) in ((2, 2, 2), (3, 2, 2), (2, 3, 2), (2, 2, 3))
+            for (al, be) in ((Q(3, 5), Q(2)), (Q(5, 2), Q(5, 2)))]
+
+
+def definition_matrices(p_basis, tw=None, ww=None):
+    """Exact (P_T, Q_W): P_T[f, g] = sum_L w_L <T_L(f)|T_L(g)> over ³Pᵒ, ³Dᵒ, ³Fᵒ (he_2p_t0.TWEIGHTS, run 46's velocity
+    sources), Q_W[f, g] = sum_L W_L <W_L(f)|grad_L(g)> over ³S, ³Pᵉ, ³Dᵉ (he_2p_channels.WEIGHTS; he_2p_w.w_sources and
+    he_2p_channels' velocity sources); all / pi^2. On a state x: ||T||^2 N = x^T P_T x, <W.P> N = x^T Q_W x."""
+    import he_2p_channels as hc
+    import he_2p_odd as odd
+    import he_2p_t0 as t0
+    import he_2p_w as hw
+    tw = t0.TWEIGHTS if tw is None else tw
+    ww = hc.WEIGHTS if ww is None else ww
+    mp_ = max(f.a + f.b + f.c for f in p_basis) + 8
+    pr = Pairer(mp_)
+    tsrc = [{"Po": odd.tplus_po_source(f, "vel"), "Do": odd.tplus_source("Do", f, "vel"),
+             "Fo": odd.tplus_source("Fo", f, "vel")} for f in p_basis]
+    wsrc = [hw.w_sources(f) for f in p_basis]
+    vsrc = [{"S": hc.s_source(f, "vel"), "Pe": hc.pe_source(f, "vel"), "De": hc.de_source(f, "vel")} for f in p_basis]
+    n = len(p_basis)
+    PT, QW = flint.fmpq_mat(n, n), flint.fmpq_mat(n, n)
+    for i in range(n):
+        for j in range(n):
+            PT[i, j] = sum((tw[L] * pr.pair(L, tsrc[i][L], tsrc[j][L]) for L in ("Po", "Do", "Fo")), Q(0))
+            QW[i, j] = sum((ww[L] * pr.pair(L, wsrc[i][L], vsrc[j][L]) for L in ("S", "Pe", "De")), Q(0))
+    return PT, QW
+
+
+def identity_gd(p_basis, G=None, tw=None, ww=None, l2=Q(2)):
+    """(GD): the symmetric part of -(3/10) P_T + (1/5) Q_W - (1/2) 6 S - (1/5) G, every entry (zero when the printed G3
+    equals the definition -(3/10)||T||^2 - <L^2>/4 + (1/5)<W.P> as a quadratic form, <L^2> = 2 on P functions).
+    Returns (max |entry|, max |(1/5) G|, P_T, Q_W)."""
+    PT, QW = definition_matrices(p_basis, tw, ww)
+    G = matrix(p_basis) if G is None else G
+    S = build_components_p(list(p_basis))[0]
+    n = len(p_basis)
+    R = -Q(3, 10) * PT + Q(1, 10) * (QW + QW.transpose()) - (l2 / 4) * 6 * S - Q(1, 5) * G
+    R = (R + R.transpose()) * Q(1, 2)
+    return (max(abs(R[i, j]) for i in range(n) for j in range(n)),
+            max(abs(G[i, j]) for i in range(n) for j in range(n)) / 5, PT, QW)
+
+
 def shared_state_g3(omega, prec=384, st=None):
     """G3 = (1/5) x^T G x / N on the shared 2³P state at omega (arb), with the exact checks (GS) and (GN) on its basis."""
     from states import solve_state
@@ -223,6 +330,29 @@ def main(argv=()):
           f"{float(gmax.p) / float(gmax.q):.6g})  ({time.time() - t:.1f} s)", flush=True)
     if gs != 0 or gn != 0:
         raise AssertionError("(GS) or (GN) fails")
+    t = time.time()
+    gb = gd_basis()
+    G = matrix(gb)
+    worst, scale, _, _ = identity_gd(gb, G)
+    print(f"(GD) definition = appendix C as a quadratic form, on {len(gb)} primitives with a, b, c >= 2: max |sym(-(3/10) P_T"
+          f" + (1/5) Q_W - (<L^2>/4) 6S - (1/5) G)| = {worst} (max |G/5| = {float(scale.p) / float(scale.q):.6g})  "
+          f"({time.time() - t:.1f} s)", flush=True)
+    if worst != 0:
+        raise AssertionError("(GD) fails")
+    import he_2p_channels as hc
+    import he_2p_t0 as t0
+    cases = [("T weight of ³Fᵒ times 11/10", dict(tw={**t0.TWEIGHTS, "Fo": t0.TWEIGHTS["Fo"] * Q(11, 10)})),
+             ("T weight of ³Pᵒ times 11/10", dict(tw={**t0.TWEIGHTS, "Po": t0.TWEIGHTS["Po"] * Q(11, 10)})),
+             ("W weight of ³Dᵉ times 11/10", dict(ww={**hc.WEIGHTS, "De": hc.WEIGHTS["De"] * Q(11, 10)})),
+             ("<L^2> = 2 replaced by 11/5", dict(l2=Q(11, 5)))]
+    cases += [(f"G term {idx} doubled", dict(G=matrix(gb, scale={idx: 2}))) for idx in (1, 5, 6)]
+    for label, kw in cases:
+        kw.setdefault("G", G)
+        bad, _, _, _ = identity_gd(gb, **kw)
+        print(f"(GD) sabotage, {label}: max residual {float(bad.p) / float(bad.q):.3g} "
+              f"({'caught' if bad != 0 else 'NOT CAUGHT'})", flush=True)
+        if bad == 0:
+            raise AssertionError(f"(GD) sabotage not caught: {label}")
     for idx in range(9):
         bad_gs, _, _, _ = exact_checks(pb, {idx: 2})
         print(f"sabotage, term {idx} doubled: (GS) max |G - G^T| = {float(bad_gs.p) / float(bad_gs.q):.3g} "
