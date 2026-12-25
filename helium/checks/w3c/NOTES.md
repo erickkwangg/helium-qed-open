@@ -6384,6 +6384,9 @@ exchange half by `PARTNER` and the sign as in `ket_basis`). Both meet only r₂�
 - ³Pᵒ (`c2_po`, after the fix; route B with po.py's first half x₁a + x₂b of HF and its exchange image, as
   `po_ket_basis` builds F): on `po_check_s3`'s basis (30 functions, L on 5) plus `t_chan`'s ³Pᵒ steep functions on
   std5 (c ≤ 1, both orders; 222 functions), every row agrees to 1.75 × 10⁻¹¹⁴ or better; only r₂⁻² occurs.
+  Run 54's (S3) in ³Pᵒ could not see the rounding either: with the old doubling put back, `po_check_s3`'s cᵀσ − 2⟨Y|Y⟩
+  is still 2.95 × 10⁻¹¹⁵ (2.75 × 10⁻¹¹⁵ with the fix), although σ there has 74 singular monomials; only the
+  row-by-row route B sees it.
 
 **3. (C1) and (C3).** (S2) holds exactly with rungs 640 and 2 560 and c ≤ 2 (³Fᵒ 90 functions, ³Dᵒ 45; λ 1 and 0), so
 the couplings and the exact H agree on those functions. H − ES is positive definite (an LDLᵀ in arb at 640 bits, every
