@@ -1,0 +1,12 @@
+== python helium/checks/w3c/he_el3p.py calib (W3c run 68; one electron and a synthetic offset; no helium number)
+rule HE2P-E3 calibration (one electron and a synthetic offset; no helium number):
+  1s: true tail beyond 1e4 -81.1881240669; estimator - true 0.012045121; fitted delta0 -1.27e-7; rms 0.00194
+  2p: true tail beyond 1e4 -0.711619575121; estimator - true 0.00025170303; fitted delta0 -2.695e-9; rms 4.12e-5
+  1s+2p: true tail beyond 1e4 -81.8997436421; estimator - true 0.012296824; fitted delta0 -1.297e-7; rms 0.00198
+  CAL_E0 (1s+2p, EGHI+d, window (300, 10000)) = 0.012296824
+  CAL_EG (unit offset k/(k + 6)) = -57.022582; for an offset 5e-4: -0.0285113
+== python helium/checks/w3c/he_el3p.py poles (W3c run 68; pure pole rows, no helium number)
+  A 1.0, k0 0.0420652: estimator 0.133285036722614, exact -A k0 ln|k0| 0.133285036752974, difference -3.04e-11
+  A -3.0e-15, k0 1.0e-6: estimator -4.14465316738939e-20, exact -A k0 ln|k0| -4.14465316738928e-20, difference -1.07e-33
+  A 2.0e-15, k0 -1.0e-6: estimator -2.76310211159278e-20, exact -A k0 ln|k0| -2.76310211159285e-20, difference 7.14e-34
+  A 0.5, k0 0.3: estimator 0.180595915124148, exact -A k0 ln|k0| 0.18059592064889, difference -5.52e-9

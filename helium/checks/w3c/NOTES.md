@@ -2168,6 +2168,43 @@ names), so later runs may read it. Lesson, the fourth time for this slip (runs 1
 can reach the lead's folder; run `python3 helium/checks/w3c/print_entry.py W3c` first, then list only
 `helium/checks/w3c/`.
 
+### Run 68 (2026-12-25, start 22:48 UTC): the slip of runs 5 to 67, nothing of the lead's seen
+
+Run 68 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 67. It printed only W3c's own record: the
+   commits of W3c's runs 66 and 67 and their log lines (the session's start-up context listed the same five), and the
+   repository's top-level names.
+2. `git show --stat --format=` of W3c's last two commits (3461b8b and its log line): W3c's own files and the file name of
+   W3c run 67's transcript.
+3. This file's size and headings, lines 1 to 80, its list of `### Run` records, and the records of runs 2 to 5, 12, 13
+   and 65 to 67; then `print_entry.py`'s source.
+
+Then `print_entry.py W3c`, saved to `/tmp` and read by line and character range (each line's length and first 200
+characters, the blind rule, Do and Done-when lines, the status line's first 4 000 characters, the notes line's last
+2 600); from there on the rule was kept. Also seen, all allowed: the line counts of the journal, the task list and
+`CLAIMS.md`; the journal's last eight headings (all W3c's, runs 60 to 67) and W3c's run 63 to 67 entries by line range
+(lines 5054 to 5196); this file's sections 2, 31, 32, 59, 62, 75, 76, 78 and 79 (79 cut at 1 200 characters a line);
+the names in this folder (one `ls`, `he_el3_rows/` left out); W3c's own code (`he_el3.py` lines 1 to 165 with
+`hep_rows` and `hep_reference`, `he_el2p.py` lines 1 to 100, `he_2p_sub_rows.py` lines 1 to 314 and 593 to 647,
+`he_2p_rows_split.py`, `he_kgrid.py` lines 1 to 84, `he_el2.weights`, `he_el2p_rows.py` lines 1 to 60 and 104 to 208,
+`he_el3p_pole.pole_closed`, `hyd_2p_tail.py` lines 72 to 120, 159 to 185, 207 to 375 and 384 to 445 with its function
+list, the ladder lines of `he_2p_a3_fit.py`), the keys of `he_2p_d3_own.json` at ω 2 and its values at ω 5, 6 and 7;
+the task file's heading lines that name W3c or "spark" (a `grep` for heading lines only, which the blind rule allows),
+the count of "needs-spark" in it (19; a number only), and the entry of R3a by `print_entry.py R3a` (a format example);
+`tools/test_shards.py` lines 1 to 45; `nproc`, `free` and `date`; and this run's own outputs in `/tmp`. The fast tests
+ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards'
+file counts, 145 and 145, and their count of `test_w3_`, 0, were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 68.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65: nothing of the lead's was
+seen. So it wrote rule HE2P-E3 (section 81), with its estimator, its one-electron calibration, its row driver and their
+tests, and pushed it before any row of its bases on its grid existed. Its transcript holds no number of the lead's, so
+later runs may read it. The rule of run 4 stands, and run 56's: run the preflight with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -8541,3 +8578,74 @@ E(ρ)/(Z²⟨p·4πδp⟩) = √2(−13ρ²/6 + 4ρ/3 − 5/6). At Z = 2, with E
   correlation and the second electron's s-wave terms.
 
 **Next, for a blind run:** section 79's items 1, 2 and 4. Its item 3 is done here.
+
+## 81. Rule HE2P-E3: E_L3 of helium 2³P (run 68; fixed before any row of its bases on its grid, pushed before its rows)
+
+Written blind (section 0, run 68). When it was pushed, no row of its bases on its grid existed and no integral of 2³P rows
+over k had been formed. Trial rows exist only at integer k (sections 73 to 78: 0, 1, 10, 100, 256 to 2²⁰, 1 000, 4 096,
+10 000, 10⁵, 10⁶), none of them a node of this grid (the test checks it); they chose the ladders, the offset model and
+K, and enter nothing else. The rule in full, with every formula, is the docstring of `he_el3p.py`; the rows are made by
+`he_el3p_rows.py`. A change after its first application is a deviation, to be recorded with its reason. Everything it
+produces is an estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, its terms added linearly. Tests:
+`tests/test_w3c_el3p_rule.py` (8 tests, 2 slow).
+
+- **Definition** (sections 2, 27, 63, 73). E_L3(2³P) = (2/3π)I₃, I₃ = PV ∫₀^∞ dk [kR/10 − A₃ − B₃/√k − (C₃ ln k +
+  D₃)/k θ(k − 1)], with kR/10 = −kQ_N(k) summed over the six channels of `he_2p_sub_rows` (the subtracted form). The
+  ³Pᵒ basis's own level (k_p ≈ 0) and the ³S basis's 2³S level (k_s ≈ 0.042) are deflated on each basis; their pole
+  parts enter by section 75's closed form (P1), A_L[K + k_L ln|(K − k_L)/k_L|], with A_L and k_L from the same build.
+- **What carries over from rule HE-E3 (2³S, section 31), unchanged:** the grid G(12) (P0 in ln(k + 1/25), P1 and P2 in
+  ln k, K = 10⁴; the same 45-digit node strings); the fit y = k^1.5 Rs = E + (G + H ln k)/√k + I/k + δ₀k^1.5 on the 8
+  P2 nodes with k ≥ 300 (k ≈ 429 to 9 584), by `he_el3.fit_tail`; the offset removed from k ≥ 1 as −δ₀(K − 1); the
+  tail T; u_fit's two sub-windows; u_onset = 300|δ₀|; the ω rule of u_ω.
+- **What is new for 2³P:**
+  - The poles. On pure pole rows −kA/(k₀ − k) with the pole's own large-k terms as constants (A₃ = A, D₃ = Ak₀), the
+    estimator returns the exact −Ak₀ ln|k₀|: to −3.0 × 10⁻¹¹ for A = 1 at the 2³S pole k₀ = 0.042 065 2, to 10⁻³³ for
+    an own level at k₀ = ±10⁻⁶, and to −5.5 × 10⁻⁹ for k₀ = 0.3 (`he_el3p.py poles`, `he_el3p_calib_output.txt`).
+  - Φ's own constants per part at each ω (`he_2p_d3_own.json`, grid 0; sections 77 and 78).
+  - The sets: R2 (ratio 2 to κ = 40 960) at ω_Φ 5, 6 and 7 for the ω study; HALF (ratio √2) at ω_Φ 6, the main set;
+    ext = R2 + 81 920 + 163 840 at ω_Φ 5 for the reach (section 75 items 2, 4 and 5; section 76; section 78 item 6).
+    Value I₃* = I₃[half_w6] + (I₃[r2_w7] − I₃[r2_w6]), as rule HE2P-E2 combined its sets; u_dens, u_ω and u_reach
+    are twice the changes between those sets (u_ω by rule HE-E2's amended form).
+  - u_const from the rows' own checks of the constants, not from an alternative set (section 78 item 5 left this to
+    the rule): B₃ and C₃ each shifted by 10⁻⁵ of their size, twice the larger of the rows' two checks of the per-part
+    B₃ (ω 4: 4.0 × 10⁻⁷ on the dense windows; ω 5: 0.5 × 10⁻⁵, indirect; section 78 item 3); D₃ shifted by the larger
+    of its κ split (0.048 at ω 6) and the ω 4 rows' check of D₃ on the widest window (0.11). By section 76 item 6's
+    slopes on 2³S's rows (dI₃/dB₃ ≈ −304, dI₃/dC₃ ≈ −62, dI₃/dD₃ ≈ −11.5) these are about 1.1, 0.3 and 1.3 in I₃, a
+    design estimate; the rule computes them on its own main rows.
+  - u_cal scaled with the main set's own offset: u_cal = 2 max(|CAL_E0|, |CAL_E0 + δ₀ CAL_EG|). The estimator is
+    linear in the rows, so its error on rows plus an offset d·k/(k + 6) is CAL_E0 + d·CAL_EG. `he_el3p.py calib`
+    (before any helium row; output `he_el3p_calib_output.txt`):
+    - CAL_E0 = +0.012 296 8 on the exact one-electron rows of the product model 1s(r₁)2p(r₂) at Z = 2: 1s +0.012 045
+      (He⁺'s exact tail −81.188 124, as section 79 item 3), 2p +0.000 252 (true tail −0.711 620).
+    - CAL_EG = −57.022 6 for a unit offset k/(k + 6). An offset 5 × 10⁻⁴ moves the 1s error from +0.012 0 to −0.016 5,
+      rule HE-E3's `hep` number (section 31), reproduced. On ω 4 R2 the fitted offset was about 1.5 × 10⁻³ (section 78
+      item 4), which would give u_cal ≈ 0.15.
+  - u_quad = 10⁻⁴, fixed (section 22's G(12) errors were below 10⁻⁸; the smooth parts' nearest singularities, 3³S,
+    3³P and 3³D at k ≈ −0.065 to −0.078, map to Im s = π as 2³S's did).
+- **Why K = 10⁴ and R2 below HALF.** The R2 rows follow Φ's own large-k form at large k (section 78 item 3: B₃ read
+  window by window meets the per-part value to 4 × 10⁻⁷ from k = 16 384 on ω 4). The reach 40 960 → 163 840 moves the
+  rows at k ≤ 65 536 by under 3 × 10⁻⁵ (section 76 item 1) and HALF − R2 is −1.3 to −1.6 × 10⁻⁵ from k = 256 to
+  65 536 on ω 4 (section 78 item 6): both nearly constant, which the offset absorbs, and both measured again on the
+  rule's own sets by u_reach and u_dens. The calibrated tail error at K = 10⁴ is 7 times smaller than at 10³ (section 79
+  item 4). Ratio-4 ladders are excluded (sections 75 and 76: errors of several 10⁻² above k ≈ 10²).
+- **Guards** (`he_el3p.guards`; nodes named by panel, index and k, section 62's lesson): g1, the k = 0 plateau Q_N(0)
+  of r2_w7 and of half_w6 within 10⁻³ of r2_w6's; g2, every main fit's rms < 1 in y; g3, |δ₀[half_w6]| ≤
+  |δ₀[r2_w6]|; g4, on every set, the fast route's indicator < 10⁻²⁵ at every node, guard (e) at P2's node 0 (k ≈
+  9 584.3: certified ball solves against the fast row) and guard (a) at node 6 of each panel (k ≈ 0.126, 7.495 and
+  749.5: deflated against plain), each < 10⁻²⁵; g5, on every set, 0.0420 < k_s < 0.0421 and |k_p| < 10⁻⁴. If one
+  fails, the value is exploratory until a deviation says why it may be used.
+- **The row driver** (`he_el3p_rows.py SET GROUP [WORKERS [PANELS]]`, then `merge SET`): `SubRows(fast_build=True,
+  fprec=384)` and `SubRows.fast` (run 61's route, unchanged), one job per channel group (odd: ³Fᵒ, ³Dᵒ, ³Pᵒ; even:
+  ³S, ³Pᵉ, ³Dᵉ), workers forked after one build. A smoke test on a basis that is not the rule's (t_w2: ω 2, rungs 5
+  and 40; written to a temporary folder, never integrated) ran both groups in 9 s: 36 rows, full minus smooth equal to
+  the two poles' term to 10⁻³⁰, guard (a) at most 8 × 10⁻⁹⁶, guard (e) 2 × 10⁻⁹⁸, the indicator at most 3 × 10⁻¹¹²;
+  k_s = 0.042 13 and k_p = 6.7 × 10⁻⁵ on that small basis (g5's limits are for the rule's sets).
+- **Assumptions, stated:** the EGHI shape beyond K (calibrated on 1s + 2p); the rows' basis error constant in kR/10 on
+  the fit window (rule HE-E3's offset model); section 30's per-part constants carried over to a P state (section 78
+  item 3); the fast route equal to certified solves (section 74; guard (e)). What a skeptic should check: that the main
+  set and r2_w6, whose ladders and offsets differ, give the same I₃ within u; u_dens is that test.
+- **Compute.** The rows do not fit the sandbox: on this runner, ω 6 on R2 took 1 947 s to build and about 2 minutes per
+  k (section 76 item 4), and HALF at ω 6 and R2 at ω 7 are larger still. They go to the `needs-spark` task W3c2 in
+  `helium/TASKS.md`. Then `python helium/checks/w3c/he_el3p.py` forms the value from the stored rows only, once, in a
+  blind W3c run.
+- **Not covered:** E_L1 and E_L of 2³P; the comparison (task step 6, by a script written before it is run).
