@@ -191,9 +191,26 @@ def p_delta_p(st):
 
 # --- rows on a ladder, by arb solves -----------------------------------------------------------------------------------
 
+class _prec:
+    """FLINT's working precision for a block, restored afterwards (so no other code sees PREC)."""
+    def __init__(self, bits):
+        self.bits = bits
+
+    def __enter__(self):
+        self.old = flint.ctx.prec
+        flint.ctx.prec = self.bits
+
+    def __exit__(self, *exc):
+        flint.ctx.prec = self.old
+
+
 class Rows:
     def __init__(self, st, ladder=LADDERS["L96"], prec=PREC):
-        flint.ctx.prec = prec
+        self.prec = prec
+        with _prec(prec):
+            self._build(st, ladder)
+
+    def _build(self, st, ladder):
         n, z0, g = ladder
         self.st = st
         Z = flint.arb(int(st["Z"]))
@@ -235,8 +252,12 @@ class Rows:
     def kr(self, k):
         """k R(k)/10 at k (a decimal string or integer), as an arb (cached by k)."""
         key = str(k)
-        if key in self._cache:
-            return self._cache[key]
+        if key not in self._cache:
+            with _prec(self.prec):
+                self._cache[key] = self._kr(k)
+        return self._cache[key]
+
+    def _kr(self, k):
         k = flint.arb(k)
         tot = flint.arb(0)
         for l, e in self.ch.items():
@@ -247,8 +268,7 @@ class Rows:
             if "Y" in e:
                 x = M.solve(e["v"])
                 tot += 2 * e["w"] * sum((e["Y"][i, 0] * x[i, 0] for i in range(self.n)), flint.arb(0))
-        self._cache[key] = k * tot / (10 * self.N)
-        return self._cache[key]
+        return k * tot / (10 * self.N)
 
 
 def to_mp(a):

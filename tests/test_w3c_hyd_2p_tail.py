@@ -15,6 +15,16 @@ import he_el3  # noqa: E402
 import hyd_pl3  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _restore_precision():
+    """These tests raise mpmath's precision; restore it (and FLINT's) so later test files see their defaults."""
+    import flint
+    dps, prec = mp.mp.dps, flint.ctx.prec
+    yield
+    mp.mp.dps = dps
+    flint.ctx.prec = prec
+
+
 def test_angular_weights():
     assert h.weights() == {"X1": sp.Rational(20, 3), "X3": sp.Rational(2, 5), "H2": sp.Rational(2, 3), "D0": 3, "V1": 1}
 
