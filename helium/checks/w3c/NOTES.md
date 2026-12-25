@@ -2095,12 +2095,19 @@ Run 66 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first comma
    and how the cross part is formed from the two); the operator formulas (in YPP18's Q operators) of one strength of
    P_L2's K term and of the large-k constant of E_L3's cross part of 2³S; and the items it lists for 2³P.
 
-Then this file's headings, its section 0 record of run 55, W3c's own journal entry of run 65 (by line range), sections
-78, 2 and 31; from there on the rule was kept. `print_entry.py W3c` was run once, piped to `wc -c` only. Also seen, all
-allowed: W3c's folder names; W3c's own code (`hyd_2p_pl3.py` lines 1 to 60, `he_2p_tail_calib.py` lines 1 to 40,
-`hyd_pl3.py` lines 1 to 80, `hyd_s_pl3.py` lines 1 to 30, `he_el3.py` lines 96 to 160 and 193 to 250, `he_kgrid.py`
-lines 1 to 30 and 60 to 84, `hyd_el2.gl`, and the function lists of these); `tools/test_shards.py` lines 1 to 30;
-`nproc`, `free`, `date` and python-flint's version; and this run's own outputs in `/tmp`. Not opened: `helium/w3/`,
+Then this file's headings, its section 0 records of runs 55 and 65, W3c's own journal entry of run 65 (by line range),
+sections 78, 2 and 31; from there on the rule was kept. `print_entry.py W3c` was run twice: first piped to `wc -c`, then
+saved to `/tmp` and read by character range (each line's length and first 60 characters, the notes line's last 2 500
+characters and its run 55 record, the status line's first 400 characters and its run 55 record). Also seen, all allowed:
+W3c's folder names and the first ten names in `he_el3_rows/` (with the `what` field and row count of `hep_z2.json`);
+W3c's own code (`hyd_2p_pl3.py` lines 1 to 60, `he_2p_tail_calib.py` lines 1 to 40, `hyd_pl3.py` lines 1 to 80 and 89
+to 152, `hyd_s_pl3.py` lines 1 to 30, `he_el3.py` lines 96 to 250, `he_kgrid.py` lines 1 to 30 and 60 to
+84, `hyd_el2.gl`, the D3 lines of `hyd_el3.py`, and the function lists of these); `tools/test_shards.py` lines 1 to 30;
+`nproc`, `free`, `date` and python-flint's version; the journal's lines 5145 to 5150 (the join of W3c's run 65 and 66
+entries); and this run's own outputs in `/tmp`. `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed). The task-file edits were made by scripts
+that printed only whether every other line was unchanged (true, twice); `git pull` and `git push` wrote their output to
+files in `/tmp` of which only the exit codes and byte counts were printed. Not opened: `helium/w3/`,
 `tests/test_w3_*.py`, W3's entry (beyond the breach), W3's journal entries, `CLAIMS.md` (only its line count; this run
 makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`. The fast tests ran in two shards from `tools/test_shards.py` with the
