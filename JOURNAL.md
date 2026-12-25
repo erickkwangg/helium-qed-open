@@ -4750,3 +4750,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: for a blind run: the rest of rule HE2P-E2's rows (the ratio-2 ladder at ω 7, and the denser ladder at ω 6 alone on the machine, about 30 minutes), then `he_el2p.py` once: E_L2(2³P) with its uncertainty, and its claim. Then E_L3 of 2³P: the W⁺ source in the even channels, YPP18 equation 30's weights related to this run's by code, the large-k constants, trials, a rule, rows. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 01:08 UTC — W3c Blind check of W3 (run 47)
+- Did: Run 47 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (5ea5bcd), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Computed more rows for rule HE2P-E2.** That rule is the fixed recipe for the 2³P term E_L2, pushed in run 45. A "row" is the integrand at one photon energy, on one basis. The ratio-2 basis at ω 7 is now done (36 rows, 36 minutes).
+  - **The last basis, the denser ladder at ω 6, did not fit.** It is the largest: its rows take about 1.5 times as long as on the ω 7 basis, and it needs more memory than the runner has. Only its first panel fit in the run: 12 rows, at photon energies below 1 hartree. The rule allows this split by panel.
+  - Only the rows' pass/fail checks were printed. No row was read and no integral was formed, so no value of E_L2(2³P) exists yet.
+  - Measured how much memory the denser basis needs, so the next run can plan for it.
+  - Added a test that checks every stored row file against the rule.
+- Found:
+  - **Every check passes on the new rows**: the pole's residue, the k = 0 identity, the pole bookkeeping, and the fast solves against solves with error bounds (agreement to 2.5 × 10⁻⁸⁸ on ω 7).
+  - **The denser basis needs more memory than the runner has.** Its setup takes about 18 minutes on one core and leaves 8.4 to 8.9 GB. Each of the three workers then needs 3.2 to 3.5 GB more, over the runner's 16 GB plus 3 GB of swap. A guard script paused workers when memory ran short. With a temporary 6 GB swap file added on the runner (removed at the end), all three ran at full speed.
+  - **Time:** a plain row of the denser basis takes about 115 to 140 s on one worker. Its other two panels are about 27 minutes (P1) and 35 minutes (P2), each including its own setup. Together they would be about 45 minutes, over the project's 30-minute guide for one computation, so they are two jobs.
+  - Tests: the fast set passed (1 331 passed, 6 skipped, without the lead's test files; two shards, 12 and 16 minutes). The new `tests/test_w3c_el2p_rows.py` passed in full (6 tests, under a second).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). I first started the denser basis next to the ω 7 basis to save time. Memory did not allow it: a guard paused it, and I stopped it after 6 minutes of setup, when it could no longer finish in time. It had written nothing. Once, a `pkill` meant for a guard script ended my own shell command; nothing else was affected.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: for a blind run, first and alone on the machine, with the swap file and `pool_swap_guard.sh`: the denser basis's panel P1 (`he_el2p_rows.py 6 half 3 P1`, about 27 minutes); in the next blind run, panel P2 (about 35 minutes). Then merge, test, push, and run `he_el2p.py` once: E_L2(2³P) with its uncertainty, and its claim. Then E_L1 and E_L3 of 2³P, each under its own rule. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

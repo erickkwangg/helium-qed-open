@@ -1281,6 +1281,37 @@ this file and W3c's journal entries hold none of the lead's numbers. Lesson, the
 43, 46): the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`. A search
 of the task file for W3c's name lands on W3's status line first, because that line mentions W3c.
 
+### Run 47 (2026-12-25, start 00:00 UTC): the slip of runs 5 to 46, nothing of the lead's seen
+
+Run 47's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the commits of W3c's runs 41 to 46 and their log lines (the session's start-up context
+listed the last five), and the names in the repository's root. Then the line counts of the journal, the task file,
+`CLAIMS.md`, `DEVIATIONS.md`, `PREREGISTRATION.md` and `README.md`, and the journal's last 15 headings by `grep -n "^##
+" JOURNAL.md | tail -15` (all W3c's, runs 32 to 46; `tail` cut the list of headings, not the journal). Then W3c's run 39
+to 46 entries by line range (`sed -n 4600,4752p`; the tool saved the output outside the repository and showed its first
+2 KB, the start of W3c's run 39 entry), and W3c's runs 45 and 46 again by line range. Then `print_entry.py`'s source and
+`print_entry.py W3c` (saved to `/tmp`, read by line and character range); from there on the rule was kept. Also seen,
+all allowed: this file's last 30 headings (sections 31 to 60), section 0's run headings 40 to 46, its first 6 lines,
+section 0 for runs 45 and 46 (with the end of run 44's record), sections 25 and 59, the end of section 58 and the end of
+section 60; W3c's own code (`he_el2p_rows.py` and `he_el2p.py` in full, `he_2p_pk.py`'s `Channels`), the timing fields
+of the stored r2 rows (no row read), the keys of `he_2p_own_d_shared.json`, the names in W3c's folder, and a `grep` of
+W3c's trial output `he_2p_own_d_shared_trial_output.txt` for its timing lines, which also printed W3c's own trial rows
+of runs 44 and 45 at k = 10⁻², 0.1, 1, 10, 10², 316, 10³, 3 162, 10⁴ and 10⁵ (none a node of the rule's grid); the heads
+of `tests/test_w3c_el2_value.py` and `tests/test_w3c_el2p.py`; the head of `tools/test_shards.py`, the names in
+`.github/workflows/` and a `grep` of those files for their time limits, parts of `tools/agent_preflight.py` (its
+function list, `main` and `write_github_files`) and its output's `run`, `task` and `role` lines; the journal's first
+five headings (the setup entries of 2026-12-11 and 12); `CLAIMS.md` through a filter that printed only its first 23
+lines, the six external target rows T-001 to T-006 cut at 300 characters (no E_L value among them), the claims table's
+header, W3c's own rows P-169 to P-176 and the largest P number; `git log` and `git diff --stat` with paths filtered to
+W3c's rule files. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, W3's
+claim rows, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run without `tests/test_w3_*.py` (shard lists from
+`tools/test_shards.py` filtered by `grep -v` before anything was printed, never printed), counts only.
+
+**Decision for run 47.** Blind, like runs 5 to 11, 14 to 39, 44 and 45: nothing of the lead's was seen. It computed rule
+HE2P-E2's rows for r2 at ω_Φ 7 and for the P0 panel of half at ω_Φ 6, printing only their guards and timings (section
+61); no row was read, no integral formed. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5335,3 +5366,52 @@ and the code.
 - the large-k constants G₃, F₃, A₃ … of 2³P on the shared states;
 - then trials, a rule, rows and one application.
 The ³Fᵒ channel's size grows fastest (two base kinds, against one for ³Pᵒ), so the block build will matter there.
+
+## 61. Run 47: rule HE2P-E2's rows: r2 at ω_Φ 7 and the P0 panel of half at ω_Φ 6; what the half basis costs in memory and time (blind; guards only, no row read, no integral over k)
+
+Run 47 is blind to the lead (section 0). It computed rows of rule HE2P-E2 (section 59) with `he_el2p_rows.py` unchanged
+since the rule's commit 3040fdd, printed only their guards and timings, and formed no integral over k and no value. The
+rule's last basis, half at ω_Φ 6, did not fit in the run: only its P0 panel was computed (the rule allows the split by
+panel). Everything here is an estimate.
+
+- **r2 at ω_Φ 7** (`he_el2p_rows.py 7 r2 3`, `he_el2p_rows/r2_w7.json`, pushed in 1a63654): N_P 240, channel sizes S 747,
+  Pe 622, De 1 706; 36 rows. 2 171 s with three workers (36 minutes; state and matrices 406 s, d vectors 322 s, rows 3 169 s
+  of worker time: 35 rows of about 81 s each and the (e) row 323 s), beside the fast tests for its first 18 minutes and
+  beside the half basis's builds for about 11 of the others. Guards, all inside the rule's limits: (b) 2.8 × 10⁻⁶², (c) solve
+  3.2 × 10⁻⁵ (the trial of run 44 gave 3.2 × 10⁻⁵) and mixed −2.2 × 10⁻³⁴, (a) 4.4 × 10⁻⁷¹, 1.7 × 10⁻⁷³ and
+  3.2 × 10⁻⁷⁶, (e) −2.5 × 10⁻⁸⁸ (the certified solve's radius 3.4 × 10⁻⁸³); largest radius 6.5 × 10⁻¹⁰³.
+- **Memory of a forked pool.** On r2 at ω_Φ 7 the parent held 4.6 GB, 2.95 GB of it shared with the three workers, and each
+  worker 1.55 to 2 GB of its own (a solve's working set, about six De-sized arb matrices of 1 706² entries at 384 bits, and
+  copied pages): about 10.5 GB in all, and 6.3 GB in the largest single process (the (e) row's certified solve). The half
+  basis's De channel is 2 326 wide, (2 326/1 706)² = 1.86 times the entries, so its pool with three workers would need
+  about 8 GB (parent) + 3 × 3.6 GB, more than this machine's 16 GB; see the P0 panel below for what was measured.
+- **half at ω_Φ 6, panel P0** (`he_el2p_rows.py 6 half 3 P0`, `he_el2p_rows/half_w6_P0.json`, pushed in 6533898): N_P
+  168, channel sizes S 915, Pe 814, De 2 326; the 12 rows of P0 (k from 0 to 1). 1 945 s with three workers (32 minutes,
+  1.7 of them paused by a memory guard while r2 ω_Φ 7 finished; state and matrices 609 s, d vectors 208 s, then about 5
+  minutes of k = 0 guards before the pool), rows 104 to 140 s each on a worker (the two rows whose workers a guard had
+  stopped for a while show 376 s and 732 s). Guards, all inside the rule's limits: (b) 3.8 × 10⁻⁶², (c) solve
+  −2.24 × 10⁻⁵ (as on r2 at ω_Φ 6 and in run 45's trial) and mixed −9.9 × 10⁻³⁷, (a) 1.1 × 10⁻⁶¹; largest radius
+  5.0 × 10⁻⁹⁶. The panel holds no (e) row (that is P2's top node).
+- **What the half basis costs.** Its build (state and channel matrices, d vectors) and the k = 0 guards take about 18
+  minutes on one core and leave a parent of 8.4 to 8.9 GB (the largest process reached 8.9 GB). When the pool forked, each
+  worker's own memory grew to 3.2 to 3.5 GB within a minute (a De solve's working set; 5.3 GB stayed shared with the
+  parent): three workers do not fit in the runner's 16 GB and 3 GB of swap. What happened, in order (all logged): a guard
+  script stopped the third worker at 00:53:26 UTC (642 MB left); with two workers the swap filled to 2.7 GB, and a second
+  guard stopped one more at 01:00:23 (329 MB of swap left); at 01:02:23 a 6 GB swap file was added on the runner
+  (`sudo fallocate`, removed again at the end), both stopped workers were continued at 01:02:46, and the three ran at full
+  speed with 3 to 4 GB in swap (the parent's cold pages) until the panel ended at 01:06. A first start of this basis (all
+  panels, 00:17 UTC), beside the r2 ω_Φ 7 rows, was paused by a guard after 6 minutes of build and stopped at 00:33, when it
+  was clear that it could not finish within the run; it wrote nothing. Stop and continue signals change no computed number
+  (each row is one deterministic job); the guard that worked is kept as `pool_swap_guard.sh`, an operational aid that is
+  not part of the rule.
+- **For the next blind run** (rule HE2P-E2 unchanged). The half basis's two other panels, each alone on the machine and
+  first in the run, with the 6 GB swap file and `pool_swap_guard.sh` (its header gives the commands): `OMP_NUM_THREADS=1
+  python helium/checks/w3c/he_el2p_rows.py 6 half 3 P1` (about 18 minutes of build and guards, then 12 rows at about 115
+  to 140 s on three workers: about 27 minutes), and `… 6 half 3 P2` (the same build, 11 rows, and the (e) row,
+  dispatched last, whose certified solves took four times a plain row on r2 ω_Φ 7: about 35 minutes). One job for both
+  (`… 6 half 3 P1,P2`) would take about 45 minutes, more than CLAUDE.md's 30 for one computation; as two jobs they fit
+  two runs, with time left in each. Then `python helium/checks/w3c/he_el2p_rows.py merge 6 half` and
+  `tests/test_w3c_el2p_rows.py` (which checks that the parts agree on everything the build fixes, and that the merged
+  rows are the parts' rows), push the rows, and only then `python helium/checks/w3c/he_el2p.py >
+  helium/checks/w3c/he_el2p_output.txt`, once: E_L2(2³P) with u, its guards, and its claim, with a value test modelled
+  on `tests/test_w3c_el2_value.py`.
