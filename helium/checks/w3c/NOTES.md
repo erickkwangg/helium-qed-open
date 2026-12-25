@@ -6264,6 +6264,14 @@ their precision is not the cause either. No entry of σ is large on its own: the
   functions. For a σ that is exactly ⟨F_n|g⟩ with g in L², σᵀS⁻¹σ ≤ ‖g‖² on every basis, so either (E − H)X is not square
   integrable in ³Fᵒ (then A₃ is not finite there and kR(k) has no constant limit), or σ is wrong for the steep c = 2
   functions in a way that (S1), (S2) and (S4) do not see. Not settled in this run.
+- **The k = 0 value is a sharper test (an argument for the next run to check in code).** If σ_n = ⟨F_n|(E − H)|X⟩
+  holds exactly, i.e. σ_n = −h_E(F_n, X) with h_E the quadratic form of H − E (positive in ³Fᵒ, since 2³P lies below
+  that channel's spectrum), then Cauchy–Schwarz for h_E gives σᵀ(H − ES)⁻¹σ = max_v h_E(v, X)²/h_E(v, v) ≤ h_E(X, X)
+  on every basis, whatever ‖(E − H)X‖ is. So "sub" can never exceed the exact k = 0 value (3/10) w h_E(X, X)/N, which
+  is the limit "dir" aims at. A source that is not square integrable can make A₃,N grow without bound, but it cannot
+  make "sub" jump to 2.0005 while "dir" stays at 1.4956: that needs σ (or b, H or S) to be wrong on that basis, or
+  "dir" to be 0.5 away from its own limit, which no basis so far has hinted at. The c ≤ 1 growth of A₃,N with ω
+  (−19.4, −39.9, −61.9) is a separate question; it may still be the square-integrability one.
 - **³Dᵒ moves too**: with c ≤ 2 its A₃,N T part is −16.27 (168 functions), against −13.66 with c ≤ 1, so item 3's
   "settles in ³Dᵒ" holds on c ≤ 1 bases only. That sentence of item 3 claimed more than its data showed; corrected here
   rather than there.
@@ -6271,6 +6279,8 @@ their precision is not the cause either. No entry of σ is large on its own: the
 This changes the plan's first step. **Next (1), replacing the (1) of the list above:** decide whether ‖(E − H)X‖ is finite in ³Fᵒ and
 ³Dᵒ for a 2³P state: from X's behaviour at the nucleus and at r → 0 (in code, by series in SymPy), and on the bases by
 S's lowest eigenvectors on the steep c = 2 functions and σ's components along them, with σ at rung 2 560 also by
-quadrature of the whole integrand. If it is infinite, the subtracted form's A₃ to D₃ are not the right large-k
+quadrature of the whole integrand; and first, the cheap test of the bullet above: "sub" on the rung-2 560 c = 2
+functions alone, and on each of them with the c ≤ 1 basis, against "dir" (if any subset gives more than "dir"'s
+limit, find the row whose σ disagrees with a quadrature of ⟨F_n|(E − H)X⟩ done another way). If ‖(E − H)X‖ is infinite, the subtracted form's A₃ to D₃ are not the right large-k
 constants for 2³P, and the rule must use the form YPP18 gives for P states (to be read again) or subtract the
 singular part exactly.
