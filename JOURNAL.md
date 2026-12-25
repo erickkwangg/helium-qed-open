@@ -5133,14 +5133,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - On the stored ω 4 rows, B₃ read window by window (C₃ and D₃ fixed) lands on the per-part value to 4 × 10⁻⁷ at large k. The one-constant value lies 4.3 × 10⁻⁵ away, and with it the fitted D₃ misses by 5 to 12 instead of 0.1.
     - The ω 5 rows agree, under one stated assumption. The ω 3 rows cannot tell.
   - **The next terms** of the large-k form, read on the ω 4 rows with B₃, C₃ and D₃ fixed, settle at large k (E near −98, F near −3 000). That is one basis only.
-  - Tests: the fast set passed (1 456 passed, 6 skipped, without the lead's test files; two shards, 9 and 8 minutes, run at the start, before the new test files existed). The new `tests/test_w3c_2p_fastdot.py` (3 tests, 1 slow) and `tests/test_w3c_2p_d3_split.py` (3 tests) pass in full. So does run 64's `tests/test_w3c_2p_d3_own.py`, whose data file gained ω 7 and 8 (11 tests in the three files, 260 s).
+  - **After the first push: the denser ladder hardly matters on ω 4.** The rows are sums over six groups of intermediate states, so I made them in two jobs (new `he_2p_rows_split.py`; on ω 2 the two halves give the stored rows to their 12 digits). On ω 4, the ladder with ratio √2 moves the rows by only −1.3 to −1.6 × 10⁻⁵ from k = 256 to 65 536, 20 times less than on ω 3, and nearly the same at every k. The step from ratio 4 to 2 is 1 000 to 3 500 times bigger. So the ratio-2 ladder should do for the rule, with this step as its density term (an estimate from one size).
+  - Tests: the fast set passed (1 456 passed, 6 skipped, without the lead's test files; two shards, 9 and 8 minutes, run at the start, before the new test files existed). The new `tests/test_w3c_2p_fastdot.py` (3 tests, 1 slow) and `tests/test_w3c_2p_d3_split.py` (3 tests) pass in full. So does run 64's `tests/test_w3c_2p_d3_own.py`, whose data file gained ω 7 and 8 (11 tests in the three files, 260 s). After the first push, the new `tests/test_w3c_2p_rows_split.py` (2 tests, 1 slow; 15 s) passes in full, and the fast tests of the files that read the stored rows pass again with the new rows (17 tests).
   - No new claim: no value was formed.
-  - My mistakes: the usual order slip (commits listed before the helper script).
+  - My mistakes: the usual order slip (commits listed before the helper script). After the first push I started the two ω 4 jobs side by side; together they reached 10.4 GB of the runner's 15 GB, so I stopped one by its process number and reran it after the other (nothing lost but 6 minutes).
   - Nothing in any paper or file asked me to act outside the rules.
 - Next:
   - Rule HE2P-E3, with Φ's own constants (per part) at ω 6 and 7. Its uncertainty term for B₃ should weigh the rows' check (4 × 10⁻⁷ at ω 4) against run 64's proposal, the one-constant difference (4.3 × 10⁻⁵).
   - The tail beyond the cutoff: the next terms from the rule's own rows, with the form calibrated as for E_L2.
-  - The denser ladder against the ratio-2 ladder on ω 4. It would take 30 minutes or more, so two jobs or the bigger machine.
+  - (The denser ladder on ω 4, listed here at the first push, was done after it: see above.) The same on ω 5 would take 25 to 35 minutes per half, so better on the bigger machine.
   - The rule's rows at ω 6 and 7: a `needs-spark` task, written with the rule.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress

@@ -238,3 +238,10 @@
 # W3c run 63, after the first push (NOTES.md section 76 item 6): bcd_slopes, the slopes of rule HE-E3's I3 in B3, C3 and D3 on its stored 2³S rows (differences of I3 only; no value of E_L3).
 == python he_2p_a3_fit.py a3shift (bcd_slopes only)
   per unit of each constant: dI3/dB3 -304.416;  dI3/dC3 -62.0859;  dI3/dD3 -11.4622;  fit rms 0.00809 -> 0.111 with D3 + 1
+== he_2p_a3_fit.rows(4, half-like ladder 5 10 15 20 30 40 60 80 120 160 240 320 480 640 960 1280 1920 2560 3840 5120 7680 10240 15360 20480 30720 40960, ks = 256, 1024, 4096, 16384, 65536) (W3c run 65: by he_2p_rows_split.py, odd and even channels in two jobs, summed)
+  bases Fo 1458, Do 729, Po 1500, S 742, Pe 681, De 1990; A3_N = [-47.46758318311 +/- 1e-10]; built in 553.9 s and 372.4 s (two jobs side by side)
+  k = 256: k R_N/10 = -32.48634622820305
+  k = 1024: k R_N/10 = -38.71879784484642
+  k = 4096: k R_N/10 = -42.64075218061008
+  k = 16384: k R_N/10 = -44.90325145126044
+  k = 65536: k R_N/10 = -46.13792710152577

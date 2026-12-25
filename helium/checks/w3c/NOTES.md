@@ -2043,7 +2043,7 @@ there on the rule was kept. Also seen, all allowed:
   `he_d2.py` (lines 118 to 158 and its function list), `he_2p_own_d.py` (lines 57, 62 to 80 and 119 to 142),
   `he_pl2.py` (lines 57 to 58, 70 to 73, 228 to 250 and 279 to 290), `he_2p_b2.state`, `he_pl3_tail.py` (lines 1 to 108),
   `he_2p_a3_fit.py` (lines 1 to 30, 52 to 82, 94 to 133 and 181, and its `main`), `he_2p_g3.py` (lines 299 to 305 and
-  319 to 333), and `tests/test_w3c_2p_d3_own.py`.
+  319 to 333), `he_2p_sub_rows.py` (lines 77 and 164 to 194, after the first push), and `tests/test_w3c_2p_d3_own.py`.
 - R3c's `pe.py` (lines 45 to 57 and 72 to 97: `mono`, `d1`, `mul`, `lin`), code written before W3 started.
 - W3c's own outputs and data: the G3 lines of `he_2p_g3_output.txt`, the timing lines of `he_2p_d3_own_output.txt`,
   the block headers of `he_2p_a3_fit_output.txt` and `he_2p_sub_rows_output.txt` and lines 1 to 22 and 123 to 131 of
@@ -2063,7 +2063,8 @@ count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `
 
 **Decision for run 65.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 64: nothing of the lead's
 was seen. It made the exact products of section 77's route fast, read Φ's own constants at ω 7 and 8, and tested the
-per-part split on the stored rows (section 78). Its transcript holds no number of the lead's, so later runs may read it.
+per-part split on the stored rows, and after the first push made rows on ω 4 with the ratio-√2 ladder in two jobs
+(section 78). Its transcript holds no number of the lead's, so later runs may read it.
 The rule of run 4 stands, and run 56's: run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset.
 
 ## 1. Sources (read in run 1 unless marked)
@@ -8168,12 +8169,14 @@ all; the table's last row was added then):
 5. Then rule HE2P-E3, with Φ's constants from this route. Its rows at ω 6 and 7, on R2 or denser, go to a `needs-spark`
    task (section 76 Next (2)).
 
-## 78. Run 65: Φ's own A₃ to D₃ of P_L3 for 2³P at ω 7 and 8 by fast exact products; which split of section 30's constants the stored rows follow; the next large-k terms on ω 4 (blind; no integral over k, no QED number)
+## 78. Run 65: Φ's own A₃ to D₃ of P_L3 for 2³P at ω 7 and 8 by fast exact products; which split of section 30's constants the stored rows follow; the next large-k terms on ω 4; the ratio-√2 ladder against ratio 2 on ω 4 (blind; no integral over k, no QED number)
 
-Run 65 is blind to the lead (section 0). Code: new `he_2p_fastdot.py` (output `he_2p_fastdot_output.txt`) and
-`he_2p_d3_split.py` (output `he_2p_d3_split_output.txt`); `he_2p_d3_own.json` gains ω 7 and 8. Tests:
-`tests/test_w3c_2p_fastdot.py` (3 tests, 1 slow) and `tests/test_w3c_2p_d3_split.py` (3 tests, fast). This is section 77's
-Next (1) and (2), and the first part of (3). No row was made and none was integrated over k. Every helium number is an
+Run 65 is blind to the lead (section 0). Code: new `he_2p_fastdot.py` (output `he_2p_fastdot_output.txt`),
+`he_2p_d3_split.py` (output `he_2p_d3_split_output.txt`) and, after the first push, `he_2p_rows_split.py` (item 6);
+`he_2p_d3_own.json` gains ω 7 and 8. Tests: `tests/test_w3c_2p_fastdot.py` (3 tests, 1 slow),
+`tests/test_w3c_2p_d3_split.py` (3 tests, fast) and `tests/test_w3c_2p_rows_split.py` (2 tests, 1 slow). This is section
+77's Next (1), (2) and (4), and the first part of (3). Rows were made only for item 6 (ω 4 on HALF at five k), and none
+was integrated over k. Every helium number is an
 estimate (exact algebra, then a double-precision quadrature on a finite trial function).
 
 **1. Fast exact products.** `he_2p_fastdot.install()` routes `he_2p_own_d.vdot` and `.tdot`, which
@@ -8254,11 +8257,30 @@ only, and the tail form beyond the rule's cutoff still needs its calibration (se
   0.04 in I₃ by the same slopes; an estimate). The rule may take its B₃ term from that check instead, with ω 5's
   indirect check beside it. That is the rule's decision; ω 3's rows do not resolve it.
 
+**6. After the first push: HALF − R2 on ω 4** (section 77 Next (4); new `he_2p_rows_split.py`, output
+`he_2p_rows_split_output.txt`, parts in `he_2p_rows_split/`; the summed rows appended to `he_2p_a3_fit_output.txt`).
+- The rows are sums over the six channels, so they can be made in two jobs: the odd channels (³Fᵒ, ³Dᵒ, ³Pᵒ) and the even
+  ones (³S, ³Pᵉ, ³Dᵉ). On ω 2 with the std5 ladder the two parts sum to the stored one-job rows and A₃,N to the 12
+  stored digits (k = 1 000 and 10 000; `tests/test_w3c_2p_rows_split.py`).
+- ω 4 on HALF (ratio √2, the same reach as R2): even channels S 742, Pe 681, De 1 990 functions, built in 372 s, then
+  49 to 56 s per k; odd channels Fo 1 458, Do 729, Po 1 500, built in 554 s, then 43 to 51 s per k. Side by side the two
+  jobs held 10.4 GB of the runner's 15 GB after 6 minutes, so I stopped the odd one and ran it after the even one.
+- HALF − R2 on ω 4 is −1.26, −1.48, −1.57, −1.59 and −1.61 × 10⁻⁵ in kR_N/10 at k = 256, 1 024, 4 096, 16 384 and
+  65 536, and −0.001 15 in A₃,N. On ω 3 it was −2.4 to −3.2 × 10⁻⁴ and −0.002 04. So from ω 3 to ω 4 the step fell
+  20-fold in the rows (0.049 to 0.053 times ω 3's at every k) and 1.8-fold in A₃,N (0.56). Beside it, R2 − R4 on ω 4 is
+  −0.013 to −0.056 in the rows and −0.068 in A₃,N: the step beyond ratio 2 is 1 000 to 3 500 times smaller.
+- The step is nearly constant in k (−1.3 to −1.6 × 10⁻⁵ over a factor 256 in k), so an offset fit absorbs most of it.
+  B₃ read on W5's nodes moves by 2 × 10⁻⁷ (relative) from R2 to HALF (+3.30 against +3.28 × 10⁻⁵ from the per-part B₃,
+  `b3_sparse`), so item 3's sparse-fit bias is not a density effect.
+- For the rule: on ω 4 and up, R2 is dense enough in the rows to about 2 × 10⁻⁵ (an estimate from one size, ω 4; if the
+  step shrinks with size as R2 − R4 did, by 0.8 to 0.9 per size from ω 4 to 6, it is smaller at ω 6 and 7). HALF − R2
+  measured on ω 4 can serve as the rule's density term, with R2 − R4 as its check.
+
 **Next, for a blind run:**
 1. Rule HE2P-E3, with Φ's constants per part from `he_2p_d3_own.json` at ω 6 and 7, and its u_const decided in view of
    item 3.
 2. The tail beyond the rule's cutoff: E and F from the rule's own rows, the form calibrated as in section 58.
-3. HALF − R2 on ω 4 (section 77 Next (4)). From the ω 3 HALF and ω 4 R2 jobs it would take 30 minutes or more (a build of
-   about 20 to 25 minutes, then 1 to 1.5 minutes per k): split it into two jobs by channel, or give it to the bigger
-   machine.
+3. (Done after the first push, item 6.) Optionally HALF − R2 on ω 5, to see the step's trend with size. By the ω 5 R2
+   build (1 368 s) and item 6's ratio HALF/R2 (about 1.9), each channel group would take 25 to 35 minutes and more
+   memory than ω 4's 6 to 7 GB per job, so one after the other: at the guideline's edge, so better on the bigger machine.
 4. The rule's rows at ω 6 and 7 go to a `needs-spark` task, written with the rule.

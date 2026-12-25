@@ -1,0 +1,62 @@
+# W3c run 65, after the first push (blind; NOTES.md section 78 item 6): he_2p_rows_split.py, the subtracted rows of P_L3 for 2³P
+# in two jobs by channel group (odd: Fo, Do, Po; even: S, Pe, De), summed. Pointwise rows only: no integral over k, no QED number.
+# Every number is an estimate. Parts at 40 digits in he_2p_rows_split/; the summed omega 4 HALF block is appended to he_2p_a3_fit_output.txt.
+
+== the split checked on omega 2, std5 ladder (5 10 40 160 640 2560), k = 1000 and 10000: parts, then their sum against the stored one-job rows
+   (he_2p_sub_rows.py fastrows 2 ..., he_2p_sub_rows_output.txt; also tests/test_w3c_2p_rows_split.py)
+  odd: bases Fo 156, Do 78, Po 201; A3_N part = [-40.1769676036 +/- 4.49e-11]; built in 18.6 s
+  odd k = 1000: part of k R_N/10 = -33.41102442231876 (0.3 s)
+  odd k = 10000: part of k R_N/10 = -37.74177637116703 (0.3 s)
+  even: bases S 96, Pe 65, De 177; A3_N part = [-6.36158120955 +/- 3.80e-12]; built in 14.7 s
+  even k = 1000: part of k R_N/10 = -4.650947479637306 (0.1 s)
+  even k = 10000: part of k R_N/10 = -5.756883174707819 (0.2 s)
+  1000: sum -38.06197190195607, stored -38.061971902 (relative difference -1.2e-12, the stored digits)
+  10000: sum -43.49865954587485, stored -43.4986595459 (relative difference -5.8e-13)
+  A3_N: sum -46.5385488132, stored -46.5385488132 (difference 1.4e-12)
+
+== python helium/checks/w3c/he_2p_rows_split.py part 4 HALF even
+  even: bases S 742, Pe 681, De 1990; A3_N part = [-6.22949136402 +/- 4.04e-12]; built in 372.4 s
+  even k = 256: part of k R_N/10 = -3.309076592618703 (48.7 s)
+  even k = 1024: part of k R_N/10 = -4.500255806200064 (51.0 s)
+  even k = 4096: part of k R_N/10 = -5.268850248617936 (54.1 s)
+  even k = 16384: part of k R_N/10 = -5.717203988710314 (55.3 s)
+  even k = 65536: part of k R_N/10 = -5.963132522673316 (55.6 s)
+
+== python helium/checks/w3c/he_2p_rows_split.py part 4 HALF odd   (rerun alone: the first odd job, started beside the even one, was
+   stopped after 6 minutes when the two jobs held 10.4 GB of the runner's 15 GB; it had printed nothing)
+  odd: bases Fo 1458, Do 729, Po 1500; A3_N part = [-41.2380918191 +/- 1.01e-11]; built in 553.9 s
+  odd k = 256: part of k R_N/10 = -29.17726963558435 (43.2 s)
+  odd k = 1024: part of k R_N/10 = -34.21854203864636 (45.2 s)
+  odd k = 4096: part of k R_N/10 = -37.37190193199214 (46.8 s)
+  odd k = 16384: part of k R_N/10 = -39.18604746255012 (49.3 s)
+  odd k = 65536: part of k R_N/10 = -40.17479457885245 (51.0 s)
+
+== python helium/checks/w3c/he_2p_rows_split.py combine 4 HALF   (the block appended to he_2p_a3_fit_output.txt)
+== he_2p_a3_fit.rows(4, half-like ladder 5 10 15 20 30 40 60 80 120 160 240 320 480 640 960 1280 1920 2560 3840 5120 7680 10240 15360 20480 30720 40960, ks = 256, 1024, 4096, 16384, 65536) (W3c run 65: by he_2p_rows_split.py, odd and even channels in two jobs, summed)
+  bases Fo 1458, Do 729, Po 1500, S 742, Pe 681, De 1990; A3_N = [-47.46758318311 +/- 1e-10]; built in 553.9 s and 372.4 s (two jobs side by side)
+  k = 256: k R_N/10 = -32.48634622820305
+  k = 1024: k R_N/10 = -38.71879784484642
+  k = 4096: k R_N/10 = -42.64075218061008
+  k = 16384: k R_N/10 = -44.90325145126044
+  k = 65536: k R_N/10 = -46.13792710152577
+
+== python helium/checks/w3c/he_2p_rows_split.py density
+HALF - R2 (and R2 - R4) of the stored rows k R_N/10, by omega (he_2p_rows_split.density):
+  omega 3 k = 256: HALF - R2 -0.0002393
+  omega 3 k = 1024: HALF - R2 -0.0003044
+  omega 3 k = 4096: HALF - R2 -0.000307
+  omega 3 k = 16384: HALF - R2 -0.0003179
+  omega 3 k = 65536: HALF - R2 -0.0003174
+  omega 3 k = A3N: HALF - R2 -0.002044   R2 - R4 -0.08521
+  omega 4 k = 256: HALF - R2 -1.26e-5   R2 - R4 -0.01254
+  omega 4 k = 1024: HALF - R2 -1.475e-5   R2 - R4 -0.02383
+  omega 4 k = 4096: HALF - R2 -1.566e-5   R2 - R4 -0.04007
+  omega 4 k = 16384: HALF - R2 -1.592e-5   R2 - R4 -0.04939
+  omega 4 k = 65536: HALF - R2 -1.614e-5   R2 - R4 -0.05599
+  omega 4 k = A3N: HALF - R2 -0.001146   R2 - R4 -0.06844
+  k = 256: (HALF - R2) at omega 4 / at omega 3 = 0.0527
+  k = 1024: (HALF - R2) at omega 4 / at omega 3 = 0.0485
+  k = 4096: (HALF - R2) at omega 4 / at omega 3 = 0.051
+  k = 16384: (HALF - R2) at omega 4 / at omega 3 = 0.0501
+  k = 65536: (HALF - R2) at omega 4 / at omega 3 = 0.0508
+  k = A3N: (HALF - R2) at omega 4 / at omega 3 = 0.561
