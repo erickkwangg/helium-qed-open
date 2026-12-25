@@ -5194,3 +5194,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **For the owner:** this run's slip supports run 66's proposal: make `python3 helium/checks/w3c/print_entry.py W3c` the first line of W3c's run instructions, or have `tools/agent_preflight.py` print W3c's blind rule.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 23:36 UTC — W3c Blind check of W3 (run 68)
+- Did: Run 68 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (e4b5dd6), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end only through its heading list. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Wrote rule HE2P-E3** and pushed it before any of its input rows existed (commit 55b5e88). E_L3 is the retardation part of the relativistic Bethe logarithm. For 2³P it is an integral over the photon energy k of "rows" computed on finite basis sets. A rule fixes everything in advance, so the result cannot be steered: which wavefunctions and basis sets make the rows, the k grid, how the two poles and the part above k = 10⁴ are handled, how the sets combine into one value, every uncertainty term, and pass/fail guards. Code: `he_el3p.py` (the estimator) and `he_el3p_rows.py` (the rows). NOTES section 81 states it in words.
+  - It reuses rule HE-E3's tested estimator for 2³S where it can. New for 2³P: the two poles (from states at or below 2³P's energy), the state's own large-k constants, and five basis sets: three wavefunction sizes on a ratio-2 ladder, one denser ladder (the main set) and one longer ladder.
+  - Calibrated the estimator on exact one-electron rows (1s plus 2p), and tested it on rows that are a pure pole, where the answer is known in closed form.
+  - Added the `needs-spark` task W3c2: most of the rule's row sets do not fit the cloud sandbox.
+  - After the push: made the rows of the smallest set here.
+- Found:
+  - **The poles are handled exactly.** On pure pole rows the estimator returns the exact principal value, −A·k₀·ln k₀, to 3 × 10⁻¹¹ at the 2³S pole.
+  - **The calibration reproduces earlier runs.** The tail error is +0.0120 for 1s and +0.00025 for 2p (section 79). With an added offset of 5 × 10⁻⁴ it moves to −0.0165, rule HE-E3's own number for 2³S. So the new code and the old estimator agree. The rule scales this term with the offset its own main rows carry.
+  - **The large-k constants' uncertainty** now comes from how well the stored rows confirmed them (B₃ and C₃ to 10⁻⁵, D₃ to 0.11), instead of from an alternative set of constants that the rows had rejected (section 78).
+  - **The first set's rows are in.** After the push I made the smallest set (ω 5 on the ratio-2 ladder) here, in two jobs of about 13 minutes each. Every check stored with them passes by a wide margin: the fast solver agrees with certified solves to 5 × 10⁻⁹⁷, and the 2³S pole sits at k = 0.042 065 as it should. I read no row value and integrated nothing.
+  - Tests: the fast set passed (1 475 passed, 6 skipped, without the lead's test files; two shards of about 6 minutes, run at the start). The new `tests/test_w3c_el3p_rule.py` (9 tests, 2 slow; the ninth, added after the push, checks the stored rows) passes in full (29 s).
+  - No new claim: no value was formed.
+  - My mistakes:
+    - The usual order slip (commits listed before the helper script).
+    - My first calibration took the 1s tail's true value from the basis rows integrated to k = 10¹⁰. That is wrong for 1s (off by 2.25); section 79 had used He⁺'s exact value. Fixed before the commit.
+    - A test tolerance was tighter than the quadrature weights allow; relaxed to their documented accuracy.
+    - I first ran the two row jobs side by side. Memory reached 11.5 GB of 15.6 GB while the second was still building, so I stopped it by its process number and ran it after the first (5 minutes lost).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - Task W3c2 on the DGX Spark: the rule's remaining rows (the longer ladder at ω 5, ω 6 and 7 on the ratio-2 ladder, and ω 6 on the denser ladder).
+  - Then, in a blind W3c run, apply the rule once: `python helium/checks/w3c/he_el3p.py`.
+  - Meanwhile: E_L1 of 2³P, the last open term.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

@@ -157,3 +157,21 @@ def test_row_driver_smoke_on_a_small_basis(tmp_path, monkeypatch):
     assert sum(1 for r in m["rows"] if "(a)" in r) == 3 and sum(1 for r in m["rows"] if "(e)" in r) == 1
     assert all(float(r[key]) < 1e-25 for r in m["rows"] for key in ("(a)", "(e)") if key in r)
     assert 0.0420 < float(ks) < 0.0422 and abs(float(kp)) < 1e-3
+
+
+def test_stored_row_files_cover_the_grid_and_pass_their_guards():
+    """Every merged set file in he_el3p_rows/ (r2_w5 since run 68) covers the rule's grid once, with its per-set guards
+    (g4's indicator, (a) and (e), and g5's pole positions) inside the rule's limits. No integral is formed."""
+    names = [s for s in R.SETS if os.path.exists(os.path.join(R.ROWS, f"{s}.json"))]
+    assert "r2_w5" in names
+    for s in names:
+        rows, poles, d = R.load(s)
+        assert set(rows) == {g[2] for g in R.grid()} and len(d["rows"]) == 36
+        assert all(mp.mpf(r["est"]) < mp.mpf(R.GUARD_EST) for r in d["rows"])
+        a = [mp.mpf(r["(a)"]) for r in d["rows"] if "(a)" in r]
+        e = [mp.mpf(r["(e)"]) for r in d["rows"] if "(e)" in r]
+        assert len(a) == 3 and len(e) == 1 and max(abs(x) for x in a + e) < mp.mpf(R.GUARD_A)
+        (Ap, kp), (As, ks) = poles
+        assert abs(kp) < mp.mpf("1e-4") and mp.mpf("0.0420") < ks < mp.mpf("0.0421")
+        for p in d["parts"]:
+            assert p.startswith(f"he_el3p_rows.py {s} ")

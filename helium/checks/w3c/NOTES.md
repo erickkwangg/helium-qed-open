@@ -2194,7 +2194,9 @@ the task file's heading lines that name W3c or "spark" (a `grep` for heading lin
 the count of "needs-spark" in it (19; a number only), and the entry of R3a by `print_entry.py R3a` (a format example);
 `tools/test_shards.py` lines 1 to 45; `nproc`, `free` and `date`; and this run's own outputs in `/tmp`. The fast tests
 ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards'
-file counts, 145 and 145, and their count of `test_w3_`, 0, were printed). Not opened: `helium/w3/`,
+file counts, 145 and 145, and their count of `test_w3_`, 0, were printed). After the first push, of the rule's rows
+for r2_w5 (section 82) only the bases, the timings, the guard values (a) and (e), the indicator and the two poles'
+positions and residues were printed: no row value and no integral. Not opened: `helium/w3/`,
 `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
 claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
@@ -8587,7 +8589,7 @@ over k had been formed. Trial rows exist only at integer k (sections 73 to 78: 0
 K, and enter nothing else. The rule in full, with every formula, is the docstring of `he_el3p.py`; the rows are made by
 `he_el3p_rows.py`. A change after its first application is a deviation, to be recorded with its reason. Everything it
 produces is an estimate (PREREGISTRATION.md section 2); u is a numerical uncertainty, its terms added linearly. Tests:
-`tests/test_w3c_el3p_rule.py` (8 tests, 2 slow).
+`tests/test_w3c_el3p_rule.py` (9 tests, 2 slow; 8 at the first push, the ninth checks section 82's stored rows).
 
 - **Definition** (sections 2, 27, 63, 73). E_L3(2³P) = (2/3π)I₃, I₃ = PV ∫₀^∞ dk [kR/10 − A₃ − B₃/√k − (C₃ ln k +
   D₃)/k θ(k − 1)], with kR/10 = −kQ_N(k) summed over the six channels of `he_2p_sub_rows` (the subtracted form). The
@@ -8649,3 +8651,19 @@ produces is an estimate (PREREGISTRATION.md section 2); u is a numerical uncerta
   `helium/TASKS.md`. Then `python helium/checks/w3c/he_el3p.py` forms the value from the stored rows only, once, in a
   blind W3c run.
 - **Not covered:** E_L1 and E_L of 2³P; the comparison (task step 6, by a script written before it is run).
+
+## 82. Run 68, after the first push: rule HE2P-E3's rows for r2_w5 (blind; no integral over k, no QED number)
+
+The smallest of the rule's five sets fits the sandbox, so it was made here, with the pushed code unchanged
+(`he_el3p_rows.py r2_w5 even 2`, then `… r2_w5 odd 3`, then `merge r2_w5`; files in `he_el3p_rows/`). Only the
+quantities below were printed; no row value was read and nothing was integrated over k.
+- Bases as section 76's ω 5 R2: even S 618, Pe 538, De 1 534 functions; odd Fo 1 232, Do 616, Po 1 256.
+- Time: even built in 202 s and finished in 767 s with two workers; odd built in 292 s and finished in 803 s with three
+  workers (one row 23 to 186 s; the longest are guard (e)'s certified rows). Memory: about 3.5 to 4 GB per process, 8 to
+  9 GB per job. Two jobs side by side reached 11.5 GB of the runner's 15.6 GB during the odd job's build, so I stopped
+  the odd job by its process number and ran it after the even one (5 minutes of its build lost).
+- Guards inside the rule's limits: (a) at most 3.1 × 10⁻⁹⁵ (even) and 6.1 × 10⁻¹⁰³ (odd); (e) 2.2 × 10⁻¹⁰¹ (certified
+  radius 2.1 × 10⁻⁸⁹) and 4.7 × 10⁻⁹⁷ (radius 1.7 × 10⁻⁸⁸); the indicator at most 1.2 × 10⁻¹⁰⁵; k_s = 0.042 065 245
+  and k_p = 5.8 × 10⁻⁸ (A_p = −2.3 × 10⁻²⁰). `tests/test_w3c_el3p_rule.py` checks the stored file against the rule's
+  grid and these limits.
+- Task W3c2 now lists the other four sets; these timings scale its estimates.
