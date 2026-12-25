@@ -1,0 +1,110 @@
+# W3c run 58 (blind): python he_2p_sub_gap.py (the table from W3c's own outputs, then split_values on the shared states), and the plateau on the exact 1s2p state (he_2p_sub_gap.py exact OMEGA [KAPPA ...]; the last run by plateau_1s2p(4, r2b ladder, channels Fo, Do, Po) called directly). NOTES.md section 71. Estimates on finite bases; no integral over k, no QED number. Lines in parentheses (s) are wall times per channel with up to nine jobs on 4 cores.
+
+== python he_2p_sub_gap.py
+W3c run 58: T + W, the subtracted form's plateau of P_L3 at k = 0 for 2³P, against appendix C's F3 on the same Phi (estimates; from W3c's own outputs, he_2p_sub_gap.py)
+T sums (odd channels, c <= 1, one order):
+  Phi of omega 2, odd bases of omega 2, ladder none: T = 2.806644371  [Fo 1.405211137 (60), Do 0.8578073904 (30), Po 0.5436258426 (105)]
+  Phi of omega 2, odd bases of omega 2, ladder std5: T = 2.980893363  [Fo 1.494840253 (156), Do 0.9243323873 (78), Po 0.5617207231 (201)]
+  Phi of omega 3, odd bases of omega 3, ladder 5,10,40,160,640,2560,10240: T = 2.986207708  [Fo 1.495087402 (344), Do 0.9242149253 (172), Po 0.5669053805 (392)]
+  Phi of omega 3, odd bases of omega 3, ladder none: T = 2.882808787  [Fo 1.444342502 (120), Do 0.8858064172 (60), Po 0.5526598678 (168)]
+  Phi of omega 3, odd bases of omega 3, ladder r2b: T = 2.986257782  [Fo 1.495104697 (440), Do 0.9242281642 (220), Po 0.5669249207 (488)]
+  Phi of omega 3, odd bases of omega 3, ladder std5: T = 2.986207679  [Fo 1.495087394 (312), Do 0.924214916 (156), Po 0.5669053693 (360)]
+  Phi of omega 4, odd bases of omega 4, ladder std5: T = 2.986436142  [Fo 1.495181257 (498), Do 0.9241848496 (249), Po 0.5670700354 (540)]
+  Phi of omega 5, odd bases of omega 5, ladder std5: T = 2.986415384  [Fo 1.495169898 (720), Do 0.9241741041 (360), Po 0.5670713821 (744)]
+  Phi of omega 5, odd bases of omega 6, ladder std5: T = 2.98642276  [Fo 1.495172052 (984), Do 0.9241756591 (492), Po 0.5670750489 (975)]
+  Phi of omega 6, odd bases of omega 6, ladder std5: T = 2.986415488  [Fo 1.495172403 (984), Do 0.9241690072 (492), Po 0.5670740782 (975)]
+W sums (even channels):
+  Phi of omega 2, even bases of omega 2 + extra 0, ladder none: W = -0.8905347682  [S -0.04119868011 (48), Pe -0.3623885023 (17), De -0.4869475858 (33)]
+  Phi of omega 2, even bases of omega 2 + extra 0, ladder std5: W = -0.8907116867  [S -0.04120106885 (96), Pe -0.3622714595 (65), De -0.4872391584 (177)]
+  Phi of omega 3, even bases of omega 3 + extra 0, ladder none: W = -0.9101724087  [S -0.04769488582 (78), Pe -0.3703786056 (33), De -0.4920989173 (67)]
+  Phi of omega 3, even bases of omega 3 + extra 0, ladder std5: W = -0.9102718641  [S -0.04768805066 (174), Pe -0.3707265746 (129), De -0.4918572389 (355)]
+  Phi of omega 4, even bases of omega 4 + extra 0, ladder none: W = -0.9068361593  [S -0.04654248679 (118), Pe -0.370735696 (57), De -0.4895579764 (118)]
+  Phi of omega 4, even bases of omega 4 + extra 1, ladder none: W = -0.9067799742  [S -0.04655575949 (170), Pe -0.3705499662 (90), De -0.4896742486 (190)]
+  Phi of omega 5, even bases of omega 5 + extra 0, ladder none: W = -0.9068839638  [S -0.04661118569 (170), Pe -0.3705884575 (90), De -0.4896843207 (190)]
+  Phi of omega 5, even bases of omega 5 + extra 1, ladder none: W = -0.906861786  [S -0.0466043886 (235), Pe -0.3706307558 (134), De -0.4896266416 (286)]
+  Phi of omega 6, even bases of omega 6 + extra 0, ladder none: W = -0.9066222472  [S -0.04652826851 (235), Pe -0.3705725432 (134), De -0.4895214355 (286)]
+appendix C's F3 on Phi: omega 2 2.080002246, omega 3 2.079860388, omega 4 2.079839617, omega 5 2.079836435, omega 6 2.079835998
+T + W - F3 (Phi's omega; T: odd bases' omega and ladder; W: even bases' extra and ladder):
+  Phi omega 2; T bases omega 2 none; W extra 0 none: T + W = 1.9161096, F3 = 2.08000225, T + W - F3 = -0.164
+  Phi omega 2; T bases omega 2 none; W extra 0 std5: T + W = 1.91593268, F3 = 2.08000225, T + W - F3 = -0.164
+  Phi omega 2; T bases omega 2 std5; W extra 0 none: T + W = 2.0903586, F3 = 2.08000225, T + W - F3 = 0.0104
+  Phi omega 2; T bases omega 2 std5; W extra 0 std5: T + W = 2.09018168, F3 = 2.08000225, T + W - F3 = 0.0102
+  Phi omega 3; T bases omega 3 5,10,40,160,640,2560,10240; W extra 0 none: T + W = 2.0760353, F3 = 2.07986039, T + W - F3 = -0.00383
+  Phi omega 3; T bases omega 3 5,10,40,160,640,2560,10240; W extra 0 std5: T + W = 2.07593584, F3 = 2.07986039, T + W - F3 = -0.00392
+  Phi omega 3; T bases omega 3 none; W extra 0 none: T + W = 1.97263638, F3 = 2.07986039, T + W - F3 = -0.107
+  Phi omega 3; T bases omega 3 none; W extra 0 std5: T + W = 1.97253692, F3 = 2.07986039, T + W - F3 = -0.107
+  Phi omega 3; T bases omega 3 r2b; W extra 0 none: T + W = 2.07608537, F3 = 2.07986039, T + W - F3 = -0.00378
+  Phi omega 3; T bases omega 3 r2b; W extra 0 std5: T + W = 2.07598592, F3 = 2.07986039, T + W - F3 = -0.00387
+  Phi omega 3; T bases omega 3 std5; W extra 0 none: T + W = 2.07603527, F3 = 2.07986039, T + W - F3 = -0.00383
+  Phi omega 3; T bases omega 3 std5; W extra 0 std5: T + W = 2.07593582, F3 = 2.07986039, T + W - F3 = -0.00392
+  Phi omega 4; T bases omega 4 std5; W extra 0 none: T + W = 2.07959998, F3 = 2.07983962, T + W - F3 = -0.00024
+  Phi omega 4; T bases omega 4 std5; W extra 1 none: T + W = 2.07965617, F3 = 2.07983962, T + W - F3 = -0.000183
+  Phi omega 5; T bases omega 5 std5; W extra 0 none: T + W = 2.07953142, F3 = 2.07983643, T + W - F3 = -0.000305
+  Phi omega 5; T bases omega 5 std5; W extra 1 none: T + W = 2.0795536, F3 = 2.07983643, T + W - F3 = -0.000283
+  Phi omega 5; T bases omega 6 std5; W extra 0 none: T + W = 2.0795388, F3 = 2.07983643, T + W - F3 = -0.000298
+  Phi omega 5; T bases omega 6 std5; W extra 1 none: T + W = 2.07956097, F3 = 2.07983643, T + W - F3 = -0.000275
+  Phi omega 6; T bases omega 6 std5; W extra 0 none: T + W = 2.07979324, F3 = 2.079836, T + W - F3 = -4.28e-5
+The empirical split of F3 on Phi (split_values): T_split = E - (6/5)<V>, W_split = (1/5)<V_nuc>:
+  omega 2: E = [-2.13309725190709 +/- 1.02e-15], F3 = [2.08000224621 +/- 1.96e-12] (parsed 2.08000224621), T_split = [2.98658716859 +/- 3.04e-12], W_split = [-0.906584922375 +/- 8.45e-15]
+  omega 3: E = [-2.13315828627374 +/- 4.02e-15], F3 = [2.07986038832 +/- 7.77e-14] (parsed 2.07986038832), T_split = [2.98645610052 +/- 2.14e-12], W_split = [-0.906595712202 +/- 2.18e-13]
+  omega 4: E = [-2.13316364919361 +/- 1.28e-15], F3 = [2.07983961742 +/- 6.04e-13] (parsed 2.07983961742), T_split = [2.98643410294 +/- 3.87e-12], W_split = [-0.906594485517 +/- 2.60e-13]
+  omega 5: E = [-2.13316413310936 +/- 4.01e-15], F3 = [2.07983643457 +/- 4.30e-12] (parsed 2.07983643457), T_split = [2.98643047243 +/- 4.67e-12], W_split = [-0.906594037860 +/- 3.73e-13]
+  omega 6: E = [-2.13316418358358 +/- 2.74e-15], F3 = [2.07983599798 +/- 3.03e-12] (parsed 2.07983599798), T_split = [2.98642995238 +/- 1.24e-12], W_split = [-0.906593954396 +/- 2.64e-13]
+Readings against the split (T - T_split per T basis; W - W_split per W basis):
+  T, Phi omega 2, odd bases omega 2 std5: T - T_split = -0.00569
+  T, Phi omega 3, odd bases omega 3 5,10,40,160,640,2560,10240: T - T_split = -0.000248
+  T, Phi omega 3, odd bases omega 3 r2b: T - T_split = -0.000198
+  T, Phi omega 3, odd bases omega 3 std5: T - T_split = -0.000248
+  T, Phi omega 4, odd bases omega 4 std5: T - T_split = 2.04e-6
+  T, Phi omega 5, odd bases omega 5 std5: T - T_split = -1.51e-5
+  T, Phi omega 5, odd bases omega 6 std5: T - T_split = -7.71e-6
+  T, Phi omega 6, odd bases omega 6 std5: T - T_split = -1.45e-5
+  W, Phi omega 2, even bases omega 2 + extra 0 none: W - W_split = 0.0161
+  W, Phi omega 2, even bases omega 2 + extra 0 std5: W - W_split = 0.0159
+  W, Phi omega 3, even bases omega 3 + extra 0 none: W - W_split = -0.00358
+  W, Phi omega 3, even bases omega 3 + extra 0 std5: W - W_split = -0.00368
+  W, Phi omega 4, even bases omega 4 + extra 0 none: W - W_split = -0.000242
+  W, Phi omega 4, even bases omega 4 + extra 1 none: W - W_split = -0.000185
+  W, Phi omega 5, even bases omega 5 + extra 0 none: W - W_split = -0.00029
+  W, Phi omega 5, even bases omega 5 + extra 1 none: W - W_split = -0.000268
+  W, Phi omega 6, even bases omega 6 + extra 0 none: W - W_split = -2.83e-5
+
+== python he_2p_sub_gap.py exact 2
+  1s2p, omega 2, steep none (others 1, 2), Fo: 40 functions; plateau part [1.87975547197 +/- 4.33e-12]; exact levels 0, |u^T source| - (32.1 s)
+  1s2p, omega 2, steep none (others 1, 2), Do: 20 functions; plateau part [0.871649114291 +/- 2.64e-13]; exact levels 0, |u^T source| - (31.5 s)
+  1s2p, omega 2, steep none (others 1, 2), Po: 70 functions; plateau part [0.582060029485 +/- 1.43e-13]; exact levels 1, |u^T source| 0 (57.3 s)
+  1s2p, omega 2, steep none (others 1, 2), S: 35 functions; plateau part [-0.0276211282155 +/- 4.98e-14]; exact levels 1, |u^T source| [+/- 9.90e-115] (44.1 s)
+  1s2p, omega 2, steep none (others 1, 2), Pe: 10 functions; plateau part [-0.474765025657 +/- 3.42e-13]; exact levels 0, |u^T source| - (22.1 s)
+  1s2p, omega 2, steep none (others 1, 2), De: 20 functions; plateau part [-0.497613846128 +/- 2.08e-13]; exact levels 0, |u^T source| - (23.0 s)
+  1s2p, omega 2, steep none: T = [3.33346461575 +/- 8.23e-14], W = [-1.00000000000 +/- 1e-16], T + W = [2.33346461575 +/- 8.23e-14], T + W - 5/2 = [-0.16654 +/- 4.62e-6]
+
+[exited with code 0]
+== python he_2p_sub_gap.py exact 2 5 10 40 160 640 2560
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Fo: 136 functions; plateau part [1.96594082800 +/- 3.94e-12]; exact levels 0, |u^T source| - (22.2 s)
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Do: 68 functions; plateau part [0.933306618225 +/- 3.95e-13]; exact levels 0, |u^T source| - (16.5 s)
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Po: 166 functions; plateau part [0.598108707900 +/- 8.88e-14]; exact levels 1, |u^T source| 0 (47.2 s)
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), S: 83 functions; plateau part [-0.0276211282155 +/- 4.98e-14]; exact levels 1, |u^T source| [+/- 9.90e-115] (38.7 s)
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Pe: 58 functions; plateau part [-0.474765025657 +/- 3.42e-13]; exact levels 0, |u^T source| - (36.6 s)
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), De: 164 functions; plateau part [-0.497613846128 +/- 2.08e-13]; exact levels 0, |u^T source| - (81.4 s)
+  1s2p, omega 2, steep 5, 10, 40, 160, 640, 2560: T = [3.49735615413 +/- 1.55e-12], W = [-1.00000000000 +/- 1e-16], T + W = [2.49735615413 +/- 1.55e-12], T + W - 5/2 = [-0.0026438 +/- 4.59e-8]
+== python he_2p_sub_gap.py exact 3 5 10 40 160 640 2560
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Fo: 272 functions; plateau part [1.96660974428 +/- 2.66e-12]; exact levels 0, |u^T source| - (35.4 s)
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Do: 136 functions; plateau part [0.933320909394 +/- 1.10e-13]; exact levels 0, |u^T source| - (30.1 s)
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Po: 304 functions; plateau part [0.599894910344 +/- 3.91e-13]; exact levels 1, |u^T source| 0 (97.9 s)
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), S: 152 functions; plateau part [-0.0276211282155 +/- 4.98e-14]; exact levels 1, |u^T source| [+/- 9.90e-115] (57.9 s)
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Pe: 116 functions; plateau part [-0.474765025657 +/- 3.42e-13]; exact levels 0, |u^T source| - (58.0 s)
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), De: 328 functions; plateau part [-0.497613846128 +/- 2.08e-13]; exact levels 0, |u^T source| - (112.2 s)
+  1s2p, omega 3, steep 5, 10, 40, 160, 640, 2560: T = [3.49982556401 +/- 4.86e-12], W = [-1.00000000000 +/- 1e-16], T + W = [2.49982556401 +/- 4.86e-12], T + W - 5/2 = [-0.00017444 +/- 4.02e-9]
+== python he_2p_sub_gap.py exact 4 5 10 40 160 640 2560
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Fo: 428 functions; plateau part [1.96665313111 +/- 1.81e-13]; exact levels 0, |u^T source| - (33.0 s)
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Do: 214 functions; plateau part [0.933324727413 +/- 8.82e-14]; exact levels 0, |u^T source| - (18.4 s)
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Po: 456 functions; plateau part [0.599949593312 +/- 3.35e-13]; exact levels 1, |u^T source| 0 (71.0 s)
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), S: 228 functions; plateau part [-0.0276211282155 +/- 4.98e-14]; exact levels 1, |u^T source| [+/- 9.90e-115] (39.5 s)
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Pe: 179 functions; plateau part [-0.474765025657 +/- 3.42e-13]; exact levels 0, |u^T source| - (42.8 s)
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), De: 502 functions; plateau part [-0.497613846128 +/- 2.08e-13]; exact levels 0, |u^T source| - (124.1 s)
+  1s2p, omega 4, steep 5, 10, 40, 160, 640, 2560: T = [3.49992745184 +/- 4.40e-12], W = [-1.00000000000 +/- 1e-16], T + W = [2.49992745184 +/- 4.40e-12], T + W - 5/2 = [-7.2548e-5 +/- 1.65e-10]
+== plateau_1s2p(4, ('5', '10', '20', '40', '80', '160', '320', '640', '1280', '2560'), channels=('Fo', 'Do', 'Po'))
+  1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560 (others 1, 2), Fo: 620 functions; plateau part [1.96666448199 +/- 3.97e-12]; exact levels 0, |u^T source| - (33.1 s)
+  1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560 (others 1, 2), Do: 310 functions; plateau part [0.933333310432 +/- 4.00e-13]; exact levels 0, |u^T source| - (20.2 s)
+  1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560 (others 1, 2), Po: 648 functions; plateau part [0.599954052198 +/- 3.04e-13]; exact levels 1, |u^T source| 0 (92.2 s)
+  1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560: channels Fo, Do, Po only: their sum [3.49995184462 +/- 4.07e-12]

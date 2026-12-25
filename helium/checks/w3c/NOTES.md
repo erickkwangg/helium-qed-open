@@ -1692,6 +1692,45 @@ their parts on the shared 2³P states (section 70). **For later W3c runs:** do n
 hold command 4's saved output (lines of W3's and W3b's entries). **Lessons** (run 3's, again): never print a line range
 of the task file whose ends were not read from `print_entry.py`'s own output; `print_entry.py` first; and check the journal's end by its headings, never `tail`.
 
+### Run 58 (2026-12-25, start 14:04 UTC): the slip of runs 5 to 57, nothing of the lead's seen
+
+Run 58 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 57. It printed only W3c's own record: the
+   commits of W3c's runs 54 to 57 and the log lines of runs 54 to 57 (the session's start-up context listed the last five
+   commits, run 57's and its log line), and the names in the repository's root.
+2. `wc -l` of the journal, the task list and `CLAIMS.md`, and `grep -n "^## " JOURNAL.md | tail -15`: the journal's last
+   15 headings, all W3c's (runs 42 to 57).
+3. `sed -n 4793,4954p JOURNAL.md`, W3c's entries of runs 50 to 57 by line range (their headings were read first). The
+   output was too long for the tool: it showed a 2 KB preview (the start of run 50's entry) and saved the whole to a file
+   outside the repository, which holds only W3c's own entries and was not opened. Then `sed -n 4876,4954p JOURNAL.md`,
+   W3c's entries of runs 54 to 57.
+4. The names in `helium/` (among them the name of the lead's folder, not opened), in `helium/checks/` and in W3c's
+   folder, and this file's line count.
+
+Then this file's first 120 headings and section 0 for runs 1, 56 and 57 by line range, the rest of W3c's folder's names
+and `print_entry.py` in full, and `print_entry.py W3c` saved to `/tmp`, read by line and character range: each line's
+length and first 100 characters, lines 5 to 7 in full, the status line's first 4 000 and last 5 000 characters, and the
+notes line's first 600 and last 6 000 characters. From there on the rule was kept. Also seen, all allowed: this file's
+headings of sections 62 to 70 and sections 27, 64 and 70 by line range, section 67's item 4 and its Next; W3c's own code
+(`he_2p_sub_even.py` lines 1 to 85, 225 to 371 in parts and 483 to 603, `he_2p_sub.py` lines 1 to 60 and 360 to 623 in
+parts, `he_2p_sub_c2.py` lines 40 to 67, 260 to 270 and 290 to 300, `he_2p_t0.py` lines 45 to 80, `he_2p_w.py` lines 1 to
+60, `he_2p_pl3.py` lines 212 to 218, `he_2p_channels.py`'s `chan_for`, `grep`s of definitions in these modules and in
+`he_2p_odd.py`, line counts of eight modules); R3c's `po.py` (a `grep` of two definitions); `helium/wavefunctions/states.py`
+lines 100 to 125 and 212 to 262; W3c's outputs `he_2p_sub_even_readings_output.txt` (lines cut to 260
+characters), `he_2p_sub_readings2_output.txt` (cut, and its block headers) and `he_2p_pl3_output.txt` (its F3 values
+and block headers); the head of `tools/test_shards.py`; `nproc`, `free`, `date` and `ps` of this run's jobs; this
+run's own outputs in `/tmp`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run in two shards from
+`tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' word counts and their
+count of `test_w3_` (0) were printed), and only their progress lines and summaries were read.
+
+**Decision for run 58.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 and 57: nothing of the lead's
+was seen. It traced section 70's plateau gap (section 71). Its transcript holds no number of the lead's, so later runs may
+read it. **Lessons:** start a background job with its own `cd` inside the job (`(cd DIR && job) &`), not as
+`cd DIR && (job) &`, which ran only the first of three jobs in the right folder; and the rule of run 4 stands.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -6797,3 +6836,93 @@ the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 i
 residue in the subtracted form is (uᵀη)(uᵀζ)/N times W_S/5, to be deflated as in `he_2p_pk.py` and taken by principal
 value as for P_L2), the plateau P_N(k) − G₃k − R_N(k)/10 against appendix C's F₃, and A₃,N with the top rung's reach;
 (5) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.
+
+## 71. Run 58: section 70's plateau gap: on the exact 1s2p state the plateau tends to appendix C's F₃; on the shared states the gap sits in the even channels' W part and follows Φ (blind; no integral over k, no QED number)
+
+Run 58 is blind to the lead (section 0). Code: new `he_2p_sub_gap.py` (the gap table, made from W3c's own outputs; `readt`
+and `readw`, readings on the odd bases of one ω with the state of another and on larger even bases; `exact`, the plateau
+on the 1s2p state; `split_values`). Outputs: new `he_2p_sub_gap_output.txt` (the table and the 1s2p runs); the new
+helium readings appended to `he_2p_sub_readings2_output.txt` (T) and `he_2p_sub_even_readings_output.txt` (W). Test: new
+`tests/test_w3c_2p_sub_gap.py` (4 tests, 1 slow). Every helium number below is on a finite basis and is an estimate;
+nothing was integrated over k. Up to nine jobs ran side by side on 4 cores, five of them beside the fast tests.
+
+**1. The question.** Section 70 item 4: the subtracted form's plateau at k = 0, T + W, lies 2.4 × 10⁻⁴ and 3.1 × 10⁻⁴ below
+appendix C's F₃ = ⟨E − V − 1/(5r)⟩ on the same Φ at ω 4 and 5. The split of P_L3 behind the plateau is an identity on any
+Φ (k²⟨X|G|X⟩ = ⟨AX|G|AX⟩ − ⟨X|A|X⟩ − k⟨X|X⟩ with the velocity source X itself, and the same for ⟨Y|G|v⟩), so its k = 0
+value on a complete basis is −(3⟨X|A|X⟩ − 2⟨Y|A|v⟩)/(10N) with the weights, while appendix C's F₃ uses HΦ = EΦ. The gap
+therefore holds the bases' errors and terms in (H − E)Φ. Three tests: an exact state; Φ at ω 6; ω 6's bases on ω 5's Φ.
+
+**2. The exact 1s2p state** (`python he_2p_sub_gap.py exact OMEGA [KAPPA ...]`; λ 0, Z 2, E₀ = −5/2). The bases are built as
+for the shared states (`he_2p_t0.t_chan`, `he_2p_channels.chan_for`) on 1s2p's own pair (1, 2) in both orders, the steep
+pairs (κ, 1) and (κ, 2); σ, η, ζ by runs 54 to 57's code with λ 0. Two channels hold an exact level at E₀: ³Pᵒ (Φ₀
+itself) and ³S (1s2s, degenerate with 1s2p at λ 0). There H₀ − E₀S is singular; its null vector is found exactly (rational
+null space, checked by (H₀ − E₀S)u = 0 exactly), the sources are orthogonal to it (|uᵀσ| = 0 in ³Pᵒ, |uᵀη|, |uᵀζ| below
+10⁻¹¹⁴ in ³S), and (Su)(Su)ᵀ is added, which leaves the value on the complement. Appendix C's F₃ there is ⟨E₀ − V₀⟩ = −E₀
+= 5/2 (the virial theorem), if its −1/(5r) term, which comes with the repulsion, vanishes at λ 0 (an assumption, not
+tested here).
+
+| ω | ladder | ³Fᵒ | ³Dᵒ | ³Pᵒ | T | W | T + W − 5/2 |
+|---|---|---|---|---|---|---|---|
+| 2 | none (40, 20, 70 functions) | 1.879 755 | 0.871 649 | 0.582 060 | 3.333 465 | −1.000 000 000 000 | −0.166 5 |
+| 2 | std5 (136, 68, 166) | 1.965 941 | 0.933 307 | 0.598 109 | 3.497 356 | −1.000 000 000 000 | −2.64 × 10⁻³ |
+| 3 | std5 (272, 136, 304) | 1.966 610 | 0.933 321 | 0.599 895 | 3.499 826 | −1.000 000 000 000 | −1.74 × 10⁻⁴ |
+| 4 | std5 (428, 214, 456) | 1.966 653 | 0.933 325 | 0.599 950 | 3.499 927 | −1.000 000 000 000 | −7.3 × 10⁻⁵ |
+| 4 | r2b (620, 310, 648) | 1.966 664 | 0.933 333 | 0.599 954 | 3.499 952 | (not rerun) | −4.8 × 10⁻⁵ |
+
+(r2b: 5, 10, 20, …, 2 560, ratio 2; its row's last cell takes W = −1 from the other rows.)
+- **W is −1 on every basis**, per channel ³S −0.027 621 128 216, ³Pᵉ −0.474 765 025 657, ³Dᵉ −0.497 613 846 128, the same
+  digits on every basis (the slow test: |W + 1| < 10⁻⁶⁰ at ω 2). On 1s2p q = 0, so Y = wΦ₀ is a polynomial times Φ₀'s
+  exponential and lies in the even bases' span; then η = (ES − H)c_Y and the subtracted form's k = 0 value −c_Yᵀζ is
+  exact on any basis. −1 = (1/5)⟨V₀⟩.
+- **Per channel the T parts approach 59/30, 14/15 and 3/5** (³Fᵒ, ³Dᵒ, ³Pᵒ; sum 7/2; a guess from the digits): on r2b
+  at ω 4 they lie 2.2 × 10⁻⁶, 2.3 × 10⁻⁸ and 4.6 × 10⁻⁵ below, so ³Pᵒ converges slowest; std5 to r2b adds 2.4 × 10⁻⁵ to T.
+- **T grows toward 7/2 from below**, as a lower bound must (H₀ − E₀ ≥ 0 on the complement in every odd channel). So on an
+  exact P state the subtracted form's plateau tends to appendix C's F₃: a test of the P-state weights w_L and W_L, of σ,
+  η and ζ, and of the formula (at λ 0), all together, on a state where HΦ = EΦ holds exactly.
+
+**3. Helium: Φ at ω 6, and ω 6's bases on ω 5's Φ** (`he_2p_sub.py readch 6 …` and `he_2p_sub_even.readings(6, ())`;
+`he_2p_sub_gap.py readt 6 5 …` and `readw 5 1 …`; std5 in the odd channels, no ladder in the even ones, as in section
+70 item 4). Per channel ("sub", estimates):
+
+| Φ | bases | ³S | ³Pᵉ | ³Dᵉ | W | ³Fᵒ | ³Dᵒ | ³Pᵒ | T |
+|---|---|---|---|---|---|---|---|---|---|
+| ω 5 | ω 5 | −0.046 611 186 | −0.370 588 457 | −0.489 684 321 | −0.906 883 964 | 1.495 169 898 | 0.924 174 104 | 0.567 071 382 | 2.986 415 384 |
+| ω 5 | ω 6 | −0.046 604 389 | −0.370 630 756 | −0.489 626 642 | −0.906 861 787 | 1.495 172 052 | 0.924 175 659 | 0.567 075 049 | 2.986 422 760 |
+| ω 6 | ω 6 | −0.046 528 269 | −0.370 572 543 | −0.489 521 435 | −0.906 622 247 | 1.495 172 403 | 0.924 169 007 | 0.567 074 078 | 2.986 415 488 |
+
+(even bases 235, 134 and 286 functions on ω 6's bases; odd bases 984, 492 and 975). **The W part follows Φ**: on ω 6's
+even bases, Φ from ω 5 to ω 6 moves W by +2.40 × 10⁻⁴ (³S +7.6 × 10⁻⁵, ³Pᵉ +5.8 × 10⁻⁵, ³Dᵉ +1.05 × 10⁻⁴), while ω 5's
+bases to ω 6's on ω 5's Φ move it by +2.2 × 10⁻⁵. **The T part hardly moves**: ³Fᵒ +2.2 × 10⁻⁶ (bases) and +3.5 × 10⁻⁷
+(Φ), ³Dᵒ +1.6 × 10⁻⁶ and −6.7 × 10⁻⁶; ³Pᵒ +3.7 × 10⁻⁶ and −9.7 × 10⁻⁷; the T sum +7.4 × 10⁻⁶ and −7.3 × 10⁻⁶.
+
+**4. An empirical split of F₃** (`split_values`): T_split = E − (6/5)⟨V⟩ and W_split = (1/5)⟨V_nuc⟩ = −(4/5)⟨1/r₁⟩, from
+the state's exact expectation values; their sum is appendix C's F₃ (equal to the parsed values to every printed digit).
+Not derived: it is what the exact 1s2p state gives (W = −1 = (1/5)⟨V₀⟩ on every basis, T → 7/2 = E₀ − (6/5)⟨V₀⟩), and
+W3c's 2³S W part (section 27: −0.923 694 on the ω 6 bases with ψ at ω_ψ 7) lies 3.7 × 10⁻⁵ above (1/5)⟨V_nuc⟩ =
+−0.923 731 on the 2³S state of `states.STATE_SETUPS` at ω 7 (whose appendix C F₃, 2.121 590, is section 27's at ω_ψ 7).
+On the shared 2³P states (std5 in the odd channels, no ladder in the even ones):
+
+| ω | E | T_split | W_split | T − T_split | W − W_split | T + W − F₃ |
+|---|---|---|---|---|---|---|
+| 4 | −2.133 163 649 | 2.986 434 103 | −0.906 594 486 | +2.0 × 10⁻⁶ | −2.42 × 10⁻⁴ | −2.40 × 10⁻⁴ |
+| 5 | −2.133 164 133 | 2.986 430 472 | −0.906 594 038 | −1.5 × 10⁻⁵ | −2.90 × 10⁻⁴ | −3.05 × 10⁻⁴ |
+| 6 | −2.133 164 184 | 2.986 429 952 | −0.906 593 954 | −1.45 × 10⁻⁵ | −2.8 × 10⁻⁵ | −4.28 × 10⁻⁵ |
+
+- **So the gap sits in the even channels' W part, and it follows Φ**: W − W_split is −2.4 × 10⁻⁴, −2.9 × 10⁻⁴ and −2.8 × 10⁻⁵
+  at ω 4, 5 and 6, of the size of Φ's own error (the square roots of the energy steps E(ω) − E(ω + 1) are 7.0 × 10⁻⁴
+  at ω 4 and 2.2 × 10⁻⁴ at ω 5), as a term first order in (H − E)Φ would be; the bases moved W by 2 × 10⁻⁵ (ω 5's
+  to ω 6's) and 5.6 × 10⁻⁵ (ω 4's to ω 5's, section 70). The T part stays within 1.5 × 10⁻⁵ of T_split at ω 4 to 6.
+- So run 57's candidates (section 70 item 4) are settled for this gap: the larger even bases and the 2³S level are small;
+  Φ (appendix C's F₃ assumes HΦ = EΦ) is what moves it. No sign of an error in σ, η or ζ: on the exact state the plateau
+  tends to F₃.
+- **For rule HE2P-E3** (a reading, not a rule): R_N(k)'s W part uses the same η and ζ, so it likely inherits this first-order
+  dependence on Φ. The rule should use Φ at ω ≥ 6 and take Φ's part of u from its ω steps; the W part of A₃,N is the
+  place to look first (section 70: −1.9, −2.4 without the ladder at ω 4 and 5).
+- Not done: the even channels with std5 at ω 4 and 5 (section 70's Next), ω 7, and a derivation of the split (it would
+  need the commutator algebra of appendix C in code, with the channel weights).
+
+**Next, for a blind run, before rule HE2P-E3:** (1) optional: W at ω 7 (even channels without the ladder, about 10 to 15
+minutes per channel at 168 to 240 primitives) to see W − W_split keep falling; (2) σ, η and ζ by block products (section 67
+item 4); (3) R_N(k) on the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 item 3) and the ³S 2³S
+pole handled (section 70's Next), and A₃,N with the top rung's reach; (4) appendix C's A₃ to D₃ for 2³P; trials; then the
+rule, its rows and one application.

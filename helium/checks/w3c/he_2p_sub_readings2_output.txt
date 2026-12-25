@@ -131,3 +131,25 @@ omega 5, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, bot
     own level: k_p = [5.76448e-8 +/- 3.03e-14], u^T b = [-3.42911e-5 +/- 6.93e-12], u^T sigma = [-1.31188e-9 +/- 4.74e-15], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-3.67675e-13 +/- 2.52e-20]; the reading without it [0.567071382074 +/- 4.73e-13]
   (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
 wall 410.85 s, max RSS 1438192 kB
+
+# W3c run 58 (blind; NOTES.md section 71): omega 6 on std5, and the odd bases of omega 6 on the state of omega 5 (he_2p_sub_gap.py readt), four jobs side by side with up to five others on 4 cores; no /usr/bin/time, so the wall lines are left out
+== python he_2p_sub.py readch 6 Fo,Do 5 10 40 160 640 2560
+omega 6, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo, Do (each channel printed when done)
+  Fo (984 functions; matrices 85.6 s, sigma 651.5 s, 764034 singular monomials {'r^-2': 6162, 'r2^-2': 4776}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49517240312 +/- 4.35e-12], direct (3/10) w y^T (H - E S) y / N = [1.49529447041 +/- 3.19e-12], difference [0.00012207 +/- 2.71e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-19.2565111053 +/- 3.25e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16889787182 +/- 3.90e-12]
+  Do (492 functions; matrices 66.0 s, sigma 422.8 s, 350030 singular monomials {'r2^-2': 3362, 'r^-2': 6084}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924169007187 +/- 2.25e-13], direct (3/10) w y^T (H - E S) y / N = [0.924326406921 +/- 2.42e-14], difference [0.00015740 +/- 2.67e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6719056963 +/- 2.18e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199680692735 +/- 2.83e-13]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+== python he_2p_sub.py readch 6 Po 5 10 40 160 640 2560
+omega 6, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Po (each channel printed when done)
+  Po (975 functions; matrices 347.7 s, sigma 1180.3 s, 559638 singular monomials {'r^-2': 9769, 'r2^-2': 6024}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567074078177 +/- 1.29e-13], direct (3/10) w y^T (H - E S) y / N = [0.567271878550 +/- 1.26e-14], difference [0.00019780 +/- 3.73e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21679027540 +/- 3.41e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212704960646 +/- 1.19e-13]
+    own level: k_p = [7.18837e-9 +/- 4.80e-15], u^T b = [-1.46692e-5 +/- 3.39e-11], u^T sigma = [-3.68933e-10 +/- 4.64e-16], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-2.42377e-13 +/- 4.55e-19]; the reading without it [0.567074078177 +/- 3.72e-13]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+== python he_2p_sub_gap.py readt 6 5 Fo,Do 5 10 40 160 640 2560
+omega 6, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo, Do, on the state Phi of omega 5 (each channel printed when done)
+  Fo (984 functions; matrices 157.3 s, sigma 547.1 s, 542006 singular monomials {'r^-2': 5358, 'r2^-2': 4080}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49517205176 +/- 1.23e-12], direct (3/10) w y^T (H - E S) y / N = [1.49529412767 +/- 4.58e-13], difference [0.00012208 +/- 4.09e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-19.2552444099 +/- 1.44e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16890028178 +/- 4.61e-12]
+  Do (492 functions; matrices 48.4 s, sigma 186.6 s, 244494 singular monomials {'r2^-2': 2878, 'r^-2': 5280}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924175659120 +/- 4.92e-13], direct (3/10) w y^T (H - E S) y / N = [0.924333019452 +/- 2.08e-13], difference [0.00015736 +/- 3.33e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6709740676 +/- 1.51e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199683166429 +/- 2.52e-13]
+  (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
+== python he_2p_sub_gap.py readt 6 5 Po 5 10 40 160 640 2560
+omega 6, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Po, on the state Phi of omega 5 (each channel printed when done)
+  Po (975 functions; matrices 455.1 s, sigma 759.7 s, 392370 singular monomials {'r^-2': 8425, 'r2^-2': 5180}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567075048853 +/- 1.11e-14], direct (3/10) w y^T (H - E S) y / N = [0.567272856909 +/- 2.86e-13], difference [0.00019781 +/- 1.95e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21632046042 +/- 2.76e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212705742190 +/- 2.98e-13]
+    own level: k_p = [5.76626e-8 +/- 1.55e-15], u^T b = [-3.42917e-5 +/- 2.09e-11], u^T sigma = [-3.74551e-10 +/- 2.95e-16], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-2.99618e-14 +/- 4.38e-20]; the reading without it [0.567075048853 +/- 1.90e-14]
+  (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
