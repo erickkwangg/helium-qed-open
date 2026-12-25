@@ -1921,7 +1921,9 @@ and to section 75. W3c's status and notes lines were changed by a script that pr
 was unchanged, and the first 300 characters of the new status line. This run's journal entry was appended by a script
 that read the file's end without printing it. Also `git diff --stat`, `ps` of this run's jobs, and
 `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role`
-lines printed).
+lines printed). After the second push: the two ω 4 jobs (this run's own outputs), and the edits that added them to
+the output, to section 75 (item 7, item 4's last bullet, the Next), to W3c's status line and to this run's journal
+entry, by scripts as above.
 
 **Decision for run 62.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 61: nothing of the lead's
 was seen. It carried the pole prescription over to E_L3, read the reach term, fitted appendix C's large-k form to rows
@@ -7643,9 +7645,9 @@ those of A₃,N by 0.38 to 0.39.
 - **On the ratio-4 ladder the rows do not follow the large-k form.** A₃ wanders by 0.05 from window to window, and D₃
   jumps from +1 285 to −750. With B₃ free, B₃ comes out 341.4 to 368.6, −4.4 % to +3.2 % from Φ's own. The ladder to
   655360 gives the same fits as the one to 163840 to 10⁻⁵, so this is not the reach.
-  - A least-squares fit of the standard form on k = 512 to 65 536 leaves an rms residual of 6.7 × 10⁻⁴ (up to
-    1.3 × 10⁻³) that changes sign four times. Adding a free C₃, a ln k/√k, a ln²k/k or a 1/k² term leaves the rms at 2 to 7 × 10⁻⁴, with wild
-    coefficients (a one-off script in this run; not stored).
+  - A least-squares fit of the standard form on k = 512 to 65 536 leaves an rms residual of 6.7 × 10⁻⁴ (up to 1.3 ×
+    10⁻³) that changes sign four times. Adding a free C₃, a ln k/√k, a ln²k/k or a 1/k² term leaves the rms at 2 to 7 ×
+    10⁻⁴, with wild coefficients (a one-off script in this run; not stored).
 - **On the ratio-2 ladder they do.**
   - With B₃ and C₃ fixed, A₃ and D₃ drift smoothly and slowly: A₃ from −47.3515 to −47.3444, D₃ from 1 118 to 918.
   - With B₃ free, B₃ = 356.360, 356.505, 356.543, 356.592 and 356.508 on the five windows from 512 to 32 768. That is
@@ -7673,7 +7675,8 @@ rows). The ratio-2 ladder lowers kR_N/10 against the ratio-4 one by:
 - The T part's bound fixes the sign: the ratio-2 ladder contains the ratio-4 one up to 40960, and both rows and A₃,N fall.
 - Size, a design estimate from pointwise steps and not an integral of rows: a step of 0.04 to 0.06 over 10³ to 10⁴ is
   worth several hundred in I₃ (2³S's whole I₃ was −5 160). **So rows on std5 (ratio 4) cannot serve rule HE2P-E3
-  above k ≈ 10², and section 74's ω 6 and ω 7 rows, all on std5, carry this error.** Section 74's ω and reach steps
+  above k ≈ 10², and section 74's ω 6 and ω 7 rows, all on std5, carry this error.** This holds on ω 3. Item 7, added after the second
+  push, finds the step 0.52 to 0.82 times as large on ω 4, so on ω 6 and 7 it is smaller still, but not measured. Section 74's ω and reach steps
   are differences on one ladder; the density error is not in them.
 - 2³S's rules used dense ladders from the start (section 28: `densex`, ratio 2 with midpoints), and E_L2 of 2³P used
   `half` (ratio √2) with `r2` for u_dens (section 59).
@@ -7688,9 +7691,10 @@ functions; 677 s to build and 46 to 60 s per k beside two other jobs).
 | half − ratio 2 | −2.39 × 10⁻⁴ | −3.04 × 10⁻⁴ | −3.07 × 10⁻⁴ | −3.18 × 10⁻⁴ | −3.17 × 10⁻⁴ | −0.002 044 |
 | ratio 2 − ratio 4 (item 4) | −0.024 2 | −0.038 3 | −0.052 4 | −0.062 2 | −0.068 2 | −0.080 5 |
 
-- The density converges fast past ratio 2. The ratio-2 → √2 step is 1/100 to 1/215 (0.0099 at k = 256 to 0.0047 at 65 536) of the ratio-4 → 2 step in the rows,
-  and 1/39 in A₃,N. So ratio 2 still misses a few 10⁻⁴ at k = 10³ to 10⁴, which could be worth a few units in I₃ (a
-  design estimate). Ratio √2 should miss far less, if the steps keep falling like this (an estimate, not a bound).
+- The density converges fast past ratio 2. The ratio-2 → √2 step is 1/100 to 1/215 (0.0099 at k = 256 to 0.0047 at 65
+  536) of the ratio-4 → 2 step in the rows, and 1/39 in A₃,N. So ratio 2 still misses a few 10⁻⁴ at k = 10³ to 10⁴,
+  which could be worth a few units in I₃ (a design estimate). Ratio √2 should miss far less, if the steps keep falling
+  like this (an estimate, not a bound).
 - From k = 10³ on, the ratio-2 → √2 step is a constant to 5 %, −3.0 to −3.2 × 10⁻⁴. A constant basis error in
   kR_N/10 is what rule HE-E3's offset δ₀ fitted and removed for 2³S (section 31). So the same model may carry
   over, for the density at least.
@@ -7727,9 +7731,28 @@ appended to `he_2p_sub_rows_output.txt`).
   +0.0023 at k = 10⁴). With A₃,N subtracted, the step at k = 10⁴ is +0.0016 (ω 6 → 7: −0.0002). On std5 these
   steps hold the density error's change with the bases as well as Φ's, so they do not yet measure Φ's size term.
 
+**7. The density step on ω 4** (after the second push; Next (1) below as first written; `he_2p_a3_fit.rows` at five k
+by `python -c`; output added to `he_2p_a3_fit_output.txt`). Two ladders of the same reach on ω 4: ratio 4,
+std5 + 10240 + 40960 (594, 297, 636; 310, 249, 694 functions), and ratio 2, r2b + 5120 … 40960 (882, 441, 924; 454,
+393, 1 126).
+
+| k | 256 | 1 024 | 4 096 | 16 384 | 65 536 | A₃,N |
+|---|---|---|---|---|---|---|
+| ω 4: ratio 2 − ratio 4 | −0.012 5 | −0.023 8 | −0.040 1 | −0.049 4 | −0.056 0 | −0.068 4 |
+| ω 3 (item 4) | −0.024 2 | −0.038 3 | −0.052 4 | −0.062 2 | −0.068 2 | −0.080 5 (to 163840) |
+| ratio ω 4/ω 3 | 0.52 | 0.62 | 0.77 | 0.80 | 0.82 | |
+
+- **The density step depends on Φ's size**: it falls from ω 3 to ω 4, most at small k. The channel bases' steep
+  functions gain one degree per ω (section 57), which fills in between the rungs. So unlike the reach (section 74 item
+  5), the density cannot be measured once on a small Φ and carried over. Each Φ of the rule needs its own ratio-2 (and
+  √2) rows, or a law for the step in ω.
+- At k ≥ 10⁴ the step falls only by about 0.8 per ω. If that held, it would still be about 0.02 at k = 10⁴ on ω 7 (an
+  extrapolation, not a measurement). So the conclusion of item 4 stands for the rule: ladders of ratio √2, with ratio
+  2 for the density term.
+
 **Next, for a blind run, before rule HE2P-E3:**
-1. The density on dense ladders that also reach 163840: ratio 2 and √2 on ω 3 and ω 4. This tells whether the density
-   step depends on Φ; if it does not, it could be measured on small Φ, like the reach.
+1. The density step on the rule's Φ (ω 5 to 7): ratio 4 against 2 and 2 against √2, at a few k. Item 7 shows that it
+   depends on Φ, which answers this item as first written (on ω 3 and 4).
 2. Φ's own A₃ for 2³P by a direct route, the 2³P analog of `he_a3_own.py` (the fits of item 3 are biased at 10⁻²).
 3. The ω steps on a dense ladder.
 4. D₃ and the tail form beyond K, calibrated as in section 58.
