@@ -20,8 +20,11 @@ the three ingredients of that bound on model bases built like he_2p_t0.t_chan's 
 (C3) H - E S is positive definite on those bases (an LDL^T in arb with every pivot certainly > 0), lam 1 and 0, at
      E = -2.126 (below the lam = 0 bottom of ³Fᵒ, -Z^2(1/2 + 1/32) = -2.125, 1s4f, and so below the lam = 1 one, since
      1/r12 > 0) and at E = -2.1332 (near the 2³P level): the premise of the bound. Only pass or fail is printed.
+(C4), (C5) what the rounding that run 55 fixed in he_2p_sub (`2 * sg` at mpmath's default 53 bits) does: the k = 0 form
+     sigma^T (H - E S)^-1 sigma and A3_N's form sigma^T S^-1 sigma with sigma full and rounded, without and with the top
+     rung's c = 2 functions, on 1s2p (C4) and on an interacting model P state with lam 1 (C5). Model numbers only.
 
-Run from this folder: python he_2p_sub_c2.py [c1|c2|c3 ...]   (output in he_2p_sub_c2_output.txt)
+Run from this folder: python he_2p_sub_c2.py [c1|c2|c3|c4|c5 ...]   (output in he_2p_sub_c2_output.txt)
 """
 import os
 import sys
