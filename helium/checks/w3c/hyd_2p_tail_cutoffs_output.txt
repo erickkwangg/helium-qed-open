@@ -1,0 +1,44 @@
+tails beyond 1e4 (as in main): 1s -81.1881240669, 2p -0.711619575121
+1s K = 10^3: true tail -245.371780628
+  EGHI kmin 100: n 12  T -245.2777935  T - true 0.094 (0.00038 rel)  rms 0.0125  E -4184.733
+  EGHI kmin 200: n 8  T -245.3195255  T - true 0.0523 (0.00021 rel)  rms 0.00188  E -4187.428
+  EGHI kmin 300: n 6  T -245.3394922  T - true 0.0323 (0.00013 rel)  rms 0.000182  E -4188.889
+  EGH  kmin 100: n 12  T -244.7258579  T - true 0.646 (0.0026 rel)  rms 0.338  E -4153.13
+  EGH  kmin 200: n 8  T -244.9619499  T - true 0.41 (0.0017 rel)  rms 0.0883  E -4163.801
+  EGH  kmin 300: n 6  T -245.0876518  T - true 0.284 (0.0012 rel)  rms 0.0179  E -4170.113
+1s K = 10^3.5: true tail -141.783347685
+  EGHI kmin 100: n 12  T -141.7440721  T - true 0.0393 (0.00028 rel)  rms 0.0367  E -4187.868
+  EGHI kmin 200: n 9  T -141.761596  T - true 0.0218 (0.00015 rel)  rms 0.01  E -4189.515
+  EGHI kmin 300: n 7  T -141.7725631  T - true 0.0108 (7.6e-5 rel)  rms 0.00135  E -4190.69
+  EGH  kmin 100: n 12  T -141.4812029  T - true 0.302 (0.0021 rel)  rms 0.767  E -4166.102
+  EGH  kmin 200: n 9  T -141.5911624  T - true 0.192 (0.0014 rel)  rms 0.307  E -4173.553
+  EGH  kmin 300: n 7  T -141.6698637  T - true 0.113 (0.0008 rel)  rms 0.0768  E -4179.503
+1s K = 10^4: true tail -81.1881240669
+  EGHI kmin 100: n 12  T -81.17151498  T - true 0.0166 (0.0002 rel)  rms 0.068  E -4189.619
+  EGHI kmin 200: n 9  T -81.18081026  T - true 0.00731 (9.0e-5 rel)  rms 0.0152  E -4190.936
+  EGHI kmin 300: n 8  T -81.18349729  T - true 0.00463 (5.7e-5 rel)  rms 0.00565  E -4191.366
+  EGH  kmin 100: n 12  T -81.0473526  T - true 0.141 (0.0017 rel)  rms 1.23  E -4174.392
+  EGH  kmin 200: n 9  T -81.11231068  T - true 0.0758 (0.00093 rel)  rms 0.433  E -4181.197
+  EGH  kmin 300: n 8  T -81.13433494  T - true 0.0538 (0.00066 rel)  rms 0.218  E -4183.75
+2p K = 10^3: true tail -2.07619071583
+  EGHI kmin 100: n 12  T -2.074188485  T - true 0.002 (0.00096 rel)  rms 0.000267  E -37.55081
+  EGHI kmin 200: n 8  T -2.075080808  T - true 0.00111 (0.00053 rel)  rms 4.02e-5  E -37.60845
+  EGHI kmin 300: n 6  T -2.075507416  T - true 0.000683 (0.00033 rel)  rms 3.88e-6  E -37.63967
+  EGH  kmin 100: n 12  T -2.062973459  T - true 0.0132 (0.0064 rel)  rms 0.00687  E -36.90865
+  EGH  kmin 200: n 8  T -2.067774461  T - true 0.00842 (0.0041 rel)  rms 0.0018  E -37.12566
+  EGH  kmin 300: n 6  T -2.070344111  T - true 0.00585 (0.0028 rel)  rms 0.000367  E -37.25471
+2p K = 10^3.5: true tail -1.22523503741
+  EGHI kmin 100: n 12  T -1.224401799  T - true 0.000833 (0.00068 rel)  rms 0.000784  E -37.6178
+  EGHI kmin 200: n 9  T -1.224776129  T - true 0.000459 (0.00037 rel)  rms 0.000214  E -37.65299
+  EGHI kmin 300: n 7  T -1.225009966  T - true 0.000225 (0.00018 rel)  rms 2.88e-5  E -37.67803
+  EGH  kmin 100: n 12  T -1.219036464  T - true 0.0062 (0.0051 rel)  rms 0.0156  E -37.17353
+  EGH  kmin 200: n 9  T -1.221280826  T - true 0.00395 (0.0032 rel)  rms 0.0063  E -37.32562
+  EGH  kmin 300: n 7  T -1.222895501  T - true 0.00234 (0.0019 rel)  rms 0.00158  E -37.4477
+2p K = 10^4: true tail -0.711619575121
+  EGHI kmin 100: n 12  T -0.7112697972  T - true 0.00035 (0.00049 rel)  rms 0.00145  E -37.65514
+  EGHI kmin 200: n 9  T -0.7114680539  T - true 0.000152 (0.00021 rel)  rms 0.000324  E -37.68323
+  EGHI kmin 300: n 8  T -0.7115252109  T - true 9.44e-5 (0.00013 rel)  rms 0.00012  E -37.69239
+  EGH  kmin 100: n 12  T -0.7087283591  T - true 0.00289 (0.0041 rel)  rms 0.0251  E -37.34346
+  EGH  kmin 200: n 9  T -0.7100582993  T - true 0.00156 (0.0022 rel)  rms 0.0089  E -37.48281
+  EGH  kmin 300: n 8  T -0.7105113149  T - true 0.00111 (0.0016 rel)  rms 0.0045  E -37.53532
+done in 64 s

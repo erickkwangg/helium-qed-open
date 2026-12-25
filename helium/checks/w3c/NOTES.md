@@ -2067,6 +2067,59 @@ per-part split on the stored rows, and after the first push made rows on ω 4 wi
 (section 78). Its transcript holds no number of the lead's, so later runs may read it.
 The rule of run 4 stands, and run 56's: run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset.
 
+### Run 66 (2026-12-25, start 21:42 UTC): one breach at the start, the same as runs 12, 40, 43, 46 and 55, a line range that ran into W3b's entry (run 3's slip), and what follows from them
+
+Run 66 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 65. It printed only W3c's own record: the
+   commits of W3c's runs 64 and 65 and their log lines (the session's start-up context listed the same five), and the
+   repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && grep -n "^## " JOURNAL.md | tail -8`: line counts and the journal's
+   last eight headings, all W3c's (runs 58 to 65).
+3. **`grep -n "W3c" helium/TASKS.md | head -20`**, meant to find W3c's entry: the breach, the command of runs 2, 12, 40,
+   43, 46 and 55. Its output was too long for the tool, which saved it to a file outside the repository and showed its
+   first 2 KB: the start of W3's status line, as far as I can tell the same 2 KB that runs 12, 40, 43, 46 and 55 saw.
+   What it holds, by kind (no number of theirs is repeated here): the lead's final values with u of E_L2, E_L3, E_L1
+   and E_L of 2³S, with its rule names; how far its two precision targets are met; how closely its own response
+   confirms two large-k constants it shares with the paper's formulas, and what that is worth in E_L; where one 2³S
+   constant stands against YPP18 Table 1; its E_L minus the He⁺ value for 2³S with u; three large-k constants of 2³P
+   with u (one of P_L2's, two of P_L3's, among them A₃), that they agree with YPP18 Table 1, and which of P_L1's it then
+   lacked; its method for 2³P in outline (a production driver, a principal value for the low integral, a basis study
+   over the size of the 2³P state with the steps it found, the size its rule would take and the u it expected); and its
+   E_L2 of 2³P with u, the published value it was compared with, and the verdict. The saved file was not opened.
+4. `grep -n "^### \|^## " helium/TASKS.md | head -80`: the task file's heading list, which the blind rule allows.
+5. **`sed -n 1177,1196p helium/TASKS.md | cut -c1-6000`**: W3c's entry (each line cut at 6 000 characters) and, the
+   range running on to the line before W5's heading, **W3b's entry in full**: run 3's slip. What W3b's entry holds, by
+   kind: no value of any part of E_L (it says so itself) and no 2³P number; the lead's file names in `helium/w3/` and
+   section numbers of its notes; its plan for the cross part of E_L (intermediate states of the other exchange symmetry,
+   and how the cross part is formed from the two); the operator formulas (in YPP18's Q operators) of one strength of
+   P_L2's K term and of the large-k constant of E_L3's cross part of 2³S; and the items it lists for 2³P.
+
+Then this file's headings, its section 0 record of run 55, W3c's own journal entry of run 65 (by line range), sections
+78, 2 and 31; from there on the rule was kept. `print_entry.py W3c` was run once, piped to `wc -c` only. Also seen, all
+allowed: W3c's folder names; W3c's own code (`hyd_2p_pl3.py` lines 1 to 60, `he_2p_tail_calib.py` lines 1 to 40,
+`hyd_pl3.py` lines 1 to 80, `hyd_s_pl3.py` lines 1 to 30, `he_el3.py` lines 96 to 160 and 193 to 250, `he_kgrid.py`
+lines 1 to 30 and 60 to 84, `hyd_el2.gl`, and the function lists of these); `tools/test_shards.py` lines 1 to 30;
+`nproc`, `free`, `date` and python-flint's version; and this run's own outputs in `/tmp`. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's entry (beyond the breach), W3's journal entries, `CLAIMS.md` (only its line count; this run
+makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests ran in two shards from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 144 and 144, and their count of `test_w3_`,
+0, were printed).
+
+**Decision for run 66, as for runs 1, 2, 12, 40, 43, 46 and 55.** This session has seen the lead's final 2³S values, the
+lead's E_L2 of 2³P with the published value, two of the lead's large-k constants of P_L3 for 2³P (A₃ among them), and
+W3b's entry. So run 66 forms **no helium number at all** (no rows, constant or channel matrix of a shared 2³P state, no
+value of any part of E_L), writes no rule, and compares nothing with W3 or with a published value. It does one-electron
+work that the breach cannot steer (section 79): exact rows of P_L3 for the hydrogen-like 1s and 2p states by a radial
+reduction, the 2p state's large-k form beyond D₃, and rule HE-E3's tail estimator, unchanged, on those exact rows. The
+model's answers are fixed by the one-electron problem and are checked against closed forms; what rule HE2P-E3 takes from
+them is left to a blind run. **For later W3c runs:** do not read the transcript of W3c run 66 (the W3c run that started
+2026-12-25 at about 21:42 UTC). Later runs that keep the blind rule stay blind: this file and W3c's journal entries hold
+none of the lead's numbers. Lesson, the sixth time for this slip (runs 12, 40, 43, 46, 55, 66): the first command that
+reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and a line range of that file must never
+be printed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -8284,3 +8337,82 @@ only, and the tail form beyond the rule's cutoff still needs its calibration (se
    build (1 368 s) and item 6's ratio HALF/R2 (about 1.9), each channel group would take 25 to 35 minutes and more
    memory than ω 4's 6 to 7 GB per job, so one after the other: at the guideline's edge, so better on the bigger machine.
 4. The rule's rows at ω 6 and 7 go to a `needs-spark` task, written with the rule.
+
+## 79. Run 66: exact one-electron rows of P_L3 for 1s and 2p by a radial reduction, the 2p tail beyond D₃, and rule HE-E3's tail estimator on them (one electron only; no helium number)
+
+Run 66 broke the blind rule at its start (section 0). So it formed no helium number, wrote no rule and compared nothing.
+This section is one-electron work only. The model's answers are fixed by the one-electron problem, and the estimator is
+rule HE-E3's own code, unchanged. Code: new `hyd_2p_tail.py` (outputs `hyd_2p_tail_output.txt` and
+`hyd_2p_tail_cutoffs_output.txt`); test `tests/test_w3c_hyd_2p_tail.py` (10 tests, 1 slow). Every number is an
+estimate (a finite basis; the solves are FLINT ball arithmetic at 400 bits, radii under 10⁻⁹⁰). Why: rule HE-E3 took its
+tail shape beyond K = 10⁴ from He⁺(1s)'s exact rows (section 31). A 2³P state also has a 2p electron, and that part of
+the tail had never been calibrated (section 78, Next (2)).
+
+**1. The radial reduction** (the docstring has every formula). Each source X, Y, v of `hyd_2p_pl3.py` on φᵐ = xᵐf(r) is
+split into g(r)S(x) terms, with S a solid harmonic. G then acts in one channel l, and the sum over components is an
+angular weight w_l times a radial pairing with measure r^(2l+2) dr. For 2p, X has l = 1 and 3, and Y and v have l = 0
+and 2. For 1s, X has l = 2, and Y and v have l = 1. Basis: hyd_pl3's even-tempered functions S(x)e^(−ζr) per channel,
+with exact source vectors.
+- The weights w_l/4π are 20/3, 2/5, 2/3, 3 and 1 by SymPy on the sphere. They equal the hand values.
+- 2p: A₃ = −7Z⁴/240 and D₃ = 49Z⁶/480 exactly (−7/15 and 98/15 at Z = 2). These equal `hyd_2p_pl3.py`'s Cartesian
+  quadrature (−0.46667, 6.53333), another route.
+- 1s: A₃ = −3Z⁴. The rows equal `hyd_pl3.Rows` to 10⁻⁴⁵ (test), and he_el3's cached He⁺ rows (hyd_el3's L96) at the
+  12 P2 nodes to 3.7 × 10⁻⁴⁰.
+- A slip found and fixed in the run. I first took 1s's D₃ from `hyd_pl3.py`'s docstring: YPP18's printed D₃ as read in
+  run 2, Z⁶(−47/5 + 24 ln 2 + 16 ln Z). It lies 3Z⁶/5 above the rows' D₃, which is hyd_el3's Z⁶(−10 + 24 ln 2 + 16 ln Z).
+  With it, y grew like √k. The script now takes `hyd_el3.constants` and asserts that its closed form matches.
+
+**2. The 2p rows at large k** (Z = 2; L96 = (96, 0.01Z, 1.22); L120 = (120, 0.01Z, 1.19), which reaches four times
+further in ζ, as the check).
+- L96 − L120 is at most 1.2 × 10⁻¹⁷ in kR/10 up to k = 10¹⁰. L72 carries a constant offset of 4.1 × 10⁻¹³, so it is no
+  check of L96.
+- B₃ = C₃ = 0 hold: y = k^1.5(kR/10 − A₃ − D₃/k) stays finite. It is −21.98 at k = 10², −33.97 at 10⁴, −37.096 at 10⁶,
+  −37.626 at 10⁸ and −37.701 at 10¹⁰ (L120; L96's own offset shows from 10¹⁰ on).
+- An EGHI fit to L120's rows at half decades from 10⁴ (or 10⁶) to 10¹⁰ gives E = −37.712 340 (−37.712 337) and
+  H = 53.29, with rms 10⁻⁵. So the 2p part of Rs has a k^(−3/2) term and a ln k/k² term: EGHI's shape. No ln k/k^1.5
+  term shows; the pair estimates of E converge.
+- **Observed, not derived:** E = −(5√2/3)Z²⟨p·4πδ(r)p⟩ = −80√2/3 = −37.712 362 for 2p at Z = 2 (⟨p·4πδp⟩ = 4,
+  m-averaged), to 6 × 10⁻⁷ relative. It reads as the p-wave counterpart of 1s's B₃ = 2√2Z²⟨4πδ⟩, one power of k lower.
+
+**3. Rule HE-E3's estimator on the exact rows** (K = 10⁴, the P2 nodes of G(12), `he_el3.fit_tail`; T − true, with
+the offset's −δ₀(K − 1) included for EGHI+d):
+
+| state | true tail | EGHI (300, 10⁴) | EGHI (700, 10⁴) | EGHI (300, 8 100) | EGHI+d (300, 10⁴) | EGH | EGI | eFGH |
+|---|---|---|---|---|---|---|---|---|
+| 1s | −81.188 124 | +0.004 63 | +0.002 81 | +0.005 29 | +0.012 0 | +0.053 8 | +0.450 | −0.094 8 |
+| 2p | −0.711 620 | +9.4 × 10⁻⁵ | +5.6 × 10⁻⁵ | +1.08 × 10⁻⁴ | +2.5 × 10⁻⁴ | +1.11 × 10⁻³ | +7.8 × 10⁻³ | −1.96 × 10⁻³ |
+
+- The 1s line reproduces section 31's calibration (+0.0046, +0.054, +0.45, −0.095) and he_el3.hep's +0.012 with the new
+  radial rows. So the new code and the old estimator agree.
+- The 2p truth is Gauss-Legendre in ln k, 20 nodes per two decades on [10⁴, 10¹⁰] (28 nodes move it by 6 × 10⁻²³; L120
+  moves it by 1 × 10⁻⁷), plus −7.5 × 10⁻⁴ beyond 10¹⁰.
+- The fit is linear in y. So on the product state 1s(r₁)2p(r₂), whose rows are the sum, the errors add: EGHI +0.004 72
+  and EGHI+d +0.012 3. In this model the 2p electron adds 2 % to the He⁺ errors. EGHI is the best of the four forms for
+  2p, as for 1s.
+
+**4. A lower cut** (`cutoffs`: the same forms fitted on 12 Gauss-Legendre nodes in ln k on [10², K], as in section 58;
+truth = item 3's tail plus the rows' integral over [K, 10⁴]). EGHI's T − true with k ≥ 300 (and k ≥ 100):
+
+| K | 1s | 2p |
+|---|---|---|
+| 10³ | +0.032 3 (+0.094) | +6.8 × 10⁻⁴ (+2.0 × 10⁻³) |
+| 10^3.5 | +0.010 8 (+0.039) | +2.3 × 10⁻⁴ (+8.3 × 10⁻⁴) |
+| 10⁴ | +0.004 63 (+0.016 6) | +9.4 × 10⁻⁵ (+3.5 × 10⁻⁴) |
+
+- At every K the 2p error is about 2 % of 1s's, with the same sign. Lowering K from 10⁴ to 10³ multiplies both by
+  about 7. EGH misses by 6 to 10 times more than EGHI at every K.
+
+**5. What this gives a blind run (facts of the model; what rule HE2P-E3 takes from them is the rule's decision).**
+- On these one-electron rows, EGHI holds the tail of a P state's 2p part as well as the 1s part: the 2p electron adds
+  an E term (k^(−3/2)) and an H term (ln k/k²), both inside EGHI.
+- In the product model its share of the estimator's error is about 2 % of the He⁺(1s) part's at K = 10³ to 10⁴. In
+  helium 2³P the outer electron is screened, and E scales as Z⁷ at fixed k/Z², so its share there should be smaller
+  still. That is a rough argument, not a test.
+- Not covered: exchange and correlation (the product state has neither), and the 2³S pole (it sits far below 10²).
+
+**Next, for a blind run** (section 78's list; its item 2's calibration is now in hand on one electron):
+1. Rule HE2P-E3, as section 78's Next (1).
+2. Its tail: EGHI, as here, with u_cal from 1s + 2p (item 3 or 4, by the rule's own cut K).
+3. Optionally, derive the E observed in this section's item 2 in SymPy (the finite part of the l = 0 channel of pφ),
+   and check it on 3p.
+4. The rule's rows at ω 6 and 7: a `needs-spark` task, written with the rule.
