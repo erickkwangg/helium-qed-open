@@ -1977,6 +1977,50 @@ response to errors in A₃ and B₃ (section 76). Its transcript holds no number
 The rule of run 4 stands, and run 56's: run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset. Read
 the journal's end only through the heading list, as this run did.
 
+### Run 64 (2026-12-25, start 19:58 UTC): the slip of runs 5 to 63, nothing of the lead's seen
+
+Run 64 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 63. It printed only W3c's own record: the
+   commits of W3c's run 63 and the log line of run 63 (the session's start-up context listed the same five), and the
+   repository's top-level names.
+2. `wc -l` of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`, and the
+   last ten lines of `grep -n '^## ' JOURNAL.md`, the heading list the blind rule allows. All ten were W3c's (runs 54
+   to 63). Then that line range of the journal from run 59 on, W3c's run 59 to 63 entries only. No `tail` of the
+   journal itself.
+3. W3c's folder (its first 100 names, then the rest), this file's line count and headings, its lines 1 to 60 (section
+   0's run 1 record), its run 63 record, and `print_entry.py`'s first 40 lines.
+
+Then `print_entry.py W3c`: the whole entry saved to `/tmp` and read by line and character range (the line lengths; the
+short lines 1, 3, 5 to 7; the status line's first 3 000 characters; the notes line's first 1 500 and last 5 000). From
+there on the rule was kept. Also seen, all allowed:
+- This file: sections 76, 30 and 31 in full and section 75's first 100 lines.
+- W3c's own code: `he_d3_own.py` (lines 1 to 420), `he_2p_own_d.py` (lines 1 to 300), the docstrings of `he_pl3.py`,
+  `he_2p_w.py`, `he_2p_sub.py`, `he_2p_odd.py`, `he_2p_own_d_shared.py` and `he_2p_g3.py` and their function lists,
+  `he_2p_g3.py` lines 113 to 152 and 299 to 319, `he_2p_own_d_shared.py` lines 45 to 70, the signature lines of
+  `he_own_d.py`, `he_pl2.py`, `he_2p_b2.py` and `he_2p_dj.py`, `he_2p_a3_fit.py` (lines 20 to 103 and `b3_free`), and
+  the stored values of `he_2p_own_d_shared.json`.
+- W3c's own outputs: the G3 lines of `he_2p_g3_output.txt` and the timing lines of `he_d3_own_output.txt` and
+  `he_2p_own_d_shared_output.txt`.
+- Other files: `tools/test_shards.py` (lines 1 to 40); `nproc`, `free`, `ps` and `date`, and this run's own outputs in
+  `/tmp` (with a profile of this run's own code). `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and
+  `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed: W3c, checker), and `git status --short`.
+  W3c's status and notes lines were changed by a script that printed only which lines changed and the first 300
+  characters of the new status line; the journal entry was appended by a script that checked the file's last heading
+  without printing the file. `git pull` and `git push` wrote their output to files of which only the byte counts
+  were printed.
+
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, and the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests ran in two shards from `tools/test_shards.py`, with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 142 and 142, and their count of
+`test_w3_`, 0, were printed). Only their progress lines and summaries were read.
+
+**Decision for run 64.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 63: nothing of the lead's
+was seen. It coded the 2³P state's own A₃ to D₃ of P_L3 by finite parts and read them on the shared states at ω 2 to 5
+(section 77). Its transcript holds no number of the lead's, so later runs may read it. The rule of run 4 stands, and run
+56's: run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -7938,3 +7982,127 @@ k of W5, C₃ of Φ fixed; the printed B₃ = −2B₂, section 75 item 3).
    is found (for example R2 rows with HALF − R2 measured on a smaller Φ, if item 3 allows it).
 3. HALF − R2 on ω 4 or 5: does the √2 step shrink with ω like the ratio-2 step?
 4. D₃ and the tail form beyond K, calibrated as in section 58.
+
+## 77. Run 64: the 2³P state's own A₃, B₃, C₃ and D₃ of P_L3 by finite parts, in Cartesian tensors (section 30's route for a vector state); checked on the non-interacting 1s2p state, on 1s(r₁)·2p(r₂), on random tensors with an r₁₂ factor and against appendix C's G₃; read on the shared states at ω 2 to 5 and against the stored rows (blind; no integral over k, no QED number)
+
+Run 64 is blind to the lead (section 0). Code: new `he_2p_d3_own.py` (output `he_2p_d3_own_output.txt`, constants in
+`he_2p_d3_own.json`) and `hyd_2p_pl3.py` (output `hyd_2p_pl3_output.txt`). Test: `tests/test_w3c_2p_d3_own.py`
+(5 tests, 1 slow; 235 s in full, about 1 s without the slow one). This is section 76's Next (1). No row was made and
+none was integrated over k. Every helium number is an estimate (exact algebra, then a double-precision quadrature on a
+finite trial function).
+
+**1. The route.** Section 30's form, written for Φᵐ = r₁ᵐV₁ + r₂ᵐV₂ and summed over every Cartesian index (the M
+average of a P state's scalar pairings), with N = Σₘ⟨Φᵐ|Φᵐ⟩:
+- X^{ijm} = (Σₐ r_a^j ∂_a^i Φᵐ)^(2 in ij) (T⁺Φ), Y^{jm} = Σₐ[2r_a²∂_a^jΦᵐ − r_a^j(r_a·∂_a)Φᵐ] (W⁺Φ) and
+  v^{jm} = Σₐ∂_a^jΦᵐ (PΦ), the factors −i dropped; a = (E − H) of each, with H on every component.
+- A₃ = −(3‖a_X‖² − 2⟨a_Y|a_v⟩)/(10N) and D₃ = (1/10)FP[3⟨a_X|(H − E)a_X⟩ − 2⟨(H − E)a_Y|a_v⟩]/N + κ_XΛ_X + κ_YΛ_Y.
+  B₃ = (2√2/3)P₁,X + √2P₁,Y and C₃ = −(Λ_X + Λ_Y)/2. X marks the T part, Y the W part; P₁ and Λ are the 1/ε and ln ε
+  coefficients.
+- The per-part constants are section 30's, carried over. At a nucleus the electron there is in an s wave, and the T
+  and W parts excite it to l = 2 and l = 1, as for 2³S; the p electron's parts are regular. That is an assumption. The
+  one-constant forms, (5√2/7)P₁ and κΛ, are printed too.
+- Rank-3 tensors are new: Σ_b r_b^m T_b^{ij} + δ^{im}U^j + δ^{jm}W^i, with T_b the rank-2 tensors of `he_2p_own_d.py`.
+  The form is closed under the Laplacians, the potentials, the transpose and the trace in ij. Contractions reduce to
+  r_a·r_b.
+- The finite part is `he_d3_own.fp_region`, unchanged, on section 30's two grids. One change: the coefficients go to
+  floats by exact integer division (`he_2p_d3_own.prepare`). `he_d3_own.prepare` divides two floats, which overflowed
+  on the ω 5 pairings (numerators past 10³⁰⁸) after a 12-minute build. ω 2 to 4 were read before the change. A rerun of
+  ω 2 after it moves D₃ by 1.1 × 10⁻⁷, B₃ and C₃ by 10⁻¹¹ and A₃ by 10⁻¹², far below the two grids' difference.
+
+**2. Checks.**
+- (H) H on random rank-3 and rank-2 tensors, every field filled, with r₁₂ dependence and the e-e term. SymPy applies
+  −(∇₁² + ∇₂²)/2 + V − E to each Cartesian component. R·(H − E)R, T·(H − E)T, R·R and T·T agree to 2 × 10⁻³⁰ at two
+  points (30 digits).
+- (G) G₃ = −(3‖X‖² − 2⟨Y|v⟩)/(10N) − ⟨L²⟩/4 (⟨L²⟩ = 2) against `he_2p_g3`'s appendix C route (exact tables; the two are
+  equal for any P function, its identity (GD)). On a model state with an r₁₂ factor they agree to 2.4 × 10⁻¹⁵, on the
+  shared states to 10⁻¹³ or better (table below). This checks X, Y, v and N, not H.
+- (P) The non-interacting 1s2p state (Z = 2, no e-e term), an eigenstate of H₀.
+  - B₃ = 8√2Z⁵ = 362.038 671 97 to 6 × 10⁻¹⁴ and C₃ = −8Z⁶ = −512 exactly: appendix C's values, exact for an
+    eigenstate.
+  - F₃ = −E = 5/2 to 3 × 10⁻¹⁴ (the virial theorem; no e-e term). No 1/ε² term; the halves r₁ < r₂ and r₂ < r₁ agree.
+  - The T and W parts of the poles stand 6 : 1 (P₁) and 4 : 1 (Λ), as on s states. So there the per-part and
+    one-constant forms agree, and this state does not test the split.
+- (Q) The product 1s(r₁)·2p(r₂), not antisymmetrized (Z = 2, no e-e term).
+  - H₀ keeps each electron's l, so each constant is the 1s value plus the 2p value. This gives A₃ = −48.466 667 and
+    D₃ = 1 140.990 116.
+  - The 1s values are exact: A₃ = −48, and D₃ = 64(−10 + 40 ln 2) = 1 134.456 782 (section 29's −10 + 24 ln 2 at Z = 1,
+    scaled as D₃ → Z⁶(D₃ − 2C₃ ln Z)). That leaves 2p's A₃ = −0.466 667 and D₃ = 6.533 333.
+  - `hyd_2p_pl3.py` computes the one-electron 2p values by another route: SymPy derivatives and a numerical quadrature.
+    It gives A₃ = −0.466 667 (−7/15) and D₃ = 6.533 333 (98/15), the same to 3 × 10⁻¹⁴. This checks the convergent T
+    and W pairings of a p electron, and the finite part and κ of the s electron.
+  - The antisymmetrized 1s2p state gives the same D₃ to every digit, but A₃ = −49.091. The Pauli-blocked 1s → 2p
+    transitions of the W part reach the (2p)² and (1s)² intermediate states. Their 1/k terms cancel, and their k⁰ terms
+    add.
+
+**3. The shared 2³P states** (grid 0; ρ is Φ's s-wave cusp ratio, and B₂ is from `he_2p_own_d_shared.json`; the printed
+B₃ = −2B₂ and C₃ = √2ZB₂; made by `/tmp` scripts calling `shared` and `record`, with the table formed from the JSON):
+
+| ω | N_P | A₃(Φ) | B₃(Φ) | B₃/(−2B₂(1 + ρ)) − 1 | C₃(Φ) | D₃(Φ) per part | D₃ one κ | B₃ one constant | ρ | G₃ − appendix C |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 20 | -47.847744 | 361.02963 | +6.152e-03 | -510.57604 | 1131.622 | 1133.496 | 360.39895 | +1.517e-03 | -1.6e-14 |
+| 3 | 40 | -47.358695 | 356.72872 | -1.339e-03 | -504.49131 | 1120.539 | 1120.134 | 356.86533 | -1.701e-03 | 3.2e-14 |
+| 4 | 70 | -47.469938 | 358.23582 | +1.512e-04 | -506.62163 | 1120.613 | 1120.659 | 358.22035 | +5.503e-04 | 7.9e-14 |
+| 5 | 112 | -47.445355 | 357.80251 | -1.684e-04 | -506.00927 | 1121.631 | 1121.580 | 357.81972 | -2.141e-04 | 1.9e-13 |
+
+- **Quadrature.** The 1/ε² and 1/ε³ coefficients are at most 3 × 10⁻⁹ (ω 5; 6 × 10⁻¹² at ω 2 to 4), against P₁ of
+  about 300. The two halves of the D₃ pairing agree to 10⁻¹⁰ or better on grid 0 and 4 × 10⁻⁹ on grid 1 (relative).
+  The second grid moves D₃ by at most 4 × 10⁻⁵, and B₃ by under 2 × 10⁻¹² (relative).
+- **Φ's own B₃ is not appendix C's B₃ times 1 + ρ.**
+  - B₃/(−2B₂(1 + ρ)) − 1 is +6.2 × 10⁻³, −1.3 × 10⁻³, +1.5 × 10⁻⁴ and −1.7 × 10⁻⁴ at ω 2 to 5. It alternates in
+    sign with ρ. Its size is 4.1, 0.79, 0.27 and 0.79 times |ρ|. From ω 4 to 5 it did not shrink, while ρ fell
+    2.6-fold.
+  - C₃ carries the same factor to 6 × 10⁻⁶ or better, so B₃/C₃ is the printed −√2/Z on every state.
+  - The rule needs B₃ to 10⁻⁵ (section 76 item 6). B₃(1 + ρ) misses that by a factor of 15 to 130 at ω 3 to 5.
+- **The per-part split.** The one-constant B₃ differs from the per-part one by −1.7 × 10⁻³, +3.8 × 10⁻⁴, −4.3 × 10⁻⁵
+  and +4.8 × 10⁻⁵ (relative) at ω 2 to 5, and D₃ by (3/40)(Λ_X − 4Λ_Y) = −1.87, +0.41, −0.05 and +0.05. The T/W
+  ratios of P₁ and Λ tend to 6 and 4 (5.995 and 3.997 at ω 4; 6.005 and 4.003 at ω 5).
+- **D₃ per part** is 1 131.6, 1 120.5, 1 120.6 and 1 121.6 at ω 2 to 5.
+- **A₃(Φ)** is −47.847 7, −47.358 7, −47.469 9 and −47.445 4 at ω 2 to 5. On every stored basis A₃,N lies above it, as the
+  T part's projection bound would have it (the W part has no bound): ω 3 by 0.014 5 (R2) and 0.012 5 (HALF), ω 4 by
+  0.003 5 (R2), ω 5 by 0.003 9 (R2).
+
+**4. The stored rows read with Φ's own constants** (`rows_against_own`; section 76's rows, no new rows; output in
+`he_2p_d3_own_output.txt`):
+- **ω 4, R2** (19 k). With Φ's own B₃ and C₃ fixed, the 4-node window fits give D₃ − D₃(Φ) = +15.6, +13.0, +10.6, +8.6,
+  +6.8, +5.4, +4.2, +2.5, +1.1 and +0.017 from k = 256 to 46 341, and −0.11 on the widest window (16 384 to 2²⁰).
+  - So at large k the rows meet Φ's own D₃ to about 0.1. Section 76 item 5's fits with B₃(1 + ρ) and C₃(1 + ρ) fixed
+    gave 1 130 to 1 138 there instead (1 161 on the widest window).
+  - The fits' A₃ settles at −47.468 39: 0.001 55 above A₃(Φ) and 0.001 95 below A₃,N.
+  - With Φ's own C₃ fixed and B₃ free (W5), B₃ comes out 358.191, 1.25 × 10⁻⁴ below Φ's own, within the fits' 5 × 10⁻⁴.
+- **ω 3, R2 and HALF.**
+  - B₃ free with Φ's own C₃ gives 356.532 and 356.527, 5.5 × 10⁻⁴ below Φ's own: at the edge of the fits' resolution.
+  - With Φ's B₃ and C₃ fixed, D₃ drifts from +11 to −52 over the windows (−108 on the widest), crossing D₃(Φ) near
+    k = 10³. The ratio-2 ladder misses more on ω 3 than on ω 4 (section 76 item 2).
+  - A₃(Φ) lies 0.014 5 (R2) and 0.012 5 (HALF) below A₃,N. The reach tail from rung 40 960 on, taken as geometric with
+    ratio 0.385, is about −0.007 8 (section 76 item 1's step −0.004 8 on R4). That leaves about 0.005 (10⁻⁴ of A₃) for
+    the density beyond HALF and for the reach's own pattern. This is an estimate.
+- **R4** (ω 4 and 5): B₃ free comes out 0.8 % low, as in section 76 (the ratio-4 rows do not follow the large-k form).
+- **ω 5, R2** (the five k of W5 only). B₃ free with Φ's own C₃ gives 357.759, 1.22 × 10⁻⁴ below Φ's own. That is
+  the same offset as on ω 4, so the five-node fit itself carries a bias of about −1.2 × 10⁻⁴.
+
+**5. For rule HE2P-E3.**
+- The rule can take B₃, C₃ and D₃ of Φ from this route at the Φ it uses, as rule HE-E3 did for 2³S. On ω 4 the rows on
+  R2 confirm all three together: with them fixed, D₃ settles at large k, and with B₃ free it lands on Φ's B₃.
+- B₃(1 + ρ) will not do. It misses by 1.5 × 10⁻⁴ and 1.7 × 10⁻⁴ at ω 4 and 5, and the gap did not shrink between
+  them. So the rule needs Φ's own B₃ at ω 6 and 7 from this route.
+- u_const, as in rule HE-E3, from the one-constant forms and from B₃(1 + ρ), C₃(1 + ρ). At ω 4 the one-constant B₃
+  differs by 4.3 × 10⁻⁵ (relative) and D₃ by 0.05 (ω 5: 4.8 × 10⁻⁵ and 0.05). With section 76's slopes (2³S's
+  estimator) that is about 4.7 and 0.5 in I₃: so the split
+  of section 30's constants matters for the rule, and the B constants per part (fitted to 10⁻⁸ on hydrogen, section 30)
+  are the better founded.
+- **Cost.** The builds took 60, 270, 368 and 550 s at ω 2 to 5, beside up to three other jobs; the quadrature 6 to 16
+  s per grid at ω 2 to 4 (7 and 19 s at ω 5). A profile of ω 2 puts 54 of the build's 64 s in the exact products of
+  the contractions (`pe.mul` through `he_d2.fprod`); applying H takes under 1 s. ω 6 (168 functions) was still
+  building after 16 minutes when this was written.
+
+**Next, for a blind run, before rule HE2P-E3:**
+1. Φ's own constants at ω 6 and 7. Make the products fast first: one FLINT multivariate polynomial (fmpq_mpoly) per
+   exponent pair, with the negative powers shifted. Otherwise each is a `needs-spark` job.
+2. The per-part constants for a P state. The split moves B₃ by 4 × 10⁻⁵ and D₃ by 0.05 at ω 4. Test the carry-over as
+   section 30 found the constants: one-electron rows at large k for an s electron with a cusp error, with a p spectator.
+   Otherwise u_const must hold it.
+3. With D₃ known: the next terms (E ln k + F)/k^1.5 from the ω 4 rows, and the tail form beyond K, calibrated as in
+   section 58 (section 76 Next (4)).
+4. HALF − R2 on ω 4 or 5 (section 76 Next (3)).
+5. Then rule HE2P-E3, with Φ's constants from this route. Its rows at ω 6 and 7, on R2 or denser, go to a `needs-spark`
+   task (section 76 Next (2)).

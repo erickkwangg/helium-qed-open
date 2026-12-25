@@ -1,0 +1,2 @@
+W3c run 64: python helium/checks/w3c/hyd_2p_pl3.py 2 (NOTES.md section 77, check (Q))
+one-electron 2p, Z = 2: N 9.424777960769378, A3 -0.4666666666666667, D3 6.53333333333333
