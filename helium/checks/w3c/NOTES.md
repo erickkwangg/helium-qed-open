@@ -1837,6 +1837,46 @@ was seen. It built the subtracted form's rows of P_L3 for 2³P at k > 0 and read
 transcript holds no number of the lead's, so later runs may read it. The rule of run 4 stands, and run 56's (the
 preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset).
 
+### Run 61 (2026-12-25, start 17:10 UTC): the slip of runs 5 to 60, and a `tail` of the journal as in run 1; nothing of the lead's seen
+
+Run 61 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u && git log --oneline | head -20 && ls`, the slip of runs 5 to 60. It printed only W3c's own record: the
+   commits of W3c's runs 56 to 60 and their log lines (the session's start-up context listed the last five, run 60's and
+   its log line), and the names in the repository's root.
+2. `wc -l` of the journal, the task list and `CLAIMS.md`, and `tail -c 12000 JOURNAL.md`, a `tail` of the journal (run 1's
+   slip, which the task's notes forbid). It printed the end of W3c's run 58 entry and W3c's run 59 and 60 entries, only
+   W3c's own.
+3. The names in `helium/` (among them the name of the lead's folder, not opened), `helium/checks/`, W3c's folder (its
+   first 100 names, their count, and the other 137) and `tools/`.
+4. `print_entry.py` in full and this file's line count.
+
+Then `print_entry.py W3c`, first through `head -c 20000` (the heading and the status line's first 20 000 characters),
+then saved to `/tmp` and read by line and character range: each line's length and first 300 characters, lines 5 to 7 in
+full, and the notes line's first 3 000 and last 5 000 characters. From there on the rule was kept. Also seen, all
+allowed: this file's last 30 headings, section 73 in full, its first 30 lines (cut to 600 characters) and section 0's
+run 59 record (its first 30 lines) and run 60 record; W3c's own code (`he_2p_sub_rows.py` in full, in parts, and
+`tests/test_w3c_2p_sub_rows.py`); a `grep` of W3c's `he_2p_sub_rows_output.txt` for its k = 0 and k = 10⁶ rows and its
+headers; the shared `solver.py`'s `lowest_eigenvalue` and `solve` (lines 149 to 188) and the names in
+`helium/wavefunctions/`; the head of `tools/test_shards.py`; python-flint's version, `arb_mat`'s methods and `solve`'s
+docstring; `nproc`, `free`, `date` and `ps` of this run's jobs; this run's own outputs in `/tmp`. Not opened:
+`helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this
+run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. The fast tests were run in two shards from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 141 and 141, and their count of `test_w3_`
+(0) were printed), and only their progress lines and summaries were read. After the readings: the write-up (W3c's
+status and notes lines by a script that printed only whether every other line was unchanged and the first 300
+characters of the new status line; this run's journal entry, appended), `git diff --stat`, and `tools/agent_preflight.py`
+once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset, only its `run`, `task` and `role` lines printed. Before the
+journal entry, `tail -c 200 JOURNAL.md | od -c | tail -n 3`, to see how the file ends: a second `tail` of the journal,
+which showed the last bytes of W3c's own run 60 entry ("Status: in progress").
+
+**Decision for run 61.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 60: nothing of the lead's
+was seen. It gave the subtracted form's rows a fast route without ball solves, checked it against the ball solves, and
+read the rows on trial bases at ω 6 and 7 (section 74). Its transcript holds no number of the lead's, so later runs may
+read it. The rule of run 4 stands, and run 56's (the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset);
+never `tail` the journal (run 61 did; it showed only W3c's own entries because they were the newest).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -7344,3 +7384,95 @@ task; then rows at ω 6 and 7 with a ladder past 2560; (2) the
 reach term for the rule's u, from rows with and without the top rung (item 5: a ladder to 40960 looks enough at k ≤ 10⁴); (3) appendix
 C's A₃ to D₃ for 2³P and ψ's own A₃, for the tail beyond K; (4) the 2³S pole in the k integral of E_L3 (section 48's
 prescription, carried over); (5) section 72's open gap; trials; then the rule, its rows and one application.
+
+## 74. Run 61: a fast route for the rows: FLINT's approximate solve with a dual correction, checked against the ball solves at ω 2, 3 and 6; a build without ball solves; first rows at ω 6 and 7 (blind; trials, no integral over k, no QED number)
+
+Run 61 is blind to the lead (section 0). Code: `he_2p_sub_rows.py` gains `SubRows.fast`, `SubRows(fast_build=True)`
+(with `level_fast` and `a3c_fast`) and the commands `fastcheck`, `buildcheck`, `fastrows` and `fasttime`. Output:
+appended to `he_2p_sub_rows_output.txt`. Test: `tests/test_w3c_2p_sub_rows.py` gains three fast tests (6 tests, 1 slow;
+99 s in full beside three other jobs). Every helium number below is on a finite basis and is an estimate; nothing was
+integrated over k. The bases are trial bases, not a rule's.
+
+**1. Why** (section 73's Next (1)). A ball solve (`arb_mat.solve`, FLINT's preconditioned solver with error bounds) of
+about 1 000 functions takes 40 to 50 s, and the build made ball solves too (a ball inverse for each pole's level, two
+solves per channel for A₃,N and C_N). So a rule's 36 nodes on ω 6 and 7 bases cost hours per basis.
+
+**2. What.**
+- `SubRows.fast(L, k)`: `arb_mat.solve(B, algorithm="approx")`, an LU of the midpoints at fprec bits with no error bound.
+  With B = [v, u] one LU gives x ≈ M⁻¹v and y ≈ M⁻¹u (in the odd channels u = v, so y = x), and the value taken is
+  J = uᵀx + yᵀ(v − Mx), the residual in balls at 384 bits. With x = M⁻¹v − e_x, y = M⁻¹u − e_y and M symmetric,
+  J = uᵀM⁻¹v − e_yᵀMe_x: the solve's error enters at second order. `est` = |c yᵀ(v − Mx)|/N is the first-order term
+  the correction removes: an indicator of the uncorrected value's error, not a bound. In ³Pᵒ and ³S the same is done on
+  M + Sz zᵀS with u_⊥, v_⊥, plus the pole term, as `smooth` does.
+- `SubRows(fast_build=True)`: each pole's level by `level_fast` (the inverse of H − shift·S by one approximate solve with
+  the identity, then `solver.lowest_eigenvalue`'s inverse iteration on midpoints, then `level`'s two refinement steps by
+  approximate solves); A₃,N's parts by one approximate solve with S, corrected the same way; C_N's parts to first order.
+  No ball solve is made.
+
+**3. Checks** (estimates; relative gaps unless marked):
+
+| check | bases (functions ³Fᵒ, ³Dᵒ, ³Pᵒ; ³S, ³Pᵉ, ³Dᵉ) | result |
+|---|---|---|
+| (F1) fast against ball at all 11 k of the grid (0 to 10⁶), every channel; deflated (³Pᵒ, ³S) against the ball deflated value, plain against plain | ω 2, none (60, 30, 105; 48, 17, 33) | 2.7 × 10⁻⁹⁶ at 384 and at 256 bits; est 1.0 × 10⁻¹¹⁰ (384), 1.9 × 10⁻⁷² (256) |
+| (F1), the same | ω 3, std5 + 10240 + 40960 (376, 188, 424; 206, 161, 451), the steepest bases so far | 8.9 × 10⁻¹⁰⁴ at 384 and at 256 bits; est 5.4 × 10⁻¹⁰⁹ (384), 5.5 × 10⁻⁷⁰ (256); the ball route's own deflated − plain gap (R2) is 4.8 × 10⁻⁸⁷ |
+| (F3) one ball solve against the fast value at k = 1 | ω 6, std5: ³Pᵒ (975), ³Dᵉ (1 006) | −1.7 × 10⁻⁹⁸ and −1.2 × 10⁻¹⁰¹ absolute (Q_L(1) = 0.465 789 767 and −0.211 379 727); est 3.8 × 10⁻¹⁰⁶ and 5.3 × 10⁻¹⁰⁸ |
+| (F4) fast build against ball build, on one ball-built set | ω 2, none | A₃,N parts within 2 × 10⁻⁹⁷, C_N parts within 6 × 10⁻⁹⁹ (384 bits; 256 bits: 2 × 10⁻⁹⁷ and 2 × 10⁻⁷¹); E_z within 2 × 10⁻¹¹⁵ absolute, ‖z_fast − z‖_S 5 × 10⁻⁸⁷, k_L within 3 × 10⁻¹¹¹, A_L within 1.3 × 10⁻⁸¹ |
+| (R1′) fast route alone: k = 0 values and A₃,N parts against the stored ball readings (`he_2p_sub_fast.agree`'s rule, as (R1)) | ω 2, std5; ω 6, std5 (984, 492, 975; 475, 374, 1 006); ω 7, std5 (1 296, 648, 1 236; 603, 478, 1 274) | all 36 within the printed radii; at ω 6 and 7 the gaps are 8 × 10⁻¹⁵ to 4.4 × 10⁻¹² (k = 0) and 7.6 × 10⁻¹³ to 4.5 × 10⁻¹⁰ (A₃,N parts), the stored readings' print rounding |
+
+- At ω 2 with std5 the fast rows give run 60's rows to every printed digit (12), e.g. kR_N/10 = −46.270 204 456 at
+  k = 10⁶, A₃,N −46.538 548 81, C_N 576 544.887.
+- 256 bits give the same corrected values as 384 (the correction removes their 10⁻⁷⁰ first-order error) but are only 10
+  to 15 % faster, so 384 bits stay the default.
+- est is tiny everywhere (at most 9 × 10⁻¹⁰⁴ absolute on the ω 6 and 7 rows). In a few A₃,N parts it prints as 0: there
+  the residual v − Sx lies below the inputs' own radii (at ω 2 with std5, in ³Fᵒ, residual entries about 10⁻¹¹², radii
+  about 10⁻¹⁰⁸), so the correction is below resolution.
+
+**4. Times** (beside two or three other jobs on 4 cores):
+
+| case | ball | fast (384 bits) | ratio |
+|---|---|---|---|
+| ω 3, std5 + 10240 + 40960, 11 k × 6 channels (66 values) | 167.9 s | 46.7 s | 3.6 |
+| ω 6, std5, ³Pᵒ, one value | 47.5 s | 11.7 s | 4.1 |
+| ω 6, std5, ³Dᵉ, one value | 41.4 s | 7.7 s | 5.4 |
+| ω 6, std5, ³Pᵒ's build (sources, matrices, level, A₃,N, C_N) | 201.2 s | 105.0 s | 1.9 |
+
+- The fast rows, all six channels: ω 6 with std5, build 421 s, then 25 to 37 s per k (774 s for the 11 k); ω 6 with
+  std5 + 10240 + 40960 (1 144, 572, 1 135; 555, 454, 1 246), build 633 s, 33 to 44 s per k; ω 7 with std5, build 631 s,
+  42 to 51 s per k.
+- What a rule's rows would cost (an estimate from these times, not measured): 36 nodes × 35 to 50 s, 21 to 30 min, plus
+  a 7 to 11 min build. So one job per basis is at the sandbox's 30-minute limit; one job per panel (12 nodes, about 20
+  min with its build) fits.
+
+**5. First rows at ω 6 and 7** (kR_N/10, estimates; at k = 0 the plateau −R_N/10; std5 + 2 = std5 + 10240 + 40960):
+
+| k | ω 3, std5 (section 73) | ω 6, std5 | ω 6, std5 + 2 | ω 7, std5 |
+|---|---|---|---|---|
+| 0 (−R_N/10) | 2.075 935 815 | 2.079 780 931 | 2.079 780 946 | 2.079 770 954 |
+| 1/10 | −0.206 419 830 | −0.206 795 694 | −0.206 795 695 | −0.206 794 432 |
+| 1 | −1.918 134 757 | −1.921 267 057 | −1.921 267 072 | −1.921 241 461 |
+| 10 | −10.995 599 06 | −11.011 840 82 | −11.011 841 02 | −11.011 483 14 |
+| 100 | −26.780 645 29 | −26.832 696 45 | −26.832 699 59 | −26.831 265 29 |
+| 10³ | −38.507 573 43 | −38.610 271 86 | −38.610 331 82 | −38.608 488 90 |
+| 10⁴ | −44.073 399 23 | −44.197 707 08 | −44.198 045 16 | −44.195 452 79 |
+| 10⁵ | −46.191 872 02 | −46.324 220 04 | −46.325 400 56 | −46.321 314 37 |
+| 10⁶ | −46.916 686 13 | −47.051 824 47 | −47.055 449 49 | −47.048 701 61 |
+| A₃,N | −47.203 292 91 | −47.343 276 31 | −47.397 989 33 | −47.340 842 60 |
+| C_N | 752 331.53 | 806 038.19 | 119 450.14 | 816 152.21 |
+
+- The plateau at ω 6 with std5, 2.079 780 931, is section 72's T + W there (T 2.986 415 488, W −0.906 634 558).
+- **The two extra rungs act on ω 6 as on ω 3.** On ω 6 they move kR_N/10 by −6.0 × 10⁻⁵, −3.4 × 10⁻⁴, −1.2 × 10⁻³ and
+  −3.6 × 10⁻³ at k = 10³ to 10⁶ and A₃,N by −0.055; on ω 3 by −9.0 × 10⁻⁵, −4.2 × 10⁻⁴, −1.4 × 10⁻³, −4.2 × 10⁻³ and
+  −0.056 (section 73); at k ≤ 1 by under 2 × 10⁻⁸ on both. So the reach term of the rule's u hardly depends on Φ and
+  can be measured on the smaller states.
+- **ω 6 → 7** (std5) moves kR_N/10 by −1.0 × 10⁻⁵ at k = 0, +3.6 × 10⁻⁴ at 10, +1.8 × 10⁻³ at 10³, +2.3 × 10⁻³ at 10⁴
+  and +3.1 × 10⁻³ at 10⁶, and A₃,N by +0.0024, against −0.10 to −0.14 from 10³ on for ω 3 → 6: the rows settle in ω,
+  the step changing sign, but at large k the last step is still a few × 10⁻³. So Φ's size will be a main part of the
+  rule's u, as it was for E_L2 of 2³S (section 25).
+- The approach to A₃,N keeps its 1/√k shape: (A₃,N − kR_N/10)√k = −276, −315, −322 and −292 at k = 10³ to 10⁶ on ω 7
+  (ω 6: −276, −315, −322, −291; ω 3: −275, −313, −320, −287).
+
+**Next, for a blind run, before rule HE2P-E3:** (1) the reach term from rows on ω 3 or 4 with rungs past 40960 (item 5:
+it hardly depends on Φ), by `fastrows`; (2) appendix C's A₃ to D₃ for 2³P and ψ's own A₃, for the tail beyond K; (3) the
+2³S pole in the k integral of E_L3 (section 48's prescription, carried over); (4) section 72's open gap; (5) Φ's size
+term: rows at ω 8 if the shared states allow it, else the steps above; trials; then the rule (one job per panel, item
+4), its rows and one application.

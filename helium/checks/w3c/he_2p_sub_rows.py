@@ -40,11 +40,23 @@ Checks printed (`case`; tests/test_w3c_2p_sub_rows.py):
   (R5) the residue ratios z^T sigma / (k_p z^T b) in ³Pᵒ, z^T eta / (k_s z^T b_w) and z^T zeta / (k_s z^T b_vel) in ³S.
 And (`plateau`): (R6) P_N^dir(k) + Q_N(k) - G3 k on the same bases, which should stay near F3 at small k.
 
+The fast route (run 61, NOTES.md section 74): SubRows.fast takes Q_L(k) from FLINT's approximate solve (LU on midpoints,
+no error bounds; about 4 times faster than the ball solve) with a dual correction that makes the value second order in
+the solve's error, and SubRows(fast_build=True) builds the levels (level_fast) and the A3_N and C_N parts (a3c_fast) the
+same way, so that no ball solve is made. Checked by (`fastcheck`) (F1) the fast values against the ball solves at every k
+of the grid, deflated and plain, at 384 and 256 bits, and (F2) their times; (`buildcheck`) (F4) the fast build's parts
+against the ball build's; (`fastrows`) the rows by the fast route alone, with (R1') the k = 0 values and the A3_N parts
+against the stored readings; (`fasttime`) (F3) one ball solve against the fast values on large bases.
+
 Run:  python helium/checks/w3c/he_2p_sub_rows.py OMEGA [KAPPA ...]   (the checks and rows on the shared 2³P state at
       OMEGA, both parities' bases with these steep rungs, e.g. 5 10 40 160 640 2560 for std5)
       python helium/checks/w3c/he_2p_sub_rows.py plateau OMEGA [KAPPA ...]   ((R6) on the same bases)
       python helium/checks/w3c/he_2p_sub_rows.py eigtrial OMEGA CHANNEL[,CHANNEL] [KAPPA ...]   (the pseudostate route,
           timed, against the plain solves)
+      python helium/checks/w3c/he_2p_sub_rows.py fastcheck OMEGA [KAPPA ...]   ((F1), (F2))
+      python helium/checks/w3c/he_2p_sub_rows.py buildcheck OMEGA [KAPPA ...]   ((F4))
+      python helium/checks/w3c/he_2p_sub_rows.py fastrows OMEGA [KAPPA ...]   (the rows by the fast route, with (R1'))
+      python helium/checks/w3c/he_2p_sub_rows.py fasttime OMEGA CHANNEL[,CHANNEL] [KAPPA ...]   ((F3), at k = 1)
 """
 import os
 import sys
@@ -88,14 +100,78 @@ def level(H, S, Ha, Sa, shift, prec):
     return (z.transpose() * Ha * z)[0, 0], z
 
 
-class SubRows:
-    """The six channels' parts of Q_N(k) = -R_N(k)/10 on the shared 2³P state at omega (arb, prec bits)."""
+def _approx_solve(M, B, fprec, prec):
+    """FLINT's approximate solve of M X = B at fprec bits (midpoints, no error bounds), the context put back to prec."""
+    flint.ctx.prec = fprec
+    try:
+        return M.solve(B, algorithm="approx")
+    finally:
+        flint.ctx.prec = prec
 
-    def __init__(self, omega, steep=(), prec=384, channels=ODD + EVEN, show=None):
+
+def _cols(*vs):
+    n = vs[0].nrows()
+    return flint.arb_mat([[v[i, 0] for v in vs] for i in range(n)])
+
+
+def _col(X, j):
+    return flint.arb_mat([[X[i, j]] for i in range(X.nrows())])
+
+
+def level_fast(Ha, Sa, shift, prec, fprec, tol=flint.arb("1e-40"), max_iter=60):
+    """level() by approximate solves (run 61, NOTES.md section 74): the inverse of Ha - shift Sa by one approximate solve
+    with the identity as right-hand side (fprec bits), the inverse iteration of solver.lowest_eigenvalue on midpoints
+    (start all ones, max-norm scaling, Rayleigh quotient, tol 1e-40, at most 60 steps), then level()'s two refinement
+    steps at the Rayleigh quotient minus 1e-35 by approximate solves; S-normalized, midpoints: (E_z, z)."""
+    n = Ha.nrows()
+    eye = flint.arb_mat(n, n, [1 if i == j else 0 for i in range(n) for j in range(n)])
+    inv = _approx_solve(Ha - flint.arb(flint.fmpq(shift.numerator, shift.denominator)) * Sa, eye, fprec, prec)
+    x = flint.arb_mat([[1] for _ in range(n)])
+    energy = None
+    for _ in range(max_iter):
+        y = (inv * (Sa * x)).mid()
+        norm = max(abs(y[i, 0]) for i in range(n))
+        x = flint.arb_mat([[(y[i, 0] / norm).mid()] for i in range(n)])
+        new = ((x.transpose() * Ha * x)[0, 0] / (x.transpose() * Sa * x)[0, 0]).mid()
+        if energy is not None and abs(new - energy) < tol:
+            energy = new
+            break
+        energy = new
+    z = x * (1 / (x.transpose() * Sa * x)[0, 0].sqrt())
+    for _ in range(2):
+        rho = (z.transpose() * Ha * z)[0, 0] - flint.arb("1e-35")
+        y = _approx_solve(Ha - rho * Sa, Sa * z, fprec, prec)
+        z = y * (1 / (y.transpose() * Sa * y)[0, 0].sqrt())
+        z = flint.arb_mat([[z[i, 0].mid()] for i in range(z.nrows())])
+        z = z * (1 / (z.transpose() * Sa * z)[0, 0].sqrt())
+    return (z.transpose() * Ha * z)[0, 0], z
+
+
+def a3c_fast(d, E, N, fprec, prec):
+    """A3_N's and C_N's parts of one channel by one approximate solve with S and the right-hand sides v, u (run 61):
+    A3 = -c [u^T x + y^T (v - S x)] / N (dual-corrected as in SubRows.fast), C = c y^T (H - E S) x / N (first order in
+    the solve's errors); (A3, est, C), est = |c y^T (v - S x)| / N."""
+    same = d["u"] is d["v"]
+    X = _approx_solve(d["S"], d["v"] if same else _cols(d["v"], d["u"]), fprec, prec)
+    x = X if same else _col(X, 0)
+    y = x if same else _col(X, 1)
+    corr = (y.transpose() * (d["v"] - d["S"] * x))[0, 0]
+    a3 = (-d["c"] * ((d["u"].transpose() * x)[0, 0] + corr) / N).mid()
+    c = (d["c"] * (y.transpose() * (d["H"] - E * d["S"]) * x)[0, 0] / N).mid()
+    return a3, abs(d["c"] * corr / N).mid(), c
+
+
+class SubRows:
+    """The six channels' parts of Q_N(k) = -R_N(k)/10 on the shared 2³P state at omega (arb, prec bits). With fast
+    (run 61), the levels by level_fast and the A3_N and C_N parts by approximate solves with S (fprec bits; A3_N
+    dual-corrected as in fast(), C_N to first order), so that no ball solve is made in the build."""
+
+    def __init__(self, omega, steep=(), prec=384, channels=ODD + EVEN, show=None, fast_build=False, fprec=None):
         import he_2p_channels as hc
         import he_2p_t0 as t0
         from states import STATE_SETUPS, solve_state
         self.omega, self.steep, self.prec = omega, tuple(steep), prec
+        self.fast_build, fprec = fast_build, fprec or prec
         self.st = st = solve_state("2^3P", omega, prec=prec)
         sets = STATE_SETUPS["2^3P"]["sets"]
         chan_o = t0.t_chan(omega, sets, steep=steep) if any(L in ODD for L in channels) else {}
@@ -128,7 +204,10 @@ class SubRows:
                              bvel=flint.arb_mat(Bvel) * xa)
                 d.update(n=len(basis), H=flint.arb_mat(H), S=flint.arb_mat(S))
                 if L in POLE_SHIFT:
-                    Ez, z = level(H, S, d["H"], d["S"], POLE_SHIFT[L], prec)
+                    if fast_build:
+                        Ez, z = level_fast(d["H"], d["S"], POLE_SHIFT[L], prec, fprec)
+                    else:
+                        Ez, z = level(H, S, d["H"], d["S"], POLE_SHIFT[L], prec)
                     Sz = d["S"] * z
                     cu, cv = (z.transpose() * d["u"])[0, 0], (z.transpose() * d["v"])[0, 0]
                     d.update(z=z, Ez=Ez, kpole=self.E - Ez, Sz=Sz, cu=cu, cv=cv, uperp=d["u"] - Sz * cu,
@@ -138,10 +217,13 @@ class SubRows:
                     else:
                         d["ratio"] = (cu / (d["kpole"] * (z.transpose() * d["bw"])[0, 0]),
                                       cv / (d["kpole"] * (z.transpose() * d["bvel"])[0, 0]))
-                y = d["S"].solve(d["v"])
-                ys = d["S"].solve(d["u"])
-                d["A3"] = -d["c"] * (d["u"].transpose() * y)[0, 0] / self.N
-                d["C"] = d["c"] * (ys.transpose() * (d["H"] - self.E * d["S"]) * y)[0, 0] / self.N
+                if fast_build:
+                    d["A3"], d["A3est"], d["C"] = a3c_fast(d, self.E, self.N, fprec, prec)
+                else:
+                    y = d["S"].solve(d["v"])
+                    ys = d["S"].solve(d["u"])
+                    d["A3"] = -d["c"] * (d["u"].transpose() * y)[0, 0] / self.N
+                    d["C"] = d["c"] * (ys.transpose() * (d["H"] - self.E * d["S"]) * y)[0, 0] / self.N
                 d["seconds"] = time.time() - t
                 self.data[L] = d
                 if show is not None:
@@ -193,6 +275,40 @@ class SubRows:
             p = self.plain(L, k)
             out[L] = (p, self.pole(L, k) + self.smooth(L, k) if L in POLE_SHIFT else None)
         return out
+
+    def fast(self, L, k, deflated=True, fprec=None):
+        """Q_L(k) by FLINT's approximate solve (run 61, NOTES.md section 74): arb_mat.solve(algorithm="approx"), LU on
+        midpoints at fprec bits (default self.prec) with no error bounds, about 4 times faster than the ball solve of
+        plain() and smooth(). One solve with the two right-hand sides v and u gives x ~ M^-1 v and y ~ M^-1 u (u = v in
+        the odd channels: y = x), and the dual-corrected value
+
+            J = u^T x + y^T (v - M x),   the residual v - M x in balls at self.prec bits,
+
+        equals u^T M^-1 v up to -e_y^T M e_x (M symmetric; e_x, e_y the solve's errors): second order in them. With
+        deflated (³Pᵒ and ³S) the same on M + S z z^T S with u_perp, v_perp, plus the pole term A_L/(k_L - k), as in
+        smooth(). Returns (Q_L, est), both midpoints: est = |c_L y^T (v - M x)| / N, the first-order term the correction
+        removed, an indicator of the uncorrected solve's error (not a bound)."""
+        fprec = fprec or self.prec
+        with self._ctx():
+            d = self.data[L]
+            M = d["H"] - (self.E - k) * d["S"]
+            u, v, pole = d["u"], d["v"], flint.arb(0)
+            same = d["u"] is d["v"]
+            if deflated and L in POLE_SHIFT:
+                M = M + d["Sz"] * d["Sz"].transpose()
+                u, v, pole = d["uperp"], d["vperp"], d["A"] / (d["kpole"] - k)
+            n = d["n"]
+            B = v if same else flint.arb_mat([[v[i, 0], u[i, 0]] for i in range(n)])
+            flint.ctx.prec = fprec
+            try:
+                X = M.solve(B, algorithm="approx")
+            finally:
+                flint.ctx.prec = self.prec
+            x = X if same else flint.arb_mat([[X[i, 0]] for i in range(n)])
+            y = x if same else flint.arb_mat([[X[i, 1]] for i in range(n)])
+            corr = (y.transpose() * (v - M * x))[0, 0]
+            q = pole + d["c"] * ((u.transpose() * x)[0, 0] + corr) / self.N
+            return q.mid(), abs(d["c"] * corr / self.N).mid()
 
 
 def stored_odd(omega, steep, path=None):
@@ -376,9 +492,201 @@ def eig_trial(omega, steep=(), channels=("S",), prec=384, ks=("0", "1/10", "1", 
     return out
 
 
+def fast_check(omega, steep=(), prec=384, fprecs=(384, 256), ks=KS, channels=ODD + EVEN):
+    """(F1) and (F2) (run 61): SubRows.fast against the ball solves at every k of ks, channel by channel, at each fprec:
+    the deflated fast value (³Pᵒ and ³S) against pole() + smooth(), the plain fast value against plain(), and the times
+    of the ball plain solves and of the fast values (deflated ones; the plain fast values in ³Pᵒ and ³S not timed). Returns dict(rows=[dict(k, q, parts={L: (plain, {fprec: (deflated, est, plain_fast)})})], times)."""
+    print(f"== python he_2p_sub_rows.py fastcheck {' '.join([str(omega)] + list(steep))} (fprec "
+          f"{', '.join(map(str, fprecs))})", flush=True)
+    t0 = time.time()
+    sr = SubRows(omega, steep, prec, channels)
+    print(f"  built in {time.time() - t0:.1f} s; functions " + ", ".join(f"{L} {d['n']}" for L, d in sr.data.items()),
+          flush=True)
+    times = {L: {"ball": 0.0, **{fp: 0.0 for fp in fprecs}} for L in sr.data}
+    out = dict(omega=omega, steep=tuple(steep), rows=[], times=times)
+    # per fprec: relative |fast - ball| deflated (against the ball deflated value) and plain, and the relative est;
+    # "ball": the ball deflated value against the ball plain one ((R2) of case(), relative)
+    worst = {"ball": 0.0, **{fp: [0.0, 0.0, 0.0] for fp in fprecs}}
+    with sr._ctx():
+        for name in ks:
+            k = kval(name)
+            parts = {}
+            for L in sr.data:
+                t = time.time()
+                p = sr.plain(L, k)
+                times[L]["ball"] += time.time() - t
+                pm = p.mid()
+                scale = max(abs(pm), flint.arb("1e-30"))
+                dball = (sr.pole(L, k) + sr.smooth(L, k)).mid() if L in POLE_SHIFT else pm
+                worst["ball"] = max(worst["ball"], float((abs(dball - pm) / scale).mid()))
+                got = {}
+                for fp in fprecs:
+                    t = time.time()
+                    q, est = sr.fast(L, k, fprec=fp)
+                    times[L][fp] += time.time() - t
+                    qp = sr.fast(L, k, deflated=False, fprec=fp)[0] if L in POLE_SHIFT else q
+                    got[fp] = (q, est, qp)
+                    for j, (val, ref) in enumerate(((q, dball), (qp, pm), (est, 0))):
+                        worst[fp][j] = max(worst[fp][j], float((abs(val - ref) / scale).mid()))
+                parts[L] = (p, got)
+            qsum = sum((p for p, _ in parts.values()), flint.arb(0))
+            fsum = {fp: sum((g[fp][0] for _, g in parts.values()), flint.arb(0)) for fp in fprecs}
+            out["rows"].append(dict(k=name, q=qsum, fast=fsum, parts=parts))
+            print(f"  k = {name}: -R_N/10 ball {qsum.str(15)}; fast - ball "
+                  + ", ".join(f"{fp} bits {(fsum[fp] - qsum.mid()).mid().str(3, radius=False)}" for fp in fprecs),
+                  flush=True)
+    print(f"  ball deflated against ball plain ((R2), ³Pᵒ and ³S): max relative {worst['ball']:.2e}", flush=True)
+    for fp in fprecs:
+        w = worst[fp]
+        print(f"  fprec {fp}: max relative |fast - ball| per channel: deflated {w[0]:.2e} (against the ball deflated "
+              f"values), plain {w[1]:.2e}; max relative indicator est {w[2]:.2e}", flush=True)
+    out["worst"] = worst
+    for L, tm in times.items():
+        print(f"  {L} ({sr.data[L]['n']} functions): {len(ks)} ball solves {tm['ball']:.1f} s; fast values "
+              + ", ".join(f"{fp} bits {tm[fp]:.1f} s" for fp in fprecs), flush=True)
+    tot = {key: sum(tm[key] for tm in times.values()) for key in ["ball"] + list(fprecs)}
+    print(f"  all channels: ball {tot['ball']:.1f} s; fast " + ", ".join(f"{fp} bits {tot[fp]:.1f} s" for fp in fprecs)
+          + f" ({time.time() - t0:.1f} s in all)", flush=True)
+    out["total"] = tot
+    return out
+
+
+def build_check(omega, steep=(), prec=384, fprecs=(384, 256), channels=ODD + EVEN):
+    """(F4) (run 61): the fast build's parts against the ball build's, on one ball-built SubRows: per channel A3_N's and
+    C_N's parts by a3c_fast, and in ³Pᵒ and ³S the level by level_fast (E_z, k_L, A_L and |z_fast - z| in S's norm),
+    at each fprec, timed against the ball build's own parts (not timed separately there)."""
+    print(f"== python he_2p_sub_rows.py buildcheck {' '.join([str(omega)] + list(steep))} (fprec "
+          f"{', '.join(map(str, fprecs))})", flush=True)
+    t0 = time.time()
+    sr = SubRows(omega, steep, prec, channels)
+    print(f"  ball build {time.time() - t0:.1f} s", flush=True)
+    out = {}
+    with sr._ctx():
+        for L, d in sr.data.items():
+            res = {}
+            for fp in fprecs:
+                t = time.time()
+                a3, est, c = a3c_fast(d, sr.E, sr.N, fp, prec)
+                r = dict(a3=float((abs(a3 - d["A3"].mid()) / abs(d["A3"].mid())).mid()),
+                         c=float((abs(c - d["C"].mid()) / abs(d["C"].mid())).mid()),
+                         est=float((est / abs(d["A3"].mid())).mid()))
+                if L in POLE_SHIFT:
+                    ez, z = level_fast(d["H"], d["S"], POLE_SHIFT[L], prec, fp)
+                    dz = z - d["z"] if (z.transpose() * d["Sz"])[0, 0] > 0 else z + d["z"]
+                    cu, cv = (z.transpose() * d["u"])[0, 0], (z.transpose() * d["v"])[0, 0]
+                    a = -d["c"] * cu * cv / sr.N
+                    r.update(ez=float(abs(ez - d["Ez"]).mid()), dz=float(((dz.transpose() * d["S"] * dz)[0, 0]).sqrt().mid()),
+                             kpole=float((abs((sr.E - ez) - d["kpole"]) / d["kpole"]).mid()),
+                             A=float((abs(a - d["A"]) / abs(d["A"])).mid()))
+                r["seconds"] = time.time() - t
+                res[fp] = r
+            out[L] = res
+            print(f"  {L} ({d['n']} functions): " + "; ".join(
+                f"{fp} bits ({res[fp]['seconds']:.1f} s): A3 part rel {res[fp]['a3']:.2e} (est {res[fp]['est']:.2e}), C "
+                f"part rel {res[fp]['c']:.2e}" + (f", E_z {res[fp]['ez']:.2e}, |dz|_S {res[fp]['dz']:.2e}, k_L rel "
+                                                    f"{res[fp]['kpole']:.2e}, A_L rel {res[fp]['A']:.2e}"
+                                                    if L in POLE_SHIFT else "") for fp in fprecs), flush=True)
+    print(f"  ({time.time() - t0:.1f} s in all)", flush=True)
+    return out
+
+
+def fast_rows(omega, steep=(), prec=384, fprec=384, ks=KS, channels=ODD + EVEN):
+    """The rows by the fast route only (run 61): SubRows with fast_build, then SubRows.fast (deflated in ³Pᵒ and ³S) at
+    every k of ks; (R1') the k = 0 values and A3_N parts against the stored readings of the same bases where they exist
+    (he_2p_sub_fast.agree's rule, as r1()). No ball solve. Returns dict(A3, C, rows=[dict(k, q, qt, qw, est, parts)])."""
+    t0 = time.time()
+    print(f"== python he_2p_sub_rows.py fastrows {' '.join([str(omega)] + list(steep))} (fprec {fprec})", flush=True)
+
+    def show(L, d):
+        extra = ""
+        if "kpole" in d:
+            extra = f"; pole k_L {d['kpole'].str(10)}, A_L {d['A'].str(6)}"
+        print(f"  {L} ({d['n']} functions; built in {d['seconds']:.1f} s): A3_N part {d['A3'].str(12)} (est "
+              f"{d['A3est'].str(3, radius=False)}), C_N part {d['C'].str(10)}" + extra, flush=True)
+    sr = SubRows(omega, steep, prec, channels, show, fast_build=True, fprec=fprec)
+    out = dict(omega=omega, steep=tuple(steep), rows=[], r1={})
+    odd_old, even_old = stored_odd(omega, steep), stored_even(omega, steep)
+    with sr._ctx():
+        A3 = sum((d["A3"] for d in sr.data.values()), flint.arb(0))
+        C = sum((d["C"] for d in sr.data.values()), flint.arb(0))
+        out["A3"], out["C"] = A3, C
+        print(f"  A3_N = {A3.str(12)} (T parts {sum((sr.data[L]['A3'] for L in ODD if L in sr.data), flint.arb(0)).str(10)}"
+              f", W parts {sum((sr.data[L]['A3'] for L in EVEN if L in sr.data), flint.arb(0)).str(10)}); C_N = "
+              f"{C.str(10)}; built in {time.time() - t0:.1f} s", flush=True)
+        for name in ks:
+            t = time.time()
+            k = kval(name)
+            parts = {L: sr.fast(L, k) for L in sr.data}
+            q = sum((p for p, _ in parts.values()), flint.arb(0))
+            qt = sum((parts[L][0] for L in ODD if L in parts), flint.arb(0))
+            qw = sum((parts[L][0] for L in EVEN if L in parts), flint.arb(0))
+            est = max((e for _, e in parts.values()), key=lambda x: x.mid())
+            out["rows"].append(dict(k=name, q=q, qt=qt, qw=qw, est=est, parts=parts))
+            print(f"  k = {name}: -R_N/10 = {q.str(15)} (T {qt.str(12)}, W {qw.str(12)}); k R_N/10 = {(-k * q).str(12)};"
+                  f" max est {est.str(3, radius=False)}; per channel " + ", ".join(f"{L} {p.str(10)}" for L, (p, _) in
+                                                                                    parts.items())
+                  + f" ({time.time() - t:.1f} s)", flush=True)
+            if name == "0":
+                for L, (p, _) in parts.items():
+                    if L in ODD and L in odd_old:
+                        o = odd_old[L]
+                        out["r1"][L] = (o["n"] == sr.data[L]["n"],) + _close(p, o["sub0"]) + _close(sr.data[L]["A3"],
+                                                                                                    o["a3t"])
+                    elif L in EVEN and L in even_old:
+                        o = even_old[L]
+                        out["r1"][L] = (o["n"] == sr.data[L]["n"],) + _close(p, o["sub"]) + _close(sr.data[L]["A3"],
+                                                                                                   o["A"])
+                for L, (n_ok, g0, ok0, ga, oka) in out["r1"].items():
+                    print(f"  (R1') {L}: functions as stored {n_ok}; Q_L(0) |fast - stored| {mp.nstr(g0, 3)} ({ok0}); "
+                          f"A3_N part |fast - stored| {mp.nstr(ga, 3)} ({oka})", flush=True)
+    out["seconds"] = time.time() - t0
+    print(f"  ({out['seconds']:.1f} s)", flush=True)
+    return out
+
+
+def fast_time(omega, steep=(), channels=("Po",), k="1", prec=384, fprecs=(384, 256)):
+    """(F3) (run 61): on the large bases, one ball solve against the fast values at one k, timed, per channel."""
+    print(f"== python he_2p_sub_rows.py fasttime {omega} {','.join(channels)} {' '.join(steep)} (k = {k})".rstrip(),
+          flush=True)
+    t0 = time.time()
+    sr = SubRows(omega, steep, prec, channels)
+    out = {}
+    with sr._ctx():
+        kk = kval(k)
+        for L in channels:
+            d = sr.data[L]
+            t = time.time()
+            p = sr.plain(L, kk)
+            tb = time.time() - t
+            res = {}
+            for fp in fprecs:
+                t = time.time()
+                q, est = sr.fast(L, kk, deflated=False, fprec=fp)
+                res[fp] = (q, est, time.time() - t)
+            out[L] = dict(n=d["n"], ball=p, t_ball=tb, fast=res)
+            print(f"  {L} ({d['n']} functions; built in {d['seconds']:.1f} s): ball solve {tb:.1f} s, Q_L({k}) "
+                  f"{p.str(15)}; fast (plain) " + "; ".join(
+                      f"{fp} bits {res[fp][2]:.1f} s, fast - ball {(res[fp][0] - p.mid()).mid().str(3, radius=False)}, "
+                      f"est {res[fp][1].str(3, radius=False)}" for fp in fprecs), flush=True)
+    print(f"  ({time.time() - t0:.1f} s in all)", flush=True)
+    return out
+
+
 def main(argv):
     if not argv:
         raise SystemExit(__doc__)
+    if argv[0] == "fastcheck":
+        fast_check(int(argv[1]), tuple(argv[2:]))
+        return
+    if argv[0] == "fastrows":
+        fast_rows(int(argv[1]), tuple(argv[2:]))
+        return
+    if argv[0] == "buildcheck":
+        build_check(int(argv[1]), tuple(argv[2:]))
+        return
+    if argv[0] == "fasttime":
+        fast_time(int(argv[1]), tuple(argv[3:]), tuple(argv[2].split(",")))
+        return
     if argv[0] == "eigtrial":
         eig_trial(int(argv[1]), tuple(argv[3:]), tuple(argv[2].split(",")))
         return
