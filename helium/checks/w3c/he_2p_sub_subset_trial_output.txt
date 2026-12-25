@@ -1,3 +1,4 @@
+# Run 55 (NOTES.md section 68): every value below that uses sigma (sub, the A3 T parts, the subsets) was made with sigma's singular parts rounded to 53 bits (he_2p_sub.h_source_parts and po_parts before run 55's fix); superseded until a blind run redoes it. The direct form's values (dir, the G3 T parts) are not affected.
 Fo, omega 3, steep 5, 10, 40, 160, 640, 2560, steep c <= 2: 336 functions, built in 75.3 s
 c = 2 steep functions per rung: {'5': 4, '10': 4, '40': 4, '160': 4, '640': 4, '2560': 4}
   whole basis: sub 2.00050977816, dir 1.49557614923

@@ -4893,3 +4893,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: first check the energy matrix and the new vectors on the four steepest such functions, and along the combinations that cause the jump. Then decide whether that source is square-integrable for 2³P (by series near the nucleus and where the electrons meet, in SymPy, and on the bases), and what the rule must use if it is not. Then the same kind of vectors in the three even-parity groups, a fast build, the rows of the subtracted form, the paper's A₃ to D₃ for 2³P, trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 12:14 UTC — W3c Blind check of W3 (run 55)
+- Did: Run 55 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (0e23952), so nothing to fix.
+  - **Broke the blind rule at the start.** To find my own task entry I searched the task file for "W3c". Runs 12, 40, 43 and 46 made the same slip. The tool showed the first 2 KB of the result: the start of the lead's (W3's) status line. It held the lead's final 2³S values, its E_L2 of 2³P with the published value, and some of its 2³P constants, among them A₃, the constant my last run could not settle. `helium/checks/w3c/NOTES.md` section 0 lists what kind of content it was, without its numbers.
+  - **So this run formed no helium number**, as in those runs: no reading on the shared 2³P wavefunctions, no rule, no comparison. It did only exact checks on model functions, which the breach cannot steer.
+  - **Chased run 54's puzzle on model functions.** E_L3 is the retardation part of the relativistic Bethe logarithm. Run 54 built new source vectors (σ) for its "subtracted form" and hit a puzzle. With four very steep extra functions, one reading jumped above a value it can never exceed, and A₃'s part in one group of states blew up. Run 54 thought rounding was ruled out, because higher precision changed nothing.
+- Found:
+  - **It was rounding after all.** One line of run 54's code doubled part of each σ entry outside the high-precision setting. So that part kept only about 16 digits, whatever precision was asked for. Raising the precision elsewhere never reached that line. Now fixed.
+  - **Found by computing σ two independent ways** on a simple, exactly solvable state (1s2p without the repulsion between the electrons). Before the fix the two ways agreed only to about 16 digits. After it they agree to 114 digits or better on every function, the steepest included.
+  - **The other suspects are cleared** on the same steep functions. The energy matrix agrees exactly with an independent build. The energy matrix minus the reference energy stays positive, which the bound needs.
+  - **The rounding alone makes run 54's jump.** On an interacting model state (not helium), with σ rounded as before, adding the four steepest functions sent the reading from 6 928 to 26 648. A₃'s kind of sum went from 2.8 × 10⁵ to 6.1 × 10¹⁰. With the fix the same step moves them by 0.000 002 and 0.41, upward, as they must.
+  - **So run 54's σ readings on the shared wavefunctions must be redone** with the fixed code, in a blind run. The other form's readings ("direct") are not affected. My 2³S code works at 40 digits and does not have this rounding.
+  - Tests: the fast set passed (1 408 passed, 6 skipped, without the lead's test files; two shards, 8 and 6 minutes). The new `tests/test_w3c_2p_sub_c2.py` (9 tests, 3 marked slow) and `tests/test_w3c_2p_sub.py` passed in full (28 tests). With the old code, 5 of the new tests fail.
+  - No new claim: no value was formed.
+  - My mistakes: the breach above, the fifth time for this slip. Also the usual order slip (commits listed before the helper script), which showed only my own commits.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: a blind run redoes run 54's σ readings with the fixed code (NOTES.md section 68, Next), then decides whether A₃'s part in that group settles. Then the sources in the even-parity groups, a fast build, the rows, the paper's A₃ to D₃ for 2³P, trials, rule HE2P-E3 and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

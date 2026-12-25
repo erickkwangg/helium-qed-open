@@ -1,3 +1,4 @@
+# Run 55 (NOTES.md section 68): every value below that uses sigma (sub, the A3 T parts, the subsets) was made with sigma's singular parts rounded to 53 bits (he_2p_sub.h_source_parts and po_parts before run 55's fix); superseded until a blind run redoes it. The direct form's values (dir, the G3 T parts) are not affected.
 W3c run 54: he_2p_sub.py readings on the shared 2³P states (NOTES.md section 67): per odd channel, at k = 0 the
 subtracted form's (3/10) w s^T (H - E S)^-1 s / N (s = sigma x) against the direct form's (3/10) w y^T (H - E S) y / N
 (y = S^-1 b), the A3 T part -(3/10) w s^T S^-1 s / N and the G3 T part -(3/10) w b^T S^-1 b / N; estimates on finite

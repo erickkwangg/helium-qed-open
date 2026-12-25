@@ -194,7 +194,8 @@ def h_source_parts(channel, basis, kets, Z=2, lam=1, act=True, integ=None):
         row = []
         for ket in kets:
             ex, sg, ns = integ.integrate(pair_terms(channel, bra, ket))
-            row.append((2 * ex, 2 * sg, ns))
+            with mp.workdps(integ.dps):  # run 55: 2 * sg at mpmath's default 53 bits rounded every singular part
+                row.append((2 * ex, 2 * sg, ns))
         out.append(row)
     return out
 
@@ -309,7 +310,8 @@ def po_parts(basis, kets, Z=2, lam=1, act=True, integ=None):
         row = []
         for ket in kets:
             ex, sg, ns = integ.integrate(po_pair_terms(bra, phi, ket))
-            row.append((2 * ex, 2 * sg, ns))
+            with mp.workdps(integ.dps):  # run 55: 2 * sg at mpmath's default 53 bits rounded every singular part
+                row.append((2 * ex, 2 * sg, ns))
         out.append(row)
     return out
 

@@ -1538,6 +1538,53 @@ It coded the subtracted form's T⁺ sources σ in ³Fᵒ, ³Dᵒ and ³Pᵒ, che
 took first readings of the odd channels' parts on the shared states (section 67). Its transcript holds no number of the
 lead's, so later runs may read it.
 
+### Run 55 (2026-12-25, start 11:44 UTC): one breach at the start, the same as runs 12, 40, 43 and 46, and what follows from it
+
+Run 55 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 54. It printed only W3c's own record: the
+   commits of W3c's runs 51 to 54 and their log lines (the session's start-up context listed the last five of them), and
+   the names in the repository's root.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && grep -n "^## " JOURNAL.md | tail -8`: line counts and the journal's last
+   eight headings, all W3c's; then W3c's own entries of runs 51 to 54 by line range.
+3. **`grep -n "W3c" helium/TASKS.md | head -20`**, meant to find W3c's entry: the breach, the command of runs 2, 12, 40,
+   43 and 46. Its output was too long for the tool, which saved it to a file outside the repository and showed its first
+   2 KB: the start of W3's status line, as far as I can tell the same 2 KB that runs 12, 40, 43 and 46 saw. What it holds,
+   by kind (no number of theirs is repeated here): the lead's final values with u of E_L2, E_L3, E_L1 and E_L of 2³S,
+   with its rule names; how far its two precision targets are met; how closely its own response confirms two large-k
+   constants it shares with the paper's formulas, and what that is worth in E_L; where one 2³S constant stands against
+   YPP18 Table 1; its E_L minus the He⁺ value for 2³S with u; three large-k constants of 2³P with u (one of P_L2's, two
+   of P_L3's), that they agree with YPP18 Table 1, and which of P_L1's it then lacked; its method for 2³P in outline (a
+   production driver, a principal value for the low integral, a basis study over the size of the 2³P state with the
+   steps it found, the size its rule would take and the u it expected); and its E_L2 of 2³P with u, the published value
+   it was compared with, and the verdict. The saved file was not opened.
+
+Then the names in W3c's folder, lines 1 to 80 of this file, its headings, section 0 for runs 46 and 54, `print_entry.py`'s
+head and `print_entry.py W3c` (saved to `/tmp`, then read by line and character range: each line's length, lines 1, 3 and
+5 to 7, the status line's first 9 000 and last 9 000 characters; the notes line was not printed); from there on the
+rule was kept. Also seen, all allowed: section 67; W3c's own code (`he_2p_sub.py` in full, `he_2p_t0.t_chan`,
+`he_2p_odd.py`'s `fast_matrices`, `odd_set`, `EIGEN` and `model_basis`, `derive_odd_channels.py`'s `PARTNER`,
+`EXCHANGE_SIGN` and `LAP`, `he_pl3_sub.py`'s `_t2`, `rm2_exact` and lines 215 to 280, `he_pl2.py`'s `r2_exact`, `DPS` and
+lines 390 to 405, the head of `he_2p_sub_subset_trial.py`, a `grep` for the precision settings of W3c's 2³S code); R3c's
+`pe.py` (`mono`, `mul`, `lin`), by path; the head of `tests/test_w3c_2p_sub.py` and of `tools/test_shards.py`; python-flint's
+`arb_mat` method names; `nproc` and `free`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries (beyond
+the breach), W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes`
+of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
+`tests/test_w3_*.py` (two shard lists from `tools/test_shards.py` filtered by `grep -v`; only their word counts and their
+count of `test_w3_` (0) were printed).
+
+**Decision for run 55, as for runs 1, 2, 12, 40, 43 and 46.** This session has seen the lead's final 2³S values, the
+lead's E_L2 of 2³P with the published value, and two of the lead's large-k constants of P_L3 for 2³P, among them A₃, the
+very constant whose ³Fᵒ part section 67 could not settle. So run 55 forms **no helium number at all** (no rows, constant
+or channel matrix of a shared 2³P state, no value of any part of E_L), writes no rule, and compares nothing with W3 or
+with a published value. It does exact engineering that the breach cannot steer (section 68), on model bases and the
+non-interacting 1s2p state only: it found and fixed a rounding in run 54's σ code, and showed on a model that this
+rounding makes section 67's jump. Re-reading section 67's shared-state numbers with the fixed code is left to a blind
+run. **For later W3c runs:** do not read the transcript of W3c run 55 (the W3c run that started 2026-12-25 at about 11:44
+UTC). Later runs that keep the blind rule stay blind: this file and W3c's journal entries hold none of the lead's numbers.
+Lesson, the fifth time for this slip (runs 12, 40, 43, 46, 55): the first command that reads `helium/TASKS.md` must be
+`python3 helium/checks/w3c/print_entry.py W3c`.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -6258,7 +6305,9 @@ both off by default, so every earlier basis is unchanged; `he_2p_sub.py readc2` 
   come out at 768 bits (`prec`), so arb's arithmetic is not the cause, and again with the closed-form integrals at 400
 digits instead of 200 (sub 2.000 509 778 16, A₃,N T part −1 552 366.073 84, 366 s; a trial script that set the default
 `dps` of `Integrator` and `_arb` to 400 and called `readings(3, std5, channels=("Fo",), steep_max_c=2)`, not kept), so
-their precision is not the cause either. No entry of σ is large on its own: the largest
+their precision is not the cause either [run 55, section 68: wrong; neither setting reached `2 * sg` in
+`h_source_parts`, which rounded every singular part of σ to mpmath's default 53 bits, and that rounding makes this
+jump on a model]. No entry of σ is large on its own: the largest
   |σ_n|/√S_nn on that basis is 18, on κ = 5 and 10 functions, and at that row the closed-form integrals equal the
   quadrature (a diagnostic script, not kept). So the growth comes through near-linear combinations of the steep
   functions. For a σ that is exactly ⟨F_n|g⟩ with g in L², σᵀS⁻¹σ ≤ ‖g‖² on every basis, so either (E − H)X is not square
@@ -6297,6 +6346,77 @@ none, then the grouping was fixed):**
 - So the excess is in no single row or rung: it lies in combinations of rung 2 560's c = 2 functions with the rest of
   the basis, near-dependent directions where any mismatch between σ and (H, S) is amplified. The arithmetic is not the
   cause (item 5), so if the bound argument is right, some formula (σ's, or H's or S's) is not consistent with the
-  others on those functions. (S2) compares σ's H with the exact H on c = 2 functions with κ = 10 only.
+  others on those functions. [Run 55, section 68: it was σ, rounded to 53 bits in its singular parts, not a
+  formula.] (S2) compares σ's H with the exact H on c = 2 functions with κ = 10 only.
 - **Next:** (S2) on the rung-2 560 functions with c ≤ 2; then (H − ES)'s lowest eigenvectors on rung 2 560's functions
   and σ along them, also by an independent quadrature of ⟨v|(E − H)X⟩.
+
+## 68. Run 55: σ's singular parts were rounded to 53 bits (run 54's `he_2p_sub.h_source_parts` and `po_parts`), which makes section 67's jump on a model; fixed; σ by two routes on 1s2p, (S2) and H − ES > 0 on steep c ≤ 2 functions (model bases only; no helium state, no QED number)
+
+Run 55 broke the blind rule at its start (section 0), so it reads nothing on a shared 2³P state. Code: `he_2p_sub.py`
+(the fix), new `he_2p_sub_c2.py`. Output: `he_2p_sub_c2_output.txt`. Test: new `tests/test_w3c_2p_sub_c2.py` (9 tests,
+3 of them slow; about 30 s in all). Every number below is exact or on a model (a model state, model bases, or the
+non-interacting 1s2p state), not a helium value.
+
+**1. The bug.** `h_source_parts` and `po_parts` doubled each pair's singular part as `2 * sg` outside any
+`mp.workdps`, so at mpmath's default 15 digits (53 bits), whatever `Integrator.dps` (200) and the arb `prec` (384 or
+768) were. Every singular part of σ in run 54 was therefore rounded to double precision. The exact parts (fmpq) were not
+touched. Section 67's two precision trials (768 bits in arb; the closed forms at 400 digits) could not see this, since
+the rounding came after the one and before the other. Fixed: the doubling now runs inside `mp.workdps(integ.dps)`.
+Nothing else in `he_2p_sub.py` changed. W3c's 2³S subtracted-form code (`he_pl3_sub`, `he_pl3`, `he_el3`, rule HE-E3)
+sets the global precision to 40 digits (`he_pl2.DPS`) before its arithmetic, so it does not have this 53-bit rounding;
+whether 40 digits are enough for its bases was not retested here.
+
+**2. (C2) σ by two routes, every row, on 1s2p** (λ 0, E₀ = −5/2; the basis of `check_s3` plus steep pairs (κ, o),
+o in (3/5, 2), total degree ≤ 2, a ≤ 1, c ≤ 2): route A is `sigma_matrix` (the T⁺ tables, the couplings on the bra,
+the closed forms); route B is ½⟨(H₀ − E₀)F_n|(H₀ − E₀)L⟩ with L = Q₂Φ₀ = Σ c_m F_m, the couplings on both sides (the
+exchange half by `PARTNER` and the sign as in `ket_basis`). Both meet only r₂⁻² among the closed forms here.
+- Before the fix (rung 10 only): the exact parts agreed exactly on every row, but the singular parts only to the 16th
+  or 17th digit. Largest |A − B|/max(1, |A|): ³Dᵒ 2.2 × 10⁻¹⁶ (rows of `check_s3`'s basis), 1.5, 1.8 and 0.9 × 10⁻¹⁸
+  (κ 10, c 0, 1, 2); ³Fᵒ 5.9 × 10⁻¹⁷, 1.1 × 10⁻¹⁷, 3.6 × 10⁻¹⁷, 1.9 × 10⁻¹⁶. On ³Dᵒ's row 3 the same five r₂⁻² integrals
+  occur in both routes (route B's coefficients are −2 times route A's), and each agrees with `he_pl2.quad_I` to 60
+  digits; so the integrals were right and the combination was rounded.
+- After the fix, on the ladder std5 (5 to 2 560) with c ≤ 2: every row agrees to 1.5 × 10⁻¹¹⁴ or better in ³Fᵒ (240
+  functions) and 1.3 × 10⁻¹¹⁴ in ³Dᵒ (120), rung by rung and for c = 0, 1 and 2 alike (the bounds are arb's radii).
+  Run 54's (S3) could not see the rounding in ³Fᵒ and ³Dᵒ: there the rows of L's functions carry no singular monomial.
+
+**3. (C1) and (C3).** (S2) holds exactly with rungs 640 and 2 560 and c ≤ 2 (³Fᵒ 90 functions, ³Dᵒ 45; λ 1 and 0), so
+the couplings and the exact H agree on those functions. H − ES is positive definite (an LDLᵀ in arb at 640 bits, every
+pivot certainly > 0) on `check_s3`'s basis and on `model_basis` (ω 1), each with std5 and c ≤ 2 (117 to 240
+functions), for λ 1 and 0, at E = −2.126 and −2.1332, in both channels: the premise of section 67's bound holds there.
+
+**4. The rounding makes section 67's jump on a model** ((C4) and (C5); "k0" = σᵀ(H − ES)⁻¹σ, the k = 0 reading's form,
+which cannot exceed ⟨X|(H − E)|X⟩ and grows on nested bases; "A" = σᵀS⁻¹σ, A₃,N's form; each on the basis without
+the top rung's four c = 2 functions → on the whole basis; model numbers):
+
+| model | channel | σ | k0 | A |
+|---|---|---|---|---|
+| 1s2p, λ 0, 24 + 216 functions | ³Fᵒ | full | 4.912 158 947 620 → 4.912 158 948 687 | 50.509 873 → 50.509 980 |
+| | | 53-bit | 4.912 158 947 621 → 4.912 158 948 690 | 50.509 873 → 50.509 980 |
+| model P state (8 primitives, coefficients 1), λ 1, E = −2.1332, ω 3 on six generic pairs + std5, 452 → 456 | ³Fᵒ | full | 6 927.937 157 03 → 6 927.937 159 28 | 79 678.88 → 79 679.28 |
+| | | 53-bit | 6 928.424 → **26 647.531** | 276 956 → **6.05 × 10¹⁰** |
+| the same, 226 → 228 | ³Dᵒ | full | 6 485.428 866 57 → 6 485.428 869 17 | 84 751.87 → 84 752.28 |
+| | | 53-bit | 6 485.428 870 29 → 6 485.428 942 17 | 84 752.13 → 84 898.39 |
+
+- With full σ both forms grow slightly when rung 2 560's c = 2 functions are added, as the bound requires. With σ
+  rounded as before, on the interacting model (whose X carries r⁻¹ factors, so that σ also meets the r⁻² closed form)
+  k0 jumps by a factor 3.8 in ³Fᵒ and A by a factor 2 × 10⁵. ³Dᵒ's A moves by 146 instead of 0.41. This is section 67's
+  pattern (item 5: "sub" 1.4951 → 2.0005 with "dir" unmoved, A₃,N's T part −25.3 → −1.55 × 10⁶ in ³Fᵒ, −13.66 → −16.27 in
+  ³Dᵒ). On 1s2p the rounding moves A by 6 × 10⁻⁷ only: that model's σ and bases are far less ill-conditioned.
+- Even without the top rung's c = 2 functions, the rounded σ gives 3.5 times the full A in ³Fᵒ (276 956 against
+  79 679). So the rounding is also a candidate cause of section 67's drift of ³Fᵒ's A₃,N T part with c ≤ 1 (−19.4,
+  −39.9, −61.9). It is not shown here; it needs the shared states.
+
+**5. What this changes in section 67.** Every reading of section 67 that uses σ (items 3, 5 and 6: "sub", the A₃,N T
+parts, the subset test, in all three channels) was made with σ's singular parts rounded to 53 bits. Those readings,
+and the outputs `he_2p_sub_readings_output.txt` and `he_2p_sub_subset_trial_output.txt`, are superseded until a blind
+run makes them again with the fixed code. The direct form's readings ("dir", the G₃,N parts) use no closed form and do
+not change. Item 5's precision trials were wrong as tests of precision (corrected there). Of item 5's two alternatives,
+it was the second, σ wrong on those functions, by rounding rather than by formula, as the bound suggested. Item 6's
+"some formula is not consistent" is replaced by this (corrected there).
+
+**Next, for a blind run:** (1) redo section 67's readings with the fixed code: `python he_2p_sub.py read 2 5 10 40 160
+640 2560`, `read 3 …` with std5 and r2b, `readc2 3 Fo,Do …` and `he_2p_sub_subset_trial.py`. Then decide whether ³Fᵒ's
+A₃,N T part settles with c ≤ 1 and with c ≤ 2, and whether "sub" stays below "dir" there. (2) to (5) as in section 67's
+list (η and ζ in the even channels with their own (S1) to (S3), the fast build, R_N(k), appendix C's A₃ to D₃, trials,
+the rule). Route B of (C2) is a row-by-row check of σ that the even channels' sources can copy.
