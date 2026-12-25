@@ -4798,15 +4798,17 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - **⟨L²⟩ = 2** on any P state, so one term of P_L3 is exactly −k²/2.
     - **The source of P_L3's third ("W") term** in the three even channels, with an exact identity, derived by parts, that tests it. A pointwise check against SymPy covers what that identity cannot see.
   - Ran the identity's k = 0 form on the shared 2³P states (ω 3 to 6), as a guard for the coming rule.
+  - Computed the W term pointwise on the same states, from k = 0 to 10⁴, with the pole from the lower 2³S state taken out exactly, as run 36 did for the plain integrand. No integral over k.
 - Found:
   - **Equation 30 holds as printed.** The paper's weights (3k²/2)(4/3, 6/5, 1/5) follow exactly from its definition of P_L3. Run 46's code can use them as (9/50, 1/5, 3/10) k², divided by the state's norm.
   - **The W source passes every check.** The identity is exact on two model bases. Nine deliberately changed coefficients, a wrong weight and a wrong sign are all caught. The pointwise check agrees to 10⁻¹⁷² and catches three planted errors.
   - **On the shared 2³P states the k = 0 identity holds** to 10⁻⁹¹ or better. The remaining gap is the state's own error; in each channel it falls by 2 to 4 per ω step.
+  - **The W term's pointwise rows pass their checks.** With the pole taken out they equal plain solves to 10⁻⁷⁵ or better. The pole's strength read from both sides of the pole equals the computed one. The strength settles by a factor of about 3 per ω step.
   - Read the paper's formulas for the two leading large-k constants of P_L3 (G₃ and F₃); they give exact checks for the next step. The same search also printed the paper's published values of those two constants (the paper's, not the lead's). Section 0 records it: a later comparison of those two constants is not blind.
-  - Tests: the fast set passed (1 343 passed, 6 skipped, without the lead's test files; two shards, 5 and 6 minutes). The new `tests/test_w3c_ypp18_eq30.py` (21 tests) passed in full in 14 s.
+  - Tests: the fast set passed (1 343 passed, 6 skipped, without the lead's test files; two shards, 5 and 6 minutes). The new `tests/test_w3c_ypp18_eq30.py` (22 tests, 2 of them marked slow) passed in full in 19 s.
   - No new claim: no value was formed.
   - Corrected: the "Next" in W3c's task entry still listed the W source and equation 30's weights as needed; it now lists what remains.
   - My mistakes: the usual order slip (commits listed before the helper script). Near the end I printed the journal's last 200 bytes with `tail`, which W3c's rule forbids (run 39's slip); they were the end of my own run 49 entry.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: assemble P_L3(k) of 2³P from its three pieces, with the 2³S pole deflated. Compute G₃ and F₃ by the paper's formulas on the shared states and read the large-k rows against them. Then the remaining constants, trials, rule HE2P-E3, its rows and one application; P_L1 of 2³P (double pole) after that. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Next: put the T+ part on the shared states and assemble P_L3(k) of 2³P from its three pieces. Compute G₃ and F₃ by the paper's formulas on the shared states and read the large-k rows against them. Then the remaining constants, trials, rule HE2P-E3, its rows and one application; P_L1 of 2³P (double pole) after that. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress

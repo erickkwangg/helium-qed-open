@@ -5577,8 +5577,8 @@ section 2). Nothing is compared with W3 or with a published value.
 Groundwork for a rule HE2P-E3 (E_L3 of 2³P). Section 60 left, among others, three items: YPP18 equation `30`'s weights
 related to section 60's (1, 2/3, 3/5) by code, ⟨L²⟩ of the 2³P state, and the source of P_L3's W term in the even
 channels. All three are done here, exactly. Code: `ypp18_eq30.py` (SymPy, 66 identities, 3.4 s) and `he_2p_w.py` (exact
-rationals and arb); outputs `ypp18_eq30_output.txt`, `he_2p_w_output.txt`; test `tests/test_w3c_ypp18_eq30.py` (21 tests,
-about 14 s).
+rationals and arb); outputs `ypp18_eq30_output.txt`, `he_2p_w_output.txt`, `he_2p_w_pointwise_output.txt`; test
+`tests/test_w3c_ypp18_eq30.py` (22 tests, 2 of them slow; about 19 s in all, the fast ones 12 s).
 
 **Source.** YPP18's e-print, arXiv:1808.00806v3, downloaded again (sha256 as in section 1): `eq:PL3c` (source lines 306
 to 322), the normalization ⟨φ^i|φ^i⟩ = 1 (line 421, W3c's division by N = Σ_j ⟨Φ^j|Φ^j⟩), equation `30` with T^ijk,
@@ -5645,12 +5645,31 @@ per ω step; the sum does not fall steadily, because ³S and ³Dᵉ have opposit
 26.4235 at ω 6. For a rule HE2P-E3, the mixed sum is an exact guard of the W term's sources, weights and normalization
 (as −3 is for P(k), section 49), and the solve − mixed gap measures the state's error in the W term at k = 0.
 
+**(WK): ⟨W G(k) P⟩ pointwise, with the 2³S pole deflated** (`he_2p_w.WChannels`, `w_pointwise`; `he_2p_w.py pointwise
+3 4 5 6`, about 4 minutes; output `he_2p_w_pointwise_output.txt`). On `he_2p_pk.Channels`' bases and its deflation
+vector s (section 49): −W_S b_w^T M(k)^-1 b_v/N = A_w/(k0 − k) − W_S b_w,⊥^T y(k)/N, with A_w = W_S c_w c_v/N (the
+derivation is the same as for P(k), with c² replaced by c_w c_v; s^T b_⊥ = 0 for both sources). Checks, on every state:
+(a) the deflated form equals the plain solve at k = 0, 0.1, 1, 10, 10², 10³ and 10⁴ to 10⁻⁷⁵ or better; (b) A_w equals
+((k0 − k) × the plain ³S solve) averaged over k0 ∓ 10⁻¹², to all 15 printed digits; (c) the value at k = 0 equals (W0)'s
+sum of solve forms to 10⁻⁷⁵ or better; (d) −k⟨W G P⟩ approaches the basis's large-k limit Σ_L W_L b_w^T S^-1 b_v/N.
+
+| ω | A_w | ⟨W G P⟩(0) | −k⟨W G P⟩ at k = 10² | at 10³ | at 10⁴ | large-k limit |
+|---|---|---|---|---|---|---|
+| 3 | 0.577 525 207 | −66.077 347 | 10.044 536 | 10.087 246 | 10.091 503 | 10.091 976 |
+| 4 | 0.576 209 123 | −66.057 898 | 10.037 799 | 10.080 007 | 10.084 191 | 10.084 656 |
+| 5 | 0.575 816 863 | −66.060 187 | 10.036 027 | 10.078 063 | 10.082 215 | 10.082 675 |
+| 6 | 0.575 682 121 | −66.059 782 | 10.035 256 | 10.077 213 | 10.081 345 | 10.081 803 |
+
+A_w's steps, −1.32 × 10⁻³, −3.92 × 10⁻⁴, −1.35 × 10⁻⁴, shrink by 3.4 and 2.9. At k = 10⁴ the rows sit 4.6 to 4.7 × 10⁻⁴ below
+the limit on every state, and ten and a hundred times that at 10³ and 10², so the gap goes as c/k with c ≈ 4.7. These are rows of the W term only, at none of
+a rule's nodes; P_L3's W term is −(k²/5)⟨W G P⟩, so its pole part is −(k²/5)A_w/(k0 − k).
+
 **Also read: appendix C's first two constants** (lines 872 to 889): G₃ = (1/5)⟨p1^i(2δ^ij r² − r^i r^j)p2^j⟩ (r = r1 − r2;
 only the cross terms a ≠ b of the photon exponentials survive) and F₃ = ⟨E − V − 1/(5r)⟩. Both are expectation values on
 the state, so they give exact large-k checks of an assembled P_L3 of 2³P. The search that found them also printed Table 1's
 G₃ and F₃ rows (section 0), so a later comparison of these two constants with the printed ones is not blind to them.
 
 **Next, for a blind run, before rule HE2P-E3:** assemble P_L3(k) of 2³P pointwise from the three pieces (T+ in ³Pᵒ, ³Dᵒ,
-³Fᵒ with the weights above; −k/2 from ⟨L²⟩; the W term in the even channels, the 2³S pole deflated); compute G₃ and F₃ by
+³Fᵒ with the weights above, still to be put on the shared states; −k/2 from ⟨L²⟩; the W term of (WK)); compute G₃ and F₃ by
 appendix C's formulas on the shared states (G₃ needs a new matrix element, F₃ only the state's own V and 1/r) and read the
 large-k rows against them; then A₃ to D₃ of 2³P, trials, the rule, its rows and one application.
