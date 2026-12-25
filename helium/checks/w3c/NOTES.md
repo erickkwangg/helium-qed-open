@@ -7130,7 +7130,21 @@ one job), the even ones 2.4 to 8.9 min per channel, most of it the solves at 384
 are affordable here, if R_N(k) reuses one factorization per k or an eigen-decomposition (he_2p_fastmat's `solve_timing`
 compared three ways for P_L2).
 
+**10. After the second push: the odd channels on r2b at ω 6** (`readch 6 L 5 10 20 40 80 160 320 640 1280 2560`, three
+jobs side by side with three others; 1 304, 652 and 1 295 functions; wall 7.1, 2.1 and 11.4 min, peak 4.4 GB; appended
+to `he_2p_sub_readings2_output.txt`, and the gap table remade). "sub" (estimates): ³Fᵒ 1.495 179 155, ³Dᵒ 0.924 174 388,
+³Pᵒ 0.567 077 096, so the denser ladder raises the three by 6.8 × 10⁻⁶, 5.4 × 10⁻⁶ and 3.0 × 10⁻⁶ over std5 (at ω 3:
+2.3, 1.3 and 2.0 × 10⁻⁵, section 67), and T by 1.52 × 10⁻⁵ to 2.986 430 639.
+- **T − T_split is then +6.9 × 10⁻⁷** (−1.45 × 10⁻⁵ on std5). So the T part's shortfall was its ladder's, as on the
+  exact 1s2p state (section 71 item 2), and on these bases T meets section 71's split to 7 × 10⁻⁷ (a reading; the split
+  is not derived).
+- With W on std5, T + W − F₃ = −4.0 × 10⁻⁵ at ω 6 (`he_2p_sub_gap_output.txt`): **what is left is the W part's**,
+  W − W_split = −4.1 × 10⁻⁵. Item 8's candidates narrow to the even channels (their ladder's density, as for T, or Φ)
+  and appendix C's F₃ itself; the even channels on r2b at ω 6 were started at the end of the run (below).
+- The A₃,N T parts grow in size with the density, as the ladder's reach does (section 69): ³Fᵒ −19.278, ³Dᵒ −13.693,
+  ³Pᵒ −8.231 (std5: −19.257, −13.672, −8.217).
+
 **Next, for a blind run, before rule HE2P-E3:** (1) R_N(k) on the steep bases, T and W parts together, with the ³Pᵒ own
 level (section 67 item 3) and the ³S 2³S pole handled (section 70's Next), and A₃,N with the top rung's reach, now with
-`he_2p_sub_fast`; (2) the open gap of item 8 (a trial of the odd channels on r2b at ω 6, and appendix C's −1/(5r) term on
-a model state); (3) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.
+`he_2p_sub_fast`; (2) the open gap of items 8 and 10, now in W only (the even channels on r2b at ω 6 and 7, and appendix C's
+−1/(5r) term on a model state); (3) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.

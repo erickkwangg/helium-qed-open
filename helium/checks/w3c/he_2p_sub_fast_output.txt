@@ -102,3 +102,23 @@ wall 530.88 s, max RSS 2398016 kB
 == python he_2p_sub_fast.py evenread 7 0 De 5 10 40 160 640 2560   (also appended to he_2p_sub_even_readings_output.txt)
   omega 7, steep ['5', '10', '40', '160', '640', '2560'], extra 0, De: 1274 functions; sub [-0.489526996076 +/- 8.01e-14], dir [-0.489522620304 +/- 2.26e-13], dir - sub [4.3758e-6 +/- 2.82e-11]; A3_N W part [-3.538270530 +/- 2.16e-10]; G3_N W part [1.587355412 +/- 5.60e-11]; by blocks: matrices 58.4 s, sources 129.9 s, {'r^-2': 13816, 'r2^-2': 9924, 'r1^-2': 4496} (519.7 s)
 wall 153.56, 141.18 and 534.52 s (S, Pe, De), max RSS 923312, 753360 and 3533296 kB
+(after the second push) omega 6 on the r2b ladder, also appended to he_2p_sub_readings2_output.txt:
+== python he_2p_sub_fast.py readch 6 Fo 5 10 20 40 80 160 320 640 1280 2560
+omega 6, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo, by blocks (he_2p_sub_fast; each channel printed when done)
+  Fo (1304 functions; matrices and b 124.3 s, sigma 40.1 s, 332535 singular entries of M, patterns {'r^-2': 9594, 'r2^-2': 7248}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49517915500 +/- 4.16e-12], direct (3/10) w y^T (H - E S) y / N = [1.49517917403 +/- 1.12e-13], difference [1.9026e-8 +/- 4.56e-14]; A3 T part -(3/10) w s^T S^-1 s / N = [-19.2781290356 +/- 4.83e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16889789726 +/- 2.56e-12]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+wall 425.24 s, max RSS 3727612 kB
+
+== python he_2p_sub_fast.py readch 6 Do 5 10 20 40 80 160 320 640 1280 2560
+omega 6, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Do, by blocks (he_2p_sub_fast; each channel printed when done)
+  Do (652 functions; matrices and b 57.3 s, sigma 24.1 s, 191604 singular entries of M, patterns {'r^-2': 9468, 'r2^-2': 5010}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924174388309 +/- 3.30e-13], direct (3/10) w y^T (H - E S) y / N = [0.924174756659 +/- 3.33e-13], difference [3.6835e-7 +/- 6.62e-13]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6928999073 +/- 3.34e-11]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199680713460 +/- 3.56e-13]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+wall 127.78 s, max RSS 1383496 kB
+
+== python he_2p_sub_fast.py readch 6 Po 5 10 20 40 80 160 320 640 1280 2560
+omega 6, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Po, by blocks (he_2p_sub_fast; each channel printed when done)
+  Po (1295 functions; matrices and b 111.4 s, sigma 41.2 s, 355832 singular entries of M, patterns {'r^-2': 15545, 'r2^-2': 9400}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567077095642 +/- 3.89e-14], direct (3/10) w y^T (H - E S) y / N = [0.567074522137 +/- 4.42e-13], difference [-2.5735e-6 +/- 4.53e-12]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.23118320755 +/- 1.53e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212704970589 +/- 1.43e-13]
+    own level: k_p = [7.18886e-9 +/- 8.76e-16], u^T b = [-1.46692e-5 +/- 4.93e-11], u^T sigma = [-1.23733e-10 +/- 4.66e-16], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-2.72606e-14 +/- 4.59e-20]; the reading without it [0.567077095642 +/- 1.18e-14]
+  (N_P 168; E = [-2.13316418358358 +/- 2.74e-15])
+wall 684.72 s, max RSS 4400624 kB
+
