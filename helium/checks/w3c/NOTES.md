@@ -1683,7 +1683,7 @@ the appended journal entry, `tail -n 22 JOURNAL.md | head -3`: the `tail` that t
 and 56). It printed three lines of W3c's own run 56 entry; the entry was then read by its heading's line number.
 `tools/agent_preflight.py` ran once, with both workflow variables unset and its output saved to `/tmp`; only its
 `run`, `task` and `role` lines were printed. After the first push: the ω 4 and 5 readings of section 70 item 4 (this
-run's own outputs) and the edits that added them to section 70, W3c's status and this run's journal entry, made by
+run's own outputs; after the second push also ω 4 with `extra` 1) and the edits that added them to section 70, W3c's status and this run's journal entry, made by
 scripts that changed only those texts (the task-file script printed only whether every other line was unchanged).
 
 **Decision for run 57.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56: nothing of the lead's was
@@ -6783,9 +6783,15 @@ k = 0 is far from that pole (k₀ ≈ 0.042). In ³Pᵉ and ³Dᵉ the W part is
   estimate, not a test of any published number.
 - A₃,N's W part without the ladder keeps moving with ω (Σ_L −0.378, −1.161, −1.899, −2.441 at ω 2 to 5), as the T part
   did without it (section 27): the ladder is needed for A₃, not for F₃.
+- **Larger even bases at ω 4** (`readings(4, (), …, extra=1)`, after the second push: the even bases of ω 5, 170, 90 and
+  190 functions, on ω 4's Φ): "sub" moves by −1.3 × 10⁻⁵ (³S, −0.046 555 759), +1.86 × 10⁻⁴ (³Pᵉ, −0.370 549 966) and
+  −1.16 × 10⁻⁴ (³Dᵉ, −0.489 674 249), Σ_L +5.6 × 10⁻⁵, so T + W − F₃ at ω 4 becomes −1.8 × 10⁻⁴. On the same bases, ω 4's Φ
+  → ω 5's moves Σ_L "sub" by −1.0 × 10⁻⁴, while appendix C's F₃ moves by −4 × 10⁻⁶. So the plateau follows Φ more than
+  appendix C's formula does. That formula rests on HΦ = EΦ, and the plateau's F₃ = −(3⟨X|A|X⟩ − 2⟨Y|A|v⟩)/(10N) differs
+  from it by terms in (H − E)Φ, so the gap may be Φ's; a reading, not tested here.
 
 **Next, for a blind run, before rule HE2P-E3** (section 69's list, (2) now done): the gap of item 4 (the even channels
-with `extra` and with std5 at ω 4 and 5, the odd ones on r2b, and ω 6); (3) σ, η and ζ by block products (section 67 item 4), since η and ζ
+with std5 at ω 4 and 5, the odd ones on r2b, ω 6, and the size of the (H − E)Φ terms on the shared states); (3) σ, η and ζ by block products (section 67 item 4), since η and ζ
 by this route take 2.5 to 10 minutes per channel at ω 2 and 3 with std5, and the rule's bases are larger; (4) R_N(k) on
 the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 item 3) and the ³S 2³S pole handled (its
 residue in the subtracted form is (uᵀη)(uᵀζ)/N times W_S/5, to be deflated as in `he_2p_pk.py` and taken by principal

@@ -480,16 +480,17 @@ def check_e6(L, omega_p=1, sets=(("3/5", "2"), ("1", "3/2")), prec=384):
 # ------------------------------------------------------------------------------------------------------------------
 # readings on the shared 2³P state (estimates)
 
-def readings(omega, steep=(), prec=384, channels=CHANNELS, verbose=True):
+def readings(omega, steep=(), prec=384, channels=CHANNELS, verbose=True, extra=0):
     """Per channel, the W parts (estimates): at k = 0 the subtracted form's plateau -R_W(0)/10,
     -(1/5) W_L eta^T (H - E S)^-1 zeta / N ("sub"), against the direct form's projection of F3's W part,
     (1/5) W_L yw^T (E S - H) yv / N with y = S^-1 b ("dir"); A3_N's W part (1/5) W_L eta^T S^-1 zeta / N ("A"); and the
     direct form's G3_N W part (1/5) W_L bw^T S^-1 bv / N ("G", section 63's large-k limit over 5). In ³S the 2³S level
-    lies below E, so H - E S is indefinite there; k = 0 is far from its pole (k0 about 0.042). Bases: chan_for."""
+    lies below E, so H - E S is indefinite there; k = 0 is far from its pole (k0 about 0.042). Bases: chan_for, with
+    `extra` more powers in each channel (run 57, after the first push)."""
     from states import STATE_SETUPS, solve_state
     st = solve_state("2^3P", omega, prec=prec)
     sets = STATE_SETUPS["2^3P"]["sets"]
-    chan = hc.chan_for(omega, sets, 0, steep=steep)
+    chan = hc.chan_for(omega, sets, extra, steep=steep)
     out = {}
     old = flint.ctx.prec
     flint.ctx.prec = prec
@@ -520,7 +521,8 @@ def readings(omega, steep=(), prec=384, channels=CHANNELS, verbose=True):
                           seconds=round(time.time() - t, 1))
             if verbose:
                 r = out[L]
-                print(f"  omega {omega}, steep {list(steep) or 'none'}, {L}: {r['n']} functions; sub {r['sub'].str(12)}, "
+                print(f"  omega {omega}, steep {list(steep) or 'none'}, extra {extra}, {L}: {r['n']} functions; "
+                      f"sub {r['sub'].str(12)}, "
                       f"dir {r['dir'].str(12)}, dir - sub {(r['dir'] - r['sub']).str(5)}; A3_N W part {r['A'].str(10)};"
                       f" G3_N W part {r['G'].str(10)}; singular monomials {counts} {r['patterns']} ({r['seconds']} s)",
                       flush=True)
