@@ -6880,6 +6880,11 @@ tested here).
   exact on any basis. −1 = (1/5)⟨V₀⟩.
 - **Per channel the T parts approach 59/30, 14/15 and 3/5** (³Fᵒ, ³Dᵒ, ³Pᵒ; sum 7/2; a guess from the digits): on r2b
   at ω 4 they lie 2.2 × 10⁻⁶, 2.3 × 10⁻⁸ and 4.6 × 10⁻⁵ below, so ³Pᵒ converges slowest; std5 to r2b adds 2.4 × 10⁻⁵ to T.
+- **After the second push: ³Pᵒ alone at ω 5 and 6** (std5; 624 and 810 functions, 81 and 125 s; appended to
+  `he_2p_sub_gap_output.txt`): 0.599 971 790 and 0.599 983 016. So ³Pᵒ's shortfall from 3/5 is 1.89 × 10⁻³, 1.05 × 10⁻⁴,
+  5.0 × 10⁻⁵, 2.8 × 10⁻⁵ and 1.7 × 10⁻⁵ over ω 2 to 6, halving per step from ω 3 on (slow). With each channel's largest
+  basis (³Fᵒ and ³Dᵒ on r2b at ω 4, ³Pᵒ on std5 at ω 6) T + W − 5/2 = −1.9 × 10⁻⁵. Helium's T − T_split at ω 6
+  (−1.45 × 10⁻⁵, item 4) is of the same size, so its ³Pᵒ channel may hold it too (a reading).
 - **T grows toward 7/2 from below**, as a lower bound must (H₀ − E₀ ≥ 0 on the complement in every odd channel). So on an
   exact P state the subtracted form's plateau tends to appendix C's F₃: a test of the P-state weights w_L and W_L, of σ,
   η and ζ, and of the formula (at λ 0), all together, on a state where HΦ = EΦ holds exactly.

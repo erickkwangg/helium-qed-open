@@ -111,3 +111,8 @@ Readings against the split (T - T_split per T basis; W - W_split per W basis):
   1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560 (others 1, 2), Do: 310 functions; plateau part [0.933333310432 +/- 4.00e-13]; exact levels 0, |u^T source| - (20.2 s)
   1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560 (others 1, 2), Po: 648 functions; plateau part [0.599954052198 +/- 3.04e-13]; exact levels 1, |u^T source| 0 (92.2 s)
   1s2p, omega 4, steep 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560: channels Fo, Do, Po only: their sum [3.49995184462 +/- 4.07e-12]
+== (after the second push) plateau_1s2p(5, std5, channels=('Po',)) and plateau_1s2p(6, std5, channels=('Po',)), two jobs side by side
+  1s2p, omega 5, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Po: 624 functions; plateau part [0.599971790459 +/- 1.79e-13]; exact levels 1, |u^T source| 0 (81.4 s)
+  1s2p, omega 5, steep 5, 10, 40, 160, 640, 2560: channels Po only: their sum [0.599971790459 +/- 1.79e-13]
+  1s2p, omega 6, steep 5, 10, 40, 160, 640, 2560 (others 1, 2), Po: 810 functions; plateau part [0.599983015962 +/- 2.17e-13]; exact levels 1, |u^T source| 0 (125.1 s)
+  1s2p, omega 6, steep 5, 10, 40, 160, 640, 2560: channels Po only: their sum [0.599983015962 +/- 2.17e-13]
