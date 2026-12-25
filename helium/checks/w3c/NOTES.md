@@ -1639,6 +1639,57 @@ of the lead's, so later runs may read it. **Lessons:** run `tools/agent_prefligh
 `GITHUB_STEP_SUMMARY` unset, as runs 54 and 55 did (`env -u GITHUB_OUTPUT -u GITHUB_STEP_SUMMARY`); and never `tail`
 the journal: list its headings first.
 
+### Run 57 (2026-12-25, start 13:04 UTC): the slip of runs 5 to 56, and a guessed line range of the task file (run 3's slip) whose output the tool cut to a preview that held none of the lead's lines
+
+Run 57 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 56. It printed only
+   W3c's own record: the commits of W3c's runs 53 to 56 and the log lines of runs 53 to 56 (the session's start-up
+   context listed the last five commits, run 56's and its log line), and a clean tree.
+2. `ls -la` of the repository's root and `wc -l` of seven root files and the task file; then PREREGISTRATION.md,
+   README.md, DEVIATIONS.md and POLICIES.md in full (allowed).
+3. `grep -n "^## \|^### " helium/TASKS.md | head -100`: the task file's headings only (a wider pattern than the rule's
+   `'^### '`, like run 44's `"^#"`).
+4. `sed -n 857,880p helium/TASKS.md && echo ---------- && sed -n 1177,1240p helium/TASKS.md`: a line range with a guessed
+   last line, run 3's slip. The first range runs from the heading of "The mα⁷ workstreams W3, W5 and W4" through G2's
+   entry into the first five lines of W3's entry (lines 876 to 880); the second covers W3c's entry, W3b's (lines 1185
+   to 1196) and those of W5, W5c, W4, W4c and the start of RV5's. **The output was too long for the tool**: it showed a
+   2 KB preview and saved the whole output to a file outside the repository, which this run did not open. The preview
+   held only the start of the first range: the section's heading and introduction (the registered order of W3, W5 and
+   W4, the budget caps, and the conventions "Pass 1", "Order inside a task", "Confirmatory status" and "Compute"; owner
+   text with no number), ending inside line 866. Afterwards the byte counts of lines 857 to 870 were printed, without
+   their text, to confirm this: lines 857 to 866 alone hold 2 476 bytes, and G2's heading is line 869, W3's line 876.
+   So no line of G2's, W3's or W3b's entry was seen. The harness may keep the whole output in the session log.
+5. `awk 'NR>=1177 && NR<=1184' helium/TASKS.md | cut -c1-3000`: W3c's own entry by line range, each line cut to 3 000
+   characters, before `print_entry.py` (the letter of run 4's rule); W3c's own text only.
+
+Then `python3 helium/checks/w3c/print_entry.py W3c` saved to `/tmp`, read by line and character range: each line's
+length and first 80 characters, and the notes line in full in folds of 4 000 characters. From there on the rule was
+kept. Also seen, all allowed: the names in W3c's folder, this file's size and its headings of sections 0 to 69,
+sections 27, 63, 66, 67, 68 and 69 by line range and section 0's last 52 lines; W3c's own code (`he_2p_sub.py` lines 1
+to 330, `he_2p_sub_c2.py` lines 1 to 157, `he_2p_w.py` lines 1 to 120, `he_2p_channels.py` lines 1 to 360 in parts,
+`he_pl3_sub.py` lines 1 to 200, `he_2p_pk.py` lines 30 to 100, `grep`s of the definitions in `he_2p_sub_c2.py`,
+`he_2p_fastmat.py` and `he_2p_pk.py`, line counts of eleven modules); R3c's code, written before W3 started (the names
+in its folder, `po.py` lines 1 to 150, `pe.py` lines 1 to 40 and 86 to 175, `de.py` lines 1 to 160 in parts, a `grep`
+of these three files' definitions); `helium/wavefunctions/solver.py` and `pstate.py` (`grep -A` of `hylleraas_set`,
+`Primitive` and `pstate_set`) and `states.STATE_SETUPS["2^3P"]`; `requirements.in`, the head of
+`tools/test_shards.py` and of `tests/test_w3c_2p_sub.py`; the journal's last eight headings (cut to 120 characters)
+and W3c's own run 56 entry by line range; `date` and `ps` of this run's jobs; this run's own outputs in `/tmp`.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its
+line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`, and the saved output of command 4. The fast tests were run with
+`--ignore-glob='tests/test_w3_*'`, and only their progress lines and summary were printed. Late in the run, to check
+the appended journal entry, `tail -n 22 JOURNAL.md | head -3`: the `tail` that the rule forbids (runs 34, 36, 39, 50
+and 56). It printed three lines of W3c's own run 56 entry; the entry was then read by its heading's line number.
+`tools/agent_preflight.py` ran once, with both workflow variables unset and its output saved to `/tmp`; only its
+`run`, `task` and `role` lines were printed.
+
+**Decision for run 57.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56: nothing of the lead's was
+seen. It coded and checked the subtracted form's W-term sources η and ζ in the even channels and took first readings of
+their parts on the shared 2³P states (section 70). **For later W3c runs:** do not read run 57's transcript, which may
+hold command 4's saved output (lines of W3's and W3b's entries). **Lessons** (run 3's, again): never print a line range
+of the task file whose ends were not read from `print_entry.py`'s own output; `print_entry.py` first; and check the journal's end by its headings, never `tail`.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -6606,3 +6657,115 @@ as in section 68's (C2); (3) σ, η and ζ by block products (section 67 item 4)
 minutes per channel at ω 2 to 4, and the rule's bases are larger; (4) R_N(k) on the steep bases, the plateau against
 appendix C's F₃, and A₃,N, with the top rung's reach read by the 1/κ_top law above; (5) appendix C's A₃ to D₃ for 2³P;
 trials; then the rule, its rows and one application.
+
+## 70. Run 57: the subtracted form's W-term sources η and ζ in ³S, ³Pᵉ and ³Dᵉ for 2³P, checked exactly; first readings of the even channels' W parts at k = 0 and of A₃,N (blind; no integral over k, no QED number)
+
+Run 57 is blind to the lead (section 0). Code: new `he_2p_sub_even.py`. Outputs: `he_2p_sub_even_output.txt` (the
+checks) and `he_2p_sub_even_readings_output.txt` (the readings). Test: new `tests/test_w3c_2p_sub_even.py` (23 tests, 13
+of them slow; the 10 fast ones take 3 s). Every helium number below is on a finite basis and is an estimate; nothing was
+integrated over k. Up to three jobs ran side by side with the fast tests, on 2 cores.
+
+**1. What is computed.** Section 63's W term of P_L3 for 2³P is −(k²/5) Σ_L W_L ⟨Y_L|G_L|v_L⟩/N (Y = wΦ, v = ∇Φ;
+W_L = 1/3, 1/2, 1/4 in ³S, ³Pᵉ, ³Dᵉ). With k²⟨Y|G|v⟩ = −k⟨Y|v⟩ − ⟨Y|A|v⟩ + ⟨AY|G|Av⟩ (A = E − H, G = (A − k)⁻¹), its
+part of R(k)/10 is
+
+    R_W(k)/10 = −(1/5) Σ_L W_L ⟨A Y_L|G_L|A v_L⟩/N = (1/5) Σ_L W_L η_Lᵀ (H_L − (E − k) S_L)⁻¹ ζ_L / N,
+
+with η_n = ⟨F_n|A|Y⟩ = E b_w,n − ⟨HF_n|Y⟩ and ζ_n = ⟨F_n|A|v⟩ = E b_v,n − ⟨HF_n|v⟩, as for 2³S's ³Pᵒ channel (section
+27). Route, as σ's (section 67 item 1): H acts on the regular channel function, by R3c's `po.k0_action` in ³S (Hφ = K₀φ),
+`pe.K_action` in ³Pᵉ (H[(r₁ × r₂)f] = (r₁ × r₂)Kf) and `de.couplings` in ³Dᵉ; R3c wrote the last two for λ = 1, so λ
+enters as (λ − 1)f/r on their diagonal. Pairings: ∫ bra ket in ³S, ∫ |r₁ × r₂|² bra ket in ³Pᵉ (`pe.W`),
+Σ ∫ C_(c,c′) bra_c ket_c′ in ³Dᵉ (`de.CONTRACTIONS`); the kets are `he_2p_w.w_sources` and `he_2p_channels`' velocity
+sources. Integrals by `he_2p_sub.Integrator` (exact for i, j, k ≥ −1; r₂⁻², r₁⁻² by exchange, and r⁻² in closed form at
+200 digits), every singular part doubled inside `mp.workdps` (run 55's fix). Only three patterns occur, on every basis
+of this run: r⁻² (the W source's q = φ_r/r against the bra's 1/r), and r₂⁻² and r₁⁻² (the velocity source's φ_2/r₂ and
+φ~_1/r₁ against the bra's 1/r_a).
+
+**2. Checks** (exact rationals unless said; model bases: `he_2p_channels`' bases on (3/5, 2) and (1, 3/2) at ω 1, ³S at
+ω 3, against 8 P-state primitives at ω 1; the differences in the table are arb radii, balls that contain 0):
+
+| check | ³S | ³Pᵉ | ³Dᵉ |
+|---|---|---|---|
+| (E1) the identity in place of H gives b_w, b_vel, b_len | equal | equal | equal |
+| (E2) a basis function F_l in place of the source gives the exact H[n, l], λ 1 and 0 | equal | equal | equal |
+| (E3) 1s2p, λ 0: cᵀζ = ⟨v\|v⟩ | 0.813 557 384 545 on both sides, difference 1.5 × 10⁻¹¹⁵ | 2.468 221 307 727, 4.8 × 10⁻¹¹⁵ | 7.105 928 974 242, 8.8 × 10⁻¹¹⁵ |
+| (E3) 1s2p, λ 0: cᵀη = ⟨v\|Y⟩ | 0.544 016 410 100, 4.4 × 10⁻¹¹⁴ | 2.540 491 794 950, 5.8 × 10⁻¹¹⁵ | 21.531 694 016 834, 2.6 × 10⁻¹¹⁴ |
+| (E4) ζ row by row, 1s2p plus std5 steep functions (c ≤ 1) | 110 rows, each within 4.1 × 10⁻¹¹⁵ | 104 rows, 3.3 × 10⁻¹¹⁵ | 304 rows, 3.9 × 10⁻¹¹⁴ |
+| (E5) closed forms against 80-digit quadrature (r⁻², r₁⁻², r₂⁻²) | 2.9 × 10⁻⁸¹ relative or better | 8.4 × 10⁻⁸¹ | 8.4 × 10⁻⁸¹ |
+| (E6) [H, R] = −∇ on an interacting model, K = Y | −8 277.721 192 961 70 on both sides, difference 2.5 × 10⁻¹¹⁰ | −3.840 725 340 448, 8.6 × 10⁻¹¹² | 66 023.006 354 859 6, 1.7 × 10⁻¹⁰⁹ |
+| (E6), K = v | 31.880 236 764 925, 2.7 × 10⁻¹¹² | −54.453 824 373 614, 3.1 × 10⁻¹¹² | 680.497 754 208 429, 3.1 × 10⁻¹¹¹ |
+
+- (E3): on the non-interacting 1s2p state (λ 0, E₀ = −5/2), ∇ = −[H₀, R] makes v = (E₀ − H₀)L, L = R ⊗ Φ₀, which the
+  basis holds (c = S⁻¹l; `he_2p_channels.main`'s (I3) bases plus ω 1 on (3/5, 2)). So cᵀζ = ⟨(E₀ − H₀)L|v⟩ = ⟨v|v⟩ and
+  cᵀη = ⟨v|Y⟩; the right sides pair v's first half with v and with Y, with no H. ζ and ⟨v|v⟩ carry r₁⁻² and r₂⁻²
+  integrals (49 and 3 singular monomials in ³S); η and ⟨v|Y⟩ none.
+- (E4), as section 68's (C2): route A is ζ above; route B is ⟨(H₀ − E₀)F_n|(H₀ − E₀)L⟩, the couplings on both sides and
+  no source table; the steep functions are `chan_for`'s (κ 5 to 2 560 on (κ, 3/5) and (κ, 2)); rows with a singular part:
+  109 of 110, 104 of 104, 276 of 304.
+- (E6): with L = R ⊗ Φ = Σ c_n F_n in `chan_for`'s basis (it holds the length functions), Σ_n c_n ⟨HF_n|K⟩ =
+  ⟨R ⊗ HΦ|K⟩ − ⟨v|K⟩ for K = Y and K = v, for any P state Φ and the full H (λ 1). The left side is this module's route;
+  the right side pairs P-state functions with each other (H(x₁φ) = x₁a + x₂b by po.py's identity (2), then R ⊗ as in the
+  length sources: ³S (r₁² + d)a + (d + r₂²)b, ³Pᵉ (b − a), ³Dᵉ kinds 1, 2, 3 as 2a, 2b, a + b). Model state: ω 1 on
+  the two pairs (c ≤ 1, so q ≠ 0 and η meets r⁻²), 8 primitives with fixed rational coefficients. Singular monomials,
+  left and right: 816 and 184 (³S, K = Y), 1 208 and 512 (³S, K = v), 208 and 208, 368 and 512 (³Pᵉ), 388 and 204, 640
+  and 672 (³Dᵉ).
+- Planted errors caught (tests): an extra φ_1/r₁ in ³Pᵉ's K breaks (E2); the ³Dᵉ velocity source's s₃ doubled breaks
+  (E3); the ³Pᵉ bra at λ 1 instead of 0 breaks (E3) for both η and ζ; every singular part rounded to 53 bits (run 55's
+  bug, put back in `_arb` on purpose) breaks (E6) in ³Pᵉ.
+- What the checks do not see. On 1s2p, Y has no inverse power (q = 0 for c = 0), so (E3) and (E4) test ζ's singular
+  parts only. On 1s2p route B's ket (H₀ − E₀)L equals −v monomial by monomial, so (E4) meets the same singular integrals
+  as route A, with the opposite sign: it checks the velocity tables against the H action on every row, steep rows too,
+  but not the integrals' values or their combination. Those are tested by (E3) (other monomials: v against v), (E5)
+  (values) and (E6) (combination, on an interacting state, other monomials), (E3) and (E6) only on the rows of L's
+  functions. Section 63's (IW) and (WP) remain the tests of the W table itself; here (E1) ties the new pairing to it.
+
+**3. Readings on the shared 2³P states** (`python he_2p_sub_even.py read OMEGA [KAPPA ...]`, on `he_2p_channels.chan_for`'s
+even bases; std5 = 5, 10, 40, 160, 640, 2 560 as in section 69; estimates). Per channel: at k = 0 the subtracted form's
+W part of the plateau, −R_W(0)/10 = −(1/5)W_L ηᵀ(H − ES)⁻¹ζ/N ("sub"), against the direct form's projection of F₃'s W
+part, (1/5)W_L y_wᵀ(ES − H)y_v/N with y = S⁻¹b ("dir"); A₃,N's W part (1/5)W_L ηᵀS⁻¹ζ/N; and G₃,N's W part
+(1/5)W_L b_wᵀS⁻¹b_v/N. In ³S the 2³S level lies below E, so H − ES is indefinite there and neither form is a bound;
+k = 0 is far from that pole (k₀ ≈ 0.042). In ³Pᵉ and ³Dᵉ the W part is a mixed form, not a norm, so no bound either.
+
+| ω | ladder | channel | functions | sub | dir − sub | A₃,N W part | G₃,N W part | time (s) |
+|---|---|---|---|---|---|---|---|---|
+| 2 | none | ³S | 48 | −0.041 198 680 | −0.004 563 | −0.269 16 | 0.158 772 | 47 |
+| 2 | none | ³Pᵉ | 17 | −0.362 388 502 | −0.027 238 | +0.138 61 | 0.269 210 | 38 |
+| 2 | none | ³Dᵉ | 33 | −0.486 947 586 | −0.036 883 | −0.247 38 | 1.586 955 | 34 |
+| 3 | none | ³S | 78 | −0.047 694 886 | −0.002 171 | −0.288 25 | 0.159 174 | 85 |
+| 3 | none | ³Pᵉ | 33 | −0.370 378 606 | −0.013 690 | −0.152 70 | 0.270 424 | 91 |
+| 3 | none | ³Dᵉ | 67 | −0.492 098 917 | −0.019 562 | −0.720 01 | 1.588 797 | 90 |
+| 2 | std5 | ³S | 96 | −0.041 201 069 | −0.000 410 | −0.729 59 | 0.158 760 | 148 |
+| 2 | std5 | ³Pᵉ | 65 | −0.362 271 459 | −0.000 607 | −2.052 93 | 0.269 191 | 159 |
+| 2 | std5 | ³Dᵉ | 177 | −0.487 239 158 | +0.006 526 | −3.579 07 | 1.586 850 | 267 |
+| 3 | std5 | ³S | 174 | −0.047 688 051 | −0.000 137 | −0.744 53 | 0.159 173 | 202 |
+| 3 | std5 | ³Pᵉ | 129 | −0.370 726 575 | −0.000 391 | −1.889 93 | 0.270 446 | 235 |
+| 3 | std5 | ³Dᵉ | 355 | −0.491 857 239 | −0.000 242 | −3.487 46 | 1.588 794 | 599 |
+
+- **Two end-to-end checks against section 64** (`he_2p_pl3`'s direct form, another code path): without steep functions,
+  5 × Σ_L of the G₃,N W parts is 10.074 682 (ω 2) and 10.091 976 (ω 3), section 64's ⟨W·P⟩_N to every printed digit; and
+  Σ_L "dir" here plus section 67's T "dir" parts gives F₃,N = 2.577 235 − 0.959 219 = 1.618 016 (ω 2) and
+  2.732 802 − 0.945 595 = 1.787 207 (ω 3), section 64's 1.618 02 and 1.787 21. So the even bases, the sources, the
+  weights and N are the ones the direct form used.
+- **With the steep ladder the two forms meet at k = 0**, as in the odd channels (section 67 item 3): |dir − sub| falls from
+  0.0046, 0.027 and 0.037 (ω 2, none) to 4.1 × 10⁻⁴, 6.1 × 10⁻⁴ and 6.5 × 10⁻³ (ω 2, std5), and to 1.4 × 10⁻⁴, 3.9 × 10⁻⁴
+  and 2.4 × 10⁻⁴ at ω 3 std5. **"sub" barely moves with the ladder** (ω 2: by −2.4 × 10⁻⁶, +1.2 × 10⁻⁴ and −2.9 × 10⁻⁴;
+  ω 3: +6.8 × 10⁻⁶, −3.5 × 10⁻⁴ and +2.4 × 10⁻⁴), while "dir" moves by up to 0.043 (³Dᵉ, ω 2). As for the T part, the
+  subtracted form is the one that settles in the ladder.
+- **A₃,N's W part needs the ladder**: Σ_L −0.378 → −6.362 (ω 2) and −1.161 → −6.122 (ω 3), none → std5. For 2³S its W part
+  went from −3.14 to −6.60 with the ladder (section 27). With std5 it moves by +0.24 from ω 2 to 3 (³S −0.015, ³Pᵉ +0.163,
+  ³Dᵉ +0.092); it is a mixed form, so it may move either way. G₃,N's W part hardly needs the ladder (it moves by 10⁻⁶ to 10⁻⁴).
+- **T + W at k = 0 against appendix C's F₃ on the same Φ** (section 64; a check of the whole subtracted form, as section 27
+  made for 2³S, not a comparison with any published number): with section 69's T parts on std5, the plateau's value at
+  k = 0 is 2.980 893 − 0.890 712 = 2.090 182 at ω 2 (F₃ 2.080 002, difference +0.0102) and 2.986 208 − 0.910 272 =
+  2.075 936 at ω 3 (F₃ 2.079 860, difference −0.0039). The W part moves by −0.0196 from ω 2 to 3 (³S −0.0065, ³Pᵉ −0.0085,
+  ³Dᵉ −0.0046) and the T part by +0.0053, while F₃ moves by −1.4 × 10⁻⁴: the readings follow Φ, which at ω 2 and 3 is far
+  from HΦ = EΦ, on which appendix C's formula rests. For 2³S the two met to 3 × 10⁻⁵ at ω 5 and 6 with the ladder. ω 4
+  and 5 here would show whether the gap closes; not run (time).
+
+**Next, for a blind run, before rule HE2P-E3** (section 69's list, (2) now done): the even channels' readings at ω 4 and
+5 with std5, and T + W against appendix C's F₃ there; (3) σ, η and ζ by block products (section 67 item 4), since η and ζ
+by this route take 2.5 to 10 minutes per channel at ω 2 and 3 with std5, and the rule's bases are larger; (4) R_N(k) on
+the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 item 3) and the ³S 2³S pole handled (its
+residue in the subtracted form is (uᵀη)(uᵀζ)/N times W_S/5, to be deflated as in `he_2p_pk.py` and taken by principal
+value as for P_L2), the plateau P_N(k) − G₃k − R_N(k)/10 against appendix C's F₃, and A₃,N with the top rung's reach;
+(5) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.
