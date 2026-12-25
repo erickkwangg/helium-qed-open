@@ -5899,8 +5899,8 @@ the identities, which are exact or hold to the working precision (arb, 384 bits)
 electron's powers a ≤ 1, c ≤ 1, in ³Fᵒ (both kinds), ³Dᵒ (kind 1) and ³Pᵒ (R3c's po set); in ³Pᵒ also the order
 (o, κ) with b ≤ 1, c ≤ 1 (the vector on the other electron, as R3c's `lk_he` labels ending in x). The even channels
 get `chan_for`'s steep sets, those of rule HE2P-E2. The ladders all end at 2 560: std (10, 40, …; ratio 4), r2 (10, 20,
-…; ratio 2), half (ratio √2), and two added in this run, r2b (r2 with one more rung at 5) and std5 (std with one
-more rung at 5).
+…; ratio 2), half (ratio √2), and four added in this run, r2b (r2 with one more rung at 5), std5 (std with one
+more rung at 5), and r2c and r2d (r2b with a rung at 7/2 or at 7).
 
 **Guards, and what they do not test.** On every steep build, (T0), (IW) and (I2) hold to 10⁻⁹⁵ or better, and the
 ³Pᵒ deflation's check (a) to 10⁻⁸⁴. But these identities cannot see the steep functions' velocity or W sources.
@@ -5924,6 +5924,8 @@ steep rows were tested on their own:
 | 3 | half | 1708 | 1538 | 5.271264594 | 10.092065986 | 1.374 × 10⁻⁵ | +0.0263 | −28.3 | 1303.0 | 137325.5 |
 | 3 | std5 | 828 | 658 | 5.271280878 | 10.092066930 | 9.048 × 10⁻⁶ | −0.0030 | −33.5 | 821.8 | 90057.6 |
 | 3 | r2b | 1148 | 978 | 5.271283424 | 10.092067378 | 8.373 × 10⁻⁶ | −0.0031 | −34.1 | 754.3 | 83305.9 |
+| 3 | r2c | 1228 | 1058 | 5.271290092 | 10.092068730 | 6.643 × 10⁻⁶ | −0.0023 | −35.8 | 581.8 | 66012.1 |
+| 3 | r2d | 1228 | 1058 | 5.271287610 | 10.092068023 | 7.247 × 10⁻⁶ | −0.0027 | −35.2 | 641.7 | 72039.4 |
 | 4 | std | 1167 | 893 | 5.270924029 | 10.084624738 | 2.882 × 10⁻⁵ | +0.0290 | −9.3 | 2869.3 | 288889.9 |
 | 4 | r2 | 1647 | 1373 | 5.270996027 | 10.084623706 | 7.014 × 10⁻⁶ | +0.0203 | −31.3 | 670.0 | 70431.0 |
 | 4 | r2b | 1767 | 1493 | 5.271016377 | 10.084623136 | 7.950 × 10⁻⁷ | −2.37 × 10⁻⁵ | −38.0 | 34.0 | 7892.0 |
@@ -5937,6 +5939,10 @@ Findings:
   half's 17. With std, the gap falls with ω: 1.49 × 10⁻³, 1.43 × 10⁻⁴, 2.88 × 10⁻⁵, 7.27 × 10⁻⁶ at ω 2 to 5 (at ω 5
   that is 107 times below run 51's 7.8 × 10⁻⁴); with r2 it is 7.0 × 10⁻⁶ at ω 4. With r2b at ω 4 it is 7.95 × 10⁻⁷: nine times below r2 on the same state, and ten times below r2b at
   ω 3.
+- **A second rung near the bottom helps little.** At ω 3, a rung at 7/2 (r2c) or at 7 (r2d) on top of r2b lowers
+  G₃,N − G₃ from 8.4 × 10⁻⁶ to 6.6 or 7.2 × 10⁻⁶, while going from ω 3 to ω 4 on r2b lowers it tenfold. So the rung at
+  5 closes the ladder's bottom gap, and what remains falls with the state's size ω (these two ran last, after the
+  rest of this section was written).
 - **The odd (T) channels carry it.** Adding the rung at 5 to r2 at ω 3 raises the T channels' w_L bᵀS⁻¹b/N by
   2.7 × 10⁻⁵ (³Pᵒ), 5.2 × 10⁻⁵ (³Dᵒ) and 7.4 × 10⁻⁵ (³Fᵒ), which moves G₃,N by −4.6 × 10⁻⁵, and the even (W) channels'
   W_L b_wᵀS⁻¹b/N by 6 × 10⁻⁶ in all, which moves it by +1.3 × 10⁻⁶.
@@ -5961,6 +5967,6 @@ Findings:
 
 **Next, for a blind run, before rule HE2P-E3:** (1) the rung at 5 on ω 5 and 6 (r2b; ω 4 took 6 minutes to build and
 6 for the constants; at ω 6 the even channels alone needed about 9 GB with the half ladder in run 47, so plan the
-memory), and a second rung below 10 (say 3.5 or 7) to see whether the gap at the ladder's bottom is closed; (2) the per-channel parts against ω on those bases; (3) appendix C's
+memory); a second rung below 10 is not needed first (r2c, r2d); (2) the per-channel parts against ω on those bases; (3) appendix C's
 A₃ to D₃ for 2³P, trials, then the rule (³Pᵒ own level deflated and its pole part dropped; the 2³S pole of the W term by
 principal value, as for P_L2), its rows and one application.

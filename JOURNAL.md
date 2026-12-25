@@ -4844,7 +4844,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Checked the new functions exactly.** The usual exact identities cannot see their main source terms, so I tested those with a separate exact identity on a simple state.
 - Found:
   - **The steep functions close most of G₃'s gap.** At ω 3 it falls from 3.3 × 10⁻³ to 8 × 10⁻⁶ with the best ladder; at ω 5, from 7.8 × 10⁻⁴ to 7.3 × 10⁻⁶.
-  - **One extra rung matters most.** The ladders started at exponent 10, four times the wavefunction's largest (5/2). One more rung at 5 does more than a ladder three times denser: at ω 3, 6 rungs with it beat 17 without it (9.0 against 13.7 × 10⁻⁶). On ω 4 the same ladder takes the gap to 8 × 10⁻⁷, nine times lower than without the rung.
+  - **One extra rung matters most.** The ladders started at exponent 10, four times the wavefunction's largest (5/2). One more rung at 5 does more than a ladder three times denser: at ω 3, 6 rungs with it beat 17 without it (9.0 against 13.7 × 10⁻⁶). On ω 4 the same ladder takes the gap to 8 × 10⁻⁷, nine times lower than without the rung. A second rung near the bottom (at 3.5 or 7) helps little; what remains falls with the wavefunction's size.
   - **F₃'s overshoot came from the same gap.** Without the rung, the bases' F₃ came out above the paper's, by 0.43 down to 0.010 (ω 2 to 5). I first put that down to the wavefunction's own error. That was wrong: with the rung it lies 0.003 below at ω 3 and 0.00002 below at ω 4, approaching from below as it should.
   - **The integrand still shows the gap.** At photon energy k = 10⁴ it differs from the paper's large-k form by almost the whole gap times k². So the missing part sits at moderate photon energies, not beyond the ladder's top. The rule will need it closed further.
   - **The exact checks pass.** On every steep basis the three exact identities of earlier runs hold to 10⁻⁹⁵ or better. The new source terms satisfy the separate identity exactly, row by row, and a planted error in one of them is caught.
@@ -4852,5 +4852,5 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value was formed.
   - My mistakes: the usual order slip (commits listed before the helper script). My first test assumed the exact identities see every new function; its failure showed they do not, which led to the separate check above.
   - Nothing in any paper or file asked me to act outside the rules.
-- Next: the rung at 5 on the larger wavefunctions (ω 5, 6) and a second rung below 10, to close G₃'s gap further; then the other large-k constants (A₃ to D₃), trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Next: the rung at 5 on the larger wavefunctions (ω 5, 6), to close G₃'s gap further; then the other large-k constants (A₃ to D₃), trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
