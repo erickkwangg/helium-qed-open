@@ -1728,7 +1728,8 @@ count of `test_w3_` (0) were printed), and only their progress lines and summari
 After the first push: `tools/agent_preflight.py` once, with both workflow variables unset and its output saved to `/tmp`
 (only its `run`, `task` and `role` lines printed); the ω 7 readings of section 71 item 5 (this run's own outputs) and
 the edits that added them to section 71, W3c's status line and this run's journal entry, made by scripts that changed
-only those texts (the task-file script printed only whether every other line was unchanged).
+only those texts (the task-file script printed only whether every other line was unchanged); after the second push the
+³Pᵒ runs on 1s2p of section 71 item 2, added the same way.
 
 **Decision for run 58.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 and 57: nothing of the lead's
 was seen. It traced section 70's plateau gap (section 71). Its transcript holds no number of the lead's, so later runs may
