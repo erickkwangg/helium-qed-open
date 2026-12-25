@@ -1,0 +1,12 @@
+rule HE2P-E2: E_L2 of helium 2³P (an estimate; NOTES.md section 59)
+  r2_w5    Q_pole -6.37296982576  Q0 319.787256815  Q12 428.54150797  T 10.290729  I2 752.246523617  (fit rms 0.137, E 99.9777, T_a 9.7698093, T_b 10.883588)
+  r2_w6    Q_pole -6.37423773721  Q0 319.901839566  Q12 426.391916949  T 10.58492  I2 750.504438511  (fit rms 0.0745, E 119.778, T_a 10.302006, T_b 10.91056)
+  r2_w7    Q_pole -6.37488275192  Q0 319.857489045  Q12 427.548869743  T 11.041837  I2 752.073313185  (fit rms 0.0455, E 135.107, T_a 10.869709, T_b 11.243068)
+  half_w6  Q_pole -6.37423773872  Q0 319.901839565  Q12 426.417774582  T 10.824198  I2 750.769573993  (fit rms 0.0467, E 130.099, T_a 10.647843, T_b 11.032797)
+  I2* = 752.338448666;  D6 -1.742, D7 1.569;  u terms: quad 1.0e-5, density 0.53, omega 3.31, tail 0.425, const 1.0e-5  [omega does not converge geometrically]
+  guards r2_w5: (c) solve 0.0002 -> True, (b) 2.8e-62 -> True, (c) mixed 7.6e-38 -> True, (a) 1.6e-80 -> True, (e) 7.7e-101 -> True
+  guards r2_w6: (c) solve 2.2e-5 -> True, (b) 2.8e-62 -> True, (c) mixed 9.9e-37 -> True, (a) 1.0e-75 -> True, (e) 4.0e-95 -> True
+  guards r2_w7: (c) solve 3.2e-5 -> True, (b) 2.8e-62 -> True, (c) mixed 2.2e-34 -> True, (a) 4.4e-71 -> True, (e) 2.5e-88 -> True
+  guards half_w6: (c) solve 2.2e-5 -> True, (b) 3.8e-62 -> True, (c) mixed 9.9e-37 -> True, (a) 1.1e-61 -> True, (e) 1.7e-81 -> True
+  guard g6: rms of the main fit 0.0467 -> True;  all guards pass: True
+  E_L2(2³P) = 319.3023546  u = 1.81  (alpha^7 m)
