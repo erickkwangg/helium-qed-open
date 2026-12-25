@@ -153,3 +153,17 @@ omega 6, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, bot
   Po (975 functions; matrices 455.1 s, sigma 759.7 s, 392370 singular monomials {'r^-2': 8425, 'r2^-2': 5180}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567075048853 +/- 1.11e-14], direct (3/10) w y^T (H - E S) y / N = [0.567272856909 +/- 2.86e-13], difference [0.00019781 +/- 1.95e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21632046042 +/- 2.76e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212705742190 +/- 2.98e-13]
     own level: k_p = [5.76626e-8 +/- 1.55e-15], u^T b = [-3.42917e-5 +/- 2.09e-11], u^T sigma = [-3.74551e-10 +/- 2.95e-16], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-2.99618e-14 +/- 4.38e-20]; the reading without it [0.567075048853 +/- 1.90e-14]
   (N_P 112; E = [-2.13316413310936 +/- 4.01e-15])
+# W3c run 59 (blind; NOTES.md section 72): omega 7 on std5 by he_2p_sub_fast.py (block products; its readings at omega 2 and 6 equal he_2p_sub's above to every printed digit), two jobs side by side with up to three others on 4 cores; 'matrices and b' and 'singular entries of M' are that module's labels
+== python he_2p_sub_fast.py readch 7 Fo 5 10 40 160 640 2560
+omega 7, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Fo, by blocks (he_2p_sub_fast; each channel printed when done)
+  Fo (1296 functions; matrices and b 90.4 s, sigma 49.8 s, 354384 singular entries of M, patterns {'r^-2': 7752, 'r2^-2': 5646}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [1.49517532381 +/- 4.18e-12], direct (3/10) w y^T (H - E S) y / N = [1.49527144954 +/- 2.27e-12], difference [9.6126e-5 +/- 2.77e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-19.2574876570 +/- 7.66e-13]; G3 T part -(3/10) w b^T S^-1 b / N = [-1.16889676690 +/- 4.15e-12]
+  (N_P 240; E = [-2.13316418939391 +/- 8.43e-17])
+wall 414.87 s, max RSS 3502304 kB
+
+== python he_2p_sub_fast.py readch 7 Do,Po 5 10 40 160 640 2560
+omega 7, steep 5, 10, 40, 160, 640, 2560, steep c <= 1 in ³Fᵒ and ³Dᵒ, both orders False, channels Do, Po, by blocks (he_2p_sub_fast; each channel printed when done)
+  Do (648 functions; matrices and b 38.4 s, sigma 26.7 s, 204000 singular entries of M, patterns {'r^-2': 7674, 'r2^-2': 3985}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.924166876901 +/- 2.93e-13], direct (3/10) w y^T (H - E S) y / N = [0.924287705537 +/- 2.82e-13], difference [0.00012083 +/- 1.37e-9]; A3 T part -(3/10) w s^T S^-1 s / N = [-13.6729613720 +/- 8.06e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.199679362347 +/- 6.23e-14]
+  Po (1236 functions; matrices and b 87.0 s, sigma 43.6 s, 358836 singular entries of M, patterns {'r^-2': 12403, 'r2^-2': 7367}): k = 0, subtracted (3/10) w s^T (H - E S)^-1 s / N = [0.567075882557 +/- 8.06e-14], direct (3/10) w y^T (H - E S) y / N = [0.567218182069 +/- 3.71e-13], difference [0.00014230 +/- 4.89e-10]; A3 T part -(3/10) w s^T S^-1 s / N = [-8.21777613571 +/- 3.69e-12]; G3 T part -(3/10) w b^T S^-1 b / N = [-0.212704699621 +/- 4.39e-13]
+    own level: k_p = [1.38288e-9 +/- 1.99e-15], u^T b = [-5.32911e-6 +/- 2.95e-12], u^T sigma = [-5.65174e-11 +/- 4.60e-17], its part of the k = 0 reading -(3/10) w (u^T sigma)^2/(k_p N) = [-3.17974e-14 +/- 4.57e-20]; the reading without it [0.567075882557 +/- 4.90e-14]
+  (N_P 240; E = [-2.13316418939391 +/- 8.43e-17])
+wall 853.50 s, max RSS 4073688 kB

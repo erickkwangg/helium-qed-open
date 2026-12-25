@@ -44,6 +44,13 @@ Run:  python helium/checks/w3c/he_2p_sub_fast.py                       (the chec
                                                                          shared state's odd bases at OMEGA)
       python helium/checks/w3c/he_2p_sub_fast.py same PATH 'NEW HEADER' 'OLD HEADER'   (a block of readings in PATH
           against the block of he_2p_sub_readings2_output.txt with that header, field by field)
+      python helium/checks/w3c/he_2p_sub_fast.py even OMEGA CHANNEL[,CHANNEL] [KAPPA ...]   ((F4): eta's and zeta's parts
+          and b_w, b_vel against he_2p_sub_even's element route and he_2p_w's, he_2p_channels' builds, on the shared
+          state's even bases)
+      python helium/checks/w3c/he_2p_sub_fast.py evenread OMEGA EXTRA CHANNEL[,CHANNEL] [KAPPA ...]   (he_2p_sub_even's
+          readings by blocks)
+      python helium/checks/w3c/he_2p_sub_fast.py evensame PATH   (every even reading line in PATH against the same
+          key's line in he_2p_sub_even_readings_output.txt)
 """
 import os
 import sys
@@ -363,6 +370,130 @@ def matrices(channel, basis, Z=2, lam=1, integ=None):
 
 
 # ------------------------------------------------------------------------------------------------------------------
+# the even channels (he_2p_sub_even, run 57): eta = E b_w - <H F|Y> and zeta = E b_vel - <H F|v> in ³S, ³Pᵉ and ³Dᵉ
+
+EVEN_KET_KINDS = {"S": (0,), "Pe": (0,), "De": (1, 2, 3)}
+
+
+def even_rows(L, basis, Z=2, lam=1, act=True):
+    """[((alpha, beta), {c': P_n,c'})] with P_n,c' = sum_c weight(L, c, c') (bra term of kind c), from
+    he_2p_sub_even.bra and .weight (its pair_terms, regrouped)."""
+    import he_2p_sub_even as ev
+    out = []
+    for kn, phi in ev._items(L, basis):
+        polys = {}
+        for c, bmon, _ in ev.bra(L, kn, phi, Z, lam, act):
+            for c2 in EVEN_KET_KINDS[L]:
+                polys[c2] = lin((1, polys.get(c2, {})), (1, mul(ev.weight(L, c, c2), bmon)))
+        out.append(((phi.alpha, phi.beta), polys))
+    return out
+
+
+def even_sources(L, basis, p_basis, E, Z=2, lam=1, integ=None, prec=384, stats=None):
+    """(eta, zeta, b_w, b_vel): eta and zeta as arb_mat (he_2p_sub_even.eta_zeta), b_w and b_vel exact (the pairing
+    with the bra not acted on; he_2p_w.w_source_matrix and he_2p_channels.source_matrix, which checks_even compares)."""
+    import he_2p_sub_even as ev
+    integ = FastIntegrator() if integ is None else integ
+    rows1, rows0 = even_rows(L, basis, Z, lam, True), even_rows(L, basis, Z, lam, False)
+    res = []
+    for kind in ("w", "vel"):
+        cols = cols_of([ev.source(L, f, kind) for f in p_basis])
+        B, Bs = bilinear(rows0, cols, integ, prec)
+        if any(Bs[i, j] != 0 for i in range(Bs.nrows()) for j in range(Bs.ncols())):
+            raise ValueError("singular integrals in b")
+        Ex, Sg = bilinear(rows1, cols, integ, prec, stats)
+        old = flint.ctx.prec
+        flint.ctx.prec = prec
+        try:
+            res.append((flint.arb(E) * flint.arb_mat(2 * B) - 2 * (flint.arb_mat(Ex) + Sg), 2 * B, 2 * Ex, 2 * Sg))
+        finally:
+            flint.ctx.prec = old
+    (eta, bw, _, _), (zeta, bv, _, _) = res
+    return eta, zeta, bw, bv, res
+
+
+def compare_even(L, basis, p_basis, Z=2, lam=1, prec=384):
+    """(F4): eta's and zeta's <H F|source> parts against he_2p_sub_even.parts (exact parts equal, singular within
+    1e-100), b_w and b_vel against he_2p_w.w_source_matrix and he_2p_channels.source_matrix exactly."""
+    import he_2p_channels as hc
+    import he_2p_sub_even as ev
+    import he_2p_w as hw
+    io, inew = sub.Integrator(), FastIntegrator()
+    t = time.time()
+    _, _, bw, bv, res = even_sources(L, basis, p_basis, Q(-2), Z, lam, inew, prec)
+    t_new = time.time() - t
+    out = dict(t_new=t_new, b_w=bw == hw.w_source_matrix(L, basis, p_basis),
+               b_vel=bv == hc.source_matrix(L, basis, p_basis, "vel"))
+    t = time.time()
+    for (kind, (_, _, Ex, Sg)) in zip(("w", "vel"), res):
+        kets = [ev.source(L, f, kind) for f in p_basis]
+        parts = ev.parts(L, basis, kets, Z, lam, True, io)
+        same = all(parts[i][j][0] == Ex[i, j] for i in range(len(basis)) for j in range(len(p_basis)))
+        old = flint.ctx.prec
+        flint.ctx.prec = prec
+        try:
+            D = flint.arb_mat(len(basis), len(p_basis))
+            for i in range(len(basis)):
+                for j in range(len(p_basis)):
+                    D[i, j] = _arb_of_mpf(parts[i][j][1], sub.DPS) - Sg[i, j]
+            out[f"{kind}_same"] = same
+            out[f"{kind}_dmax"] = _max_abs(D)
+            out[f"{kind}_smax"] = _max_abs(Sg)
+        finally:
+            flint.ctx.prec = old
+    out["t_old"] = time.time() - t
+    out["rm2"] = rm2_check(io, inew)
+    out["patterns_old"], out["patterns_new"] = dict(io.patterns), dict(inew.patterns)
+    return out
+
+
+def even_readings(omega, steep=(), prec=384, channels=("S", "Pe", "De"), extra=0, show=None):
+    """he_2p_sub_even.readings with eta, zeta, b_w and b_vel by blocks (the same bases, state and formulas)."""
+    import he_2p_channels as hc
+    from states import STATE_SETUPS, solve_state
+    st = solve_state("2^3P", omega, prec=prec)
+    chan = hc.chan_for(omega, STATE_SETUPS["2^3P"]["sets"], extra, steep=steep)
+    out = {}
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        xa = flint.arb_mat([[v] for v in st.x])
+        N = 6 * st.s
+        E = st.energy
+        for L in channels:
+            t = time.time()
+            basis = chan[L]
+            H, S = hc.channel_matrices(L, basis)
+            t1 = time.time()
+            Ha, Sa = flint.arb_mat(H), flint.arb_mat(S)
+            integ = FastIntegrator()
+            eta, zeta, Bw, Bv, _ = even_sources(L, basis, st.basis, E, 2, 1, integ, prec)
+            t2 = time.time()
+            flint.ctx.prec = prec
+            et, ze = eta * xa, zeta * xa
+            bw, bv = flint.arb_mat(Bw) * xa, flint.arb_mat(Bv) * xa
+            M0 = Ha - E * Sa
+            w5 = flint.arb(hc.WEIGHTS[L]) / 5
+            subv = -w5 * (et.transpose() * M0.solve(ze))[0, 0] / N
+            yw, yv = Sa.solve(bw), Sa.solve(bv)
+            dirv = w5 * (yw.transpose() * (E * Sa - Ha) * yv)[0, 0] / N
+            A = w5 * (et.transpose() * Sa.solve(ze))[0, 0] / N
+            G = w5 * (bw.transpose() * yv)[0, 0] / N
+            out[L] = dict(n=len(basis), sub=subv, dir=dirv, A=A, G=G, patterns=dict(integ.patterns),
+                          t_mat=t1 - t, t_src=t2 - t1, seconds=time.time() - t)
+            if show is not None:
+                r = out[L]
+                print(f"  omega {omega}, steep {list(steep) or 'none'}, extra {extra}, {L}: {r['n']} functions; "
+                      f"sub {r['sub'].str(12)}, dir {r['dir'].str(12)}, dir - sub {(r['dir'] - r['sub']).str(5)}; "
+                      f"A3_N W part {r['A'].str(10)}; G3_N W part {r['G'].str(10)}; by blocks: matrices "
+                      f"{r['t_mat']:.1f} s, sources {r['t_src']:.1f} s, {r['patterns']} ({r['seconds']:.1f} s)",
+                      flush=True)
+    finally:
+        flint.ctx.prec = old
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
 # checks
 
 def _max_abs(M):
@@ -542,6 +673,10 @@ def print_channel(L, d):
 
 
 READINGS2 = os.path.join(HERE, "he_2p_sub_readings2_output.txt")
+
+
+def ladder(steep):
+    return {("5", "10", "40", "160", "640", "2560"): "std5", (): "none"}.get(tuple(steep), ",".join(steep))
 _FIELDS = (("sub0", r"subtracted \(3/10\) w s\^T \(H - E S\)\^-1 s / N = \[([^\]]+)\]"),
            ("dir0", r"direct \(3/10\) w y\^T \(H - E S\) y / N = \[([^\]]+)\]"),
            ("a3t", r"A3 T part -\(3/10\) w s\^T S\^-1 s / N = \[([^\]]+)\]"),
@@ -610,6 +745,59 @@ def as_parsed(r):
     return out
 
 
+EVEN_READINGS = os.path.join(HERE, "he_2p_sub_even_readings_output.txt")
+
+
+def parse_even(lines):
+    """{(omega, steep, extra, L): {'n', 'sub', 'dir', 'A', 'G'}} from even reading lines (he_2p_sub_even's format,
+    'extra' optional) as (mid, radius)."""
+    import re
+    pat = re.compile(r"^  omega (\d+), steep (none|\[.*?\]), (?:extra (\d+), )?(S|Pe|De): (\d+) functions; "
+                     r"sub \[([^\]]+)\], dir \[([^\]]+)\], .*?A3_N W part \[([^\]]+)\]; G3_N W part \[([^\]]+)\]")
+    out = {}
+    for line in lines:
+        m = pat.match(line)
+        if not m:
+            continue
+        steep = () if m.group(2) == "none" else tuple(re.findall(r"'([^']+)'", m.group(2)))
+        key = (int(m.group(1)), steep, int(m.group(3) or 0), m.group(4))
+        out[key] = dict(n=int(m.group(5)), sub=_ball(m.group(6)), dir=_ball(m.group(7)), A=_ball(m.group(8)),
+                        G=_ball(m.group(9)))
+    return out
+
+
+def compare_even_lines(new, old, slack=mp.mpf("2e-12")):
+    """[(key, {field: |new - old|}, agree)] over the keys both hold (agreement: within the radii + slack * max(1, |old|);
+    the same number of functions)."""
+    rows = []
+    for key in sorted(set(new) & set(old)):
+        a, b = new[key], old[key]
+        d, ok = {}, a["n"] == b["n"]
+        for f in ("sub", "dir", "A", "G"):
+            d[f] = abs(a[f][0] - b[f][0])
+            ok = ok and d[f] <= a[f][1] + b[f][1] + slack * max(1, abs(b[f][0]))
+        rows.append((key, d, ok))
+    return rows
+
+
+def print_even_case(omega, steep, channels):
+    """(F4) on the shared 2³P state's even bases (he_2p_channels.chan_for) at omega with these rungs."""
+    import he_2p_channels as hc
+    from states import STATE_SETUPS, solve_state
+    st = solve_state("2^3P", omega, prec=384)
+    chan = hc.chan_for(omega, STATE_SETUPS["2^3P"]["sets"], 0, steep=steep)
+    print(f"(F4) on the shared 2³P state at omega {omega}, even bases of he_2p_channels.chan_for with steep "
+          f"{', '.join(steep) or 'none'}:", flush=True)
+    for L in channels:
+        r = compare_even(L, chan[L], st.basis)
+        print(f"  {L} ({len(chan[L])} functions): W source: exact parts equal {r['w_same']}, singular max |difference| "
+              f"{r['w_dmax'].str(3)} (largest {r['w_smax'].str(3)}); velocity source: exact parts equal {r['vel_same']}, "
+              f"singular max |difference| {r['vel_dmax'].str(3)} (largest {r['vel_smax'].str(3)}); b_w {r['b_w']}, b_vel "
+              f"{r['b_vel']}; rm2_fast against rm2_exact on {r['rm2'][1]} values: max relative {mp.nstr(r['rm2'][0], 3)};"
+              f" element route {r['t_old']:.1f} s, blocks {r['t_new']:.1f} s; distinct singular integrals "
+              f"{r['patterns_old']} and {r['patterns_new']}", flush=True)
+
+
 def print_helium_case(omega, steep, channels):
     print(f"(F1), (F2) on the shared 2³P state at omega {omega}, odd bases of he_2p_t0.t_chan with steep "
           f"{', '.join(steep) or 'none'}:", flush=True)
@@ -635,6 +823,25 @@ def compare_block(new_header, old_header, new_path, old_path=READINGS2):
 
 
 def main(argv):
+    if argv and argv[0] == "even":
+        # even OMEGA CHANNEL[,CHANNEL] [KAPPA ...]: (F4) on the shared state's even bases
+        print_even_case(int(argv[1]), tuple(argv[3:]), tuple(argv[2].split(",")))
+        return
+    if argv and argv[0] == "evenread":
+        # evenread OMEGA EXTRA CHANNEL[,CHANNEL] [KAPPA ...]: he_2p_sub_even.readings by blocks
+        omega, extra, chans, steep = int(argv[1]), int(argv[2]), tuple(argv[3].split(",")), tuple(argv[4:])
+        even_readings(omega, steep, channels=chans, extra=extra, show=True)
+        return
+    if argv and argv[0] == "evensame":
+        # evensame NEW_PATH: every even reading line in NEW_PATH against he_2p_sub_even_readings_output.txt's
+        new = parse_even(open(argv[1], encoding="utf-8").read().split("\n"))
+        old = parse_even(open(EVEN_READINGS, encoding="utf-8").read().split("\n"))
+        rows = compare_even_lines(new, old)
+        for key, d, ok in rows:
+            print(f"  omega {key[0]}, steep {ladder(key[1])}, extra {key[2]}, {key[3]}: "
+                  + ", ".join(f"{f} |new - old| {mp.nstr(v, 3)}" for f, v in d.items()) + f"; agree {ok}", flush=True)
+        print(f"  {len(rows)} lines compared, all agree: {all(ok for _, _, ok in rows)}", flush=True)
+        return
     if argv and argv[0] == "same":
         # same NEW_PATH 'NEW HEADER' 'OLD HEADER': a block of this module's output against a stored he_2p_sub block
         compare_block(argv[2], argv[3], argv[1])

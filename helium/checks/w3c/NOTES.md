@@ -1736,6 +1736,54 @@ was seen. It traced section 70's plateau gap (section 71). Its transcript holds 
 read it. **Lessons:** start a background job with its own `cd` inside the job (`(cd DIR && job) &`), not as
 `cd DIR && (job) &`, which ran only the first of three jobs in the right folder; and the rule of run 4 stands.
 
+### Run 59 (2026-12-25, start 15:05 UTC): the slip of runs 5 to 58, nothing of the lead's seen
+
+Run 59 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 58. It printed only W3c's own record: the
+   commits of W3c's runs 55 to 58 and the log lines of runs 55 to 58 (the session's start-up context listed the last five
+   commits, run 58's and its log line), and the names in the repository's root.
+2. `wc -l` of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`, and
+   `grep -n "^## " JOURNAL.md | tail -15`: the journal's last 15 headings, all W3c's (runs 43 to 58).
+3. `sed -n 4819,4976p JOURNAL.md`, W3c's entries of runs 51 to 58 by line range (their headings were read first). The
+   output was too long for the tool: it showed a 2 KB preview (the start of run 51's entry) and saved the whole to a file
+   outside the repository, which holds only W3c's own entries and was not opened. Then `sed -n 4937,4976p JOURNAL.md`,
+   W3c's entries of runs 57 and 58.
+4. The names in `tools/`, `helium/` (among them the name of the lead's folder, not opened), `helium/checks/` and W3c's
+   folder (its first 100 names and their count).
+
+Then this file's line count and headings, its first 80 lines (section 0's run 1 and the start of run 2), a `grep` of
+this file for "helper" and "print_entry" and lines 770 to 780, a `find` for `print_entry.py`, its first 40 lines, and
+`print_entry.py W3c` saved to `/tmp`, read by line and character range: its first 3 000 characters (the heading and the
+status line's start), each line's length and first 200 characters, lines 5 to 7 in full, and the notes line's first
+6 000 and last 9 000 characters. From there on the rule was kept. Also seen, all allowed: this file's section 71, section
+0's run 58 record and its run headings 50 to 58, section 67's head and items 1, 3 and 4 with its Next, the item headings
+of sections 67 and 70, and this file's last 300 bytes; W3c's own code (`he_2p_sub.py` lines 1 to 340 and 448 to 623 and
+its definitions, `he_2p_fastmat.py` lines 1 to 70 and 89 to 192, `he_2p_odd.py` lines 60 to 232 and `tplus_po_source`,
+`he_2p_t0.py`'s `t_chan` and `TWEIGHTS`, `he_pl3_sub.py` lines 1 to 140, `he_2p_sub_gap.py` lines 20 to 51 and 111 to 195
+and a `grep` of its definitions, `grep`s of definitions in `he_2p_odd.py` and `he_2p_fastmat.py`, line counts of ten
+modules); R3c's `pe.py` (`_add`, `mono`, `d1`, `mul`, `lin`, the head of `K_action`) and `po.py` (a `grep` of three
+definitions); the shared `integrals.py` (`IntegralTable`); W3c's output `he_2p_sub_readings2_output.txt` (lines 1 to 24
+and 100 to 160, cut to 200 or 300 characters, and `grep`s of its headers and timing lines); the heads of
+`tools/test_shards.py` and `tests/test_w3c_2p_sub_gap.py` (lines 1 to 80); `nproc`, `free`, `date` and `ps` of this run's
+jobs; `git status --short` (this run's three new files), `git log --format=%h -1` and a path-filtered `git log`; this
+run's own outputs in `/tmp`. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run in two shards from
+`tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' word counts and their
+count of `test_w3_` (0) were printed), and only their progress lines and summaries were read. After the write-up:
+`tests/test_agent_tools.py` and `tests/test_w2_gate_summary.py` (fast set; counts only), and `tools/agent_preflight.py`
+once, **with the workflow's `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` set** (run 56's slip; run 56's rule says to unset
+them): it appended its key=value lines and its summary to this step's two workflow files, outside the repository, which
+were not opened or changed afterwards; its printout was saved to `/tmp` and only its `run`, `task` and `role` lines were
+printed (true, W3c, checker); then `echo` of the two variables' paths and a `grep` of `tools/agent_preflight.py` for them.
+
+**Decision for run 59.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54 and 56 to 58: nothing of the lead's
+was seen. It built σ, b and ³Pᵒ's H and S by block products and read the odd channels at ω 6 and 7 with them (section
+72). Its transcript holds no number of the lead's, so later runs may read it. The rule of run 4 stands, and run 56's:
+run the preflight with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (`env -u GITHUB_OUTPUT -u GITHUB_STEP_SUMMARY
+python3 tools/agent_preflight.py`).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -6948,3 +6996,141 @@ the few × 10⁻⁵ left in W are the bases'; (2) σ, η and ζ by block product
 item 4); (3) R_N(k) on the steep bases, T and W parts together, with the ³Pᵒ own level (section 67 item 3) and the ³S 2³S
 pole handled (section 70's Next), and A₃,N with the top rung's reach; (4) appendix C's A₃ to D₃ for 2³P; trials; then the
 rule, its rows and one application.
+
+## 72. Run 59: σ, b and ³Pᵒ's H and S by block products, and the r₂⁻² closed form's series tail summed directly: the odd channels' readings equal he_2p_sub's to every printed digit, σ 14 to 38 times faster (blind; no integral over k, no QED number)
+
+Run 59 is blind to the lead (section 0). Code: new `he_2p_sub_fast.py`. Output: new `he_2p_sub_fast_output.txt`. Test:
+new `tests/test_w3c_2p_sub_fast.py` (10 tests, 4 slow; 133 s in all, the 6 fast ones 11 s). Every helium number below
+is on a finite basis and is an estimate; nothing was integrated over k. Up to four jobs ran side by side on 4 cores.
+
+**1. Why** (section 67 item 4, section 71's Next (2)). At ω 6 with std5, `he_2p_sub` built σ in 651, 423 and 1 180 s
+(³Fᵒ, ³Dᵒ, ³Pᵒ), and R3c's `po.build_matrices` took 348 s more in ³Pᵒ (section 71). Rule HE2P-E3 needs ω 6 and 7 with a
+ladder, and more than one ladder.
+
+**2. Where the time went.** A profile of a first block build on ω 2 with std5 in ³Fᵒ (156 functions, 20 P primitives):
+68.9 s in all, of which 64.7 s in the singular integrals, 63.5 s in `he_pl3_sub.rm2_exact` (r₂⁻², 1 500 values) and
+59.9 s in 44 calls of mpmath's `nsum`: `_t2`'s branch for y = A/(A + B) < 1/2 sums the tail Σ_{m>p} yᵐ/m with Shanks
+extrapolation, about 1.4 s a call at 200 digits. Both routes evaluate the same distinct singular integrals (the counts
+per pattern agree, item 4), so the element route pays the same. Here the tail is summed term by term at 220 digits
+until a term falls below 10⁻²¹⁵ of the sum (y < 1/2, so the rest is below twice that): `_tail`, `t2_fast`, `rm2_fast`,
+used by `FastIntegrator` (he_2p_sub's `Integrator` with these for r₂⁻² and r₁⁻²). `he_pl3_sub` itself is unchanged. The
+same build then took 9.7 s, 2.1 s of it the one-time SymPy contraction setup.
+
+**3. How.** Every quantity is a pairing 2 Σ_c' ∫ P_n,c' Q_j,c' e^(−A r₁ − B r₂) (/π², summed over components) of a bra
+polynomial P_n,c' (row n, paired with the ket's kind c') and a ket polynomial Q_j,c'; the polynomials are he_2p_sub's own
+(`bra_basis` with `contractions` in ³Fᵒ and ³Dᵒ, `po_bra` with R1SQ, DOT, R2SQ in ³Pᵒ; kets from `tplus_source`,
+`tplus_po_source`, `ket_basis`, `po_ket_basis`). For the bras of one exponent pair and the kets' parts of one pair the
+block is Σ_c' U_c' M_c' X_c' with M[m, m'] = I_AB(m + m'): exact (IntegralTable) when every index is ≥ −1, else from the
+closed forms at 200 digits, entering through an arb product on the rows and columns of M that hold them. Only the grouping
+is new. σ = E b − ⟨HF|X⟩ (act on the bra), b with the bra not acted on; with a basis function as the ket the same engine
+gives S and H (H on the bra, equal to the ket form by Hermiticity on regular functions, which (F2) checks), so ³Pᵒ no
+longer needs `po.build_matrices`. ³Fᵒ and ³Dᵒ keep `he_2p_odd.fast_matrices`.
+
+**4. Checks** (`python he_2p_sub_fast.py`, `… helium 2 CHANNEL 5 10 40 160 640 2560`; the element route with
+he_2p_sub's own `Integrator`, so `nsum`, against the blocks with `FastIntegrator`):
+
+| case | channel | functions × P primitives | exact parts | singular parts, max diff. (largest part) | r₂⁻² values, max rel. diff. | b (vel, len), S, H | element route | blocks |
+|---|---|---|---|---|---|---|---|---|
+| model | ³Fᵒ | 26 × 8 | equal | 1.3 × 10⁻¹⁰⁸ (6.4 × 10³) | 276, 0 | equal (λ 1 and 0) | 28.3 s | 1.3 s |
+| model | ³Dᵒ | 13 × 8 | equal | 4.6 × 10⁻¹⁰⁹ (2.7 × 10³) | 138, 0 | equal (λ 1 and 0) | 28.7 s | 0.6 s |
+| model | ³Pᵒ | 24 × 8 | equal | 4.8 × 10⁻¹¹⁰ (6.4 × 10²) | 117, 0 | equal (λ 1 and 0) | 29.9 s | 0.5 s |
+| ω 2, std5 | ³Fᵒ | 156 × 20 | equal | 2.2 × 10⁻¹⁰⁶ (4.0 × 10⁵) | 1 500, 0 | equal (λ 1) | 50.4 s | 6.9 s |
+| ω 2, std5 | ³Dᵒ | 78 × 20 | equal | 9.0 × 10⁻¹⁰⁷ (1.5 × 10⁵) | 1 046, 0 | equal (λ 1) | 46.7 s | 3.7 s |
+| ω 2, std5 | ³Pᵒ | 201 × 20 | equal | 1.3 × 10⁻¹⁰⁶ (2.6 × 10⁵) | 1 596, 0 | equal (λ 1) | 139.2 s | 4.7 s |
+
+(Model bases: he_2p_sub's (S1)/(S2) bases, each with a steep pair (10, 3/5), and its `model_p_basis`. "Equal": exact
+rationals, entry by entry; b against `he_2p_odd.source_matrix` and `po_source_vector`, S and H against
+`he_2p_odd.fast_matrices` and R3c's `po.build_matrices` (written before W3 started). The distinct singular integrals
+per pattern are the same in both routes on every case. The r₂⁻² values agree bit for bit at 200 digits, among them the
+`nsum` branch's (44 of 1 500 in ³Fᵒ at ω 2); the tests also check `_tail` against the logarithm to 10⁻²⁰⁵ and `t2_fast`
+against `_t2` on that branch to 10⁻¹⁹⁵.) A first run of the model checks, with he_2p_sub's `Integrator` on both sides,
+also passed (blocks 44, 22 and 25 s: the `nsum` calls).
+
+**5. Readings by blocks against he_2p_sub's stored ones** (`readings`, the same bases and state as `he_2p_sub.readings`;
+compared field by field by script, `same`, with the stored blocks of `he_2p_sub_readings2_output.txt`: the k = 0
+"sub" and "dir", and the A₃,N and G₃,N T parts, 12 printed digits each):
+- ω 2 without steep functions (test, fast) and ω 2 with std5 (test, slow): every field equal within the printed radii.
+- **ω 6 with std5** (984, 492 and 975 functions; run 58's readings): every field of every channel equal to the 12
+  printed digits (|new − old| of the printed midpoints 0). Times by blocks: ³Fᵒ matrices and b 71.2 s, σ 46.4 s; ³Dᵒ
+  41.5 s and 27.0 s; ³Pᵒ 62.1 s and 31.0 s (with H and S); wall 6.1 and 6.4 min for the two jobs, the state, the
+  solves at 384 bits and the setup included, peak memory 2.1 and 2.5 GB. Run 58's element route: σ 651.5, 422.8 and
+  1 180.3 s, matrices 85.6, 66.0 and 347.7 s. So σ is 14, 16 and 38 times faster, and the arb solves now take about as
+  long as the builds.
+
+**6. ω 7 in the odd channels, by blocks** (`he_2p_sub_fast.py readch 7 Fo …` and `readch 7 Do,Po …`; std5; 1 296, 648 and
+1 236 functions on N_P 240; two jobs beside up to three others; wall 6.9 and 14.2 min, peak 3.5 and 4.1 GB; σ 49.8, 26.7
+and 43.6 s, matrices and b 90.4, 38.4 and 87.0 s, most of the rest the solves at 384 bits; appended to
+`he_2p_sub_readings2_output.txt`, so `he_2p_sub_gap.py`'s table holds them). Estimates:
+
+| ω | ³Fᵒ sub (dir) | ³Dᵒ sub (dir) | ³Pᵒ sub (dir) | T | A₃,N T parts ³Fᵒ, ³Dᵒ, ³Pᵒ |
+|---|---|---|---|---|---|
+| 6 | 1.495 172 403 (1.495 294 470) | 0.924 169 007 (0.924 326 407) | 0.567 074 078 (0.567 271 879) | 2.986 415 488 | −19.256 51, −13.671 91, −8.216 79 |
+| 7 | 1.495 175 324 (1.495 271 450) | 0.924 166 877 (0.924 287 706) | 0.567 075 883 (0.567 218 182) | 2.986 418 083 | −19.257 49, −13.672 96, −8.217 78 |
+
+- From ω 6 to 7 the T parts move by +2.9 × 10⁻⁶, −2.1 × 10⁻⁶ and +1.8 × 10⁻⁶ (T +2.6 × 10⁻⁶); "dir − sub" falls to
+  9.6 × 10⁻⁵, 1.2 × 10⁻⁴ and 1.4 × 10⁻⁴. ³Pᵒ's own level adds −3.2 × 10⁻¹⁴ at k = 0. The A₃,N T parts move by 1 × 10⁻³
+  or less (³Fᵒ over ω 2 to 7: −19.258, −19.236, −19.256, −19.254, −19.257, −19.257). The G₃,N T parts: −1.168 897,
+  −0.199 679, −0.212 705.
+- Against section 71's split, T − T_split = −1.18 × 10⁻⁵ at ω 7 (+2.0 × 10⁻⁶, −1.5 × 10⁻⁵, −1.45 × 10⁻⁵ at ω 4 to 6),
+  of the size of the 1s2p state's ³Pᵒ shortfall on these bases (section 71 item 2).
+
+**7. The even channels by the same engine** (`even_rows`, `even_sources`, `even_readings`; he_2p_sub_even's own `bra`,
+`weight` and `source`, regrouped; η = E b_w − ⟨HF|Y⟩, ζ = E b_vel − ⟨HF|v⟩). (F4), `python he_2p_sub_fast.py even 2
+S,Pe,De [5 10 40 160 640 2560]`, on the shared state's even bases (`he_2p_channels.chan_for`), the element route with
+he_2p_sub_even's `parts` and he_2p_sub's `Integrator`:
+
+| ladder | channel | functions | exact parts (Y, v) | singular parts, max diff. (Y; v) | b_w, b_vel | r₂⁻², r₁⁻² values | element route | blocks |
+|---|---|---|---|---|---|---|---|---|
+| none | ³S | 48 | equal, equal | 1.5 × 10⁻¹⁰⁹; 9.2 × 10⁻¹⁰⁹ | equal | 296, bit for bit | 60.2 s | 0.6 s |
+| none | ³Pᵉ | 17 | equal, equal | 6.0 × 10⁻¹¹⁰; 6.9 × 10⁻¹⁰⁹ | equal | 258, bit for bit | 53.9 s | 1.0 s |
+| none | ³Dᵉ | 33 | equal, equal | 5.5 × 10⁻¹⁰⁹; 2.2 × 10⁻¹⁰⁸ | equal | 313, bit for bit | 47.5 s | 1.0 s |
+| std5 | ³S | 96 | equal, equal | 1.5 × 10⁻¹⁰⁹; 9.2 × 10⁻¹⁰⁹ | equal | 1 256, bit for bit | 121.8 s | 3.1 s |
+| std5 | ³Pᵉ | 65 | equal, equal | 6.0 × 10⁻¹¹⁰; 6.9 × 10⁻¹⁰⁹ | equal | 1 554, bit for bit | 119.1 s | 3.9 s |
+| std5 | ³Dᵉ | 177 | equal, equal | 5.5 × 10⁻¹⁰⁹; 2.2 × 10⁻¹⁰⁸ | equal | 2 821, bit for bit | 191.6 s | 4.8 s |
+
+(The largest singular parts are 1.4 × 10⁴ to 1.7 × 10⁶. b_w against `he_2p_w.w_source_matrix`, b_vel against
+`he_2p_channels.source_matrix`, exactly. The distinct singular integrals per pattern agree in both routes.) The readings
+by blocks at ω 2 with std5 (`evenread 2 0 S,Pe,De …`; 4.0, 5.7 and 13.9 s per channel, matrices and solves included)
+equal run 57's stored ones in every field to every printed digit (`evensame`), and at ω 2 without steep functions too
+(test).
+
+**8. W with std5 at ω 6 and 7** (section 71's Next (1); `evenread 6 0 S,Pe,De 5 10 40 160 640 2560`, one job, wall 8.8
+min; `evenread 7 0 L …`, one job per channel, wall 2.6, 2.4 and 8.9 min, peak 3.5 GB; even bases 475, 374 and 1 006 (ω 6)
+and 603, 478 and 1 274 (ω 7) functions; appended to `he_2p_sub_even_readings_output.txt`, and `he_2p_sub_gap_output.txt`'s
+table remade from the two input files). Per channel ("sub", estimates), with the same Φ's readings without the ladder
+(section 71):
+
+| ω | even ladder | ³S | ³Pᵉ | ³Dᵉ | W | W − W_split | T + W − F₃ |
+|---|---|---|---|---|---|---|---|
+| 6 | none | −0.046 528 269 | −0.370 572 543 | −0.489 521 435 | −0.906 622 247 | −2.83 × 10⁻⁵ | −4.28 × 10⁻⁵ |
+| 6 | std5 | −0.046 530 199 | −0.370 565 656 | −0.489 538 702 | −0.906 634 558 | −4.06 × 10⁻⁵ | −5.51 × 10⁻⁵ |
+| 7 | none | −0.046 537 146 | −0.370 581 787 | −0.489 534 650 | −0.906 653 583 | −5.96 × 10⁻⁵ | −7.1 × 10⁻⁵ |
+| 7 | std5 | −0.046 536 275 | −0.370 583 858 | −0.489 526 996 | −0.906 647 129 | −5.32 × 10⁻⁵ | −6.5 × 10⁻⁵ |
+
+(T on std5: 2.986 415 488 at ω 6, 2.986 418 083 at ω 7, item 6. At ω 7 he_2p_pl3_output.txt has no F₃ line, so T + W − F₃
+there is (T − T_split) + (W − W_split), F₃ = T_split + W_split from `split_values`, as section 71 item 4 showed to every
+printed digit at ω 2 to 6.)
+- **The even ladder moves W by about 10⁻⁵, in either direction**: −1.23 × 10⁻⁵ at ω 6 (³S −1.9 × 10⁻⁶, ³Pᵉ +6.9 × 10⁻⁶,
+  ³Dᵉ −1.73 × 10⁻⁵) and +6.5 × 10⁻⁶ at ω 7 (³S +8.7 × 10⁻⁷, ³Pᵉ −2.1 × 10⁻⁶, ³Dᵉ +7.7 × 10⁻⁶). With the ladder the W
+  part's step from ω 6 to 7 is −1.26 × 10⁻⁵ (−3.13 × 10⁻⁵ without). |dir − sub| falls to 3.3 × 10⁻⁶, 3.4 × 10⁻⁶ and
+  1.4 × 10⁻⁵ (ω 6) and 9.7 × 10⁻⁷, 1.8 × 10⁻⁶ and 4.4 × 10⁻⁶ (ω 7), so with the ladder the two forms meet at k = 0 in the
+  even channels too, as section 70 found at ω 3.
+- **So the few × 10⁻⁵ of section 71 are not the even bases' missing steep functions.** With the ladder in all six
+  channels T + W − F₃ is −5.5 × 10⁻⁵ (ω 6) and −6.5 × 10⁻⁵ (ω 7), 3 × 10⁻⁵ of F₃, and it does not shrink from ω 6 to 7.
+  √(E(ω) − E(ω + 1)) is 7.6 × 10⁻⁵ at ω 6 (E from `states.solve_state`), so a term first order in (H − E)Φ (section 71 item 4) would be of this size at
+  ω 6 but should fall by ω 7; on the exact 1s2p state the odd channels' own shortfall was −1.9 × 10⁻⁵ (section 71 item 2).
+  Not explained here; left open, with these candidates: Φ, the odd channels' slow ³Pᵒ part, and appendix C's F₃ itself
+  (its −1/(5r) term, untested at λ 1).
+- A₃,N's W part with the ladder (estimates): ω 6 −0.767 08, −1.892 71, −3.538 29 (sum −6.198); ω 7 −0.765 03, −1.889 32,
+  −3.538 27 (sum −6.193); without the ladder it was −1.9 and −2.4 at ω 4 and 5 (section 70), so the ladder is needed here,
+  as for 2³S. A reading.
+
+**9. Cost now.** At ω 7 with std5, beside other jobs: the odd channels 6.9 min (³Fᵒ alone) and 14.2 min (³Dᵒ and ³Pᵒ in
+one job), the even ones 2.4 to 8.9 min per channel, most of it the solves at 384 bits (n³), not the builds. So the rule's rows at ω 6 and 7 with a ladder
+are affordable here, if R_N(k) reuses one factorization per k or an eigen-decomposition (he_2p_fastmat's `solve_timing`
+compared three ways for P_L2).
+
+**Next, for a blind run, before rule HE2P-E3:** (1) R_N(k) on the steep bases, T and W parts together, with the ³Pᵒ own
+level (section 67 item 3) and the ³S 2³S pole handled (section 70's Next), and A₃,N with the top rung's reach, now with
+`he_2p_sub_fast`; (2) the open gap of item 8 (a trial of the odd channels on r2b at ω 6, and appendix C's −1/(5r) term on
+a model state); (3) appendix C's A₃ to D₃ for 2³P; trials; then the rule, its rows and one application.

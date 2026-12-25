@@ -1,8 +1,11 @@
-"""W3c run 59: he_2p_sub_fast.py builds he_2p_sub's sigma, b and ³Pᵒ's H and S by block products (NOTES.md section 72).
+"""W3c run 59: he_2p_sub_fast.py builds he_2p_sub's sigma, b and ³Pᵒ's H and S, and he_2p_sub_even's eta, zeta, b_w and
+b_vel, by block products (NOTES.md section 72).
 
 Fast: the direct tail sum against the logarithm and against he_pl3_sub's nsum branch; rm2_fast against rm2_exact; (F2) on
 the ³Dᵒ model basis (b, S and H exactly equal to he_2p_odd's); the readings at omega 2 without steep functions equal to
-the stored he_2p_sub readings. Slow: (F1) and (F2) on the three model bases, and the omega 2 readings with std5.
+the stored he_2p_sub readings; the even channels' b_w and b_vel at omega 2 exactly equal to he_2p_w's and
+he_2p_channels', and their readings at omega 2 without steep functions equal to the stored he_2p_sub_even ones. Slow: (F1)
+and (F2) on the three model bases, the omega 2 readings with std5, and (F4) in each even channel at omega 2.
 """
 import os
 import sys
@@ -82,3 +85,40 @@ def test_readings_omega2_std5_match_he_2p_sub():
     r = F.readings(2, STD5)
     _, ok = F.agree(F.as_parsed(r), F.stored("python he_2p_sub.py read 2 " + " ".join(STD5)))
     assert ok
+
+
+def _even_case(omega=2, steep=()):
+    import he_2p_channels as hc
+    from states import STATE_SETUPS, solve_state
+    st = solve_state("2^3P", omega, prec=384)
+    return st, hc.chan_for(omega, STATE_SETUPS["2^3P"]["sets"], 0, steep=steep)
+
+
+def test_even_b_exact_omega2():
+    import he_2p_channels as hc
+    import he_2p_w as hw
+    st, chan = _even_case()
+    for L in ("S", "Pe", "De"):
+        _, _, bw, bv, _ = F.even_sources(L, chan[L], st.basis, st.energy)
+        assert bw == hw.w_source_matrix(L, chan[L], st.basis)
+        assert bv == hc.source_matrix(L, chan[L], st.basis, "vel")
+
+
+def test_even_readings_omega2_without_steep_functions_match_he_2p_sub_even():
+    r = F.even_readings(2, ())
+    new = {(2, (), 0, L): dict(n=d["n"], **{f: (mp.mpf(d[f].mid().str(40, radius=False)),
+                                                  mp.mpf(d[f].rad().str(5, radius=False))) for f in ("sub", "dir", "A", "G")})
+           for L, d in r.items()}
+    old = F.parse_even(open(F.EVEN_READINGS, encoding="utf-8").read().split("\n"))
+    rows = F.compare_even_lines(new, old)
+    assert len(rows) == 3 and all(ok for _, _, ok in rows)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("L", ["S", "Pe", "De"])
+def test_even_f4_omega2(L):
+    st, chan = _even_case()
+    r = F.compare_even(L, chan[L], st.basis)
+    assert r["w_same"] and r["vel_same"] and r["b_w"] and r["b_vel"]
+    assert r["w_dmax"].upper() < 1e-100 and r["vel_dmax"].upper() < 1e-100
+    assert r["rm2"][0] < mp.mpf("1e-180")
