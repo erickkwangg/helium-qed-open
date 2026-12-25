@@ -1420,7 +1420,9 @@ printed; only their counts and a count of lead files in them, zero). Not opened:
 W3's or W3b's entries, W3's journal entries, W3's claim rows, W3's transcripts, the `notes` of W3's rows in
 `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. Every `git pull` and `git push` wrote its output to a file in `/tmp` that was not printed (only the exit codes
 were). The task-file edit was made by a script that changed only W3c's entry and printed only whether every line
-outside it was unchanged (true); the journal entry was appended by a script, without printing the journal's end. A
+outside it was unchanged (true); the journal entry was appended by a script, without printing the journal's end; to check it, the journal's last two
+headings (`grep -n "^## " JOURNAL.md | tail -n 2`: W3c's runs 50 and 51) and then W3c's own run 51 entry, by its line
+range, were printed at the end of the run. A
 `ps` listing of the running jobs showed the first few file names of each test shard's list (none of the lead's). The
 helper `tools/agent_preflight.py` was run once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset and its output
 saved to `/tmp`; only its `run`, `task` and `role` lines were printed (true, W3c, checker).
