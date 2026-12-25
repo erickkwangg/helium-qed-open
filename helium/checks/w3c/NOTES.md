@@ -5743,7 +5743,7 @@ large-k rows against them; then A₃ to D₃ of 2³P, trials, the rule, its rows
 
 Run 51 is blind to the lead (section 0). Code: `he_2p_pl3.py` (`TChannels`, `PL3`) and `he_2p_g3.py` (appendix C's G₃,
 exact rationals); outputs `he_2p_pl3_output.txt` (ω 2 to 6) and `he_2p_g3_output.txt` (checks; ω 2 to 7); tests
-`tests/test_w3c_2p_pl3.py` (6 tests, about 17 s, on ω 2) and `tests/test_w3c_2p_g3.py` (6 tests, about 10 s). Every
+`tests/test_w3c_2p_pl3.py` (6 tests, about 17 s, on ω 2) and `tests/test_w3c_2p_g3.py` (11 tests, about 14 s). Every
 number below is on a finite basis and is an estimate, except the identities, which are exact (rational) or hold to the
 working precision (arb, 384 bits).
 
@@ -5806,10 +5806,9 @@ at ω 2 to 6), which grows with the basis, as A₃ did for 2³S (section 28). **
 
 - **G₃.** Appendix C's G₃ steps by +3.96 × 10⁻³, −1.40 × 10⁻³, −3.7 × 10⁻⁴, −1.7 × 10⁻⁴, −4.9 × 10⁻⁵ (ω 2 to 7), so it
   settles near −0.0650 (an estimate). The gap between the bases' projection of the definition and the printed formula
-  halves at each step (ratios 0.38, 0.47, 0.50, 0.54), as the odd and even channel bases grow. That supports the printed
-  G₃ for 2³P, but it does not prove it:
-  unlike 2³S (section 26), the definition side here is a basis projection, not an exact pairing on Φ. G₃,N is far from
-  settled on these bases; for 2³S the steep ladder took G₃,N to within 3 × 10⁻⁷ of the exact one.
+  halves at each step (ratios 0.38, 0.47, 0.50, 0.54), as the odd and even channel bases grow, as it must: (GD) below
+  shows exactly that the printed G₃ is the definition as a quadratic form. G₃,N is far from settled on these bases; for
+  2³S the steep ladder took G₃,N to within 3 × 10⁻⁷ of the exact one.
 - **F₃.** The printed F₃ barely moves with Φ (2.079 84 at ω 4 to 6), while F₃,N climbs slowly toward it (gap ratios 0.63,
   0.64, 0.68, 0.70). As for 2³S without the ladder (section 26), F₃,N is limited by the channel bases, not by Φ.
 
@@ -5825,12 +5824,27 @@ tables (`po.Elements`). Checks:
   (terms 1, 5 and 6 map to themselves under exchange).
 - (GN) the same decomposition of Σ_k Φ_fᵏΦ_gᵏ equals 6S of `pstate.py` exactly on every basis (normalization and the
   pairing of the exponentials).
+- **(GD) the definition equals the printed G₃, exactly.** From `eq:PL3c`, G₃ = −(3/10)‖T‖² − ⟨L²⟩/4 + (1/5)⟨W·P⟩, and
+  the printed form needs no Schrödinger equation, so the two must agree as quadratic forms on any P functions.
+  `definition_matrices` pairs the source tables directly (`Pairer`, each channel in its own convention, the one in which
+  bᵀS⁻¹b tends to the source's norm): run 46's T⁺ sources in ³Pᵒ, ³Dᵒ, ³Fᵒ with weights 3/5, 2/3, 1 give P_T, run 50's W
+  sources against the velocity sources in ³S, ³Pᵉ, ³Dᵉ with weights 1/3, 1/2, 1/4 give Q_W, and ⟨L²⟩ = 2 times the
+  overlap 6S. On 8 primitives with a, b, c ≥ 2 (two exponent pairs), **sym(−(3/10)P_T + (1/5)Q_W − (1/2)·6S − (1/5)G) = 0
+  exactly, every entry, in rationals** (Q_W comes out exactly symmetric too). So the printed G₃ for P states is the
+  definition, and the same exact test covers every T⁺ and W source, all six channel weights, the ⟨L²⟩ term and the nine
+  terms of G. Planted errors are all caught: a T weight of ³Fᵒ or ³Pᵒ (in the script) or ³Dᵒ (test) times 11/10, a W
+  weight of ³Dᵉ (script) or ³Pᵉ (test) times 11/10, ⟨L²⟩ = 11/5 for 2, and each of G's terms 1, 5 and 6 doubled, the
+  three that (GS) cannot see (residuals 1.8 × 10⁶ to 2.4 × 10⁹, against max |G/5| = 8.6 × 10⁹). Limit: on primitives with
+  a, b or c below 2, as in `pstate.py`'s own sets, a product of two sources reaches r⁻² or r1⁻², below the integral
+  tables' range (indices ≥ −1), so the definition side is not formed on the shared states themselves; there the equality
+  rests on (GD)'s algebra, tested at a, b, c ∈ {2, 3}. 2 s.
 - Time: 76 s at ω 6, 177 s at ω 7 (one core). The output's ω 7 line comes from `shared_state_g3(7)` called directly
-  (the function `he_2p_g3.py 7` runs, without repeating the model checks). The ω 6 block of `he_2p_pl3_output.txt`
+  (the function `he_2p_g3.py 7` runs, without repeating the model checks); the rest is `he_2p_g3.py 2 3 4 5 6`, rerun after
+  (GD) was added, with values identical to the first run. The ω 6 block of `he_2p_pl3_output.txt`
   was made before the (T0) line was added to the printout, so it lacks that one line; everything else is the same code.
 
-**Next, for a blind run, before rule HE2P-E3:** (1) the definition side of G₃ and F₃ exactly on Φ, ‖T⁺Φ‖² and ⟨wΦ|∇Φ⟩ (and
-their (E − H) forms) as direct integrals, as `he_pl3.exact_constants` did for 2³S, so that the G₃ identity is exact on each
-Φ; (2) steep functions in the odd channels and in the W term's even channels (as `he_pl3`'s `dense` and the 2³P P_L2
+**Next, for a blind run, before rule HE2P-E3:** (1) optional: (GD) on primitives with a, b or c below 2, which needs
+integrals with an index −2 or the sources' pairing moved to one side by parts; F₃'s definition on Φ needs the (E − H)
+pairings, whose printed form uses HΦ = EΦ; (2) steep functions in the odd channels and in the W term's even channels (as `he_pl3`'s `dense` and the 2³P P_L2
 ladders), read against G₃ and F₃; (3) A₃ to D₃ of 2³P (appendix C), trials, then the rule (³Pᵒ own level deflated and
 its pole part dropped; the 2³S pole of the W term by principal value, as for P_L2), its rows and one application.
