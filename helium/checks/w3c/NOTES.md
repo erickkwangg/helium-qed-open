@@ -6354,8 +6354,8 @@ none, then the grouping was fixed):**
 ## 68. Run 55: σ's singular parts were rounded to 53 bits (run 54's `he_2p_sub.h_source_parts` and `po_parts`), which makes section 67's jump on a model; fixed; σ by two routes on 1s2p, (S2) and H − ES > 0 on steep c ≤ 2 functions (model bases only; no helium state, no QED number)
 
 Run 55 broke the blind rule at its start (section 0), so it reads nothing on a shared 2³P state. Code: `he_2p_sub.py`
-(the fix), new `he_2p_sub_c2.py`. Output: `he_2p_sub_c2_output.txt`. Test: new `tests/test_w3c_2p_sub_c2.py` (9 tests,
-3 of them slow; about 30 s in all). Every number below is exact or on a model (a model state, model bases, or the
+(the fix), new `he_2p_sub_c2.py`. Output: `he_2p_sub_c2_output.txt`. Test: new `tests/test_w3c_2p_sub_c2.py` (10 tests,
+4 of them slow; about 55 s in all, the fast 6 in 14 s). Every number below is exact or on a model (a model state, model bases, or the
 non-interacting 1s2p state), not a helium value.
 
 **1. The bug.** `h_source_parts` and `po_parts` doubled each pair's singular part as `2 * sg` outside any
@@ -6365,7 +6365,9 @@ touched. Section 67's two precision trials (768 bits in arb; the closed forms at
 the rounding came after the one and before the other. Fixed: the doubling now runs inside `mp.workdps(integ.dps)`.
 Nothing else in `he_2p_sub.py` changed. W3c's 2³S subtracted-form code (`he_pl3_sub`, `he_pl3`, `he_el3`, rule HE-E3)
 sets the global precision to 40 digits (`he_pl2.DPS`) before its arithmetic, so it does not have this 53-bit rounding;
-whether 40 digits are enough for its bases was not retested here.
+whether 40 digits are enough for its bases was not retested here. Rule HE2P-E2's row code (`he_el2p_rows.build`, claim P-177) and
+`he_2p_dj` also set the global precision to 40 digits before their arithmetic; a `grep` of the other 2³P modules that
+import mpmath found every one setting a precision; only `he_2p_sub.py` had the doubling outside it.
 
 **2. (C2) σ by two routes, every row, on 1s2p** (λ 0, E₀ = −5/2; the basis of `check_s3` plus steep pairs (κ, o),
 o in (3/5, 2), total degree ≤ 2, a ≤ 1, c ≤ 2): route A is `sigma_matrix` (the T⁺ tables, the couplings on the bra,
@@ -6379,6 +6381,9 @@ exchange half by `PARTNER` and the sign as in `ket_basis`). Both meet only r₂�
 - After the fix, on the ladder std5 (5 to 2 560) with c ≤ 2: every row agrees to 1.5 × 10⁻¹¹⁴ or better in ³Fᵒ (240
   functions) and 1.3 × 10⁻¹¹⁴ in ³Dᵒ (120), rung by rung and for c = 0, 1 and 2 alike (the bounds are arb's radii).
   Run 54's (S3) could not see the rounding in ³Fᵒ and ³Dᵒ: there the rows of L's functions carry no singular monomial.
+- ³Pᵒ (`c2_po`, after the fix; route B with po.py's first half x₁a + x₂b of HF and its exchange image, as
+  `po_ket_basis` builds F): on `po_check_s3`'s basis (30 functions, L on 5) plus `t_chan`'s ³Pᵒ steep functions on
+  std5 (c ≤ 1, both orders; 222 functions), every row agrees to 1.75 × 10⁻¹¹⁴ or better; only r₂⁻² occurs.
 
 **3. (C1) and (C3).** (S2) holds exactly with rungs 640 and 2 560 and c ≤ 2 (³Fᵒ 90 functions, ³Dᵒ 45; λ 1 and 0), so
 the couplings and the exact H agree on those functions. H − ES is positive definite (an LDLᵀ in arb at 640 bits, every

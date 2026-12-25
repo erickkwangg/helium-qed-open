@@ -6,8 +6,8 @@ Before run 55, `2 * sg` in h_source_parts and po_parts ran at mpmath's default 5
 was rounded to double precision whatever `dps` and `prec` asked for. These tests catch that: the doubled singular part
 must equal twice the integrator's own value at its full precision, and sigma by two routes (the T+ tables against the
 couplings on both sides, on 1s2p) must agree to 1e-90 on every row, which they did only to 1e-16 before the fix. Also
-(S2) on rung 2 560's functions with c <= 2 and H - E S positive definite on them. About 30 s in all; the
-two-route tests with steep rungs and the planted rounding (3 tests, about 20 s) are marked slow."""
+(S2) on rung 2 560's functions with c <= 2 and H - E S positive definite on them. About 50 s in all; the
+two-route tests with steep rungs, in ³Pᵒ and the planted rounding (4 tests, about 40 s) are marked slow."""
 import os
 import sys
 
@@ -72,6 +72,14 @@ def test_doubled_singular_part_keeps_full_precision_in_po():
 def test_sigma_by_two_routes_on_1s2p_every_row(channel, rungs):
     r = c2.c2(channel, rungs=rungs, max_c=2, verbose=False)
     assert r["patA"] and r["patB"]
+    for grp, (d, n, a) in r["worst"].items():
+        assert d < flint.arb("1e-90"), (grp, n, d.str(5))
+
+
+@pytest.mark.slow
+def test_sigma_by_two_routes_on_1s2p_every_row_po():
+    r = c2.c2_po(rungs=("10",), verbose=False)
+    assert r["patA"] and r["patB"] and r["n"] > r["n_small"]
     for grp, (d, n, a) in r["worst"].items():
         assert d < flint.arb("1e-90"), (grp, n, d.str(5))
 

@@ -24,7 +24,9 @@ the three ingredients of that bound on model bases built like he_2p_t0.t_chan's 
      sigma^T (H - E S)^-1 sigma and A3_N's form sigma^T S^-1 sigma with sigma full and rounded, without and with the top
      rung's c = 2 functions, on 1s2p (C4) and on an interacting model P state with lam 1 (C5). Model numbers only.
 
-Run from this folder: python he_2p_sub_c2.py [c1|c2|c3|c4|c5 ...]   (output in he_2p_sub_c2_output.txt)
+(C2) also in ³Pᵒ (c2_po; option c2po), on po_check_s3's basis with t_chan's ³Pᵒ steep functions (c <= 1).
+
+Run from this folder: python he_2p_sub_c2.py [c1|c2|c3|c4|c5|c2po ...]   (output in he_2p_sub_c2_output.txt)
 """
 import os
 import sys
@@ -255,6 +257,84 @@ def c4(channel, rungs=STD5, max_c=2, Z=2, prec=384, verbose=True):
     return out
 
 
+def po_steep_part(rungs, max_c=1, top=2, others=OTHERS):
+    """³Pᵒ steep functions as he_2p_t0.t_chan makes them: (kappa, o) with a <= 1, c <= max_c, and (o, kappa) with b <= 1."""
+    import po
+    out = []
+    for kap in rungs:
+        for o in others:
+            out += po.po_set(top, kap, o, max_a=1, max_c=max_c)
+            out += [f for f in po.po_set(top, o, kap, max_c=max_c) if f.b <= 1]
+    return out
+
+
+def po_h_minus_e_first_half(phi, Z, lam, E):
+    """(a - E phi, b): the first half x1 (a - E phi) + x2 b of (H - E) F on the po basis (he_2p_sub.po_bra)."""
+    a, b = sub.po_bra(phi, Z, lam, True)
+    return lin((1, a), (-to_fmpq(E), mono(phi.a, phi.b, phi.c))), b
+
+
+def po_h_minus_e_ket(terms, Z, lam, E):
+    """The whole function (H - E) sum_m c_m F_m on the po basis as a ket {1: [...], 2: [...]} (x1 and x2 parts): the
+    first half x1 a + x2 b and its exchange image -(x2 a~ + x1 b~), ~ = r1 <-> r2 with phi swapped (he_2p_sub.po_ket_basis
+    for F itself)."""
+    ket = {1: [], 2: []}
+    for cm, phi in terms:
+        g = phi.swapped()
+        a, b = po_h_minus_e_first_half(phi, Z, lam, E)
+        ket[1] += [(lin((cm, a)), phi), (lin((-cm, _swap(b))), g)]
+        ket[2] += [(lin((cm, b)), phi), (lin((-cm, _swap(a))), g)]
+    return ket
+
+
+def c2_po(rungs=STD5, max_c=1, Z=2, omega=2, prec=384, verbose=True):
+    """(C2) in ³Pᵒ on he_2p_sub.po_check_s3's basis plus t_chan's ³Pᵒ steep functions: sigma by route A
+    (po_sigma_matrix) against route B, (1/2) <(H0 - E0) F_n|(H0 - E0) L>, every row."""
+    import po
+    Z = to_fmpq(Z)
+    small = po.po_set(omega, Z / 2, Z) + po.po_set(omega, Z, Z / 2) + po.po_set(omega, "3/5", "2")
+    basis = small + po_steep_part(rungs, max_c)
+    f0 = Primitive(0, 0, 0, Z / 2, Z)
+    E0 = -Z * Z / 2 - Z * Z / 8
+    t = time.time()
+    _, S_small = po.build_matrices(small, Z, sign=-1, lam=0)
+    c = S_small.solve(odd.po_source_vector(small, f0, "len"))
+    terms = [(c[m, 0], small[m]) for m in range(len(small)) if c[m, 0] != 0]
+    integ = sub.Integrator()
+    sigA, nsA = sub.po_sigma_matrix(basis, [f0], E0, Z, 0, integ, prec)
+    tA = time.time() - t
+    ket = po_h_minus_e_ket(terms, Z, 0, E0)
+    integB = sub.Integrator()
+    rows, nsB = [], 0
+    for phi in basis:
+        ex, sg, ns = integB.integrate(sub.po_pair_terms(po_h_minus_e_first_half(phi, Z, 0, E0), phi, ket))
+        rows.append((ex, sg))
+        nsB += ns
+    tB = time.time() - t - tA
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        worst = {}
+        for n, phi in enumerate(basis):
+            a = sigA[n, 0]
+            d = abs(a - sub._arb(*rows[n])) / max(flint.arb(1), abs(a))
+            grp = "small" if n < len(small) else f"steep ({phi.alpha}, {phi.beta}), c {phi.c}"
+            if grp not in worst or d.upper() > worst[grp][0].upper():
+                worst[grp] = (d, n, a)
+        res = dict(n=len(basis), n_small=len(small), n_L=len(terms), worst=worst, nsA=nsA, nsB=nsB,
+                   patA=dict(integ.patterns), patB=dict(integB.patterns), tA=tA, tB=tB)
+    finally:
+        flint.ctx.prec = old
+    if verbose:
+        print(f"(C2) Po: 1s2p (lam 0, E0 = {E0}), {res['n']} functions ({res['n_small']} of po_check_s3's basis, L on "
+              f"{res['n_L']} of them; t_chan's steep functions, c <= {max_c}, on rungs {', '.join(rungs)}); route A "
+              f"{tA:.1f} s, {nsA} singular monomials {res['patA']}; route B {tB:.1f} s, {nsB} singular monomials "
+              f"{res['patB']}", flush=True)
+        for grp, (d, n, a) in worst.items():
+            print(f"  {grp}: largest |A - B|/max(1, |A|) = {d.str(3)} (row {n}, sigma_A = {a.str(12)})", flush=True)
+    return res
+
+
 MODEL_PAIRS = (("1", "2"), ("2", "1"), ("3/5", "2"), ("2", "3/5"), ("1", "3/2"), ("3/2", "1"))
 
 
@@ -315,7 +395,9 @@ def c5(channel, omega=3, rungs=STD5, max_c=2, E=Q(-21332, 10000), prec=384, verb
 
 
 def main(argv):
-    what = argv or ["c1", "c2", "c3", "c4", "c5"]
+    what = argv or ["c1", "c2", "c3", "c4", "c5", "c2po"]
+    if "c2po" in what:
+        c2_po()
     for ch in ("Fo", "Do"):
         if "c1" in what:
             c1(ch)
