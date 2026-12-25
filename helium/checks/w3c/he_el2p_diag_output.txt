@@ -1,0 +1,13 @@
+Rule HE2P-E2's bases: each Φ's own constants (he_2p_own_d_shared.json, run 44), and Q12 split into the rows'
+part (sum over P1, P2 of w k S) and the constants' part (minus sum w sub); all in I2 (E_L2 = (4/3pi) I2).
+  r2_w5    A 40.25129895  B -178.9313838  C 126.5235948  D -50.58681255  rows 32350.0646948  constants -31921.5231868  Q12 428.54150797
+  r2_w6    A 40.25371653  B -178.9898937  C 126.5649676  D -50.12196411  rows 32350.9449427  constants -31924.5530258  Q12 426.391916949
+  r2_w7    A 40.25289789  B -178.9673082  C 126.5489973  D -50.34586663  rows 32350.7396431  constants -31923.1907734  Q12 427.548869743
+  half_w6  A 40.25371653  B -178.9898937  C 126.5649676  D -50.12196411  rows 32350.9708004  constants -31924.5530258  Q12 426.417774582
+Steps (later basis minus earlier):
+  r2_w6 - r2_w5: I2 -1.74209 = Q_pole -0.001268 + Q0 0.11458 + T 0.29419 + Q12 -2.14959;  Q12 = rows 0.880248 + constants -3.02984 (A -2.415, B 3.583, C -0.9871, D -3.211)
+  r2_w7 - r2_w6: I2 1.56887 = Q_pole -0.000645 + Q0 -0.044351 + T 0.45692 + Q12 1.15695;  Q12 = rows -0.2053 + constants 1.36225 (A 0.8178, B -1.383, C 0.381, D 1.547)
+  half_w6 - r2_w6: I2 0.265135 = Q_pole -1.505e-9 + Q0 -1.6564e-9 + T 0.23928 + Q12 0.0258576;  Q12 = rows 0.0258576 + constants 0.0 (A 0.0, B 0.0, C 0.0, D 0.0)
+Steps of the full row k P and of sub at single nodes (r2; later state minus earlier):
+  r2_w6 - r2_w5: k 95.84: kP 0.000344, sub 0.00326;  k 1.043: kP -2.63e-5, sub 0.392;  k 979.0: kP 0.00126, sub 0.00131;  k 102.1: kP 0.000363, sub 0.00305
+  r2_w7 - r2_w6: k 95.84: kP -5.14e-5, sub -0.00161;  k 1.043: kP 9.16e-7, sub -0.194;  k 979.0: kP -0.000321, sub -0.000438;  k 102.1: kP -5.6e-5, sub -0.0015
