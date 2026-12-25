@@ -4,8 +4,9 @@
 (S1) the identity in place of H gives he_2p_odd.source_matrix exactly; (S2) a basis function in place of X gives the
 exact H of fast_matrices (H on the bra against H on the ket); (S3) on 1s2p, c^T sigma = 2 <X|X>; planted errors in a
 coupling and in a T+ coefficient are caught; the singular integrals as dispatched agree with he_pl2's quadrature, and
-an index pattern without a closed form raises. About 30 s in all; the 1s2p tests and the quadrature comparisons
-(8 tests, about 27 s) are marked slow, and the other 11 take about 3 s."""
+an index pattern without a closed form raises; and (run 56) main passes each read command's channels, rungs and options
+to readings(). About 30 s in all; the 1s2p tests and the quadrature comparisons (8 tests, about 27 s) are marked slow,
+and the other 15 take about 3 s."""
 import os
 import sys
 from fractions import Fraction
@@ -110,3 +111,26 @@ def test_singular_integrals_against_quadrature(idx):
         q = he_pl2.quad_I(idx[0], idx[1], idx[2], 0, str(A), str(B))
         with mp.workdps(60):
             assert abs(mp.mpf(v) / q - 1) < mp.mpf(10) ** -55
+
+
+@pytest.mark.parametrize("argv, chans, steep, mc, both", [
+    (["read", "3", "5", "10"], ("Fo", "Do", "Po"), ("5", "10"), 1, False),
+    (["readc2", "3", "Fo,Do", "5"], ("Fo", "Do"), ("5",), 2, False),
+    (["readboth", "3", "Fo", "5", "10"], ("Fo",), ("5", "10"), 1, True),
+    (["readch", "4", "Fo,Do", "5", "2560"], ("Fo", "Do"), ("5", "2560"), 1, False),
+])
+def test_main_passes_the_reading_options(monkeypatch, capsys, argv, chans, steep, mc, both):
+    """Run 56: main's read commands reach readings() with these channels, rungs and options (readings not run)."""
+    seen = {}
+
+    class _E:
+        def str(self, *a, **k):
+            return "E"
+
+    def fake(omega, steep_, channels, show, steep_max_c, steep_both):
+        seen.update(omega=omega, steep=steep_, channels=channels, mc=steep_max_c, both=steep_both)
+        return dict(n_p=0, E=_E())
+
+    monkeypatch.setattr(sub, "readings", fake)
+    sub.main(argv)
+    assert seen == dict(omega=int(argv[1]), steep=steep, channels=chans, mc=mc, both=both)

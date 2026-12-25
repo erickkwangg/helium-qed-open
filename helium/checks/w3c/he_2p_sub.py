@@ -49,6 +49,9 @@ eigenvector of the projected H only), against the direct form's projection
 Run:  python helium/checks/w3c/he_2p_sub.py                  (the checks (S1) to (S4))
       python helium/checks/w3c/he_2p_sub.py read OMEGA [KAPPA ...]   (readings on the shared 2³P state at OMEGA,
                                                                        odd bases of he_2p_t0.t_chan with these steep rungs)
+      python helium/checks/w3c/he_2p_sub.py readc2|readboth|readch OMEGA CHANNEL[,CHANNEL] [KAPPA ...]
+          (the same readings in the given channels only: steep functions with c <= 2 in ³Fᵒ and ³Dᵒ (readc2), steep pairs
+          in both orders (readboth), or the bases of read (readch, run 56))
 """
 import os
 import sys
@@ -588,12 +591,12 @@ def print_channel(L, d):
 
 
 def main(argv):
-    if argv and argv[0] in ("read", "readc2", "readboth"):
+    if argv and argv[0] in ("read", "readc2", "readboth", "readch"):
         # readc2 / readboth OMEGA CHANNEL[,CHANNEL] KAPPA ...: trials of section 67 in ³Fᵒ and ³Dᵒ: steep functions with
-        # c <= 2, or steep pairs in both orders (c <= 1)
-        if argv[0] in ("readc2", "readboth"):
+        # c <= 2, or steep pairs in both orders (c <= 1); readch (run 56): the given channels only, bases as in read
+        if argv[0] in ("readc2", "readboth", "readch"):
             omega, chans, steep = int(argv[1]), tuple(argv[2].split(",")), tuple(argv[3:])
-            mc, both = (2, False) if argv[0] == "readc2" else (1, True)
+            mc, both = {"readc2": (2, False), "readboth": (1, True), "readch": (1, False)}[argv[0]]
         else:
             omega, chans, steep, mc, both = int(argv[1]), ("Fo", "Do", "Po"), tuple(argv[2:]), 1, False
         print(f"omega {omega}, steep {', '.join(steep) or 'none'}, steep c <= {mc} in ³Fᵒ and ³Dᵒ, both orders {both}, "

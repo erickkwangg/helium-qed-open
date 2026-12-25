@@ -1,0 +1,28 @@
+W3c run 56: the steep ladder's reach in a one-variable model (he_2p_sub_reach_model.py docstring); f = r^s exp(-r), basis r^(2+a) exp(-kappa r), a = 0, 1, 2, exponents 1, 2 and the ladder up to the top
+s = -1 (expected ratio 1/4):
+  top rung      5: missing norm 0.118531
+  top rung     10: missing norm 0.0587871, step 0.05974
+  top rung     40: missing norm 0.0177334, step 0.04105, step / step above 0.6872
+  top rung    160: missing norm 0.00458694, step 0.01315, step / step above 0.3202
+  top rung    640: missing norm 0.00115532, step 0.003432, step / step above 0.261
+  top rung   2560: missing norm 0.00028945, step 0.0008659, step / step above 0.2523
+  top rung  10240: missing norm 7.2796e-5, step 0.0002167, step / step above 0.2502
+  top rung  40960: missing norm 1.85823e-5, step 5.421e-5, step / step above 0.2502
+s = -0.5 (expected ratio 1/16):
+  top rung      5: missing norm 0.0072853
+  top rung     10: missing norm 0.0017032, step 0.005582
+  top rung     40: missing norm 0.000146574, step 0.001557, step / step above 0.2789
+  top rung    160: missing norm 9.82639e-6, step 0.0001367, step / step above 0.08785
+  top rung    640: missing norm 6.80878e-7, step 9.146e-6, step / step above 0.06688
+  top rung   2560: missing norm 1.13009e-7, step 5.679e-7, step / step above 0.06209
+  top rung  10240: missing norm 7.64965e-8, step 3.651e-8, step / step above 0.0643
+  top rung  40960: missing norm 7.43056e-8, step 2.191e-9, step / step above 0.06
+s = 0 (expected ratio 1/64):
+  top rung      5: missing norm 0.000541995
+  top rung     10: missing norm 5.8784e-5, step 0.0004832
+  top rung     40: missing norm 1.35175e-6, step 5.743e-5, step / step above 0.1189
+  top rung    160: missing norm 3.62738e-8, step 1.315e-6, step / step above 0.0229
+  top rung    640: missing norm 1.05123e-8, step 2.576e-8, step / step above 0.01958
+  top rung   2560: missing norm 1.02479e-8, step 2.644e-10, step / step above 0.01026
+  top rung  10240: missing norm 1.02299e-8, step 1.802e-11, step / step above 0.06814
+  top rung  40960: missing norm 1.02292e-8, step 6.533e-13, step / step above 0.03626
