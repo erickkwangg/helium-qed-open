@@ -4854,3 +4854,21 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper or file asked me to act outside the rules.
 - Next: the rung at 5 on the larger wavefunctions (ω 5, 6), to close G₃'s gap further; then the other large-k constants (A₃ to D₃), trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-25 10:32 UTC — W3c Blind check of W3 (run 53)
+- Did: Run 53 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (201eaf2), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs; it showed only W3c's own commits. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Tested whether the current route to E_L3 of 2³P can work.** E_L3 is the retardation part of the relativistic Bethe logarithm. Runs 51 and 52 computed its integrand directly on finite bases (the "direct form") and compared each basis's large-photon-energy constant G₃ with the paper's exact formula. This run compared the rows of every pair of bases on the same wavefunction, from the stored outputs.
+  - **Ran three more trials** of run 52's extra steep function (the "rung at 5"), on the larger wavefunctions ω 4 and 5. A trial on ω 6 could not finish in the run and was stopped.
+  - **Listed the integrals that a better form needs** in two of the six groups of intermediate states, without computing any.
+- Found:
+  - **The direct form cannot give E_L3 of 2³P accurately enough.** From photon energy k = 1 000 on, two bases' rows differ by exactly their difference in G₃ times k² (ratio 0.79 to 1.10 at k = 10³ and within 0.8 % of 1 at 10⁵, on all 29 pairs). So each basis's rows are off by its own G₃ gap times k². In the k integral up to 1 000 that is about 60 to 265 on the best bases so far. For 2³S the whole uncertainty of the same integral was 4.
+  - **So the rule for 2³P needs the "subtracted form"** that 2³S used (run 17). It rewrites the integrand so that G₃ and the next constant F₃ drop out exactly. It needs new source vectors: (E − H) applied to the present ones.
+  - **For two of the six groups (³Fᵒ and ³Dᵒ), those need no new integrals.** Beyond the standard exact tables, only two kinds of singular integrals appear (1/r₂² and 1/r₁₂², each with ordinary powers), and W3c's code already has both in closed form.
+  - **The rung at 5 on larger wavefunctions** (estimates, trials): the gap between each basis's G₃ and the exact one keeps falling as the wavefunction grows: 9.7 × 10⁻⁷ (ω 4) and 2.7 × 10⁻⁷ (ω 5) with the cheaper ladder, 1.8 × 10⁻⁷ (ω 5) with the denser one, against 7.3 × 10⁻⁶ at ω 5 without the rung. The cheaper ladder is nearly as good with about a quarter fewer functions. Still far too large for the direct form (above).
+  - Tests: the fast set passed (1 388 passed, 6 skipped, without the lead's test files; one process, 29 minutes beside the trials). It ran before the new inventory test existed; the changed and new test files then passed in full, on the final code (`tests/test_w3c_2p_pl3_steep.py`, 11 tests, and `tests/test_w3c_2p_sub_inventory.py`, 3 tests; 27 s together).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). I started a fourth trial (ω 6) that could not finish on this machine, which has 2 physical cores, and stopped it after 12 minutes; it had printed nothing. My first version of the new row test compared two evaluations to 10⁻⁶⁰, where arb's own error bounds allow 10⁻¹⁶; fixed to 10⁻¹² before any commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next: the subtracted form for 2³P: its new sources in ³Fᵒ and ³Dᵒ first (route and checks in NOTES.md section 66), then in ³Pᵒ and the three even groups; then its rows, the paper's A₃ to D₃ for 2³P, trials, rule HE2P-E3, its rows and one application. W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

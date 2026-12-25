@@ -1467,6 +1467,43 @@ were printed at the end of the run. `ps` listings showed only this run's own job
 It added steep functions to P_L3's odd and even channels of 2³P and read the bases' constants and rows against
 appendix C's G₃ and F₃ (section 65). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 53 (2026-12-25, start 09:46 UTC): the slip of runs 5 to 52, nothing of the lead's seen
+
+Run 53's first command was `date -u; cd …; git log --oneline | head -20 && ls`, again before `print_entry.py`. It
+printed only W3c's own record: the 20 subjects were all W3c's (runs 50 to 52 and their log lines; the session's start-up
+context listed the last five of them, and its `git status` was unavailable), and the names in the repository's root.
+Then the line counts of the journal, the task file, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and
+`README.md`, and the journal's last 15 headings by `grep -n "^## " JOURNAL.md | tail -15` (all W3c's, runs 37 to 52).
+Then W3c's run 46 to 52 entries by line range (`sed -n 4733,4856p`; all titled W3c). Then the names in `helium/` (its
+folders, among them `w3`, whose contents were not listed), in `helium/checks/` (the checkers' folders), in W3c's folder
+and in `tools/`; `print_entry.py`'s head, and `print_entry.py W3c`: its byte count, then its first 30 000 characters,
+which the tool saved outside the repository and showed the first 2 KB of (W3c's status line only); that saved file was
+not opened. Then the entry was saved to `/tmp` and read by line and character range: each line's length and first 120
+characters, lines 3 to 7, the whole notes line in parts of 4 000 characters, and the status line's first 8 000 and
+last 13 000 characters. From there on the rule was kept. Also seen, all allowed: this file's size, its last 30 and
+first 40 headings, sections 1 to 3, 27, 31, 32, 64 and 65 and the end of this section by line range, and a `grep` of
+section 26's lines; W3c's own code (`he_2p_pl3_steep.py`; the heads of `he_2p_pl3.py`, `he_pl3_sub.py`, `he_2p_odd.py`,
+`he_2p_dj.py` and `he_im2.py`; parts of `he_2p_odd.py`, `he_pl3_sub.py`, `he_2p_t0.py`, `he_2p_channels.py` and
+`he_pl2.py`; the function lists of `he_2p_odd.py`, `he_2p_dj.py`, `he_2p_w.py`, `he_2p_channels.py` and `he_2p_g3.py`) and
+its output `he_2p_pl3_steep_output.txt` (a `grep` of it, and its head and tail); the shared `integrals.py`
+(`IntegralTable`, by path); the head of `tools/test_shards.py`; parts of `tests/test_w3c_2p_pl3_steep.py`. Before the
+fast tests only the counts of test files named `test_w3b*` (0), `test_w3_*` (34) and `test_w3c_*` (63) were printed, no
+names; the fast tests ran without `tests/test_w3_*.py` (`--ignore-glob`), and only their progress lines and summary
+were printed. `top`, `ps` and `lscpu` showed only this run's own jobs, system processes and the machine. Not opened:
+`helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, W3's claim rows (`CLAIMS.md` was not
+read in this run), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. Every `git pull` and `git push` wrote its output to a file in `/tmp` that was
+not printed (only the exit codes were). The task-file edit was made by a script that changed only W3c's entry and
+printed only whether every line outside it was unchanged (true); the journal entry was appended by a script, without
+printing the journal's end; to check it, the journal's last two headings and then W3c's own run 53 entry, by its line
+range, were printed at the end of the run. The helper `tools/agent_preflight.py` was run once with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset and its output saved to `/tmp`; only its `run`, `task` and `role` lines were printed.
+
+**Decision for run 53.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47 and 49 to 52: nothing of the lead's was seen.
+It measured how the direct form's rows of P_L3 for 2³P carry their basis's G₃ gap, concluded that rule HE2P-E3 needs
+the subtracted form, listed the integrals that form needs in ³Fᵒ and ³Dᵒ, and ran the rung at 5 on ω 4 and 5
+(section 66). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -5970,3 +6007,97 @@ Findings:
 memory); a second rung below 10 is not needed first (r2c, r2d); (2) the per-channel parts against ω on those bases; (3) appendix C's
 A₃ to D₃ for 2³P, trials, then the rule (³Pᵒ own level deflated and its pole part dropped; the 2³S pole of the W term by
 principal value, as for P_L2), its rows and one application.
+
+## 66. Run 53: the direct form's rows carry their basis's G₃ gap times k² from k = 10³ on, so rule HE2P-E3 needs the subtracted form; what that form needs in ³Fᵒ and ³Dᵒ; the rung at 5 on ω 4 and 5 (blind; trials, no integral over k, no QED number)
+
+Run 53 is blind to the lead (section 0). Code: `he_2p_pl3_steep.py` gains `gap_law` (`gaplaw` on the command line) and
+`parts_table` (`parts`), both read from the stored output, and `main` now prints the constants first and then each row
+as soon as it is done (`row_values`, `print_row`), so a run stopped part way keeps what it made; new
+`he_2p_sub_inventory.py`. Outputs: this run's trials appended to `he_2p_pl3_steep_output.txt`;
+`he_2p_sub_inventory_output.txt`. Tests: `tests/test_w3c_2p_pl3_steep.py` gains one slow test (the rows printed one at a
+time are read back by `summary` and equal k P_L3 and its rest); new `tests/test_w3c_2p_sub_inventory.py` (3 tests, about
+3 s: on a small basis with a steep rung only the two patterns of item 3 fall below the tables' range). Every number
+below is on a finite basis and is an estimate; the trials are outside any rule, and no integral over k was formed.
+
+**1. The rows' basis error is the basis's G₃ gap times k², from k = 10³ on.** For every pair of trials on the same Φ in
+the stored output, `gap_law` divides the difference of their rows k P_L3 by the difference of their G₃,N times k². Over
+all 29 pairs (ω 2 to 5; ladders none, std, r2, half, std5, r2b, r2c, r2d), the ratio lies between 0.79 and 1.10 at k =
+10³, between 0.993 and 1.025 at 10⁴, and between 0.9988 and 1.0073 at 10⁵. At 10³ it is below 0.95 only for the two
+pairs whose G₃,N differ least (by 1.8 × 10⁻⁷ and 6.7 × 10⁻⁷, where the rest of the rows, of order 1, still shows) and
+for ω 2 without steep functions against std. So whatever two bases differ by in T⁺Φ and W⁺Φ lies at energies well below
+10³, and the rows count it in full from there on. With appendix C's G₃ as the limit (equal to G₃'s definition exactly,
+(GD) of section 64), a basis's own error in k P_L3 is about (G₃,N − G₃)k² at k ≥ 10³.
+
+**2. So the direct form cannot give E_L3 of 2³P.** E_L3's integrand subtracts the exact G₃k² + F₃k from k P_L3 (`eqL3`).
+Rows of the direct form bring their error into it, and an integral to a cut K takes about (G₃,N − G₃)K³/3 from it
+(`gap_law`'s last block; a scale, not an integral of rows). At K = 10³ that is 265 on run 52's best basis (ω 4 r2b), 324
+on ω 4 std5, 90 on ω 5 std5, 60 on ω 5 r2b and 2 422 on ω 5 std, in the units of the k integral (E_L3 is 2/3π of it);
+rule HE-E3's whole u for 2³S was 4.0 there (section 32). To keep this below 0.1 at K = 10³, G₃,N would have to lie
+within 3 × 10⁻¹⁰ of G₃, about 600 times below the best basis so far (ω 5 r2b). A lower cut does not help, because the
+part beyond it would have to be fitted on rows with the same error. **Rule HE2P-E3 therefore needs the subtracted
+form**, as rule HE-E3 used for 2³S (section 27): P_L3 = G₃k + F₃ + R(k)/10, R(k) = [3⟨AX|G|AX⟩ − 2⟨AY|G|Av⟩]/N with A =
+E − H, in which G₃ and F₃ drop out exactly; for 2³S the rows of that form carried a basis error that was a constant
+offset of kR/10 at large k, which the rule fitted (section 31). Section 26 gave this reason for 2³S; what is new is the
+law measured on 2³P's rows and its size. It replaces the reading at the end of section 65 ("the bases must close the gap
+further, or the rule must subtract the exact G₃k² and F₃k from the rows and measure the rest's dependence on the
+basis"): the second branch is the direct form, which this measurement rules out.
+
+**3. What the subtracted form needs in ³Fᵒ and ³Dᵒ** (`he_2p_sub_inventory.py`, output
+`he_2p_sub_inventory_output.txt`). Its T⁺ sources are σ_n = ⟨F_n|(E − H)|X_f⟩ = E b_n − ⟨HF_n|X_f⟩, with H acting on the
+regular basis function, H(P[t_b]g) = Σ_c P[t_c]K_bc g (`he_2p_odd.couplings`, identity (1) of `derive_odd_channels.py`),
+so that ⟨HF_n|X_f⟩ = 2 Σ_{c,c'} ∫ C_(c,c')(K_{kn,c}φ_n)s_c', as `he_2p_odd.source_matrix` with Kφ in place of φ. The
+inventory adds up the coefficient of every monomial r1ⁱr2ʲrᵏ for each pair (F_n, f) and sorts the nonzero ones by index
+pattern; nothing is integrated.
+
+| channel | P state, bases | basis functions | P primitives | nonzero monomials | r2⁻² (j = −2) | r⁻² (k = −2) | other indices < −1 |
+|---|---|---|---|---|---|---|---|
+| ³Fᵒ | ω 2, rung 10 | 76 | 20 | 199 029 | 6 610 | 5 008 | 0 |
+| ³Dᵒ | ω 2, rung 10 | 38 | 20 | 86 181 | 2 754 | 2 362 | 0 |
+| ³Fᵒ | ω 3, rungs 5 and 160 | 184 | 40 | 1 070 331 | 27 116 | 24 244 | 0 |
+| ³Dᵒ | ω 3, rungs 5 and 160 | 92 | 40 | 470 167 | 10 912 | 11 368 | 0 |
+
+No monomial has i = −2 (r1⁻²), two indices below −1, or an index below −2; the steep basis functions give the same two
+patterns. Both have closed forms in W3c's code already: I(i, −2, k) for i, k ≥ −1 (`he_pl3_sub.rm2_exact`, run 17) and
+I(i, j, −2) for i, j ≥ −1 (`he_pl2.r2_exact`); every other monomial is in the range of `integrals.IntegralTable` (i, j,
+k ≥ −1). So σ in ³Fᵒ and ³Dᵒ needs new pairing code only, not new integrals; its values will be rationals plus
+logarithmic parts (r2_exact's ln A and ln B, rm2_exact's), taken at high precision.
+
+**4. Trials: the rung at 5 on ω 4 and 5** (`he_2p_pl3_steep.py`, appended to its output; run 52's ω 4 r2b and ω 5 std
+for comparison):
+
+| ω | ladder | odd, even functions | build, constants (s) | G₃,N − G₃ | F₃,N − F₃ | rest k P_L3 − G₃,Nk² − F₃,Nk at 10³, 10⁴, 10⁵ | (G₃,N − G₃)K³/3 at K = 10³ |
+|---|---|---|---|---|---|---|---|
+| 4 | r2b (run 52) | 1 767, 1 493 | 357, 353 | 7.95 × 10⁻⁷ | −2.4 × 10⁻⁵ | −38.7, −45.3, −56.0 | 265 |
+| 4 | std5 | 1 287, 1 013 | 343, 295 | 9.71 × 10⁻⁷ | +8.2 × 10⁻⁴ | −39.6, −53.7, −128.0 | 324 |
+| 5 | std (run 52) | 1 664, 1 250 | 294, 455 | 7.27 × 10⁻⁶ | +0.0101 | −48.9, −138.3, −833.1 | 2 422 |
+| 5 | std5 | 1 824, 1 410 | 610, 597 | 2.69 × 10⁻⁷ | +4.2 × 10⁻⁴ | −39.4, −51.3, −106.9 | 90 |
+| 5 | r2b | 2 464, 2 050 | 1 141, 1 189 | 1.79 × 10⁻⁷ | −3.1 × 10⁻⁴ | (no rows) | 60 |
+
+- **With the rung at 5 the gap keeps falling with ω**: r2b 7.95 × 10⁻⁷ → 1.79 × 10⁻⁷ (ω 4 → 5, a factor 4.4), std5 9.71
+  × 10⁻⁷ → 2.69 × 10⁻⁷ (a factor 3.6), against 7.27 × 10⁻⁶ for std at ω 5. std5 stays within 25 % (ω 4) and 50 % (ω 5)
+  of r2b with about a quarter fewer odd functions, so for G₃ the rung at 5 matters far more than the density above it.
+- **F₃,N against appendix C's F₃**: std5 lies above it by 8.2 and 4.2 × 10⁻⁴ (ω 4, 5), r2b below it by 2.4 × 10⁻⁵ and
+  3.1 × 10⁻⁴. The r2b gap grew from ω 4 to 5, so the sign and size of F₃,N − F₃ at this level are not a convergence
+  measure (a projection with gaps bounds neither side, section 65, and the printed F₃ uses HΦ = EΦ); in the subtracted
+  form F₃ drops out anyway.
+- **The rest against each basis's own constants** at 10⁵ is −128 and −107 on std5 (ω 4, 5) against −56 on r2b (ω 4): the
+  ladder's density above the rung shows at the top of the k range.
+- Time and memory: ω 5 r2b took 39 minutes of wall time beside the other jobs on a machine with 2 physical cores, and at
+  most 3.6 GB; ω 5 std5 with rows 24 minutes and 2.0 GB; ω 4 std5 with rows 13 minutes and 1.1 GB. A trial of ω 6 std5
+  (2 451 odd and 1 855 even functions) was stopped after 12 minutes, before it printed anything, as it could not finish
+  in the run.
+
+Per channel (`he_2p_pl3_steep.py parts`): on std5, the parts w_L bᵀS⁻¹b/N and W_L b_wᵀS⁻¹b/N move from ω 4 to 5 by −6 ×
+10⁻⁶ (³Pᵒ), −2.4 × 10⁻⁵ (³Dᵒ), −2.2 × 10⁻⁵ (³Fᵒ), −7.0 × 10⁻⁴ (³S), +8.0 × 10⁻⁵ (³Pᵉ) and −1.32 × 10⁻³ (³Dᵉ) (from ω 3
+to 4: −9 × 10⁻⁵, −2.2 × 10⁻⁵, −1.5 × 10⁻⁴, −2.8 × 10⁻³, +4.8 × 10⁻⁴, −5.1 × 10⁻³). The even channels lead, and they
+follow Φ itself: G₃,N on std5 steps by −3.73 × 10⁻⁴ from ω 4 to 5, as appendix C's G₃ on the same Φ does (−3.73 × 10⁻⁴);
+their difference, the gap, is the part that the bases still miss.
+
+**Next, for a blind run, before rule HE2P-E3:** (1) σ in ³Fᵒ and ³Dᵒ by the route of item 3, with section 27's code
+checks: with H replaced by the identity the code gives b back, and with the source replaced by a basis function F_l it
+gives the exact H_nl of `he_2p_odd.fast_matrices`; then (O4)'s analogue on 1s2p; (2) σ in ³Pᵒ (po.py's identity (2), as
+`he_pl3_sub.p_vectors` did for 2³S) and η = ⟨F|A|Y⟩, ζ = ⟨F|A|v⟩ in ³S, ³Pᵉ and ³Dᵉ (de.py's couplings,
+`he_2p_fastmat.de_ket`), each after its own inventory; (3) R_N(k) on the steep bases, the plateau P_N(k) − G₃k −
+R_N(k)/10 at small k against appendix C's F₃, and A₃,N = lim kR_N/10; (4) appendix C's A₃ to D₃ for 2³P; trials; then
+the rule (the ³Pᵒ own level deflated and its pole part dropped; the 2³S pole of the W term by principal value, as for
+P_L2), its rows and one application.
