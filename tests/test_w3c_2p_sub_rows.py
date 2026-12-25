@@ -1,0 +1,56 @@
+"""W3c run 60: he_2p_sub_rows.py, the subtracted form's rows -R_N(k)/10 of P_L3 for 2³P at k >= 0 in all six channels,
+with the ³Pᵒ own level and the ³S channel's 2³S pole deflated (NOTES.md section 73).
+
+On the shared 2³P state at omega 2 without steep functions (fast) and with std5 (slow): (R1) the k = 0 values and the
+A3_N parts equal the stored readings of the same bases; (R2) deflated = plain solve at each k; (R3) the residues equal
+those read off plain solves on both sides of each pole; (R4) k (k R_N/10 - A3_N) tends to C_N like 1/k; (R5) in ³S the
+subtracted residue's factors are k_s times the plain sources' to 1 %.
+"""
+import os
+import sys
+
+import flint
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "helium", "checks", "w3c"))
+
+import he_2p_sub_rows as R  # noqa: E402
+
+STD5 = ("5", "10", "40", "160", "640", "2560")
+
+
+def _check(out):
+    assert set(out["r1"]) == {"Fo", "Do", "Po", "S", "Pe", "De"}
+    for L, (n_ok, _, ok0, _, oka) in out["r1"].items():
+        assert n_ok and ok0 and oka, L
+    for row in out["rows"]:
+        assert row["dmax"] < flint.arb("1e-60"), row["k"]
+    for L, (a, a_plain) in out["r3"].items():
+        assert abs(a - a_plain) < abs(a) * flint.arb("1e-10"), L
+    d = out["data"]
+    assert flint.arb("0.040") < d["S"]["kpole"] < flint.arb("0.045")
+    assert flint.arb(0) < d["Po"]["kpole"] < flint.arb("1e-3")
+    for r in d["S"]["ratio"]:
+        assert abs(r - 1) < flint.arb("0.01")
+    gaps = [abs(b["g"] - out["C"]) for b in out["big"]]
+    assert gaps[-1] < abs(out["C"]) * flint.arb("1e-8")
+    for g1, g2 in zip(gaps[:-1], gaps[1:]):
+        assert g2 < g1 / 50
+    assert out["rows"][0]["k"] == "0"
+
+
+def test_rows_omega2():
+    out = R.case(2, (), ks=("0", "1/10", "1000"), big=("1000000000000", "100000000000000"))
+    _check(out)
+    # without steep functions the basis's spectrum ends low enough that at k = 1000 k R_N/10 - A3_N is near C_N/k
+    last = out["rows"][-1]
+    k = R.kval(last["k"])
+    assert abs(-k * last["q"] - out["A3"]) < 2 * abs(out["C"]) / k
+
+
+@pytest.mark.slow
+def test_rows_omega2_std5():
+    out = R.case(2, STD5, ks=("0", "1/100", "1", "100000"),
+                 big=("1000000000000", "100000000000000", "10000000000000000"))
+    _check(out)
