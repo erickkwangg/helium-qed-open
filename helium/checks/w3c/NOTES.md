@@ -1571,7 +1571,14 @@ lines 390 to 405, the head of `he_2p_sub_subset_trial.py`, a `grep` for the prec
 the breach), W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes`
 of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The fast tests were run without
 `tests/test_w3_*.py` (two shard lists from `tools/test_shards.py` filtered by `grep -v`; only their word counts and their
-count of `test_w3_` (0) were printed).
+count of `test_w3_` (0) were printed). Later in the run, for section 68's precision audit: `grep` lines and short line
+ranges of W3c's own `he_el3_rows.py`, `he_pl3.py`, `he_el3.py`, `he_2p_dj.py`, `he_el2p_rows.py` and the other 2³P
+modules that import mpmath, and R3c's `po.po_set`. To check the journal's join, lines 4893 to 4899 (the end of W3c's
+run 54 entry and the start of run 55's). `tools/agent_preflight.py` was run once with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset, its output saved to `/tmp`; only its `run`, `task` and `role` lines were printed. Every
+`git pull` and `git push` wrote its output to a file in `/tmp` that was not printed (only the exit codes were). The
+task-file edits were made by scripts that changed only W3c's entry and printed only whether every other line was
+unchanged (true, twice).
 
 **Decision for run 55, as for runs 1, 2, 12, 40, 43 and 46.** This session has seen the lead's final 2³S values, the
 lead's E_L2 of 2³P with the published value, and two of the lead's large-k constants of P_L3 for 2³P, among them A₃, the
