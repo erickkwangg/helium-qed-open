@@ -10142,8 +10142,8 @@ quantity. Nothing here is compared with the lead's or a published value.
 
 ## 94. Run 79: an error in the 2p electron's δφ, in the one-electron model: the rows' D moves by −ΔT1 exactly, A₁ not at all, and the window (100, 10⁵) sees only the low rungs' share; the two-electron operator step in SymPy (one electron only; no helium number)
 
-Code `hyd_2p_dphi_basis.py` (new; output `hyd_2p_dphi_basis_output.txt`, 61 s), test
-`tests/test_w3c_hyd_2p_dphi_basis.py` (3 tests, 3 s, in the fast set). One electron only (hydrogen-like 2p, Z = 2):
+Code `hyd_2p_dphi_basis.py` (new; output `hyd_2p_dphi_basis_output.txt`, 57 s), test
+`tests/test_w3c_hyd_2p_dphi_basis.py` (4 tests, 3 s, in the fast set). One electron only (hydrogen-like 2p, Z = 2):
 section 0's record of run 79 rules out helium numbers this run. The identities are exact (SymPy); the basis values are
 FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (least squares, residuals printed).
 
@@ -10194,6 +10194,16 @@ FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (leas
   P·((PV)F) = Z(K₁ + K₂)F + Z[(r₁/r₁³)·∇₂ + (r₂/r₂³)·∇₁]F. Without the cross term the step fails (a control). So, if Φ
   were exact, an error ε in δψ would move the rows' D by −ΔT2 + X + Δ, with X = (2Z/N)⟨ε|[(r₁/r₁³)·∇₂ + (r₂/r₂³)·∇₁]Φ⟩
   and Δ = (8πZ/N)⟨ε|[δ³(r₁) + δ³(r₂)]Φ⟩. In one electron X = Δ = 0, which gives the −1 above.
+- **After the first push: the non-interacting 1s2p ³P state** (`product_x`, `product_angular`; same output file).
+  Φ_m = [s(1)p_m(2) − p_m(1)s(2)]/√2 with s = e^(−Zr) and p_m = x_m e^(−Zr/2) at Z = 2, and ε the same error of the 2p
+  electron, [s(1)ε_m(2) − ε_m(1)s(2)]/√2. Parity (⟨s|p⟩ = ⟨ε|s⟩ = 0, odd integrands) and ⟨ε|p⟩ = 0 (below 10⁻⁷⁶ on every
+  basis) leave ΔT2 = ΔT1 and Δ = 0, and X = −(8Z⁴/I₄)[I₂J₂ − (Z/3)I₁J₁] from exchange alone, with I₄ = ∫r⁴f²,
+  I₁ = ∫r e^(−Zr) f, J₂ = ∫r² e^(−Zr)(f + rf′/3), I₂ = ∫r h e^(−Zr), J₁ = ∫r³ h e^(−Zr) (h the error's radial part,
+  f = e^(−Zr/2)); the 36 angular factors and the assembly are exact in SymPy. Results: **X/ΔT2 = 1.580 on every basis**
+  (1.579 9 on the core basis, 1.580 1 to 1.580 2 with rungs to κ 8, 32 and 128, falling to 1.567 with every rung), near 4Z³J₂ = 128/81 = 1.580 25, its
+  limit for an error at the nucleus. So the rows' D moves by **+0.58 ΔT2**: exchange alone turns the one-electron −1
+  into the sign section 93 found in helium (+2.06 on the window). The rest of the gap to +2.06 is not explained here
+  (screening and correlation of the real state, (H − E)Φ, the deflated pole, the window).
 - **What this gives 2³P (proposals; the next blind run checks them in helium).**
   1. In one electron the rows' D moves by −1 times T1's change; section 93 found +2.06 times T2's change in helium
      (same sign, on the window). The difference can come from X and Δ (zero in one electron), from the finite Φ's own
@@ -10206,5 +10216,8 @@ FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (leas
      0.8/κ_top), and its δψ part read on the window the tail estimator fits.
   3. On the rule's grid the rows converge in δψ's steep rungs much sooner than T2 does; a rule can take the rows with
      fewer rungs than its D₁ needs, if it says so.
-- Not covered: exchange, correlation and the screening of a real 2p electron (the model has none); the ³S channel's
-  2³S pole; P_ver and the Q part (only δφ's part of P_pwf is modelled).
+  4. (After the first push.) The product state shows that X is not small: there it is 1.58 times T2's change.
+     A blind run should compute X (and Δ, which vanishes only for an uncorrelated state) on the shared states before
+     reading section 93's ratio as a property of the rows.
+- Not covered: correlation and the screening of a real 2p electron (the product state has exchange only); the ³S
+  channel's 2³S pole; P_ver and the Q part (only δφ's part of P_pwf is modelled).

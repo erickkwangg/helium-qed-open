@@ -299,6 +299,84 @@ def table(Z=ZDEF, ladder="L240", ks=KS, prec=PREC, names=None):
     return out
 
 
+def product_angular():
+    """SymPy check of product_x's reduction: the angular integrals of the four one-electron matrix elements are
+    delta_am times the stated radial factors (s = S(r), p_m = x_m F(r), eps_m = x_m H(r), generic S, F, H):
+    <s|x_a/r^3|p_m> -> (4pi/3) Int r S F, <eps_m|d_a s> -> (4pi/3) Int r^3 H S', <eps_m|x_a/r^3|s> -> (4pi/3) Int r H S,
+    <s|d_a p_m> -> 4pi Int r^2 S (F + r F'/3); and, with radial integrals as symbols and N = <s|s> * 4pi I4,
+    -(2Z/N) sum_(a,m) [...] assembles to product_x's -(8 Z^4/I4)[I2 J2 - (Z/3) I1 J1] at <s|s> = pi/Z^3."""
+    rr, th, ph = sp.symbols("r theta phi", positive=True)
+    S, F, H = (sp.Function(nm) for nm in ("S", "F", "H"))
+    xs = [rr * sp.sin(th) * sp.cos(ph), rr * sp.sin(th) * sp.sin(ph), rr * sp.cos(th)]
+    n = [q / rr for q in xs]
+
+    def ang(expr):
+        return sp.simplify(sp.integrate(sp.integrate(sp.expand(expr) * sp.sin(th), (th, 0, sp.pi)), (ph, 0, 2 * sp.pi)))
+
+    res = []
+    dS, dF = sp.diff(S(rr), rr), sp.diff(F(rr), rr)
+    for a in range(3):
+        for m in range(3):
+            d = 1 if a == m else 0
+            # <s|x_a/r^3|p_m>: integrand S x_a x_m F / r^3 (times r^2 dr dOmega)
+            res.append(ang(S(rr) * xs[a] * xs[m] * F(rr) / rr ** 3) - d * sp.Rational(4, 3) * sp.pi * S(rr) * F(rr) / rr)
+            # <eps_m|d_a s>: d_a S(r) = S'(r) x_a/r
+            res.append(ang(xs[m] * H(rr) * dS * n[a]) - d * sp.Rational(4, 3) * sp.pi * rr * H(rr) * dS)
+            # <eps_m|x_a/r^3|s>
+            res.append(ang(xs[m] * H(rr) * xs[a] * S(rr) / rr ** 3) - d * sp.Rational(4, 3) * sp.pi * H(rr) * S(rr) / rr)
+            # <s|d_a p_m>: d_a (x_m F) = delta_am F + x_m F'(r) x_a/r
+            res.append(ang(S(rr) * (d * F(rr) + xs[m] * dF * n[a])) - d * 4 * sp.pi * S(rr) * (F(rr) + rr * dF / 3))
+    res = [sp.simplify(v) for v in res]
+    Zs, I1, I2, J1, J2, I4 = sp.symbols("Z I1 I2 J1 J2 I4", positive=True)
+    pi43 = sp.Rational(4, 3) * sp.pi
+    ss = 4 * sp.pi * sp.integrate(rr ** 2 * sp.exp(-2 * Zs * rr), (rr, 0, sp.oo))           # <s|s> for s = e^(-Zr)
+    terms = 3 * (pi43 * I1 * pi43 * (-Zs) * J1 + pi43 * I2 * 4 * sp.pi * J2)                # sum over a = m
+    X = -2 * Zs / (ss * 4 * sp.pi * I4) * terms
+    assembled = sp.simplify(X - (-8 * Zs ** 4 / I4 * (I2 * J2 - Zs / 3 * I1 * J1)))
+    return {"residuals": res, "all zero": all(v == 0 for v in res), "<s|s>": ss, "assembly residual": assembled}
+
+
+def product_x(Z=ZDEF, names=None, prec=PREC):
+    """The cross term X of `identity2` on the non-interacting 1s2p 3P state Phi_m = [s(1) p_m(2) - p_m(1) s(2)]/sqrt 2
+    (s = e^(-Zr), p_m = x_m e^(-Zr/2)), for eps = [s(1) eps_m(2) - eps_m(1) s(2)]/sqrt 2 with eps_m the 2p electron's
+    error of each basis. Parity and <eps|p> = 0 leave
+        dT2 = -2Z<eps|K p>/<p|p> = dT1,   Delta = 0,
+        X = -(2Z/N) sum_(a,m) [<s|x_a/r^3|p_m><eps_m|d_a s> + <eps_m|x_a/r^3|s><s|d_a p_m>],   N = <s|s> sum_m <p_m|p_m>,
+    and the angular sums give X = -(8Z^4/I4)[I2 J2 - (Z/3) I1 J1] with I4 = Int r^4 f^2, I1 = Int r e^(-Zr) f,
+    J2 = Int r^2 e^(-Zr)(f + r f'/3), I2 = Int r h e^(-Zr), J1 = Int r^3 h e^(-Zr) (h = eps's radial part, f = e^(-Zr/2)).
+    The two-electron element reduces to these products because <s|p> = <eps|s> = 0 (parity), <s|x_a/r^3|s> =
+    <s|d_a s> = 0 (odd integrands) and <eps|p> = 0 (the bordered solve; returned per basis); the angular factors and
+    the assembly are checked in SymPy by product_angular. I1, J2 and I4 are checked against direct SymPy integrals.
+    As eps concentrates at the nucleus, X/dT1 -> 4 Z^3 J2 = 128/81. Returns {basis: (dT1, X, X/dT1, <eps|p>/4pi)}."""
+    Zs = sp.Integer(Z)
+    beta = Zs / 2
+    f = sp.exp(-beta * r)
+    I4 = sp.integrate(r ** 4 * f ** 2, (r, 0, sp.oo))
+    I1 = sp.integrate(r * sp.exp(-Zs * r) * f, (r, 0, sp.oo))
+    J2 = sp.integrate(r ** 2 * sp.exp(-Zs * r) * (f + r * sp.diff(f, r) / 3), (r, 0, sp.oo))
+    assert (I4, I1, J2) == (24 / Zs ** 5, sp.Rational(4, 9) / Zs ** 2, sp.Rational(32, 81) / Zs ** 3)
+    st = tp.state("2p", Z)
+    gsplit = tp.split(st["g"] * f, beta)
+    ex = {m: sum(q * tp.mom(p + m, Zs + beta, j) for (p, j), q in gsplit.items()) for m in (1, 3)}
+    out = {}
+    with tp.h2._prec(prec):
+        exI2, exJ1 = tp.arb_of(sp.expand(ex[1])), tp.arb_of(sp.expand(ex[3]))
+        bs = bases(Z)
+        if names is not None:
+            bs = {key: bs[key] for key in names}
+        zq = [(flint.arb(1), 0, Zs)]
+        for name, basis in bs.items():
+            comps, _ = solve_dphi(basis, Z)
+            I2 = _int(comps, zq, 1) - exI2
+            J1 = _int(comps, zq, 3) - exJ1
+            X = -8 * _q(Zs ** 4 / I4) * (I2 * _q(J2) - _q(Zs / 3 * I1) * J1)
+            bp = basis_parts(comps, Z)
+            dT1 = -2 * flint.arb(Z) * (bp["gk"] - tp.arb_of(exact_parts(Z)["gk"])) / _q(exact_parts(Z)["N"])
+            eps_p = _int(comps, [(flint.arb(1), 0, beta)], 4)          # <eps|p>/(4 pi): the exact dphi's is 0
+            out[name] = (dT1, X, X / dT1, eps_p)
+    return out
+
+
 def fit_window(W, lo, hi):
     """W = D + (E + F ln k)/sqrt k on lo <= k <= hi (least squares at 30 digits): D and the largest residual."""
     pts = [(mp.mpf(str(sp.N(k, 40))), tp.to_mp(w)) for k, w in W if lo <= sp.N(k) <= hi]
@@ -362,6 +440,17 @@ def main():
         dd = tp.to_mp(e["dD"])
         print("  %-12s window: %12s (res %8s)  high: %12s (res %8s)  dD %12s  window/dD %8s" % (
             nm, mp.nstr(d1, 6), mp.nstr(r1, 2), mp.nstr(d2, 8), mp.nstr(r2, 2), mp.nstr(dd, 8), mp.nstr(d1 / dd, 4)))
+    print()
+    pa = product_angular()
+    print("non-interacting 1s2p 3P state (s = e^(-Zr), p = x e^(-Zr/2)): product_angular's 36 angular factors exact: %s,"
+          " <s|s> = %s, assembly residual %s" % (pa["all zero"], pa["<s|s>"], pa["assembly residual"]))
+    assert pa["all zero"] and pa["assembly residual"] == 0
+    print("eps = [s(1) eps(2) - eps(1) s(2)]/sqrt 2: dT2 = dT1, Delta = 0, and the rows' D moves by -dT2 + X")
+    print("%-12s %12s %12s %10s %14s %10s" % ("basis", "dT2 = dT1", "X", "X/dT2", "dD/dT2", "<eps|p>"))
+    for name, (d, x, rt, ep) in product_x(ZDEF).items():
+        print("%-12s %12s %12s %10s %14s %10s" % (name, mp.nstr(tp.to_mp(d), 6), mp.nstr(tp.to_mp(x), 6),
+              mp.nstr(tp.to_mp(rt), 6), mp.nstr(tp.to_mp(rt) - 1, 6), mp.nstr(tp.to_mp(ep), 2)))
+    print("limit of X/dT2 for an error at the nucleus: 4 Z^3 J2 = 128/81 = %s" % mp.nstr(mp.mpf(128) / 81, 6))
     print()
     print("total %.0f s" % (time.time() - t0))
 

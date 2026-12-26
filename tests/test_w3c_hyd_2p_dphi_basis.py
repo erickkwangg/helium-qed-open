@@ -58,3 +58,20 @@ def test_bases_small_ladder(M):
         assert abs(dT1 - stored[name]) < mp.mpf(10) ** -30, (name, dT1)
         w = tp.to_mp(e["W"][0][1])
         assert abs(w - dD) < mp.mpf("0.02") * abs(dD), (name, w, dD)      # W(1e8) near dD (L96 is sparse)
+
+
+def test_product_state_cross_term(M):
+    """The non-interacting 1s2p 3P state: product_angular's 36 angular factors and the assembly of X are exact (SymPy);
+    on the core basis and with one rung, <eps|p> = 0, dT2 = dT1 and X/dT2 is within 1e-3 of 128/81 (the limit for an
+    error at the nucleus), so the rows' D moves by about +0.58 dT2 (one electron: -1)."""
+    import mpmath as mp
+    import sympy as sp
+    import hyd_2p_pl1_tail as tp
+    pa = M.product_angular()
+    assert pa["all zero"] and pa["assembly residual"] == 0 and pa["<s|s>"] == sp.pi / sp.Symbol("Z", positive=True) ** 3
+    out = M.product_x(2, names=["core", "core+8"])
+    for name, (d, x, rt, ep) in out.items():
+        assert abs(tp.to_mp(ep)) < mp.mpf(10) ** -100
+        assert abs(tp.to_mp(rt) - mp.mpf(128) / 81) < mp.mpf(10) ** -3, (name, rt)
+        assert tp.to_mp(rt) - 1 > mp.mpf("0.5")
+    assert abs(tp.to_mp(out["core"][0]) - mp.mpf(76) / 135) < mp.mpf(10) ** -30

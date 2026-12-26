@@ -69,4 +69,17 @@ fits W = D + (E + F ln k)/sqrt k on the helium window (100, 100000) and on (1e7,
   core+8192    window:  -1.03306e-5 (res   3.1e-8)  high: -7.6927761e-5 (res   1.8e-5)  dD -0.00010850792  window/dD  0.09521
   core+32768   window:  -1.02121e-5 (res   2.8e-8)  high: -1.5338858e-5 (res   4.8e-6)  dD -3.4793347e-5  window/dD   0.2935
 
-total 61 s
+non-interacting 1s2p 3P state (s = e^(-Zr), p = x e^(-Zr/2)): product_angular's 36 angular factors exact: True, <s|s> = pi/Z**3, assembly residual 0
+eps = [s(1) eps(2) - eps(1) s(2)]/sqrt 2: dT2 = dT1, Delta = 0, and the rows' D moves by -dT2 + X
+basis           dT2 = dT1            X      X/dT2         dD/dT2    <eps|p>
+core             0.562963     0.889447    1.57994       0.579938  -1.9e-116
+core+8           0.105629     0.166911    1.58016       0.580157  -6.2e-111
+core+32         0.0253969    0.0401314    1.58017       0.580168  -1.9e-106
+core+128       0.00631124   0.00997253    1.58012       0.580123  -2.1e-102
+core+512       0.00158332    0.0025015    1.57991       0.579912   -1.2e-95
+core+2048     0.000403389   0.00063698    1.57907       0.579072   -5.9e-90
+core+8192     0.000108508  0.000171008    1.57599       0.575993   -8.5e-85
+core+32768     3.47933e-5   5.45233e-5    1.56706        0.56706   -2.6e-77
+limit of X/dT2 for an error at the nucleus: 4 Z^3 J2 = 128/81 = 1.58025
+
+total 57 s
