@@ -5399,3 +5399,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 05:54 UTC — W3c Blind check of W3 (run 75)
+- Did: Run 75 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (387c2bd), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end by its heading list and line ranges (W3c's runs 70 to 74 only). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **A one-electron test for E_L1 of 2³P.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand runs over photon energies k up to infinity. Above k = 10⁴ the rules fit the integrand's shape and integrate the fit. That fit was calibrated on He⁺, a single 1s electron. A 2³P state also has a 2p electron, whose part had never been tested.
+  - New `hyd_2p_pl1_tail.py` computes this integrand exactly for one hydrogen-like 2p electron, split into s and d waves. SymPy finds the relativistic correction to the 2p state that the integrand needs, in closed form.
+- Found:
+  - **Closed forms.** For 2p the integrand's two large-k constants are A₁ = −7Z⁴/48 and D₁ = Z⁶/64 (Z is the nuclear charge). All of D₁ comes from one term, the Darwin term; the other parts cancel exactly.
+  - **The published formula passes on 2p.** YPP18's printed formula for D₁ (its appendix A, as W3c typed it in run 30), reduced to one electron, also gives Z⁶/64 on 2p. Four of its terms cancel, and one term carries all of it.
+  - **The rows confirm it.** Fitted from the rows, D₁ is 0.999 999 03 at Z = 2 (exact: 1), and 1/64 to 2 × 10⁻⁷ at Z = 1. That was an open test from run 4 (NOTES section 12): the 1s electron had only shown that this term vanishes there, never its size. For 2³P that size matters.
+  - **Checks.** The same code on 1s gives W3c's older 1s rows (run 3, other code) to 10⁻⁵⁷. Two dense bases agree to 1.5 × 10⁻⁶ or better up to k = 10¹⁰. The bases run 66 used for a similar 2p test were too sparse here above k = 10⁶.
+  - **The fit holds the 2p part.** Rule HE-E1's tail fit misses the 2p part beyond 10⁴ by 3.3 × 10⁻⁵ at Z = 2. That is 0.04 % of what it misses on He⁺ (0.087). At Z = 1, nearer the screened outer electron of helium, it misses by 10⁻⁷. So a rule for 2³P needs no extra uncertainty term for the 2p electron (a proposal).
+  - The 2p part has no "ln k" term, unlike 1s. Its leading term is −(√2/24)Z² times the 2p state's p·δ·p average, to 10⁻⁷ (an observation, not derived).
+  - Tests: the fast set passed (1 515 passed, 6 skipped, without the lead's test files; two shards of 14 and 12 minutes). The new `tests/test_w3c_hyd_2p_pl1_tail.py` passes in full (6 tests; 9 s), and its fast tests ran in the shards too.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). My first SymPy version used `integrate` on logarithms and stalled; I stopped that process (mine) and used closed forms. I started the full run once before it stored its rows; I stopped it (mine) and ran it again with storage. Run 66's bases, which I tried first, were too sparse for this integrand; denser ones fixed it. One sleep in my waiting loop outran the tool's 2-minute limit and moved to the background (no effect on results).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: the 2³P state's own D₁ (appendix A's terms written for a P state, checked first on a 1s-times-2p product state); P_ver's rows on rule-sized steep bases (³Dᵉ needs a faster method or the DGX Spark); then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

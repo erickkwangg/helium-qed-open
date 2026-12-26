@@ -9660,8 +9660,8 @@ an estimate (finite basis; FLINT ball arithmetic at 400 bits, radii below 10⁻�
   1s(r₁)2p(r₂) at Z = 2 the two add (the fit is linear in y) to −0.087 23.
 - **What this gives rule HE2P-E1 (proposals; the rule decides).**
   - The tail: EFGHI as in rule HE-E1, its U_CAL from He⁺ (0.175). The 2p electron's part of the shape (E, G, H, I;
-    no F) lies inside EFGHI, and its error is 4 × 10⁻⁴ of He⁺'s at Z = 2, less with the screened outer electron
-    (Z = 1: 1.1 × 10⁻⁷). So no separate calibration term is needed for it.
+    no F) lies inside EFGHI, and its error is 4 × 10⁻⁴ of He⁺'s at Z = 2, and smaller still for a screened outer
+    electron (1.1 × 10⁻⁷ in I₁ at Z = 1). So no separate calibration term is needed for it.
   - D₁: Φ's own D₁ can start from appendix A's printed D₁ on Φ (he_d1.py's terms written for a P state), with the p δ p
     term's coefficient now tested on the 2p electron. Reading (a) against (b) for the 1s electron's cusp term, and the
     gap from correlation (section 43's route for 2³S), are not touched by this test.
