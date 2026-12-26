@@ -2447,6 +2447,43 @@ the lead's was seen. So it continued E_L1 of 2³P by section 87's item 2: α′ 
 2³S code (section 88), and after the first push section 87's item 3, the k = 0 guard with all three parts (section 89).
 Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 75 (2026-12-26, start 05:12 UTC): the slip of runs 5 to 74, nothing of the lead's seen
+
+Run 75 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -5 && ls`, the slip of runs 5 to 74 (an unfiltered `git log`). It printed only
+   W3c's own record: the two commits of W3c's run 74, the log lines of runs 73 and 74 and run 73's last commit (the
+   session's start-up context listed the same five), and the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last 8 headings (all W3c's, runs 67
+   to 74); then W3c's run 70 to 74 entries (lines 5262 to 5401, the file's end), by line range, not by `tail`.
+3. The names in this folder and in `tools/`; this file's line count and its first 150 `## ` and `### ` headings, lines
+   1 to 62 (run 1's record) and 2365 to 2450 (runs 73 and 74); `print_entry.py`'s lines 1 to 40.
+
+Then `print_entry.py W3c` (saved to a file; its line lengths, each line's first 400 characters, lines 5 to 7 in full, the
+status line's first 5 000 characters and the notes line's last 6 000 were shown); from there on the rule was kept. Also
+seen, all allowed: this file's last 16 `## ` headings, sections 12, 42, 44, 45 (lines 5279 to 5378), 79, 87, 88 and 89,
+and parts of 83 (lines 8911 to 9043, the middle cut to 600 characters a line); W3c's own code (`hyd_2p_tail.py` lines 1
+to 330 and its names, `hyd_pl1.py` lines 1 to 215 in parts, `hep_el1_tail.py` lines 1 to 200 and its names,
+`he_el1.py` lines 60 to 110 and its names, `hyd_el1.py`'s names, `he_d1.py` lines 1 to 60); `tools/test_shards.py`
+lines 1 to 45; python-flint's arb methods; `nproc`, `free`, `date` and `ps` of this run's own jobs (two of them stopped
+by their own process ids: a first test whose SymPy integrals were too slow, and the first full run, replaced by the
+stored one); and this run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from
+`tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 150 and
+150, their count of `test_w3_`, 0, and pytest's progress dots and summary lines were printed). Near the end:
+`tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role`
+lines printed), W3c's entry again by `print_entry.py` (line lengths, the start of its status line and the end of its
+notes line, to check this run's edits), `git status --short` and `git diff --stat` (this run's own files only), and
+`git pull --rebase` and `git push`, with their output in files in `/tmp` of which only the exit codes and byte counts
+were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 75.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 74: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 83's plan, item 4 (the tail beyond K with the 2p electron's
+part), on one electron, and with it section 12's open test of the p δ p term's coefficient (section 90). Its transcript
+holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -9555,3 +9592,82 @@ finite bases are estimates. Nothing here is compared with W3 or with a published
 - Cost: 34, 47, 96 and 147 s at ω 2 to 5 and 722 s at ω 6 (three workers, while other jobs ran), most of it δψ's two
   forms and, at ω 6, the channel build of run 72's `pver_n0` (run 73 stored no ω 6 row). The ω 2 to 5 rows were
   written under the file's first name and renamed to the name the code now gives.
+
+## 90. Run 75: exact one-electron rows of P_L1 for 2p by a radial reduction; 2p's δφ, A₁ and D₁ in closed form; appendix A's printed D₁ on 2p (section 12's open test); rule HE-E1's tail estimator on the 2p rows (one electron only; no helium number)
+
+Code `hyd_2p_pl1_tail.py` (output `hyd_2p_pl1_tail_output.txt`, rows in `hyd_2p_pl1_tail_rows/`), test
+`tests/test_w3c_hyd_2p_pl1_tail.py` (6 tests). Section 83's plan, item 4 (the tail beyond K with the 2p electron's part,
+as section 79 did for E_L3), and section 12's gap ("On hydrogen 2p the term is nonzero under every reading ... D₁ fitted
+from 2p rows at large k would test the coefficient that 2³P needs"). One electron only: the answers are fixed by the
+one-electron problem, and the estimator is rule HE-E1's own code, unchanged (`hep_el1_tail.fit` and `t_beyond`, with
+`he_el1`'s form EFGHI, window (300, 10⁴) and sub-windows). The closed forms are exact (SymPy); every number from rows is
+an estimate (finite basis; FLINT ball arithmetic at 400 bits, radii below 10⁻⁶⁹).
+
+- **The integrand** (as hyd_pl1.py, one electron, m-averaged): N P_L1 = Σ_m [2⟨∇δφᵐ|G|∇φᵐ⟩ + ⟨G∇φᵐ|H4 − E4|G∇φᵐ⟩],
+  H4 = −p⁴/8 + (Zπ/2)δ³(r), ⟨p⁴⟩ = |p²·|². ∂_a(xᵐh) = δ_am(h + rh′/3) + H2_am h′/r puts ∇φ and ∇δφ in l = 0 (weight 3)
+  and l = 2 (weight 2/3), section 79's split; the Darwin term acts in l = 0 as (Z/8)(Σxₙ)². Sources with ln r are exact
+  sums of Γ and digamma values.
+- **δφ of 2p in closed form** (`dphi_2p`). On 2p, (H4 − E4)φ is pointwise −(1/8)∇⁴φ − E4φ (φ(0) = 0). The ansatz
+  g = a/r + b ln r + cr + d solves (E − H)(gφ) = (H4 − E4)φ identically (no residual term left) with
+  **g = Z/(2r) − (Z²/3) ln r − Z³r/48 + d**, d from ⟨φ|δφ⟩ = 0 (97/144 − γ/3 at Z = 1). E4 = −7Z⁴/384, the textbook value.
+  The Z/(2r) term makes δφ finite and direction-dependent at the nucleus (xᵐ/r). Control: g without it leaves a residual.
+- **Exact constants.** A₁ = −2⟨∇δφ|∇φ⟩/N = **−7Z⁴/48** (a third in l = 0, two thirds in l = 2); ⟨p²⟩ = Z²/4; B₁ = C₁ = 0.
+  The first two terms of G = −1/k + (H − E)/k² − … give **D₁ = Z⁶/64**. All of it is the Darwin term between the two
+  p's, (Z/8)⟨p·4πδp⟩ (⟨p·4πδp⟩ = Z⁵/8); the other parts cancel exactly (at Z = 2: δφ part +7/3, p⁴ part −21/8, E4
+  part +7/24).
+- **Appendix A's printed D₁ on 2p** (`printed_d1_2p`; he_d1.py's transcription of YPP18 v3 source lines 735 to 766,
+  run 30, reduced to one electron: no electron 2, so the r₁₂, p₂ and r₂ terms drop; δφ_A = δφ + (Q − ⟨Q⟩)φ with
+  hyd_pl1's Q = −Z/(4r)). Per Z⁶: T1 = −2Z⟨δφ_A|Kφ⟩ = −5/192, T2 = −4E E4 = −7/768, T3 = ⟨(Z/r)(E − V)²⟩ = +19/768,
+  T4 = −⟨X⟩/2 = +1/96, T5 = (Z/2)⟨pπδ³(r)p⟩ = +1/64; the bracket times πZδ³(r) is zero on 2p. T1 to T4 cancel exactly
+  (none is zero), so **the printed D₁ on 2p is Z⁶/64, the same as the expansion's**, and its p δ p term carries all of
+  it.
+- **Checks of the code.** The same radial code on 1s (l = 1, hyd_pl1's δφ) equals hyd_pl1.py's rows (its own matrices
+  and sources, mpmath LU at 60 digits) to 1.6 × 10⁻⁵⁷ at k = 3 to 10⁷ (L96, Z = 2). On 2p, ⟨p²⟩ on the basis
+  (Σ_l W_l cᵀS⁻¹c/N) meets Z²/4 to 3.6 × 10⁻³⁹ (L240), which ties the two channels' sources and weights.
+- **The ladders** (`hyd_2p_pl1_tail.py ladders`, output `hyd_2p_pl1_tail_ladders_output.txt`; y at Z = 2 against
+  L240). Section 79's L96 and L120 (ratios 1.22 and 1.19) are 7.1 × 10⁻⁵ and 4.1 × 10⁻⁷ off at 10⁴, 0.045 and
+  8.3 × 10⁻⁵ at 10⁶, and fail beyond (−42 and −0.051 at 10⁸); L160 (ratio 1.15) is 8.0 × 10⁻⁵ off at 10⁸ and 0.042 at
+  10¹⁰. The rows here use **L240** = (240, 0.002Z, 1.1) and, as the check, L200 = (200, 0.003Z, 1.12): they agree to
+  1.5 × 10⁻¹² at 10⁴, 1.5 × 10⁻⁸ at 10⁸ and 1.5 × 10⁻⁶ at 10¹⁰. P_L1's p⁴ vertex needs denser ladders than P_L3's
+  rows did.
+- **The rows at large k** (Z = 2, L240; y = k^1.5(kP_L1 − A₁ − D₁/k)):
+
+  | k | 10² | 10³ | 10⁴ | 10⁶ | 10⁸ | 10¹⁰ | 10¹¹ |
+  |---|---|---|---|---|---|---|---|
+  | (kP_L1 − A₁)k | 0.727 149 | 0.940 212 | 0.986 290 | 0.998 989 | 0.999 905 | 0.999 991 | 0.999 997 |
+  | y | −2.728 506 | −1.890 672 | −1.371 035 | −1.010 831 | −0.952 080 | −0.943 982 | −0.943 219 |
+
+  - **The rows confirm D₁ = Z⁶/64.** D₁ fitted (10⁵ to 10¹⁰, D₁ + (E + F ln k)/√k + G/k) is 0.999 999 03 at Z = 2
+    (−9.7 × 10⁻⁷) and 0.015 624 996 3 at Z = 1 (−2.4 × 10⁻⁷ relative); a wrong D₁ would make y run like √k. B₁ = 0
+    holds: (kP − A₁)√k at 10⁸ is 1.0 × 10⁻⁴ = D₁/√k.
+  - **So section 12's gap is closed for one electron:** the printed D₁, with its p δ p term at the printed coefficient
+    (Z/2)π, holds on hydrogen 2p, under every reading of section 12 (on 2p the term has no cusp part). The 1s rows
+    (section 9) had shown only that the term must vanish on 1s.
+  - **The shape.** y tends to E = −0.942 808 6 (EGHI on 10⁶ to 10¹⁰; to 10¹¹ −0.942 808 8), with F (EFGHI) −3.5 × 10⁻⁷:
+    no ln k/k^1.5 term on 2p, unlike 1s (section 42). E/(Z²√2⟨p·4πδp⟩) = −0.041 666 655, so E = −(√2/24)Z²⟨p·4πδp⟩
+    (observed, not derived; P_L3's 2p had −5√2/3, section 79). At Z = 1, E = −0.007 365 695, Z⁷ times smaller (2p has
+    no logs in its constants, so kP_L1(k; Z) = Z⁴ kP_L1(k/Z²; 1)).
+- **Rule HE-E1's estimator on the 2p rows** (K = 10⁴; P2 nodes of G(12); T − true, in I₁):
+
+  | Z | true tail | EFGHI (300, 10⁴) | (700, 10⁴) | (300, 6 000) | (100, 10⁴) | EGHI (300, 10⁴) | EFGH | EFGI | EGH |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 2 | −0.023 691 006 | −3.27 × 10⁻⁵ (−0.14 %) | −2.5 × 10⁻⁵ | −4.1 × 10⁻⁵ | −4.0 × 10⁻⁵ | +2.4 × 10⁻⁵ | +1.7 × 10⁻⁴ | +9.4 × 10⁻⁴ | −4.9 × 10⁻⁵ |
+  | 1 | −1.691 760 × 10⁻⁴ | −1.1 × 10⁻⁷ (−0.065 %) | −7.4 × 10⁻⁸ | −1.5 × 10⁻⁷ | −2.6 × 10⁻⁷ | +6.5 × 10⁻⁸ | +1.4 × 10⁻⁷ | +3.5 × 10⁻⁶ | +2.3 × 10⁻⁸ |
+
+  The truth: Gauss-Legendre in ln k, 12 nodes per two decades on [10⁴, 10¹⁰] (16 nodes move it by 5 × 10⁻²⁴, L200 by
+  6 × 10⁻¹¹), plus 2y/√k beyond 10¹⁰ (−1.9 × 10⁻⁵ at Z = 2). At Z = 2 the error is −6.9 × 10⁻⁶ in E_L1. Against
+  He⁺(1s)'s −0.0872 with the same estimator (section 45), the 2p electron's share is 3.7 × 10⁻⁴; on the product state
+  1s(r₁)2p(r₂) at Z = 2 the two add (the fit is linear in y) to −0.087 23.
+- **What this gives rule HE2P-E1 (proposals; the rule decides).**
+  - The tail: EFGHI as in rule HE-E1, its U_CAL from He⁺ (0.175). The 2p electron's part of the shape (E, G, H, I;
+    no F) lies inside EFGHI, and its error is 4 × 10⁻⁴ of He⁺'s at Z = 2, less with the screened outer electron
+    (Z = 1: 1.1 × 10⁻⁷). So no separate calibration term is needed for it.
+  - D₁: Φ's own D₁ can start from appendix A's printed D₁ on Φ (he_d1.py's terms written for a P state), with the p δ p
+    term's coefficient now tested on the 2p electron. Reading (a) against (b) for the 1s electron's cusp term, and the
+    gap from correlation (section 43's route for 2³S), are not touched by this test.
+  - Ladders for P_L1's rows beyond 10⁴ must be dense (ratio about 1.1 here); on the rule's grid (k ≤ 10⁴) the sparse
+    one-electron ladders were already within 10⁻⁴ in y.
+- Not covered: exchange and correlation (the product state has neither); the 2³S pole of 2³P and the poles of this
+  model's 1s and 2s (k ≤ 1.5 at Z = 2, far below the window).
+- Cost: 419 s for the output (four workers; the rows of each ladder and Z about 50 to 100 s), stored in
+  `hyd_2p_pl1_tail_rows/` (a rerun reads them).
