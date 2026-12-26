@@ -577,7 +577,78 @@ def print_low_extra(n=1):
               f"{mp.nstr(w['gap difference'][1], 5)}, int_0^1e4 predicted {mp.nstr(w['d1 predicted'], 5)}", flush=True)
 
 
+FACTORS = ("9630", "9905")     # I1 over [0, 1e4] / (k dT at 1e4) of every dense step so far (sections 103 to 107)
+
+
+def _at(points, k):
+    return next(y for kk, y in points if kk == mp.mpf(k))
+
+
+def others_step(ladder="r2xa", others=("3/5", "2", "5/2"), top=1, k="10000"):
+    """Run 92 (section 108): the channels' steep pairs (kappa, o) with more exponents o for the other electron
+    (he_2p_pwf.rows' others; chan_for's default 3/5 and 2, while Phi's own sets are (3/5, 2) and (5/2, 5/2)). For each
+    extraN (N <= top) with both "4 LADDER[ extraN]" and "4 LADDER[ extraN] others O" stored, at the same Phi and delta
+    psi (asserted): the others step's gap difference and k dT at k, per part; and the extra step extra(N-1) -> extraN at
+    k on both bases, with the ratio new / old. The question: do the slow extra steps shrink once the steep pairs hold
+    Phi's 5/2?"""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    tag = " others " + ",".join(others)
+    rec = {}
+    for n in range(top + 1):
+        base = f"4 {ladder}" + (f" extra{n}" if n else "")
+        if base in allr and base + tag in allr:
+            rec[n] = (allr[base], allr[base + tag])
+    ref = allr[f"4 {ladder}"]
+    out = {"channels": {}, "others": {}, "extra": {}}
+    for n, (b, x) in rec.items():
+        for r in (b, x):
+            assert r["A1 direct"] == ref["A1 direct"] and r["E2"] == ref["E2"], f"another Phi or delta psi: {n}"
+        assert tuple(x["others"]) == tuple(others) and tuple(b["others"]) == ("3/5", "2"), n
+        assert (x.get("extra") or 0) == n and (b.get("extra") or 0) == n, n
+        gb, gx = gaps(b), gaps(x)
+        out["channels"][n] = (b["channels"], x["channels"])
+        out["others"][n] = {p: {"gap difference": gx[p] - gb[p],
+                                "k dT": _at(lr.offset_pair(view(x, p, p), view(b, p, p), p)["points"], k)}
+                            for p in ("B", "A", "Q")}
+    for n in rec:
+        if n - 1 in rec:
+            st = {}
+            for p in ("B", "A", "Q"):
+                old = _at(lr.offset_pair(view(rec[n][0], p, p), view(rec[n - 1][0], p, p), p)["points"], k)
+                new = _at(lr.offset_pair(view(rec[n][1], p, p), view(rec[n - 1][1], p, p), p)["points"], k)
+                st[p] = {"old": old, "new": new, "ratio": new / old}
+            out["extra"][n] = st
+    return out
+
+
+def print_others_step(ladder="r2xa", others=("3/5", "2", "5/2"), top=1):
+    v = others_step(ladder, others, top)
+    f0, f1 = (mp.mpf(f) for f in FACTORS)
+    print(f"W3c run 92: P_pwf of 2³P at omega 4 on {ladder}: the steep pairs' other electron with exponents {others} "
+          f"(chan_for's default 3/5, 2; Phi's sets (3/5, 2) and (5/2, 5/2)), with zero to {top} extra powers, same Phi and "
+          "delta psi (NOTES.md section 108). k dT at k = 1e4; Delta I1 over [0, 1e4] estimated as k dT x "
+          f"{FACTORS[0]} to {FACTORS[1]} (the dense steps' factors so far). Estimates on finite bases.", flush=True)
+    for n, w in v["others"].items():
+        print(f"  others step at extra{n} (channels {v['channels'][n][0]} -> {v['channels'][n][1]}):", flush=True)
+        for p, label in (("B", "delta psi (B)"), ("A", "delta psi (A)"), ("Q", "Q")):
+            y = w[p]["k dT"]
+            print(f"    {label}: k dT {mp.nstr(y, 5)}, gap difference {mp.nstr(w[p]['gap difference'], 5)}, Delta I1 "
+                  f"about {mp.nstr(y * f0, 4)} to {mp.nstr(y * f1, 4)}", flush=True)
+    for n, st in v["extra"].items():
+        print(f"  extra step extra{n - 1} -> extra{n}, k dT at 1e4, old steep pairs -> with {others}:", flush=True)
+        for p, label in (("B", "delta psi (B)"), ("A", "delta psi (A)"), ("Q", "Q")):
+            print(f"    {label}: {mp.nstr(st[p]['old'], 5)} -> {mp.nstr(st[p]['new'], 5)} (ratio "
+                  f"{mp.nstr(st[p]['ratio'], 4)})", flush=True)
+
+
 def main(argv):
+    if argv and argv[0] == "otherstep":      # run 92: otherstep [LADDER [O1,O2,... [TOP]]]
+        print_others_step(argv[1] if len(argv) > 1 else "r2xa",
+                          tuple(argv[2].split(",")) if len(argv) > 2 else ("3/5", "2", "5/2"),
+                          int(argv[3]) if len(argv) > 3 else 1)
+        return
     if argv and argv[0] == "bottom":
         print_bottom()
         return
@@ -616,13 +687,16 @@ def main(argv):
     # run 87: the word extraN builds the channels with N more powers on Phi's own exponent sets (he_2p_pwf.rows' extra),
     # stored under "OMEGA LADDER extraN"
     extra = next((int(w[5:]) for w in words if w.startswith("extra")), 0)
+    # run 92 (section 108): the word others=O1,O2,... pairs the channels' steep electron with these exponents of the
+    # other electron (he_2p_pwf.rows' others; chan_for's default is 3/5 and 2), stored under "... others O1,O2,..."
+    others = next((tuple(w[7:].split(",")) for w in words if w.startswith("others=")), None)
     install()
     print(f"W3c run 81: P_pwf's parts of 2³P on channel ladder {lad} = {pw.LADDERS[lad]} at omega {om}, delta psi on run "
           "69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). "
-          "Estimates." + (f" Run 87: {extra} more powers on Phi's own exponent sets in every channel." if extra else ""),
-          flush=True)
-    r = pw.rows(om, lad, wk, ks=ks, approx=approx, extra=extra)
-    store(f"{om} {lad}" + (f" extra{extra}" if extra else ""), r)
+          "Estimates." + (f" Run 87: {extra} more powers on Phi's own exponent sets in every channel." if extra else "")
+          + (f" Run 92: steep pairs (kappa, o) with o in {others}." if others else ""), flush=True)
+    r = pw.rows(om, lad, wk, ks=ks, approx=approx, extra=extra, others=others)
+    store(f"{om} {lad}" + (f" extra{extra}" if extra else "") + (f" others {','.join(others)}" if others else ""), r)
     print(f"gap lim k T - A1 direct on {lad}, omega {om}: " + ", ".join(f"{k} {mp.nstr(v, 5)}" for k, v in gaps(r).items()),
           flush=True)
 

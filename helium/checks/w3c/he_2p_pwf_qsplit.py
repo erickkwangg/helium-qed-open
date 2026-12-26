@@ -18,8 +18,14 @@ Checks: <Q_n> + <Q_e> = <Q> (he_2p_pwf.closed_q); T_n + T_e at each node against
 basis in he_2p_pwf_gap_rows.json (one q vector there, two here: the same code, so this tests the split's bookkeeping,
 not the code); the limits' sum against the stored Q limit; the direct values' sum against A1's stored Q part.
 
-Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_qsplit.py rows LADDER [OMEGA [WORKERS [approx] [extraN]]]
+Run 92 (section 108): `low` reads a step between two ladders at one extraN by Q's terms (default r2xq -> r2xql at
+extra1, the step below 10), and `rows` takes others=O1,O2,... (the steep pairs' other exponents, he_2p_pwf.rows'
+others), stored under "... others O1,O2,...".
+
+Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_qsplit.py rows LADDER [OMEGA [WORKERS [approx] [extraN]
+      [others=O1,O2,...]]]
       python helium/checks/w3c/he_2p_pwf_qsplit.py steps [LADDER [TOP]]                  (default r2xa 2)
+      python helium/checks/w3c/he_2p_pwf_qsplit.py low [LADDER_A LADDER_B [EXTRA]]     (default r2xq r2xql 1)
 """
 import json
 import os
@@ -56,14 +62,17 @@ def store(key, r):
         os.replace(tmp, OUT)
 
 
-def rows(omega, ladder, workers=2, ks=KS, approx=False, extra=0):
+def rows(omega, ladder, workers=2, ks=KS, approx=False, extra=0, others=None):
     """T_n(k) and T_e(k) at the nodes ks on chan_for(omega, steep = LADDERS[ladder], extra), with each part's <w>,
-    basis limit and direct value (see the module's text)."""
+    basis limit and direct value (see the module's text). others (run 92): the exponents paired with the channels'
+    steep electron, as he_2p_pwf.rows' others (chan_for's default 3/5 and 2)."""
     import he_2p_pk as pk
     import he_2p_pk_approx as pka
     pg.install()
     hv = pw.hv
     mp.mp.dps = pw.ea.DPS
+    if others:
+        C.chan_for.__defaults__ = (0, (), tuple(others))
     t0 = time.time()
     st = dp.State(omega)
     steep = pw.LADDERS[ladder]
@@ -90,6 +99,8 @@ def rows(omega, ladder, workers=2, ks=KS, approx=False, extra=0):
         out["approx"] = True
     if extra:
         out["extra"] = extra
+    if others:
+        out["others"] = list(C.chan_for.__defaults__[2])
     with ch._ctx():
         N = ch.N
         nv = flint.arb(N)
@@ -140,7 +151,8 @@ def against_record(r):
     """The split record r against he_2p_pwf_gap_rows.json's record of the same basis: T_n + T_e - T_Q at each node
     both hold, the limits' sum minus the stored Q limit, the direct values' sum minus A1's stored Q part."""
     mp.mp.dps = 30
-    key = f"{r['omega']} {r['ladder']}" + (f" extra{r['extra']}" if r.get("extra") else "")
+    key = f"{r['omega']} {r['ladder']}" + (f" extra{r['extra']}" if r.get("extra") else "") + (
+        f" others {','.join(r['others'])}" if r.get("others") else "")
     g = json.load(open(pg.OUT))[key]
     assert g["channels"] == r["channels"] and g["<Q>"] == r["<Q>"], key
     rq = {e["k"]: mp.mpf(e["Q"]) for e in g["rows"]}
@@ -195,7 +207,67 @@ def print_steps(ladder="r2xa", top=2):
                 for p in PARTS) + f"; sum {mp.nstr(w['nuclear'] + w['e-e'], 5)}", flush=True)
 
 
+def lowstep(low=("r2xq", "r2xql"), extra=1, ref="r2xa"):
+    """Run 92 (section 108): a step between two ladders at the same extraN by Q's terms (default the step below 10,
+    r2xq -> r2xql: steep pairs 5/4, 5/2 and 5 added), from the split records "4 LADDER extraN" of both: per part each
+    record's gap (limit - direct), the step's change of k T at every node both hold (k > 0) with the nuclear part's
+    share, the parts' sum against the full Q step of he_2p_pwf_gap_rows.json at the nodes its two records hold, and the
+    extra step 0 -> 1 on `ref` by parts at the same nodes (section 107), for scale."""
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    sfx = f" extra{extra}" if extra else ""
+    a, b = (allr[f"4 {lad}{sfx}"] for lad in low)
+    for x in (a, b):
+        assert (x.get("extra") or 0) == extra and x["<w>"] == a["<w>"] and x["direct"] == a["direct"], x["ladder"]
+    g = json.load(open(pg.OUT))
+    ga, gb = (g[f"4 {lad}{sfx}"] for lad in low)
+    out = {"channels": (a["channels"], b["channels"]),
+           "gaps": {lad: {p: mp.mpf(x["limit"][p]) - mp.mpf(x["direct"][p]) for p in PARTS} for lad, x in zip(low, (a, b))},
+           "checks": {lad: against_record(x) for lad, x in zip(low, (a, b))}, "step": {}}
+    kt = [{e["k"]: {p: mp.mpf(e["k"]) * mp.mpf(e[p]) for p in PARTS} for e in x["rows"]} for x in (a, b)]
+    fq = [{e["k"]: mp.mpf(e["k"]) * mp.mpf(e["Q"]) for e in x["rows"]} for x in (ga, gb)]
+    r0, r1 = allr[f"4 {ref}"], allr[f"4 {ref} extra1"]
+    kr = [{e["k"]: {p: mp.mpf(e["k"]) * mp.mpf(e[p]) for p in PARTS} for e in x["rows"]} for x in (r0, r1)]
+    for k in kt[1]:
+        if k == "0" or k not in kt[0]:
+            continue
+        w = {p: kt[1][k][p] - kt[0][k][p] for p in PARTS}
+        w["share"] = w["nuclear"] / (w["nuclear"] + w["e-e"])
+        if k in fq[0] and k in fq[1]:
+            w["full Q step"] = fq[1][k] - fq[0][k]
+        if k in kr[0] and k in kr[1]:
+            w["extra step on ref"] = {p: kr[1][k][p] - kr[0][k][p] for p in PARTS}
+        out["step"][k] = w
+    return out
+
+
+def print_lowstep(low=("r2xq", "r2xql"), extra=1):
+    v = lowstep(low, extra)
+    print(f"W3c run 92: P_pwf's Q part of 2³P at omega 4, the step {low[0]} -> {low[1]} at extra{extra} split by Q's terms, "
+          "nuclear -(Z/4)(1/r1 + 1/r2) and e-e 1/(2r) (NOTES.md section 108). Estimates on finite bases.", flush=True)
+    for lad, c in v["checks"].items():
+        print(f"  {lad} extra{extra}: check against {c['key']!r} of he_2p_pwf_gap_rows.json: T_n + T_e - T_Q at "
+              + ", ".join(f"k {k} {mp.nstr(x, 3)}" for k, x in c["nodes"])
+              + f"; limits {mp.nstr(c['limit'], 3)}; direct {mp.nstr(c['direct'], 3)}", flush=True)
+        print(f"    gaps (limit - direct): " + ", ".join(f"{p} {mp.nstr(gp, 6)}" for p, gp in v["gaps"][lad].items()))
+    print(f"  channels {v['channels'][0]} -> {v['channels'][1]}; gap steps: " + ", ".join(
+        f"{p} {mp.nstr(v['gaps'][low[1]][p] - v['gaps'][low[0]][p], 5)}" for p in PARTS))
+    print(f"  step {low[0]} -> {low[1]}, change of k T:")
+    for k, w in v["step"].items():
+        line = (f"    k {k:>6}: " + ", ".join(f"{p} {mp.nstr(w[p], 5)}" for p in PARTS)
+                + f"; sum {mp.nstr(w['nuclear'] + w['e-e'], 5)} (nuclear share {mp.nstr(w['share'], 4)})")
+        if "full Q step" in w:
+            line += f"; full Q step {mp.nstr(w['full Q step'], 5)}"
+        if "extra step on ref" in w:
+            line += "; over the extra step 0 -> 1 on r2xa: " + ", ".join(
+                f"{p} {mp.nstr(w[p] / w['extra step on ref'][p], 4)}" for p in PARTS)
+        print(line, flush=True)
+
+
 def main(argv):
+    if argv and argv[0] == "low":        # run 92: low [LADDER_A LADDER_B [EXTRA]]
+        print_lowstep(tuple(argv[1:3]) if len(argv) > 2 else ("r2xq", "r2xql"), int(argv[3]) if len(argv) > 3 else 1)
+        return
     if argv and argv[0] == "steps":
         print_steps(argv[1] if len(argv) > 1 else "r2xa", int(argv[2]) if len(argv) > 2 else 2)
         return
@@ -205,11 +277,12 @@ def main(argv):
         wk = int(argv[3]) if len(argv) > 3 else 2
         words = argv[4:]
         extra = next((int(w[5:]) for w in words if w.startswith("extra") and w[5:].isdigit()), 0)
+        others = next((tuple(w[7:].split(",")) for w in words if w.startswith("others=")), None)   # run 92
         approx = "approx" in words
         print(f"W3c run 91: P_pwf's Q part of 2³P split by Q's terms on channel ladder {lad} at omega {om}, extra {extra}"
               f"{', approx' if approx else ''} (NOTES.md section 107). Estimates.", flush=True)
-        r = rows(om, lad, wk, approx=approx, extra=extra)
-        store(f"{om} {lad}" + (f" extra{extra}" if extra else ""), r)
+        r = rows(om, lad, wk, approx=approx, extra=extra, others=others)
+        store(f"{om} {lad}" + (f" extra{extra}" if extra else "") + (f" others {','.join(others)}" if others else ""), r)
         c = against_record(r)
         print(f"check against {c['key']!r}: T_n + T_e - T_Q " + ", ".join(f"k {k} {mp.nstr(x, 3)}" for k, x in c["nodes"])
               + f"; limits {mp.nstr(c['limit'], 3)}; direct {mp.nstr(c['direct'], 3)}", flush=True)

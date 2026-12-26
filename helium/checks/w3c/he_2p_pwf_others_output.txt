@@ -1,0 +1,13 @@
+W3c run 92: P_pwf of 2³P at omega 4 on r2xa: the steep pairs' other electron with exponents ('3/5', '2', '5/2') (chan_for's default 3/5, 2; Phi's sets (3/5, 2) and (5/2, 5/2)), with zero to 1 extra powers, same Phi and delta psi (NOTES.md section 108). k dT at k = 1e4; Delta I1 over [0, 1e4] estimated as k dT x 9630 to 9905 (the dense steps' factors so far). Estimates on finite bases.
+  others step at extra0 (channels {'S': 502, 'Pe': 441, 'De': 1270} -> {'S': 694, 'Pe': 633, 'De': 1846}):
+    delta psi (B): k dT -6.2086e-6, gap difference -6.3501e-6, Delta I1 about -0.05979 to -0.0615
+    delta psi (A): k dT -5.7601e-6, gap difference -5.8964e-6, Delta I1 about -0.05547 to -0.05705
+    Q: k dT -1.2054e-5, gap difference -9.6341e-5, Delta I1 about -0.1161 to -0.1194
+  others step at extra1 (channels {'S': 554, 'Pe': 474, 'De': 1342} -> {'S': 746, 'Pe': 666, 'De': 1918}):
+    delta psi (B): k dT -4.3009e-6, gap difference -4.4396e-6, Delta I1 about -0.04142 to -0.0426
+    delta psi (A): k dT -4.0361e-6, gap difference -4.1704e-6, Delta I1 about -0.03887 to -0.03998
+    Q: k dT -9.7873e-6, gap difference -3.2765e-5, Delta I1 about -0.09425 to -0.09694
+  extra step extra0 -> extra1, k dT at 1e4, old steep pairs -> with ('3/5', '2', '5/2'):
+    delta psi (B): -4.0458e-5 -> -3.8551e-5 (ratio 0.9528)
+    delta psi (A): -4.0188e-5 -> -3.8464e-5 (ratio 0.9571)
+    Q: -3.5311e-5 -> -3.3045e-5 (ratio 0.9358)

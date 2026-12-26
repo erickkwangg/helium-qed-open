@@ -72,3 +72,50 @@ def test_q_gap_and_slow_steps_are_nuclear():
     re = [s2[k]["ratio"]["e-e"] for k in ("1000", "10000", "100000")]
     assert mp.mpf("0.50") < min(rn) and max(rn) < mp.mpf("0.59") and mp.mpf("0.22") < min(re) and max(re) < mp.mpf("0.25"), (rn, re)
     assert g["4 r2xa extra2"]["channels"] == _split(2)["channels"]
+
+
+def test_low_step_split_records_add_up():
+    """Run 92 (section 108): the split records of r2xq and r2xql at extra1 (the channel sizes as chan_for gives) against
+    he_2p_pwf_gap_rows.json's records of the same bases: T_n + T_e equals the stored T_Q at every node both hold (all five
+    for r2xq extra1, a dense build there; k = 0 and 1e4 for r2xql extra1, a gaps-only build there) to the stored 20
+    digits, and the parts' limits and direct values add up to the stored ones, as on r2xa."""
+    mp.mp.dps = 30
+    allr = json.load(open(qs.OUT))
+    for lad, nodes in (("r2xq", list(qs.KS)), ("r2xql", ["0", "10000"])):
+        r = allr[f"4 {lad} extra1"]
+        got = {L: len(b) for L, b in C.chan_for(4, pw.SETS, 1, steep=pw.LADDERS[lad]).items()}
+        assert r["channels"] == got and r["extra"] == 1 and r["approx"] and "others" not in r, lad
+        assert tuple(e["k"] for e in r["rows"]) == qs.KS
+        c = qs.against_record(r)
+        assert [k for k, _ in c["nodes"]] == nodes, lad
+        for k, x in c["nodes"]:
+            assert abs(x) < mp.mpf("2e-19"), (lad, k, x)
+        assert abs(c["limit"]) < mp.mpf("1e-13") and abs(c["direct"]) < mp.mpf("1e-13"), lad
+        assert abs(mp.mpf(r["<w> sum - <Q>"])) < mp.mpf("1e-40") and abs(mp.mpf(r["N channels - N direct"])) < mp.mpf("1e-35")
+        assert r["direct"] == _split(0)["direct"] and r["<w>"] == _split(0)["<w>"]
+
+
+def test_low_step_is_nuclear():
+    """Run 92 (section 108): the step below 10 (r2xq -> r2xql, steep pairs 5/4, 5/2 and 5 added) at extra1, by Q's terms.
+    The nuclear part carries all of it at every node (shares 1.004 to 1.015; the e-e part moves the other way by 0.4 % to
+    1.5 %). At k = 1e4 the nuclear part moves k T by -2.9502e-6 and the e-e part by +4.2448e-8, which add up to run 90's
+    full Q step (-2.9078e-6); the nuclear step is 0.046 to 0.086 of the extra step 0 -> 1 on r2xa (k = 100 to 1e5). The
+    gaps: nuclear 5.18925e-4 -> 5.05511e-4 (the rows' step at 1e4 is 0.22 of the gap's step), e-e 6.19426e-7 ->
+    6.62671e-7 (its rows' step at 1e4 is 0.98 of its gap's step, as for the extra steps)."""
+    mp.mp.dps = 30
+    v = qs.lowstep(("r2xq", "r2xql"), 1)
+    for lad, gn, ge in (("r2xq", "5.18925e-4", "6.19426e-7"), ("r2xql", "5.05511e-4", "6.62671e-7")):
+        assert abs(v["gaps"][lad]["nuclear"] - mp.mpf(gn)) < mp.mpf("1e-9"), lad
+        assert abs(v["gaps"][lad]["e-e"] - mp.mpf(ge)) < mp.mpf("1e-12"), lad
+    st = v["step"]
+    assert list(st) == ["100", "1000", "10000", "100000"]
+    w = st["10000"]
+    assert abs(w["nuclear"] - mp.mpf("-2.9502e-6")) < mp.mpf("1e-10") and abs(w["e-e"] - mp.mpf("4.2448e-8")) < mp.mpf("1e-12")
+    assert abs(w["nuclear"] + w["e-e"] - w["full Q step"]) < mp.mpf("1e-17")
+    for k, x in st.items():
+        assert mp.mpf("1.000") < x["share"] < mp.mpf("1.02"), (k, x["share"])
+        r = x["nuclear"] / x["extra step on ref"]["nuclear"]
+        assert mp.mpf("0.04") < r < mp.mpf("0.09"), (k, r)
+    dgn = v["gaps"]["r2xql"]["nuclear"] - v["gaps"]["r2xq"]["nuclear"]
+    dge = v["gaps"]["r2xql"]["e-e"] - v["gaps"]["r2xq"]["e-e"]
+    assert mp.mpf("0.21") < w["nuclear"] / dgn < mp.mpf("0.23") and mp.mpf("0.97") < w["e-e"] / dge < mp.mpf("0.99")

@@ -1,0 +1,11 @@
+W3c run 92: P_pwf's Q part of 2³P at omega 4, the step r2xq -> r2xql at extra1 split by Q's terms, nuclear -(Z/4)(1/r1 + 1/r2) and e-e 1/(2r) (NOTES.md section 108). Estimates on finite bases.
+  r2xq extra1: check against '4 r2xq extra1' of he_2p_pwf_gap_rows.json: T_n + T_e - T_Q at k 0 3.65e-20, k 100 -1.0e-23, k 1000 7.73e-22, k 10000 7.47e-23, k 100000 -4.76e-24; limits -5.01e-15; direct -4.11e-15
+    gaps (limit - direct): nuclear 0.000518925, e-e 6.19426e-7
+  r2xql extra1: check against '4 r2xql extra1' of he_2p_pwf_gap_rows.json: T_n + T_e - T_Q at k 0 3.71e-20, k 10000 -3.28e-23; limits 3.24e-15; direct -4.11e-15
+    gaps (limit - direct): nuclear 0.000505511, e-e 6.62671e-7
+  channels {'S': 698, 'Pe': 618, 'De': 1774} -> {'S': 770, 'Pe': 690, 'De': 1990}; gap steps: nuclear -1.3414e-5, e-e 4.3245e-8
+  step r2xq -> r2xql, change of k T:
+    k    100: nuclear -1.3503e-6, e-e 4.8407e-9; sum -1.3454e-6 (nuclear share 1.004); over the extra step 0 -> 1 on r2xa: nuclear 0.04615, e-e -0.007483
+    k   1000: nuclear -2.715e-6, e-e 3.5004e-8; sum -2.68e-6 (nuclear share 1.013); over the extra step 0 -> 1 on r2xa: nuclear 0.07971, e-e -0.03248
+    k  10000: nuclear -2.9502e-6, e-e 4.2448e-8; sum -2.9078e-6 (nuclear share 1.015); full Q step -2.9078e-6; over the extra step 0 -> 1 on r2xa: nuclear 0.08633, e-e -0.03732
+    k 100000: nuclear -3.0006e-6, e-e 4.3184e-8; sum -2.9574e-6 (nuclear share 1.015); over the extra step 0 -> 1 on r2xa: nuclear 0.08295, e-e -0.03777
