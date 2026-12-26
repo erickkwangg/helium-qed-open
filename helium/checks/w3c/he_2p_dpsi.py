@@ -42,6 +42,8 @@ grows.
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py check [OMEGA]
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py first OMEGA ...
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py single OMEGA ...     (response = Phi's own basis)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py k0 OMEGA ...     (k = 0 closed forms: P_L1(0), P_pwf(0)
+          in both forms, and the P_ver(0) they imply; `closed_k0`)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py pwf0 OMEGA ...   (P_pwf's delta psi part at k = 0, by
           the even channels' solves against the length form; `pwf_k0`)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py steep OMEGA_PHI OMEGA_RESP LADDER DEG [WORKERS [MAX_C]]
@@ -464,6 +466,77 @@ def pwf_k0(omega_phi, ladder="r4", deg=3, max_c=1, extra=0, workers=2, prec=PREC
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# k = 0 closed forms of P_pwf (section 33, item 4): R . grad Phi as a vector function
+
+INV1, INV2 = {(-1, 0, 0): Q(1)}, {(0, -1, 0): Q(1)}
+R1D = {(2, 0, 0): Q(3, 2), (0, 2, 0): Q(1, 2), (0, 0, 2): Q(-1, 2)}     # r1^2 + d, d = r1 . r2 = (r1^2 + r2^2 - r^2)/2
+R2D = {(2, 0, 0): Q(1, 2), (0, 2, 0): Q(3, 2), (0, 0, 2): Q(-1, 2)}     # d + r2^2
+
+
+def rgrad(vec):
+    """(R . grad) V^j for V^j = x1^j A + x2^j B, R = r1 + r2, grad = grad1 + grad2: x1^j Y1 + x2^j Y2 with
+    Y_a = (A + B) + (r1^2 + d) (d V_a/d r1) / r1 + (d + r2^2) (d V_a/d r2) / r2 (V_1 = A, V_2 = B), from
+    he_pl1_ver's d_{e i} V^j; the r-derivative terms cancel between e = 1 and 2, since R . r_12 enters both with
+    opposite signs. Check: <Phi|R . grad Phi> = -3 N by parts."""
+    A, B = vec.V[1], vec.V[2]
+    AB = hp.fadd(A, B)
+    out = []
+    for a in (1, 2):
+        Y = hp.fadd(AB, hp.fmulmono(hp.fmulmono(vec.d[1][a], INV1), R1D))
+        Y = hp.fadd(Y, hp.fmulmono(hp.fmulmono(vec.d[2][a], INV2), R2D))
+        out.append(hp.clean(Y))
+    return tuple(out)
+
+
+def vec_of(fb, coef):
+    """sum_i coef_i F_i as the pair (A, B) of exact function dicts (coefficients rounded to 60 digits)."""
+    A, B = {}, {}
+    for c, prim in zip(coef, fb):
+        q = qfrac(c)
+        if q == 0:
+            continue
+        A = hp.fadd(A, hp.prim_fn(prim), q)
+        B = hp.fadd(B, hp.prim_fn(prim.swapped()), -q)
+    return (hp.clean(A), hp.clean(B))
+
+
+def closed_k0(omega, ladder="r4", deg=3, max_c=1, workers=3):
+    """At k = 0 on the shared state at omega (section 33, item 4): P_L1(0) = -(5/4) <p1^2 + p2^2> - 2 <1/r> with
+    <p1^2 + p2^2> = 2 (E - <V>); P_pwf(0) = -2 <dpsi|R . grad Phi>/N + 2 <(Q - <Q>) Phi|R . grad Phi>/N with delta psi
+    on the shared basis at omega plus the steep set, in forms (B) and (A); and the P_ver(0) that the two imply,
+    P_L1(0) - P_pwf(0) (a prediction for P_ver's own closed form, which needs H_B in the even channels)."""
+    mp.mp.dps = ea.DPS
+    t0 = time.time()
+    st = State(omega)
+    Y = rgrad(st.vec)
+    X = (st.vec.V[1], st.vec.V[2])
+    N = hv.vec_dot(X, X)
+    by_parts = hv.vec_dot(X, Y) / N
+    print(f"omega {omega}: <Phi|R.grad Phi>/N = {mp.nstr(by_parts, 20)} (exactly -3 by parts)", flush=True)
+    fb = phi_basis(omega) + steep_set(ladder, deg, max_c=max_c)
+    raw = raw_source(fb, st, workers)
+    sh = a_shift(fb, st, workers)
+    res = {"B": solve(fb, st, raw), "A": solve(fb, st, raw, [v[1] for v in sh])}
+    r1 = hv.vec_dot(X, X, {(-1, 0, 0): Q(1)}) / N
+    r12 = hv.vec_dot(X, X, {(0, 0, -1): Q(1)}) / N
+    E = mp.mpf(fmt(st.E, 40))
+    vav = -Z * 2 * r1 + r12
+    pl1 = -mp.mpf(5) / 4 * 2 * (E - vav) - 2 * r12
+    qav = hv.vec_dot(X, X, hf.QQ) / N
+    tq = 2 * (hv.vec_dot(X, Y, hf.QQ) / N + 3 * qav)
+    print(f"omega {omega}: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = {mp.nstr(pl1, 14)}  (<1/r1> {mp.nstr(r1, 12)}, "
+          f"<1/r> {mp.nstr(r12, 12)}); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = {mp.nstr(tq, 14)}", flush=True)
+    out = dict(by_parts=by_parts, pl1=pl1, tq=tq)
+    for k in ("B", "A"):
+        td = -2 * hv.vec_dot(vec_of(fb, res[k]["c"]), Y) / N
+        out[k] = dict(E2=res[k]["E2"], td=td, pwf=td + tq, ver=pl1 - td - tq)
+        print(f"  form {k}: E' {fmt(res[k]['E2'], 12)}  -2<dpsi|R.grad Phi>/N = {mp.nstr(td, 14)}  P_pwf(0) = "
+              f"{mp.nstr(td + tq, 14)}  P_L1(0) - P_pwf(0) = {mp.nstr(pl1 - td - tq, 14)}  ({time.time() - t0:.0f} s)",
+              flush=True)
+    return out
+
+
 if __name__ == "__main__":
     mp.mp.dps = ea.DPS
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
@@ -477,6 +550,9 @@ if __name__ == "__main__":
     elif cmd == "single":
         for om in sys.argv[2:]:
             single(int(om))
+    elif cmd == "k0":
+        for om in sys.argv[2:]:
+            closed_k0(int(om))
     elif cmd == "pwf0":
         for om in sys.argv[2:]:
             pwf_k0(int(om))

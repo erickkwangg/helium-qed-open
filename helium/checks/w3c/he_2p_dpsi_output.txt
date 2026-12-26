@@ -74,3 +74,29 @@ pwf0 omega 5 (r4, deg 3, max_c 1; N 280; channels {'S': 170, 'Pe': 90, 'De': 190
 pwf0 omega 5 (r4, deg 3, max_c 1; N 280; channels {'S': 170, 'Pe': 90, 'De': 190}), form A: E' -15.8486402884  2<dpsi|PG(0)P|Phi>/N by solves -1.3270374858650, by the length form -1.3273520943147, difference 0.0003146  (93 s)
 pwf0 omega 6 (r4, deg 3, max_c 1; N 336; channels {'S': 235, 'Pe': 134, 'De': 286}), form B: E' -15.8468402482  2<dpsi|PG(0)P|Phi>/N by solves -1.3369601294556, by the length form -1.3370751199712, difference 0.0001150  (141 s)
 pwf0 omega 6 (r4, deg 3, max_c 1; N 336; channels {'S': 235, 'Pe': 134, 'De': 286}), form A: E' -15.8457426201  2<dpsi|PG(0)P|Phi>/N by solves -1.3404765015146, by the length form -1.3405915102140, difference 0.0001150  (141 s)
+
+# after the first push: the k = 0 closed forms (he_2p_dpsi.closed_k0; rows for omega 2 to 7 made by the same code as a scratch script just before it was moved into the module unchanged; tests/test_w3c_2p_dpsi.py reruns omega 2 from the module and meets these rows to 1e-12)
+omega 2: <Phi|R.grad Phi>/N = -3.0 (exactly -3 by parts)
+omega 2: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = -5.8663079358549  (<1/r1> 1.13323115297, <1/r> 0.26652092813); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = -1.0440134315969
+  form B: E' -15.8665532668  -2<dpsi|R.grad Phi>/N = -1.3353491242557  P_pwf(0) = -2.3793625558526  P_L1(0) - P_pwf(0) = -3.4869453800023  (87 s)
+  form A: E' -15.8152550811  -2<dpsi|R.grad Phi>/N = -1.4165236431362  P_pwf(0) = -2.4605370747331  P_L1(0) - P_pwf(0) = -3.4057708611217  (89 s)
+omega 3: <Phi|R.grad Phi>/N = -3.0 (exactly -3 by parts)
+omega 3: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = -5.8662340675028  (<1/r1> 1.13324464025, <1/r> 0.266633238681); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = -1.0339466553878
+  form B: E' -15.8301531438  -2<dpsi|R.grad Phi>/N = -1.3496082605184  P_pwf(0) = -2.3835549159063  P_L1(0) - P_pwf(0) = -3.4826791515965  (105 s)
+  form A: E' -15.8681386667  -2<dpsi|R.grad Phi>/N = -1.3206770030711  P_pwf(0) = -2.3546236584589  P_L1(0) - P_pwf(0) = -3.5116104090439  (108 s)
+omega 4: <Phi|R.grad Phi>/N = -3.0 (exactly -3 by parts)
+omega 4: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = -5.8662014622374  (<1/r1> 1.1332431069, <1/r> 0.266640967476); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = -1.0343269201101
+  form B: E' -15.8489597519  -2<dpsi|R.grad Phi>/N = -1.3324121104886  P_pwf(0) = -2.3667390305987  P_L1(0) - P_pwf(0) = -3.4994624316388  (105 s)
+  form A: E' -15.8384726294  -2<dpsi|R.grad Phi>/N = -1.3631977191942  P_pwf(0) = -2.3975246393043  P_L1(0) - P_pwf(0) = -3.4686768229332  (107 s)
+omega 5: <Phi|R.grad Phi>/N = -3.0 (exactly -3 by parts)
+omega 5: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = -5.866194464807  (<1/r1> 1.13324254733, <1/r> 0.266641351349); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = -1.0342550302584
+  form B: E' -15.8450837657  -2<dpsi|R.grad Phi>/N = -1.3390981373418  P_pwf(0) = -2.3733531676003  P_L1(0) - P_pwf(0) = -3.4928412972068  (74 s)
+  form A: E' -15.8486402884  -2<dpsi|R.grad Phi>/N = -1.3273520943147  P_pwf(0) = -2.3616071245732  P_L1(0) - P_pwf(0) = -3.5045873402339  (75 s)
+omega 6: <Phi|R.grad Phi>/N = -3.0 (exactly -3 by parts)
+omega 6: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = -5.8661933083161  (<1/r1> 1.13324244299, <1/r> 0.266641325343); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = -1.0343185668203
+  form B: E' -15.8468402482  -2<dpsi|R.grad Phi>/N = -1.3370751199712  P_pwf(0) = -2.3713936867915  P_L1(0) - P_pwf(0) = -3.4947996215245  (215 s)
+  form A: E' -15.8457426201  -2<dpsi|R.grad Phi>/N = -1.340591510214  P_pwf(0) = -2.3749100770344  P_L1(0) - P_pwf(0) = -3.4912832312817  (218 s)
+omega 7: <Phi|R.grad Phi>/N = -3.0 (exactly -3 by parts)
+omega 7: P_L1(0) = -(5/4)<p1^2 + p2^2> - 2<1/r> = -5.8661931347763  (<1/r1> 1.13324242651, <1/r> 0.2666413136); Q part 2<(Q - <Q>)Phi|R.grad Phi>/N = -1.0342877285513
+  form B: E' -15.8466344613  -2<dpsi|R.grad Phi>/N = -1.3376070177343  P_pwf(0) = -2.3718947462857  P_L1(0) - P_pwf(0) = -3.4942983884906  (254 s)
+  form A: E' -15.8471552126  -2<dpsi|R.grad Phi>/N = -1.3364158876939  P_pwf(0) = -2.3707036162452  P_L1(0) - P_pwf(0) = -3.4954895185311  (256 s)

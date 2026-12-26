@@ -8706,7 +8706,7 @@ quantities below were printed; no row value was read and nothing was integrated 
 
 ## 83. Run 69: δψ of 2³P for E_L1's P_pwf, by YPP18's form (B) and by form (A) through an exact identity; E'_A on the shared bases and on steep ladders (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_dpsi.py` (output `he_2p_dpsi_output.txt`), test `tests/test_w3c_2p_dpsi.py` (8 tests, 2 slow). This begins
+Code `he_2p_dpsi.py` (output `he_2p_dpsi_output.txt`), test `tests/test_w3c_2p_dpsi.py` (10 tests, 3 slow). This begins
 E_L1 of 2³P, the open term (run 68's note in W3c's entry). Values on finite bases are estimates; the checks compare two
 routes to the same exact quantity. Nothing here is compared with W3 or with a published value.
 
@@ -8814,3 +8814,24 @@ routes to the same exact quantity. Nothing here is compared with W3 or with a pu
   guard of a later rule's P_pwf rows, as rule HE-E1's |P_L1,N(0) − P_L1(0)| < 10⁻³ was for 2³S. The forms differ more
   in this quantity than in E'_A (3.5 × 10⁻³ at ω 6, against 1.1 × 10⁻³), alternating and shrinking about 3-fold a
   step. Each row took 30 to 141 s with two workers. Not yet done: the Q part, P_ver and k > 0.
+- **Also after the first push: P_pwf's k = 0 closed forms** (`closed_k0`, `he_2p_dpsi.py k0`; section 33, item 4).
+  `rgrad` writes R·∇Φ as a vector function; ⟨Φ|R·∇Φ⟩/N = −3 by parts holds at every printed digit (to 10⁻⁴⁰ in the
+  test). −2⟨δψ|R·∇Φ⟩/N from it equals the channel route's length form above at all 14 printed digits, in both forms,
+  at ω 2 to 6. These are two codes for one integral (run 36's sources with S⁻¹l, and this vector function). With
+  P_L1(0) = −(5/4)⟨p₁² + p₂²⟩ − 2⟨1/r⟩ (section 33) and the Q part 2⟨(Q − ⟨Q⟩)Φ|R·∇Φ⟩/N:
+
+  | ω | P_L1(0) | Q part | P_pwf(0), (B) | P_pwf(0), (A) | P_L1(0) − P_pwf(0), (B) | (A) |
+  |---|---|---|---|---|---|---|
+  | 2 | −5.866 307 936 | −1.044 013 432 | −2.379 362 556 | −2.460 537 075 | −3.486 945 380 | −3.405 770 861 |
+  | 3 | −5.866 234 068 | −1.033 946 655 | −2.383 554 916 | −2.354 623 658 | −3.482 679 152 | −3.511 610 409 |
+  | 4 | −5.866 201 462 | −1.034 326 920 | −2.366 739 031 | −2.397 524 639 | −3.499 462 432 | −3.468 676 823 |
+  | 5 | −5.866 194 465 | −1.034 255 030 | −2.373 353 168 | −2.361 607 125 | −3.492 841 297 | −3.504 587 340 |
+  | 6 | −5.866 193 308 | −1.034 318 567 | −2.371 393 687 | −2.374 910 077 | −3.494 799 622 | −3.491 283 231 |
+  | 7 | −5.866 193 135 | −1.034 287 729 | −2.371 894 746 | −2.370 703 616 | −3.494 298 388 | −3.495 489 519 |
+
+  P_L1(0)'s steps shrink to 1.7 × 10⁻⁷ at ω 7, and the Q part's to 3 × 10⁻⁵. The forms' gap in P_pwf(0) alternates:
+  −8.1 × 10⁻², +2.9 × 10⁻², −3.1 × 10⁻², +1.2 × 10⁻², −3.5 × 10⁻³ and +1.2 × 10⁻³ from ω 2 to 7. So P_ver(0) of 2³P
+  must come out near −3.494 to −3.495 (an estimate from ω 7; the steep ladder's own tail is not in it). That is the
+  target for P_ver's own closed form, ⟨RΦ|H_B − ⟨H_B⟩|RΦ⟩/N − 2⟨RΦ|Q_B|∇Φ⟩/N − ½⟨P²⟩ (section 33, item 4), once
+  H_B exists in the even channels, as run 24's prediction was for 2³S (section 35). ω 6 and 7 took 215 and 254 s on the
+  loaded runner.

@@ -112,3 +112,23 @@ def test_pwf_k0_omega2(D):
     assert abs(float(out["B"]["solve"].str(20, radius=False)) - (-1.2983263450900)) < 1e-11
     assert abs(float(out["B"]["length"].str(20, radius=False)) - (-1.3353491242557)) < 1e-11
     assert abs(float(out["A"]["solve"].str(20, radius=False)) - (-1.3809220123548)) < 1e-11
+
+
+def test_rgrad_by_parts(D):
+    """<Phi|R . grad Phi> = -3 N by parts, on the shared state at omega 3."""
+    import mpmath as mp
+    st = D.State(3)
+    X = (st.vec.V[1], st.vec.V[2])
+    val = D.hv.vec_dot(X, D.rgrad(st.vec)) / D.hv.vec_dot(X, X)
+    assert abs(val + 3) < mp.mpf(10) ** -40
+
+
+@pytest.mark.slow
+def test_closed_k0_omega2(D):
+    """The k = 0 closed forms on omega 2: -2 <dpsi|R . grad Phi>/N equals pwf_k0's length form (the channel route, run
+    36's sources and S^-1 l) in both forms, and P_L1(0), the Q part, as stored."""
+    out = D.closed_k0(2, workers=1)
+    assert abs(float(out["B"]["td"]) - (-1.3353491242557)) < 1e-12
+    assert abs(float(out["A"]["td"]) - (-1.4165236431362)) < 1e-12
+    assert abs(float(out["pl1"]) - (-5.8663079358549)) < 1e-12
+    assert abs(float(out["tq"]) - (-1.0440134315969)) < 1e-12
