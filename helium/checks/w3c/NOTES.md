@@ -2574,6 +2574,45 @@ the lead's was seen. So it continued E_L1 of 2³P by section 91's last bullet: t
 printed D₁ with run 69's δψ in both forms, E4 = ⟨H_A⟩, and the printed D₁ under reading (b) on the shared states
 (section 92). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 78 (2026-12-26, start 07:26 UTC): the slip of runs 5 to 77, nothing of the lead's seen
+
+Run 78 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 77 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits of runs 73 to 77 and the log lines of runs 72 to 77 (the session's
+   start-up context listed the last five of them), and a clean status.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last ten `## ` headings (`grep -n
+   '^## ' JOURNAL.md | tail -10`: W3c's runs 68 to 77), then W3c's run 72 to 77 entries by line range.
+3. The first 100 names in this folder, this file's line count and its first 60 `## `/`### ` headings, lines 1 to 62 of
+   section 0, the `### Run 7x` headings, the folder's other names, lines 2527 to 2600 (run 77's record, section 1's table,
+   the start of section 2) and `print_entry.py` itself (27 lines).
+
+Then `print_entry.py W3c` (saved to a file; its line count and line lengths, lines 1, 3 and 5 to 8 in full, the status
+line's first 6 000 characters, and the notes line's first 5 000 and last 9 000 characters were shown); from there on
+the rule was kept. Also seen, all allowed: this file's last 50 `## ` headings and its last 1 500 bytes, sections 92 (in
+full), 84 (each line cut at 1 500 characters) and 43 (cut at 1 200), and a `grep` of section 2 for E_L1's definition;
+W3c's own code (`he_2p_pwf.py`'s names and lines 1 to 74 and 199 to 447, `he_2p_t2.py`'s names and lines 1 to 113 and
+256 to 438, `he_2p_dpsi.py` lines 1 to 135, 216 to 262 and 477 to 564, `he_2p_pk.py` lines 39 to 138, `he_2p_channels.py`'s
+names, `source_matrix` and lines 1 to 40 and 279 to 299); the keys, sizes and timings of the stored rows in
+`he_2p_pwf_rows/` and parts of `r4_w4.json`, and the p-steep E' entries of `he_2p_t2_ladder_rows.json`;
+`tests/test_w3c_2p_t2.py` lines 1 to 60; `tools/test_shards.py` lines 1 to 45; `nproc`, `free`, `uptime` and `date`; and
+this run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 151 and 152, their count of `test_w3_`, 0, and
+pytest's progress and summary lines were printed). Near the end: `tools/agent_preflight.py` once, with `GITHUB_OUTPUT`
+and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), W3c's entry edited by a script that
+changes only that entry and prints line numbers and lengths, then shown again by `print_entry.py` (line lengths, the
+start of its status line and the end of its notes line), `git status --short` and `git diff --stat` (this run's own
+files only), after the commits `git show --stat` of this run's commits, and `git pull --rebase` and `git push`, with their
+output in files in `/tmp` of which only the exit codes and byte counts were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 78.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 77: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 92's next step: P_pwf's δψ part with the p-steep functions
+in δψ's basis, at k ≥ 0, and A₁'s δψ part on Φ directly (section 93). Its transcript holds no number of the lead's, so
+later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -9945,3 +9984,55 @@ the checks compare two routes to one exact quantity. Nothing here is compared wi
   to 10⁻⁶, and section 91 showed the cross terms cancel on 1s2p.
 - Cost: with 2 workers, ω 7 (N 408) took 97 s for the sources, 26 s for the kᵢ and 49 s for the two solves; ω 5 on
   r4x (N 328) took 39, 9 and 35 s, plus the nine rung solves; ω 5 with steep degree 5 (N 392) 55, 12 and 44 s.
+
+## 93. Run 78: P_pwf's δψ part of 2³P with steep functions on the p electron in δψ's basis, at k ≥ 0 on run 70's channel ladders; A₁'s δψ part on Φ directly (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_pwf_ps.py` (new; output `he_2p_pwf_ps_output.txt`, rows in `he_2p_pwf_ps_rows/`), test
+`tests/test_w3c_2p_pwf_ps.py` (3 tests, 1 slow). Section 92's next step. Every helium number is an estimate on finite
+bases; the checks compare two routes to one exact quantity. Nothing here is compared with the lead's or a published value.
+
+- **The question.** Section 92 found that run 69's response set misses δψ's (Z/4)(x_a/r_a) behaviour at the p
+  electron's nucleus. Adding `he_2p_t2.psteep_set(r4, 3)` (168 functions x₁r₁ᵃr₂ᵇrᶜe^(−κr₁ − βr₂), κ 8 to 32 768) moved T2
+  by −0.011 to −0.008, but P_pwf's δψ part at k = 0 by only 4.5 × 10⁻⁶. Here the whole row T_d(k) of section 84 is
+  recomputed with both δψ sets on one channel basis, in both forms, with A₁'s δψ part 2⟨δψ|(∇₁ + ∇₂)²Φ⟩/N on Φ
+  directly (he_2p_pwf.a1_direct) and the basis's own limit of k T_d.
+- **Checks.**
+  - (L), exact, for the new columns of the channel source matrices B_L: on chan_for(ω) without steep pairs, whose spans
+    hold RΦ's length functions, Σ_L W_L (B_L e_j)ᵀ S_L⁻¹ l_L = Σ_ij⟨∇ⁱF_jʲ|RⁱΦʲ⟩/π² = −6⟨F_j|Φ⟩/π² − ⟨F_j|R·∇Φ⟩/π² (by
+    parts, ∇·R = 6) for each δψ basis function F_j. The right side is he_2p_dpsi.rgrad with he_pl1_ver.vec_dot, another
+    code path. At ω 2 (channels 48, 17, 33) it holds to 5 × 10⁻⁴² relative or better on all 48 p-steep functions of
+    the rungs κ 8 and 32 768 (values from 2.7 × 10⁻² down to 8 × 10⁻²²) and on six of run 69's. On Φ itself this is run
+    36's (I2), on δψ (orthogonal to Φ) run 69's length form.
+  - (R): on run 69's set the rows equal run 70's stored rows (`he_2p_pwf_rows/`) at all 20 stored digits at ω 4, 5
+    and 6 (relative gap 0).
+  - (a): the deflated rows plus their pole equal plain solves at k = 1 to 2.4 × 10⁻⁸⁷, 9.6 × 10⁻⁸³ and 5.2 × 10⁻⁷⁸ at
+    ω 4, 5, 6, for both δψ sets.
+  - E'_A and E'_B with the p-steep functions equal section 92's psteep rows (`he_2p_t2_ladder_rows.json`) at every
+    printed digit at ω 4 and 5 (the same solve code: a consistency check only).
+- **The changes** (form (B), r4 channel ladder; with p-steep minus without; δψ N 238 → 406, 280 → 448, 336 → 504):
+
+  | ω | channels | T_d(0) | 2³S residue | T_d(1) | 100 T_d(100) | 10⁵ T_d(10⁵) | A₁'s δψ part, direct | basis limit |
+  |---|---|---|---|---|---|---|---|---|
+  | 4 | 238, 177, 478 | +3.8 × 10⁻⁶ | +8.6 × 10⁻⁵ | −3.0 × 10⁻⁴ | −5.3 × 10⁻⁴ | −5.2 × 10⁻⁴ | −5.11 × 10⁻⁴ | −5.19 × 10⁻⁴ |
+  | 5 | 330, 250, 670 | +4.1 × 10⁻⁶ | +3.1 × 10⁻⁵ | −1.0 × 10⁻⁴ | −1.7 × 10⁻⁴ | −1.6 × 10⁻⁴ | −1.59 × 10⁻⁴ | −1.62 × 10⁻⁴ |
+  | 6 | 435, 334, 886 | +3.9 × 10⁻⁷ | −9.6 × 10⁻⁶ | +3.4 × 10⁻⁵ | +4.1 × 10⁻⁵ | +4.8 × 10⁻⁵ | +4.90 × 10⁻⁵ | +4.72 × 10⁻⁵ |
+
+  Form (A) moves by the same to 3 % (A₁'s δψ part −5.03 × 10⁻⁴, −1.58 × 10⁻⁴, +4.99 × 10⁻⁵), except T_d(0) at ω 4
+  (+1.4 × 10⁻⁶). The residue of the 2³S pole (0.033 444, 0.034 030, 0.034 048 without) moves by 0.26 %, 0.09 % and
+  −0.03 %; at k = 0 the smooth part takes the change back.
+- **What the changes are.** Unlike T2's steady −0.011 to −0.008, these shrink about 3.2-fold a step and change sign at
+  ω 6, as an ω step's correction does, and they are of the size of the ω steps themselves. A₁'s δψ part (B) is
+  −16.094 016, −16.097 308, −16.097 575 at ω 4 to 6 without them (steps −3.3 × 10⁻³, −2.7 × 10⁻⁴) and −16.094 527,
+  −16.097 467, −16.097 526 with them (steps −2.9 × 10⁻³, −6.0 × 10⁻⁵); in form (A) the last step grows instead
+  (+1.2 × 10⁻⁴ to +3.3 × 10⁻⁴), and T_d(1)'s (B) too (+8.6 × 10⁻⁵ to +2.2 × 10⁻⁴). So the p-steep functions take over
+  part of what the shared basis gives at the next ω; P_pwf's δψ part does not need them the way T2 does (its weight
+  (∇₁ + ∇₂)²Φ is milder at the nucleus than K's r⁻²).
+- **The integrand.** With A₁ taken from Φ directly with the same δψ (section 84's proposal), the integrand's change is
+  k ΔT_d − ΔA₁: in form (B) +5.1 × 10⁻⁴ (k = 0, where it is −ΔA₁), +2.1 × 10⁻⁴ (k = 1), +8 × 10⁻⁵ (10), −1.8 × 10⁻⁵ (100),
+  −2.0 × 10⁻⁵ (300), −1.4 × 10⁻⁵ (10³) and −6.4 × 10⁻⁶ to −6.7 × 10⁻⁶ (10⁴ to 10⁵) at ω 4; +1.6 × 10⁻⁴, +5.7 × 10⁻⁵,
+  +1.4 × 10⁻⁵, −1.5 × 10⁻⁵, −1.4 × 10⁻⁵, −8.7 × 10⁻⁶ and −2.4 × 10⁻⁶ at ω 5; −4.9 × 10⁻⁵, −1.6 × 10⁻⁵, −7 × 10⁻⁷,
+  −8.1 × 10⁻⁶, −9.2 × 10⁻⁶, −6.2 × 10⁻⁶ and −1.4 × 10⁻⁶ at ω 6. At large k it tends to the change of the basis's gap
+  (limit − direct: 3.13 × 10⁻³, 1.61 × 10⁻³ and 9.7 × 10⁻⁴ at ω 4 to 6, moved by −8 × 10⁻⁶, −3 × 10⁻⁶ and −2 × 10⁻⁶).
+  Around k = 100 to 300 the change, −1 × 10⁻⁵ to −2 × 10⁻⁵, falls only 17 to 47 % a step. On r4 this is not read as a
+  D term: k(k ΔT_d − ΔA₁) runs from −8 × 10⁻⁴ at k = 100 to −0.14 at 10⁵ on ω 6, with no plateau, because r4's own
+  approach to its limit sits in the same rows (section 87).
