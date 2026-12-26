@@ -12377,6 +12377,14 @@ number is an estimate on finite bases; nothing is compared with the lead's or a 
 - Not covered: the 5/2 partner and the degree cap on the c = 2 basis; c = 2 at extra2 and beyond in all channels; the
   mid sets with an extra power on the c = 2 basis; P_ver with c = 2 (its ³S part has steep pairs too); a mid ladder
   (exponents 5, 10, 20 at full degree); ³Dᵉ at ω 4 (W3c3, DGX Spark).
+- **After the first push: the partner 5/2 on the c = 2 basis** (³S only; `rows r2xa 4 2 others=3/5,2,5/2 base
+  steepc2`, records "S 4 r2xa base others 3/5,2,5/2" and "S 4 r2xa steepc2 others 3/5,2,5/2", reader `otherstep`).
+  Φ's third exponent 5/2 as the steep pairs' partner (section 108's step; 192 functions in ³S, and on the c = 2 basis
+  48 more c = 2 functions for it) moves ³S's k dT at 10⁴ by −6.93 × 10⁻⁶ (δψ (B)) and −1.192 × 10⁻⁵ (Q) on the plain
+  basis (section 108's step in all channels: −6.21 × 10⁻⁶ and −1.205 × 10⁻⁵), and by −6.06 × 10⁻⁶ and −1.141 × 10⁻⁵
+  on the c = 2 basis, 0.875 and 0.957 of that: about −0.17 in I1 below 10⁴ by the dense steps' factors. So the
+  partner 5/2 is a separate direction that c = 2 does not take over, and rule HE2P-E1's basis needs both; of proposal
+  4, only the degree cap is left to test on the c = 2 basis. Test: a fifth test in `tests/test_w3c_2p_pwf_s.py`.
 - My slips: the order slip of section 0 (an unfiltered `git log` and a `tail` of the journal before the helper script).
   My first draft of the new test compared flint's fmpq exponents with Fraction values, which never compare equal; a
   check in Python caught it before the test ran. The variant `steepc2` was generalized to `steepcC` during the run,

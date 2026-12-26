@@ -68,3 +68,6 @@ W3c run 93: P_pwf of 2³P at omega 4 on r2xa: the steep pairs' total degree <= 3
     delta psi (B): -4.0458e-5 -> -4.4037e-6 (ratio 0.1088)
     delta psi (A): -4.0188e-5 -> -4.2238e-6 (ratio 0.1051)
     Q: -3.5311e-5 -> -4.1026e-6 (ratio 0.1162)
+W3c run 94: P_pwf of 2³P, the ³S channel alone at omega 4 on r2xa: the steep pairs' partners 3/5, 2 -> 3/5, 2, 5/2 on each basis (section 108's step in ³S; NOTES.md section 110). k dT at the stored nodes. Estimates on finite bases.
+  on base (+192 functions): limit's step B -7.0625e-6, Q -2.4733e-5; k dT: k 10: B -3.586e-7, Q -3.706e-7; k 100: B -3.658e-6, Q -4.145e-6; k 1000: B -6.23e-6, Q -9.159e-6; k 10000: B -6.929e-6, Q -1.192e-5
+  on steepc2 (+240 functions): limit's step B -6.2004e-6, Q -1.3683e-5; k dT: k 10: B -2.683e-7, Q -2.771e-7; k 100: B -2.849e-6, Q -3.583e-6; k 1000: B -5.359e-6, Q -8.64e-6; k 10000: B -6.064e-6, Q -1.141e-5

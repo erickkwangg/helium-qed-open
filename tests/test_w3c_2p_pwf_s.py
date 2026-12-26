@@ -136,3 +136,16 @@ def test_full_c2_builds_and_dense_steps():
     assert mp.mpf("9e-5") < gb["B"] < mp.mpf("9.3e-5") and 0 < gx["B"] < mp.mpf("1e-5")
     w = hs.integrals("r2xa")[("steepc2", "base")]
     assert mp.mpf("-0.81") < w["B"]["I1"] < mp.mpf("-0.79") and mp.mpf("-0.83") < w["Q"]["I1"] < mp.mpf("-0.81")
+
+
+def test_partner_five_halves_on_the_c2_basis():
+    """After the first push (run 94): the steep pairs' partner 5/2 (section 108's step) in ³S alone moves k dT at 1e4
+    by about -6.9e-6 (δψ (B)) and -1.19e-5 (Q) on the plain basis and keeps 0.85 to 0.97 of that on the c = 2 basis
+    (whose c = 2 functions then cover all three partners): a separate direction that c = 2 does not take over."""
+    mp.mp.dps = 30
+    v = hs.other_step("r2xa")
+    assert v["base"]["added"] == 192 and v["steepc2"]["added"] == 240
+    b, c2 = v["base"]["rows"]["10000"], v["steepc2"]["rows"]["10000"]
+    assert mp.mpf("-7.1e-6") < b["B"] < mp.mpf("-6.7e-6") and mp.mpf("-1.22e-5") < b["Q"] < mp.mpf("-1.16e-5")
+    for p in ("B", "Q"):
+        assert mp.mpf("0.85") < c2[p] / b[p] < mp.mpf("0.97"), p
