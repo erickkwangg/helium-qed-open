@@ -2351,8 +2351,8 @@ by `grep -v` (only the shards' file counts, 147 and 148, their count of `test_w3
 summary lines were printed). Near the end, `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and
 `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed); `git status --short` (this run's own
 files only) and `git diff --stat`; and `git pull --rebase` and `git push`, with their output in files in `/tmp` of
-which only the exit codes and byte counts were printed (twice: after the first commit and after the
-timing). After the first push: `free`, `ps` counts of this run's own jobs, the channel sizes on rule ladders, and
+which only the exit codes and byte counts were printed (three times: after the first commit, after
+the timing and after the r4 solve). After the first push: `free`, `ps` counts of this run's own jobs, the channel sizes on rule ladders, and
 this run's own outputs. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
 entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
 `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
@@ -9189,8 +9189,8 @@ here is compared with W3 or with a published value.
   | (c5) element route minus ρᵀMρ, worst part | 2.1 × 10⁻⁴⁹ | 7.4 × 10⁻⁴⁹ |
   | (c5) source: ⟨l|Q|v⟩ minus ρᵀq | 7.1 × 10⁻⁵⁰ | 2.5 × 10⁻⁵⁰ |
 
-  All relative, at 50 digits. (g1)'s first try divided element by element, and one ³S Breit element that is exactly 0
-  gave noise over noise (7.0); no pair differed by more than 10⁻⁴⁰ absolute, and the measure is now the worst
+  All relative, at 50 digits. (g1)'s first try divided element by element, and one ³S Breit element below 2 × 10⁻⁴¹
+  (zero up to rounding, it seems; its value was not printed) gave noise over noise (7.0); no pair differed by more than 10⁻⁴⁰ absolute, and the measure is now the worst
   difference over the largest element, as `_rel` does. Controls (`sabotage_de`, ω 1, κ 10; one invariant times 3/2 in
   every pair): A₁·x₁ breaks T (1.2 × 10⁻³), pfp (1.3 × 10⁻³), lap (0.030) and Breit (0.37); M¹² only lap (0.029; the
   rest at 10⁻⁴⁹); P10 only Breit (0.42). The ³Dᵉ sources of Φ = x₁A + x₂B are, per kind (P[t₁], P[t₂], P[t₃]),
@@ -9225,8 +9225,7 @@ here is compared with W3 or with a published value.
   (The channel columns are W_L[…]/N; ⟨P²⟩/2 = 2.068 59 at ω 7.) So P_L1(0) = P_pwf(0) + P_ver(0) holds on these states
   to 1.2 × 10⁻⁴ at ω 7 with form (B), the gap alternating and shrinking 2.3- to 4-fold a step from ω 3 to 7, as
   P_ver(0)'s own steps do. With form (A) the gap is 7 to 11 times larger from ω 4 on: it is run 69's gap between the
-  forms. The exact state
-  meets the identity exactly. That it holds on states that are not exact, ever more closely, ties together the three
+  forms. The exact state meets the identity exactly. That it holds on states that are not exact, ever more closely, ties together the three
   channels' H_B and Q, the weights W_L, the length and velocity functions, ⟨H_B⟩, ⟨P²⟩, δψ (run 69) and P_pwf's Q part
   (run 70). It is the first check of P_ver of 2³P against code outside it. The terms cancel heavily: at ω 7 the
   channels' W⟨l|H_B(E)|l⟩/N are −17.367, −0.993 and −36.052 (−54.413 in all), and −⟨H_B⟩ times their W⟨l|l⟩/N is
@@ -9253,7 +9252,12 @@ here is compared with W3 or with a published value.
   coefficients differ from −ρ by up to 3.05 times ρ's largest (max|x + ρ|/max|ρ|, at ω 2) although the values meet to
   the gaps above. My reading, not tested: the shared bases are nearly dependent, so the coefficients are poorly fixed
   while the functions are not. The solves are ball solves at 400 bits of the exact rational matrices, so this is not
-  rounding.
+  rounding. After the second push, ω 4 with the r4 ladder added (238, 177 and 478 functions; 531 s on three workers,
+  392 of them for ³Dᵉ): the solve gives −3.492 370 011, 7.4 × 10⁻⁵ below the value without steep functions (the
+  channels' parts move −2.7 × 10⁻⁶, +8.5 × 10⁻⁶ and −8.0 × 10⁻⁵), and solve − closed is +1.23 × 10⁻² (without: +1.24 ×
+  10⁻²); x = −ρ still gives the closed form at every printed digit. So at k = 0 the steep functions hardly matter, and the
+  gap is the state's. There max|x + ρ|/max|ρ| reaches 440, 2.8 × 10⁶ and 9.0 × 10⁹ in the three channels: the steep
+  pairs make the coefficients far less well fixed, while the values stay put.
 - **Not done (next):** (1) a faster ³Dᵉ route or a sparser ³Dᵉ ladder (cost bullet above), with its P_ver rows'
   sensitivity to the ladder measured at small ω; (2) P_ver's rows at k > 0 in the three channels, with the 2³S double pole in ³S deflated and added back in
   closed form (section 48; `he_2p_ver.s_state` gives its factor), checked at k = 0 against this section's solve

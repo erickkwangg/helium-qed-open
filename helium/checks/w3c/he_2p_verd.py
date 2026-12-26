@@ -35,7 +35,7 @@ sum_c P[t_c] s_c with s = (2 A_1/r1, 2 B_2/r2, A_2/r2 + B_1/r1), length (2A, 2B,
 Checks (`check_gen`, `check_de`):
   (g1) the generic form with T = 1 and T = c against he_2p_ver.element and element_pe (run 71's own reductions, other
        code), part by part, on pairs of ³S and ³Pᵉ channel functions (worst difference over the largest element: some
-       elements are exactly 0, so a per-element ratio would compare rounding noise with rounding noise);
+       elements are 0 up to rounding, so a per-element ratio would compare rounding noise with rounding noise);
   (g2) SymPy's C_ab for ³Dᵉ against de.CONTRACTIONS (R3c), exactly; lap_e T = 0 for every component; every Dl^2
        division exact;
   (c1) ³Dᵉ: T + V against the exact H (he_2p_fastmat.de_matrices, rational) and S against the exact S;
@@ -569,13 +569,14 @@ def pver0(omega, hb_av=None):
     return out
 
 
-def pver_n0(omega, workers=3, hb_av=None, prec=400):
+def pver_n0(omega, workers=3, hb_av=None, prec=400, ladder=None):
     """P_ver,N(0) by the channel solves on chan_for(omega)'s three even bases (no steep functions; they hold the length
     functions exactly): x_L = [H_L - E S_L]^-1 b_L with the exact H, S and b (run 36's code, rational), then
     sum_L W_L [x^T (HB_L(E) - <H_B> S_L) x + 2 q_L^T x]/N - <P^2>/2 with q_L = q_raw - (E/2) b (P_ver's matrix route at
     k = 0); and the same with x = -rho, rho = S^-1 l, which must equal `pver0`'s closed form (the matrix assembly of all
     three channels against the elements on the length functions). The solve and the closed form differ by the state's
-    error only (they are equal for an eigenstate, since (H - E)^-1 grad Phi = -R Phi): a guard for a later rule."""
+    error only (they are equal for an eigenstate, since (H - E)^-1 grad Phi = -R Phi): a guard for a later rule.
+    With ladder (a name in he_2p_pwf.LADDERS) the bases also get that ladder's steep pairs."""
     import he_2p_pwf as pw
     mp.mp.dps = ea.DPS
     t0 = time.time()
@@ -589,9 +590,9 @@ def pver_n0(omega, workers=3, hb_av=None, prec=400):
     X = (vec.V[1], vec.V[2])
     N = hv.vec_dot(X, X)
     p2 = pw.a1_direct(st)["P2"]
-    chan = C.chan_for(omega, ver.SETS, 0)
+    chan = C.chan_for(omega, ver.SETS, 0, steep=pw.LADDERS[ladder] if ladder else ())
     xq = flint.fmpq_mat([[x] for x in st.xq])
-    out = {"omega": omega, "sizes": {L: len(b) for L, b in chan.items()}}
+    out = {"omega": omega, "ladder": ladder, "sizes": {L: len(b) for L, b in chan.items()}}
     tot_solve, tot_rho = mp.mpf(0), mp.mpf(0)
     old = flint.ctx.prec
     for L in ("S", "Pe", "De"):
