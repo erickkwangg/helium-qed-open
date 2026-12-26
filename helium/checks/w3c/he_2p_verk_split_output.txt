@@ -1,0 +1,46 @@
+# OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verk_split.py 2 none 3 none 4 none 5 none 4 r4   (run 74)
+omega 2, ladder none {'S': 48, 'Pe': 17, 'De': 33}: c_S, c_Pe, c_De = 0.2177052767, 0.6693472842, 1.100096171; sum - <P^2>/2 - stored c_N = -4.41e-14
+  k     100: D_S    -0.16195039  D_Pe    -0.38472968  D_De     -0.6556203   sum - stored k(P_ver,N - c_N) -4.81e-18
+  k    1000: D_S   -0.055953785  D_Pe    -0.21430819  D_De    -0.34098174   sum - stored k(P_ver,N - c_N) -2.83e-17
+  k   10000: D_S   -0.042271051  D_Pe    -0.19470124  D_De    -0.30442417   sum - stored k(P_ver,N - c_N) 4.15e-16
+  k  100000: D_S   -0.040861974  D_Pe    -0.19271169  D_De    -0.30071074   sum - stored k(P_ver,N - c_N) 2.07e-15
+omega 3, ladder none {'S': 78, 'Pe': 33, 'De': 67}: c_S, c_Pe, c_De = 0.2191815484, 0.6842934172, 1.120287037; sum - <P^2>/2 - stored c_N = -2.7e-15
+  k     100: D_S    -0.18915829  D_Pe     -0.4523013  D_De     -0.7767395   sum - stored k(P_ver,N - c_N) -6.65e-18
+  k    1000: D_S   -0.051809185  D_Pe    -0.17919655  D_De    -0.28964913   sum - stored k(P_ver,N - c_N) 4.97e-17
+  k   10000: D_S   -0.032474797  D_Pe    -0.14566145  D_De    -0.22898516   sum - stored k(P_ver,N - c_N) 3.76e-17
+  k  100000: D_S   -0.030458941  D_Pe     -0.1422333  D_De    -0.22277365   sum - stored k(P_ver,N - c_N) -3.3e-15
+omega 4, ladder none {'S': 118, 'Pe': 57, 'De': 118}: c_S, c_Pe, c_De = 0.2201639179, 0.6912862455, 1.130253131; sum - <P^2>/2 - stored c_N = -1.9e-14
+  k     100: D_S    -0.21547713  D_Pe    -0.53195457  D_De    -0.91177777   sum - stored k(P_ver,N - c_N) -8.52e-18
+  k    1000: D_S   -0.051569179  D_Pe    -0.16181654  D_De    -0.26561263   sum - stored k(P_ver,N - c_N) 3.64e-17
+  k   10000: D_S   -0.026120898  D_Pe    -0.11275284  D_De    -0.17842046   sum - stored k(P_ver,N - c_N) -2.22e-16
+  k  100000: D_S   -0.023425009  D_Pe    -0.10769012  D_De    -0.16940316   sum - stored k(P_ver,N - c_N) 4.28e-15
+omega 5, ladder none {'S': 170, 'Pe': 90, 'De': 190}: c_S, c_Pe, c_De = 0.2207490688, 0.6950461895, 1.135715929; sum - <P^2>/2 - stored c_N = -2.82e-14
+  k     100: D_S    -0.23812835  D_Pe    -0.61075441  D_De     -1.0416493   sum - stored k(P_ver,N - c_N) -5.58e-19
+  k    1000: D_S   -0.053536379  D_Pe    -0.15584418  D_De    -0.25912714   sum - stored k(P_ver,N - c_N) 4.91e-17
+  k   10000: D_S   -0.021827519  D_Pe   -0.090158396  D_De    -0.14378524   sum - stored k(P_ver,N - c_N) 3.62e-16
+  k  100000: D_S   -0.018405203  D_Pe   -0.083302702  D_De      -0.131712   sum - stored k(P_ver,N - c_N) 4.12e-15
+omega 4, ladder r4 {'S': 238, 'Pe': 177, 'De': 478}: c_S, c_Pe, c_De = 0.2219226846, 0.7014113961, 1.145260158; sum - <P^2>/2 - stored c_N = 3.82e-17
+  k     100: D_S    -0.32215474  D_Pe    -0.96569599  D_De     -1.6035682   sum - stored k(P_ver,N - c_N) -1.37e-18
+  k    1000: D_S    -0.13657338  D_Pe    -0.41140233  D_De     -0.6840607   sum - stored k(P_ver,N - c_N) 4.22e-17
+  k   10000: D_S   -0.048596939  D_Pe    -0.15118904  D_De    -0.24802783   sum - stored k(P_ver,N - c_N) -1.52e-17
+  k  100000: D_S   -0.018104174  D_Pe   -0.065760418  D_De   -0.097911263   sum - stored k(P_ver,N - c_N) -2.42e-16
+
+# OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verk_split.py pk 4 none 4 r4 5 r4   (run 74)
+P(k): omega 4, ladder none {'S': 118, 'Pe': 57, 'De': 118}: l_S, l_Pe, l_De = 0.4403278357, 1.382572491, 2.260506261
+  k      10: sqrt(k)(k P_L + l_L): S    0.37363491  Pe     1.1417789  De     1.8453078;  D_L/((2L+1) sum/9) - 1: S 0.000593  Pe 0.0192  De -0.0117
+  k     100: sqrt(k)(k P_L + l_L): S    0.20242675  Pe    0.57585005  De    0.95226233;  D_L/((2L+1) sum/9) - 1: S 0.0528  Pe -0.00173  De -0.00952
+  k    1000: sqrt(k)(k P_L + l_L): S   0.071593787  Pe    0.19745439  De     0.3285018;  D_L/((2L+1) sum/9) - 1: S 0.0783  Pe -0.00868  De -0.0105
+  k   10000: sqrt(k)(k P_L + l_L): S   0.022945244  Pe   0.063001206  De    0.10489116;  D_L/((2L+1) sum/9) - 1: S 0.0821  Pe -0.00961  De -0.0107
+  k  100000: sqrt(k)(k P_L + l_L): S  0.0072658818  Pe   0.019940745  De   0.033201985;  D_L/((2L+1) sum/9) - 1: S 0.0825  Pe -0.00971  De -0.0107
+P(k): omega 4, ladder r4 {'S': 238, 'Pe': 177, 'De': 478}: l_S, l_Pe, l_De = 0.4438453692, 1.402822792, 2.290520316
+  k      10: sqrt(k)(k P_L + l_L): S    0.38475061  Pe      1.205549  De     1.9399407;  D_L/((2L+1) sum/9) - 1: S -0.0191  Pe 0.0245  De -0.0109
+  k     100: sqrt(k)(k P_L + l_L): S     0.2296447  Pe    0.70675044  De     1.1540291;  D_L/((2L+1) sum/9) - 1: S -0.0113  Pe 0.0143  De -0.0063
+  k    1000: sqrt(k)(k P_L + l_L): S   0.094629457  Pe    0.28971585  De    0.47519663;  D_L/((2L+1) sum/9) - 1: S -0.00916  Pe 0.0112  De -0.00487
+  k   10000: sqrt(k)(k P_L + l_L): S   0.033117499  Pe    0.10133547  De    0.16638806;  D_L/((2L+1) sum/9) - 1: S -0.00925  Pe 0.0105  De -0.00446
+  k  100000: sqrt(k)(k P_L + l_L): S   0.010871626  Pe   0.033349883  De   0.054701366;  D_L/((2L+1) sum/9) - 1: S -0.0109  Pe 0.0114  De -0.00465
+P(k): omega 5, ladder r4 {'S': 330, 'Pe': 250, 'De': 670}: l_S, l_Pe, l_De = 0.4438325247, 1.402837403, 2.290504962
+  k      10: sqrt(k)(k P_L + l_L): S    0.38476195  Pe     1.2056317  De     1.9400358;  D_L/((2L+1) sum/9) - 1: S -0.0191  Pe 0.0245  De -0.0109
+  k     100: sqrt(k)(k P_L + l_L): S    0.22964797  Pe    0.70673662  De     1.1540076;  D_L/((2L+1) sum/9) - 1: S -0.0113  Pe 0.0143  De -0.0063
+  k    1000: sqrt(k)(k P_L + l_L): S    0.09461327  Pe    0.28956409  De    0.47499287;  D_L/((2L+1) sum/9) - 1: S -0.0089  Pe 0.0111  De -0.00487
+  k   10000: sqrt(k)(k P_L + l_L): S   0.033100485  Pe    0.10117069  De    0.16618164;  D_L/((2L+1) sum/9) - 1: S -0.00848  Pe 0.0102  De -0.00441
+  k  100000: sqrt(k)(k P_L + l_L): S   0.010858295  Pe   0.033213008  De   0.054548195;  D_L/((2L+1) sum/9) - 1: S -0.00907  Pe 0.0103  De -0.00439

@@ -2405,6 +2405,42 @@ continued E_L1 of 2³P by section 86's item 2: P_ver's rows at k > 0 with the 2�
 Its transcript holds no number of the lead's, so later runs may read it. **For later runs:** the first command must be
 `python3 helium/checks/w3c/print_entry.py W3c`; read W3c's journal entries by the heading list, never by `tail`.
 
+### Run 74 (2026-12-26, start 04:15 UTC): the slip of runs 5 to 73, nothing of the lead's seen
+
+Run 74 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -5 && ls`, the slip of runs 5 to 73 (an unfiltered `git log`). It printed only
+   W3c's own record: the two commits of W3c's run 73, the log lines of runs 72 and 73 and run 72's last commit (the
+   session's start-up context listed the same five), and the repository's top-level names.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`,
+   and the journal's last 8 headings (all W3c's, runs 66 to 73); then W3c's run 69 to 73 entries (lines 5226 to 5374,
+   the file's end), by line range, not by `tail`.
+3. The names in `helium/`, `helium/checks/`, `tools/` and the first 80 in this folder; this file's headings (the first
+   150 `## ` and `### ` lines) and line count, lines 1 to 62 (run 1's record) and 2327 to 2408 (runs 72 and 73);
+   `print_entry.py`'s lines 1 to 40.
+
+Then `print_entry.py W3c` (saved to a file; its line lengths, each line's first 400 characters, lines 5 to 7 in full, the
+status line's first 4 000 characters and the notes line's last 3 000 were shown); from there on the rule was kept. Also
+seen, all allowed: sections 35, 44, 84 and 87 of this file, parts of 83 (lines 8942 to 9001 and a `grep` of its
+bullets), the start of 86 (lines 9198 to 9215) and a `grep` for section 34's S(9) and S(10) lines; W3c's own code (`he_2p_verk.py` lines 1 to 146 and its names, `he_2p_ver.py`'s names and `build`,
+`he_pl1_a.py` lines 1 to 230 and 306 to 338, `he_ea.py`'s `PsiSide` and names, `he_2p_dpsi.py`'s `State` and names,
+`he_2p_pwf.py`'s names and `rows`); R3c's `po.b_vector` and the start of `po_set`; keys of W3c's stored rows
+(`he_2p_verk_rows/`, `he_2p_pwf_rows/`) and timing lines of `he_pl1_a_output.txt`; `tools/test_shards.py` lines 1 to 45;
+`nproc`, `free` and `date`; and this run's own outputs in `/tmp`. The fast tests ran in two shards from
+`tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 148 and 148,
+their count of `test_w3_`, 0, and pytest's progress dots and summary lines were printed). Near the end:
+`tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role`
+lines printed), W3c's entry again by `print_entry.py` (to check this run's edits), `git status --short` and
+`git diff --stat` (this run's own files only), and `git pull --rebase` and `git push`, with their output in files in
+`/tmp` of which only the exit codes and byte counts were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 74.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 73: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 87's item 2: α′ of P_ver's 2³S pole recomputed with W3c's
+2³S code (section 88). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -9386,3 +9422,92 @@ exact quantity. Nothing here is compared with W3 or with a published value.
   (P_L1(0) = P_pwf,N(0) + P_ver,N(0); the pole coefficients off undeflated rows as here), D₁ and the tail; (4) rule
   HE2P-E1, pushed before its rows, which must choose ⟨P²⟩ or ⟨P²⟩_N in P_ver,N (section 39) and take the pole parts on
   [0, K] in closed form (section 48 (d)) for P_pwf and P_ver together.
+
+## 88. Run 74: α′ of P_ver's 2³S pole in 2³P recomputed with W3c's 2³S code (runs 23 and 24): δψ of 2³S in form (A) on its own basis, against run 73's Laurent coefficient from the ³S channel matrices in form (B); run 73's large-k rows split by channel, in the shares (2L + 1)/9 where they follow P_ver (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_alpha.py` (output `he_2p_alpha_output.txt`, rows in `he_2p_alpha_rows/`), test `tests/test_w3c_2p_alpha.py`
+(2 tests, both slow: 25 s and 107 s); and `he_2p_verk_split.py` (output `he_2p_verk_split_output.txt`, rows
+`he_2p_verk_split_rows.json` and `he_2p_verk_split_pk_rows.json`), test `tests/test_w3c_2p_verk_split.py` (2 tests,
+3 s). Section 87's items 2 and 1. Values on finite bases are estimates; the comparison is between two codes, two
+bases and two regularized forms for one exact quantity. Nothing here is compared with W3 or with a published value.
+
+- **What is compared.** For the exact states, section 87's simple-pole coefficient is α′ = 2A t with
+  t = ⟨δψ(2³S)|PΦ⟩/⟨s|PΦ⟩, δψ(2³S) = (E_s − H)′⁻¹H⁽⁴⁾s = δψ_A − (Q − ⟨Q⟩)s (A = W_S c²/N, section 49's 2³S residue
+  of P(k)). t needs no normalization or sign. Route 1 (run 73): t = α′/(2A) from the ³S channel matrices of chan_for(ω)
+  (H_B(E_s), form (B), the reduced resolvent on the channel basis). Route 2 (this run): s = S(ω_ψ) on its own basis
+  (`he_ea.PsiSide`), δψ_A on R(m; 8) + D5 by run 23's bordered solve with its stored source vector (`he_pl1_a.response_side`,
+  form (A)), and with Φ = Σx_m F_m (`he_2p_dpsi.State`, the same Φ as route 1) b = Σx_m⟨F_m|∇s⟩ and d = Σx_m⟨F_m|∇δψ_A⟩
+  by R3c's `po.b_vector`, and q = Σx_m⟨F_m|∇((Q − ⟨Q⟩)s)⟩ by run 24's `q_side` (by parts). So t = (d − q)/b. Route 2
+  never sees 2³P's channels, H_B or the Laurent algebra. Both routes rest on the same three-body integrals (`he_pl2`'s;
+  route 1 through run 26's faster tables, checked against them in section 37); everything above them differs: the
+  regularized form, the basis, the reduced resolvent, the velocity integrals (R3c's `po.py` in route 2) and the
+  algebra.
+- **Exact checks** on the same numbers: `q_side` with Q → 1 equals `po.b_vector` on Φ's basis to 4 × 10⁻⁴⁵ or better
+  (relative, every side and ω; 50-digit arithmetic), and ⟨s|δψ_A⟩/π² is below 3 × 10⁻⁴² (the bordered solve's
+  constraint).
+- **t from route 2** (rows: Φ at ω; columns: the 2³S side) **and route 1** (run 73's `he_2p_verk_rows`):
+
+  | ω (³S channel) | S(7), R(10) | S(8), R(10) | S(8), R(12) | S(9), R(10) | S(10), R(10) | route 1 | S(10) − route 1 |
+  |---|---|---|---|---|---|---|---|
+  | 2 (48) | 1.945 798 108 | 1.945 904 906 | 1.945 904 840 | 1.945 930 511 | 1.945 938 387 | 1.946 424 163 | −4.9 × 10⁻⁴ |
+  | 3 (78) | 1.958 616 840 | 1.958 724 599 | 1.958 724 497 | 1.958 749 067 | 1.958 756 464 | 1.958 951 617 | −1.95 × 10⁻⁴ |
+  | 4 (118) | 1.962 217 032 | 1.962 324 284 | 1.962 324 181 | 1.962 348 571 | 1.962 355 842 | 1.962 334 760 | +2.1 × 10⁻⁵ |
+  | 4, r4 ladder (238) | | | | | | 1.962 363 146 | −7.3 × 10⁻⁶ |
+  | 5 (170) | 1.964 435 309 | 1.964 542 712 | 1.964 542 607 | 1.964 567 012 | 1.964 574 318 | 1.964 580 338 | −6.0 × 10⁻⁶ |
+  | 6 | 1.965 189 080 | 1.965 296 550 | 1.965 296 447 | 1.965 320 895 | 1.965 328 214 | (not run) | |
+
+- **What the table shows** (estimates):
+  - The two routes agree. From ω 4 on, the gap is 2.1 × 10⁻⁵ or less, and 6 × 10⁻⁶ at ω 5 (3 × 10⁻⁶ of t). That ties
+    run 73's Laurent algebra and its H_B and Q_B in the ³S channel (runs 71 to 73) to runs 23 and 24's 2³S code, and
+    it confirms the reading of α′ in section 87 (it was not yet checked by other code).
+  - Route 2's steps in the 2³S state are the same at every ω: S(7) → S(8) +1.07 × 10⁻⁴, S(8) → S(9) +2.4 × 10⁻⁵,
+    S(9) → S(10) +7.3 × 10⁻⁶ (ratios 4.4 and 3.3). The response basis hardly matters (R(10) → R(12) at S(8): −1 × 10⁻⁷).
+    This is section 34's pattern for E'_A (S(7) far off, later steps small). A geometric tail with ratio 3.3 would add
+    about +3 × 10⁻⁶ beyond S(10) (a reading of three steps, not a bound).
+  - Route 1's gap at small ω (−4.9 × 10⁻⁴ at ω 2, −1.95 × 10⁻⁴ at ω 3) is its ³S channel's: chan_for(2) and (3) hold
+    48 and 78 functions. The steep pairs at ω 4 (r4) move route 1 by +2.8 × 10⁻⁵, toward route 2 (gap −7.3 × 10⁻⁶,
+    against +2.1 × 10⁻⁵ without them): δψ(2³S) has the nuclear logarithm that steep functions follow.
+  - **Control.** Without the Q term, route 2 gives d/b = 1.822 9 at ω 5 (S(10)), 0.142 (7 %) off; with the Q term's
+    sign flipped, 1.681. So the Q term of δψ(2³S), with its sign, is needed, as section 87's algebra says.
+- **What this means for E_L1.** In section 48's convention the P_ver pole parts are α′ = 2At and β′ = A[⟨s|H_B(E_s)|s⟩ −
+  ⟨H_B⟩]. β′'s bracket was tied to run 25's 2³S ⟨H_B⟩ in section 85, and α′ now to runs 23 and 24. At ω 5, 6 × 10⁻⁶ in
+  t is 1.4 × 10⁻⁷ in α′ (2A = 0.022 69). So the P_ver pole coefficients on rule-sized ³S channels are not the limiting
+  error; P_pwf's residue is, through δψ(2³P)'s form gap (run 70's stored rows, `he_2p_pwf_rows`: B − A =
+  +2.1 × 10⁻⁴, −4.1 × 10⁻⁵, +9.3 × 10⁻⁶ at ω 4, 5, 6 on r4). Together, α′ and P_pwf's residues are the first-order
+  change of A under H⁽⁴⁾ from the two states, and β′ = −A δk₀ (a reading of the algebra; not used as a check here).
+- **Cost.** Each 2³S side took 61 to 98 s (the bordered solve and the δψ_A sums), then 3 to 120 s per ω on one worker
+  while the test shards ran. The three runs ran as separate processes; their rows were written to one file by the
+  first version of `main` and are split here by 2³S side (the same values; `main` now writes one file per side).
+- **After the α′ check: run 73's large-k rows split by channel** (`he_2p_verk_split.py`; no new row, only the stored
+  ones and each channel's limit). Each channel's part F_L W_L/N tends to c_L = ½W_L bᵀS⁻¹b/N on a finite basis, so
+  D_L(k) = k(F_L W_L/N − c_L), with the ³S pole parts added back, splits k(P_ver,N − c_N) = Σ D_L. c_L needs only the
+  exact channel matrices and sources, not H_B. Checks: Σc_L − ½⟨P²⟩ equals run 73's stored c_N to 4 × 10⁻¹⁴ (it is
+  stored to 12 digits), and ΣD_L its stored k(P_ver,N − c_N) to 4 × 10⁻¹⁵, on all five bases.
+  - **The shares are (2L + 1)/9 where the rows follow P_ver.** On the r4 ladder at ω 4 (238, 177, 478 functions),
+    D_L/((2L + 1)ΣD/9) − 1 is +0.003, +0.002, −0.002 (³S, ³Pᵉ, ³Dᵉ) at k = 10² and −0.002, +0.002, −0.001 at 10³:
+    the parts stand as 1 : 3 : 5 to 0.3 %. At 10⁴ they are off by −2.3 %, +1.3 %, −0.3 %, and at 10⁵ by −10 %, +8.5 %,
+    −3 %, where the rows fall only 2.5-fold a decade, not the √10-fold of a k^(−1/2) term (section 87): the ladder
+    stops following P_ver there (a_N itself, −5.6 × 10⁻⁴, is still small). On the bases without steep functions
+    (ω 2 to 5) ³S is off by +13 % to +21 % at k = 10², and by −23 % to −31 % from 10⁴ on, where the rows sit on the
+    basis's plateau a_N (shares about 7.8, 35.8 and 56.4 %).
+  - A reading (not derived in code): at large k the photon meets one electron at its nucleus, where Φ's s-wave cusp
+    lives, and kicks it into a p wave while the 2p electron looks on; a p wave coupled to the spectator's l = 1 gives
+    L = 0, 1, 2 with weights (2L + 1)/9.
+  - **The same split for P(k) itself** (`pk_split`, on he_2p_pk.Channels' exact matrices; P(k) is section 49's
+    integrand): √k(kP_L + l_L), with l_L = W_L bᵀS⁻¹b/N, carries the s-wave-cusp term B/√k where the basis follows P(k).
+    l_L equals 2c_L of the split above (two codes and two normalizations; test, to 10⁻¹⁸). On r4 at ω 4 and 5 the shares
+    stay within 2.5 % of 1 : 3 : 5 at every k from 10 to 10⁵. At k = 10 and 10², ω 4 and 5 give the same deviations
+    (−1.9 %, +2.5 %, −1.1 % and −1.1 %, +1.4 %, −0.6 %), so those belong to P(k) at those k, not to the basis. But from
+    10³ on the values fall nearly √10-fold a decade (³S at ω 4: 2.86 and 3.05), so there they are the basis's 1/k term,
+    not P(k)'s B/√k, and that term's shares are near-statistical too (³S −0.8 % to −1.1 %). Without steep functions
+    (ω 4) ³S is off by +5 % to +8 % from 10² on. So this test of the reading is mixed: it neither confirms nor refutes it.
+  - **For the rule (proposals).** (i) ³Dᵉ carries 5/9 of P_ver's large-k part, the most of any channel, so a sparser
+    ³Dᵉ ladder would put the largest basis error in the largest part: ³Dᵉ needs the same ladder as the others, and so a
+    faster ³Dᵉ route or the DGX Spark. (ii) The shares are not a guard of a ladder's reach on their own: for P(k) on r4
+    the basis's term has near-statistical shares. For P_ver they did move (−10 % in ³S at 10⁵ on r4), so they can be
+    printed beside the rows as a diagnostic. Both are observations on one ladder at one or two ω, not a law.
+- **Not done (next):** section 87's items 1, 3 and 4: the rows on rule-sized steep ladders (³Dᵉ's cost, which the
+  P_ver shares above make unavoidable), the guards
+  (P_L1(0) = P_pwf,N(0) + P_ver,N(0); the pole coefficients off undeflated rows), D₁, the tail, and rule HE2P-E1, pushed
+  before its rows. The rule can take α′ and β′ from the ³S channel of its own bases, with route 2 as a guard at the
+  largest ω_Φ (the two routes' t within, say, 5 × 10⁻⁵, route 2 on S(10)), a proposal.

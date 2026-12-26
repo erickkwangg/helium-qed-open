@@ -5372,3 +5372,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 04:51 UTC — W3c Blind check of W3 (run 74)
+- Did: Run 74 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2125c64), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end by its heading list and line ranges (W3c's runs 69 to 73 only). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Checked one pole coefficient of E_L1 of 2³P with other code.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand blows up at one photon energy, where the photon can take 2³P down to the lower 2³S state. Run 73 took the two coefficients of that blow-up from the 2³P calculation's own matrices. One of them, α′, had not been checked by other code.
+  - In theory α′ measures how 2³S's own Breit correction changes the 2³S–2³P transition. New `he_2p_alpha.py` computes that change with W3c's older 2³S code (runs 23 and 24). That code uses a different basis, a different form of the Breit operator and different integrals for the transition, and it never sees the 2³P matrices.
+  - **After that: run 73's rows at high photon energy, split by channel.** New `he_2p_verk_split.py` splits the stored rows into the three kinds of intermediate states (channels ³S, ³Pᵉ, ³Dᵉ) without recomputing them, to see which channel needs the costly steep functions.
+- Found:
+  - **The two routes agree.** The ratio α′/(2A) (A is the strength of the blow-up) comes out 1.964 574 from the 2³S code and 1.964 580 from run 73, at basis size ω 5: 6 × 10⁻⁶ apart. From ω 4 on the gap is 2 × 10⁻⁵ or less. At the smallest sizes it is larger (5 × 10⁻⁴ at ω 2), from run 73's smaller bases there.
+    - The 2³S code's own steps shrink as its 2³S state grows: 1.1 × 10⁻⁴, 2.4 × 10⁻⁵ and 7 × 10⁻⁶ (sizes 7 to 10).
+    - Exact checks hold: two codes for the same transition integrals agree to 10⁻⁴⁵, and the correction is orthogonal to the state (to 10⁻⁴²).
+    - A control: without one term the theory requires (the "Q term"), the result misses by 7 %. So the algebra behind α′ is confirmed too.
+    - So both coefficients of this blow-up are now tied to independent code (the other one was in run 71). Their uncertainty is far below that of other parts.
+  - **A pattern at high photon energy.** On the basis with steep functions, the three channels' parts stand as 1 : 3 : 5, to 0.3 % at photon energies 100 and 1 000. That fits a simple picture: the photon kicks the inner electron near the nucleus while the outer 2p electron looks on, which gives statistical weights 1 : 3 : 5. Where the basis stops following the true behaviour (10⁴ and above, or without steep functions) the shares move by 2 % to 31 %.
+    - So the costly ³Dᵉ channel carries 5/9 of this part, the largest share. A cheaper, sparser ³Dᵉ basis is therefore not an option: it needs a faster method or the DGX Spark.
+    - The same split of the simpler nonrelativistic integrand P(k) was mixed: its shares stay within 2.5 % of 1 : 3 : 5 even where its rows follow the basis rather than the physics. So the shares are a diagnostic, not a test of a basis.
+  - Tests: the fast set passed (1 507 passed, 6 skipped, without the lead's test files; two shards of 16 and 14 minutes, run before the new test files existed). The new `tests/test_w3c_2p_alpha.py` passes in full (2 tests, both slow; 133 s) and `tests/test_w3c_2p_verk_split.py` too (2 tests; 3 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). My first version of the script crashed on a number type (fixed at once). Two of its runs wrote their rows to the same file; I had saved the first, so nothing was lost, and the rows are now split into one file per 2³S basis, with the script changed to write them that way. The new α′ test file's quick test took 25 s, over the 20 s limit, so the whole file is now marked slow.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: the rows on rule-sized steep bases (³Dᵉ needs a faster method or the DGX Spark); the guards, D₁ and the tail; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
