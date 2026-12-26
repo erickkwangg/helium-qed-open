@@ -22,13 +22,19 @@ prints each one's gaps and its rows against r2 (or r2x) and `half` (he_2p_lnk_re
 Run 85 (section 101): the word `approx` after WORKERS builds with he_2p_pk_approx.Channels (the 2³S vector refined by
 approximate solves) and approximate solves in check (a), for r2xq, on which he_2p_pk.Channels' ball solve fails.
 
-Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py LADDER [OMEGA [WORKERS [dense | gap] [approx]]]
+Run 87 (section 103): ladders "r2xq5" (r2xq plus 5) and "r2xql" (r2xq plus 5/4, 5/2 and 5), steps below the ladders'
+bottom 10 (run 86's one-electron proposal, section 102); `low` reads them beside run 85's second bottom step. The word
+`extraN` builds the channels with N more powers on Phi's own exponent sets (he_2p_pwf.rows' extra), at the same Phi.
+
+Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py LADDER [OMEGA [WORKERS [dense | gap] [approx] [extraN]]]
       python helium/checks/w3c/he_2p_pwf_gap.py bottom
       python helium/checks/w3c/he_2p_pwf_gap.py second
+      python helium/checks/w3c/he_2p_pwf_gap.py low
 """
 import json
 import os
 import sys
+from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -56,6 +62,11 @@ EXTRA = {"d4": tuple(dp.LADDERS["r4"]),
          # run 85 (section 101): a top step on the dense bottom, r2xx plus 15, 30, 60 (he_2p_ver_pe's r2xxa)
          "r2xxa": tuple(sorted(set(pw.LADDERS["r2x"]) | {"15", "30", "60", "81920", "163840", "327680", "655360"},
                                key=int))}
+# run 87 (section 103): steep pairs below the ladders' bottom 10, run 86's one-electron proposal (section 102): r2xq
+# plus 5 ("r2xq5"), and r2xq plus 5/4, 5/2 and 5 ("r2xql"; hyd_pl1_ladder's 1.25, 2.5, 5 as exact rationals, the form
+# the basis code parses)
+EXTRA["r2xq5"] = tuple(sorted(set(EXTRA["r2xq"]) | {"5"}, key=Fraction))
+EXTRA["r2xql"] = tuple(sorted(set(EXTRA["r2xq"]) | {"5/4", "5/2", "5"}, key=Fraction))
 
 
 def install():
@@ -218,12 +229,119 @@ def print_second():
                   f"{mp.nstr(q, 4) if q is not None else '-'}")
 
 
+LOW = ("r2xa", "r2xq", "r2xq5", "r2xql")
+LOW_STEPS = (("r2xa", "r2xq"), ("r2xq", "r2xq5"), ("r2xq", "r2xql"), ("r2xq5", "r2xql"))
+
+
+def low(kmax=10000, kmin_band=10):
+    """Run 87 (section 103): steps below the ladders' bottom 10 for P_pwf at omega 4, r2xq -> r2xq5 (plus 5) and
+    r2xq -> r2xql (plus 5/4, 5/2 and 5), beside run 85's second bottom step r2xa -> r2xq, part by part (delta psi in
+    forms B and A, Q). Per ladder: the gaps (lim k T - A1 direct) and check (a). Per step: the gap difference, k dT at
+    each common dense node, its ratio to the gap difference there for k >= kmin_band (section 97's offset pattern: 1 if
+    the rows move by their limit's move), and the trapezoid integrals of k dT over [0, kmax] and [kmin_band, kmax], the
+    first also over (gap difference x kmax) and over the delta psi guard gap(r2xq) x kmax of section 101."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    recs = {n: allr[f"4 {n}"] for n in LOW if f"4 {n}" in allr}
+    out = {"gaps": {n: gaps(r) for n, r in recs.items()}, "channels": {n: r["channels"] for n, r in recs.items()},
+           "check (a)": {n: [e["(a)"] for e in r["rows"] if "(a)" in e] for n, r in recs.items()}, "steps": {}}
+    guard = out["gaps"]["r2xq"]["B"] * kmax if "r2xq" in recs else None
+    out["guard B r2xq"] = guard
+    for a, b in LOW_STEPS:
+        if a not in recs or b not in recs:
+            continue
+        st = {}
+        for key in ("B", "A", "Q"):
+            p = lr.offset_pair(view(recs[b], key, key), view(recs[a], key, key), key, kmax)
+            band = lr.trapezoid([(k, y) for k, y in p["points"] if kmin_band <= k <= kmax])
+            g = p["gap difference"]
+            st[key] = {"gap difference": g, "points": p["points"], "integral": p["integral"], "band integral": band,
+                       "node ratio": [(k, y / g if g else None) for k, y in p["points"] if k >= kmin_band],
+                       "integral / (gap difference x kmax)": p["integral"] / (g * kmax) if g else None,
+                       "integral / guard": p["integral"] / guard if guard else None}
+        out["steps"][f"{a} -> {b}"] = st
+    return out
+
+
+def extra_gaps(names=("r2xa",), extra=1):
+    """Run 87 (section 103): the gaps (lim k T - A1 direct) on a ladder with `extra` more powers on Phi's own exponent
+    sets in every channel ("4 LADDER extraN"), against the same ladder without them, at the same Phi and delta psi; and
+    the rows' change k dT at the nodes both have."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    out = {}
+    for name in names:
+        key = f"4 {name} extra{extra}"
+        if key not in allr or f"4 {name}" not in allr:
+            continue
+        x, b = allr[key], allr[f"4 {name}"]
+        assert x["A1 direct"] == b["A1 direct"] and x["E2"] == b["E2"], "another Phi or delta psi"
+        gx, gb = gaps(x), gaps(b)
+        pairs = {k: lr.offset_pair(view(x, k, k), view(b, k, k), k) for k in ("B", "A", "Q")}
+        out[name] = {"channels": (b["channels"], x["channels"]), "gaps": (gb, gx),
+                     "ratio": {k: gx[k] / gb[k] for k in gx}, "rows": {k: p["points"] for k, p in pairs.items()}}
+        if tuple(e["k"] for e in x["rows"]) == KS_DENSE:       # a dense build: the step's Delta I1 over [0, 1e4]
+            out[name]["integral"] = {k: p["integral"] for k, p in pairs.items()}
+    return out
+
+
+def print_low():
+    by = {ex: extra_gaps(extra=ex) for ex in (1, 2)}
+    for ex, recs in by.items():
+        for name, v in recs.items():
+            _print_extra(name, v, ex)
+    for name in by[2]:
+        if name in by[1]:
+            g1, g2 = by[1][name]["gaps"][1], by[2][name]["gaps"][1]
+            print(f"  {name}: gap ratio extra2/extra1 " + ", ".join(f"{k} {mp.nstr(g2[k] / g1[k], 4)}" for k in g1),
+                  flush=True)
+    _print_low_steps()
+
+
+def _print_extra(name, v, ex):
+    print(f"W3c run 87: {name} with {ex} more power(s) on Phi's own exponent sets in every channel (extra{ex}; "
+          f"channels {v['channels'][0]} -> {v['channels'][1]}), same Phi and delta psi:", flush=True)
+    for k in ("B", "A", "Q"):
+        print(f"  gap {k}: {mp.nstr(v['gaps'][0][k], 6)} -> {mp.nstr(v['gaps'][1][k], 6)} (ratio "
+              f"{mp.nstr(v['ratio'][k], 4)})" + (f"; int_0^1e4 k dT dk {mp.nstr(v['integral'][k], 5)}"
+                                                if "integral" in v else "") + "; k dT at k = " + ", ".join(
+                  f"{mp.nstr(kk, 6)}: {mp.nstr(y, 4)}" for kk, y in v["rows"][k]), flush=True)
+
+
+def _print_low_steps():
+    b = low()
+    print("W3c run 87: steps below the ladders' bottom 10 for P_pwf of 2³P at omega 4: r2xq -> r2xq5 (plus 5) and "
+          "r2xq -> r2xql (plus 5/4, 5/2, 5), beside the second bottom step r2xa -> r2xq (run 85), by part; built with "
+          "he_2p_pk_approx.Channels (NOTES.md section 103). Estimates on finite bases.", flush=True)
+    for name, gp in b["gaps"].items():
+        print(f"  gap on {name:6} {b['channels'][name]}: " + ", ".join(f"{k} {mp.nstr(v, 6)}" for k, v in gp.items())
+              + f"; check (a) {b['check (a)'][name]}")
+    if b["guard B r2xq"] is not None:
+        print(f"  delta psi (B) guard gap(r2xq) x 1e4 = {mp.nstr(b['guard B r2xq'], 5)}")
+    for name, st in b["steps"].items():
+        print(f"  step {name}:")
+        for key, label in (("B", "delta psi (B)"), ("A", "delta psi (A)"), ("Q", "Q")):
+            v = st[key]
+            print(f"    {label}: gap difference {mp.nstr(v['gap difference'], 5)}; int_0^1e4 k dT dk "
+                  f"{mp.nstr(v['integral'], 5)} (over [10, 1e4] {mp.nstr(v['band integral'], 5)}); over (gap difference "
+                  f"x 1e4) {mp.nstr(v['integral / (gap difference x kmax)'], 4)}; over the guard "
+                  f"{mp.nstr(v['integral / guard'], 4)}")
+            print("      k dT (and its ratio to the gap difference) at k = " + ", ".join(
+                f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)} ({mp.nstr(q, 3) if q is not None else '-'})"
+                for (k, y), (_, q) in zip([p for p in v["points"] if p[0] >= 10], v["node ratio"])), flush=True)
+
+
 def main(argv):
     if argv and argv[0] == "bottom":
         print_bottom()
         return
     if argv and argv[0] == "second":
         print_second()
+        return
+    if argv and argv[0] == "low":
+        print_low()
         return
     lad = argv[0]
     om = int(argv[1]) if len(argv) > 1 else 4
@@ -233,12 +351,16 @@ def main(argv):
     if "gap" in words:      # run 84: the gaps, with two rows only (no check (a))
         ks = KS_GAP
     approx = "approx" in words      # run 85: he_2p_pk_approx.Channels and approximate check (a) solves
+    # run 87: the word extraN builds the channels with N more powers on Phi's own exponent sets (he_2p_pwf.rows' extra),
+    # stored under "OMEGA LADDER extraN"
+    extra = next((int(w[5:]) for w in words if w.startswith("extra")), 0)
     install()
     print(f"W3c run 81: P_pwf's parts of 2³P on channel ladder {lad} = {pw.LADDERS[lad]} at omega {om}, delta psi on run "
           "69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). "
-          "Estimates.", flush=True)
-    r = pw.rows(om, lad, wk, ks=ks, approx=approx)
-    store(f"{om} {lad}", r)
+          "Estimates." + (f" Run 87: {extra} more powers on Phi's own exponent sets in every channel." if extra else ""),
+          flush=True)
+    r = pw.rows(om, lad, wk, ks=ks, approx=approx, extra=extra)
+    store(f"{om} {lad}" + (f" extra{extra}" if extra else ""), r)
     print(f"gap lim k T - A1 direct on {lad}, omega {om}: " + ", ".join(f"{k} {mp.nstr(v, 5)}" for k, v in gaps(r).items()),
           flush=True)
 

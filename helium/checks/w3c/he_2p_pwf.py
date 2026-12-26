@@ -327,7 +327,8 @@ KS = ("0", "0.01", "0.1", "1", "10", "100", "1000", "10000", "100000")
 PREC = 384
 
 
-def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, check_k="1", others=None, approx=False):
+def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, check_k="1", others=None, approx=False,
+         extra=0):
     """P_pwf's two parts at the nodes ks on chan_for(omega, steep = LADDERS[ladder]) with the 2³S pole of the ³S
     channel deflated (he_2p_pk.Channels: s, k0, Ss, b_perp), for delta psi in forms (B) and (A) (he_2p_dpsi.solve on the
     shared basis at omega plus the steep set dladder/deg/max_c) and for the Q part. Each part u (a source vector per
@@ -335,7 +336,9 @@ def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, che
     + sum_{Pe, De} W_L u^T ((E - k) S_L - H_L)^-1 b_L/N], M_S = H - (E - k) S + Ss Ss^T, sgn +1 for delta psi, -1 for Q.
     Check (a) at check_k: the same from plain solves. Also the basis's limit lim k T_u = -sgn_u 2 sum_L W_L u^T S^-1 b/N.
     approx (run 85, NOTES.md section 101): the channels from he_2p_pk_approx.Channels (s refined by approximate
-    solves) and check (a)'s plain solves approximate too, for ladders on which the ball solves fail (r2xq)."""
+    solves) and check (a)'s plain solves approximate too, for ladders on which the ball solves fail (r2xq).
+    extra (run 87, NOTES.md section 103): chan_for's `extra`, that many more powers on Phi's own exponent sets in
+    every channel (he_2p_pk.Channels' extra), at the same Phi and delta psi; 0 builds exactly as before."""
     import he_2p_pk as pk
     import he_2p_pk_approx as pka
     mp.mp.dps = ea.DPS
@@ -349,8 +352,8 @@ def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, che
     sol = {"B": dp.solve(fb, st, raw), "A": dp.solve(fb, st, raw, [v[1] for v in sh])}
     t1 = time.time()
     steep = LADDERS[ladder]
-    ch = (pka.Channels if approx else pk.Channels)(omega, prec=PREC, steep=steep)
-    chan = C.chan_for(omega, SETS, 0, steep=steep)
+    ch = (pka.Channels if approx else pk.Channels)(omega, prec=PREC, extra=extra, steep=steep)
+    chan = C.chan_for(omega, SETS, extra, steep=steep)
     t2 = time.time()
     pair = (st.vec.V[1], st.vec.V[2])
     qv = q_vectors(chan, pair, QMON, workers=workers)
@@ -363,6 +366,8 @@ def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, che
            "A1 direct": {k: mp.nstr(v, 16) for k, v in a1.items()}}
     if approx:
         out["approx"] = True
+    if extra:
+        out["extra"] = extra
     with ch._ctx():
         N = ch.N
         src = {}
