@@ -66,11 +66,12 @@ def _m(v, d=45):
     return mp.mpf(v.mid().str(d, radius=False))
 
 
-def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=("S", "Pe", "De")):
+def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=("S", "Pe", "De"), others=None):
     """The three even channels' matrices and sources for P_ver on chan_for(omega) (steep pairs of he_2p_pwf.LADDERS[ladder]
     if given), as in he_2p_verd.pver_n0, in arb at prec bits; and the ³S state s (two inverse-iteration steps after
-    solver.lowest_eigenvalue, as he_2p_pk.Channels), k0, c and b_perp. `channels` (run 81) builds only some of them; it
-    must hold "S" (the pole), and rows() needs all three."""
+    solver.lowest_eigenvalue, as he_2p_pk.Channels), k0, c and b_perp. `channels` (run 81) builds only some of them, and
+    rows() needs all three; without "S" (run 82) there is no pole, s or k0. `others` (run 82) replaces chan_for's partner
+    exponents of the steep pairs (default ("3/5", "2"))."""
     import he_2p_pwf as pw
     from solver import lowest_eigenvalue
     mp.mp.dps = ea.DPS
@@ -86,7 +87,8 @@ def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=
     N = hv.vec_dot(X, X)
     p2 = pw.a1_direct(st)["P2"]
     steep = pw.LADDERS[ladder] if ladder and ladder != "none" else ()
-    chan = C.chan_for(omega, ver.SETS, 0, steep=steep)
+    chan = C.chan_for(omega, ver.SETS, 0, steep=steep) if others is None else \
+        C.chan_for(omega, ver.SETS, 0, steep=steep, others=tuple(others))
     xq = flint.fmpq_mat([[x] for x in st.xq])
     data = {"omega": omega, "ladder": ladder or "none", "E": E, "N": N, "<P^2>": p2, "<H_B>": hb_av, "prec": prec,
             "ch": {}, "seconds": {}}
@@ -121,6 +123,9 @@ def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=
             flint.ctx.prec = old
         data["ch"][L] = d
         data["seconds"][L] = round(time.time() - t1)
+    if "S" not in data["ch"]:
+        data["seconds"]["all"] = round(time.time() - t0)
+        return data
     flint.ctx.prec = prec
     try:
         d = data["ch"]["S"]

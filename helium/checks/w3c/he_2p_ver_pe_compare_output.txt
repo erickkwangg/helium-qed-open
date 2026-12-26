@@ -1,0 +1,16 @@
+W3c run 82: Y_Pe/share = 3 k [p_Pe - c_Pe] on halfx ({'Pe': 657}) and r2x ({'S': 430, 'Pe': 369}) at omega 4, and the ³S part's Y_S/share = 9 k [p_S - c_S] on r2x (NOTES.md section 98). Estimates.
+  c_Pe: halfx 0.70144228378208570555, r2x 0.70143964166677046841; a_Pe: halfx -1.1152505489893277461e-7, r2x -2.1931115973028175180e-6
+  k      10: Pe/share halfx -3.927386025, r2x -3.927389909, difference 3.884e-6; Pe - S per share: r2x 0.04862, halfx 0.04862
+  k     100: Pe/share halfx -2.899641628, r2x -2.899945568, difference 0.0003039; Pe - S per share: r2x 0.0007137, halfx 0.001018
+  k     200: Pe/share halfx -2.318905879, r2x -2.319254242, difference 0.0003484; Pe - S per share: r2x -0.000299, halfx 4.94e-5
+  k     300: Pe/share halfx -2.001287758, r2x -2.001671974, difference 0.0003842; Pe - S per share: r2x -0.0004556, halfx -7.135e-5
+  k     500: Pe/share halfx -1.639861489, r2x -1.640314715, difference 0.0004532; Pe - S per share: r2x -0.0005127, halfx -5.949e-5
+  k    1000: Pe/share halfx -1.227990354, r2x -1.228559581, difference 0.0005692; Pe - S per share: r2x -0.0005454, halfx 2.384e-5
+  k    2000: Pe/share halfx -0.9047175026, r2x -0.9054550207, difference 0.0007375; Pe - S per share: r2x -0.0006462, halfx 9.135e-5
+  k    3000: Pe/share halfx -0.7523770897, r2x -0.7532373016, difference 0.0008602; Pe - S per share: r2x -0.0007389, halfx 0.0001213
+  k    5000: Pe/share halfx -0.5936773622, r2x -0.5947255969, difference 0.001048; Pe - S per share: r2x -0.0008926, halfx 0.0001557
+  k   10000: Pe/share halfx -0.4277451572, r2x -0.4291303831, difference 0.001385; Pe - S per share: r2x -0.001186, halfx 0.0001989
+  k   20000: Pe/share halfx -0.3065378676, r2x -0.3083692726, difference 0.001831; Pe - S per share: r2x -0.001599, halfx 0.000232
+  k   30000: Pe/share halfx -0.2517907372, r2x -0.2539541105, difference 0.002163; Pe - S per share: r2x -0.001914, halfx 0.0002499
+  k   50000: Pe/share halfx -0.1962271442, r2x -0.1988945228, difference 0.002667; Pe - S per share: r2x -0.002392, halfx 0.0002756
+  k  100000: Pe/share halfx -0.1396355593, r2x -0.1431847212, difference 0.003549; Pe - S per share: r2x -0.003225, halfx 0.0003241
