@@ -5288,3 +5288,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 02:11 UTC — W3c Blind check of W3 (run 71)
+- Did: Run 71 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (a1a1dd3), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end only through its heading list. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Began P_ver of 2³P**, the second half of E_L1's integrand (E_L1 is the Breit-correction part of the relativistic Bethe logarithm). P_ver needs a regularized Breit-type operator, H_B, and a simpler one, Q, between the states the photon leads to. For 2³P those states come in three kinds (channels): ³S, ³Pᵉ and ³Dᵉ.
+  - New `he_2p_ver.py` does the first two channels.
+    - ³S: the formulas W3c already had for one 2³S function (run 25), extended to pairs of functions.
+    - ³Pᵉ: these functions carry the factor r₁ × r₂. I reduced the formulas to the ³S kind using vector identities. I worked the identities out by hand first. A new SymPy check then confirms every one in code: 16 checks, all exactly zero.
+  - It also builds the source terms P_ver needs in both channels.
+- Found:
+  - **The new code passes exact checks** on small bases that include steep functions:
+    - its kinetic energy and overlap equal the existing exact channel matrices (to 10⁻⁴⁸ or better);
+    - each part of H_B comes out symmetric (to 3 × 10⁻⁴⁷), although the formulas are not symmetric term by term;
+    - the sources equal run 36's exact ones, from other code (to 2 × 10⁻⁴⁹);
+    - the matrices give the same answer as a direct calculation on one known function (to 4 × 10⁻⁴⁸).
+  - **The controls fail.** With one term broken on purpose, the symmetry check fails clearly in that part (0.49, 0.014 and 0.39). The SymPy check's two wrong forms are nonzero.
+  - **A physics check.** The lowest ³S state of these bases is helium's 2³S. Its H_B average from the new matrices is −2.164 481 7, −2.164 474 6 and −2.164 478 22 at basis sizes ω 3, 4 and 5. Run 25 got −2.164 478 04 on a 2³S basis, with other basis code. So they meet to 2 × 10⁻⁷ at ω 5. This number also sets the size of the 2³S double pole in P_ver.
+  - **Too slow for production.** One matrix element costs 25 ms (³S) to 0.55 s (³Pᵉ). The rule's bases need the faster method W3c built for 2³S in run 27.
+  - Tests: the fast set passed (1 496 passed, 6 skipped, without the lead's test files; two shards of 16 and 15 minutes). The new `tests/test_w3c_2p_ver.py` passes in full (8 tests, 3 slow; 5.6 minutes while the shards ran). After I cut two of its fast tests to fewer functions, its fast part passed again (27 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). My first version of one small helper had leftover junk in it, and one line carried a stray zero term; I replaced both before the first run. My first fast tests took 38 s, so I cut them to fewer functions (27 s while the other tests were running).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: ³Dᵉ the same way, with its tensor weights made by SymPy; then the faster method for all three channels; then P_ver at k = 0 in closed form against run 69's target (about −3.494) and the rows with the 2³S double pole. Then the guards, D₁ and the tail, and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

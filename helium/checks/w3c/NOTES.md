@@ -2283,6 +2283,44 @@ the lead's was seen. So it continued E_L1 of 2³P by section 83's plan, item 1: 
 part by parts, both parts' rows at k ≥ 0 with the 2³S pole deflated, and A₁'s parts on Φ directly against the rows'
 large-k limits (section 84). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 71 (2026-12-26, start 01:30 UTC): the slip of runs 5 to 70, nothing of the lead's seen
+
+Run 71 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u && git log --oneline | head -20 && ls`, the slip of runs 5 to 70. It printed only W3c's own record: the
+   commits of W3c's runs 66 to 70 and their log lines (the session's start-up context listed the same five latest), and
+   the repository's top-level names.
+2. The names in `tools/` and `helium/` (one of them is `w3`; its contents were not listed) and the line counts of the
+   journal, the task list and `CLAIMS.md`.
+3. The task file's heading list (`grep -n "^##\|^###"`), then W3c's and W3c2's entries by line range (lines 1177 to
+   1191, the last line the one before W3b's heading in that list), each line cut to 3 000 characters.
+4. The names in `helium/checks/` and the first 100 names in this folder.
+
+Then `print_entry.py W3c` (saved to a file; its first 1 500 bytes and each line's length and first 60 characters were
+shown); from there on the rule was kept. Also seen, all allowed: this file's size and headings (two `grep`s for heading
+lines), runs 5 and 6's records, run 70's record, sections 33, 36, 37, 38 (lines cut to 400 characters), 48 (its first
+60 lines) and 83 to 84; the journal's last eight headings (all W3c's, runs 63 to 70) and W3c's run 69 and 70 entries
+(lines 5226 to 5290); W3c's own code (`he_pl1_ver.py` lines 1 to 300, `he_2p_pwf.py` lines 1 to 170 and 330 to 420,
+`he_2p_channels.py` lines 1 to 232 and 279 to 300, `he_2p_pk.py` lines 39 to 140, `he_2p_dpsi.py` lines 59 to 135 and
+477 to 504, `he_pl2.py` lines 209 to 290, `he_ea.py`'s lap2, and the function lists of these files and of
+`he_pl1_fast.py` and `he_2p_fastmat.py`); `tests/test_w3c_2p_pwf.py` lines 1 to 60; `tools/test_shards.py` lines 1 to
+45; `nproc`, `free`, `ps` and `date`; short Python prints of the key types of the shared state and the channel bases;
+and this run's own outputs in `/tmp`. The fast tests ran in two shards from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 147 and 147, their count of `test_w3_`, 0,
+and pytest's progress dots and summary lines were printed). Near the end, to see whether W3c files are listed in
+`tests/test_times.json` (they are not), a print of that file's entry count and of its W3c entries, and
+`git log --oneline -3 -- tests/test_times.json`: a path filter, though not this folder's, as run 2's advice asks; it
+printed the subjects of R3's run 12 commit and of the owner's commit that made the file, nothing of W3's. Then
+`tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and
+`role` lines printed), and `git status`, `git pull` and `git push` with their output written to files in `/tmp` and
+only exit codes and byte counts printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
+W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 71.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 70: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 83's plan, item 2: P_ver's H_B and Q in the ³S and ³Pᵉ
+channels, and their sources (section 85). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -8982,3 +9020,81 @@ quantity. Nothing here is compared with W3 or with a published value.
   the rule should take A₁ from Φ directly and fit the remaining slow approach in the tail (a proposal). `half` at ω 4
   took 10 minutes here (³Dᵉ 1 342 functions), so `half` at ω 6 or 7 belongs on the DGX Spark, with the rule's other
   rows.
+
+## 85. Run 71: P_ver of 2³P begun: H_B and Q between the functions of the ³S and ³Pᵉ channels and P_ver's sources there, checked exactly; the ³Pᵉ identities in SymPy; the 2³S state's ⟨H_B⟩ from the ³S channel matrices (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_ver.py` (output `he_2p_ver_output.txt`), test `tests/test_w3c_2p_ver.py` (8 tests, 3 slow). Section 83's plan,
+item 2. Values on finite bases are estimates; the checks compare two routes to the same exact quantity. Nothing here is
+compared with W3 or with a published value.
+
+- **What P_ver needs in the channels.** As for 2³S (he_pl1_ver.py), per even channel L with run 36's weight W_L and
+  [H_L − (E − k)S_L]x_L = b_L: P_ver(k) = Σ_L W_L[x_Lᵀ(HB_L − 2kQB_L − (k²/2 + ⟨H_B⟩)S_L)x_L + 2q_Lᵀx_L + k b_Lᵀx_L]/N
+  − ½⟨P²⟩, with q_L = ⟨χ|Q_B|Ψ_L(∇Φ)⟩ (Q_B times the velocity source function) and run 27's E-free split
+  HB_L(E) = HB0_L − (E²/2)S_L + 2E·Qm_L, QB_L(E) = Qm_L − (E/2)S_L. The decomposition Σ_ij⟨P^iΦ^j|G|P^iΦ^j⟩ =
+  Σ_L W_L⟨Ψ_L|G|Ψ_L⟩ holds for every scalar operator, so for H_B and Q_B as for G. So P_ver needs HB0, Qm and q in each
+  of ³S, ³Pᵉ, ³Dᵉ.
+- **³S** (scalar functions χ = g(1, 2) − g(2, 1)). H_B between two scalar functions is run 25's `hb_scalar` made
+  bilinear: the same mult, lap, pfp and Breit terms (docstring), with ∇₁ on the bra and ∇₂ on the ket in the lap and
+  Breit forms. Each element is 2⟨first half of χ_i|O|χ_j⟩. The source: ∇·Φ = 3(A + B) + r₁A₁ + (d/r₂)A₂ + (d/r₁)B₁ +
+  r₂B₂ for Φ = x₁A + x₂B, so q_S,i = 2∫X_i Q ∇·Φ − (E/2)b_S,i, finite term by term.
+- **³Pᵉ** (c(g(1, 2) + g(2, 1)), c = r₁ × r₂). The forms reduce to scalar ones with polynomial weights, by vector
+  identities: K_ee′ = Σ_km(∂_em c^k)(∂_e′m c^k) = 2r₂², 2r₁², −2d; u_e = Σ_k c^k∇_e c^k with u₁·∇₁g = c²(g₁/r₁ + g_r/r),
+  u₁·∇₂g = u₂·∇₁g = −c²g_r/r, u₂·∇₂g = c²(g₂/r₂ + g_r/r); ∇_e²(cf) = c[∇_e²f + 2f_e/r_e + 2f_r/r]; r·∇₁c = c and
+  r·∇₂c = −c, so the second Breit part is c²(f + r·∇₁f)(−g + r·∇₂g)/r³; and c²/r³ = −Dl²/(4r³) + (r₁² + r₂²)/(2r) − r/4,
+  so again only the e = 2 kernel, r⁻² and r_a⁻² appear. I derived these by hand first; `pe_identities` then checks
+  every one in SymPy on Cartesian coordinates for generic F(r₁, r₂, r) and G(r₁, r₂, r) (their partials as symbols, the
+  chain rule in code): 16 residuals, all 0 (10 s); two controls (a wrong U, a wrong factor in ∇_e²(cF)) are nonzero.
+  The ³Pᵉ source: ∇ × Φ = c(B₁/r₁ − A₂/r₂), its length function R × Φ = c(B − A).
+- **Checks** (each pair (i, j) from its own bra, so the symmetry test sees the unsymmetric forms):
+
+  | check | ³S, ω 1, κ 10 and 640 (31 functions) | ³Pᵉ, ω 1, κ 10 (9) | ³Pᵉ, ω 2, κ 10 and 640 (33) |
+  |---|---|---|---|
+  | (c1) T + V against the exact H (solver.py; R3c's pe.py by block products) | 1.2 × 10⁻⁵⁰ | 2.6 × 10⁻⁴⁸ | 3.5 × 10⁻⁴⁸ |
+  | (c1) S against the exact S | 2.5 × 10⁻⁵¹ | 1.0 × 10⁻⁴⁹ | 5.5 × 10⁻⁵⁰ |
+  | (c2) worst asymmetry (Breit; lap) | 2.1 × 10⁻⁴⁸; 1.3 × 10⁻⁴⁹ | 4.2 × 10⁻⁴⁸; 5.5 × 10⁻⁴⁹ | 3.0 × 10⁻⁴⁷; 5.8 × 10⁻⁴⁸ |
+  | (c4) b from ∇·Φ or c(B₁/r₁ − A₂/r₂) against run 36's exact b | 1.3 × 10⁻⁴⁹ | 8.5 × 10⁻⁵⁰ | 1.9 × 10⁻⁴⁹ |
+  | (c5) the length function minus Σρ_iχ_i (ρ = S⁻¹l), largest coefficient | 1.3 × 10⁻⁵¹ | 1.3 × 10⁻⁵¹ | 8.7 × 10⁻⁵² |
+  | (c5) element route minus ρᵀMρ, worst part | 1.4 × 10⁻⁴⁹ | 3.8 × 10⁻⁴⁹ | 3.6 × 10⁻⁴⁸ |
+  | (c5) source: ∫(length function) Q (source function) minus ρᵀq | 1.1 × 10⁻⁴⁷ | 1.6 × 10⁻⁴⁹ | 2.6 × 10⁻⁴⁹ |
+
+  All relative, at 50 digits. (c3), ³S only: on one scalar function the diagonal of the bilinear form equals run 25's
+  `hb_scalar` exactly in all four parts (the same terms). (c1) tests the gradient forms (with weight 1) and the
+  normalization; (c2) the lap and Breit forms, which are symmetric only if right; (c5) the matrix assembly and the
+  first-half trick, on the length functions that P_ver(0)'s closed form needs. Controls (`sabotage`, ω 1, κ 10): one
+  term of ³S's Breit form flipped gives a Breit asymmetry of 0.49 (lap stays at 10⁻⁴⁹); lap₂'s 2g_r/r made 3g_r/r gives
+  0.014 in lap (Breit stays at 10⁻⁴⁸); ³Pᵉ's second Breit part with the wrong sign gives 0.39.
+- **The 2³S state of the ³S channel basis** (`s_state`, no steep functions). The lowest ³S state s of chan_for(ω)'s
+  ³S basis is 2³S, and ⟨s|H_B(E_s)|s⟩ is its ⟨H_B⟩, which run 25 computed on R3c's 2³S bases (S(10): −2.164 478 04,
+  section 36; there ⟨H_B⟩ − ⟨H_A⟩ = −4.9 × 10⁻⁷, ⟨H_A⟩ from he_ea.py, other code). Another basis, so this measures the
+  channel basis, not the code:
+
+  | ω | ³S functions | E_s | E_s − E_ABK | ⟨s\|H_B(E_s)\|s⟩ | minus run 25's |
+  |---|---|---|---|---|---|
+  | 3 | 78 | −2.175 229 373 3 | +4.9 × 10⁻⁹ | −2.164 481 692 | −3.7 × 10⁻⁶ |
+  | 4 | 118 | −2.175 229 377 9 | +2.9 × 10⁻¹⁰ | −2.164 474 601 | +3.4 × 10⁻⁶ |
+  | 5 | 170 | −2.175 229 378 2 | +2.2 × 10⁻¹¹ | −2.164 478 220 | −1.8 × 10⁻⁷ |
+
+  (E_ABK as in section 36, only as the scale of the error.) So the ³S matrices give 2³S's ⟨H_B⟩ on bases built for
+  2³P, alternating about run 25's value and meeting it to 1.8 × 10⁻⁷ at ω 5 (run 25's own S(9) to S(10) step was
+  4.5 × 10⁻⁷). ω 5's build took 185 s on two workers (14 535 elements, 25 ms each and worker). With ⟨H_B⟩ of 2³P (section 83, −1.967 488 180 at ω 4) the
+  double pole's factor ⟨s|H_B(E_s)|s⟩ − ⟨H_B⟩ is −0.196 986 at ω 4 (section 48: sᵀM(k₀)s = ⟨s|H_B(E_s)|s⟩ − ⟨H_B⟩,
+  since HB(E) − 2k₀QB(E) − k₀²/2 = HB(E − k₀) and E − k₀ = E_s).
+- **Cost, and what it means for a rule.** ³S at ω 4 (118 functions, 7 021 elements): 91 s on three workers, 39 ms per
+  element and worker. ³Pᵉ at ω 2 with steep pairs (33 functions, all 1 089 pairs): 151 s on four workers, 0.55 s per
+  element and worker, mostly first evaluations of the r⁻², r_a⁻² and Dl²/r³ integrals and the many integ calls of the
+  c² forms. That is too slow for rule bases (³Pᵉ 177 functions at ω 4 on r4, 465 on `half`): before rows, these forms
+  need run 27's term-list route (he_pl1_fast: products summed exactly per exponent pair and kernel), checked against
+  this file's elements.
+- **Not done (next):** (1) ³Dᵉ (P[t]g, kinds t₁ = r₁r₁ and t₃ = r₁r₂ + r₂r₁, with de.py's partner kind t₂ = r₂r₂ in
+  the exchanged half): the same reduction, with tensor contractions as polynomial weights, made by SymPy, not by hand.
+  A generic form covers all three channels. For bra T_a f and ket T_c g (T a polynomial tensor, f and g scalar), every
+  part needs only these invariants of the pair (a, c), all polynomials in r₁², r₂² and d: T_a:T_c;
+  K_ee′ = Σ ∂_em T_a:∂_e′m T_c; the vectors A_e = Σ_I (∇_e T_a^I) T_c^I and B_e′ = Σ_I T_a^I ∇_e′ T_c^I, dotted with x₁ and
+  x₂; M₁₂^mn = Σ_I ∂_1m T_a^I ∂_2n T_c^I between x₁, x₂ and r (for the lap form, since ∇_e² T = 0 for every kind here, so
+  ∇_e²(Tf) = T∇_e²f + 2Σ_m ∂_em T ∂_em f); and (r·∇₁T_a):(r·∇₂T_c), (r·∇₁T_a):T_c, T_a:(r·∇₂T_c) for the second Breit part,
+  whose 1/r³ terms are split into Dl²/r³ times a polynomial and r⁻¹ terms (an r⁰ coefficient must hold Dl², since Dl = (x₁ − x₂)·(x₁ + x₂) vanishes like r).
+  With T = 1 and T = c the generic form must give `element` and `element_pe` exactly: a check of the generic code by
+  this run's. Then ³Dᵉ is checked as here (exact H and S from he_2p_fastmat, symmetry, the length function). (2) The
+  fast route for all three channels. (3) P_ver(0)'s closed form ⟨RΦ|H_B − ⟨H_B⟩|RΦ⟩/N − 2⟨RΦ|Q_B|∇Φ⟩/N − ½⟨P²⟩ in the
+  three channels, against run 69's target P_L1(0) − P_pwf(0) ≈ −3.494 to −3.495 (section 83). (4) The rows with the
+  2³S double pole (section 48), the guards, D₁ and the tail, then rule HE2P-E1, pushed before its rows.
