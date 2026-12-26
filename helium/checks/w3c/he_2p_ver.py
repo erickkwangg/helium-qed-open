@@ -248,6 +248,7 @@ def build(basis, workers=4, sym=False, L="S"):
     """{name: n x n list of mpf} on channel L's basis (³S or ³Pᵉ): 2 <X_i|O|chi_j>; sym=False fills j >= i and mirrors,
     sym=True computes every (i, j) from its own bra (for check (c2))."""
     mp.mp.dps = ea.DPS
+    dp.hb.install()             # run 26's fast integrals (he_pl1_hb; equal to the plain route at 50 digits, section 37)
     n = len(basis)
     _G.clear()
     _G.update(basis=basis, full=[CHAN[L][1](p) for p in basis], L=L)
@@ -308,6 +309,7 @@ def _src_worker(idx):
 def sources(basis, D, workers=4):
     """(b, q): b_i = 2 Int X_i D and q_i = 2 Int X_i Q D for the scalar source function D (X_i the first half)."""
     mp.mp.dps = ea.DPS
+    dp.hb.install()
     _G.clear()
     _G.update(D=D, basis=basis)
     n = len(basis)

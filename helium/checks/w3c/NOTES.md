@@ -9073,18 +9073,28 @@ compared with W3 or with a published value.
   | 3 | 78 | −2.175 229 373 3 | +4.9 × 10⁻⁹ | −2.164 481 692 | −3.7 × 10⁻⁶ |
   | 4 | 118 | −2.175 229 377 9 | +2.9 × 10⁻¹⁰ | −2.164 474 601 | +3.4 × 10⁻⁶ |
   | 5 | 170 | −2.175 229 378 2 | +2.2 × 10⁻¹¹ | −2.164 478 220 | −1.8 × 10⁻⁷ |
+  | 4, with the r4 steep pairs (κ 10 to 2 560) | 238 | −2.175 229 378 0 | +2.1 × 10⁻¹⁰ | −2.164 477 980 | +6.0 × 10⁻⁸ |
+  | 5, with r4 | 330 | −2.175 229 378 2 | +1.3 × 10⁻¹¹ | −2.164 477 974 | +6.6 × 10⁻⁸ |
 
   (E_ABK as in section 36, only as the scale of the error.) So the ³S matrices give 2³S's ⟨H_B⟩ on bases built for
-  2³P, alternating about run 25's value and meeting it to 1.8 × 10⁻⁷ at ω 5 (run 25's own S(9) to S(10) step was
-  4.5 × 10⁻⁷). ω 5's build took 185 s on two workers (14 535 elements, 25 ms each and worker). With ⟨H_B⟩ of 2³P (section 83, −1.967 488 180 at ω 4) the
+  2³P, alternating about run 25's value without steep functions and meeting it to 1.8 × 10⁻⁷ at ω 5; with the r4
+  steep pairs (rows added after the first push) it settles at −2.164 477 97 to 98, 6 × 10⁻⁸ from run 25's value and
+  6 × 10⁻⁹ from ω 4 to 5. That is well inside run 25's own gap ⟨H_B⟩ − ⟨H_A⟩ = −4.9 × 10⁻⁷ at S(10) (section 36). ω 5's
+  build without steep functions took 185 s on two workers (14 535 elements, 25 ms each and worker, before the fast
+  integrals below). With ⟨H_B⟩ of 2³P (section 83, −1.967 488 180 at ω 4) the
   double pole's factor ⟨s|H_B(E_s)|s⟩ − ⟨H_B⟩ is −0.196 986 at ω 4 (section 48: sᵀM(k₀)s = ⟨s|H_B(E_s)|s⟩ − ⟨H_B⟩,
   since HB(E) − 2k₀QB(E) − k₀²/2 = HB(E − k₀) and E − k₀ = E_s).
-- **Cost, and what it means for a rule.** ³S at ω 4 (118 functions, 7 021 elements): 91 s on three workers, 39 ms per
-  element and worker. ³Pᵉ at ω 2 with steep pairs (33 functions, all 1 089 pairs): 151 s on four workers, 0.55 s per
-  element and worker, mostly first evaluations of the r⁻², r_a⁻² and Dl²/r³ integrals and the many integ calls of the
-  c² forms. That is too slow for rule bases (³Pᵉ 177 functions at ω 4 on r4, 465 on `half`): before rows, these forms
-  need run 27's term-list route (he_pl1_fast: products summed exactly per exponent pair and kernel), checked against
-  this file's elements.
+- **Cost, and what it means for a rule.** As first pushed, the builds used he_pl2's plain integrals: ³S at ω 4
+  (118 functions, 7 021 elements) took 91 s on three workers, 39 ms per element and worker; ³Pᵉ at ω 2 with steep
+  pairs (33 functions, all 1 089 pairs) 151 s on four workers, 0.55 s per element and worker. A profile after the
+  first push (six ³Pᵉ elements: 0.48 s each on the first pass, 25 ms once cached) put the time in first evaluations:
+  R3c's exact table for each new exponent pair and mpmath's nsum in the r₂⁻² closed form, the two costs run 26 had
+  removed (section 37). So `build` and `sources` now call he_pl1_hb.install(), run 26's fast integrals, as the other
+  2³P code does. Every check above then gives the same digits (³Pᵉ at ω 2: 10 s, not 151 s; ³S at ω 1: 2 s, not 54 s),
+  and ω 3's 2³S row the same value at every printed digit (5 s, not 67 s). On r4 at ω 4 and 5 (238 and 330 ³S
+  functions) the builds took 57 and 107 s on three workers, about 6 ms per element and worker. That serves the
+  ³S channel of rule bases; ³Pᵉ's c² forms make about twice as many integral calls. Run 27's term-list route
+  (he_pl1_fast) would cut both again, if the larger bases need it.
 - **Not done (next):** (1) ³Dᵉ (P[t]g, kinds t₁ = r₁r₁ and t₃ = r₁r₂ + r₂r₁, with de.py's partner kind t₂ = r₂r₂ in
   the exchanged half): the same reduction, with tensor contractions as polynomial weights, made by SymPy, not by hand.
   A generic form covers all three channels. For bra T_a f and ket T_c g (T a polynomial tensor, f and g scalar), every
@@ -9094,7 +9104,7 @@ compared with W3 or with a published value.
   ∇_e²(Tf) = T∇_e²f + 2Σ_m ∂_em T ∂_em f); and (r·∇₁T_a):(r·∇₂T_c), (r·∇₁T_a):T_c, T_a:(r·∇₂T_c) for the second Breit part,
   whose 1/r³ terms are split into Dl²/r³ times a polynomial and r⁻¹ terms (an r⁰ coefficient must hold Dl², since Dl = (x₁ − x₂)·(x₁ + x₂) vanishes like r).
   With T = 1 and T = c the generic form must give `element` and `element_pe` exactly: a check of the generic code by
-  this run's. Then ³Dᵉ is checked as here (exact H and S from he_2p_fastmat, symmetry, the length function). (2) The
-  fast route for all three channels. (3) P_ver(0)'s closed form ⟨RΦ|H_B − ⟨H_B⟩|RΦ⟩/N − 2⟨RΦ|Q_B|∇Φ⟩/N − ½⟨P²⟩ in the
+  this run's. Then ³Dᵉ is checked as here (exact H and S from he_2p_fastmat, symmetry, the length function). (2) Timing
+  of all three channels on rule bases (with the fast integrals; run 27's term-list route if needed). (3) P_ver(0)'s closed form ⟨RΦ|H_B − ⟨H_B⟩|RΦ⟩/N − 2⟨RΦ|Q_B|∇Φ⟩/N − ½⟨P²⟩ in the
   three channels, against run 69's target P_L1(0) − P_pwf(0) ≈ −3.494 to −3.495 (section 83). (4) The rows with the
   2³S double pole (section 48), the guards, D₁ and the tail, then rule HE2P-E1, pushed before its rows.
