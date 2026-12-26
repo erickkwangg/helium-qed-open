@@ -2312,8 +2312,11 @@ and pytest's progress dots and summary lines were printed). Near the end, to see
 `git log --oneline -3 -- tests/test_times.json`: a path filter, though not this folder's, as run 2's advice asks; it
 printed the subjects of R3's run 12 commit and of the owner's commit that made the file, nothing of W3's. Then
 `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and
-`role` lines printed), and `git status`, `git pull` and `git push` with their output written to files in `/tmp` and
-only exit codes and byte counts printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
+`role` lines printed); `git status --short` (this run's own files only) and `git diff --stat`; and `git pull` and
+`git push`, three times each (the third with this record), with their output in files in `/tmp` of which only the
+exit codes and byte counts were printed. After the first push: a profile of six ³Pᵉ elements (function names and times),
+`grep`s of W3c's own `he_pl1_hb.py` for `install` and of W3c's files for its callers, `ps`/`pgrep` of this run's own
+jobs, and this run's own outputs. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
 W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
 `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
 
@@ -9093,8 +9096,10 @@ compared with W3 or with a published value.
   2³P code does. Every check above then gives the same digits (³Pᵉ at ω 2: 10 s, not 151 s; ³S at ω 1: 2 s, not 54 s),
   and ω 3's 2³S row the same value at every printed digit (5 s, not 67 s). On r4 at ω 4 and 5 (238 and 330 ³S
   functions) the builds took 57 and 107 s on three workers, about 6 ms per element and worker. That serves the
-  ³S channel of rule bases; ³Pᵉ's c² forms make about twice as many integral calls. Run 27's term-list route
-  (he_pl1_fast) would cut both again, if the larger bases need it.
+  ³S channel of rule bases. ³Pᵉ on r4 at ω 4 (177 functions, 15 753 elements, j ≥ i) took 141 s on three workers,
+  27 ms per element and worker, with (c1) on that basis 2.9 × 10⁻⁴⁷ (H) and 1.9 × 10⁻⁴⁹ (S): so ³Pᵉ on `half` at ω 4
+  (465 functions) would take about 16 minutes, and at ω 6 or 7 more. There run 27's term-list route (he_pl1_fast) is
+  worth building, or the job goes to the DGX Spark.
 - **Not done (next):** (1) ³Dᵉ (P[t]g, kinds t₁ = r₁r₁ and t₃ = r₁r₂ + r₂r₁, with de.py's partner kind t₂ = r₂r₂ in
   the exchanged half): the same reduction, with tensor contractions as polynomial weights, made by SymPy, not by hand.
   A generic form covers all three channels. For bra T_a f and ket T_c g (T a polynomial tensor, f and g scalar), every
