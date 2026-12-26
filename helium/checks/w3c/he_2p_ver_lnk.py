@@ -136,6 +136,8 @@ def main(argv):
         om = int(argv[1]) if len(argv) > 1 else 4
         lad = argv[2] if len(argv) > 2 else "r2x"
         wk = int(argv[3]) if len(argv) > 3 else 3
+        import he_2p_pwf_gap as pg      # its extra channel ladders (d4, r2d, r2xx) in he_2p_pwf.LADDERS
+        pg.install()
         print(f"W3c run 81: P_ver's ³S and ³Pᵉ parts of 2³P on the dense k grid, Phi(omega {om}), channel ladder {lad} "
               "(he_2p_verk's matrices; NOTES.md section 97). Estimates on finite bases.", flush=True)
         r = rows(om, lad, wk)

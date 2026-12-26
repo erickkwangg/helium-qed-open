@@ -10444,7 +10444,8 @@ routes to one exact quantity. Nothing here is compared with the lead's or a publ
 ## 97. Run 81: the ln k/k² split of P_L1 for 2³P read again: the δψ part carries 2C₁ once its fit has the 1/k terms; P_ver's ³S part none; P_pwf's rows at ω 4 carry basis offsets worth about 1 in I1 below 10⁴ (blind; no integral over k for a value, no value of E_L1, no QED number)
 
 Code `he_2p_lnk_refit.py` (new; output `he_2p_lnk_refit_output.txt`), `he_2p_ver_lnk.py` (new; rows
-`he_2p_ver_lnk_rows.json`, outputs `he_2p_ver_lnk_output.txt` and `he_2p_ver_lnk_fit_output.txt`), `he_2p_pwf_gap.py`
+`he_2p_ver_lnk_rows.json`, outputs `he_2p_ver_lnk_output.txt`, `he_2p_ver_lnk_r2xx_output.txt` and
+`he_2p_ver_lnk_fit_output.txt`), `he_2p_pwf_gap.py`
 (new; rows `he_2p_pwf_gap_rows.json`, output `he_2p_pwf_gap_output.txt`); `he_2p_verk.channel_data` takes a `channels`
 option (default unchanged); test `tests/test_w3c_2p_lnk_refit.py` (9 tests, 1 s, in the fast set). Section 96's open
 points. Every number is an estimate on finite bases (fits of rows on windows of k, or differences of rows between
@@ -10484,7 +10485,7 @@ the lead's or a published value.
   - ³Pᵉ: b = −0.329 to −0.297 B₁ with b free (−1.4 % to −11 % from 3/9), and no form holds beyond 10⁴: c moves from
     −0.02 to −1.7 C₁ over the windows, and with b fixed the residuals reach 0.1 to 2.6. On (100, 10⁴) alone, |c| ≤ 0.022
     C₁ with a k² term. Not settled; section 88 saw the ³Pᵉ share move by +8.5 % at 10⁵ on r4, so perhaps the channel's
-    ladder stops following P_ver there (not tested).
+    ladder stops following P_ver there (its top is ruled out after the second push, below).
   - So P_ver's share is about 0 where it can be read (³S at all k, ³Pᵉ below 10⁴), and Q + δψ about 1.02 C₁: the sum
     carries C₁ to a few %, as appendix A has it.
 - **The δψ part's basis gap is an offset of its rows from k ≈ 10² on** (`offset`). Fits on r2x put a (the offset of
@@ -10530,5 +10531,11 @@ the lead's or a published value.
   1.50 at 10², the ratio-4 ones 0.06 to 0.15 at 10 and 0.31 to 0.53 at 10², and all are at 0.97 to 1.07 by 10⁴. The
   top's own share of the gap (1.1 × 10⁻⁵ from r2 to r2x) shows on the grid at only about 5 % (the 'B r2 − r2x' line of
   `offset`), so the gap to correct by is that of a ladder whose top is high enough (r2x and r2xx agree to 0.2 %).
+- **After the second push: P_ver's ³S and ³Pᵉ parts on r2xx** (`rows 4 r2xx 4`: top 655 360; 526 and 465 functions;
+  764 s to build on four workers, 826 s in all; output `he_2p_ver_lnk_r2xx_output.txt`). The pole coefficients equal
+  r2x's to 2 × 10⁻¹⁰ relative. The rows differ from r2x's by at most 5 × 10⁻⁹ in p_L (³Pᵉ at k = 10²), tending at large
+  k to the shift of the basis constants c_L (−8.5 × 10⁻¹² in ³S, −3.8 × 10⁻¹⁰ in ³Pᵉ), so every fit's c is r2x's to
+  0.7 % or 10⁻³ C₁: ³S's c is −0.001 9 to −0.003 7 C₁ again, and ³Pᵉ's forms fail beyond 10⁴ as on r2x. So ³Pᵉ's trouble
+  is not the ladder's top; its density, or a term the forms lack, is untested.
 - Cost: P_ver's ³S and ³Pᵉ build on r2x at ω 4, 174 s and 610 s on two workers; the d4 rows 252 s and the r2xx rows
   691 s on two workers (beside the test shards); the fits 1 s.

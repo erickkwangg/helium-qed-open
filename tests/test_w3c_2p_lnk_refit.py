@@ -84,6 +84,10 @@ def test_ver_channels_r2x():
         assert abs(f[("S", "+ k^2, b fixed", lo, hi)]["c/C1"]) < mp.mpf("0.005")
     for label in ("+ k^2, b fixed", "+ k^2, b fixed, + 1/k", "+ k^2"):
         assert abs(f[("Pe", label, 100, 10000)]["c/C1"]) < mp.mpf("0.03")
+    # after the second push: on r2xx (top 655 360) every fit's c is r2x's to 0.7 % or 1e-3 C1
+    fx = vl.fits(json.load(open(vl.OUT))["4 r2xx"])
+    for key, v in f.items():
+        assert abs(fx[key]["c/C1"] - v["c/C1"]) < mp.mpf("1e-3") + mp.mpf("0.007") * abs(v["c/C1"]), key
 
 
 def test_gap_d4():
