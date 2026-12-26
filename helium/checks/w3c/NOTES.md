@@ -2249,6 +2249,40 @@ lead's was seen. So it began E_L1 of 2³P, the open term (section 83): the pertu
 (B), form (A) through an exact identity, and E'_A on finite bases as δψ's check. Its transcript holds no number of the
 lead's, so later runs may read it.
 
+### Run 70 (2026-12-26, start 00:36 UTC): the slip of runs 5 to 69, nothing of the lead's seen
+
+Run 70 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 69. It printed only
+   W3c's own record: the commits of W3c's run 69 and its log line (the session's start-up context listed the same
+   five), and a clean working tree.
+2. The line counts of the journal, the task list and `CLAIMS.md`, the repository's top-level names and the names of
+   `helium/`'s subfolders (one of them is `w3`; its contents were not listed).
+3. The journal's last eight headings (all W3c's, runs 62 to 69), then W3c's run 65 to 69 entries by line range
+   (lines 5116 to 5260).
+
+Then `print_entry.py W3c` (the tool saved its output to a file and showed its first 2 KB: the start of the status line),
+read by line (each line's length; the Prerequisites, blind-rule, Do and Done-when lines; the notes line's first 6 000
+and last 7 000 characters); from there on the rule was kept. Also seen, all allowed: this file's line count and
+headings (two `grep`s for heading lines), sections 2, 33, 35, 49 (its first 70 lines) and 83, and lines 2210 to 2251
+(run 69's record); the names in this folder; W3c's own code (`he_2p_dpsi.py` lines 1 to 262 and 394 to 564 and its
+function list, `he_2p_channels.py` lines 1 to 300 and its function list, `he_el2p_rows.py` lines 1 to 165 and its
+function list, `he_2p_pk.py`'s Channels class and a `grep` of it for "deflat", `he_pl1_a.py`'s q_side, lap_P and
+imports, `he_pl1_ver.py`'s Vec, vec_dot, integ, SH, _poly, G and ONE, `he_pl1_fast.py`'s imports, `he_pl2.py`'s
+function-dict helpers, `he_ea.py`'s DPS line, `print_entry.py`); R3c's `po.py` (its docstring's first 30 lines, the
+Elements class and the function list); a `grep` of `helium/wavefunctions/` for IntegralTable; `tests/test_w3c_2p_dpsi.py`
+lines 1 to 40; `tools/test_shards.py` lines 1 to 45; `nproc`, `free`, `ps` and `date`; and this run's own outputs in
+`/tmp`. The fast tests ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by
+`grep -v` (only the shards' file counts, 146 and 147, their count of `test_w3_`, 0, and pytest's progress dots and
+summary lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 70.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 and 69: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 83's plan, item 1: P_pwf in the three even channels, its Q
+part by parts, both parts' rows at k ≥ 0 with the 2³S pole deflated, and A₁'s parts on Φ directly against the rows'
+large-k limits (section 84). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -8841,3 +8875,93 @@ routes to the same exact quantity. Nothing here is compared with W3 or with a pu
   target for P_ver's own closed form, ⟨RΦ|H_B − ⟨H_B⟩|RΦ⟩/N − 2⟨RΦ|Q_B|∇Φ⟩/N − ½⟨P²⟩ (section 33, item 4), once
   H_B exists in the even channels, as run 24's prediction was for 2³S (section 35). ω 6 and 7 took 215 and 254 s on the
   loaded runner.
+
+## 84. Run 70: P_pwf of 2³P in the three even channels: the Q part's sources by parts, checked exactly; both parts' rows at k ≥ 0 with the 2³S pole deflated; the rows' large-k limits against A₁'s parts on Φ directly (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_pwf.py` (output `he_2p_pwf_output.txt`, rows in `he_2p_pwf_rows/`), test `tests/test_w3c_2p_pwf.py` (5 tests,
+1 slow). Section 83's plan, item 1. Values on finite bases are estimates; the checks compare two routes to the same exact
+quantity. Nothing here is compared with W3 or with a published value.
+
+- **The rows.** P_pwf(k) = T_d(k) + T_Q(k), with T_d = 2⟨δψ_X|PG(k)P|Φ⟩/N (X = B or A: section 83's δψ on the shared
+  basis at ω plus the r4 steep set, deg 3, c ≤ 1) and T_Q = −2⟨(Q − ⟨Q⟩)Φ|PG(k)P|Φ⟩/N. The Q term is the same in both
+  forms, since Q_B = Q − E/2. In the even channels, with run 36's weights and velocity sources b_L:
+  T_u(k) = ±2 Σ_L W_L u_Lᵀ[(E − k)S_L − H_L]⁻¹b_L/N, u = d_L = B_L c for δψ and u = q_L − ⟨Q⟩b_L for the Q part. The
+  2³S pole of ³S is deflated as in rule HE2P-E2's rows (he_2p_pk.Channels): T_u = A_u/(k₀ − k) + smooth part, with
+  A_u = ±2W_S(sᵀu)(sᵀb)/N. P_pwf's pole is simple (G(k) enters once).
+- **The Q sources by parts.** ∇Q = (Z/4)(r₁/r₁³ + r₂/r₂³) brings pairs like (r₁² − r²)/r₂³ that diverge term by term
+  (section 33). So the derivative goes onto the channel function, as section 35 did for 2³S: q_S = −2⟨∇g|QΦ⟩,
+  q_Pe = +2⟨curl[(r₁ × r₂)g]|QΦ⟩, q_De = −4⟨div(P[t]g)|QΦ⟩, for each channel function's first half. Each of these
+  vectors is x₁A + x₂B (the formulas are in the docstring), and he_pl1_ver's vec_dot integrates it against Φ with Q as
+  the weight. Every integral is then finite term by term. 1 to 17 s per basis at ω 2 to 6 with four workers.
+- **Checks.**
+  - (Q1) With Q → 1 the new vectors equal run 36's velocity sources (exact rationals, with the derivative on Φ), in
+    all three channels at ω 2 to 6, steep pairs included. The worst relative difference is 3 × 10⁻⁴⁷ at ω 2 and
+    6 × 10⁻⁴⁴ at ω 5, the level of the 50-digit arithmetic. This tests the three vector formulas and their
+    normalization. Controls: with one term changed on purpose (2 → 3 in the ³Pᵉ curl, 10/3 → 11/3 in the ³Dᵉ
+    divergence), the check fails in that channel only (0.98 and 0.63).
+  - (Q2) At k = 0, on channel bases that hold RΦ's length functions, the length form −2 Σ_L W_L q′ᵀS⁻¹l/N equals the
+    closed form 2⟨(Q − ⟨Q⟩)Φ|R·∇Φ⟩/N of he_2p_dpsi.closed_k0 to 5 × 10⁻⁴⁰ at ω 2 to 6. These are two codes for one
+    integral (run 69's rgrad vector against this file's channel vectors), so this also tests Q's insertion with its
+    negative powers:
+
+    | ω | channels ³S, ³Pᵉ, ³Dᵉ | T_Q(0), closed form | length − closed | solves − closed |
+    |---|---|---|---|---|
+    | 2 | 48, 17, 33 | −1.044 013 432 | −4.6 × 10⁻⁴⁰ | +1.3 × 10⁻² |
+    | 3 | 78, 33, 67 | −1.033 946 655 | +4.2 × 10⁻⁴⁰ | −2.5 × 10⁻⁴ |
+    | 4 | 118, 57, 118 | −1.034 326 920 | −8.9 × 10⁻⁴¹ | +1.8 × 10⁻⁴ |
+    | 5 | 170, 90, 190 | −1.034 255 030 | +3.4 × 10⁻⁴⁰ | −1.9 × 10⁻⁵ |
+    | 6 | 235, 134, 286 | −1.034 318 567 | −2.0 × 10⁻⁴⁰ | +3.9 × 10⁻⁵ |
+
+    The closed-form values are run 69's Q part (section 83) at every printed digit. The solves differ from them by
+    Φ's residual, as T_d's did there.
+  - (a) The deflated rows plus their pole equal plain solves at k = 1 to 5.2 × 10⁻⁷⁸ or better, in all three parts.
+  - A new vector Laplacian (`lap_P_vec`, (∇₁ + ∇₂)² on x₁A + x₂B) gives ⟨P²⟩ = −⟨Φ|(∇₁ + ∇₂)²Φ⟩/N = 4.137 326 448 at
+    ω 4. That is section 49's value, from R3c's po_mpol.py (another code), at every printed digit.
+- **Rows** on the channels of rule HE2P-E2's form (chan_for with steep pairs (κ, 3/5) and (κ, 2), κ = 10 to 2 560,
+  ratio 4: "r4"), δψ on the r4 steep set (κ to 32 768). T_d in form (B); (A) differs from it by 3 × 10⁻² at k = 0 on
+  ω 4, and k·T_d by 1 × 10⁻⁴ at k = 10⁵ on ω 6:
+
+  | ω | channels | k | T_d (B) | T_Q | k·P_pwf (B) |
+  |---|---|---|---|---|---|
+  | 4 | 238, 177, 478 | 0 | −1.331 325 264 | −1.034 170 928 | |
+  | 4 | | 1 | −1.753 205 261 | −0.905 555 061 | −2.658 760 |
+  | 4 | | 10² | −0.134 124 651 | −0.099 289 137 | −23.341 379 |
+  | 4 | | 10⁵ | −1.607 958 × 10⁻⁴ | −1.558 509 × 10⁻⁴ | −31.664 670 |
+  | 6 | 435, 334, 886 | 0 | −1.336 959 910 | −1.034 280 043 | |
+  | 6 | | 1 | −1.756 207 559 | −0.905 617 555 | −2.661 825 |
+  | 6 | | 10² | −0.134 178 973 | −0.099 321 904 | −23.350 088 |
+  | 6 | | 10⁵ | −1.608 534 × 10⁻⁴ | −1.559 297 × 10⁻⁴ | −31.678 312 |
+
+  The 2³S pole sits at k₀ = 0.042 065 729, 0.042 065 245 and 0.042 065 195 (ω 4, 5, 6), as in section 49. Its residues
+  A_u: δψ (B) 0.033 444, 0.034 030, 0.034 048; Q part 0.003 436, 0.003 443, 0.003 445. At k = 0, T_d (B) is within
+  2 × 10⁻⁶ of run 69's channel solves (section 83, on channels without steep pairs).
+- **The rows' large-k limits against A₁'s parts on Φ directly.** For a complete channel basis,
+  lim k·T_u = ∓2 Σ_L W_L uᵀS⁻¹b/N equals A₁'s part: −2⟨∇δψ|∇Φ⟩/N = 2⟨δψ|(∇₁ + ∇₂)²Φ⟩/N for δψ, and
+  2⟨∇((Q − ⟨Q⟩)Φ)|∇Φ⟩/N = −2[⟨QΦ|(∇₁ + ∇₂)²Φ⟩ − ⟨Q⟩⟨Φ|(∇₁ + ∇₂)²Φ⟩]/N for Q. Both are by parts with no surface
+  terms, and every integral is finite term by term (`a1_direct`, as section 35's a1_q for 2³S). Limit minus direct:
+
+  | ω | channel ladder | channels | δψ (B): direct | limit − direct | Q: direct | limit − direct |
+  |---|---|---|---|---|---|---|
+  | 4 | r4 (10 to 2 560, ratio 4) | 238, 177, 478 | −16.094 016 | +3.1 × 10⁻³ | −15.880 790 | +0.071 2 |
+  | 4 | r4 and exponent 5/2 paired too | 298, 237, 658 | | +3.1 × 10⁻³ | | +0.070 9 |
+  | 4 | r4x (10 to 40 960, ratio 4) | 286, 225, 622 | | +3.1 × 10⁻³ | | +0.038 3 |
+  | 4 | r2 (10 to 2 560, ratio 2) | 334, 273, 766 | | +2.2 × 10⁻⁴ | | +0.021 7 |
+  | 4 | r2x (10 to 40 960, ratio 2), Q's nuclear part only | 430, 369, 1 054 | | | | +0.009 8 |
+  | 5 | r4 | 330, 250, 670 | −16.097 308 | +1.6 × 10⁻³ | −15.878 604 | +0.056 7 |
+  | 6 | r4 | 435, 334, 886 | −16.097 575 | +9.7 × 10⁻⁴ | −15.879 307 | +0.048 3 |
+
+  Form (A)'s δψ gaps are the same to two digits. ⟨P²⟩ is 4.137 326, 4.137 224 and 4.137 194 at ω 4, 5, 6.
+- **What the gap is.** Split by Q's terms (`q_split`, ω 4, r4): the e-e term 1/(2r) meets its direct value, 0.023 994,
+  to 5.5 × 10⁻⁶, and the whole 0.071 2 is in the nuclear terms −(Z/4)(1/r₁ + 1/r₂). Near a nucleus ∇(QΦ) has a
+  1/r_a² part that ∇Φ lacks (∇Φ has only Φ's cusp), and the channel ladders, chosen for ∇Φ (section 49's ⟨P²⟩ gap
+  1.4 × 10⁻⁴ on ω 4), follow it poorly. Pairing the steep electron also with 5/2 does nothing. A 16-fold longer reach
+  halves the gap, and a ladder twice as dense cuts it 3.3-fold (and δψ's 14-fold); both together cut the nuclear
+  part's gap 7.3-fold, to 0.009 8 (the e-e part's to 2.1 × 10⁻⁶). So the ladder's density matters most, then its
+  reach, then ω (the steep functions' degree is ω − 1). These are observations on one size per test, not a law.
+- **For a rule (proposals).** Take A₁ from Φ directly (this file's `a1_direct`), as rule HE-E1 did for 2³S. Choose
+  P_pwf's channel ladders by this gap, densest first (ratio 2 or √2, as rule HE2P-E2's main set). Carry
+  |lim k·T_u − direct| as a guard, as section 35 did for 2³S's T_A (4 × 10⁻⁷ there). The tail above K must then hold
+  the Q part's slow approach: on ω 6, k·P_pwf(10⁵) is still 0.30 above the direct A₁ part (−31.977).
+- Not done: P_ver in the even channels (section 83, item 2), the guards of item 3 (P_L1(0) = P_pwf(0) + P_ver(0)) and
+  item 4 (D₁, the tail). Each row set took 2 to 10 minutes on the loaded runner (ω 6: 9 minutes; four workers for
+  δψ's sources and the Q vectors).

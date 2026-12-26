@@ -5258,3 +5258,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 01:17 UTC — W3c Blind check of W3 (run 70)
+- Did: Run 70 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (f415ce9), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end only through its heading list. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Continued E_L1 of 2³P**, the Breit-correction part of the relativistic Bethe logarithm. Its first half, P_pwf, has two pieces: one from δψ (run 69's perturbed state) and one from a "Q term", Q times the state Φ, where Q holds 1/r terms at the nuclei and between the electrons.
+  - New `he_2p_pwf.py` computes both pieces as functions of the photon energy k, in the three channels a 2³P state couples to, with the 2³S pole removed and added back in closed form.
+  - The Q piece needed new code. Its derivative has a 1/r² part that breaks the usual integrals, so I moved the derivative onto the channel functions (integration by parts), as was done for 2³S.
+- Found:
+  - **The new code passes exact checks.**
+    - With Q replaced by 1 it must give run 36's existing sources, which come from different code. It does, to 10⁻⁴⁴ or better in all three channels. With one term broken on purpose it fails clearly (0.98 and 0.63).
+    - At k = 0 the Q piece has a closed form from run 69's separate code. The two agree to 5 × 10⁻⁴⁰ at five basis sizes.
+    - Removing the 2³S pole and adding it back changes nothing: 5 × 10⁻⁷⁸.
+    - A new Laplacian of vector states gives ⟨P²⟩ = 4.137 326 448, the value R3c's code gave in run 36.
+  - **Rows from k = 0 to 10⁵**, at sizes ω 4, 5 and 6. At large k the rows must approach A₁, a constant I can also compute directly on the state. On the channel basis used so far (steep functions with ratio 4, up to 2 560):
+    - the δψ piece comes within 3 × 10⁻³ (ω 4) and 1 × 10⁻³ (ω 6) of its direct value;
+    - the Q piece misses by 0.07 (ω 4) and 0.05 (ω 6). That is far too much for a rule.
+  - **Why the Q piece misses.** Split by terms, all of the gap comes from Q's nuclear terms. The electron-electron term is fine (5 × 10⁻⁶).
+    - The steep functions were chosen for the state itself, not for the sharper Q source.
+    - A denser ladder (ratio 2) cuts the Q gap 3.3-fold and the δψ gap 14-fold. A 16-fold longer reach halves the Q gap. Both together bring the nuclear part to 0.010.
+    - So a rule must use dense, long channel ladders and take A₁ from the state directly, as the 2³S rule did. These are observations on one size each, not a law.
+  - Tests: the fast set passed (1 493 passed, 6 skipped, without the lead's test files; two shards of 10 and 15 minutes). The new `tests/test_w3c_2p_pwf.py` passes in full (5 tests, 1 slow; 33 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). One first try converted big exact numbers to decimals the wrong way (a crash, fixed at once). My first version of the Q code took 34 s on the smallest basis; computing the state's half once and using four workers cut it to 1 s.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: P_ver, the second half, in the three channels, with its double 2³S pole (NOTES section 83, item 2). Then the guards, D₁ and the tail, and rule HE2P-E1, pushed before its rows, with dense, long channel ladders for P_pwf (section 84).
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
