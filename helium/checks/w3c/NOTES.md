@@ -2389,6 +2389,12 @@ constants, `he_2p_dpsi.py`'s `State`, `he_pl1_ver.py` lines 1 to 81); `tests/tes
 to 147; `tools/test_shards.py` lines 1 to 45; `nproc` and `date`; and this run's own outputs in `/tmp`. The fast tests
 ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards'
 file counts, 148 and 148, their count of `test_w3_`, 0, and pytest's progress dots and summary lines were printed).
+Later: `ps` and `uptime` for this run's own jobs; W3c's entry again by `print_entry.py` (line lengths, the start of its
+status line and the end of its notes line, to check this run's edits); near the end `tools/agent_preflight.py` once,
+with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), `git status
+--short` (this run's own files only), the first lines of `git diff` of the journal (this run's entry), and
+`git pull --rebase` and `git push`, with their output in files in `/tmp` of which only the exit codes and byte counts
+were printed.
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
@@ -9359,3 +9365,24 @@ exact quantity. Nothing here is compared with W3 or with a published value.
   So the rows follow the basis's large-k form, with the O(k⁻²) remainder falling 10-fold a decade. On these bases
   without steep functions both constants are large and fall only slowly with ω: the rows above 10² measure the bases,
   not P_ver.
+- **A trial on the r4 ladder** (ω 4 with the steep pairs κ 10 to 2 560: 238, 177 and 478 functions; 916 s on four
+  workers, 653 of them for ³Dᵉ's build). The checks hold as above: (a) 1.2 × 10⁻⁸⁸ and 2.8 × 10⁻⁹¹, (b) 3.9 × 10⁻⁵⁹ and
+  −4.0 × 10⁻⁵⁹, the identity −2.3 × 10⁻¹²⁰; P_ver,N(0) = −3.492 370 011 29 equals section 86's r4 solve (−3.492 370 011),
+  ⟨s|H_B(E_s)|s⟩ = −2.164 477 980 section 85's r4 row, and A = 0.011 360 247 84 section 49's. The pole coefficients
+  hardly move: β′ = −2.237 853 × 10⁻³ (−3.8 × 10⁻⁸ from the basis without steep functions), α′ = +4.458 586 × 10⁻²
+  (+6.5 × 10⁻⁷). Up to k = 1 the ladder moves P_ver,N by 1.6 × 10⁻⁴ or less (−7.4 × 10⁻⁵ at k = 0), at k = 10 by
+  −2.2 × 10⁻³ and at 100 by +1.5 × 10⁻². At large k it matters most: c_N = −6.90 × 10⁻⁵ (from −0.026 960) and
+  a_N = −5.65 × 10⁻⁴ (from −0.298 6, about 530 times smaller). Then k(P_ver,N − c_N) is −1.232, −0.448 and −0.182 at
+  k = 10³, 10⁴ and 10⁵, falling 2.75- and 2.46-fold a decade, where section 39 found k^(−1/2) (3.16-fold) for 2³S up to
+  10⁶ on a longer ladder. With the exact ⟨P²⟩ instead, kP_ver,N at 10⁵ is −7.08, almost all of it c_N·k (−6.90). So
+  P_ver's rows of 2³P need ⟨P²⟩_N too, and ladders that reach further for k ≥ 10⁴ (observations on one basis, not a
+  rule).
+- **Cost.** One `channel_data` per basis holds the three channels' matrices (run 72's build); each node then costs one
+  solve per channel (approximate, at 400 bits) and one more in ³S for the deflated y. ω 5 without steep functions took
+  329 s on three workers while the test shards ran, 303 of them in the build.
+- **Not done (next):** (1) the rows on rule-sized steep ladders: ³Dᵉ on `half` needs a faster route, a sparser ladder or
+  the DGX Spark (section 86's cost bullet), and a_N on each ladder shows how far it reaches; (2) α′ from other code:
+  2c⟨δψ(2³S)|∇Φ⟩W_S/N with run 24's δψ_A of 2³S, δψ = δψ_A − (Q − ⟨Q⟩)s (the reading in the pole bullet above); (3) the guards
+  (P_L1(0) = P_pwf,N(0) + P_ver,N(0); the pole coefficients off undeflated rows as here), D₁ and the tail; (4) rule
+  HE2P-E1, pushed before its rows, which must choose ⟨P²⟩ or ⟨P²⟩_N in P_ver,N (section 39) and take the pole parts on
+  [0, K] in closed form (section 48 (d)) for P_pwf and P_ver together.
