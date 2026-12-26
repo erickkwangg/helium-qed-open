@@ -3350,6 +3350,54 @@ and byte counts were printed.
 to 92: nothing of the lead's was seen. So it raised the steep pairs' degree cap and split P_pwf's extra step by channel
 (section 109). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 94 (2026-12-26, start 22:11 UTC): the slip of runs 5 to 93, and a `tail` of the journal as in runs 34, 36, 39, 56, 91 and 93; nothing of the lead's seen
+
+Run 94 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 93 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 92 and 93 (the session's start-up context listed the
+   same five), and the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last 12 000 bytes by `tail -c`
+   (run 1's rule says never to `tail` the journal). They held the end of W3c's run 91 entry and W3c's run 92 and 93
+   entries only.
+3. The names in `tools/`, `helium/`, `helium/checks/` and this folder (its first 100 names, then the rest) and its
+   count; `print_entry.py` lines 1 to 60 (all of it).
+
+Then `print_entry.py W3c`: its byte count and first 6 000 characters (the heading and the start of the status line),
+each line's number, length and first 300 characters, the prerequisites, blind rule, Do and Done-when lines in full, and
+the notes line's first 8 000 and last 9 000 characters; from there on the rule was kept.
+Also seen, all allowed: this file's `## ` headings (the last 30 and the first 5), section 109 in full and section 0's
+lines 3 300 to 3 352; W3c's own code (`he_2p_pwf_cap.py` in full; `he_2p_channels.py`'s `def` and constant lines and
+lines 115 to 135, 218 to 232 and 279 to 300; `he_2p_pwf.py`'s lines with `def`, `chan_for` or `sets` and lines 54 to
+75, 128 to 170 and 330 to 430; `he_2p_pk.py` lines 1 to 100 and `he_2p_pk_approx.py` lines 20 to 77; `he_2p_pwf_gap.py`
+lines 62 to 86 and 281 to 303, its `install` and its `def`, `I1` and constant lines; `he_2p_lnk_refit.py`'s
+`trapezoid` and `offset_pair`; `he_2p_dpsi.py`'s `def` lines; the counts of `chan_for` in `he_2p_ver.py`, `he_2p_ver_pe.py` and
+`he_2p_ver_lnk.py`; `pool_swap_guard.sh` and `print_entry.py` in full);
+`helium/wavefunctions/states.py`'s 2³P setup and `solver.py`'s `hylleraas_set` and `Primitive`; W3c's stored data (the
+keys, channel sizes, timings, ³S limits and ³S rows of the records in `he_2p_pwf_cap_rows.json`; the r2xa keys of
+`he_2p_pwf_gap_rows.json`, with the channel sizes and limits of "4 r2xa" to "4 r2xa extra2" and their extra steps at
+every node); W3c's test file `tests/test_w3c_2p_pwf_cap.py` lines 1 to 80, and the names of the `tests/test_w3c_*.py` files
+that name `he_2p_pwf_cap`; `tools/test_shards.py` lines 1 to 40; the
+counts of `tests/` names (355) and `test_w3_` files (34); `nproc`, `free`, `swapon`, `uptime`, `sudo -n true`, `ps`,
+`pgrep` and `date`; the swap guards' logs; and this run's own outputs in `/tmp` and this folder. The fast tests ran
+from a copy of the repository in `/tmp` (without `.git`, taken before any change of this run) with the `tests/test_w3_*`
+files left out by name (only pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+No slip of my own outside the blind rule beyond those of section 110.
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), run 94's journal entry in full, `git status --short`, `git diff --stat`,
+`tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role`
+lines printed), and `git pull --rebase` and `git push` with their output in files in `/tmp` of which only the exit codes
+and byte counts were printed.
+
+**Decision for run 94.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87
+to 93: nothing of the lead's was seen. So it built P_pwf's ³S channel alone on varied bases and found the direction
+that the slow extra steps chase (section 110). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -12227,3 +12275,115 @@ with the lead's or a published value.
   other and the fast tests; `chanrows` 433 s and 489 s, side by side with each other and an ω 2 smoke test (72 s for
   `channel_rows`, 74 s for the plain he_2p_pwf.rows); the fast tests 19 and 15 minutes in two processes; a 6 GB swap file on the
   runner (removed at the end; swap use stayed at zero, peak memory use about 11 GB); the readers under 2 s.
+
+## 110. Run 94: P_pwf's ³S channel alone on varied bases: the slow extra steps chase the steep pairs' missing c = 2 functions (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: new `he_2p_pwf_s.py`. `rows` builds he_2p_pwf.rows' δψ (B) and Q terms of the ³S channel alone (2³S pole
+deflated, weight 1/3 included), with the same Φ, δψ (shared basis plus steep set r4, deg 3, max_c 1), formulas and
+approximate channels (he_2p_pk_approx.Channels) as he_2p_pwf_cap.channel_rows, for several ³S bases in one process (one
+δψ solve). `OnlyS` puts a function in place of `he_2p_channels.chan_for` that returns chan_for's own ³S basis (the
+original function's, function by function) plus the variant's additions, while the channel is built, and puts the
+original back (chan_for itself is unchanged; it is in rule HE2P-E3's import closure). Variants: `extraN`, `top:A,B`
+(the functions of total degree ω + 3 of one of Φ's sets, half of an extra power), `set:A,B[@D]` (a full set up to
+degree D, default ω + 2 as Φ's sets in ³S), `steepcC` (the steep pairs' functions with r₁₂'s power c = C, a ≤ 1, total
+degree ≤ max(ω − 1, C)) and `steepa2` (the steep electron's power a = 2, c ≤ 1), joined by `+`. Readers `steps`
+(each addition at its extra against the plain extraN; each extra step on every basis, with its ratio to the plain
+extra step) and `integrals` (ΔI1 below 10⁴ from dense records). Nothing imports the file but its test, so it is
+outside rule HE2P-E3's import closure. Records in the new `he_2p_pwf_s_rows.json` ("S 4 r2xa VARIANT", nodes 0, 10,
+100, 10³, 10⁴; "Sd 4 r2xa VARIANT" on he_2p_pwf_gap.KS_DENSE). Test: the new `tests/test_w3c_2p_pwf_s.py`. Every
+number is an estimate on finite bases; nothing is compared with the lead's or a published value.
+
+- **Why.** Section 109 found that the ³S channel carries 96 % of P_pwf's slow extra-power steps below 10⁴, as a step of
+  the channel's own basis limit, and guessed that ³S's outer electron needs more diffuse functions. The channels are
+  independent, so ³S can be built alone, at about a tenth of a full build's cost (60 to 140 s per basis here).
+- **Checks.** base and extra1 give chan_for's ³S bases function by function (502 and 554 functions; also extra2, 619)
+  and reproduce run 93's ³S rows ("channels 4 r2xa" and "channels 4 r2xa extra1" in `he_2p_pwf_cap_rows.json`) in every
+  stored digit at k = 0 and 10⁴ and in the channel's limit (differences 0). Every added kind has the size it should
+  (36 and 16 functions for the two halves of an extra power, whose union is extra1's 52; 84 per set at degree 6, 120 at
+  7; 3 per steep pair for c = 2, 1 for c = 3 and for c = 4, on 16 κ × 2 partners); a repeated function is refused.
+- **Results** (ω 4, r2xa, ³S only; k dT = k (T − T_ref) at k = 10⁴, and in brackets at k = 100 as a share of the value
+  at 10⁴, which tells where in k a step acts; the plain extra step 0 → 1 is −3.865 × 10⁻⁵ (δψ (B)) and −3.376 × 10⁻⁵ (Q)):
+
+  | addition (functions) | δψ (B) | Q | Q's limit's step |
+  |---|---|---|---|
+  | extra 0 → 1 (+52) | −3.865 × 10⁻⁵ (0.75) | −3.376 × 10⁻⁵ (0.86) | −5.78 × 10⁻⁵ |
+  | extra 1 → 2 (+65) | −2.011 × 10⁻⁵ (0.63) | −1.950 × 10⁻⁵ (0.74) | −1.97 × 10⁻⁵ |
+  | top:3/5,2 (+36) | −2.242 × 10⁻⁵ | −1.766 × 10⁻⁵ | −3.87 × 10⁻⁵ |
+  | top:5/2,5/2 (+16) | −2.368 × 10⁻⁵ | −2.205 × 10⁻⁵ | −7.49 × 10⁻⁵ |
+  | diffuse sets (3/10, 2), (3/20, 2) (+168) | −1.491 × 10⁻⁵ (0.75) | −1.281 × 10⁻⁵ (0.83) | +5.59 × 10⁻⁵ |
+  | steep pairs' c = 2 (+96) | −8.193 × 10⁻⁵ (0.59) | −8.322 × 10⁻⁵ (0.67) | −6.05 × 10⁻⁵ |
+  | steep pairs' a = 2 (+96) | −3.47 × 10⁻⁷ | −2.92 × 10⁻⁷ | +2.64 × 10⁻⁵ |
+  | c = 2 and a = 2 (+192) | −8.206 × 10⁻⁵ | −8.335 × 10⁻⁵ | |
+  | c = 2 and 3 (+128) | −8.194 × 10⁻⁵ | −8.323 × 10⁻⁵ | |
+  | c = 2, 3 and 4 (+160) | −8.447 × 10⁻⁵ | −8.635 × 10⁻⁵ | |
+  | full sets (5, 2), (5, 3/5) (+168) | −8.515 × 10⁻⁵ (0.61) | −8.594 × 10⁻⁵ (0.69) | −9.85 × 10⁻⁵ |
+  | c = 2 and the sets at 5 (+264) | −8.863 × 10⁻⁵ | −9.249 × 10⁻⁵ | |
+
+  The extra step on the enriched bases, and its ratio to the plain one at 10⁴:
+
+  | basis | extra 0 → 1, δψ (B) | Q | extra 1 → 2, δψ (B) | Q |
+  |---|---|---|---|---|
+  | plain | −3.865 × 10⁻⁵ | −3.376 × 10⁻⁵ | −2.011 × 10⁻⁵ | −1.950 × 10⁻⁵ |
+  | diffuse sets | −3.288 × 10⁻⁵ (0.851) | −2.997 × 10⁻⁵ (0.888) | | |
+  | steep pairs' c = 2 | −2.796 × 10⁻⁶ (0.072) | −2.755 × 10⁻⁶ (0.082) | −1.530 × 10⁻⁶ (0.076) | −1.960 × 10⁻⁶ (0.101) |
+  | full sets at 5 | −1.745 × 10⁻⁶ (0.045) | −3.511 × 10⁻⁶ (0.104) | | |
+  | steep pairs' c = 2, 3 and 4 | −1.698 × 10⁻⁶ (0.044) | −1.744 × 10⁻⁶ (0.052) | | |
+
+  And the c = 2 step with extra powers: −8.193, −4.607 and −2.750 × 10⁻⁵ (δψ (B)) and −8.322, −5.221 and −3.468 × 10⁻⁵
+  (Q) at extra 0, 1 and 2: each extra power builds 40 % to 44 % (δψ (B)) and 34 % to 37 % (Q) of what is left of it.
+- **The diffuse guess fails.** The two diffuse sets move ³S by 0.39 (δψ (B)) and 0.38 (Q) of an extra power, and the
+  extra step on that basis keeps 0.85 to 0.89 of its size.
+- **The slow extra steps chase the steep pairs' missing c = 2 functions.** chan_for gives the steep pairs (κ, o) c ≤ 1.
+  Adding c = 2 (three functions per pair) moves ³S by 2.1 (δψ (B)) and 2.5 (Q) extra powers, and on that basis the
+  extra steps fall to 7 % to 10 % of their plain sizes, both the first and the second. The extra powers on Φ's sets
+  were building the same content slowly, from the Φ scale. The steep electron's power a = 2 adds nothing (4 × 10⁻⁷),
+  so it is not r₁²'s part of r₁₂² = r₁² + r₂² − 2 r₁·r₂ that counts: it is r₁·r₂ (r₂² e^(−κ r₁) is in the basis
+  already). A reading, untested: near a nucleus the ³S sources hold two p waves coupled to L = 0 (the r̂₁·r₂ terms of
+  P·Φ and P·(QΦ)), which needs r₁·r₂ on the steep electron; with c ≤ 1 only r₁₂'s own p-wave part is there, in the
+  wrong radial shape. c = 3 adds nothing more (1 × 10⁻⁸), c = 4 another 3 % to 4 % (the d waves, r₁₂⁴; 0.57 and
+  0.68 of that with an extra power), and with c ≤ 4 the extra step falls to 4 % to 5 % of its plain size: a
+  partial-wave series that converges.
+- **The same direction from the full-degree sets at exponent 5.** The sets (5, 2) and (5, 3/5) at full degree 6 move ³S
+  about as much as c = 2 (−8.5 × 10⁻⁵), the extra step on that basis keeps 5 % to 10 %, and on top of c = 2 they add
+  only 8 % (δψ (B)) and 11 % (Q). So the missing content sits at exponents of order 5 to 15, between Φ's scale and the
+  steep ladder's middle: these steps act at higher k than the extra steps (0.59 to 0.69 of their 10⁴ value at k = 100,
+  against 0.75 to 0.86).
+- **In I1 below 10⁴** (dense ³S builds on he_2p_pwf_gap.KS_DENSE, the trapezoid of k dT; `integrals`): the c = 2 step
+  is −0.797 (δψ (B)) and −0.821 (Q), −1.619 together, at extra 0 (factors 9 732 and 9 867, inside the dense steps'
+  range so far), and −0.955 at extra1; the plain ³S extra step 0 → 1 is −0.718 (the full build's −0.750, section
+  106), and on the c = 2 basis it is −0.054, 0.076 of it. For scale: the whole uncertainty of W3c's 2³S result was
+  1.75 in the same integral.
+- **The other channels do not need c = 2.** Two full gaps-only builds with he_2p_pwf_cap's `cmax=2` (c ≤ 2 for the
+  steep pairs of every channel; 598, 537 and 1 558 functions at extra 0, 650, 570 and 1 630 at extra1; their ³S basis
+  is base plus steepc2, as a multiset): the c = 2 step at 10⁴ is −8.211 × 10⁻⁵ (δψ (B)) and −8.352 × 10⁻⁵ (Q), within
+  0.4 % of the ³S step alone, so ³Pᵉ and ³Dᵉ move by about 2 × 10⁻⁷ and 3 × 10⁻⁷. δψ (B)'s gap (lim k T − A₁ direct) falls from
+  9.19 × 10⁻⁵ to 9.36 × 10⁻⁶ (the rows' step is 0.995 of the gap's step), and to 5.03 × 10⁻⁶ at extra1 (plain:
+  5.15 × 10⁻⁵): gap × K is now 0.09 and 0.05. Q's gap falls from 2.516 × 10⁻³ to 1.647 × 10⁻³, a step ten times its
+  rows' step, so most of it is ³Pᵉ's and ³Dᵉ's beyond the grid again (section 109). The full extra step 0 → 1 on
+  these bases is −4.40 × 10⁻⁶ (δψ (B)) and −4.10 × 10⁻⁶ (Q), 0.109 and 0.116 of its plain size; ³Pᵉ and ³Dᵉ now carry
+  about a third of it (their part, −1.61 × 10⁻⁶ and −1.35 × 10⁻⁶, is close to its plain −1.80 × 10⁻⁶ and
+  −1.55 × 10⁻⁶).
+- **What it means (proposals for rule HE2P-E1).**
+  1. Give the steep pairs c ≤ 2 in every channel, or at least in ³S (cost: 96 functions there), better c ≤ 4 in ³S.
+     This one change moves P_pwf by about −1.6 in I1 below 10⁴ at extra 0 and shrinks the extra-power tail tenfold.
+  2. On that basis the extra steps fall to 7 % to 11 % of the plain ones, so section 106's tail models (built for the
+     plain steps) need refitting on the new basis; with ³S's two steps measured (−0.054 and about −0.034 in I1 below
+     10⁴, ratio about 0.6), ³S's rest after extra2 would be of order −0.05 to −0.1, still an estimate, and ³Pᵉ
+     and ³Dᵉ add about half as much again.
+  3. Count in u a further step of the same kind (c = 4: 3 % to 4 % of the c = 2 step) and the full-degree sets at
+     exponent 5 (8 % to 11 % on top of c = 2), or add them to the basis and count their next steps.
+  4. The two other steep-pair directions of sections 108 and 109 (the partner exponent 5/2 and the degree cap) were
+     measured on the c ≤ 1 basis; whether they shrink once c = 2 is in is not tested.
+- Not covered: the 5/2 partner and the degree cap on the c = 2 basis; c = 2 at extra2 and beyond in all channels; the
+  mid sets with an extra power on the c = 2 basis; P_ver with c = 2 (its ³S part has steep pairs too); a mid ladder
+  (exponents 5, 10, 20 at full degree); ³Dᵉ at ω 4 (W3c3, DGX Spark).
+- My slips: the order slip of section 0 (an unfiltered `git log` and a `tail` of the journal before the helper script).
+  My first draft of the new test compared flint's fmpq exponents with Fraction values, which never compare equal; a
+  check in Python caught it before the test ran. The variant `steepc2` was generalized to `steepcC` during the run,
+  after the first c = 2 records were stored; at ω 4 both give the same functions (degree ≤ max(3, 2) = 3), as the
+  test checks against chan_for_cap's `cmax=2` basis.
+- Cost (OMP_NUM_THREADS=1, two workers for δψ's sources and the q vectors): δψ 19 to 39 s per process; each ³S basis
+  60 to 220 s (channel 30 to 109 s, q 7 to 24 s, rows 31 to 97 s at 5 or 16 nodes), up to five processes side by side
+  with the full builds; the two full gaps-only builds 695 s (extra 0) and 721 s (extra1) side by side; the fast tests
+  9 and 10 minutes in two processes, beside the first builds; a 6 GB swap file on the runner (removed at the end; swap use
+  stayed at zero, peak memory use about 11.4 GB); the readers under 2 s.

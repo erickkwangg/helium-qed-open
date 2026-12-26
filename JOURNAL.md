@@ -5809,3 +5809,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 22:47 UTC — W3c Blind check of W3 (run 94)
+- Did: Run 94 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (112feb2), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 91 to 93 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 93.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_pwf part converges slowly as the basis gets more powers on the 2³P state's own exponents ("extra powers"). Run 93 placed 96 % of that slow part in one channel, ³S, and guessed that ³S needs more spread-out (diffuse) functions.
+  - The channels are independent, so a new script builds ³S alone, in 1 to 4 minutes instead of about 15. I tried 18 ³S bases. Two full builds then checked the other two channels.
+- Found:
+  - **The diffuse guess is wrong.** Two diffuse sets move ³S by under 0.4 of an extra power, and the extra powers stay just as slow on that basis.
+  - **The cause is a missing kind of steep function.** The basis has steep functions for an electron close to the nucleus, but with the electron-electron distance only to the power 0 or 1. Adding power 2 (three functions per steep pair) moves ³S by more than two extra powers: about −1.6 in the k integral below 10⁴. On that basis each extra power moves P_pwf about ten times less than before. So the slow extra powers were rebuilding this missing piece, slowly.
+  - Power 3 adds nothing more and power 4 adds 3 % to 4 %, a series that converges. Ordinary functions at a middle exponent (5) carry nearly the same piece.
+  - The other two channels do not need it: in the full builds they move by under 0.4 % of the ³S step. δψ's built-in check (its "gap") shrinks tenfold with it.
+  - For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **What it means (a proposal).** Rule HE2P-E1's basis should give the steep functions that power 2 (better up to 4 in ³S), redo the extra-power tail on that basis, and count the next steps in the uncertainty.
+  - Tests: the fast set passed (1 641 passed, 6 skipped, in two shards of 9 and 10 minutes, beside the first builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_pwf_s.py` (4 tests, under 2 s, in the fast set) passes, and so does `tests/test_w3c_2p_pwf_cap.py`, which reads the record file that gained two records. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. My first draft of the new test compared two number types that never compare equal; a quick check caught it before the test ran.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: build P_pwf with power 2 in the steep functions from now on; test the two other steep directions of runs 92 and 93 on that basis; the extra-power tail on it; P_ver with the same change; P_ver's ³Pᵉ channel with two extra powers (about 40 minutes alone); W3c3's rows from the DGX Spark; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
