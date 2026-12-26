@@ -2496,7 +2496,7 @@ Run 76 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first comma
    file's end), by line range, not by `tail`.
 3. The names in `tools/`, `helium/`, `helium/checks/` and the first 100 in this folder; this folder's file count, this
    file's line count and all its `## ` and `### ` headings (in two parts); lines 1 to 62 (run 1's record) and 2408 to
-   2486 (runs 74 and 75); the rest of this folder's names and `print_entry.py` (the whole file, 28 lines).
+   2486 (runs 74 and 75); the rest of this folder's names and `print_entry.py` (the whole file, 27 lines).
 
 Then `print_entry.py W3c` (saved to a file; its line lengths, each line's first 400 characters, lines 5 to 7 in full, the
 status line's first 5 000 characters and the notes line's last 7 000 were shown); from there on the rule was kept. Also
