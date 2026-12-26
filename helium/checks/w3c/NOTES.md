@@ -3208,6 +3208,55 @@ to 89: nothing of the lead's was seen. So it built P_pwf on the second bottom st
 with up to six extra powers on r2xa, and P_ver's ³S part with two extra powers and below 10 at ω 4 (section 106). Its
 transcript holds no number of the lead's, so later runs may read it.
 
+### Run 91 (2026-12-26, start 19:52 UTC): the slip of runs 5 to 90, and a `tail` of the journal as in runs 34, 36, 39 and 56; nothing of the lead's seen
+
+Run 91 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 90 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 89 and 90 (the session's start-up context listed the
+   same five), and the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last 12 000 bytes by `tail -c`
+   (run 1's rule says never to `tail` the journal). They held the end of W3c's run 88 entry and W3c's run 89 and 90
+   entries only.
+3. The names in `helium/`, `helium/checks/`, this folder (its first 97 names) and `tools/`.
+4. This file's line count and its first 60 `## ` and `### ` headings, its lines 1 to 62 (section 0's run 1 entry), the
+   headings of sections 67 to 106 and run 90's section 0 entry.
+
+Then `print_entry.py` in full and `print_entry.py W3c` into a file in `/tmp`: each line's length and first 160
+characters, lines 5 to 7 in full, the status line's first 7 000 characters, the notes line's first 3 000 and last 6 000
+characters; from there on the rule was kept. Also `print_entry.py W3c2` and `W3c3` (each line's length and first 300
+characters: both still `todo`).
+Also seen, all allowed: this file's section 106 in full, its lines 9 860 to 9 900 (section 84's limit table and
+`q_split`), a `grep` of this file for "q_split", "qsplit", "e-e part" and "nuclear part" (8 lines, cut at 400
+characters, all W3c's own); W3c's own code (`he_2p_pwf_gap.py` lines 1 to 130, 413 to 540 and 580 to 631 and its `def`
+and `argv` lines; `he_2p_ver_pe.py` lines 1 to 90, 322 to 336 and 405 to 440 and its `argv` lines; `pool_swap_guard.sh`;
+`he_2p_pwf_replace_check.py`; `he_2p_pwf.py` lines 1 to 80, 114 to 170 and 271 to 458; `he_2p_pk_approx.py` lines 41 to
+80; `grep`s of `he_2p_pk.py` for `self.N` and of `he_2p_ver_lnk.py` for its lock); W3c's stored data (the keys, sizes,
+timings and flags of the r2x, r2xa, r2xq and extra records in `he_2p_ver_lnk_rows.json` and `he_2p_pwf_gap_rows.json`,
+and of the r2xa records their `<Q>`, limits and A₁'s direct parts); W3c's test files `tests/test_w3c_2p_pwf_r2xq_extra.py`
+in full and `tests/test_w3c_2p_pwf_low.py` (a `grep` for "dense" and "extra2", and lines 128 to 160), and `grep`s of
+`tests/test_w3c_*.py` for "extra4", "r2xa extra", `extra_tail`, `extra_series` and the names of this folder's modules;
+`tools/test_shards.py` lines 1 to 40; the counts of `tests/` files (353) and `test_w3_` files (34); `nproc`, `free`,
+`swapon`, `df`, `ps`, `uptime`, `sudo -n true`, `du` and `date`; the swap guards' logs; and this run's own outputs in
+`/tmp` and this folder. The fast tests ran from a copy of the repository in `/tmp` (without `.git`, taken before any
+record of this run was stored) with the `tests/test_w3_*` files left out by name (only pytest's progress and summary
+lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+No slip of my own outside the blind rule beyond those of section 107.
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), run 91's journal entry in full, `git status --short`, `git diff --stat`,
+`tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role`
+lines printed), and `git pull --rebase` and `git push` with their output in files in `/tmp` of which only the exit codes
+and byte counts were printed.
+
+**Decision for run 91.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87
+to 90: nothing of the lead's was seen. So it split P_pwf's Q part by Q's terms on r2xa at extra 0 to 2 and built P_pwf
+at extra4 dense (section 107). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -11827,3 +11876,86 @@ compared with the lead's or a published value.
   (build 409 s); a 6 GB swap file on the runner (run 47's recipe; removed at the end) and `pool_swap_guard.sh` on the
   last two P_pwf builds (it never had to stop a worker; swap use was 1.8 GB at one reading) kept them out of memory trouble;
   the readers under 2 s.
+
+## 107. Run 91: P_pwf's Q part of 2³P split by Q's terms at k > 0 on r2xa with zero to two extra powers: the slow extra steps sit in Q's nuclear terms; P_pwf at extra4 built dense, which tests the two-point shortcut there (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: new `he_2p_pwf_qsplit.py`. `rows LADDER OMEGA WORKERS [approx] [extraN]` builds P_pwf's Q part on one channel basis
+with Q's two terms as separate sources (`he_2p_pwf.QPARTS`: nuclear −(Z/4)(1/r₁ + 1/r₂), e-e 1/(2r)), by
+`he_2p_pwf.rows`' formula with the 2³S pole of the ³S channel deflated, at k = 0, 100, 10³, 10⁴ and 10⁵, with each
+part's ⟨w⟩, basis limit and direct value (run 70's `q_split` route, now with rows); `steps LADDER TOP` reads the extra
+steps by part. Records in `he_2p_pwf_qsplit_rows.json` ("4 r2xa", "4 r2xa extra1", "4 r2xa extra2"). The dense build
+of "4 r2xa extra4" (`he_2p_pwf_gap.py r2xa 4 2 dense approx extra4`) replaced run 90's gaps-only record of the same
+basis in `he_2p_pwf_gap_rows.json`. Neither the new file nor the changed records are in the import closure of rule
+HE2P-E3's code. Test `tests/test_w3c_2p_pwf_qsplit.py`; run 90's `tests/test_w3c_2p_pwf_r2xq_extra.py` updated where
+it read the replaced record. Every number is an estimate on finite bases; nothing is compared with the lead's or a
+published value.
+
+- **Why.** Section 106 left the Q part's slow convergence in powers unexplained (its step ratios 0.57 to 0.70, a flat
+  offset in k dT from k = 500 on that does not follow its gap), and asked for a dense build at extra4 or more to test
+  the two-point shortcut (a step's I1 below 10⁴ predicted as its k dT at 10⁴ times a dense step's factor).
+- **Checks.** On each basis T_n + T_e equals the stored T_Q of `he_2p_pwf_gap_rows.json` at all five nodes to the stored
+  20 digits (at most 6 × 10⁻²⁰ at k = 0 and 6 × 10⁻²² elsewhere), the parts' limits add up to the stored Q limit and
+  their direct values to A₁'s stored Q part (to 4 × 10⁻¹⁵, the stored 16 digits); ⟨Q_n⟩ + ⟨Q_e⟩ = ⟨Q⟩ to 2 × 10⁻⁵⁰;
+  the channels' N equals the direct N to 4 × 10⁻⁴⁰. One q vector there and two here go through the same code, so this
+  checks the split's bookkeeping, not the code. The dense extra4 record equals the gaps-only one at k = 0 and 10⁴ in
+  every stored field (`he_2p_pwf_replace_check.py` against the file before this run); check (a) at k = 1: 1.3 × 10⁻⁹³.
+- **Results: Q split by its terms** (ω 4, r2xa; the change of k T per extra power, nuclear Q_n = −(Z/4)(1/r₁ + 1/r₂)
+  and e-e Q_e = 1/(2r); their sum is run 90's Q step):
+
+  | step | k | nuclear (ratio) | e-e (ratio) | sum | nuclear share |
+  |---|---|---|---|---|---|
+  | 0 → 1 | 100 | −2.926 × 10⁻⁵ | −6.47 × 10⁻⁷ | −2.991 × 10⁻⁵ | 0.98 |
+  | 0 → 1 | 10³ | −3.406 × 10⁻⁵ | −1.078 × 10⁻⁶ | −3.514 × 10⁻⁵ | 0.97 |
+  | 0 → 1 | 10⁴ | −3.417 × 10⁻⁵ | −1.137 × 10⁻⁶ | −3.531 × 10⁻⁵ | 0.97 |
+  | 0 → 1 | 10⁵ | −3.618 × 10⁻⁵ | −1.143 × 10⁻⁶ | −3.732 × 10⁻⁵ | 0.97 |
+  | 1 → 2 | 100 | −1.468 × 10⁻⁵ (0.50) | −1.25 × 10⁻⁷ (0.19) | −1.480 × 10⁻⁵ | 0.99 |
+  | 1 → 2 | 10³ | −1.978 × 10⁻⁵ (0.58) | −2.49 × 10⁻⁷ (0.23) | −2.002 × 10⁻⁵ | 0.99 |
+  | 1 → 2 | 10⁴ | −1.981 × 10⁻⁵ (0.58) | −2.72 × 10⁻⁷ (0.24) | −2.008 × 10⁻⁵ | 0.99 |
+  | 1 → 2 | 10⁵ | −2.055 × 10⁻⁵ (0.57) | −2.75 × 10⁻⁷ (0.24) | −2.083 × 10⁻⁵ | 0.99 |
+
+  The gaps (lim k T − direct): nuclear 2.514 × 10⁻³, 1.284 × 10⁻³, 8.02 × 10⁻⁴ at extra 0, 1, 2 (steps −1.230 × 10⁻³
+  and −4.82 × 10⁻⁴, ratio 0.39); e-e 1.73 × 10⁻⁶, 5.8 × 10⁻⁷, 3.1 × 10⁻⁷ (steps −1.14 × 10⁻⁶ and −2.75 × 10⁻⁷, ratio
+  0.24). As run 70 found on r4, the Q gap is all nuclear.
+- **Q's slow extra steps are its nuclear terms'.** At k = 10³ to 10⁵ the nuclear part carries 97 % of the first extra
+  step and 99 % of the second, and shrinks by 0.57 to 0.58 per power (0.50 at k = 100), as slowly as the whole Q part
+  (0.57). The e-e part shrinks by 0.24 per power, and its steps equal its gap's steps from k ≈ 10⁴ on (0.99 to 1.00;
+  0.90 to 0.94 at 10³), as δψ's do: a gap × K guard holds for it. The nuclear part's steps in the rows are only 3 % (first
+  step) and 4 % (second) of its gap's steps, whose change sits beyond the grid; so its gap is no guard for its rows.
+- **Results: P_pwf at extra4, dense.** Measured in I1 over [0, 10⁴]: δψ (B) −0.064 15 and Q −0.079 72 (−0.143 87
+  together). Run 90's gaps-only prediction by extra3's factors was −0.064 78 and −0.080 12, 0.97 % and 0.49 % too large in
+  size. The factors I1 / (k dT at 10⁴) fall slowly with N: δψ 9 905, 9 810, 9 724, 9 630 (about 1 % per power), Q 9 885,
+  9 879, 9 851, 9 803. With extra4's factors, the gaps-only steps 5 and 6 become δψ −0.039 28 and −0.024 72, Q −0.054 73
+  and −0.038 44 (run 90: −0.039 67, −0.025 0, −0.055 0, −0.038 6); the six steps add up to −1.683 (run 90: −1.685), with
+  summed ratios 0.531, 0.588, 0.615, 0.653, 0.672. After extra6 the tail bracket is −0.129 (geometric at 0.672) to −0.291
+  (power law, p 2.18) for the sum, −0.042 to −0.085 for δψ (its gap × 10⁴, 0.063, inside) and −0.091 to −0.228 for Q.
+  Run 90's tests that read the replaced record now pin these numbers.
+- **What it means (estimates; the cause is a guess).**
+  1. The slow direction of P_pwf in powers is Q's nuclear term. Its e-e term is fast and has a guard.
+  2. A guess at why: Q_nΦ behaves as Φ/r_a, and at Φ's own scale a 1/r_a factor is something powers r_a^n e^(−α r_a)
+     (n ≥ 0) fit only slowly, as polynomials fit 1/r. The steep ladder handles it close to the nucleus. So the missing
+     functions may be exponents between Φ's own (about 0.6 to 2) and the ladder's bottom 10. Run 90's step below 10
+     (r2xql: 5/4, 5/2, 5) is such a step, and it stayed at extra1 (section 106). This is untested.
+  3. The two-point shortcut holds at extra4 to 1 % (δψ) and 0.5 % (Q). Its factor drifts down by about 1 % per power for
+     δψ, so predictions by the last dense factor run slightly large for later steps.
+- **For rule HE2P-E1 (proposals).**
+  1. Split P_pwf's Q part by Q's terms. Bound the e-e term's tail by its gap × K, as for δψ. Bound the nuclear term's
+     tail by the power-law model (the bracket's larger end) until a basis makes it converge faster.
+  2. Before the rule: split r2xql's step below 10 by Q's terms at extra1 (a few minutes per basis with this file). If the
+     nuclear part takes most of it, try more exponents between 2 and 10 as a separate basis direction and see whether the
+     nuclear part's extra steps then shrink faster.
+  3. Predict gaps-only steps by the last dense step's factor, and widen their range by the factor's drift (about 1 % per
+     power for δψ, 0.5 % for Q).
+- Not covered: P_ver's ³Pᵉ part with two extra powers at ω 4 (started at 19:55 and stopped by me at 20:10, before it
+  stored anything, so that the split and the tests could finish in time; it needs about 40 minutes on two workers
+  alone); the split at extra3 and on r2xql; ³Dᵉ at ω 4 (W3c3, DGX Spark); the cause of the nuclear part's slow
+  convergence.
+- My slips: the order slip of section 0 (an unfiltered `git log` and a `tail` of the journal before the helper script).
+  My first draft of the new test required the e-e part to follow its gap to 6 % at k = 10³ (it is 10 % at the second
+  step) and then to 1 % at 10⁴ (it is 1.05 %). The test's runs caught both, and the bounds now hold the printed ratios. I
+  ran three builds and the fast tests side by side on 4 cores (load up to 7). That slowed every job, so I stopped the ³Pᵉ
+  build.
+- Cost (side by side; OMP_NUM_THREADS=1): P_pwf on r2xa extra4 dense 2 313 s (δψ 70, channels 355, Q 94, sources 297,
+  rows 1 497), with a 6 GB swap file on the runner (removed at the end) and `pool_swap_guard.sh` (it never stopped a
+  worker); the split on r2xa 745 s at extra 0 (channels 281, q 283, rows 181), 709 s at extra1 (221, 251, 237) and 650 s at
+  extra2 (253, 200, 197), on two workers for the q vectors; the fast tests 32 minutes in one process; the readers under
+  2 s.

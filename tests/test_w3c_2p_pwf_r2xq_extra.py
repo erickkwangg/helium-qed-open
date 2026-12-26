@@ -1,6 +1,6 @@
 """W3c run 90: P_pwf of 2³P at omega 4 on the second bottom step with one extra power (r2xq extra1, a dense build) and
-with four extra powers on r2xa (a gaps-only build); the second bottom step's overlap with the extra power, and the
-extra series' tail (helium/checks/w3c/he_2p_pwf_gap.py `overlap` and `tail`; NOTES.md section 106). Fast: the stored
+with four extra powers on r2xa (a gaps-only build, replaced by a dense build of the same basis in run 91); the second
+bottom step's overlap with the extra power, and the extra series' tail (helium/checks/w3c/he_2p_pwf_gap.py `overlap` and `tail`; NOTES.md section 106). Fast: the stored
 rows only (no build)."""
 import json
 import os
@@ -63,42 +63,53 @@ def test_overlap_reader_factors_on_r2x_r2xa():
             assert abs(d1[k] - (e1 + d0 - e0)) < mp.mpf("1e-20"), (key, k)
 
 
-def test_extra4_gaps_only_on_r2xa():
-    """The gaps-only build "4 r2xa extra4" (k = 0 and 1e4; 795, 644 and 1 717 functions, as chan_for gives; same Phi and
-    delta psi as r2xa): the delta psi (B) gap 1.3003e-5 (its step 0.588 of the step before, after 0.505 and 0.559), the
-    Q gap 5.327e-4, and the Q rows' step at k = 1e4 -8.13e-6 (0.649 of the step before, after 0.569 and 0.624). `tail`
-    predicts the step's I1 over [0, 1e4] as -0.0648 (delta psi (B)) and -0.0801 (Q) by extra3's factors (-0.0660 and
-    -0.0804 at the largest dense factor), -0.1449 together; the ratios of the summed steps grow 0.531, 0.588, 0.619, and
-    a geometric tail after extra4 at 0.619 is -0.236 (delta psi (B) -0.092 at 0.587, Q -0.148 at 0.648)."""
+def test_extra4_on_r2xa():
+    """The build "4 r2xa extra4" (795, 644 and 1 717 functions, as chan_for gives; same Phi and delta psi as r2xa): the
+    delta psi (B) gap 1.3003e-5 (its step 0.588 of the step before, after 0.505 and 0.559), the Q gap 5.327e-4, and the
+    Q rows' step at k = 1e4 -8.13e-6 (0.649 of the step before, after 0.569 and 0.624). Run 90 built it at k = 0 and 1e4
+    only, and `tail` predicted the step's I1 over [0, 1e4] by extra3's factors as -0.0648 (delta psi (B)) and -0.0801
+    (Q). Run 91 (NOTES.md section 107) replaced it by a dense build of the same basis (equal at k = 0 and 1e4 in every
+    stored field), which measures -0.06415 and -0.07972: the prediction was 0.97 % and 0.49 % too large, and the factors
+    I1 / (k dT at 1e4) fall slowly with N (delta psi 9 905, 9 810, 9 724, 9 630; Q 9 885, 9 879, 9 851, 9 803). The
+    summed steps' ratios grow 0.531, 0.588, 0.615, and a geometric tail after extra4 at 0.615 is -0.230 (delta psi (B)
+    -0.089 at 0.581, Q -0.145 at 0.645)."""
     mp.mp.dps = 30
     got = {L: len(b) for L, b in C.chan_for(4, pw.SETS, 4, steep=pw.LADDERS["r2xa"]).items()}
     assert got == {"S": 795, "Pe": 644, "De": 1717}
     r, r0 = _rec("r2xa extra4"), _rec("r2xa")
     assert r["extra"] == 4 and r["approx"] is True and r["ladder"] == "r2xa" and r["channels"] == got
-    assert tuple(e["k"] for e in r["rows"]) == pg.KS_GAP
+    assert tuple(e["k"] for e in r["rows"]) == pg.KS_DENSE
+    rk = {e["k"]: e for e in r["rows"]}      # run 90's gaps-only rows, which the dense build reproduces digit for digit
+    assert {f: rk["10000"][f] for f in ("B", "A", "Q")} == {"B": "-0.0016011223897556317331",
+                                                           "A": "-0.0016009939159006557252",
+                                                           "Q": "-0.0015044714361226316978"}
     assert r["A1 direct"] == r0["A1 direct"] and r["E2"] == r0["E2"] and r["N_dpsi"] == 238
+    (chk,) = [e["(a)"] for e in r["rows"] if "(a)" in e]
+    assert all(abs(float(x)) < 1e-60 for x in chk.values()), chk
     s = pg.extra_series("r2xa", 4)
-    assert s["dense"] == {0: True, 1: True, 2: True, 3: True, 4: False}
+    assert s["dense"] == {0: True, 1: True, 2: True, 3: True, 4: True}
     assert abs(s["gaps"][4]["B"] - mp.mpf("1.30030e-5")) < mp.mpf("1e-10")
     assert abs(s["gaps"][4]["Q"] - mp.mpf("5.32683e-4")) < mp.mpf("1e-9")
     st = s["steps"][4]
-    assert st["B"]["integral"] is None and mp.mpf("0.587") < st["B"]["gap ratio"] < mp.mpf("0.589")
+    assert mp.mpf("0.587") < st["B"]["gap ratio"] < mp.mpf("0.589")
     q = [s["steps"][n]["Q"]["k dT at 1e4"] for n in (3, 4)]
     assert abs(q[1] - mp.mpf("-8.13271e-6")) < mp.mpf("1e-11") and mp.mpf("0.648") < q[1] / q[0] < mp.mpf("0.649")
-    v = pg.extra_tail("r2xa", 4)
-    for key, i4, lo, ratios, tail in (("B", "-0.0647803", "-0.0659869", ("0.497941", "0.553126", "0.586898"), "-0.0920339"),
-                                      ("Q", "-0.0801166", "-0.0803918", ("0.568384", "0.622713", "0.648487"), "-0.147803")):
+    v3, v = pg.extra_tail("r2xa", 3), pg.extra_tail("r2xa", 4)
+    for key, pred, i4, f4, ratios, tail in (
+            ("B", "-0.0647803", "-0.0641514", "9629.85", ("0.497941", "0.553126", "0.581200"), "-0.0890275"),
+            ("Q", "-0.0801166", "-0.0797229", "9802.74", ("0.568384", "0.622713", "0.645300"), "-0.145039")):
         w = v["parts"][key]
         x = w["steps"][4]
-        assert not x["measured"] and abs(x["I1"] - mp.mpf(i4)) < mp.mpf("1e-7") and abs(x["range"][0] - mp.mpf(lo)) < mp.mpf("1e-7")
-        assert abs(x["I1"] - w["factors"][3] * st[key]["k dT at 1e4"]) < mp.mpf("1e-25")
+        assert abs(v3["parts"][key]["factors"][3] * st[key]["k dT at 1e4"] - mp.mpf(pred)) < mp.mpf("1e-7"), key
+        assert x["measured"] and abs(x["I1"] - mp.mpf(i4)) < mp.mpf("1e-7") and abs(x["I1"] - st[key]["integral"]) < mp.mpf("1e-25")
+        assert abs(w["factors"][4] - mp.mpf(f4)) < mp.mpf("0.01") and w["factors"][4] < w["factors"][3] < w["factors"][2]
         for n, want in zip((2, 3, 4), ratios):
             assert abs(w["ratios"][n] - mp.mpf(want)) < mp.mpf("2e-6"), (key, n)
         assert abs(w["tail"] - mp.mpf(tail)) < mp.mpf("2e-6"), key
     w = v["parts"]["sum"]
-    assert abs(w["steps"][4]["I1"] - mp.mpf("-0.144897")) < mp.mpf("2e-6") and not w["steps"][4]["measured"]
-    assert abs(w["r max"] - mp.mpf("0.619426")) < mp.mpf("2e-6") and abs(w["tail"] - mp.mpf("-0.235835")) < mp.mpf("2e-6")
-    assert abs(w["total"] - mp.mpf("-1.526575")) < mp.mpf("2e-6") and abs(v["guard B"] - mp.mpf("0.130030")) < mp.mpf("2e-6")
+    assert abs(w["steps"][4]["I1"] - mp.mpf("-0.143874")) < mp.mpf("2e-6") and w["steps"][4]["measured"]
+    assert abs(w["r max"] - mp.mpf("0.615054")) < mp.mpf("2e-6") and abs(w["tail"] - mp.mpf("-0.229877")) < mp.mpf("2e-6")
+    assert abs(w["total"] - mp.mpf("-1.525553")) < mp.mpf("2e-6") and abs(v["guard B"] - mp.mpf("0.130030")) < mp.mpf("2e-6")
 
 
 def test_ver_s_extra2_on_r2xa():
@@ -167,9 +178,10 @@ def test_second_bottom_step_at_extra1():
 def test_extra5_gaps_only_on_r2xa():
     """The gaps-only build "4 r2xa extra5" (909, 729 and 1 907 functions; same Phi and delta psi): the delta psi (B) gap
     8.885e-6, its steps' ratios 0.504, 0.559, 0.588, 0.614 and the Q rows' steps at k = 1e4 0.569, 0.624, 0.648, 0.687:
-    both still grow. Predicted by extra3's factors, the step's I1 over [0, 1e4] is -0.0397 (delta psi (B)) and -0.0550
-    (Q), -0.0947 together (0.653 of the step before); the five steps add up to -1.621, a geometric tail after extra5 at
-    0.653 is -0.178, and the delta psi (B) gap x 1e4 on extra5 is 0.0888."""
+    both still grow. Predicted by the last dense step's factors (extra4's since run 91's dense build; run 90 used
+    extra3's and got -0.0397, -0.0550 and -0.0947), the step's I1 over [0, 1e4] is -0.0393 (delta psi (B)) and -0.0547
+    (Q), -0.0940 together (0.653 of the step before); the five steps add up to -1.620, a geometric tail after extra5 at
+    0.653 is -0.177, and the delta psi (B) gap x 1e4 on extra5 is 0.0888."""
     mp.mp.dps = 30
     got = {L: len(b) for L, b in C.chan_for(4, pw.SETS, 5, steep=pw.LADDERS["r2xa"]).items()}
     assert got == {"S": 909, "Pe": 729, "De": 1907}
@@ -186,25 +198,26 @@ def test_extra5_gaps_only_on_r2xa():
     assert all(rq[i] < rq[i + 1] for i in range(3)) and abs(rq[3] - mp.mpf("0.686502")) < mp.mpf("2e-6"), rq
     v = pg.extra_tail("r2xa", 5)
     w = v["parts"]
-    assert abs(w["B"]["steps"][5]["I1"] - mp.mpf("-0.0396683")) < mp.mpf("1e-7")
-    assert abs(w["Q"]["steps"][5]["I1"] - mp.mpf("-0.0550002")) < mp.mpf("1e-7")
-    assert abs(w["sum"]["steps"][5]["I1"] - mp.mpf("-0.0946684")) < mp.mpf("1e-7")
-    assert abs(w["sum"]["ratios"][5] - mp.mpf("0.65335")) < mp.mpf("1e-5") and abs(w["sum"]["r max"] - w["sum"]["ratios"][5]) < mp.mpf("1e-25")
-    assert abs(w["sum"]["total"] - mp.mpf("-1.621244")) < mp.mpf("2e-6") and abs(w["sum"]["tail"] - mp.mpf("-0.178427")) < mp.mpf("2e-6")
+    assert abs(w["B"]["steps"][5]["I1"] - mp.mpf("-0.0392831")) < mp.mpf("1e-7")
+    assert abs(w["Q"]["steps"][5]["I1"] - mp.mpf("-0.0547299")) < mp.mpf("1e-7")
+    assert abs(w["sum"]["steps"][5]["I1"] - mp.mpf("-0.0940130")) < mp.mpf("1e-7")
+    assert abs(w["sum"]["ratios"][5] - mp.mpf("0.653439")) < mp.mpf("1e-5") and abs(w["sum"]["r max"] - w["sum"]["ratios"][5]) < mp.mpf("1e-25")
+    assert abs(w["sum"]["total"] - mp.mpf("-1.619566")) < mp.mpf("2e-6") and abs(w["sum"]["tail"] - mp.mpf("-0.177261")) < mp.mpf("2e-6")
     assert abs(v["guard B"] - mp.mpf("0.0888481")) < mp.mpf("1e-6")
 
 
 def test_power_law_tail_after_extra5():
     """`tail`'s second model, a power law C n^-p through the last two steps (for ratios that still grow): after extra5,
-    p 2.198 (delta psi (B)), 1.686 (Q) and 1.907 (sum), next ratios 0.670, 0.735 and 0.706, tails -0.147, -0.375 and
-    -0.477, against the geometric -0.063, -0.120 and -0.178. After extra3 the same model gave p 1.46, 1.17 and 1.31 and
+    p 2.198 (delta psi (B)), 1.686 (Q) and 1.907 (sum), next ratios 0.670, 0.735 and 0.706, tails -0.146, -0.373 and
+    -0.474 (run 90, with extra4 predicted: -0.147, -0.375, -0.477), against the geometric -0.062, -0.120 and -0.177.
+    After extra3 the same model gave p 1.46, 1.17 and 1.31 and
     tails -0.67, -2.15 and -2.15: p grows with N, so the steps fall faster than a power law. The delta psi (B) power-law tail exceeds that part's
     gap x 1e4 (0.089), which bounds it if its rows keep following its gap to zero. Check: the tail is s_N times
     the sum over n > N of (N/n)^p, by a partial sum and an Euler-Maclaurin remainder."""
     v = pg.extra_tail("r2xa", 5)
     mp.mp.dps = 30
-    for key, p, nr, tail in (("B", "2.197915", "0.669833", "-0.147178"), ("Q", "1.685672", "0.735405", "-0.375103"),
-                             ("sum", "1.907481", "0.706258", "-0.477253")):
+    for key, p, nr, tail in (("B", "2.197915", "0.669833", "-0.145749"), ("Q", "1.685672", "0.735405", "-0.373260"),
+                             ("sum", "1.906874", "0.706336", "-0.474295")):
         w = v["parts"][key]
         assert abs(w["power p"] - mp.mpf(p)) < mp.mpf("1e-4") and abs(w["power next ratio"] - mp.mpf(nr)) < mp.mpf("1e-5")
         assert abs(w["power tail"] - mp.mpf(tail)) < mp.mpf("1e-5"), (key, w["power tail"])
@@ -240,10 +253,11 @@ def test_extra6_falls_between_the_two_tail_models():
     """The gaps-only build "4 r2xa extra6" (1 042, 831 and 2 135 functions): the delta psi (B) gap 6.284e-6 (its step
     0.632 of the step before), the Q rows' step at k = 1e4 0.702 of the step before. The summed step's ratio 0.672 lies
     0.35 of the way from the geometric model's prediction after extra5 (0.653) to the power law's (0.706), and the same
-    holds for each part (0.30 delta psi, 0.33 Q); so after extra5 the rest lay between the two tails (-0.178 and
-    -0.477): step 6 plus either model's tail after extra6 gives -0.194 or -0.357. After extra6: six steps add up to
-    -1.685, the tails are -0.130 (geometric, at 0.672) and -0.293 (power law, p 2.18), and the delta psi (B) gap x 1e4,
-    0.0628, again lies between that part's two tails (-0.0424, -0.0857)."""
+    holds for each part (0.30 delta psi, 0.33 Q); so after extra5 the rest lay between the two tails (-0.177 and
+    -0.474): step 6 plus either model's tail after extra6 gives -0.193 or -0.354. After extra6: six steps add up to
+    -1.683, the tails are -0.129 (geometric, at 0.672) and -0.291 (power law, p 2.18), and the delta psi (B) gap x 1e4,
+    0.0628, again lies between that part's two tails (-0.0420, -0.0848). (Run 91: the numbers after extra4's dense build,
+    which moved run 90's -0.178, -0.477, -0.194, -0.357, -1.685, -0.130, -0.293, -0.0424 and -0.0857 by up to 0.8 %.)"""
     mp.mp.dps = 30
     got = {L: len(b) for L, b in C.chan_for(4, pw.SETS, 6, steep=pw.LADDERS["r2xa"]).items()}
     assert got == {"S": 1042, "Pe": 831, "De": 2135}
@@ -261,8 +275,8 @@ def test_extra6_falls_between_the_two_tail_models():
         rest_geo, rest_pow = b["steps"][6]["I1"] + b["tail"], b["steps"][6]["I1"] + b["power tail"]
         assert -a["power tail"] > -rest_pow > -rest_geo > -a["tail"], key
     w = v6["parts"]["sum"]
-    assert abs(w["ratios"][6] - mp.mpf("0.671809")) < mp.mpf("2e-6") and abs(w["total"] - mp.mpf("-1.684843")) < mp.mpf("2e-6")
-    assert abs(w["tail"] - mp.mpf("-0.130188")) < mp.mpf("2e-6") and abs(w["power tail"] - mp.mpf("-0.29302")) < mp.mpf("1e-5")
+    assert abs(w["ratios"][6] - mp.mpf("0.671895")) < mp.mpf("2e-6") and abs(w["total"] - mp.mpf("-1.682733")) < mp.mpf("2e-6")
+    assert abs(w["tail"] - mp.mpf("-0.129353")) < mp.mpf("2e-6") and abs(w["power tail"] - mp.mpf("-0.291218")) < mp.mpf("1e-5")
     b = v6["parts"]["B"]
     assert abs(v6["guard B"] - mp.mpf("0.0628401")) < mp.mpf("1e-6") and -b["power tail"] > v6["guard B"] > -b["tail"]
 

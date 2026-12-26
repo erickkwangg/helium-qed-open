@@ -5746,3 +5746,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 20:40 UTC — W3c Blind check of W3 (run 91)
+- Did: Run 91 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (c50f5dc), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 88 to 90 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 90.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_pwf part has two pieces, δψ and Q. Adding one more power to the 2³P state's own exponents in the basis of intermediate states (an "extra power") moves P_pwf a lot, and the steps shrink slowly, most slowly in the Q piece. Run 90 could not say why.
+  - Q is a sum of two terms: one with the electron-nucleus distances (the nuclear term) and one with the electron-electron distance (the e-e term). A new script computes the Q piece with the two terms apart, on the same basis, with zero, one and two extra powers.
+  - I also rebuilt P_pwf with four extra powers at all 16 photon energies. Run 90 had built it at two energies only and predicted the rest by a shortcut.
+- Found:
+  - **The slow part is Q's nuclear term.** It carries 97 % to 99 % of each extra-power step. Its second step is 0.58 of its first. The e-e term's second step is only 0.24 of its first.
+  - **The e-e term has a built-in check; the nuclear term has none.** The e-e term's steps follow its "gap", how far the basis's high-energy limit is from the exact one. So its gap bounds what is left, as for δψ. The nuclear term's steps are only 3 % to 4 % of its gap's.
+  - **Run 90's shortcut works at four extra powers.** It predicted the fourth step to within 1 % (δψ) and 0.5 % (Q). The full build agrees with the two-energy build in every stored digit where both have values. The shortcut's factor drifts by about 1 % per power, so later predictions run slightly large.
+  - With the corrected fourth step, six extra powers move P_pwf by −1.683 in the k integral below 10⁴. What further powers would add is between −0.13 and −0.29. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **What it means (a proposal).** Rule HE2P-E1 should treat Q's two terms apart. It should bound the e-e term's rest by its gap and the nuclear term's rest by the slower (power-law) model, unless a new kind of basis function makes the nuclear term converge faster. A guess, untested: the missing functions are exponents between the state's own (about 0.6 to 2) and the ladder's bottom (10).
+  - Tests: the fast set passed (1 629 passed, 6 skipped, 32 minutes, beside the builds, from a copy of the repository made before any new record, without the lead's test files). The new `tests/test_w3c_2p_pwf_qsplit.py` (2 tests, under 1 s, in the fast set) passes, and so do all 8 W3c test files that read the changed records or the new code, in full (63 tests, 48 s). Run 90's test file was updated for the replaced record.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. I ran three builds and the fast tests side by side on 4 cores, which slowed everything, so I stopped my own build of P_ver's ³Pᵉ channel with two extra powers before it stored anything. My first draft of the new test set two bounds too tight; its first runs caught them.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: split the step below κ = 10 by Q's terms (two builds of about 12 minutes), and if the nuclear term takes most of it, try exponents between 2 and 10 as a new basis direction; P_ver's ³Pᵉ channel with two extra powers (about 40 minutes, alone on the machine); W3c3's rows from the DGX Spark (an extra-power ³Dᵉ job too); then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
