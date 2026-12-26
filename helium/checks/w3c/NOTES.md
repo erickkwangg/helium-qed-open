@@ -2677,6 +2677,45 @@ rule stay blind: this file and W3c's journal entries hold none of the lead's num
 slip (runs 12, 40, 43, 46, 55, 66 and 79): the first command that reads `helium/TASKS.md` must be
 `python3 helium/checks/w3c/print_entry.py W3c`, and nothing else may read that file.
 
+### Run 80 (2026-12-26, start 09:19 UTC): the slip of runs 5 to 79, nothing of the lead's seen
+
+Run 80 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline -15 && git status | head -20`, the slip of runs 5 to 79 (an unfiltered `git log`).
+   It printed only W3c's own record: the last commit of run 77, the commits of runs 78 and 79 and the log lines of runs
+   77 to 79 (the session's start-up context listed the last five of them), and a clean status.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`,
+   and the journal's last ten `## ` headings (W3c's runs 70 to 79), then W3c's run 74 to 79 entries by line range.
+3. The first 100 names in this folder and its file count, and `print_entry.py` itself (27 lines).
+
+Then `print_entry.py W3c` (saved to `/tmp`; its byte and line counts, each line's length and first 600 characters, line
+5 in full and the status line's first 9 000 characters were shown); from there on the rule was kept. Also seen, all
+allowed: this file's line count, its `## ` headings, the last six `### Run` headings, lines 1 to 40 (cut at 1 500
+characters), lines 2577 to 2680 (the records of runs 78 and 79) and sections 93 to 95 in full; W3c's own code
+(`he_2p_t2.py` and `he_2p_pwf_ps.py` in full, `he_2p_dpsi.py`'s names, lines 59 to 121 and 216 to 262 and `vec_of`,
+`he_pl1_ver.py`'s names and lines 60 to 260 and 331 to 358, `he_2p_pwf.py`'s `lap_P_vec` and `a1_direct`, `he_own_d.py`'s
+`dot` and `fp_integral`, `he_2p_d2._m`, part of `he_2p_d1.at_r1_zero`, `he_2p_pwf_ps_fit.py` in full, two lines of
+`he_2p_channels.py`, `he_2p_pk.Channels` lines 39 to 69, `hyd_2p_dphi_basis.py`'s names and `product_x`); W3c's stored
+data (the T2 entries of `he_2p_t2_rows.json` and `he_2p_t2_ladder_rows.json`, the dense rows in `he_2p_pwf_ps_rows/`, the
+timing lines of `he_2p_t2_psteep_output.txt` and `he_2p_pwf_ps_output.txt`, the keys and a few rows of
+`he_2p_verk_rows/r4_w4.json`, `none_w4.json` and `he_2p_pwf_rows/r2_w4.json`); `tests/test_w3c_2p_t2.py` lines 1 to 60,
+`tests/conftest.py` lines 1 to 40 and `tools/test_shards.py` lines 1 to 45; `gh run list --json` with run ids, commit
+hashes, workflow names, statuses, conclusions and times only (no titles); `nproc`, `free`, `uptime` and `date`; and this
+run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 153 and 153, their count of `test_w3_`, 0, and
+pytest's progress and summary lines were printed). Near the end: `tools/agent_preflight.py` once, with `GITHUB_OUTPUT`
+and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), W3c's entry edited by a script that
+changes only that entry and prints line numbers and lengths, `git status --short`, `git diff --stat` and `git show
+--stat` of this run's own commits, and `git pull --rebase` and `git push` with their output in files in `/tmp` of which
+only the exit codes and byte counts were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries,
+W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's
+rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 80.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 78: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 94's proposal: X and Δ for run 78's p-steep change on the
+shared 2³P states from matrix elements, and what they say about section 93's fitted change (section 96). Its transcript
+holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -10248,3 +10287,89 @@ FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (leas
   test of those 58 files: it may be one of the 9 lead's files (not run, by the blind rule) or a file of the shard after
   `test_w3c_2p_ver.py` (CI imports every file of its shard before it runs any test). Not pinned down; the fixture empties
   the caches whatever filled them.
+
+## 96. Run 80: the rows' D-type term of P_pwf's δψ part from matrix elements, D = −T2 + X + Δ + F_H, checked on single functions against helium rows; for δψ itself D grows as ln κ_top and the rows carry a ln k/k² term; the p-steep change of D sits at the ladders' top (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_xd.py` (new; output `he_2p_xd_output.txt`, rows `he_2p_xd_rows.json`), test `tests/test_w3c_2p_xd.py`
+(3 tests, 3 s, in the fast set). Section 94's proposal. Every helium number is an estimate on finite bases; the checks compare two
+routes to one exact quantity. Nothing here is compared with the lead's or a published value.
+
+- **The step.** For any Φ, [H, P] = −(PV) with P = ∇₁ + ∇₂. So on a complete channel basis the rows' 1/k² coefficient
+  D = (2/N)⟨Pδψ|(H − E)PΦ⟩ equals −T2 + X + Δ + F_H: T2, X and Δ as in section 94, and F_H = (2/N)⟨Pδψ|P(H − E)Φ⟩ =
+  −(2/N)⟨∇_P²δψ|(H − E)Φ⟩, from Φ's own residual (zero for an exact Φ). All four are matrix elements of δψ with Φ.
+  Signs: the rows are T_d = −2⟨Pδψ|(H − E + k)⁻¹|PΦ⟩/N (he_2p_pwf_ps; their limit is a1_direct's 2⟨δψ|∇_P²Φ⟩/N), T2 is
+  he_2p_t2's −2Z⟨δψ|(K₁ + K₂)Φ⟩/N: section 94's conventions.
+- **X by an identity.** (r₁/r₁³)·∇₂ = r₁⁻¹(∇₁·∇₂) − (∇₁·∇₂)r₁⁻¹, so by parts ⟨F|(r₁/r₁³)·∇₂Φ⟩ = ∫r₁⁻¹∇₁F·∇₂Φ −
+  ∫r₁⁻¹∇₂F·∇₁Φ: two of he_pl1_ver.grad_form's sums (the Breit term's form) with the weight 1/r₁.
+- **Checks.**
+  - ω 2, 9 functions (3 of Φ's basis, 3 s-steep and 3 p-steep with κ 8 and 32): the identity equals he_own_d's direct
+    finite-part quadrature of the operator written out to 2 × 10⁻¹¹ relative or better (singular coefficients 10⁻¹³ or
+    less), and the electron-2 form to 2 × 10⁻⁴⁹; the δ term is the same at both nuclei; ⟨F|R⟩ is 10⁻²⁵ relative or less
+    on Φ's basis (R = (H − E)Φ; solve_state's vector is good to about that, as he_2p_pk.Channels notes), ⟨Φ|R⟩/N and
+    ⟨Φ|(r₁/r₁³)·∇₂Φ⟩/N (zero by parts) are 10⁻⁵¹.
+  - The non-interacting 1s2p ³P state (`product`), with errors e_m = x_m(e^(−κr) − c e^(−r)), ⟨e|p⟩ = 0, κ 2 to 512: X
+    and ΔT2 equal run 79's closed forms (hyd_2p_dphi_basis.product_x) to 4 × 10⁻⁵⁰; X/ΔT2 = 1.167, 1.498, 1.572, 1.580 and
+    1.580 2, towards 128/81. So the new code and run 79's reduction agree, with no factor of 2 between them.
+  - The shared states at ω 4 to 6: T2 equals run 77's stored values and A₁'s δψ part run 78's (a1_direct) at every
+    printed digit, for all four δψ (run 69's set and with psteep_set(r4, 3), forms (B) and (A)).
+- **The step holds in helium: single functions** (`single 4 r2`). With F in place of δψ, the rows T_F(k) by
+  he_2p_pwf_ps's code on the r2 channel ladder (334, 273, 766), W = k[k T_F − A₁(F)] fitted by section 43's form on its
+  five windows, against the matrix elements:
+
+  | F (a, b, c, α, β) | −T2 | X | Δ | F_H | D | rows' D, five windows |
+  |---|---|---|---|---|---|---|
+  | (1, 0, 1, 3/5, 2), Φ's basis | 1 227.63 | −3.958 | −2 449.12 | −0.231 | −1 225.68 | −1 251.4 to −1 238.3 |
+  | (1, 0, 0, 5/2, 5/2), Φ's basis | 0.592 62 | 0.004 78 | −1.351 15 | −0.000 23 | −0.753 97 | −0.772 5 to −0.762 9 |
+  | (0, 0, 0, 3/5, 8), s-steep | 21.210 | −0.007 9 | −106.076 | −0.012 5 | −84.886 | −88.46 to −87.44 |
+  | (0, 0, 0, 8, 2), p-steep | −0.001 822 | 0.008 286 | −0.005 271 | 0.000 032 | 0.001 224 | 0.001 206 to 0.001 459 |
+
+  The rows meet D to 1 to 4 % on every window for the first three, closer on the windows that reach higher k, as the
+  one-electron core basis did (103 %, section 94); the p-steep one to 1.5 and 1.7 % on the two windows that reach
+  3 × 10⁴ and beyond, and by 3 to 19 % on the lower ones, nearer its κ² = 64. X and Δ, zero in one electron, are needed:
+  on the first function Δ is twice D, on the p-steep one X is seven times D.
+- **For δψ itself D has no limit** (`rungs 4`; ω 4, form (B)). By rungs of run 69's s-steep ladder (none, then tops κ 8
+  to 32 768): Δ = 669.6, 948.3, 1 282.5, 1 628.3, 1 976.6, 2 325.5, 2 674.7 and 3 024.0, rising by 278.7, 334.1, 345.9,
+  348.3, 348.9, 349.15 and 349.33 a rung, towards Z³ ln 4 · 4π⟨δ³(r₁) + δ³(r₂)⟩ = 350.92 (⟨…⟩ = 2.517 96 on Φ(4)); T2
+  converges (166.56 to 190.854, steps shrinking about 4-fold, as in section 92), X too (0.196 6, then 0.106 1 to
+  0.108 93), and F_H rises by about 0.096 a rung. That is what δψ ≈ −(Z²/2) ln r_a Φ at each nucleus gives (Dirac's
+  r^(γ − 1) at order α², the s electron's term): each ratio-4 rung adds (Z²/2) ln 4 to δψ at the nucleus. So the exact
+  δψ has Δ = ∞, and the rows' δψ part carries c ln k/k² with c = (Z³/2) 4π⟨…⟩ = 126.57.
+  - **Run 78's stored rows show it** (`lnk`). W(k) of δψ itself (not its change) runs from 268 at k = 100 to 830 at 10⁴
+    and 1 146 at 10⁵. Section 43's form plus c ln k fits it with largest residuals 0.012 to 0.19 (without c: 1.6 to 19),
+    with c = 136.9, 133.9, 132.3, 130.1 and 130.4 on the five windows (falling towards 126.6 on the higher windows), the
+    same to 0.1 on r2 and `half`, at ω 4, 5 and 6, and for all four δψ. Section 93's fits of the change were steady
+    because the p-steep functions leave c alone.
+- **The p-steep change** (`rows 4`, `rows 5`, `rows 6`; form (B); form (A) the same to 0.5 %, ΔF_H to 2 %):
+
+  | ω | ΔT2 | ΔX | ΔΔ | ΔF_H | ΔD = −ΔT2 + ΔX + ΔΔ + ΔF_H | ΔX/ΔT2 | section 93's window ΔD |
+  |---|---|---|---|---|---|---|---|
+  | 4 | −0.010 990 | −0.034 75 | +1.592 9 | −0.001 50 | +1.567 7 | 3.16 | −0.022 7 |
+  | 5 | −0.009 390 | −0.030 13 | +1.595 2 | +0.000 32 | +1.574 8 | 3.21 | −0.018 2 |
+  | 6 | −0.008 048 | −0.025 49 | +1.597 0 | −0.000 10 | +1.579 5 | 3.17 | −0.015 7 |
+
+  - ΔΔ comes from the steepest p-rungs. By rung at ω 4 (on top of the whole s ladder): +0.005, +0.013, +0.011, +0.029,
+    +0.055, +0.075 and +1.405 for κ 8 to 32 768: 88 % from the last rung, whose κ is the s ladder's top. That is a
+    cut-off effect where both ladders end. Its share of the rows appears only at k ≫ κ² ≈ 10⁹ (section 94), which no row
+    on the grid reaches. ΔX and ΔT2 are 99 % in by κ 512.
+  - So the matrix elements do not predict the window's ΔD: section 93's −0.023 to −0.016 is the window's own reading of
+    the change, and the change's full D sits mostly beyond any grid.
+  - ΔX/ΔT2 ≈ 3.2 is twice the unscreened product state's 128/81. The product model with a 2p orbital x e^(−βr) (`beta`)
+    gives X/ΔT2 → 8Z⁴/(Z + β)⁴: 1.580 25 at β = 1, 3.276 at β = 1/2 (limit 3.277), 2.800 at β = 3/5 (2.801). Helium's
+    3.16 to 3.21 fits β ≈ 0.52, a 2p electron that sees Z ≈ 1 (an explanation, not a derivation).
+- **What it means for E_L1 of 2³P (proposals).**
+  1. The δψ part of P_pwf carries c ln k/k² with c ≈ 127 (estimate), which section 43's tail form lacks. Appendix A's
+     D₁ is a finite 1/k² coefficient of P_L1, so the sum of P_L1's parts should cancel c (P_ver or the Q part carrying
+     −c). Check that on P_ver's rows on a dense steep ladder (the stored ones, on r4 and without steep functions, are
+     ruled by their k^(−3/2) terms) and on W3c's exact He⁺ rows (run 3), whose δφ has the same −(Z²/2) ln r term, so
+     its δφ part alone should carry 2Z⁶ ln k/k² and the sum none. Until then rule HE2P-E1 should fit the tail of the
+     sum only, test that its ln k coefficient vanishes, and never fit a part's tail alone.
+  2. A change of δψ's basis moves the rows on the grid (by 5 × 10⁻⁴ or less, section 93) and their far tail. A fit window
+     sees only the first. So the gap g of section 43 is defined for the sum, on one δψ for every part; the p-steep
+     functions' far-tail share (ΔΔ, a cut-off effect) belongs in u through the tail estimator's calibration, not in a
+     D read off the window.
+  3. T2 needs the p-steep rungs up to about κ 512 (99 %); the rows on the grid do not.
+- Precision: with the steepest functions the parts carry about 10⁻⁹ absolute (integrals at 50 digits). The first rows
+  took the coefficient difference of the change at flint's default 53 bits, so the change's own Vec missed the difference
+  of the two δψ's parts by 3 × 10⁻¹⁰ to 10⁻⁹; fixed (640 bits) and rerun, the gap is 3 × 10⁻³⁷ to 7 × 10⁻³⁷.
+- Cost: δψ's sources and solves 2 to 4 minutes, the parts 2 minutes, per ω; the rung study 5 minutes; the single-function
+  rows 3 minutes (one job each, 1 or 2 workers, three or four jobs at once on 4 cores).
