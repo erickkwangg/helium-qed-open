@@ -10389,6 +10389,16 @@ routes to one exact quantity. Nothing here is compared with the lead's or a publ
     1.28 to 1.60 C₁ (C₁ if P_ver carries none, as for one electron). Not steady, so these rows do not settle the
     split in helium; cause not known (a guess: r2's channel ladder lacks functions steep enough for k ≥ 3 × 10⁴).
     All estimates (fits on finite bases, spread over windows).
+  - After the second push, the same rows on r4x (ratio 4 up to 40 960; `qrows 4 r4x 4`, `qfit 4 r4x`): the Q part's fits
+    are 30 to 50 times worse than on r2 (residuals 0.1 to 7.5 against 0.002 to 0.3), c jumps between −7.2 and +4.0 C₁,
+    and the Q part's basis limit lies 0.038 from A₁'s direct value against r2's 0.022: a ratio-4 ladder is too sparse
+    for the Q part, whatever its top. The δψ part reads 1.94 to 2.27 C₁ there.
+  - Then on r2x (ratio 2 up to 40 960; `qrows 4 r2x 4`, `qfit 4 r2x`; channels of 430, 369 and 1 054 functions): the
+    Q part reads c = −1.009, −0.993, −0.986 and −0.973 C₁ on the four windows, with residuals 3 to 16 times smaller
+    than on r2, b = 2.00 B₁, and a basis limit 0.010 from A₁'s direct value. So the guess holds: r2's top (2 560)
+    was too low, and in helium too the Q part carries −C₁. The δψ part is as on r2 (2.10 to 2.28 C₁; it depends on
+    δψ's basis, not on the channels), and Q part plus δψ part reads 1.13 to 1.27 C₁; P_ver's share and the δψ
+    part's excess over 2C₁ are open. Estimates.
 - Precision: with the steepest functions the parts carry about 10⁻⁹ absolute (integrals at 50 digits). The first rows
   took the coefficient difference of the change at flint's default 53 bits, so the change's own Vec missed the difference
   of the two δψ's parts by 3 × 10⁻¹⁰ to 10⁻⁹; fixed (640 bits) and rerun, the gap is 3 × 10⁻³⁷ to 7 × 10⁻³⁷.
