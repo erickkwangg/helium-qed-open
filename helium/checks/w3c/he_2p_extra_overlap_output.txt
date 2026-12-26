@@ -1,4 +1,4 @@
-W3c run 89 (NOTES.md section 105): whether one more power on Phi's own exponent sets in every channel (extraN) and the bottom density step r2x -> r2xa fix the same error, for P_ver's ³Pᵉ part and for P_pwf of 2³P at omega 4, and P_pwf's extra steps on r2xa up to extra3; builds' logs (OMP_NUM_THREADS=1, side by side with each other and, until 18:21 UTC, with the fast tests) and the readers. Estimates on finite bases; differences between bases only; no value of E_L1, no QED number.
+W3c run 89 (NOTES.md section 105): whether one more power on Phi's own exponent sets in every channel (extraN) and the bottom density step r2x -> r2xa fix the same error, for P_ver's ³Pᵉ part and for P_pwf of 2³P at omega 4, and P_pwf's extra steps on r2xa up to extra3; builds' logs (OMP_NUM_THREADS=1, side by side with each other and, until 18:21 UTC, with the fast tests; the dense extra3 build alone) and the readers. Estimates on finite bases; differences between bases only; no value of E_L1, no QED number.
 
 --- run 89: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows 4 r2x 2 extra1 (started 17:44 UTC; merged into the record "4 r2x extra1", which held run 88's ³S part)
 W3c run 82: P_ver's ³Pᵉ part of 2³P alone on the dense k grid, Phi(omega 4), channel ladder r2x (he_2p_verk's matrices; NOTES.md section 98). Estimates on finite bases. Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
@@ -171,3 +171,57 @@ W3c run 89: P_pwf of 2³P at omega 4 on r2xa: the steps extra(N-1) -> extraN, on
     delta psi (B): gap difference -1.14e-5 (ratio to the step before 0.5592); k dT at k = 1e4 -1.1351e-5
     delta psi (A): gap difference -1.1296e-5 (ratio to the step before 0.5585); k dT at k = 1e4 -1.1247e-5
     Q: gap difference -0.00019167 (ratio to the step before 0.3973); k dT at k = 1e4 -1.2541e-5
+
+--- run 89: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py r2xa 4 4 dense approx extra3 (started 18:31 UTC, alone; its record replaced this run's gaps-only build of the same basis, "4 r2xa extra3", above)
+W3c run 81: P_pwf's parts of 2³P on channel ladder r2xa = ('10', '15', '20', '30', '40', '60', '80', '160', '320', '640', '1280', '2560', '5120', '10240', '20480', '40960') at omega 4, delta psi on run 69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). Estimates. Run 87: 3 more powers on Phi's own exponent sets in every channel.
+  k       0: T_d (B)   -1.3313179671831  T_d (A)   -1.3621147998632  T_Q   -1.0341717072078   k P_pwf (B) 0.0
+  k       1: T_d (B)   -1.7532035757054  T_d (A)   -1.7556345153124  T_Q   -0.9055558722244   k P_pwf (B) -2.6587594479298   (a) {'B': '9.47e-94', 'A': '9.48e-94', 'Q': '1.07e-94'}
+  k      10: T_d (B)  -0.75472266088727  T_d (A)  -0.75482298007978  T_Q  -0.45187704595562   k P_pwf (B) -12.065997068429
+  k     100: T_d (B)  -0.13414109114617  T_d (A)  -0.13413600343934  T_Q -0.099331678319075   k P_pwf (B) -23.347276946525
+  k     200: T_d (B) -0.071920212918386  T_d (A) -0.071916337567395  T_Q -0.056335802155843   k P_pwf (B) -25.651203014846
+  k     300: T_d (B) -0.049334547232394  T_d (A) -0.049331564538218  T_Q -0.039804233024794   k P_pwf (B) -26.741634077156
+  k     500: T_d (B) -0.030394129327527  T_d (A) -0.030392102170871  T_Q -0.025358268692756   k P_pwf (B) -27.876199010141
+  k    1000: T_d (B) -0.015560547424914  T_d (A) -0.015559419201576  T_Q -0.013494784172788   k P_pwf (B) -29.055331597702
+  k    2000: T_d (B) -0.0078918033556513  T_d (A) -0.0078912019717397  T_Q -0.0070617678407798   k P_pwf (B) -29.907142392862
+  k    3000: T_d (B) -0.0052899371838256  T_d (A) -0.0052895262312247  T_Q -0.0048059886656022   k P_pwf (B) -30.287777548284
+  k    5000: T_d (B) -0.0031892699673966  T_d (A) -0.0031890178816848  T_Q -0.0029448455452734   k P_pwf (B) -30.67057756335
+  k   10000: T_d (B) -0.0016011217235835  T_d (A) -0.0016009932561767  T_Q -0.0015044706228513   k P_pwf (B) -31.055923464348
+  k   20000: T_d (B) -0.00080240608132693  T_d (A) -0.00080234113107546  T_Q -0.00076397666127979   k P_pwf (B) -31.327654852134
+  k   30000: T_d (B) -0.00053538884202641  T_d (A) -0.00053534536164206  T_Q -0.00051286523495468   k P_pwf (B) -31.447622309433
+  k   50000: T_d (B) -0.00032146556115269  T_d (A) -0.00032143937838971  T_Q -0.00030988572435035   k P_pwf (B) -31.567564275152
+  k  100000: T_d (B) -0.00016082743664653  T_d (A) -0.00016081430586027  T_Q -0.00015605046709662   k P_pwf (B) -31.687790374315
+rows omega 4, channel ladder r2xa {'S': 699, 'Pe': 574, 'De': 1562}, delta psi N 238: k0 0.042065729042562402088; residues {'B': '0.03344444309678921', 'A': '0.03323158918537791', 'Q': '0.003436132753434384'}; basis limits lim k T {'B': '-16.09399678333738', 'A': '-16.09267880899960', 'Q': '-15.88017932511242'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 49, 'channels': 202, 'q': 49, 'sources': 132, 'rows': 703}
+gap lim k T - A1 direct on r2xa, omega 4: B 1.971e-5, A 1.9531e-5, Q 0.0006109
+
+--- run 89: python -I helium/checks/w3c/he_2p_pwf_replace_check.py OLD helium/checks/w3c/he_2p_pwf_gap_rows.json "4 r2xa extra3" (OLD: a copy of he_2p_pwf_gap_rows.json taken at 18:31 UTC, before the dense build; the file of this run's first commit, c3cff95)
+old nodes ['0', '10000'] new nodes 16
+k 0: equal fields ['A', 'B', 'Q', 'k']; different []
+k 10000: equal fields ['A', 'B', 'Q', 'k']; different []
+limit equal
+A1 direct equal
+E2 equal
+channels equal
+k0 equal
+residue equal
+N_dpsi equal
+extra equal
+approx equal
+
+--- run 89: python helium/checks/w3c/he_2p_pwf_gap.py series r2xa 3 (again, after the dense extra3 build; it supersedes the series above)
+W3c run 89: P_pwf of 2³P at omega 4 on r2xa: the steps extra(N-1) -> extraN, one more power on Phi's own exponent sets in every channel each, at the same Phi and delta psi, by part (NOTES.md section 105). Estimates on finite bases.
+  extra0 {'S': 502, 'Pe': 441, 'De': 1270} (dense): gaps B 9.19072e-5, A 9.11915e-5, Q 0.00251599
+  extra1 {'S': 554, 'Pe': 474, 'De': 1342} (dense): gaps B 5.14964e-5, A 5.10516e-5, Q 0.00128505
+  extra2 {'S': 619, 'Pe': 518, 'De': 1438} (dense): gaps B 3.11097e-5, A 3.0827e-5, Q 0.000802572
+  extra3 {'S': 699, 'Pe': 574, 'De': 1562} (dense): gaps B 1.97096e-5, A 1.95312e-5, Q 0.000610901
+  step extra0 -> extra1:
+    delta psi (B): gap difference -4.0411e-5; k dT at k = 1e4 -4.0458e-5; int_0^1e4 k dT dk -0.40075
+    delta psi (A): gap difference -4.014e-5; k dT at k = 1e4 -4.0188e-5; int_0^1e4 k dT dk -0.39813
+    Q: gap difference -0.0012309; k dT at k = 1e4 -3.5311e-5; int_0^1e4 k dT dk -0.34905
+  step extra1 -> extra2:
+    delta psi (B): gap difference -2.0387e-5 (ratio to the step before 0.5045); k dT at k = 1e4 -2.0341e-5; int_0^1e4 k dT dk -0.19955 (ratio to the step before 0.4979)
+    delta psi (A): gap difference -2.0225e-5 (ratio to the step before 0.5039); k dT at k = 1e4 -2.018e-5; int_0^1e4 k dT dk -0.19799 (ratio to the step before 0.4973)
+    Q: gap difference -0.00048248 (ratio to the step before 0.392); k dT at k = 1e4 -2.0082e-5; int_0^1e4 k dT dk -0.1984 (ratio to the step before 0.5684)
+  step extra2 -> extra3:
+    delta psi (B): gap difference -1.14e-5 (ratio to the step before 0.5592); k dT at k = 1e4 -1.1351e-5; int_0^1e4 k dT dk -0.11038 (ratio to the step before 0.5531)
+    delta psi (A): gap difference -1.1296e-5 (ratio to the step before 0.5585); k dT at k = 1e4 -1.1247e-5; int_0^1e4 k dT dk -0.10939 (ratio to the step before 0.5525)
+    Q: gap difference -0.00019167 (ratio to the step before 0.3973); k dT at k = 1e4 -1.2541e-5; int_0^1e4 k dT dk -0.12354 (ratio to the step before 0.6227)

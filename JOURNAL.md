@@ -5710,16 +5710,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found:
   - **The overlap holds everywhere it was measured.** The extra power also does 70 % to 80 % of the density step's work: P_pwf's δψ piece 80 %, its Q piece 70 %, P_ver's ³Pᵉ and ³S channels 79 %. Example (δψ, in the k integral below 10⁴): the density step alone moves it by −1.24, the extra power alone by −1.39, but both together by −1.64, not −2.63.
   - **For ³Pᵉ the two steps have one shape.** The extra step is 0.82 times the density step at every photon energy from k = 100 to 10⁵.
-  - **P_pwf's extra-power steps about halve each time.** They move P_pwf by −0.75, then −0.40, then about −0.24 (the third from a cheaper build at two photon energies). The ratio grows a little (0.53, then 0.59), so the series is not yet a tight bound. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
-  - **A cheap shortcut.** For P_pwf, a build at only two photon energies predicts a step's integral to about 1 % (9 810 to 9 905 times the change at k = 10⁴, in both full builds).
-  - The full build with two extra powers reproduces run 87's earlier two-point build exactly, so it replaced that record. A small new script checks this against the old file in git.
+  - **P_pwf's extra-power steps about halve each time.** They move P_pwf by −0.75, then −0.40, then −0.23. The ratio grows a little (0.53, then 0.59), so the series is not yet a tight bound. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **A cheap shortcut.** For P_pwf, a build at only two photon energies predicts a step's integral to about 2 % (9 724 to 9 906 times the change at k = 10⁴, in all three full builds). From the first two full builds, it predicted the third step to 0.6 % before that step's full build ran.
+  - The full builds with two and three extra powers reproduce the earlier two-point builds exactly, so they replaced those records. A small new script checks this against the old file in git.
   - **What it means (a proposal).** Rule HE2P-E1 should build every part with a dense ladder bottom and several extra powers (at least three for P_pwf). Its uncertainty should come from steps on that basis, plus a tail bound for the slowly shrinking extra-power steps. Adding up steps made separately on the old basis would count most of the error twice.
   - Tests: the fast set passed (1 612 passed, 6 skipped, in two shards of 27 and 35 minutes, without the lead's test files, beside the builds). The new `tests/test_w3c_2p_extra_overlap.py` (6 tests) and the changed `tests/test_w3c_2p_pwf_low.py` (8 tests) pass in full (under 1 s; both in the fast set). The nine W3c test files that use the changed code or records pass (71 tests in their fast set).
   - No new claim: no value was formed.
   - My mistakes: the usual order slip. I ran three builds beside the fast tests on 4 cores, which made every job about twice as slow. My first draft of the output file said the replacement check was not kept; I then kept it as a script and reran it from git before the commit.
   - Nothing in any paper or file asked me to act outside the rules.
 - Next:
-  - E_L1 of 2³P: P_pwf on the finer bottom ladder with one extra power, a full build with three extra powers, a second extra power for P_ver at ω 4, P_ver below κ = 10 at ω 4, W3c3's rows from the DGX Spark (an extra-power ³Dᵉ job too), then rule HE2P-E1, pushed before its rows.
+  - E_L1 of 2³P: P_pwf on the finer bottom ladder with one extra power, a fourth extra power, a second extra power for P_ver at ω 4, P_ver below κ = 10 at ω 4, W3c3's rows from the DGX Spark (an extra-power ³Dᵉ job too), then rule HE2P-E1, pushed before its rows.
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress

@@ -99,15 +99,18 @@ def test_pe_extra_and_density_steps_overlap_at_omega_4():
 def test_pwf_extra_series_on_r2xa():
     """P_pwf's extra steps on r2xa at omega 4 fall by about half per power, and the ratio grows. In I1 over [0, 1e4]
     extra0 -> 1 moves the delta psi (B) part by -0.4008 and the Q part by -0.3491, extra1 -> 2 by -0.1996 (ratio 0.50)
-    and -0.1984 (0.57). The delta psi (B) gap falls 9.191e-5, 5.150e-5, 3.111e-5, 1.971e-5 (extra3: k = 0 and 1e4 only),
-    its steps by 0.50 and then 0.56; at k = 1e4 the Q rows' steps are -3.53e-5, -2.01e-5, -1.25e-5 (ratios 0.57, 0.62)."""
+    and -0.1984 (0.57), extra2 -> 3 by -0.1104 (0.55) and -0.1235 (0.62). The delta psi (B) gap falls 9.191e-5, 5.150e-5,
+    3.111e-5, 1.971e-5, its steps by 0.50 and then 0.56; at k = 1e4 the Q rows' steps are -3.53e-5, -2.01e-5, -1.25e-5
+    (ratios 0.57, 0.62). In every step and both parts the step's I1 is 9 724 to 9 906 times its k dT at k = 1e4, so a
+    gaps-only build (k = 0 and 1e4) gives it to about 2 %."""
     v = pg.extra_series("r2xa", 3)
     mp.mp.dps = 30
     s1, s2, s3 = (v["steps"][n] for n in (1, 2, 3))
-    assert v["dense"] == {0: True, 1: True, 2: True, 3: False}
-    for s, b, q in ((s1, "-0.40075", "-0.34905"), (s2, "-0.19955", "-0.19840")):
+    assert v["dense"] == {0: True, 1: True, 2: True, 3: True}
+    for s, b, q in ((s1, "-0.40075", "-0.34905"), (s2, "-0.19955", "-0.19840"), (s3, "-0.11038", "-0.12354")):
         assert abs(s["B"]["integral"] - mp.mpf(b)) < mp.mpf("1e-4") and abs(s["Q"]["integral"] - mp.mpf(q)) < mp.mpf("1e-4")
-    assert s3["B"]["integral"] is None
+        for key in ("B", "Q"):
+            assert mp.mpf(9700) < s[key]["integral"] / s[key]["k dT at 1e4"] < mp.mpf(9910), key
     assert abs(v["gaps"][3]["B"] - mp.mpf("1.97096e-5")) < mp.mpf("1e-9")
     assert abs(v["gaps"][3]["Q"] - mp.mpf("6.10901e-4")) < mp.mpf("1e-8")
     assert mp.mpf("0.50") < s2["B"]["gap ratio"] < mp.mpf("0.51") and mp.mpf("0.55") < s3["B"]["gap ratio"] < mp.mpf("0.57")
@@ -115,5 +118,5 @@ def test_pwf_extra_series_on_r2xa():
     assert mp.mpf("0.56") < q[1] / q[0] < mp.mpf("0.58") and mp.mpf("0.61") < q[2] / q[1] < mp.mpf("0.63")
     r = _rec("r2xa extra3")
     assert r["extra"] == 3 and r["approx"] is True and r["channels"] == {"S": 699, "Pe": 574, "De": 1562}
-    assert tuple(e["k"] for e in r["rows"]) == pg.KS_GAP
+    assert tuple(e["k"] for e in r["rows"]) == pg.KS_DENSE
     assert r["A1 direct"] == _rec("r2xa")["A1 direct"] and r["E2"] == _rec("r2xa")["E2"]

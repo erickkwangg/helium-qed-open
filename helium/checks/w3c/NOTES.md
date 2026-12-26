@@ -11567,8 +11567,8 @@ old one from git. Nothing else changed; neither file is in the import closure of
 (`he_el3p.py`, `he_el3p_rows.py`; checked by module name). Test `tests/test_w3c_2p_extra_overlap.py`; run 87's
 `tests/test_w3c_2p_pwf_low.py` now accepts a dense build of "4 r2xa extra2" (it pinned the record as gaps-only; this
 run's dense build of the same basis replaced it, with the same two rows, below). Output `he_2p_extra_overlap_output.txt`;
-records "4 r2x extra1" (dense), "4 r2xa extra2" (now dense) and "4 r2xa extra3" (gaps only) in
-`he_2p_pwf_gap_rows.json`, and the ³Pᵉ part merged
+records "4 r2x extra1" (dense), "4 r2xa extra2" (now dense) and "4 r2xa extra3" (dense, replacing this run's own
+gaps-only build of the same basis) in `he_2p_pwf_gap_rows.json`, and the ³Pᵉ part merged
 into "4 r2x extra1" in `he_2p_ver_lnk_rows.json`. Every number is an estimate on finite bases (differences of rows
 between bases, gaps of a basis's large-k limit from A₁'s direct parts); the integrals over k are of differences between
 bases, by run 85's trapezoid on the 16 dense nodes, not of rows for a value. Nothing is compared with the lead's or a
@@ -11606,26 +11606,27 @@ published value.
 - **In P_pwf the extra power does more than the density step; in P_ver less.** Alone, e is 1.13 (δψ) and 1.31 (Q) times
   d for P_pwf, but 0.82 times for ³Pᵉ. So for P_pwf the first power is the larger single basis step found so far: −1.39
   (δψ) and −0.74 (Q) on r2x.
-- **Results: P_pwf's extra steps on r2xa** (`series`; extra3 is a gaps-only build, k = 0 and 10⁴):
+- **Results: P_pwf's extra steps on r2xa** (`series`; extra3 first as a gaps-only build, k = 0 and 10⁴, then dense):
 
   | step | channels after it (³S, ³Pᵉ, ³Dᵉ) | δψ (B) gap after it | δψ (B) ΔI1 | Q ΔI1 | Q k dT at k = 10⁴ |
   |---|---|---|---|---|---|
   | (extra 0) | 502, 441, 1 270 | 9.191 × 10⁻⁵ | | | |
   | extra0 → 1 | 554, 474, 1 342 | 5.150 × 10⁻⁵ | −0.400 8 | −0.349 1 | −3.531 × 10⁻⁵ |
   | extra1 → 2 | 619, 518, 1 438 | 3.111 × 10⁻⁵ | −0.199 6 (0.50 of the step before) | −0.198 4 (0.57) | −2.008 × 10⁻⁵ (0.57) |
-  | extra2 → 3 | 699, 574, 1 562 | 1.971 × 10⁻⁵ | about −0.111 (gap step 0.56 of the one before) | about −0.124 | −1.254 × 10⁻⁵ (0.62) |
+  | extra2 → 3 | 699, 574, 1 562 | 1.971 × 10⁻⁵ | −0.110 4 (0.55; gap step 0.56) | −0.123 5 (0.62) | −1.254 × 10⁻⁵ (0.62) |
 - **The dense extra2 build equals run 87's gaps-only one** at k = 0 and 10⁴ in every stored field, and in the limits,
-  A₁'s direct parts, E2, k0 and residues (`he_2p_pwf_replace_check.py`), so it replaced that record. Check (a)
-  6.7 × 10⁻⁹⁴.
+  A₁'s direct parts, E2, k0 and residues (`he_2p_pwf_replace_check.py`), so it replaced that record; the dense extra3
+  build equals this run's gaps-only one in the same way and replaced it. Check (a) 6.7 × 10⁻⁹⁴ and 9.5 × 10⁻⁹⁴.
 - **P_pwf's extra steps about halve per power, and the ratio grows.** Together the two parts move by −0.750, then
-  −0.398 (0.53 of the step before), then about −0.235 (0.59). The δψ gap's steps fall by 0.50 and then 0.56, the Q rows'
-  steps at k = 10⁴ by 0.57 and then 0.62. So three powers move P_pwf by about −1.38 in I1 below 10⁴, and the series is
+  −0.398 (0.53 of the step before), then −0.234 (0.59). The δψ gap's steps fall by 0.50 and then 0.56, the Q rows'
+  steps at k = 10⁴ by 0.57 and then 0.62. So three powers move P_pwf by −1.38 in I1 below 10⁴, and the series is
   not yet a tight bound: at a ratio of 0.6, what is left after extra3 would be 1.5 times its step, about −0.35, and more
   if the ratio keeps growing.
-- **A gaps-only build gives a step's ΔI1 to about 1 %.** In both dense steps ΔI1 is 9 810 to 9 905 times the step's
-  k dT at k = 10⁴, for δψ and for Q alike (δψ: the rows move by their gap's change from k ≈ 10³ on, section 97; Q: a flat
-  offset from k = 500 on, section 103). The extra3 estimates above use this (9 810 for δψ, 9 880 for Q); a dense extra3
-  build would test it.
+- **A gaps-only build gives a step's ΔI1 to about 2 %.** In the three dense steps ΔI1 is 9 724 to 9 906 times the
+  step's k dT at k = 10⁴ (δψ 9 905, 9 810, 9 724; Q 9 885, 9 879, 9 851), for δψ and for Q alike (δψ: the rows move by their gap's change from k ≈ 10³ on, section 97; Q: a flat
+  offset from k = 500 on, section 103). Read with the first two steps' factors (9 810 for δψ, 9 880 for
+  Q), the gaps-only extra3 build gave −0.111 4 and −0.123 9 (sum −0.235 3); the dense build then gave −0.110 4 and
+  −0.123 5 (−0.233 9), 0.6 % less.
 - **The δψ guard shrinks with the powers.** The δψ gap × K guard (run 85) is 0.919 on r2xa, 0.515, 0.311 and 0.197 at
   extra1 to extra3. A geometric tail of the δψ steps from extra3 on at 0.56 (−0.14) lies inside it.
 - **What it means (estimates; the causes are guesses).**
@@ -11633,7 +11634,7 @@ published value.
      error, so the basis errors in these two directions are not independent. A sum of single steps on the old basis
      would overstate the error, while one further step on a basis with both may understate it (each step is much smaller
      after the other).
-  2. For P_pwf the powers are the slowest direction found so far: steps of −0.75, −0.40 and about −0.24 at ω 4, with
+  2. For P_pwf the powers are the slowest direction found so far: steps of −0.75, −0.40 and −0.23 at ω 4, with
      a ratio that grows from 0.53 to 0.59. Its δψ part keeps an independent bound, the gap × K guard (0.197 at extra3);
      its Q part has none yet, since its gap lies mostly beyond the grid.
   3. For ³Pᵉ an extra power and a density step change the rows in the same shape at every node (0.82 at ω 4, 1.0 at
@@ -11644,8 +11645,8 @@ published value.
   2. Bound what is left in the extra direction by a tail: the last step times r/(1 − r), with r the largest step ratio
      seen (0.62 so far) and, for δψ, at least the gap × K guard on the final basis.
   3. Measure further extra steps by gaps-only builds (k = 0 and 10⁴; about 0.6 of a dense build's time, run 87: 380 s against 638 s on r2xa extra1), with
-     ΔI1 ≈ 9 800 to 9 900 × k dT at 10⁴, once a dense step on the final basis has confirmed that factor there.
-- Not covered: P_pwf on r2xq extra1 (its second bottom step at extra1) and a dense extra3; extra2 for P_ver at ω 4;
+     ΔI1 ≈ 9 700 to 9 900 × k dT at 10⁴, once a dense step on the final basis has confirmed that factor there.
+- Not covered: P_pwf on r2xq extra1 (its second bottom step at extra1) and extra4; extra2 for P_ver at ω 4;
   ³Dᵉ at ω 4 (W3c3, DGX Spark, is on extra 0); P_ver below 10 at ω 4.
 - My slips: the order slip of section 0 (an unfiltered `git log` and a `tail` of the journal before the helper script);
   I ran three builds and the fast tests on 4 cores at once (load up to 10.6), which made every job about twice as slow;
@@ -11654,4 +11655,5 @@ published value.
 - Cost (side by side with each other and, until 18:21 UTC, with the fast tests): P_ver's ³Pᵉ part on r2x extra1 2 145 s
   (build 2 098 s, two workers); P_pwf on r2x extra1 dense 1 529 s (δψ 81, channels 252, Q 95, sources 237, rows 864;
   two workers), on r2xa extra2 dense 1 844 s (151, 540, 135, 280, 738; two workers) and on r2xa extra3 gaps only 894 s
-  (129, 428, 71, 141, 125; one worker); the readers 1 to 2 s.
+  (129, 428, 71, 141, 125; one worker) and dense 1 135 s (49, 202, 49, 132, 703; four workers, alone, from 18:31
+  UTC); the readers 1 to 2 s.
