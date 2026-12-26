@@ -42,6 +42,8 @@ grows.
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py check [OMEGA]
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py first OMEGA ...
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py single OMEGA ...     (response = Phi's own basis)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py pwf0 OMEGA ...   (P_pwf's delta psi part at k = 0, by
+          the even channels' solves against the length form; `pwf_k0`)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_dpsi.py steep OMEGA_PHI OMEGA_RESP LADDER DEG [WORKERS [MAX_C]]
           (response = the shared basis at OMEGA_RESP + steep functions x1 r1^a r2^b r^c e^(-alpha r1 - kappa r2), alpha
           in {3/5, 5/2}, kappa on LADDER, a + b + c <= DEG, b <= 1, c <= MAX_C (default 0); rows for the first d rungs)
@@ -414,6 +416,54 @@ def steep(omega_phi, omega_resp, ladder, deg, workers=4, depths=None, max_c=0):
     return rows
 
 
+def pwf_k0(omega_phi, ladder="r4", deg=3, max_c=1, extra=0, workers=2, prec=PREC):
+    """P_pwf's delta psi part at k = 0, 2 <delta psi|P G(0) P|Phi> / N, summed over the even channels with run 36's
+    weights and sources (he_2p_channels.source_matrix, exact; chan_for: channel bases that hold R Phi's length
+    functions), in two ways: by the channel solves, 2 sum_L W_L b_L(dpsi)^T (E S_L - H_L)^-1 b_L(Phi) / N, and by the
+    length form, 2 sum_L W_L b_L(dpsi)^T S_L^-1 l_L(Phi) / N = -2 <delta psi|R . grad Phi> / N (G(0) P Phi = -i R Phi
+    for an exact state). The two differ through Phi's error only. delta psi on the shared basis at omega_phi plus the
+    steep set, in forms (B) and (A)."""
+    import he_2p_channels as C
+    t0 = time.time()
+    st = State(omega_phi)
+    fb = phi_basis(omega_phi) + steep_set(ladder, deg, max_c=max_c)
+    raw = raw_source(fb, st, workers)
+    sh = a_shift(fb, st, workers)
+    res = {"B": solve(fb, st, raw), "A": solve(fb, st, raw, [v[1] for v in sh])}
+    chan = C.chan_for(omega_phi, STATE_SETUPS["2^3P"]["sets"], extra)
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        xa = flint.arb_mat([[flint.arb(v)] for v in pad(fb, st)])
+        N, E = res["B"]["N"], flint.arb(st.Eq)
+        ca = {k: flint.arb_mat([[v] for v in r["c"]]) for k, r in res.items()}
+        out = {k: {"solve": flint.arb(0), "length": flint.arb(0), "E2": r["E2"]} for k, r in res.items()}
+        sizes = {}
+        for L, basis in chan.items():
+            H, S = C.channel_matrices(L, basis)
+            Bv = flint.arb_mat(C.source_matrix(L, basis, fb, "vel"))
+            Bl = flint.arb_mat(C.source_matrix(L, basis, fb, "len"))
+            Ha, Sa = flint.arb_mat(H), flint.arb_mat(S)
+            y = (Sa * E - Ha).solve(Bv * xa)
+            z = Sa.solve(Bl * xa)
+            w = flint.arb(C.WEIGHTS[L].numerator) / C.WEIGHTS[L].denominator if hasattr(C.WEIGHTS[L], "numerator") \
+                else flint.arb(C.WEIGHTS[L])
+            for k in res:
+                bd = Bv * ca[k]
+                out[k]["solve"] += 2 * w * (bd.transpose() * y)[0, 0] / N
+                out[k]["length"] += 2 * w * (bd.transpose() * z)[0, 0] / N
+            sizes[L] = len(basis)
+    finally:
+        flint.ctx.prec = old
+    for k in ("B", "A"):
+        o = out[k]
+        print(f"pwf0 omega {omega_phi} ({ladder}, deg {deg}, max_c {max_c}; N {len(fb)}; channels {sizes}), form {k}: "
+              f"E' {fmt(o['E2'], 12)}  2<dpsi|PG(0)P|Phi>/N by solves {fmt(o['solve'], 14)}, by the length form "
+              f"{fmt(o['length'], 14)}, difference {fmt(o['solve'] - o['length'], 4)}  ({time.time() - t0:.0f} s)",
+              flush=True)
+    return out
+
+
 if __name__ == "__main__":
     mp.mp.dps = ea.DPS
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
@@ -427,6 +477,9 @@ if __name__ == "__main__":
     elif cmd == "single":
         for om in sys.argv[2:]:
             single(int(om))
+    elif cmd == "pwf0":
+        for om in sys.argv[2:]:
+            pwf_k0(int(om))
     elif cmd == "steep":
         a = sys.argv[2:]
         steep(int(a[0]), int(a[1]), a[2], int(a[3]), int(a[4]) if len(a) > 4 else 4,

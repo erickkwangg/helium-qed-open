@@ -8706,7 +8706,7 @@ quantities below were printed; no row value was read and nothing was integrated 
 
 ## 83. Run 69: δψ of 2³P for E_L1's P_pwf, by YPP18's form (B) and by form (A) through an exact identity; E'_A on the shared bases and on steep ladders (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_dpsi.py` (output `he_2p_dpsi_output.txt`), test `tests/test_w3c_2p_dpsi.py` (6 tests, 1 slow). This begins
+Code `he_2p_dpsi.py` (output `he_2p_dpsi_output.txt`), test `tests/test_w3c_2p_dpsi.py` (8 tests, 2 slow). This begins
 E_L1 of 2³P, the open term (run 68's note in W3c's entry). Values on finite bases are estimates; the checks compare two
 routes to the same exact quantity. Nothing here is compared with W3 or with a published value.
 
@@ -8783,7 +8783,7 @@ routes to the same exact quantity. Nothing here is compared with W3 or with a pu
 - **The plan for E_L1 of 2³P** (nothing below is done):
   1. P_pwf(k) = 2⟨δψ|P G(k) P|Φ⟩ − 2⟨(Q − ⟨Q⟩)Φ|P G(k) P|Φ⟩ over the even channels ³S, ³Pᵉ, ³Dᵉ, with weights 1/3,
      1/2, 1/4 (section 2) and the 2³S pole deflated (section 48). The channel sources of rule HE2P-E2's rows are linear
-     in the ³Pᵒ vector, so δψ's c enter term by term (to check: that code on the steep κ). The Q part needs
+     in the ³Pᵒ vector, so δψ's c enter term by term (checked after the first push, below). The Q part needs
      ⟨χ_j|P|(Q − ⟨Q⟩)Φ⟩, with 1/r₁, 1/r₂ and 1/r times Φ (for 2³S, section 33's `he_pl1_q.py`, checked by parts).
   2. P_ver(k) needs H_B and Q_B in the three even channels (new: scalar ³S functions, r₁ × r₂ F for ³Pᵉ, tensors for
      ³Dᵉ), the source ⟨χ|Q_B|PΦ⟩, and the 2³S pole, double in P_ver (section 48's finite part, with α and β from the
@@ -8793,3 +8793,24 @@ routes to the same exact quantity. Nothing here is compared with W3 or with a pu
   4. Φ's own D₁ (for 2³S the printed D₁ missed, sections 41 and 43) and the tail beyond K with the 2p electron's part
      (as section 79 did for E_L3).
   Then rule HE2P-E1, pushed before its rows.
+- **After the first push: δψ through the even channels at k = 0** (`pwf_k0`, `he_2p_dpsi.py pwf0`). Run 36's
+  identity (I1), ⟨χ|∇·F⟩ = −⟨∇χ|F⟩ with R3c's `po.b_vector` on the right, holds exactly (difference 0) on δψ's steep
+  primitives (κ 8, 512 and 32 768, against 13 ³S functions), and run 36's source matrices take the 168 steep functions
+  in 1 to 2 s per channel on small channel bases. So P_pwf's δψ part, 2⟨δψ|P G(k) P|Φ⟩, can use those sources as they
+  are. At k = 0 it has two routes: the channel solves, 2 Σ_L W_L b_L(δψ)ᵀ(ES_L − H_L)⁻¹b_L(Φ)/N, and the length form,
+  2 Σ_L W_L b_L(δψ)ᵀS_L⁻¹l_L(Φ)/N = −2⟨δψ|R·∇Φ⟩/N, on run 36's `chan_for` bases (which hold RΦ's length functions).
+  They agree for an exact state, since G(0)PΦ = −iRΦ, and on a basis state they differ through (H − E)Φ. δψ on the
+  shared basis at ω plus the ladder (r4, deg 3, c ≤ 1):
+
+  | ω | N | channels ³S, ³Pᵉ, ³Dᵉ | (B) solves | (B) length form | solves − length | (A) length form | (A) − (B), length |
+  |---|---|---|---|---|---|---|---|
+  | 2 | 188 | 48, 17, 33 | −1.298 326 345 | −1.335 349 124 | +3.70 × 10⁻² | −1.416 523 643 | −8.1 × 10⁻² |
+  | 3 | 208 | 78, 33, 67 | −1.348 242 170 | −1.349 608 261 | +1.37 × 10⁻³ | −1.320 677 003 | +2.9 × 10⁻² |
+  | 4 | 238 | 118, 57, 118 | −1.331 324 487 | −1.332 412 110 | +1.09 × 10⁻³ | −1.363 197 719 | −3.1 × 10⁻² |
+  | 5 | 280 | 170, 90, 190 | −1.338 783 827 | −1.339 098 137 | +3.14 × 10⁻⁴ | −1.327 352 094 | +1.2 × 10⁻² |
+  | 6 | 336 | 235, 134, 286 | −1.336 960 129 | −1.337 075 120 | +1.15 × 10⁻⁴ | −1.340 591 510 | −3.5 × 10⁻³ |
+
+  The routes' difference is the same in both forms to three digits and shrinks 3.5- and 2.7-fold from ω 4: the k = 0
+  guard of a later rule's P_pwf rows, as rule HE-E1's |P_L1,N(0) − P_L1(0)| < 10⁻³ was for 2³S. The forms differ more
+  in this quantity than in E'_A (3.5 × 10⁻³ at ω 6, against 1.1 × 10⁻³), alternating and shrinking about 3-fold a
+  step. Each row took 30 to 141 s with two workers. Not yet done: the Q part, P_ver and k > 0.

@@ -87,3 +87,28 @@ def test_a_form_omega2(D):
     rA = D.solve(fb, st, raw, [v[1] for v in sh])
     assert abs(float(rA["E1"].str(20, radius=False)) - (-1.965797838466726)) < 1e-12
     assert abs(float(rA["E2"].str(20, radius=False)) - (-10.61150101366238)) < 1e-12
+
+
+def test_channel_source_on_steep(D):
+    """Run 36's identity (I1), <chi|grad . F> = -<grad chi|F> (R3c's po.b_vector for the right side), exactly on the
+    steep primitives that delta psi uses (kappa 8, 512 and 32 768), so the even channels' sources take delta psi as is."""
+    from fractions import Fraction
+    import flint
+    import he_2p_channels as C
+    sets = [(Fraction(3, 5), Fraction(2)), (Fraction(5, 2), Fraction(5, 2))]
+    pick = [f for f in D.steep_set("r4", 3, max_c=1) if str(f.beta) in ("8", "512", "32768")]
+    basis = C.channel_basis("S", 2, sets)
+    B = C.source_matrix("S", basis, pick, "vel")
+    for i, g in enumerate(basis):
+        bv = C.po.b_vector(pick, [g], [flint.fmpq(1)], s_psi=-1)
+        for j in range(len(pick)):
+            assert B[i, j] + bv[j] == 0
+
+
+@pytest.mark.slow
+def test_pwf_k0_omega2(D):
+    """P_pwf's delta psi part at k = 0 on omega 2 by the channel solves and by the length form, as stored."""
+    out = D.pwf_k0(2, workers=1)
+    assert abs(float(out["B"]["solve"].str(20, radius=False)) - (-1.2983263450900)) < 1e-11
+    assert abs(float(out["B"]["length"].str(20, radius=False)) - (-1.3353491242557)) < 1e-11
+    assert abs(float(out["A"]["solve"].str(20, radius=False)) - (-1.3809220123548)) < 1e-11

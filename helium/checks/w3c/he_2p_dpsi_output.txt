@@ -62,3 +62,15 @@ AB steep omega_phi 7, omega_resp 7, ladder r4, deg 3, max_c 1: N 408, sources 20
   rungs  7: N 408  E'_B -15.8466344613318547  E'_A -15.8471552126033734  E'_A - E'_B -0.0005208  (<H_A> - <H_B> -2.901e-5; 70 s)
 AB steep omega_phi 8, omega_resp 8, ladder r4, deg 3, max_c 1: N 498, sources 109 s
   rungs  7: N 498  E'_B -15.8470186603537558  E'_A -15.8468075820674507  E'_A - E'_B 0.0002111  (<H_A> - <H_B> 1.151e-5; 84 s)
+
+# after the first push: python helium/checks/w3c/he_2p_dpsi.py pwf0 2 3 4 5 6   (P_pwf's delta psi part at k = 0 through the even channels; delta psi on the shared basis at omega + r4, deg 3, max_c 1)
+pwf0 omega 2 (r4, deg 3, max_c 1; N 188; channels {'S': 48, 'Pe': 17, 'De': 33}), form B: E' -15.8665532668  2<dpsi|PG(0)P|Phi>/N by solves -1.2983263450900, by the length form -1.3353491242557, difference 0.03702  (39 s)
+pwf0 omega 2 (r4, deg 3, max_c 1; N 188; channels {'S': 48, 'Pe': 17, 'De': 33}), form A: E' -15.8152550811  2<dpsi|PG(0)P|Phi>/N by solves -1.3809220123548, by the length form -1.4165236431362, difference 0.03560  (39 s)
+pwf0 omega 3 (r4, deg 3, max_c 1; N 208; channels {'S': 78, 'Pe': 33, 'De': 67}), form B: E' -15.8301531438  2<dpsi|PG(0)P|Phi>/N by solves -1.3482421704087, by the length form -1.3496082605184, difference 0.001366  (48 s)
+pwf0 omega 3 (r4, deg 3, max_c 1; N 208; channels {'S': 78, 'Pe': 33, 'De': 67}), form A: E' -15.8681386667  2<dpsi|PG(0)P|Phi>/N by solves -1.3193674234022, by the length form -1.3206770030711, difference 0.001310  (48 s)
+pwf0 omega 4 (r4, deg 3, max_c 1; N 238; channels {'S': 118, 'Pe': 57, 'De': 118}), form B: E' -15.8489597519  2<dpsi|PG(0)P|Phi>/N by solves -1.3313244874455, by the length form -1.3324121104886, difference 0.001088  (59 s)
+pwf0 omega 4 (r4, deg 3, max_c 1; N 238; channels {'S': 118, 'Pe': 57, 'De': 118}), form A: E' -15.8384726294  2<dpsi|PG(0)P|Phi>/N by solves -1.3621209981520, by the length form -1.3631977191942, difference 0.001077  (59 s)
+pwf0 omega 5 (r4, deg 3, max_c 1; N 280; channels {'S': 170, 'Pe': 90, 'De': 190}), form B: E' -15.8450837657  2<dpsi|PG(0)P|Phi>/N by solves -1.3387838269558, by the length form -1.3390981373418, difference 0.0003143  (93 s)
+pwf0 omega 5 (r4, deg 3, max_c 1; N 280; channels {'S': 170, 'Pe': 90, 'De': 190}), form A: E' -15.8486402884  2<dpsi|PG(0)P|Phi>/N by solves -1.3270374858650, by the length form -1.3273520943147, difference 0.0003146  (93 s)
+pwf0 omega 6 (r4, deg 3, max_c 1; N 336; channels {'S': 235, 'Pe': 134, 'De': 286}), form B: E' -15.8468402482  2<dpsi|PG(0)P|Phi>/N by solves -1.3369601294556, by the length form -1.3370751199712, difference 0.0001150  (141 s)
+pwf0 omega 6 (r4, deg 3, max_c 1; N 336; channels {'S': 235, 'Pe': 134, 'De': 286}), form A: E' -15.8457426201  2<dpsi|PG(0)P|Phi>/N by solves -1.3404765015146, by the length form -1.3405915102140, difference 0.0001150  (141 s)

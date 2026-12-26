@@ -5243,8 +5243,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The two forms differ by more than any other basis effect** at these sizes: +1.1 × 10⁻³, −5.2 × 10⁻⁴ and +2.1 × 10⁻⁴ at ω 6, 7 and 8. The gap alternates in sign and shrinks.
     - The mean of the two forms moves only −1.8 × 10⁻⁵ from ω 7 to 8. That is an observation from three sizes, not a derivation.
     - So a later rule should use ω 7 or more and count the gap between the forms in its uncertainty (a proposal, NOTES section 83).
+  - **After the first push: δψ through the three even channels at k = 0.** The existing channel code takes δψ's steep functions as they are (an exact identity holds on them). There are two routes to δψ's part of the integrand at k = 0, and they agree for the exact state. Their difference falls from 4 × 10⁻² at ω 2 to 1.2 × 10⁻⁴ at ω 6, the same in both forms. A later rule can carry it as a guard, as rule HE-E1 did for 2³S. In this quantity the two forms differ more than in E'_A (3.5 × 10⁻³ at ω 6), and that gap also shrinks about 3-fold a step.
   - NOTES section 83 also writes down the plan for the rest of E_L1 of 2³P: the photon-energy integrand's two parts in the three even channels, the 2³S double pole, the guards and the tail. Then a rule, pushed before its rows.
-  - Tests: the fast set passed (1 482 passed, 6 skipped, without the lead's test files; two shards of 13 and 16 minutes, run before the new test file existed). The new `tests/test_w3c_2p_dpsi.py` passes in full (6 tests, 1 slow; 13 s).
+  - Tests: the fast set passed (1 482 passed, 6 skipped, without the lead's test files; two shards of 13 and 16 minutes, run before the new test file existed). The new `tests/test_w3c_2p_dpsi.py` passes in full (8 tests, 2 slow, two of them added after the first push; 44 s).
   - No new claim: no value was formed.
   - My mistakes:
     - The usual order slip (commits listed before the helper script).
@@ -5252,7 +5253,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - My first SymPy form of the identity carried fourth derivatives that cancel, and it ran 6 minutes. I stopped it by its process number and checked the short form (2 s).
   - Nothing in any paper or file asked me to act outside the rules.
 - Next:
-  - E_L1 of 2³P, by section 83's plan: δψ's part of the integrand in the three even channels and the Q term; then the second part, with its 2³S double pole; then guards and rule HE2P-E1, pushed before its rows.
+  - E_L1 of 2³P, by section 83's plan: δψ's part of the integrand at k > 0 in the three even channels and the Q term; then the second part, with its 2³S double pole; then guards and rule HE2P-E1, pushed before its rows.
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
