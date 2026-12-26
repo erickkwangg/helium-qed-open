@@ -1,0 +1,160 @@
+W3c run 76: YPP18 appendix A's printed D1 on non-interacting product states (exact; NOTES.md section 91)
+
+=== Z = 1 ===
+1s: E -1/2, E4 -1/8, <1/r> 1, <1/r^2> 2, <1/r^3>_reg -4*log(2), <p^2> 1 (<phi|lap phi> -1), <|grad|^2/r^2> 2, <lap phi/r . phi> -3, d0 4, <phi|K phi> -2, <dphi_A|phi> 0, <dphi_A|K phi> -3/2
+2s: E -1/8, E4 -5/128, <1/r> 1/4, <1/r^2> 1/4, <1/r^3>_reg -3/8, <p^2> 1/4 (<phi|lap phi> -1/4), <|grad|^2/r^2> 5/16, <lap phi/r . phi> -7/16, d0 1/2, <phi|K phi> -1/4
+2p: E -1/8, E4 -7/384, <1/r> 1/4, <1/r^2> 1/12, <1/r^3>_reg 1/24, <p^2> 1/4 (<phi|lap phi> -1/4), <|grad|^2/r^2> 5/48, <lap phi/r . phi> -5/48, d0 0, <phi|K phi> 0, <dphi_A|phi> 0, <dphi_A|K phi> 5/384
+one electron 1s: (Z/r1)(E-V)^2 -4*log(2) - 7/4, -X1/2 1 + 2*log(2), -p1^2 Z/r1 p2^2 / 2 0, tensor 0, delta bracket -15/2 + 9*log(2), E4(<2/r> - 4E) -1/4, second order 3
+   p delta p: (a) total L = 0 0, (b) l1 = 0 0, no projection 1/2;  D1 (b) -11/2 + 7*log(2);  exact (rows) -11/2 + 7*log(2);  difference 0
+one electron 2p: (Z/r1)(E-V)^2 19/768, -X1/2 1/96, -p1^2 Z/r1 p2^2 / 2 0, tensor 0, delta bracket 0, E4(<2/r> - 4E) -7/768, second order -5/192
+   p delta p: (a) total L = 0 1/64, (b) l1 = 0 1/64, no projection 1/64;  D1 (b) 1/64;  exact (rows) 1/64;  difference 0
+product 1s(r1) 2p(r2), lam = 0:
+   E4(<2/r> - 4E)         -275/768   cross -19/192
+   (Z/r1)(E-V)^2          -4*log(2) - 243/256   cross 149/192
+   -X1/2                  97/96 + 2*log(2)   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -41/96   cross -41/96
+   tensor                 0   cross 0
+   delta bracket          -31/4 + 9*log(2)   cross -1/4
+   second order           571/192   cross 0
+   sum of the cross terms 0
+   second order's cross part 0
+   p delta p (a) total L = 0  41/576   cross 1/18
+   p delta p (b) l1 = 0       1/64   cross 0
+   p delta p no projection    33/64   cross 0
+   D1 (a) total L = 0  -3127/576 + 7*log(2) = -0.576789180524827   minus [D1(1s) + D1(2p)] (exact, the rows') = 1/18
+   D1 (b) l1 = 0       -351/64 + 7*log(2) = -0.632344736080383   minus [D1(1s) + D1(2p)] (exact, the rows') = 0
+   D1 no projection    -319/64 + 7*log(2) = -0.132344736080383   minus [D1(1s) + D1(2p)] (exact, the rows') = 1/2
+   free symbols left (e-e averages must drop at lam = 0): none
+product 1s(r1) 2s(r2), lam = 0:
+   E4(<2/r> - 4E)         -105/256   cross -9/64
+   (Z/r1)(E-V)^2          -4*log(2) - 275/256   cross 71/64
+   -X1/2                  41/32 + 2*log(2)   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -19/32   cross -19/32
+   tensor                 0   cross 0
+   delta bracket          -561/64 + 81*log(2)/8   cross -3/8
+   sum of the cross terms 0
+   p delta p (a) total L = 0  0   cross 0
+   p delta p (b) l1 = 0       0   cross 0
+   p delta p no projection    9/16   cross 0
+   free symbols left (e-e averages must drop at lam = 0): none
+product 2s(r1) 2p(r2), lam = 0:
+   E4(<2/r> - 4E)         -11/192   cross -11/384
+   (Z/r1)(E-V)^2          -9/32   cross 49/384
+   -X1/2                  7/24   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -13/192   cross -13/192
+   tensor                 0   cross 0
+   delta bracket          -59/64 + 9*log(2)/8   cross -1/32
+   sum of the cross terms 0
+   p delta p (a) total L = 0  13/576   cross 1/144
+   p delta p (b) l1 = 0       1/64   cross 0
+   p delta p no projection    5/64   cross 0
+   free symbols left (e-e averages must drop at lam = 0): none
+control on 1s(r1) 2p(r2): with g2_r1m2 set to zero the cross terms sum to -7/48
+control on 1s(r1) 2p(r2): with lap1_r1m1_lap2 set to zero the cross terms sum to 41/96
+control on 1s(r1) 2p(r2): with dp set to zero the cross terms sum to -1/8
+
+=== Z = 2 ===
+1s: E -2, E4 -2, <1/r> 2, <1/r^2> 8, <1/r^3>_reg -64*log(2), <p^2> 4 (<phi|lap phi> -4), <|grad|^2/r^2> 32, <lap phi/r . phi> -24, d0 32, <phi|K phi> -16, <dphi_A|phi> 0, <dphi_A|K phi> -48
+2s: E -1/2, E4 -5/8, <1/r> 1/2, <1/r^2> 1, <1/r^3>_reg -3 - 4*log(2), <p^2> 1 (<phi|lap phi> -1), <|grad|^2/r^2> 5, <lap phi/r . phi> -7/2, d0 4, <phi|K phi> -2
+2p: E -1/2, E4 -7/24, <1/r> 1/2, <1/r^2> 1/3, <1/r^3>_reg 1/3, <p^2> 1 (<phi|lap phi> -1), <|grad|^2/r^2> 5/3, <lap phi/r . phi> -5/6, d0 0, <phi|K phi> 0, <dphi_A|phi> 0, <dphi_A|K phi> 5/12
+one electron 1s: (Z/r1)(E-V)^2 -512*log(2) - 112, -X1/2 64 + 256*log(2), -p1^2 Z/r1 p2^2 / 2 0, tensor 0, delta bracket -480 + 576*log(2), E4(<2/r> - 4E) -16, second order 192
+   p delta p: (a) total L = 0 0, (b) l1 = 0 0, no projection 32;  D1 (b) -352 + 320*log(2);  exact (rows) -352 + 320*log(2);  difference 0
+one electron 2p: (Z/r1)(E-V)^2 19/12, -X1/2 2/3, -p1^2 Z/r1 p2^2 / 2 0, tensor 0, delta bracket 0, E4(<2/r> - 4E) -7/12, second order -5/3
+   p delta p: (a) total L = 0 1, (b) l1 = 0 1, no projection 1;  D1 (b) 1;  exact (rows) 1;  difference 0
+product 1s(r1) 2p(r2), lam = 0:
+   E4(<2/r> - 4E)         -275/12   cross -19/3
+   (Z/r1)(E-V)^2          -512*log(2) - 243/4   cross 149/3
+   -X1/2                  194/3 + 256*log(2)   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -82/3   cross -82/3
+   tensor                 0   cross 0
+   delta bracket          -496 + 576*log(2)   cross -16
+   second order           571/3   cross 0
+   sum of the cross terms 0
+   second order's cross part 0
+   p delta p (a) total L = 0  41/9   cross 32/9
+   p delta p (b) l1 = 0       1   cross 0
+   p delta p no projection    33   cross 0
+   D1 (a) total L = 0  -3127/9 + 320*log(2) = -125.637346665262   minus [D1(1s) + D1(2p)] (exact, the rows') = 32/9
+   D1 (b) l1 = 0       -351 + 320*log(2) = -129.192902220818   minus [D1(1s) + D1(2p)] (exact, the rows') = 0
+   D1 no projection    -319 + 320*log(2) = -97.1929022208175   minus [D1(1s) + D1(2p)] (exact, the rows') = 32
+   free symbols left (e-e averages must drop at lam = 0): none
+product 1s(r1) 2s(r2), lam = 0:
+   E4(<2/r> - 4E)         -105/4   cross -9
+   (Z/r1)(E-V)^2          -544*log(2) - 275/4   cross 71
+   -X1/2                  82 + 272*log(2)   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -38   cross -38
+   tensor                 0   cross 0
+   delta bracket          -561 + 648*log(2)   cross -24
+   sum of the cross terms 0
+   p delta p (a) total L = 0  0   cross 0
+   p delta p (b) l1 = 0       0   cross 0
+   p delta p no projection    36   cross 0
+   free symbols left (e-e averages must drop at lam = 0): none
+product 2s(r1) 2p(r2), lam = 0:
+   E4(<2/r> - 4E)         -11/3   cross -11/6
+   (Z/r1)(E-V)^2          -32*log(2) - 18   cross 49/6
+   -X1/2                  16*log(2) + 56/3   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -13/3   cross -13/3
+   tensor                 0   cross 0
+   delta bracket          -59 + 72*log(2)   cross -2
+   sum of the cross terms 0
+   p delta p (a) total L = 0  13/9   cross 4/9
+   p delta p (b) l1 = 0       1   cross 0
+   p delta p no projection    5   cross 0
+   free symbols left (e-e averages must drop at lam = 0): none
+control on 1s(r1) 2p(r2): with g2_r1m2 set to zero the cross terms sum to -28/3
+control on 1s(r1) 2p(r2): with lap1_r1m1_lap2 set to zero the cross terms sum to 82/3
+control on 1s(r1) 2p(r2): with dp set to zero the cross terms sum to -8
+
+=== Z = 3 ===
+1s: E -9/2, E4 -81/8, <1/r> 3, <1/r^2> 18, <1/r^3>_reg -108*log(3) - 108*log(2), <p^2> 9 (<phi|lap phi> -9), <|grad|^2/r^2> 162, <lap phi/r . phi> -81, d0 108, <phi|K phi> -54, <dphi_A|phi> 0, <dphi_A|K phi> -729/2
+2s: E -9/8, E4 -405/128, <1/r> 3/4, <1/r^2> 9/4, <1/r^3>_reg -27*log(3)/2 - 81/8, <p^2> 9/4 (<phi|lap phi> -9/4), <|grad|^2/r^2> 405/16, <lap phi/r . phi> -189/16, d0 27/2, <phi|K phi> -27/4
+2p: E -9/8, E4 -189/128, <1/r> 3/4, <1/r^2> 3/4, <1/r^3>_reg 9/8, <p^2> 9/4 (<phi|lap phi> -9/4), <|grad|^2/r^2> 135/16, <lap phi/r . phi> -45/16, d0 0, <phi|K phi> 0, <dphi_A|phi> 0, <dphi_A|K phi> 405/128
+one electron 1s: (Z/r1)(E-V)^2 -2916*log(3) - 2916*log(2) - 5103/4, -X1/2 729 + 1458*log(2) + 1458*log(3), -p1^2 Z/r1 p2^2 / 2 0, tensor 0, delta bracket -10935/2 + 6561*log(2), E4(<2/r> - 4E) -729/4, second order 2187
+   p delta p: (a) total L = 0 0, (b) l1 = 0 0, no projection 729/2;  D1 (b) -8019/2 - 1458*log(3) + 5103*log(2);  exact (rows) -8019/2 - 1458*log(3) + 5103*log(2);  difference 0
+one electron 2p: (Z/r1)(E-V)^2 4617/256, -X1/2 243/32, -p1^2 Z/r1 p2^2 / 2 0, tensor 0, delta bracket 0, E4(<2/r> - 4E) -1701/256, second order -1215/64
+   p delta p: (a) total L = 0 729/64, (b) l1 = 0 729/64, no projection 729/64;  D1 (b) 729/64;  exact (rows) 729/64;  difference 0
+product 1s(r1) 2p(r2), lam = 0:
+   E4(<2/r> - 4E)         -66825/256   cross -4617/64
+   (Z/r1)(E-V)^2          -2916*log(3) - 2916*log(2) - 177147/256   cross 36207/64
+   -X1/2                  23571/32 + 1458*log(2) + 1458*log(3)   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -9963/32   cross -9963/32
+   tensor                 0   cross 0
+   delta bracket          -22599/4 + 6561*log(2)   cross -729/4
+   second order           138753/64   cross 0
+   sum of the cross terms 0
+   second order's cross part 0
+   p delta p (a) total L = 0  3321/64   cross 81/2
+   p delta p (b) l1 = 0       729/64   cross 0
+   p delta p no projection    24057/64   cross 0
+   D1 (a) total L = 0  -253287/64 - 1458*log(3) + 5103*log(2) = -2022.25602948070   minus [D1(1s) + D1(2p)] (exact, the rows') = 81/2
+   D1 (b) l1 = 0       -255879/64 - 1458*log(3) + 5103*log(2) = -2062.75602948070   minus [D1(1s) + D1(2p)] (exact, the rows') = 0
+   D1 no projection    -232551/64 - 1458*log(3) + 5103*log(2) = -1698.25602948070   minus [D1(1s) + D1(2p)] (exact, the rows') = 729/2
+   free symbols left (e-e averages must drop at lam = 0): none
+product 1s(r1) 2s(r2), lam = 0:
+   E4(<2/r> - 4E)         -76545/256   cross -6561/64
+   (Z/r1)(E-V)^2          -6561*log(3)/2 - 2916*log(2) - 200475/256   cross 51759/64
+   -X1/2                  29889/32 + 1458*log(2) + 6561*log(3)/4   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -13851/32   cross -13851/32
+   tensor                 0   cross 0
+   delta bracket          -408969/64 + 59049*log(2)/8   cross -2187/8
+   sum of the cross terms 0
+   p delta p (a) total L = 0  0   cross 0
+   p delta p (b) l1 = 0       0   cross 0
+   p delta p no projection    6561/16   cross 0
+   free symbols left (e-e averages must drop at lam = 0): none
+product 2s(r1) 2p(r2), lam = 0:
+   E4(<2/r> - 4E)         -2673/64   cross -2673/128
+   (Z/r1)(E-V)^2          -729*log(3)/2 - 6561/32   cross 11907/128
+   -X1/2                  729*log(3)/4 + 1701/8   cross 0
+   -p1^2 Z/r1 p2^2 / 2    -3159/64   cross -3159/64
+   tensor                 0   cross 0
+   delta bracket          -43011/64 + 6561*log(2)/8   cross -729/32
+   sum of the cross terms 0
+   p delta p (a) total L = 0  1053/64   cross 81/16
+   p delta p (b) l1 = 0       729/64   cross 0
+   p delta p no projection    3645/64   cross 0
+   free symbols left (e-e averages must drop at lam = 0): none
+control on 1s(r1) 2p(r2): with g2_r1m2 set to zero the cross terms sum to -1701/16
+control on 1s(r1) 2p(r2): with lap1_r1m1_lap2 set to zero the cross terms sum to 9963/32
+control on 1s(r1) 2p(r2): with dp set to zero the cross terms sum to -729/8

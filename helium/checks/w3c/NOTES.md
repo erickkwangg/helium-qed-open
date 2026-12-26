@@ -2484,6 +2484,46 @@ the lead's was seen. So it continued E_L1 of 2³P by section 83's plan, item 4 (
 part), on one electron, and with it section 12's open test of the p δ p term's coefficient (section 90). Its transcript
 holds no number of the lead's, so later runs may read it.
 
+### Run 76 (2026-12-26, start 05:56 UTC): the slip of runs 5 to 75, nothing of the lead's seen
+
+Run 76 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 75 (an unfiltered `git log`).
+   It printed only W3c's own record: the two commits of W3c's run 75, the log lines of runs 74 and 75 and run 74's last
+   commit (the session's start-up context listed the same five), and a clean status.
+2. The repository's top-level names; the line counts of the journal, the task list and `CLAIMS.md`, and
+   the journal's last 8 headings (all W3c's, runs 68 to 75); then W3c's run 70 to 75 entries (lines 5262 to 5423, the
+   file's end), by line range, not by `tail`.
+3. The names in `tools/`, `helium/`, `helium/checks/` and the first 100 in this folder; this folder's file count, this
+   file's line count and all its `## ` and `### ` headings (in two parts); lines 1 to 62 (run 1's record) and 2408 to
+   2486 (runs 74 and 75); the rest of this folder's names and `print_entry.py` (the whole file, 28 lines).
+
+Then `print_entry.py W3c` (saved to a file; its line lengths, each line's first 400 characters, lines 5 to 7 in full, the
+status line's first 5 000 characters and the notes line's last 7 000 were shown); from there on the rule was kept. Also
+seen, all allowed: sections 12, 41 and 90 of this file; W3c's own code (`he_d1.py` lines 1 to 145 and 221 to 293,
+`hyd_2p_pl1_tail.py` lines 1 to 280, `hyd_2p_tail.py`'s names, `tests/test_w3c_hyd_2p_pl1_tail.py` lines 1 to 30 and
+its test names, `he_2p_d2.py` lines 1 to 182 and a `grep` of its output (lines 2 to 31 and its X₁ lines), the first 12
+lines and the names of `he_2p_d3_own.py`, `he_2p_dpsi.py` and `he_2p_own_d.py`, `he_2p_own_d.py`'s `vlap`, `breit`,
+`vdot`, `tdot` and `_q`, `he_2p_dpsi.py`'s `first` and a `grep` of its output for ⟨H_A⟩ (lines 2 and 55 to 64),
+`he_2p_b2.py`'s `at_nucleus` (its first 13 lines)); `tools/test_shards.py` lines 1 to 45; `nproc`, `free`, `date`,
+`pgrep` and `ps` of this run's own jobs (one stopped by its own process id: the first full run of `he_2p_d1.py`, whose
+header line was out of date; it was run again); and this run's own outputs in `/tmp` and this folder. The fast tests ran
+in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file
+counts, 150 and 151, their count of `test_w3_`, 0, and pytest's progress dots and summary lines were printed). Near the
+end: `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and
+`role` lines printed), W3c's entry edited by a script that changes only that entry and prints line numbers, then shown
+again by `print_entry.py` (line lengths, the start of its status line and the end of its notes line, to check this run's
+edits), `git status --short` and `git diff --stat` (this run's own files only), and `git pull --rebase` and `git push`,
+with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 76.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 75: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 90's D₁ bullet: appendix A's printed D₁ on non-interacting
+product states (section 12's proviso and readings), and its first-order terms and p δ p term on the shared 2³P states
+(section 91). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -9671,3 +9711,76 @@ an estimate (finite basis; FLINT ball arithmetic at 400 bits, radii below 10⁻�
   model's 1s and 2s (k ≤ 1.5 at Z = 2, far below the window).
 - Cost: 419 s for the output (four workers; the rows of each ladder and Z about 50 to 100 s), stored in
   `hyd_2p_pl1_tail_rows/` (a rerun reads them).
+
+## 91. Run 76: appendix A's printed D₁ on non-interacting product states (its cross terms cancel; reading (b) holds for a P state); its first-order terms and its p δ p term on the shared 2³P states (blind; no value of D₁, no integral over k, no value of E_L1, no QED number)
+
+Code `he_d1_product.py` (output `he_d1_product_output.txt`; 15 s) and `he_2p_d1.py` (output `he_2p_d1_output.txt`; about
+3 minutes on one worker), tests `tests/test_w3c_d1_product.py` (16 tests, 16 s) and `tests/test_w3c_2p_d1.py` (2 tests,
+slow, 40 s). Section 90's D₁ bullet, and section 12's proviso: "(b) is the reading consistent with that limit, provided
+YPP18's other terms reduce to the one-electron ones there. That proviso is to be shown in code, not assumed." The
+product-state numbers are exact closed forms of one-electron problems (SymPy). The helium numbers are estimates on finite
+bases (double-precision finite-part quadrature), except d0, d1, dp and the p δ p term, which are exact on each basis.
+
+- **Why the product state decides (an argument, not computed).** On A(r₁)B(r₂) without e-e terms, P_L1(k) is the
+  one-electron P_L1 of A plus that of B. Every cross term of 2⟨δψ|pGp|ψ⟩ + ⟨ψ|pG(H_A − E_A)Gp|ψ⟩ carries one of
+  ⟨a|p|a⟩ = 0, ⟨δa|pa⟩ = 0 (H4 is a scalar, so δa keeps a's l), ⟨δa|a⟩ = 0 or ⟨b|(H4 − E4)b⟩ = 0, and the resolvent
+  keeps each electron's l. So the exact D₁ of 1s(r₁)2p(r₂) is D₁(1s) + D₁(2p), both met by rows: section 9's
+  Z⁶(−11/2 + 7 ln 2 − 2 ln Z) and section 90's Z⁶/64. On the antisymmetrized 1s2p determinant the same holds for D₁:
+  its Pauli-blocked 1s ↔ 2p terms change P(k) by c[1/(Δ − k) + 1/(−Δ − k)] = −2ck/(k² − Δ²), which has no 1/k² term, so
+  they move A₁ and terms beyond D₁ only; and every exchange term of the formula's scalar operators vanishes between 1s
+  and 2p (⟨1s|f(r)|2p⟩ = 0).
+- **The formula with an e-e coupling λ** (`parts_lam`; V = −Z/r₁ − Z/r₂ + λ/r, the tensor term and every r = r₁₂
+  average times λ). At λ = 1 it equals he_d1.d1_parts on random averages to 10⁻²⁵ (a test), so it is the transcription
+  rule HE-E1 used. On A(1)B(2) each (1 ↔ 2) half is taken on its own, as the same operator on B(1)A(2).
+- **One-electron reductions, exact** (Z = 1, 2, 3). The orbital data (`orbital`): E4 = −Z⁴/8, −5Z⁴/128 and −7Z⁴/384
+  for 1s, 2s and 2p (the Dirac values; 2p's spin-independent part), ⟨1/r⟩, ⟨1/r²⟩ and ⟨p²⟩ as in the textbooks,
+  appendix A's ⟨1/r³⟩_reg = −4Z³ ln 2Z on 1s and Z³/24 on 2p, ⟨δφ_A|φ⟩ = 0. With no electron 2 the terms are section 9's
+  five for 1s (he_d1.hydrogen_reading: 3Z⁶, −Z⁶/4, Z⁶(−7/4 − 4 ln 2Z), Z⁶(1 + 2 ln 2Z), Z⁶(−15/2 + 9 ln 2)) and
+  section 90's T1 to T5 for 2p (hyd_2p_pl1_tail.printed_d1_2p).
+- **The cross terms cancel.** On 1s2p, 1s2s and 2s2p at λ = 0 (Z = 1, 2, 3) the terms minus their one-electron parts
+  sum to zero exactly, and no e-e average is left (free symbols). They cancel only as a sum. On 1s2p at Z = 2:
+  E4(−4E) −19/3, (Z/r₁)(E − V)² +149/3, −½p₁²(Z/r₁)p₂² −82/3, δ bracket −16, −X₁/2 0 (X₁'s E − V − p₂²/2 is exact on
+  B), second order 0 (⟨δa_A|a⟩ = 0). Controls: with X₁'s p₂² average, the p₁²p₂² average or dp set to zero, they sum
+  to −28/3, +82/3 and −8. So section 12's proviso holds: appendix A's nuclear and one-electron terms reduce to the
+  one-electron ones on product states, in an S configuration (1s2s) and a P configuration (1s2p).
+- **The readings on 1s2p.** (b) l₁ = 0 gives D₁(1s) + D₁(2p) exactly (−351 + 320 ln 2 = −129.192 902 at Z = 2).
+  (a) total L = 0 adds Z⁶/18: the L = 0 part of n₁ᵢn₂ₘ is (δᵢₘ/3)n₁·n₂ (exact angular integrals), so (a) keeps 1/9 of
+  the 1s cusp term Z⁶/2. No projection adds Z⁶/2. So **reading (b) is the one that holds for a P state** in the
+  non-interacting limit. Reading (a) would be off by 3.56 at Z = 2, about 7 in E_L1 at K = 10⁴ (section 41's
+  1.96 ΔD₁). On 1s2s both readings drop both cusps, so 2³S cannot tell them apart (as section 41 found).
+- **Run 44's vector-state code against the closed forms.** On the 1s2p determinant, he_2p_d2.noninteracting's X₁
+  equals −(X(1s) + X(2p))/2 from `he_d1_product` to all 16 digits at Z = 1 and 2 (−2.396 711 027 787,
+  −242.112 344 890 013). Its ⟨r₁⁻³⟩_reg equals (−64 ln 2 + 1/3)/2 = −22.014 043 111 252.
+- **`he_2p_d1.py`: the first-order terms on Φ** (all but the second-order term and E4 times its factor). The
+  multiplicative averages by he_own_d.fp_integral as in he_2p_d2.x1_parts; the two Laplacians and the Breit tensor by
+  he_2p_own_d's vlap, vgrad, breit and tdot; d0, d1 and dp exact (he_2p_d2.deltas).
+  - **The p δ p term on Φ** (`pdp_on_phi`, exact). For Φ^m = r₁^m V1 + r₂^m V2, near r₁ = 0,
+    ∂₁ᵢΦ^m = δᵢₘu + x₂ₘx₂ᵢW/r₂ (l₁ = 0) + r₂^m n₁ᵢC (the cusp), with u = V1, W = −∂_r V2 and C = ∂_{r₁}V2, all at
+    (0, r₂, r₂). Reading (b) keeps the first two terms. On the determinant, (b) is Z⁶/64 and no projection
+    Z⁶/64 + Z⁶/2, exactly (Z = 1, 2, 3). On every shared state ∫r₂⁴v² (v = V2 at r₁ = 0) equals he_2p_b2.at_nucleus's
+    ∫r₂⁴g² exactly. Reading (a) on Φ is not computed.
+  - **Determinant check (λ = 0).** Every doubled term equals the exact product term to 4 × 10⁻¹⁵ at Z = 1 and 2. E4's
+    factor (2λ⟨1/r⟩ − 4E) is 5Z²/2 exactly. Every singular coefficient is zero and K/N = d0. The e-e averages and the
+    tensor term are not tested by it (they carry λ). The tensor's quadrature is run 42's (checked there by
+    cartesian_check), and ⟨r₁⁻¹r₂⁻²⟩ = ⟨r₁⁻²r₂⁻¹⟩ on every shared state (the density is symmetric).
+  - **On the shared states** (doubled terms, he_d1's convention). X₁ and the averages it shares equal run 44's
+    he_2p_d2_output.txt at every printed digit, ω 2 to 7:
+
+    | ω | (Z/r₁)(E − V)² | −X₁/2 | −½p₁²(Z/r₁)p₂² | tensor | δ bracket | sum | 2⟨1/r⟩ − 4E | p δ p (b) | no projection |
+    |---|---|---|---|---|---|---|---|---|---|
+    | 2 | −443.488 082 | 239.183 917 | −7.769 769 | −0.388 038 | −88.453 403 | −300.915 376 | 9.065 431 | 0.126 671 | 31.842 377 |
+    | 3 | −442.676 999 | 238.726 783 | −7.761 264 | −0.389 130 | −88.341 677 | −300.442 288 | 9.065 900 | 0.138 381 | 31.711 305 |
+    | 4 | −443.019 113 | 238.924 846 | −7.768 000 | −0.389 429 | −88.385 411 | −300.637 106 | 9.065 937 | 0.135 165 | 31.794 252 |
+    | 5 | −442.922 743 | 238.869 576 | −7.766 212 | −0.389 438 | −88.373 838 | −300.582 656 | 9.065 939 | 0.135 519 | 31.766 418 |
+    | 6 | −442.953 807 | 238.887 410 | −7.766 985 | −0.389 455 | −88.377 553 | −300.600 389 | 9.065 939 | 0.135 589 | 31.776 831 |
+    | 7 | −442.943 019 | 238.881 223 | −7.766 704 | −0.389 453 | −88.376 292 | −300.594 246 | 9.065 939 | 0.135 438 | 31.772 687 |
+
+    The sum's steps alternate and shrink about 3-fold a step (+0.47, −0.19, +0.054, −0.018, +0.006), mostly from
+    ⟨r₁⁻³⟩_reg (8 times its step) and d0, the two cusp-sensitive averages. The p δ p term under (b) stays within 0.135 2 to 0.135 6 from ω 4 on.
+    For orientation only, 2³S's parts (section 41, ω_ψ 7) were −467.07, 250.13, −3.20, 0.011 and −95.09. Nothing here is
+    compared with a published value or the lead's.
+- **What is left for 2³P's printed D₁** (next): the second-order term −2Z⟨δψ_A|(K₁ + K₂)Φ⟩/N (run 69's δψ in form (A)
+  on the ³Pᵒ response bases, with the K part of its source, as he_ea.b_entry's kk_i did for 2³S), and E4 = ⟨H_A⟩
+  (he_2p_dpsi.single). Then D₁ under (b) on the shared and steep states, and the gap between Φ's own D₁ and the printed
+  one (section 43's route) for rule HE2P-E1.
+- Cost: `he_d1_product.py` 15 s; `he_2p_d1.py` 4.8 to 90 s per ω (one worker), dominated by the finite-part quadratures.
