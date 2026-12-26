@@ -90,3 +90,21 @@ def test_stored_c2_step_of_p_ver_s():
     assert mp.mpf("0.084") < e["plain integral"] < mp.mpf("0.087") and mp.mpf("0.15") < e["ratio"] < mp.mpf("0.18")
     q = {k: r for k, _, r in e["points"]}
     assert q[500] < mp.mpf("0.08") and mp.mpf("0.18") < q[10000] < mp.mpf("0.24")
+
+
+def test_stored_cap_step_and_extra_step_on_the_c2_and_cap_basis():
+    """After the first push (run 95): with the steep pairs' c <= 2 and total degree <= omega (RAISE 1, CMAX 2; 790 and
+    842 functions in ³S) the extra step 0 -> 1 of P_ver's ³S part is about +0.0021 in I1 below 1e4, 0.025 of the plain
+    +0.0855, its ratio to the plain step small at low k and growing with k; the cap step on the c = 2 basis is about
+    +0.009 at extra 0 and -0.003 at extra1."""
+    mp.mp.dps = 30
+    v = hc2.step(4, "r2xa")
+    assert v["add"]["4 r2xa cap+1 cmax2"]["sizes"] == (502, 790)
+    assert v["add"]["4 r2xa extra1 cap+1 cmax2"]["sizes"] == (554, 842)
+    e = v["extra"]["4 r2xa extra1 cap+1 cmax2"]
+    assert e["against"] == "4 r2xa cap+1 cmax2" and mp.mpf("0.02") < e["ratio"] < mp.mpf("0.03")
+    q = {k: r for k, _, r in e["points"]}
+    assert 0 < q[1000] < mp.mpf("0.02") and q[1000] < q[10000] < q[100000] < mp.mpf("0.08")
+    _, c0, _ = hc2.pair("4 r2xa cap+1 cmax2", "4 r2xa cap+0 cmax2")
+    _, c1, _ = hc2.pair("4 r2xa extra1 cap+1 cmax2", "4 r2xa extra1 cap+0 cmax2")
+    assert mp.mpf("0.008") < c0 < mp.mpf("0.010") and mp.mpf("-0.004") < c1 < mp.mpf("-0.002")

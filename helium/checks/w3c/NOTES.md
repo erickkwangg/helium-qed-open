@@ -12530,3 +12530,21 @@ published value.
   at extra 0 (the channel 1 318 s on two workers) and 1 711 s at extra1 (1 473 s); P_pwf's ³S bases after one δψ
   (97 s per process): cap1 292 s, steepc2+cap1:2 445 s (dense 603 s), extra1+steepc2+cap1:2 466 s; peak memory use
   about 7.6 GB, swap unused (a 6 GB swap file on the runner, removed at the end); the readers under 2 s.
+- **After the first push: a second cap step, and the extra steps on the c = 2 and cap basis in I1** (³S only; records
+  "S 4 r2xa steepc2+cap2:2", "S 4 r2xa extra1+steepc2+cap2:2" and "Sd 4 r2xa extra1+steepc2+cap1:2"; reader `pair`,
+  a seventh test in `tests/test_w3c_2p_pwf_s.py`). A second cap step (total degree ≤ ω + 1 = 5 with a ≤ 1 and c ≤ 2;
+  192 more functions, 982 in ³S) moves k dT at 10⁴ by −8.3 × 10⁻⁹ (δψ (B)) and −8.6 × 10⁻⁸ (Q), 0.11 % and 0.65 % of
+  the first: the cap direction has converged at degree ω. On the c = 2 and cap basis the extra step 0 → 1 is
+  −2.7 × 10⁻⁴ (δψ (B)) and −5.6 × 10⁻⁴ (Q) in I1 below 10⁴ by the dense trapezoid, 0.07 % and 0.17 % of the plain
+  −0.381 and −0.337 and 1.0 % and 2.1 % of the step on the c = 2 basis (−0.0275 and −0.0269); on the second-cap
+  basis it is −2.4 × 10⁻⁸ and −3.8 × 10⁻⁸ in k dT at 10⁴. So ³S's part of P_pwf below 10⁴ is converged in Φ's powers
+  to about 10⁻³ in I1 once the steep pairs have c ≤ 2 and degree ω (cost: δψ 71 to 77 s per process; the three
+  bases 19 to 22 minutes each at niceness 5 beside the P_ver builds).
+- **After the first push: P_ver's ³S part with c ≤ 2 and the cap** (`he_2p_ver_c2.py build r2xa 4 2 [extra1] raise=1
+  cmax=2`, 790 and 842 functions; records "4 r2xa cap+1 cmax2" and "4 r2xa extra1 cap+1 cmax2"; reader `pair`; a
+  fourth test in `tests/test_w3c_2p_ver_c2.py`). The cap step on the c = 2 basis is +0.0089 in I1 below 10⁴ at extra 0
+  and −0.0031 at extra1 (change of Y_S −2.6 × 10⁻⁶ at k = 100, +2.0 × 10⁻⁶ at 10⁴, +5.1 × 10⁻⁶ at 10⁵); both kinds
+  together move P_ver's ³S part by +0.1593 from the plain basis. On the c = 2 and cap basis the extra step 0 → 1 is
+  +0.00212, 0.025 of the plain +0.0855 (0.011 to 0.014 of it per node from k = 300 to 10³, 0.033 at 10⁴, 0.062 at
+  10⁵). So P_ver's ³S extra steps below 10⁴ were the same two missing kinds; what is left grows with k, a high-k
+  part. Cost: 1 700 s and 1 834 s (the channel 1 503 s and 1 615 s on two workers), side by side.

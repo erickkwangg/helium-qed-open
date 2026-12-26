@@ -176,3 +176,23 @@ def test_degree_cap_in_s_alone_and_on_the_c2_basis():
     for p, lo, hi in (("B", "0.87", "0.92"), ("Q", "0.94", "0.99")):
         assert mp.mpf(lo) < c2["rows"]["10000"][p] / plain["rows"]["10000"][p] < mp.mpf(hi), p
     assert mp.mpf("-0.075") < c2["I1"]["B"] < mp.mpf("-0.065") and mp.mpf("-0.125") < c2["I1"]["Q"] < mp.mpf("-0.115")
+
+
+def test_extra_steps_vanish_on_the_c2_and_cap_basis():
+    """Run 95: on the ³S basis with both the steep pairs' c <= 2 and total degree <= omega (steepc2+cap1:2), one more
+    power on Phi's sets moves k dT at 1e4 by under 0.3 % of the plain extra step (-2.5e-8 (δψ (B)) and -6.6e-8 (Q)),
+    and Delta I1 below 1e4 by about -3e-4 and -6e-4 (dense trapezoid; plain -0.381 and -0.337); a second cap step
+    (total degree <= omega + 1, steepc2+cap2:2) adds under 1 % of the first."""
+    mp.mp.dps = 30
+    s = hs.pairs("r2xa", [("extra1+steepc2+cap1:2", "steepc2+cap1:2"), ("extra1", "base"),
+                          ("steepc2+cap2:2", "steepc2+cap1:2"), ("steepc2+cap1:2", "steepc2")])
+    e, plain = s[("extra1+steepc2+cap1:2", "steepc2+cap1:2")], s[("extra1", "base")]
+    assert e["added"] == 52
+    for p in ("B", "Q"):
+        assert 0 < e["rows"]["10000"][p] / plain["rows"]["10000"][p] < mp.mpf("0.003"), p
+        assert 0 < e["I1"][p] / plain["I1"][p] < mp.mpf("0.002"), p
+    assert mp.mpf("-3e-4") < e["I1"]["B"] < mp.mpf("-2.4e-4") and mp.mpf("-6e-4") < e["I1"]["Q"] < mp.mpf("-5.2e-4")
+    c2, c1 = s[("steepc2+cap2:2", "steepc2+cap1:2")], s[("steepc2+cap1:2", "steepc2")]
+    assert c2["added"] == 192
+    for p in ("B", "Q"):
+        assert 0 < c2["rows"]["10000"][p] / c1["rows"]["10000"][p] < mp.mpf("0.01"), p

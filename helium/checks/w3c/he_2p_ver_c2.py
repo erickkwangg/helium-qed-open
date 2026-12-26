@@ -26,6 +26,7 @@ basis against the plain extra step (he_2p_ver_pe.extra_step's records).
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_c2.py build LADDER OMEGA WORKERS [extraN] [raise=R] [amax=A] [cmax=C]
       python helium/checks/w3c/he_2p_ver_c2.py sizes LADDER OMEGA [extraN] [raise=R] [amax=A] [cmax=C]
       python helium/checks/w3c/he_2p_ver_c2.py step [OMEGA [LADDER]]           (default 4 r2xa)
+      python helium/checks/w3c/he_2p_ver_c2.py pair "KEY A" "KEY B" [...]     (record A against record B)
 """
 import json
 import os
@@ -172,7 +173,32 @@ def print_step(omega=4, ladder="r2xa"):
                           for k, y, q in d["points"]), flush=True)
 
 
+def pair(a, b, kmax=10000):
+    """Run 95, after the first push: record a against record b (keys of OUT, or of he_2p_ver_lnk_rows.json where OUT has
+    no such key), at the same Phi (asserted): (points (k, change of Y_S) at k >= 10, trapezoid over [0, kmax], sizes)."""
+    mp.mp.dps = 30
+    mine = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    plain = json.load(open(vl.OUT))
+    ra, rb = (mine[x] if x in mine else plain[x] for x in (a, b))
+    assert ra["E"] == rb["E"] and ra["<P^2>"] == rb["<P^2>"] and ra["<H_B>"] == rb["<H_B>"], (a, b)
+    pts, i = _diff(ra, rb, "S", kmax)
+    return [(k, y) for k, y in pts if k >= 10], i, (rb["sizes"]["S"], ra["sizes"]["S"])
+
+
+def print_pairs(wanted):
+    print("W3c run 95: P_ver's ³S part of 2³P: chosen pairs of stored records, A against B; Y_S = k [p_S - c_S] with each "
+          "record's own c_S; trapezoid over [0, 1e4] on the stored nodes (NOTES.md section 111). Estimates on finite "
+          "bases.", flush=True)
+    for a, b in wanted:
+        pts, i, sz = pair(a, b)
+        print(f"  {a} against {b} (³S {sz[0]} -> {sz[1]}): over [0, 1e4] {mp.nstr(i, 5)}; change of Y_S at k = "
+              + "; ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)}" for k, y in pts), flush=True)
+
+
 def main(argv):
+    if argv and argv[0] == "pair":
+        print_pairs(list(zip(argv[1::2], argv[2::2])))
+        return
     if argv and argv[0] == "build":
         build(argv[1], int(argv[2]), int(argv[3]), argv[4:])
         return
