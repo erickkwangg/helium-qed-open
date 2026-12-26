@@ -5464,3 +5464,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 08:22 UTC — W3c Blind check of W3 (run 78)
+- Did: Run 78 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2038b75), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end by its heading list and line ranges (W3c's runs 72 to 77 only). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 77's finding.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand needs δψ, the first-order change of the 2³P state. Run 77 found that the basis for δψ cannot follow δψ right at the nucleus, where the 2p electron is. Extra "steep" functions on that electron fixed it. They moved one term (T2) of the published formula for the large-photon-energy constant D₁ by about −0.01.
+  - New `he_2p_pwf_ps.py` recomputes the part of the integrand that contains δψ, with and without those functions, at photon energies k from 0 to 10⁵ and basis sizes ω 4 to 6, each time on one shared basis of intermediate states (one sparse kind and two dense kinds). New `he_2p_pwf_ps_fit.py` fits the difference at large k.
+- Found:
+  - **The checks hold.** An exact identity ties the new matrix elements to another code, to 5 × 10⁻⁴². Without the new functions the rows equal run 70's stored rows at all 20 digits. A pole check holds to 10⁻⁶².
+  - **Small effect at low and middle photon energies.** The new functions change the integrand at k = 0 by 4 × 10⁻⁶ or less. They change its large-k limit A₁ by −5.1 × 10⁻⁴, −1.6 × 10⁻⁴ and +4.9 × 10⁻⁵ at basis sizes ω 4, 5 and 6. These changes shrink 3-fold a size step and change sign, like ordinary basis-size corrections.
+  - **A larger effect in the 1/k term.** On denser bases of intermediate states the integrand's 1/k coefficient (the rows' own D) moves by about −0.023, −0.018 and −0.016 at ω 4, 5 and 6. The fit is steady across five photon-energy windows, and two different dense bases agree to 10⁻⁴. The sparse basis used before cannot show this term. That is twice T2's change (−0.011, −0.009 and −0.008), and it falls about as fast with ω. The steepest of the new functions add only 3 % or less to it.
+  - **What it means.** The published formula assumes the exact δψ; on a finite basis the rows and the formula can move differently. So the gap between them, which a rule must bound (as run 32 did for 2³S), also depends on δψ's basis: by about 0.01 here (0.008 at ω 6), or about 0.03 in E_L1. A rule for 2³P should use one δψ, with the new functions, everywhere (a proposal).
+  - Tests: the fast set passed (1 536 passed, 6 skipped, without the lead's test files; two shards of 8 and 6.5 minutes, run before the new test file existed). The new `tests/test_w3c_2p_pwf_ps.py` passes in full (4 tests, 1 slow; 65 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). My first form of the exact identity left out one term (−6⟨F|Φ⟩, from moving a derivative); I caught it before the first check ran. One 120 s wait outran the tool's two-minute limit and moved to the background (no effect on results). My notes' first draft had three wrong numbers, fixed before the commit; after the first push its test count (3, now 4) and one sentence (that δψ's part of the integrand did not need the new functions, which holds only up to k ≈ 100) were wrong, and the next commit says so. In the same way, my first note of how closely one fitted constant matched a stored one (0.5 %) was too tight (0.8 %, and 1.8 % at ω 6), and my first ω 4 value came from a different fit window than ω 5's; the commit after that fixed both and says so.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: the gap between the state's own D₁ and the published one, by run 32's route on dense bases, with δψ including the new functions (P_ver's ³Dᵉ channel on a dense steep basis needs a faster method or the DGX Spark); then P_ver's rows on rule-sized bases and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
