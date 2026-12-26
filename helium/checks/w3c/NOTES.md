@@ -2787,7 +2787,8 @@ this folder for `channel_data`, `channels=` and `he_2p_verk`; the line number of
 the next seven lines' numbers, lengths and first 40 characters; `tools/test_shards.py` lines 1 to 45; `nproc`, `free`,
 `uptime`, `ps` and `date`; and this run's own outputs in `/tmp` and this folder. At the end: W3c's entry and run 82's
 journal entry edited by scripts that print only line numbers and lengths or the edited entry, `git status --short`,
-`git log` of this folder, `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its
+`git diff --stat` (of the working tree, of `helium/TASKS.md` and of the journal; added after the push, which this record
+missed until then, with `git check-ignore` for `.agent/`), `git log` of this folder, `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its
 `run`, `task` and `role` lines printed), and `git pull --rebase` and `git push` with their output in files in `/tmp` of
 which only the exit codes and byte counts were printed. The fast tests ran in one process on the
 308 test files other than `tests/test_w3_*.py` (only the file counts, 308 of 342, the count of `test_w3_` in the list,
