@@ -1,0 +1,77 @@
+--- run 85: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows 4 r2xxa 2 (started 14:34:42 UTC)
+W3c run 82: P_ver's ³Pᵉ part of 2³P alone on the dense k grid, Phi(omega 4), channel ladder r2xxa (he_2p_verk's matrices; NOTES.md section 98). Estimates on finite bases.
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 8 s)
+  k       0: Pe 0.067135044251831
+  k       1: Pe 0.20165464235855
+  k      10: Pe 0.57052935887852
+  k     100: Pe 0.69177677718575
+  k     200: Pe 0.69757740994558
+  k     300: Pe 0.69921860134163
+  k     500: Pe 0.70034901457417
+  k    1000: Pe 0.70103292646614
+  k    2000: Pe 0.70129147096926
+  k    3000: Pe 0.70135866002426
+  k    5000: Pe 0.70140267923172
+  k   10000: Pe 0.70142799977554
+  k   20000: Pe 0.70143714912748
+  k   30000: Pe 0.70143946047403
+  k   50000: Pe 0.70144095002206
+  k  100000: Pe 0.70144179279979
+{'omega': 4, 'ladder': 'r2xxa', 'sizes': {'Pe': 537}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'Pe': 1548, 'all': 1562}, 'c_L': {'Pe': '0.70144225832355179572'}, 'a_L': {'Pe': '-1.1240906023091076885e-7'}, 'seconds': 1589}
+exit 0 at 15:01:12 UTC
+--- run 85: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows 4 r2xxa 2 approx (started 15:01:12 UTC)
+W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega 4), channel ladder r2xxa (he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases. Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101).
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 4 s)
+  k       0: S smooth -0.23505405675441, S -0.43980738427619
+  k       1: S smooth 0.067241749475398, S 0.018259277854563
+  k      10: S smooth 0.18224680534875, S 0.17774681631417
+  k     100: S smooth 0.21914806566513, S 0.21870179541513
+  k     200: S smooth 0.2208594580305, S 0.2206364258405
+  k     300: S smooth 0.22133220715183, S 0.22118354188971
+  k     500: S smooth 0.22164952031078, S 0.22156033212634
+  k    1000: S smooth 0.22183287381042, S 0.2217882838324
+  k    2000: S smooth 0.22189675429856, S 0.22187446033799
+  k    3000: S smooth 0.22191171883063, S 0.22189685641879
+  k    5000: S smooth 0.22192044724533, S 0.22191152990792
+  k   10000: S smooth 0.22192442943541, S 0.22191997080784
+  k   20000: S smooth 0.22192525038042, S 0.22192302107692
+  k   30000: S smooth 0.22192527790368, S 0.22192379170363
+  k   50000: S smooth 0.22192518008448, S 0.22192428836555
+  k  100000: S smooth 0.22192501525992, S 0.22192456940086
+{'omega': 4, 'ladder': 'r2xxa', 'sizes': {'S': 598}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'S': 353, 'all': 376}, 'k0': '0.042065728891347294073', 'alpha W_S/N': '-0.04458586436855553', 'beta W_S/N': '-0.002237853126829907', 'c_L': {'S': '0.22192472465655186753'}, 'a_L': {'S': '-1.4515123084790527016e-5'}, 'seconds': 424}
+exit 0 at 15:08:16 UTC
+
+--- run 85: python helium/checks/w3c/he_2p_ver_pe.py top 4 Pe
+W3c run 85: P_ver's Pe part at omega 4: the top step 40 960 -> 655 360 on the sparse bottom (r2x -> r2xx) and on the dense bottom (r2xa -> r2xxa) (Pe sizes {'r2x': 369, 'r2xx': 465, 'r2xa': 441, 'r2xxa': 537}); Y_L = k [p_L - c_L] with each ladder's own c_L (NOTES.md section 101). Estimates.
+  k    10.0: r2xx - r2x    8.542e-8, r2xxa - r2xa    1.611e-9, ratio 0.01886
+  k   100.0: r2xx - r2x     4.35e-7, r2xxa - r2xa    4.924e-9, ratio 0.01132
+  k   200.0: r2xx - r2x    4.054e-7, r2xxa - r2xa    3.656e-9, ratio 0.009018
+  k   300.0: r2xx - r2x    3.877e-7, r2xxa - r2xa    3.098e-9, ratio 0.007991
+  k   500.0: r2xx - r2x    3.707e-7, r2xxa - r2xa     2.55e-9, ratio 0.006879
+  k  1000.0: r2xx - r2x      3.5e-7, r2xxa - r2xa    1.985e-9, ratio 0.005673
+  k  2000.0: r2xx - r2x    3.332e-7, r2xxa - r2xa    1.463e-9, ratio 0.004392
+  k  3000.0: r2xx - r2x    3.208e-7, r2xxa - r2xa    1.076e-9, ratio 0.003353
+  k  5000.0: r2xx - r2x     2.99e-7, r2xxa - r2xa   3.504e-10, ratio 0.001172
+  k 10000.0: r2xx - r2x    2.533e-7, r2xxa - r2xa   -1.491e-9, ratio -0.005885
+  k 20000.0: r2xx - r2x    1.509e-7, r2xxa - r2xa   -5.519e-9, ratio -0.03658
+  k 30000.0: r2xx - r2x    5.246e-8, r2xxa - r2xa   -9.493e-9, ratio -0.1809
+  k 50000.0: r2xx - r2x   -1.594e-7, r2xxa - r2xa   -1.813e-8, ratio 0.1137
+  k 100000.0: r2xx - r2x   -7.033e-7, r2xxa - r2xa   -4.019e-8, ratio 0.05714
+  over [0, 1e4] (trapezoid on the nodes): r2xx - r2x 0.003031, r2xxa - r2xa 4.336e-6
+--- run 85: python helium/checks/w3c/he_2p_ver_pe.py top 4 S
+W3c run 85: P_ver's S part at omega 4: the top step 40 960 -> 655 360 on the sparse bottom (r2x -> r2xx) and on the dense bottom (r2xa -> r2xxa) (S sizes {'r2x': 430, 'r2xx': 526, 'r2xa': 502, 'r2xxa': 598}); Y_L = k [p_L - c_L] with each ladder's own c_L (NOTES.md section 101). Estimates.
+  k    10.0: r2xx - r2x   4.013e-10, r2xxa - r2xa    6.12e-11, ratio 0.1525
+  k   100.0: r2xx - r2x    7.668e-9, r2xxa - r2xa    1.165e-9, ratio 0.152
+  k   200.0: r2xx - r2x     6.09e-9, r2xxa - r2xa    1.219e-9, ratio 0.2002
+  k   300.0: r2xx - r2x    5.479e-9, r2xxa - r2xa    1.232e-9, ratio 0.2249
+  k   500.0: r2xx - r2x    5.207e-9, r2xxa - r2xa    1.233e-9, ratio 0.2369
+  k  1000.0: r2xx - r2x     4.89e-9, r2xxa - r2xa    1.217e-9, ratio 0.2488
+  k  2000.0: r2xx - r2x    4.416e-9, r2xxa - r2xa    1.171e-9, ratio 0.2652
+  k  3000.0: r2xx - r2x    3.981e-9, r2xxa - r2xa    1.126e-9, ratio 0.2828
+  k  5000.0: r2xx - r2x    3.379e-9, r2xxa - r2xa    1.029e-9, ratio 0.3044
+  k 10000.0: r2xx - r2x    2.581e-9, r2xxa - r2xa   7.661e-10, ratio 0.2968
+  k 20000.0: r2xx - r2x  -2.098e-10, r2xxa - r2xa    2.58e-10, ratio -1.229
+  k 30000.0: r2xx - r2x   -2.916e-9, r2xxa - r2xa  -2.344e-10, ratio 0.08039
+  k 50000.0: r2xx - r2x   -8.928e-9, r2xxa - r2xa   -1.263e-9, ratio 0.1414
+  k 100000.0: r2xx - r2x   -2.299e-8, r2xxa - r2xa   -4.056e-9, ratio 0.1765
+  over [0, 1e4] (trapezoid on the nodes): r2xx - r2x 3.634e-5, r2xxa - r2xa 1.014e-5

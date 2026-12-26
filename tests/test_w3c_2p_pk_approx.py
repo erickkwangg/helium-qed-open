@@ -151,3 +151,35 @@ def test_ver_s_part_bottom_steps():
     assert len(q) == 11 and 0.11 < min(q) and max(q) < 0.2, q
     _, i1, i2 = pe.second(2, "r2xq", "r2xa", "r2x", "S")
     assert abs(i1 - mp.mpf("19.696")) < 1e-2 and abs(i2 + mp.mpf("11.604")) < 1e-2
+
+
+def test_ver_top_step_on_the_dense_bottom():
+    """The top step 40 960 -> 655 360 of P_ver at omega 4 on the dense bottom (r2xa -> r2xxa, r2xx plus 15, 30, 60): the
+    ³Pᵉ part moves by 4.3e-6 in I1 over [0, 1e4], against 3.0e-3 on the sparse bottom (r2x -> r2xx), about 700 times
+    less, and by at most 1.9 % of the sparse bottom's step at every node from k = 10 to 3 000; the ³S part by 1.0e-5
+    against 3.6e-5. r2xxa holds 537 ³Pᵉ and 598 ³S functions (s refined approximately)."""
+    import he_2p_ver_pe as pe
+    r = json.load(open(vl.OUT))["4 r2xxa"]
+    assert r["sizes"] == {"Pe": 537, "S": 598} and r["S approx"] is True
+    tab, i_s, i_d = pe.top(4, "Pe")
+    assert abs(i_s - mp.mpf("0.0030307")) < 1e-6 and abs(i_d - mp.mpf("4.336e-6")) < 1e-8
+    assert 600 < i_s / i_d < 800
+    q = [x for k, _, _, x in tab if k <= 3000]
+    assert len(q) == 8 and 0 < min(q) and max(q) < 0.019, q
+    _, i_s, i_d = pe.top(4, "S")
+    assert abs(i_s - mp.mpf("3.634e-5")) < 1e-8 and abs(i_d - mp.mpf("1.014e-5")) < 1e-8
+
+
+def test_pwf_top_step_on_the_dense_bottom():
+    """P_pwf's top step 40 960 -> 655 360 at omega 4 on the dense bottom (r2xa -> r2xxa; 598, 537, 1 558 functions,
+    check (a) to 1e-80): the delta psi part moves by -6.2e-6 in I1 over [0, 1e4] (sparse bottom r2x -> r2xx: -1.7e-4),
+    the Q part by -0.0096 (sparse: -0.0493, 5.1 times more)."""
+    r = _pwf("r2xxa")
+    assert r["approx"] is True and r["channels"] == {"S": 598, "Pe": 537, "De": 1558}
+    (chk,) = [e["(a)"] for e in r["rows"] if "(a)" in e]
+    assert all(abs(float(v)) < 1e-80 for v in chk.values()), chk
+    top = pg.bottom()["top steps"]
+    assert abs(top["r2xxa - r2xa"]["B"]["integral"] + mp.mpf("6.2233e-6")) < 1e-8
+    assert abs(top["r2xx - r2x"]["B"]["integral"] + mp.mpf("1.71475e-4")) < 1e-8
+    assert abs(top["r2xxa - r2xa"]["Q"]["integral"] + mp.mpf("0.0096342")) < 1e-6
+    assert abs(top["r2xx - r2x"]["Q"]["integral"] + mp.mpf("0.0493192")) < 1e-6

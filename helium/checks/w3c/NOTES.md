@@ -2894,6 +2894,54 @@ nothing of the lead's was seen. So it continued E_L1 of 2³P from run 83's notes
 second density step at the bottom for P_ver's ³Pᵉ part (section 100). Its transcript holds no number of the lead's, so
 later runs may read it.
 
+### Run 85 (2026-12-26, start 14:21 UTC): the slip of runs 5 to 84 and a `tail` of the journal, nothing of the lead's seen
+
+Run 85 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 84 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits of runs 83 and 84 and the log lines of runs 83 and 84 (the session's start-up
+   context listed the same five), and the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and `tail -c 12000 JOURNAL.md`, the slip of runs 1,
+   34, 36, 39, 56, 61, 62, 73, 79 and 82 to 84: it printed the end of W3c's run 82 entry and W3c's run 83 and 84 entries
+   in full, nothing of W3's.
+3. The names in `tools/`, the folder names in `helium/` and `helium/checks/`, and the names in this folder (in two
+   parts), this file's line count and lines 1 to 140 (section 0's records of runs 1 to 4), and `print_entry.py`'s first
+   40 lines and its output's byte count.
+
+Then `print_entry.py W3c` (saved to `/tmp`; each line's number and length, lines 1, 3 and 5 to 7 in full, the status
+line's first 3 000 characters, and the notes line's first 1 500 and last 4 000 characters); from there on the rule was
+kept.
+Also seen, all allowed: this file's last 60 `## ` and `### ` headings and its last 8 `### Run` headings, the record of
+run 84, section 100 in full; W3c's own code (`he_2p_pk.py` lines 1 to 140 and its `def` lines, `he_2p_pwf_gap.py` in
+full, `he_2p_pwf.py` lines 330 to 447 and a `grep` of it for its solves, `he_2p_ver_pe.py` in full, `he_2p_ver_lnk.py`
+lines 39 to 82 and its `store`, `he_2p_verk.py` lines 69 to 80 and 125 to 150 and a `grep` of it, `he_2p_lnk_refit.py`'s
+`trapezoid`, `_rows_by_k`, `offset_pair`, `offsets` and the start of `onset_pairs`, the import lines of `he_el3p.py`
+and `he_el3p_rows.py`, and the import closures, by module name, of rule HE2P-E3's, HE2P-E2's and the 2³S rules' code in
+this folder); the lines of `he_2p_pwf_gap_bottom_output.txt` that hold run 84's r2xq failure; W3c's stored data (the
+keys, sizes and timings of `he_2p_pwf_gap_rows.json` and `he_2p_ver_lnk_rows.json`); `tests/test_w3c_2p_pwf_bottom.py`
+lines 1 to 60, the names of the W3c test files that use `he_2p_pk` or a slow mark; the count of `tests/test_*.py` files (345) and of
+those not starting with `test_w3_` (311); `nproc`, `free`, `uptime`, `ps` and `date`; and this run's own
+outputs in `/tmp` and this folder. The fast tests ran in one process on the 311 files `tests/test_*.py` other than
+`tests/test_w3_*.py` (only pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+One slip of my own, outside the blind rule: this run's ³S builds merged an "S" entry into the stored records "2 r2xq"
+and "4 r2xq", whose whole `sizes` run 84's test pinned, while the fast tests ran; so the fast run (which had collected
+the test before I fixed it) failed that test once (section 101).
+
+At the end: W3c's entry and run 85's journal entry edited by scripts that print only line numbers and lengths (of the
+W3c heading, status and notes lines), the journal's last `## ` heading and its last 300 characters before the new entry
+(W3c's own), run 85's journal entry in full, `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once
+with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull
+--rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were
+printed.
+
+**Decision for run 85.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78 and 80 to 84:
+nothing of the lead's was seen. So it continued E_L1 of 2³P from run 84's notes: P_pwf on the second bottom step, P_ver's
+³S part's bottom steps and a top step on the dense bottom (section 101). Its transcript holds no number of the lead's, so
+later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -10908,3 +10956,98 @@ for a value. Nothing is compared with the lead's or a published value.
   1 588 s, r2xa 1 794 s; r2xq stopped after about 11 minutes on two workers; the ³Pᵉ builds: r2xq at ω 2 832 s on one
   worker, r2xq at ω 4 2 453 s on three workers beside the fast tests and the P_pwf builds (2 519 s in all); `bottom` and
   `second` 1 s.
+
+## 101. Run 85: P_pwf built on the second bottom step (r2xq) by an approximate refinement of the 2³S vector; P_ver's ³S part takes its density step at the bottom too; a top step on the dense bottom (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: new `he_2p_pk_approx.py`: `refine` (he_2p_pk.Channels' two inverse-iteration steps for the ³S channel's 2³S
+vector, each by an approximate solve, `algorithm="approx"`, instead of a ball solve) and `Channels`, a subclass of
+he_2p_pk.Channels whose `__init__` repeats the original with that one solve changed. he_2p_pk.py itself is not changed,
+since rule HE2P-E3's row code (through he_2p_sub_rows.py) and rule HE2P-E2's import it. Opt-in flags, off by default:
+`he_2p_pwf.rows(approx=True)` builds with that class and makes check (a)'s plain solves approximate too;
+`he_2p_verk.channel_data(approx_s=True)` and `he_2p_ver_lnk.rows(approx_s=True)` refine s by `refine`; the words
+`approx` in `he_2p_pwf_gap.py LADDER OMEGA WORKERS dense approx` and `he_2p_ver_pe.py srows OMEGA LADDER WORKERS
+approx`. `he_2p_pwf_gap.second` reads P_pwf's two bottom steps side by side; `he_2p_ver_pe.top` the top step 40 960 →
+655 360 on the sparse and the dense bottom, on the new ladder "r2xxa" (r2xx plus 15, 30, 60). Test
+`tests/test_w3c_2p_pk_approx.py`. Outputs `he_2p_pwf_gap_r2xq_output.txt` (the r2xq build and `second`),
+`he_2p_pwf_gap_r2xxa_output.txt` (the r2xxa build and `bottom`), `he_2p_ver_pe_s_bottom_output.txt` (the ³S builds,
+`second` and `band`) and `he_2p_ver_pe_r2xxa_output.txt` (the r2xxa builds and `top`); rows "4 r2xq" and "4 r2xxa"
+in `he_2p_pwf_gap_rows.json`, and in `he_2p_ver_lnk_rows.json` the ³S part merged into "2 r2xa", "2 r2xq", "4 r2xa",
+"4 r2xq" and "4 r2xxa" and the new record "4 r2xxa". Run 84's `tests/test_w3c_2p_pwf_bottom.py` pinned the whole `sizes` of the records
+"2 r2xq" and "4 r2xq" ({"Pe": …}), which this run's ³S builds extend; it now checks their ³Pᵉ entry (what was wrong: the
+test was stricter than the records' format, which store_merged lets grow by channel). Every number is an estimate on
+finite bases (differences of rows between bases, gaps of a basis's large-k limit from A₁'s direct parts); the integrals
+over k are of differences between bases, not of rows for a value. Nothing is compared with the lead's or a published
+value.
+
+- **The approximate refinement equals the ball route where both work.** On two small bases (ω 2 with steep exponents 10
+  and 40, 64, 33 and 81 functions; ω 3 without) `he_2p_pk_approx.Channels` gives he_2p_pk.Channels' s to 1.1 × 10⁻⁸⁶
+  or better, c to 3.5 × 10⁻⁸⁷ or better and the same k0 at the working precision, and P(k) at k = 1 and 10 to 10⁻⁶⁰ or
+  better (the test's bound); `he_2p_verk.channel_data`
+  with approx_s (ω 2, ladder r4, 88 ³S functions) gives the ball route's s to 2.2 × 10⁻⁹², c to 2.7 × 10⁻⁹³ and k0 to
+  1.6 × 10⁻¹²⁰.
+- **P_pwf now builds on r2xq** (ω 4; 646, 585 and 1 702 functions; check (a) at k = 1, the deflated form against
+  approximate plain solves, to 1.3 × 10⁻⁸⁴ to 5.7 × 10⁻⁸³). Its gaps (lim kT − A₁'s direct part):
+
+  | ladder | δψ gap (B) | δψ gap (A) | Q gap |
+  |---|---|---|---|
+  | r2x (top 40 960) | 2.062 × 10⁻⁴ | 2.055 × 10⁻⁴ | 0.009 76 |
+  | r2xa (plus 15, 30, 60) | 9.191 × 10⁻⁵ | 9.119 × 10⁻⁵ | 0.002 52 |
+  | r2xq (plus 12, 18, 25, 35, 50, 70) | 8.625 × 10⁻⁵ | 8.575 × 10⁻⁵ | 0.000 601 |
+- **P_pwf's second bottom step is small at ω 4** (`he_2p_pwf_gap.second`; rows on the 16 dense nodes, trapezoid):
+
+  | part | first step r2x → r2xa, ΔI1 below 10⁴ | second step r2xa → r2xq | ratio in I1 | ratio at each node, k = 10 to 10⁵ |
+  |---|---|---|---|---|
+  | δψ (B) | −1.237 1 | −0.058 3 | 4.7 % | 3.9 % to 5.2 % |
+  | Q | −0.566 5 | −0.047 9 | 8.5 % | 3.7 % (k = 10), rising to 12.5 % (10⁵) |
+  So both parts' bottoms converge fast at ω 4, as the ³Pᵉ part's does (3.2 %, section 100). A third step of the same
+  ratio would add about 0.003 (δψ) and 0.004 (Q) below 10⁴ (a geometric guess). The δψ gap falls by only 5.7 × 10⁻⁶ in
+  the second step, so most of its remaining 8.6 × 10⁻⁵ is not a bottom effect, and section 97's gap × K guard stays
+  (about 0.86 in I1 below 10⁴). The Q part's ratio grows with k, as its √k-growing error of section 97 does.
+- **P_ver's ³S part takes its density step at the bottom too.** At ω 4, r2xa (502 ³S functions) takes 102.1 % of run
+  82's step r2x → halfx in I1 below 10⁴ (+0.075 2 against +0.073 6) and 92 % to 108 % of it at every node from k = 10 to
+  10⁵ (above 100 % from k = 2 000 on). The second step r2xa → r2xq (646; s refined approximately) adds +0.012 3, 16.4 % of
+  the first, 12 % to 19 % of it at every node from k = 300 to 10⁵ (at k = 10 to 200 both steps are below 3 × 10⁻⁶). So the
+  ³S part's bottom converges more slowly than ³Pᵉ's in ratio (16 % against 3.2 %), but its steps are 43 times smaller
+  (0.075 against 3.26) and its second step is a ninth of ³Pᵉ's (0.012 against 0.106). The pole data hardly move: k0 by
+  7 × 10⁻¹¹, α W_S/N by 7 × 10⁻⁸ relative, β W_S/N by 4 × 10⁻⁹ relative from r2x to r2xq.
+- **At ω 2 the ³S part's steps alternate**: +19.70 (r2x → r2xa; 152 → 176 functions), then −11.60 (→ r2xq, 224), and
+  r2xa overshoots r2xlo (114 % of r2x → r2xlo's +17.23; 166 % at k = 10⁵). So at ω 2 the ³S bottom is far from
+  converged; ω 2 stays a crude setting (section 99).
+- **A top step on the dense bottom (ω 4).** The ladder r2xxa is r2xa carried on to 655 360, as r2xx is r2x (r2xx plus 15,
+  30, 60; 537 ³Pᵉ functions). For P_ver's ³Pᵉ part the top step
+  40 960 → 655 360 moves the rows by +4.3 × 10⁻⁶ in I1 below 10⁴ on the dense bottom (r2xa → r2xxa), against +0.003 0 on
+  the sparse bottom (r2x → r2xx, run 81), 700 times less; at each node from k = 10 to 3 000 the change is 1.1 × 10⁻⁹ to
+  4.9 × 10⁻⁹ (0.3 % to 1.9 % of the sparse bottom's), at 10⁵ −4.0 × 10⁻⁸ (5.7 %). c_Pe moves by 1.2 × 10⁻¹¹. So, as for
+  P_pwf's Q part (section 100), most of what the top step moved on the sparse bottom was the bottom's error.
+  The ³S part (598 functions on r2xxa, s refined approximately) moves by +1.0 × 10⁻⁵ on the dense bottom against
+  +3.6 × 10⁻⁵ on the sparse one (below 4.1 × 10⁻⁹ at every node, against below 2.3 × 10⁻⁸): negligible on both.
+  For P_pwf (r2xxa: 598, 537 and 1 558 functions; check (a) to 3.1 × 10⁻⁹⁴) the δψ part moves by −6.2 × 10⁻⁶ on the
+  dense bottom against −1.7 × 10⁻⁴ on the sparse one, and the Q part by −0.009 6 against −0.049 3, 5.1 times less (at
+  k = 10⁴ and 10⁵: −1.4 × 10⁻⁶ and −4.4 × 10⁻⁶ against −7.3 × 10⁻⁶ and −2.2 × 10⁻⁵); the Q gap falls from 0.002 52 to
+  0.001 37, the δψ gap by 5.7 × 10⁻⁸. So with a dense bottom the Q part's top error below 10⁴ is 0.01, a fifth of its
+  second bottom step.
+- **What it means (estimates; the causes are guesses).**
+  1. At ω 4 every part measured so far takes its density step at the ladder's bottom (P_pwf's δψ and Q parts, P_ver's
+     ³S and ³Pᵉ parts), and a second bottom step adds only a few per cent of the first: 4.7 % (δψ), 8.5 % (Q), 3.2 %
+     (³Pᵉ) and 16 % (³S, whose steps are small). In I1 below 10⁴ the second steps are −0.058, −0.048, +0.106 and +0.012,
+     0.22 in size together; for scale, the whole u of W3c's 2³S result was 1.75 in the same integral. P_ver's ³Dᵉ part,
+     the largest share (5/9), is not measured (W3c3).
+  2. On the dense bottom the top step 40 960 → 655 360 is negligible for the ³Pᵉ part (4 × 10⁻⁶ in I1 below 10⁴),
+     the ³S part (10⁻⁵) and P_pwf's δψ part (6 × 10⁻⁶), and 0.01 for the Q part, so a top of 4 × 10⁴
+     suffices on a ladder with a dense bottom. My guess for why the top looked larger on the sparse bottom: the steep
+     functions near the bottom carry the intermediate states at all k (section 100's guess 2), so a sparse bottom leaves
+     an error that a higher top partly takes up.
+  3. The δψ part's remaining gap (8.6 × 10⁻⁵ at ω 4) does not come from the ladder's bottom; section 97 found it falling
+     with Φ's ω, so Φ's or δψ's own basis is the likelier cause (not tested here).
+- **For rule HE2P-E1 (proposals).**
+  1. The ladder r2xq (top 40 960, ratios 1.11 to 1.25 up to 80) for P_pwf and for P_ver's ³S and ³Pᵉ parts at ω 4, built
+     with the approximate refinement (`approx`); u_ladder from the step r2xa → r2xq itself (larger than a geometric
+     remainder for every ratio below 50 %), plus the top step r2xa → r2xxa.
+  2. For the ³Dᵉ part: W3c3's job on r2xa first; if its first bottom step (r2x → r2xa) is large, a job on r2xq (1 702
+     functions, about 8 worker-hours) for its second step. W3c3's entry is not changed by this run.
+  3. Keep the δψ part's gap × K guard (about 0.86 in I1 below 10⁴ on r2xq) until the gap's cause is found.
+- Cost (side by side with the fast tests and each other): P_pwf at ω 4 on r2xq 1 776 s on two workers (δψ 35, channels
+  306, Q 58, sources 221, rows 1 156); P_ver's ³S part at ω 2 on r2xa 92 s and r2xq 146 s (one worker each), at ω 4 on
+  r2xa 505 s and r2xq 785 s (two workers each); the ³Pᵉ part at ω 4 on r2xxa 1 589 s (two workers); P_pwf at ω 4 on r2xxa 906 s on two workers (δψ 36, channels 178, Q 46, sources
+  128, rows 518) and the ³S part on r2xxa 424 s (two workers); the
+  readers 1 s.
