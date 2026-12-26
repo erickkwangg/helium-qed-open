@@ -1,0 +1,24 @@
+W3c run 77: T2 on ladder r4x (steep degree 3, c <= 1), a ladder check (NOTES.md section 92). Estimates on finite bases.
+omega 5, ladder r4x: N 328 (Phi's 112 + 216 steep), sources 39 s, k 9 s, solves 35 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84893627627, T2 190.8067756728, solve residual 2.8e-178
+   form (B): <H_B> -1.967329159520, E'_B -15.84537962622, T2 190.7872587226, solve residual 2.8e-178
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.477922441 (form (B)'s E4 and T2: -127.495564627)
+   rungs (form (A); rung 9 above): 0: N 112, T2 170.859284514, E'_A -13.3570339244; 1: N 136, T2 182.804210622, E'_A -14.8483377713; 2: N 160, T2 188.505010542, E'_A -15.5609538788; 3: N 184, T2 190.2041208, E'_A -15.7735212244; 4: N 208, T2 190.652606306, E'_A -15.8296425830; 5: N 232, T2 190.767666094, E'_A -15.8440417030; 6: N 256, T2 190.796968422, E'_A -15.8477088698; 7: N 280, T2 190.804410702, E'_A -15.8486402884; 8: N 304, T2 190.80629781, E'_A -15.8488764688
+W3c run 77: T2 on ladder r4 (steep degree 5, c <= 1), a ladder check (NOTES.md section 92). Estimates on finite bases.
+omega 5, ladder r4, steep degree 5, c <= 1: N 392 (Phi's 112 + 280 steep), sources 55 s, k 12 s, solves 44 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84865228056, T2 190.8043626319, solve residual 1.0e-172
+   form (B): <H_B> -1.967329159520, E'_B -15.84509574957, T2 190.784846641, solve residual 1.0e-172
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.480335481 (form (B)'s E4 and T2: -127.497976709)
+   rungs (form (A); rung 7 above): 0: N 112, T2 170.859284514, E'_A -13.3570339244; 1: N 152, T2 182.806076347, E'_A -14.8486368012; 2: N 192, T2 188.505161597, E'_A -15.5609983790; 3: N 232, T2 190.20409575, E'_A -15.7735377920; 4: N 272, T2 190.65256225, E'_A -15.8296554393; 5: N 312, T2 190.767618853, E'_A -15.8440538781; 6: N 352, T2 190.796920507, E'_A -15.8477208955
+W3c run 77: T2 on ladder r4 (steep degree 3, c <= 0), a ladder check (NOTES.md section 92). Estimates on finite bases.
+omega 5, ladder r4, steep degree 3, c <= 0: N 210 (Phi's 112 + 98 steep), sources 34 s, k 9 s, solves 15 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84763129097, T2 190.8116421046, solve residual 2.8e-182
+   form (B): <H_B> -1.967329159520, E'_B -15.84407605579, T2 190.7921208143, solve residual 1.6e-182
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.473056009 (form (B)'s E4 and T2: -127.490702536)
+   rungs (form (A); rung 7 above): 0: N 112, T2 170.859284514, E'_A -13.3570339244; 1: N 126, T2 182.754702756, E'_A -14.8403316633; 2: N 140, T2 188.507508849, E'_A -15.5595694600; 3: N 154, T2 190.210709092, E'_A -15.7725029799; 4: N 168, T2 190.659706546, E'_A -15.8286363198; 5: N 182, T2 190.774867747, E'_A -15.8430337445; 6: N 196, T2 190.804193961, E'_A -15.8467001173
+W3c run 77: T2 on ladder r4 (steep degree 3, c <= 2), a ladder check (NOTES.md section 92). Estimates on finite bases.
+omega 5, ladder r4, steep degree 3, c <= 2: N 322 (Phi's 112 + 210 steep), sources 42 s, k 10 s, solves 29 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84868019395, T2 190.8046138251, solve residual 9.6e-169
+   form (B): <H_B> -1.967329159520, E'_B -15.84512400661, T2 190.7850958058, solve residual 5.2e-169
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.480084288 (form (B)'s E4 and T2: -127.497727544)
+   rungs (form (A); rung 7 above): 0: N 112, T2 170.859284514, E'_A -13.3570339244; 1: N 142, T2 182.986099044, E'_A -14.8715005223; 2: N 172, T2 188.56994913, E'_A -15.5691122865; 3: N 202, T2 190.218868669, E'_A -15.7753823670; 4: N 232, T2 190.655925284, E'_A -15.8300727999; 5: N 262, T2 190.768527867, E'_A -15.8441641596; 6: N 292, T2 190.797292006, E'_A -15.8477638765

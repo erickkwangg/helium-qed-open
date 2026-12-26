@@ -2524,6 +2524,53 @@ the lead's was seen. So it continued E_L1 of 2³P by section 90's D₁ bullet: a
 product states (section 12's proviso and readings), and its first-order terms and p δ p term on the shared 2³P states
 (section 91). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 77 (2026-12-26, start 06:30 UTC): the slip of runs 5 to 76, nothing of the lead's seen
+
+Run 77 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -5 && ls`, the slip of runs 5 to 76 (an unfiltered `git log`). It printed only
+   W3c's own record: run 76's two commits, its fix of section 0 and the log lines of runs 75 and 76 (the session's
+   start-up context listed the same five), and the top-level names.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`, and
+   **the journal's last 12 000 bytes by `tail -c`**, against run 73's rule (read the journal by its heading list, never by
+   `tail`). They held the end of W3c's run 74 entry and W3c's run 75 and 76 entries only: the journal's last entries
+   were all W3c's, so nothing of the lead's was shown.
+3. The first 100 names in this folder and its file count, and `find . -name print_entry.py` from the repository root (a
+   search outside this folder, against the blind rule; it printed only this folder's `print_entry.py`).
+4. `print_entry.py` itself (27 lines) and its output piped to `head -400`; the tool kept that output in a file and showed
+   its first 2 KB (the heading of W3c's entry and the start of its status line).
+
+Then `print_entry.py W3c` (saved to a file; its line count and line lengths, its first 6 000 characters, lines 3 and 5 to
+8 in full, and the notes line's first 5 000 and last 7 000 characters were shown); from there on the rule was kept, but
+for one more search outside this folder: a `grep` of `tests/test_times.json` for two W3c test names (no match printed).
+Also seen, all allowed: this file's size and its `## ` headings (the last 60 and the first 45), lines 7 to 30 (each cut
+at 600 characters) and 2486 to 2526 of section 0, and sections 41, 43 (each line cut at 1 200 characters), 83 and 91;
+section 57's first 20 lines; W3c's own code (`he_2p_d1.py` and `he_d1.py` in full, `he_2p_dpsi.py` lines 1 to 330,
+`he_ea.py` lines 1 to 84 and 160 to 260 and a `grep` of its names, `he_pl1_ver.py` lines 1 to 30, 95 to 252 and 331 to
+340 and its names, `he_own_d.py` lines 1 to 93 and 186 to 312, `he_2p_d2.py`'s `_m`, `deltas`, lines 90 to 104 and its
+names, `he_pl2.py`'s names, a `grep` of `he_2p_own_d_shared.py` and its names, a `grep` of `he_d1_product.py` and its 1s2p
+product terms and orbital data at Z = 1 and 2, a `grep` of `he_2p_d1_output.txt`); `tests/test_w3c_2p_d1.py` lines 1 to
+60; `tools/test_shards.py` lines 1 to 45; `nproc`, `free`, `date`, `pgrep` and `ps` of this run's own jobs; and this
+run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 151 and 151, their count of `test_w3_`, 0, and
+pytest's progress and summary lines were printed). One slip of process handling: a `pgrep -f` pattern for two of this
+run's own jobs, a few seconds old, also matched the shell that ran it, so `kill` stopped that shell as well; nothing
+else was touched, and the two jobs were started again. Near the end: `tools/agent_preflight.py` once, with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), W3c's entry edited by a
+script that changes only that entry and prints line numbers, then shown again by `print_entry.py` (line lengths, the
+start of its status line and the end of its notes line, to check this run's edits), `git status --short` and `git diff
+--stat` (this run's own files only), after the commits `git log --oneline -3 -- helium/checks/w3c JOURNAL.md` (a path
+filter that reaches outside this folder; it printed this run's two commits and run 76's last), and `git pull --rebase`
+and `git push`, with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 77.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 76: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 91's last bullet: the second-order term of appendix A's
+printed D₁ with run 69's δψ in both forms, E4 = ⟨H_A⟩, and the printed D₁ under reading (b) on the shared states
+(section 92). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -9784,3 +9831,75 @@ bases (double-precision finite-part quadrature), except d0, d1, dp and the p δ 
   (he_2p_dpsi.single). Then D₁ under (b) on the shared and steep states, and the gap between Φ's own D₁ and the printed
   one (section 43's route) for rule HE2P-E1.
 - Cost: `he_d1_product.py` 15 s; `he_2p_d1.py` 4.8 to 90 s per ω (one worker), dominated by the finite-part quadratures.
+
+## 92. Run 77: the second-order term of appendix A's printed D₁ for 2³P, with run 69's δψ in both forms; E4 = ⟨H_A⟩; the printed D₁ under reading (b) on the shared states (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_t2.py` (new; outputs `he_2p_t2_output.txt` and `he_2p_t2_ladder_output.txt`, rows `he_2p_t2_rows.json` and
+`he_2p_t2_ladder_rows.json`), test `tests/test_w3c_2p_t2.py` (4 tests, 1 slow; 23 s in full). Section 91's last bullet.
+Every helium number is an estimate on finite bases (exact integrals at 50 digits and 640-bit solves, but finite bases);
+the checks compare two routes to one exact quantity. Nothing here is compared with the lead's or a published value.
+
+- **The term.** −2Z⟨H_A(E − H)'⁻¹(K₁ + K₂)⟩ with K_a = (r⃗_a/r_a³)·∇_a (he_d1.py's transcription). Its three operators
+  are scalars, so for a P state it is the component average, −2Z⟨δψ_A|(K₁ + K₂)Φ⟩/⟨Φ|Φ⟩, with
+  δψ_A = (E − H)'⁻¹(H_A − ⟨H_A⟩)Φ = Σcᵢ Fᵢ from run 69's bordered solve (he_2p_dpsi.solve) on R3c's ³Pᵒ functions.
+  Form (A) takes the H_B source plus a_shift's (Z/2)(1/r₁ + 1/r₂)(H − E)Φ term (H_A's source on a basis vector), form
+  (B) the H_B source alone; they meet for an exact eigenstate (section 83). Fᵢ and Φ are both antisymmetric, so
+  ⟨Fᵢ|K₂Φ⟩ = ⟨Fᵢ|K₁Φ⟩, and the term is T2 = −4ZΣcᵢkᵢ/N with kᵢ = ⟨Fᵢ|K₁Φ⟩/π² and N = xᵀSx.
+- **kᵢ by an exact identity** (`k_entry`). From ∇₁²(f/r₁) = r₁⁻¹∇₁²f − 2K₁f − 4πδ³(r₁)f and Green's identity (Fᵢ is
+  continuous at r₁ = 0, so ∇₁²Fᵢ has no δ part):
+  ⟨F|K₁Φ⟩ = ½[⟨F|r₁⁻¹∇₁²Φ⟩ − ⟨∇₁²F|r₁⁻¹Φ⟩ − ⟨FΦ 4πδ³(r₁)⟩]. Every integrand has r₁⁻² at worst, so he_pl1_ver.vec_dot
+  (exact integrals with he_pl3_sub's closed-form r₁⁻², 50 digits) and he_pl1_ver.lap_parts take it as it is. The δ
+  term is 16 m₄(b, v) over π², with b and v the x₂ parts of F and Φ at r₁ = 0. For 2³S, he_ea grouped the r₁⁻³
+  monomials of K₁ψ into J_exact instead; this route needs no new kernel.
+- **Checks** (`check` at ω 2, in `he_2p_t2_output.txt`; `tests/test_w3c_2p_t2.py`):
+  - On 8 functions (4 shared, 4 steep with κ 8 and 32), kᵢ equals a direct finite-part quadrature of F·K₁Φ
+    (`k_direct`: K₁Φ = x₁[V1/r₁³ + (∂₁V1 + C₁∂_rV1)/r₁²] + x₂(∂₁V2 + C₁∂_rV2)/r₁² written out, he_own_d.fp_integral,
+    double precision) to 9 × 10⁻¹⁵ relative or better on seven, and 2.3 × 10⁻¹² on one κ 32 function. The quadrature's
+    singular coefficients are 0 and below 6 × 10⁻¹⁵.
+  - The electron-2 form of the same code (r₂⁻¹, ∇₂², Φ at r₂ = 0) equals kᵢ to 10⁻⁴⁸ or better: the exchange step holds.
+  - ⟨Φ|K₁Φ⟩/⟨Φ|Φ⟩ = −d₀/2 (by parts): −7.916 916 399 034 43, met by the direct quadrature to 10⁻¹⁶.
+  - N from po.py's exact S equals vec_dot's ⟨Φ|Φ⟩/π² to 10⁻⁵¹, so kᵢ and N share one normalization.
+  - Every ⟨H_B⟩ and ⟨H_A⟩ − ⟨H_B⟩ (ω 2 to 7), and E'_A and E'_B at ω 6 and 7 on the full ladder, equals run 69's
+    table (section 83) at every digit printed there.
+  - Orientation only, not a test: on the non-interacting 1s2p product the same term is 571/3 = 190.333 at Z = 2
+    (he_d1_product: 192 from 1s, −5/3 from 2p, no cross part).
+- **The rows** (response: Φ's shared basis at ω plus run 69's ladder r4, κ 8 to 32 768, steep degree 3, c ≤ 1):
+
+  | ω | N | ⟨H_A⟩ | E'_A | T2, (A) | T2, (B) | (A) − (B) | E4(2⟨1/r⟩ − 4E), (A) | D₁ (b), (A) | D₁ (b), (B) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 2 | 188 | −1.965 797 838 | −15.815 255 | 190.770 364 | 191.092 362 | −3.22 × 10⁻¹ | −17.820 804 | −127.839 145 | −127.553 938 |
+  | 3 | 208 | −1.969 386 689 | −15.868 139 | 190.810 523 | 190.599 095 | +2.11 × 10⁻¹ | −17.854 262 | −127.347 646 | −127.536 151 |
+  | 4 | 238 | −1.966 854 425 | −15.838 473 | 190.792 885 | 190.853 548 | −6.07 × 10⁻² | −17.831 377 | −127.540 433 | −127.485 515 |
+  | 5 | 280 | −1.967 535 951 | −15.848 640 | 190.804 411 | 190.784 894 | +1.95 × 10⁻² | −17.837 561 | −127.480 287 | −127.497 929 |
+  | 6 | 336 | −1.967 304 914 | −15.845 743 | 190.800 472 | 190.806 412 | −5.94 × 10⁻³ | −17.835 467 | −127.499 795 | −127.494 420 |
+  | 7 | 408 | −1.967 384 254 | −15.847 155 | 190.801 236 | 190.798 521 | +2.71 × 10⁻³ | −17.836 186 | −127.493 759 | −127.496 211 |
+
+  T2 in form (A) moves by +0.040, −0.018, +0.012, −0.003 9 and +0.000 76 from ω 2 to 7. The forms' gap alternates and
+  shrinks about 3-fold a step, as E'_A − E'_B did in run 69. Most of T2 comes from the steep ladder: at ω 5 the rungs
+  give 170.859 (none), 182.804, 188.505, 190.204, 190.653, 190.768, 190.797 and 190.804, the step ratios 0.48, 0.30,
+  0.26, 0.257, 0.255 and 0.254 (the ladder's 1/4, as for E'_A).
+- **The ladder's tail** (`he_2p_t2.py ladder 2 r4x 5`, κ to 524 288): rungs 8 and 9 add +0.001 89 and +0.000 48 (ratios
+  0.254 and 0.253): T2 = 190.806 776 (A) and 190.787 259 (B), E'_A = −15.848 936 (run 69's estimate of the tail of E'_B,
+  −3.2 × 10⁻⁴, is met: −3.0 × 10⁻⁴). The geometric rest after rung 9 is +0.000 16, so the tail beyond r4's rung 7 is
+  +0.002 5 at ω 5 (an estimate; taken as the same at other ω, not tested).
+- **Run 69's steep set** (`ladder 2 r4 DEG MAX_C 5`, ω 5, form (A), rung 7): without the r factor (c = 0, N 210) T2 is
+  190.811 642, +0.007 2 above c ≤ 1; with c ≤ 2 (N 322) it is 190.804 614, +0.000 20; steep degree 5 (N 392) gives
+  190.804 363, −0.000 05. E'_A moves by +1.0 × 10⁻³, −4.0 × 10⁻⁵ and −1.2 × 10⁻⁵ (run 69 found −8.5 × 10⁻⁴ for the r
+  factor in E'_B at ω 6). So degree 3 with c ≤ 1 holds T2 to about 2 × 10⁻⁴ (an estimate from one ω).
+- **The printed D₁ on Φ under reading (b)**: run 76's doubled first-order terms plus its p δ p term (b), plus
+  E4(2⟨1/r⟩ − 4E) with E4 = ⟨H_A⟩ of the same solve, plus T2 (A). Its steps from ω 2 to 7 are +0.49, −0.19, +0.060,
+  −0.020 and +0.006, nearly all from run 76's first-order sum (+0.47, −0.19, +0.054, −0.018, +0.006). With form (B)'s E4
+  and T2 the steps are smaller (+0.018, +0.051, −0.012, +0.003 5, −0.001 8), and the two forms meet at ω 7 to 0.002 5.
+  With the ladder's tail and the c ≤ 2 step added (+0.002 7), about −127.491 (A) and −127.494 (B) at ω 7 (estimates). The parts at ω 7: T2 190.801,
+  E4 term −17.836, first-order sum −300.594, p δ p (b) 0.135. For orientation only: the non-interacting 1s2p value is
+  −351 + 320 ln 2 = −129.193 at Z = 2, and 2³S's printed D₁ (section 41) −132.16. With no projection the p δ p term
+  would add 31.637 (−95.857 at ω 7); section 41 found that reading 32 to 38 off the rows for 2³S.
+- **What it means for rule HE2P-E1** (a proposal). At section 43's −3.07 per unit of D₁ (2³S's estimator), the forms'
+  gap at ω 7 (0.002 5), the last ω step (0.006), the ladder's tail (0.002 5) and the steep set's c step (0.000 2) are
+  each below 0.02 in E_L1. Still open,
+  and larger: the gap g(Φ) between Φ's own D₁ and this printed one (section 43's route, from P_L1 rows on several Φ; for
+  2³S g(S(7)) = +0.005 to +0.012), and the formula's own check against rows (section 43's He⁺ check gave ±0.05 for
+  2³S). For 2³P a one-electron form of that check exists already: section 90's exact 2p rows met the formula's D₁ on 2p
+  to 10⁻⁶, and section 91 showed the cross terms cancel on 1s2p.
+- Cost: with 2 workers, ω 7 (N 408) took 97 s for the sources, 26 s for the kᵢ and 49 s for the two solves; ω 5 on
+  r4x (N 328) took 39, 9 and 35 s, plus the nine rung solves; ω 5 with steep degree 5 (N 392) 55, 12 and 44 s.

@@ -1,0 +1,59 @@
+"""W3c run 77: the second-order term of appendix A's printed D1 for 2³P (helium/checks/w3c/he_2p_t2.py; NOTES.md
+section 92). Blind to the lead. The fast tests check <F|K1 Phi> by the Laplacian identity against a direct finite-part
+quadrature and against the electron-2 form; the slow test redoes the omega 2 row and ties it to the stored rows and to
+run 69's <H_B>."""
+import json
+import os
+import sys
+
+import mpmath as mp
+import pytest
+
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "helium", "checks", "w3c")
+sys.path.insert(0, HERE)
+
+import he_2p_t2 as t  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def checked():
+    return t.check(2, n_sample=3)
+
+
+def test_identity_route_equals_direct_quadrature_and_electron_2(checked):
+    assert len(checked["pairs"]) == 6
+    for p in checked["pairs"]:
+        assert abs(p["kd"] / p["k1"] - 1) < 1e-10, p["prim"]            # two routes, two integrators
+        assert abs(p["k2"] - p["k1"]) < mp.mpf(10) ** -40 * abs(p["k1"]), p["prim"]   # exchange: K2 -> K1
+        assert abs(p["c2"]) < 1e-12 and abs(p["c1"]) < 1e-10 * max(1.0, abs(float(p["k1"]))), p["prim"]
+
+
+def test_phi_k1_phi_is_minus_half_d0(checked):
+    # by parts <Phi|K1 Phi> = -(1/2) <|Phi|^2 4 pi delta3(r1)>; the identity route meets it by construction, the direct
+    # quadrature independently
+    assert abs(checked["phi_k1_identity"] - checked["minus_d0_half"]) < mp.mpf(10) ** -40
+    kd, c2, c1 = checked["phi_k1_direct"]
+    assert abs(kd / float(checked["minus_d0_half"]) - 1) < 1e-12
+    assert abs(c2) < 1e-12 and abs(c1) < 1e-12
+    # T2 = -4 Z sum c_i k_i / N mixes he_pl1_ver's integrals (k_i) with po.py's exact S (N = x^T S x): same norm
+    assert abs(checked["N_vec"] / checked["N_po"] - 1) < mp.mpf(10) ** -40
+
+
+def test_run76_first_order_parse():
+    fo = t.run76_first_order()
+    assert sorted(fo) == [2, 3, 4, 5, 6, 7]
+    assert abs(fo[7]["sum"] - mp.mpf("-300.5942462091")) < 1e-12
+    assert abs(fo[2]["e4fac"] - mp.mpf("9.065430863888")) < 1e-14
+    assert abs(fo[4]["pdp_b"] - mp.mpf("0.135165303901489")) < 1e-16
+
+
+@pytest.mark.slow
+def test_omega_2_row_against_stored_rows_and_run_69():
+    rec = t.one_row(2, workers=2, verbose=False)
+    stored = json.load(open(t.ROWS))["2"]
+    for k in ("T2_A", "T2_B", "E1_A", "E1_B", "E2_A", "E2_B", "D1_b_A"):
+        assert abs(mp.mpf(rec[k]) - mp.mpf(stored[k])) < mp.mpf(10) ** -15 * max(1, abs(mp.mpf(stored[k]))), k
+    # run 69's <H_B> at omega 2 (he_2p_dpsi_output.txt, NOTES.md section 83: -1.969 856 258)
+    assert abs(mp.mpf(rec["E1_B"]) - mp.mpf("-1.969856258")) < 1e-9
+    # the non-interacting 1s2p product gives 571/3 for this term (he_d1_product); helium's lies within 1 %
+    assert abs(mp.mpf(rec["T2_A"]) / (mp.mpf(571) / 3) - 1) < 0.01

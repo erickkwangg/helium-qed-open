@@ -1,0 +1,37 @@
+check omega 2: <F|K1 Phi>/pi^2 by the identity (k1), by the electron-2 form (k2) and by the direct finite-part quadrature (kd; singular coefficients c2, c1, over pi^2)
+   (1, 0, 1, '3/5', '2'): k1 -1385.07724707041279, k2 - k1 0.0, kd/k1 - 1 1.68e-16, c2 0.0e+00, c1 -5.9e-15
+   (0, 0, 0, '5/2', '5/2'): k1 -0.402017505031072456, k2 - k1 -3.34e-51, kd/k1 - 1 -2.29e-16, c2 0.0e+00, c1 1.0e-17
+   (2, 0, 0, '3/5', '2'): k1 -1382.58863491780335, k2 - k1 0.0, kd/k1 - 1 -4.77e-18, c2 0.0e+00, c1 -5.9e-15
+   (0, 1, 1, '3/5', '2'): k1 -66.1856380183285583, k2 - k1 -6.84e-49, kd/k1 - 1 2.54e-16, c2 0.0e+00, c1 2.5e-18
+   (0, 0, 0, '5/2', '8'): k1 -0.18758964865812872, k2 - k1 -1.34e-51, kd/k1 - 1 -1.70e-16, c2 0.0e+00, c1 2.0e-18
+   (1, 0, 1, '3/5', '8'): k1 -553.038215646738042, k2 - k1 0.0, kd/k1 - 1 -8.77e-15, c2 0.0e+00, c1 -5.9e-15
+   (0, 1, 1, '5/2', '8'): k1 -0.03023034180441052, k2 - k1 3.76e-52, kd/k1 - 1 -2.90e-16, c2 0.0e+00, c1 3.4e-21
+   (0, 1, 1, '3/5', '32'): k1 -0.905653436391462932, k2 - k1 -4.14e-50, kd/k1 - 1 2.25e-12, c2 0.0e+00, c1 4.1e-26
+   <Phi|K1 Phi>/<Phi|Phi>: identity -7.9169163990344282, -d0/2 -7.9169163990344282, direct -7.916916399034428 (c2 0.0e+00, c1 -7.5e-17)
+   N: po.py's x^T S x 5.9264579248962638555, he_pl1_ver.vec_dot 5.9264579248962638555, relative gap -1.34e-51
+W3c run 77: the second-order term T2 = -2Z<delta psi_A|(K1 + K2) Phi>/<Phi|Phi> of appendix A's printed D1 for 2³P, E4 = <H_A>, and D1 under reading (b) with run 76's first-order terms (NOTES.md section 92). Response: Phi's shared basis plus ladder r4, steep degree 3, c <= 1 (run 69's). Estimates on finite bases.
+omega 2: N 188 (Phi's 20 + 168 steep), sources 13 s, k 3 s, solves 15 s
+   form (A): <H_A> -1.965797838467, E'_A -15.81525508114, T2 190.7703637867, solve residual 1.1e-181
+   form (B): <H_B> -1.969856258337, E'_B -15.86655326683, T2 191.092362357, solve residual 1.3e-181
+   with run 76's first-order sum -300.9153756439 and p delta p (b) 0.126670816598: E4 term -17.820804397; D1 under (b), form (A): -127.839145438 (form (B)'s E4 and T2: -127.553938192)
+omega 3: N 208 (Phi's 40 + 168 steep), sources 19 s, k 5 s, solves 22 s
+   form (A): <H_A> -1.969386689212, E'_A -15.86813866670, T2 190.810522833, solve residual 2.4e-181
+   form (B): <H_B> -1.966858234668, E'_B -15.83015314376, T2 190.5990947375, solve residual 2.5e-181
+   with run 76's first-order sum -300.4422875934 and p delta p (b) 0.138380871335: E4 term -17.8542620422; D1 under (b), form (A): -127.347645931 (form (B)'s E4 and T2: -127.536151312)
+omega 4: N 238 (Phi's 70 + 168 steep), sources 29 s, k 8 s, solves 23 s
+   form (A): <H_A> -1.966854425376, E'_A -15.83847262937, T2 190.7928849082, solve residual 1.1e-178
+   form (B): <H_B> -1.967488180348, E'_B -15.84895975189, T2 190.8535482647, solve residual 1.1e-178
+   with run 76's first-order sum -300.6371058884 and p delta p (b) 0.135165303901: E4 term -17.8313773876; D1 under (b), form (A): -127.540433064 (form (B)'s E4 and T2: -127.48551529)
+omega 5: N 280 (Phi's 112 + 168 steep), sources 42 s, k 12 s, solves 35 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84864028844, T2 190.8044107022, solve residual 3.4e-181
+   form (B): <H_B> -1.967329159520, E'_B -15.84508376570, T2 190.7848942601, solve residual 3.5e-181
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.480287411 (form (B)'s E4 and T2: -127.49792909)
+   rungs (form (A); rung 7 above): 0: N 112, T2 170.859284514, E'_A -13.3570339244; 1: N 136, T2 182.804210622, E'_A -14.8483377713; 2: N 160, T2 188.505010542, E'_A -15.5609538788; 3: N 184, T2 190.2041208, E'_A -15.7735212244; 4: N 208, T2 190.652606306, E'_A -15.8296425830; 5: N 232, T2 190.767666094, E'_A -15.8440417030; 6: N 256, T2 190.796968422, E'_A -15.8477088698
+omega 6: N 336 (Phi's 168 + 168 steep), sources 64 s, k 20 s, solves 34 s
+   form (A): <H_A> -1.967304914241, E'_A -15.84574262009, T2 190.8004721939, solve residual 6.3e-177
+   form (B): <H_B> -1.967367260957, E'_B -15.84684024817, T2 190.8064120886, solve residual 5.3e-177
+   with run 76's first-order sum -300.600388925 and p delta p (b) 0.135588838503: E4 term -17.8354671044; D1 under (b), form (A): -127.499794997 (form (B)'s E4 and T2: -127.494420334)
+omega 7: N 408 (Phi's 240 + 168 steep), sources 97 s, k 26 s, solves 49 s
+   form (A): <H_A> -1.967384253750, E'_A -15.84715521260, T2 190.801235563, solve residual 9.6e-174
+   form (B): <H_B> -1.967355246253, E'_B -15.84663446133, T2 190.7985207081, solve residual 2.5e-172
+   with run 76's first-order sum -300.5942462091 and p delta p (b) 0.135438045243: E4 term -17.8361863911; D1 under (b), form (A): -127.493758992 (form (B)'s E4 and T2: -127.496210867)
