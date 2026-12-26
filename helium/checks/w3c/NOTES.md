@@ -2324,6 +2324,42 @@ W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run 
 the lead's was seen. So it continued E_L1 of 2³P by section 83's plan, item 2: P_ver's H_B and Q in the ³S and ³Pᵉ
 channels, and their sources (section 85). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 72 (2026-12-26, start 02:25 UTC): the slip of runs 5 to 71, nothing of the lead's seen
+
+Run 72 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && ls`, the slip of runs 5 to 71. It printed only W3c's own record: the
+   commits of W3c's runs 67 to 71 and their log lines (the session's start-up context listed the same five latest), and
+   the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last 15 headings (all W3c's, runs
+   57 to 71); then W3c's run 66 to 71 entries (lines 5149 to 5317, the file's end).
+3. The first 100 names in this folder, and `print_entry.py W3c` piped to `head -c 200` (a broken pipe).
+
+Then `print_entry.py W3c` (saved to a file; its first 6 000 bytes, each bullet line's first 200 characters, and lines 3
+to 7 cut to 6 000 characters were shown, and later the end of its notes line and its status line's length); from there
+on the rule was kept. Also seen, all allowed: a `grep -n` of the task file anchored to the two headings `### W3c ` and
+`### W3c2 ` (it printed those two heading lines only); this file's headings (`grep`s and one `awk` of heading lines),
+run 71's record, sections 85 and 83's k = 0 table (lines 8898 to
+8918), lines 4600 to 4612 (section 36), a `grep` of this file for "P_L1(0)" (lines cut to 300 characters); W3c's own
+code (`he_2p_ver.py` in full, `he_2p_channels.py` lines 1 to 135, 166 to 232 and 279 to 300, `he_pl1_ver.py`'s
+definitions and lines 82 to 160 and 196 to 200, `he_2p_dpsi.py` lines 53 to 100, 328 to 372 and 504 to 564 and its
+`State` lines, `he_pl2.py` lines 94 to 119 and 209 to 290, `he_ea.py` lines 153 to 175, `he_pl1_hb.py` lines 60 to 136,
+`he_2p_pwf.py` lines 262 to 300); R3c's `de.py` in full and `pe.py`'s `mono`, `mul` and `lin`;
+`tests/test_w3c_2p_ver.py` lines 1 to 60; `tools/test_shards.py` lines 1 to 45; `nproc` and `date`; and this run's own
+outputs in `/tmp`. The fast tests ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed
+by `grep -v` (only the shards' file counts, 147 and 148, their count of `test_w3_`, 0, and pytest's progress dots and
+summary lines were printed). Near the end, `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed); `git status --short` (this run's own
+files only) and `git diff --stat`; and `git pull --rebase` and `git push`, with their output in files in `/tmp` of
+which only the exit codes and byte counts were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 72.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 71: nothing of
+the lead's was seen. So it continued E_L1 of 2³P by section 85's items 1 and 3: the ³Dᵉ channel by one generic tensor
+form, and P_ver(0) in closed form and by the channel solves (section 86). Its transcript holds no number of the lead's,
+so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -9113,3 +9149,103 @@ compared with W3 or with a published value.
   of all three channels on rule bases (with the fast integrals; run 27's term-list route if needed). (3) P_ver(0)'s closed form ⟨RΦ|H_B − ⟨H_B⟩|RΦ⟩/N − 2⟨RΦ|Q_B|∇Φ⟩/N − ½⟨P²⟩ in the
   three channels, against run 69's target P_L1(0) − P_pwf(0) ≈ −3.494 to −3.495 (section 83). (4) The rows with the
   2³S double pole (section 48), the guards, D₁ and the tail, then rule HE2P-E1, pushed before its rows.
+
+## 86. Run 72: P_ver of 2³P in the ³Dᵉ channel by one generic form for tensor functions, its weights made by SymPy; checked against run 71's ³S and ³Pᵉ code and the exact ³Dᵉ matrices; P_ver(0) in closed form in the three channels against run 69's target, and by the channel solves (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_verd.py` (output `he_2p_verd_output.txt`), test `tests/test_w3c_2p_verd.py` (9 tests, 1 slow). Section 85's
+items 1 and 3. Values on finite bases are estimates; the checks compare two routes to the same exact quantity. Nothing
+here is compared with W3 or with a published value.
+
+- **One form for every channel.** A channel function is a sum of terms T f: T a polynomial tensor in x₁, x₂ (³S: 1;
+  ³Pᵉ: c = r₁ × r₂; ³Dᵉ: P[t₁], P[t₂], P[t₃] as in R3c's de.py), f a scalar Hylleraas function. Every T here has
+  ∇ₑ²T = 0, so the product rule reduces each part of H_B and Q between T_a f and T_c g, summed over the components, to
+  scalar integrals whose weights are invariants of the tensor pair: the contraction C = T_a:T_c, K_ee′, the vectors
+  A_e and B_e′ dotted with x₁ and x₂, the matrix M¹²ᵐⁿ = Σ ∂₁ₘT_a ∂₂ₙT_c between x₁ and x₂, and for the Breit form's
+  rr/r³ part P11, P10 and P01 (the docstring gives each). SymPy computes every invariant from the tensors' components
+  on Cartesian coordinates. It then matches the result exactly to a polynomial in r₁², r₂² and d. The match is unique
+  and asserted exact, and a polynomial that is not invariant is refused (test). It also asserts ∇ₑ²T = 0 for every
+  component. In the 1/r³ part, each weight's r⁰ part is divided by Dl² exactly (asserted; it must vanish to second
+  order at x₁ = x₂). That part goes to the e = 2 kernel, the rest to plain integrals. Each pair's terms are merged once
+  into one list (about 2 s for all nine ³Dᵉ pairs) and reused for every element. This replaces section 85's plan of a
+  hand reduction per channel. The ³S and ³Pᵉ reductions of run 71 (`element`, `element_pe`) then serve as checks.
+- **Checks** (each pair (i, j) from its own bra, so the symmetry test sees the unsymmetric forms):
+
+  | check | value |
+  |---|---|
+  | (g2) SymPy's C_ab for ³Dᵉ against R3c's de.CONTRACTIONS | equal, all nine pairs |
+  | (g1) generic form with T = 1 against `element` (³S, ω 1, κ 10; 36 pairs), worst over largest | 2.6 × 10⁻⁴⁹ (Breit) |
+  | (g1) generic form with T = c against `element_pe` (³Pᵉ, the same) | 3.0 × 10⁻⁴⁷ (Breit) |
+
+  | ³Dᵉ check | ω 1, κ 10 (19 functions) | ω 2, κ 10 and 640 (81) |
+  |---|---|---|
+  | (c1) T + V against the exact H (he_2p_fastmat) | 9.4 × 10⁻⁵¹ | 1.0 × 10⁻⁵⁰ |
+  | (c1) S against the exact S | 1.8 × 10⁻⁵¹ | 2.1 × 10⁻⁵¹ |
+  | (c2) worst asymmetry (Breit; lap) | 3.8 × 10⁻⁴⁹; 4.3 × 10⁻⁵⁰ | 9.7 × 10⁻⁴⁹; 6.9 × 10⁻⁵⁰ |
+  | (c4) b from the velocity source functions against run 36's exact b | 8.4 × 10⁻⁵⁰ | 1.1 × 10⁻⁴⁹ |
+  | (c4) l from the length functions against run 36's exact l | 4.5 × 10⁻⁵¹ | 6.5 × 10⁻⁵¹ |
+  | (c5) the length function minus Σρ_iχ_i, largest coefficient | 1.3 × 10⁻⁵¹ | 1.2 × 10⁻⁵¹ |
+  | (c5) element route minus ρᵀMρ, worst part | 2.1 × 10⁻⁴⁹ | 7.4 × 10⁻⁴⁹ |
+  | (c5) source: ⟨l|Q|v⟩ minus ρᵀq | 7.1 × 10⁻⁵⁰ | 2.5 × 10⁻⁵⁰ |
+
+  All relative, at 50 digits. (g1)'s first try divided element by element, and one ³S Breit element that is exactly 0
+  gave noise over noise (7.0); no pair differed by more than 10⁻⁴⁰ absolute, and the measure is now the worst
+  difference over the largest element, as `_rel` does. Controls (`sabotage_de`, ω 1, κ 10; one invariant times 3/2 in
+  every pair): A₁·x₁ breaks T (1.2 × 10⁻³), pfp (1.3 × 10⁻³), lap (0.030) and Breit (0.37); M¹² only lap (0.029; the
+  rest at 10⁻⁴⁹); P10 only Breit (0.42). The ³Dᵉ sources of Φ = x₁A + x₂B are, per kind (P[t₁], P[t₂], P[t₃]),
+  velocity (2A₁/r₁, 2B₂/r₂, A₂/r₂ + B₁/r₁) and length (2A, 2B, A + B), from he_2p_channels.de_source with A = Σx_fφ_f and
+  B = −Σx_fφ̃_f.
+- **Cost.** ³Dᵉ at ω 2 with κ 10 and 640 (81 functions, all 6 561 pairs from their own bras) took 22 s on three
+  workers, about 10 ms per element and worker, with run 26's fast integrals.
+- **P_ver(0) in closed form** (`pver0`; section 85's item 3). With x_L(0) = −ρ_L (since (H − E)⁻¹∇Φ = −RΦ for an
+  eigenstate), P_ver(0) = Σ_L W_L[⟨l_L|H_B(E) − ⟨H_B⟩|l_L⟩ − 2⟨l_L|Q_B|v_L⟩]/N − ½⟨P²⟩. Here l_L and v_L are the channel
+  parts of R ⊗ Φ and ∇ ⊗ Φ, each taken as one function, ⟨H_B⟩ comes from he_2p_dpsi.first (run 69's elements) and
+  ⟨P²⟩ from he_2p_pwf.a1_direct (run 70's). Check: Σ_L W_L⟨l_L|v_L⟩/N = −3 by parts; it is −3.0 at every printed
+  digit (20) at each ω. Against run 69's P_L1(0) − P_pwf(0) on the same state (section 83's table):
+
+  | ω | ⟨H_B⟩ | ³S | ³Pᵉ | ³Dᵉ | P_ver(0) | step | minus (B) | minus (A) |
+  |---|---|---|---|---|---|---|---|---|
+  | 2 | −1.969 856 258 | −0.458 887 0 | +0.063 473 6 | −1.101 867 9 | −3.567 157 141 | | −8.0 × 10⁻² | −1.6 × 10⁻¹ |
+  | 3 | −1.966 858 235 | −0.429 297 3 | +0.065 570 3 | −1.037 972 7 | −3.470 583 652 | +9.7 × 10⁻² | +1.2 × 10⁻² | +4.1 × 10⁻² |
+  | 4 | −1.967 488 180 | −0.442 151 1 | +0.066 397 4 | −1.060 274 3 | −3.504 691 232 | −3.4 × 10⁻² | −5.2 × 10⁻³ | −3.6 × 10⁻² |
+  | 5 | −1.967 329 160 | −0.438 064 6 | +0.066 862 6 | −1.051 474 3 | −3.491 288 402 | +1.3 × 10⁻² | +1.6 × 10⁻³ | +1.3 × 10⁻² |
+  | 6 | −1.967 367 261 | −0.439 580 0 | +0.066 976 3 | −1.053 989 2 | −3.495 190 080 | −3.9 × 10⁻³ | −3.9 × 10⁻⁴ | −3.9 × 10⁻³ |
+  | 7 | −1.967 355 246 | −0.439 297 5 | +0.067 026 1 | −1.053 317 0 | −3.494 182 216 | +1.0 × 10⁻³ | +1.2 × 10⁻⁴ | +1.3 × 10⁻³ |
+
+  (The channel columns are W_L[…]/N; ⟨P²⟩/2 = 2.068 59 at ω 7.) So P_L1(0) = P_pwf(0) + P_ver(0) holds on these states
+  to 1.2 × 10⁻⁴ at ω 7 with form (B), the gap alternating and shrinking 2.3- to 4-fold a step from ω 3 to 7, as
+  P_ver(0)'s own steps do. With form (A) the gap is 7 to 11 times larger from ω 4 on: it is run 69's gap between the
+  forms. The exact state
+  meets the identity exactly. That it holds on states that are not exact, ever more closely, ties together the three
+  channels' H_B and Q, the weights W_L, the length and velocity functions, ⟨H_B⟩, ⟨P²⟩, δψ (run 69) and P_pwf's Q part
+  (run 70). It is the first check of P_ver of 2³P against code outside it. The terms cancel heavily: at ω 7 the
+  channels' W⟨l|H_B(E)|l⟩/N are −17.367, −0.993 and −36.052 (−54.413 in all), and −⟨H_B⟩ times their W⟨l|l⟩/N is
+  +51.553. So P_ver(0) follows the state's error, as for 2³S (section 36). ω 7 took 100 s.
+- **P_ver,N(0) by the channel solves** (`pver_n0`). On chan_for(ω)'s three even bases without steep functions (they
+  hold the length functions exactly): x_L = [H_L − E S_L]⁻¹b_L with the exact H, S and b (run 36's code, rational,
+  solved at 400 bits), then P_ver's matrix route at k = 0 (section 85's formula) with this section's matrices. With
+  x = −ρ in place of the solve, the same matrices give `pver0`'s closed form at every printed digit (14) in each
+  channel at ω 2 to 6: the matrix assembly of all three channels against the elements on the length functions. The
+  solve differs from the closed form by the state's error only (they are equal for an eigenstate):
+
+  | ω | ³S, ³Pᵉ, ³Dᵉ functions | P_ver,N(0), solve | closed form | solve − closed | solve − (B) | seconds |
+  |---|---|---|---|---|---|---|
+  | 2 | 48, 17, 33 | −3.418 784 357 | −3.567 157 141 | +1.5 × 10⁻¹ | +6.8 × 10⁻² | 14 |
+  | 3 | 78, 33, 67 | −3.512 080 908 | −3.470 583 652 | −4.1 × 10⁻² | −2.9 × 10⁻² | 30 |
+  | 4 | 118, 57, 118 | −3.492 296 260 | −3.504 691 232 | +1.2 × 10⁻² | +7.2 × 10⁻³ | 68 |
+  | 5 | 170, 90, 190 | −3.495 812 619 | −3.491 288 402 | −4.5 × 10⁻³ | −3.0 × 10⁻³ | 136 |
+  | 6 | 235, 134, 286 | −3.494 339 705 | −3.495 190 080 | +8.5 × 10⁻⁴ | +4.6 × 10⁻⁴ | 291 |
+
+  (Seconds on three workers, partly while the test shards ran; at ω 6 the ³Dᵉ build took 172 of them.) The gap
+  alternates and shrinks 2.7- to 5.3-fold a step. So a later rule's k = 0 guard, |P_pwf,N(0) + P_ver,N(0) − P_L1(0)|
+  as rule HE-E1's for 2³S, can be met on these states only to the state's error: about 10⁻³ at ω 6 from P_ver alone
+  (an estimate from these rows, not a bound; the rule's bases add steep functions, which these lack). The solve's
+  coefficients differ from −ρ by up to 3.05 times ρ's largest (max|x + ρ|/max|ρ|, at ω 2) although the values meet to
+  the gaps above. My reading, not tested: the shared bases are nearly dependent, so the coefficients are poorly fixed
+  while the functions are not. The solves are ball solves at 400 bits of the exact rational matrices, so this is not
+  rounding.
+- **Not done (next):** (1) timing of the three channels on rule bases with steep ladders (half, r2; ³Dᵉ costs about
+  10 ms per element and worker on these bases, so its largest rule bases may need the DGX Spark or run 27's term-list
+  route); (2) P_ver's rows at k > 0 in the three channels, with the 2³S double pole in ³S deflated and added back in
+  closed form (section 48; `he_2p_ver.s_state` gives its factor), checked at k = 0 against this section's solve
+  column; (3) the guards, D₁ and the tail; (4) rule HE2P-E1, pushed before its rows. Later runs: import `he_2p_verd`
+  before calling `he_2p_ver.build(basis, L="De")`; it registers the ³Dᵉ channel there.

@@ -1,5 +1,5 @@
 """W3c (blind checker), run 71: P_ver of helium 2³P begun: H_B and Q between the functions of the ³S and ³Pᵉ channels,
-and P_ver's sources there (NOTES.md section 85; section 83's plan, item 2; ³Dᵉ is still to do). Blind to the lead (section 0). Every value on a finite basis
+and P_ver's sources there (NOTES.md section 85; section 83's plan, item 2; ³Dᵉ is in he_2p_verd.py, run 72). Blind to the lead (section 0). Every value on a finite basis
 is an estimate; the checks compare two routes to the same exact quantity. No integral over k, no value of E_L1, no QED
 number.
 

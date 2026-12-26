@@ -5315,3 +5315,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 02:56 UTC — W3c Blind check of W3 (run 72)
+- Did: Run 72 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (1db9676), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read only W3c's own journal entries (runs 66 to 71). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Finished the third channel of P_ver of 2³P.** P_ver is the second half of E_L1's integrand (E_L1 is the Breit-correction part of the relativistic Bethe logarithm). It needs a Breit-type operator, H_B, and a simpler one, Q, between the states the photon leads to. These come in three kinds (channels): ³S, ³Pᵉ and ³Dᵉ. Run 71 did the first two by hand-derived formulas, checked in SymPy. ³Dᵉ, with its two-index tensors, is too long to derive that way.
+  - New `he_2p_verd.py`: one general formula for any channel function of the form "polynomial tensor times scalar function". All of its tensor-dependent weights are made by SymPy from the tensors themselves, so no hand algebra is involved. Run 71's two channels then become checks of the new code.
+  - Then P_ver at photon energy k = 0, in all three channels, by two routes.
+- Found:
+  - **The general formula passes every exact check.**
+    - For ³S and ³Pᵉ it gives run 71's values, to 3 × 10⁻⁴⁷ or better. That is two codes for the same integrals.
+    - SymPy's ³Dᵉ tensor contractions equal R3c's (older code) exactly.
+    - For ³Dᵉ: the kinetic energy and overlap equal the existing exact channel matrices (to 10⁻⁵⁰), every part comes out symmetric (to 10⁻⁴⁸), the source terms equal run 36's exact ones (to 10⁻⁴⁹), and the matrices give the same answer as a direct calculation on one known function (to 7 × 10⁻⁴⁹).
+    - Three controls, each with one weight broken on purpose, fail clearly (10⁻³ to 0.42), and only in the parts that weight enters.
+  - **A physics check across five earlier runs' code.** At k = 0 the three pieces of E_L1's integrand must add up: P_L1(0) = P_pwf(0) + P_ver(0), exactly for the exact state. Run 69 had computed P_L1(0) and P_pwf(0), so P_ver(0) had a target near −3.494.
+    - P_ver(0) in closed form comes out −3.567, −3.471, −3.505, −3.491, −3.495 and −3.494 182 for basis sizes ω 2 to 7.
+    - The gap to the target shrinks from 8 × 10⁻² to 1.2 × 10⁻⁴, alternating in sign, by 2 to 7 times a step. That ties together the three channels, their weights, ⟨H_B⟩, ⟨P²⟩, δψ and P_pwf, from runs 69 to 72.
+    - With run 69's other form of δψ (form A) the gap is 7 to 11 times larger from ω 4 on, as run 69 found for those forms.
+  - **The matrix route at k = 0.** Solving the channel equations on the shared bases gives P_ver at k = 0 as a later rule will compute it. With the exact identity put in instead of the solve, the same matrices give the closed form at all 14 printed digits: the matrix assembly of all three channels is right.
+    - The solve itself differs from the closed form by +0.15, −0.042, +0.012, −0.0045 and +0.000 85 at ω 2 to 6: the state's own error, which shrinks 3 to 5 times a step. A later rule can use this as a guard, as the 2³S rule did.
+  - **Cost.** A ³Dᵉ element costs about 10 ms per worker with run 26's fast integrals.
+  - Tests: the fast set passed (1 506 passed, 6 skipped, without the lead's test files; two shards of 10 and 7 minutes). The new `tests/test_w3c_2p_verd.py` passes in full (10 tests, 2 slow; 74 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). My first comparison with run 71's code divided element by element; one Breit element is exactly zero, which gave a meaningless ratio of 7.0 (rounding noise over noise). No pair differed by more than 10⁻⁴⁰, and the measure is now the worst difference over the largest element. My first draft of the notes misquoted one sum (+51.765 for +51.553) and one section number; both fixed before the commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: timing of the three channels on rule bases with steep functions; then P_ver's rows at k > 0 with the 2³S double pole; then the guards, D₁ and the tail, and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
