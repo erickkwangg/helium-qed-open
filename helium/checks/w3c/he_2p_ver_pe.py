@@ -23,6 +23,12 @@ Run 84 (section 100): ladder "r2xq" is r2xa plus 12, 18, 25, 35, 50 and 70, a se
 Run 85 (section 101): ladder "r2xxa" is r2xa carried on to 655 360 (r2xx plus 15, 30, 60), a top step on the dense
 bottom; `srows ... approx` refines the ³S channel's 2³S vector by approximate solves (he_2p_pk_approx.refine).
 
+Run 88 (section 104): the word `extraN` in `rows`, `drows` and `srows` builds the channel with N more powers on Phi's own
+exponent sets (he_2p_verk.channel_data's extra, as run 87's he_2p_pwf.rows(extra) for P_pwf), at the same Phi, stored
+under "OMEGA LADDER extraN" (channels merged into it in any order; he_2p_ver_lnk.update locks the file); `extra` reads
+the step from LADDER to LADDER extraN per channel, `overlap` whether a density step and the extra step fix the same
+error.
+
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows [OMEGA [LADDER [WORKERS]]]   (default 4 halfx 3)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py drows [OMEGA [LADDER [WORKERS]]]  (³Dᵉ; 4 halfx 3)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows [OMEGA [LADDER [WORKERS [approx]]]]  (³S, merged)
@@ -30,6 +36,8 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows [OMEGA [LA
       python helium/checks/w3c/he_2p_ver_pe.py band [OMEGA [PART [FULL [BASE [L]]]]]    (default 4 r2xlo halfx r2x Pe)
       python helium/checks/w3c/he_2p_ver_pe.py second [OMEGA [FINE [MID [BASE [L]]]]]  (default 4 r2xq r2xa r2x Pe)
       python helium/checks/w3c/he_2p_ver_pe.py top [OMEGA [L]]                                     (default 4 Pe)
+      python helium/checks/w3c/he_2p_ver_pe.py extra [OMEGA [LADDER [N [FINE]]]]                (default 4 r2xa 1)
+      python helium/checks/w3c/he_2p_ver_pe.py overlap [OMEGA [SPARSE [DENSE [N [L]]]]]     (default 4 r2x r2xa 1 S)
 """
 import json
 import os
@@ -72,23 +80,26 @@ def install():
         pw.LADDERS.setdefault(name, lad)
 
 
-def rows_pe(omega=4, ladder="halfx", workers=3, ks=vl.KS, prec=vk.PREC, others=None):
+def rows_pe(omega=4, ladder="halfx", workers=3, ks=vl.KS, prec=vk.PREC, others=None, extra=0):
     """The ³Pᵉ part's rows p_Pe(k) at the nodes ks, with c_Pe and a_Pe, in he_2p_ver_lnk's row format."""
-    return rows_one(omega, ladder, workers, "Pe", ks, prec, others)
+    return rows_one(omega, ladder, workers, "Pe", ks, prec, others, extra)
 
 
-def rows_one(omega=4, ladder="halfx", workers=3, L="Pe", ks=vl.KS, prec=vk.PREC, others=None):
+def rows_one(omega=4, ladder="halfx", workers=3, L="Pe", ks=vl.KS, prec=vk.PREC, others=None, extra=0):
     """Channel L's part p_L(k) alone (L = "Pe" or "De", the channels without the 2³S pole) at the nodes ks, with c_L
-    and a_L, in he_2p_ver_lnk's row format (run 83 made run 82's ³Pᵉ code take L; "Pe" runs exactly as before)."""
+    and a_L, in he_2p_ver_lnk's row format (run 83 made run 82's ³Pᵉ code take L; "Pe" runs exactly as before).
+    extra (run 88): he_2p_verk.channel_data's extra; the record then carries "extra" (key "OMEGA LADDER extraN")."""
     if L not in ("Pe", "De"):
         raise ValueError("rows_one builds the pole-free channels only (³S: he_2p_ver_lnk.rows)")
     install()
     t0 = time.time()
-    data = vk.channel_data(omega, ladder, workers, prec=prec, channels=(L,), others=others)
+    data = vk.channel_data(omega, ladder, workers, prec=prec, channels=(L,), others=others, extra=extra)
     E, N, p2, hb_av = data["E"], data["N"], data["<P^2>"], data["<H_B>"]
     label = ladder if others is None else ladder + "+" + ",".join(others)
     out = {"omega": omega, "ladder": label, "sizes": {L: d["n"] for L, d in data["ch"].items()},
            "E": mp.nstr(E, 20), "<H_B>": mp.nstr(hb_av, 16), "<P^2>": mp.nstr(p2, 16), "seconds build": data["seconds"]}
+    if extra:
+        out["extra"] = extra
     old = flint.ctx.prec
     flint.ctx.prec = prec
     try:
@@ -115,22 +126,54 @@ def rows_one(omega=4, ladder="halfx", workers=3, L="Pe", ks=vl.KS, prec=vk.PREC,
 
 def store_merged(dr, L):
     """Store channel L's rows `dr` (rows_one's format) into he_2p_ver_lnk_rows.json: merged into the record of the same
-    omega and ladder if one exists (its other channels untouched; the k nodes must match), else as a new record."""
-    allr = json.load(open(vl.OUT)) if os.path.exists(vl.OUT) else {}
-    key = f"{dr['omega']} {dr['ladder']}"
-    if key not in allr:
-        vl.store(dr)
-        return dr
-    r = allr[key]
-    assert [e["k"] for e in r["rows"]] == [e["k"] for e in dr["rows"]], "the k nodes differ"
-    assert r["E"] == dr["E"] and r["<P^2>"] == dr["<P^2>"], "another Phi"
-    for name in ("sizes", "c_L", "a_L"):
-        r[name][L] = dr[name][L]
-    for e, ed in zip(r["rows"], dr["rows"]):
-        e[L] = ed[L]
-    r[f"seconds {L}"] = {"build": dr["seconds build"], "all": dr["seconds"]}
-    vl.store(r)
-    return r
+    omega and ladder (and extra, run 88) if one exists (its other channels untouched; the k nodes must match), else as a
+    new record. Run 88: under he_2p_ver_lnk.update's lock."""
+    key = vl.key(dr)
+
+    def merge(allr):
+        if key not in allr:
+            allr[key] = dr
+            return dr
+        r = allr[key]
+        assert [e["k"] for e in r["rows"]] == [e["k"] for e in dr["rows"]], "the k nodes differ"
+        assert r["E"] == dr["E"] and r["<P^2>"] == dr["<P^2>"], "another Phi"
+        for name in ("sizes", "c_L", "a_L"):
+            r[name][L] = dr[name][L]
+        for e, ed in zip(r["rows"], dr["rows"]):
+            e[L] = ed[L]
+        r[f"seconds {L}"] = {"build": dr["seconds build"], "all": dr["seconds"]}
+        return r
+    return vl.update(merge)
+
+
+def merge_s(s, approx=False):
+    """Merge the ³S part's record `s` (he_2p_ver_lnk.rows with channels=("S",)) into the stored record of the same key
+    (sizes, c_L, a_L and rows get an "S" entry; the pole data are added), as `srows` did since run 82; run 88: under
+    he_2p_ver_lnk.update's lock, and stored as a new record if there is none yet (a ³S job beside its ³Pᵉ job)."""
+    key = vl.key(s)
+
+    def merge(allr):
+        if key not in allr:
+            r = dict(s)
+            r["seconds S"] = s["seconds"]
+            if approx:
+                r["S approx"] = True
+            allr[key] = r
+            return r
+        r = allr[key]
+        assert r["E"] == s["E"] and r["<P^2>"] == s["<P^2>"], "another Phi"
+        for name in ("sizes", "c_L", "a_L"):
+            r[name]["S"] = s[name]["S"]
+        for e, es in zip(r["rows"], s["rows"]):
+            assert e["k"] == es["k"]
+            e["S"], e["S smooth"] = es["S"], es["S smooth"]
+        for name in ("k0", "alpha W_S/N", "beta W_S/N"):
+            r[name] = s[name]
+        r["seconds S"] = s["seconds"]
+        if approx:
+            r["S approx"] = True
+        return r
+    return vl.update(merge)
 
 
 def y_share(r, L):
@@ -202,7 +245,82 @@ def top(omega=4, L="Pe", kmax=10000):
     return tab, i_s, i_d
 
 
+def extra_step(omega=4, ladder="r2xa", n=1, L="Pe", kmax=10000):
+    """Run 88: the step LADDER -> "LADDER extraN" of channel L's part (N more powers on Phi's own exponent sets in every
+    channel, he_2p_verk.channel_data's extra) at the same Phi (E and <P^2> asserted equal): the points (k, change of
+    Y_L) at k >= 10 with each record's own c_L, and the trapezoid integral over [0, kmax] (step()); with both records'
+    sizes and c_L."""
+    allr = json.load(open(vl.OUT))
+    ra, rb = allr[f"{omega} {ladder} extra{n}"], allr[f"{omega} {ladder}"]
+    assert ra["E"] == rb["E"] and ra["<P^2>"] == rb["<P^2>"], "another Phi"
+    pts, i = step(omega, f"{ladder} extra{n}", ladder, L, kmax)
+    return ([(k, y) for k, y in pts if k >= 10], i, (rb["sizes"][L], ra["sizes"][L]),
+            (mp.mpf(rb["c_L"][L]), mp.mpf(ra["c_L"][L])))
+
+
+def overlap(omega=4, sparse="r2x", dense="r2xa", n=1, L="S", kmax=10000):
+    """Run 88: whether the density step sparse -> dense and the extra step LADDER -> "LADDER extraN" fix the same error
+    of channel L's part: the trapezoid integrals over [0, kmax] (step()) of the density step at extra 0 (d0) and at
+    extra N (d1), of the extra step on sparse (e0) and on dense (e1), and of both (sparse -> "dense extraN", equal to
+    d0 + e1 = e0 + d1 up to rounding); d0 + e0 - both = d0 - d1 = e0 - e1 is their overlap. Also, per node k >= 10, the
+    two steps from sparse (d0's and e0's changes of Y_L)."""
+    xs, xd = f"{sparse} extra{n}", f"{dense} extra{n}"
+    p_d0, d0 = step(omega, dense, sparse, L, kmax)
+    _, d1 = step(omega, xd, xs, L, kmax)
+    p_e0, e0 = step(omega, xs, sparse, L, kmax)
+    _, e1 = step(omega, xd, dense, L, kmax)
+    _, both = step(omega, xd, sparse, L, kmax)
+    pe0 = dict(p_e0)
+    tab = [(k, y, pe0[k]) for k, y in p_d0 if k in pe0 and k >= 10]
+    return {"d0": d0, "d1": d1, "e0": e0, "e1": e1, "both": both}, tab
+
+
 def main(argv):
+    # run 88: the word extraN (rows, drows, srows) builds with N more powers on Phi's own exponent sets
+    extra = next((int(w[5:]) for w in argv if w.startswith("extra") and w[5:].isdigit()), 0)
+    argv = [w for w in argv if not (w.startswith("extra") and w[5:].isdigit())]
+    if argv and argv[0] == "extra":
+        om = int(argv[1]) if len(argv) > 1 else 4
+        lad = argv[2] if len(argv) > 2 else "r2xa"
+        n = int(argv[3]) if len(argv) > 3 else 1
+        fine = argv[4] if len(argv) > 4 else None       # a ladder: per node, the extra step over the step lad -> fine
+        allr = json.load(open(vl.OUT))
+        rec = allr[f"{om} {lad} extra{n}"]
+        print(f"W3c run 88: P_ver's parts of 2³P at omega {om}: the step {lad} -> {lad} extra{n} ({n} more power(s) on "
+              "Phi's own exponent sets in every channel, at the same Phi); Y_L = k [p_L - c_L] with each record's own c_L "
+              "(NOTES.md section 104). Estimates.")
+        for L in [x for x in ("S", "Pe", "De") if x in rec["c_L"]]:
+            tab, i, sz, cl = extra_step(om, lad, n, L)
+            cmp_ = fine and f"{om} {fine}" in allr and L in allr[f"{om} {fine}"]["c_L"]
+            pf, i_f = step(om, fine, lad, L) if cmp_ else ([], None)
+            pf = dict(pf)
+            print(f"  {L}: sizes {sz[0]} -> {sz[1]}; c_L {mp.nstr(cl[0], 15)} -> {mp.nstr(cl[1], 15)} (change "
+                  f"{mp.nstr(cl[1] - cl[0], 4)})")
+            for k, y in tab:
+                print(f"    k {mp.nstr(k, 6):>7}: change of Y_L {mp.nstr(y, 5)}"
+                      + (f"; step {lad} -> {fine} {mp.nstr(pf[k], 5)}, ratio {mp.nstr(y / pf[k], 3)}"
+                         if cmp_ and k in pf and pf[k] else ""))
+            print(f"    over [0, 1e4] (trapezoid on the nodes): {mp.nstr(i, 5)}"
+                  + (f"; step {lad} -> {fine} {mp.nstr(i_f, 5)}, ratio {mp.nstr(i / i_f, 4)}" if cmp_ else ""))
+        return
+    if argv and argv[0] == "overlap":
+        om = int(argv[1]) if len(argv) > 1 else 4
+        sparse = argv[2] if len(argv) > 2 else "r2x"
+        dense = argv[3] if len(argv) > 3 else "r2xa"
+        n = int(argv[4]) if len(argv) > 4 else 1
+        L = argv[5] if len(argv) > 5 else "S"
+        v, tab = overlap(om, sparse, dense, n, L)
+        print(f"W3c run 88: P_ver's {L} part at omega {om}: the density step {sparse} -> {dense} and the extra step "
+              f"(extra{n}) taken alone and together; Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section "
+              "104). Estimates.")
+        for k, d, e in tab:
+            print(f"  k {mp.nstr(k, 6):>7}: density step {mp.nstr(d, 4):>11}, extra step on {sparse} {mp.nstr(e, 4):>11}, "
+                  f"ratio extra/density {mp.nstr(e / d, 3) if d else '-'}")
+        print(f"  over [0, 1e4] (trapezoid on the nodes): density step at extra 0 {mp.nstr(v['d0'], 5)}, at extra{n} "
+              f"{mp.nstr(v['d1'], 5)}; extra step on {sparse} {mp.nstr(v['e0'], 5)}, on {dense} {mp.nstr(v['e1'], 5)}; "
+              f"both {mp.nstr(v['both'], 5)} (sum of the single steps {mp.nstr(v['d0'] + v['e0'], 5)}; overlap "
+              f"{mp.nstr(v['d0'] - v['d1'], 5)}, {mp.nstr((v['d0'] - v['d1']) / v['d0'], 3)} of the density step)")
+        return
     if argv and argv[0] == "second":
         om = int(argv[1]) if len(argv) > 1 else 4
         fine = argv[2] if len(argv) > 2 else "r2xq"
@@ -241,9 +359,13 @@ def main(argv):
         others = tuple(argv[4].split(",")) if len(argv) > 4 else None
         print(f"W3c run 82: P_ver's ³Pᵉ part of 2³P alone on the dense k grid, Phi(omega {om}), channel ladder {lad}"
               + (f", partner exponents {others}" if others else "") + " (he_2p_verk's matrices; NOTES.md section 98). "
-              "Estimates on finite bases.", flush=True)
-        r = rows_pe(om, lad, wk, others=others)
-        vl.store(r)
+              "Estimates on finite bases." + (f" Run 88: {extra} more power(s) on Phi's own exponent sets in every "
+                                              "channel (section 104)." if extra else ""), flush=True)
+        r = rows_pe(om, lad, wk, others=others, extra=extra)
+        if extra:       # run 88: merged into a record of the same key if a ³S job stored one first
+            store_merged(r, "Pe")
+        else:
+            vl.store(r)
         print({k: v for k, v in r.items() if k != "rows"}, flush=True)
     elif argv and argv[0] == "drows":
         # run 83: the ³Dᵉ part alone on a ladder (rows_one with L = "De"), merged into a stored record "OMEGA LADDER" if
@@ -254,8 +376,9 @@ def main(argv):
         others = tuple(argv[4].split(",")) if len(argv) > 4 else None
         print(f"W3c run 83: P_ver's ³Dᵉ part of 2³P alone on the dense k grid, Phi(omega {om}), channel ladder {lad}"
               + (f", partner exponents {others}" if others else "") + " (he_2p_verk's matrices; NOTES.md section 99). "
-              "Estimates on finite bases.", flush=True)
-        dr = rows_one(om, lad, wk, "De", others=others)
+              "Estimates on finite bases." + (f" Run 88: {extra} more power(s) on Phi's own exponent sets in every "
+                                              "channel (section 104)." if extra else ""), flush=True)
+        dr = rows_one(om, lad, wk, "De", others=others, extra=extra)
         print({k: v for k, v in dr.items() if k != "rows"}, flush=True)
         store_merged(dr, "De")
     elif argv and argv[0] == "srows":
@@ -268,22 +391,11 @@ def main(argv):
         install()
         print(f"W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega {om}), channel ladder {lad} "
               "(he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases."
-              + (" Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101)." if approx else ""),
-              flush=True)
-        s = vl.rows(om, lad, wk, channels=("S",), approx_s=approx)
-        allr = json.load(open(vl.OUT))
-        r = allr[f"{om} {lad}"]
-        for key in ("sizes", "c_L", "a_L"):
-            r[key]["S"] = s[key]["S"]
-        for e, es in zip(r["rows"], s["rows"]):
-            assert e["k"] == es["k"]
-            e["S"], e["S smooth"] = es["S"], es["S smooth"]
-        for key in ("k0", "alpha W_S/N", "beta W_S/N"):
-            r[key] = s[key]
-        r["seconds S"] = s["seconds"]
-        if approx:
-            r["S approx"] = True
-        vl.store(r)
+              + (" Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101)." if approx else "")
+              + (f" Run 88: {extra} more power(s) on Phi's own exponent sets in every channel (section 104)."
+                 if extra else ""), flush=True)
+        s = vl.rows(om, lad, wk, channels=("S",), approx_s=approx, extra=extra)
+        merge_s(s, approx)
         print({k: v for k, v in s.items() if k != "rows"}, flush=True)
     elif argv and argv[0] == "band":
         om = int(argv[1]) if len(argv) > 1 else 4

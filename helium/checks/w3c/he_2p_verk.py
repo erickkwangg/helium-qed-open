@@ -67,13 +67,15 @@ def _m(v, d=45):
 
 
 def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=("S", "Pe", "De"), others=None,
-                 approx_s=False):
+                 approx_s=False, extra=0):
     """The three even channels' matrices and sources for P_ver on chan_for(omega) (steep pairs of he_2p_pwf.LADDERS[ladder]
     if given), as in he_2p_verd.pver_n0, in arb at prec bits; and the ³S state s (two inverse-iteration steps after
     solver.lowest_eigenvalue, as he_2p_pk.Channels), k0, c and b_perp. `channels` (run 81) builds only some of them, and
     rows() needs all three; without "S" (run 82) there is no pole, s or k0. `others` (run 82) replaces chan_for's partner
     exponents of the steep pairs (default ("3/5", "2")). approx_s (run 85, NOTES.md section 101): refine s by
-    he_2p_pk_approx.refine (approximate solves) instead of ball solves, for ladders on which those fail (r2xq)."""
+    he_2p_pk_approx.refine (approximate solves) instead of ball solves, for ladders on which those fail (r2xq).
+    extra (run 88, NOTES.md section 104): chan_for's `extra`, that many more powers on Phi's own exponent sets in every
+    channel, at the same Phi (he_2p_pwf.rows' extra, run 87); 0 builds exactly as before."""
     import he_2p_pwf as pw
     from solver import lowest_eigenvalue
     mp.mp.dps = ea.DPS
@@ -89,11 +91,13 @@ def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=
     N = hv.vec_dot(X, X)
     p2 = pw.a1_direct(st)["P2"]
     steep = pw.LADDERS[ladder] if ladder and ladder != "none" else ()
-    chan = C.chan_for(omega, ver.SETS, 0, steep=steep) if others is None else \
-        C.chan_for(omega, ver.SETS, 0, steep=steep, others=tuple(others))
+    chan = C.chan_for(omega, ver.SETS, extra, steep=steep) if others is None else \
+        C.chan_for(omega, ver.SETS, extra, steep=steep, others=tuple(others))
     xq = flint.fmpq_mat([[x] for x in st.xq])
     data = {"omega": omega, "ladder": ladder or "none", "E": E, "N": N, "<P^2>": p2, "<H_B>": hb_av, "prec": prec,
             "ch": {}, "seconds": {}}
+    if extra:
+        data["extra"] = extra
     old = flint.ctx.prec
     for L in channels:
         t1 = time.time()

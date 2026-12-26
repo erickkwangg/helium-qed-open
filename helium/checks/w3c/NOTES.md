@@ -3063,6 +3063,53 @@ nothing of the lead's was seen. So it tested run 86's one-electron proposals in 
 κ = 10 for P_pwf at ω 4, one more power on Φ's own exponents in the channels, and the step below 10 for P_ver at ω 2.
 Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 88 (2026-12-26, start 16:55 UTC): the slip of runs 5 to 87, nothing of the lead's seen
+
+Run 88 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 87 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 81 to 87 (the session's start-up context listed the
+   last five of them), and the repository's top-level names.
+2. Six byte counts (the journal, the task list, `CLAIMS.md`, the preregistration, the deviations, the README) and the
+   journal's last 8 `## ` headings (W3c runs 80 to 87); then the journal's lines 5576 to 5720, W3c's entries of runs 83
+   to 87 only. This reads the journal's end by its heading list, as the blind rule asks, but before the rule was
+   printed: the order slip of runs 82 to 87.
+3. The first 50 names in this folder and their count, the names that hold "print" or "entry", and `print_entry.py`
+   in full (28 lines).
+
+Then `print_entry.py W3c` (saved to `/tmp`; each line's length and first 300 characters, lines 5 to 7 in full, the
+status line's first 3 000 characters, the notes line's first 4 000 and last 6 000); from there on the rule was kept.
+Also seen, all allowed: this file's size and last 30 `## ` headings, its first 40 `## ` and `### ` headings and lines 1
+to 8, its `### Run 8` headings, the record of run 87 with the start of sections 1 and 2 (lines 3007 to 3100), section
+103 in full; W3c's own code (`he_2p_verk.py`, `he_2p_ver_lnk.py` and `he_2p_ver_pe.py` in full, `he_2p_channels.chan_for`
+and `channel_basis`, `grep`s for `extra` in `he_2p_pwf.py`, `he_2p_pwf_gap.py`, `he_2p_pk.py` and `he_2p_pk_approx.py`,
+`he_2p_ver.py`'s `def`, `class` and `SETS` lines, and the import closures, by module name, of `he_el3p.py` and
+`he_el3p_rows.py`); W3c's stored data (the keys, sizes and timings of `he_2p_ver_lnk_rows.json` and
+`he_2p_pwf_gap_rows.json`, the `extra` lines and lines 83 to 116 of `he_2p_pwf_gap_low_output.txt`); W3c's test file
+`tests/test_w3c_2p_ver_band.py` in full; W3c3's entry (`print_entry.py W3c3`); `tools/test_shards.py` lines 1 to 40,
+the repository's `.gitignore`; the counts of `tests/` files (all 349, `test_w3_` 34); `nproc`, `free`, `ps` and `date`;
+and this run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from `tools/test_shards.py` with
+the `tests/test_w3_*` files removed by `grep -v` (only pytest's summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its byte count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+Two slips of my own, outside the blind rule: I started the fast tests at `nice 19`, could not lower it again, and
+stopped my own two test processes by their numbers (`kill`, checked with `ps`) to restart them; and the slips of
+section 104. I also stopped my own ³Dᵉ build at ω 2 on r2xa by its number for the time limit (section 104).
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), run 88's journal entry in full, the hunk headers of `git diff -U0` of the
+task list, the journal and this file, `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull
+--rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were
+printed.
+
+**Decision for run 88.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87:
+nothing of the lead's was seen. So it gave P_ver's code run 87's `extra` and measured P_ver's extra step at ω 4 and
+ω 2 and its overlap with the bottom density step (section 104). Its transcript holds no number of the lead's, so later
+runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -11374,3 +11421,89 @@ compared with the lead's or a published value.
 - Cost (side by side with each other and, for the first 16 minutes, with the fast tests): P_pwf at ω 4 on r2xq5
   1 696 s (δψ 38, channels 244, Q 79, sources 269, rows 1 066) and on r2xql 1 970 s (38, 311, 83, 310, 1 228) on two workers each; r2xa extra1 380 s (gaps only) and 638 s (dense; rows 370 s), r2xa extra2 383 s (gaps only, one worker); P_ver at ω 2 on r2xql 288 s (³Pᵉ,
   one worker) and 87 s (³S); the readers 1 s.
+
+## 104. Run 88: `extra` for P_ver of 2³P: one more power on Φ's own exponents in the channels moves P_ver's ³S part at ω 4 by about its first bottom step, and at ω 2 it overlaps the bottom density step (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: `he_2p_verk.channel_data` gains the opt-in `extra` (chan_for's `extra`: N more powers on Φ's own exponent sets in
+every channel, at the same Φ; 0 builds exactly as before), passed on by `he_2p_ver_lnk.rows(extra)` and
+`he_2p_ver_pe.rows_one(extra)`; a record built with it carries "extra" and is stored under "OMEGA LADDER extraN"
+(`he_2p_ver_lnk.key`). `he_2p_ver_lnk.update` does the read-modify-write of `he_2p_ver_lnk_rows.json` under an
+exclusive lock (a file in the system's temporary folder), and `store`, `he_2p_ver_pe.store_merged` and the new
+`he_2p_ver_pe.merge_s` (srows' merge, which now also stores a new record when there is none) use it, so a ³S job and a
+³Pᵉ job of the same basis may run side by side and merge in either order. The word `extraN` in `rows`, `drows` and
+`srows`; the reader `extra OMEGA LADDER N` (`extra_step`: per channel the change of Y_L = k [p_L − c_L], each record's
+own c_L, and its trapezoid over [0, 10⁴], with E and ⟨P²⟩ asserted equal). None of these files is in the import
+closure of rule HE2P-E3's code (`he_el3p.py`, `he_el3p_rows.py`; checked by module name). Test
+`tests/test_w3c_2p_ver_extra.py`. Output `he_2p_ver_pe_extra_output.txt`; records "4 r2xa extra1" (³S, ³Pᵉ),
+"4 r2x extra1" (³S), "2 r2x extra1" (³S, ³Pᵉ, ³Dᵉ) and "2 r2xa extra1" (³S, ³Pᵉ) in `he_2p_ver_lnk_rows.json`. Every
+number is an estimate on finite bases (differences of rows between bases); the integrals over k are of differences
+between bases, by run 85's trapezoid on the 16 dense nodes, not of rows for a value. Nothing is compared with the
+lead's or a published value.
+
+- **Why.** Run 87 (section 103) found P_pwf's δψ gap mainly an error of the channels at Φ's own exponents: one more
+  power on Φ's exponent sets in every channel (`extra1`) moved P_pwf by −0.75 in I1 below 10⁴ at ω 4 on r2xa, seven
+  times its second bottom step. Its proposal 1 was to build every part with extra powers and count a step in them in
+  rule HE2P-E1's u; P_ver's code fixed chan_for's extra at 0.
+- **Checks.** With the default extra = 0 the ³Pᵉ part alone at ω 2 without steep functions equals run 73's stored rows
+  to 20 digits (the test). With extra = 1 every channel keeps its extra-0 functions (at ω 1: ³S 27 → 48, ³Pᵉ 7 → 17,
+  ³Dᵉ 13 → 33); Φ is the same (E and ⟨P²⟩ equal in every record pair); no channel's c_L = W b^T S^-1 b/(2N) falls (a
+  projection's norm); the ³S channel's 2³S energy falls, so k0 rises (ω 1: 0.042 710 075 → 0.042 710 887). The ³S
+  builds used `approx` (he_2p_pk_approx.refine), which run 85 found equal to the ball route to 86 digits; the extra-0
+  records "4 r2x", "4 r2xa", "2 r2x" and "2 r2xa" were built by the ball route.
+- **Results** (ΔI1 = ∫ of the change of Y_L = k [p_L − c_L], each record's own c_L, over [0, 10⁴]; the bottom steps
+  are runs 83 to 85's, the same reader):
+
+  | part | ω | ladder | sizes (extra 0 → 1) | extra step ΔI1 | the same part's bottom steps (first r2x → r2xa; second r2xa → r2xq) |
+  |---|---|---|---|---|---|
+  | ³S | 4 | r2xa | 502 → 554 | +0.085 48 | +0.075 17; +0.012 33 |
+  | ³Pᵉ | 4 | r2xa | 441 → 474 | +0.091 65 | +3.261; +0.105 5 |
+  | ³S | 4 | r2x | 430 → 482 | +0.145 07 | (+0.075 17 from r2x) |
+  | ³S | 2 | r2x | 152 → 182 | +49.78 | +19.70; −11.60 |
+  | ³Pᵉ | 2 | r2x | 121 → 137 | +105.60 | +104.74; +18.86 |
+  | ³Dᵉ | 2 | r2x | 345 → 379 | +112.54 | not built |
+  | ³S | 2 | r2xa | 176 → 206 | +35.15 | (−11.60 from r2xa) |
+  | ³Pᵉ | 2 | r2xa | 145 → 161 | +20.64 | (+18.86 from r2xa) |
+- **At ω 4, P_ver's extra step is small beside P_pwf's.** On r2xa the ³S and ³Pᵉ parts move by +0.085 and +0.092
+  (together +0.177), against P_pwf's −0.750 (run 87, same ladder and Φ). For the ³S part that is about its first bottom
+  step and seven times its second, as a flat +8.66 × 10⁻⁶ to +8.95 × 10⁻⁶ in Y_S from k = 500 to 10⁴ (rising to
+  1.17 × 10⁻⁵ at 10⁵), the shape of P_pwf's Q rows' extra step (section 103). For the ³Pᵉ part it is 0.87 times its
+  second bottom step, in the same shape: 0.86 to 0.89 times it at every node from k = 100 to 10⁵.
+- **The extra step and the density step fix mostly the same error.** `overlap` takes both steps alone and together
+  from r2x: for ³S at ω 4 the density step r2x → r2xa is +0.075 2 with extra 0 and +0.015 6 with extra1; the extra step
+  is +0.145 1 on r2x and +0.085 5 on r2xa; both together +0.160 7, not the sum +0.220 2. The overlap (d0 − d1 = e0 −
+  e1) is 0.059 6, 79 % of the density step. At ω 2 it is 81 % for ³Pᵉ (both 125.4, sum 210.3) and 74 % for ³S (54.8
+  against 69.5).
+- **At ω 2 the ³Pᵉ part's two steps are the same at every node.** On r2x the extra step over the density step is
+  0.98 to 1.02 from k = 100 to 10⁵ (1.17 at k = 10); on r2xa the extra step over the second bottom step is 1.01 to 1.11
+  (1.09 in the integral). So for ³Pᵉ an extra power and a bottom density step act as one: whichever comes first takes
+  about 80 % of the pair.
+- **At ω 2 the ³Dᵉ part's extra step follows the ³Pᵉ part's.** It is 1.05 to 1.07 times it at every node from k = 100
+  to 10⁵ (1.066 in the integral; 0.86 at k = 10). Per (2L + 1)/9 share the three parts' extra steps are 448 (³S), 317
+  (³Pᵉ) and 203 (³Dᵉ), so they do not follow the shares. Whether ³Dᵉ follows ³Pᵉ at ω 4 too is not measured.
+- **What it means (estimates; the causes are guesses).**
+  1. P_ver's ³S and ³Pᵉ parts at ω 4 move by +0.18 with one more power, a quarter of P_pwf's −0.75 and of the other
+     sign, so in P_L1 part of the extra step cancels. ³Dᵉ is open; if it were 1.07 times ³Pᵉ as at ω 2, P_ver would move
+     by about +0.27 and P_L1 by about −0.48 (an estimate from one ratio at the crude ω 2).
+  2. For ³Pᵉ and ³S the extra power and the bottom density step overlap by 74 % to 81 %, so adding their steps as
+     independent errors would count most of it twice. P_pwf's δψ gap is the exception: there three steps below 10 cut
+     it by 3 % and one power by 44 % (section 103), so its overlap is small; for P_pwf the overlap itself is not measured
+     (it needs P_pwf on r2x extra1).
+  3. Why the ³Pᵉ steps agree node by node is open. Both add flexibility where the steep functions take over from Φ's
+     own: the half-steps from below, the powers from above.
+- **For rule HE2P-E1 (proposals).**
+  1. Build every part on the dense bottom with extra powers (r2xq extra1 or more), and take u from steps made on that
+     basis (a further power, a further bottom step, a step below 10), not from steps on extra 0 added up.
+  2. For P_ver's ³Dᵉ part, ask the DGX Spark for an extra1 job beside W3c3's (`drows 4 LADDER WORKERS extra1`; a
+     new `needs-spark` task, as CLAUDE.md asks, once the rule's ladder is chosen).
+- Not covered: ³Pᵉ at ω 4 on r2x extra1 (the overlap for ³Pᵉ at ω 4; about 35 CPU-minutes); the ³Dᵉ part's density
+  step at ω 2 (`drows 2 r2xa 1`, extra 0, to see whether it too follows the ³Pᵉ part's; started at 17:30 UTC and stopped
+  by me at 17:39, before any row, for the time limit; about 25 minutes on one worker); extra2 for P_ver; P_pwf on r2x
+  extra1 (its overlap) and on r2xq extra1; P_ver below 10 at ω 4; ³Dᵉ at ω 4.
+- My slips: I started the fast tests at `nice 19`, where the builds starved them, and could not lower the niceness
+  again (unprivileged), so after 12 minutes I stopped my own two test processes by their numbers and restarted them at
+  normal priority; my first draft of the output file gave three wrong start times and my first draft of this section
+  two ranges too narrow (the ³S offset's and the ω 2 ³Pᵉ ratio's), all fixed before the commit; I stopped my own ³Dᵉ
+  build at ω 2 on r2xa before any row (above), so nothing of it was stored.
+- Cost (side by side with each other and, from 17:15 UTC, with the fast tests): ω 4 on r2xa ³Pᵉ 1 889 s (build 1 857 s
+  on two workers) and ³S 683 s (558 s on two workers); ω 4 on r2x ³S 941 s (one worker); ω 2 on r2x ³Pᵉ 294 s, ³S
+  120 s and ³Dᵉ 1 286 s, on r2xa ³Pᵉ 368 s and ³S 183 s (one worker each); the readers 1 s.

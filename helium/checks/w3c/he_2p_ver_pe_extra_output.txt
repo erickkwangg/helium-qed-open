@@ -1,0 +1,344 @@
+W3c run 88 (NOTES.md section 104): P_ver of 2³P with one more power on Phi's own exponent sets in every channel (extra1), at the same Phi; builds' logs (OMP_NUM_THREADS=1, side by side with each other and with the fast tests) and the readers. Estimates on finite bases; differences between bases only; no value of E_L1, no QED number.
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows 4 r2xa 2 extra1 (started 17:01 UTC)
+W3c run 82: P_ver's ³Pᵉ part of 2³P alone on the dense k grid, Phi(omega 4), channel ladder r2xa (he_2p_verk's matrices; NOTES.md section 98). Estimates on finite bases. Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 4 s)
+  k       0: Pe 0.067135238612636
+  k       1: Pe 0.20165468013867
+  k      10: Pe 0.57052956195054
+  k     100: Pe 0.69177687817855
+  k     200: Pe 0.69757750031421
+  k     300: Pe 0.69921868798186
+  k     500: Pe 0.70034909795829
+  k    1000: Pe 0.70103300699654
+  k    2000: Pe 0.70129154971382
+  k    3000: Pe 0.70135873803742
+  k    5000: Pe 0.7014027565497
+  k   10000: Pe 0.70142807643701
+  k   20000: Pe 0.70143722535442
+  k   30000: Pe 0.70143953651918
+  k   50000: Pe 0.70144102589131
+  k  100000: Pe 0.70144186850108
+{'omega': 4, 'ladder': 'r2xa', 'sizes': {'Pe': 474}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'Pe': 1857, 'all': 1866}, 'extra': 1, 'c_L': {'Pe': '0.70144233368868691077'}, 'a_L': {'Pe': '-1.9879049228427507694e-8'}, 'seconds': 1889}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows 4 r2xa 2 approx extra1 (started 17:01 UTC)
+W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega 4), channel ladder r2xa (he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases. Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101). Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 6 s)
+  k       0: S smooth -0.23505407253648, S -0.43980736496492
+  k       1: S smooth 0.067241746393144, S 0.018259279243398
+  k      10: S smooth 0.18224670232711, S 0.17774671370205
+  k     100: S smooth 0.21914884658693, S 0.21870257637753
+  k     200: S smooth 0.22086027116758, S 0.22063723899787
+  k     300: S smooth 0.22133301716889, S 0.22118435192029
+  k     500: S smooth 0.2216503222901, S 0.22156113411378
+  k    1000: S smooth 0.22183366730403, S 0.22178907733006
+  k    2000: S smooth 0.22189754327301, S 0.22187524931448
+  k    3000: S smooth 0.22191250634019, S 0.2218976439297
+  k    5000: S smooth 0.22192123360997, S 0.22191231627337
+  k   10000: S smooth 0.22192521495352, S 0.22192075632636
+  k   20000: S smooth 0.22192603547762, S 0.22192380617432
+  k   30000: S smooth 0.22192606285866, S 0.22192457665874
+  k   50000: S smooth 0.22192596492117, S 0.22192507320232
+  k  100000: S smooth 0.22192580000128, S 0.22192535414227
+{'omega': 4, 'ladder': 'r2xa', 'sizes': {'S': 554}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'S': 558, 'all': 598}, 'extra': 1, 'k0': '0.042065729030416355845', 'alpha W_S/N': '-0.04458586031236573', 'beta W_S/N': '-0.002237852902700916', 'c_L': {'S': '0.22192550928045752218'}, 'a_L': {'S': '-7.9186903428310117678e-6'}, 'seconds': 683}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows 2 r2x 1 extra1 (started 17:01 UTC)
+W3c run 82: P_ver's ³Pᵉ part of 2³P alone on the dense k grid, Phi(omega 2), channel ladder r2x (he_2p_verk's matrices; NOTES.md section 98). Estimates on finite bases. Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 3 s)
+  k       0: Pe 0.067450229374655
+  k       1: Pe 0.20157700734065
+  k      10: Pe 0.57024866466239
+  k     100: Pe 0.69154454003648
+  k     200: Pe 0.69735448982532
+  k     300: Pe 0.6989983873139
+  k     500: Pe 0.70013088644567
+  k    1000: Pe 0.70081650677926
+  k    2000: Pe 0.70107598284183
+  k    3000: Pe 0.70114348384053
+  k    5000: Pe 0.70118775340515
+  k   10000: Pe 0.70121328091534
+  k   20000: Pe 0.70122256015699
+  k   30000: Pe 0.70122492343299
+  k   50000: Pe 0.70122646023931
+  k  100000: Pe 0.70122734535416
+{'omega': 2, 'ladder': 'r2x', 'sizes': {'Pe': 137}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 286, 'all': 292}, 'extra': 1, 'c_L': {'Pe': '0.70122789009507471955'}, 'a_L': {'Pe': '-6.1343293126159056457e-5'}, 'seconds': 294}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows 2 r2x 1 approx extra1 (started after the previous one ended)
+W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega 2), channel ladder r2x (he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases. Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101). Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 4 s)
+  k       0: S smooth -0.21710201478824, S -0.41660745962401
+  k       1: S smooth 0.068940651437661, S 0.019548198332166
+  k      10: S smooth 0.18285805196236, S 0.17831995438942
+  k     100: S smooth 0.21926156121222, S 0.21881150696874
+  k     200: S smooth 0.22084340750871, S 0.22061848406302
+  k     300: S smooth 0.22126696610911, S 0.22111704017446
+  k     500: S smooth 0.2215452782843, S 0.22145533377534
+  k    1000: S smooth 0.22170282253703, S 0.22165785442635
+  k    2000: S smooth 0.22175675403393, S 0.22173427101444
+  k    3000: S smooth 0.22176916091151, S 0.22175417246203
+  k    5000: S smooth 0.22177626870138, S 0.22176727574218
+  k   10000: S smooth 0.22177945039559, S 0.22177495395742
+  k   20000: S smooth 0.22178011253825, S 0.22177786432952
+  k   30000: S smooth 0.22178014125432, S 0.2217786424508
+  k   50000: S smooth 0.22178006781865, S 0.22177916853765
+  k  100000: S smooth 0.22177993959013, S 0.22177948995004
+{'omega': 2, 'ladder': 'r2x', 'sizes': {'S': 182}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'S': 105, 'all': 115}, 'extra': 1, 'k0': '0.042132122476244474566', 'alpha W_S/N': '-0.04496396740315758', 'beta W_S/N': '-0.002248572637859892', 'c_L': {'S': '0.22177973484175973915'}, 'a_L': {'S': '-0.0067058775424651197366'}, 'seconds': 120}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py drows 2 r2x 1 extra1 (started after the previous one ended)
+W3c run 83: P_ver's ³Dᵉ part of 2³P alone on the dense k grid, Phi(omega 2), channel ladder r2x (he_2p_verk's matrices; NOTES.md section 99). Estimates on finite bases. Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 4 s)
+  k       0: De -0.98768694758053
+  k       1: De 0.27834607658201
+  k      10: De 0.92942695279734
+  k     100: De 1.1300373696547
+  k     200: De 1.1396792086907
+  k     300: De 1.1424103119473
+  k     500: De 1.1442929198582
+  k    1000: De 1.1454331780921
+  k    2000: De 1.1458647994917
+  k    3000: De 1.1459770742563
+  k    5000: De 1.1460506884591
+  k   10000: De 1.1460931029695
+  k   20000: De 1.1461084888469
+  k   30000: De 1.1461123956632
+  k   50000: De 1.1461149272931
+  k  100000: De 1.1461163751455
+{'omega': 2, 'ladder': 'r2x', 'sizes': {'De': 379}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'De': 1250, 'all': 1263}, 'extra': 1, 'c_L': {'De': '1.1461172306387314529'}, 'a_L': {'De': '-9.2188016138738382582e-5'}, 'seconds': 1286}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows 2 r2xa 1 extra1 (started 17:08 UTC)
+W3c run 82: P_ver's ³Pᵉ part of 2³P alone on the dense k grid, Phi(omega 2), channel ladder r2xa (he_2p_verk's matrices; NOTES.md section 98). Estimates on finite bases. Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 4 s)
+  k       0: Pe 0.067451497373099
+  k       1: Pe 0.20157518691077
+  k      10: Pe 0.57027765477045
+  k     100: Pe 0.69157523707663
+  k     200: Pe 0.69738164661661
+  k     300: Pe 0.6990247332806
+  k     500: Pe 0.70015659071188
+  k    1000: Pe 0.70084149168143
+  k    2000: Pe 0.70110047253699
+  k    3000: Pe 0.70116779230564
+  k    5000: Pe 0.70121190966512
+  k   10000: Pe 0.70123730008025
+  k   20000: Pe 0.70124648250827
+  k   30000: Pe 0.70124880479053
+  k   50000: Pe 0.70125030370842
+  k  100000: Pe 0.70125115458191
+{'omega': 2, 'ladder': 'r2xa', 'sizes': {'Pe': 161}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 354, 'all': 366}, 'extra': 1, 'c_L': {'Pe': '0.70125163170681306102'}, 'a_L': {'Pe': '-4.8831980933232306780e-5'}, 'seconds': 368}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows 2 r2xa 1 approx extra1 (started after the previous one ended)
+W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega 2), channel ladder r2xa (he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases. Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101). Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 3 s)
+  k       0: S smooth -0.21710624462126, S -0.41660523444578
+  k       1: S smooth 0.068940961343207, S 0.019548174701173
+  k      10: S smooth 0.18285389265466, S 0.17831576318357
+  k     100: S smooth 0.21928359125433, S 0.21883353383491
+  k     200: S smooth 0.2208664166606, S 0.22064149162732
+  k     300: S smooth 0.22129113368689, S 0.22114120669393
+  k     500: S smooth 0.22157030986701, S 0.22148036472311
+  k    1000: S smooth 0.22172781932511, S 0.22168285089698
+  k    2000: S smooth 0.22178137286839, S 0.22175888969018
+  k    3000: S smooth 0.22179369295269, S 0.2217787043974
+  k    5000: S smooth 0.22180078427439, S 0.2217917912517
+  k   10000: S smooth 0.22180395718964, S 0.22179946071973
+  k   20000: S smooth 0.22180458550509, S 0.22180233728049
+  k   30000: S smooth 0.22180459756288, S 0.22180309874878
+  k   50000: S smooth 0.22180451243678, S 0.22180361314943
+  k  100000: S smooth 0.22180437762375, S 0.22180392798049
+{'omega': 2, 'ladder': 'r2xa', 'sizes': {'S': 206}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'S': 162, 'all': 174}, 'extra': 1, 'k0': '0.042132122841028653911', 'alpha W_S/N': '-0.04496428484429989', 'beta W_S/N': '-0.002248574576471380', 'c_L': {'S': '0.22180415769021265747'}, 'a_L': {'S': '-0.0065748873072785328871'}, 'seconds': 183}
+
+--- run 88: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows 4 r2x 1 approx extra1 (started 17:15 UTC)
+W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega 4), channel ladder r2x (he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases. Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101). Run 88: 1 more power(s) on Phi's own exponent sets in every channel (section 104).
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 8 s)
+  k       0: S smooth -0.23505407417405, S -0.43980736126666
+  k       1: S smooth 0.067241746610543, S 0.018259279362989
+  k      10: S smooth 0.18224670036286, S 0.17774671172788
+  k     100: S smooth 0.21914882125684, S 0.21870255104644
+  k     200: S smooth 0.2208602477934, S 0.22063721562319
+  k     300: S smooth 0.22133299334353, S 0.22118432809459
+  k     500: S smooth 0.22165029819119, S 0.22156111001467
+  k    1000: S smooth 0.22183364370747, S 0.22178905373341
+  k    2000: S smooth 0.22189752020825, S 0.22187522624966
+  k    3000: S smooth 0.2219124834393, S 0.22189762102878
+  k    5000: S smooth 0.22192121082094, S 0.22191229348432
+  k   10000: S smooth 0.22192519225945, S 0.22192073363227
+  k   20000: S smooth 0.22192601286546, S 0.22192378356216
+  k   30000: S smooth 0.22192604028033, S 0.22192455408042
+  k   50000: S smooth 0.22192594237359, S 0.22192505065474
+  k  100000: S smooth 0.22192577748033, S 0.22192533162132
+{'omega': 4, 'ladder': 'r2x', 'sizes': {'S': 482}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'S': 856, 'all': 890}, 'extra': 1, 'k0': '0.042065729028932042562', 'alpha W_S/N': '-0.04458586041172406', 'beta W_S/N': '-0.002237852897346867', 'c_L': {'S': '0.22192548681131599760'}, 'a_L': {'S': '-7.9999162308759424155e-6'}, 'seconds': 941}
+
+--- run 88: python helium/checks/w3c/he_2p_ver_pe.py extra 4 r2xa 1 r2xq
+W3c run 88: P_ver's parts of 2³P at omega 4: the step r2xa -> r2xa extra1 (1 more power(s) on Phi's own exponent sets in every channel, at the same Phi); Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section 104). Estimates.
+  S: sizes 502 -> 554; c_L 0.221924724655178 -> 0.221925509280458 (change 7.846e-7)
+    k    10.0: change of Y_L -8.8723e-6; step r2xa -> r2xq -6.3117e-7, ratio 14.1
+    k   100.0: change of Y_L -3.6499e-7; step r2xa -> r2xq -3.214e-7, ratio 1.14
+    k   200.0: change of Y_L 5.7079e-6; step r2xa -> r2xq 9.0057e-8, ratio 63.4
+    k   300.0: change of Y_L 7.6232e-6; step r2xa -> r2xq 3.03e-7, ratio 25.2
+    k   500.0: change of Y_L 8.683e-6; step r2xa -> r2xq 5.3544e-7, ratio 16.2
+    k  1000.0: change of Y_L 8.875e-6; step r2xa -> r2xq 8.013e-7, ratio 11.1
+    k  2000.0: change of Y_L 8.7063e-6; step r2xa -> r2xq 1.0361e-6, ratio 8.4
+    k  3000.0: change of Y_L 8.6621e-6; step r2xa -> r2xq 1.1771e-6, ratio 7.36
+    k  5000.0: change of Y_L 8.7087e-6; step r2xa -> r2xq 1.3562e-6, ratio 6.42
+    k 10000.0: change of Y_L 8.9469e-6; step r2xa -> r2xq 1.6007e-6, ratio 5.59
+    k 20000.0: change of Y_L 9.4701e-6; step r2xa -> r2xq 1.9459e-6, ratio 4.87
+    k 30000.0: change of Y_L 9.9362e-6; step r2xa -> r2xq 2.2463e-6, ratio 4.42
+    k 50000.0: change of Y_L 1.0642e-5; step r2xa -> r2xq 2.6778e-6, ratio 3.97
+    k 100000.0: change of Y_L 1.1746e-5; step r2xa -> r2xq 3.1512e-6, ratio 3.73
+    over [0, 1e4] (trapezoid on the nodes): 0.085479; step r2xa -> r2xq 0.012331, ratio 6.932
+  Pe: sizes 441 -> 474; c_L 0.70144225831117 -> 0.701442333688687 (change 7.538e-8)
+    k    10.0: change of Y_L 1.2787e-6; step r2xa -> r2xq 1.301e-6, ratio 0.983
+    k   100.0: change of Y_L 2.5677e-6; step r2xa -> r2xq 2.9013e-6, ratio 0.885
+    k   200.0: change of Y_L 3.0044e-6; step r2xa -> r2xq 3.4009e-6, ratio 0.883
+    k   300.0: change of Y_L 3.3856e-6; step r2xa -> r2xq 3.8403e-6, ratio 0.882
+    k   500.0: change of Y_L 4.012e-6; step r2xa -> r2xq 4.5649e-6, ratio 0.879
+    k  1000.0: change of Y_L 5.1673e-6; step r2xa -> r2xq 5.9045e-6, ratio 0.875
+    k  2000.0: change of Y_L 6.7603e-6; step r2xa -> r2xq 7.7545e-6, ratio 0.872
+    k  3000.0: change of Y_L 7.9452e-6; step r2xa -> r2xq 9.1308e-6, ratio 0.87
+    k  5000.0: change of Y_L 9.7646e-6; step r2xa -> r2xq 1.1245e-5, ratio 0.868
+    k 10000.0: change of Y_L 1.2962e-5; step r2xa -> r2xq 1.4964e-5, ratio 0.866
+    k 20000.0: change of Y_L 1.7231e-5; step r2xa -> r2xq 1.9927e-5, ratio 0.865
+    k 30000.0: change of Y_L 2.0391e-5; step r2xa -> r2xq 2.3615e-5, ratio 0.863
+    k 50000.0: change of Y_L 2.5187e-5; step r2xa -> r2xq 2.9202e-5, ratio 0.863
+    k 100000.0: change of Y_L 3.3575e-5; step r2xa -> r2xq 3.8981e-5, ratio 0.861
+    over [0, 1e4] (trapezoid on the nodes): 0.091654; step r2xa -> r2xq 0.1055, ratio 0.8688
+
+--- run 88: python helium/checks/w3c/he_2p_ver_pe.py overlap 4 r2x r2xa 1 S
+W3c run 88: P_ver's S part at omega 4: the density step r2x -> r2xa and the extra step (extra1) taken alone and together; Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section 104). Estimates.
+  k    10.0: density step   -4.407e-7, extra step on r2x   -9.108e-6, ratio extra/density 20.7
+  k   100.0: density step    2.546e-6, extra step on r2x    1.895e-6, ratio extra/density 0.744
+  k   200.0: density step    1.933e-6, extra step on r2x     7.46e-6, ratio extra/density 3.86
+  k   300.0: density step    2.547e-6, extra step on r2x    9.763e-6, ratio extra/density 3.83
+  k   500.0: density step    3.956e-6, extra step on r2x    1.182e-5, ratio extra/density 2.99
+  k  1000.0: density step    5.197e-6, extra step on r2x    1.294e-5, ratio extra/density 2.49
+  k  2000.0: density step    5.679e-6, extra step on r2x    1.319e-5, ratio extra/density 2.32
+  k  3000.0: density step    6.222e-6, extra step on r2x    1.359e-5, ratio extra/density 2.18
+  k  5000.0: density step    7.702e-6, extra step on r2x    1.481e-5, ratio extra/density 1.92
+  k 10000.0: density step    1.085e-5, extra step on r2x    1.755e-5, ratio extra/density 1.62
+  k 20000.0: density step    1.395e-5, extra step on r2x    2.056e-5, ratio extra/density 1.47
+  k 30000.0: density step    1.592e-5, extra step on r2x    2.258e-5, ratio extra/density 1.42
+  k 50000.0: density step    1.909e-5, extra step on r2x    2.581e-5, ratio extra/density 1.35
+  k 100000.0: density step    2.551e-5, extra step on r2x    3.207e-5, ratio extra/density 1.26
+  over [0, 1e4] (trapezoid on the nodes): density step at extra 0 0.075172, at extra1 0.015583; extra step on r2x 0.14507, on r2xa 0.085479; both 0.16065 (sum of the single steps 0.22024; overlap 0.059589, 0.793 of the density step)
+
+--- run 88: python helium/checks/w3c/he_2p_ver_pe.py extra 2 r2x 1 r2xa
+W3c run 88: P_ver's parts of 2³P at omega 2: the step r2x -> r2x extra1 (1 more power(s) on Phi's own exponent sets in every channel, at the same Phi); Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section 104). Estimates.
+  S: sizes 152 -> 182; c_L 0.221138372313692 -> 0.22177973484176 (change 0.0006414)
+    k    10.0: change of Y_L -0.0073732; step r2x -> r2xa -0.00074512, ratio 9.9
+    k   100.0: change of Y_L -0.0055415; step r2x -> r2xa 0.00038377, ratio -14.4
+    k   200.0: change of Y_L -0.00232; step r2x -> r2xa 0.00015599, ratio -14.9
+    k   300.0: change of Y_L -0.00046024; step r2x -> r2xa 0.00053269, ratio -0.864
+    k   500.0: change of Y_L 0.0015619; step r2x -> r2xa 0.0012656, ratio 1.23
+    k  1000.0: change of Y_L 0.0033752; step r2x -> r2xa 0.0017946, ratio 1.88
+    k  2000.0: change of Y_L 0.0043202; step r2x -> r2xa 0.0015508, ratio 2.79
+    k  3000.0: change of Y_L 0.0047982; step r2x -> r2xa 0.0015143, ratio 3.17
+    k  5000.0: change of Y_L 0.0055519; step r2x -> r2xa 0.0019153, ratio 2.9
+    k 10000.0: change of Y_L 0.0067799; step r2x -> r2xa 0.0029147, ratio 2.33
+    k 20000.0: change of Y_L 0.0079531; step r2x -> r2xa 0.0035666, ratio 2.23
+    k 30000.0: change of Y_L 0.0086533; step r2x -> r2xa 0.0037834, ratio 2.29
+    k 50000.0: change of Y_L 0.0097502; step r2x -> r2xa 0.0042761, ratio 2.28
+    k 100000.0: change of Y_L 0.011862; step r2x -> r2xa 0.0057608, ratio 2.06
+    over [0, 1e4] (trapezoid on the nodes): 49.781; step r2x -> r2xa 19.696, ratio 2.527
+  Pe: sizes 121 -> 137; c_L 0.70105597347171 -> 0.701227890095075 (change 0.0001719)
+    k    10.0: change of Y_L 0.0012906; step r2x -> r2xa 0.0011042, ratio 1.17
+    k   100.0: change of Y_L 0.0034434; step r2x -> r2xa 0.0035197, ratio 0.978
+    k   200.0: change of Y_L 0.003795; step r2x -> r2xa 0.0037299, ratio 1.02
+    k   300.0: change of Y_L 0.004254; step r2x -> r2xa 0.0041897, ratio 1.02
+    k   500.0: change of Y_L 0.0050554; step r2x -> r2xa 0.0050403, ratio 1.0
+    k  1000.0: change of Y_L 0.0063662; step r2x -> r2xa 0.0063498, ratio 1.0
+    k  2000.0: change of Y_L 0.0080098; step r2x -> r2xa 0.0079046, ratio 1.01
+    k  3000.0: change of Y_L 0.0092421; step r2x -> r2xa 0.0090964, ratio 1.02
+    k  5000.0: change of Y_L 0.011193; step r2x -> r2xa 0.011061, ratio 1.01
+    k 10000.0: change of Y_L 0.01464; step r2x -> r2xa 0.014623, ratio 1.0
+    k 20000.0: change of Y_L 0.019107; step r2x -> r2xa 0.019166, ratio 0.997
+    k 30000.0: change of Y_L 0.022333; step r2x -> r2xa 0.022416, ratio 0.996
+    k 50000.0: change of Y_L 0.027249; step r2x -> r2xa 0.02742, ratio 0.994
+    k 100000.0: change of Y_L 0.035864; step r2x -> r2xa 0.036384, ratio 0.986
+    over [0, 1e4] (trapezoid on the nodes): 105.6; step r2x -> r2xa 104.74, ratio 1.008
+  De: sizes 345 -> 379; c_L 1.1459245197786 -> 1.14611723063873 (change 0.0001927)
+    k    10.0: change of Y_L 0.0011039
+    k   100.0: change of Y_L 0.0036639
+    k   200.0: change of Y_L 0.0039964
+    k   300.0: change of Y_L 0.00449
+    k   500.0: change of Y_L 0.0053704
+    k  1000.0: change of Y_L 0.006782
+    k  2000.0: change of Y_L 0.0085219
+    k  3000.0: change of Y_L 0.0098327
+    k  5000.0: change of Y_L 0.011926
+    k 10000.0: change of Y_L 0.015637
+    k 20000.0: change of Y_L 0.020412
+    k 30000.0: change of Y_L 0.023851
+    k 50000.0: change of Y_L 0.029093
+    k 100000.0: change of Y_L 0.038292
+    over [0, 1e4] (trapezoid on the nodes): 112.54
+
+--- run 88: python helium/checks/w3c/he_2p_ver_pe.py extra 2 r2xa 1 r2xq
+W3c run 88: P_ver's parts of 2³P at omega 2: the step r2xa -> r2xa extra1 (1 more power(s) on Phi's own exponent sets in every channel, at the same Phi); Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section 104). Estimates.
+  S: sizes 176 -> 206; c_L 0.221205076382657 -> 0.221804157690213 (change 0.0005991)
+    k    10.0: change of Y_L -0.0069142; step r2xa -> r2xq -0.0012874, ratio 5.37
+    k   100.0: change of Y_L -0.0061648; step r2xa -> r2xq -0.0019972, ratio 3.09
+    k   200.0: change of Y_L -0.0027591; step r2xa -> r2xq -0.0013546, ratio 2.04
+    k   300.0: change of Y_L -0.0010698; step r2xa -> r2xq -0.001043, ratio 1.03
+    k   500.0: change of Y_L 0.00060027; step r2xa -> r2xq -0.0007777, ratio -0.772
+    k  1000.0: change of Y_L 0.0021543; step r2xa -> r2xq -0.0006492, ratio -3.32
+    k  2000.0: change of Y_L 0.0031611; step r2xa -> r2xq -0.00074867, ratio -4.22
+    k  3000.0: change of Y_L 0.0036112; step r2xa -> r2xq -0.00089262, ratio -4.05
+    k  5000.0: change of Y_L 0.0040999; step r2xa -> r2xq -0.0011577, ratio -3.54
+    k 10000.0: change of Y_L 0.0047044; step r2xa -> r2xq -0.0016635, ratio -2.83
+    k 20000.0: change of Y_L 0.0053886; step r2xa -> r2xq -0.0022751, ratio -2.37
+    k 30000.0: change of Y_L 0.0058733; step r2xa -> r2xq -0.002641, ratio -2.22
+    k 50000.0: change of Y_L 0.0065623; step r2xa -> r2xq -0.0031514, ratio -2.08
+    k 100000.0: change of Y_L 0.0076192; step r2xa -> r2xq -0.0041227, ratio -1.85
+    over [0, 1e4] (trapezoid on the nodes): 35.147; step r2xa -> r2xq -11.604, ratio -3.029
+  Pe: sizes 145 -> 161; c_L 0.7012006982076 -> 0.701251631706813 (change 5.093e-5)
+    k    10.0: change of Y_L 0.00023889; step r2xa -> r2xq 0.00025975, ratio 0.92
+    k   100.0: change of Y_L 0.00061924; step r2xa -> r2xq 0.0006114, ratio 1.01
+    k   200.0: change of Y_L 0.00074811; step r2xa -> r2xq 0.00071578, ratio 1.05
+    k   300.0: change of Y_L 0.0008456; step r2xa -> r2xq 0.00079929, ratio 1.06
+    k   500.0: change of Y_L 0.00099648; step r2xa -> r2xq 0.00093221, ratio 1.07
+    k  1000.0: change of Y_L 0.0012597; step r2xa -> r2xq 0.001168, ratio 1.08
+    k  2000.0: change of Y_L 0.0016013; step r2xa -> r2xq 0.0014742, ratio 1.09
+    k  3000.0: change of Y_L 0.0018463; step r2xa -> r2xq 0.0016949, ratio 1.09
+    k  5000.0: change of Y_L 0.0022053; step r2xa -> r2xq 0.0020153, ratio 1.09
+    k 10000.0: change of Y_L 0.0027926; step r2xa -> r2xq 0.0025308, ratio 1.1
+    k 20000.0: change of Y_L 0.0035557; step r2xa -> r2xq 0.0032176, ratio 1.11
+    k 30000.0: change of Y_L 0.0041095; step r2xa -> r2xq 0.0037294, ratio 1.1
+    k 50000.0: change of Y_L 0.0049217; step r2xa -> r2xq 0.0044791, ratio 1.1
+    k 100000.0: change of Y_L 0.0062418; step r2xa -> r2xq 0.0056769, ratio 1.1
+    over [0, 1e4] (trapezoid on the nodes): 20.636; step r2xa -> r2xq 18.862, ratio 1.094
+
+--- run 88: python helium/checks/w3c/he_2p_ver_pe.py overlap 2 r2x r2xa 1 Pe
+W3c run 88: P_ver's Pe part at omega 2: the density step r2x -> r2xa and the extra step (extra1) taken alone and together; Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section 104). Estimates.
+  k    10.0: density step    0.001104, extra step on r2x    0.001291, ratio extra/density 1.17
+  k   100.0: density step     0.00352, extra step on r2x    0.003443, ratio extra/density 0.978
+  k   200.0: density step     0.00373, extra step on r2x    0.003795, ratio extra/density 1.02
+  k   300.0: density step     0.00419, extra step on r2x    0.004254, ratio extra/density 1.02
+  k   500.0: density step     0.00504, extra step on r2x    0.005055, ratio extra/density 1.0
+  k  1000.0: density step     0.00635, extra step on r2x    0.006366, ratio extra/density 1.0
+  k  2000.0: density step    0.007905, extra step on r2x     0.00801, ratio extra/density 1.01
+  k  3000.0: density step    0.009096, extra step on r2x    0.009242, ratio extra/density 1.02
+  k  5000.0: density step     0.01106, extra step on r2x     0.01119, ratio extra/density 1.01
+  k 10000.0: density step     0.01462, extra step on r2x     0.01464, ratio extra/density 1.0
+  k 20000.0: density step     0.01917, extra step on r2x     0.01911, ratio extra/density 0.997
+  k 30000.0: density step     0.02242, extra step on r2x     0.02233, ratio extra/density 0.996
+  k 50000.0: density step     0.02742, extra step on r2x     0.02725, ratio extra/density 0.994
+  k 100000.0: density step     0.03638, extra step on r2x     0.03586, ratio extra/density 0.986
+  over [0, 1e4] (trapezoid on the nodes): density step at extra 0 104.74, at extra1 19.772; extra step on r2x 105.6, on r2xa 20.636; both 125.37 (sum of the single steps 210.34; overlap 84.964, 0.811 of the density step)
+
+--- run 88: python helium/checks/w3c/he_2p_ver_pe.py overlap 2 r2x r2xa 1 S
+W3c run 88: P_ver's S part at omega 2: the density step r2x -> r2xa and the extra step (extra1) taken alone and together; Y_L = k [p_L - c_L] with each record's own c_L (NOTES.md section 104). Estimates.
+  k    10.0: density step  -0.0007451, extra step on r2x   -0.007373, ratio extra/density 9.9
+  k   100.0: density step   0.0003838, extra step on r2x   -0.005541, ratio extra/density -14.4
+  k   200.0: density step    0.000156, extra step on r2x    -0.00232, ratio extra/density -14.9
+  k   300.0: density step   0.0005327, extra step on r2x  -0.0004602, ratio extra/density -0.864
+  k   500.0: density step    0.001266, extra step on r2x    0.001562, ratio extra/density 1.23
+  k  1000.0: density step    0.001795, extra step on r2x    0.003375, ratio extra/density 1.88
+  k  2000.0: density step    0.001551, extra step on r2x     0.00432, ratio extra/density 2.79
+  k  3000.0: density step    0.001514, extra step on r2x    0.004798, ratio extra/density 3.17
+  k  5000.0: density step    0.001915, extra step on r2x    0.005552, ratio extra/density 2.9
+  k 10000.0: density step    0.002915, extra step on r2x     0.00678, ratio extra/density 2.33
+  k 20000.0: density step    0.003567, extra step on r2x    0.007953, ratio extra/density 2.23
+  k 30000.0: density step    0.003783, extra step on r2x    0.008653, ratio extra/density 2.29
+  k 50000.0: density step    0.004276, extra step on r2x     0.00975, ratio extra/density 2.28
+  k 100000.0: density step    0.005761, extra step on r2x     0.01186, ratio extra/density 2.06
+  over [0, 1e4] (trapezoid on the nodes): density step at extra 0 19.696, at extra1 5.0617; extra step on r2x 49.781, on r2xa 35.147; both 54.843 (sum of the single steps 69.477; overlap 14.634, 0.743 of the density step)

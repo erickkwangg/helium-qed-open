@@ -36,12 +36,16 @@ KS = ("0", "1", "10", "100", "200", "300", "500", "1000", "2000", "3000", "5000"
       "100000")       # he_2p_pwf_ps.KS_DENSE
 
 
-def rows(omega=4, ladder="r2x", workers=3, channels=("S", "Pe"), ks=KS, prec=vk.PREC, approx_s=False):
+def rows(omega=4, ladder="r2x", workers=3, channels=("S", "Pe"), ks=KS, prec=vk.PREC, approx_s=False, extra=0):
+    """extra (run 88, NOTES.md section 104): he_2p_verk.channel_data's extra (that many more powers on Phi's own
+    exponent sets in every channel); the record then carries "extra" and is stored under "OMEGA LADDER extraN"."""
     t0 = time.time()
-    data = vk.channel_data(omega, ladder, workers, prec=prec, channels=channels, approx_s=approx_s)
+    data = vk.channel_data(omega, ladder, workers, prec=prec, channels=channels, approx_s=approx_s, extra=extra)
     E, N, p2, hb_av, k0 = data["E"], data["N"], data["<P^2>"], data["<H_B>"], data["k0"]
     out = {"omega": omega, "ladder": ladder, "sizes": {L: d["n"] for L, d in data["ch"].items()},
            "E": mp.nstr(E, 20), "<H_B>": mp.nstr(hb_av, 16), "<P^2>": mp.nstr(p2, 16), "seconds build": data["seconds"]}
+    if extra:
+        out["extra"] = extra
     old = flint.ctx.prec
     flint.ctx.prec = prec
     try:
@@ -80,13 +84,33 @@ def rows(omega=4, ladder="r2x", workers=3, channels=("S", "Pe"), ks=KS, prec=vk.
     return out
 
 
+def key(r):
+    """A record's key in OUT: "OMEGA LADDER", and " extraN" after it for a record built with extra (run 88)."""
+    return f"{r['omega']} {r['ladder']}" + (f" extra{r['extra']}" if r.get("extra") else "")
+
+
+def update(fn):
+    """Run 88: load OUT, let fn change the dict of records in place, and write it back atomically, all under an
+    exclusive lock (a file in the system's temporary folder), so that P_ver jobs may store side by side (run 85's notes:
+    store had no lock). Returns fn's value."""
+    import fcntl
+    import tempfile
+    with open(os.path.join(tempfile.gettempdir(), "w3c_" + os.path.basename(OUT) + ".lock"), "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            allr = json.load(open(OUT)) if os.path.exists(OUT) else {}
+            res = fn(allr)
+            tmp = OUT + ".tmp"
+            with open(tmp, "w") as fh:
+                json.dump(allr, fh, indent=1)
+            os.replace(tmp, OUT)
+        finally:
+            fcntl.flock(lk, fcntl.LOCK_UN)
+    return res
+
+
 def store(r):
-    allr = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    allr[f"{r['omega']} {r['ladder']}"] = r
-    tmp = OUT + ".tmp"
-    with open(tmp, "w") as fh:
-        json.dump(allr, fh, indent=1)
-    os.replace(tmp, OUT)
+    update(lambda allr: allr.__setitem__(key(r), r))
 
 
 def w_points(r, L, kmin=100):

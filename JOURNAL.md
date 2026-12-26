@@ -5680,3 +5680,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 17:40 UTC — W3c Blind check of W3 (run 88)
+- Did: Run 88 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (c9d91f6), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and the journal's end (by its heading list) before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits, the headings of W3c's runs 80 to 87 and its run 83 to 87 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 87's main finding.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand has two parts, P_pwf and P_ver (three channels, ³S, ³Pᵉ and ³Dᵉ). Run 87 found that giving the intermediate states one more power on the 2³P state's own exponents (`extra`) moves P_pwf by −0.75 in the k integral below 10⁴. P_ver's code could not do that yet.
+  - This run added `extra` to P_ver's code and tested it. It then built P_ver with one more power at basis size ω 4 (³S and ³Pᵉ) and at the cheap size ω 2 (all three channels). The rows file now has a lock, so two channel jobs can store at the same time.
+- Found:
+  - **At ω 4, P_ver moves much less than P_pwf.** One more power moves the ³S part by +0.085 and the ³Pᵉ part by +0.092 in the k integral below 10⁴. Together that is +0.18, a quarter of P_pwf's −0.75, and of the other sign. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **Two basis steps fix mostly the same error.** Run 83 found that P_ver needs extra steep functions at the bottom of its ladder (a "density step"). The extra power and that density step overlap by 74 % to 81 %. Example (³S, ω 4): alone they move the part by +0.145 and +0.075, but together by +0.161, not +0.220. After the extra power, the density step is only +0.016.
+  - **At ω 2 the ³Pᵉ part's two steps are equal at every photon energy.** From k = 100 to 10⁵ they agree to about 2 % (+105.6 and +104.7 in the integral). At ω 4 the ³Pᵉ part's extra step has the shape of its next bottom step, at 0.87 times its size.
+  - **At ω 2 the ³Dᵉ part follows the ³Pᵉ part.** Its extra step is 1.05 to 1.07 times the ³Pᵉ part's at every k from 100 on. ³Dᵉ at ω 4 is too big for this sandbox (DGX Spark task W3c3, which is on extra 0).
+  - **What it means (a proposal).** Rule HE2P-E1 should build on a basis that has both the dense bottom and the extra powers, and take its uncertainty from further steps on that basis. Adding up steps made separately on the old basis would count most of the error twice.
+  - Tests: the fast set passed (1 608 passed, 6 skipped, in two shards of 16 and 19 minutes, without the lead's test files). The new `tests/test_w3c_2p_ver_extra.py` passes in full (8 tests, 19 s, in the fast set). The nine W3c test files that use the changed code pass (57 tests in their fast set).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. I started the fast tests at the lowest priority, where the builds starved them. I could not raise it again, so I stopped my two test processes and restarted them. My first drafts had three wrong start times in the output file and two ranges too narrow in the notes; all fixed before the commit. I stopped one of my own builds (³Dᵉ at ω 2 on a denser ladder, for its density step) before it stored anything, for the time limit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: the ³Pᵉ overlap at ω 4 (³Pᵉ on r2x with one more power, about 35 CPU-minutes), P_pwf's overlap and P_pwf on r2xq with one more power, a second extra power for P_ver, P_ver below κ = 10 at ω 4, W3c3's rows from the DGX Spark (an extra-power ³Dᵉ job may be needed too), then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
