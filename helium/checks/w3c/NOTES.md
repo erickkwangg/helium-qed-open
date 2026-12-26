@@ -2351,7 +2351,9 @@ by `grep -v` (only the shards' file counts, 147 and 148, their count of `test_w3
 summary lines were printed). Near the end, `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and
 `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed); `git status --short` (this run's own
 files only) and `git diff --stat`; and `git pull --rebase` and `git push`, with their output in files in `/tmp` of
-which only the exit codes and byte counts were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+which only the exit codes and byte counts were printed (twice: after the first commit and after the
+timing). After the first push: `free`, `ps` counts of this run's own jobs, the channel sizes on rule ladders, and
+this run's own outputs. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
 entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
 `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
 
@@ -9152,7 +9154,7 @@ compared with W3 or with a published value.
 
 ## 86. Run 72: P_ver of 2³P in the ³Dᵉ channel by one generic form for tensor functions, its weights made by SymPy; checked against run 71's ³S and ³Pᵉ code and the exact ³Dᵉ matrices; P_ver(0) in closed form in the three channels against run 69's target, and by the channel solves (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_verd.py` (output `he_2p_verd_output.txt`), test `tests/test_w3c_2p_verd.py` (9 tests, 1 slow). Section 85's
+Code `he_2p_verd.py` (output `he_2p_verd_output.txt`), test `tests/test_w3c_2p_verd.py` (11 tests, 3 slow). Section 85's
 items 1 and 3. Values on finite bases are estimates; the checks compare two routes to the same exact quantity. Nothing
 here is compared with W3 or with a published value.
 
@@ -9195,7 +9197,16 @@ here is compared with W3 or with a published value.
   velocity (2A₁/r₁, 2B₂/r₂, A₂/r₂ + B₁/r₁) and length (2A, 2B, A + B), from he_2p_channels.de_source with A = Σx_fφ_f and
   B = −Σx_fφ̃_f.
 - **Cost.** ³Dᵉ at ω 2 with κ 10 and 640 (81 functions, all 6 561 pairs from their own bras) took 22 s on three
-  workers, about 10 ms per element and worker, with run 26's fast integrals.
+  workers, about 10 ms per element and worker, with run 26's fast integrals. After the first push (`timing_de`): on
+  the r4 ladder at ω 4 (κ 10 to 2 560; 478 ³Dᵉ functions, 114 481 elements j ≥ i) the build took 355 s on three
+  workers, 9.3 ms per element and worker. There (c1) gives 1.5 × 10⁻⁵⁰ (H) and 1.4 × 10⁻⁵¹ (S) on the whole basis, and
+  (c2) on 40 random pairs from both bras 4.6 × 10⁻⁵⁴ at worst, over each part's largest element. (A first version
+  divided by each pair's own element; one pair's element is 4.5 × 10⁻⁶⁴ of the largest, so that ratio measured
+  noise.) The steep functions dominate ³Dᵉ, since its kind 1 enters in both orders (κ, o) and (o, κ): on `half`
+  chan_for gives 526, 465 and 1 342 functions in ³S, ³Pᵉ and ³Dᵉ at ω 4, and 915, 814 and 2 326 at ω 6 (r2: 1 054,
+  1 366 and 1 706 ³Dᵉ functions at ω 5, 6 and 7). At 9.3 ms, ³Dᵉ on `half` would take about 47 minutes on three
+  workers at ω 4 and 2.3 hours at ω 6 (estimates from this rate). So a rule's ³Dᵉ needs the DGX Spark, a faster
+  route (run 27's term lists, he_pl1_fast) or a sparser ³Dᵉ ladder, chosen before its rows.
 - **P_ver(0) in closed form** (`pver0`; section 85's item 3). With x_L(0) = −ρ_L (since (H − E)⁻¹∇Φ = −RΦ for an
   eigenstate), P_ver(0) = Σ_L W_L[⟨l_L|H_B(E) − ⟨H_B⟩|l_L⟩ − 2⟨l_L|Q_B|v_L⟩]/N − ½⟨P²⟩. Here l_L and v_L are the channel
   parts of R ⊗ Φ and ∇ ⊗ Φ, each taken as one function, ⟨H_B⟩ comes from he_2p_dpsi.first (run 69's elements) and
@@ -9243,9 +9254,8 @@ here is compared with W3 or with a published value.
   the gaps above. My reading, not tested: the shared bases are nearly dependent, so the coefficients are poorly fixed
   while the functions are not. The solves are ball solves at 400 bits of the exact rational matrices, so this is not
   rounding.
-- **Not done (next):** (1) timing of the three channels on rule bases with steep ladders (half, r2; ³Dᵉ costs about
-  10 ms per element and worker on these bases, so its largest rule bases may need the DGX Spark or run 27's term-list
-  route); (2) P_ver's rows at k > 0 in the three channels, with the 2³S double pole in ³S deflated and added back in
+- **Not done (next):** (1) a faster ³Dᵉ route or a sparser ³Dᵉ ladder (cost bullet above), with its P_ver rows'
+  sensitivity to the ladder measured at small ω; (2) P_ver's rows at k > 0 in the three channels, with the 2³S double pole in ³S deflated and added back in
   closed form (section 48; `he_2p_ver.s_state` gives its factor), checked at k = 0 against this section's solve
   column; (3) the guards, D₁ and the tail; (4) rule HE2P-E1, pushed before its rows. Later runs: import `he_2p_verd`
   before calling `he_2p_ver.build(basis, L="De")`; it registers the ³Dᵉ channel there.

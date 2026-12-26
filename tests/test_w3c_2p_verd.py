@@ -143,3 +143,14 @@ def test_pver_n0_omega2(G):
     out = G.pver_n0(2, workers=2, hb_av=mp.mpf("-1.969856258337317"))
     assert abs(mp.mpf(out["P_ver(0), x = -rho (closed form by matrices)"]) - mp.mpf("-3.5671571405027")) < 1e-12
     assert abs(mp.mpf(out["P_ver,N(0), solve"]) - mp.mpf("-3.4187843567917")) < 1e-10
+
+
+@pytest.mark.slow
+def test_de_on_r4_ladder(G):
+    """³Dᵉ on chan_for(1) with the r4 steep ladder (kappa 10 to 2560, 43 functions): (c1) on the whole basis and (c2) on
+    random pairs from both bras, over each part's largest element."""
+    import mpmath as mp
+    out = G.timing_de(1, "r4", 2, npairs=8)
+    assert mp.mpf(out["(c1) H"]) < mp.mpf(10) ** -45 and mp.mpf(out["(c1) S"]) < mp.mpf(10) ** -45
+    key = [k for k in out if k.startswith("(c2) on")][0]
+    assert max(mp.mpf(v) for v in out[key].values()) < mp.mpf(10) ** -45

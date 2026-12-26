@@ -51,6 +51,7 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verd.py check_gen [OMEGA 
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verd.py sabotage_de
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verd.py pver0 OMEGA ...   (P_ver(0) in closed form, `pver0`)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verd.py pver_n0 OMEGA ... (P_ver,N(0) by the channel solves)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_verd.py timing_de OMEGA LADDER  (³Dᵉ on a steep ladder, timed)
 """
 import os
 import sys
@@ -640,6 +641,44 @@ def pver_n0(omega, workers=3, hb_av=None, prec=400):
     return out
 
 
+def timing_de(omega=4, ladder="r4", workers=3, npairs=40, seed=72):
+    """³Dᵉ on chan_for(omega) with a steep ladder of he_2p_pwf.LADDERS (rule-like bases; section 86's item 1): the full
+    build (j >= i, mirrored) timed, (c1) T + V and S against the exact H and S on the whole basis, and (c2) on npairs
+    random pairs (i, j) computed from both bras (steep functions included)."""
+    import random
+    import he_2p_pwf as pw
+    mp.mp.dps = ea.DPS
+    all_terms((1, 2, 3))
+    basis = C.chan_for(omega, ver.SETS, 0, steep=pw.LADDERS[ladder])["De"]
+    n = len(basis)
+    t0 = time.time()
+    mats = ver.build(basis, workers, L="De")
+    t1 = time.time()
+    H, S = C.channel_matrices("De", basis)
+    t2 = time.time()
+    Hm = [[mats["T"][i][j] + mats["V"][i][j] for j in range(n)] for i in range(n)]
+    out = {"omega": omega, "ladder": ladder, "n": n, "elements (j >= i)": n * (n + 1) // 2,
+           "seconds build": round(t1 - t0), "ms per element and worker": round(1000 * (t1 - t0) * workers / (n * (n + 1) // 2), 1),
+           "seconds exact H, S": round(t2 - t1), "(c1) H": mp.nstr(ver._rel(Hm, H), 3), "(c1) S": mp.nstr(ver._rel(mats["S"], S), 3)}
+    rng = random.Random(seed)
+    pairs = [(rng.randrange(n), rng.randrange(n)) for _ in range(npairs)]
+    worst = {k: mp.mpf(0) for k in ("lap", "pfp", "breit", "mult0", "Qm")}
+    big = {k: max(abs(mats[k][i][j]) for i in range(n) for j in range(n)) for k in worst}
+    small = []
+    for i, j in pairs:
+        a = element_list(de_first_half(basis[i]), de_full(basis[j]))
+        b = element_list(de_first_half(basis[j]), de_full(basis[i]))
+        for k in worst:
+            worst[k] = max(worst[k], abs(a[k] - b[k]) / big[k])
+        small.append(abs(mats["lap"][i][j]) / big["lap"])
+    out[f"(c2) on {npairs} random pairs, both bras, over the part's largest element"] = {
+        k: mp.nstr(v, 3) for k, v in worst.items()}
+    out["smallest |lap element| of those pairs over the largest"] = mp.nstr(min(small), 3)
+    out["seconds"] = round(time.time() - t0)
+    print(out, flush=True)
+    return out
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args or args[0] == "check_gen":
@@ -654,3 +693,5 @@ if __name__ == "__main__":
     elif args[0] == "pver_n0":
         for om in args[1:]:
             pver_n0(int(om))
+    elif args[0] == "timing_de":
+        timing_de(int(args[1]) if len(args) > 1 else 4, args[2] if len(args) > 2 else "r4")
