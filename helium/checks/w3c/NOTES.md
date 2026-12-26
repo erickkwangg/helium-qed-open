@@ -3158,6 +3158,56 @@ and 88: nothing of the lead's was seen. So it measured the overlap of the extra 
 P_ver's ³Pᵉ part at ω 4 and for P_pwf, and P_pwf's extra steps up to extra3 (section 105). Its transcript holds no
 number of the lead's, so later runs may read it.
 
+### Run 90 (2026-12-26, start 18:54 UTC): the slip of runs 5 to 89, nothing of the lead's seen
+
+Run 90 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 89 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 88 and 89 (the session's start-up context listed the
+   same five), and the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, the journal's last 8 `## ` headings (W3c runs 82 to
+   89), and then the journal's lines 5597 to 5725: W3c's entries of runs 84 to 89 only. This read the journal's end by
+   its heading list, as the blind rule says, but before the rule was printed.
+3. This folder's names (all 349, in two parts) and `print_entry.py` in full (28 lines).
+
+Then `print_entry.py W3c` (its byte count and its first 6 000 bytes, the start of the status line with W3c's run 89 to
+86 notes, cut by a broken pipe; then from a copy in `/tmp` each line's length and first 160 characters, lines 5 to 7
+in full, the notes line's first 5 000 and last 3 500 characters); from there on the rule was kept.
+Also seen, all allowed: this file's size and last 12 `## ` headings, its first 5 `## ` headings, the line numbers and
+starts of its lines with "run 89" or "Run 89", the records of runs 88 and 89 (lines 3080 to 3162) and the `### Run 87`
+to `### Run 89` headings, section 105 in full; W3c's own code (`he_2p_pwf_gap.py` lines 1 to 122 and 273 to 492 and its
+`def` and `argv` lines, before this run's changes; `he_2p_pwf.rows`' first 30 lines; `he_2p_lnk_refit.offset_pair` and
+`trapezoid` with the functions after them up to line 207; `he_2p_ver_pe.py` lines 1 to 90, 127 to 237, 248 to 324, 384
+to 400 and 416 to 440 and its `def` and `argv` lines; `pool_swap_guard.sh` in full; a `grep` for `r2xql` in this
+folder's `.py` files; and the import closures, by module name, of `he_el3p.py` and `he_el3p_rows.py`); W3c's stored
+data (the keys, sizes, timings and flags of the records in `he_2p_pwf_gap_rows.json` and of the extra, r2x, r2xa and
+r2xq records in `he_2p_ver_lnk_rows.json`; the first 60 lines of `he_2p_extra_overlap_output.txt` cut at 400 characters;
+the `--- ` lines of `he_2p_ver_pe_extra_output.txt` and `he_2p_pwf_gap_low_output.txt`, and the first's lines 3 to 6 and
+`seconds` lines; the `--- ` and `W3c` lines of `he_2p_ver_pe_w2_low_output.txt`); W3c's test file
+`tests/test_w3c_2p_extra_overlap.py` in full, and the names of W3c's test files that read the two rows files or import
+`he_2p_pwf_gap`, `he_2p_ver_pe` or `he_2p_ver_lnk` (with a `grep` of them for `keys()` and the like); `tools/test_shards.py`
+lines 1 to 40; the counts of `tests/` files (350, then 351 with this run's) and `test_w3_` files (34); `nproc`, `free`,
+`swapon`, `df`, `ps`, `uptime`, `sudo -n true` and `date`; the swap guard's logs; and this run's own outputs in `/tmp` and
+this folder. The fast tests ran twice, in two shards and then in three, from `tools/test_shards.py` with the
+`tests/test_w3_*` files removed by `grep -v` (only pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+No slip of my own outside the blind rule beyond those of section 106.
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), run 90's journal entry in full, the hunk headers of `git diff -U0` of the
+task list, the journal and this file, `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull
+--rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were
+printed.
+
+**Decision for run 90.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87
+to 89: nothing of the lead's was seen. So it built P_pwf on the second bottom step and below 10 with one extra power and
+with up to six extra powers on r2xa, and P_ver's ³S part with two extra powers and below 10 at ω 4 (section 106). Its
+transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -11657,3 +11707,123 @@ published value.
   two workers), on r2xa extra2 dense 1 844 s (151, 540, 135, 280, 738; two workers) and on r2xa extra3 gaps only 894 s
   (129, 428, 71, 141, 125; one worker) and dense 1 135 s (49, 202, 49, 132, 703; four workers, alone, from 18:31
   UTC); the readers 1 to 2 s.
+
+## 106. Run 90: P_pwf of 2³P on the second bottom step and below κ = 10 with one extra power, and its extra steps on r2xa up to extra6 (gaps only from extra4) with two tail models; P_ver's ³S part with two extra powers and below κ = 10 at omega 4 (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: `he_2p_pwf_gap.py`'s `overlap` also returns the density step at extraN per node and each step's k dT at k = 10⁴
+(printed as each step's I1 over it); new reader `tail` (`extra_tail`): P_pwf's extra steps' I1 over [0, 10⁴] per part
+and summed (measured where both records are dense builds, otherwise predicted as the step's k dT at 10⁴ times the last
+dense step's factor I1 / (k dT at 10⁴)), their ratios, and two tail models after the last step, geometric at the largest
+ratio seen and a power law C n^−p through the last two steps (its tail by the Hurwitz zeta function, checked in the test
+by a direct sum); new reader `lowextra` (`low_extra`): the step below 10, r2xq → r2xql, at extra 0 and at extraN; new
+command `extrastep N LADDER …` prints run 87's `extra_gaps` for any ladders. `he_2p_ver_pe.py` gains `series`
+(`extra_series`): one channel's steps extra(N−1) → extraN on one ladder, with ratios. Neither file is in the import
+closure of rule HE2P-E3's code (`he_el3p.py`, `he_el3p_rows.py`; checked by module name). Test
+`tests/test_w3c_2p_pwf_r2xq_extra.py`. Output `he_2p_extra_tail_output.txt`; records "4 r2xq extra1" (dense), "4 r2xa
+extra4", "4 r2xa extra5", "4 r2xa extra6" and "4 r2xql extra1" (gaps only: k = 0 and 10⁴) in `he_2p_pwf_gap_rows.json`,
+and "4 r2xa extra2" and "4 r2xql" (³S part only) in `he_2p_ver_lnk_rows.json`. Every number is an estimate on finite
+bases (differences of rows between bases, gaps of a basis's large-k limit from A₁'s direct parts); the integrals over k
+are of differences between bases, by run 85's trapezoid on the 16 dense nodes, not of rows for a value. Nothing is
+compared with the lead's or a published value.
+
+- **Why.** Section 105 left open P_pwf on r2xq extra1 (the second bottom step after one extra power), P_pwf's fourth
+  extra power, extra2 for P_ver at ω 4 and P_ver below κ = 10 at ω 4; and its proposal 2 (a geometric tail in the extra
+  direction) needed more steps to show where the step ratio goes.
+- **Checks.** Every record pair has the same Φ and δψ (P_pwf: A₁'s direct parts and E2 equal; N_dpsi 238) or the same Φ
+  (P_ver: E and ⟨P²⟩ equal), asserted by the readers. Sizes as chan_for gives: P_pwf on r2xq extra1 698, 618 and 1 774
+  functions, on r2xa extra4 795, 644, 1 717, extra5 909, 729, 1 907, extra6 1 042, 831, 2 135, on r2xql extra1 770, 690,
+  1 990; P_ver's ³S part on r2xa extra2 619 and on r2xql 718. Check (a) at k = 1 on r2xq extra1: 1.5 × 10⁻⁸⁴. ³S's c_L
+  rises with each power, as a projection's norm must. `overlap`'s integrals close (both = d0 + e1 = e0 + d1) to rounding.
+- **Results: the second bottom step after one extra power** (ω 4; ΔI1 = ∫ k dT dk over [0, 10⁴] by the trapezoid on
+  the 16 dense nodes; d = the density step r2xa → r2xq, e = one more power, `extra1`):
+
+  | part | d at extra 0 | d at extra1 | e on r2xa | e on r2xq | both (r2xa → r2xq extra1) | overlap / d |
+  |---|---|---|---|---|---|---|
+  | P_pwf δψ (B) | −0.058 3 | −0.018 8 | −0.400 8 | −0.361 3 | −0.419 6 | 0.68 |
+  | P_pwf Q | −0.047 9 | −0.026 6 | −0.349 1 | −0.327 8 | −0.375 6 | 0.44 |
+  | sum | −0.106 2 | −0.045 4 | −0.749 8 | −0.689 0 | −0.795 2 | 0.57 |
+- **After one extra power the second bottom step is −0.045,** 0.43 of its size at extra 0. The first bottom step (r2x →
+  r2xa) was −1.804 at extra 0 and −0.417 at extra1 (section 105), so the second is 0.06 and then 0.11 of the first: the
+  density direction converges fast at either extra, and after the extra power both of its steps are smaller.
+- **The extra step hardly depends on the bottom.** On r2xq one more power moves δψ by −0.361 and Q by −0.328, 0.90 and
+  0.94 of what it does on r2xa; at every node from k = 100 to 10⁵ it is 0.84 to 0.91 (δψ) and 0.88 to 0.95 (Q) of it.
+  So the extra direction is not a bottom effect, and its steps measured on r2xa carry over to the denser bottom to
+  about 10 %.
+- **Below 10 the step stays at extra1, and it is another direction.** With one extra power the step r2xq → r2xql (plus
+  5/4, 5/2 and 5) shrinks only to 0.72 (δψ) and 0.84 (Q) of its size at extra 0 in k dT at 10⁴; by extra 0's factors
+  (9 693 and 9 663) it moves P_pwf by about −0.019 1 and −0.028 1 below 10⁴ (at extra 0 −0.026 4 and −0.033 3, run 87),
+  −0.047 together, as much as the second bottom step at extra1. And the extra step on r2xql is 0.98 of that on r2xq at
+  k = 10⁴ in both parts. So the steep pairs below 10 and the extra power fix different errors (unlike the bottom density
+  step and the extra power, section 105).
+- **Results: P_pwf's extra steps on r2xa** (`series`, `tail`; extra1 to extra3 dense, run 89; extra4 to extra6 gaps
+  only, their ΔI1 predicted by extra3's factors, 9 724 (δψ) and 9 851 (Q); the dense steps' factors spread 2 %):
+
+  | step | channels after it (³S, ³Pᵉ, ³Dᵉ) | δψ (B) gap after it | δψ (B) ΔI1 (ratio) | Q k dT at 10⁴ (ratio) | Q ΔI1 (ratio) | sum ΔI1 (ratio) |
+  |---|---|---|---|---|---|---|
+  | (extra 0) | 502, 441, 1 270 | 9.191 × 10⁻⁵ | | | | |
+  | 0 → 1 | 554, 474, 1 342 | 5.150 × 10⁻⁵ | −0.400 8 | −3.531 × 10⁻⁵ | −0.349 1 | −0.749 8 |
+  | 1 → 2 | 619, 518, 1 438 | 3.111 × 10⁻⁵ | −0.199 6 (0.50) | −2.008 × 10⁻⁵ (0.57) | −0.198 4 (0.57) | −0.397 9 (0.53) |
+  | 2 → 3 | 699, 574, 1 562 | 1.971 × 10⁻⁵ | −0.110 4 (0.55) | −1.254 × 10⁻⁵ (0.62) | −0.123 5 (0.62) | −0.233 9 (0.59) |
+  | 3 → 4 | 795, 644, 1 717 | 1.300 × 10⁻⁵ | −0.064 8 (0.59) | −8.133 × 10⁻⁶ (0.65) | −0.080 1 (0.65) | −0.144 9 (0.62) |
+  | 4 → 5 | 909, 729, 1 907 | 8.885 × 10⁻⁶ | −0.039 7 (0.61) | −5.583 × 10⁻⁶ (0.69) | −0.055 0 (0.69) | −0.094 7 (0.65) |
+  | 5 → 6 | 1 042, 831, 2 135 | 6.284 × 10⁻⁶ | −0.025 0 (0.63) | −3.922 × 10⁻⁶ (0.70) | −0.038 6 (0.70) | −0.063 6 (0.67) |
+- **The ratios keep growing, more and more slowly.** For the sum they are 0.53, 0.59, 0.62, 0.65 and 0.67 (rises
+  +0.057, +0.031, +0.034, +0.018; δψ 0.50 to 0.63, Q 0.57 to 0.70). Six powers move P_pwf by −1.685 below 10⁴ (δψ
+  −0.840, Q −0.845). So a geometric tail at the largest ratio seen (section 105's proposal 2) is too small: after extra3
+  it gave −0.334, while the next three steps alone add −0.303 and the ratio is still rising.
+- **Two tail models bracket what is left, and the sixth step confirms it.** After extra5: geometric at the largest
+  ratio −0.063 (δψ), −0.120 (Q), −0.178 (sum); a power law C n^−p through the last two steps p 2.20, 1.69, 1.91 and
+  tails −0.147, −0.375, −0.477. The sixth step's ratio then fell 0.30 (δψ), 0.33 (Q) and 0.35 (sum) of the way from the
+  geometric model's prediction (the last ratio) to the power law's (0.670, 0.735, 0.706), and the sixth step plus either
+  model's tail after it (−0.194 or −0.357, sum) lies inside the bracket after extra5. The power law's p grows with N
+  (after extra3 1.46, 1.17, 1.31; after extra6 2.54, 1.94, 2.18), so the steps fall faster than a power law and slower
+  than a geometric series at the current ratio. After extra6 the bracket is −0.042 to −0.086 (δψ), −0.091 to −0.229
+  (Q) and −0.130 to −0.293 (sum).
+- **For δψ the gap decides.** The δψ (B) gap falls 9.19, 5.15, 3.11, 1.97, 1.30, 0.89, 0.63 × 10⁻⁵ and the δψ rows move
+  by its change from k ≈ 10³ on (factor 9 700 to 9 900), so if the gap goes to zero from above, what is left of δψ
+  below 10⁴ is about the gap × 10⁴: 0.089 at extra5, 0.063 at extra6, both inside δψ's bracket. The Q part has no such
+  guard: its gap stays near 5 × 10⁻⁴ (4.84 × 10⁻⁴ at extra6; its steps fall by 0.39 to 0.44 per power) while its rows
+  at k = 10⁴ move by a flat offset that does not follow it.
+- **Results: P_ver's ³S part at ω 4.** The second extra power on r2xa moves it by +0.037 5 in I1 below 10⁴, 0.438 of
+  the first (+0.085 5), and 0.36 to 0.47 of it at every node from k = 500 to 10⁵. So P_ver's ³S part converges faster in
+  the extra direction than P_pwf (0.53), and its two steps add up to +0.123 against P_pwf's −1.148. Below 10 (r2xq →
+  r2xql, 646 → 718 functions) it moves by +0.012 5, as much as its second bottom step r2xa → r2xq (+0.012 3; ratio 1.015),
+  and from k = 3 000 on it is 0.97 to 1.32 times that step at every node; at ω 2 the same step was +25.1 (run 87), so
+  that was ω 2's crudeness.
+- **What it means (estimates; the causes are guesses).**
+  1. The bottom density steps are small once the basis has extra powers: −0.045 for P_pwf's second bottom step at
+     extra1, 0.43 of its size at extra 0, and +0.012 for P_ver's ³S part at extra 0.
+  2. The steep pairs below 10 are a separate direction: −0.047 for P_pwf at extra1, hardly less than at extra 0
+     (−0.060), with the extra step unchanged by them. A step below 10 belongs in u on the final basis too.
+  3. The extra direction is P_pwf's slow one: six powers move it by −1.685 below 10⁴, the last by −0.064, and the step
+     ratio still grows, now slowly (0.65 to 0.67). For δψ the gap × K guard bounds what is left (0.063 at extra6). For
+     Q nothing bounds it yet; the two models give −0.09 to −0.23 after extra6.
+  4. The Q part's slow convergence in powers of Φ's own exponents, with its gap left near 5 × 10⁻⁴, suggests that the
+     channels need functions of another kind at Φ's own scale for the Q source (a guess: the Q operator's action on Φ
+     has a feature that powers times Φ's exponentials fit only slowly).
+- **For rule HE2P-E1 (proposals).**
+  1. Build P_pwf on r2xa (or r2xq) with as many extra powers as a budget allows (gaps-only builds cost 11 to 13 minutes
+     each at extra4 to extra6 on two workers here, with a parent of about 9 GB at extra6), and take each step's ΔI1 from its
+     k dT at 10⁴ times the factor of a dense step on the same ladder (2 % spread; confirm it with one dense build at
+     extra4 or more).
+  2. For the δψ part, take the tail as the gap × 10⁴ on the last basis (it lies inside the bracket). For the Q part,
+     take the power-law model's tail, the bracket's larger end, until a guard for Q exists; or find a basis in which
+     Q's steps fall geometrically.
+  3. Count one bottom density step (r2xa → r2xq) and one step below 10 (r2xq → r2xql) on the final extra basis in u;
+     both are about −0.05 at extra1, and they do not overlap the extra power the same way (0.57 and about 0.2).
+- Not covered: P_ver's ³Pᵉ part with two extra powers at ω 4 (about 40 minutes on two workers), ³Dᵉ at ω 4 (W3c3, DGX
+  Spark, on extra 0), a dense build at extra4 or more (to confirm the factor there), a dense r2xql extra1 build (the
+  below-10 step's ΔI1 measured, not predicted), the cause of the Q part's slow convergence, and P_ver below 10 at ω 4
+  for ³Pᵉ.
+- My slips: the order slip of section 0 (an unfiltered `git log` before the helper script); my first draft of the
+  test pinned three numbers I had guessed before printing them (the power-law fields) and a factor range that excluded
+  the Q part's d0 (8 927); both were caught by the test's first run and fixed; my first `extra_series` for P_ver made its
+  c_L at mpmath's default 15 digits (fixed before any output was kept); a first cross-check of the power-law tail by
+  `mp.nsum` disagreed at 2.5 × 10⁻⁴ relative, and a direct sum showed that `nsum`, not the zeta function, was off.
+- Cost (side by side with each other and, until 19:13 UTC, with the fast tests; OMP_NUM_THREADS=1, two workers each):
+  P_pwf on r2xq extra1 dense 1 540 s (δψ 34, channels 210, Q 68, sources 227, rows 1 001), on r2xa extra4 gaps only
+  766 s (33, 237, 65, 249, 182), extra5 770 s (56, 325, 41, 150, 198), extra6 672 s (28, 277, 40, 137, 190), on r2xql
+  extra1 gaps only 536 s (28, 207, 44, 110, 147); P_ver's ³S part on r2xa extra2 452 s (build 375 s) and on r2xql 509 s
+  (build 409 s); a 6 GB swap file on the runner (run 47's recipe; removed at the end) and `pool_swap_guard.sh` on the
+  last two P_pwf builds (it never had to stop a worker; swap use was 1.8 GB at one reading) kept them out of memory trouble;
+  the readers under 2 s.

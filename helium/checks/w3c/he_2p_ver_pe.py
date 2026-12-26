@@ -29,6 +29,8 @@ under "OMEGA LADDER extraN" (channels merged into it in any order; he_2p_ver_lnk
 the step from LADDER to LADDER extraN per channel, `overlap` whether a density step and the extra step fix the same
 error.
 
+Run 90 (section 106): `series` reads channel L's steps extra(N-1) -> extraN on one ladder and their ratios.
+
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows [OMEGA [LADDER [WORKERS]]]   (default 4 halfx 3)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py drows [OMEGA [LADDER [WORKERS]]]  (³Dᵉ; 4 halfx 3)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows [OMEGA [LADDER [WORKERS [approx]]]]  (³S, merged)
@@ -38,6 +40,7 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows [OMEGA [LA
       python helium/checks/w3c/he_2p_ver_pe.py top [OMEGA [L]]                                     (default 4 Pe)
       python helium/checks/w3c/he_2p_ver_pe.py extra [OMEGA [LADDER [N [FINE]]]]                (default 4 r2xa 1)
       python helium/checks/w3c/he_2p_ver_pe.py overlap [OMEGA [SPARSE [DENSE [N [L]]]]]     (default 4 r2x r2xa 1 S)
+      python helium/checks/w3c/he_2p_ver_pe.py series [OMEGA [LADDER [TOP [L]]]]               (default 4 r2xa 2 S)
 """
 import json
 import os
@@ -275,10 +278,61 @@ def overlap(omega=4, sparse="r2x", dense="r2xa", n=1, L="S", kmax=10000):
     return {"d0": d0, "d1": d1, "e0": e0, "e1": e1, "both": both}, tab
 
 
+def extra_series(omega=4, ladder="r2xa", top=2, L="S", kmax=10000):
+    """Run 90 (section 106): channel L's steps extra(N-1) -> extraN on one ladder (N = 1 to top, where stored with an L
+    part; extra 0 is "OMEGA LADDER"), at the same Phi (E and <P^2> asserted equal): each step's trapezoid integral of
+    the change of Y_L over [0, kmax] (step(), each record's own c_L) and its ratio to the step before, the sizes and c_L,
+    and per node k >= 10 the step's change of Y_L and its ratio to the step before. Estimates."""
+    mp.mp.dps = 30
+    allr = json.load(open(vl.OUT))
+    names = {0: ladder}
+    names.update({n: f"{ladder} extra{n}" for n in range(1, top + 1)
+                  if f"{omega} {ladder} extra{n}" in allr and L in allr[f"{omega} {ladder} extra{n}"]["c_L"]})
+    r0 = allr[f"{omega} {ladder}"]
+    for n, name in names.items():
+        r = allr[f"{omega} {name}"]
+        assert r["E"] == r0["E"] and r["<P^2>"] == r0["<P^2>"], f"another Phi: {name}"
+        assert (r.get("extra") or 0) == n, name
+    out = {"sizes": {n: allr[f"{omega} {name}"]["sizes"][L] for n, name in names.items()},
+           "c_L": {n: mp.mpf(allr[f"{omega} {name}"]["c_L"][L]) for n, name in names.items()}, "steps": {}}
+    for n in sorted(names):
+        if n == 0 or n - 1 not in names:
+            continue
+        pts, i = step(omega, names[n], names[n - 1], L, kmax)
+        st = {"integral": i, "points": [(k, y) for k, y in pts if k >= 10]}
+        prev = out["steps"].get(n - 1)
+        if prev is not None:
+            st["ratio"] = i / prev["integral"]
+            pp = dict(prev["points"])
+            st["node ratios"] = [(k, y / pp[k]) for k, y in st["points"] if k in pp and pp[k]]
+        out["steps"][n] = st
+    return out
+
+
+def print_series(omega=4, ladder="r2xa", top=2, L="S"):
+    v = extra_series(omega, ladder, top, L)
+    print(f"W3c run 90: P_ver's {L} part of 2³P at omega {omega} on {ladder}: the steps extra(N-1) -> extraN, one more "
+          "power on Phi's own exponent sets in every channel each, at the same Phi; Y_L = k [p_L - c_L] with each "
+          "record's own c_L (NOTES.md section 106). Estimates on finite bases.", flush=True)
+    print("  sizes " + ", ".join(f"extra{n} {s}" for n, s in v["sizes"].items()) + "; c_L "
+          + ", ".join(f"extra{n} {mp.nstr(c, 15)}" for n, c in v["c_L"].items()))
+    for n, st in v["steps"].items():
+        print(f"  step extra{n - 1} -> extra{n}: over [0, 1e4] (trapezoid on the nodes) {mp.nstr(st['integral'], 5)}"
+              + (f" (ratio to the step before {mp.nstr(st['ratio'], 4)})" if "ratio" in st else ""))
+        nr = dict(st.get("node ratios", []))
+        print("    change of Y_L at k = " + "; ".join(
+            f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)}" + (f" ({mp.nstr(nr[k], 3)})" if k in nr else "")
+            for k, y in st["points"]), flush=True)
+
+
 def main(argv):
     # run 88: the word extraN (rows, drows, srows) builds with N more powers on Phi's own exponent sets
     extra = next((int(w[5:]) for w in argv if w.startswith("extra") and w[5:].isdigit()), 0)
     argv = [w for w in argv if not (w.startswith("extra") and w[5:].isdigit())]
+    if argv and argv[0] == "series":
+        print_series(int(argv[1]) if len(argv) > 1 else 4, argv[2] if len(argv) > 2 else "r2xa",
+                     int(argv[3]) if len(argv) > 3 else 2, argv[4] if len(argv) > 4 else "S")
+        return
     if argv and argv[0] == "extra":
         om = int(argv[1]) if len(argv) > 1 else 4
         lad = argv[2] if len(argv) > 2 else "r2xa"

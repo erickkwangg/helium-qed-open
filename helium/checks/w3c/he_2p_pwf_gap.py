@@ -30,12 +30,20 @@ Run 89 (section 105): `overlap` asks whether a bottom density step (r2x -> r2xa,
 (extraN) fix the same error of P_pwf, part by part, as he_2p_ver_pe's `overlap` does for P_ver (run 88); `series` reads
 the steps extra(N-1) -> extraN on one ladder and their ratios.
 
+Run 90 (section 106): `overlap` also gives the density step at extraN per node and each step's integral over its k dT
+at k = 1e4; `tail` predicts gaps-only extra steps from the last dense step's factor and puts two tail models (geometric,
+power law) after the last step; `extrastep` prints run 87's extra_gaps for any ladders; `lowextra` reads the step below
+10 (r2xq -> r2xql) at extra 0 and at extraN.
+
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py LADDER [OMEGA [WORKERS [dense | gap] [approx] [extraN]]]
       python helium/checks/w3c/he_2p_pwf_gap.py bottom
       python helium/checks/w3c/he_2p_pwf_gap.py second
       python helium/checks/w3c/he_2p_pwf_gap.py low
       python helium/checks/w3c/he_2p_pwf_gap.py overlap [SPARSE [DENSE [N]]]          (default r2x r2xa 1)
       python helium/checks/w3c/he_2p_pwf_gap.py series [LADDER [TOP]]                  (default r2xa 3)
+      python helium/checks/w3c/he_2p_pwf_gap.py tail [LADDER [TOP]]                    (default r2xa 4)
+      python helium/checks/w3c/he_2p_pwf_gap.py extrastep [N [LADDER ...]]             (default 1 r2xa)
+      python helium/checks/w3c/he_2p_pwf_gap.py lowextra [N]                           (default 1)
 """
 import json
 import os
@@ -365,11 +373,15 @@ def overlap(sparse="r2x", dense="r2xa", n=1, kmax=10000):
     for key in ("B", "A", "Q"):
         p = {lab: lr.offset_pair(view(r[a], key, key), view(r[b], key, key), key, kmax) for lab, a, b in steps}
         i = {lab: v["integral"] for lab, v in p.items()}
-        pd0, pe0, pe1 = (dict(p[lab]["points"]) for lab in ("d0", "e0", "e1"))
+        pd0, pe0, pe1, pd1 = (dict(p[lab]["points"]) for lab in ("d0", "e0", "e1", "d1"))
         out["parts"][key] = {"integral": i, "gap difference": {lab: v["gap difference"] for lab, v in p.items()},
                              "overlap": i["d0"] - i["d1"], "overlap / d0": (i["d0"] - i["d1"]) / i["d0"],
                              "closure": i["both"] - i["d0"] - i["e1"],
-                             "nodes": [(k, pd0[k], pe0[k], pe1[k]) for k in pd0 if k >= 10]}
+                             "nodes": [(k, pd0[k], pe0[k], pe1[k]) for k in pd0 if k >= 10],
+                             # run 90 (section 106): the density step at extra N per node, and each step's k dT at
+                             # k = 1e4, whose ratio to the step's integral says whether a gaps-only build would do
+                             "nodes d1": [(k, pd1[k]) for k in pd1 if k >= 10],
+                             "k dT at 1e4": {lab: [y for k, y in v["points"] if k == 10000][0] for lab, v in p.items()}}
     return out
 
 
@@ -392,6 +404,10 @@ def print_overlap(sparse="r2x", dense="r2xa", n=1):
         print("    k dT at k = " + "; ".join(
             f"{mp.nstr(k, 6)}: density {mp.nstr(d, 4)}, extra on {sparse} {mp.nstr(e, 4)}, on {dense} {mp.nstr(e1, 4)}"
             for k, d, e, e1 in w["nodes"]), flush=True)
+        print(f"    run 90: the density step at extra{n}, k dT at k = " + "; ".join(
+            f"{mp.nstr(k, 6)}: {mp.nstr(d, 4)}" for k, d in w["nodes d1"]), flush=True)
+        print("    run 90: each step's integral over its k dT at k = 1e4: " + ", ".join(
+            f"{lab} {mp.nstr(i[lab] / y, 5)}" for lab, y in w["k dT at 1e4"].items()), flush=True)
 
 
 def extra_series(name="r2xa", top=3, kmax=10000):
@@ -449,9 +465,132 @@ def print_series(name="r2xa", top=3):
                   flush=True)
 
 
+def extra_tail(name="r2xa", top=4, kmax=10000):
+    """Run 90 (section 106): P_pwf's extra steps on one ladder (extra_series), per part (delta psi (B), Q) and for their
+    sum, each step's I1 over [0, kmax]: the trapezoid integral where both records are dense builds, otherwise a
+    prediction, the step's k dT at k = 1e4 times the factor I1 / (k dT at 1e4) of the last dense step (and the range the
+    dense steps' factors give); each step's ratio to the one before; and a geometric tail after the last step,
+    last x r / (1 - r) with r the largest ratio seen, and a power law C n^-p through the last two steps with its next
+    ratio and its tail. Beside it the delta psi (B) part's gap x kmax on the last record (run 85's guard). Estimates:
+    the factor, the ratio and both tail models are read from the steps, not derived."""
+    v = extra_series(name, top, kmax)
+    mp.mp.dps = 30
+    ns = sorted(v["steps"])
+    out = {"parts": {}, "last": ns[-1], "dense": v["dense"], "guard B": v["gaps"][ns[-1]]["B"] * kmax}
+    for key in ("B", "Q"):
+        st = {n: v["steps"][n][key] for n in ns}
+        fac = {n: s["integral"] / s["k dT at 1e4"] for n, s in st.items() if s["integral"] is not None}
+        f_last = fac[max(fac)]
+        steps = {}
+        for n, s in st.items():
+            if s["integral"] is not None:
+                steps[n] = {"I1": s["integral"], "measured": True}
+            else:
+                ends = sorted(f * s["k dT at 1e4"] for f in fac.values())
+                steps[n] = {"I1": f_last * s["k dT at 1e4"], "measured": False, "range": (ends[0], ends[-1])}
+        out["parts"][key] = {"factors": fac, "steps": steps}
+    out["parts"]["sum"] = {"steps": {n: {"I1": out["parts"]["B"]["steps"][n]["I1"] + out["parts"]["Q"]["steps"][n]["I1"],
+                                         "measured": out["parts"]["B"]["steps"][n]["measured"]} for n in ns}}
+    for w in out["parts"].values():
+        s = w["steps"]
+        w["ratios"] = {n: s[n]["I1"] / s[n - 1]["I1"] for n in ns if n - 1 in s}
+        r = max(w["ratios"].values())
+        w["r max"] = r
+        w["tail"] = s[ns[-1]]["I1"] * r / (1 - r)
+        w["total"] = sum(x["I1"] for x in s.values())
+        # a second tail model for the ratios that still grow: a power law s_n = C n^-p through the last two steps,
+        # its next ratio (N/(N+1))^p and its tail s_N N^p zeta(p, N + 1) (Hurwitz zeta; p > 1 needed)
+        n = ns[-1]
+        if n - 1 in s:
+            p = mp.log(s[n - 1]["I1"] / s[n]["I1"]) / mp.log(mp.mpf(n) / (n - 1))
+            w["power p"] = p
+            w["power next ratio"] = (mp.mpf(n) / (n + 1)) ** p
+            w["power tail"] = s[n]["I1"] * mp.mpf(n) ** p * mp.zeta(p, n + 1) if p > 1 else None
+    return out
+
+
+def print_tail(name="r2xa", top=4):
+    v = extra_tail(name, top)
+    print(f"W3c run 90: P_pwf of 2³P at omega 4 on {name}: the extra steps' I1 over [0, 1e4] (dense steps measured, "
+          "gaps-only steps predicted by the last dense step's factor I1 / (k dT at 1e4)), their ratios and a geometric "
+          "tail after the last step at the largest ratio seen (NOTES.md section 106). Estimates on finite bases.",
+          flush=True)
+    for key, label in (("B", "delta psi (B)"), ("Q", "Q"), ("sum", "delta psi (B) + Q")):
+        w = v["parts"][key]
+        if "factors" in w:
+            print(f"  {label}: dense steps' factors I1 / (k dT at 1e4): "
+                  + ", ".join(f"extra{n} {mp.nstr(f, 5)}" for n, f in w["factors"].items()))
+        print(f"  {label}: " + "; ".join(
+            f"extra{n - 1} -> {n} {mp.nstr(s['I1'], 5)}" + ("" if s["measured"] else " (predicted"
+                                                            + (f", range {mp.nstr(s['range'][0], 5)} to "
+                                                               f"{mp.nstr(s['range'][1], 5)}" if "range" in s else "")
+                                                            + ")")
+            + (f" (ratio {mp.nstr(w['ratios'][n], 4)})" if n in w["ratios"] else "")
+            for n, s in w["steps"].items()))
+        print(f"    sum of the steps {mp.nstr(w['total'], 5)}; largest ratio {mp.nstr(w['r max'], 4)}; tail after "
+              f"extra{v['last']} at that ratio {mp.nstr(w['tail'], 4)}", flush=True)
+        if "power p" in w:
+            print(f"    run 90: a power law C n^-p through the last two steps: p {mp.nstr(w['power p'], 4)}, next ratio "
+                  f"{mp.nstr(w['power next ratio'], 4)}, tail after extra{v['last']} "
+                  + (mp.nstr(w["power tail"], 4) if w["power tail"] is not None else "none (p <= 1)"), flush=True)
+    print(f"  delta psi (B) gap x 1e4 on extra{v['last']}: {mp.nstr(v['guard B'], 4)}", flush=True)
+
+
+def low_extra(n=1, kmax=10000):
+    """Run 90 (section 106): the step below the ladders' bottom 10, r2xq -> r2xql (plus 5/4, 5/2, 5), at extra 0 (both
+    dense builds, run 87) and at extraN (r2xq extraN dense, r2xql extraN a gaps-only build), part by part, at the same
+    Phi and delta psi (asserted): each step's gap difference and k dT at k = 1e4, the extra 0 step's integral over
+    [0, kmax] and its factor integral / (k dT at 1e4), and the extraN step's integral predicted by that factor."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    names = ("r2xq", "r2xql", f"r2xq extra{n}", f"r2xql extra{n}")
+    r = {name: allr[f"4 {name}"] for name in names}
+    for name, x in r.items():
+        assert x["A1 direct"] == r["r2xq"]["A1 direct"] and x["E2"] == r["r2xq"]["E2"], f"another Phi or delta psi: {name}"
+    assert tuple(e["k"] for e in r["r2xq"]["rows"]) == KS_DENSE and tuple(e["k"] for e in r["r2xql"]["rows"]) == KS_DENSE
+    out = {"gaps": {name: gaps(x) for name, x in r.items()}, "channels": {name: x["channels"] for name, x in r.items()},
+           "parts": {}}
+    for key in ("B", "A", "Q"):
+        p0 = lr.offset_pair(view(r["r2xql"], key, key), view(r["r2xq"], key, key), key, kmax)
+        p1 = lr.offset_pair(view(r[f"r2xql extra{n}"], key, key), view(r[f"r2xq extra{n}"], key, key), key, kmax)
+        y0 = [y for k, y in p0["points"] if k == 10000][0]
+        y1 = [y for k, y in p1["points"] if k == 10000][0]
+        out["parts"][key] = {"d0": p0["integral"], "k dT d0": y0, "factor d0": p0["integral"] / y0, "k dT d1": y1,
+                             "d1 predicted": p0["integral"] / y0 * y1,
+                             "gap difference": (p0["gap difference"], p1["gap difference"])}
+    return out
+
+
+def print_low_extra(n=1):
+    v = low_extra(n)
+    print(f"W3c run 90: P_pwf of 2³P at omega 4: the step below the ladders' bottom 10, r2xq -> r2xql (plus 5/4, 5/2, 5), "
+          f"at extra 0 (dense) and at extra{n} (r2xql extra{n} k = 0 and 1e4 only; its integral predicted by the extra 0 "
+          "step's factor), by part (NOTES.md section 106). Estimates on finite bases.", flush=True)
+    for name, gp in v["gaps"].items():
+        print(f"  gap on {name:12} {v['channels'][name]}: " + ", ".join(f"{k} {mp.nstr(x, 6)}" for k, x in gp.items()))
+    for key, label in (("B", "delta psi (B)"), ("A", "delta psi (A)"), ("Q", "Q")):
+        w = v["parts"][key]
+        print(f"  {label}: at extra 0 int_0^1e4 k dT dk {mp.nstr(w['d0'], 5)}, k dT at 1e4 {mp.nstr(w['k dT d0'], 5)} "
+              f"(factor {mp.nstr(w['factor d0'], 5)}), gap difference {mp.nstr(w['gap difference'][0], 5)}; at extra{n} "
+              f"k dT at 1e4 {mp.nstr(w['k dT d1'], 5)} (ratio {mp.nstr(w['k dT d1'] / w['k dT d0'], 4)}), gap difference "
+              f"{mp.nstr(w['gap difference'][1], 5)}, int_0^1e4 predicted {mp.nstr(w['d1 predicted'], 5)}", flush=True)
+
+
 def main(argv):
     if argv and argv[0] == "bottom":
         print_bottom()
+        return
+    if argv and argv[0] == "lowextra":
+        print_low_extra(int(argv[1]) if len(argv) > 1 else 1)
+        return
+    if argv and argv[0] == "tail":
+        print_tail(argv[1] if len(argv) > 1 else "r2xa", int(argv[2]) if len(argv) > 2 else 4)
+        return
+    if argv and argv[0] == "extrastep":      # run 90: the step LADDER -> LADDER extraN on each named ladder
+        ex = int(argv[1]) if len(argv) > 1 else 1
+        for name, v in extra_gaps(tuple(argv[2:]) or ("r2xa",), ex).items():
+            _print_extra(name, v, ex)
         return
     if argv and argv[0] == "series":
         print_series(argv[1] if len(argv) > 1 else "r2xa", int(argv[2]) if len(argv) > 2 else 3)
