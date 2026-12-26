@@ -10290,8 +10290,9 @@ FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (leas
 
 ## 96. Run 80: the rows' D-type term of P_pwf's δψ part from matrix elements, D = −T2 + X + Δ + F_H, checked on single functions against helium rows; for δψ itself D grows as ln κ_top and the rows carry a ln k/k² term; the p-steep change of D sits at the ladders' top (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_xd.py` (new; output `he_2p_xd_output.txt`, rows `he_2p_xd_rows.json`), test `tests/test_w3c_2p_xd.py`
-(3 tests, 3 s, in the fast set). Section 94's proposal. Every helium number is an estimate on finite bases; the checks compare two
+Code `he_2p_xd.py` (new; output `he_2p_xd_output.txt`, rows `he_2p_xd_rows.json`) and, after the first push,
+`hyd_pl1_lnk.py`; tests `tests/test_w3c_2p_xd.py` (3 tests, 3 s) and `tests/test_w3c_hyd_pl1_lnk.py` (1 test, 10 s), in the
+fast set. Section 94's proposal. Every helium number is an estimate on finite bases; the checks compare two
 routes to one exact quantity. Nothing here is compared with the lead's or a published value.
 
 - **The step.** For any Φ, [H, P] = −(PV) with P = ∇₁ + ∇₂. So on a complete channel basis the rows' 1/k² coefficient
@@ -10333,7 +10334,9 @@ routes to one exact quantity. Nothing here is compared with the lead's or a publ
   converges (166.56 to 190.854, steps shrinking about 4-fold, as in section 92), X too (0.196 6, then 0.106 1 to
   0.108 93), and F_H rises by about 0.096 a rung. That is what δψ ≈ −(Z²/2) ln r_a Φ at each nucleus gives (Dirac's
   r^(γ − 1) at order α², the s electron's term): each ratio-4 rung adds (Z²/2) ln 4 to δψ at the nucleus. So the exact
-  δψ has Δ = ∞, and the rows' δψ part carries c ln k/k² with c = (Z³/2) 4π⟨…⟩ = 126.57.
+  δψ has Δ = ∞, and the rows' δψ part carries c ln k/k² with c = (Z³/2) 4π⟨…⟩ = 126.57 = 2C₁, twice appendix A's
+  C₁ = Z³⟨π[δ³(r₁) + δ³(r₂)]⟩ = 63.28 (section 33), the ln k/k² coefficient of the whole P_L1 (run 3's tail form for
+  1s, `hyd_pl1.remainder`: C₁ ln k + D₁, with δφ's −(Z²/2) ln r term written out in its docstring).
   - **Run 78's stored rows show it** (`lnk`). W(k) of δψ itself (not its change) runs from 268 at k = 100 to 830 at 10⁴
     and 1 146 at 10⁵. Section 43's form plus c ln k fits it with largest residuals 0.012 to 0.19 (without c: 1.6 to 19),
     with c = 136.9, 133.9, 132.3, 130.1 and 130.4 on the five windows (falling towards 126.6 on the higher windows), the
@@ -10357,17 +10360,35 @@ routes to one exact quantity. Nothing here is compared with the lead's or a publ
     gives X/ΔT2 → 8Z⁴/(Z + β)⁴: 1.580 25 at β = 1, 3.276 at β = 1/2 (limit 3.277), 2.800 at β = 3/5 (2.801). Helium's
     3.16 to 3.21 fits β ≈ 0.52, a 2p electron that sees Z ≈ 1 (an explanation, not a derivation).
 - **What it means for E_L1 of 2³P (proposals).**
-  1. The δψ part of P_pwf carries c ln k/k² with c ≈ 127 (estimate), which section 43's tail form lacks. Appendix A's
-     D₁ is a finite 1/k² coefficient of P_L1, so the sum of P_L1's parts should cancel c (P_ver or the Q part carrying
-     −c). Check that on P_ver's rows on a dense steep ladder (the stored ones, on r4 and without steep functions, are
-     ruled by their k^(−3/2) terms) and on W3c's exact He⁺ rows (run 3), whose δφ has the same −(Z²/2) ln r term, so
-     its δφ part alone should carry 2Z⁶ ln k/k² and the sum none. Until then rule HE2P-E1 should fit the tail of the
-     sum only, test that its ln k coefficient vanishes, and never fit a part's tail alone.
+  1. The δψ part of P_pwf carries c ln k/k² with c ≈ 127 = 2C₁ (estimate), while the whole P_L1 carries C₁ ln k/k²
+     (appendix A; rule HE-E1's tail form holds it). So the Q part and P_ver together must carry −C₁. Section 43's form
+     for W has no ln k term: it fits changes that leave c alone, not a part's own rows. Proposal: rule HE2P-E1 fits the
+     tail of the sum with appendix A's C₁, as rule HE-E1 does, and a part's tail only with its own ln k term. Check the
+     split first on W3c's exact He⁺ rows (run 3), whose δφ_A part alone should carry 2Z⁶ ln k/k² and the rest −Z⁶, then
+     on P_ver's rows on a dense steep ladder (the stored ones, on r4 and without steep functions, are ruled by their
+     k^(−3/2) terms). What was wrong in this item's first version (pushed in 6143aa2): it said the parts should cancel
+     c, so that the sum has no ln k term; the sum has C₁ ln k/k², which run 3's tail form already had.
   2. A change of δψ's basis moves the rows on the grid (by 5 × 10⁻⁴ or less, section 93) and their far tail. A fit window
      sees only the first. So the gap g of section 43 is defined for the sum, on one δψ for every part; the p-steep
      functions' far-tail share (ΔΔ, a cut-off effect) belongs in u through the tail estimator's calibration, not in a
      D read off the window.
   3. T2 needs the p-steep rungs up to about κ 512 (99 %); the rows on the grid do not.
+- **After the first push: how c splits among the parts.**
+  - One electron (`hyd_pl1_lnk.py`, new; output `hyd_pl1_lnk_output.txt`; test `tests/test_w3c_hyd_pl1_lnk.py`, 1 test,
+    10 s). Run 3's exact 1s rows split by its own δφ = −(Q − ⟨Q⟩)φ + δφ_A (the two sources add up to run 3's to 10⁻⁶⁰):
+    W = k²P fitted by a k + b√k + c ln k + d + (e ln k + f)/√k + (g ln k + h)/k on k = 10³ to 10⁷, 10⁴ to 10⁸ and 10⁵
+    to 10⁹ (times Z²) gives c/Z⁶ = 1.999 77, 1.999 98, 2.000 00 for δφ_A's part, −0.999 98, −0.999 97, −0.999 2 for the
+    Q part, −5 × 10⁻⁶, 5 × 10⁻⁵, 0.001 6 for P_ver, and 0.999 8, 1.000 05, 1.002 for the sum, at Z = 1 and 2 alike. So
+    δφ_A's part carries 2C₁ and the rest −C₁, as item 1 predicts, and the rest sits in the Q part alone (P_ver
+    none).
+  - Helium (`qrows 4 r2 3`, `qfit 4 r2`): run 70's he_2p_pwf.rows on the dense k grid at ω 4 (r2), Q part and δψ part
+    (B), with a b√k term added to the fit (the Q part carries a k^(−3/2) term: b = 1.99 to 2.00 B₁, B₁ = √2 Z²⟨π[…]⟩ =
+    44.75; qrows' own fits, without b√k, give the Q part c = 34 to 91 C₁ with large residuals: that form does not
+    fit it). The δψ part: c = 2.10 to 2.28 C₁ on four windows, b ≈ 0 (−0.007 to −0.001 B₁). The Q part: c = −0.98 C₁
+    on (100, 10⁴), but −0.87, −0.70 and −0.50 C₁ on windows that reach 3 × 10⁴ and 10⁵, and the sum of the two
+    1.28 to 1.60 C₁ (C₁ if P_ver carries none, as for one electron). Not steady, so these rows do not settle the
+    split in helium; cause not known (a guess: r2's channel ladder lacks functions steep enough for k ≥ 3 × 10⁴).
+    All estimates (fits on finite bases, spread over windows).
 - Precision: with the steepest functions the parts carry about 10⁻⁹ absolute (integrals at 50 digits). The first rows
   took the coefficient difference of the change at flint's default 53 bits, so the change's own Vec missed the difference
   of the two δψ's parts by 3 × 10⁻¹⁰ to 10⁻⁹; fixed (640 bits) and rerun, the gap is 3 × 10⁻³⁷ to 7 × 10⁻³⁷.

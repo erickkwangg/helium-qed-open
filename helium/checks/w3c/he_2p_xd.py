@@ -474,6 +474,64 @@ def main(argv):
             res, lim = product_beta(be)
             print(f"   product state, 2p exponent beta {be}: X/dT2 " + ", ".join(f"kappa {k}: {mp.nstr(v, 10)}" for k, v in res)
                   + f"; 8 Z^4/(Z + beta)^4 = {mp.nstr(hp._mpf(lim), 10)}", flush=True)
+    elif argv and argv[0] == "qrows":           # qrows OMEGA LADDER WORKERS: P_pwf's Q part on the dense k grid
+        om, lad, wk = int(argv[1]), argv[2], int(argv[3])
+        print(f"W3c run 80: P_pwf's Q part (and delta psi part) on he_2p_pwf_ps.KS_DENSE, Phi(omega {om}), channel ladder "
+              f"{lad} (he_2p_pwf.rows); its W(k) fitted with and without c ln k; prediction (one electron: "
+              "hyd_pl1_lnk.py) c_Q = -C1 = -Z^3 pi <delta3(r1) + delta3(r2)> (NOTES.md section 96). Estimates.", flush=True)
+        r = pw.rows(om, lad, wk, ks=pps.KS_DENSE)
+        stored = json.load(open(ROWS)) if os.path.exists(ROWS) else {}
+        stored[f"Q rows {om} {lad}"] = r
+        with open(ROWS, "w") as fh:
+            json.dump(stored, fh, indent=1)
+        import he_2p_pwf_ps_fit as pf
+        mp.mp.dps = 30
+        dsum, _, _ = delta_sum(om)
+        c1 = Z ** 3 * mp.pi * dsum
+        with_log = [lambda k: 1, lambda k: k, lambda k: mp.log(k), lambda k: 1 / mp.sqrt(k),
+                    lambda k: mp.log(k) / mp.sqrt(k)]
+        for key in ("Q", "B", "A"):
+            a1 = mp.mpf(r["A1 direct"][key])
+            pts = [(mp.mpf(e["k"]), mp.mpf(e["k"]) * (mp.mpf(e["k"]) * mp.mpf(e[key]) - a1)) for e in r["rows"]
+                   if mp.mpf(e["k"]) >= 50]
+            fits = []
+            for lo, hi in pf.WINDOWS:
+                sel = [(kv, w) for kv, w in pts if lo <= kv <= hi]
+                cc, r1 = pf.fit(sel, with_log)
+                _, r0 = pf.fit(sel, pf.FORMS["D + a k + (E + F ln k)/sqrt k"])
+                fits.append(f"({lo}, {hi}) c {mp.nstr(cc[2], 6)} = {mp.nstr(cc[2] / c1, 5)} C1 (residual "
+                            f"{mp.nstr(r1, 2)}; without c {mp.nstr(r0, 2)})")
+            print(f"   {key}: C1 = {mp.nstr(c1, 8)}; " + "; ".join(fits), flush=True)
+    elif argv and argv[0] == "qfit":            # qfit OMEGA LADDER: the stored Q rows with a sqrt k (B1-type) term too
+        om, lad = int(argv[1]), argv[2]
+        import he_2p_pwf_ps_fit as pf
+        r = json.load(open(ROWS))[f"Q rows {om} {lad}"]
+        mp.mp.dps = 30
+        dsum, _, _ = delta_sum(om)
+        c1 = Z ** 3 * mp.pi * dsum
+        b1 = mp.sqrt(2) * Z ** 2 * mp.pi * dsum
+        form = [lambda k: k, lambda k: mp.sqrt(k), lambda k: mp.log(k), lambda k: 1, lambda k: 1 / mp.sqrt(k),
+                lambda k: mp.log(k) / mp.sqrt(k)]
+        print(f"W3c run 80: the stored Q rows (omega {om}, {lad}) and their sum with the delta psi part (B), W(k) = "
+              "k [k T - A1] fitted by a k + b sqrt k + c ln k + d + (e + f ln k)/sqrt k, as for one electron "
+              f"(hyd_pl1_lnk.py); appendix A's C1 = {mp.nstr(c1, 8)}, B1 = {mp.nstr(b1, 8)} (NOTES.md section 96). "
+              "Estimates.", flush=True)
+        for key in ("Q", "B", "Q+B"):
+            if key == "Q+B":
+                a1 = mp.mpf(r["A1 direct"]["Q"]) + mp.mpf(r["A1 direct"]["B"])
+                val = lambda e: mp.mpf(e["Q"]) + mp.mpf(e["B"])  # noqa: E731
+            else:
+                a1 = mp.mpf(r["A1 direct"][key])
+                val = lambda e, key=key: mp.mpf(e[key])  # noqa: E731
+            pts = [(mp.mpf(e["k"]), mp.mpf(e["k"]) * (mp.mpf(e["k"]) * val(e) - a1)) for e in r["rows"]
+                   if mp.mpf(e["k"]) >= 50]
+            out = []
+            for lo, hi in ((100, 10000), (200, 30000), (100, 100000), (300, 100000)):
+                sel = [(kv, w) for kv, w in pts if lo <= kv <= hi]
+                cc, res = pf.fit(sel, form)
+                out.append(f"({lo}, {hi}) c {mp.nstr(cc[2], 6)} = {mp.nstr(cc[2] / c1, 4)} C1, b {mp.nstr(cc[1], 6)} = "
+                           f"{mp.nstr(cc[1] / b1, 4)} B1 (residual {mp.nstr(res, 2)})")
+            print(f"   {key}: " + "; ".join(out), flush=True)
     elif argv and argv[0] == "rungs":
         om = int(argv[1])
         print(f"W3c run 80: the parts of D for delta psi (B) by rungs of the s-steep ladder, then of the p-steep set, on "
