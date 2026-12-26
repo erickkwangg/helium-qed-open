@@ -2613,6 +2613,67 @@ the lead's was seen. So it continued E_L1 of 2³P by section 92's next step: P_p
 in δψ's basis, at k ≥ 0, and A₁'s δψ part on Φ directly (section 93). Its transcript holds no number of the lead's, so
 later runs may read it.
 
+### Run 79 (2026-12-26, start 08:23 UTC): one breach at the start, the same as runs 12, 40, 43, 46, 55 and 66, a `tail` of the journal, and what follows from them
+
+Run 79 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 78 (an unfiltered
+   `git log`). It printed only W3c's own record: run 78's commits and its log line (the session's start-up context
+   listed the same five), and a clean status.
+2. `tail -c 12000 JOURNAL.md`, a `tail` of the journal (the slip of runs 1, 34, 36, 39, 56, 61, 62 and 73). It printed
+   only W3c's own entries: the end of run 76's and runs 77 and 78 in full.
+3. **`grep -n "W3c" helium/TASKS.md | head -20; wc -l helium/TASKS.md`**, meant to find W3c's entry: the breach, the
+   command of runs 2, 12, 40, 43, 46, 55 and 66. Its output was too long for the tool, which saved it to a file outside
+   the repository and showed its first 2 KB: the start of W3's status line, as far as I can tell the same 2 KB that runs
+   12, 40, 43, 46, 55 and 66 saw. What it holds, by kind, is run 66's list (no number of theirs is repeated here): the
+   lead's final values with u of E_L2, E_L3, E_L1 and E_L of 2³S, with its rule names; how far its two precision
+   targets are met; how closely its own response confirms two large-k constants it shares with the paper's formulas,
+   and what that is worth in E_L; where one 2³S constant stands against YPP18 Table 1; its E_L minus the He⁺ value for
+   2³S with u; three large-k constants of 2³P with u, that they agree with YPP18 Table 1, and which of P_L1's it then
+   lacked; its method for 2³P in outline (a production driver, a principal value, a basis study with its steps, the
+   size its rule would take and the u it expected); and its E_L2 of 2³P with u, the published value it was compared
+   with, and the verdict. The saved file was not opened. Nothing of W3b's entry was seen.
+
+Then this file's line count, its `## ` headings and section 0's `### ` headings, lines 1 to 80, the records of runs 66
+and 78; then `print_entry.py` itself and `print_entry.py W3c` (saved to `/tmp`; the line count, each line's length and
+first 100 characters, lines 5 to 7 in full, the status line's first 3 000 characters, the notes line's first 600 and
+last 2 500 characters); from there on the rule was kept. For CI's failure: commit hashes and one date by
+`git log --format`, the names of changed files under `tests`, `tools`, `.github` and the requirements between two
+commits with `test_w3_` lines removed (three W3c test files), the last three lines of `git diff --stat` for this
+folder; CI's failed log by `gh run view --log-failed`, saved to `/tmp`, of which only lines without `test_w3_` that
+match failure patterns were printed (the failing test's lines, its assertion values and the summary count); the CI
+shard of `tests/test_w3c_2p_ver.py` at three commits by a script that printed the non-W3 file names around it and only
+a count of `test_w3_` files. Also seen, all allowed: `tests/test_w3c_2p_ver.py` lines 1 to 25 and 67 to 110,
+`tests/conftest.py`, `tools/test_shards.py`, `grep` lines of `.github/workflows/tests.yml` and of six W3c test files,
+the key count of `tests/test_times.json`; W3c's own code (`he_2p_ver.py`'s names and lines 61 to 100 and 275 to 340,
+`he_2p_dpsi.py`'s imports and lines 105 to 200, `he_pl1_hb.py` lines 1 to 175, `he_pl1_ver.clear_value_caches`,
+`he_pl1_fast.py` lines 70 to 80, 125 to 135 and 455 to 462, `hyd_2p_pl1_tail.py`'s names and lines 59 to 362,
+`hyd_2p_tail.py`'s `weights`, `a_op` and `_prec`, `he_2p_pwf_ps_fit.py` lines 40 to 80); sections 39 (its first 25
+lines), 54 (lines 6150 to 6160) and 90 (in full) and the last five lines of section 93; `nproc`, `free` and `date`;
+and this run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from `tools/test_shards.py`
+with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 152 and 152, their count of
+`test_w3_`, 0, and pytest's progress and summary lines were printed). Near the end: `tools/agent_preflight.py` once,
+with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), W3c's entry
+edited by a script that changes only that entry and prints line numbers and lengths, `git status --short`, `git diff
+--stat` and `git show --stat` of this run's own commits, and `git pull --rebase` and `git push` with their output in
+files in `/tmp` of which only the exit codes and byte counts were printed. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries (beyond the breach), W3's journal entries, `CLAIMS.md` (this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 79, as for runs 1, 2, 12, 40, 43, 46, 55 and 66.** This session has seen the lead's final 2³S
+values, the lead's E_L2 of 2³P with the published value, and two of the lead's large-k constants of P_L3 for 2³P (A₃
+among them). So run 79 forms **no helium number** (no rows, constant or channel matrix of a shared 2³P state, no value
+of any part of E_L), writes no rule, and compares nothing with W3 or with a published value. It fixes CI's failure (a
+test-isolation fix: the failing test compares two routes to one exact quantity, and only its residual was printed) and
+does one-electron work that the breach cannot steer (section 94): an error in the 2p electron's δφ on finite bases,
+against the exact δφ, and an operator identity in SymPy. The model's answers are fixed by the one-electron problem and
+checked against exact values; what a rule takes from them is left to a blind run. **For later W3c runs:** do not read
+the transcript of W3c run 79 (the W3c run that started 2026-12-26 at about 08:23 UTC). Later runs that keep the blind
+rule stay blind: this file and W3c's journal entries hold none of the lead's numbers. Lesson, the seventh time for this
+slip (runs 12, 40, 43, 46, 55, 66 and 79): the first command that reads `helium/TASKS.md` must be
+`python3 helium/checks/w3c/print_entry.py W3c`, and nothing else may read that file.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -10078,3 +10139,72 @@ quantity. Nothing here is compared with the lead's or a published value.
 - Cost (2 workers per job, two or three jobs at once on 4 cores): ω 4, 5 and 6 on r4 took 4, 5 and 7 minutes; ω 4 on r2
   and on `half` with 16 k 5 and 12 minutes; ω 5 and 6 on r2 8 and 14 minutes (ω 6 with 3 workers). Most of it is δψ's
   sources (85 to 166 s) and, on `half`, the rows (394 s).
+
+## 94. Run 79: an error in the 2p electron's δφ, in the one-electron model: the rows' D moves by −ΔT1 exactly, A₁ not at all, and the window (100, 10⁵) sees only the low rungs' share; the two-electron operator step in SymPy (one electron only; no helium number)
+
+Code `hyd_2p_dphi_basis.py` (new; output `hyd_2p_dphi_basis_output.txt`, 61 s), test
+`tests/test_w3c_hyd_2p_dphi_basis.py` (3 tests, 3 s, in the fast set). One electron only (hydrogen-like 2p, Z = 2):
+section 0's record of run 79 rules out helium numbers this run. The identities are exact (SymPy); the basis values are
+FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (least squares, residuals printed).
+
+- **Why.** Section 93 found that steep functions on the 2p electron in δψ's basis move the helium rows' D-type term by
+  about twice T2's change, and asked how the gap between the rows' D and the printed D₁ depends on δψ's basis. For one
+  electron the 2p electron's δφ is exact (section 90: δφ = gφ, g = Z/(2r) − (Z²/3) ln r − Z³r/48 + d), so a finite
+  basis can be measured against it.
+- **The identity** (`identity`). For φ an exact eigenfunction, (H − E)∇φ = −(∇V)φ, so for any error ε with finite
+  integrals 2⟨∇ε|(H − E)∇φ⟩ = 2⟨ε|∇·((∇V)φ)⟩ = 8πZ⟨ε|δ³(r)φ⟩ + 2Z⟨ε|Kφ⟩, with K = (r/r³)·∇, the K of appendix A's T1
+  (section 90's `printed_d1_2p`). On 2p φ(0) = 0. So ε moves the rows' D (the 1/k² coefficient of δφ's part
+  2⟨∇δφ|G(k)|∇φ⟩/N) by +2Z⟨ε|Kφ⟩/N, and T1 = −2Z⟨δφ_A|Kφ⟩/N by −2Z⟨ε|Kφ⟩/N: **equal and opposite**, so the gap
+  (rows' D − printed D₁) moves by twice T1's change. SymPy: the operator step on a generic S₁h(r) (residual 0); on the
+  exact δφ the rows' δφ part of D₁ by section 90's channel split is 7/3, equal to 2Z⟨δφ|Kφ⟩/N, and T1's δφ part is −7/3.
+- **The bases.** CORE = {x^m r^n e^(−rZ/2): n = 0 to 7} (Φ's analogue), then the rungs of run 77's p-steep ladder r4
+  (κ = 8·4^j up to 32 768, degree 3: x^m r^n e^(−κr), n = 0 to 3) added one at a time. On each, δφ solves
+  (E − H)δφ = (H4 − E4)φ by a bordered Galerkin solve with ⟨φ|δφ⟩ = 0 (its multiplier is 0 to 3 × 10⁻¹²¹).
+- **Results** (Z = 2; ε = δφ on the basis minus the exact δφ; ΔD by the channel split; the last two columns from
+  W(k) = k[kΔT_d(k) − ΔA₁] on section 90's ladder L240, fitted by D + (E + F ln k)/√k):
+
+  | basis | n | ΔT1 | ΔT1 / the row above | κ_top·ΔT1 | window (100, 10⁵) fit / ΔD | (10⁷, 10¹¹) fit / ΔD |
+  |---|---|---|---|---|---|---|
+  | core | 8 | 0.562 963 (76/135) | | | 1.028 | 1.000 000 4 |
+  | + κ 8 | 12 | 0.105 629 | 0.188 | 0.845 | 0.950 | 1.000 01 |
+  | + 32 | 16 | 0.025 397 | 0.240 | 0.813 | 0.363 | 1.000 19 |
+  | + 128 | 20 | 0.006 311 | 0.249 | 0.808 | 0.018 | 1.002 6 |
+  | + 512 | 24 | 0.001 583 | 0.251 | 0.811 | 0.008 5 | 1.021 |
+  | + 2 048 | 28 | 4.03 × 10⁻⁴ | 0.255 | 0.826 | 0.027 | 1.007 |
+  | + 8 192 | 32 | 1.09 × 10⁻⁴ | 0.269 | 0.889 | 0.095 | 0.709 |
+  | + 32 768 | 36 | 3.48 × 10⁻⁵ | 0.321 | 1.140 | 0.29 | 0.44 |
+
+  - **ΔD = −ΔT1 on every basis**, to 7 × 10⁻¹¹⁹ (the two sides are computed by different integrals).
+  - **A₁ does not move at all** (|ΔA₁| < 10⁻⁷⁶ on every basis). The reason, checked in SymPy: ⟨∇ε|∇φ⟩ = 2E⟨ε|φ⟩ +
+    2Z⟨ε|φ/r⟩, the first zero by ⟨φ|ε⟩ = 0, the second by Galerkin orthogonality, because (E − H)(x^m r e^(−βr)) =
+    (2/r − β)φ with x^m r e^(−βr) in every basis. In helium section 93's ΔA₁ was 5 × 10⁻⁴ or less, also small.
+  - **Each rung of ratio 4 cuts T1's error about 4-fold** (ratios 0.24 to 0.25 from κ 32 to 2 048), so the error is
+    about 0.81/κ_top there; the last two rungs gain less (0.27 and 0.32). This is run 77's pattern for T2 in helium
+    ("each rung adds about a quarter of the step before").
+  - **The rows see a rung's share of D only at k far above κ².** W(k) tends to ΔD (L240 and L200 agree to 7 × 10⁻¹⁶),
+    but slowly: with rungs up to κ_top (8 to 128) it reaches half of ΔD near k ≈ 150 to 200 κ_top² and 90 % near
+    10⁴ κ_top². On the core basis W(10⁵) is 96 % of ΔD, with κ 8 80 %, with κ 32 39 %, with κ 128 2.4 %. A fit on section 93's window (100, 10⁵) gives 103 % and 95 % of ΔD
+    on the core basis and with κ 8, but 0.9 % to 36 % once rungs from κ 32 on are in. The window sees the core's and the
+    lowest rungs' share; T1 sees all of it.
+  - **On the rule's grid the rows hardly need the steep rungs.** At k ≤ 10⁴, W moves by 1.1 × 10⁻⁵ from κ_top 128 to
+    512 and by 2.7 × 10⁻⁶ from 512 to 32 768, while ΔT1 moves by 4.7 × 10⁻³ and 1.5 × 10⁻³. So a δφ without enough
+    steep rungs puts its error mainly into the printed D₁, not into the rows on the grid.
+- **The two-electron operator step** (`identity2`, SymPy, generic F(r₁, r₂), away from the coalescence points). With
+  P = ∇₁ + ∇₂ and V = −Z/r₁ − Z/r₂ + 1/r₁₂: P(1/r₁₂) = 0; P²V = 0 there (its δ terms are 4πZ[δ³(r₁) + δ³(r₂)]); and
+  P·((PV)F) = Z(K₁ + K₂)F + Z[(r₁/r₁³)·∇₂ + (r₂/r₂³)·∇₁]F. Without the cross term the step fails (a control). So, if Φ
+  were exact, an error ε in δψ would move the rows' D by −ΔT2 + X + Δ, with X = (2Z/N)⟨ε|[(r₁/r₁³)·∇₂ + (r₂/r₂³)·∇₁]Φ⟩
+  and Δ = (8πZ/N)⟨ε|[δ³(r₁) + δ³(r₂)]Φ⟩. In one electron X = Δ = 0, which gives the −1 above.
+- **What this gives 2³P (proposals; the next blind run checks them in helium).**
+  1. In one electron the rows' D moves by −1 times T1's change; section 93 found +2.06 times T2's change in helium
+     (same sign, on the window). The difference can come from X and Δ (zero in one electron), from the finite Φ's own
+     (H − E)Φ (a term (2/N)⟨Pε|P(H − E)Φ⟩), from the ³S channel's deflated 2³S pole, or from the window. X, Δ and
+     ΔT2 need only matrix elements between δψ's basis functions and Φ, no rows, so they test section 93's fit
+     cheaply. First check that he_2p_pwf_ps's T_d and he_2p_t2's T2 use this file's sign conventions.
+  2. If helium behaves like the model, the D change fitted on section 93's window (100, 10⁵) from the p-steep
+     functions is mostly the share of the rungs up to κ ≈ 30, while T2's change holds every rung. So the gap g between the rows' D and the printed D₁ should
+     be measured with the same δψ on both sides (run 78's proposal), with enough rungs that T2 is converged (here about
+     0.8/κ_top), and its δψ part read on the window the tail estimator fits.
+  3. On the rule's grid the rows converge in δψ's steep rungs much sooner than T2 does; a rule can take the rows with
+     fewer rungs than its D₁ needs, if it says so.
+- Not covered: exchange, correlation and the screening of a real 2p electron (the model has none); the ³S channel's
+  2³S pole; P_ver and the Q part (only δφ's part of P_pwf is modelled).
