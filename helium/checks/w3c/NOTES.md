@@ -2430,16 +2430,22 @@ bullets), the start of 86 (lines 9198 to 9215) and a `grep` for section 34's S(9
 `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 148 and 148,
 their count of `test_w3_`, 0, and pytest's progress dots and summary lines were printed). Near the end:
 `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role`
-lines printed), W3c's entry again by `print_entry.py` (to check this run's edits), `git status --short` and
-`git diff --stat` (this run's own files only), and `git pull --rebase` and `git push`, with their output in files in
-`/tmp` of which only the exit codes and byte counts were printed.
+lines printed), W3c's entry again by `print_entry.py` (line lengths, the start of its status line and the end of its
+notes line, to check this run's edits), `git status --short` and `git diff --stat` (this run's own files only), and
+`git pull --rebase` and `git push`, with their output in files in `/tmp` of which only the exit codes and byte counts
+were printed (twice: after the first commit and at the end). After the first push: `ps` of this run's own jobs,
+`he_2p_dpsi.py`'s `first`, `pwf_k0` and `closed_k0`, `he_2p_pwf.py`'s `check_q2` and `he_2p_verd.py`'s `pver_n0` (their
+definitions and return lines), and this run's own outputs. Before it, also: `he_2p_pk.py` lines 39 to 120; a `grep` of
+`he_2p_ver.py`, `he_pl1_hb.py`, `he_ea.py` and `he_2p_verd.py` for their integral calls; and a `grep` of
+`tests/test_times.json` with the file's last two commit lines (R3's run 12 and the owner's, neither W3's).
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
 
 **Decision for run 74.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68 to 73: nothing of
 the lead's was seen. So it continued E_L1 of 2³P by section 87's item 2: α′ of P_ver's 2³S pole recomputed with W3c's
-2³S code (section 88). Its transcript holds no number of the lead's, so later runs may read it.
+2³S code (section 88), and after the first push section 87's item 3, the k = 0 guard with all three parts (section 89).
+Its transcript holds no number of the lead's, so later runs may read it.
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -9508,6 +9514,44 @@ bases and two regularized forms for one exact quantity. Nothing here is compared
     printed beside the rows as a diagnostic. Both are observations on one ladder at one or two ω, not a law.
 - **Not done (next):** section 87's items 1, 3 and 4: the rows on rule-sized steep ladders (³Dᵉ's cost, which the
   P_ver shares above make unavoidable), the guards
-  (P_L1(0) = P_pwf,N(0) + P_ver,N(0); the pole coefficients off undeflated rows), D₁, the tail, and rule HE2P-E1, pushed
+  (P_L1(0) = P_pwf,N(0) + P_ver,N(0), done after the first push in section 89; the pole coefficients off undeflated
+  rows), D₁, the tail, and rule HE2P-E1, pushed
   before its rows. The rule can take α′ and β′ from the ³S channel of its own bases, with route 2 as a guard at the
   largest ω_Φ (the two routes' t within, say, 5 × 10⁻⁵, route 2 on S(10)), a proposal.
+
+## 89. Run 74, after the first push: the k = 0 guard of P_L1 for 2³P with all three parts by the channel solves (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_l1_k0.py` (output `he_2p_l1_k0_output.txt`, rows `he_2p_l1_k0_rows_2_3_4_5.json` and
+`he_2p_l1_k0_rows_6.json`), test `tests/test_w3c_2p_l1_k0.py` (1 test, slow; 55 s). Section 87's item 3. Values on
+finite bases are estimates. Nothing here is compared with W3 or with a published value.
+
+- **The guard.** For an exact state P_L1(0) = P_pwf(0) + P_ver(0) = −(5/4)⟨p₁² + p₂²⟩ − 2⟨1/r⟩ (section 33), so
+  g1 = T_d,N(0) + T_Q,N(0) + P_ver,N(0) − P_L1(0), with every part by the channel solves on the same bases, is rule
+  HE-E1's guard g1 for 2³S (there |g1| < 10⁻³ was required). Here on chan_for(ω) without steep pairs: T_d,N(0) from
+  `he_2p_dpsi.pwf_k0` (δψ on the shared basis at ω plus the r4 steep set, deg 3, c ≤ 1, forms (B) and (A)), T_Q,N(0)
+  from `he_2p_pwf.check_q2`, P_ver,N(0) from run 73's stored k = 0 rows (ω 2 to 5) or run 72's `pver_n0` (ω 6), and
+  P_L1(0) by `closed_k0`'s formula on the same state. Each part agrees with sections 83, 84 and 86 at every printed
+  digit (for T_Q, its closed value plus the printed solve gap).
+
+  | ω | channels ³S, ³Pᵉ, ³Dᵉ | P_L1(0) | T_d,N(0), (B) | T_Q,N(0) | P_ver,N(0) | g1, (B) | g1, (A) |
+  |---|---|---|---|---|---|---|---|
+  | 2 | 48, 17, 33 | −5.866 307 936 | −1.298 326 345 | −1.030 740 113 | −3.418 784 357 | +1.2 × 10⁻¹ | +3.6 × 10⁻² |
+  | 3 | 78, 33, 67 | −5.866 234 068 | −1.348 242 170 | −1.034 201 160 | −3.512 080 908 | −2.8 × 10⁻² | +5.8 × 10⁻⁴ |
+  | 4 | 118, 57, 118 | −5.866 201 462 | −1.331 324 487 | −1.034 147 971 | −3.492 296 260 | +8.4 × 10⁻³ | −2.2 × 10⁻² |
+  | 5 | 170, 90, 190 | −5.866 194 465 | −1.338 783 827 | −1.034 274 192 | −3.495 812 619 | −2.7 × 10⁻³ | +9.1 × 10⁻³ |
+  | 6 | 235, 134, 286 | −5.866 193 308 | −1.336 960 129 | −1.034 279 654 | −3.494 339 705 | +6.1 × 10⁻⁴ | −2.9 × 10⁻³ |
+
+- **What it shows** (estimates):
+  - In form (B) g1 alternates in sign and shrinks 3.2- to 4.4-fold a step, as each part's solve-minus-closed gap does
+    (sections 83, 84, 86): it measures Φ's error at k = 0. At ω 6 it is +6.1 × 10⁻⁴, the first value below rule
+    HE-E1's 10⁻³.
+  - In form (A) g1 is 3 to 5 times form (B)'s from ω 4 on (−2.2 × 10⁻², +9.1 × 10⁻³, −2.9 × 10⁻³ at ω 4 to 6), after
+    a small value at ω 3 (+5.8 × 10⁻⁴) that looks accidental: form (A)'s δψ differs from form (B)'s at k = 0 by more
+    than either's solve gap (section 83: −3.1 × 10⁻², +1.2 × 10⁻², −3.5 × 10⁻³ at ω 4 to 6).
+- **For the rule (proposals).** Carry g1 in form (B) on the rule's largest Φ, |g1| < 10⁻³ as for 2³S (ω_Φ ≥ 6 meets
+  it here), and print form (A)'s g1 beside it as the forms' gap. With the r4 ladder the parts moved much less than g1
+  at ω 4 (section 86: P_ver's solve by 7.4 × 10⁻⁵; section 84: T_d within 2 × 10⁻⁶), so the guard measures Φ, not
+  the ladders.
+- Cost: 34, 47, 96 and 147 s at ω 2 to 5 and 722 s at ω 6 (three workers, while other jobs ran), most of it δψ's two
+  forms and, at ω 6, the channel build of run 72's `pver_n0` (run 73 stored no ω 6 row). The ω 2 to 5 rows were
+  written under the file's first name and renamed to the name the code now gives.
