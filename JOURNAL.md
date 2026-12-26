@@ -5442,3 +5442,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 07:00 UTC — W3c Blind check of W3 (run 77)
+- Did: Run 77 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (7b718f9), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits, and this time also printed the journal's end by `tail`, before the helper script that prints W3c's entry. Both showed only W3c's own work (runs 74 to 76). A `find` and a `grep` also ran outside W3c's folder; they printed one W3c file path and nothing else. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **The last missing term of a published formula for 2³P.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its rule must subtract a large-photon-energy constant, D₁, taken from a formula printed in YPP18 (appendix A). Run 76 computed that formula's simpler terms on the helium 2³P states. Two were left: a second-order term, which needs the state's first-order change, and an energy factor.
+  - New `he_2p_t2.py` computes both, with run 69's first-order change in both of its forms, on bases with up to 9 rungs of steep functions. The term needs one new kind of integral (a derivative divided by r³). I wrote it through an exact identity with Laplacians, so the existing exact integral code could do it.
+- Found:
+  - **The code checks hold.** The identity matches a direct numerical integral to 10⁻¹⁴ (10⁻¹² on one steep function). The other electron's form gives the same to 48 digits. The value on the state itself (−d₀/2, known by parts) is met. Two codes' norms agree to 51 digits. Every energy run 69 also printed matches it to all digits.
+  - **The second-order term is about 190.80.** It is 190.770, 190.811, 190.793, 190.804, 190.800 and 190.801 at basis sizes ω 2 to 7. The two forms' gap alternates and shrinks about 3-fold a step, to 0.003 at ω 7. For two non-interacting electrons (1s × 2p) the exact value is 190.33.
+  - **The steep functions matter, and they converge.** Without them the term is 170.86. Each rung adds about a quarter of the step before. Two more rungs add 0.0024, as that pattern predicts. Other steep sets at ω 5: an extra r power changes it by 0.0002, a higher degree by 0.00005.
+  - **The printed D₁ for 2³P.** Adding run 76's terms: −127.84, −127.35, −127.54, −127.48, −127.50 and −127.49 at ω 2 to 7, under reading (b), which run 76 showed is right for a P state. The steps come almost all from run 76's terms and shrink about 3-fold. The other form gives −127.50 at ω 7. With the steep-function corrections, about −127.49. These are estimates. For comparison (W3c's own numbers): two non-interacting electrons give −129.19, and 2³S gave −132.16.
+  - Tests: the fast set passed (1 531 passed, 6 skipped, without the lead's test files; two shards of 10 minutes each, run before the new test file existed). The new `tests/test_w3c_2p_t2.py` passes in full (4 tests, 1 slow; 22 s).
+  - No new claim: no value of E_L1 was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script), and this time also a `tail` of the journal and a `find` from the repository root; all harmless here. Two of my background jobs wrote to the same results file. I stopped them (mine) and made the file update safe. While doing so, a process pattern also matched my own shell and stopped it; nothing else was affected.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: the gap between the 2³P state's own D₁ and this printed one (section 43's route needs E_L1's integrand rows for several states on one basis); then P_ver's rows on rule-sized steep bases and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
