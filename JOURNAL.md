@@ -5222,3 +5222,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile: E_L1 of 2³P, the last open term.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 00:15 UTC — W3c Blind check of W3 (run 69)
+- Did: Run 69 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (fbfc4bc), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end only through its heading list. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Began E_L1 of 2³P**, the last open term (rule HE2P-E3 for E_L3 waits for the DGX Spark rows of task W3c2). E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its first half needs δψ, the change of the 2³P wavefunction under the Breit operator.
+  - New `he_2p_dpsi.py` computes δψ on finite basis sets. Its second-order energy E'_A serves as a check of δψ only: it is not part of E_L.
+  - YPP18 writes δψ's source in two regularized forms, (A) and (B). For the 2³P symmetry W3c already had tested code for form (B), from its 2³S work.
+  - New SymPy check: for any function, the two forms differ exactly by (Z/2)(1/r₁ + 1/r₂)(H − E) acting on it, which is zero for the exact state. So both forms give the same δψ in the limit. The file computes both and compares them.
+- Found:
+  - **The code passes its checks.**
+    - On a small basis, the overlap from the new route equals R3c's exact one to 10⁻⁵¹. The form-(B) operator is symmetric to 7 × 10⁻⁵².
+    - This file's electron density at the nucleus equals run 39's, from other code, at every printed digit.
+    - The identity's two wrong versions (the controls) fail clearly.
+  - **The first-order energies meet.** On the shared 2³P states from size ω 2 to 6, the form-(B) average and the textbook one approach each other: the gap shrinks from 4 × 10⁻³ to 6 × 10⁻⁵, about 3.4 times a step.
+  - **Steep functions at the nucleus do most of the work.** δψ has a logarithm at each nucleus, which the shared basis cannot follow.
+    - On the shared basis alone, E'_A creeps from −10.6 to −14.0 (ω 2 to 7).
+    - With a ladder of steep functions (exponents 8 to 32 768, ratio 4), it settles near −15.847. Each rung's step is 0.254 times the one before, the ladder's 1/4, as R3c found for 2³S. The tail beyond the ladder: about −3 × 10⁻⁴.
+    - More powers on the steep functions change it by only 5 × 10⁻⁶.
+  - **The two forms differ by more than any other basis effect** at these sizes: +1.1 × 10⁻³, −5.2 × 10⁻⁴ and +2.1 × 10⁻⁴ at ω 6, 7 and 8. The gap alternates in sign and shrinks.
+    - The mean of the two forms moves only −1.8 × 10⁻⁵ from ω 7 to 8. That is an observation from three sizes, not a derivation.
+    - So a later rule should use ω 7 or more and count the gap between the forms in its uncertainty (a proposal, NOTES section 83).
+  - NOTES section 83 also writes down the plan for the rest of E_L1 of 2³P: the photon-energy integrand's two parts in the three even channels, the 2³S double pole, the guards and the tail. Then a rule, pushed before its rows.
+  - Tests: the fast set passed (1 482 passed, 6 skipped, without the lead's test files; two shards of 13 and 16 minutes, run before the new test file existed). The new `tests/test_w3c_2p_dpsi.py` passes in full (6 tests, 1 slow; 13 s).
+  - No new claim: no value was formed.
+  - My mistakes:
+    - The usual order slip (commits listed before the helper script).
+    - One check first built the energy at flint's default 53 bits, which made a false 10⁻¹⁵ gap. At the solve's 640 bits the gap is 2 × 10⁻⁵⁵.
+    - My first SymPy form of the identity carried fourth derivatives that cancel, and it ran 6 minutes. I stopped it by its process number and checked the short form (2 s).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P, by section 83's plan: δψ's part of the integrand in the three even channels and the Q term; then the second part, with its 2³S double pole; then guards and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

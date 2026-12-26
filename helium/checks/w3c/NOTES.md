@@ -2207,6 +2207,42 @@ tests, and pushed it before any row of its bases on its grid existed. Its transc
 later runs may read it. The rule of run 4 stands, and run 56's: run the preflight with `GITHUB_OUTPUT` and
 `GITHUB_STEP_SUMMARY` unset.
 
+### Run 69 (2026-12-25, start 23:38 UTC): the slip of runs 5 to 68, nothing of the lead's seen
+
+Run 69 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 68. It printed only W3c's own record: the
+   commits of W3c's runs 67 and 68 and their log lines (the session's start-up context listed the same five), and the
+   repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last eight headings (all W3c's, runs
+   61 to 68).
+3. W3c's run 64 to 68 entries by line range (lines 5087 to 5224).
+
+Then `print_entry.py W3c` (the tool saved its output to a file and showed its first 2 KB: the start of the status line),
+read by line and character range (each line's length and first 200 characters, the blind rule, Do and Done-when lines,
+the status line's first 5 000 characters, the notes line's first 1 500 and last 4 000); from there on the rule was kept.
+Also seen, all allowed: this file's size and headings (three `grep`s for heading lines), its `### Run 68` lines, its
+lines 2100 to 2215 (the records of runs 66 to 68), sections 2, 3, 33, 34, 48 and 82 (cut at 1 200 to 3 000 characters a
+line), and two `grep`s of it for lines with E'_A or E_L1 and 2³P (W3c's own lines; one is line 15, run 1's description
+by kind, with no number); `print_entry.py W3c2` (cut at 3 000 characters a line) and the names in `he_el3p_rows/`; the
+names in this folder; the names in R3c's folder and the subjects of its first three commits; W3c's own code (`he_ea.py`
+lines 1 to 80, 259 to 292 and 393 to 432, `he_pl1_fast.py` lines 1 to 165, 221 to 256 and 345 to 390, `he_pl1_ver.py`
+lines 1 to 175, 226 to 300 and 331 to 340, `he_2p_s_residue.py` lines 1 to 110, `he_2p_d3_own.py` lines 1 to 120,
+`he_pl1_ops.py` lines 1 to 30, 58 to 72 and 115 to 185, `he_pl2_ladder.py` lines 58 to 94, the helpers of `he_pl2.py`,
+and the function lists of these), `he_2p_b2_output.txt` lines 1 to 25 and the keys of `he_2p_own_d_shared.json`;
+`helium/wavefunctions/` (the 2³P lines of `states.py`, `pstate.pstate_set`, the files' line counts) and R3c's
+`po.po_set` and `po.build_matrices`; `tools/test_shards.py` lines 1 to 45; `ps`, `uptime`, `free` and `date`; and this
+run's own outputs in `/tmp`. The fast tests ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*`
+files removed by `grep -v` (only the shards' file counts, 145 and 146, their count of `test_w3_`, 0, and pytest's
+progress dots and summary lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 69.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65 and 68: nothing of the
+lead's was seen. So it began E_L1 of 2³P, the open term (section 83): the perturbed state δψ of 2³P by YPP18's form
+(B), form (A) through an exact identity, and E'_A on finite bases as δψ's check. Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -8667,3 +8703,93 @@ quantities below were printed; no row value was read and nothing was integrated 
   and k_p = 5.8 × 10⁻⁸ (A_p = −2.3 × 10⁻²⁰). `tests/test_w3c_el3p_rule.py` checks the stored file against the rule's
   grid and these limits.
 - Task W3c2 now lists the other four sets; these timings scale its estimates.
+
+## 83. Run 69: δψ of 2³P for E_L1's P_pwf, by YPP18's form (B) and by form (A) through an exact identity; E'_A on the shared bases and on steep ladders (blind; no integral over k, no value of E_L1, no QED number)
+
+Code `he_2p_dpsi.py` (output `he_2p_dpsi_output.txt`), test `tests/test_w3c_2p_dpsi.py` (6 tests, 1 slow). This begins
+E_L1 of 2³P, the open term (run 68's note in W3c's entry). Values on finite bases are estimates; the checks compare two
+routes to the same exact quantity. Nothing here is compared with W3 or with a published value.
+
+- **What P_pwf needs.** δψ = (E − H)'⁻¹(H⁽⁴⁾ − ⟨H⁽⁴⁾⟩)Φ = δψ_A − (Q − ⟨Q⟩)Φ (section 33), here for the shared 2³P
+  state Φ, so δψ is ³Pᵒ. For 2³S W3c built H_A's source on ³S functions, with its r₁⁻³ kernel (he_ea.py, section 34).
+  For 2³P the response is ³Pᵒ, where run 27's elements of H_B already exist (`he_pl1_fast.element`, checked there
+  against run 26's route and R3c's overlap).
+- **The identity, in SymPy.** H_A f − H_B f = (Z/2)(1/r₁ + 1/r₂)(H − E)f for every f (`identity_check`, on run 22's
+  operators in `he_pl1_ops.py`, the Breit term left out of both since it is the same). Residual 0; the controls (Z/4 for
+  Z/2; 1/r₂ dropped) leave coefficients 3.0 and 3.85. (Identity (A) minus identity (B) gives the same right side as
+  −Eg − ½(H − E)g − L_A g, g = (H − E)f; its fourth derivatives cancel, and that long form ran 6 minutes, so the short
+  form is the test.) So H_AΦ = H_BΦ on an eigenstate: δψ_A = δψ_B and E'_A = E'_B. On a basis vector Φ_N the sources
+  differ by (Z/2)⟨F_i|(1/r₁ + 1/r₂)(H − E)Φ_N⟩, a plain integral (`a_shift`). The file computes both: b^B with Φ as
+  one vector against each ³Pᵒ function, and b^A = b^B + that integral. Then the bordered solve of section 34 in po.py's
+  normalization (no factor 2): [ES − H, s; sᵀ, 0], 640 bits.
+- **Checks.** At ω 2 (N 90 with the ladder below): s from the H_B route against po.py's exact Sx, 1.3 × 10⁻⁵¹
+  (relative); ⟨F_i|H_B|Φ⟩ against ⟨Φ|H_B|F_i⟩ on six pairs (shared and steep), 7 × 10⁻⁵²; xᵀb against ⟨Φ|H_B|Φ⟩ as
+  one element, 2 × 10⁻⁵⁵; the solve's residual 3 × 10⁻¹⁹¹. ⟨F_i|(H − E)Φ⟩ on Φ's own basis, the Galerkin zero, is
+  2 × 10⁻²³ at ω 2 and 1.2 × 10⁻¹⁸ at ω 6 (the shared states' precision). This file's ⟨δ(r₁)⟩ (Φ at r₁ = 0 in closed
+  form) times 8π equals run 39's d = 4π⟨δ(r₁) + δ(r₂)⟩ (`he_2p_b2.py`, another code) at every printed digit.
+- **The first order.** ⟨H_B⟩ against ⟨H⁽⁴⁾⟩ by ⟨p_a⁴⟩ = ‖∇_a²Φ‖² and the δ terms (the Breit part, the same in both,
+  left out of the difference), and ⟨H_A⟩ by the identity:
+
+  | ω | N | ⟨H_B⟩ | ⟨H_B⟩ − ⟨H⁽⁴⁾⟩ | ⟨H_A⟩ − ⟨H_B⟩ |
+  |---|---|---|---|---|
+  | 2 | 20 | −1.969 856 258 | +4.2 × 10⁻³ | +4.1 × 10⁻³ |
+  | 3 | 40 | −1.966 858 235 | −2.5 × 10⁻³ | −2.5 × 10⁻³ |
+  | 4 | 70 | −1.967 488 180 | +6.4 × 10⁻⁴ | +6.3 × 10⁻⁴ |
+  | 5 | 112 | −1.967 329 160 | −2.1 × 10⁻⁴ | −2.1 × 10⁻⁴ |
+  | 6 | 168 | −1.967 367 261 | +6.2 × 10⁻⁵ | +6.2 × 10⁻⁵ |
+  | 7 | 240 | −1.967 355 246 | | −2.9 × 10⁻⁵ |
+
+  The three readings of one first-order quantity meet as ω grows, the gaps shrinking about 3.4-fold a step with
+  alternating sign; ⟨H_B⟩'s own steps are smaller (−6.3 × 10⁻⁴, +1.6 × 10⁻⁴, −3.8 × 10⁻⁵, +1.2 × 10⁻⁵ from ω 4).
+- **E'_A on Φ's own basis** (response = Φ's basis): E'_B = −10.645, −12.005, −12.814, −13.354, −13.742 at ω 2 to 6 and
+  −14.035 at ω 7. The steps shrink slowly: the shared basis cannot follow δψ's ln r at a nucleus. E'_A − E'_B there:
+  +0.033, −0.026, +0.0074, −0.0026, +0.0008.
+- **Steep ladders.** The response: the shared basis at ω plus x₁ r₁ᵃ r₂ᵇ rᶜ e^(−αr₁ − κr₂), α ∈ {3/5, 5/2} (the
+  exponents of the shared basis's x₁ electron, the p electron), κ = 8 to 32 768 (ratio 4), a + b + c ≤ deg, b ≤ 1, so
+  the steep electron is the 1s one at its nucleus (antisymmetry covers the other). Form (B), ω_Φ = ω = 6, deg 3:
+
+  | rungs | κ up to | N | E'_B, c ≤ 1 | step | E'_B, c = 0 |
+  |---|---|---|---|---|---|
+  | 0 | – | 168 | −13.741 649 383 | | −13.741 649 383 |
+  | 1 | 8 | 192 | −14.904 114 712 | −1.162 | −14.894 062 557 |
+  | 2 | 32 | 216 | −15.564 034 428 | −0.660 | −15.562 607 199 |
+  | 3 | 128 | 240 | −15.772 205 327 | −0.208 | −15.771 328 161 |
+  | 4 | 512 | 264 | −15.827 916 190 | −0.0557 | −15.827 066 673 |
+  | 5 | 2 048 | 288 | −15.842 256 071 | −0.0143 | −15.841 406 906 |
+  | 6 | 8 192 | 312 | −15.845 911 456 | −0.003 66 | −15.845 061 889 |
+  | 7 | 32 768 | 336 | −15.846 840 248 | −0.000 93 | −15.845 990 521 |
+
+  The step ratios fall to 0.268, 0.257, 0.255, 0.254: the ladder's 1/4, as for 2³S (R3c's 0.253, section 34). The
+  geometric tail after rung 7 is −3.2 × 10⁻⁴ (an estimate). The r factor (c ≤ 1) adds −8.5 × 10⁻⁴ at every rung from 4 on (−0.010 at rung 1).
+  Steep degree 5 moves rungs 5 and 7 by −4.7 × 10⁻⁶. Φ and the shared part of the response at ω 7 (N 408) move rung 7
+  by +2.06 × 10⁻⁴ (−15.846 634 461).
+- **Form (A) against (B) with the ladder** (rung 7; Φ and the shared part of the response at the same ω):
+
+  | ω | N | E'_B | E'_A | E'_A − E'_B | (E'_A + E'_B)/2 |
+  |---|---|---|---|---|---|
+  | 6 | 336 | −15.846 840 248 | −15.845 742 620 | +1.10 × 10⁻³ | −15.846 291 434 |
+  | 7 | 408 | −15.846 634 461 | −15.847 155 213 | −5.21 × 10⁻⁴ | −15.846 894 837 |
+  | 8 | 498 | −15.847 018 660 | −15.846 807 582 | +2.11 × 10⁻⁴ | −15.846 913 121 |
+
+  The gap alternates and shrinks with Φ (ratios −0.47, −0.41), as the first order does, but at these sizes it is the
+  largest basis effect, larger than the ladder's tail and than either form's own ω steps (B: +2.1 × 10⁻⁴, −3.8 × 10⁻⁴).
+  The mean of the two forms moves by −6.0 × 10⁻⁴ and then only −1.8 × 10⁻⁵: their errors nearly cancel, as in the
+  first-order table (⟨H_A⟩ − ⟨H_B⟩ ≈ ⟨H_B⟩ − ⟨H⁽⁴⁾⟩). That is an observation on three sizes, not a derivation. So a rule
+  that uses δψ should take ω_Φ ≥ 7, and the change between the forms as an uncertainty term (a proposal). ω 8's
+  sources took 109 s with three workers and each solve 84 s.
+- **What this gives E_L1.** δψ = Σcᵢ Fᵢ on the ω 6 or 7 family, from two sources of 2 to 4 minutes and a solve of
+  about a minute on the runner. E'_A of 2³P comes out near −15.847 2 (the mean at ω 8 plus the ladder's tail), with
+  the forms' gap 2 × 10⁻⁴ at ω 8 (an estimate; it only measures δψ and enters no part of E_L).
+- **The plan for E_L1 of 2³P** (nothing below is done):
+  1. P_pwf(k) = 2⟨δψ|P G(k) P|Φ⟩ − 2⟨(Q − ⟨Q⟩)Φ|P G(k) P|Φ⟩ over the even channels ³S, ³Pᵉ, ³Dᵉ, with weights 1/3,
+     1/2, 1/4 (section 2) and the 2³S pole deflated (section 48). The channel sources of rule HE2P-E2's rows are linear
+     in the ³Pᵒ vector, so δψ's c enter term by term (to check: that code on the steep κ). The Q part needs
+     ⟨χ_j|P|(Q − ⟨Q⟩)Φ⟩, with 1/r₁, 1/r₂ and 1/r times Φ (for 2³S, section 33's `he_pl1_q.py`, checked by parts).
+  2. P_ver(k) needs H_B and Q_B in the three even channels (new: scalar ³S functions, r₁ × r₂ F for ³Pᵉ, tensors for
+     ³Dᵉ), the source ⟨χ|Q_B|PΦ⟩, and the 2³S pole, double in P_ver (section 48's finite part, with α and β from the
+     rows' own matrices).
+  3. Guards: P_L1(0) = −(5/4)⟨p₁² + p₂²⟩ − 2⟨1/r⟩ = −P_L2(0) (section 33; H⁽⁴⁾ is a scalar, so the same holds for a P
+     state); B₁ = √2 Z² d/4 and C₁ = Z³ d/4 from run 39's d; A₁ = −2⟨δψ|P²Φ⟩ against the rows' limit.
+  4. Φ's own D₁ (for 2³S the printed D₁ missed, sections 41 and 43) and the tail beyond K with the 2p electron's part
+     (as section 79 did for E_L3).
+  Then rule HE2P-E1, pushed before its rows.

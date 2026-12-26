@@ -1,0 +1,64 @@
+# python helium/checks/w3c/he_2p_dpsi.py check 2   (W3c run 69; blind; estimates on finite bases, the checks compare two routes)
+identity H_A f - H_B f = (Z/2)(1/r1 + 1/r2)(H - E) f (SymPy, Breit left out):
+  identity: largest coefficient 0
+  control: Z/4 for Z/2: largest coefficient 3.0
+  control: 1/r2 dropped: largest coefficient 3.85
+check omega 2: N 90; max rel |s_HB - (S x)_po| 1.28e-51; max rel H_B asymmetry on 6 pairs 7.18e-52; |x^T b_raw/N - <Phi|H_B|Phi>/N| 2.31e-55; solve residual 2.81e-191
+
+# python helium/checks/w3c/he_2p_dpsi.py first 2 3 4 5 6   (<H_B> against <H4> by p^4 and delta; the Breit part, the same in both, left out)
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 2 s)
+first omega 3: N 40  <H_B> -1.966858234667537  (Breit part 0.03503331717983984)  <H_B> - Breit -2.001891551847377  <H4> - Breit -1.999395086633078  difference -0.002496  (<p1^4 + p2^4> 79.2486097666, <delta(r1)> 1.25838738596; 2 s)
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 2 s)
+first omega 5: N 112  <H_B> -1.967329159519971  (Breit part 0.03507906979400020)  <H_B> - Breit -2.002408229313972  <H4> - Breit -2.002202077024379  difference -0.0002062  (<p1^4 + p2^4> 79.2929600666, <delta(r1)> 1.25882296075; 4 s)
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 7 s)
+
+# python helium/checks/w3c/he_2p_dpsi.py single 2 3 4 5 6   (response = Phi's own basis; form (B))
+single omega 2: N 20  E -2.13309725190708899  <H_B> -1.969856258337317  E'_B -10.64452096846918  (s check 1.28e-51, residual 1.01e-187; source 1 s, solve 0 s)
+single omega 3: N 40  E -2.13315828627373599  <H_B> -1.966858234667537  E'_B -12.00524374282189  (s check 3.97e-51, residual 1.55e-174; source 1 s, solve 0 s)
+single omega 4: N 70  E -2.13316364919361127  <H_B> -1.967488180348027  E'_B -12.81435344437251  (s check 5.81e-51, residual 8.46e-186; source 2 s, solve 0 s)
+single omega 5: N 112  E -2.13316413310935600  <H_B> -1.967329159519971  E'_B -13.35441848371086  (s check 6.98e-51, residual 3.01e-181; source 5 s, solve 1 s)
+single omega 6: N 168  E -2.13316418358358274  <H_B> -1.967367260957201  E'_B -13.74164938349965  (s check 3.88e-50, residual 8.74e-178; source 9 s, solve 3 s)
+
+# he_2p_dpsi.steep(6, 6, 'r4', 3, 2, max_c=0) and steep(6, 6, 'r4', 3, 2, max_c=1): response = the shared basis at omega 6 + the steep set; form (B)
+steep omega_phi 6, omega_resp 6, ladder r4, deg 3, max_c 0: N 266, source 36 s
+  rungs  0 (kappa up to -): N 168  E'_B -13.7416493834996535  (<H_B> -1.9673672609572; s check 3.88e-50, residual 8.74e-178; 4 s)
+  rungs  1 (kappa up to 8): N 182  E'_B -14.8940625570763073  (<H_B> -1.9673672609572; s check 3.88e-50, residual 2.67e-177; 4 s)
+  rungs  2 (kappa up to 32): N 196  E'_B -15.5626071985891582  (<H_B> -1.9673672609572; s check 3.88e-50, residual 1.61e-177; 4 s)
+  rungs  3 (kappa up to 128): N 210  E'_B -15.7713281613335958  (<H_B> -1.9673672609572; s check 3.88e-50, residual 5.62e-177; 6 s)
+  rungs  4 (kappa up to 512): N 224  E'_B -15.8270666728662653  (<H_B> -1.9673672609572; s check 3.88e-50, residual 2.70e-177; 7 s)
+  rungs  5 (kappa up to 2048): N 238  E'_B -15.8414069064596769  (<H_B> -1.9673672609572; s check 3.88e-50, residual 2.43e-177; 9 s)
+  rungs  6 (kappa up to 8192): N 252  E'_B -15.8450618885336383  (<H_B> -1.9673672609572; s check 3.88e-50, residual 4.35e-177; 17 s)
+  rungs  7 (kappa up to 32768): N 266  E'_B -15.8459905206657342  (<H_B> -1.9673672609572; s check 3.88e-50, residual 1.53e-177; 20 s)
+steep omega_phi 6, omega_resp 6, ladder r4, deg 3, max_c 1: N 336, source 40 s
+  rungs  0 (kappa up to -): N 168  E'_B -13.7416493834996535  (<H_B> -1.9673672609572; s check 3.88e-50, residual 8.74e-178; 3 s)
+  rungs  1 (kappa up to 8): N 192  E'_B -14.9041147115555709  (<H_B> -1.9673672609572; s check 3.88e-50, residual 4.77e-177; 4 s)
+  rungs  2 (kappa up to 32): N 216  E'_B -15.5640344275923364  (<H_B> -1.9673672609572; s check 3.88e-50, residual 4.34e-177; 6 s)
+  rungs  3 (kappa up to 128): N 240  E'_B -15.7722053265399097  (<H_B> -1.9673672609572; s check 3.88e-50, residual 2.60e-177; 7 s)
+  rungs  4 (kappa up to 512): N 264  E'_B -15.8279161901261798  (<H_B> -1.9673672609572; s check 3.88e-50, residual 3.15e-177; 11 s)
+  rungs  5 (kappa up to 2048): N 288  E'_B -15.8422560706666414  (<H_B> -1.9673672609572; s check 3.88e-50, residual 7.34e-178; 20 s)
+  rungs  6 (kappa up to 8192): N 312  E'_B -15.8459114563513891  (<H_B> -1.9673672609572; s check 3.88e-50, residual 4.44e-176; 26 s)
+  rungs  7 (kappa up to 32768): N 336  E'_B -15.8468402481702355  (<H_B> -1.9673672609572; s check 3.88e-50, residual 5.35e-177; 32 s)
+
+# he_2p_dpsi.steep(6, 6, 'r4', 5, 1, depths=[0, 5, 6, 7], max_c=1) (steep degree 5) and steep(7, 7, 'r4', 3, 1, depths=[0, 5, 6, 7], max_c=1) (Phi and response at omega 7)
+steep omega_phi 6, omega_resp 6, ladder r4, deg 5, max_c 1: N 448, source 86 s
+  rungs  0 (kappa up to -): N 168  E'_B -13.7416493834996535  (<H_B> -1.9673672609572; s check 3.88e-50, residual 8.74e-178; 6 s)
+  rungs  5 (kappa up to 2048): N 368  E'_B -15.8422607966803437  (<H_B> -1.9673672609572; s check 3.88e-50, residual 2.50e-174; 38 s)
+  rungs  6 (kappa up to 8192): N 408  E'_B -15.8459161541377699  (<H_B> -1.9673672609572; s check 3.88e-50, residual 6.77e-173; 56 s)
+  rungs  7 (kappa up to 32768): N 448  E'_B -15.8468449402885127  (<H_B> -1.9673672609572; s check 3.88e-50, residual 1.01e-171; 71 s)
+steep omega_phi 7, omega_resp 7, ladder r4, deg 3, max_c 1: N 408, source 104 s
+  rungs  0 (kappa up to -): N 240  E'_B -14.0345134621481843  (<H_B> -1.9673552462528; s check 1.67e-49, residual 5.49e-172; 13 s)
+  rungs  5 (kappa up to 2048): N 360  E'_B -15.8420654233261992  (<H_B> -1.9673552462528; s check 1.67e-49, residual 2.67e-171; 42 s)
+  rungs  6 (kappa up to 8192): N 384  E'_B -15.8457084360468208  (<H_B> -1.9673552462528; s check 1.67e-49, residual 7.24e-173; 46 s)
+  rungs  7 (kappa up to 32768): N 408  E'_B -15.8466344613318547  (<H_B> -1.9673552462528; s check 1.67e-49, residual 2.46e-172; 60 s)
+
+# form (A) through the identity (he_2p_dpsi.a_shift, solve(..., shift)) against form (B), on Phi's own basis (AB single) and on the steep families (AB steep)
+AB single omega 4: N 70  max |<F_i|(H - E) Phi>| on Phi's basis 3.11e-21  <H_B> -1.967488180348027  <H_A> -1.966854425376337  E'_B -12.81435344437251  E'_A -12.80699879534619  E'_A - E'_B 0.007355  (10 s)
+AB single omega 5: N 112  max |<F_i|(H - E) Phi>| on Phi's basis 6.20e-20  <H_B> -1.967329159519971  <H_A> -1.967535951482210  E'_B -13.35441848371086  E'_A -13.35703392437382  E'_A - E'_B -0.002615  (23 s)
+AB single omega 6: N 168  max |<F_i|(H - E) Phi>| on Phi's basis 1.15e-18  <H_B> -1.967367260957201  <H_A> -1.967304914241126  E'_B -13.74164938349965  E'_A -13.74082531500888  E'_A - E'_B 0.0008241  (55 s)
+AB steep omega_phi 6, omega_resp 6, ladder r4, deg 3, max_c 1: N 336, sources 140 s
+  rungs  0: N 168  E'_B -13.7416493834996535  E'_A -13.7408253150088784  E'_A - E'_B 0.0008241  (<H_A> - <H_B> 6.235e-5; 9 s)
+  rungs  7: N 336  E'_B -15.8468402481702355  E'_A -15.8457426200875864  E'_A - E'_B 0.001098  (<H_A> - <H_B> 6.235e-5; 64 s)
+AB steep omega_phi 7, omega_resp 7, ladder r4, deg 3, max_c 1: N 408, sources 201 s
+  rungs  7: N 408  E'_B -15.8466344613318547  E'_A -15.8471552126033734  E'_A - E'_B -0.0005208  (<H_A> - <H_B> -2.901e-5; 70 s)
+AB steep omega_phi 8, omega_resp 8, ladder r4, deg 3, max_c 1: N 498, sources 109 s
+  rungs  7: N 498  E'_B -15.8470186603537558  E'_A -15.8468075820674507  E'_A - E'_B 0.0002111  (<H_A> - <H_B> 1.151e-5; 84 s)
