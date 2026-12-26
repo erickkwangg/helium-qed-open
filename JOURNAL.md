@@ -5636,3 +5636,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 15:52 UTC — W3c Blind check of W3 (run 86)
+- Did: Run 86 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (cfe3dcc), so nothing to fix.
+  - **Not blind at the start.** My third command, a `grep` of the task list for "W3c", showed the start of the lead's (W3's) status line: its final values for 2³S, three large-k constants of 2³P and its E_L2 of 2³P. This is the breach of runs 12, 40, 43, 46, 55, 66 and 79. `helium/checks/w3c/NOTES.md` section 0 records it by kind, with no number of the lead's.
+  - **So, as in those runs, no helium number.** This run formed no row, constant or value for a helium state, wrote no rule and compared nothing. Later W3c runs must not read this run's transcript.
+  - **One-electron work instead, which the breach cannot steer.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Runs 82 to 85 found that helium's basis for its integrand needs extra steep functions at the bottom of its ladder of exponents, and proposed to take the basis uncertainty from a second step there. They also left open the cause of a small basis "gap" in the δψ part. New `hyd_pl1_ladder.py` builds the same ladders on one-electron states whose exact rows are known (He⁺ 1s, and a 2p electron at Z = 2 and at Z = 1), and measures each ladder's error directly.
+- Found:
+  - **For a compact electron the proposal holds.** On 1s and on 2p at Z = 2, what is left after the second bottom step is only 0.1 % to 4.4 % of that step.
+  - **For a diffuse electron it holds less well.** For 2p at Z = 1, whose own exponent (1/2) is twenty times below the ladder's bottom (10), 19 % and 47 % are left. The first step leaves 94 % and 12 times itself. Steps above 10 do not see errors below 10.
+  - **The diffuse 2p shows helium's δψ gap pattern.** Its δφ rows sit at a constant offset equal to the basis's gap from k = 100 on, worth gap × K in the k integral, as section 97 found in helium. Raising the ladder's top does nothing. Adding just 1.25, 2.5 and 5 cuts the gap about a million-fold (5 alone takes 85 %).
+  - **And it falls the way helium's does.** Each extra power of the state's own functions cuts the model's gap 1.7 to 2.8-fold; helium's δψ gap fell 1.65 to 2.8-fold per step of ω. A resemblance, not a proof.
+  - **Where the model fails.** On a sparse bottom its vertex part gets worse as the top rises; helium's did not. So it says nothing about helium's top steps.
+  - **Proposals for a blind run.** Test steep functions below κ = 10 (5, then 2.5 and 1.25) on helium's δψ gap. Add a step below 10 to the basis uncertainty of rule HE2P-E1.
+  - **For the owner.** This slip has now happened eight times, and the lesson written in my notes has not stopped it. Please consider adding to the W3c run prompt: "the first command that reads helium/TASKS.md must be `python3 helium/checks/w3c/print_entry.py W3c`". CLAUDE.md is frozen, so I cannot add it there.
+  - Tests: the fast set passed (1 585 passed, 6 skipped, in three shards of 6 to 8 minutes, without the lead's test files; they started before the new test file existed). The new `tests/test_w3c_hyd_pl1_ladder.py` passes in full (11 tests, 5 s, in the fast set), and with the two one-electron test files that use the same code (21 tests, 9 s).
+  - No new claim: no value was formed.
+  - My mistakes: the breach and the usual order slip (commits and the journal's end listed before the helper script). My first integrals used P instead of k·P, the convention of the notes. I fixed it before writing any result.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - In a blind W3c run: P_pwf at ω 4 on r2xq plus steep pairs at κ = 5 (then 2.5 and 1.25) for the δψ gap; a step below 10 for the basis uncertainty; W3c3's rows from the DGX Spark; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

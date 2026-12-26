@@ -2975,8 +2975,20 @@ sections 97 to 101 that hold "gap", lines 10689 to 10700 and 11036 to 11055, and
 `## ` headings that name one electron or He⁺; W3c's own code (`he_2p_pwf_gap.py` lines 1 to 60, `he_2p_pwf.py` lines 1
 to 50 and 66 to 74 and its `def` lines, `he_2p_channels.chan_for`, `hyd_2p_pl1_tail.py`'s names and lines 59 to 70, 86
 to 123, 151 to 220 and 249 to 412, `hyd_2p_tail.py`'s `LADDERS`, `weights` and `_prec`, `hyd_2p_dphi_basis.py`'s names
-and lines 1 to 30, and the names of this folder's `hyd_` files); `nproc` and `date`; and this run's own outputs in
-`/tmp` and this folder.
+and lines 1 to 30, the names of this folder's `hyd_` files, and `he_2p_lnk_refit.py`'s `trapezoid`, `_rows_by_k` and
+the start of `offset_pair`); this file's line 5833 (I1's definition, by a `grep`); `ls helium/wavefunctions/`, `grep`s
+for `STATE_SETUPS` and `helium/wavefunctions/states.py` lines 56 to 64 (the shared states' exponent sets, no number
+formed from them); `tools/test_shards.py` lines 1 to 30 and a `grep` of the requirements; `nproc`, `ps` and `date`; and
+this run's own outputs in `/tmp` and this folder. The fast tests ran in three shards from `tools/test_shards.py` with
+the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, their counts of `test_w3_`, and
+pytest's progress and summary lines were printed). At the end: W3c's entry edited by a script that changes only that
+entry and prints its heading's line number and the two lines' lengths, the hunk headers of `git diff -U0` of the task
+list, `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull --rebase` and `git push`
+with their output in files in `/tmp` of which only the exit codes and byte counts were printed. Not opened:
+`helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries (beyond the breach), W3's journal entries, `CLAIMS.md` (only
+its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows
+of `helium/targets/reference_values.yaml`.
 
 **Decision for run 86, as for runs 1, 2, 12, 40, 43, 46, 55, 66 and 79.** This session has seen the lead's final 2³S
 values, the lead's E_L2 of 2³P with the published value, and three of the lead's large-k constants of 2³P. So run 86
