@@ -5421,3 +5421,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 06:30 UTC — W3c Blind check of W3 (run 76)
+- Did: Run 76 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (387c2bd), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end by its heading list and line ranges (W3c's runs 70 to 75 only). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Tested a published formula for E_L1 of 2³P on a case with a known answer.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand needs a large-photon-energy constant, D₁, and the rules take it from a formula printed in YPP18 (appendix A). That formula had been checked on one electron only. For two electrons, two things were open: do its many terms that couple the electrons really cancel when the electrons do not interact? And which of two readings of one term (section 12's (a) and (b)) is right for a P state like 2³P?
+  - New `he_d1_product.py` answers both exactly, in SymPy, on states of two non-interacting electrons such as 1s × 2p. There the true D₁ is known: the 1s value plus the 2p value, both already confirmed by rows (runs 3 and 75).
+  - New `he_2p_d1.py` then computes the formula's simpler terms on the real helium 2³P states, at basis sizes ω 2 to 7.
+- Found:
+  - **The formula passes.** On 1s × 2p, 1s × 2s and 2s × 2p, the terms that couple the electrons add up to exactly zero, at nuclear charges 1, 2 and 3. They do not vanish one by one: on 1s × 2p, four of them are −19/3, +149/3, −82/3 and −16. Three controls, each with one piece removed on purpose, leave −28/3, +82/3 and −8.
+  - **Reading (b) is the right one for 2³P.** On 1s × 2p, reading (b) gives the true D₁ exactly. Reading (a) is off by Z⁶/18, which is 3.6 at helium's Z = 2: about 7 in E_L1, far more than the precision needed. On S states such as 2³S the two readings agree, as run 30 found.
+  - **Two codes agree.** Run 44's vector-state code gives one of these terms (X₁) on the same model state equal to the new closed form to all 16 digits.
+  - **On the helium 2³P states:** each term on the model state equals the exact value to 4 × 10⁻¹⁵. The simpler terms add up to −300.915, −300.442, −300.637, −300.583, −300.600 and −300.594 at ω 2 to 7. The steps alternate and shrink about 3-fold. The reading-(b) term itself is 0.1352 to 0.1356 from ω 4 on. These are estimates, not yet a value of D₁: the second-order term and one energy factor are still missing.
+  - Tests: the fast set passed (1 531 passed, 6 skipped, without the lead's test files; two shards of 13 and 11 minutes). The new `tests/test_w3c_d1_product.py` (16 tests, 16 s) and `tests/test_w3c_2p_d1.py` (2 tests, slow; 40 s) pass in full.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). My first printout showed logarithms as log of huge integers; I rewrote them in a plain form. I stopped my first full run of `he_2p_d1.py` (mine, by its process id) because its header line was out of date, and ran it again. One file edit ran in the wrong folder (a `cd` went into a background job), so it changed nothing; I redid it with full paths.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: the formula's second-order term on the 2³P states (run 69's perturbed state), and the first-order energy; then D₁ under reading (b), and its gap to the state's own D₁ (run 32's route for 2³S); then P_ver's rows on rule-sized steep bases and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
