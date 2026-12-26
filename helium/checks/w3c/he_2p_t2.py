@@ -45,6 +45,8 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py check [OMEGA]      
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py psteep WORKERS PLADDER PDEG [norungs] OMEGA ...   (run
           69's set plus `psteep_set(PLADDER, PDEG)`, steep functions on the p electron, with their rungs unless
           norungs; rows in he_2p_t2_ladder_rows.json, output he_2p_t2_psteep_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py td0 WORKERS OMEGA ...   (P_pwf's delta psi part at k = 0
+          with and without psteep_set; `td0_check`; output he_2p_t2_td0_output.txt)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py ladder WORKERS LADDER DEG MAX_C OMEGA ...   (the same on
           another ladder of he_2p_dpsi.LADDERS or steep set, with its rungs; rows in he_2p_t2_ladder_rows.json, output
           he_2p_t2_ladder_output.txt)
@@ -251,6 +253,32 @@ def ha_check(omega=2, n_sample=3, seed=770):
     return out
 
 
+def td0_check(om, workers=4, pladder="r4", pdeg=3):
+    """P_pwf's delta psi part at k = 0 in run 69's length form, -2 <delta psi|R . grad Phi>/N (he_2p_dpsi.closed_k0's
+    route: rgrad, vec_of), on run 69's response set and with psteep_set added, in both forms: how much the p electron's
+    (Z/4)(x_a/r_a) behaviour moves the integrand's delta psi part (an estimate on finite bases)."""
+    mp.mp.dps = ea.DPS
+    dp.hb.install()
+    st = dp.State(om)
+    extra = psteep_set(pladder, pdeg)
+    fb = dp.phi_basis(om) + dp.steep_set(LADDER, DEG, max_c=MAX_C) + extra
+    raw = dp.raw_source(fb, st, workers)
+    shift = dp.a_shift(fb, st, workers)
+    Y = dp.rgrad(st.vec)
+    X = (st.vec.V[1], st.vec.V[2])
+    N = hv.vec_dot(X, X)
+    out = {}
+    for label, n in (("run 69's set", len(fb) - len(extra)), ("with p-steep", len(fb))):
+        for form in ("B", "A"):
+            sh = None if form == "B" else [v[1] for v in shift[:n]]
+            r = dp.solve(fb[:n], st, raw[:n], sh)
+            td = -2 * hv.vec_dot(dp.vec_of(fb[:n], r["c"]), Y) / N
+            out[(label, form)] = (n, td, r["E2"])
+            print(f"   omega {om}, {label} (N {n}), form ({form}): -2<dpsi|R.grad Phi>/N {mp.nstr(td, 13)}, "
+                  f"E' {dp.fmt(r['E2'], 12)}", flush=True)
+    return out
+
+
 def run76_first_order(path=os.path.join(HERE, "he_2p_d1_output.txt")):
     """Run 76's doubled first-order sum, E4's factor and the p delta p term under (b), by omega (its stored output)."""
     out, om = {}, None
@@ -385,6 +413,11 @@ def main(argv):
             stored[f"{om} r4 deg 3 c 1 + psteep {pl} deg {pdeg}"] = rec
             with open(LADDER_ROWS, "w") as fh:
                 json.dump(stored, fh, indent=1)
+    elif argv and argv[0] == "td0":               # td0 WORKERS OMEGA ...: P_pwf's delta psi part at k = 0, +- p-steep
+        print("W3c run 77: P_pwf's delta psi part at k = 0, -2<delta psi|R.grad Phi>/N (run 69's length form), on run 69's "
+              "response set and with psteep_set(r4, 3) added (NOTES.md section 92). Estimates on finite bases.", flush=True)
+        for om in [int(a) for a in argv[2:]]:
+            td0_check(om, int(argv[1]))
     elif argv and argv[0] == "rows":
         workers = int(argv[1])
         oms = [int(a) for a in argv[2:]]

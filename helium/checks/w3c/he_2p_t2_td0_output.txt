@@ -1,0 +1,5 @@
+W3c run 77: P_pwf's delta psi part at k = 0, -2<delta psi|R.grad Phi>/N (run 69's length form), on run 69's response set and with psteep_set(r4, 3) added (NOTES.md section 92). Estimates on finite bases.
+   omega 5, run 69's set (N 280), form (B): -2<dpsi|R.grad Phi>/N -1.339098137342, E' -15.8450837657
+   omega 5, run 69's set (N 280), form (A): -2<dpsi|R.grad Phi>/N -1.327352094315, E' -15.8486402884
+   omega 5, with p-steep (N 448), form (B): -2<dpsi|R.grad Phi>/N -1.33909350993, E' -15.8464019142
+   omega 5, with p-steep (N 448), form (A): -2<dpsi|R.grad Phi>/N -1.327347589228, E' -15.8499565310
