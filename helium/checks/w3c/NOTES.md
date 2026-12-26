@@ -2743,7 +2743,13 @@ of 'Q rows 4 r2' and 'Q rows 4 r4x'; the limits and direct A₁ of `he_2p_pwf_ps
 the δ-sum and C₁ lines of `he_2p_xd_output.txt`); `tools/test_shards.py` lines 1 to 45; `nproc`, `free`, `uptime`,
 `ps` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from
 `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 153 and 154,
-their count of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+their count of `test_w3_`, 0, and pytest's progress and summary lines were printed). Added after the second push (what
+this record missed until then): a `grep` of section 45 for its value and u lines (W3c's own E_L1 of 2³S), the rows of
+'Q rows 4 r4x' (for `onset`), `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset
+(only its `run`, `task` and `role` lines printed), W3c's entry and run 81's journal entry edited by scripts that print
+only line numbers and lengths or the edited entry, `git status --short`, `git diff --stat`, `git show --stat` and
+`git log` of this folder, `git check-ignore` for `.agent/`, and `git pull --rebase` and `git push` with their output in
+files in `/tmp` of which only the exit codes and byte counts were printed. Not opened: `helium/w3/`,
 `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
 claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
