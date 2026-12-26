@@ -49,6 +49,19 @@ def test_h_a_source_from_its_parts_equals_run_69_form_a():
         assert abs(p["parts"]["K"]) > 0.1 * abs(p["parts"]["mult"]), p["prim"]       # the K part is no small share
 
 
+def test_psteep_set_puts_the_steep_exponent_on_the_p_electron():
+    fs = t.psteep_set("r4", 3)
+    assert len(fs) == 168
+    kappas = set(t.dp.LADDERS["r4"])
+    assert all(str(f.alpha) in kappas and str(f.beta) in ("2", "5/2") and f.a <= 1 and f.c <= 1 for f in fs)
+    # stored at omega 5 (section 92): the p-steep functions lower T2 by about 0.009 in both forms
+    rows = json.load(open(t.LADDER_ROWS))
+    base, ps = json.load(open(t.ROWS))["5"], rows["5 r4 deg 3 c 1 + psteep r4 deg 3"]
+    for f in ("A", "B"):
+        d = mp.mpf(ps[f"T2_{f}"]) - mp.mpf(base[f"T2_{f}"])
+        assert -0.0100 < d < -0.0088, f
+
+
 def test_run76_first_order_parse():
     fo = t.run76_first_order()
     assert sorted(fo) == [2, 3, 4, 5, 6, 7]

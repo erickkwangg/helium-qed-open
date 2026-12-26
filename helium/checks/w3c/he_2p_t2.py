@@ -42,6 +42,9 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py check [OMEGA]      
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py rows WORKERS OMEGA ...      (response: the shared basis at
           OMEGA plus run 69's ladder r4, steep degree 3, c <= 1; T2 in both forms, by rungs at omega 5; rows stored in
           he_2p_t2_rows.json; output he_2p_t2_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py psteep WORKERS PLADDER PDEG [norungs] OMEGA ...   (run
+          69's set plus `psteep_set(PLADDER, PDEG)`, steep functions on the p electron, with their rungs unless
+          norungs; rows in he_2p_t2_ladder_rows.json, output he_2p_t2_psteep_output.txt)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py ladder WORKERS LADDER DEG MAX_C OMEGA ...   (the same on
           another ladder of he_2p_dpsi.LADDERS or steep set, with its rungs; rows in he_2p_t2_ladder_rows.json, output
           he_2p_t2_ladder_output.txt)
@@ -72,6 +75,18 @@ C1R = {(-1, 0, -1): Q(1, 2), (-3, 2, -1): Q(-1, 2), (-3, 0, 1): Q(1, 2)}        
 LADDER, DEG, MAX_C = "r4", 3, 1                                                 # run 69's ladder
 ROWS = os.path.join(HERE, "he_2p_t2_rows.json")
 LADDER_ROWS = os.path.join(HERE, "he_2p_t2_ladder_rows.json")
+
+
+def psteep_set(ladder, deg, betas=("2", "5/2"), max_a=1, max_c=1):
+    """Steep functions on the p electron: x1 r1^a r2^b r^c e^(-kappa r1 - beta r2), kappa on he_2p_dpsi's LADDER, beta in
+    BETAS, a + b + c <= DEG, a <= MAX_A, c <= MAX_C (po.po_set with the steep exponent on the x1 electron). Run 69's
+    ladder puts kappa on the s electron only; a ladder of x1 e^(-kappa r1) follows delta psi_A's (Z/4)(x1/r1) behaviour
+    at the p electron's nucleus (run 75's 2p delta phi_A has that term), which x1 r1^a, a >= 0, cannot."""
+    fs = []
+    for kap in dp.LADDERS[ladder]:
+        for be in betas:
+            fs += [f for f in po.po_set(deg, kap, be, max_c=max_c) if f.a <= max_a]
+    return fs
 
 
 def swap(f):
@@ -254,7 +269,8 @@ def run76_first_order(path=os.path.join(HERE, "he_2p_d1_output.txt")):
     return out
 
 
-def one_row(om, workers=2, first=None, rung_study=False, verbose=True, ladder=LADDER, deg=DEG, max_c=MAX_C):
+def one_row(om, workers=2, first=None, rung_study=False, verbose=True, ladder=LADDER, deg=DEG, max_c=MAX_C,
+            extra=(), extra_rungs=0):
     """T2 in both forms, <H_A>, <H_B>, E'_A, E'_B and (with run 76's terms) D1 under (b) on Phi(om) with run 69's
     response basis; a dict of strings (20 digits)."""
     mp.mp.dps = ea.DPS
@@ -263,7 +279,7 @@ def one_row(om, workers=2, first=None, rung_study=False, verbose=True, ladder=LA
     dp.hb.install()
     st = dp.State(om)
     nphi = len(dp.phi_basis(om))
-    fb = dp.phi_basis(om) + dp.steep_set(ladder, deg, max_c=max_c)
+    fb = dp.phi_basis(om) + dp.steep_set(ladder, deg, max_c=max_c) + list(extra)
     raw = dp.raw_source(fb, st, workers)
     shift = dp.a_shift(fb, st, workers)
     t1 = time.time()
@@ -275,13 +291,13 @@ def one_row(om, workers=2, first=None, rung_study=False, verbose=True, ladder=LA
         res[form] = dict(n=r["n"], E1=r["E1"], E2=r["E2"], T2=t2_of(r, kk), resid=r["resid"])
     t3 = time.time()
     if verbose:
-        print(f"omega {om}, ladder {ladder}, steep degree {deg}, c <= {max_c}: N {len(fb)} (Phi's {nphi} + {len(fb) - nphi} steep), sources {t1 - t0:.0f} s, "
+        print(f"omega {om}, ladder {ladder}, steep degree {deg}, c <= {max_c}: N {len(fb)} (Phi's {nphi} + {len(fb) - nphi} steep, of them {len(extra)} p-steep), sources {t1 - t0:.0f} s, "
               f"k {t2 - t1:.0f} s, solves {t3 - t2:.0f} s", flush=True)
         for form in ("A", "B"):
             x = res[form]
             print(f"   form ({form}): <H_{form}> {dp.fmt(x['E1'], 13)}, E'_{form} {dp.fmt(x['E2'], 13)}, "
                   f"T2 {mp.nstr(x['T2'], 13)}, solve residual {dp.fmt(x['resid'], 2)}", flush=True)
-    rec = {"N": len(fb), "N_phi": nphi, "ladder": ladder, "deg": deg, "max_c": max_c,
+    rec = {"N": len(fb), "N_phi": nphi, "ladder": ladder, "deg": deg, "max_c": max_c, "N_psteep": len(extra),
            **{f"{k}_{f}": dp.fmt(res[f][k], 20) if k != "T2" else mp.nstr(res[f][k], 20)
               for f in ("A", "B") for k in ("E1", "E2", "T2")}}
     fo = first.get(om)
@@ -295,6 +311,18 @@ def one_row(om, workers=2, first=None, rung_study=False, verbose=True, ladder=LA
                   f"{mp.nstr(fo['pdp_b'], 12)}: E4 term {mp.nstr(e4t, 12)}; D1 under (b), form (A): {mp.nstr(d1b, 12)} "
                   f"(form (B)'s E4 and T2: {mp.nstr(d1b_B, 12)})", flush=True)
         rec.update({"E4_term_A": mp.nstr(e4t, 20), "D1_b_A": mp.nstr(d1b, 20), "D1_b_B": mp.nstr(d1b_B, 20)})
+    if extra_rungs:                          # the extra set's rungs (in order), on top of the whole s-steep ladder
+        per = len(extra) // extra_rungs
+        n0 = len(fb) - len(extra)
+        rs = []
+        for nr in range(extra_rungs):
+            n = n0 + nr * per
+            r = dp.solve(fb[:n], st, raw[:n], [s[1] for s in shift[:n]])
+            rs.append((nr, n, t2_of(r, kk[:n]), r["E2"]))
+        if verbose:
+            print(f"   extra rungs (form (A); rung {extra_rungs} above): " + "; ".join(
+                f"{nr}: N {n}, T2 {mp.nstr(t, 12)}, E'_A {dp.fmt(e2, 12)}" for nr, n, t, e2 in rs), flush=True)
+        rec["extra_rungs_A"] = [[nr, n, mp.nstr(t, 20), dp.fmt(e2, 20)] for nr, n, t, e2 in rs]
     if rung_study:
         per = len(dp.steep_set(ladder, deg, max_c=max_c)) // len(dp.LADDERS[ladder])
         rs = []
@@ -342,6 +370,21 @@ def main(argv):
             print(f"   {p['prim']}: direct {mp.nstr(p['direct'], 20)}, relative gap {mp.nstr(p['direct'] / p['ref'] - 1, 3)}"
                   f"; parts mult {mp.nstr(pp['mult'], 8)}, lap {mp.nstr(pp['lap'], 8)}, K {mp.nstr(pp['K'], 8)}, "
                   f"Breit {mp.nstr(pp['breit'], 8)}")
+    elif argv and argv[0] == "psteep":          # psteep WORKERS PLADDER PDEG OMEGA ...: run 69's set plus p-steep functions
+        pl, pdeg = argv[2], int(argv[3])
+        extra = psteep_set(pl, pdeg)
+        print(f"W3c run 77: T2 with run 69's response set plus {len(extra)} p-steep functions (ladder {pl}, degree {pdeg}, "
+              "a <= 1, c <= 1, beta 2 and 5/2; `psteep_set`), a basis check (NOTES.md section 92). Estimates on finite "
+              "bases.", flush=True)
+        first = run76_first_order()
+        norungs = argv[4] == "norungs"                # psteep WORKERS PLADDER PDEG norungs OMEGA ...: no rung study
+        for om in [int(a) for a in argv[5 if norungs else 4:]]:
+            rec = one_row(om, int(argv[1]), first, False, extra=extra,
+                          extra_rungs=0 if norungs else len(dp.LADDERS[pl]))
+            stored = json.load(open(LADDER_ROWS)) if os.path.exists(LADDER_ROWS) else {}
+            stored[f"{om} r4 deg 3 c 1 + psteep {pl} deg {pdeg}"] = rec
+            with open(LADDER_ROWS, "w") as fh:
+                json.dump(stored, fh, indent=1)
     elif argv and argv[0] == "rows":
         workers = int(argv[1])
         oms = [int(a) for a in argv[2:]]

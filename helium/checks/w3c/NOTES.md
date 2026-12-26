@@ -2562,8 +2562,9 @@ start of its status line and the end of its notes line, to check this run's edit
 --stat` (this run's own files only), after the commits `git log --oneline -3 -- helium/checks/w3c JOURNAL.md` (a path
 filter that reaches outside this folder; it printed this run's two commits and run 76's last) and `git show --stat` of
 this run's two commits, and `git pull --rebase` and `git push`, with their output in files in `/tmp` of which only the
-exit codes and byte counts were printed. After the first push the same kinds again, for the H_A check (section 92):
-the entry's edit, `print_entry.py`'s line lengths, `git diff --stat`, the commit, the pull and the push.
+exit codes and byte counts were printed. After the first and the second push the same kinds again, for the H_A check
+and the p-steep check (section 92): the entry's edits, `print_entry.py`'s line lengths, `git diff --stat`, the commits,
+the pulls and the pushes.
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
@@ -9836,9 +9837,9 @@ bases (double-precision finite-part quadrature), except d0, d1, dp and the p δ 
 
 ## 92. Run 77: the second-order term of appendix A's printed D₁ for 2³P, with run 69's δψ in both forms; E4 = ⟨H_A⟩; the printed D₁ under reading (b) on the shared states (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_t2.py` (new; outputs `he_2p_t2_output.txt`, `he_2p_t2_ladder_output.txt` and, after the first push,
-`he_2p_t2_ha_output.txt`; rows `he_2p_t2_rows.json` and `he_2p_t2_ladder_rows.json`), test `tests/test_w3c_2p_t2.py`
-(5 tests, 1 slow; 23 s in full). Section 91's last bullet.
+Code `he_2p_t2.py` (new; outputs `he_2p_t2_output.txt`, `he_2p_t2_ladder_output.txt` and, after the first and second
+pushes, `he_2p_t2_ha_output.txt` and `he_2p_t2_psteep_output.txt`; rows `he_2p_t2_rows.json` and
+`he_2p_t2_ladder_rows.json`), test `tests/test_w3c_2p_t2.py` (6 tests, 1 slow). Section 91's last bullet.
 Every helium number is an estimate on finite bases (exact integrals at 50 digits and 640-bit solves, but finite bases);
 the checks compare two routes to one exact quantity. Nothing here is compared with the lead's or a published value.
 
@@ -9896,6 +9897,33 @@ the checks compare two routes to one exact quantity. Nothing here is compared wi
   190.811 642, +0.007 2 above c ≤ 1; with c ≤ 2 (N 322) it is 190.804 614, +0.000 20; steep degree 5 (N 392) gives
   190.804 363, −0.000 05. E'_A moves by +1.0 × 10⁻³, −4.0 × 10⁻⁵ and −1.2 × 10⁻⁵ (run 69 found −8.5 × 10⁻⁴ for the r
   factor in E'_B at ω 6). So degree 3 with c ≤ 1 holds T2 to about 2 × 10⁻⁴ (an estimate from one ω).
+- **After the second push: steep functions on the p electron** (`psteep_set`, `he_2p_t2.py psteep`, output
+  `he_2p_t2_psteep_output.txt`). At the p electron's nucleus δψ_A goes as (Z/4)(x_a/r_a) times Φ's amplitude there:
+  H_A's −(Z/4)K term on a p wave gives −(Z/4)Y₁/r², and ½∇²(cY₁) = −cY₁/r² makes c = Z/4. Run 75's exact 2p δφ_A has
+  the same Z/(4r)φ term (section 90's δφ = gφ with g = Z/(2r) + …, and δφ_A = δφ + (Q − ⟨Q⟩)φ with Q = −(Z/4)/r). Run
+  69's set cannot follow it: its steep exponent sits on the s electron, and x₁r₁ᵃ (a ≥ 0) vanishes at r₁ = 0, where
+  x₁/r₁ does not. So x₁ r₁ᵃ r₂ᵇ rᶜ e^(−κr₁ − βr₂) were added (κ on r4, β 2 and 5/2, degree 3, a ≤ 1, c ≤ 1; 168
+  functions):
+
+  | ω | N | change in T2, (A) | change in T2, (B) | change in E'_A | D₁ (b), (A) |
+  |---|---|---|---|---|---|
+  | 4 | 406 | −0.011 045 | −0.010 990 | −1.60 × 10⁻³ | −127.551 478 |
+  | 5 | 448 | −0.009 383 | −0.009 390 | −1.32 × 10⁻³ | −127.489 670 |
+  | 6 | 504 | −0.008 052 | −0.008 048 | −1.11 × 10⁻³ | −127.507 847 |
+
+  - At ω 5 its rungs step by −0.004 56, −0.003 36, −0.001 10, −0.000 29, −0.000 066, −0.000 013 and +0.000 006 (κ 8 to
+    32 768): this ladder has converged by κ ≈ 10³. On r4x its rungs 8 and 9 add +0.000 065 and +0.000 020, out of step
+    with rungs 5 to 7. With c ≤ 1 these functions hold an s wave at the steep electron (x₁r ≈ x₁r₂ − x₁(r⃗₁·r̂₂) + …), so
+    beyond κ 32 768 they take up part of the s ladder's own tail (+0.001 89 and +0.000 48 there), which is counted
+    already. So the p ladder's part is taken at rung 7.
+  - The change falls with ω (by about 15 % a step), as Φ's shared basis follows more of that region, but it stays
+    larger than every other basis effect above. So **run 69's response set misses about 0.008 to 0.011 of T2 and
+    1.1 to 1.6 × 10⁻³ of E'_A** (so run 69's E'_A estimate, near −15.847 2, moves by about −1 × 10⁻³).
+  - This bears on P_pwf's δψ part as well (runs 70 to 74 used run 69's set). **Rule HE2P-E1's δψ needs p-steep
+    functions** (a proposal), and their effect on P_pwf's rows is still to be measured.
+  - With the s ladder's tail (+0.002 5), the c ≤ 2 step (+0.000 2) and the p ladder's change (about −0.006 9 at ω 7,
+    from the trend of ω 4 to 6, a ratio of 0.86 a step; not computed there), the printed D₁ under (b) at ω 7 is about
+    −127.498 (A) and −127.500 (B): **about −127.50** (estimates).
 - **The printed D₁ on Φ under reading (b)**: run 76's doubled first-order terms plus its p δ p term (b), plus
   E4(2⟨1/r⟩ − 4E) with E4 = ⟨H_A⟩ of the same solve, plus T2 (A). Its steps from ω 2 to 7 are +0.49, −0.19, +0.060,
   −0.020 and +0.006, nearly all from run 76's first-order sum (+0.47, −0.19, +0.054, −0.018, +0.006). With form (B)'s E4

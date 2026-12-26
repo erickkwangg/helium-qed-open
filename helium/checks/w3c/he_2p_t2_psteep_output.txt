@@ -1,0 +1,22 @@
+W3c run 77: T2 with run 69's response set plus 168 p-steep functions (ladder r4, degree 3, a <= 1, c <= 1, beta 2 and 5/2; `psteep_set`), a basis check (NOTES.md section 92). Estimates on finite bases.
+omega 5, ladder r4, steep degree 3, c <= 1: N 448 (Phi's 112 + 336 steep, of them 168 p-steep), sources 67 s, k 16 s, solves 65 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84995653097, T2 190.7950281829, solve residual 2.3e-176
+   form (B): <H_B> -1.967329159520, E'_B -15.84640191416, T2 190.7755039502, solve residual 2.3e-176
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.48966993 (form (B)'s E4 and T2: -127.5073194)
+   extra rungs (form (A); rung 7 above): 0: N 280, T2 190.804410702, E'_A -15.8486402884; 1: N 304, T2 190.799847542, E'_A -15.8493026485; 2: N 328, T2 190.796489321, E'_A -15.8497551694; 3: N 352, T2 190.795388429, E'_A -15.8498994393; 4: N 376, T2 190.795101161, E'_A -15.8499394706; 5: N 400, T2 190.795034698, E'_A -15.8499509437; 6: N 424, T2 190.795022092, E'_A -15.8499544612
+W3c run 77: T2 with run 69's response set plus 216 p-steep functions (ladder r4x, degree 3, a <= 1, c <= 1, beta 2 and 5/2; `psteep_set`), a basis check (NOTES.md section 92). Estimates on finite bases.
+omega 5, ladder r4, steep degree 3, c <= 1: N 496 (Phi's 112 + 384 steep, of them 216 p-steep), sources 93 s, k 15 s, solves 74 s
+   form (A): <H_A> -1.967535951482, E'_A -15.84996790610, T2 190.7951132944, solve residual 5.8e-175
+   form (B): <H_B> -1.967329159520, E'_B -15.84641328595, T2 190.7755890485, solve residual 5.8e-175
+   with run 76's first-order sum -300.5826558296 and p delta p (b) 0.135519095283: E4 term -17.8375613791; D1 under (b), form (A): -127.489584819 (form (B)'s E4 and T2: -127.507234302)
+   extra rungs (form (A); rung 9 above): 0: N 280, T2 190.804410702, E'_A -15.8486402884; 1: N 304, T2 190.799847542, E'_A -15.8493026485; 2: N 328, T2 190.796489321, E'_A -15.8497551694; 3: N 352, T2 190.795388429, E'_A -15.8498994393; 4: N 376, T2 190.795101161, E'_A -15.8499394706; 5: N 400, T2 190.795034698, E'_A -15.8499509437; 6: N 424, T2 190.795022092, E'_A -15.8499544612; 7: N 448, T2 190.795028183, E'_A -15.8499565310; 8: N 472, T2 190.795093467, E'_A -15.8499652790
+W3c run 77: T2 with run 69's response set plus 168 p-steep functions (ladder r4, degree 3, a <= 1, c <= 1, beta 2 and 5/2; `psteep_set`), a basis check (NOTES.md section 92). Estimates on finite bases.
+omega 4, ladder r4, steep degree 3, c <= 1: N 406 (Phi's 70 + 336 steep, of them 168 p-steep), sources 41 s, k 13 s, solves 62 s
+   form (A): <H_A> -1.966854425376, E'_A -15.84007090810, T2 190.7818395147, solve residual 3.0e-178
+   form (B): <H_B> -1.967488180348, E'_B -15.85054405326, T2 190.842558564, solve residual 3.0e-178
+   with run 76's first-order sum -300.6371058884 and p delta p (b) 0.135165303901: E4 term -17.8313773876; D1 under (b), form (A): -127.551478457 (form (B)'s E4 and T2: -127.49650499)
+W3c run 77: T2 with run 69's response set plus 168 p-steep functions (ladder r4, degree 3, a <= 1, c <= 1, beta 2 and 5/2; `psteep_set`), a basis check (NOTES.md section 92). Estimates on finite bases.
+omega 6, ladder r4, steep degree 3, c <= 1: N 504 (Phi's 168 + 336 steep, of them 168 p-steep), sources 76 s, k 20 s, solves 71 s
+   form (A): <H_A> -1.967304914241, E'_A -15.84685080177, T2 190.792420208, solve residual 1.0e-176
+   form (B): <H_B> -1.967367260957, E'_B -15.84794743862, T2 190.798363988, solve residual 3.0e-177
+   with run 76's first-order sum -300.600388925 and p delta p (b) 0.135588838503: E4 term -17.8354671044; D1 under (b), form (A): -127.507846983 (form (B)'s E4 and T2: -127.502468434)
