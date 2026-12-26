@@ -5529,3 +5529,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 11:05 UTC — W3c Blind check of W3 (run 81)
+- Did: Run 81 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (ed60f89), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I read the journal's end by its heading list and line ranges (W3c's runs 75 to 80 only). Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 80's open points on one large-photon-energy term.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand has three parts: the δψ part, the Q part and the vertex part P_ver. The whole integrand must carry a ln k/k² term of size C₁ (k is the photon energy). For one electron and for 2³S, the parts split it as 2, −1 and 0 times C₁. Run 80 read 2.10 to 2.28 C₁ for the δψ part of 2³P, and P_ver's share was open.
+  - New `he_2p_lnk_refit.py` refits run 80's and run 78's stored rows with other fit forms (no new rows). New `he_2p_ver_lnk.py` computes P_ver's ³S and ³Pᵉ parts on a dense steep basis. New `he_2p_pwf_gap.py` recomputes the δψ and Q parts on new bases.
+- Found:
+  - **The δψ part carries 2C₁ after all.** Run 80's helium fits lacked a 1/k term that its one-electron fits had. With it, the same rows give 1.99 to 2.03 C₁ on five fit windows; run 78's rows give 1.98 to 2.03 C₁ at every basis size and on both bases. The fits are 4 to 60 times closer. The Q part reads −0.98 C₁. So the two together carry about 1.02 C₁.
+  - **P_ver's ³S part carries none.** Its ln k term is −0.002 C₁ on every window, and its 1/√k term is 1/9 of −B₁ to 1 %, as the one-electron picture suggests. The ³Pᵉ part shows at most 0.02 C₁ below k = 10⁴, but no fit form holds above that. The ³Dᵉ part was too costly to build here. So the whole integrand carries C₁ to a few %, as the published formula says (estimates).
+  - **A basis effect in the rows, worth about 1 in the k integral at basis size ω 4.** The δψ part's rows sit on their basis's large-k limit from k ≈ 100 on. That limit is off from the exact one by a small "gap" (2.2 × 10⁻⁴ on one basis). On two bases the rows differ by their gap difference times 0.94 to 1.36 at k = 100 to 10⁵, and the difference integrated up to 10⁴ is 1.254, against 1.249 for gap difference × 10⁴. So below 10⁴ the rows carry about gap × 10⁴ of the integral: about 2.2, 0.9 and 0.36 on three bases. For scale, the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **What causes it.** My guess was wrong: a basis holding exactly δψ's own exponents cuts the gap only 1.5-fold, while a basis twice as dense cuts it 14-fold (run 70). So density matters, not the match of exponents.
+  - **The Q part moves with the basis's top.** Raising the top from 2 560 to 40 960 changes its integral below 10⁴ by 1.08, a difference growing as √k. Raising the top again, to 655 360, changes it 22 times less (0.049), so a top of 40 960 or more leaves about 0.05 or less.
+  - Tests: the fast set passed (775 passed, 4 skipped and 772 passed, 2 skipped, in two shards of 11 and 10 minutes, without the lead's test files; the shards started before the new test file existed). The new `tests/test_w3c_2p_lnk_refit.py` passes in full (8 tests, 1 s, in the fast set).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits listed before the helper script). One test bound of mine was tighter than its own docstring said (1.25 % against 2.5 %); the test failed, and I set both to 2 %, which the data meet (1.6 % at most). My first draft of the notes cited the wrong section for a 2³S number and gave two ³S fit details too loosely; fixed before the commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: choose channel bases by the δψ gap and the Q part's top step, and test a correction of the δψ rows by their own gap on a second basis; P_ver's ³Pᵉ above 10⁴ and its ³Dᵉ part on a dense steep basis (DGX Spark or a faster build); then the gap between Φ's own D₁ and the published one, and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

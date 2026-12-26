@@ -2716,6 +2716,42 @@ the lead's was seen. So it continued E_L1 of 2³P by section 94's proposal: X an
 shared 2³P states from matrix elements, and what they say about section 93's fitted change (section 96). Its transcript
 holds no number of the lead's, so later runs may read it.
 
+### Run 81 (2026-12-26, start 10:32 UTC): the slip of runs 5 to 80, nothing of the lead's seen
+
+Run 81 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 80 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits of runs 77 to 80 and the log lines of runs 77 to 80 (the session's start-up
+   context listed the last five of them), and the repository's top-level names.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `DEVIATIONS.md`, `README.md` and `PREREGISTRATION.md`,
+   and the journal's last ten `## ` headings (W3c's runs 71 to 80), then W3c's run 75 to 80 entries by line range.
+3. The first 100 names in this folder, `print_entry.py --help` (it printed "0 headings for --help; nothing printed")
+   and `print_entry.py` itself (27 lines).
+
+Then `print_entry.py W3c` (saved to `/tmp`; its byte and line counts, each line's length and first 400 characters,
+lines 5 to 7 in full, the status line's first 9 000 characters and the notes line's first 5 000 and last 9 000
+characters were shown) and `print_entry.py W3c2` (W3c's own sub-task) in full; from there on the rule was kept. Also
+seen, all allowed: this file's line and byte counts, its `## ` headings and parts of its `### ` heading list (the
+records of runs 1 to 59 and 75 to 80 by title), the record of run 80, sections 40, 44, 87 and 96 in full, lines 9371 to
+9419 of section 84 and lines 9759 to 9790 of section 88 (and a `grep` of section 88 for its share and cost lines);
+W3c's own code (`he_2p_xd.py`'s names, `main`, `delta_sum` and `lnk_fits`; `he_2p_pwf_ps_fit.py`'s constants, `load`,
+`w_points`, `fit` and `table`; `he_2p_verk.py` lines 1 to 60 and 69 to 300; `he_2p_pwf.py` lines 66 to 72 and 330 to
+440; `he_2p_pwf_ps.py`'s ladder constants, `KS_DENSE` and `response_sets`; `he_2p_dpsi.py`'s `LADDERS` and
+`steep_set`); W3c's stored data (`he_2p_xd_rows.json`'s keys, the 'Q rows 4 r2x' rows and constants and the limits
+of 'Q rows 4 r2' and 'Q rows 4 r4x'; the limits and direct A₁ of `he_2p_pwf_ps_rows/*.json` and the rows of
+`r2_w4_dense.json` and `half_w4_dense.json`; the sizes and timings of `he_2p_verk_rows/r4_w4.json` and `none_w4.json`;
+the δ-sum and C₁ lines of `he_2p_xd_output.txt`); `tools/test_shards.py` lines 1 to 45; `nproc`, `free`, `uptime`,
+`ps` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran in two shards from
+`tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v` (only the shards' file counts, 153 and 154,
+their count of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 81.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78 and 80: nothing
+of the lead's was seen. So it continued E_L1 of 2³P from run 80's notes: the δψ part's excess over 2C₁ and P_ver's
+share of the ln k/k² term (section 97). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -10404,3 +10440,88 @@ routes to one exact quantity. Nothing here is compared with the lead's or a publ
   of the two δψ's parts by 3 × 10⁻¹⁰ to 10⁻⁹; fixed (640 bits) and rerun, the gap is 3 × 10⁻³⁷ to 7 × 10⁻³⁷.
 - Cost: δψ's sources and solves 2 to 4 minutes, the parts 2 minutes, per ω; the rung study 5 minutes; the single-function
   rows 3 minutes (one job each, 1 or 2 workers, three or four jobs at once on 4 cores).
+
+## 97. Run 81: the ln k/k² split of P_L1 for 2³P read again: the δψ part carries 2C₁ once its fit has the 1/k terms; P_ver's ³S part none; P_pwf's rows at ω 4 carry basis offsets worth about 1 in I1 below 10⁴ (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code `he_2p_lnk_refit.py` (new; output `he_2p_lnk_refit_output.txt`), `he_2p_ver_lnk.py` (new; rows
+`he_2p_ver_lnk_rows.json`, outputs `he_2p_ver_lnk_output.txt` and `he_2p_ver_lnk_fit_output.txt`), `he_2p_pwf_gap.py`
+(new; rows `he_2p_pwf_gap_rows.json`, output `he_2p_pwf_gap_output.txt`); `he_2p_verk.channel_data` takes a `channels`
+option (default unchanged); test `tests/test_w3c_2p_lnk_refit.py` (8 tests, 1 s, in the fast set). Section 96's open
+points. Every number is an estimate on finite bases (fits of rows on windows of k, or differences of rows between
+bases); the integrals over k here are of differences between bases, not of rows for a value. Nothing is compared with
+the lead's or a published value.
+
+- **The δψ part carries 2C₁; run 80's excess came from its fit form.** Run 80's helium fits of W = k[kT − A₁] had no
+  1/k term (k⁻³ in T), which its one-electron fits (`hyd_pl1_lnk.py`) had, and left b free. The same stored rows ('Q rows
+  4 r2x', ω 4; C₁ = 63.283 35 and B₁ = 44.748 09 on Φ(4)) on five windows, (100, 10⁴), (200, 3 × 10⁴), (100, 10⁵),
+  (300, 10⁵) and (1 000, 10⁵):
+
+  | part, form | c/C₁ on the five windows | largest residuals |
+  |---|---|---|
+  | δψ (B), run 80's (a, b, c, d, e, f free) | 2.275, 2.149, 2.146, 2.101, 2.073 | 0.003 to 0.056 |
+  | δψ, b = 0 | 2.117, 2.066, 2.061, 2.037, 2.018 | 0.014 to 0.19 |
+  | δψ, b = 0, + 1/k | 2.032, 2.022, 2.014, 2.004, 1.988 | 0.001 2 to 0.022 |
+  | δψ, b = 0, + (g + h ln k)/k | 2.016, 2.007, 1.994, 1.979, 1.983 | 0.000 6 to 0.006 |
+  | Q, b = 2B₁ | −0.988, −0.981, −0.982, −0.980, −0.983 | 0.005 to 0.018 |
+  | Q, b = 2B₁, + 1/k | −0.977, −0.974, −0.979, −0.983, −0.999 | 0.000 5 to 0.017 |
+  | Q + δψ, b = 2B₁, + 1/k | 1.055, 1.048, 1.035, 1.021, 0.989 | 0.001 3 to 0.04 |
+
+  Run 78's stored δψ rows (`dpsi`: ω 4 on r2 and `half`, ω 5 and 6 on r2; run 69's set and with psteep_set; forms (B)
+  and (A)) read 1.978 to 2.032 C₁ with the 1/k terms and 2.016 to 2.117 without, nearly the same at every ω and on both
+  ladders, so the spread is the fit's. Run 80's free b took −0.007 to −0.001 B₁, where one electron and 2³S have 0
+  (section 40). So in 2³P too the δψ part carries 2C₁ (to 1 to 2 %) and the Q part −C₁ (−0.98 on r2x; one electron and
+  2³S −1.000), Q + δψ about 1.02 C₁. Section 40's 2³S fit had the same lesson (2.02 to 2.14 C₁ without its F term,
+  2.004 with it). Fixing a at the stored gap fails for the Q part (residuals 5 to 150: its gap sits beyond the grid).
+- **P_ver's ³S and ³Pᵉ parts on r2x** (`he_2p_ver_lnk.py rows 4 r2x 2`, 430 and 369 functions, 805 s to build on two
+  workers, 842 s in all; ³Dᵉ, 1 054 functions, left out for its cost). The 2³S pole coefficients equal run 73's on r4
+  (α′ = 4.458 586 × 10⁻², β′ = −2.237 853 × 10⁻³) to every printed digit. Per channel, W_L = k²[p_L − c_L] with
+  c_L = W_L bᵀS⁻¹b/(2N), the channel's share of ⟨P²⟩_N/2:
+  - ³S: with b free, b = −0.1109 to −0.1099 B₁ on the five windows, 1/9 of −B₁ to 1 % (section 88's (2L + 1)/9 reading).
+    With b = −B₁/9 and a k² term (a constant offset of the part: −1.1 to −1.3 × 10⁻¹⁰ on the four windows that reach
+    3 × 10⁴, −7 × 10⁻¹⁰ on (100, 10⁴)), c = −0.003 7, −0.001 9, −0.002 3, −0.002 0 and −0.002 1 C₁ (−0.02 to −0.03 of
+    the share), residuals 4 × 10⁻⁴ to 1.5 × 10⁻³; without the k² term c drifts from 0 to +0.07 C₁. So the ³S part
+    carries no ln k/k² term, as P_ver carries none for one electron and for 2³S (section 40).
+  - ³Pᵉ: b = −0.329 to −0.297 B₁ with b free (−1.4 % to −11 % from 3/9), and no form holds beyond 10⁴: c moves from
+    −0.02 to −1.7 C₁ over the windows, and with b fixed the residuals reach 0.1 to 2.6. On (100, 10⁴) alone, |c| ≤ 0.022
+    C₁ with a k² term. Not settled; section 88 saw the ³Pᵉ share move by +8.5 % at 10⁵ on r4, so perhaps the channel's
+    ladder stops following P_ver there (not tested).
+  - So P_ver's share is about 0 where it can be read (³S at all k, ³Pᵉ below 10⁴), and Q + δψ about 1.02 C₁: the sum
+    carries C₁ to a few %, as appendix A has it.
+- **The δψ part's basis gap is an offset of its rows from k ≈ 10² on** (`offset`). Fits on r2x put a (the offset of
+  kT − A₁) at 1.75 to 2.10 × 10⁻⁴, the stored gap lim kT_d − A₁ (2.06 × 10⁻⁴; section 84). Directly: the rows of run
+  69's δψ (B) on r2 and on `half` at ω 4 (gaps 2.175 × 10⁻⁴ and 9.26 × 10⁻⁵) differ in kT_d by 0.71, 1.36, 1.06, 0.97
+  and 0.94 times the gap difference at k = 10, 10², 10³, 10⁴ and 10⁵, and their difference integrates over [0, 10⁴] to
+  1.254 (gap difference × 10⁴: 1.249). So below K the δψ part's rows carry about gap × K of I1: about 2.2 on r2 at ω 4,
+  0.9 on `half`, 0.36 on r2 at ω 6 (gaps of section 84 and run 78's rows), if the complete-basis rows behave as the
+  difference does. For scale, rule HE-E1's whole u for 2³S was 1.75 in I1 (section 45), where this gap was 4 × 10⁻⁷
+  (section 35, as section 84 recalls). The top of the ladder does not matter here: r2 and r2x differ by 0.005.
+- **What the gap is not.** A guess: δψ's steep exponents (κ 8·4ⁿ, `he_2p_dpsi.LADDERS['r4']`) are missing from the
+  channel ladders (10·2ⁿ). A ladder made of exactly δψ's exponents, `d4` (8 to 32 768, ratio 4; 286, 225 and 622
+  functions; 252 s), gives 2.02 × 10⁻³ against r4's and r4x's 3.1 × 10⁻³: 1.5-fold, while doubling the density gives
+  14-fold (section 84). So the density matters, not the match of exponents; the guess was wrong. Q's gap on d4 is 0.031 8
+  (r4x 0.038 3).
+- **The Q part's rows move with the ladder's top below 10⁴.** r2 and r2x (the same ladder, top 2 560 and 40 960) differ in
+  kT_Q by 1.6 × 10⁻⁴ at k = 10⁴ and by 1.08 integrated over [0, 10⁴]. The difference grows as √k (2.8 to 3.0 times a
+  decade; 1.6 × 10⁻³, 4.5 × 10⁻³, 1.35 × 10⁻² and 4.1 × 10⁻² of the gap difference at 10², 10³, 10⁴ and 10⁵), as a cut of
+  the part's 2B₁/√k tail by the ladder's top would make. So only about 1 % of the Q part's gap lies below 10⁴, but that
+  1 % is worth about 1 in I1 at this top.
+- **The Q part's top effect falls about 22-fold for each 16-fold step of the top** (`he_2p_pwf_gap.py r2xx 4 2 dense`:
+  r2x carried on to 655 360; 526, 465 and 1 342 functions; 691 s). r2x and r2xx differ by 0.049 over [0, 10⁴], against
+  1.083 for r2 and r2x, and at every k from 10 to 10⁵ by 21.7 to 22.5 times less. So r2x's own share is about 0.05 in
+  I1 and r2xx's about 0.002, if the steps go on so. The Q gap falls only from 0.009 76 to 0.005 52 (section 84's slow
+  approach beyond the grid). The δψ gap does not move (2.062 to 2.059 × 10⁻⁴), nor do the δψ rows (1.7 × 10⁻⁴ over
+  [0, 10⁴]).
+- **For rule HE2P-E1 (proposals).**
+  1. Subtract appendix A's C₁ ln k/k with A₁, B₁ and D₁, as rule HE-E1: the sum of the parts carries C₁ (this section
+     and section 96). Fit a single part only with its own terms, b fixed at its share and with the 1/k terms in W.
+  2. P_pwf's channel basis is a leading term of u at ω 4: the δψ part's rows carry about gap × K below K, the Q part's
+     a √k-growing error set by the ladder's top. Choose the channel ladders by both (density first; a top of 4 × 10⁴ or more leaves the Q part about 0.05),
+     at the largest ω that fits (DGX Spark), measure u_ladder by one density step and one top step, and carry gap × K
+     for the δψ part as a guard (run 70 proposed carrying the gap itself).
+  3. A correction of the δψ part's rows by their own gap for k ≥ 10² would leave the onset's share. From the ratios
+     above that is about 0.3 × gap × 10³, about 0.07 in I1 on r2 at ω 4. A proposal to test on a second basis, not yet
+     a rule.
+  4. P_ver's ³Pᵉ part beyond 10⁴ and its ³Dᵉ part on a dense steep ladder are still open (³Dᵉ needs the DGX Spark or a
+     faster build).
+- Cost: P_ver's ³S and ³Pᵉ build on r2x at ω 4, 174 s and 610 s on two workers; the d4 rows 252 s and the r2xx rows
+  691 s on two workers (beside the test shards); the fits 1 s.

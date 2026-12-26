@@ -66,10 +66,11 @@ def _m(v, d=45):
     return mp.mpf(v.mid().str(d, radius=False))
 
 
-def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC):
+def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=("S", "Pe", "De")):
     """The three even channels' matrices and sources for P_ver on chan_for(omega) (steep pairs of he_2p_pwf.LADDERS[ladder]
     if given), as in he_2p_verd.pver_n0, in arb at prec bits; and the ³S state s (two inverse-iteration steps after
-    solver.lowest_eigenvalue, as he_2p_pk.Channels), k0, c and b_perp."""
+    solver.lowest_eigenvalue, as he_2p_pk.Channels), k0, c and b_perp. `channels` (run 81) builds only some of them; it
+    must hold "S" (the pole), and rows() needs all three."""
     import he_2p_pwf as pw
     from solver import lowest_eigenvalue
     mp.mp.dps = ea.DPS
@@ -90,7 +91,7 @@ def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC):
     data = {"omega": omega, "ladder": ladder or "none", "E": E, "N": N, "<P^2>": p2, "<H_B>": hb_av, "prec": prec,
             "ch": {}, "seconds": {}}
     old = flint.ctx.prec
-    for L in ("S", "Pe", "De"):
+    for L in channels:
         t1 = time.time()
         basis = chan[L]
         n = len(basis)
