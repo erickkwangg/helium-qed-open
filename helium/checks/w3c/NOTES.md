@@ -2659,7 +2659,10 @@ edited by a script that changes only that entry and prints line numbers and leng
 files in `/tmp` of which only the exit codes and byte counts were printed. Not opened: `helium/w3/`,
 `tests/test_w3_*.py`, W3's or W3b's entries (beyond the breach), W3's journal entries, `CLAIMS.md` (this run makes no
 claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
-`helium/targets/reference_values.yaml`.
+`helium/targets/reference_values.yaml`. After the second push: `gh run list` (run ids, commit hashes, workflow names,
+statuses and times only), and two checkouts of 059a617 in `/tmp` by `git worktree` (nothing in them opened; the new
+`tests/conftest.py` copied into one), used only to run section 95's replay, of which pytest's progress and summary
+lines were printed; both were removed at the end.
 
 **Decision for run 79, as for runs 1, 2, 12, 40, 43, 46, 55 and 66.** This session has seen the lead's final 2³S
 values, the lead's E_L2 of 2³P with the published value, and two of the lead's large-k constants of P_L3 for 2³P (A₃
@@ -10221,3 +10224,27 @@ FLINT balls at 400 bits (radii below 10⁻¹¹⁰); the fits are estimates (leas
      reading section 93's ratio as a property of the rows.
 - Not covered: correlation and the screening of a real 2p electron (the product state has exchange only); the ³S
   channel's 2³S pole; P_ver and the Q part (only δφ's part of P_pwf is modelled).
+
+## 95. Run 79: CI's failure at 059a617 is section 39's precision-blind caches again; fixed for every W3c test file in `tests/conftest.py` (no helium number)
+
+- **The failure** (`tests/test_w3c_2p_ver.py::test_s_source_by_div_phi`, CI run 51915284836, shard 1 of 4): one entry of
+  the ³S channel's source by two routes to one exact quantity (`he_2p_ver.integ` of 2∇·Φ against
+  `he_2p_channels.source_matrix`) differed by 8.596 × 10⁻⁴⁰ against the bound 3.722 × 10⁻⁴⁰. Alone the file passes (8
+  passed).
+- **Cause.** `he_2p_ver.integ` goes through he_pl2's `integral` (he_pl1_hb's `integral_fast` once installed): lru-caches
+  keyed by the indices and exponents only (section 39). An earlier file in the same CI process that ran at 40 digits
+  left 40-digit values there, and this test reused them at 50. Reproduced: the test's own integrals computed first at 40
+  digits give 8.51 × 10⁻⁴⁰ at 50 digits (CI's 8.60 × 10⁻⁴⁰ came from another 40-digit caller); emptied caches give
+  2.1 × 10⁻⁴⁹. The shard's files changed when runs 76 and 77 added three test files, which is why it surfaced now. Run
+  28's fix (`he_pl1_ver.clear_value_caches`) was called by one W3c test file of 93.
+- **Fix.** An autouse, module-scoped fixture in `tests/conftest.py` (`_w3c_fresh_value_caches`) calls
+  `he_pl1_ver.clear_value_caches()` and empties every lru-cache defined in a module of this folder, at the start of each
+  `tests/test_w3c_*.py` file; other files are not touched, and only values are dropped. A file that fills the caches at
+  40 digits, then `tests/test_w3c_2p_ver.py`, in one process: 1 failed (8.51 × 10⁻⁴⁰) without the fixture, 9 passed with
+  it. The fast set passes with it (1 539 passed, 6 skipped, without the lead's files).
+- **Replay of CI's shard** (after the second push): the 58 files of that shard up to and including
+  `tests/test_w3c_2p_ver.py`, without its 9 `tests/test_w3_*` files, in one process in a checkout of 059a617: 333 passed
+  with the old `tests/conftest.py` and 333 passed with the new one (18 minutes each). So the 40-digit filler was not a
+  test of those 58 files: it may be one of the 9 lead's files (not run, by the blind rule) or a file of the shard after
+  `test_w3c_2p_ver.py` (CI imports every file of its shard before it runs any test). Not pinned down; the fixture empties
+  the caches whatever filled them.

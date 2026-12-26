@@ -63,7 +63,7 @@ def _w3c_fresh_value_caches(request):
     precision, so in one CI process values cached at 40 digits by an earlier file were reused at 50 digits by a later
     one: tests/test_w3c_pl1_ver.py in W3c run 28 (helium/checks/w3c/NOTES.md section 39) and
     tests/test_w3c_2p_ver.py::test_s_source_by_div_phi at 059a617 (8.6e-40 against its bound 3.7e-40; W3c run 79,
-    NOTES.md section 94). Other files are not touched."""
+    NOTES.md section 95). Other files are not touched."""
     if pathlib.Path(str(request.fspath)).name.startswith("test_w3c_"):
         _clear_w3c_value_caches()
     yield
