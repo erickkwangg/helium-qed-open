@@ -5278,6 +5278,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - The steep functions were chosen for the state itself, not for the sharper Q source.
     - A denser ladder (ratio 2) cuts the Q gap 3.3-fold and the δψ gap 14-fold. A 16-fold longer reach halves the Q gap. Both together bring the nuclear part to 0.010.
     - So a rule must use dense, long channel ladders and take A₁ from the state directly, as the 2³S rule did. These are observations on one size each, not a law.
+  - **After the first push: denser ladders.** On the main ladder of the E_L2 rule for 2³P (ratio about 1.4), the gaps at ω 4 fall to 9 × 10⁻⁵ (δψ) and 0.007 (Q). Each step in density cuts the Q gap about 3-fold. That is still too much to read A₁ off the rows, so the rule should take A₁ from the state directly. On the larger sizes this ladder needs the DGX Spark.
   - Tests: the fast set passed (1 493 passed, 6 skipped, without the lead's test files; two shards of 10 and 15 minutes). The new `tests/test_w3c_2p_pwf.py` passes in full (5 tests, 1 slow; 33 s).
   - No new claim: no value was formed.
   - My mistakes: the usual order slip (commits listed before the helper script). One first try converted big exact numbers to decimals the wrong way (a crash, fixed at once). My first version of the Q code took 34 s on the smallest basis; computing the state's half once and using four workers cut it to 1 s.

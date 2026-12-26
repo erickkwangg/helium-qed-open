@@ -8965,3 +8965,20 @@ quantity. Nothing here is compared with W3 or with a published value.
 - Not done: P_ver in the even channels (section 83, item 2), the guards of item 3 (P_L1(0) = P_pwf(0) + P_ver(0)) and
   item 4 (D₁, the tail). Each row set took 2 to 10 minutes on the loaded runner (ω 6: 9 minutes; four workers for
   δψ's sources and the Q vectors).
+- **After the first push: denser ladders** (`rows 4 half`, rule HE2P-E2's main ladder, κ 10 to 2 560 with ratios 1.5
+  and 4/3; `rows 5 r2`). Check (a) holds to 9 × 10⁻⁶² on `half` (the larger basis) and to 2 × 10⁻⁸¹ on ω 5. Limit
+  minus direct:
+
+  | ω | channel ladder | channels | δψ (B) | Q |
+  |---|---|---|---|---|
+  | 4 | r4 | 238, 177, 478 | +3.1 × 10⁻³ | +0.071 2 |
+  | 4 | r2 | 334, 273, 766 | +2.2 × 10⁻⁴ | +0.021 7 |
+  | 4 | half | 526, 465, 1 342 | +9.3 × 10⁻⁵ | +0.007 3 |
+  | 5 | r4 | 330, 250, 670 | +1.6 × 10⁻³ | +0.056 7 |
+  | 5 | r2 | 458, 378, 1 054 | +7.8 × 10⁻⁵ | +0.014 0 |
+
+  Each step in density cuts the Q part's gap about 3-fold (0.071, 0.022, 0.007 on ω 4), and ω 4 to 5 on r2 cuts it
+  1.6-fold. So rule HE2P-E2's main ladder leaves 0.007 at ω 4, still too much for A₁'s Q part to come from the rows;
+  the rule should take A₁ from Φ directly and fit the remaining slow approach in the tail (a proposal). `half` at ω 4
+  took 10 minutes here (³Dᵉ 1 342 functions), so `half` at ω 6 or 7 belongs on the DGX Spark, with the rule's other
+  rows.
