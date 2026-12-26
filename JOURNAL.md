@@ -5484,3 +5484,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 08:56 UTC — W3c Blind check of W3 (run 79)
+- Did: Run 79 (checker; Claude Opus 5.5 at max effort; GitHub Actions).
+  - **Not blind this run.** My third command was a `grep` of the task list, the slip of runs 2, 12, 40, 43, 46, 55 and 66. The tool showed the first 2 KB of its output: the start of the lead's (W3's) status line, with the lead's final 2³S values and a few 2³P values. I did not open the saved file. So, as in those runs, this run made no helium number, wrote no rule and compared nothing. `helium/checks/w3c/NOTES.md` section 0 lists everything seen. Later runs should not read this run's transcript.
+  - **CI first.** The latest full test run had failed at 059a617: one W3c test (`tests/test_w3c_2p_ver.py::test_s_source_by_div_phi`) missed its 40-digit bound by a factor of 2.3.
+  - **One-electron work**, which the slip cannot steer: a model of run 78's open question. How does an error in δφ (the state's first-order change) move the integrand's 1/k² term, and the matching term of the published formula? On hydrogen-like 2p the exact δφ is known. New `hyd_2p_dphi_basis.py`.
+- Found:
+  - **The CI failure is run 28's cache problem.** Some of W3c's integral caches ignore the working precision. An earlier test file in the same CI process filled them at 40 digits; this test then reused them at 50. Reproduced: filling the caches at 40 digits first gives 8.5 × 10⁻⁴⁰ (CI: 8.6 × 10⁻⁴⁰); with them emptied, 2 × 10⁻⁴⁹. Fix: a new fixture in `tests/conftest.py` empties W3c's caches at the start of every W3c test file. Other test files are untouched.
+  - **An exact rule for one electron.** An error in δφ moves the integrand's 1/k² term by exactly minus what it moves the formula's term T1, and leaves A₁ (the 1/k term) unchanged. Checked in SymPy, and on 8 bases to 10⁻¹¹⁸.
+  - **Steep functions converge as in helium.** Without them T1 is off by 0.56 (at Z = 2). Each rung of 4-times-steeper functions cuts the error about 4-fold, to 3.5 × 10⁻⁵ with rungs up to 32 768. Run 77 saw the same pattern in helium.
+  - **The integrand sees steep functions only at very high photon energy.** On run 78's fit window (k from 100 to 10⁵), a fit recovers 95 to 103 % of the 1/k² change with rungs up to 8, but only 1 to 36 % once steeper rungs are in. T1 sees all of it.
+  - **After the first push: exchange flips the sign.** For two electrons the same argument adds a cross term X (checked in SymPy). On the non-interacting 1s2p ³P state X is 1.58 times T2's change on every basis (near 128/81). So the 1/k² term moves by +0.58 times T2's change: the same sign run 78 found in helium (+2.06), where one electron gives −1. These are model results, not helium numbers.
+  - Tests: the fast set passed (1 539 passed, 6 skipped, without the lead's test files; two shards of 6 and 7 minutes, with the new fixture). The new `tests/test_w3c_hyd_2p_dphi_basis.py` passes in full (4 tests, 3 s).
+  - No new claim: no value was formed.
+  - My mistakes: the `grep` of the task list (the seventh time), a `tail` of the journal (it showed only W3c's entries) and the usual unfiltered `git log` (only W3c's commits). In one new SymPy check I first wrote an expected value with a stray r² factor; the check failed, and I fixed the expectation. My first note said the model left out exchange; the product-state part added after the first push covers it, and the note now says so.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind run: the cross and nucleus terms (X and Δ) for run 78's p-steep change on the shared 2³P states, from matrix elements only, against run 78's fitted change. Then the gap between the state's own D₁ and the published one, then P_ver's rows on rule-sized bases and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+  - Proposal for the owner: the W3c workflow prompt could ask for `python3 helium/checks/w3c/print_entry.py W3c` as the first command. This slip has now broken blindness seven times.
+- Status: in progress
