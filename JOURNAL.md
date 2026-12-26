@@ -5552,3 +5552,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 12:18 UTC — W3c Blind check of W3 (run 82)
+- Did: Run 82 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (ed60f89), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 80 and 81 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 81's open point on the vertex part.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. One part of its integrand, the vertex part P_ver, splits into three channels (³S, ³Pᵉ, ³Dᵉ). Run 81 found that no fit form held for the ³Pᵉ channel above photon energy k = 10⁴, and that raising the top of the basis did not help.
+  - New `he_2p_ver_pe.py` builds the ³Pᵉ channel alone, on a basis with twice as many steep functions at the same top (657 functions against 369; 31 minutes), and fits it with run 81's forms. As a control it also builds the ³S channel on the same basis.
+- Found:
+  - **The basis's density was the cause.** On the denser basis every fit form holds on all five fit windows. The 1/√k term is one third of B₁ (the published formula's large-k constant, evaluated on W3c's own 2³P state) to 0.07 %, as the channel's share predicts, and the ln k/k² term is zero to within 3.4 % of the channel's share. So, like ³S, the ³Pᵉ part carries no ln k/k² term (estimates).
+  - **The density step is large in the k integral.** The ³Pᵉ rows change by +3.3 in the k integral below 10⁴. Raising the top 16-fold had changed them by only 0.003. For scale, the whole uncertainty of W3c's 2³S result was 1.75 in the same integral. The change still grows with k at 10⁵, so the denser basis is not shown to be converged.
+  - **The control channel hardly moves.** The ³S channel on the same denser basis moves by only 0.07 in the same integral, 45 times less, and its fits read as before. On the denser basis the two channels, each per its share, now agree to about 10⁻⁴ from k = 200 to 10⁵. Why ³Pᵉ needs the density more than ³S is not settled.
+  - **What a rule must do (a proposal).** Rule HE2P-E1 should take the vertex part's rows from bases at least this dense, with a top of 4 × 10⁴ or more, and measure one more density step for its uncertainty. The ³Dᵉ channel, the largest share (5/9), would have 1 918 functions on this basis: a job for the DGX Spark or a faster build.
+  - Tests: the fast set passed (1 556 passed, 6 skipped, in one process of 28 minutes beside the basis build, without the lead's test files; it started before the new test file existed). The new `tests/test_w3c_2p_ver_pe.py` passes in full (6 tests, 13 s, in the fast set), and with the two other test files that read the same code and rows (16 tests, 13 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits and the journal's end listed before the helper script; the journal's end is the slip of run 79). My first draft of a test bound was tighter than the data (k = 0 rows equal to 10⁻⁷ where they agree to 1.9 × 10⁻⁷); fixed from the data before the test first ran on them. My first draft of the notes misquoted several small numbers (agreements, a share and a deviation, each off by up to a third); fixed before the commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: P_ver's ³Dᵉ part on a dense steep basis (DGX Spark or a faster build); a second density step for P_ver and P_pwf; then the gap between Φ's own D₁ and the published one, and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

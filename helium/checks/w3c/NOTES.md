@@ -2758,6 +2758,47 @@ claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L 
 of the lead's was seen. So it continued E_L1 of 2³P from run 80's notes: the δψ part's excess over 2C₁ and P_ver's
 share of the ln k/k² term (section 97). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 82 (2026-12-26, start 11:25 UTC): the slip of runs 5 to 81 and a `tail` of the journal, nothing of the lead's seen
+
+Run 82 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 81 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits of runs 78 to 81 and the log lines of runs 77 to 81 (the session's start-up
+   context listed the last five of them), and the repository's top-level names.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `README.md`, `PREREGISTRATION.md` and `DEVIATIONS.md`,
+   and the folder names in `helium/`.
+3. `tail -c 12000 JOURNAL.md`, the slip of runs 1, 34, 36, 39, 56, 61, 62, 73 and 79: it printed the last line of
+   W3c's run 79 entry and W3c's run 80 and 81 entries in full, nothing of W3's.
+4. The names in `tools/` and `python3 tools/print_entry.py W3c` (no such file; nothing printed), the folder names in
+   `helium/checks/`, the 325 names in this folder, and a `grep` of this file for `print_entry` (lines of section 0's
+   records of runs 4 to 13).
+
+Then the first 40 lines of `print_entry.py` and `print_entry.py W3c` (saved to `/tmp`; its byte count, each line's
+number, length and first 200 characters, lines 5 to 7 in full, the status line's first 8 000 characters and the notes
+line's first 6 000 and last 9 000 characters were shown) and `print_entry.py W3c2` (W3c's own sub-task) in full; from
+there on the rule was kept.
+Also seen, all allowed: this file's line count, its `## ` and `### ` headings, the record of run 81, sections 44, 45, 84,
+87 and 97 in full; W3c's own code (`he_2p_ver_lnk.py` and `he_2p_pwf_gap.py` in full, `he_2p_pwf.py` lines 66 to 73,
+`he_2p_verk.py` lines 1 to 200, `he_2p_channels.py` lines 240 to 340, `he_2p_ver.py` lines 247 to 277,
+`he_2p_lnk_refit.py` lines 150 to 200, and the imports of `he_el3p.py` and `he_el3p_rows.py`); W3c's stored data (the
+rows of `he_2p_ver_lnk_rows.json`, printed per share, and lines 1 to 42 of `he_2p_ver_lnk_fit_output.txt`);
+`tests/test_w3c_2p_lnk_refit.py` lines 1 to 60 and the test names of it and of `tests/test_w3c_2p_verk.py`; `grep`s of
+this folder for `channel_data`, `channels=` and `he_2p_verk`; the line number of W3c's heading in `helium/TASKS.md` and
+the next seven lines' numbers, lengths and first 40 characters; `tools/test_shards.py` lines 1 to 45; `nproc`, `free`,
+`uptime`, `ps` and `date`; and this run's own outputs in `/tmp` and this folder. At the end: W3c's entry and run 82's
+journal entry edited by scripts that print only line numbers and lengths or the edited entry, `git status --short`,
+`git log` of this folder, `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its
+`run`, `task` and `role` lines printed), and `git pull --rebase` and `git push` with their output in files in `/tmp` of
+which only the exit codes and byte counts were printed. The fast tests ran in one process on the
+308 test files other than `tests/test_w3_*.py` (only the file counts, 308 of 342, the count of `test_w3_` in the list,
+0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes`
+of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 82.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 and 81:
+nothing of the lead's was seen. So it continued E_L1 of 2³P from run 81's notes: P_ver's ³Pᵉ part beyond 10⁴ (section
+98). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -10545,3 +10586,67 @@ the lead's or a published value.
   is not the ladder's top; its density, or a term the forms lack, is untested.
 - Cost: P_ver's ³S and ³Pᵉ build on r2x at ω 4, 174 s and 610 s on two workers; the d4 rows 252 s and the r2xx rows
   691 s on two workers (beside the test shards); the fits 1 s.
+
+## 98. Run 82: P_ver's ³Pᵉ part of 2³P on a ladder twice as dense: run 81's failing fits came from the ladder's density; the part carries no ln k/k² term and moves by about 3.3 in I1 below 10⁴ (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code `he_2p_ver_pe.py` (new; outputs `he_2p_ver_pe_output.txt`, `he_2p_ver_pe_compare_output.txt`,
+`he_2p_ver_pe_fit_output.txt`, which also holds the ³S control's comparison, and `he_2p_ver_pe_s_output.txt`; rows in
+`he_2p_ver_lnk_rows.json` under "4 halfx"); `he_2p_verk.channel_data` builds channels without ³S (no pole) and takes an
+`others` option (defaults unchanged); test `tests/test_w3c_2p_ver_pe.py` (6 tests, 13 s, in the fast set). Section 97's
+item 4. Every number is an estimate on finite bases (fits of rows on windows of k, or differences of rows between
+bases); the integrals over k here are of differences between bases, not of rows for a value. Nothing is compared with
+the lead's or a published value.
+
+- **Where run 81's ³Pᵉ rows left the form.** On r2x (ω 4) the ³S and ³Pᵉ parts, each divided by its (2L + 1)/9 share,
+  differ by 3 to 7 × 10⁻⁴ in Y/share (which runs from −2.9 to −1.2 there) from k = 100 to 10³ (Y_L = k[p_L − c_L],
+  section 97). Beyond that Y_Pe/share falls below Y_S/share by 5.5 × 10⁻⁴ at 10³, 1.19 × 10⁻³ at 10⁴ and 3.2 × 10⁻³
+  at 10⁵, within 10 % of −2.5 × 10⁻⁴ − 9.4 × 10⁻⁶ √k from 10³ on: a k^1.5 term in W, which no physical term gives
+  (P_ver has no 1/k term and its B term is −B₁/√k in kP). The top was ruled out in run 81 (r2xx).
+- **The density step.** `halfx`: rule HE2P-E2's main ladder `half` (κ 10 to 2 560, ratios 3/2 and 4/3) carried on to
+  r2x's top, 40 960 (25 exponents against r2x's 13; every r2x exponent is in it). The ³Pᵉ channel alone (657 functions
+  against 369), `he_2p_ver_pe.py rows 4 halfx 3`: 1 857 s to build on three workers (beside the fast tests), 1 914 s in
+  all. The new path (no ³S) gives run 81's ³Pᵉ rows, c and a at every digit on the ω 2 bases (the fast test).
+  - c_Pe = 0.701 442 284 (r2x 0.701 439 642; r2xx 0.701 439 642): the channel's ⟨P²⟩ share moves up by 2.6 × 10⁻⁶,
+    and the rows p_Pe with it; a_Pe = −1.1 × 10⁻⁷ (r2x −2.2 × 10⁻⁶).
+  - The rows Y_Pe change by −2.6 × 10⁻⁶ at k = 1, 1.0 × 10⁻⁴ at 10², 1.9 × 10⁻⁴ at 10³, 4.6 × 10⁻⁴ at 10⁴ and
+    1.18 × 10⁻³ at 10⁵ (growing about as k^0.4 from 10³ on), and the change integrates over [0, 10⁴] to **+3.29**
+    (trapezoid on the 12 nodes, as run 81's offsets), against 0.003 for r2x → r2xx (top 40 960 → 655 360) in the same
+    part and 4 × 10⁻⁵ in ³S. For scale: rule HE-E1's whole u for 2³S was 1.75 in I1 (section 45).
+  - On halfx, Y_Pe/share stays within 3.3 × 10⁻⁴ of r2x's Y_S/share at every node from 200 to 10⁵ (2.4 × 10⁻⁵ at 10³,
+    2.0 × 10⁻⁴ at 10⁴, 3.2 × 10⁻⁴ at 10⁵), where r2x's own ³Pᵉ was 3 × 10⁻⁴ to 3.2 × 10⁻³ off.
+- **Run 81's fits on halfx's ³Pᵉ rows** (`he_2p_ver_lnk.py fit 4 halfx`; C₁ and B₁ on Φ(4) as section 97):
+
+  | form | c/C₁ on (100, 10⁴), (200, 3 × 10⁴), (100, 10⁵), (300, 10⁵), (1 000, 10⁵) | b/B₁ | residuals |
+  |---|---|---|---|
+  | r2x, + k², b fixed at −B₁/3 | −0.003, +0.029, +0.073, +0.125, +0.241 | | 0.001 3 to 0.17 |
+  | halfx, + k², b fixed at −B₁/3 | −0.011 3, −0.009 7, −0.009 0, −0.007 7, −0.005 6 | | 2.1 × 10⁻⁴ to 3.6 × 10⁻³ |
+  | r2x, + k², b free | −0.022, −0.063, −0.140, −0.226, −0.420 | −0.332 to −0.321 | 3.4 × 10⁻⁴ to 0.041 |
+  | halfx, + k², b free | −0.014 6, −0.013 1, −0.013 9, −0.014 3, −0.017 5 | −0.333 21 to −0.333 11 | 7 × 10⁻⁶ to 3.6 × 10⁻⁴ |
+
+  So on halfx the forms hold on every window: b is −B₁/3 to 2.2 × 10⁻⁴ B₁ ((2L + 1)/9 = 3/9, section 88), and with b
+  fixed the ³Pᵉ part carries no ln k/k² term (|c| ≤ 0.011 C₁, 3.4 % of its share), as the ³S part (−0.002 to −0.004 C₁
+  on r2x). The k² term (a constant offset of p_Pe) is −1.0 to −1.8 × 10⁻¹⁰ on the windows that reach 3 × 10⁴, about
+  ³S's on r2x (−1.2 × 10⁻¹⁰); the k term a (a constant in Y_Pe, which an exact P_ver lacks) is −1.7 to −3.8 × 10⁻⁵ with
+  b fixed, ³S's on r2x −2.5 to −4.1 × 10⁻⁵ (offsets of the bases, not read further).
+- **The ³S part on halfx, a control** (`he_2p_ver_pe.py srows 4 halfx 4`, run 81's ³S code; 718 functions against
+  430; 417 s to build on four workers, 575 s in all; merged into the "4 halfx" record). The 2³S pole coefficients equal
+  r2x's to 2.3 × 10⁻⁸ (α′) and 6 × 10⁻⁹ (β′) relative, c_S moves by 8.9 × 10⁻⁸. The same density step moves Y_S by
+  2.6 × 10⁻⁶ at k = 10², 5.2 × 10⁻⁶ at 10³, 1.05 × 10⁻⁵ at 10⁴ and 2.4 × 10⁻⁵ at 10⁵, **0.074** in I1 over [0, 10⁴]:
+  45 times less than ³Pᵉ (15 times less per share). Its fits read as on r2x: with b = −B₁/9 and a k² term c = −0.004 0
+  to −0.002 1 C₁ (residuals 1.1 × 10⁻⁴ to 1.3 × 10⁻³); with b free b = −0.111 06 to −0.111 01 B₁ (−B₁/9 to 10⁻⁴ B₁);
+  the k² term falls 4-fold (−2.6 to −5.1 × 10⁻¹¹ on the windows that reach 3 × 10⁴). On halfx, Y_Pe/share stays within
+  1.15 × 10⁻⁴ of halfx's own Y_S/share from k = 200 to 10⁵. So the ³Pᵉ channel's functions were the ones that followed
+  the part poorly at the ratio-2 density (why ³Pᵉ more than ³S is not settled: its steep pairs are the same 24 per
+  exponent, `he_2p_channels.chan_for`).
+- **For rule HE2P-E1 (proposals).**
+  1. P_ver's channel ladders need the density as P_pwf's do (sections 84 and 97): one density step at the same top moves
+     the ³Pᵉ part alone by about 3.3 in I1 below 10⁴, a 16-fold top step 0.003. So P_ver's rows should come from
+     ladders at least as dense as `half`, with a top of 4 × 10⁴ or more, and u_ladder from a second density step (the
+     change still grows as k^0.4 at 10⁵, so halfx itself is not shown to be converged).
+  2. P_ver's large-k terms should be read only on such ladders: on r2x the ³Pᵉ part's b drifted by up to 4 % and its c
+     by up to 0.4 C₁ over the windows; on halfx b holds to 0.07 % and c stays within
+     0.018 C₁ (0.011 C₁ with b fixed).
+  3. P_ver's ³Dᵉ part (share 5/9, the largest) is still open: on halfx it has 1 918 functions (r2x 1 054), for the DGX
+     Spark or a faster build. Until then P_ver's share of C₁ is read as about 0 in ³S and ³Pᵉ only.
+- Cost: the ³Pᵉ build on halfx, 1 857 s on three workers beside the fast tests (r2x's 369 functions took 610 s on two);
+  the ³S build 417 s on four; rows 1 minute each; fits 1 s.

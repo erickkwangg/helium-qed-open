@@ -76,3 +76,24 @@ def test_density_step_against_top_step():
     assert abs(top) < mp.mpf("0.01")
     y = dict(pts)
     assert mp.mpf("0.9e-4") < y[100] < y[10000] < y[100000] < mp.mpf("1.3e-3")
+
+
+def test_s_control_on_halfx():
+    """The ³S part on halfx (718 functions): the same density step moves it by 0.074 in I1 over [0, 1e4] (45 times less
+    than ³Pᵉ), its 2³S pole coefficients stay r2x's to 3e-8 relative, its fits still read c within 0.004 C1 of 0 (b fixed
+    at -B1/9, with k^2), and per share the ³Pᵉ part stays within 1.2e-4 of it from k = 200 to 1e5 on halfx (r2x: up to
+    3.2e-3)."""
+    _, ds = pe.step(4, "halfx", "r2x", "S")
+    assert mp.mpf("0.06") < ds < mp.mpf("0.09")
+    allr = json.load(open(vl.OUT))
+    h, x = allr["4 halfx"], allr["4 r2x"]
+    for key in ("alpha W_S/N", "beta W_S/N"):
+        assert abs(mp.mpf(h[key]) / mp.mpf(x[key]) - 1) < mp.mpf("3e-8")
+    for (L, label, lo, hi), v in vl.fits(h).items():
+        if L == "S" and label == "+ k^2, b fixed":
+            assert abs(v["c/C1"]) < mp.mpf("0.004") and v["res"] < mp.mpf("0.002"), (lo, hi)
+    ys, yp = pe.y_share(h, "S"), pe.y_share(h, "Pe")
+    xs, xp = pe.y_share(x, "S"), pe.y_share(x, "Pe")
+    big = [k for k in ys if mp.mpf(k) >= 200]
+    assert max(abs(yp[k] - ys[k]) for k in big) < mp.mpf("1.2e-4")
+    assert max(abs(xp[k] - xs[k]) for k in big) > mp.mpf("3e-3")
