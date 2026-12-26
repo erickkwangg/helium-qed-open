@@ -5723,3 +5723,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 19:48 UTC — W3c Blind check of W3 (run 90)
+- Did: Run 90 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (c50f5dc), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script that prints W3c's entry, as in many earlier runs. It showed only W3c's own commits. I then read the journal's heading list and W3c's run 84 to 89 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 89.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand has two parts, P_pwf (two pieces, δψ and Q) and P_ver (three channels, ³S, ³Pᵉ and ³Dᵉ). Changes to the basis of the intermediate states move it in three ways: a denser bottom of the ladder of steep exponents, steep exponents below that bottom (κ = 10), and extra powers on the 2³P state's own exponents. Run 89 found that the first and the third overlap, and that P_pwf's extra-power steps about halve per power.
+  - This run measured the second bottom step and the step below 10 after one extra power, P_pwf's fourth to sixth extra powers (by cheap builds at two photon energies), and P_ver's ³S part with a second extra power and below 10. A new reader puts two models on what further powers would add.
+- Found:
+  - **Once there is an extra power, the ladder's bottom is nearly done.** The second bottom step moves P_pwf by −0.045 in the k integral below 10⁴, 0.43 of its size without the extra power. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **The extra-power steps do not depend on the bottom.** On the denser bottom they are 0.90 to 0.94 of their size on the old one.
+  - **Exponents below 10 are a separate direction.** With one extra power they still move P_pwf by about −0.047 (−0.060 without), and they leave the extra-power step as it was (0.98).
+  - **P_pwf's extra-power steps shrink ever more slowly.** In the same integral they are −0.750, −0.398, −0.234, −0.145, −0.095 and −0.064 (the last three predicted from the two-point builds, to about 2 %), −1.685 in all. The ratio from one step to the next grows: 0.53, 0.59, 0.62, 0.65, 0.67. So the simple geometric tail run 89 proposed is too small.
+  - **Two models bracket what is left.** After the fifth power, a geometric tail gave −0.18 and a power law −0.48. The sixth step then fell between the two models' predictions, about a third of the way from the geometric one. After the sixth power the bracket is −0.13 to −0.29. For the δψ piece its basis gap bounds the rest (0.063), inside its bracket. The Q piece has no such bound yet.
+  - **P_ver's ³S channel converges faster.** Its second extra power adds +0.037, 0.44 of the first. Exponents below 10 move it by only +0.0125 at basis size ω 4 (+25 at the crude ω 2).
+  - **What it means (a proposal).** Rule HE2P-E1 should take the δψ piece's rest from its gap on the last basis and the Q piece's from the power-law model, or first find why Q converges slowly. It should also count one bottom step and one step below 10 on the final basis.
+  - Tests: the fast set passed twice: first beside the builds (1 618 passed, 6 skipped, two shards of 12 and 13 minutes, without the lead's test files; it started before this run's code changes), then on the final code (1 629 passed, 6 skipped, three shards of 7 to 8 minutes). The new `tests/test_w3c_2p_pwf_r2xq_extra.py` passes in full (11 tests, under 1 s, in the fast set), and so do the ten W3c test files that use the changed code or records (82 tests in their fast set).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. My first draft of the new test pinned three numbers I had guessed before printing them, and one range too narrow; the test's first run caught both, and I fixed them. Two big builds side by side nearly filled the memory; a 6 GB swap file on the runner (removed at the end) and the folder's swap guard kept them running.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: why the Q piece converges slowly in powers (and a basis where it does not), a dense build at four or more extra powers to confirm the two-point shortcut there, P_ver's ³Pᵉ channel with two extra powers at ω 4 (about 40 minutes), W3c3's rows from the DGX Spark (an extra-power ³Dᵉ job too), then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
