@@ -25,8 +25,9 @@ Checks:
   (R) on run 69's set the rows equal run 70's stored rows (he_2p_pwf_rows/<ladder>_w<omega>.json) at every printed digit.
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_ps.py check [OMEGA]          (check (L); small bases)
-      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_ps.py rows OMEGA [LADDER [WORKERS [dense]]]   (rows stored
-          in he_2p_pwf_ps_rows/<ladder>_w<omega>[_dense].json; dense: the k nodes KS_DENSE; output he_2p_pwf_ps_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_ps.py rows OMEGA [LADDER [WORKERS [dense [prungs=I,J,...]]]]
+          (rows stored in he_2p_pwf_ps_rows/<ladder>_w<omega>[_dense][_pIJ...].json; dense: the k nodes KS_DENSE;
+          prungs: only these rungs of the p-steep ladder; output he_2p_pwf_ps_output.txt)
 """
 import json
 import os
@@ -222,12 +223,18 @@ def main(argv):
         ladder = argv[2] if len(argv) > 2 else "r4"
         workers = int(argv[3]) if len(argv) > 3 else 2
         dense = len(argv) > 4 and argv[4] == "dense"
+        prungs = None                       # prungs=0,1,2,3: only these rungs of the p-steep ladder
+        if len(argv) > 5 and argv[5].startswith("prungs="):
+            prungs = tuple(int(x) for x in argv[5][len("prungs="):].split(","))
         print(f"W3c run 78: P_pwf's delta psi part T_d(k) of 2³P with run 69's response set (0) and with "
               f"psteep_set({PLADDER}, {PDEG}) added (p), forms (B) and (A), on channel ladder {ladder} at omega {omega} "
               "(NOTES.md section 93). Estimates on finite bases.", flush=True)
-        r = rows(omega, ladder, workers, ks=KS_DENSE if dense else KS)
+        r = rows(omega, ladder, workers, ks=KS_DENSE if dense else KS, prungs=prungs)
+        tag = "" if prungs is None else "_p" + "".join(str(x) for x in prungs)
+        if prungs is not None:
+            r["prungs"] = list(prungs)
         os.makedirs(ROWS_DIR, exist_ok=True)
-        with open(os.path.join(ROWS_DIR, f"{ladder}_w{omega}{'_dense' if dense else ''}.json"), "w") as fh:
+        with open(os.path.join(ROWS_DIR, f"{ladder}_w{omega}{'_dense' if dense else ''}{tag}.json"), "w") as fh:
             json.dump(r, fh, indent=1)
     else:
         raise SystemExit(__doc__)
