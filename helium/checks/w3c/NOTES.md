@@ -2928,7 +2928,9 @@ claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L 
 `helium/targets/reference_values.yaml`.
 One slip of my own, outside the blind rule: this run's ³S builds merged an "S" entry into the stored records "2 r2xq"
 and "4 r2xq", whose whole `sizes` run 84's test pinned, while the fast tests ran; so the fast run (which had collected
-the test before I fixed it) failed that test once (section 101).
+the test before I fixed it) failed that test once (section 101); after the fix the fast set of the 101 W3c test files
+passed (541 tests). And, as in run 84, a `pkill -f` whose pattern stood in its own command line killed the shell that
+ran it; it stopped only my own second fast run (checked with `ps`).
 
 At the end: W3c's entry and run 85's journal entry edited by scripts that print only line numbers and lengths (of the
 W3c heading, status and notes lines), the journal's last `## ` heading and its last 300 characters before the new entry
