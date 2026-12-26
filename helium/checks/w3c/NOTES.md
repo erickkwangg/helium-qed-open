@@ -9987,8 +9987,8 @@ the checks compare two routes to one exact quantity. Nothing here is compared wi
 
 ## 93. Run 78: P_pwf's δψ part of 2³P with steep functions on the p electron in δψ's basis, at k ≥ 0 on run 70's channel ladders; A₁'s δψ part on Φ directly (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_pwf_ps.py` (new; output `he_2p_pwf_ps_output.txt`, rows in `he_2p_pwf_ps_rows/`), test
-`tests/test_w3c_2p_pwf_ps.py` (3 tests, 1 slow). Section 92's next step. Every helium number is an estimate on finite
+Code `he_2p_pwf_ps.py` and `he_2p_pwf_ps_fit.py` (new; outputs `he_2p_pwf_ps_output.txt` and
+`he_2p_pwf_ps_fit_output.txt`, rows in `he_2p_pwf_ps_rows/`), test `tests/test_w3c_2p_pwf_ps.py` (4 tests, 1 slow). Section 92's next step. Every helium number is an estimate on finite
 bases; the checks compare two routes to one exact quantity. Nothing here is compared with the lead's or a published value.
 
 - **The question.** Section 92 found that run 69's response set misses δψ's (Z/4)(x_a/r_a) behaviour at the p
@@ -10025,8 +10025,9 @@ bases; the checks compare two routes to one exact quantity. Nothing here is comp
   −16.094 016, −16.097 308, −16.097 575 at ω 4 to 6 without them (steps −3.3 × 10⁻³, −2.7 × 10⁻⁴) and −16.094 527,
   −16.097 467, −16.097 526 with them (steps −2.9 × 10⁻³, −6.0 × 10⁻⁵); in form (A) the last step grows instead
   (+1.2 × 10⁻⁴ to +3.3 × 10⁻⁴), and T_d(1)'s (B) too (+8.6 × 10⁻⁵ to +2.2 × 10⁻⁴). So the p-steep functions take over
-  part of what the shared basis gives at the next ω; P_pwf's δψ part does not need them the way T2 does (its weight
-  (∇₁ + ∇₂)²Φ is milder at the nucleus than K's r⁻²).
+  part of what the shared basis gives at the next ω; P_pwf's δψ part up to k ≈ 100 and its limit A₁ do not need them
+  the way T2 does (A₁'s weight (∇₁ + ∇₂)²Φ is milder at the nucleus than K's r⁻²). Its D-type term at large k does:
+  see the denser ladders below.
 - **The integrand.** With A₁ taken from Φ directly with the same δψ (section 84's proposal), the integrand's change is
   k ΔT_d − ΔA₁: in form (B) +5.1 × 10⁻⁴ (k = 0, where it is −ΔA₁), +2.1 × 10⁻⁴ (k = 1), +8 × 10⁻⁵ (10), −1.8 × 10⁻⁵ (100),
   −2.0 × 10⁻⁵ (300), −1.4 × 10⁻⁵ (10³) and −6.4 × 10⁻⁶ to −6.7 × 10⁻⁶ (10⁴ to 10⁵) at ω 4; +1.6 × 10⁻⁴, +5.7 × 10⁻⁵,
@@ -10036,3 +10037,35 @@ bases; the checks compare two routes to one exact quantity. Nothing here is comp
   Around k = 100 to 300 the change, −1 × 10⁻⁵ to −2 × 10⁻⁵, falls only 17 to 47 % a step. On r4 this is not read as a
   D term: k(k ΔT_d − ΔA₁) runs from −8 × 10⁻⁴ at k = 100 to −0.14 at 10⁵ on ω 6, with no plateau, because r4's own
   approach to its limit sits in the same rows (section 87).
+- **Denser channel ladders and the rows' D-type change** (after the r4 rows; `he_2p_pwf_ps.py rows OMEGA LADDER WORKERS
+  dense`, 16 k from 0 to 10⁵; fits by `he_2p_pwf_ps_fit.py`, output `he_2p_pwf_ps_fit_output.txt`). Checks: (R) gap 0
+  on r2 and `half` at ω 4 and on r2 at ω 5 (run 70's stored rows at the shared k), (a) 5.6 × 10⁻⁸⁶, 3.5 × 10⁻⁶² and
+  2.3 × 10⁻⁸¹. W(k) = k[k ΔT_d − ΔA₁] (ΔA₁ direct) is fitted on five windows of k, from 100 up to as far as 10⁵, by
+  section 43's offset form D + a k + (E + F ln k)/√k and by three simpler forms:
+
+  | ω | channel ladder | channels | D on (100, 3 000) | (100, 10⁴) | (200, 10⁴) | (300, 3 × 10⁴) | (100, 10⁵) | a on (300, 3 × 10⁴) | change of the basis gap | change of T2 (section 92) |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | 4 | r2 | 334, 273, 766 | −0.024 9 | −0.023 0 | −0.022 2 | −0.022 6 | −0.022 7 | −6.07 × 10⁻⁶ | −6.05 × 10⁻⁶ | −0.010 99 |
+  | 4 | half | 526, 465, 1 342 | −0.024 9 | −0.022 9 | −0.022 1 | −0.022 6 | −0.022 5 | −6.10 × 10⁻⁶ | −6.12 × 10⁻⁶ | |
+  | 5 | r2 | 458, 378, 1 054 | −0.018 8 | −0.018 0 | −0.017 9 | −0.018 5 | −0.018 2 | −3.82 × 10⁻⁶ | −3.82 × 10⁻⁶ | −0.009 39 |
+
+  Form (B); form (A) gives the same to 10⁻⁵. The largest residuals are 4 × 10⁻⁵ to 3.5 × 10⁻⁴. The fitted offset a
+  equals the stored change of the basis gap (limit − direct) to 0.5 % on the windows that reach 10⁴ or beyond (to 5 % on
+  (100, 3 000)), and r2 and `half` give the same D to 1.3 × 10⁻⁴: the fit sees the change of δψ, not the channel
+  ladder. The simpler forms are not steady (D + a k + b√k + e/√k gives +0.002 to −0.013 by window at ω 4). On r4's
+  seven nodes no form is steady (section 43's gives −0.013 to +0.021 at ω 4), so r4 cannot show this term.
+- **What the D-type change means.** With the p-steep functions the 1/k coefficient of the rows' δψ part moves by about
+  −0.022 6 at ω 4 and −0.018 2 at ω 5 (windows from 200 or 300; estimates). That is about twice the printed formula's
+  change of T2 (−0.011 0 and −0.009 4), and it falls about as fast (by 19 % a step, against 15 %). The two need not move
+  equally: the printed D₁ assumes the exact δψ, and on a finite response set the rows' own D can differ from it by terms
+  that vanish for the exact δψ (an explanation, not tested here). So the gap g of section 43 has a δψ part, and the
+  p-steep functions move it by ΔD − ΔT2 = −0.011 6 (ω 4) and −0.008 8 (ω 5). At section 43's −3.07 per unit of D₁
+  (2³S's estimator), a D off by 0.018 moves E_L1 by about 0.06, and g's δψ part by about 0.03.
+- **For rule HE2P-E1 (proposals).** Use one δψ, with `psteep_set(r4, 3)` in its basis, for P_pwf's rows, A₁ and T2
+  alike. Its effect on A₁ (5 × 10⁻⁵ at ω 6) and on the rows below k = 100 is small, but the rows' D moves by about −0.02
+  at ω 4 and 5, more than T2 does. Measure g's δψ part on the p-steep set too (its rungs and a second β, as section 92
+  did for T2) and carry what remains in u. Section 43's route for 2³P needs dense channel ladders (r2 or denser): r4
+  cannot resolve the D-type terms.
+- Cost (2 workers per job, two or three jobs at once on 4 cores): ω 4, 5 and 6 on r4 took 4, 5 and 7 minutes; ω 4 on r2
+  and on `half` with 16 k 5 and 12 minutes; ω 5 on r2 8 minutes. Most of it is δψ's sources (85 to 166 s) and, on
+  `half`, the rows (394 s).
