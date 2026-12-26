@@ -1,0 +1,46 @@
+# W3c run 93 (NOTES.md section 109). Estimates on finite bases; blind to the lead.
+
+## python helium/checks/w3c/he_2p_pwf_cap.py build r2xa 4 2 1 gap approx   (and ... extra1)
+W3c run 93: P_pwf's parts of 2³P on channel ladder r2xa = ('10', '15', '20', '30', '40', '60', '80', '160', '320', '640', '1280', '2560', '5120', '10240', '20480', '40960') at omega 4, the steep pairs' total degree <= omega - 1 + 1 (chan_for_cap), 0 extra powers on Phi's own sets, nodes ('0', '10000'), approximate channels (he_2p_pk_approx) (NOTES.md section 109). Estimates.
+  k       0: T_d (B)    -1.331320043551  T_d (A)   -1.3621168659697  T_Q   -1.0341719656874   k P_pwf (B) 0.0
+  k   10000: T_d (B) -0.0016011152558912  T_d (A) -0.0016009867934852  T_Q -0.0015044652206589   k P_pwf (B) -31.055804765501
+rows omega 4, channel ladder r2xa {'S': 630, 'Pe': 569, 'De': 1654}, delta psi N 238: k0 0.042065728916656198065; residues {'B': '0.03344444295661497', 'A': '0.03323158904474044', 'Q': '0.003436132165858434'}; basis limits lim k T {'B': '-16.09393221642192', 'A': '-16.09261429017920', 'Q': '-15.87833558224669'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 101, 'channels': 354, 'q': 112, 'sources': 209, 'rows': 170}
+gap lim k T - A1 direct on r2xa cap+1, omega 4: B 8.4276e-5, A 8.405e-5, Q 0.0024546
+
+W3c run 93: P_pwf's parts of 2³P on channel ladder r2xa = ('10', '15', '20', '30', '40', '60', '80', '160', '320', '640', '1280', '2560', '5120', '10240', '20480', '40960') at omega 4, the steep pairs' total degree <= omega - 1 + 1 (chan_for_cap), 1 extra powers on Phi's own sets, nodes ('0', '10000'), approximate channels (he_2p_pk_approx) (NOTES.md section 109). Estimates.
+  k       0: T_d (B)    -1.331318107833  T_d (A)   -1.3621149395574  T_Q   -1.0341717220747   k P_pwf (B) 0.0
+  k   10000: T_d (B) -0.0016011190738249  T_d (A) -0.0016009906049437  T_Q -0.0015044685097404   k P_pwf (B) -31.055875835653
+rows omega 4, channel ladder r2xa {'S': 682, 'Pe': 602, 'De': 1726}, delta psi N 238: k0 0.042065729033025089511; residues {'B': '0.03344444309632926', 'A': '0.03323158918933515', 'Q': '0.003436132809887032'}; basis limits lim k T {'B': '-16.09397034955371', 'A': '-16.09265235806180', 'Q': '-15.87953174258430'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 101, 'channels': 405, 'q': 117, 'sources': 191, 'rows': 183}
+gap lim k T - A1 direct on r2xa cap+1, omega 4: B 4.6143e-5, A 4.5982e-5, Q 0.0012585
+
+## python helium/checks/w3c/he_2p_pwf_cap.py capstep r2xa 1 1
+W3c run 93: P_pwf of 2³P at omega 4 on r2xa: the steep pairs' total degree <= 3 + 1 (chan_for: <= 3), a <= 1, c <= 1 (chan_for: 1, 1), steep pairs' other electron ('3/5', '2'), with zero to 1 extra powers, same Phi and delta psi (NOTES.md section 109). k dT at k = 1e4; Delta I1 over [0, 1e4] estimated as k dT x 9630 to 9905 (the dense steps' factors so far). Estimates on finite bases.
+  cap step at extra0 (channels {'S': 502, 'Pe': 441, 'De': 1270} -> {'S': 630, 'Pe': 569, 'De': 1654}):
+    delta psi (B): k dT -7.4734e-6, gap difference -7.6307e-6, Delta I1 about -0.07197 to -0.07402
+    delta psi (A): k dT -6.9889e-6, gap difference -7.1415e-6, Delta I1 about -0.0673 to -0.06923
+    Q: k dT -1.3913e-5, gap difference -6.1343e-5, Delta I1 about -0.134 to -0.1378
+  cap step at extra1 (channels {'S': 554, 'Pe': 474, 'De': 1342} -> {'S': 682, 'Pe': 602, 'De': 1726}):
+    delta psi (B): k dT -5.1944e-6, gap difference -5.353e-6, Delta I1 about -0.05002 to -0.05145
+    delta psi (A): k dT -4.9151e-6, gap difference -5.0695e-6, Delta I1 about -0.04733 to -0.04868
+    Q: k dT -1.1492e-5, gap difference -2.6565e-5, Delta I1 about -0.1107 to -0.1138
+  extra step extra0 -> extra1, k dT at 1e4, chan_for's cap -> cap+1:
+    delta psi (B): -4.0458e-5 -> -3.8179e-5 (ratio 0.9437)
+    delta psi (A): -4.0188e-5 -> -3.8115e-5 (ratio 0.9484)
+    Q: -3.5311e-5 -> -3.2891e-5 (ratio 0.9314)
+
+## python helium/checks/w3c/he_2p_pwf_cap.py chanrows r2xa 4 2   (and ... extra1)
+  k       0: S: T_d (B) 0.241301231339, T_Q -0.0862078638678  Pe: T_d (B) -0.565596988461, T_Q -0.313247748301  De: T_d (B) -1.00702600624, T_Q -0.63471652382
+  k   10000: S: T_d (B) -0.000189133192799, T_Q -0.00016886488139  Pe: T_d (B) -0.000516847702768, T_Q -0.000498923099741  De: T_d (B) -0.000895133612985, T_Q -0.000836675848221
+channel rows omega 4, ladder r2xa {'S': 502, 'Pe': 441, 'De': 1270}, extra 0: limits {'S': {'B': '-1.900531687417955', 'Q': '-1.781480221024341'}, 'Pe': {'B': '-5.196074387668435', 'Q': '-5.266823082748463'}, 'De': {'B': '-8.997318510656601', 'Q': '-8.829970935897300'}}; seconds {'dpsi': 44, 'channels': 158, 'q': 53, 'rows': 178}
+
+  k       0: S: T_d (B) 0.241301227819, T_Q -0.0862078661629  Pe: T_d (B) -0.565596889448, T_Q -0.313247709006  De: T_d (B) -1.00702257932, T_Q -0.634716157066
+  k   10000: S: T_d (B) -0.000189137058246, T_Q -0.00016886825743  Pe: T_d (B) -0.000516847837095, T_Q -0.000498923180773  De: T_d (B) -0.000895133659039, T_Q -0.000836675922296
+channel rows omega 4, ladder r2xa {'S': 554, 'Pe': 474, 'De': 1342}, extra 1: limits {'S': {'B': '-1.900570374745656', 'Q': '-1.781537971460853'}, 'Pe': {'B': '-5.196075686237675', 'Q': '-5.267400793981918'}, 'De': {'B': '-8.997318935537700', 'Q': '-8.830566411752369'}}; seconds {'dpsi': 38, 'channels': 187, 'q': 61, 'rows': 203}
+
+## python helium/checks/w3c/he_2p_pwf_cap.py chanstep r2xa 1
+W3c run 93: P_pwf of 2³P at omega 4 on r2xa channel by channel (³S with the 2³S pole deflated, ³Pᵉ, ³Dᵉ; weights included), delta psi (B) and Q, at k = 1e4 (NOTES.md section 109). Estimates on finite bases.
+  extra0: sum over channels - stored total at 1e4: B -1.0e-23, Q 1.0e-23; limits: B -1.0e-15, Q -4.0e-15
+  extra1: sum over channels - stored total at 1e4: B -5.0e-23, Q -3.0e-23; limits: B -1.0e-15, Q 0.0
+  extra step extra0 -> extra1:
+    delta psi (B): total k dT -4.0458e-5; S -3.8654e-5 (share 0.955, its limit's step -3.869e-5); Pe -1.3433e-6 (share 0.0332, its limit's step -1.299e-6); De -4.6054e-7 (share 0.0114, its limit's step -4.249e-7)
+    Q: total k dT -3.5311e-5; S -3.376e-5 (share 0.956, its limit's step -5.775e-5); Pe -8.1031e-7 (share 0.0229, its limit's step -0.0005777); De -7.4075e-7 (share 0.021, its limit's step -0.0005955)

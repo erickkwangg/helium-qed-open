@@ -5788,3 +5788,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 22:08 UTC — W3c Blind check of W3 (run 93)
+- Did: Run 93 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (3d7fb60), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 90 to 92 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 92.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_pwf part converges slowly as the basis gets more powers on the 2³P state's own exponents ("extra powers"). Runs 90 to 92 ruled out two causes. Run 92's next guess was the limit on the steep basis functions' powers (at most 3 in total).
+  - This run raised that limit to 4, with zero and one extra power. The shared basis code stays unchanged; a new file swaps in a variant for its own builds. It also split the extra-power step by P_pwf's three channels (³S, ³Pᵉ and ³Dᵉ).
+- Found:
+  - **The power limit is not the cause either.** With it raised, one more extra power still moves the result by 93 % to 95 % of what it did before.
+  - **But it is a third real basis direction.** It moves P_pwf by about −0.21 in the k integral below 10⁴ without extra powers and −0.16 with one. One extra power shrinks it just as it shrinks run 92's 5/2 direction (to 0.70 and 0.83 of its size). For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **The slow part sits in one channel, ³S.** It carries 96 % of the extra-power step below 10⁴, in both pieces of P_pwf. For the δψ piece the step equals the shift of ³S's own high-energy limit (Q: 0.58 of it), already at low photon energies. So it comes from ³S's low-lying states, not from its steep functions. The three channels add up to the stored totals (to 5 × 10⁻²³).
+  - The big changes of Q's high-energy limit are in the other two channels, at photon energies above 10⁴. They belong to the tail model, not to the integral below 10⁴.
+  - **What it means (a proposal).** Rule HE2P-E1's basis should use the higher power limit too and count one more step of it in the uncertainty. Next guess for the slow part, untested: ³S's outer electron needs more diffuse functions (its Rydberg states and low continuum reach far out).
+  - Tests: the fast set passed (1 635 passed, 6 skipped, in two shards of 19 and 15 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_pwf_cap.py` (6 tests, under 1 s, in the fast set) passes. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. The two swap guards started on the wrong process IDs, because `setsid` forked; I restarted them about 30 s later (swap stayed unused). My first draft of the new test mishandled the exponents' number type; its first run caught it.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: ³S alone with more diffuse functions (cheap, since ³S is the smallest channel), the second extra-power step by channel, a second step in the power-limit direction and that limit with 5/2 together, P_ver's ³Pᵉ channel with two extra powers (about 40 minutes alone), W3c3's rows from the DGX Spark, then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
