@@ -19,8 +19,12 @@ from r2 to `half` (2.2e-4 to 9.3e-5) sits at the steep ladder's bottom, as P_ver
 "r2a" (r2 plus 15, 30, 60), "r2lo" (r2 plus 15 to 480) and "r2xa" (r2x plus 15, 30, 60, he_2p_ver_pe's r2xa); `bottom`
 prints each one's gaps and its rows against r2 (or r2x) and `half` (he_2p_lnk_refit.offset_pair).
 
-Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py LADDER [OMEGA [WORKERS [dense | gap]]]
+Run 85 (section 101): the word `approx` after WORKERS builds with he_2p_pk_approx.Channels (the 2³S vector refined by
+approximate solves) and approximate solves in check (a), for r2xq, on which he_2p_pk.Channels' ball solve fails.
+
+Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py LADDER [OMEGA [WORKERS [dense | gap] [approx]]]
       python helium/checks/w3c/he_2p_pwf_gap.py bottom
+      python helium/checks/w3c/he_2p_pwf_gap.py second
 """
 import json
 import os
@@ -48,7 +52,10 @@ EXTRA = {"d4": tuple(dp.LADDERS["r4"]),
          "r2lo": tuple(sorted(set(pw.LADDERS["r2"]) | {"15", "30", "60", "120", "240", "480"}, key=int)),
          "r2xa": tuple(sorted(set(pw.LADDERS["r2x"]) | {"15", "30", "60"}, key=int)),
          # and a second density step there, r2xa plus 12, 18, 25, 35, 50, 70 (he_2p_ver_pe's r2xq)
-         "r2xq": tuple(sorted(set(pw.LADDERS["r2x"]) | {"12", "15", "18", "25", "30", "35", "50", "60", "70"}, key=int))}
+         "r2xq": tuple(sorted(set(pw.LADDERS["r2x"]) | {"12", "15", "18", "25", "30", "35", "50", "60", "70"}, key=int)),
+         # run 85 (section 101): a top step on the dense bottom, r2xx plus 15, 30, 60 (he_2p_ver_pe's r2xxa)
+         "r2xxa": tuple(sorted(set(pw.LADDERS["r2x"]) | {"15", "30", "60", "81920", "163840", "327680", "655360"},
+                               key=int))}
 
 
 def install():
@@ -90,7 +97,7 @@ def records():
     g = json.load(open(OUT))
     recs = {"r2": q["Q rows 4 r2"], "r2x": q["Q rows 4 r2x"],
             "half": json.load(open(os.path.join(HERE, "he_2p_pwf_rows", "half_w4.json"))), "r2xx": g["4 r2xx"]}
-    for name in ("r2a", "r2lo", "r2xa", "r2xq"):
+    for name in ("r2a", "r2lo", "r2xa", "r2xq", "r2xxa"):
         if f"4 {name}" in g:
             recs[name] = g[f"4 {name}"]
     return recs, pf.load("half_w4_dense")
@@ -128,7 +135,7 @@ def bottom(kmax=10000):
                                 "B onset": onset, "B onset ratio": onset["integral"] / (onset["gap difference"] * kmax),
                                 "Q step": qstep, "Q node share": q_share}
     out["top steps"] = {}
-    for a, b_ in (("r2x", "r2"), ("r2xa", "r2a"), ("r2xx", "r2x")):    # the same top step (2 560 -> 40 960, or on)
+    for a, b_ in (("r2x", "r2"), ("r2xa", "r2a"), ("r2xx", "r2x"), ("r2xxa", "r2xa")):    # top steps (2 560 -> 40 960, or on)
         if a in recs and b_ in recs:
             out["top steps"][f"{a} - {b_}"] = {key: lr.offset_pair(view(recs[a], key, key), view(recs[b_], key, key),
                                                                    key, kmax) for key in ("B", "Q")}
@@ -174,21 +181,63 @@ def print_bottom():
             for key, w in v.items()), flush=True)
 
 
+def second(kmax=10000):
+    """Run 85 (section 101): a second density step at the ladder's bottom for P_pwf at omega 4, as he_2p_ver_pe.second
+    for P_ver: the first step r2x -> r2xa (run 84) and the second r2xa -> r2xq (r2xa plus 12, 18, 25, 35, 50, 70),
+    part by part (delta psi form B, Q): each step's gap difference (lim k T - A1 direct), k dT at each common dense node
+    and the ratio second/first there (k >= 10), and both trapezoid integrals over [0, kmax]."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    recs, _ = records()
+    out = {"gaps": {n: gaps(recs[n]) for n in ("r2x", "r2xa", "r2xq")},
+           "channels": {n: recs[n]["channels"] for n in ("r2x", "r2xa", "r2xq")}}
+    for key in ("B", "Q"):
+        s1 = lr.offset_pair(view(recs["r2xa"], key, key), view(recs["r2x"], key, key), key, kmax)
+        s2 = lr.offset_pair(view(recs["r2xq"], key, key), view(recs["r2xa"], key, key), key, kmax)
+        d1 = {k: y for k, y in s1["points"]}
+        tab = [(k, d1[k], y, y / d1[k] if d1[k] else None) for k, y in s2["points"] if k in d1 and k >= 10]
+        out[key] = {"first": s1, "second": s2, "nodes": tab}
+    return out
+
+
+def print_second():
+    b = second()
+    print("W3c run 85: a second density step at the bottom of P_pwf's channel ladder for 2³P at omega 4, r2x -> r2xa "
+          "(run 84) and r2xa -> r2xq (plus 12, 18, 25, 35, 50, 70; built with he_2p_pk_approx.Channels), by part "
+          "(NOTES.md section 101). Estimates on finite bases.", flush=True)
+    for name, gp in b["gaps"].items():
+        print(f"  gap on {name:5} {b['channels'][name]}: " + ", ".join(f"{k} {mp.nstr(v, 6)}" for k, v in gp.items()))
+    for key, label in (("B", "delta psi (B)"), ("Q", "Q")):
+        v = b[key]
+        print(f"  {label}: gap difference r2x -> r2xa {mp.nstr(v['first']['gap difference'], 5)}, r2xa -> r2xq "
+              f"{mp.nstr(v['second']['gap difference'], 5)}; int_0^1e4 k dT dk: first {mp.nstr(v['first']['integral'], 5)}, "
+              f"second {mp.nstr(v['second']['integral'], 5)}, ratio "
+              f"{mp.nstr(v['second']['integral'] / v['first']['integral'], 4)}")
+        for k, a, s, q in v["nodes"]:
+            print(f"    k {mp.nstr(k, 6):>7}: r2xa - r2x {mp.nstr(a, 4):>11}, r2xq - r2xa {mp.nstr(s, 4):>11}, ratio "
+                  f"{mp.nstr(q, 4) if q is not None else '-'}")
+
+
 def main(argv):
     if argv and argv[0] == "bottom":
         print_bottom()
         return
+    if argv and argv[0] == "second":
+        print_second()
+        return
     lad = argv[0]
     om = int(argv[1]) if len(argv) > 1 else 4
     wk = int(argv[2]) if len(argv) > 2 else 2
-    ks = KS_DENSE if len(argv) > 3 and argv[3] == "dense" else KS
-    if len(argv) > 3 and argv[3] == "gap":      # run 84: the gaps, with two rows only (no check (a))
+    words = argv[3:]
+    ks = KS_DENSE if "dense" in words else KS
+    if "gap" in words:      # run 84: the gaps, with two rows only (no check (a))
         ks = KS_GAP
+    approx = "approx" in words      # run 85: he_2p_pk_approx.Channels and approximate check (a) solves
     install()
     print(f"W3c run 81: P_pwf's parts of 2³P on channel ladder {lad} = {pw.LADDERS[lad]} at omega {om}, delta psi on run "
           "69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). "
           "Estimates.", flush=True)
-    r = pw.rows(om, lad, wk, ks=ks)
+    r = pw.rows(om, lad, wk, ks=ks, approx=approx)
     store(f"{om} {lad}", r)
     print(f"gap lim k T - A1 direct on {lad}, omega {om}: " + ", ".join(f"{k} {mp.nstr(v, 5)}" for k, v in gaps(r).items()),
           flush=True)

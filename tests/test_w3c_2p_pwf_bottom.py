@@ -98,7 +98,7 @@ def test_second_bottom_step_omega_2():
     18.0 % of it in I1 over [0, 1e4] (18.86 against 104.7)."""
     import he_2p_ver_lnk as vl
     r = json.load(open(vl.OUT))["2 r2xq"]
-    assert r["sizes"] == {"Pe": 193}
+    assert r["sizes"]["Pe"] == 193      # run 85 merged a ³S part into this record (sizes["S"])
     tab, i1, i2 = pe.second(2, "r2xq", "r2xa", "r2x", "Pe")
     q = [x for k, _, _, x in tab]
     assert len(q) == 14 and 0.155 < min(q) and max(q) < 0.236, q
@@ -111,7 +111,7 @@ def test_second_bottom_step_omega_4():
     8.4e-8 (r2xa 0.701 442 258)."""
     import he_2p_ver_lnk as vl
     r = json.load(open(vl.OUT))["4 r2xq"]
-    assert r["sizes"] == {"Pe": 585}
+    assert r["sizes"]["Pe"] == 585      # run 85 merged a ³S part into this record (sizes["S"])
     assert abs(mp.mpf(r["c_L"]["Pe"]) - mp.mpf("0.701442258")) < 1e-7
     tab, i1, i2 = pe.second(4, "r2xq", "r2xa", "r2x", "Pe")
     q = [x for k, _, _, x in tab if k >= 100]

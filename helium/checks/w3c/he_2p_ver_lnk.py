@@ -36,9 +36,9 @@ KS = ("0", "1", "10", "100", "200", "300", "500", "1000", "2000", "3000", "5000"
       "100000")       # he_2p_pwf_ps.KS_DENSE
 
 
-def rows(omega=4, ladder="r2x", workers=3, channels=("S", "Pe"), ks=KS, prec=vk.PREC):
+def rows(omega=4, ladder="r2x", workers=3, channels=("S", "Pe"), ks=KS, prec=vk.PREC, approx_s=False):
     t0 = time.time()
-    data = vk.channel_data(omega, ladder, workers, prec=prec, channels=channels)
+    data = vk.channel_data(omega, ladder, workers, prec=prec, channels=channels, approx_s=approx_s)
     E, N, p2, hb_av, k0 = data["E"], data["N"], data["<P^2>"], data["<H_B>"], data["k0"]
     out = {"omega": omega, "ladder": ladder, "sizes": {L: d["n"] for L, d in data["ch"].items()},
            "E": mp.nstr(E, 20), "<H_B>": mp.nstr(hb_av, 16), "<P^2>": mp.nstr(p2, 16), "seconds build": data["seconds"]}

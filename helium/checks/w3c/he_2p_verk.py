@@ -66,12 +66,14 @@ def _m(v, d=45):
     return mp.mpf(v.mid().str(d, radius=False))
 
 
-def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=("S", "Pe", "De"), others=None):
+def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=("S", "Pe", "De"), others=None,
+                 approx_s=False):
     """The three even channels' matrices and sources for P_ver on chan_for(omega) (steep pairs of he_2p_pwf.LADDERS[ladder]
     if given), as in he_2p_verd.pver_n0, in arb at prec bits; and the ³S state s (two inverse-iteration steps after
     solver.lowest_eigenvalue, as he_2p_pk.Channels), k0, c and b_perp. `channels` (run 81) builds only some of them, and
     rows() needs all three; without "S" (run 82) there is no pole, s or k0. `others` (run 82) replaces chan_for's partner
-    exponents of the steep pairs (default ("3/5", "2"))."""
+    exponents of the steep pairs (default ("3/5", "2")). approx_s (run 85, NOTES.md section 101): refine s by
+    he_2p_pk_approx.refine (approximate solves) instead of ball solves, for ladders on which those fail (r2xq)."""
     import he_2p_pwf as pw
     from solver import lowest_eigenvalue
     mp.mp.dps = ea.DPS
@@ -131,7 +133,11 @@ def channel_data(omega, ladder=None, workers=3, hb_av=None, prec=PREC, channels=
         d = data["ch"]["S"]
         _, u = lowest_eigenvalue(d["exact"][0], d["exact"][1], Fraction(-2176, 1000), prec=prec)
         s = u * (1 / (u.transpose() * d["S"] * u)[0, 0].sqrt())
-        for _ in range(2):      # as he_2p_pk.Channels: the vector to about 1e-50 (c is first order in its error)
+        if approx_s:
+            import he_2p_pk_approx as pka
+            s = pka.refine(d["H"], d["S"], s)
+        steps = 0 if approx_s else 2
+        for _ in range(steps):      # as he_2p_pk.Channels: the vector to about 1e-50 (c is first order in its error)
             rho = (s.transpose() * d["H"] * s)[0, 0] - flint.arb("1e-35")
             z = (d["H"] - rho * d["S"]).solve(d["S"] * s)
             s = z * (1 / (z.transpose() * d["S"] * z)[0, 0].sqrt())

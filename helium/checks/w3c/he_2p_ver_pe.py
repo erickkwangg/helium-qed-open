@@ -20,11 +20,16 @@ to 480 only.
 
 Run 84 (section 100): ladder "r2xq" is r2xa plus 12, 18, 25, 35, 50 and 70, a second density step at the ladder's bottom.
 
+Run 85 (section 101): ladder "r2xxa" is r2xa carried on to 655 360 (r2xx plus 15, 30, 60), a top step on the dense
+bottom; `srows ... approx` refines the ³S channel's 2³S vector by approximate solves (he_2p_pk_approx.refine).
+
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows [OMEGA [LADDER [WORKERS]]]   (default 4 halfx 3)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py drows [OMEGA [LADDER [WORKERS]]]  (³Dᵉ; 4 halfx 3)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py srows [OMEGA [LADDER [WORKERS [approx]]]]  (³S, merged)
       python helium/checks/w3c/he_2p_ver_pe.py compare [OMEGA [LADDER [BASE]]]                  (default 4 halfx r2x)
       python helium/checks/w3c/he_2p_ver_pe.py band [OMEGA [PART [FULL [BASE [L]]]]]    (default 4 r2xlo halfx r2x Pe)
       python helium/checks/w3c/he_2p_ver_pe.py second [OMEGA [FINE [MID [BASE [L]]]]]  (default 4 r2xq r2xa r2x Pe)
+      python helium/checks/w3c/he_2p_ver_pe.py top [OMEGA [L]]                                     (default 4 Pe)
 """
 import json
 import os
@@ -53,7 +58,10 @@ LADDERS = {"halfx": ("10", "15", "20", "30", "40", "60", "80", "120", "160", "24
            # run 84: a second density step at the bottom, r2xa plus 12, 18, 25, 35, 50 and 70 (near the geometric
            # midpoints of 10, 15, 20, 30, 40, 60, 80: ratios 1.11 to 1.25 up to 80, then r2x's 2)
            "r2xq": ("10", "12", "15", "18", "20", "25", "30", "35", "40", "50", "60", "70", "80", "160", "320", "640",
-                    "1280", "2560", "5120", "10240", "20480", "40960")}
+                    "1280", "2560", "5120", "10240", "20480", "40960"),
+           # run 85: a top step on the dense bottom, r2xa carried on to 655 360 as r2xx is r2x (r2xx plus 15, 30, 60)
+           "r2xxa": ("10", "15", "20", "30", "40", "60", "80", "160", "320", "640", "1280", "2560", "5120", "10240",
+                     "20480", "40960", "81920", "163840", "327680", "655360")}
 
 
 def install():
@@ -183,6 +191,17 @@ def second(omega=4, fine="r2xq", mid="r2xa", base="r2x", L="Pe", kmax=10000):
     return tab, i1, i2
 
 
+def top(omega=4, L="Pe", kmax=10000):
+    """Run 85: the ladder's top step 40 960 -> 655 360 on the sparse bottom (r2x -> r2xx, run 81) and on the dense
+    bottom (r2xa -> r2xxa). Per common node k >= 10: both changes of Y_L (each ladder's own c_L, step()) and their
+    ratio dense/sparse; and both trapezoid integrals over [0, kmax]."""
+    ps, i_s = step(omega, "r2xx", "r2x", L, kmax)
+    pd, i_d = step(omega, "r2xxa", "r2xa", L, kmax)
+    sp = {k: y for k, y in ps}
+    tab = [(k, sp[k], y, y / sp[k] if sp[k] else None) for k, y in pd if k in sp and k >= 10]
+    return tab, i_s, i_d
+
+
 def main(argv):
     if argv and argv[0] == "second":
         om = int(argv[1]) if len(argv) > 1 else 4
@@ -200,6 +219,20 @@ def main(argv):
                   f"ratio {mp.nstr(q, 4) if q is not None else '-'}")
         print(f"  over [0, 1e4] (trapezoid on the nodes): {mid} - {base} {mp.nstr(i1, 4)}, {fine} - {mid} {mp.nstr(i2, 4)}, "
               f"ratio {mp.nstr(i2 / i1, 4)}")
+        return
+    if argv and argv[0] == "top":
+        om = int(argv[1]) if len(argv) > 1 else 4
+        L = argv[2] if len(argv) > 2 else "Pe"
+        tab, i_s, i_d = top(om, L)
+        allr = json.load(open(vl.OUT))
+        sizes = {lad: allr[f"{om} {lad}"]["sizes"].get(L) for lad in ("r2x", "r2xx", "r2xa", "r2xxa")}
+        print(f"W3c run 85: P_ver's {L} part at omega {om}: the top step 40 960 -> 655 360 on the sparse bottom (r2x -> "
+              f"r2xx) and on the dense bottom (r2xa -> r2xxa) ({L} sizes {sizes}); Y_L = k [p_L - c_L] with each "
+              "ladder's own c_L (NOTES.md section 101). Estimates.")
+        for k, a, b, q in tab:
+            print(f"  k {mp.nstr(k, 6):>7}: r2xx - r2x {mp.nstr(a, 4):>11}, r2xxa - r2xa {mp.nstr(b, 4):>11}, ratio "
+                  f"{mp.nstr(q, 4) if q is not None else '-'}")
+        print(f"  over [0, 1e4] (trapezoid on the nodes): r2xx - r2x {mp.nstr(i_s, 4)}, r2xxa - r2xa {mp.nstr(i_d, 4)}")
         return
     if argv and argv[0] == "rows":
         om = int(argv[1]) if len(argv) > 1 else 4
@@ -231,10 +264,13 @@ def main(argv):
         om = int(argv[1]) if len(argv) > 1 else 4
         lad = argv[2] if len(argv) > 2 else "halfx"
         wk = int(argv[3]) if len(argv) > 3 else 3
+        approx = len(argv) > 4 and argv[4] == "approx"      # run 85: s refined by approximate solves (r2xq)
         install()
         print(f"W3c run 82: P_ver's ³S part of 2³P on the dense k grid, Phi(omega {om}), channel ladder {lad} "
-              "(he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases.", flush=True)
-        s = vl.rows(om, lad, wk, channels=("S",))
+              "(he_2p_ver_lnk.rows with channels=('S',); NOTES.md section 98). Estimates on finite bases."
+              + (" Run 85: s refined by approximate solves (he_2p_pk_approx.refine; section 101)." if approx else ""),
+              flush=True)
+        s = vl.rows(om, lad, wk, channels=("S",), approx_s=approx)
         allr = json.load(open(vl.OUT))
         r = allr[f"{om} {lad}"]
         for key in ("sizes", "c_L", "a_L"):
@@ -245,6 +281,8 @@ def main(argv):
         for key in ("k0", "alpha W_S/N", "beta W_S/N"):
             r[key] = s[key]
         r["seconds S"] = s["seconds"]
+        if approx:
+            r["S approx"] = True
         vl.store(r)
         print({k: v for k, v in s.items() if k != "rows"}, flush=True)
     elif argv and argv[0] == "band":

@@ -327,14 +327,17 @@ KS = ("0", "0.01", "0.1", "1", "10", "100", "1000", "10000", "100000")
 PREC = 384
 
 
-def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, check_k="1", others=None):
+def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, check_k="1", others=None, approx=False):
     """P_pwf's two parts at the nodes ks on chan_for(omega, steep = LADDERS[ladder]) with the 2³S pole of the ³S
     channel deflated (he_2p_pk.Channels: s, k0, Ss, b_perp), for delta psi in forms (B) and (A) (he_2p_dpsi.solve on the
     shared basis at omega plus the steep set dladder/deg/max_c) and for the Q part. Each part u (a source vector per
     channel) gives T_u(k) = sgn_u 2 [W_S (s^T u)(s^T b)/(N (k0 - k)) - W_S u_perp^T M_S^-1 b_perp/N
     + sum_{Pe, De} W_L u^T ((E - k) S_L - H_L)^-1 b_L/N], M_S = H - (E - k) S + Ss Ss^T, sgn +1 for delta psi, -1 for Q.
-    Check (a) at check_k: the same from plain solves. Also the basis's limit lim k T_u = -sgn_u 2 sum_L W_L u^T S^-1 b/N."""
+    Check (a) at check_k: the same from plain solves. Also the basis's limit lim k T_u = -sgn_u 2 sum_L W_L u^T S^-1 b/N.
+    approx (run 85, NOTES.md section 101): the channels from he_2p_pk_approx.Channels (s refined by approximate
+    solves) and check (a)'s plain solves approximate too, for ladders on which the ball solves fail (r2xq)."""
     import he_2p_pk as pk
+    import he_2p_pk_approx as pka
     mp.mp.dps = ea.DPS
     if others:      # the exponents paired with the channels' steep electron (chan_for's default: 3/5 and 2)
         C.chan_for.__defaults__ = (0, (), tuple(others))
@@ -346,7 +349,7 @@ def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, che
     sol = {"B": dp.solve(fb, st, raw), "A": dp.solve(fb, st, raw, [v[1] for v in sh])}
     t1 = time.time()
     steep = LADDERS[ladder]
-    ch = pk.Channels(omega, prec=PREC, steep=steep)
+    ch = (pka.Channels if approx else pk.Channels)(omega, prec=PREC, steep=steep)
     chan = C.chan_for(omega, SETS, 0, steep=steep)
     t2 = time.time()
     pair = (st.vec.V[1], st.vec.V[2])
@@ -358,6 +361,8 @@ def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, che
            "channels": {L: len(b) for L, b in chan.items()}, "E2": {k: dp.fmt(r["E2"], 16) for k, r in sol.items()},
            "<Q>": mp.nstr(qav, 20), "T_Q(0) closed": mp.nstr(closed, 20),
            "A1 direct": {k: mp.nstr(v, 16) for k, v in a1.items()}}
+    if approx:
+        out["approx"] = True
     with ch._ctx():
         N = ch.N
         src = {}
@@ -399,7 +404,8 @@ def rows(omega, ladder="r4", workers=4, ks=KS, dladder="r4", deg=3, max_c=1, che
                 plain = {k_: flint.arb(0) for k_ in sgn}
                 for L in chan:
                     e = ch.data[L]
-                    y = (e["H"] - (ch.E - k) * e["S"]).solve(e["b"])
+                    M = e["H"] - (ch.E - k) * e["S"]
+                    y = M.solve(e["b"], algorithm="approx") if approx else M.solve(e["b"])
                     for k_ in sgn:
                         plain[k_] += -2 * sgn[k_] * flint.arb(C.WEIGHTS[L]) * (src[L][k_].transpose() * y)[0, 0] / N
                 entry["(a)"] = {k_: (row[k_] - plain[k_]).mid().str(3, radius=False) for k_ in sgn}
