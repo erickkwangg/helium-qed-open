@@ -2800,6 +2800,52 @@ of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_valu
 nothing of the lead's was seen. So it continued E_L1 of 2³P from run 81's notes: P_ver's ³Pᵉ part beyond 10⁴ (section
 98). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 83 (2026-12-26, start 12:20 UTC): the slip of runs 5 to 82 and a `tail` of the journal, nothing of the lead's seen
+
+Run 83 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 82 (an unfiltered
+   `git log`). It printed only W3c's own record: the commits of runs 78 to 82 and the log lines of runs 78 to 82 (the
+   session's start-up context listed the last five of them), and a clean working tree.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`,
+   the repository's top-level names and the folder names in `helium/`.
+3. `tail -120 JOURNAL.md`, the slip of runs 1, 34, 36, 39, 56, 61, 62, 73, 79 and 82: it printed the end of W3c's run 77
+   entry and W3c's run 78 to 82 entries in full, nothing of W3's.
+4. The 330 names in this folder, and `print_entry.py` in full (27 lines).
+
+Then `print_entry.py W3c` (its byte count and first 6 000 characters; then saved to `/tmp`, each line's number, length
+and first 200 characters, lines 5 to 7 in full, and the notes line's first 5 000 and last 9 000 characters) and
+`print_entry.py W3c2` (each line's first 3 000 characters); from there on the rule was kept.
+Also seen, all allowed: this file's size, its `## ` headings (the first 60 and the last 40) and the `### ` headings of
+section 0 (the last 20), lines 1 to 60 (each cut at 2 500 characters), the record of run 82, sections 2, 3 and 98 in full,
+section 87's lines 9763 to 9784 and section 86's lines 9637 to 9645 with `grep`s of both sections for their cost lines;
+W3c's own code (`he_2p_ver_pe.py` in full, `he_2p_verk.py` lines 1 to 140 and 214 to 306 and its `plain_F` and `SPole`,
+`he_2p_ver_lnk.py` lines 1 to 60 and 83 to 170, `he_2p_channels.py`'s `chan_for` and `channel_basis` and lines 300 to
+339, the ladder lines of `he_2p_pwf.py` and `he_2p_pwf_gap.py`, and the `def` and `class` lines of `he_2p_verk.py` and
+`he_2p_verd.py`); W3c's stored data (the keys, sizes and timings of `he_2p_verk_rows/*.json` and the first row of
+`none_w2.json`; the records of `he_2p_ver_lnk_rows.json`); `tests/test_w3c_2p_ver_pe.py` in full; `grep -l` of
+`tests/test_w3c_*.py` and this folder for the two module names; in `helium/TASKS.md`, the line numbers of the W3c and
+W3c2 headings and of the heading after W3c2's entry (only its first six characters, `### W3`), and each W3c2 line's
+number, length and first 30 characters; `nproc`, `free`, `uptime`, `ps` and `date`; and this run's own outputs in `/tmp`
+and this folder. The fast tests ran in one process on the 310 files in `tests/` other than `tests/test_w3_*.py` (only
+the file counts, 344 and 310, the count of `test_w3_` names, 34, and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+At the end: W3c's entry, the new W3c3 entry and run 83's journal entry edited by scripts that print only line
+numbers and lengths or the edited entries (`print_entry.py W3c3` in full, W3c2's lines cut at 60 characters, and the
+number, length and first 60 characters of each W3c line), the journal's last two `## ` headings (W3c's runs 81 and 82)
+and its last 200 characters before the new entry and 400 after it (W3c's own), run 83's journal entry in full,
+`git status --short`, `git diff --stat` (of the working tree and of the journal), `tools/agent_preflight.py` once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull
+--rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were
+printed.
+
+**Decision for run 83.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78 and 80 to 82:
+nothing of the lead's was seen. So it continued E_L1 of 2³P from run 82's notes: where P_ver's density step acts, and the
+³Dᵉ part for the DGX Spark (section 99). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -10651,3 +10697,77 @@ the lead's or a published value.
      Spark or a faster build. Until then P_ver's share of C₁ is read as about 0 in ³S and ³Pᵉ only.
 - Cost: the ³Pᵉ build on halfx, 1 857 s on three workers beside the fast tests (r2x's 369 functions took 610 s on two);
   the ³S build 417 s on four; rows 1 minute each; fits 1 s.
+
+## 99. Run 83: where P_ver's ³Pᵉ density step acts: the half-steps below κ = 480 carry all of it at ω 4 and at ω 2, where it is 32 times larger; the ³Dᵉ part alone, for the DGX Spark (W3c3) (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code `he_2p_ver_pe.py` (run 82's file, extended): `rows_one(omega, ladder, workers, L)` builds the ³Pᵉ or ³Dᵉ channel
+alone (`rows_pe` is `rows_one` with L = "Pe" and runs as before), `drows` builds the ³Dᵉ part and `store_merged` merges it
+into the stored record of the same ω and ladder, `band` reads how much of a density step a ladder between the two takes,
+and the ladders "r2xlo" (r2x plus halfx's half-steps 15 to 480), "r2xa" (plus 15, 30, 60 only) and "r2xb" (plus 120, 240,
+480 only); `he_2p_ver_lnk.fits` also fits a "De" part. Outputs `he_2p_ver_pe_r2xlo_output.txt` and
+`he_2p_ver_pe_r2xa_output.txt` (the ω 4 builds; their banner line is the `rows` command's, written in run 82),
+`he_2p_ver_pe_band_output.txt` (the `band` read-outs and the fits) and `he_2p_ver_pe_w2_output.txt` (the ω 2 builds);
+rows in `he_2p_ver_lnk_rows.json` under "4 r2xlo", "4 r2xa" and "2 LADDER". Test `tests/test_w3c_2p_ver_band.py`. Section 98's
+item 3. Every number is an estimate on finite bases (differences of rows between bases, or fits of rows on windows of
+k); the integrals over k are of differences between bases (trapezoid on the nodes, as section 98), not of rows for a
+value. Nothing is compared with the lead's or a published value.
+
+- **The ³Dᵉ part alone** (`rows_one(..., "De")`, `drows`). At ω 2 without steep functions it equals run 73's stored ³Dᵉ
+  part W_De F_De(k)/N of the three-channel build (`he_2p_verk_rows/none_w2.json`, 20 digits) at k = 0, 100 and 10⁵ to
+  10⁻¹⁹ relative, and k[p_De − c_De] tends to the basis's a_De as 1/k (4.1 × 10⁻⁴ from it at 10⁵, ten times less at 10⁶).
+  On r2x at ω 2 (345 functions, 59 685 elements j ≥ i) the build took 380 s on three workers beside other jobs, 19 ms per
+  element and worker; section 86 measured 9.3 ms for the matrices alone and section 87 about 23 ms in `channel_data`
+  (r4, ω 4). So the ³Dᵉ part at ω 4 is ready for the DGX Spark (task W3c3).
+- **Where the density step acts, ω 4.** r2xlo (r2x plus halfx's half-steps 15 to 480: 19 exponents, 513 ³Pᵉ functions;
+  1 482 s to build on three workers beside the fast tests and other builds, 1 536 s in all) against section 98's step
+  r2x → halfx (`band 4`):
+
+  | k | 10² | 10³ | 10⁴ | 10⁵ | I1 over [0, 10⁴] |
+  |---|---|---|---|---|---|
+  | Y_Pe: r2xlo − r2x | 1.012 × 10⁻⁴ | 1.896 × 10⁻⁴ | 4.615 × 10⁻⁴ | 1.183 × 10⁻³ | 3.287 |
+  | Y_Pe: halfx − r2x | 1.013 × 10⁻⁴ | 1.897 × 10⁻⁴ | 4.617 × 10⁻⁴ | 1.183 × 10⁻³ | 3.289 |
+
+  r2xlo takes 99.92 % to 100.0 % of the step at every node from k = 100 to 10⁵ (98.3 % at k = 10, where the step is
+  1.3 × 10⁻⁶). halfx's six half-steps 960 to 30 720 move the rows by at most 3.05 × 10⁻⁷ (at k = 2 × 10⁴) and by 0.002 in
+  I1 below 10⁴, 0.07 % of the step. c_Pe = 0.701 442 282 (halfx 0.701 442 284, r2x 0.701 439 642); a_Pe = −1.1 × 10⁻⁷ on
+  both. Run 81's fits read as on halfx: with b fixed at −B₁/3 and a k² term c = −0.011 2 to −0.005 5 C₁ (residuals
+  2.1 × 10⁻⁴ to 3.7 × 10⁻³); with b free b = −0.333 21 to −0.333 11 B₁.
+- **The same step at ω 2, 32 times larger.** At ω 2 (Φ(2), 20 functions; chan_for's steep pairs have total degree
+  ω − 1 = 1, so 8 ³Pᵉ functions per exponent against 24 at ω 4) the ³Pᵉ step r2x → halfx (121 → 217 functions) is
+  3.6 × 10⁻³ at k = 100, 1.44 × 10⁻² at 10⁴ and 3.47 × 10⁻² at 10⁵, and **104.5** in I1 over [0, 10⁴], 32 times ω 4's.
+  Again r2xlo (169) takes all of it: 99.87 % to 101.6 % at every node from 10 to 10⁵, 100.1 % of the integral (halfx −
+  r2xlo: −0.12 in I1). The ³S part at ω 2 (152 and 200 functions, run 81's code through `srows`) moves by 17.2 in I1 under
+  r2x → r2xlo (155 per share; ³Pᵉ 314 per share), against 0.074 at ω 4 for r2x → halfx. On r2x at ω 2 the per-share parts
+  do not agree as on halfx at ω 4 (Y/share at k = 100: ³S −2.62, ³Pᵉ −2.92, ³Dᵉ −2.90; at 10⁵ −0.327, −0.271, −0.223), so
+  ω 2 is a much cruder setting, used here only to locate the step.
+- **Which half-steps (ω 2).** r2xa (r2x plus 15, 30, 60 only; 145 functions) takes 97 % to 103 % of the step r2x →
+  r2xlo at every node from 10 to 10⁵ and 100.1 % of its integral (104.7 of 104.7; r2xlo − r2xa: −0.078 in I1 below 10⁴,
+  −1.2 × 10⁻³ at 10⁵, 3.3 % of the step there).
+- **The lowest half-steps at ω 4.** r2xa (441 ³Pᵉ functions; 706 s to build on three workers, 731 s in all) takes
+  99.15 % to 99.38 % of the step r2x → r2xlo at every node from k = 100 to 10⁵ (76.5 % at k = 10, where the step is
+  1.3 × 10⁻⁶) and 3.261 of its 3.287 in I1 over [0, 10⁴] (of halfx's 3.289: 99.15 %). So the half-steps 120 to 480 add
+  0.026 in I1 below 10⁴ and the half-steps 960 to 30 720 another 0.002. c_Pe = 0.701 442 258, a_Pe = −1.2 × 10⁻⁷. Run
+  81's fits on r2xa: with b fixed at −B₁/3 and a k² term c = −0.011 2 to −0.004 1 C₁ (residuals 2.2 × 10⁻⁴ to
+  4.4 × 10⁻³); with b free b = −0.333 20 to −0.333 08 B₁.
+- **What it means (estimates; the cause is a guess).**
+  1. Section 98's density step is not a matter of resolving large k: at both ω the half-steps 15, 30 and 60 carry
+     almost all of it at every k up to 10⁵ (99.2 % at ω 4), the half-steps 120 to 480 about 1 % at ω 4 (5 % of the
+     integral at ω 2, where r2xb alone takes 15 % to 18 % below k = 500 and −8 % at 10⁵), and the ones above 480 nothing
+     measurable. My guess: the steep ladder's ratio-2 rungs 10, 20, 40, 80 are too far apart where they take over from
+     the channel's own functions (exponents up to a few), so the channel cannot follow the part's intermediate states
+     there; the large-k rows inherit the error.
+  2. The step falls steeply with ω: in ³Pᵉ 104.5 at ω 2 and 3.29 at ω 4 in I1; in ³S 17.2 (r2x → r2xlo) and 0.074 (r2x →
+     halfx). Between ω 2 and 4 both Φ and the steep pairs' total degree (ω − 1 in chan_for) change, so these data cannot
+     tell which matters. A test for a later run: the steep pairs' degree raised at fixed ω (chan_for has no option for
+     it yet).
+- **For rule HE2P-E1 (proposals).**
+  1. Channel ladders: r2x's ratio 2 with extra exponents only at the steep ladder's bottom (15, 30, 60, as r2xa), and
+     u_ladder from a second step there (for example quarter-steps between 10 and 80), measured for every channel. For
+     ³Dᵉ at ω 4, r2xa has 1 270 functions (807 085 matrix elements) against halfx's 1 918 (1 840 321): 2.3 times fewer.
+  2. The same test for P_pwf: section 97 found that doubling the density cut the δψ part's basis gap 14-fold; whether
+     the bottom half-steps alone do it is open, and cheap to test in ³S and ³Pᵉ.
+  3. Task W3c3 (`needs-spark`, added this run): the ³Dᵉ part at ω 4 on r2x, r2xa, r2xlo and halfx, by `drows`, one job
+     at a time.
+- Cost: the ω 4 builds of ³Pᵉ, r2xlo 1 482 s on three workers beside the fast tests and other builds and r2xa 706 s
+  beside one other job; at ω 2, ³Pᵉ 164 to 502 s on two workers (one for r2xa and r2xb), ³S 46 and 70 s and ³Dᵉ on r2x
+  380 s on three; rows about a minute each; `band` and fits 1 s.

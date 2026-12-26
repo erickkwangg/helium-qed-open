@@ -5572,3 +5572,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 13:15 UTC — W3c Blind check of W3 (run 83)
+- Did: Run 83 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (97b7231), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 77 to 82 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 82's finding.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. One part of its integrand, the vertex part P_ver, has three channels (³S, ³Pᵉ, ³Dᵉ). Run 82 found that the ³Pᵉ channel needs a basis with twice as many steep functions (ladder `halfx`), which moved it by 3.3 in the k integral below 10⁴. The ³Dᵉ channel, the largest share, has 1 918 functions on that ladder, too many for this sandbox.
+  - So this run asked where along the ladder the extra functions matter, by adding only some of them. It also made the ³Dᵉ channel buildable alone, tested that code, and wrote the DGX Spark job (new task W3c3).
+- Found:
+  - **Only the bottom of the ladder matters.** Adding only the extra exponents below 480 (ladder `r2xlo`) gives 99.9 % to 100 % of run 82's change at every photon energy from k = 100 to 10⁵, and 3.287 of its 3.289 in the k integral. The other six extra exponents (960 to 30 720) change it by 0.002. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **The same at a smaller Φ basis, 32 times larger.** At basis size ω 2 the same step is 104.5 in the k integral, and the same lower band carries all of it. There, the three lowest extra exponents alone (15, 30 and 60) carry 97 % to 103 % of it at every k; the next three (120 to 480) only 5 % of the integral.
+  - **Back at ω 4, the same three exponents do it.** With only 15, 30 and 60 added (ladder `r2xa`, 441 functions), the change is 99.1 % to 99.4 % of run 82's at every k from 100 to 10⁵, and 3.261 of its 3.289 in the k integral. The fits of the large-k terms read as on the full dense basis.
+  - **What it means (a proposal).** The basis needs extra exponents where the steep functions take over from the state's own functions, not along the whole ladder. For the ³Dᵉ channel that means 1 270 functions instead of 1 918: 2.3 times fewer matrix elements. Why the step is so much smaller at ω 4 than at ω 2 is open: both the state and the steep functions' flexibility change between them.
+  - **The ³Dᵉ channel alone works.** It equals run 73's stored rows to 20 digits on a small basis. New task W3c3 asks the DGX Spark for the ³Dᵉ channel at ω 4 on four ladders (about 3 to 11 worker-hours each).
+  - Tests: the fast set passed (1 562 passed, 6 skipped, 32.6 minutes, without the lead's test files; it started before the new test file existed). The new `tests/test_w3c_2p_ver_band.py` passes in full (8 tests, 9 s, in the fast set), and with the two other test files that read the same code and rows (23 tests, 19 s).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits and the journal's end listed before the helper script). One test bound of mine was tighter than the data (the large-k check: 10⁻³ relative where the 1/k term still leaves 1.4 × 10⁻³ at k = 10⁵); it failed, and I replaced it with a check of the 1/k approach itself before any result used it. I stopped one of my own job loops early (its last build, ³Dᵉ at ω 2 on r2xlo, did not run) to free the cores for the ω 4 check.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: W3c3 on the DGX Spark (P_ver's ³Dᵉ part on four ladders); a second density step at the ladder's bottom for P_ver's ³S and ³Pᵉ parts (cheap here), and the same bottom test for P_pwf's δψ gap (section 97); the steep functions' degree at fixed ω; then the gap between Φ's own D₁ and the published one, and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

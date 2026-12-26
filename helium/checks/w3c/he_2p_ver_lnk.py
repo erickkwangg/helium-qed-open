@@ -106,7 +106,7 @@ def fits(r, windows=None):
     windows = windows or rf.WINDOWS
     tail = ["1/sqrt k", "ln k/sqrt k"]
     out = {}
-    for L in [x for x in ("S", "Pe") if x in r["c_L"]]:
+    for L in [x for x in ("S", "Pe", "De") if x in r["c_L"]]:      # "De" since run 83 (he_2p_ver_pe.py drows)
         pts, aL = w_points(r, L)
         bsh = -b1 * SHARE[L]
         forms = [("a, b, c, d, e, f free", ["k", "sqrt k", "ln k", "1"] + tail, {}),
@@ -151,7 +151,7 @@ def main(argv):
               "by he_2p_lnk_refit's forms; c in units of C1 and of C1 times the channel's (2L + 1)/9 share, b in units "
               "of B1 (NOTES.md section 97). Estimates.", flush=True)
         f = fits(r)
-        for L in ("S", "Pe"):
+        for L in ("S", "Pe", "De"):
             labels = []
             for (LL, label, lo, hi) in f:
                 if LL == L and label not in labels:
