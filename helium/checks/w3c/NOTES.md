@@ -2234,7 +2234,13 @@ and the function lists of these), `he_2p_b2_output.txt` lines 1 to 25 and the ke
 `po.po_set` and `po.build_matrices`; `tools/test_shards.py` lines 1 to 45; `ps`, `uptime`, `free` and `date`; and this
 run's own outputs in `/tmp`. The fast tests ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*`
 files removed by `grep -v` (only the shards' file counts, 145 and 146, their count of `test_w3_`, 0, and pytest's
-progress dots and summary lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+progress dots and summary lines were printed). After the first push, also W3c's own `he_2p_channels.py` (lines 1 to
+40, 166 to 245 and 279 to 342, a `grep` of lines 73 to 120, the function list), `he_el2p_rows.py`'s function list and a
+`grep` of this file for P_L2(0) and P_L1(0); `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed); `git pull` and `git push` wrote their
+output to files in `/tmp` of which only the exit codes and byte counts were printed, and the task-file edits were made
+by scripts that printed only whether every other line was unchanged (true each time). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's
 entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
 `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
 
