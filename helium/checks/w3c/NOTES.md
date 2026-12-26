@@ -2313,7 +2313,7 @@ and pytest's progress dots and summary lines were printed). Near the end, to see
 printed the subjects of R3's run 12 commit and of the owner's commit that made the file, nothing of W3's. Then
 `tools/agent_preflight.py` once, with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and
 `role` lines printed); `git status --short` (this run's own files only) and `git diff --stat`; and `git pull` and
-`git push`, three times each (the third with this record), with their output in files in `/tmp` of which only the
+`git push`, four times each (the fourth with this record), with their output in files in `/tmp` of which only the
 exit codes and byte counts were printed. After the first push: a profile of six ³Pᵉ elements (function names and times),
 `grep`s of W3c's own `he_pl1_hb.py` for `install` and of W3c's files for its callers, `ps`/`pgrep` of this run's own
 jobs, and this run's own outputs. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or
