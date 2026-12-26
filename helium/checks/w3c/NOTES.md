@@ -3110,6 +3110,54 @@ nothing of the lead's was seen. So it gave P_ver's code run 87's `extra` and mea
 ω 2 and its overlap with the bottom density step (section 104). Its transcript holds no number of the lead's, so later
 runs may read it.
 
+### Run 89 (2026-12-26, start 17:41 UTC): the slip of runs 5 to 88 and a `tail` of the journal, nothing of the lead's seen
+
+Run 89 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 88 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 82 to 88 (the session's start-up context listed the
+   last five of them), and the repository's top-level names.
+2. The line counts of the journal, the task list and `CLAIMS.md`, and the journal's last 20 000 bytes: W3c's entries of
+   runs 84 (its end) to 88 only. This reads the journal's end without its heading list, before the blind rule was
+   printed: the `tail` slip of runs 82 to 85.
+3. This folder's names (all 347, in two parts) and `print_entry.py` in full (28 lines).
+
+Then `print_entry.py W3c` (its byte count; its first 30 000 bytes went to a file of the harness, of which only the
+first 2 000 were shown, the start of the status line, W3c's run 88 and 87 notes; then each line's length and first 150
+characters, lines 3 and 5 to 7 in full, and from a copy in `/tmp` the notes line's first 3 000 and last 9 000
+characters); from there on the rule was kept.
+Also seen, all allowed: this file's size and last 30 `## ` headings, its first 20 `## ` and first 5 `### ` headings, the
+last 8 `### ` headings of this section, the record of run 88 (lines 3066 to 3112), sections 103 and 104 in full; W3c's
+own code (`he_2p_pwf_gap.py` in full, `he_2p_ver_pe.py`'s lines 1 to 60 and 179 to 330 and its `def` and `argv`
+lines, `he_2p_lnk_refit.offset_pair` and `trapezoid`, `he_2p_channels.chan_for`, a `grep` for `extra` in `he_2p_pwf.py`,
+and the import closure, by module name, of `he_el3p.py` and `he_el3p_rows.py`); W3c's stored data (the keys, sizes,
+timings, check (a) and A₁'s direct parts of records in `he_2p_pwf_gap_rows.json` and `he_2p_xd_rows.json`, the c_L and
+sizes of "4 r2x" and "4 r2x extra1" in `he_2p_ver_lnk_rows.json`, the first 6 000 bytes and the `grep` lines of
+`he_2p_ver_pe_extra_output.txt`, the first 1 500 bytes and the `---` and `seconds` lines of
+`he_2p_pwf_gap_low_output.txt`, and `he_2p_pwf_gap_rows.json` at commit c50f5dc by `git show`, to a file compared by
+`cmp`); W3c's test files `tests/test_w3c_2p_pwf_low.py` in full and `tests/test_w3c_2p_ver_extra.py` lines 100 to 200, and
+`grep`s of W3c's test files for the rows files; `tools/test_shards.py` lines 1 to 40; the counts of `tests/` entries
+(351) and `test_w3_` files (34); `nproc`, `free`, `ps`, `uptime` and `date`; and this run's own outputs in `/tmp` and this
+folder. The fast tests ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v`
+(only pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+One slip of my own, outside the blind rule: I ran three builds beside the fast tests on 4 cores (section 105).
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), run 89's journal entry in full, the hunk headers of `git diff -U0` of the
+task list, the journal and this file, `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull
+--rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were
+printed.
+
+**Decision for run 89.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+and 88: nothing of the lead's was seen. So it measured the overlap of the extra power and the bottom density step for
+P_ver's ³Pᵉ part at ω 4 and for P_pwf, and P_pwf's extra steps up to extra3 (section 105). Its transcript holds no
+number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -11507,3 +11555,103 @@ lead's or a published value.
 - Cost (side by side with each other and, from 17:15 UTC, with the fast tests): ω 4 on r2xa ³Pᵉ 1 889 s (build 1 857 s
   on two workers) and ³S 683 s (558 s on two workers); ω 4 on r2x ³S 941 s (one worker); ω 2 on r2x ³Pᵉ 294 s, ³S
   120 s and ³Dᵉ 1 286 s, on r2xa ³Pᵉ 368 s and ³S 183 s (one worker each); the readers 1 s.
+
+## 105. Run 89: the extra power and the bottom density step overlap for P_ver's ³Pᵉ part at omega 4 and for P_pwf; P_pwf's extra steps to extra3, which about halve per power (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: `he_2p_pwf_gap.py` gains the readers `overlap` (P_pwf's density step sparse -> dense and its extra step taken
+alone and together, part by part, as `he_2p_ver_pe.overlap` does for P_ver; the four records at the same Phi and delta
+psi and on the dense k nodes, asserted; r2x is run 80's "Q rows 4 r2x" in `he_2p_xd_rows.json`) and `series` (the
+steps extra(N-1) -> extraN on one ladder, their gap differences, k dT at k = 10⁴ and, between dense builds, ΔI1, each
+with its ratio to the step before), and the new `he_2p_pwf_replace_check.py` compares a replaced record with the
+old one from git. Nothing else changed; neither file is in the import closure of rule HE2P-E3's code
+(`he_el3p.py`, `he_el3p_rows.py`; checked by module name). Test `tests/test_w3c_2p_extra_overlap.py`; run 87's
+`tests/test_w3c_2p_pwf_low.py` now accepts a dense build of "4 r2xa extra2" (it pinned the record as gaps-only; this
+run's dense build of the same basis replaced it, with the same two rows, below). Output `he_2p_extra_overlap_output.txt`;
+records "4 r2x extra1" (dense), "4 r2xa extra2" (now dense) and "4 r2xa extra3" (gaps only) in
+`he_2p_pwf_gap_rows.json`, and the ³Pᵉ part merged
+into "4 r2x extra1" in `he_2p_ver_lnk_rows.json`. Every number is an estimate on finite bases (differences of rows
+between bases, gaps of a basis's large-k limit from A₁'s direct parts); the integrals over k are of differences between
+bases, by run 85's trapezoid on the 16 dense nodes, not of rows for a value. Nothing is compared with the lead's or a
+published value.
+
+- **Why.** Run 88 (section 104) found that in P_ver one more power on Φ's own exponent sets in every channel (`extra1`)
+  and the bottom density step r2x → r2xa fix mostly the same error (overlaps of 74 % to 81 %: ³S at ω 4, ³Pᵉ and ³S at
+  ω 2), and proposed that rule HE2P-E1 take u from steps on a basis that has both. Not measured there: the ³Pᵉ overlap
+  at ω 4, P_pwf's overlap (P_pwf is where the extra step is largest, −0.75 in I1 below 10⁴ on r2xa, run 87), and P_pwf's
+  second extra power on the dense grid (run 87 built extra2 for the gaps only, so the Q part's step, which does not
+  follow its gap, was not known).
+- **Checks.** Every record pair has the same Φ (P_ver: E and ⟨P²⟩ equal) or the same Φ and δψ (P_pwf: A₁'s direct
+  parts and E2 equal; N_dpsi 238), asserted by the readers. Sizes as chan_for gives: P_pwf on r2x extra1 482, 402 and
+  1 126 functions (from 430, 369, 1 054), on r2xa extra2 619, 518, 1 438; P_ver's ³Pᵉ part on r2x 369 → 402. ³Pᵉ's
+  c_L rises with the extra power, as a projection's norm must. Check (a) at k = 1 (the deflated form against approximate
+  plain solves): 4.7 × 10⁻⁹⁴ on r2x extra1. `overlap`'s five integrals close: both = d0 + e1 = e0 + d1 to rounding.
+- **Results: the overlap** (ω 4; ΔI1 = ∫ k dT dk over [0, 10⁴] for P_pwf, ∫ of the change of Y_L = k [p_L − c_L] for
+  P_ver, by run 85's trapezoid on the 16 dense nodes; d = the density step r2x → r2xa, e = one more power, `extra1`):
+
+  | part | d at extra 0 | d at extra1 | e on r2x | e on r2xa | both (r2x → r2xa extra1) | sum of d and e alone | overlap / d |
+  |---|---|---|---|---|---|---|---|
+  | P_pwf δψ (B) | −1.237 1 | −0.245 7 | −1.392 1 | −0.400 8 | −1.637 8 | −2.629 1 | 0.80 |
+  | P_pwf δψ (A) | −1.237 5 | −0.245 4 | −1.390 1 | −0.398 1 | −1.635 6 | −2.627 6 | 0.80 |
+  | P_pwf Q | −0.566 5 | −0.171 5 | −0.744 0 | −0.349 1 | −0.915 5 | −1.310 5 | 0.70 |
+  | P_ver ³Pᵉ | +3.260 8 | +0.680 7 | +2.671 8 | +0.091 7 | +3.352 5 | +5.932 6 | 0.79 |
+  | P_ver ³S (run 88) | +0.075 2 | +0.015 6 | +0.145 1 | +0.085 5 | +0.160 7 | +0.220 2 | 0.79 |
+- **The overlap holds in every part measured at ω 4.** The extra power also does 70 % to 80 % of the density step's
+  work, in P_pwf (δψ 0.80, Q 0.70) as in P_ver (³Pᵉ and ³S 0.79). So run 88's finding is not P_ver's alone: adding a
+  density step and an extra-power step measured separately on the old basis would count most of the error twice, for
+  P_pwf too.
+- **For ³Pᵉ the two steps have one shape.** On r2x the extra step is 0.818 to 0.820 times the density step at every node
+  from k = 100 to 10⁵ (4.75 at k = 10, where both are below 5 × 10⁻⁶); at ω 2 the ratio was 0.98 to 1.02 (run 88). P_pwf's
+  δψ part comes close (the extra step 1.00 to 1.15 times the density step from k = 100 to 10⁵), its Q part less (1.15 to
+  1.33), and P_ver's ³S part not at all (0.74 to 3.9, run 88's rows).
+- **In P_pwf the extra power does more than the density step; in P_ver less.** Alone, e is 1.13 (δψ) and 1.31 (Q) times
+  d for P_pwf, but 0.82 times for ³Pᵉ. So for P_pwf the first power is the larger single basis step found so far: −1.39
+  (δψ) and −0.74 (Q) on r2x.
+- **Results: P_pwf's extra steps on r2xa** (`series`; extra3 is a gaps-only build, k = 0 and 10⁴):
+
+  | step | channels after it (³S, ³Pᵉ, ³Dᵉ) | δψ (B) gap after it | δψ (B) ΔI1 | Q ΔI1 | Q k dT at k = 10⁴ |
+  |---|---|---|---|---|---|
+  | (extra 0) | 502, 441, 1 270 | 9.191 × 10⁻⁵ | | | |
+  | extra0 → 1 | 554, 474, 1 342 | 5.150 × 10⁻⁵ | −0.400 8 | −0.349 1 | −3.531 × 10⁻⁵ |
+  | extra1 → 2 | 619, 518, 1 438 | 3.111 × 10⁻⁵ | −0.199 6 (0.50 of the step before) | −0.198 4 (0.57) | −2.008 × 10⁻⁵ (0.57) |
+  | extra2 → 3 | 699, 574, 1 562 | 1.971 × 10⁻⁵ | about −0.111 (gap step 0.56 of the one before) | about −0.124 | −1.254 × 10⁻⁵ (0.62) |
+- **The dense extra2 build equals run 87's gaps-only one** at k = 0 and 10⁴ in every stored field, and in the limits,
+  A₁'s direct parts, E2, k0 and residues (`he_2p_pwf_replace_check.py`), so it replaced that record. Check (a)
+  6.7 × 10⁻⁹⁴.
+- **P_pwf's extra steps about halve per power, and the ratio grows.** Together the two parts move by −0.750, then
+  −0.398 (0.53 of the step before), then about −0.235 (0.59). The δψ gap's steps fall by 0.50 and then 0.56, the Q rows'
+  steps at k = 10⁴ by 0.57 and then 0.62. So three powers move P_pwf by about −1.38 in I1 below 10⁴, and the series is
+  not yet a tight bound: at a ratio of 0.6, what is left after extra3 would be 1.5 times its step, about −0.35, and more
+  if the ratio keeps growing.
+- **A gaps-only build gives a step's ΔI1 to about 1 %.** In both dense steps ΔI1 is 9 810 to 9 905 times the step's
+  k dT at k = 10⁴, for δψ and for Q alike (δψ: the rows move by their gap's change from k ≈ 10³ on, section 97; Q: a flat
+  offset from k = 500 on, section 103). The extra3 estimates above use this (9 810 for δψ, 9 880 for Q); a dense extra3
+  build would test it.
+- **The δψ guard shrinks with the powers.** The δψ gap × K guard (run 85) is 0.919 on r2xa, 0.515, 0.311 and 0.197 at
+  extra1 to extra3. A geometric tail of the δψ steps from extra3 on at 0.56 (−0.14) lies inside it.
+- **What it means (estimates; the causes are guesses).**
+  1. In every part measured at ω 4, one more power and the first bottom density step fix 70 % to 80 % of the same
+     error, so the basis errors in these two directions are not independent. A sum of single steps on the old basis
+     would overstate the error, while one further step on a basis with both may understate it (each step is much smaller
+     after the other).
+  2. For P_pwf the powers are the slowest direction found so far: steps of −0.75, −0.40 and about −0.24 at ω 4, with
+     a ratio that grows from 0.53 to 0.59. Its δψ part keeps an independent bound, the gap × K guard (0.197 at extra3);
+     its Q part has none yet, since its gap lies mostly beyond the grid.
+  3. For ³Pᵉ an extra power and a density step change the rows in the same shape at every node (0.82 at ω 4, 1.0 at
+     ω 2), as if both fill one gap in the channel basis where Φ's own functions give way to the steep ones.
+- **For rule HE2P-E1 (proposals).**
+  1. Build every part on a dense bottom with several extra powers (for P_pwf at least extra3), and take u from steps on
+     that basis, not from steps on extra 0 added up (run 88's proposal 1, now for P_pwf too).
+  2. Bound what is left in the extra direction by a tail: the last step times r/(1 − r), with r the largest step ratio
+     seen (0.62 so far) and, for δψ, at least the gap × K guard on the final basis.
+  3. Measure further extra steps by gaps-only builds (k = 0 and 10⁴; about 0.6 of a dense build's time, run 87: 380 s against 638 s on r2xa extra1), with
+     ΔI1 ≈ 9 800 to 9 900 × k dT at 10⁴, once a dense step on the final basis has confirmed that factor there.
+- Not covered: P_pwf on r2xq extra1 (its second bottom step at extra1) and a dense extra3; extra2 for P_ver at ω 4;
+  ³Dᵉ at ω 4 (W3c3, DGX Spark, is on extra 0); P_ver below 10 at ω 4.
+- My slips: the order slip of section 0 (an unfiltered `git log` and a `tail` of the journal before the helper script);
+  I ran three builds and the fast tests on 4 cores at once (load up to 10.6), which made every job about twice as slow;
+  my first draft of the output file said the replacement check was not kept, and I then kept it as a script and reran it
+  from git (same output) before the commit.
+- Cost (side by side with each other and, until 18:21 UTC, with the fast tests): P_ver's ³Pᵉ part on r2x extra1 2 145 s
+  (build 2 098 s, two workers); P_pwf on r2x extra1 dense 1 529 s (δψ 81, channels 252, Q 95, sources 237, rows 864;
+  two workers), on r2xa extra2 dense 1 844 s (151, 540, 135, 280, 738; two workers) and on r2xa extra3 gaps only 894 s
+  (129, 428, 71, 141, 125; one worker); the readers 1 to 2 s.

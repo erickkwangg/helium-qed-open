@@ -138,4 +138,6 @@ def test_second_extra_power():
     (y,) = [y for k, y in v2["rows"]["B"] if k == 10000]
     assert abs(y / (v2["gaps"][1]["B"] - v2["gaps"][0]["B"]) - 1) < 0.01
     r = _rec("r2xa extra2")
-    assert r["extra"] == 2 and r["approx"] is True and tuple(e["k"] for e in r["rows"]) == pg.KS_GAP
+    # run 89 (NOTES.md section 105) replaced this gaps-only build by a dense build of the same basis, whose rows at
+    # k = 0 and 1e4, limits and A1's direct parts equal the old record's in every stored digit
+    assert r["extra"] == 2 and r["approx"] is True and tuple(e["k"] for e in r["rows"]) in (pg.KS_GAP, pg.KS_DENSE)

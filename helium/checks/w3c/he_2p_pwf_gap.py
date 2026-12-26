@@ -26,10 +26,16 @@ Run 87 (section 103): ladders "r2xq5" (r2xq plus 5) and "r2xql" (r2xq plus 5/4, 
 bottom 10 (run 86's one-electron proposal, section 102); `low` reads them beside run 85's second bottom step. The word
 `extraN` builds the channels with N more powers on Phi's own exponent sets (he_2p_pwf.rows' extra), at the same Phi.
 
+Run 89 (section 105): `overlap` asks whether a bottom density step (r2x -> r2xa, or r2xa -> r2xq) and the extra step
+(extraN) fix the same error of P_pwf, part by part, as he_2p_ver_pe's `overlap` does for P_ver (run 88); `series` reads
+the steps extra(N-1) -> extraN on one ladder and their ratios.
+
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py LADDER [OMEGA [WORKERS [dense | gap] [approx] [extraN]]]
       python helium/checks/w3c/he_2p_pwf_gap.py bottom
       python helium/checks/w3c/he_2p_pwf_gap.py second
       python helium/checks/w3c/he_2p_pwf_gap.py low
+      python helium/checks/w3c/he_2p_pwf_gap.py overlap [SPARSE [DENSE [N]]]          (default r2x r2xa 1)
+      python helium/checks/w3c/he_2p_pwf_gap.py series [LADDER [TOP]]                  (default r2xa 3)
 """
 import json
 import os
@@ -333,9 +339,126 @@ def _print_low_steps():
                 for (k, y), (_, q) in zip([p for p in v["points"] if p[0] >= 10], v["node ratio"])), flush=True)
 
 
+def overlap(sparse="r2x", dense="r2xa", n=1, kmax=10000):
+    """Run 89 (section 105): whether P_pwf's bottom density step sparse -> dense and the extra step LADDER -> "LADDER
+    extraN" (N more powers on Phi's own exponent sets in every channel) fix the same error, part by part (delta psi in
+    forms B and A, Q), as he_2p_ver_pe.overlap does for P_ver (run 88). The four records are the omega 4 builds of
+    sparse, dense, "sparse extraN" and "dense extraN" (r2x is run 80's dense rows, "Q rows 4 r2x" in he_2p_xd_rows.json,
+    via records(); the others are in OUT), all on the dense k nodes and at the same Phi and delta psi (A1's direct parts
+    and E2 asserted equal). Per part, the trapezoid integrals of k dT over [0, kmax] (he_2p_lnk_refit.offset_pair) of the
+    density step at extra 0 (d0) and at extra N (d1), of the extra step on sparse (e0) and on dense (e1), and of both
+    (sparse -> "dense extraN", equal to d0 + e1 = e0 + d1 up to rounding); d0 - d1 = e0 - e1 is their overlap. Also each
+    record's gaps (lim k T - A1 direct), and per node k >= 10 the k dT of d0, e0 and e1."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    recs, _ = records()
+    allr = json.load(open(OUT))
+    xs, xd = f"{sparse} extra{n}", f"{dense} extra{n}"
+    r = {name: (allr[f"4 {name}"] if f"4 {name}" in allr else recs[name]) for name in (sparse, dense, xs, xd)}
+    for name, x in r.items():
+        assert x["A1 direct"] == r[sparse]["A1 direct"] and x["E2"] == r[sparse]["E2"], f"another Phi or delta psi: {name}"
+        assert tuple(e["k"] for e in x["rows"]) == KS_DENSE, f"not a dense build: {name}"
+    assert r[xs].get("extra") == n and r[xd].get("extra") == n and not r[sparse].get("extra") and not r[dense].get("extra")
+    steps = (("d0", dense, sparse), ("d1", xd, xs), ("e0", xs, sparse), ("e1", xd, dense), ("both", xd, sparse))
+    out = {"channels": {name: x["channels"] for name, x in r.items()}, "gaps": {name: gaps(x) for name, x in r.items()},
+           "parts": {}}
+    for key in ("B", "A", "Q"):
+        p = {lab: lr.offset_pair(view(r[a], key, key), view(r[b], key, key), key, kmax) for lab, a, b in steps}
+        i = {lab: v["integral"] for lab, v in p.items()}
+        pd0, pe0, pe1 = (dict(p[lab]["points"]) for lab in ("d0", "e0", "e1"))
+        out["parts"][key] = {"integral": i, "gap difference": {lab: v["gap difference"] for lab, v in p.items()},
+                             "overlap": i["d0"] - i["d1"], "overlap / d0": (i["d0"] - i["d1"]) / i["d0"],
+                             "closure": i["both"] - i["d0"] - i["e1"],
+                             "nodes": [(k, pd0[k], pe0[k], pe1[k]) for k in pd0 if k >= 10]}
+    return out
+
+
+def print_overlap(sparse="r2x", dense="r2xa", n=1):
+    v = overlap(sparse, dense, n)
+    print(f"W3c run 89: P_pwf of 2³P at omega 4: the density step {sparse} -> {dense} and the extra step (extra{n}, {n} "
+          "more power(s) on Phi's own exponent sets in every channel, at the same Phi and delta psi) taken alone and "
+          "together, by part (NOTES.md section 105). Estimates on finite bases.", flush=True)
+    for name, gp in v["gaps"].items():
+        print(f"  gap on {name:12} {v['channels'][name]}: " + ", ".join(f"{k} {mp.nstr(x, 6)}" for k, x in gp.items()))
+    for key, label in (("B", "delta psi (B)"), ("A", "delta psi (A)"), ("Q", "Q")):
+        w = v["parts"][key]
+        i = w["integral"]
+        print(f"  {label}: int_0^1e4 k dT dk: density step at extra 0 {mp.nstr(i['d0'], 5)}, at extra{n} "
+              f"{mp.nstr(i['d1'], 5)}; extra step on {sparse} {mp.nstr(i['e0'], 5)}, on {dense} {mp.nstr(i['e1'], 5)}; "
+              f"both {mp.nstr(i['both'], 5)} (sum of the single steps {mp.nstr(i['d0'] + i['e0'], 5)}; overlap "
+              f"{mp.nstr(w['overlap'], 5)}, {mp.nstr(w['overlap / d0'], 3)} of the density step; closure "
+              f"{mp.nstr(w['closure'], 3)})")
+        print(f"    gap differences: " + ", ".join(f"{lab} {mp.nstr(g, 5)}" for lab, g in w["gap difference"].items()))
+        print("    k dT at k = " + "; ".join(
+            f"{mp.nstr(k, 6)}: density {mp.nstr(d, 4)}, extra on {sparse} {mp.nstr(e, 4)}, on {dense} {mp.nstr(e1, 4)}"
+            for k, d, e, e1 in w["nodes"]), flush=True)
+
+
+def extra_series(name="r2xa", top=3, kmax=10000):
+    """Run 89 (section 105): P_pwf's extra steps on one ladder at omega 4, "LADDER extra(N-1)" -> "LADDER extraN" for
+    N = 1 to top (those stored; extra 0 is "4 LADDER"), part by part (delta psi in forms B and A, Q), at the same Phi and
+    delta psi (asserted): each record's gaps (lim k T - A1 direct), each step's gap difference and its ratio to the step
+    before, its k dT at k = 1e4, and, where both records are dense builds, its trapezoid integral of k dT over [0, kmax]
+    and that integral's ratio to the step before."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    recs = {0: allr[f"4 {name}"]}
+    recs.update({n: allr[f"4 {name} extra{n}"] for n in range(1, top + 1) if f"4 {name} extra{n}" in allr})
+    for n, x in recs.items():
+        assert x["A1 direct"] == recs[0]["A1 direct"] and x["E2"] == recs[0]["E2"], f"another Phi or delta psi: {n}"
+        assert (x.get("extra") or 0) == n
+    out = {"channels": {n: x["channels"] for n, x in recs.items()}, "gaps": {n: gaps(x) for n, x in recs.items()},
+           "dense": {n: tuple(e["k"] for e in x["rows"]) == KS_DENSE for n, x in recs.items()}, "steps": {}}
+    for n in range(1, top + 1):
+        if n not in recs or n - 1 not in recs:
+            continue
+        both_dense = out["dense"][n] and out["dense"][n - 1]
+        st = {}
+        for key in ("B", "A", "Q"):
+            p = lr.offset_pair(view(recs[n], key, key), view(recs[n - 1], key, key), key, kmax)
+            (y4,) = [y for k, y in p["points"] if k == 10000]
+            st[key] = {"gap difference": p["gap difference"], "k dT at 1e4": y4,
+                       "integral": p["integral"] if both_dense else None}
+            prev = out["steps"].get(n - 1, {}).get(key)
+            if prev is not None:
+                st[key]["gap ratio"] = p["gap difference"] / prev["gap difference"]
+                if st[key]["integral"] is not None and prev["integral"] is not None:
+                    st[key]["integral ratio"] = st[key]["integral"] / prev["integral"]
+        out["steps"][n] = st
+    return out
+
+
+def print_series(name="r2xa", top=3):
+    v = extra_series(name, top)
+    print(f"W3c run 89: P_pwf of 2³P at omega 4 on {name}: the steps extra(N-1) -> extraN, one more power on Phi's own "
+          "exponent sets in every channel each, at the same Phi and delta psi, by part (NOTES.md section 105). "
+          "Estimates on finite bases.", flush=True)
+    for n, gp in v["gaps"].items():
+        print(f"  extra{n} {v['channels'][n]} ({'dense' if v['dense'][n] else 'k = 0 and 1e4 only'}): gaps "
+              + ", ".join(f"{k} {mp.nstr(x, 6)}" for k, x in gp.items()))
+    for n, st in v["steps"].items():
+        print(f"  step extra{n - 1} -> extra{n}:")
+        for key, label in (("B", "delta psi (B)"), ("A", "delta psi (A)"), ("Q", "Q")):
+            w = st[key]
+            print(f"    {label}: gap difference {mp.nstr(w['gap difference'], 5)}"
+                  + (f" (ratio to the step before {mp.nstr(w['gap ratio'], 4)})" if "gap ratio" in w else "")
+                  + f"; k dT at k = 1e4 {mp.nstr(w['k dT at 1e4'], 5)}"
+                  + (f"; int_0^1e4 k dT dk {mp.nstr(w['integral'], 5)}" if w["integral"] is not None else "")
+                  + (f" (ratio to the step before {mp.nstr(w['integral ratio'], 4)})" if "integral ratio" in w else ""),
+                  flush=True)
+
+
 def main(argv):
     if argv and argv[0] == "bottom":
         print_bottom()
+        return
+    if argv and argv[0] == "series":
+        print_series(argv[1] if len(argv) > 1 else "r2xa", int(argv[2]) if len(argv) > 2 else 3)
+        return
+    if argv and argv[0] == "overlap":
+        print_overlap(argv[1] if len(argv) > 1 else "r2x", argv[2] if len(argv) > 2 else "r2xa",
+                      int(argv[3]) if len(argv) > 3 else 1)
         return
     if argv and argv[0] == "second":
         print_second()
