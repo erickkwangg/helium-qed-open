@@ -39,6 +39,16 @@ def test_phi_k1_phi_is_minus_half_d0(checked):
     assert abs(checked["N_vec"] / checked["N_po"] - 1) < mp.mpf(10) ** -40
 
 
+def test_h_a_source_from_its_parts_equals_run_69_form_a():
+    # H_A = -(1/2)(E - V)^2 + (1/4) lap1 lap2 - (Z/4)(K1 + K2) - (1/2) p1 B p2 with this file's K part, against the H_B
+    # elements plus a_shift (run 69): equal for any Phi by the SymPy identity H_A f - H_B f = (Z/2)(1/r1 + 1/r2)(H - E) f
+    res = t.ha_check(2, n_sample=2)
+    assert len(res) == 4
+    for p in res:
+        assert abs(p["direct"] / p["ref"] - 1) < mp.mpf(10) ** -40, p["prim"]
+        assert abs(p["parts"]["K"]) > 0.1 * abs(p["parts"]["mult"]), p["prim"]       # the K part is no small share
+
+
 def test_run76_first_order_parse():
     fo = t.run76_first_order()
     assert sorted(fo) == [2, 3, 4, 5, 6, 7]

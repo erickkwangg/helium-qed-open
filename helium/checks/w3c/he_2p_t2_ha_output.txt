@@ -1,0 +1,7 @@
+H_A's source <F|H_A Phi>/pi^2 from its parts (mult, lap, K by this file, Breit) against run 69's form (A) source (H_B elements plus a_shift), on Phi's basis and the ladder's functions:
+   (1, 0, 0, '5/2', '5/2'): direct -0.20856982437809098877, relative gap -1.34e-50; parts mult -0.98822104, lap 0.091738521, K 0.66736196, Breit 0.02055073
+   (1, 1, 0, '3/5', '2'): direct 16.540066543842056746, relative gap 2.67e-50; parts mult -50.952441, lap 1.6287127, K 65.513793, Breit 0.35000196
+   (0, 2, 0, '5/2', '5/2'): direct 0.0075214316035003905957, relative gap -3.61e-49; parts mult -0.047943765, lap 0.0075115674, K 0.031235148, Breit 0.016718481
+   (2, 1, 0, '3/5', '32'): direct -3.6987408768833293538, relative gap -4.28e-50; parts mult -8.5117955, lap 0.029853379, K 4.7830952, Breit 0.00010602602
+   (2, 1, 0, '3/5', '8'): direct -17.594419268171908504, relative gap -1.74e-50; parts mult -73.799681, lap 0.90107097, K 55.288914, Breit 0.015276798
+   (0, 0, 0, '5/2', '512'): direct -0.0036225462266659568597, relative gap 2.91e-49; parts mult -0.0073303768, lap 1.1817386e-5, K 0.0036959981, Breit 1.5119025e-8

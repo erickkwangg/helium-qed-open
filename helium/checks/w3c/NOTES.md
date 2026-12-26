@@ -2560,8 +2560,10 @@ else was touched, and the two jobs were started again. Near the end: `tools/agen
 script that changes only that entry and prints line numbers, then shown again by `print_entry.py` (line lengths, the
 start of its status line and the end of its notes line, to check this run's edits), `git status --short` and `git diff
 --stat` (this run's own files only), after the commits `git log --oneline -3 -- helium/checks/w3c JOURNAL.md` (a path
-filter that reaches outside this folder; it printed this run's two commits and run 76's last), and `git pull --rebase`
-and `git push`, with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+filter that reaches outside this folder; it printed this run's two commits and run 76's last) and `git show --stat` of
+this run's two commits, and `git pull --rebase` and `git push`, with their output in files in `/tmp` of which only the
+exit codes and byte counts were printed. After the first push the same kinds again, for the H_A check (section 92):
+the entry's edit, `print_entry.py`'s line lengths, `git diff --stat`, the commit, the pull and the push.
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
@@ -9834,8 +9836,9 @@ bases (double-precision finite-part quadrature), except d0, d1, dp and the p δ 
 
 ## 92. Run 77: the second-order term of appendix A's printed D₁ for 2³P, with run 69's δψ in both forms; E4 = ⟨H_A⟩; the printed D₁ under reading (b) on the shared states (blind; no integral over k, no value of E_L1, no QED number)
 
-Code `he_2p_t2.py` (new; outputs `he_2p_t2_output.txt` and `he_2p_t2_ladder_output.txt`, rows `he_2p_t2_rows.json` and
-`he_2p_t2_ladder_rows.json`), test `tests/test_w3c_2p_t2.py` (4 tests, 1 slow; 23 s in full). Section 91's last bullet.
+Code `he_2p_t2.py` (new; outputs `he_2p_t2_output.txt`, `he_2p_t2_ladder_output.txt` and, after the first push,
+`he_2p_t2_ha_output.txt`; rows `he_2p_t2_rows.json` and `he_2p_t2_ladder_rows.json`), test `tests/test_w3c_2p_t2.py`
+(5 tests, 1 slow; 23 s in full). Section 91's last bullet.
 Every helium number is an estimate on finite bases (exact integrals at 50 digits and 640-bit solves, but finite bases);
 the checks compare two routes to one exact quantity. Nothing here is compared with the lead's or a published value.
 
@@ -9863,6 +9866,13 @@ the checks compare two routes to one exact quantity. Nothing here is compared wi
     table (section 83) at every digit printed there.
   - Orientation only, not a test: on the non-interacting 1s2p product the same term is 571/3 = 190.333 at Z = 2
     (he_d1_product: 192 from 1s, −5/3 from 2p, no cross part).
+  - **After the first push: H_A's source from its parts** (`ha_check`, `he_2p_t2.py ha`, output
+    `he_2p_t2_ha_output.txt`). ⟨F|H_AΦ⟩/π² assembled from H_A = −½(E − V)² + ¼∇₁²∇₂² − (Z/4)(K₁ + K₂) − ½p₁Bp₂
+    (he_ea.py's H_A; vec_dot, lap_parts and he_pl1_ver.breit, with this file's kᵢ) equals run 69's form (A) source
+    (he_pl1_fast's H_B elements plus a_shift) to 4 × 10⁻⁴⁹ relative or better on six functions (three shared, three
+    steep with κ 8, 32 and 512). By run 69's SymPy identity the two must agree for any Φ, so this ties the K part's
+    normalization and its sign inside H_A to two other codes. The K part is no small share there (65.5 of a total 16.5
+    on one shared function).
 - **The rows** (response: Φ's shared basis at ω plus run 69's ladder r4, κ 8 to 32 768, steep degree 3, c ≤ 1):
 
   | ω | N | ⟨H_A⟩ | E'_A | T2, (A) | T2, (B) | (A) − (B) | E4(2⟨1/r⟩ − 4E), (A) | D₁ (b), (A) | D₁ (b), (B) |

@@ -37,6 +37,8 @@ D1 under reading (b): run 76's doubled first-order terms and p delta p term (he_
 E4 (2 <1/r> - 4 E) with E4 = <H_A> of the same solve, plus T2 in form (A).
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py check [OMEGA]            (the checks; small bases)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py ha [OMEGA]               (H_A's source from its parts
+          against run 69's form (A) source; `ha_check`; output he_2p_t2_ha_output.txt)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_t2.py rows WORKERS OMEGA ...      (response: the shared basis at
           OMEGA plus run 69's ladder r4, steep degree 3, c <= 1; T2 in both forms, by rungs at omega 5; rows stored in
           he_2p_t2_rows.json; output he_2p_t2_output.txt)
@@ -189,6 +191,51 @@ def check(omega=2, n_sample=4, seed=77):
     return out
 
 
+def ha_direct(F, ps, E):
+    """<F|H_A Phi>/pi^2 from H_A's four parts (he_ea.py's H_A, Breit term included), with this file's K part:
+    H_A = -(1/2)(E - V)^2 + (1/4) lap1 lap2 - (Z/4)(K1 + K2) - (1/2) p1 B p2, V = -Z/r1 - Z/r2 + 1/r; <F|lap1 lap2 Phi> =
+    <lap1 F|lap2 Phi> (lap2 Phi has no 1/r1 term), <F|p1 B p2 Phi> = he_pl1_ver.breit(F, Phi). E an fmpq."""
+    X = (F.V[1], F.V[2])
+    W = {(0, 0, 0): E, (-1, 0, 0): Q(Z), (0, -1, 0): Q(Z), (0, 0, -1): Q(-1)}            # E - V
+    mult = -hv.vec_dot(X, ps.phi, hv.mul(W, W)) / 2
+    lap = hv.vec_dot(hv.lap_parts(F)[0], ps.lap[2]) / 4
+    kk = -mp.mpf(Z) / 4 * (k_entry(F, ps, 1) + k_entry(F, ps, 2))
+    br = -hv.breit(F, ps.vec) / 2
+    return dict(mult=mult, lap=lap, K=kk, breit=br, total=mult + lap + kk + br)
+
+
+def ha_check(omega=2, n_sample=3, seed=770):
+    """H_A's source assembled from its parts here against run 69's form (A) source, the H_B elements
+    (he_pl1_fast.element via he_2p_dpsi.raw_source) plus a_shift's (Z/2)<F|(1/r1 + 1/r2)(H - E) Phi>: by run 69's
+    SymPy identity H_A f - H_B f = (Z/2)(1/r1 + 1/r2)(H - E) f for every f, they must agree on any Phi, not only on an
+    eigenstate. This ties the K part's normalization, and its sign inside H_A, to two other codes."""
+    import random
+    mp.mp.dps = ea.DPS
+    dp.hb.install()
+    st = dp.State(omega)
+    ps = PhiSide(st.vec)
+    fb = dp.phi_basis(omega) + dp.steep_set(LADDER, DEG, max_c=MAX_C)
+    nphi = len(dp.phi_basis(omega))
+    rng = random.Random(seed)
+    idx = rng.sample(range(nphi), n_sample) + rng.sample(range(nphi, len(fb)), n_sample)
+    sub = [fb[i] for i in idx]
+    raw = dp.raw_source(sub, st, workers=1)
+    shift = dp.a_shift(sub, st, workers=1)
+    old = flint.ctx.prec
+    flint.ctx.prec = dp.PREC
+    try:
+        E = flint.arb(st.Eq)
+        ref = [dp.hf.combine(h, q, s_, E)[0] + sh[1] for (h, q, s_), sh in zip(raw, shift)]
+        ref = [mp.mpf(r.str(60, radius=False)) for r in ref]
+    finally:
+        flint.ctx.prec = old
+    out = []
+    for i, prim, r in zip(idx, sub, ref):
+        d = ha_direct(hv.basis_vec(prim), ps, st.Eq)
+        out.append(dict(i=i, prim=dp.key(prim), direct=d["total"], ref=r, parts=d))
+    return out
+
+
 def run76_first_order(path=os.path.join(HERE, "he_2p_d1_output.txt")):
     """Run 76's doubled first-order sum, E4's factor and the p delta p term under (b), by omega (its stored output)."""
     out, om = {}, None
@@ -286,6 +333,15 @@ def main(argv):
               f"{mp.nstr(res['minus_d0_half'], 18)}, direct {kd:.15f} (c2 {c2:.1e}, c1 {c1:.1e})")
         print(f"   N: po.py's x^T S x {mp.nstr(res['N_po'], 20)}, he_pl1_ver.vec_dot {mp.nstr(res['N_vec'], 20)}, "
               f"relative gap {mp.nstr(res['N_vec'] / res['N_po'] - 1, 3)}")
+    elif argv and argv[0] == "ha":
+        res = ha_check(int(argv[1]) if len(argv) > 1 else 2)
+        print("H_A's source <F|H_A Phi>/pi^2 from its parts (mult, lap, K by this file, Breit) against run 69's form (A) "
+              "source (H_B elements plus a_shift), on Phi's basis and the ladder's functions:")
+        for p in res:
+            pp = p["parts"]
+            print(f"   {p['prim']}: direct {mp.nstr(p['direct'], 20)}, relative gap {mp.nstr(p['direct'] / p['ref'] - 1, 3)}"
+                  f"; parts mult {mp.nstr(pp['mult'], 8)}, lap {mp.nstr(pp['lap'], 8)}, K {mp.nstr(pp['K'], 8)}, "
+                  f"Breit {mp.nstr(pp['breit'], 8)}")
     elif argv and argv[0] == "rows":
         workers = int(argv[1])
         oms = [int(a) for a in argv[2:]]
