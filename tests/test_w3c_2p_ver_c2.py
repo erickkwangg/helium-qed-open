@@ -1,0 +1,92 @@
+"""W3c run 95: P_ver's ³S part of 2³P with the steep pairs' r12 power c <= 2 (helium/checks/w3c/he_2p_ver_c2.py; NOTES.md
+section 111). Fast: basis lists and the stored rows (no large build); slow: one small build at omega 1 on a one-kappa
+ladder (10 to 30 s)."""
+import json
+import os
+import sys
+import tempfile
+from collections import Counter
+from fractions import Fraction
+
+import mpmath as mp
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "helium", "checks", "w3c"))
+
+import he_2p_channels as C  # noqa: E402
+import he_2p_pwf as pw  # noqa: E402
+import he_2p_pwf_cap as cap  # noqa: E402
+import he_2p_ver_c2 as hc2  # noqa: E402
+
+hc2.vpe.install()
+LAD = pw.LADDERS["r2xa"]
+
+
+def test_c2_basis_is_the_plain_basis_plus_the_c2_functions():
+    """Under he_2p_pwf_cap.Swapped(0, 1, 2) the ³S basis at omega 4 on r2xa is chan_for's (502 functions at extra 0,
+    554 at extra1; as a multiset, since chan_for_cap lists each steep pair's functions together) plus 96 functions, (a, b, c) = (0, 0, 2), (0, 1, 2), (1, 0, 2) on each steep pair (16 kappas
+    times the partners 3/5 and 2): the same set as he_2p_pwf_s's steepc2 (run 94); chan_for is back afterwards; keys."""
+    sets = hc2.vk_sets()
+    assert sets == pw.SETS
+    for n, size in ((0, 502), (1, 554)):
+        plain = C.chan_for(4, sets, n, steep=LAD)["S"]
+        with cap.Swapped(0, 1, 2):
+            new = C.chan_for(4, sets, n, steep=LAD)["S"]
+        assert C.chan_for is hc2.ORIGINAL
+        add = Counter(new) - Counter(plain)
+        assert len(plain) == size and len(new) == size + 96 and not Counter(plain) - Counter(new)
+        assert add == Counter(
+            f for kap in LAD for o in ("3/5", "2") for f in C.channel_basis("S", 3, [(kap, o)]) if f.c == 2 and f.a <= 1)
+        assert all(f.c == 2 and f.a <= 1 and f.a + f.b + f.c <= 3 and Fraction(str(f.alpha)) in {Fraction(k) for k in LAD}
+                   and Fraction(str(f.beta)) in {Fraction(3, 5), Fraction(2)} for f in add)
+    assert hc2.sizes("r2xa", 4) == (502, 598) and hc2.sizes("r2xa", 4, 1) == (554, 650)
+    assert hc2.key_of(4, "r2xa") == "4 r2xa cap+0 cmax2" and hc2.key_of(4, "r2xa", 1) == "4 r2xa extra1 cap+0 cmax2"
+    assert hc2.words_of(["extra1", "cmax=3", "raise=1"]) == (1, 1, 1, 3)
+
+
+@pytest.mark.slow
+def test_small_build_and_reader(monkeypatch):
+    """At omega 1 on a one-kappa ladder (10), with the steep pairs' degree <= 2 and c <= 2 (29 -> 45 functions): the
+    record is stored under its own key in its own file, the swap is undone, Phi is the same, the 2³S energy E_s falls
+    (so k0 = E - E_s rises) and the basis constant c_S = W b^T S^-1 b/(2N), a projection's norm, does not fall; the
+    reader finds the plain record and integrates the change of Y_S."""
+    tmp = tempfile.mkdtemp()
+    monkeypatch.setitem(pw.LADDERS, "w3c95", ("10",))
+    monkeypatch.setattr(hc2, "OUT", os.path.join(tmp, "c2.json"))
+    monkeypatch.setattr(hc2.vl, "OUT", os.path.join(tmp, "plain.json"))
+    ks = ("0", "1", "10", "100", "1000", "10000")
+    p = hc2.vl.rows(1, "w3c95", 1, channels=("S",), ks=ks, approx_s=True)
+    hc2.vl.store(p)
+    r = hc2.build("w3c95", 1, 1, ["raise=2", "cmax=2"], ks=ks)
+    assert C.chan_for is hc2.ORIGINAL
+    assert list(json.load(open(hc2.OUT))) == ["1 w3c95 cap+2 cmax2"]
+    assert p["sizes"] == {"S": 29} and r["sizes"] == {"S": 45}
+    assert r["E"] == p["E"] and r["<P^2>"] == p["<P^2>"] and r["<H_B>"] == p["<H_B>"]
+    mp.mp.dps = 30
+    assert mp.mpf(r["k0"]) > mp.mpf(p["k0"]) and mp.mpf(r["c_L"]["S"]) >= mp.mpf(p["c_L"]["S"])
+    v = hc2.step(1, "w3c95")
+    d = v["add"]["1 w3c95 cap+2 cmax2"]
+    assert d["against"] == "1 w3c95" and d["sizes"] == (29, 45) and not v["extra"]
+    assert [k for k, _ in d["points"]] == [10, 100, 1000, 10000]
+    rows = {e["k"]: e for e in r["rows"]}, {e["k"]: e for e in p["rows"]}
+    y = 100 * ((mp.mpf(rows[0]["100"]["S"]) - mp.mpf(r["c_L"]["S"])) - (mp.mpf(rows[1]["100"]["S"]) - mp.mpf(p["c_L"]["S"])))
+    assert abs(dict(d["points"])[100] - y) < mp.mpf("1e-20")
+
+
+def test_stored_c2_step_of_p_ver_s():
+    """The stored builds at omega 4 on r2xa (run 95): the c = 2 functions move P_ver's ³S part by about +0.150 in I1
+    below 1e4 at extra 0 (1.76 plain extra steps, section 104's +0.0855) and by about +0.079 at extra1, with the basis
+    constant c_S and k0 rising as they must; on the c = 2 basis the extra step 0 -> 1 keeps about 0.165 of its plain
+    size, growing with k (0.07 at k = 500, 0.21 at 1e4)."""
+    mp.mp.dps = 30
+    v = hc2.step(4, "r2xa")
+    a0, a1 = v["add"]["4 r2xa cap+0 cmax2"], v["add"]["4 r2xa extra1 cap+0 cmax2"]
+    assert a0["sizes"] == (502, 598) and a1["sizes"] == (554, 650)
+    for d in (a0, a1):
+        assert d["c_S"][1] >= d["c_S"][0] and d["k0"][1] > d["k0"][0]
+    assert mp.mpf("0.145") < a0["integral"] < mp.mpf("0.155") and mp.mpf("0.075") < a1["integral"] < mp.mpf("0.083")
+    e = v["extra"]["4 r2xa extra1 cap+0 cmax2"]
+    assert e["against"] == "4 r2xa cap+0 cmax2"
+    assert mp.mpf("0.084") < e["plain integral"] < mp.mpf("0.087") and mp.mpf("0.15") < e["ratio"] < mp.mpf("0.18")
+    q = {k: r for k, _, r in e["points"]}
+    assert q[500] < mp.mpf("0.08") and mp.mpf("0.18") < q[10000] < mp.mpf("0.24")

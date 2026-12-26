@@ -16,6 +16,9 @@ he_2p_pwf_cap.channel_rows), with one ³S basis per variant:
                  or <= C if C is larger): steepc2 adds (a, b, c) = (0, 0, 2), (0, 1, 2), (1, 0, 2) per pair at omega 4,
                  steepc3 adds (0, 0, 3) and steepc4 (0, 0, 4)
   steepa2        base plus the steep pairs' functions with the steep electron's power a = 2 (c <= 1, degree <= omega - 1)
+  capR[:C]       (run 95) base plus the steep pairs' functions of total degree omega to omega - 1 + R with a <= 1 and
+                 c <= C (default 1): he_2p_pwf_cap's degree-cap step (RAISE R) in ³S alone; steepc2+cap1:2 is
+                 chan_for_cap's ³S basis at RAISE 1, CMAX 2 (as a multiset), the cap step on the c = 2 basis
 
 Variants combine with '+', for example extra1+set:3/10,2@7. The 2³S pole of the ³S channel is deflated as in
 he_2p_pwf.rows (he_2p_pk_approx.Channels on the variant's basis, which he_2p_channels.chan_for returns while the
@@ -28,6 +31,8 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_s.py rows LADDER OMEG
       python helium/checks/w3c/he_2p_pwf_s.py otherstep [LADDER]      (records built with the word others=3/5,2,5/2)
       python helium/checks/w3c/he_2p_pwf_s.py steps [LADDER]          (default r2xa; reads the stored records)
       python helium/checks/w3c/he_2p_pwf_s.py sizes LADDER OMEGA VARIANT [VARIANT ...]
+      python helium/checks/w3c/he_2p_pwf_s.py pair LADDER A B [A B ...]    (run 95: variant A against variant B, both
+                                                                            stored; Delta I1 too where both are dense)
 """
 import json
 import os
@@ -70,6 +75,9 @@ def parse(variant):
             adds.append(("set", (_pair(body), int(deg) if deg else None)))
         elif part == "steepa2":
             adds.append((part, None))
+        elif part.startswith("cap") and part[3:].partition(":")[0].isdigit():     # run 95: capR or capR:C
+            r, _, c = part[3:].partition(":")
+            adds.append(("cap", (int(r), int(c) if c else 1)))
         elif part.startswith("steepc") and part[6:].isdigit() and int(part[6:]) >= 2:
             adds.append(("steepc", int(part[6:])))
         else:
@@ -92,6 +100,12 @@ def s_basis(p_omega, sets, extra, steep, others, adds):
                 for o in others:
                     basis += [f for f in C.channel_basis("S", max(p_omega - 1, arg), [(kap, o)])
                               if f.a <= 1 and f.c == arg]
+        elif kind == "cap":         # run 95: the steep pairs' functions of degree omega to omega - 1 + R, a <= 1, c <= C
+            raise_, cmax = arg
+            for kap in steep:
+                for o in others:
+                    basis += [f for f in C.channel_basis("S", p_omega - 1 + raise_, [(kap, o)])
+                              if f.a <= 1 and f.c <= cmax and f.a + f.b + f.c > p_omega - 1]
         else:                       # steepa2: the steep pairs' functions with the steep electron's power a = 2, c <= 1
             for kap in steep:
                 for o in others:
@@ -358,6 +372,43 @@ def print_other_step(ladder="r2xa"):
               flush=True)
 
 
+def pairs(ladder, wanted, omega=4, kmax=10000):
+    """Run 95: for each (A, B) of stored variants (others 3/5, 2): A against B as k dT at the stored nodes and the
+    limit's step (_diff), and, where both are stored on the dense nodes too, Delta I1 over [0, kmax] by the trapezoid
+    of k dT (as `integrals`)."""
+    import he_2p_lnk_refit as lr
+    mp.mp.dps = 30
+    allr = json.load(open(OUT))
+    out = {}
+    for a, b in wanted:
+        ra, rb = allr[key_of(omega, ladder, a)], allr[key_of(omega, ladder, b)]
+        assert ra["E2"] == rb["E2"] and ra["<Q>"] == rb["<Q>"] and ra["dpsi"] == rb["dpsi"], (a, b)
+        d = _diff(ra, rb)
+        da, db = allr.get(key_of(omega, ladder, a, True)), allr.get(key_of(omega, ladder, b, True))
+        if da is not None and db is not None:
+            kb = {e["k"]: e["S"] for e in db["rows"]}
+            d["I1"] = {}
+            for p in ("B", "Q"):
+                pts = [(mp.mpf(e["k"]), mp.mpf(e["k"]) * (mp.mpf(e["S"][p]) - mp.mpf(kb[e["k"]][p])))
+                       for e in da["rows"] if e["k"] in kb]
+                d["I1"][p] = lr.trapezoid([(k, y) for k, y in pts if k <= kmax])
+        out[(a, b)] = d
+    return out
+
+
+def print_pairs(ladder, wanted):
+    v = pairs(ladder, wanted)
+    print(f"W3c run 95: P_pwf of 2³P, the ³S channel alone at omega 4 on {ladder}: chosen pairs of stored bases, A "
+          "against B (NOTES.md section 111). k dT = k (T_A - T_B) at the stored nodes, the limit's step, and Delta I1 "
+          "below 1e4 where both are dense. Estimates on finite bases.", flush=True)
+    for (a, b), st in v.items():
+        print(f"  {a} against {b} (+{st['added']} functions): limit's step B {mp.nstr(st['limit']['B'], 5)}, Q "
+              f"{mp.nstr(st['limit']['Q'], 5)}; k dT: " + "; ".join(
+                  f"k {k}: B {mp.nstr(x['B'], 4)}, Q {mp.nstr(x['Q'], 4)}" for k, x in st["rows"].items() if k != "0")
+              + (f"; Delta I1 below 1e4: B {mp.nstr(st['I1']['B'], 5)}, Q {mp.nstr(st['I1']['Q'], 5)}"
+                 if "I1" in st else ""), flush=True)
+
+
 def main(argv):
     if argv and argv[0] == "rows":
         words = argv[4:]
@@ -365,6 +416,9 @@ def main(argv):
         others = next((tuple(w[7:].split(",")) for w in words if w.startswith("others=")), ("3/5", "2"))
         variants = [w for w in words if w != "dense" and not w.startswith("others=")]
         rows(int(argv[2]), argv[1], int(argv[3]), variants, dense=dense, others=others)
+        return
+    if argv and argv[0] == "pair":
+        print_pairs(argv[1], list(zip(argv[2::2], argv[3::2])))
         return
     if argv and argv[0] == "otherstep":
         print_other_step(argv[1] if len(argv) > 1 else "r2xa")

@@ -149,3 +149,30 @@ def test_partner_five_halves_on_the_c2_basis():
     assert mp.mpf("-7.1e-6") < b["B"] < mp.mpf("-6.7e-6") and mp.mpf("-1.22e-5") < b["Q"] < mp.mpf("-1.16e-5")
     for p in ("B", "Q"):
         assert mp.mpf("0.85") < c2[p] / b[p] < mp.mpf("0.97"), p
+
+
+def test_degree_cap_in_s_alone_and_on_the_c2_basis():
+    """Run 95: capR[:C] adds the steep pairs' functions of total degree omega to omega - 1 + R with a <= 1 and c <= C;
+    cap1, steepc2+cap1:2 and both with extra1 are he_2p_pwf_cap.chan_for_cap's ³S bases at RAISE 1 with CMAX 1 and 2
+    (as multisets; 630, 790, 682 and 842 functions). Stored: the cap step in ³S alone (k dT at 1e4) is 1.10 (δψ (B))
+    and 0.99 (Q) of section 109's cap step in all channels, and on the c = 2 basis it keeps 0.90 and 0.97 of its size
+    (Delta I1 below 1e4 by the dense trapezoid: about -0.07 and -0.12), so it is a separate direction too."""
+    import he_2p_pwf_cap as cap
+    for (r, cm), v, n in (((1, 1), "cap1", 0), ((1, 2), "steepc2+cap1:2", 0), ((1, 1), "extra1+cap1", 1),
+                          ((1, 2), "extra1+steepc2+cap1:2", 1)):
+        with cap.Swapped(r, 1, cm):
+            ref = C.chan_for(4, pw.SETS, n, steep=LAD)["S"]
+        assert Counter(ref) == Counter(_s(v)), v
+    assert C.chan_for is hs.ORIGINAL
+    assert [len(_s(v)) for v in ("cap1", "steepc2+cap1:2", "extra1+cap1", "extra1+steepc2+cap1:2")] == [630, 790, 682, 842]
+    assert all(f.a + f.b + f.c == 4 and f.a <= 1 and f.c <= 1 for f in _s("cap1")[502:])
+    mp.mp.dps = 30
+    full = cap.cap_step("r2xa", 1, 1)["cap"][0]
+    s = hs.pairs("r2xa", [("cap1", "base"), ("steepc2+cap1:2", "steepc2")])
+    plain, c2 = s[("cap1", "base")], s[("steepc2+cap1:2", "steepc2")]
+    assert plain["added"] == 128 and c2["added"] == 192
+    for p, lo, hi in (("B", "1.05", "1.15"), ("Q", "0.95", "1.03")):
+        assert mp.mpf(lo) < plain["rows"]["10000"][p] / full[p]["k dT"] < mp.mpf(hi), p
+    for p, lo, hi in (("B", "0.87", "0.92"), ("Q", "0.94", "0.99")):
+        assert mp.mpf(lo) < c2["rows"]["10000"][p] / plain["rows"]["10000"][p] < mp.mpf(hi), p
+    assert mp.mpf("-0.075") < c2["I1"]["B"] < mp.mpf("-0.065") and mp.mpf("-0.125") < c2["I1"]["Q"] < mp.mpf("-0.115")

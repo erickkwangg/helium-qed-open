@@ -5831,3 +5831,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 23:37 UTC — W3c Blind check of W3 (run 95)
+- Did: Run 95 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (689305d), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 91 to 94 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 94.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_L1 integrand has two big parts here, P_pwf and P_ver. Run 94 found that P_pwf's slow convergence in the ³S channel came from one missing kind of basis function near a nucleus (the "c = 2" steep functions).
+  - This run asked two questions. Does P_ver's ³S part need those functions too? And does a second missing kind, steep functions of one degree higher (the "degree cap" of run 93), matter once c = 2 is in? New code swaps a richer basis in for single builds, so the shared basis code stays unchanged.
+- Found:
+  - **P_ver's ³S part moves too,** by +0.150 in the k integral below 10⁴ (run 94's unit). That is 1.8 times one extra power of the old basis, and of the other sign from P_pwf's −1.62, so together the two ³S parts move by about −1.47.
+  - **The degree cap is a separate, real direction.** It sits in ³S and moves P_pwf by about −0.19 there, almost as much on the new basis as on the old.
+  - **With both kinds in, ³S has converged.** One more power on the state's own functions then moves P_pwf's ³S part by 0.07 % to 0.2 % of what it did on the old basis. So the slow steps of runs 87 to 94 were these two missing kinds all along.
+  - On the c = 2 basis P_ver's extra step keeps 17 % of its size, mostly at high photon energy; the degree cap may explain that too (two builds to test it were started; their results go into NOTES.md section 111 if they finish in time).
+  - For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **What it means (a proposal).** Rule HE2P-E1's ³S basis should have both kinds of steep function (790 functions instead of 502) and all three partner exponents. What is left of P_pwf's slow steps is in the two other channels, about 4 % of the old size (an estimate).
+  - Tests: the fast set passed (1 646 passed, 6 skipped, in two shards of 38 and 29 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_ver_c2.py` (3 tests; the one small build is marked `slow`) and the changed `tests/test_w3c_2p_pwf_s.py` (6 tests) pass in full, and so does `tests/test_w3c_2p_pwf_cap.py`.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. I started the fast tests at lower priority, and the builds starved them (17 % and 35 % done after 14 minutes), so I raised them back to normal. My first draft of the new test compared a basis as an ordered list, which the swapped basis is not; its first run caught it.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: P_ver's ³S part with the degree cap too; the partner 5/2 and a second cap step on the new basis; what the ³Pᵉ and ³Dᵉ channels' slow steps chase; P_ver's ³Pᵉ part on the new basis; W3c3's rows from the DGX Spark; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
