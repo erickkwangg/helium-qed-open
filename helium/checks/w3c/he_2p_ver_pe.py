@@ -18,10 +18,13 @@ Run 83 (section 99): rows_one(..., L) builds ³Pᵉ or ³Dᵉ alone (rows_pe is 
 part and merges it into the stored record of the same omega and ladder; ladder "r2xlo" is r2x plus halfx's half-steps 15
 to 480 only.
 
+Run 84 (section 100): ladder "r2xq" is r2xa plus 12, 18, 25, 35, 50 and 70, a second density step at the ladder's bottom.
+
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py rows [OMEGA [LADDER [WORKERS]]]   (default 4 halfx 3)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe.py drows [OMEGA [LADDER [WORKERS]]]  (³Dᵉ; 4 halfx 3)
       python helium/checks/w3c/he_2p_ver_pe.py compare [OMEGA [LADDER [BASE]]]                  (default 4 halfx r2x)
       python helium/checks/w3c/he_2p_ver_pe.py band [OMEGA [PART [FULL [BASE [L]]]]]    (default 4 r2xlo halfx r2x Pe)
+      python helium/checks/w3c/he_2p_ver_pe.py second [OMEGA [FINE [MID [BASE [L]]]]]  (default 4 r2xq r2xa r2x Pe)
 """
 import json
 import os
@@ -46,7 +49,11 @@ LADDERS = {"halfx": ("10", "15", "20", "30", "40", "60", "80", "120", "160", "24
            "r2xa": ("10", "15", "20", "30", "40", "60", "80", "160", "320", "640", "1280", "2560", "5120", "10240", "20480",
                     "40960"),
            "r2xb": ("10", "20", "40", "80", "120", "160", "240", "320", "480", "640", "1280", "2560", "5120", "10240",
-                    "20480", "40960")}
+                    "20480", "40960"),
+           # run 84: a second density step at the bottom, r2xa plus 12, 18, 25, 35, 50 and 70 (near the geometric
+           # midpoints of 10, 15, 20, 30, 40, 60, 80: ratios 1.11 to 1.25 up to 80, then r2x's 2)
+           "r2xq": ("10", "12", "15", "18", "20", "25", "30", "35", "40", "50", "60", "70", "80", "160", "320", "640",
+                    "1280", "2560", "5120", "10240", "20480", "40960")}
 
 
 def install():
@@ -165,7 +172,35 @@ def band(omega=4, part="r2xlo", full="halfx", base="r2x", L="Pe", kmax=10000):
     return tab, ia, i_f
 
 
+def second(omega=4, fine="r2xq", mid="r2xa", base="r2x", L="Pe", kmax=10000):
+    """Run 84: a second density step at the ladder's bottom. Per common node k >= 10: d1 = Y_L[mid] - Y_L[base] (the
+    first step, section 99's r2x -> r2xa), d2 = Y_L[fine] - Y_L[mid] (the second) and d2/d1, with each ladder's own c_L
+    (step()); and the trapezoid integrals of both over [0, kmax]."""
+    p1, i1 = step(omega, mid, base, L, kmax)
+    p2, i2 = step(omega, fine, mid, L, kmax)
+    d1 = {k: y for k, y in p1}
+    tab = [(k, d1[k], y, y / d1[k] if d1[k] else None) for k, y in p2 if k in d1 and k >= 10]
+    return tab, i1, i2
+
+
 def main(argv):
+    if argv and argv[0] == "second":
+        om = int(argv[1]) if len(argv) > 1 else 4
+        fine = argv[2] if len(argv) > 2 else "r2xq"
+        mid = argv[3] if len(argv) > 3 else "r2xa"
+        base = argv[4] if len(argv) > 4 else "r2x"
+        L = argv[5] if len(argv) > 5 else "Pe"
+        tab, i1, i2 = second(om, fine, mid, base, L)
+        sizes = {lad: json.load(open(vl.OUT))[f"{om} {lad}"]["sizes"].get(L) for lad in (base, mid, fine)}
+        print(f"W3c run 84: P_ver's {L} part at omega {om}: the first density step {base} -> {mid} at the ladder's bottom "
+              f"and the second, {mid} -> {fine} ({L} sizes {sizes}); Y_L = k [p_L - c_L] with each ladder's own c_L "
+              "(NOTES.md section 100). Estimates.")
+        for k, a, b, q in tab:
+            print(f"  k {mp.nstr(k, 6):>7}: {mid} - {base} {mp.nstr(a, 4):>11}, {fine} - {mid} {mp.nstr(b, 4):>11}, "
+                  f"ratio {mp.nstr(q, 4) if q is not None else '-'}")
+        print(f"  over [0, 1e4] (trapezoid on the nodes): {mid} - {base} {mp.nstr(i1, 4)}, {fine} - {mid} {mp.nstr(i2, 4)}, "
+              f"ratio {mp.nstr(i2 / i1, 4)}")
+        return
     if argv and argv[0] == "rows":
         om = int(argv[1]) if len(argv) > 1 else 4
         lad = argv[2] if len(argv) > 2 else "halfx"

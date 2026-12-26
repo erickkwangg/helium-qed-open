@@ -5593,3 +5593,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 14:19 UTC — W3c Blind check of W3 (run 84)
+- Did: Run 84 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (5a9f4f2), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 81 to 83 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 83's cheap open points.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand has two parts, P_pwf (itself in two pieces, δψ and Q) and P_ver. Run 83 found that P_ver's basis needs extra steep exponents only at the bottom of its ladder (15, 30 and 60). This run asked whether the same holds for P_pwf, whose δψ piece carries a basis "gap" worth about gap × 10⁴ in the k integral. It also tried a second, finer step at the ladder's bottom for P_ver's ³Pᵉ channel.
+- Found:
+  - **P_pwf's gap sits at the ladder's bottom too.** Adding only 15, 30 and 60 cuts the δψ gap from 2.18 × 10⁻⁴ to 9.6 × 10⁻⁵, 97.5 % of what the fully doubled ladder (`half`) does. The δψ rows follow: 98.5 % to 99 % of the change at every photon energy from k = 10 to 10⁵, and 1.242 of 1.254 in the k integral below 10⁴.
+  - **The Q piece moves too, and its two basis steps overlap.** The same three exponents move the Q piece by 1.46 in the k integral below 10⁴. Run 81 had put the Q piece's error down to the ladder's top (1.08 for a 16-fold higher top). On a ladder with the denser bottom the same top step moves it only 0.19, 5.6 times less. So most of what looked like a top effect was a bottom effect; run 81's reading was wrong on that point. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **A second bottom step for P_ver's ³Pᵉ channel.** At basis size ω 2, adding 12, 18, 25, 35, 50 and 70 moves it by another 18 % of the first step (18.9 against 104.7), so there the bottom is not yet converged. At ω 4, where the first step was 3.26, the second is only 3.2 % of it (0.106), so there the bottom converges fast.
+  - **P_pwf on the finer ladder failed.** Its code's exact (ball) solve at 384 bits finds that basis singular to the precision. Fixing it changes tested code, so it is left for a later run.
+  - **What it means (a proposal).** One ladder with extra exponents only at the bottom (top 4 × 10⁴ or more) can serve all three parts. Its basis uncertainty should come from a second bottom step and a top step measured on the dense bottom, not on the sparse one.
+  - Tests: the fast set passed (1 570 passed, 6 skipped, 49 minutes, without the lead's test files, beside the builds; it started before the new test file existed). The new `tests/test_w3c_2p_pwf_bottom.py` passes in full (7 tests, 0.5 s, in the fast set).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip (commits and the journal's end listed before the helper script). A `pkill -f` whose pattern was a build's command line also killed the shell that ran it; I reran its commands. I first started the finer P_pwf build on the full k grid, which would have run past the time limit, and restarted it for the gaps only (it then failed, as above). A first draft of the notes said the finer ladders explained a fall of the gap that this run did not split; fixed before the commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: W3c3 on the DGX Spark (P_ver's ³Dᵉ part on four ladders); P_pwf on the finer bottom ladder once its solve builds; a top step on the dense-bottom ladder; ³S on r2xa and r2xq; the steep functions' degree at fixed ω; then the gap between Φ's own D₁ and the published one, and rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
