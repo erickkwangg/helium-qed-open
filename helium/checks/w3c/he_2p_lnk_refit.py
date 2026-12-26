@@ -21,6 +21,7 @@ k); nothing is compared with the lead's or a published value. C1 and B1 are appe
 Run:  python3 helium/checks/w3c/he_2p_lnk_refit.py            (run 80's Q rows on r2x and r2)
       python3 helium/checks/w3c/he_2p_lnk_refit.py dpsi       (run 78's delta psi rows at omega 4 to 6)
       python3 helium/checks/w3c/he_2p_lnk_refit.py offset     (rows on two channel ladders: the basis offset)
+      python3 helium/checks/w3c/he_2p_lnk_refit.py onset      (the delta psi offset's onset on five ladders)
 """
 import json
 import os
@@ -191,7 +192,42 @@ def offsets():
     return out
 
 
+def onset_pairs():
+    """The delta psi part (run 69's set, form B) on each channel ladder at omega 4 against `half`: k (T_X - T_half) over
+    the gap difference at each common k, and the integral over [0, 1e4] over (gap difference x 1e4), the ratio a
+    correction of I1 by gap x K would leave (section 97)."""
+    import he_2p_pwf_ps_fit as pf
+    half = pf.load("half_w4_dense")
+    q = json.load(open(ROWS))
+    gp = os.path.join(HERE, "he_2p_pwf_gap_rows.json")
+    g = json.load(open(gp)) if os.path.exists(gp) else {}
+    sets = {"r2": (pf.load("r2_w4_dense"), "B0"), "r2x": (q["Q rows 4 r2x"], "B"), "r4x": (q["Q rows 4 r4x"], "B")}
+    for name in ("r2xx", "d4"):
+        if f"4 {name}" in g:
+            sets[name] = (g[f"4 {name}"], "B")
+    hb = {"limit": {"B": half["limit"]["B0"]}, "A1 direct": {"B": half["A1 direct"]["B0"]},
+          "rows": [{"k": e["k"], "B": e["B0"]} for e in half["rows"]]}
+    out = {}
+    for name, (r, key) in sets.items():
+        ra = {"limit": {"B": r["limit"][key]}, "A1 direct": {"B": r["A1 direct"][key]},
+              "rows": [{"k": e["k"], "B": e[key]} for e in r["rows"]]}
+        v = offset_pair(ra, hb, "B")
+        v["nodes"] = len([k for k, _ in v["points"] if k <= 10000])
+        out[name] = v
+    return out
+
+
 def main(argv):
+    if argv and argv[0] == "onset":
+        print("W3c run 81: the delta psi part's rows on each channel ladder against `half` at omega 4: k (T_X - T_half) "
+              "over the gap difference, and the integral over [0, 1e4] over (gap difference x 1e4) (NOTES.md section 97). "
+              "Estimates.", flush=True)
+        for name, v in onset_pairs().items():
+            g = v["gap difference"]
+            print(f"  {name}: gap difference {mp.nstr(g, 5)}; integral / (gap difference x 1e4) "
+                  f"{mp.nstr(v['integral'] / (g * 10000), 4)} ({v['nodes']} nodes to 1e4); ratio at k = "
+                  + ", ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y / g, 4)}" for k, y in v["points"] if k > 0), flush=True)
+        return
     if argv and argv[0] == "offset":
         print("W3c run 81: the rows of P_pwf's parts on two channel ladders at omega 4: k (T_a - T_b), over the bases' gap "
               "difference, and its integral over [0, 1e4] (NOTES.md section 97). Estimates.", flush=True)

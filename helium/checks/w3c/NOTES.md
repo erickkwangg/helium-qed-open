@@ -10446,7 +10446,7 @@ routes to one exact quantity. Nothing here is compared with the lead's or a publ
 Code `he_2p_lnk_refit.py` (new; output `he_2p_lnk_refit_output.txt`), `he_2p_ver_lnk.py` (new; rows
 `he_2p_ver_lnk_rows.json`, outputs `he_2p_ver_lnk_output.txt` and `he_2p_ver_lnk_fit_output.txt`), `he_2p_pwf_gap.py`
 (new; rows `he_2p_pwf_gap_rows.json`, output `he_2p_pwf_gap_output.txt`); `he_2p_verk.channel_data` takes a `channels`
-option (default unchanged); test `tests/test_w3c_2p_lnk_refit.py` (8 tests, 1 s, in the fast set). Section 96's open
+option (default unchanged); test `tests/test_w3c_2p_lnk_refit.py` (9 tests, 1 s, in the fast set). Section 96's open
 points. Every number is an estimate on finite bases (fits of rows on windows of k, or differences of rows between
 bases); the integrals over k here are of differences between bases, not of rows for a value. Nothing is compared with
 the lead's or a published value.
@@ -10518,10 +10518,17 @@ the lead's or a published value.
      a √k-growing error set by the ladder's top. Choose the channel ladders by both (density first; a top of 4 × 10⁴ or more leaves the Q part about 0.05),
      at the largest ω that fits (DGX Spark), measure u_ladder by one density step and one top step, and carry gap × K
      for the δψ part as a guard (run 70 proposed carrying the gap itself).
-  3. A correction of the δψ part's rows by their own gap for k ≥ 10² would leave the onset's share. From the ratios
-     above that is about 0.3 × gap × 10³, about 0.07 in I1 on r2 at ω 4. A proposal to test on a second basis, not yet
-     a rule.
+  3. A correction of I1 by the δψ part's own gap × K would leave about 10 % of it (0.2 in I1 on r2 at ω 4, 0.09 on
+     `half`), from the spread over five ladders (next bullet). A proposal, not yet a rule. What was wrong in this item's
+     first version (pushed in 7c43edf): it put the residual at about 0.07, from one pair of ladders' onset alone.
   4. P_ver's ³Pᵉ part beyond 10⁴ and its ³Dᵉ part on a dense steep ladder are still open (³Dᵉ needs the DGX Spark or a
      faster build).
+- **After the first push: the onset across five ladders** (`onset`; δψ (B) at ω 4 on each ladder against `half`). The
+  integral of k(T_X − T_half) over [0, 10⁴], over (gap difference × 10⁴), is 1.004 (r2), 1.100 (r2x), 1.103 (r2xx),
+  1.033 (r4x) and 0.904 (d4, on its six sparse nodes only). So gap × K holds to about 10 % whatever the ladder. The
+  onset depends on the density: the ratio-2 ladders reach 0.71 to 0.78 of the gap difference at k = 10 and 1.36 to
+  1.50 at 10², the ratio-4 ones 0.06 to 0.15 at 10 and 0.31 to 0.53 at 10², and all are at 0.97 to 1.07 by 10⁴. The
+  top's own share of the gap (1.1 × 10⁻⁵ from r2 to r2x) shows on the grid at only about 5 % (the 'B r2 − r2x' line of
+  `offset`), so the gap to correct by is that of a ladder whose top is high enough (r2x and r2xx agree to 0.2 %).
 - Cost: P_ver's ³S and ³Pᵉ build on r2x at ω 4, 174 s and 610 s on two workers; the d4 rows 252 s and the r2xx rows
   691 s on two workers (beside the test shards); the fits 1 s.

@@ -110,3 +110,15 @@ def test_q_top_step():
             assert mp.mpf("21") < y / bk[k] < mp.mpf("23")
     g = pg.gaps(json.load(open(pg.OUT))["4 r2xx"])
     assert abs(g["B"] / mp.mpf("2.0616e-4") - 1) < mp.mpf("0.005")
+
+
+def test_onset_five_ladders():
+    """After the first push: the delta psi part's rows on five channel ladders against `half` at omega 4 integrate over
+    [0, 10^4] to their gap difference times 10^4 within 11 % (0.90 to 1.10), and reach 0.97 to 1.07 of it at k = 10^4."""
+    out = rf.onset_pairs()
+    assert set(out) == {"r2", "r2x", "r4x", "r2xx", "d4"}
+    for name, v in out.items():
+        g = v["gap difference"]
+        assert mp.mpf("0.89") < v["integral"] / (g * 10000) < mp.mpf("1.11"), name
+        y = dict(v["points"])[mp.mpf(10000)]
+        assert mp.mpf("0.96") < y / g < mp.mpf("1.08"), name
