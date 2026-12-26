@@ -38,17 +38,48 @@ W3c run 81: P_pwf's parts of 2³P on channel ladder r2xql = ('5/4', '5/2', '5', 
   k  100000: T_d (B) -0.00016082679873556  T_d (A) -0.00016081366915917  T_Q -0.00015604988023335   k P_pwf (B) -31.687667896891
 rows omega 4, channel ladder r2xql {'S': 718, 'Pe': 657, 'De': 1918}, delta psi N 238: k0 0.042065728932044815676; residues {'B': '0.03344444288352736', 'A': '0.03323158897077886', 'Q': '0.003436132056918889'}; basis limits lim k T {'B': '-16.09393298334221', 'A': '-16.09261513011055', 'Q': '-15.88024548311222'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 38, 'channels': 311, 'q': 83, 'sources': 310, 'rows': 1228}
 gap lim k T - A1 direct on r2xql, omega 4: B 8.351e-5, A 8.321e-5, Q 0.00054474
---- run 87: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py r2xa 4 2 gap approx extra1 (started 16:27 UTC)
+--- run 87: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py r2xa 4 2 gap approx extra1 (started 16:27 UTC; its record was later replaced by the dense build below, same basis)
 W3c run 81: P_pwf's parts of 2³P on channel ladder r2xa = ('10', '15', '20', '30', '40', '60', '80', '160', '320', '640', '1280', '2560', '5120', '10240', '20480', '40960') at omega 4, delta psi on run 69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). Estimates. Run 87: 1 more powers on Phi's own exponent sets in every channel.
   k       0: T_d (B)   -1.3313182409484  T_d (A)   -1.3621150749187  T_Q   -1.0341717322351   k P_pwf (B) 0.0
   k   10000: T_d (B) -0.0016011185543802  T_d (A) -0.0016009901134357  T_Q -0.0015044673604986   k P_pwf (B) -31.055859148787
 rows omega 4, channel ladder r2xa {'S': 554, 'Pe': 474, 'De': 1342}, delta psi N 238: k0 0.042065729030416355845; residues {'B': '0.03344444305440262', 'A': '0.03323158915024625', 'Q': '0.003436132706957264'}; basis limits lim k T {'B': '-16.09396499652103', 'A': '-16.09264728854822', 'Q': '-15.87950517719514'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 45, 'channels': 153, 'q': 34, 'sources': 84, 'rows': 64}
 gap lim k T - A1 direct on r2xa, omega 4: B 5.1496e-5, A 5.1052e-5, Q 0.001285
+--- run 87: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py r2xa 4 2 dense approx extra1 (started 16:35 UTC)
+W3c run 81: P_pwf's parts of 2³P on channel ladder r2xa = ('10', '15', '20', '30', '40', '60', '80', '160', '320', '640', '1280', '2560', '5120', '10240', '20480', '40960') at omega 4, delta psi on run 69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). Estimates. Run 87: 1 more powers on Phi's own exponent sets in every channel.
+  k       0: T_d (B)   -1.3313182409484  T_d (A)   -1.3621150749187  T_Q   -1.0341717322351   k P_pwf (B) 0.0
+  k       1: T_d (B)   -1.7532036153258  T_d (A)   -1.7556345565973  T_Q  -0.90555587193696   k P_pwf (B) -2.6587594872627   (a) {'B': '4.67e-94', 'A': '4.67e-94', 'Q': '5.29e-95'}
+  k      10: T_d (B)  -0.75472255679464  T_d (A)   -0.7548228768417  T_Q  -0.45187691717622   k P_pwf (B) -12.065994739709
+  k     100: T_d (B)  -0.13414090253325  T_d (A)  -0.13413581608198  T_Q -0.099331452982743   k P_pwf (B) -23.3472355516
+  k     200: T_d (B) -0.071920088674429  T_d (A) -0.071916214205194  T_Q -0.056335659646387   k P_pwf (B) -25.651149664163
+  k     300: T_d (B) -0.049334456393583  T_d (A) -0.049331474369467  T_Q -0.039804131273662   k P_pwf (B) -26.741576300174
+  k     500: T_d (B) -0.030394070855331  T_d (A) -0.030392044148246  T_Q -0.025358204951697   k P_pwf (B) -27.876137903514
+  k    1000: T_d (B) -0.015560516773933  T_d (A) -0.015559388795781  T_Q -0.013494751702991   k P_pwf (B) -29.055268476924
+  k    2000: T_d (B) -0.0078917877177026  T_d (A) -0.0078911864618155  T_Q -0.0070617515694985   k P_pwf (B) -29.907078574402
+  k    3000: T_d (B) -0.0052899266966165  T_d (A) -0.0052895158305785  T_Q -0.0048059778206355   k P_pwf (B) -30.287713551756
+  k    5000: T_d (B) -0.0031892636476936  T_d (A) -0.0031890116144928  T_Q -0.0029448390369343   k P_pwf (B) -30.67051342314
+  k   10000: T_d (B) -0.0016011185543802  T_d (A) -0.0016009901134357  T_Q -0.0015044673604986   k P_pwf (B) -31.055859148787
+  k   20000: T_d (B) -0.00080240449459934  T_d (A) -0.00080233955762761  T_Q -0.00076397502083506   k P_pwf (B) -31.327590308688
+  k   30000: T_d (B) -0.00053538778375806  T_d (A) -0.00053534431223699  T_Q -0.00051286413626472   k P_pwf (B) -31.447557600683
+  k   50000: T_d (B) -0.00032146492598068  T_d (A) -0.00032143874854017  T_Q -0.0003098850604184   k P_pwf (B) -31.567499319954
+  k  100000: T_d (B) -0.00016082711898543  T_d (A) -0.0001608139908619  T_Q -0.00015605013063879   k P_pwf (B) -31.687724962422
+rows omega 4, channel ladder r2xa {'S': 554, 'Pe': 474, 'De': 1342}, delta psi N 238: k0 0.042065729030416355845; residues {'B': '0.03344444305440262', 'A': '0.03323158915024625', 'Q': '0.003436132706957264'}; basis limits lim k T {'B': '-16.09396499652103', 'A': '-16.09264728854822', 'Q': '-15.87950517719514'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 38, 'channels': 116, 'q': 33, 'sources': 81, 'rows': 370}
+gap lim k T - A1 direct on r2xa, omega 4: B 5.1496e-5, A 5.1052e-5, Q 0.001285
+--- run 87: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_gap.py r2xa 4 1 gap approx extra2 (started 16:35 UTC)
+W3c run 81: P_pwf's parts of 2³P on channel ladder r2xa = ('10', '15', '20', '30', '40', '60', '80', '160', '320', '640', '1280', '2560', '5120', '10240', '20480', '40960') at omega 4, delta psi on run 69's set (he_2p_dpsi.LADDERS['r4'] steep functions); the basis gap lim k T - A1 direct (NOTES.md section 97). Estimates. Run 87: 2 more powers on Phi's own exponent sets in every channel.
+  k       0: T_d (B)   -1.3313179919666  T_d (A)   -1.3621148227539  T_Q   -1.0341717123159   k P_pwf (B) 0.0
+  k   10000: T_d (B) -0.0016011205885098  T_d (A) -0.0016009921314429  T_Q -0.0015044693687453   k P_pwf (B) -31.055899572551
+rows omega 4, channel ladder r2xa {'S': 619, 'Pe': 518, 'De': 1438}, delta psi N 238: k0 0.042065729040966872615; residues {'B': '0.03344444309261140', 'A': '0.03323158918370005', 'Q': '0.003436132732031884'}; basis limits lim k T {'B': '-16.09398538325751', 'A': '-16.09266751324063', 'Q': '-15.87998765415711'}; <Q> -0.99992262315813635007, T_Q(0) closed -1.0343269201101008107; A1's parts on Phi directly {'P2': '4.137326448194273', 'Q': '-15.88079022581804', '<Q>': '-0.9999226231581364', 'B': '-16.09401649291153', 'A': '-16.09269834019798'}; seconds {'dpsi': 44, 'channels': 139, 'q': 38, 'sources': 90, 'rows': 72}
+gap lim k T - A1 direct on r2xa, omega 4: B 3.111e-5, A 3.0827e-5, Q 0.00080257
 --- run 87: python helium/checks/w3c/he_2p_pwf_gap.py low
-W3c run 87: r2xa with one more power on Phi's own exponent sets in every channel (extra1; channels {'S': 502, 'Pe': 441, 'De': 1270} -> {'S': 554, 'Pe': 474, 'De': 1342}), same Phi and delta psi:
-  gap B: 9.19072e-5 -> 5.14964e-5 (ratio 0.5603); k dT at k = 0.0: 0.0, 10000.0: -4.046e-5
-  gap A: 9.11915e-5 -> 5.10516e-5 (ratio 0.5598); k dT at k = 0.0: 0.0, 10000.0: -4.019e-5
-  gap Q: 0.00251599 -> 0.00128505 (ratio 0.5108); k dT at k = 0.0: 0.0, 10000.0: -3.531e-5
+W3c run 87: r2xa with 1 more power(s) on Phi's own exponent sets in every channel (extra1; channels {'S': 502, 'Pe': 441, 'De': 1270} -> {'S': 554, 'Pe': 474, 'De': 1342}), same Phi and delta psi:
+  gap B: 9.19072e-5 -> 5.14964e-5 (ratio 0.5603); int_0^1e4 k dT dk -0.40075; k dT at k = 0.0: 0.0, 1.0: 9.342e-7, 10.0: -5.781e-6, 100.0: -3.222e-5, 200.0: -3.696e-5, 300.0: -3.851e-5, 500.0: -3.96e-5, 1000.0: -4.023e-5, 2000.0: -4.043e-5, 3000.0: -4.046e-5, 5000.0: -4.047e-5, 10000.0: -4.046e-5, 20000.0: -4.044e-5, 30000.0: -4.043e-5, 50000.0: -4.042e-5, 100000.0: -4.041e-5
+  gap A: 9.11915e-5 -> 5.10516e-5 (ratio 0.5598); int_0^1e4 k dT dk -0.39813; k dT at k = 0.0: 0.0, 1.0: 9.204e-7, 10.0: -5.775e-6, 100.0: -3.206e-5, 200.0: -3.676e-5, 300.0: -3.828e-5, 500.0: -3.936e-5, 1000.0: -3.997e-5, 2000.0: -4.016e-5, 3000.0: -4.019e-5, 5000.0: -4.02e-5, 10000.0: -4.019e-5, 20000.0: -4.017e-5, 30000.0: -4.016e-5, 50000.0: -4.015e-5, 100000.0: -4.014e-5
+  gap Q: 0.00251599 -> 0.00128505 (ratio 0.5108); int_0^1e4 k dT dk -0.34905; k dT at k = 0.0: 0.0, 1.0: 1.068e-7, 10.0: -4.758e-6, 100.0: -2.991e-5, 200.0: -3.372e-5, 300.0: -3.467e-5, 500.0: -3.511e-5, 1000.0: -3.514e-5, 2000.0: -3.506e-5, 3000.0: -3.505e-5, 5000.0: -3.51e-5, 10000.0: -3.531e-5, 20000.0: -3.57e-5, 30000.0: -3.6e-5, 50000.0: -3.646e-5, 100000.0: -3.732e-5
+W3c run 87: r2xa with 2 more power(s) on Phi's own exponent sets in every channel (extra2; channels {'S': 502, 'Pe': 441, 'De': 1270} -> {'S': 619, 'Pe': 518, 'De': 1438}), same Phi and delta psi:
+  gap B: 9.19072e-5 -> 3.11097e-5 (ratio 0.3385); k dT at k = 0.0: 0.0, 10000.0: -6.08e-5
+  gap A: 9.11915e-5 -> 3.0827e-5 (ratio 0.338); k dT at k = 0.0: 0.0, 10000.0: -6.037e-5
+  gap Q: 0.00251599 -> 0.000802572 (ratio 0.319); k dT at k = 0.0: 0.0, 10000.0: -5.539e-5
+  r2xa: gap ratio extra2/extra1 B 0.6041, A 0.6038, Q 0.6245
 W3c run 87: steps below the ladders' bottom 10 for P_pwf of 2³P at omega 4: r2xq -> r2xq5 (plus 5) and r2xq -> r2xql (plus 5/4, 5/2, 5), beside the second bottom step r2xa -> r2xq (run 85), by part; built with he_2p_pk_approx.Channels (NOTES.md section 103). Estimates on finite bases.
   gap on r2xa   {'S': 502, 'Pe': 441, 'De': 1270}: B 9.19072e-5, A 9.11915e-5, Q 0.00251599; check (a) [{'B': '3.46e-71', 'A': '3.47e-71', 'Q': '7.01e-71'}]
   gap on r2xq   {'S': 646, 'Pe': 585, 'De': 1702}: B 8.62457e-5, A 8.5751e-5, Q 0.000600606; check (a) [{'B': '2.37e-83', 'A': '5.71e-83', 'Q': '1.25e-84'}]

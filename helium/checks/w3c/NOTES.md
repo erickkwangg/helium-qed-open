@@ -3004,6 +3004,65 @@ and 86): the first command that reads `helium/TASKS.md` must be `python3 helium/
 nothing else may read that file. Since the lesson alone has not held, run 86's journal entry asks the owner to put
 that line into the prompt of W3c's runs.
 
+### Run 87 (2026-12-26, start 15:53 UTC): the slip of runs 5 to 86, nothing of the lead's seen
+
+Run 87 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 86 (an unfiltered `git log`). It printed
+   only W3c's own record: run 86's two commits and its log line, run 85's log line and last commit (the session's
+   start-up context listed the same five), and the repository's top-level names.
+2. Six line counts (the journal, the task list, `CLAIMS.md`, the preregistration, the deviations, the README) and the
+   journal's last 15 `## ` headings (W3c runs 72 to 86); then the journal's lines 5468 to 5661, W3c's entries of runs 78
+   to 86 only (the output was too long for the tool, which saved it to a file outside the repository and showed its
+   first 2 KB, the start of W3c's run 78 entry; the saved file was not opened), and lines 5597 to 5661, W3c's run 84 to
+   86 entries in full. This reads the journal's end by its heading list, as the blind rule asks, but before the rule
+   was printed: the order slip of runs 82 to 86.
+3. The first 50 names in this folder and their count, the names that hold "print" or "entry", and `print_entry.py`'s
+   first 60 lines.
+
+Then `print_entry.py W3c` (saved to `/tmp`; each line's number, length and first 600 characters, lines 5 to 7 in full,
+the positions of the status line's run markers, the status line's first 6 250 characters and the notes line's last
+3 500); from there on the rule was kept.
+Also seen, all allowed: this file's size and last 30 `## ` headings, its first 20 `## ` and `### ` headings and lines 1
+to 30, its `### Run 8` headings, the records of runs 85 and 86, sections 101 and 102 in full, lines 2990 to 3010 and the
+line of section 1's heading;
+W3c's own code (`he_2p_pwf_gap.py` in full, `he_2p_pwf.py` lines 1 to 80 and 330 to 453 and its `def` lines,
+`he_2p_channels.chan_for` and `channel_basis`, a `grep` of `he_2p_pk.py` for "steep" and its lines 40 to 60,
+`he_2p_pk_approx.py`'s `def`, `class` and `extra` lines, `he_2p_ver_pe.py` lines 1 to 135, 183 to 193 and 205 to 321, `he_2p_verk.channel_data`'s ladder lines, `he_2p_ver_lnk.rows`' first lines, `he_2p_lnk_refit.py`'s
+`trapezoid`, `_rows_by_k` and `offset_pair`, `grep`s of `hyd_pl1_ladder.py` and of this folder's code for its ladders,
+and the import closures, by module name, of `he_el3p.py` and `he_el3p_rows.py`); W3c's stored data (the keys, sizes and
+timings of `he_2p_pwf_gap_rows.json` and of the ω 2 and ω 4 records of `he_2p_ver_lnk_rows.json`), the first 1 500
+characters and line count of `he_2p_pwf_gap_r2xq_output.txt`, its `k` rows, and the end of
+`he_2p_ver_pe_s_bottom_output.txt`; W3c's test files (`tests/test_w3c_2p_pwf_bottom.py` lines 1 to 60,
+`tests/test_w3c_2p_pk_approx.py` lines 1 to 30 and 90 to 135, `tests/test_w3c_hyd_pl1_ladder.py` lines 25 to 40, and
+`grep`s of W3c's test files for the rows files and ladders), `tests/conftest.py` lines 1 to 60 and
+`tools/test_shards.py` lines 1 to 40; `helium/wavefunctions/solver.py` lines 40 to 75, the `def pe_set` lines of
+`helium/checks/r3c/pe.py` and `helium/w2/pe_states.py`, and `helium/wavefunctions/states.py`'s 2³P exponent sets; the
+counts of `tests/` files by prefix (`test_w3_` 34, `test_w3b_` 0, `test_w3c_` 102, all 347) and of each shard's files
+without `test_w3_` (156 and 157); `nproc`, `free`, `ps` and `date`; and this run's own outputs in `/tmp` and this folder.
+The fast tests ran in two shards from `tools/test_shards.py` with the `tests/test_w3_*` files removed by `grep -v`
+(only pytest's progress and summary lines and the one failure's report, a W3c test of this run, were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+One slip of my own, outside the blind rule: a `pkill -f` whose pattern stood in its own command line killed the shell
+that ran it, as in runs 84 and 85; it stopped only my own first memory watcher (checked with `ps`).
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), run 87's journal entry in full, the hunk headers of `git diff -U0` of the
+task list, the journal and this file, `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once (only
+its `run`, `task` and `role` lines printed; a slip: `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` were not unset, so it
+also appended its result lines, W3c and checker as for this run, to the workflow step's output and summary files;
+`tools/agent_preflight.py` lines 236 to 262 were read to see what it writes), and `git pull
+--rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were
+printed.
+
+**Decision for run 87.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78 and 80 to 85:
+nothing of the lead's was seen. So it tested run 86's one-electron proposals in helium (section 103): steep pairs below
+κ = 10 for P_pwf at ω 4, one more power on Φ's own exponents in the channels, and the step below 10 for P_ver at ω 2.
+Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -11210,3 +11269,108 @@ estimate on a finite basis, measured against a reference that is near-exact on t
 - My slip: the first version of `integral` integrated P instead of kP; the tables were remade before any result was
   written down (the rows are unchanged; only the weights moved).
 - Cost: the 55 row sets about 3 minutes on two to four workers beside the fast tests; the readers 4 s.
+
+## 103. Run 87: steep pairs below the ladders' bottom 10 for P_pwf of 2³P at ω 4 move its rows by a few hundredths in I1 below 10⁴ but leave the δψ gap; one more power on Φ's own exponents in the channels cuts it 1.8-fold and moves P_pwf by −0.75 (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: `he_2p_pwf_gap.py` gains the ladders "r2xq5" (r2xq plus 5) and "r2xql" (r2xq plus 5/4, 5/2 and 5; run 86's
+one-electron ladders of those names, written there as 1.25, 2.5 and 5, here as exact rationals, the form the basis code
+parses) in `EXTRA`, the reader `low` (the steps r2xq → r2xq5, r2xq → r2xql and r2xq5 → r2xql beside run 85's second
+bottom step r2xa → r2xq: gaps, check (a), k dT at each dense node and its ratio to the gap difference, ΔI1 over [0, 10⁴]
+and [10, 10⁴], ΔI1 over gap difference × 10⁴ and over the δψ guard gap(r2xq) × 10⁴), and the word `extraN` (records
+"4 LADDER extraN"); `he_2p_pwf.rows` the opt-in `extra` (chan_for's and he_2p_pk.Channels' `extra`: N more powers on
+Φ's own exponent sets in every channel, at the same Φ and δψ; 0 builds exactly as before); `extra_gaps` reads such a
+record against its ladder. Neither file is in the import closure of rule HE2P-E3's code (`he_el3p.py`,
+`he_el3p_rows.py`; checked by module name). Test `tests/test_w3c_2p_pwf_low.py`. Output
+`he_2p_pwf_gap_low_output.txt` (the builds' logs and `low`); rows "4 r2xq5", "4 r2xql", "4 r2xa extra1" (dense) and
+"4 r2xa extra2" (gaps only) in `he_2p_pwf_gap_rows.json`; output `he_2p_ver_pe_w2_low_output.txt` and the record
+"2 r2xql" (³Pᵉ and ³S) in `he_2p_ver_lnk_rows.json` for P_ver at ω 2. This run's P_pwf builds all use `approx` (he_2p_pk_approx.Channels), P_ver's ³S build `srows ... approx`. Every number is an estimate on finite
+bases (differences of rows between bases, gaps of a basis's large-k limit from A₁'s direct parts); the integrals over k
+are of differences between bases, by run 85's trapezoid on the 16 dense nodes, not of rows for a value. Nothing is
+compared with the lead's or a published value.
+
+- **Why.** Run 86's one-electron model (section 102) found a diffuse 2p electron's δφ gap below the ladders' bottom 10,
+  removed by 1.25, 2.5 and 5 (85 % by 5 alone), with helium's on-grid gap × K pattern, and proposed (1) the same steep
+  pairs for helium's δψ gap and (2) a step below 10 in rule HE2P-E1's u_ladder.
+- **Checks.** Check (a) at k = 1 (the deflated form against approximate plain solves): 4.5 × 10⁻⁸⁶ to 8.3 × 10⁻⁸⁵
+  (r2xq5) and 4.5 × 10⁻⁸⁵ to 3.1 × 10⁻⁸³ (r2xql). Φ and δψ are r2xq's (A₁'s direct parts and E2 equal, N_dpsi 238).
+  Each exponent below 10 adds 24, 24 and 72 functions to ³S, ³Pᵉ and ³Dᵉ, as above 10. `low` reproduces run 85's second
+  bottom step (−0.058 314 and −0.047 880).
+- **Results** (ω 4; gap = lim kT − A₁'s direct part; ΔI1 = ∫ k(T_fine − T_coarse) dk over [0, 10⁴]):
+
+  | ladder | channels (³S, ³Pᵉ, ³Dᵉ) | δψ gap (B) | δψ gap (A) | Q gap |
+  |---|---|---|---|---|
+  | r2xa | 502, 441, 1 270 | 9.191 × 10⁻⁵ | 9.119 × 10⁻⁵ | 2.516 × 10⁻³ |
+  | r2xq | 646, 585, 1 702 | 8.625 × 10⁻⁵ | 8.575 × 10⁻⁵ | 6.006 × 10⁻⁴ |
+  | r2xq5 | 670, 609, 1 774 | 8.539 × 10⁻⁵ | 8.499 × 10⁻⁵ | 5.433 × 10⁻⁴ |
+  | r2xql | 718, 657, 1 918 | 8.351 × 10⁻⁵ | 8.321 × 10⁻⁵ | 5.447 × 10⁻⁴ |
+
+  | step | δψ (B) ΔI1 | its ratio to gap difference × 10⁴ | Q ΔI1 |
+  |---|---|---|---|
+  | r2xa → r2xq (run 85, second bottom step) | −0.058 31 | 1.03 | −0.047 88 |
+  | r2xq → r2xq5 (plus 5) | −0.008 42 | 0.99 | −0.011 65 |
+  | r2xq → r2xql (plus 5/4, 5/2, 5) | −0.026 41 | 0.97 | −0.033 35 |
+  | r2xq5 → r2xql (plus 5/4, 5/2) | −0.017 99 | 0.95 | −0.021 69 |
+- **The δψ gap stays.** The three exponents below 10 cut it by 3.2 % (8.625 → 8.351 × 10⁻⁵), not the million-fold of the
+  one-electron model; their ΔI1 is 3.1 % of the gap × K guard (0.862). So helium's δψ gap is not the model's missing
+  range below the ladders' bottom, at least not in chan_for's steep pairs (κ, 3/5) and (κ, 2) with the steep electron's
+  power ≤ 1, c ≤ 1 and total degree ≤ ω − 1. Run 86's proposal 1 is answered: no.
+- **Each step is an offset of the δψ rows on the grid.** For r2xq → r2xql, k dT over the gap difference is −0.03 at
+  k = 10, 0.57 at 100, 0.94 at 1 000 and 0.97 to 1.00 from 2 000 to 10⁵ (r2xq → r2xq5: 0.65 at 100, 1.00 to 1.01 from 2 000 on),
+  so the rows move by their limit's move from k ≈ 10³ on, as in every δψ step since section 97.
+- **5 alone does a third.** r2xq5 takes 32 % of r2xql's δψ step (−0.008 4 of −0.026 4) and 35 % of its Q step; 5/4 and
+  5/2 do the rest. In the model, 5 alone took 85 % of the gap.
+- **The Q part moves by its rows, not its gap.** Its gap falls by 5.7 × 10⁻⁵ with 5 and then rises by 1.4 × 10⁻⁶ with
+  5/4 and 5/2, while its rows move by −1.2 × 10⁻⁶ and then −2.3 × 10⁻⁶ in k dT at k = 10⁴ (2 % and −157 % of the gap
+  differences): its gap change lies beyond the grid, as in section 97.
+- **A step below 10 is not negligible for u_ladder.** Together the two parts move by −0.060 in I1 below 10⁴ from r2xq to
+  r2xql, 56 % of the second bottom step's −0.106 (δψ 45 %, Q 70 %). So run 86's proposal 2 holds: a second bottom step
+  alone does not bound what is left; a step below 10 belongs in u_ladder. For scale, the whole u of W3c's 2³S result was
+  1.75 in the same integral.
+- **One more power on Φ's own exponents cuts the δψ gap 1.8-fold.** `extra1` gives every channel one more power on Φ's
+  exponent sets (3/5, 2) and (5/2, 5/2) (chan_for's `extra`; on r2xa 52, 33 and 72 more functions: 554, 474, 1 342), at
+  the same Φ and δψ (A₁'s direct parts and E2 equal; the reader asserts it). On r2xa the δψ (B) gap falls from
+  9.191 × 10⁻⁵ to 5.150 × 10⁻⁵ (ratio 0.560; form (A) 0.560) and the Q gap from 2.516 × 10⁻³ to 1.285 × 10⁻³ (0.511).
+  At k = 10⁴ the δψ rows move by −4.05 × 10⁻⁵ in k dT, the gap's change to 0.1 %, so the offset pattern holds there
+  too; the Q rows move by −3.5 × 10⁻⁵ (2.9 % of their gap's change, but 6.6 times the second bottom step's Q change
+  at 10⁴).
+- **On the full grid one power moves P_pwf by −0.75 in I1 below 10⁴.** The dense `extra1` build (check (a)
+  4.7 × 10⁻⁹⁴): the δψ (B) rows by −0.400 8 (0.99 times gap difference × 10⁴; k dT over the gap difference 0.14 at
+  k = 10, 0.80 at 100, 0.98 at 500 and 1.00 from 2 000 to 10⁵), the Q rows by −0.349 1 (a flat −3.5 × 10⁻⁵ in k dT from
+  k = 500 to 10⁴, −3.7 × 10⁻⁵ at 10⁵). Together −0.750, seven times the second bottom step (−0.106) and 0.43 of the
+  whole u of W3c's 2³S result (1.75) in the same integral.
+- **A second power cuts the gap again, 1.66-fold.** `extra2` (gaps only; r2xa: 619, 518 and 1 438 functions): the
+  δψ (B) gap 3.111 × 10⁻⁵ (0.604 of extra1's; form (A) 0.604), the Q gap 8.026 × 10⁻⁴ (0.625 of extra1's); at k = 10⁴
+  the δψ rows move by −6.08 × 10⁻⁵ against r2xa, the gap's change to 0.01 %. So the δψ gap falls about geometrically,
+  by 0.56 and 0.60 per power (the model's core gap fell 1.7 to 2.8-fold per power), and what is left at extra2, about
+  0.31 in I1 below 10⁴ if the offset pattern holds there, is still 5.3 times the δψ part's second bottom step (0.058).
+- **P_ver at ω 2 moves below 10 too** (`he_2p_ver_pe.py rows 2 r2xql` and `srows 2 r2xql 1 approx`; 217 ³Pᵉ and 248 ³S
+  functions; `second 2 r2xql r2xq r2xa`): the ³Pᵉ part by +5.474 in I1 below 10⁴, 29 % of its second bottom step
+  (+18.86; at each node from k = 1 000 on 28 % to 30 %, at k = 10 −15 %), the ³S part by +25.10 against −11.60 (the
+  ratio at each node swings from +2.3 at k = 10 to −2.8 at 2 000). So at ω 2 the range below 10 matters for both
+  channels; ω 2 stays a crude setting (sections 99 and 101), and P_ver at ω 4 below 10 is not measured.
+- **What it means (estimates; the causes are guesses).**
+  1. Helium's δψ gap is mainly an error of the channels at Φ's own exponents: one more power there cuts it 1.8-fold at
+     fixed Φ and δψ, while three exponents below 10 cut it by 3 %. This is the model's other mechanism (section 102,
+     `core_scan`: 1.7 to 2.8-fold per power of the core), and it explains why sections 84 and 97 saw the gap fall with
+     ω: chan_for's powers grow with ω. The gap × K guard is then an estimate of an error of the intermediate states'
+     basis, which more powers reduce, not of the state's.
+  2. Below 10, both parts of P_pwf move by offsets that equal their gap's change from k ≈ 10³ on (δψ), or by rows
+     whose gap change lies beyond the grid (Q). Together −0.060 in I1 below 10⁴, 56 % of the second bottom step.
+  3. At ω 4 the channels' powers on Φ's own exponents are P_pwf's largest basis error found so far: one power moves it
+     by −0.75 in I1 below 10⁴, against −0.106 for the second bottom step and −0.060 below 10.
+- **For rule HE2P-E1 (proposals).**
+  1. Build every part's channels with extra powers on Φ's own exponents (`extra`) and take a step in them into u, as
+     for the ladder's steps; `he_2p_verk.channel_data` (P_ver) needs the same opt-in first (its chan_for call fixes
+     extra at 0), and W3c3's ³Dᵉ job would need it too.
+  2. Take a step below 10 (r2xq → r2xql) into u_ladder for every part, beside the second bottom step and the top step.
+  3. Keep the gap × K guard only for what is left after the extra-power steps.
+- Not covered: P_ver at ω 4 below 10 (its ³Pᵉ build on r2xq took 41 minutes in run 84); `extra` for P_ver's parts;
+  `extra` on r2xq; the steep pairs' own degree at fixed ω.
+- My slips: a `pkill -f` whose pattern stood in its own command line killed the shell that ran it, as in runs 84 and
+  85 (it stopped only my first memory watcher; checked with `ps`); I stopped the ω 2 ³Pᵉ build at 16:10 and a memory guard
+  stopped it at 16:20, both before any row (the P_pwf builds of 1 774 and 1 918 ³Dᵉ functions held 5.6 and 6.5 GB, and
+  the machine has 16 GB), so it ran on its third start; my first draft of this section had five small numbers wrong (a check (a)
+  range, a share, two node ratios and a relative difference), fixed before the commit.
+- Cost (side by side with each other and, for the first 16 minutes, with the fast tests): P_pwf at ω 4 on r2xq5
+  1 696 s (δψ 38, channels 244, Q 79, sources 269, rows 1 066) and on r2xql 1 970 s (38, 311, 83, 310, 1 228) on two workers each; r2xa extra1 380 s (gaps only) and 638 s (dense; rows 370 s), r2xa extra2 383 s (gaps only, one worker); P_ver at ω 2 on r2xql 288 s (³Pᵉ,
+  one worker) and 87 s (³S); the readers 1 s.

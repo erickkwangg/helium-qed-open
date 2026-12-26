@@ -94,7 +94,9 @@ def test_low_steps_leave_the_delta_psi_gap():
 def test_extra_power_cuts_the_delta_psi_gap():
     """Run 87: one more power on Phi's own exponent sets in every channel (r2xa extra1: 554, 474 and 1 342 functions),
     at the same Phi and delta psi, cuts the delta psi (B) gap from 9.1907e-5 to 5.1496e-5 (ratio 0.560) and the Q gap
-    from 2.516e-3 to 1.285e-3; at k = 1e4 the delta psi rows move by the gap's change (k dT -4.046e-5)."""
+    from 2.516e-3 to 1.285e-3; at k = 1e4 the delta psi rows move by the gap's change (k dT -4.046e-5). On the dense
+    grid the delta psi rows move by -0.40075 in I1 over [0, 1e4] (0.99 x gap difference x 1e4) and the Q rows by
+    -0.34905; check (a) to 1e-80 (measured 4.7e-94)."""
     v = pg.extra_gaps()["r2xa"]
     mp.mp.dps = 30
     assert v["channels"][1] == {"S": 554, "Pe": 474, "De": 1342}
@@ -104,8 +106,11 @@ def test_extra_power_cuts_the_delta_psi_gap():
     (y,) = [y for k, y in v["rows"]["B"] if k == 10000]
     gd = v["gaps"][1]["B"] - v["gaps"][0]["B"]
     assert abs(y / gd - 1) < 0.01, (y, gd)
+    assert abs(v["integral"]["B"] + mp.mpf("0.40075")) < 1e-4 and abs(v["integral"]["Q"] + mp.mpf("0.34905")) < 1e-4
     r = _rec("r2xa extra1")
-    assert r["extra"] == 1 and r["approx"] is True and tuple(e["k"] for e in r["rows"]) == pg.KS_GAP
+    assert r["extra"] == 1 and r["approx"] is True and tuple(e["k"] for e in r["rows"]) == pg.KS_DENSE
+    (chk,) = [e["(a)"] for e in r["rows"] if "(a)" in e]
+    assert all(abs(float(x)) < 1e-80 for x in chk.values()), chk
 
 
 def test_ver_w2_step_below_ten():
@@ -118,3 +123,19 @@ def test_ver_w2_step_below_ten():
     assert abs(i1 - mp.mpf("18.86")) < 0.01 and abs(i2 - mp.mpf("5.474")) < 0.001
     _, s1, s2 = pe.second(2, "r2xql", "r2xq", "r2xa", "S")
     assert abs(s1 + mp.mpf("11.60")) < 0.01 and abs(s2 - mp.mpf("25.10")) < 0.01
+
+
+def test_second_extra_power():
+    """Run 87: two more powers (r2xa extra2: 619, 518 and 1 438 functions), same Phi and delta psi: the delta psi (B)
+    gap 3.1110e-5 (0.604 of extra1's, so about geometric: 0.560, then 0.604 per power), the Q gap 8.026e-4 (0.625); at
+    k = 1e4 the delta psi rows move by the gap's change against r2xa (k dT -6.08e-5)."""
+    v1, v2 = pg.extra_gaps(extra=1)["r2xa"], pg.extra_gaps(extra=2)["r2xa"]
+    mp.mp.dps = 30
+    assert v2["channels"][1] == {"S": 619, "Pe": 518, "De": 1438}
+    assert abs(v2["gaps"][1]["B"] - mp.mpf("3.11097e-5")) < 1e-9
+    assert abs(v2["gaps"][1]["Q"] - mp.mpf("8.02572e-4")) < 1e-8
+    assert 0.59 < v2["gaps"][1]["B"] / v1["gaps"][1]["B"] < 0.62
+    (y,) = [y for k, y in v2["rows"]["B"] if k == 10000]
+    assert abs(y / (v2["gaps"][1]["B"] - v2["gaps"][0]["B"]) - 1) < 0.01
+    r = _rec("r2xa extra2")
+    assert r["extra"] == 2 and r["approx"] is True and tuple(e["k"] for e in r["rows"]) == pg.KS_GAP

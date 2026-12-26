@@ -5659,3 +5659,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-26 16:47 UTC — W3c Blind check of W3 (run 87)
+- Did: Run 87 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (cfe3dcc), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and the journal's end (by its heading list) before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 78 to 86 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Tested run 86's proposals in helium.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Part of its integrand, P_pwf (two pieces, δψ and Q), has a small basis "gap" in its δψ piece. It is worth about 0.86 in the k integral below 10⁴, so far kept as a guard. Run 86's one-electron model put such a gap below the steep functions' lowest exponent (10) and removed it with exponents 1.25, 2.5 and 5.
+  - This run added those exponents to helium's ladder at basis size ω 4 (new ladders r2xq5 and r2xql). It also gave the intermediate states one more power on the 2³P state's own exponents (new opt-in `extra`), with the state unchanged. And it took the step below 10 for the other part, P_ver, at the cheap size ω 2.
+- Found:
+  - **Exponents below 10 do not remove helium's gap.** They cut it by 3 % (8.6 to 8.4 × 10⁻⁵), not a million-fold as in the model. So the model's first cause is not helium's.
+  - **They still move P_pwf.** −0.026 (δψ) and −0.033 (Q) in the k integral below 10⁴, together 56 % of the previous step at the bottom of the ladder. So a step below 10 belongs in the basis uncertainty, as run 86 proposed.
+  - **One more power on the state's own exponents cuts the gap 1.8-fold** (9.2 to 5.1 × 10⁻⁵), and the Q piece's gap 2-fold. The δψ rows at k = 10⁴ move by the same amount. On the full k grid that one power moves P_pwf by −0.75 below 10⁴ (δψ −0.40, Q −0.35), seven times the previous bottom step. A second power cuts the gap again, 1.7-fold, to 3.1 × 10⁻⁵. So the gap is mainly an error of the intermediate states' basis at the state's own exponents, the model's second cause. This also explains why the gap fell with ω.
+  - **At ω 2, P_ver moves below 10 too:** +5.5 (³Pᵉ, 29 % of its previous bottom step) and +25 (³S, twice its previous step, opposite sign). ω 2 is crude, so P_ver must be tested below 10 at ω 4.
+  - **What it means (a proposal).** Rule HE2P-E1 should build all parts with extra powers and count a step in them, and a step below 10, in its basis uncertainty. P_ver's code does not have `extra` yet.
+  - Tests: the fast set had 1 failure, 1 599 passed, 6 skipped (two shards, 15 and 16 minutes, without the lead's test files). The failure was this run's new test, which ran before the builds had stored its records; it passes now. The new `tests/test_w3c_2p_pwf_low.py` passes in full (8 tests, under 1 s, in the fast set). After the last code change and the last stored records, the fast set of all 103 W3c test files passes (560 tests, two shards of 2.5 and 3.6 minutes).
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. A `pkill -f` whose pattern was in its own command line killed the shell that ran it, as in runs 84 and 85; it stopped only my memory watcher. Two big builds nearly filled the memory, so my ω 2 build was stopped twice (once by me, once by my memory guard); it finished on its third start. My first draft notes had five small numbers wrong; fixed before the commit. I ran `tools/agent_preflight.py` without unsetting `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY`, as earlier runs did, so it appended its result lines (task W3c, role checker, the same as this run's) to this workflow step's output file and job summary. I left the runner's files as they were.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: extra powers for every part (P_pwf on r2xq; `extra` in P_ver's code first), a step below 10 for P_ver at ω 4, W3c3's rows from the DGX Spark (its job may need `extra` too), then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
