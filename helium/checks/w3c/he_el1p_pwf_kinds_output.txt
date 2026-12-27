@@ -1,0 +1,34 @@
+he_el1p_pwf_kinds.py read (W3c run 119): P_pwf's 3Pe and 3De channel kinds at fixed Phi(7) on chan_for's r2xa channels (3S at extra 0 in every kind but all_x1), through the draft estimator (he_el1p_pwf_rows.lin: every constant 0, each part's 2³S pole in closed form at its record's k0). A step between kinds at fixed Phi is an I1 value. Exploratory; never a basis of the rule. Estimates; no value of E_L1.
+omega_ch 2:
+  plain: channels {'S': 176, 'Pe': 145, 'De': 417}; k0 0.042065136063; gap limit - A1 direct: B 0.072785, A 0.072812, Q 0.18124; lin I1 (constants 0): B 6809.694877, A 6809.818765, Q 47523.06438, B+Q 54332.75926
+  x1: channels {'S': 176, 'Pe': 161, 'De': 451}; k0 0.042065136063; gap limit - A1 direct: B 0.071281, A 0.071294, Q 0.16887; lin I1 (constants 0): B 6808.076704, A 6808.20063, Q 47528.91043, B+Q 54336.98714
+  x2: channels {'S': 176, 'Pe': 185, 'De': 502}; k0 0.042065136063; gap limit - A1 direct: B 0.070748, A 0.070757, Q 0.1655; lin I1 (constants 0): B 6807.883472, A 6808.008365, Q 47531.04604, B+Q 54338.92951
+  sets: channels {'S': 176, 'Pe': 175, 'De': 497}; k0 0.042065136063; gap limit - A1 direct: B 0.070284, A 0.07029, Q 0.16298; lin I1 (constants 0): B 6807.991892, A 6808.118279, Q 47532.15202, B+Q 54340.14391
+  sets_x1: channels {'S': 176, 'Pe': 191, 'De': 531}; k0 0.042065136063; gap limit - A1 direct: B 0.07026, A 0.070266, Q 0.16328; lin I1 (constants 0): B 6808.031311, A 6808.158006, Q 47532.1965, B+Q 54340.22781
+  all_x1: channels {'S': 206, 'Pe': 161, 'De': 451}; k0 0.042065185354; gap limit - A1 direct: B 0.045718, A 0.04573, Q 0.13698; lin I1 (constants 0): B 6817.524919, A 6817.649563, Q 47545.23579, B+Q 54362.76071
+  plain -> x1 (the extra step 0 -> 1 in 3Pe and 3De; +50 functions in 3Pe and 3De, +0 in 3S): step in I1 B -1.6181726, A -1.6181355, Q 5.8460497, B+Q 4.2278772; per added function, B + Q 0.08456; the gap's change B -0.001504, A -0.001518, Q -0.01236
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -0.001527 of -0.001504 (1.02); Q -0.0005047 of -0.01236 (0.0408)
+  x1 -> x2 (the extra step 1 -> 2 in 3Pe and 3De; +75 functions in 3Pe and 3De, +0 in 3S): step in I1 B -0.19323221, A -0.19226432, Q 2.1356043, B+Q 1.9423721; per added function, B + Q 0.0259; the gap's change B -0.000533, A -0.0005371, Q -0.003372
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -0.0005357 of -0.000533 (1.0); Q -0.000362 of -0.003372 (0.107)
+  plain -> sets (P_ver's sets added to 3Pe and 3De; +110 functions in 3Pe and 3De, +0 in 3S): step in I1 B -1.7029848, A -1.700486, Q 9.0876351, B+Q 7.3846503; per added function, B + Q 0.06713; the gap's change B -0.002502, A -0.002521, Q -0.01826
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -0.002526 of -0.002502 (1.01); Q -0.001393 of -0.01826 (0.0763)
+  sets -> sets_x1 (the extra step 0 -> 1 on the set bases; +50 functions in 3Pe and 3De, +0 in 3S): step in I1 B 0.039418471, A 0.039726543, Q 0.044476351, B+Q 0.083894822; per added function, B + Q 0.001678; the gap's change B -2.413e-5, A -2.462e-5, Q 0.0003001
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -2.367e-5 of -2.413e-5 (0.981); Q -5.07e-5 of 0.0003001 (-0.169)
+  plain -> sets_x1 (sets and one extra power together; +160 functions in 3Pe and 3De, +0 in 3S): step in I1 B -1.6635663, A -1.6607595, Q 9.1321115, B+Q 7.4685452; per added function, B + Q 0.04668; the gap's change B -0.002526, A -0.002546, Q -0.01795
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -0.00255 of -0.002526 (1.01); Q -0.001444 of -0.01795 (0.0804)
+  x1 -> all_x1 (the extra step 0 -> 1 in 3S alone (the stored all-channel extra 1 record minus x1); +0 functions in 3Pe and 3De, +30 in 3S): step in I1 B 9.4482144, A 9.448933, Q 16.325356, B+Q 25.77357; per added function, B + Q 0.8591; the gap's change B -0.02556, A -0.02556, Q -0.03189
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -0.02547 of -0.02556 (0.996); Q -0.03087 of -0.03189 (0.968)
+  extra steps' ratio (x1 -> x2)/(plain -> x1): B 0.1194, A 0.1188, Q 0.3653, B+Q 0.4594
+  the extra step on the sets over the extra step on plain (overlap = 1 - this): B -0.02436, A -0.02455, Q 0.007608, B+Q 0.01984
+omega_ch 3:
+  plain: channels {'S': 334, 'Pe': 289, 'De': 835}; k0 0.042065186271; gap limit - A1 direct: B 0.0011373, A 0.0011394, Q 0.0080952; lin I1 (constants 0): B 6930.328609, A 6930.47301, Q 48565.17577, B+Q 55495.50438
+  x1: channels {'S': 334, 'Pe': 313, 'De': 886}; k0 0.042065186271; gap limit - A1 direct: B 0.0011351, A 0.0011366, Q 0.0049119; lin I1 (constants 0): B 6930.291272, A 6930.43555, Q 48565.48623, B+Q 55495.77751
+  sets: channels {'S': 334, 'Pe': 349, 'De': 995}; k0 0.042065186271; gap limit - A1 direct: B 0.0011341, A 0.0011355, Q 0.0029399; lin I1 (constants 0): B 6930.286105, A 6930.430462, Q 48565.67945, B+Q 55495.96555
+  plain -> x1 (the extra step 0 -> 1 in 3Pe and 3De; +75 functions in 3Pe and 3De, +0 in 3S): step in I1 B -0.037337053, A -0.03745951, Q 0.31046579, B+Q 0.27312874; per added function, B + Q 0.003642; the gap's change B -2.225e-6, A -2.75e-6, Q -0.003183
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -2.692e-6 of -2.225e-6 (1.21); Q -5.615e-6 of -0.003183 (0.00176)
+  plain -> sets (P_ver's sets added to 3Pe and 3De; +220 functions in 3Pe and 3De, +0 in 3S): step in I1 B -0.042503924, A -0.042547503, Q 0.50367998, B+Q 0.46117606; per added function, B + Q 0.002096; the gap's change B -3.2e-6, A -3.909e-6, Q -0.005155
+    at k ~ 9 584, k x the smooth rows' step against the limits' step: B -3.675e-6 of -3.2e-6 (1.15); Q -9.42e-6 of -0.005155 (0.00183)
+plain -> x1 in B + Q by omega_ch: 2: 4.22788; 3: 0.273129; ratio 3/2 0.0646
+plain -> sets in B + Q by omega_ch: 2: 7.38465; 3: 0.461176; ratio 3/2 0.06245
+guards (a) and (e) per record: (2, all_x1): (a) max 3.4e-83, (e) max 3.6e-106; (2, plain): (a) max 1.1e-78, (e) max 4.7e-106; (2, sets): (a) max 1.1e-78, (e) max 4.8e-106; (2, sets_x1): (a) max 1.1e-78, (e) max 2.4e-105; (2, x1): (a) max 1.1e-78, (e) max 5.1e-106; (2, x2): (a) max 1.1e-78, (e) max 5.2e-106; (3, plain): (a) max 2.7e-77, (e) max 9.6e-101; (3, sets): (a) max 2.7e-77, (e) max 1.2e-99; (3, x1): (a) max 2.7e-77, (e) max 3.2e-101
+seconds per record (channel build, phi, attach, rows on workers): (2, all_x1): 25, 118, 127, 173.4 on 3; (2, plain): 31, 201, 189, 239.8 on 2; (2, sets): 34, 312, 228, 321.9 on 2; (2, sets_x1): 54, 312, 198, 333.0 on 2; (2, x1): 46, 312, 194, 272.4 on 2; (2, x2): 42, 312, 240, 329.0 on 2; (3, plain): 67, 149, 183, 465.6 on 3; (3, sets): 142, 338, 428, 893.3 on 2; (3, x1): 92, 338, 284, 708.1 on 2

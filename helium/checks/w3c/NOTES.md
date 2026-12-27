@@ -4448,6 +4448,43 @@ record gives it) and the journal has no DGX Spark run. So this run took up run 1
 its rows' separation test at small ω (section 134). Its messages hold no number of the lead's, so later runs may read
 them.
 
+### Run 119 (2026-12-27, start 20:37 UTC): the slip of runs 5 to 118, and a `tail` of the journal; nothing of the lead's seen
+
+Run 119 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd ... && git log --oneline | head -20 && ls`, the slip of runs 5 to 118 (an unfiltered `git log`). It printed
+   20 subjects, all W3c's own: the commits and log lines of W3c runs 113 to 118 (the session's start-up context listed
+   the last five), and the repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && tail -c 12000 JOURNAL.md`: line counts (`CLAIMS.md` 215) and **a `tail`
+   of the journal**, which run 1's rule forbids. Its last 12 000 characters were W3c's own: the last three lines of run
+   116's first entry, then run 116's second entry and both entries of runs 117 and 118.
+3. `ls helium/checks/w3c/ | head -100 && python3 helium/checks/w3c/print_entry.py W3c | head -c 30000`: the output went to
+   a file, and only a 2 000-character preview of the folder listing was shown.
+
+From there on the rule was kept. Also seen, all allowed: `print_entry.py W3c`, kept in `/tmp` (the status field's first
+15 000 characters, each line's length and first 200 characters, the notes field's first 3 000 and last 3 500 characters,
+lines 5 to 7 in full); `print_entry.py W3c2` and `W3c3` (each line's first 400 characters; both `todo`); the journal's
+last eight `## ` headings (all W3c's, runs 114 to 118); this file's first five and last 30 `## ` headings, section 0's
+run 1 opening (34 lines), a `grep` for "Run 11[5-8]" in this file (the headings of section 0's records of runs 115 to
+118 and of sections 131 to 134, and one line of section 133), section 0's run 118 record, sections 128 and 134 in full;
+W3c's own code (`he_el1p_pwf.py` lines 1 to 160 and 209 to 240 and its `def` lines, `he_el1p_pwf_rows.py` lines 1 to 60,
+84 to 260 and 300 to 470, `he_el1p_design.py` lines 37 to 91, `he_el1p_pver.py` lines 69 to 130 and its `def` lines,
+`he_el1p_rows.py`'s panel names, `fname`, `write` and `_timeless`, `he_2p_pwf_gap.py`'s r2xa lines and `install`,
+`he_2p_ver_pe.py`'s `install`, `he_2p_ver_pe_v.py`'s `ORIGINAL`, `parse` and `pe_basis`); `tests/test_w3c_el1p_pwf_rows.py`
+lines 1 to 40 and 92 to 140; `tools/test_shards.py` lines 1 to 40; the blind copy's `tests/conftest.py` lines 1 to 40;
+`tests/test_times.json`'s W3c `el1p` entries (none); `nproc`, `free`, `uptime`, `ps` and `date`; and this run's own
+outputs. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`, before
+any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0
+after, the shards' file counts and their counts of `test_w3_`, 0, and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 119.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 118: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no DGX
+Spark run. So this run took up run 118's next item, P_pwf's ³Pᵉ and ³Dᵉ bases (section 128's open item 2; section 135).
+Its messages hold no number of the lead's, so later runs may read them.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -16034,3 +16071,89 @@ is an estimate or an exact comparison of strings.
     (13) the job 10 to 16 minutes: wrong (9.5 minutes).
   - Test: `tests/test_w3c_el1p_pwf_rows.py` now has 6 tests (extra_read on a record and its double); it passes (52 s).
   - Cost: the build 25 s; Φ(6) 84 + 140 s and Φ(7) 118 + 173 s (phi, then attach and rows) on 3 workers; 9.5 minutes.
+
+## 135. Run 119: P_pwf's ³Pᵉ and ³Dᵉ channel kinds (section 128's open item 2): P_ver's sets against chan_for's extra powers at fixed Φ(7), on r2xa channels at ω_ch 2 and 3, with ³S's share of the extra step (blind; no row of the rule, no value of E_L1, no QED number)
+
+Run 118 left this as the next item: P_pwf's ³Pᵉ and ³Dᵉ bases for the rule (section 128's open item 2: chan_for's with
+extra powers, at least extra3, and open whether they should also take P_ver's sets). The new file
+`he_el1p_pwf_kinds.py` (a draft; it names no basis of the rule) measures what each kind does to P_pwf's rows at fixed Φ.
+Every number here is an estimate or an exact comparison of strings.
+
+- **What it does** (docstring). Kinds of ³Pᵉ and ³Dᵉ basis, with ³S chan_for's at extra 0 in every kind, so that a step
+  between kinds is ³Pᵉ's and ³Dᵉ's alone (P_pwf's rows are a sum over channels): `plain` (chan_for's at extra 0, the
+  stored records of section 134), `x1` and `x2` (chan_for's at extra 1 and 2, P_pwf's own kind), `sets` (P_ver's set
+  bases, `he_2p_ver_pe_v.pe_basis` and `he_2p_ver_pe_tail.de_basis` with `he_el1p_design.set_variants(ω_ch)`: three sets
+  in ³Pᵉ, four in ³Dᵉ, to degree ω_ch) and `sets_x1` (the same at extra 1). One Φ per job (`he_el1p_pwf.phi`), then per
+  kind one channel build and its record by `he_el1p_pwf_rows.build`, unchanged (G(12)'s 36 nodes, guards (a) and (e)),
+  with the kind's text added. The measure is section 134's `lin` (the draft estimator, every constant 0, each part's
+  2³S pole in closed form); a step between kinds at fixed Φ is an I1 value. The gap of a kind is limit − A₁ direct per
+  part; beside it, k times the smooth rows' step at P2's last node (k ≈ 9 584) over the limits' step says how much of a
+  step's large-k limit the rows reach inside K. Section 134's stored record with extra 1 in all three channels
+  (`all_x1`) minus `x1` is ³S's extra step alone.
+- **Sizes** (`sizes`; ³S 176 at ω_ch 2, 334 at ω_ch 3, 502 at ω_ch 4 in every kind):
+
+  | ω_ch | plain | x1 | x2 | sets | sets_x1 |
+  |---|---|---|---|---|---|
+  | 2 | 145, 417 | 161, 451 | 185, 502 | 175, 497 | 191, 531 |
+  | 3 | 289, 835 | 313, 886 | 346, 958 | 349, 995 | 373, 1 046 |
+  | 4 | 441, 1 270 | 474, 1 342 | 518, 1 438 | 546, 1 550 | 579, 1 622 |
+
+  (³Pᵉ, ³Dᵉ functions.) At ω_ch 4 the set kind's sizes are section 128's 546 and 1 550 (a test).
+
+- **Checks.** Every kind's record has Φ(7)'s E2 and A₁ parts equal, to every digit, to the stored plain records (the
+  reader refuses records that differ), and at fixed ω_ch the same k₀ (³S is the same). Guards: (a) 10⁻⁷⁷ to 10⁻⁸³,
+  (e) 10⁻⁹⁹ to 10⁻¹⁰⁶. Tests: `tests/test_w3c_el1p_pwf_kinds.py`, 2 tests, about 1 s (the kinds' bases: ³S the same in
+  every kind, plain and xN chan_for's, the set kinds chan_for's with the sets appended, the sizes above; the reader on
+  the stored plain record and a copy with its rows doubled and its limits moved, and a kind filed twice refused).
+- **Results** (`read`, output `he_el1p_pwf_kinds_output.txt`, records `he_el1p_pwf_kinds/`). Steps at fixed Φ(7) in I1
+  through `lin`; the functions added in ³Pᵉ and ³Dᵉ; the change of Q's gap.
+
+  | ω_ch | step | functions | B | Q | B + Q | Q's gap change |
+  |---|---|---|---|---|---|---|
+  | 2 | plain → x1 | +50 | −1.618 | 5.846 | 4.228 | −0.0124 |
+  | 2 | x1 → x2 | +75 | −0.193 | 2.136 | 1.942 | −0.0034 |
+  | 2 | plain → sets | +110 | −1.703 | 9.088 | 7.385 | −0.0183 |
+  | 2 | sets → sets_x1 | +50 | 0.039 | 0.044 | 0.084 | +0.0003 |
+  | 2 | ³S's extra step (x1 → all_x1) | +30 in ³S | 9.448 | 16.325 | 25.774 | −0.0319 |
+  | 3 | plain → x1 | +75 | −0.0373 | 0.3105 | 0.2731 | −0.0032 |
+  | 3 | plain → sets | +220 | −0.0425 | 0.5037 | 0.4612 | −0.0052 |
+
+  Form A follows B to within 0.5 % in every step but sets → sets_x1 (0.8 %).
+  1. **The sets hold the extra powers' step.** At ω_ch 2 one extra power on the set bases moves B + Q by 0.084, 2.0 %
+     of what it moves on plain (4.228); in B and Q apart 2.4 % and 0.8 %. The sets (110 functions) move B + Q by 7.385,
+     further than two extra powers (125 functions, 6.170). On plain the second extra step is 0.46 times the first in
+     B + Q (B 0.12, Q 0.37); summed as geometric series part by part, the extra powers would reach B −1.84, Q 9.21,
+     B + Q 7.37, near the sets' −1.70, 9.09 and 7.38. So in ³Pᵉ and ³Dᵉ P_ver's sets fill what P_pwf's extra
+     powers fill, with fewer functions, and leave a far smaller extra step.
+  2. **Both steps fall about 16-fold from ω_ch 2 to 3**: x1 by 0.0646 (4.228 → 0.273), the sets by 0.0625 (7.385 →
+     0.461); the sets stay 1.7 times x1 at both ω_ch. The overlap was measured only at ω_ch 2.
+  3. **Which part.** The sets and extra powers move Q's part most (Q 3.6 to 12 times B, and of the other sign, in every step
+     but sets → sets_x1, where both are 0.04). In Q the
+     limit's change lies mostly beyond K: at k ≈ 9 584 the rows reach 4 % to 11 % of it at ω_ch 2 and 0.2 % at ω_ch 3,
+     while B's is reached inside K (98 % to 121 %). At ω_ch 3 the sets cut Q's gap from 0.0081 to 0.0029 and leave B's
+     at 0.00113 (−0.3 %).
+  4. **³S carries P_pwf's extra step.** At ω_ch 2 the extra step 0 → 1 in all three channels (30.00, section 134) is
+     25.77 in ³S (30 functions) and 4.23 in ³Pᵉ and ³Dᵉ (50 functions): 86 % in ³S, 0.86 per function against 0.085,
+     as sections 110 to 112 found by channel splits at ω 4.
+  5. **For open item 2 (proposal):** P_pwf's ³Pᵉ and ³Dᵉ channels take P_ver's set bases (three sets in ³Pᵉ, four in
+     ³Dᵉ), so the rule names one basis per channel for both parts; u_extra for these channels from one extra step on
+     the set bases (0.084 at ω_ch 2 in B + Q; at the rule's ω_ch it should be far smaller if it falls with ω_ch as the
+     steps here do, which is not tested on the set bases); section 128's "at least extra3" stands only for ³S, which
+     has its own basis (section 112). One Φ, ω_ch 2 and 3 only, overlap at ω_ch 2 only.
+- **Predictions**, written before the outputs (`/tmp`, copied here): (1) ³Pᵉ's and ³Dᵉ's extra step 10 % to 50 % of
+  the all-channel one, B + Q 3 to 15: right (14 %, 4.23). (2) the sets 2 to 10 times x1 in B + Q, and more per function:
+  wrong (1.75 times; 0.067 per function against 0.085). (3) the sets move Q more than B, in I1 and the gap: right. (4) the
+  extra step on the sets 50 % to 100 % of plain's: wrong (2 %). (5) the extra steps' ratio 0.4 to 1.0 in B + Q: right
+  (0.46). (6) at ω_ch 3 the set step 5 to 30 times smaller, x1's 3 to 30 times: right (16 and 15.5 times). (7) guards
+  below 10⁻⁶⁰: right. (8) 3 to 6 minutes per kind at ω_ch 2 (attach and rows) and 12 to 20 at ω_ch 3: right (4.5 to
+  5.6 minutes; 14.9).
+- Not covered: the overlap at ω_ch 3 (sets_x1 there, about 17 minutes); ³Pᵉ and ³Dᵉ apart; a second Φ (the kinds'
+  steps should separate from Φ as the ω_ch and extra steps did in section 134; not tested); the set kind at ω_ch 4 or
+  5; the sum of the parts' rows into the estimator's (with ⟨P²⟩_N, section 87).
+- Cost: two jobs side by side on 2 workers each, first beside the fast tests: Φ(7) 312 and 338 s; at ω_ch 2 per kind
+  the build 34 to 54 s and attach and rows 272 to 333 s (about 29 minutes for Φ(7) and four kinds); at ω_ch 3 the build 142 and
+  92 s, attach and rows 893 and 708 s (about 36 minutes for Φ(7) and two). Row workers up to 3.3 GB resident at ω_ch 3 (`ps`, shared
+  pages counted), 9 GB of 15 in use. The fast tests in three shards of 12.5, 16.2 and 19.4 minutes beside the jobs
+  (575, 667 and 546 passed, 6 skipped in all), from a blind copy made before any change of this run.
+- My slips: the order slip of section 0 and the early `tail` of the journal (both in section 0; nothing of W3's or
+  W3b's seen).
