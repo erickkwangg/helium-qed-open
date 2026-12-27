@@ -6101,3 +6101,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: it fits 5.3 × 10⁻⁷ there, about a fifth of the 2³S value's 2.8 × 10⁻⁶. So if helium behaves like He⁺, the part that could be a basis error is about 2.2 × 10⁻⁶, worth about 0.37 in the integral rather than the 0.46 of the first entry. This is a guess until the 2³S basis limits are computed. No code or test changed.
 - Next: as in the first entry of run 103.
 - Status: in progress
+
+## 2026-12-27 06:56 UTC — W3c Blind check of W3 (run 104)
+- Did: Run 104 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run was cancelled (1e25fa2), with no failing test listed, so there was nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 101 to 103 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **The question (run 103's proposal 3).** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. W3c's rule for 2³S estimates its integrand above k = 10⁴ by a fit. A fit with an extra constant ("offset") term gives a value 0.456 lower in the integral, with an offset of 2.8 × 10⁻⁶. Is that offset really in the computed rows (a gap of the finite basis), or only an artefact of the fit?
+  - A gap of that kind stays the same above 10⁴; exact rows have none. So I compared the fits with rows above 10⁴: first rows stored in runs 28 and 29, then one new build (26 minutes) of the same basis, with rows up to k = 10⁷ at three basis sizes. I wrote my predictions down before each reading.
+- Found:
+  - **Most of the offset is the fit's, not the rows'.** At k = 10⁵ the rows sit close to the plain fit's prediction and far from the offset fit's.
+  - **One part does carry a real constant.** The integrand has three parts (T_A, T_Q, P_ver). T_Q's rows sit 1.6 × 10⁻⁶ above their expected form all the way from the fit range to 10⁶, on every fit form tried. Growing the basis shrinks it, so it is a basis gap. On the rule's own basis it is about 1.1 × 10⁻⁶. T_A's constant is 10⁻⁷ or less. P_ver has none: its basis error grows with k instead.
+  - So about 1.1 to 1.3 of the 2.8 × 10⁻⁶ is in the rows. The rest comes from the fit's shape, from P_ver's growing error, and from the constant D₁, which the fit cannot tell apart from an offset.
+  - **What it means for W3c's 2³S result** (an estimate): the rule's value may be too high by 0.17 to 0.22 in the integral (0.04 to 0.05 in E_L1). That is more than its basis term covers (0.064) but well inside its total uncertainty (1.75). The value and its uncertainty stand. Whether to record a deviation is the owner's decision.
+  - **For the 2³P rule (a proposal):** do not take the offset from the fit range alone. Compute each part at a few k above 10⁴ (about a minute per basis) and read the constant there.
+  - Predictions: before the stored readings, right. Before the build, four right and two wrong: T_A's basis steps were larger than I expected, and the smallest basis's step had the opposite sign.
+  - Tests: the fast set passed (1 703 passed, 6 skipped, in two shards of 22 and 19 minutes, beside the build, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_el1_offset.py` (9 tests, 7 s) passes in full. No existing code file changed.
+  - No new claim: no value was formed or changed.
+  - My mistakes: the usual order slip before the helper script. A first reader asked for grid points the build had not computed; it failed at once and was fixed. I first took a part's fitted constant at face value; the build showed it was the fit's.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P, in a blind run: W3c3's rows from the DGX Spark (its four-set ³Dᵉ job first); then rule HE2P-E1, with each part's constant read from rows above 10⁴, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86 and 98 to 103:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

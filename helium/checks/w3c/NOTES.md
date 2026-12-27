@@ -3838,6 +3838,42 @@ to 97 and 99 to 101: nothing of the lead's was seen. So it ran section 118's pro
 gap for 2³P is an offset of the rows on rule HE-E1's tail window (section 119). Its transcript holds no number of the
 lead's, so later runs may read it.
 
+### Run 104 (2026-12-27, start 06:10 UTC): the slip of runs 5 to 103; nothing of the lead's seen
+
+Run 104 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 103 (an unfiltered
+   `git log`). It printed only W3c's own record: the commits and log lines of W3c runs 98 to 103 (the session's start-up
+   context listed the last five of them) and a clean working tree.
+2. `ls && wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && grep -n "^## " JOURNAL.md | tail -15`: the top-level names, three
+   line counts and the journal's last 15 headings, all W3c's (runs 96 to 103).
+3. `sed -n 5997,6103p JOURNAL.md`: W3c's run 101 to 103 entries only (the journal's end).
+
+Then `ls helium/checks/w3c/` (all of it), `print_entry.py` lines 1 to 80, `print_entry.py W3c | head -c 6000` (the heading
+and the status line's run 103, 102 and part of 101), then `print_entry.py W3c` into a file in `/tmp`: each line's number,
+length and first 150 characters, lines 3 and 5 to 7 in full and line 4's first 5 000 characters (the owner's note and
+the records of runs 1 to 7); from there on the rule was kept.
+Also seen, all allowed: this file's byte count and its `## `/`### ` headings (all), section 119 (lines 13 740 to 13 900),
+section 2, sections 39 and 40, sections 44 and 45, and run 103's record here; W3c's own code (`he_el1_rows.py` lines 1 to
+260, `hep_el1_tail.py` lines 1 to 80 and 140 to 245, `he_el1.py` lines 60 to 160, `he_pl1_a.a1_q`, `he_pl1_fast.py`'s
+`def` lines and `build`'s first lines, `he_2p_pwf_shift.py`'s `def` lines, `he_pl1_cn.py` by a `grep`); W3c's stored data
+and outputs (`he_el1_rows_output.txt` lines 1 to 80, `he_pl1_parts_rows/half.json` and `halfx.json` in full, the names in
+`he_ea_rows/`, `he_pl1_cn_output.txt` lines 1 to 40 and 74 to 140, `el1_h7s7.json`'s keys and one row, G(12)'s P2 nodes,
+and `grep`s of `hep_el1_tail_output.txt` and `he_d1_gap_output.txt`); `tests/test_w3c_2p_pwf_shift.py` lines 1 to 40,
+`tests/conftest.py`'s W3c lines (a `grep`), `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `uptime`, `pgrep` and
+`date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy of the repository in `/tmp`
+made by `git archive HEAD` (without `.git`, before any change of this run) with the `tests/test_w3_*` files deleted by
+name unprinted (only their count, 34, the shards' word counts and counts of `test_w3_`, and pytest's progress and
+summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 104.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 to 101 and 103: nothing of the lead's was seen. So it took up section 119's proposal 3 for 2³S: whether rule
+HE-E1's fitted offset d₀ is in the rows (section 120). Its transcript holds no number of the lead's, so later runs may
+read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -13831,3 +13867,84 @@ file but its test, so it is not in rule HE2P-E3's import closure.
   x8's d₀ = 2.756 × 10⁻⁶ about 2.2 × 10⁻⁶ is left for a basis gap if helium's own bias is like He⁺'s; it would hold about
   0.37 in I1 (0.079 in E_L1) of rule HE-E1's EFGHI value, not 0.46. A guess until the 2³S basis limits are computed
   (proposal 3).
+
+## 120. Run 104: rule HE-E1's 2³S offset d₀ read against rows above the window: T_Q's rows carry a constant of about 1.6 × 10⁻⁶ up to 10⁶ on ω 7 (about 1.1 × 10⁻⁶ on x8), T_A's about 10⁻⁷ or less, P_ver's none; the rest of d₀ is the fit taking up shape (blind; no value of E_L1 formed or changed, no QED number)
+
+Code `he_el1_offset.py` (new; output `he_el1_offset_output.txt`, the build's rows `he_el1_offset_rows.json`), test
+`tests/test_w3c_el1_offset.py` (9 tests, 7 s, in the fast set). Blind (section 0). Every number is an estimate on finite
+bases; nothing is compared with the lead's or a published value. No existing code file changed; nothing imports the new
+file but its test, so it is not in rule HE2P-E3's import closure. The build reuses rule HE-E1's row job
+(`he_el1_rows._set_job`, unchanged) on another k list.
+
+- **Why.** Section 119's proposal 3: is x8's d₀ = 2.756 × 10⁻⁶ (run 33's EFGHI+d reading, I1 lower by 0.456) a constant in
+  the rows (a basis gap of the diffuse kind, which stays the same above the window: section 119 found ΔY/Δgap 0.94 to
+  1.01 at 10⁵ for 2³P's δψ part), or only the fit taking up shape? Exact rows carry no constant: A_Q and A_A are ψ's own,
+  by exact integrals on ψ (`he_pl1_a.a1_q`, run 24), and every other term falls with k. So rows above 10⁴ decide.
+- **Stored rows first** (`same`, `extrap`, `wide`, `parts`, `total_D`, `variants`, `window_parts`). Set h7s7 (`half` ω 7,
+  ψ S(7); run 33) on G(12), and the same basis and ψ above the window from runs 28 and 29 (T_A and T_Q at 3 × 10⁴ to 10⁶,
+  30 digits; P_ver at 10⁵ and 10⁶, 16 digits, turned into ⟨P²⟩_N with h7s7's stored strings). Run 28's P_ver(0) equals
+  h7s7's to 4 × 10⁻¹⁷. The total, with the rule's constants: EFGHI on the window gives I1 −212.635 222 7 (run 33's) and
+  EFGHI+d gives d₀ 2.980 × 10⁻⁶ (I1 −213.128 0). At 10⁵ the rows' R misses EFGHI's extrapolation by +4.6 × 10⁻⁷ and EFGHI+d's
+  by −1.85 × 10⁻⁶; at 10⁶ by +1.6 and −1.3 × 10⁻⁶. So most of d₀ is not in the rows at 10⁵. By part (each part's R_X with its
+  section 40 share of B₁ and C₁, (0, 2, −1) and (2, −1, 0), and its own D fitted): T_Q on the window plus its rows above
+  needs a constant, d₀ 1.46 to 1.60 × 10⁻⁶ by five forms (B's and C's shares freed, a ln² k term), and the forms without it
+  fit 190 and 650 times worse; T_A's and P_ver's d₀ move by more than 10⁻⁶ with the form. With D₁ fitted too, the total's
+  d₀ and D₁ trade on the window (d₀ −3.2 × 10⁻⁷ with D₁ 0.54 above the rule's; with 10⁵ and 10⁶ added, d₀ 2.0 × 10⁻⁶ with
+  D₁ 0.65 below), so the window alone cannot tell an offset from a D₁ error.
+- **One build** (`build`: HB0, Qm, S on `half` at ω 7, N 848, 916 s on three workers beside the fast tests; po.py's H and
+  S 58 s; then ψ S(7) on the ω 7, 6 and 5 sub-bases, N 848, 776, 720, vectors 130 to 171 s and 21 nodes in 112 to 203 s
+  each, 1 542 s in all): the window's 8 P2 nodes and 13 more from 2 × 10⁴ to 10⁷, and 10²⁰ and 10²⁴ for each basis's own
+  limits. h7s7's rows equal run 33's exactly at the 8 nodes and at k = 0; the own limits at 10²⁴ (converged from 10²⁰ to
+  10⁻¹⁴) are run 29's: lim kT_A,N − A_A +4.118 × 10⁻⁷, lim kT_Q,N − A_Q +2.444 × 10⁻³ (ω 6: +5.80 × 10⁻⁷, +2.471 × 10⁻³;
+  ω 5: −2.148 × 10⁻⁶, +2.614 × 10⁻³); P_ver's own limit −4.9 × 10⁻⁷ (ω 6 −8.3 × 10⁻⁷, ω 5 +1.95 × 10⁻⁶).
+- **The ω steps by part** (`bsteps`, in kX; the window is k 429 to 9 584):
+  - T_A: 5 → 6 +2.64 to +2.77 × 10⁻⁶ from the window on; 6 → 7 −2.18 to −1.70 × 10⁻⁷ on the window and −1.64 × 10⁻⁷ from
+    5 × 10⁴ to 10⁷. Above 10⁴ both equal the change of its own limit (+2.728 × 10⁻⁶, −1.685 × 10⁻⁷) to 1 and 3 %: offsets. Its own gap on `half` ω 7 is +4.1 × 10⁻⁷
+    and on `halfx` ω 7 +1.9 × 10⁻⁷ (run 29), and that ladder step does not move the window (under 2.3 × 10⁻¹¹), so at
+    least 2.2 × 10⁻⁷ of it lies beyond 10⁶; with x7 → x8's −8.5 × 10⁻⁸, T_A's constant on x8 is about 10⁻⁷ or less (if no part of its gap beyond
+    10⁶ is negative).
+  - T_Q: 6 → 7 −6.6 to −6.9 × 10⁻⁷ flat on the window, then growing (−8.8 × 10⁻⁷ at 10⁵, −1.5 × 10⁻⁶ at 10⁶, −3.6 × 10⁻⁶ at
+    10⁷): an offset plus the top kind; 5 → 6 +2.2 to +1.9 × 10⁻⁶ on the window, crossing zero near 2 × 10⁵ (−1.5 × 10⁻⁵ at
+    10⁷). Its own gap (2.4 × 10⁻³) is almost all top kind.
+  - P_ver: 6 → 7 +4.1 × 10⁻⁷ at k 429, +6.2 × 10⁻⁷ at 9 584, +2.2 × 10⁻⁶ at 10⁶, +4.1 × 10⁻⁶ at 10⁷, rising at every node: the
+    bottom kind of sections 114 to 117, no offset; 5 → 6 changes sign on the window.
+- **T_Q's constant on the build's rows** (`bwide`, window plus 2 × 10⁴ to 10⁶): h7s7 d₀ 1.586 × 10⁻⁶ (EFGHI+D+d) and
+  1.558 × 10⁻⁶ (B's and C's shares freed), the fits without it 150 and 100 times worse in rms; to 10⁷ 1.68 and 2.01 × 10⁻⁶,
+  with worse fits (the top kind shows there). T_A: 0.8 × 10⁻⁷ to 8.8 × 10⁻⁷ by form, P_ver: no form with a constant fits
+  (rms 0.4 to 4 000 in y). On ω 6 and 5 T_Q's larger top-kind part spoils the reading (3.7 to 24 × 10⁻⁶ by form and range).
+  On the window alone (`bwindow`, `window_parts`) T_Q's d₀ is 2.23, 3.12, 2.28 and 1.75 × 10⁻⁶ on ω 5, 6, 7 (h7s7; x7
+  2.26) and x8; so in ω it is not monotone, and the steps' ratios (7 → 8)/(6 → 7) 0.74 to 0.82 against (6 → 7)/(5 → 6)
+  −0.29 to −0.36 (`bratio`) give no geometric series: no extrapolation in ω is made.
+- **What it shows** (estimates).
+  1. T_Q's rows carry a constant of +1.56 to +1.60 × 10⁻⁶ from the window to 10⁶ on `half` ω 7 (x7 the same to 10⁻⁸), a
+     piece of T_Q's basis gap at low energy (the ω steps change it, flat; its sign is the own gap's). On x8 it is about
+     +1.05 × 10⁻⁶ (x7's minus x8's flat step 5.3 × 10⁻⁷) to +1.24 × 10⁻⁶ (scaled as the window-only reading, 1.75/2.26).
+  2. T_A's constant is at most about 10⁻⁷ on x8; P_ver has none (its basis error grows with k).
+  3. So of x8's d₀ = 2.756 × 10⁻⁶ about 1.1 to 1.3 × 10⁻⁶ is in the rows. The rest, 1.4 to 1.7 × 10⁻⁶, is the fit taking up
+     shape: the +d form's own bias on He⁺ (5.3 × 10⁻⁷, section 119), P_ver's growing error (which the +d term partly
+     takes: A −10 against +27, section 119) and D₁, which trades with d₀ on the window.
+  4. For rule HE-E1's value: a constant g in the rows moves the EFGHI estimate by (K + T1) g = 1.654 × 10⁵ g (section 119).
+     If T_Q's constant is a basis gap, as the steps say, the rule's EFGHI value holds about +0.17 to +0.22 of it in I1
+     (0.037 to 0.047 in E_L1; g 1.05 to 1.34 × 10⁻⁶, T_Q's and at most 10⁻⁷ of T_A's), not section 119's 0.46 or its last note's 0.37. That is more than
+     u_basis (0.064 in I1) and well inside u (1.747). The EFGHI+d reading (−0.456) removes two to three times what the rows carry.
+- **What it means (proposals; the owner and a later blind run decide).**
+  1. 2³S: rule HE-E1's value and u stand. Its u_basis misses about 0.2 in I1 (0.04 in E_L1) from T_Q's low-energy gap,
+     inside u. Whether to record a deviation is the owner's decision.
+  2. Rule HE2P-E1 (2³P, not yet written): do not take the offset from the window alone; the +d term there takes shape and
+     D₁ as well as gaps (here 2.76 against 1.1 to 1.3 × 10⁻⁶). Compute each part's rows at a few k above the window (2 × 10⁴
+     to 10⁶ cost about one minute a set on these bases), read each part's constant with B's and C's shares free, and fix in
+     the rule, before its rows, whether that constant is subtracted or counted in u. This refines section 119's proposal 1.
+- Not covered: x8's own basis above the window (only `half` ω 5 to 7 was built); ω 9; T_Q's constant on bases where
+  its top-kind part shows below 10⁶; the cause of the constant inside T_Q's sources (b⊥ of Pψ at low energy, section 39,
+  is a candidate, not tested).
+- Predictions, written before the readings (`/tmp`, copied here): (a) before `extrap`: the rows at 10⁵ and 10⁶ closer to
+  EFGHI's extrapolation than EFGHI+d's, the EFGHI miss under 10⁻⁶ at 10⁵ and the +d miss about −2 × 10⁻⁶ there: right
+  (+4.6 × 10⁻⁷, −1.85 × 10⁻⁶). (b) Before the build's rows: h7s7 equal to run 33's and run 29's own limits: right; T_Q's
+  constant about 1.5 × 10⁻⁶ on ω 7: right (1.56 to 1.59), larger on ω 6 and 5 with a ratio about 0.6: wrong (ω 5 → 6 has
+  the other sign); P_ver's steps growing with k: right; T_A's steps under 10⁻⁷ at every k: wrong (1.6 to 2.2 × 10⁻⁷ for
+  6 → 7, 2.8 × 10⁻⁶ for 5 → 6), its offset under 5 × 10⁻⁷: right on x8.
+- My slips: the order slip of section 0. A `sleep` longer than the tool's time limit went to the background; nothing was
+  lost. The first `bwide` asked for G(12) nodes the build did not compute (KeyError, caught at once; the reader now uses
+  the nodes there are). I first read T_A's d₀ of the window-only fit (−1.0 × 10⁻⁶) as a candidate constant; the build's
+  steps and own limits show it is the fit's.
+- Cost: stored readers about 1 s each; the build 1 542 s (beside two shards of the fast tests); its readers 2 s; the tests 7 s.
