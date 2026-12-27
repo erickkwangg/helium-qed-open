@@ -4365,6 +4365,44 @@ record gives it) and the journal has no DGX Spark run. So this run took up secti
 one with the 2³S pole), at ω_ch 2 and 3 where a build fits the sandbox (section 132). Its messages hold no number of
 the lead's, so later runs may read them.
 
+### Run 117 (2026-12-27, start 18:30 UTC): the slip of runs 5 to 116; nothing of the lead's seen
+
+Run 117 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd ... && git log --oneline | head -5 && ls`, the slip of runs 5 to 116 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 115 and 116 (the session's start-up context listed the
+   same five) and the repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && grep -n "^## " JOURNAL.md | tail -8`: line counts (`CLAIMS.md` 215)
+   and the journal's last eight headings, the rule's way to list them (a `tail` of the heading list, not of the
+   journal). All eight were W3c's (runs 112 to 116).
+3. `sed -n 6375,6505p JOURNAL.md`: W3c's own entries of runs 113 to 116, by their headings' line numbers. Allowed by the
+   rule, but before `print_entry.py`. No `tail` of the journal this run.
+
+From there on the rule was kept.
+Also seen, all allowed: `ls` of this folder (first 50 names, and its `el1p` names); `print_entry.py W3c` (first only its
+size, then kept in `/tmp`: each line's length, the status field's first 3 000 characters and 1 200 characters at its
+run 115 boundary, lines 3 and 5 to 7 in full, the notes field's first 6 000 and last 14 000 characters);
+`print_entry.py W3c2` and `W3c3` (each line's first 400 characters); `print_entry.py`'s code; this file's last 12 `## `
+headings, section 128 in full, section 0's run 116 record and the end of section 132; W3c's own code (`he_el1p.py` lines
+1 to 80, its `estimate`, `pole_part` and `def` lines; `he_el1p_pver.py` lines 1 to 330, its `lin_rec`, `pole_of` and
+`_Y`; `he_el3p_rows.py` in full; `he_2p_verk.py`'s `_G`, `plain_F`, `SPole` and imports; `he_2p_ver_pe_tail.py`'s
+`g12`, `nodes_all` and imports; `he_2p_pwf.py` lines 330 to 445 and a `grep` of its imports and `State(omega` and
+`chan_for(omega` lines; `he_2p_pk.py`'s `Channels`; `tests/test_w3c_el1p_pver.py` lines 1 to 90 and 128 to 150);
+`he_el2.weights`' first three nodes; the keys, sizes and timings of `he_el1p_pver_rows.json`'s records and the fields of
+one; `grep`s of `he_el1p_pver_build_output.txt` and the end of `he_el1p_pver_costs_output.txt`; `tools/test_shards.py`
+lines 1 to 40; `nproc`, `free`, `uptime`, `ps` and `date`; and this run's own outputs in `/tmp` and this folder. The
+fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of
+this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0 after, the
+shards' file counts and their counts of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not
+opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 117.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 116: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` (their status as W3c's
+record gives it) and the journal has no DGX Spark run. So this run took up run 116's next item, the row driver, for
+P_ver's part (section 133). Its messages hold no number of the lead's, so later runs may read them.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -15684,3 +15722,86 @@ estimate on finite bases; nothing is compared with the lead's or a published val
   Φ(7), before Φ(3); all three side by side with the fast tests. The reader about 40 s, the test file 22 s, the fast
   set in three shards of 32.5 to 33.4 minutes (niced, beside the builds) from a blind copy made before any change of
   this run (1 776 passed, 6 skipped).
+
+## 133. Run 117: the row driver for P_ver's part of rule HE2P-E1's draft (`he_el1p_rows.py`): one channel build per basis, the node solves in parallel, by panel with `merge`, guards (a) and (e); equal to he_el1p_pver.rows on tiny bases in all three channels and to stored records of runs 115 and 116 in every field; P_pwf's code couples Φ and its channels (blind; no row of the rule, no value of E_L1, no QED number)
+
+Run 116 left this as the next item: the row driver (`he_el1p_rows.py`). This run wrote its P_ver half. P_pwf's half is
+not written (item 4 below says why and what it needs). The driver names no basis or set of the rule, because the rule
+is not fixed: it takes a channel basis by he_el1p_pver's words. Every number here is an estimate or an exact
+comparison of strings.
+
+- **What it does** (docstring). One channel build per basis (`he_el1p_pver.channel`: the basis, H and S, H_B's parts;
+  in ³S also the 2³S state). Then, for each Φ of a list: Φ's state, its sources on the basis, the record's header
+  (c_L, a_L; in ³S k₀, α W_S/N, β W_S/N and E_s), and the rows at the nodes. The node solves are independent, so they
+  run in worker processes forked after the header, as in `he_el3p_rows.py`. Every header field and every row is made by
+  exactly the operations of `he_el1p_pver.rows`.
+  - Nodes, by panel: P0, P1 and P2, G(12)'s 36 (12 each, increasing k), and optionally X, the 16 stored nodes of
+    `he_2p_ver_lnk.KS` (six of them above K = 10⁴). So the driver serves either answer to section 128's open item 7.
+  - Guards: (a), in ³S only, at index 6 of each G(12) panel (k ≈ 0.210, 13.34, 1 334): the plain solve of the full row
+    minus the split's (smooth part plus pole parts); (e), at P2's last node (k ≈ 9 584.3): a certified (ball) solve of
+    the full row minus the record's, and its radius.
+  - One file per Φ, `he_el1p_rows/<NAME>_phi<ω>[_<PANELS>].json`; `merge NAME ω` joins panel files after checking
+    that their headers agree to every digit and that the nodes are covered once.
+- **Checks.**
+  1. `smoke` (output `he_el1p_rows_smoke_output.txt`): the first 20 functions of the ω_ch 2 ³S basis "cap+0" on
+     r2xa, and the first 10 of ³Pᵉ's r2xa base and ³Dᵉ's r2x base; Φ(2) and Φ(3); all 52 nodes; 2 workers. In all six
+     cases every header field and every row equals `he_el1p_pver.rows`'s record. In all three channels, panel files
+     built apart (P0, then P1, P2 and X) merge into the one-file record. Guards: (a) 10⁻⁹¹ to 10⁻¹⁰⁰, (e) 10⁻¹⁰² to
+     10⁻¹¹⁹ with radii 10⁻¹⁰² to 10⁻¹¹⁰.
+  2. `stored` (output `he_el1p_rows_stored_output.txt`): real bases of stored records, rebuilt by the driver with Φ(7)
+     on all 52 nodes and 3 workers, against the stored record:
+     | record (run) | functions | every field and row equal | build | Φ, sources | rows on 3 workers | stored rows in one process | node sum | (a) | (e), radius |
+     |---|---|---|---|---|---|---|---|---|---|
+     | ³S 'S 7 2 r2xa cap+1 cmax2' (116) | 336 | yes | 77 s | 19 s, 11 s | 27 s | 113 s | 45 s | 4 × 10⁻⁹³ to 2 × 10⁻¹⁰² | 2.0 × 10⁻⁹⁵, 3.0 × 10⁻⁸⁶ |
+     | ³Dᵉ 'De 7 2 r2x set:5,3/5@2' (115) | 365 | yes | 181 s | 18 s, 27 s | 42 s | 145 s | 42 s | (³S only) | 3.2 × 10⁻¹¹⁵, 1.8 × 10⁻¹⁰⁶ |
+     | ³S 'S 7 3 r2xa cap+1 cmax2' (116) | 558 | yes | 196 s | 15 s, 15 s | 81 s | 194 s | 177 s | 7 × 10⁻⁹³ to 3 × 10⁻¹⁰² | 2.3 × 10⁻⁹², 2.5 × 10⁻⁸³ |
+
+     "Rows" counts the sources, the header and the nodes. The stored records' times were taken beside other jobs
+     (runs 115 and 116 ran their builds beside the fast tests), so the ratios are rough. Before these, a first ³S check
+     at 336 functions by a `/tmp` script (the same calls, beside one fast-test shard) gave the same result in every
+     field, with a build of 88 s and rows of 29 s; it is not kept.
+  3. Tests: `tests/test_w3c_el1p_rows.py`, 7 tests, about 9 s (the node lists and guard places; the record against
+     `he_el1p_pver.rows` in each channel on 2 workers; the guards; one worker against two; panel builds and `merge`,
+     which refuses a panel in two files and a header that differs).
+- **What it means.**
+  1. P_ver's rows for the rule can be made with this driver once the rule names its bases: per basis one
+     `build NAME L ω_ch LADDER VARIANT WORKERS 6,7`, so that Φ(6) and Φ(7) share the main build, as sections 130 to
+     132 propose. A job too long for one session can be split by panel and merged.
+  2. In parallel, the node solves stop being a cost worth planning around: in one process they take 0.05 to 1.5 hours
+     per Φ and channel at ω_ch 5 (section 130's `costs`), and here they ran about 3 times faster on 3 workers. H_B's
+     elements stay the cost: 13.7 to 23.7 worker-hours at ω 5 (section 128's table).
+  3. Memory. In the 558-function ³S check each row worker held up to 0.46 GB of private memory, the parent 0.39 GB
+     after the build, and each build worker up to 0.68 GB (`/proc/PID/smaps_rollup`, sampled every 3 s). If a worker's
+     memory grows as n², a ³Dᵉ row worker at ω_ch 5 (2 174 functions) would hold about 7 GB (an estimate, not measured),
+     so the number of workers on the DGX Spark should be chosen by memory as well as cores.
+  4. **P_pwf's code couples Φ and its channels, as P_ver's did before section 130.** `he_2p_pwf.rows(omega, ...)`
+     builds Φ (`dp.State(omega)`), δψ's basis (`dp.phi_basis(omega)` plus the steep set) and the channels
+     (`he_2p_pk.Channels(omega, ...)`, which solves Φ again by `states.solve_state`, and `C.chan_for(omega, ...)`) at one
+     ω. So P_pwf on Φ(7) means channels at ω 7 unless it gets a split route like `he_el1p_pver.py`'s. Sections 130 to
+     132 tested the separation for P_ver only. The split, from the code: Φ-independent are the channel bases, their H
+     and S, and in ³S the 2³S state s, E_s and S s (`Channels` refines s by two inverse-iteration ball solves;
+     `he_2p_pk_approx.Channels` by approximate ones); Φ-dependent are Φ's state, E, N and sources b = (source matrix
+     on Φ's basis) x, δψ (forms (B) and (A)) and its sources (source matrix on δψ's basis times its coefficients), the
+     Q part's sources (`q_vectors` and ⟨Q⟩), and in ³S c, b_perp, k₀ and the residues. At each node the three solves
+     (³S's shifted matrix on b_perp, ³Pᵉ's and ³Dᵉ's on b) serve all three parts. Next: that split, checked for
+     ω_Φ = ω_ch against `he_2p_pwf.rows` on a tiny basis and against stored P_pwf records, then its separation test at
+     small ω_ch, then P_pwf's driver.
+- **Predictions**, written before the outputs (`/tmp`, copied here): smoke (1) every field equal: right; (2) merge
+  equal: right (after a fix in my comparison, below); (3) (a) below 10⁻⁶⁰: right; (4) (e) below 10⁻⁶⁰ with radius
+  below 10⁻⁵⁰: right; (5) each Φ's rows under 10 s and the smoke under 3 minutes: right (36 s). Stored ³S at 336
+  functions: (6) every field equal: right; (7) build 150 to 400 s on 3 workers: wrong (88 s and 77 s); (8) rows 50 to
+  90 s: wrong (29 s and 27 s); (9) (a) and (e) below 10⁻⁴⁰, radius below 10⁻³⁰: right. No prediction was written
+  before the ³Dᵉ check and the 558-function ³S check.
+- Not covered: P_pwf; the sum of P_ver's three channels into the estimator's rows (with ⟨P²⟩_N, section 87); any basis
+  of the rule; the driver on more than 3 workers.
+- My slips: the order slip of section 0. The smoke's first `merge` comparison included each row's time and so reported
+  False; the merge was right, and the comparison now leaves the times out. The smoke's first timing of
+  `he_el1p_pver.rows` included Φ's build; it now does not. My first docstring gave guard (a)'s nodes as
+  `he_el3p_rows.py`'s (k ≈ 0.126, 7.495, 749.5), not this driver's index 6 (0.210, 13.34, 1 334); fixed before the
+  first commit. The first `stored` outputs named run 116 for the ³Dᵉ record, which is run 115's; the code now names
+  each record's run, and that one label in the output file was corrected to what the code now prints (no number
+  changed). A `pkill -f` meant to stop my memory sampler also matched its own shell and ended it; no other process was
+  touched, and I stopped my other sampler by its process number.
+- Cost: `smoke` 36 s on one core; `stored` 2.1, 4.0 and 4.9 minutes on 3 cores for the three records; the tests 9 s;
+  the fast tests in three shards of 5.1 to 7.7 minutes (575, 660 and 546 passed, 6 skipped in all) from a blind copy
+  made before any change of this run, partly beside the `/tmp` ³S check.

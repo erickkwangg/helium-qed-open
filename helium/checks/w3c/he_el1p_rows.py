@@ -33,10 +33,10 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rows.py build NAME L OM
           (L one of S, Pe, De; VARIANT in he_el1p_pver's words, quoted; OMEGAS_PHI and PANELS comma lists, e.g. 6,7
           and P0,P1,P2,X)
       python helium/checks/w3c/he_el1p_rows.py merge NAME OMEGA_PHI
-      OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rows.py stored [WORKERS]
-          (the basis of run 116's stored record 'S 7 2 r2xa cap+1 cmax2', 336 functions, rebuilt by the driver with
-          Phi(7) on all 52 nodes, against that record; about 2.5 minutes on 3 workers; output
-          he_el1p_rows_stored_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rows.py stored [WORKERS [CASES]]
+          (the basis of a stored record of runs 115 and 116 (STORED_CASES, a comma list; default s2a, 'S 7 2 r2xa
+          cap+1 cmax2', 336 functions, about 2.5 minutes on 3 workers) rebuilt by the driver with Phi(7) on all 52
+          nodes, against that record; output he_el1p_rows_stored_output.txt, which s2a starts and other cases extend)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rows.py smoke [WORKERS]
           (the first SMOKE_N functions of one omega_ch 2 basis per channel, Phi(2) and Phi(3), all four panels: the
           driver's records against he_el1p_pver.rows, digit for digit, and their times; output
@@ -312,11 +312,16 @@ def smoke(workers=2):
     return ok, lines
 
 
-# `stored`: a basis of run 116's stored 3S records, rebuilt by the driver, against the stored record (he_el1p_pver_rows.json)
-STORED_CASE = ("S", 2, "r2xa", "cap+1 cmax2", 7)
+# `stored`: bases of runs 115's and 116's stored records, rebuilt by the driver, against the stored record
+# (he_el1p_pver_rows.json); (L, omega_ch, ladder, variant, omega_Phi)
+STORED_CASES = {"s2a": ("S", 2, "r2xa", "cap+1 cmax2", 7),        # 336 functions (run 116)
+                "de2": ("De", 2, "r2x", "set:5,3/5@2", 7),         # 365 functions (run 115)
+                "s3a": ("S", 3, "r2xa", "cap+1 cmax2", 7)}         # 558 functions (run 116, after its first push)
+STORED_RUN = {"s2a": "run 116", "de2": "run 115", "s3a": "run 116"}
+STORED_CASE = STORED_CASES["s2a"]
 
 
-def stored(workers=3, case=STORED_CASE):
+def stored(workers=3, case=STORED_CASE, made_in="run 116"):
     """Rebuild one stored record's basis with the driver (all 52 nodes) and compare with the stored record."""
     L, och, lad, var, om = case
     t = time.time()
@@ -333,7 +338,7 @@ def stored(workers=3, case=STORED_CASE):
          if "(a)" in r or "(e)" in r]
     node = sorted(r["seconds"] for r in rec["rows"])
     lines = [f"he_el1p_rows.py stored (W3c run 117): the driver on the basis of the stored record {key!r} "
-             f"(he_el1p_pver_rows.json, run 116), {workers} workers, all 52 nodes; files under /tmp. Estimates.",
+             f"(he_el1p_pver_rows.json, {made_in}), {workers} workers, all 52 nodes; files under /tmp. Estimates.",
              f"functions {rec['sizes'][L]}; fields equal: {res}",
              f"every field and row equal: {ok}",
              f"guards (panel, index, k, (a), (e), (e) radius): {g}",
@@ -354,10 +359,16 @@ if __name__ == "__main__":
     elif a and a[0] == "merge":
         merge(a[1], int(a[2]))
     elif a and a[0] == "stored":
-        ok, lines = stored(int(a[1]) if len(a) > 1 else 3)
-        with open(os.path.join(HERE, "he_el1p_rows_stored_output.txt"), "w", encoding="utf-8") as fh:
-            fh.write("\n".join(lines) + "\n")
-        sys.exit(0 if ok else 1)
+        cases = a[2].split(",") if len(a) > 2 else ["s2a"]
+        oks = []
+        for c in cases:
+            ok, lines = stored(int(a[1]) if len(a) > 1 else 3, STORED_CASES[c], STORED_RUN[c])
+            oks.append(ok)
+            path = os.path.join(HERE, "he_el1p_rows_stored_output.txt")
+            first = c == "s2a" or not os.path.exists(path)       # s2a starts the file; other cases append to it
+            with open(path, "w" if first else "a", encoding="utf-8") as fh:
+                fh.write(("" if first else "\n") + f"case {c}:\n" + "\n".join(lines) + "\n")
+        sys.exit(0 if all(oks) else 1)
     elif a and a[0] == "smoke":
         ok, lines = smoke(int(a[1]) if len(a) > 1 else 2)
         with open(os.path.join(HERE, "he_el1p_rows_smoke_output.txt"), "w", encoding="utf-8") as fh:
