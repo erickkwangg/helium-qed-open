@@ -78,3 +78,21 @@ def test_de2_second_piece():
     assert mp.mpf("34.5") < second["above"] / second["g12"] < mp.mpf("35.5")
     pe = s.sequence(s.PE2_MATCH[0], "Pe", 2)["steps"][s.PE2_MATCH[0]]
     assert abs((pe["trap16"] / pe["dg"]) / k1 - 1) < mp.mpf("0.03")
+
+
+def test_de2_second_piece_split():
+    """Section 116, after the first push: the set (5/4, 2) alone (385 functions; c_De that of projde) takes 94 % of the
+    second piece's Delta g and moves I1 below 1e4 by +0.534 on G(12) (K 2.6e4, Delta Y growing as k^0.49: the small kind,
+    ³Pᵉ's (5/4, 2) step at omega 4 alike); the sets (5, 2) and (5/2, 2) then add +0.105 (K 7.7e4, k^0.32, a mix); the
+    two sub-steps add up to the whole step on G(12)."""
+    b = s.sequence(s.DE2B, "De", 2)
+    assert b["have"] == list(s.DE2B) and [b["sizes"][k] for k in s.DE2B] == [365, 385, 425]
+    rec = s.records()[s.DE2B[1]]
+    assert abs(mp.mpf(rec["c_L"]["De"]) - mp.mpf("1.14615897398085400606")) < mp.mpf("1e-18")  # projde, this run
+    x, y = b["steps"][(s.DE2B[0], s.DE2B[1])], b["steps"][(s.DE2B[1], s.DE2B[2])]
+    z = b["steps"][(s.DE2B[0], s.DE2B[2])]
+    assert abs(x["g12"] + y["g12"] - z["g12"]) < mp.mpf("1e-25") and abs(x["dg"] / z["dg"] - mp.mpf("0.938")) < 0.001
+    assert mp.mpf("0.530") < x["g12"] < mp.mpf("0.537") and mp.mpf("2.55e4") < x["g12"] / x["dg"] < mp.mpf("2.65e4")
+    assert mp.mpf("0.47") < x["growth"] < mp.mpf("0.50")
+    assert mp.mpf("0.103") < y["g12"] < mp.mpf("0.107") and mp.mpf("7.6e4") < y["g12"] / y["dg"] < mp.mpf("7.9e4")
+    assert mp.mpf("0.30") < y["growth"] < mp.mpf("0.34")

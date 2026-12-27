@@ -16,7 +16,8 @@ tail's change under rule HE-E1's estimator (on G(12) where both records have its
   pe4   P_ver's ³Pᵉ part at omega 4 on r2xa: r2xa -> set:5,3/5@4 -> +set:5,2@4 -> +set:5/4,2@4 (records of runs 89, 97,
         100 and 99), and the residual the three-set basis leaves, from the last step's K per Delta g.
   de2   P_ver's ³Dᵉ part at omega 2 on r2x: r2x -> set:5,3/5@2 -> +set:5,2@2+set:5/4,2@2+set:5/2,2@2 (records of runs
-        83, 99 and 100), against the same steps in ³Pᵉ where stored.
+        83, 99 and 100), against the same steps in ³Pᵉ where stored; and the second piece split by the set (5/4, 2)
+        (set:5,3/5@2 -> +set:5/4,2@2 -> all four sets) once that record exists.
 
 Nothing imports this file but its test, so it is not in rule HE2P-E3's import closure; no existing file changes.
 
@@ -41,6 +42,9 @@ SET1, SET2, SET3 = "set:5,3/5@4", "set:5,3/5@4+set:5,2@4", "set:5,3/5@4+set:5,2@
 PE4 = ("4 r2xa", f"Pe 4 r2xa {SET1}", f"Pe 4 r2xa {SET2} G12", f"Pe 4 r2xa {SET3} G12")
 DSET1, DSET4 = "set:5,3/5@2", "set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2"
 DE2 = ("2 r2x", f"De 2 r2x {DSET1} G12", f"De 2 r2x {DSET4} G12")
+# after the first push: the second piece split, set:5,3/5@2 -> + (5/4, 2) -> all four sets
+DSET2 = "set:5,3/5@2+set:5/4,2@2"
+DE2B = (DE2[1], f"De 2 r2x {DSET2} G12", DE2[2])
 # the ³Pᵉ steps at omega 2 that match DE2's first step (for the kind of each piece)
 PE2_MATCH = (("2 r2x", f"Pe 2 r2x {DSET1} G12"),)
 
@@ -130,6 +134,9 @@ def print_de2():
               "Y_De = k [p_De - c_De] with each record's own c_De; per Delta g. Estimates on finite bases.", s, "De")
     p = sequence(PE2_MATCH[0], "Pe", 2)
     print_seq("  the same first step in ³Pᵉ:", p, "Pe")
+    b = sequence(DE2B, "De", 2)
+    if len(b["have"]) == 3:
+        print_seq("  after the first push, the second piece split by the set (5/4, 2):", b, "De")
     return s, p
 
 

@@ -13276,9 +13276,10 @@ number is an estimate on finite bases; nothing is compared with the lead's or a 
 
 Code: the new `he_2p_ver_sets.py` (readers only: `pe4`, `de2`; it puts each step of a record sequence through
 he_2p_ver_pe_tail.step_table, on G(12) where both records have its nodes, and gives what a basis leaves by its last
-step's K's). Records: two new ones in `he_2p_ver_pe_tail_rows.json`, made by run 99's `build` and `build_de`. Output
+step's K's). Records: three new ones in `he_2p_ver_pe_tail_rows.json` (one after the first push), made by run 99's `build` and
+`build_de`. Output
 `he_2p_ver_sets_output.txt` (with the predictions, written before the builds finished, unchanged). Test
-`tests/test_w3c_2p_ver_sets.py` (4 tests, 1 s). Nothing imports the new file but its test; no existing code file
+`tests/test_w3c_2p_ver_sets.py` (5 tests, 1 s). Nothing imports the new file but its test; no existing code file
 changed. Every number is an estimate on finite bases; nothing is compared with the lead's or a published value.
 
 - **Why.** Run 99 (section 115) proposed for rule HE2P-E1 P_ver's ³Pᵉ basis with three added sets ((5, 3/5), (5, 2) and
@@ -13367,3 +13368,15 @@ changed. Every number is an estimate on finite bases; nothing is compared with t
 - Cost (OMP_NUM_THREADS=1, the two builds beside the two fast-test shards on four cores, load about 10): the ³Pᵉ build
   1 409 s with four workers (run 99's three-set build 1 078 s with less beside it), the ³Dᵉ build 1 111 s with two,
   `projde` 26 to 39 s per ω 2 basis, the readers about a second; memory at most about 4 GB in use when looked at.
+- **After the first push: ³Dᵉ's second piece split** (`build_de r2x 2 4 set:5,3/5@2+set:5/4,2@2`: 385 functions, four
+  workers, 281 s; c_De equal to `projde`'s 1.146 158 973 980 854 006 1 to all 20 stored digits). Prediction, written at
+  04:12:14 UTC before the build started: if the second piece is one small kind, + (5, 3/5) → + (5/4, 2) moves I1 below
+  10⁴ by +0.600 (range +0.48 to +0.72, growth k^0.42 to 0.52), and the other two sets add about +0.04 (range −0.08 to
+  +0.16). Measured on G(12): **+0.534** (Δg 2.053 × 10⁻⁵, 94 % of the second piece's; K 2.60 × 10⁴; growth k^0.488;
+  37.7 times larger on [10⁴, 10⁵] than below; rule HE-E1's estimator's total 1.10 × 10⁶ × Δg with EFGHI on (300, 10⁴),
+  42 times below), and then **+0.105** for (5, 2) and (5/2, 2) (Δg 1.36 × 10⁻⁶; K 7.7 × 10⁴; growth k^0.319; 21.1 times;
+  EFGHI's total 1.45 × 10⁶ × Δg, 18.8 times below). Both fell inside their ranges. So the set (5/4, 2) fills one piece of
+  the small kind, with the K and growth of ³Pᵉ's (5/4, 2) step at ω 4 (4.07 × 10⁴, k^0.525). The other two sets fill a
+  mix whose K lies between the small kind's and the bottom kind's, as if about 8 % of their Δg were bottom-kind remainder
+  (a guess). Either way, per Δg with the tail these steps move E_L1 14 to 18 times less than the bottom kind
+  (2.0 × 10⁷ at ω 2). The test file's fifth test reads this build.

@@ -5983,3 +5983,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86, 98 and 99:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 04:19 UTC — W3c Blind check of W3 (run 100, after the first push)
+- Did: Still run 100, still blind. I split ³Dᵉ's second piece at ω 2 with one more build (5 minutes on four workers): only the set (5/4, 2) added to the first set. I wrote the prediction down before the build started.
+- Found:
+  - **The second piece is mostly one piece of the small kind.** The set (5/4, 2) alone fills 94 % of it and moves the result by +0.53 below 10⁴ (predicted +0.48 to +0.72). Its K and its growth with k match the third ³Pᵉ set's at ω 4.
+  - The other two sets add +0.10 (predicted −0.08 to +0.16). Their K is a little higher, as if a small part of what they fill were of the first kind.
+  - Either way, per unit gap these steps move E_L1 14 to 18 times less than the first kind does, with the tail included.
+  - Tests: `tests/test_w3c_2p_ver_sets.py` now has 5 tests (1 s) and passes. No code file outside `he_2p_ver_sets.py` changed.
+- Next: as in the first entry of run 100.
+- Status: in progress
