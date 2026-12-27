@@ -1,0 +1,61 @@
+he_d1_scale (W3c run 123): section 138's scaled subtraction on section 43's 2³S rows (rule HE-E2's half at omega 7, N 848; S(5), S(6), S(7)); r_w(s) = D_fit,w - D1,pr(psi) - s x He+'s bias b_w on window w, same form
+  psi data by he_d1_gap.fit's lines in 1 s; check: section 43's printed D_fit - D1,pr and bracket (s = 1) for S(5), S(6), S(7): 168 of 168 entries equal at the printed digits
+  He+ (Z = 2): B1 = 45.2548339959, C1 = 64.0
+  S(5): B1(psi) = 46.9303905989, C1(psi) = 66.3633865083, d0 = 16.5924486446;  lambda = B1(psi)/B1(He+) = 1.0370249 (C1 ratio 1.0369279, density ratio 2 d0/32 = 1.037028)
+  S(6): B1(psi) = 46.9294720477, C1(psi) = 66.3688001409, d0 = 16.5920798167;  lambda = B1(psi)/B1(He+) = 1.0370046 (C1 ratio 1.0370125, density ratio 2 d0/32 = 1.037005)
+  S(7): B1(psi) = 46.9295041061, C1(psi) = 66.3679893564, d0 = 16.5920855434;  lambda = B1(psi)/B1(He+) = 1.0370053 (C1 ratio 1.0369998, density ratio 2 d0/32 = 1.0370053)
+
+D + a k + (E + F ln k)/sqrt(k) + G/k (section 43's main form, six windows up to 1e5); r(1): section 43's subtraction, r(lambda): section 138's; line fit r(1) = c + mu b
+  window           b (He+ bias)     S(5) r(1)    r(lambda)      S(6) r(1)    r(lambda)      S(7) r(1)    r(lambda)    
+  ( 100,   3000)       -2.5211        0.1674      0.2607          -0.0161     0.07719          0.01554      0.1088      
+  ( 100,  10000)      -1.41222         0.134      0.1863         -0.04468    0.007575         -0.01399     0.03827      
+  ( 300,  10000)     -0.528244       0.09131      0.1109         -0.08317    -0.06363         -0.05332    -0.03378      
+  ( 300,  30000)     -0.226531        0.1394      0.1478         -0.03367    -0.02529        -0.004175    0.004208      
+  (1000, 100000)     0.0616401        0.1854      0.1831         0.007401     0.00512          0.03865     0.03637      
+  ( 100, 100000)      -0.41769        0.1561      0.1715         -0.01966     -0.0042           0.0106     0.02606      
+  S(5): spread over the windows r(1) 0.0941, r(lambda) 0.1499;  line fit: mu = lambda_eff - 1 = -0.002254 (lambda - 1 = 0.03702), c = 0.1437, rms 0.0296
+  S(6): spread over the windows r(1) 0.09057, r(lambda) 0.1408;  line fit: mu = lambda_eff - 1 = 0.0009284 (lambda - 1 = 0.037), c = -0.03087, rms 0.0281
+  S(7): spread over the windows r(1) 0.09197, r(lambda) 0.1426;  line fit: mu = lambda_eff - 1 = 0.0004337 (lambda - 1 = 0.03701), c = -0.000751, rms 0.0286
+
+D + (E + F ln k)/sqrt(k) + G/k (section 43's second form, its three windows up to 1e4); r(1): section 43's subtraction, r(lambda): section 138's; line fit r(1) = c + mu b
+  window           b (He+ bias)     S(5) r(1)    r(lambda)      S(6) r(1)    r(lambda)      S(7) r(1)    r(lambda)    
+  ( 100,   3000)      -1.10995        0.1384      0.1795         -0.02533     0.01574         0.004566     0.04564      
+  ( 100,  10000)     -0.571362        0.1308       0.152         -0.01438    0.006765          0.01439     0.03553      
+  ( 300,  10000)     -0.144246         0.126      0.1313        -0.003401    0.001937          0.02442     0.02976      
+  S(5): spread over the windows r(1) 0.01241, r(lambda) 0.04816;  line fit: mu = lambda_eff - 1 = -0.0129 (lambda - 1 = 0.03702), c = 0.1239, rms 0.000316
+  S(6): spread over the windows r(1) 0.02193, r(lambda) 0.0138;  line fit: mu = lambda_eff - 1 = 0.02261 (lambda - 1 = 0.037), c = -0.0006119, rms 0.0006
+  S(7): spread over the windows r(1) 0.01985, r(lambda) 0.01588;  line fit: mu = lambda_eff - 1 = 0.02046 (lambda - 1 = 0.03701), c = 0.02691, rms 0.000589
+
+mu on every form, on the windows up to 1e4 and up to 1e5 (r(1) = c + mu b; S(7)); forms without an offset term carry the basis's error on windows that reach 1e5 (section 43)
+  D + E/sqrt(k)                              to 1e4 (3 windows): mu =    0.04684   c =    0.09689   rms 0.00141
+  D + E/sqrt(k)                              to 1e5 (6 windows): mu =    0.04657   c =    0.09038   rms 0.00134
+  D + (E + F ln k)/sqrt(k)                   to 1e4 (3 windows): mu =    0.03199   c =    0.03071   rms 0.000286
+  D + (E + F ln k)/sqrt(k)                   to 1e5 (6 windows): mu =    0.04019   c =    0.07474   rms 0.0159
+  D + (E + F ln k)/sqrt(k) + G/k             to 1e4 (3 windows): mu =    0.02046   c =    0.02691   rms 0.000589
+  D + (E + F ln k)/sqrt(k) + G/k             to 1e5 (6 windows): mu =    0.09889   c =    0.09263   rms 0.039
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  to 1e4 (3 windows): mu =     -0.416   c =     0.1813   rms 0.00587
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  to 1e5 (6 windows): mu =    -0.6752   c =     0.2723   rms 0.0242
+  D + a k + E/sqrt(k)                        to 1e4 (3 windows): mu =     0.0489   c =      0.162   rms 0.000706
+  D + a k + E/sqrt(k)                        to 1e5 (6 windows): mu =     0.0467   c =    0.09127   rms 0.0112
+  D + a k + (E + F ln k)/sqrt(k)             to 1e4 (3 windows): mu =    0.03215   c =    0.02884   rms 0.000552
+  D + a k + (E + F ln k)/sqrt(k)             to 1e5 (6 windows): mu =    0.03153   c =    0.02251   rms 0.00269
+  D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e4 (3 windows): mu =   -0.03423   c =   -0.06816   rms 0.00413
+  D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e5 (6 windows): mu =  0.0004337   c =  -0.000751   rms 0.0286
+
+(total 2 s)
+
+compare (section 139): mu of 2³S's rows (line fit r(1) = c + mu b, S(5), S(6), S(7)) against the sum reading's (lambda - 1) x 8 mu', mu' from hydrogenic 2s at Z = 2 (hyd_2s_pl1.fit), lambda - 1 = 0.03701
+  D + E/sqrt(k)                              to 1e4 (3 windows): mu     0.0479, 0.0464, 0.0468   2s mu'    0.1721   predicted mu     0.051
+  D + E/sqrt(k)                              to 1e5 (6 windows): mu     0.0451, 0.0463, 0.0466   2s mu'    0.1643   predicted mu    0.0486
+  D + (E + F ln k)/sqrt(k)                   to 1e4 (3 windows): mu       0.0284, 0.032, 0.032   2s mu'    0.1051   predicted mu    0.0311
+  D + (E + F ln k)/sqrt(k)                   to 1e5 (6 windows): mu     0.0223, 0.0409, 0.0402   2s mu'   0.09762   predicted mu    0.0289
+  D + (E + F ln k)/sqrt(k) + G/k             to 1e4 (3 windows): mu    -0.0129, 0.0226, 0.0205   2s mu'   0.01841   predicted mu   0.00545
+  D + (E + F ln k)/sqrt(k) + G/k             to 1e5 (6 windows): mu     -0.0576, 0.106, 0.0989   2s mu' -0.004192   predicted mu  -0.00124
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  to 1e4 (3 windows): mu     -0.167, -0.426, -0.416   2s mu'    0.3141   predicted mu     0.093
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  to 1e5 (6 windows): mu      0.515, -0.729, -0.675   2s mu'    0.2624   predicted mu    0.0777
+  D + a k + E/sqrt(k)                        to 1e4 (3 windows): mu     0.0507, 0.0484, 0.0489   2s mu'    0.1818   predicted mu    0.0538
+  D + a k + E/sqrt(k)                        to 1e5 (6 windows): mu     0.0483, 0.0463, 0.0467   2s mu'    0.1723   predicted mu     0.051
+  D + a k + (E + F ln k)/sqrt(k)             to 1e4 (3 windows): mu     0.0326, 0.0319, 0.0322   2s mu'    0.1158   predicted mu    0.0343
+  D + a k + (E + F ln k)/sqrt(k)             to 1e5 (6 windows): mu     0.0317, 0.0313, 0.0315   2s mu'    0.1074   predicted mu    0.0318
+  D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e4 (3 windows): mu  -0.0378, -0.0333, -0.0342   2s mu'   0.04743   predicted mu     0.014
+  D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e5 (6 windows): mu -0.00225, 0.000928, 0.000434   2s mu'   0.02874   predicted mu   0.00851

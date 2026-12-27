@@ -1,0 +1,57 @@
+hyd_2s_pl1 (W3c run 123): hydrogen-like 2s at Z = 2 against 1s/8 (section 138's item 4)
+  2s: phi = (1 - r)*exp(-r), E = -1/2, E4 = -5/8 (-5 Z^4/128 = -5/8), N = 1/4
+  dphi = r**2*exp(-r)/2 + 2*r*exp(-r)*log(r) - 21*r*exp(-r)/4 + 2*EulerGamma*r*exp(-r) + 2*r*exp(-r)*log(2) - 2*exp(-r)*log(r) - 2*exp(-r)*log(2) - 2*EulerGamma*exp(-r) + 9*exp(-r)/4 + exp(-r)/(2*r)
+  residual of (E - H) dphi - (H4 - E4) phi: 0; <phi|dphi> = 0; 1/r coefficient a = 1/2 (Z phi(0)/4 = 1/2)
+  constants: A1 = -7 = -7.0; B1 = sqrt2 Z^5/8 = 5.65685424949; C1 = Z^6/8 = 8.0; <p^2> = 1 (Z^2/4 = 1)
+
+  k        W(2s) L240          W(2s) L200 - L240   W(1s)/8 (He+ rows)   dW = W(2s) - W(1s)/8
+       100      -12.224883463          -1.41e-21     -21.0424400993        8.817556636
+       200     -11.3291224839          -3.76e-21     -21.1775337911        9.848411307
+       300     -10.6915018418           -6.7e-21     -21.0853471706        10.39384533
+       500      -9.8298783182           -1.4e-20     -20.8430208221         11.0131425
+      1000      -8.6414774661          -3.83e-20      -20.370431695        11.72895423
+      2000     -7.51292667063          -1.06e-19     -19.8197673257        12.30684066
+      3000     -6.90349287433          -1.93e-19     -19.4899286786         12.5864358
+      5000     -6.20070472832          -4.11e-19     -19.0848115623        12.88410683
+     10000     -5.37065290999          -1.15e-18     -18.5745621847        13.20390927
+     20000     -4.68108111299          -3.23e-18     -18.1254142776        13.44433316
+     30000     -4.33856654439          -5.92e-18     -17.8937613136        13.55519477
+     50000     -3.96512977737          -1.27e-17     -17.6345121946        13.66938242
+    100000     -3.55015319638          -3.58e-17     -17.3378129752        13.78765978
+    300000     -3.06907683351          -1.86e-16     -16.9813297957        13.91225296
+   1000000     -2.72566271969          -1.13e-15     -16.7171654545        13.99150273
+
+  per form: D_fit(W(2s)) on each window, its spread, the line fit D_fit = c + mu' b (b: He+'s bias, same form and window; density scaling gives mu' = 1/8), and the fits of dW (flat if the bias scales with the density)
+  D + E/sqrt(k)                              to 1e4 (3 windows): D_fit -6.3624 to -4.7704 (spread 1.59); mu' = 0.1721, c = -1.77387, rms 0.0061; D_fit - b/8 spread 0.436; dW fits 13.247 to 13.683; L200 - L240 at most 7.3e-19
+  D + E/sqrt(k)                              to 1e5 (6 windows): D_fit -6.3624 to -3.3442 (spread 3.02); mu' = 0.1643, c = -1.95508, rms 0.028; D_fit - b/8 spread 0.718; dW fits 13.247 to 13.965; L200 - L240 at most 1.6e-17
+  D + E/sqrt(k)                              all (8 windows): D_fit -6.3624 to -2.7854 (spread 3.58); mu' = 0.1606, c = -2.02929, rms 0.036; D_fit - b/8 spread 0.796; dW fits 13.247 to 14.043; L200 - L240 at most 3.8e-16
+  D + (E + F ln k)/sqrt(k)                   to 1e4 (3 windows): D_fit -2.7819 to -2.333 (spread 0.449); mu' = 0.1051, c = -2.07427, rms 0.00086; D_fit - b/8 spread 0.0849; dW fits 14.249 to 14.334; L200 - L240 at most 2.6e-18
+  D + (E + F ln k)/sqrt(k)                   to 1e5 (6 windows): D_fit -2.7819 to -2.1862 (spread 0.596); mu' = 0.09762, c = -2.11492, rms 0.013; D_fit - b/8 spread 0.18; dW fits 14.154 to 14.334; L200 - L240 at most 4.6e-17
+  D + (E + F ln k)/sqrt(k)                   all (8 windows): D_fit -2.7819 to -2.1733 (spread 0.609); mu' = 0.09255, c = -2.13796, rms 0.02; D_fit - b/8 spread 0.223; dW fits 14.111 to 14.334; L200 - L240 at most 1.1e-15
+  D + (E + F ln k)/sqrt(k) + G/k             to 1e4 (3 windows): D_fit -2.1401 to -2.1224 (spread 0.0177); mu' = 0.01841, c = -2.11953, rms 0.00025; D_fit - b/8 spread 0.103; dW fits 14.17 to 14.273; L200 - L240 at most 5.6e-18
+  D + (E + F ln k)/sqrt(k) + G/k             to 1e5 (6 windows): D_fit -2.1576 to -2.1224 (spread 0.0352); mu' = -0.004192, c = -2.13858, rms 0.011; D_fit - b/8 spread 0.163; dW fits 14.109 to 14.273; L200 - L240 at most 1.1e-16
+  D + (E + F ln k)/sqrt(k) + G/k             all (8 windows): D_fit -2.1747 to -2.1224 (spread 0.0523); mu' = -0.02012, c = -2.15074, rms 0.016; D_fit - b/8 spread 0.177; dW fits 14.095 to 14.273; L200 - L240 at most 2.1e-15
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  to 1e4 (3 windows): D_fit -2.1388 to -2.0726 (spread 0.0662); mu' = 0.3141, c = -2.21388, rms 0.00053; D_fit - b/8 spread 0.0398; dW fits 14.106 to 14.145; L200 - L240 at most 1.2e-17
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  to 1e5 (6 windows): D_fit -2.175 to -2.0726 (spread 0.102); mu' = 0.2624, c = -2.19527, rms 0.0041; D_fit - b/8 spread 0.0534; dW fits 14.092 to 14.145; L200 - L240 at most 2.4e-16
+  D + (E + F ln k)/sqrt(k) + (G + H ln k)/k  all (8 windows): D_fit -2.1818 to -2.0726 (spread 0.109); mu' = 0.2443, c = -2.18968, rms 0.0046; D_fit - b/8 spread 0.0549; dW fits 14.091 to 14.145; L200 - L240 at most 4.2e-15
+  D + a k + E/sqrt(k)                        to 1e4 (3 windows): D_fit -8.3286 to -5.8366 (spread 2.49); mu' = 0.1818, c = -1.46786, rms 0.0028; D_fit - b/8 spread 0.778; dW fits 12.665 to 13.443; L200 - L240 at most 2.9e-19
+  D + a k + E/sqrt(k)                        to 1e5 (6 windows): D_fit -8.3286 to -3.852 (spread 4.48); mu' = 0.1723, c = -1.76903, rms 0.05; D_fit - b/8 spread 1.22; dW fits 12.665 to 13.888; L200 - L240 at most 6.0e-18
+  D + a k + E/sqrt(k)                        all (8 windows): D_fit -8.3286 to -3.0082 (spread 5.32); mu' = 0.167, c = -1.91868, rms 0.068; D_fit - b/8 spread 1.36; dW fits 12.665 to 14.021; L200 - L240 at most 9.7e-17
+  D + a k + (E + F ln k)/sqrt(k)             to 1e4 (3 windows): D_fit -3.3642 to -2.536 (spread 0.828); mu' = 0.1158, c = -1.98569, rms 0.00067; D_fit - b/8 spread 0.0661; dW fits 14.332 to 14.398; L200 - L240 at most 9.7e-19
+  D + a k + (E + F ln k)/sqrt(k)             to 1e5 (6 windows): D_fit -3.3642 to -2.2063 (spread 1.16); mu' = 0.1074, c = -2.06362, rms 0.025; D_fit - b/8 spread 0.207; dW fits 14.191 to 14.398; L200 - L240 at most 1.8e-17
+  D + a k + (E + F ln k)/sqrt(k)             all (8 windows): D_fit -3.3642 to -2.1705 (spread 1.19); mu' = 0.1022, c = -2.10489, rms 0.035; D_fit - b/8 spread 0.271; dW fits 14.127 to 14.398; L200 - L240 at most 3.2e-16
+  D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e4 (3 windows): D_fit -2.1982 to -2.1039 (spread 0.0943); mu' = 0.04743, c = -2.07787, rms 0.0013; D_fit - b/8 spread 0.155; dW fits 14.236 to 14.391; L200 - L240 at most 2.2e-18
+  D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e5 (6 windows): D_fit -2.1982 to -2.1039 (spread 0.0943); mu' = 0.02874, c = -2.11347, rms 0.017; D_fit - b/8 spread 0.265; dW fits 14.126 to 14.391; L200 - L240 at most 4.1e-17
+  D + a k + (E + F ln k)/sqrt(k) + G/k       all (8 windows): D_fit -2.1982 to -2.1039 (spread 0.0943); mu' = 0.01682, c = -2.13373, rms 0.025; D_fit - b/8 spread 0.291; dW fits 14.1 to 14.391; L200 - L240 at most 6.4e-16
+
+  D + a k + (E + F ln k)/sqrt(k) + G/k, window by window (to 1e5): b (He+), D_fit(W(2s)), D_fit - b/8, D_fit - b
+    ( 100,   3000):    -2.5211     -2.1982383      -1.883101     0.32286003
+    ( 100,  10000):   -1.41222     -2.1430538     -1.9665262    -0.73083358
+    ( 300,  10000):  -0.528244     -2.1039225      -2.037892     -1.5756785
+    ( 300,  30000):  -0.226531     -2.1123473     -2.0840309     -1.8858162
+    (1000, 100000):  0.0616401     -2.1403272     -2.1480322     -2.2019673
+    ( 100, 100000):   -0.41769     -2.1278467     -2.0756354     -1.7101563
+
+  B1 and C1 tested on the rows: the offset form plus free b sqrt(k) and c ln k (errors in B1 and C1) on all 15 k (100 to 1e6), for 2s and for He+ (whose B1 and C1 are exact; its b and c are the fit's own bias)
+    2s       : b =  -0.000112 (-2.0e-5 of B1), c =    0.00831 (0.001 of C1), rms 0.0005
+    He+ (1s) : b =   -0.00362 (-8.0e-5 of B1), c =      0.917 (0.014 of C1), rms 0.0076
