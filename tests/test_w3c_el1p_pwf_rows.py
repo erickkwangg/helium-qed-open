@@ -105,3 +105,29 @@ def test_lin_is_linear(setup):
             i1, qp = W.lin(rec, u)
             j1, jp = W.lin(two, u)
             assert abs(j1 - 2 * i1) <= mp.mpf("1e-12") * (1 + abs(i1)) and abs(jp - 2 * qp) <= mp.mpf("1e-12") * (1 + abs(qp))
+
+
+def test_extra_read(setup, tmp_path):
+    """extra_read's step between a record and the same record with every row and residue doubled is lin of the record
+    (lin is linear), at each Phi, and its cross term between two Phi is lin's change."""
+    bases, ch, ph, at = setup
+    rec = W.run_rows(ch, ph, R.DEFAULT_PANELS, workers=2, at=at)
+    a_dir, b_dir = tmp_path / "a", tmp_path / "b"
+    os.makedirs(a_dir)
+    os.makedirs(b_dir)
+    with mp.workdps(40):
+        two = json.loads(json.dumps(rec))
+        for r in two["rows"]:
+            for u in W.PARTS:
+                for key in (u, f"{u} smooth"):
+                    r[key] = mp.nstr(2 * mp.mpf(r[key]), 30)
+        two["residue"] = {u: mp.nstr(2 * mp.mpf(v), 30) for u, v in rec["residue"].items()}
+        for om in (2, 3):       # the same rows filed as two Phi: the cross term is 0
+            for d, r in ((a_dir, rec), (b_dir, two)):
+                x = dict(r, omega=om)
+                json.dump(x, open(d / f"sep_ch2_t_phi{om}.json", "w"))
+        lines = W.extra_read(str(a_dir), str(b_dir), omega_ch=2)
+        want = mp.nstr(W.lin(rec, "Q")[0], 8)
+    q = [ln for ln in lines if ln.startswith("part Q:")][0]
+    assert f"Phi(2) {want}" in q and f"Phi(3) {want}" in q
+    assert any(ln.startswith("  cross term Phi 2 -> 3: 0.0") for ln in lines)

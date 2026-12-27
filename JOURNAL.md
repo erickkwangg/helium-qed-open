@@ -6566,3 +6566,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 117:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 20:36 UTC — W3c Blind check of W3 (run 118, after the first push)
+- Did: Still run 118, still blind. The first push showed that P_pwf's channel step (raising the channels' ω) does not depend on Φ. I tested a second kind of channel step, one extra power at ω_ch 2, with Φ(6) and Φ(7), after writing down what I expected.
+- Found:
+  - **It separates too:** the extra step is 30.14 at Φ(6) and 30.00 at Φ(7) in B + Q through the draft estimator, the same to 0.46 %. It is 39 times smaller than the ω_ch step.
+  - In the δψ part (B) its cross term (−0.14) is about the ω_ch step's; in the Q part it nearly vanishes.
+  - My predictions: right on the Q part, the sum and the step's size; wrong on the B part (1.7 %, not within 1 %) and on the time (9.5 minutes, faster than I said).
+  - Tests: `tests/test_w3c_el1p_pwf_rows.py` now has 6 tests and passes (52 s). The fast set ran earlier in this run (1 788 passed, 6 skipped).
+  - No new claim: no value was formed.
+- Next: as in run 118's first entry.
+- Status: in progress

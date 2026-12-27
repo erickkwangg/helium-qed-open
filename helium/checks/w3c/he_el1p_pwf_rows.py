@@ -41,6 +41,9 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_pwf_rows.py build NAME 
           36 G(12) nodes; files in he_el1p_pwf_sep/, named sep_ch<OMEGA_CH>_r2xa)
       python helium/checks/w3c/he_el1p_pwf_rows.py sep_read
           (the separation table through the draft estimator; output he_el1p_pwf_sep_output.txt)
+      python helium/checks/w3c/he_el1p_pwf_rows.py extra_read
+          (run 118 after the push: the extra step, omega_ch 2 with extra 1 (files in he_el1p_pwf_sep_extra/, made by
+          build(..., out_dir=SEP_EXTRA) with Phi(6) and Phi(7)) against extra 0; output he_el1p_pwf_sep_extra_output.txt)
 """
 import json
 import multiprocessing as mpc
@@ -415,6 +418,54 @@ def sep_read(path=SEP):
     return lines
 
 
+SEP_EXTRA = SEP + "_extra"      # run 118 after the push: chan_for's r2xa channels at omega_ch 2 with extra 1
+
+
+def extra_read(path_a=SEP, path_b=SEP_EXTRA, omega_ch=2):
+    """The extra step (extra 0 -> 1 at omega_ch) at each common Phi through `lin`, its change between Phi (the cross
+    term) and node by node, as sep_read does for the omega_ch step."""
+    ra = {om: r for (om, c), r in sep_records(path_a).items() if c == omega_ch}
+    rb = {}
+    for f in sorted(os.listdir(path_b)):
+        if f.endswith(".json"):
+            r = json.load(open(os.path.join(path_b, f), encoding="utf-8"))
+            if r["omega_ch"] == omega_ch:
+                rb[r["omega"]] = r
+    oms = sorted(set(ra) & set(rb))
+    lines = [f"he_el1p_pwf_rows.py extra_read (W3c run 118): the extra step, chan_for's {SEP_LADDER} channels at omega_ch "
+             f"{omega_ch} with extra 0 ({next(iter(ra.values()))['channels']}) -> extra 1 "
+             f"({next(iter(rb.values()))['channels']}), at Phi{oms}, through `lin` (as sep_read). Exploratory; never a "
+             "basis of the rule. Estimates; no value of E_L1."]
+    with mp.workdps(40):
+        for u in PARTS + ("B+Q",):
+            def li(r):
+                return (lin(r, "B")[0] + lin(r, "Q")[0]) if u == "B+Q" else lin(r, u)[0]
+            st = {om: li(rb[om]) - li(ra[om]) for om in oms}
+            lines.append(f"part {u}: extra step at fixed Phi: " + "; ".join(f"Phi({om}) {mp.nstr(v, 8)}"
+                                                                         for om, v in st.items()))
+            for o1, o2 in zip(oms, oms[1:]):
+                lines.append(f"  cross term Phi {o1} -> {o2}: {mp.nstr(st[o2] - st[o1], 6)} "
+                             f"({mp.nstr(abs(st[o2] - st[o1]) / abs(st[o1]), 3)} of the step)")
+                if u != "B+Q":
+                    parts_ = []
+                    for pan in ("P0", "P1", "P2"):
+                        def D(om):
+                            xa = {r["k"]: r for r in ra[om]["rows"] if r["panel"] == pan}
+                            xb = {r["k"]: r for r in rb[om]["rows"] if r["panel"] == pan}
+                            return {k: mp.mpf(k) * (mp.mpf(xb[k][f"{u} smooth"]) - mp.mpf(xa[k][f"{u} smooth"]))
+                                    for k in xa}
+                        d1, d2 = D(o1), D(o2)
+                        top = max(abs(v) for v in d1.values())
+                        parts_.append(f"{pan} {mp.nstr(max(abs(d2[k] - d1[k]) for k in d1) / top, 3)} "
+                                      f"(max |D| {mp.nstr(top, 4)})")
+                    lines.append("  node by node: " + "; ".join(parts_))
+    lines.append("seconds per record (phi, attach, rows on workers): " + "; ".join(
+        f"Phi({om}): {r['seconds phi']}, {r['seconds attach']}, {r['seconds rows']} on {r['workers']}"
+        for om, r in sorted(rb.items())))
+    print("\n".join(lines))
+    return lines
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "build":
@@ -433,6 +484,10 @@ if __name__ == "__main__":
     elif a and a[0] == "sep_read":
         lines = sep_read()
         with open(os.path.join(HERE, "he_el1p_pwf_sep_output.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+    elif a and a[0] == "extra_read":
+        lines = extra_read()
+        with open(os.path.join(HERE, "he_el1p_pwf_sep_extra_output.txt"), "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines) + "\n")
     else:
         raise SystemExit(__doc__)

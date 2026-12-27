@@ -16013,3 +16013,24 @@ is an estimate or an exact comparison of strings.
   build 67 s, each Φ 5.6 minutes at Φ(2) to 10.2 at Φ(7) (Φ(3) 8.0 minutes on 2 workers in the second process), the two
   jobs side by side. Memory: row workers up to 2.3 GB resident at ω_ch 3 (`ps`, shared pages counted), 10 GB of 15 in
   use at the peak with both jobs.
+- **After the push: the extra step** (`extra_read`, output `he_el1p_pwf_sep_extra_output.txt`, records
+  `he_el1p_pwf_sep_extra/`). A second kind of channel step, as section 132's extra step for P_ver's ³S: chan_for's r2xa
+  channels at ω_ch 2 with extra 1 (206, 161, 451 functions) against extra 0 (176, 145, 417), with Φ(6) and Φ(7), made by
+  `build(..., out_dir=SEP_EXTRA)` on 3 workers.
+
+  | part | extra step at Φ(6) | at Φ(7) | cross term 6 → 7 | node by node, P1 and P2 |
+  |---|---|---|---|---|
+  | B | 7.969 | 7.830 | −0.139 (1.7 %) | 0.13 % to 0.24 % |
+  | A | 7.968 | 7.831 | −0.137 (1.7 %) | 0.30 % to 0.45 % |
+  | Q | 22.170 | 22.171 | 0.0016 (0.007 %) | 0.02 % to 0.03 % |
+  | B + Q | 30.139 | 30.001 | −0.138 (0.46 %) | |
+
+  1. The extra step is 39 times smaller than the ω_ch step 2 → 3 in B + Q, and it, too, hardly depends on Φ: 0.46 % in
+     B + Q between Φ(6) and Φ(7). Its cross term in B (−0.139) is about the ω_ch step's at 6 → 7 (−0.129), so in B the
+     cross term does not shrink with the channel step here; in Q it nearly vanishes.
+  2. So a second kind of channel step separates from Φ at Φ(6) → Φ(7) (one pair of Φ, at small ω_ch; estimates).
+  - Predictions, written before the outputs (`/tmp`, copied here): (11) the extra step the same at Φ(6) and Φ(7) to 1 %
+    in B, Q and B + Q: right in Q and B + Q, wrong in B (1.7 %); (12) smaller than the ω_ch step: right (39 times);
+    (13) the job 10 to 16 minutes: wrong (9.5 minutes).
+  - Test: `tests/test_w3c_el1p_pwf_rows.py` now has 6 tests (extra_read on a record and its double); it passes (52 s).
+  - Cost: the build 25 s; Φ(6) 84 + 140 s and Φ(7) 118 + 173 s (phi, then attach and rows) on 3 workers; 9.5 minutes.
