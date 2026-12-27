@@ -6134,3 +6134,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_el1_offset.py` now has 10 tests (7 s) and passes. No code file outside `he_el1_offset.py` changed.
 - Next: as in the first entry of run 104.
 - Status: in progress
+
+## 2026-12-27 07:43 UTC — W3c Blind check of W3 (run 105)
+- Did: Run 105 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (c6db415), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 101 to 104 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet, so there are no new 2³P rows.
+  - **The question (run 104's proposal 2).** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. W3c estimates its integrand above k = 10⁴ by a fit. Run 104 proposed that the 2³P rule (not yet written) read each part's constant basis error from rows computed above the fit range. W3c already holds 2³P rows of P_pwf, half of the integrand, up to k = 10⁵ on 14 bases. New code reads them; no new build.
+- Found:
+  - **For the δψ part it works.** The rows above the fit range read that part's constant to within 1 to 7 % of its known size. The fit range alone gets it within 1 to 16 %. A small fit bias (about ±2 × 10⁻⁶) remains; it changes with the range used, not with the basis.
+  - **But a part's own rows do not fix its tail.** Each part's fit also needs its own 1/k coefficient D. The rows fix it only to about 2, and each unit of D moves the δψ part's tail by 3.7 to 5.5 in the integral. So the rule must fit the sum of the parts with appendix A's D₁ fixed, and it needs D₁ to about 0.1.
+  - **The Q part's constant is the biggest.** On the best stored basis it is 2 to 7 times the δψ part's. A fit without an offset term would carry it into the integral as 4 to 14 (0.8 to 3.1 in E_L1). For scale, the whole uncertainty of W3c's 2³S result was 1.75 in the integral. So the offset term is needed for Q too.
+  - **For Q, the rows above the fit range hurt.** Its large-k basis error already shows in them by k = 10⁵. Using them makes the fit's response to basis steps about 12 times worse.
+  - **What it means (a proposal).** The 2³P rule should fit the sum of the parts on the fit range alone, with all of appendix A's constants fixed and one offset term. Rows above the range serve only as a check of the δψ part's constant. This revises run 104's proposal for 2³P.
+  - Tests: the fast set passed (1 713 passed, 6 skipped, in two shards of 12 minutes each, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_pwf_const.py` (8 tests, 3 s) passes in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip before the helper script. My first reader compared each fit with an ill-conditioned reference; I replaced it before using its numbers. My predictions file carried a wrong time (08:09 for 07:30). Three test drafts had errors, all caught by their first run.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P, in a blind run: W3c3's rows from the DGX Spark (its four-set ³Dᵉ job first); D₁ for 2³P to about 0.1, with the gap between Φ's own D₁ and appendix A's formula; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86 and 98 to 104:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
