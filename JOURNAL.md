@@ -6212,6 +6212,6 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The gap difference between two states does not depend on the basis used to compute it.** The ω 3 and ω 4 states differ by the same amount on both bases, to 0.035.
   - The code checks out again: the ω 5 state reproduces W3c's stored rows to 17 digits. The fits are steadier on this larger basis.
   - My predictions: all four right. One test draft had a bound too tight (0.01 for a difference of 0.035); its first run caught it.
-  - Tests: `tests/test_w3c_2p_d1_gap.py` now has 11 tests (10 fast, one slow) and passes in full (40 s). No code file outside `he_2p_d1_gap.py` changed.
+  - Tests: `tests/test_w3c_2p_d1_gap.py` now has 11 tests (10 fast, one slow) and passes in full (40 s). No code file outside `he_2p_d1_gap.py` changed. The fast set, run again on the pushed commit (bf579fd) from a blind copy as before, passed too: 1 733 passed, 6 skipped, in four shards of 6 to 9 minutes.
 - Next: the first entry's proposal for the ω 5 test is done. The next size up (ω 6 or 7) needs the DGX Spark or a long run alone. Otherwise as in the first entry of run 106: W3c3's rows from the DGX Spark, then rule HE2P-E1 with D₁ = formula + scale factor × cusp error, pushed before its rows.
 - Status: in progress

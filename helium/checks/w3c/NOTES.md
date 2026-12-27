@@ -3943,7 +3943,8 @@ eight, `he_2p_pwf.py` lines 20 to 75, 114 to 208, 259 to 291 and 330 to 458, `he
 `grep`), `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `uptime` and `date`; and this run's own outputs in `/tmp`
 and this folder. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`,
 before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before
-and 0 after, the shards' file counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed).
+and 0 after, the shards' file counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed); at the end the same again on the pushed commit bf579fd
+(`/tmp/fastrepo2`, four shards).
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
@@ -14187,8 +14188,8 @@ test, so it is not in rule HE2P-E3's import closure.
 ## 122. Run 106: the gap g(Φ) between a trial state's own D₁ and appendix A's printed D₁ for 2³P, by section 43's route on Φ(2), Φ(3) and Φ(4): in form (B) it follows the s-wave cusp error with κ = 760 to 1 870, as for 2³S, so g(Φ(7)) ≈ −0.03 to −0.07; in form (A) it is 2 to 7 times smaller (blind; no integral over k for a value, no value of E_L1, no QED number)
 
 Code `he_2p_d1_gap.py` (new; rows `he_2p_d1_gap_rows.json`; outputs `he_2p_d1_gap_build_output.txt` and
-`he_2p_d1_gap_output.txt`), test `tests/test_w3c_2p_d1_gap.py` (8 tests: 7 in the fast set, 0.3 s; one marked slow, a
-smoke build of about 35 s). Blind (section 0). Every number is an estimate on finite bases; nothing is compared with the
+`he_2p_d1_gap_output.txt`), test `tests/test_w3c_2p_d1_gap.py` (11 tests, three of them after the first push: 10 in the fast set, 0.8 s; one
+marked slow, a smoke build of about 35 s). Blind (section 0). Every number is an estimate on finite bases; nothing is compared with the
 lead's or a published value. No existing code file changed; nothing imports the new file but its test, so it is not in
 rule HE2P-E3's import closure.
 
