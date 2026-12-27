@@ -13871,7 +13871,7 @@ file but its test, so it is not in rule HE2P-E3's import closure.
 ## 120. Run 104: rule HE-E1's 2³S offset d₀ read against rows above the window: T_Q's rows carry a constant of about 1.6 × 10⁻⁶ up to 10⁶ on ω 7 (about 1.1 × 10⁻⁶ on x8), T_A's about 10⁻⁷ or less, P_ver's none; the rest of d₀ is the fit taking up shape (blind; no value of E_L1 formed or changed, no QED number)
 
 Code `he_el1_offset.py` (new; output `he_el1_offset_output.txt`, the build's rows `he_el1_offset_rows.json`), test
-`tests/test_w3c_el1_offset.py` (9 tests, 7 s, in the fast set). Blind (section 0). Every number is an estimate on finite
+`tests/test_w3c_el1_offset.py` (10 tests, 7 s, in the fast set; the tenth after the first push). Blind (section 0). Every number is an estimate on finite
 bases; nothing is compared with the lead's or a published value. No existing code file changed; nothing imports the new
 file but its test, so it is not in rule HE2P-E3's import closure. The build reuses rule HE-E1's row job
 (`he_el1_rows._set_job`, unchanged) on another k list.
@@ -13910,8 +13910,8 @@ file but its test, so it is not in rule HE2P-E3's import closure. The build reus
     bottom kind of sections 114 to 117, no offset; 5 → 6 changes sign on the window.
 - **T_Q's constant on the build's rows** (`bwide`, window plus 2 × 10⁴ to 10⁶): h7s7 d₀ 1.586 × 10⁻⁶ (EFGHI+D+d) and
   1.558 × 10⁻⁶ (B's and C's shares freed), the fits without it 150 and 100 times worse in rms; to 10⁷ 1.68 and 2.01 × 10⁻⁶,
-  with worse fits (the top kind shows there). T_A: 0.8 × 10⁻⁷ to 8.8 × 10⁻⁷ by form, P_ver: no form with a constant fits
-  (rms 0.4 to 4 000 in y). On ω 6 and 5 T_Q's larger top-kind part spoils the reading (3.7 to 24 × 10⁻⁶ by form and range).
+  with worse fits (the top kind shows there). T_A: 0.55 to 8.8 × 10⁻⁷ by form and range, P_ver: no form with a constant fits
+  (rms 0.4 to 4 000 in y). On ω 6 and 5 T_Q's larger top-kind part spoils the reading (3.7 to 24 × 10⁻⁶ by form to 10⁶, up to 68 × 10⁻⁶ to 10⁷).
   On the window alone (`bwindow`, `window_parts`) T_Q's d₀ is 2.23, 3.12, 2.28 and 1.75 × 10⁻⁶ on ω 5, 6, 7 (h7s7; x7
   2.26) and x8; so in ω it is not monotone, and the steps' ratios (7 → 8)/(6 → 7) 0.74 to 0.82 against (6 → 7)/(5 → 6)
   −0.29 to −0.36 (`bratio`) give no geometric series: no extrapolation in ω is made.
@@ -13948,3 +13948,21 @@ file but its test, so it is not in rule HE2P-E3's import closure. The build reus
   the nodes there are). I first read T_A's d₀ of the window-only fit (−1.0 × 10⁻⁶) as a candidate constant; the build's
   steps and own limits show it is the fit's.
 - Cost: stored readers about 1 s each; the build 1 542 s (beside two shards of the fast tests); its readers 2 s; the tests 7 s.
+- **After the first push: rule HE-E1's value set x8 itself** (`build_x8`: `halfx` at ω 8, N 1 066, build 836 s on four
+  workers, po.py's H and S 93 s, then x8's row job at the same 21 k, 1 428 s in all; rows in the new
+  `he_el1_offset_x8_rows.json`; reader `x8`). Its rows equal run 33's x8 exactly at the window's 8 nodes. Own limits:
+  lim kT_A,N − A_A +1.09 × 10⁻⁷, lim kT_Q,N − A_Q +6.12 × 10⁻⁴, P_ver's −1.21 × 10⁻⁷. The step x7 → x8 above the window (x7
+  from run 29's `halfx` rows): T_A −7.97 to −7.89 × 10⁻⁸ from 3 × 10⁴ to 10⁶ (flat); T_Q −5.07, −5.18, −5.40 and −5.86 × 10⁻⁷
+  at 3 × 10⁴, 10⁵, 3 × 10⁵ and 10⁶. **T_Q on the window plus x8's rows to 10⁶: d₀ 8.54 × 10⁻⁷ (EFGHI+D+d) and 4.68 × 10⁻⁷
+  (B's and C's shares freed)**, the fits without it 28 and 22 times worse in rms (to 10⁷: 4.7 and −1.2 × 10⁻⁷, worse fits);
+  T_A's d₀ 0 and 8.0 × 10⁻⁷ by form (the fit gains under 1.5 times); P_ver's −0.97 to −2.3 × 10⁻⁶ by form and range (on h7s7
+  +1.2 to +9.0 × 10⁻⁶: no stable constant). So T_Q's constant on x8, read directly, is 4.7 to 8.5 × 10⁻⁷, below the first
+  entry's inference from h7s7 (1.05 to 1.24 × 10⁻⁶), and the two forms differ more here. If it is a basis gap, rule
+  HE-E1's EFGHI value holds about +0.08 to +0.14 of it in I1 (0.016 to 0.030 in E_L1): this replaces the first entry's
+  +0.17 to +0.22 (point 4 of "What it shows" and proposal 1, which read 0.2 in I1 and 0.04 in E_L1). It is 1.2 to 2.2 times
+  u_basis (0.064) and well inside u (1.747); value and u stand. Predictions written before its rows (in `/tmp`, copied
+  here): rows equal to run 33's (right); T_Q's constant 1.05 to 1.24 × 10⁻⁶ (wrong: 0.47 to 0.85 × 10⁻⁶); T_Q's step about
+  −5.3 × 10⁻⁷ at 3 × 10⁴ and larger in size toward 10⁶ (right); T_A's step flat near −8.5 × 10⁻⁸ (right, −7.9 × 10⁻⁸) and x8's
+  own T_A gap about +1.0 × 10⁻⁷ (right, +1.09 × 10⁻⁷); P_ver no constant (right). Also corrected two ranges written in the
+  first push (T_A's d₀ by form and range on h7s7, 0.55 to 8.8 × 10⁻⁷, not 0.8 to 8.8; T_Q's spoilt readings on ω 6 and 5
+  reach 68 × 10⁻⁶ to 10⁷, not 24).

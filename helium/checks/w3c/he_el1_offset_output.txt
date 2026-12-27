@@ -129,3 +129,37 @@ bwide h6s7 kPver_N (window + 8 rows to 1.0e+6): EFGHI+D rms 37.2   EFGHI+D+d rms
 bwide h5s7 kTA (window + 8 rows to 1.0e+6): EFGHI+D rms 48.2   EFGHI+D+d rms 0.543 d0 -2.512e-6   EFGHI+D+B+C rms 0.666   EFGHI+D+B+C+d rms 0.263 d0 -1.713e-6
 bwide h5s7 kTQ (window + 8 rows to 1.0e+6): EFGHI+D rms 188.0   EFGHI+D+d rms 15.3 d0 9.758e-6   EFGHI+D+B+C rms 8.62   EFGHI+D+B+C+d rms 0.527 d0 2.409e-5
 bwide h5s7 kPver_N (window + 8 rows to 1.0e+6): EFGHI+D rms 1.13e+3   EFGHI+D+d rms 72.9 d0 -5.905e-5   EFGHI+D+B+C rms 43.2   EFGHI+D+B+C+d rms 1.62 d0 -0.000121
+
+## after the first push: OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1_offset.py build_x8 4   (06:57 to 07:21 UTC; its log in full)
+he_el1_offset build: halfx at omega 8, N 1066; sets {'x8': ('halfx', 8, 7)}
+  build: N 1066, 568711 elements in 1128 groups, 1302 tasks, 4 workers
+    56895 of 568711 elements, 60 s
+    114975 of 568711 elements, 137 s
+    170775 of 568711 elements, 212 s
+    228855 of 568711 elements, 292 s
+    285435 of 568711 elements, 371 s
+    341271 of 568711 elements, 456 s
+    398103 of 568711 elements, 549 s
+    455191 of 568711 elements, 643 s
+    512023 of 568711 elements, 739 s
+    568711 of 568711 elements, 835 s
+  build of HB0, Qm, S in 836 s
+  po.py's H and S in 93 s
+set x8: psi S(7) N_psi 120; ³Pᵒ halfx at omega 8, N 1066; seconds: vectors 169; built S against po.py's exact S: max |difference| 9.0e-38; Q route with Q -> 1 against po.b_vector: 7.0e-41
+  E'_A (response R(10; 8) + D5) = -17.18951620401672   A_A = -17.59004308669912   A_Q = -16.39889273783394   A_1 = -33.98893582453306
+  <H_B> = -2.164478666582465   <P^2> = 4.365343221158795   b^T S^-1 b / N = 4.365343213008699
+  k 0: T_A,N -5.131562405885450  T_Q,N -1.091335698091262  P_ver,N 0.2487607901706574  sum -5.974137313806  closed form P_L1(0) -5.974469453483  difference 0.0003321  (10 s)
+  certified solve at k 9584.3052: largest difference from the approx parts 2.7e-62, largest radius 2.8e-53 (46 s)
+  21 nodes, solves 328 s
+total 1428 s; rows in he_el1_offset_x8_rows.json
+
+## python helium/checks/w3c/he_el1_offset.py x8   (from he_el1_offset_x8_rows.json)
+x8: rows against run 33's x8 at the window's 8 nodes: largest |difference| 0.0
+  own limits lim k X_N - A_X: kTA 1.0852e-7   kTQ 0.000612213   kPver_N -1.20903e-7
+  step x7 -> x8 above the window (x7: run 29's halfx rows): k 30000: T_A -7.97e-8, T_Q -5.07e-7   k 100000: T_A -7.91e-8, T_Q -5.18e-7   k 300000: T_A -7.9e-8, T_Q -5.4e-7   k 1000000: T_A -7.89e-8, T_Q -5.86e-7
+  x8 kTA (window + rows to 1.0e+6): EFGHI+D rms 0.544   EFGHI+D+d rms 0.544 d0 -5.29e-10   EFGHI+D+B+C rms 0.388   EFGHI+D+B+C+d rms 0.263 d0 7.98e-7
+  x8 kTQ (window + rows to 1.0e+6): EFGHI+D rms 16.4   EFGHI+D+d rms 0.579 d0 8.537e-7   EFGHI+D+B+C rms 0.167   EFGHI+D+B+C+d rms 0.00756 d0 4.676e-7
+  x8 kPver_N (window + rows to 1.0e+6): EFGHI+D rms 18.5   EFGHI+D+d rms 0.499 d0 -9.651e-7   EFGHI+D+B+C rms 0.546   EFGHI+D+B+C+d rms 0.022 d0 -1.527e-6
+  x8 kTA (window + rows to 1.0e+7): EFGHI+D rms 91.0   EFGHI+D+d rms 4.06 d0 8.861e-8   EFGHI+D+B+C rms 1.59   EFGHI+D+B+C+d rms 1.44 d0 -2.361e-8
+  x8 kTQ (window + rows to 1.0e+7): EFGHI+D rms 484.0   EFGHI+D+d rms 47.8 d0 4.697e-7   EFGHI+D+B+C rms 3.79   EFGHI+D+B+C+d rms 1.83 d0 -1.165e-7
+  x8 kPver_N (window + rows to 1.0e+7): EFGHI+D rms 1.57e+3   EFGHI+D+d rms 67.3 d0 -1.524e-6   EFGHI+D+B+C rms 65.9   EFGHI+D+B+C+d rms 1.27 d0 -2.314e-6

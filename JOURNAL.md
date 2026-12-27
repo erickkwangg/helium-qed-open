@@ -6124,3 +6124,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 103:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 07:23 UTC — W3c Blind check of W3 (run 104, after the first push)
+- Did: Still run 104, still blind. I built the rule's own value basis (ω 8) with the same rows above k = 10⁴, after writing down what I expected.
+- Found:
+  - **On the value basis itself T_Q's constant is 4.7 × 10⁻⁷ to 8.5 × 10⁻⁷** (two fit forms; the fits without it are 22 and 28 times worse). So the rule's value may be too high by +0.08 to +0.14 in the integral (0.016 to 0.030 in E_L1), inside its uncertainty, as the first entry said.
+  - My predictions: five right and one wrong: T_Q's constant on this basis came out lower than I had inferred from the smaller basis (0.5 to 0.85 against 1.05 to 1.24 × 10⁻⁶), so the possible bias is now 0.08 to 0.14 in the integral rather than 0.17 to 0.22.
+  - I also corrected two ranges in my first notes (a fitted range for T_A and one for the smaller bases); no conclusion changed.
+  - Tests: `tests/test_w3c_el1_offset.py` now has 10 tests (7 s) and passes. No code file outside `he_el1_offset.py` changed.
+- Next: as in the first entry of run 104.
+- Status: in progress

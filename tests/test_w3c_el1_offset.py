@@ -124,3 +124,18 @@ def test_pver_steps_grow_with_k(build_rows):
         v = [steps[kk]["kPver_N"][1] for kk in ks]
         assert all(b > a for a, b in zip(v, v[1:]))
         assert v[-1] > 6 * v[0]
+
+
+def test_x8_rows_and_tq_constant():
+    """Rule HE-E1's value set x8 itself (build_x8): its rows equal run 33's at the window's 8 nodes; T_Q's constant on the
+    window plus its rows to 10^6 is 4.5 to 9 x 10^-7 with and without B's and C's shares freed, the fits without it at
+    least 15 times worse; T_A's step x7 -> x8 above the window is flat near -7.9e-8 and x8's own T_A gap +1.09e-7."""
+    with mp.workdps(30):
+        r = o.x8(show=False)
+        assert r["same"] < mp.mpf("1e-25")
+        f = r["fits"]
+        for a, b in (("EFGHI+D", "EFGHI+D+d"), ("EFGHI+D+B+C", "EFGHI+D+B+C+d")):
+            assert mp.mpf("4.5e-7") < f[("1000000", "kTQ", b)]["d0"] < mp.mpf("9e-7")
+            assert f[("1000000", "kTQ", a)]["rms"] > 15 * f[("1000000", "kTQ", b)]["rms"]
+        assert all(mp.mpf("-8.1e-8") < v["kTA"] < mp.mpf("-7.8e-8") for v in r["step"].values())
+        assert mp.mpf("1.0e-7") < r["lim"]["kTA"] < mp.mpf("1.2e-7")

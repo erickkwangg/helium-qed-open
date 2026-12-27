@@ -34,6 +34,8 @@ Readers:
   built     the build's rows: bsame (against run 33's h7s7), blimits (own limits), bsteps (omega steps at each k),
             bwide (each set and part on the window plus the build's rows to 10^7 and to 10^6), bwindow (the window
             alone), bratio (the omega steps' ratios on the window and what a geometric series would leave)
+  build_x8  (after the first push) the same row job on rule HE-E1's value set x8 (`halfx` omega 8), rows in
+            he_el1_offset_x8_rows.json; reader x8
 Every number is an estimate on a finite basis; no value of E_L1 is formed or changed, nothing is compared with the lead's
 or a published value.
 
@@ -331,6 +333,8 @@ HIGH_KS = ("20000", "30000", "50000", "100000", "200000", "300000", "500000", "1
 BUILD_ROWS = os.path.join(HERE, "he_el1_offset_rows.json")
 BUILD_TMP = "/tmp/w3c_el1_offset_rows"
 BUILD_PKL = "/tmp/w3c_el1_offset_mats.pkl"
+X8_ROWS = os.path.join(HERE, "he_el1_offset_x8_rows.json")
+X8_PKL = "/tmp/w3c_el1_offset_x8_mats.pkl"
 
 
 def build_grid():
@@ -341,9 +345,11 @@ def build_grid():
     return win + list(HIGH_KS), top
 
 
-def build(workers=2, build_workers=3):
+def build(workers=2, build_workers=3, which="half7"):
     """HB0, Qm, S on `half` at omega 7 (he_pl1_fast.build, N 848) and po.py's exact H and S once; then rule HE-E1's row
-    job (he_el1_rows._set_job, unchanged) for each set of BUILD_SETS on build_grid()'s k; rows into BUILD_ROWS."""
+    job (he_el1_rows._set_job, unchanged) for each set of BUILD_SETS on build_grid()'s k; rows into BUILD_ROWS.
+    which="x8" (run 104, after the first push): the same on rule HE-E1's value basis, `halfx` at omega 8 (N 1 066),
+    set x8 only, rows into X8_ROWS."""
     import multiprocessing as mpc
     import pickle
     import time
@@ -353,30 +359,33 @@ def build(workers=2, build_workers=3):
     F, po = er.F, pa.po
     mp.mp.dps = er.ea.DPS
     t0 = time.time()
-    fb = hl.basis(7, "half", 4, 1, 1)
+    sets, big, rows_path, pkl = BUILD_SETS, ("half", 7), BUILD_ROWS, BUILD_PKL
+    if which == "x8":
+        sets, big, rows_path, pkl = {"x8": ("halfx", 8, 7)}, ("halfx", 8), X8_ROWS, X8_PKL
+    fb = hl.basis(big[1], big[0], 4, 1, 1)
     pos = {F._pkey(f): m for m, f in enumerate(fb)}
-    for label, (ladder, omega, _) in BUILD_SETS.items():
+    for label, (ladder, omega, _) in sets.items():
         assert not [f for f in hl.basis(omega, ladder, 4, 1, 1) if F._pkey(f) not in pos], label
-    print(f"he_el1_offset build: half at omega 7, N {len(fb)}; sets {BUILD_SETS}", flush=True)
-    if os.path.exists(BUILD_PKL):
-        mats = pickle.load(open(BUILD_PKL, "rb"))
-        print(f"  HB0, Qm, S read from {BUILD_PKL}", flush=True)
+    print(f"he_el1_offset build: {big[0]} at omega {big[1]}, N {len(fb)}; sets {sets}", flush=True)
+    if os.path.exists(pkl):
+        mats = pickle.load(open(pkl, "rb"))
+        print(f"  HB0, Qm, S read from {pkl}", flush=True)
     else:
         mats, tb = F.build(fb, build_workers)
         print(f"  build of HB0, Qm, S in {tb:.0f} s", flush=True)
-        pickle.dump(mats, open(BUILD_PKL, "wb"))
+        pickle.dump(mats, open(pkl, "wb"))
     t1 = time.time()
     H, S = po.build_matrices(fb, 2, sign=-1, lam=1, upper_only=True)
     print(f"  po.py's H and S in {time.time() - t1:.0f} s", flush=True)
     er._G.update({"fb": fb, "pos": pos, "mats": mats, "H": H, "S": S})
-    er.SETS, er.ROWS, er.grid = BUILD_SETS, BUILD_TMP, build_grid
-    order = sorted(BUILD_SETS, key=lambda s: -BUILD_SETS[s][1])
+    er.SETS, er.ROWS, er.grid = sets, BUILD_TMP, build_grid
+    order = sorted(sets, key=lambda s: -sets[s][1])
     with mpc.get_context("fork").Pool(workers, maxtasksperchild=1) as pool:
         for label, txt, _ in pool.imap_unordered(er._set_job, order):
             print(txt, end="", flush=True)
-    out = {label: json.load(open(os.path.join(BUILD_TMP, f"el1_{label}.json"))) for label in BUILD_SETS}
-    json.dump(out, open(BUILD_ROWS, "w"), indent=0)
-    print(f"total {time.time() - t0:.0f} s; rows in {os.path.basename(BUILD_ROWS)}", flush=True)
+    out = {label: json.load(open(os.path.join(BUILD_TMP, f"el1_{label}.json"))) for label in sets}
+    json.dump(out, open(rows_path, "w"), indent=0)
+    print(f"total {time.time() - t0:.0f} s; rows in {os.path.basename(rows_path)}", flush=True)
 
 
 PARTS = ("kTA", "kTQ", "kPver_N")
@@ -533,12 +542,54 @@ def bwindow(show=True):
     return out
 
 
+def x8(show=True):
+    """Rule HE-E1's value set x8 (`halfx` omega 8; build_x8): its rows against run 33's at the window's 8 nodes, its own
+    limits, its step from x7 above the window (T_A, T_Q: run 29's stored halfx rows at 3 x 10^4 to 10^6), and each part on
+    the window plus its rows to 10^6 and to 10^7 (d0 by form, as bwide)."""
+    mp.mp.dps = 30
+    js = json.load(open(X8_ROWS))["x8"]
+    rows = {kk: {p: mp.mpf(v) for p, v in row.items()} for kk, row in js["rows"].items()}
+    st, _ = he_el1.load("x8")
+    c = he_el1.psi_constants(7, st)
+    d = max(abs(rows[kk][p] - mp.mpf(st["rows"][kk][p])) for kk in rows if kk in st["rows"] for p in PARTS)
+    A = {"kTA": mp.mpf(st["a1a"]), "kTQ": mp.mpf(st["a1q"]), "kPver_N": mp.mpf(0)}
+    lim = {p: rows[LIMIT_KS[1]][p] - A[p] for p in PARTS}
+    pa = json.load(open(os.path.join(HERE, "he_pl1_parts_rows", "halfx.json")))
+    step = {ks: {p: rows[ks][p] - mp.mpf(pa[p][ks]) for p in ("kTA", "kTQ")} for ks in ("30000", "100000", "300000", "1000000")}
+    out = {"same": d, "lim": lim, "step": step, "fits": {}}
+    win = {kk: v for kk, v in rows.items() if kk not in HIGH_KS}
+    for top in ("1000000", "10000000"):
+        hr = {kk: rows[kk] for kk in FIT_HIGH if mp.mpf(kk) <= mp.mpf(top)}
+        for p in PARTS:
+            pts = part_points(p, c, st, win, hr)
+            for name, f in WIDE_FORMS.items():
+                sol, rms, _ = lsq(pts, f)
+                out["fits"][(top, p, name)] = {"rms": rms, "d0": sol[-1] if name.endswith("+d") else None}
+    if show:
+        print(f"x8: rows against run 33's x8 at the window's 8 nodes: largest |difference| {mp.nstr(d, 3)}")
+        print("  own limits lim k X_N - A_X: " + "   ".join(f"{p} {mp.nstr(v, 6)}" for p, v in lim.items()))
+        print("  step x7 -> x8 above the window (x7: run 29's halfx rows): " + "   ".join(
+            f"k {ks}: T_A {mp.nstr(v['kTA'], 3)}, T_Q {mp.nstr(v['kTQ'], 3)}" for ks, v in step.items()))
+        for top in ("1000000", "10000000"):
+            for p in PARTS:
+                print(f"  x8 {p} (window + rows to {mp.nstr(mp.mpf(top), 2)}): " + "   ".join(
+                    f"{n} rms {mp.nstr(r['rms'], 3)}" + (f" d0 {mp.nstr(r['d0'], 4)}" if r["d0"] is not None else "")
+                    for (t, q, n), r in out["fits"].items() if t == top and q == p))
+    return out
+
+
 def main(argv):
     mode = argv[1] if len(argv) > 1 else "all"
     if mode in ("bratio", "built"):
         bratio()
     if mode == "build":
         build(*(int(a) for a in argv[2:4]))
+        return
+    if mode == "x8":
+        x8()
+        return
+    if mode == "build_x8":
+        build(1, int(argv[2]) if len(argv) > 2 else 4, which="x8")
         return
     if mode in ("bsame", "built"):
         bsame()
