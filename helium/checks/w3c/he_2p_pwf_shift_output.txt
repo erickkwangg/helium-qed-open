@@ -1,0 +1,157 @@
+W3c run 103: is P_pwf's basis gap for 2³P an offset of the rows on rule HE-E1's tail window? (blind; estimates on finite bases; no integral over k for a value, no value of E_L1, no QED number)
+
+## The 16-node proxy tested on run 102's one-electron model (hyd_pl1_ladder.GRows' dphi part; estimates)
+Per step: d0/Delta gap by EFGHI+d on G(12)'s 8 P2 nodes in (300, 1e4) and by the proxy on (300, 1e4) [(200, 1e4), (100, 1e4)]; EFGH+d the same; the fitted tail per Delta gap by EFGHI and EFGHI+d, G(12) and proxy (300, 1e4); the total per Delta gap with the fitted offset, G(12) and proxy
+  1s Z2 r2x         -> r2xa        d0/Dg EFGHI+d G12  0.01139 proxy  0.01145 [0.0114, 0.0114]; EFGH+d G12  0.01138 proxy  0.01136 | tail/Dg EFGHI G12     1754.0 proxy     1538.0; EFGHI+d G12    -16.05 proxy    -25.43 | fitted total/Dg G12    -16.19 proxy    -26.21
+  1s Z2 r2xa        -> r2xq        d0/Dg EFGHI+d G12 0.002329 proxy  0.00221 [0.00215, 0.00209]; EFGH+d G12 0.002123 proxy  0.00206 | tail/Dg EFGHI G12      298.4 proxy      257.5; EFGHI+d G12    -63.49 proxy    -44.24 | fitted total/Dg G12    -71.75 proxy    -51.31
+  1s Z2 r2          -> r2a         d0/Dg EFGHI+d G12  0.02795 proxy  0.02635 [0.0256, 0.0247]; EFGH+d G12  0.02511 proxy  0.02424 | tail/Dg EFGHI G12     3456.0 proxy     2970.0; EFGHI+d G12    -886.2 proxy    -626.9 | fitted total/Dg G12   -1006.0 proxy    -730.7
+  1s Z2 r2          -> half        d0/Dg EFGHI+d G12  0.02358 proxy   0.0222 [0.0215, 0.0208]; EFGH+d G12  0.02114 proxy  0.02039 | tail/Dg EFGHI G12     2900.0 proxy     2491.0; EFGHI+d G12    -764.3 proxy    -539.9 | fitted total/Dg G12    -867.6 proxy    -629.5
+  1s Z2 r2xa        -> r2xxa       d0/Dg EFGHI+d G12  0.00257 proxy 0.002347 [0.00224, 0.00213]; EFGH+d G12 0.002187 proxy 0.002072 | tail/Dg EFGHI G12      280.9 proxy      238.1; EFGHI+d G12    -118.5 proxy    -82.37 | fitted total/Dg G12    -134.7 proxy     -96.4
+  1s Z2 r2xq        -> r2xql       d0/Dg EFGHI+d G12 0.001321 proxy 0.001208 [0.00115, 0.0011]; EFGH+d G12 0.001126 proxy 0.001067 | tail/Dg EFGHI G12      145.0 proxy      123.0; EFGHI+d G12    -60.27 proxy    -41.89 | fitted total/Dg G12    -68.52 proxy     -49.0
+  1s Z2 r2xql       -> r2xqll      d0/Dg EFGHI+d G12 0.0001306 proxy 0.0001183 [0.000113, 0.000107]; EFGH+d G12 0.0001101 proxy 0.0001041 | tail/Dg EFGHI G12      14.08 proxy      11.93; EFGHI+d G12    -6.214 proxy    -4.222 | fitted total/Dg G12    -7.049 proxy    -4.935
+  1s Z2 r2xa        -> r2xa deg3   d0/Dg EFGHI+d G12 0.002261 proxy 0.002147 [0.00209, 0.00203]; EFGH+d G12 0.002064 proxy 0.002004 | tail/Dg EFGHI G12      290.6 proxy      250.9; EFGHI+d G12    -60.66 proxy    -42.27 | fitted total/Dg G12    -68.52 proxy     -49.0
+  1s Z2 r2xq        -> r2xq deg3   d0/Dg EFGHI+d G12 0.0003677 proxy 0.0003361 [0.000321, 0.000305]; EFGH+d G12 0.0003134 proxy 0.000297 | tail/Dg EFGHI G12      40.36 proxy      34.22; EFGHI+d G12    -16.77 proxy    -11.65 | fitted total/Dg G12    -19.07 proxy    -13.63
+  2p Z1 r2x         -> r2xa        d0/Dg EFGHI+d G12    1.001 proxy    1.001 [1.0, 1.0]; EFGH+d G12    1.001 proxy    1.001 | tail/Dg EFGHI G12   1.556e+5 proxy   1.367e+5; EFGHI+d G12     113.4 proxy     100.5 | fitted total/Dg G12     153.9 proxy     131.1
+  2p Z1 r2xa        -> r2xq        d0/Dg EFGHI+d G12    1.002 proxy    1.003 [1.0, 1.0]; EFGH+d G12    1.003 proxy    1.003 | tail/Dg EFGHI G12   1.561e+5 proxy   1.372e+5; EFGHI+d G12     392.5 proxy     340.7 | fitted total/Dg G12     534.4 proxy     470.3
+  2p Z1 r2          -> r2a         d0/Dg EFGHI+d G12    1.001 proxy    1.001 [1.0, 1.0]; EFGH+d G12    1.001 proxy    1.001 | tail/Dg EFGHI G12   1.556e+5 proxy   1.367e+5; EFGHI+d G12     113.0 proxy     100.2 | fitted total/Dg G12     153.4 proxy     130.7
+  2p Z1 r2          -> half        d0/Dg EFGHI+d G12      1.0 proxy      1.0 [1.0, 1.0]; EFGH+d G12      1.0 proxy      1.0 | tail/Dg EFGHI G12   1.555e+5 proxy   1.367e+5; EFGHI+d G12     114.0 proxy     102.5 | fitted total/Dg G12     157.2 proxy     136.0
+  2p Z1 r2xa        -> r2xxa       d0/Dg EFGHI+d G12   0.6695 proxy   0.6701 [0.67, 0.671]; EFGH+d G12   0.6708 proxy   0.6712 | tail/Dg EFGHI G12   1.046e+5 proxy   9.193e+4; EFGHI+d G12     555.3 proxy     453.5 | fitted total/Dg G12     692.5 proxy     578.4
+  2p Z1 r2xq        -> r2xql       d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.005 proxy    1.005 | tail/Dg EFGHI G12   1.565e+5 proxy   1.375e+5; EFGHI+d G12     534.1 proxy     460.4 | fitted total/Dg G12     726.5 proxy     639.2
+  2p Z1 r2xql       -> r2xqll      d0/Dg EFGHI+d G12   0.9664 proxy   0.9666 [0.967, 0.967]; EFGH+d G12    0.967 proxy   0.9672 | tail/Dg EFGHI G12   1.505e+5 proxy   1.323e+5; EFGHI+d G12     346.9 proxy     310.5 | fitted total/Dg G12     491.4 proxy     444.1
+  2p Z1 r2xa        -> r2xa deg3   d0/Dg EFGHI+d G12    1.002 proxy    1.002 [1.0, 1.0]; EFGH+d G12    1.003 proxy    1.003 | tail/Dg EFGHI G12   1.561e+5 proxy   1.372e+5; EFGHI+d G12     375.6 proxy     326.5 | fitted total/Dg G12     511.3 proxy     450.2
+  2p Z1 r2xq        -> r2xq deg3   d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.004 proxy    1.005 | tail/Dg EFGHI G12   1.564e+5 proxy   1.375e+5; EFGHI+d G12     531.7 proxy     458.5 | fitted total/Dg G12     723.3 proxy     636.5
+  2p Z1 r2 core4    -> r2 core5    d0/Dg EFGHI+d G12    1.001 proxy    1.001 [1.0, 1.0]; EFGH+d G12    1.001 proxy    1.001 | tail/Dg EFGHI G12   1.556e+5 proxy   1.367e+5; EFGHI+d G12      96.9 proxy     84.41 | fitted total/Dg G12     131.6 proxy     109.3
+  2p Z1 r2 core5    -> r2          d0/Dg EFGHI+d G12    1.001 proxy    1.001 [1.0, 1.0]; EFGH+d G12    1.001 proxy    1.001 | tail/Dg EFGHI G12   1.556e+5 proxy   1.368e+5; EFGHI+d G12     139.5 proxy     121.6 | fitted total/Dg G12     189.6 proxy     161.5
+  2p Z1 r2          -> r2 core7    d0/Dg EFGHI+d G12    1.001 proxy    1.001 [1.0, 1.0]; EFGH+d G12    1.001 proxy    1.002 | tail/Dg EFGHI G12   1.557e+5 proxy   1.368e+5; EFGHI+d G12     187.0 proxy     162.9 | fitted total/Dg G12     254.3 proxy     219.8
+  2p Z1 r2 core7    -> r2 core8    d0/Dg EFGHI+d G12    1.001 proxy    1.002 [1.0, 1.0]; EFGH+d G12    1.002 proxy    1.002 | tail/Dg EFGHI G12   1.558e+5 proxy   1.369e+5; EFGHI+d G12     237.3 proxy     206.8 | fitted total/Dg G12     323.0 proxy     281.6
+  2p Z1 r2xq core4  -> r2xq core5  d0/Dg EFGHI+d G12    1.002 proxy    1.003 [1.0, 1.0]; EFGH+d G12    1.003 proxy    1.003 | tail/Dg EFGHI G12   1.561e+5 proxy   1.372e+5; EFGHI+d G12     362.9 proxy     312.9 | fitted total/Dg G12     494.7 proxy     432.6
+  2p Z1 r2xq core5  -> r2xq        d0/Dg EFGHI+d G12    1.003 proxy    1.003 [1.0, 1.0]; EFGH+d G12    1.004 proxy    1.004 | tail/Dg EFGHI G12   1.563e+5 proxy   1.373e+5; EFGHI+d G12     432.1 proxy     372.5 | fitted total/Dg G12     588.6 proxy     516.3
+  2p Z1 r2xq        -> r2xq core7  d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.004 proxy    1.005 | tail/Dg EFGHI G12   1.564e+5 proxy   1.374e+5; EFGHI+d G12     496.0 proxy     427.6 | fitted total/Dg G12     675.2 proxy     593.5
+  2p Z1 r2xq core7  -> r2xq core8  d0/Dg EFGHI+d G12    1.004 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.005 proxy    1.005 | tail/Dg EFGHI G12   1.565e+5 proxy   1.375e+5; EFGHI+d G12     555.5 proxy     478.8 | fitted total/Dg G12     755.4 proxy     665.0
+  2p Z1 r2xq        -> r2xq +2.5   d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.005 proxy    1.005 | tail/Dg EFGHI G12   1.565e+5 proxy   1.375e+5; EFGHI+d G12     534.1 proxy     460.4 | fitted total/Dg G12     726.5 proxy     639.2
+  2p Z1 r2xq        -> r2xq5       d0/Dg EFGHI+d G12    1.004 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.005 proxy    1.005 | tail/Dg EFGHI G12   1.565e+5 proxy   1.375e+5; EFGHI+d G12     539.5 proxy     465.0 | fitted total/Dg G12     733.1 proxy     645.0
+  2p Z1 r2xq5       -> r2xq5 +2.5  d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.004 proxy    1.005 | tail/Dg EFGHI G12   1.564e+5 proxy   1.374e+5; EFGHI+d G12     503.4 proxy     434.2 | fitted total/Dg G12     688.4 proxy     605.8
+  2p Z1 r2xa        -> r2xa +2.5   d0/Dg EFGHI+d G12    1.003 proxy    1.003 [1.0, 1.0]; EFGH+d G12    1.003 proxy    1.004 | tail/Dg EFGHI G12   1.562e+5 proxy   1.373e+5; EFGHI+d G12     414.8 proxy     359.5 | fitted total/Dg G12     564.6 proxy     496.9
+  2p Z2 r2x         -> r2xa        d0/Dg EFGHI+d G12    1.004 proxy    1.004 [1.0, 1.01]; EFGH+d G12    1.005 proxy    1.005 | tail/Dg EFGHI G12   1.566e+5 proxy   1.377e+5; EFGHI+d G12     665.6 proxy     580.8 | fitted total/Dg G12     915.3 proxy     816.2
+  2p Z2 r2xa        -> r2xq        d0/Dg EFGHI+d G12    1.006 proxy    1.006 [1.01, 1.01]; EFGH+d G12    1.007 proxy    1.008 | tail/Dg EFGHI G12   1.572e+5 proxy   1.382e+5; EFGHI+d G12     917.3 proxy     795.7 | fitted total/Dg G12    1254.0 proxy    1116.0
+  2p Z2 r2          -> r2a         d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.005 proxy    1.005 | tail/Dg EFGHI G12   1.566e+5 proxy   1.376e+5; EFGHI+d G12     664.8 proxy     580.1 | fitted total/Dg G12     914.3 proxy     815.4
+  2p Z2 r2          -> half        d0/Dg EFGHI+d G12    1.003 proxy    1.004 [1.0, 1.0]; EFGH+d G12    1.004 proxy    1.005 | tail/Dg EFGHI G12   1.565e+5 proxy   1.376e+5; EFGHI+d G12     665.8 proxy     581.7 | fitted total/Dg G12     916.8 proxy     818.5
+  2p Z2 r2xa        -> r2xxa       d0/Dg EFGHI+d G12   0.2817 proxy   0.2819 [0.282, 0.282]; EFGH+d G12   0.2823 proxy   0.2825 | tail/Dg EFGHI G12   4.408e+4 proxy   3.876e+4; EFGHI+d G12     314.7 proxy     274.8 | fitted total/Dg G12     422.4 proxy     377.5
+  2p Z2 r2xq        -> r2xql       d0/Dg EFGHI+d G12    1.006 proxy    1.007 [1.01, 1.01]; EFGH+d G12    1.008 proxy    1.008 | tail/Dg EFGHI G12   1.573e+5 proxy   1.383e+5; EFGHI+d G12     999.9 proxy     862.5 | fitted total/Dg G12    1365.0 proxy    1210.0
+  2p Z2 r2xql       -> r2xqll      d0/Dg EFGHI+d G12   0.2185 proxy   0.2161 [0.215, 0.214]; EFGH+d G12   0.2146 proxy   0.2135 | tail/Dg EFGHI G12   3.288e+4 proxy   2.882e+4; EFGHI+d G12   -1065.0 proxy    -678.1 | fitted total/Dg G12   -1153.0 proxy    -744.3
+  2p Z2 r2xa        -> r2xa deg3   d0/Dg EFGHI+d G12    1.005 proxy    1.006 [1.01, 1.01]; EFGH+d G12    1.007 proxy    1.008 | tail/Dg EFGHI G12   1.571e+5 proxy   1.381e+5; EFGHI+d G12     913.3 proxy     792.6 | fitted total/Dg G12    1249.0 proxy    1112.0
+  2p Z2 r2xq        -> r2xq deg3   d0/Dg EFGHI+d G12    1.006 proxy    1.007 [1.01, 1.01]; EFGH+d G12    1.008 proxy    1.008 | tail/Dg EFGHI G12   1.573e+5 proxy   1.383e+5; EFGHI+d G12    1000.0 proxy     862.9 | fitted total/Dg G12    1366.0 proxy    1211.0
+
+## Helium 2³P, P_pwf at omega 4 on the stored dense records (16 nodes; estimates on finite bases)
+Proxy: rule HE-E1's fits on the 16 nodes in a window; (300, 1e4) has 7 points: 300, 500, 1000, 2000, 3000, 5000, 10000
+Unit offset y = k^1.5 by the proxy, its fitted tail T1 beyond 1e4 (EFGHI, EGHI, EFGH): (300, 10000): 136511.0, 45470.7, 86587.5; (200, 10000): 119125.0, 39825.4, 76910.3; (100, 10000): 100065.0, 32552.5, 64176.7
+Records (channel sizes S, Pe, De; lim k T - A1 on Phi by part, the gap):
+  4 r2               334/ 273/  766  gap B 0.0002175, A 0.0002168
+  4 r2a              406/ 345/  982  gap B 9.58e-5, A 9.508e-5, Q 0.01003
+  4 half             526/ 465/ 1342  gap B 9.265e-5, A 9.194e-5
+  4 r2lo             478/ 417/ 1198  gap B 9.407e-5, A 9.336e-5, Q 0.009132
+  4 r2xa             502/ 441/ 1270  gap B 9.191e-5, A 9.119e-5, Q 0.002516
+  4 r2xq             646/ 585/ 1702  gap B 8.625e-5, A 8.575e-5, Q 0.0006006
+  4 r2xx             526/ 465/ 1342  gap B 0.0002059, A 0.0002052, Q 0.00552
+  4 r2xq5            670/ 609/ 1774  gap B 8.539e-5, A 8.499e-5, Q 0.0005433
+  4 r2xql            718/ 657/ 1918  gap B 8.351e-5, A 8.321e-5, Q 0.0005447
+  4 r2xxa            598/ 537/ 1558  gap B 9.185e-5, A 9.113e-5, Q 0.001374
+  4 r2x extra1       482/ 402/ 1126  gap B 7.413e-5, A 7.365e-5, Q 0.004864
+  4 r2xa extra1      554/ 474/ 1342  gap B 5.15e-5, A 5.105e-5, Q 0.001285
+  4 r2xa extra2      619/ 518/ 1438  gap B 3.111e-5, A 3.083e-5, Q 0.0008026
+  4 r2xa extra3      699/ 574/ 1562  gap B 1.971e-5, A 1.953e-5, Q 0.0006109
+  4 r2xa extra4      795/ 644/ 1717  gap B 1.3e-5, A 1.289e-5, Q 0.0005327
+  4 r2xq extra1      698/ 618/ 1774  gap B 4.957e-5, A 4.923e-5, Q 0.0005195
+
+Steps a -> b, per part: Delta gap; Delta Y/Delta gap at k = 10, 100, 1e3, 1e4, 1e5; K_off = Delta I below 1e4 (trapezoid) / Delta gap; d0/Delta gap by EFGHI+d and EFGH+d on (300, 1e4) [(200, 1e4), (100, 1e4)]; the total per Delta gap with EFGHI on (300, 1e4): A1 on Phi, own limit, fitted offset (EFGHI+d)
+  4 r2 -> 4 half (density everywhere):
+    B    Delta gap  -0.0001249  shape 0.71 1.36 1.06 0.966 0.938                K_off   10044.0  d0/Delta gap 0.9396, 0.944 [0.941, 0.943]  total/Delta gap: exact 1.401e+5, own -6405.0, fitted 2438.0
+    A    Delta gap  -0.0001249  shape 0.711 1.36 1.06 0.966 0.939               K_off   10045.0  d0/Delta gap 0.9397, 0.9441 [0.941, 0.943]  total/Delta gap: exact 1.401e+5, own -6396.0, fitted 2440.0
+  4 r2 -> 4 r2a (bottom half-steps 15, 30, 60):
+    B    Delta gap  -0.0001217  shape 0.718 1.38 1.08 0.981 0.953               K_off   10203.0  d0/Delta gap 0.9544, 0.9588 [0.956, 0.958]  total/Delta gap: exact 1.423e+5, own -4199.0, fitted 2487.0
+    A    Delta gap  -0.0001218  shape 0.718 1.38 1.08 0.981 0.953               K_off   10204.0  d0/Delta gap 0.9544, 0.9589 [0.956, 0.958]  total/Delta gap: exact 1.423e+5, own -4191.0, fitted 2489.0
+  4 r2a -> 4 r2lo (bottom half-steps 120, 240, 480):
+    B    Delta gap   -1.732e-6  shape 0.718 0.9 0.694 0.636 0.63                K_off    6598.1  d0/Delta gap 0.624, 0.625 [0.624, 0.625]  total/Delta gap: exact 9.247e+4, own -5.404e+4, fitted 1057.0
+    A    Delta gap   -1.724e-6  shape 0.722 0.901 0.693 0.635 0.628             K_off    6586.5  d0/Delta gap 0.6225, 0.6236 [0.623, 0.623]  total/Delta gap: exact 9.227e+4, own -5.424e+4, fitted 1065.0
+    Q    Delta gap  -0.0008979  shape 0.000883 0.00129 0.00258 0.00686 0.0203   K_off    47.348  d0/Delta gap 0.01121, 0.009942 [0.0107, 0.0102]  total/Delta gap: exact 1199.0, own -1.453e+5, fitted -443.7
+    B+Q  Delta gap  -0.0008996  shape 0.00226 0.00302 0.00391 0.00807 0.0215    K_off    59.962  d0/Delta gap 0.01239, 0.01113 [0.0119, 0.0114]  total/Delta gap: exact 1375.0, own -1.451e+5, fitted -440.8
+  4 r2a -> 4 r2xa (top 5120 to 40960):
+    B    Delta gap   -3.893e-6  shape 0.00443 0.00582 0.00517 0.00686 0.0138    K_off    59.901  d0/Delta gap 0.008895, 0.008286 [0.00866, 0.00841]  total/Delta gap: exact 1095.0, own -1.454e+5, fitted -208.4
+    A    Delta gap   -3.891e-6  shape 0.00443 0.00582 0.00516 0.00685 0.0138    K_off    59.786  d0/Delta gap 0.008883, 0.008274 [0.00865, 0.0084]  total/Delta gap: exact 1093.0, own -1.454e+5, fitted -208.4
+    Q    Delta gap   -0.007513  shape 0.000104 0.000466 0.00129 0.00387 0.0121  K_off    25.916  d0/Delta gap 0.006502, 0.005737 [0.00621, 0.0059]  total/Delta gap: exact 685.0, own -1.458e+5, fitted -267.7
+    B+Q  Delta gap   -0.007517  shape 0.000107 0.000468 0.00129 0.00388 0.0121  K_off    25.933  d0/Delta gap 0.006504, 0.005739 [0.00621, 0.0059]  total/Delta gap: exact 685.2, own -1.458e+5, fitted -267.6
+  4 r2xa -> 4 r2xq (second bottom step 12 to 70):
+    B    Delta gap   -5.661e-6  shape 0.807 1.16 1.06 1.01 0.997                K_off   10300.0  d0/Delta gap 0.9988, 1.001 [0.999, 1.0]  total/Delta gap: exact 1.476e+5, own 1046.0, fitted 1221.0
+    A    Delta gap   -5.441e-6  shape 0.839 1.18 1.06 1.01 0.997                K_off   10326.0  d0/Delta gap 0.9988, 1.001 [0.999, 1.0]  total/Delta gap: exact 1.476e+5, own 1119.0, fitted 1294.0
+    Q    Delta gap   -0.001915  shape 0.00127 0.00176 0.00221 0.0028 0.00453    K_off    24.998  d0/Delta gap 0.003393, 0.003219 [0.00333, 0.00325]  total/Delta gap: exact 436.4, own -1.461e+5, fitted -60.6
+    B+Q  Delta gap   -0.001921  shape 0.00365 0.00518 0.00532 0.00578 0.00746   K_off    55.279  d0/Delta gap 0.006326, 0.006158 [0.00626, 0.00619]  total/Delta gap: exact 870.0, own -1.456e+5, fitted -56.83
+  4 r2xq -> 4 r2xq5 (below the bottom: 5):
+    B    Delta gap   -8.525e-7  shape -0.114 0.652 0.984 1.01 1.0               K_off    9881.9  d0/Delta gap 1.003, 1.004 [1.0, 1.0]  total/Delta gap: exact 1.471e+5, own 587.5, fitted 86.3
+    A    Delta gap   -7.604e-7  shape -0.136 0.651 0.985 1.01 1.0               K_off    9880.8  d0/Delta gap 1.003, 1.004 [1.0, 1.0]  total/Delta gap: exact 1.471e+5, own 566.0, fitted 79.97
+    Q    Delta gap    -5.73e-5  shape 0.00089 0.0128 0.0199 0.0209 0.0231       K_off    203.37  d0/Delta gap 0.02118, 0.02112 [0.0212, 0.0211]  total/Delta gap: exact 3074.0, own -1.434e+5, fitted -28.32
+    B+Q  Delta gap   -5.815e-5  shape -0.000791 0.0221 0.0341 0.0354 0.0375     K_off    345.24  d0/Delta gap 0.03558, 0.03553 [0.0356, 0.0355]  total/Delta gap: exact 5186.0, own -1.413e+5, fitted -26.64
+  4 r2xq -> 4 r2xql (below the bottom: 5/4, 5/2, 5):
+    B    Delta gap   -2.736e-6  shape -0.0324 0.565 0.938 0.996 1.0             K_off    9653.1  d0/Delta gap 1.001, 1.001 [1.0, 1.0]  total/Delta gap: exact 1.461e+5, own -413.2, fitted -535.8
+    A    Delta gap   -2.541e-6  shape -0.0369 0.567 0.938 0.996 1.0             K_off    9652.1  d0/Delta gap 1.001, 1.001 [1.0, 1.0]  total/Delta gap: exact 1.461e+5, own -435.5, fitted -545.1
+    Q    Delta gap   -5.586e-5  shape 0.00376 0.0337 0.0577 0.0618 0.0643       K_off    596.89  d0/Delta gap 0.06236, 0.06229 [0.0623, 0.0623]  total/Delta gap: exact 9076.0, own -1.374e+5, fitted -59.99
+    B+Q  Delta gap    -5.86e-5  shape 0.00208 0.0585 0.0988 0.105 0.108         K_off    1019.7  d0/Delta gap 0.1062, 0.1061 [0.106, 0.106]  total/Delta gap: exact 1.547e+4, own -1.31e+5, fitted -82.2
+  4 r2xa -> 4 r2xxa (top 81920 to 655360):
+    B    Delta gap   -5.692e-8  shape 0.0118 0.0149 0.0114 0.0106 0.0121        K_off    109.34  d0/Delta gap 0.01073, 0.01066 [0.0107, 0.0107]  total/Delta gap: exact 1560.0, own -1.45e+5, fitted -11.71
+    A    Delta gap   -5.689e-8  shape 0.0118 0.0149 0.0114 0.0106 0.012         K_off    109.04  d0/Delta gap 0.0107, 0.01063 [0.0107, 0.0106]  total/Delta gap: exact 1556.0, own -1.45e+5, fitted -11.69
+    Q    Delta gap   -0.001142  shape 3.44e-5 0.000153 0.000422 0.00126 0.00386  K_off    8.4375  d0/Delta gap 0.0021, 0.001855 [0.00201, 0.00191]  total/Delta gap: exact 221.9, own -1.463e+5, fitted -85.73
+    B+Q  Delta gap   -0.001142  shape 3.5e-5 0.000154 0.000423 0.00126 0.00386  K_off    8.4425  d0/Delta gap 0.0021, 0.001856 [0.00201, 0.00191]  total/Delta gap: exact 222.0, own -1.463e+5, fitted -85.73
+  4 r2xx -> 4 r2xxa (bottom half-steps on the long ladder):
+    B    Delta gap  -0.0001141  shape 0.764 1.47 1.15 1.04 1.01                 K_off   10845.0  d0/Delta gap 1.014, 1.019 [1.02, 1.02]  total/Delta gap: exact 1.512e+5, own 4701.0, fitted 2664.0
+    A    Delta gap  -0.0001141  shape 0.764 1.47 1.15 1.04 1.01                 K_off   10845.0  d0/Delta gap 1.014, 1.019 [1.02, 1.02]  total/Delta gap: exact 1.512e+5, own 4703.0, fitted 2666.0
+    Q    Delta gap   -0.004146  shape 0.0159 0.0173 0.0131 0.0124 0.0124        K_off    127.06  d0/Delta gap 0.01209, 0.01222 [0.0122, 0.0122]  total/Delta gap: exact 1805.0, own -1.447e+5, fitted 33.92
+    B+Q  Delta gap    -0.00426  shape 0.036 0.0562 0.0436 0.04 0.0392           K_off    414.02  d0/Delta gap 0.03891, 0.03917 [0.039, 0.0391]  total/Delta gap: exact 5805.0, own -1.407e+5, fitted 104.3
+  4 r2xa -> 4 r2xa extra1 (extra power 0 -> 1):
+    B    Delta gap   -4.041e-5  shape 0.143 0.797 0.996 1.0 1.0                 K_off    9917.0  d0/Delta gap 1.0, 1.0 [1.0, 1.0]  total/Delta gap: exact 1.465e+5, own 23.71, fitted 1.967
+    A    Delta gap   -4.014e-5  shape 0.144 0.799 0.996 1.0 1.0                 K_off    9918.5  d0/Delta gap 1.0, 1.0 [1.0, 1.0]  total/Delta gap: exact 1.465e+5, own 26.94, fitted 4.975
+    Q    Delta gap   -0.001231  shape 0.00387 0.0243 0.0285 0.0287 0.0303       K_off    283.57  d0/Delta gap 0.0292, 0.02903 [0.0291, 0.0291]  total/Delta gap: exact 4221.0, own -1.423e+5, fitted -56.21
+    B+Q  Delta gap   -0.001271  shape 0.00829 0.0489 0.0593 0.0596 0.0611       K_off    589.77  d0/Delta gap 0.06006, 0.0599 [0.06, 0.0599]  total/Delta gap: exact 8745.0, own -1.378e+5, fitted -54.36
+  4 r2xa extra1 -> 4 r2xa extra2 (extra 1 -> 2):
+    B    Delta gap   -2.039e-5  shape 0.0437 0.639 0.972 0.998 0.999            K_off    9788.3  d0/Delta gap 0.9994, 0.9994 [0.999, 0.999]  total/Delta gap: exact 1.462e+5, own -348.0, fitted -266.1
+    A    Delta gap   -2.022e-5  shape 0.0436 0.64 0.972 0.998 0.999             K_off    9789.7  d0/Delta gap 0.9994, 0.9994 [0.999, 0.999]  total/Delta gap: exact 1.462e+5, own -346.4, fitted -263.7
+    Q    Delta gap  -0.0004825  shape 0.00217 0.0307 0.0415 0.0416 0.0432       K_off     411.2  d0/Delta gap 0.04209, 0.04192 [0.042, 0.042]  total/Delta gap: exact 6111.0, own -1.404e+5, fitted -55.01
+    B+Q  Delta gap  -0.0005029  shape 0.00385 0.0554 0.0792 0.0804 0.0819       K_off    791.36  d0/Delta gap 0.0809, 0.08073 [0.0808, 0.0808]  total/Delta gap: exact 1.179e+4, own -1.347e+5, fitted -63.57
+  4 r2xa extra2 -> 4 r2xa extra3 (extra 2 -> 3):
+    B    Delta gap    -1.14e-5  shape 0.0132 0.511 0.95 0.996 0.999             K_off    9682.2  d0/Delta gap 0.9994, 0.9992 [0.999, 0.999]  total/Delta gap: exact 1.459e+5, own -561.9, fitted -468.0
+    A    Delta gap    -1.13e-5  shape 0.0133 0.512 0.951 0.996 0.999            K_off    9684.0  d0/Delta gap 0.9994, 0.9992 [0.999, 0.999]  total/Delta gap: exact 1.46e+5, own -558.7, fitted -464.4
+    Q    Delta gap  -0.0001917  shape 0.00125 0.0403 0.0649 0.0654 0.0669       K_off    644.56  d0/Delta gap 0.06581, 0.06565 [0.0658, 0.0657]  total/Delta gap: exact 9588.0, own -1.369e+5, fitted -53.72
+    B+Q  Delta gap  -0.0002031  shape 0.00192 0.0668 0.115 0.118 0.119          K_off    1151.9  d0/Delta gap 0.1182, 0.1181 [0.118, 0.118]  total/Delta gap: exact 1.724e+4, own -1.293e+5, fitted -76.98
+  4 r2xa extra3 -> 4 r2xa extra4 (extra 3 -> 4):
+    B    Delta gap   -6.707e-6  shape 0.00462 0.399 0.924 0.993 0.999           K_off    9565.5  d0/Delta gap 0.9993, 0.999 [0.999, 0.999]  total/Delta gap: exact 1.457e+5, own -789.9, fitted -690.6
+    A    Delta gap   -6.641e-6  shape 0.0046 0.4 0.925 0.993 0.999              K_off    9567.6  d0/Delta gap 0.9993, 0.999 [0.999, 0.999]  total/Delta gap: exact 1.457e+5, own -786.0, fitted -686.3
+    Q    Delta gap   -7.822e-5  shape 0.000754 0.0518 0.102 0.104 0.105         K_off    1019.2  d0/Delta gap 0.1042, 0.1041 [0.104, 0.104]  total/Delta gap: exact 1.522e+4, own -1.313e+5, fitted -54.47
+    B+Q  Delta gap   -8.492e-5  shape 0.00106 0.0793 0.167 0.174 0.176          K_off    1694.2  d0/Delta gap 0.1749, 0.1748 [0.175, 0.175]  total/Delta gap: exact 2.552e+4, own -1.21e+5, fitted -104.7
+  4 r2xq -> 4 r2xq extra1 (extra 0 -> 1 on r2xq):
+    B    Delta gap   -3.668e-5  shape 0.0471 0.739 0.984 0.999 1.0              K_off    9849.3  d0/Delta gap 0.9999, 0.9999 [1.0, 1.0]  total/Delta gap: exact 1.463e+5, own -205.9, fitted -193.5
+    A    Delta gap   -3.652e-5  shape 0.0472 0.74 0.984 0.999 1.0               K_off    9850.2  d0/Delta gap 0.9999, 0.9999 [1.0, 1.0]  total/Delta gap: exact 1.463e+5, own -205.6, fitted -192.4
+    Q    Delta gap   -8.106e-5  shape 0.0335 0.345 0.411 0.406 0.406            K_off    4043.3  d0/Delta gap 0.405, 0.4049 [0.405, 0.405]  total/Delta gap: exact 5.935e+4, own -8.716e+4, fitted 14.88
+    B+Q  Delta gap  -0.0001177  shape 0.0377 0.468 0.589 0.59 0.591             K_off    5852.0  d0/Delta gap 0.5903, 0.5903 [0.59, 0.59]  total/Delta gap: exact 8.644e+4, own -6.007e+4, fitted -50.04
+
+## P_ver's stored G(12) steps (W3c runs 99 to 101) under rule HE-E3's fitted offset (estimates)
+Per step: Delta g; below 1e4 per Delta g (K, G(12)); A = total / below with EFGHI, EFGHI+d and EFGH+d on G(12)'s P2 nodes in (300, 1e4); the fitted offset d0 over the step's Delta Y at the last P2 node (k 9584)
+  3Pe omega 2 bottom density r2x -> r2xa           Delta g  0.0001447  K   7.299e+5  A: EFGHI   27.87, EFGHI+d  -10.56, EFGH+d  -5.684  d0/Delta Y(9584) 1.71, 1.5
+  3Pe omega 2 extra 0 -> 1 on r2xa                 Delta g   5.093e-5  K   4.084e+5  A: EFGHI   26.21, EFGHI+d  -8.409, EFGH+d  -4.504  d0/Delta Y(9584) 1.58, 1.41
+  3Pe omega 2 set (5, 3/5) on r2xa                 Delta g   6.308e-5  K     3.9e+5  A: EFGHI   26.05, EFGHI+d   -8.18, EFGH+d   -4.39  d0/Delta Y(9584) 1.57, 1.4
+  3Pe omega 2 set (5, 3/5) on r2x                  Delta g  0.0002074  K   6.274e+5  A: EFGHI   27.52, EFGHI+d   -10.1, EFGH+d  -5.431  d0/Delta Y(9584) 1.68, 1.48
+  3Pe omega 2 extra 0 -> 1 on the set basis        Delta g   1.042e-6  K   9.029e+4  A: EFGHI   25.12, EFGHI+d  -6.206, EFGH+d   -3.51  d0/Delta Y(9584) 1.46, 1.34
+  3Pe omega 4 set (5/4, 2) on the two-set basis    Delta g  3.545e-10  K   4.066e+4  A: EFGHI   50.69, EFGHI+d  -24.79, EFGH+d  -13.72  d0/Delta Y(9584) 2.03, 1.75
+  3De omega 2 set (5/4, 2) on the set basis        Delta g   2.053e-5  K   2.599e+4  A: EFGHI   42.21, EFGHI+d  -21.64, EFGH+d  -12.55  d0/Delta Y(9584) 2.11, 1.83
+  3De omega 2 sets (5, 2) and (5/2, 2)             Delta g   1.356e-6  K   7.738e+4  A: EFGHI   18.78, EFGHI+d 0.07526, EFGH+d   3.929  d0/Delta Y(9584) 0.839, 0.674
+  3S omega 2 extra 0 -> 1 on r2xa                  Delta g  0.0005991  K   5.916e+4  A: EFGHI   24.01, EFGHI+d  -4.092, EFGH+d  -2.354  d0/Delta Y(9584) 1.29, 1.21
+  3S omega 2 c <= 2 and the cap                    Delta g   0.001203  K  -2.929e+4  A: EFGHI  -28.01, EFGHI+d    20.4, EFGH+d   13.56  d0/Delta Y(9584) 3.62, 3.13
+  3S omega 2 extra 0 -> 1 on section 111's basis   Delta g   2.414e-5  K   2.526e+5  A: EFGHI   24.75, EFGHI+d  -6.403, EFGH+d  -3.501  d0/Delta Y(9584) 1.46, 1.33
+  3S omega 4 extra 0 -> 1 on section 111's basis   Delta g    2.67e-9  K    8.01e+5  A: EFGHI   27.01, EFGHI+d  -9.637, EFGH+d  -5.054  d0/Delta Y(9584) 1.65, 1.45
+  3S omega 4 extra 1 -> 2 on section 111's basis   Delta g  5.806e-10  K   5.471e+5  A: EFGHI   27.84, EFGHI+d  -10.15, EFGH+d  -5.336  d0/Delta Y(9584) 1.67, 1.47
+
+## 2³S: rule HE-E1's basis steps on psi = S(7) (W3c run 33's stored rows on G(12); estimates)
+Per step and part: below 1e4 (G(12)); Delta Y at P2 nodes k 104, 429, 1334, 3866, 9584; d0 of EFGHI+d on (300, 1e4) and d0/Delta Y(9584); the step's total with EFGHI and with EFGHI+d
+  h7s7  -> x7  kTA      below   -7.296e-8  Delta Y -2.146e-11 -5.537e-12 -5.851e-12 -6.689e-12 -7.355e-12  d0 -8.116e-12 (1.1)  total EFGHI  -1.2869e-6, EFGHI+d   5.5298e-8
+  h7s7  -> x7  kTQ      below  -5.5062e-5  Delta Y -1.942e-9 -2.52e-9 -3.85e-9 -5.383e-9 -7.146e-9  d0  -1.124e-8 (1.57)  total EFGHI  -0.0014019, EFGHI+d  0.00045775
+  h7s7  -> x7  kPver_N  below  -7.2687e-5  Delta Y -3.843e-10 -6.364e-10 -1.899e-9 -5.586e-9 -1.399e-8  d0  -4.148e-8 (2.96)  total EFGHI  -0.0035698, EFGHI+d   0.0032902
+  x7    -> x8  kTA      below -0.00084125  Delta Y -3.607e-8 -9.029e-8 -9.311e-8 -8.473e-8 -8.125e-8  d0  -7.922e-8 (0.975)  total EFGHI   -0.013223, EFGHI+d -0.00012163
+  x7    -> x8  kTQ      below  -0.0051205  Delta Y -2.53e-7 -5.446e-7 -5.439e-7 -5.16e-7 -5.066e-7  d0  -5.053e-7 (0.998)  total EFGHI   -0.083327, EFGHI+d  0.00024387
+  x7    -> x8  kPver_N  below   0.0036604  Delta Y -5.067e-8 3.207e-7 3.785e-7 3.751e-7 3.823e-7  d0   4.139e-7 (1.08)  total EFGHI    0.064538, EFGHI+d  -0.0039167

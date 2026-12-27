@@ -3791,6 +3791,53 @@ first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/pr
 read that file. Run 86's journal entry asked the owner to put that line into the prompt of W3c's runs; runs 98 to 101
 repeated it, and run 102 repeats it.
 
+### Run 103 (2026-12-27, start 05:40 UTC): the slip of runs 5 to 102; nothing of the lead's seen
+
+Run 103 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 102 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 96 to 102 (the session's start-up context listed the
+   last five of them) and the repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md PREREGISTRATION.md README.md DEVIATIONS.md && grep -n "^## " JOURNAL.md |
+   tail -8`: six line counts and the journal's last eight headings, all W3c's (runs 99 to 102).
+3. `sed -n 5932,6063p JOURNAL.md`: W3c's run 99 to 102 entries only (the journal's end).
+
+Then `ls helium/checks/w3c/ | head -100` and `print_entry.py W3c | head -c 200` (the heading and the start of W3c's status
+line), then `print_entry.py W3c` into a file in `/tmp`: its byte and line counts, each line's number, length and first 600
+characters, `print_entry.py` itself in full, lines 4 to 6 in full, the status line's first 7 000 characters (W3c's run 102
+and 101 parts) and the notes line's last 4 000; from there on the rule was kept.
+Also seen, all allowed: this file's byte and line counts, its last 30 `## ` headings, lines 1 to 40 (cut at 400 characters
+a line), section 0's last eight `### ` headings, run 101's and 102's records (lines 3 690 to 3 793), section 118 in full
+(cut at 3 000 characters a line), sections 44 and 45's first 78 lines (cut at 1 800), and a `grep` for rule HE-E1's
+headings; W3c's own code (`hep_el1_tail.py` lines 1 to 215, `hyd_pwf_tail.py` lines 1 to 150 and 150 to 300 and its `def`
+lines, `hyd_ver_gap.p2_nodes`, `he_2p_pwf_gap.py` lines 1 to 90 and its `def` lines, `he_2p_pwf.py` lines 1 to 60 and 325
+to 375, `he_2p_ver_pe_tail.py` lines 1 to 80, 123 to 200 and 224 to 236 and its `def` lines, `he_2p_ver_s_tail.py` lines
+125 to 165 and 238 to 262 and its `def` lines, `he_2p_ver_sets.py` lines 52 to 90, `hyd_pl1_ladder.py` lines 40 to 60,
+152 to 177 and 246 to 300 and a `grep`, `he_el1.py`'s `def` lines); W3c's stored data and outputs (the keys, fields,
+limits and node counts of `he_2p_pwf_gap_rows.json`, `he_2p_pwf_s_rows.json`, `he_2p_pwf_cap_rows.json`,
+`he_2p_pwf_qsplit_rows.json`, `he_2p_pwf_rows/` and `he_2p_pwf_ps_rows/`, one record's rows in full, the file names and
+keys of `he_el1_rows/` and `el1_x8.json`'s fields and first three rows, the keys of `hyd_pwf_tail_rows.json`,
+`he_2p_ver_pe_tail_rows.json` and `he_2p_ver_s_tail_rows.json`, and `he_el1_output.txt` lines 1 to 30, W3c's own 2³S
+value); `tests/test_w3c_hyd_pwf_tail.py` lines 1 to 45 and `tests/conftest.py`'s W3c lines (a `grep`);
+`tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `uptime`, `pgrep` and `date`; and this run's own outputs in `/tmp`
+and this folder. The fast tests ran from a copy of the repository in `/tmp` (without `.git`, taken before any change of
+this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34, the shards' word counts and
+counts of `test_w3_`, and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their line
+numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## ` heading
+before the new entry (W3c's own), `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull --rebase`
+and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+
+**Decision for run 103.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97 and 99 to 101: nothing of the lead's was seen. So it ran section 118's proposal 3 in helium: whether P_pwf's basis
+gap for 2³P is an offset of the rows on rule HE-E1's tail window (section 119). Its transcript holds no number of the
+lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -13689,3 +13736,82 @@ published value. No existing code file changed; nothing imports the new file but
   So in a state like 2³P the part of a P_pwf gap that belongs to the diffuse electron should sit on the fit's window and
   the part that belongs to the compact electron beyond it, whichever functions fill them; the fitted offset's d₀ reads
   the first (proposal 3 above). The model has one electron, so this is a guess for helium, not a test. Cost 2 s.
+
+## 119. Run 103: P_pwf's basis gap for 2³P on rule HE-E1's tail window (section 118's proposal 3, in helium): the δψ part's gap is an offset on the window, the Q part's lies mostly beyond it; the fitted offset on helium's P_ver steps and on rule HE-E1's 2³S step (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code `he_2p_pwf_shift.py` (new; output `he_2p_pwf_shift_output.txt`, the model's proxy rows `he_2p_pwf_shift_rows.json`),
+test `tests/test_w3c_2p_pwf_shift.py` (8 tests, 6 s, in the fast set). It reads W3c's stored records only (runs 33, 70 to
+90, 99 to 101) and computes run 102's model at 9 more nodes. Blind (section 0). Every number is an estimate on finite
+bases; nothing is compared with the lead's or a published value. No existing code file changed; nothing imports the new
+file but its test, so it is not in rule HE2P-E3's import closure.
+
+- **Why.** Section 118 found on the one-electron model that an offset g of P_pwf's rows on the tail window moves rule
+  HE-E1's estimate by (K + T1) g, 16.5 times g K with EFGHI (A1 on Φ), and that rule HE-E3's fitted offset (EFGHI+d)
+  removes it; its proposal 3 asked for the helium test: d₀ of an EFGHI+d fit of a stored P_pwf step's ΔY against the
+  step's Δgap (the model: 1.00 on the window, under 0.03 beyond).
+- **Data and proxy.** The stored dense ω 4 records of P_pwf for 2³P (`he_2p_pwf_gap_rows.json`, 14 with dense rows: T_d in
+  forms (B) and (A) and T_Q; `he_2p_pwf_ps_rows`' r2 and half, T_d only; all 16 on one Φ and one δψ, equal 'A1 direct')
+  hold 16 nodes, 7 of them in (300, 10⁴), not G(12)'s P2 nodes. Y = kT; a step's Δgap is the change of the stored
+  lim kT (A1 on Φ cancels); below 10⁴ by the trapezoid on the 16 nodes (section 113's estimator). The proxy: rule HE-E1's
+  fits on those 7 points (one degree of freedom for EFGHI+d; (200, 10⁴) and (100, 10⁴) as variants). **The proxy tested**
+  on run 102's model (all 39 of section 118's steps; rows at 9 nodes from 100 to 10⁴ computed here, each basis's limit
+  equal to the stored one to 10⁻³⁵): d₀/Δgap equals G(12)'s to 0.0024 where it is above 0.03, and to 10 % where it is below
+  (the 1s's gaps beyond the window); the proxy's EFGHI tail is 0.847 to 0.879 of G(12)'s (in helium's P_ver runs 99 to 101
+  found 0.83 to 0.87); its unit-offset tail T1 is 1.365 × 10⁵ (G(12) 1.554 × 10⁵).
+- **Helium, the δψ part** (forms B and A alike, to 1 %). On the 11 bottom, density, below-bottom and extra steps (r2 →
+  half, r2 → r2a, r2xa → r2xq, r2xq → r2xq5, r2xq → r2xql, r2xx → r2xxa, r2xa → extra1 → … → extra4, r2xq → r2xq
+  extra1) ΔY/Δgap is 0.94 to 1.04 at k = 10⁴ and 0.94 to 1.01 at 10⁵, and d₀/Δgap 0.940 to 1.019 by EFGHI+d and EFGH+d on
+  all three windows: **the δψ gap is an offset on the window**, the model's diffuse 2p kind. The two top steps (r2a →
+  r2xa, r2xa → r2xxa) give d₀/Δgap 0.009 and 0.011 (beyond the window, the model's compact 1s kind), r2a → r2lo (half-steps
+  120 to 480) 0.62. Per Δgap by the proxy on (300, 10⁴), the 11 steps: 1.40 to 1.51 × 10⁵ with A1 on Φ and EFGHI (by the
+  model's proxy ratio about 1.6 to 1.7 × 10⁵ on G(12)); −790 to +4 700 with the basis's own limit (the top steps
+  −1.45 × 10⁵); −691 to +2 666 with the fitted offset (along r2xa's extra series +2, −266, −468, −691).
+- **Helium, the Q part.** Its gap lies mostly beyond the window: d₀/Δgap 0.002 to 0.062 on the density, bottom,
+  below-bottom and top steps (r2xa → r2xxa 0.0021, r2xa → r2xq 0.0034, r2xq → r2xql 0.062); along r2xa's extra series a
+  growing share on the window, 0.029, 0.042, 0.066, 0.104; on r2xq's extra step 0.405. Per Δgap: 222 to 5.9 × 10⁴ with
+  EFGHI and A1 on Φ (by the share on the window), −1.46 to −0.87 × 10⁵ with the own limit (it removes what the rows lack),
+  −444 to +34 with the fitted offset (−86 to +34 but for the two steps from r2a). P_pwf = T_d + T_Q holds both kinds in one
+  gap: d₀/Δgap of B+Q 0.002 to 0.59.
+- **P_ver's stored G(12) steps under the fitted offset** (`ver`; 13 steps of ³Pᵉ, ³Dᵉ and ³S at ω 2 and 4, runs 99 to
+  101): A = total/below is +18.8 to +50.7 with EFGHI, −24.8 to +0.08 with EFGHI+d and −13.7 to +3.9 with EFGH+d (the ω 2
+  ³S step c ≤ 2 with the cap, a mixture with K < 0 (section 117): −28.0, +20.4, +13.6). The bottom kind (³Pᵉ's ω 2 density
+  step, ³S's two ω 4 extra steps on section 111's basis): +27.0 to +27.9 with EFGHI, −9.6 to −10.6 with EFGHI+d, the
+  model's +28 and −11 (section 118); the fit takes 1.65 to 1.71 times ΔY at k 9 584 for an offset.
+- **2³S, rule HE-E1's step x7 → x8** (`s2`; ω 7 → 8 on halfx, ψ S(7), run 33's stored rows on G(12), by part): ΔY is flat
+  on the window in all three parts (T_A −9.0 to −8.1 × 10⁻⁸, T_Q −5.4 to −5.1 × 10⁻⁷, P_ver +3.2 to +3.8 × 10⁻⁷ from k 429
+  to 9 584; d₀/ΔY(9 584) 0.975, 0.998, 1.08): an offset on the window. With EFGHI the parts move I1 by −0.0132, −0.0833,
+  +0.0645 (sum −0.03201, run 33's I1[x8] − I1[x7] to 10⁻⁹), with EFGHI+d by −0.0001, +0.0002, −0.0039 (sum −0.00379, the
+  difference of run 33's printed +d readings; Σ d₀ −1.71 × 10⁻⁷, as printed). The ladder step h7s7 → x7 moves the window by
+  under 10⁻⁸ (top kind). Run 33 printed x8 with EFGHI+d: I1 lower by 0.456, d₀ 2.756 × 10⁻⁶, rms 0.003 against EFGHI's
+  0.024; and 0.456 = d₀ (K + T1) = 2.756 × 10⁻⁶ × 1.654 × 10⁵. So the 2³S rows carry an offset of 2.76 × 10⁻⁶ on the window,
+  which the ω step moves by 6 %. If it is a basis gap, as the 2³P δψ test suggests, rule HE-E1's EFGHI value holds about
+  +0.46 of it in I1 (0.097 in E_L1): more than u_basis (0.064 in I1) covers, less than the whole u (1.747).
+- **What it shows.**
+  1. Section 118's prediction holds in helium for P_pwf's δψ part: its gap is an offset on the window, so with A1 on Φ
+     and EFGHI it moves the estimate by 1.4 to 1.7 × 10⁵ per unit gap, 14 to 17 times gap × K.
+  2. The Q part's gap is mostly of the other kind (beyond the window), with a share on it that grows along the extra
+     series to 0.1 (0.4 on r2xq).
+  3. The fitted offset takes both kinds: |total per Δgap| at most 2 700 for δψ and 444 for Q on every stored step (at
+     least 55 times below EFGHI's for a gap on the window); the own limit fails on the top steps and on Q.
+  4. In helium, as in the model, P_ver's bottom kind has A −10 with the fitted offset against +28 with EFGHI.
+  5. Rule HE-E1's 2³S basis step is an offset on the window too, in all three parts.
+- **What it means (proposals; a later blind run decides).**
+  1. Rule HE2P-E1 should fit the offset (EFGHI+d, rule HE-E3's term), on all of P_L1, and count P_pwf's basis term with
+     the +d totals by kind (up to 2 700 per unit δψ gap on the window, 450 per unit Q gap; a rough guess for what r2xa
+     extra4 leaves: 0.01 to 0.05 in I1) and P_ver's terms with the +d form's A (−10 for the bottom kind, −4 to −25 for the
+     others), and take U_CAL as twice the +d form's He⁺ error (0.35).
+  2. If the rule keeps EFGHI with A1 on Φ, P_pwf's δψ term is about 1.66 × 10⁵ × gap on G(12): about 2 in I1 on r2xa
+     extra4 (δψ gap 1.3 × 10⁻⁵), larger than the whole u of W3c's 2³S result.
+  3. 2³S: a blind run should compute x8's own large-k limits (lim kT_A,N − A_A and lim kT_Q,N − A_Q on ψ, and P_ver's
+     offset) to see whether d₀ = 2.76 × 10⁻⁶ is a basis gap. If it is, rule HE-E1's u_basis misses about 0.46 in I1 (0.097
+     in E_L1), still inside its u; whether to record a deviation is the owner's decision.
+  4. Confirm the proxy in helium: P_pwf on G(12)'s P2 nodes for one stored step (about 20 minutes a record at ω 4 on four
+     workers).
+- Not covered: helium's P_pwf on G(12); P_pwf's channels apart; ω other than 4; the trapezoid below 10⁴ on 16 nodes (an
+  estimate); 2³S's basis limits.
+- My slips: the order slip of section 0. My first test draft compared a 40-digit number with a 15-digit one (its first
+  run caught it; it now compares the stored strings), and three of its bounds were too tight (the fitted Q totals reach
+  −444 on the steps from r2a, the 1s proxy tails 0.847 of G(12)'s), caught against the output before that run; I dropped
+  one assertion that checked nothing.
+- Cost: the helium steps 4 s from stored records; the model's proxy rows 41 s on two workers (7 s once stored); `ver` and
+  `s2` under 1 s each; the tests 6 s.

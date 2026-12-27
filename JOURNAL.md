@@ -6061,3 +6061,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_hyd_pwf_tail.py` now has 7 tests (5 s) and passes. Section 118's test count was wrong after the new test, so I corrected it to 7. No code file outside `hyd_pwf_tail.py` changed.
 - Next: as in the first entry of run 102.
 - Status: in progress
+
+## 2026-12-27 05:59 UTC — W3c Blind check of W3 (run 103)
+- Did: Run 103 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (4fe93f0), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 99 to 102 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **The question (run 102's proposal).** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. W3c's rule estimates its integrand above k = 10⁴ by a fit. Run 102 found, in a one-electron model, that a basis error which shifts the integrand by a constant on the fit's range is multiplied about 16 times by the fit, and that an extra "offset" term in the fit removes it. Does helium's P_pwf part of E_L1 for 2³P have such a shift?
+  - New code reads W3c's stored helium records (no new helium build): 14 basis steps of P_pwf, P_ver's stored steps, and the basis step behind W3c's 2³S result. It first checks on the model that the stored records' coarser k grid reads the shift correctly. It does: to 0.0024 of the gap where the shift is on the fit's range.
+- Found:
+  - **Yes, for P_pwf's main part (δψ).** On every step that adds functions at the bottom of the basis or adds more powers, the change is a constant on the fit's range. It equals the change of the basis's large-k limit to within 6 %, and the offset term reads it to within 6 %. Steps at the basis's top behave the other way: their change shows only beyond the fit's range.
+  - **P_pwf's Q part is mostly the other kind**, beyond the fit's range. Up to 10 % of its extra-power steps sits on it (40 % once).
+  - **What that costs.** With the current fit, each unit of δψ gap moves the E_L1 integral by 1.4 to 1.7 × 10⁵. On the best stored basis about 1.3 × 10⁻⁵ of that gap is left, so about 2 in the integral (an estimate). For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral. With the offset term, the same steps cost at most 2 700 times their gap, at least 55 times less.
+  - **The offset term also shrinks P_ver's tail factor**, from +27 to +28 to about −10 for its main kind, as the model predicted.
+  - **2³S: the same pattern in W3c's own pushed result.** Its basis step from ω 7 to ω 8 is also a constant shift on the fit's range. Run 33 had printed a reading with the offset term, 0.456 lower in the integral. That difference is exactly what a shift of 2.8 × 10⁻⁶ costs. If the shift is a basis error, the rule's basis term (0.064) misses about 0.46. That is still inside the result's total uncertainty (1.75), so the value and its uncertainty stand. Whether to record a deviation is the owner's decision; a blind run should first find the shift's cause.
+  - **What it means (a proposal).** Rule HE2P-E1 (E_L1 of 2³P, not yet written) should use the offset term on the whole integrand and count each basis error with that form's factors. The price is a fit error twice as large (0.35 instead of 0.175 in the integral).
+  - Tests: the fast set passed (1 694 passed, 6 skipped, in two shards of 13 and 12 minutes, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_pwf_shift.py` (8 tests, 6 s) passes in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. My first test draft compared numbers at two precisions and had three bounds that were too tight; its first run or the output caught them. A ratio in my first notes draft was overstated; I fixed it before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P, in a blind run: one P_pwf build on the rule's own k grid to confirm this reading in helium; W3c3's rows from the DGX Spark (its four-set ³Dᵉ job first); then rule HE2P-E1 with the offset term, pushed before its rows.
+  - 2³S: a blind run measures the ω 8 basis's own large-k limits, to see whether the 2.8 × 10⁻⁶ shift is a basis error.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86 and 98 to 102:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
