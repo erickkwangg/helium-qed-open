@@ -16697,6 +16697,12 @@ or a least-squares fit, except the exact constants.
      across the six windows than the unscaled ones?) and then uses whichever holds for 2³P. That λ sets the scale of
      the k^(−3/2) terms is a first-order argument, not tested here; the bias also comes from higher terms, which need
      not scale with λ.
+  4. A one-electron test of the scaling for a later run (not made here): hydrogenic 2s at Z = 2 has 1s's local Z,
+     1/8 of its density at the nucleus (the printed B₁ and C₁ give √2 Z⁵/8 and Z⁶/8) and another energy. If fits of
+     ΔW = W(2s) − W(1s)/8 stay flat across the windows while W(2s)'s own fits move with them, the bias scales with
+     the density to first order; no exact D₁ of 2s is needed. It needs 2s's δφ in closed form (a SymPy ansatz with
+     1/r, ln r and polynomial terms, as `dphi_2p`; the δ terms give the 1/r coefficient Z/4, as for 1s; E4 =
+     −5Z⁴/128) and a 2s state in hyd_2p_pl1_tail's radial code (channel l = 1, as 1s).
   - Predictions, written at 23:34 UTC before the output (`/tmp`, copied here): (8) with the 1s part scaled by 0.99,
     the residual below 10⁻²⁰ with scale 0.99, and −0.01 × 1s's bias to 10⁻²⁰ with scale 1: right (7.4 × 10⁻²⁴).
     (9) 0.01 × |1s's bias| at most 0.026 on the six windows and below 10⁻³ on (1 000, 10⁵): right (0.025 2 and
