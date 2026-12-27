@@ -4408,6 +4408,40 @@ count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `
 record gives it) and the journal has no DGX Spark run. So this run took up run 116's next item, the row driver, for
 P_ver's part (section 133). Its messages hold no number of the lead's, so later runs may read them.
 
+### Run 118 (2026-12-27, start 19:32 UTC): the slip of runs 5 to 117; nothing of the lead's seen
+
+Run 118 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd ... && git log --oneline | head -5 && ls`, the slip of runs 5 to 117 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log line of W3c run 117 (the session's start-up context listed the same five)
+   and the repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && grep -n "^## " JOURNAL.md | tail -8`: line counts (`CLAIMS.md` 215)
+   and the journal's last eight headings, the rule's way to list them. All eight were W3c's (runs 113 to 117).
+3. `sed -n 6415,6542p JOURNAL.md`: W3c's own entries of runs 114 to 117, by their headings' line numbers. Allowed by the
+   rule, but before `print_entry.py`.
+
+From there on the rule was kept. Also seen, all allowed: `ls` of this folder (first 100 names, and its `el1p` names);
+`print_entry.py W3c` (first a 2 000-character preview of the folder listing printed with it, then kept in `/tmp`: each
+line's length and first 150 characters, the status field's first 12 000 characters, lines 3 and 5 to 7 in full, the
+notes field's first 6 000 characters); `print_entry.py W3c2` and `W3c3` (each line's first 400 characters); this file's
+last 12 `## ` headings, section 133 in full and section 0's records of runs 116 and 117; W3c's own code
+(`he_el1p_pwf.py` and `he_el1p_rows.py` in full, `he_el1p.py` lines 1 to 64 and 169 to 222 and its `def` lines,
+`he_el1p_pver.py`'s `lin_rec`, `he_2p_pwf_gap.py`'s `install`, a `grep` of `he_2p_pwf.py`'s `PREC`, `LADDERS`, `SETS`,
+`QMON` and `def rows` lines, `tests/test_w3c_el1p_rows.py` lines 1 to 120); `tools/test_shards.py` lines 1 to 40;
+`nproc`, `free`, `uptime`, `ps` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from
+a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of this run) with the
+`tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0 after, the shards' file counts and
+their counts of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 118.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 117: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` (their status as W3c's
+record gives it) and the journal has no DGX Spark run. So this run took up run 117's next item, P_pwf's row driver and
+its rows' separation test at small ω (section 134). Its messages hold no number of the lead's, so later runs may read
+them.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
