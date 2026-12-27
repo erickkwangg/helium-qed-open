@@ -6176,6 +6176,6 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The two parts trade their constants on the fit range, but their sum is fixed.** What the δψ part gains, the Q part loses, and the sum moves by only 0.2 %. This supports the first entry's proposal: fit one constant for the sum of the parts, not one per part.
   - **A correction to my first entry.** I called Q's error in the rows above the fit range a "top" error, from the steepest end of the basis. That label was wrong: a basis with a 16 times steeper end shows the same thing. It is the part of Q's basis error that lies beyond the fit range. The notes and task lines now say so.
   - My predictions: two right, one half right, one wrong (the δψ reading on the rule's own fit points was right only with the rows above, and its D and tail there were wrong).
-  - Tests: `tests/test_w3c_2p_pwf_const.py` now has 10 tests (5 s) and passes. No code file outside `he_2p_pwf_const.py` changed.
+  - Tests: `tests/test_w3c_2p_pwf_const.py` now has 10 tests (5 s) and passes. No code file outside `he_2p_pwf_const.py` changed. The fast set, run again on the pushed commit (fd07d24) from a blind copy as before, passed too: 1 723 passed, 6 skipped, in four shards of 10 to 11 minutes.
 - Next: as in the first entry of run 105.
 - Status: in progress
