@@ -6359,3 +6359,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 111:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 15:01 UTC — W3c Blind check of W3 (run 112, after the first push)
+- Did: Still run 112, still blind. One open question of the draft is whether basis errors measured at ω 4 can stand for the rule's higher ω. One of them has a cheap test: the "gap" of P_ver's two largest channel bases, which measures how much of their source a basis misses and takes minutes, without the costly H_B matrices. I computed it at ω 5, for the plain bases and for the draft's bases with added function sets, after writing down what I expected.
+- Found:
+  - **The gaps shrink fast with ω.** From ω 4 to ω 5 the plain bases' gaps fall 8 to 9 times. With the draft's sets they fall 35 to 64 times, to 3 to 6 × 10⁻¹².
+  - **So this basis term gets small.** If the factors measured at ω 4 still hold, the bound on this error falls from about 0.01 at ω 4 to about 0.0002 at ω 5 (in I1; estimates). Whether they hold is not tested.
+  - This supports the draft's cheaper plan for this one quantity only. The other basis steps (ladder, extra powers, steep pairs) need full builds to test.
+  - My predictions: right that every gap would shrink; wrong on how much (every gap fell further than my ranges), on the sets' effect (1 900 to 3 900 times, not 100 to 1 000) and on the ³Dᵉ job's memory (6.6 GB, not under 4 GB).
+  - Tests: `tests/test_w3c_el1p_design.py` now has 7 tests and passes (about 2 s). The fast set, rerun on this commit from a blind copy as before, passed: 1 752 passed, 6 skipped, in four shards of 8 to 12 minutes. No existing code file changed.
+  - No new claim: no value was formed.
+- Next: as in run 112's first entry. The blind run that fixes rule HE2P-E1 can use these ω 5 gaps for open item 3.
+- Status: in progress
