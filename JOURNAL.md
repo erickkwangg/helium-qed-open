@@ -5993,3 +5993,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_2p_ver_sets.py` now has 5 tests (1 s) and passes. No code file outside `he_2p_ver_sets.py` changed.
 - Next: as in the first entry of run 100.
 - Status: in progress
+
+## 2026-12-27 04:56 UTC — W3c Blind check of W3 (run 101)
+- Did: Run 101 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (d1b265b), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 98 to 100 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Took up run 100's open point, the ³S channel's tail.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_ver part for 2³P has three channels (³S, ³Pᵉ, ³Dᵉ). Runs 98 to 100 found that in ³Pᵉ a basis step moves W3c's fitted tail above k = 10⁴ 8 to 50 times more than the part below 10⁴. ³S had not been checked.
+  - New code reads the stored ³S steps through the same tail rule and builds ³S on that rule's full k grid: four small builds at ω 2 (3 to 6 minutes each), then the ³S basis chosen in run 95 at the full size ω 4, with and without one extra power (16 and 17 minutes). I wrote my predictions down before each set of builds started.
+- Found:
+  - **³S has the same tail problem.** Each ³S basis step moves the fitted tail 14 to 40 times more than below 10⁴, by kind. On the plain basis, one ladder step moves the integral by 0.075 below 10⁴ but by about 1.9 with the tail.
+  - **On the ³S basis chosen in run 95, the one step left is of the "bottom" kind**, the kind of ³Pᵉ's main missing piece. Its shape in k is ³Pᵉ's to within about 20 %. It moves the integral by 0.002 below 10⁴ and 0.058 with the tail.
+  - **What that basis still leaves is small** (estimates): about 0.02 with one extra power (0.005 to 0.03 by fit form and window, at most 0.04), about 0.08 without (at most 0.15). For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - The quick 16-node stand-in for the tail rule gives 0.83 to 0.87 of the full grid's tail, as in ³Pᵉ.
+  - My predictions: the two ω 4 ones right in every part. Of the four at ω 2, two right, one half right (the step's shape was right, its size per unit gap 40 % below my range), one wrong (at ω 2 the big ³S step is a mixture, not the flat kind seen at ω 4).
+  - **What it means (a proposal).** Rule HE2P-E1 can keep run 95's ³S basis with one extra power. It can count that basis's term as gap × K × A of the bottom kind, about 0.02. ³Pᵉ's bottom-kind bound covers ³S too.
+  - Tests: the fast set passed (1 677 passed, 6 skipped, in two shards of 10 and 13 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_ver_s_tail.py` (9 tests, 1 s) passes in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. My first table reader merged the ω 2 and ω 4 steps under one key and printed one range backwards; I fixed both before writing anything down. A first test draft had an assertion that checked nothing; I replaced it.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: W3c3's rows from the DGX Spark (its four-set ³Dᵉ job first); P_pwf's parts through the tail; A for rule HE2P-E1's own estimator by kind if it differs from rule HE-E1's; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86 and 98 to 100:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

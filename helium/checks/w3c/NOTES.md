@@ -3687,6 +3687,48 @@ with their output in files in `/tmp` of which only the exit codes and byte count
 to 97 and 99: nothing of the lead's was seen. So it built P_ver's ³Pᵉ part at ω 4 on the two-set basis and ³Dᵉ's
 second piece at ω 2 (section 116). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 101 (2026-12-27, start 04:20 UTC): the slip of runs 5 to 100, and a `tail` of the journal as in runs 34, 36, 39, 56, 91, 93 to 95, 98 and 100; nothing of the lead's seen
+
+Run 101 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 100 (an unfiltered `git log`). It printed
+   only W3c's own record: run 99's and 100's commits and log lines (the session's start-up context listed the same five)
+   and the repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && tail -c 12000 JOURNAL.md`: three line counts and the journal's last
+   12 000 bytes: the end of W3c's first run 98 entry and W3c's second run 98 entry and its run 99 and 100 entries only
+   (the `tail` slip of runs 34, 36, 39, 56, 91, 93 to 95, 98 and 100).
+
+Then `print_entry.py W3c`: its first 20 000 bytes (the heading and the start of the status line, W3c's run 100 to 91
+parts), then into a file in `/tmp`: each line's number and first 300 characters, lines 3 to 7 cut at 6 000 characters,
+the notes line's byte count and last 6 000 characters; from there on the rule was kept. Also `print_entry.py W3c2` and
+`W3c3` (W3c's own sub-tasks, cut at 2 500 characters a line) and `print_entry.py` itself in full.
+Also seen, all allowed: this folder's first 100 names; this file's line count, its first 40, middle and last 30 `## `
+headings, the `### ` headings of runs 89 to 100, lines 1 to 30 and 3 640 to 3 690 (run 100's record), section 116 in
+full (cut at 3 000 characters a line), a `grep` for HE2P-E1 and for rule headings (line numbers and first 300 characters),
+a `grep` for c_S(Φ), and section 111's cost lines; W3c's own code (`he_2p_ver_pe_tail.py` lines 1 to 280,
+`he_2p_ver_c2.py` lines 1 to 160, `he_2p_ver_lnk.py` lines 1 to 90, `he_2p_ver_pe.py`'s `install`, `he_2p_ver_pe_v.py`'s
+`exact_c` and `gapsS`, `he_2p_pwf_cap.Swapped`, `he_2p_ver_sets.py`'s `C_PHI` and `residual`, the `def` lines of six
+files); W3c's stored data (the keys, sizes and timings of the records of `he_2p_ver_c2_rows.json`,
+`he_2p_ver_lnk_rows.json` and `he_2p_ver_pe_tail_rows.json`; lines 1 to 12 and 36 to 70 of `he_2p_ver_pe_v_output.txt`);
+`tests/test_w3c_2p_ver_sets.py` in full and a `grep` of W3c's tests for folder scans; `tools/test_shards.py` lines 1 to
+40; `nproc`, `free`, `uptime`, `pgrep` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests
+ran from a copy of the repository in `/tmp` (without `.git`, taken before any change of this run) with the `tests/test_w3_*`
+files deleted by name unprinted (only their count, 34, the shards' word counts and counts of `test_w3_`, and pytest's
+progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes
+no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+At the end: W3c's entry edited by a script that changes only that entry's lines and prints their line numbers and
+lengths, this file edited by a script that prints only its line count, the journal's last `## ` heading before the new
+entry (W3c's own), `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull --rebase` and `git push`
+with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+
+**Decision for run 101.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 and 100: nothing of the lead's was seen. So it put P_ver's ³S part through rule HE-E1's tail estimator
+(section 117). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -13380,3 +13422,108 @@ changed. Every number is an estimate on finite bases; nothing is compared with t
   mix whose K lies between the small kind's and the bottom kind's, as if about 8 % of their Δg were bottom-kind remainder
   (a guess). Either way, per Δg with the tail these steps move E_L1 14 to 18 times less than the bottom kind
   (2.0 × 10⁷ at ω 2). The test file's fifth test reads this build.
+
+## 117. Run 101: P_ver's ³S part of 2³P through rule HE-E1's tail estimator: the ³S steps carry the same tail factors as ³Pᵉ's, and on section 111's ³S basis the extra step left is of the bottom kind (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: the new `he_2p_ver_s_tail.py` (`build`: P_ver's ³S part alone, he_2p_ver_lnk.rows with channels ("S",) under
+he_2p_pwf_cap.Swapped, as he_2p_ver_c2.build, at the 16 stored nodes and G(12)'s 36; readers `sizes`, `stored`, `steps`,
+`shape`, `table` and `residual`). Records in the new `he_2p_ver_s_tail_rows.json`. Output
+`he_2p_ver_s_tail_output.txt` (with the predictions, written before the builds started, unchanged). Test `tests/test_w3c_2p_ver_s_tail.py` (9 tests, 1 s). Nothing
+imports the new file but its test; no existing code file changed. Every number is an estimate on finite bases; nothing
+is compared with the lead's or a published value.
+
+- **Why.** Runs 98 to 100 (sections 114 to 116) found that a basis step of P_ver's ³Pᵉ and ³Dᵉ parts moves rule HE-E1's
+  fitted tail (hep_el1_tail: y = k^1.5 R fitted on G(12)'s P2 nodes with k ≥ 300, integrated beyond 10⁴) 8 to 50 times
+  more than the part below 10⁴, by kind, and proposed basis terms gap × K × A for rule HE2P-E1. Section 116 left the ³S
+  channel's tail open. Sections 110 to 112 chose P_ver's ³S basis for the rule: the steep pairs with c ≤ 2 and total
+  degree ≤ ω (chan_for_cap at raise 1, cmax 2; 790 functions at ω 4 on r2xa), on which the extra step 0 → 1 below 10⁴
+  was +0.0021, 0.025 of the plain one, "the rest growing with k".
+- **The stored ω 4 steps, by the 16-node proxy** (`stored`, `table`; Y_S = k [p_S − c_S], the full row with the 2³S pole,
+  each record's own c_S; Δg the fall of the ³S gap c_S(Φ) − c_S; A = (below + tail)/below with EFGHI on (300, 10⁴), the
+  value's form, and in brackets its range over the three forms and windows):
+
+  | ³S step at ω 4 on r2xa | Δg | ΔI1 below 10⁴ | K below 10⁴ | [10⁴, 10⁵] / below | ΔY's growth | A |
+  |---|---|---|---|---|---|---|
+  | r2x → r2xa (density) | 8.48 × 10⁻⁸ | +0.0752 | 8.86 × 10⁵ | 23.1 | k^0.371 | 25.8 (3.8 to 45) |
+  | r2xa → r2xq (second bottom step) | 6.26 × 10⁻⁸ | +0.0123 | 1.97 × 10⁵ | 18.9 | k^0.294 | 20.9 (4.0 to 34) |
+  | r2xq → r2xql (below κ = 10) | 5.06 × 10⁻⁸ | +0.0125 | 2.47 × 10⁵ | 22.8 | k^0.361 | 24.6 (4.1 to 42) |
+  | extra 0 → 1 | 7.85 × 10⁻⁷ | +0.0855 | 1.09 × 10⁵ | 11.2 | k^0.118 | 15.7 (3.6 to 24) |
+  | extra 1 → 2 | 3.32 × 10⁻⁷ | +0.0375 | 1.13 × 10⁵ | 9.8 | k^0.051 | 14.7 (3.5 to 22) |
+  | + c = 2 | 1.34 × 10⁻⁶ | +0.1504 | 1.12 × 10⁵ | 9.2 | k^0.007 | 14.6 (3.6 to 22) |
+  | c = 2: + cap | 1.07 × 10⁻⁷ | +0.0089 | 8.3 × 10⁴ | 40.1 | k^0.405 | 40.7 (5.6 to 70) |
+  | c = 2: extra 0 → 1 | 5.60 × 10⁻⁸ | +0.0141 | 2.52 × 10⁵ | 20.3 | k^0.326 | 21.7 (4.0 to 35) |
+  | c = 2 and cap: extra 0 → 1 | 2.67 × 10⁻⁹ | +0.00212 | 7.94 × 10⁵ | 23.3 | k^0.394 | 23.4 (4.0 to 40) |
+
+  Δg and ΔI1 equal run 97's `gapsS` (section 113) to the printed digits (the test). The low ends of the ranges come from
+  the window (300, 8 100), where the proxy fits 5 parameters to 6 nodes.
+- **³S's kinds.** Flat (+ c = 2 and the plain extra steps: K 1.1 × 10⁵, k^0.01 to 0.12, A 15 to 16); small and fast (the
+  cap: K 8 × 10⁴, k^0.4, A 41); bottom (the density step and the extra step on section 111's basis: K 8 to 9 × 10⁵, k^0.37
+  to 0.39, A 23 to 26 by the proxy, 27 on G(12)); and between (r2xq, r2xql and the extra step on the c = 2 basis: K 2 to
+  2.5 × 10⁵, k^0.29 to 0.36, A 21 to 25). ³S's bottom kind has 0.65 to 0.72 of ³Pᵉ's K (1.23 × 10⁶, k^0.415; section
+  116) and about its A (28); its flat kind's K is 6 times below ³Pᵉ's flat kind's.
+- **ω 2 on G(12)** (`build r2xa 2 1` with no words, extra1, raise=1 cmax=2 and extra1 raise=1 cmax=2: 176, 206, 336 and
+  366 functions, 160 to 374 s each with one worker beside the fast tests; gaps to c_S(Φ) = 0.222 447 800 901 307 430 39
+  at ω 2: 1.24 × 10⁻³, 6.44 × 10⁻⁴, 4.02 × 10⁻⁵ and 1.61 × 10⁻⁵). Check: the two chan_for builds equal the stored records
+  "2 r2xa" and "2 r2xa extra1" in c_S to every stored digit and in Y_S at the 16 nodes exactly.
+
+  | ³S step at ω 2 on r2xa (G(12)) | Δg | ΔI1 below 10⁴ | K below 10⁴ | [10⁴, 10⁵] / below | growth | A | G(12) / proxy tail |
+  |---|---|---|---|---|---|---|---|
+  | extra 0 → 1 | 5.99 × 10⁻⁴ | +35.4 | 5.92 × 10⁴ | 16.5 | k^0.209 | 24.0 | 1.15 |
+  | + c ≤ 2 and cap | 1.20 × 10⁻³ | −35.2 | −2.93 × 10⁴ | −24.9 | k^0.622 | −28.0 | 1.21 |
+  | c ≤ 2 and cap: extra 0 → 1 | 2.41 × 10⁻⁵ | +6.10 | 2.53 × 10⁵ | 20.0 | k^0.329 | 24.8 | 1.16 |
+  | extra 1: + c ≤ 2 and cap | 6.28 × 10⁻⁴ | −64.6 | −1.03 × 10⁵ | −6.4 | (sign change) | −4.4 | 1.34 |
+
+  (G(12)/proxy with EFGHI on (300, 10⁴); on (700, 10⁴) G(12) gives 0.82 to 0.91 of the proxy, on (300, 8 100) 1.8 to 2.5
+  times.) ω 2's ³S gaps are 300 to 800 times ω 4's, and its steps are large mixtures: the c ≤ 2 and cap step moves I1
+  below 10⁴ by −35 and its fitted tail by +1.0 × 10³. So ω 2 serves here only to compare G(12)'s estimator with the proxy.
+- **Predictions** (written at 04:26:35 UTC, before the ω 2 builds started):
+  1. Right: the plain extra step reproduces the stored one (Δg and the trapezoid exactly; G(12)'s K 0.8 % above it).
+  2. Three of four right: G(12)'s tail with EFGHI on (300, 10⁴) is 1.15, 1.21 and 1.16 times the proxy's (predicted 1.0 to
+     1.25); the fourth step, whose ΔY changes sign between 10⁴ and 10⁵, 1.34.
+  3. Half right: the extra step on the c ≤ 2 and cap basis is 20.0 times larger on [10⁴, 10⁵] than below and has A 24.8,
+     both inside the predicted ranges, but its ΔY grows as k^0.329, just below the range's 0.33, and its K, 2.5 × 10⁵, is
+     below the predicted 4 × 10⁵ to 1.2 × 10⁶. At ω 2 it is the "between" kind of ω 4's c = 2 extra step (2.52 × 10⁵,
+     k^0.326, 20.3).
+  4. Wrong: at ω 2 the c ≤ 2 and cap step is not flat (K −2.9 × 10⁴, the tail +8.5 × 10⁵ per Δg, ΔY growing as k^0.62).
+- **ω 4 on G(12): section 111's basis itself** (`build r2xa 4 2 raise=1 cmax=2` and `... extra1 raise=1 cmax=2`: 790 and 842
+  functions, 939 s and 1 041 s with two workers each, side by side). Check: both equal the stored 16-node records "4 r2xa
+  cap+1 cmax2" and "4 r2xa extra1 cap+1 cmax2" of he_2p_ver_c2_rows.json in c_S to every stored digit and in Y_S at the 16
+  nodes exactly. Their step (Δg 2.670 × 10⁻⁹): K below 10⁴ by G(12) **8.01 × 10⁵** (0.8 % above the trapezoid), ΔY growing as
+  k^0.394, 23.1 times more on [10⁴, 10⁵] than below; rule HE-E1's estimator makes its total **2.16 × 10⁷ × Δg** with EFGHI
+  on (300, 10⁴) (A 27.0; G(12)'s tail 1.17 times the proxy's), 6.3 × 10⁶ (EGHI), 1.21 × 10⁷ (EFGH), 2.86 × 10⁷ (EFGHI on
+  (700, 10⁴)) and 1.85 × 10⁷ (EFGHI on (300, 8 100)): 0.53 to 2.9 × 10⁷ by form and window. So this step moves the
+  integral by 0.0021 below 10⁴ and by **0.058** (0.014 to 0.076) with the tail.
+  Prediction 5 (written at 04:35:21 UTC, before these builds started): right (both records equal the stored ones). Prediction
+  6: right in every part (K within 3 % of the trapezoid's, the tail ratio 1.05 to 1.25, the total 2.0 to 2.3 × 10⁷, the
+  terms 0.019 to 0.023 and 0.075 to 0.085). The proxy corrected by ω 2's ratio gave the same terms to 1 %.
+- **What it shows.**
+  1. **³S has ³Pᵉ's tail problem.** Its steps move rule HE-E1's fitted tail 14 to 40 times more than the part below 10⁴
+     (A 15 to 41 by kind). On the plain basis the density step r2x → r2xa moves the integral by 0.075 below 10⁴ and by
+     about 1.9 with the tail (16-node proxy; 0.29 to 3.4 by form and window).
+  2. **On section 111's ³S basis the extra step left is of the bottom kind** (on G(12) at ω 4: K 8.0 × 10⁵, k^0.39, A 27).
+     With the tail it moves the integral by about 0.058 (0.014 to 0.076 by form and window), against 0.0021 below 10⁴
+     alone.
+  3. **What that basis leaves**, gap × K_total of the bottom kind by the ω 4 step on G(12) (`residual`): **0.079 at
+     extra 0** (gap 3.64 × 10⁻⁹) and **0.021 at extra 1** (gap 9.66 × 10⁻¹⁰) with EFGHI on (300, 10⁴); over the three
+     forms and windows 0.019 to 0.104 and 0.005 to 0.028; at most 0.145 and 0.039 by the largest K_total of the nine
+     stored ω 4 steps (the density step's, on (700, 10⁴), with ω 2's ratio). Which kind the rest is was not measured; it
+     is the bottom kind if the extra powers go on as they did (the last one left 0.27 of the gap). For scale: the whole
+     uncertainty of W3c's 2³S result was 1.75 in the same integral.
+- **What it means (proposals for rule HE2P-E1; a later blind run decides).**
+  1. Take P_ver's ³S basis as section 111's with one extra power (842 functions at ω 4 on r2xa). Count its basis term as
+     gap × K_total of the bottom kind: about 0.02 (0.005 to 0.028 by form and window; at most 0.04 by the largest ³S
+     K_total measured), next to the extra step's own 0.058 with the tail.
+  2. ³S's bottom-kind K_total (0.53 to 2.9 × 10⁷ per Δg by form and window, 2.16 × 10⁷ with EFGHI on (300, 10⁴)) is
+     0.6 to 0.7 of ³Pᵉ's (0.85 to 4.7 × 10⁷, section 115), as the shape test finds per node (`shape`: the step's ΔY/Δg is
+     0.74 to 0.60 of ³Pᵉ's bottom step's at every node from k = 100 to 10⁵; the c = 2 step's ratio falls sevenfold from
+     k = 500 to 10⁵, the cap step's changes sign). So ³Pᵉ's bottom-kind bound, 1.6 × 10⁶ × A per Δg with A that of the
+     rule's estimator, covers ³S too where a remainder's kind is unknown.
+  3. On section 111's basis a denser ladder (r2xq, r2xql) can move ³S by at most its gap × K_total; the rule needs no
+     denser ³S ladder if it counts that term.
+- Not covered: ³S at ω 5 and 6; whether the gap bound holds for a top-kind remainder (section 114: a source above the
+  ladder's top gives ΔY ≈ −k Δg, which no K of the bottom kind bounds); P_pwf's parts through the tail; ³Dᵉ at ω 4 (W3c3).
+- My slips: the order slip of section 0. My first `print_entry.py` call was cut by `head` (a broken pipe, no harm).
+- Cost (OMP_NUM_THREADS=1, beside the two fast-test shards on four cores, load up to 11): the ω 2 builds 160, 200, 343
+  and 374 s with one worker each; the ω 4 builds 939 s and 1 041 s with two workers each, side by side after the tests
+  (the channel matrices 614 s and 656 s); memory about 4 GB in use when looked at; the readers about a second; `sizes` a
+  second per basis.
