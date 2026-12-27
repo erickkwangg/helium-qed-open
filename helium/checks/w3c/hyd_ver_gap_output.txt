@@ -66,3 +66,24 @@ vs Ver (n = 0)               4.89e-55
 3p <p (1/r) p>               2.67e-51
 large k: |P_ver + g| at 1e13 6.15e-16
 large k: g                   0.000367
+
+tail (python helium/checks/w3c/hyd_ver_gap.py tail):
+tail: W3c's tail estimator on the 8 P2 nodes of G(12) with k >= 300 (k = 9584.3, 8018.9, 5887.1, 3866.5, 2332.6, 1334.2, 749.49, 428.71); per step Delta T/Delta g and the total's K per form
+ window (300, 10000):
+  r2x        -> r2xa         K below 1e4   1.361e+6  EFGHI: tail   3.679e+7 total   3.816e+7  EGHI: tail   9.617e+6 total   1.098e+7  EFGH: tail    1.97e+7 total   2.106e+7
+  r2xa       -> r2xa core7   K below 1e4   1.375e+6  EFGHI: tail   3.757e+7 total   3.894e+7  EGHI: tail   9.808e+6 total   1.118e+7  EFGH: tail   2.011e+7 total   2.148e+7
+  r2xa       -> r2xa +5@5    K below 1e4   1.393e+6  EFGHI: tail   3.808e+7 total   3.947e+7  EGHI: tail   9.939e+6 total   1.133e+7  EFGH: tail   2.038e+7 total   2.177e+7
+  r2xa       -> L240         K below 1e4   1.393e+6  EFGHI: tail   3.808e+7 total   3.947e+7  EGHI: tail   9.939e+6 total   1.133e+7  EFGH: tail   2.038e+7 total   2.177e+7
+  r2xa +5@5  -> L240         K below 1e4  -4.231e+7  EFGHI: tail  -2.142e+9 total  -2.184e+9  EGHI: tail  -4.569e+8 total  -4.992e+8  EFGH: tail  -1.001e+9 total  -1.043e+9
+ window (700, 10000):
+  r2x        -> r2xa         K below 1e4   1.361e+6  EFGHI: tail   4.937e+7 total   5.073e+7  EGHI: tail   1.246e+7 total   1.382e+7  EFGH: tail   2.524e+7 total   2.661e+7
+  r2xa       -> r2xa core7   K below 1e4   1.375e+6  EFGHI: tail   5.037e+7 total   5.174e+7  EGHI: tail   1.272e+7 total   1.409e+7  EFGH: tail   2.577e+7 total   2.715e+7
+  r2xa       -> r2xa +5@5    K below 1e4   1.393e+6  EFGHI: tail   5.105e+7 total   5.244e+7  EGHI: tail   1.289e+7 total   1.428e+7  EFGH: tail   2.612e+7 total   2.751e+7
+  r2xa       -> L240         K below 1e4   1.393e+6  EFGHI: tail   5.105e+7 total   5.244e+7  EGHI: tail   1.289e+7 total   1.428e+7  EFGH: tail   2.612e+7 total   2.751e+7
+  r2xa +5@5  -> L240         K below 1e4  -4.231e+7  EFGHI: tail  -3.126e+9 total  -3.169e+9  EGHI: tail   -6.28e+8 total  -6.703e+8  EFGH: tail  -1.363e+9 total  -1.405e+9
+ window (300, 8100):
+  r2x        -> r2xa         K below 1e4   1.361e+6  EFGHI: tail   3.109e+7 total   3.245e+7  EGHI: tail   7.872e+6 total   9.233e+6  EFGH: tail   1.632e+7 total   1.768e+7
+  r2xa       -> r2xa core7   K below 1e4   1.375e+6  EFGHI: tail   3.168e+7 total   3.306e+7  EGHI: tail   8.022e+6 total   9.397e+6  EFGH: tail   1.664e+7 total   1.802e+7
+  r2xa       -> r2xa +5@5    K below 1e4   1.393e+6  EFGHI: tail   3.211e+7 total    3.35e+7  EGHI: tail   8.128e+6 total   9.522e+6  EFGH: tail   1.687e+7 total   1.826e+7
+  r2xa       -> L240         K below 1e4   1.393e+6  EFGHI: tail   3.211e+7 total    3.35e+7  EGHI: tail   8.128e+6 total   9.522e+6  EFGH: tail   1.687e+7 total   1.826e+7
+  r2xa +5@5  -> L240         K below 1e4  -4.231e+7  EFGHI: tail  -1.663e+9 total  -1.706e+9  EGHI: tail   -3.41e+8 total  -3.833e+8  EFGH: tail  -7.564e+8 total  -7.987e+8

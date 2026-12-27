@@ -107,3 +107,22 @@ def _section_114(store):
     ta, t5 = g.i1_trap(r2xa), g.i1_trap(s5)
     kt = (t5 - ta) / (mp.mpf(r2xa["gap"]) - g5)
     assert abs(kt / K(r2xa, s5) - 1) < mp.mpf("0.015")
+
+
+def test_tail_estimator_step():
+    """The bottom step r2x -> r2xa through W3c's tail estimator (hep_el1_tail.fit and t_beyond on the 8 P2 nodes
+    with k >= 300): the fitted tail moves by about 27 (EFGHI) and 7 (EGHI) times the step's change below 1e4."""
+    import hep_el1_tail as ht
+    with mp.workdps(40):
+        ks = g.p2_nodes()
+        assert len(ks) == 8 and min(mp.mpf(k) for k in ks) > 300
+        A, B = g.VRows(g.basis("r2x")), g.VRows(g.basis("r2xa"))
+        dg = mp.mpf((A.gap - B.gap).mid().str(40, radius=False))
+        pts = [(mp.mpf(k), mp.mpf(k) ** mp.mpf("1.5") * mp.mpf((B.y(k) - A.y(k)).mid().str(40, radius=False)))
+               for k in ks]
+        kt = {}
+        for form in ("EFGHI", "EGHI"):
+            sol, _ = ht.fit(pts, form)
+            kt[form] = ht.t_beyond(form, sol, ht.K) / dg
+        assert mp.mpf("3.5e7") < kt["EFGHI"] < mp.mpf("3.9e7")
+        assert mp.mpf("9e6") < kt["EGHI"] < mp.mpf("1.05e7")

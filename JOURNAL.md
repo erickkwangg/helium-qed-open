@@ -5918,3 +5918,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 02:37 UTC — W3c Blind check of W3 (run 98, after the first push)
+- Did: Still run 98, so still one electron only (the breach of the first entry). I put the model's basis steps through W3c's own estimator for the part of the k integral above 10⁴. That estimator fits the rows between k = 300 and 10⁴ and extrapolates; it is the one rule HE-E1 used for 2³S.
+- Found:
+  - **The tail multiplies the missing piece's effect.** With the fitted tail included, the bottom piece moves the integral by 1 to 5 × 10⁷ times its gap (by fit form and window), not 1.4 × 10⁶. That is 7 to 38 times the part below 10⁴ alone.
+  - So "gap × K below 10⁴" understates the piece's effect on E_L1 unless the tail is handled another way.
+  - **What it means (a proposal).** Rule HE2P-E1 should take its ³Pᵉ basis term as gap × K measured through its own tail estimator, or make the final ³Pᵉ basis's gap small enough for that term to be negligible (run 97's added functions are the candidate). A blind run should check this in helium.
+  - Tests: `tests/test_w3c_hyd_ver_gap.py` now has 7 tests (2.4 s) and passes. No code file outside `hyd_ver_gap.py` changed.
+- Next: as in the first entry of run 98.
+- Status: in progress

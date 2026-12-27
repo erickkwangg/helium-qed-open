@@ -12928,10 +12928,10 @@ estimate on finite bases; nothing is compared with the lead's or a published val
   3 180 s (extra1+set:5,3/5@4, 509), of which 2 540 to 3 132 s H_B's matrix elements; at most about 8 GB of memory in use
   when looked at, swap unused.
 
-## 114. Run 98: run 97's gap × K rule on the one-electron model He⁺(1s): the regularized P_ver on helium-shaped bases has helium's K, flat for a piece anywhere from κ 0.7 to 25, and the same piece moves the rows above 10⁴ about 25 times more (one electron only; no helium number)
+## 114. Run 98: run 97's gap × K rule on the one-electron model He⁺(1s): the regularized P_ver on helium-shaped bases has helium's K below 10⁴, flat for a piece anywhere from κ 0.7 to 25, but the same piece moves a tail fitted below 10⁴ 7 to 38 times more (one electron only; no helium number)
 
-Code `hyd_ver_gap.py` (new; output `hyd_ver_gap_output.txt`, rows `hyd_ver_gap_rows.json`), test
-`tests/test_w3c_hyd_ver_gap.py` (6 tests, 2.4 s, in the fast set). One electron only: section 0's record of run 98 rules
+Code `hyd_ver_gap.py` (new; output `hyd_ver_gap_output.txt`, rows `hyd_ver_gap_rows.json`; its `tail` reader came
+after the first push), test `tests/test_w3c_hyd_ver_gap.py` (7 tests, 2.4 s, in the fast set). One electron only: section 0's record of run 98 rules
 out helium numbers this run. Matrices and sources are FLINT balls at 400 bits; every number below is an estimate on a
 finite basis, measured against a reference that is near-exact on the grid (L240; L240 − L200 = 7.7 × 10⁻¹⁸ in I1 below
 10⁴; row radii below 4 × 10⁻⁷²). Nothing here is compared with the lead's or a published value.
@@ -12979,6 +12979,14 @@ finite basis, measured against a reference that is near-exact on the grid (L240;
   step has K = 3.1 to 3.8 × 10⁷, 24 to 26 times its K below 10⁴. The residual after the set (r2xa +5@5 → L240) has
   ΔY ≈ −0.88 k Δg at 10⁴ and −0.75 k Δg at 10⁵: the −k Δg of the source's part above the ladder's top, whose K below
   10⁴ is about −KMAX²/2 = −5 × 10⁷.
+- **Through W3c's tail estimator** (`tail`; hep_el1_tail.fit and t_beyond, rule HE-E1's estimator: y = k^1.5 R fitted
+  on G(12)'s 8 P2 nodes with k ≥ 300 and integrated beyond 10⁴; it is linear in the rows and a step leaves the large-k
+  constants alone, so a step's change of the fitted tail is the fit of k^1.5 ΔY). For the bottom piece (r2xa → +5@5, the
+  same as r2xa → L240) the fitted tail moves by 3.81 × 10⁷ × Δg with EFGHI, 0.99 × 10⁷ with EGHI and 2.04 × 10⁷ with
+  EFGH, so the total (below 10⁴ plus tail) has K = 3.95, 1.13 and 2.18 × 10⁷, 8 to 28 times the K below 10⁴. The
+  sub-windows (700, 10⁴) and (300, 8 100) give 5.24 and 3.35 × 10⁷ (EFGHI), 1.43 and 0.95 × 10⁷ (EGHI), 2.75 and
+  1.83 × 10⁷ (EFGH). The bottom steps r2x → r2xa and r2xa → core7 give the same within 4 %. The residual after the set
+  gives −2.2 × 10⁹ × Δg (EFGHI), 50 times its K below 10⁴, still only −4 × 10⁻⁵ in size.
 - **What it shows.**
   1. **The model has helium's K.** He⁺(1s)'s bottom piece gives K = 1.36 to 1.56 × 10⁶ below 10⁴ on every bottom density
      step, extra power and set step and on the misses they leave; helium's ³Pᵉ steps gave 1.21 to 1.39 × 10⁶. So K is
@@ -12993,17 +13001,19 @@ finite basis, measured against a reference that is near-exact on the grid (L240;
      −7.6 × 10⁻⁷ (−1.3 × 10⁻⁶ with a set at 3.5), of the other sign, while gap × 1.4 × 10⁶ is 1.5 × 10⁻⁸ to 1.1 × 10⁻⁷.
      What is left there is the source above the ladder's top and the top's p(1/r)p sensitivity. In size it is 10⁻⁵ of
      the bottom piece's 0.088.
-  5. **A K below 10⁴ says nothing about the rows above 10⁴**, which carry the same piece about 25 times more on
-     [10⁴, 10⁵]. Whatever part of E_L1 is taken from rows above 10⁴ (a fitted or integrated tail) moves with the piece by
-     that much more.
+  5. **A K below 10⁴ is not the piece's effect on E_L1.** The rows above 10⁴ carry the same piece about 25 times more
+     on [10⁴, 10⁵], and a tail fitted below 10⁴ and extrapolated (rule HE-E1's estimator) moves with it 7 to 38 times
+     more than the part below 10⁴, by form and window. So in the model the bottom piece moves the integral with its tail
+     by about 1 to 5 × 10⁷ × gap, not 1.4 × 10⁶ × gap.
 - **What it means (proposals; a blind run checks them in helium).**
   1. Keep run 97's set (5, 3/5) in P_ver's ³Pᵉ basis: in the model the set at 5 removes the bottom piece to 10⁻⁵ of
      itself.
   2. For a gap of the bottom kind, take K_max = 1.6 × 10⁶ below 10⁴ rather than 1.4 × 10⁶ (an estimate: the model's
      largest missed/gap on such bases is 1.56 × 10⁶).
-  3. Count the piece above 10⁴ as well: for each ³Pᵉ step, form the same trapezoid on [10⁴, 10⁵] (and on the range the
-     rule's tail uses) from the stored records, beside the one below 10⁴; in the model it is 3.4 × 10⁷ × Δg for r2xa's
-     bottom step.
+  3. Count the piece's effect on the tail too: the ³Pᵉ basis term should be K_total × gap, with K_total measured
+     through the rule's own tail estimator, not K below 10⁴ (in the model 1 to 5 × 10⁷ for rule HE-E1's estimator).
+     A blind run can measure K_total in helium from two ³Pᵉ builds on the rule's grid. The cheaper way out is a final
+     ³Pᵉ basis whose gap is small enough that K_total × gap is negligible; run 97's set (5, 3/5) is the candidate.
   4. Tell a bottom residual from a top one by ΔY's shape above 10⁴: growth as k^0.4 is the bottom piece (K about
      1.4 × 10⁶ below 10⁴); growth as k (ΔY ≈ −k Δg) is source above the ladder's top (K about −5 × 10⁷). A top step
      measures the second kind directly. The model's top term differs from helium's in size (the steps item above), so
@@ -13014,4 +13024,4 @@ finite basis, measured against a reference that is near-exact on the grid (L240;
 - My slips: the first version of `check` compared at mpmath's default 15 digits and tested 3p's eigenvalue by the lower
   root, which is not 3p's; both were fixed before any result was written down (3p's Rayleigh quotient and residual
   now). The first test draft set mpmath's precision globally; it is scoped now.
-- Cost: the 38 row sets (76 k each) in about 90 s on four workers, the checks 4 s, the tests 2.4 s.
+- Cost: the 38 row sets (76 k each) in about 90 s on four workers, the checks 4 s, the tail table 10 s, the tests 2.4 s.

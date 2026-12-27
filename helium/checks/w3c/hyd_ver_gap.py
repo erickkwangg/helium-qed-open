@@ -35,6 +35,7 @@ span{x r^n e^(-Z r/3), n = 0, 1}, which holds 3p: H's lower eigenvalue is -Z^2/1
 
 Run:  python helium/checks/w3c/hyd_ver_gap.py check
       OMP_NUM_THREADS=1 python helium/checks/w3c/hyd_ver_gap.py [WORKERS]   (the tables; stored rows are read)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/hyd_ver_gap.py tail        (the steps through W3c's tail estimator)
 """
 import json
 import os
@@ -331,7 +332,53 @@ def table(workers=2):
     return out
 
 
+def p2_nodes(lo=300):
+    """The P2 nodes of W3c's grid G(12) (he_kgrid) with k >= lo: rule HE-E1's tail window (300, 1e4), 8 nodes."""
+    import he_kgrid as kg
+    with mp.workdps(40):
+        return [mp.nstr(k, 40) for k, _ in kg.nodes(kg.PANELS[2], 12) if k >= lo]
+
+
+def tail_table(forms=("EFGHI", "EGHI", "EFGH"), windows=((300, 10000), (700, 10000), (300, 8100))):
+    """Section 114's tail table: each step's Delta Y on the window's nodes pushed through W3c's tail estimator
+    (hep_el1_tail.fit and t_beyond: y = k^1.5 R fitted on the window, its integral beyond K = 1e4). The estimator is
+    linear in the rows and a step leaves the large-k constants alone, so a step's change of the fitted tail is the fit of
+    k^1.5 Delta Y. Printed: Delta T / Delta g and (Delta I1 below 1e4 + Delta T) / Delta g per form."""
+    import hep_el1_tail as ht
+    mp.mp.dps = 40
+    ks = p2_nodes()
+    specs = {"r2x": ("r2x",), "r2xa": ("r2xa",), "r2xa core7": ("r2xa", 7), "r2xa +5@5": ("r2xa", 6, (("5", 5),)),
+             REF: (REF,)}
+    ys, gaps, i1s = {}, {}, {}
+    for nm, sp_ in specs.items():
+        R = VRows(basis(*sp_))
+        ys[nm] = [mp.mpf(R.y(k).mid().str(40, radius=False)) for k in ks]
+        gaps[nm] = mp.mpf(R.gap.mid().str(40, radius=False))
+        i1s[nm] = i1(rows(*sp_))
+    print(f"tail: W3c's tail estimator on the {len(ks)} P2 nodes of G(12) with k >= 300 (k = "
+          + ", ".join(mp.nstr(mp.mpf(k), 5) for k in ks) + "); per step Delta T/Delta g and the total's K per form")
+    out = {}
+    for win in windows:
+        print(f" window ({win[0]}, {win[1]}):")
+        for a, b in (("r2x", "r2xa"), ("r2xa", "r2xa core7"), ("r2xa", "r2xa +5@5"), ("r2xa", REF), ("r2xa +5@5", REF)):
+            dg = gaps[a] - gaps[b]
+            dI = i1s[b] - i1s[a]
+            pts = [(mp.mpf(k), mp.mpf(k) ** mp.mpf("1.5") * (yb - ya)) for k, ya, yb in zip(ks, ys[a], ys[b])
+                   if win[0] <= mp.mpf(k) <= win[1]]
+            line = f"  {a:10s} -> {b:11s}  K below 1e4 {mp.nstr(dI / dg, 4):>10s}"
+            for form in forms:
+                sol, rms = ht.fit(pts, form)
+                dT = ht.t_beyond(form, sol, ht.K)
+                out[(win, a, b, form)] = (dI / dg, dT / dg, (dI + dT) / dg)
+                line += f"  {form}: tail {mp.nstr(dT / dg, 4):>10s} total {mp.nstr((dI + dT) / dg, 4):>10s}"
+            print(line)
+    return out
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "tail":
+        tail_table()
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "check":
         for k, v in check().items():
             print(f"{k:28s} {v if isinstance(v, tuple) else mp.nstr(v, 3)}")
