@@ -4499,7 +4499,8 @@ Run 120 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first comm
 3. `ls helium/checks/w3c/ | head -100 && python3 helium/checks/w3c/print_entry.py W3c | head -c 20000`: the folder's
    first 100 names and the first 20 000 characters of W3c's entry (its status field).
 
-From there on the rule was kept. Also seen, all allowed: `print_entry.py W3c`, kept in `/tmp` (each field's first 300
+From there on the rule was kept, but for one slip at the end: after appending this run's second journal entry, `tail -c 300 JOURNAL.md`,
+a `tail` of the journal again; it printed only the last lines of that entry, W3c's own. Also seen, all allowed: `print_entry.py W3c`, kept in `/tmp` (each field's first 300
 characters, lines 3 to 7 with the notes field's first 6 000 characters, the notes field's last 2 500 characters);
 `print_entry.py W3c2` and `W3c3` (each line's first 300 characters; both `todo`); the journal's last four `## `
 headings (all W3c's, runs 118 and 119); this file's last 30 `## ` headings, lines 1 to 140 (the header and section 0's
@@ -4509,7 +4510,9 @@ first lines of section 1), sections 87, 128, 129 and 135 in full, section 89's f
 (`he_el1p.py` lines 1 to 84 and 160 to 330, `he_el1p_rows.py` lines 1 to 75 and its guard lines, `he_el1p_pwf_rows.py`
 lines 1 to 192 and 310 to 345, `he_el1p_pver.py` lines 172 to 300, 360 to 420 and 630 to 670, the `def` lines of
 these and of `he_el1p_pwf.py`, `he_el1.py` lines 1 to 60 and 120 to 150, `he_el3p.py`'s guard lines, `he_2p_l1_k0.py`
-lines 1 to 50 and the lines of its output that hold "closed" or "P_L1(0)", `print_entry.py`);
+lines 1 to 50 and the lines of its output that hold "closed" or "P_L1(0)", `print_entry.py`; after the first push also
+`he_el1p_pwf_rows.py` lines 192 to 220, `he_el1p_pwf.py` lines 1 to 12 and 30 to 50 and its `def` and `return` lines,
+`he_el1p_rows.py`'s `fname` and `write`);
 `tests/test_w3c_el1p_pwf_kinds.py` lines 1 to 30; `tools/test_shards.py` lines 1 to 40; the fields of the stored
 records `he_el1p_pwf_sep/sep_ch2_r2xa_phi7.json` and `he_el1p_pver_rows.json` (keys, sizes, two headers, node strings);
 the folder's other names; `nproc`, `free`, `uptime` and `date`; and this run's own outputs. The fast tests ran from a
@@ -16277,3 +16280,46 @@ I1 of helium rows is formed.
   (1 790 passed, 6 skipped in all), from a blind copy made before any change of this run.
 - My slips: the order slip of section 0 and the early `tail` of the journal (both in section 0; nothing of W3's or
   W3b's seen).
+- **After the first push: g1 with Φ decoupled from the channels** (`he_el1p_sum.py k0` and `g1`; records
+  `he_el1p_sum_k0/`, output `he_el1p_sum_g1_output.txt`; a fifth test). Section 89 measured g1 only with Φ and the
+  channels at one ω and without steep functions. Here: P_pwf's k = 0 rows (the driver's operations at the node 0) on
+  chan_for's r2xa channels at ω_ch 2 (176, 145, 417 functions) and 3 (334, 289, 835) with Φ(6) and Φ(7); P_ver's
+  stored k = 0 rows at the same ω_ch and Φ in two pairings, plain (³S cap+1 cmax2, ³Pᵉ base, ³Dᵉ one set; 336, 145,
+  365 at ω_ch 2 and 558, 289, 731 at ω_ch 3) and richer (³S with one extra power, ³Pᵉ three sets, ³Dᵉ four sets at
+  ω_ch 2 and one at ω_ch 3; 366, 175, 425 and 598, 349, 731); P_L1(0) on Φ by `he_2p_l1_k0.pl1_closed`. g1 in form (B),
+  with Φ's ⟨P²⟩ (estimates):
+
+  | ω_ch | pairing | Φ(6) | Φ(7) | step 6 → 7 |
+  |---|---|---|---|---|
+  | 2 | plain | −3.93 × 10⁻³ | −4.82 × 10⁻³ | −8.85 × 10⁻⁴ |
+  | 2 | richer | −5.11 × 10⁻⁴ | −1.40 × 10⁻³ | −8.87 × 10⁻⁴ |
+  | 3 | plain | +4.39 × 10⁻⁴ | −4.48 × 10⁻⁴ | −8.87 × 10⁻⁴ |
+  | 3 | richer | +4.45 × 10⁻⁴ | −4.42 × 10⁻⁴ | −8.87 × 10⁻⁴ |
+
+  1. **g1 separates into a Φ part and a channel part**, as the rows did (sections 130 to 134). Its Φ step 6 → 7 is the
+     same on all four channel combinations to 0.3 % (form (A): +3.82 to +3.83 × 10⁻³), and each channel step is the
+     same at Φ(6) and Φ(7) to 0.1 % (ω_ch 2 → 3: +4.37 × 10⁻³ plain, +9.56 × 10⁻⁴ richer; the pairing at ω_ch 2:
+     +3.42 × 10⁻³, at ω_ch 3: +6.2 × 10⁻⁶).
+  2. On these small bases the channels dominate g1 at ω_ch 2. At ω_ch 3 P_ver's pairing hardly matters, and with Φ(7)
+     g1 is −4.5 × 10⁻⁴ in (B) and +7.4 × 10⁻⁴ in (A), both inside the draft's 10⁻³. With Φ(6) form (A)'s is
+     −3.1 × 10⁻³.
+  3. T_Q's own k = 0 gap (its row minus T_Q(0)'s closed form) is −6.8 × 10⁻⁵ and −1.1 × 10⁻⁴ at ω_ch 2 (Φ(6),
+     Φ(7)), +2.7 × 10⁻⁵ and −1.6 × 10⁻⁵ at ω_ch 3: a small share of g1. c_N is −1.2 × 10⁻⁴ to −1.2 × 10⁻⁶.
+  4. A reading, not a measurement: if Φ's part alternates in sign and shrinks about 3.5-fold a step, as section 89's
+     coupled g1 did in form (B), the step −8.87 × 10⁻⁴ gives Φ(7)'s part about −2 × 10⁻⁴ and the ω_ch 3 channels'
+     about −2.5 × 10⁻⁴. ω_ch 4 would test it.
+  5. For the rule (proposal): g1 in form (B) on Φ(7), as drafted. Its channel part should keep falling with ω_ch, as
+     the channel step 2 → 3 here (10.7 and 3.2 times), so g1 at the rule's ω_ch 5 is expected inside 10⁻³; this is
+     not tested above ω_ch 3. The Φ step of g1 is one more quantity that separates from the channels. Form (A)'s g1
+     at Φ(6) fails 10⁻³, so g1 should be read on the largest Φ only, as section 89 proposed.
+  - Predictions, written before each output (`/tmp`, copied here): (8) |g1 (B)| at Φ(7) on ω_ch 2, plain, between
+    10⁻⁴ and 3 × 10⁻²: right (4.8 × 10⁻³). (9) ω_ch 3's smaller by a factor 2 to 30: right (10.7 plain, 3.2 richer).
+    (10) Φ(6) and Φ(7) within 30 % on ω_ch 2: right for plain (23 %), wrong for richer (2.7 times; the Φ step is as
+    large as g1 there). (11) |T_Q,N(0) − closed| below 10⁻³ at ω_ch 2: right (1.1 × 10⁻⁴). (12) the ω_ch 2 job under
+    15 minutes and the ω_ch 3 job under 25: right (8.4 and 6.9 minutes). Written after (8), (9) and (11) were read:
+    (13) g1 (B) at Φ(6) on ω_ch 3, plain, of size 2.2 × 10⁻⁴ to 9 × 10⁻⁴: right (4.4 × 10⁻⁴), but of the other sign
+    than Φ(7)'s, which I did not predict. (14) that job under 10 minutes: right (5.4).
+  - Cost: three jobs of one process each, side by side: the channel builds 21 to 52 s; per Φ, Φ with δψ, the sources
+    and the one node 192 to 352 s (ω_ch 2: 277 s for Φ(7), 192 s for Φ(6); ω_ch 3: 352 and 265 s), P_L1(0)'s closed
+    form 4 to 9 s more; 2.4 to 2.7 GB resident at most.
+  - My slip: a late `tail` of the journal, after writing this run's second entry (section 0; it showed only that entry's end).

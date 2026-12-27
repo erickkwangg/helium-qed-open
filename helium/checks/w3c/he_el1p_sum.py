@@ -38,6 +38,13 @@ Commands:
       the stored records with Phi(7) at omega_ch 2 (P_pwf sep_ch2_r2xa; P_ver 3S 'cap+1 cmax2', 3Pe 'base', 3De
       'set:5,3/5@2'): the sum through the estimator with every constant 0 minus the parts' readers summed (an identity,
       printed as the difference only), and the records' pieces (appended to the same output)
+  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_sum.py k0 OMEGA_CH OMEGAS_PHI
+      (run 120 after the first push) P_pwf's rows at k = 0 only, by the driver's operations, on chan_for's r2xa
+      channels at OMEGA_CH with extra 0, for each Phi of the comma list, with P_L1(0) on Phi (he_2p_l1_k0.pl1_closed);
+      files he_el1p_sum_k0/k0_ch<OMEGA_CH>_phi<omega>.json (5 to 8 minutes per Phi at omega_ch 2 and 3, one process)
+  python helium/checks/w3c/he_el1p_sum.py g1
+      g1 = P_L1,N(0) - P_L1(0) on those records with P_ver's stored k = 0 rows at the same omega_ch and Phi, in two
+      pairings of P_ver's bases (output he_el1p_sum_g1_output.txt): g1 with Phi decoupled from the channels
 """
 import json
 import os
@@ -409,13 +416,104 @@ def stored(show=True):
     return out
 
 
+# ---------------------------------------------------------------- run 120 after the first push: g1 with Phi decoupled
+
+K0_DIR = os.path.join(HERE, "he_el1p_sum_k0")
+G1_LADDER = "r2xa"          # P_pwf's channels: chan_for's r2xa at extra 0 (section 134's sep channels)
+# P_ver's stored records with k = 0 rows (panel X) per omega_ch: {name: {L: variant}}; the first is the main pairing
+G1_PVER = {2: {"plain": {"S": "cap+1 cmax2", "Pe": "base", "De": "set:5,3/5@2"},
+               "richer": {"S": "extra1 cap+1 cmax2", "Pe": "set:5,3/5@2+set:5,2@2+set:5/4,2@2",
+                          "De": "set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2"}},
+           3: {"plain": {"S": "cap+1 cmax2", "Pe": "base", "De": "set:5,3/5@3"},
+               "richer": {"S": "extra1 cap+1 cmax2", "Pe": "set:5,3/5@3+set:5,2@3+set:5/4,2@3", "De": "set:5,3/5@3"}}}
+G1_LADDERS = {"S": "r2xa", "Pe": "r2xa", "De": "r2x"}
+
+
+def k0_build(omega_ch, omegas_phi):
+    """P_pwf's rows at k = 0 only, by the driver's operations (he_el1p_pwf_rows.header, then _row at the node '0'), on
+    chan_for's r2xa channels at omega_ch with extra 0, for each Phi(omega); with P_L1(0) on Phi by
+    he_2p_l1_k0.pl1_closed (its own dp.State). One file per (omega_ch, Phi) in he_el1p_sum_k0/."""
+    import time
+    import he_2p_l1_k0 as L0
+    import he_2p_pwf_gap as gap_mod
+    import he_el1p_pwf as F
+    import he_el1p_pwf_rows as PR
+    import he_el1p_rows as R
+    gap_mod.install()
+    t0 = time.time()
+    ch = F.channel(omega_ch, G1_LADDER, 0)
+    print(f"  k0 omega_ch {omega_ch}: channels {G1_LADDER} extra 0 "
+          f"{ {L: d['n'] for L, d in ch['data'].items()} } in {ch['seconds']} s", flush=True)
+    for om in omegas_phi:
+        t1 = time.time()
+        ph = F.phi(om)
+        at = F.attach(ch, ph)
+        rec = PR.header(ch, ph, at)
+        PR._W.clear()
+        PR._W.update(at=at, prec=ch["prec"], chan=list(ch["chan"]))
+        rec["rows"] = [PR._row(("X", 0, "0", ""))]
+        t2 = time.time()
+        rec["P_L1(0) closed"] = mp.nstr(L0.pl1_closed(om), 30)
+        rec.update({"made_by": f"he_el1p_sum.py k0 {omega_ch} {om} (W3c run 120)", "seconds channel": ch["seconds"],
+                    "seconds phi": ph["seconds"], "seconds attach": at["seconds"],
+                    "seconds phi, attach, row": round(t2 - t1, 1), "seconds closed": round(time.time() - t2, 1),
+                    "seconds total": round(time.time() - t0, 1)})
+        R.write(rec, os.path.join(K0_DIR, f"k0_ch{omega_ch}_phi{om}.json"))
+        print(f"  k0 omega_ch {omega_ch} Phi({om}): written in {rec['seconds total']} s", flush=True)
+
+
+def g1_read(show=True):
+    """g1 = P_L1,N(0) - P_L1(0) (Phi's <P^2>) per (omega_ch, Phi) and P_ver pairing, forms (B) and (A), with T_Q's own
+    k = 0 gap (its row minus 'T_Q(0) closed') and the rows' convention (<P^2>_N) beside; P_ver's records from
+    he_el1p_pver_rows.json at the same omega_ch and Phi."""
+    allv = json.load(open(STORED_PVER, encoding="utf-8"))
+    out = []
+    if not os.path.isdir(K0_DIR):
+        return out
+    for f in sorted(os.listdir(K0_DIR)):
+        if not f.endswith(".json"):
+            continue
+        pwf = json.load(open(os.path.join(K0_DIR, f), encoding="utf-8"))
+        om, oc = pwf["omega"], pwf["omega_ch"]
+        mp.mp.dps = DPS
+        closed = mp.mpf(pwf["P_L1(0) closed"])
+        tq = mp.mpf(pwf["rows"][0]["Q"]) - mp.mpf(pwf["T_Q(0) closed"])
+        for name, var in G1_PVER[oc].items():
+            keys = {L: f"{L} {om} {oc} {G1_LADDERS[L]} {v}" for L, v in var.items()}
+            if any(k not in allv for k in keys.values()):
+                continue
+            pver = {L: allv[k] for L, k in keys.items()}
+            row = {"omega_phi": om, "omega_ch": oc, "pairing": name, "sizes pwf": pwf["channels"],
+                   "sizes ver": {L: pver[L]["sizes"][L] for L in CHANNELS}, "T_Q,N(0) - closed": tq,
+                   "P_L1(0)": closed, "c_N": pieces(pwf, pver)["c_N"],
+                   "T_B(0) - T_A(0)": mp.mpf(pwf["rows"][0]["B"]) - mp.mpf(pwf["rows"][0]["A"])}
+            for form in FORMS:
+                z = at_zero(pwf, pver, form)
+                row[f"g1 {form}"] = z["P_L1,N(0) <P^2>"] - closed
+                row[f"g1 {form} rows' convention"] = z["P_L1,N(0) <P^2>_N"] - closed
+            out.append(row)
+    if show:
+        print("g1 = P_L1,N(0) - P_L1(0) with Phi decoupled from the channels (P_pwf: chan_for r2xa extra 0 at omega_ch,"
+              " he_el1p_sum_k0/; P_ver: he_el1p_pver_rows.json; P_L1(0) by he_2p_l1_k0.pl1_closed on Phi):")
+        for r in out:
+            print(f"  Phi({r['omega_phi']}), omega_ch {r['omega_ch']}, P_ver {r['pairing']} (P_pwf {r['sizes pwf']}, "
+                  f"P_ver {r['sizes ver']}): g1 (B) {mp.nstr(r['g1 B'], 4)}, (A) {mp.nstr(r['g1 A'], 4)}; rows' "
+                  f"convention (B) {mp.nstr(r['g1 B rows' + chr(39) + ' convention'], 4)}; T_Q,N(0) - closed "
+                  f"{mp.nstr(r['T_Q,N(0) - closed'], 4)}; P_L1(0) {mp.nstr(r['P_L1(0)'], 14)}")
+    return out
+
+
 def main(argv):
     what = argv[1] if len(argv) > 1 else "all"
     if what in ("fake", "all"):
         fake()
     if what in ("stored", "all"):
         stored()
-    if what not in ("fake", "stored", "all"):
+    if what == "k0":
+        k0_build(int(argv[2]), [int(x) for x in argv[3].split(",")])
+    if what == "g1":
+        g1_read()
+    if what not in ("fake", "stored", "all", "k0", "g1"):
         raise SystemExit(__doc__)
 
 

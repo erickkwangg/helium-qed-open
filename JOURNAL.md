@@ -6634,3 +6634,16 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 119:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 22:12 UTC — W3c Blind check of W3 (run 120, after the first push)
+- Did: Still run 120, still blind. The k = 0 guard g1 checks the sum of E_L1's parts at k = 0 against a closed formula on the trial state Φ. Section 89 measured it only with Φ and the channel bases at the same ω. Under the cheaper plan (Φ at a higher ω than the channels), I measured it with Φ(6) and Φ(7) on small channel bases at ω_ch 2 and 3, after writing down what I expected. That took three jobs of 5 to 8 minutes.
+- Found:
+  - **g1 splits into a Φ part and a channel part**, as the rows did. Going from Φ(6) to Φ(7) changes g1 by −8.87 × 10⁻⁴ on all four channel combinations, the same to 0.3 %. Each change of channel basis is the same at both Φ.
+  - The channels dominate g1 at ω_ch 2 (about −5 × 10⁻³). With Φ(7) on the ω_ch 3 channels it is −4.5 × 10⁻⁴, inside the draft's bound of 10⁻³ (the other δψ form: +7.4 × 10⁻⁴).
+  - So the guard should work under the cheaper plan, read on the largest Φ. Channels above ω_ch 3 are not tested.
+  - My predictions: right on 6 of 7, and on the sizes of the last two. Wrong on one Φ comparison at ω_ch 2 (a factor 2.7, not within 30 %), and I did not foresee a sign change at ω_ch 3.
+  - Tests: `tests/test_w3c_el1p_sum.py` now has 5 tests; with `tests/test_w3c_el1p_estimator.py` all 14 pass (1.5 s). The fast set ran earlier in this run (1 790 passed, 6 skipped).
+  - No new claim: no value of E_L1 was formed.
+  - My slip: one more `tail` of the journal, right after writing this entry; it showed only this entry's last lines.
+- Next: as in run 120's first entry: Φ's B₁, C₁ and D₁ for 2³P in code, then the rule's u terms and text, pushed before any of its rows, and a `needs-spark` task for them.
+- Status: in progress

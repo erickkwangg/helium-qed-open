@@ -125,3 +125,18 @@ def test_stored_identity():
     assert ok is True and e_n == 3 and not failed and e_max < mp.mpf("1e-90")
     assert g["(a)"][0][1] == 9 and g["(a)"][0][0] < mp.mpf("1e-60")
     assert g["k0"][1] is True
+
+
+def test_g1_decoupled_records():
+    """Run 120 after the first push: P_pwf's k = 0 records in he_el1p_sum_k0/ (the driver's operations at the node
+    '0', Phi decoupled from chan_for's r2xa channels) read with P_ver's stored records: every record pairs with both
+    P_ver pairings, the two forms' g1 differ by exactly T_B(0) - T_A(0), and the two <P^2> conventions by c_N."""
+    files = [f for f in os.listdir(S.K0_DIR) if f.endswith(".json")] if os.path.isdir(S.K0_DIR) else []
+    if not files:
+        pytest.skip("no k = 0 records")
+    out = S.g1_read(show=False)
+    assert len(out) == 2 * len(files)
+    for r in out:
+        assert abs((r["g1 B"] - r["g1 A"]) - r["T_B(0) - T_A(0)"]) < mp.mpf("1e-25")
+        assert abs((r["g1 B"] - r["g1 B rows' convention"]) - r["c_N"]) < mp.mpf("1e-25")
+        assert mp.mpf("-5.87") < r["P_L1(0)"] < mp.mpf("-5.86")
