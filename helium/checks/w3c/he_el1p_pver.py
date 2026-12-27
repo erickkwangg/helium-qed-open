@@ -18,8 +18,8 @@ splits he_2p_verk.channel_data into
                                                    in the same record format,
 
 with every operation in the order channel_data and rows_one use, so that for omega_Phi = omega_ch the record equals
-rows_one's to every stored digit (checked here against the stored record "Pe 2 r2xa base G12" of
-he_2p_ver_pe_tail_rows.json). Records go to he_el1p_pver_rows.json under "L omega_Phi omega_ch LADDER VARIANT".
+rows_one's to every stored digit (checked here against the stored records "Pe 2 r2xa base G12" and
+"Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12" of he_2p_ver_pe_tail_rows.json). Records go to he_el1p_pver_rows.json under "L omega_Phi omega_ch LADDER VARIANT".
 
 `steps` reads the records: per channel basis, the Phi steps Phi(a) -> Phi(b) at fixed omega_ch, and per Phi the channel
 steps omega_ch a -> b, each as Delta Y = Delta (k [p_L - c_L]) with each record's own c_L, through run 99's step table
@@ -28,7 +28,7 @@ and the source gap c_L(Phi) - c_L(basis) (he_2p_ver_pe_v.exact_c). It tests whet
 channel basis equals the one measured on a larger basis (section 129's proposal assumes the omega errors separate).
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_pver.py build L OMEGA_CH LADDER VARIANT WORKERS OMEGA_PHI [...]
-      python helium/checks/w3c/he_el1p_pver.py check     (the coupled omega 2 case against the stored record)
+      python helium/checks/w3c/he_el1p_pver.py check     (the coupled omega 2 and 4 cases against stored records)
       python helium/checks/w3c/he_el1p_pver.py steps     (output he_el1p_pver_steps_output.txt)
       python helium/checks/w3c/he_el1p_pver.py costs     (the node solves' cost per node; output he_el1p_pver_costs_output.txt)
 """
@@ -221,11 +221,16 @@ def build(L, omega_ch, ladder, variant, workers, omegas_phi, ks=None, path=OUT):
     return out
 
 
-def check(path=OUT, stored=STORED):
-    """The coupled omega 2 case against he_2p_ver_pe_tail's stored record: (number of rows, rows differing, fields
+# the coupled cases (omega_Phi = omega_ch) of this file's records against run 99's stored records (rows_one's)
+CHECKS = ((("Pe", 2, 2, "r2xa", "base"), "Pe 2 r2xa base G12"),
+          (("Pe", 4, 4, "r2xa", "set:5,3/5@4+set:5,2@4+set:5/4,2@4"), "Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12"))
+
+
+def check(path=OUT, stored=STORED, which=CHECKS[0]):
+    """One coupled case against he_2p_ver_pe_tail's stored record: (number of rows, rows differing, fields
     differing)."""
-    mine = json.load(open(path))[key_of("Pe", 2, 2, "r2xa", "base")]
-    ref = json.load(open(stored))["Pe 2 r2xa base G12"]
+    mine = json.load(open(path))[key_of(*which[0])]
+    ref = json.load(open(stored))[which[1]]
     fields = [f for f in ("E", "<H_B>", "<P^2>", "c_L", "a_L", "sizes") if mine[f] != ref[f]]
     bad = [a["k"] for a, b in zip(mine["rows"], ref["rows"]) if a != b]
     assert len(mine["rows"]) == len(ref["rows"])
@@ -417,9 +422,10 @@ if __name__ == "__main__":
               "(NOTES.md section 130; estimates)", flush=True)
         build(a[1], int(a[2]), a[3], a[4], int(a[5]), [int(x) for x in a[6:]])
     elif a == ["check"]:
-        n, bad, fields = check()
-        print(f"coupled omega 2 record against he_2p_ver_pe_tail's 'Pe 2 r2xa base G12': {n} rows, {len(bad)} differ; "
-              f"fields differing: {fields or 'none'}")
+        for w in CHECKS:
+            n, bad, fields = check(which=w)
+            print(f"coupled record {key_of(*w[0])!r} against he_2p_ver_pe_tail's {w[1]!r}: {n} rows, {len(bad)} differ; "
+                  f"fields differing: {fields or 'none'}")
     elif a == ["steps"]:
         print_steps()
     elif a == ["costs"]:

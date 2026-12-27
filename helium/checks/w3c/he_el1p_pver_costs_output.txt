@@ -1,0 +1,36 @@
+W3c run 114: the node solves' cost per node by basis size (he_el1p_pver_rows.json; estimates)
+  Pe 2 2 r2xa base: n 145, 0.077 s per node
+  Pe 2 2 r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2: n 175, 0.077 s per node
+  Pe 2 3 r2xa base: n 289, 0.327 s per node
+  Pe 2 3 r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3: n 349, 0.769 s per node
+  Pe 3 2 r2xa base: n 145, 0.096 s per node
+  Pe 3 2 r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2: n 175, 0.096 s per node
+  Pe 3 3 r2xa base: n 289, 0.327 s per node
+  Pe 3 3 r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3: n 349, 0.808 s per node
+  Pe 4 2 r2xa base: n 145, 0.096 s per node
+  Pe 4 2 r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2: n 175, 0.173 s per node
+  Pe 4 3 r2xa base: n 289, 0.365 s per node
+  Pe 4 3 r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3: n 349, 0.788 s per node
+  Pe 4 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4: n 546, 1.558 s per node
+  Pe 5 2 r2xa base: n 145, 0.096 s per node
+  Pe 5 2 r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2: n 175, 0.173 s per node
+  Pe 5 3 r2xa base: n 289, 0.365 s per node
+  Pe 5 3 r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3: n 349, 0.558 s per node
+  Pe 5 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4: n 546, 1.635 s per node
+  Pe 6 2 r2xa base: n 145, 0.096 s per node
+  Pe 6 2 r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2: n 175, 0.154 s per node
+  Pe 6 3 r2xa base: n 289, 0.365 s per node
+  Pe 6 3 r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3: n 349, 0.731 s per node
+  Pe 7 2 r2xa base: n 145, 0.115 s per node
+  Pe 7 2 r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2: n 175, 0.173 s per node
+  Pe 7 3 r2xa base: n 289, 0.385 s per node
+  Pe 7 3 r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3: n 349, 0.635 s per node
+  Pe 7 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4: n 546, 1.692 s per node
+  least squares: t = 1.734e-6 n^2.184 s per node
+  S: n 842: 4.25 s per node, 0.0614 h for 52 nodes, n 1099: 7.61 s per node, 0.11 h for 52 nodes
+  Pe: n 546: 1.65 s per node, 0.0239 h for 52 nodes, n 770: 3.5 s per node, 0.0505 h for 52 nodes
+  De: n 1550: 16.1 s per node, 0.233 h for 52 nodes, n 2174: 33.8 s per node, 0.488 h for 52 nodes
+  LU's n^3 law from the largest basis here (n 546, mean 1.628 s per node):
+  S: n 842: 5.97 s per node, 0.0863 h for 52 nodes, n 1099: 13.3 s per node, 0.192 h for 52 nodes
+  Pe: n 546: 1.63 s per node, 0.0235 h for 52 nodes, n 770: 4.57 s per node, 0.066 h for 52 nodes
+  De: n 1550: 37.3 s per node, 0.538 h for 52 nodes, n 2174: 103 s per node, 1.48 h for 52 nodes

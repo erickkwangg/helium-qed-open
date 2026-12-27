@@ -4254,6 +4254,50 @@ record gives it) and the journal has no DGX Spark run. So this run took up secti
 Spark job: the draft estimator of rule HE2P-E1 with the pole parts in closed form, and P_ver's source gaps with Φ's ω
 decoupled from the channels' (section 129). Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 114 (2026-12-27, start 15:45 UTC): the slip of runs 5 to 113; nothing of the lead's seen
+
+Run 114 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 113 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits and log lines of W3c runs 107 to 113 (the session's start-up context
+   listed the last five of them) and a clean status.
+2. `ls` of the top level, `wc -l` of six top-level files (line counts only; `CLAIMS.md` 215) and `ls helium`.
+3. `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` in full (allowed: no W3 number).
+4. `grep -n "W3c\|^## \|^### " helium/TASKS.md | head -100`. Its output was too long to show and was saved by the
+   session to a file in its tool-results folder; only the first 2 KB were shown: headings of lines 8 to 828 (none of
+   W3's entry). The saved file can hold lines of W3's entry that name W3c; I did not open it.
+5. `grep -n "^### \|^## " helium/TASKS.md` (the headings, as the rule allows), then an `awk` print of lines 1 177 to
+   1 200, each cut at 600 characters, meant for W3c's entry. It also printed W3c2's and W3c3's lines and **W3b's heading
+   and status line, `todo`**: one word of the lead's record, as in run 111; no number or method. Then `sed` of lines
+   1 181 to 1 183 (W3c's blind rule, Do and Done when).
+
+From there on the rule was kept.
+Also seen, all allowed: the journal's last 40 `## ` headings (all W3c's) and W3c's run 111 to 113 entries; this file's
+`## ` headings (the first 20 and the last 60), lines 1 to 40 (cut at 400 characters), section 0's run 113 record and
+sections 128 and 129 in full; `print_entry.py W3c` (kept in `/tmp`): each line's length, the status line's first 5 000
+characters, the notes line's last 4 000, and the last five phrases of the entry naming the owner (cut at 300); W3c's
+own code (`print_entry.py`; `he_el1p_dec.py` and `he_2p_verk.py` in full; `he_el1p_design.py` lines 1 to 140;
+`he_2p_ver_pe.py` lines 1 to 60 and 78 to 130; `he_2p_ver_lnk.py` lines 1 to 60; `he_2p_ver_pe_tail.py` lines 1 to
+200; `he_2p_ver_pe_v.py` lines 40 to 130 and `exact_c`; `he_2p_dpsi.py` lines 100 to 135, 268 to 302 and 340 to 380;
+`he_el1p.py` lines 1 to 60 and 165 to 225; `hep_el1_tail.py`'s `FORMS`, `TERMS` and `NAMES`; the `def` lines of
+`he_2p_ver.py`, `he_2p_verd.py`, `he_2p_channels.py` and `he_2p_pwf.py` named in `channel_data`, and
+`he_2p_ver.build`'s head; the lines setting flint's precision in six of them; the `first omega` lines of this folder's
+outputs; the stored records' fields in `he_2p_ver_pe_tail_rows.json`); `tools/test_shards.py` lines 1 to 60; `tools/agent_preflight.py`
+lines 1 to 30 and its output; `nproc`, `free`, `uptime` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy of the
+repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of this run) with the `tests/test_w3_*`
+files deleted by name unprinted (only their count, 34 before and 0 after, the shards' file counts and counts of
+`test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`,
+W3's or W3b's entries (beyond W3b's heading and status word above), W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`, the saved `grep` output of item 4.
+
+**Decision for run 114.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 113: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` (their status as W3c's
+record gives it) and the journal has no DGX Spark run. So this run took up section 128's open item 1 on rows, without a
+Spark job: P_ver's ³Pᵉ rows with Φ's ω decoupled from the channel basis's, at ω_ch 2 to 4 (section 130). Its messages
+hold no number of the lead's, so later runs may read them; if its transcript carries item 4's saved `grep` output, later
+runs must not read that part.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -15191,3 +15235,129 @@ estimate or an exact check.
     (1.61 × 10⁻¹²). (r) that job under 7 minutes and 4 GB: right (4.6 minutes, 3.85 GB).
   - My slip: the reader's first pattern for the ³S lines could not match variant names that hold colons, so the table
     lost every row; a diff against the stored table caught it before anything was kept.
+
+## 130. Run 114: P_ver's ³Pᵉ rows with Φ's ω decoupled from the channel basis's (section 128's open item 1, on rows): one H_B build serving six Φ, at ω_ch 2 to 4; the Φ and channel steps separate; what the node solves cost (blind; no value of E_L1, no QED number)
+
+Code: the new `he_el1p_pver.py` (P_ver's pole-free channels with two ω; records `he_el1p_pver_rows.json`; printouts
+`he_el1p_pver_build_output.txt`; readers `check`, `steps` and `costs`, outputs `he_el1p_pver_steps_output.txt` and
+`he_el1p_pver_costs_output.txt`) and `tests/test_w3c_el1p_pver.py` (8 tests, about 11 to 18 s). No existing code file changed.
+Every number below is an estimate on finite bases, except the two exact checks of code.
+
+- **What it is.** Section 129 tested the decoupling on source gaps only. In he_2p_verk's matrix route the costly part,
+  H_B's elements between channel functions (`he_2p_ver.build`), does not depend on Φ: Φ enters only through E, N, ⟨P²⟩,
+  ⟨H_B⟩, the sources b and q, and HB(E), QB(E). So `he_el1p_pver.py` splits `channel_data` into `channel` (the basis, H,
+  S, HB0, Qm, Sm: built once), `phi` (Φ(ω_Φ)'s data), `attach` (Φ's sources on the basis: 3 to 17 s here) and `rows`
+  (`rows_one`'s record), with the same operations in the same order. One trap: `channel_data` builds after `dp.first`,
+  which leaves flint at 640 bits; the split sets that precision explicitly for the build and the sources.
+  1. On a 10-function basis the split route equals `he_2p_ver_pe.rows_one`'s record in every field and row (test).
+  2. Φ(2) on the ω 2 r2xa plain ³Pᵉ basis (145 functions) equals run 99's stored record "Pe 2 r2xa base G12" in all 52
+     rows (25 digits) and in E, ⟨H_B⟩, ⟨P²⟩, c_Pe, a_Pe and size (`check`).
+  3. Φ(4) on the ω 4 three-set basis (546 functions) equals run 99's stored record
+     "Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12" in all 52 rows and every field (`check`). The gaps of Φ(5) and
+     Φ(7) on that basis, 1.268 × 10⁻¹⁰ and 4.0796 × 10⁻¹¹, are section 129's source gaps by `he_el1p_dec.py` (1.27 × 10⁻¹⁰
+     and 4.08 × 10⁻¹¹), another route to the same number.
+- **Builds** (³Pᵉ alone on r2xa; the 52 nodes of run 99, G(12)'s 36 and the 16 stored; one build per basis, then rows
+  for each Φ): the plain bases at ω_ch 2 (145 functions) and 3 (289), the three-set bases (`he_el1p_design.set_variants`)
+  at ω_ch 2 (175), 3 (349) and 4 (546; Φ(4), Φ(5) and Φ(7) only), with Φ(2) to Φ(7) (20 to 240 functions) on the others.
+  The reader also shows run 99's stored coupled records where this file has none (Φ(2) on r2x's plain ω 2 basis).
+  Build times and memory: below, under Cost.
+- **The gap c_Pe(Φ) − c_Pe(basis) follows the channel basis** (`steps`; c_Pe(Φ) by `he_2p_ver_pe_v.exact_c`), as section
+  129 found from the other side:
+
+  | basis (functions) | Φ(2) | Φ(3) | Φ(4) | Φ(5) | Φ(6) | Φ(7) |
+  |---|---|---|---|---|---|---|
+  | plain ω_ch 2 (145) | 6.55 × 10⁻⁵ | 5.42 × 10⁻⁵ | 5.44 × 10⁻⁵ | 5.54 × 10⁻⁵ | 5.55 × 10⁻⁵ | 5.54 × 10⁻⁵ |
+  | sets ω_ch 2 (175) | 1.21 × 10⁻⁶ | 1.14 × 10⁻⁶ | 1.04 × 10⁻⁶ | 9.65 × 10⁻⁷ | 1.01 × 10⁻⁶ | 9.90 × 10⁻⁷ |
+  | plain ω_ch 3 (289) | 1.06 × 10⁻⁶ | 1.07 × 10⁻⁶ | 1.04 × 10⁻⁶ | 1.04 × 10⁻⁶ | 1.01 × 10⁻⁶ | 1.01 × 10⁻⁶ |
+  | sets ω_ch 3 (349) | 3.81 × 10⁻⁹ | 4.77 × 10⁻⁹ | 7.84 × 10⁻⁹ | 2.58 × 10⁻⁹ | 2.29 × 10⁻⁹ | 1.93 × 10⁻⁹ |
+  | sets ω_ch 4 (546) | | | 1.76 × 10⁻¹⁰ | 1.27 × 10⁻¹⁰ | | 4.08 × 10⁻¹¹ |
+
+  Across Φ(2) to Φ(7) a basis's gap moves by at most 1.25 times on the ω_ch 2 bases and the plain ω_ch 3 one, by up to
+  4.1 times with no trend on the ω_ch 3 set basis, and falls 4.3 times from Φ(4) to Φ(7) on the ω_ch 4 one. One channel
+  ω step cuts it 130 to 510 times from ω_ch 2 to 3 and 20 to 47 times from 3 to 4 on the set bases.
+- **How a step is read.** Y = k [p_Pe − c_Pe], with each record's own c_Pe, and Lin(ΔY): the draft estimator
+  (`he_el1p.estimate`: G(12), EFGHI+d on (300, 10⁴), K = 10⁴) on the step's rows with every constant 0. It is linear,
+  so for a channel step at fixed Φ, Lin(ΔY) is the step's change of I1 apart from its gap change Δc, which enters as
+  gap × K (sections 113 to 119) and is listed beside it. For a Φ step, Lin(ΔY) alone is not an I1 value: Φ's large-k
+  constants change too, and the rule subtracts Φ's own. But the same Φ step on two channel bases differs by an I1
+  value, since the constants are Φ's and cancel: that difference is the test of separability. Run 99's step table
+  (EFGHI without the offset term) is printed beside Lin; it scatters more (sign changes in the set bases' channel steps),
+  as sections 118 and 119 found for offsets.
+- **Separability: a Φ step measured on two channel bases** (Lin of the step on a, on b, and b − a, an I1 value):
+
+  | Φ step | sets ω_ch 2 | sets ω_ch 3 | b − a | plain ω_ch 2 | plain ω_ch 3 | b − a |
+  |---|---|---|---|---|---|---|
+  | 2 → 3 | 32.2512 | 32.659 | 0.408 | 20.6547 | 32.2793 | 11.6 |
+  | 3 → 4 | −18.7379 | −18.8939 | −0.156 | −17.9854 | −18.8841 | −0.899 |
+  | 4 → 5 | 5.75727 | 5.85873 | 0.101 | 9.08798 | 5.94327 | −3.14 |
+  | 5 → 6 | −1.97994 | −2.05097 | −0.0710 | −2.47606 | −2.19877 | 0.277 |
+  | 6 → 7 | 0.722845 | 0.748157 | 0.0253 | 0.57754 | 0.754214 | 0.177 |
+
+  From ω_ch 3 to 4 (set kind; Φ(4), Φ(5) and Φ(7) on ω_ch 4): Φ 4 → 5, 5.85873 against 5.85837, b − a −0.000362; Φ 5 → 7,
+  −1.30282 against −1.30202, b − a 0.000794.
+  On the set bases the two channel ω agree on every Φ step to 0.8 % to 3.5 % of the step from ω_ch 2 to 3 (Δc within
+  0.9 %) and to 0.006 % and 0.06 % from 3 to 4 (Δc within 0.04 %). The plain ω_ch 2 basis, whose gap is 50 times the
+  others', disagrees by up to 11.6 and has no use for this test. On the set bases and the plain ω_ch 3 one the Φ steps
+  shrink 2.7 to 3.3 times per ω_Φ step from 3 → 4 on (1.7 times from 2 → 3).
+- **Channel steps at fixed Φ** (Lin, an I1 value apart from the gap's Δc):
+
+  | step | Φ(2) | Φ(3) | Φ(4) | Φ(5) | Φ(6) | Φ(7) |
+  |---|---|---|---|---|---|---|
+  | sets ω_ch 2 → 3 | −1.55486 | −1.14704 | −1.30309 | −1.20164 | −1.27267 | −1.24736 |
+  | sets ω_ch 3 → 4 | | | −0.0013909 | −0.00175303 | | −0.000958725 |
+  | plain ω_ch 2 → 3 | −192.609 | −180.984 | −181.883 | −185.027 | −184.75 | −184.574 |
+
+  The set kind's step 2 → 3 is the same within 13 % from Φ(3) to Φ(7) (−1.15 to −1.30) and 36 % off at Φ(2); its Δc is
+  1.21 × 10⁻⁶ to 0.96 × 10⁻⁶. From ω_ch 3 to 4 the step is −0.0014 at Φ(4) (Δc 7.66 × 10⁻⁹), about 940 times smaller
+  than 2 → 3 there, while the gap fell 133 and then 44 times; at Φ(5) and Φ(7) it is −0.0018 and −0.0010 (Δc 2.45 × 10⁻⁹
+  and 1.89 × 10⁻⁹), 1.26 and 0.69 times Φ(4)'s.
+- **What it means (proposals for the run that fixes rule HE2P-E1).**
+  1. Open item 1, for ³Pᵉ's rows: the ω errors separate. A Φ step measured on a small channel basis is the one on a
+     larger basis to a few per cent, and a channel step is nearly the same at every Φ from Φ(3) on. So P_ver's rows may
+     take Φ at ω 7 (or 8) on channels at ω 5, as section 129 proposed from the source gaps, with
+     u_ω = (the rule's factor) × [|Φ step 6 → 7 on the main channel basis| + |channel step 5 → 6 at the main Φ|] plus a
+     separability term, the measured fraction of the Φ step (at most 3.5 % from ω_ch 2 to 3 and 0.06 % from 3 to 4 here). The Φ step needs no second build:
+     only Φ(6)'s sources and solves on the same channel matrices (`he_el1p_pver.build` does it in one job).
+  2. The row driver (`he_el1p_rows.py`, still to write) should build each channel once and attach every Φ the rule
+     needs, as `he_el1p_pver.build` does, and run the node solves in parallel (item 4).
+  3. The channel steps' shape part falls much faster than the gap (940 times from 2 → 3 to 3 → 4 against 44 to 133), so
+     at ω_ch 5 the gap term (section 129: about 1 × 10⁻⁴ in I1 for ³Pᵉ on Φ(7)) should dominate the channel ω error, if
+     that fall continues (tested only to ω_ch 4).
+  4. Cost. Section 128's table counted H_B's elements only. The node solves (one approximate arb solve per node,
+     in sequence as `rows_one` does them) cost 0.08 to 0.17 s per node at 145 to 175 functions, 0.33 to 0.39 at 289,
+     0.56 to 0.81 at 349 and 1.56 to 1.69 at 546 here. By the fit t ∝ n^2.18 and by LU's n³ law from the largest basis,
+     the draft's ³Dᵉ basis takes 0.23 to 0.54 hours for 52 nodes per Φ at ω 4 (1 550 functions, W3c3's `build_de`) and
+     0.49 to 1.48 at ω 5 (2 174), in one process (estimates; `costs`). On the DGX Spark's 20 cores the H_B elements of
+     such a set (7 to 12 worker-hours at ω 4) take about as long in wall time, so the solves, which are independent,
+     should run in parallel too.
+  5. Not shown: ³S (the pole channel, which `he_el1p_pver.py` does not take) and ³Dᵉ, P_pwf and δψ, the gap's own
+     effect at the main ω, and any channel ω above 4. The test of item 1 on ³S and ³Dᵉ, and at ω_ch 4 → 5 with Φ(7),
+     needs builds of ω 4 and 5 bases (³Dᵉ: 1 550 and 2 174 functions), a DGX Spark job.
+- Predictions, written before the outputs (`/tmp`, copied here): (a) Φ(2) on the plain ω 2 basis equals the stored
+  record to every digit: right. (b) On each basis the Φ steps shrink with ω_Φ: right on every basis; with the 2 → 3 step
+  between 0.01 and 1 in I1: wrong (20 to 33 in Lin, 72 to 113 in run 99's total; not I1 values alone, as above); later
+  steps falling 2 to 10 times per step: right from 3 → 4 on (2.7 to 3.3 times), wrong for 2 → 3 (1.7 times). (c) Each
+  Φ step on the ω_ch 2 and ω_ch 3 set bases of one sign and within a factor 2, from 3 → 4 on within 30 %: right (0.8 %
+  to 3.5 %). (d) The channel step ω_ch 2 → 3 on the set kind within 30 % at every Φ: wrong at Φ(2) (36 % off Φ(3)'s),
+  right from Φ(3) on (13 %). (e) A basis's gap falls as Φ improves: wrong; it is flat within 1.2 times, or moves up to 4
+  times with no trend. (f) The ω 2 jobs under 8 and 10 minutes with one worker, the ω 3 set job under 20 with two, each
+  under 3 GB: right (6.3, 6.8 and 15.9 minutes; 0.9 to 1.1 GB). (g), written before job 4 started: on the plain ω 3
+  basis (b) to (e) hold as on the set bases, job 4 under 25 minutes and 3 GB: (b) right as above, (c) and (d) not
+  testable for the plain kind alone (its ω_ch 2 partner is too poor), (e) wrong as above; 13.3 minutes and 1.4 GB:
+  right. Written after jobs 1 to 4 and before job 5: (h) Φ(4) on the ω 4 set basis equals the stored record: right.
+  (i) The channel step ω_ch 3 → 4 at Φ(5) and Φ(7) within a factor 2 of Φ(4)'s: right (1.26 and 0.69 times). (j) The
+  Φ steps 4 → 5 and 5 → 7 on ω_ch 3 and 4 within 1 %: right (0.006 % and 0.06 %). (k) Job 5 under 25 minutes and 3 GB
+  with three workers: right (19.2 minutes, 1.53 GB).
+- Not covered: ³S, ³Dᵉ, P_pwf and δψ; ω_ch above 4; the u terms, the guards and the row driver; open items 2 to 5 and
+  7; any value of E_L1. The Lin values of Φ steps are not I1 values alone.
+- My slips: the order slip of section 0, with one word of W3b's record (its status). My first test of the estimator on a
+  constant row asked for 10⁻²⁵, below G(12)'s own quadrature error for a constant on [1, K] (1.1 × 10⁻¹⁸, section 129
+  item 3); its first run caught it and it now asks for 10⁻¹⁵. I first read the Φ steps through run 99's step table,
+  whose tail fit assumes the large-k constants are subtracted; a Φ step changes them, so I added the separability
+  difference, in which they cancel, before reading anything into the step sizes. My large-k test first went to
+  k = 10¹², where the 20 stored digits of c_Pe limit k (p − c); it now stops at 10⁹.
+- Cost: jobs 1 and 2 (plain and set ω_ch 2, one worker) 6.3 and 6.8 minutes, 0.93 and 1.13 GB; job 3 (set ω_ch 3, two
+  workers) 15.9 minutes, 0.91 GB; job 4 (plain ω_ch 3, one worker) 13.3 minutes, 1.41 GB; job 5 (set ω_ch 4, three
+  workers, Φ(4), Φ(5), Φ(7)) 19.2 minutes, 1.53 GB. Builds 227, 254, 622, 601 and 820 s; per Φ, 2 to 28 s for Φ's data,
+  3 to 24 s for the sources and 4 to 88 s for the 52 solves. The readers under 40 s, the new tests 11 to 18 s, the fast set in four shards of 3.2 to 5.8 minutes from a
+  blind copy, before any change of this run (1 765 passed, 6 skipped).

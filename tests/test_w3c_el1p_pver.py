@@ -82,11 +82,13 @@ def test_step_of_a_record_with_itself_is_zero():
     assert s["below"] == 0 and s["tail"] == 0 and s["dc"] == 0
 
 
-def test_stored_coupled_record_reproduced():
-    """If this run's records exist: Phi(2) on the omega 2 r2xa base basis equals run 99's stored record."""
-    if not os.path.exists(P.OUT) or P.key_of("Pe", 2, 2, "r2xa", "base") not in json.load(open(P.OUT)):
+@pytest.mark.parametrize("which", P.CHECKS)
+def test_stored_coupled_record_reproduced(which):
+    """If this run's records exist: Phi(2) on the omega 2 r2xa plain basis and Phi(4) on the omega 4 three-set basis
+    equal run 99's stored records in all 52 rows and every field."""
+    if not os.path.exists(P.OUT) or P.key_of(*which[0]) not in json.load(open(P.OUT)):
         pytest.skip("no record yet")
-    n, bad, fields = P.check()
+    n, bad, fields = P.check(which=which)
     assert n == 52 and bad == [] and fields == []
 
 

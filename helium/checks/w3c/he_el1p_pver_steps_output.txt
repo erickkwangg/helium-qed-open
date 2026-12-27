@@ -1,0 +1,85 @@
+W3c run 114: P_ver's pole-free channels with Phi's omega decoupled from the channel basis's (he_el1p_pver_rows.json, and stored coupled records of he_2p_ver_pe_tail_rows.json marked 'stored'; NOTES.md section 130). Steps of the rows Y = k [p_L - c_L], each record's own c_L: G(12) below 1e4, EFGHI tail on (300, 1e4) beyond it, in I1's units. Estimates.
+ Pe channel at omega_ch 2 on r2x base (121 functions):
+   Phi(2) (stored, Pe 2 r2x base G12): c_Pe 0.70105597347170956789, gap c_Pe(Phi) - c_Pe 0.00021025, a_Pe -9.07165e-5
+ Pe channel at omega_ch 2 on r2xa base (145 functions):
+   Phi(2): c_Pe 0.70120069820760012775, gap c_Pe(Phi) - c_Pe 6.5521e-5, a_Pe -7.24074e-5
+   Phi(3): c_Pe 0.70143539486729253506, gap c_Pe(Phi) - c_Pe 5.4249e-5, a_Pe -5.69156e-5
+   Phi(4): c_Pe 0.70138791879739473441, gap c_Pe(Phi) - c_Pe 5.4429e-5, a_Pe -5.68104e-5
+   Phi(5): c_Pe 0.70137386946553551467, gap c_Pe(Phi) - c_Pe 5.5417e-5, a_Pe -5.62342e-5
+   Phi(6): c_Pe 0.70136845709958142690, gap c_Pe(Phi) - c_Pe 5.5452e-5, a_Pe -5.66496e-5
+   Phi(7): c_Pe 0.70136536950626371792, gap c_Pe(Phi) - c_Pe 5.5376e-5, a_Pe -5.66013e-5
+   Phi step 2 -> 3: below 10.5251, tail 102.271, total 112.797; Lin 20.6547 (not an I1 value alone); Delta c_Pe 0.000234697
+   Phi step 3 -> 4: below -5.15861, tail -40.4359, total -45.5945; Lin -17.9854 (not an I1 value alone); Delta c_Pe -4.74761e-5
+   Phi step 4 -> 5: below 1.11682, tail 2.00816, total 3.12498; Lin 9.08798 (not an I1 value alone); Delta c_Pe -1.40493e-5
+   Phi step 5 -> 6: below -0.449491, tail -2.71319, total -3.16268; Lin -2.47606 (not an I1 value alone); Delta c_Pe -5.41237e-6
+   Phi step 6 -> 7: below 0.200182, tail 2.05644, total 2.25662; Lin 0.57754 (not an I1 value alone); Delta c_Pe -3.08759e-6
+ Pe channel at omega_ch 2 on r2xa set:5,3/5@2+set:5,2@2+set:5/4,2@2 (175 functions):
+   Phi(2): c_Pe 0.70126501056816982499, gap c_Pe(Phi) - c_Pe 1.209e-6, a_Pe -1.55997e-5
+   Phi(3): c_Pe 0.70148850589249610406, gap c_Pe(Phi) - c_Pe 1.1377e-6, a_Pe -1.57856e-5
+   Phi(4): c_Pe 0.70144130896704393354, gap c_Pe(Phi) - c_Pe 1.0384e-6, a_Pe -1.54054e-5
+   Phi(5): c_Pe 0.70142832224401525130, gap c_Pe(Phi) - c_Pe 9.647e-7, a_Pe -1.4828e-5
+   Phi(6): c_Pe 0.70142289526320867780, gap c_Pe(Phi) - c_Pe 1.0135e-6, a_Pe -1.53198e-5
+   Phi(7): c_Pe 0.70141975587009935660, gap c_Pe(Phi) - c_Pe 9.8962e-7, a_Pe -1.51407e-5
+   Phi step 2 -> 3: below 8.93424, tail 63.5318, total 72.466; Lin 32.2512 (not an I1 value alone); Delta c_Pe 0.000223495
+   Phi step 3 -> 4: below -5.05693, tail -37.8499, total -42.9068; Lin -18.7379 (not an I1 value alone); Delta c_Pe -4.71969e-5
+   Phi step 4 -> 5: below 1.52297, tail 12.1537, total 13.6767; Lin 5.75727 (not an I1 value alone); Delta c_Pe -1.29867e-5
+   Phi step 5 -> 6: below -0.51918, tail -4.39653, total -4.91571; Lin -1.97994 (not an I1 value alone); Delta c_Pe -5.42698e-6
+   Phi step 6 -> 7: below 0.184554, tail 1.65187, total 1.83642; Lin 0.722845 (not an I1 value alone); Delta c_Pe -3.13939e-6
+ Pe channel at omega_ch 3 on r2xa base (289 functions):
+   Phi(2): c_Pe 0.70126516155653658256, gap c_Pe(Phi) - c_Pe 1.058e-6, a_Pe -4.06745e-7
+   Phi(3): c_Pe 0.70148857102672994781, gap c_Pe(Phi) - c_Pe 1.0726e-6, a_Pe -5.41278e-7
+   Phi(4): c_Pe 0.70144130386923269048, gap c_Pe(Phi) - c_Pe 1.0435e-6, a_Pe -2.9815e-7
+   Phi(5): c_Pe 0.70142825005030580142, gap c_Pe(Phi) - c_Pe 1.0369e-6, a_Pe -2.67017e-7
+   Phi(6): c_Pe 0.70142290160946238110, gap c_Pe(Phi) - c_Pe 1.0071e-6, a_Pe -3.60706e-7
+   Phi(7): c_Pe 0.70141973770196159073, gap c_Pe(Phi) - c_Pe 1.0078e-6, a_Pe -3.56921e-7
+   Phi step 2 -> 3: below 9.10028, tail 65.6163, total 74.7166; Lin 32.2793 (not an I1 value alone); Delta c_Pe 0.000223409
+   Phi step 3 -> 4: below -5.11342, tail -38.4623, total -43.5757; Lin -18.8841 (not an I1 value alone); Delta c_Pe -4.72672e-5
+   Phi step 4 -> 5: below 1.53644, tail 12.0475, total 13.5839; Lin 5.94327 (not an I1 value alone); Delta c_Pe -1.30538e-5
+   Phi step 5 -> 6: below -0.514558, tail -3.9998, total -4.51436; Lin -2.19877 (not an I1 value alone); Delta c_Pe -5.34844e-6
+   Phi step 6 -> 7: below 0.188015, tail 1.63627, total 1.82429; Lin 0.754214 (not an I1 value alone); Delta c_Pe -3.16391e-6
+ Pe channel at omega_ch 3 on r2xa set:5,3/5@3+set:5,2@3+set:5/4,2@3 (349 functions):
+   Phi(2): c_Pe 0.70126621578579541397, gap c_Pe(Phi) - c_Pe 3.8116e-9, a_Pe -3.25447e-8
+   Phi(3): c_Pe 0.70148963885713235030, gap c_Pe(Phi) - c_Pe 4.7679e-9, a_Pe -9.82739e-8
+   Phi(4): c_Pe 0.70144233948323130738, gap c_Pe(Phi) - c_Pe 7.8392e-9, a_Pe -1.26712e-7
+   Phi(5): c_Pe 0.70142928436052011345, gap c_Pe(Phi) - c_Pe 2.5802e-9, a_Pe -1.51834e-7
+   Phi(6): c_Pe 0.70142390644252563110, gap c_Pe(Phi) - c_Pe 2.2928e-9, a_Pe -1.66895e-7
+   Phi(7): c_Pe 0.70142074356413668578, gap c_Pe(Phi) - c_Pe 1.9303e-9, a_Pe -1.60255e-7
+   Phi step 2 -> 3: below 9.0469, tail 64.3191, total 73.366; Lin 32.659 (not an I1 value alone); Delta c_Pe 0.000223423
+   Phi step 3 -> 4: below -5.10292, tail -38.2515, total -43.3544; Lin -18.8939 (not an I1 value alone); Delta c_Pe -4.72994e-5
+   Phi step 4 -> 5: below 1.54424, tail 12.2599, total 13.8042; Lin 5.85873 (not an I1 value alone); Delta c_Pe -1.30551e-5
+   Phi step 5 -> 6: below -0.530802, tail -4.42042, total -4.95122; Lin -2.05097 (not an I1 value alone); Delta c_Pe -5.37792e-6
+   Phi step 6 -> 7: below 0.189645, tail 1.67105, total 1.86069; Lin 0.748157 (not an I1 value alone); Delta c_Pe -3.16288e-6
+ Pe channel at omega_ch 4 on r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 (546 functions):
+   Phi(4): c_Pe 0.70144234714608952286, gap c_Pe(Phi) - c_Pe 1.7638e-10, a_Pe -2.98086e-9
+   Phi(5): c_Pe 0.70142928681392715719, gap c_Pe(Phi) - c_Pe 1.268e-10, a_Pe -1.94711e-8
+   Phi(7): c_Pe 0.70142074545367348340, gap c_Pe(Phi) - c_Pe 4.0796e-11, a_Pe -3.02927e-8
+   Phi step 4 -> 5: below 1.54442, tail 12.2609, total 13.8054; Lin 5.85837 (not an I1 value alone); Delta c_Pe -1.30603e-5
+   Phi step 5 -> 7: below -0.341208, tail -2.75076, total -3.09197; Lin -1.30202 (not an I1 value alone); Delta c_Pe -8.54136e-6
+ Pe r2xa base, Phi(2): channel step omega_ch 2 -> 3: below 23.3643, tail 590.487, total 613.851; Lin (an I1 value at fixed Phi) -192.609; Delta c_Pe 6.44633e-5
+ Pe r2xa base, Phi(3): channel step omega_ch 2 -> 3: below 21.9395, tail 553.832, total 575.771; Lin (an I1 value at fixed Phi) -180.984; Delta c_Pe 5.31762e-5
+ Pe r2xa base, Phi(4): channel step omega_ch 2 -> 3: below 21.9847, tail 555.805, total 577.79; Lin (an I1 value at fixed Phi) -181.883; Delta c_Pe 5.33851e-5
+ Pe r2xa base, Phi(5): channel step omega_ch 2 -> 3: below 22.4043, tail 565.845, total 588.249; Lin (an I1 value at fixed Phi) -185.027; Delta c_Pe 5.43806e-5
+ Pe r2xa base, Phi(6): channel step omega_ch 2 -> 3: below 22.3393, tail 564.558, total 586.897; Lin (an I1 value at fixed Phi) -184.75; Delta c_Pe 5.44445e-5
+ Pe r2xa base, Phi(7): channel step omega_ch 2 -> 3: below 22.3271, tail 564.138, total 586.465; Lin (an I1 value at fixed Phi) -184.574; Delta c_Pe 5.43682e-5
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(2): channel step omega_ch 2 -> 3: below -0.298779, tail -0.545553, total -0.844332; Lin (an I1 value at fixed Phi) -1.55486; Delta c_Pe 1.20522e-6
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(3): channel step omega_ch 2 -> 3: below -0.186118, tail 0.241806, total 0.0556873; Lin (an I1 value at fixed Phi) -1.14704; Delta c_Pe 1.13296e-6
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(4): channel step omega_ch 2 -> 3: below -0.232106, tail -0.159758, total -0.391864; Lin (an I1 value at fixed Phi) -1.30309; Delta c_Pe 1.03052e-6
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(4): channel step omega_ch 3 -> 4: below 0.00071363, tail 0.0177047, total 0.0184183; Lin (an I1 value at fixed Phi) -0.0013909; Delta c_Pe 7.66286e-9
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(5): channel step omega_ch 2 -> 3: below -0.21083, tail -0.053542, total -0.264372; Lin (an I1 value at fixed Phi) -1.20164; Delta c_Pe 9.62117e-7
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(5): channel step omega_ch 3 -> 4: below 0.000890801, tail 0.0187349, total 0.0196257; Lin (an I1 value at fixed Phi) -0.00175303; Delta c_Pe 2.45341e-9
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(6): channel step omega_ch 2 -> 3: below -0.222452, tail -0.0774337, total -0.299886; Lin (an I1 value at fixed Phi) -1.27267; Delta c_Pe 1.01118e-6
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(7): channel step omega_ch 2 -> 3: below -0.217361, tail -0.0582567, total -0.275618; Lin (an I1 value at fixed Phi) -1.24736; Delta c_Pe 9.87694e-7
+ Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, Phi(7): channel step omega_ch 3 -> 4: below 0.000839828, tail 0.0173494, total 0.0181893; Lin (an I1 value at fixed Phi) -0.000958725; Delta c_Pe 1.88954e-9
+ Separability: each Phi step through the draft estimator (Lin, constants 0) on two channel bases of one kind; Lin b - Lin a is an I1 value (the channel bases' disagreement on that Phi step):
+  Pe r2xa base, omega_ch 2 vs 3, Phi 2 -> 3: Lin 20.6547 vs 32.2793, b - a 11.6246; Delta c_Pe 0.0002347 vs 0.00022341
+  Pe r2xa base, omega_ch 2 vs 3, Phi 3 -> 4: Lin -17.9854 vs -18.8841, b - a -0.898648; Delta c_Pe -4.7476e-5 vs -4.7267e-5
+  Pe r2xa base, omega_ch 2 vs 3, Phi 4 -> 5: Lin 9.08798 vs 5.94327, b - a -3.1447; Delta c_Pe -1.4049e-5 vs -1.3054e-5
+  Pe r2xa base, omega_ch 2 vs 3, Phi 5 -> 6: Lin -2.47606 vs -2.19877, b - a 0.277286; Delta c_Pe -5.4124e-6 vs -5.3484e-6
+  Pe r2xa base, omega_ch 2 vs 3, Phi 6 -> 7: Lin 0.57754 vs 0.754214, b - a 0.176675; Delta c_Pe -3.0876e-6 vs -3.1639e-6
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 2 vs 3, Phi 2 -> 3: Lin 32.2512 vs 32.659, b - a 0.407824; Delta c_Pe 0.0002235 vs 0.00022342
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 2 vs 3, Phi 3 -> 4: Lin -18.7379 vs -18.8939, b - a -0.156057; Delta c_Pe -4.7197e-5 vs -4.7299e-5
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 2 vs 3, Phi 4 -> 5: Lin 5.75727 vs 5.85873, b - a 0.101456; Delta c_Pe -1.2987e-5 vs -1.3055e-5
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 2 vs 3, Phi 5 -> 6: Lin -1.97994 vs -2.05097, b - a -0.0710383; Delta c_Pe -5.427e-6 vs -5.3779e-6
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 2 vs 3, Phi 6 -> 7: Lin 0.722845 vs 0.748157, b - a 0.0253127; Delta c_Pe -3.1394e-6 vs -3.1629e-6
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 3 vs 4, Phi 4 -> 5: Lin 5.85873 vs 5.85837, b - a -0.000362128; Delta c_Pe -1.3055e-5 vs -1.306e-5
+  Pe r2xa set:5,3/5@w+set:5,2@w+set:5/4,2@w, omega_ch 3 vs 4, Phi 5 -> 7: Lin -1.30282 vs -1.30202, b - a 0.000794302; Delta c_Pe -8.5408e-6 vs -8.5414e-6
