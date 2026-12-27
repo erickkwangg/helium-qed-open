@@ -1,0 +1,15 @@
+synthetic records (he_el1p_sum.FAKE; pure poles at helium's sizes, c_L offsets, pole-free Pe and De):
+  form B: I1 -0.0152182085130623  exact -0.0152182084603364  difference -5.27e-11  (windows a, b: -2.62e-11, -8.21e-11); sum minus the parts' readers (constants 0): -7.89e-36
+    k = 0, at_zero minus the hand formula: P_L1,N(0) <P^2>_N -1.94e-31, P_L1,N(0) <P^2> -1.94e-31
+    guards: g1 0.0005 (True; at a made-up P_L1(0) 2e-3 off: 0.002, False); g2 rms 4.95e-13 (True); k0 in ('0.0420', '0.0421'): True; g3 and (a): no such fields (None)
+  form A: I1 -0.0152182884840012  exact -0.0152182884312753  difference -5.27e-11  (windows a, b: -2.62e-11, -8.21e-11); sum minus the parts' readers (constants 0): -3.64e-36
+    k = 0, at_zero minus the hand formula: P_L1,N(0) <P^2>_N -4.65e-31, P_L1,N(0) <P^2> -4.65e-31
+    guards: g1 0.0005 (True; at a made-up P_L1(0) 2e-3 off: 0.002, False); g2 rms 4.95e-13 (True); k0 in ('0.0420', '0.0421'): True; g3 and (a): no such fields (None)
+stored records, Phi(7), omega_ch 2 (P_pwf sep_ch2_r2xa_phi7.json, P_ver S 7 2 r2xa cap+1 cmax2, Pe 7 2 r2xa base, De 7 2 r2x set:5,3/5@2); sizes {'pwf': {'S': 176, 'Pe': 145, 'De': 417}, 'ver': {'S': 336, 'Pe': 145, 'De': 365}}:
+  form B: the sum through the estimator (constants 0) minus the parts' readers summed: 1.57e-33
+  form A: the sum through the estimator (constants 0) minus the parts' readers summed: 1.04e-33
+  k0: P_pwf 0.042065136063925775737, P_ver 0.042065152261473074513, difference -1.62e-8
+  poles: P_pwf alpha' B 0.03417739466, A 0.03417796432, Q 0.003445361269; P_ver alpha' 0.04457572024, beta' -0.002235225012
+  P_ver: sum c_L = <P^2>_N/2 2.06846922369 against <P^2>/2 2.06859382282: c_N -0.000124599 (c_L S 0.22187913, Pe 0.70136537, De 1.1452247); a_N -0.000146626 (a_L S -0.0001724, Pe -5.66e-5, De 8.239e-5)
+  P_pwf's gaps limit - A1 direct: B 0.0727855, A 0.0728119, Q 0.181236
+  guards: g3 (e) largest 4.69e-106 over 3 values, failed [] (True); (a) largest 1.07e-78 over 9 values; k0 in ('0.0420', '0.0421'): True (P_ver's stored records come from he_el1p_pver.build and carry no guard fields; P_pwf's from the driver do)

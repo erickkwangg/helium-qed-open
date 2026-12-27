@@ -6611,3 +6611,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value was formed.
 - Next: as in run 119's first entry, without its first item: the sum of the parts' rows into the estimator's, then the rule's u terms and guards, pushed before any of its rows, and a `needs-spark` task for them.
 - Status: in progress
+
+## 2026-12-27 21:55 UTC — W3c Blind check of W3 (run 120)
+- Did: Run 120 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (09af1dd), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and ran a `tail` of the journal before the helper script, which the rule forbids. Both showed only W3c's own record (runs 114 to 119). Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** E_L1 of 2³P has two parts, P_ver and P_pwf, each made by its own row program. The estimator needs their sum. I wrote `he_el1p_sum.py`. It joins one P_pwf record and P_ver's three channel records for the same trial state Φ into the estimator's input, keeping each part's 2³S pole separate at its own position. It also gives the sum at k = 0 and measures the draft rule's guards (NOTES.md section 136).
+- Found:
+  - **The sum is right on a test with a known answer.** On made-up records in both programs' formats, built from poles whose integral is known exactly, the estimator on the sum meets the exact answer to 5 × 10⁻¹¹.
+  - **On real stored records it equals the parts added one by one** (to 10⁻³³). So both programs' conventions match the estimator's. Only that difference was printed, not the sum itself.
+  - The two parts' 2³S pole positions differ by 1.6 × 10⁻⁸ on those small bases, and the sum handles that.
+  - A proposal for the rule: the k = 0 guard needs k = 0 rows, which P_pwf's stored records lack. So the rule's main build should also run the 16 extra nodes (52 in all).
+  - My predictions, written before the outputs: right on 6 of 7. Wrong on the size of one basis offset (1.2 × 10⁻⁴, smaller than I guessed).
+  - Tests: the fast set passed (1 790 passed, 6 skipped, in three shards of 7 to 8 minutes, from a copy of the repository made before any change of this run, without the lead's test files). New: `tests/test_w3c_el1p_sum.py` (4 tests, about 1 s); it passes. No existing code file changed.
+  - No new claim: no value of E_L1 was formed, and no row of the rule exists.
+  - My mistakes: the usual order slip and the early `tail`.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: Φ's large-k constants B₁, C₁ and D₁ for 2³P in code; then the rule's u terms and text, pushed before any of its rows, and a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 119): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 119:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

@@ -4485,6 +4485,46 @@ count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `
 Spark run. So this run took up run 118's next item, P_pwf's ³Pᵉ and ³Dᵉ bases (section 128's open item 2; section 135).
 Its messages hold no number of the lead's, so later runs may read them.
 
+### Run 120 (2026-12-27, start 21:39 UTC): the slip of runs 5 to 119, and a `tail` of the journal; nothing of the lead's seen
+
+Run 120 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd ... && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 119 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 114 to 119 (the session's
+   start-up context listed the last five), and a clean `git status`.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md README.md DEVIATIONS.md PREREGISTRATION.md && tail -c 12000 JOURNAL.md`:
+   line counts (`CLAIMS.md` 215) and **a `tail` of the journal**, which run 1's rule forbids. Its last 12 000
+   characters were W3c's own: the last lines of run 117's first entry, then run 117's second entry and both entries of
+   runs 118 and 119.
+3. `ls helium/checks/w3c/ | head -100 && python3 helium/checks/w3c/print_entry.py W3c | head -c 20000`: the folder's
+   first 100 names and the first 20 000 characters of W3c's entry (its status field).
+
+From there on the rule was kept. Also seen, all allowed: `print_entry.py W3c`, kept in `/tmp` (each field's first 300
+characters, lines 3 to 7 with the notes field's first 6 000 characters, the notes field's last 2 500 characters);
+`print_entry.py W3c2` and `W3c3` (each line's first 300 characters; both `todo`); the journal's last four `## `
+headings (all W3c's, runs 118 and 119); this file's last 30 `## ` headings, lines 1 to 140 (the header and section 0's
+records of runs 1 to 4, in part), its last 12 `### Run` headings, section 0's records of runs 118 and 119 (with the
+first lines of section 1), sections 87, 128, 129 and 135 in full, section 89's first 40 lines and section 122's first
+28 (lines cut at 900 and 1 200 characters), and the headings of sections 44 to 48 and 83 to 89; W3c's own code
+(`he_el1p.py` lines 1 to 84 and 160 to 330, `he_el1p_rows.py` lines 1 to 75 and its guard lines, `he_el1p_pwf_rows.py`
+lines 1 to 192 and 310 to 345, `he_el1p_pver.py` lines 172 to 300, 360 to 420 and 630 to 670, the `def` lines of
+these and of `he_el1p_pwf.py`, `he_el1.py` lines 1 to 60 and 120 to 150, `he_el3p.py`'s guard lines, `he_2p_l1_k0.py`
+lines 1 to 50 and the lines of its output that hold "closed" or "P_L1(0)", `print_entry.py`);
+`tests/test_w3c_el1p_pwf_kinds.py` lines 1 to 30; `tools/test_shards.py` lines 1 to 40; the fields of the stored
+records `he_el1p_pwf_sep/sep_ch2_r2xa_phi7.json` and `he_el1p_pver_rows.json` (keys, sizes, two headers, node strings);
+the folder's other names; `nproc`, `free`, `uptime` and `date`; and this run's own outputs. The fast tests ran from a
+copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of this run) with the
+`tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0 after, the shards' file counts
+and their counts of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 120.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 119: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no DGX
+Spark run. So this run took up run 119's next item, the sum of the parts' rows into the estimator's (section 136). Its
+messages hold no number of the lead's, so later runs may read them.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -16166,3 +16206,74 @@ Every number here is an estimate or an exact comparison of strings.
     under 0.05 in B and in Q: right (0.6 %; 0.0016). (10) the job 12 to 20 minutes: right (13.8).
   - Guards (a) 2.7 × 10⁻⁷⁷, (e) 2.9 × 10⁻⁹⁶. Cost: Φ(7) 143 s, the build 83 s, attach 259 s and rows 344 s on 3
     workers, alone on the runner; row workers 2.9 to 3.0 GB resident.
+
+## 136. Run 120: the sum of P_pwf's and P_ver's rows into the draft estimator of rule HE2P-E1 (`he_el1p_sum.py`), with ⟨P²⟩_N and one 2³S pole per part; the k = 0 sum and the draft's guards; checked on synthetic records with an exact I1 and as an identity on stored Φ(7) records (blind; no row of the rule, no value of E_L1, no QED number)
+
+Run 119 left this as the next item: the sum of the parts' rows into the estimator's, with ⟨P²⟩_N (section 87). The new
+file `he_el1p_sum.py` (a draft; it names no basis of the rule; output `he_el1p_sum_output.txt`; tests
+`tests/test_w3c_el1p_sum.py`, 4 tests, about 1 s) does it. No existing code file changed. Every number below is an
+exact check or an estimate on small exploratory bases. No command subtracts Φ's B₁, C₁ or D₁ from helium rows, so no
+I1 of helium rows is formed.
+
+- **The sum** (`assemble`; section 128's definition, section 129's row convention). One P_pwf record from
+  `he_el1p_pwf_rows.py` (parts B, A, Q at each node: T_u and its smooth row T_u − residue_u/(k₀ − k)) and one P_ver
+  record per channel from `he_el1p_rows.py` or `he_el1p_pver.py` (p_L = W_L F_L/N, c_L = W_L bᵀS⁻¹b/(2N); in ³S
+  also the smooth row and k₀, αW_S/N, βW_S/N), all for the same Φ, give at G(12)'s 36 nodes
+  F = k[T_d + T_Q + Σ_L(p_L − c_L)] and S = k[T_d,sm + T_Q,sm + Σ_L(p_L,sm − c_L)], with d = B for the value and A
+  beside it (u_forms). So P_ver enters with the basis's own ⟨P²⟩_N = 2Σ_L c_L (section 87), and c_N =
+  Σ_L c_L − ⟨P²⟩/2 stays out of the rows. The poles, in section 48's convention: (residue_d, 0, k₀,pwf),
+  (residue_Q, 0, k₀,pwf) and (−αW_S/N, βW_S/N, k₀,ver), each at its own record's k₀, as `he_el1p.estimate` takes
+  them. Φ's A₁ = A₁ direct[d] + A₁ direct[Q] (section 84) comes from the P_pwf record (`a1`).
+- **Refusals.** `assemble` refuses records of different Φ (P_pwf's ω against each P_ver record's; P_pwf's
+  A₁ direct['P2'], Φ's ⟨P²⟩, against P_ver's ⟨P²⟩ to every printed digit; P_ver's three E and ⟨P²⟩ equal), a channel
+  missing, repeated or mislabelled, a node of G(12) missing or given twice, and a missing residue, limit, A₁ part or
+  ³S pole field. Each refusal has a test.
+- **The k = 0 sum and the guards** (`at_zero`, `guards`; section 128's guards clause, thresholds the draft's
+  proposals, named `DRAFT_*`). `at_zero` gives P_L1,N(0) from the records' k = 0 rows (panel X) in both conventions:
+  the rows' (⟨P²⟩_N) and section 89's (Φ's ⟨P²⟩); they differ by c_N. `guards` measures g1 = P_L1,N(0) − P_L1(0)
+  (Φ's ⟨P²⟩; P_L1(0) passed in, e.g. `he_2p_l1_k0.pl1_closed`; draft bound 10⁻³ in form (B), section 89), g2 (the
+  three windows' fit rms, below 1), g3 (the records' guard (e), certified minus approximate at P2's top node, below
+  10⁻⁴⁰ and no failed ball solve), guard (a) (printed), and the 2³S level's position on both ³S bases
+  (0.0420 < k₀ < 0.0421, rule HE2P-E3's g5) with the two k₀'s difference.
+- **Checks** (`fake`, `stored`; output `he_el1p_sum_output.txt`).
+  1. Synthetic records in both drivers' formats (`fake_records`): pure 2³S poles at helium's sizes (P_pwf's simple
+     poles B, A, Q at one k₀; P_ver's double pole at a k₀ 1.6 × 10⁻⁸ away, as on the stored bases), c_L offsets in
+     all three channels, and pole-free parts in ³Pᵉ and ³Dᵉ (simple poles at k = −0.05 and −0.2). Their exact I1 is
+     Σ `he_el1p.pole_exact`. The estimator on the sum, with the exact constants, meets it to −5.27 × 10⁻¹¹ in both
+     forms (windows a and b −2.6 and −8.2 × 10⁻¹¹). The sum through the estimator with every constant 0 equals the
+     parts' own readers summed (`he_el1p_pwf_rows.lin`, `he_el1p_pver.lin_rec`) to 8 × 10⁻³⁶. `at_zero` equals the
+     hand formula in both conventions to 5 × 10⁻³¹. g1 passes at a made-up P_L1(0) 5 × 10⁻⁴ off and fails at 2 × 10⁻³.
+  2. Stored records with Φ(7) at ω_ch 2 (P_pwf `sep_ch2_r2xa_phi7`, section 134: ³S, ³Pᵉ, ³Dᵉ 176, 145, 417
+     functions; P_ver 'S 7 2 r2xa cap+1 cmax2', 'Pe 7 2 r2xa base', 'De 7 2 r2x set:5,3/5@2', sections 130 to 132:
+     336, 145, 365). The sum equals the parts' readers summed to 1.6 × 10⁻³³ (B) and 1.0 × 10⁻³³ (A); only the
+     difference is printed, never the sum's number. Pieces (estimates on these bases): k₀,pwf − k₀,ver =
+     −1.62 × 10⁻⁸; α′ of P_pwf's B, A and Q 0.034177, 0.034178 and 0.0034454; P_ver's α′ 0.044576 and β′ −0.0022352;
+     c_N = −1.25 × 10⁻⁴ and a_N = Σ_L a_L = −1.47 × 10⁻⁴ (kP_ver,N's large-k limit on the basis, 0 on a complete
+     one); P_pwf's gaps limit − A₁ direct 0.0728 (B and A) and 0.181 (Q), section 133's. P_pwf's driver guards: (e)
+     at most 4.7 × 10⁻¹⁰⁶ (3 values), (a) at most 1.1 × 10⁻⁷⁸ (9 values); P_ver's stored records, made by
+     `he_el1p_pver.build`, carry no guard fields.
+- **What it means (proposals for the run that fixes the rule).**
+  1. The sum is ready: `assemble(pwf, pver, "B")`, then `he_el1p.estimate` with Φ's constants. Both drivers' record
+     conventions (the factor k, c_L, the signs of α′ and β′) match the estimator's, by an exact answer and by the
+     identity.
+  2. g1 with Φ's ⟨P²⟩, as section 89 measured it, with the rows' convention printed beside. They differ by c_N, which
+     is minus the sum of P_ver's source gaps: 10⁻⁴ on these ω_ch 2 bases, about 5 × 10⁻¹¹ for Φ(7) on the draft's
+     ω_ch 5 bases (section 129's gaps), far below g1's 10⁻³.
+  3. g1 needs k = 0 rows in both parts' records. Sections 134 and 135's P_pwf records hold G(12)'s 36 nodes only, so
+     the rule's main build should run panel X too (52 nodes: k = 0 for g1, and the six nodes above K that check the
+     δψ part's constant, section 121). That would settle open item 7 at 52 nodes on the main build.
+  4. The two parts may keep different ³S bases: each pole enters at its own k₀, and the synthetic check has the two
+     k₀ 1.6 × 10⁻⁸ apart, as on the stored bases. One ³S basis for both parts would mean one ³S build per Φ instead of
+     two. Not decided here.
+- **Predictions**, written before the outputs (`/tmp`, copied here): (1) the synthetic sum within 10⁻⁸ of the exact
+  I1: right (5.3 × 10⁻¹¹). (2) the synthetic identity below 10⁻³⁰: right. (3) the stored identity below 10⁻³⁰: right.
+  (4) |k₀,pwf − k₀,ver| between 10⁻⁹ and 10⁻⁷: right (1.6 × 10⁻⁸). (5) c_N negative with |c_N| between 10⁻³ and 0.1:
+  wrong on the size (1.25 × 10⁻⁴; the sets and steep pairs cut it more than I guessed). (6) |a_N| below 10⁻²: right
+  (1.5 × 10⁻⁴). (7) each command under 30 s: right (under 1 s).
+- Not covered: Φ's B₁, C₁ and D₁ for 2³P in code (section 128's constants clause); the rule's u terms and text;
+  section 128's pole guard (section 88) and the basis-gap guard (section 113); any P_pwf record with k = 0; the
+  `needs-spark` task for the rule's rows.
+- Cost: each command under 1 s; the new tests about 1 s; the fast set in three shards of 7.1, 7.2 and 8.3 minutes
+  (1 790 passed, 6 skipped in all), from a blind copy made before any change of this run.
+- My slips: the order slip of section 0 and the early `tail` of the journal (both in section 0; nothing of W3's or
+  W3b's seen).
