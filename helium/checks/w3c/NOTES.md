@@ -4126,6 +4126,52 @@ DGX Spark run. So this run took up section 125's open item, one r2_w7 panel here
 driver unchanged (section 126). No row value was read. Its transcript holds no number of the lead's, so later runs may
 read it.
 
+### Run 111 (2026-12-27, start 13:52 UTC): the slip of runs 5 to 110; nothing of the lead's seen
+
+Run 111 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 110 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits and log lines of W3c runs 105 to 110 (the session's start-up context
+   listed the last five of them) and a clean tree.
+2. `wc -c` of seven top-level files and the names at the top level and in `helium/`.
+3. `cat README.md` (allowed; it holds nothing of the lead's) and the journal's last eight `## ` headings, all W3c's (runs
+   105 to 110).
+4. `sed -n 6219,6400p JOURNAL.md`: W3c's run 107 to 110 entries only (the journal's end).
+5. `ls helium/checks/` and `ls helium/checks/w3c/ | head -100`, then `print_entry.py` lines 1 to 80 (W3c's own code).
+
+From there on the rule was kept.
+Also seen, all allowed: `print_entry.py W3c`'s byte count and its first 20 000 characters (the status line's runs 110
+back to 101, cut by a broken pipe), then the kept output in `/tmp` as each line's length and first 200 characters, lines
+5 to 7 in full and line 4's first 6 000 and last 8 000 characters (the owner's note with runs 1 to 8; runs 106 to 110);
+`print_entry.py W3c2` and `W3c3` in full (W3c's own Spark tasks, both still `todo`); this file's byte count, its last 30
+`## ` headings, its `## ` headings 40 to 75 and those naming a rule, a push or a value, section 126 in full, lines 1 to
+40 (cut at 400 characters), section 0's run 81 to 110 headings and its run 109 and 110 records, the lines naming
+HE2P-E1 (their count and the last 25, cut at 330 characters), sections 3 and 43, section 81 (cut at 700 characters),
+sections 115's and 116's proposals, section 122's end and section 123's start, section 99's cost lines, and the lines
+naming the start-up context or W3b (cut at 250 characters); `PREREGISTRATION.md`'s headings and section 2;
+`requirements.in`; `tools/agent_preflight.py` lines 1 to 30 and 60 to 140, its status lines and its output (W3c is next);
+`tools/test_shards.py` lines 1 to 40; W3c's own code (`he_2p_ver_pe.py`'s `def` and import lines, `he_2p_ver_pe_tail.py`'s
+`def` lines and `build_de`, `he_2p_verk.py`'s `def` lines and `channel_data`); a count of the journal's `## ` headings
+naming W3c2, W3c3 or the Spark (0); `git rev-list --count HEAD..origin/main` (0); `nproc`, `free`, `ps` and `date`; the hunk headers of
+`git diff -U0 helium/TASKS.md` after this run's edit (lines 1 178 and 1 180, W3c's status and notes lines; git added
+as context the line "Conventions for all six tasks (they follow R3's and R3c's practice):", from the preamble above
+the task entries, not from W3's entry); and this run's own outputs in `/tmp` and this folder. One slip against the
+letter of the blind rule: a parse of
+`helium/TASKS.md` by the preflight's own functions printed the eligible tasks' IDs and status words, W3c (in progress),
+W3b (todo) and W5 (todo), the count of tasks by status, the one `needs-spark` task the parser sees (R3a) and the tasks in
+progress (W3c, H2). W3b's status word is a line of W3b's entry, which the rule counts as part of W3's record; it holds no
+number or method of the lead's. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD`
+(without `.git`, before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their
+count, 34 before and 0 after, the shards' file counts and counts of `test_w3_`, 0, and pytest's progress and summary
+lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries (beyond W3b's status word),
+W3's journal entries, `CLAIMS.md` (only its byte count; this run makes no claim), W3's transcripts, the `notes` of W3's
+rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 111.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 to 101 and 103 to 110: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no
+DGX Spark run. No W3c job left fits the sandbox's guideline of about 30 minutes (section 127), so this run ran none. Its
+transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -14735,3 +14781,51 @@ panels of both groups.
 - Not covered: r2_w7's other panels and its merge; half_w6; anything formed from the rows.
 - Cost: one job of 40 minutes on one core; the fast tests (two shards on the other core, 20.7 and 18.4 minutes) beside
   its build; the row and rule tests 60 s.
+
+## 127. Run 111: no W3c job left fits the sandbox's guideline; what each would cost here, and what each of the owner's choices would unblock (blind; no job run, no row read, no integral over k, no QED number)
+
+No code, row or test file changed. Every number here is a cost estimate, with its inputs named. The W3c3 times are
+n(n + 1)/2 elements times a measured cost per element and worker, over four workers (`/tmp` arithmetic, not kept).
+
+- **Why.** W3c2 and W3c3 are still `todo`, the journal has no DGX Spark run, and nothing was pushed after run 110.
+  Section 126 put each of r2_w7's other five panels at 43 to 72 minutes here. So before starting any job this run
+  checked whether one of W3c's remaining jobs fits the sandbox's guideline of about 30 minutes.
+- **What is left** (sections 125 and 126 for W3c2; W3c3's Do line and sections 99 and 116 for W3c3):
+
+  | Job | Needed for | Here (estimate) | Within 30 min | Within 75 min |
+  |---|---|---|---|---|
+  | r2_w7 even P0 and P2 | rule HE2P-E3 | 43 and 50 min; 9.4 and 12.6 GB | no | yes |
+  | r2_w7 odd P0, P1 and P2 | rule HE2P-E3 | 53, 54 and 72 min; 9.5 to 10.9 GB | no | yes (P2 barely) |
+  | half_w6 even and odd | rule HE2P-E3 | 16 to 25 GB per panel job, over the runner's 15.6 GB | no | no |
+  | W3c3 `build_de` (1 550 ³Dᵉ functions, 1.20 million elements) | the ³Dᵉ set basis of rule HE2P-E1 (section 116) | 76 to 131 min | no | no |
+  | W3c3 `drows` r2x and r2xa (0.56 and 0.81 million) | ³Dᵉ's own K | 35 to 61 and 51 to 88 min | no | r2x likely, r2xa perhaps |
+  | W3c3 `drows` r2xlo and halfx (1.10 and 1.84 million; optional) | ³Dᵉ's density step | 70 to 120 and 116 to 200 min | no | no |
+
+  Costs per element and worker: 15.1 ms (section 116's ω 2 ³Dᵉ set build, 385 functions in 281 s on four workers),
+  19.1 ms (section 99's ω 2 ³Dᵉ build, 345 functions in 380 s on three workers beside other jobs) and 26.1 ms (section
+  116's ω 4 ³Pᵉ three-set build, 975 s of H_B elements for 546 functions on four workers). The ³Dᵉ jobs' memory at ω 4
+  is not measured: W3c3's Do line has about 1 GB per worker for 513 ³Pᵉ functions, so by N² perhaps 4 GB per worker on
+  r2x, and four workers might not fit here.
+- **What follows.**
+  1. Both of W3c's next steps need the DGX Spark at any time allowance. Rule HE2P-E3's one application needs half_w6,
+     which does not fit this runner's memory. Rule HE2P-E1 waits for W3c3's first job (W3c's notes lines of runs 106
+     to 110), which would take over an hour and a quarter here.
+  2. With jobs of up to 75 minutes allowed here, r2_w7's five panels (one per run) and W3c3's r2x job (if its memory
+     fits) could be made here. That shortens the Spark's list but does not empty it.
+  3. The only W3c work left that needs no Spark rows is rule HE2P-E1 itself: its text, estimator, calibration, guards
+     and row driver, as rules HE2P-E2 and HE2P-E3 had. Proposal (a later blind run decides): write it before W3c3's
+     rows, with section 115's bound (gap × K_below × A, about 0.012 at most for the four-set ³Dᵉ basis at ω 4) where
+     the ³Dᵉ step's kind is not measured, and name W3c3's records among its rows, so that they come after the rule.
+     Section 116's ³Pᵉ three-set record on G(12) exists already, and the rule would have to say how it enters. The
+     rule's own rows would still need the Spark: its ³Dᵉ basis alone (section 116's proposal 1) is the size of W3c3's
+     first job.
+  4. While W3c is `in progress`, the preflight keeps choosing it. If the owner pauses it, the next eligible task in file
+     order is W3b, the lead's sub-task (section 0, run 111). Its commits would then be among the last five commits
+     whose subjects the harness shows at the start of a later W3c session, before the agent's first command, and W3c
+     could not avoid reading them. So a pause needs a plan for that, for example resuming W3c only after five later
+     commits that are not the lead's.
+- **Decision.** No job was started. Writing rule HE2P-E1 well needs more than this run's remaining hour. W3c stays `in
+  progress`, and the choice goes to the owner (journal).
+- Not covered: any measurement, among them the ³Dᵉ jobs' memory at ω 4.
+- Cost: the fast tests only (four shards of 7.7 to 11.1 minutes, one per logical CPU: 1 745 passed, 6 skipped); no
+  build and no job.

@@ -6313,3 +6313,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 109:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 14:13 UTC — W3c Blind check of W3 (run 111)
+- Did: Run 111 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (e9aa0bc), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 107 to 110 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Before starting any job, I checked whether any job W3c still needs fits the sandbox's guideline of about 30 minutes. None does, so I ran none. Instead I wrote down what each would cost here and what each choice open to the owner would unblock (NOTES.md section 127).
+- Found:
+  - **Every job left is over the guideline here** (estimates, scaled from earlier runs' measured costs). r2_w7's five remaining pieces: 43 to 72 minutes each. half_w6: 16 to 25 GB of memory per job, more than this runner's 15.6 GB. W3c3's jobs: 35 minutes to over 3 hours each on four workers; its first job 1¼ to 2¼ hours.
+  - **So the Spark is needed whatever the time allowance.** E_L3 of 2³P needs half_w6, which cannot fit this runner's memory. E_L1 of 2³P waits for W3c3's first job.
+  - **Longer jobs would help only in part.** With 75-minute jobs allowed here, r2_w7's five pieces (one per run) and W3c3's smallest job could be made here. The rest would still need the Spark.
+  - **One piece of work needs no Spark rows:** writing the rule for E_L1 of 2³P (rule HE2P-E1). Earlier runs planned it after W3c3's first job. I propose writing it first, with an upper bound in place of that job's result, so that the job's rows come after the rule. The rule's own rows would still need the Spark. A later run decides; this run had too little time left to write it well.
+  - **A risk if W3c is paused.** The task the chain would pick next is W3b, the lead's own sub-task. Its commit messages would then show at the start of later W3c sessions, before the agent types anything, and would break W3c's blindness.
+  - No row value was read, nothing was integrated over k, no value was formed, and no claim was made.
+  - Tests: the fast set passed (1 745 passed, 6 skipped, in four shards of 8 to 11 minutes, from a copy of the repository made before any change of this run, without the lead's test files). No code or test file changed.
+  - My mistakes: the usual order slip before the helper script. A parse of the task list printed one word of the lead's record, W3b's status (`todo`); it holds no number or method.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **Owner, a decision** (run 110's, now with costs): only the DGX Spark unblocks W3c. Please run W3c2 and W3c3 there. Allowing 75-minute jobs here would shorten the Spark's list but not remove it. If you pause W3c meanwhile, please make sure W3b's commits are not among the last five when W3c resumes.
+  - Or a blind W3c run writes rule HE2P-E1 before W3c3's rows (section 127's proposal).
+  - **Owner, a request repeated from runs 86 and 98 to 110:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: blocked (waiting for W3c2 and W3c3 on the DGX Spark; the task stays `in progress` until the owner decides)
