@@ -3987,7 +3987,8 @@ import closure (section 123); W3c2's entry again (its line numbers and the Do li
 such as the task's ID; no notes); `nproc`, `free`, `uptime`, `pgrep` and `date`; and this run's own outputs in `/tmp`
 and this folder. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`,
 before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before
-and 0 after, the shards' word counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed).
+and 0 after, the shards' word counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed); at the end the same again on
+the pushed commit 377c2ec (`/tmp/fastrepo2`, four shards: 1 736 passed, 6 skipped).
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
 count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
