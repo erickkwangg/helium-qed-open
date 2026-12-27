@@ -6239,3 +6239,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 106:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 12:16 UTC — W3c Blind check of W3 (run 108)
+- Did: Run 108 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (008d2d7), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 104 to 107 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Rule HE2P-E3 (E_L3 of 2³P) needs rows on five bases. Two are done (runs 68 and 107). Run 107 left the next one, r2_w6, to the Spark, but thought it might fit here if each job did one of the grid's three panels with one worker. I tried that, with the pushed code unchanged: the even half of r2_w6 (three jobs), then two of the odd half's three.
+- Found:
+  - **It fits, and it is faster than estimated.** An even-half job held 6.2 GB of memory (8.3 GB in the one job with the exact "ball" check), so two ran side by side. The three took 21, 17 and 21 minutes, not the 32 that run 107 estimated. The two odd-half jobs held 6.3 GB each and took 23 and 22.5 minutes.
+  - **Every check passes.** The solver's error indicator stays below 10⁻¹⁰⁴. The checks against undeflated and exact solves stay below 10⁻⁹⁴. The rule needs 10⁻²⁵.
+  - **The code is the code that made the first two sets.** None of the 38 files the job loads has changed since the rule was pushed.
+  - **The levels move the right way.** The new trial state's energy is 5 × 10⁻⁸ lower than the ω 5 state's. The 2³S level in the larger basis is lower too, by 8 × 10⁻¹².
+  - **Left for r2_w6:** one job, the odd half's last panel (about 8.4 GB, an estimate), then one merge. After that the Spark's list for this rule is down to two sets, r2_w7 and half_w6.
+  - No row value was read, nothing was integrated over k, and no value of E_L3 was formed: the rule forms it once, from all five sets.
+  - My predictions, written before each job's output: right on the bases and the checks; right on memory for the even half, but the odd half needed less than I expected (6.3 GB, not 6.8 to 8); wrong on time for the even half (every job was faster than I expected; the odd half's times were right); and wrong on how far the 2³S pole would move (5 × 10⁻⁸, not under 10⁻⁹: I forgot that the trial state's own energy moves too).
+  - Tests: the fast set passed (1 736 passed, 6 skipped, in two shards of 10 and 11 minutes, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_el3p_r2_w6_parts.py` (3 tests, about 1 s) passes, and so do `tests/test_w3c_el3p_rule.py`, `tests/test_w3c_el3p_ext_w5.py` and `tests/test_w3c_el3p_pole.py` in full. No code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip before the helper script. A `pkill -f` pattern matched my own shell and killed that command; no job was hurt, and I restarted the watchdog it was meant to replace. I also first gave two jobs watchdogs that could both have paused at once; I replaced one before memory ran low.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - r2_w6's last panel (odd P2) in a blind W3c run here, then `merge r2_w6` and its stored-file test.
+  - The DGX Spark: W3c2's two sets left (r2_w7, half_w6) and W3c3. Then, in blind W3c runs, rule HE2P-E3's one application and rule HE2P-E1, pushed before its rows.
+  - **Owner, a request repeated from runs 86 and 98 to 107:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

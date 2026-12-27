@@ -4000,6 +4000,45 @@ that fits the sandbox. So this run made the one remaining set of W3c2 that fits 
 row driver unchanged, as run 68 made r2_w5 (section 123). No row value was read. Its transcript holds no number of the
 lead's, so later runs may read it.
 
+### Run 108 (2026-12-27, start 10:59 UTC): the slip of runs 5 to 107; nothing of the lead's seen
+
+Run 108 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 107 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits and log lines of W3c runs 103 to 107 (the session's start-up context
+   listed the last five of them) and a clean tree.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && ls && ls helium | head -100`: three line counts and the names at the
+   top level and in `helium/`.
+3. `tail -n 120 JOURNAL.md`: W3c's run 104 (from inside its first entry) to 107 entries only (the journal's end).
+4. `ls helium/checks/w3c/ | head -100` and `print_entry.py` lines 1 to 80 (W3c's own code).
+5. `print_entry.py W3c`: the tool kept the output in a file and showed a 2 KB preview, the start of W3c's status line
+   (run 107's part).
+
+Then the kept file: each line's length, lines 3 and 5 to 8 in full, line 4's first 6 000 characters (the owner's note
+with runs 1 to 8) and its last 9 000 characters (runs 103 to 107); and `print_entry.py W3c2` and `W3c3`, the first
+5 000 characters of each line (W3c's own Spark tasks, both still `todo`). From there on the rule was kept.
+Also seen, all allowed: this file's byte count and its last 30 `## ` headings, section 123 in full, lines 3 920 to 4 010
+(section 0's run 106 and 107 records and the start of section 1); W3c's own code (`he_el3p_rows.py` in full, a `grep` of
+`he_el3p.py`'s constants and its `grid`, `flagged`, `guards` and `load`, `states.py`'s 2³P lines),
+`tests/test_w3c_el3p_rule.py`'s `def` lines and lines 160 to 200, `tests/test_w3c_el3p_ext_w5.py` in full; W3c's
+stored `he_el3p_rows/` files of r2_w5 and ext_w5, only their bases, panels, total and per-row seconds and guard flags
+(and, for the comparisons of section 124, their E, N and pole positions, never printed except as differences); the
+channel function lists of r2_w5 and r2_w6 (sizes and nesting); the driver's import closure (file names) and `git log`
+filtered to it; a `grep` of the `### W3c`, `### W3c2` and `### W3c3` headings of `helium/TASKS.md` (headings only) and the line numbers and first 60 characters of the lines of W3c's and W3c2's entries (by a script);
+`tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `df`, `ps` and `date`; and this run's own outputs in `/tmp` and
+this folder. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`,
+before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before
+and 0 after, the shards' file counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 108.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 to 101 and 103 to 107: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no
+DGX Spark run, so rules HE2P-E1 and HE2P-E3 still lack their rows. So this run took up section 123's open item, r2_w6 by
+panel with one worker, with the pushed row driver unchanged (section 124). No row value was read. Its transcript holds
+no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -14419,3 +14458,74 @@ Q_N(0) part of ext_w5, and nothing was integrated over k. Every number is an est
 - Not covered: r2_w6 with one worker by panel (its memory and time here); anything formed from the rows.
 - Cost: the even group 29 minutes on two workers, the odd group 23 minutes on three workers; the fast tests (two shards, 13 and 14 minutes)
   ran beside the even group's build and the first minutes of its rows.
+
+## 124. Run 108: rule HE2P-E3's set r2_w6 (R2 at ω 6) by panel with one worker in the sandbox: the even group's three panels and the odd group's P0 and P1 with the pushed driver unchanged; memory and time per panel job (blind; no row value read, no integral over k, no QED number)
+
+Files `he_el3p_rows/r2_w6_even_P0.json`, `r2_w6_even_P1.json`, `r2_w6_even_P2.json`, `r2_w6_odd_P0.json` and `r2_w6_odd_P1.json`; test
+`tests/test_w3c_el3p_r2_w6_parts.py` (new, 3 tests, about 1 s, on every r2_w6 part file present). Blind (section 0). As
+in sections 82 and 123, only bases, guards, pole positions, energy differences and timings were printed: no row value,
+no A₃,N or Q_N(0) part of r2_w6, and nothing was integrated over k. Every number is an estimate of cost or a guard
+value. There is no merged `r2_w6.json` yet: the driver's `merge` needs all of both groups.
+
+- **Why.** W3c2 and W3c3 are still `todo` and the journal has no DGX Spark run. Section 123 left one open item that might
+  fit the sandbox: r2_w6 with one worker per job, one panel per job (`he_el3p_rows.py r2_w6 GROUP 1 PANEL`), its memory
+  not measured.
+- **The code.** The driver's import closure, listed this time as the repository files Python had loaded after the driver
+  built both groups of the smoke set t_w2 and made one P2 node-0 row (guards (a) and (e)'s code) on each: 38 files, none
+  in `helium/w3/`; `git log 55b5e88..HEAD` on them is empty. So r2_w6's rows come from the code that made r2_w5's and
+  ext_w5's. Each job ran as `OMP_NUM_THREADS=1 /usr/bin/time -v python helium/checks/w3c/he_el3p_rows.py r2_w6 GROUP 1
+  PANEL`, under a watchdog that sampled the memory every 5 or 10 s and would have stopped or ended the job before the
+  runner ran out (it never acted).
+- **Bases** (function lists and the stored files): even ³S 795, ³Pᵉ 694, ³Dᵉ 1 966; odd ³Fᵒ 1 624, ³Dᵒ 812, ³Pᵒ 1 615.
+  Every r2_w5 function is in r2_w6's list of the same channel, though r2_w6's lists do not start with r2_w5's in order
+  (unlike ext_w5's), so the bases are nested as sets (test).
+- **Even P0** (11:02:55 to 11:24:07 UTC; the fast tests' two shards beside it until 11:14, P1 from 11:17): build 592 s,
+  1 271 s in all; 12 rows of 47 to 100 s (guard (a)'s node 6 the 100 s), 634 s summed (ext_w5's P0 rows, beside the
+  fast tests: 777 s). Memory: 6.21 GB at most (`time -v`), reached at the end of the build and flat through the rows; the
+  runner's used memory peaked at 12.7 GB with P1's build beside it. Largest indicator 1.5 × 10⁻¹⁰⁴; guard (a)
+  4.41 × 10⁻⁹⁵ at node 6 (ext_w5: 3.06 × 10⁻⁹⁵).
+- **Even P1** (11:17:26 to 11:34:26 UTC; beside P0's rows, then P2's build): build 403 s, 1 019 s in all; 12 rows of 43
+  to 97 s, 617 s summed (ext_w5's: 636 s). Memory: 6.21 GB at most, as P0's; the runner's used memory peaked at 13.1 GB
+  with P2's build beside it. Largest indicator 5.0 × 10⁻¹⁰⁵; guard (a) 7.46 × 10⁻⁹⁷ at node 6 (ext_w5: 5.17 × 10⁻⁹⁷).
+- **Even P2** (11:26:35 to 11:47:42 UTC; beside P1's rows until 11:34, then alone, then beside the odd group's P0 from
+  11:41): build 394 s, 1 266 s in all; guard (e)'s row (node 0) 270 s, the other 11 rows 46 to 103 s, 873 s summed
+  (ext_w5's: 878 s). Memory: 6.2 GB after the build, 8.35 GB at most (`time -v`) during guard (e)'s certified solves,
+  6.7 GB after them. Largest indicator 2.8 × 10⁻¹⁰⁵; guard (a) 7.48 × 10⁻⁹⁹ at node 6 (ext_w5: 5.19 × 10⁻⁹⁹); guard (e)
+  −2.78 × 10⁻⁹⁵ at node 0, radius 6.96 × 10⁻⁸⁷ (ext_w5: 4.7 × 10⁻⁹⁷ and 2.7 × 10⁻⁸⁸; the rule's limit for both guards
+  is 10⁻²⁵).
+- **Odd P0** (11:40:57 to 12:04:00 UTC; beside the even P2's last rows until 11:47, then beside the odd P1 from 11:49):
+  build 566 s, 1 382 s in all; 12 rows of 52 to 120 s, 766 s summed (ext_w5's: 741 s). Memory: 6.31 GB at most
+  (`time -v`); the runner's used memory peaked at 12.9 GB with the odd P1 beside it. Largest indicator 5.9 × 10⁻¹⁰⁶;
+  guard (a) −7.64 × 10⁻¹⁰⁴ at node 6 (ext_w5: −6.05 × 10⁻¹⁰³).
+- **Odd P1** (11:49:34 to 12:12:05 UTC; beside the odd P0 until 12:04, then alone): build 574 s, 1 350 s in all; 12 rows
+  of 55 to 115 s, 776 s summed (ext_w5's: 765 s). Memory: 6.31 GB at most, as the odd P0's. Largest indicator
+  3.5 × 10⁻¹⁰⁶; guard (a) −2.08 × 10⁻¹⁰⁵ at node 6 (ext_w5: −1.61 × 10⁻¹⁰⁴). E, N, the ³Pᵒ pole and the A₃,N part equal
+  the odd P0's in every stored digit.
+- **The state and the levels.** All part files hold one trial state, Φ(6): the same E and N in every stored digit (and
+  the three even files the same ³S pole and A₃,N part; compared, not printed). Its energy lies 5.05 × 10⁻⁸ below Φ(5)'s,
+  the variational way. The 2³S pole moved to k_s = 0.042 065 194 652, 5.05 × 10⁻⁸ below r2_w5's (and ext_w5's), nearly
+  all of it Φ's own energy: the ³S channel's 2³S level E − k_s lies 8.0 × 10⁻¹² below r2_w5's, the variational way
+  (test). ³Pᵒ's own level: k_p = 7.19 × 10⁻⁹ (r2_w5's: 5.76 × 10⁻⁸), so Φ(6) lies closer to the
+  ³Pᵒ channel's lowest level, and that level lies 1.74 × 10⁻¹¹ below r2_w5's, the variational way again (test).
+- **Predictions**, written before the outputs (`/tmp`, copied here). Even P0: (q1) bases 795, 694, 1 966: right. (q2)
+  build 660 to 840 s: wrong (592 s). (q3) rows 960 to 1 260 s, 27 to 35 minutes in all: wrong (634 s, 21 minutes). (q4)
+  5 to 9 GB: right (6.21 GB). (q5) indicator below 10⁻¹⁰⁰, guard (a) below 10⁻⁹⁰: right. (q6) k_s within 10⁻⁹ of
+  r2_w5's: wrong (5.05 × 10⁻⁸; I had not counted Φ(6)'s lower energy). Even P1 (written after P0's output): (r1) build
+  590 to 700 s and 19 to 24 minutes in all: wrong (403 s, 17 minutes); rows 560 to 700 s: right (617 s). (r2) 6.1 to
+  6.4 GB: right. (r3) indicator below 10⁻¹⁰⁰ and guard (a) below 10⁻⁹⁵: right. (r4) E, N and the pole equal P0's: right.
+  Even P2: (s1) build 590 to 700 s, guard (e)'s row 300 to 450 s, 25 to 32 minutes in all: wrong (394 s, 270 s,
+  21 minutes); the other rows 45 to 100 s: right but for guard (a)'s 103 s. (s2) 8 to 11 GB: right (8.35 GB). (s3) guard
+  (e) below 10⁻⁹⁰ with its radius below 10⁻⁸⁵, guard (a) below 10⁻⁹⁶, indicator below 10⁻¹⁰⁰: right. Odd P0 (written after the even P2's memory log): (t1) bases 1 624, 812, 1 615: right. (t2) build 420 to 600 s, rows 600
+  to 800 s, 18 to 24 minutes in all: right (566 s, 766 s, 23 minutes). (t3) 6.8 to 8.0 GB: wrong (6.31 GB). (t4)
+  indicator and guard (a) below 10⁻¹⁰⁰: right. (t5) E and N the even group's, 0 < k_p < 5.8 × 10⁻⁸ and the ³Pᵒ level
+  below r2_w5's: right. Odd P1 (written after the odd P0's memory log): (u1) build 400 to 560 s: wrong (574 s); rows 600 to 800 s and 17 to
+  23 minutes in all: right (776 s, 22.5 minutes). (u2) 6.1 to 7.0 GB: right (6.31 GB). (u3) indicator and guard (a) below
+  10⁻¹⁰⁰: right. (u4) E, N, the pole and the A₃,N part the odd P0's: right.
+- **What it means.** A one-worker panel job of r2_w6's even group fits this runner with room to spare: 6.2 GB, or 8.35 GB
+  in P2 with guard (e), and two jobs fit side by side. Section 123's time estimate was too high: per-row times are about
+  ext_w5's (whose rows ran two workers at once), not ΣN³ times larger, so a job takes 17 to 21 minutes here, not 32.
+  r2_w6's even group is done. The odd group's jobs hold 6.3 GB, not the 7.4 GB that ΣN² suggested, and take about
+  23 minutes. Left for r2_w6: the odd group's P2 (one job; about 8.4 GB with guard (e) if it adds the even P2's 2.1 GB; an estimate), then `merge r2_w6`. W3c2's Spark list then shrinks to r2_w7 and half_w6 (task W3c2 updated: for r2_w6
+  it runs only what has no part file).
+- Not covered: the odd group's P2 (its memory and time here) and the merge; anything formed from the rows.
+- Cost: five jobs of 17 to 23 minutes on one core each, at most two at a time (about 1.7 core-hours, 11:03 to 12:12 UTC); the fast tests (two shards, 10 and 11 minutes) ran beside the even P0's build.
