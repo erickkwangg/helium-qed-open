@@ -4172,6 +4172,49 @@ to 97, 99 to 101 and 103 to 110: nothing of the lead's was seen. W3c2 and W3c3 a
 DGX Spark run. No W3c job left fits the sandbox's guideline of about 30 minutes (section 127), so this run ran none. Its
 transcript holds no number of the lead's, so later runs may read it.
 
+### Run 112 (2026-12-27, start 14:14 UTC): the slip of runs 5 to 111; nothing of the lead's seen
+
+Run 112 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && ls`, the slip of runs 5 to 111 (an unfiltered `git log`). It printed only
+   W3c's own record: the commits and log lines of W3c runs 105 to 111 (the session's start-up context listed the last
+   five of them) and the names at the top level.
+2. `wc -l` of six top-level files (line counts only; `CLAIMS.md` 215) and the journal's last 15 `## ` headings, all
+   W3c's (runs 103 to 111).
+3. `sed -n 6183,6337p JOURNAL.md`: W3c's run 106 to 111 entries only (the journal's end).
+4. `ls helium/checks/w3c/ | head -100`, this file's line count, and `print_entry.py` lines 1 to 60 (W3c's own code).
+
+From there on the rule was kept.
+Also seen, all allowed: `print_entry.py W3c`'s first 2 KB (the status line's start), then its kept output in `/tmp` as
+each line's length and first 150 characters, lines 5 to 7 in full, line 4's first 6 000 characters (the owner's note
+with runs 1 to 8) and line 2's first 9 000 (runs 111 back to 105); `grep -n '^### ' helium/TASKS.md` (the headings, as
+the rule allows); `print_entry.py W3c3` and `W3c2` (their first 5 000 and 3 000 characters; W3c's own Spark tasks, both
+still `todo`); this file's last 40 `## ` headings and those naming a rule, sections 44, 81 and 127 in full, the lines
+naming HE2P-E1 (the first 80, cut at 400 characters), the 45 top-level bullets of sections 83 to 122 that name rule
+HE2P-E1 or are headed "What it means" or "What this gives" (taken out by a `/tmp` script and read in full), the bullet
+heads of sections 87 to 89 with lines 11 140 to 11 156, 11 232 to 11 246 and 11 265 to 11 283, lines 10 700 to 10 712,
+the lines of sections 83 to 122 naming ω_Φ, ω steps or Φ(5) to Φ(7) (cut at 220 characters), the headings of sections 48
+to 59 and 83 to 89, the lines naming the double pole (cut at 260 characters), and section 0's lines 4 100 to 4 174 (run
+110's end and run 111's record); W3c's own code (the first docstring lines of 22 files; `he_2p_ver_pe_tail.py` lines 360
+to 420; `he_2p_ver_pe_v.py`'s docstring start, `def` lines, `parse`, `pe_basis` and `sizes`; `he_2p_pwf_cap.py`'s
+`sizes` and imports; `he_2p_ver_pe.py`'s `rows_one` and `install`; `he_2p_verk.py`'s `channel_data` start and lines 46
+to 68; `he_2p_ver.py`'s `build`; `he_2p_pwf_gap.py`'s `install`; the `FORMS` lines of `hep_el1_tail.py`; the `def` lines
+of `he_el1.py`; `tests/test_w3c_el3p_r2_w7_parts.py` lines 1 to 40); `tools/test_shards.py` lines 1 to 40; a count of
+the modules `he_el1p_design.py` loads from `helium/w3/` (0); `nproc`, `free`, `lscpu`'s CPU lines, the CPUs' sibling
+lists, `uptime` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy of the
+repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of this run) with the
+`tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0 after, the shards' file counts and
+counts of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 112.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 111: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no DGX
+Spark run. So this run took up section 127's proposal 3 without a job: rule HE2P-E1's draft, its bases' sizes and a
+timing of H_B's elements on samples (section 128). Its transcript holds no number of the lead's, so later runs may read
+it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -14829,3 +14872,141 @@ n(n + 1)/2 elements times a measured cost per element and worker, over four work
 - Not covered: any measurement, among them the ³Dᵉ jobs' memory at ω 4.
 - Cost: the fast tests only (four shards of 7.7 to 11.1 minutes, one per logical CPU: 1 745 passed, 6 skipped); no
   build and no job.
+
+## 128. Run 112: rule HE2P-E1's draft (E_L1 of helium 2³P; not fixed): its clauses from sections 83 to 122, what is settled and what is open, and the proposed bases' sizes at ω 4 to 7 with what their rows would cost (blind; no row, no integral over k, no QED number)
+
+This is a draft, not the rule. No code of the rule exists: no estimator, calibration, row driver or test. The rule is
+fixed only when a later blind run pushes its text and code before any row of its bases on its grid, as rules HE-E1,
+HE2P-E2 and HE2P-E3 were. Until then any clause may change without a deviation. The draft takes, clause by clause, the
+proposals of sections 83 to 122 that later sections did not overturn (those sections' 45 top-level bullets that name
+rule HE2P-E1 or are headed "What it means" or "What this gives", read in full this run), names those that later sections
+replaced, and lists what is open. New this run: the proposed bases' sizes at ω 4 to 7 from W3c's own basis builders,
+without building a matrix (`he_el1p_design.py`, output `he_el1p_design_output.txt`; `tests/test_w3c_el1p_design.py`, 6
+tests, about 2 s), and the cost of H_B's elements at ω 7 against ω 4 on samples (`hbcost`). The sizes reproduce all
+eight that earlier sections recorded at ω 4. Every number here is an estimate or a proposal.
+
+- **Definition** (settled; rule HE-E1's, section 44). E_L1(2³P) = (2/3π) I1, I1 = ∫₀^∞ [kP_L1 − A₁ − B₁/√k − (C₁ ln k +
+  D₁)/k θ(k − 1)] dk, kP_L1,N = k(T_A,N + T_Q,N + P_ver,N): P_pwf = T_A + T_Q (δψ part and Q part) in the three even
+  channels (sections 83 and 84), P_ver in ³S, ³Pᵉ and ³Dᵉ (sections 85 to 87), with ⟨P²⟩_N (section 87). The 2³S level
+  is deflated in the ³S channels, and the pole parts on [0, K] enter in closed form for P_pwf and P_ver together
+  (section 48 (d); section 87's open item 4), P_ver's double pole by α′ and β′ from the rule's own ³S channel (section
+  88). To write: that closed form for the two parts' poles, tested on pure pole rows as rule HE2P-E3's `poles` was.
+- **Φ** (a floor is settled, the ω is open). ω_Φ ≥ 7 for δψ, whose two forms' gap is its largest effect (section 83); g1
+  below 10⁻³ in form (B) from ω_Φ 6 on (section 89); D₁'s gap κρ about −0.03 to −0.07 on Φ(7) and +0.013 to +0.031 on
+  Φ(8) (section 122; its ω 5 build narrowed them to −0.03 to −0.05 and +0.013 to +0.023). P_ver's code builds Φ and the
+  channels at one ω (`he_2p_verk.channel_data`: `dp.State(omega)` and `chan_for(omega, ...)`), as rule HE2P-E3's sets
+  do. Every basis study of P_L1 (sections 97 to 117) was at ω 4. So P_ver on Φ(7) means channels at ω 7 (table below),
+  unless the rule's code decouples the two, which no section tested.
+- **Ladder** (settled at ω 4). r2xa for every part (10, 15, 20, 30, 40, 60, 80, then ratio 2 to 40 960; sections 99
+  item 1 and 100 item 1); on that bottom a top of 4 × 10⁴ suffices (section 101 item 2: the top step to 655 360 moves
+  the parts by 4 × 10⁻⁶ to 0.01 in I1 below 10⁴). u_ladder from the second bottom step (r2xa → r2xq) and a step below
+  10 (r2xq → r2xql), both on the final basis, not on extra 0 (sections 102 item 2, 104 item 1, 106 item 3); ³S needs no
+  denser ladder if its gap term is counted (section 117 item 3). Section 101 item 1 proposed r2xq itself; later
+  sections built on r2xa and took r2xa → r2xq as the step, and the draft follows them.
+- **Channel bases.**
+  - ³S, both parts: the steep pairs with c ≤ 2 and total degree ≤ ω, partners 3/5 and 2 (`chan_for_cap` at RAISE 1,
+    CMAX 2; 790 functions at ω 4), section 112 item 1, which replaced section 111's partner 5/2; P_ver's with one extra
+    power (842), section 117 item 1. On it ³S needs no extra-power tail (section 111 item 1).
+  - ³Pᵉ, P_ver: chan_for's plus the sets (5, 3/5), (5, 2) and (5/4, 2) to degree ω (546 at ω 4), section 115 item 2,
+    kept in section 116 item 1. It replaced section 112 item 2 (chan_for's steep pairs alone) and section 113 item 1
+    (one set).
+  - ³Dᵉ, P_ver: chan_for's plus those three sets and (5/2, 2) (1 550 at ω 4), section 115 item 3. W3c3's first job
+    (`build_de`) builds exactly this basis at ω 4.
+  - P_pwf's ³Pᵉ and ³Dᵉ: chan_for's with extra powers, as many as a budget allows and at least extra3 (sections 105
+    item 1 and 106 item 1). What is left of P_pwf's extra step on the new ³S basis is ³Pᵉ's and ³Dᵉ's, about −0.03 in
+    I1 below 10⁴ (section 111 item 1, from a channel split, not a full build). Open: whether these channels should take
+    P_ver's sets too (not measured; P_pwf's gaps are of another kind, section 113).
+  - In u, one more step of each steep kind on the final basis: the partner 5/2 (about −8.5 × 10⁻⁴ in P_pwf's I1 below
+    10⁴), a second cap step, and c = 4 (3 % to 4 % of the c = 2 step) (sections 110 item 3, 111 item 3, 112 item 1).
+- **δψ** (settled). One δψ for every part and for A₁ and T2, with `psteep_set(r4, 3)` in its basis (section 93); form
+  (B) for the value, form (A) beside it (sections 83 and 89); D₁'s gap g is defined for the sum, on that one δψ
+  (section 96 item 2).
+- **Constants**, Φ's own as in rule HE-E1. A₁ = A_A + A_Q on Φ and δψ (section 84); B₁(Φ) and C₁(Φ) by section 42's
+  cusp forms, with the printed B₁ and C₁ for u_BC (section 44; section 122 used the same pair). D₁ = D₁,pr(Φ) + κρ(Φ):
+  D₁,pr is appendix A's printed D₁ in reading (b) (sections 91 and 92; about −127.50 on Φ(7)), κ is section 122's in
+  the rule's δψ form (form (B): 760 to 1 870 on its ω 4 response basis, 749 to 1 363 on its ω 5 one with both C₁
+  models). u_D: κρ's spread on the rule's Φ, plus the formula's own error, which is not measured in helium for 2³P
+  (section 43's He⁺ check gave ±0.05 for 2³S; section 90 met the formula on exact 2p rows to 10⁻⁶; section 91 found its
+  cross terms cancel on 1s2p). Open: whether to take Φ(8), where κρ's spread is about half (section 122 item 1).
+- **Estimator** (settled by sections 118, 119 and 121; to code). G(12)'s grid (36 nodes, K = 10⁴, rule HE-E1's). The
+  tail beyond K by EFGHI+d (`hep_el1_tail.FORMS["EFGHI+d"]`, with rule HE-E3's offset term), fitted to the sum P_L1 on
+  the 8 P2 nodes with k ≥ 300, with A₁, B₁, C₁ and D₁ fixed (section 121 item 1). U_CAL is twice the +d form's error on
+  He⁺'s exact rows (0.35, section 119 item 1; the rule's own `calib` must recompute it before any row). Rows above the
+  window only check the δψ part's constant; they are not fit points (section 121 items 1 and 3). Replaced: plain EFGHI
+  with A₁ on Φ, rule HE-E1's form, under which P_pwf's on-grid gap counts about 1.66 × 10⁵ × gap, about 2 in I1 on
+  r2xa extra4 (sections 118 item 1, 119 item 2).
+- **u** (in I1, terms added linearly as in rule HE-E1). Each step is taken on the final basis, because the extra-power
+  and density steps overlap by 70 % to 81 % (sections 104 item 2, 105 item 1).
+  - u_quad; u_tail (two sub-windows plus U_CAL); u_D and u_BC (above); u_forms, the δψ forms' change (section 83).
+  - u_ladder (above) and u_steep (the three steep steps above).
+  - u_extra for P_pwf: the last extra step times r/(1 − r), r the largest step ratio seen (0.62 to 0.67 on the c ≤ 1
+    basis, sections 105 and 106, under "What it means"; to measure again on the final basis).
+  - u_basis. P_ver's ³Pᵉ and ³Dᵉ terms are gap × K × A of the kind the last set step shows, or the bottom kind's
+    1.6 × 10⁶ × A where the kind is unknown (sections 115 item 1, 116 item 2). With the +d form's |A| ≤ 25 (section 119
+    item 1) that bound is 0.007 for ³Pᵉ and 0.008 for ³Dᵉ at ω 4 (0.011 and 0.012 with EFGHI's 37.6;
+    `he_el1p_design.bounds`). ³S's term is gap × K_total, about 0.02 (section 117 item 1). P_pwf's term comes from
+    the +d totals per unit gap (up to 2 700 for δψ and 450 for Q on the window; roughly 0.01 to 0.05 on r2xa extra4,
+    section 119 item 1).
+  - u_ω from Φ's ω steps (open, below).
+- **Guards** (proposals). g1, |P_L1,N(0) − P_L1(0)| < 10⁻³ in form (B) on the largest Φ, with form (A)'s printed beside
+  it (section 89); g2, every fit's rms; g3, certified against approximate solves (rule HE-E1); the pole, route 2's t
+  within 5 × 10⁻⁵ of the ³S channel's (section 88); the gap of every basis the rule considers, the cheap guard (section
+  113 item 3); the 2³S level's position, as rule HE2P-E3's g5.
+- **W3c3's records** (section 127 item 3; open in detail). They are ω 4 measurements of ³Dᵉ alone: the four-set basis
+  on G(12) (`build_de`) and the plain steps r2x → r2xa → r2xlo → halfx (`drows`). The rule can name them as the
+  measurement of ³Dᵉ's kind and K for u_basis, with section 115's bound where they are missing, so that they come after
+  the rule. They are not value rows unless the rule's main ω is 4.
+- **What the rows would cost** (`he_el1p_design.py`; estimates). P_ver on r2xa with the draft's bases (³S cap1 c2
+  extra1, ³Pᵉ three sets, ³Dᵉ four sets), H_B's elements j ≥ i at section 127's 15.1 to 26.1 ms per element and worker:
+
+  | ω | ³S | ³Pᵉ | ³Dᵉ | H_B elements | worker-hours |
+  |---|---|---|---|---|---|
+  | 4 | 842 | 546 | 1 550 | 1.71 M | 7.2 to 12.4 |
+  | 5 | 1 099 | 770 | 2 174 | 3.27 M | 13.7 to 23.7 |
+  | 6 | 1 371 | 1 026 | 2 878 | 5.61 M | 23.5 to 40.7 |
+  | 7 | 1 659 | 1 318 | 3 674 | 9.00 M | 37.7 to 65.2 |
+
+  The table takes ω 4's cost per element at every ω. Timed on samples of 24 and 48 functions of the four-set ³Dᵉ basis
+  (`hbcost`, one worker each, the ω 4 and ω 7 jobs side by side on the runner's two separate cores; output
+  `he_el1p_design_hbcost_output.txt`), an ω 7 element costs 1.13 to 1.33 times an ω 4 one: 1.130 and 1.208 per sample,
+  1.327 from a fit of a cost per function plus a cost per element (23.4 and 31.1 ms per element; the ω 4 value lies
+  inside section 127's range). So ω 7's set is more like 43 to 87 worker-hours. A first run of the same samples, by a
+  `/tmp` script as the fast tests ended, gave the same times to 1.2 %; it is not kept.
+  On r2xq, the u_ladder step's basis, ³Dᵉ's four-set basis has 1 982 functions at ω 4 and 4 538 at ω 7. The per-node
+  solves and P_pwf's builds are not estimated (P_pwf has no H_B; its dense ω 4 builds took about 10 to 40 minutes here,
+  sections 103 to 107).
+  1. P_ver's rows are a DGX Spark job at every ω, as section 127 found for W3c3, and each u step (r2xq, r2xql, an extra
+     power, a steep step) is a further build of the same size or larger. A plan with every step at ω 7 would be a few
+     hundred worker-hours of H_B elements alone.
+  2. A cheaper plan, like rules HE2P-E2 and HE2P-E3: the value at ω 6 or 7 on the draft's bases, an ω correction from
+     one ω step, and the basis steps (ladder, extra, steep, sets) measured at ω 4 or 5, where they are larger. P_ver's
+     ³Pᵉ density step fell from 104.5 at ω 2 to 3.29 at ω 4 (section 99 item 2). Carrying such steps up to the main ω
+     overstates them if they keep falling with ω; that is an assumption the rule must state, or test with one step at
+     a second ω.
+- **Open, for the run that fixes the rule.**
+  1. The ω plan: the main ω (6, 7, or Φ(8)), the ω correction, and whether P_ver's code decouples Φ's ω from the
+     channels'.
+  2. P_pwf's ³Pᵉ and ³Dᵉ bases (with P_ver's sets or not) and how many extra powers.
+  3. Whether basis steps at ω 4 or 5 may stand for the main ω (plan 2's assumption), and which one step tests it.
+  4. The formula's own error in u_D for 2³P.
+  5. How W3c3's records enter (above).
+  6. The closed form for the two parts' pole parts, and its test.
+  7. The nodes: G(12)'s 36, or 52 with the 16 stored ones (section 115 item 4).
+- **Code to write** (none exists yet): `he_el1p.py` (the rule in its docstring; the estimator on stored rows; `calib`
+  for EFGHI+d on He⁺'s exact rows; `poles` on pure pole rows; the u terms and guards); `he_el1p_rows.py` (one build
+  per channel and part on the rule's bases at the grid's nodes, by panel, with `merge`, like `he_el3p_rows.py`);
+  their tests (the estimator on synthetic rows, the calibration, a smoke build on a basis that is not the rule's); and a
+  `needs-spark` task for its rows beside W3c2 and W3c3.
+- **Decision.** The draft is recorded and no clause is fixed. A later blind run settles items 1 to 7, writes the code,
+  and pushes the rule before any of its rows. No prediction was written before the sizes were counted.
+- Not covered: any build or row; the cost of the solves and of P_pwf's builds above ω 4; whether the bases nest across
+  ω; the lead's record (not opened).
+- My slips: the order slip of section 0. My first test draft held one element count typed by hand (1 201 525 for
+  1550 × 1551/2 = 1 202 025); its first run caught it. The first `sizes` found the dense ladders only after a call on
+  r2x had registered them (a check of the table's sums by script caught it); it now registers them itself, and a fifth
+  test calls it in a fresh process. My first draft of the table had two sums typed by hand and rounded down (1.70 and
+  3.26 M for 1.706 and 3.266); the script now prints the sums. I first ran the four timing jobs at once on the
+  runner's two cores (two threads each), which slowed each to about half speed; I discarded those times and kept pinned
+  pairs on separate cores.
+- Cost: `he_el1p_design.py` 4 to 6 s (function lists only); `hbcost` 10 to 42 s per sample on one worker; the new
+  tests 2 s; the fast tests in four shards of 7.8 to 11.1 minutes, before the kept timings.

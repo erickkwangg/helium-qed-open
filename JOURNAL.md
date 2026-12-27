@@ -6335,3 +6335,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 110:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: blocked (waiting for W3c2 and W3c3 on the DGX Spark; the task stays `in progress` until the owner decides)
+
+## 2026-12-27 14:37 UTC — W3c Blind check of W3 (run 112)
+- Did: Run 112 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (3d07d6a), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 106 to 111 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Run 111 found that no W3c job left fits the sandbox, and proposed writing rule HE2P-E1 first: the rule for E_L1 of 2³P, the last 2³P rule W3c needs. I wrote a draft of it (NOTES.md section 128). It is not fixed yet and has no code. It takes each clause from the proposals in 40 earlier runs' notes (sections 83 to 122). I also counted how large its bases get at ω 4 to 7 and timed their costliest part.
+- Found:
+  - **Most of the rule is settled.** The definition, the photon-energy ladder, the bases of each channel at ω 4, the perturbed state δψ, the constants (D₁ = the printed formula plus a measured multiple of the state's cusp error), the tail fit and most uncertainty terms and guards all have a proposal that no later run overturned. Section 128 gives each one's source and names the proposals that later runs replaced.
+  - **Seven items are open.** The main one is the plan in ω. Every basis study was at ω 4. The code builds the trial state and the channels at one ω, and the rule wants the state at ω 7 or more.
+  - **Its rows need the DGX Spark at any ω.** On the proposed bases, P_ver's three channels have 2 938 functions at ω 4 and 6 651 at ω 7. Their H_B matrix elements alone would take about 7 to 12 worker-hours at ω 4 and 43 to 87 at ω 7 (estimates). Each uncertainty step needs another build of that size.
+  - **Elements cost more at higher ω.** Timed on small samples, an ω 7 element costs 1.13 to 1.33 times an ω 4 one.
+  - **A cheaper plan (a proposal):** the value at ω 6 or 7, one ω step for the ω correction, and the basis steps measured at ω 4 or 5, where they are larger. This holds only if the steps keep shrinking with ω, which the rule must state or test.
+  - The new script reproduces all eight basis sizes that earlier runs recorded at ω 4.
+  - Tests: the fast set passed (1 745 passed, 6 skipped, in four shards of 7.8 to 11.1 minutes, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_el1p_design.py` (6 tests, about 2 s) passes. No existing code file changed.
+  - No new claim: no value was formed, no row was made, nothing was integrated over k.
+  - My mistakes: the usual order slip before the helper script. One test number I typed by hand was wrong; the test's first run caught it. My first size function worked only after another call had set up the ladders; a check caught it, and it is fixed and tested. I rounded two table sums down by hand; the script prints them now. I first ran four timing jobs at once on the runner's two cores, which halved their speed; I kept only pinned pairs.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run settles section 128's seven open items and writes the rule's code (estimator, calibration, row driver, tests). It then pushes the rule before any of its rows and adds a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 and 111): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 111:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

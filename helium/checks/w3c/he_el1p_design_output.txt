@@ -1,0 +1,33 @@
+W3c run 112: channel sizes of the bases rule HE2P-E1's draft proposes (NOTES.md section 128); function lists only, no matrix built, no row, no integral over k, no QED number. Cost estimates from section 127's measured 15.1 to 26.1 ms per H_B element and worker.
+  r2x   omega 4: plain extra0: 430/369/1054; plain extra1: 482/402/1126; cap1 c2 extra0: 664/603/1756; cap1 c2 extra1: 716/636/1828; Pe 3 sets 474; De 4 sets 1334
+  r2x   omega 5: plain extra0: 586/506/1438; plain extra1: 651/550/1534; cap1 c2 extra0: 872/792/2296; cap1 c2 extra1: 937/836/2392; Pe 3 sets 674; De 4 sets 1886
+  r2x   omega 6: plain extra0: 755/654/1846; plain extra1: 835/710/1970; cap1 c2 extra0: 1093/992/2860; cap1 c2 extra1: 1173/1048/2984; Pe 3 sets 906; De 4 sets 2518
+  r2x   omega 7: plain extra0: 939/814/2282; plain extra1: 1035/884/2437; cap1 c2 extra0: 1329/1204/3452; cap1 c2 extra1: 1425/1274/3607; Pe 3 sets 1174; De 4 sets 3242
+  r2xa  omega 4: plain extra0: 502/441/1270; plain extra1: 554/474/1342; cap1 c2 extra0: 790/729/2134; cap1 c2 extra1: 842/762/2206; Pe 3 sets 546; De 4 sets 1550
+  r2xa  omega 5: plain extra0: 682/602/1726; plain extra1: 747/646/1822; cap1 c2 extra0: 1034/954/2782; cap1 c2 extra1: 1099/998/2878; Pe 3 sets 770; De 4 sets 2174
+  r2xa  omega 6: plain extra0: 875/774/2206; plain extra1: 955/830/2330; cap1 c2 extra0: 1291/1190/3454; cap1 c2 extra1: 1371/1246/3578; Pe 3 sets 1026; De 4 sets 2878
+  r2xa  omega 7: plain extra0: 1083/958/2714; plain extra1: 1179/1028/2869; cap1 c2 extra0: 1563/1438/4154; cap1 c2 extra1: 1659/1508/4309; Pe 3 sets 1318; De 4 sets 3674
+  r2xq  omega 4: plain extra0: 646/585/1702; plain extra1: 698/618/1774; cap1 c2 extra0: 1042/981/2890; cap1 c2 extra1: 1094/1014/2962; Pe 3 sets 690; De 4 sets 1982
+  r2xq  omega 5: plain extra0: 874/794/2302; plain extra1: 939/838/2398; cap1 c2 extra0: 1358/1278/3754; cap1 c2 extra1: 1423/1322/3850; Pe 3 sets 962; De 4 sets 2750
+  r2xq  omega 6: plain extra0: 1115/1014/2926; plain extra1: 1195/1070/3050; cap1 c2 extra0: 1687/1586/4642; cap1 c2 extra1: 1767/1642/4766; Pe 3 sets 1266; De 4 sets 3598
+  r2xq  omega 7: plain extra0: 1371/1246/3578; plain extra1: 1467/1316/3733; cap1 c2 extra0: 2031/1906/5558; cap1 c2 extra1: 2127/1976/5713; Pe 3 sets 1606; De 4 sets 4538
+Recorded omega 4 sizes against these builders:
+  r2x plain extra0 De: recorded 1054, here 1054
+  r2xa plain extra0 S: recorded 502, here 502
+  r2xa plain extra0 De: recorded 1270, here 1270
+  r2xa cap1 c2 extra0 S: recorded 790, here 790
+  r2xa cap1 c2 extra1 S: recorded 842, here 842
+  r2xa Pe 3 sets Pe: recorded 546, here 546
+  r2xa De 4 sets De: recorded 1550, here 1550
+  r2xq plain extra0 De: recorded 1702, here 1702
+P_ver on r2xa, the draft's bases (³S cap1 c2 extra1, ³Pᵉ 3 sets, ³Dᵉ 4 sets): functions, H_B elements j >= i (millions), worker-hours of H_B's elements (estimates):
+  omega 4: S 842 (0.35 M, 1.5 to 2.6 h); Pe 546 (0.15 M, 0.6 to 1.1 h); De 1550 (1.20 M, 5.0 to 8.7 h); all three 1.71 M elements, 7.2 to 12.4 worker-hours
+  omega 5: S 1099 (0.60 M, 2.5 to 4.4 h); Pe 770 (0.30 M, 1.2 to 2.2 h); De 2174 (2.36 M, 9.9 to 17.1 h); all three 3.27 M elements, 13.7 to 23.7 worker-hours
+  omega 6: S 1371 (0.94 M, 3.9 to 6.8 h); Pe 1026 (0.53 M, 2.2 to 3.8 h); De 2878 (4.14 M, 17.4 to 30.0 h); all three 5.61 M elements, 23.5 to 40.7 worker-hours
+  omega 7: S 1659 (1.38 M, 5.8 to 10.0 h); Pe 1318 (0.87 M, 3.6 to 6.3 h); De 3674 (6.75 M, 28.3 to 48.9 h); all three 9.00 M elements, 37.7 to 65.2 worker-hours
+Section 115's basis-term bound gap x K_below x A at omega 4 on r2xa, in I1 (estimates; K_below 1.6e6):
+  Pe 3 sets, gap 1.8e-10, A 37.6 (EFGHI): 0.0108
+  Pe 3 sets, gap 1.8e-10, A 25.0 (EFGHI+d): 0.0072
+  De 4 sets, gap 2.0e-10, A 37.6 (EFGHI): 0.0120
+  De 4 sets, gap 2.0e-10, A 25.0 (EFGHI+d): 0.0080
+seconds 3.9

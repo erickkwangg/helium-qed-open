@@ -1,0 +1,14 @@
+W3c run 112: he_el1p_design.py hbcost, H_B's elements of samples of the four-set ³Dᵉ basis on r2xa (one worker each; at each sample size the omega 4 job pinned to CPU 0 and the omega 7 job to CPU 2, on different cores, side by side, nothing else running; the runner has 2 cores with 2 threads each). No row, no integral over k, no QED number.
+hbcost omega 4: four-set ³Dᵉ basis on r2xa 1550 functions, sample 24 (seed 112), 300 elements, 10.43 s, 34.78 ms per element (one worker)
+hbcost omega 7: four-set ³Dᵉ basis on r2xa 3674 functions, sample 24 (seed 112), 300 elements, 11.79 s, 39.30 ms per element (one worker)
+hbcost omega 4: four-set ³Dᵉ basis on r2xa 1550 functions, sample 48 (seed 112), 1176 elements, 34.36 s, 29.21 ms per element (one worker)
+hbcost omega 7: four-set ³Dᵉ basis on r2xa 3674 functions, sample 48 (seed 112), 1176 elements, 41.49 s, 35.28 ms per element (one worker)
+Read from the lines above (fit_cost: t = a m + b m(m + 1)/2 on the two sample sizes, which share their first 24 functions):
+  omega 4: 142 ms per function, 23.4 ms per element
+  omega 7: 103 ms per function, 31.1 ms per element
+  omega 7 / omega 4 per element, sample 24: 1.130
+  omega 7 / omega 4 per element, sample 48: 1.208
+  omega 7 / omega 4, fitted per-element costs: 1.327
+  omega 4: the 48-sample's first 24 functions are the 24-sample: True
+  omega 7: the 48-sample's first 24 functions are the 24-sample: True
+  omega 7's P_ver set at ω 4's 15.1 to 26.1 ms per element: 37.7 to 65.2 worker-hours; times 1.13 to 1.33: 42.6 to 86.6
