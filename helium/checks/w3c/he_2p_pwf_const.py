@@ -25,12 +25,16 @@ with B's and C's shares free. Run 103 (section 119) found that P_pwf's delta psi
   qchain  along r2xa's extra series, the Q part's single-record d0 difference against the sum of its steps' d0.
   g12     (after the first push) the same single readings on run 103's two omega 2 builds (Phi(2)), on G(12)'s 8 window
           nodes and on all 15, each alone and with the 4 proxy nodes above 1e4.
+  build   (after the first push) P_pwf at omega 4 on r2xa extra1 at the 16 nodes and G(12)'s 8 window nodes, in this
+          file's own rows file he_2p_pwf_const_rows.json; reader w4: its rows against the stored record, then g12's
+          readings on Phi(4).
 
 Data: he_2p_pwf_shift.he_records (the 14 dense omega 4 records of he_2p_pwf_gap_rows.json with B and Q, W3c runs 81 to
 90, at k = 0, 1, 10, 100, 200, 300, 500, 1e3, 2e3, 3e3, 5e3, 1e4, 2e4, 3e4, 5e4, 1e5). No build. Nothing imports this
 file but its test, so it is not in rule HE2P-E3's import closure; no existing file changes.
 
-Run:  python helium/checks/w3c/he_2p_pwf_const.py [single | shape | dfix | steps | qchain | g12 | all]
+Run:  python helium/checks/w3c/he_2p_pwf_const.py [single | shape | dfix | steps | qchain | g12 | w4 | all]
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_const.py build [LADDER OMEGA WORKERS EXTRA]   (run 105: r2xa 4 4 1)
 """
 import os
 import sys
@@ -219,8 +223,45 @@ def qchain(part="Q", show=True):
     return out
 
 
+BUILD_ROWS = os.path.join(HERE, "he_2p_pwf_const_rows.json")
+
+
+def build(ladder="r2xa", omega=4, workers=4, extra=1):
+    """(after the first push) P_pwf of 2³P at the 16 stored nodes and G(12)'s 8 P2 nodes, by he_2p_pwf_shift.build's
+    recipe (he_2p_pwf.rows with he_2p_pwf_gap's approximate 2³S vector), stored in this file's own BUILD_ROWS under
+    "he OMEGA LADDER[ extraN] P2" (run 103's rows file is left as it is)."""
+    import json
+    import he_2p_pwf as pw
+    import he_2p_pwf_gap as pg
+    import hyd_ver_gap as vg
+    pg.install()
+    ks = tuple(sh.KS16) + tuple(vg.p2_nodes())
+    r = pw.rows(omega, ladder, workers, ks=ks, approx=True, extra=extra)
+    key = f"he {omega} {ladder}" + (f" extra{extra}" if extra else "") + " P2"
+    store = json.load(open(BUILD_ROWS)) if os.path.exists(BUILD_ROWS) else {}
+    store[key] = r
+    tmp = f"{BUILD_ROWS}.{os.getpid()}.tmp"
+    with open(tmp, "w") as fh:
+        json.dump(store, fh, indent=0)
+    os.replace(tmp, BUILD_ROWS)
+    return key
+
+
 G12_RECORDS = ("he 2 r2xa P2", "he 2 r2xa extra1 P2")      # run 103's omega 2 builds (he_2p_pwf_shift `build`)
 G12_SETS = ("G(12)", "G(12) + above", "all", "all + above")
+
+
+def _records_from(js, names):
+    out = {}
+    for name in names:
+        r = js[name]
+        a1 = {p: mp.mpf(r["A1 direct"][p]) for p in ("B", "Q")}
+        lim = {p: mp.mpf(r["limit"][p]) for p in ("B", "Q")}
+        Y = {p: {e["k"]: mp.mpf(e["k"]) * mp.mpf(e[p]) for e in r["rows"]} for p in ("B", "Q")}
+        Y["B+Q"] = {k: Y["B"][k] + Y["Q"][k] for k in Y["B"]}
+        a1["B+Q"], lim["B+Q"] = a1["B"] + a1["Q"], lim["B"] + lim["Q"]
+        out[name] = {"a1": a1, "lim": lim, "Y": Y, "omega": r["omega"], "dpsi": r["dpsi"], "raw": r}
+    return out
 
 
 def g12_records():
@@ -229,16 +270,7 @@ def g12_records():
     import json
     import he_2p_xd as xd
     mp.mp.dps = 40
-    js = json.load(open(sh.ROWS))
-    out = {}
-    for name in G12_RECORDS:
-        r = js[name]
-        a1 = {p: mp.mpf(r["A1 direct"][p]) for p in ("B", "Q")}
-        lim = {p: mp.mpf(r["limit"][p]) for p in ("B", "Q")}
-        Y = {p: {e["k"]: mp.mpf(e["k"]) * mp.mpf(e[p]) for e in r["rows"]} for p in ("B", "Q")}
-        Y["B+Q"] = {k: Y["B"][k] + Y["Q"][k] for k in Y["B"]}
-        a1["B+Q"], lim["B+Q"] = a1["B"] + a1["Q"], lim["B"] + lim["Q"]
-        out[name] = {"a1": a1, "lim": lim, "Y": Y, "omega": r["omega"], "dpsi": r["dpsi"]}
+    out = _records_from(json.load(open(sh.ROWS)), G12_RECORDS)
     d = xd.delta_sum(2)[0]
     mp.mp.dps = 40
     return out, (Z_ ** 3 * mp.pi * d, mp.sqrt(2) * Z_ ** 2 * mp.pi * d)
@@ -266,11 +298,7 @@ def g12_points(rec, part, c1, b1, which):
     return sorted(pts)
 
 
-def g12(show=True):
-    """Per omega 2 record and part, on each node set: d0/gap, D, the E-to-I tail and rms by EFGHI+D+d (and d0/gap by
-    EFGHI+D+B+C+d where the nodes allow), and rms(EFGHI+D+d)/rms(EFGHI+D)."""
-    recs, (c1, b1) = g12_records()
-    mp.mp.dps = 40
+def g12_fits(recs, c1, b1):
     out = {}
     for name, rec in recs.items():
         for part in ("B", "Q", "B+Q"):
@@ -286,17 +314,59 @@ def g12(show=True):
                     res[fname] = {"d0": sol[-1] if fname.endswith("+d") else None, "D": sol[5], "T": tail_e_to_i(sol),
                                   "rms": rms}
                 out[(name, part, which)] = res
+    return out
+
+
+def print_g12(out, title):
+    print(title)
+    for (name, part, which), r in out.items():
+        a = r.get("EFGHI+D+d")
+        b = r.get("EFGHI+D+B+C+d")
+        ratio = a["rms"] / r["EFGHI+D"]["rms"] if a and r.get("EFGHI+D") else mp.nan
+        print(f"  {name:20s} {part:4s} {which:14s} n {r['n']:2d} gap {mp.nstr(r['gap'], 5):11s}"
+              + (f" d0/gap {mp.nstr(a['d0'] / r['gap'], 5)} D {mp.nstr(a['D'], 7)} T {mp.nstr(a['T'], 5)} "
+                 f"rms {mp.nstr(a['rms'], 2)} ({mp.nstr(ratio, 2)})" if a else "")
+              + (f"; +B+C d0/gap {mp.nstr(b['d0'] / r['gap'], 4)}" if b else ""))
+
+
+def g12(show=True):
+    """Per omega 2 record and part, on each node set: d0/gap, D, the E-to-I tail and rms by EFGHI+D+d (and d0/gap by
+    EFGHI+D+B+C+d where the nodes allow), and rms(EFGHI+D+d)/rms(EFGHI+D)."""
+    recs, (c1, b1) = g12_records()
+    mp.mp.dps = 40
+    out = g12_fits(recs, c1, b1)
     if show:
-        print(f"g12: run 103's omega 2 builds (Phi(2); C1 {mp.nstr(c1, 9)}, B1 {mp.nstr(b1, 9)}), EFGHI+D+d per node set: "
-              "d0/gap, D, E-to-I tail beyond K, rms in y, rms ratio to EFGHI+D; d0/gap by EFGHI+D+B+C+d")
-        for (name, part, which), r in out.items():
-            a = r.get("EFGHI+D+d")
-            b = r.get("EFGHI+D+B+C+d")
-            ratio = a["rms"] / r["EFGHI+D"]["rms"] if a and r.get("EFGHI+D") else mp.nan
-            print(f"  {name:20s} {part:4s} {which:14s} n {r['n']:2d} gap {mp.nstr(r['gap'], 5):11s}"
-                  + (f" d0/gap {mp.nstr(a['d0'] / r['gap'], 5)} D {mp.nstr(a['D'], 7)} T {mp.nstr(a['T'], 5)} "
-                     f"rms {mp.nstr(a['rms'], 2)} ({mp.nstr(ratio, 2)})" if a else "")
-                  + (f"; +B+C d0/gap {mp.nstr(b['d0'] / r['gap'], 4)}" if b else ""))
+        print_g12(out, f"g12: run 103's omega 2 builds (Phi(2); C1 {mp.nstr(c1, 9)}, B1 {mp.nstr(b1, 9)}), EFGHI+D+d per "
+                  "node set: d0/gap, D, E-to-I tail beyond K, rms in y, rms ratio to EFGHI+D; d0/gap by EFGHI+D+B+C+d")
+    return out
+
+
+W4_RECORDS = ("he 4 r2xa extra1 P2",)
+W4_STORED = {"he 4 r2xa extra1 P2": "4 r2xa extra1"}
+
+
+def w4(show=True):
+    """(after the first push) this run's omega 4 build (BUILD_ROWS) on Phi(4): its rows at the 16 nodes against the
+    stored dense record of the same basis (he_2p_pwf_gap_rows.json), then g12's readings on its node sets."""
+    import json
+    mp.mp.dps = 40
+    recs = _records_from(json.load(open(BUILD_ROWS)), W4_RECORDS)
+    stored = sh.he_records()
+    c1, b1 = lr.constants()
+    mp.mp.dps = 40
+    same = {}
+    for name, rec in recs.items():
+        st = stored[W4_STORED[name]]
+        assert {p: str(v) for p, v in rec["raw"]["A1 direct"].items() if p in st["a1"]} == {
+            p: str(v) for p, v in st["a1"].items() if p in rec["raw"]["A1 direct"]}, "another Phi or delta psi"
+        same[name] = max(abs(rec["Y"][p][ks] - st["Y"][p][ks]) for p in ("B", "Q") for ks in sh.KS16)
+    out = g12_fits(recs, c1, b1)
+    out["same"] = same
+    if show:
+        for name, d in same.items():
+            print(f"w4: {name} against the stored '{W4_STORED[name]}' at the 16 nodes: largest |difference| in k T {mp.nstr(d, 3)}")
+        print_g12({k: v for k, v in out.items() if k != "same"}, "w4: this run's omega 4 build on Phi(4), EFGHI+D+d per node "
+                  "set: d0/gap, D, E-to-I tail beyond K, rms in y, rms ratio to EFGHI+D; d0/gap by EFGHI+D+B+C+d")
     return out
 
 
@@ -350,6 +420,10 @@ def main(argv):
         qchain()
     if what in ("g12", "all"):
         g12()
+    if what in ("w4", "all") and os.path.exists(BUILD_ROWS):
+        w4()
+    if what == "build":
+        print(build(argv[2], int(argv[3]), int(argv[4]), int(argv[5])) if len(argv) > 5 else build())
 
 
 if __name__ == "__main__":

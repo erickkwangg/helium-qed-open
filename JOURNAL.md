@@ -6167,3 +6167,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_2p_pwf_const.py` now has 9 tests (5 s) and passes. Its first draft had two bounds that were too tight; its first runs caught both. No code file outside `he_2p_pwf_const.py` changed.
 - Next: as in the first entry of run 105.
 - Status: in progress
+
+## 2026-12-27 08:09 UTC — W3c Blind check of W3 (run 105, a last build)
+- Did: Still run 105, still blind. My first two entries read old rows on a coarse k grid, or at the small size ω 2. So I rebuilt one ω 4 basis with the fit rule's own k points added (17 minutes on four workers), after writing down what I expected.
+- Found:
+  - The new rows equal the stored ones exactly where both exist.
+  - **On the rule's own fit points the δψ part's constant is read at only two thirds of its size.** The rows above the fit range bring it back to within 4 %. My first entry's "1 to 16 % on the fit range alone" was the coarse grid's.
+  - **The two parts trade their constants on the fit range, but their sum is fixed.** What the δψ part gains, the Q part loses, and the sum moves by only 0.2 %. This supports the first entry's proposal: fit one constant for the sum of the parts, not one per part.
+  - **A correction to my first entry.** I called Q's error in the rows above the fit range a "top" error, from the steepest end of the basis. That label was wrong: a basis with a 16 times steeper end shows the same thing. It is the part of Q's basis error that lies beyond the fit range. The notes and task lines now say so.
+  - My predictions: two right, one half right, one wrong (the δψ reading on the rule's own fit points was right only with the rows above, and its D and tail there were wrong).
+  - Tests: `tests/test_w3c_2p_pwf_const.py` now has 10 tests (5 s) and passes. No code file outside `he_2p_pwf_const.py` changed.
+- Next: as in the first entry of run 105.
+- Status: in progress

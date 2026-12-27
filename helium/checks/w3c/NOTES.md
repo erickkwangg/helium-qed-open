@@ -14005,10 +14005,10 @@ file but its test, so it is not in rule HE2P-E3's import closure. The build reus
   first push (T_A's d₀ by form and range on h7s7, 0.55 to 8.8 × 10⁻⁷, not 0.8 to 8.8; T_Q's spoilt readings on ω 6 and 5
   reach 68 × 10⁻⁶ to 10⁷, not 24).
 
-## 121. Run 105: section 120's proposal 2 on 2³P's stored P_pwf records: rows above the window read the δψ part's constant to 1 to 7 %, but a part's own rows do not fix its D or tail, and the Q part's constant on the window is 2 to 7 times the δψ gap on the best stored basis while its top kind is in the rows by 10⁵ (blind; no integral over k for a value, no value of E_L1, no QED number)
+## 121. Run 105: section 120's proposal 2 on 2³P's stored P_pwf records: rows above the window read the δψ part's constant to 1 to 7 %, but a part's own rows do not fix its D or tail, and the Q part's constant on the window is 2 to 7 times the δψ gap on the best stored basis while the part of its gap beyond the window is in the rows by 10⁵ (blind; no integral over k for a value, no value of E_L1, no QED number)
 
-Code `he_2p_pwf_const.py` (new; output `he_2p_pwf_const_output.txt`), test `tests/test_w3c_2p_pwf_const.py` (9 tests, 3 to
-5 s, in the fast set; the ninth after the first push). Blind (section 0). Stored records only, no build: the 14 dense ω 4 records of
+Code `he_2p_pwf_const.py` (new; output `he_2p_pwf_const_output.txt`), test `tests/test_w3c_2p_pwf_const.py` (10 tests, 3 to
+5 s, in the fast set; the ninth and tenth after the first push). Blind (section 0). Stored records only, no build: the 14 dense ω 4 records of
 `he_2p_pwf_gap_rows.json` that hold both parts (read by `he_2p_pwf_shift.he_records`; one Φ and one δψ; 16 nodes from 0
 to 10⁵, 7 of them in the window (300, 10⁴) and 4 above it). Every number is an estimate on finite bases; nothing is
 compared with the lead's or a published value. No existing code file changed; nothing imports the new file but its
@@ -14049,19 +14049,19 @@ test, so it is not in rule HE2P-E3's import closure.
     6.7 times the δψ gap there (1.30 × 10⁻⁵).
   - The single readings carry the steps' constants: from r2xa to extra4 d₀ falls by 7.77 to 8.33 × 10⁻⁵, within 3 % of
     the sum of the four steps' d₀ (7.70 to 8.10 × 10⁻⁵) on matching windows.
-  - But Q's top kind is in the rows by 10⁵. With the rows above, its rms on extra4 is 53 and 110 times the window's
+  - But the part of Q's gap that lies beyond the window is in the rows by 10⁵. With the rows above, its rms on extra4 is 53 and 110 times the window's
     (0.48 and 1.0 against 0.0091), its D moves from −4.44 to +1.58 and +3.53, and its tail from −9.8 to −35.1 and −45.9.
     On r2a and r2lo (lower ladder tops) the wide fits fail (rms 2.7 to 4.4).
 - **Steps** (`steps`; EFGHI+d on the step's ΔY, no D, as section 119). With the rows above the window every δψ step's
   d₀/Δgap moves by 0.0091 or less (the extra steps 0.9993 to 1.0000 on every window), and the δψ totals per Δgap go from
   −691 to +2 664 (window alone) to −3 159 to +4 544 ((300, 10⁵)). Every Q step's total per Δgap is more negative with the
   rows above, by 168 to 5 276. Along r2xa's extra series it is −54 to −56 on the window alone and −656 to −697 on (300,
-  10⁵): the Q steps' top kind enters the wide fit.
+  10⁵): the part of the Q steps' change beyond the window enters the wide fit.
 - **What it shows** (estimates).
   1. Section 120's proposal 2 holds for the δψ part's constant. Rows above the window read it to 1 to 7 % ((100, 10⁵)),
      against 1 to 16 % on the window alone, with a fit bias of about ±2 × 10⁻⁶ that depends on the window.
   2. It fails for the tails. With each part's D free, the δψ part's tail is set by its D (−3.7 to −5.5 in I1 per unit),
-     which its own rows fix only to about 2. The Q part's rows above the window carry its top kind. So per-part fits with
+     which its own rows fix only to about 2. The Q part's rows above the window carry the part of its gap beyond the window. So per-part fits with
      D free cannot give rule HE2P-E1's tail; the sum must be fitted with appendix A's D₁ fixed (section 92's printed D₁ for
      2³P: about −127.50 under reading (b); the δψ part alone carries about −325 of the rows' D, so Q and P_ver carry the
      rest).
@@ -14072,13 +14072,13 @@ test, so it is not in rule HE2P-E3's import closure.
 - **What it means (proposals; a later blind run and the owner decide).**
   1. Rule HE2P-E1 fits the sum P_L1 = P_pwf + P_ver, with appendix A's A₁, B₁, C₁ and D₁ fixed and one offset term, on the
      window alone (section 119's proposal 1). Rows above the window serve only as a check of the δψ part's constant, not
-     as fit points, because at ω 4 the Q part's top kind is in them by 10⁵.
+     as fit points, because at ω 4 the part of Q's gap beyond the window is in them by 10⁵.
   2. Before the rule: D₁ for 2³P to about 0.1. Its tail alone moves by 3.7 to 5.5 in I1 per unit of D here, and section 43's
      2³S estimator moved E_L1 by −3.07 per unit of D₁. Section 92's gap g(Φ) between Φ's own D₁ and the printed one is
      still open.
   3. This revises section 120's proposal 2 for 2³P: read a part's constant from rows above the window only where that
-     part's top kind is not in them (δψ yes, Q no at ω 4 on these ladders).
-- Not covered: G(12)'s nodes (only the 16-node proxy; section 119: its EFGHI tails are 0.88 of G(12)'s); rows above 10⁵;
+     part's gap beyond the window is not in them (δψ yes, Q no at ω 4 on these ladders).
+- Not covered: G(12)'s nodes on more than one ω 4 basis (one after the first push, below); rows above 10⁵;
   P_ver's parts (no ω 4 ³Dᵉ rows yet: W3c3); the sum's offset with D₁ fixed.
 - Predictions, written before the readings (`/tmp`, copied here). (a) δψ d₀/gap 0.95 to 1.05 with the rows above on every
   record: right on (100, 10⁵) except extra3 and extra4 (1.048, 1.073), wrong on (300, 10⁵) for the small gaps (up to
@@ -14102,8 +14102,8 @@ test, so it is not in rule HE2P-E3's import closure.
     times).
   - Part B's d₀/gap is 0.9990 to 1.0000 on every node set, with or without the rows above.
   - Part Q's is 0.888 to 0.954: at ω 2 almost all of Q's gap is on the window. With the rows above, its rms is 25 to 43
-    in y, against 0.11 to 0.45 on the window alone; its D is −527 to −1 115 and its tail 1 450 to 4 265. So its top kind
-    is in those rows at ω 2 too.
+    in y, against 0.11 to 0.45 on the window alone; its D is −527 to −1 115 and its tail 1 450 to 4 265. So the part of its
+    gap beyond the window is in those rows at ω 2 too.
   - Unlike ω 4's records (r2xa against r2xa extra4: D within 0.004, tail within 0.02), part B's D differs between the two
     builds by 0.67 to 2.4 and its tail by 0.1 to 15, by node set. At ω 2 the extra step changes the δψ rows' shape as
     well as their offset (section 119: its d₀/Δgap is 0.99994, so a shape change of about 6 × 10⁻⁵ of a step of 0.027).
@@ -14114,3 +14114,30 @@ test, so it is not in rule HE2P-E3's import closure.
     more with the node set than B's: right.
   - Test: a ninth test in `tests/test_w3c_2p_pwf_const.py` (now 9 tests, 5 s). Its first draft had two bounds too tight
     (0.999 for a reading of 0.99898, a D difference above 1 for one of 0.67); its first runs caught both.
+- **After the first push: one ω 4 build on G(12)'s window nodes** (`build r2xa 4 4 1`: r2xa extra1 at ω 4, channels S
+  554, Pe 474, De 1 342, at the 16 nodes and G(12)'s 8 window nodes; 1 034 s on four workers, the rows 679 s of it; rows in
+  the new `he_2p_pwf_const_rows.json`; reader `w4`).
+  - Its rows at the 16 nodes are the stored record's exactly (the same strings).
+  - Part B on G(12)'s 8 window nodes: d₀/gap 0.632 (on all 15 window nodes 0.673), D −321.94, tail −53.7. With the 4 rows
+    above: 1.044 (1.034), D −326.58 (−326.17), tail −32.6 (−34.9). So on the rule's own window nodes the δψ constant is
+    read at only about two thirds of its gap; the rows above recover it to 3 to 4 %.
+  - Part Q: d₀/gap 0.087 (0.090) on the window and 0.071 (0.072) with the rows above, whose rms is 200 (88) times the
+    window's.
+  - The parts trade their offsets on the window. From G(12)'s window to the window plus the rows above, B's d₀ rises by
+    2.12 × 10⁻⁵ and Q's falls by 2.15 × 10⁻⁵. The sum's (B+Q: the same fit of the summed rows, linear in them) moves from
+    1.4473 to 1.4444 × 10⁻⁴, by 0.2 % (on all 15 nodes 1.508 and 1.453 × 10⁻⁴). The sum's D is −324.21 and −322.82 and its
+    tail −72.6 and −80.4.
+  - So (estimates): the window alone fixes the sum's offset but not its split among the parts. This supports proposal 1
+    (one offset for the sum). The first entry's "0.84 to 0.99 of the gap on the window alone" was the 16-node proxy's; on
+    G(12)'s window nodes it is 0.63 to 0.67 on this record. Its "D and tail the same on every record" was also read on
+    the proxy: on G(12)'s nodes B's D is −321.9, against the proxy's −324.2, on the window alone.
+  - A correction to the first entry: it called the part of Q's gap that shows in the rows above the window Q's "top
+    kind". That label (section 119's, for steps at the ladder's top) was wrong. On r2xxa, whose ladder top is 16 times
+    r2xa's, Q's wide fits are as poor (rms 0.98 and 0.45, against 0.009 on the window alone) and its D and tail move the
+    same way. So it is the part of Q's gap beyond the window, not the ladder top's; this section's text now says so.
+  - Predictions written before its rows (in `/tmp`, copied here): (i) rows equal to the stored record's: right (exactly).
+    (j) B's d₀/gap 0.85 to 1.0 on G(12)'s window: wrong (0.63); 0.97 to 1.07 with the rows above: right (1.04). (k) B's D
+    within 1 of −324.16 and its tail within 3 of −44.7: wrong (−321.9, −53.7). (l) Q's d₀/gap 0.05 to 0.12: right (0.071
+    to 0.090); its rms with the rows above more than 20 times the window's: right (88 and 200).
+  - Test: a tenth test in `tests/test_w3c_2p_pwf_const.py` (now 10 tests, 5 s). Slip: a `sleep` longer than the tool's
+    time limit went to the background, as in run 104; nothing was lost.

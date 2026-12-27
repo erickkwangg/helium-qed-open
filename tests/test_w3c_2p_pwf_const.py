@@ -129,3 +129,26 @@ def test_g12_omega2_builds():
             if which.endswith("above"):
                 assert Q["EFGHI+D+d"]["rms"] > 50 * r[(name, "Q", which[:-8])]["EFGHI+D+d"]["rms"]
         assert abs(r[(a, "B", which)]["EFGHI+D+d"]["D"] - r[(b, "B", which)]["EFGHI+D+d"]["D"]) > 0.5
+
+
+def test_w4_build_on_g12():
+    """This run's omega 4 build (r2xa extra1 with G(12)'s 8 window nodes, after the first push): its rows at the 16 nodes
+    are the stored record's; on G(12)'s window alone part B's d0 is only 0.63 of its gap (1.04 with the rows above) and
+    Q's falls by about as much, so the parts trade their offsets there while the sum's d0 moves by 0.2 %; Q's rms with
+    the rows above is at least 80 times the window's."""
+    with mp.workdps(40):
+        r = c.w4(show=False)
+    n = c.W4_RECORDS[0]
+    assert r["same"][n] == 0
+
+    def d0(part, which):
+        return r[(n, part, which)]["EFGHI+D+d"]["d0"]
+    gap_b = r[(n, "B", "G(12)")]["gap"]
+    assert 0.62 < d0("B", "G(12)") / gap_b < 0.64 and 1.04 < d0("B", "G(12) + above") / gap_b < 1.05
+    trade_b = d0("B", "G(12) + above") - d0("B", "G(12)")
+    trade_q = d0("Q", "G(12) + above") - d0("Q", "G(12)")
+    assert abs(trade_b + trade_q) < 0.02 * trade_b
+    s0, s1 = d0("B+Q", "G(12)"), d0("B+Q", "G(12) + above")
+    assert abs(s1 / s0 - 1) < 0.003
+    for which in ("G(12)", "all"):
+        assert r[(n, "Q", which + " + above")]["EFGHI+D+d"]["rms"] > 80 * r[(n, "Q", which)]["EFGHI+D+d"]["rms"]
