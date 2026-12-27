@@ -6397,3 +6397,17 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 112:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 15:35 UTC — W3c Blind check of W3 (run 113, after the first push)
+- Did: Still run 113, still blind. The first push measured the decoupling question in two of P_ver's three channels. I added the third, ³S, the same way: its source gap with Φ at ω 4, 5 and 7 on the draft's ³S bases at ω 4 to 7, after writing down what I expected.
+- Found:
+  - **³S behaves like the other two channels.** Its gap depends on the channel basis's ω, not on Φ's: with Φ at ω 7 on the ω 5 basis it is 0.8 times the value with Φ at ω 5.
+  - **So in all three channels**, Φ at ω 7 with channels at ω 5 keeps the source gap at 0.8 to 1.4 times the coupled ω 5 value. This supports the proposal to decouple; the rows themselves are still untested.
+  - ³S's gap is the largest of the three (about 14 times ³Pᵉ's). Its estimated effect falls from about 0.02 in I1 on the ω 4 basis to about 0.0008 on the ω 5 one, if the factor measured at ω 4 carries over (not tested).
+  - The coupled ω 4 case reproduces the stored value from an earlier run exactly.
+  - My predictions: right on the pattern, the sizes and the cost; wrong on one gap (ω 7, 1.6 × 10⁻¹², above my range).
+  - Tests: `tests/test_w3c_el1p_dec.py` now has 4 tests. It passes with the other two new or changed test files (20 tests, about 2 s). The fast set ran at the start of this run (1 752 passed, 6 skipped).
+  - My mistake: my first pattern for reading the new output lines broke the reader; a comparison with the stored table caught it before anything was kept.
+  - No new claim: no value was formed.
+- Next: as in run 113's first entry. The blind run that fixes rule HE2P-E1 can use these gaps for open item 1.
+- Status: in progress

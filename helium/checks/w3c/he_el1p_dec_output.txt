@@ -25,3 +25,26 @@ Phi(7): 240 functions, E -2.13316418939391; c_De(Phi) on Phi directly 1.14525563
 W3c run 113, he_el1p_dec.py Pe 7 6: P_ver's source gap with Phi at omega_Phi and the channel basis at omega_ch (NOTES.md section 129; estimates)
 Phi(7): 240 functions, E -2.13316418939391; c_Pe(Phi) on Phi directly 0.7014207454944697822754 (check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -1.19e-43); 17 s
   Pe Phi(7) on the omega 6 r2xa basis set:5,3/5@6+set:5,2@6+set:5/4,2@6: 1026 functions, c_Pe 0.7014207454942405015014, gap 2.29281e-13 (97 s)
+
+After the first push (run 113): the ³S channel on the draft's basis (he_2p_pwf_cap cap1 c2 extra1), four jobs, one worker each:
+  (4) S 5 5 4 on CPU 0 (102 s, 1.42 GB) beside (5) S 7 5 4 on CPU 2 (123 s, 1.43 GB); (6) S 4 4 on CPU 0 (38 s, 0.87 GB) beside
+  (7) S 7 6 7 on CPU 2 (279 s, 3.85 GB).
+
+W3c run 113, he_el1p_dec.py S 5 5 4: P_ver's source gap with Phi at omega_Phi and the channel basis at omega_ch (NOTES.md section 129; estimates)
+Phi(5): 112 functions, E -2.13316413310936; c_S(Phi) on Phi directly 0.2219178405381912376402 (check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = 2.03e-46); 5 s
+  S Phi(5) on the omega 5 r2xa basis cap1 c2 extra1: 1099 functions, c_S 0.2219178404922882659724, gap 4.5903e-11 (60 s)
+  S Phi(5) on the omega 4 r2xa basis cap1 c2 extra1: 842 functions, c_S 0.2219178397720620850458, gap 7.66129e-10 (37 s)
+
+W3c run 113, he_el1p_dec.py S 7 5 4: P_ver's source gap with Phi at omega_Phi and the channel basis at omega_ch (NOTES.md section 129; estimates)
+Phi(7): 240 functions, E -2.13316418939391; c_S(Phi) on Phi directly 0.2219174439446010641744 (check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -1.19e-43); 17 s
+  S Phi(7) on the omega 5 r2xa basis cap1 c2 extra1: 1099 functions, c_S 0.2219174439079357481443, gap 3.66653e-11 (66 s)
+  S Phi(7) on the omega 4 r2xa basis cap1 c2 extra1: 842 functions, c_S 0.2219174432734504567158, gap 6.71151e-10 (40 s)
+
+W3c run 113, he_el1p_dec.py S 4 4: P_ver's source gap with Phi at omega_Phi and the channel basis at omega_ch (NOTES.md section 129; estimates)
+Phi(4): 70 functions, E -2.13316364919361; c_S(Phi) on Phi directly 0.2219261764840637670558 (check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -3.69e-47); 2 s
+  S Phi(4) on the omega 4 r2xa basis cap1 c2 extra1: 842 functions, c_S 0.2219261755183224026154, gap 9.65741e-10 (35 s)
+
+W3c run 113, he_el1p_dec.py S 7 6 7: P_ver's source gap with Phi at omega_Phi and the channel basis at omega_ch (NOTES.md section 129; estimates)
+Phi(7): 240 functions, E -2.13316418939391; c_S(Phi) on Phi directly 0.2219174439446010641744 (check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -1.19e-43); 17 s
+  S Phi(7) on the omega 6 r2xa basis cap1 c2 extra1: 1371 functions, c_S 0.2219174439378637925436, gap 6.73727e-12 (106 s)
+  S Phi(7) on the omega 7 r2xa basis cap1 c2 extra1: 1659 functions, c_S 0.2219174439429890591152, gap 1.61201e-12 (155 s)

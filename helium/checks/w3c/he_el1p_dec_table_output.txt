@@ -7,6 +7,23 @@ W3c run 113: P_ver's source gaps c_L(Phi(omega_Phi)) - c_L(basis at omega_ch), t
   Pe Phi(7) on omega 5: 770 functions, gap 2.6574e-12; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 1.60e-04, A 25.0 (EFGHI+d) 1.06e-04
   Pe Phi(7) on omega 6: 1026 functions, gap 2.2928e-13; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 1.38e-05, A 25.0 (EFGHI+d) 9.17e-06
   Pe Phi(7) on omega 7: 1318 functions, gap 4.8326e-14; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 2.91e-06, A 25.0 (EFGHI+d) 1.93e-06
+  S Phi(4) on omega 4: 842 functions, gap 9.6574e-10
+  S Phi(5) on omega 4: 842 functions, gap 7.6613e-10
+  S Phi(5) on omega 5: 1099 functions, gap 4.5903e-11
+  S Phi(7) on omega 4: 842 functions, gap 6.7115e-10
+  S Phi(7) on omega 5: 1099 functions, gap 3.6665e-11
+  S Phi(7) on omega 6: 1371 functions, gap 6.7373e-12
+  S Phi(7) on omega 7: 1659 functions, gap 1.612e-12
+  S Phi(4) on omega 4: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 1.93e-02 to 2.22e-02
+  S Phi(5) on omega 4: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 1.53e-02 to 1.76e-02
+  S Phi(5) on omega 5: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 9.18e-04 to 1.06e-03
+  S Phi(7) on omega 4: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 1.34e-02 to 1.54e-02
+  S Phi(7) on omega 5: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 7.33e-04 to 8.43e-04
+  S Phi(7) on omega 6: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 1.35e-04 to 1.55e-04
+  S Phi(7) on omega 7: section 117's term gap x K_total, K_total 2.0e+07 to 2.3e+07 (EFGHI): 3.22e-05 to 3.71e-05
+  S Phi(7): gap on omega 4 / gap on omega 5 = 18.3
+  S Phi(7): gap on omega 5 / gap on omega 6 = 5.442
+  S Phi(7): gap on omega 6 / gap on omega 7 = 4.179
   Pe Phi(7): gap on omega 4 / gap on omega 5 = 15.35
   Pe Phi(7): gap on omega 5 / gap on omega 6 = 11.59
   Pe Phi(7): gap on omega 6 / gap on omega 7 = 4.744

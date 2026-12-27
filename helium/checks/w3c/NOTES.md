@@ -15083,7 +15083,7 @@ sizes reproduce all eight that earlier sections recorded at ω 4. Every number h
 Code: the new `he_el1p.py` (the draft estimator of rule HE2P-E1, not the rule; output `he_el1p_output.txt`) and
 `he_el1p_dec.py` (the decoupled source gaps; printouts in `he_el1p_dec_output.txt`, reader `he_el1p_dec.py table`,
 output `he_el1p_dec_table_output.txt`); tests `tests/test_w3c_el1p_estimator.py` (9 tests) and
-`tests/test_w3c_el1p_dec.py` (3 tests), about 3 s together. No existing code file changed. Every number below is an
+`tests/test_w3c_el1p_dec.py` (4 tests; 3 at the first push), about 3 s together. No existing code file changed. Every number below is an
 estimate or an exact check.
 
 - **What is drafted, not fixed.** `he_el1p.py` holds only what none of section 128's other open items touches: the
@@ -15144,7 +15144,7 @@ estimate or an exact check.
      near the coupled ω 5 value. P_ver's H_B elements would then be ω 5's 3.27 M, not ω 7's 9.00 M: about 14 to 24
      worker-hours instead of 43 to 87 (section 128's table). The rule would add a channel-ω step (ω_ch 5 → 6 at Φ(7))
      to u. Not tested: the rows themselves (the channel matrices' k dependence, the H_B part of the source), the ³S
-     channel, P_pwf's channels and δψ. P_ver's code takes one ω, so the row driver must take two.
+     channel's rows (its gap: the last bullet), P_pwf's channels and δψ. P_ver's code takes one ω, so the row driver must take two.
 - Predictions, written before the outputs (`/tmp`, copied here): (a) every SymPy residual 0: right, after one fix of my
   own check. (b) the quadrature check below 10⁻²⁵: right. (c) He⁺'s error −0.175 and U_CAL 0.35, the same as
   `hep_el1_tail`: right (0.350246, above 0.35). (d) |dI1/dD₁| between 5 and 50: right (13.47). (e) the pure pole cases
@@ -15163,3 +15163,31 @@ estimate or an exact check.
   for jobs that held up to 3.4 GB; fixed before copying.
 - Cost: `he_el1p.py` 1 to 2 s per command; `he_el1p_dec.py` jobs as above; the new tests about 3 s; the fast set in four
   shards of 5.4 to 8.3 minutes, before any change of this run.
+- **After the first push: the ³S channel too.** The same gap for P_ver's ³S channel on the draft's ³S basis
+  (`he_2p_pwf_cap`'s cap1 c2 with one extra power: 842, 1 099, 1 371 and 1 659 functions at ω_ch 4 to 7; `he_el1p_dec.py
+  S`, added; printouts appended to `he_el1p_dec_output.txt`, table regenerated; a fourth test). Four jobs of 0.6 to 4.6
+  minutes and 0.9 to 3.9 GB, one worker each. The coupled ω 4 case reproduces section 117's stored 9.6574 × 10⁻¹⁰.
+
+  | Φ | ³S, ω_ch 4 | 5 | 6 | 7 |
+  |---|---|---|---|---|
+  | Φ(4) | 9.66 × 10⁻¹⁰ | | | |
+  | Φ(5) | 7.66 × 10⁻¹⁰ | 4.59 × 10⁻¹¹ | | |
+  | Φ(7) | 6.71 × 10⁻¹⁰ | 3.67 × 10⁻¹¹ | 6.74 × 10⁻¹² | 1.61 × 10⁻¹² |
+
+  1. The same pattern as ³Pᵉ and ³Dᵉ: the gap follows the channel basis's ω. Φ(7)'s is 0.80 times Φ(5)'s on the ω 5
+     basis and 0.88 times on ω 4 (0.69 times Φ(4)'s there).
+  2. ³S's gap is the largest of the three: 13.8 times ³Pᵉ's at Φ(7) on ω 5. At Φ(7) it falls 18.3, 5.4 and 4.2 times per
+     channel ω step from 4 to 7.
+  3. Section 117's ³S term, gap × K_total with K_total 2.0 to 2.3 × 10⁷ per unit gap (EFGHI's tail; ω 4,
+     `he_2p_ver_s_tail_output.txt` item 6), gives 0.019 to 0.022 in I1 for the coupled ω 4 basis, as section 117
+     found, and 7.3 to 8.4 × 10⁻⁴ for Φ(7) on the ω 5 basis, if K_total carries over (not tested; the +d form's
+     factor is not measured for ³S).
+  4. For open item 1: in all three of P_ver's channels, Φ(7) on ω 5 channel bases keeps the source gap at or near the
+     coupled ω 5 value (0.80 to 1.41 times). The proposal of "What it means" item 4 stands for P_ver's sources.
+  - Predictions, written before the outputs: (m) Φ(7) within a factor 2 of Φ(5) on ω 5: right (0.80). (n) every gap
+    between 10⁻¹² and 10⁻⁸, ω 5's at least 5 times below ω 4's: right (16.7 to 18.3 times). (o) each job under 5
+    minutes and 4 GB: right. Written after (m) to (o): (p) Φ(4) on ω 4 between 7 × 10⁻¹⁰ and 1.5 × 10⁻⁹: right. (q) Φ(7)
+    on ω 6 between 2 and 7 × 10⁻¹², on ω 7 between 10⁻¹³ and 10⁻¹²: right on ω 6 (6.74 × 10⁻¹²), wrong on ω 7
+    (1.61 × 10⁻¹²). (r) that job under 7 minutes and 4 GB: right (4.6 minutes, 3.85 GB).
+  - My slip: the reader's first pattern for the ³S lines could not match variant names that hold colons, so the table
+    lost every row; a diff against the stored table caught it before anything was kept.
