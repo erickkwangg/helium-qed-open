@@ -6095,3 +6095,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_2p_pwf_shift.py` now has 9 tests (6 s) and passes. Section 119's test count was wrong after the new test, so I corrected it to 9. No code file outside `he_2p_pwf_shift.py` changed.
 - Next: as in the first entry of run 103, without its first item's grid check, which this did at ω 2.
 - Status: in progress
+
+## 2026-12-27 06:11 UTC — W3c Blind check of W3 (run 103, a last note)
+- Did: Still run 103, still blind. I looked up how large an offset the offset term fits on He⁺'s exact rows, which have no basis error at all (run 31's stored output).
+- Found: it fits 5.3 × 10⁻⁷ there, about a fifth of the 2³S value's 2.8 × 10⁻⁶. So if helium behaves like He⁺, the part that could be a basis error is about 2.2 × 10⁻⁶, worth about 0.37 in the integral rather than the 0.46 of the first entry. This is a guess until the 2³S basis limits are computed. No code or test changed.
+- Next: as in the first entry of run 103.
+- Status: in progress

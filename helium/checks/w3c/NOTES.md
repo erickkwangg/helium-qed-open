@@ -13825,3 +13825,9 @@ file but its test, so it is not in rule HE2P-E3's import closure.
   beyond, d₀/Δgap 0.01 to 0.2 (wrong: at ω 2 its extra step is mostly on the window; at ω 4 on r2xa 0.029). So the proxy
   reads d₀ in helium as on the model, and the 16-node EFGHI tails above are 0.88 of G(12)'s; a Q gap's kind depends on ω,
   so rule HE2P-E1 should not assume it (the fitted offset needs no assumption). Cost 3 minutes a build; the reader 1 s.
+- **Also after the first push: the +d form's own offset on exact rows.** On He⁺'s exact rows (run 31,
+  `hep_el1_tail_output.txt` line 42) EFGHI+d on (300, 10⁴) fits d₀ = 5.32 × 10⁻⁷ with no basis gap at all: the form's own
+  bias, worth 5.32 × 10⁻⁷ × 1.654 × 10⁵ = 0.088, the difference of its error there (−0.175) and EFGHI's (−0.087). So of 2³S
+  x8's d₀ = 2.756 × 10⁻⁶ about 2.2 × 10⁻⁶ is left for a basis gap if helium's own bias is like He⁺'s; it would hold about
+  0.37 in I1 (0.079 in E_L1) of rule HE-E1's EFGHI value, not 0.46. A guess until the 2³S basis limits are computed
+  (proposal 3).
