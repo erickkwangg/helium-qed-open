@@ -1,0 +1,186 @@
+W3c run 99 (NOTES.md section 115): he_2p_ver_pe_tail.py's printouts. Estimates on finite bases; no value of E_L1, no QED number.
+
+== python helium/checks/w3c/he_2p_ver_pe_tail.py stored
+W3c run 99: the stored records of P_ver's ³Pᵉ part (he_2p_ver_lnk_rows.json, he_2p_ver_pe_v_rows.json; 16 nodes): per Delta g, K below 1e4 (trapezoid), K on [1e4, 1e5], Delta Y's growth, and the proxy tail (the estimator's fit on the 16 nodes in the window; NOTES.md section 115). Estimates on finite bases.
+  4 r2x -> 4 r2xa: Delta g 2.6166e-6; K below 1e4 trapezoid 1.246e+6; K on [1e4, 1e5] 3.034e+7 (24.3 x below); Delta Y/Delta g at 1e4 175.0, at 1e5 449.4, growth k^0.41
+    window (300, 10000):  EFGHI: proxy tail 2.887e+7  EGHI: proxy tail 8.355e+6  EFGH: proxy tail 1.678e+7
+    window (700, 10000):  EFGHI: proxy tail 5.043e+7  EGHI: proxy tail 1.425e+7  EFGH: proxy tail 2.786e+7
+    window (300, 8100):  EFGHI: proxy tail 1.436e+7  EGHI: proxy tail 3.684e+6  EFGH: proxy tail 7.874e+6
+  4 r2xa -> 4 r2xq: Delta g 8.3327e-8; K below 1e4 trapezoid 1.266e+6; K on [1e4, 1e5] 3.15e+7 (24.9 x below); Delta Y/Delta g at 1e4 179.6, at 1e5 467.8, growth k^0.416
+    window (300, 10000):  EFGHI: proxy tail 2.973e+7  EGHI: proxy tail 8.584e+6  EFGH: proxy tail 1.726e+7
+    window (700, 10000):  EFGHI: proxy tail 5.185e+7  EGHI: proxy tail 1.466e+7  EFGH: proxy tail 2.867e+7
+    window (300, 8100):  EFGHI: proxy tail 1.481e+7  EGHI: proxy tail 3.771e+6  EFGH: proxy tail 8.081e+6
+  4 r2xa -> 4 r2xa extra1: Delta g 7.5378e-8; K below 1e4 trapezoid 1.216e+6; K on [1e4, 1e5] 3.003e+7 (24.7 x below); Delta Y/Delta g at 1e4 172.0, at 1e5 445.4, growth k^0.413
+    window (300, 10000):  EFGHI: proxy tail 2.843e+7  EGHI: proxy tail 8.216e+6  EFGH: proxy tail 1.651e+7
+    window (700, 10000):  EFGHI: proxy tail 4.954e+7  EGHI: proxy tail 1.402e+7  EFGH: proxy tail 2.742e+7
+    window (300, 8100):  EFGHI: proxy tail 1.419e+7  EGHI: proxy tail 3.617e+6  EFGH: proxy tail 7.747e+6
+  4 r2x -> 4 r2x extra1: Delta g 2.202e-6; K below 1e4 trapezoid 1.213e+6; K on [1e4, 1e5] 2.954e+7 (24.3 x below); Delta Y/Delta g at 1e4 170.4, at 1e5 437.5, growth k^0.41
+    window (300, 10000):  EFGHI: proxy tail 2.809e+7  EGHI: proxy tail 8.132e+6  EFGH: proxy tail 1.633e+7
+    window (700, 10000):  EFGHI: proxy tail 4.901e+7  EGHI: proxy tail 1.387e+7  EFGH: proxy tail 2.71e+7
+    window (300, 8100):  EFGHI: proxy tail 1.4e+7  EGHI: proxy tail 3.589e+6  EFGH: proxy tail 7.673e+6
+  4 r2xa -> Pe 4 r2xa top:3/5,2: Delta g 7.3023e-8; K below 1e4 trapezoid 1.234e+6; K on [1e4, 1e5] 3.059e+7 (24.8 x below); Delta Y/Delta g at 1e4 174.8, at 1e5 453.9, growth k^0.414
+    window (300, 10000):  EFGHI: proxy tail 2.892e+7  EGHI: proxy tail 8.354e+6  EFGH: proxy tail 1.679e+7
+    window (700, 10000):  EFGHI: proxy tail 5.042e+7  EGHI: proxy tail 1.426e+7  EFGH: proxy tail 2.789e+7
+    window (300, 8100):  EFGHI: proxy tail 1.442e+7  EGHI: proxy tail 3.674e+6  EFGH: proxy tail 7.871e+6
+  4 r2xa -> Pe 4 r2xa set:5,3/5@4: Delta g 8.7012e-8; K below 1e4 trapezoid 1.226e+6; K on [1e4, 1e5] 3.049e+7 (24.9 x below); Delta Y/Delta g at 1e4 173.9, at 1e5 452.7, growth k^0.415
+    window (300, 10000):  EFGHI: proxy tail 2.879e+7  EGHI: proxy tail 8.313e+6  EFGH: proxy tail 1.671e+7
+    window (700, 10000):  EFGHI: proxy tail 5.021e+7  EGHI: proxy tail 1.42e+7  EFGH: proxy tail 2.777e+7
+    window (300, 8100):  EFGHI: proxy tail 1.434e+7  EGHI: proxy tail 3.653e+6  EFGH: proxy tail 7.827e+6
+  4 r2xa extra1 -> Pe 4 r2xa extra1+set:5,3/5@4: Delta g 1.2966e-8; K below 1e4 trapezoid 1.23e+6; K on [1e4, 1e5] 3.072e+7 (25.0 x below); Delta Y/Delta g at 1e4 174.7, at 1e5 456.7, growth k^0.417
+    window (300, 10000):  EFGHI: proxy tail 2.893e+7  EGHI: proxy tail 8.351e+6  EFGH: proxy tail 1.679e+7
+    window (700, 10000):  EFGHI: proxy tail 5.052e+7  EGHI: proxy tail 1.427e+7  EFGH: proxy tail 2.791e+7
+    window (300, 8100):  EFGHI: proxy tail 1.439e+7  EGHI: proxy tail 3.665e+6  EFGH: proxy tail 7.854e+6
+  Pe 4 r2xa set:5,3/5@4 -> Pe 4 r2xa extra1+set:5,3/5@4: Delta g 1.3316e-9; K below 1e4 trapezoid 6.773e+5; K on [1e4, 1e5] 6.866e+6 (10.1 x below); Delta Y/Delta g at 1e4 70.53, at 1e5 79.88, growth k^0.054
+    window (300, 10000):  EFGHI: proxy tail 9.836e+6  EGHI: proxy tail 3.226e+6  EFGH: proxy tail 6.18e+6
+    window (700, 10000):  EFGHI: proxy tail 1.545e+7  EGHI: proxy tail 5.078e+6  EFGH: proxy tail 9.429e+6
+    window (300, 8100):  EFGHI: proxy tail 5.926e+6  EGHI: proxy tail 1.745e+6  EFGH: proxy tail 3.546e+6
+  2 r2x -> 2 r2xa: Delta g 0.00014472; K below 1e4 trapezoid 7.237e+5; K on [1e4, 1e5] 1.707e+7 (23.6 x below); Delta Y/Delta g at 1e4 101.0, at 1e5 251.4, growth k^0.396
+    window (300, 10000):  EFGHI: proxy tail 1.669e+7  EGHI: proxy tail 4.821e+6  EFGH: proxy tail 9.684e+6
+    window (700, 10000):  EFGHI: proxy tail 2.907e+7  EGHI: proxy tail 8.234e+6  EFGH: proxy tail 1.61e+7
+    window (300, 8100):  EFGHI: proxy tail 8.316e+6  EGHI: proxy tail 2.119e+6  EFGH: proxy tail 4.53e+6
+  2 r2xa -> 2 r2xa extra1: Delta g 5.0933e-5; K below 1e4 trapezoid 4.052e+5; K on [1e4, 1e5] 8.628e+6 (21.3 x below); Delta Y/Delta g at 1e4 54.83, at 1e5 122.5, growth k^0.349
+    window (300, 10000):  EFGHI: proxy tail 8.818e+6  EGHI: proxy tail 2.604e+6  EFGH: proxy tail 5.194e+6
+    window (700, 10000):  EFGHI: proxy tail 1.504e+7  EGHI: proxy tail 4.381e+6  EFGH: proxy tail 8.49e+6
+    window (300, 8100):  EFGHI: proxy tail 4.589e+6  EGHI: proxy tail 1.195e+6  EFGH: proxy tail 2.541e+6
+  2 r2xa -> 2 r2xq: Delta g 3.7753e-5; K below 1e4 trapezoid 4.996e+5; K on [1e4, 1e5] 1.058e+7 (21.2 x below); Delta Y/Delta g at 1e4 67.04, at 1e5 150.4, growth k^0.351
+    window (300, 10000):  EFGHI: proxy tail 1.073e+7  EGHI: proxy tail 3.181e+6  EFGH: proxy tail 6.336e+6
+    window (700, 10000):  EFGHI: proxy tail 1.822e+7  EGHI: proxy tail 5.336e+6  EFGH: proxy tail 1.032e+7
+    window (300, 8100):  EFGHI: proxy tail 5.63e+6  EGHI: proxy tail 1.47e+6  EFGH: proxy tail 3.124e+6
+  4 r2x -> 4 r2xx: Delta g 3.7798e-10; K below 1e4 trapezoid 8.018e+6; K on [1e4, 1e5] -5.185e+7 (-6.47 x below); Delta Y/Delta g at 1e4 670.1, at 1e5 -1861.0, growth k^-
+    window (300, 10000):  EFGHI: proxy tail 7.704e+7  EGHI: proxy tail 2.942e+7  EFGH: proxy tail 5.357e+7
+    window (700, 10000):  EFGHI: proxy tail 1.014e+8  EGHI: proxy tail 4.218e+7  EFGH: proxy tail 7.311e+7
+    window (300, 8100):  EFGHI: proxy tail 5.814e+7  EGHI: proxy tail 1.904e+7  EFGH: proxy tail 3.74e+7
+  4 r2xa -> 4 r2xxa: Delta g 1.2382e-11; K below 1e4 trapezoid 3.502e+5; K on [1e4, 1e5] -1.489e+8 (-425.0 x below); Delta Y/Delta g at 1e4 -120.4, at 1e5 -3246.0, growth k^1.43
+    window (300, 10000):  EFGHI: proxy tail -3.433e+7  EGHI: proxy tail -6.689e+6  EFGH: proxy tail -1.573e+7
+    window (700, 10000):  EFGHI: proxy tail -7.944e+7  EGHI: proxy tail -1.517e+7  EFGH: proxy tail -3.401e+7
+    window (300, 8100):  EFGHI: proxy tail -6.013e+6  EGHI: proxy tail -1.224e+5  EFGH: proxy tail -1.32e+6
+  4 r2xa -> 4 r2xlo: Delta g 2.3231e-8; K below 1e4 trapezoid 1.112e+6; K on [1e4, 1e5] 2.24e+7 (20.2 x below); Delta Y/Delta g at 1e4 149.3, at 1e5 313.4, growth k^0.322
+    window (300, 10000):  EFGHI: proxy tail 2.392e+7  EGHI: proxy tail 7.085e+6  EFGH: proxy tail 1.412e+7
+    window (700, 10000):  EFGHI: proxy tail 4.077e+7  EGHI: proxy tail 1.19e+7  EFGH: proxy tail 2.303e+7
+    window (300, 8100):  EFGHI: proxy tail 1.248e+7  EGHI: proxy tail 3.267e+6  EFGH: proxy tail 6.936e+6
+  4 r2x -> 4 halfx: Delta g 2.6421e-6; K below 1e4 trapezoid 1.245e+6; K on [1e4, 1e5] 3.025e+7 (24.3 x below); Delta Y/Delta g at 1e4 174.8, at 1e5 447.8, growth k^0.409
+    window (300, 10000):  EFGHI: proxy tail 2.882e+7  EGHI: proxy tail 8.342e+6  EFGH: proxy tail 1.675e+7
+    window (700, 10000):  EFGHI: proxy tail 5.033e+7  EGHI: proxy tail 1.423e+7  EFGH: proxy tail 2.781e+7
+    window (300, 8100):  EFGHI: proxy tail 1.434e+7  EGHI: proxy tail 3.679e+6  EFGH: proxy tail 7.865e+6
+
+== python helium/checks/w3c/he_2p_ver_pe_tail.py shape
+W3c run 99: shape of helium's omega 4 bottom steps of P_ver's ³Pᵉ part against run 98's model: per node, (Delta Y/Delta g in helium) / (Delta Y/Delta g of the model's bottom piece r2xa -> r2xa +5@5), and the same ratio of K below 1e4 (trapezoid on the 16 nodes). Estimates on finite bases.
+  4 r2x -> 4 r2xa: K ratio 0.9021; per node 1.0: 0.9797; 10.0: 0.03496; 100.0: 0.988; 200.0: 0.9732; 300.0: 0.9539; 500.0: 0.9501; 1000.0: 0.9257; 2000.0: 0.9155; 3000.0: 0.9079; 5000.0: 0.8995; 10000.0: 0.8938; 20000.0: 0.8885; 30000.0: 0.8845; 50000.0: 0.8821; 100000.0: 0.879
+  4 r2xa -> 4 r2xq: K ratio 0.9165; per node 1.0: 0.928; 10.0: 1.467; 100.0: 0.8965; 200.0: 0.9032; 300.0: 0.9065; 500.0: 0.9098; 1000.0: 0.913; 2000.0: 0.9151; 3000.0: 0.916; 5000.0: 0.9169; 10000.0: 0.917; 20000.0: 0.9177; 30000.0: 0.9162; 50000.0: 0.916; 100000.0: 0.915
+  4 r2xa -> 4 r2xa extra1: K ratio 0.8802; per node 1.0: 0.4925; 10.0: 1.594; 100.0: 0.8771; 200.0: 0.882; 300.0: 0.8835; 500.0: 0.884; 1000.0: 0.8833; 2000.0: 0.8819; 3000.0: 0.8811; 5000.0: 0.8802; 10000.0: 0.8781; 20000.0: 0.8772; 30000.0: 0.8746; 50000.0: 0.8734; 100000.0: 0.8712
+  4 r2x -> 4 r2x extra1: K ratio 0.8783; per node 1.0: 0.9578; 10.0: 0.1972; 100.0: 0.9624; 200.0: 0.9467; 300.0: 0.9296; 500.0: 0.9232; 1000.0: 0.9016; 2000.0: 0.8907; 3000.0: 0.8837; 5000.0: 0.8761; 10000.0: 0.87; 20000.0: 0.8652; 30000.0: 0.8611; 50000.0: 0.8589; 100000.0: 0.8558
+  4 r2xa -> Pe 4 r2xa top:3/5,2: K ratio 0.8931; per node 1.0: 0.7548; 10.0: 1.562; 100.0: 0.8753; 200.0: 0.8836; 300.0: 0.8869; 500.0: 0.8898; 1000.0: 0.8919; 2000.0: 0.8928; 3000.0: 0.8932; 5000.0: 0.8934; 10000.0: 0.8926; 20000.0: 0.8926; 30000.0: 0.8904; 50000.0: 0.8896; 100000.0: 0.8879
+  4 r2xa -> Pe 4 r2xa set:5,3/5@4: K ratio 0.8876; per node 1.0: 0.7752; 10.0: 1.403; 100.0: 0.8648; 200.0: 0.8733; 300.0: 0.8772; 500.0: 0.881; 1000.0: 0.8843; 2000.0: 0.8864; 3000.0: 0.8873; 5000.0: 0.8881; 10000.0: 0.8881; 20000.0: 0.8886; 30000.0: 0.887; 50000.0: 0.8866; 100000.0: 0.8855
+  4 r2xa extra1 -> Pe 4 r2xa extra1+set:5,3/5@4: K ratio 0.8902; per node 1.0: 1.102; 10.0: 0.6415; 100.0: 0.8526; 200.0: 0.8661; 300.0: 0.8727; 500.0: 0.8792; 1000.0: 0.8851; 2000.0: 0.8886; 3000.0: 0.8899; 5000.0: 0.891; 10000.0: 0.8921; 20000.0: 0.8923; 30000.0: 0.893; 50000.0: 0.8931; 100000.0: 0.8933
+
+== python helium/checks/w3c/he_2p_ver_pe_tail.py model
+W3c run 99: run 98's model He+(1s) (hyd_ver_gap.VRows) at the 16 stored nodes and G(12)'s 36: the same table as `steps` (NOTES.md section 115). One electron only. Estimates on finite bases.
+  r2x -> r2xa: Delta g 2.4822e-6; K below 1e4 G(12) 1.361e+6, trapezoid 1.349e+6; K on [1e4, 1e5] 3.286e+7 (24.1 x below); Delta Y/Delta g at 1e4 189.6, at 1e5 486.7, growth k^0.409
+    window (300, 10000):  EFGHI: tail 3.679e+7 total 3.816e+7, proxy tail 3.131e+7  EGHI: tail 9.617e+6 total 1.098e+7, proxy tail 9.052e+6  EFGH: tail 1.97e+7 total 2.106e+7, proxy tail 1.818e+7
+    window (700, 10000):  EFGHI: tail 4.937e+7 total 5.073e+7, proxy tail 5.485e+7  EGHI: tail 1.246e+7 total 1.382e+7, proxy tail 1.546e+7  EFGH: tail 2.524e+7 total 2.661e+7, proxy tail 3.023e+7
+    window (300, 8100):  EFGHI: tail 3.109e+7 total 3.245e+7, proxy tail 1.549e+7  EGHI: tail 7.872e+6 total 9.233e+6, proxy tail 3.982e+6  EFGH: tail 1.632e+7 total 1.768e+7, proxy tail 8.508e+6
+  r2xa -> r2xa core7: Delta g 5.2061e-8; K below 1e4 G(12) 1.375e+6, trapezoid 1.363e+6; K on [1e4, 1e5] 3.392e+7 (24.7 x below); Delta Y/Delta g at 1e4 193.3, at 1e5 503.9, growth k^0.416
+    window (300, 10000):  EFGHI: tail 3.757e+7 total 3.894e+7, proxy tail 3.199e+7  EGHI: tail 9.808e+6 total 1.118e+7, proxy tail 9.236e+6  EFGH: tail 2.011e+7 total 2.148e+7, proxy tail 1.857e+7
+    window (700, 10000):  EFGHI: tail 5.037e+7 total 5.174e+7, proxy tail 5.58e+7  EGHI: tail 1.272e+7 total 1.409e+7, proxy tail 1.577e+7  EFGH: tail 2.577e+7 total 2.715e+7, proxy tail 3.085e+7
+    window (300, 8100):  EFGHI: tail 3.168e+7 total 3.306e+7, proxy tail 1.593e+7  EGHI: tail 8.022e+6 total 9.397e+6, proxy tail 4.058e+6  EFGH: tail 1.664e+7 total 1.802e+7, proxy tail 8.695e+6
+  r2xa -> r2xa +5@5: Delta g 6.3364e-8; K below 1e4 G(12) 1.393e+6, trapezoid 1.381e+6; K on [1e4, 1e5] 3.44e+7 (24.7 x below); Delta Y/Delta g at 1e4 195.8, at 1e5 511.3, growth k^0.417
+    window (300, 10000):  EFGHI: tail 3.808e+7 total 3.947e+7, proxy tail 3.241e+7  EGHI: tail 9.939e+6 total 1.133e+7, proxy tail 9.359e+6  EFGH: tail 2.038e+7 total 2.177e+7, proxy tail 1.881e+7
+    window (700, 10000):  EFGHI: tail 5.105e+7 total 5.244e+7, proxy tail 5.657e+7  EGHI: tail 1.289e+7 total 1.428e+7, proxy tail 1.599e+7  EFGH: tail 2.612e+7 total 2.751e+7, proxy tail 3.127e+7
+    window (300, 8100):  EFGHI: tail 3.211e+7 total 3.35e+7, proxy tail 1.614e+7  EGHI: tail 8.128e+6 total 9.522e+6, proxy tail 4.112e+6  EFGH: tail 1.687e+7 total 1.826e+7, proxy tail 8.808e+6
+  r2xa -> L240: Delta g 6.3364e-8; K below 1e4 G(12) 1.393e+6, trapezoid 1.381e+6; K on [1e4, 1e5] 3.44e+7 (24.7 x below); Delta Y/Delta g at 1e4 195.8, at 1e5 511.2, growth k^0.417
+    window (300, 10000):  EFGHI: tail 3.808e+7 total 3.947e+7, proxy tail 3.241e+7  EGHI: tail 9.939e+6 total 1.133e+7, proxy tail 9.359e+6  EFGH: tail 2.038e+7 total 2.177e+7, proxy tail 1.881e+7
+    window (700, 10000):  EFGHI: tail 5.105e+7 total 5.244e+7, proxy tail 5.657e+7  EGHI: tail 1.289e+7 total 1.428e+7, proxy tail 1.599e+7  EFGH: tail 2.612e+7 total 2.751e+7, proxy tail 3.127e+7
+    window (300, 8100):  EFGHI: tail 3.211e+7 total 3.35e+7, proxy tail 1.614e+7  EGHI: tail 8.128e+6 total 9.522e+6, proxy tail 4.112e+6  EFGH: tail 1.687e+7 total 1.826e+7, proxy tail 8.808e+6
+  r2xa +5@5 -> L240: Delta g 1.8034e-14; K below 1e4 G(12) -4.231e+7, trapezoid -4.232e+7; K on [1e4, 1e5] -3.927e+9 (92.8 x below); Delta Y/Delta g at 1e4 -8788.0, at 1e5 -7.506e+4, growth k^0.932
+    window (300, 10000):  EFGHI: tail -2.142e+9 total -2.184e+9, proxy tail -1.758e+9  EGHI: tail -4.569e+8 total -4.992e+8, proxy tail -4.37e+8  EFGH: tail -1.001e+9 total -1.043e+9, proxy tail -9.257e+8
+    window (700, 10000):  EFGHI: tail -3.126e+9 total -3.169e+9, proxy tail -3.55e+9  EGHI: tail -6.28e+8 total -6.703e+8, proxy tail -8.297e+8  EFGH: tail -1.363e+9 total -1.405e+9, proxy tail -1.719e+9
+    window (300, 8100):  EFGHI: tail -1.663e+9 total -1.706e+9, proxy tail -6.077e+8  EGHI: tail -3.41e+8 total -3.833e+8, proxy tail -1.296e+8  EFGH: tail -7.564e+8 total -7.987e+8, proxy tail -2.95e+8
+
+== python helium/checks/w3c/he_2p_ver_pe_tail.py steps 2
+W3c run 99: P_ver's ³Pᵉ part of 2³P at omega 2, basis steps on the 16 stored nodes and G(12)'s 36 (NOTES.md section 115); Y_Pe = k [p_Pe - c_Pe] with each record's own c_Pe; per Delta g (the gap's fall): K below 1e4, K on [1e4, 1e5], and W3c's tail estimator's change (hep_el1_tail: fit of k^1.5 Delta Y on the window's P2 nodes, integrated beyond 1e4) and the total's K; 'proxy' is the same fit on the 16 nodes. Estimates on finite bases.
+  check: Pe 2 r2x base G12 against the stored 16-node record of its basis: c_Pe differs by 0.0, Y_Pe by at most 0.0 on the 16 nodes
+  check: Pe 2 r2xa base G12 against the stored 16-node record of its basis: c_Pe differs by 0.0, Y_Pe by at most 0.0 on the 16 nodes
+  check: Pe 2 r2xa extra1 G12 against the stored 16-node record of its basis: c_Pe differs by 0.0, Y_Pe by at most 0.0 on the 16 nodes
+  r2x base -> r2xa base: Delta g 0.00014472; K below 1e4 G(12) 7.299e+5, trapezoid 7.237e+5; K on [1e4, 1e5] 1.707e+7 (23.4 x below); Delta Y/Delta g at 1e4 101.0, at 1e5 251.4, growth k^0.396
+    window (300, 10000):  EFGHI: tail 1.961e+7 total 2.034e+7, proxy tail 1.669e+7  EGHI: tail 5.123e+6 total 5.853e+6, proxy tail 4.821e+6  EFGH: tail 1.05e+7 total 1.123e+7, proxy tail 9.684e+6
+    window (700, 10000):  EFGHI: tail 2.624e+7 total 2.697e+7, proxy tail 2.907e+7  EGHI: tail 6.642e+6 total 7.372e+6, proxy tail 8.234e+6  EFGH: tail 1.346e+7 total 1.419e+7, proxy tail 1.61e+7
+    window (300, 8100):  EFGHI: tail 1.659e+7 total 1.732e+7, proxy tail 8.316e+6  EGHI: tail 4.194e+6 total 4.924e+6, proxy tail 2.119e+6  EFGH: tail 8.698e+6 total 9.427e+6, proxy tail 4.53e+6
+  r2xa base -> r2xa extra1: Delta g 5.0933e-5; K below 1e4 G(12) 4.084e+5, trapezoid 4.052e+5; K on [1e4, 1e5] 8.628e+6 (21.1 x below); Delta Y/Delta g at 1e4 54.83, at 1e5 122.5, growth k^0.349
+    window (300, 10000):  EFGHI: tail 1.03e+7 total 1.071e+7, proxy tail 8.818e+6  EGHI: tail 2.768e+6 total 3.177e+6, proxy tail 2.604e+6  EFGH: tail 5.621e+6 total 6.03e+6, proxy tail 5.194e+6
+    window (700, 10000):  EFGHI: tail 1.364e+7 total 1.404e+7, proxy tail 1.504e+7  EGHI: tail 3.56e+6 total 3.969e+6, proxy tail 4.381e+6  EFGH: tail 7.144e+6 total 7.552e+6, proxy tail 8.49e+6
+    window (300, 8100):  EFGHI: tail 8.768e+6 total 9.177e+6, proxy tail 4.589e+6  EGHI: tail 2.288e+6 total 2.696e+6, proxy tail 1.195e+6  EFGH: tail 4.703e+6 total 5.112e+6, proxy tail 2.541e+6
+  r2xa base -> r2xa set:5,3/5@2: Delta g 6.3076e-5; K below 1e4 G(12) 3.9e+5, trapezoid 3.869e+5; K on [1e4, 1e5] 8.183e+6 (21.0 x below); Delta Y/Delta g at 1e4 52.19, at 1e5 115.9, growth k^0.347
+    window (300, 10000):  EFGHI: tail 9.77e+6 total 1.016e+7, proxy tail 8.372e+6  EGHI: tail 2.634e+6 total 3.024e+6, proxy tail 2.478e+6  EFGH: tail 5.344e+6 total 5.734e+6, proxy tail 4.939e+6
+    window (700, 10000):  EFGHI: tail 1.292e+7 total 1.331e+7, proxy tail 1.425e+7  EGHI: tail 3.385e+6 total 3.775e+6, proxy tail 4.162e+6  EFGH: tail 6.785e+6 total 7.175e+6, proxy tail 8.059e+6
+    window (300, 8100):  EFGHI: tail 8.326e+6 total 8.716e+6, proxy tail 4.377e+6  EGHI: tail 2.179e+6 total 2.569e+6, proxy tail 1.142e+6  EFGH: tail 4.475e+6 total 4.865e+6, proxy tail 2.426e+6
+  r2xa extra1 -> r2xa extra1+set:5,3/5@2: Delta g 1.3185e-5; K below 1e4 G(12) 2.953e+5, trapezoid 2.928e+5; K on [1e4, 1e5] 5.977e+6 (20.2 x below); Delta Y/Delta g at 1e4 38.84, at 1e5 83.55, growth k^0.333
+    window (300, 10000):  EFGHI: tail 7.132e+6 total 7.427e+6, proxy tail 6.134e+6  EGHI: tail 1.955e+6 total 2.25e+6, proxy tail 1.838e+6  EFGH: tail 3.946e+6 total 4.241e+6, proxy tail 3.649e+6
+    window (700, 10000):  EFGHI: tail 9.365e+6 total 9.66e+6, proxy tail 1.03e+7  EGHI: tail 2.501e+6 total 2.796e+6, proxy tail 3.061e+6  EFGH: tail 4.985e+6 total 5.28e+6, proxy tail 5.897e+6
+    window (300, 8100):  EFGHI: tail 6.106e+6 total 6.401e+6, proxy tail 3.292e+6  EGHI: tail 1.626e+6 total 1.921e+6, proxy tail 8.664e+5  EFGH: tail 3.323e+6 total 3.618e+6, proxy tail 1.836e+6
+  r2xa set:5,3/5@2 -> r2xa extra1+set:5,3/5@2: Delta g 1.0419e-6; K below 1e4 G(12) 9.029e+4, trapezoid 9.027e+4; K on [1e4, 1e5] 2.029e+6 (22.5 x below); Delta Y/Delta g at 1e4 11.85, at 1e5 28.66, growth k^0.384
+    window (300, 10000):  EFGHI: tail 2.178e+6 total 2.268e+6, proxy tail 1.88e+6  EGHI: tail 5.994e+5 total 6.897e+5, proxy tail 5.635e+5  EFGH: tail 1.212e+6 total 1.302e+6, proxy tail 1.121e+6
+    window (700, 10000):  EFGHI: tail 2.841e+6 total 2.931e+6, proxy tail 3.107e+6  EGHI: tail 7.664e+5 total 8.567e+5, proxy tail 9.369e+5  EFGH: tail 1.528e+6 total 1.618e+6, proxy tail 1.803e+6
+    window (300, 8100):  EFGHI: tail 1.867e+6 total 1.957e+6, proxy tail 1.035e+6  EGHI: tail 4.994e+5 total 5.897e+5, proxy tail 2.664e+5  EFGH: tail 1.023e+6 total 1.114e+6, proxy tail 5.702e+5
+  r2x base -> r2x set:5,3/5@2: Delta g 0.00020744; K below 1e4 G(12) 6.274e+5, trapezoid 6.222e+5; K on [1e4, 1e5] 1.439e+7 (22.9 x below); Delta Y/Delta g at 1e4 86.3, at 1e5 210.6, growth k^0.387
+    window (300, 10000):  EFGHI: tail 1.664e+7 total 1.726e+7, proxy tail 1.418e+7  EGHI: tail 4.372e+6 total 4.999e+6, proxy tail 4.114e+6  EFGH: tail 8.94e+6 total 9.567e+6, proxy tail 8.251e+6
+    window (700, 10000):  EFGHI: tail 2.221e+7 total 2.284e+7, proxy tail 2.459e+7  EGHI: tail 5.658e+6 total 6.286e+6, proxy tail 7.004e+6  EFGH: tail 1.144e+7 total 1.207e+7, proxy tail 1.367e+7
+    window (300, 8100):  EFGHI: tail 1.409e+7 total 1.472e+7, proxy tail 7.128e+6  EGHI: tail 3.586e+6 total 4.213e+6, proxy tail 1.825e+6  EFGH: tail 7.423e+6 total 8.05e+6, proxy tail 3.896e+6
+
+== python helium/checks/w3c/he_2p_ver_pe_tail.py channels
+W3c run 99: one basis step in the ³Pᵉ and ³Dᵉ parts of P_ver at omega 2 (NOTES.md section 115); per Delta g of each channel; Y_L = k [p_L - c_L] with each record's own c_L. Estimates on finite bases.
+  Pe: 2 r2x -> Pe 2 r2x set:5,3/5@2 G12: Delta g 0.00020744; K below 1e4 trapezoid 6.222e+5; K on [1e4, 1e5] 1.439e+7 (23.1 x below); Delta Y/Delta g at 1e4 86.3, at 1e5 210.6, growth k^0.387
+    window (300, 10000):  EFGHI: proxy tail 1.418e+7  EGHI: proxy tail 4.114e+6  EFGH: proxy tail 8.251e+6
+    window (700, 10000):  EFGHI: proxy tail 2.459e+7  EGHI: proxy tail 7.004e+6  EFGH: proxy tail 1.367e+7
+    window (300, 8100):  EFGHI: proxy tail 7.128e+6  EGHI: proxy tail 1.825e+6  EFGH: proxy tail 3.896e+6
+  De: 2 r2x -> De 2 r2x set:5,3/5@2 G12: Delta g 0.00021392; K below 1e4 trapezoid 6.353e+5; K on [1e4, 1e5] 1.466e+7 (23.1 x below); Delta Y/Delta g at 1e4 88.17, at 1e5 214.3, growth k^0.386
+    window (300, 10000):  EFGHI: proxy tail 1.45e+7  EGHI: proxy tail 4.204e+6  EFGH: proxy tail 8.433e+6
+    window (700, 10000):  EFGHI: proxy tail 2.516e+7  EGHI: proxy tail 7.161e+6  EFGH: proxy tail 1.398e+7
+    window (300, 8100):  EFGHI: proxy tail 7.28e+6  EGHI: proxy tail 1.861e+6  EFGH: proxy tail 3.974e+6
+  Pe: 2 r2x -> 2 r2x extra1: Delta g 0.00017192; K below 1e4 trapezoid 6.142e+5; K on [1e4, 1e5] 1.425e+7 (23.2 x below); Delta Y/Delta g at 1e4 85.16, at 1e5 208.6, growth k^0.389
+    window (300, 10000):  EFGHI: proxy tail 1.397e+7  EGHI: proxy tail 4.059e+6  EFGH: proxy tail 8.139e+6
+    window (700, 10000):  EFGHI: proxy tail 2.423e+7  EGHI: proxy tail 6.906e+6  EFGH: proxy tail 1.347e+7
+    window (300, 8100):  EFGHI: proxy tail 7.036e+6  EGHI: proxy tail 1.804e+6  EFGH: proxy tail 3.852e+6
+  De: 2 r2x -> 2 r2x extra1: Delta g 0.00019271; K below 1e4 trapezoid 5.84e+5; K on [1e4, 1e5] 1.357e+7 (23.2 x below); Delta Y/Delta g at 1e4 81.14, at 1e5 198.7, growth k^0.389
+    window (300, 10000):  EFGHI: proxy tail 1.333e+7  EGHI: proxy tail 3.869e+6  EFGH: proxy tail 7.76e+6
+    window (700, 10000):  EFGHI: proxy tail 2.313e+7  EGHI: proxy tail 6.587e+6  EFGH: proxy tail 1.286e+7
+    window (300, 8100):  EFGHI: proxy tail 6.703e+6  EGHI: proxy tail 1.716e+6  EFGH: proxy tail 3.664e+6
+
+== he_2p_ver_pe_v.exact_c(2) (c_L on Phi at omega 2; the sum rule's check)
+omega 2 exact: {'S': '0.2224478009013074303853', 'Pe': '0.7012662195973668872761', 'De': '1.146161821399981748047'} check -1.2e-48
+
+== python helium/checks/w3c/he_2p_ver_pe_tail.py projde LADDER OMEGA VARIANT ... (several calls; seconds beside other jobs)
+  ³Dᵉ 2 r2x base: 345 functions, c_De 1.145924519778597342218 (33 s)
+  ³Dᵉ 2 r2x extra1: 379 functions, c_De 1.146117230638731452933 (31 s)
+  ³Dᵉ 2 r2xa base: 417 functions, c_De 1.146073421679204028465 (40 s)
+  ³Dᵉ 2 r2xa extra1: 451 functions, c_De 1.146140568757689824325 (39 s)
+  ³Dᵉ 2 r2xa set:5,3/5@2: 437 functions, c_De 1.146142686302140070137 (37 s)
+  ³Dᵉ 2 r2xa extra1+set:5,3/5@2: 471 functions, c_De 1.146158237665550478201 (42 s)
+  ³Dᵉ 4 r2x base: 1054 functions, c_De 1.145292016582785457022 (147 s)
+  ³Dᵉ 4 r2x extra1: 1126 functions, c_De 1.145294195665721403045 (144 s)
+  ³Dᵉ 4 r2xa base: 1270 functions, c_De 1.145294599514187025055 (194 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4: 1340 functions, c_De 1.145294680813813058693 (173 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:5,2@4: 1410 functions, c_De 1.145294692758484854035 (105 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:2,5@4: 1410 functions, c_De 1.145294685180456229562 (96 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:5,2@4+set:5,5@4: 1458 functions, c_De 1.145294696805458849661 (95 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:5,2@4+set:5/2,2@4: 1480 functions, c_De 1.145294699502115647793 (103 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4: 1480 functions, c_De 1.145294699918371007806 (166 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4+set:5/2,2@4: 1550 functions, c_De 1.145294700089343316233 (179 s)
+  ³Dᵉ 4 r2xa set:5,3/5@4+set:5/4,2@4: 1410 functions, c_De 1.145294698557001243246 (162 s)
+
+== python helium/checks/w3c/he_2p_ver_pe_v.py proj r2xa 4 VARIANT ... (several calls; the gap is to c_Pe(Phi) = 0.7014423473224726057531)
+  set:5,3/5@4: 476 functions, c_Pe 0.70144234532320662121, gap 1.9993e-9
+  set:5,3/5@5: 497 functions, c_Pe 0.70144234588880998163, gap 1.4337e-9
+  set:5,3/5@4+set:5/2,3/5@4: 511 functions, c_Pe 0.70144234605771065086, gap 1.2648e-9
+  set:5,3/5@4+set:5,2@4: 511 functions, c_Pe 0.70144234679154478984, gap 5.3093e-10
+  set:5,3/5@4+set:5,2@4+set:5/2,2@4: 546 functions, c_Pe 0.70144234713692160684, gap 1.8555e-10
+  set:5,3/5@4+set:5,2@4+set:5/4,2@4: 546 functions, c_Pe 0.70144234714608952286, gap 1.7638e-10
+  (a call with set:5,3/5@4+set:10,3/5@4 stopped at pe_basis's guard: the set (10, 3/5) repeats chan_for's steep pairs at kappa 10)
+
+== builds (OMP_NUM_THREADS=1 ... build LADDER 2 1 VARIANT; build_de r2x 2 2 set:5,3/5@2): records in he_2p_ver_pe_tail_rows.json
+{'omega': 2, 'ladder': 'r2x', 'sizes': {'Pe': 121}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 352, 'all': 365}, 'c_L': {'Pe': '0.70105597347170956789'}, 'a_L': {'Pe': '-9.0716454754643970182e-5'}, 'seconds': 372, 'variant': 'base', 'chan': 'Pe', 'grid': 'KS+G12'}
+{'omega': 2, 'ladder': 'r2xa', 'sizes': {'Pe': 145}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 492, 'all': 504}, 'c_L': {'Pe': '0.70120069820760012775'}, 'a_L': {'Pe': '-7.2407378175804298086e-5'}, 'seconds': 514, 'variant': 'base', 'chan': 'Pe', 'grid': 'KS+G12'}
+{'omega': 2, 'ladder': 'r2xa', 'sizes': {'Pe': 161}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 589, 'all': 602}, 'extra': 1, 'c_L': {'Pe': '0.70125163170681306102'}, 'a_L': {'Pe': '-4.8831980933232306780e-5'}, 'seconds': 614, 'variant': 'extra1', 'chan': 'Pe', 'grid': 'KS+G12'}
+{'omega': 2, 'ladder': 'r2xa', 'sizes': {'Pe': 155}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 542, 'all': 553}, 'c_L': {'Pe': '0.70126377454782383892'}, 'a_L': {'Pe': '-1.8488760580487945768e-5'}, 'seconds': 565, 'variant': 'set:5,3/5@2', 'chan': 'Pe', 'grid': 'KS+G12'}
+{'omega': 2, 'ladder': 'r2xa', 'sizes': {'Pe': 171}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 334, 'all': 347}, 'extra': 1, 'c_L': {'Pe': '0.70126481643937255270'}, 'a_L': {'Pe': '-2.0466545148684854638e-5'}, 'seconds': 353, 'variant': 'extra1+set:5,3/5@2', 'chan': 'Pe', 'grid': 'KS+G12'}
+{'omega': 2, 'ladder': 'r2x', 'sizes': {'Pe': 131}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'Pe': 194, 'all': 202}, 'c_L': {'Pe': '0.70126340921668666710'}, 'a_L': {'Pe': '-1.7811472838146246958e-5'}, 'seconds': 205, 'variant': 'set:5,3/5@2', 'chan': 'Pe', 'grid': 'KS+G12'}
+{'omega': 2, 'ladder': 'r2x', 'sizes': {'De': 365}, 'E': '-2.1330972519070889875', '<H_B>': '-1.969856258337317', '<P^2>': '4.139751683797312', 'seconds build': {'De': 442, 'all': 450}, 'c_L': {'De': '1.1461384415027126962'}, 'a_L': {'De': '5.0285496094911656506e-5'}, 'seconds': 487, 'variant': 'set:5,3/5@2', 'chan': 'De', 'grid': 'KS+G12'}

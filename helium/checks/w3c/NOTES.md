@@ -3601,6 +3601,50 @@ the lead's numbers. Lesson, the ninth time for this slip (runs 12, 40, 43, 46, 5
 that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and nothing else may read that
 file. Run 86's journal entry asked the owner to put that line into the prompt of W3c's runs; run 98's repeats it.
 
+### Run 99 (2026-12-27, start 02:38 UTC): the slip of runs 5 to 98; nothing of the lead's seen
+
+Run 99 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 98 (an unfiltered `git log`). It printed
+   only W3c's own record: run 97's and 98's commits and log lines (the session's start-up context listed the same five)
+   and the repository's top-level names.
+2. `grep -n "^## " JOURNAL.md | tail -30`, the journal's last 30 headings (W3c's runs 70 to 98 only), as the blind rule
+   allows, then the journal's lines 5 835 to 5 960 (W3c's run 95 to 98 entries only).
+3. The first 100 names in this folder, this file's line count and `print_entry.py` in full.
+
+Then `print_entry.py W3c`: its byte count and the tool's 2 KB preview of its first 30 000 characters (the tool saved the
+rest to a file outside the repository, which was not opened), then into a file in `/tmp`: each line's number, length and
+first 120 characters, lines 5 to 7 in full, the notes line's first 6 000 and last 7 000 characters and the status line's
+first 14 000; from there on the rule was kept. Also `print_entry.py W3c2` and `W3c3` (W3c's own sub-tasks, cut at 3 000
+characters a line).
+Also seen, all allowed: this file's first 60 and last 60 `## ` headings, lines 1 to 40 (cut at 2 500 characters a line),
+its `### Run` headings, runs 97's and 98's records here (lines 3 497 to 3 604) and sections 113 and 114 in full (cut at
+3 000 characters a line); W3c's own code (`he_2p_ver_pe_v.py` lines 1 to 250 and 306 to 394; `he_2p_ver_pe.py`'s
+`rows_one`, `install`, `store_merged` and its `drows` branch; `he_2p_ver_lnk.KS`; `hep_el1_tail.py` lines 1 to 80 and
+146 to 200 and its `def` lines; `hyd_ver_gap.py` lines 1 to 60, its `def` lines, `i1`, `i1_trap`, `p2_nodes` and
+`tail_table`; `he_kgrid.py` lines 1 to 60 and `nodes`; `he_el2.weights` and `fit_tail`; `he_el2_rows`' `NODE_DPS` and
+`N_GRID`; `he_2p_verk.channel_data`; `he_2p_channels.py`'s `def` lines, `channel_basis`, `channel_matrices` and the start
+of `source_matrix`; `he_2p_ver_c2._diff` and the start of its `step`); W3c's stored data (the keys, sizes, timings and
+c_L of the records of `he_2p_ver_pe_v_rows.json` and `he_2p_ver_lnk_rows.json`); `tests/test_w3c_hyd_ver_gap.py` lines
+1 to 40, `tests/test_w3c_2p_ver_pe_v.py`'s small-build test and a `grep` of it, and `tests/conftest.py`'s W3c lines (a
+`grep`); `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `uptime`, `pgrep` and `date`; and this run's own outputs
+in `/tmp` and this folder. The fast tests ran from a copy of the repository in `/tmp` (without `.git`, taken before any
+change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34, the shards' word
+counts and counts of `test_w3_`, and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes
+no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+At the end: W3c's and W3c3's entries edited by a script that changes only those entries' lines and prints their line
+numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## ` heading
+before the new entry (W3c's own), `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with
+`GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull --rebase`
+and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+
+**Decision for run 99.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87
+to 97: nothing of the lead's was seen. So it tested run 98's tail finding in helium (section 115). Its transcript holds
+no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -13025,3 +13069,150 @@ finite basis, measured against a reference that is near-exact on the grid (L240;
   root, which is not 3p's; both were fixed before any result was written down (3p's Rayleigh quotient and residual
   now). The first test draft set mpmath's precision globally; it is scoped now.
 - Cost: the 38 row sets (76 k each) in about 90 s on four workers, the checks 4 s, the tail table 10 s, the tests 2.4 s.
+
+## 115. Run 99: run 98's tail finding tested in helium: P_ver's ³Pᵉ part of 2³P at ω 2 on rule HE-E1's k grid, the stored ω 4 steps above 10⁴, and the ³Dᵉ source gap (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: the new `he_2p_ver_pe_tail.py`: `build` (P_ver's ³Pᵉ part on he_2p_ver_pe_v's variants at the 16 stored nodes and
+the 36 of G(12), he_el2.weights' strings; records in the new `he_2p_ver_pe_tail_rows.json` under "Pe OMEGA LADDER VARIANT
+G12"); the readers `steps`, `model`, `stored` and `shape`; `projde` (c_De, the ³Dᵉ source's projection on chan_for's ³Dᵉ
+basis plus sets, from S and b alone, he_2p_ver_pe_v.proj's route); `build_de` (P_ver's ³Dᵉ part on such a basis by
+`OnlyDe`, as OnlyPe does for ³Pᵉ; records "De OMEGA LADDER VARIANT G12"; for the DGX Spark). Output
+`he_2p_ver_pe_tail_output.txt`. Test `tests/test_w3c_2p_ver_pe_tail.py` (6 tests; the small ³Dᵉ build is `slow`).
+Nothing imports the file but its test, so it is not in rule HE2P-E3's import closure; no existing file changed. Every
+number is an estimate on finite bases; nothing is compared with the lead's or a published value.
+
+- **Why.** Run 98 (section 114) found in the model He⁺(1s) that the missing bottom piece of P_ver's ³Pᵉ source moves the
+  rows on [10⁴, 10⁵] about 25 times more than below 10⁴, and moves rule HE-E1's fitted tail 7 to 38 times more than the
+  part below 10⁴, so that gap × K below 10⁴ understates its effect. It left the helium test to a blind run. Run 97 left
+  the ³Dᵉ gap open.
+- **Checks.** The G(12) builds of r2x, r2xa and r2xa extra1 at ω 2 equal the stored 16-node records exactly (c_Pe and
+  every Y_Pe on the 16 nodes: the approximate solves are deterministic). `model` at the 52 nodes gives run 98's tail
+  table to the printed digits (r2xa → r2xa +5@5: EFGHI tail 3.808 × 10⁷ Δg, total 3.947 × 10⁷ Δg). `projde` gives the
+  stored c_De of "2 r2x" and "2 r2x extra1" (he_2p_ver_lnk_rows.json) to all 20 stored digits, and in the small ³Dᵉ
+  build at ω 1 (the `slow` test) `build_de`'s c_De equals `projde`'s to 10⁻¹⁸ and its plain variant equals
+  he_2p_ver_pe.rows_one's ³Dᵉ rows exactly. `step_table` gives a known tail (exact EGHI rows) to 10⁻¹⁸.
+- **The stored ω 4 records above 10⁴** (`stored`; 16 nodes; per Δg, the gap's fall; integrals by the trapezoid):
+
+  | step of P_ver's ³Pᵉ part | Δg | K below 10⁴ | K on [10⁴, 10⁵] | ratio | ΔY's growth, 10⁴ to 10⁵ |
+  |---|---|---|---|---|---|
+  | r2x → r2xa | 2.617 × 10⁻⁶ | 1.246 × 10⁶ | 3.03 × 10⁷ | 24.3 | k^0.410 |
+  | r2x → halfx | 2.642 × 10⁻⁶ | 1.245 × 10⁶ | 3.03 × 10⁷ | 24.3 | k^0.409 |
+  | r2x → r2x extra1 | 2.202 × 10⁻⁶ | 1.213 × 10⁶ | 2.95 × 10⁷ | 24.3 | k^0.410 |
+  | r2xa → r2xq | 8.33 × 10⁻⁸ | 1.266 × 10⁶ | 3.15 × 10⁷ | 24.9 | k^0.416 |
+  | r2xa → r2xa extra1 | 7.54 × 10⁻⁸ | 1.216 × 10⁶ | 3.00 × 10⁷ | 24.7 | k^0.413 |
+  | r2xa → top:3/5,2 | 7.30 × 10⁻⁸ | 1.234 × 10⁶ | 3.06 × 10⁷ | 24.8 | k^0.414 |
+  | r2xa → set:5,3/5@4 | 8.70 × 10⁻⁸ | 1.226 × 10⁶ | 3.05 × 10⁷ | 24.9 | k^0.415 |
+  | r2xa extra1 → extra1+set:5,3/5@4 | 1.297 × 10⁻⁸ | 1.230 × 10⁶ | 3.07 × 10⁷ | 25.0 | k^0.417 |
+  | r2xa → r2xlo | 2.32 × 10⁻⁸ | 1.112 × 10⁶ | 2.24 × 10⁷ | 20.2 | k^0.322 |
+  | set:5,3/5@4 → extra1+set:5,3/5@4 | 1.33 × 10⁻⁹ | 0.68 × 10⁶ | 0.69 × 10⁷ | 10.1 | k^0.054 |
+  | r2xa → r2xxa (top step) | 1.24 × 10⁻¹¹ | 0.35 × 10⁶ | −1.49 × 10⁸ | −425 | ΔY < 0 above 10⁴, growing as k^1.43 |
+  | r2x → r2xx (top step) | 3.78 × 10⁻¹⁰ | 8.0 × 10⁶ | −5.2 × 10⁷ | −6.5 | ΔY changes sign between 10⁴ and 10⁵ |
+
+  Every bottom-kind step has the model's ratio (24.1 to 24.7 there) and growth (k^0.409 to 0.417 there). What the set
+  leaves (set → extra1+set) grows far more slowly (k^0.05), and the top steps carry the top kind's sign and fast growth,
+  as run 98 described for the model.
+- **Shape** (`shape`): per node from k = 100 to 10⁵, helium's ΔY/Δg over the model's bottom piece's (r2xa → r2xa +5@5)
+  is 0.86 to 0.99 for all seven bottom steps tested (0.87 to 0.92 from k = 500 on; r2x → r2xa drifts from 0.99 at 100
+  to 0.88 at 10⁵, the others are flat to ±3 %), and the ratio of K below 10⁴ is 0.88 to 0.92. Below k = 100 the ratio
+  scatters, where both ΔY are small and change sign. So helium's bottom piece is the model's, scaled by about 0.89, on
+  every node a tail estimator uses.
+- **Through W3c's tail estimator in helium** (`steps 2`; at ω 2, where one ³Pᵉ build takes 6 to 10 minutes here; rule
+  HE-E1's estimator: hep_el1_tail.fit and t_beyond, y = k^1.5 R fitted on G(12)'s P2 nodes in the window and integrated
+  beyond 10⁴; per Δg; "total" = the part below 10⁴ by G(12) plus the fitted tail; in brackets, total over below):
+
+  | step (ω 2) | Δg | K below 10⁴ | total on (300, 10⁴): EFGHI, EGHI, EFGH | EFGHI on (700, 10⁴) | EFGHI on (300, 8 100) |
+  |---|---|---|---|---|---|
+  | r2x → r2xa | 1.447 × 10⁻⁴ | 7.30 × 10⁵ | 2.03 × 10⁷ (27.9), 5.85 × 10⁶ (8.0), 1.12 × 10⁷ (15.4) | 2.70 × 10⁷ (36.9) | 1.73 × 10⁷ (23.7) |
+  | r2xa → r2xa extra1 | 5.09 × 10⁻⁵ | 4.08 × 10⁵ | 1.07 × 10⁷ (26.2), 3.18 × 10⁶ (7.8), 6.03 × 10⁶ (14.8) | 1.40 × 10⁷ (34.4) | 9.18 × 10⁶ (22.5) |
+  | r2xa → r2xa set:5,3/5@2 | 6.31 × 10⁻⁵ | 3.90 × 10⁵ | 1.02 × 10⁷ (26.1), 3.02 × 10⁶ (7.8), 5.73 × 10⁶ (14.7) | 1.33 × 10⁷ (34.1) | 8.72 × 10⁶ (22.3) |
+  | r2xa extra1 → extra1+set:5,3/5@2 | 1.32 × 10⁻⁵ | 2.95 × 10⁵ | 7.43 × 10⁶ (25.2), 2.25 × 10⁶ (7.6), 4.24 × 10⁶ (14.4) | 9.66 × 10⁶ (32.7) | 6.40 × 10⁶ (21.7) |
+  | set:5,3/5@2 → extra1+set:5,3/5@2 | 1.04 × 10⁻⁶ | 0.90 × 10⁵ | 2.27 × 10⁶ (25.1), 6.90 × 10⁵ (7.6), 1.30 × 10⁶ (14.4) | 2.93 × 10⁶ (32.5) | 1.96 × 10⁶ (21.7) |
+
+  The model's r2x → r2xa through the same estimator is 28.0, 8.07 and 15.5 times its part below 10⁴ on (300, 10⁴),
+  37.3 on (700, 10⁴) and 23.8 on (300, 8 100); helium's r2x → r2xa at ω 2 gives 0.994 of each, and every other step is
+  within 13 %. At ω 2 the K's below 10⁴ are smaller than at ω 4 (0.9 to 7.3 × 10⁵: there the gap also holds pieces that
+  move P_ver little), but the amplification is the model's.
+- **The 16-node proxy** (the same fit on the stored nodes in the window, all that the ω 4 records allow) gives 0.851,
+  0.941 and 0.922 of the G(12) estimator's tail (EFGHI, EGHI, EFGH) on (300, 10⁴), alike in the model and in helium at
+  ω 2 (r2x → r2xa), 1.11 to 1.24 of it on (700, 10⁴), and about 0.5 on (300, 8 100), where the 16 nodes stop at 5 000.
+  With helium's ω 4 proxy tails, or the model's G(12) totals times 0.89, helium's bottom piece at ω 4 moves rule
+  HE-E1's estimator by K_total ≈ 3.5 × 10⁷ (EFGHI), 1.0 × 10⁷ (EGHI) and 1.9 × 10⁷ (EFGH) per Δg on (300, 10⁴), and
+  0.85 to 4.7 × 10⁷ over the three windows.
+- **The ³Dᵉ source gap** (`projde`, 1.5 to 3 minutes per ω 4 basis here; c_De(Φ) by he_2p_ver_pe_v.exact_c:
+  1.145 294 700 290 600 140 at ω 4 and 1.146 161 821 399 981 748 at ω 2, where c_Pe(Φ) = 0.701 266 219 597 366 887 and
+  the sum rule holds to 1.2 × 10⁻⁴⁸):
+
+  | basis | ³Dᵉ functions | ³Dᵉ gap | ³Pᵉ gap |
+  |---|---|---|---|
+  | ω 4 r2x | 1 054 | 2.684 × 10⁻⁶ | 2.706 × 10⁻⁶ |
+  | ω 4 r2x extra1 | 1 126 | 5.046 × 10⁻⁷ | 5.04 × 10⁻⁷ |
+  | ω 4 r2xa | 1 270 | 1.008 × 10⁻⁷ | 8.90 × 10⁻⁸ |
+  | ω 4 r2xa set:5,3/5@4 | 1 340 | 1.948 × 10⁻⁸ | 2.00 × 10⁻⁹ |
+  | ω 4 r2xa set:5,3/5@4 + set:5,2@4 | 1 410 | 7.53 × 10⁻⁹ | 5.31 × 10⁻¹⁰ |
+  | ω 4 r2xa set:5,3/5@4 + set:2,5@4 | 1 410 | 1.511 × 10⁻⁸ | |
+  | ω 4 r2xa set:5,3/5@4 + set:5,2@4 + set:5,5@4 | 1 458 | 3.49 × 10⁻⁹ | |
+  | ω 4 r2xa set:5,3/5@4 + set:5,2@4 + set:5/2,2@4 | 1 480 | 7.89 × 10⁻¹⁰ | 1.86 × 10⁻¹⁰ |
+  | ω 4 r2xa set:5,3/5@4 + set:5,2@4 + set:5/4,2@4 | 1 480 | 3.72 × 10⁻¹⁰ | 1.76 × 10⁻¹⁰ |
+  | ω 4 r2xa set:5,3/5@4 + set:5/4,2@4 | 1 410 | 1.734 × 10⁻⁹ | |
+  | ω 4 r2xa set:5,3/5@4 + set:5,2@4 + set:5/4,2@4 + set:5/2,2@4 | 1 550 | 2.01 × 10⁻¹⁰ | |
+  | ω 4 r2xa set:5,3/5@5 (³Pᵉ 497 functions) | | | 1.434 × 10⁻⁹ |
+  | ω 4 r2xa set:5,3/5@4 + set:5/2,3/5@4 (³Pᵉ 511) | | | 1.265 × 10⁻⁹ |
+  | ω 2 r2x; r2x extra1 | 345; 379 | 2.373 × 10⁻⁴; 4.459 × 10⁻⁵ | 2.103 × 10⁻⁴; 3.83 × 10⁻⁵ |
+  | ω 2 r2xa; extra1; set:5,3/5@2; extra1+set:5,3/5@2 | 417; 451; 437; 471 | 8.84, 2.125, 1.914, 0.358 × 10⁻⁵ | 6.55, 1.459, 0.2445, 0.1403 × 10⁻⁵ |
+
+  ³Dᵉ misses about what ³Pᵉ misses on r2x and r2x extra1: the same piece, the 1s electron's p wave, here coupled to
+  L = 2 with the 2p electron. Its one stored step with rows, at ω 2 (2 r2x → 2 r2x extra1, the ³Dᵉ rows of
+  he_2p_ver_lnk_rows.json), has ³Pᵉ's K and shape: K below 10⁴ 5.84 × 10⁵ (³Pᵉ 6.14 × 10⁵), ΔY/Δg 81 and 199 at 10⁴ and
+  10⁵ (³Pᵉ 85 and 209), growth k^0.389 in both, proxy tails within 5 %. But the set at exponent 5 fills only 81 % of
+  ³Dᵉ's gap on r2xa (³Pᵉ 97.8 %): ³Dᵉ has a second piece, which the sets (5, 2) and then (5/2, 2) fill (to 7.9 × 10⁻¹⁰,
+  about ³Pᵉ's two-set level) and better (5/4, 2) (to 3.7 × 10⁻¹⁰; all four sets 2.0 × 10⁻¹⁰), while (2, 5) and (5, 5)
+  fill it about half as well. So the second piece wants exponents 5/4 to 5 on one electron with the other at 2. A guess,
+  not tested: it is the 2p electron's own d wave (∂ᵢ x_j of a p orbital has a part r¹ Y₂ near its nucleus, which
+  functions r² Y₂ times powers ≥ 0 reach only through steeper exponents), absent from ³Pᵉ, where a p electron's
+  gradient cannot couple to L = 1 with an s electron. In ³Pᵉ the sets beyond (5, 3/5) gain less: (5, 2) leaves
+  5.3 × 10⁻¹⁰, a third set 1.8 × 10⁻¹⁰, and the degree-5 step or the set (5/2, 3/5) only about a third of what (5, 3/5)
+  leaves.
+  One ³Dᵉ build at ω 2 (`build_de r2x 2 2 set:5,3/5@2`, 365 functions, 487 s with two workers) puts one step through
+  both channels (`channels`): 2 r2x → r2x set:5,3/5@2 has K below 10⁴ 6.35 × 10⁵ per Δg in ³Dᵉ and 6.22 × 10⁵ in ³Pᵉ
+  (Δg 2.14 and 2.07 × 10⁻⁴), the same ratio of [10⁴, 10⁵] to below 10⁴ (23.1 in both), ΔY/Δg 88 and 86 at 10⁴ and 214
+  and 211 at 10⁵, growth k^0.386 and 0.387, and proxy tails within 2.3 %. So ³Dᵉ's bottom piece has ³Pᵉ's K and shape,
+  now on a ³Dᵉ build as well as on the stored extra step.
+- **What it shows.**
+  1. **Run 98's tail finding holds in helium.** The bottom piece's rows above 10⁴, and its effect through rule HE-E1's
+     tail estimator, are the model's: scaled by about 0.89 at ω 4, and within 1 % in the ratio to the part below 10⁴
+     at ω 2. So gap × K below 10⁴ understates the piece's effect on E_L1 by the estimator's amplification A, 6.8 to
+     37.6 for rule HE-E1's three forms on its three windows (the model's), and the model gives A for any estimator in
+     seconds.
+  2. **The stored 16-node records suffice for a rough K_total**: their proxy is within 6 % to 25 % of the G(12)
+     estimator for windows that end at 10⁴.
+  3. **³Dᵉ needs the same attention as ³Pᵉ, and more sets.** Its gap on r2xa (1.0 × 10⁻⁷) is ³Pᵉ's, with ³Pᵉ's K at
+     ω 2, so P_ver's ³Dᵉ part on r2xa misses about 0.12 in I1 below 10⁴ and about 1 to 4.5 with the fitted tail
+     (estimates: K below 10⁴ 1.2 × 10⁶ taken from ³Pᵉ, A 8 to 37). The plain ladders of task W3c3 (r2x, r2xa, r2xlo,
+     halfx) fill this piece only slowly, as the density steps did in ³Pᵉ.
+- **What it means (proposals for rule HE2P-E1; a later blind run decides).**
+  1. P_ver's ³Pᵉ and ³Dᵉ basis terms: gap × A × K_below, with K_below ≤ 1.6 × 10⁶ (run 98) and A the amplification of
+     the rule's own estimator for the bottom piece, computed on the model at the rule's nodes (rule HE-E1's estimator:
+     A = 6.8 to 37.6); helium is 0.89 of the model on every node the fit uses, so the model's A covers it. For what is
+     left after the sets the shape differs (k^0.05 at ω 4), and A × K_below of the bottom kind is then an upper estimate
+     only.
+  2. ³Pᵉ basis: chan_for's plus the sets (5, 3/5), (5, 2) and (5/4, 2) to degree ω (546 functions; gap 1.8 × 10⁻¹⁰
+     at ω 4 on r2xa, so gap × A × K_below ≤ 0.011 with A = 37.6 and K_below = 1.6 × 10⁶); a build is about an hour
+     here.
+  3. ³Dᵉ basis: chan_for's plus the four sets (5, 3/5), (5, 2), (5/4, 2) and (5/2, 2) to degree ω (1 550 functions;
+     gap 2.0 × 10⁻¹⁰ at ω 4 on r2xa, so at most about 0.012 by the same product). Task W3c3 (DGX Spark) now builds that
+     basis first (`build_de`), and r2x and r2xa plain as before, whose step gives ³Dᵉ's own K.
+  4. Put the rule's rows on its own grid: a build's cost is H_B's elements, so 52 nodes cost little more than 16.
+- Not covered: a ³Pᵉ build on the two-set basis and a ³Dᵉ build on any set basis at ω 4 (the latter is W3c3's); ³Dᵉ's
+  K below 10⁴ at ω 4 and for its second piece; what ³Dᵉ's second piece is; the ³S channel's tail (its K is not one
+  number, section 113); P_pwf's parts; ω 5 and 6.
+- My slips: the order slip of section 0 (an unfiltered `git log` before the helper script). My first list of ³Pᵉ
+  probes included set:10,3/5@4, which repeats chan_for's steep pairs at κ = 10; pe_basis's guard stopped it, and a
+  relaunch by mistake repeated a finished variant before reaching the same guard, so I stopped that one job and ran the
+  new variant alone. My first test draft counted 12 nodes from k = 100 (there are 13), asked mpmath's quadrature for
+  10⁻²⁵ (it gives 4 × 10⁻²²) and took G(12) as exact for polynomials in k (it is Gauss-Legendre in ln k: 6.9 × 10⁻⁹ on
+  k); its first runs caught all three.
+- Cost (OMP_NUM_THREADS=1, beside the fast tests and up to six other jobs on four cores): the ω 2 ³Pᵉ builds at 52
+  nodes 205 to 614 s each with one worker, most of it H_B's elements; the ω 2 ³Dᵉ build 487 s with two workers;
+  `projde` 31 to 42 s per ω 2 basis and 95 to 194 s per ω 4 basis (1 054 to 1 550 functions); `proj` one to two
+  minutes per ³Pᵉ basis; `model` about two minutes (L240 at 52 nodes); the other readers seconds; at most about 5 GB of
+  memory in use when looked at.

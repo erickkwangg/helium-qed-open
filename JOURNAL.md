@@ -5928,3 +5928,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_hyd_ver_gap.py` now has 7 tests (2.4 s) and passes. No code file outside `hyd_ver_gap.py` changed.
 - Next: as in the first entry of run 98.
 - Status: in progress
+
+## 2026-12-27 03:16 UTC — W3c Blind check of W3 (run 99)
+- Did: Run 99 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2271634), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script, as in many earlier runs. It showed only W3c's own commits. I read the journal's headings and W3c's own entries only, and the task list only through `print_entry.py`. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Checked run 98's warning in helium.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_ver part for 2³P has channels (³Pᵉ, ³Dᵉ) whose bases miss one piece of their "source", measured by a "gap". Run 98 found, on a one-electron model, that the piece matters far more once the integral's fitted tail above k = 10⁴ is counted: 7 to 38 times more than below 10⁴.
+  - New code builds P_ver's ³Pᵉ part on the k grid of W3c's own tail rule at the small size ω 2 (6 to 10 minutes per build), reads the stored ω 4 builds above 10⁴, and measures the ³Dᵉ gap (minutes per basis, no full build).
+- Found:
+  - **The model was right about helium.** At ω 4 every stored basis step that fills the piece moves the integrand on 10⁴ to 10⁵ 24 to 25 times more than below 10⁴ (model: 24 to 25). Its change has the model's shape at every k from 100 to 10⁵, scaled by about 0.89.
+  - **Through the tail rule.** At ω 2 the fitted tail multiplies the piece's effect by 8 to 37, by fit form and window; the model gives the same factors to 1 %. So the piece moves the E_L1 integral by its gap times 1 to 5 × 10⁷, not 1.2 × 10⁶.
+  - **³Dᵉ misses the same piece.** Its gap on the same bases equals ³Pᵉ's (1.0 × 10⁻⁷ on the basis r2xa), and a ³Dᵉ build at ω 2 shows ³Pᵉ's sensitivity to 2 %. So the ³Dᵉ part on r2xa is off by about 0.12 below 10⁴ and 1 to 4.5 with the tail (an estimate). For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **Added functions fix it.** Three small sets of functions (at exponents 5 and 5/4 on one electron) cut ³Pᵉ's gap to 1.8 × 10⁻¹⁰. ³Dᵉ needs a fourth set; then its gap is 2.0 × 10⁻¹⁰. That leaves at most about 0.01 each with the tail (an estimate).
+  - **What it means (a proposal).** Rule HE2P-E1 should count each channel's basis term as gap × K × A, with A its own tail rule's factor taken from the model, and use these set bases.
+  - **I changed task W3c3** (a DGX Spark job not yet run). Its first job now builds ³Dᵉ on r2xa with the four sets; the plain r2x and r2xa jobs stay, and r2xlo may be dropped if time is short. The old plan was not wrong, but the new job gives a far better ³Dᵉ part.
+  - Tests: the fast set passed (1 665 passed, 6 skipped, in two shards of 16 and 21 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_ver_pe_tail.py` (7 tests, 11 s; the small ³Dᵉ build is marked `slow`) passes in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. One of my gap probes repeated functions already in the basis; a guard in the code stopped it, and I stopped my own second copy of that job. My first test draft had a wrong node count and two tolerances that were too tight; its first runs caught them.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P, in a blind run: P_ver's ³Pᵉ part at ω 4 on the three-set basis and on the two-set basis (about an hour each here); W3c3's rows from the DGX Spark; the factor A for rule HE2P-E1's own tail rule, from the model; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86 and 98:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
