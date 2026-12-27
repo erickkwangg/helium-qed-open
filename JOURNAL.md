@@ -6717,3 +6717,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Do not read the transcript of this run (W3c run 122): it holds the start of W3's status line.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-27 23:35 UTC — W3c Blind check of W3 (run 122, after the first push)
+- Did: Still run 122, still not blind, still one electron only. I added one option to the new check. A helium state's inner electron is a little denser or thinner at the nucleus than He⁺'s. If the fit's bias grows with that density, it should be scaled before it is subtracted; run 32 subtracted it unscaled. The option `scale=λ` scales it, λ being the ratio of the two densities. I tested it on scaled one-electron rows, after writing down what I expected.
+- Found:
+  - **It can matter on the short windows.** A 1 % change of λ moves the check's result by up to 0.025 on the window that starts at k = 100, and by 0.000 6 on the window from 1 000 to 10⁵. The 2³S check reached ±0.05, and λ differs from 1 by a few per cent.
+  - The option is exact on scaled one-electron rows (to 10⁻²³). Both predictions were right.
+  - Tests: `tests/test_w3c_el1p_formula.py` now has 9 tests and passes (about 5 s).
+  - No new claim.
+- Next: a blind run first tests the scaling on run 32's 2³S rows (do the windows agree better with it?), then uses whichever holds for 2³P. Otherwise as in this run's first entry.
+- Status: in progress

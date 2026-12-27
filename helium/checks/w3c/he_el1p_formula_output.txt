@@ -83,3 +83,6 @@ check 3: the model 1s 2p(1)'s bias minus (1s's + 2p(1)'s), largest over forms an
 2p at Z_out = 2: largest |bias| 0.0546 over all forms and windows; 0.0115 over the forms with G/k; on the X panel's windows 0.0546
 check 4: fake records (he_el1p_sum.fake_records at the X panel's nodes), form (B): D_fit - D1_exact largest 1.0e-6 over 42 fits, 6.4e-9 over the 12 with G/k
 check 4: fake records (he_el1p_sum.fake_records at the X panel's nodes), form (A): D_fit - D1_exact largest 1.0e-6 over 42 fits, 6.4e-9 over the 12 with G/k
+
+scaled subtraction: 1 % of lambda moves the residual by 0.01 x 1s's bias; on the offset form D + a k + (E + F ln k)/sqrt(k) + G/k: (100, 3000) -0.0252, (100, 10000) -0.0141, (300, 10000) -0.00528, (300, 30000) -0.00227, (1000, 100000) 0.000616, (100, 100000) -0.00418, (1000, 1000000) 0.00057, (3000, 1000000) 0.000528
+check 5: the model with its 1s part scaled by 0.99 (rows and constants): check(scale = 0.99) residual at most 7.4e-24; check(scale = 1) minus (-0.01 x 1s's bias) at most 7.4e-24

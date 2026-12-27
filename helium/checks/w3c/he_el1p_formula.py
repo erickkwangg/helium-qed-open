@@ -22,6 +22,9 @@ fitted with he_d1_gap's FORMS on its WINDOWS (equal weights, he_d1_gap.lsq, at 3
     bias(form, window) = D_fit - D1 on the model's exact rows with its exact constants;
     check: D_fit - D_ref and D_fit - D_ref - bias, for a sum's rows with Phi's constants and a reference D_ref
            (D1,pr(Phi) for the formula alone, or D1,pr + kappa rho for the whole constant).
+Scaled subtraction (an option, section 138): a helium state's inner electron has another density at the
+nucleus than He+, lambda = B1(state)/B1(He+), and the k^-3/2 terms that make the bias scale with it to first
+order; `check(..., scale=lambda)` subtracts lambda x 1s's bias. Section 43 subtracted it unscaled.
 
 Nodes. Section 43's 15 k (he_d1_gap.KS, 100 to 1e6). The row drivers' X panel (he_el1p_rows.nodes(("X",)), the
 16 nodes of he_2p_ver_lnk.KS) holds 13 of them, 100 to 1e5; 3e5 and 1e6 are made by no 2³P driver yet, so the two
@@ -185,12 +188,24 @@ def bias(z_out, lab="L240", one_s="L96", path=ROWS):
     return fits(w_of(F, c), c["D1"])
 
 
-def check(F, consts, d_ref, z_out=1, lab="L240", path=ROWS):
+def part_bias(z_out, lab="L240", path=ROWS):
+    """{(form, window): bias} of the 1s part (z_out None: section 43's He+ rows) or of the 2p electron alone."""
+    if z_out is None:
+        return {key: v[0] for key, v in bias(None).items()}
+    c2 = one_constants("2p", z_out)
+    return {key: v[0] for key, v in fits(w_of(one_rows("2p", z_out, lab, path), c2), c2["D1"]).items()}
+
+
+def check(F, consts, d_ref, z_out=1, lab="L240", path=ROWS, scale=1):
     """For a sum's full rows F {k string: k P_L1,N} with Phi's constants {A1, B1, C1}: per form and window inside F's
-    nodes, (D_fit - d_ref, D_fit - d_ref - bias of the 1s 2p(z_out) model, rms). NOT RUN ON HELIUM IN RUN 122."""
+    nodes, (D_fit - d_ref, D_fit - d_ref - [scale x 1s's bias + 2p(z_out)'s bias], rms). scale = 1 is section 43's
+    subtraction; scale = lambda = B1(Phi)/B1(He+) (the inner electron's density at the nucleus against He+'s) is the
+    scaled one of section 138 (an option to test on section 43's 2³S rows first). z_out None: 1s alone. NOT RUN ON
+    HELIUM IN RUN 122."""
     got = fits(w_of(F, consts), d_ref)
-    b = bias(z_out, lab, "L96", path)
-    return {key: (v[0], v[0] - b[key][0], v[1]) for key, v in got.items()}
+    b1 = part_bias(None)
+    b2 = part_bias(z_out, lab, path) if z_out is not None else {key: 0 for key in b1}
+    return {key: (v[0], v[0] - scale * b1[key] - b2[key], v[1]) for key, v in got.items()}
 
 
 def from_records(pwf, pver, form="B", nodes=None):
@@ -238,6 +253,23 @@ def fake_check():
             raise AssertionError(f"fake P_pwf A1 {a1} against {a1_pwf}")
         out[form] = {key: v[0] for key, v in fits(w_of(F, c), c["D1"]).items()}
     return out
+
+
+def scaled_model_check(s_in, z_out=1):
+    """The model with its 1s part scaled by s_in (rows and constants) through check, a test of the scale option:
+    the largest |residual| with scale = s_in, and the largest |residual + (1 - s_in) x 1s's bias| with scale = 1
+    (both 0 by linearity)."""
+    F1 = one_rows("1s", Z_IN, "L96")
+    c1 = one_constants("1s", Z_IN)
+    F2 = one_rows("2p", z_out, "L240")
+    c2 = one_constants("2p", z_out)
+    F = {k: s_in * F1[k] + F2[k] for k in KS}
+    c = {n: s_in * c1[n] + c2[n] for n in c1}
+    b1 = part_bias(None)
+    a = check(F, c, c["D1"], z_out, scale=s_in)
+    b = check(F, c, c["D1"], z_out, scale=1)
+    return {"scaled": max(abs(v[1]) for v in a.values()),
+            "unscaled": max(abs(b[key][1] + (1 - s_in) * b1[key]) for key in b)}
 
 
 def calib(path=ROWS, show=True):
@@ -315,6 +347,14 @@ def calib(path=ROWS, show=True):
         p(f"check 4: fake records (he_el1p_sum.fake_records at the X panel's nodes), form ({form}): D_fit - D1_exact "
           f"largest {mp.nstr(max(abs(v) for v in d.values()), 2)} over {len(d)} fits, "
           f"{mp.nstr(max(abs(v) for v in g.values()), 2)} over the {len(g)} with G/k")
+    # the scaled subtraction: 1 % of lambda, and its test on a scaled model
+    off = "D + a k + (E + F ln k)/sqrt(k) + G/k"
+    eff = {w: b1s[(off, w)][0] / 100 for w in WINDOWS}
+    p("\nscaled subtraction: 1 % of lambda moves the residual by 0.01 x 1s's bias; on the offset form " + off + ": "
+      + ", ".join(f"({a}, {b}) {mp.nstr(v, 3)}" for (a, b), v in eff.items()))
+    sc = scaled_model_check(mp.mpf("0.99"))
+    p(f"check 5: the model with its 1s part scaled by 0.99 (rows and constants): check(scale = 0.99) residual at most "
+      f"{mp.nstr(sc['scaled'], 2)}; check(scale = 1) minus (-0.01 x 1s's bias) at most {mp.nstr(sc['unscaled'], 2)}")
     with open(OUTPUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     return lines

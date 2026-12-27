@@ -110,3 +110,16 @@ def test_stored_rows_are_complete(z):
     for key in (f"2p Z{z} L240", f"2p Z{z} L200", "1s Z2 L240"):
         assert set(d[key]) == set(M.KS), key
         assert max(v[1] for v in d[key].values()) < 1e-60, key
+
+
+def test_scaled_subtraction():
+    """check's scale option (section 138, after the first push): on the model with its 1s part scaled by 0.99 (rows
+    and constants) the residual is 0 with scale 0.99 and -0.01 x 1s's bias with scale 1 (to 1e-20); 1 % of lambda is
+    at most 0.026 on the offset form's six windows to 1e5 and below 1e-3 on (1000, 1e5)."""
+    sc = M.scaled_model_check(mp.mpf("0.99"))
+    assert sc["scaled"] < mp.mpf(10) ** -20 and sc["unscaled"] < mp.mpf(10) ** -20
+    b1 = M.part_bias(None)
+    off = G_FORMS[1]
+    x = M.windows_on(M.x_nodes())
+    assert max(abs(b1[(off, w)]) / 100 for w in x) < mp.mpf("0.026")
+    assert abs(b1[(off, ("1000", "100000"))]) / 100 < mp.mpf("1e-3")

@@ -16682,3 +16682,22 @@ or a least-squares fit, except the exact constants.
   product model has neither; that is what the helium check measures); a screened 2p electron in a non-Coulomb field;
   nodes above 10⁵ in the 2³P drivers; the rule's u terms and text.
 - Cost: the rows 1 minute on 4 workers; `calib` 3 s; the tests about 5 s.
+- **After the first push: a scaled subtraction** (`check(..., scale=λ)`, with `part_bias` and `scaled_model_check`;
+  the output's last two lines; the test file now 9 tests). A helium state's inner electron has another density at the
+  nucleus than He⁺. λ = B₁(state)/B₁(He⁺) measures it (sections 43 and 137 hold the B₁ values), and to first order the
+  k^(−3/2) terms that make the bias scale with it. Section 43 subtracted He⁺'s bias unscaled. With the option the
+  subtracted bias is λ × 1s's + 2p's.
+  1. Its size: 1 % of λ moves the residual by 0.01 × 1s's bias. On the offset form's six windows to 10⁵ that is
+     −0.025 2 (100, 3 000), −0.014 1 (100, 10⁴), −0.005 3 (300, 10⁴), −0.002 3 (300, 3 × 10⁴), +0.000 6 (1 000, 10⁵)
+     and −0.004 2 (100, 10⁵). So it matters on the windows that start at k = 100 and hardly on (1 000, 10⁵), against
+     2³S's ±0.05, with λ − 1 a few per cent.
+  2. Check 5: on the model with its 1s part scaled by 0.99 (rows and constants), the residual with scale = 0.99 is
+     at most 7.4 × 10⁻²⁴, and with scale = 1 it equals −0.01 × 1s's bias to 7.4 × 10⁻²⁴.
+  3. Proposal: the blind run tests the scaling on section 43's own 2³S rows first (are the λ-scaled residuals flatter
+     across the six windows than the unscaled ones?) and then uses whichever holds for 2³P. That λ sets the scale of
+     the k^(−3/2) terms is a first-order argument, not tested here; the bias also comes from higher terms, which need
+     not scale with λ.
+  - Predictions, written at 23:34 UTC before the output (`/tmp`, copied here): (8) with the 1s part scaled by 0.99,
+    the residual below 10⁻²⁰ with scale 0.99, and −0.01 × 1s's bias to 10⁻²⁰ with scale 1: right (7.4 × 10⁻²⁴).
+    (9) 0.01 × |1s's bias| at most 0.026 on the six windows and below 10⁻³ on (1 000, 10⁵): right (0.025 2 and
+    6.2 × 10⁻⁴).
