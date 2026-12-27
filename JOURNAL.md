@@ -6659,3 +6659,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value of E_L1 was formed.
 - Next: as in run 120's first entry.
 - Status: in progress
+
+## 2026-12-27 22:56 UTC — W3c Blind check of W3 (run 121)
+- Did: Run 121 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (99e978e), so nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. I read the journal's W3c entries by their headings, with no `tail`. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** The draft rule for E_L1 of 2³P subtracts four large-k constants of the trial state Φ (A₁, B₁, C₁, D₁) before it integrates. Run 120 left B₁, C₁ and D₁ to put in code. I wrote `he_el1p_const.py` (NOTES.md section 137). It computes B₁ and C₁ from exact sums on Φ, D₁ from appendix A's printed formula plus a measured gap g, and the u_BC term from the estimator's slopes. Two jobs: the printed D₁ on Φ(7) with the rule's δψ (5 minutes), and run 106's gap measurement redone with that δψ (17 minutes).
+- Found:
+  - **Every check passes.** The exact sums equal two stored tables at every printed digit; the stored D₁ records equal the sum of their parts.
+  - **The printed D₁ on Φ(7) with the rule's δψ is −127.503 3** (form B; form A −127.500 8), as run 77 had estimated from a trend (about −127.50). With the δψ ladder's measured tail added: −127.500 6 and −127.498 1.
+  - **B₁ hardly depends on the cusp model** (4.5 × 10⁻⁴ in I1); C₁ does (0.1 in I1 alone). Paired with its own gap κρ, the two C₁ models differ by only 0.08 in I1 (0.016 in E_L1): that is u_BC.
+  - On Φ(7) in form (B): D₁ = −127.548, with κρ's half range 0.006 (0.08 in I1).
+  - **The gap's slope κ does not depend on the δψ choice.** Redoing run 106's measurement with the p-steep functions in δψ moved κ by at most 1.1 % in form (B). Those functions shift the printed D₁ by about −0.011 for every Φ alike. So any part of the gap that is the same for every Φ is still unmeasured.
+  - My predictions, written before the outputs: right on 8 of 9; one end of κ's range came out 8 below the range I gave.
+  - Tests: the fast set passed (1 795 passed, 6 skipped, in three shards of 7.6 to 8.1 minutes, from a copy of the repository made before any change of this run, without the lead's test files). New: `tests/test_w3c_el1p_const.py` (9 tests, about 4 s); it passes with the estimator's and the sum's tests. No existing code file changed.
+  - No new claim: no value of E_L1 was formed, and no row of the rule exists.
+  - My mistakes: the usual order slip. I first stamped two prediction notes with the wrong time (fixed before any output). One test bound was too tight for the stored records, which hold run 76's terms at 15 digits (a 10⁻¹⁴ effect, explained in section 137).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: the rule's u terms and text, with open items 3 to 5 and 7 settled (for u_D: κρ's half range, the T2 steps' size, the formula's own error for 2³P, g's δψ part), pushed before any of its rows, and a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 120): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 120:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

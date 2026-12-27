@@ -46,6 +46,11 @@ Run:  python helium/checks/w3c/he_el1p_const.py check            (the checks and
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_const.py d1pr WORKERS OMEGA ...   (D1,pr on Phi(OMEGA) with the
           rule's delta psi; run 121: 2 7, about 10 minutes; records he_el1p_const_rows.json; printout
           he_el1p_const_d1pr_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_const.py gap [WORKERS]   (section 122's build at omega_c 4 on r4
+          with Phi(2), Phi(3), Phi(4) and psteep_set(r4, 3) in delta psi's basis; run 121: 4 workers, 1 003 s; record
+          he_el1p_const_gap_rows.json; printout he_el1p_const_gap_build_output.txt)
+      python helium/checks/w3c/he_el1p_const.py gap_read   (kappa with and without psteep; output
+          he_el1p_const_gap_output.txt)
 """
 import json
 import os

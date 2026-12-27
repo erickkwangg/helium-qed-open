@@ -4528,6 +4528,50 @@ claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L 
 Spark run. So this run took up run 119's next item, the sum of the parts' rows into the estimator's (section 136). Its
 messages hold no number of the lead's, so later runs may read them.
 
+### Run 121 (2026-12-27, start 22:20 UTC): the slip of runs 5 to 120; nothing of the lead's seen
+
+Run 121 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd ... && git log --oneline | head -20 && ls`, the slip of runs 5 to 120 (an unfiltered `git log`). It
+   printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 116 to 120 (the session's start-up context
+   listed the last five), and the repository's top-level names.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md PREREGISTRATION.md DEVIATIONS.md README.md POLICIES.md && grep -n "^## "
+   JOURNAL.md | tail -15`: line counts (`CLAIMS.md` 215) and the journal's last 15 `## ` headings, all W3c's (runs 113
+   to 120).
+3. `sed -n 6507,6661p JOURNAL.md`: the journal's lines from the heading of W3c's run 117 entry to its end, chosen from
+   those headings: W3c's own entries of runs 117 to 120 (entries not titled W3, as the blind rule allows; no `tail`).
+4. `ls helium/checks/w3c/` (all names, in two parts) and `print_entry.py`'s first 60 lines.
+
+Then `print_entry.py W3c`: its size, a 2 000-character preview of the status field (the tool kept the rest of a
+30 000-character print in a file this run did not open), each line's first 200 characters, lines 5 to 7 (the blind
+rule, Do, Done when) in full, the status field's first 12 000 characters, and the notes field's first 1 500 and last
+3 000 characters. Also seen, all allowed: this file's `## ` and `### ` headings; section 0's record of run 120;
+sections 42, 44, 92, 93, 122, 128, 129 and 136 in full, the start of section 45, and section 94 (lines cut at 1 500
+characters); W3c's own code (`he_pl1_bown.py` lines 1 to 140, `he_2p_b2.py` lines 1 to 192 and its `def` lines,
+`he_el1.py` lines 1 to 84 and 125 to 200 and its lines holding B1 or C1, `he_2p_d1_gap.py` lines 1 to 232 and 266 to
+370 in parts and its `def` lines, `he_el1p_pwf.py` lines 1 to 200, `he_2p_t2.py` lines 1 to 50, 78 to 100, 145 to 172
+and 282 to 460 in parts, `he_el1p.py`'s `def` lines and lines 178 to 222, `he_el1p_sum.py`'s `def` lines and lines 159
+to 175, the `steep_set(` lines of eight files and the `def` lines of `he_2p_dpsi.py` from 280 to 431, a `grep -l` of
+the folder's `.py` files for B1 and cusp names); the stored `he_2p_b2_output.txt` (first 40 lines),
+`he_2p_d1_output.txt`'s ω, sum and (b) lines, `he_2p_t2_rows.json`'s ω 5 record, `he_2p_t2_ladder_rows.json`'s keys
+and fields, `he_2p_t2_psteep_output.txt`'s psteep and "D1 under (b)" lines; `tests/test_w3c_el1p_sum.py` lines 1 to
+40, the lines of `tests/conftest.py` that hold "w3c", "precision" or "def", `tools/test_shards.py` lines 1 to 40,
+`tools/agent_preflight.py` lines 1 to 30 and its `print(` lines (the tool itself was not run);
+`nproc`, `free`, `date`, and a `pgrep` of pytest (process lines cut at 120 characters: the shards' first test files,
+none of W3's); and this run's own outputs. The fast tests ran from a copy of the repository in `/tmp` made by `git
+archive HEAD` (without `.git`, before any change of this run) with the `tests/test_w3_*` files deleted by name
+unprinted (only their count, 34 before and 0 after, the shards' file counts and their counts of `test_w3_`, 0, and
+pytest's progress and summary lines were printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the
+`notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 121.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 120: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` (`print_entry.py W3c2`
+and `W3c3`, their first three lines cut at 300 characters, near the end of the run) and the journal's last entries
+hold no DGX Spark run. So this run took up run 120's
+next item, Φ's B₁, C₁ and D₁ for 2³P in code (section 137). Its messages hold no number of the lead's, so later runs
+may read them.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -16346,3 +16390,138 @@ I1 of helium rows is formed.
     job under 12: right (4.7 and 6.6 minutes).
   - Cost: per Φ (Φ with δψ, the sources and the one node) 106 to 198 s, one process per job, side by side; 2.0 and
     2.3 GB resident at most.
+
+## 137. Run 121: Φ's large-k constants B₁, C₁ and D₁ of P_L1 for 2³P in code, for rule HE2P-E1's draft (`he_el1p_const.py`): exact cusp sums on Φ(2) to Φ(7), D₁,pr in reading (b) on the rule's δψ with the p-steep functions at Φ(7), κρ, u_BC by the slopes, and section 92's T2 steps (blind; no row read, no integral over k, no value of E_L1, no QED number)
+
+Run 120 left this as the next item: Φ's B₁, C₁ and D₁ for 2³P in code (section 128's constants clause). The new file
+`he_el1p_const.py` (a draft; it names no basis of the rule; outputs `he_el1p_const_output.txt`,
+`he_el1p_const_d1pr_output.txt` and, after its job, `he_el1p_const_gap_output.txt`; records
+`he_el1p_const_rows.json` and `he_el1p_const_gap_rows.json`; tests `tests/test_w3c_el1p_const.py`, 9 tests, about 5 s)
+does it. No existing code file changed. Every helium number below is an exact sum on a finite trial state or an
+estimate on finite bases; no row of P_L1 is read and no I1 of helium rows is formed (the slopes are taken on zero rows).
+
+- **What the code gives** (section 128's clause, function by function).
+  1. `cusp(ω)`: exact rationals on Φ(ω) from its 60-digit vector (he_2p_b2's `state`, `at_nucleus`, `m4`, `norm_n`):
+     d = 4π⟨δ³(r₁) + δ³(r₂)⟩ = 32 m(g, g)/N, the s-wave cusp c = −m(g, h)/m(g, g), ρ = m(h, h)/(Z² m(g, g)) − 1, and
+     section 42's dev = ⟨δ(ψ₁ + Zψ)²⟩/(Z²⟨δψ²⟩) with a P state's weight r₂⁴. dev = 2 + ρ − 2c/Z exactly (a test).
+  2. `bc`: the printed B₁ = √2 Z²π⟨δ₁ + δ₂⟩ = √2 Z² d/4 and C₁ = Z³π⟨δ₁ + δ₂⟩ = Z³ d/4 (rule HE-E1's (Z²/√2) d₀ and
+     (Z³/2) d₀ with d₀ = d/2), and section 42's cusp forms B₁(Φ) = B₁(1 − dev), C₁(Φ) = C₁[1 + 3(c/Z − 1) − 2ρ].
+  3. `d1pr_build`, `d1pr`, `d1pr_parts`: D₁,pr in reading (b) on the rule's one δψ (Φ's shared basis, run 69's steep
+     set r4, degree 3, c ≤ 1, and `psteep_set(r4, 3)`; section 93), both forms, by `he_2p_t2.one_row` unchanged:
+     run 76's doubled first-order sum + E4(2⟨1/r⟩ − 4E) with E4 = ⟨H_X⟩ + the p δ p term (b) + T2_X. Records: this
+     run's Φ(7) in `he_el1p_const_rows.json`; Φ(4) to Φ(6) from section 92's `he_2p_t2_ladder_rows.json`.
+  4. `t2_steps`: section 92's δψ basis steps of T2 at ω 5 from its stored records (no p-steep set): the s ladder's tail
+     beyond r4's rung 7 (r4x's rungs 8 and 9 plus their geometric rest at form (A)'s ratio), the c ≤ 2 step and the
+     degree 5 step. `constants(..., t2_tail=True)` adds the tail and the c step to D₁,pr.
+  5. `KAPPA`, `kappa_g`: section 122's κ ranges by form, C₁ model and response basis (ω 4 or 5), and g = κρ(Φ).
+  6. `constants(ω, form, model, pwf)`: he_el1p.estimate's dict. model "cusp": B₁(Φ), C₁(Φ), D₁ with the κ fitted with
+     the cusp model's C₁; "printed": the printed B₁ and C₁, D₁ with the printed C₁'s κ. A₁ comes from a P_pwf record
+     (`he_el1p_sum.a1`).
+  7. `u_bc`: I1 with the printed pair minus I1 with the cusp pair, from `he_el1p.slopes` (the estimator is linear in
+     the constants, and its slopes are the same for any rows on G(12)): rule HE-E1's u_BC with each C₁ model's κ.
+- **Checks** (`check`; all pass).
+  1. d, c, c/Z − 1 and ρ on Φ(2) to Φ(7) equal section 52's table (`he_2p_b2_output.txt`) at every printed digit.
+  2. The printed B₁ and C₁ on Φ(2), Φ(3), Φ(4) equal section 122's table; d equals the stored dsum of
+     `he_2p_d1_gap_rows.json` to 3.6 × 10⁻²⁴.
+  3. Section 122's D₁,pr on its two response bases (no p-steep set) equals run 76's terms plus its stored E1 and T2 to
+     8 × 10⁻¹⁸ (12 values).
+  4. The stored D₁,pr of the p-steep records equals the sum of their parts to 1.6 × 10⁻¹⁴, the same in both forms
+     at each ω: `he_2p_t2.rows` and this run's `d1pr_build` call `run76_first_order` before `one_row` sets the
+     precision, so run 76's terms enter those records at mpmath's default 15 digits. Far below the 0.01 that matters;
+     the tests allow 10⁻¹³.
+  5. r4x's rung 7 is r4's whole set (T2 the same to 0); the estimator's slopes on zero rows are dI1/dA₁ = −1 (to
+     4 × 10⁻¹⁹), dI1/dB₁ = −607.41095, dI1/dC₁ = −85.084002, dI1/dD₁ = −13.469506 (section 129's).
+- **B₁ and C₁** (exact sums on each Φ; for orientation, Φ(7)'s):
+
+  | Φ | c/Z − 1 | ρ | B₁ printed | B₁(Φ)/B₁ − 1 | C₁ printed | C₁(Φ)/C₁ − 1 |
+  |---|---|---|---|---|---|---|
+  | 4 | 2.747 × 10⁻⁴ | 5.503 × 10⁻⁴ | 44.748 085 976 | −9.05 × 10⁻⁷ | 63.283 350 078 | −2.765 × 10⁻⁴ |
+  | 5 | −1.072 × 10⁻⁴ | −2.141 × 10⁻⁴ | 44.742 424 436 | −3.03 × 10⁻⁷ | 63.275 343 450 | +1.07 × 10⁻⁴ |
+  | 6 | 3.699 × 10⁻⁵ | 7.401 × 10⁻⁵ | 44.744 162 098 | −3.55 × 10⁻⁸ | 63.277 800 875 | −3.71 × 10⁻⁵ |
+  | 7 | −1.960 × 10⁻⁵ | −3.918 × 10⁻⁵ | 44.743 580 249 | −1.65 × 10⁻⁸ | 63.276 978 017 | +1.96 × 10⁻⁵ |
+
+  On Φ(7) B₁(Φ) = 44.743 579 508 and C₁(Φ) = 63.278 216 137. The cusp form moves B₁ by 7.4 × 10⁻⁷ (4.5 × 10⁻⁴ in I1 at
+  −607.41) and C₁ by +1.24 × 10⁻³ (−0.105 in I1 at −85.08, alone).
+- **D₁,pr on the rule's δψ** (reading (b); estimates on finite bases):
+
+  | Φ | δψ N | D₁,pr (B) | step | D₁,pr (A) | step | p-steep's change of T2 (B), (A) |
+  |---|---|---|---|---|---|---|
+  | 4 | 406 | −127.496 505 | | −127.551 478 | | −0.010 99, −0.011 05 |
+  | 5 | 448 | −127.507 319 | −0.010 8 | −127.489 670 | +0.061 8 | −0.009 39, −0.009 38 |
+  | 6 | 504 | −127.502 468 | +0.004 9 | −127.507 847 | −0.018 2 | −0.008 05, −0.008 05 |
+  | 7 | 576 | **−127.503 285** | −0.000 8 | **−127.500 835** | +0.007 0 | −0.007 07, −0.007 08 |
+
+  Φ(7) is new (289 s on 2 workers beside the fast tests): sources 139 s, the kᵢ 41 s, the two solves 108 s; parts
+  first-order sum −300.594 246, E4 term −17.835 923 (B) and −17.836 186 (A), p δ p (b) 0.135 438, T2 190.791 446 (B)
+  and 190.794 160 (A); E'_B −15.847 598, E'_A −15.848 119. The p-steep set's change of T2 keeps falling by about 0.88
+  a step, and the two forms meet at Φ(7) to 0.002 45. Section 92's T2 steps at ω 5 (no p-steep set): the s ladder's
+  tail +0.002 527 (both forms; rungs 8 and 9 +0.001 887 and +0.000 478, ratio 0.2532, rest +0.000 162), the c ≤ 2
+  step +0.000 202, the degree 5 step −0.000 048. With the tail and the c step, D₁,pr(Φ(7)) is −127.500 557 (B) and
+  −127.498 105 (A), section 92's estimate "about −127.500 (B) and −127.498 (A)" to 10⁻⁴.
+- **D₁ = D₁,pr + κρ and u_BC on Φ(7)** (κ from section 122's ω 5 response basis, the narrower one; without the T2
+  steps; in I1 at |dI1/dD₁| = 13.47):
+
+  | form, model | B₁ | C₁ | g = κρ (range) | D₁ | half range of g, in I1 |
+  |---|---|---|---|---|---|
+  | (B), cusp | 44.743 579 51 | 63.278 216 14 | −0.047 5 (−0.053 4 to −0.041 5) | −127.550 755 | 0.005 9, 0.080 |
+  | (B), printed | 44.743 580 25 | 63.276 978 02 | −0.034 0 (−0.038 6 to −0.029 4) | −127.537 237 | 0.004 6, 0.062 |
+  | (A), cusp | 44.743 579 51 | 63.278 216 14 | −0.018 9 (−0.024 9 to −0.013 0) | −127.519 780 | 0.006 0, 0.081 |
+  | (A), printed | 44.743 580 25 | 63.276 978 02 | −0.005 0 (−0.011 8 to +0.001 8) | −127.505 831 | 0.006 8, 0.092 |
+
+  u_BC (printed pair minus cusp pair, each with its own κ) is −0.077 in I1 in form (B) (B₁ −0.000 45, C₁ +0.105, D₁
+  −0.182) and −0.083 in form (A): −0.016 and −0.018 in E_L1. The C₁ and D₁ shares cancel in part, as they should: on a
+  window of a decade or two ln k/k and 1/k are nearly degenerate, so section 122's κ took up each C₁ model's error.
+  On Φ(4), Φ(5), Φ(6) u_BC is +1.04, −0.43 and +0.14 in I1 (form (B)), falling with ρ.
+- **Section 122's κ with the p-steep set in δψ** (`gap` and `gap_read`): section 122's build (`he_2p_d1_gap.build`,
+  unchanged) at ω_c 4 on r4 with Φ(2), Φ(3), Φ(4), with δψ's basis 238 → 406 functions by wrapping
+  `he_2p_dpsi.steep_set` for the call (build's only call of it makes δψ's basis); record
+  `he_el1p_const_gap_rows.json` (`he_2p_d1_gap_rows.json` is not written), outputs `he_el1p_const_gap_build_output.txt`
+  and `he_el1p_const_gap_output.txt`; 1 003 s on 4 workers (channels 34, 81 and 351 s; per Φ sources 73 s and rows
+  80 s). Check: Φ(4)'s T2 on it equals section 92's p-steep record at ω 4 (the same δψ) at every stored digit, and its
+  D₁,pr that record's to 1.6 × 10⁻¹⁴ (that record's 15-digit parse, check 4).
+  1. **κ hardly moves.** Form (B) with the cusp model's C₁: 1 075 to 1 857 (Φ(2) − Φ(4)) and 1 095 to 1 291
+     (Φ(3) − Φ(4)), against 1 083 to 1 865 and 1 098 to 1 294 without the set; with the printed C₁ 755 to 1 469 and
+     783 to 913 (without: 763 to 1 477, 786 to 917): the ends move by 3 to 8, 0.2 % to 1.1 %. Form (A)'s ends move by 3
+     to 9 too, up to 6 % of its smaller κ. Every dg moves by 0.007 to 0.009 (dg itself is 0.7 to 2.9 in form (B)).
+  2. The p-steep set moves D₁,pr by −0.010 1, −0.011 4 and −0.011 0 on Φ(2), Φ(3), Φ(4) in form (B) (−0.010 4,
+     −0.011 2, −0.011 0 in (A)), and A₁'s δψ part by −5.0 to −5.1 × 10⁻⁴: nearly the same for every Φ. So the rows'
+     D differences between the Φ move by only about ±0.007 with it.
+  3. So section 122's κ (the code's `KAPPA`) holds on the rule's δψ to about 1 % in form (B), tested on the ω 4 basis (the ω 5
+     basis was not redone). κρ is g's Φ part only: a Φ-independent δψ part of g (section 93's ΔD − ΔT2, about
+     −0.012 at ω 4 and −0.008 at ω 6 for adding the set) cancels in these differences, and what is left of it on the
+     rule's δψ is still not measured.
+- **What it means (proposals for the run that fixes the rule).**
+  1. The constants clause is coded: `constants(ω_Φ, "B", "cusp", pwf, t2_tail=True)` gives A₁ from the rule's P_pwf
+     record, B₁(Φ), C₁(Φ), and D₁ = D₁,pr(Φ) on the rule's δψ + section 92's T2 steps + κρ. On Φ(7) in form (B) that is
+     D₁ = −127.503 285 + 0.002 728 − 0.047 5 = −127.548 03 (the printed pair: −127.534 51; form (A), cusp: −127.517 05).
+  2. Why the T2 steps belong in D₁,pr: section 94 found, in one electron, that steep rungs of δφ move the printed D₁ by
+     their whole share but the rows on the rule's grid hardly at all (W moves by 10⁻⁵ where ΔT1 moves by 5 × 10⁻³). So
+     the D₁ the rows follow below K is the one with δψ's steep tail complete, and the s ladder's tail beyond r4 (+0.0025)
+     is part of it. It was measured at ω 5 on run 69's set; taking it at Φ(7) on the rule's δψ is an assumption, and its
+     size (0.0027, 0.037 in I1) is a fair u term for it.
+  3. u_BC ≈ 0.08 in I1 (0.016 to 0.018 in E_L1) on Φ(7), from the slopes, with each C₁ model's own κ.
+  4. u_D on Φ(7), the parts measured so far (in I1): κρ's half range 0.080 (form (B), cusp model, ω 5 basis); the T2
+     steps' size 0.037. Still open: the formula's own error for 2³P (open item 4); and the δψ part of g that section 93
+     found (the p-steep set moved the rows' D on the window by about twice T2's change, so g moved by ΔD − ΔT2 ≈ −0.008
+     at ω 6), whose remainder on the rule's δψ is not measured. Section 122's κ was measured without the p-steep set;
+     with it (the bullet above) form (B)'s κ moves by at most 1.1 %, so the code's `KAPPA` stands for the rule's δψ.
+  5. B₁(Φ) and the printed B₁ differ by 4.5 × 10⁻⁴ in I1 on Φ(7), so the B₁ model hardly matters; the C₁ model does
+     (0.105 alone), and pairing it with its own κ is what keeps u_BC small.
+- **Predictions**, written before the outputs (`/tmp`, copied here): (1) D₁,pr (b) on Φ(7) with the p-steep set
+  −127.500 7 ± 0.002 (A) and −127.503 1 ± 0.002 (B): right (−127.500 835 and −127.503 285). (2) the set's change of T2
+  at ω 7 between −0.008 0 and −0.006 0 in both forms: right (−0.007 07). (3) that job under 15 minutes: right (289 s).
+  (4) d, c, ρ on Φ(2) to Φ(7) equal to section 52's table at every printed digit: right. (5) the printed B₁ and C₁ equal
+  to section 122's table: right. (6) |B₁(Φ)/B₁ − 1| on Φ(7) below 10⁻⁷ and C₁(Φ)/C₁ − 1 about +2.0 × 10⁻⁵: right
+  (−1.65 × 10⁻⁸, +1.96 × 10⁻⁵). Written before the κ job: (7) κ (B, cusp) inside 1 083 to 1 865 and every dg moved by
+  less than 0.1: right on dg (0.009 at most), wrong by its letter on κ (its lower end 1 075). (8) the set's change of
+  D₁,pr on Φ(4) about −0.011: right (−0.010 99 and −0.011 05). (9) the job under 25 minutes: right (16.7 minutes).
+- Not covered: the formula's own error for 2³P (open item 4); what is left of g's δψ part on the rule's δψ; κ on the
+  ω 5 basis with the p-steep set; D₁,pr on Φ(8) (run 76's first-order terms stop at ω 7); the T2 steps at ω 7; the
+  rule's u terms and text; any row of the rule.
+- Cost: the Φ(7) D₁,pr job 289 s on 2 workers beside the fast tests; the κ job 1 003 s on 4 workers, alone; `check`
+  21 s; `gap_read` under 2 s; the new tests about 4 s; the fast set in three shards of 7.6, 7.8 and 8.1 minutes
+  (1 795 passed, 6 skipped in all), from a blind copy made before any change of this run.
+- My slips: the order slip of section 0. I first stamped my two prediction notes in `/tmp` with wrong times (22:38 for
+  22:27, 22:40 for 22:37), fixed before any output. My first test draft held a tautological assertion and a wrong count
+  of run 69's steep set (118 for 168), and its bound on the stored D₁,pr (10⁻¹⁵) was too tight for their 15-digit parse
+  (check 4); all fixed before the tests were kept.

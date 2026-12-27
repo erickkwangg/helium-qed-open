@@ -1,0 +1,12 @@
+# python helium/checks/w3c/he_el1p_const.py gap_read   (W3c run 121; NOTES.md section 137): section 122's kappa on basis 4 r4 with psteep_set('r4', 3) in delta psi (N 406) against its record without (N 238); ranges over the forms ('D+a+EF', 'D+a+EF+G') and windows ((100, 10000.0), (300, 10000.0), (100, 30000.0), (300, 30000.0))
+  form (B), C1 cusp   , Phi(2) - Phi(4): dg 1.04 to 1.795 (without 1.048 to 1.804); kappa 1075.0 to 1857.0 (without 1083.0 to 1865.0); g(Phi(7)) -0.0728 to -0.0421
+  form (B), C1 cusp   , Phi(3) - Phi(4): dg -2.906 to -2.464 (without -2.913 to -2.471); kappa 1095.0 to 1291.0 (without 1098.0 to 1294.0); g(Phi(7)) -0.0506 to -0.0429
+  form (B), C1 printed, Phi(2) - Phi(4): dg 0.7301 to 1.42 (without 0.7379 to 1.428); kappa 755.0 to 1469.0 (without 763.1 to 1477.0); g(Phi(7)) -0.0576 to -0.0296
+  form (B), C1 printed, Phi(3) - Phi(4): dg -2.056 to -1.763 (without -2.063 to -1.77); kappa 783.2 to 913.4 (without 786.3 to 916.6); g(Phi(7)) -0.0358 to -0.0307
+  form (A), C1 cusp   , Phi(2) - Phi(4): dg 0.1326 to 0.615 (without 0.1412 to 0.6239); kappa 137.1 to 636.0 (without 146.0 to 645.2); g(Phi(7)) -0.0249 to -0.00538
+  form (A), C1 cusp   , Phi(3) - Phi(4): dg -1.12 to -0.88 (without -1.127 to -0.887); kappa 390.9 to 497.6 (without 394.0 to 500.8); g(Phi(7)) -0.0195 to -0.0153
+  form (A), C1 printed, Phi(2) - Phi(4): dg -0.1955 to 0.2398 (without -0.1866 to 0.2487); kappa -202.2 to 248.0 (without -193.0 to 257.2); g(Phi(7)) -0.00972 to 0.00793
+  form (A), C1 printed, Phi(3) - Phi(4): dg -0.3815 to -0.03421 (without -0.3882 to -0.04095); kappa 15.2 to 169.5 (without 18.19 to 172.5); g(Phi(7)) -0.00664 to -0.000596
+  Phi(2): psteep's change of D1,pr (B) -0.010136, (A) -0.010418; of A1's delta psi part (B) -0.0004989, (A) -0.0005041
+  Phi(3): psteep's change of D1,pr (B) -0.011354, (A) -0.011241; of A1's delta psi part (B) -0.0005142, (A) -0.0005033
+  Phi(4): psteep's change of D1,pr (B) -0.01099, (A) -0.011045; of A1's delta psi part (B) -0.0005106, (A) -0.0005026

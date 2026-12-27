@@ -123,3 +123,25 @@ def test_u_bc_linear(cusps):
         c["A1"] = mp.mpf(0)
     d = E1.estimate(rows, b)["I1"] - E1.estimate(rows, a)["I1"]
     assert abs(d - tot) < mp.mpf("1e-25") and abs(mp.fsum(parts.values()) - tot) < mp.mpf("1e-30")
+
+
+def test_gap_record():
+    """Section 122's build with psteep_set(r4, 3) in delta psi (this run's record): Phi(4)'s T2 equals section 92's
+    p-steep record at omega 4 (the same delta psi) at every stored digit, and kappa's range ends move by at most 10
+    against section 122's record without the set (in form (B), whose kappa is 750 to 1 900, by under 1.5 %), and every
+    dg by under 0.01."""
+    import json
+    rec = json.load(open(C.GAP_PSTEEP_ROWS))["4 r4"]
+    lad = json.load(open(C.T2_LADDER_ROWS))["4 r4 deg 3 c 1 + psteep r4 deg 3"]
+    assert rec["N_dpsi"] == 406
+    for f in ("B", "A"):
+        assert mp.mpf(rec["phis"]["4"]["T2"][f]) == mp.mpf(lad[f"T2_{f}"]), f
+    _, sn, so = C.gap_read(show=False)
+    for key in sn:
+        for a in sn[key]:
+            for i in (0, 1):
+                n, o = sn[key][a]["kappa"][i], so[key][a]["kappa"][i]
+                assert abs(n - o) < 10, (key, a, i)
+                if key[0] == "B":
+                    assert abs(n - o) < mp.mpf("0.015") * abs(o), (key, a, i)
+            assert abs(sn[key][a]["dg"][0] - so[key][a]["dg"][0]) < mp.mpf("0.01"), (key, a)
