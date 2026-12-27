@@ -155,3 +155,8 @@ Per step and part: below 1e4 (G(12)); Delta Y at P2 nodes k 104, 429, 1334, 3866
   x7    -> x8  kTA      below -0.00084125  Delta Y -3.607e-8 -9.029e-8 -9.311e-8 -8.473e-8 -8.125e-8  d0  -7.922e-8 (0.975)  total EFGHI   -0.013223, EFGHI+d -0.00012163
   x7    -> x8  kTQ      below  -0.0051205  Delta Y -2.53e-7 -5.446e-7 -5.439e-7 -5.16e-7 -5.066e-7  d0  -5.053e-7 (0.998)  total EFGHI   -0.083327, EFGHI+d  0.00024387
   x7    -> x8  kPver_N  below   0.0036604  Delta Y -5.067e-8 3.207e-7 3.785e-7 3.751e-7 3.823e-7  d0   4.139e-7 (1.08)  total EFGHI    0.064538, EFGHI+d  -0.0039167
+
+## Helium P_pwf on both node sets (small builds after the first push; estimates)
+  he 2 r2xa P2 -> he 2 r2xa extra1 P2 B: Delta gap -0.02745, Delta Y(1e4)/Delta gap 0.9973; d0/Delta gap G(12) 0.99994 proxy 0.99991; EFGHI tail/Delta gap G(12) 1.5528e+5 proxy 1.364e+5 (ratio 0.8785)
+  he 2 r2xa P2 -> he 2 r2xa extra1 P2 A: Delta gap -0.02695, Delta Y(1e4)/Delta gap 0.9973; d0/Delta gap G(12) 0.99993 proxy 0.9999; EFGHI tail/Delta gap G(12) 1.5527e+5 proxy 1.364e+5 (ratio 0.8785)
+  he 2 r2xa P2 -> he 2 r2xa extra1 P2 Q: Delta gap -0.04418, Delta Y(1e4)/Delta gap 0.7219; d0/Delta gap G(12) 0.72611 proxy 0.72536; EFGHI tail/Delta gap G(12) 1.1249e+5 proxy 98808.0 (ratio 0.8783)

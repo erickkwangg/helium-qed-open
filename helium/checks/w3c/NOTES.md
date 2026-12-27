@@ -13740,8 +13740,8 @@ published value. No existing code file changed; nothing imports the new file but
 ## 119. Run 103: P_pwf's basis gap for 2³P on rule HE-E1's tail window (section 118's proposal 3, in helium): the δψ part's gap is an offset on the window, the Q part's lies mostly beyond it; the fitted offset on helium's P_ver steps and on rule HE-E1's 2³S step (blind; no integral over k for a value, no value of E_L1, no QED number)
 
 Code `he_2p_pwf_shift.py` (new; output `he_2p_pwf_shift_output.txt`, the model's proxy rows `he_2p_pwf_shift_rows.json`),
-test `tests/test_w3c_2p_pwf_shift.py` (8 tests, 6 s, in the fast set). It reads W3c's stored records only (runs 33, 70 to
-90, 99 to 101) and computes run 102's model at 9 more nodes. Blind (section 0). Every number is an estimate on finite
+test `tests/test_w3c_2p_pwf_shift.py` (9 tests, 6 s, in the fast set; the ninth after the first push). It reads W3c's
+stored records only (runs 33, 70 to 90, 99 to 101) and computes run 102's model at 9 more nodes. Blind (section 0). Every number is an estimate on finite
 bases; nothing is compared with the lead's or a published value. No existing code file changed; nothing imports the new
 file but its test, so it is not in rule HE2P-E3's import closure.
 
@@ -13815,3 +13815,13 @@ file but its test, so it is not in rule HE2P-E3's import closure.
   one assertion that checked nothing.
 - Cost: the helium steps 4 s from stored records; the model's proxy rows 41 s on two workers (7 s once stored); `ver` and
   `s2` under 1 s each; the tests 6 s.
+- **After the first push: the proxy in helium** (`build`, `g12`; records "he 2 r2xa P2" and "he 2 r2xa extra1 P2" in
+  `he_2p_pwf_shift_rows.json`: P_pwf at ω 2 on r2xa at extra 0 and 1, channels 176/145/417 and 206/161/451 functions,
+  approximate 2³S vector, at the 16 nodes and G(12)'s 8 P2 nodes; 160 and 180 s on two workers each). The extra step's δψ
+  gap (B −0.0275, A −0.0270) is an offset on the window: d₀/Δgap 0.99994 by G(12) and 0.99991 by the proxy, and its EFGHI
+  tail per Δgap on G(12) is 1.553 × 10⁵, the unit offset's (section 118). The Q gap (−0.0442) is 0.726 on the window by
+  G(12), 0.725 by the proxy. The proxy's EFGHI tail is 0.878 of G(12)'s in all three parts. Predictions written before
+  the builds finished: δψ on the window with the proxy within 0.003 (right); the tail ratio 0.84 to 0.89 (right); Q mostly
+  beyond, d₀/Δgap 0.01 to 0.2 (wrong: at ω 2 its extra step is mostly on the window; at ω 4 on r2xa 0.029). So the proxy
+  reads d₀ in helium as on the model, and the 16-node EFGHI tails above are 0.88 of G(12)'s; a Q gap's kind depends on ω,
+  so rule HE2P-E1 should not assume it (the fitted offset needs no assumption). Cost 3 minutes a build; the reader 1 s.

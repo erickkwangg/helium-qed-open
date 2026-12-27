@@ -137,7 +137,9 @@ def test_model_proxy_rows_match_their_basis():
     with mp.workdps(50):
         assert abs(mp.mpf(d.mid().str(50, radius=False)) - mp.mpf(store[key]["rows"]["1000"][0])) < mp.mpf("1e-40")
         low = json.load(open(hl.ROWS))
-        for k in store:
+        model_keys = [k for k in store if not k.startswith("he ")]     # the helium builds of `build` are the others
+        assert len(model_keys) == 45
+        for k in model_keys:
             assert abs(mp.mpf(store[k]["lim_d"]) - mp.mpf(low[k]["lim_d"])) < mp.mpf("1e-40"), k
 
 
@@ -159,3 +161,20 @@ def test_2s_rule_step_is_an_offset_and_matches_run_33():
         assert abs(mp.fsum(r["EFGHI"] for r in parts) - (mp.mpf("-212.672208387") - mp.mpf("-212.640195724"))) < 2e-9
         assert abs(mp.fsum(r["EFGHI+d"] for r in parts) - (mp.mpf("-213.128078011") - mp.mpf("-213.124283547"))) < 2e-9
         assert abs(mp.fsum(r["d0"] for r in parts) - (mp.mpf("2.756e-6") - mp.mpf("2.927e-6"))) < 1e-9
+
+
+def test_helium_proxy_on_both_node_sets():
+    """After the first push: on two omega 2 builds (r2xa at extra 0 and 1, stored with the 16 nodes and G(12)'s 8 P2
+    nodes) the proxy's d0/Delta gap equals G(12)'s to 0.001 in all three parts, the delta psi gap is an offset on the
+    window (d0/Delta gap 0.9999; its EFGHI tail per Delta gap on G(12) the unit offset's 1.553e5), the Q gap is 0.73 on
+    it, and the proxy's EFGHI tail is 0.878 of G(12)'s."""
+    res = s.g12_steps()
+    assert len(res) == 3
+    with mp.workdps(40):
+        for (a, b, part), v in res.items():
+            assert abs(v["proxy_d0"] - v["g12_d0"]) < 1e-3, part
+            assert 0.875 < v["proxy_T"] / v["g12_T"] < 0.881, part
+            if part in ("B", "A"):
+                assert 0.999 < v["g12_d0"] < 1.001 and abs(v["g12_T"] / mp.mpf("155400") - 1) < 0.002
+            else:
+                assert 0.72 < v["g12_d0"] < 0.73

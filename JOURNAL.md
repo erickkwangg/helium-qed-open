@@ -6085,3 +6085,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 102:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 06:08 UTC — W3c Blind check of W3 (run 103, after the first push)
+- Did: Still run 103, still blind. The stored records use a coarser k grid than the rule's. So I built P_pwf at the small size ω 2 on both grids for one basis step (two builds, 3 minutes each), after writing down what I expected.
+- Found:
+  - **The coarse grid reads the shift as the rule's grid does**, to 0.001 of the gap, in helium as in the model. Its tail estimates are 0.88 of the rule grid's, as runs 99 to 101 found for P_ver.
+  - The δψ part's step is again a pure shift on the fit's range (0.9999 of its gap).
+  - **My Q prediction was wrong.** At ω 2 the Q part's step sits 73 % on the fit's range. I expected mostly beyond it, as at ω 4 (3 %). So which kind a Q gap is depends on the basis size. The offset term needs no such assumption, which supports the first entry's proposal.
+  - Tests: `tests/test_w3c_2p_pwf_shift.py` now has 9 tests (6 s) and passes. Section 119's test count was wrong after the new test, so I corrected it to 9. No code file outside `he_2p_pwf_shift.py` changed.
+- Next: as in the first entry of run 103, without its first item's grid check, which this did at ω 2.
+- Status: in progress

@@ -28,7 +28,12 @@ record's 'limit' is the basis's lim k T, so a step's Delta gap is the change of 
 
 Nothing imports this file but its test, so it is not in rule HE2P-E3's import closure; no existing file changes.
 
-Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_shift.py [model [WORKERS] | steps]   (default: both)
+Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_shift.py [all | model [WORKERS] | steps | ver | s2 | g12]
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_shift.py build LADDER OMEGA WORKERS [extraN]
+  ver     P_ver's stored G(12) steps (runs 99 to 101) under the fitted offset: A = total/below with EFGHI and EFGHI+d.
+  s2      2³S: rule HE-E1's basis steps (run 33's stored rows on G(12)) by part, with d0 and both forms.
+  build   after the first push: P_pwf at the 16 nodes and G(12)'s 8 P2 nodes (he_2p_pwf.rows), stored in ROWS;
+  g12     the proxy against G(12) in helium on those builds (omega 2, r2xa at extra 0 and 1).
 """
 import json
 import os
@@ -385,7 +390,79 @@ def print_s2():
         return res
 
 
+# ------------------------------------- after the first push: the proxy in helium, on small builds with both node sets
+
+HE_STEPS2 = (("he 2 r2xa P2", "he 2 r2xa extra1 P2", "extra power 0 -> 1 at omega 2"),)
+
+
+def build(ladder, omega, workers, extra=0):
+    """P_pwf of 2³P (he_2p_pwf.rows, approximate 2³S vector as he_2p_pwf_gap's `approx`) at the 16 stored nodes and
+    G(12)'s 8 P2 nodes with k >= 300 (hyd_ver_gap.p2_nodes), stored in ROWS under "he OMEGA LADDER[ extraN] P2"."""
+    import he_2p_pwf as pw
+    import he_2p_pwf_gap as pg
+    import hyd_ver_gap as vg
+    pg.install()
+    ks = tuple(KS16) + tuple(vg.p2_nodes())
+    r = pw.rows(omega, ladder, workers, ks=ks, approx=True, extra=extra)
+    key = f"he {omega} {ladder}" + (f" extra{extra}" if extra else "") + " P2"
+    import fcntl
+    import tempfile
+    with open(os.path.join(tempfile.gettempdir(), "he_2p_pwf_shift_rows.lock"), "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        store = json.load(open(ROWS)) if os.path.exists(ROWS) else {}
+        store[key] = r
+        tmp = f"{ROWS}.{os.getpid()}.tmp"
+        with open(tmp, "w") as fh:
+            json.dump(store, fh, indent=0)
+        os.replace(tmp, ROWS)
+    return key
+
+
+def g12_steps(wanted=HE_STEPS2):
+    """Per built step and part: d0/Delta gap and the EFGHI tail per Delta gap by the proxy (the 16 nodes' 7 points in
+    (300, 1e4)) and by G(12)'s 8 P2 nodes."""
+    import hyd_ver_gap as vg
+    store = json.load(open(ROWS))
+    out = {}
+    with mp.workdps(40):
+        p2 = vg.p2_nodes()
+        for a, b, _ in wanted:
+            if a not in store or b not in store:
+                continue
+            ra, rb = store[a], store[b]
+            assert ra["A1 direct"] == rb["A1 direct"]
+            for part in ("B", "A", "Q"):
+                dg = mp.mpf(rb["limit"][part]) - mp.mpf(ra["limit"][part])
+                ya = {e["k"]: mp.mpf(e["k"]) * mp.mpf(e[part]) for e in ra["rows"]}
+                yb = {e["k"]: mp.mpf(e["k"]) * mp.mpf(e[part]) for e in rb["rows"]}
+                pr = fits([(mp.mpf(k), yb[k] - ya[k]) for k in KS16[1:]], (G12_WINDOW,))
+                gg = fits([(mp.mpf(k), yb[k] - ya[k]) for k in p2], (G12_WINDOW,))
+                out[(a, b, part)] = {"dg": dg, "proxy_d0": pr[("EFGHI+d", G12_WINDOW)][1] / dg,
+                                     "g12_d0": gg[("EFGHI+d", G12_WINDOW)][1] / dg,
+                                     "proxy_T": pr[("EFGHI", G12_WINDOW)][0] / dg, "g12_T": gg[("EFGHI", G12_WINDOW)][0] / dg,
+                                     "dY 1e4": (yb["10000"] - ya["10000"]) / dg}
+    return out
+
+
+def print_g12():
+    with mp.workdps(40):
+        res = g12_steps()
+        print("## Helium P_pwf on both node sets (small builds after the first push; estimates)")
+        for (a, b, part), v in res.items():
+            print(f"  {a} -> {b} {part}: Delta gap {mp.nstr(v['dg'], 4)}, Delta Y(1e4)/Delta gap {mp.nstr(v['dY 1e4'], 4)}; "
+                  f"d0/Delta gap G(12) {mp.nstr(v['g12_d0'], 5)} proxy {mp.nstr(v['proxy_d0'], 5)}; EFGHI tail/Delta gap "
+                  f"G(12) {mp.nstr(v['g12_T'], 5)} proxy {mp.nstr(v['proxy_T'], 5)} (ratio {mp.nstr(v['proxy_T'] / v['g12_T'], 4)})")
+        return res
+
+
 def main(argv):
+    if len(argv) > 1 and argv[1] == "build":     # build LADDER OMEGA WORKERS [extraN]
+        extra = next((int(w[5:]) for w in argv[5:] if w.startswith("extra")), 0)
+        print(build(argv[2], int(argv[3]), int(argv[4]), extra), flush=True)
+        return
+    if len(argv) > 1 and argv[1] == "g12":
+        print_g12()
+        return
     what = argv[1] if len(argv) > 1 else "all"
     workers = int(argv[2]) if len(argv) > 2 else 2
     print("W3c run 103: is P_pwf's basis gap for 2³P an offset of the rows on rule HE-E1's tail window? (blind; "
@@ -401,6 +478,9 @@ def main(argv):
         print()
     if what in ("s2", "all"):
         print_s2()
+        print()
+    if what == "all":
+        print_g12()
 
 
 if __name__ == "__main__":
