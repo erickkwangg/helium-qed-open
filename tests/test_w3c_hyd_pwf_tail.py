@@ -111,3 +111,21 @@ def test_low_part_is_small():
     lp = pt.low_part(steps=[("r2", "r2a"), ("r2xq", "r2xq5")])
     assert abs(lp[("r2", "r2a")] - mp.mpf("-4.56")) < mp.mpf("0.01")
     assert abs(lp[("r2xq", "r2xq5")] - mp.mpf("0.388")) < mp.mpf("0.001")
+
+
+def test_turn_on_is_set_by_the_electron():
+    """After the first push: one pair added at kappa. For the diffuse 2p (Z = 1) the step's Delta Y / Delta gap
+    reaches 1/2 near k = 3 and is about 1 from k = 30 on, wherever the pair sits (kappa 1 and 14 here); for the compact
+    1s (Z = 2) on r2xa it stays near 0.002 up to k = 1e4 and reaches 1/2 near k = 3.7e9 (about twice the ladder's top
+    squared) for a pair at 5 as for one at 28 (hyd_pwf_tail_turn_output.txt)."""
+    cases = {("2p", 1): ("r2", ("1", "14"), [10 ** (m / 2) for m in range(0, 11)]),
+             ("1s", 2): ("r2xa", ("5", "28"), [10 ** m for m in (2, 4, 9, 10, 11)])}
+    res = pt.turn_on(cases)
+    for kap, k_half in (("1", 3.06), ("14", 5.43)):
+        dg, ratio, half = res[("2p", 1, kap)]
+        assert abs(half * mp.mpf(kap) ** 2 / k_half - 1) < mp.mpf("0.01"), kap
+        assert all(mp.mpf("0.95") < r < mp.mpf("1.06") for k, r in ratio if k >= 30), kap
+    for kap in ("5", "28"):
+        dg, ratio, half = res[("1s", 2, kap)]
+        assert all(r < mp.mpf("0.003") for k, r in ratio if k <= 10 ** 4), kap
+        assert abs(half * mp.mpf(kap) ** 2 / mp.mpf("3.7e9") - 1) < mp.mpf("0.05"), kap

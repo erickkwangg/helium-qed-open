@@ -13602,7 +13602,7 @@ is compared with the lead's or a published value.
 ## 118. Run 102: P_pwf's analogue in the one-electron ladder model through rule HE-E1's tail estimator: an offset of the rows on the grid acts as an error in A₁, worth 16.5 × gap × K with EFGHI; a fitted offset removes it, but not P_ver's bottom kind (one electron only; no helium number)
 
 Code `hyd_pwf_tail.py` (new; output `hyd_pwf_tail_output.txt`, rows `hyd_pwf_tail_rows.json`), test
-`tests/test_w3c_hyd_pwf_tail.py` (6 tests, 5 s, in the fast set). One electron only: section 0's record of run 102 rules
+`tests/test_w3c_hyd_pwf_tail.py` (7 tests, 5 s, in the fast set; the seventh after the first push). One electron only: section 0's record of run 102 rules
 out helium numbers this run. FLINT balls at 400 bits; every number below is an estimate on a finite basis, measured
 against the reference L240, which is near-exact on the grid (section 102). Nothing here is compared with the lead's or a
 published value. No existing code file changed; nothing imports the new file but its test.
@@ -13679,3 +13679,13 @@ published value. No existing code file changed; nothing imports the new file but
   not used) and bounded one 1s step's d₀ share at 2 % (it is 2.8 %); its first run caught both.
 - Cost: the P2 rows of 52 bases in 33 s on two workers (L240 2 s a node), the tables 3 s from stored rows, the [1, 10]
   part 8 s, the tests 5 s.
+- **After the first push: where a piece of the gap shows on the grid** (`turn`; output `hyd_pwf_tail_turn_output.txt`;
+  rows not stored). One pair (n < 2) at κ added to a ladder basis; the step's ΔY/Δgap against k, from 1 to 10⁵ (2p) or 10
+  to 10¹² (1s). **The k where the shift appears is set by the electron, not by where the added pair sits.** For the
+  diffuse 2p (Z = 1, on r2) pairs at κ = 0.25 to 56 all give 0.076 to 0.21 at k = 1, reach 1/2 at k = 2.4 to 6.4, give
+  0.89 to 1.04 at k = 32 and 0.97 to 1.05 from k = 100 on. For the compact 1s (Z = 2, on r2xa, whose top is 40 960)
+  pairs at κ = 1, 5, 28 and 56 all give 0.0013 to 0.003 up to k = 10⁴ and reach 1/2 at k = 3.7 × 10⁹, 2.2 times the top
+  squared; pairs above the top (81 920 to 1.3 × 10⁶) reach 1/2 at 0.017 to 0.07 κ² and overshoot to 1.7 to 1.8 beyond.
+  So in a state like 2³P the part of a P_pwf gap that belongs to the diffuse electron should sit on the fit's window and
+  the part that belongs to the compact electron beyond it, whichever functions fill them; the fitted offset's d₀ reads
+  the first (proposal 3 above). The model has one electron, so this is a guess for helium, not a test. Cost 2 s.

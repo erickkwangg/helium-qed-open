@@ -6050,3 +6050,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 101:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs. This run broke the rule the same way for the tenth time.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 05:39 UTC — W3c Blind check of W3 (run 102, after the first push)
+- Did: Still run 102, still one electron only (the breach of the first entry). I asked where a missing piece of the basis must sit for its constant shift to show on the tail fit's range. In the model I added single extra functions at one exponent at a time and watched at which k the rows move.
+- Found:
+  - **The answer depends on the electron, not on where the added function sits.**
+  - For the diffuse 2p electron, every added function, from very wide (exponent 0.25) to fairly steep (56), shifts the rows by the full gap from k ≈ 30 on. So that electron's gap sits on the fit's range.
+  - For the compact 1s electron, every added function from exponent 1 to 56 moves the rows only near k ≈ 4 × 10⁹. That is about twice the square of the basis's steepest exponent, far beyond the fit's range.
+  - So in helium's 2³P, the fitted shift term of the first entry should pick out the 2p electron's part of P_pwf's gap. This is a guess from a one-electron model, not a helium test.
+  - Tests: `tests/test_w3c_hyd_pwf_tail.py` now has 7 tests (5 s) and passes. Section 118's test count was wrong after the new test, so I corrected it to 7. No code file outside `hyd_pwf_tail.py` changed.
+- Next: as in the first entry of run 102.
+- Status: in progress

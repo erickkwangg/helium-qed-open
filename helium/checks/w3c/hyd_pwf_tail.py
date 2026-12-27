@@ -31,6 +31,8 @@ FLINT balls at 400 bits; nothing compared with the lead's or a published value):
         left_d(b) = [I(ref) - I(b)] - d0[diff] (K - max(1, lo)) + T[diff],   diff = k^1.5 (Y_ref - Y_b).
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/hyd_pwf_tail.py [WORKERS]   (stored rows are read)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/hyd_pwf_tail.py turn        (after the first push: where a piece of
+                                                                              the gap shows on the grid)
 """
 import json
 import os
@@ -386,7 +388,48 @@ def low_part(name="2p", Z=1, steps=None):
     return out
 
 
+TURN = {("2p", 1): ("r2", ("0.25", "1", "2.5", "5", "7", "14", "28", "56"), [10 ** (m / 2) for m in range(0, 11)]),
+        ("1s", 2): ("r2xa", ("1", "5", "28", "56", "81920", "327680", "1310720"), [10 ** m for m in range(1, 13)])}
+
+
+def turn_on(cases=TURN):
+    """Run 102, after the first push: where a piece of the dphi gap shows on the grid. One pair (n < 2) at kappa added
+    to a ladder basis; the step's Delta Y / Delta gap against k, and the k where it first reaches 1/2 (log-linear
+    between the scan's points) over kappa^2. {(name, Z, kappa): (Delta gap, [(k, ratio)], k_half / kappa^2 or None)}.
+    Rows computed here, not stored (about a second per basis)."""
+    out = {}
+    with mp.workdps(40):
+        for (name, Z), (lab, kappas, kgrid) in cases.items():
+            base = hl.funcs_of(lab, Z, hl.CORE_N, hl.STEEP_N, name)
+            R0 = hl.GRows(name, Z, base)
+            l0 = mp.mpf(R0.limits()[0].mid().str(45, radius=False))
+            y0 = [mp.mpf(R0.parts(mp.nstr(mp.mpf(k), 30))[0].mid().str(45, radius=False)) for k in kgrid]
+            for kap in kappas:
+                R1 = hl.GRows(name, Z, base + [(n, kap) for n in range(hl.STEEP_N)])
+                dg = mp.mpf(R1.limits()[0].mid().str(45, radius=False)) - l0
+                y1 = [mp.mpf(R1.parts(mp.nstr(mp.mpf(k), 30))[0].mid().str(45, radius=False)) for k in kgrid]
+                ratio = [(mp.mpf(k), (b - a) / dg) for k, a, b in zip(kgrid, y0, y1)]
+                half = None
+                for (ka, ra), (kb, rb) in zip(ratio, ratio[1:]):
+                    if ra < mp.mpf("0.5") <= rb:
+                        u = mp.log(ka) + (mp.mpf("0.5") - ra) / (rb - ra) * (mp.log(kb) - mp.log(ka))
+                        half = mp.exp(u) / mp.mpf(kap) ** 2
+                        break
+                out[(name, Z, kap)] = (dg, ratio, half)
+    return out
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "turn":
+        print("Run 102, after the first push: where a piece of the dphi gap shows on the grid. One pair (n < 2) at kappa "
+              "added to a ladder basis: Delta gap, Delta Y / Delta gap at k, and the first k where it reaches 1/2, over "
+              "kappa^2")
+        res = turn_on()
+        for (name, Z, kap), (dg, ratio, half) in res.items():
+            print(f"  {name} Z {Z} + pair at kappa {kap:>8s}: Delta gap {mp.nstr(dg, 4):>11s}  k_half/kappa^2 "
+                  f"{mp.nstr(half, 3) if half is not None else '-':>7s}  ratio at k = " +
+                  ", ".join(f"{mp.nstr(k, 2)}: {mp.nstr(r, 3)}" for k, r in ratio))
+        return
     out = table(int(sys.argv[1]) if len(sys.argv) > 1 else 2)
     print("\nThe estimator's own error on the exact 2p rows (T - d0 (K - 1) - true; hyd_2p_pl1_tail's L240 rows), against "
           "He+'s of run 31 (EFGHI (300, 1e4) -0.0872, EFGHI+d -0.175):")
