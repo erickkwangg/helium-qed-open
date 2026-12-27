@@ -6528,3 +6528,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 116:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 19:35 UTC — W3c Blind check of W3 (run 117, after the first push)
+- Did: Still run 117, still blind. The first push made P_pwf's code take Φ at a different ω from its channel bases. I then ran the cheap test that run 113 ran for P_ver: how much of each part's large-k limit a channel basis misses (its "gap"), for Φ(2) to Φ(7) on two small channel builds (ω 2 and ω 3), after writing down what I expected.
+- Found:
+  - **P_pwf's gap follows the channel basis, not Φ**, as P_ver's did. On fixed channels it moves by at most 4 % from Φ(2) to Φ(7). Going from the ω 2 to the ω 3 channels cuts it 62 to 64 times (the δψ part) and 22 times (the Q part), at every Φ.
+  - So this cheap measure supports the same cheaper plan for P_pwf: Φ at ω 7 with lower-ω channels. The rows themselves are not tested yet; that needs P_pwf's row driver.
+  - The Q part's gap is the larger one, 2.5 to 7 times δψ's.
+  - My predictions: right on the flat gaps and the channel step; wrong on which part's gap is larger, and on the slowest case's time (4.9 minutes, not under 4).
+  - Tests: `tests/test_w3c_el1p_pwf.py` now has 3 tests; with `tests/test_w3c_el1p_rows.py` all 10 pass (116 s). The fast set ran at the start of this run (1 781 passed, 6 skipped).
+  - No new claim: no value was formed.
+- Next: as in run 117's first entry, starting with P_pwf's row driver (node solves in parallel) and its rows' separation test at small ω.
+- Status: in progress

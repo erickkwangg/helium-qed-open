@@ -15835,3 +15835,33 @@ comparison of strings.
   - My slip: my first `stored` output named run 84 for the '4 d4' record. It is run 81's (`he_2p_pwf_gap.py`'s
     docstring and the rows file's first commit). Fixed in the code, and the output remade before the commit.
   - Cost: `check` 56 s on 2 cores; `stored` 163 s on 2 workers (135 s when remade); the tests 89 s.
+- **After the push: P_pwf's basis gaps with Φ decoupled** (`he_el1p_pwf.py gaps`, reader `gaps_read`, output
+  `he_el1p_pwf_gaps_output.txt`, records `he_el1p_pwf_gaps.json`). The cheap measure, like section 129's for P_ver: no
+  node solve, only the sources and one S solve per channel. For each part u (δψ in forms (B) and (A), and Q), gap_u =
+  lim k T_u − A₁ direct_u, the basis limit's excess over A₁'s part computed on Φ directly (section 84's gap). Φ(2) to
+  Φ(7) on chan_for's channels on r2xa at ω_ch 2 (176, 145, 417 functions) and ω_ch 3 (334, 289, 835):
+
+  | ω_Φ | δψ (B), ω_ch 2 | δψ (B), ω_ch 3 | Q, ω_ch 2 | Q, ω_ch 3 |
+  |---|---|---|---|---|
+  | 2 | 0.07417 | 0.001179 | 0.1827 | 0.008337 |
+  | 3 | 0.07249 | 0.001144 | 0.1807 | 0.008349 |
+  | 4 | 0.07289 | 0.001165 | 0.1816 | 0.008197 |
+  | 5 | 0.07255 | 0.001136 | 0.1812 | 0.008106 |
+  | 6 | 0.07275 | 0.001135 | 0.1813 | 0.008099 |
+  | 7 | 0.07279 | 0.001137 | 0.1812 | 0.008095 |
+
+  1. **P_pwf's gap follows the channel basis, not Φ**, as P_ver's source gaps did (section 129). At fixed channels it
+     moves by at most 2.3 % (δψ) and 1.1 % (Q) from Φ(2) to Φ(7) at ω_ch 2, and 3.9 % and 3.1 % at ω_ch 3. From ω_ch
+     2 to 3 it falls 62 to 64 times for δψ (ratio 0.0156 to 0.0160 at every Φ) and 22 times for Q (0.0447 to 0.0462).
+     Form (A) behaves like form (B) (the output has both).
+  2. So on this cheap measure P_pwf, too, supports Φ at ω 7 with channels at a lower ω. The rows' steps are not
+     tested; that needs P_pwf's row driver with node solves in parallel (36 nodes, three solves each).
+  3. The Q part's gap is the larger one: 2.5 times δψ's at ω_ch 2 and 7 times at ω_ch 3.
+  - Predictions, written before the outputs (`/tmp`, copied here): (12) at fixed channels δψ's gap moves by less than
+    a factor 2 from Φ(4) to Φ(7): right (0.5 % at ω_ch 2, 2.6 % at ω_ch 3); (13) the ω_ch step is larger than any Φ
+    step from Φ(4) up: right; (14) Q's gap smaller than δψ's: wrong (larger in every case); (15) 0.5 to 4 minutes per
+    Φ: wrong at the top (Φ(7) on ω_ch 3 took 4.9 minutes).
+  - Test: `tests/test_w3c_el1p_pwf.py` now has 3 tests (the gaps' record holds the rows' limits and A₁ parts, and gap =
+    limit − A₁); it passes with `tests/test_w3c_el1p_rows.py` (10 tests, 116 s).
+  - Cost: the channel builds 19 s and 45 s; per Φ (phi, attach) 21 + 49 s at Φ(2) to 118 + 117 s at Φ(7) on ω_ch 2, and
+    up to 120 + 176 s at Φ(7) on ω_ch 3; the two jobs side by side on two cores each, 16 and 18 minutes.

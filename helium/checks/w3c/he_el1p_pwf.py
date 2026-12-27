@@ -24,6 +24,10 @@ route of he_2p_pk.Channels (approx=False) and others=None are taken; check (a) i
 
 Run:  python helium/checks/w3c/he_el1p_pwf.py check     (the coupled case on tiny omega 2 bases against he_2p_pwf.rows;
                                                          output he_el1p_pwf_check_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_pwf.py gaps OMEGA_CH LADDER OMEGAS_PHI [EXTRA [WORKERS]]
+          (run 117, after the first push: the basis gaps lim k T_u - A1 direct_u of P_pwf's parts for several Phi on
+          one channel build, no node solve; records he_el1p_pwf_gaps.json; NOTES.md section 133's last bullet)
+      python helium/checks/w3c/he_el1p_pwf.py gaps_read   (their table; output he_el1p_pwf_gaps_output.txt)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_pwf.py stored    (the coupled case on the channel bases of run
           81's stored record '4 d4' of he_2p_pwf_gap_rows.json, against it; a few minutes on 2 workers; output
           he_el1p_pwf_stored_output.txt)
@@ -262,6 +266,84 @@ def check(omega=2, ladder="r4"):
     return all(e for _, e in res), lines
 
 
+GAP_OUT = os.path.join(HERE, "he_el1p_pwf_gaps.json")
+
+
+def store_gap(key, rec, path=GAP_OUT):
+    """Add one record under a lock (two jobs may finish together)."""
+    import fcntl
+    import json
+    import tempfile
+    with open(os.path.join(tempfile.gettempdir(), "he_el1p_pwf_gaps.lock"), "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        allr = json.load(open(path)) if os.path.exists(path) else {}
+        allr[key] = rec
+        tmp = f"{path}.{os.getpid()}.tmp"
+        with open(tmp, "w") as fh:
+            json.dump(allr, fh, indent=1)
+        os.replace(tmp, path)
+
+
+def gaps(omega_ch, ladder, omegas_phi, extra=0, workers=1, ch=None, path=GAP_OUT):
+    """Run 117, after the first push: P_pwf's basis gaps gap_u = lim k T_u - A1 direct_u (u = B, A, Q; section 84's
+    gap of the delta psi part) for several Phi on one channel build, no node solve. Records under
+    "omega_Phi omega_ch ladder extraN" in he_el1p_pwf_gaps.json."""
+    import he_2p_pwf_gap as gap_mod
+    gap_mod.install()       # the dense ladders (r2xa and others) of he_2p_pwf_gap.EXTRA
+    ch = channel(omega_ch, ladder, extra) if ch is None else ch
+    out = {}
+    print(f"  channels omega_ch {omega_ch} {ladder} extra{extra}: { {L: d['n'] for L, d in ch['data'].items()} }, "
+          f"built in {ch['seconds']} s", flush=True)
+    for om in omegas_phi:
+        t = time.time()
+        ph = phi(om, workers=workers)
+        at = attach(ch, ph, workers)
+        with mp.workdps(40):
+            lim = {k: v.mid().str(20, radius=False) for k, v in at["lim"].items()}
+            gap = {k: mp.nstr(mp.mpf(lim[k]) - at["a1"][k], 8) for k in SGN}
+            rec = {"omega_phi": om, "omega_ch": omega_ch, "ladder": ladder, "extra": extra,
+                   "channels": {L: d["n"] for L, d in ch["data"].items()}, "N_dpsi": len(ph["fb"]),
+                   "limit": lim, "A1 direct": {k: mp.nstr(v, 20) for k, v in at["a1"].items()}, "gap": gap,
+                   "k0": at["k0"].mid().str(20, radius=False),
+                   "seconds": {"channel": ch["seconds"], "phi": ph["seconds"], "attach": at["seconds"],
+                               "this Phi": round(time.time() - t)}}
+        key = f"{om} {omega_ch} {ladder} extra{extra}"
+        store_gap(key, rec, path)
+        out[key] = rec
+        print(f"  {key}: gap B {gap['B']}, A {gap['A']}, Q {gap['Q']}; delta psi {rec['N_dpsi']} functions; "
+              f"{rec['seconds']}", flush=True)
+    return out
+
+
+def gaps_read(path=GAP_OUT, ladder="r2xa", extra=0):
+    """The gaps' table: per part, gap(Phi, omega_ch) for every stored pair, and the ratio between channel bases."""
+    import json
+    allr = json.load(open(path, encoding="utf-8"))
+    recs = {(r["omega_phi"], r["omega_ch"]): r for r in allr.values() if r["ladder"] == ladder and r["extra"] == extra}
+    oms = sorted({om for om, _ in recs})
+    chs = sorted({c for _, c in recs})
+    lines = [f"he_el1p_pwf.py gaps (W3c run 117): P_pwf's basis gaps gap_u = lim k T_u - A1 direct_u on chan_for's "
+             f"channels at omega_ch {chs} ({ladder}, extra {extra}), Phi(omega_Phi) decoupled; u = B and A (delta psi's "
+             "forms), Q (the Q part). Estimates; no value of E_L1.",
+             "channels: " + "; ".join(f"omega_ch {c}: {next(r['channels'] for (o, cc), r in recs.items() if cc == c)}"
+                                      for c in chs)]
+    with mp.workdps(30):
+        for u in ("B", "A", "Q"):
+            lines.append(f"part {u}: omega_Phi | " + " | ".join(f"gap at omega_ch {c}" for c in chs)
+                         + (f" | ratio omega_ch {chs[-1]}/{chs[0]}" if len(chs) > 1 else ""))
+            for om in oms:
+                g = [recs[(om, c)]["gap"][u] if (om, c) in recs else "-" for c in chs]
+                ratio = ""
+                if len(chs) > 1 and all(x != "-" for x in g):
+                    ratio = " | " + mp.nstr(mp.mpf(g[-1]) / mp.mpf(g[0]), 4)
+                lines.append(f"  {om} | " + " | ".join(g) + ratio)
+    lines.append("seconds per Phi (phi, attach): " + "; ".join(
+        f"({om}, {c}): {recs[(om, c)]['seconds']['phi']}, {recs[(om, c)]['seconds']['attach']}"
+        for om, c in sorted(recs)))
+    print("\n".join(lines))
+    return lines
+
+
 STORED = ("he_2p_pwf_gap_rows.json", "4 d4", 4, "d4")     # run 81's record (he_2p_pwf_gap.py: ladder d4, 7 nodes)
 
 
@@ -289,6 +371,15 @@ def stored(case=STORED, workers=2):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "gaps_read":
+        lines = gaps_read()
+        with open(os.path.join(HERE, "he_el1p_pwf_gaps_output.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+        sys.exit(0)
+    if a and a[0] == "gaps":        # gaps OMEGA_CH LADDER OMEGAS_PHI [EXTRA [WORKERS]]
+        gaps(int(a[1]), a[2], [int(x) for x in a[3].split(",")], int(a[4]) if len(a) > 4 else 0,
+             int(a[5]) if len(a) > 5 else 1)
+        sys.exit(0)
     if a and a[0] == "stored":
         ok, lines = stored()
         with open(os.path.join(HERE, "he_el1p_pwf_stored_output.txt"), "w", encoding="utf-8") as fh:

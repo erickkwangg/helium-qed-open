@@ -47,3 +47,24 @@ def test_decoupled_phi_on_the_same_channels(tiny):
     assert all(a[p] != b[p] for a, b in zip(r2["rows"], r3["rows"]) for p in ("B", "A", "Q"))
     s_after = ch["data"]["S"]["s"].str(30) if hasattr(ch["data"]["S"]["s"], "str") else str(ch["data"]["S"]["s"])
     assert s_after == s_before and "b" not in ch["data"]["S"]
+
+
+def test_gaps_are_limit_minus_a1(tiny, tmp_path):
+    """gaps' record carries the same basis limits and A1 parts as the rows' record of that Phi, and gap = limit - A1
+    direct for each part (B, A, Q), on the tiny channels."""
+    import json
+    import mpmath as mp
+    _, ch = tiny
+    path = str(tmp_path / "g.json")
+    out = F.gaps(2, "r4", [2], ch=ch, path=path)
+    rec = out["2 2 r4 extra0"]
+    assert json.load(open(path))["2 2 r4 extra0"] == rec
+    ref = F.rows(ch, F.phi(2), ["1"])
+    with mp.workdps(40):
+        for k in F.SGN:         # gaps stores 20 digits, the rows' record 16
+            for f in ("limit", "A1 direct"):
+                a, b = mp.mpf(rec[f][k]), mp.mpf(ref[f][k])
+                assert abs(a - b) <= 1e-15 * abs(b), (f, k)
+            g = mp.mpf(rec["limit"][k]) - mp.mpf(rec["A1 direct"][k])
+            assert abs(g - mp.mpf(rec["gap"][k])) < 1e-6 * max(abs(g), mp.mpf("1e-12"))
+    assert rec["channels"] == F.TINY and rec["k0"] == ref["k0"]
