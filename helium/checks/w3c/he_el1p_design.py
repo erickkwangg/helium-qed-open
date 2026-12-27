@@ -20,7 +20,13 @@ Two sample sizes with one seed share their first functions (random.sample picks 
 time into a cost per function and one per element. That tests whether the cost per element at omega 7 is the omega 4
 one, as the table assumes.
 
+`gaps` reads the source gaps c_L(Phi) - c_L(basis) of P_ver's ³Pᵉ and ³Dᵉ channels, plain and with the draft's sets, at
+omega 4 (stored outputs of runs 97 and 99: he_2p_ver_pe_v_output.txt, he_2p_ver_pe_tail_output.txt) and omega 5 (this
+run's he_2p_ver_pe_v.py `proj`, he_2p_ver_pe_tail.py `projde` and `exact`, kept in he_el1p_design_gaps_output.txt),
+and forms section 115's bound gap x K_below x A from them.
+
 Run:  python helium/checks/w3c/he_el1p_design.py            (about 10 s; output he_el1p_design_output.txt)
+      python helium/checks/w3c/he_el1p_design.py gaps       (under 1 s; reads stored outputs only)
       OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_design.py hbcost OMEGA M SEED   (output
       he_el1p_design_hbcost_output.txt: omega 4 and 7, M 24 and 48, seed 112, four jobs side by side, 10 to 45 s each)
 """
@@ -183,8 +189,67 @@ def fit_cost(m1, t1, m2, t2):
     return (t1 - b * e1) / m1, b
 
 
+GAP_FILES = {"w5": "he_el1p_design_gaps_output.txt", "pe4": "he_2p_ver_pe_v_output.txt",
+             "tail4": "he_2p_ver_pe_tail_output.txt"}
+
+
+def _read(name):
+    with open(os.path.join(HERE, GAP_FILES[name]), encoding="utf-8") as f:
+        return f.read()
+
+
+def gap_values():
+    """{(omega, channel, basis): (functions, gap)} from the stored outputs (mpmath numbers at 30 digits)."""
+    import re
+    import mpmath as mp
+    mp.mp.dps = 30
+    w5 = _read("w5")
+    exact = {}
+    for om, cpe, cde in re.findall(r"on Phi directly at omega (\d) [^\n]*\n(?:.*\n)*?\s+c_S \S+, c_Pe (\S+), c_De (\S+);",
+                                   w5):
+        exact[int(om)] = {"Pe": mp.mpf(cpe), "De": mp.mpf(cde)}
+    c = {}
+    pe4 = _read("pe4")
+    c[(4, "Pe", "plain")] = (441, re.search(r"\n  base: 441 functions, c_Pe (\S+)\n", pe4).group(1))
+    tail4 = _read("tail4")
+    c[(4, "Pe", "sets")] = (546, re.search(r"set:5,3/5@4\+set:5,2@4\+set:5/4,2@4: 546 functions, c_Pe (\S+),", tail4).group(1))
+    c[(4, "De", "plain")] = (1270, re.search(r"³Dᵉ 4 r2xa base: 1270 functions, c_De (\S+) ", tail4).group(1))
+    c[(4, "De", "sets")] = (1550, re.search(r"³Dᵉ 4 r2xa set:5,3/5@4\+set:5,2@4\+set:5/4,2@4\+set:5/2,2@4: 1550 functions, "
+                                            r"c_De (\S+) ", tail4).group(1))
+    m = re.search(r"\n  base: (\d+) functions, c_Pe (\S+), gap", w5)
+    c[(5, "Pe", "plain")] = (int(m.group(1)), m.group(2))
+    m = re.search(r"\n  set:5,3/5@5\+set:5,2@5\+set:5/4,2@5: (\d+) functions, c_Pe (\S+), gap", w5)
+    c[(5, "Pe", "sets")] = (int(m.group(1)), m.group(2))
+    m = re.search(r"³Dᵉ 5 r2xa base: (\d+) functions, c_De (\S+) ", w5)
+    c[(5, "De", "plain")] = (int(m.group(1)), m.group(2))
+    m = re.search(r"³Dᵉ 5 r2xa set:5,3/5@5\+set:5,2@5\+set:5/4,2@5\+set:5/2,2@5: (\d+) functions, c_De (\S+) ", w5)
+    c[(5, "De", "sets")] = (int(m.group(1)), m.group(2))
+    return {key: (n, exact[key[0]][key[1]] - mp.mpf(v)) for key, (n, v) in c.items()}
+
+
+def print_gaps():
+    import mpmath as mp
+    g = gap_values()
+    print("W3c run 112: the source gaps c_L(Phi) - c_L(basis) of P_ver's ³Pᵉ and ³Dᵉ channels on r2xa, plain (chan_for's) "
+          "and with the draft's sets, at omega 4 (stored outputs of runs 97 and 99) and omega 5 (this run); section 115's "
+          f"bound gap x K_below x A with K_below {K_BELOW:.1e} (NOTES.md section 128). Estimates on finite bases.", flush=True)
+    for om in (4, 5):
+        for L in ("Pe", "De"):
+            (n0, g0), (n1, g1) = g[(om, L, "plain")], g[(om, L, "sets")]
+            bnd = ", ".join(f"A {a} ({f}) {float(g1) * K_BELOW * a:.2e}" for f, a in A_BY_FORM.items())
+            print(f"  omega {om} {L}: plain {n0} functions, gap {mp.nstr(g0, 5)}; sets {n1}, gap {mp.nstr(g1, 5)}; "
+                  f"plain/sets {mp.nstr(g0 / g1, 4)}; bound {bnd}", flush=True)
+    for L in ("Pe", "De"):
+        for b in ("plain", "sets"):
+            print(f"  {L} {b}: gap at omega 5 / gap at omega 4 = {mp.nstr(g[(5, L, b)][1] / g[(4, L, b)][1], 4)}",
+                  flush=True)
+    return g
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "hbcost":
+    if len(sys.argv) > 1 and sys.argv[1] == "gaps":
+        print_gaps()
+    elif len(sys.argv) > 1 and sys.argv[1] == "hbcost":
         om, m, seed = (int(x) for x in sys.argv[2:5])
         n, el, dt = hbcost(om, m, seed)
         print(f"hbcost omega {om}: four-set ³Dᵉ basis on r2xa {n} functions, sample {m} (seed {seed}), {el} elements, "

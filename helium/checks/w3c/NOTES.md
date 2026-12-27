@@ -4198,7 +4198,10 @@ to 59 and 83 to 89, the lines naming the double pole (cut at 260 characters), an
 110's end and run 111's record); W3c's own code (the first docstring lines of 22 files; `he_2p_ver_pe_tail.py` lines 360
 to 420; `he_2p_ver_pe_v.py`'s docstring start, `def` lines, `parse`, `pe_basis` and `sizes`; `he_2p_pwf_cap.py`'s
 `sizes` and imports; `he_2p_ver_pe.py`'s `rows_one` and `install`; `he_2p_verk.py`'s `channel_data` start and lines 46
-to 68; `he_2p_ver.py`'s `build`; `he_2p_pwf_gap.py`'s `install`; the `FORMS` lines of `hep_el1_tail.py`; the `def` lines
+to 68; `he_2p_ver.py`'s `build`; `he_2p_ver_pe_v.py` lines 174 to 260 and 400 to 412 (`proj`, `exact_c`, `print_proj`
+and the command line); `he_2p_ver_pe_tail.py` lines 427 to 495 (`proj_de` and `main`); the lines of
+`he_2p_ver_sets_output.txt`, `he_2p_ver_pe_tail_output.txt` and `he_2p_ver_pe_v_output.txt` naming the ω 4 r2xa bases'
+sizes (cut at 220 characters); `he_2p_pwf_gap.py`'s `install`; the `FORMS` lines of `hep_el1_tail.py`; the `def` lines
 of `he_el1.py`; `tests/test_w3c_el3p_r2_w7_parts.py` lines 1 to 40); `tools/test_shards.py` lines 1 to 40; a count of
 the modules `he_el1p_design.py` loads from `helium/w3/` (0); `nproc`, `free`, `lscpu`'s CPU lines, the CPUs' sibling
 lists, `uptime` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy of the
@@ -4211,9 +4214,9 @@ claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L 
 
 **Decision for run 112.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
 97, 99 to 101 and 103 to 111: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no DGX
-Spark run. So this run took up section 127's proposal 3 without a job: rule HE2P-E1's draft, its bases' sizes and a
-timing of H_B's elements on samples (section 128). Its transcript holds no number of the lead's, so later runs may read
-it.
+Spark run. So this run took up section 127's proposal 3 without a job: rule HE2P-E1's draft, its bases' sizes, a timing
+of H_B's elements on samples and, after the first push, the set bases' source gaps at ω 5 (section 128). Its transcript
+holds no number of the lead's, so later runs may read it.
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -14881,9 +14884,9 @@ HE2P-E2 and HE2P-E3 were. Until then any clause may change without a deviation. 
 proposals of sections 83 to 122 that later sections did not overturn (those sections' 45 top-level bullets that name
 rule HE2P-E1 or are headed "What it means" or "What this gives", read in full this run), names those that later sections
 replaced, and lists what is open. New this run: the proposed bases' sizes at ω 4 to 7 from W3c's own basis builders,
-without building a matrix (`he_el1p_design.py`, output `he_el1p_design_output.txt`; `tests/test_w3c_el1p_design.py`, 6
-tests, about 2 s), and the cost of H_B's elements at ω 7 against ω 4 on samples (`hbcost`). The sizes reproduce all
-eight that earlier sections recorded at ω 4. Every number here is an estimate or a proposal.
+without building a matrix (`he_el1p_design.py`, output `he_el1p_design_output.txt`; `tests/test_w3c_el1p_design.py`, 7
+tests (6 at the first push), about 2 s), and the cost of H_B's elements at ω 7 against ω 4 on samples (`hbcost`). The
+sizes reproduce all eight that earlier sections recorded at ω 4. Every number here is an estimate or a proposal.
 
 - **Definition** (settled; rule HE-E1's, section 44). E_L1(2³P) = (2/3π) I1, I1 = ∫₀^∞ [kP_L1 − A₁ − B₁/√k − (C₁ ln k +
   D₁)/k θ(k − 1)] dk, kP_L1,N = k(T_A,N + T_Q,N + P_ver,N): P_pwf = T_A + T_Q (δψ part and Q part) in the three even
@@ -14987,7 +14990,8 @@ eight that earlier sections recorded at ω 4. Every number here is an estimate o
   1. The ω plan: the main ω (6, 7, or Φ(8)), the ω correction, and whether P_ver's code decouples Φ's ω from the
      channels'.
   2. P_pwf's ³Pᵉ and ³Dᵉ bases (with P_ver's sets or not) and how many extra powers.
-  3. Whether basis steps at ω 4 or 5 may stand for the main ω (plan 2's assumption), and which one step tests it.
+  3. Whether basis steps at ω 4 or 5 may stand for the main ω (plan 2's assumption), and which one step tests it
+     (the sources' gaps shrink from ω 4 to 5, the last bullet below; the rows' steps are not tested).
   4. The formula's own error in u_D for 2³P.
   5. How W3c3's records enter (above).
   6. The closed form for the two parts' pole parts, and its test.
@@ -14999,6 +15003,33 @@ eight that earlier sections recorded at ω 4. Every number here is an estimate o
   `needs-spark` task for its rows beside W3c2 and W3c3.
 - **Decision.** The draft is recorded and no clause is fixed. A later blind run settles items 1 to 7, writes the code,
   and pushes the rule before any of its rows. No prediction was written before the sizes were counted.
+- **After the first push: the set bases' source gaps at ω 5** (open item 3, one cheap test). The gap c_L(Φ) − c_L(basis)
+  of P_ver's ³Pᵉ and ³Dᵉ sources (section 113's cheap guard: exact S and b, no H_B) at ω 5 on r2xa, plain and with the
+  draft's sets, against the stored ω 4 values (`he_2p_ver_pe_v.py proj` and `exact`, `he_2p_ver_pe_tail.py projde`;
+  their printouts kept in `he_el1p_design_gaps_output.txt`; reader `he_el1p_design.py gaps`, output
+  `he_el1p_design_gaps_reading_output.txt`; a seventh test). Gaps, with the number of functions:
+
+  | ω | ³Pᵉ plain | ³Pᵉ three sets | ³Dᵉ plain | ³Dᵉ four sets |
+  |---|---|---|---|---|
+  | 4 | 8.90 × 10⁻⁸ (441) | 1.76 × 10⁻¹⁰ (546) | 1.01 × 10⁻⁷ (1 270) | 2.01 × 10⁻¹⁰ (1 550) |
+  | 5 | 1.08 × 10⁻⁸ (602) | 2.74 × 10⁻¹² (770) | 1.08 × 10⁻⁸ (1 726) | 5.77 × 10⁻¹² (2 174) |
+
+  1. From ω 4 to 5 the plain gaps fall about 8- to 9-fold (ratios 0.121 and 0.108) and the set bases' 35- to 64-fold
+     (0.029 for ³Dᵉ, 0.016 for ³Pᵉ). At ω 5 the sets cut the gap 1 879-fold (³Dᵉ) and 3 939-fold (³Pᵉ), against about
+     500 at ω 4.
+  2. With section 115's K_below 1.6 × 10⁶ and A 25 to 37.6, the bound gap × K_below × A falls to 1.10 to 1.65 × 10⁻⁴
+     (³Pᵉ) and 2.31 to 3.47 × 10⁻⁴ (³Dᵉ) at ω 5, from 0.007 to 0.012 at ω 4. That assumes K and A carry over to ω 5,
+     which no build has tested; the kind of what the sets leave at ω 5 is not measured.
+  3. For open item 3: this gap, the cheap measure of P_ver's bottom-kind basis error, shrinks with ω in both channels,
+     plain and with the sets, so a basis term measured at ω 4 overstates it at ω 5. It is one quantity; the rows' steps
+     (ladder, extra powers, steep pairs) need builds.
+  - Predictions, written before the outputs (`/tmp`, copied here): (a), (b) every gap smaller at ω 5 than at ω 4:
+    right; inside the ranges I gave (plain 1.5 to 4 × 10⁻⁸ for ³Pᵉ and 2 to 6 × 10⁻⁸ for ³Dᵉ, sets 3 to 15 × 10⁻¹¹ and
+    4 to 18 × 10⁻¹¹): wrong, every gap fell further. (c) The sets cut the gap 100- to 1 000-fold at ω 5: wrong (1 879
+    and 3 939). (d) The ³Pᵉ job 2 to 5 minutes and under 4 GB: right (2.2 minutes, 1.5 GB); the ³Dᵉ job about 7
+    minutes per basis and under 4 GB: wrong (166 and 249 s, 7 minutes in all; 6.6 GB).
+  - Cost: the ³Pᵉ job 2.2 minutes and 1.5 GB, the ³Dᵉ job 7.0 minutes and 6.6 GB, one worker each on its own core;
+    `exact` a few seconds per ω; the reader under 1 s.
 - Not covered: any build or row; the cost of the solves and of P_pwf's builds above ω 4; whether the bases nest across
   ω; the lead's record (not opened).
 - My slips: the order slip of section 0. My first test draft held one element count typed by hand (1 201 525 for

@@ -1,0 +1,9 @@
+W3c run 112: the source gaps c_L(Phi) - c_L(basis) of P_ver's ³Pᵉ and ³Dᵉ channels on r2xa, plain (chan_for's) and with the draft's sets, at omega 4 (stored outputs of runs 97 and 99) and omega 5 (this run); section 115's bound gap x K_below x A with K_below 1.6e+06 (NOTES.md section 128). Estimates on finite bases.
+  omega 4 Pe: plain 441 functions, gap 8.9011e-8; sets 546, gap 1.7638e-10; plain/sets 504.6; bound A 37.6 (EFGHI) 1.06e-02, A 25.0 (EFGHI+d) 7.06e-03
+  omega 4 De: plain 1270 functions, gap 1.0078e-7; sets 1550, gap 2.0126e-10; plain/sets 500.7; bound A 37.6 (EFGHI) 1.21e-02, A 25.0 (EFGHI+d) 8.05e-03
+  omega 5 Pe: plain 602 functions, gap 1.0789e-8; sets 770, gap 2.7388e-12; plain/sets 3939.0; bound A 37.6 (EFGHI) 1.65e-04, A 25.0 (EFGHI+d) 1.10e-04
+  omega 5 De: plain 1726 functions, gap 1.0841e-8; sets 2174, gap 5.7706e-12; plain/sets 1879.0; bound A 37.6 (EFGHI) 3.47e-04, A 25.0 (EFGHI+d) 2.31e-04
+  Pe plain: gap at omega 5 / gap at omega 4 = 0.1212
+  Pe sets: gap at omega 5 / gap at omega 4 = 0.01553
+  De plain: gap at omega 5 / gap at omega 4 = 0.1076
+  De sets: gap at omega 5 / gap at omega 4 = 0.02867

@@ -71,3 +71,18 @@ def test_fit_cost_is_exact_on_synthetic_times_and_samples_share_their_start():
     random.seed(112)
     s48 = random.sample(basis, 48)
     assert all(x is y for x, y in zip(s24, s48[:24]))
+
+
+def test_gap_reader_matches_the_stored_omega_4_gaps_and_reads_omega_5():
+    """gaps: the omega 4 gaps formed from the stored c_L and this run's exact_c(4) equal the gaps runs 97 and 99 printed
+    (8.9011e-8 and 1.7638e-10 for ³Pᵉ; about 1.0e-7 and 2.0e-10 for ³Dᵉ, section 115); omega 5's gaps are positive (a
+    projection's norm cannot exceed c_L(Phi)) and the sets shrink them."""
+    g = D.gap_values()
+    assert g[(4, "Pe", "plain")][0] == 441 and abs(float(g[(4, "Pe", "plain")][1]) / 8.9011e-8 - 1) < 1e-4
+    assert g[(4, "Pe", "sets")][0] == 546 and abs(float(g[(4, "Pe", "sets")][1]) / 1.7638e-10 - 1) < 1e-4
+    assert 0.95e-7 < float(g[(4, "De", "plain")][1]) < 1.05e-7 and 1.9e-10 < float(g[(4, "De", "sets")][1]) < 2.1e-10
+    sizes5 = {L: D.sizes("r2xa", 5) for L in ("x",)}["x"]
+    assert g[(5, "Pe", "plain")][0] == sizes5[("plain extra0", "Pe")] and g[(5, "Pe", "sets")][0] == 770
+    assert g[(5, "De", "plain")][0] == sizes5[("plain extra0", "De")] and g[(5, "De", "sets")][0] == 2174
+    for L in ("Pe", "De"):
+        assert 0 < g[(5, L, "sets")][1] < g[(5, L, "plain")][1]

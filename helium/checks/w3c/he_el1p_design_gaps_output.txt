@@ -1,0 +1,21 @@
+W3c run 112: inputs of he_el1p_design.py gaps (NOTES.md section 128): exact_c at omega 4 and 5, and the omega 5 source projections of P_ver's ³Pᵉ and ³Dᵉ channels on r2xa, plain and with the draft's sets; each job one worker pinned to its own core (the ³Pᵉ job and exact 5 on core 0, the ³Dᵉ job on core 1); only the printouts' lines and /usr/bin/time's wall time and memory are kept. Estimates on finite bases; no row, no integral over k, no QED number.
+== python helium/checks/w3c/he_2p_ver_pe_v.py exact 4
+W3c run 97: the channels' basis constants c_L = W_L |Psi_L|^2/(2N) on Phi directly at omega 4 (no channel basis; NOTES.md section 113). Exact integrals of the finite Phi, evaluated at he_2p_ea.DPS digits.
+  N 13.70099122363550593852371, <P^2> 4.137326448194273025347149; |Psi_0|^2 18.24365157781885244923696, |Psi_1|^2 38.44182177820594199734867; check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -3.6863e-47
+  c_S 0.2219261764840637670557642, c_Pe 0.7014423473224726057531409, c_De 1.145294700290600139864669; sum - <P^2>/2 = 0.0
+== python helium/checks/w3c/he_2p_ver_pe_v.py exact 5
+W3c run 97: the channels' basis constants c_L = W_L |Psi_L|^2/(2N) on Phi directly at omega 5 (no channel basis; NOTES.md section 113). Exact integrals of the finite Phi, evaluated at he_2p_ea.DPS digits.
+  N 14.61617086048403966224226, <P^2> 4.137224190992072512995001; |Psi_0|^2 19.46153444577512712770233, |Psi_1|^2 41.00884121789285822777047; check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = 2.0262e-46
+  c_S 0.221917840538191237640204, c_Pe 0.7014292869407312717884442, c_De 1.145264968017113747068852; sum - <P^2>/2 = 0.0
+== OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe_v.py proj r2xa 5 base set:5,3/5@5+set:5,2@5+set:5/4,2@5
+W3c run 97: the ³Pᵉ velocity source's projection c_Pe = W_Pe b^T S^-1 b/(2N) on variants of chan_for's ³Pᵉ basis at omega 5 on r2xa (no H_B matrices), and its gap to c_Pe(Phi) = 0.7014292869407312717884 (exact_c) (NOTES.md section 113). Estimates on finite bases.
+  base: 602 functions, c_Pe 0.70142927615157888898, gap 1.0789e-8
+  set:5,3/5@5+set:5,2@5+set:5/4,2@5: 770 functions, c_Pe 0.70142928693799244136, gap 2.7388e-12
+  time: Elapsed (wall clock) time (h:mm:ss or m:ss): 2:13.40
+  time: Maximum resident set size (kbytes): 1542072
+== OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_pe_tail.py projde r2xa 5 base set:5,3/5@5+set:5,2@5+set:5/4,2@5+set:5/2,2@5
+W3c run 99: the ³Dᵉ source's projection c_De on chan_for's ³Dᵉ basis at omega 5 on r2xa (no H_B; NOTES.md section 115). Exact S and b, approximate solve. Estimates on finite bases.
+  ³Dᵉ 5 r2xa base: 1726 functions, c_De 1.145264957175929986283 (166 s)
+  ³Dᵉ 5 r2xa set:5,3/5@5+set:5,2@5+set:5/4,2@5+set:5/2,2@5: 2174 functions, c_De 1.145264968011343140831 (249 s)
+  time: Elapsed (wall clock) time (h:mm:ss or m:ss): 6:59.57
+  time: Maximum resident set size (kbytes): 6629624
