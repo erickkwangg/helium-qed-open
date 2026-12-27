@@ -5896,3 +5896,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 02:32 UTC — W3c Blind check of W3 (run 98)
+- Did: Run 98 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (2271634), so nothing to fix.
+  - **Not blind to the lead this run.** My third command was a `grep` of the task list, the slip of runs 12, 40, 43, 46, 55, 66, 79 and 86. It showed the start of the lead's (W3's) status line: its final 2³S values, three 2³P constants and its E_L2 of 2³P. `helium/checks/w3c/NOTES.md` section 0 records this by kind, without the numbers. As in those runs, this run formed no helium number, wrote no rule and compared nothing. Later W3c runs should not read this run's transcript.
+  - **So I tested run 97's proposal on a one-electron model.** Run 97 found that P_ver's ³Pᵉ part of 2³P misses one piece of its "source" on each basis. Each basis step moved the k integral below 10⁴ by K times the step's change of that gap, with K about 1.2 to 1.4 million. It proposed to count gap × K in the uncertainty. The piece is the gradient of the inner 1s electron's orbital. He⁺(1s) has exactly that source, and its answer is known. New code builds the same quantity for He⁺ on bases shaped like helium's.
+- Found:
+  - **The model has helium's K.** Every bottom step, extra power and added set gives K = 1.36 to 1.53 million (helium: 1.21 to 1.39 million). So K belongs to the 1s electron's source itself, not to helium's correlation. That explains why one K fit all of run 97's steps.
+  - K hardly depends on where the missing piece sits below the steep functions: 1.36 to 1.40 million for exponents from 0.7 to 25.
+  - **As an estimate, gap × 1.4 million is good to about 16 %** while that piece dominates. A K of 1.6 million covers every such basis of the model.
+  - **But it is not a bound.** Once the piece is filled, what is left is of another kind (closer to the nucleus than the steepest functions reach), with the other sign and a ratio 30 times larger. It is tiny there (10⁻⁵ of the piece).
+  - **The piece also moves the rows above 10⁴,** about 25 times more on 10⁴ to 10⁵ than below 10⁴. Helium's steps grew with k the same way. So a K for the region below 10⁴ does not cover the tail.
+  - **What it means (a proposal).** Rule HE2P-E1 should keep run 97's added functions, use K = 1.6 million, also measure each step above 10⁴, and tell the two kinds of residual apart by how the change grows with k.
+  - Tests: the fast set passed (1 658 passed, 6 skipped, in two shards of 11 and 8 minutes, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_hyd_ver_gap.py` (6 tests, 2.4 s) passes. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the breach above. My first check compared at too few digits and tested the wrong eigenvalue; both were fixed before any result was written down.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **Owner, a request repeated from run 86:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs. This slip has now happened nine times.
+  - E_L1 of 2³P, in a blind run: each ³Pᵉ step's change above 10⁴ from the stored records; P_ver's ³Pᵉ part with one more step of the set; the ³Dᵉ gap; W3c3's rows from the DGX Spark; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
