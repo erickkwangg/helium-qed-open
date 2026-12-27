@@ -1,0 +1,79 @@
+# python helium/checks/w3c/he_el1p_const.py check   (W3c run 121; NOTES.md section 137; a draft for rule HE2P-E1's constants; estimates on finite bases, exact sums on each Phi)
+1. exact sums on Phi(omega) against section 52's table (he_2p_b2_output.txt, every printed digit):
+   Phi(2) (N_phi 20): d 31.66766559613771, c/Z - 1 0.000754557, rho 0.00151702, dev 7.90595e-6 (2 + rho - 2c/Z: 7.90595e-6); agree True {'d': True, 'c': True, 'c/Z - 1': True, 'rho': True}  (0.6 s)
+   Phi(3) (N_phi 40): d 31.6267245367798, c/Z - 1 -0.000852423, rho -0.0017011, dev 3.74249e-6 (2 + rho - 2c/Z: 3.74249e-6); agree True {'d': True, 'c': True, 'c/Z - 1': True, 'rho': True}  (0.3 s)
+   Phi(4) (N_phi 70): d 31.6416750388091, c/Z - 1 0.000274689, rho 0.000550283, dev 9.04851e-7 (2 + rho - 2c/Z: 9.04851e-7); agree True {'d': True, 'c': True, 'c/Z - 1': True, 'rho': True}  (0.8 s)
+   Phi(5) (N_phi 112): d 31.63767172518689, c/Z - 1 -0.000107192, rho -0.000214081, dev 3.02918e-7 (2 + rho - 2c/Z: 3.02918e-7); agree True {'d': True, 'c': True, 'c/Z - 1': True, 'rho': True}  (2.2 s)
+   Phi(6) (N_phi 168): d 31.63890043767874, c/Z - 1 3.6985e-5, rho 7.40055e-5, dev 3.55117e-8 (2 + rho - 2c/Z: 3.55117e-8); agree True {'d': True, 'c': True, 'c/Z - 1': True, 'rho': True}  (5.2 s)
+   Phi(7) (N_phi 240): d 31.6384890083242, c/Z - 1 -1.95998e-5, rho -3.9183e-5, dev 1.65405e-8 (2 + rho - 2c/Z: 1.65405e-8); agree True {'d': True, 'c': True, 'c/Z - 1': True, 'rho': True}  (11.0 s)
+2. printed B1 = sqrt2 Z^2 d/4 and C1 = Z^3 d/4 against section 122's table and its stored dsum (he_2p_d1_gap_rows.json):
+   Phi(2): B1 44.7848421748 (table 44.784842: True), C1 63.3353311923 (table 63.335331: True); d - stored dsum -3.57e-24
+   Phi(3): B1 44.7269427734 (table 44.726943: True), C1 63.2534490736 (table 63.253449: True); d - stored dsum -1.98e-24
+   Phi(4): B1 44.7480859761 (table 44.748086: True), C1 63.2833500776 (table 63.283350: True); d - stored dsum 2.56e-24
+3. the cusp forms on each Phi (section 42; B1(Phi)/B1 - 1 = -dev is second order, C1(Phi)/C1 - 1 = 3(c/Z - 1) - 2 rho first order):
+   Phi(2): B1 44.784842174754, B1(Phi) 44.784488108248 (B1(Phi)/B1 - 1 = -7.906e-6); C1 63.335331192275, C1(Phi) 63.28653962224 (C1(Phi)/C1 - 1 = -0.0007704)
+   Phi(3): B1 44.726942773352, B1(Phi) 44.726775383364 (B1(Phi)/B1 - 1 = -3.742e-6); C1 63.25344907356, C1(Phi) 63.306894332825 (C1(Phi)/C1 - 1 = 0.0008449)
+   Phi(4): B1 44.748085976086, B1(Phi) 44.748045485737 (B1(Phi)/B1 - 1 = -9.049e-7); C1 63.283350077618, C1(Phi) 63.265852309813 (C1(Phi)/C1 - 1 = -0.0002765)
+   Phi(5): B1 44.742424435667, B1(Phi) 44.742410882362 (B1(Phi)/B1 - 1 = -3.029e-7); C1 63.275343450374, C1(Phi) 63.282087717028 (C1(Phi)/C1 - 1 = 0.0001066)
+   Phi(6): B1 44.744162097537, B1(Phi) 44.744160508597 (B1(Phi)/B1 - 1 = -3.551e-8); C1 63.277800875357, C1(Phi) 63.275456051164 (C1(Phi)/C1 - 1 = -3.706e-5)
+   Phi(7): B1 44.743580248564, B1(Phi) 44.743579508483 (B1(Phi)/B1 - 1 = -1.654e-8); C1 63.276978016648, C1(Phi) 63.278216136641 (C1(Phi)/C1 - 1 = 1.957e-5)
+4. D1,pr in reading (b) on the rule's delta psi (psteep_set(r4, 3) in it): parts and the stored sums
+   Phi(2): no record with psteep_set('r4', 3)
+   Phi(3): no record with psteep_set('r4', 3)
+   Phi(4) form (B), delta psi N 406 (he_2p_t2_ladder_rows.json): first-order sum -300.6371058884 + E4 term -17.83712297 + p delta p (b) 0.135165303901 + T2 190.842558564 = -127.4965049905 (stored - sum -1.64e-14)
+   Phi(4) form (A), delta psi N 406 (he_2p_t2_ladder_rows.json): first-order sum -300.6371058884 + E4 term -17.8313773876 + p delta p (b) 0.135165303901 + T2 190.7818395147 = -127.5514784574 (stored - sum -1.65e-14)
+   Phi(5) form (B), delta psi N 448 (he_2p_t2_ladder_rows.json): first-order sum -300.5826558296 + E4 term -17.8356866157 + p delta p (b) 0.135519095283 + T2 190.7755039502 = -127.5073193998 (stored - sum -1.36e-14)
+   Phi(5) form (A), delta psi N 448 (he_2p_t2_ladder_rows.json): first-order sum -300.5826558296 + E4 term -17.8375613791 + p delta p (b) 0.135519095283 + T2 190.7950281829 = -127.4896699305 (stored - sum -1.36e-14)
+   Phi(6) form (B), delta psi N 504 (he_2p_t2_ladder_rows.json): first-order sum -300.600388925 + E4 term -17.8360323359 + p delta p (b) 0.135588838503 + T2 190.798363988 = -127.5024684344 (stored - sum -4.61e-15)
+   Phi(6) form (A), delta psi N 504 (he_2p_t2_ladder_rows.json): first-order sum -300.600388925 + E4 term -17.8354671044 + p delta p (b) 0.135588838503 + T2 190.792420208 = -127.5078469828 (stored - sum -4.61e-15)
+   Phi(7) form (B), delta psi N 576 (he_el1p_const_rows.json): first-order sum -300.5942462091 + E4 term -17.8359234108 + p delta p (b) 0.135438045243 + T2 190.7914463099 = -127.5032852648 (stored - sum 8.12e-15)
+   Phi(7) form (A), delta psi N 576 (he_el1p_const_rows.json): first-order sum -300.5942462091 + E4 term -17.8361863911 + p delta p (b) 0.135438045243 + T2 190.7941595822 = -127.5008349727 (stored - sum 8.12e-15)
+5. section 122's D1,pr on its response bases (no psteep) against run 76's terms and its stored T2 and E1:
+   basis 4 r4, Phi(2) form (B): -127.4891569438, stored - this 7.36e-18
+   basis 4 r4, Phi(2) form (A): -127.7782945742, stored - this 5.36e-18
+   basis 4 r4, Phi(3) form (B): -127.5328386867, stored - this 6.37e-19
+   basis 4 r4, Phi(3) form (A): -127.3445818068, stored - this 5.96e-18
+   basis 4 r4, Phi(4) form (B): -127.4855152898, stored - this 4.41e-19
+   basis 4 r4, Phi(4) form (A): -127.5404330639, stored - this -1.21e-18
+   basis 5 r4, Phi(3) form (B): -127.5322471024, stored - this 6.37e-19
+   basis 5 r4, Phi(3) form (A): -127.3439691027, stored - this 5.96e-18
+   basis 5 r4, Phi(4) form (B): -127.484804152, stored - this 4.41e-19
+   basis 5 r4, Phi(4) form (A): -127.5397634139, stored - this -1.21e-18
+   basis 5 r4, Phi(5) form (B): -127.4979290899, stored - this 7.2e-18
+   basis 5 r4, Phi(5) form (A): -127.4802874112, stored - this 8.01e-18
+6. the estimator's answer to the constants (he_el1p.slopes, any rows on G(12); section 129):
+   dI1/dA1 = -1.0, dI1/dB1 = -607.41095, dI1/dC1 = -85.084002, dI1/dD1 = -13.469506
+7. the constants on the Phi with a D1,pr record on the rule's delta psi (g = kappa rho over section 122's kappa on its omega 5 basis; A1 comes from the rule's P_pwf record, not here):
+   Phi(4) (B), cusp   : B1 44.7480454857, C1 63.2658523098, D1 -126.8298372 = D1,pr -127.496505 + g 0.6667 (range 0.5833 to 0.75; half range 0.0834, 1.12 in I1)
+   Phi(4) (B), printed: B1 44.7480859761, C1 63.2833500776, D1 -127.0196848 = D1,pr -127.496505 + g 0.4768 (range 0.4122 to 0.5415; half range 0.0647, 0.871 in I1)
+   Phi(4) (A), cusp   : B1 44.7480454857, C1 63.2658523098, D1 -127.2854166 = D1,pr -127.5514785 + g 0.2661 (range 0.1821 to 0.35; half range 0.0839, 1.13 in I1)
+   Phi(4) (A), printed: B1 44.7480859761, C1 63.2833500776, D1 -127.4813174 = D1,pr -127.5514785 + g 0.07016 (range -0.02531 to 0.1656; half range 0.0955, 1.29 in I1)
+   Phi(5) (B), cusp   : B1 44.7424108824, C1 63.282087717, D1 -127.7666783 = D1,pr -127.5073194 + g -0.2594 (range -0.2918 to -0.2269; half range 0.0324, 0.437 in I1)
+   Phi(5) (B), printed: B1 44.7424244357, C1 63.2753434504, D1 -127.6928204 = D1,pr -127.5073194 + g -0.1855 (range -0.2107 to -0.1603; half range 0.0252, 0.339 in I1)
+   Phi(5) (A), cusp   : B1 44.7424108824, C1 63.282087717, D1 -127.593178 = D1,pr -127.4896699 + g -0.1035 (range -0.1362 to -0.07086; half range 0.0326, 0.44 in I1)
+   Phi(5) (A), printed: B1 44.7424244357, C1 63.2753434504, D1 -127.5169652 = D1,pr -127.4896699 + g -0.0273 (range -0.06444 to 0.009848; half range 0.0371, 0.5 in I1)
+   Phi(6) (B), cusp   : B1 44.7441605086, C1 63.2754560512, D1 -127.4128107 = D1,pr -127.5024684 + g 0.08966 (range 0.07845 to 0.1009; half range 0.0112, 0.151 in I1)
+   Phi(6) (B), printed: B1 44.7441620975, C1 63.2778008754, D1 -127.4383426 = D1,pr -127.5024684 + g 0.06413 (range 0.05543 to 0.07282; half range 0.0087, 0.117 in I1)
+   Phi(6) (A), cusp   : B1 44.7441605086, C1 63.2754560512, D1 -127.4720653 = D1,pr -127.507847 + g 0.03578 (range 0.0245 to 0.04707; half range 0.0113, 0.152 in I1)
+   Phi(6) (A), printed: B1 44.7441620975, C1 63.2778008754, D1 -127.4984113 = D1,pr -127.507847 + g 0.009436 (range -0.003404 to 0.02228; half range 0.0128, 0.173 in I1)
+   Phi(7) (B), cusp   : B1 44.7435795085, C1 63.2782161366, D1 -127.5507554 = D1,pr -127.5032853 + g -0.04747 (range -0.05341 to -0.04153; half range 0.00594, 0.08 in I1)
+   Phi(7) (B), printed: B1 44.7435802486, C1 63.2769780166, D1 -127.5372373 = D1,pr -127.5032853 + g -0.03395 (range -0.03856 to -0.02935; half range 0.0046, 0.062 in I1)
+   Phi(7) (A), cusp   : B1 44.7435795085, C1 63.2782161366, D1 -127.5197799 = D1,pr -127.500835 + g -0.01894 (range -0.02492 to -0.01297; half range 0.00598, 0.0805 in I1)
+   Phi(7) (A), printed: B1 44.7435802486, C1 63.2769780166, D1 -127.5058308 = D1,pr -127.500835 + g -0.004996 (range -0.01179 to 0.001802; half range 0.0068, 0.0916 in I1)
+8. D1,pr's steps with Phi on the rule's delta psi (psteep in it), and psteep's change of T2 at each omega (he_2p_t2_rows.json: run 69's set alone):
+   Phi(4): (B) -127.49650499, psteep's change of T2 -0.01099; (A) -127.551478457, psteep's change of T2 -0.011045; (A) - (B) -0.05497
+   Phi(5): (B) -127.5073194, step from Phi(4) -0.01081, psteep's change of T2 -0.0093903; (A) -127.48966993, step from Phi(4) 0.06181, psteep's change of T2 -0.0093825; (A) - (B) 0.01765
+   Phi(6): (B) -127.502468434, step from Phi(5) 0.004851, psteep's change of T2 -0.0080481; (A) -127.507846983, step from Phi(5) -0.01818, psteep's change of T2 -0.008052; (A) - (B) -0.005379
+   Phi(7): (B) -127.503285265, step from Phi(6) -0.0008168, psteep's change of T2 -0.0070744; (A) -127.500834973, step from Phi(6) 0.007012, psteep's change of T2 -0.007076; (A) - (B) 0.00245
+9. section 92's T2 steps at omega 5 (run 69's set, no psteep; stored records): rung 7 of r4x - r4's T2 0.0; rung 9/rung 8 0.25322, geometric rest 0.000162
+   (B): s ladder's tail 0.0025265, c <= 2 step 0.00020155, degree 5 step -4.762e-5; tail + c step 0.002728 (0.0367 in I1 at |dI1/dD1|)
+   (A): s ladder's tail 0.002527, c <= 2 step 0.00020312, degree 5 step -4.807e-5; tail + c step 0.0027301 (0.0368 in I1 at |dI1/dD1|)
+10. u_BC by the slopes (I1 with the printed pair minus I1 with the cusp pair; each pair with its own kappa; omega 5 basis):
+   Phi(4) (B): 1.044 in I1 (B1 -0.0246, C1 -1.489, D1 2.557); in E_L1 0.221
+   Phi(4) (A): 1.125 in I1 (B1 -0.0246, C1 -1.489, D1 2.639); in E_L1 0.239
+   Phi(5) (B): -0.4292 in I1 (B1 -0.00823, C1 0.5738, D1 -0.9948); in E_L1 -0.0911
+   Phi(5) (A): -0.461 in I1 (B1 -0.00823, C1 0.5738, D1 -1.027); in E_L1 -0.0978
+   Phi(6) (B): 0.1434 in I1 (B1 -0.000965, C1 -0.1995, D1 0.3439); in E_L1 0.0304
+   Phi(6) (A): 0.1544 in I1 (B1 -0.000965, C1 -0.1995, D1 0.3549); in E_L1 0.0328
+   Phi(7) (B): -0.07719 in I1 (B1 -0.00045, C1 0.1053, D1 -0.1821); in E_L1 -0.0164
+   Phi(7) (A): -0.08299 in I1 (B1 -0.00045, C1 0.1053, D1 -0.1879); in E_L1 -0.0176

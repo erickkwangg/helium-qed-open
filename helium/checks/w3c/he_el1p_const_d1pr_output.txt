@@ -1,0 +1,6 @@
+W3c run 121: D1,pr in reading (b) on Phi(omega) with the rule's delta psi (run 69's set plus psteep_set('r4', 3)), by he_2p_t2.one_row unchanged (NOTES.md section 137). Estimates on finite bases.
+omega 7, ladder r4, steep degree 3, c <= 1: N 576 (Phi's 240 + 336 steep, of them 168 p-steep), sources 139 s, k 41 s, solves 108 s
+   form (A): <H_A> -1.967384253750, E'_A -15.84811920504, T2 190.7941595822, solve residual 1.3e-171
+   form (B): <H_B> -1.967355246253, E'_B -15.84759802127, T2 190.7914463099, solve residual 1.3e-171
+   with run 76's first-order sum -300.5942462091 and p delta p (b) 0.135438045243: E4 term -17.8361863911; D1 under (b), form (A): -127.500834973 (form (B)'s E4 and T2: -127.503285265)
+omega 7: N 576 (psteep 168), D1 (b): form (A) -127.50083497267798344, form (B) -127.50328526475989156; 289 s
