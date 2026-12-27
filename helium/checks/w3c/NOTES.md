@@ -14278,3 +14278,36 @@ rule HE2P-E3's import closure.
   which the first reading showed to be a constant absolute 1.2 × 10⁻¹⁷; fixed before the test ran.
 - Cost: the build 1 093 s on three workers; the smoke build 56 s on two; the reader under 1 s; the tests 0.3 s (fast) and
   36 s in full.
+- **After the first push: the same build one ω up** (`build 5 r4 4 (5, 4, 3)` at the 15 nodes of KS up to 3 × 10⁴, the
+  windows' range; 1 879 s on four workers, run alone: channels 80, 204 and 891 s for 330, 250 and 670 functions, δψ basis
+  280; per Φ sources 86 to 119 s, rows 128 to 142 s; output `he_2p_d1_gap_build5_output.txt`; record "5 r4" of the rows
+  file; reader `cross` added). Proposal 2's test of κρ one ω further, with Φ(5) as the reference.
+  - Check: Φ(5) on this basis is `he_2p_pwf_rows/r4_w5.json`'s configuration; T_B, T_A and T_Q at 100, 10³ and 10⁴
+    equal it to 7 × 10⁻¹⁸, the limits and A₁'s parts to 3 × 10⁻¹⁶ (no stored ω 5 P_ver record exists); T2 and D₁,pr on
+    Φ(5) are section 92's ω 5 row, digit for digit.
+  - The fits hold better here: rms 0.000 5 to 0.010 on the short windows (ω 4's basis: 0.002 to 0.026), and dg spreads
+    by 0.08 to 0.30.
+  - Ranges as in the table above, κ = dg/(ρ_a − ρ_5):
+
+    | form, C₁ | Φ(3) − Φ(5): dg | κ | Φ(4) − Φ(5): dg | κ | g(Φ(7)) | g(Φ(8)) |
+    |---|---|---|---|---|---|---|
+    | (B), cusp model | −1.87 to −1.58 | 1 060 to 1 259 | 0.89 to 1.04 | 1 166 to 1 363 | −0.053 to −0.042 | 0.018 to 0.023 |
+    | (B), printed | −1.31 to −1.11 | 749 to 882 | 0.65 to 0.75 | 853 to 984 | −0.039 to −0.029 | 0.013 to 0.017 |
+    | (A), cusp model | −0.64 to −0.49 | 331 to 432 | 0.40 to 0.49 | 526 to 636 | −0.025 to −0.013 | 0.006 to 0.011 |
+    | (A), printed | −0.15 to 0.07 | −46 to 103 | 0.11 to 0.23 | 146 to 301 | −0.012 to 0.002 | −0.001 to 0.005 |
+
+  - **The gap difference belongs to the states, not to the response basis** (`cross`): dg(Φ(3)) − dg(Φ(4)) on this basis
+    (as dg(3 − 5) − dg(4 − 5)) equals the ω 4 basis's dg(3 − 4) per fit form and window to 0.035, and their ranges to
+    0.007, in both forms and with both C₁ (form (B), cusp model: −2.913 to −2.471 on ω 4, −2.913 to −2.467 on ω 5).
+  - So κρ holds one ω further in form (B): the ω 5 differences give κ 750 to 1 360 over both C₁ models, inside the ω 4
+    basis's 760 to 1 870 and narrower, and g(Φ(7)) ≈ −0.03 to −0.05, g(Φ(8)) ≈ +0.013 to +0.023 (estimates). In form
+    (A) the two differences still disagree (κ 331 to 432 against 526 to 636 with the cusp model), so there the gap does
+    not follow ρ alone, but it stays under 0.025 on Φ(7).
+  - Predictions, written before its rows (`/tmp`, copied here): (f) Φ(5)'s rows equal the stored record's to 10⁻¹⁵:
+    right (7 × 10⁻¹⁸). (g) Form (B)'s κ inside 760 to 1 870, so dg(4 − 5) +0.58 to +1.43 and dg(3 − 5) −1.13 to −2.78:
+    right (0.89 to 1.04 and −1.58 to −1.87 with the cusp model; 0.65 to 0.75 and −1.11 to −1.31 printed). (h) Form (A)'s
+    dg at least 2 times smaller: right on the whole but not fit by fit (1.9 to 3.8 times with the cusp model). (i) The cross difference within 0.3:
+    right (0.035 per fit, 0.007 for the ranges).
+  - Test: three more tests in `tests/test_w3c_2p_d1_gap.py` (now 11: 10 in the fast set, 0.8 s, one slow). Slip: the
+    first draft of the cross test held the per-fit difference to 0.01; its first run showed 0.031 to 0.035 (the ranges
+    agree to 0.007), and the bound is now 0.04.

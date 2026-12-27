@@ -6203,3 +6203,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 105:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 09:33 UTC — W3c Blind check of W3 (run 106, after the first push)
+- Did: Still run 106, still blind. My first entry measured the scale factor of D₁'s gap on states ω 2 to 4. I repeated the build one size up, with the states ω 3, 4 and 5 (31 minutes on four cores, run alone), after writing down what I expected.
+- Found:
+  - **The scale factor holds one size up.** In form (B) the two new differences give 750 to 1 360 times the cusp error, inside the first entry's 760 to 1 870 and narrower. So the gap on W3c's best 2³P state (ω 7) is about −0.03 to −0.05, and on the ω 8 state +0.01 to +0.02 (estimates).
+  - **In form (A) the gap stays 2 to 4 times smaller**, under 0.025 on the ω 7 state.
+  - **The gap difference between two states does not depend on the basis used to compute it.** The ω 3 and ω 4 states differ by the same amount on both bases, to 0.035.
+  - The code checks out again: the ω 5 state reproduces W3c's stored rows to 17 digits. The fits are steadier on this larger basis.
+  - My predictions: all four right. One test draft had a bound too tight (0.01 for a difference of 0.035); its first run caught it.
+  - Tests: `tests/test_w3c_2p_d1_gap.py` now has 11 tests (10 fast, one slow) and passes in full (40 s). No code file outside `he_2p_d1_gap.py` changed.
+- Next: the first entry's proposal for the ω 5 test is done. The next size up (ω 6 or 7) needs the DGX Spark or a long run alone. Otherwise as in the first entry of run 106: W3c3's rows from the DGX Spark, then rule HE2P-E1 with D₁ = formula + scale factor × cusp error, pushed before its rows.
+- Status: in progress

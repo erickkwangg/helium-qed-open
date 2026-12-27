@@ -106,6 +106,56 @@ def test_windows_reaching_1e5_fail_on_r4(rec):
     assert wide[3] > 10 * short[3] and wide[1] - short[1] > 1
 
 
+@pytest.fixture(scope="module")
+def rec5():
+    return g.load("5 r4")
+
+
+def test_omega5_reproduces_the_stored_records(rec5):
+    """After the first push: Phi(5) on chan_for(5, r4) with delta psi on fb(5) is he_2p_pwf_rows/r4_w5.json's
+    configuration (rows at 100, 1e3, 1e4 shared), and its T2 and D1,pr (b) are section 92's omega 5 row."""
+    with mp.workdps(40):
+        chk = g.check_stored(rec5, 5)
+        assert chk["shared k"] == ["100", "1000", "10000"]
+        for k in ("T_B", "T_A", "T_Q", "limit B", "limit A", "limit Q", "A1 B", "A1 A", "A1 Q"):
+            assert chk[k] < mp.mpf("1e-15"), (k, chk[k])
+        t2rows = json.load(open(os.path.join(HERE, "he_2p_t2_rows.json")))["5"]
+        ph = rec5["phis"]["5"]
+        for f in ("A", "B"):
+            assert ph["T2"][f] == t2rows[f"T2_{f}"] and ph["D1pr"][f] == t2rows[f"D1_b_{f}"]
+
+
+def test_omega5_kappa_inside_omega4s(rec5, summ):
+    """After the first push: on the omega 5 basis Phi(4) - Phi(5) gives form (B)'s kappa 1 166 to 1 363 (cusp model) and
+    853 to 984 (printed C1), inside the omega 4 basis's ranges, with steadier fits (dg spread under 0.16)."""
+    with mp.workdps(40):
+        s5 = g.summary(rec5, 5)
+    for mode, (lo, hi) in (("cusp", (1100, 1400)), ("printed", (800, 1000))):
+        r = s5[("B", mode)][4]
+        assert lo < r["kappa"][0] < r["kappa"][1] < hi
+        assert r["dg"][1] - r["dg"][0] < 0.16
+        w4 = summ[("B", mode)]
+        assert min(w4[2]["kappa"][0], w4[3]["kappa"][0]) < r["kappa"][0] and r["kappa"][1] < max(w4[2]["kappa"][1], w4[3]["kappa"][1])
+    ra = s5[("A", "cusp")][4]
+    assert 0.35 < ra["dg"][0] < ra["dg"][1] < 0.5                     # form (A): about half of form (B)'s
+
+
+def test_gap_difference_belongs_to_the_states(rec, rec5):
+    """After the first push: dg(Phi(3)) - dg(Phi(4)) on the omega 5 basis (as dg(3 - 5) - dg(4 - 5)) equals the omega 4
+    basis's dg(3 - 4) per fit form and window to 0.035 in both forms and both C1 models, their ranges to 0.007 (form (B),
+    cusp: -2.91 to -2.47 on both)."""
+    with mp.workdps(40):
+        for form in ("B", "A"):
+            for mode in ("cusp", "printed"):
+                cr = g.cross(rec, rec5, (3, 4), form, mode)
+                a, b = cr["4 r4"], cr["5 r4"]
+                assert set(a) == set(b) and len(a) == 8
+                assert max(abs(a[k] - b[k]) for k in a) < 0.04
+        s5 = g.summary(rec5, 5)
+    r = s5[("B", "cusp")]
+    assert 1000 < r[3]["kappa"][0] < r[3]["kappa"][1] < 1300 and -0.055 < r[3]["g7"][0] and r[3]["g7"][1] < -0.04
+
+
 @pytest.mark.slow
 def test_smoke_build_omega2_none(tmp_path, monkeypatch):
     """The builder at omega 2 with no steep ladder on Phi(2) (about 1 minute): P_ver,N equals the stored

@@ -33,9 +33,13 @@ read    W_a(k) = k [k P_L1(a) - A1(a) - B1(a)/sqrt k - C1(a) ln k/k] per form X 
         c ln k added, on windows up to 1e5 and 1e6; dg = dD - dD1,pr, D1,pr(a) = run 76's first-order sum + <H_X> (2<1/r>
         - 4E) + p delta p (b) + T2_X on fb (he_2p_t2.one_row's sum, here with this file's fb for every Phi).
 
+cross   (after the first push) dg(Phi(3)) - dg(Phi(4)) on the omega 4 basis and on the omega 5 basis (there as
+        dg(3 - 5) - dg(4 - 5)): if the gap difference belongs to the two states, not to the response basis, they agree.
+
 Nothing imports this file but its test, so it is not in rule HE2P-E3's import closure; no existing file changes.
 
-Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_d1_gap.py build [OMEGA_C LADDER WORKERS PHIS]   (run 106: 4 r4 3 2,3,4)
+Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_d1_gap.py build [OMEGA_C LADDER WORKERS PHIS]   (run 106: 4 r4 3 2,3,4;
+      after the first push 5 r4 4 5,4,3 through build(..., ks=the 15 nodes of KS up to 3e4))
       python helium/checks/w3c/he_2p_d1_gap.py read [NAME]
 """
 import json
@@ -211,7 +215,11 @@ def build(omega_c=4, ladder="r4", workers=3, phis=(2, 3, 4), ks=KS, prec=PREC, d
 
 # --------------------------------------------------------------------------------------------------------------- read
 
-STORED = {"pwf": os.path.join(HERE, "he_2p_pwf_rows", "r4_w4.json"), "ver": os.path.join(HERE, "he_2p_verk_rows", "r4_w4.json")}
+def stored_paths(omega=4, ladder="r4"):
+    """The stored records of Phi(omega)'s own configuration (he_2p_pwf.rows, he_2p_verk.rows), where they exist."""
+    out = {"pwf": os.path.join(HERE, "he_2p_pwf_rows", f"{ladder}_w{omega}.json"),
+           "ver": os.path.join(HERE, "he_2p_verk_rows", f"{ladder}_w{omega}.json")}
+    return {k: v for k, v in out.items() if os.path.exists(v)}
 FORMS = {"D+a+EF": lambda k, s, L: [1, k, 1 / s, L / s],                 # section 43's form
          "D+a+EF+G": lambda k, s, L: [1, k, 1 / s, L / s, 1 / k],
          "D+a+EF+c": lambda k, s, L: [1, k, 1 / s, L / s, L],             # a free c ln k: an error in dC1
@@ -223,11 +231,14 @@ def load(name="4 r4"):
     return json.load(open(ROWS))[name]
 
 
-def check_stored(rec, omega=4):
+def check_stored(rec, omega=4, ladder="r4"):
     """Phi(omega) on its own configuration against the stored records: max |relative difference| of T_B, T_A, T_Q and
-    of P_ver,N at the stored k (1e3, 1e4, 1e5), and of the limits and A1 parts."""
+    of P_ver,N at the stored k they share (1e3, 1e4, 1e5 at omega 4), and of the limits and A1 parts; P_ver only where
+    a stored P_ver record exists (run 106: omega 4, not 5)."""
     mp.mp.dps = 40
-    pwf, ver_ = (json.load(open(STORED[k])) for k in ("pwf", "ver"))
+    paths = stored_paths(omega, ladder)
+    pwf = json.load(open(paths["pwf"]))
+    ver_ = json.load(open(paths["ver"])) if "ver" in paths else {"rows": []}
     mine = {e["k"]: e for e in rec["phis"][str(omega)]["rows"]}
     out = {}
     for e in pwf["rows"]:
@@ -244,9 +255,11 @@ def check_stored(rec, omega=4):
     for f in ("B", "A", "Q"):
         out[f"limit {f}"] = abs(mp.mpf(ph["limit"][f]) / mp.mpf(pwf["limit"][f]) - 1)
         out[f"A1 {f}"] = abs(mp.mpf(ph["A1 direct"][f]) / mp.mpf(pwf["A1 direct"][f]) - 1)
-    cst = mp.mpf(ver_["(d) limit c_N = (1/2) sum W b^T S^-1 b/N - <P^2>/2"])
-    out["c_N"] = abs(mp.mpf(ph["c_N"]) / cst - 1)
-    out["c_N abs"] = abs(mp.mpf(ph["c_N"]) - cst)
+    if "ver" in paths:
+        cst = mp.mpf(ver_["(d) limit c_N = (1/2) sum W b^T S^-1 b/N - <P^2>/2"])
+        out["c_N"] = abs(mp.mpf(ph["c_N"]) / cst - 1)
+        out["c_N abs"] = abs(mp.mpf(ph["c_N"]) - cst)
+    out["shared k"] = sorted((e["k"] for e in pwf["rows"] if e["k"] in mine), key=float)
     return out
 
 
@@ -352,15 +365,36 @@ def summary(rec, ref=4, fforms=STABLE, windows=SHORT):
     return out
 
 
+def cross(rec_a, rec_b, pair=(3, 4), form="B", c1mode="cusp", fforms=STABLE, windows=SHORT):
+    """dg(Phi(i)) - dg(Phi(j)) for pair (i, j) on two response bases: on rec_a against its own reference, as
+    dg(i - ref) - dg(j - ref) (or dg(i - j) if j is the reference), and the same on rec_b; per (fit form, window). If the
+    gap difference belongs to the two states and not to the response basis, the two agree."""
+    out = {}
+    for rec in (rec_a, rec_b):
+        ref = rec["omega_c"]
+        d = differences(rec, ref, form, c1mode, {f: FORMS[f] for f in fforms}, windows)
+        i, j = pair
+        vals = {}
+        for key in d[i]["fits"]:
+            gi = d[i]["fits"][key][1]
+            gj = mp.mpf(0) if j == ref else d[j]["fits"][key][1]
+            vals[key] = gi - gj
+        out[f"{ref} {rec['ladder']}"] = vals
+    return out
+
+
 def read(name="4 r4"):
     mp.mp.dps = 40
     rec = load(name)
+    ref = rec["omega_c"]
     print(f"read {name}: channels {rec['channels']}, delta psi N {rec['N_dpsi']} ({rec['dpsi']}), Phi {sorted(rec['phis'])}; "
           f"build seconds {rec['seconds build']}")
-    if name == "4 r4":
-        print("check: Phi(4) on chan_for(4, r4) against the stored records he_2p_pwf_rows/r4_w4.json and "
-              "he_2p_verk_rows/r4_w4.json, max |relative difference|: "
-              + ", ".join(f"{k} {mp.nstr(v, 3)}" for k, v in check_stored(rec).items()))
+    paths = stored_paths(ref, rec["ladder"])
+    chk = check_stored(rec, ref, rec["ladder"]) if str(ref) in rec["phis"] and "pwf" in paths else {}
+    if chk:
+        print(f"check: Phi({ref}) on chan_for({ref}, {rec['ladder']}) against the stored records "
+              f"{', '.join(os.path.relpath(v, HERE) for v in paths.values())}, max |relative difference| (at k "
+              f"{', '.join(chk['shared k'])}): " + ", ".join(f"{k} {mp.nstr(v, 3)}" for k, v in chk.items() if k != "shared k"))
     for a in sorted(rec["phis"], key=int):
         ph = rec["phis"][a]
         a1, b1, c1 = constants(ph, int(a))
@@ -371,34 +405,41 @@ def read(name="4 r4"):
               f"T2 (B) {ph['T2']['B'][:14]}, (A) {ph['T2']['A'][:14]}; D1,pr (b): (B) {ph['D1pr']['B'][:14]}, (A) {ph['D1pr']['A'][:14]}")
     for form in ("B", "A"):
         for c1mode in ("cusp", "printed"):
-            diffs = differences(rec, 4, form, c1mode)
+            kmax = max(mp.mpf(e["k"]) for e in rec["phis"][str(ref)]["rows"])
+            wins = tuple(w for w in WINDOWS if w[1] <= kmax)          # run 106's omega 5 rows stop at 3e4
+            diffs = differences(rec, ref, form, c1mode, FORMS, wins)
             for a, d in diffs.items():
-                print(f"form ({form}), C1 {c1mode}: dW = W(Phi({a})) - W(Phi(4)); dD1,pr = {mp.nstr(d['dD1pr'], 8)}")
+                print(f"form ({form}), C1 {c1mode}: dW = W(Phi({a})) - W(Phi({ref})); dD1,pr = {mp.nstr(d['dD1pr'], 8)}")
                 for ff in FORMS:
                     line = []
-                    for win in WINDOWS:
+                    for win in wins:
                         v = d["fits"].get((ff, win))
                         if v:
                             line.append(f"({win[0]:g}, {win[1]:g}) dD {mp.nstr(v[0], 6)} dg {mp.nstr(v[1], 5)} "
                                         f"a {mp.nstr(v[2], 3)} rms {mp.nstr(v[3], 2)}")
                     print(f"   {ff:>9}: " + "; ".join(line))
             if c1mode == "cusp":
-                kt = kappa_table(diffs)
+                kt = kappa_table(diffs, ref)
                 for key in (("D+a+EF", (100, 1e4)), ("D+a+EF", (300, 1e4)), ("D+a+EF", (100, 1e5)),
                             ("D+a+EF+G", (100, 1e5)), ("D+a+EF+c", (100, 1e5))):
                     if key in kt:
                         print(f"   kappa rho, {key[0]} on ({key[1][0]:g}, {key[1][1]:g}): " + "; ".join(
-                            f"from Phi({a}): kappa {mp.nstr(k_, 5)}, g(Phi(4)) {mp.nstr(g4, 4)}, g(Phi(7)) "
+                            f"from Phi({a}): kappa {mp.nstr(k_, 5)}, g(Phi({ref})) {mp.nstr(g4, 4)}, g(Phi(7)) "
                             f"{mp.nstr(gt[7], 3)}, g(Phi(8)) {mp.nstr(gt[8], 3)}" for a, (k_, g4, gt) in kt[key].items()))
     print(f"summary: ranges over the fit forms {', '.join(STABLE)} and the windows "
-          f"{', '.join(f'({w[0]:g}, {w[1]:g})' for w in SHORT)}; kappa = dg/(rho_a - rho_4), g(Phi(7)) and g(Phi(8)) = kappa rho")
-    for (form, c1mode), res in summary(rec).items():
+          f"{', '.join(f'({w[0]:g}, {w[1]:g})' for w in SHORT)}; kappa = dg/(rho_a - rho_{ref}), g(Phi(7)) and g(Phi(8)) = kappa rho")
+    for (form, c1mode), res in summary(rec, ref).items():
         print(f"   form ({form}), C1 {c1mode}: " + "; ".join(
-            f"Phi({a}) - Phi(4): dg {mp.nstr(r['dg'][0], 4)} to {mp.nstr(r['dg'][1], 4)}, kappa {mp.nstr(r['kappa'][0], 4)} "
+            f"Phi({a}) - Phi({ref}): dg {mp.nstr(r['dg'][0], 4)} to {mp.nstr(r['dg'][1], 4)}, kappa {mp.nstr(r['kappa'][0], 4)} "
             f"to {mp.nstr(r['kappa'][1], 4)}, g(Phi(7)) {mp.nstr(r['g7'][0], 3)} to {mp.nstr(r['g7'][1], 3)}, g(Phi(8)) "
             f"{mp.nstr(r['g8'][0], 3)} to {mp.nstr(r['g8'][1], 3)}" for a, r in res.items()))
-    chk = check_stored(rec) if name == "4 r4" else {}
-    if chk:
+    if ref != 4 and os.path.exists(ROWS) and "4 r4" in json.load(open(ROWS)) and {"3", "4"} <= set(rec["phis"]):
+        for form in ("B", "A"):
+            for c1mode in ("cusp", "printed"):
+                cr = cross(load("4 r4"), rec, (3, 4), form, c1mode)
+                print(f"   cross, form ({form}), C1 {c1mode}: dg(Phi(3)) - dg(Phi(4)) on " + "; on ".join(
+                    f"{nm}: {mp.nstr(min(v.values()), 4)} to {mp.nstr(max(v.values()), 4)}" for nm, v in cr.items()))
+    if "c_N abs" in chk:
         print(f"   (the check's P_ver,N and c_N differences are absolute {mp.nstr(chk['P_ver,N abs'], 3)} and "
               f"{mp.nstr(chk['c_N abs'], 3)}: a constant, as in the omega 2 smoke test)")
 
