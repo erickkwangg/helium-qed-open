@@ -14,3 +14,69 @@ After the first push (run 95):
 W3c run 95: P_ver's ³S part of 2³P: chosen pairs of stored records, A against B; Y_S = k [p_S - c_S] with each record's own c_S; trapezoid over [0, 1e4] on the stored nodes (NOTES.md section 111). Estimates on finite bases.
   4 r2xa cap+1 cmax2 against 4 r2xa cap+0 cmax2 (³S 598 -> 790): over [0, 1e4] 0.008908; change of Y_S at k = 10.0: -1.126e-6; 100.0: -2.555e-6; 200.0: -2.239e-6; 300.0: -1.902e-6; 500.0: -1.378e-6; 1000.0: -5.844e-7; 2000.0: 2.194e-7; 3000.0: 6.866e-7; 5000.0: 1.257e-6; 10000.0: 1.995e-6; 20000.0: 2.803e-6; 30000.0: 3.341e-6; 50000.0: 4.061e-6; 100000.0: 5.068e-6
   4 r2xa extra1 cap+1 cmax2 against 4 r2xa extra1 cap+0 cmax2 (³S 650 -> 842): over [0, 1e4] -0.0030959; change of Y_S at k = 10.0: -5.803e-7; 100.0: -2.269e-6; 200.0: -2.297e-6; 300.0: -2.151e-6; 500.0: -1.847e-6; 1000.0: -1.319e-6; 2000.0: -7.614e-7; 3000.0: -4.485e-7; 5000.0: -7.378e-8; 10000.0: 4.117e-7; 20000.0: 8.438e-7; 30000.0: 1.064e-6; 50000.0: 1.348e-6; 100000.0: 1.815e-6
+
+Run 96 (NOTES.md section 112): OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_c2.py build r2xa 4 2 raise=1 cmax=2 chan=Pe
+W3c run 96: P_ver's ³Pᵉ part of 2³P on channel ladder r2xa at omega 4, the steep pairs' total degree <= omega - 1 + 1, a <= 1, c <= 2 (he_2p_pwf_cap.chan_for_cap), 0 extra powers on Phi's own sets (NOTES.md section 112). Estimates.
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 6 s)
+  k       0: Pe 0.067135030562261
+  k       1: Pe 0.20165462548805
+  k      10: Pe 0.57052938718668
+  k     100: Pe 0.69177679751366
+  k     200: Pe 0.69757742906471
+  k     300: Pe 0.69921862002404
+  k     500: Pe 0.70034903286494
+  k    1000: Pe 0.70103294440607
+  k    2000: Pe 0.70129148869007
+  k    3000: Pe 0.70135867765745
+  k    5000: Pe 0.70140269678426
+  k   10000: Pe 0.70142801725611
+  k   20000: Pe 0.70143716656399
+  k   30000: Pe 0.70143947789364
+  k   50000: Pe 0.7014409674261
+  k  100000: Pe 0.70144181019011
+{'omega': 4, 'ladder': 'r2xa', 'sizes': {'Pe': 729}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'Pe': 3028, 'all': 3039}, 'c_L': {'Pe': '0.70144227568811374226'}, 'a_L': {'Pe': '-4.9742338783530113822e-8'}, 'seconds': 3101, 'raise': 1, 'amax': 1, 'cmax': 2, 'chan': 'Pe'}
+
+Run 96: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_c2.py build r2xa 4 2 extra1 raise=1 cmax=2 chan=Pe
+W3c run 96: P_ver's ³Pᵉ part of 2³P on channel ladder r2xa at omega 4, the steep pairs' total degree <= omega - 1 + 1, a <= 1, c <= 2 (he_2p_pwf_cap.chan_for_cap), 1 extra powers on Phi's own sets (NOTES.md section 112). Estimates.
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 12 s)
+  k       0: Pe 0.067135252435757
+  k       1: Pe 0.20165468347593
+  k      10: Pe 0.57052956416418
+  k     100: Pe 0.69177688194584
+  k     200: Pe 0.69757750408434
+  k     300: Pe 0.69921869174524
+  k     500: Pe 0.70034910170503
+  k    1000: Pe 0.70103301071554
+  k    2000: Pe 0.7012915534082
+  k    3000: Pe 0.70135874172041
+  k    5000: Pe 0.70140276022154
+  k   10000: Pe 0.70142808009855
+  k   20000: Pe 0.70143722900953
+  k   30000: Pe 0.70143954017189
+  k   50000: Pe 0.70144102954181
+  k  100000: Pe 0.70144187214973
+{'omega': 4, 'ladder': 'r2xa', 'sizes': {'Pe': 762}, 'E': '-2.133163649193611272', '<H_B>': '-1.967488180348027', '<P^2>': '4.137326448194273', 'seconds build': {'Pe': 3077, 'all': 3103}, 'extra': 1, 'c_L': {'Pe': '0.70144233733453931286'}, 'a_L': {'Pe': '-2.6800860780203831522e-9'}, 'seconds': 3165, 'raise': 1, 'amax': 1, 'cmax': 2, 'chan': 'Pe'}
+
+Run 96: python helium/checks/w3c/he_2p_ver_c2.py step
+W3c run 95: P_ver's ³S part of 2³P at omega 4 on r2xa: the steep pairs' enlarged limits against chan_for's basis at the same extra and Phi; Y_S = k [p_S - c_S] with each record's own c_S; integrals by the trapezoid on the stored nodes over [0, 1e4] (NOTES.md section 111). Estimates on finite bases.
+  4 r2xa cap+0 cmax2 against 4 r2xa: ³S sizes 502 -> 598; c_S change 1.341e-6; k0 change 4.092e-11; alpha W_S/N change -1.404e-9, beta W_S/N change -1.629e-11
+    over [0, 1e4]: 0.15041; change of Y_S at k = 10.0: -1.502e-5; 100.0: -1.273e-5; 200.0: 1.091e-6; 300.0: 7.451e-6; 500.0: 1.276e-5; 1000.0: 1.593e-5; 2000.0: 1.644e-5; 3000.0: 1.624e-5; 5000.0: 1.584e-5; 10000.0: 1.539e-5; 20000.0: 1.518e-5; 30000.0: 1.517e-5; 50000.0: 1.527e-5; 100000.0: 1.566e-5
+  4 r2xa extra1 cap+0 cmax2 against 4 r2xa extra1: ³S sizes 554 -> 650; c_S change 6.122e-7; k0 change 1.298e-12; alpha W_S/N change -5.526e-11, beta W_S/N change -5.358e-12
+    over [0, 1e4]: 0.079055; change of Y_S at k = 10.0: -6.686e-6; 100.0: -1.259e-5; 200.0: -4.481e-6; 300.0: 1.648e-7; 500.0: 4.651e-6; 1000.0: 7.92e-6; 2000.0: 8.881e-6; 3000.0: 8.896e-6; 5000.0: 8.688e-6; 10000.0: 8.324e-6; 20000.0: 8.052e-6; 30000.0: 7.956e-6; 50000.0: 7.894e-6; 100000.0: 7.888e-6
+  4 r2xa cap+1 cmax2 against 4 r2xa: ³S sizes 502 -> 790; c_S change 1.448e-6; k0 change 6.276e-11; alpha W_S/N change -1.494e-10, beta W_S/N change 1.181e-11
+    over [0, 1e4]: 0.15932; change of Y_S at k = 10.0: -1.615e-5; 100.0: -1.529e-5; 200.0: -1.148e-6; 300.0: 5.55e-6; 500.0: 1.139e-5; 1000.0: 1.535e-5; 2000.0: 1.666e-5; 3000.0: 1.692e-5; 5000.0: 1.71e-5; 10000.0: 1.739e-5; 20000.0: 1.798e-5; 30000.0: 1.851e-5; 50000.0: 1.933e-5; 100000.0: 2.073e-5
+  4 r2xa extra1 cap+1 cmax2 against 4 r2xa extra1: ³S sizes 554 -> 842; c_S change 6.662e-7; k0 change 5.093e-12; alpha W_S/N change -3.855e-10, beta W_S/N change -1.135e-11
+    over [0, 1e4]: 0.07596; change of Y_S at k = 10.0: -7.266e-6; 100.0: -1.486e-5; 200.0: -6.778e-6; 300.0: -1.986e-6; 500.0: 2.804e-6; 1000.0: 6.6e-6; 2000.0: 8.12e-6; 3000.0: 8.447e-6; 5000.0: 8.614e-6; 10000.0: 8.735e-6; 20000.0: 8.896e-6; 30000.0: 9.02e-6; 50000.0: 9.242e-6; 100000.0: 9.703e-6
+  extra step 4 r2xa cap+0 cmax2 -> 4 r2xa extra1 cap+0 cmax2: over [0, 1e4] 0.014125, plain extra step 0.085479, ratio 0.1652; per node (change, ratio to plain): 10.0: -5.34e-7 (0.0602); 100.0: -2.192e-7 (0.601); 200.0: 1.359e-7 (0.0238); 300.0: 3.367e-7 (0.0442); 500.0: 5.705e-7 (0.0657); 1000.0: 8.618e-7 (0.0971); 2000.0: 1.142e-6 (0.131); 3000.0: 1.322e-6 (0.153); 5000.0: 1.556e-6 (0.179); 10000.0: 1.876e-6 (0.21); 20000.0: 2.34e-6 (0.247); 30000.0: 2.727e-6 (0.274); 50000.0: 3.264e-6 (0.307); 100000.0: 3.976e-6 (0.339)
+  extra step 4 r2xa cap+1 cmax2 -> 4 r2xa extra1 cap+1 cmax2: over [0, 1e4] 0.0021212, plain extra step 0.085479, ratio 0.02482; per node (change, ratio to plain): 10.0: 1.126e-8 (-0.00127); 100.0: 6.618e-8 (-0.181); 200.0: 7.788e-8 (0.0136); 300.0: 8.698e-8 (0.0114); 500.0: 1.013e-7 (0.0117); 1000.0: 1.27e-7 (0.0143); 2000.0: 1.617e-7 (0.0186); 3000.0: 1.873e-7 (0.0216); 5000.0: 2.259e-7 (0.0259); 10000.0: 2.918e-7 (0.0326); 20000.0: 3.809e-7 (0.0402); 30000.0: 4.495e-7 (0.0452); 50000.0: 5.513e-7 (0.0518); 100000.0: 7.235e-7 (0.0616)
+  extra step Pe 4 r2xa cap+1 cmax2 -> Pe 4 r2xa extra1 cap+1 cmax2: over [0, 1e4] 0.084009, plain extra step 0.091654, ratio 0.9166; per node (change, ratio to plain): 10.0: 1.153e-6 (0.902); 100.0: 2.279e-6 (0.887); 200.0: 2.675e-6 (0.89); 300.0: 3.022e-6 (0.893); 500.0: 3.597e-6 (0.897); 1000.0: 4.663e-6 (0.902); 2000.0: 6.143e-6 (0.909); 3000.0: 7.25e-6 (0.912); 5000.0: 8.954e-6 (0.917); 10000.0: 1.196e-5 (0.923); 20000.0: 1.598e-5 (0.928); 30000.0: 1.895e-5 (0.93); 50000.0: 2.346e-5 (0.932); 100000.0: 3.132e-5 (0.933)
+  Pe 4 r2xa cap+1 cmax2 against 4 r2xa (³Pᵉ part, Y_Pe = k [p_Pe - c_Pe]): ³Pᵉ sizes 441 -> 729; c_Pe change 1.738e-8
+    over [0, 1e4]: 0.008837; change of Y_Pe at k = 10.0: 1.11e-7; 100.0: 3.013e-7; 200.0: 3.546e-7; 300.0: 3.985e-7; 500.0: 4.657e-7; 1000.0: 5.774e-7; 2000.0: 7.14e-7; 3000.0: 8.07e-7; 5000.0: 9.402e-7; 10000.0: 1.159e-6; 20000.0: 1.433e-6; 30000.0: 1.642e-6; 50000.0: 1.956e-6; 100000.0: 2.536e-6
+  Pe 4 r2xa extra1 cap+1 cmax2 against 4 r2xa extra1 (³Pᵉ part, Y_Pe = k [p_Pe - c_Pe]): ³Pᵉ sizes 474 -> 762; c_Pe change 3.646e-9
+    over [0, 1e4]: 0.0011919; change of Y_Pe at k = 10.0: -1.432e-8; 100.0: 1.214e-8; 200.0: 2.486e-8; 300.0: 3.526e-8; 500.0: 5.045e-8; 1000.0: 7.315e-8; 2000.0: 9.706e-8; 3000.0: 1.114e-7; 5000.0: 1.299e-7; 10000.0: 1.569e-7; 20000.0: 1.85e-7; 30000.0: 2.058e-7; 50000.0: 2.328e-7; 100000.0: 2.803e-7
+
+Run 96: python helium/checks/w3c/he_2p_ver_c2.py pair "Pe 4 r2xa extra1 cap+1 cmax2" "Pe 4 r2xa cap+1 cmax2" "Pe 4 r2xa extra1 cap+1 cmax2" "4 r2xa extra1" "4 r2xa cap+1 cmax2" "4 r2xa cap+0 cmax2"
+W3c run 95: P_ver's ³S part of 2³P: chosen pairs of stored records, A against B; Y_S = k [p_S - c_S] with each record's own c_S; trapezoid over [0, 1e4] on the stored nodes (NOTES.md section 111). Estimates on finite bases.
+  Pe 4 r2xa extra1 cap+1 cmax2 against Pe 4 r2xa cap+1 cmax2 (³Pᵉ 729 -> 762): over [0, 1e4] 0.084009; change of Y_Pe at k = 10.0: 1.153e-6; 100.0: 2.279e-6; 200.0: 2.675e-6; 300.0: 3.022e-6; 500.0: 3.597e-6; 1000.0: 4.663e-6; 2000.0: 6.143e-6; 3000.0: 7.25e-6; 5000.0: 8.954e-6; 10000.0: 1.196e-5; 20000.0: 1.598e-5; 30000.0: 1.895e-5; 50000.0: 2.346e-5; 100000.0: 3.132e-5
+  Pe 4 r2xa extra1 cap+1 cmax2 against 4 r2xa extra1 (³Pᵉ 474 -> 762): over [0, 1e4] 0.0011919; change of Y_Pe at k = 10.0: -1.432e-8; 100.0: 1.214e-8; 200.0: 2.486e-8; 300.0: 3.526e-8; 500.0: 5.045e-8; 1000.0: 7.315e-8; 2000.0: 9.706e-8; 3000.0: 1.114e-7; 5000.0: 1.299e-7; 10000.0: 1.569e-7; 20000.0: 1.85e-7; 30000.0: 2.058e-7; 50000.0: 2.328e-7; 100000.0: 2.803e-7
+  4 r2xa cap+1 cmax2 against 4 r2xa cap+0 cmax2 (³S 598 -> 790): over [0, 1e4] 0.008908; change of Y_S at k = 10.0: -1.126e-6; 100.0: -2.555e-6; 200.0: -2.239e-6; 300.0: -1.902e-6; 500.0: -1.378e-6; 1000.0: -5.844e-7; 2000.0: 2.194e-7; 3000.0: 6.866e-7; 5000.0: 1.257e-6; 10000.0: 1.995e-6; 20000.0: 2.803e-6; 30000.0: 3.341e-6; 50000.0: 4.061e-6; 100000.0: 5.068e-6

@@ -5853,3 +5853,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 01:03 UTC — W3c Blind check of W3 (run 96)
+- Did: Run 96 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (064d669), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 91 to 95 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 95.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its integrand has two big parts here, P_pwf and P_ver, each summed over three channels (³S, ³Pᵉ, ³Dᵉ). Run 95 found that ³S needs two missing kinds of steep basis function near a nucleus ("c = 2" and the "degree cap"), and proposed also adding a third partner exponent, 5/2.
+  - This run asked two questions. Is 5/2 still needed once both kinds are in? And does P_ver's ³Pᵉ part, whose basis steps are P_ver's largest, need the two kinds too? W3c's own P_ver script gained an option to build ³Pᵉ on the richer basis.
+- Found:
+  - **5/2 is no longer needed in ³S.** On the basis with both kinds it moves P_pwf by 0.14 % (δψ piece) and 0.69 % (Q piece) of what it did on the old basis: under 0.001 in the k integral below 10⁴. The degree cap already does 5/2's job (99.4 % to 99.9 % of what both add). So the rule's ³S basis can stay at 790 functions instead of 1 126, which keeps P_ver's ³S part affordable here.
+  - **P_ver's ³Pᵉ part barely needs them.** Both kinds together move it by +0.009 in the same integral, a tenth of one extra power on the state's own functions (in ³S they moved P_ver by +0.16 and P_pwf by about −1.8).
+  - **And they do not explain ³Pᵉ's slow steps.** With both kinds in, one more extra power still moves P_ver's ³Pᵉ part by 92 % of what it did before (+0.084), at every photon energy. In ³S the same test gave 2.5 %. So what ³Pᵉ's extra steps chase is still unknown; earlier runs found they overlap the ladder's bottom density step.
+  - For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **What it means (a proposal).** Rule HE2P-E1's ³S basis should have both steep kinds with the partners 3/5 and 2 only, and count one more step of each kind (5/2 among them) in its uncertainty. Its ³Pᵉ basis for P_ver can stay as it is, with this run's small step counted in u; its extra-power steps still need a tail model or a cause.
+  - Tests: the fast set passed (1 651 passed, 6 skipped, in two shards of 21 and 18 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The changed `tests/test_w3c_2p_ver_c2.py` (6 tests, two of them `slow` small builds) and `tests/test_w3c_2p_pwf_s.py` (9 tests) pass in full, and so does `tests/test_w3c_2p_pwf_cap.py`, which shares their record files (21 tests, 12 s). No code outside `he_2p_ver_c2.py` and `he_2p_pwf_s.py` changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. One four-minute wait ran past the tool's two-minute limit and went on in the background; it only printed progress. My first version of a reader labelled ³Pᵉ pairs as ³S; the first printout showed it, and I fixed it before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: find what P_ver's ³Pᵉ extra steps chase (a ³Pᵉ-only script with basis variants, like run 94's for ³S); a channel-only P_pwf script for ³Pᵉ and ³Dᵉ; P_ver's ³Pᵉ part with two extra powers (about 50 minutes here); full builds at two extra powers on the new ³S basis; W3c3's rows from the DGX Spark; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

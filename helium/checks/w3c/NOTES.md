@@ -3446,6 +3446,54 @@ to 94: nothing of the lead's was seen. So it built P_ver's ³S part with the ste
 pairs' degree cap on the c = 2 basis in P_pwf's ³S channel (section 111). Its transcript holds no number of the lead's,
 so later runs may read it.
 
+### Run 96 (2026-12-27, start 00:00 UTC): the slip of runs 5 to 95; nothing of the lead's seen
+
+Run 96 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && ls`, the slip of runs 5 to 95 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 94 and 95 (the session's start-up context listed the
+   same five), and the repository's top-level names.
+2. The line counts of the journal, the task list, `CLAIMS.md` and `DEVIATIONS.md`, the journal's last 8 `## ` headings
+   (W3c's runs 88 to 95) and the journal's lines 5 750 to 5 855 (W3c's run 91 to 95 entries only).
+3. `tools/agent_preflight.py`'s output (its run, reason, task, role, model, effort, deadline, commit and spend lines).
+4. The names in this folder (its first 100 names and its count), this file's line count and its first 20 and last 20
+   headings, this file's lines 1 to 120 (its head and section 0 up to run 4's first lines), a `grep` of this file for
+   the helper's name (20 lines of section 0), the names in `tools/`, a `find` for `print_entry.py`, this file's lines
+   3 380 to 3 449 (the end of section 0: runs 94 and 95), and `print_entry.py` lines 1 to 60 (all of it).
+
+Then `print_entry.py W3c` into a file in `/tmp`: its byte count, each line's number, length and first 400 characters,
+the blind rule, Do and Done-when lines in full, the status line's first 5 000 and last 6 000 characters and the notes
+line's first 3 000 and last 7 000 characters; from there on the rule was kept.
+Also seen, all allowed: this file's sections 111 in full and 105 (its first 80 lines), and the lines of sections 100
+and 101 that name ³Pᵉ (a `grep` of this file); W3c's own code (`he_2p_pwf_s.py` and `he_2p_ver_c2.py` in full;
+`he_2p_pwf_cap.py` lines 1 to 140; `he_2p_ver_lnk.py` lines 1 to 120; `he_2p_ver_pe.py`'s `def` and run lines and its
+lines 1 to 135 and 251 to 264; the lines of `he_2p_verk.py` that name `chan_for`, `channel_data`, `workers`, `Pool` or
+`plain_F`); W3c's stored data (the ω 4 records of `he_2p_ver_lnk_rows.json` with their sizes, timings and channels;
+`he_2p_pwf_gap.KS_DENSE`); the outputs of W3c's readers `he_2p_pwf_s.py pair`, `he_2p_ver_pe.py extra 4 r2xa 1` and
+the `sizes` commands of `he_2p_pwf_cap.py`, `he_2p_pwf_s.py` and `he_2p_ver_c2.py`; W3c's test files
+`tests/test_w3c_2p_ver_c2.py` in full and `tests/test_w3c_2p_pwf_s.py` lines 1 to 31 and 141 to 210 and its `def` and
+`pair` lines; `tools/test_shards.py` lines 1 to 40; the counts of the copy's `tests/` names (324 after the deletion)
+and of `test_w3_` files (34); `nproc`, `free`, `df`, `swapon`, `uptime`, `ps`, `pgrep` and `date`; and this run's own
+outputs in `/tmp` and this folder. The fast tests ran from a copy of the repository in `/tmp` (without `.git`, taken
+before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only the shards' file
+counts and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+No slip of my own outside the blind rule beyond those of section 112.
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once
+with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and
+`git pull --rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts
+were printed.
+
+**Decision for run 96.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87
+to 95: nothing of the lead's was seen. So it built the steep pairs' partner 5/2 on the c = 2 and cap basis in P_pwf's
+³S channel and P_ver's ³Pᵉ part with both new steep kinds (section 112). Its transcript holds no number of the lead's,
+so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -12548,3 +12596,85 @@ published value.
   +0.00212, 0.025 of the plain +0.0855 (0.011 to 0.014 of it per node from k = 300 to 10³, 0.033 at 10⁴, 0.062 at
   10⁵). So P_ver's ³S extra steps below 10⁴ were the same two missing kinds; what is left grows with k, a high-k
   part. Cost: 1 700 s and 1 834 s (the channel 1 503 s and 1 615 s on two workers), side by side.
+
+## 112. Run 96: the steep pairs' partner 5/2 on the c = 2 and cap basis in P_pwf's ³S channel, and P_ver's ³Pᵉ part with c ≤ 2 and the degree cap (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: `he_2p_ver_c2.py` gains the word chan=Pe. `build_pe` puts `he_2p_pwf_cap.chan_for_cap` in place of
+`he_2p_channels.chan_for` for one `he_2p_ver_pe.rows_one` call with L = "Pe" (no pole, approximate solves) and stores
+the record under "Pe " plus `key_of`'s key, with "chan": "Pe"; `step` reads such records against the plain record's
+³Pᵉ entry of the same extra (Y_Pe = k [p_Pe − c_Pe], each record's own c_Pe) into "add Pe" and "extra Pe" and leaves
+its ³S entries as they were; `pair` takes the channel from the records; `sizes` takes chan=Pe. `he_2p_pwf_s.py`'s
+`pair` takes a name VARIANT|O1,O2,… for a record built with others=O1,O2,… and reads a pair stored on the dense nodes
+only. Nothing imports either file but its test, so neither is in rule HE2P-E3's import closure. Tests: two new tests
+in `tests/test_w3c_2p_ver_c2.py` (one `slow`: a small ³Pᵉ build at ω 1 on a one-κ ladder, 12 s here) and two in
+`tests/test_w3c_2p_pwf_s.py`. Every number is an estimate on finite bases; nothing is compared with the lead's or a
+published value.
+
+- **Why.** Section 111 proposed for rule HE2P-E1's ³S basis the steep pairs with c ≤ 2 and total degree ≤ ω and the
+  partners 3/5, 2 and 5/2, but measured the partner 5/2 only on the plain and the c = 2 basis (section 110: it kept
+  0.875 (δψ (B)) and 0.957 (Q) of its size there). With 5/2 the ³S basis grows from 790 to 1 126 functions, which
+  costs P_ver's ³S part more than an hour here. And P_ver's ³Pᵉ part, whose basis steps are the largest of P_ver's
+  (the first bottom density step +3.26 in I1 below 10⁴, the extra step on r2xa +0.0917, section 105), had not been
+  built with either new steep kind.
+- **Checks.** With others=3/5,2,5/2 the variants steepc2+cap1:2 and extra1+steepc2+cap1:2 are chan_for_cap's ³S
+  bases at RAISE 1, CMAX 2 with those partners, as multisets (1 126 and 1 178 functions; 336 more than with 3/5, 2:
+  the 5/2 pairs' plain, c = 2 and cap functions). The ³Pᵉ basis at ω 4 on r2xa is 441 → 729 functions under the swap
+  (537 with c = 2 alone) and 474 → 762 at extra1. The small ³Pᵉ build at ω 1 keeps Φ, does not lower c_Pe (a
+  projection's norm) and is read alike by `step` and `pair`. The reader `pair` gives run 95's ³S pairs to every printed digit.
+- **The partner 5/2 on the c = 2 and cap basis** (P_pwf's ³S channel alone, ω 4 on r2xa, dense nodes; k dT =
+  k (T_A − T_B) at k = 10⁴; ΔI1 by the dense trapezoid over [0, 10⁴]; the plain and c = 2 rows from section 110):
+
+  | basis the 5/2 pairs are added to | functions | δψ (B) | Q |
+  |---|---|---|---|
+  | plain (502 → 694) | +192 | −6.929 × 10⁻⁶ | −1.192 × 10⁻⁵ |
+  | c = 2 (598 → 838) | +240 | −6.064 × 10⁻⁶ (0.875) | −1.141 × 10⁻⁵ (0.957) |
+  | c = 2 and cap (790 → 1 126) | +336 | −9.46 × 10⁻⁹ (0.0014); ΔI1 −9.4 × 10⁻⁵ | −8.21 × 10⁻⁸ (0.0069); ΔI1 −7.5 × 10⁻⁴ |
+
+  On the c = 2 and cap basis the δψ (B) step is flat from k = 10 on (−1.1 × 10⁻⁸ to −9.5 × 10⁻⁹) and the Q step
+  grows slowly (−3.7 × 10⁻⁸ at k = 100, −9.1 × 10⁻⁸ at 10⁵); Q's channel limit (k → ∞) moves by −2.75 × 10⁻⁶ (on the
+  c = 2 basis −1.37 × 10⁻⁵), which belongs to the tail beyond the grid.
+- **The partner 5/2 and the degree cap are one direction.** Of what the two together add to the c = 2 basis at
+  k = 10⁴ (−7.370 × 10⁻⁶ (δψ (B)) and −1.339 × 10⁻⁵ (Q)), the cap alone carries 99.9 % and 99.4 %, the partner 5/2
+  alone 82 % and 85 %. Both give the outer electron more radial freedom while the other electron is near a nucleus:
+  the cap by higher powers of r₂ at the partners 3/5 and 2, the partner 5/2 by a third exponent. Section 111's
+  reading ("a separate direction, like the partner 5/2") holds against c = 2 and the extra powers, but not against
+  5/2: the cap takes 5/2's place.
+- **P_ver's ³Pᵉ part with c ≤ 2 and the degree cap** (ω 4 on r2xa; Y_Pe = k [p_Pe − c_Pe] with each record's own
+  c_Pe; ΔI1 = trapezoid of the change of Y_Pe over [0, 10⁴] on the 16 stored nodes):
+
+  | step | sizes | ΔI1 | change of Y_Pe at k = 10, 10², 10³, 10⁴, 10⁵ |
+  |---|---|---|---|
+  | plain extra 0 → 1 (section 104) | 441 → 474 | +0.0917 | +1.28 × 10⁻⁶, +2.57 × 10⁻⁶, +5.17 × 10⁻⁶, +1.30 × 10⁻⁵, +3.36 × 10⁻⁵ |
+  | c ≤ 2 and cap at extra 0 | 441 → 729 | +0.00884 | +1.11 × 10⁻⁷, +3.01 × 10⁻⁷, +5.77 × 10⁻⁷, +1.16 × 10⁻⁶, +2.54 × 10⁻⁶ |
+  | c ≤ 2 and cap at extra1 | 474 → 762 | +0.00119 | −1.4 × 10⁻⁸, +1.2 × 10⁻⁸, +7.3 × 10⁻⁸, +1.57 × 10⁻⁷, +2.80 × 10⁻⁷ |
+  | extra 0 → 1 on the c ≤ 2 and cap basis | 729 → 762 | +0.0840 (0.917 of plain) | +1.15 × 10⁻⁶, +2.28 × 10⁻⁶, +4.66 × 10⁻⁶, +1.20 × 10⁻⁵, +3.13 × 10⁻⁵ |
+
+  c_Pe rises by 1.74 × 10⁻⁸ at extra 0 and 3.6 × 10⁻⁹ at extra1, as a projection's norm must; Φ is the same (E,
+  ⟨P²⟩ and ⟨H_B⟩ asserted equal).
+- **³Pᵉ does not need the two kinds the way ³S does.** Both together move P_ver's ³Pᵉ part by +0.0088 in I1 below
+  10⁴, 0.096 of one plain extra power and 0.0027 of the first bottom density step r2x → r2xa (+3.26, section 105);
+  in ³S they moved P_ver by +0.159 and P_pwf by about −1.8 (sections 110 and 111). The step has the extra step's shape
+  (0.075 to 0.12 of it per node, growing with k like it), and one extra power builds 87 % of it.
+- **³Pᵉ's extra step is not these functions' content.** On the basis with both kinds, one more power on Φ's sets still
+  moves P_ver's ³Pᵉ part by 0.917 of its plain step in the integral and by 0.89 to 0.93 of it at every node from
+  k = 10 to 10⁵ (in ³S the same test gave 0.025, section 111). So what P_ver's ³Pᵉ extra steps chase is still open;
+  section 105 found that they overlap the bottom density step by 79 % and have its shape on r2x.
+- **What it means (proposals for rule HE2P-E1).**
+  1. The ³S basis: the steep pairs with c ≤ 2 and total degree ≤ ω and the partners 3/5 and 2 only (790 functions at
+     ω 4 on r2xa, chan_for_cap at RAISE 1, CMAX 2), for P_pwf and P_ver alike; no partner 5/2. Count in u a further
+     step of each steep kind on that basis (the 5/2 step, about −8.5 × 10⁻⁴ in P_pwf's I1 below 10⁴; a second cap
+     step, section 111; a c = 4 step, section 110).
+  2. The ³Pᵉ basis for P_ver may keep chan_for's steep pairs; the c ≤ 2 and cap step (+0.009 at extra 0, +0.001 at
+     extra1) can be counted in u. Its extra-power steps (+0.084 on the new basis) still need a tail or a cause.
+- Not covered: P_ver's ³S part with the partner 5/2 (from P_pwf's result it should be small; not measured); the
+  split of ³Pᵉ's small c ≤ 2 and cap step into its two kinds; what P_ver's ³Pᵉ and P_pwf's ³Pᵉ and ³Dᵉ extra steps
+  chase (a channel-only P_pwf script for ³Pᵉ and ³Dᵉ, like he_2p_pwf_s, is still to write); P_ver's ³Pᵉ part with two
+  extra powers; full builds at extra2 on the new basis; ³Dᵉ at ω 4 (W3c3, DGX Spark).
+- My slips: the order slip of section 0 (an unfiltered `git log` before the helper script). One `sleep` of four
+  minutes ran past the tool's two-minute limit and went on in the background; it only printed progress. My first
+  version of `print_pairs` still labelled every pair ³S and Y_S; the first ³Pᵉ printout showed it, and I fixed the
+  label and printed that block again before committing it.
+- Cost (OMP_NUM_THREADS=1, side by side with each other and, for the first 20 minutes, with the fast tests): P_pwf's
+  ³S basis with 5/2 (1 126 functions, dense nodes) δψ 33 s, channel 477 s, q 39 s, rows 513 s; P_ver's ³Pᵉ part
+  with c ≤ 2 and the cap 3 101 s at extra 0 (the channel 3 028 s on two workers) and 3 165 s at extra1 (3 077 s);
+  at most about 6 GB of memory in use when looked at, swap unused; the readers under 2 s.

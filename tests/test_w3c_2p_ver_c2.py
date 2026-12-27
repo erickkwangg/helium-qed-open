@@ -142,3 +142,25 @@ def test_stored_cap_step_and_extra_step_on_the_c2_and_cap_basis():
     _, c0, _ = hc2.pair("4 r2xa cap+1 cmax2", "4 r2xa cap+0 cmax2")
     _, c1, _ = hc2.pair("4 r2xa extra1 cap+1 cmax2", "4 r2xa extra1 cap+0 cmax2")
     assert mp.mpf("0.008") < c0 < mp.mpf("0.010") and mp.mpf("-0.004") < c1 < mp.mpf("-0.002")
+
+
+def test_stored_c2_and_cap_steps_of_p_ver_pe():
+    """Run 96: P_ver's ³Pᵉ part at omega 4 on r2xa with the steep pairs' c <= 2 and total degree <= omega (RAISE 1,
+    CMAX 2; 441 -> 729 functions at extra 0, 474 -> 762 at extra1): both kinds move it by about +0.0088 in I1 below
+    1e4 at extra 0 (0.096 of the plain extra step +0.0917, of its shape: 0.075 to 0.12 of it per node) and +0.0012 at
+    extra1, with c_Pe rising as it must; on that basis the extra step 0 -> 1 keeps about 0.92 of its plain size (0.89 to
+    0.93 per node), so ³Pᵉ's extra steps do not chase these functions (³S's did, section 111)."""
+    mp.mp.dps = 30
+    v = hc2.step(4, "r2xa")
+    a0, a1 = v["add Pe"]["Pe 4 r2xa cap+1 cmax2"], v["add Pe"]["Pe 4 r2xa extra1 cap+1 cmax2"]
+    assert a0["against"] == "4 r2xa" and a0["sizes"] == (441, 729) and a1["sizes"] == (474, 762)
+    for d in (a0, a1):
+        assert d["c_Pe"][1] > d["c_Pe"][0]
+    assert mp.mpf("0.0083") < a0["integral"] < mp.mpf("0.0093") and mp.mpf("0.0009") < a1["integral"] < mp.mpf("0.0015")
+    e = v["extra Pe"]["Pe 4 r2xa extra1 cap+1 cmax2"]
+    assert e["against"] == "Pe 4 r2xa cap+1 cmax2"
+    assert mp.mpf("0.090") < e["plain integral"] < mp.mpf("0.093") and mp.mpf("0.90") < e["ratio"] < mp.mpf("0.93")
+    assert all(mp.mpf("0.87") < q < mp.mpf("0.95") for _, _, q in e["points"])
+    assert "Pe 4 r2xa cap+1 cmax2" not in v["add"] and "Pe 4 r2xa extra1 cap+1 cmax2" not in v["extra"]
+    _, i, sz = hc2.pair("Pe 4 r2xa extra1 cap+1 cmax2", "Pe 4 r2xa cap+1 cmax2")
+    assert sz == (729, 762) and i == e["integral"]

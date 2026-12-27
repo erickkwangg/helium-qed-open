@@ -253,9 +253,12 @@ def print_pairs(wanted):
     print("W3c run 95: P_ver's ³S part of 2³P: chosen pairs of stored records, A against B; Y_S = k [p_S - c_S] with each "
           "record's own c_S; trapezoid over [0, 1e4] on the stored nodes (NOTES.md section 111). Estimates on finite "
           "bases.", flush=True)
+    mine = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for a, b in wanted:
         pts, i, sz = pair(a, b)
-        print(f"  {a} against {b} (³S {sz[0]} -> {sz[1]}): over [0, 1e4] {mp.nstr(i, 5)}; change of Y_S at k = "
+        L = next((mine[x]["chan"] for x in (a, b) if x in mine and mine[x].get("chan")), "S")    # run 96, as pair
+        lab = {"S": "³S", "Pe": "³Pᵉ"}[L]
+        print(f"  {a} against {b} ({lab} {sz[0]} -> {sz[1]}): over [0, 1e4] {mp.nstr(i, 5)}; change of Y_{L} at k = "
               + "; ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)}" for k, y in pts), flush=True)
 
 
