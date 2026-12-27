@@ -1,0 +1,5 @@
+he_el1p_rows.py stored (W3c run 117): the driver on the basis of the stored record 'S 7 2 r2xa cap+1 cmax2' (he_el1p_pver_rows.json, run 116), 3 workers, all 52 nodes; files under /tmp. Estimates.
+functions 336; fields equal: [('omega_phi', True), ('omega_ch', True), ('ladder', True), ('variant', True), ('chan', True), ('sizes', True), ('E', True), ('<H_B>', True), ('<P^2>', True), ('c_L', True), ('a_L', True), ('k0', True), ('alpha W_S/N', True), ('beta W_S/N', True), ('E_s', True), ('rows', True)]
+every field and row equal: True
+guards (panel, index, k, (a), (e), (e) radius): [('P0', 6, '0.21011954', '-4.2622e-93', None, None), ('P1', 6, '13.3423831', '-1.4879e-98', None, None), ('P2', 6, '1334.23831', '1.7096e-102', None, None), ('P2', 11, '9584.30518', None, '-1.9839e-95', '2.9949e-86')]
+seconds: channel 77 on 3 workers, Phi 19, sources 11, rows (sources, header and nodes) 27.2 on 3 workers; per node 0.57 to 3.99 (median 0.88), their sum 45.3; the stored record's rows 113 in one process; total 123.6

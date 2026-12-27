@@ -1,0 +1,13 @@
+he_el1p_rows.py smoke (W3c run 117): the driver's records against he_el1p_pver.rows, 2 workers,
+panels P0, P1, P2, X (52 nodes); bases: the first functions of omega_ch 2 bases, never a basis of the rule;
+files under /tmp. Estimates; no value of E_L1.
+S 2 r2xa cap+0 (first 20) Phi(2): every field equal: True ; driver rows 0.2 s on 2 workers, he_el1p_pver.rows 0.1 s in one; guards (a) [('P0', 6, '-2.5555e-91'), ('P1', 6, '-6.4757e-97'), ('P2', 6, '2.2269e-100')], (e) [('P2', 11, '4.3902e-102')], (e) radius [('P2', 11, '1.1849e-102')]
+S 2 r2xa cap+0 (first 20) Phi(3): every field equal: True ; driver rows 0.2 s on 2 workers, he_el1p_pver.rows 0.2 s in one; guards (a) [('P0', 6, '-2.5980e-91'), ('P1', 6, '-6.9173e-97'), ('P2', 6, '2.5260e-100')], (e) [('P2', 11, '4.9786e-102')], (e) radius [('P2', 11, '1.0845e-102')]
+S: merge of the panel files P0 and P1,P2,X equals the one-file record: True
+Pe 2 r2xa base (first 10) Phi(2): every field equal: True ; driver rows 0.1 s on 2 workers, he_el1p_pver.rows 0.1 s in one; guards (a) [], (e) [('P2', 11, '-3.8339e-119')], (e) radius [('P2', 11, '2.1807e-110')]
+Pe 2 r2xa base (first 10) Phi(3): every field equal: True ; driver rows 0.1 s on 2 workers, he_el1p_pver.rows 0.1 s in one; guards (a) [], (e) [('P2', 11, '-2.0525e-119')], (e) radius [('P2', 11, '2.3249e-110')]
+Pe: merge of the panel files P0 and P1,P2,X equals the one-file record: True
+De 2 r2x base (first 10) Phi(2): every field equal: True ; driver rows 0.2 s on 2 workers, he_el1p_pver.rows 0.1 s in one; guards (a) [], (e) [('P2', 11, '-1.1021e-117')], (e) radius [('P2', 11, '3.6743e-108')]
+De 2 r2x base (first 10) Phi(3): every field equal: True ; driver rows 0.1 s on 2 workers, he_el1p_pver.rows 0.1 s in one; guards (a) [], (e) [('P2', 11, '-3.3825e-117')], (e) radius [('P2', 11, '3.6758e-108')]
+De: merge of the panel files P0 and P1,P2,X equals the one-file record: True
+all equal: True
