@@ -4039,6 +4039,46 @@ DGX Spark run, so rules HE2P-E1 and HE2P-E3 still lack their rows. So this run t
 panel with one worker, with the pushed row driver unchanged (section 124). No row value was read. Its transcript holds
 no number of the lead's, so later runs may read it.
 
+### Run 109 (2026-12-27, start 12:15 UTC): the slip of runs 5 to 108; nothing of the lead's seen
+
+Run 109 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 108 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits and log lines of W3c runs 107 and 108 (the session's start-up context
+   listed the same five) and a clean tree.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && grep -n "^## " JOURNAL.md | tail -8`: three line counts and the
+   journal's last eight headings, all W3c's (runs 104 to 108).
+3. `sed -n 6183,6265p JOURNAL.md`: W3c's run 106 to 108 entries only (the journal's end).
+4. `ls helium/checks/w3c/ | head -100`, `print_entry.py --help` (which printed only "0 headings for --help; nothing
+   printed") and `print_entry.py` lines 1 to 60 (W3c's own code).
+5. `print_entry.py W3c | head -150`: the tool kept the output in a file and showed a 2 KB preview, the start of W3c's
+   status line (run 108's part).
+
+From there on the rule was kept.
+Also seen, all allowed: this file's last 20 `## ` headings and line count, section 124 in full, lines 7 to 60 (section
+0's run 1 record, each line cut at 400 characters), a `grep` of "shard" in this file, section 0's run 105 to 108 headings
+and run 108's record, lines 4 036 to 4 043, and section 123's lines naming r2_w7, half_w6, sizes or GB; W3c's own code
+and tests (`he_el3p_rows.py` in full, `he_el3p.py`'s `def` and constant lines, `load`, `guards` and its guard limits,
+`tests/test_w3c_el3p_ext_w5.py` and `tests/test_w3c_el3p_r2_w6_parts.py` in full, `tests/test_w3c_el3p_rule.py`'s `def`
+lines and lines 142 to 177); `print_entry.py W3c2` (W3c's own Spark task, still `todo`) in full; the kept output of
+`print_entry.py W3c` as each line's length and first 90 characters, lines 5 to 7 in full and line 4's last 3 500
+characters (runs 107 and 108); `git diff --name-only` of the `.py` files since 55b5e88 and of everything since e8845df
+(file names); `tools/test_shards.py` lines 1 to 40; `tools/agent_preflight.py`'s lines 1 to 30 and its output (W3c is next); this file's lines naming `agent_preflight` (three, cut at 300 characters); the stored `he_el3p_rows/` files' bases, panels, timings and guard
+fields only (and the odd P2's E, N, pole and A₃,N part compared with the odd P0's and P1's, never printed); `nproc`,
+`free`, `ps`, `/proc` memory lines, the CPU model and `date`; a count of the journal's `## ` headings naming W3c2, W3c3 or the Spark (0) and W3c3's heading and status line (`todo`); and this run's own outputs in `/tmp` and this folder. One
+slip against the letter of the blind rule: a `grep -c` over `helium/TASKS.md` for one sentence of W3c2's entry, which
+printed only the count 1. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without
+`.git`, before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34
+before and 0 after, the shards' file counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were
+printed). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only
+its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 109.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 to 101 and 103 to 108: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no
+DGX Spark run. So this run took up section 124's open item, r2_w6's odd P2 and the merge, with the pushed row driver
+unchanged (section 125). No row value was read. Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -14529,3 +14569,62 @@ value. There is no merged `r2_w6.json` yet: the driver's `merge` needs all of bo
   it runs only what has no part file).
 - Not covered: the odd group's P2 (its memory and time here) and the merge; anything formed from the rows.
 - Cost: five jobs of 17 to 23 minutes on one core each, at most two at a time (about 1.7 core-hours, 11:03 to 12:12 UTC); the fast tests (two shards, 10 and 11 minutes) ran beside the even P0's build.
+
+## 125. Run 109: rule HE2P-E3's set r2_w6 finished in the sandbox: the odd group's P2 with one worker and the pushed driver unchanged, then `merge r2_w6` from the six panel files (the first set merged from panel files; that path tested on made-up files); what r2_w7 would cost here by panel (blind; no row value read, no integral over k, no QED number)
+
+Files `he_el3p_rows/r2_w6_odd_P2.json` and the merged `he_el3p_rows/r2_w6.json`; test `tests/test_w3c_el3p_r2_w6.py`
+(new, 3 tests, about 1 s). Blind (section 0). As in sections 82, 123 and 124, only bases, guards, pole positions and
+timings were printed: no row value, no A₃,N or Q_N(0) of r2_w6, and nothing was integrated over k. Every number is an
+estimate of cost or a guard value.
+
+- **Why.** Section 124 left r2_w6's odd P2 (one job) and the merge.
+- **The code.** The code of section 124's jobs: since run 108's commit (e8845df) only `runs/log.jsonl` and run 108's
+  transcript have changed, and the 26 repository files loaded by importing the driver and `he_2p_sub_rows` (section
+  124's fuller list of 38 adds those loaded during a build) have no commit since 55b5e88. The job ran as
+  `OMP_NUM_THREADS=1 /usr/bin/time -v python helium/checks/w3c/he_el3p_rows.py r2_w6 odd 1 P2`, under a watchdog that
+  sampled the memory every 5 s and would have paused or ended the fast tests, never the job (it never acted).
+- **Odd P2** (12:17:03 to 12:53:17 UTC; beside the fast tests' two shards until 12:31, then alone): build 926 s (run
+  108's odd builds 566 and 574 s, each beside one other job; its even P0's build, beside the fast tests, was likewise
+  about 1.5 times its others), 2 173 s in all, 36 minutes, over the sandbox's guideline of about 30 minutes for one
+  computation (I had expected 24 to 33 minutes and let it finish); guard (e)'s row (node 0) 386 s, guard (a)'s row (node
+  6) 144 s, the other 10 rows 68 to 76 s, 1 247 s summed (ext_w5's odd P2 rows: 1 070 s, guard (e)'s 324 s). Memory:
+  about 6.0 GB after the build (the watchdog's samples), 7.19 GB at most (`time -v`), during guard (e)'s certified
+  solves. Largest indicator 1.2 × 10⁻¹⁰⁶ (ext_w5's odd P2: 2.6 × 10⁻¹⁰⁷); guard (a) 4.44 × 10⁻¹⁰⁵ at node 6 (ext_w5:
+  −1.02 × 10⁻¹⁰⁶); guard (e) −8.50 × 10⁻⁹³ at node 0, radius 3.68 × 10⁻⁸⁶ (ext_w5: 2.19 × 10⁻⁹⁶ and 9.27 × 10⁻⁸⁷; the
+  rule's limit for both guards is 10⁻²⁵). E, N, the ³Pᵒ pole, the A₃,N part, the bases, ladder, precision and route equal
+  the odd P0's and P1's in every stored digit (compared, not printed).
+- **Merge** (12:55 UTC, 0.3 s): `python helium/checks/w3c/he_el3p_rows.py merge r2_w6` joined the six panel files into
+  `r2_w6.json`: 36 rows at the rule's nodes in order, the six channels' bases, and the parts listed as odd P0, P1, P2,
+  then even P0, P1, P2. Largest indicator 1.5 × 10⁻¹⁰⁴ (the even P0's); guard (a) 4.41 × 10⁻⁹⁵, 7.46 × 10⁻⁹⁷ and
+  7.48 × 10⁻⁹⁹ at node 6 of P0, P1 and P2, guard (e) 8.53 × 10⁻⁹³ (each the sum of the two groups' absolute values);
+  k_s = 0.042 065 194 652 and k_p = 7.19 × 10⁻⁹, inside g5's windows. The stored-file test of
+  `tests/test_w3c_el3p_rule.py` (g4's and g5's per-set guards) now covers r2_w6 too, and passes.
+- **The merge's panel path.** r2_w6 is the first set merged from panel files; the smoke test merges whole group files
+  only. The new tests check that path on made-up part files of the driver's layout (no state behind them): three panel
+  files per group give the same record as one whole file per group, and a folder where a group's rows would cover a
+  node twice (a whole file beside a panel file) is refused. On the stored files they check that `r2_w6.json` lists
+  exactly the six panel files, has the ω 6 function lists' sizes and rows at the 36 nodes in order, takes its poles,
+  A₃,N and Q_N(0) from the groups' P0 files (sums compared, not printed), and holds at each node the larger indicator and
+  the summed guards of the two groups.
+- **r2_w7 or half_w6 here?** From the function lists, r2_w7's even and odd groups have 1.53 and 1.58 times r2_w6's ΣN²
+  and 1.88 and 1.99 times its ΣN³; half_w6's 2.93 and 2.54, and 5.12 and 4.04. Scaled from r2_w6's measured jobs, an
+  r2_w7 panel job with one worker would hold 9.5 to 10.0 GB (12.8 GB in the even P2, 11.4 in the odd P2), so one at a
+  time fits this runner's 15.6 GB with nothing large beside it. By ΣN³ it would take 32 to 46 minutes, or perhaps 17 to
+  33 if that scaling overestimates as it did for r2_w6 (section 124: 17 to 23 minutes measured, about 32 estimated).
+  half_w6 would need 16 to 25 GB per job and does not fit. All of these are estimates (scripts in `/tmp`, not kept: two
+  ratios of sums over the function lists' sizes).
+- **Predictions**, written before the outputs (`/tmp`, copied here). (v1) bases 1 624, 812, 1 615: right. (v2) build 480
+  to 650 s: wrong (926 s; I had not counted the fast tests' slowing of the build, which section 124 saw in the even P0).
+  (v3) guard (e)'s row 300 to 500 s: right (386 s); the other rows 50 to 125 s: right but for guard (a)'s 144 s; rows
+  summed 900 to 1 300 s: right (1 247 s); 24 to 33 minutes in all: wrong (36). (v4) 6.31 GB at the end of the build:
+  wrong (about 6.0 GB); 7.3 to 8.8 GB at most: wrong (7.19 GB). (v5) indicator below 10⁻¹⁰⁰, guard (a) below 10⁻¹⁰⁰,
+  guard (e) below 10⁻⁹⁰ with its radius below 10⁻⁸⁵: right. (v6) E, N, the pole and the A₃,N part the odd P0's: right.
+  (w1) the merge runs without an assertion, 36 rows, six channels, six parts: right. (w2) the merged file passes the
+  stored-file checks: right.
+- **What it means.** r2_w6 is done. Three of rule HE2P-E3's five sets (r2_w5, ext_w5, r2_w6) are made, all in the sandbox
+  with the pushed code, all inside the rule's per-set guards. W3c2's Spark list is r2_w7 and half_w6 (task W3c2
+  updated). A lesson for the next long job here: do not run the fast tests beside its build (they added about 6 minutes
+  here and took this job past 30 minutes).
+- Not covered: anything formed from the rows; r2_w7 and half_w6.
+- Cost: one job of 36 minutes on one core; the fast tests (two shards, 13.4 and 12.5 minutes) beside its build; the merge
+  0.3 s; the row and rule tests 47 s.
