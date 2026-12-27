@@ -5874,3 +5874,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 02:01 UTC — W3c Blind check of W3 (run 97)
+- Did: Run 97 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (5ba957b), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script that prints W3c's entry, as in many earlier runs. They showed only W3c's own commits and W3c's run 91 to 96 entries. Nothing of the lead's (W3's) work was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 96.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. Its P_ver part has a ³Pᵉ channel whose basis steps converge slowly: each extra power on the 2³P state's own functions still moved it by about +0.09 in the k integral below 10⁴. Run 96 could not say why.
+  - A new script builds that channel alone on varied bases. New readers compute the exact target the channel's basis must reach: how much of the channel's "source" (a derivative of the 2³P state) a basis can hold. On the state itself this is an exact integral, checked by a sum rule to 47 digits. For any basis it costs about a minute, against an hour for a full build.
+- Found:
+  - **Every slow step fills one missing piece of the source.** Each stored basis falls short of the exact target (its "gap"). For all eight slow steps measured (bottom density steps and extra powers, sizes +0.08 to +3.3), the change in the integral is the same multiple of the change in the gap: 1.2 to 1.4 million.
+  - **The missing piece is found.** It lies between the state's own exponents (up to 5/2) and the bottom of the steep functions (10), on the inner electron, with the outer electron in its 2p orbital. 35 functions at exponent 5 fill 98 % of the gap at once; one extra power fills 85 %.
+  - **What is left is small.** The gap shrinks about sixfold per extra power. So the second extra power should move the result by about +0.015 and the third by +0.002, and what is left after three is about 0.001. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - The ³S channel's gap is tiny on run 95's richer basis (3.6 × 10⁻⁹, against 1.45 × 10⁻⁶ before), which confirms run 95 from another side.
+  - **Four full builds confirm it.** I wrote the predictions down before the builds finished. The 35 functions moved the result by +0.107 (predicted +0.106), and two other steps matched to 1.5 %. Two came out smaller than predicted but stayed under the stated bound. With the 35 functions in, one more extra power moves the result by only +0.0009, 1 % of what it did before. So run 96's open question is answered.
+  - **What it means (a proposal).** Rule HE2P-E1's ³Pᵉ basis for P_ver should add the 35 functions at exponent 5 and count gap × 1.4 million in its uncertainty, computing the gap for every basis it considers.
+  - Tests: the fast set passed (1 654 passed, 6 skipped, in two shards of 14 and 12 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_ver_pe_v.py` (5 tests, 18 s; the small build is marked `slow`) passes in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. Stopping one screen let a second command write into the same log as its replacement, which garbled one line; I recomputed those values. I also took the full builds for 20 minutes; they take about an hour here. My first drafts of the new test compared two exponents in one order only and set one bound too tight; their first runs caught both.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: rule HE2P-E1's ³Pᵉ basis with the 35 functions, and one more step of that kind to bound what it leaves; the same gap for the ³Dᵉ channel (cheap); W3c3's rows from the DGX Spark; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

@@ -3494,6 +3494,52 @@ to 95: nothing of the lead's was seen. So it built the steep pairs' partner 5/2 
 ³S channel and P_ver's ³Pᵉ part with both new steep kinds (section 112). Its transcript holds no number of the lead's,
 so later runs may read it.
 
+### Run 97 (2026-12-27, start 01:05 UTC): the slip of runs 5 to 96; nothing of the lead's seen
+
+Run 97 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 96 (an unfiltered `git log`). It printed
+   only W3c's own record: the commits and log lines of W3c runs 89 to 96 (the session's start-up context listed the
+   last five of them), and the repository's top-level names.
+2. The line counts of the journal, the task list, `CLAIMS.md`, `PREREGISTRATION.md`, `README.md` and `DEVIATIONS.md`,
+   the journal's last 8 `## ` headings (W3c's runs 89 to 96) and the journal's lines 5 750 to 5 876 (W3c's run 91 to
+   96 entries only).
+3. The names in `tools/`, `helium/`, `helium/checks/` and this folder (its first 90 names, its count and its names 100
+   to 364; `helium/` lists the folder name `w3`, nothing inside it), and `print_entry.py` lines 1 to 60 (all of it).
+
+Then `print_entry.py W3c`: its byte count and its first 20 000 characters (the start of W3c's status line), then into a
+file in `/tmp`: each line's number, length and first 200 characters, the blind rule, Do and Done-when lines in full,
+the notes line's first 6 000 and last 5 000 characters and the status line's last 1 500; from there on the rule was
+kept.
+Also seen, all allowed: this file's byte count, its first 30 and last 40 headings, its lines 1 to 30 (cut at 1 500
+characters), the `### Run 9` headings of section 0 and run 96's entry there, and section 112 in full; W3c's own code
+(`he_2p_ver_c2.py` in full; `he_2p_channels.py` lines 1 to 66, 110 to 135 and 275 to 300 and its `def` lines;
+`he_2p_ver_pe.py` lines 1 to 140 and 182 to 203 and its `main`'s argument lines; `he_2p_verk.py`'s `channel_data`;
+`he_2p_pwf.py`'s `def` and constant lines and its ladders; `he_2p_ver_lnk.py` lines 1 to 30 and its `key`, `update`
+and `store`; `he_2p_pwf_s.py` lines 1 to 140; `pool_swap_guard.sh` lines 1 to 30); W3c's stored data (the ω 4 keys,
+sizes and timings of `he_2p_ver_lnk_rows.json`; Φ's exponent sets); the outputs of W3c's readers
+`he_2p_ver_pe.py extra 4 r2xa 1` and `he_2p_ver_pe.py compare 4 r2xa r2x`; `tests/test_w3c_2p_ver_c2.py` in full and
+`tests/conftest.py`'s W3c lines (a `grep`); `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `df`, `uptime`,
+`ps`, `pgrep` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy of the
+repository in `/tmp` (without `.git`, taken before any change of this run) with the `tests/test_w3_*` files deleted
+by name unprinted (only their count, 34, the shards' file counts and pytest's progress and summary lines were
+printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py` (only their count), W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` (only its line count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+No slip of my own outside the blind rule beyond those of section 113.
+
+At the end: W3c's entry edited by a script that changes only that entry's status and notes lines and prints their
+line numbers and lengths, this file edited by a script that prints only its line count, the journal's last `## `
+heading before the new entry (W3c's own), `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once
+with `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and
+`git pull --rebase` and `git push` with their output in files in `/tmp` of which only the exit codes and byte counts
+were printed.
+
+**Decision for run 97.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85 and 87
+to 96: nothing of the lead's was seen. So it built P_ver's ³Pᵉ part on varied ³Pᵉ bases (section 113). Its transcript
+holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -12678,3 +12724,145 @@ published value.
   ³S basis with 5/2 (1 126 functions, dense nodes) δψ 33 s, channel 477 s, q 39 s, rows 513 s; P_ver's ³Pᵉ part
   with c ≤ 2 and the cap 3 101 s at extra 0 (the channel 3 028 s on two workers) and 3 165 s at extra1 (3 077 s);
   at most about 6 GB of memory in use when looked at, swap unused; the readers under 2 s.
+
+## 113. Run 97: P_ver's ³Pᵉ part on chan_for's ³Pᵉ basis with chosen functions added: a full set at exponent 5, and the extra step split by Φ's two exponent sets (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: the new `he_2p_ver_pe_v.py` builds P_ver's ³Pᵉ part alone (`he_2p_ver_pe.rows_one` with L = "Pe": no pole,
+approximate solves) on one ³Pᵉ basis per variant, as `he_2p_pwf_s.py` does for P_pwf's ³S channel: `OnlyPe` swaps a
+function that returns {"Pe": chan_for's ³Pᵉ basis plus the variant's functions} in for `he_2p_channels.chan_for` during
+one `rows_one` call and puts the original back (also on an error). Variants: `extraN`, `top:A,B` (the functions of total
+degree ω + 1 + extra of the one set (A, B)), `set:A,B@D` (the full set (A, B) to degree D), `low:K1,…` (chan_for's steep
+pairs at the exponents K1, …) and `partner:O` (the steep pairs with one more partner exponent O), joined by '+'.
+Records go to the new `he_2p_ver_pe_v_rows.json` under "Pe OMEGA LADDER VARIANT"; `he_2p_ver_lnk_rows.json` is untouched.
+Readers: `steps` (each variant against chan_for's record of the same extra, and the extra step on a variant's basis
+against the plain extra step) and `pair`, both with Y_Pe = k [p_Pe − c_Pe] and each record's own c_Pe
+(`he_2p_ver_c2._diff`) and the trapezoid over [0, 10⁴] on the 16 stored nodes. Nothing in rule HE2P-E3's import closure
+imports the file; `he_2p_channels.py` is unchanged. Tests: the new `tests/test_w3c_2p_ver_pe_v.py`. Every number is an
+estimate on finite bases; nothing is compared with the lead's or a published value.
+
+- **Why.** Section 112 found that on a basis with the steep pairs' c ≤ 2 and degree cap, one more power on Φ's own
+  sets still moves P_ver's ³Pᵉ part by 0.917 of its plain extra step (+0.084 in I1 below 10⁴), so ³Pᵉ's slow extra
+  steps chase something else than ³S's did. Section 105 found them to overlap the bottom density step r2x → r2xa by
+  79 % and to have the shape of the second bottom step r2xa → r2xq (0.86 to 0.89 of it per node), and on r2x the extra
+  step was 0.82 of the first density step at every node. Two cheap questions: which of Φ's two exponent sets, (3/5, 2)
+  or (5/2, 5/2), carries the extra step's content; and whether functions between Φ's exponents and the steep ladder's
+  bottom 10 carry it, in the way the full-degree sets at exponent 5 carried ³S's missing content (section 110).
+- **Checks** (`tests/test_w3c_2p_ver_pe_v.py`, no build): the variant `base` is chan_for's ³Pᵉ basis function by
+  function (441 at ω 4 on r2xa); top:3/5,2 + top:5/2,5/2 is extra1 (474) as a multiset (21 and 12 functions of
+  total degree 5); partner:5/2 is chan_for's basis with the partners 3/5, 2, 5/2 (633); set:5,3/5@4 adds that set's
+  35 functions; chan_for is back after the block, also after an error. A small build at ω 1 on a one-κ ladder (10)
+  with set:5,3/5@1 at extra 0 and extra1 (`slow`, 30 s here) keeps Φ, does not lower c_Pe (a projection's norm), the
+  readers give the change of Y_Pe and the extra steps alike, and `proj` gives the builds' c_Pe to 10⁻¹⁸; a fast test
+  checks `exact`'s sum rule at ω 2 and 4 and the stored gaps and K.
+
+- **The exact target** (`exact`; `exact_c`): on Φ at ω 4, |∇·Φ|² = 18.243 651 577 818 852 449 and |∇×Φ|² =
+  38.441 821 778 205 941 997 (both / π², like N = 13.700 991 223 635 505 939), and their sum equals N ⟨P²⟩ (⟨P²⟩ by
+  he_2p_pwf.a1_direct, the Laplacian route) to 3.7 × 10⁻⁴⁷ (at ω 2 to 1.2 × 10⁻⁴⁸). So c_S(Φ) = 0.221 926 176 484 063 767 06,
+  c_Pe(Φ) = 0.701 442 347 322 472 605 75 and c_De(Φ) = 1.145 294 700 290 600 139 9, adding up to ⟨P²⟩/2. Each basis's
+  c_L = W_L bᵀ S⁻¹ b/(2N) is the projection of the channel's velocity source (∇·Φ, ∇×Φ) on that basis, so it lies below
+  these, and the gap g_L = c_L(Φ) − c_L(basis) measures what of the source the basis misses. These are integrals of the
+  finite Φ, exact up to the 10⁻⁴⁷ of the check; the gaps are differences of such numbers and the basis values.
+- **The ³Pᵉ gaps of the stored builds** (`gaps`; the records of `he_2p_ver_lnk_rows.json` and `he_2p_ver_c2_rows.json`):
+  r2x 2.706 × 10⁻⁶ (369 functions), r2xx 2.705 × 10⁻⁶, r2x extra1 5.04 × 10⁻⁷, r2xa 8.901 × 10⁻⁸ (441), r2xxa
+  8.900 × 10⁻⁸, r2xa with c ≤ 2 and the cap 7.16 × 10⁻⁸ (729), r2xlo 6.58 × 10⁻⁸, halfx 6.35 × 10⁻⁸, r2xa extra1
+  1.363 × 10⁻⁸ (474), the same with c ≤ 2 and the cap 9.99 × 10⁻⁹ (762), r2xq 5.68 × 10⁻⁹ (585). Every one is positive.
+- **One factor ties the slow steps to the gap.** Per step, K = ΔI1 / Δc_Pe (ΔI1 the trapezoid of the change of Y_Pe
+  over [0, 10⁴], as section 112):
+
+  | step | ΔI1 | Δc_Pe | K |
+  |---|---|---|---|
+  | r2x → r2xa (first bottom density step) | +3.2608 | 2.617 × 10⁻⁶ | 1.246 × 10⁶ |
+  | r2x → halfx | +3.2889 | 2.642 × 10⁻⁶ | 1.245 × 10⁶ |
+  | r2x → r2xlo | +3.2866 | 2.640 × 10⁻⁶ | 1.245 × 10⁶ |
+  | r2x → r2x extra1 | +2.6718 | 2.202 × 10⁻⁶ | 1.213 × 10⁶ |
+  | r2x extra1 → r2xa extra1 | +0.6807 | 4.900 × 10⁻⁷ | 1.389 × 10⁶ |
+  | r2xa → r2xq (second bottom density step) | +0.1055 | 8.333 × 10⁻⁸ | 1.266 × 10⁶ |
+  | r2xa → r2xa extra1 | +0.0917 | 7.538 × 10⁻⁸ | 1.216 × 10⁶ |
+  | the extra step on the c ≤ 2 and cap basis | +0.0840 | 6.165 × 10⁻⁸ | 1.363 × 10⁶ |
+  | c ≤ 2 and cap at extra 0 | +0.00884 | 1.738 × 10⁻⁸ | 5.08 × 10⁵ |
+  | c ≤ 2 and cap at extra1 | +0.00119 | 3.65 × 10⁻⁹ | 3.27 × 10⁵ |
+  | r2x → r2xx (top step) | +0.00303 | 3.78 × 10⁻¹⁰ | 8.0 × 10⁶ |
+  | r2xa → r2xxa (top step) | +4.3 × 10⁻⁶ | 1.24 × 10⁻¹¹ | 3.5 × 10⁵ |
+
+  Over a factor 40 in size, every bottom density step and every extra step has K = 1.21 to 1.39 × 10⁶: they fill one
+  missing piece of the ³Pᵉ source, and P_ver's ³Pᵉ part below 10⁴ moves in proportion. The steep kinds of section 112
+  fill a different piece with a third of that K; the top steps are negligible on r2xa.
+- **Where the piece sits** (`proj`: c_Pe from the exact S and b alone, no H_B matrices, about a minute per basis here;
+  it gives the stored c_Pe of r2xa and r2xa extra1 to all 20 printed digits). Gaps at ω 4:
+
+  | basis | functions | gap |
+  |---|---|---|
+  | r2xa | 441 | 8.901 × 10⁻⁸ |
+  | r2xa extra1, extra2, extra3 | 474, 518, 574 | 1.363 × 10⁻⁸, 2.390 × 10⁻⁹, 6.11 × 10⁻¹⁰ |
+  | r2xq, r2xq extra1, r2xq extra2 | 585, 618, 662 | 5.68 × 10⁻⁹, 1.30 × 10⁻⁹, 4.63 × 10⁻¹⁰ |
+  | r2xa top:3/5,2 (extra1's 21 functions of the set (3/5, 2)) | 462 | 1.599 × 10⁻⁸ |
+  | r2xa top:5/2,5/2 (extra1's 12 functions of the set (5/2, 5/2)) | 453 | 7.754 × 10⁻⁸ |
+  | r2xa set:5,3/5@4 (35 functions at exponents 5 and 3/5) | 476 | 1.999 × 10⁻⁹ |
+  | r2xa extra1+set:5,3/5@4 | 509 | 6.68 × 10⁻¹⁰ |
+  | r2xa low:5/4,5/2,5 (chan_for's steep pairs at κ = 5/4, 5/2, 5) | 513 | 2.155 × 10⁻⁹ |
+  | r2xa set:5,2@4 | 476 | 4.636 × 10⁻⁸ |
+  | r2xa partner:5/2 (the steep pairs with the partner 5/2 too) | 633 | 8.083 × 10⁻⁸ |
+  The set (3/5, 2)'s degree-5 functions carry 97 % of the extra step's Δc_Pe (the set (5/2, 5/2)'s 15 %; the two
+  overlap by 12 %). A single full set at exponent 5 on the electron whose 1s orbital the gradient turns into a p wave,
+  with the 2p electron's 3/5, fills 97.8 % of r2xa's gap with 35 functions, more than one extra power (85 %) and about
+  as much as two; the steep pairs at κ = 5/4, 5/2 and 5 (72 functions) fill 97.6 %, the set (5, 2) 48 % and the
+  partner 5/2 (192 functions) 9 %. So the piece is the source's part between Φ's exponents (3/5 to 5/2) and the steep
+  ladder's bottom 10, with the other electron in the 2p orbital: ∇×Φ = (r₁×r₂) D with D ∋ −A₂/r₂, the 1s electron's
+  r₂⁰ p wave, which chan_for represents only by Φ's powers at exponent 2 and by the steep pairs from κ = 10 up. This is
+  why the extra powers and the bottom density steps fix the same error (section 105) and why ³Pᵉ's steps kept their
+  shape on the c ≤ 2 and cap basis (section 112).
+- **The extra-power tail is fast in the gap.** The gap falls by 0.153, 0.175 and 0.256 per extra power on r2xa, so
+  the extra steps' Δc_Pe are 7.54 × 10⁻⁸, 1.124 × 10⁻⁸ and 1.78 × 10⁻⁹. With K = 1.21 to 1.39 × 10⁶ the second extra
+  step is predicted at +0.0136 to +0.0156 in I1 below 10⁴ and the third at +0.0021 to +0.0025 (not built; the second
+  is section 112's open 50-minute build, which can now test the prediction). On the set basis one extra power fills
+  only 1.33 × 10⁻⁹ (0.018 of the plain step's Δc_Pe).
+- **³S on the same footing** (`gapsS`): r2xa's ³S gap is 1.452 × 10⁻⁶, one extra power leaves 6.67 × 10⁻⁷ and two
+  3.35 × 10⁻⁷, the c = 2 basis 1.11 × 10⁻⁷, and the c ≤ 2 and cap basis 3.6 × 10⁻⁹ (9.7 × 10⁻¹⁰ at extra1): run 95's
+  finding that ³S has converged on that basis, seen from the source's side. ³S's K is not one number (0.8 × 10⁵ to
+  8.9 × 10⁵ over ten steps), so there the gap gives an order of magnitude only.
+- **Four builds of P_ver's ³Pᵉ part** (`build r2xa 4 1 VARIANT`, one worker each, started 01:12 to 01:22 UTC):
+  set:5,3/5@4, extra1+set:5,3/5@4, top:3/5,2 and top:5/2,5/2. Predictions from Δc_Pe × K, written down before any
+  of them finished (01:48 to 01:52 UTC): top:3/5,2 +0.0888 in I1 below 10⁴ (+0.088 to +0.102 for K = 1.21 to
+  1.39 × 10⁶), top:5/2,5/2 +0.0140 (+0.014 to +0.016), set:5,3/5@4 +0.106 if the set's K is the slow steps' (+0.105
+  to +0.121), the set step at extra1 +0.0158 (+0.016 to +0.018), and the extra step on the set basis +0.0016 (+0.0016
+  to +0.0019, 0.018 of the plain step). All four finished at 02:03 to 02:06 UTC (`steps`; records in
+  `he_2p_ver_pe_v_rows.json`; each c_Pe equals `proj`'s to every stored digit):
+
+  | step | ΔI1 measured | predicted | K measured |
+  |---|---|---|---|
+  | r2xa → top:3/5,2 | +0.0901 | +0.0888 (0.088 to 0.102) | 1.234 × 10⁶ |
+  | r2xa → top:5/2,5/2 | +0.0107 | +0.0140 (0.014 to 0.016) | 0.935 × 10⁶ |
+  | r2xa → set:5,3/5@4 | +0.1067 | +0.106 (0.105 to 0.121) | 1.226 × 10⁶ |
+  | r2xa extra1 → extra1+set:5,3/5@4 | +0.0159 | +0.0158 (0.016 to 0.018) | 1.230 × 10⁶ |
+  | set:5,3/5@4 → extra1+set:5,3/5@4 (the extra step on the set basis) | +0.00090 | +0.0016 (0.0016 to 0.0019) | 0.68 × 10⁶ |
+
+  Three predictions hold to 1.5 %; the other two came out smaller, inside the bound K_max × Δc_Pe, so K ≤ 1.4 × 10⁶
+  held on all thirteen steps but the r2x top step (whose gap step is 4 × 10⁻¹⁰). The set step has the plain extra
+  step's shape (1.02 to 1.17 times it per node from k = 10 to 10⁵). **On the set basis one extra power moves P_ver's
+  ³Pᵉ part by +0.0009 in I1 below 10⁴, 0.0098 of the plain extra step +0.0917** (per node 0.054 at k = 10 falling to
+  0.0032 at 10⁵, and flat in size, 6.9 × 10⁻⁸ to 1.06 × 10⁻⁷ in Y_Pe, where the plain step grew as k^0.4). So section
+  112's open question is answered: ³Pᵉ's extra steps were filling the source's piece at exponents between Φ's and the
+  ladder's bottom, which the set (5, 3/5) supplies at once.
+- **What it means (proposals for rule HE2P-E1).**
+  1. P_ver's ³Pᵉ basis: chan_for's plus the set (5, 3/5) to degree ω (or the steep pairs at κ = 5/4, 5/2, 5); on
+     r2xa its gap is 2.0 × 10⁻⁹ at extra 0 and 6.7 × 10⁻¹⁰ at extra1.
+  2. The ³Pᵉ part's basis term in u: K_max × gap on the final basis, K_max = 1.4 × 10⁶ (the largest K of the slow
+     steps; the r2x top step's 8 × 10⁶ comes with a gap step of 4 × 10⁻¹⁰), about 10⁻³ in I1 below 10⁴ on these
+     bases. An estimate: K is measured on eight steps, not derived.
+  3. Use the gap as the cheap guard: compute it (a minute) for every basis the rule considers and build P_ver (about
+     an hour here) only on the final one and one step from it.
+  4. ³S: keep run 96's basis (c ≤ 2, degree ω, partners 3/5 and 2); its gap bounds the rest only roughly.
+- Not covered: ³Dᵉ's gap (c_De(Φ) = 1.145 294 700 29 is known; a ³Dᵉ `proj` needs only ³Dᵉ's S and b, cheap beside its
+  H_B); a gap for P_pwf's parts (their δψ and Q gaps, sections 87 to 110, are of another kind); a derivation of K;
+  the second extra step of P_ver's ³Pᵉ part, now predicted at +0.0136 to +0.0156; ω 5 and 6.
+- My slips: the order slip of section 0 (an unfiltered `git log` before the helper script). I stopped the first
+  `proj` screen to make it print as it goes, but its shell then started a second command that wrote to the same log as
+  the restarted screen, which garbled one line of the r2xq log; I recomputed the three r2xq values into a new file
+  (the output file holds those; they equal the garbled log's readable digits). My first drafts of the new test compared
+  an exponent pair in one order only and set the small build's gap bound too tight (0.01; it is 0.0112); their first
+  runs caught both. I took the single-worker ³Pᵉ builds for 20 minutes; they take about an hour here.
+- Cost (OMP_NUM_THREADS=1; beside the four builds, and for their first ten minutes beside the fast tests): `exact`
+  3 s at ω 2 and 6 s at ω 4, `gaps` 6 s, `proj` 1 to 3 minutes per basis (441 to 662 functions); the ³Pᵉ builds with
+  one worker 2 583 s (top:5/2,5/2, 453 functions), 2 731 s (top:3/5,2, 462), 2 893 s (set:5,3/5@4, 476) and
+  3 180 s (extra1+set:5,3/5@4, 509), of which 2 540 to 3 132 s H_B's matrix elements; at most about 8 GB of memory in use
+  when looked at, swap unused.

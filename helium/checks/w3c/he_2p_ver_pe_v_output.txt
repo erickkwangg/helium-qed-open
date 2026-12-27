@@ -1,0 +1,127 @@
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py exact 2
+W3c run 97: the channels' basis constants c_L = W_L |Psi_L|^2/(2N) on Phi directly at omega 2 (no channel basis; NOTES.md section 113). Exact integrals of the finite Phi, evaluated at he_2p_ea.DPS digits.
+  N 5.926457924896263855497482, <P^2> 4.13975168379731213141625; |Psi_0|^2 7.909965195163798118698463, |Psi_1|^2 16.62409897837943457735707; check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -1.1974e-48
+  c_S 0.2224478009013074303852936, c_Pe 0.701266219597366887276122, c_De 1.146161821399981748046709; sum - <P^2>/2 = 0.0
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py exact 4
+W3c run 97: the channels' basis constants c_L = W_L |Psi_L|^2/(2N) on Phi directly at omega 4 (no channel basis; NOTES.md section 113). Exact integrals of the finite Phi, evaluated at he_2p_ea.DPS digits.
+  N 13.70099122363550593852371, <P^2> 4.137326448194273025347149; |Psi_0|^2 18.24365157781885244923696, |Psi_1|^2 38.44182177820594199734867; check |Psi_0|^2 + |Psi_1|^2 - N <P^2> = -3.6863e-47
+  c_S 0.2219261764840637670557642, c_Pe 0.7014423473224726057531409, c_De 1.145294700290600139864669; sum - <P^2>/2 = 0.0
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py gaps
+W3c run 97: P_ver's Pe part of 2³P at omega 4: each stored basis's gap c_Pe(Phi) - c_Pe(basis) (c_Pe(Phi) = 0.7014423473224726057531 by exact_c), and per step the change of I1 below 1e4 (trapezoid of the change of Y_Pe), the change of c_Pe and K = Delta I1 / Delta c_Pe (NOTES.md section 113). Estimates on finite bases.
+  4 r2x (369 functions): gap 2.7057e-6
+  4 r2xx (465 functions): gap 2.7053e-6
+  4 r2x extra1 (402 functions): gap 5.0361e-7
+  4 r2xa (441 functions): gap 8.9011e-8
+  4 r2xxa (537 functions): gap 8.8999e-8
+  Pe 4 r2xa cap+1 cmax2 (729 functions): gap 7.1634e-8
+  4 r2xlo (513 functions): gap 6.578e-8
+  4 halfx (657 functions): gap 6.354e-8
+  4 r2xa extra1 (474 functions): gap 1.3634e-8
+  Pe 4 r2xa extra1 cap+1 cmax2 (762 functions): gap 9.9879e-9
+  4 r2xq (585 functions): gap 5.6843e-9
+  step 4 r2x -> 4 r2xa: Delta I1 3.2608, Delta c_Pe 2.6166e-6, K 1.246e+6
+  step 4 r2x extra1 -> 4 r2xa extra1: Delta I1 0.68068, Delta c_Pe 4.8997e-7, K 1.389e+6
+  step 4 r2x -> 4 r2x extra1: Delta I1 2.6718, Delta c_Pe 2.202e-6, K 1.213e+6
+  step 4 r2xa -> 4 r2xa extra1: Delta I1 0.091654, Delta c_Pe 7.5378e-8, K 1.216e+6
+  step 4 r2xa -> 4 r2xq: Delta I1 0.1055, Delta c_Pe 8.3327e-8, K 1.266e+6
+  step 4 r2x -> 4 halfx: Delta I1 3.2889, Delta c_Pe 2.6421e-6, K 1.245e+6
+  step 4 r2x -> 4 r2xlo: Delta I1 3.2866, Delta c_Pe 2.6399e-6, K 1.245e+6
+  step 4 r2x -> 4 r2xx: Delta I1 0.0030307, Delta c_Pe 3.7798e-10, K 8.018e+6
+  step 4 r2xa -> 4 r2xxa: Delta I1 4.3361e-6, Delta c_Pe 1.2382e-11, K 3.502e+5
+  step 4 r2xa -> Pe 4 r2xa cap+1 cmax2: Delta I1 0.008837, Delta c_Pe 1.7377e-8, K 5.085e+5
+  step 4 r2xa extra1 -> Pe 4 r2xa extra1 cap+1 cmax2: Delta I1 0.0011919, Delta c_Pe 3.6459e-9, K 3.269e+5
+  step Pe 4 r2xa cap+1 cmax2 -> Pe 4 r2xa extra1 cap+1 cmax2: Delta I1 0.084009, Delta c_Pe 6.1646e-8, K 1.363e+6
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py gapsS
+W3c run 97: P_ver's S part of 2³P at omega 4: each stored basis's gap c_S(Phi) - c_S(basis) (c_S(Phi) = 0.2219261764840637670558 by exact_c), and per step the change of I1 below 1e4 (trapezoid of the change of Y_S), the change of c_S and K = Delta I1 / Delta c_S (NOTES.md section 113). Estimates on finite bases.
+  4 r2x (430 functions): gap 1.5367e-6
+  4 r2xx (526 functions): gap 1.5366e-6
+  4 r2xa (502 functions): gap 1.4518e-6
+  4 r2xxa (598 functions): gap 1.4518e-6
+  4 halfx (718 functions): gap 1.4476e-6
+  4 r2xq (646 functions): gap 1.3892e-6
+  4 r2xql (718 functions): gap 1.3386e-6
+  4 r2x extra1 (482 functions): gap 6.8967e-7
+  4 r2xa extra1 (554 functions): gap 6.672e-7
+  4 r2xa extra2 (619 functions): gap 3.3498e-7
+  4 r2xa cap+0 cmax2 (598 functions): gap 1.1107e-7
+  4 r2xa extra1 cap+0 cmax2 (650 functions): gap 5.505e-8
+  4 r2xa cap+1 cmax2 (790 functions): gap 3.6358e-9
+  4 r2xa extra1 cap+1 cmax2 (842 functions): gap 9.6574e-10
+  step 4 r2x -> 4 r2xa: Delta I1 0.075172, Delta c_S 8.4821e-8, K 8.862e+5
+  step 4 r2x -> 4 r2x extra1: Delta I1 0.14507, Delta c_S 8.4698e-7, K 1.713e+5
+  step 4 r2xa -> 4 r2xa extra1: Delta I1 0.085479, Delta c_S 7.8463e-7, K 1.089e+5
+  step 4 r2xa extra1 -> 4 r2xa extra2: Delta I1 0.037469, Delta c_S 3.3222e-7, K 1.128e+5
+  step 4 r2xa -> 4 r2xq: Delta I1 0.012331, Delta c_S 6.2613e-8, K 1.969e+5
+  step 4 r2xq -> 4 r2xql: Delta I1 0.01251, Delta c_S 5.0638e-8, K 2.471e+5
+  step 4 r2xa -> 4 r2xa cap+0 cmax2: Delta I1 0.15041, Delta c_S 1.3408e-6, K 1.122e+5
+  step 4 r2xa extra1 -> 4 r2xa extra1 cap+0 cmax2: Delta I1 0.079055, Delta c_S 6.1215e-7, K 1.291e+5
+  step 4 r2xa cap+0 cmax2 -> 4 r2xa cap+1 cmax2: Delta I1 0.008908, Delta c_S 1.0744e-7, K 8.291e+4
+  step 4 r2xa cap+1 cmax2 -> 4 r2xa extra1 cap+1 cmax2: Delta I1 0.0021212, Delta c_S 2.6701e-9, K 7.944e+5
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py proj r2xa 4 base extra1  (01:37 UTC; the first version of proj, which printed changes from base)
+  base: 441 functions, c_Pe 0.70144225831116966857
+  extra1: 474 functions, c_Pe 0.70144233368868691077, change from base 7.5378e-8
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py proj r2xa 4 extra2 extra3 top:3/5,2 top:5/2,5/2 set:5,3/5@4 extra1+set:5,3/5@4 low:5/4,5/2,5 partner:5/2 set:5,2@4
+W3c run 97: the ³Pᵉ velocity source's projection c_Pe = W_Pe b^T S^-1 b/(2N) on variants of chan_for's ³Pᵉ basis at omega 4 on r2xa (no H_B matrices), and its gap to c_Pe(Phi) = 0.7014423473224726057531 (exact_c) (NOTES.md section 113). Estimates on finite bases.
+  extra2: 518 functions, c_Pe 0.70144234493295523849, gap 2.3895e-9
+  extra3: 574 functions, c_Pe 0.70144234671166785129, gap 6.108e-10
+  top:3/5,2: 462 functions, c_Pe 0.70144233133413458121, gap 1.5988e-8
+  top:5/2,5/2: 453 functions, c_Pe 0.70144226978721883118, gap 7.7535e-8
+  set:5,3/5@4: 476 functions, c_Pe 0.70144234532320662121, gap 1.9993e-9
+  extra1+set:5,3/5@4: 509 functions, c_Pe 0.70144234665481082568, gap 6.6766e-10
+  low:5/4,5/2,5: 513 functions, c_Pe 0.70144234516767103845, gap 2.1548e-9
+  partner:5/2: 633 functions, c_Pe 0.70144226649285105452, gap 8.083e-8
+  set:5,2@4: 476 functions, c_Pe 0.70144230096758220107, gap 4.6355e-8
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py proj r2xq 4 base extra1 extra2  (02:03 UTC; recomputed, see NOTES.md section 113's slips)
+W3c run 97: the ³Pᵉ velocity source's projection c_Pe = W_Pe b^T S^-1 b/(2N) on variants of chan_for's ³Pᵉ basis at omega 4 on r2xq (no H_B matrices), and its gap to c_Pe(Phi) = 0.7014423473224726057531 (exact_c) (NOTES.md section 113). Estimates on finite bases.
+  base: 585 functions, c_Pe 0.7014423416382156869, gap 5.6843e-9
+  extra1: 618 functions, c_Pe 0.70144234602401222362, gap 1.2985e-9
+  extra2: 662 functions, c_Pe 0.70144234685971078874, gap 4.6276e-10
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py steps  (the four builds, he_2p_ver_pe_v.py build r2xa 4 1 VARIANT)
+W3c run 97: P_ver's ³Pᵉ part of 2³P at omega 4 on r2xa: variants of chan_for's ³Pᵉ basis against it at the same extra and Phi; Y_Pe = k [p_Pe - c_Pe] with each record's own c_Pe; integrals by the trapezoid on the stored nodes over [0, 1e4] (NOTES.md section 113). Estimates on finite bases.
+  Pe 4 r2xa set:5,3/5@4 against 4 r2xa (³Pᵉ 441 -> 476): over [0, 1e4] 0.1067; change of Y_Pe at k = 10.0: 1.299e-6; 100.0: 2.922e-6; 200.0: 3.434e-6; 300.0: 3.881e-6; 500.0: 4.615e-6; 1000.0: 5.972e-6; 2000.0: 7.844e-6; 3000.0: 9.236e-6; 5000.0: 1.137e-5; 10000.0: 1.513e-5; 20000.0: 2.015e-5; 30000.0: 2.387e-5; 50000.0: 2.952e-5; 100000.0: 3.939e-5
+  Pe 4 r2xa top:5/2,5/2 against 4 r2xa (³Pᵉ 441 -> 453): over [0, 1e4] 0.010729; change of Y_Pe at k = 10.0: 1.959e-7; 100.0: 3.67e-7; 200.0: 4.118e-7; 300.0: 4.523e-7; 500.0: 5.193e-7; 1000.0: 6.431e-7; 2000.0: 8.14e-7; 3000.0: 9.415e-7; 5000.0: 1.137e-6; 10000.0: 1.482e-6; 20000.0: 1.944e-6; 30000.0: 2.289e-6; 50000.0: 2.813e-6; 100000.0: 3.727e-6
+  Pe 4 r2xa top:3/5,2 against 4 r2xa (³Pᵉ 441 -> 462): over [0, 1e4] 0.090094; change of Y_Pe at k = 10.0: 1.214e-6; 100.0: 2.482e-6; 200.0: 2.916e-6; 300.0: 3.293e-6; 500.0: 3.912e-6; 1000.0: 5.055e-6; 2000.0: 6.63e-6; 3000.0: 7.802e-6; 5000.0: 9.602e-6; 10000.0: 1.276e-5; 20000.0: 1.699e-5; 30000.0: 2.011e-5; 50000.0: 2.485e-5; 100000.0: 3.315e-5
+  Pe 4 r2xa extra1+set:5,3/5@4 against 4 r2xa extra1 (³Pᵉ 474 -> 509): over [0, 1e4] 0.015946; change of Y_Pe at k = 10.0: 8.85e-8; 100.0: 4.293e-7; 200.0: 5.075e-7; 300.0: 5.753e-7; 500.0: 6.864e-7; 1000.0: 8.906e-7; 2000.0: 1.172e-6; 3000.0: 1.38e-6; 5000.0: 1.7e-6; 10000.0: 2.265e-6; 20000.0: 3.015e-6; 30000.0: 3.582e-6; 50000.0: 4.43e-6; 100000.0: 5.922e-6
+  extra step Pe 4 r2xa set:5,3/5@4 -> Pe 4 r2xa extra1+set:5,3/5@4 (³Pᵉ 476 -> 509): over [0, 1e4] 0.00090186, plain extra step 0.091654, ratio 0.00984; per node (change, ratio to plain): 10.0: 6.859e-8 (0.0536); 100.0: 7.455e-8 (0.029); 200.0: 7.807e-8 (0.026); 300.0: 8.034e-8 (0.0237); 500.0: 8.296e-8 (0.0207); 1000.0: 8.592e-8 (0.0166); 2000.0: 8.84e-8 (0.0131); 3000.0: 8.975e-8 (0.0113); 5000.0: 9.147e-8 (0.00937); 10000.0: 9.392e-8 (0.00725); 20000.0: 9.684e-8 (0.00562); 30000.0: 9.888e-8 (0.00485); 50000.0: 1.018e-7 (0.00404); 100000.0: 1.064e-7 (0.00317)
+
+Run 97: python helium/checks/w3c/he_2p_ver_pe_v.py gaps "Pe 4 r2xa top:3/5,2" "4 r2xa" "Pe 4 r2xa top:5/2,5/2" "4 r2xa" "Pe 4 r2xa set:5,3/5@4" "4 r2xa" "Pe 4 r2xa extra1+set:5,3/5@4" "4 r2xa extra1" "Pe 4 r2xa extra1+set:5,3/5@4" "Pe 4 r2xa set:5,3/5@4"
+W3c run 97: P_ver's Pe part of 2³P at omega 4: each stored basis's gap c_Pe(Phi) - c_Pe(basis) (c_Pe(Phi) = 0.7014423473224726057531 by exact_c), and per step the change of I1 below 1e4 (trapezoid of the change of Y_Pe), the change of c_Pe and K = Delta I1 / Delta c_Pe (NOTES.md section 113). Estimates on finite bases.
+  4 r2x (369 functions): gap 2.7057e-6
+  4 r2xx (465 functions): gap 2.7053e-6
+  4 r2x extra1 (402 functions): gap 5.0361e-7
+  4 r2xa (441 functions): gap 8.9011e-8
+  4 r2xxa (537 functions): gap 8.8999e-8
+  Pe 4 r2xa top:5/2,5/2 (453 functions): gap 7.7535e-8
+  Pe 4 r2xa cap+1 cmax2 (729 functions): gap 7.1634e-8
+  4 r2xlo (513 functions): gap 6.578e-8
+  4 halfx (657 functions): gap 6.354e-8
+  Pe 4 r2xa top:3/5,2 (462 functions): gap 1.5988e-8
+  4 r2xa extra1 (474 functions): gap 1.3634e-8
+  Pe 4 r2xa extra1 cap+1 cmax2 (762 functions): gap 9.9879e-9
+  4 r2xq (585 functions): gap 5.6843e-9
+  Pe 4 r2xa set:5,3/5@4 (476 functions): gap 1.9993e-9
+  Pe 4 r2xa extra1+set:5,3/5@4 (509 functions): gap 6.6766e-10
+  step 4 r2x -> 4 r2xa: Delta I1 3.2608, Delta c_Pe 2.6166e-6, K 1.246e+6
+  step 4 r2x extra1 -> 4 r2xa extra1: Delta I1 0.68068, Delta c_Pe 4.8997e-7, K 1.389e+6
+  step 4 r2x -> 4 r2x extra1: Delta I1 2.6718, Delta c_Pe 2.202e-6, K 1.213e+6
+  step 4 r2xa -> 4 r2xa extra1: Delta I1 0.091654, Delta c_Pe 7.5378e-8, K 1.216e+6
+  step 4 r2xa -> 4 r2xq: Delta I1 0.1055, Delta c_Pe 8.3327e-8, K 1.266e+6
+  step 4 r2x -> 4 halfx: Delta I1 3.2889, Delta c_Pe 2.6421e-6, K 1.245e+6
+  step 4 r2x -> 4 r2xlo: Delta I1 3.2866, Delta c_Pe 2.6399e-6, K 1.245e+6
+  step 4 r2x -> 4 r2xx: Delta I1 0.0030307, Delta c_Pe 3.7798e-10, K 8.018e+6
+  step 4 r2xa -> 4 r2xxa: Delta I1 4.3361e-6, Delta c_Pe 1.2382e-11, K 3.502e+5
+  step 4 r2xa -> Pe 4 r2xa cap+1 cmax2: Delta I1 0.008837, Delta c_Pe 1.7377e-8, K 5.085e+5
+  step 4 r2xa extra1 -> Pe 4 r2xa extra1 cap+1 cmax2: Delta I1 0.0011919, Delta c_Pe 3.6459e-9, K 3.269e+5
+  step Pe 4 r2xa cap+1 cmax2 -> Pe 4 r2xa extra1 cap+1 cmax2: Delta I1 0.084009, Delta c_Pe 6.1646e-8, K 1.363e+6
+  step 4 r2xa -> Pe 4 r2xa top:3/5,2: Delta I1 0.090094, Delta c_Pe 7.3023e-8, K 1.234e+6
+  step 4 r2xa -> Pe 4 r2xa top:5/2,5/2: Delta I1 0.010729, Delta c_Pe 1.1476e-8, K 9.349e+5
+  step 4 r2xa -> Pe 4 r2xa set:5,3/5@4: Delta I1 0.1067, Delta c_Pe 8.7012e-8, K 1.226e+6
+  step 4 r2xa extra1 -> Pe 4 r2xa extra1+set:5,3/5@4: Delta I1 0.015946, Delta c_Pe 1.2966e-8, K 1.23e+6
+  step Pe 4 r2xa set:5,3/5@4 -> Pe 4 r2xa extra1+set:5,3/5@4: Delta I1 0.00090186, Delta c_Pe 1.3316e-9, K 6.773e+5
