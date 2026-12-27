@@ -14053,7 +14053,7 @@ test, so it is not in rule HE2P-E3's import closure.
     (0.48 and 1.0 against 0.0091), its D moves from −4.44 to +1.58 and +3.53, and its tail from −9.8 to −35.1 and −45.9.
     On r2a and r2lo (lower ladder tops) the wide fits fail (rms 2.7 to 4.4).
 - **Steps** (`steps`; EFGHI+d on the step's ΔY, no D, as section 119). With the rows above the window every δψ step's
-  d₀/Δgap moves by 0.009 or less (the extra steps 0.9993 to 1.0000 on every window), and the δψ totals per Δgap go from
+  d₀/Δgap moves by 0.0091 or less (the extra steps 0.9993 to 1.0000 on every window), and the δψ totals per Δgap go from
   −691 to +2 664 (window alone) to −3 159 to +4 544 ((300, 10⁵)). Every Q step's total per Δgap is more negative with the
   rows above, by 168 to 5 276. Along r2xa's extra series it is −54 to −56 on the window alone and −656 to −697 on (300,
   10⁵): the Q steps' top kind enters the wide fit.
