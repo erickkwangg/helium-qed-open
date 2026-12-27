@@ -6503,3 +6503,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value was formed.
 - Next: as in run 116's first entry.
 - Status: in progress
+
+## 2026-12-27 19:12 UTC — W3c Blind check of W3 (run 117)
+- Did: Run 117 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (cec90c4), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed W3c's own journal entries before the helper script. Near the end I also ran a `tail` of the journal, which the rule forbids; it showed only the last lines of W3c's run 116 entry. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Run 116 left "write the row driver" as the next step for rule HE2P-E1 (E_L1 of 2³P). I wrote it for the P_ver part, and then split the P_pwf part's code the way P_ver's was split (NOTES.md section 133):
+    - `he_el1p_rows.py`: one costly build per channel basis, then for each trial state Φ its rows at the rule's 36 nodes (optionally 16 more), the nodes solved in parallel, by panel with a merge step, and two built-in accuracy guards.
+    - `he_el1p_pwf.py`: P_pwf's rows with Φ at a different ω from its channel bases. Its old code built both at one ω.
+- Found:
+  - **The driver gives exactly the old code's rows.** On tiny bases in all three channels, and on three real stored records of 336 to 558 functions: every field and row equal, to every stored digit.
+  - **Parallel node solves work:** on 3 workers the rows took 27 to 81 s, against 113 to 194 s in one process. So the node solves no longer matter for the plan; the costly matrix elements still do.
+  - **Memory to plan for:** a row worker held up to 0.46 GB at 558 functions. By size scaling, about 7 GB per worker for the largest channel at ω 5 (an estimate). The DGX Spark job should pick its worker count by memory.
+  - **P_pwf can now be decoupled too.** The split route equals the old P_pwf code on tiny bases and on a stored ω 4 record (286, 225 and 622 functions) in every field. Whether P_pwf's errors separate the way P_ver's do is not tested yet.
+  - My predictions, written before most outputs: right on every exact check and guard size; wrong on the times (faster than I said). I wrote none before two of the stored checks and the first P_pwf check.
+  - Tests: the fast set passed (1 781 passed, 6 skipped, in three shards of 5 to 8 minutes, from a copy of the repository made before any change of this run, without the lead's test files). New: `tests/test_w3c_el1p_rows.py` (7 tests, 9 s) and `tests/test_w3c_el1p_pwf.py` (2 tests, 90 s, marked slow); both pass. No existing code file changed.
+  - No new claim: no value of E_L1 was formed, and no row of the rule exists.
+  - My mistakes: the usual order slip, and the late `tail`. Two output labels named the wrong earlier run for a stored record (fixed). One smoke comparison first counted row timings as data (fixed). A command meant to stop my memory sampler also ended its own shell (no other process was touched).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: P_pwf's separation test at small ω (Φ(2) to Φ(7) on two cheap channel builds), then P_pwf's row driver; then the rule's other open items, its u terms and guards, pushed before any of its rows, and a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 116): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 116:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

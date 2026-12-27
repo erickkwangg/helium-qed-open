@@ -1,0 +1,4 @@
+he_el1p_pwf.py stored (W3c run 117): the split route for omega_Phi = omega_ch = 4 on the channel bases of the stored record '4 d4' (he_2p_pwf_gap_rows.json, run 81; ladder d4, channels {'S': 286, 'Pe': 225, 'De': 622}, delta psi 238 functions, 7 nodes) against that record. Estimates.
+fields: [('omega', True), ('ladder', True), ('others', True), ('dpsi', True), ('N_dpsi', True), ('channels', True), ('E2', True), ('<Q>', True), ('T_Q(0) closed', True), ('A1 direct', True), ('k0', True), ('residue', True), ('limit', True), ('rows', True)]
+every field equal: True
+seconds: {'channel': 22, 'phi': 31, 'attach': 50, 'rows': 82}, in all 135 on 2 workers; the stored record's {'dpsi': 61, 'channels': 54, 'q': 29, 'sources': 56, 'rows': 52}

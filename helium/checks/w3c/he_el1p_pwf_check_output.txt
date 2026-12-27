@@ -1,0 +1,6 @@
+he_el1p_pwf.py check (W3c run 117): the split route for omega_Phi = omega_ch = 2 on tiny bases {'S': 12, 'Pe': 8, 'De': 8} (the first functions of chan_for's at omega 2, ladder r4; never a basis of the rule) against he_2p_pwf.rows. Estimates; no value of E_L1.
+fields: [('omega', True), ('ladder', True), ('others', True), ('dpsi', True), ('N_dpsi', True), ('channels', True), ('E2', True), ('<Q>', True), ('T_Q(0) closed', True), ('A1 direct', True), ('k0', True), ('residue', True), ('limit', True), ('rows', True)]
+every field equal: True
+(a) at k = 1: [{'B': '-1.32e-85', 'A': '-1.33e-85', 'Q': '-3.44e-86'}]
+seconds: split 19 (channel 0, phi 16), he_2p_pwf.rows 16
+Phi(3) on the same channels: E2 {'B': '-15.83015314376275', 'A': '-15.86813866669913'}, k0 0.042053381096880140035 (Phi(2): 0.042114415463527141322); rows differ from Phi(2)'s at every node: True
