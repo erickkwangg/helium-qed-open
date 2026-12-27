@@ -5961,3 +5961,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The new test file now has 8 tests (11 s) and passes in full.
 - Next: as in the first entry of run 99, without its first item's three-set build.
 - Status: in progress
+
+## 2026-12-27 04:11 UTC — W3c Blind check of W3 (run 100)
+- Did: Run 100 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (9973207), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 96 to 99 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - **Followed up run 99.** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. For 2³P, its P_ver part has ³Pᵉ and ³Dᵉ channels. Their bases miss pieces of their "source", measured by a "gap". Run 99 proposed adding small sets of functions, three for ³Pᵉ and four for ³Dᵉ. It counted each piece's effect as gap × K × A: K is the effect per unit gap below k = 10⁴, A the extra factor from the fitted tail above 10⁴.
+  - Two builds, each with its prediction written down before it finished: ³Pᵉ at the full size ω 4 with two of the three sets (23 minutes on four workers), and ³Dᵉ at the small size ω 2 with all four sets (19 minutes on two). A new script reads the sets' steps one at a time.
+- Found:
+  - **³Pᵉ: the third set hardly matters.** The second set moves the result by +0.0011 below 10⁴, as predicted (+0.0007 to +0.0011). The third moves it by only +0.000014. With the tail that is at most 0.001 in the E_L1 integral. For scale: the whole uncertainty of W3c's 2³S result was 1.75 in the same integral.
+  - **The later sets fill a different kind of piece.** It has a K about 20 times smaller than the first piece's. Its effect also grows faster with k.
+  - **³Dᵉ's second piece is of that kind too.** I predicted it would act like the first piece (+13.9 at ω 2). It moved the result by only +0.64, 22 times less. So my prediction was wrong, and the second piece matters much less than run 99 feared.
+  - What the three-set ³Pᵉ basis still leaves is about 0.0001 to 0.003 with the tail (an estimate), and at most 0.011.
+  - **What it means (a proposal).** Rule HE2P-E1 should tell each basis step's kind by its K and by how its change grows with k, and count its term with that kind's K × A. Where the kind of what is left is unknown, it should use the first kind's bound. Run 99's set bases stand. The DGX Spark task W3c3 stays as it is.
+  - Tests: the fast set passed (1 672 passed, 6 skipped, in two shards of 21 and 22 minutes, beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_ver_sets.py` (4 tests, 1 s) and run 99's `tests/test_w3c_2p_ver_pe_tail.py` (8 tests, 10 s) pass in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip. I started the ³Pᵉ build 13 seconds before writing its prediction to a file; no output existed yet. My first test draft asked for a step the reader did not form, and its first run caught it.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P: W3c3's rows from the DGX Spark (its four-set ³Dᵉ job first); A for rule HE2P-E1's own tail estimator by kind, if it differs from rule HE-E1's; then rule HE2P-E1, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86, 98 and 99:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

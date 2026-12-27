@@ -3645,6 +3645,48 @@ and `git push` with their output in files in `/tmp` of which only the exit codes
 to 97: nothing of the lead's was seen. So it tested run 98's tail finding in helium (section 115). Its transcript holds
 no number of the lead's, so later runs may read it.
 
+### Run 100 (2026-12-27, start 03:39 UTC): the slip of runs 5 to 99, and a `tail` of the journal as in runs 34, 36, 39, 56, 91, 93 to 95 and 98; nothing of the lead's seen
+
+Run 100 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 99 (an unfiltered
+   `git log`). It printed only W3c's own record: run 98's and 99's commits and log lines (the session's start-up context
+   listed the same five) and a clean working tree.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md && ls && ls helium | head -50`: three line counts, the repository's
+   top-level names and the names of `helium/`'s folders.
+3. `tail -c 15000 JOURNAL.md`, the journal's last 15 000 bytes: the end of W3c's run 96 entry and W3c's run 97, 98 and
+   99 entries only (the `tail` slip of runs 34, 36, 39, 56, 91, 93 to 95 and 98).
+4. The first 100 names in this folder and `print_entry.py` in full.
+
+Then `print_entry.py W3c`: its byte count and its first 6 000 characters (the heading and the start of the status line,
+W3c's run 99 part), then into a file in `/tmp`: each line's number, length and first 150 characters, lines 5 to 7 in
+full, the notes line's first 5 000 and last 3 500 characters; from there on the rule was kept. Also `print_entry.py W3c2`
+and `W3c3` (W3c's own sub-tasks, cut at 2 500 characters a line).
+Also seen, all allowed: this file's byte count, its last 40 and first 60 `## ` and `### ` headings, the `### Run 9x` and
+rule headings, lines 1 to 6, run 99's record here and the start of sections 1 and 2 (lines 3 604 to 3 700), sections 44
+(rule HE-E1) and 115 in full (cut at 1 500 and 3 000 characters a line), a `grep` for HE2P-E1 (line numbers and first 300
+characters), a `grep` for c_Pe(Φ); W3c's own code (`he_2p_ver_pe_tail.py` in full; `he_2p_ver_pe_v.py`'s `def` lines and
+`exact_c`); W3c's stored data (the keys, sizes, timings and c_L of the records of `he_2p_ver_pe_tail_rows.json` and
+`he_2p_ver_pe_v_rows.json`); `he_2p_ver_pe_tail_output.txt`'s headers and lines 140 to 208; `tests/test_w3c_2p_ver_pe_tail.py`
+lines 1 to 30 and 111 to 175 and a `grep` of it; `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `uptime`, `ps`,
+`pgrep` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy of the
+repository in `/tmp` (without `.git`, taken before any change of this run) with the `tests/test_w3_*` files deleted by
+name unprinted (only their count, 34, the shards' word counts and counts of `test_w3_`, and pytest's progress and summary
+lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run makes
+no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+At the end: W3c's entry edited by a script that changes only that entry's lines and prints their line numbers and
+lengths, this file edited by a script that prints only its line count, the journal's last `## ` heading before the new
+entry (W3c's own), `git status --short`, `git diff --stat`, `tools/agent_preflight.py` once with `GITHUB_OUTPUT` and
+`GITHUB_STEP_SUMMARY` unset (only its `run`, `task` and `role` lines printed), and `git pull --rebase` and `git push`
+with their output in files in `/tmp` of which only the exit codes and byte counts were printed.
+
+**Decision for run 100.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97 and 99: nothing of the lead's was seen. So it built P_ver's ³Pᵉ part at ω 4 on the two-set basis and ³Dᵉ's
+second piece at ω 2 (section 116). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -13229,3 +13271,99 @@ number is an estimate on finite bases; nothing is compared with the lead's or a 
   three-set basis leaves (gap 1.76 × 10⁻¹⁰) is about 0.003 with the tail by the residual's K_total on these steps (at
   most 1.45 × 10⁷), and at most 0.011 by the bottom kind's bound (proposal 2). The test file's eighth test reads this
   build.
+
+## 116. Run 100: P_ver's ³Pᵉ part of 2³P at ω 4 on the two-set basis, and ³Dᵉ's second piece at ω 2: the sets beyond (5, 3/5) fill pieces of another kind, with a K about 20 times smaller (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code: the new `he_2p_ver_sets.py` (readers only: `pe4`, `de2`; it puts each step of a record sequence through
+he_2p_ver_pe_tail.step_table, on G(12) where both records have its nodes, and gives what a basis leaves by its last
+step's K's). Records: two new ones in `he_2p_ver_pe_tail_rows.json`, made by run 99's `build` and `build_de`. Output
+`he_2p_ver_sets_output.txt` (with the predictions, written before the builds finished, unchanged). Test
+`tests/test_w3c_2p_ver_sets.py` (4 tests, 1 s). Nothing imports the new file but its test; no existing code file
+changed. Every number is an estimate on finite bases; nothing is compared with the lead's or a published value.
+
+- **Why.** Run 99 (section 115) proposed for rule HE2P-E1 P_ver's ³Pᵉ basis with three added sets ((5, 3/5), (5, 2) and
+  (5/4, 2) to degree ω) and ³Dᵉ's with those and (5/2, 2), and built the three-set ³Pᵉ basis at ω 4 (+0.00109 below
+  10⁴ against the one-set basis). It left two things open: the two added sets' steps apart (the two-set build), and the
+  K and kind of ³Dᵉ's second piece, the part of its gap that set (5, 3/5) leaves (81 % filled on r2xa at ω 4, against
+  97.8 % in ³Pᵉ). Both bear on the rule's basis terms gap × K × A.
+- **Builds.** `build r2xa 4 4 set:5,3/5@4+set:5,2@4` (511 functions, 52 nodes, four workers beside the fast tests and the
+  other build: 1 409 s, 1 329 s of them H_B's elements), and `build_de r2x 2 2
+  set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2` (425 ³Dᵉ functions, two workers: 1 111 s). Checks: the ³Pᵉ build's c_Pe
+  equals run 99's `proj` (0.701 442 346 791 544 789 84) to all 20 stored digits, the ³Dᵉ build's c_De this run's
+  `projde` (1.146 160 330 441 456 027 7) to all 20; the reader gives run 99's step set:5,3/5@4 → three sets to the printed
+  digits (+0.001 086 7, k^0.057), and the two new sub-steps add up to it on the 16 common nodes to 10⁻²⁵ (the test).
+- **³Pᵉ at ω 4 on r2xa, the sets one by one** (`pe4`; gaps to c_Pe(Φ) = 0.701 442 347 322 472 605 75; K per Δg, below
+  10⁴ by the trapezoid on the 16 nodes, or by G(12) where both records have it):
+
+  | step | Δg | ΔI1 below 10⁴ | K below 10⁴ | [10⁴, 10⁵] / below | ΔY's growth, 10⁴ to 10⁵ |
+  |---|---|---|---|---|---|
+  | r2xa → +(5, 3/5) (run 97) | 8.701 × 10⁻⁸ | +0.1067 | 1.23 × 10⁶ | 24.9 | k^0.415 |
+  | +(5, 3/5) → +(5, 2) | 1.468 × 10⁻⁹ | +0.001 073 | 7.31 × 10⁵ | 9.8 | k^0.031 |
+  | +(5, 2) → +(5/4, 2) | 3.545 × 10⁻¹⁰ | +0.000 014 4 (G(12); trapezoid 0.000 014 0) | 4.07 × 10⁴ | 50.8 | k^0.525 |
+
+  The gaps: 8.90 × 10⁻⁸, 2.00 × 10⁻⁹, 5.31 × 10⁻¹⁰ and 1.76 × 10⁻¹⁰. The prediction (written at 03:42 UTC, before the build
+  finished) took run 99's K for both sub-steps: +0.000 88 (range +0.000 66 to +0.0011) for (5, 2) and +0.000 21 (range
+  −0.000 01 to +0.000 43) for (5/4, 2), both flat. Both values fell inside their ranges, but the second step's kind was
+  wrong. (5, 2) fills the flat residual kind of section 115 with a K near the bottom kind's. (5/4, 2) fills a piece whose
+  K is 18 times smaller and whose ΔY grows faster than the bottom kind's.
+  With the tail: (5, 2)'s step is 0.006 (EGHI on (300, 10⁴)) to 0.025 (EFGHI on (700, 10⁴)) in the E_L1 integral by the
+  16-node proxy, and (5/4, 2)'s is the first ω 4 step with both records on G(12): rule HE-E1's estimator makes its total
+  2.06 × 10⁶ × Δg (EFGHI on (300, 10⁴), 50.7 times below), 5.36 × 10⁵ (EGHI, 13.2), 1.09 × 10⁶ (EFGH, 26.8),
+  2.78 × 10⁶ (EFGHI on (700, 10⁴), 68.4) and 1.73 × 10⁶ (EFGHI on (300, 8 100), 42.4), so 0.000 19 to 0.001 in the
+  integral. The proxy gives 0.85 of G(12)'s EFGHI tail on (300, 10⁴), as for the bottom kind (section 115).
+- **What the three-set ³Pᵉ basis leaves** (gap 1.76 × 10⁻¹⁰): 0.000 08 to 0.000 5 with the tail by the last step's K's
+  (`residual`), 0.003 by the flat kind's (K_total up to 1.73 × 10⁷, (5, 2)'s proxy on (700, 10⁴)), and at most 0.011 by
+  the bottom kind's bound (K 1.6 × 10⁶ × A 37.6, section 115). Which kind the rest is was not measured.
+- **³Dᵉ at ω 2 on r2x** (`de2`; this run's `projde`, 26 to 39 s per basis; c_De(Φ) = 1.146 161 821 399 981 748):
+
+  | ³Dᵉ basis at ω 2 on r2x | functions | gap |
+  |---|---|---|
+  | chan_for's | 345 | 2.373 × 10⁻⁴ |
+  | + (5, 3/5) | 365 | 2.338 × 10⁻⁵ |
+  | + (5, 3/5) + (5, 2) | 385 | 1.370 × 10⁻⁵ |
+  | + (5, 3/5) + (5/4, 2) | 385 | 2.847 × 10⁻⁶ |
+  | + (5, 3/5) + (5, 2) + (5/4, 2) | 405 | 1.900 × 10⁻⁶ |
+  | + all four sets | 425 | 1.491 × 10⁻⁶ |
+
+  As at ω 4 (section 115), (5/4, 2) fills the second piece best: 88 % of what (5, 3/5) leaves, alone (5, 2) only 41 %.
+  The step + (5, 3/5) → + all four sets (Δg 2.189 × 10⁻⁵; both records on G(12)) moves I1 below 10⁴ by **+0.639**
+  (G(12); trapezoid +0.630): K = 2.92 × 10⁴, **about 22 times smaller** than the first set's step in ³Dᵉ (6.35 × 10⁵) and in
+  ³Pᵉ (6.22 × 10⁵). Its ΔY grows as k^0.47 (the bottom piece's k^0.386) and is 35.0 times larger on [10⁴, 10⁵] than below
+  (bottom 23.1); ΔY/Δg is 5.2 at 10⁴ and 15.4 at 10⁵ (bottom 88 and 214). Through rule HE-E1's estimator on G(12) its
+  total is 1.12 × 10⁶ × Δg (EFGHI on (300, 10⁴), 38.4 times below), 3.0 × 10⁵ (EGHI, 10.3), 6.0 × 10⁵ (EFGH, 20.5),
+  1.51 × 10⁶ (EFGHI on (700, 10⁴), 51.6) and 9.4 × 10⁵ (EFGHI on (300, 8 100), 32.2), against the bottom kind's
+  2.0 × 10⁷ at ω 2 (section 115). The prediction (written at 03:47 UTC, before the build finished) guessed the bottom
+  kind, +13.9 (range +9.7 to +18.1). It was wrong by a factor of 22: the second piece is another kind.
+- **What it shows.**
+  1. **The sets beyond (5, 3/5) fill pieces of a small-K kind.** In ³Dᵉ at ω 2 and in ³Pᵉ at ω 4 (through (5/4, 2)), K
+     below 10⁴ is 3 to 4 × 10⁴ per Δg. That is 20 to 30 times below the bottom kind's, and its ΔY grows as k^0.47 to 0.53.
+     Its tail amplification A is larger (38 to 51 for EFGHI on (300, 10⁴), against 28), but K × A per Δg is 1.1 to
+     2.1 × 10⁶, about 17 times below the bottom kind's (2.0 × 10⁷ at ω 2, about 3.5 × 10⁷ at ω 4). So per unit gap this
+     kind moves E_L1 an order of magnitude less. In ³Pᵉ, between the two, (5, 2) fills the flat kind of section 115,
+     whose K is 0.6 of the bottom kind's.
+  2. **³Dᵉ's basis term is set by its bottom piece, not by its second piece.** On r2xa + (5, 3/5) at ω 4, about
+     1.75 × 10⁻⁸ of ³Dᵉ's gap of 1.95 × 10⁻⁸ is the second piece, if the rest is about ³Pᵉ's 2.0 × 10⁻⁹. By the small
+     kind's K_total at ω 4 ((5/4, 2) in ³Pᵉ: 0.54 to 2.78 × 10⁶) it moves the integral by 0.01 to 0.05, not by the 0.15
+     to 0.8 that the bottom kind's K_total (0.85 to 4.7 × 10⁷, section 115) would give (an estimate; ³Dᵉ's own K at ω 4 needs W3c3's rows). W3c3's four-set job
+     (gap 2.0 × 10⁻¹⁰) makes it negligible either way, so W3c3 stays as it is.
+  3. **The three-set ³Pᵉ basis is converged well below the other terms.** Its last step is +0.000 014 below 10⁴ and at
+     most 0.001 with the tail, and its remainder is 0.000 1 to 0.003 by the kinds measured (at most 0.011).
+- **What it means (proposals for rule HE2P-E1; a later blind run decides).**
+  1. Keep run 99's set bases (³Pᵉ three sets, 546 functions; ³Dᵉ four sets, 1 550). For ³Pᵉ the two-set basis is
+     within 0.001 of the three-set one.
+  2. Take each basis term as gap × K × A of the kind its last set step shows, told apart by K and by ΔY's growth
+     (bottom: k^0.41, K about 1.2 × 10⁶; flat: k^0.03 to 0.06, K about 0.6 to 0.7 × 10⁶; small: k^0.47 to 0.53, K about
+     3 to 4 × 10⁴). Bound it by the bottom kind's 1.6 × 10⁶ × A, as run 99 proposed, where the kind of the rest is unknown.
+  3. If rule HE2P-E1 keeps rule HE-E1's estimator, its A by kind (EFGHI on (300, 10⁴), the value's form): bottom 28
+     (the model's), flat 15.5 (the 16-node proxy, which gave 0.85 of G(12)'s tail for the bottom kind), small 38 to 51
+     (G(12)); on the sub-windows up to 37.6, 23.7 and 68.
+- Not covered: what the small kind is (a guess, not tested: the 2p electron's inner shape, where it sees Z = 2, which
+  exponents 5/4 to 5 reach; in ³Dᵉ possibly also its cusp's d wave, section 115); ³Dᵉ at ω 4 (W3c3); which kind the
+  three-set ³Pᵉ basis leaves; the ³S channel's tail; P_pwf's parts; ω 5 and 6.
+- My slips: the order slip of section 0. I started the ³Pᵉ build before writing its prediction to a file; the
+  prediction was written 13 s later, before any output of the build existed (the file's time stamp). My first test
+  draft asked for a step the reader did not form (run 99's set:5,3/5@4 → three sets), and its first run caught it. I
+  then made the reader form and print that step.
+- Cost (OMP_NUM_THREADS=1, the two builds beside the two fast-test shards on four cores, load about 10): the ³Pᵉ build
+  1 409 s with four workers (run 99's three-set build 1 078 s with less beside it), the ³Dᵉ build 1 111 s with two,
+  `projde` 26 to 39 s per ω 2 basis, the readers about a second; memory at most about 4 GB in use when looked at.
