@@ -6179,3 +6179,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: `tests/test_w3c_2p_pwf_const.py` now has 10 tests (5 s) and passes. No code file outside `he_2p_pwf_const.py` changed. The fast set, run again on the pushed commit (fd07d24) from a blind copy as before, passed too: 1 723 passed, 6 skipped, in four shards of 10 to 11 minutes.
 - Next: as in the first entry of run 105.
 - Status: in progress
+
+## 2026-12-27 08:59 UTC — W3c Blind check of W3 (run 106)
+- Did: Run 106 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (91b4ddb), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 102 to 105 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **The question (run 105's next step).** E_L1 is the Breit-correction part of the relativistic Bethe logarithm. The 2³P rule (not yet written) must hold one large-k constant of its integrand, D₁, fixed, and needs it to about 0.1. A formula gives D₁ for an exact state: about −127.50 on W3c's best 2³P state. But the computed rows follow the approximate state's own D₁, which differs from the formula by a gap g. How big is g for 2³P?
+  - New code computes the integrand for three approximate states of growing size (ω 2, 3 and 4) on one shared basis, at 19 photon energies from 100 to 10⁶ (18 minutes). Differences between the states cancel most of the basis's own error. W3c used the same method for 2³S in run 32.
+- Found:
+  - **The code checks out.** For the ω 4 state it reproduces W3c's stored rows to 13 to 17 digits.
+  - **In form (B) of the integrand, the gap follows the state's cusp error, as it did for 2³S.** Both differences give the same scale factor: 760 to 1 870 times the cusp error (2³S: 835 to 1 119). On W3c's best 2³P state (ω 7) that makes g about −0.03 to −0.07, inside the 0.1 the rule needs. On the ω 8 state it is +0.01 to +0.03.
+  - **In form (A) the gap is 2 to 7 times smaller**: under 0.025 on the ω 7 state.
+  - **Limits.** The shared basis is coarse, so only energies up to 3 × 10⁴ can be used; fits reaching 10⁵ fail. The readings also lean on a model for another constant of each state, C₁; the unmodelled value is shown as a bound. And the scale factor was measured at ω 2 to 4 but is applied at ω 7, where the cusp error is 14 to 39 times smaller. All of these are estimates.
+  - **What it means (a proposal).** The 2³P rule should take D₁ = formula + scale factor × cusp error, in the rule's own form of the integrand, and count the factor's spread in its uncertainty. Before that, a blind run should repeat this build one size up (ω 5; about half an hour on four cores, run alone) to test the scaling closer to where it is used.
+  - My predictions, written before the readings: right that form (B)'s two differences would give one scale factor near 2³S's, and that the model for C₁ would matter; wrong that the two forms would agree to 0.1 (they differ by 0.9 to 2.0) and that the fits would be steady to 0.05 (they spread by 0.24 to 0.75); and one part's stored rows match to 10⁻¹⁷ absolute, not 10⁻¹⁵ relative as I expected.
+  - Tests: the fast set passed (1 723 passed, 6 skipped, in two shards of 9 and 12 minutes, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_2p_d1_gap.py` (8 tests; one marked slow, a 35 s build) passes in full. No existing code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip before the helper script. My first test draft held one stored-row match too tightly; I fixed it before it ran. Seven numbers in my first draft of the notes were typed by hand from the output; I recomputed them by script and corrected them before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - E_L1 of 2³P, in a blind run: this build at ω 5 (states ω 3 to 5) to test the scaling; W3c3's rows from the DGX Spark (its four-set ³Dᵉ job first); then rule HE2P-E1, with D₁ from section 122, pushed before its rows.
+  - W3c2 on the DGX Spark, then rule HE2P-E3's one application in a blind W3c run.
+  - **Owner, a request repeated from runs 86 and 98 to 105:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

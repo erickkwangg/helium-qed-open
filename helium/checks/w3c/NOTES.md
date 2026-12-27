@@ -3913,6 +3913,47 @@ HE2P-E1 waits for do not exist. So it tested section 120's proposal 2 (each part
 window) on 2³P's stored P_pwf records (section 121). Its transcript holds no number of the lead's, so later runs may
 read it.
 
+### Run 106 (2026-12-27, start 08:23 UTC): the slip of runs 5 to 105; nothing of the lead's seen
+
+Run 106 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u && git log --oneline | head -20 && ls`, the slip of runs 5 to 105 (an unfiltered `git log`). It printed only
+   W3c's own record: the commits and log lines of W3c runs 101 to 105 (the session's start-up context listed the last
+   five of them) and the names at the top level.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md DEVIATIONS.md README.md PREREGISTRATION.md && tail -c 20000 JOURNAL.md`:
+   six line counts and W3c's run 102 (from inside its first entry) to 105 entries only (the journal's end).
+3. `ls helium/checks/w3c/ | head -100` and its count, and `print_entry.py` lines 1 to 80 (W3c's own code).
+4. `print_entry.py W3c | wc -c && print_entry.py W3c | head -c 30000`: the tool kept the output in a file and showed a
+   2 KB preview, the start of W3c's status line; that file was not opened.
+
+Then `print_entry.py W3c` into a file in `/tmp`: each line's number, length and first 160 characters, lines 5 to 7 in
+full, line 2's first 6 000 characters (the status line's run 105 and part of 104) and line 4's last 7 000 characters
+(runs 102 to 105); and `print_entry.py W3c2` and `W3c3` (W3c's own Spark tasks, both still `todo`). From there on the
+rule was kept.
+Also seen, all allowed: this file's byte count and its `## `/`### ` headings (the first 20 and 44 to 85, the last 40, the
+first 30 `### ` and the runs 100 to 105 ones), section 0's run 105 record, sections 41, 43 and 92 in full, section 42's
+lines 6 630 to 6 670, section 52's table, section 121's first 22 lines, lines 14 060 to 14 100 and its last 1 500 bytes, a `grep` of `g(Φ)` and
+of the cost lines of sections 84 to 89; W3c's own code (the docstrings of twelve `he_2p_*.py` files, the `def` lines of
+eight, `he_2p_pwf.py` lines 20 to 75, 114 to 208, 259 to 291 and 330 to 458, `he_2p_verk.py` lines 30 to 316,
+`he_2p_pk.py`'s `Channels`, `he_2p_dpsi.py` lines 86 to 124, 224 to 263 and 348 to 381, `he_2p_ver.py` lines 247 to
+330, `he_2p_t2.py` lines 60 to 172 and 282 to 379, `he_2p_pwf_const.py` lines 1 to 60 and 262 to 300, `he_2p_xd.py`'s
+`delta_sum` and `Side`, `he_2p_lnk_refit.py`'s `constants`); W3c's stored records (the file names in
+`he_2p_pwf_rows/`, `he_2p_verk_rows/` and `he_2p_pwf_ps_rows/`, the keys and last three rows of their `r4_w4.json`,
+`he_2p_t2_rows.json`'s ω 2 record); `tests/test_w3c_2p_pwf_const.py` lines 1 to 40, `tests/conftest.py`'s W3c lines (a
+`grep`), `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `uptime` and `date`; and this run's own outputs in `/tmp`
+and this folder. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`,
+before any change of this run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before
+and 0 after, the shards' file counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed).
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line
+count; this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 106.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 to 101 and 103 to 105: nothing of the lead's was seen. W3c2 and W3c3 are still `todo`, so the 2³P rows that rule
+HE2P-E1 waits for do not exist. So it took up run 105's next item that fits the sandbox, D₁ for 2³P with the gap g(Φ)
+between Φ's own D₁ and appendix A's printed one, by section 43's route (section 122). Its transcript holds no number of
+the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -14142,3 +14183,98 @@ test, so it is not in rule HE2P-E3's import closure.
     to 0.090); its rms with the rows above more than 20 times the window's: right (88 and 200).
   - Test: a tenth test in `tests/test_w3c_2p_pwf_const.py` (now 10 tests, 5 s). Slip: a `sleep` longer than the tool's
     time limit went to the background, as in run 104; nothing was lost.
+
+## 122. Run 106: the gap g(Φ) between a trial state's own D₁ and appendix A's printed D₁ for 2³P, by section 43's route on Φ(2), Φ(3) and Φ(4): in form (B) it follows the s-wave cusp error with κ = 760 to 1 870, as for 2³S, so g(Φ(7)) ≈ −0.03 to −0.07; in form (A) it is 2 to 7 times smaller (blind; no integral over k for a value, no value of E_L1, no QED number)
+
+Code `he_2p_d1_gap.py` (new; rows `he_2p_d1_gap_rows.json`; outputs `he_2p_d1_gap_build_output.txt` and
+`he_2p_d1_gap_output.txt`), test `tests/test_w3c_2p_d1_gap.py` (8 tests: 7 in the fast set, 0.3 s; one marked slow, a
+smoke build of about 35 s). Blind (section 0). Every number is an estimate on finite bases; nothing is compared with the
+lead's or a published value. No existing code file changed; nothing imports the new file but its test, so it is not in
+rule HE2P-E3's import closure.
+
+- **Why.** Section 121 found that rule HE2P-E1 (E_L1 of 2³P, not yet written) must fit P_L1 with appendix A's D₁ fixed
+  and needs D₁ to about 0.1. Section 92 put the printed D₁ on Φ(7) at about −127.50 (reading (b)), but the rows on a trial
+  state follow its own D₁(Φ) = D₁,pr(Φ) + g(Φ) (section 43). For 2³S section 43 measured g by differences of the rows
+  between S(5), S(6) and S(7) on one basis and found g ≈ κρ with κ = 835 to 1 119, ρ the s-wave cusp error. On 2³P's
+  shared states ρ(Φ(7)) = −3.92 × 10⁻⁵ (section 52), four times S(7)'s, so that scaling gave g(Φ(7)) ≈ −0.04 before this
+  run: close enough to 0.1 to need a measurement in 2³P.
+- **The build** (`build 4 r4 3 2,3,4`, 1 093 s on three workers, its first 6 minutes beside the fast tests). One
+  response basis for all three trial states: chan_for(4) with the steep pairs of r4 (κ 10 to 2 560) in ³S, ³Pᵉ and ³Dᵉ
+  (238, 177 and 478 functions; H and S by he_2p_channels, P_ver's HB0 parts, Qm and S by he_2p_ver.build, once: 64, 147
+  and 475 s), and one δψ basis, Φ's shared basis at ω 4 plus run 69's steep set (r4, degree 3, c ≤ 1; 238 functions).
+  Then per Φ(a), a = 2, 3, 4 (sources 43 to 74 s, rows 70 to 81 s): the velocity sources b_L, δψ in forms (B) and (A)
+  (he_2p_dpsi.solve), the Q part's vectors, P_ver's q_L, A₁'s parts on Φ directly, ⟨H_B⟩, T2 in both forms on the same
+  δψ (he_2p_t2.k_vector, t2_of), and 4π⟨δ³(r₁) + δ³(r₂)⟩; and at 19 k from 100 to 10⁶ plain approximate solves at 400
+  bits (no pole deflation is needed there: k₀ ≈ 0.04), shared by the parts: T_B, T_A, T_Q and P_ver,N − c_N (section 87's
+  (d): P_ver with the basis's own ⟨P²⟩_N, section 39's choice for 2³S). D₁,pr(Φ(a)) is run 76's first-order sum for Φ(a)
+  plus ⟨H_X⟩(2⟨1/r⟩ − 4E) plus the p δ p term (b) plus T2_X on this δψ basis (he_2p_t2.one_row's sum).
+- **Checks.** Φ(4) on this basis is the stored configuration of `he_2p_pwf_rows/r4_w4.json` and
+  `he_2p_verk_rows/r4_w4.json`: T_B, T_A and T_Q at 10³, 10⁴ and 10⁵ equal the stored rows to 7 × 10⁻¹⁸ relative, the
+  basis limits and A₁'s parts to 3 × 10⁻¹⁶; P_ver,N and c_N differ by a constant 1.2 × 10⁻¹⁷ and 1.3 × 10⁻¹⁷ absolute
+  (1.7 and 1.9 × 10⁻¹³ relative, since P_ver,N is small at large k). A smoke build at ω 2 with no steep ladder shows the
+  same constant against `he_2p_verk_rows/none_w2.json`, so it comes from the stored records' code path; it is 1.2 × 10⁻⁵
+  in W even at 10⁶ and cancels in every difference here. T2 and D₁,pr on Φ(4) equal section 92's ω 4 row, and on Φ(2) at
+  ω 2 its ω 2 row, to all 20 stored digits (tests).
+- **The constants on the three Φ** (on this δψ basis for all three; section 92's T2 used each Φ's own basis, so its ω 2
+  and 3 values differ: T2 (B) on Φ(2) 191.092 there, 191.157 here):
+
+  | Φ | N_Φ | A₁ (B) | B₁ | C₁ printed | C₁ by the cusp model | T2 (B) | T2 (A) | D₁,pr (b), (B) | D₁,pr (b), (A) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 2 | 20 | −31.995 414 | 44.784 842 | 63.335 331 | 63.286 626 | 191.157 144 | 190.831 215 | −127.489 157 | −127.778 295 |
+  | 3 | 40 | −31.961 292 | 44.726 943 | 63.253 449 | 63.306 961 | 190.602 407 | 190.813 587 | −127.532 839 | −127.344 582 |
+  | 4 | 70 | −31.974 807 | 44.748 086 | 63.283 350 | 63.265 947 | 190.853 548 | 190.792 885 | −127.485 515 | −127.540 433 |
+
+  B₁ = √2 Z²π⟨δ₁ + δ₂⟩ and C₁ = Z³π⟨δ₁ + δ₂⟩ (he_2p_lnk_refit.constants' forms on each Φ's own average, which equals
+  section 52's table); the cusp model is section 42's C₁(Φ) = C₁[3c/Z − 2(1 + ρ)] with section 52's c and ρ.
+- **The differences.** W_a(k) = k[kP_L1 − A₁ − B₁/√k − C₁ ln k/k] per form X of δψ, P_L1 = T_X + T_Q + P_ver,N − c_N
+  and A₁ = A₁,X + A₁,Q on Φ(a); dW = W_a − W_4 fitted by section 43's D + a k + (E + F ln k)/√k and with G/k added (the
+  `read` output also has a free c ln k and a free b√k); dg = dD − dD₁,pr. On the four windows below r4's reach, (100, 10⁴),
+  (300, 10⁴), (100, 3 × 10⁴) and (300, 3 × 10⁴), the rms is 0.002 to 0.026. Ranges over those two fit forms and four
+  windows, κ = dg/(ρ_a − ρ_4), and g = κρ at ω 7 and 8 (estimates):
+
+  | form, C₁ | Φ(2) − Φ(4): dg | κ | Φ(3) − Φ(4): dg | κ | g(Φ(7)) | g(Φ(8)) |
+  |---|---|---|---|---|---|---|
+  | (B), cusp model | 1.05 to 1.80 | 1 083 to 1 865 | −2.91 to −2.47 | 1 098 to 1 294 | −0.073 to −0.043 | 0.018 to 0.031 |
+  | (B), printed | 0.74 to 1.43 | 763 to 1 477 | −2.06 to −1.77 | 786 to 917 | −0.058 to −0.030 | 0.013 to 0.025 |
+  | (A), cusp model | 0.14 to 0.62 | 146 to 645 | −1.13 to −0.89 | 394 to 501 | −0.025 to −0.006 | 0.002 to 0.011 |
+  | (A), printed | −0.19 to 0.25 | −193 to 257 | −0.39 to −0.04 | 18 to 173 | −0.010 to 0.008 | −0.003 to 0.004 |
+
+  dD₁,pr is −0.004 and −0.047 in form (B), −0.238 and +0.196 in form (A), for Φ(2) and Φ(3) against Φ(4).
+- **What fails.** Windows that reach 10⁵ do not hold on r4 (rms 0.06 to 0.3, 10 to 90 times the short windows', and dg for
+  Φ(2) off by 2 to 7; to 10⁶ by 4 to 44 in the two stable forms): r4's top κ is 2 560, and section 43's `half` reached further. On the short
+  windows the free c ln k and b√k forms swing by several units from window to window (dg −4.4 to +1.7 for Φ(2)
+  with c ln k; c ln k and D are not separable on a decade or so), so these readings
+  rest on a model for C₁(Φ): the cusp model or, as a bound on that model's error, the printed C₁; they differ by 0.3 to 0.9
+  in dg.
+- **What it shows** (estimates).
+  1. In form (B) the gap follows the s-wave cusp error as for 2³S: the two independent differences give the same κ within
+     their spread, 760 to 1 870 over both C₁ models (2³S, section 43: 835 to 1 119). With g = κρ, g(Φ(4)) ≈ 0.4 to 1.0,
+     g(Φ(7)) ≈ −0.03 to −0.07 and g(Φ(8)) ≈ +0.013 to +0.031.
+  2. In form (A) the gap is 2 to 7 times smaller, and κρ puts |g(Φ(7))| at 0.025 or less. Its two differences agree less
+     well (with the printed C₁, κ −193 to 257 against 18 to 173), so in that form the gap does not follow ρ alone.
+  3. The two forms' rows have different D on a trial state, by 0.9 to 2.0 in these differences, and so do their printed D₁
+     (section 92: by −0.055 at ω 4, +0.002 5 at ω 7): each form's rows follow its own D₁,pr plus its own gap.
+  4. So, if κρ holds from ω 2 to 4 out to ω 7, where ρ is 14 to 39 times smaller: D₁ for 2³P is D₁,pr(Φ(7)) + g(Φ(7)),
+     about −127.50 − 0.05 for form (B)'s rows and −127.50 − 0.01 for form (A)'s, with |g| inside the 0.1 that section
+     121 asked for. At section 43's −3.07 in E_L1 per unit of D₁ (2³S's estimator), form (B)'s g(Φ(7)) is 0.09 to 0.22 in
+     E_L1 if left out, Φ(8)'s 0.04 to 0.10.
+- **What it means (proposals; a later blind run and the owner decide).**
+  1. Rule HE2P-E1 takes D₁ = D₁,pr(Φ) + κρ(Φ) in its δψ form, with κ from this section (form (B) 760 to 1 870, form (A)
+     −190 to 650) and the spread of κρ in u_D, or uses Φ(8), where that spread is smaller.
+  2. Before the rule, a blind run tests κρ one ω further: this build at ω_c 5 on r4 with Φ(3), Φ(4) and Φ(5) (channels
+     330, 250 and 670 functions; about 25 to 35 minutes on four workers, run alone). ω_c 6 or 7 (³Dᵉ 886 or more
+     functions) is a DGX Spark job.
+- Not covered: κρ at ω 5 to 8; the formula's own ψ-independent error for 2³P (section 43's He⁺ check gave ±0.05 for
+  2³S; section 90 met the formula on exact 2p rows in one electron); windows above 3 × 10⁴.
+- Predictions, written before the readings (`/tmp`, copied here). (a) Φ(4)'s rows equal to the stored records' to 10⁻¹⁵:
+  right for P_pwf (7 × 10⁻¹⁸), wrong by its letter for P_ver,N and c_N (1.7 and 1.9 × 10⁻¹³ relative, a constant
+  1.2 × 10⁻¹⁷ absolute). (b) With 2³S's κ, dg(Φ(2) − Φ(4)) = +0.81 to +1.08 and dg(Φ(3) − Φ(4)) = −1.88 to −2.52, and
+  the two κ within 50 %: right in form (B) (1.05 to 1.80 and −2.47 to −2.91 with the cusp model, 0.74 to 1.43 and −1.77
+  to −2.06 with the printed C₁; κ overlapping), wrong in size in form (A) (2 to 7 times smaller). (c) Forms (B) and (A)
+  agree to 0.1: wrong (they differ by 0.9 to 1.2 for Φ(2) and 1.4 to 2.0 for Φ(3)). (d) Steady over the windows to 10⁵ to about 0.05: wrong (a spread of 0.24 to 0.75
+  on the windows to 3 × 10⁴, and the windows that reach 10⁵ fail). (e) The printed C₁ moves dg by more than 0.1 for Φ(2)
+  and Φ(3): right (0.3 to 0.9).
+- My slips: the order slip of section 0. The first test draft held P_ver's stored-record difference to 10⁻¹⁴ relative,
+  which the first reading showed to be a constant absolute 1.2 × 10⁻¹⁷; fixed before the test ran.
+- Cost: the build 1 093 s on three workers; the smoke build 56 s on two; the reader under 1 s; the tests 0.3 s (fast) and
+  36 s in full.
