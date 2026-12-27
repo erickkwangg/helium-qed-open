@@ -1,0 +1,33 @@
+W3c run 113, 2026-12-27: python helium/checks/w3c/he_el1p.py (rule HE2P-E1's draft estimator; no helium row; NOTES.md section 129)
+(S) SymPy residuals, each must be 0:
+  (P1) as PV, 0 < k0 < K: 0
+  (P2) as FP (c3), 0 < k0 < K: 0
+  (P2) = -d/dk0 (P1) at fixed K: 0
+  (P1), k0 < 0: 0
+  (P2), k0 < 0: 0
+  simple pole I1 = alpha k0 ln|k0|, k0 > 0: 0
+  double pole I1 = -beta (1 + ln|k0|), k0 > 0: 0
+  simple pole I1 = alpha k0 ln|k0|, k0 < 0: 0
+  double pole I1 = -beta (1 + ln|k0|), k0 < 0: 0
+(P1), (P2) by closed form against mpmath quadrature (other code), K = 1e4:
+  k0 0.0420652: (P1) -10000.520719669619749 (difference -1.88e-37); (P2) 11.378866442353768264 (difference 0.0)
+  k0 0.5: (P1) -10004.951718775643043 (difference 0.0); (P2) 8.903387548785961371 (difference 0.0)
+  k0 -0.3: (P1) -9996.8756970472443617 (difference 0.0); (P2) 9.4143731749521547277 (difference 1.84e-40)
+  k0 -1e-3: (P1) -9999.9838819042490417 (difference 0.0); (P2) 15.118095850958304788 (difference 0.0)
+He⁺ (Z = 2), exact rows and constants, form EFGHI+d, window (300, 10000) (8 nodes):
+  Q0 -60.6932984165  Q12 -82.4996824308  T -51.73949891  d0 5.31586e-7  I1 -194.937795084  true -194.762672001  rms 0.000905
+  error -0.175123; window (700, 1e4) -0.126985 (7 nodes); window (300, 6000) -0.226886 (6 nodes)
+  the same estimate by hep_el1_tail.estimate: difference 1.14e-56
+  U_CAL = 2 |error| = 0.350246 (section 119 item 1's draft value 0.35)
+  dI1/dA1 = -1.0
+  dI1/dB1 = -607.41095
+  dI1/dC1 = -85.084002
+  dI1/dD1 = -13.469506
+pure pole rows (full k alpha'/(k0 - k) + k beta'/(k0 - k)^2, smooth 0), form EFGHI+d, window (300, 10000):
+  alpha' 1, beta' 0, k0 0.0420652: I1 -0.133285036834263  exact -0.133285036752974  difference -8.13e-11  (d0 3.16e-16; windows a, b: -4.04e-11, -1.27e-10); with the exact tail beyond K: -3.57e-19
+  alpha' 0, beta' 1, k0 0.0420652: I1 2.16853448924303  exact 2.16853448344413  difference 5.8e-9  (d0 -2.25e-14; windows a, b: 2.88e-9, 9.03e-9); with the exact tail beyond K: -1.38e-40
+  alpha' 0.0446, beta' -2.24e-3, k0 0.0420652: I1 -0.0108020298987125  exact -0.0108020298820975  difference -1.66e-11  (d0 6.45e-17; windows a, b: -8.26e-12, -2.59e-11); with the exact tail beyond K: -1.59e-20
+  alpha' -0.5, beta' 2, k0 0.5: I1 -0.440417117123225  exact -0.440418843740123  difference 1.73e-6  (d0 -6.71e-12; windows a, b: 8.54e-7, 2.69e-6); with the exact tail beyond K: 1.79e-19
+  alpha' 1, beta' 1, k0 -0.3: I1 0.56516496729918  exact 0.565164645623717  difference 3.22e-7  (d0 -1.25e-12; windows a, b: 1.6e-7, 5.0e-7); with the exact tail beyond K: -3.57e-19
+  alpha' 2e-3, beta' -5e-4, k0 -1e-3: I1 -0.00294006212893474  exact -0.0029400621289331  difference -1.63e-15  (d0 6.35e-21; windows a, b: -8.12e-16, -2.54e-15); with the exact tail beyond K: -7.14e-22
+  all cases, one pole per part: I1 2.14625521055707  exact 2.14625315656372  difference 2.05e-6  (d0 -7.99e-12; windows a, b: 1.02e-6, 3.2e-6); with the exact tail beyond K: -5.52e-19

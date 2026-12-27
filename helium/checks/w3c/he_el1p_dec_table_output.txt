@@ -1,0 +1,13 @@
+W3c run 113: P_ver's source gaps c_L(Phi(omega_Phi)) - c_L(basis at omega_ch), the draft's set bases on r2xa (he_el1p_dec_output.txt; the coupled omega 4 gaps are run 97's and 99's, NOTES.md section 128). Estimates.
+  De Phi(7) on omega 4: 1550 functions, gap 9.7819e-11; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 5.88e-03, A 25.0 (EFGHI+d) 3.91e-03
+  De Phi(7) on omega 5: 2174 functions, gap 8.1396e-12; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 4.90e-04, A 25.0 (EFGHI+d) 3.26e-04
+  Pe Phi(5) on omega 4: 546 functions, gap 1.268e-10; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 7.63e-03, A 25.0 (EFGHI+d) 5.07e-03
+  Pe Phi(5) on omega 5: 770 functions, gap 2.7388e-12; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 1.65e-04, A 25.0 (EFGHI+d) 1.10e-04
+  Pe Phi(7) on omega 4: 546 functions, gap 4.0796e-11; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 2.45e-03, A 25.0 (EFGHI+d) 1.63e-03
+  Pe Phi(7) on omega 5: 770 functions, gap 2.6574e-12; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 1.60e-04, A 25.0 (EFGHI+d) 1.06e-04
+  Pe Phi(7) on omega 6: 1026 functions, gap 2.2928e-13; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 1.38e-05, A 25.0 (EFGHI+d) 9.17e-06
+  Pe Phi(7) on omega 7: 1318 functions, gap 4.8326e-14; section 115's bound gap x K_below x A: A 37.6 (EFGHI) 2.91e-06, A 25.0 (EFGHI+d) 1.93e-06
+  Pe Phi(7): gap on omega 4 / gap on omega 5 = 15.35
+  Pe Phi(7): gap on omega 5 / gap on omega 6 = 11.59
+  Pe Phi(7): gap on omega 6 / gap on omega 7 = 4.744
+  De Phi(7): gap on omega 4 / gap on omega 5 = 12.02

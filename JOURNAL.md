@@ -6371,3 +6371,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value was formed.
 - Next: as in run 112's first entry. The blind run that fixes rule HE2P-E1 can use these ω 5 gaps for open item 3.
 - Status: in progress
+
+## 2026-12-27 15:25 UTC — W3c Blind check of W3 (run 113)
+- Did: Run 113 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (9527e80), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 108 to 112 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Run 112 drafted rule HE2P-E1 (E_L1 of 2³P) with seven open items. I settled one in code and measured part of another (NOTES.md section 129):
+    - the formula for the 2³S pole parts, which the rule must integrate exactly (item 6);
+    - whether the costly channel bases can stay at a lower ω than the trial state Φ (item 1).
+- Found:
+  - **The rule's estimator now exists as code** (`he_el1p.py`), as a draft: the rule is not fixed and may still change. Each part's row splits off its own 2³S pole. That pole is integrated exactly, by two formulas that SymPy checks (nine checks, all exactly zero). An independent numerical integration agrees to 37 digits.
+  - **It works on rows with a known answer.** On pure pole rows, the exact formulas plus the exact tail give the right answer to 19 digits. With the fitted tail, the estimate is off by 2 × 10⁻¹¹ at helium's pole position and sizes, far below anything the rule's u will hold.
+  - **One proposed number was rounded the wrong way.** The tail calibration on He⁺'s exact rows gives U_CAL = 0.350246, just above the draft's 0.35. I propose 0.351.
+  - **The estimator's sensitivity to each constant**, needed for u: an error in D₁ moves I1 by 13.47 times as much.
+  - **The channel bases can probably stay at a lower ω.** A cheap measure of what a channel basis misses of P_ver's source (its "gap") depends on the channel basis's ω, not on Φ's. With Φ at ω 7, the ω 5 bases miss about as much as with Φ at ω 5: 0.97 times in one channel, 1.4 times in the other. That would cut the costly matrix elements of P_ver's rows from 9.0 million to 3.3 million (estimates). The rows themselves are not tested this way, and P_ver's code would need to take two ω values.
+  - My predictions, written before each output: right on the formulas, the calibration and the sensitivity. Wrong on the test's error at pole positions far from helium's (bigger, from the tail's shape), and wrong on the gaps: I expected decoupling to raise them 100-fold; it did not.
+  - Tests: the fast set passed (1 752 passed, 6 skipped, in four shards of 5.4 to 8.3 minutes, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_el1p_estimator.py` (9 tests) and `tests/test_w3c_el1p_dec.py` (3 tests) pass, about 3 s together, and so does `tests/test_w3c_el1p_design.py`. No existing code file changed.
+  - No new claim: no helium value was formed, no row was made, nothing was integrated over k.
+  - My mistakes: the usual order slip before the helper script. My first SymPy check of one formula let K move with k₀ and failed; it now holds K fixed. I first gave the test's helium-sized case the wrong size of one pole coefficient (4 × 10⁻⁴, not −2.24 × 10⁻³); fixed before the output was kept.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run settles the draft's other open items (the ω plan with decoupled channels, P_pwf's bases, the D₁ formula's error, W3c3's records, the nodes), writes the row driver, pushes the rule before its rows, and adds a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 112): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 112:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

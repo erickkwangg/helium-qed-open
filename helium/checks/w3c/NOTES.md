@@ -4218,6 +4218,42 @@ Spark run. So this run took up section 127's proposal 3 without a job: rule HE2P
 of H_B's elements on samples and, after the first push, the set bases' source gaps at ω 5 (section 128). Its transcript
 holds no number of the lead's, so later runs may read it.
 
+### Run 113 (2026-12-27, start 15:02 UTC): the slip of runs 5 to 112; nothing of the lead's seen
+
+Run 113 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 112 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits and log line of W3c run 112 (the session's start-up context listed the
+   same five) and a clean status.
+2. `wc -l` of five top-level files (line counts only; `CLAIMS.md` 215), the names at the top level and in `helium/`.
+3. `tail -120 JOURNAL.md`: the end of W3c's run 108 entry and W3c's run 109 to 112 entries only (the journal's end).
+
+From there on the rule was kept.
+Also seen, all allowed: `print_entry.py W3c`'s first 2 KB (the status line's start), then its kept output as each line's
+length and first 150 characters, lines 5 to 7 in full, line 2's first 6 000 characters (runs 112 back to 108) and line
+4's last 3 500 (the owner's note's records of runs 110 to 112); this file's `## ` headings (the first 20, the last 30,
+those of sections 44 to 49 and 85 to 89), sections 0's lines 7 to 40 (cut at 1 500 characters) and run 112's record,
+sections 48 and 128 in full, section 87's lines 11 123 to 11 168 and 11 195 to 11 202 (cut at 700 to 1 500), section
+115's lines 13 760 to 13 782, and the lines of sections 115 and 118 to 119 naming the stored nodes or U_CAL (cut at 400 to
+500); W3c's own code (`he_el1.py` lines 1 to 130; `he_el3p.py` lines 1 to 265; `he_el3p_pole.py`'s `def` lines and
+lines 60 to 80; `hep_el1_tail.py` lines 1 to 200; `he_el2.py`'s `weights` and `fit_tail`; `he_2p_ver_pe_v.py` lines 1 to
+58, 110 to 132 and 174 to 235; `he_2p_ver_pe_tail.py` lines 70 to 92 and 427 to 470 and `de_basis`'s head;
+`he_el1p_design.py` lines 1 to 70 and 192 to 258; the lines of `he_2p_pwf.py` and `he_2p_verk.py` naming the pole;
+`he_2p_verk.py`'s imports; `he_2p_dpsi.State`); `tools/test_shards.py` lines 1 to 40; `nproc`, `free`, `lscpu`'s CPU
+lines, the CPUs' sibling lists, `uptime` and `date`; and this run's own outputs in `/tmp` and this folder. The fast
+tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of this
+run) with the `tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0 after, the shards' file
+counts and counts of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 113.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101 and 103 to 112: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` (their status as W3c's
+record gives it) and the journal has no DGX Spark run. So this run took up section 128's open items 6 and 1 without a
+Spark job: the draft estimator of rule HE2P-E1 with the pole parts in closed form, and P_ver's source gaps with Φ's ω
+decoupled from the channels' (section 129). Its transcript holds no number of the lead's, so later runs may read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -15041,3 +15077,89 @@ sizes reproduce all eight that earlier sections recorded at ω 4. Every number h
   pairs on separate cores.
 - Cost: `he_el1p_design.py` 4 to 6 s (function lists only); `hbcost` 10 to 42 s per sample on one worker; the new
   tests 2 s; the fast tests in four shards of 7.8 to 11.1 minutes, before the kept timings.
+
+## 129. Run 113: rule HE2P-E1's estimator drafted in code, with the 2³S pole parts in closed form (section 128's open item 6), its calibration on He⁺ and its test on pure pole rows; P_ver's source gaps with Φ's ω decoupled from the channels' (open item 1) (blind; no helium row, no integral over k, no QED number)
+
+Code: the new `he_el1p.py` (the draft estimator of rule HE2P-E1, not the rule; output `he_el1p_output.txt`) and
+`he_el1p_dec.py` (the decoupled source gaps; printouts in `he_el1p_dec_output.txt`, reader `he_el1p_dec.py table`,
+output `he_el1p_dec_table_output.txt`); tests `tests/test_w3c_el1p_estimator.py` (9 tests) and
+`tests/test_w3c_el1p_dec.py` (3 tests), about 3 s together. No existing code file changed. Every number below is an
+estimate or an exact check.
+
+- **What is drafted, not fixed.** `he_el1p.py` holds only what none of section 128's other open items touches: the
+  definition, the pole parts, the estimator, its calibration and its pure pole test. It names no basis, no ω plan, no
+  u term beyond U_CAL and no guard. Until a later blind run fixes the rule and pushes it before its rows, any line may
+  change without a deviation.
+- **The pole parts (open item 6; settled for the draft).** Each part p (T_A, T_Q, P_ver) gives at every node its full
+  row kP_p,N and its own 2³S pole, P_p,N = α′_p/(k₀,p − k) + β′_p/(k₀,p − k)² + R_p (β′ = 0 for P_pwf's parts), and the
+  smooth row kR_p, with the factor k kept in the pole parts. Then Q_pole = Σ_p [α′_p (P1) + β′_p (P2)], each at its own
+  k₀ (section 48 item 2: the draft gives P_pwf and P_ver different ³S bases), with
+  (P1) PV ∫₀ᴷ k/(k₀ − k) dk = −K − k₀ ln|(K − k₀)/k₀| and (P2) FP ∫₀ᴷ k/(k₀ − k)² dk = ln|(K − k₀)/k₀| − K/(K − k₀)
+  (section 48 (d)). Q0 and Q12 take the smooth rows, the tail fit the full rows, as rule HE2P-E3 does.
+  1. SymPy (`sympy`): (P1) as a principal value and (P2) as a finite part (section 48 (c3)) for 0 < k₀ < K, both as
+     ordinary integrals for k₀ < 0, (P2) = −∂(P1)/∂k₀ at fixed K, and the exact I1 of pure pole rows, α k₀ ln|k₀| for
+     kα/(k₀ − k) (A₁ = −α, D₁ = −αk₀) and −β(1 + ln|k₀|) for kβ/(k₀ − k)² (D₁ = β), for k₀ > 0 and k₀ < 0: nine
+     residuals, all exactly 0.
+  2. Other code: mpmath quadrature with the pole paired symmetrically meets (P1) and (P2) to 2 × 10⁻³⁷ or better at
+     k₀ = 0.042, 0.5, −0.3 and −0.001.
+  3. The estimator on pure pole rows at G(12)'s nodes (`poles`, seven cases): with the exact tail beyond K in place of
+     the fit, it meets the exact I1 to 3.6 × 10⁻¹⁹ or better (the quadrature of A₁ on [1, K]). With the fitted EFGHI+d
+     tail: 1.7 × 10⁻¹¹ at helium's k₀ with P_ver's sizes (α′ = 0.0446, β′ = −0.00224, section 87), 8 × 10⁻¹¹ and
+     5.8 × 10⁻⁹ for a unit α′ and β′, and 3 × 10⁻⁷ to 2 × 10⁻⁶ at |k₀| = 0.3 and 0.5. That last error is the tail form's
+     truncation, which grows as β′k₀² (and α′k₀³): scaled from k₀ = 0.042 that way, the k₀ = 0.5 case (α′ = −0.5,
+     β′ = 2) would be 1.71 × 10⁻⁶; it is 1.73 × 10⁻⁶.
+  4. One pole per part, each at its own k₀: the estimate of the sum is the sum of the estimates (to 10⁻²⁵).
+- **U_CAL recomputed (`calib`).** On He⁺'s exact rows (Z = 2, `hep_el1_tail.rows`) with the exact constants, the
+  estimator's error is −0.175123 (section 118's −0.175), so twice it is 0.350246, just above the draft's 0.35. It
+  equals `hep_el1_tail.estimate`'s to 10⁻⁵⁶. The sub-windows give −0.127 (700 to 10⁴, 7 nodes) and −0.227 (300 to
+  6 000, 6 nodes). Its linear answer to the constants, the same for any rows on this grid and form: dI1/dA₁ = −1,
+  dI1/dB₁ = −607.41, dI1/dC₁ = −85.084, dI1/dD₁ = −13.470. With the offset term, an error in A₁ moves I1 only on
+  [0, 1]: the fitted d₀ takes it up on [1, ∞).
+- **Φ's ω decoupled from the channels' (open item 1, its cheap part).** P_ver's code builds Φ and the channels at one ω.
+  The source gap c_L(Φ) − c_L(basis) (section 113's cheap guard; no H_B) with Φ(ω_Φ) on the draft's set bases at
+  ω_ch on r2xa, five jobs of 2 to 4.5 minutes and 1.4 to 5.6 GB, one worker each. The coupled case Φ(5) on ω 5
+  reproduces run 112's c_Pe to all 20 stored digits. Gaps (number of functions):
+
+  | Φ | ³Pᵉ, ω_ch 4 (546) | 5 (770) | 6 (1 026) | 7 (1 318) | ³Dᵉ, ω_ch 4 (1 550) | 5 (2 174) |
+  |---|---|---|---|---|---|---|
+  | Φ(4) | 1.76 × 10⁻¹⁰ (run 99) | | | | 2.01 × 10⁻¹⁰ (run 99) | |
+  | Φ(5) | 1.27 × 10⁻¹⁰ | 2.74 × 10⁻¹² (run 112) | | | | 5.77 × 10⁻¹² (run 112) |
+  | Φ(7) | 4.08 × 10⁻¹¹ | 2.66 × 10⁻¹² | 2.29 × 10⁻¹³ | 4.83 × 10⁻¹⁴ | 9.78 × 10⁻¹¹ | 8.14 × 10⁻¹² |
+
+  1. The gap follows the channel basis's ω, not Φ's. On the ω 5 bases, Φ(7)'s gap is 0.97 times Φ(5)'s in ³Pᵉ and
+     1.41 times in ³Dᵉ. On the ω 4 bases it falls as Φ improves: 0.72 (Φ(5)) and 0.23 (Φ(7)) times Φ(4)'s in ³Pᵉ,
+     0.49 (Φ(7)) in ³Dᵉ.
+  2. At Φ(7) the ³Pᵉ gap falls 15.4, 11.6 and 4.7 times per channel ω step from 4 to 7; ³Dᵉ's 12.0 times from 4 to 5.
+  3. With section 115's bound gap × K_below × A (K_below 1.6 × 10⁶, the +d form's A 25), Φ(7) on the ω 5 bases gives
+     1.1 × 10⁻⁴ (³Pᵉ) and 3.3 × 10⁻⁴ (³Dᵉ) in I1, against 0.007 and 0.008 for the coupled ω 4 bases, if K and A carry
+     over (not tested).
+- **What it means (proposals for the run that fixes the rule).**
+  1. The rule's estimator is `he_el1p.estimate`, with the rows in the per-part form above. The row driver stores, per
+     part and set, the full and smooth rows at the 36 nodes, α′, β′ and k₀; section 48's guard (α′ and β′ read off
+     undeflated rows at k₀ ∓ δ) checks them.
+  2. U_CAL = 0.351: twice the error, rounded up, as rule HE-E1 took 0.175 for 2 × 0.0872. The draft's 0.35 was rounded
+     down.
+  3. u_D = 13.47 U_D1 in I1 (with U_D1 still open: item 4).
+  4. Decoupling looks cheap in the source: Φ at ω 7 (or 8) with P_ver's channels at ω 5 would hold P_ver's source gap
+     near the coupled ω 5 value. P_ver's H_B elements would then be ω 5's 3.27 M, not ω 7's 9.00 M: about 14 to 24
+     worker-hours instead of 43 to 87 (section 128's table). The rule would add a channel-ω step (ω_ch 5 → 6 at Φ(7))
+     to u. Not tested: the rows themselves (the channel matrices' k dependence, the H_B part of the source), the ³S
+     channel, P_pwf's channels and δψ. P_ver's code takes one ω, so the row driver must take two.
+- Predictions, written before the outputs (`/tmp`, copied here): (a) every SymPy residual 0: right, after one fix of my
+  own check. (b) the quadrature check below 10⁻²⁵: right. (c) He⁺'s error −0.175 and U_CAL 0.35, the same as
+  `hep_el1_tail`: right (0.350246, above 0.35). (d) |dI1/dD₁| between 5 and 50: right (13.47). (e) the pure pole cases
+  within 10⁻⁸ (unit sizes) and 10⁻¹⁰ (helium's): right at k₀ = 0.042, wrong at |k₀| = 0.3 and 0.5 (3 × 10⁻⁷ and
+  1.7 × 10⁻⁶). (f) the coupled ω 5 case reproduces run 112: right. (g) Φ(5) on ω 4 between 10⁻⁹ and 10⁻⁷: wrong
+  (1.27 × 10⁻¹⁰, below the coupled one). (h) Φ(7) on ω 4 and 5 between 10⁻⁹ and 10⁻⁷, both at least 100 times the
+  coupled ω 5 gap: wrong (4.08 × 10⁻¹¹ and 2.66 × 10⁻¹²). (i) the ³Pᵉ jobs under 5 minutes and 4 GB: right. Written after
+  (f) to (i): (j) Φ(7) on the ω 4 ³Dᵉ basis between 5 × 10⁻¹¹ and 2 × 10⁻¹⁰: right (9.78 × 10⁻¹¹). (k) Φ(7) on the ω 6
+  ³Pᵉ basis between 10⁻¹³ and 10⁻¹²: right (2.29 × 10⁻¹³). (l) those two jobs under 4 and 3 minutes and 7 and 3 GB:
+  right.
+- Not covered: the rule's text (bases, ω plan, u terms, guards) and `he_el1p_rows.py`; open items 2 to 5 and 7; any
+  helium row; the decoupled rows; ³Dᵉ at ω_ch 6 and 7 with Φ(7) (3 674 functions at ω 7, more memory than the others).
+- My slips: the order slip of section 0. My first check of (P2) = −∂(P1)/∂k₀ wrote K as k₀ + K′, so the derivative
+  also moved K (residual (K + k₀)/K); it now holds K fixed. I first gave the helium-sized test case β′ = 4 × 10⁻⁴;
+  section 87 has −2.24 × 10⁻³, fixed before the output was kept. In my `/tmp` notes on (i) I first wrote "under 3 GB"
+  for jobs that held up to 3.4 GB; fixed before copying.
+- Cost: `he_el1p.py` 1 to 2 s per command; `he_el1p_dec.py` jobs as above; the new tests about 3 s; the fast set in four
+  shards of 5.4 to 8.3 minutes, before any change of this run.
