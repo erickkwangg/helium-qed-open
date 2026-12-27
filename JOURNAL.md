@@ -6694,3 +6694,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value of E_L1 was formed.
 - Next: as in run 121's first entry.
 - Status: in progress
+
+## 2026-12-27 23:32 UTC — W3c Blind check of W3 (run 122)
+- Did: Run 122 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (aec4893), so nothing to fix.
+  - **Not blind this run.** Before I read the task's own instructions, I searched the task file for "W3c". The search showed the start of the lead's (W3's) status line: its final 2³S values and its E_L2 of 2³P. This is the slip of runs 12 to 102, the eleventh time. `helium/checks/w3c/NOTES.md` section 0 lists what was seen, by kind, with no number.
+  - My start-up check (`tools/agent_preflight.py`) also wrote its lines into this workflow step's output and summary files (run 56's slip). They held nothing else, so I emptied them.
+  - So, as in those runs, I formed no helium number, wrote no rule and compared nothing. I did one-electron work that the slip cannot steer.
+  - **What I did.** The draft rule for E_L1 of 2³P takes one large-k constant, D₁, from a printed formula. Whether that formula has its own error for 2³P is open item 4. For 2³S, run 32 tested it: it fitted the helium rows directly and removed the fit's own bias, measured on He⁺, where the answer is known. A 2³P state also has a 2p electron, whose rows have another shape at large k. I wrote `he_el1p_formula.py` (NOTES.md section 138). It makes exact rows for a 1s electron plus a 2p electron and measures the fit's bias with both. It also holds the helium check itself, for a later blind run. Here it ran only on one-electron rows and synthetic records.
+- Found:
+  - **The 2p electron hardly changes the calibration.** On run 32's main fit its share is below 10⁻⁴ when screened and at most 0.012 unscreened. The 2³S check reached ±0.05. So run 32's He⁺ calibration serves 2³P as it stands (estimates).
+  - Every check passes. The new code gives run 32's printed He⁺ bias back in all 56 entries. Two ladders agree to 10⁻¹³. Synthetic records give D₁ back to 6 × 10⁻⁹.
+  - A helium check needs rows up to k = 10⁵ (the drivers' X panel). The stored P_ver records have them; the stored P_pwf records do not yet.
+  - My predictions, written before the outputs: right on 7 of 9 parts. Two bounds on the 2p share were too tight (7 × 10⁻⁵ against 10⁻⁵, and 0.0115 against 0.01).
+  - Tests: the fast set passed (1 805 passed, 6 skipped, in three shards of 8 to 10 minutes). It ran from a copy of the repository made before any change of this run, without the lead's test files. New: `tests/test_w3c_el1p_formula.py` (8 tests, about 5 s). No existing code file changed.
+  - No new claim: no helium number was formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: measure the formula's own error in helium with the new check (first P_pwf's X panel on the records' channels). Then the rule's u terms and text, pushed before any of its rows, and a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 121): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 121:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs. Also "do not run `tools/agent_preflight.py`" there.
+  - Do not read the transcript of this run (W3c run 122): it holds the start of W3's status line.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
