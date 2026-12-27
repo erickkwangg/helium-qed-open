@@ -111,3 +111,21 @@ def test_q_single_readings_match_the_steps():
         r = c.qchain(show=False)
     for (ws, wt), (a, b) in r.items():
         assert -8.4e-5 < a < -7.7e-5 and abs(a / b - 1) < 0.03, (ws, wt)
+
+
+def test_g12_omega2_builds():
+    """Run 103's two omega 2 builds on G(12)'s nodes (after the first push): part B's d0/gap 0.999 to 1.0001 on every
+    node set; part Q's 0.88 to 0.96, with the rows above 1e4 its rms at least 50 times the window's (its top kind); and,
+    unlike omega 4's records (r2xa and r2xa extra4 within 0.002), part B's D differs between the two builds by
+    0.67 to 2.4 on the node sets."""
+    with mp.workdps(40):
+        r = c.g12(show=False)
+    a, b = c.G12_RECORDS
+    for which in c.G12_SETS:
+        for name in (a, b):
+            B, Q = r[(name, "B", which)], r[(name, "Q", which)]
+            assert 0.998 < B["EFGHI+D+d"]["d0"] / B["gap"] < 1.0001
+            assert 0.88 < Q["EFGHI+D+d"]["d0"] / Q["gap"] < 0.96
+            if which.endswith("above"):
+                assert Q["EFGHI+D+d"]["rms"] > 50 * r[(name, "Q", which[:-8])]["EFGHI+D+d"]["rms"]
+        assert abs(r[(a, "B", which)]["EFGHI+D+d"]["D"] - r[(b, "B", which)]["EFGHI+D+d"]["D"]) > 0.5

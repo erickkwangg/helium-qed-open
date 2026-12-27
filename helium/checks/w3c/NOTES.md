@@ -14007,8 +14007,8 @@ file but its test, so it is not in rule HE2P-E3's import closure. The build reus
 
 ## 121. Run 105: section 120's proposal 2 on 2³P's stored P_pwf records: rows above the window read the δψ part's constant to 1 to 7 %, but a part's own rows do not fix its D or tail, and the Q part's constant on the window is 2 to 7 times the δψ gap on the best stored basis while its top kind is in the rows by 10⁵ (blind; no integral over k for a value, no value of E_L1, no QED number)
 
-Code `he_2p_pwf_const.py` (new; output `he_2p_pwf_const_output.txt`), test `tests/test_w3c_2p_pwf_const.py` (8 tests, 3 to
-5 s, in the fast set). Blind (section 0). Stored records only, no build: the 14 dense ω 4 records of
+Code `he_2p_pwf_const.py` (new; output `he_2p_pwf_const_output.txt`), test `tests/test_w3c_2p_pwf_const.py` (9 tests, 3 to
+5 s, in the fast set; the ninth after the first push). Blind (section 0). Stored records only, no build: the 14 dense ω 4 records of
 `he_2p_pwf_gap_rows.json` that hold both parts (read by `he_2p_pwf_shift.he_records`; one Φ and one δψ; 16 nodes from 0
 to 10⁵, 7 of them in the window (300, 10⁴) and 4 above it). Every number is an estimate on finite bases; nothing is
 compared with the lead's or a published value. No existing code file changed; nothing imports the new file but its
@@ -14094,3 +14094,23 @@ test, so it is not in rule HE2P-E3's import closure.
   says so). Three test-draft errors (a loop that took the key "gap" for a (form, window) pair, a bound too tight on the window
   alone, r2xx's tail 0.51 off a 0.5 bound), all caught by the first run. The `shift` reader above.
 - Cost: the readers about 4 s in all; the tests 3 to 5 s; no build.
+- **After the first push: the same readings on G(12)'s nodes** (`g12`). Data: run 103's two ω 2 builds, `he 2 r2xa P2` at
+  extra 0 and 1, on Φ(2) with one δψ, at G(12)'s 8 window nodes and the 16 proxy nodes; node sets: G(12)'s 8 and all 15
+  in the window, each alone and with the proxy's 4 nodes above 10⁴; B₁ and C₁ on Φ(2) from `he_2p_xd.delta_sum(2)`
+  (⟨δ³(r₁) + δ³(r₂)⟩ = 2.520 03; Φ(4)'s 2.517 96 as stored).
+  - The gaps are much larger than ω 4's on r2xa: δψ's 0.074 and 0.047 (about 800 times), Q's 0.18 and 0.14 (about 70
+    times).
+  - Part B's d₀/gap is 0.9990 to 1.0000 on every node set, with or without the rows above.
+  - Part Q's is 0.888 to 0.954: at ω 2 almost all of Q's gap is on the window. With the rows above, its rms is 25 to 43
+    in y, against 0.11 to 0.45 on the window alone; its D is −527 to −1 115 and its tail 1 450 to 4 265. So its top kind
+    is in those rows at ω 2 too.
+  - Unlike ω 4's records (r2xa against r2xa extra4: D within 0.004, tail within 0.02), part B's D differs between the two
+    builds by 0.67 to 2.4 and its tail by 0.1 to 15, by node set. At ω 2 the extra step changes the δψ rows' shape as
+    well as their offset (section 119: its d₀/Δgap is 0.99994, so a shape change of about 6 × 10⁻⁵ of a step of 0.027).
+    So the first entry's "D and tail belong to δψ's rows" holds where the gaps are small (ω 4), not at ω 2.
+  - Predictions written before the readings (in `/tmp`, copied here): (f) B's D and tail the same on both builds: wrong
+    (above); D within 10 of ω 4's −325: wrong (−345.7 to −356.2, on another Φ and δψ). (g) B's d₀/gap 0.9 to 1.05 with
+    the rows above: right (0.99995 to 1.0000). (h) Q's d₀/gap 0.5 to 0.8: wrong (0.89 to 0.95); its D and tail moving
+    more with the node set than B's: right.
+  - Test: a ninth test in `tests/test_w3c_2p_pwf_const.py` (now 9 tests, 5 s). Its first draft had two bounds too tight
+    (0.999 for a reading of 0.99898, a D difference above 1 for one of 0.67); its first runs caught both.

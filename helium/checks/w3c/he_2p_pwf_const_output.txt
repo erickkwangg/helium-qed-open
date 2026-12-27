@@ -114,3 +114,28 @@ steps: d0/Delta gap and the step's total per Delta gap (below 1e4 plus the fitte
   4 r2xq -> 4 r2xq extra1 B (Delta gap -3.67e-5): EFGHI (300, 10000) 1.463e+5; +d (300, 10000): d0/dg 0.9999 total/dg -193.5; +d (300, 30000): d0/dg 1.0 total/dg -198.3; +d (300, 100000): d0/dg 1.0 total/dg -208.3; +d (100, 100000): d0/dg 1.0 total/dg -204.1
   4 r2xq -> 4 r2xq extra1 Q (Delta gap -8.11e-5): EFGHI (300, 10000) 59347.0; +d (300, 10000): d0/dg 0.405 total/dg 14.88; +d (300, 30000): d0/dg 0.4054 total/dg -70.94; +d (300, 100000): d0/dg 0.4063 total/dg -432.6; +d (100, 100000): d0/dg 0.4062 total/dg -298.6
 qchain: part Q along r2xa's extra series, d0(extra4) - d0(r2xa) by single records against the sum of the steps' d0: single (100, 100000) -8.263e-5, steps (100, 100000) -8.057e-5; single (300, 100000) -8.331e-5, steps (300, 100000) -8.098e-5; single (100, 10000) -7.772e-5, steps (300, 10000) -7.701e-5
+g12: run 103's omega 2 builds (Phi(2); C1 63.3353312, B1 44.7848422), EFGHI+D+d per node set: d0/gap, D, E-to-I tail beyond K, rms in y, rms ratio to EFGHI+D; d0/gap by EFGHI+D+B+C+d
+  he 2 r2xa P2         B    G(12)          n  8 gap 0.074169    d0/gap 0.99948 D -347.5089 T -18.493 rms 0.0056 (8.7e-5)
+  he 2 r2xa P2         B    G(12) + above  n 12 gap 0.074169    d0/gap 0.99995 D -353.8535 T 9.3703 rms 0.079 (4.7e-6); +B+C d0/gap 0.9994
+  he 2 r2xa P2         B    all            n 15 gap 0.074169    d0/gap 0.99939 D -346.3596 T -23.547 rms 0.0099 (7.7e-5); +B+C d0/gap 1.007
+  he 2 r2xa P2         B    all + above    n 19 gap 0.074169    d0/gap 0.99994 D -353.5059 T 7.4 rms 0.16 (8.4e-6); +B+C d0/gap 0.9993
+  he 2 r2xa P2         Q    G(12)          n  8 gap 0.18272     d0/gap 0.89009 D -615.6594 T 1822.6 rms 0.11 (0.00078)
+  he 2 r2xa P2         Q    G(12) + above  n 12 gap 0.18272     d0/gap 0.89847 D -1096.987 T 4183.7 rms 30.0 (0.00082); +B+C d0/gap 0.9244
+  he 2 r2xa P2         Q    all            n 15 gap 0.18272     d0/gap 0.888 D -549.1116 T 1531.2 rms 0.45 (0.0016); +B+C d0/gap 0.9045
+  he 2 r2xa P2         Q    all + above    n 19 gap 0.18272     d0/gap 0.89774 D -992.7534 T 3598.2 rms 43.0 (0.001); +B+C d0/gap 0.9184
+  he 2 r2xa P2         B+Q  G(12)          n  8 gap 0.25689     d0/gap 0.92167 D -963.1684 T 1804.2 rms 0.12 (0.00057)
+  he 2 r2xa P2         B+Q  G(12) + above  n 12 gap 0.25689     d0/gap 0.92777 D -1450.841 T 4193.1 rms 30.0 (0.00056); +B+C d0/gap 0.946
+  he 2 r2xa P2         B+Q  all            n 15 gap 0.25689     d0/gap 0.92016 D -895.4711 T 1507.7 rms 0.46 (0.0011); +B+C d0/gap 0.934
+  he 2 r2xa P2         B+Q  all + above    n 19 gap 0.25689     d0/gap 0.92725 D -1346.259 T 3605.6 rms 43.0 (0.0007); +B+C d0/gap 0.9418
+  he 2 r2xa extra1 P2  B    G(12)          n  8 gap 0.046715    d0/gap 0.99903 D -346.1588 T -21.6 rms 0.004 (9.9e-5)
+  he 2 r2xa extra1 P2  B    G(12) + above  n 12 gap 0.046715    d0/gap 1.0 D -356.2197 T 24.62 rms 0.17 (1.6e-5); +B+C d0/gap 0.9987
+  he 2 r2xa extra1 P2  B    all            n 15 gap 0.046715    d0/gap 0.99898 D -345.6927 T -23.661 rms 0.0057 (7.0e-5); +B+C d0/gap 1.008
+  he 2 r2xa extra1 P2  B    all + above    n 19 gap 0.046715    d0/gap 0.99997 D -355.1661 T 18.684 rms 0.4 (3.3e-5); +B+C d0/gap 0.9991
+  he 2 r2xa extra1 P2  Q    G(12)          n  8 gap 0.13854     d0/gap 0.941 D -584.2578 T 1701.6 rms 0.11 (0.00096)
+  he 2 r2xa extra1 P2  Q    G(12) + above  n 12 gap 0.13854     d0/gap 0.95434 D -1115.022 T 4264.5 rms 25.0 (0.00084); +B+C d0/gap 0.9689
+  he 2 r2xa extra1 P2  Q    all            n 15 gap 0.13854     d0/gap 0.93862 D -526.7219 T 1449.5 rms 0.4 (0.0018); +B+C d0/gap 0.9655
+  he 2 r2xa extra1 P2  Q    all + above    n 19 gap 0.13854     d0/gap 0.95343 D -1016.206 T 3709.1 rms 39.0 (0.0012); +B+C d0/gap 0.9682
+  he 2 r2xa extra1 P2  B+Q  G(12)          n  8 gap 0.18526     d0/gap 0.95563 D -930.4166 T 1680.0 rms 0.11 (0.00073)
+  he 2 r2xa extra1 P2  B+Q  G(12) + above  n 12 gap 0.18526     d0/gap 0.96586 D -1471.241 T 4289.1 rms 25.0 (0.00063); +B+C d0/gap 0.9764
+  he 2 r2xa extra1 P2  B+Q  all            n 15 gap 0.18526     d0/gap 0.95384 D -872.4146 T 1425.9 rms 0.4 (0.0013); +B+C d0/gap 0.9763
+  he 2 r2xa extra1 P2  B+Q  all + above    n 19 gap 0.18526     d0/gap 0.96517 D -1371.372 T 3727.8 rms 40.0 (0.00086); +B+C d0/gap 0.976

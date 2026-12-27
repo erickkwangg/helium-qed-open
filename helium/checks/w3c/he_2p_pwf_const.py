@@ -23,12 +23,14 @@ with B's and C's shares free. Run 103 (section 119) found that P_pwf's delta psi
           (below 1e4 plus the fitted tail) with EFGHI+d fitted on the window alone (run 103's "fitted") and on the
           window plus the rows above it, against EFGHI with A1 on Phi (run 103's "exact").
   qchain  along r2xa's extra series, the Q part's single-record d0 difference against the sum of its steps' d0.
+  g12     (after the first push) the same single readings on run 103's two omega 2 builds (Phi(2)), on G(12)'s 8 window
+          nodes and on all 15, each alone and with the 4 proxy nodes above 1e4.
 
 Data: he_2p_pwf_shift.he_records (the 14 dense omega 4 records of he_2p_pwf_gap_rows.json with B and Q, W3c runs 81 to
 90, at k = 0, 1, 10, 100, 200, 300, 500, 1e3, 2e3, 3e3, 5e3, 1e4, 2e4, 3e4, 5e4, 1e5). No build. Nothing imports this
 file but its test, so it is not in rule HE2P-E3's import closure; no existing file changes.
 
-Run:  python helium/checks/w3c/he_2p_pwf_const.py [single | shape | dfix | steps | qchain | all]
+Run:  python helium/checks/w3c/he_2p_pwf_const.py [single | shape | dfix | steps | qchain | g12 | all]
 """
 import os
 import sys
@@ -217,6 +219,87 @@ def qchain(part="Q", show=True):
     return out
 
 
+G12_RECORDS = ("he 2 r2xa P2", "he 2 r2xa extra1 P2")      # run 103's omega 2 builds (he_2p_pwf_shift `build`)
+G12_SETS = ("G(12)", "G(12) + above", "all", "all + above")
+
+
+def g12_records():
+    """Run 103's two omega 2 P_pwf builds on Phi(2) (one delta psi), rows at the 16 proxy nodes and G(12)'s 8 P2 nodes:
+    {name: {"a1", "lim", "Y": {part: {k string: k T}}}}, and (C1, B1) on Phi(2) from he_2p_xd.delta_sum(2)."""
+    import json
+    import he_2p_xd as xd
+    mp.mp.dps = 40
+    js = json.load(open(sh.ROWS))
+    out = {}
+    for name in G12_RECORDS:
+        r = js[name]
+        a1 = {p: mp.mpf(r["A1 direct"][p]) for p in ("B", "Q")}
+        lim = {p: mp.mpf(r["limit"][p]) for p in ("B", "Q")}
+        Y = {p: {e["k"]: mp.mpf(e["k"]) * mp.mpf(e[p]) for e in r["rows"]} for p in ("B", "Q")}
+        Y["B+Q"] = {k: Y["B"][k] + Y["Q"][k] for k in Y["B"]}
+        a1["B+Q"], lim["B+Q"] = a1["B"] + a1["Q"], lim["B"] + lim["Q"]
+        out[name] = {"a1": a1, "lim": lim, "Y": Y, "omega": r["omega"], "dpsi": r["dpsi"]}
+    d = xd.delta_sum(2)[0]
+    mp.mp.dps = 40
+    return out, (Z_ ** 3 * mp.pi * d, mp.sqrt(2) * Z_ ** 2 * mp.pi * d)
+
+
+Z_ = 2
+
+
+def g12_points(rec, part, c1, b1, which):
+    """(k, y) of one record's part on a node set: G(12)'s 8 window nodes, or all 15 window nodes (with the proxy's 7),
+    each alone or with the 4 proxy nodes above 1e4."""
+    bx, cx = SHARES[part]
+    proxy = set(sh.KS16)
+    pts = []
+    for ks, Yv in rec["Y"][part].items():
+        k = mp.mpf(ks)
+        in_window = 300 <= k <= 10000
+        above = k > 10000
+        g12 = ks not in proxy
+        keep = ((which == "G(12)" and g12 and in_window) or (which == "G(12) + above" and ((g12 and in_window) or above))
+                or (which == "all" and in_window) or (which == "all + above" and (in_window or above)))
+        if keep:
+            R = Yv - rec["a1"][part] - bx * b1 / mp.sqrt(k) - cx * c1 * mp.log(k) / k
+            pts.append((k, k ** mp.mpf("1.5") * R))
+    return sorted(pts)
+
+
+def g12(show=True):
+    """Per omega 2 record and part, on each node set: d0/gap, D, the E-to-I tail and rms by EFGHI+D+d (and d0/gap by
+    EFGHI+D+B+C+d where the nodes allow), and rms(EFGHI+D+d)/rms(EFGHI+D)."""
+    recs, (c1, b1) = g12_records()
+    mp.mp.dps = 40
+    out = {}
+    for name, rec in recs.items():
+        for part in ("B", "Q", "B+Q"):
+            gap = rec["lim"][part] - rec["a1"][part]
+            for which in G12_SETS:
+                pts = g12_points(rec, part, c1, b1, which)
+                res = {"n": len(pts), "gap": gap}
+                for fname in ("EFGHI+D", "EFGHI+D+d", "EFGHI+D+B+C+d"):
+                    f = SINGLE_FORMS[fname]
+                    if len(pts) <= len(f(mp.mpf(2), mp.sqrt(2), mp.log(2))):
+                        continue
+                    sol, rms = lsq(pts, f)
+                    res[fname] = {"d0": sol[-1] if fname.endswith("+d") else None, "D": sol[5], "T": tail_e_to_i(sol),
+                                  "rms": rms}
+                out[(name, part, which)] = res
+    if show:
+        print(f"g12: run 103's omega 2 builds (Phi(2); C1 {mp.nstr(c1, 9)}, B1 {mp.nstr(b1, 9)}), EFGHI+D+d per node set: "
+              "d0/gap, D, E-to-I tail beyond K, rms in y, rms ratio to EFGHI+D; d0/gap by EFGHI+D+B+C+d")
+        for (name, part, which), r in out.items():
+            a = r.get("EFGHI+D+d")
+            b = r.get("EFGHI+D+B+C+d")
+            ratio = a["rms"] / r["EFGHI+D"]["rms"] if a and r.get("EFGHI+D") else mp.nan
+            print(f"  {name:20s} {part:4s} {which:14s} n {r['n']:2d} gap {mp.nstr(r['gap'], 5):11s}"
+                  + (f" d0/gap {mp.nstr(a['d0'] / r['gap'], 5)} D {mp.nstr(a['D'], 7)} T {mp.nstr(a['T'], 5)} "
+                     f"rms {mp.nstr(a['rms'], 2)} ({mp.nstr(ratio, 2)})" if a else "")
+                  + (f"; +B+C d0/gap {mp.nstr(b['d0'] / r['gap'], 4)}" if b else ""))
+    return out
+
+
 def step(ra, rb, part):
     """One stored step's d0/Delta gap and its total per Delta gap with EFGHI (A1 on Phi) and EFGHI+d on each window."""
     dg = rb["lim"][part] - ra["lim"][part]
@@ -265,6 +348,8 @@ def main(argv):
         steps()
     if what in ("qchain", "all"):
         qchain()
+    if what in ("g12", "all"):
+        g12()
 
 
 if __name__ == "__main__":

@@ -6156,3 +6156,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 104:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 07:47 UTC — W3c Blind check of W3 (run 105, after the first push)
+- Did: Still run 105, still blind. My first entry used W3c's stored rows on a coarse 16-point k grid. Here I repeated the readings on the fit rule's own k grid, using run 103's two stored builds at the small size ω 2, after writing down what I expected.
+- Found:
+  - **The δψ part's constant is read as well on the rule's grid**: to 0.1 % of its known size, with or without the rows above the fit range.
+  - **The Q part's large-k basis error is in the rows above the fit range at ω 2 too.** The fits that use them are 50 to 400 times worse.
+  - **One claim of my first entry needs a limit.** At ω 4 the δψ part's 1/k coefficient D came out the same on all 14 bases. At ω 2 it differs by 0.7 to 2.4 between the two bases, because their basis errors are about 800 times larger. So "D belongs to the exact rows" holds only for well-converged bases. The proposal of the first entry stands: fit the sum with appendix A's D₁ fixed.
+  - My predictions: two right, three wrong (the ω 2 D values, and Q's share of its gap on the fit range: 0.89 to 0.95, not 0.5 to 0.8).
+  - Tests: `tests/test_w3c_2p_pwf_const.py` now has 9 tests (5 s) and passes. Its first draft had two bounds that were too tight; its first runs caught both. No code file outside `he_2p_pwf_const.py` changed.
+- Next: as in the first entry of run 105.
+- Status: in progress
