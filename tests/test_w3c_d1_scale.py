@@ -1,7 +1,7 @@
 """W3c run 123: section 138's scaled subtraction tested on section 43's 2³S rows (helium/checks/w3c/he_d1_scale.py) and
 on hydrogen-like 2s at Z = 2 against 1s/8 (hyd_2s_pl1.py); NOTES.md section 139. The rows are stored (section 43's
 he_el1_rows/d1_gap_half7.json and d1_gap_hep.json, and hyd_2s_pl1_rows.json), so every test reads them; one 2s row
-is recomputed. About 15 s in all. No value of E_L1, no comparison with the lead or a published value."""
+is recomputed; hyd_2s_pl1_high_rows.json holds 2s and 1s to 1e10. About 7 s in all. No value of E_L1, no comparison with the lead or a published value."""
 import os
 import sys
 
@@ -102,3 +102,13 @@ def test_scale_on_2s_rows(data):
         for tag in ("to 1e4", "to 1e5"):
             mu7, pred = cmp_[(form, tag)][2], cmp_[(form, tag)][4]
             assert abs(mu7 - pred) < 0.12 * pred, (form, tag)
+
+
+def test_2s_direct_d1_and_bias():
+    """2s's own D1 by a fit of its rows to 1e10 (the same fit gives 1s's exact D1 to 5e-5): -2.18375; with it, the 2s
+    bias on the main form is -0.014 on (100, 3000) and +0.04 to +0.08 on the other windows to 1e5, not He+'s/8."""
+    out = H.direct(show=False, write=False)
+    assert abs(out["D1"] - mp.mpf("-2.183755")) < mp.mpf("2e-6") and out["u"] < mp.mpf("1e-4")
+    b = out["bias"]
+    assert -0.02 < b[(MAIN, ("100", "3000"))] < -0.01
+    assert all(0.04 < b[(MAIN, w)] < 0.08 for w in S.W5 if w != ("100", "3000"))

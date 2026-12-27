@@ -26,7 +26,10 @@ Rows: hyd_2p_pl1_tail.Rows on L240 (main; 2p's) and L200 (check), FLINT balls at
 digits) against section 43's He+ bias (he_el1p_formula.part_bias(None), hyd_el1's L96 rows).
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/hyd_2s_pl1.py rows [WORKERS]   (the 2s rows, stored)
-      python helium/checks/w3c/hyd_2s_pl1.py fit      (output hyd_2s_pl1_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/hyd_2s_pl1.py high [WORKERS]   (2s and 1s on L240 at 16 k from 1e4 to
+          1e10 for 2s's own D1, hyd_2s_pl1_high_rows.json)
+      python helium/checks/w3c/hyd_2s_pl1.py fit      (output hyd_2s_pl1_output.txt; with the high rows, `direct`'s
+          lines at its end: D1(2s) by a fit to 1e10, calibrated on 1s, and 2s's bias window by window)
 Every number this file prints is an estimate in the sense of PREREGISTRATION.md section 2 (finite one-electron bases,
 least-squares fits), except the exact constants.
 """
@@ -254,11 +257,109 @@ def fit(path=ROWS, show=True, write=True):
     return out
 
 
+# --- the direct D1 of 2s: rows to 1e10 ----------------------------------------------------------------------------------
+
+HIGH_KS = ("10000", "20000", "50000", "100000", "200000", "500000", "1000000", "2000000", "5000000", "10000000",
+           "30000000", "100000000", "300000000", "1000000000", "3000000000", "10000000000")
+HIGH = os.path.join(HERE, "hyd_2s_pl1_high_rows.json")
+D1_FORM = [lambda k: 1, lambda k: 1 / mp.sqrt(k), lambda k: mp.log(k) / mp.sqrt(k), lambda k: 1 / k,
+           lambda k: mp.log(k) / k, lambda k: 1 / k ** mp.mpf(1.5), lambda k: mp.log(k) / k ** mp.mpf(1.5)]
+D1_FORM_NAME = "D + (E + F ln k)/sqrt(k) + (G + H ln k)/k + (I + J ln k)/k^1.5"
+
+
+def high_build(workers=2, path=HIGH):
+    """k P_L1 of 2s and 1s at Z = 2 on L240 at HIGH_KS (1e4 to 1e10), stored like rows_build's."""
+    import multiprocessing as mpc
+    global _JOB
+    st = json.load(open(path)) if os.path.exists(path) else {
+        "what": "k P_L1(k) of hydrogen-like 2s and 1s at Z = 2 on L240 at 16 k from 1e4 to 1e10, hyd_2p_pl1_tail.Rows "
+                "(FLINT arb at 400 bits): [midpoint, ball radius] (W3c run 123, hyd_2s_pl1.py)", "rows": {}, "seconds": {}}
+    for name in ("2s", "1s"):
+        key = f"{name} Z{Z_TEST} L240"
+        if key in st["rows"]:
+            continue
+        t0 = time.time()
+        _JOB = (Rows2s if name == "2s" else t.Rows)(name, Z_TEST, t.LADDERS["L240"])
+        with mpc.get_context("fork").Pool(workers) as pool:
+            vals = pool.map(_kp_job, HIGH_KS, chunksize=1)
+        st["rows"][key] = {k: [a, rad] for k, a, rad in vals}
+        st["seconds"][key] = round(time.time() - t0, 1)
+        print(f"{key}: {time.time() - t0:.0f} s; max radius {max(rad for _, _, rad in vals):.1e}", flush=True)
+        with open(path, "w") as fh:
+            json.dump(st, fh, indent=0)
+    return st
+
+
+def direct_d1(path=HIGH, lo="10000", hi="10000000000"):
+    """D of D1_FORM fitted to W on (lo, hi) for 1s (exact D1 known: the fit's own error) and 2s: {name: (D, rms)}."""
+    import he_d1_gap as dg
+    d = json.load(open(path))["rows"]
+    out = {}
+    with mp.workdps(40):
+        for name, c in (("1s", {n: mp.mpf(v) for n, v in fm.one_constants("1s", Z_TEST).items()}),
+                        ("2s", consts_2s_mp())):
+            ks = [k for k in HIGH_KS if mp.mpf(lo) <= mp.mpf(k) <= mp.mpf(hi)]
+            F = {k: mp.mpf(d[f"{name} Z{Z_TEST} L240"][k][0]) for k in ks}
+            W = fm.w_of(F, c, ks)
+            coef, rms = dg.lsq([mp.mpf(k) for k in ks], [W[k] for k in ks], D1_FORM)
+            out[name] = (coef[0], rms)
+    return out
+
+
+def direct(show=True, write=True):
+    """The 2s fit bias on section 43's forms and windows with D1(2s) from direct_d1, against He+'s/8."""
+    mp.mp.dps = 30
+    lines = []
+
+    def p(s=""):
+        if show:
+            print(s, flush=True)
+        lines.append(s)
+
+    c1 = fm.one_constants("1s", Z_TEST)
+    res = {win: direct_d1(lo=win[0], hi=win[1]) for win in (("10000", "10000000000"), ("100000", "10000000000"),
+                                                          ("10000", "1000000000"))}
+    p(f"\ndirect D1 of 2s (rows of 1s and 2s at Z = 2 on L240 at 16 k from 1e4 to 1e10; {D1_FORM_NAME}):")
+    for win, v in res.items():
+        p(f"  window ({win[0]}, {win[1]}): 1s D_fit - exact D1 = {mp.nstr(v['1s'][0] - c1['D1'], 3)} (rms "
+          f"{mp.nstr(v['1s'][1], 2)});  2s D_fit = {mp.nstr(v['2s'][0], 8)} (rms {mp.nstr(v['2s'][1], 2)})")
+    d1 = res[("10000", "10000000000")]["2s"][0]
+    spread = max(abs(v["2s"][0] - d1) for v in res.values())
+    err1 = max(abs(v["1s"][0] - c1["D1"]) for v in res.values())
+    p(f"  so D1(2s) = {mp.nstr(d1, 7)} +- {mp.nstr(max(spread, err1), 2)} (the larger of the windows' spread and 1s's "
+      f"error; an estimate)")
+    c = consts_2s_mp()
+    W = fm.w_of(rows_2s("L240"), c)
+    g = fm.fits(W, d1)
+    b1 = fm.part_bias(None)
+    out = {"D1": d1, "u": max(spread, err1), "bias": {}}
+    p("  the 2s bias D_fit - D1(2s) on section 43's two forms with G/k, against He+'s bias / 8 (density scaling)")
+    for form in (S_MAIN, S_SHORT):
+        for w in fm.WINDOWS:
+            if (form, w) not in g:
+                continue
+            out["bias"][(form, w)] = g[(form, w)][0]
+            p(f"    {form:38s} ({w[0]:>4s}, {w[1]:>7s}): 2s bias {mp.nstr(g[(form, w)][0], 4):>10s}   He+ bias / 8 "
+              f"{mp.nstr(b1[(form, w)] / 8, 4):>10s}   ratio {mp.nstr(g[(form, w)][0] / (b1[(form, w)] / 8), 3)}")
+    if write:
+        with open(OUTPUT, "a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+    return out
+
+
+S_MAIN = "D + a k + (E + F ln k)/sqrt(k) + G/k"
+S_SHORT = "D + (E + F ln k)/sqrt(k) + G/k"
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "rows":
         rows_build(int(sys.argv[2]) if len(sys.argv) > 2 else 2)
     elif sys.argv[1] == "fit":
         fit()
+        if os.path.exists(HIGH):
+            direct()
+    elif sys.argv[1] == "high":
+        high_build(int(sys.argv[2]) if len(sys.argv) > 2 else 2)
     elif sys.argv[1] == "derive":
         f, E, E4, N, h, res, ov, a = dphi_2s(Z_TEST)
         print(E4, N, h, res, ov, a, exact_constants_2s(Z_TEST))

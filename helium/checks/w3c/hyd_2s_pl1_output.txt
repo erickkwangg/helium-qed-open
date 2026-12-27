@@ -55,3 +55,26 @@ hyd_2s_pl1 (W3c run 123): hydrogen-like 2s at Z = 2 against 1s/8 (section 138's 
   B1 and C1 tested on the rows: the offset form plus free b sqrt(k) and c ln k (errors in B1 and C1) on all 15 k (100 to 1e6), for 2s and for He+ (whose B1 and C1 are exact; its b and c are the fit's own bias)
     2s       : b =  -0.000112 (-2.0e-5 of B1), c =    0.00831 (0.001 of C1), rms 0.0005
     He+ (1s) : b =   -0.00362 (-8.0e-5 of B1), c =      0.917 (0.014 of C1), rms 0.0076
+
+direct D1 of 2s (rows of 1s and 2s at Z = 2 on L240 at 16 k from 1e4 to 1e10; D + (E + F ln k)/sqrt(k) + (G + H ln k)/k + (I + J ln k)/k^1.5):
+  window (10000, 10000000000): 1s D_fit - exact D1 = 2.52e-5 (rms 4.6e-6);  2s D_fit = -2.1837548 (rms 5.8e-7)
+  window (100000, 10000000000): 1s D_fit - exact D1 = 4.43e-6 (rms 3.4e-7);  2s D_fit = -2.1837573 (rms 4.3e-8)
+  window (10000, 1000000000): 1s D_fit - exact D1 = 4.52e-5 (rms 3.4e-6);  2s D_fit = -2.1837523 (rms 4.2e-7)
+  so D1(2s) = -2.183755 +- 4.5e-5 (the larger of the windows' spread and 1s's error; an estimate)
+  the 2s bias D_fit - D1(2s) on section 43's two forms with G/k, against He+'s bias / 8 (density scaling)
+    D + a k + (E + F ln k)/sqrt(k) + G/k   ( 100,    3000): 2s bias   -0.01448   He+ bias / 8    -0.3151   ratio 0.046
+    D + a k + (E + F ln k)/sqrt(k) + G/k   ( 100,   10000): 2s bias     0.0407   He+ bias / 8    -0.1765   ratio -0.231
+    D + a k + (E + F ln k)/sqrt(k) + G/k   ( 300,   10000): 2s bias    0.07983   He+ bias / 8   -0.06603   ratio -1.21
+    D + a k + (E + F ln k)/sqrt(k) + G/k   ( 300,   30000): 2s bias    0.07141   He+ bias / 8   -0.02832   ratio -2.52
+    D + a k + (E + F ln k)/sqrt(k) + G/k   (1000,  100000): 2s bias    0.04343   He+ bias / 8   0.007705   ratio 5.64
+    D + a k + (E + F ln k)/sqrt(k) + G/k   ( 100,  100000): 2s bias    0.05591   He+ bias / 8   -0.05221   ratio -1.07
+    D + a k + (E + F ln k)/sqrt(k) + G/k   (1000, 1000000): 2s bias    0.02442   He+ bias / 8   0.007129   ratio 3.43
+    D + a k + (E + F ln k)/sqrt(k) + G/k   (3000, 1000000): 2s bias    0.01601   He+ bias / 8   0.006595   ratio 2.43
+    D + (E + F ln k)/sqrt(k) + G/k         ( 100,    3000): 2s bias    0.04363   He+ bias / 8    -0.1387   ratio -0.314
+    D + (E + F ln k)/sqrt(k) + G/k         ( 100,   10000): 2s bias    0.05406   He+ bias / 8   -0.07142   ratio -0.757
+    D + (E + F ln k)/sqrt(k) + G/k         ( 300,   10000): 2s bias    0.06137   He+ bias / 8   -0.01803   ratio -3.4
+    D + (E + F ln k)/sqrt(k) + G/k         ( 300,   30000): 2s bias    0.05025   He+ bias / 8  -0.005777   ratio -8.7
+    D + (E + F ln k)/sqrt(k) + G/k         (1000,  100000): 2s bias     0.0262   He+ bias / 8   0.007143   ratio 3.67
+    D + (E + F ln k)/sqrt(k) + G/k         ( 100,  100000): 2s bias     0.0439   He+ bias / 8   -0.02331   ratio -1.88
+    D + (E + F ln k)/sqrt(k) + G/k         (1000, 1000000): 2s bias     0.0145   He+ bias / 8   0.005025   ratio 2.89
+    D + (E + F ln k)/sqrt(k) + G/k         (3000, 1000000): 2s bias   0.009022   He+ bias / 8   0.004103   ratio 2.2
