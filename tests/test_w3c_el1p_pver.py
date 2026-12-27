@@ -1,5 +1,5 @@
-"""W3c run 114: P_ver's pole-free channels with Phi's omega decoupled from the channel basis's (he_el1p_pver.py;
-helium/checks/w3c/NOTES.md section 130). Blind to the lead. Small bases only, about 20 s; no value of E_L1."""
+"""W3c runs 114 and 115: P_ver's pole-free channels with Phi's omega decoupled from the channel basis's (he_el1p_pver.py;
+helium/checks/w3c/NOTES.md sections 130 and 131). Blind to the lead. Small bases only, about 20 s; no value of E_L1."""
 import json
 import os
 import sys
@@ -17,16 +17,16 @@ TINY = 10
 
 
 class Tiny:
-    """Within the block he_2p_channels.chan_for returns {"Pe": basis} (the coupled path on a chosen basis)."""
+    """Within the block he_2p_channels.chan_for returns {L: basis} (the coupled path on a chosen basis)."""
 
-    def __init__(self, basis):
-        self.basis = basis
+    def __init__(self, basis, L="Pe"):
+        self.basis, self.L = basis, L
 
     def __enter__(self):
         import he_2p_channels as C
         self.orig = C.chan_for
-        basis = self.basis
-        C.chan_for = lambda *a, **k: {"Pe": list(basis)}
+        basis, L = self.basis, self.L
+        C.chan_for = lambda *a, **k: {L: list(basis)}
         return self
 
     def __exit__(self, *exc):
@@ -51,6 +51,19 @@ def test_coupled_case_equals_rows_one(tiny):
         ref = vpe.rows_one(2, "r2xa", 1, "Pe", KS)
     for f in ("E", "<H_B>", "<P^2>", "c_L", "a_L", "sizes", "rows"):
         assert mine[f] == ref[f], f
+
+
+def test_coupled_case_equals_rows_one_de():
+    """Run 115: the same for the 3De channel (attach's de_sources branch) on a 10-function r2x basis."""
+    import he_2p_ver_pe as vpe
+    basis = P.basis_of("De", 2, "r2x", "base")[:TINY]
+    ch = P.channel("De", 2, "r2x", "base", workers=1, basis=basis)
+    mine = P.rows(ch, P.phi(2), KS)
+    with Tiny(basis, "De"):
+        ref = vpe.rows_one(2, "r2x", 1, "De", KS)
+    for f in ("E", "<H_B>", "<P^2>", "c_L", "a_L", "sizes", "rows"):
+        assert mine[f] == ref[f], f
+    assert mine["sizes"] == {"De": TINY} and mine["rows"][0]["k"] == "0"
 
 
 def test_decoupled_phi_is_phis(tiny):
@@ -84,8 +97,9 @@ def test_step_of_a_record_with_itself_is_zero():
 
 @pytest.mark.parametrize("which", P.CHECKS)
 def test_stored_coupled_record_reproduced(which):
-    """If this run's records exist: Phi(2) on the omega 2 r2xa plain basis and Phi(4) on the omega 4 three-set basis
-    equal run 99's stored records in all 52 rows and every field."""
+    """If this file's records exist: Phi(2) on the omega 2 r2xa plain 3Pe basis and Phi(4) on the omega 4 three-set one
+    (run 114), and Phi(2) on the two omega 2 r2x 3De bases of DE_BASES (run 115), equal run 99's and 100's stored
+    records in all 52 rows and every field."""
     if not os.path.exists(P.OUT) or P.key_of(*which[0]) not in json.load(open(P.OUT)):
         pytest.skip("no record yet")
     n, bad, fields = P.check(which=which)

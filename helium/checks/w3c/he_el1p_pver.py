@@ -31,6 +31,12 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_pver.py build L OMEGA_C
       python helium/checks/w3c/he_el1p_pver.py check     (the coupled omega 2 and 4 cases against stored records)
       python helium/checks/w3c/he_el1p_pver.py steps     (output he_el1p_pver_steps_output.txt)
       python helium/checks/w3c/he_el1p_pver.py costs     (the node solves' cost per node; output he_el1p_pver_costs_output.txt)
+      python helium/checks/w3c/he_el1p_pver.py de        (run 115: 3De on three bases of r2x, DE_BASES and DE_PAIRS;
+                                                          output he_el1p_pver_de_output.txt; NOTES.md section 131)
+
+Run 115 added 3De (DE_BASES: the bases of run 99's and 100's stored coupled 3De records at omega 2, whose Phi(2) cases
+`check` now also compares, and the one-set kind at omega_ch 3), the reader `de`, and a channel filter in `costs` (run
+114's output is its 3Pe records').
 """
 import json
 import os
@@ -221,9 +227,20 @@ def build(L, omega_ch, ladder, variant, workers, omegas_phi, ks=None, path=OUT):
     return out
 
 
+# Run 115: P_ver's 3De rows on r2x: the two omega_ch 2 bases of run 99's and 100's stored coupled 3De records
+# (he_2p_ver_pe_tail's build_de: the set (5, 3/5) alone, 365 functions; all four sets of the draft's 3De basis, 425),
+# and the one-set kind at omega_ch 3 (731), which has no stored record
+DE_BASES = (("De", 2, "r2x", "set:5,3/5@2"),
+            ("De", 2, "r2x", "set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2"),
+            ("De", 3, "r2x", "set:5,3/5@3"))
+# the pairs the reader compares: (a, b, what the step a -> b is)
+DE_PAIRS = ((0, 1, "the set step one set -> four sets at omega_ch 2"),
+            (0, 2, "the channel step omega_ch 2 -> 3 of the one-set kind"))
+
 # the coupled cases (omega_Phi = omega_ch) of this file's records against run 99's stored records (rows_one's)
 CHECKS = ((("Pe", 2, 2, "r2xa", "base"), "Pe 2 r2xa base G12"),
-          (("Pe", 4, 4, "r2xa", "set:5,3/5@4+set:5,2@4+set:5/4,2@4"), "Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12"))
+          (("Pe", 4, 4, "r2xa", "set:5,3/5@4+set:5,2@4+set:5/4,2@4"), "Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12")) \
+    + tuple(((L, och, och, lad, var), f"{L} {och} {lad} {var} G12") for L, och, lad, var in DE_BASES[:2])
 
 
 def check(path=OUT, stored=STORED, which=CHECKS[0]):
@@ -378,13 +395,16 @@ def print_steps(path=OUT, stored=STORED, kinds=WANTED_KINDS):
 DRAFT_SIZES = {"S": (842, 1099), "Pe": (546, 770), "De": (1550, 2174)}
 
 
-def costs(path=OUT):
-    """Per record of this file: functions n, the 52 nodes' solves (seconds rows - seconds attach) per node, with the
-    least-squares exponent of time per node against n, and that law's time for the draft's P_ver sizes (estimates; one
-    process, the solves in sequence as he_2p_ver_pe.rows_one does them)."""
+def costs(path=OUT, chans=("Pe",)):
+    """Per record of this file in the channels chans: functions n, the 52 nodes' solves (seconds rows - seconds attach)
+    per node, with the least-squares exponent of time per node against n, and that law's time for the draft's P_ver
+    sizes (estimates; one process, the solves in sequence as he_2p_ver_pe.rows_one does them). Run 114's output
+    (he_el1p_pver_costs_output.txt) is the 3Pe records' (chans=("Pe",)); run 115's 3De records are read by print_de."""
     mp.mp.dps = 30
     pts = []
     for key, r in sorted(records(path, stored=None).items()):
+        if r["chan"] not in chans:
+            continue
         n = r["sizes"][r["chan"]]
         per = (r["seconds rows"] - r["seconds attach"]) / len(r["rows"])
         pts.append((n, per, key))
@@ -415,6 +435,97 @@ def print_costs(path=OUT):
                                           f"{52 * tmax * (n / nmax) ** 3 / 3600:.3g} h for 52 nodes" for n in ns))
 
 
+def de_records(path=OUT, bases=DE_BASES):
+    """Run 115's 3De records, per basis of bases: {omega_Phi: record}."""
+    allr = json.load(open(path))
+    return [{r["omega_phi"]: r for r in allr.values()
+             if r["chan"] == L and r["omega_ch"] == och and r["ladder"] == lad and r["variant"] == var}
+            for L, och, lad, var in bases]
+
+
+def de_pair(ra, rb):
+    """Two bases' records {omega_Phi: record} (a the smaller): on the Phi's common to both, the Phi steps (Lin) on each
+    and their separability (Lin on b minus Lin on a, an I1 value), and the step a -> b at each Phi (Lin, an I1 value
+    apart from its Delta c_De, which enters as gap x K; run 99's step table beside it)."""
+    mp.mp.dps = 40
+    oms = sorted(set(ra) & set(rb))
+    phi_steps = [[(p, q, lin({k: _Y(rs[q])[k] - _Y(rs[p])[k] for k in _Y(rs[p])}),
+                   mp.mpf(rs[q]["c_L"]["De"]) - mp.mpf(rs[p]["c_L"]["De"])) for p, q in zip(oms[:-1], oms[1:])]
+                 for rs in (ra, rb)]
+    sep = separability({om: ra[om] for om in oms}, {om: rb[om] for om in oms})
+    fixed = []
+    for om in oms:
+        ya, yb = _Y(ra[om]), _Y(rb[om])
+        s = step(ra[om], rb[om])
+        fixed.append((om, lin({k: yb[k] - ya[k] for k in ya}), s["dc"], s))
+    return {"oms": oms, "phi_steps": phi_steps, "sep": sep, "fixed": fixed}
+
+
+def print_de(path=OUT, bases=DE_BASES, pairs=DE_PAIRS):
+    mp.mp.dps = 40
+    recs = de_records(path, bases)
+    oms = sorted(set().union(*[set(r) for r in recs]))
+    ex = exact_c(oms, "De")
+    print("W3c run 115: P_ver's 3De rows with Phi(2) to Phi(7) on three bases of r2x, with Phi's omega decoupled from the "
+          "channel basis's (he_el1p_pver_rows.json; NOTES.md section 131). Lin: the draft estimator (he_el1p.estimate, "
+          "G(12), EFGHI+d on (300, 1e4), K = 1e4) on a step of Y = k [p_De - c_De] with every constant 0. Estimates.")
+    pts, slope, pre, _ = costs(path)
+    for (L, och, lad, var), rs in zip(bases, recs):
+        if not rs:
+            print(f" {L} at omega_ch {och} on {lad} {var}: no record")
+            continue
+        n = rs[min(rs)]["sizes"][L]
+        print(f" {L} at omega_ch {och} on {lad} {var} ({n} functions):")
+        gaps = {}
+        for om in sorted(rs):
+            r = rs[om]
+            gaps[om] = ex[om] - mp.mpf(r["c_L"][L])
+            per = (r["seconds rows"] - r["seconds attach"]) / len(r["rows"])
+            print(f"   Phi({om}): c_De {r['c_L'][L]}, c_De(Phi) {mp.nstr(ex[om], 20)}, gap {mp.nstr(gaps[om], 5)}, a_De "
+                  f"{mp.nstr(mp.mpf(r['a_L'][L]), 6)}; Phi {r['seconds phi']} s, sources {r['seconds attach']} s, solves "
+                  f"{per:.3f} s per node")
+        g = list(gaps.values())
+        print(f"   gap across Phi: max/min {mp.nstr(max(g) / min(g), 4)}; build {rs[min(rs)]['seconds channel']} s; "
+              f"run 114's 3Pe solve law {mp.nstr(pre * mp.mpf(n) ** slope, 3)} s per node")
+    pe = {r["omega_phi"]: r for r in json.load(open(path)).values()
+          if r["chan"] == "Pe" and r["omega_ch"] == 2 and r["ladder"] == "r2xa"
+          and r["variant"] == "set:5,3/5@2+set:5,2@2+set:5/4,2@2"}
+    for ia, ib, what in pairs:
+        ra, rb = recs[ia], recs[ib]
+        if len(set(ra) & set(rb)) < 2:
+            print(f" {what}: fewer than two common Phi")
+            continue
+        d = de_pair(ra, rb)
+        na, nb = ra[min(ra)]["sizes"]["De"], rb[min(rb)]["sizes"]["De"]
+        print(f" {what} ({na} -> {nb} functions):")
+        print("  Phi steps (Lin; not an I1 value alone, the constants' change is not subtracted) on a and b; b - a is an "
+              "I1 value (separability):")
+        for (p, q, la, dca), (_, _, lb, dcb), s in zip(d["phi_steps"][0], d["phi_steps"][1], d["sep"]):
+            print(f"   Phi {p} -> {q}: Lin {mp.nstr(la, 6)} vs {mp.nstr(lb, 6)}, b - a {mp.nstr(s['lin b - a'], 6)} "
+                  f"({mp.nstr(100 * abs(s['lin b - a'] / lb), 3)} % of b); Delta c_De {mp.nstr(dca, 5)} vs "
+                  f"{mp.nstr(dcb, 5)}")
+        lb = [x[2] for x in d["phi_steps"][1]]
+        if len(lb) > 1:
+            print("   ratio of successive Phi steps on b: "
+                  + ", ".join(f"{mp.nstr(lb[i] / lb[i + 1], 4)}" for i in range(len(lb) - 1)))
+        if set(d["oms"]) <= set(pe):
+            out = []
+            for (p, q, l_de, _) in d["phi_steps"][1]:
+                l_pe = lin({k: _Y(pe[q])[k] - _Y(pe[p])[k] for k in _Y(pe[p])})
+                out.append(f"{p} -> {q}: {mp.nstr(l_de / l_pe, 4)}")
+            print("   b's Phi steps over 3Pe's on run 114's omega_ch 2 three-set r2xa basis (Lin): " + "; ".join(out))
+        print("  the step a -> b at fixed Phi (Lin, an I1 value apart from Delta c_De; run 99's step table beside it: "
+              "G(12) below 1e4, EFGHI on (300, 1e4)):")
+        for om, l, dc, s in d["fixed"]:
+            print(f"   Phi({om}): Lin {mp.nstr(l, 6)}, Delta c_De {mp.nstr(dc, 5)}, Lin/Delta c {mp.nstr(l / dc, 4)}; "
+                  f"below {mp.nstr(s['below'], 6)}, EFGHI total {mp.nstr(s['total'], 6)}")
+        ls = [x[1] for x in d["fixed"] if x[0] >= 3]
+        if len(ls) > 1:
+            print(f"   from Phi(3) on: Lin {mp.nstr(min(ls), 6)} to {mp.nstr(max(ls), 6)} (max/min "
+                  f"{mp.nstr(max(ls) / min(ls), 4)})")
+    return recs
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "build" and len(a) >= 7:
@@ -430,5 +541,7 @@ if __name__ == "__main__":
         print_steps()
     elif a == ["costs"]:
         print_costs()
+    elif a == ["de"]:
+        print_de()
     else:
         raise SystemExit(__doc__)

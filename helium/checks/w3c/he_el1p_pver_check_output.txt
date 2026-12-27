@@ -1,0 +1,5 @@
+W3c run 115: he_el1p_pver.py check, the coupled cases (omega_Phi = omega_ch) of he_el1p_pver_rows.json against the stored records of he_2p_ver_pe_tail_rows.json (run 99's and 100's, made by he_2p_ver_pe.rows_one; NOTES.md sections 130 and 131)
+coupled record 'Pe 2 2 r2xa base' against he_2p_ver_pe_tail's 'Pe 2 r2xa base G12': 52 rows, 0 differ; fields differing: none
+coupled record 'Pe 4 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4' against he_2p_ver_pe_tail's 'Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12': 52 rows, 0 differ; fields differing: none
+coupled record 'De 2 2 r2x set:5,3/5@2' against he_2p_ver_pe_tail's 'De 2 r2x set:5,3/5@2 G12': 52 rows, 0 differ; fields differing: none
+coupled record 'De 2 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2' against he_2p_ver_pe_tail's 'De 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2 G12': 52 rows, 0 differ; fields differing: none

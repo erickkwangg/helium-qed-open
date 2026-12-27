@@ -78,3 +78,53 @@ first omega 5: N 112  <H_B> -1.967329159519971  (Breit part 0.03507906979400020)
 first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 10 s)
   Pe 7 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4: c_Pe 0.70142074545367348340, a_Pe -3.0292672599376227889e-8; Phi 18 s, sources 24 s, rows 112 s
   (time: 19:11.06 wall, largest resident set 1527836 kB)
+
+W3c run 115: he_el1p_pver.py builds of the 3De channel (NOTES.md section 131), printouts as run, each followed by /usr/bin/time's wall time and largest resident set (of one process). Jobs 1 and 2 side by side from 16:41 UTC with two workers each, job 3 from 16:49 UTC with three, on the runner's 4 logical CPUs, with the fast tests beside them (niced) from 16:51 UTC. Estimates.
+
+== run 115 job 1
+W3c run 114, he_el1p_pver.py build De 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2 2 2 3 4 5 6 7: P_ver's De channel with Phi's omega decoupled (NOTES.md section 130; estimates)
+  channel De omega_ch 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: 425 functions, built in 471 s
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 2 s)
+  De 2 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: c_De 1.1461603304414560277, a_De -2.0141366980386791014e-5; Phi 2 s, sources 7 s, rows 91 s
+first omega 3: N 40  <H_B> -1.966858234667537  (Breit part 0.03503331717983984)  <H_B> - Breit -2.001891551847377  <H4> - Breit -1.999395086633078  difference -0.002496  (<p1^4 + p2^4> 79.2486097666, <delta(r1)> 1.25838738596; 2 s)
+  De 3 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: c_De 1.1454248006949326728, a_De -1.9056856511930764740e-5; Phi 4 s, sources 19 s, rows 111 s
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 3 s)
+  De 4 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: c_De 1.1452933829058941415, a_De -2.0253718852035537595e-5; Phi 6 s, sources 28 s, rows 119 s
+first omega 5: N 112  <H_B> -1.967329159519971  (Breit part 0.03507906979400020)  <H_B> - Breit -2.002408229313972  <H4> - Breit -2.002202077024379  difference -0.0002062  (<p1^4 + p2^4> 79.2929600666, <delta(r1)> 1.25882296075; 5 s)
+  De 5 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: c_De 1.1452637660967321029, a_De -1.8631701057519552211e-5; Phi 10 s, sources 43 s, rows 139 s
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 11 s)
+  De 6 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: c_De 1.1452555423082255485, a_De -1.9406938589640662111e-5; Phi 21 s, sources 48 s, rows 134 s
+first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 16 s)
+  De 7 2 r2x set:5,3/5@2+set:5,2@2+set:5/4,2@2+set:5/2,2@2: c_De 1.1452544167178524347, a_De -1.9154324429293990416e-5; Phi 30 s, sources 63 s, rows 151 s
+  (time: 21:31.10 wall, largest resident set 941732 kB)
+
+== run 115 job 2
+W3c run 114, he_el1p_pver.py build De 2 r2x set:5,3/5@2 2 2 3 4 5 6 7: P_ver's De channel with Phi's omega decoupled (NOTES.md section 130; estimates)
+  channel De omega_ch 2 r2x set:5,3/5@2: 365 functions, built in 375 s
+first omega 2: N 20  <H_B> -1.969856258337317  (Breit part 0.03479223745993731)  <H_B> - Breit -2.004648495797254  <H4> - Breit -2.008870244062509  difference 0.004222  (<p1^4 + p2^4> 79.4062931448, <delta(r1)> 1.26001637895; 3 s)
+  De 2 2 r2x set:5,3/5@2: c_De 1.1461384415027126962, a_De 5.0285496094911656506e-5; Phi 3 s, sources 9 s, rows 48 s
+first omega 3: N 40  <H_B> -1.966858234667537  (Breit part 0.03503331717983984)  <H_B> - Breit -2.001891551847377  <H4> - Breit -1.999395086633078  difference -0.002496  (<p1^4 + p2^4> 79.2486097666, <delta(r1)> 1.25838738596; 1 s)
+  De 3 2 r2x set:5,3/5@2: c_De 1.1453979886081055929, a_De 8.0193113615005441983e-5; Phi 2 s, sources 9 s, rows 42 s
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 2 s)
+  De 4 2 r2x set:5,3/5@2: c_De 1.1452634064159805523, a_De 8.5850781303810949346e-5; Phi 3 s, sources 13 s, rows 82 s
+first omega 5: N 112  <H_B> -1.967329159519971  (Breit part 0.03507906979400020)  <H_B> - Breit -2.002408229313972  <H4> - Breit -2.002202077024379  difference -0.0002062  (<p1^4 + p2^4> 79.2929600666, <delta(r1)> 1.25882296075; 6 s)
+  De 5 2 r2x set:5,3/5@2: c_De 1.1452340224613700569, a_De 8.2761628184034030688e-5; Phi 11 s, sources 35 s, rows 100 s
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 10 s)
+  De 6 2 r2x set:5,3/5@2: c_De 1.1452258202449561807, a_De 8.2103784895065472560e-5; Phi 17 s, sources 46 s, rows 116 s
+first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 20 s)
+  De 7 2 r2x set:5,3/5@2: c_De 1.1452247242741127441, a_De 8.2394432917082898189e-5; Phi 39 s, sources 65 s, rows 145 s
+  (time: 16:23.22 wall, largest resident set 768360 kB)
+
+== run 115 job 3
+W3c run 114, he_el1p_pver.py build De 3 r2x set:5,3/5@3 3 4 5 6 7 3 2: P_ver's De channel with Phi's omega decoupled (NOTES.md section 130; estimates)
+  channel De omega_ch 3 r2x set:5,3/5@3: 731 functions, built in 1207 s
+first omega 4: N 70  <H_B> -1.967488180348027  (Breit part 0.03507264459039780)  <H_B> - Breit -2.002560824938425  <H4> - Breit -2.003197330383806  difference 0.0006365  (<p1^4 + p2^4> 79.3089287207, <delta(r1)> 1.25898224753; 6 s)
+  De 4 3 r2x set:5,3/5@3: c_De 1.1452936734156725499, a_De 1.6221404645258901850e-6; Phi 8 s, sources 33 s, rows 261 s
+first omega 5: N 112  <H_B> -1.967329159519971  (Breit part 0.03507906979400020)  <H_B> - Breit -2.002408229313972  <H4> - Breit -2.002202077024379  difference -0.0002062  (<p1^4 + p2^4> 79.2929600666, <delta(r1)> 1.25882296075; 3 s)
+  De 5 3 r2x set:5,3/5@3: c_De 1.1452638336786599552, a_De 1.7659494742454875545e-6; Phi 5 s, sources 30 s, rows 229 s
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 5 s)
+  De 6 3 r2x set:5,3/5@3: c_De 1.1452556549152193599, a_De 1.5812181341853177594e-6; Phi 10 s, sources 42 s, rows 246 s
+first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 10 s)
+  De 7 3 r2x set:5,3/5@3: c_De 1.1452545061207001141, a_De 1.6003308315843394101e-6; Phi 19 s, sources 56 s, rows 254 s
+first omega 3: N 40  <H_B> -1.966858234667537  (Breit part 0.03503331717983984)  <H_B> - Breit -2.001891551847377  <H4> - Breit -1.999395086633078  difference -0.002496  (<p1^4 + p2^4> 79.2486097666, <delta(r1)> 1.25838738596; 1 s)
+  (stopped at 17:27 UTC, 37.8 minutes after its start at 16:49 UTC, after Phi(7) and before Phi(3) was stored; its largest process held 1.36 GB at 17:20 UTC by ps; /usr/bin/time was stopped with it)
