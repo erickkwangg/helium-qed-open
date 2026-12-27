@@ -347,6 +347,93 @@ def direct(show=True, write=True):
     return out
 
 
+# --- appendix A's printed D1 reduced to one electron on an s state (section 9's reading) ------------------------------
+
+def _s_state(name, Z):
+    """(f, h = dphi, beta, E, E4, N) of hydrogen-like 1s or 2s, exact (1s: hyd_2p_pl1_tail.state's data)."""
+    Zs = sp.Integer(Z)
+    if name == "2s":
+        f, E, E4, N, h, _, _, _ = dphi_2s(Z)
+        return f, h, Zs / 2, E, E4, N
+    st = t.state("1s", Z)
+    f = sp.exp(-Zs * r)
+    return f, sp.expand(st["g"] * f), Zs, st["E"], st["E4"], st["N"]
+
+
+@functools.lru_cache(maxsize=None)
+def printed_d1_s(name, Z):
+    """Appendix A's final D1 (he_d1.py's transcription of YPP18 v3, source lines 735 to 766) read for one electron as
+    section 9 read it for 1s: every term with electron 2 or r12 dropped, E4(<2/r> - 4E) -> -4 E E4, on an s state:
+        T1 = -2 Z <dphi_A|K phi>/N, dphi_A = dphi + (Q - <Q>) phi, Q = -Z/(4r), K phi = f'/r^2 (r/r^3 . grad on s);
+        T2 = -4 E E4;   T3 = <(Z/r)(E - V)^2> = Z [E^2 <1/r> + 2 E Z <1/r^2> + Z^2 <1/r^3>_reg];
+        T4 = -<X>/2, <X> = Z^2 E <1/r^2> + Z^3 <1/r^3>_reg - (Z^2/2) <|grad phi|^2/r^2>;
+        T5 = [E + Z^2 (-7 + 9 ln 2)] Z <pi delta3(r)>  (the delta bracket);
+        Tp = (Z/2) <p pi delta3(r) p> = (Z/2) pi |grad phi(0)|^2 / (4 pi N): kept in the plain reading, 0 in the
+             projected one (L = 0 between the p's; grad phi is a p wave);
+    <1/r^3>_reg = lim_a <theta(r - a)/r^3 + 4 pi delta3(r)(gamma + ln a)> = [-q0 ln(2 beta) + sum_p>=1 q_p (p-1)!/
+    (2 beta)^p]/N for f^2 = e^(-2 beta r) sum_p q_p r^p. Exact (SymPy)."""
+    Zs = sp.Integer(Z)
+    f, h, beta, E, E4, N = _s_state(name, Z)
+    sf = t.split(f, beta)
+    avg = lambda g: t.pair(t.split(g, beta), sf, 0, 2 * beta) / N          # <phi|g/f ... > for g = (function) * f
+    inv_r = avg(f / r)
+    inv_r2 = avg(f / r ** 2)
+    q = t.split(sp.expand(f ** 2 * sp.exp(beta * r)), beta)                # f^2 = e^(-2 beta r) sum q_p r^p
+    reg3 = 0
+    for (pp, j), qq in q.items():
+        assert j == 0
+        reg3 += -qq * sp.log(2 * beta) if pp == 0 else qq * sp.factorial(pp - 1) / (2 * beta) ** pp
+    reg3 = reg3 / N
+    fp = sp.diff(f, r)
+    grad2_r2 = t.pair(t.split(fp / r, beta), t.split(fp / r, beta), 0, 2 * beta) / N
+    hA = sp.expand(h - Zs / (4 * r) * f + Zs / 4 * inv_r * f)
+    T1 = -2 * Zs * t.pair(t.split(hA, beta), t.split(fp / r ** 2, beta), 0, 2 * beta) / N
+    T2 = -4 * E * E4
+    T3 = Zs * (E ** 2 * inv_r + 2 * E * Zs * inv_r2 + Zs ** 2 * reg3)
+    T4 = -(Zs ** 2 * E * inv_r2 + Zs ** 3 * reg3 - Zs ** 2 / 2 * grad2_r2) / 2
+    pi_delta = f.subs(r, 0) ** 2 / (4 * N)                                   # <pi delta3(r)> (radial N, 4 pi out)
+    T5 = (E + Zs ** 2 * (-7 + 9 * sp.log(2))) * Zs * pi_delta
+    Tp = Zs / 2 * fp.subs(r, 0) ** 2 / (4 * N)
+    terms = {k: sp.nsimplify(sp.expand(v)) if v.is_Rational else sp.expand(v)
+             for k, v in (("T1", T1), ("T2", T2), ("T3", T3), ("T4", T4), ("T5", T5), ("Tp", Tp))}
+    terms["projected"] = sp.expand(T1 + T2 + T3 + T4 + T5)
+    terms["plain"] = sp.expand(terms["projected"] + Tp)
+    return terms
+
+
+def formula_check(show=True, write=True):
+    """The printed D1 (both readings) on 1s against section 9's closed form, and on 2s against direct_d1's D1(2s)."""
+    lines = []
+
+    def p(s=""):
+        if show:
+            print(s, flush=True)
+        lines.append(s)
+
+    p("\nappendix A's printed D1 read for one electron (section 9's reading), on 1s and 2s at Z = 2:")
+    Zs = sp.Integer(Z_TEST)
+    sec9 = Zs ** 6 * (-sp.Rational(11, 2) + 7 * sp.log(2) - 2 * sp.log(Zs))
+    out = {}
+    for name in ("1s", "2s"):
+        d = printed_d1_s(name, Z_TEST)
+        out[name] = d
+        p(f"  {name}: " + ", ".join(f"{k} {sp.N(d[k], 12)}" for k in ("T1", "T2", "T3", "T4", "T5", "Tp")))
+        p(f"      projected reading {sp.expand_log(sp.simplify(d['projected']), force=True)} = {sp.N(d['projected'], 15)}; plain "
+          f"{sp.N(d['plain'], 15)}")
+    p(f"  1s: projected minus section 9's Z^6 (-11/2 + 7 ln 2 - 2 ln Z): {sp.simplify(out['1s']['projected'] - sec9)}")
+    dd = direct(show=False, write=False)
+    with mp.workdps(30):
+        pr = mp.mpf(str(sp.N(out["2s"]["projected"], 40)))
+        pl = mp.mpf(str(sp.N(out["2s"]["plain"], 40)))
+        p(f"  2s: the rows' D1(2s) = {mp.nstr(dd['D1'], 9)} +- {mp.nstr(dd['u'], 2)} (direct_d1); minus the projected "
+          f"reading {mp.nstr(dd['D1'] - pr, 3)}; minus the plain reading {mp.nstr(dd['D1'] - pl, 4)}")
+        out["rows_minus_projected"] = dd["D1"] - pr
+    if write:
+        with open(OUTPUT, "a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+    return out
+
+
 S_MAIN = "D + a k + (E + F ln k)/sqrt(k) + G/k"
 S_SHORT = "D + (E + F ln k)/sqrt(k) + G/k"
 
@@ -358,6 +445,7 @@ if __name__ == "__main__":
         fit()
         if os.path.exists(HIGH):
             direct()
+            formula_check()
     elif sys.argv[1] == "high":
         high_build(int(sys.argv[2]) if len(sys.argv) > 2 else 2)
     elif sys.argv[1] == "derive":

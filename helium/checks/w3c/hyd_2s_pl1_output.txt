@@ -78,3 +78,11 @@ direct D1 of 2s (rows of 1s and 2s at Z = 2 on L240 at 16 k from 1e4 to 1e10; D 
     D + (E + F ln k)/sqrt(k) + G/k         ( 100,  100000): 2s bias     0.0439   He+ bias / 8   -0.02331   ratio -1.88
     D + (E + F ln k)/sqrt(k) + G/k         (1000, 1000000): 2s bias     0.0145   He+ bias / 8   0.005025   ratio 2.89
     D + (E + F ln k)/sqrt(k) + G/k         (3000, 1000000): 2s bias   0.009022   He+ bias / 8   0.004103   ratio 2.2
+
+appendix A's printed D1 read for one electron (section 9's reading), on 1s and 2s at Z = 2:
+  1s: T1 192.000000000, T2 -16.0000000000, T3 -466.891356447, T4 241.445678223, T5 -80.7472239975, Tp 32.0000000000
+      projected reading -352 + 320*log(2) = -130.192902220818; plain -98.1929022208175
+  2s: T1 27.0000000000, T2 -1.25000000000, T3 -49.9307097779, T4 29.0903548890, T5 -7.09340299968, Tp 4.00000000000
+      projected reading -41 + 56*log(2) = -2.18375788864306; plain 1.81624211135694
+  1s: projected minus section 9's Z^6 (-11/2 + 7 ln 2 - 2 ln Z): 0
+  2s: the rows' D1(2s) = -2.18375475 +- 4.5e-5 (direct_d1); minus the projected reading 3.14e-6; minus the plain reading -4.0

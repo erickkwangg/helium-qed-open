@@ -112,3 +112,16 @@ def test_2s_direct_d1_and_bias():
     b = out["bias"]
     assert -0.02 < b[(MAIN, ("100", "3000"))] < -0.01
     assert all(0.04 < b[(MAIN, w)] < 0.08 for w in S.W5 if w != ("100", "3000"))
+
+
+def test_printed_d1_on_1s_and_2s():
+    """Appendix A's printed D1 read for one electron (section 9's reading) gives section 9's 1s closed form exactly, and
+    on 2s at Z = 2 (-41 + 56 ln 2 in the projected reading) the rows' own D1 to 1e-5; the plain reading is Z^6/16 off."""
+    Z = sp.Integer(2)
+    d1 = H.printed_d1_s("1s", 2)
+    assert sp.simplify(d1["projected"] - Z ** 6 * (-sp.Rational(11, 2) + 7 * sp.log(2) - 2 * sp.log(Z))) == 0
+    d2 = H.printed_d1_s("2s", 2)
+    assert sp.simplify(d2["projected"] - (-41 + 56 * sp.log(2))) == 0
+    assert sp.simplify(d2["plain"] - d2["projected"] - Z ** 6 / 16) == 0
+    out = H.formula_check(show=False, write=False)
+    assert abs(out["rows_minus_projected"]) < mp.mpf("1e-5")
