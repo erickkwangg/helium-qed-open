@@ -1,5 +1,6 @@
-"""W3c runs 114 and 115: P_ver's pole-free channels with Phi's omega decoupled from the channel basis's (he_el1p_pver.py;
-helium/checks/w3c/NOTES.md sections 130 and 131). Blind to the lead. Small bases only, about 20 s; no value of E_L1."""
+"""W3c runs 114 to 116: P_ver's channels with Phi's omega decoupled from the channel basis's (he_el1p_pver.py;
+helium/checks/w3c/NOTES.md sections 130 to 132; run 116 added the 3S channel with its 2³S pole). Blind to the lead.
+Small bases only, about 30 s; no value of E_L1."""
 import json
 import os
 import sys
@@ -123,3 +124,60 @@ def test_separability_of_a_basis_with_itself_is_zero():
                                      for e in rec["rows"]])
     out = P.separability({2: r2, 3: r3}, {2: r2, 3: r3})
     assert len(out) == 1 and out[0]["lin b - a"] == 0 and out[0]["lin a"] != 0
+
+
+S_TINY = 20
+
+
+def test_coupled_case_equals_lnk_rows_s():
+    """Run 116: for the 3S channel (the 2³S state from the channel build, the pole split per Phi) the split route gives
+    he_2p_ver_lnk.rows's record (channels ("S",), approx_s, as he_2p_ver_s_tail.build) to every stored digit, the
+    pole's k0, alpha and beta too, on 20 functions of the omega 2 r2xa cap+0 basis."""
+    import he_2p_ver_lnk as vl
+    basis = P.s_basis(2, "r2xa", "cap+0")[:S_TINY]
+    ch = P.channel("S", 2, "r2xa", "cap+0", workers=1, basis=basis)
+    mine = P.rows(ch, P.phi(2), KS)
+    with Tiny(basis, "S"):
+        ref = vl.rows(2, "r2xa", 1, channels=("S",), ks=KS, approx_s=True)
+    for f in ("E", "<H_B>", "<P^2>", "c_L", "a_L", "sizes", "rows") + P.POLE_FIELDS:
+        assert mine[f] == ref[f], f
+    assert mine["sizes"] == {"S": S_TINY} and set(mine["rows"][0]) == {"k", "S smooth", "S"}
+    assert mine["E_s"].startswith("-2.1752")            # the 2³S level on these 20 functions
+    assert 0.04 < float(mine["k0"]) < 0.045
+
+
+def test_s_basis_sizes():
+    """The 3S bases of S_BASES have the sizes of the stored coupled records (336, 366) and 598 at omega_ch 3."""
+    assert [len(P.s_basis(och, lad, var)) for _, och, lad, var in P.S_BASES] == [336, 366, 598]
+    assert P.s_words("extra1,cap+1,cmax2") == (1, 1, 1, 2) and P.s_words("cap+0") == (0, 0, 1, 1)
+
+
+def test_s_reader_pole_and_linearity():
+    """lin_rec on a stored 3S record: the full row minus the smooth row is the pole alpha'/(k0 - k) + beta'/(k0 - k)^2
+    with alpha' = -alpha W_S/N (to the stored 16 digits), and a smooth change g of both rows moves lin_rec by Lin(k g)
+    exactly as the pole-free estimator gives it (the estimator is linear; the pole term does not change)."""
+    rec = json.load(open(P.S_STORED))["S 2 r2xa cap+1 cmax2 G12"]
+    r = dict(rec, omega_phi=2, omega_ch=2)
+    mp.mp.dps = 40
+    al, be, k0 = P.pole_of(r)
+    for e in r["rows"][1:]:
+        k = mp.mpf(e["k"])
+        pole = al / (k0 - k) + be / (k0 - k) ** 2
+        assert abs((mp.mpf(e["S"]) - mp.mpf(e["S smooth"])) / pole - 1) < mp.mpf("1e-14")
+    g = {e["k"]: mp.mpf(1) / (mp.mpf(e["k"]) + 1) ** 2 for e in r["rows"]}
+    r2 = dict(r, rows=[dict(e, S=str(mp.mpf(e["S"]) + g[e["k"]]), **{"S smooth": str(mp.mpf(e["S smooth"]) + g[e["k"]])})
+                       for e in r["rows"]])
+    (i1, q1), (i2, q2) = P.lin_rec(r), P.lin_rec(r2)
+    assert q1 == q2
+    want = P.lin({k: mp.mpf(k) * v for k, v in g.items()})
+    assert abs((i2 - i1) - want) < mp.mpf("1e-12") * abs(want) + mp.mpf("1e-20")
+
+
+@pytest.mark.parametrize("which", P.S_CHECKS)
+def test_stored_coupled_record_reproduced_s(which):
+    """If this file's 3S records exist (run 116): Phi(2) on the two omega 2 r2xa 3S bases of S_BASES equals run 101's
+    stored records (he_2p_ver_s_tail_rows.json) in all 52 rows and every field, the pole's k0, alpha and beta too."""
+    if not os.path.exists(P.OUT) or P.key_of(*which[0]) not in json.load(open(P.OUT)):
+        pytest.skip("no record yet")
+    n, bad, fields = P.check(which=which)
+    assert n == 52 and bad == [] and fields == []

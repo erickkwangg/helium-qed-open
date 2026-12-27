@@ -6464,3 +6464,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 114:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 18:15 UTC — W3c Blind check of W3 (run 116)
+- Did: Run 116 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (a990832), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end with `tail`, before the helper script. They showed only W3c's own commits and W3c's run 113 to 115 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Runs 114 and 115 found, in two of the three channels of E_L1's P_ver part (³Pᵉ, ³Dᵉ), that the costly channel bases can stay at a lower ω than the trial state Φ. This run did the same test in the third, ³S, the channel with the 2³S pole (NOTES.md section 132):
+    - extended the code to ³S and checked that it gives exactly the old code's rows: on a tiny basis (new test) and on two stored records (all 52 rows, every digit, the pole's position and strengths too);
+    - three builds: two at ω_ch 2 (336 and 366 functions; the second, the draft's kind, has one more power on Φ's own function sets) and one at ω_ch 3 (598), with Φ at ω 2 to 7 on the first two and 4 to 7 on the last (I stopped it there for time).
+- Found:
+  - **In ³S too, the basis steps do not depend on Φ, from Φ(4) on.** Adding the extra functions changes the rows by the same amount (−36.1 to −36.7 in I1) for every Φ from ω 4 to 7, to 1.5 %. Raising the channel's ω from 2 to 3 changes them by −17.1 to −17.4, within 1.7 %. Φ(2) and Φ(3) are off by 7 % and 2 %.
+  - **The pole causes no trouble.** The 2³S pole's share of each basis step is under 0.004. Its share of a Φ step is the same on two bases to 7 × 10⁻⁴.
+  - **But in ³S the Φ steps match less well between bases:** within 12 % to 32 %, against a few per cent in ³Pᵉ and ³Dᵉ. In I1 that is 0.02 to 0.55, at most 1.7 % of a basis step: ³S's Φ steps are small.
+  - So all three channels now support the cheaper plan, Φ at ω 7 with the channels at ω 5 (a proposal). For ³S the rule should measure the cross term at its main build, or bound it by half the last Φ step.
+  - The draft estimator and the older tail table still disagree on these steps' size and sign (−36.6 against +142). Both show the same pattern across Φ. This is the known tail question (section 116), not new.
+  - A basis's "gap" (how much of its source it misses) depends on the basis, not on Φ, as in the other channels.
+  - My predictions, written before each output: right on the exact checks, the flat gaps, the pole's stability and both basis steps' constancy. Wrong on how well the Φ steps match between bases (I said within 10 %), on the ω_ch 3 gap (144 times smaller, not 3 to 10) and on two build times (faster).
+  - Tests: the fast set passed (1 776 passed, 6 skipped, in three shards of 33 minutes beside the builds, from a copy of the repository made before any change of this run, without the lead's test files). `tests/test_w3c_el1p_pver.py` now has 16 tests and passes (22 s), as do the other three test files of this rule's draft. No other code file changed.
+  - No new claim: no value of E_L1 was formed.
+  - My mistakes: the usual order slip, again with a `tail` of the journal. The ³S lines of one check output first named the wrong stored file; fixed before the output was kept.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: with the ω plan now tested in all three P_ver channels, settle the rule's other open items, write the row driver (node solves in parallel), push rule HE2P-E1 before its rows, and add a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 115): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 115:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

@@ -1,0 +1,49 @@
+W3c run 116: P_ver's 3S rows (with the 2³S pole) with Phi(2) to Phi(7) on three bases of r2xa, Phi's omega decoupled from the channel basis's (he_el1p_pver_rows.json; NOTES.md section 132). Lin: the draft estimator (he_el1p.estimate, G(12), EFGHI+d on (300, 1e4), K = 1e4, every constant 0) on Y = k [p_S - c_S], the pole alpha'/(k0 - k) + beta'/(k0 - k)^2 in closed form at each record's own k0. Estimates.
+ S at omega_ch 2 on r2xa cap+1 cmax2 (336 functions; E_s -2.1752293416553829905):
+   Phi(2): c_S 0.22240759070789369866, gap 4.021e-5, a_S -0.000178632; k0 0.0421320897483, alpha' 0.0449655416, beta' -0.002248583881; Phi 5 s, sources 8 s, solves 1.327 s per node
+   Phi(3): c_S 0.22192994875686085393, gap 3.8288e-5, a_S -0.000171403; k0 0.0420710553816, alpha' 0.04469620299, beta' -0.002254688249; Phi 5 s, sources 11 s, solves 1.346 s per node
+   Phi(4): c_S 0.22188742256846664598, gap 3.8754e-5, a_S -0.000173967; k0 0.0420656924618, alpha' 0.04458618373, beta' -0.002237860027; Phi 7 s, sources 13 s, solves 1.385 s per node
+   Phi(5): c_S 0.22187968012143598146, gap 3.816e-5, a_S -0.000172135; k0 0.042065208546, alpha' 0.04457886763, beta' -0.002236770519; Phi 14 s, sources 20 s, solves 1.442 s per node
+   Phi(6): c_S 0.22187813886067482513, gap 3.8302e-5, a_S -0.000172405; k0 0.0420651580718, alpha' 0.04457593433, beta' -0.002235333271; Phi 24 s, sources 27 s, solves 1.442 s per node
+   Phi(7): c_S 0.22187912990716042532, gap 3.8314e-5, a_S -0.000172419; k0 0.0420651522615, alpha' 0.04457572024, beta' -0.002235225012; Phi 39 s, sources 34 s, solves 1.519 s per node
+   gap across Phi: max/min 1.054; build 397 s
+ S at omega_ch 2 on r2xa extra1 cap+1 cmax2 (366 functions; E_s -2.1752293758469964437):
+   Phi(2): c_S 0.22243173277135320983, gap 1.6068e-5, a_S -0.000119121; k0 0.0421321239399, alpha' 0.04496524608, beta' -0.00224857759; Phi 5 s, sources 9 s, solves 1.731 s per node
+   Phi(3): c_S 0.22195300868635551133, gap 1.5228e-5, a_S -0.000114514; k0 0.0420710895733, alpha' 0.04469584125, beta' -0.002254684105; Phi 4 s, sources 11 s, solves 1.788 s per node
+   Phi(4): c_S 0.22191048731506018812, gap 1.5689e-5, a_S -0.000116964; k0 0.0420657266534, alpha' 0.04458589186, beta' -0.002237855021; Phi 7 s, sources 13 s, solves 1.654 s per node
+   Phi(5): c_S 0.22190251706903030819, gap 1.5323e-5, a_S -0.000115244; k0 0.0420652427376, alpha' 0.04457856931, beta' -0.002236765482; Phi 12 s, sources 17 s, solves 1.788 s per node
+   Phi(6): c_S 0.22190095012610718086, gap 1.549e-5, a_S -0.000115864; k0 0.0420651922634, alpha' 0.04457563905, beta' -0.002235328284; Phi 23 s, sources 22 s, solves 1.750 s per node
+   Phi(7): c_S 0.22190198429126206898, gap 1.546e-5, a_S -0.000115792; k0 0.0420651864531, alpha' 0.04457542435, beta' -0.002235220025; Phi 41 s, sources 29 s, solves 1.788 s per node
+   gap across Phi: max/min 1.055; build 320 s
+ S at omega_ch 3 on r2xa extra1 cap+1 cmax2 (598 functions; E_s -2.1752293781258761258):
+   Phi(4): c_S 0.22192606541149663127, gap 1.1107e-7, a_S -8.15053e-7; k0 0.0420657289323, alpha' 0.04458586577, beta' -0.002237853143; Phi 13 s, sources 19 s, solves 5.538 s per node
+   Phi(5): c_S 0.22191773540152375635, gap 1.0514e-7, a_S -7.79751e-7; k0 0.0420652450165, alpha' 0.0445785533, beta' -0.002236763551; Phi 12 s, sources 24 s, solves 5.269 s per node
+   Phi(6): c_S 0.22191632986493557307, gap 1.107e-7, a_S -8.14083e-7; k0 0.0420651945423, alpha' 0.04457561988, beta' -0.002235326356; Phi 22 s, sources 27 s, solves 5.538 s per node
+   Phi(7): c_S 0.22191733683248426310, gap 1.0711e-7, a_S -7.99727e-7; k0 0.042065188732, alpha' 0.04457540479, beta' -0.002235218102; Phi 45 s, sources 41 s, solves 4.308 s per node
+   gap across Phi: max/min 1.056; build 694 s
+ the extra step 0 -> 1 (one more power on Phi's own sets) at omega_ch 2 (336 -> 366 functions):
+  Phi steps (Lin; not an I1 value alone) on a and b; b - a is an I1 value (separability):
+   Phi 2 -> 3: Lin 8.82314 vs 12.0509, b - a 3.22778 (26.8 % of b); Delta c_S -0.00047764 vs -0.00047872
+   Phi 3 -> 4: Lin -5.70077 vs -5.98639, b - a -0.285618 (4.77 % of b); Delta c_S -4.2526e-5 vs -4.2521e-5
+   Phi 4 -> 5: Lin 2.25461 vs 1.70502, b - a -0.549594 (32.2 % of b); Delta c_S -7.7424e-6 vs -7.9702e-6
+   Phi 5 -> 6: Lin -0.642411 vs -0.528218, b - a 0.114194 (21.6 % of b); Delta c_S -1.5413e-6 vs -1.5669e-6
+   Phi 6 -> 7: Lin 0.221637 vs 0.197432, b - a -0.0242049 (12.3 % of b); Delta c_S 9.9105e-7 vs 1.0342e-6
+  the step a -> b at fixed Phi (Lin, an I1 value apart from Delta c_S; its Q_pole share; run 99's step table beside it: G(12) below 1e4, EFGHI on (300, 1e4), on the full rows):
+   Phi(2): Lin -39.0431 (Q_pole 0.00295537), Delta c_S 2.4142e-5; below 6.09723, EFGHI total 150.91
+   Phi(3): Lin -35.8153 (Q_pole 0.00361756), Delta c_S 2.306e-5; below 5.64787, EFGHI total 139.508
+   Phi(4): Lin -36.101 (Q_pole 0.00291889), Delta c_S 2.3065e-5; below 5.69439, EFGHI total 140.678
+   Phi(5): Lin -36.6506 (Q_pole 0.00298339), Delta c_S 2.2837e-5; below 5.75581, EFGHI total 142.291
+   Phi(6): Lin -36.5364 (Q_pole 0.00295304), Delta c_S 2.2811e-5; below 5.74099, EFGHI total 141.924
+   Phi(7): Lin -36.5606 (Q_pole 0.00295911), Delta c_S 2.2854e-5; below 5.74557, EFGHI total 142.033
+   from Phi(4) on: Lin -36.6506 to -36.101 (max/min 0.985)
+ the channel step omega_ch 2 -> 3 of the draft's kind (extra1 cap+1 cmax2) (366 -> 598 functions):
+  Phi steps (Lin; not an I1 value alone) on a and b; b - a is an I1 value (separability):
+   Phi 4 -> 5: Lin 1.70502 vs 1.99023, b - a 0.285214 (14.3 % of b); Delta c_S -7.9702e-6 vs -8.33e-6
+   Phi 5 -> 6: Lin -0.528218 vs -0.65936, b - a -0.131142 (19.9 % of b); Delta c_S -1.5669e-6 vs -1.4055e-6
+   Phi 6 -> 7: Lin 0.197432 vs 0.236887, b - a 0.0394553 (16.7 % of b); Delta c_S 1.0342e-6 vs 1.007e-6
+  the step a -> b at fixed Phi (Lin, an I1 value apart from Delta c_S; its Q_pole share; run 99's step table beside it: G(12) below 1e4, EFGHI on (300, 1e4), on the full rows):
+   Phi(4): Lin -17.376 (Q_pole 0.000260904), Delta c_S 1.5578e-5; below 0.577162, EFGHI total 40.5219
+   Phi(5): Lin -17.0908 (Q_pole 0.000160139), Delta c_S 1.5218e-5; below 0.589264, EFGHI total 40.2593
+   Phi(6): Lin -17.222 (Q_pole 0.000191709), Delta c_S 1.538e-5; below 0.581066, EFGHI total 40.3441
+   Phi(7): Lin -17.1825 (Q_pole 0.000195575), Delta c_S 1.5353e-5; below 0.584116, EFGHI total 40.3202
+   from Phi(4) on: Lin -17.376 to -17.0908 (max/min 0.9836)
