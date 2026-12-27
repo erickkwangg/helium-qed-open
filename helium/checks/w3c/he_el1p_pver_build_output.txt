@@ -169,3 +169,11 @@ first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)
 first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 25 s)
   S 7 3 r2xa extra1 cap+1 cmax2: c_S 0.22191733683248426310, a_S -7.9972694296223205501e-7; Phi 45 s, sources 41 s, rows 265 s
 first omega 3: N 40  <H_B> -1.966858234667537  (Breit part 0.03503331717983984)  <H_B> - Breit -2.001891551847377  <H4> - Breit -1.999395086633078  difference -0.002496  (<p1^4 + p2^4> 79.2486097666, <delta(r1)> 1.25838738596; 1 s)
+
+W3c run 116, after the first push (NOTES.md section 132): job 4, S 3 r2xa "cap+1 cmax2" with four workers, Phi(6) and Phi(7)
+W3c (runs 114 to 116), he_el1p_pver.py build S 3 r2xa cap+1 cmax2 4 6 7: P_ver's S channel with Phi's omega decoupled (NOTES.md sections 130 to 132; estimates)
+  channel S omega_ch 3 r2xa cap+1 cmax2: 558 functions, built in 319 s
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 12 s)
+  S 6 3 r2xa cap+1 cmax2: c_S 0.22191615570824987655, a_S -1.1767852402261172666e-6; Phi 18 s, sources 19 s, rows 182 s
+first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 13 s)
+  S 7 3 r2xa cap+1 cmax2: c_S 0.22191716191936681832, a_S -1.1664861924206217521e-6; Phi 25 s, sources 25 s, rows 194 s

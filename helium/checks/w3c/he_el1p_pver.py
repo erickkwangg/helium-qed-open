@@ -334,9 +334,12 @@ CHECKS = ((("Pe", 2, 2, "r2xa", "base"), "Pe 2 r2xa base G12"),
 S_STORED = os.path.join(HERE, "he_2p_ver_s_tail_rows.json")
 S_BASES = (("S", 2, "r2xa", "cap+1 cmax2"),
            ("S", 2, "r2xa", "extra1 cap+1 cmax2"),
-           ("S", 3, "r2xa", "extra1 cap+1 cmax2"))
+           ("S", 3, "r2xa", "extra1 cap+1 cmax2"),
+           ("S", 3, "r2xa", "cap+1 cmax2"))           # after run 116's first push: Phi(6) and Phi(7) only
 S_PAIRS = ((0, 1, "the extra step 0 -> 1 (one more power on Phi's own sets) at omega_ch 2"),
-           (1, 2, "the channel step omega_ch 2 -> 3 of the draft's kind (extra1 cap+1 cmax2)"))
+           (1, 2, "the channel step omega_ch 2 -> 3 of the draft's kind (extra1 cap+1 cmax2)"),
+           (3, 2, "the extra step 0 -> 1 at omega_ch 3"),
+           (0, 3, "the channel step omega_ch 2 -> 3 of the kind cap+1 cmax2"))
 S_CHECKS = tuple(((L, och, och, lad, var), f"{L} {och} {lad} {var} G12") for L, och, lad, var in S_BASES[:2])
 POLE_FIELDS = ("k0", "alpha W_S/N", "beta W_S/N")
 

@@ -147,8 +147,8 @@ def test_coupled_case_equals_lnk_rows_s():
 
 
 def test_s_basis_sizes():
-    """The 3S bases of S_BASES have the sizes of the stored coupled records (336, 366) and 598 at omega_ch 3."""
-    assert [len(P.s_basis(och, lad, var)) for _, och, lad, var in P.S_BASES] == [336, 366, 598]
+    """The 3S bases of S_BASES have the sizes of the stored coupled records (336, 366) and 598 and 558 at omega_ch 3."""
+    assert [len(P.s_basis(och, lad, var)) for _, och, lad, var in P.S_BASES] == [336, 366, 598, 558]
     assert P.s_words("extra1,cap+1,cmax2") == (1, 1, 1, 2) and P.s_words("cap+0") == (0, 0, 1, 1)
 
 

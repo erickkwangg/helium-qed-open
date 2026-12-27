@@ -15647,6 +15647,22 @@ estimate on finite bases; nothing is compared with the lead's or a published val
   5. Cost, for the row driver: the node solves took 1.3 to 1.8 s per node at 336 to 366 functions and 4.3 to 5.5 s at
      598 here, under load; at the draft's ω 5 ³S size (1 099) LU's n³ law from 598 gives 27 to 34 s per node, 23 to 30
      minutes per Φ for 52 nodes in one process (estimates).
+- **After the first push: the cross term at ω_ch 3.** One more build, the kind a (cap+1 cmax2) at ω_ch 3 (558
+  functions; build 319 s with four workers, 12.5 minutes in all), with Φ(6) and Φ(7) only (`S_BASES`' fourth basis and
+  two more pairs in `S_PAIRS`). Its gap is 2.82 to 2.85 × 10⁻⁷, 2.6 times the draft kind's at ω_ch 3, and E_s is
+  −2.17522937649. The extra step a → b at ω_ch 3 is −0.414 and −0.420 in I1 at Φ(6) and Φ(7) (1.3 %; Δc_S 1.74 and
+  1.75 × 10⁻⁷), 87 times below ω_ch 2's. The Φ step 6 → 7 is 0.2422 on a and 0.2369 on b, so b − a = −0.0053, **2.2 %
+  of the Φ step, against 12 % (−0.024) at ω_ch 2**. Kind a's channel step ω_ch 2 → 3 is −53.34 and −53.32 at Φ(6) and
+  Φ(7) (0.04 %), and its cross term on the Φ step 6 → 7 is 0.0205 (8.5 %). So ³S's cross term falls with the channel
+  basis: 4.6 times from ω_ch 2 to 3 for the extra pair, while the Φ step it is measured on barely changes. Proposal 2
+  stands, with a note: half the Φ step 6 → 7 is a generous bound at the main build's ω_ch; measuring the term there
+  stays the better choice (estimates; one pair, one Φ step).
+  Predictions, written before job 4 started (`/tmp`): (g) its gap between 10⁻⁷ and 10⁻⁶, 2 to 4 times the draft
+  kind's: right (2.6). (h) The extra step at ω_ch 3 the same at Φ(6) and Φ(7) to 3 %, 10 to 50 times below ω_ch 2's:
+  right on the 3 % (1.3 %), wrong on the size (87 times). (i) The Φ step 6 → 7 on the two ω_ch 3 kinds agrees to
+  between 1 % and 10 %: right (2.2 %). (j) Build 6 to 10 minutes with four workers, each Φ 3 to 5, all under 20 minutes
+  and 2 GB: the build wrong (5.3 minutes, faster), each Φ right (3.3 and 3.6), the total right (12.5); memory not
+  measured.
 - Predictions, written before the outputs (`/tmp`, copied here): (a) Φ(2) on both ω 2 bases equals the stored records
   in all 52 rows and every field, k₀, α and β too: right. (b) Each basis's gap flat across Φ within 1.5 times: right
   (1.054 to 1.056); on the ω_ch 2 draft-kind basis between 3 × 10⁻⁶ and 3 × 10⁻⁵: right (1.5 to 1.6 × 10⁻⁵); on ω_ch 3
@@ -15657,7 +15673,7 @@ estimate on finite bases; nothing is compared with the lead's or a published val
   (1.7 %). (f) Builds 5 to 8, 8 to 12 and 15 to 25 minutes: right for job 1 (5.3), wrong for jobs 2 and 3 (6.6 and
   11.6, faster); per Φ 1.5 to 4 minutes at ω_ch 2 and 3 to 6 at ω_ch 3: right (1.7 to 2.7; 5.2 to 5.6); every process
   under 3 GB: right (0.93 GB at most, `ps`).
-- Not covered: Φ(2) and Φ(3) on ω_ch 3; any ³S basis above ω_ch 3, other kinds and other ladders; P_pwf and δψ; the u
+- Not covered: Φ(2) and Φ(3) on ω_ch 3 (and Φ(4), Φ(5) on kind a there); any ³S basis above ω_ch 3, other kinds and other ladders; P_pwf and δψ; the u
   terms, the guards and the row driver; open items 2 to 5 and 7; any value of E_L1. The Lin values of Φ steps are not
   I1 values alone.
 - My slips: the order slip of section 0, with a `tail` of the journal (only W3c's entries). The jobs' banner line still

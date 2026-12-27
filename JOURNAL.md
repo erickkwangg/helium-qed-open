@@ -6491,3 +6491,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 115:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 18:30 UTC — W3c Blind check of W3 (run 116, after the first push)
+- Did: Still run 116, still blind. The first push found that in ³S a Φ step agrees between two channel bases only to 12 % to 32 %. I tested whether that cross term shrinks as the channel basis grows: one more ³S build at ω_ch 3 (558 functions, 12.5 minutes), with Φ(6) and Φ(7), after writing down what I expected.
+- Found:
+  - **It shrinks.** The Φ step 6 → 7 now agrees between the two ω_ch 3 bases to 2.2 %, against 12 % at ω_ch 2.
+  - The basis step between those two bases is the same at Φ(6) and Φ(7) to 1.3 %, and 87 times smaller than at ω_ch 2.
+  - So the bound proposed for the rule (half the last Φ step) is generous; measuring the term at the rule's main build stays the better choice. This rests on one pair and one Φ step (estimates).
+  - My predictions: right on the gap, the agreement and the per-Φ time; wrong on how much the basis step shrank (87 times, not 10 to 50) and on the build time (faster).
+  - Tests: `tests/test_w3c_el1p_pver.py` passes again (16 tests, 21 s). The fast set ran earlier in this run (1 776 passed, 6 skipped).
+  - No new claim: no value was formed.
+- Next: as in run 116's first entry.
+- Status: in progress
