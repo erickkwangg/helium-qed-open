@@ -4420,8 +4420,14 @@ Run 118 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first comm
 3. `sed -n 6415,6542p JOURNAL.md`: W3c's own entries of runs 114 to 117, by their headings' line numbers. Allowed by the
    rule, but before `print_entry.py`.
 
-From there on the rule was kept. Also seen, all allowed: `ls` of this folder (first 100 names, and its `el1p` names);
-`print_entry.py W3c` (first a 2 000-character preview of the folder listing printed with it, then kept in `/tmp`: each
+From there on the rule was kept, but for two slips near the end, before the journal entry. (i) `tail -c 300 JOURNAL.md |
+tail -2 | cut -c1-100`, to see how the journal ends, **a `tail` of the journal**, which run 1's rule forbids (run 117's
+slip again). It printed the first 100 characters of the last two lines of W3c's own run 117 second entry ("Next",
+"Status"), read before. (ii) `git diff -U0 helium/TASKS.md | grep "^@@"`, to check that only W3c's two lines changed:
+git's hunk headers carry, as context, the nearest earlier line of the file that looks like a heading, and both showed
+the same line outside W3c's entry, "Conventions for all six tasks (they follow R3's and R3c's practice):", with no
+number, value or method of W3's in it. Nothing of W3's or W3b's results was seen. Also seen, all allowed: `ls` of
+this folder (first 100 names, and its `el1p` names); `print_entry.py W3c` (first a 2 000-character preview of the folder listing printed with it, then kept in `/tmp`: each
 line's length and first 150 characters, the status field's first 12 000 characters, lines 3 and 5 to 7 in full, the
 notes field's first 6 000 characters); `print_entry.py W3c2` and `W3c3` (each line's first 400 characters); this file's
 last 12 `## ` headings, section 133 in full and section 0's records of runs 116 and 117; W3c's own code
@@ -15899,3 +15905,111 @@ comparison of strings.
     limit − A₁); it passes with `tests/test_w3c_el1p_rows.py` (10 tests, 116 s).
   - Cost: the channel builds 19 s and 45 s; per Φ (phi, attach) 21 + 49 s at Φ(2) to 118 + 117 s at Φ(7) on ω_ch 2, and
     up to 120 + 176 s at Φ(7) on ω_ch 3; the two jobs side by side on two cores each, 16 and 18 minutes.
+
+## 134. Run 118: the row driver for P_pwf's part of rule HE2P-E1's draft (`he_el1p_pwf_rows.py`), equal to he_el1p_pwf.rows on tiny bases; and P_pwf's rows with Φ(2) to Φ(7) on chan_for's r2xa channels at ω_ch 2 and 3, the separation test of sections 130 to 132 for P_pwf (blind; no row of the rule, no value of E_L1, no QED number)
+
+Run 117 left this as the next item: P_pwf's row driver, then its rows' separation test at small ω (section 133's last
+bullet). The driver names no basis of the rule: it takes chan_for's channels by (ω_ch, ladder, extra). Every number here
+is an estimate or an exact comparison of strings.
+
+- **What it does** (docstring). One channel build (`he_el1p_pwf.channel`: the three channel bases, H and S, in ³S the
+  2³S state). Then, for each Φ of a list: `he_el1p_pwf.phi` and `attach` (Φ and δψ, their sources on the channels, the
+  ³S pole data), the record's header (`he_el1p_pwf.rows`'s fields before its rows: E2, ⟨Q⟩, T_Q(0)'s closed form, A₁'s
+  parts, k₀, the residues, the basis limits), and the rows at the nodes. At each node three solves (³S's shifted matrix
+  on b_perp, ³Pᵉ's and ³Dᵉ's on b) serve all three parts (B and A, δψ's two forms of T_A, and Q). The node solves run in
+  worker processes forked after the header, as in `he_el1p_rows.py`. Every header field and every full row is made by
+  exactly the operations of `he_el1p_pwf.rows`. Each row also carries each part's smooth row, T_u minus its 2³S pole
+  residue_u/(k₀ − k), summed in the same order without the pole term (he_el1p.py's convention: α′_u = residue_u,
+  β′_u = 0), which the estimator needs.
+  - Nodes: `he_el1p_rows.nodes` (P0, P1, P2, G(12)'s 36; optionally X, the 16 stored nodes).
+  - Guards: (a) at index 6 of each G(12) panel (k ≈ 0.210, 13.34, 1 334): every channel's full row by plain ball
+    solves, with no split of the 2³S pole (he_2p_pwf.rows's check (a)), minus the split's row, per part; (e) at P2's
+    last node (k ≈ 9 584.3): the split's rows by ball solves minus the record's approximate rows, per part, and the
+    largest radius.
+  - One file per Φ, `<OUT_DIR>/<NAME>_phi<ω>[_<PANELS>].json`; `merge NAME ω` as in `he_el1p_rows.py`.
+- **Checks.**
+  1. `smoke` (output `he_el1p_pwf_rows_smoke_output.txt`): he_el1p_pwf's tiny ω 2 bases (the first 12, 8 and 8
+     functions of chan_for's ³S, ³Pᵉ and ³Dᵉ bases on r4); Φ(2) and Φ(3); all 52 nodes; 2 workers. For both Φ every
+     field and every row equals `he_el1p_pwf.rows`'s record (with its check (a) at guard (a)'s first node); the smooth
+     rows equal the full rows minus residue/(k₀ − k) to the strings' digits; panel files built apart (P0, then P1, P2
+     and X) merge into the one-file record. Guards: (a) 10⁻⁸⁴ to 10⁻⁹², (e) 10⁻¹¹⁷ to 10⁻¹¹⁹ (0 in one part) with
+     radii 1.6 × 10⁻¹¹⁰.
+  2. Tests: `tests/test_w3c_el1p_pwf_rows.py`, 5 tests, 61 s, so marked slow (guard places; the record against
+     `he_el1p_pwf.rows` on 2 workers, smooth rows included; the guards and one worker against two; panel builds and
+     `merge`, which refuses a panel in two files and a header that differs; `lin` is linear).
+
+- **The separation test** (`sep`, records in `he_el1p_pwf_sep/`, reader `sep_read`, output
+  `he_el1p_pwf_sep_output.txt`). Sections 130 to 132's test for P_pwf: chan_for's r2xa channels at ω_ch 2 (176, 145,
+  417 functions) and ω_ch 3 (334, 289, 835), the channels of section 133's gaps (never a basis of the rule), one build
+  each, with Φ(2) to Φ(7) on both; the 36 G(12) nodes. Each record's k₀, basis limits and A₁ parts equal those of run
+  117's gaps records for the same channels and Φ (k₀ to every digit, the limits to 10⁻¹⁴). The measure is `lin`, the
+  draft estimator (he_el1p.estimate) with every constant 0 on k T_u and its smooth row, the part's 2³S pole in closed
+  form at its record's own k₀ (α′ = residue_u, β′ = 0). It is linear in the rows, so a basis step at fixed Φ is an I1
+  value (Φ's constants cancel), and so is the cross term, the difference of a Φ step between the two builds; a Φ step
+  alone is not one (the change of Φ's constants is in it), as in sections 130 to 132. Parts: B (T_A by δψ's form (B)), A
+  (form (A)), Q (T_Q) and B + Q.
+
+  | Φ | basis step ω_ch 2 → 3, B | A | Q | B + Q |
+  |---|---|---|---|---|
+  | 2 | 122.553 | 121.367 | 1 054.48 | 1 177.03 |
+  | 3 | 120.131 | 120.610 | 1 039.24 | 1 159.37 |
+  | 4 | 120.812 | 120.469 | 1 043.85 | 1 164.66 |
+  | 5 | 120.545 | 120.683 | 1 041.53 | 1 162.07 |
+  | 6 | 120.762 | 120.719 | 1 042.42 | 1 163.18 |
+  | 7 | 120.634 | 120.654 | 1 042.11 | 1 162.75 |
+
+  | Φ step | cross term b − a, B | Q | B + Q | B + Q's cross term over its basis step | over b's Φ step |
+  |---|---|---|---|---|---|
+  | 2 → 3 | −2.42 | −15.2 | −17.7 | 1.5 % | 11 % |
+  | 3 → 4 | 0.681 | 4.61 | 5.29 | 0.46 % | 6.2 % |
+  | 4 → 5 | −0.267 | −2.32 | −2.59 | 0.22 % | 10 % |
+  | 5 → 6 | 0.218 | 0.895 | 1.11 | 0.096 % | 13 % |
+  | 6 → 7 | −0.129 | −0.310 | −0.439 | 0.038 % | 13 % |
+
+  1. **P_pwf's channel step does not depend on Φ, from Φ(4) on**: it is the same to 0.22 % from Φ(4) to Φ(7) in every
+     part (B 120.54 to 120.81, Q 1 041.5 to 1 043.8). Φ(2) and Φ(3) are off that range by 0.5 % to 1.4 % and 0.2 % to
+     0.35 % (form A's Φ(3) inside it), less than in P_ver's ³S and ³Dᵉ (sections 131 and 132: 2 % to 22 %). The 2³S
+     pole's share of the step is 0.001 to 0.005.
+  2. **The cross term falls with Φ**, by 2.0 to 3.3 times per step in B + Q (−17.7, 5.29, −2.59, 1.11, −0.439 from
+     2 → 3 to 6 → 7): from 1.5 % of the channel step to 0.038 %. Against a Φ step alone it is 6 % to 32 % in B, 6 % to
+     11 % in Q and 6 % to 13 % in B + Q from 3 → 4 on (in form A, whose Φ steps from Φ(3) on are only 0.03 to 0.25, 23 %
+     to 500 %). Like ³S's in P_ver (section 132), P_pwf's Φ steps are small beside its channel step.
+  3. **Node by node, without the estimator** (D(Φ, k) = k [smooth_u(ω_ch 3) − smooth_u(ω_ch 2)]): from one Φ to the
+     next D changes, per panel, by 0.10 % to 2.5 % (2 → 3), 0.50 % to 1.1 % (3 → 4), 0.25 % to 0.63 % (4 → 5), 0.05 %
+     to 0.40 % (5 → 6) and 0.004 % to 0.33 % (6 → 7) of its largest value in P1 and P2. In P0, where D is only 0.01 % to
+     0.7 % of P2's, it changes by 0.06 % to 11 % from 3 → 4 on, and by 100 % to 240 % at 2 → 3.
+  4. **Why the channel steps are so large here** (about 1 163 in B + Q through this estimator, against −17 to −36 for
+     P_ver's in sections 130 to 132): these small channel bases' rows have not reached their large-k limits inside K.
+     At P2's last node (k ≈ 9 584) D is 98 % of the limits' step in B (−0.0702 against −0.0717 at Φ(4)) and 83 % in Q
+     (−0.143 against −0.173); at k ≈ 429 it is 78 % and 53 %. The estimator removes only a constant offset (d0) from
+     k ≥ 1, so the rise is counted as area. The size of these steps says nothing about the rule's u terms (its channel
+     bases are far larger, with section 133's gaps 22 to 64 times smaller per ω_ch step); only their Φ-independence is
+     tested here.
+  5. So P_pwf's rows support the plan sections 130 to 132 proposed for P_ver: Φ at ω 7 with P_pwf's channels at a lower
+     ω, u_ω from the Φ step 6 → 7 on the main channel build plus the channel step at the main Φ, and a separability term
+     read from Φ(4) up (proposal; one pair of channel builds, at small ω_ch). The cross term is a small fraction of the
+     channel step but not of the Φ step, so, as for ³S, the rule should measure it at its main build or bound it by
+     half the Φ step 6 → 7.
+- **Predictions**, written before the outputs (`/tmp`, copied here): smoke (1) every field and row equal: right; (2)
+  merge equal: right; (3) (a) and (e) below 10⁻⁶⁰, radius below 10⁻⁵⁰: right; (4) the smoke under 4 minutes beside the
+  fast tests: wrong (4.7 minutes). Separation: (5) the channel step the same within 5 % from Φ(4) to Φ(7) in B and Q:
+  right (0.22 %); (6) a Φ step agrees between the builds within 20 % from Φ(4) on, in B and Q: right in Q (10 % to
+  11 %), wrong in B (21 % at 5 → 6, 32 % at 6 → 7); (7) the channel step larger than any Φ step from Φ(4) up: right;
+  (8) Φ(2) and Φ(3) off the Φ(4) to Φ(7) channel step by more than 5 % in B or Q: wrong (1.4 % at most); (9) guards
+  below 10⁻⁶⁰ in every record: right ((a) 2.7 × 10⁻⁷⁷ at most, (e) 1.5 × 10⁻¹⁰⁰); (10) 4 to 8 minutes per Φ at ω_ch 3
+  at Φ(7), the ω_ch 3 job 20 to 35 minutes: wrong (10.2 minutes at Φ(7); Φ(4) to Φ(7) took 35 minutes).
+- Not covered: P_pwf's ³Pᵉ and ³Dᵉ bases for the rule (section 128's open item 2); a set step at fixed ω_ch (only the
+  ω_ch step was tested); ω_ch above 3; the sum of the parts' rows into the estimator's (with ⟨P²⟩_N, section 87); the
+  driver on more than 3 workers.
+- A decision: to finish in time, a second process made Φ(3) on the ω_ch 3 channels (its own channel build, 51 s), and
+  the first process, which would have made it next, was stopped after writing its Φ(2) record, by its process number
+  and its three workers' (no other process was touched). Every record was made by the same code and checked against run
+  117's gaps records.
+- My slips: the order slip of section 0, and near the end a `tail` of the journal and a `git diff` hunk header that printed one line of `helium/TASKS.md` outside W3c's entry (both in section 0; nothing of W3's or W3b's seen).
+- Cost: `smoke` 4.7 minutes on 2 workers beside the fast tests; the tests 61 s (75 s with `tests/test_w3c_el1p_rows.py`);
+  the fast tests in three shards of 8.2 to 8.9 minutes (602, 648 and 538 passed, 6 skipped in all) from a blind copy
+  made before any change of this run, partly beside the smoke. `sep` at ω_ch 2 on 2 workers: the channel build 31 s,
+  each Φ (phi, then attach and rows) 2.6 minutes at Φ(2) to 7.4 at Φ(7), 27 minutes in all; at ω_ch 3 on 3 workers: the
+  build 67 s, each Φ 5.6 minutes at Φ(2) to 10.2 at Φ(7) (Φ(3) 8.0 minutes on 2 workers in the second process), the two
+  jobs side by side. Memory: row workers up to 2.3 GB resident at ω_ch 3 (`ps`, shared pages counted), 10 GB of 15 in
+  use at the peak with both jobs.

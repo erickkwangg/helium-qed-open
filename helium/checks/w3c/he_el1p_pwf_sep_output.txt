@@ -1,0 +1,79 @@
+he_el1p_pwf_rows.py sep_read (W3c run 118): P_pwf's rows with Phi(omega_Phi) on chan_for's r2xa channels at omega_ch [2, 3] (exploratory; never a basis of the rule), through the draft estimator (he_el1p.estimate, every constant 0, each part's 2³S pole in closed form at its record's k0). Parts: B and A (delta psi's two forms of T_A), Q (T_Q), and B + Q. Estimates; no value of E_L1.
+channels: omega_ch 2: {'S': 176, 'Pe': 145, 'De': 417}; omega_ch 3: {'S': 334, 'Pe': 289, 'De': 835}
+part B: lin I1 (constants 0) per (omega_Phi, omega_ch):
+  Phi(2): omega_ch 2: 6821.20669 (Q_pole -311.084); omega_ch 3: 6943.75952 (Q_pole -311.082)
+  Phi(3): omega_ch 2: 6801.011092 (Q_pole -334.982); omega_ch 3: 6921.141618 (Q_pole -334.98)
+  Phi(4): omega_ch 2: 6812.18967 (Q_pole -334.463); omega_ch 3: 6933.001271 (Q_pole -334.462)
+  Phi(5): omega_ch 2: 6809.131687 (Q_pole -340.314); omega_ch 3: 6929.676187 (Q_pole -340.313)
+  Phi(6): omega_ch 2: 6809.972319 (Q_pole -340.496); omega_ch 3: 6930.73463 (Q_pole -340.495)
+  Phi(7): omega_ch 2: 6809.694877 (Q_pole -341.792); omega_ch 3: 6930.328609 (Q_pole -341.79)
+  basis step omega_ch 2 -> 3 at fixed Phi: Phi(2) 122.55283 (its Q_pole share 0.002012); Phi(3) 120.13053 (its Q_pole share 0.001796); Phi(4) 120.8116 (its Q_pole share 0.001021); Phi(5) 120.5445 (its Q_pole share 0.001074); Phi(6) 120.76231 (its Q_pole share 0.001205); Phi(7) 120.63373 (its Q_pole share 0.00129)
+    from Phi(4) on: 120.5445 to 120.8116, spread 0.00221 of its mean
+  Phi step 2 -> 3 (alone not an I1 value: constants 0): on omega_ch 2 -20.195598, on omega_ch 3 -22.617901; b - a (the cross term, an I1 value) -2.4223, 0.107 of b's step and 0.0198 of the basis step at Phi(2)
+  Phi step 3 -> 4 (alone not an I1 value: constants 0): on omega_ch 2 11.178578, on omega_ch 3 11.859652; b - a (the cross term, an I1 value) 0.681074, 0.0574 of b's step and 0.00567 of the basis step at Phi(3)
+  Phi step 4 -> 5 (alone not an I1 value: constants 0): on omega_ch 2 -3.0579833, on omega_ch 3 -3.3250833; b - a (the cross term, an I1 value) -0.2671, 0.0803 of b's step and 0.00221 of the basis step at Phi(4)
+  Phi step 5 -> 6 (alone not an I1 value: constants 0): on omega_ch 2 0.84063249, on omega_ch 3 1.0584422; b - a (the cross term, an I1 value) 0.21781, 0.206 of b's step and 0.00181 of the basis step at Phi(5)
+  Phi step 6 -> 7 (alone not an I1 value: constants 0): on omega_ch 2 -0.27744218, on omega_ch 3 -0.40602081; b - a (the cross term, an I1 value) -0.128579, 0.317 of b's step and 0.00106 of the basis step at Phi(6)
+  node by node (no estimator): D(Phi, k) = k [smooth_B(omega_ch 3) - smooth_B(omega_ch 2)]; per panel, max_k |D(Phi', k) - D(Phi, k)| / max_k |D(Phi, k)| for consecutive Phi:
+    Phi 2 -> 3: P0 1.0 (max |D| 0.0002138); P1 0.0247 (max |D| 0.03553); P2 0.0226 (max |D| 0.0714)
+    Phi 3 -> 4: P0 0.0139 (max |D| 0.0004254); P1 0.00534 (max |D| 0.03465); P2 0.00536 (max |D| 0.06979)
+    Phi 4 -> 5: P0 0.055 (max |D| 0.0004307); P1 0.00634 (max |D| 0.03484); P2 0.00443 (max |D| 0.07016)
+    Phi 5 -> 6: P0 0.000585 (max |D| 0.0004543); P1 0.00399 (max |D| 0.03462); P2 0.00289 (max |D| 0.06985)
+    Phi 6 -> 7: P0 0.0103 (max |D| 0.0004543); P1 0.00144 (max |D| 0.03476); P2 0.00071 (max |D| 0.07005)
+part A: lin I1 (constants 0) per (omega_Phi, omega_ch):
+  Phi(2): omega_ch 2: 6811.059322 (Q_pole -301.098); omega_ch 3: 6932.426131 (Q_pole -301.096)
+  Phi(3): omega_ch 2: 6809.767813 (Q_pole -336.093); omega_ch 3: 6930.377477 (Q_pole -336.091)
+  Phi(4): omega_ch 2: 6809.880692 (Q_pole -332.334); omega_ch 3: 6930.349223 (Q_pole -332.333)
+  Phi(5): omega_ch 2: 6809.913287 (Q_pole -340.72); omega_ch 3: 6930.596428 (Q_pole -340.719)
+  Phi(6): omega_ch 2: 6809.7224 (Q_pole -340.403); omega_ch 3: 6930.44173 (Q_pole -340.401)
+  Phi(7): omega_ch 2: 6809.818765 (Q_pole -341.797); omega_ch 3: 6930.47301 (Q_pole -341.796)
+  basis step omega_ch 2 -> 3 at fixed Phi: Phi(2) 121.36681 (its Q_pole share 0.001995); Phi(3) 120.60966 (its Q_pole share 0.001825); Phi(4) 120.46853 (its Q_pole share 0.001044); Phi(5) 120.68314 (its Q_pole share 0.0009906); Phi(6) 120.71933 (its Q_pole share 0.00126); Phi(7) 120.65424 (its Q_pole share 0.001268)
+    from Phi(4) on: 120.46853 to 120.71933, spread 0.00208 of its mean
+  Phi step 2 -> 3 (alone not an I1 value: constants 0): on omega_ch 2 -1.291509, on omega_ch 3 -2.0486532; b - a (the cross term, an I1 value) -0.757144, 0.37 of b's step and 0.00624 of the basis step at Phi(2)
+  Phi step 3 -> 4 (alone not an I1 value: constants 0): on omega_ch 2 0.11287868, on omega_ch 3 -0.02825413; b - a (the cross term, an I1 value) -0.141133, 5.0 of b's step and 0.00117 of the basis step at Phi(3)
+  Phi step 4 -> 5 (alone not an I1 value: constants 0): on omega_ch 2 0.032595534, on omega_ch 3 0.24720488; b - a (the cross term, an I1 value) 0.214609, 0.868 of b's step and 0.00178 of the basis step at Phi(4)
+  Phi step 5 -> 6 (alone not an I1 value: constants 0): on omega_ch 2 -0.19088739, on omega_ch 3 -0.15469818; b - a (the cross term, an I1 value) 0.0361892, 0.234 of b's step and 0.0003 of the basis step at Phi(5)
+  Phi step 6 -> 7 (alone not an I1 value: constants 0): on omega_ch 2 0.096365493, on omega_ch 3 0.031279886; b - a (the cross term, an I1 value) -0.0650856, 2.08 of b's step and 0.000539 of the basis step at Phi(6)
+  node by node (no estimator): D(Phi, k) = k [smooth_A(omega_ch 3) - smooth_A(omega_ch 2)]; per panel, max_k |D(Phi', k) - D(Phi, k)| / max_k |D(Phi, k)| for consecutive Phi:
+    Phi 2 -> 3: P0 1.19 (max |D| 0.0001957); P1 0.00723 (max |D| 0.0349); P2 0.00102 (max |D| 0.07033)
+    Phi 3 -> 4: P0 0.0171 (max |D| 0.0004258); P1 0.0114 (max |D| 0.03495); P2 0.00745 (max |D| 0.07026)
+    Phi 4 -> 5: P0 0.0463 (max |D| 0.0004331); P1 0.00617 (max |D| 0.03455); P2 0.00451 (max |D| 0.06973)
+    Phi 5 -> 6: P0 0.00355 (max |D| 0.0004531); P1 0.00155 (max |D| 0.03476); P2 0.000859 (max |D| 0.07005)
+    Phi 6 -> 7: P0 0.0121 (max |D| 0.0004547); P1 0.00334 (max |D| 0.03471); P2 0.00179 (max |D| 0.06999)
+part Q: lin I1 (constants 0) per (omega_Phi, omega_ch):
+  Phi(2): omega_ch 2: 47591.49549 (Q_pole -33.6933); omega_ch 3: 48645.97082 (Q_pole -33.6904)
+  Phi(3): omega_ch 2: 47470.58877 (Q_pole -34.2259); omega_ch 3: 48509.82986 (Q_pole -34.2231)
+  Phi(4): omega_ch 2: 47538.78243 (Q_pole -34.3659); omega_ch 3: 48582.63079 (Q_pole -34.3631)
+  Phi(5): omega_ch 2: 47518.72019 (Q_pole -34.4317); omega_ch 3: 48560.24675 (Q_pole -34.4289)
+  Phi(6): omega_ch 2: 47525.64569 (Q_pole -34.4507); omega_ch 3: 48568.06714 (Q_pole -34.4479)
+  Phi(7): omega_ch 2: 47523.06438 (Q_pole -34.4554); omega_ch 3: 48565.17577 (Q_pole -34.4526)
+  basis step omega_ch 2 -> 3 at fixed Phi: Phi(2) 1054.4753 (its Q_pole share 0.00288); Phi(3) 1039.2411 (its Q_pole share 0.002838); Phi(4) 1043.8484 (its Q_pole share 0.002813); Phi(5) 1041.5266 (its Q_pole share 0.002817); Phi(6) 1042.4214 (its Q_pole share 0.002817); Phi(7) 1042.1114 (its Q_pole share 0.002817)
+    from Phi(4) on: 1041.5266 to 1043.8484, spread 0.00223 of its mean
+  Phi step 2 -> 3 (alone not an I1 value: constants 0): on omega_ch 2 -120.90672, on omega_ch 3 -136.14096; b - a (the cross term, an I1 value) -15.2342, 0.112 of b's step and 0.0144 of the basis step at Phi(2)
+  Phi step 3 -> 4 (alone not an I1 value: constants 0): on omega_ch 2 68.193662, on omega_ch 3 72.800931; b - a (the cross term, an I1 value) 4.60727, 0.0633 of b's step and 0.00443 of the basis step at Phi(3)
+  Phi step 4 -> 5 (alone not an I1 value: constants 0): on omega_ch 2 -20.062239, on omega_ch 3 -22.384048; b - a (the cross term, an I1 value) -2.32181, 0.104 of b's step and 0.00222 of the basis step at Phi(4)
+  Phi step 5 -> 6 (alone not an I1 value: constants 0): on omega_ch 2 6.9254997, on omega_ch 3 7.8203902; b - a (the cross term, an I1 value) 0.89489, 0.114 of b's step and 0.000859 of the basis step at Phi(5)
+  Phi step 6 -> 7 (alone not an I1 value: constants 0): on omega_ch 2 -2.5813034, on omega_ch 3 -2.8913683; b - a (the cross term, an I1 value) -0.310065, 0.107 of b's step and 0.000297 of the basis step at Phi(6)
+  node by node (no estimator): D(Phi, k) = k [smooth_Q(omega_ch 3) - smooth_Q(omega_ch 2)]; per panel, max_k |D(Phi', k) - D(Phi, k)| / max_k |D(Phi, k)| for consecutive Phi:
+    Phi 2 -> 3: P0 2.43 (max |D| 1.543e-5); P1 0.019 (max |D| 0.05074); P2 0.0163 (max |D| 0.145)
+    Phi 3 -> 4: P0 0.108 (max |D| 3.88e-5); P1 0.00547 (max |D| 0.04978); P2 0.00503 (max |D| 0.1427)
+    Phi 4 -> 5: P0 0.0433 (max |D| 4.263e-5); P1 0.003 (max |D| 0.05005); P2 0.00254 (max |D| 0.1434)
+    Phi 5 -> 6: P0 0.000985 (max |D| 4.385e-5); P1 0.000516 (max |D| 0.0499); P2 0.000638 (max |D| 0.143)
+    Phi 6 -> 7: P0 0.00105 (max |D| 4.385e-5); P1 3.73e-5 (max |D| 0.04992); P2 0.000151 (max |D| 0.1431)
+part B+Q: lin I1 (constants 0) per (omega_Phi, omega_ch):
+  Phi(2): omega_ch 2: 54412.70218 (Q_pole -344.778); omega_ch 3: 55589.73034 (Q_pole -344.773)
+  Phi(3): omega_ch 2: 54271.59986 (Q_pole -369.208); omega_ch 3: 55430.97148 (Q_pole -369.203)
+  Phi(4): omega_ch 2: 54350.9721 (Q_pole -368.829); omega_ch 3: 55515.63207 (Q_pole -368.825)
+  Phi(5): omega_ch 2: 54327.85187 (Q_pole -374.746); omega_ch 3: 55489.92293 (Q_pole -374.742)
+  Phi(6): omega_ch 2: 54335.61801 (Q_pole -374.947); omega_ch 3: 55498.80177 (Q_pole -374.943)
+  Phi(7): omega_ch 2: 54332.75926 (Q_pole -376.247); omega_ch 3: 55495.50438 (Q_pole -376.243)
+  basis step omega_ch 2 -> 3 at fixed Phi: Phi(2) 1177.0282 (its Q_pole share 0.004892); Phi(3) 1159.3716 (its Q_pole share 0.004634); Phi(4) 1164.66 (its Q_pole share 0.003834); Phi(5) 1162.0711 (its Q_pole share 0.00389); Phi(6) 1163.1838 (its Q_pole share 0.004022); Phi(7) 1162.7451 (its Q_pole share 0.004107)
+    from Phi(4) on: 1162.0711 to 1164.66, spread 0.00223 of its mean
+  Phi step 2 -> 3 (alone not an I1 value: constants 0): on omega_ch 2 -141.10232, on omega_ch 3 -158.75886; b - a (the cross term, an I1 value) -17.6565, 0.111 of b's step and 0.015 of the basis step at Phi(2)
+  Phi step 3 -> 4 (alone not an I1 value: constants 0): on omega_ch 2 79.372241, on omega_ch 3 84.660583; b - a (the cross term, an I1 value) 5.28834, 0.0625 of b's step and 0.00456 of the basis step at Phi(3)
+  Phi step 4 -> 5 (alone not an I1 value: constants 0): on omega_ch 2 -23.120223, on omega_ch 3 -25.709132; b - a (the cross term, an I1 value) -2.58891, 0.101 of b's step and 0.00222 of the basis step at Phi(4)
+  Phi step 5 -> 6 (alone not an I1 value: constants 0): on omega_ch 2 7.7661322, on omega_ch 3 8.8788324; b - a (the cross term, an I1 value) 1.1127, 0.125 of b's step and 0.000958 of the basis step at Phi(5)
+  Phi step 6 -> 7 (alone not an I1 value: constants 0): on omega_ch 2 -2.8587456, on omega_ch 3 -3.2973891; b - a (the cross term, an I1 value) -0.438644, 0.133 of b's step and 0.000377 of the basis step at Phi(6)
+against run 117's gaps records (he_el1p_pwf_gaps.json, the same channels and Phi): 12 of 12 records there; k0 equal, limits equal to 1e-14 and A1's parts equal: True
+guards (a) and (e) per record: (2, 2): (a) max 1.2e-78, (e) max 4.5e-106; (2, 3): (a) max 2.7e-77, (e) max 6.1e-101; (3, 2): (a) max 1.1e-78, (e) max 8.2e-106; (3, 3): (a) max 2.7e-77, (e) max 1.2e-100; (4, 2): (a) max 1.1e-78, (e) max 5.3e-106; (4, 3): (a) max 2.7e-77, (e) max 1.4e-100; (5, 2): (a) max 1.1e-78, (e) max 1.3e-106; (5, 3): (a) max 2.7e-77, (e) max 1.5e-100; (6, 2): (a) max 1.1e-78, (e) max 1.9e-106; (6, 3): (a) max 2.7e-77, (e) max 1.4e-100; (7, 2): (a) max 1.1e-78, (e) max 4.7e-106; (7, 3): (a) max 2.7e-77, (e) max 9.6e-101
+seconds per record (phi, attach, rows on workers): (2, 2): 23, 88, 133.0 on 2; (2, 3): 37, 90, 301.0 on 3; (3, 2): 33, 91, 172.0 on 2; (3, 3): 33, 116, 446.0 on 2; (4, 2): 57, 98, 144.4 on 2; (4, 3): 49, 109, 343.8 on 3; (5, 2): 58, 120, 199.2 on 2; (5, 3): 65, 157, 408.4 on 3; (6, 2): 128, 126, 175.8 on 2; (6, 3): 99, 168, 417.9 on 3; (7, 2): 201, 189, 239.8 on 2; (7, 3): 149, 183, 465.6 on 3

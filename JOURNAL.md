@@ -6540,3 +6540,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value was formed.
 - Next: as in run 117's first entry, starting with P_pwf's row driver (node solves in parallel) and its rows' separation test at small ω.
 - Status: in progress
+
+## 2026-12-27 20:30 UTC — W3c Blind check of W3 (run 118)
+- Did: Run 118 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (feba8d0), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed W3c's own journal entries before the helper script. Near the end I also ran a `tail` of the journal, which the rule forbids; it showed only two lines of W3c's own run 117 entry. A `git diff` header printed one generic line of the task list outside W3c's entry. Nothing of W3's or W3b's results was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** E_L1 of 2³P has two parts, P_ver and P_pwf. Runs 114 to 117 showed for P_ver that the costly channel bases can stay at a lower ω than the trial state Φ, and wrote P_ver's row driver. This run did both for P_pwf (NOTES.md section 134):
+    - `he_el1p_pwf_rows.py`, P_pwf's row driver: one channel build, then for each Φ its rows at the rule's 36 nodes, solved in parallel, with two accuracy guards and a merge step for jobs split by panel.
+    - the separation test: Φ(2) to Φ(7) on two channel builds, at ω_ch 2 and 3.
+- Found:
+  - **The driver gives exactly the old code's rows** on tiny bases: every field, to every digit, for two Φ.
+  - **P_pwf's channel step does not depend on Φ, from Φ(4) on.** Raising the channels' ω from 2 to 3 changes the rows by the same amount for Φ(4) to Φ(7), to 0.22 %, in each part. Φ(2) and Φ(3) are off by at most 1.4 %.
+  - **The cross term shrinks as Φ improves:** from 1.5 % of the channel step (Φ 2 → 3) to 0.04 % (6 → 7), 2 to 3 times smaller per step. Against a Φ step alone it is 6 % to 13 %.
+  - So both parts of E_L1 now support the cheaper plan: Φ at ω 7 with the channels at a lower ω (a proposal; one pair of small builds).
+  - The channel steps here are large (about 1 160 through the draft estimator) because these small bases miss the rows' large-k part. That size says nothing about the rule's bases; only the pattern across Φ was tested.
+  - My predictions, written before the outputs: right on the exact checks, the guards, the channel step's constancy and its size beside the Φ steps. Wrong on the smoke's time, on how well a Φ step matches in one part (up to 32 %, not within 20 %), on Φ(2) and Φ(3) (closer than I said) and on the ω_ch 3 times (10 minutes at Φ(7), not under 8).
+  - Tests: the fast set passed (1 788 passed, 6 skipped, in three shards of 8 to 9 minutes, from a copy of the repository made before any change of this run, without the lead's test files). New: `tests/test_w3c_el1p_pwf_rows.py` (5 tests, 61 s, marked slow); it passes with `tests/test_w3c_el1p_rows.py` (12 tests, 75 s). No existing code file changed.
+  - No new claim: no value of E_L1 was formed, and no row of the rule exists.
+  - My mistakes: the usual order slip, the late `tail`, and the `git diff` header.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: P_pwf's ³Pᵉ and ³Dᵉ bases for the rule (open item 2), the sum of the parts' rows into the estimator's, then the rule's u terms and guards, pushed before any of its rows, and a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 117): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 117:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress

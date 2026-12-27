@@ -373,9 +373,37 @@ def sep_read(path=SEP):
                 for o1, o2 in zip(both, both[1:]):
                     sa = L[(o2, a)][u][0] - L[(o1, a)][u][0]
                     sb = L[(o2, b)][u][0] - L[(o1, b)][u][0]
-                    lines.append(f"  Phi step {o1} -> {o2}: on omega_ch {a} {mp.nstr(sa, 8)}, on omega_ch {b} "
-                                 f"{mp.nstr(sb, 8)}; b - a {mp.nstr(sb - sa, 6)} "
-                                 f"({mp.nstr(abs(sb - sa) / abs(sb), 3)} of b's step)")
+                    ds = L[(o1, b)][u][0] - L[(o1, a)][u][0]
+                    lines.append(f"  Phi step {o1} -> {o2} (alone not an I1 value: constants 0): on omega_ch {a} "
+                                 f"{mp.nstr(sa, 8)}, on omega_ch {b} {mp.nstr(sb, 8)}; b - a (the cross term, an I1 "
+                                 f"value) {mp.nstr(sb - sa, 6)}, {mp.nstr(abs(sb - sa) / abs(sb), 3)} of b's step and "
+                                 f"{mp.nstr(abs(sb - sa) / abs(ds), 3)} of the basis step at Phi({o1})")
+                if u != "B+Q":
+                    lines.append(f"  node by node (no estimator): D(Phi, k) = k [smooth_{u}(omega_ch {b}) - "
+                                 f"smooth_{u}(omega_ch {a})]; per panel, max_k |D(Phi', k) - D(Phi, k)| / max_k "
+                                 "|D(Phi, k)| for consecutive Phi:")
+                    for o1, o2 in zip(both, both[1:]):
+                        parts_ = []
+                        for pan in ("P0", "P1", "P2"):
+                            def D(om):
+                                ra = {r["k"]: r for r in recs[(om, a)]["rows"] if r["panel"] == pan}
+                                rb = {r["k"]: r for r in recs[(om, b)]["rows"] if r["panel"] == pan}
+                                return {k: mp.mpf(k) * (mp.mpf(rb[k][f"{u} smooth"]) - mp.mpf(ra[k][f"{u} smooth"]))
+                                        for k in ra}
+                            d1, d2 = D(o1), D(o2)
+                            top = max(abs(v) for v in d1.values())
+                            parts_.append(f"{pan} {mp.nstr(max(abs(d2[k] - d1[k]) for k in d1) / top, 3)} "
+                                          f"(max |D| {mp.nstr(top, 4)})")
+                        lines.append(f"    Phi {o1} -> {o2}: " + "; ".join(parts_))
+    gaps = json.load(open(F.GAP_OUT, encoding="utf-8")) if os.path.exists(F.GAP_OUT) else {}
+    with mp.workdps(30):
+        hit = [(key, r) for key, r in sorted(recs.items()) if f"{key[0]} {key[1]} {SEP_LADDER} extra0" in gaps]
+        agree = all(r["k0"] == g["k0"] and all(abs(mp.mpf(r["limit"][u]) - mp.mpf(g["limit"][u])) < mp.mpf("1e-14")
+                                                and r["A1 direct"][u] == mp.nstr(mp.mpf(g["A1 direct"][u]), 16)
+                                                for u in PARTS)
+                    for (key, r), g in ((h, gaps[f"{h[0][0]} {h[0][1]} {SEP_LADDER} extra0"]) for h in hit))
+    lines.append(f"against run 117's gaps records (he_el1p_pwf_gaps.json, the same channels and Phi): {len(hit)} of "
+                 f"{len(recs)} records there; k0 equal, limits equal to 1e-14 and A1's parts equal: {agree}")
     lines.append("guards (a) and (e) per record: " + "; ".join(
         f"({om}, {c}): (a) max {max(abs(float(v)) for r in recs[(om, c)]['rows'] if '(a)' in r for v in r['(a)'].values()):.1e}, "
         f"(e) max {max(abs(float(v)) for r in recs[(om, c)]['rows'] if '(e)' in r and isinstance(r['(e)'], dict) for v in r['(e)'].values()):.1e}"
