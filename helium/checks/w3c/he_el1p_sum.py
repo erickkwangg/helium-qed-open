@@ -500,7 +500,24 @@ def g1_read(show=True):
                   f"P_ver {r['sizes ver']}): g1 (B) {mp.nstr(r['g1 B'], 4)}, (A) {mp.nstr(r['g1 A'], 4)}; rows' "
                   f"convention (B) {mp.nstr(r['g1 B rows' + chr(39) + ' convention'], 4)}; T_Q,N(0) - closed "
                   f"{mp.nstr(r['T_Q,N(0) - closed'], 4)}; P_L1(0) {mp.nstr(r['P_L1(0)'], 14)}")
+        print("  g1's Phi steps p -> q on each channel combination (form (B); form (A) in brackets):")
+        for (oc, name), st in g1_steps(out).items():
+            print(f"    omega_ch {oc}, {name}: " + "; ".join(
+                f"{p} -> {q} {mp.nstr(b, 4)} [{mp.nstr(a, 4)}]" for (p, q), (b, a) in st.items()))
     return out
+
+
+def g1_steps(out):
+    """{(omega_ch, pairing): {(p, q): (step in form (B), step in form (A))}} over consecutive Phi on each combination."""
+    by = {}
+    for r in out:
+        by.setdefault((r["omega_ch"], r["pairing"]), {})[r["omega_phi"]] = r
+    res = {}
+    for key in sorted(by):
+        oms = sorted(by[key])
+        res[key] = {(p, q): (by[key][q]["g1 B"] - by[key][p]["g1 B"], by[key][q]["g1 A"] - by[key][p]["g1 A"])
+                    for p, q in zip(oms[:-1], oms[1:]) if q == p + 1}
+    return res
 
 
 def main(argv):

@@ -6647,3 +6647,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - My slip: one more `tail` of the journal, right after writing this entry; it showed only this entry's last lines.
 - Next: as in run 120's first entry: Φ's B₁, C₁ and D₁ for 2³P in code, then the rule's u terms and text, pushed before any of its rows, and a `needs-spark` task for them.
 - Status: in progress
+
+## 2026-12-27 22:19 UTC — W3c Blind check of W3 (run 120, after the second push)
+- Did: Still run 120, still blind. I added Φ(4) and Φ(5) to the k = 0 guard test (two jobs of 5 to 7 minutes), after writing down what I expected.
+- Found:
+  - **Each step of Φ changes g1 by the same amount on every channel basis** (to 0.2 %). The steps alternate in sign and shrink about 3.4 and 3.7 times: −1.10 × 10⁻², +3.28 × 10⁻³, −8.87 × 10⁻⁴.
+  - If they keep shrinking so, Φ(7)'s own share of g1 is about −2 × 10⁻⁴, and the ω_ch 3 channels' about −2.5 × 10⁻⁴ (an estimate from a simple model).
+  - With Φ(4) or Φ(5) g1 exceeds the draft's 10⁻³, so the trial state needs ω 6 or more, as section 89 found.
+  - My predictions: all four right.
+  - Tests: `tests/test_w3c_el1p_sum.py` (5 tests) and `tests/test_w3c_el1p_estimator.py` pass (14 tests, 1.5 s).
+  - No new claim: no value of E_L1 was formed.
+- Next: as in run 120's first entry.
+- Status: in progress

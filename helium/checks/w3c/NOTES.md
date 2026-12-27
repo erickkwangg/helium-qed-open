@@ -16323,3 +16323,26 @@ I1 of helium rows is formed.
     and the one node 192 to 352 s (ω_ch 2: 277 s for Φ(7), 192 s for Φ(6); ω_ch 3: 352 and 265 s), P_L1(0)'s closed
     form 4 to 9 s more; 2.4 to 2.7 GB resident at most.
   - My slip: a late `tail` of the journal, after writing this run's second entry (section 0; it showed only that entry's end).
+- **Then Φ(4) and Φ(5)** on the same channel builds (two more jobs; the reader now prints g1's Φ steps, `g1_steps`;
+  P_ver's stored records hold the plain pairing at ω_ch 3 only for Φ(6) and Φ(7)). g1's Φ steps in form (B):
+
+  | ω_ch, pairing | 4 → 5 | 5 → 6 | 6 → 7 |
+  |---|---|---|---|
+  | 2, plain | −1.099 × 10⁻² | +3.279 × 10⁻³ | −8.851 × 10⁻⁴ |
+  | 2, richer | −1.100 × 10⁻² | +3.283 × 10⁻³ | −8.867 × 10⁻⁴ |
+  | 3, richer | −1.100 × 10⁻² | +3.276 × 10⁻³ | −8.874 × 10⁻⁴ |
+
+  (form (A): +3.16 × 10⁻², −1.20 × 10⁻² and +3.83 × 10⁻³ on all three.)
+  1. Every Φ step is the same on every channel combination to 0.2 %. The steps alternate in sign and shrink by
+     0.298 and 0.270 a step (form (A) 0.38 and 0.32), as section 89's coupled g1 did.
+  2. The reading of item 4 above, with this ratio: if Φ's part shrinks by the last ratio again, it is about +7 × 10⁻⁴
+     at Φ(6) and −1.9 to −2.0 × 10⁻⁴ at Φ(7) (q = −0.270 or −0.298), and the ω_ch 3 channels' part about −2.5 × 10⁻⁴
+     (ω_ch 2's −4.6 × 10⁻³ plain and −1.2 × 10⁻³ richer). These rest on a geometric model, an estimate.
+  3. With Φ(4) or Φ(5) g1 exceeds 10⁻³ on every channel basis here (up to 8.2 × 10⁻³), so section 89's "ω_Φ ≥ 6"
+     stands for the decoupled plan too.
+  - Predictions, written before the outputs (`/tmp`, copied here): (15) the step 5 → 6 the same on every combination to
+    1 %: right (0.2 %). (16) opposite in sign to 6 → 7 and 2 to 6 times larger: right (3.7 times). (17) the step 4 → 5
+    opposite to 5 → 6 and 2 to 6 times larger: right (3.35 times). (18) the ω_ch 2 job under 10 minutes and the ω_ch 3
+    job under 12: right (4.7 and 6.6 minutes).
+  - Cost: per Φ (Φ with δψ, the sources and the one node) 106 to 198 s, one process per job, side by side; 2.0 and
+    2.3 GB resident at most.

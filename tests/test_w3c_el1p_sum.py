@@ -135,7 +135,13 @@ def test_g1_decoupled_records():
     if not files:
         pytest.skip("no k = 0 records")
     out = S.g1_read(show=False)
-    assert len(out) == 2 * len(files)
+    seen = {}
+    for r in out:
+        seen.setdefault((r["omega_ch"], r["omega_phi"]), set()).add(r["pairing"])
+    assert len(seen) == len(files)          # every record pairs at least once
+    for (oc, om), prs in seen.items():
+        if om in (6, 7):                    # P_ver's stored records hold both pairings there
+            assert prs == {"plain", "richer"}, (oc, om)
     for r in out:
         assert abs((r["g1 B"] - r["g1 A"]) - r["T_B(0) - T_A(0)"]) < mp.mpf("1e-25")
         assert abs((r["g1 B"] - r["g1 B rows' convention"]) - r["c_N"]) < mp.mpf("1e-25")
