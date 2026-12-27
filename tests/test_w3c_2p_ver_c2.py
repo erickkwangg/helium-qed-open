@@ -73,6 +73,40 @@ def test_small_build_and_reader(monkeypatch):
     assert abs(dict(d["points"])[100] - y) < mp.mpf("1e-20")
 
 
+@pytest.mark.slow
+def test_small_pe_build_and_reader(monkeypatch):
+    """Run 96: the word chan=Pe at omega 1 on a one-kappa ladder (10), degree <= 2 and c <= 2: P_ver's ³Pᵉ part is
+    stored under its own "Pe " key, the swap is undone, Phi is the same, the basis constant c_Pe (a projection's norm)
+    does not fall, the ³S readers ignore the record, and step's "add Pe" and pair read the change of Y_Pe alike."""
+    tmp = tempfile.mkdtemp()
+    monkeypatch.setitem(pw.LADDERS, "w3c96", ("10",))
+    monkeypatch.setattr(hc2, "OUT", os.path.join(tmp, "c2.json"))
+    monkeypatch.setattr(hc2.vl, "OUT", os.path.join(tmp, "plain.json"))
+    ks = ("0", "1", "10", "100", "1000", "10000")
+    p = hc2.vpe.rows_one(1, "w3c96", 1, "Pe", ks)
+    hc2.vl.store(p)
+    r = hc2.build("w3c96", 1, 1, ["raise=2", "cmax=2", "chan=Pe"], ks=ks)
+    assert C.chan_for is hc2.ORIGINAL
+    assert list(json.load(open(hc2.OUT))) == ["Pe 1 w3c96 cap+2 cmax2"] and r["chan"] == "Pe"
+    assert list(r["sizes"]) == ["Pe"] and r["sizes"]["Pe"] > p["sizes"]["Pe"]
+    assert hc2.sizes("w3c96", 1, 0, 2, 1, 2, "Pe") == (p["sizes"]["Pe"], r["sizes"]["Pe"])
+    assert r["E"] == p["E"] and r["<P^2>"] == p["<P^2>"] and r["<H_B>"] == p["<H_B>"]
+    mp.mp.dps = 30
+    assert mp.mpf(r["c_L"]["Pe"]) >= mp.mpf(p["c_L"]["Pe"])
+    v = hc2.step(1, "w3c96")
+    assert not v["add"] and not v["extra"] and not v["extra Pe"]
+    d = v["add Pe"]["Pe 1 w3c96 cap+2 cmax2"]
+    assert d["against"] == "1 w3c96" and d["sizes"] == (p["sizes"]["Pe"], r["sizes"]["Pe"])
+    assert [k for k, _ in d["points"]] == [10, 100, 1000, 10000]
+    rows = {e["k"]: e for e in r["rows"]}, {e["k"]: e for e in p["rows"]}
+    y = 100 * ((mp.mpf(rows[0]["100"]["Pe"]) - mp.mpf(r["c_L"]["Pe"]))
+               - (mp.mpf(rows[1]["100"]["Pe"]) - mp.mpf(p["c_L"]["Pe"])))
+    assert abs(dict(d["points"])[100] - y) < mp.mpf("1e-20")
+    pts, i, sz = hc2.pair("Pe 1 w3c96 cap+2 cmax2", "1 w3c96")
+    assert sz == d["sizes"] and i == d["integral"] and pts == d["points"]
+    assert hc2.key_of(4, "r2xa", 1, 1, 1, 2, "Pe") == "Pe 4 r2xa extra1 cap+1 cmax2" and hc2.chan_of(["chan=Pe"]) == "Pe"
+
+
 def test_stored_c2_step_of_p_ver_s():
     """The stored builds at omega 4 on r2xa (run 95): the c = 2 functions move P_ver's ³S part by about +0.150 in I1
     below 1e4 at extra 0 (1.76 plain extra steps, section 104's +0.0855) and by about +0.079 at extra1, with the basis

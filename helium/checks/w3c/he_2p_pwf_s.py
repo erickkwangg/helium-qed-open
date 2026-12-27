@@ -33,6 +33,9 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_pwf_s.py rows LADDER OMEG
       python helium/checks/w3c/he_2p_pwf_s.py sizes LADDER OMEGA VARIANT [VARIANT ...]
       python helium/checks/w3c/he_2p_pwf_s.py pair LADDER A B [A B ...]    (run 95: variant A against variant B, both
                                                                             stored; Delta I1 too where both are dense)
+
+Run 96 (NOTES.md section 112): in `pair` a name may end in |O1,O2,... for a record built with others=O1,O2,...
+(for example "steepc2+cap1:2|3/5,2,5/2"), and a pair stored on the dense nodes only is read from those.
 """
 import json
 import os
@@ -372,6 +375,13 @@ def print_other_step(ladder="r2xa"):
               flush=True)
 
 
+def _rec(allr, omega, ladder, name, dense=False):
+    """Run 96: the stored record of a pair reader's name, VARIANT or VARIANT|O1,O2,... (the steep pairs' partners, as
+    the word others= of `rows`; default 3/5, 2), or None."""
+    variant, _, oth = name.partition("|")
+    return allr.get(key_of(omega, ladder, variant, dense, tuple(oth.split(",")) if oth else ("3/5", "2")))
+
+
 def pairs(ladder, wanted, omega=4, kmax=10000):
     """Run 95: for each (A, B) of stored variants (others 3/5, 2): A against B as k dT at the stored nodes and the
     limit's step (_diff), and, where both are stored on the dense nodes too, Delta I1 over [0, kmax] by the trapezoid
@@ -381,10 +391,12 @@ def pairs(ladder, wanted, omega=4, kmax=10000):
     allr = json.load(open(OUT))
     out = {}
     for a, b in wanted:
-        ra, rb = allr[key_of(omega, ladder, a)], allr[key_of(omega, ladder, b)]
+        ra, rb = _rec(allr, omega, ladder, a), _rec(allr, omega, ladder, b)
+        da, db = _rec(allr, omega, ladder, a, True), _rec(allr, omega, ladder, b, True)
+        if ra is None or rb is None:        # run 96: a pair stored on the dense nodes only
+            ra, rb = da, db
         assert ra["E2"] == rb["E2"] and ra["<Q>"] == rb["<Q>"] and ra["dpsi"] == rb["dpsi"], (a, b)
         d = _diff(ra, rb)
-        da, db = allr.get(key_of(omega, ladder, a, True)), allr.get(key_of(omega, ladder, b, True))
         if da is not None and db is not None:
             kb = {e["k"]: e["S"] for e in db["rows"]}
             d["I1"] = {}

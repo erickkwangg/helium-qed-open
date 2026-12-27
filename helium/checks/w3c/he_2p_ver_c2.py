@@ -23,8 +23,13 @@ he_2p_ver_pe.step) at the nodes k >= 10 and its trapezoid over [0, 1e4] (he_2p_l
 he_2p_ver_pe.step); and, where both extra 0 and extraN are stored with the same limits, the extra step on the enriched
 basis against the plain extra step (he_2p_ver_pe.extra_step's records).
 
-Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_c2.py build LADDER OMEGA WORKERS [extraN] [raise=R] [amax=A] [cmax=C]
-      python helium/checks/w3c/he_2p_ver_c2.py sizes LADDER OMEGA [extraN] [raise=R] [amax=A] [cmax=C]
+Run 96 (NOTES.md section 112): the word chan=Pe builds P_ver's ³Pᵉ part instead (he_2p_ver_pe.rows_one with L = "Pe",
+no pole) under the same swap, stored under "Pe " + key_of's key; `step` reads such records against the plain record's
+³Pᵉ entry (Y_Pe = k [p_Pe - c_Pe]) under "add Pe" and "extra Pe", leaving the ³S entries as they were; `pair` takes
+the channel from the records.
+
+Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_c2.py build LADDER OMEGA WORKERS [extraN] [raise=R] [amax=A] [cmax=C] [chan=Pe]
+      python helium/checks/w3c/he_2p_ver_c2.py sizes LADDER OMEGA [extraN] [raise=R] [amax=A] [cmax=C] [chan=Pe]
       python helium/checks/w3c/he_2p_ver_c2.py step [OMEGA [LADDER]]           (default 4 r2xa)
       python helium/checks/w3c/he_2p_ver_c2.py pair "KEY A" "KEY B" [...]     (record A against record B)
 """
@@ -55,9 +60,17 @@ def words_of(words):
     return extra, raise_, amax, cmax
 
 
-def key_of(omega, ladder, extra=0, raise_=0, amax=1, cmax=2):
-    return (f"{omega} {ladder}" + (f" extra{extra}" if extra else "") + f" cap+{raise_}"
-            + (f" amax{amax}" if amax != 1 else "") + (f" cmax{cmax}" if cmax != 1 else ""))
+def chan_of(words):
+    """Run 96: the channel built, chan=Pe or chan=S (default S)."""
+    chan = next((w[5:] for w in words if w.startswith("chan=")), "S")
+    if chan not in ("S", "Pe"):
+        raise SystemExit(f"chan={chan}: only S and Pe")
+    return chan
+
+
+def key_of(omega, ladder, extra=0, raise_=0, amax=1, cmax=2, chan="S"):
+    return (("Pe " if chan == "Pe" else "") + f"{omega} {ladder}" + (f" extra{extra}" if extra else "")
+            + f" cap+{raise_}" + (f" amax{amax}" if amax != 1 else "") + (f" cmax{cmax}" if cmax != 1 else ""))
 
 
 def plain_key(omega, ladder, extra=0):
@@ -78,14 +91,14 @@ def store(key, r):
         os.replace(tmp, OUT)
 
 
-def sizes(ladder, omega, extra=0, raise_=0, amax=1, cmax=2):
-    """The ³S channel's size on chan_for and on chan_for_cap at these limits (no matrices built)."""
+def sizes(ladder, omega, extra=0, raise_=0, amax=1, cmax=2, chan="S"):
+    """The ³S (run 96: or ³Pᵉ) channel's size on chan_for and on chan_for_cap at these limits (no matrices built)."""
     vpe.install()
     import he_2p_pwf as pw
     steep = pw.LADDERS[ladder]
-    old = C.chan_for(omega, vk_sets(), extra, steep=steep)["S"]
+    old = C.chan_for(omega, vk_sets(), extra, steep=steep)[chan]
     with cap.Swapped(raise_, amax, cmax):
-        new = C.chan_for(omega, vk_sets(), extra, steep=steep)["S"]
+        new = C.chan_for(omega, vk_sets(), extra, steep=steep)[chan]
     assert C.chan_for is ORIGINAL
     return len(old), len(new)
 
@@ -96,6 +109,8 @@ def vk_sets():
 
 def build(ladder, omega, workers, words=(), ks=vl.KS):
     extra, raise_, amax, cmax = words_of(words)
+    if chan_of(words) == "Pe":
+        return build_pe(ladder, omega, workers, extra, raise_, amax, cmax, ks)
     vpe.install()
     print(f"W3c run 95: P_ver's ³S part of 2³P on channel ladder {ladder} at omega {omega}, the steep pairs' total degree "
           f"<= omega - 1 + {raise_}, a <= {amax}, c <= {cmax} (he_2p_pwf_cap.chan_for_cap), {extra} extra powers on "
@@ -105,6 +120,22 @@ def build(ladder, omega, workers, words=(), ks=vl.KS):
     assert C.chan_for is ORIGINAL
     r.update({"raise": raise_, "amax": amax, "cmax": cmax, "S approx": True})
     store(key_of(omega, ladder, extra, raise_, amax, cmax), r)
+    print({k: v for k, v in r.items() if k != "rows"}, flush=True)
+    return r
+
+
+def build_pe(ladder, omega, workers, extra=0, raise_=0, amax=1, cmax=2, ks=vl.KS):
+    """Run 96: P_ver's ³Pᵉ part (he_2p_ver_pe.rows_one, L = "Pe": no pole, approximate solves) on chan_for_cap's ³Pᵉ
+    basis at these limits, stored under "Pe " + key_of's key with "chan": "Pe"."""
+    vpe.install()
+    print(f"W3c run 96: P_ver's ³Pᵉ part of 2³P on channel ladder {ladder} at omega {omega}, the steep pairs' total "
+          f"degree <= omega - 1 + {raise_}, a <= {amax}, c <= {cmax} (he_2p_pwf_cap.chan_for_cap), {extra} extra powers on "
+          "Phi's own sets (NOTES.md section 112). Estimates.", flush=True)
+    with cap.Swapped(raise_, amax, cmax):
+        r = vpe.rows_one(omega, ladder, workers, "Pe", ks, extra=extra)
+    assert C.chan_for is ORIGINAL
+    r.update({"raise": raise_, "amax": amax, "cmax": cmax, "chan": "Pe"})
+    store(key_of(omega, ladder, extra, raise_, amax, cmax, "Pe"), r)
     print({k: v for k, v in r.items() if k != "rows"}, flush=True)
     return r
 
@@ -126,9 +157,12 @@ def step(omega=4, ladder="r2xa", kmax=10000):
     mp.mp.dps = 30
     mine = json.load(open(OUT)) if os.path.exists(OUT) else {}
     plain = json.load(open(vl.OUT))
-    out = {"add": {}, "extra": {}}
+    out = {"add": {}, "extra": {}, "add Pe": {}, "extra Pe": {}}
     for key, r in mine.items():
         if r["omega"] != omega or r["ladder"] != ladder:
+            continue
+        if r.get("chan", "S") == "Pe":          # run 96: the ³Pᵉ part, read by step_pe
+            step_pe(out, key, r, mine, plain, omega, ladder, kmax)
             continue
         n = r.get("extra") or 0
         b = plain.get(plain_key(omega, ladder, n))
@@ -154,6 +188,29 @@ def step(omega=4, ladder="r2xa", kmax=10000):
     return out
 
 
+def step_pe(out, key, r, mine, plain, omega, ladder, kmax):
+    """Run 96: a ³Pᵉ record against the plain record's ³Pᵉ entry of the same extra (same Phi, asserted), into
+    out["add Pe"], and the extra step on the enriched basis against the plain one into out["extra Pe"]."""
+    n = r.get("extra") or 0
+    b = plain.get(plain_key(omega, ladder, n))
+    if b is None or "Pe" not in b["c_L"]:
+        return
+    assert r["E"] == b["E"] and r["<P^2>"] == b["<P^2>"] and r["<H_B>"] == b["<H_B>"], f"another Phi: {key}"
+    pts, i = _diff(r, b, "Pe", kmax)
+    out["add Pe"][key] = {"against": plain_key(omega, ladder, n), "sizes": (b["sizes"]["Pe"], r["sizes"]["Pe"]),
+                          "c_Pe": (mp.mpf(b["c_L"]["Pe"]), mp.mpf(r["c_L"]["Pe"])),
+                          "points": [(k, y) for k, y in pts if k >= 10], "integral": i}
+    if n:
+        lower = key_of(omega, ladder, n - 1, r["raise"], r["amax"], r["cmax"], "Pe")
+        pb = plain.get(plain_key(omega, ladder, n - 1))
+        if lower in mine and pb is not None and "Pe" in pb["c_L"]:
+            pts_e, i_e = _diff(r, mine[lower], "Pe", kmax)
+            pts_p, i_p = _diff(b, pb, "Pe", kmax)
+            pp = dict(pts_p)
+            out["extra Pe"][key] = {"against": lower, "integral": i_e, "plain integral": i_p, "ratio": i_e / i_p,
+                                    "points": [(k, y, y / pp[k] if pp.get(k) else None) for k, y in pts_e if k >= 10]}
+
+
 def print_step(omega=4, ladder="r2xa"):
     v = step(omega, ladder)
     print(f"W3c run 95: P_ver's ³S part of 2³P at omega {omega} on {ladder}: the steep pairs' enlarged limits against "
@@ -166,11 +223,17 @@ def print_step(omega=4, ladder="r2xa"):
               f"{mp.nstr(d['beta'][1] - d['beta'][0], 4)}", flush=True)
         print(f"    over [0, 1e4]: {mp.nstr(d['integral'], 5)}; change of Y_S at k = "
               + "; ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)}" for k, y in d["points"]), flush=True)
-    for key, d in v["extra"].items():
-        print(f"  extra step {d['against']} -> {key}: over [0, 1e4] {mp.nstr(d['integral'], 5)}, plain extra step "
-              f"{mp.nstr(d['plain integral'], 5)}, ratio {mp.nstr(d['ratio'], 4)}; per node (change, ratio to plain): "
-              + "; ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)} ({mp.nstr(q, 3) if q is not None else '-'})"
-                          for k, y, q in d["points"]), flush=True)
+    for part in ("extra", "extra Pe"):
+        for key, d in v[part].items():
+            print(f"  extra step {d['against']} -> {key}: over [0, 1e4] {mp.nstr(d['integral'], 5)}, plain extra step "
+                  f"{mp.nstr(d['plain integral'], 5)}, ratio {mp.nstr(d['ratio'], 4)}; per node (change, ratio to "
+                  "plain): " + "; ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)} ({mp.nstr(q, 3) if q is not None else '-'})"
+                                         for k, y, q in d["points"]), flush=True)
+    for key, d in v["add Pe"].items():       # run 96
+        print(f"  {key} against {d['against']} (³Pᵉ part, Y_Pe = k [p_Pe - c_Pe]): ³Pᵉ sizes {d['sizes'][0]} -> "
+              f"{d['sizes'][1]}; c_Pe change {mp.nstr(d['c_Pe'][1] - d['c_Pe'][0], 4)}", flush=True)
+        print(f"    over [0, 1e4]: {mp.nstr(d['integral'], 5)}; change of Y_Pe at k = "
+              + "; ".join(f"{mp.nstr(k, 6)}: {mp.nstr(y, 4)}" for k, y in d["points"]), flush=True)
 
 
 def pair(a, b, kmax=10000):
@@ -181,8 +244,9 @@ def pair(a, b, kmax=10000):
     plain = json.load(open(vl.OUT))
     ra, rb = (mine[x] if x in mine else plain[x] for x in (a, b))
     assert ra["E"] == rb["E"] and ra["<P^2>"] == rb["<P^2>"] and ra["<H_B>"] == rb["<H_B>"], (a, b)
-    pts, i = _diff(ra, rb, "S", kmax)
-    return [(k, y) for k, y in pts if k >= 10], i, (rb["sizes"]["S"], ra["sizes"]["S"])
+    L = ra.get("chan") or rb.get("chan") or "S"       # run 96: a ³Pᵉ record makes it the ³Pᵉ part
+    pts, i = _diff(ra, rb, L, kmax)
+    return [(k, y) for k, y in pts if k >= 10], i, (rb["sizes"][L], ra["sizes"][L])
 
 
 def print_pairs(wanted):
@@ -204,7 +268,7 @@ def main(argv):
         return
     if argv and argv[0] == "sizes":
         extra, raise_, amax, cmax = words_of(argv[3:])
-        print(sizes(argv[1], int(argv[2]), extra, raise_, amax, cmax))
+        print(sizes(argv[1], int(argv[2]), extra, raise_, amax, cmax, chan_of(argv[3:])))
         return
     if not argv or argv[0] == "step":
         print_step(int(argv[1]) if len(argv) > 1 else 4, argv[2] if len(argv) > 2 else "r2xa")

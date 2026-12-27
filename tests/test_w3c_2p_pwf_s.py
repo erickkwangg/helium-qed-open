@@ -196,3 +196,38 @@ def test_extra_steps_vanish_on_the_c2_and_cap_basis():
     assert c2["added"] == 192
     for p in ("B", "Q"):
         assert 0 < c2["rows"]["10000"][p] / c1["rows"]["10000"][p] < mp.mpf("0.01"), p
+
+
+def test_partner_five_halves_basis_on_the_c2_and_cap_basis():
+    """Run 96: with the word others=3/5,2,5/2 the variants steepc2+cap1:2 and extra1+steepc2+cap1:2 are
+    he_2p_pwf_cap.chan_for_cap's ³S bases at RAISE 1, CMAX 2 with the partners 3/5, 2, 5/2 (as multisets; 1 126 and
+    1 178 functions, 336 more than with 3/5, 2: the 5/2 pairs' plain, c = 2 and cap functions), the ³S basis proposed
+    for rule HE2P-E1; `pairs` finds a record by the name VARIANT|O1,O2,... and reads dense-only pairs."""
+    import he_2p_pwf_cap as cap
+    o3 = ("3/5", "2", "5/2")
+    for v, n, size in (("steepc2+cap1:2", 0, 1126), ("extra1+steepc2+cap1:2", 1, 1178)):
+        extra, adds = hs.parse(v)
+        mine = hs.s_basis(4, pw.SETS, extra, LAD, o3, adds)
+        with cap.Swapped(1, 1, 2):
+            ref = C.chan_for(4, pw.SETS, n, steep=LAD, others=o3)["S"]
+        assert len(mine) == size and Counter(mine) == Counter(ref), v
+        assert len(mine) - len(_s(v)) == 336
+    assert C.chan_for is hs.ORIGINAL
+    allr = {hs.key_of(4, "r2xa", "steepc2", True, o3): "dense", hs.key_of(4, "r2xa", "steepc2"): "plain"}
+    assert hs._rec(allr, 4, "r2xa", "steepc2|3/5,2,5/2", True) == "dense"
+    assert hs._rec(allr, 4, "r2xa", "steepc2|3/5,2,5/2") is None and hs._rec(allr, 4, "r2xa", "steepc2") == "plain"
+
+
+def test_partner_five_halves_is_the_caps_content():
+    """Run 96: on the c = 2 and cap basis (steepc2+cap1:2) the partner 5/2 (336 more functions, 1 126 in ³S) moves
+    k dT at 1e4 by about -9.5e-9 (δψ (B)) and -8.2e-8 (Q), 0.14 % and 0.69 % of its step on the plain basis (run 94:
+    -6.93e-6 and -1.192e-5), and Delta I1 below 1e4 by about -9e-5 and -7.5e-4 (dense trapezoid): the cap's functions
+    carry the 5/2 direction, which kept 0.875 and 0.957 of its size on the c = 2 basis."""
+    mp.mp.dps = 30
+    name = ("steepc2+cap1:2|3/5,2,5/2", "steepc2+cap1:2")
+    s = hs.pairs("r2xa", [name])[name]
+    assert s["added"] == 336
+    plain = hs.other_step("r2xa")["base"]["rows"]["10000"]
+    for p, hi in (("B", "0.003"), ("Q", "0.01")):
+        assert 0 < s["rows"]["10000"][p] / plain[p] < mp.mpf(hi), p
+    assert mp.mpf("-1.2e-4") < s["I1"]["B"] < mp.mpf("-7e-5") and mp.mpf("-8.5e-4") < s["I1"]["Q"] < mp.mpf("-6.5e-4")
