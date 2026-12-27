@@ -13427,8 +13427,8 @@ changed. Every number is an estimate on finite bases; nothing is compared with t
 
 Code: the new `he_2p_ver_s_tail.py` (`build`: P_ver's ³S part alone, he_2p_ver_lnk.rows with channels ("S",) under
 he_2p_pwf_cap.Swapped, as he_2p_ver_c2.build, at the 16 stored nodes and G(12)'s 36; readers `sizes`, `stored`, `steps`,
-`shape`, `table` and `residual`). Records in the new `he_2p_ver_s_tail_rows.json`. Output
-`he_2p_ver_s_tail_output.txt` (with the predictions, written before the builds started, unchanged). Test `tests/test_w3c_2p_ver_s_tail.py` (9 tests, 1 s). Nothing
+`shape`, `table`, `residual` and, after the first push, `left`). Records in the new `he_2p_ver_s_tail_rows.json`. Output
+`he_2p_ver_s_tail_output.txt` (with the predictions, written before the builds started, unchanged). Test `tests/test_w3c_2p_ver_s_tail.py` (10 tests, 1 s). Nothing
 imports the new file but its test; no existing code file changed. Every number is an estimate on finite bases; nothing
 is compared with the lead's or a published value.
 
@@ -13527,3 +13527,12 @@ is compared with the lead's or a published value.
   and 374 s with one worker each; the ω 4 builds 939 s and 1 041 s with two workers each, side by side after the tests
   (the channel matrices 614 s and 656 s); memory about 4 GB in use when looked at; the readers about a second; `sizes` a
   second per basis.
+- **After the first push: the second extra power on section 111's basis** (`build r2xa 4 4 extra2 raise=1 cmax=2`: 907
+  functions, four workers, 898 s, the channel matrices 449 s; reader `left`). Prediction (written at 04:57:11 UTC, before
+  the build started): the bottom kind, Δg 4.8 to 8.7 × 10⁻¹⁰, K 6 to 9 × 10⁵, growth k^0.35 to 0.42, A 22 to 30, so
+  0.008 to 0.026 with the tail. Measured on G(12): Δg 5.81 × 10⁻¹⁰ (60 % of the 9.66 × 10⁻¹⁰ left), K **5.47 × 10⁵** (9 %
+  below the predicted range), ΔY growing as k^0.416, 24.7 times more on [10⁴, 10⁵] than below, A 27.8. So the remainder
+  past one extra power is of the bottom kind too, and this step moves the integral by 3.2 × 10⁻⁴ below 10⁴ and **0.0088**
+  with the tail. What the two-power basis leaves (its gap 3.85 × 10⁻¹⁰ times this step's K_total): **0.0059** with EFGHI
+  on (300, 10⁴), 0.0014 to 0.0078 over the forms and windows. So rule HE2P-E1's ³S basis term is about 0.006 on 907
+  functions, or 0.02 on 842 (a proposal; a later blind run decides).

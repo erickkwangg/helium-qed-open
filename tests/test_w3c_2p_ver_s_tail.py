@@ -176,3 +176,22 @@ def test_omega4_rule_basis_on_g12():
     terms = [gb * r[("g12 4", w, f)] for w in st.pt.WINDOWS for f in st.pt.FORMS]
     assert mp.mpf("0.005") < min(terms) and max(terms) < mp.mpf("0.028")
     assert abs(r[(win, "EFGHI")][2] / r[("g12 4", win, "EFGHI")] - 1) < mp.mpf("0.02")
+
+
+def test_omega4_second_extra_step():
+    """Section 117, after the first push: on section 111's basis at omega 4 the second extra power (907 functions) takes
+    5.8e-10 of the 9.66e-10 left and is of the bottom kind too (K 5.5e5 below 1e4 by G(12), Delta Y growing as k^0.42, 25
+    times more on [1e4, 1e5] than below, A 27.8 with EFGHI on (300, 1e4)): 0.0088 with the tail; what it leaves, 3.85e-10
+    times that step's K_total, is 0.006 with that form and 0.0014 to 0.008 over the forms and windows."""
+    t = st.steps(4, st.STEPS4)[st.STEPS4[1]]
+    win = (300, 10000)
+    assert abs(t["dg"] - mp.mpf("5.8063e-10")) < mp.mpf("1e-14")
+    assert mp.mpf("5.4e5") < t["g12"] / t["dg"] < mp.mpf("5.55e5") and mp.mpf("0.40") < t["growth"] < mp.mpf("0.43")
+    assert mp.mpf("24") < t["above"] / t["g12"] < mp.mpf("25.5")
+    tot = t["g12"] + t[("g12", win, "EFGHI")]
+    assert mp.mpf("27") < tot / t["g12"] < mp.mpf("28.5") and mp.mpf("0.0086") < tot < mp.mpf("0.0091")
+    d = st.left()[st.STEPS4[1]]
+    assert abs(d["gap"] - mp.mpf("3.8511e-10")) < mp.mpf("1e-14")
+    assert mp.mpf("0.0057") < d[(win, "EFGHI")] < mp.mpf("0.0060")
+    vals = [d[(w, f)] for w in st.pt.WINDOWS for f in st.pt.FORMS]
+    assert mp.mpf("0.0014") < min(vals) and max(vals) < mp.mpf("0.0079")

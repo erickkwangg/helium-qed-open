@@ -167,3 +167,29 @@ W3c run 101: P_ver's ³S steps of 2³P in one table (NOTES.md section 117): Delt
   [g12] S 2 r2xa extra1 cap+0 -> S 2 r2xa extra1 cap+1 cmax2: dg 0.0006276, below -64.57, K -1.03e+5, above/below -6.42, growth k^-, A -4.43 (-7.7 to 1.29); with the tail 286.0 (-83.2 to 497.0)
   [g12] S 4 r2xa cap+1 cmax2 -> S 4 r2xa extra1 cap+1 cmax2: dg 2.67e-9, below 0.002139, K 8.01e+5, above/below 23.1, growth k^0.394, A 27.0 (6.68 to 35.6); with the tail 0.0578 (0.0143 to 0.0762)
 
+After the first push. Prediction, written at 04:57:11 UTC before the build started (build r2xa 4 4 "extra2 raise=1
+cmax=2", record "S 4 r2xa extra2 cap+1 cmax2 G12", 907 functions): if the extra powers on section 111's basis go on as the
+first did, the step extra1 -> extra2 is of the bottom kind: Delta g 4.8e-10 to 8.7e-10 (50 % to 90 % of the 9.657e-10
+left), K below 1e4 by G(12) 6e5 to 9e5 per Delta g, Delta Y growing as k^0.35 to 0.42 from 1e4 to 1e5, A (EFGHI on
+(300, 1e4)) 22 to 30, so 0.008 to 0.026 with the tail.
+
+Run 101, after the first push: OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_s_tail.py build r2xa 4 4 extra2 raise=1 cmax=2 (907 functions, four workers, 898 s, the channel matrices 449 s)
+Run 101: python helium/checks/w3c/he_2p_ver_s_tail.py steps 4
+W3c run 101: P_ver's ³S part of 2³P at omega 4, basis steps on the 16 stored nodes and G(12)'s 36 (NOTES.md section 117); as `stored`, with K below 1e4 by G(12) and W3c's tail estimator on G(12)'s P2 nodes. Estimates on finite bases.
+  S 4 r2xa cap+1 cmax2 G12: 790 functions, ³S gap 3.6358e-9
+  S 4 r2xa extra1 cap+1 cmax2 G12: 842 functions, ³S gap 9.6574e-10
+  S 4 r2xa extra2 cap+1 cmax2 G12: 907 functions, ³S gap 3.8511e-10
+  r2xa cap+1 cmax2 -> r2xa extra1 cap+1 cmax2: Delta g 2.6701e-9; K below 1e4 G(12) 8.01e+5, trapezoid 7.944e+5; K on [1e4, 1e5] 1.85e+7 (23.1 x below); Delta Y/Delta g at 1e4 109.3, at 1e5 271.0, growth k^0.394
+    window (300, 10000):  EFGHI: tail 2.083e+7 total 2.163e+7, proxy tail 1.779e+7  EGHI: tail 5.527e+6 total 6.328e+6, proxy tail 5.203e+6  EFGH: tail 1.127e+7 total 1.207e+7, proxy tail 1.041e+7
+    window (700, 10000):  EFGHI: tail 2.775e+7 total 2.855e+7, proxy tail 3.067e+7  EGHI: tail 7.134e+6 total 7.935e+6, proxy tail 8.81e+6  EFGH: tail 1.438e+7 total 1.518e+7, proxy tail 1.714e+7
+    window (300, 8100):  EFGHI: tail 1.765e+7 total 1.845e+7, proxy tail 9.078e+6  EGHI: tail 4.547e+6 total 5.348e+6, proxy tail 2.344e+6  EFGH: tail 9.382e+6 total 1.018e+7, proxy tail 4.997e+6
+  r2xa extra1 cap+1 cmax2 -> r2xa extra2 cap+1 cmax2: Delta g 5.8063e-10; K below 1e4 G(12) 5.471e+5, trapezoid 5.422e+5; K on [1e4, 1e5] 1.349e+7 (24.7 x below); Delta Y/Delta g at 1e4 76.51, at 1e5 199.4, growth k^0.416
+    window (300, 10000):  EFGHI: tail 1.468e+7 total 1.523e+7, proxy tail 1.254e+7  EGHI: tail 3.88e+6 total 4.427e+6, proxy tail 3.652e+6  EFGH: tail 7.926e+6 total 8.473e+6, proxy tail 7.322e+6
+    window (700, 10000):  EFGHI: tail 1.957e+7 total 2.012e+7, proxy tail 2.163e+7  EGHI: tail 5.013e+6 total 5.56e+6, proxy tail 6.198e+6  EFGH: tail 1.012e+7 total 1.067e+7, proxy tail 1.208e+7
+    window (300, 8100):  EFGHI: tail 1.243e+7 total 1.297e+7, proxy tail 6.383e+6  EGHI: tail 3.187e+6 total 3.734e+6, proxy tail 1.634e+6  EFGH: tail 6.591e+6 total 7.138e+6, proxy tail 3.497e+6
+
+Run 101: python helium/checks/w3c/he_2p_ver_s_tail.py left
+W3c run 101 (after the first push): what each omega 4 basis of this file leaves if the rest is of its last step's kind: gap x K_total of that step (G(12)), per window and form (NOTES.md section 117). Estimates.
+  r2xa extra1 cap+1 cmax2 (after r2xa cap+1 cmax2): gap 9.657e-10; (300, 10000) EFGHI 0.0209, EGHI 0.00611, EFGH 0.0117; (700, 10000) EFGHI 0.0276, EGHI 0.00766, EFGH 0.0147; (300, 8100) EFGHI 0.0178, EGHI 0.00516, EFGH 0.00983
+  r2xa extra2 cap+1 cmax2 (after r2xa extra1 cap+1 cmax2): gap 3.851e-10; (300, 10000) EFGHI 0.00586, EGHI 0.0017, EFGH 0.00326; (700, 10000) EFGHI 0.00775, EGHI 0.00214, EFGH 0.00411; (300, 8100) EFGHI 0.005, EGHI 0.00144, EFGH 0.00275
+

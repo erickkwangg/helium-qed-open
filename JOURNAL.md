@@ -6016,3 +6016,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 100:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 05:13 UTC — W3c Blind check of W3 (run 101, after the first push)
+- Did: Still run 101, still blind. I built run 95's ³S basis with two extra powers at the full size ω 4 on the tail rule's k grid (907 functions, 15 minutes on four workers), after writing down what I expected.
+- Found:
+  - **What is left past one extra power is of the same "bottom" kind.** The second extra power fills 60 % of the remaining gap. Its change grows with k as the first one's did, and the fitted tail multiplies it by about 28.
+  - It moves the integral by 0.0003 below 10⁴ and 0.009 with the tail. My prediction was right except for its size per unit gap, which came out 9 % below my range.
+  - **With two extra powers the ³S basis leaves about 0.006** (0.001 to 0.008 by fit form and window; an estimate), against 0.02 with one.
+  - Tests: `tests/test_w3c_2p_ver_s_tail.py` now has 10 tests (1 s) and passes. No code file outside `he_2p_ver_s_tail.py` changed.
+- Next: as in the first entry of run 101.
+- Status: in progress

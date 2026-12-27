@@ -20,6 +20,7 @@ This file:
   stored           the 16-node proxy table for the stored ³S steps (he_2p_ver_lnk_rows.json, he_2p_ver_c2_rows.json).
   steps [OMEGA]    the full table (G(12) and the proxy) for the steps between this file's records, and their ³S gaps
         c_S(Phi) - c_S (C_S_PHI from he_2p_ver_pe_v.exact_c).
+  left             for each omega 4 step of this file, the gap its larger basis leaves x the step's own K_total.
   shape            per node, a stored omega 4 ³S step's Delta Y/Delta g over ³Pᵉ's bottom-kind step's.
   table            one line per step: Delta g, below 1e4, K, above / below, growth, A and its range.
   residual         what section 111's ³S bases at omega 4 leave with the tail: gap x K_total of the extra step between
@@ -35,6 +36,7 @@ Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/he_2p_ver_s_tail.py build LADDE
       python helium/checks/w3c/he_2p_ver_s_tail.py residual
       python helium/checks/w3c/he_2p_ver_s_tail.py table
       python helium/checks/w3c/he_2p_ver_s_tail.py shape
+      python helium/checks/w3c/he_2p_ver_s_tail.py left
 """
 import json
 import os
@@ -140,7 +142,8 @@ C_S_PHI = {4: "0.2219261764840637670557642", 2: "0.2224478009013074303852936"}
 RULE4 = ("c2:4 r2xa cap+1 cmax2", "c2:4 r2xa extra1 cap+1 cmax2")
 RESIDUAL2 = ("r2xa cap+1 cmax2", "r2xa extra1 cap+1 cmax2")
 RESIDUAL4 = RULE4    # the extra step 0 -> 1 on that basis at omega 4 (stored, 16 nodes)
-STEPS4 = (("r2xa cap+1 cmax2", "r2xa extra1 cap+1 cmax2"),)   # this file's omega 4 records (G(12)), run 101
+STEPS4 = (("r2xa cap+1 cmax2", "r2xa extra1 cap+1 cmax2"),   # this file's omega 4 records (G(12)), run 101; the
+          ("r2xa extra1 cap+1 cmax2", "r2xa extra2 cap+1 cmax2"))   # second after the first push
 
 
 def gap(r):
@@ -185,6 +188,28 @@ def residual():
             kb = max((d["trap16"] + d[("proxy", win, form)]) / d["dg"] for d in s4all.values())
             out[("bound", win, form)] = kb if ratio is None else kb * max(ratio, 1)
     return out
+
+
+def left(wanted=STEPS4):
+    """For each omega 4 step a -> b of this file's records (G(12)): the gap that b leaves times the step's own K_total
+    = (below + tail)/Delta g, per window and form (what b leaves if the rest is of that step's kind)."""
+    mp.mp.dps = 40
+    allr = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    out = {}
+    for (a, b), t in steps(4, wanted).items():
+        g = gap(allr[f"S 4 {b} G12"])
+        out[(a, b)] = {"gap": g, **{(w, f): g * (t["g12"] + t[("g12", w, f)]) / t["dg"]
+                                    for w in pt.WINDOWS for f in pt.FORMS}}
+    return out
+
+
+def print_left():
+    print("W3c run 101 (after the first push): what each omega 4 basis of this file leaves if the rest is of its last "
+          "step's kind: gap x K_total of that step (G(12)), per window and form (NOTES.md section 117). Estimates.",
+          flush=True)
+    for (a, b), d in left().items():
+        print(f"  {b} (after {a}): gap {pt._nstr(d['gap'])}; " + "; ".join(
+            f"{w} " + ", ".join(f"{f} {pt._nstr(d[(w, f)], 3)}" for f in pt.FORMS) for w in pt.WINDOWS), flush=True)
 
 
 def print_residual():
@@ -245,13 +270,13 @@ def print_stored():
         pt.print_step(f"{a} -> {b}", t, have_g12=False)
 
 
-def print_steps(omega=2):
+def print_steps(omega=2, wanted=STEPS):
     print(f"W3c run 101: P_ver's ³S part of 2³P at omega {omega}, basis steps on the 16 stored nodes and G(12)'s 36 "
           "(NOTES.md section 117); as `stored`, with K below 1e4 by G(12) and W3c's tail estimator on G(12)'s P2 "
           "nodes. Estimates on finite bases.", flush=True)
     for k, (n, g) in gaps(omega).items():
         print(f"  {k}: {n} functions, ³S gap {pt._nstr(g, 5)}", flush=True)
-    for (a, b), t in steps(omega).items():
+    for (a, b), t in steps(omega, wanted).items():
         pt.print_step(f"{a} -> {b}", t)
 
 
@@ -324,6 +349,9 @@ def main(argv):
     if argv and argv[0] == "table":
         print_table()
         return
+    if argv and argv[0] == "left":
+        print_left()
+        return
     if argv and argv[0] == "residual":
         print_residual()
         return
@@ -337,7 +365,8 @@ def main(argv):
         print_stored()
         return
     if argv and argv[0] == "steps":
-        print_steps(int(argv[1]) if len(argv) > 1 else 2)
+        omega = int(argv[1]) if len(argv) > 1 else 2
+        print_steps(omega, STEPS4 if omega == 4 else STEPS)
         return
     raise SystemExit(__doc__)
 
