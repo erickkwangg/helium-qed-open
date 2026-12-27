@@ -51,6 +51,9 @@ Run:  python helium/checks/w3c/he_el1p_const.py check            (the checks and
           he_el1p_const_gap_rows.json; printout he_el1p_const_gap_build_output.txt)
       python helium/checks/w3c/he_el1p_const.py gap_read   (kappa with and without psteep; output
           he_el1p_const_gap_output.txt)
+      OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_const.py steps [WORKERS [OMEGA]]   (after run 121's push:
+          section 92's two T2 steps on the rule's delta psi at Phi(OMEGA), r4x and c <= 2 with psteep; run 121: 4 7,
+          429 s; records in he_el1p_const_rows.json; printout he_el1p_const_steps_output.txt)
 """
 import json
 import os
@@ -125,6 +128,51 @@ def d1pr_build(omega, workers=2, path=ROWS):
     with open(path, "w") as fh:
         json.dump(stored, fh, indent=1)
     return rec
+
+
+STEP_VARIANTS = {"r4x": ("r4x", 3, 1), "c2": ("r4", 3, 2)}     # the T2 steps on the rule's delta psi (after the push)
+
+
+def _step_key(omega, variant):
+    lad, deg, mc = STEP_VARIANTS[variant]
+    return f"{omega} {lad} deg {deg} c {mc} + psteep r4 deg 3"
+
+
+def t2_steps_build(omega=7, workers=4, path=ROWS, variants=("r4x", "c2")):
+    """Section 92's two T2 steps on the rule's delta psi at Phi(omega): run 69's set on r4x (two more rungs) or with
+    c <= 2, each with psteep_set(r4, 3), by he_2p_t2.one_row unchanged; one record each, beside d1pr_build's."""
+    import he_2p_t2 as t2
+    extra = t2.psteep_set(*PSTEEP)
+    out = {}
+    for v in variants:
+        lad, deg, mc = STEP_VARIANTS[v]
+        t0 = time.time()
+        rec = t2.one_row(omega, workers, t2.run76_first_order(), False, ladder=lad, deg=deg, max_c=mc, extra=extra,
+                         extra_rungs=0)
+        rec["seconds"] = round(time.time() - t0)
+        stored = json.load(open(path)) if os.path.exists(path) else {}
+        stored[_step_key(omega, v)] = rec
+        with open(path, "w") as fh:
+            json.dump(stored, fh, indent=1)
+        out[v] = rec
+    return out
+
+
+def t2_steps_rule(omega=7, path=ROWS):
+    """The two T2 steps at Phi(omega) on the rule's delta psi (records of t2_steps_build), per form: r4x minus r4 (the
+    s ladder's rungs 8 and 9; their geometric rest at section 92's ratio is added in `tail`) and c <= 2 minus c <= 1."""
+    mp.mp.dps = DPS
+    st = json.load(open(path))
+    base = st[_key(omega)]
+    x, c2 = st[_step_key(omega, "r4x")], st[_step_key(omega, "c2")]
+    ratio = t2_steps()["ratio 9/8"]
+    out = {}
+    for f in ("B", "A"):
+        t = mp.mpf(base[f"T2_{f}"])
+        r89 = mp.mpf(x[f"T2_{f}"]) - t
+        out[f] = {"rungs 8, 9": r89, "tail": r89 * (1 + ratio ** 2 / (1 - ratio) / (1 + ratio)),
+                  "c2": mp.mpf(c2[f"T2_{f}"]) - t, "N": (x["N"], c2["N"])}
+    return out
 
 
 def d1pr(omega):
@@ -205,14 +253,19 @@ def constants(omega, form="B", model="cusp", pwf=None, cu=None, basis=KAPPA_BASI
     """The estimator's constants on Phi(omega) (he_el1p.estimate's dict), with D1's parts. A1 from a P_pwf record
     (he_el1p_sum.a1) if one is given, else absent. model "cusp": B1(Phi), C1(Phi) and kappa with the cusp model's C1;
     "printed": the printed B1, C1 and kappa with the printed C1. With t2_tail, D1,pr also takes section 92's T2 steps
-    (the s ladder's tail and the c <= 2 step, measured at omega 5; `t2_steps`), as section 92's 'about -127.50' did."""
+    (the s ladder's tail and the c <= 2 step): t2_tail True takes them as measured at omega 5 without psteep
+    (`t2_steps`), as section 92's 'about -127.50' did; t2_tail "rule" takes them on the rule's delta psi at this omega
+    (`t2_steps_rule`, records of `t2_steps_build`; run 121 made them at omega 7)."""
     mp.mp.dps = DPS
     cu = cusp(omega) if cu is None else cu
     b = bc(cu)
     parts, src = d1pr_parts(omega)
     lo, hi, g, half = kappa_g(b["rho"], form, model, basis)
     add = mp.mpf(0)
-    if t2_tail:
+    if t2_tail == "rule":
+        st = t2_steps_rule(omega)[form]
+        add = st["tail"] + st["c2"]
+    elif t2_tail:
         st = t2_steps()[form]
         add = st["tail"] + st["c2"]
     out = {"B1": b["B1"] if model == "cusp" else b["B1pr"], "C1": b["C1"] if model == "cusp" else b["C1pr"],
@@ -440,6 +493,17 @@ def main(argv):
             rec = d1pr_build(om, workers)
             print(f"omega {om}: N {rec['N']} (psteep {rec['N_psteep']}), D1 (b): form (A) {rec['D1_b_A']}, form (B) "
                   f"{rec['D1_b_B']}; {rec['seconds']} s", flush=True)
+    elif argv and argv[0] == "steps":
+        workers = int(argv[1]) if len(argv) > 1 else 4
+        om = int(argv[2]) if len(argv) > 2 else 7
+        print(f"W3c run 121, after the push: section 92's T2 steps on Phi({om}) with the rule's delta psi (run 69's set on "
+              f"r4x, and with c <= 2, each with psteep_set{PSTEEP}), by he_2p_t2.one_row unchanged (NOTES.md section 137). "
+              "Estimates on finite bases.", flush=True)
+        for v, rec in t2_steps_build(om, workers).items():
+            print(f"{v}: N {rec['N']}, T2 (A) {rec['T2_A']}, (B) {rec['T2_B']}; {rec['seconds']} s", flush=True)
+        for f, d in t2_steps_rule(om).items():
+            print(f"({f}): rungs 8 and 9 {mp.nstr(d['rungs 8, 9'], 6)}, tail with the rest {mp.nstr(d['tail'], 6)}, "
+                  f"c <= 2 step {mp.nstr(d['c2'], 6)}", flush=True)
     elif argv and argv[0] == "gap":
         print("W3c run 121: section 122's build (he_2p_d1_gap.build) with psteep_set('r4', 3) in delta psi's basis "
               "(NOTES.md section 137). Estimates on finite bases.", flush=True)

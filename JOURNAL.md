@@ -6683,3 +6683,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 120:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-27 23:07 UTC — W3c Blind check of W3 (run 121, after the first push)
+- Did: Still run 121, still blind. The first push proposed adding two small measured corrections (steps of the δψ basis) to the printed D₁. They had been measured only at ω 5, without the p-steep functions the rule's δψ holds. I measured both on Φ(7) with the rule's δψ (two jobs of 3.5 minutes), after writing down what I expected.
+- Found:
+  - **They carry over.** The steep ladder's tail is +0.002 50 (ω 5: +0.002 53) and the c ≤ 2 step +0.000 14 (ω 5: +0.000 20), the same in both forms. Their sum moves D₁ by 9 × 10⁻⁵ against ω 5's (0.001 in I1).
+  - The code now takes them as measured on the rule's δψ: on Φ(7) in form (B), D₁ = −127.548 1.
+  - My predictions: all three right (the tail's size, the c step's size, the time).
+  - Tests: `tests/test_w3c_el1p_const.py` now has 10 tests and passes (4 s). The fast set ran earlier in this run (1 795 passed, 6 skipped).
+  - No new claim: no value of E_L1 was formed.
+- Next: as in run 121's first entry.
+- Status: in progress

@@ -145,3 +145,20 @@ def test_gap_record():
                 if key[0] == "B":
                     assert abs(n - o) < mp.mpf("0.015") * abs(o), (key, a, i)
             assert abs(sn[key][a]["dg"][0] - so[key][a]["dg"][0]) < mp.mpf("0.01"), (key, a)
+
+
+def test_t2_steps_rule():
+    """Section 92's two T2 steps at Phi(7) on the rule's delta psi (this run's records, after its push): r4x's rungs 8
+    and 9 add +0.002342 in both forms (omega 5 without psteep: +0.002365), the tail with its geometric rest +0.002503
+    (omega 5: +0.002527), the c <= 2 step +0.000136 (omega 5: +0.000202); D1 with t2_tail "rule" takes their sum."""
+    d = C.t2_steps_rule(7)
+    w5 = C.t2_steps()
+    for f in ("B", "A"):
+        assert abs(d[f]["rungs 8, 9"] - mp.mpf("0.0023422")) < mp.mpf("1e-6"), f
+        assert abs(d[f]["tail"] - mp.mpf("0.0025027")) < mp.mpf("1e-6"), f
+        assert abs(d[f]["c2"] - mp.mpf("0.000136")) < mp.mpf("1e-6"), f
+        assert abs(d[f]["tail"] + d[f]["c2"] - w5[f]["tail"] - w5[f]["c2"]) < mp.mpf("1e-4"), f
+    cu = C.cusp(2)          # any Phi's cusp sums: the difference of the two D1 does not depend on them
+    c0 = C.constants(7, "B", "cusp", cu=cu)
+    c1 = C.constants(7, "B", "cusp", cu=cu, t2_tail="rule")
+    assert abs(c1["D1"] - c0["D1"] - d["B"]["tail"] - d["B"]["c2"]) < mp.mpf("1e-30")

@@ -16525,3 +16525,21 @@ estimate on finite bases; no row of P_L1 is read and no I1 of helium rows is for
   22:27, 22:40 for 22:37), fixed before any output. My first test draft held a tautological assertion and a wrong count
   of run 69's steep set (118 for 168), and its bound on the stored D₁,pr (10⁻¹⁵) was too tight for their 15-digit parse
   (check 4); all fixed before the tests were kept.
+- **After the push: section 92's T2 steps on the rule's δψ at Φ(7)** (`steps 4 7`; `t2_steps_build`, `t2_steps_rule`;
+  two records beside Φ(7)'s in `he_el1p_const_rows.json`; output `he_el1p_const_steps_output.txt`; a tenth test).
+  Proposal 2 took the steps from ω 5 without the p-steep set. Measured here with `he_2p_t2.one_row` unchanged on
+  Φ(7): run 69's set on r4x (two more rungs, κ 131 072 and 524 288; N 624, 220 s) and with c ≤ 2 (N 618, 209 s), each
+  with `psteep_set(r4, 3)`, on 4 workers.
+  1. r4x's rungs 8 and 9 add +0.002 342 to T2 in both forms (ω 5 without the set: +0.002 365); with the geometric rest
+     at section 92's ratio 0.2532 the tail is +0.002 503 (ω 5: +0.002 527). The c ≤ 2 step is +0.000 136 (ω 5:
+     +0.000 202). The two forms agree to 10⁻⁷.
+  2. So the T2 steps on the rule's δψ at Φ(7) sum to +0.002 639, against ω 5's +0.002 728: proposal 2's assumption
+     holds to 9 × 10⁻⁵ in D₁ (0.001 2 in I1). With the p-steep set present the tail is 1 % below ω 5's without it;
+     this run does not separate the ω step from the set's share.
+  3. `constants(ω, form, model, pwf, t2_tail="rule")` takes these steps (t2_tail True keeps ω 5's). On Φ(7):
+     D₁,pr with the steps −127.500 647 (B) and −127.498 196 (A); D₁ = −127.548 117 (B, cusp model), −127.534 599 (B,
+     printed pair), −127.517 141 (A, cusp model). For u_D the steps' size, 0.002 6 (0.036 in I1), stays a fair term
+     until a rung beyond r4x is measured.
+  - Predictions, written before the job (`/tmp`, copied here): (10) rungs 8 and 9 add +0.002 4 ± 20 % in both forms:
+    right (+0.002 342). (11) the c ≤ 2 step +0.000 2 ± 0.000 1: right (+0.000 136). (12) the job under 12 minutes:
+    right (429 s).
