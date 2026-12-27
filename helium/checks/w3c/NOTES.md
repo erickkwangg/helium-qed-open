@@ -13077,7 +13077,7 @@ the 36 of G(12), he_el2.weights' strings; records in the new `he_2p_ver_pe_tail_
 G12"); the readers `steps`, `model`, `stored` and `shape`; `projde` (c_De, the ³Dᵉ source's projection on chan_for's ³Dᵉ
 basis plus sets, from S and b alone, he_2p_ver_pe_v.proj's route); `build_de` (P_ver's ³Dᵉ part on such a basis by
 `OnlyDe`, as OnlyPe does for ³Pᵉ; records "De OMEGA LADDER VARIANT G12"; for the DGX Spark). Output
-`he_2p_ver_pe_tail_output.txt`. Test `tests/test_w3c_2p_ver_pe_tail.py` (6 tests; the small ³Dᵉ build is `slow`).
+`he_2p_ver_pe_tail_output.txt`. Test `tests/test_w3c_2p_ver_pe_tail.py` (8 tests; the small ³Dᵉ build is `slow`).
 Nothing imports the file but its test, so it is not in rule HE2P-E3's import closure; no existing file changed. Every
 number is an estimate on finite bases; nothing is compared with the lead's or a published value.
 
@@ -13216,3 +13216,16 @@ number is an estimate on finite bases; nothing is compared with the lead's or a 
   `projde` 31 to 42 s per ω 2 basis and 95 to 194 s per ω 4 basis (1 054 to 1 550 functions); `proj` one to two
   minutes per ³Pᵉ basis; `model` about two minutes (L240 at 52 nodes); the other readers seconds; at most about 5 GB of
   memory in use when looked at.
+- **After the first push: P_ver's ³Pᵉ part at ω 4 on the three-set basis** (`build r2xa 4 4
+  set:5,3/5@4+set:5,2@4+set:5/4,2@4`: 546 functions, 52 nodes, four workers, 1 078 s, of which 975 s H_B's elements;
+  record "Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12"). Its c_Pe equals `proj`'s to all 20 stored digits.
+  Prediction, written at 03:17:58 UTC before the build started: against run 97's set:5,3/5@4 (Δg 1.823 × 10⁻⁹) ΔI1
+  below 10⁴ +0.0012 (K 0.68 × 10⁶, the set residual's of section 113) to +0.0025 (K 1.4 × 10⁶). Measured on the 16
+  common nodes: **+0.00109** (K 0.60 × 10⁶), just under the predicted range. ΔY is flat (7.3 × 10⁻⁸ at k = 100 to
+  1.3 × 10⁻⁷ at 10⁵, growth k^0.057), the residual kind of section 113's extra step on the set basis, so the step is
+  +0.0113 on [10⁴, 10⁵] (10.4 times below) and its proxy tail 2.9 to 13.9 × 10⁶ × Δg (EGHI on (300, 10⁴) to EFGHI on
+  (700, 10⁴)): with the tail, 0.006 to 0.027 in the E_L1 integral. Against r2xa the three sets move the part by +0.1078
+  below 10⁴ (K 1.21 × 10⁶, the bottom kind's) and +2.66 on [10⁴, 10⁵]; against extra1+set:5,3/5@4 by +0.00018. What the
+  three-set basis leaves (gap 1.76 × 10⁻¹⁰) is about 0.003 with the tail by the residual's K_total on these steps (at
+  most 1.45 × 10⁷), and at most 0.011 by the bottom kind's bound (proposal 2). The test file's eighth test reads this
+  build.

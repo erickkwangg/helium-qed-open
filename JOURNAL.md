@@ -5951,3 +5951,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 03:37 UTC — W3c Blind check of W3 (run 99, after the first push)
+- Did: Still run 99, still blind. I built P_ver's ³Pᵉ part at ω 4 on the three-set basis proposed in the first entry (546 functions, 18 minutes on four workers), after writing down what its gap predicted.
+- Found:
+  - **The build agrees with its cheap gap.** Its basis constant equals the quick projection's to all 20 digits.
+  - **The step is small, as predicted, and a little smaller.** Against the one-set basis the part below 10⁴ moves by +0.0011; I had predicted +0.0012 to +0.0025. With the fitted tail the step is 0.006 to 0.027 in the E_L1 integral (an estimate).
+  - Its change is flat in k, the kind left over after the first set, not the fast-growing bottom piece. So what the three-set basis still leaves is about 0.003 with the tail, and at most about 0.01.
+  - The new test file now has 8 tests (11 s) and passes in full.
+- Next: as in the first entry of run 99, without its first item's three-set build.
+- Status: in progress

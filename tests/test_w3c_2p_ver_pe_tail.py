@@ -122,6 +122,22 @@ def test_channel_steps_omega2():
         assert abs((de["above"] / de["trap16"]) / (pe["above"] / pe["trap16"]) - 1) < mp.mpf("0.01"), b
         assert abs(de["growth"] - pe["growth"]) < mp.mpf("0.005"), b
 
+def test_omega4_three_set_build():
+    """Section 115, after the first push: the omega 4 build on chan_for's ³Pᵉ basis plus set:5,3/5@4+set:5,2@4+
+    set:5/4,2@4 (546 functions) has proj's c_Pe (run 97's route, S and b alone) to every stored digit, and against
+    run 97's set:5,3/5@4 record moves I1 below 1e4 by +0.00109 (K 0.60e6 per Delta g 1.82e-9), with a flat Delta Y
+    (growth k^0.057)."""
+    import he_2p_ver_pe_v as vpv
+    mp.mp.dps = 40
+    r3 = json.load(open(t.OUT))["Pe 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4 G12"]
+    assert r3["sizes"]["Pe"] == 546 and r3["c_L"]["Pe"] == "0.70144234714608952286"
+    r1 = json.load(open(vpv.OUT))["Pe 4 r2xa set:5,3/5@4"]
+    dy, dg = t._dy(r1, r3)
+    d = t.step_table(dy, dg, False)
+    assert abs(dg - mp.mpf("1.8229e-9")) < mp.mpf("1e-13")
+    assert mp.mpf("0.00108") < d["trap16"] < mp.mpf("0.00110")
+    assert mp.mpf("0.05") < d["growth"] < mp.mpf("0.07")
+
 @pytest.mark.slow
 def test_small_de_build(monkeypatch):
     """At omega 1 on a one-kappa ladder (10): build_de with set:5,3/5@1 stores its own record in its own file, undoes
