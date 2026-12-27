@@ -4079,6 +4079,53 @@ to 97, 99 to 101 and 103 to 108: nothing of the lead's was seen. W3c2 and W3c3 a
 DGX Spark run. So this run took up section 124's open item, r2_w6's odd P2 and the merge, with the pushed row driver
 unchanged (section 125). No row value was read. Its transcript holds no number of the lead's, so later runs may read it.
 
+### Run 110 (2026-12-27, start 13:01 UTC): the slip of runs 5 to 109; nothing of the lead's seen
+
+Run 110 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 109 (an unfiltered `git log`).
+   It printed only W3c's own record: the commits and log lines of W3c runs 104 (its second push) to 109 (the session's
+   start-up context listed the last five of them) and a clean tree.
+2. `wc -l JOURNAL.md helium/TASKS.md CLAIMS.md README.md PREREGISTRATION.md DEVIATIONS.md && ls && ls helium | head -100`:
+   six line counts and the names at the top level and in `helium/`.
+3. `tail -120 JOURNAL.md`: W3c's run 105 (its third entry) to 109 entries only (the journal's end).
+4. `ls helium/checks/w3c/ | head -100 && print_entry.py W3c | head -300`: the tool kept the output in a file and showed
+   a 2 KB preview, the first names of this folder's listing.
+5. `print_entry.py` in full (W3c's own code), then `print_entry.py W3c` into a file in `/tmp`, of which only the byte
+   and line counts were printed.
+
+From there on the rule was kept.
+Also seen, all allowed: the kept output of `print_entry.py W3c` as each line's length and first 1 500 characters (line
+4's: the owner's note with run 1 and the start of run 2's), the status line's first 9 000 characters (runs 109 to 105)
+and the notes line's last 4 000 (runs 107 to 109); `print_entry.py W3c2` and `W3c3` in full (W3c's own Spark tasks,
+both still `todo`); this file's byte count, its first 90 and last 40 `## ` headings, a `grep` of "Run 109" (three
+lines), lines 3 990 to 4 084 (section 0's run 107 end, 108 and 109 records, the start of section 1), and sections 124
+and 125 in full; W3c's own code and tests (`he_el3p_rows.py` in full; `he_2p_sub_rows.py`'s `def` lines and lines 160
+to 315; the `def` lines of `chan_for` and `t_chan`; `R2` and `HALF` in `he_2p_a3_fit.py`; the `sys.path` lines of three
+modules; the guard constants of `he_el3p.py`; `tests/test_w3c_el3p_r2_w6_parts.py` in full; the `def`, `listdir`,
+`glob`, `r2_w7` and `SETS` lines of `tests/test_w3c_el3p_rule.py`; the lines of `tests/*.py` naming `he_el3p_rows`, cut
+at 160 characters); `tools/test_shards.py` lines 1 to 40; the stored `he_el3p_rows/` files' bases and build, total and
+per-row seconds and guard flags only (and, for section 126, the r2_w6 part files' E and pole positions, never printed
+except as differences); the keys and the non-row fields (bases, panels, route, timings) of `r2_w6_even_P1.json`; the new part file's bases,
+timings, indicator and guard fields, and its E and ³S pole only as differences from r2_w6's (`/tmp` reader); the
+channel function lists of r2_w6 and r2_w7 (sizes, types and nesting); the job's `time -v` lines and the driver's
+one-line summary; the watchdog's memory log; `git diff
+--name-only` since 2073682 (two log files) and of the `.py` files since 55b5e88 (the first 50 of 84 names, all in
+`helium/checks/w3c/` or W3c's tests and `tests/conftest.py`); `nproc`, `free`, `lscpu`, the CPUs' sibling lists,
+`/proc/loadavg`, `ps` and `date`; and this run's own outputs in `/tmp` and this folder. The fast tests ran from a copy
+of the repository in `/tmp` made by `git archive HEAD` (without `.git`, before any change of this run) with the
+`tests/test_w3_*` files deleted by name unprinted (only their count, 34 before and 0 after, the shards' file counts and
+counts of `test_w3_`, 0, and pytest's progress and summary lines were printed). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 110.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87
+to 97, 99 to 101 and 103 to 109: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal has no
+DGX Spark run. So this run took up section 125's open item, one r2_w7 panel here, alone on its core, with the pushed row
+driver unchanged (section 126). No row value was read. Its transcript holds no number of the lead's, so later runs may
+read it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -14628,3 +14675,63 @@ estimate of cost or a guard value.
 - Not covered: anything formed from the rows; r2_w7 and half_w6.
 - Cost: one job of 36 minutes on one core; the fast tests (two shards, 13.4 and 12.5 minutes) beside its build; the merge
   0.3 s; the row and rule tests 47 s.
+
+## 126. Run 110: rule HE2P-E3's set r2_w7 (R2 at ω 7) begun in the sandbox: the even group's P1 with one worker, alone on its core, with the pushed driver unchanged; at 40 minutes it is over the sandbox's guideline, so r2_w7's other five panels stay with the DGX Spark (blind; no row value read, no integral over k, no QED number)
+
+File `he_el3p_rows/r2_w7_even_P1.json`; test `tests/test_w3c_el3p_r2_w7_parts.py` (new, 3 tests, under 1 s, on every
+r2_w7 part file present). Blind (section 0). As in sections 82 and 123 to 125, only bases, guards, pole positions,
+energy differences and timings were printed: no row value, no A₃,N part of r2_w7, and nothing was integrated over k.
+Every number is an estimate of cost or a guard value. There is no merged `r2_w7.json`: the driver's `merge` needs all
+panels of both groups.
+
+- **Why.** W3c2 and W3c3 are still `todo` and the journal has no DGX Spark run. Section 125 left one item that might fit
+  here: one r2_w7 panel with one worker, alone (9.5 to 12.8 GB and 17 to 46 minutes by two scalings, estimates). The
+  even P1 was the cheapest of r2_w6's panels (17 minutes), so it went first.
+- **The code.** Since run 109's commit (2073682) only `runs/log.jsonl` and run 109's transcript have changed, so the
+  driver and the code it loads are those of sections 123 to 125 (none of section 124's 38 files has a commit since
+  55b5e88). The job ran as `OMP_NUM_THREADS=1 taskset -c 0 /usr/bin/time -v python helium/checks/w3c/he_el3p_rows.py
+  r2_w7 even 1 P1`, pinned to logical CPU 0: the runner has two cores of two threads each (CPUs 0 and 1 share one core,
+  2 and 3 the other). A watchdog sampled the memory every 5 s and would have paused or ended the fast tests, never the
+  job (it never acted). Unlike run 109, the fast tests' two shards ran pinned to CPUs 2 and 3, the other core, from
+  13:07 to 13:28 UTC, beside the job's build and first four rows.
+- **Bases** (function lists and the stored file): ³S 987, ³Pᵉ 862, ³Dᵉ 2 426 (r2_w6: 795, 694, 1 966). Every r2_w6
+  function is in r2_w7's list of the same channel, in all six channels (as sets; the lists do not start with r2_w6's in
+  order) (test).
+- **Even P1** (13:06:20 to 13:46:25 UTC): build 922.6 s (r2_w6's even P1: 402.7 s; ratio 2.29), 2 402.8 s in all,
+  40 minutes (`time -v`: 40:04 at 99 % of one CPU), over the sandbox's guideline of about 30 minutes; 11 rows of 110 to
+  117 s and guard (a)'s row (node 6) 228.5 s, 1 480 s summed (r2_w6's even P1: 42 to 50 s, 97 s and 617 s; ratio 2.40).
+  The rows beside the fast tests (nodes 0 to 3: 110 to 115 s) took as long as those after them (112 to 117 s), so the
+  tests on the other core did not slow the rows; their effect on the build is not known, but is likely as small.
+  Memory: 8.8 GB at the build's end (13:21:43), 9.3 GB from the first rows on, 9.39 GB at most (`time -v`). Largest
+  indicator 2.3 × 10⁻¹⁰¹ (r2_w6's even P1: 5.0 × 10⁻¹⁰⁵); guard (a) 1.05 × 10⁻⁹⁶ at node 6 (r2_w6: 7.46 × 10⁻⁹⁷; the
+  rule's limit for both is 10⁻²⁵).
+- **The state and the level.** The file holds Φ(7), whose energy lies 5.81 × 10⁻⁹ below Φ(6)'s, the variational way
+  (Φ(6) lay 5.05 × 10⁻⁸ below Φ(5)'s). k_s moved by the same −5.81 × 10⁻⁹ and stays inside g5's window; the ³S
+  channel's 2³S level E − k_s lies 7.3 × 10⁻¹³ below r2_w6's, the variational way again (test).
+- **Why it cost more than scaled.** Per row, r2_w7 costs 2.40 times r2_w6, more than the ratio of ΣN³ over the channels
+  (1.88), which section 125 used, and more than ³Dᵉ's N³ alone (1.88; ³Dᵉ carries 90 % of ΣN³). The cause is not
+  known (one guess: cache and memory traffic of the larger LU solves at 384 bits). The build costs 2.29 times r2_w6's,
+  more than ΣN³ too; part of it may be the sources, which also grow with Φ(7)'s own basis.
+- **The other five panels here.** Scaled from r2_w6's measured panels by this job's ratios (build 2.29, rows 2.40; the
+  odd group's own ratios are not measured, and its ΣN³ ratio, 1.99, is larger than the even group's): the even P0
+  about 43 minutes and the even P2 about 50, the odd P0 and P1 about 53 to 54 and the odd P2 about 72; memory about
+  9.4 GB (even P0), 12.6 GB (even P2, guard (e)'s ball solves), 9.5 GB (odd P0 and P1) and 10.9 GB (odd P2), all by
+  r2_w6's memory times this job's ratio 1.51 (estimates; script in `/tmp`, not kept). Every one is over the sandbox's
+  guideline of about 30 minutes. So W3c leaves them to W3c2 on the DGX Spark (task W3c2 updated: it runs only r2_w7's
+  panels without a part file, `r2_w7 even 3 P0,P2` and `r2_w7 odd 3`, then `merge r2_w7`; `merge` refuses a folder
+  whose files cover a node twice).
+- **Predictions**, written before the job started (`/tmp`, copied here). (x1) bases 987, 862, 2 426, with r2_w6's
+  functions in them: right. (x2) build 560 to 800 s: wrong (922.6 s). (x3) guard (a)'s row 150 to 220 s, the other rows
+  75 to 110 s, 950 to 1 300 s summed: wrong (228.5 s, 110 to 117 s, 1 480 s). (x4) 26 to 35 minutes in all: wrong (40).
+  (x5) 9.0 to 10.5 GB at most, flat through the rows: right (9.39 GB; flat after the first rows). (x6) indicator below 10⁻¹⁰⁰, guard (a) below
+  10⁻⁹⁵: right. (x7) Φ(7) 0.5 to 3 × 10⁻⁸ below Φ(6), and the 2³S level 10⁻¹³ to 2 × 10⁻¹¹ below r2_w6's: right
+  (5.81 × 10⁻⁹, at the range's edge; 7.3 × 10⁻¹³). (x8) per-row time growing by under 15 % through the job: right
+  (110.1 s at the first row, 113.7 s at the last, 116.9 s at most).
+- **What it means.** One of r2_w7's six panels is made, inside the rule's per-row and per-pole guards. A panel of r2_w7
+  costs about 40 minutes or more here, so this run went past the sandbox's guideline of about 30 minutes, as run 109
+  did (36 minutes); I let it finish rather than throw away the work once it was clearly over. The other five panels of
+  r2_w7 and the two groups of half_w6 (16 to 25 GB per job, section 125) need the DGX Spark. Rule HE2P-E3's one
+  application waits for both sets.
+- Not covered: r2_w7's other panels and its merge; half_w6; anything formed from the rows.
+- Cost: one job of 40 minutes on one core; the fast tests (two shards on the other core, 20.7 and 18.4 minutes) beside
+  its build; the row and rule tests 60 s.

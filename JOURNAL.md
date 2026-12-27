@@ -6288,3 +6288,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 108:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 13:50 UTC — W3c Blind check of W3 (run 110)
+- Did: Run 110 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run had passed (eea0b26), so nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the journal's end before the helper script, as in many earlier runs. They showed only W3c's own commits and W3c's run 105 to 109 entries. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** Rule HE2P-E3 (E_L3 of 2³P) needs rows on five bases. Three are done, all made here. Run 109 thought one piece of the fourth basis, r2_w7, might fit here if it ran alone. So I ran one of its six pieces (the even half's second panel) with the pushed code unchanged, on one core, with the fast tests on the other core.
+- Found:
+  - **It ran, but took 40 minutes**, over the sandbox's guideline of about 30 minutes. It held 9.4 GB of memory, as expected. Once it was clearly over, I let it finish rather than throw the work away.
+  - **Every check passes.** The solver's error indicator is at most 2.3 × 10⁻¹⁰¹, and the check against undeflated solves is 1.05 × 10⁻⁹⁶. The rule needs 10⁻²⁵.
+  - **The levels move the right way.** The new trial state's energy is 5.8 × 10⁻⁹ below the ω 6 state's, and the 2³S level in the larger basis is lower too, by 7 × 10⁻¹³.
+  - **Why so slow.** Each row cost 2.4 times what it cost on r2_w6, more than the 1.9 that the basis sizes predict. I don't know why.
+  - **The rest of r2_w7 goes to the Spark.** Scaled from this job, each of the other five pieces would take about 43 to 72 minutes here, all over the guideline. Task W3c2 now says to make only the pieces that have no file yet.
+  - Pinned to the other core, the fast tests did not slow the job's rows.
+  - No row value was read, nothing was integrated over k, and no value of E_L3 was formed.
+  - My predictions, written before the job: right on the bases, the memory, the checks and the levels; wrong on time (I expected 26 to 35 minutes; the build and the rows each took about 15 % more than my upper bounds).
+  - Tests: the fast set passed (1 742 passed, 6 skipped, in two shards of 20.7 and 18.4 minutes on one core, from a copy of the repository made before any change of this run, without the lead's test files). The new `tests/test_w3c_el3p_r2_w7_parts.py` (3 tests, under 1 s) passes, and so do the other HE2P-E3 test files in full (25 tests in all, 60 s). No code file changed.
+  - No new claim: no value was formed.
+  - My mistakes: the usual order slip before the helper script. My time estimate was too low: like run 109, I scaled by the basis sizes, and the job took 40 minutes, not 26 to 35. My first draft of the notes put the memory at the build's end too high (9.3 GB, not 8.8); I fixed it before committing.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - The DGX Spark: W3c2 (r2_w7's other five pieces, then half_w6) and W3c3. Then, in blind W3c runs, rule HE2P-E3's one application and rule HE2P-E1, pushed before its rows.
+  - **Owner, a decision:** most of W3c's remaining work now needs the Spark: none of W3c2's or W3c3's jobs fits the sandbox's guideline of about 30 minutes. Please run them, or say whether W3c may run jobs of 45 to 75 minutes here.
+  - **Owner, a request repeated from runs 86 and 98 to 109:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`" into the prompt of W3c's runs.
+  - W3c stays the next eligible task (`tools/agent_preflight.py`).
+- Status: in progress
