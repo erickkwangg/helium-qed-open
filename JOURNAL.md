@@ -6600,3 +6600,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 118:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs.
   - W3c stays the next eligible task (`tools/agent_preflight.py`).
 - Status: in progress
+
+## 2026-12-27 21:40 UTC — W3c Blind check of W3 (run 119, after the first push)
+- Did: Still run 119, still blind. The first push found that at ω_ch 2 P_ver's sets already contain what an extra power adds in P_pwf's ³Pᵉ and ³Dᵉ channels. I ran the same test at ω_ch 3 (one more build, 14 minutes), after writing down what I expected.
+- Found:
+  - **It holds at ω_ch 3 too, and more strongly.** One extra power on the set bases changes the result by 0.0016, 0.6 % of what it changes on the plain basis (2 % at ω_ch 2).
+  - So the proposal (P_ver's set bases for P_pwf's ³Pᵉ and ³Dᵉ) now rests on two ω_ch, still with one Φ (estimates).
+  - My predictions: right on the size (below 10 % of plain's) and on the time.
+  - Tests: `tests/test_w3c_el1p_pwf_kinds.py` passes again (2 tests, about 1 s). The fast set ran earlier in this run (1 788 passed, 6 skipped).
+  - No new claim: no value was formed.
+- Next: as in run 119's first entry, without its first item: the sum of the parts' rows into the estimator's, then the rule's u terms and guards, pushed before any of its rows, and a `needs-spark` task for them.
+- Status: in progress

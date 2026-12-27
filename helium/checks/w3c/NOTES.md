@@ -16157,3 +16157,12 @@ Every number here is an estimate or an exact comparison of strings.
   (575, 667 and 546 passed, 6 skipped in all), from a blind copy made before any change of this run.
 - My slips: the order slip of section 0 and the early `tail` of the journal (both in section 0; nothing of W3's or
   W3b's seen).
+- **After the push: the overlap at ω_ch 3** (sets_x1 at ω_ch 3, ³Pᵉ 373 and ³Dᵉ 1 046 functions; one more record in
+  `he_el1p_pwf_kinds/`, the output rewritten). One extra power on the set bases (+75 functions) moves B + Q by 0.00164
+  in I1 (B 8.3 × 10⁻⁵, Q 0.00156), 0.60 % of its step on plain at ω_ch 3 (0.273), against 2.0 % at ω_ch 2; it fell
+  51 times from ω_ch 2 (0.084), where plain's extra step fell 15.5 times. Q's gap moved by −6.9 × 10⁻⁶. So the sets
+  hold 99.4 % of the extra power's step at ω_ch 3, and item 5's proposal now rests on two ω_ch (estimates; one Φ).
+  - Predictions, written before its output (`/tmp`, copied here): (9) below 10 % of plain's, under 0.027 in B + Q and
+    under 0.05 in B and in Q: right (0.6 %; 0.0016). (10) the job 12 to 20 minutes: right (13.8).
+  - Guards (a) 2.7 × 10⁻⁷⁷, (e) 2.9 × 10⁻⁹⁶. Cost: Φ(7) 143 s, the build 83 s, attach 259 s and rows 344 s on 3
+    workers, alone on the runner; row workers 2.9 to 3.0 GB resident.
