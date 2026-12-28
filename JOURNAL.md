@@ -7078,3 +7078,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim.
 - Next: as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 09:46 UTC — W3c Blind check of W3 (run 135)
+- Did: Run 135 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (93bc920), so there was nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips); they showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run, and none of the jobs left is known to fit this sandbox. Run 134 tried every W3c4 command on small samples. This run did the same for W3c2, the Spark's second task (NOTES.md section 153).
+  - **The dry run.** New script `helium/checks/w3c/w3c2_dryrun.py`. It runs each of W3c2's four jobs through the same code as the command line, on a small sample of that set's own functions (each set's own kinds included), with a small trial state and files under /tmp. It makes the three sets already done here the same way, so that all five sets can be joined as the real records will be, including set r2_w7, whose parts come from two machines. Then it runs the rule's last step on these files and shows nothing of its output.
+  - **A check of part files.** W3c2's join step (`merge`) does not check that the files it joins came from the same build. That matters for r2_w7: one part was made here, the rest will be made on the Spark. The script's `parts` mode compares the files' header fields (energies, normalization, poles, settings) and prints only which fields differ, never a value.
+- Found:
+  - **All 11 jobs ran, every set joined, and the rule's last step ran** (1 minute, 0.2 GB). So no W3c2 job is known to crash on its own kinds of functions. This does not test full-size time or memory.
+  - **The stored part files agree.** Set r2_w6's six part files, made in two runs, agree in every header field at every stored digit (energies to 60 digits). r2_w7 has only its sandbox part so far.
+  - W3c2's instructions now say: use Python 3.12 or later; run the dry run first and stop unless its last line ends in "True"; before joining, run `parts` on r2_w7 and half_w6; if r2_w7's parts disagree, remake its sandbox part on the Spark.
+  - My predictions, written before the dry run: 3 of 4 right. Wrong: it took 1 minute, not 2 to 5.
+  - Tests: 6 new ones (one slow, about 21 s), all pass. The fast set passed (1 874 passed, 6 skipped, in three shards of 11 to 12 minutes), from a copy made before any change and without the lead's tests.
+  - No new claim: no rule row and no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 134:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

@@ -1,0 +1,24 @@
+W3c2's jobs on samples of each set's own bases, the 2³P state at omega 2, 2 workers (he_el3p_rows.main; never a rule row; no row value, I3 or guard value printed)
+  r2_w5 (omega 5, R2): Po 25 of 1256 (0 not in r2_w6's), Do 15 of 616 (0 not in r2_w6's), Fo 15 of 1232 (0 not in r2_w6's), S 25 of 618 (0 not in r2_w6's), Pe 15 of 538 (0 not in r2_w6's), De 15 of 1534 (0 not in r2_w6's)
+  r2_w6 (omega 6, R2): Po 25 of 1615 (0 not in r2_w6's), Do 15 of 812 (0 not in r2_w6's), Fo 15 of 1624 (0 not in r2_w6's), S 25 of 795 (0 not in r2_w6's), Pe 15 of 694 (0 not in r2_w6's), De 15 of 1966 (0 not in r2_w6's)
+  r2_w7 (omega 7, R2): Po 31 of 2004 (8 not in r2_w6's), Do 21 of 1032 (8 not in r2_w6's), Fo 21 of 2064 (8 not in r2_w6's), S 31 of 987 (8 not in r2_w6's), Pe 21 of 862 (8 not in r2_w6's), De 21 of 2426 (8 not in r2_w6's)
+  half_w6 (omega 6, HALF): Po 31 of 2575 (6 not in r2_w6's), Do 21 of 1292 (6 not in r2_w6's), Fo 21 of 2584 (6 not in r2_w6's), S 31 of 1275 (9 not in r2_w6's), Pe 21 of 1174 (7 not in r2_w6's), De 21 of 3406 (8 not in r2_w6's)
+  ext_w5 (omega 5, EXT): Po 31 of 1384 (8 not in r2_w6's), Do 21 of 680 (8 not in r2_w6's), Fo 21 of 1360 (8 not in r2_w6's), S 31 of 682 (8 not in r2_w6's), Pe 21 of 602 (8 not in r2_w6's), De 21 of 1726 (8 not in r2_w6's)
+  Spark (W3c2's Do line): r2_w7 odd 2: ran, 36 rows, fields as merge needs: True (8 s)
+  Spark (W3c2's Do line): r2_w7 even 2 P0,P2: ran, 24 rows, fields as merge needs: True (7 s)
+  Spark (W3c2's Do line): half_w6 odd 2: ran, 36 rows, fields as merge needs: True (8 s)
+  Spark (W3c2's Do line): half_w6 even 2: ran, 36 rows, fields as merge needs: True (6 s)
+  made in the sandbox before: r2_w7 even 2 P1: ran, 12 rows, fields as merge needs: True (7 s)
+  made in the sandbox before: r2_w5 odd 2: ran, 36 rows, fields as merge needs: True (3 s)
+  made in the sandbox before: r2_w5 even 2: ran, 36 rows, fields as merge needs: True (3 s)
+  made in the sandbox before: r2_w6 odd 2: ran, 36 rows, fields as merge needs: True (3 s)
+  made in the sandbox before: r2_w6 even 2: ran, 36 rows, fields as merge needs: True (3 s)
+  made in the sandbox before: ext_w5 odd 2: ran, 36 rows, fields as merge needs: True (6 s)
+  made in the sandbox before: ext_w5 even 2: ran, 36 rows, fields as merge needs: True (5 s)
+  merge r2_w5: from odd 1 file, even 1 file; grid covered once: True; three (a) and one (e): True; part headers equal: True; load: True
+  merge r2_w6: from odd 1 file, even 1 file; grid covered once: True; three (a) and one (e): True; part headers equal: True; load: True
+  merge r2_w7: from odd 1 file, even 2 files; grid covered once: True; three (a) and one (e): True; part headers equal: True; load: True
+  merge half_w6: from odd 1 file, even 1 file; grid covered once: True; three (a) and one (e): True; part headers equal: True; load: True
+  merge ext_w5: from odd 1 file, even 1 file; grid covered once: True; three (a) and one (e): True; part headers equal: True; load: True
+  he_el3p.helium() on the five merged sample records with the rule's constants: ran, 8 u terms, 5 guards, 10 lines (not shown)
+  60 s in all; every job ran, every set merged and loaded, its part files' headers equal, and the rule's last step ran: True

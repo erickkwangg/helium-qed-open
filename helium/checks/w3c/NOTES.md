@@ -5280,6 +5280,60 @@ changed (1 178, W3c's status line; it matched run 134's own words by exact text 
 lines of this run's second journal entry by line range. After the commit, `git log --oneline` with the path filter
 `-- helium/checks/w3c`. Nothing of the lead's was seen.
 
+### Run 135 (2026-12-28, start 09:28 UTC): the slip of runs 5 to 134 and run 126's `tail`; nothing of the lead's seen
+
+Run 135 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -5 && ls`, the slip of runs 5 to 134 (an unfiltered `git log`). It
+   printed 5 subjects, all W3c's own: the commits and log lines of W3c runs 133 (its log line) and 134 (the session's
+   start-up context listed the same five), and `ls` of the repository root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only), then `tail -c 12000 JOURNAL.md`, run
+   126's slip (a `tail` of the journal). It showed the end of W3c run 132's entry and W3c's entries of runs 133 and 134
+   (both), all W3c's own.
+3. `ls helium/checks/w3c/ | head -100` (W3c's own file names) and `print_entry.py W3c | head -c 20000` (the first
+   20 000 characters of W3c's status line: runs 134 to the start of run 126's part; then a `BrokenPipeError`).
+
+Then `print_entry.py W3c` into `/tmp`: its size (425 069 bytes) and the first 200 characters of each line that starts
+a field; `sed -n '3,7p'` of it (the harness saved the output to a file and showed its first 2 KB: the prerequisites and
+the Notes line's start, runs 1 and 2); the blind rule, Do and Done when lines in full. From there on the rule was kept.
+Also seen, all allowed: the heading list of `helium/TASKS.md` filtered for W3c, W3, W4 and W5 (headings only, W3's
+among them); `print_entry.py`'s source; `print_entry.py W3c2`, `W3c3` and `W3c4` in full (all `todo`); this file's
+size and last 30 `## ` headings, its first 15 000 characters (section 0's records of runs 1 to 6), the line numbers of
+section 1 and of section 0's paragraphs on runs 130 to 134, its lines 5 150 to 5 282 (section 0's records of runs 133
+and 134), its lines 18 380 to 18 539 cut at 1 500 characters (section 150's end, sections 151 and 152), its last 400
+characters, and a `grep -n -i` of its lines 15 703 to 15 893 (sections 124 to 126) for "epyc", "xeon", "cpu",
+"processor" or "machine" (3 hits, cut at 260; no CPU model recorded); `grep -n '^## ' JOURNAL.md` filtered for W3c's
+runs 124 to 126 (4 headings) and W3c's run 125 entry by line range (6 804 to 6 827); `lscpu` (model, CPUs, threads,
+cores, socket), `free -g`, `nproc`, `df -h /tmp`; `tools/test_shards.py` lines 1 to 40. W3c's own code:
+`w3c4_dryrun.py` (lines 1 to 80), `he_el3p_rows.py` in full, `he_2p_sub_rows.py` (a `grep -n` for `def`, constants
+and `class`, and its lines 1 to 80 and 160 to 320), `he_el3p.py` (lines 1 to 60 cut at 240, a `grep -n` for `def`,
+constants and `sys.argv`, and its lines 94 to 119 and 257 to 356), the first 13 lines of `he_2p_t0.t_chan` and
+`he_2p_channels.chan_for`, `he_2p_a3_fit.py`'s `R2` and `HALF` lines; `tests/test_w3c_el3p_rule.py` (a `grep -n` for
+`def test`, `slow` and `t_w2`, and its lines 112 to 175) and the test names of `tests/test_w3c_el3p_r2_w7_parts.py`.
+By scripts in `/tmp` (not kept): the channel basis sizes of `he_el3p_rows.SETS` and the time to build them, the ω 2
+state's size and time, the key names of `he_el3p.constants` at ω 5, 6 and 7 (no value), the `repr` of one ³S function;
+the file names in `he_el3p_rows/`, and the `made_by` and `panels` of r2_w6's and r2_w7's part files. Of this run's own
+script (section 153): `w3c2_dryrun.py parts` on r2_w5, r2_w6, r2_w7 and ext_w5 (printouts in full; no value), a trial
+of two sampled jobs (sample sizes, row counts, the bases, seconds and the records' key names), the dry run's printout
+in full and `/usr/bin/time`'s elapsed, user, largest resident set and exit status lines, and the new tests' results.
+The fast tests ran from a copy made by `git archive HEAD` (b7cc5fd) before any change of this run, with the
+`tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only `ls tests | grep -v '^test_'`
+(`conftest.py`), the file count (356), the three shards' file counts (118, 118 and 120) and their counts of
+`test_w3_` (0), the progress percentages, a count of lines holding "F" (0 in each) and pytest's summary lines were
+printed. `tools/agent_preflight.py` was not run. Near the end: `git status --short`, `git diff --stat`, `git diff
+--numstat JOURNAL.md`, the line numbers of the W3c headings and of the lines the editing script changed (it matched
+W3c's and W3c2's old words by exact text and printed none), and the first lines of this run's journal entry by line
+range. After each commit, `git log --oneline` with the path filter `-- helium/checks/w3c` (all W3c's own). Not
+opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line
+count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 135.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 134: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections 126 and 150). So this run made the side
+check section 151 left open for the Spark's second task: a dry run of W3c2's jobs on samples of each set's own bases,
+and a check of its part files' headers (section 153).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18537,3 +18591,78 @@ Written blind (section 0, run 134). No existing code file changed. Times and mem
 - **Test:** `tests/test_w3c_w3c4_phi_order.py`, 2 tests under a second: on made-up records, times and `made_by` are
   left out of the comparison, and a changed row, a changed field and a missing field are each found.
 - Cost: 5.0 minutes; nothing else ran beside it.
+
+## 153. Run 135: task W3c2's jobs on samples of each set's own bases (`w3c2_dryrun.py`), and its part files' headers compared (blind; no job of the rule, no row value read, no QED number)
+
+Written blind (section 0, run 135). No code file of the rule changed. Times and memory are measurements on this runner
+(4 logical CPUs on 2 cores of an AMD EPYC 7763, 15.6 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections
+  126 and 150). Section 151 made a dry run of W3c4's 25 commands and left W3c2's and W3c3's (other drivers) uncovered.
+  W3c2 (rule HE2P-E3's rows, section 81) is the Spark's second task. None of its four jobs has run on its own set's
+  bases: r2_w7's odd group (the odd channels at ω 7; r2_w6's ran at ω 6) and half_w6's two groups (the HALF ladder, in
+  this driver) never ran, and r2_w7's even group ran only its panel P1 (run 110, section 126). Also, r2_w7's record
+  will mix machines: its even P1 was made in the sandbox, its P0,P2 and its odd group are to be made on the Spark, and
+  `he_el3p_rows.merge` joins part files without comparing their headers (it takes the set's header from the file with
+  P0), unlike the merges of rule HE2P-E1's drivers (`he_el1p_rows.merge` and `he_el1p_pwf_rows.merge`, sections 133
+  and 134), which refuse panel files whose header fields differ.
+- **The dry run** (`helium/checks/w3c/w3c2_dryrun.py`, new; printout `w3c2_dryrun_output.txt`). Every job of W3c2's Do
+  line runs through `he_el3p_rows.main`, the command line's path (`SubRows(fast_build=True)`, then `SubRows.fast` at
+  the 36 nodes and at k = 0, and guards (a) and (e)), with three things replaced inside a context manager that restores
+  them: `he_2p_t0.t_chan` and `he_2p_channels.chan_for`, which `SubRows` calls for the odd and even channel bases,
+  return a sample of each channel's full basis; `states.solve_state` returns the 2³P state at ω 2 (20 functions) in
+  place of the set's ω; and the record folder is under `/tmp`.
+  - A sample is a sub-list of the set's full basis, in its order: its first functions (20 in ³Pᵒ and ³S, so that ³Pᵒ's
+    own level and ³S's 2³S level exist; 10 in the others), 4 spread over the whole list, its last 2, and 6 spread over
+    the functions r2_w6's basis of that channel lacks: 15 to 31 functions a channel (the full bases have 538 to 3 406),
+    of them 8 of ω 7 not in r2_w6's in every channel of r2_w7, 6 to 9 of the HALF rungs in half_w6's and 8 of the two
+    added rungs in ext_w5's.
+  - The jobs: W3c2's four (`r2_w7 odd` whole, `r2_w7 even` P0,P2, `half_w6 odd` and `half_w6 even` whole), then those
+    made in the sandbox before (`r2_w7 even` P1 alone, as run 110 made it; r2_w5, r2_w6 and ext_w5 whole), so that
+    r2_w7's even group is joined from two files as its record will be and the rule has its five sets. Then `merge`
+    for every set, `he_el3p.load`, `parts_agree` (below) on every set's part files, and `he_el3p.helium()`, the rule's
+    last step, on the five merged sample records with the rule's constants of each ω (`he_el3p.constants`) and its
+    calibration, its printout captured and not shown. Nothing printed is a row value, an I3 or a guard value. A job
+    that fails is reported with its error and the next one runs.
+  - **Result: all 11 jobs ran, every set merged and loaded, and the rule's last step ran** (last line "True"). Each
+    file has 12 rows per panel on its panels' nodes once and the fields `merge` needs (the k = 0 value in the files
+    with P0 only); each merged set covers the grid once with three (a) nodes and one (e) node; r2_w7's two even part
+    files agree in their headers; `helium()` formed its 8 u terms and 5 guards (10 lines, not shown).
+  - Cost alone, 2 workers: 1.0 minute in all (61 s; jobs 3 to 8 s each), at most 0.20 GB resident (`/usr/bin/time -v`).
+  - So no W3c2 job is known to fail on its own set's kinds of functions (ω 7's powers in the odd channels, the HALF
+    rungs), r2_w7's record split between two jobs joins as `merge` expects, and the rule's last step takes records of
+    this shape with its constants of ω 5, 6 and 7. Code paths only: not the jobs' time or memory at full size, not the
+    state at the set's ω (ω 2 here), not the aarch64 build.
+- **The part files' headers** (`python helium/checks/w3c/w3c2_dryrun.py parts SET`). `parts_agree` compares, group by
+  group, every header field of a set's part files (the files `merge` joins, by its own name test) but the rows, the
+  panels, the seconds and the k = 0 value: `E` and `N` at 60 digits, `A3_N part` and `poles` at 45, `bases`,
+  `made_by` and the settings. It prints the number of files per group and the names of the fields that differ, never a
+  value, and exits with 1 if a group has no file or its files differ.
+  - On the stored folder: r2_w6's six panel files (runs 108 and 109, sections 124 and 125; the runners' CPU models
+    were not recorded) agree in every field at every stored digit, odd 3 files and even 3. r2_w5 and ext_w5 have one
+    file per group. r2_w7 has run 110's even P1 only, so it says False until the Spark's files are in.
+  - So two runs gave the same header digits for r2_w6's build. Whether the Spark's aarch64 build gives the sandbox's
+    is what `parts r2_w7` will show; if it does not, `merge` would join P1's rows from one build with P0's and P2's
+    from another without saying so.
+- **For W3c2.** Its Do line now names CPython 3.12 or later (section 151's finding holds for this task's environment
+  too); asks first for the dry run on the Spark (`OMP_NUM_THREADS=1 python helium/checks/w3c/w3c2_dryrun.py 2 >
+  helium/checks/w3c/w3c2_dryrun_spark_output.txt`; stop and say so in the journal unless its last line ends in
+  "True"); and asks for `parts` on r2_w7 and half_w6 before the merges (printouts `w3c2_parts_<SET>_spark_output.txt`):
+  if r2_w7's last line does not end in "True", remake r2_w7's even P1 there (`OMP_NUM_THREADS=1 python
+  helium/checks/w3c/he_el3p_rows.py r2_w7 even 3 P1`, which writes over the sandbox's `r2_w7_even_P1.json`), run its
+  `parts` again, and say so in the journal. Its Done when names these printouts.
+- **Predictions**, written at 09:36 UTC, before the dry run: (1) all 11 jobs run, with the fields `merge` needs; (2)
+  all five merges cover the grid once, the part headers are equal, and `load` works; (3) `helium()` runs, with 8 u
+  terms and 5 guards; (4) 2 to 5 minutes in all, with 2 workers alone. (1) to (3) right; (4) wrong: 1.0 minute (the
+  jobs took 3 to 8 s each, against 13 s for one job with one worker in a trial beside the fast tests). So 3 of 4.
+- **Tests:** `tests/test_w3c_w3c2_dryrun.py`, 6 tests: `spread` and `sample` on integer lists; the samples of r2_w6,
+  r2_w7 and half_w6 (ordered sub-lists of the full bases with the front and the last function, the set's own
+  functions in every channel, none in r2_w6's); the context manager restores the three builders and both folders after
+  an error; `parts_agree` and `parts_main` on made-up files (equal headers, a changed `E`, a missing field with a
+  changed pole, another set's file of a similar name left out, a group with no file); the stored part files of r2_w5,
+  r2_w6 and ext_w5 agree; and, slow (about 21 s), r2_w7's three jobs on their samples, split as its record will be,
+  merged and loaded.
+- Not covered: the Spark itself; full-size time and memory (W3c2's estimates stand); the state at ω 6 and 7; W3c3's
+  commands (`he_2p_ver_pe_tail.py build_de`, `he_2p_ver_pe.py drows`; optional work).
+- Cost: the dry run 1.0 minute alone; the fast tests in three shards of 11.2, 11.5 and 11.9 minutes side by side, from
+  a blind copy, before any change.
