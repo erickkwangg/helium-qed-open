@@ -6176,6 +6176,51 @@ and the push's output.
 `todo`, and no job left is known to fit the sandbox (sections 150 and 159). A waiting run: the fast set in one process,
 and run 149's cost per hour against runs 147 and 148's (section 169). W3c's status was not changed.
 
+Run 151 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (9afff74 back to 70f7eb0), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 150 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: run 142's correction (69db25f) to run 150's log line (9afff74);
+   and a clean working tree.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `DEVIATIONS.md`, `README.md` and `PREREGISTRATION.md` (line
+   counts only) and `ls` of the repository's top level.
+3. `tail -n 150 JOURNAL.md`, the slip W3c's notes forbid since run 126 (never `tail` the journal). It printed the end
+   of run 144's first entry to run 150's entry, all W3c's own.
+
+Then `print_entry.py W3c` into a file (the harness kept the printout and showed its first 2 KB: the heading and the
+start of the status line, run 150's part and the start of run 149's); its line and byte counts; each line's length
+with its first 120 characters; lines 5 to 7 (the blind rule, Do and Done when); and the Notes field's first 6 000
+characters (runs 1 to 8's notes) and last 9 000 (the end of run 118's notes to run 127's). From there on the rule was
+kept. Also seen, all allowed: `print_entry.py` for W3c2, W3c3 and W3c4 into files, their byte counts and first three
+lines, and W3c4's entry in full; the runner (`nproc`, `free -g`, `lscpu`'s model, CPU and thread lines, the Python
+version); `ls` of this folder (its first 100 names) and its count; this file's byte count, its last 40 `## ` headings,
+sections 158, 159, 168 and 169, section 0's lines 6 125 to 6 185 (runs 149's and 150's records and the start of
+section 1; some cut at 250 to 400 characters) and its lines 3 865 to 3 870, and the lines printed by `grep -n` for
+"blind copy" (the first 5 hits), for "rsync", "cp -r" or "--exclude" (none), for "git archive" (the first 5 and the
+last 3, cut at 600), for "V verification" (none, here and in the journal) and for section 1's heading; the last bytes of
+this file and of the journal; `w3c4_left.py 4`'s printout; `he_el1p_rule.py`'s lines 1 to 240 and its `def` lines;
+`he_el1p_rows.py`'s `build` (lines 210 to 270); `he_el1p_pver.py`'s `channel` (lines 129 to 159); `PREREGISTRATION.md`'s
+headings and its lines 120 to 162; CI's run list (`gh`, without run titles) and the jobs of the run on 70f7eb0;
+`runs/log.jsonl`: its row count, the last row's field names, sums of `cost_usd` (all rows; from 2026-12-14; W3c's; W3's
+and W3c's together; 2026-12-28's; from 2026-12-14 by `role`, and the `checker` rows by `milestone`), and the last four
+rows' milestones, run IDs, intervals, costs and output tokens (no `notes` field printed); the timing script's printout
+(sizes and seconds, section 170). The fast tests ran from a copy made by `git archive HEAD` (9afff74) before any change
+of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after; no `tests/test_w3b*`
+file exists), in one process; of them only the exit code, the times, pytest's last line, counts of F characters, and
+the progress lines' last characters (dots, s's and percentages, with any F removed) were printed. Not opened:
+`helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line count
+(this run makes no claim), W3's transcripts, the `notes` of any row in `runs/log.jsonl`; `tools/agent_preflight.py` was
+not run. Near the end: `git fetch` and the count of new commits on the remote, `git log --oneline` with the path filter
+`-- helium/checks/w3c` for any; this run's edit script's printout (counts and booleans), `git status --short` and `git
+diff --stat`, the start of W3c's status line by `print_entry.py` (this run's part), the journal's last two `## `
+headings and this run's entry by its line range; and after the commit `git log --oneline` with the path filter
+`-- helium/checks/w3c` and the push's output.
+
+**Decision for run 151.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 150: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`. This runner was a new kind (an Intel Xeon 6975P-C), so section 159's timing of `ver X4 Pe` was repeated on
+its samples: the EPYC 9V45's rate, so the job was not run (section 170). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -20388,3 +20433,64 @@ cores of an AMD EPYC 7763, 15 GB (the kind of section 150).
 - Cost: the fast tests from a blind copy, before any change, in one process, 24.7 minutes (1 922 passed, 6 skipped),
   against 13.5 minutes on run 149's EPYC 9V45 (section 168) and three shards of 13.0 to 14.5 minutes side by side on an
   EPYC 7763 in run 133 (section 150); no build and no job.
+
+## 170. Run 151: the smallest W3c4 job left, `ver X4 Pe`, timed again on samples on a new kind of runner, an Intel Xeon 6975P-C: the EPYC 9V45's rate, so it does not fit (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 151). No code file changed and no job of a rule run. Every time is a measurement on this
+runner (4 logical CPUs on 2 cores of an Intel Xeon 6975P-C, 15 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo` (their entries' status lines; the last 20 commits are W3c's own), and
+  `w3c4_left.py` lists 19 jobs left. Section 159 timed the smallest, `ver X4 Pe` (579 functions, 167 910 elements of
+  H_B j ≥ i, Φ(7) only), on an EPYC 9V45, found 28 to 35 minutes, and saw little gain in timing it again on another
+  runner. But this runner is a kind not seen before in W3c's runs (sections 150, 159 and 164 name an EPYC 7763, an
+  EPYC 9V45 and a Xeon 8573C), whose rate for the H_B build was unknown, so a two-minute timing could still have moved
+  the job into the sandbox.
+- **How.** Section 159's timing, repeated: an inline script in `/tmp` (not kept) called the job's own channel step,
+  `he_el1p_pver.channel("Pe", 4, "r2xa", he_el1p_rule.pd_words(spec)["Pe"], 4, basis=sub)`, with `sub` every 14th and
+  every 7th function of X4's and C4's ³Pᵉ bases (`he_el1p_rule.bases`, in order), 4 workers, `OMP_NUM_THREADS=1`,
+  alone, before the fast tests. It printed only sizes and seconds. The predictions and section 159's decision rule
+  (run `ver X4 Pe 4` only if X4's build, extrapolated from the samples by the fit, is at most 1 350 s) were written
+  first.
+
+  | set | sample | functions | elements | seconds here | section 159 (EPYC 9V45) |
+  |---|---|---|---|---|---|
+  | X4 | every 14th | 42 | 903 | 19.5 | 19.1 |
+  | X4 | every 7th | 83 | 3 486 | 50.0 | 48.9 |
+  | C4 | every 14th | 39 | 780 | 15.7 | 15.6 |
+  | C4 | every 7th | 78 | 3 081 | 43.8 | 43.6 |
+
+- **Estimates** (each set's two samples fitted by a fixed cost plus a cost per element, as in section 159): X4 8.8 s +
+  11.8 ms per element, a full build of about 1 990 s (33 minutes); C4 6.2 s + 12.2 ms, about 1 830 s, against the
+  1 422 s run 124 measured for C4's full build. At run 124's rate X4's build would take about 1 550 s (X4 against C4 by
+  the fit, 1.09). With Φ(7), its sources and the 36 rows (2.4 minutes for C4 in run 124), the job would take about 28
+  to 36 minutes here, and the build alone is over the rule's 1 350 s. It was not run.
+- **So this kind of runner builds H_B at the EPYC 9V45's rate:** the four samples took 1.005 to 1.022 times section
+  159's. Section 159's conclusion stands for both kinds: no W3c4 job left is known to fit the sandbox. Only run 124's
+  runner (CPU not recorded) built faster, and even at its rate the job sits at the guideline's edge, so later runs need
+  not time it again on any kind of runner seen so far.
+- **Predictions**, written at 17:36 UTC before the timing: (T1) the samples take 0.8 to 1.25 times section 159's:
+  right (1.005 to 1.022). (T2) X4's fit extrapolates to 1 600 to 2 500 s, so the job is not run: right (1 992 s).
+  (T3) each sample under 90 s: right (50.0 s at most). 3 of 3.
+- **Run 150's cost per hour**, as sections 168 and 169 track it (`runs/log.jsonl`'s `logged_at_utc`, `cost_usd` and
+  `output_tokens`; an inline script, no `notes` printed): 28.6 minutes since the row before, $2.41, 47 201 output
+  tokens, so $5.06 an hour, about half of runs 147 to 149's $9.51 to $10.79. It ran the fast set in one process on an
+  EPYC 7763 (24.7 minutes) with few turns. So a waiting run's cost per hour falls further when its tools take longer
+  and its turns stay few (an estimate from one row).
+- **The spend, updated** (the inline sums of sections 165 to 169; `cost_usd` only): all 317 rows $3 801.21 (12 without
+  a cost); from 2026-12-14 $3 497.80; W3c's 149 rows $1 246.62, of which run 150's $2.41; 2026-12-28's 28 rows
+  $169.15, all W3c's; W3's and W3c's rows $1 818.30, $181.70 below W3's $2,000 cap (if W3c counts under W3).
+- **Which cap W3c counts under**, for the owner's reading (no rule changed). PREREGISTRATION.md section 5's caps table
+  has a line "V verification, expert-review support, write-up" ($2,500) beside W3's ($2,000), and section 6 puts the
+  independent checkers under "Verification and evidence". So W3c's runs may count under V's cap, not W3's, as sections
+  146 to 150 assumed. From 2026-12-14, the log's rows with role `checker` cost $1 614.10 (191 rows: W3c $1 246.62,
+  R3c $310.39, four others $57.09), those with role `lead` $1 370.12 (81) and `worker` $513.58 (8) (by `role` and
+  `milestone` only). Under V's line, the checkers' rows alone have used about 65 % of its $2,500 (other V work, such
+  as reviews, may add), and twice that cap, section 4's trigger for "pause and re-plan in public", is $5,000; at
+  today's rate (about $170 to $240 a day, an estimate) W3c's waiting runs alone would pass the cap itself in about four
+  to five days.
+- W3c's status was not changed (section 158: the owner's call).
+- **CI.** Its last finished full run, on 395bc2c (run 144's code), passed. The run on 70f7eb0 (run 148's code) had
+  passed two of its four shards at 17:40 UTC, the other two still running; the run on dd5ef28 was cancelled while it
+  waited (replaced, not failed), and the run on 9afff74 was pending. Nothing to fix.
+- Cost: the timing 2 minutes; the fast tests from a blind copy, before any change, in one process, 15.4 minutes (1 922
+  passed, 6 skipped), against 24.7 minutes on run 150's EPYC 7763 and 13.5 on run 149's EPYC 9V45; no build and no job.
