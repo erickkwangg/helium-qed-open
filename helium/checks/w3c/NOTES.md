@@ -5936,6 +5936,56 @@ after the commit `git log --oneline` with the path filter `-- helium/checks/w3c`
 run's cost (section 164), so this run re-read W3c's tests that read the Spark's record folders, ran the fast tests and
 checked CI. W3c's status was not changed.
 
+### Run 146 (2026-12-28, start 15:54 UTC): the slip of runs 5 to 145 and a `tail` of the journal; nothing of the lead's seen
+
+Run 146 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (e2ba98a back to ea20396), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 145 (an unfiltered `git log`). It printed 20
+   subjects, all W3c's own: run 138's log line and the commits and log lines of runs 139 to 145 (e2ba98a back to
+   e7c0bf6); and the names in the repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (line
+   counts only), then `tail -c 20000 JOURNAL.md`, a `tail` of the journal, which run 126's notes forbid. It printed the
+   end of run 141's entry and the entries of runs 142 to 145, all W3c's own.
+
+Then `print_entry.py W3c` (its first 60 000 bytes, which the harness kept in a file and of which it showed the first 2
+KB: the heading and the start of run 145's part of the status), that file's first line (the heading), and the entry into
+a file: its line and byte counts and each line's length; the prerequisites line, the blind rule, Do and Done when in
+full; the Notes field's first 6 000 bytes (runs 1 to 8's notes) and its last 8 000 (runs 119 to 127's); the status
+field's first 5 000 bytes (runs 145 and 144's parts and the start of 143's). From there on the rule was kept. Also seen,
+all allowed: W3c2's, W3c3's and W3c4's entries by `print_entry.py` (each one's first 1 500 bytes, W3c4's in full, W3c2's
+last 5 500 bytes); `w3c4_left.py 2`'s list (19 jobs left); the runner (`nproc`, `free -g`, `lscpu`'s model, CPU and
+thread lines and the first 200 characters of its flags). This file: its byte count, its first 3 and last 30 `## `
+headings, sections 142, 150, 157 to 159 and 164, section 0's lines 5 860 to 5 938 (runs 144 and 145's records), its last
+200 bytes, a count of its lines over 120 characters, and `grep -n` hits for "blind copy" (the first 5 and the last 3),
+"compare_he" (the first 40, cut at 160), section 1's heading and run 145's record's heading. W3c's own code:
+`compare_he.py` in full and the code points of its line 81's spaces; `he_elp.py`'s lines 240 to 262 and `he_el.py`'s 238
+to 250; a `grep` of both and of `he_el_output.txt` for guard lines (the latter's four, W3c's own), and of those three
+and `compare_he.py` for "SYNTHETIC"; an `ls` of a few name patterns in this folder and a `grep -l` for "test_w3_" over
+its `.py` files (no hit). Elsewhere: `README.md`'s lines 34 to 42 and `grep` hits for "osf", "doi" and budget words;
+`PREREGISTRATION.md`'s headings and sections 2, 4 and 5; `DEVIATIONS.md`'s 24 lines cut at 400 characters (D-001 to
+D-016; no value of W3's) and `grep` hits in it and `POLICIES.md` for budget words; `tools/test_shards.py`'s lines 1 to
+60 and a `grep` of `.github/workflows/tests.yml` for pytest; a `grep` of `tools/agent_preflight.py` for budget words
+(cut at 200); `runs/log.jsonl`: its line count, the last row's keys and milestone, sums of `cost_usd` by milestone (W3's
+too: 30 rows, $571.68), by day over W3c's rows, by month and from three dates, the times, costs and outcomes of W3c's
+last 12 rows, the hosts of W3c's rows and the milestones of the rows without a cost (no `notes` field of any row
+printed); CI's run list and the jobs of its run on 395bc2c (`gh`, without run titles). The fast tests ran from a copy
+made by `git archive HEAD` (e2ba98a) before any change of this run, with the `tests/test_w3_*` files deleted there by
+name, unprinted (34 before, 0 after); of them only counts of progress characters, pytest's last summary lines, counts of
+FAILED and ERROR lines and exit codes were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, `CLAIMS.md` beyond its line count (this run makes no claim), W3's transcripts, the
+`notes` of any row in `runs/log.jsonl`, the E_L rows' values in `helium/targets/`; `tools/agent_preflight.py` was not
+run. Near the end: the edit scripts' printouts (counts and booleans), `git status --short` and `git diff --stat`, the
+start of W3c's status line by `print_entry.py` (this run's part), the journal's last two `## ` headings and this run's
+entry by its line range, an `awk` for lines over 120 characters in this run's text, CI's run list (`gh`, without run
+titles), and after the commit `git log --oneline` with the path filter `-- helium/checks/w3c` and the push's output.
+
+**Decision for run 146.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 145: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 126, 127, 150 and 159). No new side check was found worth
+a run's cost. This run re-read `compare_he.py` before its first run and summed the logged spend against the plan's
+budget (section 165). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19948,4 +19998,45 @@ cores of an Intel Xeon Platinum 8573C, 15 GB, a kind not named before in this fi
   CPython), and the slow test of `tests/test_w3c_arch_check.py` calls `arch_check.run`, which runs only the project's
   own job code (no docker, no qemu).
 - Cost: the fast tests from a blind copy, before any change, in three shards of 8.4, 9.8 and 9.6 minutes side by side
+  (1 922 passed, 6 skipped); no build and no job.
+
+## 165. Run 146: no side check; `compare_he.py` re-read before its first run; the logged spend against the plan's budget (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 146). No code file changed and no job of a rule run. This runner: 4 logical CPUs on 2
+cores of an AMD EPYC 9V45, 15 GB.
+
+- **Why no side check.** As in section 164: W3c2, W3c3 and W3c4 are still `todo`, `w3c4_left.py` lists 19 jobs left, and
+  none is known to fit the sandbox (sections 150 and 159; section 159 timed the smallest on this kind of runner).
+  Section 164's survey stands.
+- **`compare_he.py` re-read** (the step-6 script, section 142) before its first run, against PREREGISTRATION.md section
+  2 and the printouts of the two rules it reads:
+  - U = u(ours) + u(theirs); agree if |d| ≤ U, disagree if |d| > 3U, otherwise in between: section 2's rule, with the
+    uncertainties added linearly as it says.
+  - Guards: `he_el.py` (lines 241 to 248) and `he_elp.py` (lines 251 to 257) end each guard line in "-> pass" or "->
+    FAIL", and print "all guards pass" or "all guards do NOT all pass: the value is exploratory". `parse_ours` reads gC
+    from its line's end and a total's validity from the exact line, so a failed guard cannot read as a pass; a part
+    counts as valid only where its gA and gB lines hold "E_Lk True".
+  - "SYNTHETIC" is printed by `he_elp.py` only on synthetic parts, so that refusal cannot stop a real printout.
+  - `num` strips U+0020, U+2009 and U+202F between digits. A quote with U+00A0 there, or with a common factor outside
+    brackets ("(V ± U) × 10⁻ⁿ"), stops the run with an error; it is not misread.
+  - No change.
+- **The logged spend against the plan's budget**, for the owner's pending decision (sections 157 and 158). Sums of
+  `cost_usd` over `runs/log.jsonl` (API-equivalent dollars: the runs use the owner's subscription, README), by inline
+  scripts that printed no `notes` field; 12 rows carry no cost.
+  - W3c: 144 rows from 2026-12-23, $1 230.72 in all; $190 to $240 a day on 2026-12-23 to 27; $153.25 on 2026-12-28 up to
+    15:53 UTC.
+  - All tasks from 2026-12-14 (registration, the start of month 1 by PREREGISTRATION.md section 4): $3 481.90; in
+    December, $3 785.31. Section 5's budget is "up to $3,000 a month", so month 1 is over it, with 16 days left. From
+    2026-12-23, W3c's rows are $1 230.72 of $1 304.20 (94 %).
+  - Section 5's six-month caps: W3 $2,000; V (verification, expert-review support, write-up) $2,500. W3's and W3c's rows
+    together: $1 802.40. The checkers' tasks (W3c, R3c, R3d, R1c, R2c, N1c, N6c, C0c): $1 644.69. Which cap W3c's runs
+    count under is the owner's reading.
+  - Section 4's stop rule: "A workstream reaches twice its budget cap: pause and re-plan in public". If W3c's runs count
+    under W3, then at W3c's recent rate (about $230 a day) W3's and W3c's rows reach $2,000 around 2026-12-29 and twice
+    that, $4,000, around 2027-01-07 (estimates: a straight line from the last day's rate).
+  - `tools/agent_preflight.py` stops runs only at the six-month total ($18,000 by default since D-015), so nothing in
+    the chain holds the monthly budget or a workstream's cap.
+  - W3c's status was not changed: pausing W3c, or the workflow, is still the owner's call (section 158). Setting W3c
+    aside alone would move the spending to a task of W3's family (section 158), not stop it.
+- Cost: the fast tests from a blind copy, before any change, in three shards of 6.3, 6.5 and 6.2 minutes side by side
   (1 922 passed, 6 skipped); no build and no job.
