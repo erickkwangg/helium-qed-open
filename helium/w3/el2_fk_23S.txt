@@ -1,0 +1,56 @@
+W3b run 2, EXPLORATORY (D-007): rule FK, the two small label pieces of E_L2 of helium 2^3S from the matched pairs of
+rule KD, by the integral to a fixed k with a remainder term (el2_p3cross.py's docstring). Estimates. NOT blind to the
+rows: written after `study` and after rule KD. Nothing here changes E_L2, E_L or a verdict of W3. Units: alpha^7 m.
+
+K_direct: A = +0.003256860, D = +0.026566783 (the state alone, Omega = 10, order 10)
+   pair    K      F(K)          S(K)          remainder 2 (S - D)    est           closure offset A_N - A
+   W10     10   -0.0427230    +0.0137657    -0.0256022             -0.028998     +1.64e-05
+   W10     30   -0.0539234    +0.0187297    -0.0156742             -0.029538     +1.64e-05
+   W10    100   -0.0608381    +0.0227849    -0.0075638             -0.029031     +1.64e-05
+   W8      10   -0.0427230    +0.0137657    -0.0256023             -0.028998     +1.64e-05
+   W8      30   -0.0539235    +0.0187297    -0.0156742             -0.029538     +1.64e-05
+   W8     100   -0.0608383    +0.0227848    -0.0075640             -0.029031     +1.64e-05
+   H8      10   -0.0427231    +0.0137652    -0.0256032             -0.028999     +1.62e-05
+   H8      30   -0.0539256    +0.0187256    -0.0156824             -0.029543     +1.62e-05
+   H8     100   -0.0608529    +0.0227648    -0.0076040             -0.029054     +1.62e-05
+   V10     10   -0.0427239    +0.0137637    -0.0256062             -0.029000     +1.16e-05
+   V10     30   -0.0539336    +0.0187072    -0.0157191             -0.029562     +1.16e-05
+   V10    100   -0.0609616    +0.0225551    -0.0080234             -0.029278     +1.16e-05
+   VALUE (rule FK, W10 at K = 30): -0.02954, u = 0.00455   (exploratory estimate; all guards pass)
+      (a) the state, 2 |est(W10) - est(W8)|                      0.00000
+      (b) Omega_P, 2 |est(V10) - est(W10)|                       0.00005
+      (c) the ladder's density, 2 |est(H8) - est(W8)|            0.00001
+      (d) the cut, K = 10 and 100 against 30                     0.00054
+      (e) the tail's form, half the remainder term               0.00333
+      (f) the closure offset, (4/3 pi) 3 K |A_N - A|             0.00063
+      (g) the quadrature order of A and D, 10 against 8          0.00000
+      reading: the piece's mean logarithm, est/(-(4/3 pi) D) = +2.6197
+
+p3_cross: A = +0.015618554, D = +0.017460130 (the state alone, Omega = 10, order 10)
+   pair    K      F(K)          S(K)          remainder 2 (S - D)    est           closure offset A_N - A
+   W10     10   -0.0235565    +0.0122152    -0.0104899             -0.014450     +2.27e-05
+   W10     30   -0.0281850    +0.0141804    -0.0065594             -0.014746     +2.27e-05
+   W10    100   -0.0308745    +0.0164219    -0.0020765             -0.013985     +2.27e-05
+   W8      10   -0.0235559    +0.0122152    -0.0104894             -0.014449     +2.27e-05
+   W8      30   -0.0281842    +0.0141803    -0.0065592             -0.014746     +2.27e-05
+   W8     100   -0.0308738    +0.0164212    -0.0020773             -0.013985     +2.27e-05
+   H8      10   -0.0235565    +0.0122140    -0.0104917             -0.014451     +1.24e-05
+   H8      30   -0.0281887    +0.0141726    -0.0065745             -0.014754     +1.24e-05
+   H8     100   -0.0309025    +0.0163814    -0.0021569             -0.014031     +1.24e-05
+   V10     10   -0.0235589    +0.0122098    -0.0105007             -0.014455     +1.77e-05
+   V10     30   -0.0282112    +0.0141273    -0.0066656             -0.014802     +1.77e-05
+   V10    100   -0.0311026    +0.0160634    -0.0027934             -0.014386     +1.77e-05
+   VALUE (rule FK, W10 at K = 30): -0.01475, u = 0.00315   (exploratory estimate; all guards pass)
+      (a) the state, 2 |est(W10) - est(W8)|                      0.00000
+      (b) Omega_P, 2 |est(V10) - est(W10)|                       0.00011
+      (c) the ladder's density, 2 |est(H8) - est(W8)|            0.00002
+      (d) the cut, K = 10 and 100 against 30                     0.00076
+      (e) the tail's form, half the remainder term               0.00139
+      (f) the closure offset, (4/3 pi) 3 K |A_N - A|             0.00087
+      (g) the quadrature order of A and D, 10 against 8          0.00000
+      reading: the piece's mean logarithm, est/(-(4/3 pi) D) = +1.9899
+
+readings (no u of their own):
+   the K term's direct piece by rule KD (plain sums of the same pairs): -0.05885, u = 0.09807; by rule FK: -0.02954, u = 0.00455
+   the finite part of the label-cross part of P_L2: E_L2,K (run 29: 9.6227, u 0.0159) - K_direct + p3_cross = 9.6375, the three u added: 0.0236
+   the two small pieces together move the K part by +0.0148
