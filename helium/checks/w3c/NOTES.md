@@ -5722,8 +5722,8 @@ and `pgrep -af pytest` (cut at 120: the shards' first test file names); numpy's 
 targets, its `show_config` lines on BLAS, and OpenBLAS's kernel name as set and with `OPENBLAS_CORETYPE=Zen`; `gh run
 list` of `tests.yml` (8 runs: run ID, head commit, event, status, conclusion, times) and `gh run view` of the run on
 31d90db (head commit, status, jobs' names, conclusions and times); `tools/test_shards.py` (its first 80 lines) and the
-lines of `.github/workflows/tests.yml` that name pytest or shards. This file: its byte count, its last 30 `## `
-headings, its `### ` headings' last 12, lines 1 to 40 (cut at 400: the title, section 0's heading and the start of run
+lines of `.github/workflows/tests.yml` that name pytest or shards. This file: its byte count, its first 20 and last 30
+`## ` headings, the last 12 `### ` ones, lines 1 to 40 (cut at 400: the title, section 0's heading and the start of run
 1's record, which names what run 1 saw by kind, with no number), lines 5 600 to 5 704 (the end of run 140's record, run
 141's and the next heading), sections 157 to 160 in full, section 140 (cut at 700), sections 141 and 142 (cut at
 1 200), section 148 and the start of 149 (cut at 900), the `## ` headings that name a rule (cut at 260), `grep`s for
@@ -5732,7 +5732,7 @@ CPU, cut at 600) and its last 1 500 bytes. W3c's own code: `chain_dryrun.py` in 
 `he_elp.py`'s lines 1 to 160 and a `grep` of it for `def` and gA, a `grep` of `tests/test_w3c_elp_rule.py` for its
 tests and gA, `he_el1p_rule.py`'s import lines, lines 270 to 300 and 350 to 425 and a `grep` for its prints, the import
 lines of `he_el3p.py`, `he_el2p.py`, `he_el1p.py`, `he_el1p_sum.py`, `he_el1p_const.py`, `he_el1p_formula.py`,
-`he_2p_t2.py` and `he_2p_b2.py`, `he_el1p_const.py`'s lines 86 to 200 and 225 to 300, a probe of which of 30 W3c modules
+`he_2p_t2.py` and `he_2p_b2.py`, `he_el1p_const.py`'s lines 86 to 200 and 225 to 300, a probe of which of 29 W3c modules
 import numpy (booleans and module names) and an import trace of `he_2p_t2` and `he_2p_b2` (file names and line
 numbers), and `tests/test_w3c_chain_dryrun.py`'s first 30 lines. Section 161's script printed only booleans, counts,
 seconds, memory, numpy's target names and OpenBLAS's kernel name. The fast tests ran from a copy made by `git archive
@@ -19489,7 +19489,7 @@ logical CPUs on 2 cores of an AMD EPYC 9V74, 15 GB) unless called an estimate.
   float64 exp, expm1, log1p and arctanh take other code paths with AVX512, and that this moved printed digits of rule
   HE-EL; run 136's chain dry run (section 155) tested gA across processes on one machine only. On E_L1's path numpy is
   imported, by `he_2p_t2` (which imports `he_own_d`, section 54's double-precision quadrature) and by `he_2p_b2`: no
-  other of the 30 W3c modules on the three parts' paths imports it (a probe printing names and booleans only). Had a
+  other of the 29 W3c modules probed near the parts' paths imports it (a probe printing names and booleans only). Had a
   part's printout depended on the kind of runner, gA would fail for a reason that says nothing about helium, and the
   value would be exploratory until a deviation said why it may be used.
 - **How.** New `helium/checks/w3c/cpu_dispatch.py` (printout `cpu_dispatch_output.txt`), on the dry runs' sample records
