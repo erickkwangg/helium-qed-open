@@ -7322,3 +7322,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 143:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 15:10 UTC — W3c Blind check of W3 (run 144, after the first push)
+- Did: Still run 144, still blind. Time was left, so I also ran W3c3's dry run (the optional Spark task's rehearsal on small samples) on the emulated ARM computer. It runs W3c3's five jobs and adds their results to copies of four records made here, which checks that the long numbers agree.
+- Found:
+  - **It passed on ARM:** every job and reader ran and every check passed. Its printout matches the one made here line for line, apart from times, memory and a folder name. It took 6 minutes, against half a minute here.
+  - So every check in which the Spark's tasks compare their results with records made here has now passed on emulated ARM: W3c4's and W3c3's pre-checks in full, and W3c2's part-file check on samples.
+  - Tests: no code changed, so none to run.
+  - No new claim.
+- Next: as in this run's first entry.
+- Status: in progress

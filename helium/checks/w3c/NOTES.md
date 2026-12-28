@@ -5875,7 +5875,10 @@ characters on the new files; a `grep -c` for row keys and a `grep` for long deci
 nothing); `docker ps -a` (nothing); `git check-ignore` for the run summary's path; the fast set again from a blind copy
 of the commit, made the same way (34 test files deleted by name, 0 left; only counts of progress characters, summary
 lines and exit codes printed); and, after the commit, `git log --oneline` with the path filter `-- helium/checks/w3c`
-and the push's output.
+and the push's output. After the first push: a `diff -q` of `w3c3_dryrun.py` against its copy, `docker ps`,
+`w3c3_dryrun_sandbox_output.txt` (20 lines cut at 180: W3c's own booleans, sizes and seconds), the emulated dry run's
+printout and its comparison with that one (booleans), the run summary's keys, `git status --short`, `git diff --stat`,
+and after the second commit `git log` with the path filter and the push's output.
 
 **Decision for run 144.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
 97, 99 to 101, 103 to 121, 123 to 129 and 131 to 143: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
@@ -19853,3 +19856,10 @@ estimate.
   emulation, from a blind copy, before any change (1 916 passed, 6 skipped); the new test file in full, 7 passed in
   30 s. After the commit, the fast set again from a blind copy of it: 1 922 passed, 6 skipped (three shards of
   8.4, 8.8 and 8.6 minutes).
+- **After the first push: W3c3's dry run under `max`** (`w3c3_dryrun.py 2`, as W3c3's Do line gives it, with
+  OMP_NUM_THREADS=1; printout `arch_check_w3c3_dryrun_output.txt`): its last line ends in True. Its 20 lines equal
+  `w3c3_dryrun_sandbox_output.txt`'s (run 137, x86-64) once times, memory, the temporary folder's name and the
+  machine line are masked: True. So W3c3's `build_de` and `drows` jobs ran on emulated aarch64, and the `drows`
+  jobs' entries, merged into copies of the four records made here, passed `store_merged`'s asserts, as the
+  pre-check foretold.
+  361 s (28 s on x86-64 in run 137). Not decided before the first push; no prediction.
