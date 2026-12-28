@@ -1,0 +1,5 @@
+W3c run 134: rows at Phi(7) after Phi(6) in one process (A) against Phi(7) alone (B), on w3c4_dryrun's sample of C4's bases (never a rule row; no value printed); 2 workers each, A and B side by side, 301 s; exit codes A 0, B 0
+  files A: C4_pwf_phi6.json C4_pwf_phi7.json C4_verS_phi6.json C4_verS_phi7.json; files B: C4_pwf_phi7.json C4_verS_phi7.json
+  C4_pwf_phi7.json: 20 fields compared, all equal: True; rows equal 36 of 36
+  C4_verS_phi7.json: 20 fields compared, all equal: True; rows equal 36 of 36
+the order of the Phis changes nothing on this sample: True

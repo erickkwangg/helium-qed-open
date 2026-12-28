@@ -7068,3 +7068,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 133:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 09:26 UTC — W3c Blind check of W3 (run 134, after the first push)
+- Did: Still run 134, still blind. Time was left, so I checked a question run 133 left open. Runs 132 and 133 made parts of set C4's file one trial state per process, while other parts, and the Spark's jobs, make both trial states (Φ(6), then Φ(7)) in one process. Does a row at Φ(7) come out the same either way? New script `helium/checks/w3c/w3c4_phi_order.py` makes the same rows both ways, on the dry run's small sample of C4's functions, and compares them. It prints only "equal" or "not equal", never a number from a row.
+- Found:
+  - **The order changes nothing:** all 36 rows and all 20 other fields agree, for both kinds of rows (P_pwf's, and P_ver's ³S part), times aside. So splitting C4's job by trial state, as runs 132 and 133 did, changes no row on this sample. It took 5 minutes.
+  - My three predictions, written before reading the output, were right.
+  - Tests: 2 new ones, under a second.
+  - No new claim.
+- Next: as in this run's first entry.
+- Status: in progress

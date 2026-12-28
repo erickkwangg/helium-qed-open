@@ -5269,6 +5269,17 @@ journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `n
 Spark: the pinned environment on aarch64, and a dry run of all 25 commands of W3c4 on samples of each set's own bases
 (section 151).
 
+After the first push (still run 134, still blind): `git pull --rebase` and the push printed no commit subject, and
+`git log --oneline -2 -- helium/checks/w3c` showed this run's commit and run 133's. Then a `grep -n` of
+`he_el1p_pwf.py`, `he_el1p_pwf_rows.py`, `he_el1p_pver.py` and `he_el1p_rows.py` for `def phi` and `def run_rows`, and
+`he_el1p_rows.build`'s first 25 lines. Of this run's own check (section 152): the file names in its two temporary
+folders, its printout in full, and `/usr/bin/time`'s elapsed, largest resident set and exit status lines; its tests
+and those of `tests/test_w3c_w3c4_phi_order.py` on the working tree. Near the end: `git status --short`, `git diff
+--stat`, `git diff --numstat JOURNAL.md`, the line numbers of the W3c headings and of the line the editing script
+changed (1 178, W3c's status line; it matched run 134's own words by exact text and printed none), and the first 3
+lines of this run's second journal entry by line range. After the commit, `git log --oneline` with the path filter
+`-- helium/checks/w3c`. Nothing of the lead's was seen.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18489,3 +18500,40 @@ this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V74, 15.6 GB) unless call
   commands (other drivers).
 - Cost: the dry run 4.7 minutes alone (6.7 beside the tests); the fast tests in three shards of 8.7, 8.9 and 9.6
   minutes side by side, from a blind copy, before any change.
+
+## 152. Run 134, after the first push: rows at Φ(7) made after Φ(6) in one process against Φ(7) alone, on a sample of C4's bases (`w3c4_phi_order.py`; blind; never a rule row, no value printed)
+
+Written blind (section 0, run 134). No existing code file changed. Times and memory are measurements on this runner
+(an AMD EPYC 9V74, 4 logical CPUs on 2 cores, 15.6 GB).
+
+- **Why.** Section 150 left open whether rows made one Φ per process equal a whole job's: no node was made both ways.
+  Set C4's P_pwf records mix the two: run 131 made panel P0 with Φ(6), then Φ(7), in one process, and runs 132 and 133
+  made P1 and P2 one Φ per process. C4's ³Pᵉ job (run 124) and the Spark's M5 and C4 jobs make both Φ in one process.
+  If making Φ(6) left state behind (a precision, a cached source), the panels of one record would differ in kind.
+- **The check** (`helium/checks/w3c/w3c4_phi_order.py`, new; printout `w3c4_phi_order_output.txt`). On
+  `w3c4_dryrun`'s sample of C4's bases (23, 13 and 13 functions; not the rule's basis), P_pwf's rows and P_ver's ³S
+  rows on all 36 nodes of G(12), each through its driver's `build` (`he_el1p_pwf_rows.build`, `he_el1p_rows.build`)
+  with 2 workers: process A with the Φs (6, 7), as the jobs run, and process B with Φ(7) alone, side by side. Then the
+  two Φ(7) records are compared field by field and row by row, times and `made_by` aside. Only True or False and
+  counts are printed.
+- **Predictions**, written at 09:20 UTC, after the check started and before any of its output was read. (1) Both
+  processes exit with 0; A writes C4's `pwf` and `verS` records at Φ(6) and Φ(7), B at Φ(7) only. (2) Every field and
+  all 36 rows of both Φ(7) records are equal, times and `made_by` aside: the rows come from exact matrices in arb at a
+  fixed precision, the drivers restore flint's precision in `finally` blocks, and each Φ's record is made from the
+  channel data and that Φ alone. (3) 4 to 10 minutes in all, most of it P_pwf's Φ(6) and Φ(7) (about 60 to 150 s each
+  here).
+- **Result: the order changes nothing on this sample.** Both processes exited with 0; A wrote the four records, B
+  the two at Φ(7). `C4_pwf_phi7.json`: 20 fields compared, all equal, rows equal 36 of 36. `C4_verS_phi7.json`: 20
+  fields compared, all equal, rows equal 36 of 36. 5.0 minutes in all (301 s), the largest process 0.71 GB
+  (`/usr/bin/time -v`).
+  - So making Φ(6) first in the same process leaves nothing behind that reaches Φ(7)'s rows, in P_pwf and in P_ver's
+    ³S channel (the one with the 2³S pole). Splitting C4's P_pwf job by Φ, as runs 132 and 133 did, changes no row
+    on this sample, and the Spark's two-Φ jobs give the rows a one-Φ job would.
+  - Predictions: (1) and (2) right; (3) right in its total (5.0 minutes). Its split between the parts was not
+    measured, since the drivers' printouts were not kept.
+- Not covered: the rule's own bases (the code path is the same, the basis smaller); P_ver's ³Pᵉ and ³Dᵉ channels
+  (the same `he_el1p_rows.build` as ³S, without the pole part); the order Φ(7) then Φ(6), which no job uses; other
+  machines (the Spark's pre-check).
+- **Test:** `tests/test_w3c_w3c4_phi_order.py`, 2 tests under a second: on made-up records, times and `made_by` are
+  left out of the comparison, and a changed row, a changed field and a missing field are each found.
+- Cost: 5.0 minutes; nothing else ran beside it.
