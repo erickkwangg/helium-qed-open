@@ -5740,7 +5740,11 @@ HEAD` (f6bb70d) before any change of this run, with the `tests/test_w3_*` files 
 before, 0 after); of them only progress percentages, pytest's summary lines, exit codes and counts of lines holding "F"
 were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`
 beyond its line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the
-E_L rows' values in `helium/targets/`; `tools/agent_preflight.py` was not run.
+E_L rows' values in `helium/targets/`; `tools/agent_preflight.py` was not run. After the first push: an AST listing of
+`he_2p_b2.py`'s and `he_2p_t2.py`'s functions that name numpy or helper modules (function and attribute names), a
+`grep -l` for `lambdify` in this folder (two file names), inline checks of the project files loaded on the three parts'
+paths (counts, folder names and an empty list; all in `helium/checks`, `helium/checks/r3c`, `helium/checks/w3c` and
+`helium/wavefunctions`, none under `helium/w3/`), and mode `calls`'s printout (names and counts).
 Near the end: `git status --short`, `git diff --stat`, this file's lines around this record and its last bytes, W3c's
 entry's first bytes (this run's status part), the journal's last bytes (the end of run 141's entry and this run's),
 `gh run list` and `gh run view` of CI's runs (as above), and, after the commit, `git log --oneline` with the path filter
@@ -19539,7 +19543,7 @@ logical CPUs on 2 cores of an AMD EPYC 9V74, 15 GB) unless called an estimate.
   only. **No function of numpy's package ran.** The four functions that refer to numpy and ran are this script's own
   probe (two, after the step) and two type checks of sympy (`sympify`, `matrixbase.classof`). A ufunc call leaves no
   Python frame of numpy's, but its caller would refer to numpy, or be made by sympy's `lambdify`: an inline check
-  found that none of the 65 project modules loaded on the three parts' paths names `lambdify` (only `he_2p_d3_own.py`
+  found that none of the 63 project files loaded on the three parts' paths names `lambdify` (only `he_2p_d3_own.py`
   and `hyd_2p_pl3.py` in this folder do, and neither is loaded). So numpy is imported on E_L1's path but does no
   arithmetic there; the code that reads the rows is in modules that do not import it. With section 161's identical
   printouts, the first item of its "Not covered" is closed for numpy and OpenBLAS: their CPU paths cannot reach any
