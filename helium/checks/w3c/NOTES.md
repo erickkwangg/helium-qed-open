@@ -5033,6 +5033,55 @@ time for this slip (runs 12, 40, 43, 46, 55, 66, 79, 86, 98, 102, 122 and 130): 
 journal entry asked the owner to put that line into the prompt of W3c's runs; runs 98 to 129 repeated it, and run 130
 repeats it.
 
+### Run 131 (2026-12-28, start 05:50 UTC): the slip of runs 5 to 130; nothing of the lead's seen
+
+Run 131 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -5 && git status | head -20`, the slip of runs 5 to 130 (an unfiltered
+   `git log`). It printed 5 subjects, all W3c's own: the commits and log lines of W3c runs 129 and 130 (the session's
+   start-up context listed the same five), and a clean `git status`.
+2. `ls` of the root, `ls helium | head -50`, `ls tools | head -50`, `ls helium/checks | head -50`, and `ls -la
+   helium/checks/w3c | head -100` (W3c's own file names) with this file's line count.
+3. This file's first 30 and last 30 `## ` headings, its lines 1 to 80 (the title and section 0's records of runs 1 and
+   2, to the start of run 2's decision), the last 40 `### ` headings of section 0, and section 0's records of runs 129
+   and 130 in full.
+
+Then `print_entry.py`'s 27 lines, and `print_entry.py W3c` into a file: its size (414 620 characters in 8 lines), each
+line's length and first 200 characters, the prerequisites, blind rule, Do and Done when lines in full, and the status
+field's first 4 000 characters (run 130's part, run 129's and the start of run 128's). From there on the rule was kept.
+Also seen, all allowed: `print_entry.py W3c4` (each line's length and first 300 characters, then the notes, Do and Done
+when lines in full; `todo`); `nproc`, `free`, `lscpu` (model, CPUs, threads, cores, socket); sections 146 and 147 in
+full (cut at 600 and 700 characters a line), section 140's lines naming the sets (cut at 260) and section 145's lines
+naming P2, the build or "alone" (cut at 400); `w3c4_left.py 2` (its first 60 lines, later its first 3 and the lines of
+X4's and C4's P_pwf) and `--check`'s exit code; the file names in `he_el1p_rule_rows/`; `grep -n '^## ' JOURNAL.md |
+tail -3` (W3c run 129's two headings and run 130's) and the journal's line count, then the journal's lines 6 916 to
+6 968 by range (W3c's own entries of runs 129, 129 after the push, and 130). W3c's own code: `he_el1p_pwf_rows.py` (a
+`grep -n` for its `def` lines, HEADER, the guards and the seconds, then its lines 60 to 110 and 136 to 250),
+`he_el1p_rule.py` (`merge` and `load`, lines 245 to 263, and a `grep` for `SETS` and the sets' names, cut at 220);
+`tools/test_shards.py` lines 1 to 60. W3c's own tests: a `grep` of `tests/test_w3c_*.py` for the record folder's name
+(no hit), of `tests/test_w3c_el1p_rule.py` for `listdir`, `OUT` or `load(` (one hit, line 63, a `tmp_path`), and of
+`tests/test_w3c_*.py` for the folder by `OUT` (one file, of another folder); `tests/test_w3c_w3c4_left.py` run on the
+working tree (12 passed). Of this run's own jobs (section 148): their printouts (one line per channel build and per
+record; the second also shows k₀ and the three basis limits, header fields), `/usr/bin/time`'s exit status, elapsed,
+user, system and largest resident set lines, `ps` lines of the jobs, the memory sampler's lines, and from the records,
+by a reader script in `/tmp` (not kept), the key names, the settings, k₀, the channels, N_dpsi, the seconds, the row
+key names, each node's panel, index, k (10 digits) and seconds, the guard fields, and whether the 15 header fields
+equal those of the other panel file and of SC4's, SP4's and SM4's merged records (for the merged record, of both panel
+files); no row value. `merge` printed nothing. The fast tests ran from a copy made by `git archive HEAD` (03e28fe)
+before any change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after);
+only the three shards' file counts (117, 117 and 120) and their counts of `test_w3_` (0), the progress percentages, a
+count of lines holding "F" (0 in each) and pytest's summary lines were printed. `tools/agent_preflight.py` was not run.
+Near the end, `git diff -U0 helium/TASKS.md` filtered to its hunk headers (W3c's line 1 178 and W3c4's 1 202 to
+1 204, with git's context label, a line of the task list's preamble: "Conventions for all six tasks (they follow
+R3's and R3c's practice):"), and the line numbers of the four W3c headings. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (this run
+makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 131.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121 and 123 to 129: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still `todo`, and no
+whole P_ver job fits the sandbox. Runs 129 and 130 named set X4's P_pwf panel P2 as the job for a blind run here, so
+this run made it alone, with the pushed code unchanged, then the merge (section 148), and ran the fast tests after it.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -17878,3 +17927,70 @@ Written after the breach recorded in section 0 (run 130), so it forms no helium 
 - **Next.** For a blind W3c run: set X4's panel P2 here (about 23 to 25 minutes on an EPYC 7763 runner, by run 129;
   this run's runner is an AMD EPYC 9V45 with 4 logical CPUs on 2 cores and 15 GB), then the merge, as `w3c4_left.py`
   prints. For the DGX Spark: W3c4, which may start from `w3c4_left.py`'s list.
+
+## 148. Run 131: rule HE2P-E1's job `pwf X4` completed in the sandbox (P2, then merged): set X4's P_pwf record complete; guard (e) the smallest of the four sets; a faster runner (blind; no row value read, no integral over k, no QED number)
+
+Written blind (section 0, run 131). No code file changed. The job ran the pushed code unchanged. Every time and memory
+figure is a measurement on this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15.6 GB) unless called an
+estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no whole P_ver job fits the sandbox. Section 146's last bullet left
+  set X4's P_pwf needing only panel P2 and the merge, and runs 129 and 130 named it as the job for a blind run here. So
+  this run made it with 2 workers, alone (`OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf X4 2 P2`;
+  record `he_el1p_rule_rows/X4_pwf_phi7_P2.json`, printout `he_el1p_rule_X4_pwf_P2_output.txt`), then `python
+  helium/checks/w3c/he_el1p_rule.py merge X4 pwf 7`, and ran the fast tests after it, not beside it (section 146).
+  Memory was sampled every 5 s from `/proc/PID/smaps_rollup` by a script in `/tmp` (not kept), with `/usr/bin/time -v`
+  around the job. Only times, memory, the nodes' positions, k₀, the guards and the header fields were read, the last
+  compared by a script that printed only whether they agree; no row value.
+- **P2** (12 nodes, k from about 104 to 9 584; guard (a) at index 6, guard (e) at index 11), alone: 16.5 minutes (987.0
+  s in the record; 16:28 wall; user CPU 1 357 s). The build took 188 s, Φ(7) 90 s, attach 250 s and the 12 rows 459 s
+  (the record's `seconds rows`, 709.4 s, counts attach too): plain nodes 34.5 to 39.5 s, the guard (a) node 202.2 s and
+  the guard (e) node 202.3 s.
+  - Against run 129's P0 and P1 of the same set on an EPYC 7763: the build 1.44 times faster here, Φ(7) 1.66 times,
+    attach 1.62 times, the guard (a) nodes 1.45 and 1.56 times (other nodes at other k). So this runner is about 1.4 to
+    1.7 times faster than the 7763 on these steps, and about as fast as run 128's (SC4's P2 alone: build 230 s, Φ(7) 97
+    s, attach 275 s, plain nodes 35.1 to 36.5 s, on a ³S of 1 034 functions against X4's 907; run 128 did not record
+    its CPU).
+  - Memory: the parent held 5.42 GB before the fork. The largest process reached 7.06 GB resident (7.10 GB by
+    `/usr/bin/time`) and the summed PSS 13.13 GB, at the guard (e) node, when that worker held 4.49 GB private; at
+    least 2.19 GB stayed available.
+  - k₀ = 0.042 065 188 841 654 376 924 and all 15 header fields equal run 129's P0 and P1's at every digit, though the
+    two files were made on different CPUs (an EPYC 7763 and this 9V45). Against SC4's, SP4's and SM4's merged records
+    10 are equal and 5 differ (`extra`, `channels`, `k0`, `residue`, `limit`), as section 146 found for P0 and P1.
+  - **Guard (e): 5.1 × 10⁻⁹¹ (B), 4.9 × 10⁻⁹¹ (A) and 1.2 × 10⁻⁹¹ (Q) in size, radius 7.9 × 10⁻⁸³, no failed ball
+    solve.** So g3 (below 10⁻⁴⁰) passes on this record, by 50 orders. It is the smallest of the four sets: about 1.3 ×
+    10⁴ times below SC4's (6.8 × 10⁻⁸⁷), 10¹⁶ below SP4's (6.4 × 10⁻⁷⁵) and 5 × 10²³ below SM4's (2.6 × 10⁻⁶⁷), in the
+    same order as the four sets' guards (a).
+  - **Guard (a) at P2's node (k ≈ 1 334): 3.65 × 10⁻⁷⁰ (B), 3.66 × 10⁻⁷⁰ (A) and 3.56 × 10⁻⁶⁹ (Q).** In Q, (a) × |k₀ −
+    k| is 1.45 × 10⁻⁶⁵, 1.34 × 10⁻⁶⁵ and 4.75 × 10⁻⁶⁶ at P0's, P1's and P2's nodes: on the 2³S pole law from P0 to P1,
+    2.8 times below it at P2 (SP4's, 12 times). In B it is 1.6 × 10⁻⁶⁷, 2.5 × 10⁻⁶⁶ and 4.9 × 10⁻⁶⁷: slower than that
+    law from P0 to P1, within a factor 5 of it from P1 to P2. All far below any digit the rule uses; the rule only
+    prints (a).
+- **The merge.** `merge X4 pwf 7` printed nothing and wrote `he_el1p_rule_rows/X4_pwf_phi7.json`: panels P0, P1 and P2,
+  36 rows, each (panel, node) once, from 2 files; its 15 header fields equal both panel files'. So set X4's P_pwf record
+  is complete, made in the sandbox by runs 129 and 131 on two CPUs. W3c4 has 20 jobs left.
+  `w3c4_left.py` now prints 25 jobs, 5 done (`ver C4 Pe` and the P_pwf of SM4, SC4, SP4 and X4), 20 left, all whole
+  commands, no printout missing; its tests pass on the folder (12).
+- **W3c4's Do line was wrong after this job,** and is corrected: it told the Spark to run `pwf X4 WORKERS P2` and then
+  merge, which would now make P2 a second time and stop the merge ("a panel is in two files"). It now says not to run
+  `pwf X4`. Its Done when counted 21 jobs left; now 20.
+- **For W3c4 and later blind runs.**
+  - X4's P_pwf is complete: do not run `pwf X4`.
+  - Two panel files from different CPUs (an EPYC 7763 and a 9V45, both x86-64) gave equal header fields at every digit.
+    Whether a panel made here merges with one made on the Spark's ARM CPU is not known; `merge` checks it, and the Do
+    line already says to remake the sandbox's panels there if it stops.
+  - On this runner a set of X4's size takes about 3 minutes to build, 1.5 for Φ(7), 4 to attach, and 35 to 40 s a
+    plain node and 200 s a guard node on 2 workers. So with one Φ, one P_pwf panel takes 14 to 17 minutes alone, two
+    panels in one job about 19 to 22 and all three about 25 (estimates); C4's and M5's jobs make two Φ, which repeats
+    all but the build. Check `lscpu` first (section 146): on an EPYC 7763, about 1.5 times as long.
+- **Predictions**, written at 05:52:42 UTC before the job started at 05:52:52: (1) 15 to 24 minutes in all: right (16.5;
+  the build, Φ(7), attach, rows and guard nodes inside my ranges, Φ(7) and attach at their lower ends; the plain nodes
+  partly under: 34.5 to 39.5 s against 35 to 60, four of the ten under 35 s). (2) the largest process 6.5 to 7.2 GB,
+  summed PSS under 13.5 GB, at least 1.5 GB available: right (7.06, 13.13 and 2.19 GB). (3) k₀ and all 15 header
+  fields equal to P0 and P1's: right. (4) guard (e) below 10⁻⁴⁰ with no failed ball solve, between 10⁻⁹⁶ and 10⁻⁸⁰ in
+  B: right (5.1 × 10⁻⁹¹). (5) guard (a) at P2's node, Q between 10⁻⁷⁰ and 2 × 10⁻⁶⁸ and B between 10⁻⁷¹ and 10⁻⁶⁶:
+  right (3.6 × 10⁻⁶⁹ and 3.7 × 10⁻⁷⁰). (6) the merge gives 36 rows, each node once, from 2 files, with the 15 header
+  fields equal: right.
+- Not covered: the other P_pwf jobs (C4, Q4, QL4 and M5) and every P_ver job but `ver C4 Pe`; a node timed on both CPUs;
+  the Spark.
+- Cost: 16.5 minutes on 2 workers; the fast tests after it, in three shards of 7.2, 7.6 and 7.8 minutes.

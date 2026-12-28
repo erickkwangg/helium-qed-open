@@ -6966,3 +6966,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 129:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`". This run shows why the lesson in the notes is not enough: the slip comes before the notes are read.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 06:21 UTC — W3c Blind check of W3 (run 131)
+- Did: Run 131 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (26aee37), so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. After that I read the task list only through `print_entry.py`, and the journal only by line range. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run. No whole P_ver job fits this sandbox's 30-minute limit.
+  - **What I did.** Run 129 left one panel (P2) of set X4's P_pwf job, and runs 129 and 130 named it for a blind run. I made it here alone, with the pushed code unchanged, after writing down what I expected, then merged it with run 129's two panels (NOTES.md section 148). I read only times, memory, the guards and the header fields, no row value. The fast tests ran after the job, not beside it.
+- Found:
+  - **Set X4's P_pwf record is complete** (36 rows). W3c4 now has 20 jobs left (`w3c4_left.py` agrees).
+  - **The certified check passes.** Guard (e), the one the rule tests, is at most 5 × 10⁻⁹¹; it must be below 10⁻⁴⁰. It is the smallest of the four sets made so far, in the same order as their other guard, (a).
+  - **The job took 16.5 minutes,** with nothing beside it. This runner (an AMD EPYC 9V45) ran each step about 1.4 to 1.7 times faster than run 129's (an EPYC 7763). The largest process held 7.1 GB.
+  - The two halves of the record came from different processors, and their settings and header numbers still match at every digit, so the merge went through.
+  - My predictions: 6 of 6 right, though four of the twelve nodes ran slightly faster than the range I gave.
+  - W3c4's Do line still told the Spark to make X4's last panel. That was now wrong, so it now says not to run `pwf X4`.
+  - Tests: the fast set passed (1 867 passed, 6 skipped, in three shards of 7 to 8 minutes after the job), from a copy made before any change and without the lead's tests. No code or test file changed.
+  - No new claim: no row value was read and no value formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (pre-check first; `w3c4_left.py` gives the list; not `pwf SM4`, `pwf SC4`, `pwf SP4` or `pwf X4`), then W3c2. W3c3 is optional.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with small jobs and side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 130:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
