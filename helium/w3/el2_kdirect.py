@@ -92,6 +92,13 @@ MINUS_ROWS = HERE / "el2_split_rows"
 PLUS_ROWS = HERE / "el2_kdirect_rows"
 NAMES = {"W10": "S10_P6_low_r12", "W8": "S8_P6_low_r12", "H8": "S8_P6_low_r12_half", "V10": "S10_P7_low_r12",
          "P5": "S8_P5_low_r12"}
+# ADDED AFTER RULES KD AND FK WERE APPLIED (W3b run 2): pairs that no rule uses, for readings only. Both rows of
+# such a pair live in el2_kdirect_rows/ (the row on the antisymmetric functions is built by el2_split.py build
+# with --out there, so that W3's folder el2_split_rows/ is not touched).
+#   C8 = S8/P6 on R with the powers c <= 2 of r_12 on the steep sets (the rules' pairs have c <= 1): a direction
+#        the rules list under NOT MEASURED, and the one the electron-electron coalescence makes the most likely
+#        to matter (el2_p3cross.py's docstring). Its partner in the rules is W8.
+EXTRA = {"C8": "S8_P6_low_r12_c2"}
 CUTS_Z2 = (10, 50, 172, 1000, 10000)
 LIMITS = {"check1": 1e-9, "check2": 1e-7, "check3": 1e-7, "A_row": 1e-3, "D_row": 2e-2, "trk": 1e-4,
           "A_direct": 5e-2, "D_direct": 1e-1, "norm": 1e-8}
@@ -101,12 +108,16 @@ MATCH_KEYS = ("omega_s", "omega_p", "ladder", "amax", "cmax", "spectators", "ord
 # ------------------------------------------------------------------------------------------------
 # inputs
 
+def minus_path(name):
+    return PLUS_ROWS / f"{EXTRA[name]}.json" if name in EXTRA else MINUS_ROWS / f"{NAMES[name]}.json"
+
+
 def load_minus(name):
-    return json.loads((MINUS_ROWS / f"{NAMES[name]}.json").read_text())
+    return json.loads(minus_path(name).read_text())
 
 
 def plus_path(name):
-    return PLUS_ROWS / f"{NAMES[name]}_plus.json"
+    return PLUS_ROWS / f"{EXTRA[name] if name in EXTRA else NAMES[name]}_plus.json"
 
 
 def load_plus(name):
@@ -280,7 +291,7 @@ def build(args):
         raise SystemExit(f"{out} exists")
     row = build_plus_row(minus, workers=args.workers)
     row["name"] = args.name
-    row["minus_file"] = f"el2_split_rows/{NAMES[args.name]}.json"
+    row["minus_file"] = str(minus_path(args.name).relative_to(HERE))
     row["utc"] = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
     PLUS_ROWS.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(row) + "\n")
@@ -361,7 +372,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
-    b.add_argument("--name", choices=sorted(NAMES), required=True)
+    b.add_argument("--name", choices=sorted(NAMES) + sorted(EXTRA), required=True)
     b.add_argument("--workers", type=int, default=2)
     b.add_argument("--force", action="store_true")
     r = sub.add_parser("read")
