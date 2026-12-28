@@ -6800,3 +6800,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value of E_L1 was formed.
 - Next: as in run 124's first entry: the DGX Spark runs W3c4, then a blind W3c run forms the value once.
 - Status: in progress
+
+## 2026-12-28 01:27 UTC — W3c Blind check of W3 (run 125)
+- Did: Run 125 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (27b18d0), so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run, and none fits this sandbox's 30-minute limit. So I wrote the two pieces that need no Spark rows, each before the numbers it will take.
+  - **Rule HE2P-EL** (NOTES.md section 141, `he_elp.py`): E_L of 2³P is the sum of its three parts, E_L1 + E_L2 + E_L3. Pushed (f0c8752) before E_L1 and E_L3 of 2³P exist.
+  - **The comparison script** (section 142, `compare_he.py`): the task's last step. It puts W3c's numbers for 2³S and 2³P beside the published ones (PYP21, YPP18) and the lead's (W3), and gives each a verdict by the preregistered rule.
+- Found:
+  - **The uncertainties simply add.** For 2³P the rule adds the three parts' uncertainties, with no credit for their errors cancelling. The 2³S rule took such credit. Here it is not safe: E_L1 has only two trial-state sizes, and E_L2 does not settle steadily as the trial state grows.
+  - **The three parts use the same trial states.** Their stored energies agree to 7 × 10⁻²¹.
+  - The new code reproduces E_L2 of 2³P exactly as stored.
+  - **The comparison script reads nothing early.** It refuses to run until the last 2³P value exists. I checked, by counting only, that each of the 14 published rows it needs is in both transcriptions. I saw no published value and no claim of the lead's.
+  - Tests: the fast set passed (1 836 passed, 6 skipped), from a copy without the lead's tests. New: `tests/test_w3c_elp_rule.py` (10 tests) and `tests/test_w3c_compare_he.py` (8 tests), each under 1 s.
+  - My slips: the usual order slip. I also first wrote in section 0 that I had not opened `CLAIMS.md`; I later read its header and W3c's own rows, so I corrected that line.
+  - No new claim: no value was formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (rule HE2P-E1's rows), then W3c2. W3c3 is optional.
+  - Then blind W3c runs apply the rules once each: `he_el1p_rule.py value` and `he_el3p.py`, storing their printouts under the names in section 141, then `he_elp.py`.
+  - Then the comparison: fill in `LEAD` from the lead's claims, run `compare_he.py` once, and fill the "Checked by" cells.
+  - Until the Spark runs, W3c has no blind work left that moves the result. **Owner, a decision** (asked since run 110): pause W3c until then, or let it do side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 124:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

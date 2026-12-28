@@ -4748,10 +4748,15 @@ rule HE2P-E2's code (pushed in run 49) equals its stored output. No stored row o
 fast tests ran from a copy made by `git archive HEAD` before any change of this run, with the `tests/test_w3_*` files
 deleted there by name, unprinted (34 before, 0 after);
 only the shards' file counts and their counts of `test_w3_` (0), the progress percentages, a count of lines holding "F"
-and pytest's summary lines were printed. `tools/agent_preflight.py` was not run. Not opened: `helium/w3/`,
-`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes
-no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
-`helium/targets/reference_values.yaml`.
+and pytest's summary lines were printed. For the comparison script (section 142), after rule HE2P-EL's push:
+`helium/targets/compare_transcriptions.py` up to its `main`; the records of `reference_values.yaml` counted by source,
+with only the source key, location, state and unit of those whose location names E_L or whose source is YPP18 (35
+records; no value, uncertainty or printed string); the structure of `reference_values_check.yaml` (field names, counts
+by source, the tables it covers); `CLAIMS.md`'s first 12 lines (its title, purpose and statuses), its two table
+header lines, and W3c's own claim rows: P-172 to P-177 cut at 700 characters and the trailing cells of P-170 to
+P-177. `tools/agent_preflight.py` was not run. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's
+entries, W3's journal entries, any claim row of W3's, W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`,
+and the values of the E_L rows of `helium/targets/reference_values.yaml`.
 
 **Decision for run 125.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
 97, 99 to 101, 103 to 121, 123 and 124: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still `todo`, the
@@ -17162,3 +17167,51 @@ A change after its first application is a deviation, to be recorded with its rea
 - Not covered: E_L1, E_L3 and E_L of 2³P (rows on the DGX Spark, W3c4 and W3c2); the comparison (task step 6, by a
   script written before it is run).
 - Cost: the tests 0.3 s; `part_el2` 0.3 s.
+
+## 142. Run 125: the step-6 comparison script, written before it is run (`compare_he.py`; blind; no reference value or claim of W3's read)
+
+The plan's step 6 (section 3) compares by a script written before it is run. With every W3c rule now fixed (HE-EL,
+HE2P-E1, HE2P-E2, HE2P-E3 and HE2P-EL), this run wrote that script, so that the comparison method is fixed before any
+value it compares with is read. Test: `tests/test_w3c_compare_he.py` (8 tests, under 1 s). The method in full is the
+script's docstring.
+
+- **What was looked at to write it, and how.** The E_L rows of `helium/targets/reference_values.yaml` were listed by
+  four fields only: source key, location, state and unit (section 0, run 125). Their values, uncertainties and printed
+  strings were not printed. Found: PYP21 Table 1 (`tab:1`), rows E_L1, E_L2, E_L3, columns 2^3S and 2^3P, in α⁷m;
+  PYP21 Table 5 (`tab:ma7`), row E_L^(7), columns 2^3S, 2^3P and He+(1S) (the last compared in run 4), in α⁷m; and
+  YPP18 Table 1 (`tab:1`), rows E_L1, E_L2, E_L3 and nine large-k constants (D, A₁, D₁, A₂, D₂, G₃, F₃, A₃, D₃) for
+  both states, in "atomic units (caption)". The blind re-transcription (task S4) covers all three tables. The claims
+  ledger's columns came from its header and W3c's own rows P-170 to P-177. One of them, P-177, holds a "|" inside its
+  claim text, so a row must not be split naively. No claim of W3's was opened.
+- **The method.**
+  - Quantities: E_L1, E_L2, E_L3 and E_L for 2³S and 2³P, and the transition's share E_L(2³P) − E_L(2³S), in α⁷m.
+  - Ours: from rule HE-EL's and rule HE2P-EL's printouts, with each value's u. A part is valid if its rule's gA and
+    gB passed for it and gC passed; a total or the transition only if all of the rule's guards passed. An invalid
+    value is printed as exploratory and its verdicts are not counted.
+  - References: PYP21's Table 1 parts and Table 5 totals, and YPP18's Table 1 parts. Each comes from both
+    transcriptions, which must agree exactly, or the row is reported as unchecked and not compared. u(ref) is the
+    printed uncertainty, or else half a unit in the last digit. A source's total is never formed from its parts. The
+    transition's reference is Table 5's 2^3P column minus its 2^3S column, u added. YPP18's caption units are read as
+    the coefficient of α⁷m with the same θ(k − 1) cut (section 2). That reading is an assumption: the comparing run
+    reads the caption first and, if it says otherwise, changes the script before its first run and records why.
+  - W3: `LEAD`, a table of (claim ID, quote) per quantity, filled in by the comparing run from `CLAIMS.md`. It is the
+    only change allowed before the first run. Each quote must occur exactly once in its claim's row and read as "V
+    with u U", "V ± U" or "V(D)". The output prints every quote with its ID.
+  - Decision rule (PREREGISTRATION.md section 2), for each quantity against PYP21, YPP18 and W3: U = u(ours) +
+    u(theirs); agree if |d| ≤ U, disagree if |d| > 3U, otherwise in between. Printed per row: ours, u, theirs, u, d,
+    U, |d|/U and the verdict, then the verdict counts per column. The script writes nothing into `CLAIMS.md`.
+  - `main` refuses to run, reading no reference value, until rule HE2P-EL's printout `he_elp_output.txt` exists and
+    is not synthetic. So it cannot be run early by mistake.
+- **Checks this run:** the three quote forms, U+2212 minus, thin spaces and exponents. The thresholds. Our 2³S values
+  read back from `he_el_output.txt` (−804.351733 with u 0.922, all valid). The 2³P parser on rule HE2P-EL's own
+  printout of synthetic parts: refused while labelled SYNTHETIC; once unlabelled, all invalid, because gA fails on
+  synthetic parts; all valid with the guard lines set to pass. Every reference location the script reads exists once
+  in S3's file and has exactly one S4 match: 14 rows, counted only. `main` refuses now. A quote that occurs twice, is
+  missing, or names no row is refused. Exploratory values are not counted.
+- **For the comparing run** (after `he_elp_output.txt` is pushed): read W3's claim rows; fill `LEAD` (IDs and exact
+  quotes only); read YPP18's Table 1 caption; run `python helium/checks/w3c/compare_he.py >
+  helium/checks/w3c/compare_he_output.txt` once; then the "Checked by" cells and the journal's list of which claims
+  can move to `reproduced` and why, as the task's "Done when" says.
+- Not covered: the large-k constants of YPP18 Table 1 against W3c's own (a possible diagnostic, with no verdict); the
+  differences from He⁺ (no such row was among the E_L locations listed).
+- Cost: the tests 0.4 s.
