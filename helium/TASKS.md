@@ -1235,6 +1235,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Tests: `tests/test_w3b_el2_kdirect.py` (9 fast, 1 slow) and `tests/test_w3b_el2_p3cross.py` (8 fast); both files' fast tests take under 2 s.
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first run at $20.61; this run is logged by the workflow. Together they count under W3's cap of $2,000.
   - Addendum (run 2, after the notes above were pushed; NOTES 40k; `el2_fk_dcheck.py`): a weak check of the one-electron current's cross strength of 2³S (+0.017 460), which had none. Between k = 10 and 30 the response approaches that strength as the K term's direct piece approaches its own, known one; if the two do so in the same way (an assumption), the response supports the strength to about 2 %.
+  - Second addendum (run 2; NOTES 40l; the same script): rule FK's estimator on a case whose answer is known. Applied to the K part as a whole (converged plain sum 9.6224) it is off by −0.93 at K = 30, a third of its remainder term: on a tail that comes from the nuclei the k^(−1/2) model is that far short, and rule FK's allowance of half the remainder term covers it with little room. The two small pieces are much nearer the model's law at the same photon energies (local power 0.45 and 0.42 against 0.25; the model has 0.5), so their u is not contradicted; but it rests on that, and only a derivation of the tail (Next, item 2) can settle it.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
 - Status: todo

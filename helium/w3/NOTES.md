@@ -3270,3 +3270,15 @@ Timings on this runner (four cores): a symmetric row on two workers beside anoth
 - If the one-electron cross piece falls by the control's own factor on the same pair, its strength comes out at 0.984 to 0.990 of the quadrature's (+0.017 18 to +0.017 28 against +0.017 460; five pairs).
 - **So the response supports P3_D_cross to about 2 %, if the two pieces approach their strengths in the same way.** That "if" is an assumption, not a result; the derivation of 40j's item 2 would test it. It is the first check of this number that does not rest on the two integration steps of 37f. It is weak: it could not see an error of 1 % in the strength.
 - Also after the record: the fast test set on the final tree (commit f0c0579), in four parallel parts: 2,359 passed, 6 skipped, in 8 to 10 minutes each.
+
+**40l. Second addendum (23:36 UTC): rule FK's remainder model on a case whose answer is known** (`el2_fk_dcheck.py`, its second block, `el2_fk_dcheck.txt`; added after rule FK was applied; it forms no value). The K part as a whole, on the rows on antisymmetric functions, has a converged plain logarithmic sum (9.6224 on W10; 37c). Rule FK's estimator, applied to that row alone with A_K and D_K2 of the state, can be compared with it at any cut:
+
+| cut K (hartree) | 10 | 30 | 100 | 1000 | 10⁴ |
+|---|---|---|---|---|---|
+| est(K) − plain sum (W10) | −1.7635 | −0.9322 | −0.4266 | −0.0771 | −0.0092 |
+| the same as a fraction of the remainder term | −52 % | −36 % | −24 % | −10 % | −3.4 % |
+
+- **On a tail that comes from the nuclei, the model S − D = E/√k is a third short at K = 30.** The K part's approach to its strength is far from a k^(−1/2) law there: its local power between k = 10 and 30 is 0.25 (37c's line, √k times the distance growing from 12.6 to 34.7, is the same fact).
+- **Rule FK's allowance (e), half the remainder term, would have covered this case at K = 30 with little room, and not at K = 10.** It is the only calibration term (e) has.
+- **The two small pieces are much nearer the model's law at the same k**: local power 0.45 (K term, direct) and 0.41 to 0.43 (one-electron current, cross), where the model has 0.5. And their est moves from K = 10 to 30 by −0.000 54 and −0.000 30, that is 8 % and 11 % of their remainder terms (−0.006 65, −0.002 78), where the K part's moves by +0.83, 32 % of its remainder term (+2.58), with −0.93 still missing.
+- A scaling guess, not a bound: if what is still missing at K = 30 stood to that step as it does for the K part (0.93 to 0.83), the two pieces' limits would lie about 0.0006 and 0.0003 below the rule's values (more negative), an eighth and a tenth of their u. **So this known case does not contradict rule FK's u, and it shows what the u rests on**: the two pieces being as close to their asymptotic law as they look between k = 10 and 30. If either had a slowly developing part of the K part's kind hidden under it, the pair of rows could not show it (the pairs part above k of about 100). The derivation of 40j's item 2 is the way to settle it.

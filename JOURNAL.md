@@ -7719,3 +7719,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The claim P-179 has one more item, (e), for this reading. No other number of the entry above changes.
 - Next: as in the entry above.
 - Status: in progress
+
+## 2026-12-28 23:36 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 2, second addendum)
+- Did: Run 2, a second addendum after the two entries above were pushed. No table was built and no value formed. A test of rule FK's weakest step on a case where the answer is known (`helium/w3/el2_fk_dcheck.py`).
+- Found:
+  - Rule FK integrates up to a photon energy of 30 hartree and adds a term for everything above, from an assumed shape. I applied the same recipe to the K part as a whole, whose answer we have from W3 (9.62). **There the recipe is 0.93 too low: its added term is a third too small.** The allowance in rule FK's u (half the added term) would cover such a miss, with little room.
+  - The two small pieces follow the assumed shape much more closely than the K part does at the same energies (a measured exponent of 0.45 and 0.42, where the shape has 0.5 and the K part 0.25). So the known case does not contradict their u (0.0046 and 0.0032). But their u rests on that closeness, and the tables cannot test it above about 100 hartree.
+  - The claim P-179 has one more item, (f). No number of the entries above changes.
+  - Tests: this run's two test files in full after the last change (18 passed).
+- Next: as in the first entry of this run. The derivation of the shape (its second item) is what would settle this.
+- Status: in progress

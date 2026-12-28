@@ -24,3 +24,29 @@ the x at which the one-electron cross piece falls by the CONTROL's factor (the K
    H8     the control's factor 1.6326   x = 0.9891   (P3_D_cross would be +0.017269; the quadrature has +0.017460)
    V10    the control's factor 1.6290   x = 0.9837   (P3_D_cross would be +0.017176; the quadrature has +0.017460)
    C8     the control's factor 1.6335   x = 0.9870   (P3_D_cross would be +0.017233; the quadrature has +0.017460)
+
+SECOND ADDENDUM: rule FK's estimator on a known case, the K part AS A WHOLE on the row on antisymmetric functions
+(its plain logarithmic sum is converged; A = A_K, D = D_K2 of the state alone). est(K) - plain sum, and that
+difference as a fraction of the remainder term (4/3 pi) 2 (S - D); last, sqrt(K) (S - D):
+   pair   plain sum    K = 10                       K = 30                       K = 100                      K = 1000                     K = 10000                    
+   W10    9.622379    -1.7635 (-52.0%;  12.63)    -0.9322 (-36.1%;  16.66)    -0.4266 (-24.0%;  20.98)    -0.0771 (-10.4%;  27.67)    -0.0092 (-3.4%;  31.70)    
+   W8     9.622534    -1.7636 (-52.0%;  12.63)    -0.9323 (-36.1%;  16.66)    -0.4268 (-24.0%;  20.98)    -0.0772 (-10.4%;  27.67)    -0.0094 (-3.5%;  31.70)    
+   H8     9.630415    -1.7715 (-52.3%;  12.63)    -0.9402 (-36.4%;  16.66)    -0.4347 (-24.4%;  20.98)    -0.0851 (-11.5%;  27.67)    -0.0171 (-6.3%;  31.71)    
+   V10    9.622485    -1.7636 (-52.0%;  12.63)    -0.9323 (-36.1%;  16.66)    -0.4267 (-24.0%;  20.98)    -0.0772 (-10.4%;  27.67)    -0.0096 (-3.6%;  31.68)    
+   C8     9.625694    -1.7668 (-52.1%;  12.63)    -0.9355 (-36.2%;  16.66)    -0.4299 (-24.1%;  20.98)    -0.0804 (-10.8%;  27.67)    -0.0126 (-4.7%;  31.69)    
+
+the local power p of the approach to D between k = 10 and 30, |S - D| ~ k^(-p) (rule FK's remainder model: p = 0.5):
+   pair   the K part as a whole   K_direct   p3_cross
+   W10    0.248                   0.447      0.427
+   W8     0.248                   0.447      0.427
+   H8     0.248                   0.446      0.425
+   V10    0.248                   0.444      0.414
+   C8     0.248                   0.447      0.422
+
+the step est(30) - est(10) and the remainder term (4/3 pi) 2 (S(30) - D); for the known case also est(30) - plain sum:
+   pair   the K part as a whole: step, remainder term, error left        K_direct: step, remainder term      p3_cross: step, remainder term
+   W10    +0.8313, +2.5815, -0.9322                              -0.000540, -0.006652           -0.000296, -0.002784           
+   W8     +0.8313, +2.5815, -0.9323                              -0.000540, -0.006652           -0.000296, -0.002784           
+   H8     +0.8313, +2.5815, -0.9402                              -0.000544, -0.006656           -0.000303, -0.002790           
+   V10    +0.8313, +2.5815, -0.9323                              -0.000561, -0.006671           -0.000347, -0.002829           
+   C8     +0.8313, +2.5815, -0.9355                              -0.000539, -0.006652           -0.000316, -0.002801           
