@@ -5133,7 +5133,8 @@ summary lines were printed. `tools/agent_preflight.py` was not run. Near the end
 of `git diff -U0 helium/TASKS.md`'s hunks (1 178 and 1 203, without git's context label), the line numbers of the
 four W3c headings (1 177, 1 185, 1 192 and 1 199), W3c4's new sentence on `pwf C4` and the start of W3c's status
 field through `print_entry.py`, a count of the journal's removed lines (0), and this run's journal entry by line
-range. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+range. After the commit, `git log --oneline -1` and, after `git pull --rebase` and the push, `git log --oneline -3`
+(the order slip again, at the end): this run's commit and run 131's commit and log line, all W3c's own. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
 entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the
 E_L rows of `helium/targets/reference_values.yaml`.
 
