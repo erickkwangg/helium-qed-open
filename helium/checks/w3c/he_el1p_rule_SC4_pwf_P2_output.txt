@@ -1,0 +1,2 @@
+  SC4_pwf: channels omega_ch 4 r2xa extra1: {'S': 1034, 'Pe': 546, 'De': 1550}, built in 230 s
+  SC4_pwf Phi(7): k0 0.042065188838209625747, limit {'B': '-16.09819230973501', 'A': '-16.09826690931870', 'Q': '-15.87860734559907'}; 12 rows on 2 workers in 728.6 s (slowest node 203.37 s); Phi 97 s, attach 275 s

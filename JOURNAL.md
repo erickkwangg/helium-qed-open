@@ -6877,3 +6877,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no row value was read and no value formed.
 - Next: as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 04:00 UTC — W3c Blind check of W3 (run 128)
+- Did: Run 128 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (cdfc2b3), so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. I read the journal's W3c entries by their line range, with no `tail`. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run. No whole P_ver job fits this sandbox's 30-minute limit.
+  - **What I did.** Rule HE2P-E1 (E_L1 of 2³P) needed 23 more jobs on the Spark. Run 127 showed that its lighter P_pwf jobs can be made here, a few panels at a time. So I made the next smallest, set SC4's, with the pushed code unchanged: panels P0 and P1 in one job, then P2, then I merged the two files (NOTES.md section 145). I read only times, memory and the guards, no row value.
+- Found:
+  - **Set SC4's P_pwf record is complete** (36 rows, all made on one machine). W3c4 now has 22 jobs left.
+  - Putting two panels in one job saved about 10 minutes, because the basis and trial state are built once. It took 23 minutes.
+  - **The job built the intended basis.** Sets SC4 and SM4 share the trial state and two of their three channels. Their records agree at every digit in the 11 header fields that depend only on those, and differ only in the 4 that involve the third channel (³S).
+  - **Run 127's open question has an answer.** On SM4, guard (a) was up to 7 × 10⁻³⁷. On SC4, whose ³S basis is larger, it is at most 2 × 10⁻⁵⁸, about 21 orders of magnitude smaller. So the basis's size was not the cause. SM4's steeper ³S functions (c ≤ 4) are the likely one, by elimination; I did not measure that directly. The certified solves' own error bars are about 20 orders smaller on SC4 too. On both sets these guards are far below any digit the rule uses.
+  - Guard (e), the one the rule tests, is at most 7 × 10⁻⁸⁷; it must be below 10⁻⁴⁰, so it passes.
+  - My predictions, written before each job: for P0 and P1, 4 of 5 right (wrong: guard (a), which I expected near SM4's size); for P2, 4 of 6 right (wrong: guards (a) and (e), both far smaller than I guessed).
+  - Tests: the fast set passed (1 855 passed, 6 skipped, in two shards of 11 and 10 minutes beside the first job). It ran from a copy of the repository made before any change of this run, without the lead's test files. No code or test file changed.
+  - No new claim: no row value was read and no value formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (pre-check first; not `pwf SM4` or `pwf SC4`), then W3c2. W3c3 is optional.
+  - A blind W3c run may make sets SP4's and X4's P_pwf jobs here the same way (two panels in one job, then the third).
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with small jobs and side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 127:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
