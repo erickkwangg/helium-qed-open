@@ -1,0 +1,14 @@
+Rule HE2P-EL's gA across kinds of runner (W3c run 142): the chain's steps on sample records under A (this machine as it is) and B (NPY_DISABLE_CPU_FEATURES=X86_V4 AVX512_ICL AVX512_SPR OPENBLAS_CORETYPE=Zen: an EPYC 7763's code paths); 4 workers; records and printouts under /tmp, not shown. Never a rule row; no row value, I1, I3, E_L, guard value or printout line printed.
+  setting A, a fresh process with numpy imported: numpy targets X86_V3, X86_V4, AVX512_ICL; OpenBLAS SkylakeX
+  setting B, a fresh process with numpy imported: numpy targets X86_V3; OpenBLAS Haswell
+  the two settings take different code paths on this machine: True
+  sample records: W3c4's 25 commands, failed: none (311 s); W3c2's jobs and merges, all ran: True (52 s)
+  step 2, `he_el1p_rule.py value`, under A and B side by side: ran (278.0 and 277.9 s, 0.24 and 0.24 GB at most); in A: numpy targets X86_V3, X86_V4, AVX512_ICL; OpenBLAS SkylakeX; in B: numpy targets X86_V3; OpenBLAS Haswell
+    printouts identical: True (21 and 21 non-empty lines; B's not in A: 0, A's not in B: 0)
+  step 3, `he_el3p.py`, under A and B side by side: ran (0.1 and 0.1 s, 0.07 and 0.07 GB at most); in A: numpy not imported; in B: numpy not imported
+    printouts identical: True (10 and 10 non-empty lines; B's not in A: 0, A's not in B: 0)
+  step 4, he_elp under A against B's printouts (277.6 s; numpy targets X86_V3, X86_V4, AVX512_ICL; OpenBLAS SkylakeX): gA E_L1 True, E_L2 True, E_L3 True -> True
+  step 4, he_elp under B against A's printouts (281.6 s; numpy targets X86_V3; OpenBLAS Haswell): gA E_L1 True, E_L2 True, E_L3 True -> True
+  part_el2 under A (E_L2's real records) against the stored he_el2p_output.txt (0.1 s; numpy not imported): gA True, gB True
+  part_el2 under B (E_L2's real records) against the stored he_el2p_output.txt (0.1 s; numpy not imported): gA True, gB True
+  924 s in all; every step ran: True; the settings differ here: True; gA held across the settings, both ways, and E_L2's against its stored printout: True

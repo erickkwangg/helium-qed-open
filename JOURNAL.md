@@ -7251,3 +7251,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 140:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 13:30 UTC — W3c Blind check of W3 (run 142)
+- Did: Run 142 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its full run on 31d90db (run 140's code) passed all four parts, and the run on the newest commit was still going.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips). They showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run, and none fits this sandbox. So I checked a step that comes after them. The last rule (HE2P-EL) recomputes each of the three parts of E_L and requires every printed line to match that part's saved printout exactly (its guard gA). The saved printouts and the final recomputation may run on different kinds of cloud machine. Run 41 had found that machines with AVX512 instructions can change the last digits of some numbers. If that happened here, the final value would be flagged as exploratory for a reason that has nothing to do with helium.
+  - New script `helium/checks/w3c/cpu_dispatch.py`. On sample data (never real rule data), it runs the last steps twice on this machine: once as it is, and once forced onto the code paths an older kind of machine (EPYC 7763) takes. Then it compares the printouts and runs the guard across the two. It prints only yes/no answers, counts and names (NOTES.md section 161).
+- Found:
+  - **The guard does not depend on the kind of machine.** The printouts were identical line for line, including one guard value printed to 42 digits, and the guard passed both ways for all three parts. The saved E_L2 printout (from run 49) was reproduced under both settings too. So nothing needs to change.
+  - My predictions, written before the run: 6 of 6 right.
+  - Tests: 6 new ones, under a second. The fast set passed (1 901 passed, 6 skipped, in three parts of 7 to 9 minutes), from a copy made before any change and without the lead's tests.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs).
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry. They may run on any kind of sandbox machine (this run's finding).
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? Until then its runs can do almost nothing. To pause, either add `paused` to W3c's heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. Undo it right after the Spark's commits, so that those are the last five commits a resumed W3c run sees, not W3b's.
+  - **Owner, a request repeated from runs 86 and 98 to 141:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

@@ -5699,6 +5699,59 @@ and this run's), and, after the commit, `git log --oneline` with the path filter
 will still pass once the Spark's records are committed, found that W3c3's would fail three of them, and fixed those
 tests (section 160). W3c's status was not changed.
 
+### Run 142 (2026-12-28, start 12:59 UTC): the slip of runs 5 to 141 and run 126's `tail`; nothing of the lead's seen
+
+Run 142 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (f6bb70d back to 31d90db), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 141 (an unfiltered `git log`). It printed
+   20 subjects, all W3c's own: the commits and log lines of runs 134 to 141 (f6bb70d back to 7a17afb); and the names in
+   the repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only), then `tail -c 20000 JOURNAL.md`, run
+   126's slip. It showed the end of run 136's entry, run 137's two entries and the entries of runs 138 to 141, all
+   W3c's own.
+
+Then `print_entry.py W3c` (cut by `head -c 60000`): the harness saved its output (58.6 KB) to a file, not read, and
+showed its first 2 KB (the status field's parts of runs 141 and 140). Then the entry into a file: its byte count, each
+line's length and first 200 characters, lines 5 to 7 in full (blind rule, Do, Done when), line 4's first 6 000
+characters (the Notes up to run 8) and line 2's first 9 000 (the status field's parts of runs 141 to 136). From there on
+the rule was kept. Also seen, all allowed: W3c2's, W3c3's and W3c4's entries by `print_entry.py` into files (W3c2's in
+full, W3c4's first 3 000 bytes); `w3c4_left.py`'s printout (19 jobs left); `nproc` (4), `lscpu`'s model, thread, core
+and socket lines (AMD EPYC 9V74, 2 cores), `free -g`, `uptime`, `ps` of the busiest processes (cut at 200 characters)
+and `pgrep -af pytest` (cut at 120: the shards' first test file names); numpy's CPU features, baseline and dispatch
+targets, its `show_config` lines on BLAS, and OpenBLAS's kernel name as set and with `OPENBLAS_CORETYPE=Zen`; `gh run
+list` of `tests.yml` (8 runs: run ID, head commit, event, status, conclusion, times) and `gh run view` of the run on
+31d90db (head commit, status, jobs' names, conclusions and times); `tools/test_shards.py` (its first 80 lines) and the
+lines of `.github/workflows/tests.yml` that name pytest or shards. This file: its byte count, its last 30 `## `
+headings, its `### ` headings' last 12, lines 1 to 40 (cut at 400: the title, section 0's heading and the start of run
+1's record, which names what run 1 saw by kind, with no number), lines 5 600 to 5 704 (the end of run 140's record, run
+141's and the next heading), sections 157 to 160 in full, section 140 (cut at 700), sections 141 and 142 (cut at
+1 200), section 148 and the start of 149 (cut at 900), the `## ` headings that name a rule (cut at 260), `grep`s for
+"9V74" and "EPYC" (cut at 300 to 400), lines 9 200 to 9 225 (section 54's bullets on CI's failure and the runner's
+CPU, cut at 600) and its last 1 500 bytes. W3c's own code: `chain_dryrun.py` in full and its printout (cut at 400),
+`he_elp.py`'s lines 1 to 160 and a `grep` of it for `def` and gA, a `grep` of `tests/test_w3c_elp_rule.py` for its
+tests and gA, `he_el1p_rule.py`'s import lines, lines 270 to 300 and 350 to 425 and a `grep` for its prints, the import
+lines of `he_el3p.py`, `he_el2p.py`, `he_el1p.py`, `he_el1p_sum.py`, `he_el1p_const.py`, `he_el1p_formula.py`,
+`he_2p_t2.py` and `he_2p_b2.py`, `he_el1p_const.py`'s lines 86 to 200 and 225 to 300, a probe of which of 30 W3c modules
+import numpy (booleans and module names) and an import trace of `he_2p_t2` and `he_2p_b2` (file names and line
+numbers), and `tests/test_w3c_chain_dryrun.py`'s first 30 lines. Section 161's script printed only booleans, counts,
+seconds, memory, numpy's target names and OpenBLAS's kernel name. The fast tests ran from a copy made by `git archive
+HEAD` (f6bb70d) before any change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34
+before, 0 after); of them only progress percentages, pytest's summary lines, exit codes and counts of lines holding "F"
+were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md`
+beyond its line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the
+E_L rows' values in `helium/targets/`; `tools/agent_preflight.py` was not run.
+Near the end: `git status --short`, `git diff --stat`, this file's lines around this record and its last bytes, W3c's
+entry's first bytes (this run's status part), the journal's last bytes (the end of run 141's entry and this run's),
+`gh run list` and `gh run view` of CI's runs (as above), and, after the commit, `git log --oneline` with the path filter
+`-- helium/checks/w3c`.
+
+**Decision for run 142.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 141: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 126, 127, 150 and 159). So this run checked whether rule
+HE2P-EL's guard gA holds when the parts' printouts are made on one kind of runner and recomputed on another (section
+161): it does. W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19422,3 +19475,59 @@ on this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB).
 - Cost: the dry run 34 s; W3c's fast tests on the copy in three shards of 2.3 to 3.0 minutes side by side; its slow
   tests 50, 88 and 28 s; the fast set in three shards of 6.1, 6.9 and 5.7 minutes side by side, from a blind copy,
   before any change (1 901 passed, 6 skipped).
+
+## 161. Run 142: rule HE2P-EL's guard gA across kinds of runner: the chain's printouts with numpy's AVX512 code and OpenBLAS's kernel switched (`cpu_dispatch.py`; blind; never a rule row, no row value read, no QED number)
+
+Written blind (section 0, run 142). No code file of a rule changed. Every time is a measurement on this runner (4
+logical CPUs on 2 cores of an AMD EPYC 9V74, 15 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no job left is known to fit the sandbox (sections 126, 127, 150 and
+  159). Rule HE2P-EL's guard gA (section 141) asks that each part's printout, recomputed in he_elp's process, hold only
+  lines of that part's stored printout, compared exactly (`he_elp.lines_in`). The stored printouts of E_L1 and E_L3 will
+  be made by blind runs in the sandbox after the Spark, and he_elp may run in a later run, on another kind of runner:
+  the sandbox has had EPYC 7763s (AVX2, no AVX512), 9V74s and 9V45s (AVX512). Run 41 (section 54) found that numpy's
+  float64 exp, expm1, log1p and arctanh take other code paths with AVX512, and that this moved printed digits of rule
+  HE-EL; run 136's chain dry run (section 155) tested gA across processes on one machine only. On E_L1's path numpy is
+  imported, by `he_2p_t2` (which imports `he_own_d`, section 54's double-precision quadrature) and by `he_2p_b2`: no
+  other of the 30 W3c modules on the three parts' paths imports it (a probe printing names and booleans only). Had a
+  part's printout depended on the kind of runner, gA would fail for a reason that says nothing about helium, and the
+  value would be exploratory until a deviation said why it may be used.
+- **How.** New `helium/checks/w3c/cpu_dispatch.py` (printout `cpu_dispatch_output.txt`), on the dry runs' sample records
+  (`chain_dryrun.make_records`; never a rule row), runs chain_dryrun's steps, each in a new process, under two settings
+  of this machine. A: as it is (numpy's dispatch targets X86_V3, X86_V4 and AVX512_ICL; OpenBLAS's SkylakeX kernel). B:
+  `NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"` and `OPENBLAS_CORETYPE=Zen` (X86_V3 only, and OpenBLAS's
+  Haswell kernel: an EPYC 7763's paths). Step 2 (`he_el1p_rule.py value` with the rule's own defaults: the constants of
+  Φ(7) and Φ(6), as in the real run, u_BC, the D₁ check, the gaps, P_L1(0)) and step 3 (`he_el3p.py`) ran under both,
+  side by side, and their printouts were compared; step 4 (`he_elp.main`, its three parts made inside it) ran under A
+  against B's printouts and under B against A's; and `he_elp.part_el2` (E_L2 recomputed on its real records) ran under
+  both against the stored `he_el2p_output.txt`. Printed: booleans, counts, seconds, memory, numpy's target names and
+  OpenBLAS's kernel name. Afterwards an inline count on A's two printouts (counts only): E_L1's has 2 lines that print
+  guard values as mpf at full working precision, one with a run of 42 digits; E_L3's longest run of digits is 9.
+- **Found:**
+  - Step 2's printouts (21 lines) are identical under A and B, and so are step 3's (10 lines). numpy was imported in
+    step 2's processes, with each setting's targets active, and not in step 3's.
+  - gA held both ways, for all three parts.
+  - `part_el2` reproduces the stored `he_el2p_output.txt` (made in run 49) under both settings, gA and gB; numpy is not
+    imported on its path.
+  - So the numpy and OpenBLAS code paths that differ between the sandbox's kinds of runner change no printed line of the
+    three parts here, down to a guard value printed to 42 digits: gA does not depend on which kind of runner makes a
+    printout and which recomputes it. Nothing in the rule or in the instructions for the applying runs needs to change.
+- **Not covered.** Sample records, not the rule's: value()'s constants path is the real one, but a branch only the real
+  rows take would not have run. Whether value() calls any float64 function of numpy at all was not determined (its T2
+  steps and D₁,pr come from stored records, `he_el1p_const.t2_steps_rule` and `d1pr`); the printouts are identical
+  either way. glibc's libm variants and GMP's kernels were the same under both settings; GMP's and FLINT's results are
+  exact or deterministic, and mpmath runs on its Python backend here. A 9V45's own paths were not run: numpy takes
+  setting A's targets there; OpenBLAS's kernel there was not checked. The Spark makes rows, not the printouts gA
+  compares.
+- **Predictions**, written at 13:09 UTC before the first run (P1 only checks the script: its facts had been seen inline):
+  (P1) A has X86_V3, X86_V4, AVX512_ICL and SkylakeX, B X86_V3 and Haswell, and the script says they differ: right.
+  (P2) numpy imported in steps 2 and 4, not in step 3 or in the part_el2 check: right. (P3) step 2's printouts identical
+  (about 70 %): right. (P4) step 3's identical (about 90 %): right. (P5) gA both ways, and part_el2's gA and gB under
+  both (about 70 %): right. (P6) 15 to 25 minutes in all with 4 workers: right (15.4). 6 of 6.
+- Tests: `tests/test_w3c_cpu_dispatch.py` (6, under a second): the printout comparison on made-up text, both ways, with
+  `he_elp.lines_in`'s substring reading; the settings' environments (B's variables set, A's removed even if the caller
+  had set them); the probe in fresh processes under each setting; a failing step reported with its error; empty
+  printouts.
+- Cost: the script 15.4 minutes (sample records 6.1; steps 2 and 4 about 4.7 each, two processes side by side); the
+  fast tests in three shards of 7.5, 8.9 and 7.1 minutes side by side, from a blind copy, before any change (1 901
+  passed, 6 skipped).
