@@ -7661,3 +7661,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 159:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - Eligible tasks remain (two, by the picker's own functions), so this is not the end of the queue; I did not run `tools/agent_preflight.py`, as W3c's rules ask.
 - Status: blocked (until W3c2 and W3c4 are done on the DGX Spark)
+
+## 2026-12-28 22:13 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 1)
+- Did: Run 1 of W3b (lead; Claude Fable 5.2 at max effort; GitHub Actions run 52389122033). Exploratory work under D-007: nothing here changes a value or a verdict of W3. CI had no failure to fix: its latest run, on 3889820, was cancelled (replaced by a newer push), not failed.
+  - What this task is about: the "cross part" of the relativistic Bethe logarithm is the piece in which a soft photon leaves one electron and is absorbed by the other. A reviewer's model (RV5) says how large it should be. W3 computed most of it; W3b computes the rest.
+  - **Item 4 of the task, done.** For the 2³P state, the three "strengths" of the cross part of the term P_L2 (the numbers that multiply the logarithm), by numerical integration over our wave function (`helium/w3/el_p_labels.py`). The rule for each value and its uncertainty was pushed before any row was computed (commit 614a6b1). The values were pushed (04af3ba) before a script compared them (cd804c5).
+  - **First building blocks for items 1 and 2** (`helium/w3/sym_p.py`). The cross part needs intermediate states that are symmetric when the two electrons are swapped; the project only had the antisymmetric kind. I wrote the exact matrices and the source vectors for the symmetric kind, with the same three built-in checks as W3's rows, and tested them by sum rules. No result was formed from them.
+  - Item 3 (a limit test on a product state) was planned, not started. Items 1 and 2 have no value yet.
+- Found:
+  - **2³P strengths (estimates).** The two-electron term: cross −5.791 343 64 (u 3.0 × 10⁻⁵), direct +0.043 348 353 (u 6.5 × 10⁻⁷). Both agree with the operator formulas of task N2 evaluated with our own expectation values (differences −2.8 × 10⁻⁶ and +1.9 × 10⁻⁷; allowed 3.0 × 10⁻⁵ and 6.6 × 10⁻⁷). This compares two of our own code paths. No published number is involved, and it was not blind: I knew the formula values beforehand.
+  - **The one-electron current's cross strength for 2³P: −0.023 732 73 (u 1.1 × 10⁻⁵).** New. Nothing exists to compare it with. Its sign is opposite to the 2³S value (+0.017 460).
+  - **Item 5, as far as strengths go.** For 2³P the atom's coefficient of the logarithm, over the pieces we have, is −2.7137 against the model's −2.7076: 0.22 % apart (2³S: 0.15 %). Whether the split by energy agrees with the model is still open; that needs items 1 and 2.
+  - **The building blocks pass their sum rules.** For 2³S on 286 functions the Thomas–Reiche–Kuhn sum is 1.9996, where 2 is exact, and the two-electron term's closure is right to 1 part in 10⁴; both approach from below as the basis grows.
+  - **A finding that shapes item 2.** From a matched pair of rows (the same functions with both symmetries) the two-electron term's direct piece can be had. The one-electron current's cross piece cannot be had as a plain sum: each row's sum diverges, and half their difference is +412 where +0.017 should remain. It needs a different estimator (NOTES.md 39e has a proposal).
+  - A mistake of mine, caught by the test run: one test asserted a difference between the two symmetries where there is none by angular symmetry. The assertion was wrong, not the code; it is removed (NOTES.md 39g).
+  - Tests: the fast set passed (2,336 passed, 6 skipped; 37 minutes, because it shared the machine with the rows). It started before `sym_p.py` existed, so both new test files were then run in full on the final code, slow tests included (22 passed). The task-list format test passes after the edit.
+  - New claim: P-178 (derived, exploratory). Spend: W3's 30 runs are logged at $571.68; this is W3b's first run and counts under W3's $2,000 cap.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - Item 2, first piece (the two-electron term's direct part for 2³S): push the estimator, then build the symmetric partners of W3's stored rows (`sym_p.signed_row` builds them with the same three built-in checks as W3's rows).
+  - Item 2, second piece (the one-electron current's cross part): first study the two rows' responses at fixed photon energy, then choose an estimator.
+  - Item 1 (E_L3's cross part): not begun; more than one run.
+  - Item 3: use a 1s·np product state. An outer s electron approaches the limit too slowly (a judgment, NOTES.md 39f).
+  - **For the owner:** W3c is blocked until the DGX Spark jobs run (its run 160). W3b's commits are now the newest; W3c's resume steps in run 160's entry cover that. I kept all numbers out of my commit subjects. The chain will keep taking W3b until it is done; tag it `paused` if W5 should start first.
+  - W3b stays the next eligible task (in progress), so the queue is not at its end.
+- Status: in progress
