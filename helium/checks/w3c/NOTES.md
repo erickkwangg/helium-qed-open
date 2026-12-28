@@ -4718,6 +4718,48 @@ journal entries, `CLAIMS.md` (only its size; this run makes no claim), W3's tran
 last entries hold no DGX Spark run. So this run took up run 123's next item: rule HE2P-E1's u terms and text, with
 section 128's open items settled, pushed before any of its rows, and a `needs-spark` task for them (section 140).
 
+### Run 125 (2026-12-28, start 01:05 UTC): the slip of runs 5 to 124; nothing of the lead's seen
+
+Run 125 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && ls`, the slip of runs 5 to 124 (an unfiltered `git log`). It
+   printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 120 to 124 (the session's start-up
+   context listed the last five).
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (6 802, 1 544 and 215 lines), `ls helium`.
+3. `grep -n "^### \|^## " helium/TASKS.md | head -100`: the task list's headings only.
+4. `sed -n 1177,1205p helium/TASKS.md | cut -c1-3000`, a line range of the task list chosen from those headings: W3c's
+   entry and those of W3c2, W3c3 and W3c4, each line cut at 3 000 characters. W3b's heading is line 1 206, so the
+   range stopped before it. A range of this file is what run 1's rule forbids; this one could not run past W3c4.
+
+Then `print_entry.py` in full and `print_entry.py W3c` into a file: each line's length and first 200 characters, the
+status field's first 2 460 characters (run 124's record) and the blind rule. From there on the rule was kept. Also
+seen, all allowed: `grep -n '^## ' JOURNAL.md | tail -15` (all W3c's, runs 118 to 124) and W3c's own run 124 entries by
+their line range; the journal's headings with W3, W3b and W3c filtered out (the last were R3c's, R3d's, H5's and the
+owner's of 2026-12-19 and 2026-12-21); `DEVIATIONS.md`'s rows, cut at 160 characters (D-001 to D-016);
+`PREREGISTRATION.md`'s headings and its sections 2 and 6; `tools/test_shards.py`; `nproc`, `lscpu`, `free`; this file's
+`## ` headings, the start of section 0 (to run 2's first item), section 0's record of run 124, and sections 3, 46,
+59, 62, 81, 126, 127 and 140, with the timing lines of sections 134 and 135 and the start of section 11's next
+item; W3c's own code, in parts: `print_entry.py`, `compare_hion.py`, `he_el.py`, `he_el2p.py`, `he_el3p.py`,
+`he_el1p_rule.py`, and the header keys of `he_el1p_rows.py` and `he_el1p_pwf_rows.py`. From W3c's own records, the
+header keys and the stored energy E of `he_el2p_rows/r2_w6.json` and `half_w6.json`, `he_el1p_rule_rows/C4_verPe_phi6`
+and `_phi7.json`, and `he_el3p_rows/r2_w7_even_P1.json`, and, from a header dump of `he_el3p_rows/r2_w6.json`, its two
+pole amplitudes (the ³Pᵒ own level's and the 2³S pole's): no row, no A₃,N and no integral. E_L2 of 2³P recomputed by
+rule HE2P-E2's code (pushed in run 49) equals its stored output. No stored row of E_L1's or E_L3's sets was read. The
+fast tests ran from a copy made by `git archive HEAD` before any change of this run, with the `tests/test_w3_*` files
+deleted there by name, unprinted (34 before, 0 after);
+only the shards' file counts and their counts of `test_w3_` (0), the progress percentages, a count of lines holding "F"
+and pytest's summary lines were printed. `tools/agent_preflight.py` was not run. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count; this run makes
+no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`.
+
+**Decision for run 125.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 and 124: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still `todo`, the
+journal holds no DGX Spark run, and no remaining job fits the sandbox's guideline of about 30 minutes (the smallest
+P_ver build left, C4's ³S, is 354 903 elements, about 56 minutes on this runner at run 124's 9.5 ms per element). So
+this run wrote the one rule left that needs no Spark row: rule HE2P-EL, which sums E_L of 2³P from its three parts,
+pushed before E_L1 and E_L3 of 2³P exist (section 141).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -17063,3 +17105,60 @@ uncertainty in I1, its terms added linearly. Tests: `tests/test_w3c_el1p_rule.py
   - Predictions, written at 00:35 UTC before the job started (`/tmp`, copied here): (5) 10 to 20 minutes: wrong
     (27.0). (6) the largest process under 3 GB: right (1.61). (7) two records of 36 rows with guard (e) below 10⁻⁶⁰:
     right. (8) the Φ(7) source gap between 10⁻¹¹ and 10⁻¹⁰: right (4.080 × 10⁻¹¹).
+
+## 141. Rule HE2P-EL: E_L of helium 2³P = E_L1 + E_L2 + E_L3 (run 125; fixed and pushed before E_L1 and E_L3 of 2³P exist)
+
+Written blind (section 0, run 125). When it was pushed, E_L2 of 2³P existed (rule HE2P-E2, section 62, claim P-177), and
+neither of the other two parts did: rule HE2P-E1 (section 140) had one of its 25 jobs made (`ver C4 Pe`), and rule
+HE2P-E3 (section 81) had r2_w5, ext_w5 and r2_w6 and one of r2_w7's six panels, no half_w6. Neither has been applied and
+no integral of their rows over k has been formed. The rule in full is the docstring of `he_elp.py`. Tests:
+`tests/test_w3c_elp_rule.py` (10 tests, under 1 s). Everything it will give is an estimate (PREREGISTRATION.md section 2).
+A change after its first application is a deviation, to be recorded with its reason.
+
+- **Why now.** No job of W3c2, W3c3 or W3c4 fits the sandbox (section 0, run 125). The sum of the parts is the one
+  W3c rule left that needs no Spark row. Rule HE-EL (section 46) was written for 2³S when all three parts existed; this
+  one comes before two of its three parts, which keeps its u choice blind to them.
+- **The rule.**
+  - Value: E_L* = (2/3π) I1* + (4/3π) I2* + (2/3π) I3*, the three rules' values recomputed from their stored records by
+    their own code (`he_el1p_rule.value`, `he_el2p.helium`, `he_el3p.helium`). No new row; no part's rule changes.
+  - u = u(E_L1) + u(E_L2) + u(E_L3): every term of the three rules, as each computed it, added linearly, the Φ terms
+    included (E_L1's u_phi, E_L2's omega, E_L3's u_omega). The script checks the term names against each rule's.
+  - **No correlation credit**, unlike rule HE-EL's u_ψ for 2³S (0.199 there against 0.856 linear). Three reasons. (1)
+    E_L1 has rows at Φ(6) and Φ(7) only, so the sum on each Φ has one complete step, and one step of a sum whose parts
+    cancel can be small by accident (HE-EL's own reason against the geometric branch). (2) E_L2's Φ steps do not shrink
+    geometrically (D7/D6 = −0.90; in E_L2 −0.739 and +0.666), so HE-EL's third term, 2Σtᵢ with tᵢ = |D6ᵢ| + |D7ᵢ| for
+    such a part, would count E_L2's 1.405 twice, 2.81, where E_L2's own rule counts it once. (3) The linear sum is the
+    largest the parts' errors can add to under each part's own rule, whatever their correlation.
+  - Also printed, u added linearly: E_L(2³P) − E_L(He⁺ 1S), per part and in total (rule HI-E, claim P-172); and
+    E_L(2³P) − E_L(2³S), the parts' share of the 2³S–2³P transition E(2³P) − E(2³S) (rule HE-EL's printed values).
+  - Guards. gA: each part recomputed prints what its stored output holds (`he_el1p_rule_value_output.txt`,
+    `he_el2p_output.txt`, `he_el3p_output.txt`; a missing file fails). gB: each part's own guards pass. gC: for
+    Φ(5), Φ(6) and Φ(7) the energies stored with every record of the parts agree to 10⁻¹⁸, and each Φ has records of
+    every part that uses it (Φ(5): E_L2 and E_L3; Φ(6), Φ(7): all three). E_L1's P_ver records store E to 20 digits,
+    hence 10⁻¹⁸ and not HE-EL's 10⁻²⁵. If a guard fails, the value is exploratory until a deviation says why it may be
+    used.
+  - Readings, printed, not in u: each part's Φ steps in α⁷m, the sum's step 6 → 7 (all three) and 5 → 6 (E_L2 and E_L3
+    only), the sum's geometric branch 2|D7|, and HE-EL's u_ψ on E_L2 + E_L3 plus E_L1's u_phi. They are for step 6's
+    discussion only.
+- **For the runs that apply rules HE2P-E1 and HE2P-E3:** store the printout of `python helium/checks/w3c/he_el1p_rule.py
+  value` as `helium/checks/w3c/he_el1p_rule_value_output.txt` and that of `python helium/checks/w3c/he_el3p.py` as
+  `helium/checks/w3c/he_el3p_output.txt`; gA reads those names. Then `python helium/checks/w3c/he_elp.py >
+  helium/checks/w3c/he_elp_output.txt` forms E_L of 2³P once.
+- **Checks this run** (no value of E_L1, E_L3 or E_L of 2³P formed; `part_el1` and `part_el3` never ran):
+  - The sum and u on synthetic parts in each rule's own term names: exact to 10⁻²⁵. A part with a term added or one
+    missing is refused.
+  - gC on the records present at the push: Φ(5) spread 0 over 5 records (E_L2 and E_L3), Φ(6) 7.3 × 10⁻²¹ over 12 (all
+    three), Φ(7) 7.3 × 10⁻²¹ over 3 (all three); the nonzero spreads are E_L1's 20-digit rounding. A planted 10⁻¹⁵
+    difference or a missing part fails it.
+  - `part_el2` recomputes E_L2 of 2³P by rule HE2P-E2's code: every printed line is in `he_el2p_output.txt` (gA),
+    its guards pass (gB), I2* = 752.338448666, and its Φ steps on r2 are −1.742 and +1.569 in I2, as section 62 has.
+  - The parsers of the stored 2³S output (−804.351733 with u 0.922, and the parts) and of He⁺'s.
+  - `main` on synthetic parts prints the header SYNTHETIC PARTS, NOT HELIUM and fails gA, as it should, since no
+    stored output holds synthetic lines.
+- **Assumptions, stated:** each part's u covers its own error, as each rule assumes; the parts are on one Φ (gC).
+- **What a skeptic should check:** the readings. If the correlated u_Φ readings come out far below the linear one, the
+  rule's u is conservative there and says so; if a reading comes out above it, the linear sum does not cover that
+  reading's model of the Φ error, and step 6 must say so.
+- Not covered: E_L1, E_L3 and E_L of 2³P (rows on the DGX Spark, W3c4 and W3c2); the comparison (task step 6, by a
+  script written before it is run).
+- Cost: the tests 0.3 s; `part_el2` 0.3 s.
