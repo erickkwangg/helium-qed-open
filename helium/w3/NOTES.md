@@ -3258,3 +3258,15 @@ Applied once at 23:08:36 UTC, pushed as 38ab771 (`el2_fk_23S.json`, `.txt`). est
 2. **A derivation of the tail's form** for the two pieces of item 2 (which powers of k follow D/k in the label pieces, from the behaviour where the electrons meet), in SymPy. It would replace term (e), which is most of both u.
 3. Item 3 as in 39f.
 Timings on this runner (four cores): a symmetric row on two workers beside another row and the fast tests, 279 to 469 s (N = 688 to 1048); C8's two rows on four workers alone, 176 s (without its 512-bit check) and 193 s (N = 870).
+
+**40k. Addendum (23:32 UTC, after the record above was pushed): a weak check of the one-electron current's cross strength from the response** (`el2_fk_dcheck.py`, `el2_fk_dcheck.txt`; a reading added after rule FK was applied; it forms no value). P3_D_cross has had no check of any kind (37f, 39b, 39e). At k = 10 and 30, where the pairs agree (40d), S(k) = k[c(k) − A] must be on its way to D. For a trial strength xD the script prints the factor by which xD − S falls from k = 10 to 30; a pure k^(−1/2) approach gives 1.732.
+
+| piece | the factor at x = 1 (W10, V10, C8) | the x at which the factor is 1.732 |
+|---|---|---|
+| K term, direct (D known by two routes, 38e): the control | 1.633, 1.629, 1.633 | 0.960, 0.958, 0.960 |
+| one-electron current, cross | 1.599, 1.575, 1.590 | 0.966, 0.959, 0.963 |
+
+- **The two pieces approach their strengths alike.** A pure k^(−1/2) law would misjudge the control's known strength by −4.0 to −4.2 %; the same reading gives −3.4 to −4.1 % for the one-electron current's cross strength.
+- If the one-electron cross piece falls by the control's own factor on the same pair, its strength comes out at 0.984 to 0.990 of the quadrature's (+0.017 18 to +0.017 28 against +0.017 460; five pairs).
+- **So the response supports P3_D_cross to about 2 %, if the two pieces approach their strengths in the same way.** That "if" is an assumption, not a result; the derivation of 40j's item 2 would test it. It is the first check of this number that does not rest on the two integration steps of 37f. It is weak: it could not see an error of 1 % in the strength.
+- Also after the record: the fast test set on the final tree (commit f0c0579), in four parallel parts: 2,359 passed, 6 skipped, in 8 to 10 minutes each.

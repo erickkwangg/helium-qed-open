@@ -183,3 +183,17 @@ def test_stored_record_of_rule_fk_is_what_the_rule_gives_from_the_stored_rows():
         assert res["K"] == 30.0 and res["value"] == pytest.approx(stored[which]["table"]["W10"]["30"]["est"], rel=1e-10)
     assert stored["K_direct"]["rule"]["value"] == pytest.approx(-0.02954, abs=1e-5)
     assert stored["p3_cross"]["rule"]["value"] == pytest.approx(-0.01475, abs=1e-5)
+
+
+def test_strength_check_helpers_on_an_exact_square_root_law():
+    """el2_fk_dcheck.py: for S(k) = D - E/sqrt(k) the distance to D falls by sqrt(3) from k = 10 to 30, the x for
+    that factor is 1, and x_for_factor inverts fall for any trial strength."""
+    import el2_fk_dcheck as dc
+    d, e = 0.0174, 0.018
+    s10, s30 = d - e / math.sqrt(10), d - e / math.sqrt(30)
+    assert dc.fall(s10, s30, d) == pytest.approx(math.sqrt(3), rel=1e-12)
+    assert dc.x_for_factor(s10, s30, d, math.sqrt(3)) == pytest.approx(1.0, rel=1e-12)
+    for x in (0.9, 1.05):
+        assert dc.x_for_factor(s10, s30, d, dc.fall(s10, s30, x * d)) == pytest.approx(x, rel=1e-10)
+    # a strength taken too large makes the distance fall more slowly, one taken too small faster
+    assert dc.fall(s10, s30, 1.05 * d) < math.sqrt(3) < dc.fall(s10, s30, 0.95 * d)

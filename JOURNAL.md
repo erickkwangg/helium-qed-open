@@ -7710,3 +7710,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **For the owner:** I count item 2 as done with one caveat: its sharp numbers come from rule FK, which was fixed after its tables existed. A clean repeat would apply rule FK unchanged to new pairs of tables; say so if you want it. W3c stays blocked until the DGX Spark jobs run (its run 160).
   - W3b stays the next eligible task (in progress), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-28 23:32 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 2, addendum)
+- Did: Run 2, an addendum after the entry above was pushed. No table was built and no value formed. One more reading from this run's tables (`helium/w3/el2_fk_dcheck.py`), and the fast tests again on the final files.
+- Found:
+  - **A first, weak check of a number that had none.** The second small piece of item 2 has a "strength" (+0.017 460, from run 29 of W3), which until now rested on one formula alone. The tables of this run show how the response approaches that strength between photon energies of 10 and 30 hartree. It does so in the same way as the first small piece approaches its own strength, which is known by two routes. If the two pieces behave alike there (an assumption, not derived), the tables support the strength to about 2 %.
+  - Tests: the fast set on the final files (commit f0c0579), in four parallel parts: 2,359 passed, 6 skipped. That is the earlier 2,343 plus this run's 16 new fast tests.
+  - The claim P-179 has one more item, (e), for this reading. No other number of the entry above changes.
+- Next: as in the entry above.
+- Status: in progress

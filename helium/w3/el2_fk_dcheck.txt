@@ -1,0 +1,26 @@
+W3b run 2, EXPLORATORY: a reading ADDED AFTER RULE FK WAS APPLIED (el2_fk_dcheck.py). It forms no value.
+The factor by which x D - S(k) falls from k = 10 to 30, S(k) = k [c(k) - A] of a matched pair, for trial strengths x D.
+A pure k^(-1/2) approach gives 1.732.
+
+K_direct:
+   pair    S(10)        S(30)        D (state alone)   x = 0.90  x = 0.95  x = 0.98  x = 1.00  x = 1.02  x = 1.05  x = 1.10   x for a pure k^(-1/2) law
+   W10    +0.0137657   +0.0187297   +0.0265668           1.958     1.763     1.679     1.633     1.593     1.542     1.473     0.9602
+   W8     +0.0137657   +0.0187297   +0.0265668           1.958     1.763     1.679     1.633     1.593     1.542     1.473     0.9602
+   H8     +0.0137652   +0.0187256   +0.0265668           1.957     1.762     1.679     1.633     1.592     1.541     1.473     0.9599
+   V10    +0.0137637   +0.0187072   +0.0265668           1.950     1.757     1.675     1.629     1.589     1.538     1.470     0.9583
+   C8     +0.0137660   +0.0187302   +0.0265668           1.958     1.763     1.680     1.633     1.593     1.542     1.473     0.9603
+
+p3_cross:
+   pair    S(10)        S(30)        D (state alone)   x = 0.90  x = 0.95  x = 0.98  x = 1.00  x = 1.02  x = 1.05  x = 1.10   x for a pure k^(-1/2) law
+   W10    +0.0122152   +0.0141804   +0.0174601           2.281     1.817     1.671     1.599     1.542     1.473     1.391     0.9659
+   W8     +0.0122152   +0.0141803   +0.0174599           2.281     1.817     1.671     1.599     1.542     1.473     1.391     0.9659
+   H8     +0.0122140   +0.0141726   +0.0174599           2.271     1.811     1.667     1.596     1.539     1.471     1.389     0.9650
+   V10    +0.0122098   +0.0141273   +0.0174601           2.208     1.780     1.643     1.575     1.521     1.456     1.378     0.9591
+   C8     +0.0122132   +0.0141598   +0.0174599           2.253     1.802     1.660     1.590     1.533     1.466     1.386     0.9633
+
+the x at which the one-electron cross piece falls by the CONTROL's factor (the K term's direct piece at x = 1, same pair):
+   W10    the control's factor 1.6334   x = 0.9899   (P3_D_cross would be +0.017283; the quadrature has +0.017460)
+   W8     the control's factor 1.6334   x = 0.9899   (P3_D_cross would be +0.017283; the quadrature has +0.017460)
+   H8     the control's factor 1.6326   x = 0.9891   (P3_D_cross would be +0.017269; the quadrature has +0.017460)
+   V10    the control's factor 1.6290   x = 0.9837   (P3_D_cross would be +0.017176; the quadrature has +0.017460)
+   C8     the control's factor 1.6335   x = 0.9870   (P3_D_cross would be +0.017233; the quadrature has +0.017460)
