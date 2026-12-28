@@ -1,0 +1,33 @@
+{
+ "label": "W3b item 4, exploratory: rule LP's values against N2's operator forms with H3's Table 4 values (two of our own code paths; no published number is compared here)",
+ "rows": {
+  "D_K_cross": {
+   "ours": -5.7913436377563405,
+   "u": 3.004090047475927e-05,
+   "operators": -5.7913408444648296,
+   "u_operators": 4.323045898063649e-07,
+   "difference": -2.7932915109829537e-06,
+   "allowed": 3.0473205064565634e-05,
+   "verdict": "agree"
+  },
+  "D_K_direct": {
+   "ours": 0.04334835255368686,
+   "u": 6.508710916272586e-07,
+   "operators": 0.04334815926883909,
+   "u_operators": 9.926492551548538e-09,
+   "difference": 1.932848477728677e-07,
+   "allowed": 6.607975841788072e-07,
+   "verdict": "agree"
+  }
+ },
+ "coefficients": {
+  "K_cross": -2.4579225789139216,
+  "L3_cross_Z_operators": -0.2457048228476436,
+  "P3_cross": -0.010072482066704505,
+  "sum": -2.7136998838282698,
+  "model_K": -2.4614641540493554,
+  "model_L3": -0.24614641540493556,
+  "model": -2.7076105694542916,
+  "sum_over_model_minus_1": 0.002248962403483823
+ }
+}

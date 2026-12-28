@@ -1,0 +1,15 @@
+W3b item 4 (run 1), EXPLORATORY: 2^3P label strengths, quadrature (rule LP) against the operator forms
+(N2's P-042 with H3's values). Section 2 rule: agree if |difference| <= u(ours) + u(operators).
+
+   strength               quadrature (u)                   operators (u)                 difference    allowed     verdict
+   K term, cross         -5.7913436378 (3.0e-05)   -5.7913408445 (4.3e-07)   -2.79e-06   3.05e-05   agree
+   K term, direct        +0.0433483526 (6.5e-07)   +0.0433481593 (9.9e-09)   +1.93e-07   6.61e-07   agree
+   one-electron current, cross: -0.0237327267 (1.1e-05); nothing to compare with (no sum check, NOTES.md 37f)
+
+the coefficient of the logarithm (c_i D_i; c_2 = 4/(3 pi), c_3 = 2/(3 pi)) for 2^3P, NOTES.md 38e's table with
+this run's quadrature values (the E_L3 line is still the operators' Z part; not included: as in 38e):
+      piece                                        the atom        RV5's model (Z Q3 only)
+      K term of P_L2, cross (quadrature)           -2.457923       -2.461464   (10/11)
+      E_L3, cross, Z part (operators)              -0.245705       -0.246146   (1/11)
+      one-electron current of P_L2, cross          -0.010072       +0.000000
+      sum                                          -2.713700       -2.707611   (the atom / the model - 1 = +0.22 %)
