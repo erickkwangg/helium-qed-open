@@ -1,8 +1,16 @@
 preregistered: True
-as stored: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True}
-tag `paused` added to W3c's heading: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': False, 'W3c first eligible': False}
-W3c's prerequisites W3, W3c2, W3c4: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True}
+as stored: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True, 'other tasks eligible': 2, "first other task in W3's family": True}
+  with tasks tagged `fable` skipped: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True, 'other tasks eligible': 1, "first other task in W3's family": False}
+tag `paused` added to W3c's heading: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': False, 'W3c first eligible': False, 'other tasks eligible': 2, "first other task in W3's family": True}
+  with tasks tagged `fable` skipped: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': False, 'W3c first eligible': False, 'other tasks eligible': 1, "first other task in W3's family": False}
+W3c's prerequisites W3, W3c2, W3c4: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True, 'other tasks eligible': 2, "first other task in W3's family": True}
+  with tasks tagged `fable` skipped: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True, 'other tasks eligible': 1, "first other task in W3's family": False}
+W3c's status blocked: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': False, 'W3c first eligible': False, 'other tasks eligible': 2, "first other task in W3's family": True}
+  with tasks tagged `fable` skipped: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': False, 'W3c first eligible': False, 'other tasks eligible': 1, "first other task in W3's family": False}
 TASK_ID on 'W3, W3c2, W3c4': ['W3']
 TASK_HEADING matches '### W3c2 — x': False
 the tag `paused` stops W3c: True
 prerequisites W3c2 and W3c4 stop W3c: False
+the status blocked stops W3c: True
+with W3c set aside (Fable available): other tasks eligible 2, the chain's next task in W3's family (W3, W3b): True
+with W3c set aside (tasks tagged `fable` skipped): other tasks eligible 1, the chain's next task in W3's family (W3, W3b): False

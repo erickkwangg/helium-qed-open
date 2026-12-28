@@ -5528,6 +5528,66 @@ chain after the Spark have been tried on samples (sections 151 and 153 to 156). 
 save the Spark's time; this run ran the fast tests and checked how the task picker would treat the owner's pending
 decision on pausing W3c (section 157).
 
+### Run 139 (2026-12-28, start 11:13 UTC): the slip of runs 5 to 138 and run 126's `tail`; nothing of the lead's seen
+
+Run 139 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -5 && git status | head -5`, the slip of runs 5 to 138 (an unfiltered
+   `git log`). It printed 5 subjects, all W3c's own: run 138's log line and commit, and run 137's log line, its commit
+   after its first push and its first commit (the session's start-up context listed the same five); the tree clean.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `README.md` and `DEVIATIONS.md`
+   (line counts only), then `tail -c 12000 JOURNAL.md`, run 126's slip (a `tail` of the journal). It showed the end of
+   W3c run 135's entry after its first push, run 136's entry, run 137's two entries and run 138's entry, all W3c's own.
+
+Then `ls helium/checks/w3c/ | head -100 && print_entry.py W3c | head -c 30000`: the harness saved its output (31.7 KB)
+to a file and showed its first 2 KB; the saved file read in full (100 file names of this folder, then the status field's
+parts of runs 138 back to 126, cut there with a BrokenPipeError). Then `print_entry.py W3c` into a file: its byte count
+(435 541), each line's first 200 characters, lines 3 to 7's byte counts; the blind rule, Do and Done when lines in full;
+a `sed` of its lines 3 to 5, whose output the harness saved (146.4 KB, not read) and showed in its first 2 KB (the
+prerequisites line and the start of the Notes line). From there on the rule was kept. Also seen, all allowed: W3c2's,
+W3c3's and W3c4's entries by `print_entry.py` (each line's first 300 characters; their Notes, Do and Done when lines in
+full); `w3c4_left.py` (19 jobs left); README.md's two lines holding "OSF" or "DOI"; `nproc` (4), `free -g`, `lscpu`'s
+model line (AMD EPYC 7763); `gh run list` of `tests.yml` (up to 12 runs: status, conclusion, head commit, times and run
+ID, no titles) and `gh run view` of 3 runs' jobs (names, status and times); `.github/workflows/tests.yml` lines 1 to 80,
+`.github/workflows/helium-agent.yml` by a `grep` for its schedule and timeouts and its lines 200 to 215;
+PREREGISTRATION.md's headings and sections 2 to 4 and 6; `compare_he.py` and `tests/test_w3c_compare_he.py` in full,
+`helium/targets/`'s listing and `compare_transcriptions.py` lines 1 to 94; an inline script that printed, for the 14
+target rows `compare_he` reads, only the field names, whether each transcription holds an uncertainty and the value's
+type (no value, uncertainty or printed string); this file's byte count, its last 30 and first 5 `## ` headings, lines 1
+to 12 (cut at 600 characters), section 157, section 142, lines 5 478 to 5 492 and 5 490 to 5 531 (section 0's record of
+run 138), `### Run 13[5-8]` headings, a `grep` of the `## ` headings for "rule", "value", "result" or "pushed" (cut at
+260 characters), a `grep` of section 140 for its table (cut at 260 characters), its lines 17 816 to 17 824 and 17 862 to
+17 876, and a `grep` for the Spark's hours from section 140 on (2 lines); `ls tools/ .github/workflows/`, a `grep -i
+spark` of README.md, POLICIES.md, PREREGISTRATION.md and DEVIATIONS.md (one line, the Spark's cores and memory); tools:
+`tools/agent_preflight.py` (a `grep` for its patterns, `def` lines and Spark handling, its lines 1 to 34, 55 to 105, 121
+to 139 and 184 to 222) and `tools/test_shards.py` lines 1 to 40; `runs/log.jsonl`: its row count and the last row's
+keys, then for the 137 rows whose `milestone` is W3c only, counts and costs by day, and the last 10 outcomes and costs
+(no `notes` field printed, no W3 row read); `pause_check.py`, its tests and its printout (W3c's own). One more print,
+W3c's own numbers and not the lead's: `grep` for timing words in `he_el1p_rule_C4_verPe_output.txt` (run 124's job)
+printed its two Φ lines, with c_Pe and a_Pe of set C4's ³Pᵉ records, and its lines 1, 2 and 4 (cut at 260 characters)
+the build line and the two "first omega" lines with Φ(6)'s and Φ(7)'s own first-order values (⟨H_B⟩, its Breit part,
+⟨H4⟩ less Breit, ⟨p⁴⟩ and ⟨δ(r₁)⟩); no row of a rule was read. This run's check (section 158) reads `helium/TASKS.md`
+and `README.md` whole into memory, as `print_entry.py` does, and an inline check before it did the same; both printed
+only booleans, counts and W3c's family's IDs. `tools/agent_preflight.py` itself was not run. The fast tests ran from a
+copy made by `git archive HEAD` (e7c0bf6) before any change of this run, with the `tests/test_w3_*` files deleted there
+by name, unprinted (34 before, 0 after); only file counts, counts of results and of "F", and pytest's summary lines were
+printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond
+its line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows'
+values in `helium/targets/`. Near the end: `git diff` of this run's two code files, `git diff --stat`, the edited test
+file's pytest summary, this file's section 1 heading line, its lines 5 524 to 5 531 and 19 157 to 19 163 and its last
+300 bytes, `gh run view` of the full CI run on e7c0bf6 (status and its jobs' names, conclusions and times), and the last
+5 lines of the last commit with the path filter `-- helium/checks/w3c` (run 138's, for its trailer), and the journal's
+last 5 200 bytes (the end of run 138's entry and this run's); after the commit, `git log --oneline` with that path
+filter.
+
+**Decision for run 139.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 138: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left fits the sandbox (sections 126 and 150; on this run's 4 logical CPUs, two cores, the smallest
+P_ver job left, X4's ³Pᵉ, would take about 27 minutes of build alone at run 124's measured rate, and runs 131 and 132
+found this CPU model 1.4 to 1.7 times slower than an EPYC 9V45). So this run ran the fast tests, extended run 138's
+picker check with the status `blocked` and with what the chain would take instead of W3c, and estimated the Spark's
+compute left (section 158). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19101,3 +19161,59 @@ W3c.
   changes it.
 - Cost: the check under a second; the fast tests in three shards of 9.6, 9.5 and 9.9 minutes side by side, from a
   blind copy, before any change (1 893 passed, 6 skipped).
+
+## 158. Run 139: the status `blocked`, what the chain would take instead of W3c, and the Spark's compute left (`pause_check.py` extended; blind; no job, no row of a rule read, no QED number)
+
+Written blind (section 0, run 139). No code file of a rule or of a Spark job changed, and W3c's status was not changed.
+
+- **Still no side check for the Spark.** W3c2, W3c3 and W3c4 are still `todo`, and section 157's survey stands. One
+  more item was looked at: `compare_he.reference` falls back to half a unit in the last digit when a target row holds
+  no uncertainty. An inline script that printed only field names and booleans found that all 14 target rows the
+  comparison reads hold a transcribed uncertainty in both files (S3's and S4's), so the fallback never applies to
+  them. Nothing changed.
+- **The status `blocked`.** CLAUDE.md's journal statuses include "blocked (why)", and `tools/agent_preflight.py` takes
+  only `todo` and `in progress` (its `normalize_status` reads "blocked (…)" as `blocked`). `pause_check.py` has a
+  fourth variant, W3c's status line replaced by "- Status: blocked (until W3c2 and W3c4 are done on the DGX Spark)":
+  it stops W3c, as the tag `paused` does. The variant refuses unless W3c's status line, searched only inside W3c's
+  entry, starts with "- Status: in progress".
+- **What the chain would take instead.** For each variant the script now also prints how many other tasks are
+  eligible and whether the first of them belongs to W3's own family (W3 or W3b), with Fable available and with tasks
+  tagged `fable` skipped (as while `$FABLE_UNAVAILABLE_UNTIL` is in the future). As stored, and with W3c set aside by
+  `paused` or `blocked`: 2 other tasks eligible, the first of W3's family, with Fable available; 1 other, not of W3's
+  family, with `fable` skipped (printout `pause_check_output.txt`; only booleans, counts and W3c's family's IDs). So
+  while W3c is eligible, its runs, which the chain starts back to back, keep a task of W3's own family waiting.
+- **What W3c's runs cost.** From the W3c rows of `runs/log.jsonl` only (counts and costs; no `notes` printed): 22 to
+  27 runs a day from 2026-12-23 to 2026-12-27, $190 to $240 a day; the last 10 runs $3.50 to $7.74 each. While W3c
+  waits for the Spark its runs go on at that rate, and run 138 and this run could do little more than the fast
+  tests and a check of the picker.
+- **Decision: W3c's status unchanged.** Setting W3c aside would save that money and let W3's family run. But that
+  family's commits would then be the newest, and a resumed blind W3c run sees the last five commit subjects in its
+  start-up context before it can choose what to read (runs 110 to 138 asked the owner to keep W3b's commits out of
+  the last five when W3c resumes). Money and the lead's progress against W3c's blindness at resumption is a judgment
+  call, the owner's (CLAUDE.md), as run 138 left it. If the owner sets W3c aside, either edit works: the tag `paused`
+  on W3c's heading, or the status `blocked (…)`; undo it when W3c2 and W3c4 are done, ideally right after the
+  Spark's commits, so that they are the last five a resumed W3c run sees.
+- **The Spark's compute left** (estimates, in worker-hours at the sandbox's per-core speed; the Spark's per-core speed
+  is not known), by an inline script from figures recorded here:
+  - W3c4's 16 P_ver jobs: builds 53 to 101 (section 140's table at 15.1 to 26.1 ms per element and worker; C4's ³Pᵉ,
+    made in run 124, taken out; up to 1.33 times on M5's and X5S's upper ends for ω 5), with their rows 58 to 136
+    (rows were about a tenth of the build in run 124's job at 546 functions; taken as up to a third more for the
+    larger channels, if the node solves grow as N³: a guess);
+  - its 3 P_pwf jobs about 9 to 10 (Q4's and QL4's about 2 each, by run 133's 34 minutes of rows a panel on one
+    worker; M5's about 5, with four panels and two Φ);
+  - W3c2 about 12 to 28 (r2_w7's 5 panels at 43 to 72 minutes on one worker, by run 110's job; half_w6's 6 panels at
+    2 to 3 times that, by its ³Dᵉ channel's 3 406 functions against r2_w7's 2 426);
+  - W3c3 (optional) about 32 (its Do line).
+  So W3c4 and W3c2 need about 80 to 175 worker-hours: about 4 hours on 20 busy cores to 11 hours on 16, if memory
+  lets them all work; W3c3 adds about 2 hours. Roughly one long night of the Spark.
+- Tests: `tests/test_w3c_pause_check.py`, now 8 tests on made-up task lists, under a second: the variant test covers
+  the fourth variant; two more refusals (W3c's status already `blocked`; no status line in W3c's entry, where the
+  search must not reach the next entry's); and a new test on a made-up list with a made-up lead sub-task tagged
+  `fable`.
+- Predictions, written at 11:22 UTC before the extended script's first run, but after an inline check of the same
+  facts (W3c's status set to blocked in memory; booleans and counts only), so they test only that the script
+  reproduces it: (1) the status `blocked` stops W3c: right. (2) 2 other tasks eligible with Fable available and 1
+  with `fable` skipped, as stored and with W3c set aside: right. (3) the next task of W3's family with Fable
+  available, not with `fable` skipped: right. (4) run 138's lines unchanged: right. 4 of 4.
+- Cost: the script under a second; the fast tests in three shards of 13.1, 14.7 and 13.3 minutes side by side, from
+  a blind copy, before any change (1 898 passed, 6 skipped).

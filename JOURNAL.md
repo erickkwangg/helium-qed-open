@@ -7185,3 +7185,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 137:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 12:16 UTC — W3c Blind check of W3 (run 139)
+- Did: Run 139 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest finished run was cancelled, not failed (a newer push replaced it while it waited). The full run on the latest commit (e7c0bf6, the first to hold the new tests of runs 137 and 138) had passed three of its four parts, in 30 to 56 minutes; the fourth was still running after 63 minutes when I finished. So there was nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips). They showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run, and no job left fits this sandbox. I found no new side check for them.
+  - So I extended run 138's check of the task picker, `helium/checks/w3c/pause_check.py` (NOTES.md section 158). It works on copies of the task list held in memory and prints only yes/no answers and counts.
+- Found:
+  - **Setting W3c's status to `blocked` would stop W3c's runs**, just as the tag `paused` would.
+  - **W3c's waiting runs hold up other work.** If W3c were set aside, the next task the chain takes would be one of W3's own (the lead's) when Fable is available, and another task otherwise.
+  - **They also cost money.** W3c's runs have cost about $190 to $240 a day (22 to 27 runs a day since 23 December, by `runs/log.jsonl`). While W3c waits, each run still costs about $4 to $8, and run 138 and this run could do little more than re-run the tests.
+  - **I did not change W3c's status.** Pausing trades money and the lead's progress against W3c's blindness: when W3c resumes, its first screen shows the last five commit titles, which could then be the lead's. That is the owner's call.
+  - **The Spark's work left, roughly:** about 80 to 175 core-hours for W3c4 and W3c2, so about 4 to 11 hours on its 20 cores if memory allows. W3c3 (optional) adds about 2 hours. One long night. These are estimates from the sandbox's speed; the Spark's own speed is not known.
+  - My predictions: 4 of 4 right, but I wrote them after a quick inline check of the same facts, so they only show the script agrees with it.
+  - Tests: 8 in the changed test file, all pass, under a second. The fast set passed (1 898 passed, 6 skipped, in three shards of 13 to 15 minutes), from a copy made before any change and without the lead's tests.
+  - **CI's four parts are uneven** (30 minutes to over an hour): `tests/test_times.json`, which CI uses to split the tests, lists only about one test file in five, and counts each missing one as 10 seconds. Outside W3c's task; for the owner.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs).
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? Until then its runs can do almost nothing. To pause, either add `paused` to W3c's heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. Undo it right after the Spark's commits, so that those are the last five commits a resumed W3c run sees, not W3b's.
+  - **Owner, a request repeated from runs 86 and 98 to 138:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - If the last part of CI's full run on e7c0bf6 fails or times out (its limit is 90 minutes), the next run fixes that first.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
