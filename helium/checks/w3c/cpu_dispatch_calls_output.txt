@@ -1,0 +1,7 @@
+Mode calls (W3c run 142): `he_el1p_rule.py value` (step 2) under A on the sample records in /tmp/w3c_cpu_dispatch_pfat4e1b/el1, its modules loaded first (17), then each code object recorded the first time it runs (numpy's own, and code whose names include np or numpy); names and counts only.
+  ran (279.6 s; numpy targets X86_V3, X86_V4, AVX512_ICL; OpenBLAS SkylakeX); 0 functions of numpy's package ran, in 0 of its files; 4 other functions that refer to numpy ran
+    refers to numpy: cpu_dispatch.py openblas_kernel
+    refers to numpy: cpu_dispatch.py probe
+    refers to numpy: matrixbase.py classof
+    refers to numpy: sympify.py sympify
+  280 s in all

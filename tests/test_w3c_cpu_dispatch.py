@@ -2,8 +2,9 @@
 
 The script's pieces, without the chain: the printout comparison on made-up text (he_elp.lines_in's test, both ways),
 the two settings' environments (B's variables set, A's removed even if the caller had set them), the probe in a fresh
-process under each setting, and a step that fails in its new process reported with its error. The chain itself (about
-20 minutes) is the script's run, whose printout is cpu_dispatch_output.txt. A few seconds.
+process under each setting, a step that fails in its new process reported with its error, and mode `calls`'s watcher
+(sys.monitoring) on a small example with a forked child. The chain itself (about 20 minutes) is the script's run, whose
+printouts are cpu_dispatch_output.txt and cpu_dispatch_calls_output.txt. A few seconds.
 """
 import os
 import sys
@@ -70,3 +71,34 @@ def test_a_failing_step_is_reported_with_its_error():
 def test_compare_on_empty_printouts(text):
     c = cdp.compare(text, text)
     assert c["identical"] and c["lines A"] == 0 == c["B's not in A"]
+
+
+def test_watch_records_numpy_code_and_code_that_refers_to_it_also_in_a_forked_child(tmp_path):
+    """Mode `calls`'s watcher, in a new process (sys.monitoring's tool IDs are per process): a function that refers to
+    numpy and numpy's own Python functions are recorded once each, a function that does not refer to numpy is not, and
+    a child forked after watch() records into its own file."""
+    import subprocess
+    if not hasattr(sys, "monitoring"):
+        pytest.skip("sys.monitoring needs CPython 3.12 or later")
+    log = str(tmp_path / "seen")
+    code = (f"import os, sys; sys.path.insert(0, {HERE!r})\n"
+            "import numpy as np\nimport cpu_dispatch as c\n"
+            f"c.watch({log!r})\n"
+            "def uses(x):\n    return np.exp(x) + np.linalg.norm([x, x])\n"
+            "def plain(x):\n    return x + 1\n"
+            "uses(1.0); uses(2.0); plain(3)\n"
+            "pid = os.fork()\n"
+            "if pid == 0:\n"
+            "    def child():\n        return np.sum([1, 2])\n"
+            "    child(); os._exit(0)\n"
+            "os.waitpid(pid, 0)\n")
+    subprocess.run([sys.executable, "-c", code], check=True, cwd=str(tmp_path))
+    got = cdp.seen(log)
+    names = {q for _, _, q in got}
+    assert ("refers", "<string>", "uses") in got and ("refers", "<string>", "child") in got
+    assert "plain" not in names
+    assert ("numpy", "_linalg.py", "norm") in got and ("numpy", "fromnumeric.py", "sum") in got
+    assert len(list(tmp_path.glob("seen.*"))) == 2
+    with open(next(iter(tmp_path.glob("seen.*"))), encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    assert len(lines) == len(set(lines))          # each code object once per process

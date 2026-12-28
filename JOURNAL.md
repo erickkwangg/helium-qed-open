@@ -7270,3 +7270,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 141:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 13:40 UTC — W3c Blind check of W3 (run 142, after the first push)
+- Did: Still run 142, still blind. Time was left, so I closed the gap my first entry left: is numpy (the library whose speed-ups differ between machines) actually used for any arithmetic in the E_L1 step, or only loaded? A new mode of the same script records which code runs during that step, by name only (NOTES.md section 161, last bullet).
+- Found:
+  - **numpy does no arithmetic in that step.** None of numpy's own functions ran; the only code that mentions numpy and ran was two type checks inside sympy. No other route into numpy is used on these paths. So differences between machines in numpy's or OpenBLAS's code cannot change any printed line of the three parts, whatever the real data. They compute with exact or high-precision libraries instead.
+  - My predictions: 1 of 2 right.
+  - Tests: 1 more (7 in the file), all pass, under a second.
+  - No new claim.
+- Next: as in this run's first entry.
+- Status: in progress

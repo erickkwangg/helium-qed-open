@@ -31,6 +31,12 @@ Printed: booleans, counts of lines, seconds, memory, numpy's target names and Op
 value, I1, I3, E_L, a guard's value or a line of a printout: the printouts stay in a temporary folder.
 
 Run:  OMP_NUM_THREADS=1 python helium/checks/w3c/cpu_dispatch.py [WORKERS]
+
+Mode `calls FOLDER` (added after the first push): step 2 once more, under A, on the sample records already in FOLDER
+(the first run's temporary `el1` folder), with every module it imports loaded first and then each code object recorded
+the first time it runs (sys.monitoring, CPython 3.12 or later; also in forked children): those in numpy's package and
+those whose names include `np` or `numpy` (code that refers to numpy). Printed: counts and the files' and functions'
+names, never a value.
 """
 import json
 import os
@@ -85,11 +91,58 @@ def el2_check():
             "gB": bool(p["guards"])}
 
 
+EL1_MODULES = ("he_el1p_rule", "he_el1p", "he_el1p_sum", "he_el1p_const", "he_el1p_formula", "he_el1p_pver",
+               "he_2p_l1_k0", "he_2p_b2", "he_2p_t2", "he_2p_d1_gap", "he_2p_dpsi", "he_d1_gap", "he_2p_ver_lnk",
+               "hyd_2p_pl1_tail", "hyd_el1", "he_el1p_pwf_rows", "he_el1p_rows")
+TOOL = 4                                   # a sys.monitoring tool ID that CPython does not reserve (0, 1, 2 and 5 are)
+
+
+def watch(log):
+    """From now on, record each code object the first time it runs (sys.monitoring's PY_START, then DISABLE for that
+    code), in this process and in children forked later, into log + '.<pid>': those in numpy's package, and those
+    whose names include `np` or `numpy`. Module bodies are skipped (imports). numpy is not imported here."""
+    import importlib.util
+    spec = importlib.util.find_spec("numpy")
+    npdir = os.path.dirname(spec.origin) if spec and spec.origin else None
+    mon = sys.monitoring
+
+    def on_start(code, offset):
+        f = code.co_filename
+        if code.co_name != "<module>" and ((npdir and f.startswith(npdir)) or "np" in code.co_names
+                                           or "numpy" in code.co_names):
+            with open(f"{log}.{os.getpid()}", "a", encoding="utf-8") as fh:
+                fh.write(f"{'numpy' if npdir and f.startswith(npdir) else 'refers'}\t{os.path.basename(f)}\t"
+                         f"{code.co_qualname}\n")
+        return mon.DISABLE
+    mon.use_tool_id(TOOL, "w3c cpu_dispatch")
+    mon.register_callback(TOOL, mon.events.PY_START, on_start)
+    mon.set_events(TOOL, mon.events.PY_START)
+
+
+def seen(log):
+    """watch's records from every process: {(kind, file, function)}."""
+    import glob
+    out = set()
+    for path in glob.glob(log + ".*"):
+        for line in open(path, encoding="utf-8"):
+            out.add(tuple(line.rstrip("\n").split("\t")))
+    return out
+
+
 def step(name, args):
     """One step in this (new) process; its result with the probe."""
     import chain_dryrun as C
     if name == "probe":
         return {"probe": probe(load=True)}
+    if name == "el1watch":
+        import importlib
+        folder, out, log = args
+        for m in EL1_MODULES:
+            importlib.import_module(m)
+        watch(log)
+        r = C.step_el1(folder, out)
+        r["probe"] = probe()
+        return r
     r = el2_check() if name == "el2" else C.STEPS[name](*args)
     r["probe"] = probe()
     return r
@@ -206,8 +259,36 @@ def main(argv):
     return held
 
 
+def calls(folder):
+    """Mode `calls FOLDER`: step 2 under A with watch on; prints counts and names only."""
+    t0 = time.time()
+    tmp = tempfile.mkdtemp(prefix="w3c_cpu_dispatch_calls_")
+    log = os.path.join(tmp, "seen")
+    print(f"Mode calls (W3c run 142): `he_el1p_rule.py value` (step 2) under A on the sample records in {folder}, its "
+          f"modules loaded first ({len(EL1_MODULES)}), then each code object recorded the first time it runs (numpy's "
+          f"own, and code whose names include np or numpy); names and counts only.", flush=True)
+    r = finish(start("el1watch", [folder, tmp, log], "A"))
+    if "error" in r:
+        print(f"  FAILED: {r['error']}")
+        return False
+    got = seen(log)
+    npk = sorted({(f, q) for k, f, q in got if k == "numpy"})
+    ref = sorted({(f, q) for k, f, q in got if k == "refers"})
+    print(f"  ran ({r['seconds']} s; {describe(r['probe'])}); {len(npk)} functions of numpy's package ran, in "
+          f"{len({f for f, _ in npk})} of its files; {len(ref)} other functions that refer to numpy ran")
+    for f, q in ref:
+        print(f"    refers to numpy: {f} {q}")
+    for f in sorted({f for f, _ in npk}):
+        qs = sorted(q for g, q in npk if g == f)
+        print(f"    numpy's {f}: {len(qs)} ({', '.join(qs[:6])}{', ...' if len(qs) > 6 else ''})")
+    print(f"  {round(time.time() - t0)} s in all")
+    return True
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "_step":
         print(json.dumps(step(sys.argv[2], sys.argv[3:])))
+    elif len(sys.argv) > 2 and sys.argv[1] == "calls":
+        sys.exit(0 if calls(sys.argv[2]) else 1)
     else:
         sys.exit(0 if main(sys.argv[1:]) else 1)

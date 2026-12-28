@@ -19531,3 +19531,21 @@ logical CPUs on 2 cores of an AMD EPYC 9V74, 15 GB) unless called an estimate.
 - Cost: the script 15.4 minutes (sample records 6.1; steps 2 and 4 about 4.7 each, two processes side by side); the
   fast tests in three shards of 7.5, 8.9 and 7.1 minutes side by side, from a blind copy, before any change (1 901
   passed, 6 skipped).
+- **After the first push: does numpy compute anything in value()?** Section 161's "Not covered" left that open. New mode
+  `python helium/checks/w3c/cpu_dispatch.py calls FOLDER` (printout `cpu_dispatch_calls_output.txt`) ran step 2 once more
+  under A, on this run's sample records (the first run's temporary `el1` folder), with the 17 modules it imports loaded
+  first and then, by `sys.monitoring` (CPython 3.12), each code object recorded the first time it ran, also in forked
+  children: those in numpy's package and those whose names include `np` or `numpy`. 279.6 s; printed names and counts
+  only. **No function of numpy's package ran.** The four functions that refer to numpy and ran are this script's own
+  probe (two, after the step) and two type checks of sympy (`sympify`, `matrixbase.classof`). A ufunc call leaves no
+  Python frame of numpy's, but its caller would refer to numpy, or be made by sympy's `lambdify`: an inline check
+  found that none of the 65 project modules loaded on the three parts' paths names `lambdify` (only `he_2p_d3_own.py`
+  and `hyd_2p_pl3.py` in this folder do, and neither is loaded). So numpy is imported on E_L1's path but does no
+  arithmetic there; the code that reads the rows is in modules that do not import it. With section 161's identical
+  printouts, the first item of its "Not covered" is closed for numpy and OpenBLAS: their CPU paths cannot reach any
+  printed line of the three parts, whatever the records. The parts compute with mpmath (Python backend), python-flint
+  and sympy. Predictions, written at 13:33 UTC before the run: (C1) at least one function of numpy's package, or one
+  that refers to numpy, runs in value() after the imports (about 60 %): right by its letter (sympy's two type checks
+  refer to numpy and ran), wrong in what it meant (that numpy computes something there), so counted wrong. (C2) 4 to 6
+  minutes: right (4.7). 1 of 2. A seventh test in
+  `tests/test_w3c_cpu_dispatch.py` runs the watcher in a new process on a small example with a forked child (0.2 s).
