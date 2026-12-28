@@ -6989,3 +6989,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 130:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 06:44 UTC — W3c Blind check of W3 (run 131, after the first push)
+- Did: Still run 131, still blind. Time was left, so I made the first of three panels (P0) of set C4's P_pwf job here, with the pushed code unchanged and nothing beside it, after writing down what I expected. C4 is the base set the other step sets are measured against.
+- Found:
+  - **The job worked:** 21.7 minutes for both of C4's trial states, at most 6.5 GB in one process. C4's P_pwf now needs panels P1 and P2 and two merges, here or on the Spark; W3c4's Do line says how, and `w3c4_left.py` prints the same.
+  - **A sanity check came out right:** C4's 2³S pole position k₀ sits just below every step set's, as it should, since each of their bases contains C4's.
+  - **Guard (a) corrects one of my earlier readings.** Against C4, raising the degree cap (set SC4) does raise this guard, about ten thousand times; run 129 had read it as not raising it, from comparing two step sets with each other. All these guards are far below any digit the rule uses.
+  - My predictions: 4 of 4 right. (One clause was corrected before the job started; NOTES.md section 148 says which.)
+  - No new claim: no row value was read and no value formed.
+- Next: as in this run's first entry, plus C4's panels P1 and P2 (about 22 and 24 minutes on this runner) and the two merges.
+- Status: in progress

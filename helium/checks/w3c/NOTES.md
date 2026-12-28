@@ -5061,7 +5061,11 @@ tail -3` (W3c run 129's two headings and run 130's) and the journal's line count
 `tools/test_shards.py` lines 1 to 60. W3c's own tests: a `grep` of `tests/test_w3c_*.py` for the record folder's name
 (no hit), of `tests/test_w3c_el1p_rule.py` for `listdir`, `OUT` or `load(` (one hit, line 63, a `tmp_path`), and of
 `tests/test_w3c_*.py` for the folder by `OUT` (one file, of another folder); `tests/test_w3c_w3c4_left.py` run on the
-working tree (12 passed). Of this run's own jobs (section 148): their printouts (one line per channel build and per
+working tree (12 passed). After the first push, of the second job (`pwf C4 2 P0`, section 148's last bullet): the same
+kinds of reads, and by a script in `/tmp` (not kept) guard (a) at P0's node of C4's two records and of SC4's, X4's,
+SP4's and SM4's merged records, with the differences of their k₀ from C4's Φ(7) k₀; a `grep` of this file for "g4"
+(5 hits after section 1, cut at 400) and of section 140 for "g4" or "window" (8 lines, cut at 300); `w3c4_left.py`
+(its first line and C4's P_pwf lines) and its tests again (12 passed). Of this run's own jobs (section 148): their printouts (one line per channel build and per
 record; the second also shows k₀ and the three basis limits, header fields), `/usr/bin/time`'s exit status, elapsed,
 user, system and largest resident set lines, `ps` lines of the jobs, the memory sampler's lines, and from the records,
 by a reader script in `/tmp` (not kept), the key names, the settings, k₀, the channels, N_dpsi, the seconds, the row
@@ -17994,3 +17998,34 @@ estimate.
 - Not covered: the other P_pwf jobs (C4, Q4, QL4 and M5) and every P_ver job but `ver C4 Pe`; a node timed on both CPUs;
   the Spark.
 - Cost: 16.5 minutes on 2 workers; the fast tests after it, in three shards of 7.2, 7.6 and 7.8 minutes.
+- **After the push: set C4's P_pwf panel P0.** `pwf C4 2 P0` alone, with the pushed code unchanged (C4 is the base of
+  the step sets, ³S 842, ³Pᵉ 546 and ³Dᵉ 1 550 functions; its job makes Φ(6) and Φ(7) on one channel build): 21.7
+  minutes (1 299.7 s; user CPU 1 930 s). The build took 160 s; then Φ(6) 61 s, attach 195 s and 12 rows 261 s; then
+  Φ(7) 92 s, attach 250 s and 12 rows 281 s. Plain nodes 29.5 to 35.3 s, the guard (a) nodes 170.3 and 180.3 s. The
+  largest process held 6.47 GB resident (6.53 GB by `/usr/bin/time`), the summed PSS at most 12.26 GB, and at least
+  2.95 GB stayed available. Records `he_el1p_rule_rows/C4_pwf_phi6_P0.json` and `C4_pwf_phi7_P0.json`, printout
+  `he_el1p_rule_C4_pwf_P0_output.txt`. So `pwf C4` needs panels P1 and P2 and the merges at Φ(6) and Φ(7);
+  `w3c4_left.py` prints them, and its tests pass on the folder.
+  - k₀ (Φ(7)) = 0.042 065 188 835 210 643 290, inside g4's window (0.0420, 0.0421). Every step set's k₀ lies above it,
+    by 2.0 (SM4), 3.0 (SC4), 3.6 (SP4) and 6.4 (X4) × 10⁻¹². That is the sign to expect if k₀ is Φ's energy less the
+    ³S channel's 2³S level and each step set's ³S basis holds C4's, since a larger basis lowers that level. Φ(6)'s k₀
+    lies 5.8 × 10⁻⁹ above Φ(7)'s. Against SC4's, SP4's and SM4's merged records 11 header fields are equal and 4
+    differ (`channels`, `k0`, `residue`, `limit`); against X4's, `extra` too. C4's Φ(6) and Φ(7) records share the 6
+    channel fields and differ in the 9 of Φ.
+  - **Guard (a) at P0's node (k ≈ 0.21): 1.4 × 10⁻⁶³ (B and A) and 1.15 × 10⁻⁶³ (Q), the same on Φ(6) and Φ(7) to
+    1 %.** So guard (a) follows the ³S basis, not Φ. Against C4's, in B: X4's is 1.5 × 10³ times lower, SC4's 1.2 ×
+    10⁴ times higher, SP4's 1.9 × 10¹⁸ and SM4's 3.6 × 10²⁵ times higher. Section 146's reading, that SC4's higher cap
+    does not raise guard (a) any more than X4's extra power does, was wrong in part: it compared the two step sets
+    with each other, before C4's rows existed. Against C4, the higher cap raises it about 10⁴ times, small next to SP4's
+    and SM4's rises. All far below any digit the rule uses; P0 has no guard (e) node.
+  - **For W3c4.** Run only `OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf C4 WORKERS P1,P2`, then
+    `python helium/checks/w3c/he_el1p_rule.py merge C4 pwf 6` and `... merge C4 pwf 7`. If `merge` stops on a header
+    field, run `pwf C4 WORKERS P0` there too and merge again. A later blind W3c run may instead make P1 here (about 22
+    minutes alone on this CPU) and P2 in another job (about 24), estimates from this job.
+  - **Predictions**, written at 06:14:10 UTC before the job started at 06:19:38 (one clause of (3) corrected at
+    06:14:24, also before the start; it had said the two Φ's k₀ are equal): (1) 17 to 27 minutes in all: right (21.7;
+    every part inside my ranges). (2) the largest process 6.2 to 7.2 GB, summed PSS under 13.5 GB, at least 1.5 GB
+    available: right (6.47, 12.26 and 2.95 GB). (3) two records of 12 rows; against SC4's, 11 header fields equal and
+    4 different; k₀ inside g4's window and within 10⁻¹⁰ of SC4's; Φ(6)'s and Φ(7)'s k₀ different: right (3.0 × 10⁻¹²
+    from SC4's). (4) guard (a) at P0's node of Φ(7) between 10⁻⁷² and 10⁻⁵⁶ in B and between 10⁻⁷⁰ and 10⁻⁵⁵ in Q:
+    right (1.4 × 10⁻⁶³ and 1.15 × 10⁻⁶³).
