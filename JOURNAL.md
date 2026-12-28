@@ -6945,3 +6945,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no row value was read and no value formed.
 - Next: as in this run's first entry, plus X4's panel P2 (about 23 to 25 minutes on this runner) and its merge.
 - Status: in progress
+
+## 2026-12-28 05:47 UTC — W3c Blind check of W3 (run 130)
+- Did: Run 130 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (26aee37), so there was nothing to fix.
+  - **Not blind this run.** My third command, a `grep` of the task list meant to find W3c's entry, showed the start of the lead's (W3's) status line. This is the slip of runs 12, 40, 43, 46, 55, 66, 79, 86, 98, 102 and 122, now the twelfth time. `helium/checks/w3c/NOTES.md` section 0 says what it held, by kind, without its numbers.
+  - So, as those runs decided, this run made no helium number: no job, no record opened, no value, no comparison. In particular it did not make set X4's last P_pwf panel (P2), the next small job here. A blind run should make it.
+  - **What I did instead:** a helper that reads only file names, `helium/checks/w3c/w3c4_left.py` (NOTES.md section 147). It lists the 25 jobs of task W3c4 (the DGX Spark's), says which are done, and prints the commands still needed, with their printout files and merges. It also flags missing printouts and odd files, and `--check` fails unless all jobs are done.
+- Found:
+  - On the committed files: 25 jobs, 4 done, 21 left, and for X4's P_pwf only panel P2 and the merge. That matches W3c4's hand-written list exactly.
+  - Tests: 12 new ones, under a second. Their fake folders hold files that are not even JSON, which shows the helper never opens a record. The fast set passed (1 855 passed, 6 skipped), in three shards of 6 to 7 minutes, from a copy made before any change and without the lead's tests.
+  - This runner: an AMD EPYC 9V45, 4 logical CPUs on 2 cores, 15 GB.
+  - No new claim.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **A blind W3c run:** X4's panel P2 here (about 23 to 25 minutes) and the merge, as `w3c4_left.py` prints. Run the fast tests before or after it, not beside it.
+  - **The DGX Spark:** W3c4 (pre-check first; `w3c4_left.py` gives the list), then W3c2. W3c3 is optional.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - Later W3c runs: do not read this run's transcript (it started 2026-12-28 at about 05:35 UTC).
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with small jobs and side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 129:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`". This run shows why the lesson in the notes is not enough: the slip comes before the notes are read.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
