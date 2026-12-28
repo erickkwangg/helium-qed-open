@@ -5886,6 +5886,56 @@ and after the second commit `git log` with the path filter and the push's output
 pre-checks and samples of its jobs under qemu's emulation of aarch64 with the pinned aarch64 wheels, and compared
 every stored field with x86-64's (section 163). W3c's status was not changed.
 
+### Run 145 (2026-12-28, start 15:11 UTC): the slip of runs 5 to 144; nothing of the lead's seen
+
+Run 145 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (395bc2c back to 888f0fc), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 144 (an unfiltered `git log`). It printed 20
+   subjects, all W3c's own: the commits and log lines of runs 137 to 144 (395bc2c back to 2005e9f); and the names in the
+   repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only) and the journal's last 10 `## `
+   headings (all W3c's own, runs 137 to 144), then the entries of run 137 (after the first push) to run 144 (after the
+   first push) by line range (`sed -n 7160,7334p`; all W3c's own).
+
+Then `ls` of this folder (cut at 100 names), `print_entry.py W3c` into `head -c 200000 | wc -c` (a count; it ended in a
+BrokenPipeError), and the entry into a file: its line and byte counts, `print_entry.py`'s source, each line's length,
+the entry's first 6 000 bytes (the heading and the status field's start: runs 144, 143 and 142's parts and the start of
+run 141's), the prerequisites line, the Notes field's first 5 000 characters (runs 1 to 4's notes on their breaches,
+which name what was seen by kind with no number, then runs 5 and 6's), and the blind rule, Do and Done when in full.
+From there on the rule was kept. Also seen, all allowed: the task list's headings (`grep -n '^### '`, cut at 150, and
+`grep -n '^## '`), as the blind rule allows; W3c2's, W3c3's and W3c4's entries by `print_entry.py`, each line cut at
+1 500 characters, and W3c4's Do line in full. This file: its line and byte counts, its last 40 and first 5 `## `
+headings, its first 40 lines (cut at 2 500: the title and the start of run 1's record), the line numbers of runs 140 to
+144's records, run 144's record and decision (cut at 3 000), a `grep -n -i` for "xeon", "8573" and "intel" (three lines,
+cut at 220), sections 159, 155, 3, 142 and 127 (cut at 1 500 to 4 000 characters a line, the last three at 120, 60 and
+80 lines), the line numbers of runs 143 and 144's decisions and of section 1, lines 5 880 to 5 889 (cut at 200) and the
+last 12 lines (cut at 220). W3c's own code and tests: `tests/test_w3c_start_method.py` and
+`tests/test_w3c_arch_check.py` in full; a `grep` of `arch_check.py` for docker, qemu, subprocess, `run` and `machine`; a
+`grep -l` over `tests/test_w3c_*.py` for the record folders' names (eight files, all W3c's), and of those
+`test_w3c_w3c4_left.py`'s test names and `test_committed_folder`, `test_w3c_el3p_r2_w7_parts.py`'s lines 1 to 66 and 86
+to 105, and the `def test_` and folder lines of `test_w3c_el3p_rule.py` and `test_w3c_2p_pwf_ps.py`; `w3c4_left.py`'s
+lines 1 to 111; a `grep` of `he_el3p_rows.py` for its file names and `merge`; `ls` of `he_el1p_rule_rows/` (23 names).
+Elsewhere: `tools/test_shards.py`'s first 60 lines, the first 80 lines of `.github/workflows/tests.yml`, and CI's run
+list and its last runs' commits, shards and times (`gh`); the runner: `nproc`, `lscpu`'s model, thread, core and socket
+lines, `free -g`. The fast tests ran from a copy made by `git archive HEAD` (395bc2c) before any change of this run,
+with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); of them only counts of progress
+characters, pytest's summary lines, counts of FAILED and ERROR lines (0) and exit codes were printed. Not opened:
+`helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line count (this
+run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows' values in
+`helium/targets/`; `tools/agent_preflight.py` was not run. Near the end: the edit script's printout (counts and
+booleans), `git status --short` and `git diff --stat`, the first 700 characters of W3c's status line by `print_entry.py`
+(this run's part), the journal's last 400 bytes (this run's entry), an `awk` for lines over 120 characters in this run's
+text, CI's run on 65ac703 (`gh`), a fix of this run's own CI wording in the journal and section 164 (its printout:
+booleans, a count and the rewritten bullet), the first 8 lines of the journal's diff (cut at 160: this run's entry), and
+after the commit `git log --oneline` with the path filter `-- helium/checks/w3c` and the push's output.
+
+**Decision for run 145.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 144: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 126, 127, 150 and 159). No side check was found worth a
+run's cost (section 164), so this run re-read W3c's tests that read the Spark's record folders, ran the fast tests and
+checked CI. W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19863,3 +19913,39 @@ estimate.
   jobs' entries, merged into copies of the four records made here, passed `store_merged`'s asserts, as the
   pre-check foretold.
   361 s (28 s on x86-64 in run 137). Not decided before the first push; no prediction.
+
+## 164. Run 145: no side check this run; W3c's tests that read the Spark's record folders re-read (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 145). No code file changed and no job of a rule run. This runner: 4 logical CPUs on 2
+cores of an Intel Xeon Platinum 8573C, 15 GB, a kind not named before in this file.
+
+- **Why no side check.** W3c2, W3c3 and W3c4 are still `todo`. Every command the Spark will run has been tried on
+  samples (sections 151, 153, 154 and 156), under CPython 3.14 and 3.15 (section 162) and on emulated aarch64 with the
+  pinned aarch64 wheels (section 163). The chain after the Spark ran on sample records (section 155), and gA does not
+  depend on the kind of runner (section 161). What section 163 left open, the Spark's own cores and the jobs at full
+  size, cannot be tried here, and the Spark's two pre-checks test the first before any job. No job left is known to fit
+  the sandbox (sections 127, 150 and 159). This runner was not timed: section 159 put `ver X4 Pe` at the guideline's
+  edge even at the fastest rate seen for its build (run 124's), so a timing could change the decision only if this
+  runner built H_B clearly faster than any runner seen, and each W3c run costs about $4 to $8 (section 158).
+- **One reading check.** Section 160 simulated W3c3's commit and checked W3c2's and W3c4's by reading the tests. This
+  run re-read the two W3c test files that hold the most state about those folders:
+  - `tests/test_w3c_w3c4_left.py::test_committed_folder` asks for 25 jobs, the four of runs 124 to 129 done and none to
+    "check by hand". `w3c4_left.state` calls a job done once each Φ of its set has its merged record (or M5's `_P0P1P2X`
+    file), whatever panel files lie beside it, as they do now for the five P_pwf jobs made here. So the Spark's merged
+    records leave the test passing, and panel files left without their merge would show as "merge", not "check by hand".
+  - `tests/test_w3c_el3p_r2_w7_parts.py` reads every `r2_w7_*.json`. The Spark's will be a whole-group file
+    (`r2_w7_odd.json`, panels P0, P1 and P2, or one file per panel if the job is split) and `r2_w7_even_P0P2.json`, by
+    `he_el3p_rows.main`'s names, and each meets the test's name, panel and grid checks. `merge`'s `r2_w7.json` is not
+    read there (no underscore after the set's name) but by `test_w3c_el3p_rule.py`'s check of every merged set. The
+    file's other checks (one E and N for all part files, levels at or below r2_w6's, one pole and A3_N part per group,
+    guards inside the rule's limits) are what the Spark's records must meet anyway: a failure there would be a true
+    signal, as section 160's last point says of the pre-check.
+  - So neither file assumes a job still missing, as section 160 found by reading.
+- **CI.** Its full run on c364e4b (run 142's code) passed all four shards in 31 to 46 minutes, and its run on 65ac703
+  (run 143's code, the first with `tests/test_w3c_start_method.py`) passed too, its shards in 35 to 65 minutes (limit
+  90); the run on 395bc2c (run 144's code) had not started when this was written. The new test files of runs 143 and 144
+  need nothing CI lacks: `tests/test_w3c_start_method.py` runs made-up scripts under `sys.executable` (no other
+  CPython), and the slow test of `tests/test_w3c_arch_check.py` calls `arch_check.run`, which runs only the project's
+  own job code (no docker, no qemu).
+- Cost: the fast tests from a blind copy, before any change, in three shards of 8.4, 9.8 and 9.6 minutes side by side
+  (1 922 passed, 6 skipped); no build and no job.

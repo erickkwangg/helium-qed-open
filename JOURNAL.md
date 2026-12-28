@@ -7332,3 +7332,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim.
 - Next: as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 15:53 UTC — W3c Blind check of W3 (run 145)
+- Did: Run 145 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its full runs on run 142's code (c364e4b) and on run 143's code (65ac703) both passed, in up to 46 and 65 minutes per part (the limit is 90); the run on run 144's code had not started yet.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run, and none fits this sandbox. I looked for a side check worth this run's cost and found none (NOTES.md section 164). Every Spark command, and every step after the Spark, has already been tried on small samples, under newer Pythons and on an emulated ARM computer (runs 134 to 144). What is left untried needs the Spark itself: its own processor (its pre-checks test that before any job) and the jobs at full size.
+  - This runner was a kind not seen before (an Intel Xeon 8573C). I did not time the smallest Spark job on it: run 140 found that job at the edge of the 30-minute limit even at the fastest speed seen, so a timing could hardly change the answer.
+  - One cheap check: run 141 had simulated only W3c3's results arriving. I re-read the two W3c test files that look hardest at the folders where W3c2's and W3c4's results will go.
+- Found:
+  - **Neither test file assumes a Spark job is still missing**, so the Spark's results should not turn CI red through them. A result that fails its own checks would, and that would be a true signal, as run 141 noted.
+  - **Runs 143's and 144's new tests need nothing CI lacks:** no other Python, no docker, no emulator.
+  - Tests: the fast set passed (1 922 passed, 6 skipped, in three parts of 8 to 10 minutes), from a copy made before any change and without the lead's tests. No code changed.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs). Any Python from 3.12 to 3.15 will do.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? Until then its runs can do almost nothing; this one could only re-run the tests and re-read two test files. To pause, either add `paused` to W3c's heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. Undo it right after the Spark's commits, so that those are the last five commits a resumed W3c run sees, not W3b's.
+  - **Owner, a request repeated from runs 86 and 98 to 144:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
