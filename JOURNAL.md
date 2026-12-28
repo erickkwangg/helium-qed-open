@@ -6812,7 +6812,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The three parts use the same trial states.** Their stored energies agree to 7 × 10⁻²¹.
   - The new code reproduces E_L2 of 2³P exactly as stored.
   - **The comparison script reads nothing early.** It refuses to run until the last 2³P value exists. I checked, by counting only, that each of the 14 published rows it needs is in both transcriptions. I saw no published value and no claim of the lead's.
-  - Tests: the fast set passed (1 836 passed, 6 skipped), from a copy without the lead's tests. New: `tests/test_w3c_elp_rule.py` (10 tests) and `tests/test_w3c_compare_he.py` (8 tests), each under 1 s.
+  - Tests: the fast set passed (1 836 passed, 6 skipped), from a copy without the lead's tests. New: `tests/test_w3c_elp_rule.py` (11 tests) and `tests/test_w3c_compare_he.py` (8 tests), each under 1 s. One of them runs the new rule's code for E_L1 and E_L3 on made-up outputs, since their real rows do not exist yet; it works.
   - My slips: the usual order slip. I also first wrote in section 0 that I had not opened `CLAIMS.md`; I later read its header and W3c's own rows, so I corrected that line.
   - No new claim: no value was formed.
   - Nothing in any paper or file asked me to act outside the rules.

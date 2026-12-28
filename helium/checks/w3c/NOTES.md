@@ -17117,7 +17117,7 @@ Written blind (section 0, run 125). When it was pushed, E_L2 of 2³P existed (ru
 neither of the other two parts did: rule HE2P-E1 (section 140) had one of its 25 jobs made (`ver C4 Pe`), and rule
 HE2P-E3 (section 81) had r2_w5, ext_w5 and r2_w6 and one of r2_w7's six panels, no half_w6. Neither has been applied and
 no integral of their rows over k has been formed. The rule in full is the docstring of `he_elp.py`. Tests:
-`tests/test_w3c_elp_rule.py` (10 tests, under 1 s). Everything it will give is an estimate (PREREGISTRATION.md section 2).
+`tests/test_w3c_elp_rule.py` (11 tests, under 1 s). Everything it will give is an estimate (PREREGISTRATION.md section 2).
 A change after its first application is a deviation, to be recorded with its reason.
 
 - **Why now.** No job of W3c2, W3c3 or W3c4 fits the sandbox (section 0, run 125). The sum of the parts is the one
@@ -17160,13 +17160,18 @@ A change after its first application is a deviation, to be recorded with its rea
   - The parsers of the stored 2³S output (−804.351733 with u 0.922, and the parts) and of He⁺'s.
   - `main` on synthetic parts prints the header SYNTHETIC PARTS, NOT HELIUM and fails gA, as it should, since no
     stored output holds synthetic lines.
+  - The glue of `part_el1` and `part_el3`, which cannot run on real rows yet (added after the first push, with no
+    change to `he_elp.py`): `part_el1` on the output of rule HE2P-E1's own synthetic pipeline (`he_el1p_rule.fake`,
+    its synthetic records) takes its 12 u terms, its Φ(6) and Φ(7) pair, its guard flag and its printout as they are;
+    `part_el3` does the same on stubs of `he_el3p`'s functions; the three parts then go through `main`, labelled
+    SYNTHETIC, and the sum is the prefactors times the parts' integrals.
 - **Assumptions, stated:** each part's u covers its own error, as each rule assumes; the parts are on one Φ (gC).
 - **What a skeptic should check:** the readings. If the correlated u_Φ readings come out far below the linear one, the
   rule's u is conservative there and says so; if a reading comes out above it, the linear sum does not cover that
   reading's model of the Φ error, and step 6 must say so.
 - Not covered: E_L1, E_L3 and E_L of 2³P (rows on the DGX Spark, W3c4 and W3c2); the comparison (task step 6, by a
   script written before it is run).
-- Cost: the tests 0.3 s; `part_el2` 0.3 s.
+- Cost: the tests 0.9 s; `part_el2` 0.3 s.
 
 ## 142. Run 125: the step-6 comparison script, written before it is run (`compare_he.py`; blind; no reference value or claim of W3's read)
 

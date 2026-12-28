@@ -133,3 +133,41 @@ def test_rule_text():
     for name in he_elp.STORED.values():
         assert name in doc
     assert "added linearly" in doc and "gC" in doc
+
+
+def test_part_el1_and_part_el3_glue_on_synthetic_outputs(monkeypatch):
+    """The plumbing of part_el1 and part_el3, which cannot run on real rows yet: part_el1 on the output of rule
+    HE2P-E1's own synthetic pipeline (he_el1p_rule.fake, synthetic records, no helium row), part_el3 on stubs of
+    he_el3p's functions. Then all three parts through the rule's arithmetic, labelled synthetic."""
+    import contextlib
+    import io
+    import he_el1p_rule as r1
+    import he_el3p as r3
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        out, _ = r1.fake(show=True)
+    text = buf.getvalue()
+    assert text.startswith("SYNTHETIC")
+    monkeypatch.setattr(r1, "value", lambda: (print(text, end=""), out)[1])
+    p1 = he_elp.part_el1()
+    assert set(p1["u_terms"]) == set(he_elp.TERMS["E_L1"])
+    assert set(p1["phi"]) == {6, 7} and p1["I"] == out["I1"]
+    assert p1["text"] == text and p1["guards"] == bool(out["passed"])
+    u3 = {t: mp.mpf(1) / 1000 for t in he_elp.TERMS["E_L3"]}
+    monkeypatch.setattr(r3, "helium", lambda: (print("rule HE2P-E3 stub"), (mp.mpf(-2500), u3, {"g1": True}))[1])
+    monkeypatch.setattr(r3, "load", lambda s: ({}, [], {"set": s}))
+    monkeypatch.setattr(r3, "constants", lambda om, which="rule": om)
+    monkeypatch.setattr(r3, "estimate", lambda rows, c, poles=(), window=None: {"I3": mp.mpf(-2500) + c})
+    p3 = he_elp.part_el3()
+    assert p3["phi"] == {5: -2495, 6: -2494, 7: -2493} and p3["guards"] and p3["I"] == -2500
+    assert p3["text"].strip() == "rule HE2P-E3 stub"
+    res = he_elp.main(parts={"E_L1": p1, "E_L2": he_elp.part_el2(), "E_L3": p3}, synthetic=True, show=False)
+    assert res["lines"][0].startswith("SYNTHETIC")
+    assert set(res["readings"]["steps"]["E_L1"]) == {7} and set(res["readings"]["steps"]["E_L3"]) == {6, 7}
+    f = he_elp.prefactors()
+    want = f["E_L1"] * out["I1"] + f["E_L2"] * parts_i2() + f["E_L3"] * (-2500)
+    assert abs(res["E_L"] - want) < mp.mpf("1e-20")
+
+
+def parts_i2():
+    return he_elp.part_el2()["I"]
