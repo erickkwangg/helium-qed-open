@@ -5986,6 +5986,50 @@ titles), and after the commit `git log --oneline` with the path filter `-- heliu
 a run's cost. This run re-read `compare_he.py` before its first run and summed the logged spend against the plan's
 budget (section 165). W3c's status was not changed.
 
+Run 147 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (33fb15d back to 395bc2c), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 146 (an unfiltered `git log`). It printed 20
+   subjects, all W3c's own: run 139's log line and the commits and log lines of runs 140 to 146 (33fb15d back to
+   31d90db); and the names in the repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `DEVIATIONS.md`, `README.md` and `PREREGISTRATION.md` (line
+   counts only), and the journal's last 15 `## ` headings (`grep -n '^## ' JOURNAL.md | tail -15`), all W3c's own (run
+   135's second entry to run 146's).
+3. The journal by line range, 7 214 to 7 377: runs 140 to 146's entries, all W3c's own.
+
+Then the names in this folder (`ls`, its first 100), `print_entry.py W3c` (its line count; then in full into a file,
+which the harness kept, showing its first 2 KB: the heading and the start of run 146's part of the status), each of
+that file's lines' length and first 150 characters, the blind rule, Do and Done when in full, and the Notes field's
+first 6 000 bytes (runs 1 to 8's notes) and last 16 000 bytes (runs 114 to 127's). From there on the rule was kept.
+Also seen, all allowed: `PREREGISTRATION.md`, `README.md` and `DEVIATIONS.md` in full (D-001 to D-016; no value of
+W3's); `w3c4_left.py`'s list (its last 40 lines; 19 jobs left); the journal's W3c entry of run 125 by its line range,
+after a `grep` of the journal's headings for W3c's runs 125 and 126; `tools/test_shards.py`'s lines 1 to 60, a `grep`
+of `.github/workflows/tests.yml` for pytest, a `grep` of `tools/agent_preflight.py` for cap and spend words (cut at 200
+characters) and its lines 195 to 210, and a `grep` of `.github/workflows/helium-agent.yml` for the cap variable, the
+schedule and concurrency; the runner (`nproc`, `free -g`, `lscpu`'s model, CPU and thread lines); CI's run list (`gh`,
+without run titles). This file: its line count, its first 3 and last 12 `## ` headings, the headings of sections 150
+to 153, section 150 (its lines cut at 400 characters), sections 157 to 159, 164 and 165, and section 0's lines 5 940 to
+5 990 (run 146's record). `runs/log.jsonl`: its row count, the last row's keys, sums of `cost_usd` (all rows; from
+2026-12-14; W3c's; W3's and W3c's together; W3c's by day over its last three days; from 2026-12-23) and the times,
+outcomes and costs of W3c's last 5 rows (no `notes` field printed). The fast tests ran from a copy made by `git archive
+HEAD` (33fb15d) before any change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34
+before, 0 after; no `tests/test_w3b*` file exists); of them only exit codes, times, pytest's last line, counts of
+progress characters and counts of FAILED and ERROR lines were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`,
+W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line count (this run makes no claim), W3's
+transcripts, the `notes` of any row in `runs/log.jsonl`; `tools/agent_preflight.py` was not run. Near the end: the edit
+scripts' printouts (counts and booleans), `git status --short`, `git diff --stat` and the diff's hunk headers, the
+edges of the text inserted here (lines cut at 80 characters), the start of W3c's status line by `print_entry.py` (this
+run's part), `tail -c 200 JOURNAL.md` before appending (a slip: run 126's notes forbid a `tail` of the journal; it
+showed the last two lines of run 146's entry, W3c's own), the journal's last two `## ` headings and this run's entry by
+its line range (from its line 7 377, run 146's last line), an `awk` for lines over 120 characters in this run's text,
+CI's run list again (`gh`, without run titles), and after the commit `git log --oneline` with the path filter
+`-- helium/checks/w3c` and the push's output.
+
+**Decision for run 147.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 146: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 150 and 159). With the plan's monthly budget already
+passed (section 165), this run did only the steps CLAUDE.md requires (section 166). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -20039,4 +20083,32 @@ cores of an AMD EPYC 9V45, 15 GB.
   - W3c's status was not changed: pausing W3c, or the workflow, is still the owner's call (section 158). Setting W3c
     aside alone would move the spending to a task of W3's family (section 158), not stop it.
 - Cost: the fast tests from a blind copy, before any change, in three shards of 6.3, 6.5 and 6.2 minutes side by side
+  (1 922 passed, 6 skipped); no build and no job.
+
+## 166. Run 147: no side check; a short run while W3c waits for the Spark (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 147). No code file changed and no job of a rule run. This runner: 4 logical CPUs on 2
+cores of an Intel Xeon Platinum 8573C, 15 GB (the kind of section 164).
+
+- **Why no side check.** W3c2, W3c3 and W3c4 are still `todo`: the last 20 commits are W3c's own, none the Spark's, and
+  `w3c4_left.py` lists 19 jobs left. None is known to fit the sandbox: every P_ver job needs a build of 25 minutes or
+  more (section 159), and the P_pwf jobs left (Q4, QL4, M5) can run only one row worker in this runner's memory, about
+  34 minutes of rows a panel (section 150). Sections 164 and 165's survey stands. The plan's monthly budget is already
+  passed (section 165), so this run did only what CLAUDE.md requires: the blind record, the fast tests, these notes,
+  W3c's status and the journal entry.
+- **The spend, updated** by the same inline sums as section 165 (`cost_usd` only; no `notes` printed): all 313 rows
+  $3 789.39; from 2026-12-14 $3 485.98; W3c's 145 rows $1 234.80, of which run 146's $4.08 (outcome no-progress) and
+  2026-12-28's 24 rows to 16:08 UTC $157.33; W3's and W3c's rows $1 806.47; from 2026-12-23 $1 308.27, W3c's $1 234.80
+  of it (94 %).
+- **A second way to hold the spending, for the owner.** `tools/agent_preflight.py` refuses every run once the logged
+  total (all rows) reaches the cap (its lines 200 to 205), and the workflow reads the cap from the repository variable
+  `AGENT_SPEND_CAP_USD` (`.github/workflows/helium-agent.yml` line 52). So that variable, set at or below the logged
+  total, stops every agent run at its pre-check, W3c's and any task that would take its place, until it is raised or
+  deleted (the default, $18,000, D-015). Disabling the workflow (README) does the same. Both are repository settings,
+  which agents may not change (CLAUDE.md); neither edits a file, so neither adds commits that a resumed W3c run would
+  see.
+- **CI.** Its full run on 65ac703 (run 143's code) passed. On e2ba98a it was cancelled when 33fb15d was pushed
+  (replaced, not failed). On 395bc2c (run 144's code, the first with `tests/test_w3c_arch_check.py`) it was still
+  running at 16:22 UTC, and on 33fb15d pending. Nothing to fix.
+- Cost: the fast tests from a blind copy, before any change, in three shards of 9.0, 10.0 and 9.3 minutes side by side
   (1 922 passed, 6 skipped); no build and no job.
