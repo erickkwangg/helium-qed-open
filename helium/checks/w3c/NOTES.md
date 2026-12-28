@@ -5415,6 +5415,62 @@ line range. After the commit, `git log --oneline` with the path filter `-- heliu
 sections 151 and 153 left open: the chain the applying runs will run after the Spark, from rule HE2P-E1's `value` with
 its own defaults to compare_he's reading, on the dry runs' sample records (section 155).
 
+### Run 137 (2026-12-28, start 10:36 UTC): the slip of runs 5 to 136; nothing of the lead's seen
+
+Run 137 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -5 && ls`, the slip of runs 5 to 136 (an unfiltered `git log`). It printed
+   5 subjects, all W3c's own: run 136's commit and its log line, run 135's commit after its first push and its log line,
+   and run 135's first commit (the session's start-up context listed the same five), and `ls` of the repository root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `DEVIATIONS.md`, `README.md` and `PREREGISTRATION.md` (line
+   counts only), then the journal's last 8 `## ` headings by `grep -n '^## ' JOURNAL.md | tail -8` (all W3c's own, runs
+   131 after its first push to 136), then those entries by line range (lines 6 993 to 7 136), as the blind rule allows:
+   all W3c's own. Not a `tail` of the journal.
+3. `ls helium/checks/w3c/ | head -100` (W3c's own file names), `print_entry.py --help` (it printed "0 headings for
+   --help; nothing printed") and `print_entry.py`'s lines 1 to 60 (its 27 lines).
+
+Then `print_entry.py W3c`: its byte count (430 980) and its first 20 000 characters (the status field's parts of runs
+136 to 129, cut there with a BrokenPipeError); each line's length and first 250 characters (8 lines); the blind rule, Do
+and Done when lines in full, and the Notes line's first 6 000 characters. From there on the rule was kept. Also seen,
+all allowed: W3c2's, W3c3's and W3c4's entries by `print_entry.py` (each line's length and first 400 characters; W3c4's
+Do, Done when and Notes and W3c3's Notes, Do and Done when in full); this file's size, its last 15 and first 3 `## `
+headings and its `## ` headings 100 to 145 (cut at 260 characters), section 155 in full, section 142 in full, the line
+numbers of section 0's records of runs 134 to 136 (a `grep` of section 0's lines for "Run 13[4-6]"), its lines 5 358 to
+5 424 (section 0's record of run 136 and section 1's first rows), the lines of sections 143 to 155 that hold "Not
+covered" or "open" (cut at 400 characters) and four of them with the next lines (cut at 700); the journal's W3c headings
+of runs 124 to 126 and W3c run 125's entry (lines 6 804 to 6 827). W3c's own code: `compare_he.py` (line count, a `grep
+-n` for `def`, constants and file reads, its lines 1 to 50, 62 to 100 and 160 to 275), `he_2p_ver_pe_tail.py` (a `grep
+-n`, its lines 1 to 122 and 369 to 495), `he_2p_ver_pe.py` (a `grep -n`, its lines 45 to 152, 182 to 226 in part, 328 to
+345 and the `drows` and `band` branches), `he_2p_ver_lnk.py` (a `grep -n`, `update`, `key`, its lines 116 to 157 and 170
+to 200), `he_2p_verk.py` (a `grep -n`, its lines 20 to 56 and 69 to 161), `he_2p_pwf_gap.install`, `he_2p_ver_pe_v.py`'s
+`ORIGINAL` and `parse`, `w3c3_precheck.py` in full, `w3c2_dryrun.py`'s lines 1 to 104 and a `grep` of it, of
+`w3c4_dryrun.py` and of `chain_dryrun.py` for their output capture. The targets' code, not their values: `ls
+helium/targets/`, a `grep -n` of `compare_transcriptions.py` and its lines 1 to 28 and 86 to 140, the test names of
+`tests/test_transcription_check.py`. Tests: `tests/test_w3c_w3c3_precheck.py` in full. A script printed the channel
+bases' sizes (³S, ³Pᵉ, ³Dᵉ) on r2x, r2xa, r2xlo and halfx at omega 4, `build_de`'s ³Dᵉ size (1 550), that every
+basis's function reprs are distinct, `nodes_all`'s count (52) and the repr of `build_de`'s first ³Dᵉ function (W3c's
+own basis); another, for the records "4 r2x", "4 r2xa", "4 r2xlo" and "4 halfx" of `he_2p_ver_lnk_rows.json`, the
+channels in "sizes", whether "c_L" holds "De" and the row counts, and the number of records (11) and of "De" records (3)
+in `he_2p_ver_pe_tail_rows.json`: no value. `tools/test_shards.py` lines 1 to 40; `nproc`, `free -g` and `lscpu`'s model
+line. Of this run's own script (section 156): its printouts in full (four runs), `/usr/bin/time`'s elapsed, largest
+resident set and exit status lines, the temporary folder's file names, `git status --short`, its tests' output on the
+working tree, and the lines over 120 characters of the two new files. The fast tests ran from a copy made by `git
+archive HEAD` (db935dd) before any change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted
+(34 before, 0 after); only the file count (359), the three shards' file counts (119, 119 and 121) and their counts of
+`test_w3_` (0), the progress lines, a count of lines holding "F" and pytest's summary lines were printed.
+`tools/agent_preflight.py` was not run. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, `CLAIMS.md` beyond its line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows
+in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The jobs' and readers' printouts of the dry
+runs (row values of sampled bases) were never shown. Near the end: `git diff --numstat` of the edited files, whether
+this file and the journal ended in a newline, this file's line number of section 1, and two checks by `grep -o ... | wc
+-l` that the exact phrases the editing script replaced occur once in W3c3's Do and Done when lines. After the commit,
+`git log --oneline` with the path filter `-- helium/checks/w3c`.
+
+**Decision for run 137.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 136: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections 126 and 150). So this run tried what
+sections 151, 153 and 154 left open: task W3c3's commands on samples of their own ³Dᵉ bases (section 156).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18877,3 +18933,70 @@ logical CPUs on 2 cores of an Intel Xeon 6975P-C, 15 GB) unless called an estima
 - Cost: the first run 14.3 minutes (steps 2 and 3 alone, step 4 partly beside the fast tests), the second 14.9 minutes
   (its step 1 partly beside the fast tests); the fast tests in three shards of 8.4, 8.1 and 6.9 minutes side by side,
   from a blind copy, before any change, beside the first run's steps 2 to 4 and the second run's step 1.
+
+## 156. Run 137: task W3c3's five jobs on samples of their own ³Dᵉ bases at omega 4, records in copies (`w3c3_dryrun.py`; blind; never a rule row, no row value printed)
+
+Written blind (section 0, run 137). No code file of a rule or of W3c3's jobs changed. Times and memory are measurements
+on this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB) unless called an estimate.
+
+- **Why.** Sections 151 and 153 tried every command of W3c4 and W3c2 on samples. For W3c3, section 154 checked only what
+  its `drows` jobs meet at their last step (Phi(4)'s strings and the k nodes of the four stored records) and left the
+  commands themselves untried ("Not covered": `he_2p_ver_pe_tail.py build_de`, which had never written a ³Dᵉ record at
+  omega 4, and the `drows` jobs' builds, rows and merges). W3c3 is optional and a diagnostic (rule HE2P-E1 does not use
+  its records), but its five jobs take 15 to 55 minutes each on 12 workers (W3c3's estimates), so a crash at the store
+  step would cost the Spark that time.
+- **The check** (`helium/checks/w3c/w3c3_dryrun.py`, new; printout `w3c3_dryrun_sandbox_output.txt`). Each of W3c3's
+  five jobs runs through its command line's own `main()` (`he_2p_ver_pe_tail.main(["build_de", "r2xa", "4", "2",
+  VARIANT])`, then `he_2p_ver_pe.main(["drows", "4", LADDER, "2"])` for r2x, r2xa, r2xlo and halfx, in W3c3's order),
+  at omega 4 with Phi(4) itself, with two things replaced:
+  1. the job's ³Dᵉ basis by a sample of it: a sub-list in its order, of its first 10 functions, 4 spread over the
+     list, its last 2, and 6 spread over those a reference basis lacks (r2x's ³Dᵉ basis for the `drows` jobs, so each
+     ladder's half-steps enter; r2xa's for `build_de`, so the four added sets enter). `he_2p_channels.chan_for`'s "De"
+     entry (the `drows` path, through `he_2p_verk.channel_data`) and `he_2p_ver_pe_tail.de_basis` (the `build_de` path,
+     through `OnlyDe`, which replaces chan_for and puts back `he_2p_ver_pe_v.ORIGINAL`) are patched for one job at a
+     time and put back after it;
+  2. the two record files by copies in a temporary folder (`he_2p_ver_lnk.OUT`, `he_2p_ver_pe_tail.OUT`, put back).
+  Then it checks the copies against the files as stored (below), and runs on them the readers W3c3's notes name for
+  the next step: `he_2p_ver_pe.py band 4 PART FULL r2x De` for (r2xa, halfx), (r2xlo, halfx) and (r2xa, r2xlo), and
+  `he_2p_ver_lnk.py fit 4 LADDER` for the four ladders. The jobs' and readers' printouts are captured under /tmp and
+  never shown; the script prints whether each ran, its seconds, the sample's size, the checks' verdicts and the
+  printouts' line counts.
+- **Predictions**, written at 10:45 UTC, before the first run: (1) all five jobs run to their end, each in under 2
+  minutes, the whole run in under 10 minutes; (2) every check of the copies True, with no "De" entry in the four
+  records before; (3) `build_de`'s record under the key W3c3's Done when names, at 52 nodes; (4) all seven readers run;
+  (5) the last line ends in "True". All five right.
+- **Result: every job ran, every record merged, every reader ran** (four runs, the same verdicts: 85 s and 52 s beside
+  the fast tests, 38 s partly beside this run's test file, and 28 s alone in the committed run).
+  - Samples: `build_de` 21 ³Dᵉ functions of 1 550, 8 of them from the four added sets; `drows` r2x 15 of 1 054 (none
+    beyond r2x's: it is the reference), r2xa 21 of 1 270 (6 its own), r2xlo 21 of 1 486 (7), halfx 21 of 1 918 (8). The
+    full sizes are W3c3's Do line's.
+  - `he_2p_ver_pe_tail_rows.json` (copy): the record "De 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4+set:5/2,2@4 G12" is
+    new, with 52 rows each holding "De", "chan" De, "grid" KS+G12 and its ³Dᵉ size the sample's; the file's 11 other
+    records are unchanged.
+  - `he_2p_ver_lnk_rows.json` (copy): each of "4 r2x", "4 r2xa", "4 r2xlo" and "4 halfx" had no "De" entry before, has
+    its "De" entries after (sizes, c_L, a_L, every row, "seconds De") with the sample's size, and with them taken out
+    equals the stored record; no other record changed, none added. So `he_2p_ver_pe.store_merged`'s asserts (equal k
+    nodes; equal "E" and "<P^2>") passed on this machine, as section 154's pre-check said they would.
+  - Readers: `band` ran for the three pairs and `fit` for the four ladders. `fit 4 r2xlo` printed 21 lines against 31
+    for the others: that record has no ³S part, and `he_2p_ver_lnk.fits` takes the channels its "c_L" holds.
+  - Cost of the committed run: 28 s (`build_de` 8.7 s, each `drows` 3.4 to 5.0 s, each reader under 0.4 s), 2
+    workers, 0.13 GB at most (the script's VmHWM, as it prints it; `/usr/bin/time` 136 040 kB; the workers' own memory
+    not counted).
+- **What it shows.** W3c3's five commands run to their end at omega 4 on their own kinds of ³Dᵉ functions, write their
+  records under the names W3c3's Done when gives, merge into the four records made in the sandbox without changing
+  anything else in them, and the next step's readers take the merged records. With sections 151, 153 and 154, every
+  command of W3c2, W3c3 and W3c4 has now been tried on samples. Not shown: time and memory at full size (W3c3's
+  estimates stand), the Spark itself, and a reader for `build_de`'s record (W3c3's notes name none).
+- **W3c3's Do line** now asks for this dry run on the Spark right after the pre-check (printout
+  `w3c3_dryrun_spark_output.txt`). If the pre-check failed, the dry run's `drows` jobs fail too, since their merge
+  asserts the same strings; then only `build_de` is to be run, and only if its line says "ran True". Otherwise the Spark
+  stops unless the last line ends in "True". Its Done when names the printout.
+- **Tests:** `tests/test_w3c_w3c3_dryrun.py`, 7 tests: `sample`'s order and parts; `sampled` patches both paths, samples
+  only "De", records each sample's size and puts both back, also after an error; `record_copies` points both record
+  paths into the folder with byte-equal copies and puts them back, also after an error; `check_lnk` and `check_tail` on
+  made-up records, each failing case caught (a changed value elsewhere, a row without "De", a changed other record, an
+  added record, a "De" entry present before, a size not the sample's, 51 rows); `run` captures stdout and stderr and
+  reports an error by its type and message, `SystemExit` included; and (slow, 10 s) one `drows` job (r2x, one worker)
+  and its `fit` reader through `dry_run`, with the repository's two record files unchanged byte for byte.
+- Cost: the four runs 1.4, 0.9, 0.6 and 0.5 minutes; the fast tests in three shards of 9.5, 8.8 and 9.6 minutes side by
+  side, from a blind copy, before any change.

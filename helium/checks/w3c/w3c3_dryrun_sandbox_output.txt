@@ -1,0 +1,20 @@
+w3c3_dryrun.py (W3c run 137; NOTES.md section 156): task W3c3's jobs at omega 4 on samples of their own ³Dᵉ bases, records in copies under a temporary folder; never a rule row, no row value printed.
+machine x86_64, Linux 7.0.0-1024-azure, Python 3.12.16, python-flint 0.9.0, mpmath 1.3.0 (backend python)
+folder /tmp/w3c3_dryrun_y5o1nozm; workers 2
+  job build_de r2xa: ran True (8.7 s; this process 0.11 GB at most); ³Dᵉ sample 21 functions, 8 of them not in r2xa's, of 1550; printout 55 lines, not shown
+  job drows r2x: ran True (3.4 s; this process 0.11 GB at most); ³Dᵉ sample 15 functions, 0 of them not in r2x's, of 1054; printout 19 lines, not shown
+  job drows r2xa: ran True (5.0 s; this process 0.12 GB at most); ³Dᵉ sample 21 functions, 6 of them not in r2x's, of 1270; printout 19 lines, not shown
+  job drows r2xlo: ran True (4.9 s; this process 0.13 GB at most); ³Dᵉ sample 21 functions, 7 of them not in r2x's, of 1486; printout 19 lines, not shown
+  job drows halfx: ran True (5.0 s; this process 0.13 GB at most); ³Dᵉ sample 21 functions, 8 of them not in r2x's, of 1918; printout 19 lines, not shown
+  he_2p_ver_pe_tail_rows.json (copy): record new True; 52 rows, each with De True; chan and grid True; De size the sample's True; other records unchanged True
+  he_2p_ver_lnk_rows.json (copy): same record keys True; 4 r2x: De filled True; 4 r2x: De size the sample's True; 4 r2x: had no De before True; 4 r2x: all else as stored True; 4 r2xa: De filled True; 4 r2xa: De size the sample's True; 4 r2xa: had no De before True; 4 r2xa: all else as stored True; 4 r2xlo: De filled True; 4 r2xlo: De size the sample's True; 4 r2xlo: had no De before True; 4 r2xlo: all else as stored True; 4 halfx: De filled True; 4 halfx: De size the sample's True; 4 halfx: had no De before True; 4 halfx: all else as stored True; other records unchanged True
+  reader band 4 r2xa halfx r2x De: ran True (0.0 s); printout 16 lines, not shown
+  reader band 4 r2xlo halfx r2x De: ran True (0.0 s); printout 16 lines, not shown
+  reader band 4 r2xa r2xlo r2x De: ran True (0.0 s); printout 16 lines, not shown
+  reader fit 4 r2x: ran True (0.3 s); printout 31 lines, not shown
+  reader fit 4 r2xa: ran True (0.3 s); printout 31 lines, not shown
+  reader fit 4 r2xlo: ran True (0.2 s); printout 21 lines, not shown
+  reader fit 4 halfx: ran True (0.3 s); printout 31 lines, not shown
+  record paths and chan_for put back: True
+28 s in all; this process 0.13 GB at most (its workers not counted)
+every job and reader ran and every check passed: True
