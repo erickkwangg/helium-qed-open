@@ -216,11 +216,17 @@ def minus_row(state, basis, rule, workers=1):
     """A row of <D^- psi|G_+|d^- psi> on the exchange-symmetric functions of `basis`: the spectrum of
     H = T - 2 V + W on Phi+ and the projections of b = <Phi+|d^- psi>, a = <Phi+|D^- psi> and a_K. Returns the
     row with its four sums (el2_pl2's and el2_split's definitions, with these vectors)."""
+    return signed_row(state, basis, rule, 1, workers)
+
+
+def signed_row(state, basis, rule, sigma, workers=1):
+    """The row on Phi^sigma with the sources of the matching sign tau = -sigma (sigma = -1: the triplet row of
+    el2_pl2.py, <D psi|G_-|d psi>, here with the quadrature b; sigma = +1: <D^- psi|G_+|d^- psi>)."""
     import numpy as np
     import el2_pl2
-    S, T, V, W = components_p_plus(basis, workers=workers)
+    S, T, V, W = components_p_signed(basis, sigma, workers=workers)
     H = T - 2 * V + W
-    vec = source_vectors_signed(state, basis, rule, 1, -1)
+    vec = source_vectors_signed(state, basis, rule, sigma, -sigma)
     s = float(state.s.mid())
     omegas, (alpha, beta, alpha_k), info = el2_pl2.spectrum(
         H, S, state.energy, [list(vec["a"]), list(vec["b"]), list(vec["a_K"])])
@@ -230,6 +236,8 @@ def minus_row(state, basis, rule, workers=1):
             "closure": -3 * float(np.sum(alpha * beta)) / s,
             "closure_K": -3 * float(np.sum(alpha_k * beta)) / s,
             "D_K": 3 * float(np.sum(alpha_k * beta * omegas)) / s,
+            "closure_p3": -3 * float(np.sum((alpha - alpha_k) * beta)) / s,
+            "D_p3": 3 * float(np.sum((alpha - alpha_k) * beta * omegas)) / s, "sigma": sigma,
             "omega_min": float(omegas.min()), "omega_max": float(omegas.max()), "spectrum_info": info,
             "omegas": [float(x) for x in omegas], "alpha": [float(x) for x in alpha],
             "beta": [float(x) for x in beta], "alpha_K": [float(x) for x in alpha_k]}
@@ -257,21 +265,76 @@ def trial(args):
     for k in ("trk", "sum_w", "closure_K", "D_K"):
         print(f"   {k:10s} row {row[k]:+.9f}   target {tgt[k]:+.9f}   row/target - 1 = {row[k] / tgt[k] - 1:+.2e}")
     if args.out:
+        # scalars only: no array of the response is stored before an estimator for it is pushed
         pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        pathlib.Path(args.out).write_text(json.dumps(row) + "\n")
+        pathlib.Path(args.out).write_text(json.dumps({k: v for k, v in row.items() if not isinstance(v, list)},
+                                                     indent=1) + "\n")
+
+
+def label_sums_of_a_pair(minus, plus):
+    """The label-resolved sums from the two rows on the SAME primitives (sigma = -1 and sigma = +1), with
+    cross = (1/2) [row(-) - row(+)] and direct = (1/2) [row(-) + row(+)] (NOTES.md 37a):
+        K term:               A_direct, D_direct (targets: el2_split.label_row's A_direct, D_direct = Q10),
+                              A_cross,  D_cross,
+        one-electron current: A_cross (target P3_A_cross), D_cross (target P3_D_cross, which has no other sum
+                              check: each row's own D_p3 grows with the basis like the square root of its top
+                              energy, and only the difference of the two rows can converge).
+    No logarithmic sum is formed here."""
+    return {"K_A_direct": 0.5 * (minus["closure_K"] + plus["closure_K"]),
+            "K_D_direct": 0.5 * (minus["D_K"] + plus["D_K"]),
+            "K_A_cross": 0.5 * (minus["closure_K"] - plus["closure_K"]),
+            "K_D_cross": 0.5 * (minus["D_K"] - plus["D_K"]),
+            "P3_A_cross": 0.5 * (minus["closure_p3"] - plus["closure_p3"]),
+            "P3_D_cross": 0.5 * (minus["D_p3"] - plus["D_p3"]),
+            "D_p3_minus_row": minus["D_p3"], "D_p3_plus_row": plus["D_p3"]}
+
+
+def pair(args):
+    """Both rows on the same primitives, read through the label-resolved sum rules only (no value is formed)."""
+    import json
+    import time
+    import el2_helium as el2
+    import el2_pl2
+    from el2_split import label_row
+    from states import solve_state
+    st = solve_state("2^3S", args.omega_s)
+    ladder = ["5"] + el2_pl2.LADDER[:args.rungs]
+    basis = el2_pl2.family_basis(args.omega_p, ladder, 1, 1, ("4/5", "5/2"), False)
+    rule = el2.steep_rule(args.order, el2_pl2.steep_radii(ladder, 64.0))
+    t0 = time.time()
+    rows = {sg: signed_row(st, basis, rule, sg, workers=args.workers) for sg in (-1, 1)}
+    lab = label_row(st, args.target_order)
+    sums = label_sums_of_a_pair(rows[-1], rows[1])
+    tgt = {"K_A_direct": lab["A_direct"], "K_D_direct": lab["D_direct"], "K_A_cross": lab["A_cross"],
+           "K_D_cross": lab["D_cross"], "P3_A_cross": lab["P3_A_cross"], "P3_D_cross": lab["P3_D_cross"]}
+    out = {"label": "W3b run 1, exploratory TRIAL: the two rows on the same primitives, read through the "
+                    "label-resolved sum rules only; no logarithmic sum, no value",
+           "omega_s": args.omega_s, "omega_p": args.omega_p, "ladder": ladder, "order": args.order, "N": len(basis),
+           "seconds": time.time() - t0, "sums": sums, "targets": tgt,
+           "rows": {"minus": {k: v for k, v in rows[-1].items() if not isinstance(v, list)},
+                    "plus": {k: v for k, v in rows[1].items() if not isinstance(v, list)}}}
+    print(f"2^3S Omega_S = {args.omega_s}, family Omega_P = {args.omega_p}, ladder {ladder[0]} to {ladder[-1]}: "
+          f"N = {len(basis)}, {rows[1]['points']} points, {out['seconds']:.0f} s; top energy {rows[1]['omega_max']:.3e}")
+    for k, t in tgt.items():
+        print(f"   {k:11s} pair of rows {sums[k]:+.9f}   state alone {t:+.9f}   difference {sums[k] - t:+.2e}")
+    print(f"   each row's own D_p3: {sums['D_p3_minus_row']:+.6f} (antisymmetric), {sums['D_p3_plus_row']:+.6f} (symmetric)")
+    if args.out:
+        pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    t = sub.add_parser("trial")
-    t.add_argument("--omega-s", type=int, default=6)
-    t.add_argument("--omega-p", type=int, default=4)
-    t.add_argument("--rungs", type=int, default=6)
-    t.add_argument("--order", type=int, default=8)
-    t.add_argument("--target-order", type=int, default=8)
-    t.add_argument("--workers", type=int, default=2)
-    t.add_argument("--out")
+    for name in ("trial", "pair"):
+        t = sub.add_parser(name)
+        t.add_argument("--omega-s", type=int, default=6)
+        t.add_argument("--omega-p", type=int, default=4)
+        t.add_argument("--rungs", type=int, default=6)
+        t.add_argument("--order", type=int, default=8)
+        t.add_argument("--target-order", type=int, default=8)
+        t.add_argument("--workers", type=int, default=2)
+        t.add_argument("--out")
     args = ap.parse_args()
-    trial(args)
+    {"trial": trial, "pair": pair}[args.cmd](args)

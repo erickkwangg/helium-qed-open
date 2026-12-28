@@ -3069,3 +3069,86 @@ With H3's values of Q₃, Q₁₀, Q₁₈, Q₆₂ (each already compared with 
 Left open in W3 itself, for the owner and the expert, unchanged from 36g and 37i: D₁ and D₃ are shared with the paper's formulas; the common difference of D₁; the loosened check on D₃; YPP18's printed A₃; the one-electron 2p test of P_ver and the no-repulsion test are not done; the second precision target is not reached.
 
 **38h. Mistakes and changes of plan in run 30.** (i) My first command to start the four rows started one: the folder for the logs was made by a command that went to the background with the first row. The other three started nine seconds later; nothing was lost and nothing had been seen. (ii) After the rows were started I added two readings to the script whose estimator was pushed: RV5's model column for 2³P, and, after the rows were seen, the large-k line with the row's own sums. The estimator, its u and its guards are unchanged since the push (the diff of `el2_p_split.py` against 9638042 adds `model_split` and lines in the printing of `read` only). (iii) My first test that the rebuilt row equals the stored one asked 10⁻⁹ of the lowest ω of the ³Sᵉ family; two builds differ by 1.3 × 10⁻⁹ (a double-precision spectrum with largest eigenvalue 10⁸; check 3's limit is 10⁻⁷). The same mistake as 37h (iii), in another quantity. (iv) The first note of `el_cross_strengths.py` said that E_L1's cross part has D = 0, citing P-047; P-044 has an electron–electron term (−Q₆T/2 at leading order). Corrected before anything was stored. (v) The fast test set ran beside the rows, so the rows' timings are upper limits.
+
+## 39. W3b run 1 (2026-12-28, GitHub Actions run 52389122033): item 4 done (the label strengths of 2³P under rule LP); first bricks of items 1 and 2 (matrices and source vectors on exchange-symmetric functions, tested by sum rules); what a matched pair of rows gives and what it cannot
+
+Task W3b, the rest of W3's step 6, labelled exploratory under D-007. Every number is an estimate. **Nothing here changes a value or a verdict of W3.** No published number exists for anything computed here; the one comparison is between two of our own code paths.
+
+**39a. The choice.** W3b has four computing items and one question. Item 4 fits one run and needs no new machinery, so it came first. Items 1 and 2 need the response on intermediate states of the other exchange symmetry (37a); this run wrote and tested the first two bricks for that and did not build a production row. Item 3 was planned, not started (39f). Item 5 has its answer for the strengths only (39c); the split by energy waits for items 1 and 2.
+
+**39b. Item 4: rule LP and its rows** (`el_p_labels.py`, docstring; pushed as commit 614a6b1 at 21:34 UTC, before any of its rows existed; the three rows were started at 21:34:53). The integrands are run 29's (37f), written once for one real component (`label_sums`) and summed over the three components of the P state; a test puts the 2³S state through `label_sums` and gets `el2_split.label_row` back to 10⁻¹². Rows of `quadrature.symmetric_rule` on H3's double basis of 2³P at (Ω, order) = (8, 10), (10, 10), (10, 12), the pairs of `el2_p_split_direct.json`. Value: the row (10, 12). u: twice the state's step 8 → 10 at order 10, plus the order's step 10 → 12. Guards on every row: the norm within 10⁻⁸; three identities within 10⁻⁸ (the nuclear part of the K term's direct strength vanishes because K is transverse; the nuclear part of the one-electron current's cross strength vanishes; ⟨ψ(∇₂V)·d₁ψ⟩ = 0 for a triplet); the two labels add up to the stored A_K and D_K2 within 10⁻¹⁰; the one-electron current's A is half of rule A2P's stored 'cross' within 10⁻¹⁰. What I knew is in the docstring: the operator values of 38e and the stored D_K2, so the sum of the two K strengths was known in advance and only their split was new; of the label strengths of 2³P nothing but a smoke run's guard sizes (Ω = 4, order 6).
+
+| row (Ω, order) | A cross | A direct | D_K,cross | D_K,direct | one-electron current: A cross | D cross |
+|---|---|---|---|---|---|---|
+| (8, 10) | 0.794 562 323 7 | −0.070 161 703 7 | −5.791 358 658 | +0.043 348 678 0 | −0.119 625 501 9 | −0.023 738 128 5 |
+| (10, 10) | 0.794 562 317 0 | −0.070 161 767 8 | −5.791 343 638 | +0.043 348 352 5 | −0.119 625 536 5 | −0.023 732 726 7 |
+| (10, 12) | 0.794 562 317 0 | −0.070 161 767 8 | −5.791 343 638 | +0.043 348 352 6 | −0.119 625 536 5 | −0.023 732 726 7 |
+
+- All guards pass on all three rows: norm 2.6 × 10⁻¹¹ (order 10) and 6 × 10⁻¹⁵ (order 12); the three identities 4 × 10⁻¹² to 8 × 10⁻¹² at order 10 and 6 × 10⁻¹⁴ to 2 × 10⁻¹³ at order 12; the sums 1.3 × 10⁻¹⁴ or better; the A against rule A2P's rows 1.5 × 10⁻¹⁴ or better.
+- Applied once (21:41:22 UTC) and pushed (04af3ba) before the comparison. **Values (2³P; rule LP):**
+  - **D_K,cross = −5.791 343 64, u = 3.0 × 10⁻⁵** (the K term, cross);
+  - **D_K,direct = +0.043 348 353, u = 6.5 × 10⁻⁷** (the K term, direct);
+  - **P3_D_cross = −0.023 732 73, u = 1.1 × 10⁻⁵** (the one-electron current, cross);
+  - as readings: A cross = 0.794 562 317, A direct = −0.070 161 77, the one-electron current's A cross = −0.119 625 54.
+  Almost all of each u is the state's step; the order's step is 10⁻¹⁰ or less.
+- **The signs differ from 2³S.** For 2³S the K term's direct A was +0.003 26 and the one-electron current's cross strength +0.017 46 (−0.28 % of D_K2); for 2³P they are −0.070 16 and −0.023 73 (+0.41 % of D_K2). The K term's cross share of the strength is 1.007 54 (2³S: 1.004 30). **P3_D_cross has no sum check** (37f): it rests on the same two steps as for 2³S, on identities (iii) to (v) of the docstring, and on fields whose other combinations are checked here against two stored routes. 39e says why a pair of rows cannot supply the missing check.
+
+**39c. Item 4: the comparison, and the coefficient table for 2³P** (`el_p_labels.py compare`, `el_p_labels_compare.txt`; commit cd804c5, after the values were pushed). Against N2's operator forms with H3's Table 4 values (`el_cross_strengths.py`; our own second code path, no published number):
+
+| strength (2³P) | quadrature (u) | operators (u) | difference | allowed | verdict |
+|---|---|---|---|---|---|
+| K term, cross: −(2Z/3)Q₃ − (Z/2)Q₆₂ − Q₁₀ | −5.791 343 64 (3.0 × 10⁻⁵) | −5.791 340 84 (4.3 × 10⁻⁷) | −2.8 × 10⁻⁶ | 3.0 × 10⁻⁵ | agree |
+| K term, direct: +Q₁₀ | +0.043 348 353 (6.5 × 10⁻⁷) | +0.043 348 159 (9.9 × 10⁻⁹) | +1.9 × 10⁻⁷ | 6.6 × 10⁻⁷ | agree |
+
+- The cross difference is the −2.6 × 10⁻⁶ that run 30 saw in D_K2 (the Ω = 10 state's own Q₃) less the direct one. The direct one, +1.9 × 10⁻⁷, is new; it has the size of the state's last step (Ω 8 → 10 moved D_K,direct by −3.3 × 10⁻⁷).
+- The coefficient of the logarithm, c_iD_i, for 2³P: 38e's table with this run's numbers.
+
+| piece | 2³P, the atom | 2³P, the model (ZQ₃ only) | 2³S, the atom (38e) | 2³S, the model |
+|---|---|---|---|---|
+| K term of P_L2, cross | −2.457 923 (quadrature) | −2.461 464 (10/11) | −2.634 408 | −2.630 640 |
+| E_L3, cross, Z part (operators, 38e) | −0.245 705 | −0.246 146 (1/11) | −0.262 337 | −0.263 064 |
+| one-electron current of P_L2, cross | **−0.010 072** (new) | 0 | +0.007 410 | 0 |
+| sum of these | **−2.713 700** | −2.707 611 | −2.889 335 | −2.893 704 |
+
+- **For the pieces listed the atom's cross strength is the model's to +0.22 % for 2³P** (−0.15 % for 2³S; 38e had −0.15 % for 2³P without the one-electron current's piece). Not included, as in 38e: YPP18's Z-free terms T₅ to T₇ of D₃,cross, the large-k constant of E_L1's cross part, N2's open ZQ₁₈ row. **Strengths only**: no mean logarithm.
+- **Item 5, as far as this goes.** RV5's model puts −(44/(45π))ZQ₃ in front of the logarithm of the cross part. The atom's label-cross strength, summed over the pieces we have, agrees with that to 0.15 % (2³S) and 0.22 % (2³P). Whether the split by the energy of the intermediate state agrees is known for the K part only (37e, 38d: it has the model's shape); for the whole cross part it needs the finite parts of items 1 and 2.
+
+**39d. Bricks for items 1 and 2: `sym_p.py`** (tests in `tests/test_w3b_sym_p.py`; no value of E_L and no logarithmic sum is formed).
+- **Matrices.** On Φ⁺ = r⃗₁φ + r⃗₂φ̃ every entry is `pstate._PElements`' direct element plus its exchange element, where the triplet builders take the difference (`components_p_signed`, on `parallel_build`'s worker pool). Tests: S, 1/r₁ + 1/r₂ and 1/r₁₂ against a quadrature of the Cartesian functions for both signs (to 3 × 10⁻⁴ at order 4, where the two signs differ by up to 17 % of an entry); the sign −1 is `pstate.build_components_p` entry by entry; one and two workers agree; the lowest level of H on a small double basis falls as the basis grows, below −2 and above our own E(2³P).
+- **Source vectors** (`source_vectors_signed`): `el2_lean`'s sums with a sign σ on the exchange term of the function and a sign τ on the second electron's terms of the source, d^τ = d₁ + τd₂, D_p3^τ = ½(d₁∇₁² + τd₂∇₂²), D_K^τ = −(τ/2)K d^τ. Tests: (σ, τ) = (−1, +1) is `el2_lean.lean_source_vectors` to rounding; (+1, +1) and (−1, −1) vanish to rounding, 5 × 10⁻¹⁶ (an antisymmetric ψ on a rule symmetric in the electrons); (+1, −1) against sums built from the Cartesian functions on 4000 points, with the two divergences by central differences (inside the test's limits, 10⁻¹¹ for b and a_K and 10⁻⁶ for a_p3); the divergence forms with a symbolic σ in SymPy.
+- **A row on the symmetric functions, read through its sum rules only** (`sym_p.py trial`). With cross = ½⟨Dψ|G₋|dψ⟩ − ½⟨D⁻ψ|G₊|d⁻ψ⟩ (37a), the row of ⟨D⁻ψ|G₊|d⁻ψ⟩ must give four sums of the state alone: Thomas–Reiche–Kuhn 2 (for r⃗₁ − r⃗₂ the double commutator is the same), Σw = ⟨|d⁻ψ|²⟩, the K closure −(A_cross − A_direct), the K strength −(D_cross − D_direct), with 37f's label values.
+
+| row (2³S; symmetric family of `el2_pl2.family_basis`) | N | TRK − 2 | Σw | K closure | K strength | lowest ω |
+|---|---|---|---|---|---|---|
+| state Ω = 4, family Ω_P = 3, ladder 5 to 80, order 6 | 120 | −4.8 × 10⁻³ | −8.9 × 10⁻⁵ | −2.4 × 10⁻⁴ | −2.0 × 10⁻² | 0.0517 |
+| state Ω = 6, family Ω_P = 4, ladder 5 to 1280, order 8 | 286 | −3.9 × 10⁻⁴ | −3.0 × 10⁻⁶ | −9.4 × 10⁻⁵ | −2.7 × 10⁻³ | 0.0514 |
+
+  (Σw, the closure and the strength as row/target − 1. The targets are of the row's own state: for Ω = 6, Σw = 4.335 575, closure −0.835 107, strength +6.233 734.) Every sum approaches its target from below and improves with the basis. The lowest level, 0.0514 hartree above 2³S, is the 2¹P-like state; no pole, as 37a expected. So the signs of 37a's decomposition, the matrices and the vectors hold together. The stored trial file keeps scalars only: no array of the response is stored before an estimator for it is pushed.
+
+**39e. A matched pair of rows: the K term's labels come out, the one-electron current's strength does not** (`sym_p.py pair`: the row on Φ⁻ and the row on Φ⁺ from the same primitives, cross = ½[row(−) − row(+)], direct = ½[row(−) + row(+)]; sums only).
+
+| label sum | pair, N = 120 (state Ω = 4) | state alone | pair, N = 286 (state Ω = 6) | state alone |
+|---|---|---|---|---|
+| K term, A direct | +0.003 331 | +0.003 261 | +0.003 296 | +0.003 257 |
+| K term, D direct (= Q₁₀) | +0.019 902 | +0.026 595 | +0.023 399 | +0.026 567 |
+| K term, A cross | +0.838 496 | +0.838 630 | +0.838 326 | +0.838 364 |
+| K term, D cross | −6.092 611 | −6.210 130 | −6.193 264 | −6.207 166 |
+| one-electron current, A cross | +0.016 851 | +0.015 672 | +0.015 568 | +0.015 620 |
+| one-electron current, D cross | −19.50 | +0.017 274 | +412.0 | +0.017 453 |
+| each row's own D of the one-electron current | −22 443 and −22 404 | (diverges) | −382 958 and −383 782 | (diverges) |
+
+- **The K term's direct piece can be had from a matched pair.** Its sums are plain convergent sums in both rows (37b), and the pair gives its A and D by label. Its finite part is −c₂[D_direct(M₋ + M₊)/2 + D_cross(M₋ − M₊)/2], with M₋ and M₊ the mean logarithms of the K part on the two rows (the linear combination that `label_sums_of_a_pair` applies to the sums; not yet coded for the logarithm): the piece hinges on the **difference** of two mean logarithms, multiplied by −c₂D_cross/2 = +1.32 for 2³S. An error of 10⁻³ in M₋ − M₊ is 0.0013 α⁷m, against a piece of about 0.04. So the estimator should take the difference on matched bases and measure its steps as differences.
+- **The one-electron current's cross piece cannot be a plain sum over the pair.** Each row's own strength sum grows with the top of the ladder (the B₂/√k term), and half the difference of the two rows' sums is −19.5 on the small pair and +412 on the larger one, where +0.017 should be left: the two spectra cut the divergent part at slightly different places. The same pair gives this piece's A to 5 × 10⁻⁵ at N = 286 (1.2 × 10⁻³ at N = 120), so the vectors are not at fault. So the pair gives no sum check of P3_D_cross, and Σαβω ln ω of this piece over the pair is not usable either. What is left to try (a proposal, not tested): the difference of the two rows' k P(k) at fixed k, which each row gives converged up to some k; its integral to a finite K inside that window, with the A and D of the cross piece taken from the state alone (37f; they are known), and the remainder beyond K bounded from the next term of the large-k form.
+
+**39f. Item 3, planned, not started.** Two remarks for the run that does it; both are judgments, neither is coded.
+- For a product state without repulsion the two-electron resolvent acts on d_a[φ_a(1)φ_b(2)] as the one-electron resolvent of electron 1 at ε_a − k, times φ_b(2) (H₀ = h₁ + h₂). So the K part of such a state can be had by a second route from one-electron pseudostates, at any n, and the run of our two-electron code can be tested against that, not only against a limit.
+- An outer s electron is a poor sequence for the limit. In Q₃ = ⟨4πδ³(r₁)/r₂⟩ of 1s·ns (Z = 2, hydrogenic values) the term with the core electron at the nucleus is 32/n² and the term with the outer electron at the nucleus 32/n³, with an exchange term of the same order; the second has the outer electron's logarithm, not the core's. So the mean logarithm would approach ln(Z²k₀/2) only like 1/n. An outer p electron has no such term: the test should be run on 1s·np (n = 2, 3) through the ³Pᵒ code path, `el2_p_pl2.build` with the product state and W dropped from H. The state is exact in `pstate_set(n − 2, 2/n, 2)` without r₁₂.
+
+**39g. Mistakes and changes of plan in run 1.** (i) A test of mine asserted that the overlap of the first function with itself differs between the two signs; it does not: the exchange overlap of two functions without r₁₂ vanishes by angular symmetry. The assertion was wrong and is removed; the non-triviality is tested on the whole matrix. (ii) To keep the new test files in the fast set I lowered the order of a test's quadrature from 6 to 4 and had to loosen its tolerance from 2 × 10⁻⁵ to 10⁻³ (measured: 3 × 10⁻⁴); it still separates the two signs. Three tests of about a minute or less each are marked slow. (iii) The first trial file stored the arrays of a row on the symmetric functions; I removed them from the file and from the command, so that no row of the response exists before its estimator. (iv) The fast test set ran beside the rows of rule LP, so no timing of this run is clean.
+
+**39h. What the next run does.**
+1. Item 2, first piece (the K term's direct part of 2³S): write the estimator of 39e with its u and push it; then matched pairs on the family R (W10, W8 and one more direction), `sym_p.signed_row`; guards: the four sum rules of 39d and the pair's label sums. A row at N = 286 took 200 s on two workers with the serial source vectors; W10's family has 688 functions, so give `source_vectors_signed` el2_lean's worker pool first.
+2. Item 2, second piece (the one-electron current's cross part): first a study of k P(k) of the two rows at fixed k as differences of rows (39e), without forming an integral; then the estimator.
+3. Item 1 (E_L3's cross part): the same construction for T, W and L² of `el3_pl3.py` on ¹Dᵉ-, ¹Pᵒ- and ¹Pᵉ-like functions. Not begun; more than one run.
+4. Item 3 as in 39f.
+Timings on this runner (four cores, shared with the fast tests): a row of rule LP 4 to 7 minutes on one core; the pair at N = 120 85 s and at N = 286 228 s, on two workers.
