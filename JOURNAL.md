@@ -7230,3 +7230,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 139:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 12:58 UTC — W3c Blind check of W3 (run 141)
+- Did: Run 141 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its last finished full run (on e7c0bf6) passed, and its runs on the two newer commits were still running or waiting.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips). They showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run, and none fits this sandbox. So I asked a question no run had asked: will W3c's own tests still pass once the Spark's results are committed? CI runs every test on every push, so a test that assumes those results are not there yet would turn CI red right after the Spark's commit.
+  - W3c2 and W3c4: checked by reading their tests. W3c3 (optional): I simulated its commit. In a separate copy of the repository, its existing dry run made the two record files its jobs will change, and I ran W3c's tests on that copy (NOTES.md section 160).
+- Found:
+  - **W3c3's results would have broken three of W3c's tests** (two fast, one slow). All three assumed W3c3 had not run yet: two expected a stored record to have no ³Dᵉ entry, and the third re-runs W3c3's dry run, which is meant only for before W3c3's jobs.
+  - **Fixed in the tests only.** The first two now check only the parts they are about. The third is skipped once W3c3's results are in. No code changed, and on today's files each test checks what it did before.
+  - W3c2's and W3c4's results should not break any test: the tests that read their folders take whatever files are there.
+  - One possible failure is left on purpose. If the Spark's pre-check fails and the Spark remakes set C4's records, one slow pre-check test will then fail on CI. That would be a true signal, and the first run after the Spark should record it.
+  - Tests: the three changed files pass in full here (25 tests). On the simulated copy they pass too, with the third one skipped. Everything else there had passed: W3c's other 855 fast tests and the 17 other slow tests that read the changed files. The fast set passed before the change (1 901 passed, 6 skipped), from a copy without the lead's tests.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs).
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? Until then its runs can do almost nothing. To pause, either add `paused` to W3c's heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. Undo it right after the Spark's commits, so that those are the last five commits a resumed W3c run sees, not W3b's.
+  - **Owner, a request repeated from runs 86 and 98 to 140:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

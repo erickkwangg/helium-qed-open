@@ -2,6 +2,7 @@
 156). The sampling, the patches and their undoing, the record checks and the capture on made-up data; (slow) one drows
 job and one reader through the command line's code, records in copies."""
 import copy
+import json
 import os
 import sys
 
@@ -153,7 +154,11 @@ def test_run_captures_output_and_reports_errors(tmp_path):
 
 @pytest.mark.slow
 def test_one_drows_job_and_its_reader_through_the_command_line():
-    """drows 4 r2x on its sample and `fit 4 r2x` on the copy (about 15 s); the repository's files are untouched."""
+    """drows 4 r2x on its sample and `fit 4 r2x` on the copy (about 15 s); the repository's files are untouched.
+    W3c run 141: skipped once W3c3's own `drows 4 r2x` record is committed, since the dry run is for before it (its
+    check "4 r2x: had no De before" is then False by design; NOTES.md section 160)."""
+    if "De" in json.load(open(vl.OUT, encoding="utf-8"))["4 r2x"]["c_L"]:
+        pytest.skip('task W3c3\'s records are committed ("4 r2x" holds De): the dry run is for before them')
     before = {p: open(p, "rb").read() for p in D.OUTS}
     lines = []
     ok = D.dry_run("1", ladders=("r2x",), build=False, readers=(D.READERS[3],), out=lines.append)

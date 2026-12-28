@@ -5642,6 +5642,63 @@ helium/checks/w3c`.
 this run timed the build of the smallest P_ver job left, `ver X4 Pe`, on samples before choosing whether to run it
 (section 159). It does not fit, so no job was run. W3c's status was not changed.
 
+### Run 141 (2026-12-28, start 12:36 UTC): the slip of runs 5 to 140 and run 126's `tail`; nothing of the lead's seen
+
+Run 141 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (bc2cdcc back to e7c0bf6), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u && cd … && git log --oneline | head -20 && ls`, the slip of runs 5 to 140 (an unfiltered `git log`). It
+   printed 20 subjects, all W3c's own: the commits and log lines of runs 133 to 140 (bc2cdcc back to e1ae176); and the
+   names in the repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only), then `tail -c 12000 JOURNAL.md`,
+   run 126's slip. It showed the end of run 137's first entry, run 137's second entry and the entries of runs 138 to
+   140, all W3c's own.
+
+Then `print_entry.py W3c`: the harness saved its output (428.1 KB) to a file and showed its first 2 KB (the status
+field's parts of runs 140 and 139). Then the file's line count, each line's length and first 200 characters, lines 3
+and 5 to 7 in full (prerequisites, blind rule, Do, Done when), line 4's first 6 000 characters (the Notes up to run 8)
+and its last 9 000 (the Notes of runs 118 to 127). From there on the rule was kept. Also seen, all allowed: W3c2's,
+W3c3's and W3c4's entries by `print_entry.py` (each line's first 700 characters), W3c4's Do and Done when lines in full;
+a `grep -i` of `README.md` for "osf" and "doi" (two lines: the preregistration's DOI); `w3c4_left.py`'s printout (19
+jobs left); `nproc` (4), `lscpu`'s model, CPU, thread and core lines (AMD EPYC 9V45, 2 cores), `free -g`; `gh run
+list` of `tests.yml` (6 runs: run ID, head commit, event, status, conclusion, times); `tools/test_shards.py` in full,
+`git status --short` and `git rev-parse --short HEAD`. This file: its byte and line counts, its last 30 and first 130
+`## ` headings (cut at 260 characters), lines 1 to 30 (cut at 400: the title, section 0's heading and the start of run
+1's record, which names what run 1 saw by kind, with no number), lines 5 560 to 5 646 (the end of run 139's record and
+run 140's), sections 157 to 159 in full, section 140's first 120 lines (cut at 600), sections 126 and 127 (cut at 1
+200), `grep`s of sections 144 to 150 for set, time, memory and CPU words with a few line ranges around them (cut at 420
+to 900; W3c's own times, memory and guard values, no row value), and its last 300 bytes. W3c's own code, by `grep`s and
+short line ranges: `he_el1p_rule.py` (`def` lines and the words "once", "exists()", "refuse"), `he_el3p_rows.merge`,
+`he_2p_ver_lnk.fits` (13 lines), `he_2p_ver_pe.store_merged` and `merge_s`, `he_2p_ver_pe_v.gaps` and `all_records`,
+`he_el1p_pver.records`, the readers of the two record files W3c3 changes (`grep -l` of this folder's `.py` files,
+counts only; `grep` lines of `he_2p_ver_c2.py` and `he_el1p_pver.py`), `w3c3_dryrun.py` (`grep` for its names, and its
+`dry_run`) and the three dry runs' `mkdtemp` lines; the listing of `he_el3p_rows/` (14 names). W3c's own tests:
+`tests/test_w3c_*.py` by `grep`s for record files, record folders, loaders, `helium()`, `value(`, size and key
+assertions (file names and lines), and by line ranges of `test_w3c_el3p_r2_w7_parts.py`, `test_w3c_w3c4_left.py`,
+`test_w3c_2p_lnk_refit.py`, `test_w3c_2p_ver_pe_v.py`, `test_w3c_2p_pk_approx.py`, `test_w3c_2p_pwf_r2xq_extra.py`,
+`test_w3c_2p_extra_overlap.py`, `test_w3c_2p_ver_s_tail.py`, `test_w3c_chain_dryrun.py`, `test_w3c_w3c2_dryrun.py`,
+`test_w3c_el3p_rule.py`, `test_w3c_spark_precheck.py` and `test_w3c_w3c3_dryrun.py`; they hold W3c's own numbers
+(gaps, sizes, fit readings), not the lead's. Outside W3c's folder and tests: a `grep -l` for "w3c" over `tests/*.py`
+with `test_w3_*` and `test_w3c_*` excluded (one name, `tests/conftest.py`), and a check for pytest's configuration
+files (none). Section 160's simulation printed W3c3's dry-run printout (cut at 250 characters; no row value), its
+temporary folder's listing, a `git diff --no-index --stat` of one record copy, and of the tests only pytest's summary
+lines, the failing tests' names and their error lines (the dry run's check line, cut at 260 characters, and a
+KeyError naming a fit's key). The fast tests ran from a copy made by `git archive HEAD` (bc2cdcc) before any change of
+this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); the simulation's copy
+was made the same way. Of the fast tests only progress percentages, pytest's summary lines and exit codes were printed,
+and `pgrep -af pytest` (cut at 120 characters: the shards' first test file names). Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line count (this run makes
+no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows' values in `helium/targets/`.
+Near the end: `git diff --stat` and the diffs of the three test files, this file's lines around this record and its
+last bytes, W3c's entry's first bytes (this run's status part), the journal's last bytes (the end of run 140's entry
+and this run's), and, after the commit, `git log --oneline` with the path filter `-- helium/checks/w3c`.
+
+**Decision for run 141.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 140: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left fits the sandbox (sections 126, 127, 150 and 159). So this run checked whether W3c's own tests
+will still pass once the Spark's records are committed, found that W3c3's would fail three of them, and fixed those
+tests (section 160). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19314,3 +19371,54 @@ runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB) unless called an e
   30.4, 29.8, 56.4 and 66.7 minutes (limit 90), so the next run has nothing to fix there.
 - Cost: the timing 2.5 minutes; the fast tests in three shards of 6.8, 7.0 and 6.4 minutes side by side, from a blind
   copy, before any change (1 901 passed, 6 skipped).
+
+## 160. Run 141: W3c3's records, once committed, would fail three of W3c's own tests; fixed in the tests (blind; no job of a rule, no row value read, no QED number)
+
+Written blind (section 0, run 141). No code file changed: three test files only. Every count and time is a measurement
+on this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB).
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no job left fits the sandbox (sections 126, 127, 150 and 159). One
+  question no run had asked: will W3c's own tests still pass once the Spark's records are committed? CI runs every test
+  on every push (`.github/workflows/tests.yml`), so a test that assumes those records are not there yet would turn CI
+  red right after the Spark's commit, and the next W3c run would have to fix it first (CLAUDE.md), before it applies
+  any rule.
+- **W3c2 and W3c4, by reading.** The tests that read the folders they fill take whatever files are present:
+  `test_w3c_el3p_rule.py`'s merged-set test checks every merged set it finds; `test_w3c_el3p_r2_w7_parts.py` reads the
+  files `r2_w7_*.json`, which leaves out `r2_w7.json`, the only file `he_el3p_rows.merge` writes, and already allows a
+  whole group's file and the even group in two files (W3c2's layout); `test_w3c_w3c4_left.py`'s committed-folder test
+  asserts only the jobs done so far; the dry runs' and the chain's tests work in temporary folders, and
+  `test_w3c_w3c2_dryrun.py` asserts of the real folder only that r2_w7's even group has at least one part file.
+- **W3c3, by simulation.** Its `drows` jobs merge a "De" entry into four stored records of `he_2p_ver_lnk_rows.json`
+  ("4 r2x", "4 r2xa", "4 r2xlo", "4 halfx": `he_2p_ver_pe.store_merged` sets "De" in `sizes`, `c_L`, `a_L` and every
+  row), and its `build_de` job adds a record to `he_2p_ver_pe_tail_rows.json`. In a blind copy of the repository
+  (`git archive` of bc2cdcc, the lead's tests deleted unprinted), `w3c3_dryrun.py 2` ran its five jobs on samples (34 s,
+  every check True), and its two record copies, which `mkdtemp` keeps, were copied over the copy's two record files. So
+  the copy held what W3c3's five jobs will leave, with the samples' ³Dᵉ entries (15 to 21 functions). Then all 150 W3c
+  test files' fast tests ran there, and the slow tests of the 10 files that import one of the 17 modules reading those
+  two files (18 tests).
+- **Found: three tests fail on that copy**, and pass on the repository as it stands:
+  1. `test_w3c_2p_pk_approx.py::test_ver_s_part_bottom_steps` (fast) asserts that "4 r2xa"'s `sizes` equal
+     {"Pe": 441, "S": 502}; W3c3 adds "De".
+  2. `test_w3c_2p_lnk_refit.py::test_ver_channels_r2x` (fast): `he_2p_ver_lnk.fits` fits every channel a record holds
+     ("De" since run 83), and the test compares every fit on "4 r2x" with "4 r2xx"'s, which has no "De": a KeyError.
+  3. `test_w3c_w3c3_dryrun.py::test_one_drows_job_and_its_reader_through_the_command_line` (slow): the dry run checks
+     that "4 r2x" had no "De" before its job, which is False once W3c3's record is committed. That is by design: the
+     dry run is for before the jobs.
+
+  Everything else passed there: 855 fast tests (2 failed: items 1 and 2), and 17 of the 18 slow tests (item 3 failed).
+- **Fixed in the tests only.** Item 1 compares `sizes` without "De"; item 2 compares the r2x and r2xx fits of ³S and
+  ³Pᵉ only, the parts its docstring names; item 3 is skipped once "4 r2x" holds "De" in `c_L`. On the repository as it
+  stands each asserts what it did before. After the change: on the repository the three files' 25 tests pass (the 2
+  slow ones included, 32 s); on the simulated copy 24 pass and item 3 is skipped.
+- **Not covered.** The simulated ³Dᵉ entries are the dry run's samples, not W3c3's full bases; no test reads a "De"
+  entry's values or sizes today. W3c2's and W3c4's records were judged by reading only: their dry runs' sample records
+  would fail the size and guard checks the real records are meant to pass, so a simulation would not separate a real
+  failure from the samples'. One contingent failure is left as it is: if the Spark's pre-check fails and C4's ³Pᵉ and
+  the five P_pwf jobs are remade there (W3c4's Do line), `test_w3c_spark_precheck.py::test_stored_c4_fields_remade`
+  (slow) will fail on CI's x86-64 runners, which would print other Φ strings than the stored ones. That would be a true
+  signal; the first run after the Spark should record it in the journal and mark that test accordingly.
+- No prediction was written: the check began as a reading, and the simulation was set up once the first failing
+  assertion had been found by reading.
+- Cost: the dry run 34 s; W3c's fast tests on the copy in three shards of 2.3 to 3.0 minutes side by side; its slow
+  tests 50, 88 and 28 s; the fast set in three shards of 6.1, 6.9 and 5.7 minutes side by side, from a blind copy,
+  before any change (1 901 passed, 6 skipped).

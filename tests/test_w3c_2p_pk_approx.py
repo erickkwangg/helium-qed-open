@@ -138,7 +138,9 @@ def test_ver_s_part_bottom_steps():
     every node from k = 300 to 1e5). At omega 2 the two steps alternate: +19.70, then -11.60."""
     import he_2p_ver_pe as pe
     allr = json.load(open(vl.OUT))
-    assert allr["4 r2xa"]["sizes"] == {"Pe": 441, "S": 502} and "S approx" not in allr["4 r2xa"]
+    # W3c run 141: task W3c3's `drows 4 r2xa` job (DGX Spark) adds a "De" entry to this record; this test is ³S and ³Pᵉ
+    assert {L: n for L, n in allr["4 r2xa"]["sizes"].items() if L != "De"} == {"Pe": 441, "S": 502}
+    assert "S approx" not in allr["4 r2xa"]
     assert allr["4 r2xq"]["sizes"] == {"Pe": 585, "S": 646} and allr["4 r2xq"]["S approx"] is True
     assert allr["2 r2xq"]["sizes"] == {"Pe": 193, "S": 224} and allr["2 r2xq"]["S approx"] is True
     tab, ia, i_f = pe.band(4, "r2xa", "halfx", "r2x", "S")
